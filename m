@@ -1,105 +1,61 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8628B606A320
-	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 16:08:10 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=MRLUciMT
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3995606A320
+	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 16:17:46 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYQKx-00030I-Os; Tue, 01 Dec 2026 11:04:11 -0500
+	id 1xYQXY-0002pD-Mn; Tue, 01 Dec 2026 11:17:14 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <max.chou@sifive.com>)
- id 1xYQK1-0000nF-E6
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 11:03:15 -0500
-Received: from mail-pl1-x632.google.com ([2607:f8b0:4864:20::632])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <max.chou@sifive.com>)
- id 1xYQJy-0006PI-U5
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 11:03:12 -0500
-Received: by mail-pl1-x632.google.com with SMTP id
- d9443c01a7336-2f04f61282dso56987365ad.1
- for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 08:03:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=sifive.com; s=google; t=1796140990; x=1796745790; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=dgFo/GXOP1hod2tPFr4n3qvz2Xgg1ASsTjR8uV+bu+s=;
- b=MRLUciMTduFySVxw2c43Rzwr9wxxylyEJ/jDF9/VNFvDVUt79jDBU1dU49zWYP+vXE
- r/qMfFzKS+2ZJufLgN4XD0u2ZT0j+2+mglCEPsrq4CQwaJ/RU3QJnGhtWj9GcxaM2zIY
- SHhFVgOdCI1HJrA5hjrcZvHgt9uMFnNd9ivvrgyHWAHmjr1D2nhyeTBe71P8MuLB47AU
- LsdOiWnMc+y89QiEedMIKCYnwo0cWFtGiwL0tGy/RIxkEWOtYp3ioEnQItZsUoRjLC9/
- I33NcKLVREFxJvr3DRQu0NEjdtffZ4d1c1d12PM6fJ8btzbFLvA27mz+2E7/CYHlJvAI
- pL3g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796140990; x=1796745790;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=dgFo/GXOP1hod2tPFr4n3qvz2Xgg1ASsTjR8uV+bu+s=;
- b=GITO4sA0nHnckFh5ugLBkb6+TKUNWntmuLj+yiOiewR2+b6MiDqFGfqt7H1KxHLWQS
- /VUV91lwvAyug4FbOWmtcfhxqDWhoVwQgbYKjQa1R+XtvH8XrbQT9TUIk1eotfIeWKT4
- Eupdt3HTY0l17gcygW+C5a7UbHNlKDrozwmEt6knHorfo02sUeGBX1mMNy91iJpRfteP
- d6fOsiDRLbPen5u3q0N8olfUIFKfLzAbJYeEJwCP1ICmYzE8roIftMlSjy9sfD23ZLE8
- JTW0Z9xI7Mv/fL6hAyyoG9No7aIXdOUNiG2yBDSidiZfF4Othz1+B6JhRFEyWHb+UYah
- NFTQ==
-X-Gm-Message-State: APuU4Z/RAJ0ovNXSOBNnQ17mbMzApXnCbWxXd0vPr3SdB45wYsLQdjuO
- SaP+Gh0Ydej90zh6Fev9vaIR7RQUXnXosPESfORTxnOn3MAqxz5MYja4SW/78+FXQUBFpIRZrFr
- 50O1wOXM0JSebOFszGatFHivMJW/5W5SR+iK+c0mAtnhAZ1iuNJ5TOUXKZ0lYqR/63sZoBQaXRX
- 2c6f3sXguHh9vdGpYrRibKR9+Vs55aVPpSqji5qMY=
-X-Gm-Gg: AZFdTZcs2bq5ccIV387sYjeKCKVo9NpQieuB6YGQIHJVgBfQfeJJaK/HRi0WKqtAAxK
- 8nkT7FK9P9thIl/Hnl16ZJNN1WLEorkcGjn0+We2if+y4Ov5eglLJewAF9eOCQIUVxvCjhjQpOS
- kUHb4LEgd1vAoyeFSRW2SmDWV/TtYBfnozQLzIpHaMK5/GMdqGIa1xw3EX0aTvbHelPd3UDg2tx
- RvBwH9x07TUQnPE4iaQquyAPsgOP9aLD7bpvZ93hBUu3+CO2avcm1Emc3rBbUheG5FEyppdqhSP
- WSUhgNWEwPJrRCH3+Z2sV+TlsogETHttBXr7M2fZVkkH49yc5iwXP+z8YGigqZM5JLArYRiR7L9
- cpZjzHu/vu6e0SBwyAUiHi4O5LPbkJmSrNpDP4YvDNwuttlW+5bcvF+hEaO1R2YnweluEmXBKo2
- /YO+ZF5rMJC64teSJ3nCpoMrlSGIv0j64HQQT2w0ej2I8SxBM7bQUqug6oXT6Hb7f/7HcD3MMj0
- NJ9XiKfTM3dI0ewGcN/z2cyOQR0mLjUKChLYMiTV+47KjvjIqy5ClI8jBrjD4EBG2sFvX+d5m+O
- kPaIJX2DUXvvqPg//9Gck65+932Q2GbZDmsZh7TFXfAa0Cb5SerAQtVazRIElD4BL7U5jMUrUg8
- 47mcIbPhgqtjzcbFp6HUgyob8rIgnhVD18lR95O19smop7FuAx0Rg8qRrdCdc/vOden90W0qxqq
- cQfolHlK8SWOUdrQ==
-X-Received: by 2002:a17:902:ce82:b0:2ed:69b:9e76 with SMTP id
- d9443c01a7336-2f03f1a1aaemr401816645ad.28.1796140988192; 
- Tue, 01 Dec 2026 08:03:08 -0800 (PST)
-Received: from duncan.localdomain (114-35-142-126.hinet-ip.hinet.net.
- [114.35.142.126]) by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f08d73dfe0sm149803225ad.69.2026.12.01.08.03.05
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 08:03:07 -0800 (PST)
-From: Max Chou <max.chou@sifive.com>
-To: qemu-devel@nongnu.org,
-	qemu-riscv@nongnu.org
-Cc: Palmer Dabbelt <palmer@dabbelt.com>,
- Alistair Francis <Alistair.Francis@wdc.com>,
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
- Aurelien Jarno <aurelien@aurel32.net>,
+ (Exim 4.90_1) (envelope-from <outgoing@sr.ht>)
+ id 1xYQWW-0002Q7-Uo; Tue, 01 Dec 2026 11:16:13 -0500
+Received: from mail-a.sr.ht ([46.23.81.152])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <outgoing@sr.ht>)
+ id 1xYQWR-0004nJ-JE; Tue, 01 Dec 2026 11:16:07 -0500
+DKIM-Signature: a=rsa-sha256; bh=PXvnmgROiuNqcq2mSEGYpn92OoROv+xJqNag8NT9zXg=; 
+ c=simple/simple; d=git.sr.ht;
+ h=From:Date:Subject:Reply-to:In-Reply-To:To:Cc; q=dns/txt; s=20240113;
+ t=1796141761; v=1;
+ b=c3UuutzBaGzxyshRNiVkrI9gIlkphrBSUf0onGuPu2EnKyVn4r2ow9ohu8JEB2C96hneZgZk
+ Mck3Sl8sLrkk73CUMePL7u01FlYo5aJrkN8QdCepqycSe22/XE9Khlr7oFSzeP2EuWk6MFazsss
+ LQ6R26OtD5Ui+1x6F/x+QiaWFqCifpfXE5FSx7RmkPKzPtjN9D2jRzDUbOaJc2GqartvYyCuZ+9
+ FzsRCFNXNGOP4Q9nL+Q9B4q6ocs18GGpZHjHivGrqUxAtjOPG6bATeKlfORko6f8kCwr7qWgi4C
+ 90PyknrOfNtOunXYjd85a5OXzWpqwyqFl/0OYd2/TE17w==
+Received: from git.sr.ht (unknown [46.23.81.155])
+ by mail-a.sr.ht (Postfix) with ESMTPSA id 445DD230DB;
+ Tue, 01 Dec 2026 16:16:01 +0000 (UTC)
+From: ~mohammadodeh <mohammadodeh@git.sr.ht>
+Date: Sun, 27 Sep 2026 10:32:38 +0300
+Subject: [PATCH qemu v2 3/7] hw/arm: Add STM32L496G-DISCO machine
+Message-ID: <179614176044.3824.11954491795752883939-3@git.sr.ht>
+X-Mailer: git.sr.ht
+In-Reply-To: <179614176044.3824.11954491795752883939-0@git.sr.ht>
+To: qemu-devel@nongnu.org
+Cc: Alistair Francis <alistair@alistair23.me>,
+ Alexandre Iooss <erdnaxe@crans.org>, Fabiano Rosas <farosas@suse.de>,
+ Hanna Reitz <hreitz@redhat.com>, Kevin Wolf <kwolf@redhat.com>,
+ Laurent Vivier <lvivier@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
  Peter Maydell <peter.maydell@linaro.org>,
- =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
- Weiwei Li <liwei1518@gmail.com>, Liu Zhiwei <zhiwei_liu@linux.alibaba.com>,
- Chao Liu <chao.liu@processmission.com>, Max Chou <max.chou@sifive.com>,
- Alistair Francis <alistair.francis@wdc.com>
-Subject: [PATCH v1 38/38] tests/tcg/riscv64: Add test for Zvdota/Zvbdota
- extensions
-Date: Wed,  2 Dec 2026 00:00:58 +0800
-Message-ID: <20261201160100.1911581-39-max.chou@sifive.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261201160100.1911581-1-max.chou@sifive.com>
-References: <20261201160100.1911581-1-max.chou@sifive.com>
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ Samuel Tardieu <sam@rfc1149.net>, Mohammad Odeh <mohammad.odeh@exalt.ps>,
+ Ramzi Qaabar <ramzi.qaabar@exalt.ps>, Sara Touqan <sara.touqan@exalt.ps>,
+ Sarah Younis <sarah.younis@exalt.ps>, qemu-arm@nongnu.org,
+ qemu-block@nongnu.org
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::632;
- envelope-from=max.chou@sifive.com; helo=mail-pl1-x632.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+Received-SPF: pass client-ip=46.23.81.152; envelope-from=outgoing@sr.ht;
+ helo=mail-a.sr.ht
+X-Spam_score_int: 17
+X-Spam_score: 1.7
+X-Spam_bar: +
+X-Spam_report: (1.7 / 5.0 requ) BAYES_00=-1.9, DATE_IN_PAST_96_XX=3.405,
+ DKIM_INVALID=0.1, DKIM_SIGNED=0.1, RCVD_IN_DNSWL_NONE=-0.0001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -110,400 +66,415 @@ List-Post: <mailto:qemu-devel@nongnu.org>
 List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
+Reply-To: ~mohammadodeh <Mohammad.Odeh@exalt.ps>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-10.1 required=3.0 tests=BAYES_00,DATE_IN_PAST_96_XX,
+	DKIM_INVALID,DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a test that exercises the RISC-V Zvdota/Zvbdota instructions.
+From: Mohammad Odeh <mohammad.odeh@exalt.ps>
 
-Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Reviewed-by: Chao Liu <chao.liu@processmission.com>
-Tested-by: Chao Liu <chao.liu@processmission.com>
-Signed-off-by: Max Chou <max.chou@sifive.com>
+Model the STM32L496xG memory layout, including the SRAM2 alias
+that follows SRAM1. Wire the board MX25R6435F to QuadSPI.
+
+Signed-off-by: Mohammad Odeh <mohammad.odeh@exalt.ps>
 ---
- tests/tcg/riscv64/system/meson.build |  12 +
- tests/tcg/riscv64/test-zvdota.S      | 343 +++++++++++++++++++++++++++
- 2 files changed, 355 insertions(+)
- create mode 100644 tests/tcg/riscv64/test-zvdota.S
+ MAINTAINERS                          |  7 ++
+ docs/system/arm/stm32.rst            |  1 +
+ docs/system/arm/stm32l496g-disco.rst | 44 +++++++++++++
+ docs/system/target-arm.rst           |  1 +
+ hw/arm/Kconfig                       |  7 ++
+ hw/arm/meson.build                   |  1 +
+ hw/arm/stm32l496g-disco.c            | 95 ++++++++++++++++++++++++++++
+ hw/arm/stm32l4x5_soc.c               | 34 ++++++++--
+ include/hw/arm/stm32l4x5_soc.h       |  7 +-
+ 9 files changed, 191 insertions(+), 6 deletions(-)
+ create mode 100644 docs/system/arm/stm32l496g-disco.rst
+ create mode 100644 hw/arm/stm32l496g-disco.c
 
-diff --git a/tests/tcg/riscv64/system/meson.build b/tests/tcg/riscv64/system/meson.build
-index cdd2e99d22a..bb910fd49a9 100644
---- a/tests/tcg/riscv64/system/meson.build
-+++ b/tests/tcg/riscv64/system/meson.build
-@@ -116,6 +116,18 @@ tests += {
-   }
- }
- 
-+dot_cpu = ('rv64,v=true,vlen=512' +
-+           ',x-zvqwdota8i=true,x-zvqwdota16i=true' +
-+           ',x-zvqwbdota8i=true,x-zvqwbdota16i=true' +
-+           ',x-zvfwdota16bf=true,x-zvfwbdota16bf=true' +
-+           ',x-zvfqwdota8f=true,x-zvfqwbdota8f=true,x-zvfbdota32f=true')
-+tests += {
-+  'test-zvdota.S': {
-+    'cflags': cflags,
-+    'qemu_args': ['-cpu', dot_cpu, qemu_args],
-+  }
-+}
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 7a820703f8..7e114f0698 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -1123,6 +1123,13 @@ F: hw/ssi/stm32l4x5_quadspi.c
+ F: include/hw/*/stm32l4x5_*.h
+ F: tests/qtest/stm32l4x5*
+=20
++STM32L496G-DISCO
++M: Mohammad Odeh <zephyr@exalt.ps>
++L: qemu-arm@nongnu.org
++S: Maintained
++F: hw/arm/stm32l496g-disco.c
++F: docs/system/arm/stm32l496g-disco.rst
 +
- if 'qemu-system-riscv64' in emulators
-   tcg_tests += {
-     'riscv64-softmmu': {
-diff --git a/tests/tcg/riscv64/test-zvdota.S b/tests/tcg/riscv64/test-zvdota.S
+ STM32VLDISCOVERY
+ M: Alexandre Iooss <erdnaxe@crans.org>
+ L: qemu-arm@nongnu.org
+diff --git a/docs/system/arm/stm32.rst b/docs/system/arm/stm32.rst
+index 23b03f9029..70746f8e79 100644
+--- a/docs/system/arm/stm32.rst
++++ b/docs/system/arm/stm32.rst
+@@ -23,6 +23,7 @@ The following machines are based on this Arm Cortex-M4F chi=
+p :
+ - ``netduinoplus2``     Netduino Plus 2 board with STM32F405RGT6 microcontro=
+ller
+ - ``olimex-stm32-h405`` Olimex STM32 H405 board with STM32F405RGT6 microcont=
+roller
+ - ``b-l475e-iot01a``     :doc:`B-L475E-IOT01A IoT Node </system/arm/b-l475e-=
+iot01a>` board with STM32L475VG microcontroller
++- ``stm32l496g-disco``   :doc:`STM32L496G-DISCO Discovery Kit </system/arm/s=
+tm32l496g-disco>` board with STM32L496AG microcontroller
+=20
+ There are many other STM32 series that are currently not supported by QEMU.
+=20
+diff --git a/docs/system/arm/stm32l496g-disco.rst b/docs/system/arm/stm32l496=
+g-disco.rst
 new file mode 100644
-index 00000000000..eefb615088f
+index 0000000000..00900c09e6
 --- /dev/null
-+++ b/tests/tcg/riscv64/test-zvdota.S
-@@ -0,0 +1,343 @@
++++ b/docs/system/arm/stm32l496g-disco.rst
+@@ -0,0 +1,44 @@
++.. SPDX-License-Identifier: GPL-2.0-or-later
++
++STM32L496G-DISCO Discovery Kit (``stm32l496g-disco``)
++=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
++
++The STM32L496G-DISCO Discovery Kit uses an STM32L496AG microcontroller with
++an Arm Cortex-M4F core, 1 MiB of internal flash, 256 KiB of SRAM1, and 64 KiB
++of SRAM2. SRAM2 is accessible at both ``0x10000000`` and ``0x20040000``.
++The second address places SRAM2 directly after SRAM1.
++
++Supported devices
++-----------------
++
++The machine initially supports the devices shared with the STM32L4x5 model:
++
++- Cortex-M4F processor
++- Internal flash and SRAM
++- Reset and clock control
++- EXTI and system configuration controllers
++- GPIO ports A through H
++- USART1, USART2, USART3, UART4, UART5, and LPUART1
++- QuadSPI controller in indirect mode
++- MX25R6435F QuadSPI flash
++
++Missing devices
++---------------
++
++The following board features are not currently modeled:
++
++- GPIO port I
++- Timers, RTC, watchdogs, ADC, and DAC
++- I2C, SPI, SDMMC, USB, and FMC controllers
++- On-board display, joystick, and sensors
++
++Boot options
++------------
++
++USART2 is the console used by the Zephyr board configuration. It is QEMU's
++second serial backend, so start a Zephyr image with:
++
++.. code-block:: bash
++
++   qemu-system-arm -M stm32l496g-disco -kernel zephyr.elf \
++     -nographic -serial null -serial stdio
+diff --git a/docs/system/target-arm.rst b/docs/system/target-arm.rst
+index 260cd7e4d6..c7d9947655 100644
+--- a/docs/system/target-arm.rst
++++ b/docs/system/target-arm.rst
+@@ -82,6 +82,7 @@ Board-specific documentation
+    arm/aspeed
+    arm/bananapi_m2u.rst
+    arm/b-l475e-iot01a.rst
++   arm/stm32l496g-disco.rst
+    arm/sabrelite
+    arm/digic
+    arm/cubieboard
+diff --git a/hw/arm/Kconfig b/hw/arm/Kconfig
+index 94a01c412b..5faa5d4ee1 100644
+--- a/hw/arm/Kconfig
++++ b/hw/arm/Kconfig
+@@ -389,6 +389,13 @@ config B_L475E_IOT01A
+     select STM32L4X5_SOC
+     imply DM163
+=20
++config STM32L496G_DISCO
++    bool
++    default y
++    depends on TCG && ARM
++    select STM32L4X5_SOC
++    select SSI_M25P80
++
+ config STM32L4X5_SOC
+     bool
+     select ARM_V7M
+diff --git a/hw/arm/meson.build b/hw/arm/meson.build
+index f3c1b0e00f..bc6d8ff86b 100644
+--- a/hw/arm/meson.build
++++ b/hw/arm/meson.build
+@@ -35,6 +35,7 @@ arm_common_ss.add(when: 'CONFIG_STM32F100_SOC', if_true: fi=
+les('stm32f100_soc.c'
+ arm_common_ss.add(when: 'CONFIG_STM32F205_SOC', if_true: files('stm32f205_so=
+c.c'))
+ arm_common_ss.add(when: 'CONFIG_STM32F405_SOC', if_true: files('stm32f405_so=
+c.c'))
+ arm_common_ss.add(when: 'CONFIG_B_L475E_IOT01A', if_true: files('b-l475e-iot=
+01a.c'))
++arm_common_ss.add(when: 'CONFIG_STM32L496G_DISCO', if_true: files('stm32l496=
+g-disco.c'))
+ arm_common_ss.add(when: 'CONFIG_STM32L4X5_SOC', if_true: files('stm32l4x5_so=
+c.c'))
+ arm_common_ss.add(when: 'CONFIG_XLNX_ZYNQMP_ARM', if_true: files('xlnx-zynqm=
+p.c', 'xlnx-zcu102.c'))
+ arm_common_ss.add(when: 'CONFIG_XLNX_VERSAL', if_true: files('xlnx-versal.c'=
+, 'xlnx-versal-virt.c'))
+diff --git a/hw/arm/stm32l496g-disco.c b/hw/arm/stm32l496g-disco.c
+new file mode 100644
+index 0000000000..2b16e1fa4a
+--- /dev/null
++++ b/hw/arm/stm32l496g-disco.c
+@@ -0,0 +1,95 @@
 +/*
-+ * Test the Zvdota/Zvbdota extensions
++ * STM32L496G-DISCO Discovery Kit machine
 + *
-+ * Each dot has four input pairs. Integer inputs distinguish all four
-+ * signedness combinations; the -7 accumulator also exercises wraparound.
-+ * Floating inputs represent A = [1, -2, 0.5, 4] and column n of B =
-+ * [n + 1, -2, 3, 0.5]. With accumulator 1.5, C[n] = n + 10 exactly.
-+ * Separate BF16 cases check round-to-odd in the final accumulator addition.
-+ *
-+ * Poisoned source tails must not contribute. Destination prestart/tail
-+ * elements and masked-off batched outputs must remain undisturbed (tu/mu).
-+ * The test requires VLEN 512, which also exercises ci = 8.
-+ *
-+ * Exit status is zero on success or the numbered check on failure, including
-+ * unexpected traps.
++ * Copyright (c) 2026 EXALT Technologies
 + *
 + * SPDX-License-Identifier: GPL-2.0-or-later
 + */
 +
-+	.option arch, +v
-+	.option norvc
-+	.option norelax
-+
-+/* ci is an element index; its encoding is the index divided by eight. */
-+#define DOT(f6, f3, vm, ci) \
-+    (((f6) << 26) | ((vm) << 25) | ((8 | ((ci) / 8)) << 20) | \
-+     (1 << 15) | ((f3) << 12) | (16 << 7) | 0x77)
-+
-+	.text
-+
-+/* Load four elements per source, leaving all remaining elements poisoned. */
-+.macro LOAD_INPUT sew, a, b
-+	vsetvli t0, zero, e\sew, m1, tu, mu
-+	vmv.v.i v1, -1
-+	.irp reg, 8, 9, 10, 11, 12, 13, 14, 15
-+	vmv.v.i v\reg, -1
-+	.endr
-+	li	t0, 4
-+	vsetvli t0, t0, e\sew, m1, tu, mu
-+	la	t1, \a
-+	vle\sew\().v v1, (t1)
-+	la	t1, \b
-+	.irp reg, 8, 9, 10, 11, 12, 13, 14, 15
-+	vle\sew\().v v\reg, (t1)
-+	addi	t1, t1, \sew / 2
-+	.endr
-+.endm
-+
 +/*
-+ * Initialize an m4 destination at its output width, execute with the input
-+ * vtype, and compare the whole m4 group (including untouched registers).
-+ * v0 contains repeating 0xaa55: scalar dots mask inputs, batched dots outputs.
-+ * Nonzero-ci cases give prestart elements a different accumulator seed.
++ * The reference used is the STMicroelectronics UM2160 user manual for the
++ * Discovery kit with STM32L496AG MCU and the RM0351 reference manual.
 + */
-+.macro RUN id, f6, f3, type, eew, exp, batch=0, vm=1, vl=4, ci=0
-+	li	t6, \id
-+	vsetvli s0, zero, e\eew, m4, tu, mu
-+	.if \f3
-+	li	s1, 0x3fc00000	/* FP32 accumulator = 1.5. */
-+	.else
-+	li	s1, -7
-+	.endif
-+	vmv.v.x v16, s1
-+	.if \ci
-+	li	t0, \ci
-+	vsetvli t0, t0, e\eew, m4, tu, mu
-+	addi	t0, s1, 1
-+	vmv.v.x v16, t0
-+	.endif
-+	li	t1, \vl
-+	li	t2, \type
-+	vsetvl	t0, t1, t2
-+	bne	t0, t1, fail
-+	.word	DOT(\f6, \f3, \vm, \ci)
-+	csrr	t0, vstart
-+	bnez	t0, fail
-+	csrr	t0, fflags
-+	bnez	t0, fail
-+	vsetvli t0, zero, e\eew, m4, tu, mu
-+	la	a0, result
-+	vse\eew\().v v16, (a0)
-+	la	a1, \exp
-+	mv	a2, s0
-+	li	a3, \ci
-+	.if \vl == 0
-+	li	a4, 0
-+	.elseif \batch
-+	li	a4, 8
-+	.else
-+	li	a4, 1
-+	.endif
-+	li	a5, \eew / 8
-+	mv	a6, s1
-+	.if \batch && !\vm
-+	li	a7, (0xaa55 >> \ci) & 0xff
-+	.else
-+	li	a7, 0xff
-+	.endif
-+	call	check_result
-+.endm
 +
-+/* The trap handler verifies the cause, faulting PC and instruction bits. */
-+.macro ILLEGAL id, f6, f3, type, start=0
-+	li	t6, \id
-+	li	t1, 4
-+	li	t2, \type
-+	vsetvl	t0, t1, t2
-+	li	t0, \start
-+	csrw	vstart, t0
-+	la	s2, 1f
-+	li	s3, DOT(\f6, \f3, 1, 0)
-+1:	.word	DOT(\f6, \f3, 1, 0)
-+	bnez	s2, fail	/* Must have taken the expected trap. */
-+.endm
++#include "qemu/osdep.h"
++#include "qapi/error.h"
++#include "hw/arm/armv7m.h"
++#include "hw/arm/boot.h"
++#include "hw/arm/stm32l4x5_soc.h"
++#include "hw/core/boards.h"
++#include "hw/core/qdev-properties.h"
++#include "hw/core/irq.h"
++#include "hw/ssi/ssi.h"
++#include "system/blockdev.h"
 +
-+	.global _start
-+_start:
-+	li	t6, 44		/* Setup failure. */
-+	li	s2, 0		/* No trap expected outside ILLEGAL. */
-+	la	t0, trap_handler
-+	csrw	mtvec, t0
-+	li	t0, (1 << 9) | (1 << 13)
-+	csrs	mstatus, t0
-+	csrw	fcsr, zero
-+	csrr	t0, vlenb
-+	li	t1, 64		/* VLEN 512 only. */
-+	bne	t0, t1, fail
-+	vsetvli t0, zero, e16, m1, tu, mu
-+	li	t0, 0xaa55
-+	vmv.v.x v0, t0
++#define TYPE_STM32L496G_DISCO MACHINE_TYPE_NAME("stm32l496g-disco")
++OBJECT_DECLARE_SIMPLE_TYPE(Stm32l496gDiscoMachineState,
++                           STM32L496G_DISCO)
 +
-+	/* Integer scalar dots: vs2 signedness in opcode, vs1 in altfmt. */
-+	LOAD_INPUT 8, a_i8, b_i8
-+	RUN	1, 0x26, 0, 0x000, 32, exp_i8_uu
-+	RUN	2, 0x27, 0, 0x000, 32, exp_i8_us
-+	RUN	3, 0x26, 0, 0x100, 32, exp_i8_su
-+	RUN	4, 0x27, 0, 0x100, 32, exp_i8_ss
-+	RUN	5, 0x26, 0, 0x000, 32, exp_i8_mask, vm=0
-+	RUN	6, 0x26, 0, 0x000, 32, exp_i8_uu, vl=0
-+	LOAD_INPUT 16, a_i16, b_i16
-+	RUN	7, 0x26, 0, 0x008, 64, exp_i16_uu
-+	RUN	8, 0x27, 0, 0x008, 64, exp_i16_us
-+	RUN	9, 0x26, 0, 0x108, 64, exp_i16_su
-+	RUN	10, 0x27, 0, 0x108, 64, exp_i16_ss
++typedef struct Stm32l496gDiscoMachineState {
++    MachineState parent_obj;
 +
-+	/* Batched dots use all eight columns, even though vl is only four. */
-+	LOAD_INPUT 8, a_i8, b_i8
-+	RUN	11, 0x2e, 0, 0x000, 32, exp_i8_uu, batch=1
-+	RUN	12, 0x2f, 0, 0x000, 32, exp_i8_us, batch=1
-+	RUN	13, 0x2e, 0, 0x100, 32, exp_i8_su, batch=1
-+	RUN	14, 0x2f, 0, 0x100, 32, exp_i8_ss, batch=1
-+	RUN	15, 0x2e, 0, 0x000, 32, exp_i8_uu, batch=1, vm=0
-+	RUN	16, 0x2e, 0, 0x000, 32, exp_i8_uu, batch=1, vl=0
-+	LOAD_INPUT 16, a_i16, b_i16
-+	RUN	17, 0x2e, 0, 0x008, 64, exp_i16_uu, batch=1
-+	RUN	18, 0x2f, 0, 0x008, 64, exp_i16_us, batch=1
-+	RUN	19, 0x2e, 0, 0x108, 64, exp_i16_su, batch=1
-+	RUN	20, 0x2f, 0, 0x108, 64, exp_i16_ss, batch=1
++    Stm32l4x5SocState soc;
++} Stm32l496gDiscoMachineState;
 +
-+	/* BF16 requires SEW=16, altfmt=1. */
-+	LOAD_INPUT 16, a_bf16, b_bf16
-+	RUN	21, 0x24, 1, 0x108, 32, exp_fp
-+	RUN	22, 0x24, 1, 0x108, 32, exp_fp_mask, vm=0
-+	RUN	23, 0x2c, 1, 0x108, 32, exp_fp, batch=1
-+	RUN	24, 0x2c, 1, 0x108, 32, exp_fp, batch=1, vm=0
++static void stm32l496g_disco_init(MachineState *machine)
++{
++    Stm32l496gDiscoMachineState *s =3D STM32L496G_DISCO(machine);
++    const Stm32l4x5SocClass *sc;
++    DeviceState *flash;
++    DriveInfo *dinfo;
++    BusState *bus;
++    qemu_irq flash_cs;
 +
-+	/* OFP8: ordinary/alt opcode selects vs2, altfmt selects vs1. */
-+	LOAD_INPUT 8, a_e4m3, b_e4m3
-+	RUN	25, 0x26, 1, 0x000, 32, exp_fp
-+	RUN	29, 0x26, 1, 0x000, 32, exp_fp_mask, vm=0
-+	RUN	30, 0x2e, 1, 0x000, 32, exp_fp, batch=1
-+	RUN	34, 0x2e, 1, 0x000, 32, exp_fp, batch=1, vm=0
-+	LOAD_INPUT 8, a_e4m3, b_e5m2
-+	RUN	26, 0x27, 1, 0x000, 32, exp_fp
-+	RUN	31, 0x2f, 1, 0x000, 32, exp_fp, batch=1
-+	LOAD_INPUT 8, a_e5m2, b_e4m3
-+	RUN	27, 0x26, 1, 0x100, 32, exp_fp
-+	RUN	32, 0x2e, 1, 0x100, 32, exp_fp, batch=1
-+	LOAD_INPUT 8, a_e5m2, b_e5m2
-+	RUN	28, 0x27, 1, 0x100, 32, exp_fp
-+	RUN	33, 0x2f, 1, 0x100, 32, exp_fp, batch=1
++    object_initialize_child(OBJECT(machine), "soc", &s->soc,
++                            TYPE_STM32L496XG_SOC);
++    sysbus_realize(SYS_BUS_DEVICE(&s->soc), &error_fatal);
 +
-+	LOAD_INPUT 32, a_fp32, b_fp32
-+	RUN	35, 0x2b, 1, 0x010, 32, exp_fp, batch=1
-+	RUN	36, 0x2b, 1, 0x010, 32, exp_fp, batch=1, vm=0
++    bus =3D qdev_get_child_bus(DEVICE(&s->soc.quadspi), "ssi");
++    flash =3D qdev_new("mx25r6435f");
++    dinfo =3D drive_get(IF_MTD, 0, 0);
++    if (dinfo) {
++        qdev_prop_set_drive_err(flash, "drive", blk_by_legacy_dinfo(dinfo),
++                                &error_fatal);
++    }
++    qdev_realize_and_unref(flash, bus, &error_fatal);
 +
-+	/* 1.5 + 2^-24 rounds to odd (0x3fc00001), without setting NX. */
-+	LOAD_INPUT 16, a_tiny, b_tiny
-+	RUN	37, 0x24, 1, 0x108, 32, exp_odd
-+	RUN	38, 0x2c, 1, 0x108, 32, exp_odd, batch=1
++    flash_cs =3D qdev_get_gpio_in_named(flash, SSI_GPIO_CS, 0);
++    qdev_connect_gpio_out_named(DEVICE(&s->soc.quadspi), "cs", 0,
++                                flash_cs);
++    qemu_set_irq(flash_cs, 1);
 +
-+	LOAD_INPUT 8, a_i8, b_i8
-+	RUN	39, 0x2e, 0, 0x000, 32, exp_i8_uu, batch=1, ci=8
-+	RUN	40, 0x2e, 0, 0x000, 32, exp_i8_uu, batch=1, vm=0, ci=8
-+	ILLEGAL 41, 0x26, 0, 0x000, start=1	/* Nonzero vstart. */
-+	ILLEGAL 42, 0x2e, 0, 0x001		/* Batched LMUL=2. */
-+	ILLEGAL 43, 0x24, 1, 0x008		/* BF16 altfmt=0. */
-+	li	a0, 0
-+	j	_exit
++    sc =3D STM32L4X5_SOC_GET_CLASS(&s->soc);
++    armv7m_load_kernel(s->soc.armv7m.cpu, machine->kernel_filename, 0,
++                       sc->flash_size);
++}
 +
-+	.balign 4
-+trap_handler:
-+	beqz	s2, fail
-+	csrr	t0, mcause
-+	li	t1, 2		/* Illegal instruction. */
-+	bne	t0, t1, fail
-+	csrr	t0, mtval
-+	bne	t0, s3, fail
-+	csrr	t0, mepc
-+	bne	t0, s2, fail
-+	addi	t0, t0, 4
-+	csrw	mepc, t0
-+	csrw	vstart, zero
-+	li	s2, 0
-+	mret
++static void stm32l496g_disco_machine_init(ObjectClass *oc, const void *data)
++{
++    MachineClass *mc =3D MACHINE_CLASS(oc);
++    static const char *machine_valid_cpu_types[] =3D {
++        ARM_CPU_TYPE_NAME("cortex-m4"),
++        NULL
++    };
 +
-+/*
-+ * a0=result, a1=expected body, a2=total elements, a3=first body element,
-+ * a4=body count, a5=element bytes, a6=seed, a7=active body mask.
-+ * Prestart elements use seed + 1; masked-off body and tail elements use seed.
-+ */
-+check_result:
-+	li	t0, 0
-+1:	mv	t3, a6
-+	bltu	t0, a3, 6f
-+	sub	t1, t0, a3
-+	bgeu	t1, a4, 3f
-+	srl	t2, a7, t1
-+	andi	t2, t2, 1
-+	beqz	t2, 3f
-+	mul	t2, t1, a5
-+	add	t2, a1, t2
-+	li	t3, 8
-+	beq	a5, t3, 2f
-+	lw	t3, 0(t2)
-+	j	3f
-+2:	ld	t3, 0(t2)
-+3:	li	t2, 8
-+	beq	a5, t2, 4f
-+	lw	t2, 0(a0)
-+	j	5f
-+4:	ld	t2, 0(a0)
-+5:	bne	t2, t3, fail
-+	add	a0, a0, a5
-+	addi	t0, t0, 1
-+	bltu	t0, a2, 1b
-+	ret
-+6:	addi	t3, a6, 1
-+	j	3b
++    mc->desc =3D "STM32L496G-DISCO Discovery Kit (Cortex-M4)";
++    mc->init =3D stm32l496g_disco_init;
++    mc->valid_cpu_types =3D machine_valid_cpu_types;
 +
-+fail:
-+	mv	a0, t6
-+_exit:
-+	la	a1, semiargs
-+	li	t0, 0x20026
-+	sd	t0, 0(a1)
-+	sd	a0, 8(a1)
-+	li	a0, 0x20
-+	.balign 16
-+	slli	zero, zero, 0x1f
-+	ebreak
-+	srai	zero, zero, 0x7
-+	j	.
++    /* SRAM is allocated by the SoC. */
++    mc->default_ram_size =3D 0;
++}
 +
-+	.data
-+	.balign 8
-+semiargs:
-+	.space 16
-+result:
-+	.space 256	/* m4 at VLEN 512. */
++static void stm32l496g_disco_machine_register_types(void)
++{
++    static const TypeInfo machine_type =3D {
++        .name =3D TYPE_STM32L496G_DISCO,
++        .parent =3D TYPE_MACHINE,
++        .instance_size =3D sizeof(Stm32l496gDiscoMachineState),
++        .class_init =3D stm32l496g_disco_machine_init,
++    };
 +
-+a_i8:
-+	.byte 0xfe, 0x82, 2, 3
-+b_i8:
-+	.irp n, 0, 1, 2, 3, 4, 5, 6, 7
-+	.byte 0xff - \n, 0x80 + \n, 3, 7
-+	.endr
-+	.balign 2
-+a_i16:
-+	.half 0xfffe, 0x8002, 2, 3
-+b_i16:
-+	.irp n, 0, 1, 2, 3, 4, 5, 6, 7
-+	.half 0xffff - \n, 0x8000 + \n, 3, 7
-+	.endr
++    type_register_static(&machine_type);
++}
 +
-+a_bf16:
-+	.half 0x3f80, 0xc000, 0x3f00, 0x4080
-+b_bf16:
-+	.irp bits,0x3f80,0x4000,0x4040,0x4080,0x40a0,0x40c0,0x40e0,0x4100
-+	.half \bits, 0xc000, 0x4040, 0x3f00
-+	.endr
-+a_e4m3:
-+	.byte 0x38, 0xc0, 0x30, 0x48
-+b_e4m3:
-+	.irp bits, 0x38, 0x40, 0x44, 0x48, 0x4a, 0x4c, 0x4e, 0x50
-+	.byte \bits, 0xc0, 0x44, 0x30
-+	.endr
-+a_e5m2:
-+	.byte 0x3c, 0xc0, 0x38, 0x44
-+b_e5m2:
-+	.irp bits, 0x3c, 0x40, 0x42, 0x44, 0x45, 0x46, 0x47, 0x48
-+	.byte \bits, 0xc0, 0x42, 0x38
-+	.endr
-+	.balign 4
-+a_fp32:
-+	.float 1.0, -2.0, 0.5, 4.0
-+b_fp32:
-+	.irp n, 1, 2, 3, 4, 5, 6, 7, 8
-+	.float \n, -2.0, 3.0, 0.5
-+	.endr
-+a_tiny:
-+	.half 0x3f80, 0, 0, 0
-+b_tiny:
-+	.rept 8
-+	.half 0x3380, 0, 0, 0
-+	.endr
++type_init(stm32l496g_disco_machine_register_types)
+diff --git a/hw/arm/stm32l4x5_soc.c b/hw/arm/stm32l4x5_soc.c
+index d91d18e88b..249001121d 100644
+--- a/hw/arm/stm32l4x5_soc.c
++++ b/hw/arm/stm32l4x5_soc.c
+@@ -1,5 +1,5 @@
+ /*
+- * STM32L4x5 SoC family
++ * STM32L4x5 and STM32L4x6 SoC model
+  *
+  * Copyright (c) 2023-2024 Arnaud Minier <arnaud.minier@telecom-paris.fr>
+  * Copyright (c) 2023-2024 In=C3=A8s Varhol <ines.varhol@telecom-paris.fr>
+@@ -35,9 +35,7 @@
+=20
+ #define FLASH_BASE_ADDRESS 0x08000000
+ #define SRAM1_BASE_ADDRESS 0x20000000
+-#define SRAM1_SIZE (96 * KiB)
+ #define SRAM2_BASE_ADDRESS 0x10000000
+-#define SRAM2_SIZE (32 * KiB)
+=20
+ #define EXTI_ADDR 0x40010400
+ #define SYSCFG_ADDR 0x40010000
+@@ -189,17 +187,25 @@ static void stm32l4x5_soc_realize(DeviceState *dev_soc,=
+ Error **errp)
+     memory_region_add_subregion(system_memory, FLASH_BASE_ADDRESS, &s->flash=
+);
+     memory_region_add_subregion(system_memory, 0, &s->flash_alias);
+=20
+-    if (!memory_region_init_ram(&s->sram1, OBJECT(dev_soc), "SRAM1", SRAM1_S=
+IZE,
++    if (!memory_region_init_ram(&s->sram1, OBJECT(dev_soc), "SRAM1",
++                                sc->sram1_size,
+                                 errp)) {
+         return;
+     }
+     memory_region_add_subregion(system_memory, SRAM1_BASE_ADDRESS, &s->sram1=
+);
+=20
+-    if (!memory_region_init_ram(&s->sram2, OBJECT(dev_soc), "SRAM2", SRAM2_S=
+IZE,
++    if (!memory_region_init_ram(&s->sram2, OBJECT(dev_soc), "SRAM2",
++                                sc->sram2_size,
+                                 errp)) {
+         return;
+     }
+     memory_region_add_subregion(system_memory, SRAM2_BASE_ADDRESS, &s->sram2=
+);
++    if (sc->sram2_alias_addr) {
++        memory_region_init_alias(&s->sram2_alias, OBJECT(dev_soc),
++                                 "sram2-alias", &s->sram2, 0, sc->sram2_size=
+);
++        memory_region_add_subregion(system_memory, sc->sram2_alias_addr,
++                                    &s->sram2_alias);
++    }
+=20
+     object_initialize_child(OBJECT(dev_soc), "armv7m", &s->armv7m, TYPE_ARMV=
+7M);
+     armv7m =3D DEVICE(&s->armv7m);
+@@ -456,11 +462,15 @@ static void stm32l4x5_soc_class_init(ObjectClass *klass=
+, const void *data)
+ {
+=20
+     DeviceClass *dc =3D DEVICE_CLASS(klass);
++    Stm32l4x5SocClass *ssc =3D STM32L4X5_SOC_CLASS(klass);
+=20
+     dc->realize =3D stm32l4x5_soc_realize;
+     /* Reason: Mapped at fixed location on the system bus */
+     dc->user_creatable =3D false;
+     /* No vmstate or reset required: device has no internal state */
 +
-+/* Suffixes describe vs1 then vs2; -7 + A dot B, modulo output width. */
-+.macro EXPECT_INT name, width, a0, a1, b0, b1
-+\name:
-+	.irp n, 0, 1, 2, 3, 4, 5, 6, 7
-+	.\width -7 + (\a0) * ((\b0) - \n) + (\a1) * ((\b1) + \n) + 2 * 3 + 3 * 7
-+	.endr
-+.endm
-+	.balign 8
-+	EXPECT_INT exp_i8_uu, word, 254, 130, 255, 128
-+	EXPECT_INT exp_i8_us, word, 254, 130, -1, -128
-+	EXPECT_INT exp_i8_su, word, -2, -126, 255, 128
-+	EXPECT_INT exp_i8_ss, word, -2, -126, -1, -128
-+	EXPECT_INT exp_i16_uu, dword, 65534, 32770, 65535, 32768
-+	EXPECT_INT exp_i16_us, dword, 65534, 32770, -1, -32768
-+	EXPECT_INT exp_i16_su, dword, -2, -32766, 65535, 32768
-+	EXPECT_INT exp_i16_ss, dword, -2, -32766, -1, -32768
-+exp_i8_mask:
-+	.word -7 + 254 * 255 + 2 * 3
-+exp_fp:
-+	.float 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0
-+exp_fp_mask:
-+	.float 4.0
-+exp_odd:
-+	.rept 8
-+	.word 0x3fc00001
-+	.endr
--- 
-2.43.0
++    ssc->sram1_size =3D 96 * KiB;
++    ssc->sram2_size =3D 32 * KiB;
+ }
+=20
+ static void stm32l4x5xc_soc_class_init(ObjectClass *oc, const void *data)
+@@ -484,6 +494,16 @@ static void stm32l4x5xg_soc_class_init(ObjectClass *oc, =
+const void *data)
+     ssc->flash_size =3D 1 * MiB;
+ }
+=20
++static void stm32l496xg_soc_class_init(ObjectClass *oc, const void *data)
++{
++    Stm32l4x5SocClass *ssc =3D STM32L4X5_SOC_CLASS(oc);
++
++    ssc->flash_size =3D 1 * MiB;
++    ssc->sram1_size =3D 256 * KiB;
++    ssc->sram2_size =3D 64 * KiB;
++    ssc->sram2_alias_addr =3D 0x20040000;
++}
++
+ static const TypeInfo stm32l4x5_soc_types[] =3D {
+     {
+         .name           =3D TYPE_STM32L4X5XC_SOC,
+@@ -497,6 +517,10 @@ static const TypeInfo stm32l4x5_soc_types[] =3D {
+         .name           =3D TYPE_STM32L4X5XG_SOC,
+         .parent         =3D TYPE_STM32L4X5_SOC,
+         .class_init     =3D stm32l4x5xg_soc_class_init,
++    }, {
++        .name           =3D TYPE_STM32L496XG_SOC,
++        .parent         =3D TYPE_STM32L4X5_SOC,
++        .class_init     =3D stm32l496xg_soc_class_init,
+     }, {
+         .name           =3D TYPE_STM32L4X5_SOC,
+         .parent         =3D TYPE_SYS_BUS_DEVICE,
+diff --git a/include/hw/arm/stm32l4x5_soc.h b/include/hw/arm/stm32l4x5_soc.h
+index 5b5e817ee7..e3f7a18197 100644
+--- a/include/hw/arm/stm32l4x5_soc.h
++++ b/include/hw/arm/stm32l4x5_soc.h
+@@ -1,5 +1,5 @@
+ /*
+- * STM32L4x5 SoC family
++ * STM32L4x5 and STM32L4x6 SoC model
+  *
+  * Copyright (c) 2023 Arnaud Minier <arnaud.minier@telecom-paris.fr>
+  * Copyright (c) 2023 In=C3=A8s Varhol <ines.varhol@telecom-paris.fr>
+@@ -39,6 +39,7 @@
+ #define TYPE_STM32L4X5XC_SOC "stm32l4x5xc-soc"
+ #define TYPE_STM32L4X5XE_SOC "stm32l4x5xe-soc"
+ #define TYPE_STM32L4X5XG_SOC "stm32l4x5xg-soc"
++#define TYPE_STM32L496XG_SOC "stm32l496xg-soc"
+ OBJECT_DECLARE_TYPE(Stm32l4x5SocState, Stm32l4x5SocClass, STM32L4X5_SOC)
+=20
+ #define NUM_EXTI_OR_GATES 4
+@@ -63,6 +64,7 @@ struct Stm32l4x5SocState {
+=20
+     MemoryRegion sram1;
+     MemoryRegion sram2;
++    MemoryRegion sram2_alias;
+     MemoryRegion flash;
+     MemoryRegion flash_alias;
+ };
+@@ -71,6 +73,9 @@ struct Stm32l4x5SocClass {
+     SysBusDeviceClass parent_class;
+=20
+     size_t flash_size;
++    size_t sram1_size;
++    size_t sram2_size;
++    hwaddr sram2_alias_addr;
+ };
+=20
+ #endif
+--=20
+2.49.1
 
 
