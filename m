@@ -1,178 +1,61 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 680F6606A33A
-	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:45:19 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=proofpoint20171006 header.b=gNsx1hP5;
-	dkim=pass (2048-bit key, unprotected) header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=selector1 header.b=a6PH1WaW
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48AA1606A335
+	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:45:21 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xaxJ3-0002PP-Qz; Tue, 08 Dec 2026 10:40:41 -0500
+	id 1xaxNK-00025t-3A; Tue, 08 Dec 2026 10:45:06 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <khushit.shah@nutanix.com>)
- id 1xaxIl-0002Dv-D3; Tue, 08 Dec 2026 10:40:23 -0500
-Received: from mx0a-002c1b01.pphosted.com ([148.163.151.68])
+ (Exim 4.90_1) (envelope-from <outgoing@sr.ht>)
+ id 1xaxMB-0008WI-FR; Tue, 08 Dec 2026 10:43:55 -0500
+Received: from mail-a.sr.ht ([46.23.81.152])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <khushit.shah@nutanix.com>)
- id 1xaxIe-0003Zq-19; Tue, 08 Dec 2026 10:40:19 -0500
-Received: from pps.filterd (m0127839.ppops.net [127.0.0.1])
- by mx0a-002c1b01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B8Ekv7v540495; Tue, 8 Dec 2026 07:40:12 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nutanix.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=
- proofpoint20171006; bh=QbMf2uiotTSqOtQbZLyGErXsFzxgQXCxIrkwvBXYI
- cU=; b=gNsx1hP5wgNF0pUpTq6GgWQWVR8tiAuhnCS44sE6xenYErJztDdjgxPrq
- GpUEwsftEH9pgzAx00ISLK9blgzBfInHy8Ep9y/cFUyt2+Jx9Sbkunnk0JanJ6i5
- +/HzOwwAKwaEe0+ubD4XPbxsJMAglfR9asDq4KzcguO5VzFa4U7UXzh5oxKK4+Iz
- no3qCCAPjhWygJbey/l9U76rzjHtn8L1wIQUEWxPNA+4IpN2ODHXXeVJ4AXyaMm8
- M2WrU7rCPpdtCXe5iEMOGdgOlwqgA58xywzzHHEbmklwByy72W1nec6nft3xLNRu
- OWk/j6sQkyqgowPDX/XvhfBVzCEUQ==
-Received: from ch1pr05cu001.outbound.protection.outlook.com
- (mail-northcentralusazon11020136.outbound.protection.outlook.com
- [52.101.193.136])
- by mx0a-002c1b01.pphosted.com (PPS) with ESMTPS id 4jeggfgm1m-3
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Tue, 08 Dec 2026 07:40:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=thxr3KnZGu8ZD9D1RGOnZ1TUSPDfuqoTx2hOquLgq2tbgeErVZb6h0hbCdgph8Hr40oDk1h24It90KnFD/hYSqTHyjguDxJIl5Un9/pQOOiXKdeQvNFz6sxI7GTCdKyuXB1YJG8E3ci+kE5p1VZkDCljsf9fUQD1Bn286lCw2QF6pHz3KYViMkzyrFzySkk9ADxpP+HMbiapOiXV9qhe58V8cCzlXS3tg5LakULu/JrjLwr2vWgvVsWIQqW1x/ZHT3yAJ8CRx1G1HhPoyf1hNPFBm5Ug+JJHFJiPhlHm3YqEPJDDr6NnMbL3BYHMW4P0GW+aLWuoCDS5jiTibxpx9A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=QbMf2uiotTSqOtQbZLyGErXsFzxgQXCxIrkwvBXYIcU=;
- b=Jvnd3FOTVJtAeo0jOHSFfk+rLTwfdApTzZoGnwgTzGFI5e7hgu51UQg7JwJpMIIbE/gzlBhZNvUK6dMYVgD1FoFFWRlMEruW5Uo2MpzhfIr0DeTiQ9lflmUCi14bKMNX2iesfCSWp5MxaLZdzpZbeYscGmLHrfLCdF+MpGncOukscBmdclgh9N+cQyWbxoKQDHmANOttoaeEGoA0/l+6ljdVYIvt2cnhWwjKhBSSSa1JH/Sb2S8spwrXu1AEj8dogUcTavko1lbSY/M4DP1tkoihAy5Ra6Y5My/VqIV6Z1AJtRYEOFxr5whDt3cjdxUpivDBtivO3UJwch8sPcMSfQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nutanix.com; dmarc=pass action=none header.from=nutanix.com;
- dkim=pass header.d=nutanix.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nutanix.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=QbMf2uiotTSqOtQbZLyGErXsFzxgQXCxIrkwvBXYIcU=;
- b=a6PH1WaWJOeh98V8eAhxqpzOgdC8ojSvgmXfRMRw62VsFM6PiSCtXUoieXhpFsrLAZVOUkaZ6nWwfEeGhJaYk9P08i4OU/lpqiABWdV0FYfaw8RXOJmg0DjPZ6X5etFqq4lmrlz3sm40kFhGhOoEGAJSVEBSDFPisFpbTIFUSXzL2HBZ+fDQ9geeHms0QES9kR6Z1ifFvnuE+HCMKMWkRUC2Z9x+1fe/e8RcrXrB5FNBaJayoN88RMcKl3MJvruGtNe6rcMmk0dWGwNDcv61ElIHlE+jmg7Vg6O6Lf6Qgw07f4ssUtqAq33FqJ1FeDfjQta79PycxMH9Gbgh7BLDHA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nutanix.com;
-Received: from SA2PR02MB7564.namprd02.prod.outlook.com (2603:10b6:806:146::23)
- by SA0PR02MB7337.namprd02.prod.outlook.com (2603:10b6:806:ed::18)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 15:40:06 +0000
-Received: from SA2PR02MB7564.namprd02.prod.outlook.com
- ([fe80::1ea5:acb6:ebe1:e1c4]) by SA2PR02MB7564.namprd02.prod.outlook.com
- ([fe80::1ea5:acb6:ebe1:e1c4%4]) with mapi id 15.21.0709.005; Tue, 8 Dec 2026
- 15:40:06 +0000
-From: Khushit Shah <khushit.shah@nutanix.com>
-To: qemu-devel@nongnu.org, qemu-arm@nongnu.org, peter.maydell@linaro.org,
- eric.auger@redhat.com
-Cc: eric.auger.pro@gmail.com, richard.henderson@linaro.org,
- pbonzini@redhat.com, philmd@oss.qualcomm.com, armbru@redhat.com,
- eblake@redhat.com, zhao1.liu@intel.com, cohuck@redhat.com,
- skolothumtho@nvidia.com, mbawa@redhat.com, shaju.abraham@nutanix.com,
- jsnow@redhat.com, crosa@redhat.com, kvm@vger.kernel.org,
- Khushit Shah <khushit.shah@nutanix.com>
-Subject: [RFC PATCH v5 16/21] target/arm/qmp: allow named CPU models on
- cpu-model-expansion
-Date: Tue,  8 Dec 2026 15:39:31 +0000
-Message-ID: <20261208153936.1773531-17-khushit.shah@nutanix.com>
-X-Mailer: git-send-email 2.43.7
-In-Reply-To: <20261208153936.1773531-1-khushit.shah@nutanix.com>
-References: <20261208153936.1773531-1-khushit.shah@nutanix.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: PH8PR02CA0040.namprd02.prod.outlook.com
- (2603:10b6:510:2da::17) To SA2PR02MB7564.namprd02.prod.outlook.com
- (2603:10b6:806:146::23)
+ (Exim 4.90_1) (envelope-from <outgoing@sr.ht>)
+ id 1xaxM7-0004Df-47; Tue, 08 Dec 2026 10:43:55 -0500
+DKIM-Signature: a=rsa-sha256; bh=5jvcAWUPTJiKjeglSd7D/PoDX7nsDpvguYX00w8U9NE=; 
+ c=simple/simple; d=git.sr.ht;
+ h=From:Date:Subject:Reply-to:In-Reply-To:To:Cc; q=dns/txt; s=20240113;
+ t=1796744608; v=1;
+ b=HSB1jARKRuvCD6YWG9mRqJWvEzsZv+NJTNj1gQfjoQpJ6ybx/FjaAXsrCUiPAXeAFeQFNj/X
+ 6EzVkRrD6DZnCpA6U0CCeJY/ClZvWt1Lw64nolcIunSqxkd1wNd569m6ZFF3AxhBbJupEFJVpIB
+ kqbXmOTeXeeo8Hk2GBYW6GkwKqOxw2B1EovxCiHz0sFy/i8EkEoMw/9KUouxGZwHOl7LhPzRC/1
+ BjstP3/RtCkxsEHnkQtTlPaKPKubrjqR7cdSB75f3+xOu052lkgU9IaGfGN3m34m+EIT/TK6Z5O
+ bdlV4Ad0O/t3zeodVPDQKwXz3wCQTR1jDNldRrSUb7gCg==
+Received: from git.sr.ht (unknown [46.23.81.155])
+ by mail-a.sr.ht (Postfix) with ESMTPSA id 96C842341D;
+ Tue, 08 Dec 2026 15:43:28 +0000 (UTC)
+From: ~mohammadodeh <mohammadodeh@git.sr.ht>
+Date: Sun, 27 Sep 2026 10:32:38 +0300
+Subject: [PATCH qemu v3 6/7] hw/arm: Configure STM32L4 EXTI lines per SoC
+Message-ID: <179674460733.22433.6969676084491424800-6@git.sr.ht>
+X-Mailer: git.sr.ht
+In-Reply-To: <179674460733.22433.6969676084491424800-0@git.sr.ht>
+To: qemu-devel@nongnu.org
+Cc: Alistair Francis <alistair@alistair23.me>,
+ Alexandre Iooss <erdnaxe@crans.org>, Fabiano Rosas <farosas@suse.de>,
+ Hanna Reitz <hreitz@redhat.com>, Kevin Wolf <kwolf@redhat.com>,
+ Laurent Vivier <lvivier@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
+ Peter Maydell <peter.maydell@linaro.org>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ Samuel Tardieu <sam@rfc1149.net>, Mohammad Odeh <mohammad.odeh@exalt.ps>,
+ Ramzi Qaabar <ramzi.qaabar@exalt.ps>, Sara Touqan <sara.touqan@exalt.ps>,
+ Sarah Younis <sarah.younis@exalt.ps>, qemu-arm@nongnu.org,
+ qemu-block@nongnu.org
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA2PR02MB7564:EE_|SA0PR02MB7337:EE_
-X-MS-Office365-Filtering-Correlation-Id: 60f04e51-d6a0-4f92-b24f-08df554187a0
-x-proofpoint-crosstenant: true
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|7416014|376014|18002099003|22082099003|10067099003|261102123227099003|261021123027099003|56012099006|261021121427099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info: nGbp/4zj+gMKIJnVgh/avtXhk1s0aHaACrZrWK6x1Z7UY+Mp0CizfSq/+D+QEe7pkAiXJqeTvzDfwh7qSt5iX7WFvLe5IDIR4KLdUDa4+q/ci6AnfBKqj65kfULxFEyDU+n1rqrVLgIu3a1vQlXGU9BDroQE/7Hm3DcdCTWTVpXXQydX2j07dFWB2Y2bQ9d0g5clnge5IwsHVGOP5jxq3PtQlIzgN8Wn45o+b9MWYLYZrMbmZf64H1ZUu8nv3x+Q76+fWr4osqNinM/PdYx9L+2TfoTRiHqr7Fa4g9ectNPjrx1+qxAL1lqHslTndEDibseQivoTou8rs5JPLttXYrICf+PdwqEC0/Wp4ELU+zSi+HOrS2Y1mY5iz/LqZlUKDpti+rt38RlN0cAyO34dVTBKPHYiRXw6Jow/ZW5QnLBakyvvE21pw1DaSWz7+WPRh1akVQYUM2guqHWv0n1tei8nO0K9WXc4y+757v+QM6YUHmDAAvOi1dTU+lI4XWr8FarS0CyMBwNpQKoikJYFFgWXDYtUKjmVzI8K9NKTM/iB64uurQ+gizWD4EsR+LhNbTyr2fLAN0MbuNP3AhtOvrsQnGwMn/HAwL54sEEAVT2vzzrHVTNdy1wSOtkeUoTGoU8iDay/NXip4m/W1Zlz9vNdVWcscFewIopQf9ual4o=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:SA2PR02MB7564.namprd02.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(18002099003)(22082099003)(10067099003)(261102123227099003)(261021123027099003)(56012099006)(261021121427099003)(261009223027099003);
- DIR:OUT; SFP:1102; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?2EDKz9jbwqo0GHrDSEd30ZNG6Hiog4yTlz5XAT71xkYVC7in/37ww8DfZIaU?=
- =?us-ascii?Q?RkBSSuDBQ1z069VUlfKuh5L8F/QmhhO79UnDTPXr8vhlfzumxo/PFikuuUox?=
- =?us-ascii?Q?R0IaZNRXZkcH1cWVBDlpH8KYDtxWZaCG6sqP4s6SZWFArUR1e7Fv6jRpRHRi?=
- =?us-ascii?Q?d/tusiSI+X5SGun7QxdBQirqLwLo2xoRzjumNz5O7iIxMXvp0mWen/KWf8sH?=
- =?us-ascii?Q?k7N6/K5ya0nAT9tmQZ1S+vXkYfK7r0mz46IwnshizvCt4zzD5/nve8QEDJ9x?=
- =?us-ascii?Q?ImoIYDZxmpwJj3ltY3Tm0FYYhwNMgt0Dyj9d19EqOHYguSX5fyw9s2uI5m/A?=
- =?us-ascii?Q?hluZlC9Xeu0deRAirq0cc751hEwfiKlcmdGXrLbKcxVzIZORJfv5KbS3alcw?=
- =?us-ascii?Q?J/hNTjzlA3RWY46p2XtZUZRg1hlfCO1/4qUFn8srECz0qtItDcIZag97Fff3?=
- =?us-ascii?Q?Cp6/N4u5jesGnjEg8OFlyMbmmZGiwEko2GcD+YVU+kQBOlP362i//C8lEA1c?=
- =?us-ascii?Q?wLEGt9rDh2C+UKBAaPqaiO2F2pTXJrcqG3jVlV+UiBbCCs/wL4LCygxRfcl7?=
- =?us-ascii?Q?oWbSPiudNB0uDyCHP119GQgeAhZF1jtCf+CQ//4UIk7tsh1Gtl3TpZ3bWYF+?=
- =?us-ascii?Q?BIgN911BT1TsNailGusg0xZfxSqIlSSyXCIGSR7w5CM4lcF7blQZfuIUTO65?=
- =?us-ascii?Q?uA2i9NKGIzkM3Eh27H8XXLsd5cnmW6J0S7Gqh7Cn7U/DL9mKrGl9f0jHHfRP?=
- =?us-ascii?Q?ET6xNkcY9+FDF3VJXO/Fy5wn0hpltxOhpxYCsInmiegsKJU//Kc0e8LgYtr6?=
- =?us-ascii?Q?833Bz8gx6+CCetg98apFLnASV9nb2tDu5xAf4cJUad4knNQO9JAS2zCdamsR?=
- =?us-ascii?Q?7EPGKjrOTnFk0bTR+0hyUwy9pYVKN0dYMlHEJlBkGx2FRLG+sInbvcXQQNWr?=
- =?us-ascii?Q?zkObkrL8K15z96EEVntrO9BVcfCyE75tb4ZBwjI+zXhAiYY4qifYdA8+Tsnr?=
- =?us-ascii?Q?n8RE3VWDeRbA1F8P7Wd2OlEwlUjiTkkCbldM1PUDU9d0ajSRc2KZM8GeUW0u?=
- =?us-ascii?Q?GMxw2iDAK2lIJSouWRlM7DIDS5WG7g9PwbUrFWjrtUkySKpnITo41VTihZvi?=
- =?us-ascii?Q?nZvHqJf5Ob0tvZL1S7U0arHfl1vh06jaFQ/ZZ+Ihejehk6TgTIy/MOehL1VQ?=
- =?us-ascii?Q?tS02yqfZalGv9/vD7blaRBvsh6XtACzPjUUgB57lJpA680MnPviAd2TsOwTT?=
- =?us-ascii?Q?ueINH3VW1+FjQBD1QIg6k0wvSdd5luj7V5bZOBxEpkYFF8Jtci/ketMQ6aoy?=
- =?us-ascii?Q?k9YpM1zo3fDkD0tV3D5Z4biI0xKSszApoONYVKE9E7dbSASIj/Uhib9cXAIr?=
- =?us-ascii?Q?ASdFLBiVrswUT2zhCcJBxNaj7caWHyvJCsdmMBTrj7fA0uxk/+1UBWtcv3mF?=
- =?us-ascii?Q?Yjn9k7c6MCbNL6atlWOAdoFlmNMIkG4cqwNL3yv8RFiOQ2C7C4jtf9UdpkA8?=
- =?us-ascii?Q?jkqxlXRiIuu3J2RQfmxg8xT0SVCAgQtcXrOtcLEQveqBLsa6fy/wnzi0IgHU?=
- =?us-ascii?Q?ApVuSykSPIoEv8Mq8ZbNCahSUCZyLh9W/aPZbZzVaF3bDWXjLAj2ahQLsaCu?=
- =?us-ascii?Q?GyYnXCKhNqAqihZiH1q6rZJNhNAxFsZ5M8hm2BnxQDLNEodjdZ6+Ak7/twLy?=
- =?us-ascii?Q?3ULd3vguQJhnxln7fcC0uvlfjoZ03Mc1lHRpO/UkEm842EqE5TQ2vCQm10hc?=
- =?us-ascii?Q?fm7Mqd8KVfcjKNhyRhX/LW21TRt1tf0=3D?=
-X-Exchange-RoutingPolicyChecked: Rnjgn1rUloY+HWcZS9lkbfU4/dfkGGlEj6OOxgpVQu1AZddCeztv53VH23XOIdtzwVuA0JeLjhHzO6aLnIu1mWCVylNPmPkqotYjbnqTZpTawcDSr4WxHdE9nC6rf4JUT0EH7EEzpRsYwazZJtln/iYMT7z0Ea6hDdEb3YgSqUke68yusLn1p7UezBlvVUKNG98AYQhX68By996LMD6qId2dFIAiAGG49tP0YsiIEdLymRKqZeMoFS3hF9jQm2tcBLnGBwcXpFPB7QIYa9AOpJTmjc5nF0BMHAHF+lhb/2xvtsJ/QDpU9mybkxW2S0s2XaOH/zo96KoigJxJdm1ing==
-X-OriginatorOrg: nutanix.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 60f04e51-d6a0-4f92-b24f-08df554187a0
-X-MS-Exchange-CrossTenant-AuthSource: SA2PR02MB7564.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 15:40:04.8047 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bb047546-786f-4de1-bd75-24e5b6f79043
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: lArvQPGSNqt1dwT02kkF9ySR2gfyPaTFYsXuRQYYO7Of2anHECR5mRyRjbr3Tsr8DK7crjmLQODJk00CHlE/1JP1wylHPsTwvgVq0Q9pqas=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA0PR02MB7337
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA1NSBTYWx0ZWRfX+dosMunGuzJD
- 33gK0EEC6i9vFNN70XidZ4g1D6sEFeAwMMbLR2D9pzGVIkHq/sODqdAybHyYMG8WDZNDHj2r/ns
- c6gtNMSXNRmC4iXj9UIWOMFRdS781bI=
-X-Authority-Analysis: v=2.4 cv=WtC+otfv c=1 sm=1 tr=0 ts=6b1824dc cx=c_pps
- a=7KKYEoKmDP67vAiH5G4Tpg==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
- a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
- a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10 a=0kUYKlekyDsA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=VofLwUrZ8Iiv6rRUPXIb:22 a=y4UcunY2MAxhM4LwGdWI:22
- a=20KFwNOVAAAA:8 a=64Cc0HZtAAAA:8 a=r_Fqgtqli0WgsByMkrEA:9
-X-Proofpoint-GUID: swYcbx36N7ymgcpZCw4ppmHNLLHSF_KX
-X-Proofpoint-ORIG-GUID: swYcbx36N7ymgcpZCw4ppmHNLLHSF_KX
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA1NSBTYWx0ZWRfX3X3L8SoeUF2Y
- eLmh4lXuEjkLbStVEgjYa01DyL8V1J/2HsF6N2hlZSYYkkOfxB8EInQs2IoX9YUTKM14ZmfYbO5
- jVKxJCdjKyz2VFRet2cF+5Vl7t1RKzo8Ab++GC3ABquPEtg1s69fpog+YJrZxirOcwNV++JGjqo
- 97rIbaHyzFsFrnwg3+ForaLoO8S+JL+hmKhSh0++baG+pSBBZ62gHKh8kNA3d6q5kdGrhui7QiT
- bbYBPzp3QwEbTp4hSmq2ei0Z+pTJAT1AyIMrpJOf+utu7iTOeEVEQGYqGrer205IhREWvfqf9uo
- +HTTKHM128Nk29HpW8haFrZYCajwpSN4RNvYeA10uGShmU9Q2X2QKilcSK6Bmaq+O9Ltboli5Lc
- 2bysBZ2LI+xPTvAAtVA9V7ItNoqq1YHtlsVWa+XviC3LZFNR854wPiVwPnO/to694tX+rvHuCBl
- TLy7UvwkctfpczOeNGQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_01,2026-12-08_02,2025-10-01_01
-X-Proofpoint-Spam-Reason: safe
-Received-SPF: pass client-ip=148.163.151.68;
- envelope-from=khushit.shah@nutanix.com; helo=mx0a-002c1b01.pphosted.com
-X-Spam_score_int: -35
-X-Spam_score: -3.6
-X-Spam_bar: ---
-X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.838,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Received-SPF: pass client-ip=46.23.81.152; envelope-from=outgoing@sr.ht;
+ helo=mail-a.sr.ht
+X-Spam_score_int: 17
+X-Spam_score: 1.7
+X-Spam_bar: +
+X-Spam_report: (1.7 / 5.0 requ) BAYES_00=-1.9, DATE_IN_PAST_96_XX=3.405,
+ DKIM_INVALID=0.1, DKIM_SIGNED=0.1, RCVD_IN_DNSWL_NONE=-0.0001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -183,66 +66,305 @@ List-Post: <mailto:qemu-devel@nongnu.org>
 List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
+Reply-To: ~mohammadodeh <Mohammad.Odeh@exalt.ps>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DATE_IN_PAST_96_XX,
+	DKIM_INVALID,DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Allow expansion of the new KVM-only named CPU models through the
-cpu-model-expansion QMP query.
+From: Mohammad Odeh <mohammad.odeh@exalt.ps>
 
-Reviewed-by: Eric Auger <eric.auger@redhat.com>
-Signed-off-by: Khushit Shah <khushit.shah@nutanix.com>
+Keep 40 EXTI lines on L4x5 and expose line 40 on the L496.
+Route the new I2C4 wakeup input to NVIC IRQ 83.
+
+Signed-off-by: Mohammad Odeh <mohammad.odeh@exalt.ps>
 ---
- target/arm/arm-qmp-cmds.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ hw/arm/stm32l4x5_soc.c           | 11 ++++--
+ hw/misc/stm32l4x5_exti.c         | 68 ++++++++++++++++++++------------
+ include/hw/arm/stm32l4x5_soc.h   |  1 +
+ include/hw/misc/stm32l4x5_exti.h |  6 ++-
+ 4 files changed, 55 insertions(+), 31 deletions(-)
 
-diff --git a/target/arm/arm-qmp-cmds.c b/target/arm/arm-qmp-cmds.c
-index d5b7e9b9f2..9b24bde450 100644
---- a/target/arm/arm-qmp-cmds.c
-+++ b/target/arm/arm-qmp-cmds.c
-@@ -35,6 +35,7 @@
- #include "qobject/qnum.h"
- #include "qom/qom-qobject.h"
- #include "cpu.h"
-+#include "cpu-models.h"
- 
- static GICCapability *gic_cap_new(int version)
- {
-@@ -133,6 +134,7 @@ qmp_query_arm_cpu_model_expansion(CpuModelExpansionType type,
-     const char *name;
-     int fdarray[3];
-     int fd = -1;
-+    bool named_model = (arm_find_model(model->name) != NULL);
-     int i;
- 
-     if (type != CPU_MODEL_EXPANSION_TYPE_FULL) {
-@@ -145,6 +147,11 @@ qmp_query_arm_cpu_model_expansion(CpuModelExpansionType type,
-         return NULL;
+diff --git a/hw/arm/stm32l4x5_soc.c b/hw/arm/stm32l4x5_soc.c
+index 4a01b47aee..2052521a25 100644
+--- a/hw/arm/stm32l4x5_soc.c
++++ b/hw/arm/stm32l4x5_soc.c
+@@ -40,14 +40,13 @@
+ #define EXTI_ADDR 0x40010400
+ #define SYSCFG_ADDR 0x40010000
+=20
+-#define NUM_EXTI_IRQ 40
+ /* Match exti line connections with their CPU IRQ number */
+ /* See Vector Table (Reference Manual p.396) */
+ /*
+  * Some IRQs are connected to the same CPU IRQ (denoted by -1)
+  * and require an intermediary OR gate to function correctly.
+  */
+-static const int exti_irq[NUM_EXTI_IRQ] =3D {
++static const int exti_irq[STM32L4X6_EXTI_NUM_LINES] =3D {
+     6,                      /* GPIO[0]                 */
+     7,                      /* GPIO[1]                 */
+     8,                      /* GPIO[2]                 */
+@@ -74,7 +73,8 @@ static const int exti_irq[NUM_EXTI_IRQ] =3D {
+     66,                     /* LPTIM2, Direct          */
+     76,                     /* SWPMI1 wakeup, Direct   */
+     -1, -1, -1, -1,         /* PVM[1..4] OR gate 1     */
+-    78                      /* LCD wakeup, Direct      */
++    78,                     /* LCD wakeup, Direct      */
++    83,                     /* I2C4 wakeup, Direct     */
+ };
+ #define RCC_BASE_ADDRESS 0x40021000
+ #define RCC_IRQ 5
+@@ -281,6 +281,7 @@ static void stm32l4x5_soc_realize(DeviceState *dev_soc, E=
+rror **errp)
+=20
+     /* EXTI device */
+     busdev =3D SYS_BUS_DEVICE(&s->exti);
++    qdev_prop_set_uint32(DEVICE(&s->exti), "num-lines", sc->num_exti_lines);
+     if (!sysbus_realize(busdev, errp)) {
+         return;
      }
- 
-+    if (!kvm_enabled() && named_model) {
-+        error_setg(errp, "The CPU type '%s' requires KVM", model->name);
-+        return NULL;
-+    }
+@@ -317,7 +318,7 @@ static void stm32l4x5_soc_realize(DeviceState *dev_soc, E=
+rror **errp)
+     }
+=20
+     /* IRQs that don't require fan-in */
+-    for (unsigned i =3D 0; i < NUM_EXTI_IRQ; i++) {
++    for (unsigned i =3D 0; i < sc->num_exti_lines; i++) {
+         if (exti_irq[i] !=3D -1) {
+             sysbus_connect_irq(busdev, i,
+                                qdev_get_gpio_in(armv7m, exti_irq[i]));
+@@ -477,6 +478,7 @@ static void stm32l4x5_soc_class_init(ObjectClass *klass, =
+const void *data)
+     ssc->sram1_size =3D 96 * KiB;
+     ssc->sram2_size =3D 32 * KiB;
+     ssc->num_gpio_ports =3D STM32L4X5_NUM_GPIO_PORTS;
++    ssc->num_exti_lines =3D STM32L4X5_EXTI_NUM_LINES;
+ }
+=20
+ static void stm32l4x5xc_soc_class_init(ObjectClass *oc, const void *data)
+@@ -509,6 +511,7 @@ static void stm32l496xg_soc_class_init(ObjectClass *oc, c=
+onst void *data)
+     ssc->sram2_size =3D 64 * KiB;
+     ssc->sram2_alias_addr =3D 0x20040000;
+     ssc->num_gpio_ports =3D STM32L4X6_NUM_GPIO_PORTS;
++    ssc->num_exti_lines =3D STM32L4X6_EXTI_NUM_LINES;
+ }
+=20
+ static const TypeInfo stm32l4x5_soc_types[] =3D {
+diff --git a/hw/misc/stm32l4x5_exti.c b/hw/misc/stm32l4x5_exti.c
+index 8de4568de7..5d1b8d8422 100644
+--- a/hw/misc/stm32l4x5_exti.c
++++ b/hw/misc/stm32l4x5_exti.c
+@@ -24,8 +24,10 @@
+=20
+ #include "qemu/osdep.h"
+ #include "qemu/log.h"
++#include "qapi/error.h"
+ #include "trace.h"
+ #include "hw/core/irq.h"
++#include "hw/core/qdev-properties.h"
+ #include "migration/vmstate.h"
+ #include "hw/misc/stm32l4x5_exti.h"
+=20
+@@ -43,17 +45,11 @@
+ #define EXTI_PR2    0x34
+=20
+ #define EXTI_MAX_IRQ_PER_BANK 32
+-#define EXTI_IRQS_BANK0  32
+-#define EXTI_IRQS_BANK1  8
+-
+-static const unsigned irqs_per_bank[EXTI_NUM_REGISTER] =3D {
+-    EXTI_IRQS_BANK0,
+-    EXTI_IRQS_BANK1,
+-};
+=20
+ static const uint32_t exti_romask[EXTI_NUM_REGISTER] =3D {
+     0xff820000, /* 0b11111111_10000010_00000000_00000000 */
+-    0x00000087, /* 0b00000000_00000000_00000000_10000111 */
++    /* Bit 8 is EXTI40, the I2C4 wakeup line on L496. */
++    0x00000187, /* 0b00000000_00000000_00000001_10000111 */
+ };
+=20
+ static unsigned regbank_index_by_irq(unsigned irq)
+@@ -66,14 +62,19 @@ static unsigned regbank_index_by_addr(hwaddr addr)
+     return addr >=3D EXTI_IMR2 ? 1 : 0;
+ }
+=20
+-static unsigned valid_mask(unsigned bank)
++static unsigned lines_in_bank(const Stm32l4x5ExtiState *s, unsigned bank)
++{
++    return bank ? s->num_lines - EXTI_MAX_IRQ_PER_BANK : EXTI_MAX_IRQ_PER_BA=
+NK;
++}
 +
-     oc = cpu_class_by_name(TYPE_ARM_CPU, model->name);
-     if (!oc) {
-         error_setg(errp, "The CPU type '%s' is not a recognized ARM CPU type",
-@@ -158,6 +165,8 @@ qmp_query_arm_cpu_model_expansion(CpuModelExpansionType type,
-         if (!strcmp(model->name, "host") || !strcmp(model->name, "max")) {
-             /* These are kvmarm's recommended cpu types */
-             supported = true;
-+        } else if (named_model) {
-+            supported = true;
-         } else if (current_machine->cpu_type) {
-             const char *cpu_type = current_machine->cpu_type;
-             int len = strlen(cpu_type) - strlen(ARM_CPU_TYPE_SUFFIX);
--- 
-2.50.1 (Apple Git-155)
++static unsigned valid_mask(const Stm32l4x5ExtiState *s, unsigned bank)
+ {
+-    return MAKE_64BIT_MASK(0, irqs_per_bank[bank]);
++    return MAKE_64BIT_MASK(0, lines_in_bank(s, bank));
+ }
+=20
+-static unsigned configurable_mask(unsigned bank)
++static unsigned configurable_mask(const Stm32l4x5ExtiState *s, unsigned bank)
+ {
+-    return valid_mask(bank) & ~exti_romask[bank];
++    return valid_mask(s, bank) & ~exti_romask[bank];
+ }
+=20
+ static void stm32l4x5_exti_reset_hold(Object *obj, ResetType type)
+@@ -81,7 +82,7 @@ static void stm32l4x5_exti_reset_hold(Object *obj, ResetTyp=
+e type)
+     Stm32l4x5ExtiState *s =3D STM32L4X5_EXTI(obj);
+=20
+     for (unsigned bank =3D 0; bank < EXTI_NUM_REGISTER; bank++) {
+-        s->imr[bank] =3D exti_romask[bank];
++        s->imr[bank] =3D exti_romask[bank] & valid_mask(s, bank);
+         s->emr[bank] =3D 0x00000000;
+         s->rtsr[bank] =3D 0x00000000;
+         s->ftsr[bank] =3D 0x00000000;
+@@ -184,28 +185,28 @@ static void stm32l4x5_exti_write(void *opaque, hwaddr a=
+ddr,
+     switch (addr) {
+     case EXTI_IMR1:
+     case EXTI_IMR2:
+-        s->imr[bank] =3D val64 & valid_mask(bank);
++        s->imr[bank] =3D val64 & valid_mask(s, bank);
+         return;
+     case EXTI_EMR1:
+     case EXTI_EMR2:
+-        s->emr[bank] =3D val64 & valid_mask(bank);
++        s->emr[bank] =3D val64 & valid_mask(s, bank);
+         return;
+     case EXTI_RTSR1:
+     case EXTI_RTSR2:
+-        s->rtsr[bank] =3D val64 & configurable_mask(bank);
++        s->rtsr[bank] =3D val64 & configurable_mask(s, bank);
+         return;
+     case EXTI_FTSR1:
+     case EXTI_FTSR2:
+-        s->ftsr[bank] =3D val64 & configurable_mask(bank);
++        s->ftsr[bank] =3D val64 & configurable_mask(s, bank);
+         return;
+     case EXTI_SWIER1:
+     case EXTI_SWIER2: {
+-        const uint32_t set =3D val64 & configurable_mask(bank);
++        const uint32_t set =3D val64 & configurable_mask(s, bank);
+         const uint32_t pend =3D set & ~s->swier[bank] & s->imr[bank] &
+                               ~s->pr[bank];
+         s->swier[bank] =3D set;
+         s->pr[bank] |=3D pend;
+-        for (unsigned i =3D 0; i < irqs_per_bank[bank]; i++) {
++        for (unsigned i =3D 0; i < lines_in_bank(s, bank); i++) {
+             if (extract32(pend, i, 1)) {
+                 qemu_irq_pulse(s->irq[i + 32 * bank]);
+             }
+@@ -214,7 +215,8 @@ static void stm32l4x5_exti_write(void *opaque, hwaddr add=
+r,
+     }
+     case EXTI_PR1:
+     case EXTI_PR2: {
+-        const uint32_t cleared =3D s->pr[bank] & val64 & configurable_mask(b=
+ank);
++        const uint32_t cleared =3D s->pr[bank] & val64 &
++                                 configurable_mask(s, bank);
+         /* This bit is cleared by writing a 1 to it */
+         s->pr[bank] &=3D ~cleared;
+         /* Software triggered interrupts are cleared as well */
+@@ -244,17 +246,31 @@ static void stm32l4x5_exti_init(Object *obj)
+ {
+     Stm32l4x5ExtiState *s =3D STM32L4X5_EXTI(obj);
+=20
+-    for (size_t i =3D 0; i < EXTI_NUM_LINES; i++) {
+-        sysbus_init_irq(SYS_BUS_DEVICE(obj), &s->irq[i]);
+-    }
+-
+     memory_region_init_io(&s->mmio, obj, &stm32l4x5_exti_ops, s,
+                           TYPE_STM32L4X5_EXTI, 0x400);
+     sysbus_init_mmio(SYS_BUS_DEVICE(obj), &s->mmio);
++}
+=20
+-    qdev_init_gpio_in(DEVICE(obj), stm32l4x5_exti_set_irq, EXTI_NUM_LINES);
++static void stm32l4x5_exti_realize(DeviceState *dev, Error **errp)
++{
++    Stm32l4x5ExtiState *s =3D STM32L4X5_EXTI(dev);
++
++    if (s->num_lines < STM32L4X5_EXTI_NUM_LINES ||
++        s->num_lines > STM32L4X6_EXTI_NUM_LINES) {
++        error_setg(errp, "EXTI: invalid line count %" PRIu32, s->num_lines);
++        return;
++    }
++    for (size_t i =3D 0; i < s->num_lines; i++) {
++        sysbus_init_irq(SYS_BUS_DEVICE(dev), &s->irq[i]);
++    }
++    qdev_init_gpio_in(dev, stm32l4x5_exti_set_irq, s->num_lines);
+ }
+=20
++static const Property stm32l4x5_exti_properties[] =3D {
++    DEFINE_PROP_UINT32("num-lines", Stm32l4x5ExtiState, num_lines,
++                       STM32L4X5_EXTI_NUM_LINES),
++};
++
+ static const VMStateDescription vmstate_stm32l4x5_exti =3D {
+     .name =3D TYPE_STM32L4X5_EXTI,
+     .version_id =3D 2,
+@@ -277,6 +293,8 @@ static void stm32l4x5_exti_class_init(ObjectClass *klass,=
+ const void *data)
+     ResettableClass *rc =3D RESETTABLE_CLASS(klass);
+=20
+     dc->vmsd =3D &vmstate_stm32l4x5_exti;
++    dc->realize =3D stm32l4x5_exti_realize;
++    device_class_set_props(dc, stm32l4x5_exti_properties);
+     rc->phases.hold =3D stm32l4x5_exti_reset_hold;
+ }
+=20
+diff --git a/include/hw/arm/stm32l4x5_soc.h b/include/hw/arm/stm32l4x5_soc.h
+index bb3f820414..0dcd90125e 100644
+--- a/include/hw/arm/stm32l4x5_soc.h
++++ b/include/hw/arm/stm32l4x5_soc.h
+@@ -77,6 +77,7 @@ struct Stm32l4x5SocClass {
+     size_t sram2_size;
+     hwaddr sram2_alias_addr;
+     uint32_t num_gpio_ports;
++    uint32_t num_exti_lines;
+ };
+=20
+ #endif
+diff --git a/include/hw/misc/stm32l4x5_exti.h b/include/hw/misc/stm32l4x5_ext=
+i.h
+index 543662c7b9..49b6304b67 100644
+--- a/include/hw/misc/stm32l4x5_exti.h
++++ b/include/hw/misc/stm32l4x5_exti.h
+@@ -30,7 +30,8 @@
+ #define TYPE_STM32L4X5_EXTI "stm32l4x5-exti"
+ OBJECT_DECLARE_SIMPLE_TYPE(Stm32l4x5ExtiState, STM32L4X5_EXTI)
+=20
+-#define EXTI_NUM_LINES 40
++#define STM32L4X5_EXTI_NUM_LINES 40
++#define STM32L4X6_EXTI_NUM_LINES 41
+ #define EXTI_NUM_REGISTER 2
+=20
+ struct Stm32l4x5ExtiState {
+@@ -38,6 +39,7 @@ struct Stm32l4x5ExtiState {
+=20
+     MemoryRegion mmio;
+=20
++    uint32_t num_lines;
+     uint32_t imr[EXTI_NUM_REGISTER];
+     uint32_t emr[EXTI_NUM_REGISTER];
+     uint32_t rtsr[EXTI_NUM_REGISTER];
+@@ -47,7 +49,7 @@ struct Stm32l4x5ExtiState {
+=20
+     /* used for edge detection */
+     uint32_t irq_levels[EXTI_NUM_REGISTER];
+-    qemu_irq irq[EXTI_NUM_LINES];
++    qemu_irq irq[STM32L4X6_EXTI_NUM_LINES];
+ };
+=20
+ #endif
+--=20
+2.49.1
 
 
