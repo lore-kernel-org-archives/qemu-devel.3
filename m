@@ -1,36 +1,36 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C138606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6175A606A682
 	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 16:18:48 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYQXX-0002o9-6M; Tue, 01 Dec 2026 11:17:13 -0500
+	id 1xYQYw-0003jX-3c; Tue, 01 Dec 2026 11:18:38 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <outgoing@sr.ht>)
- id 1xYQWd-0002ST-0T; Tue, 01 Dec 2026 11:16:18 -0500
+ id 1xYQWe-0002T8-BC; Tue, 01 Dec 2026 11:16:19 -0500
 Received: from mail-a.sr.ht ([46.23.81.152])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <outgoing@sr.ht>)
- id 1xYQWX-0004oE-0s; Tue, 01 Dec 2026 11:16:12 -0500
-DKIM-Signature: a=rsa-sha256; bh=S2eK+WMOTAf5+nF/dXtW6F7CSNYH/PwBOzjWHSRecIA=; 
+ id 1xYQWY-0004oO-86; Tue, 01 Dec 2026 11:16:15 -0500
+DKIM-Signature: a=rsa-sha256; bh=BBKYcnEvThKVh5Wnx19iFeEN07gd41GMyGvUlxznfU8=; 
  c=simple/simple; d=git.sr.ht;
  h=From:Date:Subject:Reply-to:In-Reply-To:To:Cc; q=dns/txt; s=20240113;
  t=1796141761; v=1;
- b=AsfJsFEQCYR46yqDfjwnDYCQT0vd8rkAG2Xz6zfnJGDQpfAGkkQi3I5eldR93QfginyuQ4sl
- +k451llp5ML/uwfUXiixbpg9bOOPRtwT2BbxRCzjMmsFl3uPIqTcXah8UXEyZJr6U5A3rWd0qwQ
- JQ5/0w2wyNHbqudHw93vy+N/EnbMkDyGR4OuzBDP8nXIqu0ZD/JMWTzdBjnB8ZEjm2hD6ps90Pe
- pcI9EDc9iXDl8NzcbYJ1fErwBsHLSmQjGPk7SGNmKBhbyYrV4J5IdFYexaJmeWPS4HochrK/aKr
- 6+3fvIkmdXW8JN0/7gxHZAypKBkl3WQaMUpLDkJV96O2A==
+ b=dtSX1Z05qemEcwqT6ZAriMnngyWNYgB6IywIBxhL4NNCO1WKE8fNF1THxPqakVaqDy20xvzK
+ WgycLjJhwa1LMUIKqBwd6qA2VyLRD5qQMkpc2Sd1arUaLGxyuvrsiooMrELKZ+55TfJRc1e4IA/
+ b7a4U+QVU965UhiI9TpvlNG30bRMxzEh26NQFjkKskw2fN6uApuKzjP7m8SSseNlIlQaHRwx2RG
+ gQ4jD26x1tooEi7gaxAG6KxHMoak/PEN36dBKYg617W7F1hvfp86ys1qab7qd03qhLDz7ZmaE0E
+ vsHOkra6l5y6UdmggLViyri1/r3zkT76f2SD+olIdvytg==
 Received: from git.sr.ht (unknown [46.23.81.155])
- by mail-a.sr.ht (Postfix) with ESMTPSA id 9474523122;
+ by mail-a.sr.ht (Postfix) with ESMTPSA id C1ECF23129;
  Tue, 01 Dec 2026 16:16:01 +0000 (UTC)
 From: ~mohammadodeh <mohammadodeh@git.sr.ht>
 Date: Sun, 27 Sep 2026 10:32:38 +0300
-Subject: [PATCH qemu v2 5/7] hw/arm: Add GPIOI to the STM32L496 SoC
-Message-ID: <179614176044.3824.11954491795752883939-5@git.sr.ht>
+Subject: [PATCH qemu v2 7/7] tests/qtest: Cover STM32L496G-DISCO hardware
+Message-ID: <179614176044.3824.11954491795752883939-7@git.sr.ht>
 X-Mailer: git.sr.ht
 In-Reply-To: <179614176044.3824.11954491795752883939-0@git.sr.ht>
 To: qemu-devel@nongnu.org
@@ -77,391 +77,888 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Mohammad Odeh <mohammad.odeh@exalt.ps>
 
-Select the GPIO port count per SoC. Create the GPIOI clock and
-route port I through SYSCFG only on the L496.
+Exercise QuadSPI transfers and migration, the SRAM2 alias, GPIOI,
+and EXTI40.
 
 Signed-off-by: Mohammad Odeh <mohammad.odeh@exalt.ps>
 ---
- hw/arm/stm32l4x5_soc.c                    | 33 +++++++++++--------
- hw/misc/stm32l4x5_rcc.c                   | 40 +++++++++++++++--------
- hw/misc/stm32l4x5_syscfg.c                | 19 +++++++++--
- include/hw/arm/stm32l4x5_soc.h            |  3 +-
- include/hw/gpio/stm32l4x5_gpio.h          |  3 +-
- include/hw/misc/stm32l4x5_rcc.h           |  4 +++
- include/hw/misc/stm32l4x5_rcc_internals.h |  9 ++++-
- include/hw/misc/stm32l4x5_syscfg.h        |  1 +
- 8 files changed, 80 insertions(+), 32 deletions(-)
+ MAINTAINERS                         |   1 +
+ tests/qtest/meson.build             |   1 +
+ tests/qtest/stm32l496g-disco-test.c | 814 ++++++++++++++++++++++++++++
+ 3 files changed, 816 insertions(+)
+ create mode 100644 tests/qtest/stm32l496g-disco-test.c
 
-diff --git a/hw/arm/stm32l4x5_soc.c b/hw/arm/stm32l4x5_soc.c
-index 249001121d..4a01b47aee 100644
---- a/hw/arm/stm32l4x5_soc.c
-+++ b/hw/arm/stm32l4x5_soc.c
-@@ -111,7 +111,7 @@ static const struct {
-     uint32_t moder_reset;
-     uint32_t ospeedr_reset;
-     uint32_t pupdr_reset;
--} stm32l4x5_gpio_cfg[NUM_GPIOS] =3D {
-+} stm32l4x5_gpio_cfg[STM32L4X6_NUM_GPIO_PORTS] =3D {
-     { 0x48000000, 0xABFFFFFF, 0x0C000000, 0x64000000 },
-     { 0x48000400, 0xFFFFFEBF, 0x00000000, 0x00000100 },
-     { 0x48000800, 0xFFFFFFFF, 0x00000000, 0x00000000 },
-@@ -120,6 +120,7 @@ static const struct {
-     { 0x48001400, 0xFFFFFFFF, 0x00000000, 0x00000000 },
-     { 0x48001800, 0xFFFFFFFF, 0x00000000, 0x00000000 },
-     { 0x48001C00, 0x0000000F, 0x00000000, 0x00000000 },
-+    { 0x48002000, 0x00FFFFFF, 0x00000000, 0x00000000 },
- };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 7e114f0698..cb1cad7f5c 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -1129,6 +1129,7 @@ L: qemu-arm@nongnu.org
+ S: Maintained
+ F: hw/arm/stm32l496g-disco.c
+ F: docs/system/arm/stm32l496g-disco.rst
++F: tests/qtest/stm32l496g-disco-test.c
 =20
- static const hwaddr usart_addr[] =3D {
-@@ -137,6 +138,7 @@ static const hwaddr uart_addr[] =3D {
- static void stm32l4x5_soc_initfn(Object *obj)
- {
-     Stm32l4x5SocState *s =3D STM32L4X5_SOC(obj);
-+    const Stm32l4x5SocClass *sc =3D STM32L4X5_SOC_GET_CLASS(obj);
-=20
-     object_initialize_child(obj, "exti", &s->exti, TYPE_STM32L4X5_EXTI);
-     for (unsigned i =3D 0; i < NUM_EXTI_OR_GATES; i++) {
-@@ -148,7 +150,7 @@ static void stm32l4x5_soc_initfn(Object *obj)
-     object_initialize_child(obj, "quadspi", &s->quadspi,
-                             TYPE_STM32L4X5_QUADSPI);
-=20
--    for (unsigned i =3D 0; i < NUM_GPIOS; i++) {
-+    for (unsigned i =3D 0; i < sc->num_gpio_ports; i++) {
-         g_autofree char *name =3D g_strdup_printf("gpio%c", 'a' + i);
-         object_initialize_child(obj, name, &s->gpio[i], TYPE_STM32L4X5_GPIO);
-     }
-@@ -223,8 +225,18 @@ static void stm32l4x5_soc_realize(DeviceState *dev_soc, =
-Error **errp)
-         return;
-     }
-=20
-+    /* Realize RCC before GPIOs so the optional GPIOI clock is available. */
-+    qdev_prop_set_bit(DEVICE(&s->rcc), "has-gpioi",
-+                      sc->num_gpio_ports =3D=3D STM32L4X6_NUM_GPIO_PORTS);
-+    busdev =3D SYS_BUS_DEVICE(&s->rcc);
-+    if (!sysbus_realize(busdev, errp)) {
-+        return;
-+    }
-+    sysbus_mmio_map(busdev, 0, RCC_BASE_ADDRESS);
-+    sysbus_connect_irq(busdev, 0, qdev_get_gpio_in(armv7m, RCC_IRQ));
+ STM32VLDISCOVERY
+ M: Alexandre Iooss <erdnaxe@crans.org>
+diff --git a/tests/qtest/meson.build b/tests/qtest/meson.build
+index 7994696086..29febd1a08 100644
+--- a/tests/qtest/meson.build
++++ b/tests/qtest/meson.build
+@@ -271,6 +271,7 @@ qtests_arm =3D \
+   (config_all_devices.has_key('CONFIG_VEXPRESS') ? ['test-arm-mptimer'] : []=
+) + \
+   (config_all_devices.has_key('CONFIG_MICROBIT') ? ['microbit-test'] : []) +=
+ \
+   (config_all_devices.has_key('CONFIG_STM32L4X5_SOC') ? qtests_stm32l4x5 : [=
+]) + \
++  (config_all_devices.has_key('CONFIG_STM32L496G_DISCO') ? ['stm32l496g-disc=
+o-test'] : []) + \
+   (config_all_devices.has_key('CONFIG_FSI_APB2OPB_ASPEED') ? ['aspeed_fsi-te=
+st'] : []) + \
+   (config_all_devices.has_key('CONFIG_CAN_FLEXCAN') ? ['flexcan-test'] : [])=
+ + \
+   (config_all_devices.has_key('CONFIG_STM32L4X5_SOC') and
+diff --git a/tests/qtest/stm32l496g-disco-test.c b/tests/qtest/stm32l496g-dis=
+co-test.c
+new file mode 100644
+index 0000000000..5dd00b9645
+--- /dev/null
++++ b/tests/qtest/stm32l496g-disco-test.c
+@@ -0,0 +1,814 @@
++/*
++ * QTest testcase for the STM32L496G-DISCO machine
++ *
++ * Copyright (c) 2026 EXALT Technologies
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
 +
-     /* GPIOs */
--    for (unsigned i =3D 0; i < NUM_GPIOS; i++) {
-+    for (unsigned i =3D 0; i < sc->num_gpio_ports; i++) {
-         g_autofree char *name =3D g_strdup_printf("%c", 'A' + i);
-         dev =3D DEVICE(&s->gpio[i]);
-         qdev_prop_set_string(dev, "name", name);
-@@ -247,6 +259,8 @@ static void stm32l4x5_soc_realize(DeviceState *dev_soc, E=
-rror **errp)
-=20
-     /* System configuration controller */
-     busdev =3D SYS_BUS_DEVICE(&s->syscfg);
-+    qdev_prop_set_uint32(DEVICE(&s->syscfg), "num-gpio-ports",
-+                         sc->num_gpio_ports);
-     qdev_connect_clock_in(DEVICE(&s->syscfg), "clk",
-         qdev_get_clock_out(DEVICE(&(s->rcc)), "syscfg-out"));
-     if (!sysbus_realize(busdev, errp)) {
-@@ -254,7 +268,7 @@ static void stm32l4x5_soc_realize(DeviceState *dev_soc, E=
-rror **errp)
-     }
-     sysbus_mmio_map(busdev, 0, SYSCFG_ADDR);
-=20
--    for (unsigned i =3D 0; i < NUM_GPIOS; i++) {
-+    for (unsigned i =3D 0; i < sc->num_gpio_ports; i++) {
-         for (unsigned j =3D 0; j < GPIO_NUM_PINS; j++) {
-             pin_index =3D GPIO_NUM_PINS * i + j;
-             qdev_connect_gpio_out(DEVICE(&s->gpio[i]), j,
-@@ -316,14 +330,6 @@ static void stm32l4x5_soc_realize(DeviceState *dev_soc, =
-Error **errp)
-                               qdev_get_gpio_in(DEVICE(&s->exti), i));
-     }
-=20
--    /* RCC device */
--    busdev =3D SYS_BUS_DEVICE(&s->rcc);
--    if (!sysbus_realize(busdev, errp)) {
--        return;
--    }
--    sysbus_mmio_map(busdev, 0, RCC_BASE_ADDRESS);
--    sysbus_connect_irq(busdev, 0, qdev_get_gpio_in(armv7m, RCC_IRQ));
--
-     /* QuadSPI controller */
-     dev =3D DEVICE(&s->quadspi);
-     qdev_connect_clock_in(dev, "clk",
-@@ -447,7 +453,6 @@ static void stm32l4x5_soc_realize(DeviceState *dev_soc, E=
-rror **errp)
-     /* RESERVED:    0x40024400, 0x7FDBC00 */
-=20
-     /* AHB2 BUS */
--    /* RESERVED:    0x48002000, 0x7FDBC00 */
-     create_unimplemented_device("OTG_FS",    0x50000000, 0x40000);
-     create_unimplemented_device("ADC",       0x50040000, 0x400);
-     /* RESERVED:    0x50040400, 0x20400 */
-@@ -471,6 +476,7 @@ static void stm32l4x5_soc_class_init(ObjectClass *klass, =
-const void *data)
-=20
-     ssc->sram1_size =3D 96 * KiB;
-     ssc->sram2_size =3D 32 * KiB;
-+    ssc->num_gpio_ports =3D STM32L4X5_NUM_GPIO_PORTS;
- }
-=20
- static void stm32l4x5xc_soc_class_init(ObjectClass *oc, const void *data)
-@@ -502,6 +508,7 @@ static void stm32l496xg_soc_class_init(ObjectClass *oc, c=
-onst void *data)
-     ssc->sram1_size =3D 256 * KiB;
-     ssc->sram2_size =3D 64 * KiB;
-     ssc->sram2_alias_addr =3D 0x20040000;
-+    ssc->num_gpio_ports =3D STM32L4X6_NUM_GPIO_PORTS;
- }
-=20
- static const TypeInfo stm32l4x5_soc_types[] =3D {
-diff --git a/hw/misc/stm32l4x5_rcc.c b/hw/misc/stm32l4x5_rcc.c
-index 8509587134..a65538856f 100644
---- a/hw/misc/stm32l4x5_rcc.c
-+++ b/hw/misc/stm32l4x5_rcc.c
-@@ -643,7 +643,9 @@ static void rcc_update_ahb2enr(Stm32l4x5RccState *s)
-     /* DCMIEN: reserved for STM32L475xx */
-     AHB2ENR_SET_ENABLE(ADC);
-     AHB2ENR_SET_ENABLE(OTGFS);
--    /* GPIOIEN: reserved for STM32L475xx */
-+    if (s->has_gpioi) {
-+        AHB2ENR_SET_ENABLE(GPIOI);
-+    }
-     AHB2ENR_SET_ENABLE(GPIOA);
-     AHB2ENR_SET_ENABLE(GPIOB);
-     AHB2ENR_SET_ENABLE(GPIOC);
-@@ -1254,6 +1256,21 @@ static const ClockPortInitArray stm32l4x5_rcc_clocks =
-=3D {
- };
-=20
-=20
-+static void rcc_init_clock_mux(Stm32l4x5RccState *s, RccClockMux id)
++#include "qemu/osdep.h"
++#include "qemu/bitops.h"
++#include "qobject/qdict.h"
++#include "stm32l4x5.h"
++
++#define GPIOI_MODER 0x48002000
++#define GPIOI_IDR 0x48002010
++#define SYSCFG_EXTICR1 0x40010008
++#define EXTI_IMR1 0x40010400
++#define EXTI_RTSR1 0x40010408
++#define EXTI_PR1 0x40010414
++#define EXTI_IMR2 0x40010420
++#define EXTI_RTSR2 0x40010428
++#define EXTI_SWIER2 0x40010430
++#define NVIC_ICTR 0xe000e004
++#define NVIC_ISPR0 0xe000e200
++#define NVIC_ISPR2 0xe000e208
++
++#define EXTI0_IRQ 6
++#define EXTI_I2C4_LINE 40
++#define EXTI_I2C4_BIT BIT(8)
++#define I2C4_EV_BIT BIT(83 - 64)
++#define RCC_GPIOIEN BIT(8)
++#define RCC_SYSCFGEN BIT(0)
++
++#define QUADSPI_BASE 0xa0001000
++
++#define QUADSPI_CR  (QUADSPI_BASE + 0x00)
++#define QUADSPI_DCR (QUADSPI_BASE + 0x04)
++#define QUADSPI_SR  (QUADSPI_BASE + 0x08)
++#define QUADSPI_FCR (QUADSPI_BASE + 0x0c)
++#define QUADSPI_DLR (QUADSPI_BASE + 0x10)
++#define QUADSPI_CCR (QUADSPI_BASE + 0x14)
++#define QUADSPI_AR  (QUADSPI_BASE + 0x18)
++#define QUADSPI_DR  (QUADSPI_BASE + 0x20)
++#define QUADSPI_ABR (QUADSPI_BASE + 0x1c)
++#define DCR_FSIZE(bits) (((bits) - 1) << 16)
++
++#define CR_EN BIT(0)
++#define CR_ABORT BIT(1)
++#define CR_TEIE BIT(16)
++#define CR_FTHRES(bytes) (((bytes) - 1) << 8)
++#define CR_TCIE BIT(17)
++#define CR_FTIE BIT(18)
++
++#define SR_TCF BIT(1)
++#define SR_TEF BIT(0)
++#define SR_FTF BIT(2)
++#define SR_BUSY BIT(5)
++#define SR_FLEVEL(sr) extract32((sr), 8, 5)
++
++#define FCR_CTCF BIT(1)
++
++#define CCR_IMODE_SINGLE         (1 << 8)
++#define CCR_ADMODE_SINGLE        (1 << 10)
++#define CCR_ADSIZE_24BIT         (2 << 12)
++#define CCR_DCYC(cycles)         ((cycles) << 18)
++#define CCR_DMODE_SINGLE         (1 << 24)
++#define CCR_FMODE_INDIRECT_READ  (1 << 26)
++#define CCR_ADMODE_DUAL          (2 << 10)
++#define CCR_ADMODE_QUAD          (3 << 10)
++#define CCR_DMODE_DUAL           (2 << 24)
++#define CCR_DMODE_QUAD           (3 << 24)
++#define CCR_ABMODE_QUAD          (3 << 14)
++#define FCR_ALL                  0x1b
++
++#define CMD_WRITE_ENABLE 0x06
++#define CMD_WRITE_DISABLE 0x04
++#define CMD_WRITE_STATUS  0x01
++#define CMD_READ_STATUS   0x05
++#define CMD_READ          0x03
++#define CMD_PAGE_PROGRAM  0x02
++#define CMD_QUAD_PROGRAM  0x38
++#define CMD_READ_ID       0x9f
++#define CMD_READ_SFDP     0x5a
++
++static QTestState *qts;
++
++static void test_gpioi_exti0(void)
 +{
-+    const char *name =3D CLOCK_MUX_INIT_INFO[id].name;
-+    RccClockMuxState *mux =3D &s->clock_muxes[id];
++    QTestState *s =3D qtest_init("-machine stm32l496g-disco");
++    const char *gpioi =3D "/machine/soc/gpioi";
++    const char *clk =3D "/machine/soc/gpioi/clk";
 +
-+    object_initialize_child(OBJECT(s), name, mux, TYPE_RCC_CLOCK_MUX);
-+    set_clock_mux_init_info(mux, id);
++    g_assert_cmphex(qtest_readl(s, GPIOI_MODER), =3D=3D, 0x00ffffff);
++    g_assert_cmpuint(get_clock_period(s, clk), =3D=3D, 0);
++    qtest_writel(s, RCC_AHB2ENR, RCC_GPIOIEN);
++    g_assert_cmpuint(get_clock_period(s, clk), =3D=3D, SYSCLK_PERIOD);
 +
-+    if (!CLOCK_MUX_INIT_INFO[id].hidden) {
-+        /* Expose the mux output as an RCC output. */
-+        g_autofree char *alias =3D g_strdup_printf("%s-out", name);
-+        qdev_alias_clock(DEVICE(mux), "out", DEVICE(s), alias);
++    qtest_writel(s, RCC_APB2ENR, RCC_SYSCFGEN);
++    qtest_writel(s, GPIOI_MODER, 0x00fffffc);
++    qtest_writel(s, SYSCFG_EXTICR1, 8); /* Select PI0 for EXTI0. */
++    qtest_writel(s, EXTI_IMR1, BIT(0));
++    qtest_writel(s, EXTI_RTSR1, BIT(0));
++    qtest_set_irq_in(s, gpioi, NULL, 0, 1);
++    g_assert_cmphex(qtest_readl(s, GPIOI_IDR) & BIT(0), =3D=3D, BIT(0));
++    g_assert_cmphex(qtest_readl(s, EXTI_PR1), =3D=3D, BIT(0));
++    g_assert_cmphex(qtest_readl(s, NVIC_ISPR0) & BIT(EXTI0_IRQ), =3D=3D,
++                    BIT(EXTI0_IRQ));
++
++    qtest_writel(s, RCC_AHB2ENR, 0);
++    g_assert_cmpuint(get_clock_period(s, clk), =3D=3D, 0);
++    qtest_quit(s);
++}
++
++static void test_exti40(void)
++{
++    QTestState *s =3D qtest_init("-machine stm32l496g-disco");
++
++    /* IRQ 83 is in the third NVIC register group. */
++    g_assert_cmphex(qtest_readl(s, NVIC_ICTR), =3D=3D, 2);
++    g_assert_cmphex(qtest_readl(s, EXTI_IMR2) & EXTI_I2C4_BIT, =3D=3D,
++                    EXTI_I2C4_BIT);
++    qtest_writel(s, EXTI_RTSR2, EXTI_I2C4_BIT);
++    qtest_writel(s, EXTI_SWIER2, EXTI_I2C4_BIT);
++    g_assert_cmphex(qtest_readl(s, EXTI_RTSR2), =3D=3D, 0);
++    g_assert_cmphex(qtest_readl(s, EXTI_SWIER2), =3D=3D, 0);
++    g_assert_cmphex(qtest_readl(s, NVIC_ISPR2), =3D=3D, 0);
++
++    qtest_set_irq_in(s, "/machine/soc/exti", NULL, EXTI_I2C4_LINE, 1);
++    g_assert_cmphex(qtest_readl(s, NVIC_ISPR2), =3D=3D, I2C4_EV_BIT);
++    qtest_set_irq_in(s, "/machine/soc/exti", NULL, EXTI_I2C4_LINE, 0);
++    qtest_quit(s);
++}
++
++static void qspi_command(uint8_t command)
++{
++    qtest_writel(qts, QUADSPI_FCR, FCR_CTCF);
++    qtest_writel(qts, QUADSPI_CCR, CCR_IMODE_SINGLE | command);
++}
++
++static void qspi_start_read(uint8_t command, uint32_t address,
++                            bool address_phase, unsigned int dummy_cycles,
++                            unsigned int length)
++{
++    uint32_t ccr =3D CCR_IMODE_SINGLE | CCR_DMODE_SINGLE |
++                   CCR_FMODE_INDIRECT_READ | command;
++
++    if (address_phase) {
++        ccr |=3D CCR_ADMODE_SINGLE | CCR_ADSIZE_24BIT;
++    }
++    ccr |=3D CCR_DCYC(dummy_cycles);
++
++    qtest_writel(qts, QUADSPI_FCR, FCR_CTCF);
++    qtest_writel(qts, QUADSPI_CCR, 0);
++    qtest_writel(qts, QUADSPI_DLR, length - 1);
++    qtest_writel(qts, QUADSPI_CCR, ccr);
++    if (address_phase) {
++        qtest_writel(qts, QUADSPI_AR, address);
 +    }
 +}
 +
- static void stm32l4x5_rcc_init(Object *obj)
- {
-     Stm32l4x5RccState *s =3D STM32L4X5_RCC(obj);
-@@ -1274,18 +1291,8 @@ static void stm32l4x5_rcc_init(Object *obj)
-     }
-=20
-     for (i =3D 0; i < RCC_NUM_CLOCK_MUX; i++) {
--        char *alias;
--
--        object_initialize_child(obj, CLOCK_MUX_INIT_INFO[i].name,
--                                &s->clock_muxes[i],
--                                TYPE_RCC_CLOCK_MUX);
--        set_clock_mux_init_info(&s->clock_muxes[i], i);
--
--        if (!CLOCK_MUX_INIT_INFO[i].hidden) {
--            /* Expose muxes output as RCC outputs */
--            alias =3D g_strdup_printf("%s-out", CLOCK_MUX_INIT_INFO[i].name);
--            qdev_alias_clock(DEVICE(&s->clock_muxes[i]), "out", DEVICE(obj),=
- alias);
--            g_free(alias);
-+        if (i !=3D RCC_CLOCK_MUX_GPIOI) {
-+            rcc_init_clock_mux(s, i);
-         }
-     }
-=20
-@@ -1413,6 +1420,12 @@ static void stm32l4x5_rcc_realize(DeviceState *dev, Er=
-ror **errp)
-     for (i =3D 0; i < RCC_NUM_CLOCK_MUX; i++) {
-         RccClockMuxState *clock_mux =3D &s->clock_muxes[i];
-=20
-+        if (i =3D=3D RCC_CLOCK_MUX_GPIOI) {
-+            if (!s->has_gpioi) {
-+                continue;
-+            }
-+            rcc_init_clock_mux(s, i);
-+        }
-         connect_mux_sources(s, clock_mux, CLOCK_MUX_INIT_INFO[i].src_mapping=
-);
-=20
-         if (!qdev_realize(DEVICE(clock_mux), NULL, errp)) {
-@@ -1431,6 +1444,7 @@ static void stm32l4x5_rcc_realize(DeviceState *dev, Err=
-or **errp)
- }
-=20
- static const Property stm32l4x5_rcc_properties[] =3D {
-+    DEFINE_PROP_BOOL("has-gpioi", Stm32l4x5RccState, has_gpioi, false),
-     DEFINE_PROP_UINT64("hse_frequency", Stm32l4x5RccState,
-         hse_frequency, HSE_DEFAULT_FRQ),
-     DEFINE_PROP_UINT64("sai1_extclk_frequency", Stm32l4x5RccState,
-diff --git a/hw/misc/stm32l4x5_syscfg.c b/hw/misc/stm32l4x5_syscfg.c
-index 52495610d1..0f0eeb3e00 100644
---- a/hw/misc/stm32l4x5_syscfg.c
-+++ b/hw/misc/stm32l4x5_syscfg.c
-@@ -28,6 +28,7 @@
- #include "migration/vmstate.h"
- #include "hw/core/clock.h"
- #include "hw/core/qdev-clock.h"
-+#include "hw/core/qdev-properties.h"
- #include "qapi/error.h"
- #include "hw/misc/stm32l4x5_syscfg.h"
- #include "hw/gpio/stm32l4x5_gpio.h"
-@@ -94,7 +95,7 @@ static void stm32l4x5_syscfg_set_irq(void *opaque, int irq,=
- int level)
-     const int exticr_reg =3D line / NUM_LINES_PER_EXTICR_REG;
-     const int startbit =3D (line % NUM_LINES_PER_EXTICR_REG) * 4;
-=20
--    g_assert(gpio < NUM_GPIOS);
-+    g_assert(gpio < s->num_gpio_ports);
-     trace_stm32l4x5_syscfg_set_irq(gpio, line, level);
-=20
-     if (extract32(s->exticr[exticr_reg], startbit, 4) =3D=3D gpio) {
-@@ -225,8 +226,6 @@ static void stm32l4x5_syscfg_init(Object *obj)
-                           TYPE_STM32L4X5_SYSCFG, 0x400);
-     sysbus_init_mmio(SYS_BUS_DEVICE(obj), &s->mmio);
-=20
--    qdev_init_gpio_in(DEVICE(obj), stm32l4x5_syscfg_set_irq,
--                      GPIO_NUM_PINS * NUM_GPIOS);
-     qdev_init_gpio_out(DEVICE(obj), s->gpio_out, GPIO_NUM_PINS);
-     s->clk =3D qdev_init_clock_in(DEVICE(s), "clk", NULL, s, 0);
- }
-@@ -238,8 +237,21 @@ static void stm32l4x5_syscfg_realize(DeviceState *dev, E=
-rror **errp)
-         error_setg(errp, "SYSCFG: clk input must be connected");
-         return;
-     }
-+    if (s->num_gpio_ports < STM32L4X5_NUM_GPIO_PORTS ||
-+        s->num_gpio_ports > STM32L4X6_NUM_GPIO_PORTS) {
-+        error_setg(errp, "SYSCFG: invalid GPIO port count %" PRIu32,
-+                   s->num_gpio_ports);
-+        return;
++static uint32_t qspi_read(uint8_t command, uint32_t address,
++                          bool address_phase, unsigned int dummy_cycles,
++                          unsigned int length)
++{
++    qspi_start_read(command, address, address_phase, dummy_cycles, length);
++    return qtest_readl(qts, QUADSPI_DR);
++}
++
++static void qspi_start_program(uint32_t address, unsigned int length,
++                               uint32_t command_modes)
++{
++    qspi_command(CMD_WRITE_ENABLE);
++    qtest_writel(qts, QUADSPI_FCR, FCR_CTCF);
++    qtest_writel(qts, QUADSPI_CCR, 0);
++    qtest_writel(qts, QUADSPI_AR, address);
++    qtest_writel(qts, QUADSPI_DLR, length - 1);
++    qtest_writel(qts, QUADSPI_CCR,
++                 command_modes | CCR_IMODE_SINGLE | CCR_ADSIZE_24BIT);
++}
++
++static void qspi_start_write(uint32_t address, unsigned int length)
++{
++    qspi_start_program(address, length,
++                       CMD_PAGE_PROGRAM | CCR_ADMODE_SINGLE |
++                       CCR_DMODE_SINGLE);
++}
++
++static void qspi_page_program(uint32_t address, uint32_t value)
++{
++    qspi_start_write(address, sizeof(value));
++    qtest_writel(qts, QUADSPI_DR, value);
++}
++
++static void test_quadspi_identification(void)
++{
++    uint32_t id =3D qspi_read(CMD_READ_ID, 0, false, 0, 3);
++
++    g_assert_cmphex(id & 0x00ffffff, =3D=3D, 0x001728c2);
++}
++
++static void test_quadspi_sfdp(void)
++{
++    uint32_t signature =3D qspi_read(CMD_READ_SFDP, 0, true, 8, 4);
++
++    g_assert_cmphex(signature, =3D=3D, 0x50444653);
++}
++
++static void test_quadspi_program_read(void)
++{
++    const uint32_t address =3D 0x100;
++    const uint32_t value =3D 0x5aa55aa5;
++    uint32_t actual;
++
++    qspi_page_program(address, value);
++    actual =3D qspi_read(CMD_READ, address, true, 0, sizeof(value));
++
++    g_assert_cmphex(actual, =3D=3D, value);
++}
++
++static void test_quadspi_quad_program(void)
++{
++    const uint32_t address =3D 0x123400;
++    const uint32_t value =3D 0x12345678;
++
++    qspi_command(CMD_WRITE_ENABLE);
++    qtest_writel(qts, QUADSPI_DLR, 0);
++    qtest_writel(qts, QUADSPI_CCR,
++                 CCR_IMODE_SINGLE | CCR_DMODE_SINGLE | CMD_WRITE_STATUS);
++    qtest_writeb(qts, QUADSPI_DR, BIT(6));
++    g_assert_true(qspi_read(CMD_READ_STATUS, 0, false, 0, 1) & BIT(6));
++
++    qspi_start_program(address, sizeof(value),
++                       CMD_QUAD_PROGRAM | CCR_ADMODE_QUAD | CCR_DMODE_QUAD);
++    qtest_writel(qts, QUADSPI_DR, value);
++
++    g_assert_cmphex(qspi_read(CMD_READ, address, true, 0, sizeof(value)),
++                    =3D=3D, value);
++}
++
++static void test_sram2_alias(void)
++{
++    const uint32_t sram2 =3D 0x10000000;
++    const uint32_t alias =3D 0x20040000;
++    const uint32_t last_word =3D 0xfffc;
++    const uint8_t boundary[] =3D { 0x11, 0x22, 0x33, 0x44,
++                                 0x55, 0x66, 0x77, 0x88 };
++    uint8_t data[sizeof(boundary)];
++
++    qtest_writel(qts, sram2, 0x12345678);
++    g_assert_cmphex(qtest_readl(qts, alias), =3D=3D, 0x12345678);
++
++    qtest_writel(qts, alias + last_word, 0x87654321);
++    g_assert_cmphex(qtest_readl(qts, sram2 + last_word), =3D=3D, 0x87654321);
++
++    /* An access that crosses the boundary reaches SRAM1 and SRAM2. */
++    qtest_memwrite(qts, alias - 4, boundary, sizeof(boundary));
++    qtest_memread(qts, alias - 4, data, sizeof(data));
++    g_assert_cmpmem(data, sizeof(data), boundary, sizeof(boundary));
++    g_assert_cmphex(qtest_readl(qts, sram2), =3D=3D, 0x88776655);
++}
++
++/* Verify FIFO capacity, RX backpressure, threshold IRQs, and byte ordering.=
+ */
++static void test_quadspi_fifo_refill(void)
++{
++    const uint32_t address =3D 0x200;
++    const unsigned int length =3D 40;
++    uint32_t sr;
++
++    qspi_start_write(address, length);
++    for (unsigned int i =3D 0; i < length; i++) {
++        qtest_writeb(qts, QUADSPI_DR, i);
 +    }
-+    qdev_init_gpio_in(dev, stm32l4x5_syscfg_set_irq,
-+                      GPIO_NUM_PINS * s->num_gpio_ports);
- }
-=20
-+static const Property stm32l4x5_syscfg_properties[] =3D {
-+    DEFINE_PROP_UINT32("num-gpio-ports", Stm32l4x5SyscfgState, num_gpio_port=
-s,
-+                       STM32L4X5_NUM_GPIO_PORTS),
-+};
++    qtest_writel(qts, QUADSPI_CR, CR_EN | CR_FTHRES(16) | CR_FTIE);
++    qspi_start_read(CMD_READ, address, true, 0, length);
++    sr =3D qtest_readl(qts, QUADSPI_SR);
++    g_assert_cmpuint(SR_FLEVEL(sr), =3D=3D, 16);
++    g_assert_true(sr & SR_BUSY);
++    g_assert_true(sr & SR_FTF);
++    g_assert_false(sr & SR_TCF);
++    g_assert_true(qtest_get_irq(qts, 0));
 +
- static const VMStateDescription vmstate_stm32l4x5_syscfg =3D {
-     .name =3D TYPE_STM32L4X5_SYSCFG,
-     .version_id =3D 2,
-@@ -266,6 +278,7 @@ static void stm32l4x5_syscfg_class_init(ObjectClass *klas=
-s, const void *data)
-=20
-     dc->vmsd =3D &vmstate_stm32l4x5_syscfg;
-     dc->realize =3D stm32l4x5_syscfg_realize;
-+    device_class_set_props(dc, stm32l4x5_syscfg_properties);
-     rc->phases.hold =3D stm32l4x5_syscfg_hold_reset;
- }
-=20
-diff --git a/include/hw/arm/stm32l4x5_soc.h b/include/hw/arm/stm32l4x5_soc.h
-index e3f7a18197..bb3f820414 100644
---- a/include/hw/arm/stm32l4x5_soc.h
-+++ b/include/hw/arm/stm32l4x5_soc.h
-@@ -56,7 +56,7 @@ struct Stm32l4x5SocState {
-     OrIRQState exti_or_gates[NUM_EXTI_OR_GATES];
-     Stm32l4x5SyscfgState syscfg;
-     Stm32l4x5RccState rcc;
--    Stm32l4x5GpioState gpio[NUM_GPIOS];
-+    Stm32l4x5GpioState gpio[STM32L4X6_NUM_GPIO_PORTS];
-     Stm32l4x5UsartBaseState usart[STM_NUM_USARTS];
-     Stm32l4x5QuadSpiState quadspi;
-     Stm32l4x5UsartBaseState uart[STM_NUM_UARTS];
-@@ -76,6 +76,7 @@ struct Stm32l4x5SocClass {
-     size_t sram1_size;
-     size_t sram2_size;
-     hwaddr sram2_alias_addr;
-+    uint32_t num_gpio_ports;
- };
-=20
- #endif
-diff --git a/include/hw/gpio/stm32l4x5_gpio.h b/include/hw/gpio/stm32l4x5_gpi=
-o.h
-index 6219754129..f140113cd2 100644
---- a/include/hw/gpio/stm32l4x5_gpio.h
-+++ b/include/hw/gpio/stm32l4x5_gpio.h
-@@ -25,7 +25,8 @@
- #define TYPE_STM32L4X5_GPIO "stm32l4x5-gpio"
- OBJECT_DECLARE_SIMPLE_TYPE(Stm32l4x5GpioState, STM32L4X5_GPIO)
-=20
--#define NUM_GPIOS 8
-+#define STM32L4X5_NUM_GPIO_PORTS 8
-+#define STM32L4X6_NUM_GPIO_PORTS 9
- #define GPIO_NUM_PINS 16
-=20
- struct Stm32l4x5GpioState {
-diff --git a/include/hw/misc/stm32l4x5_rcc.h b/include/hw/misc/stm32l4x5_rcc.h
-index 64ead11b3d..a274bc216c 100644
---- a/include/hw/misc/stm32l4x5_rcc.h
-+++ b/include/hw/misc/stm32l4x5_rcc.h
-@@ -130,6 +130,9 @@ typedef enum RccClockMux {
-     /* - OTHER */
-     RCC_CLOCK_MUX_CORTEX_FCLK,
-=20
-+    /* Optional AHB2 clock, appended to preserve existing mux IDs. */
-+    RCC_CLOCK_MUX_GPIOI,
++    g_assert_cmphex(qtest_readl(qts, QUADSPI_DR), =3D=3D, 0x03020100);
++    sr =3D qtest_readl(qts, QUADSPI_SR);
++    g_assert_cmpuint(SR_FLEVEL(sr), =3D=3D, 12);
++    g_assert_false(sr & SR_FTF);
++    g_assert_false(qtest_get_irq(qts, 0));
 +
-     RCC_NUM_CLOCK_MUX
- } RccClockMux;
-=20
-@@ -231,6 +234,7 @@ struct Stm32l4x5RccState {
-     RccClockMuxState clock_muxes[RCC_NUM_CLOCK_MUX];
-=20
-     qemu_irq irq;
-+    bool has_gpioi;
-     uint64_t hse_frequency;
-     uint64_t sai1_extclk_frequency;
-     uint64_t sai2_extclk_frequency;
-diff --git a/include/hw/misc/stm32l4x5_rcc_internals.h b/include/hw/misc/stm3=
-2l4x5_rcc_internals.h
-index 1e044604c8..b30f551b67 100644
---- a/include/hw/misc/stm32l4x5_rcc_internals.h
-+++ b/include/hw/misc/stm32l4x5_rcc_internals.h
-@@ -147,7 +147,7 @@ REG32(AHB2ENR, 0x4C)
-     /* DCMIEN: reserved for STM32L475xx */
-     FIELD(AHB2ENR, ADCEN, 13, 1)
-     FIELD(AHB2ENR, OTGFSEN, 12, 1)
--    /* GPIOIEN: reserved for STM32L475xx */
-+    FIELD(AHB2ENR, GPIOIEN, 8, 1)
-     FIELD(AHB2ENR, GPIOHEN, 7, 1)
-     FIELD(AHB2ENR, GPIOGEN, 6, 1)
-     FIELD(AHB2ENR, GPIOFEN, 5, 1)
-@@ -830,6 +830,13 @@ static const ClockMuxInitInfo CLOCK_MUX_INIT_INFO[] =3D {
-         },
-         FILL_DEFAULT_INIT_DISABLED,
-     },
-+    [RCC_CLOCK_MUX_GPIOI] =3D {
-+        .name =3D "gpioi",
-+        .src_mapping =3D {
-+            RCC_CLOCK_MUX_SRC_HCLK,
-+        },
-+        FILL_DEFAULT_INIT_DISABLED,
-+    },
-     [RCC_CLOCK_MUX_QSPI] =3D {
-         .name =3D "qspi",
-         .src_mapping =3D {
-diff --git a/include/hw/misc/stm32l4x5_syscfg.h b/include/hw/misc/stm32l4x5_s=
-yscfg.h
-index d83b4c0723..70fbb7a38e 100644
---- a/include/hw/misc/stm32l4x5_syscfg.h
-+++ b/include/hw/misc/stm32l4x5_syscfg.h
-@@ -38,6 +38,7 @@ struct Stm32l4x5SyscfgState {
-=20
-     MemoryRegion mmio;
-=20
-+    uint32_t num_gpio_ports;
-     uint32_t memrmp;
-     uint32_t cfgr1;
-     uint32_t exticr[SYSCFG_NUM_EXTICR];
++    g_assert_cmpuint(qtest_readb(qts, QUADSPI_DR), =3D=3D, 4);
++    g_assert_cmpuint(SR_FLEVEL(qtest_readl(qts, QUADSPI_SR)), =3D=3D, 16);
++    g_assert_true(qtest_get_irq(qts, 0));
++    for (unsigned int i =3D 5; i < length; i++) {
++        g_assert_cmpuint(qtest_readb(qts, QUADSPI_DR), =3D=3D, i);
++        sr =3D qtest_readl(qts, QUADSPI_SR);
++        g_assert_cmpuint(SR_FLEVEL(sr), <=3D, 16);
++        if (i + 1 < length) {
++            g_assert_true(sr & SR_BUSY);
++        }
++    }
++    g_assert_cmpuint(SR_FLEVEL(sr), =3D=3D, 0);
++    g_assert_true(sr & SR_TCF);
++    g_assert_false(sr & (SR_BUSY | SR_FTF));
++    g_assert_false(qtest_get_irq(qts, 0));
++    qtest_writel(qts, QUADSPI_CR, CR_EN);
++}
++
++/* A short final RX fragment must remain readable below the FIFO threshold. =
+*/
++static void test_quadspi_fifo_tail(void)
++{
++    uint32_t sr;
++
++    qtest_writel(qts, QUADSPI_CR, CR_EN | CR_FTHRES(16) | CR_FTIE);
++    qspi_start_read(CMD_READ_ID, 0, false, 0, 3);
++    sr =3D qtest_readl(qts, QUADSPI_SR);
++    g_assert_cmpuint(SR_FLEVEL(sr), =3D=3D, 3);
++    g_assert_true(sr & SR_TCF);
++    g_assert_true(sr & SR_BUSY);
++    g_assert_true(sr & SR_FTF);
++    g_assert_true(qtest_get_irq(qts, 0));
++    qtest_writel(qts, QUADSPI_FCR, FCR_CTCF);
++    g_assert_cmphex(qtest_readw(qts, QUADSPI_DR), =3D=3D, 0x28c2);
++    g_assert_cmpuint(SR_FLEVEL(qtest_readl(qts, QUADSPI_SR)), =3D=3D, 1);
++    g_assert_true(qtest_get_irq(qts, 0));
++    g_assert_cmphex(qtest_readb(qts, QUADSPI_DR), =3D=3D, 0x17);
++    sr =3D qtest_readl(qts, QUADSPI_SR);
++    g_assert_false(sr & (SR_BUSY | SR_FTF | SR_TCF));
++    g_assert_false(qtest_get_irq(qts, 0));
++    g_assert_cmpuint(qtest_readb(qts, QUADSPI_DR), =3D=3D, 0);
++    qtest_writel(qts, QUADSPI_CR, CR_EN);
++}
++
++/* Byte, halfword, and word accesses must preserve the FIFO byte sequence. */
++static void test_quadspi_fifo_mixed_access(void)
++{
++    qspi_start_write(0x300, 7);
++    qtest_writeb(qts, QUADSPI_DR, 0xa1);
++    qtest_writew(qts, QUADSPI_DR, 0xc3b2);
++    qtest_writel(qts, QUADSPI_DR, 0x07f6e5d4);
++    g_assert_true(qtest_readl(qts, QUADSPI_SR) & SR_TCF);
++    g_assert_cmpuint(SR_FLEVEL(qtest_readl(qts, QUADSPI_SR)), =3D=3D, 0);
++    qspi_start_read(CMD_READ, 0x300, true, 0, 7);
++    g_assert_cmphex(qtest_readb(qts, QUADSPI_DR), =3D=3D, 0xa1);
++    g_assert_cmphex(qtest_readw(qts, QUADSPI_DR), =3D=3D, 0xc3b2);
++    g_assert_cmphex(qtest_readl(qts, QUADSPI_DR), =3D=3D, 0x07f6e5d4);
++}
++
++/* Extra bytes in a final word write must not be programmed beyond DLR. */
++static void test_quadspi_fifo_write_excess(void)
++{
++    qspi_start_write(0x400, 3);
++    qtest_writel(qts, QUADSPI_DR, 0x44332211);
++    g_assert_cmpuint(SR_FLEVEL(qtest_readl(qts, QUADSPI_SR)), =3D=3D, 0);
++    g_assert_cmphex(qspi_read(CMD_READ, 0x400, true, 0, 4), =3D=3D, 0xff3322=
+11);
++}
++
++/* Aborting a paused RX transfer must discard its FIFO and permit a new read=
+. */
++static void test_quadspi_fifo_abort(void)
++{
++    uint32_t sr;
++
++    qspi_start_read(CMD_READ, 0x200, true, 0, 40);
++    g_assert_cmpuint(SR_FLEVEL(qtest_readl(qts, QUADSPI_SR)), =3D=3D, 16);
++    qtest_writel(qts, QUADSPI_CR, CR_EN | CR_ABORT);
++    sr =3D qtest_readl(qts, QUADSPI_SR);
++    g_assert_cmpuint(SR_FLEVEL(sr), =3D=3D, 0);
++    g_assert_false(sr & (SR_BUSY | SR_FTF));
++    g_assert_true(sr & SR_TCF);
++    g_assert_false(qtest_readl(qts, QUADSPI_CR) & CR_ABORT);
++    g_assert_cmpuint(qtest_readb(qts, QUADSPI_DR), =3D=3D, 0);
++    g_assert_cmphex(qspi_read(CMD_READ_ID, 0, false, 0, 3), =3D=3D, 0x001728=
+c2);
++}
++
++/* Reset must discard buffered RX data and deassert the threshold interrupt.=
+ */
++static void test_quadspi_fifo_reset(void)
++{
++    qtest_writel(qts, QUADSPI_CR, CR_EN | CR_FTIE);
++    qspi_start_read(CMD_READ, 0x200, true, 0, 40);
++    g_assert_true(qtest_get_irq(qts, 0));
++    qtest_system_reset(qts);
++    g_assert_cmphex(qtest_readl(qts, QUADSPI_SR), =3D=3D, 0);
++    g_assert_cmphex(qtest_readl(qts, QUADSPI_CR), =3D=3D, 0);
++    g_assert_cmphex(qtest_readl(qts, QUADSPI_DLR), =3D=3D, 0);
++    g_assert_false(qtest_get_irq(qts, 0));
++    qtest_writel(qts, QUADSPI_CR, CR_EN);
++    qtest_writel(qts, QUADSPI_DCR, DCR_FSIZE(23));
++    g_assert_cmphex(qspi_read(CMD_READ_ID, 0, false, 0, 3), =3D=3D, 0x001728=
+c2);
++}
++
++/* Disabled command writes must not set the flash's write-enable latch. */
++static void test_quadspi_disabled_command(void)
++{
++    qspi_command(CMD_WRITE_DISABLE);
++    qtest_writel(qts, QUADSPI_FCR, FCR_CTCF);
++    qtest_writel(qts, QUADSPI_CR, CR_TCIE | CR_FTIE);
++    qspi_command(CMD_WRITE_ENABLE);
++    g_assert_cmphex(qtest_readl(qts, QUADSPI_CCR), =3D=3D,
++                    CCR_IMODE_SINGLE | CMD_WRITE_ENABLE);
++    g_assert_cmphex(qtest_readl(qts, QUADSPI_SR), =3D=3D, 0);
++    g_assert_false(qtest_get_irq(qts, 0));
++
++    qtest_writel(qts, QUADSPI_CR, CR_EN);
++    g_assert_false(qtest_readl(qts, QUADSPI_SR) & SR_TCF);
++    g_assert_cmphex(qspi_read(CMD_READ_STATUS, 0, false, 0, 1) & 2, =3D=3D, =
+0);
++    qspi_command(CMD_WRITE_ENABLE);
++    g_assert_cmphex(qspi_read(CMD_READ_STATUS, 0, false, 0, 1) & 2, =3D=3D, =
+2);
++    qspi_command(CMD_WRITE_DISABLE);
++}
++
++/* CCR, AR, and DR accesses must not exchange flash data while disabled. */
++static void test_quadspi_disabled_data(void)
++{
++    qtest_writel(qts, QUADSPI_FCR, FCR_CTCF);
++    qtest_writel(qts, QUADSPI_CR, CR_TCIE | CR_FTIE);
++    qspi_start_read(CMD_READ_ID, 0, false, 0, 3);
++    g_assert_cmpuint(qtest_readb(qts, QUADSPI_DR), =3D=3D, 0);
++    g_assert_cmphex(qtest_readl(qts, QUADSPI_SR), =3D=3D, 0);
++    qspi_start_read(CMD_READ, 0x500, true, 0, 4);
++    g_assert_cmphex(qtest_readl(qts, QUADSPI_AR), =3D=3D, 0x500);
++    g_assert_cmpuint(qtest_readl(qts, QUADSPI_DLR), =3D=3D, 3);
++    g_assert_cmphex(qtest_readl(qts, QUADSPI_DR), =3D=3D, 0);
++    g_assert_cmphex(qtest_readl(qts, QUADSPI_SR), =3D=3D, 0);
++
++    qspi_start_write(0x500, 4);
++    qtest_writel(qts, QUADSPI_DR, 0x12345678);
++    g_assert_cmphex(qtest_readl(qts, QUADSPI_SR), =3D=3D, 0);
++    g_assert_false(qtest_get_irq(qts, 0));
++    qtest_writel(qts, QUADSPI_CR, CR_EN);
++    qtest_writel(qts, QUADSPI_DR, 0x12345678);
++    g_assert_false(qtest_readl(qts, QUADSPI_SR) & SR_TCF);
++    g_assert_cmphex(qspi_read(CMD_READ, 0x500, true, 0, 4), =3D=3D, 0xffffff=
+ff);
++    g_assert_cmphex(qspi_read(CMD_READ_ID, 0, false, 0, 3), =3D=3D, 0x001728=
+c2);
++}
++
++/* Disable clears RX state without synthesizing completion or replaying CCR.=
+ */
++static void test_quadspi_disable_read(void)
++{
++    uint32_t ccr;
++
++    qtest_writel(qts, QUADSPI_CR, CR_EN | CR_FTIE | CR_TCIE);
++    qspi_start_read(CMD_READ, 0, true, 0, 40);
++    ccr =3D qtest_readl(qts, QUADSPI_CCR);
++    g_assert_cmpuint(SR_FLEVEL(qtest_readl(qts, QUADSPI_SR)), =3D=3D, 16);
++    g_assert_true(qtest_get_irq(qts, 0));
++    qtest_writel(qts, QUADSPI_CR, CR_FTIE | CR_TCIE);
++    g_assert_cmphex(qtest_readl(qts, QUADSPI_SR), =3D=3D, 0);
++    g_assert_false(qtest_get_irq(qts, 0));
++    g_assert_cmphex(qtest_readl(qts, QUADSPI_CCR), =3D=3D, ccr);
++    g_assert_cmpuint(qtest_readl(qts, QUADSPI_DLR), =3D=3D, 39);
++    g_assert_cmpuint(qtest_readb(qts, QUADSPI_DR), =3D=3D, 0);
++    qtest_writel(qts, QUADSPI_CR, CR_EN | CR_FTIE | CR_TCIE);
++    g_assert_cmphex(qtest_readl(qts, QUADSPI_SR), =3D=3D, 0);
++    g_assert_false(qtest_get_irq(qts, 0));
++
++    qspi_start_read(CMD_READ_ID, 0, false, 0, 3);
++    g_assert_true(qtest_readl(qts, QUADSPI_SR) & SR_TCF);
++    qtest_writel(qts, QUADSPI_CR, CR_TCIE);
++    g_assert_cmphex(qtest_readl(qts, QUADSPI_SR), =3D=3D, SR_TCF);
++    g_assert_true(qtest_get_irq(qts, 0));
++    qtest_writel(qts, QUADSPI_FCR, FCR_CTCF);
++    g_assert_false(qtest_get_irq(qts, 0));
++    qtest_writel(qts, QUADSPI_CR, CR_EN);
++}
++
++/* Disable stops a partial write without replaying data on re-enable. */
++static void test_quadspi_disable_write(void)
++{
++    uint32_t ccr;
++
++    qspi_start_write(0x600, 4);
++    qtest_writeb(qts, QUADSPI_DR, 0xa5);
++    ccr =3D qtest_readl(qts, QUADSPI_CCR);
++    g_assert_true(qtest_readl(qts, QUADSPI_SR) & SR_BUSY);
++    qtest_writel(qts, QUADSPI_CR, 0);
++    g_assert_cmphex(qtest_readl(qts, QUADSPI_SR), =3D=3D, 0);
++    g_assert_cmphex(qtest_readl(qts, QUADSPI_CCR), =3D=3D, ccr);
++    g_assert_cmphex(qtest_readl(qts, QUADSPI_AR), =3D=3D, 0x600);
++    qtest_writel(qts, QUADSPI_DR, 0);
++    qtest_writel(qts, QUADSPI_CR, CR_EN);
++    qtest_writel(qts, QUADSPI_DR, 0);
++    g_assert_false(qtest_readl(qts, QUADSPI_SR) & SR_TCF);
++    g_assert_cmphex(qspi_read(CMD_READ, 0x600, true, 0, 4), =3D=3D, 0xffffff=
+a5);
++}
++
++/* Reject out-of-range reads/writes before exchanging any flash payload. */
++static void test_quadspi_address_bounds(void)
++{
++    qtest_writel(qts, QUADSPI_DCR, DCR_FSIZE(12));
++    qtest_writel(qts, QUADSPI_CR, CR_EN | CR_TEIE);
++    qspi_start_read(CMD_READ, 0x1000, true, 0, 1);
++    g_assert_true(qtest_readl(qts, QUADSPI_SR) & SR_TEF);
++    g_assert_false(qtest_readl(qts, QUADSPI_SR) & (SR_BUSY | SR_TCF));
++    g_assert_true(qtest_get_irq(qts, 0));
++    qtest_writeb(qts, QUADSPI_FCR, SR_TEF);
++    g_assert_false(qtest_get_irq(qts, 0));
++    qspi_start_read(CMD_READ, 0xfff, true, 0, 2);
++    g_assert_true(qtest_readl(qts, QUADSPI_SR) & SR_TEF);
++    qtest_writel(qts, QUADSPI_FCR, FCR_ALL);
++    qspi_start_write(0xfff, 2);
++    qtest_writew(qts, QUADSPI_DR, 0x1234);
++    g_assert_true(qtest_readl(qts, QUADSPI_SR) & SR_TEF);
++    qtest_writel(qts, QUADSPI_FCR, FCR_ALL);
++    g_assert_cmphex(qspi_read(CMD_READ, 0xffc, true, 0, 4), =3D=3D, 0xffffff=
+ff);
++    qtest_writel(qts, QUADSPI_DCR, DCR_FSIZE(32));
++    qspi_start_read(0x13, UINT32_MAX, true, 0, 2);
++    g_assert_true(qtest_readl(qts, QUADSPI_SR) & SR_TEF);
++    qtest_writel(qts, QUADSPI_FCR, FCR_ALL);
++    qtest_writel(qts, QUADSPI_DCR, DCR_FSIZE(23));
++    qtest_writel(qts, QUADSPI_CR, CR_EN);
++}
++
++/* Undefined length ends at FSIZE, or continues until abort for FSIZE =3D 31=
+. */
++static void test_quadspi_undefined_length(void)
++{
++    qtest_writel(qts, QUADSPI_DCR, DCR_FSIZE(12));
++    qspi_start_read(CMD_READ, 0xffc, true, 0, 0);
++    g_assert_true(qtest_readl(qts, QUADSPI_SR) & SR_TCF);
++    g_assert_cmpuint(SR_FLEVEL(qtest_readl(qts, QUADSPI_SR)), =3D=3D, 4);
++    g_assert_cmphex(qtest_readl(qts, QUADSPI_DR), =3D=3D, 0xffffffff);
++    g_assert_false(qtest_readl(qts, QUADSPI_SR) & SR_BUSY);
++    qspi_start_write(0xffc, 0);
++    qtest_writel(qts, QUADSPI_DR, 0x78563412);
++    g_assert_true(qtest_readl(qts, QUADSPI_SR) & SR_TCF);
++    g_assert_cmphex(qspi_read(CMD_READ, 0xffc, true, 0, 4), =3D=3D, 0x785634=
+12);
++    qtest_writel(qts, QUADSPI_DCR, DCR_FSIZE(32));
++    qspi_start_read(CMD_READ, 0, true, 0, 0);
++    for (unsigned int i =3D 0; i < 12; i++) {
++        qtest_readl(qts, QUADSPI_DR);
++        g_assert_true(qtest_readl(qts, QUADSPI_SR) & SR_BUSY);
++        g_assert_false(qtest_readl(qts, QUADSPI_SR) & SR_TCF);
++    }
++    qtest_writel(qts, QUADSPI_CR, CR_EN | CR_ABORT);
++    qspi_start_write(0x900, 0);
++    qtest_writel(qts, QUADSPI_DR, 0x12345678);
++    g_assert_true(qtest_readl(qts, QUADSPI_SR) & SR_BUSY);
++    g_assert_false(qtest_readl(qts, QUADSPI_SR) & SR_TCF);
++    qtest_writel(qts, QUADSPI_CR, CR_EN | CR_ABORT);
++    g_assert_cmphex(qspi_read(CMD_READ, 0x900, true, 0, 4), =3D=3D, 0x123456=
+78);
++    qtest_writel(qts, QUADSPI_DCR, DCR_FSIZE(23));
++}
++
++/* Subword register accesses preserve adjacent bytes and write-one clears. */
++static void test_quadspi_partial_registers(void)
++{
++    qtest_writel(qts, QUADSPI_ABR, 0x12345678);
++    qtest_writeb(qts, QUADSPI_ABR + 1, 0xab);
++    qtest_writew(qts, QUADSPI_ABR + 2, 0xcdef);
++    g_assert_cmphex(qtest_readl(qts, QUADSPI_ABR), =3D=3D, 0xcdefab78);
++    g_assert_cmphex(qtest_readb(qts, QUADSPI_ABR + 1), =3D=3D, 0xab);
++    g_assert_cmphex(qtest_readw(qts, QUADSPI_ABR + 2), =3D=3D, 0xcdef);
++    qtest_writel(qts, QUADSPI_CR, CR_EN | CR_TCIE);
++    qtest_writeb(qts, QUADSPI_CR + 1, 0x03);
++    g_assert_cmphex(qtest_readl(qts, QUADSPI_CR), =3D=3D,
++                    CR_EN | CR_TCIE | CR_FTHRES(4));
++    qspi_command(CMD_WRITE_DISABLE);
++    g_assert_true(qtest_readl(qts, QUADSPI_SR) & SR_TCF);
++    qtest_writeb(qts, QUADSPI_FCR + 1, 0xff);
++    g_assert_true(qtest_readl(qts, QUADSPI_SR) & SR_TCF);
++    qtest_writeb(qts, QUADSPI_FCR, FCR_CTCF);
++    g_assert_false(qtest_readl(qts, QUADSPI_SR) & SR_TCF);
++    qtest_writel(qts, QUADSPI_CR, CR_EN);
++}
++
++/* A busy controller must not reinterpret its active command configuration. =
+*/
++static void test_quadspi_busy_registers(void)
++{
++    uint32_t ccr;
++
++    qspi_start_read(CMD_READ, 0, true, 0, 40);
++    ccr =3D qtest_readl(qts, QUADSPI_CCR);
++    qtest_writel(qts, QUADSPI_CCR, CCR_IMODE_SINGLE | CMD_WRITE_ENABLE);
++    qtest_writel(qts, QUADSPI_DLR, 1);
++    qtest_writel(qts, QUADSPI_AR, 0x800);
++    qtest_writel(qts, QUADSPI_DCR, 0);
++    qtest_writel(qts, QUADSPI_ABR, 0);
++    g_assert_cmphex(qtest_readl(qts, QUADSPI_CCR), =3D=3D, ccr);
++    g_assert_cmpuint(qtest_readl(qts, QUADSPI_DLR), =3D=3D, 39);
++    g_assert_cmpuint(qtest_readl(qts, QUADSPI_AR), =3D=3D, 0);
++    g_assert_cmphex(qtest_readl(qts, QUADSPI_DCR), =3D=3D, DCR_FSIZE(23));
++    qtest_writel(qts, QUADSPI_CR, CR_EN | CR_FTHRES(16) | CR_FTIE);
++    g_assert_cmphex(qtest_readl(qts, QUADSPI_CR), =3D=3D, CR_EN | CR_FTIE);
++    qtest_writel(qts, QUADSPI_CR, CR_EN | CR_ABORT);
++}
++
++/* Deferred modes must never issue an accidental WREN command. */
++static void test_quadspi_unsupported_modes(void)
++{
++    static const uint32_t configs[] =3D {
++        (2 << 26), (3 << 26), BIT(28), BIT(31),
++    };
++
++    qspi_command(CMD_WRITE_DISABLE);
++    for (unsigned int i =3D 0; i < ARRAY_SIZE(configs); i++) {
++        qtest_writel(qts, QUADSPI_FCR, FCR_ALL);
++        qtest_writel(qts, QUADSPI_CCR,
++                     configs[i] | CCR_IMODE_SINGLE | CMD_WRITE_ENABLE);
++        g_assert_false(qtest_readl(qts, QUADSPI_SR) & (SR_TCF | SR_BUSY));
++        g_assert_cmphex(qspi_read(CMD_READ_STATUS, 0, false, 0, 1) & 2, =3D=
+=3D, 0);
++    }
++    qtest_writel(qts, QUADSPI_CR, CR_EN | BIT(6));
++    qtest_writel(qts, QUADSPI_FCR, FCR_ALL);
++    qtest_writel(qts, QUADSPI_CCR, CCR_IMODE_SINGLE | CMD_WRITE_ENABLE);
++    g_assert_false(qtest_readl(qts, QUADSPI_SR) & (SR_TCF | SR_BUSY));
++    qtest_writel(qts, QUADSPI_CR, CR_EN);
++    g_assert_cmphex(qspi_read(CMD_READ_STATUS, 0, false, 0, 1) & 2, =3D=3D, =
+0);
++}
++
++/* Exercise fast-read opcodes and single/dual/quad byte prefixes. */
++static void test_quadspi_lane_modes(void)
++{
++    static const struct {
++        uint8_t opcode;
++        uint32_t admode;
++        uint32_t dmode;
++        unsigned int dummy;
++        bool alternate;
++    } modes[] =3D {
++        { 0x0b, CCR_ADMODE_SINGLE, CCR_DMODE_SINGLE, 8, false },
++        { 0x3b, CCR_ADMODE_SINGLE, CCR_DMODE_DUAL, 8, false },
++        { 0x6b, CCR_ADMODE_SINGLE, CCR_DMODE_QUAD, 8, false },
++        { 0xbb, CCR_ADMODE_DUAL, CCR_DMODE_DUAL, 4, false },
++        { 0xeb, CCR_ADMODE_QUAD, CCR_DMODE_QUAD, 6, false },
++        { 0xeb, CCR_ADMODE_QUAD, CCR_DMODE_QUAD, 4, true },
++    };
++
++    qspi_page_program(0x800, 0x76543210);
++    for (unsigned int i =3D 0; i < ARRAY_SIZE(modes); i++) {
++        uint32_t ccr =3D CCR_IMODE_SINGLE | CCR_ADSIZE_24BIT |
++                       CCR_FMODE_INDIRECT_READ | modes[i].admode |
++                       modes[i].dmode | CCR_DCYC(modes[i].dummy) |
++                       modes[i].opcode;
++
++        qtest_writel(qts, QUADSPI_ABR, 0);
++        if (modes[i].alternate) {
++            ccr |=3D CCR_ABMODE_QUAD;
++        }
++        qtest_writel(qts, QUADSPI_DLR, 3);
++        qtest_writel(qts, QUADSPI_CCR, ccr);
++        qtest_writel(qts, QUADSPI_AR, 0x800);
++        g_assert_cmphex(qtest_readl(qts, QUADSPI_DR), =3D=3D, 0x76543210);
++    }
++}
++
++static void qspi_wait_migration(QTestState *state)
++{
++    int64_t deadline =3D g_get_monotonic_time() + 10 * G_TIME_SPAN_SECOND;
++
++    do {
++        QDict *response =3D qtest_qmp(state, "{'execute': 'query-migrate'}");
++        QDict *result =3D qdict_get_qdict(response, "return");
++        const char *status =3D qdict_get_str(result, "status");
++        bool complete =3D !strcmp(status, "completed");
++
++        if (!strcmp(status, "failed")) {
++            g_error("Migration failed: %s",
++                    qdict_get_try_str(result, "error-desc"));
++        }
++        qobject_unref(response);
++        if (complete) {
++            return;
++        }
++        g_usleep(1000);
++    } while (g_get_monotonic_time() < deadline);
++    g_error("Migration did not complete within 10 seconds");
++}
++
++static void qspi_migrate(void)
++{
++    char *path =3D NULL;
++    int fd =3D g_file_open_tmp("qspi-migration-XXXXXX", &path, NULL);
++    g_autofree char *uri =3D g_strdup_printf("file:%s", path);
++    QTestState *source =3D qts;
++
++    g_assert_cmpint(fd, >=3D, 0);
++    close(fd);
++    qtest_qmp_assert_success(source,
++        "{'execute': 'migrate', 'arguments': {'uri': %s}}", uri);
++    qspi_wait_migration(source);
++    qts =3D qtest_init("-machine stm32l496g-disco -incoming defer");
++    qtest_qmp_assert_success(qts,
++        "{'execute': 'migrate-incoming', 'arguments': {'uri': %s}}", uri);
++    qspi_wait_migration(qts);
++    qtest_quit(source);
++    unlink(path);
++    g_free(path);
++}
++
++/* SFDP data exposes lost FIFO bytes or a reset flash-parser cursor. */
++static void test_quadspi_migration_read(void)
++{
++    QTestState *original =3D qts;
++    uint8_t expected[40];
++
++    qts =3D qtest_init("-machine stm32l496g-disco");
++    qtest_writel(qts, QUADSPI_CR, CR_EN);
++    qtest_writel(qts, QUADSPI_DCR, DCR_FSIZE(23));
++    qspi_start_read(CMD_READ_SFDP, 0, true, 8, sizeof(expected));
++    for (unsigned int i =3D 0; i < sizeof(expected); i++) {
++        expected[i] =3D qtest_readb(qts, QUADSPI_DR);
++    }
++    qspi_start_read(CMD_READ_SFDP, 0, true, 8, sizeof(expected));
++    for (unsigned int i =3D 0; i < 3; i++) {
++        g_assert_cmpuint(qtest_readb(qts, QUADSPI_DR), =3D=3D, expected[i]);
++    }
++    qspi_migrate();
++    for (unsigned int i =3D 3; i < sizeof(expected); i++) {
++        g_assert_cmpuint(qtest_readb(qts, QUADSPI_DR), =3D=3D, expected[i]);
++    }
++    g_assert_false(qtest_readl(qts, QUADSPI_SR) & SR_BUSY);
++    qtest_writel(qts, QUADSPI_DCR, DCR_FSIZE(32));
++    qspi_start_read(CMD_READ_SFDP, 0, true, 8, 0);
++    for (unsigned int i =3D 0; i < 3; i++) {
++        g_assert_cmpuint(qtest_readb(qts, QUADSPI_DR), =3D=3D, expected[i]);
++    }
++    qspi_migrate();
++    for (unsigned int i =3D 3; i < sizeof(expected); i++) {
++        g_assert_cmpuint(qtest_readb(qts, QUADSPI_DR), =3D=3D, expected[i]);
++    }
++    g_assert_true(qtest_readl(qts, QUADSPI_SR) & SR_BUSY);
++    g_assert_false(qtest_readl(qts, QUADSPI_SR) & SR_TCF);
++    qtest_writel(qts, QUADSPI_CR, CR_EN | CR_ABORT);
++    qtest_quit(qts);
++    qts =3D original;
++}
++
++/* Restore an unread final fragment and an in-flight register write. */
++static void test_quadspi_migration_write(void)
++{
++    QTestState *original =3D qts;
++
++    qts =3D qtest_init("-machine stm32l496g-disco");
++    qtest_writel(qts, QUADSPI_CR, CR_EN);
++    qtest_writel(qts, QUADSPI_DCR, DCR_FSIZE(23));
++    qspi_start_read(CMD_READ_ID, 0, false, 0, 3);
++    qspi_migrate();
++    g_assert_cmphex(qtest_readl(qts, QUADSPI_DR), =3D=3D, 0x001728c2);
++    qspi_command(CMD_WRITE_ENABLE);
++    qtest_writel(qts, QUADSPI_DLR, 1);
++    qtest_writel(qts, QUADSPI_CCR,
++                 CCR_IMODE_SINGLE | CCR_DMODE_SINGLE | 0x01);
++    qspi_migrate();
++    qtest_writeb(qts, QUADSPI_DR, 0x40);
++    qspi_migrate();
++    qtest_writeb(qts, QUADSPI_DR, 0);
++    g_assert_true(qtest_readl(qts, QUADSPI_SR) & SR_TCF);
++    g_assert_cmphex(qspi_read(CMD_READ_STATUS, 0, false, 0, 1) & 0x40,
++                    =3D=3D, 0x40);
++    qtest_quit(qts);
++    qts =3D original;
++}
++
++int main(int argc, char **argv)
++{
++    int ret;
++
++    g_test_init(&argc, &argv, NULL);
++    g_test_set_nonfatal_assertions();
++
++    qts =3D qtest_init("-machine stm32l496g-disco");
++    qtest_irq_intercept_out_named(qts, "/machine/soc/quadspi",
++                                  "sysbus-irq");
++    qtest_writel(qts, QUADSPI_CR, CR_EN);
++    qtest_writel(qts, QUADSPI_DCR, DCR_FSIZE(23));
++
++    qtest_add_func("stm32l496g-disco/quadspi/identification",
++                   test_quadspi_identification);
++    qtest_add_func("stm32l496g-disco/quadspi/sfdp", test_quadspi_sfdp);
++    qtest_add_func("stm32l496g-disco/quadspi/program-read",
++                   test_quadspi_program_read);
++    qtest_add_func("stm32l496g-disco/quadspi/quad-program",
++                   test_quadspi_quad_program);
++    qtest_add_func("stm32l496g-disco/sram2-alias", test_sram2_alias);
++    qtest_add_func("stm32l496g-disco/gpioi-exti0", test_gpioi_exti0);
++    qtest_add_func("stm32l496g-disco/exti40", test_exti40);
++    qtest_add_func("stm32l496g-disco/quadspi/fifo-refill",
++                   test_quadspi_fifo_refill);
++    qtest_add_func("stm32l496g-disco/quadspi/fifo-tail",
++                   test_quadspi_fifo_tail);
++    qtest_add_func("stm32l496g-disco/quadspi/fifo-mixed-access",
++                   test_quadspi_fifo_mixed_access);
++    qtest_add_func("stm32l496g-disco/quadspi/fifo-write-excess",
++                   test_quadspi_fifo_write_excess);
++    qtest_add_func("stm32l496g-disco/quadspi/fifo-abort",
++                   test_quadspi_fifo_abort);
++    qtest_add_func("stm32l496g-disco/quadspi/fifo-reset",
++                   test_quadspi_fifo_reset);
++    qtest_add_func("stm32l496g-disco/quadspi/disabled-command",
++                   test_quadspi_disabled_command);
++    qtest_add_func("stm32l496g-disco/quadspi/disabled-data",
++                   test_quadspi_disabled_data);
++    qtest_add_func("stm32l496g-disco/quadspi/disable-read",
++                   test_quadspi_disable_read);
++    qtest_add_func("stm32l496g-disco/quadspi/disable-write",
++                   test_quadspi_disable_write);
++    qtest_add_func("stm32l496g-disco/quadspi/address-bounds",
++                   test_quadspi_address_bounds);
++    qtest_add_func("stm32l496g-disco/quadspi/undefined-length",
++                   test_quadspi_undefined_length);
++    qtest_add_func("stm32l496g-disco/quadspi/partial-registers",
++                   test_quadspi_partial_registers);
++    qtest_add_func("stm32l496g-disco/quadspi/busy-registers",
++                   test_quadspi_busy_registers);
++    qtest_add_func("stm32l496g-disco/quadspi/unsupported-modes",
++                   test_quadspi_unsupported_modes);
++    qtest_add_func("stm32l496g-disco/quadspi/lane-modes",
++                   test_quadspi_lane_modes);
++    qtest_add_func("stm32l496g-disco/quadspi/migration-read",
++                   test_quadspi_migration_read);
++    qtest_add_func("stm32l496g-disco/quadspi/migration-write",
++                   test_quadspi_migration_write);
++
++    ret =3D g_test_run();
++    qtest_quit(qts);
++
++    return ret;
++}
 --=20
 2.49.1
-
 
