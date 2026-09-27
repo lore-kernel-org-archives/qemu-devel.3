@@ -1,36 +1,36 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3995606A320
-	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 16:17:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C302606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 16:17:52 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYQXY-0002pD-Mn; Tue, 01 Dec 2026 11:17:14 -0500
+	id 1xYQXF-0002lZ-6A; Tue, 01 Dec 2026 11:16:53 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <outgoing@sr.ht>)
- id 1xYQWW-0002Q7-Uo; Tue, 01 Dec 2026 11:16:13 -0500
+ id 1xYQWd-0002Sw-JV; Tue, 01 Dec 2026 11:16:19 -0500
 Received: from mail-a.sr.ht ([46.23.81.152])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <outgoing@sr.ht>)
- id 1xYQWR-0004nJ-JE; Tue, 01 Dec 2026 11:16:07 -0500
-DKIM-Signature: a=rsa-sha256; bh=PXvnmgROiuNqcq2mSEGYpn92OoROv+xJqNag8NT9zXg=; 
+ id 1xYQWY-0004oF-87; Tue, 01 Dec 2026 11:16:13 -0500
+DKIM-Signature: a=rsa-sha256; bh=5jvcAWUPTJiKjeglSd7D/PoDX7nsDpvguYX00w8U9NE=; 
  c=simple/simple; d=git.sr.ht;
  h=From:Date:Subject:Reply-to:In-Reply-To:To:Cc; q=dns/txt; s=20240113;
  t=1796141761; v=1;
- b=c3UuutzBaGzxyshRNiVkrI9gIlkphrBSUf0onGuPu2EnKyVn4r2ow9ohu8JEB2C96hneZgZk
- Mck3Sl8sLrkk73CUMePL7u01FlYo5aJrkN8QdCepqycSe22/XE9Khlr7oFSzeP2EuWk6MFazsss
- LQ6R26OtD5Ui+1x6F/x+QiaWFqCifpfXE5FSx7RmkPKzPtjN9D2jRzDUbOaJc2GqartvYyCuZ+9
- FzsRCFNXNGOP4Q9nL+Q9B4q6ocs18GGpZHjHivGrqUxAtjOPG6bATeKlfORko6f8kCwr7qWgi4C
- 90PyknrOfNtOunXYjd85a5OXzWpqwyqFl/0OYd2/TE17w==
+ b=gAsGgU2rjD1mFAdAbmyQ3ay1cRGa7SxFa675GIkGwWiG26NIC4q/tjWLI7ICWVlwwBELzMu8
+ h4onNEN2h7zyNZidiIwC+OLJp7JG6YH0uSNklJDrZiL3HFmHOOuJ4CnyuvIUvnGxa4yN9ucR1F3
+ CGwizedrElJj+oySffCS6JRBn5RHo/8rCIH57sM5A0BJ5lBH340ct+BOwjJ1vvkTaFsh9TbxlgK
+ CAjwOviFYSQyehGsflcsWfYJ1VsTqJ6U4rmogQAEKNcN9jN/xMyuhLF8p/weATmTpgvS+2b8+bZ
+ h0Qczn6XhRQt4BtPdZc7xyyc2lCattH1EMrrA55ny2W+A==
 Received: from git.sr.ht (unknown [46.23.81.155])
- by mail-a.sr.ht (Postfix) with ESMTPSA id 445DD230DB;
+ by mail-a.sr.ht (Postfix) with ESMTPSA id AB07123128;
  Tue, 01 Dec 2026 16:16:01 +0000 (UTC)
 From: ~mohammadodeh <mohammadodeh@git.sr.ht>
 Date: Sun, 27 Sep 2026 10:32:38 +0300
-Subject: [PATCH qemu v2 3/7] hw/arm: Add STM32L496G-DISCO machine
-Message-ID: <179614176044.3824.11954491795752883939-3@git.sr.ht>
+Subject: [PATCH qemu v2 6/7] hw/arm: Configure STM32L4 EXTI lines per SoC
+Message-ID: <179614176044.3824.11954491795752883939-6@git.sr.ht>
 X-Mailer: git.sr.ht
 In-Reply-To: <179614176044.3824.11954491795752883939-0@git.sr.ht>
 To: qemu-devel@nongnu.org
@@ -77,400 +77,290 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Mohammad Odeh <mohammad.odeh@exalt.ps>
 
-Model the STM32L496xG memory layout, including the SRAM2 alias
-that follows SRAM1. Wire the board MX25R6435F to QuadSPI.
+Keep 40 EXTI lines on L4x5 and expose line 40 on the L496.
+Route the new I2C4 wakeup input to NVIC IRQ 83.
 
 Signed-off-by: Mohammad Odeh <mohammad.odeh@exalt.ps>
 ---
- MAINTAINERS                          |  7 ++
- docs/system/arm/stm32.rst            |  1 +
- docs/system/arm/stm32l496g-disco.rst | 44 +++++++++++++
- docs/system/target-arm.rst           |  1 +
- hw/arm/Kconfig                       |  7 ++
- hw/arm/meson.build                   |  1 +
- hw/arm/stm32l496g-disco.c            | 95 ++++++++++++++++++++++++++++
- hw/arm/stm32l4x5_soc.c               | 34 ++++++++--
- include/hw/arm/stm32l4x5_soc.h       |  7 +-
- 9 files changed, 191 insertions(+), 6 deletions(-)
- create mode 100644 docs/system/arm/stm32l496g-disco.rst
- create mode 100644 hw/arm/stm32l496g-disco.c
+ hw/arm/stm32l4x5_soc.c           | 11 ++++--
+ hw/misc/stm32l4x5_exti.c         | 68 ++++++++++++++++++++------------
+ include/hw/arm/stm32l4x5_soc.h   |  1 +
+ include/hw/misc/stm32l4x5_exti.h |  6 ++-
+ 4 files changed, 55 insertions(+), 31 deletions(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 7a820703f8..7e114f0698 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -1123,6 +1123,13 @@ F: hw/ssi/stm32l4x5_quadspi.c
- F: include/hw/*/stm32l4x5_*.h
- F: tests/qtest/stm32l4x5*
-=20
-+STM32L496G-DISCO
-+M: Mohammad Odeh <zephyr@exalt.ps>
-+L: qemu-arm@nongnu.org
-+S: Maintained
-+F: hw/arm/stm32l496g-disco.c
-+F: docs/system/arm/stm32l496g-disco.rst
-+
- STM32VLDISCOVERY
- M: Alexandre Iooss <erdnaxe@crans.org>
- L: qemu-arm@nongnu.org
-diff --git a/docs/system/arm/stm32.rst b/docs/system/arm/stm32.rst
-index 23b03f9029..70746f8e79 100644
---- a/docs/system/arm/stm32.rst
-+++ b/docs/system/arm/stm32.rst
-@@ -23,6 +23,7 @@ The following machines are based on this Arm Cortex-M4F chi=
-p :
- - ``netduinoplus2``     Netduino Plus 2 board with STM32F405RGT6 microcontro=
-ller
- - ``olimex-stm32-h405`` Olimex STM32 H405 board with STM32F405RGT6 microcont=
-roller
- - ``b-l475e-iot01a``     :doc:`B-L475E-IOT01A IoT Node </system/arm/b-l475e-=
-iot01a>` board with STM32L475VG microcontroller
-+- ``stm32l496g-disco``   :doc:`STM32L496G-DISCO Discovery Kit </system/arm/s=
-tm32l496g-disco>` board with STM32L496AG microcontroller
-=20
- There are many other STM32 series that are currently not supported by QEMU.
-=20
-diff --git a/docs/system/arm/stm32l496g-disco.rst b/docs/system/arm/stm32l496=
-g-disco.rst
-new file mode 100644
-index 0000000000..00900c09e6
---- /dev/null
-+++ b/docs/system/arm/stm32l496g-disco.rst
-@@ -0,0 +1,44 @@
-+.. SPDX-License-Identifier: GPL-2.0-or-later
-+
-+STM32L496G-DISCO Discovery Kit (``stm32l496g-disco``)
-+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D
-+
-+The STM32L496G-DISCO Discovery Kit uses an STM32L496AG microcontroller with
-+an Arm Cortex-M4F core, 1 MiB of internal flash, 256 KiB of SRAM1, and 64 KiB
-+of SRAM2. SRAM2 is accessible at both ``0x10000000`` and ``0x20040000``.
-+The second address places SRAM2 directly after SRAM1.
-+
-+Supported devices
-+-----------------
-+
-+The machine initially supports the devices shared with the STM32L4x5 model:
-+
-+- Cortex-M4F processor
-+- Internal flash and SRAM
-+- Reset and clock control
-+- EXTI and system configuration controllers
-+- GPIO ports A through H
-+- USART1, USART2, USART3, UART4, UART5, and LPUART1
-+- QuadSPI controller in indirect mode
-+- MX25R6435F QuadSPI flash
-+
-+Missing devices
-+---------------
-+
-+The following board features are not currently modeled:
-+
-+- GPIO port I
-+- Timers, RTC, watchdogs, ADC, and DAC
-+- I2C, SPI, SDMMC, USB, and FMC controllers
-+- On-board display, joystick, and sensors
-+
-+Boot options
-+------------
-+
-+USART2 is the console used by the Zephyr board configuration. It is QEMU's
-+second serial backend, so start a Zephyr image with:
-+
-+.. code-block:: bash
-+
-+   qemu-system-arm -M stm32l496g-disco -kernel zephyr.elf \
-+     -nographic -serial null -serial stdio
-diff --git a/docs/system/target-arm.rst b/docs/system/target-arm.rst
-index 260cd7e4d6..c7d9947655 100644
---- a/docs/system/target-arm.rst
-+++ b/docs/system/target-arm.rst
-@@ -82,6 +82,7 @@ Board-specific documentation
-    arm/aspeed
-    arm/bananapi_m2u.rst
-    arm/b-l475e-iot01a.rst
-+   arm/stm32l496g-disco.rst
-    arm/sabrelite
-    arm/digic
-    arm/cubieboard
-diff --git a/hw/arm/Kconfig b/hw/arm/Kconfig
-index 94a01c412b..5faa5d4ee1 100644
---- a/hw/arm/Kconfig
-+++ b/hw/arm/Kconfig
-@@ -389,6 +389,13 @@ config B_L475E_IOT01A
-     select STM32L4X5_SOC
-     imply DM163
-=20
-+config STM32L496G_DISCO
-+    bool
-+    default y
-+    depends on TCG && ARM
-+    select STM32L4X5_SOC
-+    select SSI_M25P80
-+
- config STM32L4X5_SOC
-     bool
-     select ARM_V7M
-diff --git a/hw/arm/meson.build b/hw/arm/meson.build
-index f3c1b0e00f..bc6d8ff86b 100644
---- a/hw/arm/meson.build
-+++ b/hw/arm/meson.build
-@@ -35,6 +35,7 @@ arm_common_ss.add(when: 'CONFIG_STM32F100_SOC', if_true: fi=
-les('stm32f100_soc.c'
- arm_common_ss.add(when: 'CONFIG_STM32F205_SOC', if_true: files('stm32f205_so=
-c.c'))
- arm_common_ss.add(when: 'CONFIG_STM32F405_SOC', if_true: files('stm32f405_so=
-c.c'))
- arm_common_ss.add(when: 'CONFIG_B_L475E_IOT01A', if_true: files('b-l475e-iot=
-01a.c'))
-+arm_common_ss.add(when: 'CONFIG_STM32L496G_DISCO', if_true: files('stm32l496=
-g-disco.c'))
- arm_common_ss.add(when: 'CONFIG_STM32L4X5_SOC', if_true: files('stm32l4x5_so=
-c.c'))
- arm_common_ss.add(when: 'CONFIG_XLNX_ZYNQMP_ARM', if_true: files('xlnx-zynqm=
-p.c', 'xlnx-zcu102.c'))
- arm_common_ss.add(when: 'CONFIG_XLNX_VERSAL', if_true: files('xlnx-versal.c'=
-, 'xlnx-versal-virt.c'))
-diff --git a/hw/arm/stm32l496g-disco.c b/hw/arm/stm32l496g-disco.c
-new file mode 100644
-index 0000000000..2b16e1fa4a
---- /dev/null
-+++ b/hw/arm/stm32l496g-disco.c
-@@ -0,0 +1,95 @@
-+/*
-+ * STM32L496G-DISCO Discovery Kit machine
-+ *
-+ * Copyright (c) 2026 EXALT Technologies
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+
-+/*
-+ * The reference used is the STMicroelectronics UM2160 user manual for the
-+ * Discovery kit with STM32L496AG MCU and the RM0351 reference manual.
-+ */
-+
-+#include "qemu/osdep.h"
-+#include "qapi/error.h"
-+#include "hw/arm/armv7m.h"
-+#include "hw/arm/boot.h"
-+#include "hw/arm/stm32l4x5_soc.h"
-+#include "hw/core/boards.h"
-+#include "hw/core/qdev-properties.h"
-+#include "hw/core/irq.h"
-+#include "hw/ssi/ssi.h"
-+#include "system/blockdev.h"
-+
-+#define TYPE_STM32L496G_DISCO MACHINE_TYPE_NAME("stm32l496g-disco")
-+OBJECT_DECLARE_SIMPLE_TYPE(Stm32l496gDiscoMachineState,
-+                           STM32L496G_DISCO)
-+
-+typedef struct Stm32l496gDiscoMachineState {
-+    MachineState parent_obj;
-+
-+    Stm32l4x5SocState soc;
-+} Stm32l496gDiscoMachineState;
-+
-+static void stm32l496g_disco_init(MachineState *machine)
-+{
-+    Stm32l496gDiscoMachineState *s =3D STM32L496G_DISCO(machine);
-+    const Stm32l4x5SocClass *sc;
-+    DeviceState *flash;
-+    DriveInfo *dinfo;
-+    BusState *bus;
-+    qemu_irq flash_cs;
-+
-+    object_initialize_child(OBJECT(machine), "soc", &s->soc,
-+                            TYPE_STM32L496XG_SOC);
-+    sysbus_realize(SYS_BUS_DEVICE(&s->soc), &error_fatal);
-+
-+    bus =3D qdev_get_child_bus(DEVICE(&s->soc.quadspi), "ssi");
-+    flash =3D qdev_new("mx25r6435f");
-+    dinfo =3D drive_get(IF_MTD, 0, 0);
-+    if (dinfo) {
-+        qdev_prop_set_drive_err(flash, "drive", blk_by_legacy_dinfo(dinfo),
-+                                &error_fatal);
-+    }
-+    qdev_realize_and_unref(flash, bus, &error_fatal);
-+
-+    flash_cs =3D qdev_get_gpio_in_named(flash, SSI_GPIO_CS, 0);
-+    qdev_connect_gpio_out_named(DEVICE(&s->soc.quadspi), "cs", 0,
-+                                flash_cs);
-+    qemu_set_irq(flash_cs, 1);
-+
-+    sc =3D STM32L4X5_SOC_GET_CLASS(&s->soc);
-+    armv7m_load_kernel(s->soc.armv7m.cpu, machine->kernel_filename, 0,
-+                       sc->flash_size);
-+}
-+
-+static void stm32l496g_disco_machine_init(ObjectClass *oc, const void *data)
-+{
-+    MachineClass *mc =3D MACHINE_CLASS(oc);
-+    static const char *machine_valid_cpu_types[] =3D {
-+        ARM_CPU_TYPE_NAME("cortex-m4"),
-+        NULL
-+    };
-+
-+    mc->desc =3D "STM32L496G-DISCO Discovery Kit (Cortex-M4)";
-+    mc->init =3D stm32l496g_disco_init;
-+    mc->valid_cpu_types =3D machine_valid_cpu_types;
-+
-+    /* SRAM is allocated by the SoC. */
-+    mc->default_ram_size =3D 0;
-+}
-+
-+static void stm32l496g_disco_machine_register_types(void)
-+{
-+    static const TypeInfo machine_type =3D {
-+        .name =3D TYPE_STM32L496G_DISCO,
-+        .parent =3D TYPE_MACHINE,
-+        .instance_size =3D sizeof(Stm32l496gDiscoMachineState),
-+        .class_init =3D stm32l496g_disco_machine_init,
-+    };
-+
-+    type_register_static(&machine_type);
-+}
-+
-+type_init(stm32l496g_disco_machine_register_types)
 diff --git a/hw/arm/stm32l4x5_soc.c b/hw/arm/stm32l4x5_soc.c
-index d91d18e88b..249001121d 100644
+index 4a01b47aee..2052521a25 100644
 --- a/hw/arm/stm32l4x5_soc.c
 +++ b/hw/arm/stm32l4x5_soc.c
-@@ -1,5 +1,5 @@
- /*
-- * STM32L4x5 SoC family
-+ * STM32L4x5 and STM32L4x6 SoC model
-  *
-  * Copyright (c) 2023-2024 Arnaud Minier <arnaud.minier@telecom-paris.fr>
-  * Copyright (c) 2023-2024 In=C3=A8s Varhol <ines.varhol@telecom-paris.fr>
-@@ -35,9 +35,7 @@
-=20
- #define FLASH_BASE_ADDRESS 0x08000000
- #define SRAM1_BASE_ADDRESS 0x20000000
--#define SRAM1_SIZE (96 * KiB)
- #define SRAM2_BASE_ADDRESS 0x10000000
--#define SRAM2_SIZE (32 * KiB)
-=20
+@@ -40,14 +40,13 @@
  #define EXTI_ADDR 0x40010400
  #define SYSCFG_ADDR 0x40010000
-@@ -189,17 +187,25 @@ static void stm32l4x5_soc_realize(DeviceState *dev_soc,=
- Error **errp)
-     memory_region_add_subregion(system_memory, FLASH_BASE_ADDRESS, &s->flash=
-);
-     memory_region_add_subregion(system_memory, 0, &s->flash_alias);
 =20
--    if (!memory_region_init_ram(&s->sram1, OBJECT(dev_soc), "SRAM1", SRAM1_S=
-IZE,
-+    if (!memory_region_init_ram(&s->sram1, OBJECT(dev_soc), "SRAM1",
-+                                sc->sram1_size,
-                                 errp)) {
+-#define NUM_EXTI_IRQ 40
+ /* Match exti line connections with their CPU IRQ number */
+ /* See Vector Table (Reference Manual p.396) */
+ /*
+  * Some IRQs are connected to the same CPU IRQ (denoted by -1)
+  * and require an intermediary OR gate to function correctly.
+  */
+-static const int exti_irq[NUM_EXTI_IRQ] =3D {
++static const int exti_irq[STM32L4X6_EXTI_NUM_LINES] =3D {
+     6,                      /* GPIO[0]                 */
+     7,                      /* GPIO[1]                 */
+     8,                      /* GPIO[2]                 */
+@@ -74,7 +73,8 @@ static const int exti_irq[NUM_EXTI_IRQ] =3D {
+     66,                     /* LPTIM2, Direct          */
+     76,                     /* SWPMI1 wakeup, Direct   */
+     -1, -1, -1, -1,         /* PVM[1..4] OR gate 1     */
+-    78                      /* LCD wakeup, Direct      */
++    78,                     /* LCD wakeup, Direct      */
++    83,                     /* I2C4 wakeup, Direct     */
+ };
+ #define RCC_BASE_ADDRESS 0x40021000
+ #define RCC_IRQ 5
+@@ -281,6 +281,7 @@ static void stm32l4x5_soc_realize(DeviceState *dev_soc, E=
+rror **errp)
+=20
+     /* EXTI device */
+     busdev =3D SYS_BUS_DEVICE(&s->exti);
++    qdev_prop_set_uint32(DEVICE(&s->exti), "num-lines", sc->num_exti_lines);
+     if (!sysbus_realize(busdev, errp)) {
          return;
      }
-     memory_region_add_subregion(system_memory, SRAM1_BASE_ADDRESS, &s->sram1=
-);
-=20
--    if (!memory_region_init_ram(&s->sram2, OBJECT(dev_soc), "SRAM2", SRAM2_S=
-IZE,
-+    if (!memory_region_init_ram(&s->sram2, OBJECT(dev_soc), "SRAM2",
-+                                sc->sram2_size,
-                                 errp)) {
-         return;
+@@ -317,7 +318,7 @@ static void stm32l4x5_soc_realize(DeviceState *dev_soc, E=
+rror **errp)
      }
-     memory_region_add_subregion(system_memory, SRAM2_BASE_ADDRESS, &s->sram2=
-);
-+    if (sc->sram2_alias_addr) {
-+        memory_region_init_alias(&s->sram2_alias, OBJECT(dev_soc),
-+                                 "sram2-alias", &s->sram2, 0, sc->sram2_size=
-);
-+        memory_region_add_subregion(system_memory, sc->sram2_alias_addr,
-+                                    &s->sram2_alias);
-+    }
 =20
-     object_initialize_child(OBJECT(dev_soc), "armv7m", &s->armv7m, TYPE_ARMV=
-7M);
-     armv7m =3D DEVICE(&s->armv7m);
-@@ -456,11 +462,15 @@ static void stm32l4x5_soc_class_init(ObjectClass *klass=
-, const void *data)
- {
-=20
-     DeviceClass *dc =3D DEVICE_CLASS(klass);
-+    Stm32l4x5SocClass *ssc =3D STM32L4X5_SOC_CLASS(klass);
-=20
-     dc->realize =3D stm32l4x5_soc_realize;
-     /* Reason: Mapped at fixed location on the system bus */
-     dc->user_creatable =3D false;
-     /* No vmstate or reset required: device has no internal state */
-+
-+    ssc->sram1_size =3D 96 * KiB;
-+    ssc->sram2_size =3D 32 * KiB;
+     /* IRQs that don't require fan-in */
+-    for (unsigned i =3D 0; i < NUM_EXTI_IRQ; i++) {
++    for (unsigned i =3D 0; i < sc->num_exti_lines; i++) {
+         if (exti_irq[i] !=3D -1) {
+             sysbus_connect_irq(busdev, i,
+                                qdev_get_gpio_in(armv7m, exti_irq[i]));
+@@ -477,6 +478,7 @@ static void stm32l4x5_soc_class_init(ObjectClass *klass, =
+const void *data)
+     ssc->sram1_size =3D 96 * KiB;
+     ssc->sram2_size =3D 32 * KiB;
+     ssc->num_gpio_ports =3D STM32L4X5_NUM_GPIO_PORTS;
++    ssc->num_exti_lines =3D STM32L4X5_EXTI_NUM_LINES;
  }
 =20
  static void stm32l4x5xc_soc_class_init(ObjectClass *oc, const void *data)
-@@ -484,6 +494,16 @@ static void stm32l4x5xg_soc_class_init(ObjectClass *oc, =
-const void *data)
-     ssc->flash_size =3D 1 * MiB;
+@@ -509,6 +511,7 @@ static void stm32l496xg_soc_class_init(ObjectClass *oc, c=
+onst void *data)
+     ssc->sram2_size =3D 64 * KiB;
+     ssc->sram2_alias_addr =3D 0x20040000;
+     ssc->num_gpio_ports =3D STM32L4X6_NUM_GPIO_PORTS;
++    ssc->num_exti_lines =3D STM32L4X6_EXTI_NUM_LINES;
  }
 =20
-+static void stm32l496xg_soc_class_init(ObjectClass *oc, const void *data)
+ static const TypeInfo stm32l4x5_soc_types[] =3D {
+diff --git a/hw/misc/stm32l4x5_exti.c b/hw/misc/stm32l4x5_exti.c
+index 8de4568de7..5d1b8d8422 100644
+--- a/hw/misc/stm32l4x5_exti.c
++++ b/hw/misc/stm32l4x5_exti.c
+@@ -24,8 +24,10 @@
+=20
+ #include "qemu/osdep.h"
+ #include "qemu/log.h"
++#include "qapi/error.h"
+ #include "trace.h"
+ #include "hw/core/irq.h"
++#include "hw/core/qdev-properties.h"
+ #include "migration/vmstate.h"
+ #include "hw/misc/stm32l4x5_exti.h"
+=20
+@@ -43,17 +45,11 @@
+ #define EXTI_PR2    0x34
+=20
+ #define EXTI_MAX_IRQ_PER_BANK 32
+-#define EXTI_IRQS_BANK0  32
+-#define EXTI_IRQS_BANK1  8
+-
+-static const unsigned irqs_per_bank[EXTI_NUM_REGISTER] =3D {
+-    EXTI_IRQS_BANK0,
+-    EXTI_IRQS_BANK1,
+-};
+=20
+ static const uint32_t exti_romask[EXTI_NUM_REGISTER] =3D {
+     0xff820000, /* 0b11111111_10000010_00000000_00000000 */
+-    0x00000087, /* 0b00000000_00000000_00000000_10000111 */
++    /* Bit 8 is EXTI40, the I2C4 wakeup line on L496. */
++    0x00000187, /* 0b00000000_00000000_00000001_10000111 */
+ };
+=20
+ static unsigned regbank_index_by_irq(unsigned irq)
+@@ -66,14 +62,19 @@ static unsigned regbank_index_by_addr(hwaddr addr)
+     return addr >=3D EXTI_IMR2 ? 1 : 0;
+ }
+=20
+-static unsigned valid_mask(unsigned bank)
++static unsigned lines_in_bank(const Stm32l4x5ExtiState *s, unsigned bank)
 +{
-+    Stm32l4x5SocClass *ssc =3D STM32L4X5_SOC_CLASS(oc);
-+
-+    ssc->flash_size =3D 1 * MiB;
-+    ssc->sram1_size =3D 256 * KiB;
-+    ssc->sram2_size =3D 64 * KiB;
-+    ssc->sram2_alias_addr =3D 0x20040000;
++    return bank ? s->num_lines - EXTI_MAX_IRQ_PER_BANK : EXTI_MAX_IRQ_PER_BA=
+NK;
 +}
 +
- static const TypeInfo stm32l4x5_soc_types[] =3D {
-     {
-         .name           =3D TYPE_STM32L4X5XC_SOC,
-@@ -497,6 +517,10 @@ static const TypeInfo stm32l4x5_soc_types[] =3D {
-         .name           =3D TYPE_STM32L4X5XG_SOC,
-         .parent         =3D TYPE_STM32L4X5_SOC,
-         .class_init     =3D stm32l4x5xg_soc_class_init,
-+    }, {
-+        .name           =3D TYPE_STM32L496XG_SOC,
-+        .parent         =3D TYPE_STM32L4X5_SOC,
-+        .class_init     =3D stm32l496xg_soc_class_init,
-     }, {
-         .name           =3D TYPE_STM32L4X5_SOC,
-         .parent         =3D TYPE_SYS_BUS_DEVICE,
++static unsigned valid_mask(const Stm32l4x5ExtiState *s, unsigned bank)
+ {
+-    return MAKE_64BIT_MASK(0, irqs_per_bank[bank]);
++    return MAKE_64BIT_MASK(0, lines_in_bank(s, bank));
+ }
+=20
+-static unsigned configurable_mask(unsigned bank)
++static unsigned configurable_mask(const Stm32l4x5ExtiState *s, unsigned bank)
+ {
+-    return valid_mask(bank) & ~exti_romask[bank];
++    return valid_mask(s, bank) & ~exti_romask[bank];
+ }
+=20
+ static void stm32l4x5_exti_reset_hold(Object *obj, ResetType type)
+@@ -81,7 +82,7 @@ static void stm32l4x5_exti_reset_hold(Object *obj, ResetTyp=
+e type)
+     Stm32l4x5ExtiState *s =3D STM32L4X5_EXTI(obj);
+=20
+     for (unsigned bank =3D 0; bank < EXTI_NUM_REGISTER; bank++) {
+-        s->imr[bank] =3D exti_romask[bank];
++        s->imr[bank] =3D exti_romask[bank] & valid_mask(s, bank);
+         s->emr[bank] =3D 0x00000000;
+         s->rtsr[bank] =3D 0x00000000;
+         s->ftsr[bank] =3D 0x00000000;
+@@ -184,28 +185,28 @@ static void stm32l4x5_exti_write(void *opaque, hwaddr a=
+ddr,
+     switch (addr) {
+     case EXTI_IMR1:
+     case EXTI_IMR2:
+-        s->imr[bank] =3D val64 & valid_mask(bank);
++        s->imr[bank] =3D val64 & valid_mask(s, bank);
+         return;
+     case EXTI_EMR1:
+     case EXTI_EMR2:
+-        s->emr[bank] =3D val64 & valid_mask(bank);
++        s->emr[bank] =3D val64 & valid_mask(s, bank);
+         return;
+     case EXTI_RTSR1:
+     case EXTI_RTSR2:
+-        s->rtsr[bank] =3D val64 & configurable_mask(bank);
++        s->rtsr[bank] =3D val64 & configurable_mask(s, bank);
+         return;
+     case EXTI_FTSR1:
+     case EXTI_FTSR2:
+-        s->ftsr[bank] =3D val64 & configurable_mask(bank);
++        s->ftsr[bank] =3D val64 & configurable_mask(s, bank);
+         return;
+     case EXTI_SWIER1:
+     case EXTI_SWIER2: {
+-        const uint32_t set =3D val64 & configurable_mask(bank);
++        const uint32_t set =3D val64 & configurable_mask(s, bank);
+         const uint32_t pend =3D set & ~s->swier[bank] & s->imr[bank] &
+                               ~s->pr[bank];
+         s->swier[bank] =3D set;
+         s->pr[bank] |=3D pend;
+-        for (unsigned i =3D 0; i < irqs_per_bank[bank]; i++) {
++        for (unsigned i =3D 0; i < lines_in_bank(s, bank); i++) {
+             if (extract32(pend, i, 1)) {
+                 qemu_irq_pulse(s->irq[i + 32 * bank]);
+             }
+@@ -214,7 +215,8 @@ static void stm32l4x5_exti_write(void *opaque, hwaddr add=
+r,
+     }
+     case EXTI_PR1:
+     case EXTI_PR2: {
+-        const uint32_t cleared =3D s->pr[bank] & val64 & configurable_mask(b=
+ank);
++        const uint32_t cleared =3D s->pr[bank] & val64 &
++                                 configurable_mask(s, bank);
+         /* This bit is cleared by writing a 1 to it */
+         s->pr[bank] &=3D ~cleared;
+         /* Software triggered interrupts are cleared as well */
+@@ -244,17 +246,31 @@ static void stm32l4x5_exti_init(Object *obj)
+ {
+     Stm32l4x5ExtiState *s =3D STM32L4X5_EXTI(obj);
+=20
+-    for (size_t i =3D 0; i < EXTI_NUM_LINES; i++) {
+-        sysbus_init_irq(SYS_BUS_DEVICE(obj), &s->irq[i]);
+-    }
+-
+     memory_region_init_io(&s->mmio, obj, &stm32l4x5_exti_ops, s,
+                           TYPE_STM32L4X5_EXTI, 0x400);
+     sysbus_init_mmio(SYS_BUS_DEVICE(obj), &s->mmio);
++}
+=20
+-    qdev_init_gpio_in(DEVICE(obj), stm32l4x5_exti_set_irq, EXTI_NUM_LINES);
++static void stm32l4x5_exti_realize(DeviceState *dev, Error **errp)
++{
++    Stm32l4x5ExtiState *s =3D STM32L4X5_EXTI(dev);
++
++    if (s->num_lines < STM32L4X5_EXTI_NUM_LINES ||
++        s->num_lines > STM32L4X6_EXTI_NUM_LINES) {
++        error_setg(errp, "EXTI: invalid line count %" PRIu32, s->num_lines);
++        return;
++    }
++    for (size_t i =3D 0; i < s->num_lines; i++) {
++        sysbus_init_irq(SYS_BUS_DEVICE(dev), &s->irq[i]);
++    }
++    qdev_init_gpio_in(dev, stm32l4x5_exti_set_irq, s->num_lines);
+ }
+=20
++static const Property stm32l4x5_exti_properties[] =3D {
++    DEFINE_PROP_UINT32("num-lines", Stm32l4x5ExtiState, num_lines,
++                       STM32L4X5_EXTI_NUM_LINES),
++};
++
+ static const VMStateDescription vmstate_stm32l4x5_exti =3D {
+     .name =3D TYPE_STM32L4X5_EXTI,
+     .version_id =3D 2,
+@@ -277,6 +293,8 @@ static void stm32l4x5_exti_class_init(ObjectClass *klass,=
+ const void *data)
+     ResettableClass *rc =3D RESETTABLE_CLASS(klass);
+=20
+     dc->vmsd =3D &vmstate_stm32l4x5_exti;
++    dc->realize =3D stm32l4x5_exti_realize;
++    device_class_set_props(dc, stm32l4x5_exti_properties);
+     rc->phases.hold =3D stm32l4x5_exti_reset_hold;
+ }
+=20
 diff --git a/include/hw/arm/stm32l4x5_soc.h b/include/hw/arm/stm32l4x5_soc.h
-index 5b5e817ee7..e3f7a18197 100644
+index bb3f820414..0dcd90125e 100644
 --- a/include/hw/arm/stm32l4x5_soc.h
 +++ b/include/hw/arm/stm32l4x5_soc.h
-@@ -1,5 +1,5 @@
- /*
-- * STM32L4x5 SoC family
-+ * STM32L4x5 and STM32L4x6 SoC model
-  *
-  * Copyright (c) 2023 Arnaud Minier <arnaud.minier@telecom-paris.fr>
-  * Copyright (c) 2023 In=C3=A8s Varhol <ines.varhol@telecom-paris.fr>
-@@ -39,6 +39,7 @@
- #define TYPE_STM32L4X5XC_SOC "stm32l4x5xc-soc"
- #define TYPE_STM32L4X5XE_SOC "stm32l4x5xe-soc"
- #define TYPE_STM32L4X5XG_SOC "stm32l4x5xg-soc"
-+#define TYPE_STM32L496XG_SOC "stm32l496xg-soc"
- OBJECT_DECLARE_TYPE(Stm32l4x5SocState, Stm32l4x5SocClass, STM32L4X5_SOC)
-=20
- #define NUM_EXTI_OR_GATES 4
-@@ -63,6 +64,7 @@ struct Stm32l4x5SocState {
-=20
-     MemoryRegion sram1;
-     MemoryRegion sram2;
-+    MemoryRegion sram2_alias;
-     MemoryRegion flash;
-     MemoryRegion flash_alias;
+@@ -77,6 +77,7 @@ struct Stm32l4x5SocClass {
+     size_t sram2_size;
+     hwaddr sram2_alias_addr;
+     uint32_t num_gpio_ports;
++    uint32_t num_exti_lines;
  };
-@@ -71,6 +73,9 @@ struct Stm32l4x5SocClass {
-     SysBusDeviceClass parent_class;
 =20
-     size_t flash_size;
-+    size_t sram1_size;
-+    size_t sram2_size;
-+    hwaddr sram2_alias_addr;
+ #endif
+diff --git a/include/hw/misc/stm32l4x5_exti.h b/include/hw/misc/stm32l4x5_ext=
+i.h
+index 543662c7b9..49b6304b67 100644
+--- a/include/hw/misc/stm32l4x5_exti.h
++++ b/include/hw/misc/stm32l4x5_exti.h
+@@ -30,7 +30,8 @@
+ #define TYPE_STM32L4X5_EXTI "stm32l4x5-exti"
+ OBJECT_DECLARE_SIMPLE_TYPE(Stm32l4x5ExtiState, STM32L4X5_EXTI)
+=20
+-#define EXTI_NUM_LINES 40
++#define STM32L4X5_EXTI_NUM_LINES 40
++#define STM32L4X6_EXTI_NUM_LINES 41
+ #define EXTI_NUM_REGISTER 2
+=20
+ struct Stm32l4x5ExtiState {
+@@ -38,6 +39,7 @@ struct Stm32l4x5ExtiState {
+=20
+     MemoryRegion mmio;
+=20
++    uint32_t num_lines;
+     uint32_t imr[EXTI_NUM_REGISTER];
+     uint32_t emr[EXTI_NUM_REGISTER];
+     uint32_t rtsr[EXTI_NUM_REGISTER];
+@@ -47,7 +49,7 @@ struct Stm32l4x5ExtiState {
+=20
+     /* used for edge detection */
+     uint32_t irq_levels[EXTI_NUM_REGISTER];
+-    qemu_irq irq[EXTI_NUM_LINES];
++    qemu_irq irq[STM32L4X6_EXTI_NUM_LINES];
  };
 =20
  #endif
