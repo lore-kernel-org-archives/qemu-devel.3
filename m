@@ -1,36 +1,36 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B983606A31D
-	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:45:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 131F2606A32F
+	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:45:15 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xaxN2-0001iN-MV; Tue, 08 Dec 2026 10:44:49 -0500
+	id 1xaxNK-0002F9-Fd; Tue, 08 Dec 2026 10:45:06 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <outgoing@sr.ht>)
- id 1xaxM6-0008Fy-0r; Tue, 08 Dec 2026 10:43:51 -0500
+ id 1xaxM5-0008Fo-8H; Tue, 08 Dec 2026 10:43:51 -0500
 Received: from mail-a.sr.ht ([46.23.81.152])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <outgoing@sr.ht>)
- id 1xaxLy-00032b-Eq; Tue, 08 Dec 2026 10:43:48 -0500
-DKIM-Signature: a=rsa-sha256; bh=o6dJqSlNLIFbdOP7eJWNRqiZDWGh5gZPaJORo4vteKw=; 
+ id 1xaxLy-00034f-Fs; Tue, 08 Dec 2026 10:43:47 -0500
+DKIM-Signature: a=rsa-sha256; bh=PXvnmgROiuNqcq2mSEGYpn92OoROv+xJqNag8NT9zXg=; 
  c=simple/simple; d=git.sr.ht;
  h=From:Date:Subject:Reply-to:In-Reply-To:To:Cc; q=dns/txt; s=20240113;
  t=1796744608; v=1;
- b=lFpYv4f3/HvRyBJu3Aux1gXz/iOV1bANs3ZOqVJpYxXSUAREhxZ/8iafPihQ6Sg/y+Jdw+cp
- ManhjbKDpf+iuEsCn6r2tyq/ThBKlBqWZqOJwoam/vHhpCgvnXQwGv95q/Q4MbClzvn6+Nm6fp3
- NFbFAiTyLe6JrxpzvkiVOB3EEGKnG1FVQXNqXucYk1Uw0IcZelkr6Ujz9G8+W5PvTRoARzt7JVj
- dPbRaTPMZ3ITA4aRhTUt3dQWp78FBb50cYt521yKSJO7LpvHtbbV3H0nUsVA0WQTITBRTipqCrj
- mxYsJrUqNfrgpx3SpD0pkV2wjp6wx/+oTfxnHQ7J+pO7A==
+ b=R3Lyhn8e2ExuwUuLDpMGkstXSuMO9SsuKQuIIGvxElFcOwqq50OhieZh0rrLCkoKi4vHi2/h
+ JCbkAg6QRXI23T4YilLIzhO1ir2OGI1Tu8oaczWx5Ry2SPzH7lSfBxIwk1c2SksvESyoAKN6MMX
+ kEV57My3YAV4/S5vu0x2Kdh6+G0+K8rZDpqcGCw7K1edhWjJ9cjbfanVQn9gZ16mdLf0iM1sl7H
+ y+p9g9euPdrJolOnoxVtoudYcwncwJ2DdmD6W3bs0Mu/BTxbLFaa76VN4+boGUGpXLEj2TcYy5K
+ Coq9dU19PN2h1mZ5GbutisorpndnewzW5JifP3iCfw6sA==
 Received: from git.sr.ht (unknown [46.23.81.155])
- by mail-a.sr.ht (Postfix) with ESMTPSA id 2377B23419;
+ by mail-a.sr.ht (Postfix) with ESMTPSA id 3B7752341A;
  Tue, 08 Dec 2026 15:43:28 +0000 (UTC)
 From: ~mohammadodeh <mohammadodeh@git.sr.ht>
-Date: Sun, 27 Sep 2026 10:09:50 +0300
-Subject: [PATCH qemu v3 2/7] hw/ssi: Add STM32L4x5 QuadSPI controller
-Message-ID: <179674460733.22433.6969676084491424800-2@git.sr.ht>
+Date: Sun, 27 Sep 2026 10:32:38 +0300
+Subject: [PATCH qemu v3 3/7] hw/arm: Add STM32L496G-DISCO machine
+Message-ID: <179674460733.22433.6969676084491424800-3@git.sr.ht>
 X-Mailer: git.sr.ht
 In-Reply-To: <179674460733.22433.6969676084491424800-0@git.sr.ht>
 To: qemu-devel@nongnu.org
@@ -77,133 +77,170 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Mohammad Odeh <mohammad.odeh@exalt.ps>
 
-Model the STM32L4x5 QuadSPI controller indirect read and write modes.
-Wire its clock, interrupt, and SSI bus into the STM32L4x5 SoC.
-
-Ignore MMIO while the RCC clock is off and keep transfer state.
-
-Automatic polling, memory-mapped mode, and DMA are not implemented.
+Model the STM32L496xG memory layout, including the SRAM2 alias
+that follows SRAM1. Wire the board MX25R6435F to QuadSPI.
 
 Signed-off-by: Mohammad Odeh <mohammad.odeh@exalt.ps>
 ---
- MAINTAINERS                        |   1 +
- hw/arm/Kconfig                     |   1 +
- hw/arm/stm32l4x5_soc.c             |  17 +
- hw/ssi/Kconfig                     |   4 +
- hw/ssi/meson.build                 |   1 +
- hw/ssi/stm32l4x5_quadspi.c         | 690 +++++++++++++++++++++++++++++
- include/hw/arm/stm32l4x5_soc.h     |   2 +
- include/hw/ssi/stm32l4x5_quadspi.h |  51 +++
- 8 files changed, 767 insertions(+)
- create mode 100644 hw/ssi/stm32l4x5_quadspi.c
- create mode 100644 include/hw/ssi/stm32l4x5_quadspi.h
+ MAINTAINERS                          |  7 ++
+ docs/system/arm/stm32.rst            |  1 +
+ docs/system/arm/stm32l496g-disco.rst | 44 +++++++++++++
+ docs/system/target-arm.rst           |  1 +
+ hw/arm/Kconfig                       |  7 ++
+ hw/arm/meson.build                   |  1 +
+ hw/arm/stm32l496g-disco.c            | 95 ++++++++++++++++++++++++++++
+ hw/arm/stm32l4x5_soc.c               | 34 ++++++++--
+ include/hw/arm/stm32l4x5_soc.h       |  7 +-
+ 9 files changed, 191 insertions(+), 6 deletions(-)
+ create mode 100644 docs/system/arm/stm32l496g-disco.rst
+ create mode 100644 hw/arm/stm32l496g-disco.c
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index fa0c6d0c9b..7a820703f8 100644
+index 7a820703f8..7e114f0698 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -1119,6 +1119,7 @@ F: hw/misc/stm32l4x5_exti.c
- F: hw/misc/stm32l4x5_syscfg.c
- F: hw/misc/stm32l4x5_rcc.c
- F: hw/gpio/stm32l4x5_gpio.c
-+F: hw/ssi/stm32l4x5_quadspi.c
+@@ -1123,6 +1123,13 @@ F: hw/ssi/stm32l4x5_quadspi.c
  F: include/hw/*/stm32l4x5_*.h
  F: tests/qtest/stm32l4x5*
 =20
++STM32L496G-DISCO
++M: Mohammad Odeh <zephyr@exalt.ps>
++L: qemu-arm@nongnu.org
++S: Maintained
++F: hw/arm/stm32l496g-disco.c
++F: docs/system/arm/stm32l496g-disco.rst
++
+ STM32VLDISCOVERY
+ M: Alexandre Iooss <erdnaxe@crans.org>
+ L: qemu-arm@nongnu.org
+diff --git a/docs/system/arm/stm32.rst b/docs/system/arm/stm32.rst
+index 23b03f9029..70746f8e79 100644
+--- a/docs/system/arm/stm32.rst
++++ b/docs/system/arm/stm32.rst
+@@ -23,6 +23,7 @@ The following machines are based on this Arm Cortex-M4F chi=
+p :
+ - ``netduinoplus2``     Netduino Plus 2 board with STM32F405RGT6 microcontro=
+ller
+ - ``olimex-stm32-h405`` Olimex STM32 H405 board with STM32F405RGT6 microcont=
+roller
+ - ``b-l475e-iot01a``     :doc:`B-L475E-IOT01A IoT Node </system/arm/b-l475e-=
+iot01a>` board with STM32L475VG microcontroller
++- ``stm32l496g-disco``   :doc:`STM32L496G-DISCO Discovery Kit </system/arm/s=
+tm32l496g-disco>` board with STM32L496AG microcontroller
+=20
+ There are many other STM32 series that are currently not supported by QEMU.
+=20
+diff --git a/docs/system/arm/stm32l496g-disco.rst b/docs/system/arm/stm32l496=
+g-disco.rst
+new file mode 100644
+index 0000000000..00900c09e6
+--- /dev/null
++++ b/docs/system/arm/stm32l496g-disco.rst
+@@ -0,0 +1,44 @@
++.. SPDX-License-Identifier: GPL-2.0-or-later
++
++STM32L496G-DISCO Discovery Kit (``stm32l496g-disco``)
++=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
++
++The STM32L496G-DISCO Discovery Kit uses an STM32L496AG microcontroller with
++an Arm Cortex-M4F core, 1 MiB of internal flash, 256 KiB of SRAM1, and 64 KiB
++of SRAM2. SRAM2 is accessible at both ``0x10000000`` and ``0x20040000``.
++The second address places SRAM2 directly after SRAM1.
++
++Supported devices
++-----------------
++
++The machine initially supports the devices shared with the STM32L4x5 model:
++
++- Cortex-M4F processor
++- Internal flash and SRAM
++- Reset and clock control
++- EXTI and system configuration controllers
++- GPIO ports A through H
++- USART1, USART2, USART3, UART4, UART5, and LPUART1
++- QuadSPI controller in indirect mode
++- MX25R6435F QuadSPI flash
++
++Missing devices
++---------------
++
++The following board features are not currently modeled:
++
++- GPIO port I
++- Timers, RTC, watchdogs, ADC, and DAC
++- I2C, SPI, SDMMC, USB, and FMC controllers
++- On-board display, joystick, and sensors
++
++Boot options
++------------
++
++USART2 is the console used by the Zephyr board configuration. It is QEMU's
++second serial backend, so start a Zephyr image with:
++
++.. code-block:: bash
++
++   qemu-system-arm -M stm32l496g-disco -kernel zephyr.elf \
++     -nographic -serial null -serial stdio
+diff --git a/docs/system/target-arm.rst b/docs/system/target-arm.rst
+index 260cd7e4d6..c7d9947655 100644
+--- a/docs/system/target-arm.rst
++++ b/docs/system/target-arm.rst
+@@ -82,6 +82,7 @@ Board-specific documentation
+    arm/aspeed
+    arm/bananapi_m2u.rst
+    arm/b-l475e-iot01a.rst
++   arm/stm32l496g-disco.rst
+    arm/sabrelite
+    arm/digic
+    arm/cubieboard
 diff --git a/hw/arm/Kconfig b/hw/arm/Kconfig
-index e9f796f718..94a01c412b 100644
+index 94a01c412b..5faa5d4ee1 100644
 --- a/hw/arm/Kconfig
 +++ b/hw/arm/Kconfig
-@@ -398,6 +398,7 @@ config STM32L4X5_SOC
-     select STM32L4X5_RCC
-     select STM32L4X5_GPIO
-     select STM32L4X5_USART
-+    select STM32L4X5_QUADSPI
+@@ -389,6 +389,13 @@ config B_L475E_IOT01A
+     select STM32L4X5_SOC
+     imply DM163
 =20
- config XLNX_ZYNQMP_ARM
-     bool
-diff --git a/hw/arm/stm32l4x5_soc.c b/hw/arm/stm32l4x5_soc.c
-index 39b8cdf97d..d91d18e88b 100644
---- a/hw/arm/stm32l4x5_soc.c
-+++ b/hw/arm/stm32l4x5_soc.c
-@@ -81,6 +81,9 @@ static const int exti_irq[NUM_EXTI_IRQ] =3D {
- #define RCC_BASE_ADDRESS 0x40021000
- #define RCC_IRQ 5
-=20
-+#define QUADSPI_BASE_ADDRESS 0xa0001000
-+#define QUADSPI_IRQ 71
-+
- #define EXTI_USART1_IRQ 26
- #define EXTI_UART4_IRQ 29
- #define EXTI_LPUART1_IRQ 31
-@@ -144,6 +147,8 @@ static void stm32l4x5_soc_initfn(Object *obj)
-     }
-     object_initialize_child(obj, "syscfg", &s->syscfg, TYPE_STM32L4X5_SYSCFG=
-);
-     object_initialize_child(obj, "rcc", &s->rcc, TYPE_STM32L4X5_RCC);
-+    object_initialize_child(obj, "quadspi", &s->quadspi,
-+                            TYPE_STM32L4X5_QUADSPI);
-=20
-     for (unsigned i =3D 0; i < NUM_GPIOS; i++) {
-         g_autofree char *name =3D g_strdup_printf("gpio%c", 'a' + i);
-@@ -313,6 +318,18 @@ static void stm32l4x5_soc_realize(DeviceState *dev_soc, =
-Error **errp)
-     sysbus_mmio_map(busdev, 0, RCC_BASE_ADDRESS);
-     sysbus_connect_irq(busdev, 0, qdev_get_gpio_in(armv7m, RCC_IRQ));
-=20
-+    /* QuadSPI controller */
-+    dev =3D DEVICE(&s->quadspi);
-+    qdev_connect_clock_in(dev, "clk",
-+        qdev_get_clock_out(DEVICE(&s->rcc), "qspi-out"));
-+    busdev =3D SYS_BUS_DEVICE(dev);
-+    if (!sysbus_realize(busdev, errp)) {
-+        return;
-+    }
-+    sysbus_mmio_map(busdev, 0, QUADSPI_BASE_ADDRESS);
-+    sysbus_connect_irq(busdev, 0,
-+                       qdev_get_gpio_in(armv7m, QUADSPI_IRQ));
-+
-     /* USART devices */
-     for (int i =3D 0; i < STM_NUM_USARTS; i++) {
-         g_autofree char *name =3D g_strdup_printf("usart%d-out", i + 1);
-diff --git a/hw/ssi/Kconfig b/hw/ssi/Kconfig
-index d477d20e9b..1b79da6d90 100644
---- a/hw/ssi/Kconfig
-+++ b/hw/ssi/Kconfig
-@@ -21,6 +21,10 @@ config STM32F2XX_SPI
-     bool
-     select SSI
-=20
-+config STM32L4X5_QUADSPI
++config STM32L496G_DISCO
 +    bool
-+    select SSI
++    default y
++    depends on TCG && ARM
++    select STM32L4X5_SOC
++    select SSI_M25P80
 +
- config BCM2835_SPI
+ config STM32L4X5_SOC
      bool
-     select SSI
-diff --git a/hw/ssi/meson.build b/hw/ssi/meson.build
-index f334e48e2f..ce9511b5df 100644
---- a/hw/ssi/meson.build
-+++ b/hw/ssi/meson.build
-@@ -6,6 +6,7 @@ system_ss.add(when: 'CONFIG_PL022', if_true: files('pl022.c'))
- system_ss.add(when: 'CONFIG_SIFIVE_SPI', if_true: files('sifive_spi.c'))
- system_ss.add(when: 'CONFIG_SSI', if_true: files('ssi.c'))
- system_ss.add(when: 'CONFIG_STM32F2XX_SPI', if_true: files('stm32f2xx_spi.c'=
-))
-+system_ss.add(when: 'CONFIG_STM32L4X5_QUADSPI', if_true: files('stm32l4x5_qu=
-adspi.c'))
- system_ss.add(when: 'CONFIG_XILINX_SPI', if_true: files('xilinx_spi.c'))
- system_ss.add(when: 'CONFIG_XILINX_SPIPS', if_true: files('xilinx_spips.c'))
- system_ss.add(when: 'CONFIG_XLNX_VERSAL', if_true: files('xlnx-versal-ospi.c=
-'))
-diff --git a/hw/ssi/stm32l4x5_quadspi.c b/hw/ssi/stm32l4x5_quadspi.c
+     select ARM_V7M
+diff --git a/hw/arm/meson.build b/hw/arm/meson.build
+index f3c1b0e00f..bc6d8ff86b 100644
+--- a/hw/arm/meson.build
++++ b/hw/arm/meson.build
+@@ -35,6 +35,7 @@ arm_common_ss.add(when: 'CONFIG_STM32F100_SOC', if_true: fi=
+les('stm32f100_soc.c'
+ arm_common_ss.add(when: 'CONFIG_STM32F205_SOC', if_true: files('stm32f205_so=
+c.c'))
+ arm_common_ss.add(when: 'CONFIG_STM32F405_SOC', if_true: files('stm32f405_so=
+c.c'))
+ arm_common_ss.add(when: 'CONFIG_B_L475E_IOT01A', if_true: files('b-l475e-iot=
+01a.c'))
++arm_common_ss.add(when: 'CONFIG_STM32L496G_DISCO', if_true: files('stm32l496=
+g-disco.c'))
+ arm_common_ss.add(when: 'CONFIG_STM32L4X5_SOC', if_true: files('stm32l4x5_so=
+c.c'))
+ arm_common_ss.add(when: 'CONFIG_XLNX_ZYNQMP_ARM', if_true: files('xlnx-zynqm=
+p.c', 'xlnx-zcu102.c'))
+ arm_common_ss.add(when: 'CONFIG_XLNX_VERSAL', if_true: files('xlnx-versal.c'=
+, 'xlnx-versal-virt.c'))
+diff --git a/hw/arm/stm32l496g-disco.c b/hw/arm/stm32l496g-disco.c
 new file mode 100644
-index 0000000000..822c123835
+index 0000000000..2b16e1fa4a
 --- /dev/null
-+++ b/hw/ssi/stm32l4x5_quadspi.c
-@@ -0,0 +1,690 @@
++++ b/hw/arm/stm32l496g-disco.c
+@@ -0,0 +1,95 @@
 +/*
-+ * STM32L4x5 QuadSPI controller
++ * STM32L496G-DISCO Discovery Kit machine
 + *
 + * Copyright (c) 2026 EXALT Technologies
 + *
@@ -211,769 +248,232 @@ index 0000000000..822c123835
 + */
 +
 +/*
-+ * The reference used is the STMicroelectronics RM0351 reference manual for
-+ * STM32L47xxx, STM32L48xxx, STM32L49xxx and STM32L4Axxx MCUs.
++ * The reference used is the STMicroelectronics UM2160 user manual for the
++ * Discovery kit with STM32L496AG MCU and the RM0351 reference manual.
 + */
 +
 +#include "qemu/osdep.h"
-+#include "qemu/bitops.h"
-+#include "qemu/log.h"
 +#include "qapi/error.h"
-+#include "hw/core/clock.h"
-+#include "hw/core/qdev-clock.h"
++#include "hw/arm/armv7m.h"
++#include "hw/arm/boot.h"
++#include "hw/arm/stm32l4x5_soc.h"
++#include "hw/core/boards.h"
++#include "hw/core/qdev-properties.h"
 +#include "hw/core/irq.h"
-+#include "hw/ssi/stm32l4x5_quadspi.h"
-+#include "migration/vmstate.h"
++#include "hw/ssi/ssi.h"
++#include "system/blockdev.h"
 +
-+#define QUADSPI_MMIO_SIZE 0x400
-+#define QUADSPI_FIFO_SIZE 16
++#define TYPE_STM32L496G_DISCO MACHINE_TYPE_NAME("stm32l496g-disco")
++OBJECT_DECLARE_SIMPLE_TYPE(Stm32l496gDiscoMachineState,
++                           STM32L496G_DISCO)
 +
-+#define QUADSPI_CR    0x00
-+#define QUADSPI_DCR   0x04
-+#define QUADSPI_SR    0x08
-+#define QUADSPI_FCR   0x0c
-+#define QUADSPI_DLR   0x10
-+#define QUADSPI_CCR   0x14
-+#define QUADSPI_AR    0x18
-+#define QUADSPI_ABR   0x1c
-+#define QUADSPI_DR    0x20
-+#define QUADSPI_PSMKR 0x24
-+#define QUADSPI_PSMAR 0x28
-+#define QUADSPI_PIR   0x2c
-+#define QUADSPI_LPTR  0x30
++typedef struct Stm32l496gDiscoMachineState {
++    MachineState parent_obj;
 +
-+#define CR_EN       BIT(0)
-+#define CR_ABORT    BIT(1)
-+#define CR_DFM      BIT(6)
-+#define CR_FTHRES_SHIFT 8
-+#define CR_FTHRES   MAKE_64BIT_MASK(8, 4)
-+#define CR_TEIE     BIT(16)
-+#define CR_TCIE     BIT(17)
-+#define CR_FTIE     BIT(18)
-+#define CR_SMIE     BIT(19)
-+#define CR_TOIE     BIT(20)
++    Stm32l4x5SocState soc;
++} Stm32l496gDiscoMachineState;
 +
-+#define SR_TEF      BIT(0)
-+#define SR_TCF      BIT(1)
-+#define SR_FTF      BIT(2)
-+#define SR_SMF      BIT(3)
-+#define SR_TOF      BIT(4)
-+#define SR_BUSY     BIT(5)
-+#define SR_FLEVEL   MAKE_64BIT_MASK(8, 5)
-+#define SR_FLEVEL_SHIFT 8
-+
-+#define CCR_INSTRUCTION MAKE_64BIT_MASK(0, 8)
-+#define CCR_IMODE       MAKE_64BIT_MASK(8, 2)
-+#define CCR_ADMODE      MAKE_64BIT_MASK(10, 2)
-+#define CCR_ADSIZE      MAKE_64BIT_MASK(12, 2)
-+#define CCR_ABMODE      MAKE_64BIT_MASK(14, 2)
-+#define CCR_ABSIZE      MAKE_64BIT_MASK(16, 2)
-+#define CCR_DCYC        MAKE_64BIT_MASK(18, 5)
-+#define CCR_DMODE       MAKE_64BIT_MASK(24, 2)
-+#define CCR_FMODE       MAKE_64BIT_MASK(26, 2)
-+#define CCR_SIOO        BIT(28)
-+#define CCR_DDRM        BIT(31)
-+
-+#define CCR_IMODE_SHIFT 8
-+#define CCR_ADMODE_SHIFT 10
-+#define CCR_ADSIZE_SHIFT 12
-+#define CCR_ABMODE_SHIFT 14
-+#define CCR_ABSIZE_SHIFT 16
-+#define CCR_DCYC_SHIFT 18
-+#define CCR_DMODE_SHIFT 24
-+#define CCR_FMODE_SHIFT 26
-+
-+enum QuadSpiFunctionalMode {
-+    QUADSPI_INDIRECT_WRITE,
-+    QUADSPI_INDIRECT_READ,
-+    QUADSPI_AUTO_POLLING,
-+    QUADSPI_MEMORY_MAPPED,
-+};
-+
-+static unsigned int stm32l4x5_quadspi_mode_width(uint32_t mode)
++static void stm32l496g_disco_init(MachineState *machine)
 +{
-+    static const unsigned int widths[] =3D { 0, 1, 2, 4 };
++    Stm32l496gDiscoMachineState *s =3D STM32L496G_DISCO(machine);
++    const Stm32l4x5SocClass *sc;
++    DeviceState *flash;
++    DriveInfo *dinfo;
++    BusState *bus;
++    qemu_irq flash_cs;
 +
-+    return widths[mode & 3];
++    object_initialize_child(OBJECT(machine), "soc", &s->soc,
++                            TYPE_STM32L496XG_SOC);
++    sysbus_realize(SYS_BUS_DEVICE(&s->soc), &error_fatal);
++
++    bus =3D qdev_get_child_bus(DEVICE(&s->soc.quadspi), "ssi");
++    flash =3D qdev_new("mx25r6435f");
++    dinfo =3D drive_get(IF_MTD, 0, 0);
++    if (dinfo) {
++        qdev_prop_set_drive_err(flash, "drive", blk_by_legacy_dinfo(dinfo),
++                                &error_fatal);
++    }
++    qdev_realize_and_unref(flash, bus, &error_fatal);
++
++    flash_cs =3D qdev_get_gpio_in_named(flash, SSI_GPIO_CS, 0);
++    qdev_connect_gpio_out_named(DEVICE(&s->soc.quadspi), "cs", 0,
++                                flash_cs);
++    qemu_set_irq(flash_cs, 1);
++
++    sc =3D STM32L4X5_SOC_GET_CLASS(&s->soc);
++    armv7m_load_kernel(s->soc.armv7m.cpu, machine->kernel_filename, 0,
++                       sc->flash_size);
 +}
 +
-+static unsigned int stm32l4x5_quadspi_fmode(Stm32l4x5QuadSpiState *s)
++static void stm32l496g_disco_machine_init(ObjectClass *oc, const void *data)
 +{
-+    return (s->ccr & CCR_FMODE) >> CCR_FMODE_SHIFT;
++    MachineClass *mc =3D MACHINE_CLASS(oc);
++    static const char *machine_valid_cpu_types[] =3D {
++        ARM_CPU_TYPE_NAME("cortex-m4"),
++        NULL
++    };
++
++    mc->desc =3D "STM32L496G-DISCO Discovery Kit (Cortex-M4)";
++    mc->init =3D stm32l496g_disco_init;
++    mc->valid_cpu_types =3D machine_valid_cpu_types;
++
++    /* SRAM is allocated by the SoC. */
++    mc->default_ram_size =3D 0;
 +}
 +
-+static void stm32l4x5_quadspi_update_irq(Stm32l4x5QuadSpiState *s)
++static void stm32l496g_disco_machine_register_types(void)
 +{
-+    bool level =3D ((s->sr & SR_TEF) && (s->cr & CR_TEIE)) ||
-+                 ((s->sr & SR_TCF) && (s->cr & CR_TCIE)) ||
-+                 ((s->sr & SR_FTF) && (s->cr & CR_FTIE)) ||
-+                 ((s->sr & SR_SMF) && (s->cr & CR_SMIE)) ||
-+                 ((s->sr & SR_TOF) && (s->cr & CR_TOIE));
++    static const TypeInfo machine_type =3D {
++        .name =3D TYPE_STM32L496G_DISCO,
++        .parent =3D TYPE_MACHINE,
++        .instance_size =3D sizeof(Stm32l496gDiscoMachineState),
++        .class_init =3D stm32l496g_disco_machine_init,
++    };
 +
-+    qemu_set_irq(s->irq, level);
++    type_register_static(&machine_type);
 +}
 +
-+static void stm32l4x5_quadspi_update_fifo(Stm32l4x5QuadSpiState *s)
-+{
-+    unsigned int level =3D fifo8_num_used(&s->fifo);
-+    unsigned int threshold =3D ((s->cr & CR_FTHRES) >> CR_FTHRES_SHIFT) + 1;
-+    unsigned int mode =3D stm32l4x5_quadspi_fmode(s);
-+
-+    s->sr &=3D ~(SR_FLEVEL | SR_FTF | SR_BUSY);
-+    s->sr |=3D level << SR_FLEVEL_SHIFT;
-+    if (s->transaction_active ||
-+        (mode =3D=3D QUADSPI_INDIRECT_READ && level)) {
-+        s->sr |=3D SR_BUSY;
++type_init(stm32l496g_disco_machine_register_types)
+diff --git a/hw/arm/stm32l4x5_soc.c b/hw/arm/stm32l4x5_soc.c
+index d91d18e88b..249001121d 100644
+--- a/hw/arm/stm32l4x5_soc.c
++++ b/hw/arm/stm32l4x5_soc.c
+@@ -1,5 +1,5 @@
+ /*
+- * STM32L4x5 SoC family
++ * STM32L4x5 and STM32L4x6 SoC model
+  *
+  * Copyright (c) 2023-2024 Arnaud Minier <arnaud.minier@telecom-paris.fr>
+  * Copyright (c) 2023-2024 In=C3=A8s Varhol <ines.varhol@telecom-paris.fr>
+@@ -35,9 +35,7 @@
+=20
+ #define FLASH_BASE_ADDRESS 0x08000000
+ #define SRAM1_BASE_ADDRESS 0x20000000
+-#define SRAM1_SIZE (96 * KiB)
+ #define SRAM2_BASE_ADDRESS 0x10000000
+-#define SRAM2_SIZE (32 * KiB)
+=20
+ #define EXTI_ADDR 0x40010400
+ #define SYSCFG_ADDR 0x40010000
+@@ -189,17 +187,25 @@ static void stm32l4x5_soc_realize(DeviceState *dev_soc,=
+ Error **errp)
+     memory_region_add_subregion(system_memory, FLASH_BASE_ADDRESS, &s->flash=
+);
+     memory_region_add_subregion(system_memory, 0, &s->flash_alias);
+=20
+-    if (!memory_region_init_ram(&s->sram1, OBJECT(dev_soc), "SRAM1", SRAM1_S=
+IZE,
++    if (!memory_region_init_ram(&s->sram1, OBJECT(dev_soc), "SRAM1",
++                                sc->sram1_size,
+                                 errp)) {
+         return;
+     }
+     memory_region_add_subregion(system_memory, SRAM1_BASE_ADDRESS, &s->sram1=
+);
+=20
+-    if (!memory_region_init_ram(&s->sram2, OBJECT(dev_soc), "SRAM2", SRAM2_S=
+IZE,
++    if (!memory_region_init_ram(&s->sram2, OBJECT(dev_soc), "SRAM2",
++                                sc->sram2_size,
+                                 errp)) {
+         return;
+     }
+     memory_region_add_subregion(system_memory, SRAM2_BASE_ADDRESS, &s->sram2=
+);
++    if (sc->sram2_alias_addr) {
++        memory_region_init_alias(&s->sram2_alias, OBJECT(dev_soc),
++                                 "sram2-alias", &s->sram2, 0, sc->sram2_size=
+);
++        memory_region_add_subregion(system_memory, sc->sram2_alias_addr,
++                                    &s->sram2_alias);
 +    }
-+    if (s->cr & CR_EN) {
-+        if (mode =3D=3D QUADSPI_INDIRECT_READ &&
-+            (level >=3D threshold ||
-+             (!s->remaining && !s->indefinite && level))) {
-+            s->sr |=3D SR_FTF;
-+        } else if (mode =3D=3D QUADSPI_INDIRECT_WRITE &&
-+                   fifo8_num_free(&s->fifo) >=3D threshold) {
-+            s->sr |=3D SR_FTF;
-+        }
-+    }
-+    stm32l4x5_quadspi_update_irq(s);
-+}
-+
-+static void stm32l4x5_quadspi_select(Stm32l4x5QuadSpiState *s)
-+{
-+    if (!s->transaction_active) {
-+        qemu_set_irq(s->cs, 0);
-+        s->transaction_active =3D true;
-+        s->sr |=3D SR_BUSY;
-+    }
-+}
-+
-+static void stm32l4x5_quadspi_deselect(Stm32l4x5QuadSpiState *s)
-+{
-+    if (s->transaction_active) {
-+        qemu_set_irq(s->cs, 1);
-+        s->transaction_active =3D false;
-+    }
-+    s->remaining =3D 0;
-+    s->indefinite =3D false;
-+    s->write_pending =3D false;
-+}
-+
-+static void stm32l4x5_quadspi_transfer_value(Stm32l4x5QuadSpiState *s,
-+                                              uint32_t value,
-+                                              unsigned int count)
-+{
-+    for (int i =3D count - 1; i >=3D 0; i--) {
-+        ssi_transfer(s->ssi, extract32(value, i * 8, 8));
-+    }
-+}
-+
-+static void stm32l4x5_quadspi_send_prefix(Stm32l4x5QuadSpiState *s)
-+{
-+    unsigned int imode =3D (s->ccr & CCR_IMODE) >> CCR_IMODE_SHIFT;
-+    unsigned int admode =3D (s->ccr & CCR_ADMODE) >> CCR_ADMODE_SHIFT;
-+    unsigned int abmode =3D (s->ccr & CCR_ABMODE) >> CCR_ABMODE_SHIFT;
-+    unsigned int dmode =3D (s->ccr & CCR_DMODE) >> CCR_DMODE_SHIFT;
-+    unsigned int dummy_cycles =3D (s->ccr & CCR_DCYC) >> CCR_DCYC_SHIFT;
-+    unsigned int dummy_width;
-+    unsigned int dummy_bytes;
-+
-+    stm32l4x5_quadspi_select(s);
-+
-+    if (imode) {
-+        ssi_transfer(s->ssi, s->ccr & CCR_INSTRUCTION);
-+    }
-+    if (admode) {
-+        unsigned int address_bytes =3D
-+            ((s->ccr & CCR_ADSIZE) >> CCR_ADSIZE_SHIFT) + 1;
-+
-+        stm32l4x5_quadspi_transfer_value(s, s->ar, address_bytes);
-+    }
-+    if (abmode) {
-+        unsigned int alternate_bytes =3D
-+            ((s->ccr & CCR_ABSIZE) >> CCR_ABSIZE_SHIFT) + 1;
-+
-+        stm32l4x5_quadspi_transfer_value(s, s->abr, alternate_bytes);
-+    }
-+
-+    dummy_width =3D stm32l4x5_quadspi_mode_width(admode ? admode : dmode);
-+    dummy_bytes =3D DIV_ROUND_UP(dummy_cycles * dummy_width, 8);
-+    for (unsigned int i =3D 0; i < dummy_bytes; i++) {
-+        ssi_transfer(s->ssi, 0);
-+    }
-+}
-+
-+static void stm32l4x5_quadspi_complete(Stm32l4x5QuadSpiState *s)
-+{
-+    stm32l4x5_quadspi_deselect(s);
-+    s->rx_stalled =3D false;
-+    if (stm32l4x5_quadspi_fmode(s) =3D=3D QUADSPI_INDIRECT_WRITE) {
-+        fifo8_reset(&s->fifo);
-+    }
-+    s->sr |=3D SR_TCF;
-+    stm32l4x5_quadspi_update_fifo(s);
-+}
-+
-+static bool stm32l4x5_quadspi_prepare_data(Stm32l4x5QuadSpiState *s)
-+{
-+    unsigned int fsize =3D extract32(s->dcr, 16, 5);
-+    uint64_t flash_size =3D 1ULL << (fsize + 1);
-+    uint64_t address =3D (s->ccr & CCR_ADMODE) ? s->ar : 0;
-+    bool has_data =3D s->ccr & CCR_DMODE;
-+
-+    fifo8_reset(&s->fifo);
-+    s->rx_stalled =3D false;
-+    s->write_pending =3D false;
-+    s->indefinite =3D has_data && s->dlr =3D=3D UINT32_MAX && fsize =3D=3D 3=
-1;
-+    s->remaining =3D has_data ? (uint64_t)s->dlr + 1 : 0;
-+    s->sr &=3D ~SR_TCF;
-+    if ((s->ccr & CCR_ADMODE) &&
-+        (address >=3D flash_size ||
-+         (has_data && s->dlr !=3D UINT32_MAX &&
-+          s->remaining > flash_size - address))) {
-+        s->remaining =3D 0;
-+        s->indefinite =3D false;
-+        s->sr |=3D SR_TEF;
-+        stm32l4x5_quadspi_update_fifo(s);
-+        return false;
-+    }
-+    if (has_data && s->dlr =3D=3D UINT32_MAX) {
-+        s->remaining =3D s->indefinite ? 0 : flash_size - address;
-+    }
-+    stm32l4x5_quadspi_update_fifo(s);
-+    return true;
-+}
-+
-+static bool stm32l4x5_quadspi_indirect(Stm32l4x5QuadSpiState *s)
-+{
-+    if (stm32l4x5_quadspi_fmode(s) >=3D QUADSPI_AUTO_POLLING ||
-+        (s->ccr & (CCR_SIOO | CCR_DDRM)) || (s->cr & CR_DFM)) {
-+        qemu_log_mask(LOG_UNIMP,
-+                      "%s: polling, mapped, SIOO, DDR, or dual flash mode\n",
-+                      TYPE_STM32L4X5_QUADSPI);
-+        return false;
-+    }
-+    return true;
-+}
-+
-+static void stm32l4x5_quadspi_fill_fifo(Stm32l4x5QuadSpiState *s)
-+{
-+    if (!(s->cr & CR_EN) || !s->transaction_active) {
-+        return;
-+    }
-+    /* After a full FIFO, reception resumes when FLEVEL is at most 11. */
-+    if (s->rx_stalled && fifo8_num_used(&s->fifo) > 11) {
-+        return;
-+    }
-+    s->rx_stalled =3D false;
-+    while ((s->remaining || s->indefinite) && !fifo8_is_full(&s->fifo)) {
-+        fifo8_push(&s->fifo, ssi_transfer(s->ssi, 0));
-+        if (!s->indefinite) {
-+            s->remaining--;
-+        }
-+    }
-+    if (!s->remaining && !s->indefinite) {
-+        stm32l4x5_quadspi_complete(s);
-+    } else {
-+        s->rx_stalled =3D true;
-+        stm32l4x5_quadspi_update_fifo(s);
-+    }
-+}
-+
-+static void stm32l4x5_quadspi_start_read(Stm32l4x5QuadSpiState *s)
-+{
-+    if (!stm32l4x5_quadspi_prepare_data(s)) {
-+        return;
-+    }
-+    stm32l4x5_quadspi_send_prefix(s);
-+    stm32l4x5_quadspi_fill_fifo(s);
-+}
-+
-+static void stm32l4x5_quadspi_execute_command(Stm32l4x5QuadSpiState *s)
-+{
-+    if (!stm32l4x5_quadspi_prepare_data(s)) {
-+        return;
-+    }
-+    stm32l4x5_quadspi_send_prefix(s);
-+    stm32l4x5_quadspi_complete(s);
-+}
-+
-+static uint64_t stm32l4x5_quadspi_read_register(void *opaque, hwaddr addr,
-+                                       unsigned int size)
-+{
-+    Stm32l4x5QuadSpiState *s =3D opaque;
-+    uint32_t value =3D 0;
-+
-+    switch (addr) {
-+    case QUADSPI_CR:
-+        return s->cr;
-+    case QUADSPI_DCR:
-+        return s->dcr;
-+    case QUADSPI_SR:
-+        return s->sr;
-+    case QUADSPI_FCR:
-+        return 0;
-+    case QUADSPI_DLR:
-+        return s->dlr;
-+    case QUADSPI_CCR:
-+        return s->ccr;
-+    case QUADSPI_AR:
-+        return s->ar;
-+    case QUADSPI_ABR:
-+        return s->abr;
-+    case QUADSPI_DR:
-+        if (!(s->cr & CR_EN) ||
-+            stm32l4x5_quadspi_fmode(s) !=3D QUADSPI_INDIRECT_READ) {
-+            return 0;
-+        }
-+        for (unsigned int i =3D 0; i < size && !fifo8_is_empty(&s->fifo); i+=
-+) {
-+            value |=3D (uint32_t)fifo8_pop(&s->fifo) << (i * 8);
-+        }
-+        s->dr =3D value;
-+        stm32l4x5_quadspi_fill_fifo(s);
-+        stm32l4x5_quadspi_update_fifo(s);
-+        return value;
-+    case QUADSPI_PSMKR:
-+        return s->psmkr;
-+    case QUADSPI_PSMAR:
-+        return s->psmar;
-+    case QUADSPI_PIR:
-+        return s->pir;
-+    case QUADSPI_LPTR:
-+        return s->lptr;
-+    default:
-+        qemu_log_mask(LOG_GUEST_ERROR,
-+                      "%s: bad read offset 0x%" HWADDR_PRIx "\n",
-+                      TYPE_STM32L4X5_QUADSPI, addr);
-+        return 0;
-+    }
-+}
-+
-+static void stm32l4x5_quadspi_write_data(Stm32l4x5QuadSpiState *s,
-+                                          uint32_t value,
-+                                          unsigned int size)
-+{
-+    if (!(s->cr & CR_EN) ||
-+        stm32l4x5_quadspi_fmode(s) !=3D QUADSPI_INDIRECT_WRITE ||
-+        (!s->write_pending && !s->remaining && !s->indefinite)) {
-+        return;
-+    }
-+    if (s->write_pending) {
-+        if (!stm32l4x5_quadspi_indirect(s) ||
-+            !stm32l4x5_quadspi_prepare_data(s)) {
-+            s->write_pending =3D false;
-+            return;
-+        }
-+    }
-+    if (fifo8_num_free(&s->fifo) < size) {
-+        qemu_log_mask(LOG_GUEST_ERROR, "%s: write to full FIFO\n",
-+                      TYPE_STM32L4X5_QUADSPI);
-+        return;
-+    }
-+    for (unsigned int i =3D 0; i < size; i++) {
-+        fifo8_push(&s->fifo, extract32(value, i * 8, 8));
-+    }
-+    s->dr =3D value;
-+    if (!s->transaction_active) {
-+        stm32l4x5_quadspi_send_prefix(s);
-+    }
-+
-+    while ((s->remaining || s->indefinite) && !fifo8_is_empty(&s->fifo)) {
-+        ssi_transfer(s->ssi, fifo8_pop(&s->fifo));
-+        if (!s->indefinite) {
-+            s->remaining--;
-+        }
-+    }
-+
-+    if (!s->remaining && !s->indefinite) {
-+        stm32l4x5_quadspi_complete(s);
-+    } else {
-+        stm32l4x5_quadspi_update_fifo(s);
-+    }
-+}
-+
-+static void stm32l4x5_quadspi_abort(Stm32l4x5QuadSpiState *s)
-+{
-+    stm32l4x5_quadspi_deselect(s);
-+    fifo8_reset(&s->fifo);
-+    s->rx_stalled =3D false;
-+    s->cr &=3D ~CR_ABORT;
-+    s->sr |=3D SR_TCF;
-+    stm32l4x5_quadspi_update_fifo(s);
-+}
-+
-+static void stm32l4x5_quadspi_write_register(void *opaque, hwaddr addr,
-+                                    uint64_t value, unsigned int size)
-+{
-+    Stm32l4x5QuadSpiState *s =3D opaque;
-+
-+    switch (addr) {
-+    case QUADSPI_CR:
-+        if (s->sr & SR_BUSY) {
-+            uint32_t mutable =3D CR_EN | CR_ABORT | CR_TEIE | CR_TCIE |
-+                               CR_FTIE | CR_SMIE | CR_TOIE;
-+            value =3D (s->cr & ~mutable) | (value & mutable);
-+        }
-+        s->cr =3D value;
-+        if (s->cr & CR_ABORT) {
-+            stm32l4x5_quadspi_abort(s);
-+        } else {
-+            if (!(s->cr & CR_EN)) {
-+                /* Disabling is not a reset or a transfer-complete event. */
-+                stm32l4x5_quadspi_deselect(s);
-+                fifo8_reset(&s->fifo);
-+                s->rx_stalled =3D false;
-+            }
-+            stm32l4x5_quadspi_update_fifo(s);
-+        }
-+        return;
-+    case QUADSPI_DCR:
-+        s->dcr =3D value;
-+        return;
-+    case QUADSPI_SR:
-+        return;
-+    case QUADSPI_FCR:
-+        s->sr &=3D ~(value & (SR_TEF | SR_TCF | SR_SMF | SR_TOF));
-+        stm32l4x5_quadspi_update_irq(s);
-+        return;
-+    case QUADSPI_DLR:
-+        s->dlr =3D value;
-+        return;
-+    case QUADSPI_CCR:
-+        s->ccr =3D value;
-+        s->write_pending =3D false;
-+        if (!(s->cr & CR_EN) || !stm32l4x5_quadspi_indirect(s)) {
-+            return;
-+        }
-+        if (((s->ccr & CCR_DMODE) =3D=3D 0) &&
-+            ((s->ccr & CCR_ADMODE) =3D=3D 0) &&
-+            ((s->ccr & CCR_IMODE) !=3D 0)) {
-+            stm32l4x5_quadspi_execute_command(s);
-+        } else if ((s->ccr & CCR_DMODE) &&
-+                   stm32l4x5_quadspi_fmode(s) =3D=3D QUADSPI_INDIRECT_WRITE)=
+=20
+     object_initialize_child(OBJECT(dev_soc), "armv7m", &s->armv7m, TYPE_ARMV=
+7M);
+     armv7m =3D DEVICE(&s->armv7m);
+@@ -456,11 +462,15 @@ static void stm32l4x5_soc_class_init(ObjectClass *klass=
+, const void *data)
  {
-+            s->write_pending =3D true;
-+            stm32l4x5_quadspi_update_fifo(s);
-+        } else if ((s->ccr & CCR_DMODE) &&
-+                   !(s->ccr & CCR_ADMODE) &&
-+                   stm32l4x5_quadspi_fmode(s) =3D=3D QUADSPI_INDIRECT_READ) {
-+            stm32l4x5_quadspi_start_read(s);
-+        }
-+        return;
-+    case QUADSPI_AR:
-+        s->ar =3D value;
-+        if (!(s->cr & CR_EN) || !stm32l4x5_quadspi_indirect(s)) {
-+            return;
-+        }
-+        if ((s->ccr & CCR_DMODE) && (s->ccr & CCR_ADMODE) &&
-+            stm32l4x5_quadspi_fmode(s) =3D=3D QUADSPI_INDIRECT_READ) {
-+            stm32l4x5_quadspi_start_read(s);
-+        } else if (((s->ccr & CCR_DMODE) =3D=3D 0) &&
-+                   ((s->ccr & CCR_ADMODE) !=3D 0)) {
-+            stm32l4x5_quadspi_execute_command(s);
-+        }
-+        return;
-+    case QUADSPI_ABR:
-+        s->abr =3D value;
-+        return;
-+    case QUADSPI_DR:
-+        stm32l4x5_quadspi_write_data(s, value, size);
-+        return;
-+    case QUADSPI_PSMKR:
-+        s->psmkr =3D value;
-+        return;
-+    case QUADSPI_PSMAR:
-+        s->psmar =3D value;
-+        return;
-+    case QUADSPI_PIR:
-+        s->pir =3D value;
-+        return;
-+    case QUADSPI_LPTR:
-+        s->lptr =3D value;
-+        return;
-+    default:
-+        qemu_log_mask(LOG_GUEST_ERROR,
-+                      "%s: bad write offset 0x%" HWADDR_PRIx "\n",
-+                      TYPE_STM32L4X5_QUADSPI, addr);
-+    }
-+}
+=20
+     DeviceClass *dc =3D DEVICE_CLASS(klass);
++    Stm32l4x5SocClass *ssc =3D STM32L4X5_SOC_CLASS(klass);
+=20
+     dc->realize =3D stm32l4x5_soc_realize;
+     /* Reason: Mapped at fixed location on the system bus */
+     dc->user_creatable =3D false;
+     /* No vmstate or reset required: device has no internal state */
 +
-+static uint64_t stm32l4x5_quadspi_read(void *opaque, hwaddr addr,
-+                                      unsigned int size)
++    ssc->sram1_size =3D 96 * KiB;
++    ssc->sram2_size =3D 32 * KiB;
+ }
+=20
+ static void stm32l4x5xc_soc_class_init(ObjectClass *oc, const void *data)
+@@ -484,6 +494,16 @@ static void stm32l4x5xg_soc_class_init(ObjectClass *oc, =
+const void *data)
+     ssc->flash_size =3D 1 * MiB;
+ }
+=20
++static void stm32l496xg_soc_class_init(ObjectClass *oc, const void *data)
 +{
-+    Stm32l4x5QuadSpiState *s =3D opaque;
-+    uint64_t value;
++    Stm32l4x5SocClass *ssc =3D STM32L4X5_SOC_CLASS(oc);
 +
-+    if (!clock_is_enabled(s->clk)) {
-+        return 0;
-+    }
-+
-+    if ((addr & ~3ULL) =3D=3D QUADSPI_DR) {
-+        /* DR access size determines the number of FIFO bytes consumed. */
-+        return stm32l4x5_quadspi_read_register(opaque, addr, size);
-+    }
-+    value =3D stm32l4x5_quadspi_read_register(opaque, addr & ~3ULL, 4);
-+    return extract32(value, (addr & 3) * 8, size * 8);
++    ssc->flash_size =3D 1 * MiB;
++    ssc->sram1_size =3D 256 * KiB;
++    ssc->sram2_size =3D 64 * KiB;
++    ssc->sram2_alias_addr =3D 0x20040000;
 +}
 +
-+static void stm32l4x5_quadspi_write(void *opaque, hwaddr addr,
-+                                  uint64_t value, unsigned int size)
-+{
-+    Stm32l4x5QuadSpiState *s =3D opaque;
-+    unsigned int shift =3D (addr & 3) * 8;
-+    hwaddr reg =3D addr & ~3ULL;
-+
-+    if (!clock_is_enabled(s->clk)) {
-+        return;
-+    }
-+
-+    if ((s->sr & SR_BUSY) && reg !=3D QUADSPI_CR &&
-+        reg !=3D QUADSPI_FCR && reg !=3D QUADSPI_SR && reg !=3D QUADSPI_DR) {
-+        qemu_log_mask(LOG_GUEST_ERROR,
-+                      "%s: configuration write while busy\n",
-+                      TYPE_STM32L4X5_QUADSPI);
-+        return;
-+    }
-+    if (reg =3D=3D QUADSPI_FCR) {
-+        value <<=3D shift;
-+    } else if (reg !=3D QUADSPI_DR && size !=3D 4) {
-+        uint32_t mask =3D MAKE_64BIT_MASK(shift, size * 8);
-+        uint32_t old =3D stm32l4x5_quadspi_read_register(s, reg, 4);
-+
-+        value =3D (old & ~mask) | ((value << shift) & mask);
-+    }
-+    stm32l4x5_quadspi_write_register(s, reg, value, size);
-+}
-+
-+static bool stm32l4x5_quadspi_accepts(void *opaque, hwaddr addr,
-+                                   unsigned int size, bool is_write,
-+                                   MemTxAttrs attrs)
-+{
-+    return (size =3D=3D 1 || size =3D=3D 2 || size =3D=3D 4) &&
-+           ((addr & ~3ULL) !=3D QUADSPI_DR || addr =3D=3D QUADSPI_DR);
-+}
-+
-+static const MemoryRegionOps stm32l4x5_quadspi_ops =3D {
-+    .read =3D stm32l4x5_quadspi_read,
-+    .write =3D stm32l4x5_quadspi_write,
-+    .endianness =3D DEVICE_LITTLE_ENDIAN,
-+    .impl.min_access_size =3D 1,
-+    .impl.max_access_size =3D 4,
-+    .valid.min_access_size =3D 1,
-+    .valid.max_access_size =3D 4,
-+    .valid.unaligned =3D false,
-+    .valid.accepts =3D stm32l4x5_quadspi_accepts,
-+};
-+
-+static void stm32l4x5_quadspi_hold_reset(Object *obj, ResetType type)
-+{
-+    Stm32l4x5QuadSpiState *s =3D STM32L4X5_QUADSPI(obj);
-+
-+    s->cr =3D 0;
-+    s->dcr =3D 0;
-+    s->sr =3D 0;
-+    s->dlr =3D 0;
-+    s->ccr =3D 0;
-+    s->ar =3D 0;
-+    s->abr =3D 0;
-+    s->dr =3D 0;
-+    s->psmkr =3D 0;
-+    s->psmar =3D 0;
-+    s->pir =3D 0;
-+    s->lptr =3D 0;
-+    s->remaining =3D 0;
-+    s->transaction_active =3D false;
-+    s->rx_stalled =3D false;
-+    s->indefinite =3D false;
-+    s->write_pending =3D false;
-+    fifo8_reset(&s->fifo);
-+    qemu_set_irq(s->cs, 1);
-+    qemu_irq_lower(s->irq);
-+}
-+
-+static void stm32l4x5_quadspi_init(Object *obj)
-+{
-+    Stm32l4x5QuadSpiState *s =3D STM32L4X5_QUADSPI(obj);
-+    DeviceState *dev =3D DEVICE(obj);
-+
-+    fifo8_create(&s->fifo, QUADSPI_FIFO_SIZE);
-+    memory_region_init_io(&s->mmio, obj, &stm32l4x5_quadspi_ops, s,
-+                          TYPE_STM32L4X5_QUADSPI, QUADSPI_MMIO_SIZE);
-+    sysbus_init_mmio(SYS_BUS_DEVICE(obj), &s->mmio);
-+    sysbus_init_irq(SYS_BUS_DEVICE(obj), &s->irq);
-+    qdev_init_gpio_out_named(dev, &s->cs, "cs", 1);
-+    s->ssi =3D ssi_create_bus(dev, "ssi");
-+    s->clk =3D qdev_init_clock_in(dev, "clk", NULL, s, 0);
-+}
-+
-+static void stm32l4x5_quadspi_finalize(Object *obj)
-+{
-+    Stm32l4x5QuadSpiState *s =3D STM32L4X5_QUADSPI(obj);
-+
-+    fifo8_destroy(&s->fifo);
-+}
-+
-+static void stm32l4x5_quadspi_realize(DeviceState *dev, Error **errp)
-+{
-+    Stm32l4x5QuadSpiState *s =3D STM32L4X5_QUADSPI(dev);
-+
-+    if (!clock_has_source(s->clk)) {
-+        error_setg(errp, "%s: clk input must be connected",
-+                   TYPE_STM32L4X5_QUADSPI);
-+    }
-+}
-+
-+static int stm32l4x5_quadspi_post_load(void *opaque, int version_id)
-+{
-+    Stm32l4x5QuadSpiState *s =3D opaque;
-+
-+    if (s->fifo.head >=3D QUADSPI_FIFO_SIZE ||
-+        fifo8_num_used(&s->fifo) > QUADSPI_FIFO_SIZE) {
-+        return -EINVAL;
-+    }
-+    if ((s->transaction_active && !(s->cr & CR_EN)) ||
-+        (s->indefinite && s->remaining)) {
-+        return -EINVAL;
-+    }
-+    qemu_set_irq(s->cs, !s->transaction_active);
-+    stm32l4x5_quadspi_update_fifo(s);
-+    return 0;
-+}
-+
-+static const VMStateDescription vmstate_stm32l4x5_quadspi =3D {
-+    .name =3D TYPE_STM32L4X5_QUADSPI,
-+    .version_id =3D 1,
-+    .minimum_version_id =3D 1,
-+    .post_load =3D stm32l4x5_quadspi_post_load,
-+    .fields =3D (const VMStateField[]) {
-+        VMSTATE_UINT32(cr, Stm32l4x5QuadSpiState),
-+        VMSTATE_UINT32(dcr, Stm32l4x5QuadSpiState),
-+        VMSTATE_UINT32(sr, Stm32l4x5QuadSpiState),
-+        VMSTATE_UINT32(dlr, Stm32l4x5QuadSpiState),
-+        VMSTATE_UINT32(ccr, Stm32l4x5QuadSpiState),
-+        VMSTATE_UINT32(ar, Stm32l4x5QuadSpiState),
-+        VMSTATE_UINT32(abr, Stm32l4x5QuadSpiState),
-+        VMSTATE_UINT32(dr, Stm32l4x5QuadSpiState),
-+        VMSTATE_UINT32(psmkr, Stm32l4x5QuadSpiState),
-+        VMSTATE_UINT32(psmar, Stm32l4x5QuadSpiState),
-+        VMSTATE_UINT32(pir, Stm32l4x5QuadSpiState),
-+        VMSTATE_UINT32(lptr, Stm32l4x5QuadSpiState),
-+        VMSTATE_UINT64(remaining, Stm32l4x5QuadSpiState),
-+        VMSTATE_BOOL(transaction_active, Stm32l4x5QuadSpiState),
-+        VMSTATE_FIFO8(fifo, Stm32l4x5QuadSpiState),
-+        VMSTATE_BOOL(rx_stalled, Stm32l4x5QuadSpiState),
-+        VMSTATE_BOOL(indefinite, Stm32l4x5QuadSpiState),
-+        VMSTATE_BOOL(write_pending, Stm32l4x5QuadSpiState),
-+        VMSTATE_CLOCK(clk, Stm32l4x5QuadSpiState),
-+        VMSTATE_END_OF_LIST()
-+    },
-+};
-+
-+static void stm32l4x5_quadspi_class_init(ObjectClass *klass, const void *dat=
-a)
-+{
-+    DeviceClass *dc =3D DEVICE_CLASS(klass);
-+    ResettableClass *rc =3D RESETTABLE_CLASS(klass);
-+
-+    dc->realize =3D stm32l4x5_quadspi_realize;
-+    dc->vmsd =3D &vmstate_stm32l4x5_quadspi;
-+    rc->phases.hold =3D stm32l4x5_quadspi_hold_reset;
-+}
-+
-+static const TypeInfo stm32l4x5_quadspi_info =3D {
-+    .name =3D TYPE_STM32L4X5_QUADSPI,
-+    .parent =3D TYPE_SYS_BUS_DEVICE,
-+    .instance_size =3D sizeof(Stm32l4x5QuadSpiState),
-+    .instance_init =3D stm32l4x5_quadspi_init,
-+    .instance_finalize =3D stm32l4x5_quadspi_finalize,
-+    .class_init =3D stm32l4x5_quadspi_class_init,
-+};
-+
-+static void stm32l4x5_quadspi_register_types(void)
-+{
-+    type_register_static(&stm32l4x5_quadspi_info);
-+}
-+
-+type_init(stm32l4x5_quadspi_register_types)
+ static const TypeInfo stm32l4x5_soc_types[] =3D {
+     {
+         .name           =3D TYPE_STM32L4X5XC_SOC,
+@@ -497,6 +517,10 @@ static const TypeInfo stm32l4x5_soc_types[] =3D {
+         .name           =3D TYPE_STM32L4X5XG_SOC,
+         .parent         =3D TYPE_STM32L4X5_SOC,
+         .class_init     =3D stm32l4x5xg_soc_class_init,
++    }, {
++        .name           =3D TYPE_STM32L496XG_SOC,
++        .parent         =3D TYPE_STM32L4X5_SOC,
++        .class_init     =3D stm32l496xg_soc_class_init,
+     }, {
+         .name           =3D TYPE_STM32L4X5_SOC,
+         .parent         =3D TYPE_SYS_BUS_DEVICE,
 diff --git a/include/hw/arm/stm32l4x5_soc.h b/include/hw/arm/stm32l4x5_soc.h
-index 9c3d662bca..5b5e817ee7 100644
+index 5b5e817ee7..e3f7a18197 100644
 --- a/include/hw/arm/stm32l4x5_soc.h
 +++ b/include/hw/arm/stm32l4x5_soc.h
-@@ -32,6 +32,7 @@
- #include "hw/misc/stm32l4x5_rcc.h"
- #include "hw/gpio/stm32l4x5_gpio.h"
- #include "hw/char/stm32l4x5_usart.h"
-+#include "hw/ssi/stm32l4x5_quadspi.h"
- #include "qom/object.h"
+@@ -1,5 +1,5 @@
+ /*
+- * STM32L4x5 SoC family
++ * STM32L4x5 and STM32L4x6 SoC model
+  *
+  * Copyright (c) 2023 Arnaud Minier <arnaud.minier@telecom-paris.fr>
+  * Copyright (c) 2023 In=C3=A8s Varhol <ines.varhol@telecom-paris.fr>
+@@ -39,6 +39,7 @@
+ #define TYPE_STM32L4X5XC_SOC "stm32l4x5xc-soc"
+ #define TYPE_STM32L4X5XE_SOC "stm32l4x5xe-soc"
+ #define TYPE_STM32L4X5XG_SOC "stm32l4x5xg-soc"
++#define TYPE_STM32L496XG_SOC "stm32l496xg-soc"
+ OBJECT_DECLARE_TYPE(Stm32l4x5SocState, Stm32l4x5SocClass, STM32L4X5_SOC)
 =20
- #define TYPE_STM32L4X5_SOC "stm32l4x5-soc"
-@@ -56,6 +57,7 @@ struct Stm32l4x5SocState {
-     Stm32l4x5RccState rcc;
-     Stm32l4x5GpioState gpio[NUM_GPIOS];
-     Stm32l4x5UsartBaseState usart[STM_NUM_USARTS];
-+    Stm32l4x5QuadSpiState quadspi;
-     Stm32l4x5UsartBaseState uart[STM_NUM_UARTS];
-     Stm32l4x5UsartBaseState lpuart;
+ #define NUM_EXTI_OR_GATES 4
+@@ -63,6 +64,7 @@ struct Stm32l4x5SocState {
 =20
-diff --git a/include/hw/ssi/stm32l4x5_quadspi.h b/include/hw/ssi/stm32l4x5_qu=
-adspi.h
-new file mode 100644
-index 0000000000..e9882dd996
---- /dev/null
-+++ b/include/hw/ssi/stm32l4x5_quadspi.h
-@@ -0,0 +1,51 @@
-+/*
-+ * STM32L4x5 QuadSPI controller
-+ *
-+ * Copyright (c) 2026 EXALT Technologies
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+
-+#ifndef HW_STM32L4X5_QUADSPI_H
-+#define HW_STM32L4X5_QUADSPI_H
-+
-+#include "hw/core/clock.h"
-+#include "hw/core/sysbus.h"
-+#include "hw/ssi/ssi.h"
-+#include "qemu/fifo8.h"
-+#include "qom/object.h"
-+
-+#define TYPE_STM32L4X5_QUADSPI "stm32l4x5-quadspi"
-+OBJECT_DECLARE_SIMPLE_TYPE(Stm32l4x5QuadSpiState, STM32L4X5_QUADSPI)
-+
-+struct Stm32l4x5QuadSpiState {
-+    SysBusDevice parent_obj;
-+
-+    MemoryRegion mmio;
-+    Clock *clk;
-+    qemu_irq irq;
-+    qemu_irq cs;
-+    SSIBus *ssi;
-+
-+    uint32_t cr;
-+    uint32_t dcr;
-+    uint32_t sr;
-+    uint32_t dlr;
-+    uint32_t ccr;
-+    uint32_t ar;
-+    uint32_t abr;
-+    uint32_t dr;
-+    uint32_t psmkr;
-+    uint32_t psmar;
-+    uint32_t pir;
-+    uint32_t lptr;
-+
-+    Fifo8 fifo;
-+    uint64_t remaining;
-+    bool transaction_active;
-+    bool rx_stalled;
-+    bool indefinite;
-+    bool write_pending;
-+};
-+
-+#endif /* HW_STM32L4X5_QUADSPI_H */
+     MemoryRegion sram1;
+     MemoryRegion sram2;
++    MemoryRegion sram2_alias;
+     MemoryRegion flash;
+     MemoryRegion flash_alias;
+ };
+@@ -71,6 +73,9 @@ struct Stm32l4x5SocClass {
+     SysBusDeviceClass parent_class;
+=20
+     size_t flash_size;
++    size_t sram1_size;
++    size_t sram2_size;
++    hwaddr sram2_alias_addr;
+ };
+=20
+ #endif
 --=20
 2.49.1
 
