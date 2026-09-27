@@ -1,36 +1,36 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25F3F606A32E
-	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 15:32:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8182606A320
+	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 15:32:52 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYPpt-0007IL-NU; Tue, 01 Dec 2026 10:32:07 -0500
+	id 1xYPpn-0007Bq-Td; Tue, 01 Dec 2026 10:32:00 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <outgoing@sr.ht>)
- id 1xYPpR-0006yY-Ec; Tue, 01 Dec 2026 10:31:48 -0500
+ id 1xYPpc-0006zz-0W; Tue, 01 Dec 2026 10:31:52 -0500
 Received: from mail-a.sr.ht ([46.23.81.152])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <outgoing@sr.ht>)
- id 1xYPpP-0008CZ-BD; Tue, 01 Dec 2026 10:31:37 -0500
-DKIM-Signature: a=rsa-sha256; bh=NmjiGoBEOly/mpQwDs+2uO/pBwmABgTaRY2UWz/MAlg=; 
+ id 1xYPpX-0008DH-I0; Tue, 01 Dec 2026 10:31:47 -0500
+DKIM-Signature: a=rsa-sha256; bh=PXvnmgROiuNqcq2mSEGYpn92OoROv+xJqNag8NT9zXg=; 
  c=simple/simple; d=git.sr.ht;
  h=From:Date:Subject:Reply-to:In-Reply-To:To:Cc; q=dns/txt; s=20240113;
- t=1796139093; v=1;
- b=DJZoFc2eRpCloQBcz+rRV+sgsfrOVxeiBVK27EU5COw4YRUE8Iu11yLARtABhp8GNNk0fCq3
- X8trdR9F2WhfTUgNsOoWmKdsYie1b1U2NDHg1Fl5nWulWa+Z6MnpqsQ2288Xcu4UmTEx3hbSfhv
- bxSFPx+etChn5zwJQOGqvyB6XoZYGMcUjFE1qiMAKXMA3pZKN4nhsl6jBJ+XdfccWzm7uZwD+WM
- q2XBRtOL5CqBd1RBsISqCiNI/DOF7CZURIECBojJym8GnFuxvpNiwffP/FRcZWQxxx7kxxUp58A
- JW5cp7Tsw3H+/BCzWT8YaKZ31jyQ4UgTwEk5Ai0TMfQqw==
+ t=1796139101; v=1;
+ b=YTj1exgyCIIqwVJL8RXAnao/+DcfAzyJ/zjRqciLUiafal7PgG1TUg88gK6ILCBPgI++sG7L
+ RtR08tE5D3U+TXb1a3crwLx7Yazsm5Igs1oxrdKoOw/yCQpIoPGThqWe2nkWQ0QTCDGRbymR2zT
+ DoE7IHWEisWQSaZNcbiymh1z0b06ereAmnHr4WlYVAVqi5fLEp4UUqNoUW526geyYKtjGuBQXyC
+ VgDGD11nuT20zOyW/FGDrELuYxZoI3LxxNQ06HNaP5UxlcskpS316Gcq5Lvj1T1Rak3aTcA1kMx
+ ZviUA3ivT8ojfApjAiGg+lmd8MYI/mhdJ00jrLJXS7SJg==
 Received: from git.sr.ht (unknown [46.23.81.155])
- by mail-a.sr.ht (Postfix) with ESMTPSA id 0FE8D23054;
- Tue, 01 Dec 2026 15:31:29 +0000 (UTC)
+ by mail-a.sr.ht (Postfix) with ESMTPSA id 46E3A23054;
+ Tue, 01 Dec 2026 15:31:37 +0000 (UTC)
 From: ~mohammadodeh <mohammadodeh@git.sr.ht>
-Date: Sun, 27 Sep 2026 10:08:13 +0300
-Subject: [PATCH qemu v2 1/7] hw/block: Add Macronix MX25R6435F flash
-Message-ID: <179613908480.3786.3274069305361012045-1@git.sr.ht>
+Date: Sun, 27 Sep 2026 10:32:38 +0300
+Subject: [PATCH qemu v2 3/7] hw/arm: Add STM32L496G-DISCO machine
+Message-ID: <179613908480.3786.3274069305361012045-3@git.sr.ht>
 X-Mailer: git.sr.ht
 In-Reply-To: <179613908480.3786.3274069305361012045-0@git.sr.ht>
 To: qemu-devel@nongnu.org
@@ -75,99 +75,403 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Mohammad Odeh <mohammad.odeh@exalt.ps>
 
-Model the 64-Mbit serial NOR part and its SFDP table. Support its
-1-4-4 quad page-program command.
+Model the STM32L496xG memory layout, including the SRAM2 alias
+that follows SRAM1. Wire the board MX25R6435F to QuadSPI.
 
 Signed-off-by: Mohammad Odeh <mohammad.odeh@exalt.ps>
 ---
- hw/block/m25p80.c      |  5 +++++
- hw/block/m25p80_sfdp.c | 20 ++++++++++++++++++++
- hw/block/m25p80_sfdp.h |  1 +
- 3 files changed, 26 insertions(+)
+ MAINTAINERS                          |  7 ++
+ docs/system/arm/stm32.rst            |  1 +
+ docs/system/arm/stm32l496g-disco.rst | 44 +++++++++++++
+ docs/system/target-arm.rst           |  1 +
+ hw/arm/Kconfig                       |  7 ++
+ hw/arm/meson.build                   |  1 +
+ hw/arm/stm32l496g-disco.c            | 95 ++++++++++++++++++++++++++++
+ hw/arm/stm32l4x5_soc.c               | 34 ++++++++--
+ include/hw/arm/stm32l4x5_soc.h       |  7 +-
+ 9 files changed, 191 insertions(+), 6 deletions(-)
+ create mode 100644 docs/system/arm/stm32l496g-disco.rst
+ create mode 100644 hw/arm/stm32l496g-disco.c
 
-diff --git a/hw/block/m25p80.c b/hw/block/m25p80.c
-index baf798c6b5..a8b71e3a12 100644
---- a/hw/block/m25p80.c
-+++ b/hw/block/m25p80.c
-@@ -243,6 +243,8 @@ static const FlashPartInfo known_devices[] =3D {
-     { INFO6("mx25l25635f", 0xc22019,     0xc22019,  64 << 10, 512,
-             ER_4K | ER_32K), .sfdp_read =3D m25p80_sfdp_mx25l25635f },
-     { INFO("mx25l25655e", 0xc22619,      0,  64 << 10, 512, 0) },
-+    { INFO("mx25r6435f",  0xc22817,      0,  64 << 10, 128, ER_4K | ER_32K),
-+      .sfdp_read =3D m25p80_sfdp_mx25r6435 },
-     { INFO("mx66l51235f", 0xc2201a,      0,  64 << 10, 1024, ER_4K | ER_32K)=
- },
-     { INFO("mx66u51235f", 0xc2253a,      0,  64 << 10, 1024, ER_4K | ER_32K)=
- },
-     { INFO("mx66u1g45g",  0xc2253b,      0,  64 << 10, 2048, ER_4K | ER_32K)=
- },
-@@ -408,6 +410,7 @@ typedef enum {
-     DPP =3D 0xa2,
-     QPP =3D 0x32,
-     QPP_4 =3D 0x34,
-+    QPP_1_4_4 =3D 0x38,
-     RDID_90 =3D 0x90,
-     RDID_AB =3D 0xab,
-     AAI_WP =3D 0xad,
-@@ -761,6 +764,7 @@ static void complete_collecting_data(Flash *s)
-     case DPP:
-     case QPP:
-     case QPP_4:
-+    case QPP_1_4_4:
-     case PP:
-     case PP4:
-     case PP4_4:
-@@ -1257,6 +1261,7 @@ static void decode_new_cmd(Flash *s, uint32_t value)
-         break;
-     case QPP:
-     case QPP_4:
-+    case QPP_1_4_4:
-     case PP4_4:
-         if (get_man(s) !=3D MAN_NUMONYX || numonyx_mode(s) !=3D MODE_DIO) {
-             s->needed_bytes =3D get_addr_length(s);
-diff --git a/hw/block/m25p80_sfdp.c b/hw/block/m25p80_sfdp.c
-index 8ac603e212..29fc6aa5af 100644
---- a/hw/block/m25p80_sfdp.c
-+++ b/hw/block/m25p80_sfdp.c
-@@ -135,6 +135,26 @@ define_sfdp_read(mt35xu02g);
-  * Matronix
-  */
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 7a820703f8..7e114f0698 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -1123,6 +1123,13 @@ F: hw/ssi/stm32l4x5_quadspi.c
+ F: include/hw/*/stm32l4x5_*.h
+ F: tests/qtest/stm32l4x5*
 =20
-+static const uint8_t sfdp_mx25r6435[] =3D {
-+    0x53, 0x46, 0x44, 0x50, 0x06, 0x01, 0x00, 0xff,
-+    0x00, 0x06, 0x01, 0x10, 0x10, 0x00, 0x00, 0xff,
-+    0xe5, 0x20, 0xf1, 0xff, 0xff, 0xff, 0xff, 0x03,
-+    0x44, 0xeb, 0x08, 0x6b, 0x08, 0x3b, 0x04, 0xbb,
-+    0xee, 0xff, 0xff, 0xff, 0xff, 0xff, 0x00, 0xff,
-+    0xff, 0xff, 0x00, 0xff, 0x0c, 0x20, 0x0f, 0x52,
-+    0x10, 0xd8, 0x00, 0xff, 0x23, 0x72, 0xf5, 0x00,
-+    0x82, 0xed, 0x04, 0xcc, 0x44, 0x83, 0x68, 0x44,
-+    0x30, 0xb0, 0x30, 0xb0, 0xf7, 0xc4, 0xd5, 0x5c,
-+    0x00, 0xbe, 0x29, 0xff, 0xf0, 0xd0, 0xff, 0xff,
-+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-+};
-+define_sfdp_read(mx25r6435)
++STM32L496G-DISCO
++M: Mohammad Odeh <zephyr@exalt.ps>
++L: qemu-arm@nongnu.org
++S: Maintained
++F: hw/arm/stm32l496g-disco.c
++F: docs/system/arm/stm32l496g-disco.rst
 +
- /* mx25l25635e. No 4B opcodes */
- static const uint8_t sfdp_mx25l25635e[] =3D {
-     0x53, 0x46, 0x44, 0x50, 0x00, 0x01, 0x01, 0xff,
-diff --git a/hw/block/m25p80_sfdp.h b/hw/block/m25p80_sfdp.h
-index 61544fb7cc..da3e7d74bc 100644
---- a/hw/block/m25p80_sfdp.h
-+++ b/hw/block/m25p80_sfdp.h
-@@ -19,6 +19,7 @@ uint8_t m25p80_sfdp_n25q256a(uint32_t addr);
- uint8_t m25p80_sfdp_mt35xu01g(uint32_t addr);
- uint8_t m25p80_sfdp_mt35xu02g(uint32_t addr);
+ STM32VLDISCOVERY
+ M: Alexandre Iooss <erdnaxe@crans.org>
+ L: qemu-arm@nongnu.org
+diff --git a/docs/system/arm/stm32.rst b/docs/system/arm/stm32.rst
+index 23b03f9029..70746f8e79 100644
+--- a/docs/system/arm/stm32.rst
++++ b/docs/system/arm/stm32.rst
+@@ -23,6 +23,7 @@ The following machines are based on this Arm Cortex-M4F chi=
+p :
+ - ``netduinoplus2``     Netduino Plus 2 board with STM32F405RGT6 microcontro=
+ller
+ - ``olimex-stm32-h405`` Olimex STM32 H405 board with STM32F405RGT6 microcont=
+roller
+ - ``b-l475e-iot01a``     :doc:`B-L475E-IOT01A IoT Node </system/arm/b-l475e-=
+iot01a>` board with STM32L475VG microcontroller
++- ``stm32l496g-disco``   :doc:`STM32L496G-DISCO Discovery Kit </system/arm/s=
+tm32l496g-disco>` board with STM32L496AG microcontroller
 =20
-+uint8_t m25p80_sfdp_mx25r6435(uint32_t addr);
- uint8_t m25p80_sfdp_mx25l25635e(uint32_t addr);
- uint8_t m25p80_sfdp_mx25l25635f(uint32_t addr);
- uint8_t m25p80_sfdp_mx66l1g45g(uint32_t addr);
+ There are many other STM32 series that are currently not supported by QEMU.
+=20
+diff --git a/docs/system/arm/stm32l496g-disco.rst b/docs/system/arm/stm32l496=
+g-disco.rst
+new file mode 100644
+index 0000000000..00900c09e6
+--- /dev/null
++++ b/docs/system/arm/stm32l496g-disco.rst
+@@ -0,0 +1,44 @@
++.. SPDX-License-Identifier: GPL-2.0-or-later
++
++STM32L496G-DISCO Discovery Kit (``stm32l496g-disco``)
++=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
++
++The STM32L496G-DISCO Discovery Kit uses an STM32L496AG microcontroller with
++an Arm Cortex-M4F core, 1 MiB of internal flash, 256 KiB of SRAM1, and 64 KiB
++of SRAM2. SRAM2 is accessible at both ``0x10000000`` and ``0x20040000``.
++The second address places SRAM2 directly after SRAM1.
++
++Supported devices
++-----------------
++
++The machine initially supports the devices shared with the STM32L4x5 model:
++
++- Cortex-M4F processor
++- Internal flash and SRAM
++- Reset and clock control
++- EXTI and system configuration controllers
++- GPIO ports A through H
++- USART1, USART2, USART3, UART4, UART5, and LPUART1
++- QuadSPI controller in indirect mode
++- MX25R6435F QuadSPI flash
++
++Missing devices
++---------------
++
++The following board features are not currently modeled:
++
++- GPIO port I
++- Timers, RTC, watchdogs, ADC, and DAC
++- I2C, SPI, SDMMC, USB, and FMC controllers
++- On-board display, joystick, and sensors
++
++Boot options
++------------
++
++USART2 is the console used by the Zephyr board configuration. It is QEMU's
++second serial backend, so start a Zephyr image with:
++
++.. code-block:: bash
++
++   qemu-system-arm -M stm32l496g-disco -kernel zephyr.elf \
++     -nographic -serial null -serial stdio
+diff --git a/docs/system/target-arm.rst b/docs/system/target-arm.rst
+index 260cd7e4d6..c7d9947655 100644
+--- a/docs/system/target-arm.rst
++++ b/docs/system/target-arm.rst
+@@ -82,6 +82,7 @@ Board-specific documentation
+    arm/aspeed
+    arm/bananapi_m2u.rst
+    arm/b-l475e-iot01a.rst
++   arm/stm32l496g-disco.rst
+    arm/sabrelite
+    arm/digic
+    arm/cubieboard
+diff --git a/hw/arm/Kconfig b/hw/arm/Kconfig
+index 94a01c412b..5faa5d4ee1 100644
+--- a/hw/arm/Kconfig
++++ b/hw/arm/Kconfig
+@@ -389,6 +389,13 @@ config B_L475E_IOT01A
+     select STM32L4X5_SOC
+     imply DM163
+=20
++config STM32L496G_DISCO
++    bool
++    default y
++    depends on TCG && ARM
++    select STM32L4X5_SOC
++    select SSI_M25P80
++
+ config STM32L4X5_SOC
+     bool
+     select ARM_V7M
+diff --git a/hw/arm/meson.build b/hw/arm/meson.build
+index f3c1b0e00f..bc6d8ff86b 100644
+--- a/hw/arm/meson.build
++++ b/hw/arm/meson.build
+@@ -35,6 +35,7 @@ arm_common_ss.add(when: 'CONFIG_STM32F100_SOC', if_true: fi=
+les('stm32f100_soc.c'
+ arm_common_ss.add(when: 'CONFIG_STM32F205_SOC', if_true: files('stm32f205_so=
+c.c'))
+ arm_common_ss.add(when: 'CONFIG_STM32F405_SOC', if_true: files('stm32f405_so=
+c.c'))
+ arm_common_ss.add(when: 'CONFIG_B_L475E_IOT01A', if_true: files('b-l475e-iot=
+01a.c'))
++arm_common_ss.add(when: 'CONFIG_STM32L496G_DISCO', if_true: files('stm32l496=
+g-disco.c'))
+ arm_common_ss.add(when: 'CONFIG_STM32L4X5_SOC', if_true: files('stm32l4x5_so=
+c.c'))
+ arm_common_ss.add(when: 'CONFIG_XLNX_ZYNQMP_ARM', if_true: files('xlnx-zynqm=
+p.c', 'xlnx-zcu102.c'))
+ arm_common_ss.add(when: 'CONFIG_XLNX_VERSAL', if_true: files('xlnx-versal.c'=
+, 'xlnx-versal-virt.c'))
+diff --git a/hw/arm/stm32l496g-disco.c b/hw/arm/stm32l496g-disco.c
+new file mode 100644
+index 0000000000..2b16e1fa4a
+--- /dev/null
++++ b/hw/arm/stm32l496g-disco.c
+@@ -0,0 +1,95 @@
++/*
++ * STM32L496G-DISCO Discovery Kit machine
++ *
++ * Copyright (c) 2026 EXALT Technologies
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++
++/*
++ * The reference used is the STMicroelectronics UM2160 user manual for the
++ * Discovery kit with STM32L496AG MCU and the RM0351 reference manual.
++ */
++
++#include "qemu/osdep.h"
++#include "qapi/error.h"
++#include "hw/arm/armv7m.h"
++#include "hw/arm/boot.h"
++#include "hw/arm/stm32l4x5_soc.h"
++#include "hw/core/boards.h"
++#include "hw/core/qdev-properties.h"
++#include "hw/core/irq.h"
++#include "hw/ssi/ssi.h"
++#include "system/blockdev.h"
++
++#define TYPE_STM32L496G_DISCO MACHINE_TYPE_NAME("stm32l496g-disco")
++OBJECT_DECLARE_SIMPLE_TYPE(Stm32l496gDiscoMachineState,
++                           STM32L496G_DISCO)
++
++typedef struct Stm32l496gDiscoMachineState {
++    MachineState parent_obj;
++
++    Stm32l4x5SocState soc;
++} Stm32l496gDiscoMachineState;
++
++static void stm32l496g_disco_init(MachineState *machine)
++{
++    Stm32l496gDiscoMachineState *s =3D STM32L496G_DISCO(machine);
++    const Stm32l4x5SocClass *sc;
++    DeviceState *flash;
++    DriveInfo *dinfo;
++    BusState *bus;
++    qemu_irq flash_cs;
++
++    object_initialize_child(OBJECT(machine), "soc", &s->soc,
++                            TYPE_STM32L496XG_SOC);
++    sysbus_realize(SYS_BUS_DEVICE(&s->soc), &error_fatal);
++
++    bus =3D qdev_get_child_bus(DEVICE(&s->soc.quadspi), "ssi");
++    flash =3D qdev_new("mx25r6435f");
++    dinfo =3D drive_get(IF_MTD, 0, 0);
++    if (dinfo) {
++        qdev_prop_set_drive_err(flash, "drive", blk_by_legacy_dinfo(dinfo),
++                                &error_fatal);
++    }
++    qdev_realize_and_unref(flash, bus, &error_fatal);
++
++    flash_cs =3D qdev_get_gpio_in_named(flash, SSI_GPIO_CS, 0);
++    qdev_connect_gpio_out_named(DEVICE(&s->soc.quadspi), "cs", 0,
++                                flash_cs);
++    qemu_set_irq(flash_cs, 1);
++
++    sc =3D STM32L4X5_SOC_GET_CLASS(&s->soc);
++    armv7m_load_kernel(s->soc.armv7m.cpu, machine->kernel_filename, 0,
++                       sc->flash_size);
++}
++
++static void stm32l496g_disco_machine_init(ObjectClass *oc, const void *data)
++{
++    MachineClass *mc =3D MACHINE_CLASS(oc);
++    static const char *machine_valid_cpu_types[] =3D {
++        ARM_CPU_TYPE_NAME("cortex-m4"),
++        NULL
++    };
++
++    mc->desc =3D "STM32L496G-DISCO Discovery Kit (Cortex-M4)";
++    mc->init =3D stm32l496g_disco_init;
++    mc->valid_cpu_types =3D machine_valid_cpu_types;
++
++    /* SRAM is allocated by the SoC. */
++    mc->default_ram_size =3D 0;
++}
++
++static void stm32l496g_disco_machine_register_types(void)
++{
++    static const TypeInfo machine_type =3D {
++        .name =3D TYPE_STM32L496G_DISCO,
++        .parent =3D TYPE_MACHINE,
++        .instance_size =3D sizeof(Stm32l496gDiscoMachineState),
++        .class_init =3D stm32l496g_disco_machine_init,
++    };
++
++    type_register_static(&machine_type);
++}
++
++type_init(stm32l496g_disco_machine_register_types)
+diff --git a/hw/arm/stm32l4x5_soc.c b/hw/arm/stm32l4x5_soc.c
+index d91d18e88b..249001121d 100644
+--- a/hw/arm/stm32l4x5_soc.c
++++ b/hw/arm/stm32l4x5_soc.c
+@@ -1,5 +1,5 @@
+ /*
+- * STM32L4x5 SoC family
++ * STM32L4x5 and STM32L4x6 SoC model
+  *
+  * Copyright (c) 2023-2024 Arnaud Minier <arnaud.minier@telecom-paris.fr>
+  * Copyright (c) 2023-2024 In=C3=A8s Varhol <ines.varhol@telecom-paris.fr>
+@@ -35,9 +35,7 @@
+=20
+ #define FLASH_BASE_ADDRESS 0x08000000
+ #define SRAM1_BASE_ADDRESS 0x20000000
+-#define SRAM1_SIZE (96 * KiB)
+ #define SRAM2_BASE_ADDRESS 0x10000000
+-#define SRAM2_SIZE (32 * KiB)
+=20
+ #define EXTI_ADDR 0x40010400
+ #define SYSCFG_ADDR 0x40010000
+@@ -189,17 +187,25 @@ static void stm32l4x5_soc_realize(DeviceState *dev_soc,=
+ Error **errp)
+     memory_region_add_subregion(system_memory, FLASH_BASE_ADDRESS, &s->flash=
+);
+     memory_region_add_subregion(system_memory, 0, &s->flash_alias);
+=20
+-    if (!memory_region_init_ram(&s->sram1, OBJECT(dev_soc), "SRAM1", SRAM1_S=
+IZE,
++    if (!memory_region_init_ram(&s->sram1, OBJECT(dev_soc), "SRAM1",
++                                sc->sram1_size,
+                                 errp)) {
+         return;
+     }
+     memory_region_add_subregion(system_memory, SRAM1_BASE_ADDRESS, &s->sram1=
+);
+=20
+-    if (!memory_region_init_ram(&s->sram2, OBJECT(dev_soc), "SRAM2", SRAM2_S=
+IZE,
++    if (!memory_region_init_ram(&s->sram2, OBJECT(dev_soc), "SRAM2",
++                                sc->sram2_size,
+                                 errp)) {
+         return;
+     }
+     memory_region_add_subregion(system_memory, SRAM2_BASE_ADDRESS, &s->sram2=
+);
++    if (sc->sram2_alias_addr) {
++        memory_region_init_alias(&s->sram2_alias, OBJECT(dev_soc),
++                                 "sram2-alias", &s->sram2, 0, sc->sram2_size=
+);
++        memory_region_add_subregion(system_memory, sc->sram2_alias_addr,
++                                    &s->sram2_alias);
++    }
+=20
+     object_initialize_child(OBJECT(dev_soc), "armv7m", &s->armv7m, TYPE_ARMV=
+7M);
+     armv7m =3D DEVICE(&s->armv7m);
+@@ -456,11 +462,15 @@ static void stm32l4x5_soc_class_init(ObjectClass *klass=
+, const void *data)
+ {
+=20
+     DeviceClass *dc =3D DEVICE_CLASS(klass);
++    Stm32l4x5SocClass *ssc =3D STM32L4X5_SOC_CLASS(klass);
+=20
+     dc->realize =3D stm32l4x5_soc_realize;
+     /* Reason: Mapped at fixed location on the system bus */
+     dc->user_creatable =3D false;
+     /* No vmstate or reset required: device has no internal state */
++
++    ssc->sram1_size =3D 96 * KiB;
++    ssc->sram2_size =3D 32 * KiB;
+ }
+=20
+ static void stm32l4x5xc_soc_class_init(ObjectClass *oc, const void *data)
+@@ -484,6 +494,16 @@ static void stm32l4x5xg_soc_class_init(ObjectClass *oc, =
+const void *data)
+     ssc->flash_size =3D 1 * MiB;
+ }
+=20
++static void stm32l496xg_soc_class_init(ObjectClass *oc, const void *data)
++{
++    Stm32l4x5SocClass *ssc =3D STM32L4X5_SOC_CLASS(oc);
++
++    ssc->flash_size =3D 1 * MiB;
++    ssc->sram1_size =3D 256 * KiB;
++    ssc->sram2_size =3D 64 * KiB;
++    ssc->sram2_alias_addr =3D 0x20040000;
++}
++
+ static const TypeInfo stm32l4x5_soc_types[] =3D {
+     {
+         .name           =3D TYPE_STM32L4X5XC_SOC,
+@@ -497,6 +517,10 @@ static const TypeInfo stm32l4x5_soc_types[] =3D {
+         .name           =3D TYPE_STM32L4X5XG_SOC,
+         .parent         =3D TYPE_STM32L4X5_SOC,
+         .class_init     =3D stm32l4x5xg_soc_class_init,
++    }, {
++        .name           =3D TYPE_STM32L496XG_SOC,
++        .parent         =3D TYPE_STM32L4X5_SOC,
++        .class_init     =3D stm32l496xg_soc_class_init,
+     }, {
+         .name           =3D TYPE_STM32L4X5_SOC,
+         .parent         =3D TYPE_SYS_BUS_DEVICE,
+diff --git a/include/hw/arm/stm32l4x5_soc.h b/include/hw/arm/stm32l4x5_soc.h
+index 5b5e817ee7..e3f7a18197 100644
+--- a/include/hw/arm/stm32l4x5_soc.h
++++ b/include/hw/arm/stm32l4x5_soc.h
+@@ -1,5 +1,5 @@
+ /*
+- * STM32L4x5 SoC family
++ * STM32L4x5 and STM32L4x6 SoC model
+  *
+  * Copyright (c) 2023 Arnaud Minier <arnaud.minier@telecom-paris.fr>
+  * Copyright (c) 2023 In=C3=A8s Varhol <ines.varhol@telecom-paris.fr>
+@@ -39,6 +39,7 @@
+ #define TYPE_STM32L4X5XC_SOC "stm32l4x5xc-soc"
+ #define TYPE_STM32L4X5XE_SOC "stm32l4x5xe-soc"
+ #define TYPE_STM32L4X5XG_SOC "stm32l4x5xg-soc"
++#define TYPE_STM32L496XG_SOC "stm32l496xg-soc"
+ OBJECT_DECLARE_TYPE(Stm32l4x5SocState, Stm32l4x5SocClass, STM32L4X5_SOC)
+=20
+ #define NUM_EXTI_OR_GATES 4
+@@ -63,6 +64,7 @@ struct Stm32l4x5SocState {
+=20
+     MemoryRegion sram1;
+     MemoryRegion sram2;
++    MemoryRegion sram2_alias;
+     MemoryRegion flash;
+     MemoryRegion flash_alias;
+ };
+@@ -71,6 +73,9 @@ struct Stm32l4x5SocClass {
+     SysBusDeviceClass parent_class;
+=20
+     size_t flash_size;
++    size_t sram1_size;
++    size_t sram2_size;
++    hwaddr sram2_alias_addr;
+ };
+=20
+ #endif
 --=20
 2.49.1
 
