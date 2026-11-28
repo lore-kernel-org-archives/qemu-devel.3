@@ -1,32 +1,32 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC84F606A321
-	for <qemu-devel@archiver.kernel.org>; Sat, 28 Nov 2026 19:44:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 205CC606A321
+	for <qemu-devel@archiver.kernel.org>; Sat, 28 Nov 2026 19:44:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=FvRpO5lv
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=OYikrf9z
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xXOKe-00061O-EC; Sat, 28 Nov 2026 14:43:36 -0500
+	id 1xXOKQ-0005ND-C2; Sat, 28 Nov 2026 14:43:22 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <w-yf22@mails.tsinghua.edu.cn>)
- id 1xXOKR-0005OX-IT; Sat, 28 Nov 2026 14:43:24 -0500
-Received: from smtp46.tsinghua.edu.cn ([101.6.4.70] helo=tsinghua.edu.cn)
+ id 1xXOKO-0005LQ-2h; Sat, 28 Nov 2026 14:43:20 -0500
+Received: from azure-sdnproxy.icoremail.net ([13.75.44.102])
  by eggs.gnu.org with esmtp (Exim 4.90_1)
  (envelope-from <w-yf22@mails.tsinghua.edu.cn>)
- id 1xXOKN-0001GW-1P; Sat, 28 Nov 2026 14:43:23 -0500
+ id 1xXOKL-00010E-2S; Sat, 28 Nov 2026 14:43:19 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
- Date:Message-ID:In-Reply-To:References:MIME-Version:
- Content-Transfer-Encoding; bh=2SWNT7v3tEDFZOqDDAN47C5J5oQna6laFe
- goAVnZBPg=; b=FvRpO5lvUrx9C81eRPwehH8MgpH9NL+hXyfAZVDNAul/F8HPtv
- Sl6psFhPAGSxOHVFWRqf7H8MwVNVnWZ8VWq/87w4+2I93NltmiYJu70oXHVklu63
- 2GL/oH2pDceREDQ9ZwKGDwcA0KE0S19/biZYPhQfleYU4MdWPxqWgxsK0=
+ Date:Message-ID:MIME-Version:Content-Transfer-Encoding; bh=YNnTE
+ TBsYqeyUweID6/s5IhUFJdraodJnWjbuAKYtnQ=; b=OYikrf9zVihptRbwVJgp6
+ 5k4AE7kzPwS7ARzoEIbultA50E0WqklGoZdNREMjJw5EUH/yGbByIECw0H06LmIw
+ 5ufI0AtKjlNQPxBozb5F8tfRW4/7SsGpKpKePAIyMeEaqQBj+H4xSGDiIsivk7KP
+ 6wHNKenTbi/iMFimHUqZjU=
 Received: from ubuntu (unknown [183.173.19.62])
- by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S12;
- Sun, 29 Nov 2026 03:43:12 +0800 (CST)
+ by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S2;
+ Sun, 29 Nov 2026 03:43:05 +0800 (CST)
 From: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 To: qemu-devel@nongnu.org
 Cc: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>, qemu-arm@nongnu.org,
@@ -40,43 +40,40 @@ Cc: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>, qemu-arm@nongnu.org,
  Chao Liu <chao.liu@processmission.com>,
  "Michael S. Tsirkin" <mst@redhat.com>, bin.meng@processmission.com,
  tangtao1634@phytium.com.cn
-Subject: [PATCH v2 10/20] hw/arm/rk3588: add the UARTs
-Date: Sun, 29 Nov 2026 03:42:49 +0800
-Message-ID: <0b13151391c30a6a74bdbed1e1a0471d20783028.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
+Subject: [PATCH v2 00/20] hw/arm: Add initial RK3588 and ROCK 5B support
+Date: Sun, 29 Nov 2026 03:42:39 +0800
+Message-ID: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
-References: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: ywQGZQCXUwHGLgtrS1lmAg--.25996S12
-X-Coremail-Antispam: 1UD129KBjvJXoWxtFy7ur15tFyfZFy5tr4ktFb_yoWxGw47pr
- 1DCrZ8GrWkGa13A3ySyr43KF43Jan2k34j9a4fKryDJayYqr1ktr12vFWjyFWxWrW7tr45
- JrZFqr4Yqa1UWaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDU0xBIdaVrnRJUUUHv14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
- rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_JF0E3s1l82xGYI
- kIc2x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2
- z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr1j6F
- 4UJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v26r4U
- JVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64
- xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2jsIE14v26r1j
- 6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI
- 8I648v4I1lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_GFv_Wrylc2xSY4AK
- 67AK6rWl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67
- AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r4a6rW5MIIY
- rxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Gr0_Xr1lIxAIcVC0I7IYx2IY6xkF7I0E14
- v26r4UJVWxJr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j
- 6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvjTRG6
- wZDUUUU
+X-CM-TRANSID: ywQGZQCXUwHGLgtrS1lmAg--.25996S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxXr4kuF4kCr15urWrCFWrGrg_yoWrXrWrpa
+ n5Crn8Krs7Gay3XrWfZFsrJF4Sq3WkWrWjkw1xX348ArWaqF40krnrKan0gFyxXFW3XF15
+ CFn2qryrWw47ZFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDU0xBIdaVrnRJUUUPY14x267AKxVW5JVWrJwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+ rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+ 1l84ACjcxK6xIIjxv20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
+ 6F4UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr
+ 1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40E
+ FcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7VC2z280aVAFwI0_Jr
+ 0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8v
+ x2IErcIFxwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVW8ZVWrXwCY02Avz4
+ vE14v_WwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E
+ 14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_GFv_WrylIx
+ kGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAF
+ wI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r
+ 4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x0pRnF4iU
+ UUUU=
 X-CM-SenderInfo: fzn1wj2s6ptxtovo32xlqjx3vdohv3gofq/
-Received-SPF: pass client-ip=101.6.4.70;
- envelope-from=w-yf22@mails.tsinghua.edu.cn; helo=tsinghua.edu.cn
+Received-SPF: pass client-ip=13.75.44.102;
+ envelope-from=w-yf22@mails.tsinghua.edu.cn; helo=azure-sdnproxy.icoremail.net
 X-Spam_score_int: -19
 X-Spam_score: -2.0
 X-Spam_bar: --
 X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, RCVD_IN_MSPIKE_H2=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -88,188 +85,115 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chao Liu <chao.liu@processmission.com>
+Hi,
 
-Instantiate DW8250 UARTs for UART1 through UART9. They start at
-0xfeb40000 with a 64 KiB stride, use GIC SPIs 332 through 340 and run
-from a 24 MHz reference clock. UART0 in the PMU power domain remains an
-unimplemented device.
+This series adds initial support for the Rockchip RK3588 SoC and the
+Radxa ROCK 5B board. It supports booting Linux through U-Boot SPL and
+U-Boot from SPI NOR flash, as well as direct kernel boot.
 
-Expose each UART's chardev property on the SoC so that boards can
-connect their serial ports.
+The implementation includes the eight Cortex-A55/A76 CPUs, GICv3,
+architectural timers, SRAM, UARTs, and the Rockchip SPI flash controller.
+It also models the CRU, OTP, and HPTIMER registers needed by the boot
+software.
 
-Signed-off-by: Chao Liu <chao.liu@processmission.com>
-Signed-off-by: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
----
- hw/arm/Kconfig          |  1 +
- hw/arm/rk3588.c         | 69 +++++++++++++++++++++++++++++++++++------
- include/hw/arm/rk3588.h |  5 +++
- 3 files changed, 66 insertions(+), 9 deletions(-)
+Patches 1-5 extend DW8250 and ARM SMC support and add the XTX XT25F128
+flash device. Patches 6-15 add the RK3588 SoC and its devices. Patches
+16-18 add the ROCK 5B board and firmware boot support. Patch 19 adds
+functional boot tests, and patch 20 adds documentation.
 
-diff --git a/hw/arm/Kconfig b/hw/arm/Kconfig
-index 73e1154040..b22d0ce4f6 100644
---- a/hw/arm/Kconfig
-+++ b/hw/arm/Kconfig
-@@ -779,4 +779,5 @@ config RK3588
-     bool
-     select ARM_GIC
-     select CPU_CLUSTER
-+    select DW8250
-     select UNIMP
-diff --git a/hw/arm/rk3588.c b/hw/arm/rk3588.c
-index 3682cf275b..3dbd579806 100644
---- a/hw/arm/rk3588.c
-+++ b/hw/arm/rk3588.c
-@@ -32,15 +32,39 @@
- 
- #define RK3588_GIC_NUM_IRQS          512
- 
-+/* UART1-UART9 are modeled; UART0 in the PMU power domain is unimplemented. */
-+#define RK3588_FIRST_UART            (1)
-+#define RK3588_UART1_SPI             332
-+#define RK3588_UART_CLOCK            24000000
-+#define RK3588_UART_BAUD_BASE        (RK3588_UART_CLOCK / 16)
-+
- enum {
-     RK3588_DEV_GIC_DIST,
-     RK3588_DEV_GIC_REDIST,
-+    RK3588_DEV_UART1,
-+    RK3588_DEV_UART2,
-+    RK3588_DEV_UART3,
-+    RK3588_DEV_UART4,
-+    RK3588_DEV_UART5,
-+    RK3588_DEV_UART6,
-+    RK3588_DEV_UART7,
-+    RK3588_DEV_UART8,
-+    RK3588_DEV_UART9,
- };
- 
- /* Memory map of the modeled peripherals. */
- static const MemMapEntry rk3588_memmap[] = {
-     [RK3588_DEV_GIC_DIST]   = { 0xfe600000, 0x00010000 },
-     [RK3588_DEV_GIC_REDIST] = { 0xfe680000, 0x00100000 },
-+    [RK3588_DEV_UART1]      = { 0xfeb40000, 0x00010000 },
-+    [RK3588_DEV_UART2]      = { 0xfeb50000, 0x00010000 },
-+    [RK3588_DEV_UART3]      = { 0xfeb60000, 0x00010000 },
-+    [RK3588_DEV_UART4]      = { 0xfeb70000, 0x00010000 },
-+    [RK3588_DEV_UART5]      = { 0xfeb80000, 0x00010000 },
-+    [RK3588_DEV_UART6]      = { 0xfeb90000, 0x00010000 },
-+    [RK3588_DEV_UART7]      = { 0xfeba0000, 0x00010000 },
-+    [RK3588_DEV_UART8]      = { 0xfebb0000, 0x00010000 },
-+    [RK3588_DEV_UART9]      = { 0xfebc0000, 0x00010000 },
- };
- 
- #define RK3588_UNIMPLEMENTED(name, base, size) \
-@@ -85,15 +109,6 @@ static const UnimplementedDeviceConfig rk3588_unimpl_devices[] = {
-     RK3588_UNIMPLEMENTED("timer-ns0", 0xfeae0000, 32 * KiB),
-     RK3588_UNIMPLEMENTED("wdt-ns", 0xfeaf0000, 64 * KiB),
-     RK3588_UNIMPLEMENTED("spi2", 0xfeb20000, 64 * KiB),
--    RK3588_UNIMPLEMENTED("uart1", 0xfeb40000, 64 * KiB),
--    RK3588_UNIMPLEMENTED("uart2", 0xfeb50000, 64 * KiB),
--    RK3588_UNIMPLEMENTED("uart3", 0xfeb60000, 64 * KiB),
--    RK3588_UNIMPLEMENTED("uart4", 0xfeb70000, 64 * KiB),
--    RK3588_UNIMPLEMENTED("uart5", 0xfeb80000, 64 * KiB),
--    RK3588_UNIMPLEMENTED("uart6", 0xfeb90000, 64 * KiB),
--    RK3588_UNIMPLEMENTED("uart7", 0xfeba0000, 64 * KiB),
--    RK3588_UNIMPLEMENTED("uart8", 0xfebb0000, 64 * KiB),
--    RK3588_UNIMPLEMENTED("uart9", 0xfebc0000, 64 * KiB),
-     RK3588_UNIMPLEMENTED("gpio1", 0xfec20000, 64 * KiB),
-     RK3588_UNIMPLEMENTED("gpio2", 0xfec30000, 64 * KiB),
-     RK3588_UNIMPLEMENTED("gpio3", 0xfec40000, 64 * KiB),
-@@ -191,6 +206,28 @@ static bool rk3588_soc_create_gic(RK3588SoCState *s, Error **errp)
-     return true;
- }
- 
-+static bool rk3588_soc_create_uart(RK3588SoCState *s, Error **errp)
-+{
-+    for (unsigned int i = RK3588_FIRST_UART; i < RK3588_NUM_UARTS; i++) {
-+        SysBusDevice *uart = SYS_BUS_DEVICE(&s->uart[i]);
-+        unsigned int n = i - RK3588_FIRST_UART;
-+
-+        qdev_prop_set_uint32(DEVICE(uart), "baudbase", RK3588_UART_BAUD_BASE);
-+        if (!sysbus_realize(uart, errp)) {
-+            return false;
-+        }
-+
-+        memory_region_add_subregion(s->memory,
-+            rk3588_memmap[RK3588_DEV_UART1 + n].base,
-+            sysbus_mmio_get_region(uart, 0));
-+        sysbus_connect_irq(uart, 0,
-+                           qdev_get_gpio_in(DEVICE(&s->gic),
-+                                            RK3588_UART1_SPI + n));
-+    }
-+
-+    return true;
-+}
-+
- static bool rk3588_soc_create_hptimer(RK3588SoCState *s, Error **errp)
- {
-     SysBusDevice *hptimer = SYS_BUS_DEVICE(s->hptimer);
-@@ -245,6 +282,11 @@ static void rk3588_soc_realize(DeviceState *dev, Error **errp)
-         !rk3588_soc_create_hptimer(s, errp)) {
-         return;
-     }
-+
-+    if (!rk3588_soc_create_uart(s, errp)) {
-+        return;
-+    }
-+
-     create_unimplemented_devices(OBJECT(s), s->memory, rk3588_unimpl_devices);
- 
-     if (!memory_region_init_ram(&s->sram, OBJECT(s), "rk3588.sram",
-@@ -278,6 +320,15 @@ static void rk3588_soc_instance_init(Object *obj)
- 
-     object_initialize_child(obj, "gic", &s->gic, TYPE_ARM_GICV3);
- 
-+    for (unsigned int i = RK3588_FIRST_UART; i < RK3588_NUM_UARTS; i++) {
-+        g_autofree char *name = g_strdup_printf("uart%u", i);
-+        g_autofree char *alias = g_strdup_printf("uart%u-chardev", i);
-+
-+        object_initialize_child(obj, name, &s->uart[i], TYPE_DW8250);
-+        object_property_add_alias(obj, alias, OBJECT(&s->uart[i]),
-+                                  "chardev");
-+    }
-+
-     s->hptimer = qdev_new(TYPE_ROCKCHIP_HPTIMER);
-     object_property_add_child(obj, "hptimer", OBJECT(s->hptimer));
-     object_unref(OBJECT(s->hptimer));
-diff --git a/include/hw/arm/rk3588.h b/include/hw/arm/rk3588.h
-index fcb9ef5964..61fa616795 100644
---- a/include/hw/arm/rk3588.h
-+++ b/include/hw/arm/rk3588.h
-@@ -15,6 +15,7 @@
- 
- #include "qom/object.h"
- #include "target/arm/cpu.h"
-+#include "hw/char/dw8250.h"
- #include "hw/core/qdev.h"
- #include "hw/cpu/cluster.h"
- #include "hw/intc/arm_gicv3.h"
-@@ -36,6 +37,9 @@ typedef enum RK3588CpuClusterId {
- #define RK3588_NUM_CPUS (RK3588_A55_CPUS + \
-     RK3588_A76_CPUS_PER_CLUSTER * (RK3588_CLUSTER_COUNT - 1))
- 
-+/* UART1-UART9 are modeled; UART0 in the PMU power domain is unimplemented. */
-+#define RK3588_NUM_UARTS             (10)
-+
- #define RK3588_SRAM_BASE             0xff000000
- #define RK3588_HPTIMER_BASE          0xfd8c8000
- 
-@@ -47,6 +51,7 @@ struct RK3588SoCState {
-     ARMCPU cpu[RK3588_NUM_CPUS];
-     CPUClusterState cluster[RK3588_CLUSTER_COUNT];
-     GICv3State gic;
-+    DW8250State uart[RK3588_NUM_UARTS];
-     MemoryRegion *memory;
-     MemoryRegion sram;
-     DeviceState *hptimer;
+Both boot paths have been tested with Linux 6.12.4, with U-Boot 2025.01
+used for the firmware boot path. The included functional tests cover
+booting to a Buildroot shell, reboot, and poweroff.
+
+Comments and suggestions are welcome.
+
+Thanks,
+Yifan
+
+Changes in v2:
+- Reuse the common UART LSR/FCR definitions in patch 1, as suggested
+  by Kuan-Wei Chiu.
+- Rebase onto upstream master at 9751c6235807.
+
+v1:
+https://www.mail-archive.com/qemu-devel@nongnu.org/msg1243890.html
+
+Chao Liu (20):
+  hw/char/dw8250: implement the UART status register
+  hw/char/dw8250: expose the baudbase property
+  target/arm: report SMCCC v1.1 support
+  target/arm: allow machines to handle SMC calls
+  hw/block/m25p80: add the XTX XT25F128 SPI NOR flash
+  hw/arm: add the Rockchip RK3588 SoC
+  hw/timer: add Rockchip HPTIMER boot control
+  hw/arm/rk3588: add the unimplemented device map
+  hw/arm/rk3588: add the GICv3 interrupt controller
+  hw/arm/rk3588: add the UARTs
+  hw/misc: add the RK3588 clock and reset unit
+  hw/misc: add the RK3588 OTP controller
+  hw/ssi: add the Rockchip SPI flash controller
+  hw/misc: add RK3588 SCMI server
+  hw/arm/rk3588: wire up the SCMI server
+  hw/arm: add Radxa ROCK 5B board
+  hw/arm/rock-5b: connect the XTX XT25F128 SPI NOR flash
+  hw/arm/rock-5b: add firmware booting
+  tests/functional: add ROCK 5B boot tests
+  docs/system/arm: document the Radxa ROCK 5B machine
+
+ MAINTAINERS                              |  19 +
+ docs/system/arm/rock-5b.rst              |  86 ++++
+ docs/system/target-arm.rst               |   1 +
+ hw/arm/Kconfig                           |  16 +
+ hw/arm/meson.build                       |   3 +
+ hw/arm/rk3588.c                          | 452 +++++++++++++++++
+ hw/arm/rock-5b.c                         | 297 ++++++++++++
+ hw/block/m25p80.c                        |  20 +
+ hw/char/dw8250.c                         |  37 ++
+ hw/char/serial.c                         |  21 -
+ hw/misc/meson.build                      |   5 +
+ hw/misc/rk3588-scmci.c                   | 589 +++++++++++++++++++++++
+ hw/misc/rockchip_cru.c                   | 233 +++++++++
+ hw/misc/rockchip_otp.c                   | 146 ++++++
+ hw/ssi/Kconfig                           |   5 +
+ hw/ssi/meson.build                       |   1 +
+ hw/ssi/rockchip_sfc.c                    | 439 +++++++++++++++++
+ hw/timer/meson.build                     |   1 +
+ hw/timer/rockchip-hptimer.c              | 115 +++++
+ include/hw/arm/arm-smc.h                 |  31 ++
+ include/hw/arm/rk3588.h                  |  64 +++
+ include/hw/char/serial.h                 |  25 +
+ include/hw/misc/rk3588-scmci.h           |  25 +
+ include/hw/timer/rockchip-hptimer.h      |  20 +
+ target/arm/helper.c                      |  80 +++
+ target/arm/internals.h                   |   3 +
+ target/arm/kvm-consts.h                  |   5 +
+ target/arm/tcg/psci.c                    |  15 +
+ tests/functional/aarch64/meson.build     |   2 +
+ tests/functional/aarch64/test_rock_5b.py | 118 +++++
+ 30 files changed, 2853 insertions(+), 21 deletions(-)
+ create mode 100644 docs/system/arm/rock-5b.rst
+ create mode 100644 hw/arm/rk3588.c
+ create mode 100644 hw/arm/rock-5b.c
+ create mode 100644 hw/misc/rk3588-scmci.c
+ create mode 100644 hw/misc/rockchip_cru.c
+ create mode 100644 hw/misc/rockchip_otp.c
+ create mode 100644 hw/ssi/rockchip_sfc.c
+ create mode 100644 hw/timer/rockchip-hptimer.c
+ create mode 100644 include/hw/arm/arm-smc.h
+ create mode 100644 include/hw/arm/rk3588.h
+ create mode 100644 include/hw/misc/rk3588-scmci.h
+ create mode 100644 include/hw/timer/rockchip-hptimer.h
+ create mode 100755 tests/functional/aarch64/test_rock_5b.py
+
+
+base-commit: 9751c62358073580cbf330a4df22077a7c6a407c
 -- 
 2.53.0
 
