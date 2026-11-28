@@ -1,32 +1,32 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3EF7606A325
-	for <qemu-devel@archiver.kernel.org>; Sat, 28 Nov 2026 19:45:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 467F3606A323
+	for <qemu-devel@archiver.kernel.org>; Sat, 28 Nov 2026 19:45:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=q+qTlH1z
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=LphuixwO
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xXOKY-0005ji-DJ; Sat, 28 Nov 2026 14:43:30 -0500
+	id 1xXOKh-00065m-Mz; Sat, 28 Nov 2026 14:43:39 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <w-yf22@mails.tsinghua.edu.cn>)
- id 1xXOKP-0005NL-W8; Sat, 28 Nov 2026 14:43:22 -0500
+ id 1xXOKR-0005OS-EM; Sat, 28 Nov 2026 14:43:23 -0500
 Received: from smtp46.tsinghua.edu.cn ([101.6.4.70] helo=tsinghua.edu.cn)
  by eggs.gnu.org with esmtp (Exim 4.90_1)
  (envelope-from <w-yf22@mails.tsinghua.edu.cn>)
- id 1xXOKM-0001E1-Gn; Sat, 28 Nov 2026 14:43:21 -0500
+ id 1xXOKN-0001D1-0C; Sat, 28 Nov 2026 14:43:23 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
  Date:Message-ID:In-Reply-To:References:MIME-Version:
- Content-Transfer-Encoding; bh=5CRnXK48rR3rkDlg5BdeQ3/9sHAFSz9US1
- Ny/AUoQ94=; b=q+qTlH1zweiNq+WVvpngrcUKCSEuXwnKzdPEdOwzwTUGn1w2TF
- rhe43lXuAyDyYfFIzubwP3VC1taZkcKhcfdnb2RTfHsKPcB7AjnRZstJ/6ON05pi
- ATxEcddOxsnJJI/1O+PjreVdbJGDCu0cGRuB/buU6zlkS4pTI6fHIMCUk=
+ Content-Transfer-Encoding; bh=lvXq5LqONnqymwf1SdOTO64ErC64IWI4cI
+ FveNvC6AU=; b=LphuixwOcc4y2SEyTptnEwhp6tRjbjTgBydEk60gKeNKCpqDEu
+ k3of3jN9QcI1VuLD2ZIOGi5j9d4/01Vu/5IR+/l2V2A1yCA5uul/2GA/x5jXgdLl
+ Quyr4gD9XdhQPd5L7VH7XlwtLiQkJ1huXuLmWk23J9qHNdj3ZufpHLEa0=
 Received: from ubuntu (unknown [183.173.19.62])
- by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S11;
- Sun, 29 Nov 2026 03:43:11 +0800 (CST)
+ by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S9;
+ Sun, 29 Nov 2026 03:43:10 +0800 (CST)
 From: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 To: qemu-devel@nongnu.org
 Cc: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>, qemu-arm@nongnu.org,
@@ -40,19 +40,19 @@ Cc: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>, qemu-arm@nongnu.org,
  Chao Liu <chao.liu@processmission.com>,
  "Michael S. Tsirkin" <mst@redhat.com>, bin.meng@processmission.com,
  tangtao1634@phytium.com.cn
-Subject: [PATCH v2 09/20] hw/arm/rk3588: add the GICv3 interrupt controller
-Date: Sun, 29 Nov 2026 03:42:48 +0800
-Message-ID: <64748fb438f390212245e4cf0436d14e983c1bf0.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
+Subject: [PATCH v2 07/20] hw/timer: add Rockchip HPTIMER boot control
+Date: Sun, 29 Nov 2026 03:42:46 +0800
+Message-ID: <df1e2770fb4e29e2605bc3aee77cb3feb760baf4.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 References: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: ywQGZQCXUwHGLgtrS1lmAg--.25996S11
-X-Coremail-Antispam: 1UD129KBjvJXoW3Jr4DJr1xtr48KryrAr1fWFg_yoWxGFy5pr
- 4kCFZ8GrWkGa1fCrWfZrnIgFnxJ3Z2g34j93yfuFy7Aasrt3s0yrWv9w47KFyxXrZ7Ww1U
- WrZYqF4Ygr13JaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-CM-TRANSID: ywQGZQCXUwHGLgtrS1lmAg--.25996S9
+X-Coremail-Antispam: 1UD129KBjvJXoWxtFyxXFWDZFWUGr17Zry7ZFb_yoW3try5p3
+ Z5Cry3GrWkGF47X39xXFnxJF4ftw4kJr12yayfXF9ayFy7tw15Ga1vg3yUGFZ7Xry7Zr1f
+ C397ta43Gr43Xr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
  9KBjDU0xBIdaVrnRJUUUHv14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
  rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_JF0E3s1l82xGYI
  kIc2x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2
@@ -97,187 +97,271 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Chao Liu <chao.liu@processmission.com>
 
-Add a GICv3 interrupt controller with 512 interrupts and wire the
-architectural timer and maintenance interrupts to the CPUs.
+Implement the HPTIMER control register enable bit used during firmware
+boot and connect the device to the RK3588 SoC. Reset the enable state in
+the device; the board supplies the firmware handoff state.
 
 Signed-off-by: Chao Liu <chao.liu@processmission.com>
 Signed-off-by: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 ---
- hw/arm/Kconfig          |  1 +
- hw/arm/rk3588.c         | 86 +++++++++++++++++++++++++++++++++++++++--
- include/hw/arm/rk3588.h |  2 +
- 3 files changed, 86 insertions(+), 3 deletions(-)
+ MAINTAINERS                         |   2 +
+ hw/arm/rk3588.c                     |  23 ++++++
+ hw/timer/meson.build                |   1 +
+ hw/timer/rockchip-hptimer.c         | 115 ++++++++++++++++++++++++++++
+ include/hw/arm/rk3588.h             |   2 +
+ include/hw/timer/rockchip-hptimer.h |  20 +++++
+ 6 files changed, 163 insertions(+)
+ create mode 100644 hw/timer/rockchip-hptimer.c
+ create mode 100644 include/hw/timer/rockchip-hptimer.h
 
-diff --git a/hw/arm/Kconfig b/hw/arm/Kconfig
-index 55fdc78364..73e1154040 100644
---- a/hw/arm/Kconfig
-+++ b/hw/arm/Kconfig
-@@ -777,5 +777,6 @@ config AXIADO_EVK
+diff --git a/MAINTAINERS b/MAINTAINERS
+index ee7258829d..a4697719c7 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -1065,7 +1065,9 @@ M: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
+ L: qemu-arm@nongnu.org
+ S: Maintained
+ F: hw/arm/rk3588.c
++F: hw/timer/rockchip-hptimer.c
+ F: include/hw/arm/rk3588.h
++F: include/hw/timer/rockchip-hptimer.h
  
- config RK3588
-     bool
-+    select ARM_GIC
-     select CPU_CLUSTER
-     select UNIMP
+ SABRELITE / i.MX6
+ M: Peter Maydell <peter.maydell@linaro.org>
 diff --git a/hw/arm/rk3588.c b/hw/arm/rk3588.c
-index ecaaa09721..3682cf275b 100644
+index 1e6f44433c..8255aee7fc 100644
 --- a/hw/arm/rk3588.c
 +++ b/hw/arm/rk3588.c
-@@ -15,18 +15,34 @@
- #include "qemu/units.h"
- #include "qapi/error.h"
- #include "hw/arm/rk3588.h"
-+#include "hw/arm/bsa.h"
+@@ -18,6 +18,7 @@
  #include "hw/core/qdev-properties.h"
  #include "hw/core/sysbus.h"
  #include "hw/cpu/cluster.h"
- #include "hw/misc/unimp.h"
- #include "hw/timer/rockchip-hptimer.h"
++#include "hw/timer/rockchip-hptimer.h"
  #include "migration/vmstate.h"
-+#include "qobject/qlist.h"
-+#include "target/arm/gtimer.h"
  
  /* MPIDR Aff0 values per Aff1: 1 (one CPU per RK3588 cluster). */
- #define RK3588_MPIDR_AFF0_PER_AFF1   (1)
- 
- #define RK3588_CNTFRQ                24000000
- 
-+#define RK3588_GIC_NUM_IRQS          512
-+
-+enum {
-+    RK3588_DEV_GIC_DIST,
-+    RK3588_DEV_GIC_REDIST,
-+};
-+
-+/* Memory map of the modeled peripherals. */
-+static const MemMapEntry rk3588_memmap[] = {
-+    [RK3588_DEV_GIC_DIST]   = { 0xfe600000, 0x00010000 },
-+    [RK3588_DEV_GIC_REDIST] = { 0xfe680000, 0x00100000 },
-+};
-+
- #define RK3588_UNIMPLEMENTED(name, base, size) \
-     { "unimpl-" name, "rk3588." name, base, size, -1000 }
- 
-@@ -63,7 +79,6 @@ static const UnimplementedDeviceConfig rk3588_unimpl_devices[] = {
-     RK3588_UNIMPLEMENTED("sdio", 0xfe2d0000, 64 * KiB),
-     RK3588_UNIMPLEMENTED("emmc", 0xfe2e0000, 64 * KiB),
-     RK3588_UNIMPLEMENTED("trng-ns", 0xfe378000, 32 * KiB),
--    RK3588_UNIMPLEMENTED("gic600", 0xfe600000, 4 * MiB),
-     RK3588_UNIMPLEMENTED("dmac0", 0xfea10000, 64 * KiB),
-     RK3588_UNIMPLEMENTED("dmac1", 0xfea30000, 64 * KiB),
-     RK3588_UNIMPLEMENTED("i2c4", 0xfeac0000, 64 * KiB),
-@@ -113,6 +128,69 @@ static const struct {
+@@ -46,6 +47,20 @@ static const struct {
  
  G_STATIC_ASSERT(ARRAY_SIZE(rk3588_cpu_clusters) == RK3588_CLUSTER_COUNT);
  
-+static bool rk3588_soc_create_gic(RK3588SoCState *s, Error **errp)
++static bool rk3588_soc_create_hptimer(RK3588SoCState *s, Error **errp)
 +{
-+    DeviceState *gicdev = DEVICE(&s->gic);
-+    SysBusDevice *gicsbd = SYS_BUS_DEVICE(gicdev);
-+    QList *redist_region_count = qlist_new();
++    SysBusDevice *hptimer = SYS_BUS_DEVICE(s->hptimer);
 +
-+    qdev_prop_set_uint32(gicdev, "num-cpu", RK3588_NUM_CPUS);
-+    qdev_prop_set_uint32(gicdev, "num-irq", RK3588_GIC_NUM_IRQS);
-+    qlist_append_int(redist_region_count, RK3588_NUM_CPUS);
-+    qdev_prop_set_array(gicdev, "redist-region-count", redist_region_count);
-+    object_property_set_link(OBJECT(gicdev), "sysmem",
-+                             OBJECT(s->memory), &error_abort);
-+
-+    if (!sysbus_realize(gicsbd, errp)) {
++    if (!sysbus_realize(hptimer, errp)) {
 +        return false;
 +    }
 +
-+    memory_region_add_subregion(s->memory,
-+        rk3588_memmap[RK3588_DEV_GIC_DIST].base,
-+        sysbus_mmio_get_region(gicsbd, 0));
-+    memory_region_add_subregion(s->memory,
-+        rk3588_memmap[RK3588_DEV_GIC_REDIST].base,
-+        sysbus_mmio_get_region(gicsbd, 1));
-+
-+    for (unsigned int i = 0; i < RK3588_NUM_CPUS; i++) {
-+        DeviceState *cpudev = DEVICE(&s->cpu[i]);
-+        int intidbase = RK3588_GIC_NUM_IRQS - GIC_INTERNAL + (i * GIC_INTERNAL);
-+        static const int timer_irqs[] = {
-+            [GTIMER_PHYS] = ARCH_TIMER_NS_EL1_IRQ,
-+            [GTIMER_VIRT] = ARCH_TIMER_VIRT_IRQ,
-+            [GTIMER_HYP] = ARCH_TIMER_NS_EL2_IRQ,
-+            [GTIMER_SEC] = ARCH_TIMER_S_EL1_IRQ,
-+            [GTIMER_HYPVIRT] = ARCH_TIMER_NS_EL2_VIRT_IRQ,
-+        };
-+
-+        for (unsigned int j = 0; j < ARRAY_SIZE(timer_irqs); j++) {
-+            qdev_connect_gpio_out(cpudev, j,
-+                                  qdev_get_gpio_in(gicdev,
-+                                                   intidbase + timer_irqs[j]));
-+        }
-+
-+        qdev_connect_gpio_out_named(cpudev, "gicv3-maintenance-interrupt", 0,
-+                                    qdev_get_gpio_in(gicdev,
-+                                                     intidbase +
-+                                                     ARCH_GIC_MAINT_IRQ));
-+        qdev_connect_gpio_out_named(cpudev, "pmu-interrupt", 0,
-+                                    qdev_get_gpio_in(gicdev,
-+                                                     intidbase +
-+                                                     VIRTUAL_PMU_IRQ));
-+
-+        sysbus_connect_irq(gicsbd, i,
-+                           qdev_get_gpio_in(cpudev, ARM_CPU_IRQ));
-+        sysbus_connect_irq(gicsbd, i + RK3588_NUM_CPUS,
-+                           qdev_get_gpio_in(cpudev, ARM_CPU_FIQ));
-+        sysbus_connect_irq(gicsbd, i + 2 * RK3588_NUM_CPUS,
-+                           qdev_get_gpio_in(cpudev, ARM_CPU_VIRQ));
-+        sysbus_connect_irq(gicsbd, i + 3 * RK3588_NUM_CPUS,
-+                           qdev_get_gpio_in(cpudev, ARM_CPU_VFIQ));
-+    }
++    memory_region_add_subregion(s->memory, RK3588_HPTIMER_BASE,
++                                sysbus_mmio_get_region(hptimer, 0));
 +
 +    return true;
 +}
 +
- static bool rk3588_soc_create_hptimer(RK3588SoCState *s, Error **errp)
+ static void rk3588_soc_realize(DeviceState *dev, Error **errp)
  {
-     SysBusDevice *hptimer = SYS_BUS_DEVICE(s->hptimer);
-@@ -163,10 +241,10 @@ static void rk3588_soc_realize(DeviceState *dev, Error **errp)
+     RK3588SoCState *s = RK3588_SOC(dev);
+@@ -82,6 +97,10 @@ static void rk3588_soc_realize(DeviceState *dev, Error **errp)
          }
      }
  
--    if (!rk3588_soc_create_hptimer(s, errp)) {
-+    if (!rk3588_soc_create_gic(s, errp) ||
-+        !rk3588_soc_create_hptimer(s, errp)) {
-         return;
-     }
--
-     create_unimplemented_devices(OBJECT(s), s->memory, rk3588_unimpl_devices);
- 
-     if (!memory_region_init_ram(&s->sram, OBJECT(s), "rk3588.sram",
-@@ -198,6 +276,8 @@ static void rk3588_soc_instance_init(Object *obj)
-         }
-     }
- 
-+    object_initialize_child(obj, "gic", &s->gic, TYPE_ARM_GICV3);
++    if (!rk3588_soc_create_hptimer(s, errp)) {
++        return;
++    }
 +
-     s->hptimer = qdev_new(TYPE_ROCKCHIP_HPTIMER);
-     object_property_add_child(obj, "hptimer", OBJECT(s->hptimer));
-     object_unref(OBJECT(s->hptimer));
+     if (!memory_region_init_ram(&s->sram, OBJECT(s), "rk3588.sram",
+                                 MiB, errp)) {
+         return;
+@@ -110,6 +129,10 @@ static void rk3588_soc_instance_init(Object *obj)
+             n++;
+         }
+     }
++
++    s->hptimer = qdev_new(TYPE_ROCKCHIP_HPTIMER);
++    object_property_add_child(obj, "hptimer", OBJECT(s->hptimer));
++    object_unref(OBJECT(s->hptimer));
+ }
+ 
+ static const Property rk3588_soc_properties[] = {
+diff --git a/hw/timer/meson.build b/hw/timer/meson.build
+index e2bcdbdf65..5375f26b47 100644
+--- a/hw/timer/meson.build
++++ b/hw/timer/meson.build
+@@ -23,6 +23,7 @@ system_ss.add(when: 'CONFIG_NPCM7XX', if_true: files('npcm7xx_timer.c'))
+ system_ss.add(when: 'CONFIG_NRF51_SOC', if_true: files('nrf51_timer.c'))
+ system_ss.add(when: 'CONFIG_PXA2XX_TIMER', if_true: files('pxa2xx_timer.c'))
+ system_ss.add(when: 'CONFIG_RASPI', if_true: files('bcm2835_systmr.c'))
++system_ss.add(when: 'CONFIG_RK3588', if_true: files('rockchip-hptimer.c'))
+ system_ss.add(when: 'CONFIG_SH_TIMER', if_true: files('sh_timer.c'))
+ system_ss.add(when: 'CONFIG_SLAVIO', if_true: files('slavio_timer.c'))
+ system_ss.add(when: 'CONFIG_SSE_COUNTER', if_true: files('sse-counter.c'))
+diff --git a/hw/timer/rockchip-hptimer.c b/hw/timer/rockchip-hptimer.c
+new file mode 100644
+index 0000000000..200894036c
+--- /dev/null
++++ b/hw/timer/rockchip-hptimer.c
+@@ -0,0 +1,115 @@
++/*
++ * Rockchip RK3588 HPTIMER boot control register
++ *
++ * Copyright (C) 2026 Process Mission
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++
++#include "qemu/osdep.h"
++#include "qemu/log.h"
++#include "qemu/module.h"
++#include "qemu/units.h"
++#include "hw/core/resettable.h"
++#include "hw/core/sysbus.h"
++#include "hw/timer/rockchip-hptimer.h"
++#include "migration/vmstate.h"
++
++/* Model the enable state used at firmware handoff; the CPU provides timing. */
++struct RockchipHPTimerState {
++    SysBusDevice parent_obj;
++    MemoryRegion iomem;
++    uint32_t ctrl;
++};
++
++static uint64_t rockchip_hptimer_read(void *opaque, hwaddr offset,
++                                     unsigned size)
++{
++    RockchipHPTimerState *s = ROCKCHIP_HPTIMER(opaque);
++
++    switch (offset) {
++    case ROCKCHIP_HPTIMER_CTRL:
++        return s->ctrl;
++    default:
++        qemu_log_mask(LOG_UNIMP, "rockchip-hptimer: unimplemented read at "
++                      "0x%" HWADDR_PRIx "\n", offset);
++        return 0;
++    }
++}
++
++static void rockchip_hptimer_write(void *opaque, hwaddr offset,
++                                  uint64_t value, unsigned size)
++{
++    RockchipHPTimerState *s = ROCKCHIP_HPTIMER(opaque);
++
++    switch (offset) {
++    case ROCKCHIP_HPTIMER_CTRL:
++        s->ctrl = value & ROCKCHIP_HPTIMER_ENABLE;
++        break;
++    default:
++        qemu_log_mask(LOG_UNIMP, "rockchip-hptimer: unimplemented write at "
++                      "0x%" HWADDR_PRIx "\n", offset);
++        break;
++    }
++}
++
++static const MemoryRegionOps rockchip_hptimer_ops = {
++    .read = rockchip_hptimer_read,
++    .write = rockchip_hptimer_write,
++    .endianness = DEVICE_LITTLE_ENDIAN,
++    .valid = {
++        .min_access_size = 4,
++        .max_access_size = 4,
++    },
++    .impl = {
++        .min_access_size = 4,
++        .max_access_size = 4,
++    },
++};
++
++static void rockchip_hptimer_reset_enter(Object *obj, ResetType type)
++{
++    RockchipHPTimerState *s = ROCKCHIP_HPTIMER(obj);
++
++    s->ctrl = 0;
++}
++
++static void rockchip_hptimer_init(Object *obj)
++{
++    RockchipHPTimerState *s = ROCKCHIP_HPTIMER(obj);
++
++    memory_region_init_io(&s->iomem, obj, &rockchip_hptimer_ops, s,
++                          TYPE_ROCKCHIP_HPTIMER, 16 * KiB);
++    sysbus_init_mmio(SYS_BUS_DEVICE(obj), &s->iomem);
++}
++
++static const VMStateDescription vmstate_rockchip_hptimer = {
++    .name = TYPE_ROCKCHIP_HPTIMER,
++    .unmigratable = true,
++};
++
++static void rockchip_hptimer_class_init(ObjectClass *oc, const void *data)
++{
++    DeviceClass *dc = DEVICE_CLASS(oc);
++    ResettableClass *rc = RESETTABLE_CLASS(oc);
++
++    rc->phases.enter = rockchip_hptimer_reset_enter;
++    dc->desc = "Rockchip RK3588 HPTIMER boot control";
++    dc->vmsd = &vmstate_rockchip_hptimer;
++    dc->user_creatable = false;
++}
++
++static const TypeInfo rockchip_hptimer_typeinfo = {
++    .name = TYPE_ROCKCHIP_HPTIMER,
++    .parent = TYPE_SYS_BUS_DEVICE,
++    .instance_size = sizeof(RockchipHPTimerState),
++    .instance_init = rockchip_hptimer_init,
++    .class_init = rockchip_hptimer_class_init,
++};
++
++static void rockchip_hptimer_register_types(void)
++{
++    type_register_static(&rockchip_hptimer_typeinfo);
++}
++
++type_init(rockchip_hptimer_register_types)
 diff --git a/include/hw/arm/rk3588.h b/include/hw/arm/rk3588.h
-index 8539d2e64d..fcb9ef5964 100644
+index 450af3d282..8539d2e64d 100644
 --- a/include/hw/arm/rk3588.h
 +++ b/include/hw/arm/rk3588.h
-@@ -17,6 +17,7 @@
- #include "target/arm/cpu.h"
- #include "hw/core/qdev.h"
- #include "hw/cpu/cluster.h"
-+#include "hw/intc/arm_gicv3.h"
- #include "system/memory.h"
+@@ -36,6 +36,7 @@ typedef enum RK3588CpuClusterId {
+     RK3588_A76_CPUS_PER_CLUSTER * (RK3588_CLUSTER_COUNT - 1))
  
- #define TYPE_RK3588_SOC "rockchip.rk3588.soc"
-@@ -45,6 +46,7 @@ struct RK3588SoCState {
-     /*< public >*/
-     ARMCPU cpu[RK3588_NUM_CPUS];
+ #define RK3588_SRAM_BASE             0xff000000
++#define RK3588_HPTIMER_BASE          0xfd8c8000
+ 
+ struct RK3588SoCState {
+     /*< private >*/
+@@ -46,6 +47,7 @@ struct RK3588SoCState {
      CPUClusterState cluster[RK3588_CLUSTER_COUNT];
-+    GICv3State gic;
      MemoryRegion *memory;
      MemoryRegion sram;
-     DeviceState *hptimer;
++    DeviceState *hptimer;
+ };
+ 
+ #endif /* HW_ARM_RK3588_H */
+diff --git a/include/hw/timer/rockchip-hptimer.h b/include/hw/timer/rockchip-hptimer.h
+new file mode 100644
+index 0000000000..2e9f5fd819
+--- /dev/null
++++ b/include/hw/timer/rockchip-hptimer.h
+@@ -0,0 +1,20 @@
++/*
++ * Rockchip RK3588 HPTIMER
++ *
++ * Copyright (C) 2026 Process Mission
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++
++#ifndef HW_TIMER_ROCKCHIP_HPTIMER_H
++#define HW_TIMER_ROCKCHIP_HPTIMER_H
++
++#include "qom/object.h"
++
++#define TYPE_ROCKCHIP_HPTIMER "rockchip-hptimer"
++OBJECT_DECLARE_SIMPLE_TYPE(RockchipHPTimerState, ROCKCHIP_HPTIMER)
++
++#define ROCKCHIP_HPTIMER_CTRL   0x04
++#define ROCKCHIP_HPTIMER_ENABLE (1U << 0)
++
++#endif /* HW_TIMER_ROCKCHIP_HPTIMER_H */
 -- 
 2.53.0
 
