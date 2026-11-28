@@ -1,32 +1,32 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 629AD606A321
-	for <qemu-devel@archiver.kernel.org>; Sat, 28 Nov 2026 19:47:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE216606A31C
+	for <qemu-devel@archiver.kernel.org>; Sat, 28 Nov 2026 19:47:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=YZ6O+M0/
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=f6rSnBdh
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xXOOX-0005fm-Lg; Sat, 28 Nov 2026 14:47:37 -0500
+	id 1xXOOY-0005h1-FG; Sat, 28 Nov 2026 14:47:38 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <w-yf22@mails.tsinghua.edu.cn>)
- id 1xXOOV-0005fD-HR; Sat, 28 Nov 2026 14:47:35 -0500
+ id 1xXOOW-0005fb-OH; Sat, 28 Nov 2026 14:47:36 -0500
 Received: from smtp46.tsinghua.edu.cn ([101.6.4.70] helo=tsinghua.edu.cn)
  by eggs.gnu.org with esmtp (Exim 4.90_1)
  (envelope-from <w-yf22@mails.tsinghua.edu.cn>)
- id 1xXOOT-00031E-Aq; Sat, 28 Nov 2026 14:47:35 -0500
+ id 1xXOOT-00031N-BO; Sat, 28 Nov 2026 14:47:36 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
  Date:Message-ID:In-Reply-To:References:MIME-Version:
- Content-Transfer-Encoding; bh=ziqaSW7s/T3WAwT7Mz/j7jHhExcw1/jQm8
- 5lHkw0d7M=; b=YZ6O+M0/3vLvECrf5XI2UODGtb/0+1OGgYnLE8aE2jxPH1/tal
- wXhpqefuLLu4uk38EAPedz1pESEBYuBG4Hf1osZxhKZWSQXivbmmMNVye0ZuToo2
- RapveXBmwXvxjhVXCbZ8Eu6HL79+g7Mof0EwmQhB2hfMVTlXdhvgbpICg=
+ Content-Transfer-Encoding; bh=vebmJNPowZVtw1g2FtSrGPfu/e2H82/KAr
+ RnB82s9pk=; b=f6rSnBdhHwlZsutuu3jZsXuaUhfVRgubTAgLkV5isHFZh8TOsV
+ 8NR91hcTgR1XtLfdpQHsUn5NvloCHyk/UXejIkmi76p7vq90se3JeYWFgjRpG/fF
+ qlgXxyAHGQNLMFcqdaVHAIrmS2NWI/vbWaiV1cYIPbn9vAsndMvZ6p0pQ=
 Received: from ubuntu (unknown [183.173.19.62])
- by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S17;
- Sun, 29 Nov 2026 03:43:16 +0800 (CST)
+ by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S21;
+ Sun, 29 Nov 2026 03:43:18 +0800 (CST)
 From: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 To: qemu-devel@nongnu.org
 Cc: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>, qemu-arm@nongnu.org,
@@ -40,19 +40,19 @@ Cc: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>, qemu-arm@nongnu.org,
  Chao Liu <chao.liu@processmission.com>,
  "Michael S. Tsirkin" <mst@redhat.com>, bin.meng@processmission.com,
  tangtao1634@phytium.com.cn
-Subject: [PATCH v2 15/20] hw/arm/rk3588: wire up the SCMI server
-Date: Sun, 29 Nov 2026 03:42:54 +0800
-Message-ID: <e17784a34bb764356b97d2837cefb650ff175abc.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
+Subject: [PATCH v2 19/20] tests/functional: add ROCK 5B boot tests
+Date: Sun, 29 Nov 2026 03:42:58 +0800
+Message-ID: <8cd4501fe456862b5d1a00fa8f41aeff67412811.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 References: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: ywQGZQCXUwHGLgtrS1lmAg--.25996S17
-X-Coremail-Antispam: 1UD129KBjvJXoWxXF18ur4rWr4DXF4UCrW8tFb_yoW5ArW5pF
- 48Zr45XrWkGay7AwsIvr1Sgr43Ja1kWryrt3yfZr9YyFy3tr1Yyr4j9w4YkayIqrZFqw1U
- ZrWqqF4YgF47XF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-CM-TRANSID: ywQGZQCXUwHGLgtrS1lmAg--.25996S21
+X-Coremail-Antispam: 1UD129KBjvJXoWxKw1rCw4UKr48CFy5tw1xGrg_yoWxXr4rpw
+ 4UCr1UKr4xGF18Jr1IkFs7uF4rAw4vkFW7Jr42grZa9wnxJF1Igry5Kr10ka43Xr9Yvasa
+ kasYqr4xKFWUCaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
  9KBjDU0xBIdaVrnRJUUUHq14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
  rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_JF0E3s1l82xGYI
  kIc2x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2
@@ -88,100 +88,184 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-23.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Chao Liu <chao.liu@processmission.com>
 
-Instantiate the SCMI server in the RK3588 SoC and map its shared memory
-at the address reserved by the RK3588 device tree.  The shared memory
-is overlaid on RAM so the guest can use it while the rest of the low
-memory map is unchanged.
+Add tests for both boot methods, direct Linux booting and firmware
+booting, and check that the boot flow works for each of them.
 
 Signed-off-by: Chao Liu <chao.liu@processmission.com>
 Signed-off-by: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 ---
- hw/arm/rk3588.c         | 22 ++++++++++++++++++++++
- include/hw/arm/rk3588.h |  1 +
- 2 files changed, 23 insertions(+)
+ MAINTAINERS                              |   1 +
+ tests/functional/aarch64/meson.build     |   2 +
+ tests/functional/aarch64/test_rock_5b.py | 118 +++++++++++++++++++++++
+ 3 files changed, 121 insertions(+)
+ create mode 100755 tests/functional/aarch64/test_rock_5b.py
 
-diff --git a/hw/arm/rk3588.c b/hw/arm/rk3588.c
-index 2319c54c76..f4ebb59d36 100644
---- a/hw/arm/rk3588.c
-+++ b/hw/arm/rk3588.c
-@@ -19,6 +19,7 @@
- #include "hw/core/qdev-properties.h"
- #include "hw/core/sysbus.h"
- #include "hw/cpu/cluster.h"
-+#include "hw/misc/rk3588-scmci.h"
- #include "hw/misc/unimp.h"
- #include "hw/timer/rockchip-hptimer.h"
- #include "migration/vmstate.h"
-@@ -29,6 +30,7 @@
- #define RK3588_MPIDR_AFF0_PER_AFF1   (1)
+diff --git a/MAINTAINERS b/MAINTAINERS
+index e5360538ec..c0b8723c1d 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -1074,6 +1074,7 @@ F: hw/timer/rockchip-hptimer.c
+ F: include/hw/arm/rk3588.h
+ F: include/hw/misc/rk3588-scmci.h
+ F: include/hw/timer/rockchip-hptimer.h
++F: tests/functional/aarch64/test_rock_5b.py
  
- #define RK3588_CNTFRQ                24000000
-+#define RK3588_SCMI_SHMEM_BASE       0x0010f000
- #define RK3588_SFC_SPI               206
- #define RK3588_GIC_NUM_IRQS          512
- 
-@@ -253,6 +255,21 @@ static bool rk3588_soc_create_sfc(RK3588SoCState *s, Error **errp)
-     return true;
- }
- 
-+static bool rk3588_soc_create_scmi(RK3588SoCState *s, Error **errp)
-+{
-+    SysBusDevice *scmi = SYS_BUS_DEVICE(s->scmi);
+ SABRELITE / i.MX6
+ M: Peter Maydell <peter.maydell@linaro.org>
+diff --git a/tests/functional/aarch64/meson.build b/tests/functional/aarch64/meson.build
+index f0881bed16..d6b79314e6 100644
+--- a/tests/functional/aarch64/meson.build
++++ b/tests/functional/aarch64/meson.build
+@@ -11,6 +11,7 @@ test_aarch64_timeouts = {
+   'reverse_debug' : 180,
+   'rme_virt' : 1200,
+   'rme_sbsaref' : 1200,
++  'rock_5b' : 180,
+   'sbsaref_alpine' : 1200,
+   'sbsaref_freebsd' : 720,
+   'smmu' : 720,
+@@ -45,6 +46,7 @@ tests_aarch64_system_thorough = [
+   'reverse_debug',
+   'rme_virt',
+   'rme_sbsaref',
++  'rock_5b',
+   'sbsaref',
+   'sbsaref_alpine',
+   'sbsaref_freebsd',
+diff --git a/tests/functional/aarch64/test_rock_5b.py b/tests/functional/aarch64/test_rock_5b.py
+new file mode 100755
+index 0000000000..5789cfb2c2
+--- /dev/null
++++ b/tests/functional/aarch64/test_rock_5b.py
+@@ -0,0 +1,118 @@
++# Functional test for ROCK 5B SPL, U-Boot and direct Linux boot
++#
++# Copyright (C) 2026 Process Mission
++# SPDX-License-Identifier: GPL-2.0-or-later
 +
-+    if (!sysbus_realize(scmi, errp)) {
-+        return false;
-+    }
++from qemu_test import Asset, QemuSystemTest, skipIfMissingCommands
++from qemu_test import exec_command, exec_command_and_wait_for_pattern
++from qemu_test import wait_for_console_pattern
 +
-+    memory_region_add_subregion_overlap(s->memory,
-+        RK3588_SCMI_SHMEM_BASE,
-+        sysbus_mmio_get_region(scmi, 0), 1);
 +
-+    return true;
-+}
++class Rock5BMachine(QemuSystemTest):
 +
- static bool rk3588_soc_create_uart(RK3588SoCState *s, Error **errp)
- {
-     for (unsigned int i = RK3588_FIRST_UART; i < RK3588_NUM_UARTS; i++) {
-@@ -329,6 +346,7 @@ static void rk3588_soc_realize(DeviceState *dev, Error **errp)
-         !rk3588_soc_create_cru(s, errp) ||
-         !rk3588_soc_create_otp(s, errp) ||
-         !rk3588_soc_create_sfc(s, errp) ||
-+        !rk3588_soc_create_scmi(s, errp) ||
-         !rk3588_soc_create_uart(s, errp) ||
-         !rk3588_soc_create_hptimer(s, errp)) {
-         return;
-@@ -388,6 +406,10 @@ static void rk3588_soc_instance_init(Object *obj)
-     object_property_add_child(obj, "sfc", OBJECT(s->sfc));
-     object_unref(OBJECT(s->sfc));
- 
-+    s->scmi = qdev_new(TYPE_RK3588_SCMCI);
-+    object_property_add_child(obj, "scmi", OBJECT(s->scmi));
-+    object_unref(OBJECT(s->scmi));
++    ASSET_IMAGE = Asset(
++        ('https://github.com/processmission/qemu-machine-images/releases/'
++         'download/v1.2.0/aarch64-rock-5b-v1.2.0.tar.zst'),
++        'bbec789f25a5e87adb1aeabf58294551d2a26bbf076e0041935f307a9492ce6f')
 +
-     s->hptimer = qdev_new(TYPE_ROCKCHIP_HPTIMER);
-     object_property_add_child(obj, "hptimer", OBJECT(s->hptimer));
-     object_unref(OBJECT(s->hptimer));
-diff --git a/include/hw/arm/rk3588.h b/include/hw/arm/rk3588.h
-index 1304c11598..f85242f464 100644
---- a/include/hw/arm/rk3588.h
-+++ b/include/hw/arm/rk3588.h
-@@ -55,6 +55,7 @@ struct RK3588SoCState {
-     DeviceState *cru;
-     DeviceState *otp;
-     DeviceState *sfc;
-+    DeviceState *scmi;
-     MemoryRegion *memory;
-     MemoryRegion sram;
-     DeviceState *hptimer;
++    UBOOT_PATTERNS = ('U-Boot SPL 2025.01',
++                      'Trying to boot from SPI',
++                      'U-Boot 2025.01',
++                      'SF: Detected xt25f128',
++                      'SF: 12582912 bytes @ 0x400000 Read: OK',
++                      'Starting kernel')
++    LINUX_PATTERNS = ('Booting Linux on physical CPU',)
++    LINUX_APPEND = ('console=ttyS2,1500000n8 '
++                    'earlycon=uart8250,mmio32,0xfeb50000 '
++                    'rdinit=/init')
++
++    def _extract_images(self) -> None:
++        self.require_accelerator('tcg')
++        self.set_machine('rock-5b')
++        archive = self.uncompress(self.ASSET_IMAGE, target='images.tar',
++                                  format='zstd')
++        self.archive_extract(archive, format='tar')
++
++    def _boot_and_login(self, patterns: tuple[str, ...]) -> None:
++        for pattern in patterns + ('rock5b login:',):
++            wait_for_console_pattern(self, pattern, 'Kernel panic')
++        exec_command_and_wait_for_pattern(self, 'root', '# ')
++
++    def _check_guest(self, command: str) -> None:
++        # Split the marker so an echoed command cannot satisfy the check.
++        exec_command_and_wait_for_pattern(
++            self,
++            command + " && printf '\\nROCK5B_%s\\n' OK"
++                      " || printf '\\nROCK5B_%s\\n' FAIL",
++            'ROCK5B_OK', 'ROCK5B_FAIL')
++        wait_for_console_pattern(self, '# ')
++
++    def _check_board(self) -> None:
++        self._check_guest('test "$(uname -m)" = aarch64')
++        self._check_guest('test "$(grep -c ^processor /proc/cpuinfo)" -eq 8')
++        self._check_guest('test -c /dev/ttyS2 && '
++                          'test -d /sys/devices/system/cpu/cpu7')
++        self._check_guest(
++            'test "$(tr -d \'\\000\' < /proc/device-tree/model)" '
++            '= \'Radxa ROCK 5B\'')
++        self._check_guest(
++            "tr '\\000' '\\n' < /proc/device-tree/compatible | "
++            "grep -qx 'radxa,rock-5b'")
++        self._check_guest(
++            "printf 'rock5b-boot\\n' > /root/boot-check && "
++            'test "$(cat /root/boot-check)" = rock5b-boot')
++
++    def _reboot_and_poweroff(self, patterns: tuple[str, ...]) -> None:
++        exec_command(self, 'reboot -f')
++        self._boot_and_login(patterns)
++        self._check_guest('test "$(grep -c ^processor /proc/cpuinfo)" -eq 8')
++        self._check_guest('test ! -e /root/boot-check')
++
++        exec_command_and_wait_for_pattern(self, 'poweroff -f',
++                                          'reboot: Power down')
++        self.vm.wait()
++        self.assertEqual(self.vm.exitcode(), 0)
++
++    @skipIfMissingCommands('zstd')
++    def test_flash_boot(self) -> None:
++        self._extract_images()
++        firmware = self.scratch_file('images', 'u-boot-spl.bin')
++        flash = self.scratch_file('images', 'spi-nor.img')
++
++        self.vm.set_console()
++        self.vm.add_args('-accel', 'tcg', '-m', '2G', '-smp', '8',
++                         '-bios', firmware,
++                         '-drive', f'if=mtd,index=0,file={flash},'
++                                   'format=raw,snapshot=on')
++        self.vm.launch()
++        self._boot_and_login(self.UBOOT_PATTERNS)
++        self._check_board()
++        self._reboot_and_poweroff(self.UBOOT_PATTERNS)
++
++    @skipIfMissingCommands('zstd')
++    def test_direct_boot(self) -> None:
++        self._extract_images()
++
++        self.vm.set_console()
++        # 5 GiB of RAM continues above the peripheral hole at 0x100000000.
++        self.vm.add_args('-accel', 'tcg', '-m', '5G', '-smp', '8',
++                         '-kernel', self.scratch_file('images', 'Image'),
++                         '-initrd',
++                         self.scratch_file('images', 'rootfs.cpio.gz'),
++                         '-dtb',
++                         self.scratch_file('images', 'rk3588-rock-5b.dtb'),
++                         '-append', self.LINUX_APPEND)
++        self.vm.launch()
++        self._boot_and_login(self.LINUX_PATTERNS)
++        self._check_board()
++        self._check_guest('grep -q rdinit=/init /proc/cmdline')
++        self._check_guest('test -d /proc/device-tree/memory@100000000')
++        # Low RAM ends at 0xf0000000, which is 3932160 KiB.
++        self._check_guest(
++            'test "$(awk \'/^MemTotal/ {print $2}\' /proc/meminfo)" '
++            '-gt 3932160')
++        self._reboot_and_poweroff(self.LINUX_PATTERNS)
++
++
++if __name__ == '__main__':
++    QemuSystemTest.main()
 -- 
 2.53.0
 
