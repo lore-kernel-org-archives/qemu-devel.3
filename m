@@ -1,32 +1,32 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A60D606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC84F606A321
 	for <qemu-devel@archiver.kernel.org>; Sat, 28 Nov 2026 19:44:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=VlLlHUT/
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=FvRpO5lv
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xXOKj-00067J-UU; Sat, 28 Nov 2026 14:43:41 -0500
+	id 1xXOKe-00061O-EC; Sat, 28 Nov 2026 14:43:36 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <w-yf22@mails.tsinghua.edu.cn>)
- id 1xXOKQ-0005NP-5T; Sat, 28 Nov 2026 14:43:22 -0500
+ id 1xXOKR-0005OX-IT; Sat, 28 Nov 2026 14:43:24 -0500
 Received: from smtp46.tsinghua.edu.cn ([101.6.4.70] helo=tsinghua.edu.cn)
  by eggs.gnu.org with esmtp (Exim 4.90_1)
  (envelope-from <w-yf22@mails.tsinghua.edu.cn>)
- id 1xXOKM-00016C-IX; Sat, 28 Nov 2026 14:43:21 -0500
+ id 1xXOKN-0001GW-1P; Sat, 28 Nov 2026 14:43:23 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
  Date:Message-ID:In-Reply-To:References:MIME-Version:
- Content-Transfer-Encoding; bh=N5VyuwywxYeQt1TFqrmH7Sf1fwm3CODr3N
- eZApedmlI=; b=VlLlHUT/Y+KHYJntKg1sKkFm7ZPkYbKeITfi6lEEJMEPHZRenm
- N+FX1goPSoCMsrMVPTD7cIkj3nHRqa4HNYv5Idp07wvATSikARwI+Epxoo6JQQwi
- GjGe4zhmnDUbr11vKX1IOqOKiQf1uV7FTbYIMb+O74T9xb9A6tJBhFCrI=
+ Content-Transfer-Encoding; bh=2SWNT7v3tEDFZOqDDAN47C5J5oQna6laFe
+ goAVnZBPg=; b=FvRpO5lvUrx9C81eRPwehH8MgpH9NL+hXyfAZVDNAul/F8HPtv
+ Sl6psFhPAGSxOHVFWRqf7H8MwVNVnWZ8VWq/87w4+2I93NltmiYJu70oXHVklu63
+ 2GL/oH2pDceREDQ9ZwKGDwcA0KE0S19/biZYPhQfleYU4MdWPxqWgxsK0=
 Received: from ubuntu (unknown [183.173.19.62])
- by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S7;
- Sun, 29 Nov 2026 03:43:08 +0800 (CST)
+ by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S12;
+ Sun, 29 Nov 2026 03:43:12 +0800 (CST)
 From: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 To: qemu-devel@nongnu.org
 Cc: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>, qemu-arm@nongnu.org,
@@ -40,19 +40,19 @@ Cc: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>, qemu-arm@nongnu.org,
  Chao Liu <chao.liu@processmission.com>,
  "Michael S. Tsirkin" <mst@redhat.com>, bin.meng@processmission.com,
  tangtao1634@phytium.com.cn
-Subject: [PATCH v2 05/20] hw/block/m25p80: add the XTX XT25F128 SPI NOR flash
-Date: Sun, 29 Nov 2026 03:42:44 +0800
-Message-ID: <1a99df75e0be4b768ef2de79ac6e8260ca31f97a.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
+Subject: [PATCH v2 10/20] hw/arm/rk3588: add the UARTs
+Date: Sun, 29 Nov 2026 03:42:49 +0800
+Message-ID: <0b13151391c30a6a74bdbed1e1a0471d20783028.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 References: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: ywQGZQCXUwHGLgtrS1lmAg--.25996S7
-X-Coremail-Antispam: 1UD129KBjvJXoWxCryDZr4rAw1xXFy7Kw4Uurg_yoWrGF45pr
- 4DXan8Kr4FqF17Cw4fuayxZr1UZr9Fq3yxKw4Fqw1SgFW7Gwn8Zr1kCrW8KF97ur9ay3Wr
- CFs8WrsxWan5J37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-CM-TRANSID: ywQGZQCXUwHGLgtrS1lmAg--.25996S12
+X-Coremail-Antispam: 1UD129KBjvJXoWxtFy7ur15tFyfZFy5tr4ktFb_yoWxGw47pr
+ 1DCrZ8GrWkGa13A3ySyr43KF43Jan2k34j9a4fKryDJayYqr1ktr12vFWjyFWxWrW7tr45
+ JrZFqr4Yqa1UWaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
  9KBjDU0xBIdaVrnRJUUUHv14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
  rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_JF0E3s1l82xGYI
  kIc2x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2
@@ -64,9 +64,9 @@ X-Coremail-Antispam: 1UD129KBjvJXoWxCryDZr4rAw1xXFy7Kw4Uurg_yoWrGF45pr
  8I648v4I1lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_GFv_Wrylc2xSY4AK
  67AK6rWl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67
  AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r4a6rW5MIIY
- rxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JFI_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14
- v26r4UJVWxJr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j
- 6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvjTRG6
+ rxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Gr0_Xr1lIxAIcVC0I7IYx2IY6xkF7I0E14
+ v26r4UJVWxJr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j
+ 6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvjTRG6
  wZDUUUU
 X-CM-SenderInfo: fzn1wj2s6ptxtovo32xlqjx3vdohv3gofq/
 Received-SPF: pass client-ip=101.6.4.70;
@@ -97,132 +97,179 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Chao Liu <chao.liu@processmission.com>
 
-Add the 16 MiB XTX XT25F128 SPI NOR flash to m25p80 with JEDEC ID
-0b 40 18, 64 KiB sectors and 4 KiB erase. XTX parts handle the status
-registers, the quad enable bit and the read dummy cycles like Winbond
-parts.
+Instantiate DW8250 UARTs for UART1 through UART9. They start at
+0xfeb40000 with a 64 KiB stride, use GIC SPIs 332 through 340 and run
+from a 24 MHz reference clock. UART0 in the PMU power domain remains an
+unimplemented device.
+
+Expose each UART's chardev property on the SoC so that boards can
+connect their serial ports.
 
 Signed-off-by: Chao Liu <chao.liu@processmission.com>
 Signed-off-by: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 ---
- hw/block/m25p80.c | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+ hw/arm/Kconfig          |  1 +
+ hw/arm/rk3588.c         | 69 +++++++++++++++++++++++++++++++++++------
+ include/hw/arm/rk3588.h |  5 +++
+ 3 files changed, 66 insertions(+), 9 deletions(-)
 
-diff --git a/hw/block/m25p80.c b/hw/block/m25p80.c
-index 92e67fdc5e..b14375e834 100644
---- a/hw/block/m25p80.c
-+++ b/hw/block/m25p80.c
-@@ -356,6 +356,7 @@ static const FlashPartInfo known_devices[] = {
-     { INFO("w25q32dw",    0xef6016,      0,  64 << 10,  64, ER_4K) },
-     { INFO("w25q33pw",    0xef6016,      0,  64 << 10,  64, ER_4K | ER_32K),
-       .sfdp_read = m25p80_sfdp_w25q33pw },
-+    { INFO("xt25f128",    0x0b4018,      0,  64 << 10, 256, ER_4K) },
-     { INFO("w25x64",      0xef3017,      0,  64 << 10, 128, ER_4K) },
-     { INFO("w25q64",      0xef4017,      0,  64 << 10, 128, ER_4K) },
-     { INFO("w25q80",      0xef5014,      0,  64 << 10,  16, ER_4K) },
-@@ -468,6 +469,7 @@ typedef enum {
-     MAN_MACRONIX,
-     MAN_NUMONYX,
-     MAN_WINBOND,
-+    MAN_XTX,
-     MAN_SST,
-     MAN_ISSI,
-     MAN_GENERIC,
-@@ -545,6 +547,8 @@ static inline Manufacturer get_man(Flash *s)
-         return MAN_NUMONYX;
-     case 0xEF:
-         return MAN_WINBOND;
-+    case 0x0B:
-+        return MAN_XTX;
-     case 0x01:
-         return MAN_SPANSION;
-     case 0xC2:
-@@ -652,6 +656,9 @@ static void flash_erase(Flash *s, int offset, FlashCMD cmd)
-     }
-     memset(s->storage + offset, 0xff, len);
-     flash_sync_area(s, offset, len);
-+    if (get_man(s) == MAN_XTX) {
-+        s->write_enable = false;
-+    }
+diff --git a/hw/arm/Kconfig b/hw/arm/Kconfig
+index 73e1154040..b22d0ce4f6 100644
+--- a/hw/arm/Kconfig
++++ b/hw/arm/Kconfig
+@@ -779,4 +779,5 @@ config RK3588
+     bool
+     select ARM_GIC
+     select CPU_CLUSTER
++    select DW8250
+     select UNIMP
+diff --git a/hw/arm/rk3588.c b/hw/arm/rk3588.c
+index 3682cf275b..3dbd579806 100644
+--- a/hw/arm/rk3588.c
++++ b/hw/arm/rk3588.c
+@@ -32,15 +32,39 @@
+ 
+ #define RK3588_GIC_NUM_IRQS          512
+ 
++/* UART1-UART9 are modeled; UART0 in the PMU power domain is unimplemented. */
++#define RK3588_FIRST_UART            (1)
++#define RK3588_UART1_SPI             332
++#define RK3588_UART_CLOCK            24000000
++#define RK3588_UART_BAUD_BASE        (RK3588_UART_CLOCK / 16)
++
+ enum {
+     RK3588_DEV_GIC_DIST,
+     RK3588_DEV_GIC_REDIST,
++    RK3588_DEV_UART1,
++    RK3588_DEV_UART2,
++    RK3588_DEV_UART3,
++    RK3588_DEV_UART4,
++    RK3588_DEV_UART5,
++    RK3588_DEV_UART6,
++    RK3588_DEV_UART7,
++    RK3588_DEV_UART8,
++    RK3588_DEV_UART9,
+ };
+ 
+ /* Memory map of the modeled peripherals. */
+ static const MemMapEntry rk3588_memmap[] = {
+     [RK3588_DEV_GIC_DIST]   = { 0xfe600000, 0x00010000 },
+     [RK3588_DEV_GIC_REDIST] = { 0xfe680000, 0x00100000 },
++    [RK3588_DEV_UART1]      = { 0xfeb40000, 0x00010000 },
++    [RK3588_DEV_UART2]      = { 0xfeb50000, 0x00010000 },
++    [RK3588_DEV_UART3]      = { 0xfeb60000, 0x00010000 },
++    [RK3588_DEV_UART4]      = { 0xfeb70000, 0x00010000 },
++    [RK3588_DEV_UART5]      = { 0xfeb80000, 0x00010000 },
++    [RK3588_DEV_UART6]      = { 0xfeb90000, 0x00010000 },
++    [RK3588_DEV_UART7]      = { 0xfeba0000, 0x00010000 },
++    [RK3588_DEV_UART8]      = { 0xfebb0000, 0x00010000 },
++    [RK3588_DEV_UART9]      = { 0xfebc0000, 0x00010000 },
+ };
+ 
+ #define RK3588_UNIMPLEMENTED(name, base, size) \
+@@ -85,15 +109,6 @@ static const UnimplementedDeviceConfig rk3588_unimpl_devices[] = {
+     RK3588_UNIMPLEMENTED("timer-ns0", 0xfeae0000, 32 * KiB),
+     RK3588_UNIMPLEMENTED("wdt-ns", 0xfeaf0000, 64 * KiB),
+     RK3588_UNIMPLEMENTED("spi2", 0xfeb20000, 64 * KiB),
+-    RK3588_UNIMPLEMENTED("uart1", 0xfeb40000, 64 * KiB),
+-    RK3588_UNIMPLEMENTED("uart2", 0xfeb50000, 64 * KiB),
+-    RK3588_UNIMPLEMENTED("uart3", 0xfeb60000, 64 * KiB),
+-    RK3588_UNIMPLEMENTED("uart4", 0xfeb70000, 64 * KiB),
+-    RK3588_UNIMPLEMENTED("uart5", 0xfeb80000, 64 * KiB),
+-    RK3588_UNIMPLEMENTED("uart6", 0xfeb90000, 64 * KiB),
+-    RK3588_UNIMPLEMENTED("uart7", 0xfeba0000, 64 * KiB),
+-    RK3588_UNIMPLEMENTED("uart8", 0xfebb0000, 64 * KiB),
+-    RK3588_UNIMPLEMENTED("uart9", 0xfebc0000, 64 * KiB),
+     RK3588_UNIMPLEMENTED("gpio1", 0xfec20000, 64 * KiB),
+     RK3588_UNIMPLEMENTED("gpio2", 0xfec30000, 64 * KiB),
+     RK3588_UNIMPLEMENTED("gpio3", 0xfec40000, 64 * KiB),
+@@ -191,6 +206,28 @@ static bool rk3588_soc_create_gic(RK3588SoCState *s, Error **errp)
+     return true;
  }
  
- static inline void flash_sync_dirty(Flash *s, int64_t newpage)
-@@ -821,6 +828,7 @@ static void complete_collecting_data(Flash *s)
-             }
-             break;
-         case MAN_WINBOND:
-+        case MAN_XTX:
-             if (s->len > 1) {
-                 s->quad_enable = !!(s->data[1] & 0x02);
-             }
-@@ -835,6 +843,7 @@ static void complete_collecting_data(Flash *s)
-     case WRSR2:
-         switch (get_man(s)) {
-         case MAN_WINBOND:
-+        case MAN_XTX:
-             s->quad_enable = !!(s->data[0] & 0x02);
-             break;
-         default:
-@@ -1086,6 +1095,7 @@ static void decode_fast_read_cmd(Flash *s)
-         s->needed_bytes += 1;
-         break;
-     case MAN_WINBOND:
-+    case MAN_XTX:
-         s->needed_bytes += 1;
-         break;
-     case MAN_NUMONYX:
-@@ -1124,6 +1134,7 @@ static void decode_dio_read_cmd(Flash *s)
-     /* Dummy cycles modeled with bytes writes instead of bits */
-     switch (get_man(s)) {
-     case MAN_WINBOND:
-+    case MAN_XTX:
-         s->needed_bytes += WINBOND_CONTINUOUS_READ_MODE_CMD_LEN;
-         break;
-     case MAN_SPANSION:
-@@ -1160,6 +1171,7 @@ static void decode_qio_read_cmd(Flash *s)
-     /* Dummy cycles modeled with bytes writes instead of bits */
-     switch (get_man(s)) {
-     case MAN_WINBOND:
-+    case MAN_XTX:
-         s->needed_bytes += WINBOND_CONTINUOUS_READ_MODE_CMD_LEN;
-         s->needed_bytes += 2;
-         break;
-@@ -1338,6 +1350,7 @@ static void decode_new_cmd(Flash *s, uint32_t value)
-             s->state = STATE_COLLECTING_VAR_LEN_DATA;
-             break;
-         case MAN_WINBOND:
-+        case MAN_XTX:
-             s->needed_bytes = 2;
-             s->state = STATE_COLLECTING_VAR_LEN_DATA;
-             break;
-@@ -1364,6 +1377,7 @@ static void decode_new_cmd(Flash *s, uint32_t value)
- 
-         switch (get_man(s)) {
-         case MAN_WINBOND:
-+        case MAN_XTX:
-             s->needed_bytes = 1;
-             s->state = STATE_COLLECTING_DATA;
-             s->pos = 0;
-@@ -1543,6 +1557,7 @@ static void decode_new_cmd(Flash *s, uint32_t value)
-             s->quad_enable = true;
-             break;
-         case MAN_WINBOND:
-+        case MAN_XTX:
-             s->data[0] = (!!s->quad_enable) << 1;
-             s->pos = 0;
-             s->len = 1;
-@@ -1602,6 +1617,11 @@ static int m25p80_cs(SSIPeripheral *ss, bool select)
-         if (s->state == STATE_COLLECTING_VAR_LEN_DATA) {
-             complete_collecting_data(s);
-         }
-+        if (get_man(s) == MAN_XTX &&
-+            s->state == STATE_PAGE_PROGRAM &&
-+            s->cmd_in_progress != AAI_WP) {
-+            s->write_enable = false;
++static bool rk3588_soc_create_uart(RK3588SoCState *s, Error **errp)
++{
++    for (unsigned int i = RK3588_FIRST_UART; i < RK3588_NUM_UARTS; i++) {
++        SysBusDevice *uart = SYS_BUS_DEVICE(&s->uart[i]);
++        unsigned int n = i - RK3588_FIRST_UART;
++
++        qdev_prop_set_uint32(DEVICE(uart), "baudbase", RK3588_UART_BAUD_BASE);
++        if (!sysbus_realize(uart, errp)) {
++            return false;
 +        }
-         s->len = 0;
-         s->pos = 0;
-         s->state = STATE_IDLE;
++
++        memory_region_add_subregion(s->memory,
++            rk3588_memmap[RK3588_DEV_UART1 + n].base,
++            sysbus_mmio_get_region(uart, 0));
++        sysbus_connect_irq(uart, 0,
++                           qdev_get_gpio_in(DEVICE(&s->gic),
++                                            RK3588_UART1_SPI + n));
++    }
++
++    return true;
++}
++
+ static bool rk3588_soc_create_hptimer(RK3588SoCState *s, Error **errp)
+ {
+     SysBusDevice *hptimer = SYS_BUS_DEVICE(s->hptimer);
+@@ -245,6 +282,11 @@ static void rk3588_soc_realize(DeviceState *dev, Error **errp)
+         !rk3588_soc_create_hptimer(s, errp)) {
+         return;
+     }
++
++    if (!rk3588_soc_create_uart(s, errp)) {
++        return;
++    }
++
+     create_unimplemented_devices(OBJECT(s), s->memory, rk3588_unimpl_devices);
+ 
+     if (!memory_region_init_ram(&s->sram, OBJECT(s), "rk3588.sram",
+@@ -278,6 +320,15 @@ static void rk3588_soc_instance_init(Object *obj)
+ 
+     object_initialize_child(obj, "gic", &s->gic, TYPE_ARM_GICV3);
+ 
++    for (unsigned int i = RK3588_FIRST_UART; i < RK3588_NUM_UARTS; i++) {
++        g_autofree char *name = g_strdup_printf("uart%u", i);
++        g_autofree char *alias = g_strdup_printf("uart%u-chardev", i);
++
++        object_initialize_child(obj, name, &s->uart[i], TYPE_DW8250);
++        object_property_add_alias(obj, alias, OBJECT(&s->uart[i]),
++                                  "chardev");
++    }
++
+     s->hptimer = qdev_new(TYPE_ROCKCHIP_HPTIMER);
+     object_property_add_child(obj, "hptimer", OBJECT(s->hptimer));
+     object_unref(OBJECT(s->hptimer));
+diff --git a/include/hw/arm/rk3588.h b/include/hw/arm/rk3588.h
+index fcb9ef5964..61fa616795 100644
+--- a/include/hw/arm/rk3588.h
++++ b/include/hw/arm/rk3588.h
+@@ -15,6 +15,7 @@
+ 
+ #include "qom/object.h"
+ #include "target/arm/cpu.h"
++#include "hw/char/dw8250.h"
+ #include "hw/core/qdev.h"
+ #include "hw/cpu/cluster.h"
+ #include "hw/intc/arm_gicv3.h"
+@@ -36,6 +37,9 @@ typedef enum RK3588CpuClusterId {
+ #define RK3588_NUM_CPUS (RK3588_A55_CPUS + \
+     RK3588_A76_CPUS_PER_CLUSTER * (RK3588_CLUSTER_COUNT - 1))
+ 
++/* UART1-UART9 are modeled; UART0 in the PMU power domain is unimplemented. */
++#define RK3588_NUM_UARTS             (10)
++
+ #define RK3588_SRAM_BASE             0xff000000
+ #define RK3588_HPTIMER_BASE          0xfd8c8000
+ 
+@@ -47,6 +51,7 @@ struct RK3588SoCState {
+     ARMCPU cpu[RK3588_NUM_CPUS];
+     CPUClusterState cluster[RK3588_CLUSTER_COUNT];
+     GICv3State gic;
++    DW8250State uart[RK3588_NUM_UARTS];
+     MemoryRegion *memory;
+     MemoryRegion sram;
+     DeviceState *hptimer;
 -- 
 2.53.0
 
