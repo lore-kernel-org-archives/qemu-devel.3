@@ -1,32 +1,32 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3962606A323
-	for <qemu-devel@archiver.kernel.org>; Sat, 28 Nov 2026 19:45:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84C23606A31C
+	for <qemu-devel@archiver.kernel.org>; Sat, 28 Nov 2026 19:45:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=STqeVaFe
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=g9GRlcQk
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xXOKP-0005NA-Ty; Sat, 28 Nov 2026 14:43:22 -0500
+	id 1xXOKg-00062d-D7; Sat, 28 Nov 2026 14:43:38 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <w-yf22@mails.tsinghua.edu.cn>)
- id 1xXOKO-0005LS-4y; Sat, 28 Nov 2026 14:43:20 -0500
-Received: from azure-sdnproxy.icoremail.net ([13.75.44.102])
+ id 1xXOKP-0005Mv-Lp; Sat, 28 Nov 2026 14:43:21 -0500
+Received: from smtp47.tsinghua.edu.cn ([101.6.4.71] helo=tsinghua.edu.cn)
  by eggs.gnu.org with esmtp (Exim 4.90_1)
  (envelope-from <w-yf22@mails.tsinghua.edu.cn>)
- id 1xXOKK-00014W-KV; Sat, 28 Nov 2026 14:43:19 -0500
+ id 1xXOKM-0001Dx-B4; Sat, 28 Nov 2026 14:43:21 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
  Date:Message-ID:In-Reply-To:References:MIME-Version:
- Content-Transfer-Encoding; bh=ax6hLLxE1ym9tJj32/Q10/YDqv7M4rFIiU
- 2hc0iz3eA=; b=STqeVaFeoz/ejcej13XOnKUrUvm2YiTddV9vlTb8HxgmL8eAGZ
- kwFMlCurKbi6uk/Oa/89hMDXdUk+oOTS0Turil7Sk3OtDAsCnKQ4gqveqdeBz3di
- uppDVsoUcxo53YEDYLFVeYH87uAtlb9DtnaC8preA4coZkbECeer0zINM=
+ Content-Transfer-Encoding; bh=WK5vWR9M/DL8AN0c7CHFLJPHnEHwD0zM15
+ JKmbUn0kI=; b=g9GRlcQkj7XWLzw8d0VxL/ETQvn8bZ7uDJ+WgyntDJLgzq04I1
+ UGz/9TWalTzQxj5x7UMvemsCxTUv557i79wv7a8dmMLbtd/NzfsGqInQBqfYKaZM
+ +PIqOQ1tmFZ3ToHRboelO/Ya/BTi3XoJb0vrAwT0DluvuZ6B7DhMwxYtU=
 Received: from ubuntu (unknown [183.173.19.62])
- by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S6;
- Sun, 29 Nov 2026 03:43:08 +0800 (CST)
+ by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S10;
+ Sun, 29 Nov 2026 03:43:11 +0800 (CST)
 From: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 To: qemu-devel@nongnu.org
 Cc: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>, qemu-arm@nongnu.org,
@@ -40,20 +40,20 @@ Cc: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>, qemu-arm@nongnu.org,
  Chao Liu <chao.liu@processmission.com>,
  "Michael S. Tsirkin" <mst@redhat.com>, bin.meng@processmission.com,
  tangtao1634@phytium.com.cn
-Subject: [PATCH v2 04/20] target/arm: allow machines to handle SMC calls
-Date: Sun, 29 Nov 2026 03:42:43 +0800
-Message-ID: <f55a524d2e15188663249caef0f8d3431d3e99c0.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
+Subject: [PATCH v2 08/20] hw/arm/rk3588: add the unimplemented device map
+Date: Sun, 29 Nov 2026 03:42:47 +0800
+Message-ID: <7a617c665876e7e40a653fad0778a08d647b4f19.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 References: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: ywQGZQCXUwHGLgtrS1lmAg--.25996S6
-X-Coremail-Antispam: 1UD129KBjvJXoWxtF4fWw4kKF48Gr17JrWUurg_yoW7tw1fpF
- Z8Cr98ur4kKa4av34fCF17tF43Ca1kWrW0y39FgrWFyw17ZryFkr1Dta43KFW5Gr4UuF15
- ZF4Fvr4F93W5X37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDU0xBIdaVrnRJUUUHS14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+X-CM-TRANSID: ywQGZQCXUwHGLgtrS1lmAg--.25996S10
+X-Coremail-Antispam: 1UD129KBjvJXoWxuw15urWrKw48uryrCFWruFg_yoW7Wr48pw
+ 1DG398JrZ5JanrCrWfAr17Ww45Aa1Iq34jgr1IkFyDXayYvr93Zr47Cr4vva4xWFZ2yr15
+ Z392gws8GFs7GaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDU0xBIdaVrnRJUUUHv14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
  rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_JF0E3s1l82xGYI
  kIc2x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2
  z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr1j6F
@@ -64,19 +64,19 @@ X-Coremail-Antispam: 1UD129KBjvJXoWxtF4fWw4kKF48Gr17JrWUurg_yoW7tw1fpF
  8I648v4I1lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_GFv_Wrylc2xSY4AK
  67AK6rWl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67
  AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r4a6rW5MIIY
- rxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14
- v26F4j6r4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_
- Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7sR_VWlP
- UUUUU==
+ rxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JFI_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14
+ v26r4UJVWxJr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j
+ 6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvjTRG6
+ wZDUUUU
 X-CM-SenderInfo: fzn1wj2s6ptxtovo32xlqjx3vdohv3gofq/
-Received-SPF: pass client-ip=13.75.44.102;
- envelope-from=w-yf22@mails.tsinghua.edu.cn; helo=azure-sdnproxy.icoremail.net
+Received-SPF: pass client-ip=101.6.4.71;
+ envelope-from=w-yf22@mails.tsinghua.edu.cn; helo=tsinghua.edu.cn
 X-Spam_score_int: -19
 X-Spam_score: -2.0
 X-Spam_bar: --
 X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, RCVD_IN_MSPIKE_H2=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -97,193 +97,119 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Chao Liu <chao.liu@processmission.com>
 
-Some machines model firmware services which use vendor SMC function IDs
-while QEMU provides PSCI through the same SMC conduit.  There is
-currently no way for such a machine to take over a call before the PSCI
-path handles it.
-
-Add a small registry for SMC function ID handlers.  Machines can
-register a handler which inspects the call and returns whether it was
-handled, without changing the behavior of existing callers.
+Add placeholder regions for the RK3588 peripheral windows that are not
+modeled yet, so that guest accesses do not report errors while the
+devices are being brought up.
 
 Signed-off-by: Chao Liu <chao.liu@processmission.com>
 Signed-off-by: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 ---
- MAINTAINERS              |  1 +
- include/hw/arm/arm-smc.h | 31 ++++++++++++++++
- target/arm/helper.c      | 80 ++++++++++++++++++++++++++++++++++++++++
- target/arm/internals.h   |  3 ++
- 4 files changed, 115 insertions(+)
- create mode 100644 include/hw/arm/arm-smc.h
+ hw/arm/Kconfig  |  1 +
+ hw/arm/rk3588.c | 68 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 69 insertions(+)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 9e001a85ee..037c93cba5 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -222,6 +222,7 @@ F: tests/tcg/arm/
- F: tests/tcg/aarch64/
- F: tests/qtest/arm-cpu-features.c
- F: hw/arm/
-+F: include/hw/arm/arm-smc.h
- F: hw/cpu/a*mpcore.c
- F: include/hw/cpu/a*mpcore.h
- F: docs/system/target-arm.rst
-diff --git a/include/hw/arm/arm-smc.h b/include/hw/arm/arm-smc.h
-new file mode 100644
-index 0000000000..e27d64218f
---- /dev/null
-+++ b/include/hw/arm/arm-smc.h
-@@ -0,0 +1,31 @@
-+/*
-+ * ARM SMC call dispatch
-+ *
-+ * Board and SoC models can register handlers for vendor or firmware
-+ * SMC calling convention function IDs. Under TCG, dispatch follows the
-+ * architectural trap checks and precedes exception delivery and QEMU's
-+ * PSCI emulation, so firmware services can share the SMC conduit with PSCI.
-+ *
-+ * Copyright (C) 2026 Process Mission
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+
-+#ifndef HW_ARM_ARM_SMC_H
-+#define HW_ARM_ARM_SMC_H
-+
-+typedef bool (*ARMSCMCHandler)(const uint64_t args[8], uint64_t *ret,
-+                              void *opaque);
-+
-+/*
-+ * Register a handler for one SMCCC function ID.  The handler returns
-+ * true when it has handled the call and set *ret. args contains the
-+ * caller's x0-x7 or zero-extended r0-r7; the ARM dispatcher writes *ret
-+ * to x0/r0 and preserves the other registers. Returns 0 on success and
-+ * a negative value if the function ID is already registered.
-+ */
-+int arm_register_smc_handler(uint64_t func_id, ARMSCMCHandler handler,
-+                             void *opaque);
-+void arm_unregister_smc_handler(uint64_t func_id, ARMSCMCHandler handler);
-+
-+#endif /* HW_ARM_ARM_SMC_H */
-diff --git a/target/arm/helper.c b/target/arm/helper.c
-index f413b15eb7..61645fefa6 100644
---- a/target/arm/helper.c
-+++ b/target/arm/helper.c
-@@ -36,6 +36,7 @@
- #include "cpregs.h"
- #include "target/arm/gtimer.h"
- #include "qemu/plugin.h"
-+#include "hw/arm/arm-smc.h"
+diff --git a/hw/arm/Kconfig b/hw/arm/Kconfig
+index 79b66de041..55fdc78364 100644
+--- a/hw/arm/Kconfig
++++ b/hw/arm/Kconfig
+@@ -778,3 +778,4 @@ config AXIADO_EVK
+ config RK3588
+     bool
+     select CPU_CLUSTER
++    select UNIMP
+diff --git a/hw/arm/rk3588.c b/hw/arm/rk3588.c
+index 8255aee7fc..ecaaa09721 100644
+--- a/hw/arm/rk3588.c
++++ b/hw/arm/rk3588.c
+@@ -18,6 +18,7 @@
+ #include "hw/core/qdev-properties.h"
+ #include "hw/core/sysbus.h"
+ #include "hw/cpu/cluster.h"
++#include "hw/misc/unimp.h"
+ #include "hw/timer/rockchip-hptimer.h"
+ #include "migration/vmstate.h"
  
- static void switch_mode(CPUARMState *env, int mode);
- #ifndef CONFIG_USER_ONLY
-@@ -9815,6 +9816,78 @@ static void arm_cpu_do_interrupt_aarch64(CPUState *cs)
-                   new_el, env->pc, pstate_read(env));
- }
+@@ -26,6 +27,71 @@
  
-+typedef struct ARMSCMCHandlerEntry {
-+    uint64_t func_id;
-+    ARMSCMCHandler handler;
-+    void *opaque;
-+    QTAILQ_ENTRY(ARMSCMCHandlerEntry) node;
-+} ARMSCMCHandlerEntry;
+ #define RK3588_CNTFRQ                24000000
+ 
++#define RK3588_UNIMPLEMENTED(name, base, size) \
++    { "unimpl-" name, "rk3588." name, base, size, -1000 }
 +
-+static QTAILQ_HEAD(, ARMSCMCHandlerEntry) arm_smc_handlers =
-+    QTAILQ_HEAD_INITIALIZER(arm_smc_handlers);
++/* Peripheral windows from RK3588 TRM v1.0, Table 1-1. */
++static const UnimplementedDeviceConfig rk3588_unimpl_devices[] = {
++    RK3588_UNIMPLEMENTED("firewall-ddr", 0xfe030000, 32 * KiB),
++    RK3588_UNIMPLEMENTED("firewall-sysmem", 0xfe038000, 32 * KiB),
++    RK3588_UNIMPLEMENTED("usb3-2", 0xfcd00000, 4 * MiB),
++    RK3588_UNIMPLEMENTED("pmu0-grf", 0xfd588000, 8 * KiB),
++    RK3588_UNIMPLEMENTED("pmu1-grf", 0xfd58a000, 8 * KiB),
++    RK3588_UNIMPLEMENTED("sys-grf", 0xfd58c000, 16 * KiB),
++    RK3588_UNIMPLEMENTED("usb2phy1-grf", 0xfd5d4000, 16 * KiB),
++    RK3588_UNIMPLEMENTED("usb2phy2-grf", 0xfd5d8000, 16 * KiB),
++    RK3588_UNIMPLEMENTED("usb2phy3-grf", 0xfd5dc000, 16 * KiB),
++    RK3588_UNIMPLEMENTED("pmu1-ioc", 0xfd5f0000, 16 * KiB),
++    RK3588_UNIMPLEMENTED("pmu2-ioc", 0xfd5f4000, 16 * KiB),
++    RK3588_UNIMPLEMENTED("bus-ioc", 0xfd5f8000, 4 * KiB),
++    RK3588_UNIMPLEMENTED("vccio1-4-ioc", 0xfd5f9000, 4 * KiB),
++    RK3588_UNIMPLEMENTED("vccio3-5-ioc", 0xfd5fa000, 4 * KiB),
++    RK3588_UNIMPLEMENTED("vccio2-ioc", 0xfd5fb000, 4 * KiB),
++    RK3588_UNIMPLEMENTED("vccio6-ioc", 0xfd5fc000, 4 * KiB),
++    RK3588_UNIMPLEMENTED("emmc-ioc", 0xfd5fd000, 4 * KiB),
++    RK3588_UNIMPLEMENTED("cru-ns", 0xfd7c0000, 32 * KiB),
++    RK3588_UNIMPLEMENTED("php-ppll-cru", 0xfd7c8000, 32 * KiB),
++    RK3588_UNIMPLEMENTED("pmu1-cru", 0xfd7f0000, 64 * KiB),
++    RK3588_UNIMPLEMENTED("bigcore0-cru", 0xfd810000, 8 * KiB),
++    RK3588_UNIMPLEMENTED("bigcore1-cru", 0xfd812000, 8 * KiB),
++    RK3588_UNIMPLEMENTED("dsu-cru", 0xfd818000, 16 * KiB),
++    RK3588_UNIMPLEMENTED("i2c0", 0xfd880000, 64 * KiB),
++    RK3588_UNIMPLEMENTED("gpio0", 0xfd8a0000, 64 * KiB),
++    RK3588_UNIMPLEMENTED("pwm0", 0xfd8b0000, 64 * KiB),
++    RK3588_UNIMPLEMENTED("fspi", 0xfe2b0000, 64 * KiB),
++    RK3588_UNIMPLEMENTED("sdmmc", 0xfe2c0000, 64 * KiB),
++    RK3588_UNIMPLEMENTED("sdio", 0xfe2d0000, 64 * KiB),
++    RK3588_UNIMPLEMENTED("emmc", 0xfe2e0000, 64 * KiB),
++    RK3588_UNIMPLEMENTED("trng-ns", 0xfe378000, 32 * KiB),
++    RK3588_UNIMPLEMENTED("gic600", 0xfe600000, 4 * MiB),
++    RK3588_UNIMPLEMENTED("dmac0", 0xfea10000, 64 * KiB),
++    RK3588_UNIMPLEMENTED("dmac1", 0xfea30000, 64 * KiB),
++    RK3588_UNIMPLEMENTED("i2c4", 0xfeac0000, 64 * KiB),
++    RK3588_UNIMPLEMENTED("timer-ns0", 0xfeae0000, 32 * KiB),
++    RK3588_UNIMPLEMENTED("wdt-ns", 0xfeaf0000, 64 * KiB),
++    RK3588_UNIMPLEMENTED("spi2", 0xfeb20000, 64 * KiB),
++    RK3588_UNIMPLEMENTED("uart1", 0xfeb40000, 64 * KiB),
++    RK3588_UNIMPLEMENTED("uart2", 0xfeb50000, 64 * KiB),
++    RK3588_UNIMPLEMENTED("uart3", 0xfeb60000, 64 * KiB),
++    RK3588_UNIMPLEMENTED("uart4", 0xfeb70000, 64 * KiB),
++    RK3588_UNIMPLEMENTED("uart5", 0xfeb80000, 64 * KiB),
++    RK3588_UNIMPLEMENTED("uart6", 0xfeb90000, 64 * KiB),
++    RK3588_UNIMPLEMENTED("uart7", 0xfeba0000, 64 * KiB),
++    RK3588_UNIMPLEMENTED("uart8", 0xfebb0000, 64 * KiB),
++    RK3588_UNIMPLEMENTED("uart9", 0xfebc0000, 64 * KiB),
++    RK3588_UNIMPLEMENTED("gpio1", 0xfec20000, 64 * KiB),
++    RK3588_UNIMPLEMENTED("gpio2", 0xfec30000, 64 * KiB),
++    RK3588_UNIMPLEMENTED("gpio3", 0xfec40000, 64 * KiB),
++    RK3588_UNIMPLEMENTED("gpio4", 0xfec50000, 64 * KiB),
++    RK3588_UNIMPLEMENTED("i2c6", 0xfec80000, 64 * KiB),
++    RK3588_UNIMPLEMENTED("i2c7", 0xfec90000, 64 * KiB),
++    RK3588_UNIMPLEMENTED("otp-ns", 0xfecc0000, 64 * KiB),
++    RK3588_UNIMPLEMENTED("dmac2", 0xfed10000, 64 * KiB),
++    { }
++};
 +
-+int arm_register_smc_handler(uint64_t func_id, ARMSCMCHandler handler,
-+                             void *opaque)
-+{
-+    ARMSCMCHandlerEntry *entry;
++#undef RK3588_UNIMPLEMENTED
 +
-+    QTAILQ_FOREACH(entry, &arm_smc_handlers, node) {
-+        if (entry->func_id == func_id) {
-+            return -1;
-+        }
-+    }
-+
-+    entry = g_new0(ARMSCMCHandlerEntry, 1);
-+    entry->func_id = func_id;
-+    entry->handler = handler;
-+    entry->opaque = opaque;
-+    QTAILQ_INSERT_TAIL(&arm_smc_handlers, entry, node);
-+
-+    return 0;
-+}
-+
-+void arm_unregister_smc_handler(uint64_t func_id, ARMSCMCHandler handler)
-+{
-+    ARMSCMCHandlerEntry *entry, *next;
-+
-+    QTAILQ_FOREACH_SAFE(entry, &arm_smc_handlers, node, next) {
-+        if (entry->func_id == func_id && entry->handler == handler) {
-+            QTAILQ_REMOVE(&arm_smc_handlers, entry, node);
-+            g_free(entry);
-+            return;
-+        }
-+    }
-+}
-+
-+bool arm_smc_handle_call(ARMCPU *cpu)
-+{
-+    CPUARMState *env = &cpu->env;
-+    uint64_t func_id = is_a64(env) ? env->xregs[0] : env->regs[0];
-+    ARMSCMCHandlerEntry *entry;
-+
-+    QTAILQ_FOREACH(entry, &arm_smc_handlers, node) {
-+        uint64_t args[8], ret;
-+
-+        if (entry->func_id != func_id) {
-+            continue;
-+        }
-+        for (size_t i = 0; i < ARRAY_SIZE(args); i++) {
-+            args[i] = is_a64(env) ? env->xregs[i] : env->regs[i];
-+        }
-+        if (!entry->handler(args, &ret, entry->opaque)) {
-+            return false;
-+        }
-+        if (is_a64(env)) {
-+            env->xregs[0] = ret;
-+        } else {
-+            env->regs[0] = ret;
-+        }
-+        return true;
-+    }
-+
-+    return false;
-+}
-+
- /*
-  * Do semihosting call and set the appropriate return value. All the
-  * permission and validity checks have been done at translate time.
-@@ -9873,6 +9946,13 @@ void arm_cpu_do_interrupt(CPUState *cs)
-                       env->exception.syndrome);
+ /* The RK3588 CPU map has one A55 quad cluster and two A76 dual clusters. */
+ static const struct {
+     unsigned int num_cpus;
+@@ -101,6 +167,8 @@ static void rk3588_soc_realize(DeviceState *dev, Error **errp)
+         return;
      }
  
-+    if (tcg_enabled() && cs->exception_index == EXCP_SMC &&
-+        arm_smc_handle_call(cpu)) {
-+        qemu_log_mask(CPU_LOG_INT, "...handled as SMC handler call\n");
-+        qemu_plugin_vcpu_hostcall_cb(cs, last_pc);
-+        return;
-+    }
++    create_unimplemented_devices(OBJECT(s), s->memory, rk3588_unimpl_devices);
 +
-     if (tcg_enabled() && arm_is_psci_call(cpu, cs->exception_index)) {
-         arm_handle_psci_call(cpu);
-         qemu_log_mask(CPU_LOG_INT, "...handled as PSCI call\n");
-diff --git a/target/arm/internals.h b/target/arm/internals.h
-index 033d6d66da..4c6825b201 100644
---- a/target/arm/internals.h
-+++ b/target/arm/internals.h
-@@ -717,6 +717,9 @@ bool arm_is_psci_call(ARMCPU *cpu, int excp_type);
- /* Actually handle a PSCI call */
- void arm_handle_psci_call(ARMCPU *cpu);
- 
-+/* Dispatch a registered SMC handler call, if any. */
-+bool arm_smc_handle_call(ARMCPU *cpu);
-+
- /**
-  * arm_clear_exclusive: clear the exclusive monitor
-  * @env: CPU env
+     if (!memory_region_init_ram(&s->sram, OBJECT(s), "rk3588.sram",
+                                 MiB, errp)) {
+         return;
 -- 
 2.53.0
 
