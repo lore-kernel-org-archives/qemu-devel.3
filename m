@@ -1,82 +1,85 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C4B8606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ED0D606A31C
 	for <qemu-devel@archiver.kernel.org>; Sat, 28 Nov 2026 12:54:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SW89Y5/C
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nM5Xypmz
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xXHw7-0002j1-9q; Sat, 28 Nov 2026 07:53:51 -0500
+	id 1xXHw9-0002jZ-HP; Sat, 28 Nov 2026 07:53:53 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <w1355457260@gmail.com>)
- id 1xXHw5-0002is-BJ
- for qemu-devel@nongnu.org; Sat, 28 Nov 2026 07:53:49 -0500
-Received: from mail-pj2-x03.google.com ([2607:f8b0:4864:39::3])
+ id 1xXHw7-0002j9-LI
+ for qemu-devel@nongnu.org; Sat, 28 Nov 2026 07:53:51 -0500
+Received: from mail-pj2-x0b.google.com ([2607:f8b0:4864:39::b])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <w1355457260@gmail.com>)
- id 1xXHw3-0005cS-Ij
- for qemu-devel@nongnu.org; Sat, 28 Nov 2026 07:53:49 -0500
-Received: by mail-pj2-x03.google.com with SMTP id
- d9443c01a7336-2f08b80a840so52082725ad.1
- for <qemu-devel@nongnu.org>; Sat, 28 Nov 2026 04:53:46 -0800 (PST)
+ id 1xXHw5-0005cZ-Vb
+ for qemu-devel@nongnu.org; Sat, 28 Nov 2026 07:53:51 -0500
+Received: by mail-pj2-x0b.google.com with SMTP id
+ 98e67ed59e1d1-3b426133d98so2370099a91.1
+ for <qemu-devel@nongnu.org>; Sat, 28 Nov 2026 04:53:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1795870426; x=1796475226; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=WuWvEw2QLQ2XMuD44/bQO3yEfh48ZqLIVi7p5yrgUFI=;
- b=SW89Y5/C5Ago2R7Uq71mPkum4IE5Xfk5JB8CIFGGe0gvGmYvX08j5iiq11ETSAGSQH
- OssXkwuqYTyuahP4Kc67HP/ywPq58fSK0FUdr7s1sBaHa+HWnW1lMsxWjaLaMsalc3DA
- SVATo4AVK87DSPA1d594hAfoiTuqXmsaJGE0rfG113E+3mRAZ4iuwXHT6FzJKnIWS4Pv
- 8PhF7xbRKJx4T9A4AAnQ8C9039T5limmD3G8bkrCuwp+ZTCqzKI0bczMd1I5Hnlo2p42
- tjhT1MNCrRzE/WGoo2Ob+vJmdYzEfKiDchLyxtY2LosgPzZwbmBoC2ZU0kn1OB0kLQHg
- 4tyw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795870426; x=1796475226;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=gmail.com; s=20260707; t=1795870428; x=1796475228; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=WuWvEw2QLQ2XMuD44/bQO3yEfh48ZqLIVi7p5yrgUFI=;
- b=lX1Q8LXp+uCOv68jZWP/tzDomoQ6OkD5+TAWJfEclapMffATpq/efUNm0rfM5wYVzz
- Reprha++OwgjSqGU51vKkQael/LSm7HyJ57wyvxivmEcvs/nt8hgx8YPno6hwzmoi4zM
- FPERfCvEB+Uh6V35LQgfBk/j2pfdSqr5YkrI+KFUu/oZZEsu3SYqNQpi/BwdSdUvNkr4
- iuSdpauycuOpQD9FSp25MYTlPuGtLT839uCvQ9ceOJ0dI1ShZp5dyyVgQ/fFG0kwfvv4
- sc2vv0h9xQ9G1Q5xSU2uob+HNvhu6g25S7RcCZMXEFnrAZpNXBm1P75bNZV0Dgf8H4q3
- izBQ==
-X-Gm-Message-State: APuU4Z+aS53QMY7DdfSMrpL5TxzSt1sZ9vaDaewPURTUpuz+zaus/oHe
- vZJDMUpFYxioYnJZdXhaUS2aM7JsZUS2RuXPItJOtw+JYV11hx62fw2+GLypVJQtxPU=
-X-Gm-Gg: AZFdTZcl+ZIxMwKKCZ/eabtMw+5deWGGO73n3mQVjQXnHcLgElUqk4PEftM6vebamc7
- vCThnHcucIN/L4VRZhSV+CcKSIPk/MQGgDoZAN67OE+arS2hj2r3CIwn1vaZ+yYUCyd5/a5cIXI
- PzcUwRVg48861GI1xs46yEDw68vsK5UWL8d3r+4PeMiPd/pzozDVwserDbM5G1WmQmyIF5B1GWD
- 2PR3qQHkfQV4rNWXzm+Y/2qoFSAelHfObE+ilFeGCLUUU4eDG6Jfmc1+ENa95n7MSYaOOMISR9M
- Om8/2B656FRfAKAvqeSDWDZ8OpZqaM7un746h9n8tCLEcmxYdGGug5aCbtbfExNi+SE6HO0JdDs
- k/c8JI3DEQ+PUVYEZDaIKIseNfyxij9xZr0SE/kgRum940Z/dRym1zxry9Tq8SIXM3eMe8eEk8W
- J4j4Nelgx7Yl00TtJVD6mfQygmwsauU8i1h8AYLaIs9/jjrEnOIGE+aEFzUV6PJFcc+WWHy0Fyy
- J8C7m2plPn8O4+ZGNb/mHwokw9ASKcEMPJvoD1HZCh9e45v7FaS98OsGPYGMnFtBlWK1pCWK9Lw
- 0r/BbsFkjuhlOaAD4qDpRIMF+w==
-X-Received: by 2002:a17:90b:3c05:b0:3b5:35eb:5e9d with SMTP id
- 98e67ed59e1d1-3b535eb601bmr6579995a91.3.1795870425713; 
- Sat, 28 Nov 2026 04:53:45 -0800 (PST)
+ bh=Z9vZoOL6WMQRdjSwsyJja/vcI48Nb3PZP2ShfxQCAAI=;
+ b=nM5Xypmztks5eJChP22l4I1t7lRSlspGqos+vbzeGFTRSsP9t8wVb2pXq9IlS6L0DX
+ I25k3r5T3qR152Ax9+f7aQWnhffvIYWF8WBEQvMvg9WRGrKOZnrY1kTCa3OB/kiCG54p
+ OgaNRYW5Pn5Jsop0AJ7EEX7d9XnXDfjPmmqYbJdWVTcoZbo0iNexo2Oi8EkWEBojsQkD
+ 7RgGu3dgRUfA/i5xdoiKpEW1mZNtIqxk/5crzB2aGeJbUUgseNxgOzmXSnRD6oq1uqRM
+ mh50mkTdr0Kxj/hFKJk2nw9scxkqZCgDS2r0ZISbAbMVzNwsbnIZiKY88Any3zP+YU7m
+ SGZQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1795870428; x=1796475228;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=Z9vZoOL6WMQRdjSwsyJja/vcI48Nb3PZP2ShfxQCAAI=;
+ b=g6ZHyUWFp2UUJ+eA97TDQa5hQIEhb55kOg5vNmw/TF2iiyUmrQCWX29S+k1yMVzlKd
+ bV+4rM4m1NubX+wPXoF5BBHv1MexrhCeh8Gdz5K2uxuToj9/JFZ99dwroYElG8MVRwPM
+ CZ+3zFlzUax+PLiaY/2BtGbilYmdpgplaE1qZDv9YInNOtWimBoX9PwijIEXESxpuN1T
+ VP5gNiMiFW2Hha0WATk0b13lV9BUmYc0Igx4LuSJMw8oDzPgIm/dOeMn4N6NLNTcosRC
+ GWJBejbop5Wk36tGiXQUU+jeK8drzkjmF7NHCaDwsmOnLCTxGqDceKJcJ2nXCvCTq9wO
+ S9Zg==
+X-Gm-Message-State: APuU4Z9WFvKrx36Zc0bBePojFPiM1Jb6uPw4euQR7EaapRKdzRK57Vcv
+ yY/kYQuUvPgFwpp81wfuHnNoBrVQ8uKkHxuVsswT0bHCfLymcB/AumiyfkT4Yj5pJd27oMHc
+X-Gm-Gg: AZFdTZdTGWFyXtRmSg2/j4zvc8DuhJZ5weXNsNEuOFSFyKmrONOHtE/nVB8WIBcNvFU
+ jQ8giRWIoh00MfFBfF16cUYXL6d1M+HBFvkuuB0LG0ASqCW3SysxuP2fT3+COEBlsjKmDENFd8z
+ SkuSvg7CkIs20WatcA22hNY0NPQ8q428KFIAsHpOfVokS1EdbaYslOXIDeqO4UevPx8hNhjQBYc
+ k9EkGWE5kx6p/KLJE9H6kpDzdkldRGF8KIs+OlhSh88zMipQ6SOhk0URp+wa79mawWRXuyWu7rC
+ bMLTEVP89z53wQW4SuMm0hL/3fvy2XVmbuj+RuYQ0Q+NsFS1h4yEF/eHzUFTdVgGq/m0TbIJYNr
+ CWCM/1ZwlvT0mMlLhrPtjHLWa6UW3ulYiG7c0JZGpMUacywmFOWaq8WbouCiqHaWDstTC/zgtGA
+ APBKf0JmpLD4RKBZlAh5vepCntvs0gL0AdXGL6PX/WEaPxehIp/YKZ4TbPIJmeO/w167n1g5inj
+ 6KQNq9WFyMbGDeQgKNpeCpOQLvACJxXcX7qOurpgSr7LrhNxER/UOXy1XBwNbCsvxd7M98P1fP4
+ Hcd+KbGcZERSSoV17FWJSOF9Dg==
+X-Received: by 2002:a17:90b:2c84:b0:3b3:c3b9:7de6 with SMTP id
+ 98e67ed59e1d1-3b41c8fe20emr25571559a91.13.1795870428415; 
+ Sat, 28 Nov 2026 04:53:48 -0800 (PST)
 Received: from nixos ([2409:8a28:ae4:7f20:c549:2fb1:e189:bced])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b41abb1b66sm44682766a91.1.2026.11.28.04.53.43
+ 98e67ed59e1d1-3b41abb1b66sm44682766a91.1.2026.11.28.04.53.45
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 28 Nov 2026 04:53:45 -0800 (PST)
+ Sat, 28 Nov 2026 04:53:47 -0800 (PST)
 From: Zixin Wang <w1355457260@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: Laurent Vivier <lvivier@redhat.com>, Amit Shah <amit@kernel.org>,
  Fabiano Rosas <farosas@suse.de>, Paolo Bonzini <pbonzini@redhat.com>
-Subject: [PATCH 0/2] tests/qtest: add functional virtio-serial coverage
-Date: Sat, 28 Nov 2026 12:53:24 +0000
-Message-ID: <20261128125326.1087986-1-w1355457260@gmail.com>
+Subject: [PATCH 1/2] tests/qtest/virtio-serial: check config space and features
+Date: Sat, 28 Nov 2026 12:53:25 +0000
+Message-ID: <20261128125326.1087986-2-w1355457260@gmail.com>
 X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261128125326.1087986-1-w1355457260@gmail.com>
+References: <20261128125326.1087986-1-w1355457260@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:39::3;
- envelope-from=w1355457260@gmail.com; helo=mail-pj2-x03.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:39::b;
+ envelope-from=w1355457260@gmail.com; helo=mail-pj2-x0b.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -104,37 +107,74 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add functional qtests for virtio-serial.  The first patch verifies the
-advertised features and the maximum number of ports in the config space.
-The second patch sends a small buffer through the port 0 transmit
-virtqueue and verifies that the host chardev receives it.
-
-The data path test exercises the non-multiport backward-compatible path.
-Multiport and control queue coverage is left for follow-up work.
-
-Testing:
-- built qemu-system-x86_64 and qos-test
-- ran the virtio-serial qtest group three consecutive times; all runs
-  passed 4/4:
-    QTEST_QEMU_BINARY=./build/qemu-system-x86_64 \
-        ./build/tests/qtest/qos-test -p \
-        /x86_64/pc/i440FX-pcihost/pci-bus-pc/pci-bus/virtio-serial-pci/virtio-serial/virtio-serial-tests
-- the group covers console-config, console-write, serialport-config
-  and hotplug
-- confirmed no temporary /tmp/qtest-virtio-serial-* files remain after
-  the test runs
+The current virtio-serial qtests only verify that the device can be
+instantiated.  Add checks for the maximum number of ports and the
+advertised console feature bits so that regressions in the config
+space are caught by the test suite.
 
 Signed-off-by: Zixin Wang <w1355457260@gmail.com>
+---
+ tests/qtest/virtio-serial-test.c | 35 +++++++++++++++++++++++++++-----
+ 1 file changed, 30 insertions(+), 5 deletions(-)
 
-Zixin Wang (2):
-  tests/qtest/virtio-serial: check config space and features
-  tests/qtest/virtio-serial: exercise console data path
-
- tests/qtest/virtio-serial-test.c | 115 +++++++++++++++++++++++++++++--
- 1 file changed, 108 insertions(+), 7 deletions(-)
-
-
-base-commit: 9751c62358073580cbf330a4df22077a7c6a407c
+diff --git a/tests/qtest/virtio-serial-test.c b/tests/qtest/virtio-serial-test.c
+index 2541034822..4cc4ea3eae 100644
+--- a/tests/qtest/virtio-serial-test.c
++++ b/tests/qtest/virtio-serial-test.c
+@@ -10,12 +10,35 @@
+ #include "qemu/osdep.h"
+ #include "libqtest-single.h"
+ #include "qemu/module.h"
++#include "standard-headers/linux/virtio_console.h"
+ #include "libqos/virtio-serial.h"
+ 
+-/* Tests only initialization so far. TODO: Replace with functional tests */
+-static void virtio_serial_nop(void *obj, void *data, QGuestAllocator *alloc)
++static QVirtioDevice *virtio_serial_get_vdev(void *obj)
+ {
+-    /* no operation */
++    QVirtioSerial *vser = obj;
++
++    return vser->vdev;
++}
++
++static void virtio_serial_config(void *obj, void *data, QGuestAllocator *alloc)
++{
++    QVirtioDevice *vdev = virtio_serial_get_vdev(obj);
++    uint32_t max_nr_ports;
++    uint64_t features;
++
++    features = qvirtio_get_features(vdev);
++    features &= ~QVIRTIO_F_BAD_FEATURE;
++    qvirtio_set_features(vdev, features);
++
++    max_nr_ports = qvirtio_config_readl(
++        vdev, G_STRUCT_OFFSET(struct virtio_console_config, max_nr_ports));
++
++    g_assert_cmpuint(max_nr_ports, >=, 1);
++    g_assert_cmphex(features & (1ull << VIRTIO_CONSOLE_F_EMERG_WRITE), !=, 0);
++    if (max_nr_ports > 1) {
++        g_assert_cmphex(features & (1ull << VIRTIO_CONSOLE_F_MULTIPORT),
++                        !=, 0);
++    }
+ }
+ 
+ static void serial_hotplug(void *obj, void *data, QGuestAllocator *alloc)
+@@ -29,10 +52,12 @@ static void register_virtio_serial_test(void)
+     QOSGraphTestOptions opts = { };
+ 
+     opts.edge.before_cmd_line = "-device virtconsole,bus=vser0.0";
+-    qos_add_test("console-nop", "virtio-serial", virtio_serial_nop, &opts);
++    qos_add_test("console-config", "virtio-serial", virtio_serial_config,
++                 &opts);
+ 
+     opts.edge.before_cmd_line = "-device virtserialport,bus=vser0.0";
+-    qos_add_test("serialport-nop", "virtio-serial", virtio_serial_nop, &opts);
++    qos_add_test("serialport-config", "virtio-serial", virtio_serial_config,
++                 &opts);
+ 
+     qos_add_test("hotplug", "virtio-serial", serial_hotplug, NULL);
+ }
 -- 
 2.54.0
 
