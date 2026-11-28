@@ -1,32 +1,32 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2280B606A31C
-	for <qemu-devel@archiver.kernel.org>; Sat, 28 Nov 2026 19:45:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ABCB606A31C
+	for <qemu-devel@archiver.kernel.org>; Sat, 28 Nov 2026 19:46:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=qTsn49K9
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=KA6Ga/2+
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xXOKV-0005UN-7o; Sat, 28 Nov 2026 14:43:28 -0500
+	id 1xXOKj-000673-HJ; Sat, 28 Nov 2026 14:43:41 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <w-yf22@mails.tsinghua.edu.cn>)
- id 1xXOKO-0005LG-0Y; Sat, 28 Nov 2026 14:43:20 -0500
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net ([162.243.164.118])
+ id 1xXOKT-0005SH-Aw; Sat, 28 Nov 2026 14:43:25 -0500
+Received: from smtp46.tsinghua.edu.cn ([101.6.4.70] helo=tsinghua.edu.cn)
  by eggs.gnu.org with esmtp (Exim 4.90_1)
  (envelope-from <w-yf22@mails.tsinghua.edu.cn>)
- id 1xXOKJ-0000xZ-Qz; Sat, 28 Nov 2026 14:43:19 -0500
+ id 1xXOKQ-0001iE-3s; Sat, 28 Nov 2026 14:43:24 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
  Date:Message-ID:In-Reply-To:References:MIME-Version:
- Content-Transfer-Encoding; bh=VukgmGQGZr4MvrSxWB/IM+Ifrl2HHulFsU
- elCg6qpXo=; b=qTsn49K9CTVS4T7V0uDNUwTmst8hWu/DEZiVz4OXVKl7KbdyKF
- G227vjm5wzf0h4quWX5UMb35X7HqHRBK5nvWfglbWmzKi4JUL2UzdR+gvqxKzRyS
- eEEGvv5tgnJCfqlGKApFhgOEuG3LvQOIdx9ScQ/OMIIiB/tw6SsbDQFr8=
+ Content-Transfer-Encoding; bh=K2iFNuflE9lh3ECoYs1e06mchhIrRlnlB7
+ /abMWYdVk=; b=KA6Ga/2+MTTX8C3hh96ApMch4CYRpZG1eehdQU9YNQljIrsY34
+ nQvpvveJOvYjU7HDxyiNbwoBk5NzBiSPhXs/DJrN++GYRWN7eum74c7qli/9YSiz
+ hja88a19alUn+d+tJ0J7/XIidst+lUtsLXRfeMXRVg+NarRm9w5R1J2gw=
 Received: from ubuntu (unknown [183.173.19.62])
- by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S3;
- Sun, 29 Nov 2026 03:43:06 +0800 (CST)
+ by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S20;
+ Sun, 29 Nov 2026 03:43:18 +0800 (CST)
 From: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 To: qemu-devel@nongnu.org
 Cc: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>, qemu-arm@nongnu.org,
@@ -40,44 +40,42 @@ Cc: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>, qemu-arm@nongnu.org,
  Chao Liu <chao.liu@processmission.com>,
  "Michael S. Tsirkin" <mst@redhat.com>, bin.meng@processmission.com,
  tangtao1634@phytium.com.cn
-Subject: [PATCH v2 01/20] hw/char/dw8250: implement the UART status register
-Date: Sun, 29 Nov 2026 03:42:40 +0800
-Message-ID: <e5b4867a457e5e2adaf17ea82781b13fce5d3489.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
+Subject: [PATCH v2 18/20] hw/arm/rock-5b: add firmware booting
+Date: Sun, 29 Nov 2026 03:42:57 +0800
+Message-ID: <b72250e738ba553cb7a91b76824d51be44601813.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 References: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: ywQGZQCXUwHGLgtrS1lmAg--.25996S3
-X-Coremail-Antispam: 1UD129KBjvJXoW3Jw4kWrykKrW8Zw1rJF1DKFg_yoW7Aw4rpr
- 4YkFZ5tF4vyF43W34fta43t3yfX3yxGr1jkr43WFZYqFWUCw4rtry3ZF4aqryDZrs5tr45
- Xr1DJw129a4qqr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDU0xBIdaVrnRJUUUdFb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
- 0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
- 8067AKxVWUGwA2048vs2IY020Ec7CjxVAFwI0_Gr0_Xr1l8cAvFVAK0II2c7xJM28CjxkF
- 64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUCVW8JwA2z4x0Y4vE2Ix0cI8IcV
- CY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280
- aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20x
- vEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15McIj
- 6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lF7
- I21c0EjII2zVCS5cI20VAGYxC7M4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS14v2
- 6r4a6rW5MxkIecxEwVAFwVWrMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r
- 4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF
- 67AKxVW8ZVWrXwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2I
- x0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2
- z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnU
- UI43ZEXa7xRXzVjUUUUUU==
+X-CM-TRANSID: ywQGZQCXUwHGLgtrS1lmAg--.25996S20
+X-Coremail-Antispam: 1UD129KBjvJXoW3JryUJrWftw18XF1rur4fGrg_yoW7CF1DpF
+ 1DArs0krWfGFyagrW3AF42gw13Xw4vvay5Wr93G3sYyF17tr9rWr48K3s5uay7Wr4vvw45
+ Gr9xJrnYvFs8XrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDU0xBIdaVrnRJUUUHq14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+ rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_JF0E3s1l82xGYI
+ kIc2x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2
+ z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr1j6F
+ 4UJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v26F4U
+ JVW0owAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFc
+ xC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7VC2z280aVAFwI0_Jr0_
+ Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2
+ IErcIFxwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVW8ZVWrXwCY02Avz4vE
+ 14v_WwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14
+ v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_GFv_WrylIxkG
+ c2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVW8JVW5JwCI42IY6xIIjxv20xvEc7CjxVAFwI
+ 0_Gr1j6F4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_
+ Cr1lIxAIcVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x0pR0_M
+ -UUUUU=
 X-CM-SenderInfo: fzn1wj2s6ptxtovo32xlqjx3vdohv3gofq/
-Received-SPF: pass client-ip=162.243.164.118;
- envelope-from=w-yf22@mails.tsinghua.edu.cn;
- helo=zg8tmtyylji0my4xnjqumte4.icoremail.net
-X-Spam_score_int: -26
-X-Spam_score: -2.7
+Received-SPF: pass client-ip=101.6.4.70;
+ envelope-from=w-yf22@mails.tsinghua.edu.cn; helo=tsinghua.edu.cn
+X-Spam_score_int: -19
+X-Spam_score: -2.0
 X-Spam_bar: --
-X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
- RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -100,153 +98,179 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Chao Liu <chao.liu@processmission.com>
 
-The Rock 5B machine runs a vendor U-Boot and Linux that read the UART
-status register to check the transmitter and FIFO state. Implement the
-register.
+Load a raw U-Boot SPL image supplied with -bios at address zero and
+start it in non-secure EL2. SPL loads U-Boot proper from SPI NOR, and
+QEMU provides PSCI and SCMI services through SMC calls.
+
+Restore the SPI boot-source value in SRAM and the HPTIMER enable state
+on reset before entering SPL.
 
 Signed-off-by: Chao Liu <chao.liu@processmission.com>
 Signed-off-by: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 ---
- hw/char/dw8250.c         | 35 +++++++++++++++++++++++++++++++++++
- hw/char/serial.c         | 21 ---------------------
- include/hw/char/serial.h | 25 +++++++++++++++++++++++++
- 3 files changed, 60 insertions(+), 21 deletions(-)
+ hw/arm/rock-5b.c | 98 ++++++++++++++++++++++++++++++++++++++++--------
+ 1 file changed, 83 insertions(+), 15 deletions(-)
 
-diff --git a/hw/char/dw8250.c b/hw/char/dw8250.c
-index 50baeae62c..80ace7f7a7 100644
---- a/hw/char/dw8250.c
-+++ b/hw/char/dw8250.c
-@@ -6,6 +6,7 @@
+diff --git a/hw/arm/rock-5b.c b/hw/arm/rock-5b.c
+index abc898c50c..c097e17c5c 100644
+--- a/hw/arm/rock-5b.c
++++ b/hw/arm/rock-5b.c
+@@ -10,6 +10,7 @@
   */
  
  #include "qemu/osdep.h"
-+#include "qemu/bitops.h"
- #include "qemu/log.h"
- #include "qapi/error.h"
- #include "hw/char/dw8250.h"
-@@ -14,20 +15,54 @@
++#include "qemu/datadir.h"
+ #include "qemu/error-report.h"
+ #include "qemu/module.h"
+ #include "qemu/units.h"
+@@ -17,15 +18,18 @@
+ #include "hw/arm/boot.h"
+ #include "hw/arm/rk3588.h"
+ #include "hw/core/boards.h"
++#include "hw/core/loader.h"
+ #include "hw/core/qdev-properties.h"
+ #include "hw/core/qdev-properties-system.h"
+ #include "hw/ssi/ssi.h"
++#include "hw/timer/rockchip-hptimer.h"
+ #include "system/address-spaces.h"
+ #include "system/block-backend.h"
+ #include "system/blockdev.h"
+ #include "system/device_tree.h"
+ #include "system/kvm.h"
+ #include "system/qtest.h"
++#include "system/reset.h"
+ #include "system/system.h"
  
- #define DW_UART_REGION_SIZE 0x100
+ #define TYPE_ROCK5B_MACHINE MACHINE_TYPE_NAME("rock-5b")
+@@ -41,6 +45,10 @@ static const MemMapEntry rock5b_memmap[] = {
+     [ROCK5B_HIGH_RAM] = { 0x100000000, 0x310000000 },
+ };
  
-+#define DW_UART_USR   (0x7C >> 2) /* UART Status Register */
- #define DW_UART_RE_EN (0xB4 >> 2) /* Receiver Output Enable Register */
- #define DW_UART_DLF   (0xC0 >> 2) /* Divisor Latch Fraction Register */
- #define DW_UART_CPR   (0xF4 >> 2) /* Component Parameter Register */
- #define DW_UART_UCV   (0xF8 >> 2) /* UART Component Version */
- #define DW_UART_CTR   (0xFC >> 2) /* Component Type Register */
++#define ROCK5B_SPL_ADDR   0x00000000
++#define ROCK5B_SPL_SIZE   (4 * MiB)
++#define ROCK5B_BOOTSOURCE_ADDR (RK3588_SRAM_BASE + 0x10)
++#define ROCK5B_BOOTSOURCE_ID  3 /* BROM_BOOTSOURCE_FSPI_M0 */
+ #define ROCK5B_FLASH_SIZE (16 * MiB)
+ /* Match the low-memory reservation made by Rockchip U-Boot for BL31. */
+ #define ROCK5B_FIRMWARE_RESERVED_SIZE (2 * MiB)
+@@ -58,6 +66,29 @@ struct Rock5BMachineState {
+     struct arm_boot_info binfo;
+ };
  
-+/* UART Status Register bits */
-+#define DW_UART_USR_BUSY BIT(0) /* UART busy */
-+#define DW_UART_USR_TFNF BIT(1) /* Transmit FIFO not full */
-+#define DW_UART_USR_TFE  BIT(2) /* Transmit FIFO empty */
-+#define DW_UART_USR_RFNE BIT(3) /* Receive FIFO not empty */
-+#define DW_UART_USR_RFF  BIT(4) /* Receive FIFO full */
++static void rock5b_reset(void *opaque)
++{
++    Rock5BMachineState *s = opaque;
 +
- #define DW_UART_UCV_VALUE 0x3332332A /* "323*" -> v3.23a */
- #define DW_UART_CTR_VALUE 0x44570110 /* "DW" */
- 
- static uint64_t dw8250_ext_read(void *opaque, hwaddr addr, unsigned int size)
- {
-     DW8250State *s = opaque;
-+    SerialState *serial = &s->serial_mm.serial;
- 
-     switch (addr >> s->regshift) {
-+    case DW_UART_USR: {
-+        bool fifo_enabled = serial->fcr & UART_FCR_FE;
-+        bool thr_empty = serial->lsr & UART_LSR_THRE;
-+        bool tx_idle = serial->lsr & UART_LSR_TEMT;
-+        bool rx_ready = serial->lsr & UART_LSR_DR;
-+        bool tx_empty;
-+        bool tx_full;
-+        bool rx_full;
++    /* Restore the firmware handoff state before entering SPL at EL2. */
++    address_space_stl_le(&address_space_memory, ROCK5B_BOOTSOURCE_ADDR,
++                         ROCK5B_BOOTSOURCE_ID, MEMTXATTRS_UNSPECIFIED, NULL);
++    address_space_stl_le(&address_space_memory,
++                         RK3588_HPTIMER_BASE + ROCKCHIP_HPTIMER_CTRL,
++                         ROCKCHIP_HPTIMER_ENABLE, MEMTXATTRS_UNSPECIFIED, NULL);
 +
-+        if (fifo_enabled) {
-+            tx_empty = fifo8_is_empty(&serial->xmit_fifo);
-+            tx_full = fifo8_is_full(&serial->xmit_fifo);
-+            rx_full = fifo8_is_full(&serial->recv_fifo);
-+        } else {
-+            tx_empty = thr_empty;
-+            tx_full = !thr_empty;
-+            rx_full = rx_ready;
++    for (unsigned int i = 0; i < RK3588_NUM_CPUS; i++) {
++        ARMCPU *cpu = &s->soc.cpu[i];
++
++        cpu_reset(CPU(cpu));
++        arm_emulate_firmware_reset(CPU(cpu), 2);
++        arm_rebuild_hflags(&cpu->env);
++        if (i == 0) {
++            cpu_set_pc(CPU(cpu), ROCK5B_SPL_ADDR);
 +        }
-+
-+        return (!tx_idle ? DW_UART_USR_BUSY : 0) |
-+               (!tx_full ? DW_UART_USR_TFNF : 0) |
-+               (tx_empty ? DW_UART_USR_TFE : 0) |
-+               (rx_ready ? DW_UART_USR_RFNE : 0) |
-+               (rx_full ? DW_UART_USR_RFF : 0);
 +    }
-     case DW_UART_UCV:
-         return DW_UART_UCV_VALUE;
-     case DW_UART_CPR:
-diff --git a/hw/char/serial.c b/hw/char/serial.c
-index fefd2cf9fc..0a9821945c 100644
---- a/hw/char/serial.c
-+++ b/hw/char/serial.c
-@@ -84,27 +84,6 @@
- #define UART_MSR_DCTS       0x01    /* Delta CTS */
- #define UART_MSR_ANY_DELTA  0x0F    /* Any of the delta bits! */
- 
--#define UART_LSR_TEMT       0x40    /* Transmitter empty */
--#define UART_LSR_THRE       0x20    /* Transmit-hold-register empty */
--#define UART_LSR_BI         0x10    /* Break interrupt indicator */
--#define UART_LSR_FE         0x08    /* Frame error indicator */
--#define UART_LSR_PE         0x04    /* Parity error indicator */
--#define UART_LSR_OE         0x02    /* Overrun error indicator */
--#define UART_LSR_DR         0x01    /* Receiver data ready */
--#define UART_LSR_INT_ANY    0x1E    /* Any of the lsr-interrupt-triggering status bits */
--
--/* Interrupt trigger levels. The byte-counts are for 16550A - in newer UARTs the byte-count for each ITL is higher. */
--
--#define UART_FCR_ITL_1      0x00 /* 1 byte ITL */
--#define UART_FCR_ITL_2      0x40 /* 4 bytes ITL */
--#define UART_FCR_ITL_3      0x80 /* 8 bytes ITL */
--#define UART_FCR_ITL_4      0xC0 /* 14 bytes ITL */
--
--#define UART_FCR_DMS        0x08    /* DMA Mode Select */
--#define UART_FCR_XFR        0x04    /* XMIT Fifo Reset */
--#define UART_FCR_RFR        0x02    /* RCVR Fifo Reset */
--#define UART_FCR_FE         0x01    /* FIFO Enable */
--
- #define MAX_XMIT_RETRY      4
- 
- static void serial_receive1(void *opaque, const uint8_t *buf, int size);
-diff --git a/include/hw/char/serial.h b/include/hw/char/serial.h
-index ea82ffac47..6bb6dad980 100644
---- a/include/hw/char/serial.h
-+++ b/include/hw/char/serial.h
-@@ -34,6 +34,31 @@
- 
- #define UART_FIFO_LENGTH    16      /* 16550A Fifo Length */
- 
-+#define UART_LSR_TEMT       0x40    /* Transmitter empty */
-+#define UART_LSR_THRE       0x20    /* Transmit-hold-register empty */
-+#define UART_LSR_BI         0x10    /* Break interrupt indicator */
-+#define UART_LSR_FE         0x08    /* Frame error indicator */
-+#define UART_LSR_PE         0x04    /* Parity error indicator */
-+#define UART_LSR_OE         0x02    /* Overrun error indicator */
-+#define UART_LSR_DR         0x01    /* Receiver data ready */
-+/* Any of the lsr-interrupt-triggering status bits */
-+#define UART_LSR_INT_ANY    0x1E
++}
 +
-+/*
-+ * Interrupt trigger levels. The byte-counts are for 16550A - in newer UARTs
-+ * the byte-count for each ITL is higher.
-+ */
-+
-+#define UART_FCR_ITL_1      0x00 /* 1 byte ITL */
-+#define UART_FCR_ITL_2      0x40 /* 4 bytes ITL */
-+#define UART_FCR_ITL_3      0x80 /* 8 bytes ITL */
-+#define UART_FCR_ITL_4      0xC0 /* 14 bytes ITL */
-+
-+#define UART_FCR_DMS        0x08    /* DMA Mode Select */
-+#define UART_FCR_XFR        0x04    /* XMIT Fifo Reset */
-+#define UART_FCR_RFR        0x02    /* RCVR Fifo Reset */
-+#define UART_FCR_FE         0x01    /* FIFO Enable */
-+
- struct SerialState {
-     DeviceState parent;
+ /*
+  * The first -serial option drives the debug console; further options
+  * connect to the remaining UARTs in index order.
+@@ -128,6 +159,35 @@ static void rock5b_modify_dtb(const struct arm_boot_info *binfo, void *fdt)
+     }
+ }
  
++static void rock5b_firmware_boot(Rock5BMachineState *s)
++{
++    MachineState *ms = MACHINE(s);
++
++    for (unsigned int i = 0; i < RK3588_NUM_CPUS; i++) {
++        object_property_set_int(OBJECT(&s->soc.cpu[i]), "psci-conduit",
++                                QEMU_PSCI_CONDUIT_SMC, &error_abort);
++    }
++
++    if (ms->firmware) {
++        g_autofree char *filename = qemu_find_file(QEMU_FILE_TYPE_BIOS,
++                                                  ms->firmware);
++        ssize_t size;
++
++        if (!filename) {
++            error_report("rock-5b: cannot find SPL '%s'", ms->firmware);
++            exit(EXIT_FAILURE);
++        }
++        size = load_image_targphys(filename, ROCK5B_SPL_ADDR,
++                                   ROCK5B_SPL_SIZE, &error_fatal);
++        if (size <= 0) {
++            error_report("rock-5b: SPL image is empty");
++            exit(EXIT_FAILURE);
++        }
++    }
++    /* Restore the firmware handoff state after device reset. */
++    qemu_register_reset(rock5b_reset, s);
++}
++
+ /*
+  * arm_load_kernel() enters Linux at EL2, keeps the SMC PSCI conduit and
+  * registers the CPU reset handlers.
+@@ -157,20 +217,6 @@ static void rock5b_init(MachineState *ms)
+         exit(EXIT_FAILURE);
+     }
+ 
+-    if (ms->firmware) {
+-        error_report("rock-5b: -bios is not supported");
+-        exit(EXIT_FAILURE);
+-    }
+-    if (ms->kernel_filename) {
+-        if (!ms->dtb) {
+-            error_report("rock-5b: direct Linux boot requires -dtb");
+-            exit(EXIT_FAILURE);
+-        }
+-    } else if (!qtest_enabled()) {
+-        error_report("rock-5b: supply a Linux kernel with -kernel");
+-        exit(EXIT_FAILURE);
+-    }
+-
+     /* Initialize the SoC object. */
+     object_initialize_child(OBJECT(s), "soc", &s->soc, TYPE_RK3588_SOC);
+     object_property_set_link(OBJECT(&s->soc), "memory",
+@@ -197,7 +243,29 @@ static void rock5b_init(MachineState *ms)
+ 
+     rock5b_create_flash(s);
+ 
+-    rock5b_direct_boot(s);
++    if (ms->kernel_filename) {
++        if (ms->firmware) {
++            error_report("rock-5b: -bios and -kernel cannot be combined");
++            exit(EXIT_FAILURE);
++        }
++        if (!ms->dtb) {
++            error_report("rock-5b: direct Linux boot requires -dtb");
++            exit(EXIT_FAILURE);
++        }
++        rock5b_direct_boot(s);
++    } else {
++        if (!ms->firmware && !qtest_enabled()) {
++            error_report("rock-5b: supply a U-Boot SPL image with -bios "
++                         "or a Linux kernel with -kernel");
++            exit(EXIT_FAILURE);
++        }
++        if (ms->dtb) {
++            error_report("rock-5b: -dtb requires -kernel; U-Boot proper "
++                         "passes the device tree from the FIT");
++            exit(EXIT_FAILURE);
++        }
++        rock5b_firmware_boot(s);
++    }
+ }
+ 
+ static void rock5b_class_init(ObjectClass *oc, const void *data)
 -- 
 2.53.0
 
