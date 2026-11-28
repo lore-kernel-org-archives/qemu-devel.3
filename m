@@ -1,100 +1,64 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7941E606A31C
-	for <qemu-devel@archiver.kernel.org>; Sat, 28 Nov 2026 13:18:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A05B8606A31C
+	for <qemu-devel@archiver.kernel.org>; Sat, 28 Nov 2026 13:43:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ou11SPBR
+	dkim=pass (2048-bit key) header.d=nifty.com header.i=@nifty.com header.a=rsa-sha256 header.s=default-1th84yt82rvi header.b=lhHbCS50
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xXIJE-0002I1-BN; Sat, 28 Nov 2026 08:17:44 -0500
+	id 1xXIhy-0004XD-NB; Sat, 28 Nov 2026 08:43:18 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <visitorckw@gmail.com>)
- id 1xXIJD-0002Gx-4j
- for qemu-devel@nongnu.org; Sat, 28 Nov 2026 08:17:43 -0500
-Received: from mail-pj1-x102b.google.com ([2607:f8b0:4864:20::102b])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <visitorckw@gmail.com>)
- id 1xXIJA-0006JY-KT
- for qemu-devel@nongnu.org; Sat, 28 Nov 2026 08:17:42 -0500
-Received: by mail-pj1-x102b.google.com with SMTP id
- 98e67ed59e1d1-3b402824d07so5807883a91.1
- for <qemu-devel@nongnu.org>; Sat, 28 Nov 2026 05:17:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1795871859; x=1796476659; darn=nongnu.org;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=S0GFwwrmJhga3R7OxlWrI+x6aHk28V7QKxhtZCFO+7g=;
- b=Ou11SPBR8ohi8mKhpMlR2OYjiCtDvv45NMOqLrW8yFdeSTWdKt9pQ7Xw0G92mgBTtE
- R27BJhb+5h99wuGQxpd6AzvdcipY+4DceRc97S98weLap3fXOTuSdgMNSSEFE4wbQM2F
- e8bgF7b0kAx4xALut8hcS/+WbrY0qh6UV87VUu2cYOQYP2QTvR6iwrWKWvfvBavTArGj
- na3yT0OnSPsK3H3ZhZRMRydKXBtX6GHHCRtK4yOMC7moIoJpqjp4nCc7QPXbXW780fe3
- 7bxIcHLYPIbjXYejYfeFD1CgYk2r3YNQd9FDoOq/bieAVlwVSIKmubE19DRvcjzTQyi4
- AmJA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795871859; x=1796476659;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=S0GFwwrmJhga3R7OxlWrI+x6aHk28V7QKxhtZCFO+7g=;
- b=2nRnmX+Vo8VU1s711LCIGUUWeB/NBUJ5frAyXN2xHKDI0xYhtCI5pKTQ/7fTCB1Bvz
- WqnQk/5FfAkXrvFascBydUhQFzz0sPMRufYlGCjM+Qx/ivgGMIz6K44o/IHWM5fpZIp9
- 8ZhtypqlOmJ8GhOPmZs9DXMnjdioRCa+VTEbb6XW+SdaXZUMOjF3LRV0+Pnwvbzh8uLs
- fVhXjRa0ycMoWMyXur74NshjcPU92SCowypvM01P7StprJJaxnitwGTRE4dCQb/T/uq/
- Lv73+qNkj13ZyKmoS+61bKC4heqpfAEyzV3ikM6l19ssvu9QyOZLfopqksgT/RqprxMA
- y9vw==
-X-Gm-Message-State: APuU4Z+rTN19w8xQie9cDoriFwGcEZgVUvpPlyoLvjT3W7lod83YvvV5
- 3wxllAgdBZPOdQjrkcx4Ws0dVNqzBnZnMLlGodVP9e0urIDtNwLSQwXE
-X-Gm-Gg: AZFdTZfoGGYHsU1H2dSPFtxyWjEUGxqHVo0jrKBdUjGJB0GGkLvrXg5x0rB6CkmL3fo
- N4kjt79kBc4esw5X6cVr+2B3UgGdIswUFVgQZGTseyozQDJin71ZeNE9ye2qYYQ5h1SUsmwV3dy
- QVBpEYqGu/NXqx8H4yMqoXgYDtfs6nIp2FZ92zfH220jODrlSUsxlq8xzf8wSvfhcQtn3J648fx
- tYc6XRwNJzYPH5C5HX9HWSQYyMAR/8iyxurl+nDf4V/r2AFT1fouQfkHCyDmSjQ6KzNv5S+zeyb
- +sdT6uRRWlhUfx7C7MjiqnG3pTmBxp008/zN9mtF6Wal2GQKS20mnuIHqsQxpDJXvE9w/Y7xRim
- n+BMHQNhFX3RB8BmoEHmaG9hu8AdQNfJ3X5J2iTn1S6n6fkvXLusod2EDNMquoGrUIN5ecIHETN
- pHfuwT4oLyLhGJXtnaUSXyr3TtQknz6gF8E/gq7uAXDr8alRMxnIFTIRvndntcxgMfLei5HTrSi
- f0tV0K13NyVF7xZIQxrSPNJDTMlzFa3F2W42WPzV8Nb5bhmwojUegvzTeQ6tm8y457E8trh6zza
- h28g3BjHt65S1ukkpiq9vfySzS338g==
-X-Received: by 2002:a17:90b:560f:b0:3b4:60aa:9b74 with SMTP id
- 98e67ed59e1d1-3b460aaa7efmr21512719a91.65.1795871858755; 
- Sat, 28 Nov 2026 05:17:38 -0800 (PST)
-Received: from google.com ([118.150.148.19]) by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b44b6fe711sm19306724a91.1.2026.11.28.05.17.34
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 28 Nov 2026 05:17:37 -0800 (PST)
-Date: Sat, 28 Nov 2026 21:17:33 +0800
-From: Kuan-Wei Chiu <visitorckw@gmail.com>
-To: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
-Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org, qemu-block@nongnu.org,
- kvm@vger.kernel.org, Peter Maydell <peter.maydell@linaro.org>,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- Paolo Bonzini <pbonzini@redhat.com>,
- Alistair Francis <alistair@alistair23.me>,
- Kevin Wolf <kwolf@redhat.com>, Hanna Reitz <hreitz@redhat.com>,
- =?iso-8859-1?Q?Marc-Andr=E9?= Lureau <marcandre.lureau@redhat.com>,
- bin.meng@processmission.com, tangtao1634@phytium.com.cn,
- Chao Liu <chao.liu@processmission.com>
-Subject: Re: [RFC PATCH 01/20] hw/char/dw8250: implement the UART status
- register
-Message-ID: <awrUbRVDRJWkfjD1@google.com>
-References: <cover.1794555588.git.w-yf22@mails.tsinghua.edu.cn>
- <b5f1bddaaa4e4d16aaba94267475140c8e6be74b.1794555589.git.w-yf22@mails.tsinghua.edu.cn>
+ (Exim 4.90_1) (envelope-from <yoshinori.sato@nifty.com>)
+ id 1xXIh9-00049I-3S; Sat, 28 Nov 2026 08:42:31 -0500
+Received: from mta-snd-w07.mail.nifty.com ([106.153.227.39])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <yoshinori.sato@nifty.com>)
+ id 1xXIh5-00082j-UQ; Sat, 28 Nov 2026 08:42:26 -0500
+Received: from sakura.ysato.name by mta-snd-w07.mail.nifty.com with ESMTP
+ id <20261128134215268.NMFO.18412.sakura.ysato.name@nifty.com>;
+ Sat, 28 Nov 2026 22:42:15 +0900
+Received: from SIOS1075.ysato.ml (ZM005235.ppp.dion.ne.jp [222.8.5.235])
+ by sakura.ysato.name (Postfix) with ESMTPSA id 8C9CD1C0444;
+ Sat, 28 Nov 2026 22:42:14 +0900 (JST)
+Date: Sat, 28 Nov 2026 22:42:13 +0900
+Message-ID: <875wxh843u.wl-yoshinori.sato@nifty.com>
+From: yoshinori.sato@nifty.com
+To: Philippe =?ISO-8859-1?Q?Mathieu-Daud=E9?= <philmd@oss.qualcomm.com>
+Cc: qemu-devel@nongnu.org, Richard Henderson <richard.henderson@linaro.org>,
+ qemu-riscv@nongnu.org, qemu-s390x@nongnu.org, qemu-arm@nongnu.org,
+ qemu-ppc@nongnu.org, Anton Johansson <anjo@rev.ng>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+Subject: Re: [PATCH 20/24] target/sh4: Use 64-bit TB flags
+In-Reply-To: <20261126233604.67722-21-philmd@oss.qualcomm.com>
+References: <20261126233604.67722-1-philmd@oss.qualcomm.com>
+ <20261126233604.67722-21-philmd@oss.qualcomm.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?ISO-8859-4?Q?Goj=F2?=) APEL-LB/10.8 EasyPG/1.0.0
+ Emacs/30.1 (x86_64-pc-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <b5f1bddaaa4e4d16aaba94267475140c8e6be74b.1794555589.git.w-yf22@mails.tsinghua.edu.cn>
-Received-SPF: pass client-ip=2607:f8b0:4864:20::102b;
- envelope-from=visitorckw@gmail.com; helo=mail-pj1-x102b.google.com
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nifty.com;
+ s=default-1th84yt82rvi; t=1795873335; 
+ bh=RUDmj2IWBvK2pbv71E5QEoB4UkMSsEmEpPkp+jyg/CE=;
+ h=Date:From:To:Cc:Subject:In-Reply-To;
+ b=lhHbCS50Saek4I5y0VUNabFkOQdrzHoUArWd1wbQpq2maOtVFlZ5hvwAKkGJQ/EmHT1f/tGu
+ oXgFYnn3jddWFDyC0tZV4KkCJM6oxU9HJgmmzrJl4wbcl0vJes6opN0fe+fgAMf9yKqKZNp3hQ
+ n6wYX8f3HQmt4vdobrGCYQ9KcERbV7/ip7P5Do0s1Vu7kHop/OZSXGNqC3vws7immbS7kZLX59
+ 9QDl/WREUVMCjvKYF29qP8rOmqKhxJTmLOAokVZYpGoUDTLOHYZ5lgj2j6mcc1vy+h5lLQLBYN
+ fvOGZvVo2HcZEyuS8E2MzW1ak1z4dL+jhSUQU9q2uJTDP4kg==
+Received-SPF: pass client-ip=106.153.227.39;
+ envelope-from=yoshinori.sato@nifty.com; helo=mta-snd-w07.mail.nifty.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -107,110 +71,71 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 13, 2026 at 05:47:35PM +0800, Yifan Wang wrote:
-> From: Chao Liu <chao.liu@processmission.com>
-> 
-> The Rock 5B machine runs a vendor U-Boot and Linux that read the UART
-> status register to check the transmitter and FIFO state. Implement the
-> register.
-> 
-> Signed-off-by: Chao Liu <chao.liu@processmission.com>
-> Signed-off-by: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
+On Fri, 27 Nov 2026 08:35:58 +0900,
+Philippe Mathieu-Daud=E9 wrote:
+>=20
+> TranslationBlock::flags and TCGTBCPUState::flags are now
+> 64-bit, use matching types for the values derived from them.
+>=20
+> Signed-off-by: Philippe Mathieu-Daud=E9 <philmd@oss.qualcomm.com>
 > ---
->  hw/char/dw8250.c | 43 +++++++++++++++++++++++++++++++++++++++++++
->  1 file changed, 43 insertions(+)
-> 
-> diff --git a/hw/char/dw8250.c b/hw/char/dw8250.c
-> index 50baeae62c..4f9a8ea989 100644
-> --- a/hw/char/dw8250.c
-> +++ b/hw/char/dw8250.c
-> @@ -6,6 +6,7 @@
->   */
->  
->  #include "qemu/osdep.h"
-> +#include "qemu/bitops.h"
->  #include "qemu/log.h"
->  #include "qapi/error.h"
->  #include "hw/char/dw8250.h"
-> @@ -14,20 +15,62 @@
->  
->  #define DW_UART_REGION_SIZE 0x100
->  
-> +#define DW_UART_USR   (0x7C >> 2) /* UART Status Register */
->  #define DW_UART_RE_EN (0xB4 >> 2) /* Receiver Output Enable Register */
->  #define DW_UART_DLF   (0xC0 >> 2) /* Divisor Latch Fraction Register */
->  #define DW_UART_CPR   (0xF4 >> 2) /* Component Parameter Register */
->  #define DW_UART_UCV   (0xF8 >> 2) /* UART Component Version */
->  #define DW_UART_CTR   (0xFC >> 2) /* Component Type Register */
->  
-> +/* UART Status Register bits */
-> +#define DW_UART_USR_BUSY BIT(0) /* UART busy */
-> +#define DW_UART_USR_TFNF BIT(1) /* Transmit FIFO not full */
-> +#define DW_UART_USR_TFE  BIT(2) /* Transmit FIFO empty */
-> +#define DW_UART_USR_RFNE BIT(3) /* Receive FIFO not empty */
-> +#define DW_UART_USR_RFF  BIT(4) /* Receive FIFO full */
-> +
-> +/* FIFO Control Register bits */
-> +#define DW_UART_FCR_FIFO_EN BIT(0) /* FIFO enable */
-> +
-> +/* Line Status Register bits */
-> +#define DW_UART_LSR_DR   BIT(0) /* Receiver data ready */
-> +#define DW_UART_LSR_THRE BIT(5) /* Transmitter holding register empty */
-> +#define DW_UART_LSR_TEMT BIT(6) /* Transmitter empty */
-
-Aren't these standard 16550A register bits already defined in
-hw/char/serial.c?
-
-Regards,
-Kuan-Wei
-
-> +
->  #define DW_UART_UCV_VALUE 0x3332332A /* "323*" -> v3.23a */
->  #define DW_UART_CTR_VALUE 0x44570110 /* "DW" */
->  
->  static uint64_t dw8250_ext_read(void *opaque, hwaddr addr, unsigned int size)
+>  target/sh4/cpu.c       | 2 +-
+>  target/sh4/translate.c | 4 ++--
+>  2 files changed, 3 insertions(+), 3 deletions(-)
+>=20
+> diff --git a/target/sh4/cpu.c b/target/sh4/cpu.c
+> index 17731935779e..90e3e4d52b82 100644
+> --- a/target/sh4/cpu.c
+> +++ b/target/sh4/cpu.c
+> @@ -47,7 +47,7 @@ static vaddr superh_cpu_get_pc(CPUState *cs)
+>  static TCGTBCPUState superh_get_tb_cpu_state(CPUState *cs)
 >  {
->      DW8250State *s = opaque;
-> +    SerialState *serial = &s->serial_mm.serial;
->  
->      switch (addr >> s->regshift) {
-> +    case DW_UART_USR: {
-> +        bool fifo_enabled = serial->fcr & DW_UART_FCR_FIFO_EN;
-> +        bool thr_empty = serial->lsr & DW_UART_LSR_THRE;
-> +        bool tx_idle = serial->lsr & DW_UART_LSR_TEMT;
-> +        bool rx_ready = serial->lsr & DW_UART_LSR_DR;
-> +        bool tx_empty;
-> +        bool tx_full;
-> +        bool rx_full;
-> +
-> +        if (fifo_enabled) {
-> +            tx_empty = fifo8_is_empty(&serial->xmit_fifo);
-> +            tx_full = fifo8_is_full(&serial->xmit_fifo);
-> +            rx_full = fifo8_is_full(&serial->recv_fifo);
-> +        } else {
-> +            tx_empty = thr_empty;
-> +            tx_full = !thr_empty;
-> +            rx_full = rx_ready;
-> +        }
-> +
-> +        return (!tx_idle ? DW_UART_USR_BUSY : 0) |
-> +               (!tx_full ? DW_UART_USR_TFNF : 0) |
-> +               (tx_empty ? DW_UART_USR_TFE : 0) |
-> +               (rx_ready ? DW_UART_USR_RFNE : 0) |
-> +               (rx_full ? DW_UART_USR_RFF : 0);
-> +    }
->      case DW_UART_UCV:
->          return DW_UART_UCV_VALUE;
->      case DW_UART_CPR:
-> -- 
-> 2.53.0
-> 
+>      CPUSH4State *env =3D cpu_env(cs);
+> -    uint32_t flags;
+> +    uint64_t flags;
+> =20
+>      flags =3D env->flags
+>              | (env->fpscr & TB_FLAG_FPSCR_MASK)
+> diff --git a/target/sh4/translate.c b/target/sh4/translate.c
+> index 5729a757f191..0f43a5dced14 100644
+> --- a/target/sh4/translate.c
+> +++ b/target/sh4/translate.c
+> @@ -36,7 +36,7 @@
+>  typedef struct DisasContext {
+>      DisasContextBase base;
+> =20
+> -    uint32_t tbflags;  /* should stay unmodified during the TB translati=
+on */
+> +    uint64_t tbflags;  /* should stay unmodified during the TB translati=
+on */
+>      uint32_t envflags; /* should stay in sync with env->flags using TCG =
+ops */
+>      int memidx;
+>      int gbank;
+> @@ -2177,7 +2177,7 @@ static void decode_gusa(DisasContext *ctx, CPUSH4St=
+ate *env)
+>  static void sh4_tr_init_disas_context(DisasContextBase *dcbase, CPUState=
+ *cs)
+>  {
+>      DisasContext *ctx =3D container_of(dcbase, DisasContext, base);
+> -    uint32_t tbflags;
+> +    uint64_t tbflags;
+>      int bound;
+> =20
+>      ctx->tbflags =3D tbflags =3D ctx->base.tb->flags;
+> --=20
+> 2.55.0
+>=20
+
+Reviewed-by: Yoshinori Sato <yoshinori.sato@nifty.com>
+
+--=20
+Yosinori Sato
 
