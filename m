@@ -1,32 +1,32 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72CA5606A31C
-	for <qemu-devel@archiver.kernel.org>; Sat, 28 Nov 2026 19:46:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE54C606A31C
+	for <qemu-devel@archiver.kernel.org>; Sat, 28 Nov 2026 19:46:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=OmAJphwY
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=jtLQYK3T
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xXOKl-00068u-1o; Sat, 28 Nov 2026 14:43:43 -0500
+	id 1xXOKk-00067x-HT; Sat, 28 Nov 2026 14:43:42 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <w-yf22@mails.tsinghua.edu.cn>)
- id 1xXOKS-0005Od-1l; Sat, 28 Nov 2026 14:43:24 -0500
+ id 1xXOKR-0005OW-HR; Sat, 28 Nov 2026 14:43:24 -0500
 Received: from smtp46.tsinghua.edu.cn ([101.6.4.70] helo=tsinghua.edu.cn)
  by eggs.gnu.org with esmtp (Exim 4.90_1)
  (envelope-from <w-yf22@mails.tsinghua.edu.cn>)
- id 1xXOKP-0001db-4e; Sat, 28 Nov 2026 14:43:23 -0500
+ id 1xXOKM-0001T8-Ri; Sat, 28 Nov 2026 14:43:23 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
  Date:Message-ID:In-Reply-To:References:MIME-Version:
- Content-Transfer-Encoding; bh=XRM7ZTivcOgu0OCn4Sr4E0B/sknylFmGtW
- 6WZO+Fs9A=; b=OmAJphwYMH3DPA7JucU9WvRt0Evp0iYoHhu4FZCF+teSTCCbu/
- dKqKUHZNE3w/42OQyc+y3QPzJsT8VRQUbP43VYUrNxva/CEg/GyfQjTOBZBjvo1h
- BhQLwD3vr5UyPasGTpgNdjEBtlLQ8LrybfOgUgQCrqOYKQ2AIRBE5SL8Y=
+ Content-Transfer-Encoding; bh=5eKKXHgCJexrZ81Avnf3Ovjqq79uNqpk8D
+ f5WXPnTtw=; b=jtLQYK3Txhd5WIGOFE937GzhNWw3c3zo75EYlr6iqpOIsjknw0
+ LpniHbQ5cvqM2fDDENlJOvbliGWPVIAd3PNiU41vZ0y8wKYX82p6BHujRhwmz9eG
+ 3C0oTu8TaAvFCSxMi8L/oSC5l77j0aZHgWvgaMkMzZ6VtKYVb5e/W2aik=
 Received: from ubuntu (unknown [183.173.19.62])
- by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S18;
- Sun, 29 Nov 2026 03:43:16 +0800 (CST)
+ by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S15;
+ Sun, 29 Nov 2026 03:43:14 +0800 (CST)
 From: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 To: qemu-devel@nongnu.org
 Cc: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>, qemu-arm@nongnu.org,
@@ -40,34 +40,34 @@ Cc: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>, qemu-arm@nongnu.org,
  Chao Liu <chao.liu@processmission.com>,
  "Michael S. Tsirkin" <mst@redhat.com>, bin.meng@processmission.com,
  tangtao1634@phytium.com.cn
-Subject: [PATCH v2 16/20] hw/arm: add Radxa ROCK 5B board
-Date: Sun, 29 Nov 2026 03:42:55 +0800
-Message-ID: <b6fb59f666fb545ddeda159eb2aefa3550cfa8c1.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
+Subject: [PATCH v2 13/20] hw/ssi: add the Rockchip SPI flash controller
+Date: Sun, 29 Nov 2026 03:42:52 +0800
+Message-ID: <366f06b2f4be851672562a79b8434b7f9ecdc3fd.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 References: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: ywQGZQCXUwHGLgtrS1lmAg--.25996S18
-X-Coremail-Antispam: 1UD129KBjvJXoW3Xw1ktrWUXFWDGr15ur47twb_yoW3ZFy8pF
- 15C3s7WrZ7WF4a9w4fXFyj9a15Xw4v9a4jqr1fu3sYyF9rtr1j9r48t34Fka9rWr4qya15
- CrZ3Xr1Sq3W5XaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDU0xBIdaVrnRJUUUHq14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
- rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_JF0E3s1l82xGYI
- kIc2x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2
- z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr1j6F
- 4UJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v26F4U
- JVW0owAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFc
- xC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7VC2z280aVAFwI0_Jr0_
- Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2
- IErcIFxwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVW8ZVWrXwCY02Avz4vE
- 14v_WwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14
- v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_GFv_WrylIxkG
- c2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVW8JVW5JwCI42IY6xIIjxv20xvEc7CjxVAFwI
- 0_Gr1j6F4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_
- Cr1lIxAIcVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x0pR0_M
- -UUUUU=
+X-CM-TRANSID: ywQGZQCXUwHGLgtrS1lmAg--.25996S15
+X-Coremail-Antispam: 1UD129KBjvAXoW3ZrWftr13trWkKF1fCw43trb_yoW8ArW3Xo
+ Wq9F45Xry8Kw4xAry0v3yI9r4xWwnrKr4kCa18uF4jva18ArnrXan8G3yY9a1rAr15tF9x
+ JF4vy393Ja4kZryxn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+ AaLaJ3UjIYCTnIWjp_UUUOK7AC8VAFwI0_Wr0E3s1l1xkIjI8I6I8E6xAIw20EY4v20xva
+ j40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l82xGYIkIc2x26280x7IE14v26r126s0DM28Irc
+ Ia0xkI8VCY1x0267AKxVW5JVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l
+ 84ACjcxK6xIIjxv20xvE14v26r4j6ryUM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJV
+ WxJr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AKxVW8
+ Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrV
+ ACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E87Iv67AKxVWU
+ JVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5c
+ I20VAGYxC7M4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS14v26r4a6rW5MxkIecxE
+ wVAFwVWrMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrV
+ AFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVW8ZVWrXwCI
+ c40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r4j6ryUMIIF0xvE2Ix0cI8IcVCY1x0267
+ AKxVW8Jr0_Cr1UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8
+ JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZEXa7sR_
+ VWlPUUUUU==
 X-CM-SenderInfo: fzn1wj2s6ptxtovo32xlqjx3vdohv3gofq/
 Received-SPF: pass client-ip=101.6.4.70;
  envelope-from=w-yf22@mails.tsinghua.edu.cn; helo=tsinghua.edu.cn
@@ -97,266 +97,610 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Chao Liu <chao.liu@processmission.com>
 
-Add initial support for the Radxa ROCK 5B board, which uses the RK3588
-SoC and 128 MiB to 16 GiB of DRAM. Support direct Linux booting.
+Add a model of the Rockchip SPI flash controller. The ROCK 5B boots
+U-Boot proper from the SPI NOR through this controller, so it is needed
+for firmware booting.
 
-The first -serial option drives UART2, the debug console on the ROCK 5B
-header. Further -serial options connect to UART1 and UART3 through UART9
-in that order.
+The model implements command, address and dummy phases, PIO and DMA
+data transfers, completion and error interrupts, interrupt masking and
+clearing, and controller reset.
 
 Signed-off-by: Chao Liu <chao.liu@processmission.com>
 Signed-off-by: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 ---
- MAINTAINERS        |   1 +
- hw/arm/Kconfig     |   6 ++
- hw/arm/meson.build |   1 +
- hw/arm/rock-5b.c   | 200 +++++++++++++++++++++++++++++++++++++++++++++
- 4 files changed, 208 insertions(+)
- create mode 100644 hw/arm/rock-5b.c
+ MAINTAINERS             |   1 +
+ hw/arm/Kconfig          |   1 +
+ hw/arm/rk3588.c         |  29 ++-
+ hw/ssi/Kconfig          |   5 +
+ hw/ssi/meson.build      |   1 +
+ hw/ssi/rockchip_sfc.c   | 439 ++++++++++++++++++++++++++++++++++++++++
+ include/hw/arm/rk3588.h |   1 +
+ 7 files changed, 475 insertions(+), 2 deletions(-)
+ create mode 100644 hw/ssi/rockchip_sfc.c
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index f0dac01ebd..e5360538ec 100644
+index bcbaa090e8..200d827112 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -1065,6 +1065,7 @@ M: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
- L: qemu-arm@nongnu.org
- S: Maintained
+@@ -1067,6 +1067,7 @@ S: Maintained
  F: hw/arm/rk3588.c
-+F: hw/arm/rock-5b.c
  F: hw/misc/rockchip_cru.c
  F: hw/misc/rockchip_otp.c
- F: hw/misc/rk3588-scmci.c
++F: hw/ssi/rockchip_sfc.c
+ F: hw/timer/rockchip-hptimer.c
+ F: include/hw/arm/rk3588.h
+ F: include/hw/timer/rockchip-hptimer.h
 diff --git a/hw/arm/Kconfig b/hw/arm/Kconfig
-index eaa55eae29..40f7de823c 100644
+index 902c4ba377..eaa55eae29 100644
 --- a/hw/arm/Kconfig
 +++ b/hw/arm/Kconfig
-@@ -783,3 +783,9 @@ config RK3588
+@@ -781,4 +781,5 @@ config RK3588
+     select CPU_CLUSTER
+     select DW8250
      select REGISTER
-     select ROCKCHIP_SFC
++    select ROCKCHIP_SFC
      select UNIMP
+diff --git a/hw/arm/rk3588.c b/hw/arm/rk3588.c
+index acd9149933..2319c54c76 100644
+--- a/hw/arm/rk3588.c
++++ b/hw/arm/rk3588.c
+@@ -29,7 +29,7 @@
+ #define RK3588_MPIDR_AFF0_PER_AFF1   (1)
+ 
+ #define RK3588_CNTFRQ                24000000
+-
++#define RK3588_SFC_SPI               206
+ #define RK3588_GIC_NUM_IRQS          512
+ 
+ /* UART1-UART9 are modeled; UART0 in the PMU power domain is unimplemented. */
+@@ -43,6 +43,7 @@ enum {
+     RK3588_DEV_GIC_REDIST,
+     RK3588_DEV_CRU,
+     RK3588_DEV_OTP,
++    RK3588_DEV_SFC,
+     RK3588_DEV_UART1,
+     RK3588_DEV_UART2,
+     RK3588_DEV_UART3,
+@@ -60,6 +61,7 @@ static const MemMapEntry rk3588_memmap[] = {
+     [RK3588_DEV_GIC_REDIST] = { 0xfe680000, 0x00100000 },
+     [RK3588_DEV_CRU]        = { 0xfd7c0000, 0x0005c000 },
+     [RK3588_DEV_OTP]        = { 0xfecc0000, 0x00000400 },
++    [RK3588_DEV_SFC]        = { 0xfe2b0000, 0x00004000 },
+     [RK3588_DEV_UART1]      = { 0xfeb40000, 0x00010000 },
+     [RK3588_DEV_UART2]      = { 0xfeb50000, 0x00010000 },
+     [RK3588_DEV_UART3]      = { 0xfeb60000, 0x00010000 },
+@@ -96,7 +98,6 @@ static const UnimplementedDeviceConfig rk3588_unimpl_devices[] = {
+     RK3588_UNIMPLEMENTED("i2c0", 0xfd880000, 64 * KiB),
+     RK3588_UNIMPLEMENTED("gpio0", 0xfd8a0000, 64 * KiB),
+     RK3588_UNIMPLEMENTED("pwm0", 0xfd8b0000, 64 * KiB),
+-    RK3588_UNIMPLEMENTED("fspi", 0xfe2b0000, 64 * KiB),
+     RK3588_UNIMPLEMENTED("sdmmc", 0xfe2c0000, 64 * KiB),
+     RK3588_UNIMPLEMENTED("sdio", 0xfe2d0000, 64 * KiB),
+     RK3588_UNIMPLEMENTED("emmc", 0xfe2e0000, 64 * KiB),
+@@ -233,6 +234,25 @@ static bool rk3588_soc_create_otp(RK3588SoCState *s, Error **errp)
+     return true;
+ }
+ 
++static bool rk3588_soc_create_sfc(RK3588SoCState *s, Error **errp)
++{
++    SysBusDevice *sfc = SYS_BUS_DEVICE(s->sfc);
 +
-+config ROCK5B
++    object_property_set_link(OBJECT(s->sfc), "dma-memory",
++                             OBJECT(s->memory), &error_abort);
++    if (!sysbus_realize(sfc, errp)) {
++        return false;
++    }
++
++    memory_region_add_subregion(s->memory,
++        rk3588_memmap[RK3588_DEV_SFC].base,
++        sysbus_mmio_get_region(sfc, 0));
++    sysbus_connect_irq(sfc, 0,
++                       qdev_get_gpio_in(DEVICE(&s->gic), RK3588_SFC_SPI));
++
++    return true;
++}
++
+ static bool rk3588_soc_create_uart(RK3588SoCState *s, Error **errp)
+ {
+     for (unsigned int i = RK3588_FIRST_UART; i < RK3588_NUM_UARTS; i++) {
+@@ -308,6 +328,7 @@ static void rk3588_soc_realize(DeviceState *dev, Error **errp)
+     if (!rk3588_soc_create_gic(s, errp) ||
+         !rk3588_soc_create_cru(s, errp) ||
+         !rk3588_soc_create_otp(s, errp) ||
++        !rk3588_soc_create_sfc(s, errp) ||
+         !rk3588_soc_create_uart(s, errp) ||
+         !rk3588_soc_create_hptimer(s, errp)) {
+         return;
+@@ -363,6 +384,10 @@ static void rk3588_soc_instance_init(Object *obj)
+     object_property_add_child(obj, "otp", OBJECT(s->otp));
+     object_unref(OBJECT(s->otp));
+ 
++    s->sfc = qdev_new("rockchip-sfc");
++    object_property_add_child(obj, "sfc", OBJECT(s->sfc));
++    object_unref(OBJECT(s->sfc));
++
+     s->hptimer = qdev_new(TYPE_ROCKCHIP_HPTIMER);
+     object_property_add_child(obj, "hptimer", OBJECT(s->hptimer));
+     object_unref(OBJECT(s->hptimer));
+diff --git a/hw/ssi/Kconfig b/hw/ssi/Kconfig
+index d477d20e9b..5735b422c9 100644
+--- a/hw/ssi/Kconfig
++++ b/hw/ssi/Kconfig
+@@ -36,3 +36,8 @@ config ALLWINNER_A10_SPI
+ config IMX_SPI
+     bool
+     select SSI
++
++config ROCKCHIP_SFC
 +    bool
-+    default y
-+    depends on TCG && AARCH64
-+    select RK3588
-diff --git a/hw/arm/meson.build b/hw/arm/meson.build
-index 70c835814f..9af1e01037 100644
---- a/hw/arm/meson.build
-+++ b/hw/arm/meson.build
-@@ -121,5 +121,6 @@ arm_common_ss.add(when: ['CONFIG_AXIADO_EVK', 'TARGET_AARCH64'], if_true: files(
- arm_common_ss.add(files('boot.c'))
- 
- arm_common_ss.add(when: 'CONFIG_RK3588', if_true: files('rk3588.c'))
-+arm_common_ss.add(when: 'CONFIG_ROCK5B', if_true: files('rock-5b.c'))
- 
- hw_common_arch += {'arm': arm_common_ss}
-diff --git a/hw/arm/rock-5b.c b/hw/arm/rock-5b.c
++    select REGISTER
++    select SSI
+diff --git a/hw/ssi/meson.build b/hw/ssi/meson.build
+index f334e48e2f..701ae09ed2 100644
+--- a/hw/ssi/meson.build
++++ b/hw/ssi/meson.build
+@@ -13,3 +13,4 @@ system_ss.add(when: 'CONFIG_IMX_SPI', if_true: files('imx_spi.c'))
+ system_ss.add(when: 'CONFIG_IBEX', if_true: files('ibex_spi_host.c'))
+ system_ss.add(when: 'CONFIG_BCM2835_SPI', if_true: files('bcm2835_spi.c'))
+ system_ss.add(when: 'CONFIG_PNV_SPI', if_true: files('pnv_spi.c'))
++system_ss.add(when: 'CONFIG_ROCKCHIP_SFC', if_true: files('rockchip_sfc.c'))
+diff --git a/hw/ssi/rockchip_sfc.c b/hw/ssi/rockchip_sfc.c
 new file mode 100644
-index 0000000000..7906d53175
+index 0000000000..7960655e83
 --- /dev/null
-+++ b/hw/arm/rock-5b.c
-@@ -0,0 +1,200 @@
++++ b/hw/ssi/rockchip_sfc.c
+@@ -0,0 +1,439 @@
 +/*
-+ * Radxa ROCK 5B Board emulation
++ * Rockchip Serial Flash Controller
 + *
-+ * Copyright (C) 2026 Process Mission
++ * Copyright (c) 2026 Process Mission
 + *
 + * Authors:
 + *    Chao Liu <chao.liu@processmission.com>
 + *
 + * SPDX-License-Identifier: GPL-2.0-or-later
++ *
 + */
 +
 +#include "qemu/osdep.h"
-+#include "qemu/error-report.h"
++#include "qemu/bitops.h"
 +#include "qemu/module.h"
 +#include "qemu/units.h"
 +#include "qapi/error.h"
-+#include "hw/arm/boot.h"
-+#include "hw/arm/rk3588.h"
-+#include "hw/core/boards.h"
-+#include "hw/core/qdev-properties-system.h"
-+#include "system/address-spaces.h"
-+#include "system/device_tree.h"
-+#include "system/kvm.h"
-+#include "system/qtest.h"
-+#include "system/system.h"
++#include "hw/core/irq.h"
++#include "hw/core/qdev-properties.h"
++#include "hw/core/register.h"
++#include "hw/core/sysbus.h"
++#include "hw/ssi/ssi.h"
++#include "qom/object.h"
 +
-+#define TYPE_ROCK5B_MACHINE MACHINE_TYPE_NAME("rock-5b")
-+OBJECT_DECLARE_SIMPLE_TYPE(Rock5BMachineState, ROCK5B_MACHINE)
++#define TYPE_ROCKCHIP_SFC "rockchip-sfc"
++OBJECT_DECLARE_SIMPLE_TYPE(RockchipSFCState, ROCKCHIP_SFC)
 +
-+enum {
-+    ROCK5B_LOW_RAM,
-+    ROCK5B_HIGH_RAM,
++#define ROCKCHIP_SFC_MMIO_SIZE 0x4000
++#define ROCKCHIP_SFC_NUM_CS 2
++#define ROCKCHIP_SFC_NUM_REGS (0x10c / sizeof(uint32_t))
++
++struct RockchipSFCState {
++    SysBusDevice parent_obj;
++
++    RegisterInfo regs_info[ROCKCHIP_SFC_NUM_REGS];
++    uint32_t regs[ROCKCHIP_SFC_NUM_REGS];
++    MemoryRegion *dma_memory;
++    AddressSpace dma_as;
++    SSIBus *spi;
++    qemu_irq irq;
++    qemu_irq cs_lines[ROCKCHIP_SFC_NUM_CS];
++
++    uint32_t remaining;
++    uint8_t address_bytes;
++    uint8_t dummy_bytes;
++    uint8_t cs;
++    bool write;
++    bool pending;
++    bool started;
++    bool resetting;
 +};
 +
-+static const MemMapEntry rock5b_memmap[] = {
-+    [ROCK5B_LOW_RAM]  = { 0x000000000, 0x0f0000000 },
-+    [ROCK5B_HIGH_RAM] = { 0x100000000, 0x310000000 },
-+};
++REG32(CTRL, 0x000)
++REG32(IMR, 0x004)
++REG32(ICLR, 0x008)
++REG32(FTLR, 0x00c)
++REG32(RCVR, 0x010)
++REG32(AX, 0x014)
++REG32(ABIT, 0x018)
++REG32(ISR, 0x01c)
++REG32(FSR, 0x020)
++REG32(SR, 0x024)
++REG32(RISR, 0x028)
++REG32(VER, 0x02c)
++REG32(DLL_CTRL0, 0x03c)
++REG32(DMA_TRIGGER, 0x080)
++REG32(DMA_ADDR, 0x084)
++REG32(LEN_CTRL, 0x088)
++REG32(LEN_EXT, 0x08c)
++REG32(CMD, 0x100)
++REG32(ADDR, 0x104)
++REG32(DATA, 0x108)
 +
-+/* Match the low-memory reservation made by Rockchip U-Boot for BL31. */
-+#define ROCK5B_FIRMWARE_RESERVED_SIZE (2 * MiB)
-+/* UART2 drives the board's debug header. */
-+#define ROCK5B_CONSOLE_UART 2
++#define SFC_INT_FINISH   BIT(4)
++#define SFC_INT_BUS_ERR  BIT(5)
++#define SFC_INT_NSPI_ERR BIT(6)
++#define SFC_INT_DMA      BIT(7)
++#define SFC_MAX_LENGTH  (32 * MiB)
++#define SFC_LEN_CTRL_TRB_SEL BIT(0)
 +
-+struct Rock5BMachineState {
-+    MachineState parent_obj;
-+
-+    RK3588SoCState soc;
-+    MemoryRegion low_ram;
-+    MemoryRegion high_ram;
-+    uint64_t low_ram_size;
-+    uint64_t high_ram_size;
-+    struct arm_boot_info binfo;
-+};
-+
-+/*
-+ * The first -serial option drives the debug console; further options
-+ * connect to the remaining UARTs in index order.
-+ */
-+static void rock5b_connect_serial(Rock5BMachineState *s)
++static void rockchip_sfc_update_irq(RockchipSFCState *s)
 +{
-+    unsigned int hd = 1;
-+
-+    /* UART0 in the PMU power domain is not modeled. */
-+    for (unsigned int i = 1; i < RK3588_NUM_UARTS; i++) {
-+        g_autofree char *prop = g_strdup_printf("uart%u-chardev", i);
-+
-+        qdev_prop_set_chr(DEVICE(&s->soc), prop,
-+                          serial_hd(i == ROCK5B_CONSOLE_UART ? 0 : hd++));
-+    }
++    qemu_set_irq(s->irq, (s->regs[R_RISR] & ~s->regs[R_IMR]) != 0);
 +}
 +
-+/*
-+ * arm_load_dtb() replaces the memory nodes with a single node for low RAM;
-+ * add the RAM above the peripheral hole.
-+ */
-+static void rock5b_modify_dtb(const struct arm_boot_info *binfo, void *fdt)
++static void rockchip_sfc_end(RockchipSFCState *s)
 +{
-+    const Rock5BMachineState *s = container_of(binfo, Rock5BMachineState,
-+                                               binfo);
-+    hwaddr base = rock5b_memmap[ROCK5B_HIGH_RAM].base;
-+    g_autofree char *node = NULL;
-+    uint32_t acells, scells;
++    if (s->started) {
++        qemu_irq_raise(s->cs_lines[s->cs]);
++    }
++    s->pending = false;
++    s->started = false;
++    s->remaining = 0;
++}
 +
-+    if (!s->high_ram_size) {
++static void rockchip_sfc_complete(RockchipSFCState *s, uint32_t status)
++{
++    rockchip_sfc_end(s);
++    s->regs[R_RISR] |= status;
++    rockchip_sfc_update_irq(s);
++}
++
++static void rockchip_sfc_begin(RockchipSFCState *s)
++{
++    if (!s->pending || s->started) {
 +        return;
 +    }
 +
-+    acells = qemu_fdt_getprop_cell(fdt, "/", "#address-cells", NULL,
-+                                   &error_fatal);
-+    scells = qemu_fdt_getprop_cell(fdt, "/", "#size-cells", NULL,
-+                                   &error_fatal);
-+    node = g_strdup_printf("/memory@%" HWADDR_PRIx, base);
-+    qemu_fdt_add_subnode(fdt, node);
-+    qemu_fdt_setprop_string(fdt, node, "device_type", "memory");
-+    if (qemu_fdt_setprop_sized_cells(fdt, node, "reg", acells, base,
-+                                     scells, s->high_ram_size) < 0) {
-+        error_report("rock-5b: device tree cells cannot describe RAM "
-+                     "above 4 GiB");
-+        exit(EXIT_FAILURE);
++    qemu_irq_lower(s->cs_lines[s->cs]);
++    s->started = true;
++    ssi_transfer(s->spi, s->regs[R_CMD] & 0xff);
++    for (int i = s->address_bytes - 1; i >= 0; i--) {
++        ssi_transfer(s->spi, (s->regs[R_ADDR] >> (8 * i)) & 0xff);
++    }
++    for (unsigned int i = 0; i < s->dummy_bytes; i++) {
++        ssi_transfer(s->spi, 0);
++    }
++    if (!s->remaining) {
++        rockchip_sfc_complete(s, SFC_INT_FINISH);
 +    }
 +}
 +
-+/*
-+ * arm_load_kernel() enters Linux at EL2, keeps the SMC PSCI conduit and
-+ * registers the CPU reset handlers.
-+ */
-+static void rock5b_direct_boot(Rock5BMachineState *s)
++static void rockchip_sfc_command(RockchipSFCState *s, uint32_t value)
 +{
-+    s->binfo.ram_size = s->low_ram_size - ROCK5B_FIRMWARE_RESERVED_SIZE;
-+    s->binfo.loader_start = ROCK5B_FIRMWARE_RESERVED_SIZE;
-+    s->binfo.board_id = -1;
-+    s->binfo.psci_conduit = QEMU_PSCI_CONDUIT_SMC;
-+    s->binfo.modify_dtb = rock5b_modify_dtb;
-+    arm_load_kernel(&s->soc.cpu[0], MACHINE(s), &s->binfo);
-+}
++    unsigned int address_mode = (value >> 14) & 3;
++    unsigned int dummy_cycles = (value >> 8) & 0xf;
++    unsigned int address_width = 1 << ((s->regs[R_CTRL] >> 10) & 3);
++    uint32_t len;
 +
-+static void rock5b_init(MachineState *ms)
-+{
-+    Rock5BMachineState *s = ROCK5B_MACHINE(ms);
-+
-+    if (ms->ram_size < 128 * MiB || ms->ram_size > 16 * GiB) {
-+        error_report("rock-5b: memory size must be between "
-+                     "128 MiB and 16 GiB");
-+        exit(EXIT_FAILURE);
++    if (s->regs[R_LEN_CTRL] & SFC_LEN_CTRL_TRB_SEL) {
++        len = s->regs[R_LEN_EXT];
++    } else {
++        /* Normal mode: transfer bytes are in CMD[29:16]. */
++        len = (value >> 16) & 0x3fff;
 +    }
 +
-+    if (kvm_enabled()) {
-+        error_report("rock-5b: KVM is not supported");
-+        exit(EXIT_FAILURE);
++    rockchip_sfc_end(s);
++    s->cs = value >> 30;
++    if (s->cs >= ROCKCHIP_SFC_NUM_CS || len > SFC_MAX_LENGTH) {
++        rockchip_sfc_complete(s, SFC_INT_NSPI_ERR);
++        return;
 +    }
 +
-+    if (ms->firmware) {
-+        error_report("rock-5b: -bios is not supported");
-+        exit(EXIT_FAILURE);
-+    }
-+    if (ms->kernel_filename) {
-+        if (!ms->dtb) {
-+            error_report("rock-5b: direct Linux boot requires -dtb");
-+            exit(EXIT_FAILURE);
++    switch (address_mode) {
++    case 1:
++        s->address_bytes = 3;
++        break;
++    case 2:
++        s->address_bytes = 4;
++        break;
++    case 3:
++        if ((s->regs[R_ABIT] & 7) != 7) {
++            rockchip_sfc_complete(s, SFC_INT_NSPI_ERR);
++            return;
 +        }
-+    } else if (!qtest_enabled()) {
-+        error_report("rock-5b: supply a Linux kernel with -kernel");
-+        exit(EXIT_FAILURE);
++        s->address_bytes = ((s->regs[R_ABIT] & 31) + 1) / 8;
++        break;
++    default:
++        s->address_bytes = 0;
++        break;
 +    }
-+
-+    /* Initialize the SoC object. */
-+    object_initialize_child(OBJECT(s), "soc", &s->soc, TYPE_RK3588_SOC);
-+    object_property_set_link(OBJECT(&s->soc), "memory",
-+                             OBJECT(get_system_memory()), &error_abort);
-+    rock5b_connect_serial(s);
-+    qdev_realize(DEVICE(&s->soc), NULL, &error_fatal);
-+
-+    s->low_ram_size = MIN(ms->ram_size,
-+                          rock5b_memmap[ROCK5B_LOW_RAM].size);
-+    s->high_ram_size = ms->ram_size - s->low_ram_size;
-+    memory_region_init_alias(&s->low_ram, OBJECT(s), "rock-5b.low-ram",
-+                             ms->ram, 0, s->low_ram_size);
-+    memory_region_add_subregion(get_system_memory(),
-+                                rock5b_memmap[ROCK5B_LOW_RAM].base,
-+                                &s->low_ram);
-+    if (s->high_ram_size) {
-+        memory_region_init_alias(&s->high_ram, OBJECT(s),
-+                                 "rock-5b.high-ram", ms->ram,
-+                                 s->low_ram_size, s->high_ram_size);
-+        memory_region_add_subregion(get_system_memory(),
-+                                    rock5b_memmap[ROCK5B_HIGH_RAM].base,
-+                                    &s->high_ram);
++    s->dummy_bytes = DIV_ROUND_UP(dummy_cycles * address_width, 8);
++    s->write = (value >> 12) & 1;
++    s->remaining = len;
++    s->pending = true;
++    if (!s->address_bytes) {
++        rockchip_sfc_begin(s);
 +    }
-+
-+    rock5b_direct_boot(s);
 +}
 +
-+static void rock5b_class_init(ObjectClass *oc, const void *data)
++static uint32_t rockchip_sfc_read_data(RockchipSFCState *s)
 +{
-+    MachineClass *mc = MACHINE_CLASS(oc);
++    uint32_t value = 0;
++    unsigned int count;
 +
-+    mc->desc = "Radxa ROCK 5B";
-+    mc->init = rock5b_init;
-+    mc->default_ram_size = 2 * GiB;
-+    mc->default_ram_id = "rock-5b.ram";
-+    mc->min_cpus = RK3588_NUM_CPUS;
-+    mc->default_cpus = RK3588_NUM_CPUS;
-+    mc->max_cpus = RK3588_NUM_CPUS;
-+    mc->default_cpu_type = ARM_CPU_TYPE_NAME("cortex-a55");
++    if (!s->started || s->write) {
++        return 0;
++    }
++    count = MIN(4, s->remaining);
++    for (unsigned int i = 0; i < count; i++) {
++        value |= (uint32_t)ssi_transfer(s->spi, 0) << (i * 8);
++    }
++    s->remaining -= count;
++    if (!s->remaining) {
++        rockchip_sfc_complete(s, SFC_INT_FINISH);
++    }
++    return value;
 +}
 +
-+static const TypeInfo rock5b_typeinfo = {
-+    .name = TYPE_ROCK5B_MACHINE,
-+    .parent = TYPE_MACHINE,
-+    .instance_size = sizeof(Rock5BMachineState),
-+    .class_init = rock5b_class_init,
++static void rockchip_sfc_write_data(RockchipSFCState *s, uint32_t value)
++{
++    unsigned int count;
++
++    if (!s->started || !s->write) {
++        return;
++    }
++    count = MIN(4, s->remaining);
++    for (unsigned int i = 0; i < count; i++) {
++        ssi_transfer(s->spi, (value >> (i * 8)) & 0xff);
++    }
++    s->remaining -= count;
++    if (!s->remaining) {
++        rockchip_sfc_complete(s, SFC_INT_FINISH);
++    }
++}
++
++static void rockchip_sfc_dma(RockchipSFCState *s)
++{
++    uint8_t buffer[256];
++    hwaddr addr = s->regs[R_DMA_ADDR];
++    MemTxAttrs attrs = { .memory = true };
++
++    if (!s->started) {
++        rockchip_sfc_complete(s, SFC_INT_BUS_ERR);
++        return;
++    }
++
++    while (s->remaining) {
++        unsigned int count = MIN(sizeof(buffer), s->remaining);
++        MemTxResult result;
++
++        if (s->write) {
++            result = address_space_read(&s->dma_as, addr, attrs,
++                                        buffer, count);
++            if (result == MEMTX_OK) {
++                for (unsigned int i = 0; i < count; i++) {
++                    ssi_transfer(s->spi, buffer[i]);
++                }
++            }
++        } else {
++            for (unsigned int i = 0; i < count; i++) {
++                buffer[i] = ssi_transfer(s->spi, 0);
++            }
++            result = address_space_write(&s->dma_as, addr, attrs,
++                                         buffer, count);
++        }
++        if (result != MEMTX_OK) {
++            rockchip_sfc_complete(s, SFC_INT_BUS_ERR);
++            return;
++        }
++        s->remaining -= count;
++        addr += count;
++    }
++    rockchip_sfc_complete(s, SFC_INT_DMA | SFC_INT_FINISH);
++}
++
++static void rockchip_sfc_reset(DeviceState *dev)
++{
++    RockchipSFCState *s = ROCKCHIP_SFC(dev);
++
++    rockchip_sfc_end(s);
++    for (unsigned int i = 0; i < ROCKCHIP_SFC_NUM_CS; i++) {
++        qemu_irq_raise(s->cs_lines[i]);
++    }
++    s->resetting = true;
++    for (unsigned int i = 0; i < ARRAY_SIZE(s->regs_info); i++) {
++        register_reset(&s->regs_info[i]);
++    }
++    s->resetting = false;
++    s->cs = 0;
++    s->address_bytes = 0;
++    s->dummy_bytes = 0;
++    s->write = false;
++    rockchip_sfc_update_irq(s);
++}
++
++static uint64_t rockchip_sfc_status_read(RegisterInfo *reg, uint64_t value)
++{
++    RockchipSFCState *s = ROCKCHIP_SFC(reg->opaque);
++
++    switch (reg->access->addr) {
++    case A_ISR:
++        return s->regs[R_RISR] & ~s->regs[R_IMR];
++    case A_FSR:
++        if (s->started && !s->write && s->remaining) {
++            return (31 << 8) | BIT(1) |
++                   (MIN(DIV_ROUND_UP(s->remaining, 4), 31) << 16);
++        }
++        return (31 << 8) | BIT(1) | BIT(2);
++    case A_SR:
++        return s->pending ? 1 : 0;
++    case A_DATA:
++        return rockchip_sfc_read_data(s);
++    default:
++        g_assert_not_reached();
++    }
++}
++
++static void rockchip_sfc_register_write(RegisterInfo *reg, uint64_t value)
++{
++    RockchipSFCState *s = ROCKCHIP_SFC(reg->opaque);
++
++    if (s->resetting) {
++        return;
++    }
++
++    switch (reg->access->addr) {
++    case A_IMR:
++        rockchip_sfc_update_irq(s);
++        break;
++    case A_ICLR:
++        s->regs[R_RISR] &= ~value;
++        s->regs[R_ICLR] = 0;
++        rockchip_sfc_update_irq(s);
++        break;
++    case A_RCVR:
++        if (value & 1) {
++            rockchip_sfc_end(s);
++            s->regs[R_RISR] = 0;
++            rockchip_sfc_update_irq(s);
++        }
++        s->regs[R_RCVR] = 0;
++        break;
++    case A_DMA_TRIGGER:
++        if (value & 1) {
++            rockchip_sfc_dma(s);
++        }
++        s->regs[R_DMA_TRIGGER] = 0;
++        break;
++    case A_CMD:
++        rockchip_sfc_command(s, value);
++        break;
++    case A_ADDR:
++        rockchip_sfc_begin(s);
++        break;
++    case A_DATA:
++        rockchip_sfc_write_data(s, value);
++        break;
++    default:
++        g_assert_not_reached();
++    }
++}
++
++static const RegisterAccessInfo rockchip_sfc_regs[] = {
++    { .name = "CTRL", .addr = A_CTRL },
++    { .name = "IMR", .addr = A_IMR, .reset = UINT32_MAX,
++      .post_write = rockchip_sfc_register_write },
++    { .name = "ICLR", .addr = A_ICLR,
++      .post_write = rockchip_sfc_register_write },
++    { .name = "FTLR", .addr = A_FTLR },
++    { .name = "RCVR", .addr = A_RCVR,
++      .post_write = rockchip_sfc_register_write },
++    { .name = "AX", .addr = A_AX },
++    { .name = "ABIT", .addr = A_ABIT },
++    { .name = "ISR", .addr = A_ISR, .ro = UINT32_MAX,
++      .post_read = rockchip_sfc_status_read },
++    { .name = "FSR", .addr = A_FSR, .ro = UINT32_MAX,
++      .post_read = rockchip_sfc_status_read },
++    { .name = "SR", .addr = A_SR, .ro = UINT32_MAX,
++      .post_read = rockchip_sfc_status_read },
++    { .name = "RISR", .addr = A_RISR, .ro = UINT32_MAX },
++    { .name = "VER", .addr = A_VER, .ro = UINT32_MAX, .reset = 4 },
++    { .name = "DLL_CTRL0", .addr = A_DLL_CTRL0 },
++    { .name = "DMA_TRIGGER", .addr = A_DMA_TRIGGER,
++      .post_write = rockchip_sfc_register_write },
++    { .name = "DMA_ADDR", .addr = A_DMA_ADDR },
++    { .name = "LEN_CTRL", .addr = A_LEN_CTRL },
++    { .name = "LEN_EXT", .addr = A_LEN_EXT },
++    { .name = "CMD", .addr = A_CMD,
++      .post_write = rockchip_sfc_register_write },
++    { .name = "ADDR", .addr = A_ADDR,
++      .post_write = rockchip_sfc_register_write },
++    { .name = "DATA", .addr = A_DATA,
++      .post_read = rockchip_sfc_status_read,
++      .post_write = rockchip_sfc_register_write },
 +};
 +
-+static void rock5b_register_types(void)
++static const MemoryRegionOps rockchip_sfc_ops = {
++    .read = register_read_memory,
++    .write = register_write_memory,
++    .endianness = DEVICE_LITTLE_ENDIAN,
++    .valid.min_access_size = 4,
++    .valid.max_access_size = 4,
++};
++
++static void rockchip_sfc_realize(DeviceState *dev, Error **errp)
 +{
-+    type_register_static(&rock5b_typeinfo);
++    RockchipSFCState *s = ROCKCHIP_SFC(dev);
++
++    if (!s->dma_memory) {
++        error_setg(errp, "rockchip-sfc: dma-memory link is required");
++        return;
++    }
++    address_space_init(&s->dma_as, s->dma_memory, TYPE_ROCKCHIP_SFC);
 +}
 +
-+type_init(rock5b_register_types)
++static void rockchip_sfc_unrealize(DeviceState *dev)
++{
++    RockchipSFCState *s = ROCKCHIP_SFC(dev);
++
++    address_space_destroy(&s->dma_as);
++}
++
++static void rockchip_sfc_init(Object *obj)
++{
++    RockchipSFCState *s = ROCKCHIP_SFC(obj);
++    SysBusDevice *sbd = SYS_BUS_DEVICE(obj);
++    RegisterInfoArray *reg_array;
++
++    s->spi = ssi_create_bus(DEVICE(obj), "spi");
++    qdev_init_gpio_out_named(DEVICE(obj), s->cs_lines, "cs",
++                             ROCKCHIP_SFC_NUM_CS);
++    sysbus_init_irq(sbd, &s->irq);
++    reg_array = register_init_block32(DEVICE(obj), rockchip_sfc_regs,
++                                     ARRAY_SIZE(rockchip_sfc_regs),
++                                     s->regs_info, s->regs, &rockchip_sfc_ops,
++                                     false, ROCKCHIP_SFC_MMIO_SIZE);
++    sysbus_init_mmio(sbd, &reg_array->mem);
++}
++
++static const Property rockchip_sfc_properties[] = {
++    DEFINE_PROP_LINK("dma-memory", RockchipSFCState, dma_memory,
++                     TYPE_MEMORY_REGION, MemoryRegion *),
++};
++
++static void rockchip_sfc_class_init(ObjectClass *oc, const void *data)
++{
++    DeviceClass *dc = DEVICE_CLASS(oc);
++
++    dc->realize = rockchip_sfc_realize;
++    dc->unrealize = rockchip_sfc_unrealize;
++    device_class_set_props(dc, rockchip_sfc_properties);
++    device_class_set_legacy_reset(dc, rockchip_sfc_reset);
++}
++
++static const TypeInfo rockchip_sfc_info = {
++    .name = TYPE_ROCKCHIP_SFC,
++    .parent = TYPE_SYS_BUS_DEVICE,
++    .instance_size = sizeof(RockchipSFCState),
++    .instance_init = rockchip_sfc_init,
++    .class_init = rockchip_sfc_class_init,
++};
++
++static void rockchip_sfc_register_types(void)
++{
++    type_register_static(&rockchip_sfc_info);
++}
++
++type_init(rockchip_sfc_register_types)
+diff --git a/include/hw/arm/rk3588.h b/include/hw/arm/rk3588.h
+index 1f854043de..1304c11598 100644
+--- a/include/hw/arm/rk3588.h
++++ b/include/hw/arm/rk3588.h
+@@ -54,6 +54,7 @@ struct RK3588SoCState {
+     DW8250State uart[RK3588_NUM_UARTS];
+     DeviceState *cru;
+     DeviceState *otp;
++    DeviceState *sfc;
+     MemoryRegion *memory;
+     MemoryRegion sram;
+     DeviceState *hptimer;
 -- 
 2.53.0
 
