@@ -1,32 +1,32 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2899B606A31C
-	for <qemu-devel@archiver.kernel.org>; Sat, 28 Nov 2026 19:47:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 629AD606A321
+	for <qemu-devel@archiver.kernel.org>; Sat, 28 Nov 2026 19:47:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=ibXZ/B9f
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=YZ6O+M0/
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xXOKl-00069x-Ig; Sat, 28 Nov 2026 14:43:43 -0500
+	id 1xXOOX-0005fm-Lg; Sat, 28 Nov 2026 14:47:37 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <w-yf22@mails.tsinghua.edu.cn>)
- id 1xXOKU-0005Ue-Ki; Sat, 28 Nov 2026 14:43:27 -0500
+ id 1xXOOV-0005fD-HR; Sat, 28 Nov 2026 14:47:35 -0500
 Received: from smtp46.tsinghua.edu.cn ([101.6.4.70] helo=tsinghua.edu.cn)
  by eggs.gnu.org with esmtp (Exim 4.90_1)
  (envelope-from <w-yf22@mails.tsinghua.edu.cn>)
- id 1xXOKR-0001oF-Hj; Sat, 28 Nov 2026 14:43:25 -0500
+ id 1xXOOT-00031E-Aq; Sat, 28 Nov 2026 14:47:35 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
  Date:Message-ID:In-Reply-To:References:MIME-Version:
- Content-Transfer-Encoding; bh=aM50zm1SNFe6sAy3cLexTrsiYOFJV/2IPC
- cmTcSX7Ag=; b=ibXZ/B9fjjveIQ9vIL+b256qbN4KM9nYizFRQjSwm60FcdBQxh
- WBPOvUzXhA87tGrypVyGgD8eh64mFRw+9uWupYvsXoqRWE0xRFn2hh00lDjQ4B5h
- gW0W9dshNK+JphZdGGBRq2bB5DYjDFHsgrhUn/2Xh76FgS8aYAP9QBBg0=
+ Content-Transfer-Encoding; bh=ziqaSW7s/T3WAwT7Mz/j7jHhExcw1/jQm8
+ 5lHkw0d7M=; b=YZ6O+M0/3vLvECrf5XI2UODGtb/0+1OGgYnLE8aE2jxPH1/tal
+ wXhpqefuLLu4uk38EAPedz1pESEBYuBG4Hf1osZxhKZWSQXivbmmMNVye0ZuToo2
+ RapveXBmwXvxjhVXCbZ8Eu6HL79+g7Mof0EwmQhB2hfMVTlXdhvgbpICg=
 Received: from ubuntu (unknown [183.173.19.62])
- by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S22;
- Sun, 29 Nov 2026 03:43:19 +0800 (CST)
+ by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S17;
+ Sun, 29 Nov 2026 03:43:16 +0800 (CST)
 From: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 To: qemu-devel@nongnu.org
 Cc: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>, qemu-arm@nongnu.org,
@@ -40,19 +40,19 @@ Cc: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>, qemu-arm@nongnu.org,
  Chao Liu <chao.liu@processmission.com>,
  "Michael S. Tsirkin" <mst@redhat.com>, bin.meng@processmission.com,
  tangtao1634@phytium.com.cn
-Subject: [PATCH v2 20/20] docs/system/arm: document the Radxa ROCK 5B machine
-Date: Sun, 29 Nov 2026 03:42:59 +0800
-Message-ID: <6922d5932a5e9519d33c4568cb59122e53931247.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
+Subject: [PATCH v2 15/20] hw/arm/rk3588: wire up the SCMI server
+Date: Sun, 29 Nov 2026 03:42:54 +0800
+Message-ID: <e17784a34bb764356b97d2837cefb650ff175abc.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 References: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: ywQGZQCXUwHGLgtrS1lmAg--.25996S22
-X-Coremail-Antispam: 1UD129KBjvJXoWxAFWkXr15Xr4fuF1UWF4fGrg_yoWrCrWUpa
- nIk34fKrZ7GFyfurs3GF4xXFy3J3Wvv3yUCr1xJ3s5ZFsxAry8tw1DtF1Fka47GFWFkF4Y
- vryIqFyUur4rWw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-CM-TRANSID: ywQGZQCXUwHGLgtrS1lmAg--.25996S17
+X-Coremail-Antispam: 1UD129KBjvJXoWxXF18ur4rWr4DXF4UCrW8tFb_yoW5ArW5pF
+ 48Zr45XrWkGay7AwsIvr1Sgr43Ja1kWryrt3yfZr9YyFy3tr1Yyr4j9w4YkayIqrZFqw1U
+ ZrWqqF4YgF47XF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
  9KBjDU0xBIdaVrnRJUUUHq14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
  rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_JF0E3s1l82xGYI
  kIc2x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2
@@ -64,7 +64,7 @@ X-Coremail-Antispam: 1UD129KBjvJXoWxAFWkXr15Xr4fuF1UWF4fGrg_yoWrCrWUpa
  IErcIFxwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVW8ZVWrXwCY02Avz4vE
  14v_WwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14
  v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_GFv_WrylIxkG
- c2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVW5JVW7JwCI42IY6xIIjxv20xvEc7CjxVAFwI
+ c2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVW8JVW5JwCI42IY6xIIjxv20xvEc7CjxVAFwI
  0_Gr1j6F4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_
  Cr1lIxAIcVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x0pR0_M
  -UUUUU=
@@ -91,141 +91,97 @@ Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Chao Liu <chao.liu@processmission.com>
 
-Document the currently implemented RK3588 SoC and ROCK 5B board,
-covering the modeled hardware and the boot commands.
+Instantiate the SCMI server in the RK3588 SoC and map its shared memory
+at the address reserved by the RK3588 device tree.  The shared memory
+is overlaid on RAM so the guest can use it while the rest of the low
+memory map is unchanged.
 
 Signed-off-by: Chao Liu <chao.liu@processmission.com>
 Signed-off-by: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 ---
- MAINTAINERS                 |  1 +
- docs/system/arm/rock-5b.rst | 86 +++++++++++++++++++++++++++++++++++++
- docs/system/target-arm.rst  |  1 +
- 3 files changed, 88 insertions(+)
- create mode 100644 docs/system/arm/rock-5b.rst
+ hw/arm/rk3588.c         | 22 ++++++++++++++++++++++
+ include/hw/arm/rk3588.h |  1 +
+ 2 files changed, 23 insertions(+)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index c0b8723c1d..e3a60f5fe5 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -1074,6 +1074,7 @@ F: hw/timer/rockchip-hptimer.c
- F: include/hw/arm/rk3588.h
- F: include/hw/misc/rk3588-scmci.h
- F: include/hw/timer/rockchip-hptimer.h
-+F: docs/system/arm/rock-5b.rst
- F: tests/functional/aarch64/test_rock_5b.py
+diff --git a/hw/arm/rk3588.c b/hw/arm/rk3588.c
+index 2319c54c76..f4ebb59d36 100644
+--- a/hw/arm/rk3588.c
++++ b/hw/arm/rk3588.c
+@@ -19,6 +19,7 @@
+ #include "hw/core/qdev-properties.h"
+ #include "hw/core/sysbus.h"
+ #include "hw/cpu/cluster.h"
++#include "hw/misc/rk3588-scmci.h"
+ #include "hw/misc/unimp.h"
+ #include "hw/timer/rockchip-hptimer.h"
+ #include "migration/vmstate.h"
+@@ -29,6 +30,7 @@
+ #define RK3588_MPIDR_AFF0_PER_AFF1   (1)
  
- SABRELITE / i.MX6
-diff --git a/docs/system/arm/rock-5b.rst b/docs/system/arm/rock-5b.rst
-new file mode 100644
-index 0000000000..0de25cdb6d
---- /dev/null
-+++ b/docs/system/arm/rock-5b.rst
-@@ -0,0 +1,86 @@
-+.. SPDX-License-Identifier: GPL-2.0-or-later
+ #define RK3588_CNTFRQ                24000000
++#define RK3588_SCMI_SHMEM_BASE       0x0010f000
+ #define RK3588_SFC_SPI               206
+ #define RK3588_GIC_NUM_IRQS          512
+ 
+@@ -253,6 +255,21 @@ static bool rk3588_soc_create_sfc(RK3588SoCState *s, Error **errp)
+     return true;
+ }
+ 
++static bool rk3588_soc_create_scmi(RK3588SoCState *s, Error **errp)
++{
++    SysBusDevice *scmi = SYS_BUS_DEVICE(s->scmi);
 +
-+Radxa ROCK 5B (``rock-5b``)
-+===========================
++    if (!sysbus_realize(scmi, errp)) {
++        return false;
++    }
 +
-+The ``rock-5b`` machine models the Radxa ROCK 5B single-board computer,
-+which is built around the Rockchip RK3588 SoC.
++    memory_region_add_subregion_overlap(s->memory,
++        RK3588_SCMI_SHMEM_BASE,
++        sysbus_mmio_get_region(scmi, 0), 1);
 +
-+Supported devices
-+-----------------
++    return true;
++}
 +
-+The ``rock-5b`` machine supports the following devices:
+ static bool rk3588_soc_create_uart(RK3588SoCState *s, Error **errp)
+ {
+     for (unsigned int i = RK3588_FIRST_UART; i < RK3588_NUM_UARTS; i++) {
+@@ -329,6 +346,7 @@ static void rk3588_soc_realize(DeviceState *dev, Error **errp)
+         !rk3588_soc_create_cru(s, errp) ||
+         !rk3588_soc_create_otp(s, errp) ||
+         !rk3588_soc_create_sfc(s, errp) ||
++        !rk3588_soc_create_scmi(s, errp) ||
+         !rk3588_soc_create_uart(s, errp) ||
+         !rk3588_soc_create_hptimer(s, errp)) {
+         return;
+@@ -388,6 +406,10 @@ static void rk3588_soc_instance_init(Object *obj)
+     object_property_add_child(obj, "sfc", OBJECT(s->sfc));
+     object_unref(OBJECT(s->sfc));
+ 
++    s->scmi = qdev_new(TYPE_RK3588_SCMCI);
++    object_property_add_child(obj, "scmi", OBJECT(s->scmi));
++    object_unref(OBJECT(s->scmi));
 +
-+* 4 Cortex-A55 and 4 Cortex-A76 CPUs
-+* GICv3 and the architectural timers
-+* On-chip SRAM
-+* HPTIMER boot control register (enable bit)
-+* UART1 through UART9
-+* Rockchip SFC with a 16 MiB SPI NOR flash
-+* Clock and reset unit (CRU) registers
-+* SCMI Base and Clock protocols over SMC (CPU and DSU clocks)
-+* OTP controller
-+
-+The machine always uses all eight CPUs and supports 128 MiB to 16 GiB
-+of RAM, with 2 GiB as the default.
-+
-+Boot options
-+------------
-+
-+The ``rock-5b`` machine boots U-Boot SPL when ``-bios`` is given and
-+Linux directly when ``-kernel`` is given; one of the two is required.
-+Both methods start the primary CPU in non-secure EL2 and provide PSCI
-+through SMC calls. DRAM is assumed to be initialized;
-+BootROM, DDR training firmware and BL31 are not modeled.
-+
-+U-Boot SPL is supplied as a raw binary with ``-bios``. QEMU loads it
-+at ``0x00000000``; SPL loads U-Boot proper from SPI NOR. The device tree
-+is taken from the Linux FIT image loaded by U-Boot, so ``-dtb`` cannot be
-+used with this method.
-+
-+Direct Linux boot supplies an AArch64 Linux ``Image`` with ``-kernel``
-+and a device tree with ``-dtb``; ``-initrd`` and ``-append`` are optional.
-+QEMU does not generate a device tree for this machine.
-+
-+Running
-+-------
-+
-+The first ``-serial`` option connects to UART2, the debug console on
-+the board's header; further ``-serial`` options connect to UART1 and
-+UART3 through UART9 in that order.
-+
-+U-Boot SPL boot
-+~~~~~~~~~~~~~~~
-+
-+With ``u-boot-spl.bin`` and ``spi-nor.img``:
-+
-+.. code-block:: bash
-+
-+   $ qemu-system-aarch64 \
-+       -machine rock-5b -m 2G -smp 8 \
-+       -display none -monitor none -serial stdio \
-+       -bios u-boot-spl.bin \
-+       -drive if=mtd,index=0,file=spi-nor.img,format=raw
-+
-+The SPI NOR image must be exactly 16 MiB. Add ``snapshot=on`` to the
-+drive option to discard guest writes.
-+
-+Direct Linux boot
-+~~~~~~~~~~~~~~~~~
-+
-+With ``Image``, ``rootfs.cpio.gz`` and ``rk3588-rock-5b.dtb``:
-+
-+.. code-block:: bash
-+
-+   $ qemu-system-aarch64 \
-+       -machine rock-5b -m 2G -smp 8 \
-+       -display none -monitor none -serial stdio \
-+       -kernel Image -initrd rootfs.cpio.gz -dtb rk3588-rock-5b.dtb \
-+       -append "console=ttyS2,1500000n8 rdinit=/init"
-+
-+Limitations
-+-----------
-+
-+The machine is TCG-only; KVM is not supported. Only the devices listed
-+above are modeled, and the remaining RK3588 peripherals are unimplemented.
-+Migration and VM snapshots are unsupported.
-diff --git a/docs/system/target-arm.rst b/docs/system/target-arm.rst
-index 260cd7e4d6..f195f74ce2 100644
---- a/docs/system/target-arm.rst
-+++ b/docs/system/target-arm.rst
-@@ -95,6 +95,7 @@ Board-specific documentation
-    arm/mcimx7d-sabre
-    arm/imx8m
-    arm/orangepi
-+   arm/rock-5b
-    arm/raspi
-    arm/collie
-    arm/sx1
+     s->hptimer = qdev_new(TYPE_ROCKCHIP_HPTIMER);
+     object_property_add_child(obj, "hptimer", OBJECT(s->hptimer));
+     object_unref(OBJECT(s->hptimer));
+diff --git a/include/hw/arm/rk3588.h b/include/hw/arm/rk3588.h
+index 1304c11598..f85242f464 100644
+--- a/include/hw/arm/rk3588.h
++++ b/include/hw/arm/rk3588.h
+@@ -55,6 +55,7 @@ struct RK3588SoCState {
+     DeviceState *cru;
+     DeviceState *otp;
+     DeviceState *sfc;
++    DeviceState *scmi;
+     MemoryRegion *memory;
+     MemoryRegion sram;
+     DeviceState *hptimer;
 -- 
 2.53.0
 
