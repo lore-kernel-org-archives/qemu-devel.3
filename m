@@ -1,85 +1,83 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DB73606A31C
-	for <qemu-devel@archiver.kernel.org>; Sat, 28 Nov 2026 16:38:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42C29606A31C
+	for <qemu-devel@archiver.kernel.org>; Sat, 28 Nov 2026 16:38:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=hmMhAAtd
+	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=KC7SFF4D
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xXLR4-0001aq-L9; Sat, 28 Nov 2026 11:38:04 -0500
+	id 1xXLRA-0001bs-4S; Sat, 28 Nov 2026 11:38:08 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
- id 1xXLR1-0001Zr-HK
- for qemu-devel@nongnu.org; Sat, 28 Nov 2026 11:37:59 -0500
-Received: from mail-yw1-x1130.google.com ([2607:f8b0:4864:20::1130])
+ id 1xXLR1-0001a3-Vv
+ for qemu-devel@nongnu.org; Sat, 28 Nov 2026 11:38:00 -0500
+Received: from mail-yw1-x112a.google.com ([2607:f8b0:4864:20::112a])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
- id 1xXLQy-0002FJ-7V
+ id 1xXLQy-0002Fa-Cm
  for qemu-devel@nongnu.org; Sat, 28 Nov 2026 11:37:59 -0500
-Received: by mail-yw1-x1130.google.com with SMTP id
- 00721157ae682-8b4d5e645d1so55526507b3.1
- for <qemu-devel@nongnu.org>; Sat, 28 Nov 2026 08:37:55 -0800 (PST)
+Received: by mail-yw1-x112a.google.com with SMTP id
+ 00721157ae682-8b4ea3c5afaso61210927b3.1
+ for <qemu-devel@nongnu.org>; Sat, 28 Nov 2026 08:37:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=tenstorrent.com; s=google; t=1795883874; x=1796488674; darn=nongnu.org;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=ESq1AJbM4tQZ1gx2GUZK3jkOUsvm9l3JvOQ94gN8aeY=;
- b=hmMhAAtdGXPBYfy2L8IcdS/rWL5iKawo4EOwnc5Cg2wazA18KWHZ2+8pXUmWRfGOoO
- tVcZNGifDeFO/PGWLcz/fY/D+sv7TFuZp2hIiihY4Zs5YhSWtG7z9pSK9Q53p3RO+hzx
- p3lURjf6pjCCM6vduOh4Bsc8uA82sQSebJC3/TZp3cdUhzjmLBra7AYd5V+gnflFMxXX
- uA8m7ftitahwOBKKrZVt/QFQrjy6bk6y50C1h2uEiqkvu65YSRyqyWh+ybspqR6nVvyW
- JQoLShbTeQI6kUnwckkTCgu7+Cn12O73tLR1pYzvHa028LCG5q1Ht9JG1UKE/ojKH0uy
- DUKg==
+ d=tenstorrent.com; s=google; t=1795883875; x=1796488675; darn=nongnu.org;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=Meb7fIYlWwvLLnhadWjh4JtDDK0c6uZgWQakFhNQxgw=;
+ b=KC7SFF4DgdfC9MDV+P4GA+oW2QG+/sANT+IkPpu+3vvm+YK1HNYULDyaeIG7pEywGx
+ u/G9pVTZo3nhW896wrLiRb9rFayoDBFuWlgT9r8fQfWT1oE9bF20T1EYs4AMYQj/H+7I
+ 3IUB0/jWH1eDeAUKwWAfqZp/E0p0MXbSC/WfKqUtrzpi9OnTui90ZVinN/88BmBG34JR
+ U6Fhzw5EifbkxNg/HNzs7h7u7Kf9tc5/1bIdJyTba3eRO05v3luRJVC2qNSpIji9VAup
+ hSq6iHwIUBjCKtffCZVWktPqCWGx0btpNAf+zi/6k4tGlJhvDQ3aW2q5LSjsLqnY6UnO
+ fzxg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795883874; x=1796488674;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=ESq1AJbM4tQZ1gx2GUZK3jkOUsvm9l3JvOQ94gN8aeY=;
- b=OymME6GbMDbeXBOY1uR5/eUF0NR0YV52ymmo45iWCj9xds6rQgGWxv5cqHdnniA2oH
- oAGWvtLWTeoCv7zRvfOehu2N8wljlcHUJTiize/i7eQ8u7OTz2l8Ltue+dKPQPHbkgW2
- 0Z9c0cEClG1rpw2Hsk1JXWkOkHe2N9U01DT/0lgp/Bh4Gs/8MhOvFRRG3teSO9HP+PXG
- 9uCu1yO9IZ+FO9prSxLrdR9rjOZ9vm98pKrFs08/UulxOGZe9SmSs0i80csVtpCy+yfb
- YVX4hSS0rKKGToNp0GdxTi/+F7AMPxzDBGZJZ/F1cECYzcGXfZCcFPxsheXT6JDZBGT5
- X0SA==
-X-Gm-Message-State: APuU4Z/OSQkYqvaRIqctcb7MxtS+aHhKezhNxWyGJ9Spx1mYbZizgx2S
- hE0/S8fTO/erNtvKyXjH9xnztgk2DYUix555JnEQtDmeinU5Xgq9O5xziIbPasPf7r4=
-X-Gm-Gg: AZFdTZfc7JfUWi/JRqICtCU29LQ5qmTNs6e2h9gQaCcpE9XII8+NxBlDdhbNCa8c9jO
- lYDMr1LsMEJVBgcJ+r1c7i9kIiDJFTwT4pLL3tvmJ9kmmtcmwHG5GKQ6/p+inclDk3OK/fGUgnp
- /0GQCK6BeuJK+7rvqnU5ku2ncyvWw+ROYQHBmS1UDff7jzSIiGAb8+6zEKFPWmH0uCPGMl+C0D/
- F4L+IHiAuCI/YSrxufU300FqwiSWS3xANHHwvw/ELy2yQtsY09Uoeh5orYjRwteyusIGNGPKs5U
- NQYPlJENba4AHex9rnBxOaSPKUdo21tzg2NTioxn1y2R8AOkirpJOV3RK0XFdeqDO4bwilNDKTb
- T//4yTU3oSaI396iMG6PUg8Eg4rRFpmFACyVeLZia1B5RF1mOgKdzCLR8OjoKHqAa1yxD8XL7t2
- MQkW62rmOp7lF/rGzUyMqicVpBUW7osjbzcSLf8y+GfdrvYUEmeWfJgeBMZTVRs4gLSyZqgfkMi
- VFIfFg97QAxM2/CSU+dKDyaqLrUWTA+LaPyXv06K/7mkBDwoit53SDwMs/lQ+qU8bkP7rCNYYpR
- cJBPxEgOvoWeYxr11H/wjS1VkfVJRxWbvU5TzBPeGmF6a+Y88ogtTlsoQcg0MXrUDueL7FuyD4m
- 2iz1o53Q4
-X-Received: by 2002:a05:690c:7:b0:8b4:dd2b:10ca with SMTP id
- 00721157ae682-8b5204ed757mr112389237b3.53.1795883874203; 
- Sat, 28 Nov 2026 08:37:54 -0800 (PST)
+ d=1e100.net; s=20260707; t=1795883875; x=1796488675;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=Meb7fIYlWwvLLnhadWjh4JtDDK0c6uZgWQakFhNQxgw=;
+ b=uZyqyp7AQlyJWlDFy9iIdRyWKetgIKHV2I4ij8Sfj8JttnTCYDjelGfp4FzxuB1q0z
+ Z8WR36Di6RYrzFy/NrDfWw3WMHYWIAe0Sy5jABLykAGhFd7HreWMaJANIVMUmGngMJor
+ iIUglVvAeknW7hCbBolg4ODV+Sorx8xP53+50WBHgD4MzTAWGEo7IFmCaerJ/9E3pnmt
+ ExUn/AedQanAjQFPVH83WyMAuDu+yc4+fj49vHOCQySZ1v2nUIUt2h4E6yHSuTHvreVO
+ gQB7vw7zzLEeyCd2M8N7dqZmzZ0/J5NiZEEK68pauG9tqSey/MLn7b9K+g6Yu2bRiaab
+ AI5Q==
+X-Gm-Message-State: APuU4Z8/DpDhUSTRZfnXv4IbfAJrn6KQhcGZsQGMeRW/9x0F7SzsiV6v
+ +2j+dBdf0nqvIFrijTo+bUhnObkiwuHzwue6toP0kIXpC+6B9kM7DTLhmO423p8sgcY=
+X-Gm-Gg: AZFdTZfJCYGhIpeuCkMnHXw1lGSfr8X8+2n8YhNNKMcszPygV2zuYR3vbJgEzD39iyn
+ d5SUDy3TScX6ao3RER9yzMj2xIDYy2JbTK+JU/ih6pjGLm4uHgZ7eZ0Wsu1KJPyfat1XdAMK7DD
+ f6dfpLS3peoGOUVlHBxa66QFSqTatN0JKxqP3z71YR91GU2Dxco2VgSGBxAcXIAy/2byKNcxdeV
+ vnjMy/z85Fhw54CBZIk/mJQUajaxGU6nO/4aQ8ztCcQ/J7eh25tng9Tl47f2HcdFGyxWtpUazBX
+ 70IcL8I7Rn2OInCntavINWDpjJ94YALgaeT9vmX4R9j/9fwwzWzEPJ3OCeqgMUoTcG5RlqsiGjm
+ MIDr0O/l4c+KVhSU3669OYIRJ1iI4OOCgXFA9yAG4H5YLkUMYteXGml3lmpRlpUWw0wy0O+1gkX
+ 2ywjK2Yj681OiE+wrU+pUgjoSZ4w7i7EGYqp175AcOKi1TbLxJ6AaFwKGpBa66PjS0sThk2ga5U
+ 9e8Q+xgaFE4QHWDXibWqGbGdbYkPJkDi3HiLpd6UKQjAiz3X2VbafxEHpraUfDF0avGJi1G52Ik
+ 0rQL7qoRqFEjckO+lksLF4eSy0amLAM3+i/3iqAuvoP0YI67A8mfa26T46EFDf5KwZnbjEjA8mK
+ GDrIZ2CBp
+X-Received: by 2002:a05:690c:445:b0:8b5:9d75:1855 with SMTP id
+ 00721157ae682-8b59d751d05mr10123987b3.28.1795883875242; 
+ Sat, 28 Nov 2026 08:37:55 -0800 (PST)
 Received: from [192.168.2.129] ([2600:1700:220:59e0:5675:77c5:ae62:545e])
  by smtp.gmail.com with ESMTPSA id
- 00721157ae682-8b5201ba5c1sm108442047b3.3.2026.11.28.08.37.53
+ 00721157ae682-8b5201ba5c1sm108442047b3.3.2026.11.28.08.37.54
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 28 Nov 2026 08:37:53 -0800 (PST)
+ Sat, 28 Nov 2026 08:37:54 -0800 (PST)
 From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
-Subject: [PATCH v3 0/2] m25p80: Clear write enable latch (WEL) at the end
- of SPI operations
-Date: Sat, 28 Nov 2026 10:37:37 -0600
-Message-Id: <20261128-m25p80_write_enable_fix-v3-0-3868feabf9a8@oss.tenstorrent.com>
+Date: Sat, 28 Nov 2026 10:37:38 -0600
+Subject: [PATCH v3 1/2] test/qtest/aspeed_smc-test: Send write enable
+ before each page program command
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAFEDC2sC/4XNQQ7CIBAF0KsY1mKGQa248h7GNJROLcbSBrBqT
- O8u6MaFxuWf/Hn/wQJ5S4FtZw/mabTB9i4FOZ8x02p3JG7rlBkCroUQwDtcDRsor95GKsnp6kx
- lY2+8Lhq1kiAKlMTS9+ApnV/y/vDO4VKdyMTM5UZrQ+z9/TU9itz7vzIKDlxq1JUBKLCCXR/CI
- pLLlCcXF6bvWN4b8UNE+VvEJII2atkoRUo038Vpmp7uoN0ALAEAAA==
-X-Change-ID: 20261110-m25p80_write_enable_fix-d7f95301723e
+Message-Id: <20261128-m25p80_write_enable_fix-v3-1-3868feabf9a8@oss.tenstorrent.com>
+References: <20261128-m25p80_write_enable_fix-v3-0-3868feabf9a8@oss.tenstorrent.com>
+In-Reply-To: <20261128-m25p80_write_enable_fix-v3-0-3868feabf9a8@oss.tenstorrent.com>
 To: qemu-devel@nongnu.org
 Cc: =?utf-8?q?C=C3=A9dric_Le_Goater?= <clg@kaod.org>, 
  Peter Maydell <peter.maydell@linaro.org>, 
@@ -91,8 +89,8 @@ Cc: =?utf-8?q?C=C3=A9dric_Le_Goater?= <clg@kaod.org>,
  Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>, 
  qemu-stable@nongnu.org, Alistair Francis <alistair.francis@wdc.com>
 X-Mailer: b4 0.15.1
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1130;
- envelope-from=asrinivasan@tenstorrent.com; helo=mail-yw1-x1130.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::112a;
+ envelope-from=asrinivasan@tenstorrent.com; helo=mail-yw1-x112a.google.com
 X-Spam_score_int: -19
 X-Spam_score: -2.0
 X-Spam_bar: --
@@ -117,40 +115,78 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The m25p80 model in qemu doesn't deassert the write enable latch (WEL)
-at the end page program and erase operations. This series contains a fix
-for that, to match real hardware behaviour.
+The M25P80 specification [1] dictates that a write enable (WREN) must
+be sent before a page program (PP), and that the write enable latch
+(WEL) is reset at some point before the PP command has finished.
 
-This series also has a fix to the aspeed_smc tests. These tests exercise
-the m25p80 flash model by sending page program (PP) ops, but do not send
-write enable (WREN) before each PP op as the spec requires. The test is
-updated to do so.
+The current tests that make use of page program send WREN only once at
+the beginning, before issuing multiple PP commands. The m25p80
+implementation in QEMU doesn't deassert WEL at the end of each PP
+operation (so this isn't an issue currently), but real hardware would
+unset WEL at the end of the first PP command the second PP command would
+fail. Update the tests to send WREN before each PP command.
 
+The current m25p80 model does not reset the WEL at the end of each PP
+command. This is a bug, and a subsequent commit will fix this.
+
+[1] https://www.alldatasheet.com/datasheet-pdf/download/22807/STMICROELECTRONICS/M25P80.html
+
+Fixes: 3e62a32ddb89 ("test/qtest: Introduce a new aspeed-smc-utils.c to place common testcases")
+Cc: qemu-stable@nongnu.org
+Acked-by: Alistair Francis <alistair.francis@wdc.com>
 Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
 ---
-Changes in v3:
-- Drop flash_write_enable helper
-- Cleanup comments around tests that need WREN sent every time
-- Link to v2: https://lore.kernel.org/qemu-devel/20261123-m25p80_write_enable_fix-v2-0-0ac94f99e91f@oss.tenstorrent.com
-
-Changes in v2:
-- Add Fixes tags to both commits
-- Link to v1: https://lore.kernel.org/qemu-devel/20261110-m25p80_write_enable_fix-v1-0-3a2abc0072b0@oss.tenstorrent.com
-
----
-Anirudh Srinivasan (2):
-      test/qtest/aspeed_smc-test: Send write enable before each page program command
-      m25p80: Clear write_enable after page program and flash erase operation
-
- hw/block/m25p80.c              |  6 ++++++
  tests/qtest/aspeed-smc-utils.c | 24 ++++++++++++++++++------
- 2 files changed, 24 insertions(+), 6 deletions(-)
----
-base-commit: 73294d096cc591e122fde9e63db4739de6d84f2b
-change-id: 20261110-m25p80_write_enable_fix-d7f95301723e
+ 1 file changed, 18 insertions(+), 6 deletions(-)
 
-Best regards,
---  
-Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+diff --git a/tests/qtest/aspeed-smc-utils.c b/tests/qtest/aspeed-smc-utils.c
+index 146332240d..d83fe92153 100644
+--- a/tests/qtest/aspeed-smc-utils.c
++++ b/tests/qtest/aspeed-smc-utils.c
+@@ -221,9 +221,17 @@ typedef void (*read_page_mem_fn)(const AspeedSMCTestData *data,
+ static void write_page_mem(const AspeedSMCTestData *data, uint32_t addr,
+                            uint32_t write_value)
+ {
+-    spi_ctrl_setmode(data, CTRL_WRITEMODE, PP);
+-
++    /*
++     * Direct mode (AHB) writes deassert CS after each PP,
++     * which clears WEL. Re-send WREN before each PP
++     */
+     for (int i = 0; i < FLASH_PAGE_SIZE / 4; i++) {
++        spi_ctrl_start_user(data);
++        flash_writeb(data, 0, WREN);
++        spi_ctrl_stop_user(data);
++
++        spi_ctrl_setmode(data, CTRL_WRITEMODE, PP);
++
+         flash_writel(data, addr + i * 4, write_value);
+     }
+ }
+@@ -465,13 +473,17 @@ void aspeed_smc_test_write_page_mem(const void *data)
+     spi_conf(test_data, 1 << (CONF_ENABLE_W0 + test_data->cs));
+     spi_ctrl_start_user(test_data);
+     flash_writeb(test_data, 0, EN_4BYTE_ADDR);
+-    flash_writeb(test_data, 0, WREN);
+     spi_ctrl_stop_user(test_data);
+ 
+-    /* move out USER mode to use direct writes to the AHB bus */
+-    spi_ctrl_setmode(test_data, CTRL_WRITEMODE, PP);
+-
+     for (i = 0; i < FLASH_PAGE_SIZE / 4; i++) {
++        /* Send WREN before each PP as WEL is cleared */
++        spi_ctrl_start_user(test_data);
++        flash_writeb(test_data, 0, WREN);
++        spi_ctrl_stop_user(test_data);
++
++        /* Switch to direct mode to execute PP */
++        spi_ctrl_setmode(test_data, CTRL_WRITEMODE, PP);
++
+         flash_writel(test_data, my_page_addr + i * 4,
+                make_be32(my_page_addr + i * 4));
+     }
+
+-- 
+2.43.0
 
 
