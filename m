@@ -1,32 +1,32 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4BEF606A31C
-	for <qemu-devel@archiver.kernel.org>; Sat, 28 Nov 2026 19:47:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2899B606A31C
+	for <qemu-devel@archiver.kernel.org>; Sat, 28 Nov 2026 19:47:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=oZe4Szr6
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=ibXZ/B9f
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xXOKO-0005Ie-2n; Sat, 28 Nov 2026 14:43:20 -0500
+	id 1xXOKl-00069x-Ig; Sat, 28 Nov 2026 14:43:43 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <w-yf22@mails.tsinghua.edu.cn>)
- id 1xXOKM-0005IG-Dq; Sat, 28 Nov 2026 14:43:18 -0500
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net ([162.243.164.118])
+ id 1xXOKU-0005Ue-Ki; Sat, 28 Nov 2026 14:43:27 -0500
+Received: from smtp46.tsinghua.edu.cn ([101.6.4.70] helo=tsinghua.edu.cn)
  by eggs.gnu.org with esmtp (Exim 4.90_1)
  (envelope-from <w-yf22@mails.tsinghua.edu.cn>)
- id 1xXOKK-0000zM-0M; Sat, 28 Nov 2026 14:43:18 -0500
+ id 1xXOKR-0001oF-Hj; Sat, 28 Nov 2026 14:43:25 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
  Date:Message-ID:In-Reply-To:References:MIME-Version:
- Content-Transfer-Encoding; bh=uAx5Po84bR8+OQqW2qZZkepup+nGhz/62i
- Md/tBeWjw=; b=oZe4Szr6FCrExif+kt+qoRxBLUW8c8PQ9k1ziygHw9lXtEzekh
- rLRFSRd3yaOKX42kFRw1BlYTIfOIzgGSdENWOr8q9Yse9SDF56a8UBs8AqmJY3Oe
- KtdbMlnCoRv9y96myWhFR3fdULfJBmzvxqoi8PYDaz79lEaYbljx/DrUQ=
+ Content-Transfer-Encoding; bh=aM50zm1SNFe6sAy3cLexTrsiYOFJV/2IPC
+ cmTcSX7Ag=; b=ibXZ/B9fjjveIQ9vIL+b256qbN4KM9nYizFRQjSwm60FcdBQxh
+ WBPOvUzXhA87tGrypVyGgD8eh64mFRw+9uWupYvsXoqRWE0xRFn2hh00lDjQ4B5h
+ gW0W9dshNK+JphZdGGBRq2bB5DYjDFHsgrhUn/2Xh76FgS8aYAP9QBBg0=
 Received: from ubuntu (unknown [183.173.19.62])
- by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S4;
- Sun, 29 Nov 2026 03:43:07 +0800 (CST)
+ by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S22;
+ Sun, 29 Nov 2026 03:43:19 +0800 (CST)
 From: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 To: qemu-devel@nongnu.org
 Cc: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>, qemu-arm@nongnu.org,
@@ -40,43 +40,42 @@ Cc: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>, qemu-arm@nongnu.org,
  Chao Liu <chao.liu@processmission.com>,
  "Michael S. Tsirkin" <mst@redhat.com>, bin.meng@processmission.com,
  tangtao1634@phytium.com.cn
-Subject: [PATCH v2 02/20] hw/char/dw8250: expose the baudbase property
-Date: Sun, 29 Nov 2026 03:42:41 +0800
-Message-ID: <369a0eac27aee26b517c022307594994f6ace13d.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
+Subject: [PATCH v2 20/20] docs/system/arm: document the Radxa ROCK 5B machine
+Date: Sun, 29 Nov 2026 03:42:59 +0800
+Message-ID: <6922d5932a5e9519d33c4568cb59122e53931247.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 References: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: ywQGZQCXUwHGLgtrS1lmAg--.25996S4
-X-Coremail-Antispam: 1UD129KBjvdXoWrtF45CFWxGFWDAFWDAr4xWFg_yoWDAwb_GF
- y5uFykXrs5XF1fKrW2kaykXr1DCw1rJ3ZrJFs7KFZ8W34kuayDXFy5CrnYvr4293yDGrW7
- X34kA3yIka43WjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
- 9fnUUIcSsGvfJTRUUUbdAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k26cxKx2IYs7xG
- 6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI8067AKxVWUXwA2048vs2IY02
- 0Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxSw2x7M28EF7xv
- wVC0I7IYx2IY67AKxVWUCVW8JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxVWxJVW8Jr1l84
- ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AKxVW8Jr0_Cr1U
- M2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64
- kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E87Iv67AKxVWUJVW8JwAm
- 72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYx
- C7M4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS14v26r4a6rW5MxkIecxEwVAFwVWr
- MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr
- 0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVW8ZVWrXwCIc40Y0x0E
- wIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWxJV
- W8Jr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF
- 0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x0pRenmiUUUUU=
+X-CM-TRANSID: ywQGZQCXUwHGLgtrS1lmAg--.25996S22
+X-Coremail-Antispam: 1UD129KBjvJXoWxAFWkXr15Xr4fuF1UWF4fGrg_yoWrCrWUpa
+ nIk34fKrZ7GFyfurs3GF4xXFy3J3Wvv3yUCr1xJ3s5ZFsxAry8tw1DtF1Fka47GFWFkF4Y
+ vryIqFyUur4rWw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDU0xBIdaVrnRJUUUHq14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+ rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_JF0E3s1l82xGYI
+ kIc2x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2
+ z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr1j6F
+ 4UJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v26F4U
+ JVW0owAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFc
+ xC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7VC2z280aVAFwI0_Jr0_
+ Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2
+ IErcIFxwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVW8ZVWrXwCY02Avz4vE
+ 14v_WwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14
+ v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_GFv_WrylIxkG
+ c2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVW5JVW7JwCI42IY6xIIjxv20xvEc7CjxVAFwI
+ 0_Gr1j6F4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_
+ Cr1lIxAIcVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x0pR0_M
+ -UUUUU=
 X-CM-SenderInfo: fzn1wj2s6ptxtovo32xlqjx3vdohv3gofq/
-Received-SPF: pass client-ip=162.243.164.118;
- envelope-from=w-yf22@mails.tsinghua.edu.cn;
- helo=zg8tmtyylji0my4xnjqumte4.icoremail.net
-X-Spam_score_int: -26
-X-Spam_score: -2.7
+Received-SPF: pass client-ip=101.6.4.70;
+ envelope-from=w-yf22@mails.tsinghua.edu.cn; helo=tsinghua.edu.cn
+X-Spam_score_int: -19
+X-Spam_score: -2.0
 X-Spam_bar: --
-X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
- RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -99,30 +98,134 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Chao Liu <chao.liu@processmission.com>
 
-The RK3588 SoC clocks its UARTs at 24 MHz, so the embedded serial
-device needs a matching baud base to calculate the guest baud rate
-correctly. Alias the serial-mm baudbase property on the DW8250 device
-so that the SoC model can set it.
+Document the currently implemented RK3588 SoC and ROCK 5B board,
+covering the modeled hardware and the boot commands.
 
 Signed-off-by: Chao Liu <chao.liu@processmission.com>
 Signed-off-by: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 ---
- hw/char/dw8250.c | 2 ++
- 1 file changed, 2 insertions(+)
+ MAINTAINERS                 |  1 +
+ docs/system/arm/rock-5b.rst | 86 +++++++++++++++++++++++++++++++++++++
+ docs/system/target-arm.rst  |  1 +
+ 3 files changed, 88 insertions(+)
+ create mode 100644 docs/system/arm/rock-5b.rst
 
-diff --git a/hw/char/dw8250.c b/hw/char/dw8250.c
-index 80ace7f7a7..a888ab207a 100644
---- a/hw/char/dw8250.c
-+++ b/hw/char/dw8250.c
-@@ -109,6 +109,8 @@ static void dw8250_instance_init(Object *obj)
+diff --git a/MAINTAINERS b/MAINTAINERS
+index c0b8723c1d..e3a60f5fe5 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -1074,6 +1074,7 @@ F: hw/timer/rockchip-hptimer.c
+ F: include/hw/arm/rk3588.h
+ F: include/hw/misc/rk3588-scmci.h
+ F: include/hw/timer/rockchip-hptimer.h
++F: docs/system/arm/rock-5b.rst
+ F: tests/functional/aarch64/test_rock_5b.py
  
-     object_initialize_child(obj, "serial-mm", &s->serial_mm, TYPE_SERIAL_MM);
-     object_property_add_alias(obj, "chardev", OBJECT(&s->serial_mm), "chardev");
-+    object_property_add_alias(obj, "baudbase", OBJECT(&s->serial_mm),
-+                              "baudbase");
- }
- 
- static void dw8250_realize(DeviceState *dev, Error **errp)
+ SABRELITE / i.MX6
+diff --git a/docs/system/arm/rock-5b.rst b/docs/system/arm/rock-5b.rst
+new file mode 100644
+index 0000000000..0de25cdb6d
+--- /dev/null
++++ b/docs/system/arm/rock-5b.rst
+@@ -0,0 +1,86 @@
++.. SPDX-License-Identifier: GPL-2.0-or-later
++
++Radxa ROCK 5B (``rock-5b``)
++===========================
++
++The ``rock-5b`` machine models the Radxa ROCK 5B single-board computer,
++which is built around the Rockchip RK3588 SoC.
++
++Supported devices
++-----------------
++
++The ``rock-5b`` machine supports the following devices:
++
++* 4 Cortex-A55 and 4 Cortex-A76 CPUs
++* GICv3 and the architectural timers
++* On-chip SRAM
++* HPTIMER boot control register (enable bit)
++* UART1 through UART9
++* Rockchip SFC with a 16 MiB SPI NOR flash
++* Clock and reset unit (CRU) registers
++* SCMI Base and Clock protocols over SMC (CPU and DSU clocks)
++* OTP controller
++
++The machine always uses all eight CPUs and supports 128 MiB to 16 GiB
++of RAM, with 2 GiB as the default.
++
++Boot options
++------------
++
++The ``rock-5b`` machine boots U-Boot SPL when ``-bios`` is given and
++Linux directly when ``-kernel`` is given; one of the two is required.
++Both methods start the primary CPU in non-secure EL2 and provide PSCI
++through SMC calls. DRAM is assumed to be initialized;
++BootROM, DDR training firmware and BL31 are not modeled.
++
++U-Boot SPL is supplied as a raw binary with ``-bios``. QEMU loads it
++at ``0x00000000``; SPL loads U-Boot proper from SPI NOR. The device tree
++is taken from the Linux FIT image loaded by U-Boot, so ``-dtb`` cannot be
++used with this method.
++
++Direct Linux boot supplies an AArch64 Linux ``Image`` with ``-kernel``
++and a device tree with ``-dtb``; ``-initrd`` and ``-append`` are optional.
++QEMU does not generate a device tree for this machine.
++
++Running
++-------
++
++The first ``-serial`` option connects to UART2, the debug console on
++the board's header; further ``-serial`` options connect to UART1 and
++UART3 through UART9 in that order.
++
++U-Boot SPL boot
++~~~~~~~~~~~~~~~
++
++With ``u-boot-spl.bin`` and ``spi-nor.img``:
++
++.. code-block:: bash
++
++   $ qemu-system-aarch64 \
++       -machine rock-5b -m 2G -smp 8 \
++       -display none -monitor none -serial stdio \
++       -bios u-boot-spl.bin \
++       -drive if=mtd,index=0,file=spi-nor.img,format=raw
++
++The SPI NOR image must be exactly 16 MiB. Add ``snapshot=on`` to the
++drive option to discard guest writes.
++
++Direct Linux boot
++~~~~~~~~~~~~~~~~~
++
++With ``Image``, ``rootfs.cpio.gz`` and ``rk3588-rock-5b.dtb``:
++
++.. code-block:: bash
++
++   $ qemu-system-aarch64 \
++       -machine rock-5b -m 2G -smp 8 \
++       -display none -monitor none -serial stdio \
++       -kernel Image -initrd rootfs.cpio.gz -dtb rk3588-rock-5b.dtb \
++       -append "console=ttyS2,1500000n8 rdinit=/init"
++
++Limitations
++-----------
++
++The machine is TCG-only; KVM is not supported. Only the devices listed
++above are modeled, and the remaining RK3588 peripherals are unimplemented.
++Migration and VM snapshots are unsupported.
+diff --git a/docs/system/target-arm.rst b/docs/system/target-arm.rst
+index 260cd7e4d6..f195f74ce2 100644
+--- a/docs/system/target-arm.rst
++++ b/docs/system/target-arm.rst
+@@ -95,6 +95,7 @@ Board-specific documentation
+    arm/mcimx7d-sabre
+    arm/imx8m
+    arm/orangepi
++   arm/rock-5b
+    arm/raspi
+    arm/collie
+    arm/sx1
 -- 
 2.53.0
 
