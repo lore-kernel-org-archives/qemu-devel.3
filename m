@@ -1,99 +1,69 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0650C606A31C
-	for <qemu-devel@archiver.kernel.org>; Sun, 29 Nov 2026 12:55:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36138606A31C
+	for <qemu-devel@archiver.kernel.org>; Sun, 29 Nov 2026 15:46:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EQP2jmpH
+	dkim=pass (2048-bit key, unprotected) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=p3BMRHLs;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=wii.dev header.i=@wii.dev header.a=rsa-sha256 header.s=x header.b=TWWoxQM0
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nongnu.org;
+	 s=lists1p-gnu-org; h=From:MIME-Version:Date:Subject:To:in-reply-to:
+	references; bh=0U3QJ0dyRonDJefx2Z/htObuO0fdugiPzBKkwZCMuqo=; b=p3BMRHLsOD8DLK
+	7TjzxgJN4K65QzBARHBD51NswaNShs729q0M7R5rGP3OruDvrlaaHbYFOHqCN7vb/hQ994X4V99xD
+	Q1xd6BJwoQuCIJPgLG5Yl3SXNRUDZirxH/C6gJHRnVSiKotMfRQmYWt+v8vOMOIpDkUtOKTSO29FC
+	05lkC75/+k19TCFmC1GxwAhpkWuLJjsK8UVJGfQDbEfUSupp6tLHd/jqCQDlDQ72kIm9RMaFtxvWQ
+	Jh0McEpvpoNlcv+JQBfaRRZTFeAc/3cqwS2npASpYMBbCg8JghdtEvc5vXPGH594hxHq718GwMxiC
+	aGkWRj+TF5H0ZhPZSE+w==;
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xXeQg-000273-Ax; Sun, 29 Nov 2026 07:54:55 -0500
+	id 1xXh5t-0003zj-CM; Sun, 29 Nov 2026 10:45:40 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <julietmathis2004@gmail.com>)
- id 1xXZy0-00077k-UJ
- for qemu-devel@nongnu.org; Sun, 29 Nov 2026 03:09:00 -0500
-Received: from mail-oo1-xc33.google.com ([2607:f8b0:4864:20::c33])
+ (Exim 4.90_1) (envelope-from <ripatel@wii.dev>) id 1xXgkK-0002cs-JV
+ for qemu-devel@nongnu.org; Sun, 29 Nov 2026 10:23:25 -0500
+Received: from mail-108-mta14.mxroute.com ([136.175.108.14])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <julietmathis2004@gmail.com>)
- id 1xXZxz-00051C-EZ
- for qemu-devel@nongnu.org; Sun, 29 Nov 2026 03:09:00 -0500
-Received: by mail-oo1-xc33.google.com with SMTP id
- 006d021491bc7-716b58a4365so5281275eaf.3
- for <qemu-devel@nongnu.org>; Sun, 29 Nov 2026 00:08:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1795939738; x=1796544538; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=lEsewkypl8G0H9H3RahvRVbuHsiV0bfa7JEwFl9EFLk=;
- b=EQP2jmpHUSwKtuTIji+taoh8w5LN/1SnO3Mnql8SjwzUhSI9km50+Q0XYkOQMCPp17
- plKaeQrutqe1KADS750bLA2CrxhhwPUQML76Trr/WoiN4UH9BHtUvKX9gK7jiUcrgSMh
- cz0DY0FqVVooXAsHwQ0UwzTMNyZbv5VOBYmDvHGye1I8V/WJFJWb4aj5xSiV0O8wd4KN
- hPM8fmYVKlptTFFU6yO+cMxl+EfeUlp2bdbP2h69QH3FhdxZqemTbJrOJ3dVjpuhNlsd
- MVDvUHRqvtgRRtKCeynIhWYG20TmACUSTocQb3sZnscfUL7yIbNN6MRezlrWysaOICGu
- Urcw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795939738; x=1796544538;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=lEsewkypl8G0H9H3RahvRVbuHsiV0bfa7JEwFl9EFLk=;
- b=ArjoW3ErYjPi5i65R64UtS2ienBH3yjMrneiNBhdw5+WaBv2lKAusMAhzC2Z5BTuaW
- whGExQ0h8Es6t3dT8DTTFaH5YzusUSRdBh9qlsvnP9OHKwPcAxpfTR9rffcyciIVYPYC
- LXGOAMmGFBDu22ChUquJpDwDESNPZ+BuNw9xs/9yGodpiNha9LP7AL1LutalnyPd/aTg
- k/s3pwzrHrrzUaVdD4f6o/WuLzjr3eVB5ldvr0BwyYOJX49sES47Y19C5tibRrsZieR7
- kTd9PXLdTx3ITcxjb233VOM3707yY2alZT2QEGZlpXew8vt6vy4j0FSakwCCSazr24AL
- 2a+g==
-X-Gm-Message-State: APuU4Z+6wTTQFo8+0h8RnDF12h0HItJSMg8PTLVjKRgK/RnO0SPyfl9j
- HJ/aExcMnQcEr0VMwBVvRrA5Kzrpl2DurzPFL/Iv+OUo5FQg54SNwe3M1ZTStEwH
-X-Gm-Gg: AZFdTZdd7gQwetL2RYPXe7i2Ky677ap9BwnPS/rcBnwtj13PVAkEAiyfbp9OJBpWGNo
- 0e1gmGO3nfn6lwAx/uQtPa7yIQ921oldIEhgQTqPo3joSxZll7nGzcdFqMZh0ev8TJpoMj9BY5t
- i3PAkXoqX4pTgyS8Xd4rFcQ7jxulUcqUrZ+rYxYrt8ujkpJJCtvyrhKRp4mKBHyvku4CqpgAopN
- 1YJ+aqLYD6rIsIAFQHZvzyI8BjJHHDSahtVQXNXqk4B25kHC0omUdt5mEd6el/QiZSKT0uw8TWQ
- BLvzIwNT7lwMJTdPTZyDgB/sHD0nbFgQ+t6tTe+4P45TqQu7MM3qXckLqZL3ayAdazM2yI3zPyU
- ABDeRFJkI00QWuQ8z2CRz1eXCw25Pp11mlkHjjky3mn+ZSWpz0oUNqgYkD7VKorU5tcxJkjSgoA
- +mO9GKz/Ve9+fxTVbefvgqETe9J3vSL23jibUE4cfC3OOZlcKUCivTuCCLkbJPuer0VTyu4lfvi
- 6F0lEquqplj04Nz56gos0SrICITnta/OlAUPt0JCK2d4fHhfRh+V2A6LTMYbIZ3xxtHFy2I05iD
- CboACELp+dzUFE+7wnDLNoHElQS+LzYfvCZNTDCKTBxShLOZCjmT5Jiws/dd23+gCKnOGC84+2m
- frXUifu5WDrZhdaWtnhbm
-X-Received: by 2002:a05:6820:4088:b0:71a:e62f:62ee with SMTP id
- 006d021491bc7-71b39404b5amr22534646eaf.23.1795939737543; 
- Sun, 29 Nov 2026 00:08:57 -0800 (PST)
-Received: from larptup ([2605:a601:81cd:b600:f1ab:1690:fce5:608d])
- by smtp.gmail.com with ESMTPSA id
- 586e51a60fabf-4bc5ebdbb4fsm24377252fac.5.2026.11.29.00.08.54
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 29 Nov 2026 00:08:56 -0800 (PST)
-From: Juliet Mathis <julietmathis2004@gmail.com>
+ (Exim 4.90_1) (envelope-from <ripatel@wii.dev>) id 1xXgkI-0001L8-32
+ for qemu-devel@nongnu.org; Sun, 29 Nov 2026 10:23:20 -0500
+Received: from filter006.mxroute.com ([136.175.111.3] filter006.mxroute.com)
+ (Authenticated sender: mN4UYu2MZsgR)
+ by mail-108-mta14.mxroute.com (ZoneMTA) with ESMTPSA id 1a227e26442000d084.002
+ for <qemu-devel@nongnu.org>
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+ Sun, 29 Nov 2026 15:17:57 +0000
+X-Zone-Loop: 7a16e74d8356167b20467d630b6cbf6c4ed52f8cb721
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=wii.dev;
+ s=x; h=Content-Transfer-Encoding:MIME-Version:Date:Subject:Cc:To:From:Sender:
+ Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+ Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References;
+ bh=0U3QJ0dyRonDJefx2Z/htObuO0fdugiPzBKkwZCMuqo=; b=TWWoxQM06miGPfIQZKML74TY/v
+ KeNeutn2o0ag0d1LE8xxlxRq9BwSJZBDvrHnfj7Ai+q8grDz8DQMjJxfbVmDXGkihpGbsTRU/DCsM
+ YA67Spia6TsaX7z0q6CCr72gyK+0J7D/WhvoojW+zKl0ZDl+8xGmjBQkJjzJJxHXC1fNUzD3niqh4
+ gNo95gHjhyH33n/4/iHsPfF4NpTN7hAMND7L8jy6Lc5PqVKrRfu2d79Tdpu/7VwidI5s3tkp40cjY
+ afU/GdPDzabcehqholAobiKqEH5X010Lho4n/JM4jVlucWvtIZXN7My5No7P1RIf2MhGviaCeg7y5
+ b3yE+BPQ==;
 To: qemu-devel@nongnu.org
-Cc: Weiwei Li <liwei1518@gmail.com>, Palmer Dabbelt <palmer@dabbelt.com>,
- Liu Zhiwei <zhiwei_liu@linux.alibaba.com>,
- Alistair Francis <alistair.francis@wdc.com>,
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
- qemu-riscv@nongnu.org, Chao Liu <chao.liu@processmission.com>,
- Juliet Mathis <julietmathis2004@gmail.com>,
- Samarth Sarda <samarthsarda@utexas.edu>,
- Dana Coates <elladana.coates@gmail.com>
-Subject: [PATCH] target/riscv: fix VS-mode sireg access to a counter exception
-Date: Sun, 29 Nov 2026 02:08:54 -0600
-Message-ID: <20261129080854.1860-1-julietmathis2004@gmail.com>
-X-Mailer: git-send-email 2.56.1.windows.1
+Cc: =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>,
+ Richard Henderson <richard.henderson@linaro.org>, qemu-ppc@nongnu.org,
+ qemu-stable@nongnu.org, Richard Patel <ripatel@wii.dev>
+Subject: [PATCH] host/include/ppc: fix little-endian AES on POWER8
+Date: Sun, 29 Nov 2026 09:17:38 -0600
+Message-ID: <20261129151738.53319-1-ripatel@wii.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::c33;
- envelope-from=julietmathis2004@gmail.com; helo=mail-oo1-xc33.google.com
-X-Spam_score_int: -17
-X-Spam_score: -1.8
-X-Spam_bar: -
-X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Authenticated-Id: ripatel@wii.dev
+Received-SPF: pass client-ip=136.175.108.14; envelope-from=ripatel@wii.dev;
+ helo=mail-108-mta14.mxroute.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Sun, 29 Nov 2026 07:54:41 -0500
+X-Mailman-Approved-At: Sun, 29 Nov 2026 10:45:31 -0500
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -103,53 +73,72 @@ List-Post: <mailto:qemu-devel@nongnu.org>
 List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
+Reply-to:  Richard Patel <ripatel@wii.dev>
+From:  Richard Patel via qemu development <qemu-devel@nongnu.org>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When counter delegation is disabled, the counter range is unimplemented.
-Any access to a counter while in VS-mode should raise an illegal
-instruction exception.
+aes_accel_{ld,st} produced incorrect AES results on a little-
+endian POWER8 host with little-endian guests.
 
-Any failure to access a register in VS-mode raises a virtual instruction
-exception without considering the value of menvcfg.CDE.
+Update the POWER8 code path to match POWER9.
 
-Our fix raises an illegal instruction exception on failure to access
-a register in VS-mode if menvcfg.CDE = 0 and vsiselect is within the
-counter range.
+Also prevent the register allocator from overlapping r and rev.
 
-Fixes: 5e33a2082715 ("target/riscv: Support generic CSR indirect access")
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4830
-Signed-off-by: Samarth Sarda <samarthsarda@utexas.edu>
-Signed-off-by: Dana Coates <elladana.coates@gmail.com>
-Signed-off-by: Juliet Mathis <julietmathis2004@gmail.com>
+Fixes: 57357322e4bd ("host/include/ppc: Implement aes-round.h")
+Signed-off-by: Richard Patel <ripatel@wii.dev>
 ---
- target/riscv/tcg/csr.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ host/include/ppc64/host/crypto/aes-round.h | 20 +++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
 
-diff --git a/target/riscv/tcg/csr.c b/target/riscv/tcg/csr.c
-index af444e3e6f..ed9ae72c8c 100644
---- a/target/riscv/tcg/csr.c
-+++ b/target/riscv/tcg/csr.c
-@@ -2923,6 +2923,12 @@ static int rmw_xireg_csrind(CPURISCVState *env, int csrno,
- 
-     if (xiselect_cd_range(isel)) {
-         ret = rmw_xireg_cd(env, csrno, isel, val, new_val, wr_mask);
-+
-+        if (ret && env->virt_enabled && virt &&
-+                !get_field(env->menvcfg, MENVCFG_CDE)) {
-+            return RISCV_EXCP_ILLEGAL_INST;
-+        }
-+
-     } else if (xiselect_ctr_range(csrno, isel)) {
-         ret = rmw_xireg_ctr(env, csrno, isel, val, new_val, wr_mask);
+diff --git a/host/include/ppc64/host/crypto/aes-round.h b/host/include/ppc64/host/crypto/aes-round.h
+index 8062d2a537..06db35a58c 100644
+--- a/host/include/ppc64/host/crypto/aes-round.h
++++ b/host/include/ppc64/host/crypto/aes-round.h
+@@ -34,14 +34,17 @@ static inline AESStateVec aes_accel_ld(const AESState *p, bool be)
+         };
+         asm("lvx %0, 0, %1\n\t"
+             "vperm %0, %0, %0, %2"
+-            : "=v"(r) : "r"(p), "v"(rev), "m"(*p));
++            : "=&v"(r) : "r"(p), "v"(rev), "m"(*p));
      } else {
+ #ifdef __POWER9_VECTOR__
+         asm("lxvb16x %x0, 0, %1" : "=v"(r) : "r"(p), "m"(*p));
+ #else
+-        asm("lxvd2x %x0, 0, %1\n\t"
+-            "xxpermdi %x0, %x0, %x0, 2"
+-            : "=v"(r) : "r"(p), "m"(*p));
++        AESStateVec rev = {
++            0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
++        };
++        asm("lvx %0, 0, %1\n\t"
++            "vperm %0, %0, %0, %2"
++            : "=&v"(r) : "r"(p), "v"(rev), "m"(*p));
+ #endif
+     }
+     return r;
+@@ -62,9 +65,12 @@ static void aes_accel_st(AESState *p, AESStateVec r, bool be)
+ #ifdef __POWER9_VECTOR__
+         asm("stxvb16x %x1, 0, %2" : "=m"(*p) : "v"(r), "r"(p));
+ #else
+-        asm("xxpermdi %x1, %x1, %x1, 2\n\t"
+-            "stxvd2x %x1, 0, %2"
+-            : "=m"(*p), "+v"(r) : "r"(p));
++        AESStateVec rev = {
++            0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
++        };
++        asm("vperm %1, %1, %1, %2\n\t"
++            "stvx %1, 0, %3"
++            : "=m"(*p), "+v"(r) : "v"(rev), "r"(p));
+ #endif
+     }
+ }
 -- 
-2.56.1.windows.1
+2.56.1
 
 
