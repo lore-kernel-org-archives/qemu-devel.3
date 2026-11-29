@@ -1,105 +1,140 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED064606A31C
-	for <qemu-devel@archiver.kernel.org>; Sun, 29 Nov 2026 17:11:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CC7C606A31C
+	for <qemu-devel@archiver.kernel.org>; Sun, 29 Nov 2026 17:15:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=AOWQ//pu
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CzQ2uk1R;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CYSw687u
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xXiPe-00011S-36; Sun, 29 Nov 2026 12:10:06 -0500
+	id 1xXiV4-00077H-I8; Sun, 29 Nov 2026 12:15:43 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
- id 1xXiPZ-0000zd-Ve
- for qemu-devel@nongnu.org; Sun, 29 Nov 2026 12:10:02 -0500
-Received: from mail-yw1-x112e.google.com ([2607:f8b0:4864:20::112e])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
- id 1xXiPU-0005ZP-Ih
- for qemu-devel@nongnu.org; Sun, 29 Nov 2026 12:10:00 -0500
-Received: by mail-yw1-x112e.google.com with SMTP id
- 00721157ae682-8b0ca1ebc8bso81781827b3.2
- for <qemu-devel@nongnu.org>; Sun, 29 Nov 2026 09:09:56 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <brian.cain@oss.qualcomm.com>)
+ id 1xXiUl-00073b-5z
+ for qemu-devel@nongnu.org; Sun, 29 Nov 2026 12:15:26 -0500
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <brian.cain@oss.qualcomm.com>)
+ id 1xXiUh-0004J3-L8
+ for qemu-devel@nongnu.org; Sun, 29 Nov 2026 12:15:22 -0500
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6ATAM1MX3314175
+ for <qemu-devel@nongnu.org>; Sun, 29 Nov 2026 17:15:13 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:message-id
+ :mime-version:subject:to; s=qcppdkim1; bh=aejtcg2J7PXCqnsvCiGCUM
+ ZcJ+Ssr3vXS/79BF3ENIQ=; b=CzQ2uk1R9y/NOFElNRe8EFTI9w7T2Aotxz+WOJ
+ pAp6FV3t7JOAqKftG61cuIaGLavHBwjME5l7+skwbZ9VfsVCsKVlIhlo3tH/iyHn
+ 7m8SJywNma2zeSPFc/yDrirnIGipfkBdcVYYtyWyzhWBh5+mYOdQQAO7Q/stEzNo
+ lR+rpVE/7NplsoPY6vffqIsd931DejI7NvAARupcibp6qcmZK1+5n4KS3ewjEyIL
+ inTvqCUd5z9jfwduJ2KmJ9Q1bYJX3tgJBkRjkGA+uv5YaGFeEcV31TJHrISDIvFv
+ elj0XHIBTBNVqTD+3Dah24Y0Wr+2DIRQlWGtPGa+PgmTDHxw==
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com
+ [74.125.82.200])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7p9gkh87-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <qemu-devel@nongnu.org>; Sun, 29 Nov 2026 17:15:13 +0000 (GMT)
+Received: by mail-dy1-f200.google.com with SMTP id
+ 5a478bee46e88-382af5cfc58so1693700eec.0
+ for <qemu-devel@nongnu.org>; Sun, 29 Nov 2026 09:15:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=tenstorrent.com; s=google; t=1795972195; x=1796576995; darn=nongnu.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=d7xQzn4Jf2V4KUwzltZSGilgUKyTPB3O9z50rO+WoIM=;
- b=AOWQ//puWxarzvxgkxrzagfGaOj4IpKRb2UhPDlAJlS28VL1Fy6PXaNRuEBIOduI4A
- lvgv5nWTgc43hOWh1fcI9aQlyXv4zE4GKiwotaOUrqXxRAbbMjQudP6JsrQpm7Q7JQg5
- c+mIPYCLTmAP7TbhCQKbc7BLp/rgq/I2BAwjYXPjA0yi2IOwrIs7JICkL4bItHB8Tx4s
- HzACdP/6ADhjYeDMBbZzTXMOGHvKkjjLgwNMPUt+dsmkWJGADW3jXKltE/hwANW+PN/F
- RCYKqC7SWeRAvI6T4dBNZhVzuXPf62FhR5mTHW2VpJb99Xjd85awvr5ANLPQN7Iy0DuZ
- gdaQ==
+ d=oss.qualcomm.com; s=google; t=1795972512; x=1796577312; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=aejtcg2J7PXCqnsvCiGCUMZcJ+Ssr3vXS/79BF3ENIQ=;
+ b=CYSw687uVzFSmwUDXlajdcGXStzJvBp+OYBqTzhZU+rSnSutTJfb3wsAfYjBfdD1db
+ hzkwKqB+dxZ4PAnv/sQywZzYmQacClkqgoYb44tiozotjks/1KvnJo4PGuYrYryCBI93
+ F/CktYbyh7dYM994G7BxokvMVc8cU8Qep/KDFkwwVo6p7TSmHJm/hJbJjcUJU1n0GIBU
+ ZOqtDr/Etrt/rx3/FCwyFWPEaQyj3zL5QlksM9TaIuam44eD5PBiFWuCNz23+FC1yjxb
+ g8ry+P3VgNH0JPx4bQvWpKYkHXeBdCdzWsBMDXjFomZaX7PlBMlT4b9aewWUttDdcsAf
+ S5DQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795972195; x=1796576995;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=d7xQzn4Jf2V4KUwzltZSGilgUKyTPB3O9z50rO+WoIM=;
- b=lmwNNAAz1cjVeNSLQAY2Nhe2EDcc4PnTp4+LdUGho8HXsZVqIPSRE7UcS8h2bL6NoA
- y9/+5LshAp13CIK3ytY7yn18VE1e04lecmUCxvugZ6i+T71Q9/YLuJFTVZva0kYtQ+9I
- L/1P78FLTu8Orv+BL5Er2uLklvm75JcEXdRjqyfBgOvkw+q/GXNAvSGGBzljGlhboZ05
- ZaTHLW4JSYfxri6k0LaY12C7CaYno7QmBTvO0EhdIurp7/2z+GnZ4T4m79eJK4tU++CJ
- v9e9xswVQeb2xpYc37W1hwSMx/Qb5I7bXjluTwWY4P9RsDMUEIblrWNY86oMU3jNHTJw
- OebQ==
-X-Gm-Message-State: APuU4Z+KkNDr+0NCrHQSomxPW9Jq0DydMslpH4M7AsDIpiaMOVX96HGn
- Rq3m9/eXmbKZMA0v4ihMtl8jZ6i5KpZ2wcXEY63qW8IRJrp6K7CYPFko6TFbabJOgIzzrPd6/uQ
- WBDK76mM=
-X-Gm-Gg: AZFdTZedBaBjMcLUkn6hPedhNoaysnTpVnNT5SSN0M+i0ndRqmFowtF/drBI2HR2eEc
- 7LQT6503e+ITwTjoYQme6t1XdFdWlJrZjspQT3ULpACtZ6xaq6Eudxgj/cVIWHJx4f8AdmGub1i
- CiJVZUHTdGDkoC47yz9tRaJ5ATj3SJzUWf0VJl8w84aJZ9ySjgOCuOtGm/Lo3l1RIh72bLw2vsy
- HF7MXc8wjCqGZDuyKuA4pIwdZSlIVhSb369++NVcQE1AUFRjmpj1pf51z7zfpjpEstDQ5hwvuSa
- DwlxSIFko9E7p9EmyjrU8ThKZrsIJaC3B0J6UaVsfBBzymFqsIGgNIzXVsEpAYqL5IBOTRullxg
- uA9Y14E16Rfj74iJQhzeqvLm18uOEKjU3acca3QoR8p8pnsUGfvJ16IwL/xSXV1QeUH+4nCttnh
- pLu1VvDNmmagNWjrODKW9XyvA48bz4SINruoeqoOhW8kl6549nmf8ZQRtNytDFY4h4gzHlHD8+W
- QEhRXbJl67WHrOAf4o9Fmt8+94cU8/nu/yJZcayJO6ze+FVngxUaUg7jJFOSKdexApX0VmpAiVd
- rGaxAKHiCiWVYNeofy7weIbJSf2kGMh/9yHE/+J36M2mJr2RzBqOwfdn9XDR0VzXDP4GauJQdJp
- Uidw8HKwu
-X-Received: by 2002:a05:690c:3703:b0:8b4:cba5:fd6d with SMTP id
- 00721157ae682-8b520556149mr119163257b3.66.1795972194906; 
- Sun, 29 Nov 2026 09:09:54 -0800 (PST)
-Received: from [192.168.2.129] ([2600:1700:220:59e0:c9dd:5601:d0c8:5eb6])
- by smtp.gmail.com with ESMTPSA id
- 00721157ae682-8b52028d160sm120348927b3.10.2026.11.29.09.09.54
+ d=1e100.net; s=20260707; t=1795972512; x=1796577312;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=aejtcg2J7PXCqnsvCiGCUMZcJ+Ssr3vXS/79BF3ENIQ=;
+ b=fCwCEeaRcbNOiUpW+iM3ckfu8kSFM7BUicaHVX5fZeaA6tux7rb+W7Kdu2ihmcaLrr
+ t2uT9PjxwU9lVfpkyhTuQFICt5rfIolWx23Y8CkeVl0hbW/8HMaJkom+cA6N8RWdWIOi
+ KLp7y6RdzjL3tJNRtOMuk2/Ia+Ao4ttNiec3d/Ys/pCPdE7OWPLNuC+mY0uCXU6WHhyD
+ p0gELII53v6EM6A3oE8lKkAm31nwtdmuSuP/kyZEPWo/3n7py0fjuTlCxlJP0+Wy0QNn
+ K1U13V1q48DVrC0/TMoRch4NkOV7g3hQPQ483nplOHpXFeRTOPazQUzEuDhPzspkJU/1
+ 5xeg==
+X-Gm-Message-State: APuU4Z/z0lZan4MkFX30OfU042GbfU8NnzE281Iy2nE4aLmYno97ha/l
+ R7aUivDgIC50FbrCSvHUevdaGg6nboflfoX8UYdQovgkKSAXOr/AW2uA1pwCuAzELn5esgLXZ/j
+ 8FV21CPzuN7n/3PVEndclBxH9oUEKxyUEVFx8uEA8SkA+DQC9hiN8jS2aKPOvKqC8/A==
+X-Gm-Gg: AZFdTZdG1QcgLy8ehn1mZIBuj98bvsKS3UnJfGnBUYSisYS72mVGQw3S0X345zpID9S
+ FVtIT6jZ2MLAXEtXTRDJ+Okql9aUZBhUHUsiw88hl1krxn993Ibkr+cojwSzbzGG3BFuzL52LUg
+ 9vF4t0A6nzx37P3TxVNIWavq9PHF9E51wW0AMTb3jLJiPHgSwk4f2RQnc4/wXBwRw41hsiao6C/
+ wup3kvPKR0SzQvWKs8DytGEf0MMFa4O20d+o2aPLzaIlQGR6GQbHd6U1sNVLlkwDvvg/UVKS4ny
+ SKNTvmlkm3/8AiN4rWjkOvHATspmpgUcy2M7GOmbLyJLOxHiZfyUeU8dCNYTKfMTryAb77M1skt
+ sjc0LoMvAjFPOCAF6mwx1XWH8+u8Awi4ctJ1Uaiwb3LicxPsYu+tFdsy/6dJK526r6qgpRDjpe+
+ WlvlFfpCkyVBkg1QWLjPiFBw==
+X-Received: by 2002:a05:7300:1899:b0:386:b6e2:9fa1 with SMTP id
+ 5a478bee46e88-386b6e2a02fmr29764109eec.34.1795972512080; 
+ Sun, 29 Nov 2026 09:15:12 -0800 (PST)
+X-Received: by 2002:a05:7300:1899:b0:386:b6e2:9fa1 with SMTP id
+ 5a478bee46e88-386b6e2a02fmr29764062eec.34.1795972511456; 
+ Sun, 29 Nov 2026 09:15:11 -0800 (PST)
+Received: from hu-bcain-lv.qualcomm.com (Global_NAT1.qualcomm.com.
+ [129.46.96.20]) by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-385672c6f31sm90456956eec.15.2026.11.29.09.15.10
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 29 Nov 2026 09:09:54 -0800 (PST)
-From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
-Date: Sun, 29 Nov 2026 11:09:20 -0600
-Subject: [PATCH v2 1/9] target/riscv: Add Spacemit X100 CPU type
+ Sun, 29 Nov 2026 09:15:10 -0800 (PST)
+From: Brian Cain <brian.cain@oss.qualcomm.com>
+To: qemu-devel@nongnu.org
+Cc: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ =?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>,
+ Ani Sinha <anisinha@redhat.com>, Brian Cain <brian.cain@oss.qualcomm.com>,
+ Laurent Vivier <laurent@vivier.eu>, Helge Deller <deller@gmx.de>
+Subject: [PATCH for-12.0 v3 0/5] dump, hexagon: add support for cores
+Date: Sun, 29 Nov 2026 09:15:04 -0800
+Message-Id: <20261129171509.686114-1-brian.cain@oss.qualcomm.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-spacemit_k3-v2-1-462c078463e9@oss.tenstorrent.com>
-References: <20261129-spacemit_k3-v2-0-462c078463e9@oss.tenstorrent.com>
-In-Reply-To: <20261129-spacemit_k3-v2-0-462c078463e9@oss.tenstorrent.com>
-To: qemu-devel@nongnu.org
-Cc: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>, 
- Palmer Dabbelt <palmer@dabbelt.com>, 
- Alistair Francis <alistair.francis@wdc.com>, 
- Weiwei Li <liwei1518@gmail.com>, 
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>, 
- Liu Zhiwei <zhiwei_liu@linux.alibaba.com>, 
- Chao Liu <chao.liu@processmission.com>, qemu-riscv@nongnu.org, 
- Jeuk Kim <jeuk20.kim@samsung.com>, 
- Alistair Francis <alistair@alistair23.me>, 
- Paolo Bonzini <pbonzini@redhat.com>, 
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, mps@arvanta.net, 
- tgamblin@baylibre.com, w1355457260@gmail.com
-X-Mailer: b4 0.15.1
-Received-SPF: pass client-ip=2607:f8b0:4864:20::112e;
- envelope-from=asrinivasan@tenstorrent.com; helo=mail-yw1-x112e.google.com
-X-Spam_score_int: -19
-X-Spam_score: -2.0
+Content-Transfer-Encoding: base64
+X-Authority-Analysis: v=2.4 cv=BuYIUoX5 c=1 sm=1 tr=0 ts=6b0c5da1 cx=c_pps
+ a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=BmgYcRIU7yPiCFNHKvoA:9 a=QEXdDO2ut3YA:10
+ a=6Ab_bkdmUrQuMsNx7PHu:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI5MDA2OCBTYWx0ZWRfX2r76CXIu9tAN
+ 4TxZnvAbp3xcWyXBM+n+FjNBFO/ueDgRyxyIo3Efvs0OCCvjdyX0ScOaX0mbXWtsWB8DTMXSG3j
+ iA7X+yIWVdCsgjmi25nuq7j2HUXMKT0=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI5MDA2OCBTYWx0ZWRfX2MfSkfym8OBx
+ VGJOMmgp0h98lPQZWMNjlP/DMC9fsOXc0dDFFlLkujQJ93HrtiDiCdCg2WG0bBj5zdG1wWhVEwz
+ No+qiU3wHeb+NmuUQ9QVrxUkJ5y7yAB6vnQt3NLTfZYnxyYjWUPDh2u3Ar41yX+k/9YO1mA+3a/
+ uWTl51Kqw2zwnJg0Oexc2qe1XV/gIGtIPmaM3FWW3g2IDEd+kNE4CRRlYZ6zKfK1w04h/BG3F7t
+ eVK62Mr9rEO7+llQR3Ovv8r1PC/YEmrX4wMml+FISjkdA2eqKOYOh2iDXIVaNzxcg9wUKkigRtx
+ xNnAy2FMweS4JdQ0A7u5LCPAdPG/rJiIQF43QezUx/iS/o1m7jFkdf3eUPvir1NrKpUJEerv2j+
+ cLPxzofm7q6fXH3ATt8z0LRdknFXd267QsiLZ3dN+qtm3BAxv2fCiukP/snQITvFPJYt6Bwyk3l
+ UEOl6AzYExuk+lI7pdg==
+X-Proofpoint-ORIG-GUID: _rser6A0j-VWd_3dUyJ9zGEQ--gtkF0y
+X-Proofpoint-GUID: _rser6A0j-VWd_3dUyJ9zGEQ--gtkF0y
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-29_03,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 malwarescore=0 lowpriorityscore=0 clxscore=1015 phishscore=0
+ priorityscore=1501 suspectscore=0 adultscore=0 bulkscore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611290068
+Received-SPF: pass client-ip=205.220.180.131;
+ envelope-from=brian.cain@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_NONE=-0.0001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -111,289 +146,43 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-21.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Adds a CPU definition for the X100 cores present in the Spacemit K3 SoC.
-The CPU definition is based on information from datasheet[1] and Linux
-device tree. The custom CSRs are based on what the Spacemit K3 bootrom,
-U-Boot SPL and OpenSBI write to during the boot process.
-
-[1] https://github.com/spacemit-com/docs-chip/tree/main/en/key_stone/k3
-
-Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
----
- MAINTAINERS                     |  6 +++
- target/riscv/cpu-qom.h          |  1 +
- target/riscv/cpu.c              | 88 +++++++++++++++++++++++++++++++++++++++++
- target/riscv/cpu_vendorid.h     |  4 ++
- target/riscv/tcg/csr.h          |  3 ++
- target/riscv/tcg/meson.build    |  1 +
- target/riscv/tcg/spacemit_csr.c | 82 ++++++++++++++++++++++++++++++++++++++
- 7 files changed, 185 insertions(+)
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 40bf63651c..a9dbb39815 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -1854,6 +1854,12 @@ F: hw/*/*sifive*.c
- F: include/hw/*/*sifive*.h
- F: tests/functional/riscv64/test_sifive_u.py
- 
-+Spacemit Machines
-+M: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
-+L: qemu-riscv@nongnu.org
-+S: Supported
-+F: target/riscv/tcg/spacemit_csr.c
-+
- Tenstorrent Machines
- M: Joel Stanley <joel@jms.id.au>
- M: Nicholas Piggin <npiggin@gmail.com>
-diff --git a/target/riscv/cpu-qom.h b/target/riscv/cpu-qom.h
-index 61234842e3..d88a56f514 100644
---- a/target/riscv/cpu-qom.h
-+++ b/target/riscv/cpu-qom.h
-@@ -56,6 +56,7 @@
- #define TYPE_RISCV_CPU_THEAD_C908       RISCV_CPU_TYPE_NAME("thead-c908")
- #define TYPE_RISCV_CPU_THEAD_C908V      RISCV_CPU_TYPE_NAME("thead-c908v")
- #define TYPE_RISCV_CPU_VEYRON_V1        RISCV_CPU_TYPE_NAME("veyron-v1")
-+#define TYPE_RISCV_CPU_SPACEMIT_X100    RISCV_CPU_TYPE_NAME("spacemit-x100")
- #define TYPE_RISCV_CPU_TT_ASCALON       RISCV_CPU_TYPE_NAME("tt-ascalon")
- #define TYPE_RISCV_CPU_XIANGSHAN_NANHU  RISCV_CPU_TYPE_NAME("xiangshan-nanhu")
- #define TYPE_RISCV_CPU_XIANGSHAN_KMH    RISCV_CPU_TYPE_NAME("xiangshan-kunminghu")
-diff --git a/target/riscv/cpu.c b/target/riscv/cpu.c
-index 15c27f4ce4..03a44452d4 100644
---- a/target/riscv/cpu.c
-+++ b/target/riscv/cpu.c
-@@ -3616,6 +3616,94 @@ static const TypeInfo riscv_cpu_type_infos[] = {
-         .misa_mxl_max = MXL_RV64,
-     ),
- 
-+    DEFINE_RISCV_CPU(TYPE_RISCV_CPU_SPACEMIT_X100, TYPE_RISCV_VENDOR_CPU,
-+        .misa_mxl_max = MXL_RV64,
-+        .misa_ext = RVG | RVB | RVC | RVS | RVU | RVH | RVV,
-+        .priv_spec = PRIV_VERSION_1_13_0,
-+        .vext_spec = VEXT_VERSION_1_00_0,
-+#if !defined(CONFIG_USER_ONLY)
-+        .cfg.pmp_granularity = 1 << 12,
-+        /*
-+         * QEMU doesn't allow setting this yet
-+         * .cfg.pmp_addr_bits = 38,
-+         */
-+        .custom_csrs = spacemit_csr_list,
-+        .num_triggers = 4,
-+        .cfg.ext_sdtrig = true,
-+#endif
-+
-+        /* ISA extensions */
-+        .cfg.mmu = true,
-+        .cfg.vlenb = 256 >> 3,
-+        .cfg.elen = 64,
-+        .cfg.pmp = true,
-+        .cfg.pmp_regions = 16,
-+        .cfg.cbom_blocksize = 64,
-+        .cfg.cbop_blocksize = 64,
-+        .cfg.cboz_blocksize = 64,
-+        .cfg.ext_zic64b = true,
-+        .cfg.ext_zicbom = true,
-+        .cfg.ext_zicbop = true,
-+        .cfg.ext_zicboz = true,
-+        .cfg.ext_zicntr = true,
-+        .cfg.ext_zicond = true,
-+        .cfg.ext_zicsr = true,
-+        .cfg.ext_zifencei = true,
-+        .cfg.ext_zihintntl = true,
-+        .cfg.ext_zihintpause = true,
-+        .cfg.ext_zihpm = true,
-+        .cfg.ext_zimop = true,
-+        .cfg.ext_zawrs = true,
-+        .cfg.ext_zfa = true,
-+        .cfg.ext_zfbfmin = true,
-+        .cfg.ext_zfh = true,
-+        .cfg.ext_zfhmin = true,
-+        .cfg.ext_zcb = true,
-+        .cfg.ext_zcmop = true,
-+        .cfg.ext_zba = true,
-+        .cfg.ext_zbb = true,
-+        .cfg.ext_zbc = true,
-+        .cfg.ext_zbs = true,
-+        .cfg.ext_zkt = true,
-+        .cfg.ext_zvbb = true,
-+        .cfg.ext_zvbc = true,
-+        .cfg.ext_zvfbfmin = true,
-+        .cfg.ext_zvfbfwma = true,
-+        .cfg.ext_zvfh = true,
-+        .cfg.ext_zvfhmin = true,
-+        .cfg.ext_zvkb = true,
-+        .cfg.ext_zvkg = true,
-+        .cfg.ext_zvkn = true,
-+        .cfg.ext_zvknc = true,
-+        .cfg.ext_zvkned = true,
-+        .cfg.ext_zvkng = true,
-+        .cfg.ext_zvknha = true,
-+        .cfg.ext_zvknhb = true,
-+        .cfg.ext_zvks = true,
-+        .cfg.ext_zvksc = true,
-+        .cfg.ext_zvksed = true,
-+        .cfg.ext_zvksg = true,
-+        .cfg.ext_zvksh = true,
-+        .cfg.ext_zvkt = true,
-+        .cfg.ext_smaia = true,
-+        .cfg.ext_smcntrpmf = true,
-+        .cfg.ext_smstateen = true,
-+        .cfg.ext_ssaia = true,
-+        .cfg.ext_sscofpmf = true,
-+        .cfg.ext_sstc = true,
-+        .cfg.ext_svinval = true,
-+        .cfg.ext_svnapot = true,
-+        .cfg.ext_svpbmt = true,
-+
-+        .cfg.mvendorid = SPACEMIT_VENDOR_ID,
-+        .cfg.marchid = SPACEMIT_X100_MARCHID,
-+        .cfg.mimpid = SPACEMIT_X100_MIMPID,
-+
-+        .cfg.pmu_mask = MAKE_64BIT_MASK(3, 16),
-+
-+        .cfg.max_satp_mode = VM_1_10_SV39,
-+    ),
-+
-     DEFINE_RISCV_CPU(TYPE_RISCV_CPU_THEAD_C906, TYPE_RISCV_VENDOR_CPU,
-         .misa_mxl_max = MXL_RV64,
-         .misa_ext = RVG | RVC | RVS | RVU,
-diff --git a/target/riscv/cpu_vendorid.h b/target/riscv/cpu_vendorid.h
-index 751a13aace..885604604d 100644
---- a/target/riscv/cpu_vendorid.h
-+++ b/target/riscv/cpu_vendorid.h
-@@ -10,4 +10,8 @@
- 
- #define TENSTORRENT_VENDOR_ID   0x7a1
- 
-+#define SPACEMIT_VENDOR_ID      0x710
-+#define SPACEMIT_X100_MARCHID   0x8000000058000002
-+#define SPACEMIT_X100_MIMPID    0x33d8a600
-+
- #endif /*  TARGET_RISCV_CPU_VENDORID_H */
-diff --git a/target/riscv/tcg/csr.h b/target/riscv/tcg/csr.h
-index 53ba3b4a4d..e2515a9e4c 100644
---- a/target/riscv/tcg/csr.h
-+++ b/target/riscv/tcg/csr.h
-@@ -81,6 +81,9 @@ bool riscv_csr_is_vpu(int csrno);
- void riscv_get_csr_ops(int csrno, riscv_csr_operations *ops);
- void riscv_set_csr_ops(int csrno, const riscv_csr_operations *ops);
- 
-+/* In spacemit_csr.c */
-+extern const RISCVCSR spacemit_csr_list[];
-+
- /* In th_csr.c */
- extern const RISCVCSR th_csr_list[];
- 
-diff --git a/target/riscv/tcg/meson.build b/target/riscv/tcg/meson.build
-index 86805b30cb..3d7fc5fcc7 100644
---- a/target/riscv/tcg/meson.build
-+++ b/target/riscv/tcg/meson.build
-@@ -24,6 +24,7 @@ riscv_system_ss.add(files(
-   'mips_csr.c',
-   'pmp.c',
-   'pmu.c',
-+  'spacemit_csr.c',
-   'th_csr.c',
- ))
- 
-diff --git a/target/riscv/tcg/spacemit_csr.c b/target/riscv/tcg/spacemit_csr.c
-new file mode 100644
-index 0000000000..8f7a9b9418
---- /dev/null
-+++ b/target/riscv/tcg/spacemit_csr.c
-@@ -0,0 +1,82 @@
-+/*
-+ * Spacemit X100 CSRs
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ *
-+ * Copyright 2026 Anirudh Srinivasan
-+ */
-+
-+#include "qemu/osdep.h"
-+#include "cpu.h"
-+#include "cpu_vendorid.h"
-+#include "csr.h"
-+
-+#define CSR_SPACEMIT_TCMCFG   0x5db
-+#define CSR_SPACEMIT_MSETUP   0x7c0
-+#define CSR_SPACEMIT_MHCR     0x7c1
-+#define CSR_SPACEMIT_MHCOR    0x7c2
-+#define CSR_SPACEMIT_PMACFG0  0x7de
-+#define CSR_SPACEMIT_PMAADDR8 0x7e8
-+#define CSR_SPACEMIT_ML2SETUP 0x7f0
-+#define CSR_SPACEMIT_ML2HINT  0x7f7
-+#define CSR_SPACEMIT_MVMD1    0xbf9
-+
-+static RISCVException read_zero(CPURISCVState *env, int csrno,
-+                                target_ulong *val)
-+{
-+    *val = 0;
-+
-+    return RISCV_EXCP_NONE;
-+}
-+
-+static RISCVException write_none(CPURISCVState *env, int csrno,
-+                                 target_ulong val, uintptr_t ra)
-+{
-+    return RISCV_EXCP_NONE;
-+}
-+
-+static RISCVException any_x100(CPURISCVState *env, int csrno)
-+{
-+    if (env_archcpu(env)->cfg.mimpid != SPACEMIT_X100_MIMPID ||
-+      env_archcpu(env)->cfg.marchid != SPACEMIT_X100_MARCHID) {
-+        return RISCV_EXCP_ILLEGAL_INST;
-+    }
-+
-+    return RISCV_EXCP_NONE;
-+}
-+
-+static bool test_spacemit_mvendorid(RISCVCPU *cpu)
-+{
-+    return cpu->cfg.mvendorid == SPACEMIT_VENDOR_ID;
-+}
-+
-+const RISCVCSR spacemit_csr_list[] = {
-+    { .csrno = CSR_SPACEMIT_TCMCFG,
-+      .insertion_test = test_spacemit_mvendorid,
-+      .csr_ops = { "tcmcfg", any_x100, read_zero, write_none } },
-+    { .csrno = CSR_SPACEMIT_MSETUP,
-+      .insertion_test = test_spacemit_mvendorid,
-+      .csr_ops = { "msetup", any_x100, read_zero, write_none } },
-+    { .csrno = CSR_SPACEMIT_MHCR,
-+      .insertion_test = test_spacemit_mvendorid,
-+      .csr_ops = { "mhcr", any_x100, read_zero, write_none } },
-+    { .csrno = CSR_SPACEMIT_MHCOR,
-+      .insertion_test = test_spacemit_mvendorid,
-+      .csr_ops = { "mhcor", any_x100, read_zero, write_none } },
-+    { .csrno = CSR_SPACEMIT_PMACFG0,
-+      .insertion_test = test_spacemit_mvendorid,
-+      .csr_ops = { "pmacfg0", any_x100, read_zero, write_none } },
-+    { .csrno = CSR_SPACEMIT_PMAADDR8,
-+      .insertion_test = test_spacemit_mvendorid,
-+      .csr_ops = { "pmaaddr8", any_x100, read_zero, write_none } },
-+    { .csrno = CSR_SPACEMIT_ML2SETUP,
-+      .insertion_test = test_spacemit_mvendorid,
-+      .csr_ops = { "ml2setup", any_x100, read_zero, write_none } },
-+    { .csrno = CSR_SPACEMIT_ML2HINT,
-+      .insertion_test = test_spacemit_mvendorid,
-+      .csr_ops = { "ml2hint", any_x100, read_zero, write_none } },
-+    { .csrno = CSR_SPACEMIT_MVMD1,
-+      .insertion_test = test_spacemit_mvendorid,
-+      .csr_ops = { "mvmd1", any_x100, read_zero, write_none } },
-+    { }
-+};
-
--- 
-2.43.0
-
+QSBidWdmaXggYW5kIGltcGxlbWVudGF0aW9uIG9mIGNvcmUgZHVtcHMgZm9yIGhleGFnb24gbGlu
+dXgtdXNlciBhbmQgc3lzZW11LgoKImZpeCBlX2Voc2l6ZSBpbiBFTEYgY29yZSBoZWFkZXJzIiBz
+ZWVtZWQgbGlrZSBpdCBtaWdodCBub3QgYmUgYXBwcm9wcmlhdGUKZm9yIC1zdGFibGUsIHNvIEkn
+dmUgbm90IHNwZWNpZmljYWxseSBhZGRlZCBpdCBhcyBhIENjL0ZpeGVzLiAgQ291bGQgaXQKY2F1
+c2Ugc29tZSBpbmNvbXBhdGliaWxpdHk/ICBTZWVtcyBzYWZlciB0byBqdXN0IGxhbmQgaXQgZm9y
+IGZ1dHVyZSByZWxlYXNlcy4KCkluIHYzOiBhZGRlZCBITVggbm90ZSB0byByZWNvcmQgSE1YIHN0
+YXRlLgoKSW4gdjI6IHJlcGxhY2VkIGBpZiAoIWNwdS0+dGxiKWAgd2l0aCBhc3NlcnRpb25zIGlu
+ICJkdW1wIHZlY3RvciBhbmQgc3lzCnJlZ3MgaW4gY29yZXMiIGFuZCAic3VwcG9ydCBFTEYgY29y
+ZSBkdW1wcyIuCgp2MjogaHR0cHM6Ly9sb3JlLmtlcm5lbC5vcmcvcWVtdS1kZXZlbC8yMDI2MTEy
+NzIwMzIwOS40Mjc1Mi0xLWJyaWFuLmNhaW5Ab3NzLnF1YWxjb21tLmNvbS8KdjE6IGh0dHBzOi8v
+bG9yZS5rZXJuZWwub3JnL3FlbXUtZGV2ZWwvMjAyNjExMjUxOTQ4NTUuMzE1NDg0NS0xLWJyaWFu
+LmNhaW5Ab3NzLnF1YWxjb21tLmNvbS8KCkJyaWFuIENhaW4gKDUpOgogIGR1bXA6IGZpeCBlX2Vo
+c2l6ZSBpbiBFTEYgY29yZSBoZWFkZXJzCiAgZHVtcDogbGV0IHRhcmdldHMgc2V0IGVfZmxhZ3Mg
+aW4gdGhlIEVMRiBjb3JlIGhlYWRlcgogIGxpbnV4LXVzZXI6IGxldCB0YXJnZXRzIGFkZCBub3Rl
+cyB0byBjb3JlIGR1bXBzCiAgdGFyZ2V0L2hleGFnb246IHN1cHBvcnQgRUxGIGNvcmUgZHVtcHMK
+ICB0YXJnZXQvaGV4YWdvbjogZHVtcCB2ZWN0b3IgYW5kIHN5cyByZWdzIGluIGNvcmVzCgogaW5j
+bHVkZS9ody9oZXhhZ29uL2hleGFnb25fdGxiLmggfCAgMTAgKwogaW5jbHVkZS9zeXN0ZW0vZHVt
+cC1hcmNoLmggICAgICAgfCAgIDEgKwogbGludXgtdXNlci9oZXhhZ29uL3RhcmdldF9lbGYuaCAg
+fCAgIDggKwogbGludXgtdXNlci9sb2FkZXIuaCAgICAgICAgICAgICAgfCAgIDkgKwogdGFyZ2V0
+L2hleGFnb24vY29yZS1kdW1wLmggICAgICAgfCAgOTAgKysrKysrKysKIHRhcmdldC9oZXhhZ29u
+L2NwdS5oICAgICAgICAgICAgIHwgICAyICstCiB0YXJnZXQvaGV4YWdvbi9pbnRlcm5hbC5oICAg
+ICAgICB8ICAgOCArCiBkdW1wL2R1bXAuYyAgICAgICAgICAgICAgICAgICAgICB8ICAgNiArLQog
+aHcvaGV4YWdvbi9oZXhhZ29uX3RsYi5jICAgICAgICAgfCAgMTcgKysKIGxpbnV4LXVzZXIvZWxm
+bG9hZC5jICAgICAgICAgICAgIHwgIDE0ICsrCiBsaW51eC11c2VyL2hleGFnb24vZWxmbG9hZC5j
+ICAgICB8ICAxNCArKwogdGFyZ2V0L2hleGFnb24vYXJjaF9kdW1wLmMgICAgICAgfCAxMjUgKysr
+KysrKysrKysrCiB0YXJnZXQvaGV4YWdvbi9jb3JlX25vdGVzLmMgICAgICB8IDMzOCArKysrKysr
+KysrKysrKysrKysrKysrKysrKysrKysrCiB0YXJnZXQvaGV4YWdvbi9jcHUuYyAgICAgICAgICAg
+ICB8ICAxNyArLQogdGFyZ2V0L2hleGFnb24vbWVzb24uYnVpbGQgICAgICAgfCAgIDIgKwogMTUg
+ZmlsZXMgY2hhbmdlZCwgNjU2IGluc2VydGlvbnMoKyksIDUgZGVsZXRpb25zKC0pCiBjcmVhdGUg
+bW9kZSAxMDA2NDQgdGFyZ2V0L2hleGFnb24vY29yZS1kdW1wLmgKIGNyZWF0ZSBtb2RlIDEwMDY0
+NCB0YXJnZXQvaGV4YWdvbi9hcmNoX2R1bXAuYwogY3JlYXRlIG1vZGUgMTAwNjQ0IHRhcmdldC9o
+ZXhhZ29uL2NvcmVfbm90ZXMuYwoKLS0gCjIuMzQuMQoK
 
