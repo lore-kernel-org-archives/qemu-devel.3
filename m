@@ -1,95 +1,70 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBA8C606A31C
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 03:49:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83BAE606A325
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 03:51:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HRMoc+5c
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cv6O14zb
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xXsNO-0002CE-1m; Sun, 29 Nov 2026 22:48:26 -0500
+	id 1xXsPj-0006Lf-OQ; Sun, 29 Nov 2026 22:50:51 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xXsN7-00029X-HY
- for qemu-devel@nongnu.org; Sun, 29 Nov 2026 22:48:09 -0500
-Received: from mail-pj1-x1029.google.com ([2607:f8b0:4864:20::1029])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xXsN5-0008Rl-TN
- for qemu-devel@nongnu.org; Sun, 29 Nov 2026 22:48:09 -0500
-Received: by mail-pj1-x1029.google.com with SMTP id
- 98e67ed59e1d1-3b564fe29cfso500138a91.3
- for <qemu-devel@nongnu.org>; Sun, 29 Nov 2026 19:48:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796010486; x=1796615286; darn=nongnu.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=UR334UbQKcRA7l7g2y2QwtaqlKKwm0rWyY9GpdrfkIs=;
- b=HRMoc+5cr7q1XKbPsNVAxcU7C1e4iiLOBLpyF4wQqaE6Fj5g0cxzaH+qYNaI+Ua8KU
- dwBkK1777t0AZRxbn0Y1nDPOtpQw43g70Ae34U8exeGucahdQXWhFF7SWwmBdvDTxrxI
- sACSeO3JCH28Wpda0BehNfIFq+M0QVHfaPRui+CFUigYhl3jGnYxAvh3pcBUhKmSNt8I
- OxOs7y7c3+N/ecDpnq/v6W2DJ8abShY1hj7VmwUxHs3uFb8n+4+BSEpX8RVXuFsEz9hS
- Vu1vy8zAqJhqShQHdGbkJ3J5FRTK5aduzJF+iPxIiNOPHnbt1EAl27ehoE1D9DFoqAiG
- gBCA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796010486; x=1796615286;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=UR334UbQKcRA7l7g2y2QwtaqlKKwm0rWyY9GpdrfkIs=;
- b=m9LleJliyXpzfSo3WMIINS1G48opOFhS/f2eY8Pxo3ImKerduj+VDpKo1NZB5O2T+q
- ShSakDMflGko1Dbs5BkpbvBm7E9C+i9cXK0Bu4avf7gSH//5dv6gqBo7gLZk6hCAsNdR
- crrc79rXwSg7TLrFPnJCHjMoujxBIpHT54R3Hlp183D5YpxqKJQ9ZTKPnTkkVjzUOUMw
- FaN4MJEoFdjpAzKJumg0afhfcKY6oDI5XRPmQC93jdCMtFNkB+8voRRv/qBSmXRejk10
- V7zCX+Z6xaOng1lNnnCAG3lRGSgip4BL42qFZ9BTuVCwjfMMsu9HuuAKbZZDu1pp+dwN
- Q+fg==
-X-Gm-Message-State: APuU4Z92sXohpcBBaJyxG5iEYgFyhbFK2RwYufq6j/xpx/uP88Lb94ig
- VuZCw+ITxSy9WBdT/afMqHeBwRpEY8s3y/Cj8KbiwGBT0I5cZkvW8sj1
-X-Gm-Gg: AZFdTZfIJDV3dd5QfBWU5f0eoGq7BAUoLxv1CgMeFm+avfilIrc9Bt05RgegoTZCFgw
- Mp27uvPpaQ6WFsztn5Eo4g3bxNXIGqyYnIxCsuDtSx5Yzx82x8Alkt2IvJbcFKArilCh636iSYu
- wiTNky2hckSLxDe3g94liQfeW16A6znUoFEV+uOrAT8NW0c4t9HSF6fLHm/7s6jhvkcEmyWhykG
- 8NYq+hMbTn5VP37fBzQm5JEtGFW0PRafd5E2ngTzDIQ9waA9nqsV9NIwKjjOk5Bo9XA4SShspH0
- C/xLc0M5s0EML7+7hwmTnoPHtptUaeQlcTR/WkTv9XepjDkTgcZoZXV3wm/5rqW3I1TE6RDERXH
- V873y66CYYUx41JRVAQv/eFMi1IZ9+bvUFKj9Ylfc3KOwyt77/05dKIcBy3C/hh3fg6CsfMs2O/
- e3XCs8JpXrE/nC9hK88sX/iQuDKevloenTDrmkh4f6x/sFkXLcIXDw6SjSl3+9cdVE7YWvnU5Rk
- je+SOECbsTzD99Ndenc/3lIxulbt+kPPEDnbt48PRPsob5+LfBVvW7Wdmpj0AwgjN58WoJHjYZV
- dNQ9W8QAQS0kTbvIVh1uNMt/eFebdN/YwxA6wAu53xLfJ2JXSutZ84FeZ8vV6PXYgChxlsRLK7B
- WV204SuUhrDShqEbG02ZPHpsHAYo4gjw=
-X-Received: by 2002:a17:90b:578f:b0:3b5:175:5aa8 with SMTP id
- 98e67ed59e1d1-3b501755ac9mr16756843a91.11.1796010486320; 
- Sun, 29 Nov 2026 19:48:06 -0800 (PST)
-Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
- [2605:bc80:3010:104:21e:67ff:fefd:7034])
- by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b495035339sm37315894a91.0.2026.11.29.19.48.05
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 29 Nov 2026 19:48:05 -0800 (PST)
-From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Mon, 30 Nov 2026 03:48:02 +0000
-Subject: [PATCH 6/8] hw/audio/cs4231: Convert to Resettable interface
+ (Exim 4.90_1) (envelope-from <fustini@kernel.org>)
+ id 1xXsPg-00068d-C4; Sun, 29 Nov 2026 22:50:49 -0500
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <fustini@kernel.org>)
+ id 1xXsPe-00024R-KB; Sun, 29 Nov 2026 22:50:48 -0500
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id B156161B7D;
+ Mon, 30 Nov 2026 03:50:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FCCB1F0089A;
+ Mon, 30 Nov 2026 03:50:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796010635;
+ bh=ykUs4wyWh2SSHe3hp0fHfW0o05nnd/BBKUC4EseBDhU=;
+ h=Date:From:To:Cc:Subject:References:In-Reply-To;
+ b=cv6O14zbF5ry0odbfmh9+TykKRO91pURJihawErCoMaQk2E2jOdA5OXROokBEwoVT
+ YqZ1PTUonobZSE7ngXT48Lkxk6UK05J0yV/PWHpEU8eBrLeQ42kBKH7LWs8/Tp74t2
+ 1VQmN73ypuWvxrzPqyYiij26mywIioRcVzSI4Xz0HohTVN/L2R7GcfwQqEI1kzMGW8
+ EHQPfjdo+2ZXywDWhliSE42vxHGV6ABds27iL7wWqmBUfP5XYQOi8MUHocle0sOzqd
+ ZH+atdpaTqRnuxibltaMb00cAMgZt1zvGnTALxlEBfExWiFr8BjcPJT/EWLITPfjuL
+ FpFLh5hxAANeA==
+Date: Sun, 29 Nov 2026 19:50:34 -0800
+From: Drew Fustini <fustini@kernel.org>
+To: Sunil V L <sunilvl@oss.qualcomm.com>
+Cc: qemu-devel@nongnu.org, qemu-riscv@nongnu.org,
+ Palmer Dabbelt <palmer@dabbelt.com>,
+ Alistair Francis <alistair.francis@wdc.com>,
+ Weiwei Li <liwei1518@gmail.com>,
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ Liu Zhiwei <zhiwei_liu@linux.alibaba.com>,
+ Chao Liu <chao.liu@processmission.com>,
+ "Michael S . Tsirkin" <mst@redhat.com>,
+ Igor Mammedov <imammedo@redhat.com>, Ani Sinha <anisinha@redhat.com>,
+ Anup Patel <anup.patel@oss.qualcomm.com>,
+ Prajwal N <prajwal.n@oss.qualcomm.com>,
+ Shankar C <shankar.c@oss.qualcomm.com>,
+ Sia Jee Heng <jeeheng.sia@starfivetech.com>
+Subject: Re: [PATCH v2 2/4] hw/riscv/virt: Add ACPI PPTT table
+Message-ID: <awzyiiVpRvw92PJt@thelio>
+References: <20261015064957.4076464-1-sunilvl@oss.qualcomm.com>
+ <20261015064957.4076464-3-sunilvl@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261130-audio-resettable-v1-6-8c05d5953617@gmail.com>
-References: <20261130-audio-resettable-v1-0-8c05d5953617@gmail.com>
-In-Reply-To: <20261130-audio-resettable-v1-0-8c05d5953617@gmail.com>
-To: qemu-devel@nongnu.org
-Cc: Gerd Hoffmann <kraxel@redhat.com>, 
- =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1029;
- envelope-from=aleszlucero@gmail.com; helo=mail-pj1-x1029.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261015064957.4076464-3-sunilvl@oss.qualcomm.com>
+Received-SPF: pass client-ip=2600:3c04:e001:324:0:1991:8:25;
+ envelope-from=fustini@kernel.org; helo=tor.source.kernel.org
+X-Spam_score_int: -43
+X-Spam_score: -4.4
+X-Spam_bar: ----
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -102,69 +77,54 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Replace the deprecated device_class_set_legacy_reset() with the
-three-phase ResettableClass interface by setting phases.hold directly,
-as TYPE_SYS_BUS_DEVICE does not implement a parent reset method.
+On Thu, Oct 15, 2026 at 12:19:55PM +0530, Sunil V L wrote:
+> Generate the Processor Properties Topology Table (PPTT) for the RISC-V
+> virt machine.
+> 
+> Describe the machine using separate L1 data and instruction caches plus
+> unified L2 and L3 caches, and enable the corresponding cache and cluster
+> SMP properties.
+> 
+> Signed-off-by: Sunil V L <sunilvl@oss.qualcomm.com>
+> Signed-off-by: Sia Jee Heng <jeeheng.sia@starfivetech.com>
+> ---
+>  hw/riscv/virt-acpi-build.c |  7 ++++++
+>  hw/riscv/virt.c            | 51 ++++++++++++++++++++++++++++++++++++++
+>  include/hw/riscv/virt.h    |  4 +++
+>  3 files changed, 62 insertions(+)
+[..]
+> diff --git a/include/hw/riscv/virt.h b/include/hw/riscv/virt.h
+> index e516898f9ad9..1e498a4f5f6e 100644
+> --- a/include/hw/riscv/virt.h
+> +++ b/include/hw/riscv/virt.h
+> @@ -121,10 +121,14 @@ enum {
+>  #define VIRT_PLIC_SIZE(__num_context) \
+>      (VIRT_PLIC_CONTEXT_BASE + (__num_context) * VIRT_PLIC_CONTEXT_STRIDE)
+>  
+> +#define CPU_MAX_CACHES 16
+> +
+>  bool virt_is_acpi_enabled(RISCVVirtState *s);
+>  bool virt_is_iommu_sys_enabled(RISCVVirtState *s);
+>  void virt_acpi_setup(RISCVVirtState *vms);
+>  
+> +unsigned int virt_get_caches(CPUCoreCaches *caches);
+> +
+>  /*
+>   * The virt machine physical address space used by some of the devices
+>   * namely ACLINT, PLIC, APLIC, and IMSIC depend on number of Sockets,
 
-Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
----
- hw/audio/cs4231.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+This hunk no longer applies on riscv-to-apply.next. Do you plan to post
+a v3? My RQSC series [1] depends on this series.
 
-diff --git a/hw/audio/cs4231.c b/hw/audio/cs4231.c
-index 7844b5b..fbf7fff 100644
---- a/hw/audio/cs4231.c
-+++ b/hw/audio/cs4231.c
-@@ -23,6 +23,7 @@
-  */
- 
- #include "qemu/osdep.h"
-+#include "hw/core/resettable.h"
- #include "hw/core/sysbus.h"
- #include "migration/vmstate.h"
- #include "qemu/module.h"
-@@ -55,9 +56,9 @@ struct CSState {
- #define CS_VER 0xa0
- #define CS_CDC_VER 0x8a
- 
--static void cs_reset(DeviceState *d)
-+static void cs_reset_hold(Object *obj, ResetType type)
- {
--    CSState *s = CS4231(d);
-+    CSState *s = CS4231(obj);
- 
-     memset(s->regs, 0, CS_REGS * 4);
-     memset(s->dregs, 0, CS_DREGS);
-@@ -121,7 +122,7 @@ static void cs_mem_write(void *opaque, hwaddr addr,
-         break;
-     case 4:
-         if (val & 1) {
--            cs_reset(DEVICE(s));
-+            cs_reset_hold(OBJECT(s), RESET_TYPE_COLD);
-         }
-         val &= 0x7f;
-         s->regs[saddr] = val;
-@@ -163,8 +164,9 @@ static void cs4231_init(Object *obj)
- static void cs4231_class_init(ObjectClass *klass, const void *data)
- {
-     DeviceClass *dc = DEVICE_CLASS(klass);
-+    ResettableClass *rc = RESETTABLE_CLASS(klass);
- 
--    device_class_set_legacy_reset(dc, cs_reset);
-+    rc->phases.hold = cs_reset_hold;
-     dc->vmsd = &vmstate_cs4231;
- }
- 
+Thanks,
+Drew
 
--- 
-2.53.0
-
+[1] https://lore.kernel.org/qemu-devel/20261113-riscv-rqsc-v2-0-34d47fa4141e@kernel.org/
 
