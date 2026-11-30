@@ -1,53 +1,53 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F7CF606A31C
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 05:37:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0A87606A31C
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 05:37:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o0hGSbQs
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eSCa9G38
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xXu4H-0004Oy-U4; Mon, 30 Nov 2026 00:36:52 -0500
+	id 1xXu56-0004in-3b; Mon, 30 Nov 2026 00:37:40 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dlemoal@kernel.org>)
- id 1xXu45-0004OK-3N; Mon, 30 Nov 2026 00:36:37 -0500
+ id 1xXu50-0004eD-VG; Mon, 30 Nov 2026 00:37:35 -0500
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dlemoal@kernel.org>)
- id 1xXu43-00009f-Ch; Mon, 30 Nov 2026 00:36:36 -0500
+ id 1xXu4z-0000e3-5y; Mon, 30 Nov 2026 00:37:34 -0500
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id E179240FEC;
- Mon, 30 Nov 2026 05:36:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73C071F00896;
- Mon, 30 Nov 2026 05:36:31 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 1D36843FE0;
+ Mon, 30 Nov 2026 05:37:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FCD11F00919;
+ Mon, 30 Nov 2026 05:37:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796016992;
- bh=M5zykRCFSOn8PuVNnlhOU0Fq10WPVeAFXQmkrXdCCnQ=;
+ s=k20260515; t=1796017043;
+ bh=2c2AMomEORJNoQhn+J9F5tY8N1s4tjG3Y4wP8WwRbtk=;
  h=Date:Subject:To:Cc:References:From:In-Reply-To;
- b=o0hGSbQse1DaB39mUcZMZIH1Sq1+y7eUszsWjCz2Tw5Zdz24NCXDmksSb6EHBOnYa
- rFyllCffyN4bIp0Pnugk+IPXO8BuP7QahDJ3rpaCtJ9T7tSf2V1VE6Ai9f8cxBynMG
- Gh//rEBTNoLnFxLfVwwKH7UgTF/YnzZNuoM2zq1zHt2pVxaOzUGrYDrEQRM1nW5gtr
- ucm0HwQbGQh5uhuTEiSyVV+Exvj9FplSyL3CtC6Xc2/KsPEID5CZqXLxIYrAfHoVDj
- EwColjZk2XOm1twp2MdytoTQus/kDJjSnF/NvOjZU3SvvQbSOnHHEaeCicu+12UEY1
- P6PrYfcNjrw+g==
-Message-ID: <e2f16d1b-ad6b-4602-83d9-fb6acf885f01@kernel.org>
-Date: Mon, 30 Nov 2026 14:36:29 +0900
+ b=eSCa9G38r94tANtg8oIiT1PyYyLVFW0vShLGNilBxaWIg5gRFALJUpftfWQl5wwRi
+ O7n2FWDGuN7WxXE8XAppzrgLYoBC3iIEfB2l/gBkxGbFRsHOR+gC313zw+McOOAJlR
+ PIGQO7ymm1lCPXQB6ZfR9NDRm0TgZxF9IXc1bfKccdLFCMBn+sTHTNC1xBpVPEATTm
+ fz/yqhmiSHssWsLvoJ7XjV4tLlamsaWAHc1GXieDI4E71qga3QRkyIASr8ucGVzC/g
+ DJBv0BYYEqXgnVXBtLZBt5Sgi1pwKPcCYPCLePoZmST4xdIJmGZ3BU9MuxEhUBVnek
+ T7fGY8CqRXdKQ==
+Message-ID: <c6b1173b-a732-410a-b625-b98ce8d9c238@kernel.org>
+Date: Mon, 30 Nov 2026 14:37:21 +0900
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 12/13] hw/ide/ahci: check the LBA range of NCQ commands
+Subject: Re: [PATCH 13/13] hw/ide: report ACS-6 compliance behind AHCI
 To: Niklas Cassel <cassel@kernel.org>, John Snow <jsnow@redhat.com>,
  "Denis V. Lunev" <den@openvz.org>, Fabiano Rosas <farosas@suse.de>,
  Laurent Vivier <lvivier@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>
 Cc: qemu-block@nongnu.org, qemu-devel@nongnu.org
 References: <20261127191250.3298004-1-cassel@kernel.org>
- <20261127191250.3298004-13-cassel@kernel.org>
+ <20261127191250.3298004-14-cassel@kernel.org>
 From: Damien Le Moal <dlemoal@kernel.org>
 Content-Language: en-US
 Organization: Western Digital Research
-In-Reply-To: <20261127191250.3298004-13-cassel@kernel.org>
+In-Reply-To: <20261127191250.3298004-14-cassel@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 Received-SPF: pass client-ip=2600:3c0a:e001:78e:0:1991:8:25;
@@ -78,14 +78,20 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 11/28/26 04:12, Niklas Cassel wrote:
-> A NCQ command were not range checked before being accepted.
+> Behind AHCI, a disk now implements the General Purpose Logging and
+> Sense Data Reporting feature sets, the NCQ logs and RECEIVE FPDMA
+> QUEUED.
 > 
-> The NCQ command was queued and then failed with EIO by the block layer.
+> Report compliance with ACS-6 in IDENTIFY DEVICE: word 80 sets
+> every major version bit from ATA/ATAPI-4 to ACS-6 (bits 13:4), and
+> word 81 reports the latest ACS-6 minor version, ACS-6 version 11
+> (0070h).
 > 
-> Check the range with ide_sect_range_ok() when the command is accepted,
-> and abort it there instead of queuing it (ACS-6 7.24.6). Report sense data
-> LOGICAL BLOCK ADDRESS OUT OF RANGE in the NCQ Command Error log, and
-> account the request as invalid. Add a test.
+> A disk on another controller has none of these, and keeps reporting
+> ATA/ATAPI-4 to ATA/ATAPI-7, with the ATA/ATAPI-5 minor version (0016h).
+> 
+> Correct the comment of that major version, which named ATA-3 to
+> ATA/ATAPI-6. Check both in the identify qtests.
 > 
 > Signed-off-by: Niklas Cassel <cassel@kernel.org>
 
