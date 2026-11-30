@@ -1,115 +1,148 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9465C606A320
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 13:32:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84823606A327
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 13:32:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=BivapFUj;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ZFY1Y3vN
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=MksfzG99;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bl60LETw
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xY1Ty-0001p7-BX; Mon, 30 Nov 2026 08:31:50 -0500
+	id 1xY1UR-00027Q-KK; Mon, 30 Nov 2026 08:32:19 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <tcalifano@redhat.com>)
- id 1xY1Tu-0001n4-Om
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 08:31:47 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
+ id 1xY1UN-00024X-7X
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 08:32:15 -0500
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <tcalifano@redhat.com>)
- id 1xY1Tt-0002BX-46
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 08:31:46 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796045503;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=v8qcTjeSq+ayLJcJ1skbuitLmf56LYwQ8nS6r8zEdQg=;
- b=BivapFUjLvhG6sn98pzlQH84UpScjnoWpu+KIUyRNwtkeESawe2qPU0hPIcFi1rBrne+f9
- gupayWaxukdNHA3am5wJaLvjMzkiJgBlXHNOKoCMcdjhFyagU6WVdqMR+SCGJERkPdo/MR
- RYY+Innw34FmlIAKPXGkmoHTG+Uzj0Y=
-Received: from mail-ej1-f70.google.com (mail-ej1-f70.google.com
- [209.85.218.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-465-63-gpvVEM3SCld_y_h_oPQ-1; Mon, 30 Nov 2026 13:31:41 +0000
-X-MC-Unique: 63-gpvVEM3SCld_y_h_oPQ-1
-X-Mimecast-MFC-AGG-ID: 63-gpvVEM3SCld_y_h_oPQ_1796045500
-Received: by mail-ej1-f70.google.com with SMTP id
- a640c23a62f3a-c49df8fe86eso748602166b.2
- for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 05:31:41 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
+ id 1xY1UL-0002DN-3s
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 08:32:14 -0500
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6AUD8DFT1056878
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 13:32:11 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ LXB5v/jgfVcMDexcZshJKEL8ICNgTv/2cwbPuGVyfzY=; b=MksfzG99NaTYhiZ0
+ Qyk1HuJMZXMcI6PSg5I0oRDuN84jH+YKSv5sskY+/o9e4MP1g6+Ml+mg8m4BNK3t
+ wCV6dmy+aV6+XeQ/mzRM1Ez4ci42Ck120nUBebMtJfE9omvVC1BF5MIpUoesxbFB
+ 4UTHo6HE8XMtKzX9YqLk+XzVw0t6IFXro3rgwDGoJdoj8LB6inAB91wyyBxSm6Ar
+ 3HvcB3JPVQQFuECZDtbUXOZjqc2wALPqp4g33vgm0hLcC4xxXWdiHWMHFrci3Hp1
+ OYzYp4PccqbXQjRFGY6bkidD+F60NiYjiCcCEOIJqkykoqCF1uXwBWvsULieWhYb
+ ElfevA==
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com
+ [74.125.82.199])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j94jrhf1e-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 13:32:10 +0000 (GMT)
+Received: by mail-dy1-f199.google.com with SMTP id
+ 5a478bee46e88-3869865a304so10709196eec.0
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 05:32:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1796045500; x=1796650300; darn=nongnu.org;
- h=in-reply-to:references:to:from:subject:cc:message-id:date
- :content-type:content-transfer-encoding:mime-version:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=v8qcTjeSq+ayLJcJ1skbuitLmf56LYwQ8nS6r8zEdQg=;
- b=ZFY1Y3vNQhZEPiAKQpPjssOM1Ks3Q431M5BAnDedUZ7L3GdbefQ+mJ5FL4+Fg2hRg+
- QnONFAZK0CdxiKyve0ivDfv/rylGREP49X3YEsAZjfYWKWXQt1TFupgtViC+KXvVE5kv
- bJ5Ur7z/Mkz6+LuciOyaEHoYvPiL4XQD3z/++Do0aUujTmn2eO9ih+L8n5Y6AWR/Y8mr
- Hpqd4JH4O+ZXZS9vqNaG4xAkwGS/Rxhm8lquth9uUy3ewaUsaDd25BGtJN/XcBChex20
- YhDzCBqiFamwwW9+C69cyVe1TBpOOJzlv4w0IoqAiNecWf2I420N0v/mI7i3u4/+zH43
- cB+w==
+ d=oss.qualcomm.com; s=google; t=1796045530; x=1796650330; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=LXB5v/jgfVcMDexcZshJKEL8ICNgTv/2cwbPuGVyfzY=;
+ b=bl60LETwMgRl+/Iw4opOpjxEZ7iQru1/Fh4Q0e+mRscPXHmN8O4+amc4ugnGzIYp+F
+ nMAANsYS7yKlnzCW6ieNCnVhId5Myp7RRWaA+dLumTc1mkAsHaoThRjcW9z+MHcQc1gq
+ vuMzfACDHRKr43yRwczedmN0mmWiCB4o2YC96pBHqxfM98TQM6NdUUm0yPbzHAEX++ks
+ VMxHv42xauqNG6ACcUH/w3SRUZUykR6JzJbgN2Lb3BkPwH+AyBSQ1LqiU04J74EBdYP/
+ U7aR2Ww02+BgWwStliCxLO4ONTJOYsiHbMOd9WUemwDruKmx/uyOHoTrbpz488thMMYu
+ CrmA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796045500; x=1796650300;
- h=in-reply-to:references:to:from:subject:cc:message-id:date
- :content-type:content-transfer-encoding:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=v8qcTjeSq+ayLJcJ1skbuitLmf56LYwQ8nS6r8zEdQg=;
- b=tJY31lIVTslGP1qTHfdJs6dO8z19h7NR9DTunmwkhNotui7Cdm162DypXGy9GK3KnL
- 6gMoRelLAL0Jc2644D5kSDkByXbSDUBsdwApyvK+FTegtoyTEmaEvJ83P/ZD1GU2dXCO
- xr4vuAM3qY7ql3O4f7+gH0TQZ2tZ2DE2mVIA6mUa7jl/JXC8XMUorv8nTOQ7DeA59KYN
- RzYP2SaKhCWbbyDod+IjBP3l6SeOdfCduKXSAYE4pIX5TzGKZZvzFwPFR+hcqLSvkOZK
- CPT1XCTuLzIqraBP/602fLZePLaIRmk05n5T0SoRvhUrFNcGz91s+C7hsOpIJqzr1byN
- Xl2g==
-X-Forwarded-Encrypted: i=1;
- AL+hErHnlnk6yt0sHz+iVhH+rLDAVFiAl7JPEsO3b//qvkV0DMjRdzClQBtcuwbJiYfyiITUWQVuogAtx+4T@nongnu.org
-X-Gm-Message-State: APuU4Z/3FODJjTALESs2r6WemxwSp2kmDEm7Ju+BxQbpmrCawWNnCoDX
- C7Rgm/Gu4g/iXLAajzvLCKTovjOpPyv33DrGh3TXGL2MkfCX57/j+JbWmMeQs3jWdbWpfW7TrTq
- axx8cFSubv2cW/m1c2hLY5ElCLGnYZvauwzQ07ZPpmsxLaaVUD0GPeUcd
-X-Gm-Gg: AZFdTZc6fFTTVId3SvEggLKmw0NBzUdQetVBE7Sk4sjmKhn89pqiioc7ly/utFrS4Rq
- NtNvXFncXNxeJ6ShiNRqxiWTowZB3In57+ofxex8SAQCilvS1KfDA5IXVRE1IbchhTFkTQnEyhn
- IMLyB+xVkQJlEqI6fO5Nam4naX8BUnJvhHXQ6f9uFk3h6xLf7Tp4PM1wSddzJ4rhw+LpyoK7e7k
- 17PGUfKDKK/IY/vr+rJm7kkYealhhVnFaZkcu565Oq86Rg4kJNlhQxiWTHWxkpJvE+Kuh1Qpbao
- WIvIUeFxD52ai4x/xepsbDy2JXqqFrmCu3xR+kNbEOFJ4Zqil4fOBAipLWac+RJuq/Nh5E5TSkg
- 7XWeTiHgCEyB6n+Mqb9Gl1kWryPeY8SKwk4k=
-X-Received: by 2002:a17:907:934c:b0:c51:282b:5489 with SMTP id
- a640c23a62f3a-c513a4aea3bmr2568481566b.3.1796045500196; 
- Mon, 30 Nov 2026 05:31:40 -0800 (PST)
-X-Received: by 2002:a17:907:934c:b0:c51:282b:5489 with SMTP id
- a640c23a62f3a-c513a4aea3bmr2568476866b.3.1796045499474; 
- Mon, 30 Nov 2026 05:31:39 -0800 (PST)
-Received: from localhost ([213.175.46.86]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab658e2c8csm65227681f8f.2.2026.11.30.05.31.37
+ d=1e100.net; s=20260707; t=1796045530; x=1796650330;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=LXB5v/jgfVcMDexcZshJKEL8ICNgTv/2cwbPuGVyfzY=;
+ b=M3JdcF8pzVItRkgRmbRe8kVOTpQoiM+a2/LEwPQcJg1Ce0y90784L2W2e10QGY7ZWH
+ thD9nyRhCjO4Wta2J/24X2rTjYyM69EMlLBlGtnS4RuSZuGLPsDHm+NDGL/qUsNIoDHW
+ aLdaQFZkqbgfFhENOXdklzJ+i8MT2meli0id5YCdsoKDnRSy3QB6c1t//plGHrRoaV3F
+ pYKQPRncMIsJ0RtvQUdTQ+PSKt0HdC/4K9d1My9y/CXhFfNkrBsDyo0mMgUBqT5XIpEi
+ yH14lAV0lRtDmBHi2BlzezUcwy9+IHKz9ri7xcm5A3eZ+pLyrUV9N9XTPmzP2i0x/yuu
+ gAEw==
+X-Gm-Message-State: APuU4Z9r2WkjwNWjhNxEDTEPpR+Q2HuE531TzEdFiE3GFIZ2KqV04+h7
+ aJJKY++ImW74CfAfrEIPlwq/Ga6IgXWiw9wQ1LNBUBSLlBYynSLwpW87H3TGhWbgYWECdS2xZOD
+ AYzlBZfypn3OQiL2Qz1ne3pCn+SavEU4VdQZpWS/UMJkWwQfvR8Yr65IbHA==
+X-Gm-Gg: AZFdTZeSV9USXjKIFcezrsqRJR+lXxO7f5a5StkT7DFIJlpkEfrGyP3OiVBo6mSOfAY
+ GhVY91ctcjaEKAtTN/7HJK0GBB4gJ9U3GxOagzf7/s7vgkqZmOFnieFsLTg1EkCl9ki2YYbl1pg
+ 7E0iY9ruBplH1w0PuX7zyKhBHcQGdh9LPYXjxhHrnNGzRgwE0OgEFVxIkrn+sYqqEcgVd5jUXij
+ 1QAgCBaGxhvHi58d5qQChzUe/bQPCHMzQybbtcFwmZ8RsFb7kltlWhvSrCm3PjAcbQFoZz0kSoV
+ Io7palHsdrkSjysqfCF2yZAfDNPQa5U0tnHsPDmMRQHpJIOZqzoGRYo7DsRSgpCkhZF2uMCvCWP
+ zSw42GwkAj/tjBaB+zJmjyhEgpceT80WXPPXkhps3N7Iyh1mJ9VT5F5CafHhYVR+sn+q1CrH7km
+ coGh22SMB2NL1VKwlRb2LPpEbhPzmHQ/FnPLt9jbrm5Sc=
+X-Received: by 2002:a05:7300:f0c1:b0:386:9b72:274 with SMTP id
+ 5a478bee46e88-3869b7211e9mr29375182eec.39.1796045530212; 
+ Mon, 30 Nov 2026 05:32:10 -0800 (PST)
+X-Received: by 2002:a05:7300:f0c1:b0:386:9b72:274 with SMTP id
+ 5a478bee46e88-3869b7211e9mr29374838eec.39.1796045523887; 
+ Mon, 30 Nov 2026 05:32:03 -0800 (PST)
+Received: from [192.168.1.199] (192-80-163-190.dyn.novuscom.net.
+ [192.80.163.190]) by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-386992b404bsm84261607eec.1.2026.11.30.05.32.03
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 30 Nov 2026 05:31:38 -0800 (PST)
+ Mon, 30 Nov 2026 05:32:03 -0800 (PST)
+Message-ID: <53bc909f-c0ce-4794-813c-306718c86ee7@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 05:32:02 -0800
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] tests/lcitool: Switch to a newer version of netmap and
+ check it out faster
+To: Thomas Huth <thuth@redhat.com>, =?UTF-8?Q?Alex_Benn=C3=A9e?=
+ <alex.bennee@linaro.org>
+Cc: qemu-devel@nongnu.org, =?UTF-8?Q?Daniel_P_=2E_Berrang=C3=A9?=
+ <berrange@redhat.com>
+References: <20261106063103.21061-1-thuth@redhat.com>
+From: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+Content-Language: en-US
+In-Reply-To: <20261106063103.21061-1-thuth@redhat.com>
 Content-Type: text/plain; charset=UTF-8
-Date: Mon, 30 Nov 2026 14:31:37 +0100
-Message-Id: <DN8KZQZL4RB1.21IXQFUG3RC98@redhat.com>
-Cc: <qemu-stable@nongnu.org>, "Laurent Vivier" <lvivier@redhat.com>, "Amit
- Shah" <amit@kernel.org>, "Michael S. Tsirkin" <mst@redhat.com>,
- <qemu-devel-bounces+tcalifano=redhat.com@nongnu.org>
-Subject: Re: [PATCH] virtio-console: skip NUL terminator in port name
-From: "Tommaso Califano" <tcalifano@redhat.com>
-To: "Manos Pitsidianakis" <manos.pitsidianakis@linaro.org>,
- <qemu-devel@nongnu.org>
-X-Mailer: aerc 0.22.0
-References: <20261130-fix-virtio-console-port-name-v1-1-9a48f86aebc6@linaro.org>
-In-Reply-To: <20261130-fix-virtio-console-port-name-v1-1-9a48f86aebc6@linaro.org>
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=tcalifano@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA1MyBTYWx0ZWRfX1Y4B9ZiZzYRJ
+ WNB2L681jPZ4gFJ8WDv2myCrOgQSa/vO8tejINubwckyRGd4Y0GHP1SW6KjkXJIfIxC3OTvJqhs
+ 4SHSkmKKH3UK29xwbsNWlAj53iE4+w9K2AcFmtwdt32b7HmAxFsZlo1cd91sE0aVTe2/07CSWT7
+ GjMHMVMimSuXX9swUE4aZhcGjMxDJ34i7mxxuBagCOVX4FbJhxgjxV8TqmyyfP4ZDQKmEMyS6S4
+ tuzyOtOc+dFdLt5Y9ggt08pd4NfNV0OTBAe+j45/Ou9viogUI7HsZy+BfNNlamwTnnWf5Pe/XeJ
+ e2QkkLapVkWR8LCZl4zt5MD6ajHgXpom+NQYcZvvLLdXnDfG/BD2OgaqVtNpZSFkb39NpTh1JDR
+ UJ3YL1FXF8/X1hxFDfY/1KWyPu4HAWFbg5NqVuDX/H4k18tLuoG94+ldMNPlNi99ICj460iiA+s
+ f25mtB5JCHcyTwEaDFw==
+X-Proofpoint-ORIG-GUID: husoyVJh6dtdIVSW8WEj4nX7-lc1R6h8
+X-Proofpoint-GUID: husoyVJh6dtdIVSW8WEj4nX7-lc1R6h8
+X-Authority-Analysis: v=2.4 cv=NepzRGD4 c=1 sm=1 tr=0 ts=6b0d7ada cx=c_pps
+ a=cFYjgdjTJScbgFmBucgdfQ==:117 a=9852oil1ID9t5xBSyQ/BEA==:17
+ a=37pvPIjoEhJvAkar:21 a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=20KFwNOVAAAA:8 a=V-3R-uBVgntzASHydRcA:9 a=QEXdDO2ut3YA:10
+ a=scEy_gLbYbu1JhEsrz4S:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA1MyBTYWx0ZWRfX3ywSyNp7w5dI
+ uz3AqzgIwbFMa1WFIcaY3pYTx/avo7t/GSnEvJZxFdhQ9QuX9IeNrx9HKiPL1WU2AcaGRNCeKJm
+ umQIB4YsYhdChi1/bvqGjYr23ToUga8=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_04,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 lowpriorityscore=0 malwarescore=0 phishscore=0
+ priorityscore=1501 suspectscore=0 clxscore=1015 adultscore=0 spamscore=0
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2611300053
+Received-SPF: pass client-ip=205.220.168.131;
+ envelope-from=pierrick.bouvier@oss.qualcomm.com;
+ helo=mx0a-0031df01.pphosted.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -121,68 +154,33 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
-
-The subject is not compliant with QEMU commit style: it should be
-'hw/char/virtio-serial-bus' instead of 'virtio-console'.
-
-> VIRTIO spec says:
->
->    VIRTIO_CONSOLE_PORT_NAME (7)
->
->       Sent by the device to give a tag to the port. This control command =
-is immediately followed by the UTF-8 name of the port for identification wi=
-thin the guest (without a NUL terminator).
-
-Please wrap the paragraph, lines should not be longer than 76
-characters.
-
->
->   -  Section 5.3.6.2 Multiport Device Operation
->
-
-Fixes Tag?
-
-> Signed-off-by: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
+On 11/5/2026 10:31 PM, Thomas Huth wrote:
+> Netmap v11.3 is from 2017, so this is way older than the oldest version
+> of other features that we support in QEMU. The newest tagged version is
+> v13.0 which is from 2019 - still old, but at least it's the newest one
+> with a version number, so let's use that instead.
+> 
+> While we're at it, also make sure to check out only the revision that we
+> need, so we don't waste bandwidth by downloading the whole repository here.
+> 
+> Signed-off-by: Thomas Huth <thuth@redhat.com>
 > ---
->  hw/char/virtio-serial-bus.c | 3 +--
->  1 file changed, 1 insertion(+), 2 deletions(-)
->
-> diff --git a/hw/char/virtio-serial-bus.c b/hw/char/virtio-serial-bus.c
-> index 7fe90571249f1cbdb9a9d095f041d4e048ea506e..cfc48fc1d4ab625b60a59ed84=
-0f2f0eb0bd47629 100644
-> --- a/hw/char/virtio-serial-bus.c
-> +++ b/hw/char/virtio-serial-bus.c
-> @@ -473,12 +473,11 @@ static void handle_control_message(VirtIOSerial *vs=
-er,
->              virtio_stw_p(vdev, &cpkt.event, VIRTIO_CONSOLE_PORT_NAME);
->              virtio_stw_p(vdev, &cpkt.value, 1);
-> =20
-> -            buffer_len =3D sizeof(cpkt) + strlen(port->name) + 1;
-> +            buffer_len =3D sizeof(cpkt) + strlen(port->name);
->              buffer =3D g_malloc(buffer_len);
-> =20
->              memcpy(buffer, &cpkt, sizeof(cpkt));
->              memcpy(buffer + sizeof(cpkt), port->name, strlen(port->name)=
-);
-> -            buffer[buffer_len - 1] =3D 0;
-> =20
->              send_control_msg(vser, buffer, buffer_len);
->              g_free(buffer);
->
-> ---
-> base-commit: 9cda597a1a3903d090e8e55e23f5b8a859da88ab
-> change-id: 20261130-fix-virtio-console-port-name-32be73542009
->
-> Best regards,
+>  tests/lcitool/refresh                  | 4 ++--
+>  tests/docker/dockerfiles/debian.docker | 4 ++--
+>  2 files changed, 4 insertions(+), 4 deletions(-)
+> 
 
-Best regards,
-Tommaso
+I had to send a PR for 11.2, so included this one also.
+This was merged into master (9cda597a1a3903d090e8e55e23f5b8a859da88ab).
+
+Regards,
+Pierrick
 
