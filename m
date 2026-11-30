@@ -1,74 +1,101 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2769606A31C
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 01:03:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B45B4606A325
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 02:40:29 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F9k/QVGF
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xXpmn-0003TT-Ls; Sun, 29 Nov 2026 20:02:29 -0500
+	id 1xXrJJ-000837-5m; Sun, 29 Nov 2026 21:40:09 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <maobibo@loongson.cn>)
- id 1xXpmZ-0003Rn-S1; Sun, 29 Nov 2026 20:02:17 -0500
-Received: from mail.loongson.cn ([114.242.206.163])
- by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <maobibo@loongson.cn>)
- id 1xXpmW-0001TU-0d; Sun, 29 Nov 2026 20:02:15 -0500
-Received: from loongson.cn (unknown [10.20.42.62])
- by gateway (Coremail) with SMTP id _____8Bx69EGywxr5RkkAA--.36096S3;
- Mon, 30 Nov 2026 09:01:59 +0800 (CST)
-Received: from [127.0.0.1] (unknown [127.0.0.1])
- by front1 (Coremail) with SMTP id qMiowJAxlMwFywxrfiQ4AA--.18227S2;
- Mon, 30 Nov 2026 09:01:58 +0800 (CST)
-Subject: Re: [PATCH 10/24] target/loongarch: Use 64-bit TB flags
-To: =?UTF-8?Q?Philippe_Mathieu-Daud=c3=a9?= <philmd@oss.qualcomm.com>,
- qemu-devel@nongnu.org
-Cc: Richard Henderson <richard.henderson@linaro.org>, qemu-riscv@nongnu.org,
- qemu-s390x@nongnu.org, qemu-arm@nongnu.org, qemu-ppc@nongnu.org,
- Anton Johansson <anjo@rev.ng>,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- Song Gao <17746591750@163.com>, Xianglai Li <lixianglai@loongson.cn>
-References: <20261126233604.67722-1-philmd@oss.qualcomm.com>
- <20261126233604.67722-11-philmd@oss.qualcomm.com>
-From: Bibo Mao <maobibo@loongson.cn>
-Message-ID: <064a05bd-9416-580b-a6ac-3676a9820a3a@loongson.cn>
-Date: Mon, 30 Nov 2026 09:03:08 +0800
-User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
- Thunderbird/68.7.0
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xXrIz-00080F-LI
+ for qemu-devel@nongnu.org; Sun, 29 Nov 2026 21:39:52 -0500
+Received: from mail-pj1-x1035.google.com ([2607:f8b0:4864:20::1035])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xXrIw-0002qn-Fi
+ for qemu-devel@nongnu.org; Sun, 29 Nov 2026 21:39:48 -0500
+Received: by mail-pj1-x1035.google.com with SMTP id
+ 98e67ed59e1d1-3b487f44ee0so4375458a91.0
+ for <qemu-devel@nongnu.org>; Sun, 29 Nov 2026 18:39:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796006384; x=1796611184; darn=nongnu.org;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=4ChejgXqcrK6UZTUqAryNKSe0yoV+RX3EYn6u2choBE=;
+ b=F9k/QVGFanerBj2QuSRBjRVf16sbk2hwrETNP2dqUpbziNOYC/x3fb0Lw/nuS4K6qk
+ 7419ZX5SvV4F84ApHpqveTy4cb/C1OM2byGFCncqpvFo1SKbyc2XDdtBRf6jmaAXEJd8
+ XeHoagvlUNPpudrWMbYnPtTeRaiBSL3osJUOYv8HDBs4fNR/KYC29r+Dv/Yk1bQlpNOX
+ 8+sGTlfk+jsHsijYfuSK1yloFr+qIslvi+81YmVOVXRda1FhNrYIDMAKyP9UWV7GFd+f
+ n9cBrjfHJZTYFyc0AUhPuhVGZ0G+Cbo8jYzgmfrOw/tzJu8Jw46ekSp46chwh9BJHqHe
+ PDDA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796006384; x=1796611184;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=4ChejgXqcrK6UZTUqAryNKSe0yoV+RX3EYn6u2choBE=;
+ b=ajoaAH9YpBjKxiSaWjy1LSi2XW1Mulr6eayRFtTTNvJUQpPu2UYX+AFh5+YGyJh3Fv
+ 8Pj5PtJ4/WX6Sgewn+ooiYllRMiQ3+P4X+bTyuxUq9J1OGcBlHiBHvmEbAibCsYML/RZ
+ 6q11pUJFfXD4u6NIui3nhYvupOGD4EjjPNMNmQX4HjzVQNE1CqfAFMWiseKEJFMkM+6I
+ twAOy3F2cv4psvtWzaDTYryW9VmrGuMjzU8ketv4Hg3nLMxmiQKfUP3VW6C73t94AaRt
+ 6S27cKrq69an9LJ2NhsQzTWz/LxhTajfsYTNG2n8eWa6XC7PWGB7fyrMGkUHwezuyHc/
+ UXpQ==
+X-Gm-Message-State: APuU4Z8Wzj8a7BAbL44YTDLGbBaw7rW6FEmjuPTY3BMemCK3AM7nBiKh
+ YLde74U0T0bjYJBztN3X/M68UAR5+6XrSRS3mmSvRA+3iG9SnfFl6evV
+X-Gm-Gg: AZFdTZdJv9niznd63gJ5cOD/eb83V+XR674t80G8BI6/pmpmQlmWRx/RZ/1NFLGMJm+
+ THZUzloGVlH/akLQWJs+d1/lJaABu3LKPTYPbKMPknY8gyzmen/NpqwUAmcY9h10RumVE895Enz
+ QrdALv5FUVqtW87L7P4uGf8/vagoXeWgCIBV0mOCz7sP1pDPkPZacgfjUzG23hPVdo8B78kx9Ql
+ iqbF7h3gbNtpvuvvrP2etFAdvm0qv/oj+dn2se/G1Edx0HqWF2s+dvfZpvOXjRFo5zKXIrsmA9t
+ Z1ixpqT7vRY/Jo+Gg9h1xq5Zy9zuh0Jg/6GRmK/suALrFRu1FKFBus7sxYy0JexvQC/VmmlVCLB
+ Dn6w9NgmgNTONUYCqIISMJpy51mHkhxDyfMZpqGiBW5XWqZBThvEYjozcX8VxhVdNTdQyI7fvW8
+ qzjaskHIEBTguAA4Obk2VgQEjVDAjFG0yA345LL3UA9DI5bpe6oWu7TpXWksE0m5CzSL3EIg5It
+ Lm5x2n7YuzFG8pxu0VgnI2nXivWek8dr4ADeUQPISwF9uP6Ij/rUzlFkXZ8oZQwuRLBPiGCXYoH
+ gpUHBYJZDesbA6FqGTOR4TyCVXdyKC3t9lOLKSvidWoWE6Ajf7zVEchR92CIJpAxfa1kTSi0W9Y
+ PcUdx6QocUXXKPmt4xfDbxI4+ooUx9mM=
+X-Received: by 2002:a17:90b:248e:b0:3b5:9a2:c8ab with SMTP id
+ 98e67ed59e1d1-3b509a2c972mr11139537a91.67.1796006383738; 
+ Sun, 29 Nov 2026 18:39:43 -0800 (PST)
+Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
+ [2605:bc80:3010:104:21e:67ff:fefd:7034])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b405d63728sm56301786a91.8.2026.11.29.18.39.42
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 29 Nov 2026 18:39:43 -0800 (PST)
+From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
+Date: Mon, 30 Nov 2026 02:39:39 +0000
+Subject: [PATCH 3/3] hw/vfio/pci: Convert to Resettable interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <20261126233604.67722-11-philmd@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: qMiowJAxlMwFywxrfiQ4AA--.18227S2
-X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
-X-Coremail-Antispam: 1Uk129KBj9xXoWrtFyrtrykCF1xJw45urWkZrc_yoWDWFc_GF
- Wxurn3Cr4vg3ZF9ay09r98AF1ft3WIkFnavF98XF1ku345Jrs09w4q9wn5Cr4Y9FWxAry5
- Aa9xWr909F1avosvyTuYvTs0mTUanT9S1TB71UUUUjUqnTZGkaVYY2UrUUUUj1kv1TuYvT
- s0mT0YCTnIWjqI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUI
- cSsGvfJTRUUUbDkYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20x
- vaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
- w2x7M28EF7xvwVC0I7IYx2IY67AKxVWUCVW8JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
- W8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r1j6r4UM28EF7xvwVC2z280aVCY1x0267AKxVW8
- JVW8Jr1ln4kS14v26r1Y6r17M2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2
- x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r126r1D
- McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7
- I2V7IY0VAS07AlzVAYIcxG8wCY1x0262kKe7AKxVWUAVWUtwCF04k20xvY0x0EwIxGrwCF
- x2IqxVCFs4IE7xkEbVWUJVW8JwCFI7km07C267AKxVWUXVWUAwC20s026c02F40E14v26r
- 1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij
- 64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr
- 0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF
- 0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU82ZX5UUUUU==
-Received-SPF: pass client-ip=114.242.206.163; envelope-from=maobibo@loongson.cn;
- helo=mail.loongson.cn
-X-Spam_score_int: -35
-X-Spam_score: -3.6
-X-Spam_bar: ---
-X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-1.724,
+Message-Id: <20261130-vfio-resettable-v1-3-e98306f1a06a@gmail.com>
+References: <20261130-vfio-resettable-v1-0-e98306f1a06a@gmail.com>
+In-Reply-To: <20261130-vfio-resettable-v1-0-e98306f1a06a@gmail.com>
+To: qemu-devel@nongnu.org
+Cc: Alex Williamson <alex@shazbot.org>, 
+ =?utf-8?q?C=C3=A9dric_Le_Goater?= <clg@redhat.com>, 
+ Tony Krowiak <akrowiak@linux.ibm.com>, Halil Pasic <pasic@linux.ibm.com>, 
+ Jason Herne <jjherne@linux.ibm.com>, Cornelia Huck <cohuck@redhat.com>, 
+ Eric Farman <farman@linux.ibm.com>, Matthew Rosato <mjrosato@linux.ibm.com>, 
+ qemu-s390x@nongnu.org, 
+ =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
+X-Mailer: b4 0.16.0
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1035;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pj1-x1035.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -80,39 +107,61 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Replace the deprecated device_class_set_legacy_reset() with the
+three-phase ResettableClass interface by setting phases.hold directly,
+as TYPE_VFIO_PCI_DEVICE and TYPE_PCI_DEVICE do not implement a parent
+reset method.
 
+Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+---
+ hw/vfio/pci.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-On 2026/11/27 上午7:35, Philippe Mathieu-Daudé wrote:
-> TranslationBlock::flags and TCGTBCPUState::flags are now
-> 64-bit, use matching types for the values derived from them.
-> 
-> Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
-> ---
->   target/loongarch/tcg/tcg_cpu.c | 2 +-
->   1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/target/loongarch/tcg/tcg_cpu.c b/target/loongarch/tcg/tcg_cpu.c
-> index 0549506035f3..743b682f1fb0 100644
-> --- a/target/loongarch/tcg/tcg_cpu.c
-> +++ b/target/loongarch/tcg/tcg_cpu.c
-> @@ -236,7 +236,7 @@ static TCGTBCPUState loongarch_get_tb_cpu_state(CPUState *cs)
->   {
->       CPULoongArchState *env = cpu_env(cs);
->       CPUSysState *sys = env_sys(env);
-> -    uint32_t flags;
-> +    uint64_t flags;
->   
->       flags = sys->CSR_CRMD & (R_CSR_CRMD_PLV_MASK | R_CSR_CRMD_PG_MASK);
->       flags |= FIELD_EX64(sys->CSR_EUEN, CSR_EUEN, FPE) * HW_FLAGS_EUEN_FPE;
-> 
-Reviewed-by: Bibo Mao <maobibo@loongson.cn>
+diff --git a/hw/vfio/pci.c b/hw/vfio/pci.c
+index 9607866..3c1a8be 100644
+--- a/hw/vfio/pci.c
++++ b/hw/vfio/pci.c
+@@ -29,6 +29,7 @@
+ #include "hw/pci/pci_bridge.h"
+ #include "hw/core/qdev-properties.h"
+ #include "hw/core/qdev-properties-system.h"
++#include "hw/core/resettable.h"
+ #include "hw/vfio/vfio-cpr.h"
+ #include "migration/vmstate.h"
+ #include "migration/cpr.h"
+@@ -3767,9 +3768,9 @@ static void vfio_exitfn(PCIDevice *pdev)
+     }
+ }
+ 
+-static void vfio_pci_reset(DeviceState *dev)
++static void vfio_pci_reset_hold(Object *obj, ResetType type)
+ {
+-    VFIOPCIDevice *vdev = VFIO_PCI_DEVICE(dev);
++    VFIOPCIDevice *vdev = VFIO_PCI_DEVICE(obj);
+ 
+     /* Do not reset the device during qemu_system_reset prior to cpr load */
+     if (cpr_is_incoming()) {
+@@ -3952,8 +3953,9 @@ static void vfio_pci_class_init(ObjectClass *klass, const void *data)
+ {
+     DeviceClass *dc = DEVICE_CLASS(klass);
+     PCIDeviceClass *pdc = PCI_DEVICE_CLASS(klass);
++    ResettableClass *rc = RESETTABLE_CLASS(klass);
+ 
+-    device_class_set_legacy_reset(dc, vfio_pci_reset);
++    rc->phases.hold = vfio_pci_reset_hold;
+     device_class_set_props(dc, vfio_pci_properties);
+     object_class_property_add_str(klass, "fd", NULL, vfio_pci_set_fd);
+     dc->vmsd = &vfio_cpr_pci_vmstate;
+
+-- 
+2.53.0
 
 
