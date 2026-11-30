@@ -1,58 +1,56 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48622606A31C
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 05:16:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1F97606A332
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 05:17:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H593oqRV
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FHY8d0Bf
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xXtjH-0007q4-C7; Mon, 30 Nov 2026 00:15:07 -0500
+	id 1xXtl8-0003KS-6a; Mon, 30 Nov 2026 00:17:02 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dlemoal@kernel.org>)
- id 1xXtiC-0006yx-Iw; Mon, 30 Nov 2026 00:14:01 -0500
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+ id 1xXtkm-0003GZ-Ax; Mon, 30 Nov 2026 00:16:40 -0500
+Received: from tor.source.kernel.org ([172.105.4.254])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dlemoal@kernel.org>)
- id 1xXti9-00021m-9w; Mon, 30 Nov 2026 00:14:00 -0500
+ id 1xXtkk-0002OB-NN; Mon, 30 Nov 2026 00:16:40 -0500
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 5152B403DA;
- Mon, 30 Nov 2026 05:13:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D955E1F00898;
- Mon, 30 Nov 2026 05:13:53 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 4DB0460D6E;
+ Mon, 30 Nov 2026 05:16:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D97E1F000C1;
+ Mon, 30 Nov 2026 05:16:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796015635;
- bh=rlpVmoWYN+d8UmVj73srY0qtNKPnHtmv3WEfpZuCvvg=;
+ s=k20260515; t=1796015797;
+ bh=rZdx+Dt0o2pa+JwxUsA6kYvqUdqI0h8Zj04ZfD1wwBM=;
  h=Date:Subject:To:Cc:References:From:In-Reply-To;
- b=H593oqRV5W+LA6DEH9XUu3cXzdt6BrQI0rLMex/eTqbxJFQZ/B2aoEJNTqZ4OeUQu
- oQRJ5jJcAAdZvmQ7sC8hJSilefFAfcy92cVpp7geBMRu21uNaiABdi47laCxHJuU5x
- jTRZIxgA5WsE4EbiJwEdeCQMlNP8hfZp4oUwHGAt9pTn+M9pad2Q2AuJlP4/w6UPEu
- TdWVqClu3PR4ca37GKsjsshddtgpFWs1x0Ypt4xFN7qkrHpRV80UZm/vxES9qVritW
- d+AGPiTwX9RX+zAMY8MP8xHG/7uv+NqWEpdU7Youwn/Uu+O9Ec2kB+fKPcH7/M6oRr
- cSfrMZ5RQTsyw==
-Message-ID: <c294f845-616d-4199-bb68-923a18fa51b4@kernel.org>
-Date: Mon, 30 Nov 2026 14:13:52 +0900
+ b=FHY8d0Bf9eW8g8Z8jDW/yn44uwerN1Bkdx0L+wgH9dNQWxMLnm0Amzi6NWV4QBvpZ
+ C8JDPeJyIiXo/KX9Ak51sEUDwwAxseHcw0hsi8fcmpfV6K2rbOQbR7EKM5PHLqteuo
+ QtQ9f+W0r0RcsxLQ2rwakRTB6XPl7HjFBTlt5NdAnhgtbSaSMZvNCdBS9ohBHyzCf+
+ rpmcmjbag9WL4Mw2aA+DTmCge7Y4soRSGXBJM2x9zOFk52fiUApGbF1TbMBje3vSBi
+ NJjskFThl5cmkTLQ01phPj1rpbXrkgGx95f0+c0Nynspj9HG+dSO48LQ0xjHWO7Pha
+ cpvu8JhbKpiLg==
+Message-ID: <e45f696b-b064-4625-ad5c-be09bc9ca1fe@kernel.org>
+Date: Mon, 30 Nov 2026 14:16:34 +0900
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 02/13] hw/ide/ahci: stop processing commands after a fatal
- error
+Subject: Re: [PATCH 04/13] hw/ide/ahci: complete unsupported NCQ commands
 To: Niklas Cassel <cassel@kernel.org>, John Snow <jsnow@redhat.com>,
- "Denis V. Lunev" <den@openvz.org>, Fabiano Rosas <farosas@suse.de>,
- Laurent Vivier <lvivier@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>
+ "Denis V. Lunev" <den@openvz.org>
 Cc: qemu-block@nongnu.org, qemu-devel@nongnu.org
 References: <20261127191250.3298004-1-cassel@kernel.org>
- <20261127191250.3298004-3-cassel@kernel.org>
+ <20261127191250.3298004-5-cassel@kernel.org>
 From: Damien Le Moal <dlemoal@kernel.org>
 Content-Language: en-US
 Organization: Western Digital Research
-In-Reply-To: <20261127191250.3298004-3-cassel@kernel.org>
+In-Reply-To: <20261127191250.3298004-5-cassel@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2600:3c0a:e001:78e:0:1991:8:25;
- envelope-from=dlemoal@kernel.org; helo=sea.source.kernel.org
+Received-SPF: pass client-ip=172.105.4.254; envelope-from=dlemoal@kernel.org;
+ helo=tor.source.kernel.org
 X-Spam_score_int: -43
 X-Spam_score: -4.4
 X-Spam_bar: ----
@@ -79,31 +77,21 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 11/28/26 04:12, Niklas Cassel wrote:
-> As per AHCI 1.3.1, 6.2.2, after a fatal error, the HBA should not
-> process any further commands until software clears PxCMD.ST.
+> execute_ncq_command() aborts an NCQ command that it does not implement
+> (e.g. SEND FPDMA QUEUED) with ncq_err(), but does not call ncq_finish().
 > 
-> This was previously missing in the QEMU model, which emulates both
-> both the drive and the HBA.
+> This means that no Set Device Bits FIS is sent, so the command never
+> completes. Linux will eventually notice a timeout and reset the port,
+> however, the the proper thing to do is to send a SDB FIS after calling
 
-double "both".
+double "the"
 
+> ncq_err() such that the host gets an IRQ.
 > 
-> Previously, QEMU went on processing commands, and as a failed command
-> keeps its bit in PxCI, check_cmd() executed it again when the host issued
-> another command without restarting the port.
-> 
-> Add a new state that halts the port after a fatal error.
-> Linux, SeaBIOS and libqos already restart the port using PxCMD.ST after
-> an error.
-> 
-> Add a qtest that checks that a command issued after a failed WRITE DMA
-> EXT, without restarting the port, is not processed, and that the failed
-> write is not executed again.
-> 
-> Fixes: 1a16ce64fda1 ("hw/ide/ahci: PxCI should not get cleared when ERR_STAT is set")
+> Fixes: 72a065dbb13d ("ahci: add is_ncq predicate helper")
 > Signed-off-by: Niklas Cassel <cassel@kernel.org>
 
-Other than the nit above, looks OK to me.
+Looks good to me, modulo the above nit.
 
 Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
 
