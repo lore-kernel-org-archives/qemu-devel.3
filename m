@@ -1,48 +1,52 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E99B606A31C
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 06:46:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B1C2606A330
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 06:46:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QT9Y/3eF
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nai1mT8V
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xXv8n-0004V5-OV; Mon, 30 Nov 2026 01:45:33 -0500
+	id 1xXv8q-0004at-FS; Mon, 30 Nov 2026 01:45:36 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <fustini@kernel.org>)
- id 1xXv8m-0004TA-C2; Mon, 30 Nov 2026 01:45:32 -0500
-Received: from tor.source.kernel.org ([172.105.4.254])
+ id 1xXv8o-0004VC-8d; Mon, 30 Nov 2026 01:45:34 -0500
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <fustini@kernel.org>)
- id 1xXv8k-0003PK-FF; Mon, 30 Nov 2026 01:45:32 -0500
+ id 1xXv8k-0003MG-A6; Mon, 30 Nov 2026 01:45:33 -0500
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id C239360546;
+ by sea.source.kernel.org (Postfix) with ESMTP id 1CB59404A7;
  Mon, 30 Nov 2026 06:45:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A9771F00897;
- Mon, 30 Nov 2026 06:45:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31F721F00898;
+ Mon, 30 Nov 2026 06:45:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796021128;
- bh=b9zw38GET1xgihGF4yFWx+vECcJ+a8f82Iac476hgLU=;
- h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=QT9Y/3eF32vdZEhO87KsFFcUZuPGP8A/2LW2x8Age2P1+TbotKYZQ3WNfzIh7ZPa6
- Ut1MW/DyD57ySY7sYNga65Z/Nx0HwWgpndovFyHzvxHw1IH5MV4PxHL6m9UobIWzn6
- rQ9AvB57ICs5+r+TXiqos9VTwhfG4XC/DRw8XngA8HLR9WP2TscgQCST5MQUE+owhs
- YbNjzj0nr4b6Ow//7odangoJ2HSRgg+WEjhXGuZlBtZqJl/Bde4F7uzLq68ogxTxtA
- t6BBBFl+a7TiMo4yBiqdShtvL/hc0Hrf3/gGPJ0GfVCAAEY+xA/WzppT07b1FAIwfd
- 531HQaEagWTsw==
+ s=k20260515; t=1796021127;
+ bh=PyuVlwsGA/MJ+pWRtF5lCBMzYrYSh7yh6es/9iQpqDc=;
+ h=From:Subject:Date:To:Cc;
+ b=nai1mT8Vyf/GLYZARj+BQoxecu+t3CGJBKLOh0IEwQfKNKabM9chwmV7S21+hhXnK
+ 8CuzQfPNp2qd6UuGI5r5m0Hzu1bfYVP04lYc6DMXEu3XqM1rES7RnA+Yvv2FRdz0RV
+ WkC1KOpHQYuOZwTM/QT6/dFNbKhKL6Ns+hFZq+ne6iMwVlz3LlLVFuA45UIujCFnSn
+ 72+1eulfhlJgLnlUn9DATi1ACwvCs3OvrV3795fPDkhfFPdz0ps3XdgMO+CA1cMTZa
+ rXhIei3YrEKK5u219DRVgrFMGMfzLHoxLlmq65vaBNIlPjg86nm3tTq6VkjU9O/9l7
+ SR4KeJP8mj1ZA==
 From: Drew Fustini <fustini@kernel.org>
-Date: Sun, 29 Nov 2026 22:45:25 -0800
-Subject: [PATCH v3 1/2] hw/riscv: add cache_level and node properties to
- CBQRI controllers
+Subject: [PATCH v3 0/2] RISC-V: Add support for ACPI RQSC table
+Date: Sun, 29 Nov 2026 22:45:24 -0800
+Message-Id: <20261129-riscv-rqsc-v3-0-dc15db6e9915@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-riscv-rqsc-v3-1-dc15db6e9915@kernel.org>
-References: <20261129-riscv-rqsc-v3-0-dc15db6e9915@kernel.org>
-In-Reply-To: <20261129-riscv-rqsc-v3-0-dc15db6e9915@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAIUbDWsC/1WRwW7DIBBEfyXiXCwWMA5RVeU/qh4wrBNUx65ZB
+ 7WK8u/FTlolF6RZ9GZn4MIIU0Riu82FJcyR4jgUoV42zB/dcEAeQ9FMCmmEFMBTJJ95mshzh1t
+ hEIVrnGMF+ErYxe/V7P2j6GOkeUw/q3eGZfpnIx9tMnDBg++03jqFoVH7T0wD9tWYDmzxyfKfB
+ QD1xMrCKh100zkNGvCJvd5CJZzOpdh8S8ZaR8j9eDrFebeRxrayAe9NAPZYulwJWYOU9r6PaBo
+ pBu7bKcXSHWXhaiW7bpftgp6QyN3Z1zWsgFoYbeum0qIx2mgOnM5D7HO/H4mq6ez6JUhVjrf1B
+ d3sj7flbS2CcK1sNQRrlRXGh64M2lB+QYGVwaAGKCWvv/HNbjPFAQAA
+X-Change-ID: 20260201-riscv-rqsc-ae806ee0a7aa
 To: qemu-devel@nongnu.org
 Cc: qemu-riscv@nongnu.org, Palmer Dabbelt <palmer@dabbelt.com>, 
  Alistair Francis <alistair.francis@wdc.com>, 
@@ -62,16 +66,16 @@ Cc: qemu-riscv@nongnu.org, Palmer Dabbelt <palmer@dabbelt.com>,
  Ani Sinha <anisinha@redhat.com>, Vasudevan Srinivasan <vasu@rivosinc.com>, 
  Drew Fustini <fustini@kernel.org>
 X-Mailer: b4 0.16-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5019; i=fustini@kernel.org;
- h=from:subject:message-id; bh=89bZFAfIR/UxTeVjdUaMDd140S6Iu7LCq4cZvrxfHaY=;
- b=owGbwMvMwCV2+43O4ZsaG3kYT6slMWTzSrd/UC3e7Rb0qrX72Ua+k8t/sXeae+j4vpRjPdfsd
- vfjf1mmjlIWBjEuBlkxRZZNH/IuLPEK/bpg/ottMHNYmUCGMHBxCsBEvOczMmzVyktcG2nifO6w
- 2O6WeTaMy9aUndbwnthxsv0775rDlboM/6xyKrK2O/Lefdd65MQvBak3XDUHtet7JrUf+RKm9ll
- 5HgcA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5977; i=fustini@kernel.org;
+ h=from:subject:message-id; bh=cEuyEZmatw3xFGdbmjgcN4Ic+q7SCYO2oTo26rW2N2E=;
+ b=owGbwMvMwCV2+43O4ZsaG3kYT6slMWTzSrft1Ojd81Ekl3Hh2y8cfRo31FgamZrT26vS3PKly
+ 8968rN0lLIwiHExyIopsmz6kHdhiVfo1wXzX2yDmcPKBDKEgYtTACZScojhn+l+Te9rG86wPT+V
+ 07Rg46Q9E4v99r5i599zeffBhKXzX51i+Gd3ktNeKqN53llf56MZB1Z8q521+PeH5cWrdQM/MeV
+ /8uEEAA==
 X-Developer-Key: i=fustini@kernel.org; a=openpgp;
  fpr=1B6F948213EA489734F3997035D5CD577C1E6010
-Received-SPF: pass client-ip=172.105.4.254; envelope-from=fustini@kernel.org;
- helo=tor.source.kernel.org
+Received-SPF: pass client-ip=2600:3c0a:e001:78e:0:1991:8:25;
+ envelope-from=fustini@kernel.org; helo=sea.source.kernel.org
 X-Spam_score_int: -43
 X-Spam_score: -4.4
 X-Spam_bar: ----
@@ -90,159 +94,120 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-23.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The ACPI RQSC table specifies which cache a capacity controller backs
-and which proximity domain a bandwidth controller serves.
+Add support for the ACPI RISC-V Quality of Service Controllers (RQSC)
+table [1] that describes the CBQRI controllers [2] present in a system.
+A capacity controller is described by the PPTT Cache ID of the cache it
+backs. A bandwidth controller is described by the SRAT proximity domain
+of its NUMA node.
 
-Add a cache_level property to the capacity controller. It accepts 2 or
-3 and defaults to 2. Add a node property to the bandwidth controller. It
-defaults to 0 and rejects a node the machine does not have.
+This series depends on:
+ - "riscv: implement Ssqosid extension and CBQRI controllers" v9 [3]
+ - "RISC-V: ACPI: Add PPTT support" v2 from Sunil [4]
+   Note: patch 2 has a conflict in include/hw/riscv/virt.h
+         when applied on riscv-to-apply.next. It is resolved
+         in the branch [9].
+ - "hw/acpi: Build PPTT rev 3 with cache IDs for MPAM
+   cross-references" from Jinjie's MPAM series [5]
+   Note: bios-tables-test fails on the riscv64 PPTT golden file
+         as this patch does not update it.
+
+This series with its dependencies applied is available as a
+branch [9].
+
+RQSC describes a capacity controller by the PPTT Cache ID of its cache,
+so this series needs the virt machine to describe caches in the PPTT
+[4]. Alistair has questioned describing caches on virt [6], so I am not
+sure that virt is the right machine for this series. I would appreciate
+feedback on which machine it should target.
+
+Tested with the Linux series [7] at the tip of its b4/ssqosid-cbqri-rqsc
+branch [8], with this configuration:
+
+  Base addr  Spacing
+  0x4820000  4KB  Cluster 0 L2 cache controller
+  0x4821000  4KB  Cluster 1 L2 cache controller
+  0x4828000  4KB  Memory controller 0
+  0x482b000  4KB  Shared L3 cache controller
+
+  qemu-system-riscv64 \
+    -M virt,pflash0=pflash0,pflash1=pflash1,aia=aplic-imsic,smp-cache.0.cache=l1d,smp-cache.0.topology=core,smp-cache.1.cache=l1i,smp-cache.1.topology=core,smp-cache.2.cache=l2,smp-cache.2.topology=cluster,smp-cache.3.cache=l3,smp-cache.3.topology=socket \
+    -smp cpus=8,sockets=1,clusters=2,cores=4,threads=1 \
+    -blockdev node-name=pflash0,driver=file,read-only=on,filename=RISCV_VIRT_CODE.fd \
+    -blockdev node-name=pflash1,driver=file,filename=RISCV_VIRT_VARS.fd \
+    -device riscv.cbqri.capacity,max_mcids=256,max_rcids=64,ncblks=12,alloc_op_flush_rcid=false,mon_op_config_event=false,mon_op_read_counter=false,mon_evt_id_none=false,mon_evt_id_occupancy=false,mmio_base=0x04820000 \
+    -device riscv.cbqri.capacity,max_mcids=256,max_rcids=64,ncblks=12,alloc_op_flush_rcid=false,mon_op_config_event=false,mon_op_read_counter=false,mon_evt_id_none=false,mon_evt_id_occupancy=false,mmio_base=0x04821000 \
+    -device riscv.cbqri.capacity,max_mcids=256,max_rcids=64,ncblks=16,cache_level=3,mmio_base=0x0482b000 \
+    -device riscv.cbqri.bandwidth,max_mcids=256,max_rcids=64,nbwblks=1024,mrbwb=819,mmio_base=0x04828000
+
+Changes in v3:
+ - Rebase on Ssqosid and CBQRI v9
+ - Add a custom PropertyInfo for cache_level (Daniel)
+ - Remove the redundant strcmp() from the get_details helpers (Daniel)
+ - Link to v2: https://lore.kernel.org/qemu-devel/20261113-riscv-rqsc-v2-0-34d47fa4141e@kernel.org/
+
+Changes in v2:
+ - Drop the RFC prefix as RQSC v1.0 is ratified
+ - Rebase on Sunil's PPTT series and Jinjie's PPTT Cache ID patch
+ - Add cache_level and node properties to the CBQRI controllers
+ - Use the PPTT Cache ID and the SRAT proximity domain as the resource
+   IDs instead of the MMIO address
+ - Only build the table when CBQRI controllers are present
+ - Set the table revision to 1
+ - Make RCID Count and MCID Count 2 bytes each
+ - Add the Bandwidth per Block field to memory resources
+ - Make RISCV_VIRT select RISCV_CBQRI
+ - Link to v1: https://lore.kernel.org/qemu-devel/20260202-riscv-rqsc-v1-0-dcf448a3ed73@kernel.org/
+
+[1] https://github.com/riscv-non-isa/riscv-rqsc/releases/tag/v1.0.0
+[2] https://github.com/riscv-non-isa/riscv-cbqri/releases/tag/v1.0
+[3] https://lore.kernel.org/qemu-devel/20261124-riscv-ssqosid-cbqri-v9-0-73b961a3f1d9@kernel.org/
+[4] https://lore.kernel.org/qemu-devel/20261015064957.4076464-1-sunilvl@oss.qualcomm.com/
+[5] https://lore.kernel.org/qemu-devel/tencent_F9C68A515AC6C40BE2C32DB314E14CCB7106@qq.com/
+[6] https://lore.kernel.org/qemu-devel/006d2c10757afae0de37e150a447b3f251216da0.camel@wdc.com/
+[7] https://lore.kernel.org/all/20260601-ssqosid-cbqri-rqsc-v7-0-v6-0-baf00f50028a@kernel.org/
+[8] https://github.com/tt-fustini/linux/tree/b4/ssqosid-cbqri-rqsc
+[9] https://github.com/tt-fustini/qemu/tree/b4/riscv-rqsc
 
 Signed-off-by: Drew Fustini <fustini@kernel.org>
 ---
- hw/riscv/cbqri_bandwidth.c | 13 +++++++++++++
- hw/riscv/cbqri_capacity.c  | 41 +++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 54 insertions(+)
+Drew Fustini (2):
+      hw/riscv: add cache_level and node properties to CBQRI controllers
+      hw/riscv: add support for ACPI RQSC table
 
-diff --git a/hw/riscv/cbqri_bandwidth.c b/hw/riscv/cbqri_bandwidth.c
-index bd8cf2b50e4c..6c33d1738d27 100644
---- a/hw/riscv/cbqri_bandwidth.c
-+++ b/hw/riscv/cbqri_bandwidth.c
-@@ -17,7 +17,9 @@
- #include "hw/core/sysbus.h"
- #include "migration/vmstate.h"
- #include "target/riscv/cpu.h"
-+#include "hw/core/boards.h"
- #include "hw/riscv/cbqri.h"
-+#include "system/numa.h"
- 
- /* Property defaults, shared with riscv_cbqri_bc_caps_init() */
- #define BC_DEFAULT_MAX_MCIDS    256
-@@ -139,6 +141,7 @@ typedef struct RiscvCbqriBandwidthState {
- 
-     uint16_t nbwblks;
-     uint16_t mrbwb;
-+    uint32_t node;
- 
-     bool supports_at_code;
- 
-@@ -542,12 +545,21 @@ static const MemoryRegionOps riscv_cbqri_bc_ops = {
- static void riscv_cbqri_bc_realize(DeviceState *dev, Error **errp)
- {
-     RiscvCbqriBandwidthState *bc = RISCV_CBQRI_BC(dev);
-+    MachineState *ms = MACHINE(qdev_get_machine());
-+    unsigned int nb_nodes = ms->numa_state ? ms->numa_state->num_nodes : 0;
- 
-     if (!bc->mmio_base) {
-         error_setg(errp, "mmio_base property not set");
-         return;
-     }
- 
-+    /* Without -numa there is a single implicit node 0. */
-+    if (bc->node >= MAX(nb_nodes, 1)) {
-+        error_setg(errp, "node %u out of range, %u NUMA node(s)",
-+                   bc->node, MAX(nb_nodes, 1));
-+        return;
-+    }
-+
-     if (bc->nb_rcids == 0) {
-         error_setg(errp, "max_rcids must be at least 1");
-         return;
-@@ -638,6 +650,7 @@ static const Property riscv_cbqri_bc_properties[] = {
-                        BC_DEFAULT_NBWBLKS),
-     DEFINE_PROP_UINT16("mrbwb", RiscvCbqriBandwidthState, mrbwb,
-                        BC_DEFAULT_MRBWB),
-+    DEFINE_PROP_UINT32("node", RiscvCbqriBandwidthState, node, 0),
- 
-     DEFINE_PROP_BOOL("at_code", RiscvCbqriBandwidthState,
-                      supports_at_code, true),
-diff --git a/hw/riscv/cbqri_capacity.c b/hw/riscv/cbqri_capacity.c
-index 0c572aa8b02f..288f0b9e0d77 100644
---- a/hw/riscv/cbqri_capacity.c
-+++ b/hw/riscv/cbqri_capacity.c
-@@ -10,11 +10,14 @@
- 
- #include "qemu/osdep.h"
- #include "qapi/error.h"
-+#include "qapi/qapi-builtin-type-infos.h"
-+#include "qapi/visitor.h"
- #include "qemu/error-report.h"
- #include "qemu/log.h"
- #include "qemu/module.h"
- #include "qemu/bitmap.h"
- #include "hw/core/qdev-properties.h"
-+#include "hw/core/qdev-prop-internal.h"
- #include "hw/core/sysbus.h"
- #include "migration/vmstate.h"
- #include "target/riscv/cpu.h"
-@@ -127,6 +130,7 @@ typedef struct RiscvCbqriCapacityState {
-     uint16_t nb_rcids;
- 
-     uint16_t ncblks;
-+    uint8_t cache_level;
- 
-     bool supports_at_code;
- 
-@@ -657,6 +661,41 @@ static void riscv_cbqri_cc_reset_hold(Object *obj, ResetType type)
-     }
- }
- 
-+static void prop_cache_level_set(Object *obj, Visitor *v, const char *name,
-+                                 void *opaque, Error **errp)
-+{
-+    RiscvCbqriCapacityState *cc = RISCV_CBQRI_CC(obj);
-+    uint8_t value;
-+
-+    if (!visit_type_uint8(v, name, &value, errp)) {
-+        return;
-+    }
-+
-+    if (value != 2 && value != 3) {
-+        error_setg(errp, "cache_level must be 2 or 3");
-+        return;
-+    }
-+
-+    cc->cache_level = value;
-+}
-+
-+static void prop_cache_level_get(Object *obj, Visitor *v, const char *name,
-+                                 void *opaque, Error **errp)
-+{
-+    uint8_t value = RISCV_CBQRI_CC(obj)->cache_level;
-+
-+    visit_type_uint8(v, name, &value, errp);
-+}
-+
-+static const PropertyInfo prop_cache_level = {
-+    .type = "uint8",
-+    .qapi_type = &uint8_type_info,
-+    .description = "Level of the cache the controller backs, 2 or 3",
-+    .get = prop_cache_level_get,
-+    .set = prop_cache_level_set,
-+    .set_default_value = qdev_propinfo_set_default_value_uint,
-+};
-+
- static const Property riscv_cbqri_cc_properties[] = {
-     DEFINE_PROP_UINT64("mmio_base", RiscvCbqriCapacityState, mmio_base, 0),
- 
-@@ -666,6 +705,8 @@ static const Property riscv_cbqri_cc_properties[] = {
-                        CC_DEFAULT_MAX_RCIDS),
-     DEFINE_PROP_UINT16("ncblks", RiscvCbqriCapacityState, ncblks,
-                        CC_DEFAULT_NCBLKS),
-+    DEFINE_PROP_UNSIGNED("cache_level", RiscvCbqriCapacityState,
-+                         cache_level, 2, prop_cache_level, uint8_t),
- 
-     DEFINE_PROP_BOOL("at_code", RiscvCbqriCapacityState,
-                      supports_at_code, true),
+ hw/riscv/Kconfig           |   2 +-
+ hw/riscv/cbqri_bandwidth.c |  24 ++++
+ hw/riscv/cbqri_capacity.c  |  52 ++++++++
+ hw/riscv/virt-acpi-build.c | 292 ++++++++++++++++++++++++++++++++++++++++++++-
+ include/hw/riscv/cbqri.h   |  18 +++
+ 5 files changed, 386 insertions(+), 2 deletions(-)
+---
+base-commit: 269b271cc6d1633382bfc0d3d6edb5b927e797c6
+change-id: 20260201-riscv-rqsc-ae806ee0a7aa
+prerequisite-change-id: 20251229-riscv-ssqosid-cbqri-aee2271532ff:v9
+prerequisite-patch-id: 7d1487071207ac8c9750af152baec0cfa80b704f
+prerequisite-patch-id: 16a09d54969c1914ac65697e555c66c4a6464760
+prerequisite-patch-id: 7d852a70275071c5b5cfce579bbb442cf5b4d456
+prerequisite-patch-id: 6361057143117707a309b225a6e0d6a708e6f5ff
+prerequisite-patch-id: b207082f77e5882c20a061cf415055b6832eef7c
+prerequisite-patch-id: a5bcdb9d8fb235a45cae464f328c367b9de403bf
+prerequisite-patch-id: 2dbcf1c229f9dbdcda165b199a5a455c187eb8f6
+prerequisite-message-id: <20261015064957.4076464-1-sunilvl@oss.qualcomm.com>
+prerequisite-patch-id: 2ff76b9d66b52771c4f963d891f39a6a93fbe5b4
+prerequisite-patch-id: 95682b479c131bd09f4bd68426554918e1d43075
+prerequisite-patch-id: cca54a74db19c96cb4cf048393dc278d96edd905
+prerequisite-patch-id: ee77339d6590704a4240b641ebfc2574f7f29ed5
+prerequisite-patch-id: 2b50d0ab2b41d993906cdf0abbd2013192d6e411
 
--- 
-2.43.0
+Best regards,
+--  
+Drew Fustini <fustini@kernel.org>
 
 
