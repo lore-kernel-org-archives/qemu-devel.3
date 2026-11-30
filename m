@@ -1,85 +1,62 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F945606A31C
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 04:59:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB7EB606A333
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 05:11:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=JkStY46s;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=nW/YIJVM
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nongnu.org;
-	 s=lists1p-gnu-org; h=From:In-Reply-To:MIME-Version:References:Subject:To:
-	Date; bh=foskQa1SpJnkb4V2/VKcgyhksuM8PKZgkZp+uqjTaeE=; b=JkStY46sa2vdMXAc9MK7
-	JQQYAi2+5yWQn6VbRXryDk2Rr+7vq2BZ4VnmXlyLzRcMLsTcIPS6gt1r2Mzq4C7RUR6XpPlcjsDXq
-	pfDXzuua6cmCwAN/OpGxklTIHvXBxhUFsPvBttuOBt47+x5MjyEzp319PVivnVb0rwnXza5Ni2I0j
-	su7qvyb8BU8kf3ywbksoLKrjfFi6xBxhx8yhuF45gT0z07l64Dovq6U0Lorpc3jpa2phe3caHefSX
-	cplF+hFAQ6FMzNBn3AH4sPcyHBTIFtvI5XFADGrsaN3O44+2a7v+EXYHJKNtmCc3I7m12zi8LDn4V
-	dFCIsH6RU+OlBQ==;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=drGrh66d
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xXtU0-0004VM-Dr; Sun, 29 Nov 2026 23:59:20 -0500
+	id 1xXtfR-00066F-Bb; Mon, 30 Nov 2026 00:11:10 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <enju.kohei@fujitsu.com>)
- id 1xXtTv-0004Ue-E1; Sun, 29 Nov 2026 23:59:15 -0500
-Received: from esa10.hc1455-7.c3s2.iphmx.com ([139.138.36.225])
+ (Exim 4.90_1) (envelope-from <dlemoal@kernel.org>)
+ id 1xXtfK-00065c-Qw; Mon, 30 Nov 2026 00:11:02 -0500
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <enju.kohei@fujitsu.com>)
- id 1xXtTt-0007LB-D6; Sun, 29 Nov 2026 23:59:14 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
- d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
- t=1796014753; x=1827550753;
- h=date:from:to:cc:subject:message-id:references:
- mime-version:in-reply-to;
- bh=0dW5LgF5yN9WjTCTfFYbrR3OhF4Qx3hL6O/47dhWfX8=;
- b=nW/YIJVMBaFuoKi960PWcQdtYeWAhAFZfr0t2ONG7qLxQAZ0CgDjov3P
- zUWaXyXqD4ESo5J/vEPeIRFClG/e1HlxwF8VTMawOhbUkSEHQIMQFLeWQ
- VhVWhBndjYVdUZEzXPH9CPx7voagLrAd5JKqdeUUdI5YyVm7hOGF4Ciyc
- xdPLO6hbmS6DEtpH9Yo0MeDWZujd1EhZPRLUXa0bIyqnNiMNqLPmc07+b
- JxjXHs2HpzLI+VU4fPQvyslR8t9lVko282PlcREeOQhypRMzL4h8/yTdM
- kPseuDGYfOOi1uFm/0aU8TRzsqDCxCkP19wsNP3B6N6QjCpSslYnUS2QZ w==;
-X-CSE-ConnectionGUID: FTlUtlCeTPiL0LGBjrDNLA==
-X-CSE-MsgGUID: B5Nuf5xfQvOVaJS5G9UywA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="249782091"
-X-IronPort-AV: E=Sophos;i="6.27,242,1786978800"; d="scan'208";a="249782091"
-Received: from gmgwuk01.global.fujitsu.com ([172.187.114.235])
- by esa10.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Nov 2026 13:59:03 +0900
-Received: from az2uksmgm1.o.css.fujitsu.com (unknown [10.151.22.198])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by gmgwuk01.global.fujitsu.com (Postfix) with ESMTPS id 6863AC0055C;
- Mon, 30 Nov 2026 04:59:03 +0000 (UTC)
-Received: from az2nlsmom4.fujitsu.com (unknown [10.150.26.201])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by az2uksmgm1.o.css.fujitsu.com (Postfix) with ESMTPS id 150BA8D65DC;
- Mon, 30 Nov 2026 04:59:03 +0000 (UTC)
-Received: from FCCLS0092175.localdomain (unknown [10.8.5.68])
- by az2nlsmom4.fujitsu.com (Postfix) with SMTP id 1B8DC20000C7;
- Mon, 30 Nov 2026 04:58:59 +0000 (UTC)
-Date: Mon, 30 Nov 2026 13:58:58 +0900
-To: qemu-devel@nongnu.org, qemu-arm@nongnu.org, 
- Paolo Bonzini <pbonzini@redhat.com>, Peter Maydell <peter.maydell@linaro.org>
-Cc: Kohei Enju <enju.kohei@fujitsu.com>
-Subject: Re: [PATCH] vl: complete memory size from memdev before creating
- memmap
-Message-ID: <aw0CSd0u8KENzzlV@FCCLS0092175.localdomain>
-References: <20261113-fix-complete-memdev-size-v1-1-58e8a16bdc61@fujitsu.com>
+ (Exim 4.90_1) (envelope-from <dlemoal@kernel.org>)
+ id 1xXtfJ-0002E4-88; Mon, 30 Nov 2026 00:11:02 -0500
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id EF8A260CD2;
+ Mon, 30 Nov 2026 05:10:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B676B1F0092B;
+ Mon, 30 Nov 2026 05:10:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796015457;
+ bh=TBnGuHqkGaIE2wePlKqcHy0phSp6RzX1ugsG1dYdt74=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To;
+ b=drGrh66d+dHXVmlvOUUlZqU3WQAKsaqyIsGPiftHXPOTiKCKpWLr91J/Da3H/6m6s
+ XCY5Gt7wBdT4Mg/d8heNHrP1ohwigYiUnFXyaEs2Tj6KBh2J3NlwFDuZ0G3UxK6eMT
+ UWXY1seOvUvEbA/kaPUr+kPMxLGtigswPn9il1PtK/8VgQe0Vu6+TT5mwT+/5CCs3x
+ KcV7tLhOQPbbXTZH/l1Gb/Fi/7kIOSdWtLc3enfjIT6BQv063+4DoXE/uOEcH7F5My
+ d97X1w7fGBxAh3ILjOeEYh+LMrFRH0kl/nAu3/7KnQ8yrysUgrtm13gf+POUduaQka
+ zdPNSgaIxpxig==
+Message-ID: <1c301b5a-b3f5-436a-bc15-6f7adf860f56@kernel.org>
+Date: Mon, 30 Nov 2026 14:10:55 +0900
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261113-fix-complete-memdev-size-v1-1-58e8a16bdc61@fujitsu.com>
-Received-SPF: pass client-ip=139.138.36.225;
- envelope-from=enju.kohei@fujitsu.com; helo=esa10.hc1455-7.c3s2.iphmx.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 01/13] hw/ide: report the SMART state in IDENTIFY DEVICE
+To: Niklas Cassel <cassel@kernel.org>, John Snow <jsnow@redhat.com>,
+ "Denis V. Lunev" <den@openvz.org>
+Cc: qemu-block@nongnu.org, qemu-devel@nongnu.org
+References: <20261127191250.3298004-1-cassel@kernel.org>
+ <20261127191250.3298004-2-cassel@kernel.org>
+From: Damien Le Moal <dlemoal@kernel.org>
+Content-Language: en-US
+Organization: Western Digital Research
+In-Reply-To: <20261127191250.3298004-2-cassel@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2600:3c04:e001:324:0:1991:8:25;
+ envelope-from=dlemoal@kernel.org; helo=tor.source.kernel.org
+X-Spam_score_int: -43
+X-Spam_score: -4.4
+X-Spam_bar: ----
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -91,129 +68,74 @@ List-Post: <mailto:qemu-devel@nongnu.org>
 List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
-Reply-to:  Kohei Enju <enju.kohei@fujitsu.com>
-From:  Kohei Enju via qemu development <qemu-devel@nongnu.org>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Gentle ping.
-Any comments on this patch would be appreciated.
-
-Thanks,
-Kohei
-
-On 11/13 10:34, Kohei Enju via wrote:
-> When -machine memory-backend=ram0 is used and '-m' option is omitted
-> with a KVM virt machine as follows:
+On 11/28/26 04:12, Niklas Cassel wrote:
+> Currently, IDENTIFY DEVICE word 85 bit 0 always reports the SMART feature
+> set as enabled, regardless if it has been disabled using SET FEATURES or
+> SMART DISABLE OPERATIONS.
 > 
->   qemu-system-aarch64 \
->     -enable-kvm \
->     -machine virt,memory-backend=ram0 \
->     -object memory-backend-memfd,id=ram0,size=256G,share=on \
->     ...
+> Add a helper to build word85, such that the SMART feature set and the
+> write cache is reported in IDENTIFY DEVICE correctly.
 > 
-> virt_set_memmap() creates memmap based on the default memory size
-> ignoring the specified size property of the memory-backend-* object.
-> This is because at this stage memory.size is not initialized by the size
-> property specified by the memory-backend-* object.
+> Also, just like the write cache state is re-initialized after migration,
+> re-initialize the SMART state after migration.
 > 
-> Since the memory size is not taken into account, when the memory size is
-> larger than about 255 GiB, this unexpectedly hides PCI ECAM space with
-> system RAM. Consequently guests could fail to find PCI devices, failing
-> to boot when they are dependent on those PCI devices.
-> 
-> When '-m' option is omitted, fix this by getting the size of the backend
-> identified by ram_memdev_id, and completing memory.size with this value
-> before creating the memmap. Afterwards, machine_set_mem() decides
-> ram_size and maxram_size based on the completed memory.size.
-> 
-> Fixes: d349f92f78d2 ("vl: allow not specifying size in -m when using -M memory-backend")
-> Signed-off-by: Kohei Enju <enju.kohei@fujitsu.com>
+> Signed-off-by: Niklas Cassel <cassel@kernel.org>
 > ---
->  system/vl.c | 43 +++++++++++++++++++++++++++++++++++++++++++
->  1 file changed, 43 insertions(+)
+>  hw/ide/core.c | 26 ++++++++++++++------------
+>  1 file changed, 14 insertions(+), 12 deletions(-)
 > 
-> diff --git a/system/vl.c b/system/vl.c
-> index e7b759d54428..d2670b85f23b 100644
-> --- a/system/vl.c
-> +++ b/system/vl.c
-> @@ -34,6 +34,7 @@
->  #include "hw/core/qdev-properties.h"
->  #include "qapi/compat-policy.h"
->  #include "qapi/error.h"
-> +#include "qapi/qobject-output-visitor.h"
->  #include "qobject/qdict.h"
->  #include "qobject/qstring.h"
->  #include "qobject/qjson.h"
-> @@ -1810,6 +1811,47 @@ static void qemu_apply_legacy_machine_options(QDict *qdict)
->      }
+> diff --git a/hw/ide/core.c b/hw/ide/core.c
+> index 06e6bb6067..7e3f882969 100644
+> --- a/hw/ide/core.c
+> +++ b/hw/ide/core.c
+> @@ -138,6 +138,14 @@ static void ide_identify_size(IDEState *s)
+>      put_le16(p + 103, s->nb_sectors >> 48);
 >  }
 >  
-> +static void qemu_complete_machine_memdev_size(void)
+> +/* IDENTIFY DEVICE word 85: the commands and feature sets that are enabled */
+> +static uint16_t ide_identify_word85(IDEState *s)
 > +{
-> +    QDict *backend_prop, *memory_prop;
-> +    g_autofree char *size_str = NULL;
-> +    QObject *qobj = NULL;
-> +    ObjectOption *opt;
-> +    uint64_t size;
-> +    Visitor *v;
-> +
-> +    if (have_custom_ram_size || !ram_memdev_id) {
-> +        return;
-> +    }
-> +
-> +    QTAILQ_FOREACH(opt, &object_opts, next) {
-> +        ObjectOptions *options = opt->opts;
-> +        const char *type = ObjectType_str(options->qom_type);
-> +
-> +        if (g_str_equal(options->id, ram_memdev_id) &&
-> +            g_str_has_prefix(type, "memory-backend-")) {
-> +            v = qobject_output_visitor_new(&qobj);
-> +            visit_type_ObjectOptions(v, NULL, &options, &error_abort);
-> +            visit_complete(v, &qobj);
-> +            visit_free(v);
-> +
-> +            backend_prop = qobject_to(QDict, qobj);
-> +            size = qdict_get_uint(backend_prop, "size");
-> +            size_str = g_strdup_printf("%" PRIu64, size);
-> +
-> +            memory_prop = qdict_get_qdict(machine_opts_dict, "memory");
-> +            assert(memory_prop);
-> +            qdict_put_str(memory_prop, "size", size_str);
-> +
-> +            qobject_unref(qobj);
-> +            return;
-> +        }
-> +    }
-> +
-> +    error_report("Memory backend '%s' not found", ram_memdev_id);
-> +    exit(EXIT_FAILURE);
-> +}
-> +
->  static void object_option_foreach_add(bool (*type_opt_predicate)(const char *))
->  {
->      ObjectOption *opt, *next;
-> @@ -3821,6 +3863,7 @@ void qemu_init(int argc, char **argv)
->      qemu_create_early_backends();
->  
->      qemu_apply_legacy_machine_options(machine_opts_dict);
-> +    qemu_complete_machine_memdev_size();
->      qemu_apply_machine_options(machine_opts_dict);
->      qobject_unref(machine_opts_dict);
->      phase_advance(PHASE_MACHINE_CREATED);
-> 
-> ---
-> base-commit: 29760efaf96bbe5928f8111881eddbf5ac06439e
-> change-id: 20261113-fix-complete-memdev-size-4dc0c807ad31
-> 
-> Best regards,
-> --  
-> Kohei Enju <enju.kohei@fujitsu.com>
-> 
-> 
+> +    /* 14 = NOP supported, 5=WCACHE enabled, 0=SMART feature set enabled */
+> +    return (1 << 14) | (blk_enable_write_cache(s->blk) ? 1 << 5 : 0) |
+> +           (s->smart_enabled ? 1 : 0);
+
+Can we make this a bit more readable and easier to extend?
+Something like:
+
+/* IDENTIFY DEVICE word 85: the commands and feature sets that are enabled */
+static uint16_t ide_identify_word85(IDEState *s)
+{
+    uint16_t w = 0;
+
+    /* 0=SMART feature set enabled */
+    if ((s->smart_enabled)
+	w |= 1 << 0;
+
+    /* 5=WCACHE enabled */
+    if (blk_enable_write_cache(s->blk))
+	w |= 1 << 5;
+
+    /* 14 = NOP supported. */
+    w |= 1 << 14;
+
+    return w;
+}
+
+Other than that,
+
+Looks good to me.
+
+
+-- 
+Damien Le Moal
+Western Digital Research
 
