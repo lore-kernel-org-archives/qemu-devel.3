@@ -1,72 +1,72 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 535BB606A325
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 20:18:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B323C606A320
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 20:18:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=gBAPMwko
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=cLYwNiCJ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xY7oU-0002X0-E0; Mon, 30 Nov 2026 15:17:26 -0500
+	id 1xY7oZ-0002kk-9Z; Mon, 30 Nov 2026 15:17:31 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xY7nh-00026o-UJ
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 15:16:50 -0500
-Received: from mail-wm1-x335.google.com ([2a00:1450:4864:20::335])
+ id 1xY7nt-00029h-Im
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 15:16:51 -0500
+Received: from mail-wm1-x32c.google.com ([2a00:1450:4864:20::32c])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xY7nb-0003a5-UA
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 15:16:36 -0500
-Received: by mail-wm1-x335.google.com with SMTP id
- 5b1f17b1804b1-4bb55cda775so66809735e9.0
- for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 12:16:27 -0800 (PST)
+ id 1xY7nd-0003b3-Pr
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 15:16:49 -0500
+Received: by mail-wm1-x32c.google.com with SMTP id
+ 5b1f17b1804b1-4bb6adaf0f1so93548805e9.0
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 12:16:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796069787; x=1796674587; darn=nongnu.org;
+ d=linaro.org; s=google; t=1796069788; x=1796674588; darn=nongnu.org;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=19j/VJP51/sLC8HkS7xPLPXx4gT5Qz26M2deoe+NLXc=;
- b=gBAPMwkoLnQ4i8r0Beq1rn8VrCzn4kR9XJt93w0GgxthGz1tj7N/YI7B7qQhr9KbAP
- nuE+effWj/ntdoLA1PwJBqb0S/uan2+5fno8dCmtUU0/FW5eDMz/mHL4e1qLnQIofUdA
- qrYjkMyd7Yd09LZJYxGhJ2W94Y0AAQ6jwqmxnPHw0bFpHssiqPprAdQxI32DWGWF8VEn
- 4HQvgNl+bEJVxEppac6B6Rv1SquZg3dgJMWPoNtWphKaecHY0LX9E5b19Jlx5EG+vrI7
- KoN/rxaZcz8aS49N7FrhWwavdeJ908IHJHw/+hJ9AFLCl4xZFf8Wow6glborRvQ4lH6Q
- lhBg==
+ bh=l2jW0WoMJIV+pGZTHUQ3M3c4Z+TIUUWrCq+WLDsR/3o=;
+ b=cLYwNiCJz8ui+RFUFXWEwhSCv1G4anHv+vCNfMlZzSxOkQb9QCT1TFmp/rZxjqhf7s
+ /ngtKC2iThP1BimOP/2WCxICxWAn8OW/KOtaMXqJ9faU4luAUgoiFUeqsPpzLmTrO/zo
+ irjAqqnwHg6EENP465GMEI7rGQJWI8QGCsOyR3LFKRjBFV4RNPdNWN6/CITg+/zRliVK
+ ZnPhz873DfCCmibPmZpl4dlkoiVm/wcrer0tQ+/Z5Ypo63iVJfcQOtAjlFzsMHpBsGwb
+ ZwcaUPtRDxkG17JLsuBKsLpSIyywaTAs6zpMgRQFAGFekSsYq2u6M+vs3lERil7iVL+q
+ LMGw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796069787; x=1796674587;
+ d=1e100.net; s=20260707; t=1796069788; x=1796674588;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=19j/VJP51/sLC8HkS7xPLPXx4gT5Qz26M2deoe+NLXc=;
- b=sAQs/xB/gSZ5vQyEvPQfJyKtLfagumh2pU4CKCAA3oO7TA7FpqQqcyim6jpSZVWlpN
- mmepeaTU5u8GAEzrHKIOtQOMm5NIQ09TeJk8yt5PIRnwlzRcqr6Lapwr3zUUkxpqTGvd
- AjOQr2lWIUY0gYJbpsVJzpAExNMW0OoFCo2ji5RGU4eemdqw/tImpVp+DgHY4yRusfPm
- 0W1FznWLE1STOhj1R0QmbXH8cZhXSIHBorwiM+om3SdlPYI4Txiby2KmkSxFFvny6Zi/
- GU0vOoZWQljUUxGbYfwDTZeD9XHcfG8MFloIyuRwajB7iDXIEd87bjcEM8iOyheJOpO+
- 03DA==
-X-Gm-Message-State: APuU4Z/NzDXbdtiEXaRS8YBG4V1c0V9qdPdJ/WztapTpq1xlExlyx41Z
- dzbGxe17pVMy3mJMKQAlTLusinyah+ihb8FI6sDFZsiIBxo4C9nNJiLROT6f0cUYTMQ=
-X-Gm-Gg: AZFdTZdHOsvw8PAn9pewexH+EEsAf/2atdVUYf/WznhnQndOv/VC/KVDrBVM+LrAHx4
- KR7ObQ/PYjFD28E115dGtGLtkbQhbJni8KUUDferm7zFFsJjXnY7EYOSbseXO8D/Wdh0ZIjPv2b
- ifajwcd5DSPWvjy+ugEwKg7qOZMuA65dfdEE93Xh/D1qEBfWC4LQurNK15s5eYsnSW0lZsbRlIO
- nhFSohZCDmUk1WHcT33aDtrDumJTxRjBAByWHwSIpdlG4VykJYPQe5cA82GYS2BhFnPJO9aNwFY
- tfwJLSJ06T/4/Rt5hJEsgfBlNgoxzYLPw3FDcXWnOVcb/3YqI3BCf9PLUyYpjLyzzkCVPj4ZsSb
- bfQwhs78p9BF21IwSSDWMjTMupHVvw75vY/Hf9GL00WaFeY2HDHTkFAzBOPRV9xFnaoKU4+OXrh
- 4OLAR6rGiYF8LGA36+seEs59tUTd2/P6bWM1gB1ewos0hHNF2lMyz7w/Y8/tXeg2LXWmCQzUTLU
- FAc1W2MhsH5y+KlV+WSTTMoPus9qBYCkMT9B/VQzoahhEVWOuuymzPG6gTDIe3tr+XRqiUa7Kh6
- VepYydvCFaGToaSICP26KZS6UNSWig==
-X-Received: by 2002:a05:600c:3547:b0:4a1:c27d:e1a8 with SMTP id
- 5b1f17b1804b1-4bb8880b88fmr689586835e9.10.1796069786861; 
- Mon, 30 Nov 2026 12:16:26 -0800 (PST)
+ bh=l2jW0WoMJIV+pGZTHUQ3M3c4Z+TIUUWrCq+WLDsR/3o=;
+ b=LOflGhnkmWgVhV2Vrq6x7r/kuBYlw2cSJAy5gzQp6PG+rgfqVzqz4iH9f/N496ND/g
+ TAoCCfue/YFF4HhfWMKY+wdTTaDW1dUzkirWGy91PzkBlVP18bU5Hl/9TsD3OdaNTnGl
+ ud0yEb9McGUMcYFkcIuWGzUO3tweslTNxyhGI+bO6FyPk4I4ax34iKn4tNiR38MlRefj
+ /54M7yOYyRjoIFA6I+3w3L7jCqHIjcDXiWk4+SFlbYmT99eqI01l0qeqJKfQdSUWtdwb
+ NjD7LnTarptiruIxE2xn/glmjCDwRlqMf4pMpBkukkLoh5uUamk8ZqApQew1lZeCGyFe
+ 09uQ==
+X-Gm-Message-State: APuU4Z99rmPGg5v/DEy47ZLFn5H55Y+5S7490JPa7nxCGk1CXfSEwDE0
+ qe6+RBYaShz7xHfGc9wJMt3pyjqJaqBQE1yuMXfgGiCG+LIj5o/1u6u+KS7IXsv7phM=
+X-Gm-Gg: AZFdTZdIxXBYy5JtDNPlRxXdexZkb7q9aLzgN1RlGOkf6E9jUo+Nr1ko3IhTQRGTfdy
+ 8De8p6bNX6IxlYx+duieoRkK6MvNkZbZo+eeycvRjek0IqsRzSHM4eqmEPHo0H9+5JiIMRno393
+ S+9fECwkfBHsWhBTH9uWSF4Mp7UR1nwe9FNTwQ48OnFCYSZ9IJsE6mookLKTaVSIprm8jcRp+Zy
+ V8OV7Bu44SdbT5T3s3vpwNIhBsYHbWNUB5PcE2bFaXOjfvs0ENmuG81BJSbgzG3Ex3zQHyIT3xA
+ 2R5vl6N+rFAetRMG+/m+jTqbO8L13Q+2zu4263NwhK4LOIeLqNpqzo/FPqAkg1DH0S8/VUuUCfH
+ hTZlMWAXkE24OKW/Muux/NfWZOVNUONZewTcny5WvDQWmCr/YJPtiKQ8mPtJKm79VzieJxyUF3T
+ njAApVGFK/YqObyhXQS1fE1u6HMrsbDkOAYjC5uH376W7h8TRJae9/Sr1boGoJzY2WCCxQkppCQ
+ 3hyRyOjgzwltkmPdFpxv0k2W4brUCMAUOm+0sQ3rX8o0VJ5djEylIq27OvHzSCM8JWqWbTnPORu
+ B6Oo8fUwhS0MSeh9yqeQPlmWfFa/
+X-Received: by 2002:a05:600c:198b:b0:4bb:c483:ec99 with SMTP id
+ 5b1f17b1804b1-4bbc483edcfmr91740415e9.4.1796069787826; 
+ Mon, 30 Nov 2026 12:16:27 -0800 (PST)
 Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bb88442693sm877373825e9.1.2026.11.30.12.16.24
+ 5b1f17b1804b1-4bbc9f80c59sm18487555e9.1.2026.11.30.12.16.24
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 12:16:26 -0800 (PST)
+ Mon, 30 Nov 2026 12:16:25 -0800 (PST)
 Received: from draig.lan (localhost [IPv6:::1])
- by draig.lan (Postfix) with ESMTP id D89C95FA8F;
+ by draig.lan (Postfix) with ESMTP id BF7E75F9D9;
  Mon, 30 Nov 2026 20:16:23 +0000 (GMT)
 From: =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>
 To: qemu-devel@nongnu.org
@@ -96,9 +96,9 @@ Cc: =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>,
  Harsh Prateek Bora <harshpb@linux.ibm.com>,
  Chinmay Rath <rathc@linux.ibm.com>, Paolo Bonzini <pbonzini@redhat.com>,
  Bibo Mao <maobibo@loongson.cn>
-Subject: [PATCH 4/4] fpu/softfloat: gate hardfloat on working fmaf
-Date: Mon, 30 Nov 2026 20:16:22 +0000
-Message-ID: <20261130201623.159433-5-alex.bennee@linaro.org>
+Subject: [PATCH 3/4] tests/tcg: extend the float_madds test case
+Date: Mon, 30 Nov 2026 20:16:21 +0000
+Message-ID: <20261130201623.159433-4-alex.bennee@linaro.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261130201623.159433-1-alex.bennee@linaro.org>
 References: <20261130201623.159433-1-alex.bennee@linaro.org>
@@ -106,8 +106,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::335;
- envelope-from=alex.bennee@linaro.org; helo=mail-wm1-x335.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::32c;
+ envelope-from=alex.bennee@linaro.org; helo=mail-wm1-x32c.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -130,40 +130,1224 @@ X-Spam-Status: No, score=-23.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
 	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-We already had a test against fma to catch broken glibc's but
-apparently there are mingw64 cases that are broken for fmaf on
-Windows. Add a test to softfloat_init so we can disable if we detect
-the brokenness.
+We have a bug report about a failing case when using a broken
+mingw-w64 and in the upstream bug there where some additional test
+cases added. Import them into our *-user test so we can verify the fix
+later.
 
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/5023
+I've regenerated the references with the new TCG helper script but I
+have verified they are correct for arm, aarch64, ppc64 and s390x.
+
+BugLink: https://sourceforge.net/p/mingw-w64/bugs/848/
 Signed-off-by: Alex Bennée <alex.bennee@linaro.org>
 ---
- fpu/softfloat.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ tests/tcg/multiarch/float_madds.c     | 13 ++++++
+ tests/tcg/aarch64/float_madds.ref     | 64 +++++++++++++++++++++++++++
+ tests/tcg/alpha/float_madds.ref       | 64 +++++++++++++++++++++++++++
+ tests/tcg/arm/float_madds.ref         | 64 +++++++++++++++++++++++++++
+ tests/tcg/hexagon/float_madds.ref     | 64 +++++++++++++++++++++++++++
+ tests/tcg/hppa/float_madds.ref        | 64 +++++++++++++++++++++++++++
+ tests/tcg/i386/float_madds.ref        | 64 +++++++++++++++++++++++++++
+ tests/tcg/loongarch64/float_madds.ref | 64 +++++++++++++++++++++++++++
+ tests/tcg/m68k/float_madds.ref        | 64 +++++++++++++++++++++++++++
+ tests/tcg/mips/float_madds.ref        | 64 +++++++++++++++++++++++++++
+ tests/tcg/ppc64le/float_madds.ref     | 64 +++++++++++++++++++++++++++
+ tests/tcg/s390x/float_madds.ref       | 64 +++++++++++++++++++++++++++
+ tests/tcg/sh4/float_madds.ref         | 32 ++++++++++++++
+ tests/tcg/x86_64/float_madds.ref      | 64 +++++++++++++++++++++++++++
+ 14 files changed, 813 insertions(+)
 
-diff --git a/fpu/softfloat.c b/fpu/softfloat.c
-index bc244a44ffb..4531de5e6cf 100644
---- a/fpu/softfloat.c
-+++ b/fpu/softfloat.c
-@@ -5161,4 +5161,14 @@ static void __attribute__((constructor)) softfloat_init(void)
-     if (ur.s != 0x0020000000000001ULL) {
-         force_soft_fma = true;
-     }
+diff --git a/tests/tcg/multiarch/float_madds.c b/tests/tcg/multiarch/float_madds.c
+index a692e052d5b..47d9847b573 100644
+--- a/tests/tcg/multiarch/float_madds.c
++++ b/tests/tcg/multiarch/float_madds.c
+@@ -99,6 +99,19 @@ int main(int argc, char *argv[argc])
+         printf("# LP184149\n");
+         do_madds(0x1.ffffffffffffcp-1022, 0x1.0000000000001p-1, 0x0.0000000000001p-1022, j, 0);
+         do_madds(0x8p-152, 0x8p-152, 0x8p-152, j+1, 0);
 +
-+    /*
-+     * Test that the host's fmaf is not obviously broken. For example,
-+     * mingw-w64 can perform an incorrect fmaf on certain hosts; see
-+     *   https://gitlab.com/qemu-project/qemu/-/issues/5023
-+     *   https://sourceforge.net/p/mingw-w64/bugs/848/
-+     */
-+    if (fmaf(FLT_MAX, 2.0f, -FLT_MAX) != FLT_MAX) {
-+        force_soft_fma = true;
-+    }
- }
++        /* From https://gitlab.com/qemu-project/qemu/-/issues/5023 */
++        printf("# Issue 5023\n");
++        do_madds(FLT_MAX, 2.0f, -FLT_MAX, j+2, 0);
++
++        /* From https://gist.github.com/minoki/ff4412f2a385eab3c7e689acd589ea3e */
++        printf("# Gist cases\n");
++        do_madds(0x1p100f, 0x1p100f, -INFINITY, j+3, 0);
++        do_madds(0x1.fffffep23f, 0x1.000004p28f, 0x1.fcp5f, j+4, 0);
++        do_madds(0x1.84ae3p125f, 0x1.6p-141f, 0x1p-149f, j+5, 0);
++        do_madds(0x1.00001p50f, 0x1.1p50f, 0x1p-149f, j+6, 0);
++        do_madds(0x1.000002p50f, 0x1.8p50f, -0x1p-149f, j+7, 0);
++        do_madds(0x1.83bd78p4f, -0x1.cp118f, -0x1.344108p-2f, j+8, 0);
+     }
+ 
+     return 0;
+diff --git a/tests/tcg/aarch64/float_madds.ref b/tests/tcg/aarch64/float_madds.ref
+index 21c05398878..83f451ef1da 100644
+--- a/tests/tcg/aarch64/float_madds.ref
++++ b/tests/tcg/aarch64/float_madds.ref
+@@ -190,6 +190,22 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000200000000000000p+52:0x59800001) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c200000000000000p-15:0x38059be1) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001200000000000000p+100:0x71880009) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000200000000000000p+100:0x71c00001) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345ca00000000000000p+123:0xfd29a2e5) flags=INEXACT  (39/0)
+ ### Rounding upwards
+ op : f32(-nan:0xffa00000) * f32(-nan:0xffc00000) + f32(-inf:0xff800000)
+ res: f32(-nan:0xffe00000) flags=INVALID (0/0)
+@@ -382,6 +398,22 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-148:0x00000002) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000400000000000000p+52:0x59800002) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c200000000000000p-15:0x38059be1) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001200000000000000p+100:0x71880009) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000400000000000000p+100:0x71c00002) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345c800000000000000p+123:0xfd29a2e4) flags=INEXACT  (39/0)
+ ### Rounding downwards
+ op : f32(-nan:0xffa00000) * f32(-nan:0xffc00000) + f32(-inf:0xff800000)
+ res: f32(-nan:0xffe00000) flags=INVALID (0/0)
+@@ -574,6 +606,22 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000200000000000000p+52:0x59800001) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c000000000000000p-15:0x38059be0) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001000000000000000p+100:0x71880008) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000200000000000000p+100:0x71c00001) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345ca00000000000000p+123:0xfd29a2e5) flags=INEXACT  (39/0)
+ ### Rounding to zero
+ op : f32(-nan:0xffa00000) * f32(-nan:0xffc00000) + f32(-inf:0xff800000)
+ res: f32(-nan:0xffe00000) flags=INVALID (0/0)
+@@ -766,3 +814,19 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000200000000000000p+52:0x59800001) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c000000000000000p-15:0x38059be0) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001000000000000000p+100:0x71880008) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000200000000000000p+100:0x71c00001) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345c800000000000000p+123:0xfd29a2e4) flags=INEXACT  (39/0)
+diff --git a/tests/tcg/alpha/float_madds.ref b/tests/tcg/alpha/float_madds.ref
+index 76996f432db..ae85eb24369 100644
+--- a/tests/tcg/alpha/float_madds.ref
++++ b/tests/tcg/alpha/float_madds.ref
+@@ -190,6 +190,22 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000200000000000000p+52:0x59800001) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c200000000000000p-15:0x38059be1) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001200000000000000p+100:0x71880009) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000200000000000000p+100:0x71c00001) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345ca00000000000000p+123:0xfd29a2e5) flags=INEXACT  (39/0)
+ ### Rounding upwards
+ op : f32(-nan:0xffa00000) * f32(-nan:0xffc00000) + f32(-inf:0xff800000)
+ res: f32(-nan:0xffe00000) flags=INVALID (0/0)
+@@ -382,6 +398,22 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-148:0x00000002) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000400000000000000p+52:0x59800002) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c200000000000000p-15:0x38059be1) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001200000000000000p+100:0x71880009) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000400000000000000p+100:0x71c00002) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345c800000000000000p+123:0xfd29a2e4) flags=INEXACT  (39/0)
+ ### Rounding downwards
+ op : f32(-nan:0xffa00000) * f32(-nan:0xffc00000) + f32(-inf:0xff800000)
+ res: f32(-nan:0xffe00000) flags=INVALID (0/0)
+@@ -574,6 +606,22 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000200000000000000p+52:0x59800001) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c000000000000000p-15:0x38059be0) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001000000000000000p+100:0x71880008) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000200000000000000p+100:0x71c00001) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345ca00000000000000p+123:0xfd29a2e5) flags=INEXACT  (39/0)
+ ### Rounding to zero
+ op : f32(-nan:0xffa00000) * f32(-nan:0xffc00000) + f32(-inf:0xff800000)
+ res: f32(-nan:0xffe00000) flags=INVALID (0/0)
+@@ -766,3 +814,19 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000200000000000000p+52:0x59800001) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c000000000000000p-15:0x38059be0) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001000000000000000p+100:0x71880008) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000200000000000000p+100:0x71c00001) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345c800000000000000p+123:0xfd29a2e4) flags=INEXACT  (39/0)
+diff --git a/tests/tcg/arm/float_madds.ref b/tests/tcg/arm/float_madds.ref
+index 21c05398878..83f451ef1da 100644
+--- a/tests/tcg/arm/float_madds.ref
++++ b/tests/tcg/arm/float_madds.ref
+@@ -190,6 +190,22 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000200000000000000p+52:0x59800001) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c200000000000000p-15:0x38059be1) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001200000000000000p+100:0x71880009) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000200000000000000p+100:0x71c00001) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345ca00000000000000p+123:0xfd29a2e5) flags=INEXACT  (39/0)
+ ### Rounding upwards
+ op : f32(-nan:0xffa00000) * f32(-nan:0xffc00000) + f32(-inf:0xff800000)
+ res: f32(-nan:0xffe00000) flags=INVALID (0/0)
+@@ -382,6 +398,22 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-148:0x00000002) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000400000000000000p+52:0x59800002) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c200000000000000p-15:0x38059be1) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001200000000000000p+100:0x71880009) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000400000000000000p+100:0x71c00002) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345c800000000000000p+123:0xfd29a2e4) flags=INEXACT  (39/0)
+ ### Rounding downwards
+ op : f32(-nan:0xffa00000) * f32(-nan:0xffc00000) + f32(-inf:0xff800000)
+ res: f32(-nan:0xffe00000) flags=INVALID (0/0)
+@@ -574,6 +606,22 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000200000000000000p+52:0x59800001) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c000000000000000p-15:0x38059be0) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001000000000000000p+100:0x71880008) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000200000000000000p+100:0x71c00001) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345ca00000000000000p+123:0xfd29a2e5) flags=INEXACT  (39/0)
+ ### Rounding to zero
+ op : f32(-nan:0xffa00000) * f32(-nan:0xffc00000) + f32(-inf:0xff800000)
+ res: f32(-nan:0xffe00000) flags=INVALID (0/0)
+@@ -766,3 +814,19 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000200000000000000p+52:0x59800001) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c000000000000000p-15:0x38059be0) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001000000000000000p+100:0x71880008) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000200000000000000p+100:0x71c00001) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345c800000000000000p+123:0xfd29a2e4) flags=INEXACT  (39/0)
+diff --git a/tests/tcg/hexagon/float_madds.ref b/tests/tcg/hexagon/float_madds.ref
+index a08c6160574..63585ff0dce 100644
+--- a/tests/tcg/hexagon/float_madds.ref
++++ b/tests/tcg/hexagon/float_madds.ref
+@@ -190,6 +190,22 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000200000000000000p+52:0x59800001) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c200000000000000p-15:0x38059be1) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001200000000000000p+100:0x71880009) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000200000000000000p+100:0x71c00001) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345ca00000000000000p+123:0xfd29a2e5) flags=INEXACT  (39/0)
+ ### Rounding upwards
+ op : f32(-nan:0xffa00000) * f32(-nan:0xffc00000) + f32(-inf:0xff800000)
+ res: f32(-nan:0xffffffff) flags=INVALID (0/0)
+@@ -382,6 +398,22 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-148:0x00000002) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000400000000000000p+52:0x59800002) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c200000000000000p-15:0x38059be1) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001200000000000000p+100:0x71880009) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000400000000000000p+100:0x71c00002) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345c800000000000000p+123:0xfd29a2e4) flags=INEXACT  (39/0)
+ ### Rounding downwards
+ op : f32(-nan:0xffa00000) * f32(-nan:0xffc00000) + f32(-inf:0xff800000)
+ res: f32(-nan:0xffffffff) flags=INVALID (0/0)
+@@ -574,6 +606,22 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000200000000000000p+52:0x59800001) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c000000000000000p-15:0x38059be0) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001000000000000000p+100:0x71880008) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000200000000000000p+100:0x71c00001) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345ca00000000000000p+123:0xfd29a2e5) flags=INEXACT  (39/0)
+ ### Rounding to zero
+ op : f32(-nan:0xffa00000) * f32(-nan:0xffc00000) + f32(-inf:0xff800000)
+ res: f32(-nan:0xffffffff) flags=INVALID (0/0)
+@@ -766,3 +814,19 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000200000000000000p+52:0x59800001) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c000000000000000p-15:0x38059be0) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001000000000000000p+100:0x71880008) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000200000000000000p+100:0x71c00001) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345c800000000000000p+123:0xfd29a2e4) flags=INEXACT  (39/0)
+diff --git a/tests/tcg/hppa/float_madds.ref b/tests/tcg/hppa/float_madds.ref
+index b4b65f83aed..8453c191988 100644
+--- a/tests/tcg/hppa/float_madds.ref
++++ b/tests/tcg/hppa/float_madds.ref
+@@ -190,6 +190,22 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000200000000000000p+52:0x59800001) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c200000000000000p-15:0x38059be1) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001200000000000000p+100:0x71880009) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000200000000000000p+100:0x71c00001) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345ca00000000000000p+123:0xfd29a2e5) flags=INEXACT  (39/0)
+ ### Rounding upwards
+ op : f32(-nan:0xffffffff) * f32(-nan:0xffbfffff) + f32(-inf:0xff800000)
+ res: f32(-nan:0xffbfffff) flags=INVALID (0/0)
+@@ -382,6 +398,22 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-148:0x00000002) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000400000000000000p+52:0x59800002) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c200000000000000p-15:0x38059be1) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001200000000000000p+100:0x71880009) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000400000000000000p+100:0x71c00002) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345c800000000000000p+123:0xfd29a2e4) flags=INEXACT  (39/0)
+ ### Rounding downwards
+ op : f32(-nan:0xffffffff) * f32(-nan:0xffbfffff) + f32(-inf:0xff800000)
+ res: f32(-nan:0xffbfffff) flags=INVALID (0/0)
+@@ -574,6 +606,22 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000200000000000000p+52:0x59800001) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c000000000000000p-15:0x38059be0) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001000000000000000p+100:0x71880008) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000200000000000000p+100:0x71c00001) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345ca00000000000000p+123:0xfd29a2e5) flags=INEXACT  (39/0)
+ ### Rounding to zero
+ op : f32(-nan:0xffffffff) * f32(-nan:0xffbfffff) + f32(-inf:0xff800000)
+ res: f32(-nan:0xffbfffff) flags=INVALID (0/0)
+@@ -766,3 +814,19 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000200000000000000p+52:0x59800001) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c000000000000000p-15:0x38059be0) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001000000000000000p+100:0x71880008) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000200000000000000p+100:0x71c00001) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345c800000000000000p+123:0xfd29a2e4) flags=INEXACT  (39/0)
+diff --git a/tests/tcg/i386/float_madds.ref b/tests/tcg/i386/float_madds.ref
+index bb834699311..eaca70cd21a 100644
+--- a/tests/tcg/i386/float_madds.ref
++++ b/tests/tcg/i386/float_madds.ref
+@@ -190,6 +190,22 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000200000000000000p+52:0x59800001) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c200000000000000p-15:0x38059be1) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001200000000000000p+100:0x71880009) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000200000000000000p+100:0x71c00001) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345ca00000000000000p+123:0xfd29a2e5) flags=INEXACT  (39/0)
+ ### Rounding upwards
+ op : f32(-nan:0xffe00000) * f32(-nan:0xffc00000) + f32(-inf:0xff800000)
+ res: f32(-nan:0xffc00000) flags=OK (0/0)
+@@ -382,6 +398,22 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-148:0x00000002) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000400000000000000p+52:0x59800002) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c200000000000000p-15:0x38059be1) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001200000000000000p+100:0x71880009) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000400000000000000p+100:0x71c00002) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345c800000000000000p+123:0xfd29a2e4) flags=INEXACT  (39/0)
+ ### Rounding downwards
+ op : f32(-nan:0xffe00000) * f32(-nan:0xffc00000) + f32(-inf:0xff800000)
+ res: f32(-nan:0xffc00000) flags=OK (0/0)
+@@ -574,6 +606,22 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000200000000000000p+52:0x59800001) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c000000000000000p-15:0x38059be0) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001000000000000000p+100:0x71880008) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000200000000000000p+100:0x71c00001) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345ca00000000000000p+123:0xfd29a2e5) flags=INEXACT  (39/0)
+ ### Rounding to zero
+ op : f32(-nan:0xffe00000) * f32(-nan:0xffc00000) + f32(-inf:0xff800000)
+ res: f32(-nan:0xffc00000) flags=OK (0/0)
+@@ -766,3 +814,19 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000200000000000000p+52:0x59800001) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c000000000000000p-15:0x38059be0) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001000000000000000p+100:0x71880008) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000200000000000000p+100:0x71c00001) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345c800000000000000p+123:0xfd29a2e4) flags=INEXACT  (39/0)
+diff --git a/tests/tcg/loongarch64/float_madds.ref b/tests/tcg/loongarch64/float_madds.ref
+index 21c05398878..83f451ef1da 100644
+--- a/tests/tcg/loongarch64/float_madds.ref
++++ b/tests/tcg/loongarch64/float_madds.ref
+@@ -190,6 +190,22 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000200000000000000p+52:0x59800001) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c200000000000000p-15:0x38059be1) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001200000000000000p+100:0x71880009) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000200000000000000p+100:0x71c00001) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345ca00000000000000p+123:0xfd29a2e5) flags=INEXACT  (39/0)
+ ### Rounding upwards
+ op : f32(-nan:0xffa00000) * f32(-nan:0xffc00000) + f32(-inf:0xff800000)
+ res: f32(-nan:0xffe00000) flags=INVALID (0/0)
+@@ -382,6 +398,22 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-148:0x00000002) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000400000000000000p+52:0x59800002) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c200000000000000p-15:0x38059be1) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001200000000000000p+100:0x71880009) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000400000000000000p+100:0x71c00002) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345c800000000000000p+123:0xfd29a2e4) flags=INEXACT  (39/0)
+ ### Rounding downwards
+ op : f32(-nan:0xffa00000) * f32(-nan:0xffc00000) + f32(-inf:0xff800000)
+ res: f32(-nan:0xffe00000) flags=INVALID (0/0)
+@@ -574,6 +606,22 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000200000000000000p+52:0x59800001) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c000000000000000p-15:0x38059be0) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001000000000000000p+100:0x71880008) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000200000000000000p+100:0x71c00001) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345ca00000000000000p+123:0xfd29a2e5) flags=INEXACT  (39/0)
+ ### Rounding to zero
+ op : f32(-nan:0xffa00000) * f32(-nan:0xffc00000) + f32(-inf:0xff800000)
+ res: f32(-nan:0xffe00000) flags=INVALID (0/0)
+@@ -766,3 +814,19 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000200000000000000p+52:0x59800001) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c000000000000000p-15:0x38059be0) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001000000000000000p+100:0x71880008) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000200000000000000p+100:0x71c00001) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345c800000000000000p+123:0xfd29a2e4) flags=INEXACT  (39/0)
+diff --git a/tests/tcg/m68k/float_madds.ref b/tests/tcg/m68k/float_madds.ref
+index 23a1357a590..44c32bf5c24 100644
+--- a/tests/tcg/m68k/float_madds.ref
++++ b/tests/tcg/m68k/float_madds.ref
+@@ -190,6 +190,22 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000200000000000000p+52:0x59800001) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c000000000000000p-15:0x38059be0) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001000000000000000p+100:0x71880008) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000200000000000000p+100:0x71c00001) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345c800000000000000p+123:0xfd29a2e4) flags=INEXACT  (39/0)
+ ### Rounding upwards
+ op : f32(-nan:0xffffffff) * f32(-nan:0xffffffff) + f32(-inf:0xff800000)
+ res: f32(-nan:0xffffffff) flags=INVALID (0/0)
+@@ -382,6 +398,22 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000200000000000000p+52:0x59800001) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c000000000000000p-15:0x38059be0) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001000000000000000p+100:0x71880008) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000200000000000000p+100:0x71c00001) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345c800000000000000p+123:0xfd29a2e4) flags=INEXACT  (39/0)
+ ### Rounding downwards
+ op : f32(-nan:0xffffffff) * f32(-nan:0xffffffff) + f32(-inf:0xff800000)
+ res: f32(-nan:0xffffffff) flags=INVALID (0/0)
+@@ -574,6 +606,22 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000200000000000000p+52:0x59800001) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c000000000000000p-15:0x38059be0) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001000000000000000p+100:0x71880008) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000200000000000000p+100:0x71c00001) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345c800000000000000p+123:0xfd29a2e4) flags=INEXACT  (39/0)
+ ### Rounding to zero
+ op : f32(-nan:0xffffffff) * f32(-nan:0xffffffff) + f32(-inf:0xff800000)
+ res: f32(-nan:0xffffffff) flags=INVALID (0/0)
+@@ -766,3 +814,19 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000200000000000000p+52:0x59800001) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c000000000000000p-15:0x38059be0) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001000000000000000p+100:0x71880008) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000200000000000000p+100:0x71c00001) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345c800000000000000p+123:0xfd29a2e4) flags=INEXACT  (39/0)
+diff --git a/tests/tcg/mips/float_madds.ref b/tests/tcg/mips/float_madds.ref
+index 2020c65d18e..b6eb0463eeb 100644
+--- a/tests/tcg/mips/float_madds.ref
++++ b/tests/tcg/mips/float_madds.ref
+@@ -190,6 +190,22 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000200000000000000p+52:0x59800001) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c200000000000000p-15:0x38059be1) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001200000000000000p+100:0x71880009) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000200000000000000p+100:0x71c00001) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345ca00000000000000p+123:0xfd29a2e5) flags=INEXACT  (39/0)
+ ### Rounding upwards
+ op : f32(nan:0xffffffff) * f32(nan:0xffbfffff) + f32(-inf:0xff800000)
+ res: f32(nan:0x7fbfffff) flags=INVALID (0/0)
+@@ -382,6 +398,22 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-148:0x00000002) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000400000000000000p+52:0x59800002) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c200000000000000p-15:0x38059be1) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001200000000000000p+100:0x71880009) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000400000000000000p+100:0x71c00002) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345c800000000000000p+123:0xfd29a2e4) flags=INEXACT  (39/0)
+ ### Rounding downwards
+ op : f32(nan:0xffffffff) * f32(nan:0xffbfffff) + f32(-inf:0xff800000)
+ res: f32(nan:0x7fbfffff) flags=INVALID (0/0)
+@@ -574,6 +606,22 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000200000000000000p+52:0x59800001) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c000000000000000p-15:0x38059be0) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001000000000000000p+100:0x71880008) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000200000000000000p+100:0x71c00001) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345ca00000000000000p+123:0xfd29a2e5) flags=INEXACT  (39/0)
+ ### Rounding to zero
+ op : f32(nan:0xffffffff) * f32(nan:0xffbfffff) + f32(-inf:0xff800000)
+ res: f32(nan:0x7fbfffff) flags=INVALID (0/0)
+@@ -766,3 +814,19 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000200000000000000p+52:0x59800001) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c000000000000000p-15:0x38059be0) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001000000000000000p+100:0x71880008) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000200000000000000p+100:0x71c00001) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345c800000000000000p+123:0xfd29a2e4) flags=INEXACT  (39/0)
+diff --git a/tests/tcg/ppc64le/float_madds.ref b/tests/tcg/ppc64le/float_madds.ref
+index e66917cb801..a2f236127fd 100644
+--- a/tests/tcg/ppc64le/float_madds.ref
++++ b/tests/tcg/ppc64le/float_madds.ref
+@@ -190,6 +190,22 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000200000000000000p+52:0x59800001) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c200000000000000p-15:0x38059be1) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001200000000000000p+100:0x71880009) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000200000000000000p+100:0x71c00001) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345ca00000000000000p+123:0xfd29a2e5) flags=INEXACT  (39/0)
+ ### Rounding upwards
+ op : f32(-nan:0xffa00000) * f32(-nan:0xffc00000) + f32(-inf:0xff800000)
+ res: f32(-nan:0xffe00000) flags=INVALID (0/0)
+@@ -382,6 +398,22 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-148:0x00000002) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000400000000000000p+52:0x59800002) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c200000000000000p-15:0x38059be1) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001200000000000000p+100:0x71880009) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000400000000000000p+100:0x71c00002) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345c800000000000000p+123:0xfd29a2e4) flags=INEXACT  (39/0)
+ ### Rounding downwards
+ op : f32(-nan:0xffa00000) * f32(-nan:0xffc00000) + f32(-inf:0xff800000)
+ res: f32(-nan:0xffe00000) flags=INVALID (0/0)
+@@ -574,6 +606,22 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000200000000000000p+52:0x59800001) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c000000000000000p-15:0x38059be0) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001000000000000000p+100:0x71880008) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000200000000000000p+100:0x71c00001) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345ca00000000000000p+123:0xfd29a2e5) flags=INEXACT  (39/0)
+ ### Rounding to zero
+ op : f32(-nan:0xffa00000) * f32(-nan:0xffc00000) + f32(-inf:0xff800000)
+ res: f32(-nan:0xffe00000) flags=INVALID (0/0)
+@@ -766,3 +814,19 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000200000000000000p+52:0x59800001) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c000000000000000p-15:0x38059be0) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001000000000000000p+100:0x71880008) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000200000000000000p+100:0x71c00001) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345c800000000000000p+123:0xfd29a2e4) flags=INEXACT  (39/0)
+diff --git a/tests/tcg/s390x/float_madds.ref b/tests/tcg/s390x/float_madds.ref
+index 451cbec624d..1d3927fd8f1 100644
+--- a/tests/tcg/s390x/float_madds.ref
++++ b/tests/tcg/s390x/float_madds.ref
+@@ -190,6 +190,22 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000200000000000000p+52:0x59800001) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c200000000000000p-15:0x38059be1) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001200000000000000p+100:0x71880009) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000200000000000000p+100:0x71c00001) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345ca00000000000000p+123:0xfd29a2e5) flags=INEXACT  (39/0)
+ ### Rounding upwards
+ op : f32(-nan:0xffa00000) * f32(-nan:0xffc00000) + f32(-inf:0xff800000)
+ res: f32(-nan:0xffe00000) flags=INVALID (0/0)
+@@ -382,6 +398,22 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-148:0x00000002) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000400000000000000p+52:0x59800002) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c200000000000000p-15:0x38059be1) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001200000000000000p+100:0x71880009) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000400000000000000p+100:0x71c00002) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345c800000000000000p+123:0xfd29a2e4) flags=INEXACT  (39/0)
+ ### Rounding downwards
+ op : f32(-nan:0xffa00000) * f32(-nan:0xffc00000) + f32(-inf:0xff800000)
+ res: f32(-nan:0xffe00000) flags=INVALID (0/0)
+@@ -574,6 +606,22 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000200000000000000p+52:0x59800001) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c000000000000000p-15:0x38059be0) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001000000000000000p+100:0x71880008) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000200000000000000p+100:0x71c00001) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345ca00000000000000p+123:0xfd29a2e5) flags=INEXACT  (39/0)
+ ### Rounding to zero
+ op : f32(-nan:0xffa00000) * f32(-nan:0xffc00000) + f32(-inf:0xff800000)
+ res: f32(-nan:0xffe00000) flags=INVALID (0/0)
+@@ -766,3 +814,19 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000200000000000000p+52:0x59800001) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c000000000000000p-15:0x38059be0) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001000000000000000p+100:0x71880008) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000200000000000000p+100:0x71c00001) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345c800000000000000p+123:0xfd29a2e4) flags=INEXACT  (39/0)
+diff --git a/tests/tcg/sh4/float_madds.ref b/tests/tcg/sh4/float_madds.ref
+index 6d96a2a5929..ceed6008ff8 100644
+--- a/tests/tcg/sh4/float_madds.ref
++++ b/tests/tcg/sh4/float_madds.ref
+@@ -190,6 +190,22 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000200000000000000p+52:0x59800001) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c200000000000000p-15:0x38059be1) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001200000000000000p+100:0x71880009) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000200000000000000p+100:0x71c00001) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345ca00000000000000p+123:0xfd29a2e5) flags=INEXACT  (39/0)
+ ### Rounding to zero
+ op : f32(nan:0xffa00000) * f32(nan:0xffc00000) + f32(-inf:0xff800000)
+ res: f32(nan:0x7fbfffff) flags=INVALID (0/0)
+@@ -382,3 +398,19 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000200000000000000p+52:0x59800001) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c000000000000000p-15:0x38059be0) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001000000000000000p+100:0x71880008) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000200000000000000p+100:0x71c00001) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345c800000000000000p+123:0xfd29a2e4) flags=INEXACT  (39/0)
+diff --git a/tests/tcg/x86_64/float_madds.ref b/tests/tcg/x86_64/float_madds.ref
+index 79419f003e7..7bbcbab7975 100644
+--- a/tests/tcg/x86_64/float_madds.ref
++++ b/tests/tcg/x86_64/float_madds.ref
+@@ -190,6 +190,22 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000200000000000000p+52:0x59800001) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c200000000000000p-15:0x38059be1) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001200000000000000p+100:0x71880009) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000200000000000000p+100:0x71c00001) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345ca00000000000000p+123:0xfd29a2e5) flags=INEXACT  (39/0)
+ ### Rounding upwards
+ op : f32(-nan:0xffa00000) * f32(-nan:0xffc00000) + f32(-inf:0xff800000)
+ res: f32(-nan:0xffc00000) flags=INVALID (0/0)
+@@ -382,6 +398,22 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-148:0x00000002) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000400000000000000p+52:0x59800002) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c200000000000000p-15:0x38059be1) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001200000000000000p+100:0x71880009) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000400000000000000p+100:0x71c00002) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345c800000000000000p+123:0xfd29a2e4) flags=INEXACT  (39/0)
+ ### Rounding downwards
+ op : f32(-nan:0xffa00000) * f32(-nan:0xffc00000) + f32(-inf:0xff800000)
+ res: f32(-nan:0xffc00000) flags=INVALID (0/0)
+@@ -574,6 +606,22 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000200000000000000p+52:0x59800001) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c000000000000000p-15:0x38059be0) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001000000000000000p+100:0x71880008) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000200000000000000p+100:0x71c00001) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345ca00000000000000p+123:0xfd29a2e5) flags=INEXACT  (39/0)
+ ### Rounding to zero
+ op : f32(-nan:0xffa00000) * f32(-nan:0xffc00000) + f32(-inf:0xff800000)
+ res: f32(-nan:0xffc00000) flags=INVALID (0/0)
+@@ -766,3 +814,19 @@ op : f32(0x0.00000000000000000000p+0:0000000000) * f32(0x1.00000000000000000000p
+ res: f32(0x0.00000000000000000000p+0:0000000000) flags=OK (31/0)
+ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.00000000000000000000p-149:0x00000001) + f32(0x1.00000000000000000000p-149:0x00000001)
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
++# Issue 5023
++op : f32(0x1.fffffe00000000000000p+127:0x7f7fffff) * f32(0x1.00000000000000000000p+1:0x40000000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
++res: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) flags=OK (33/0)
++# Gist cases
++op : f32(0x1.00000000000000000000p+100:0x71800000) * f32(0x1.00000000000000000000p+100:0x71800000) + f32(-inf:0xff800000)
++res: f32(-inf:0xff800000) flags=OK (34/0)
++op : f32(0x1.fffffe00000000000000p+23:0x4b7fffff) * f32(0x1.00000400000000000000p+28:0x4d800002) + f32(0x1.fc000000000000000000p+5:0x427e0000)
++res: f32(0x1.00000200000000000000p+52:0x59800001) flags=INEXACT  (35/0)
++op : f32(0x1.84ae3000000000000000p+125:0x7e425718) * f32(0x1.60000000000000000000p-141:0x00000160) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.0b37c000000000000000p-15:0x38059be0) flags=INEXACT  (36/0)
++op : f32(0x1.00001000000000000000p+50:0x58800008) * f32(0x1.10000000000000000000p+50:0x58880000) + f32(0x1.00000000000000000000p-149:0x00000001)
++res: f32(0x1.10001000000000000000p+100:0x71880008) flags=INEXACT  (37/0)
++op : f32(0x1.00000200000000000000p+50:0x58800001) * f32(0x1.80000000000000000000p+50:0x58c00000) + f32(-0x1.00000000000000000000p-149:0x80000001)
++res: f32(0x1.80000200000000000000p+100:0x71c00001) flags=INEXACT  (38/0)
++op : f32(0x1.83bd7800000000000000p+4:0x41c1debc) * f32(-0x1.c0000000000000000000p+118:0xfae00000) + f32(-0x1.34410800000000000000p-2:0xbe9a2084)
++res: f32(-0x1.5345c800000000000000p+123:0xfd29a2e4) flags=INEXACT  (39/0)
 -- 
 2.47.3
 
