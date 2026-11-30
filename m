@@ -1,41 +1,41 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43300606A684
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 14:38:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB54C606A336
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 14:38:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=OWxkhSOT
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=iFvGdvhR
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xY2WC-0000ri-Ld; Mon, 30 Nov 2026 09:38:12 -0500
+	id 1xY2VX-00083q-Vw; Mon, 30 Nov 2026 09:37:32 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from
  <BATV+edd8258456c3bd37dafc+8499+infradead.org+dwmw2@desiato.srs.infradead.org>)
- id 1xY2V3-0007ri-OZ
+ id 1xY2V2-0007r0-MC
  for qemu-devel@nongnu.org; Mon, 30 Nov 2026 09:37:01 -0500
 Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from
  <BATV+edd8258456c3bd37dafc+8499+infradead.org+dwmw2@desiato.srs.infradead.org>)
- id 1xY2V0-00061D-PQ
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 09:37:01 -0500
+ id 1xY2Uw-00061E-IQ
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 09:37:00 -0500
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=infradead.org; s=desiato.20200630; h=Sender:Content-Transfer-Encoding:
  MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
  Reply-To:Content-Type:Content-ID:Content-Description;
- bh=hQI10NumjYbeTPtxSgLOxPyKBSio/QYll94YYf3ew9E=; b=OWxkhSOTZpewhhkAom5Mye4y5n
- dfyHfrXMXkHSG+xopMwofHl2NxhAk9A+FKZc/O0TwLHDBxMh3gOtz5OvTD4bCZaGmY/tsXtbYr7+l
- GuTVcIt/o2q7v3d8qu7vp0HhrDYd6LQ8LY+SEmJqPqOKJFJwjw7JLtIGY48JMWYDlAIL7RHAwJ4iB
- BSsxz5adY0GVxRZz3vQAmwtV6lasVDfLQ6G4AauTlEIQ/u5pE5p4BdWfxitASgrtr2H8rUXXGbqzT
- +Iuwa6fA5SscSW1f1/wcArtWG1a+P0jzT5NfkLQSNOGl6ZlyB7f9htRsa5DfwMtOAowNMNIbHGrwx
- 4VYOjwNQ==;
+ bh=4XLc0XqtUkUPukNFX3T/CQrZQ99smaNBoYxivJIYJJQ=; b=iFvGdvhRK9CC+gkyHtCuSC0NpY
+ hq3mk/a8k9SN+eSZGJJZCZ/YwoSvbQwGDoNSUzz66xb1Jr1idM655jVN4vRM/KtLpfCuUFyP/cCN0
+ 63tj91yAMopgmxner+heXbAv+vKuT7rWiprqdZmWrp+iNDPgxVuzyKfmXFKpJMdNF6MO1u0LpQ6TE
+ g+ins9GZ+JOv9GvMgETlFIR3YGFCbsY0qI+2cyCZNQ3KJrNC9IBz2jfn/HGK6wJYF/MT7vFZZxDhW
+ xFxx1riJB4f8Vo1rq/tAOpeVcenAgkteqi+1cQwgfUZcVE4IyNIb3Np8+9q8Hn4Haf6SHmD509CQD
+ BTafyq5A==;
 Received: from [2001:8b0:10b:1::425] (helo=i7.infradead.org)
  by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
- id 1xY2UQ-0000000A0xO-3QBD; Mon, 30 Nov 2026 14:36:23 +0000
+ id 1xY2UQ-0000000A0xM-3QrB; Mon, 30 Nov 2026 14:36:23 +0000
 Received: from dwoodhou by i7.infradead.org with local (Exim 4.99.5 #2 (Red
- Hat Linux)) id 1xY2UO-00000000v6F-1sPE;
+ Hat Linux)) id 1xY2UO-00000000v5t-1JBS;
  Mon, 30 Nov 2026 14:36:20 +0000
 From: David Woodhouse <dwmw2@infradead.org>
 To: qemu-devel@nongnu.org
@@ -54,10 +54,9 @@ Cc: xen-devel@lists.xenproject.org, kvm@vger.kernel.org,
  =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
  Hui Peng <benquike@gmail.com>, Mark Syms <mark.syms@citrix.com>,
  Feifan Qian <bea1e@proton.me>, David Woodhouse <dwmw@amazon.co.uk>
-Subject: [PULL 16/21] hw/9pfs/xen-9p-backend: Validate frontend-supplied
- connect parameters
-Date: Mon, 30 Nov 2026 14:36:14 +0000
-Message-ID: <20261130143619.219423-17-dwmw2@infradead.org>
+Subject: [PULL 11/21] hw/i386/kvm/xen: Don't leak gnttab handle on reset
+Date: Mon, 30 Nov 2026 14:36:09 +0000
+Message-ID: <20261130143619.219423-12-dwmw2@infradead.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261130143619.219423-1-dwmw2@infradead.org>
 References: <20261130143619.219423-1-dwmw2@infradead.org>
@@ -97,54 +96,50 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: David Woodhouse <dwmw@amazon.co.uk>
 
-The ring order is read from the guest-shared interface page into a
-signed int, so a large value became negative and bypassed the
-MAX_RING_ORDER check, leading to an undefined shift. Keep it unsigned.
-Treat any negative return from the event channel bind as failure, not
-just -1, and fail the connect if the frontend provides no 'tag' key
-rather than passing NULL into the fsdev layer.
+xen_xenstore_reset() and xen_primary_console_reset() open a new gnttab
+handle without closing the previous one, leaking it and its mappings on
+each guest soft reset. Close the old handle first; closing unmaps any
+remaining refs.
 
-Fixes: b37eeb020123 ("xen/9pfs: introduce Xen 9pfs backend")
+Fixes: d05864d23b1a ("hw/xen: Map guest XENSTORE_PFN grant in emulated Xenstore")
+Fixes: a72ccc7fc449 ("hw/xen: add support for Xen primary console in emulated mode")
 Reported-by: Hui Peng <benquike@gmail.com>
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4523
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4525
 Reviewed-by: Paul Durrant <paul@xen.org>
 Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
 ---
- hw/9pfs/xen-9p-backend.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ hw/i386/kvm/xen_primary_console.c | 3 +++
+ hw/i386/kvm/xen_xenstore.c        | 3 +++
+ 2 files changed, 6 insertions(+)
 
-diff --git a/hw/9pfs/xen-9p-backend.c b/hw/9pfs/xen-9p-backend.c
-index 430de23fad..6e26a445a0 100644
---- a/hw/9pfs/xen-9p-backend.c
-+++ b/hw/9pfs/xen-9p-backend.c
-@@ -453,7 +453,7 @@ static int xen_9pfs_connect(struct XenLegacyDevice *xendev)
-     xen_9pdev->rings = g_new0(Xen9pfsRing, xen_9pdev->num_rings);
-     for (i = 0; i < xen_9pdev->num_rings; i++) {
-         char *str;
--        int ring_order;
-+        uint32_t ring_order;
+diff --git a/hw/i386/kvm/xen_primary_console.c b/hw/i386/kvm/xen_primary_console.c
+index bf61f6235b..0a2a6de3ec 100644
+--- a/hw/i386/kvm/xen_primary_console.c
++++ b/hw/i386/kvm/xen_primary_console.c
+@@ -184,6 +184,9 @@ int xen_primary_console_reset(void)
  
-         xen_9pdev->rings[i].priv = xen_9pdev;
-         xen_9pdev->rings[i].evtchn = -1;
-@@ -515,7 +515,7 @@ static int xen_9pfs_connect(struct XenLegacyDevice *xendev)
-                                             (xen_9pdev->rings[i].evtchndev,
-                                              xendev->dom,
-                                              xen_9pdev->rings[i].evtchn);
--        if (xen_9pdev->rings[i].local_port == -1) {
-+        if (xen_9pdev->rings[i].local_port < 0) {
-             xen_pv_printf(xendev, 0,
-                           "xenevtchn_bind_interdomain failed port=%d\n",
-                           xen_9pdev->rings[i].evtchn);
-@@ -531,6 +531,9 @@ static int xen_9pfs_connect(struct XenLegacyDevice *xendev)
-     xen_9pdev->id = s->fsconf.fsdev_id =
-         g_strdup_printf("xen9p%d", xendev->dev);
-     xen_9pdev->tag = s->fsconf.tag = xenstore_read_fe_str(xendev, "tag");
-+    if (!xen_9pdev->tag) {
-+        goto out;
+     trace_xen_primary_console_reset(s->guest_port);
+ 
++    if (s->gt) {
++        qemu_xen_gnttab_close(s->gt);
 +    }
-     fsdev = qemu_opts_create(qemu_find_opts("fsdev"),
-             s->fsconf.tag,
-             1, NULL);
+     s->gt = qemu_xen_gnttab_open();
+     uint32_t xs_gntref = GNTTAB_RESERVED_CONSOLE;
+     s->granted_xs = qemu_xen_gnttab_map_refs(s->gt, 1, xen_domid, &xs_gntref,
+diff --git a/hw/i386/kvm/xen_xenstore.c b/hw/i386/kvm/xen_xenstore.c
+index 7d6d6d5cbb..ff0dfb1bff 100644
+--- a/hw/i386/kvm/xen_xenstore.c
++++ b/hw/i386/kvm/xen_xenstore.c
+@@ -1490,6 +1490,9 @@ int xen_xenstore_reset(void)
+      * first place. Map the grant anyway, mostly for cosmetic purposes so
+      * it *looks* like it's in use in the guest-visible grant table.
+      */
++    if (s->gt) {
++        qemu_xen_gnttab_close(s->gt);
++    }
+     s->gt = qemu_xen_gnttab_open();
+     uint32_t xs_gntref = GNTTAB_RESERVED_XENSTORE;
+     s->granted_xs = qemu_xen_gnttab_map_refs(s->gt, 1, xen_domid, &xs_gntref,
 -- 
 2.55.0
 
