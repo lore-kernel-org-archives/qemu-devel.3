@@ -1,81 +1,159 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68380606A33B
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 14:39:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52C8B606A33A
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 14:40:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=NoE4/V8U
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ccAnwn7+;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=JUebSx5F
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xY2Vm-0008Ki-NE; Mon, 30 Nov 2026 09:37:47 -0500
+	id 1xY2Xp-0006fX-SN; Mon, 30 Nov 2026 09:39:53 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from
- <BATV+51eb82882c79c9fb32be+8499+infradead.org+dwmw2@casper.srs.infradead.org>)
- id 1xY2Uy-0007pQ-SK
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 09:36:58 -0500
-Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xY2Xo-0006fJ-No
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 09:39:52 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from
- <BATV+51eb82882c79c9fb32be+8499+infradead.org+dwmw2@casper.srs.infradead.org>)
- id 1xY2Uq-0005sb-LC
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 09:36:55 -0500
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=infradead.org; s=casper.20170209; h=Sender:Content-Transfer-Encoding:
- MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
- Reply-To:Content-Type:Content-ID:Content-Description;
- bh=DMgWi5nhxpWJkX79kt5o/JDMtDdSOmr8q3sqflyys5E=; b=NoE4/V8U0+GWNr71PFmAmXk+wb
- AGaklYCvy10lCDvLNn7z4EzsGGHZsdAD4yAl1F1Qg8j3HseoG4V6hRGqACo82Kcnw3ezfbdDusXG/
- urljV2Vpg9UP73pcK0sQZJrRfgwvx346ZNUzvVU9u5wRL0ziEdD2UDn2ss4KFK+6ZoqvsnpqGUNBV
- 6ScdD6UPh61+Y17dRPgKUBqWJi+LLpcvqrNz3WoRxjXSIBZn26U223yMfHSu0VewiLdk2kVqSVZrE
- gk+vHnWJiDdBzVDQ+3zua1E5d1AWSwTPTG11fVCbzyt5fevnP2S9iQoT4apwahVLNoKp4Sp8QzMWx
- 0NH6IrIw==;
-Received: from [2001:8b0:10b:1::425] (helo=i7.infradead.org)
- by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
- id 1xY2UO-0000000EoJX-0ceJ; Mon, 30 Nov 2026 14:36:20 +0000
-Received: from dwoodhou by i7.infradead.org with local (Exim 4.99.5 #2 (Red
- Hat Linux)) id 1xY2UN-00000000v5I-3vzH;
- Mon, 30 Nov 2026 14:36:19 +0000
-From: David Woodhouse <dwmw2@infradead.org>
-To: qemu-devel@nongnu.org
-Cc: xen-devel@lists.xenproject.org, kvm@vger.kernel.org,
- Paolo Bonzini <pbonzini@redhat.com>,
- Peter Maydell <peter.maydell@linaro.org>, Paul Durrant <paul@xen.org>,
- Stefano Stabellini <sstabellini@kernel.org>,
- Anthony PERARD <anthony@xenproject.org>,
- "Edgar E . Iglesias" <edgar.iglesias@gmail.com>,
- "Michael S . Tsirkin" <mst@redhat.com>,
- Richard Henderson <richard.henderson@linaro.org>,
- Marcelo Tosatti <mtosatti@redhat.com>,
- =?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>,
- Jason Wang <jasowangio@gmail.com>,
- =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
- Hui Peng <benquike@gmail.com>, Mark Syms <mark.syms@citrix.com>,
- Feifan Qian <bea1e@proton.me>, David Woodhouse <dwmw@amazon.co.uk>
-Subject: [PULL 02/21] i386/xen: Don't resample GSI when per-vCPU upcall vector
- is in use
-Date: Mon, 30 Nov 2026 14:36:00 +0000
-Message-ID: <20261130143619.219423-3-dwmw2@infradead.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261130143619.219423-1-dwmw2@infradead.org>
-References: <20261130143619.219423-1-dwmw2@infradead.org>
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xY2Xm-00058X-Sm
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 09:39:52 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1796049589;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+ bh=HCtZDuEN/Fh6X3jteU8KSAKuG1IujoGhFk5rKp2x4a8=;
+ b=ccAnwn7+m6O6MElCUo2zfSzpeVXSGr3AF+JsJWQDYXZIw+pd8GyQVKHJb2H1tXEFYnRR+3
+ cQFk/kL/XOd1jQqL1lejy1fnqCSA9ZihX2VoMT2gBWprhFgYn5b7pLfw9Brjmiao7BA9j0
+ xrUu53oDYTjd/CY4LbPdT9V4FzQ/Q/c=
+Received: from mail-ej1-f71.google.com (mail-ej1-f71.google.com
+ [209.85.218.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-518-ni1wKS3FNgqoTaJzDkxvTQ-1; Mon, 30 Nov 2026 14:39:47 +0000
+X-MC-Unique: ni1wKS3FNgqoTaJzDkxvTQ-1
+X-Mimecast-MFC-AGG-ID: ni1wKS3FNgqoTaJzDkxvTQ_1796049586
+Received: by mail-ej1-f71.google.com with SMTP id
+ a640c23a62f3a-c50715e8328so752371366b.0
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 06:39:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=redhat.com; s=google; t=1796049586; x=1796654386; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:autocrypt
+ :content-language:from:references:cc:to:subject:user-agent
+ :mime-version:date:message-id:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=HCtZDuEN/Fh6X3jteU8KSAKuG1IujoGhFk5rKp2x4a8=;
+ b=JUebSx5FLEZtv/C0Vc+KIhYJwWr0QqHx0NutxS2aOam+5xfyVBSAho298Wz7kAz9Nb
+ etqnC8mLeUqNfz6ItFQ/7/kYCqq53szeJLg9Y/47R+xd6wAQ8sJNflUQTE1JK0PlzOyo
+ m/clASYVllJ6gyC6TglZGHgPxKrf9phnJyqJGa0tQmM43R/cUoBUR44XrpGMO5vwBS4o
+ 7C2HuJHlcCp2GyHnDiI1ABuRmcJAqshSKr8p+1HZsv5Uuj9XAmIUCurcAiez+prtwm7Q
+ JSd8Kzq2mTRj614ywnkQ4qerrb8h5o7Dc9lQVQAY5UhqtrvU8HIeTohX9hUCMlr57jFS
+ Mxdg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796049586; x=1796654386;
+ h=content-transfer-encoding:content-type:in-reply-to:autocrypt
+ :content-language:from:references:cc:to:subject:user-agent
+ :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=HCtZDuEN/Fh6X3jteU8KSAKuG1IujoGhFk5rKp2x4a8=;
+ b=0jceEOF/lcaQkckmZfAreHDVs27IhVYC6CC+VkBqoL7eTyWUIbMC66EfECa8DWMw08
+ gUSXQIU+3MKoNqVtN9jZO3OwdNcSktRBEv92vlbaimrZkVeUMH7Glr7F3R3JD37zlLhY
+ f823QvA4xzIyHFIrVIhg+d/tcTP13gTScdMu706AYtNHnX8iWJC6AjB5U3DmjrYuWDUl
+ kMnaYMFkXZ9Wt5V6pjkWiReD9BhyRMFo6ZsldZg8TbvPGm0xEB5OKGshhfl3aMfhkRtz
+ sIABX/kr4c4n/Slr16YZovY/SkIfFbIFknmQT190EqOtPffMS0Oq2UlCXVk7VLSfNcan
+ PF3g==
+X-Gm-Message-State: APuU4Z9yDH1mhzxuOJSgKoYnDm5qbjG/IIXXXtb+EhLXt1BT54whs2if
+ pq3c5EwEqu2SQmEcx+mYCBoRb/6edCMaso/Dn1UqaYGfXFscinL1JMcZDUNuKvnZ6NC+gp+h0QE
+ tyjCPSRzzUiRLYQrweTpU+l15fUcAtldeKsehTwkeDOGxvLDkSM3jJV8Wis1XtswEN0oWhlwRAD
+ Zw8j2E7eCrhQHJRyYItrcn7evoyGcrg5auTQ==
+X-Gm-Gg: AZFdTZdGi0YX0lmL+SvvUMm35f6dPiaJjsiwFIxof0VvtjhBvriElgI8RYDrpqr9VMS
+ UJaJtkk7eG443OXSP2cmZZuoQwK4yeFHfUntm5JSGC7D3+Sjdu5eRZsKGSKHwJMpfHjHX4XDm0u
+ AT41zRRJAOFwxU0Ra9n3ZQdOsqzHi5cS3jCoOgx+ywduZGvX72i7m4qHov1IW4VI5cKbVG3GdUI
+ 6JE/zMEM+821JAXh5LmAZMKjKadumBMsQ6is6m7vCFMs+I764nZJ46GakkAAE6QxaiDRS8Ljhkv
+ uMRixkUcWXeIt2icflQtl+L9Ro/PaHJI93ightkrA5mljtr1LDf/ROBEnNo5t7uifgDQAZvvhrG
+ UToF8cceTAGq8sW+WJ1bH15uO11DM8QLhElmUyUiI1ZwjCzIZsf28dhT5mgK07iu2bmDCQB3uTc
+ RQmkUqNKr8/Hv4oQ==
+X-Received: by 2002:a17:907:94cd:b0:c51:ef:f0cf with SMTP id
+ a640c23a62f3a-c513a88a6ccmr2526410066b.16.1796049585931; 
+ Mon, 30 Nov 2026 06:39:45 -0800 (PST)
+X-Received: by 2002:a17:907:94cd:b0:c51:ef:f0cf with SMTP id
+ a640c23a62f3a-c513a88a6ccmr2526404366b.16.1796049585334; 
+ Mon, 30 Nov 2026 06:39:45 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:1292:d530:adab:2c08:97de:c619?
+ ([2a01:e0a:1292:d530:adab:2c08:97de:c619])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4b34e9c3ffesm50889615f8f.19.2026.11.30.06.39.44
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 30 Nov 2026 06:39:44 -0800 (PST)
+Message-ID: <1407d0e4-8cab-4df2-bc47-c9e94adfe990@redhat.com>
+Date: Mon, 30 Nov 2026 15:39:43 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/5] Fix build with clang 23
+To: qemu-devel@nongnu.org
+Cc: Paolo Bonzini <pbonzini@redhat.com>, Peter Xu <peterx@redhat.com>,
+ Fabiano Rosas <farosas@suse.de>, Laurent Vivier <lvivier@redhat.com>,
+ Zhao Liu <zhao1.liu@intel.com>
+References: <20261130125615.728947-1-clg@redhat.com>
+From: =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@redhat.com>
+Content-Language: en-US, fr
+Autocrypt: addr=clg@redhat.com; keydata=
+ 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
+ uVKe8BVz4atMOoktmt0GWTOC8P4=
+In-Reply-To: <20261130125615.728947-1-clg@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by
- casper.infradead.org. See http://www.infradead.org/rpr.html
-Received-SPF: none client-ip=2001:8b0:10b:1236::1;
- envelope-from=BATV+51eb82882c79c9fb32be+8499+infradead.org+dwmw2@casper.srs.infradead.org;
- helo=casper.infradead.org
-X-Spam_score_int: -43
-X-Spam_score: -4.4
-X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
- SPF_NONE=0.001 autolearn=ham autolearn_force=no
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=clg@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -87,57 +165,85 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: David Woodhouse <dwmw@amazon.co.uk>
+On 11/30/26 13:56, Cédric Le Goater wrote:
+> Hello,
+> 
+> clang 23 extended -Wunused-but-set-variable to file scope statics
+> (-Wunused-but-set-global), failing the build on five set-but-never-
+> read variables. Four are dead code; qemu-vmsr-helper is a real bug,
+> the helper never dropped privileges.
+> 
+> These are long standing issues, so I would say not stable candidates,
+> but it would be nice to have them in 11.2.
+> 
+> Cheers,
+> 
+> C.
+> 
+> Cédric Le Goater (5):
+>    qemu-vmsr-helper: Actually drop privileges
+>    qemu-keymap: Drop unused ctrl modifier
+>    tests/qtest/migration: Drop orphaned tmpfs global
+>    tests/unit/test-qtree: Drop unused destroy counters
+>    tests/unit/test-rcu-list: Drop unused n_nodes/n_updates counters
+> 
+>   qemu-keymap.c                             |  2 --
+>   tests/qtest/migration/compression-tests.c |  5 -----
+>   tests/unit/test-qtree.c                   |  4 ----
+>   tests/unit/test-rcu-list.c                | 11 -----------
+>   tools/i386/qemu-vmsr-helper.c             | 10 ++++++++++
+>   5 files changed, 10 insertions(+), 22 deletions(-)
+> 
 
-The callback_via GSI (or PCI INTx) and the per-vCPU upcall vector are
-mutually exclusive delivery mechanisms for Xen event channel upcalls.
-Xen itself will never assert the callback GSI for a vCPU which has a
-per-vCPU upcall vector configured.
+Drat. I thought I was done :/
 
-When the interrupt is acked, QEMU's resampling logic reasserts the
-GSI if evtchn_upcall_pending is still set. If the guest has configured
-a per-vCPU upcall vector, events are delivered through that vector and
-the GSI is unexpected; a guest which receives both the vector upcall
-and a spurious GSI interrupt for the same event can crash. This was
-observed in production with Windows guests on a different VMM which
-implements the same resampling logic.
+../disas/mips.c:3984:12: error: variable 'mips_processor' set but not used [-Werror,-Wunused-but-set-global]
+  3984 | static int mips_processor;
+       |            ^
+../disas/mips.c:3985:12: error: variable 'mips_isa' set but not used [-Werror,-Wunused-but-set-global]
+  3985 | static int mips_isa;
+       |            ^
+../linux-user/arm/signal.c:98:16: error: variable 'sigreturn_fdpic_tramp' set but not used [-Werror,-Wunused-but-set-global]
+    98 | static abi_ptr sigreturn_fdpic_tramp;
+       |                ^
+../linux-user/arm/signal.c:98:16: error: variable 'sigreturn_fdpic_tramp' set but not used [-Werror,-Wunused-but-set-global]
+    98 | static abi_ptr sigreturn_fdpic_tramp;
+       |                ^
+../target/or1k/translate.c:80:17: error: variable 'cpu_sr' set but not used [-Werror,-Wunused-but-set-global]
+    80 | static TCGv_i32 cpu_sr;
+       |                 ^
+../target/or1k/translate.c:90:17: error: variable 'fpcsr' set but not used [-Werror,-Wunused-but-set-global]
+    90 | static TCGv_i32 fpcsr;
+       |                 ^
+../target/or1k/translate.c:80:17: error: variable 'cpu_sr' set but not used [-Werror,-Wunused-but-set-global]
+    80 | static TCGv_i32 cpu_sr;
+       |                 ^
+../target/or1k/translate.c:90:17: error: variable 'fpcsr' set but not used [-Werror,-Wunused-but-set-global]
+    90 | static TCGv_i32 fpcsr;
+       |                 ^
+../target/rx/translate.c:68:28: error: variable 'cpu_psw_pm' set but not used [-Werror,-Wunused-but-set-global]
+    68 | static TCGv_i32 cpu_psw_i, cpu_psw_pm, cpu_psw_u, cpu_psw_ipl;
+       |                            ^
+../target/i386/kvm/kvm.c:149:12: error: variable 'lm_capable_kernel' set but not used [-Werror,-Wunused-but-set-global]
+   149 | static int lm_capable_kernel;
+       |            ^
+../target/hppa/translate.c:261:17: error: variable 'cpu_srH' set but not used [-Werror,-Wunused-but-set-global]
+   261 | static TCGv_i64 cpu_srH;
+       |                 ^
+../target/tricore/translate.c:48:17: error: variable 'cpu_PCXI' set but not used [-Werror,-Wunused-but-set-global]
+    48 | static TCGv_i32 cpu_PCXI;
+       |                 ^
+../target/tricore/translate.c:49:17: error: variable 'cpu_PSW' set but not used [-Werror,-Wunused-but-set-global]
+    49 | static TCGv_i32 cpu_PSW;
 
-If a per-vCPU upcall vector is configured, don't resample the GSI;
-just deassert it.
+This needs to be fully addressed, so not for QEMU 11.2.
 
-Fixes: ddf0fd9ae1fd ("hw/xen: Support HVM_PARAM_CALLBACK_TYPE_GSI callback")
-Reviewed-by: Paul Durrant <paul@xen.org>
-Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
----
- target/i386/kvm/xen-emu.c | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/target/i386/kvm/xen-emu.c b/target/i386/kvm/xen-emu.c
-index 29364a9279..7337561b15 100644
---- a/target/i386/kvm/xen-emu.c
-+++ b/target/i386/kvm/xen-emu.c
-@@ -435,6 +435,13 @@ void kvm_xen_maybe_deassert_callback(CPUState *cs)
-         return;
-     }
- 
-+    if (env->xen_vcpu_callback_vector) {
-+        BQL_LOCK_GUARD();
-+        env->xen_callback_asserted = false;
-+        xen_evtchn_set_callback_level(0);
-+        return;
-+    }
-+
-     /* If the evtchn_upcall_pending flag is cleared, turn the GSI off. */
-     if (!vi->evtchn_upcall_pending) {
-         bql_lock();
--- 
-2.55.0
-
+C.
 
