@@ -1,97 +1,111 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BFD3606A327
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 18:34:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 059DC606A31C
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 18:37:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MqQk0cQH
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=g4c4v9w7;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=BlVgAfVY
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xY6Co-00072U-E9; Mon, 30 Nov 2026 13:34:26 -0500
+	id 1xY6Fp-0000hC-Lk; Mon, 30 Nov 2026 13:37:33 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xY6CL-0006jo-C2
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 13:34:00 -0500
-Received: from mail-pf1-x42b.google.com ([2607:f8b0:4864:20::42b])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xY6CJ-0008If-9D
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 13:33:56 -0500
-Received: by mail-pf1-x42b.google.com with SMTP id
- d2e1a72fcca58-8b5a6f2f27fso4089727b3a.3
- for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 10:33:54 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xY6Fn-0000ga-Hq
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 13:37:31 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xY6Fm-0007B6-69
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 13:37:31 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1796063850;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=Wubj5q+lE8umFIc098rtY7hjJods/W8pNQX6GG21+qU=;
+ b=g4c4v9w7IyLOig73WUxPZEpLbg0hf0ZDAg0jBWNd1f6VWf/Pon385yYtJCV/D2PbEdX6V6
+ 0gZxFLETb5IBHn4SmnZbJ7PWNb4gsolETnyXd5p2+oA5VNK+350JbGnJUVsVVlRyiGBxcw
+ HyPfcMuHkGee4WVlvr9/zQaVxJWZlyk=
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com
+ [209.85.160.199]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-668-O2KxeFeNMtaSplHWA31uOA-1; Mon, 30 Nov 2026 18:37:25 +0000
+X-MC-Unique: O2KxeFeNMtaSplHWA31uOA-1
+X-Mimecast-MFC-AGG-ID: O2KxeFeNMtaSplHWA31uOA_1796063845
+Received: by mail-qt1-f199.google.com with SMTP id
+ d75a77b69052e-55cc3c32e15so126088641cf.1
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 10:37:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796063633; x=1796668433; darn=nongnu.org;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=adhhdIchrzYnMH8JPlgistSpCgfZq/dfh3R2QNBODxQ=;
- b=MqQk0cQH/niYssQ4cCUXsKBqW4MX22EjzspQH+eZDzD0uJmpebK9K1lLQ2gR5IoXMk
- 0QCYbED8UlcBQPiQC+wq9Mj+IdHgB0IHETdGap0Apwb+oaPYvZuETRzmHvx515JRSH4u
- hck6TFhfA8ArUVGC9n+dqO5w/MCoke8R/ezcRVshjygDpqSZ+3Tv5bSHDIUDNwub6Lum
- cFYutIzV1ljrT7WhNCyEwyiTIZsG45cYavEEy0O035EinQMjBocR4g0oKuYgYahwNWnE
- D0k6aFwPK3Au0i8Jux34PTh0k3nzlAie9VHSx9sghgUG/Ia32XU0xeIIvCInuboDywx7
- hU4A==
+ d=redhat.com; s=google; t=1796063845; x=1796668645; darn=nongnu.org;
+ h=in-reply-to:content-transfer-encoding:content-disposition
+ :content-type:mime-version:references:message-id:subject:cc:to:from
+ :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=Wubj5q+lE8umFIc098rtY7hjJods/W8pNQX6GG21+qU=;
+ b=BlVgAfVYVRZJp3ztBtaz7lDViFnjfr6pksa5Ff/oYrEpyUtVjzO2fWUPSfxySW8iTS
+ 5izWGOroSi+KZ7hla34KXDiKGPnY22aOADjuD3zo3cGvx3jPQdSL/jd+L/pRcdbZrWmx
+ /B2u/ZgfHufYfOt6LJiiTAZvPh1llsfKSfqfeqkJ6qAit0Ka/JP+sQlDv/qGhJOCcgPm
+ mHfZz3ZmOe001nRYLRaGmbIZH6gcKXHCB7JsLbei4nbbyB54llfg0BKlwrNvjuLCa2Je
+ Fejr6gD8vS8UhcvFg1dHYyw13N+v1xSWjIt4HiX+s1zzqB5csKLd8EB7WBFYyYSe+Vic
+ Nlmg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796063633; x=1796668433;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=adhhdIchrzYnMH8JPlgistSpCgfZq/dfh3R2QNBODxQ=;
- b=lfgR3M8ejjoRA83VLdNpIXrsuZWwM2oABIACj9J66zqMMdpsHWCi5SpQ4LUGk3fUXD
- xhDNE8tQQG/LQbtK5VgGQi0eU8CJFaiLfZNIk26it0OM/Fb5/Hc3uqh6QLQU2nDrLcif
- V+HI2ef6U2f/1CgK8x0D7trGrscTKNyedG0A7Pf+p6VicX4T+Ea90P5qlfFNZ/Dvxiur
- b+88TeqNL5mPSvXEa8HUjNG8r0k9XmtFSy6Am0QrsPKUpESb0Xc7rXVP6QPcXJaJ+Cr1
- pKqms9R7s4y7Bn9XVDIWym+3QEBozTdhai1zg1sSY/KC/b2p7DbdNLuXdic6zXGqCZcO
- bRYw==
-X-Gm-Message-State: APuU4Z8IkxQfuyrR3DmRMk7MWFwJRuCGW5B9eHVpUl1f6ORSGpsI78Ih
- S/CEbaS//n0sDdug0Or1KGU8A8oZREKynSGPu8dDczi8PdmSW8Uo7E69
-X-Gm-Gg: AZFdTZfWUVuW4xiPARu0QSUppCi+vGc9vYI8g2ArtU5BOcpt9+tFuJctmfTkAbMVwoe
- oDd/14KCSW4R5qCwEzwy4ElrLAII5t7Hi+XjQJtDaBTR5nzua03N9FNKgHPG5xS8fyPhMvK5VYX
- 4MZtv7CkTlTCZRgVp02nd4XOPmC8nvwKdqcK7QtSh23Z7EK8pKOU4kB0H7ua5sJxtM/vGBHVkw5
- Kr+TaWjE/qflsnoiFvmKNkJiFnXsN7HImh6+3OVuu7IXAQ4OgMRvkL4rax8boK0vSXV6Fp2YTDS
- 0a0y6wSoxvJLxY+L+SzgJ0BVYI8ANhTJXy2y3kKyUqJIsL4vpg4RcJJ/cRvWX80poT7BaLMNfrX
- xk11GFbSQCoee1Vr60kCqhWNDLynF3Nl3Vw0rmdOLePvRT76g2J6cDrcLbH3jsD9o/iDCjhFZqI
- PNGsuz/8ukY/emnMxoCqMEyNaGv4rSMFXUBvf8iXyimeowfFiUIjUzuZvFBVsyjbpCLEvBUyDkC
- uLdC+6VAE36DJ2IwFJbDTzMdm4w9WUABlAiHrFuaH88ZDqmRfC9s4ijCy4uh/hXKEbyaHotgTi4
- fotMIfaD2n7sYB3LfQTcpuyhR+tGQ4JnPtKPRZod42NNqth+ZDhIKDEVKO7h64mzBUhMKSLJn8q
- BovhlnQg/4ZBPmPb6aHnZbvf2kAZJdVo=
-X-Received: by 2002:a05:6a20:e347:b0:3fa:63d2:4aa6 with SMTP id
- adf61e73a8af0-4014d45eee1mr37814679637.36.1796063633173; 
- Mon, 30 Nov 2026 10:33:53 -0800 (PST)
-Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
- [2605:bc80:3010:104:21e:67ff:fefd:7034])
- by smtp.gmail.com with ESMTPSA id
- 41be03b00d2f7-ce0ea3d3402sm2667832a12.14.2026.11.30.10.33.52
+ d=1e100.net; s=20260707; t=1796063845; x=1796668645;
+ h=in-reply-to:content-transfer-encoding:content-disposition
+ :content-type:mime-version:references:message-id:subject:cc:to:from
+ :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=Wubj5q+lE8umFIc098rtY7hjJods/W8pNQX6GG21+qU=;
+ b=eGn0qABRyxpukjcS7Nbdhe7/7gG2WDRU2TA7weEDRyJUw0uZvzLTEiIGfY87OpcUwc
+ q1wJEgbnsrOhuojf0oGXTj8KBFM/T8tdtKTS5B8JkXZV5CdsPBNJCnFlRD8q1rQ6G4Xu
+ uzTxQbqrMhGnFt9Hl7sPDR1ER2gXfFmGgAUbrrRQi/snjcbiCcld1taOIlqI+gjQY4jA
+ lEw7+4szmLCfU1FhaY9cGOm8mZwIwxlqtobKY6cLAipnvmSvAxq70Kpu7e/XbZXS832y
+ 7tJSp9cFqhOxGVggw5L8kv2ytqgNlffPPJdQtQGmZOGsLeKwyuBaoVhAdV3RfoD7KeQn
+ hvKg==
+X-Gm-Message-State: APuU4Z/EgzoVS1J4a5LWa0/Iq8udJchxAeV6CgUciVURWXU3r0YFv1yz
+ YtP9kRVa/vLWWBIk8cGtpUZWbzORojMcZ/POK1asxFg+K9FV98SHljKo4JrQTRmrzhXpeqfhvQ2
+ CSc/RYZYlnfCFbT6guflrtRQI3TZKd+3t9LEOZqoZoUDSbHC/zFp0FTmh
+X-Gm-Gg: AZFdTZf69oDfUoBI6Btn8oIuVgUjxHVCoZEiE6dfrFjjQApqI4r7Yb88iwrOZhwaCrz
+ 821Bva0j9l2aQXw6YokDfwKOCtbjvMCe1ypOueLzRo/eU/zUpLXAvhAwMN8ooZ+UHV74p3lu++G
+ 1UdJkQGf/sRExg4erG8YHMmBMZ9sVTwa8IQ0T4ikDffEtePkuYM+tpDjrEAx83bnPw5Y847QQFb
+ QLauQcckjo7+QDM3e2d+K81K4z8DV6eQRGrEhLlHqJZLkshNZl1ZClMlK8UTDQ5saJl2WqC4/E4
+ b20q1F6ELaG4K4jVW4tuWEoCZy/K56jXsVLVVHb+Wu5gCOZqEX3x5Cx3+CNb/43XlvP9nY30uO8
+ 3RntGpfsKLZA06cYrRJ0crAx14fQkJfnw6D9ZGY8tyhsV
+X-Received: by 2002:ac8:5d49:0:b0:55d:3764:8787 with SMTP id
+ d75a77b69052e-55d769b99d9mr657275331cf.25.1796063844661; 
+ Mon, 30 Nov 2026 10:37:24 -0800 (PST)
+X-Received: by 2002:ac8:5d49:0:b0:55d:3764:8787 with SMTP id
+ d75a77b69052e-55d769b99d9mr657274791cf.25.1796063844078; 
+ Mon, 30 Nov 2026 10:37:24 -0800 (PST)
+Received: from localhost ([142.188.212.246]) by smtp.gmail.com with ESMTPSA id
+ d75a77b69052e-55d788506b0sm284672841cf.17.2026.11.30.10.37.23
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 10:33:52 -0800 (PST)
-From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Subject: [PATCH 0/2] hw/hyperv: Convert Hyper-V devices to Resettable interface
-Date: Mon, 30 Nov 2026 18:33:45 +0000
-Message-Id: <20261130-hyperv-resettable-v1-0-bc96d292edaa@gmail.com>
+ Mon, 30 Nov 2026 10:37:23 -0800 (PST)
+Date: Mon, 30 Nov 2026 13:37:22 -0500
+From: Peter Xu <peterx@redhat.com>
+To: =?utf-8?Q?C=C3=A9dric?= Le Goater <clg@redhat.com>
+Cc: qemu-devel@nongnu.org, Paolo Bonzini <pbonzini@redhat.com>,
+ Fabiano Rosas <farosas@suse.de>,
+ Laurent Vivier <lvivier@redhat.com>, Zhao Liu <zhao1.liu@intel.com>
+Subject: Re: [PATCH 0/5] Fix build with clang 23
+Message-ID: <aw3CYnlGDp_oMIyq@zhexu-thinkpadt14gen5.rmtcaon.csb>
+References: <20261130125615.728947-1-clg@redhat.com>
+ <1407d0e4-8cab-4df2-bc47-c9e94adfe990@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMywqDMBBG4VeRWTdg4gXxVaQLjb86pajMRGkR3
- 72pLr/FOQcphKFUJwcJdlZe5gj7SMhP7TzCcB9NLnWltVlqpu8K2Y1AEULbvWGKPC98ZTPfu4p
- itwoG/lzP5nlbt+4FH/4jOs8fdjLUtHUAAAA=
-X-Change-ID: 20261130-hyperv-resettable-5445c813cd28
-To: qemu-devel@nongnu.org
-Cc: "Maciej S. Szmigiero" <maciej.szmigiero@oracle.com>, 
- =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::42b;
- envelope-from=aleszlucero@gmail.com; helo=mail-pf1-x42b.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+In-Reply-To: <1407d0e4-8cab-4df2-bc47-c9e94adfe990@redhat.com>
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=peterx@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -103,35 +117,24 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Convert the remaining Hyper-V device models in hw/hyperv/ (hyperv-synic
-and vmbus-device) from the transitional device_class_set_legacy_reset()
-wrapper to the ResettableClass interface (hold phase), moving towards
-removing the legacy_reset callback from DeviceClass once all callers are
-migrated (as noted in include/hw/core/qdev.h).
+On Mon, Nov 30, 2026 at 03:39:43PM +0100, Cédric Le Goater wrote:
+> Drat. I thought I was done :/
 
-Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
----
-Oscar Alejandro Sánchez Lucero (2):
-      hw/hyperv/hyperv: Convert to Resettable interface
-      hw/hyperv/vmbus: Convert to Resettable interface
+:-(
 
- hw/hyperv/hyperv.c | 6 +++---
- hw/hyperv/vmbus.c  | 6 +++---
- 2 files changed, 6 insertions(+), 6 deletions(-)
----
-base-commit: 9751c62358073580cbf330a4df22077a7c6a407c
-change-id: 20261130-hyperv-resettable-5445c813cd28
+> This needs to be fully addressed, so not for QEMU 11.2.
 
-Best regards,
---  
-Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+For the existing five, feel free to take,
 
+Reviewed-by: Peter Xu <peterx@redhat.com>
+
+-- 
+Peter Xu
 
