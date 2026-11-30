@@ -1,78 +1,115 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22FC7606A330
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 16:04:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18E03606A31C
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 16:08:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=NLsRiH6Z
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=snXhOBy1
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xY3rX-0002Sl-9K; Mon, 30 Nov 2026 11:04:19 -0500
+	id 1xY3us-00039E-D5; Mon, 30 Nov 2026 11:07:46 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from
- <BATV+51eb82882c79c9fb32be+8499+infradead.org+dwmw2@casper.srs.infradead.org>)
- id 1xY3rV-0002SI-4e
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 11:04:17 -0500
-Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from
- <BATV+51eb82882c79c9fb32be+8499+infradead.org+dwmw2@casper.srs.infradead.org>)
- id 1xY3rR-0006nj-1m
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 11:04:16 -0500
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=infradead.org; s=casper.20170209; h=MIME-Version:Content-Type:References:
- In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:
- Content-Transfer-Encoding:Content-ID:Content-Description;
- bh=MR0mVUdKvzpJt5RNaaSBq5TBny+W7JleIXACPm+OHtA=; b=NLsRiH6ZazgeWq7RpBj/YJ14Ry
- pHWM1R9bT+4GrNu7tRDeiP2KYYPNYSsoa3F16tyCvQfErTwxcoZXOQcXjXLf6kQNFlizEyx0gf3V5
- wZEIG4G0eTiPTzzkgv0vdA1v+8oAOtrMpMbLhMf4OfUOC0CGIgkNGvpM2S0nUpqpGKxE69n4pUuvO
- m3xBHjtjrPTnqJcwx55N8+AT0QIxLeEipgBUK3qviidk3SlJIammMDUJEOktg5qgdr4AgcfXre/ZH
- uNb4f6ngP2I4taqxBCurx0pY+AjeXl1trzK9VBtccSAdtMQ0lClrR4JPtO2lLl/HpoYHlBrh6BPAH
- G8hgAhqQ==;
-Received: from 54-240-197-227.amazon.com ([54.240.197.227]
- helo=freeip.amazon.com)
- by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
- id 1xY3rM-0000000FQNh-0gMA; Mon, 30 Nov 2026 16:04:08 +0000
-Message-ID: <0b54f12ebd6f87ab71b0b63b33a16776989ae951.camel@infradead.org>
-Subject: Re: [PULL 00/21] xen queue
-From: David Woodhouse <dwmw2@infradead.org>
-To: Philippe =?ISO-8859-1?Q?Mathieu-Daud=E9?= <philmd@oss.qualcomm.com>, 
- qemu-devel@nongnu.org
-Cc: xen-devel@lists.xenproject.org, kvm@vger.kernel.org, Paolo Bonzini	
- <pbonzini@redhat.com>, Peter Maydell <peter.maydell@linaro.org>, Paul
- Durrant	 <paul@xen.org>, Stefano Stabellini <sstabellini@kernel.org>,
- Anthony PERARD	 <anthony@xenproject.org>, "Edgar E . Iglesias"
- <edgar.iglesias@gmail.com>,  "Michael S . Tsirkin"	 <mst@redhat.com>,
- Richard Henderson <richard.henderson@linaro.org>, Marcelo Tosatti
- <mtosatti@redhat.com>, =?ISO-8859-1?Q?Marc-Andr=E9?= Lureau
- <marcandre.lureau@redhat.com>,  Jason Wang <jasowangio@gmail.com>, Alex
- =?ISO-8859-1?Q?Benn=E9e?= <alex.bennee@linaro.org>, Hui Peng	
- <benquike@gmail.com>, Mark Syms <mark.syms@citrix.com>, Feifan Qian	
- <bea1e@proton.me>
-Date: Mon, 30 Nov 2026 16:04:07 +0000
-In-Reply-To: <49dc9367-034d-4370-bd02-7d3a92c17795@oss.qualcomm.com>
-References: <20261130143619.219423-1-dwmw2@infradead.org>
- <49dc9367-034d-4370-bd02-7d3a92c17795@oss.qualcomm.com>
-Content-Type: multipart/signed; micalg="sha-256";
- protocol="application/pkcs7-signature"; 
- boundary="=-Li3+JfctaOVateMdMfYq"
-User-Agent: Evolution 3.62.0-0ubuntu1~ppa1~24.04 
+ (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
+ id 1xY3uh-00038S-BR
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 11:07:36 -0500
+Received: from mail-yx1-xb12b.google.com ([2607:f8b0:4864:20::b12b])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
+ id 1xY3ue-00005t-Vl
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 11:07:34 -0500
+Received: by mail-yx1-xb12b.google.com with SMTP id
+ 956f58d0204a3-67db1f6f50eso11067474d50.0
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 08:07:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796054851; cv=none;
+ d=google.com; s=arc-20260327;
+ b=o9yMt2uRnxa6ffyc2fSGNSRrdhnGQG5CunKiGmXdrVpBSLjULBR1phGW6wHi7hdg8w
+ wqi7pUr1919ecdED4tqiStiBl0OqjkYTWv9CdBt8oXp3OxJLumnGsyRBRaMzdSkeIv1N
+ mgXz27k2/FkpV05Hz5TAwFOa5XgQ4D9D9mWzGO+aHUI7BXTMoa4GXlUqbVqq8Dt2dKQN
+ WNefRcpPtUH9O6YwrgU3bN7UHlklHHk7K+RxSBFcSljiH4whGAVklA+7OSHZudKfWp8m
+ PsyT4vmphR+lLouwUdVHIYpgV6Jg+qepw9aeSVlHQEsaH9+jlopHFwiCTijScJEOWjQ6
+ ln2w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=nANOla8E+Kj/lHMUHh/idHx0J3r01soH+bqbppHc8Kk=;
+ fh=Ng+SCD32ssbOJ4v+53pqIdEnltvLLxIIFX2U76MU330=;
+ b=gzoN2MPwEV8UrCUWWGNYZJpcQEVgl0CucWt/HVfkZmw7W6d53KDl+MpZV+7fYD8j5/
+ zl7vP5Q9wP0d5lGI9UJxhlKLYX3cJ37WTZcmaZ39vOF2Rj8XQmrWe495+hKzoZBsBssU
+ rimNulGNDadRDqzZgbZxnQxZepEoJ676P9kBqDvgZO0k02RbDNND5/g8hU3OT480pFW9
+ fQXxQwhJtU+uRjCpIzmflHQeXeIO1Kkn8gAfSttGDT5DgvIZXQnQb9/9TrNUw4ut0D6a
+ BmFG6Ra8ouL8Sj7Gjb/KB0wvfMnd2/BGuGGy1BgA/Ftc7MHNi4leu+f/UDH7LhXkNDgK
+ gHmw==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1796054851; x=1796659651; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=nANOla8E+Kj/lHMUHh/idHx0J3r01soH+bqbppHc8Kk=;
+ b=snXhOBy1yWeunYriJ2MFec5bP2D87RxFP1dOvGqlAC6KBn40Jt704SV5BHu8nOU6RN
+ IWBxxAm3rw8iF9okNn22BXCy4AxK7ohGW8A4afzcgNHNm1yMiNkBNVB6Gh+ptA7YY40m
+ RSRmrCPkE2khp5YOH3F9tbdfTg4NUiLQxtlHpSlcQPbe0udBTNPTlDil/0PRDpCBY+5/
+ j+1cVJvui9SBYPDqYcpkg52CCuRp4UdK6Vw/WMI+O+Abetc6uH1JCrRBaO1NVXcGC2XB
+ B/0EdxhvfZNLMH7yvDTcV0eR6DM7L++41gVwX1HwvUro7BGf6BaVEKyZcwCkgsCaIPQH
+ rYBw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796054851; x=1796659651;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=nANOla8E+Kj/lHMUHh/idHx0J3r01soH+bqbppHc8Kk=;
+ b=P4bSN+KCceU+XDj4M/soV2fiID2q2VxqwTDd22Wl/75S5aswFVPeKJcFuVXtZCwgEh
+ NBkbxNNUopNmYXiAROq63WHKtC3ttQ48LYQiK2oKLG444uYxHqINlb/1D2f1QK6Vu1VX
+ 8vfp11rnnUAZBo5ROJd23DyxEJ4B/GBbg7+9mc5Yotw5H7/+ZmXt8qif+BQ00za/O0P6
+ l+JNLHvJ7LLbZ3tGkfHUz1meWVBJRzLOWpDQ18Wo6G9hzVSo+BIfR3u++GhqerhgKNOC
+ tYI74Ob5Ue8so2MZd3dep5xg5MrfV/wquX9TEtnVsUp01G6aDlNG7Qrdi1Y0YR7Y6Swy
+ YO7w==
+X-Gm-Message-State: APuU4Z92mM7I5xCLqxRYrCkRVY4OiDbqyozWmkfMdOE2y7ZfFhJh4QKq
+ TX9E9I0PImgHjWktFKp2MoXMgmNCCpxOsbsEfQH0SyGuW7TxeRQJBH7OCCKkwv3OF8bY3wtejiq
+ Oj0NUm0T39kxg+1EMXkPKZeymXODr1SMXo3papfA3Ug==
+X-Gm-Gg: AZFdTZfz8zW9us1dG3VyikTRZ3VCTIBV8ptu6XNom6zhUgvAdit7H+FuOcWLLSKw6J0
+ xp6xCKCEZ4AX0kfVj/Vi+H/mndAe6OsmGzXAFZASdCg2t7ypSu7QbKUDNbhfjEbEx+PUcoTnkt3
+ XzTcwxN2dPNAKYYUuGhf5LEt0BpHgLag1ZckNIij3Gnhoanw/SEwvWfLsmlsANJiXEu1HLwzzVV
+ PuiIa9WTkKASw7SBmf5sax0xuw0Lm9REiZapDSQA53D+DE/AVFvo5MO1EQ1LffLnWkCS6Es4DKD
+ mTJerY9GMXWYBcB76gct7TJL4/ICuEqYyP7IxMVAgICMjjEtvKdcKbQ/ccmhDhmtIWLFNgdxmkO
+ gKsw76qejePPqsJdLOayEj7PSo3D64hcX4dQxpxM/paPybVxWv+UmKmb/ADYbJxg+PVU951flKM
+ hN4tXtR+uCtpW36LPRwol8
+X-Received: by 2002:a05:690e:13cf:b0:67c:17fb:eca8 with SMTP id
+ 956f58d0204a3-67df43d06a2mr15789097d50.32.1796054850979; Mon, 30 Nov 2026
+ 08:07:30 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by
- casper.infradead.org. See http://www.infradead.org/rpr.html
-Received-SPF: none client-ip=2001:8b0:10b:1236::1;
- envelope-from=BATV+51eb82882c79c9fb32be+8499+infradead.org+dwmw2@casper.srs.infradead.org;
- helo=casper.infradead.org
-X-Spam_score_int: -43
-X-Spam_score: -4.4
-X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+References: <20261127144439.627586-1-peter.maydell@linaro.org>
+ <20261127144439.627586-2-peter.maydell@linaro.org>
+ <9f89b34e-9a32-4ee8-85c1-6fef7edea491@oss.qualcomm.com>
+In-Reply-To: <9f89b34e-9a32-4ee8-85c1-6fef7edea491@oss.qualcomm.com>
+From: Peter Maydell <peter.maydell@linaro.org>
+Date: Mon, 30 Nov 2026 16:07:19 +0000
+X-Gm-Features: Aa3M54ov0V0IVUtw8wTwZJ5la9hpfjk_y-_0PEi2Q0kfxFb86RmwIanr4tYWFw4
+Message-ID: <CAFEAcA9RPohyVUSLP5Z4914og1r4VThWXOY7q6FV6o-hu=42_g@mail.gmail.com>
+Subject: Re: [PATCH for-11.2 1/3] hw/misc/mac_via: register VM change state
+ handler once
+To: =?UTF-8?Q?Philippe_Mathieu=2DDaud=C3=A9?= <philmd@oss.qualcomm.com>
+Cc: qemu-devel@nongnu.org, Kevin Wolf <kwolf@redhat.com>, 
+ Hanna Reitz <hreitz@redhat.com>, Laurent Vivier <laurent@vivier.eu>, 
+ Nicholas Piggin <npiggin@gmail.com>, Harsh Prateek Bora <harshpb@linux.ibm.com>,
+ Amit Machhiwal <amachhiw@linux.ibm.com>, qemu-block@nongnu.org,
+ qemu-ppc@nongnu.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2607:f8b0:4864:20::b12b;
+ envelope-from=peter.maydell@linaro.org; helo=mail-yx1-xb12b.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
- SPF_NONE=0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -84,175 +121,76 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-13.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PULL_REQUEST,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Mon, 30 Nov 2026 at 15:52, Philippe Mathieu-Daud=C3=A9
+<philmd@oss.qualcomm.com> wrote:
+>
+> On 27/11/26 15:44, Peter Maydell wrote:
+> > In the mac_via post-load function we register a VM change state
+> > handler callback, which is a one-shot (it deletes itself when run).
+> >
+> > However, loading twice before the VM resumes means the post_load hook
+> > adds the handler again, overwriting the old v1s->vmstate.  This can
+> > result in a use-after-free on resume because the first-registered
+> > callback does not delete itself (which is permitted) but the
+> > second-registered callback (which is not).
+> >
+> > Follow the pattern used by vapic.c and only register the callback
+> > if it has not already been registered.
+> >
+> > Cc: qemu-stable@nongnu.org
+> > Fixes: eb064db94ccd62f054 ("q800: add a block backend to the PRAM")
+> > Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
+> > ---
+> >   hw/misc/mac_via.c | 2 +-
+> >   1 file changed, 1 insertion(+), 1 deletion(-)
+> >
+> > diff --git a/hw/misc/mac_via.c b/hw/misc/mac_via.c
+> > index 26ee230dcc4..dfc7d304ffc 100644
+> > --- a/hw/misc/mac_via.c
+> > +++ b/hw/misc/mac_via.c
+> > @@ -1192,7 +1192,7 @@ static int via1_post_load(void *opaque, int versi=
+on_id)
+> >   {
+> >       MOS6522Q800VIA1State *v1s =3D MOS6522_Q800_VIA1(opaque);
+> >
+> > -    if (v1s->blk) {
+> > +    if (v1s->blk && !v1s->vmstate) {
+> >           v1s->vmstate =3D qemu_add_vm_change_state_handler(
+> >                              via1_postload_update_cb, v1s);
+> >       }
+>
+> The logic is a bit convoluted. Why do we call
+> qemu_del_vm_change_state_handler in the handler, and
+> clear vmstate there?
 
---=-Li3+JfctaOVateMdMfYq
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+This seems to be the standard pattern for all of these "flash
+or similar RAM-like device backed by a block backend". They
+need to update the block backend with a blk_pwrite() after
+migration, but can't do it until after the migration is
+complete and bdrv_activate_all() has been called. So they
+register a state-change-handler in the post-load function, which
+is intended as a one-shot callback that fires when the VM
+is first resumed. The one-shot part is achieved by having the
+handler delete itself when it's run. (Clearing vmstate there
+is not technically required I think since we shouldn't end
+up in the post_load callback after the VM has resumed, but
+keeping the invariant "vmstate is non-NULL if and only if
+there is a handler active" is easier to reason about than
+leaving a stale pointer around.)
 
-On Mon, 2026-11-30 at 16:35 +0100, Philippe Mathieu-Daud=C3=A9 wrote:
-> On 30/11/26 15:35, David Woodhouse wrote:
-> > From: David Woodhouse <dwmw@amazon.co.uk>
-> >=20
-> > The following changes since commit 9cda597a1a3903d090e8e55e23f5b8a859da=
-88ab:
-> >=20
-> > =C2=A0=C2=A0=C2=A0 Merge tag 'pbouvier/pr/fixes_11.2-20261127' of https=
-://gitlab.com/p-b-o/qemu=C2=A0into staging (2026-11-29 13:42:36 -0800)
-> >=20
-> > are available in the Git repository at:
-> >=20
-> > =C2=A0=C2=A0=C2=A0 git://git.infradead.org/users/dwmw2/qemu.git tags/pu=
-ll-xen-20261130-1
-> >=20
-> > for you to fetch changes up to 48dd923e01abb4afd56dda31596455df5c5888a6=
-:
-> >=20
-> > =C2=A0=C2=A0=C2=A0 hw/i386/kvm/xen_evtchn: Allow unmapping an emulated =
-MSI PIRQ (2026-11-30 13:50:20 +0000)
-> >=20
-> > ----------------------------------------------------------------
-> > KVM/Xen fixes for 11.2
-> >=20
-> > Round up a bunch of open tickets in time for the 11.2 release. As noted=
- in
-> > https://lore.kernel.org/all/20261124232247.23169-1-dwmw2@infradead.org/=
-=C2=A0I
-> > used AI for almost all of this. I was hoping the policy change would go=
- in
->=20
-> Should these use the AI-used-for: tag?
+> Can't we just call pram_update in via1_postload_update_cb,
+> eventually checking v1s->blk.
+> Where should qemu_del_vm_change_state_handler be called?
 
-I guess so, if that's what we're going to require when the new policy
-lands. Let me know if I should repost with that.
+In the handler. This part of the existing code is correct.
 
-Although I note that Linux has already moved *away* from doing so, on
-the basis that it doesn't really add much value. Patches should be
-reviewed on their own merit, and the contributor who signs them off
-should understand them, regardless of which tools we've used when
-working on them.
-
---=-Li3+JfctaOVateMdMfYq
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Transfer-Encoding: base64
-
-MIAGCSqGSIb3DQEHAqCAMIACAQExDzANBglghkgBZQMEAgEFADCABgkqhkiG9w0BBwEAAKCCE8Ew
-ggWvMIIEl6ADAgECAhANkOKMSmGXhF5eMl0rsRhvMA0GCSqGSIb3DQEBDAUAMGUxCzAJBgNVBAYT
-AlVTMRUwEwYDVQQKEwxEaWdpQ2VydCBJbmMxGTAXBgNVBAsTEHd3dy5kaWdpY2VydC5jb20xJDAi
-BgNVBAMTG0RpZ2lDZXJ0IEFzc3VyZWQgSUQgUm9vdCBHMjAeFw0yNDAzMTMwMDAwMDBaFw0zNDAz
-MTIyMzU5NTlaMGIxCzAJBgNVBAYTAlVTMRcwFQYDVQQKEw5EaWdpQ2VydCwgSW5jLjE6MDgGA1UE
-AxMxRGlnaUNlcnQgQXNzdXJlZCBHMiBTTUlNRSBSU0E0MDk2IFNIQTM4NCAyMDI0IENBMTCCAiIw
-DQYJKoZIhvcNAQEBBQADggIPADCCAgoCggIBAOfSIeC0vv1xPQ+dgSxbIIrkaru6skAWJYaGFzmv
-q4Kq+2wU2jxhcWlJg/JeP5jEkq/LM3pn5aaLao79j+XRmS7J1ZpJKUODJVoM4s9MQJhTMvo4qS5Z
-S64g6QR7Obkz3I1Lr3aWeSBmDDEyzue+NKtuWZ1Cxy3RdXo/w5HgRc3l2AercOM3Gt1XonTzEtTb
-Z/Hwc0Sn9Gz8RmGRK6Ka4hVDl8q/2l110KaV233Kh5etP0csXS8MIMdVRfRu3sc5hp13DG7lCKzK
-72a2GEpI8Wpl26G6I1/LMzz/98T+FqjTqxsdquk7Cj7m2vKGLW1BorpQH7WFGPdJQXJe1hfbfiZA
-CcVdCtl4nAacFacmsiArZBfX7AQGL7isvHUwwYFEtcApyGW4p2Lt+t8nvU0CANA6BHOpOz1xOP8W
-mAESbUriIjyuTUf3fJ9oDNCurVqhASMJCDaWI3lYX/QAoiAzt6akqbbZxo2ujW7mGGqc0KxqE2cs
-h2T79v7pC8aUtHBfwNrTR19GnZVxE0eQ7ViIQhR6mpSaUQFA9sG+cmD2G8TnCgYsLa0q8De6F61a
-CBevQGHNzrbZ3JAMneveYg/Jy1XxQHDRcvrMfWKe0jjcWbdKYlaGVPm5V1ILwYz7Yv5ewo3NUrxI
-GJiywe9qPhuJSDZs7VehTuI0FxGIsgKzVjgbAgMBAAGjggFcMIIBWDASBgNVHRMBAf8ECDAGAQH/
-AgEAMB0GA1UdDgQWBBT3m6JO05fF9DQPQw6Bhc6RkzKv+TAfBgNVHSMEGDAWgBTOw0q5mVXyuNtg
-v6l+vVa1lzan1jAOBgNVHQ8BAf8EBAMCAYYwHQYDVR0lBBYwFAYIKwYBBQUHAwQGCCsGAQUFBwMC
-MHkGCCsGAQUFBwEBBG0wazAkBggrBgEFBQcwAYYYaHR0cDovL29jc3AuZGlnaWNlcnQuY29tMEMG
-CCsGAQUFBzAChjdodHRwOi8vY2FjZXJ0cy5kaWdpY2VydC5jb20vRGlnaUNlcnRBc3N1cmVkSURS
-b290RzIuY3J0MEUGA1UdHwQ+MDwwOqA4oDaGNGh0dHA6Ly9jcmwzLmRpZ2ljZXJ0LmNvbS9EaWdp
-Q2VydEFzc3VyZWRJRFJvb3RHMi5jcmwwEQYDVR0gBAowCDAGBgRVHSAAMA0GCSqGSIb3DQEBDAUA
-A4IBAQA+b8Uw53sDspdZgukU+qzLyyHkcjlxGGhHlP+zrmDLKm1wEFvCRS2pili3Hy67i8N4N5NU
-vw5Rg6kv3lxb9S9Rktxk43k+tvm68pl7OxQE55ZjVY87P0lUPGwEqOOwLLyH02ZQcsfq5p5LrOH9
-0JvmvZ1yy73HS+VpDAqOlytE0NSvTIRqFFkKQGQwfjvtql9YflujuNNvJztjBaHKYZsnNSg+J38o
-jYq4TP3pSg3UdVH0PncVjPQyqxC9xef5Xae92Kbkzol3x7Nel3A1bwAkalrDMspvTHvey6LfiBks
-FIqviTnoy7fgjaRAJgHS+RXx/cmuRd3rUAclSVVrYu8RMIIHAzCCBOugAwIBAgIQAzUotrsybJHx
-HTjKOIVdIDANBgkqhkiG9w0BAQsFADBiMQswCQYDVQQGEwJVUzEXMBUGA1UEChMORGlnaUNlcnQs
-IEluYy4xOjA4BgNVBAMTMURpZ2lDZXJ0IEFzc3VyZWQgRzIgU01JTUUgUlNBNDA5NiBTSEEzODQg
-MjAyNCBDQTEwHhcNMjYwNzE4MDAwMDAwWhcNMjgwMTA0MjM1OTU5WjAeMRwwGgYDVQQDDBNkd213
-MkBpbmZyYWRlYWQub3JnMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA2pYux73kdbYX
-sWF8f1u6DJP91qcqaZetsyfPkZk0B+MmXmAEv0kVes5n15V2mbDThOnpoPFly0UugQO9JYqLfrtD
-tKD5yL58fgrDB9Dw+LQikgrHafl6YSCds5AvUu/8hw2J6noKrcOLJpKlKn9Fl/4IB9Q3JIdLx5aa
-EtTqMalIPqHFOlgrJ7s+aua8xbB8YQ9ahqYBXWRJNv3P/2b1DYtdrz1oqZPE3CcB8Pc6Gf2a1Tcm
-6TAgtEx7Cf1BFcrsrMz7TWHmGQITieNb2r9UYWSc2Gp+GtYFNJCgT0JJXKUBIauPMKBLteYrL8Fo
-ff/uY44dC/mDWjdCP/5x0qelPQjlBvWdHL5zvBTOj06rJ0m3HNI/hnIcDh0Qu2j9reb9rLVcdym6
-bWmBM4uDEB8Zv9Ph0KTBFSy1IosyakuD1j1Os30EzjGfbi0EUXIvnOcYbTBAbM5UAzrxEHMhBvoX
-Pvnx+OyvjJmc9tWxTX6AcSz+m40esbT17URBeZS18afgieiikm5TynlUYP1LciR3hSgGVzvGXnKO
-02VDFR5itGWdRKZ2W5wIShNfWfhSa0D0K5UdIDt5Qc7sjzwK1Yb1sY5Tu0uA5mhIS82q1ov83uxB
-sFkriNnhGv/M1NCDVLBiOMsHu73qUM+yKmgKLwF9Hfn9WI25glbAMI4S5r3hYzcCAwEAAaOCAfcw
-ggHzMB8GA1UdIwQYMBaAFPebok7Tl8X0NA9DDoGFzpGTMq/5MB0GA1UdDgQWBBRcYhqbcGzn1jrT
-JOZaB8O7qllDpzAwBgNVHREEKTAngRNkd213MkBpbmZyYWRlYWQub3JngRBkYXZpZEB3b29kaG91
-LnNlMBQGA1UdIAQNMAswCQYHZ4EMAQUBAjAOBgNVHQ8BAf8EBAMCBeAwHQYDVR0lBBYwFAYIKwYB
-BQUHAwIGCCsGAQUFBwMEMIGpBgNVHR8EgaEwgZ4wTaBLoEmGR2h0dHA6Ly9jcmwzLmRpZ2ljZXJ0
-LmNvbS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNBNDA5NlNIQTM4NDIwMjRDQTEuY3JsME2gS6BJ
-hkdodHRwOi8vY3JsNC5kaWdpY2VydC5jb20vRGlnaUNlcnRBc3N1cmVkRzJTTUlNRVJTQTQwOTZT
-SEEzODQyMDI0Q0ExLmNybDCBjQYIKwYBBQUHAQEEgYAwfjAkBggrBgEFBQcwAYYYaHR0cDovL29j
-c3AuZGlnaWNlcnQuY29tMFYGCCsGAQUFBzAChkpodHRwOi8vY2FjZXJ0cy5kaWdpY2VydC5jb20v
-RGlnaUNlcnRBc3N1cmVkRzJTTUlNRVJTQTQwOTZTSEEzODQyMDI0Q0ExLmNydDANBgkqhkiG9w0B
-AQsFAAOCAgEAocabrh1cPd5s3vY5rnlBVQSTc7zs2ZWs67dAIltR+05WELrYClVzzUhMs/LOJPlr
-EUo45UDDomXq38DxFepaPd9+iNLjXfn33EX/IG44j04lU/oF/Rg9VeQILkYLbCZ/x9wOjNHZc4SN
-ydY7Dhvf/sT5aBz88u7D5+azZJ7Qf1U57wYseCH1Mt0nDrtr5y19IJ8D9xJJ33RFL6vfpHZBBAQ8
-+3RqkKNxLoV2aFvQhxdhjNLDqTv3LjUIdicwPraN7JkxEu7CV2Lka7eRqJgkWL7SK0YmBjGpRafs
-+icP/ON5RCCKTTb6VlX8eTG2sJJfsFhvJNCCt6xexbWzWtIrfP7NvPBvwBB737AyEGBZkS5aNizT
-McURJGTv9UKvBh1LF/+tNhYtLvPCN7oecGzhCHht9jcwSkygTo3Y6YlK3QgOu+ncmiBbfeuwlLZ1
-LxbYvG6hgNqXv7u6YyADbYajAQJXJ2OQen39pm3Q/AQSyLYG+B8lDglWsM8tYXPlEdrYJcksGK6F
-nqIX6Bumn43rBooLJdiZp4WmfWdL2pxe+LxRDjprmqu1WprixDxULSTOKJZoqTlugs6y3Bc+if+s
-gHnBBtz9WQ6MtPHkh7zONDAFIKcBmv8OqPQCx0F3Wv3OEybwMpXx0OsKgK8wLldaX1pXcMuyDgTL
-Sqs0AV0OHUgwggcDMIIE66ADAgECAhADNSi2uzJskfEdOMo4hV0gMA0GCSqGSIb3DQEBCwUAMGIx
-CzAJBgNVBAYTAlVTMRcwFQYDVQQKEw5EaWdpQ2VydCwgSW5jLjE6MDgGA1UEAxMxRGlnaUNlcnQg
-QXNzdXJlZCBHMiBTTUlNRSBSU0E0MDk2IFNIQTM4NCAyMDI0IENBMTAeFw0yNjA3MTgwMDAwMDBa
-Fw0yODAxMDQyMzU5NTlaMB4xHDAaBgNVBAMME2R3bXcyQGluZnJhZGVhZC5vcmcwggIiMA0GCSqG
-SIb3DQEBAQUAA4ICDwAwggIKAoICAQDali7HveR1thexYXx/W7oMk/3Wpyppl62zJ8+RmTQH4yZe
-YAS/SRV6zmfXlXaZsNOE6emg8WXLRS6BA70liot+u0O0oPnIvnx+CsMH0PD4tCKSCsdp+XphIJ2z
-kC9S7/yHDYnqegqtw4smkqUqf0WX/ggH1Dckh0vHlpoS1OoxqUg+ocU6WCsnuz5q5rzFsHxhD1qG
-pgFdZEk2/c//ZvUNi12vPWipk8TcJwHw9zoZ/ZrVNybpMCC0THsJ/UEVyuyszPtNYeYZAhOJ41va
-v1RhZJzYan4a1gU0kKBPQklcpQEhq48woEu15isvwWh9/+5jjh0L+YNaN0I//nHSp6U9COUG9Z0c
-vnO8FM6PTqsnSbcc0j+GchwOHRC7aP2t5v2stVx3KbptaYEzi4MQHxm/0+HQpMEVLLUiizJqS4PW
-PU6zfQTOMZ9uLQRRci+c5xhtMEBszlQDOvEQcyEG+hc++fH47K+MmZz21bFNfoBxLP6bjR6xtPXt
-REF5lLXxp+CJ6KKSblPKeVRg/UtyJHeFKAZXO8Zeco7TZUMVHmK0ZZ1EpnZbnAhKE19Z+FJrQPQr
-lR0gO3lBzuyPPArVhvWxjlO7S4DmaEhLzarWi/ze7EGwWSuI2eEa/8zU0INUsGI4ywe7vepQz7Iq
-aAovAX0d+f1YjbmCVsAwjhLmveFjNwIDAQABo4IB9zCCAfMwHwYDVR0jBBgwFoAU95uiTtOXxfQ0
-D0MOgYXOkZMyr/kwHQYDVR0OBBYEFFxiGptwbOfWOtMk5loHw7uqWUOnMDAGA1UdEQQpMCeBE2R3
-bXcyQGluZnJhZGVhZC5vcmeBEGRhdmlkQHdvb2Rob3Uuc2UwFAYDVR0gBA0wCzAJBgdngQwBBQEC
-MA4GA1UdDwEB/wQEAwIF4DAdBgNVHSUEFjAUBggrBgEFBQcDAgYIKwYBBQUHAwQwgakGA1UdHwSB
-oTCBnjBNoEugSYZHaHR0cDovL2NybDMuZGlnaWNlcnQuY29tL0RpZ2lDZXJ0QXNzdXJlZEcyU01J
-TUVSU0E0MDk2U0hBMzg0MjAyNENBMS5jcmwwTaBLoEmGR2h0dHA6Ly9jcmw0LmRpZ2ljZXJ0LmNv
-bS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNBNDA5NlNIQTM4NDIwMjRDQTEuY3JsMIGNBggrBgEF
-BQcBAQSBgDB+MCQGCCsGAQUFBzABhhhodHRwOi8vb2NzcC5kaWdpY2VydC5jb20wVgYIKwYBBQUH
-MAKGSmh0dHA6Ly9jYWNlcnRzLmRpZ2ljZXJ0LmNvbS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNB
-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
-3GWgJplaTd0MFfcg7Vz7HMcAAAAAAAA=
-
-
---=-Li3+JfctaOVateMdMfYq--
+thanks
+-- PMM
 
