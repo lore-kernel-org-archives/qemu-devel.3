@@ -1,105 +1,109 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DD29606A31A
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 22:16:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE7AF606A31A
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 22:24:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=unpredictable.fr header.i=@unpredictable.fr header.a=rsa-sha256 header.s=sig1 header.b=fax+fABV
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Ed79vzS4
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xY9fE-00018m-CE; Mon, 30 Nov 2026 17:16:00 -0500
+	id 1xY9mh-0005Kk-NT; Mon, 30 Nov 2026 17:23:43 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mohamed@unpredictable.fr>)
- id 1xY9fC-00014g-O9
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 17:15:58 -0500
-Received: from st-2004l-snip6-1.eps.apple.com ([2a01:b747:3001:201::72]
- helo=outbound.st.icloud.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mohamed@unpredictable.fr>)
- id 1xY9fA-0003rH-GX
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 17:15:58 -0500
-Received: from outbound.st.icloud.com (unknown [127.0.0.2])
- by p00-icloudmta-asmtp-us-east-1a-60-percent-0 (Postfix) with ESMTPS id
- 98DB518001AC; Mon, 30 Nov 2026 22:15:54 +0000 (UTC)
-X-ICL-RepId: 01a22e87-6359-76d6-9db8-d44ae52770d3
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=unpredictable.fr;
- s=sig1; t=1796076954; x=1827612954;
- bh=7NdH6RIbwJNbRwWvwTxGmzT0deV3sNHZf0ciVOzaNdU=;
- h=Content-Type:Mime-Version:Subject:From:Date:Message-Id:To:x-icloud-hme;
- b=fax+fABVI/PhC4IkAMIJll5wbGKDYW20xny7GHILcd+EKFZMm6OJZoOm9Y5faibuJJFn/zadkkGyfTAZ335GhAEVTnbBPe3PSsmml6phnwjHUZEJSop0541rniNWBZan4ow/b9+5OOtkcSlpoGYYrmxU7lfFw/gLfmWwy7/cmOrQyd05DvVK+4SisWvIof8Fnvbr+1RUXHYPffFmc3igpk5hW3B2G8i2FNEVh1l0By1SMBtxAqdpEyWaSLcvS3yIQ5xIh6pNq2YegCbRVxycZ2robsO6cCYmIGwzV6+03a8RNCNPqGGNjFP6F/7AtPKD95IrHFH0xUVaeGWEZfT+2A==
-mail-alias-created-date: 1752046281608
-Received: from smtpclient.apple (unknown [17.156.216.30])
- by p00-icloudmta-asmtp-us-east-1a-60-percent-0 (Postfix) with ESMTPSA id
- 43BD6180012C; Mon, 30 Nov 2026 22:15:53 +0000 (UTC)
-Content-Type: text/plain;
-	charset=us-ascii
+ (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
+ id 1xY9mg-0005Kc-MB
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 17:23:42 -0500
+Received: from mail-wm1-x336.google.com ([2a00:1450:4864:20::336])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
+ id 1xY9me-0006cE-Rr
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 17:23:42 -0500
+Received: by mail-wm1-x336.google.com with SMTP id
+ 5b1f17b1804b1-4a9a8d6cea8so141080225e9.1
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 14:23:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1796077419; x=1796682219; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :user-agent:references:in-reply-to:subject:cc:to:from:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=ioud4MCHM6F/8cVptJPkFxGwAl0TDbVQqNXOKC9SFuc=;
+ b=Ed79vzS4jNcq2NWnOuE6ppPhjjxw4vSru4oJ7HZfquNZAVx4AqQBKYDRyQqa9FF+Lx
+ QV54DPkKrB+WqLycsWFn9ip729ZzqZOPw/E1VtHkuSNzVfFv6UFdln2/u0ZtnFGFXoz0
+ g1iU4B9jZ2D/4bV+xgV8/ggeXKf7vvqudzlvACScIOk/3JE5dpwxggL2KrEfSGY0Rt4I
+ GuQu4FYHuIOj88WHcv8/is7bG0vwddflVK8B+df4Ll87JvGnaGPNILvVw1AObGaZ+H64
+ cZ5wMXiDeIzbEHljhZRllWRHYTamVPB0vERNzkb5E6TLlnDzahXJDeoCt/7Hhojihr5l
+ ljrA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796077419; x=1796682219;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :user-agent:references:in-reply-to:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=ioud4MCHM6F/8cVptJPkFxGwAl0TDbVQqNXOKC9SFuc=;
+ b=uvuVuGy4x5PPWPx+YYYTd2N2yiMNmuwnngX/Ajm+ejYL0r2IMxui0vvAuRj2ZVTniC
+ juPxKyu3mcyL2lYARyYbjASilRFe6DakcgrmiIgcutxb+xAg16fY3C0i7757KayCtm89
+ rxpf/Y9gSwf1V7ZE4GMjLGmA7nm04S0gS9aFJKwGs3NMDvOzRM3x+IN7VSf7+Xctxa8u
+ aApuYR3HFPlgBC25TnQha7hv7i5T20oY8JNGNyjcUpA0eT/uMz9bNuUOmfEp+2GltVBc
+ 9s/5V35ciZ950Djq0uXikViWSlBfOJEzf64EHz8RvK3RB/Z1u2JPKR2ZUfxTH5UvE+3I
+ GEUw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEvDxa4tz5LqC3D/2Ufdh2J3/NArij/UtENrxzQIpGveLlxslxF7/m+jWdFAyIBg5yHiGKsgJIoqnVn@nongnu.org
+X-Gm-Message-State: APuU4Z8EewMgz4gbma0YB3LJ4lm9R9n77zM2LoQlnovdWKX2QNRa5QzY
+ BQupHjAelSAXdpLEjmVD9pF9lDaYihdG795lQAE0A+JQaqYafxcEvQj/8lqqBdNddgQ=
+X-Gm-Gg: AZFdTZe4G92dnXuONQsZmjHWc7oHqJnQfCa6FGv3Tnx4ALSCBalQMkDPqV8QmBbdAQI
+ aENnUxU9dtAXKNJHkBW7kpC7ebDtuXKp3esOKNNcq0meShEJ3rMh2eiU5q+g+4oygd3onZfDQuA
+ MhC8b6F658P6NczNFReh65y4HTms8+e5jZ30GQ26mGCMzOEvSPwkTSeQVqCCMeCrA9FLTYa3D1A
+ U6ycOlME1mhT8Y97RM5uAGCr6Ht6Ex3lxrMw84N8eI+g7xxwBW6aPkkyMaqXmomA9M6jf5XLT97
+ mPOSCegCbDiwQ9CPtqubIHvUq/jU5QXfQc9xK164xclWFL4a5PQHcdHTFIVFhmlNRYuaYVlIHA/
+ 511Sre+oTEEbC2SP+KSSZliwZBUsY4X92QTQh+AJ6cDiFAYLGiCVomQNUf1jP1IPKCJTJV4nuqW
+ baC/5nySoesqFM+Ydqfi8uRkczxCJmNpwXTNHHw725EyooyXg4gVRfTtltggdS2+rwQJoggBxJi
+ kH0/yAfID5MiLNk+Y5iso8o7t23NIkxJnbM5dK9tO1JdPWcDxgXReszrYtNK0zvC7z4jm81joob
+ L6gJLi/h+GocXD1DMeR9PZtRxt6v
+X-Received: by 2002:a05:600c:468b:b0:4bb:5fd1:92aa with SMTP id
+ 5b1f17b1804b1-4bb888160c2mr746169165e9.15.1796077418640; 
+ Mon, 30 Nov 2026 14:23:38 -0800 (PST)
+Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bb906d6a13sm579797035e9.3.2026.11.30.14.23.37
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 30 Nov 2026 14:23:37 -0800 (PST)
+Received: from draig (localhost [IPv6:::1])
+ by draig.lan (Postfix) with ESMTP id A5EE15F8CE;
+ Mon, 30 Nov 2026 22:23:36 +0000 (GMT)
+From: =?utf-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
+To: Philippe =?utf-8?Q?Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
+Cc: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,  Brian Cain
+ <brian.cain@oss.qualcomm.com>,  qemu-devel@nongnu.org,
+ qemu-arm@nongnu.org,  Daniel =?utf-8?Q?P=2EBerrang=C3=A9?=
+ <berrange@redhat.com>,  Peter
+ Maydell <peter.maydell@linaro.org>,  Strahinja Jankovic
+ <strahinja.p.jankovic@gmail.com>,  Niek Linnenbank
+ <nieklinnenbank@gmail.com>,  Paolo Bonzini <pbonzini@redhat.com>,  Thomas
+ Huth <thuth@redhat.com>
+Subject: Re: [PATCH for-11.2] tests/functional: skip tests using deleted
+ Armbian package
+In-Reply-To: <69b696a1-4679-4d7c-ae72-cf3ec624f48e@oss.qualcomm.com>
+ ("Philippe =?utf-8?Q?Mathieu-Daud=C3=A9=22's?= message of "Mon, 30 Nov 2026
+ 18:30:45 +0100")
+References: <20261130162700.3580719-1-brian.cain@oss.qualcomm.com>
+ <47c3dbf6-22d7-48c1-aace-888d58558252@oss.qualcomm.com>
+ <87tsky45s4.fsf@draig.linaro.org>
+ <69b696a1-4679-4d7c-ae72-cf3ec624f48e@oss.qualcomm.com>
+User-Agent: mu4e 1.14.5-pre2; emacs 30.1
+Date: Mon, 30 Nov 2026 22:23:36 +0000
+Message-ID: <877bhu3qmv.fsf@draig.linaro.org>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH] meson.build: windows-arm64 build fix, use _setjmpex
- instead of (removed) __mingw_setjmp
-From: Mohamed Mediouni <mohamed@unpredictable.fr>
-In-Reply-To: <20261130221153.1182504-1-pierrick.bouvier@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 23:15:40 +0100
-Cc: qemu-devel@nongnu.org, Paolo Bonzini <pbonzini@redhat.com>,
- =?utf-8?B?IkRhbmllbCBQLiBCZXJyYW5nw6ki?= <berrange@redhat.com>,
- Richard Henderson <richard.henderson@linaro.org>,
- =?utf-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- Stefan Weil <sw@weilnetz.de>,
- =?utf-8?Q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Message-Id: <A878B68C-546C-47C9-AF30-37B2A09168D0@unpredictable.fr>
-References: <20261130221153.1182504-1-pierrick.bouvier@oss.qualcomm.com>
-To: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA4OSBTYWx0ZWRfXzQ3Bv7Rd7Q5n
- h4lUoPHcICk9B+5bQXQxD3V0KIiEeaQGS40rVpiMBRUAOiV0rwZfsKJZP7/Z9xNfcMvXa0Ey+kb
- eg9XfZyWTAl5kIFUytKE5DdBlOhj3JllV8VffRfhAQNtPwWPajztzY3sTAsvFFSdDQPnLjxumoV
- gDLXhlzwahZ+6ypYyecu08nr9j1oqya3GQ4z9Cj2ex6CV24KRMPBbOeEuaPNMnCz1PY5iBBTQmS
- S/aMSnSpO6NGuqXpF2Wvqm4wNlt7pdx2YAM9tWGE9Keavn5PjBnFY+RMmZCjcicbMfM5aT0/zQB
- FXKj8n+3SK0Z1yCC9i+DXoEbrmggFGeMIymKYfjB9+JtqD9NOb06faSC8+85rY=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA4OSBTYWx0ZWRfX9zKtN2UrC3Qh
- euOI4isu18MQNpkXf8tohsyazh7iDFoHqMJE4U6FsvFDwD/Y8OLqxMI4bJrqqYnkAhnQinc+w21
- g5MdGDgWJmUg8l48Pnng3yihQ77X3kU=
-X-Proofpoint-GUID: MYxLQ1M6CpIROWMtZEgwOuXKue8KXb2e
-X-Authority-Info-Out: v=2.4 cv=TdgDJhQh c=1 sm=1 tr=0 ts=6b0df59a
- cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
- a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=kj9zAlcOel0A:10 a=zJRp6_cAMcgA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=51JdnUhQRHFq8RItG6ly:22 a=fpMW3eChgMEhEGMGJwAh:22
- a=NEAV23lmAAAA:8 a=EUspDBNiAAAA:8 a=KKAkSRfTAAAA:8 a=x4US5cqt2xAd_3YJsAMA:9
- a=CjuIK1q_8ugA:10 a=cvBusfyB2V15izCimMoJ:22
-X-Proofpoint-ORIG-GUID: MYxLQ1M6CpIROWMtZEgwOuXKue8KXb2e
-X-JNJ: AAAAAAABNzJhuEb/63ozN9ol5zdWUWkSwtbOXOfi2e2ca9O82Mjbd6GMs6GQZQ0rXw9W/i
- 98ChuozwHs3eSlRdqzjbQbskWuqaxcjHqY6RNZt+YIyKLnZTUf3n7/5TDhxUzTrfdw5xPU
- O7D6A0I68TU/wGUiqu5H3hZqlsQMBuTDi7mAddimEIF0BxGBFoh/L+8ZXZ8H9QdY4+HsZe
- HajLl2rCGuQSYCk645B4rKkXp6rF/Rc18iReiZ9iM6oYTGPDqkMhzi5VJj1w5QojHgg2Of
- +SeSPQgu7D0YFc3eIC4Noi4LrAS6VBTBFA//mjAMgwHEz66RxYY5A3ZugUlS3aZSJ85VBx
- wbp/Aof9rqSno3da0iIAwJOdx/Z6b/44ZOJcVtRfONHrmsb/Ma5cqHfVjjuHkWYeM0XC09
- V8n96WLIfeHdobkY7GeTX1Mdjv0ZhSHYA8V69uPIHnDhpDMmy32TKQUsEq1m3uZOq3/8mZ
- 7L6IJhyHa+8sHczcWim+v4E+/LcyFOZ8iS19K5+zsf3zkbhcL0YvD79i6ZeVU98J0LOyHO
- RYSoUl2dWfCE70QLXuzwJmh/oaH52X2X4JPQEAkiVthBpXC1HCdidbcFWmLIoxU1lWKVrm
- 2XkDGUaEpolVAL1P+Kovk7me6VbNUveaUo99tKYhxy188lINkZ4wG+OtqZ27n6R7IIkomI
- 3E/tCuJGApnhQ9jNwxa0ra5Hl/q0v0ea8+ISKdphEV949dLYFnkdZcgELrlTS2ESIwYd9D
- pEonaZNsx6SEyki01P63uCH0U0gfRPNdETSZ66K9POjeCS8QkIBRqcubJoiFnPMrwbo3j5
- mQx0kDJz7EHve2yQpp3tx5u8dnWzZWttU+032sNpdJpjNia0bVCAThZeIEj8XnTqKClIb7
- 4IrAdy3mvpmE2untzpVH9Ss24LEfGuTYcivJ3qUwkCKn0MvqEXyKCYj9WA6kzauLJV3FrD
- mjj/ZlJVakIy256swXOAqzyopoyxNHFfjHB5CcHQeKIpAdbFu0OSwm0weKLkKZpw5JrXH9
- NyIwWu4k4JGLVBWaK0MX9+r1wtqwVr1GXKYn8mt98u0glqfzfN/DuTa/9gJsqb80En5MeF
- VtaqiJ353buRj4gXFSLs3Hc6FzYdcUWU2fSWcJqhwyvQZmemwy8HR3VwBmVphOJ1iZgcpt
- nKiSyDZWCa26KcrpHoXsJsloU/7NeqwM79PMy5701u2iliOvdrjE53x9MeGyWKkSvQ0xb7
- 4uUvfdDhNYvNApCT7+oD52eR0dhvFb27onDbtzEKqZKavmIpHenovof0JQG+9SMKb1O7vY
- /Rmz/Yqldri7/Wo2nRYQwd0DGX4pLV9OjRv9L6ixNnJQ4TdH6jq3KqZnWOKprtQSo6Fbus
- q34ean0/Sy8LL6KDzEFTpZ9riZFpKiQFftkIMo2G21cSAI0Q5CZ5/zLI1ZrqeIn8d3gZpH
- SkiYPJBWBRseHoAYVx13Z++6NiUA4kMGIPnQ5FvMY36ZszAHKR2WvNPmStQ0eymtNepYMw
- RlO7mONKwkaFUJKtxpuSS6IUrBifo4c5cGbNve1e/sOuz2lrbdNM
-Received-SPF: pass client-ip=2a01:b747:3001:201::72;
- envelope-from=mohamed@unpredictable.fr; helo=outbound.st.icloud.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::336;
+ envelope-from=alex.bennee@linaro.org; helo=mail-wm1-x336.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -115,112 +119,50 @@ Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Philippe Mathieu-Daud=C3=A9 <philmd@oss.qualcomm.com> writes:
 
+> On 30/11/26 17:56, Alex Benn=C3=83=C2=A9e wrote:
+>> Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com> writes:
+>>=20
+>>> On 11/30/2026 8:27 AM, Brian Cain wrote:
+>>>> Link: https://lore.kernel.org/qemu-devel/20261123170050.4166517-4-berr=
+ange@redhat.com/
+>>>> Signed-off-by: Brian Cain <brian.cain@oss.qualcomm.com>
+>>>> ---
+>>>>   tests/functional/arm/test_bpim2u.py     | 22 ++++++++++++++--------
+>>>>   tests/functional/arm/test_cubieboard.py | 15 ++++++++++-----
+>>>>   tests/functional/arm/test_orangepi.py   | 19 ++++++++++++-------
+>>>>   tests/functional/arm/test_replay.py     | 10 +++++++---
+>>>>   4 files changed, 43 insertions(+), 23 deletions(-)
+>
+>
+>>> I cached the asset at:
+>>> https://github.com/p-b-o/qemu-tests-cache/releases/download/cache/
+>>> d960131bed01a8bf48882ff133a37826dfdce84138f9a82e0bea331ba795fe78.deb
+>>>
+>>> I'll let the tests folks see if they want to use it, or update to
+>>> another location.
+>> We should either update the tests to use an available package or
+>> drop
+>> the tests completely. It looks like Armbian is still going so it would
+>> at least be worth trying their trixie images.
+>
+> These cases are useful for my area of maintenance please do not
+> drop them, it is still cached and working for maintainers and
+> developers to run tests since some time. OK to mark it skipped
+> on gitlab or if no cache available. It isn't because nobody is
+> willing to serve the files on public places that tests has to be
+> removed. This has be discussed over the last 5 years and there is
+> no official decision taken by the community on how to handle that.
 
-> On 30. Nov 2026, at 23:11, Pierrick Bouvier =
-<pierrick.bouvier@oss.qualcomm.com> wrote:
->=20
-> mingw-w64 removed __mingw_setjmp for aarch64, as its usage was
-> replaced by _setjmpex, which has the same functionality:
-> =
-https://github.com/mingw-w64/mingw-w64/commit/326b51ef75c4dde099edb063a573=
-b7d114a93af1
->=20
-> This change reached MSYS2 with toolchain update a few days ago,
-> mingw-w64-clang-aarch64-crt14.0.0.r757.g7dceb7d77, and configure now
-> fails on windows-arm64:
->=20
->  ld.lld: error: undefined symbol: __mingw_setjmp
->  ../meson.build:3226:4: ERROR: Problem encountered: mingw must provide
->  setjmp/longjmp for windows-arm64
->=20
-> _setjmpex is provided by the Windows CRT, so this works with
-> both older and newer mingw-w64 versions.
->=20
-> Signed-off-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+Why can't they use the more recent kernels?
 
-Reviewed-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
-
-> ---
-> include/system/os-win32.h | 14 ++++++++------
-> meson.build               |  6 +++---
-> 2 files changed, 11 insertions(+), 9 deletions(-)
->=20
-> diff --git a/include/system/os-win32.h b/include/system/os-win32.h
-> index 22d72babdf4..f3896763cdd 100644
-> --- a/include/system/os-win32.h
-> +++ b/include/system/os-win32.h
-> @@ -56,19 +56,21 @@ extern "C" {
-> /*
->  * On windows-arm64, setjmp is available in only one variant, and =
-longjmp always
->  * does stack unwinding. This crash with generated code.
-> - * Thus, we use another implementation of setjmp (not windows one), =
-coming from
-> + * Thus, we use another implementation of longjmp (not windows one), =
-coming from
->  * mingw, which never performs stack unwinding.
-> + *
-> + * mingw used to provide __mingw_setjmp, but it was removed in favor =
-of
-> + * _setjmpex(env, NULL):
-> + * =
-https://github.com/mingw-w64/mingw-w64/commit/326b51ef75c4dde099edb063a573=
-b7d114a93af1
->  */
-> #undef setjmp
-> #undef longjmp
-> /*
-> - * These functions are not declared in setjmp.h because __aarch64__ =
-defines
-> - * setjmp to _setjmpex instead. However, they are still defined in =
-libmingwex.a,
-> - * which gets linked automatically.
-> + * __mingw_longjmp is not always declared in setjmp.h, but it is =
-defined in
-> + * libmingwex.a, which gets linked automatically.
->  */
-> -int __mingw_setjmp(jmp_buf);
-> void __attribute__((noreturn)) __mingw_longjmp(jmp_buf, int);
-> -#define setjmp(env) __mingw_setjmp(env)
-> +#define setjmp(env) _setjmpex(env, NULL)
-> #define longjmp(env, val) __mingw_longjmp(env, val)
-> #elif defined(_WIN64)
-> /*
-> diff --git a/meson.build b/meson.build
-> index f8dd3926dd8..35e10d8cf10 100644
-> --- a/meson.build
-> +++ b/meson.build
-> @@ -3209,15 +3209,15 @@ endif
-> if host_os =3D=3D 'windows'
->   mingw_has_setjmp_longjmp =3D cc.links('''
->     #include <setjmp.h>
-> +    #include <stddef.h>
->     int main(void) {
->       /*
-> -       * These functions are not available in setjmp header, but may =
-be
-> +       * __mingw_longjmp is not always declared in setjmp header, but =
-may be
->        * available at link time, from libmingwex.a.
->        */
-> -      extern int __mingw_setjmp(jmp_buf);
->       extern void __attribute__((noreturn)) __mingw_longjmp(jmp_buf, =
-int);
->       jmp_buf env;
-> -      __mingw_setjmp(env);
-> +      _setjmpex(env, NULL);
->       __mingw_longjmp(env, 0);
->     }
->   ''', name: 'mingw setjmp and longjmp')
-> --=20
-> 2.47.3
->=20
->=20
-
+--=20
+Alex Benn=C3=A9e
+Virtualisation Tech Lead @ Linaro
 
