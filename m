@@ -1,89 +1,102 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D170606A32D
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 13:17:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7DE0606A330
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 13:17:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=BXKjkqgX
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=EnS9+4nh
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xY1EH-0001uk-EC; Mon, 30 Nov 2026 08:15:37 -0500
+	id 1xY1GO-0004cy-Er; Mon, 30 Nov 2026 08:17:48 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xY1EC-0001sU-W7
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 08:15:33 -0500
-Received: from mail-wr1-x436.google.com ([2a00:1450:4864:20::436])
+ id 1xY1GE-0004My-Ke
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 08:17:39 -0500
+Received: from mail-wr1-x433.google.com ([2a00:1450:4864:20::433])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xY1EB-0005N1-6f
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 08:15:32 -0500
-Received: by mail-wr1-x436.google.com with SMTP id
- ffacd0b85a97d-492690dd5daso8137263f8f.1
- for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 05:15:30 -0800 (PST)
+ id 1xY1GC-0005Ww-64
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 08:17:38 -0500
+Received: by mail-wr1-x433.google.com with SMTP id
+ ffacd0b85a97d-4c4b8e58c9aso833694f8f.0
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 05:17:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796044529; x=1796649329; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=M66zUcYwDfsRAvW5JXZkKV1StxlGjcuNLOR2DoZ9klU=;
- b=BXKjkqgXBReAVVfA4EmYJUB+YuQ1ZMN12mTpEUXI+tdgu2fDMvaOfgU0XwVJKVZZ0N
- pvkHXla07OPxDBQK0vHdE20xFy244OgRL+Fo+FzJbzZhCfNcu9QChk4Q2Olfkw8DF9qy
- gLT/UhUFYVg21dxv+9G1TysFpvnWrpzkLq4/E/GiruyTqIPnaR9MB6lEFErkqiazVFGm
- oz8Unvtxjqd+ouxqK7EpPvR5E0jhM/hwtY9DDwit+D4XyAj9/1Q5jK1QgmMbnDlkHSUJ
- uZtuGhLrA+rrPQmeA84m726qCDxwVArCqpuhdQCmdBrELER7r3zwF/Sfr5gaPzU2dYtd
- k6tQ==
+ d=linaro.org; s=google; t=1796044652; x=1796649452; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :user-agent:references:in-reply-to:subject:cc:to:from:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=2+fttonPBQr6IirPDLGjAGTFMFZrI1L3EIYCnGBQngk=;
+ b=EnS9+4nh9UwtnQTGmq11ttpIH+mgG/X+7rRWQw8noj27R+UHeS5iLqLrpvSSEPtq3I
+ BdibDWgpocS/VncSlJpUxHUtsreTFsT6m45QrMZA1O9DVnmUojU2H54oEqCHJqzr425B
+ ty+ymWzkyTw4enshTVw7V5u8CItsGFLNHqa6bx8gPH6kJ/fFtVrzMNnYi+FvjkfU0q7D
+ QG8ajq0eP5yk5o0zmIyqtXWKNXOShTjlibTa2r5VRDUAT98zL9ZH03uM4zY2JsyiyodV
+ OrKFg+qtspO8ha9GgmvM22x+SYA35S2VigmIDKHL3CaPxG2B8fOZFLvRwdDfRUtDyPIW
+ K2OA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796044529; x=1796649329;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ d=1e100.net; s=20260707; t=1796044652; x=1796649452;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :user-agent:references:in-reply-to:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=M66zUcYwDfsRAvW5JXZkKV1StxlGjcuNLOR2DoZ9klU=;
- b=KCJA6M5u+l3DBwNoLeFvTG6x2mzc9wGaItMXn1Spw4MdoEKpEbht5FkGS5chVIj6yA
- A2yQuMpRH7srkv7xQC1YWK750Oja94P7dMhsqRH8PlVrMCphjLDO4bz2LHyHWfqzuRTi
- oPmR6WVklXee3uXRN/stDGsxHFkzK3+J13rmahl2w9s5H5Ec3CR15UBKX5cwKmkUgqwh
- LZa++CM8J23/JqwqNniRkquSfiCLMHz4xseQ2T+Y9VgynDN5hvlHKImThgEsCz7tpiuS
- uEC1xOcm9+t8rxpl7Ae0buxVwbwwXEMpopDwfIJGFkKR9n+zdtwh2iNzBUMU7b/Wxgss
- qkCA==
-X-Gm-Message-State: APuU4Z9ubnNkMPg/wBdCUeoF7ju07Gk4HsHZDdx4bFUAsiSdVonQEeY3
- jui++mRJB1Dmy3eSJq/HfDlOrSB0Y3Nlxbmp3JIicwpDcVOcTTdWounnLVmNU/pkI3Q=
-X-Gm-Gg: AZFdTZfWlDJOqiwghuQhilRqfMNVeLPWZOXbWg4dzOo+fSH0qQHakQPHDWeBs44rwZT
- xclnL7aRZPwMLr7VCOSt2o6kcHYGmWSoQ5YQaowQNpm25n9gkLwPCLFTqMI9025DdCl9e5j6igb
- vnBYQvoDH+PjfC5ZnjkHT4Uue+upHisbH2IARzEfafkvM1V4P9s1m1dKcWd+8KgwKHL8pJMNblj
- 5wkf/qud3qV9MhyNIVCGJtbbqx1izbzSJfRftB/mDs+42daxchYx5lD56uY3jMPL27/ptwKv8vf
- IrHnJxLZznEEMM0E+w/bk9r8kIWy2QtIwmF3PIYgOzHnTfj/hxmggMDw+Ct0Vv3pqu16PEM/4Pd
- 8Gm7ltyTqzfVsXruHh3YnIYbBFI8BExfMpOzjo1WKFrIgk0omPk1wCkkYtflFX8yMWhnZw8BAqW
- zPa9XkvjFWVB/lbMXYIPXR4GLMZClu47f9mTqg83gJ7E1LHkUvkLCH0q2QUYzZcVGD5gmCHWiPH
- YQRSf5juTZfZ8KVn9ulimKsVX+dAxWRDyOFR3T5RxNUAs7l1vAXwJy8PbULiPnT4oTAheXwwkKK
- 1VDhLyedCPyuF5+fa4jSIZMh8PI8
-X-Received: by 2002:a05:600c:3511:b0:4ba:73f:ef5 with SMTP id
- 5b1f17b1804b1-4bb88828304mr707775335e9.34.1796044529390; 
- Mon, 30 Nov 2026 05:15:29 -0800 (PST)
+ bh=2+fttonPBQr6IirPDLGjAGTFMFZrI1L3EIYCnGBQngk=;
+ b=kiBCZbaLc0QWCVRHD76inootapD3TJFqOURmQoI3HiLwM2sg6tk+FgNPan53oWSJBK
+ dOZEcNrAk+7ArHw7vCcdBGCpdjynQsxD46sw4Tsc4saZMJgcQ4WNUinDR3UxDa0S4col
+ zf7wTOGwPBN8hSST9hkH5w/IRbqdKltM5jb3EnLs/Z2UVEJEbgjBw+7SHEsHEar6VTMU
+ Hvf7TMbQ4w3BxgIbRSrtjuO5uuEMF3S+cLliDp5ReeifZscCz8btF/Pafs1XBDQDHmJx
+ 87InWkTqZR9N8c403QD7Vi3uGiQKQvHKggQpaPsWz50YqQ5lwlwwle8p3elSWeEkh3Fp
+ vYYw==
+X-Gm-Message-State: APuU4Z/ZS1GrDX8lMGBZhqnjGf/S4Bltj5amlTOj4ErgLEFLBPBbzItu
+ zQ4CWHE1LWspnY9IzrFirx13ptTudIIJBUL2MsAt6q4qIWttFxHGe2kBiX8yU3LY2yY=
+X-Gm-Gg: AZFdTZc6Utu2tULxSIoODYnJon/ehEuPmlRBVf0vSep1DWTjQ2T0ZHb0ddf1DhewToc
+ cgSR2QVuKoc/Jdf41bjJoPCKV6CXOclD862Voi0+RRZ0FnHf46rZEXroXEWw8ujbUk2a5tQ95iI
+ IT96TRBf0pSnnvXC8CGGSjYii8oGNkOk5DLJfWYghTPzXF+5VzdxVoNB/zcVBa2ESYSnZhRxhjr
+ O55dhTpWspgKdbn5+8Xmmqm9MdcvKsfmTooSyeK164ZtwshbcVGbcL9Kn0Y1AanT8BUn3w61Cbp
+ DW2upFZxZv68tYfCYKDM1h1VQSi8P6dH31SX9WbLBMnGenpINXNpyKYKMglQwZkxHglvGXjCwim
+ d2xjaVsw+WIlMm/YeXB3hopua3UGNZLJ38ZwDN8Jk98ppwTtklSXRJUs8V1aWdI4CC9KSaYdm1y
+ cQEY9f+rdzsXqCmfIhc/zvwJ5mlGtYDAtoEtS5ukDv0bRJ4OZ4cxL3ZWWWRwUqtrMRQWDcYVKWf
+ I1OdeTEsEHMyNU6jO9uOPPkVbsvL/5fjPZ7av5z0WQ/i3I6R9ydHVucRdAa+2KKNjiSYBTS6z4A
+ Vg94isFllwwLUhmiHf7oTMEXmx2s+Q==
+X-Received: by 2002:a05:6000:2dc6:b0:4b4:55f3:a7d2 with SMTP id
+ ffacd0b85a97d-4b455f3ae70mr58829135f8f.54.1796044652331; 
+ Mon, 30 Nov 2026 05:17:32 -0800 (PST)
 Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab6b110c50sm63563640f8f.37.2026.11.30.05.15.25
+ ffacd0b85a97d-4b1ed8b6a05sm41031678f8f.43.2026.11.30.05.17.31
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 05:15:25 -0800 (PST)
-Received: from draig.lan (localhost [IPv6:::1])
- by draig.lan (Postfix) with ESMTP id 9D26D5FA8F;
- Mon, 30 Nov 2026 13:15:24 +0000 (GMT)
-From: =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>
-To: qemu-devel@nongnu.org
-Cc: =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
- =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>
-Subject: [PULL 4/8] MAINTAINERS: update security reporting links
-Date: Mon, 30 Nov 2026 13:15:19 +0000
-Message-ID: <20261130131524.35590-5-alex.bennee@linaro.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261130131524.35590-1-alex.bennee@linaro.org>
-References: <20261130131524.35590-1-alex.bennee@linaro.org>
+ Mon, 30 Nov 2026 05:17:31 -0800 (PST)
+Received: from draig (localhost [IPv6:::1])
+ by draig.lan (Postfix) with ESMTP id 865E45F88E;
+ Mon, 30 Nov 2026 13:17:30 +0000 (GMT)
+From: =?utf-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
+To: David Woodhouse <dwmw2@infradead.org>
+Cc: qemu-devel@nongnu.org,  xen-devel@lists.xenproject.org,
+ kvm@vger.kernel.org,  Paolo Bonzini <pbonzini@redhat.com>,  Peter Maydell
+ <peter.maydell@linaro.org>,  Paul Durrant <paul@xen.org>,  Stefano
+ Stabellini <sstabellini@kernel.org>,  Anthony PERARD
+ <anthony@xenproject.org>,  "Edgar E . Iglesias"
+ <edgar.iglesias@gmail.com>,  "Michael S . Tsirkin" <mst@redhat.com>,
+ Richard Henderson <richard.henderson@linaro.org>,  Marcelo Tosatti
+ <mtosatti@redhat.com>,  =?utf-8?Q?Marc-Andr=C3=A9?= Lureau
+ <marcandre.lureau@redhat.com>,
+ Jason Wang <jasowangio@gmail.com>,  Hui Peng <benquike@gmail.com>,  Mark
+ Syms <mark.syms@citrix.com>,  Feifan Qian <bea1e@proton.me>,  David
+ Woodhouse <dwmw@amazon.co.uk>
+Subject: Re: [PATCH v1 05/21] hw/i386/kvm/xen_gnttab: Fix error handling in
+ xen_be_gnttab_map_refs()
+In-Reply-To: <20261124232247.23169-6-dwmw2@infradead.org> (David Woodhouse's
+ message of "Tue, 24 Nov 2026 23:22:31 +0000")
+References: <20261124232247.23169-1-dwmw2@infradead.org>
+ <20261124232247.23169-6-dwmw2@infradead.org>
+User-Agent: mu4e 1.14.5-pre2; emacs 30.1
+Date: Mon, 30 Nov 2026 13:17:30 +0000
+Message-ID: <87bj765uhh.fsf@draig.linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::436;
- envelope-from=alex.bennee@linaro.org; helo=mail-wr1-x436.google.com
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2a00:1450:4864:20::433;
+ envelope-from=alex.bennee@linaro.org; helo=mail-wr1-x433.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -102,36 +115,93 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-We've updated the online pages but we should make sure MAINTAINERS
-doesn't point people to the wrong place.
+David Woodhouse <dwmw2@infradead.org> writes:
 
-Reviewed-by: Daniel P. Berrangé <berrange@redhat.com>
-Message-ID: <20261126143607.2374676-5-alex.bennee@linaro.org>
-Signed-off-by: Alex Bennée <alex.bennee@linaro.org>
+> From: David Woodhouse <dwmw@amazon.co.uk>
+>
+> When the grant's target page cannot be mapped, the failure path calls
+> gnt_unref(), which asserts that the map_track[] refcount is non-zero =E2=
+=80=94
+> but the refcount was only incremented after a successful mapping. Take
+> the reference as soon as gnt_ref() succeeds, so the failure path stays
+> balanced.
+>
+> Refuse writable mappings, including a write upgrade of an existing
+> mapping, when the underlying memory region is read-only, and set errno
+> when the upgrade fails.
+>
+> Fixes: b08d88e30f06 ("hw/xen: Add emulated implementation of grant table =
+operations")
+> Reported-by: Hui Peng <benquike@gmail.com>
+> Closes: https://gitlab.com/qemu-project/qemu/-/work_items/4525
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index cf701b11cf1..ad9dfc43898 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -82,9 +82,7 @@ F: docs/glossary.rst
- 
- Responsible Disclosure, Reporting Security Issues
- -------------------------------------------------
--W: https://wiki.qemu.org/SecurityProcess
--M: Michael S. Tsirkin <mst@redhat.com>
--L: qemu-security@nongnu.org
-+W: https://www.qemu.org/contribute/security-process/
- 
- Trivial patches
- ---------------
--- 
-2.47.3
+Again Resolves:
 
+> Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
+> ---
+>  hw/i386/kvm/xen_gnttab.c | 12 ++++++++++--
+>  1 file changed, 10 insertions(+), 2 deletions(-)
+>
+> diff --git a/hw/i386/kvm/xen_gnttab.c b/hw/i386/kvm/xen_gnttab.c
+> index 85b324e62d0..26d1febac4d 100644
+> --- a/hw/i386/kvm/xen_gnttab.c
+> +++ b/hw/i386/kvm/xen_gnttab.c
+> @@ -363,7 +363,9 @@ static void *xen_be_gnttab_map_refs(struct xengntdev_=
+handle *xgt,
+>      act =3D g_hash_table_lookup(xgt->active_maps, GINT_TO_POINTER(refs[0=
+]));
+>      if (act) {
+>          if ((prot & PROT_WRITE) && !(act->prot & PROT_WRITE)) {
+> -            if (gnt_ref(s, refs[0], prot) =3D=3D INVALID_GPA) {
+> +            if (act->mrs.readonly ||
+> +                gnt_ref(s, refs[0], prot) =3D=3D INVALID_GPA) {
+> +                errno =3D EINVAL;
+>                  return NULL;
+>              }
+>              act->prot |=3D PROT_WRITE;
+> @@ -376,12 +378,19 @@ static void *xen_be_gnttab_map_refs(struct xengntde=
+v_handle *xgt,
+>              return NULL;
+>          }
+>=20=20
+> +        /*
+> +         * Keep the map_track[] count balanced with the gnt_unref() in t=
+he
+> +         * failure path below, which asserts that it never underflows.
+> +         */
+> +        s->map_track[refs[0]]++;
+> +
+>          act =3D g_new0(struct active_ref, 1);
+>          act->prot =3D prot;
+>          act->refcnt =3D 1;
+>          act->mrs =3D memory_region_find(get_system_memory(), gpa, XEN_PA=
+GE_SIZE);
+>=20=20
+>          if (act->mrs.mr &&
+> +            !(act->mrs.readonly && (prot & PROT_WRITE)) &&
+>              !int128_lt(act->mrs.size, int128_make64(XEN_PAGE_SIZE)) &&
+>              memory_region_get_ram_addr(act->mrs.mr) !=3D RAM_ADDR_INVALI=
+D) {
+>              act->virtaddr =3D qemu_map_ram_ptr(act->mrs.mr->ram_block,
+> @@ -394,7 +403,6 @@ static void *xen_be_gnttab_map_refs(struct xengntdev_=
+handle *xgt,
+>              return NULL;
+>          }
+>=20=20
+> -        s->map_track[refs[0]]++;
+>          g_hash_table_insert(xgt->active_maps, GINT_TO_POINTER(refs[0]), =
+act);
+>      }
+
+--=20
+Alex Benn=C3=A9e
+Virtualisation Tech Lead @ Linaro
 
