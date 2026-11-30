@@ -1,78 +1,114 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5F37606A320
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 15:25:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79ED7606A320
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 15:27:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fel.cvut.cz header.i=@fel.cvut.cz header.a=rsa-sha256 header.s=felmail header.b=iuL8cnUG
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YTqmdodl
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xY3Fn-0002yJ-Rc; Mon, 30 Nov 2026 10:25:19 -0500
+	id 1xY3Hq-0004Rt-Sx; Mon, 30 Nov 2026 10:27:28 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pisa@fel.cvut.cz>) id 1xY3Fg-0002wc-Dn
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 10:25:13 -0500
-Received: from smtpx.feld.cvut.cz ([147.32.210.153] helo=smtpx.fel.cvut.cz)
- by eggs.gnu.org with esmtps (TLS1.2:DHE_RSA_CHACHA20_POLY1305:256)
- (Exim 4.90_1) (envelope-from <pisa@fel.cvut.cz>) id 1xY3Fc-0001fe-73
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 10:25:11 -0500
-Received: from localhost (unknown [192.168.200.27])
- by smtpx.fel.cvut.cz (Postfix) with ESMTP id 3009523036;
- Mon, 30 Nov 2026 16:25:03 +0100 (CET)
-X-Virus-Scanned: IMAP STYX AMAVIS
-Received: from smtpx.fel.cvut.cz ([192.168.200.2])
- by localhost (cerokez-250.feld.cvut.cz [192.168.200.27]) (amavis, port 10060)
- with ESMTP id HcOFn85XObbU; Mon, 30 Nov 2026 16:25:01 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fel.cvut.cz;
- s=felmail; t=1796052141;
- bh=fFYnzhCgaRW/PsSc67VCeLMGw1MqjNcncLIRgAssEvw=;
- h=From:To:Subject:Date:Cc:References:In-Reply-To:From;
- b=iuL8cnUGoWJ2gOiP6BB3L/iJUm7fVDOni9jVrm29FKL98Vk+qsbZyZJWWyTl8yz5b
- ZJvuh2EHmcW+0ceo7kQvWnmzDJ+2Wp2a82vJPiRjbH2osUm2TZmixz9n8qEip4s/xe
- rhlnxK70WGC9zFkxKVN4tx2P9APJ9oCeV6+wrribcRYXnwE3jYZaNoaai0sB3HnNjy
- u24CKCayx2X1K1dEa+s1ZrFq4e9/d2kpU8TaD03lNVj8F759Evc9gll1iaMwrG2nqM
- EKbTRbCWyGwNA6K3m/ZHpgXJoKEKtBZ0Owj4SxJknJSXt+OgZfrx/MNMqm2BVocct9
- gqqeXeknJoxuQ==
-Received: from baree.pikron.com (static-84-242-78-234.bb.vodafone.cz
- [84.242.78.234])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested) (Authenticated sender: pisa)
- by smtpx.fel.cvut.cz (Postfix) with ESMTPSA id 2DFD123030;
- Mon, 30 Nov 2026 16:22:21 +0100 (CET)
-From: Pavel Pisa <pisa@fel.cvut.cz>
-To: qemu-devel@nongnu.org
-Subject: Re: [PATCH v2 2/2] tests/qtest: add SJA1000 receive FIFO coverage
-Date: Mon, 30 Nov 2026 16:22:20 +0100
-User-Agent: KMail/1.9.10
-Cc: Haseeb Ashraf <haseebashraf091@gmail.com>,
- Francisco Iglesias <francisco.iglesias@amd.com>,
- Vikram Garhwal <vgarhw@gmail.com>,
- Haseeb Ashraf <haseeb.ashraf@siemens.com>, Fabiano Rosas <farosas@suse.de>,
- Laurent Vivier <lvivier@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
- "Philippe =?utf-8?q?Mathieu-Daud=C3=A9?=" <philmd@oss.qualcomm.com>
-References: <20261125083350.331457-1-haseebashraf091@gmail.com>
- <20261125110202.471181-1-haseebashraf091@gmail.com>
- <20261125110202.471181-3-haseebashraf091@gmail.com>
-In-Reply-To: <20261125110202.471181-3-haseebashraf091@gmail.com>
-X-KMail-QuotePrefix: > 
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xY3Hl-0004Oe-Nz
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 10:27:22 -0500
+Received: from mail-ej1-x62d.google.com ([2a00:1450:4864:20::62d])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xY3Hj-0008WB-5u
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 10:27:21 -0500
+Received: by mail-ej1-x62d.google.com with SMTP id
+ a640c23a62f3a-c5118deebcfso1594302866b.1
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 07:27:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796052437; cv=none;
+ d=google.com; s=arc-20260327;
+ b=b9B5UiuyIdYurkz0GvYQWisHPCqzLUQF7MM2BYAFPBxE0kDfFT3WwpYeomz95CukbD
+ rNaKmV3ExLbBeZB745RZ9HkBLcbJFgudZMFNXJr+vumDUq8q8r8Wg74NN49m+8xxjnl6
+ Fwjqo4y1r0az4yQGS8wnlBMcyKh/f0IbzIHhFIgLJxQrfpgByCpPUn/AsFwAAptNFBX1
+ MYy3Wq4AwyB34J0OoV7nSRGRMqU7nDfXeMRjnYgeIRIzZhCwx0C+/Vl3zbaI1Dk8cRhZ
+ QiUEuCFW4o+g3cgbKWbqCJgwoTVIBfl0stG70opIgRlm+TdxFxXD8HxxuA7O6DXi4h4P
+ Uimw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=yOcaV12ZJDjI1YHFREys5tL43y/0tPqzPhci2xQ3U6g=;
+ fh=szdMIJLLlgy3QUOjbBxuD2nnSSPzkHPxPAK8AkpOlmY=;
+ b=LIFyS+51eQ8mmgFlSd6Kv5xYLNyrHO8+RIrrLcckM1MW2eDsFYKbABblheeoJdIDwn
+ UnutWB/5Ts4qtwAEtA+MK1XISpv1C3DaNhGAw480kt5ev8Wb0oYOpxghgTkfBg4z6Utk
+ W3/C3CbLA8hLRqZYiaqCFhqYb8D5fTGHEKKx3xxOU9zUAVFEYA008G5JY22oGE0MSe3u
+ IKoT1O6PltICEOiFHJ0JHAZeL5GkvB/LqXrVYRNtNTfkYkEab21Fi2qILI0lKsLi7CVr
+ 2hmheMWLiAkpcq3q9B81PlVypGUQMRjs7SqldMvt/dLoh5EfShkzdytygJC24Dln4Eeg
+ nz5g==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796052437; x=1796657237; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=yOcaV12ZJDjI1YHFREys5tL43y/0tPqzPhci2xQ3U6g=;
+ b=YTqmdodlRHIqFlZxMN9kegnwHlQDNL76lpArSx0fwxnpWOeMUdATvH/zc6dCM2kayz
+ B37bB1KoS8A5PgwTZkRwrvkFP7RDx9+LX4mcBNdqqVKz1+N3VcZx/somuy6x6mIgygYR
+ eGyJYlU64AIJwXCiuhTG4DckzBWpoEELjUyqtrCHnANXMzMU2TB7e2ZfmxeviK58+S7U
+ 4Fc4nynD6XDfRllrnaQ0pqPyqwIpf8UfBbBULLybHWCFo+LCnsqXqi2eDskPZS/u9ZAP
+ GDz5Up4KBG0Yz5sx8Fh250hlIcws8VT+KUTYgqNCYpbrrqW6lar6wFEq0SIGGbqEIPXZ
+ 3FjQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796052437; x=1796657237;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=yOcaV12ZJDjI1YHFREys5tL43y/0tPqzPhci2xQ3U6g=;
+ b=iIXllNH8yVFRq5+Y6ANKGAaj9/kqtUOHNJn+RSjYxtrfFpD1gYk/uLgANs/XQkNfGE
+ Japtb0g2Opt8Gk8scG+1hMRqChUNqHAfGQuFCkYiongYlMxRj4rg4ysuDxHL+cKcX2QG
+ TvK65ij8swaUL2i4KqgXIrwiN8qUcmwMmWBT/YGMl4dhJN4i2abEqZKXTSFODwPIKUDf
+ aSCSlQ1/T3hj3RZhXUW1twrMDa+XvGY/ZnFmdhK8+94PdT5aTChPqrixlfoUKNp69I/+
+ TDjsJsWfdbplhkdvpRP9X3R0OazUuWPCtStpzxEJOmLwowXTHYD3Ng9p6IFEsw4xrRhC
+ QvIA==
+X-Gm-Message-State: APuU4Z/d4iRnLbBFdstIq0/2UArMj/UN2wu8a3yLb+ZSrEFQp9XyLHMs
+ r9oru+DWxz/4rKJWUitCHdbMzYJioRjJs6oC0bhCbIaBTSvyssljgv551TcrQkt3jr6KG7GJtkd
+ pRKVucvabBCvd/cIBJGlyDgkCxa7G+sk=
+X-Gm-Gg: AZFdTZcEkZ3eav2X0Fam1T6HPkx8wxm/5PhBWa6z0D5U+1u6LiEtmgrCbtA8UcpgrVz
+ 4LWyWn+Uo9Y5Ou3ApfuDudW0aTjW6IHpuixMsWdUH4M+IlWAbK4oU5GaHzSyrxntuwbLr5KUHF+
+ YRhCi1mFDhuTa45cF9vNNjXZf8vh/NswZUnngsfP9iaihCW4DNuO52jXcZ6QGq+eIuXte8WrRPH
+ IUjrLlmvT7HWE75oVDVxIJcsE0FDMrApJhyUBi5r4bwlZwY+wV3RyyIqycR2PhgoXdOe1x7X8VY
+ zhBFBKoSXx6UN5Jepgy1ngmsjwQgu41sVaUoP8yP7leVrZ0OsYfVY1HKXXTGfcSBXgAM8Egvd/I
+ CMc8gQn/iXs7p9l5LfgluOJWk1qnpdosAqZ6E6B9wn4famjpsswEceFSHgG9ocFUXoMn8XAxE6c
+ Cd5T4C/hsHhw==
+X-Received: by 2002:a17:907:6091:b0:c51:51f7:c9e3 with SMTP id
+ a640c23a62f3a-c5151f7fd77mr2304515266b.34.1796052436690; Mon, 30 Nov 2026
+ 07:27:16 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: Text/Plain;
-  charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <202611301622.20343.pisa@fel.cvut.cz>
-Received-SPF: pass client-ip=147.32.210.153; envelope-from=pisa@fel.cvut.cz;
- helo=smtpx.fel.cvut.cz
-X-Spam_score_int: -59
-X-Spam_score: -6.0
-X-Spam_bar: ------
-X-Spam_report: (-6.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, NICE_REPLY_A=-1.724,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+References: <20261130-ppc-resettable-v1-0-dc9f7fe881e4@gmail.com>
+ <882a09bc-e39b-deee-53d2-6298dc0fcb87@eik.bme.hu>
+In-Reply-To: <882a09bc-e39b-deee-53d2-6298dc0fcb87@eik.bme.hu>
+From: Alejandro Lucero <aleszlucero@gmail.com>
+Date: Mon, 30 Nov 2026 09:27:04 -0600
+X-Gm-Features: Aa3M54rx_yBDKuOq1pJgHB86U0H537mg4-0nuXqGmwTr-TkNbJyQ-NrfgseKnZU
+Message-ID: <CAHDi9tp9OzVfsZ=cLM-=zN1v+LUyDY-gBPOWs5ObNAwk-ykxuw@mail.gmail.com>
+Subject: Re: [PATCH 0/8] hw/ppc: Convert remaining PPC devices to Resettable
+ interface
+To: BALATON Zoltan <balaton@eik.bme.hu>
+Cc: qemu-devel@nongnu.org, Nicholas Piggin <npiggin@gmail.com>, 
+ Aditya Gupta <adityag@linux.ibm.com>, Glenn Miles <milesg@linux.ibm.com>, 
+ Harsh Prateek Bora <harshpb@linux.ibm.com>, qemu-ppc@nongnu.org, 
+ Bernhard Beschow <shentey@gmail.com>, Amit Machhiwal <amachhiw@linux.ibm.com>, 
+ Peter Maydell <peter.maydell@linaro.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2a00:1450:4864:20::62d;
+ envelope-from=aleszlucero@gmail.com; helo=mail-ej1-x62d.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -84,392 +120,85 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,NICE_REPLY_A,
-	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Dear Haseeb Ashraf,
+Hi Zoltan,
 
-thanks for adding of the tests.
+In docs/devel/reset.rst ("Converting devices to Resettable") and the
+doc comment in include/hw/core/qdev.h, device_class_set_legacy_reset()
+is explicitly marked as deprecated and intended only as a temporary
+compatibility wrapper while migrating existing devices to
+ResettableClass.
 
-On Wednesday 25 of November 2026 12:02:02 Haseeb Ashraf wrote:
-> From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
+The goal of converting the remaining devices is to eventually drop
+legacy_reset and do_legacy_reset() from DeviceClass once no callers
+remain in the tree, leaving a single consistent reset mechanism across
+all devices.
+
+Regards,
+Alejandro
+
+El lun, 30 nov 2026 a la(s) 9:14=E2=80=AFa.m., BALATON Zoltan
+(balaton@eik.bme.hu) escribi=C3=B3:
 >
-> Exercise RTR followed by data frames in PeliCAN standard and extended
-> formats and in BasicCAN mode, plus hardware and software reset
-> recovery.  The cases detect FIFO misalignment caused by storing
-> nonexistent RTR payload bytes, and stale receive write pointers across
-> reset.
+> On Mon, 30 Nov 2026, Oscar Alejandro S=C3=A1nchez Lucero wrote:
+> > This series converts the remaining PowerPC device models in hw/ppc/
+> > (pnv_psi, ppc4xx_devs, ppc4xx_sdram, ppce500_spin, spapr_cpu_core,
+> > spapr_iommu, spapr_pci, and spapr_vio) from the deprecated
+> > device_class_set_legacy_reset() to the three-phase ResettableClass
+> > interface.
 >
-> Signed-off-by: Haseeb Ashraf <haseeb.ashraf@siemens.com>
-
-Tested-by: Pavel Pisa <pisa@fel.cvut.cz>
-Acked-by: Pavel Pisa <pisa@fel.cvut.cz>
-
-In general I agree that tests should be added and proposed code
-checks for possible regressions. But on the other hand, when
-CAN subsystem model is extended to emulate message bus traversal
-time then these tests would fail because they expect that
-frame is available imediately on the receiving side.
-
-So I would propose to add at least some warning into the
-code locations which would need to be updated when the
-emulation is enhanced to behave more close to the real device.
-In a longer time it would be ideal to add there some solution
-to wait for TX or RX interrupts (with some timeout) before
-state testing. I have not checked how is that done in QEMU
-tests yet. The problematic place marked inline
-
-I have send similar remark to the Yashaswin Sharma Puranik's
-patch with testing for CTU CAN FD
-
-[PATCH v3 2/2] tests/qtest: add a test for the CTU CAN FD PCI device
-
-Side note, I need to do something with my e-mail listing in
-the MAINTAINERS because delivery to pisa@cmp.felk.cvut.cz
-is unreliable and the university proposed account pisa@fel.cvut.cz
-will be switched to Microsoft Exchange forcibly soon most probably.
-I have only my company address ppisa@pikron.com under my control
-so may it be that I declare to our dean and rector that the forced
-enforce use of Microsoft Exchange is a major obstacle to my work
-and participation in open projects, and therefore I will continue
-to conduct my activities, with which I want to promote our university,
-through my company mailbox. I am not paid was never paid for my
-QEMU work by our university if I do not account that the related
-theses supervision is relate to my university teaching contract.
-But I work on it mostly in my personal time, I have only partial
-contract at the university and for example Mondays are not on
-my university contract schedule during winter term.
-
-> ---
->  MAINTAINERS                   |   1 +
->  tests/qtest/kvaser-pci-test.c | 258 ++++++++++++++++++++++++++++++++++
->  tests/qtest/meson.build       |   1 +
->  3 files changed, 258 insertions(+)
->  create mode 100644 tests/qtest/kvaser-pci-test.c
+> How is this different than what do_legacy_reset does calling a single
+> reset function at hold phase? While device_class_set_legacy_reset is
+> called legacy it does not mean it's deprecated for simple devices which
+> does not need multi-phase reset. Is there anything that this conversion i=
+s
+> needed for that cannot be done in do_legacy_reset keeping
+> device_class_set_legacy_reset as a convenience function for devices that
+> don't need multi-phase reset and avoid all this churn? If you're bothered
+> by the name it could be renamed to device_class_set_simple_reset or
+> device_class_set_reset_hold but that probably isn't worth the churn
+> either.
 >
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 40bf63651c..31b8d06a1a 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -3117,6 +3117,7 @@ F: net/can/*
->  F: hw/net/can/*
->  F: include/net/can_*.h
->  F: docs/system/devices/can.rst
-> +F: tests/qtest/kvaser-pci-test.c
+> Regards,
+> BALATON Zoltan
 >
->  OpenPIC interrupt controller
->  M: Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>
-> diff --git a/tests/qtest/kvaser-pci-test.c b/tests/qtest/kvaser-pci-test.c
-> new file mode 100644
-> index 0000000000..a29b64c361
-> --- /dev/null
-> +++ b/tests/qtest/kvaser-pci-test.c
-> @@ -0,0 +1,258 @@
-> +/*
-> + * Kvaser PCI SJA1000 receive FIFO tests
-> + *
-> + * SPDX-License-Identifier: GPL-2.0-or-later
-> + */
-> +
-> +#include "qemu/osdep.h"
-> +#include "libqtest.h"
-> +#include "libqos/pci.h"
-> +#include "libqos/pci-pc.h"
-> +
-> +typedef struct {
-> +    QPCIDevice *dev;
-> +    QPCIBar bar;
-> +} Controller;
-> +
-> +static void write_reg(Controller *c, unsigned reg, uint8_t value)
-> +{
-> +    qpci_io_writeb(c->dev, c->bar, reg, value);
-> +}
-> +
-> +static uint8_t read_reg(Controller *c, unsigned reg)
-> +{
-> +    return qpci_io_readb(c->dev, c->bar, reg);
-> +}
-> +
-> +static void map_controller(Controller *c, QPCIBus *bus, int slot)
-> +{
-> +    c->dev = qpci_device_find(bus, QPCI_DEVFN(slot, 0));
-> +    g_assert_nonnull(c->dev);
-> +    qpci_device_enable(c->dev);
-> +    c->bar = qpci_iomap(c->dev, 1, NULL);
-> +}
-> +
-> +static void setup_controller(Controller *c, QPCIBus *bus, int slot)
-> +{
-> +    map_controller(c, bus, slot);
-> +    write_reg(c, 31, 0x80);
-> +    write_reg(c, 0, 0x09);
-> +    for (int i = 20; i < 24; ++i) {
-> +        write_reg(c, i, 0xff);
-> +    }
-> +    write_reg(c, 0, 0x08);
-> +}
-> +
-> +static void setup_basic_controller(Controller *c, QPCIBus *bus, int slot)
-> +{
-> +    map_controller(c, bus, slot);
-> +    write_reg(c, 31, 0);
-> +    write_reg(c, 0, 0x01);
-> +    write_reg(c, 4, 0);
-> +    write_reg(c, 5, 0xff);
-> +    write_reg(c, 0, 0);
-> +}
-> +
-> +static void send_frame(Controller *c, bool extended, bool rtr,
-> +                       unsigned dlc, uint32_t id)
-> +{
-> +    unsigned data_reg;
-> +
-> +    write_reg(c, 16, (extended ? 0x80 : 0) | (rtr ? 0x40 : 0) | dlc);
-> +    if (extended) {
-> +        write_reg(c, 17, id >> 21);
-> +        write_reg(c, 18, id >> 13);
-> +        write_reg(c, 19, id >> 5);
-> +        write_reg(c, 20, id << 3);
-> +        data_reg = 21;
-> +    } else {
-> +        write_reg(c, 17, id >> 3);
-> +        write_reg(c, 18, id << 5);
-> +        data_reg = 19;
-> +    }
-> +    for (unsigned i = 0; i < dlc; ++i) {
-> +        write_reg(c, data_reg + i, 0xa0 + i);
-> +    }
-> +    write_reg(c, 1, 0x01);
-> +}
-> +
-> +static void expect_frame(Controller *c, bool extended, bool rtr,
-> +                         unsigned dlc, uint32_t id)
-> +{
-> +    uint32_t actual_id;
-> +    unsigned data_reg;
-> +
-
-There should be at least remark that the test counts with
-simplified model which does not notice that message is for
-some time in transit on the bus.
-
-The ideal solution in a future is to add there some
-code which would run QEMU time advance and processing
-and wait till the message is ready in a input buffer
-with some timeout when the code fails.
-
-> +    g_assert_cmphex(read_reg(c, 2) & 1, ==, 1);
-> +    g_assert_cmphex(read_reg(c, 16), ==,
-> +                    (extended ? 0x80 : 0) | (rtr ? 0x40 : 0) | dlc);
-> +    if (extended) {
-> +        actual_id = (uint32_t)read_reg(c, 17) << 21 |
-> +                    (uint32_t)read_reg(c, 18) << 13 |
-> +                    (uint32_t)read_reg(c, 19) << 5 |
-> +                    read_reg(c, 20) >> 3;
-> +        data_reg = 21;
-> +    } else {
-> +        actual_id = (uint32_t)read_reg(c, 17) << 3 | read_reg(c, 18) >> 5;
-> +        data_reg = 19;
-> +    }
-> +    g_assert_cmphex(actual_id, ==, id);
-> +    if (!rtr) {
-> +        for (unsigned i = 0; i < dlc; ++i) {
-> +            g_assert_cmphex(read_reg(c, data_reg + i), ==, 0xa0 + i);
-> +        }
-> +    }
-> +    write_reg(c, 1, 0x04);
-> +}
-> +
-> +static void send_basic_frame(Controller *c, bool rtr, unsigned dlc,
-> +                             uint32_t id)
-> +{
-> +    write_reg(c, 10, id >> 3);
-> +    write_reg(c, 11, (id << 5) | (rtr ? 0x10 : 0) | dlc);
-> +    for (unsigned i = 0; i < dlc; ++i) {
-> +        write_reg(c, 12 + i, 0xa0 + i);
-> +    }
-> +    write_reg(c, 1, 0x01);
-> +}
-> +
-> +static void expect_basic_frame(Controller *c, bool rtr, unsigned dlc,
-> +                               uint32_t id)
-> +{
-> +    g_assert_cmphex(read_reg(c, 2) & 1, ==, 1);
-> +    g_assert_cmphex(read_reg(c, 21) & 0x1f, ==, (rtr ? 0x10 : 0) | dlc);
-> +    g_assert_cmphex((uint32_t)read_reg(c, 20) << 3 |
-> +                    read_reg(c, 21) >> 5, ==, id);
-> +    if (!rtr) {
-> +        for (unsigned i = 0; i < dlc; ++i) {
-> +            g_assert_cmphex(read_reg(c, 22 + i), ==, 0xa0 + i);
-> +        }
-> +    }
-> +    write_reg(c, 1, 0x04);
-> +}
-> +
-> +static void test_rtr_fifo(void)
-> +{
-> +    QTestState *qts = qtest_init("-machine pc -nodefaults "
-> +                                 "-object can-bus,id=can0 "
-> +                                 "-device kvaser_pci,canbus=can0,addr=04.0
-> " +                                 "-device
-> kvaser_pci,canbus=can0,addr=05.0"); +    QPCIBus *bus = qpci_new_pc(qts,
-> NULL);
-> +    Controller tx, rx;
-> +
-> +    setup_controller(&tx, bus, 4);
-> +    setup_controller(&rx, bus, 5);
-> +    for (int extended = 0; extended <= 1; ++extended) {
-> +        for (unsigned dlc = 0; dlc <= 8; ++dlc) {
-> +            uint32_t id = extended ? 0x1abcdeff : 0x5e1;
-> +            uint32_t data_id = extended ? 0x1abcdef0 : 0x5e2;
-> +
-> +            send_frame(&tx, extended, true, dlc, id);
-> +            send_frame(&tx, extended, false, 8, data_id);
-> +            expect_frame(&rx, extended, true, dlc, id);
-> +            expect_frame(&rx, extended, false, 8, data_id);
-> +            g_assert_cmphex(read_reg(&rx, 2) & 1, ==, 0);
-> +        }
-> +    }
-> +    g_free(tx.dev);
-> +    g_free(rx.dev);
-> +    qpci_free_pc(bus);
-> +    qtest_quit(qts);
-> +}
-> +
-> +static void test_reset_fifo(void)
-> +{
-> +    QTestState *qts = qtest_init("-machine pc -nodefaults "
-> +                                 "-object can-bus,id=can0 "
-> +                                 "-device kvaser_pci,canbus=can0,addr=04.0
-> " +                                 "-device
-> kvaser_pci,canbus=can0,addr=05.0"); +    QPCIBus *bus = qpci_new_pc(qts,
-> NULL);
-> +    Controller tx, rx;
-> +
-> +    setup_controller(&tx, bus, 4);
-> +    setup_controller(&rx, bus, 5);
-> +    send_frame(&tx, false, false, 8, 0x5e2);
-> +    expect_frame(&rx, false, false, 8, 0x5e2);
-> +    qpci_iounmap(tx.dev, tx.bar);
-> +    qpci_iounmap(rx.dev, rx.bar);
-> +    g_free(tx.dev);
-> +    g_free(rx.dev);
-> +    qpci_free_pc(bus);
-> +
-> +    qtest_system_reset(qts);
-> +    bus = qpci_new_pc(qts, NULL);
-> +    setup_controller(&tx, bus, 4);
-> +    setup_controller(&rx, bus, 5);
-> +    send_frame(&tx, false, false, 8, 0x5e3);
-> +    expect_frame(&rx, false, false, 8, 0x5e3);
-> +    g_free(tx.dev);
-> +    g_free(rx.dev);
-> +    qpci_free_pc(bus);
-> +    qtest_quit(qts);
-> +}
-> +
-> +static void test_basiccan_rtr_fifo(void)
-> +{
-> +    QTestState *qts = qtest_init("-machine pc -nodefaults "
-> +                                 "-object can-bus,id=can0 "
-> +                                 "-device kvaser_pci,canbus=can0,addr=04.0
-> " +                                 "-device
-> kvaser_pci,canbus=can0,addr=05.0"); +    QPCIBus *bus = qpci_new_pc(qts,
-> NULL);
-> +    Controller tx, rx;
-> +
-> +    setup_basic_controller(&tx, bus, 4);
-> +    setup_basic_controller(&rx, bus, 5);
-> +    for (unsigned dlc = 0; dlc <= 8; ++dlc) {
-> +        send_basic_frame(&tx, true, dlc, 0x5e1);
-> +        send_basic_frame(&tx, false, 8, 0x5e2);
-> +        expect_basic_frame(&rx, true, dlc, 0x5e1);
-> +        expect_basic_frame(&rx, false, 8, 0x5e2);
-> +        g_assert_cmphex(read_reg(&rx, 2) & 1, ==, 0);
-> +    }
-> +    g_free(tx.dev);
-> +    g_free(rx.dev);
-> +    qpci_free_pc(bus);
-> +    qtest_quit(qts);
-> +}
-> +
-> +static void test_software_reset_fifo(void)
-> +{
-> +    QTestState *qts = qtest_init("-machine pc -nodefaults "
-> +                                 "-object can-bus,id=can0 "
-> +                                 "-device kvaser_pci,canbus=can0,addr=04.0
-> " +                                 "-device
-> kvaser_pci,canbus=can0,addr=05.0"); +    QPCIBus *bus = qpci_new_pc(qts,
-> NULL);
-> +    Controller tx, rx;
-> +
-> +    setup_controller(&tx, bus, 4);
-> +    map_controller(&rx, bus, 5);
-> +    write_reg(&rx, 5, 0xff);
-> +    write_reg(&rx, 0, 0);
-> +
-> +    send_frame(&tx, false, false, 1, 0x5e2);
-> +    g_assert_cmphex(read_reg(&rx, 2) & 1, ==, 1);
-> +    g_assert_cmphex(read_reg(&rx, 20), ==, 0x5e2 >> 3);
-> +    write_reg(&rx, 1, 0x04);
-> +
-> +    write_reg(&rx, 0, 0);
-> +    send_frame(&tx, false, false, 1, 0x123);
-> +    g_assert_cmphex(read_reg(&rx, 2) & 1, ==, 1);
-> +    g_assert_cmphex(read_reg(&rx, 20), ==, 0x123 >> 3);
-> +    g_assert_cmphex(read_reg(&rx, 21), ==, ((0x123 << 5) & 0xe0) | 1);
-> +    g_assert_cmphex(read_reg(&rx, 22), ==, 0xa0);
-> +    write_reg(&rx, 1, 0x04);
-> +
-> +    g_free(tx.dev);
-> +    g_free(rx.dev);
-> +    qpci_free_pc(bus);
-> +    qtest_quit(qts);
-> +}
-> +
-> +int main(int argc, char **argv)
-> +{
-> +    g_test_init(&argc, &argv, NULL);
-> +    qtest_add_func("/kvaser-pci/rtr-fifo", test_rtr_fifo);
-> +    qtest_add_func("/kvaser-pci/basiccan-rtr-fifo",
-> test_basiccan_rtr_fifo); +    qtest_add_func("/kvaser-pci/reset-fifo",
-> test_reset_fifo);
-> +    qtest_add_func("/kvaser-pci/software-reset-fifo",
-> test_software_reset_fifo); +    return g_test_run();
-> +}
-> diff --git a/tests/qtest/meson.build b/tests/qtest/meson.build
-> index 6e2938d913..913ed17aca 100644
-> --- a/tests/qtest/meson.build
-> +++ b/tests/qtest/meson.build
-> @@ -59,6 +59,7 @@ qtests_filter = \
->  qtests_i386 = \
->    (slirp.found() ? ['pxe-test'] : []) + \
->    qtests_filter + \
-> +  (config_all_devices.has_key('CONFIG_CAN_PCI') ? ['kvaser-pci-test'] :
-> []) + \ (config_all_devices.has_key('CONFIG_ACPI_VMGENID') ?
-> ['vmgenid-test'] : []) +             \
-> (config_all_devices.has_key('CONFIG_AHCI_ICH9') and have_tools ?
-> ['ahci-test'] : []) +    \ (config_all_devices.has_key('CONFIG_AHCI_ICH9')
-> ? ['tco-test'] : []) +                    \
-
-
--- 
-                Pavel Pisa
-    phone:      +420 603531357
-    e-mail:     pisa@cmp.felk.cvut.cz
-    Department of Control Engineering FEE CVUT
-    Karlovo namesti 13, 121 35, Prague 2
-    university: http://control.fel.cvut.cz/
-    personal:   http://cmp.felk.cvut.cz/~pisa
-    social:     https://social.kernel.org/ppisa
-    projects:   https://www.openhub.net/accounts/ppisa
-    CAN related:http://canbus.pages.fel.cvut.cz/
-    RISC-V education: https://comparch.edu.cvut.cz/
-    Open Technologies Research Education and Exchange Services
-    https://gitlab.fel.cvut.cz/otrees/org/-/wikis/home
+> > Signed-off-by: Oscar Alejandro S=C3=A1nchez Lucero <aleszlucero@gmail.c=
+om>
+> > ---
+> > Oscar Alejandro S=C3=A1nchez Lucero (8):
+> >      hw/ppc/pnv_psi: Convert to Resettable interface
+> >      hw/ppc/ppc4xx_devs: Convert to Resettable interface
+> >      hw/ppc/ppc4xx_sdram: Convert to Resettable interface
+> >      hw/ppc/ppce500_spin: Convert to Resettable interface
+> >      hw/ppc/spapr_cpu_core: Convert to Resettable interface
+> >      hw/ppc/spapr_iommu: Convert to Resettable interface
+> >      hw/ppc/spapr_pci: Convert to Resettable interface
+> >      hw/ppc/spapr_vio: Convert to Resettable interface
+> >
+> > hw/ppc/pnv_psi.c        | 24 +++++++++++++++++-------
+> > hw/ppc/ppc4xx_devs.c    | 27 +++++++++++++++++----------
+> > hw/ppc/ppc4xx_sdram.c   | 17 +++++++++++------
+> > hw/ppc/ppce500_spin.c   |  9 +++++----
+> > hw/ppc/spapr_cpu_core.c | 13 ++++++++-----
+> > hw/ppc/spapr_iommu.c    |  8 +++++---
+> > hw/ppc/spapr_pci.c      | 14 ++++++++------
+> > hw/ppc/spapr_vio.c      |  8 +++++---
+> > 8 files changed, 76 insertions(+), 44 deletions(-)
+> > ---
+> > base-commit: 9751c62358073580cbf330a4df22077a7c6a407c
+> > change-id: 20261130-ppc-resettable-d073d385443e
+> >
+> > Best regards,
+> > --
+> > Oscar Alejandro S=C3=A1nchez Lucero <aleszlucero@gmail.com>
+> >
+> >
+> >
 
