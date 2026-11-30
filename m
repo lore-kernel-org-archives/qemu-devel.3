@@ -1,41 +1,41 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02E00606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9700A606A335
 	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 14:37:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=EiaofOfs
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=OHZwsqmH
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xY2V1-0007qX-Fb; Mon, 30 Nov 2026 09:36:59 -0500
+	id 1xY2VG-0007xd-Hh; Mon, 30 Nov 2026 09:37:20 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from
- <BATV+51eb82882c79c9fb32be+8499+infradead.org+dwmw2@casper.srs.infradead.org>)
- id 1xY2Ux-0007oX-LZ
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 09:36:55 -0500
-Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
+ <BATV+edd8258456c3bd37dafc+8499+infradead.org+dwmw2@desiato.srs.infradead.org>)
+ id 1xY2V1-0007qL-1y
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 09:36:59 -0500
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from
- <BATV+51eb82882c79c9fb32be+8499+infradead.org+dwmw2@casper.srs.infradead.org>)
- id 1xY2Uq-0005sc-NI
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 09:36:54 -0500
+ <BATV+edd8258456c3bd37dafc+8499+infradead.org+dwmw2@desiato.srs.infradead.org>)
+ id 1xY2Uw-0006oh-GV
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 09:36:58 -0500
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=infradead.org; s=casper.20170209; h=Sender:Content-Transfer-Encoding:
+ d=infradead.org; s=desiato.20200630; h=Sender:Content-Transfer-Encoding:
  MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
  Reply-To:Content-Type:Content-ID:Content-Description;
- bh=HcAM11BHZqZ3uJjECdnZOZ/0SIBZ7f1TMrb4uFvFcBQ=; b=EiaofOfsuhdaDl7EcRExoKt1hW
- 9vFq4BMR5cUsj0zkFE4bPnx7ghriMHDBxnOUxiVXyq6gchymOiNwZ9mGmuwFlFW6UqQ+wN4866tVv
- cqTqlr5W/CPzMsVZcwpQoz0EHFaG57GF9OIFGi/D//JfvYsdV7HOXVysd/P2YX1AuAeXxsUgROb0k
- nFTymm/i0dx9/pazdSM4i8jhahAc5lLbI51n5aS+KLYQzT55Shp6Ufoss7dhpBx51zZ3hlB5klQd+
- 4Vlce9+5NfHBj/jxbpJU6NLzfqW25PDl9naiTq4gMJcv4FRVzN+6Qb2NMXduuTKvryt7459hyDj5Q
- E8ngOmPw==;
+ bh=f02oDf66pI28bXpIbA4slSAZtBBqkmwHwiOSH0kKTzE=; b=OHZwsqmH4SNQxmieNcghVUTkOz
+ 604nhZPefU1dl64oUv8S7m195ibOibGJSCG77/wy71Nh5g+tTAxgCs0PRTJCzCTyOD/sXpEmPfWmj
+ Zlu2cKlZX+34adb+knfJ5q6xYvlRnNrBNDFJm8Gzp1r/PA+VPG28NxKuzULy7Tkw6WXoVm50YHPIV
+ M56VxS5tSzld/PZejjz0Fiu9HJGO1y15R/aOzn3V/niXPII6u82N/xlnKJa+xAemstz9yR8cnjzd6
+ gG+Y/KB5kfy1WFNrFfFLRa0WSTrzTqWz9ySLn2DjhTuEiVdDCbE2wb2XCuqxVA+F4FmXzKpC6fefr
+ QMjnQANQ==;
 Received: from [2001:8b0:10b:1::425] (helo=i7.infradead.org)
- by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
- id 1xY2UO-0000000EoL7-2O1w; Mon, 30 Nov 2026 14:36:20 +0000
+ by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+ id 1xY2UQ-0000000A0xJ-3R2a; Mon, 30 Nov 2026 14:36:41 +0000
 Received: from dwoodhou by i7.infradead.org with local (Exim 4.99.5 #2 (Red
- Hat Linux)) id 1xY2UO-00000000v65-1bCD;
+ Hat Linux)) id 1xY2UO-00000000v5Y-0ZLe;
  Mon, 30 Nov 2026 14:36:20 +0000
 From: David Woodhouse <dwmw2@infradead.org>
 To: qemu-devel@nongnu.org
@@ -54,10 +54,10 @@ Cc: xen-devel@lists.xenproject.org, kvm@vger.kernel.org,
  =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
  Hui Peng <benquike@gmail.com>, Mark Syms <mark.syms@citrix.com>,
  Feifan Qian <bea1e@proton.me>, David Woodhouse <dwmw@amazon.co.uk>
-Subject: [PULL 14/21] hw/9pfs/xen-9p-backend: Use validated snapshot for
- request iovecs
-Date: Mon, 30 Nov 2026 14:36:12 +0000
-Message-ID: <20261130143619.219423-15-dwmw2@infradead.org>
+Subject: [PULL 06/21] hw/xen: Validate grant copy segments against the page
+ size
+Date: Mon, 30 Nov 2026 14:36:04 +0000
+Message-ID: <20261130143619.219423-7-dwmw2@infradead.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261130143619.219423-1-dwmw2@infradead.org>
 References: <20261130143619.219423-1-dwmw2@infradead.org>
@@ -65,10 +65,10 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by
- casper.infradead.org. See http://www.infradead.org/rpr.html
-Received-SPF: none client-ip=2001:8b0:10b:1236::1;
- envelope-from=BATV+51eb82882c79c9fb32be+8499+infradead.org+dwmw2@casper.srs.infradead.org;
- helo=casper.infradead.org
+ desiato.infradead.org. See http://www.infradead.org/rpr.html
+Received-SPF: none client-ip=2001:8b0:10b:1:d65d:64ff:fe57:4e05;
+ envelope-from=BATV+edd8258456c3bd37dafc+8499+infradead.org+dwmw2@desiato.srs.infradead.org;
+ helo=desiato.infradead.org
 X-Spam_score_int: -43
 X-Spam_score: -4.4
 X-Spam_bar: ----
@@ -97,81 +97,65 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: David Woodhouse <dwmw@amazon.co.uk>
 
-xen_9pfs_out_sg() re-read the consumer index from the shared ring page
-when building the request iovecs, so with an index the validation in
-xen_9pfs_receive() never saw, the iovecs can reach past the end of the
-ring mapping. Reconstruct the index from the out_cons/out_size snapshot
-taken at validation time, and split the iovecs purely against the ring
-size.
+Reject a grant copy segment whose offset and length reach beyond the
+granted page, matching Xen's GNTST_bad_copy_arg behaviour, in both the
+emulated gnttab backend and the libxengnttab fallback. The only current
+caller, xen-block, already bounds its segments to a single page.
 
-Fixes: CVE-2026-123072
-Fixes: 40a2389207fb ("xen/9pfs: implement in/out_iov_from_pdu and vmarshal/vunmarshal")
+Fixes: b08d88e30f06 ("hw/xen: Add emulated implementation of grant table operations")
+Fixes: c412ba47b2ec ("hw/xen: Add gnttab operations to allow redirection to internal emulation")
 Reported-by: Hui Peng <benquike@gmail.com>
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4523
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4525
 Reviewed-by: Paul Durrant <paul@xen.org>
 Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
 ---
- hw/9pfs/xen-9p-backend.c | 43 ++++++++++++++++++----------------------
- 1 file changed, 19 insertions(+), 24 deletions(-)
+ hw/i386/kvm/xen_gnttab.c | 10 ++++++++++
+ hw/xen/xen-operations.c  | 11 +++++++++++
+ 2 files changed, 21 insertions(+)
 
-diff --git a/hw/9pfs/xen-9p-backend.c b/hw/9pfs/xen-9p-backend.c
-index 06709d5408..22b2190b1b 100644
---- a/hw/9pfs/xen-9p-backend.c
-+++ b/hw/9pfs/xen-9p-backend.c
-@@ -105,34 +105,29 @@ static void xen_9pfs_out_sg(Xen9pfsRing *ring,
-                             int *num,
-                             uint32_t idx)
- {
--    RING_IDX cons, prod, masked_prod, masked_cons;
--
--    cons = ring->intf->out_cons;
--    prod = ring->intf->out_prod;
--    xen_rmb();
--    masked_prod = xen_9pfs_mask(prod, XEN_FLEX_RING_SIZE(ring->ring_order));
--    masked_cons = xen_9pfs_mask(cons, XEN_FLEX_RING_SIZE(ring->ring_order));
--
--    if (masked_cons < masked_prod) {
-+    RING_IDX cons, masked_cons;
-+    RING_IDX ring_size = XEN_FLEX_RING_SIZE(ring->ring_order);
+diff --git a/hw/i386/kvm/xen_gnttab.c b/hw/i386/kvm/xen_gnttab.c
+index 26d1febac4..6e0038b22f 100644
+--- a/hw/i386/kvm/xen_gnttab.c
++++ b/hw/i386/kvm/xen_gnttab.c
+@@ -473,6 +473,16 @@ static int xen_be_gnttab_copy(struct xengntdev_handle *xgt, bool to_domain,
+         void *page;
+         uint32_t ref = to_domain ? seg->dest.foreign.ref :
+             seg->source.foreign.ref;
++        off_t offset = to_domain ? seg->dest.foreign.offset :
++            seg->source.foreign.offset;
 +
-+    /*
-+     * Use the consumer index and request size snapshotted when the
-+     * request was validated in xen_9pfs_receive(). Do not re-read the
-+     * index from the shared page: the guest may have changed it since
-+     * validation, and out_size (bounded by the ring size at validation
-+     * time) could then reach past the end of the ring mapping.
-+     */
-+    cons = ring->out_cons - ring->out_size;
-+    masked_cons = xen_9pfs_mask(cons, ring_size);
-+
-+    if (ring->out_size <= ring_size - masked_cons) {
-         out_sg[0].iov_base = ring->ring.out + masked_cons;
-         out_sg[0].iov_len = ring->out_size;
-         *num = 1;
-     } else {
--        if (ring->out_size >
--            (XEN_FLEX_RING_SIZE(ring->ring_order) - masked_cons)) {
--            out_sg[0].iov_base = ring->ring.out + masked_cons;
--            out_sg[0].iov_len = XEN_FLEX_RING_SIZE(ring->ring_order) -
--                                masked_cons;
--            out_sg[1].iov_base = ring->ring.out;
--            out_sg[1].iov_len = ring->out_size -
--                                (XEN_FLEX_RING_SIZE(ring->ring_order) -
--                                 masked_cons);
--            *num = 2;
--        } else {
--            out_sg[0].iov_base = ring->ring.out + masked_cons;
--            out_sg[0].iov_len = ring->out_size;
--            *num = 1;
--        }
-+        out_sg[0].iov_base = ring->ring.out + masked_cons;
-+        out_sg[0].iov_len = ring_size - masked_cons;
-+        out_sg[1].iov_base = ring->ring.out;
-+        out_sg[1].iov_len = ring->out_size - (ring_size - masked_cons);
-+        *num = 2;
-     }
- }
++        if (offset < 0 || offset > XEN_PAGE_SIZE ||
++            seg->len > XEN_PAGE_SIZE - offset) {
++            if (errp) {
++                error_setg(errp, "grant copy segment out of page bounds");
++            }
++            return -EINVAL;
++        }
  
+         page = xen_be_gnttab_map_refs(xgt, 1, domid, &ref, prot);
+         if (!page) {
+diff --git a/hw/xen/xen-operations.c b/hw/xen/xen-operations.c
+index e00983ec44..bf0ec040bc 100644
+--- a/hw/xen/xen-operations.c
++++ b/hw/xen/xen-operations.c
+@@ -50,6 +50,17 @@ static int libxengnttab_fallback_grant_copy(xengnttab_handle *xgt,
+ 
+     for (i = 0; i < nr_segs; i++) {
+         XenGrantCopySegment *seg = &segs[i];
++        off_t offset = to_domain ? seg->dest.foreign.offset :
++            seg->source.foreign.offset;
++
++        if (offset < 0 || offset > XEN_PAGE_SIZE ||
++            seg->len > XEN_PAGE_SIZE - offset) {
++            if (errp) {
++                error_setg(errp, "grant copy segment out of page bounds");
++            }
++            rc = -EINVAL;
++            goto done;
++        }
+ 
+         refs[i] = to_domain ? seg->dest.foreign.ref :
+             seg->source.foreign.ref;
 -- 
 2.55.0
 
