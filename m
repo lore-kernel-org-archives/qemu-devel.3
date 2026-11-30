@@ -1,89 +1,89 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FFB7606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFE41606A32C
 	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 03:49:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lLoQBKoa
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e2iZY/eI
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xXsNF-0002B8-7d; Sun, 29 Nov 2026 22:48:17 -0500
+	id 1xXsNF-0002Bt-QI; Sun, 29 Nov 2026 22:48:19 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xXsN4-000290-66
- for qemu-devel@nongnu.org; Sun, 29 Nov 2026 22:48:06 -0500
-Received: from mail-pj1-x102c.google.com ([2607:f8b0:4864:20::102c])
+ id 1xXsN9-0002A0-Ny
+ for qemu-devel@nongnu.org; Sun, 29 Nov 2026 22:48:13 -0500
+Received: from mail-pg1-x52d.google.com ([2607:f8b0:4864:20::52d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xXsN2-00087A-3W
- for qemu-devel@nongnu.org; Sun, 29 Nov 2026 22:48:05 -0500
-Received: by mail-pj1-x102c.google.com with SMTP id
- 98e67ed59e1d1-3b3fb193c03so4262807a91.2
- for <qemu-devel@nongnu.org>; Sun, 29 Nov 2026 19:48:03 -0800 (PST)
+ id 1xXsN7-00008B-6K
+ for qemu-devel@nongnu.org; Sun, 29 Nov 2026 22:48:10 -0500
+Received: by mail-pg1-x52d.google.com with SMTP id
+ 41be03b00d2f7-cd62c570b5dso6518763a12.2
+ for <qemu-devel@nongnu.org>; Sun, 29 Nov 2026 19:48:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796010482; x=1796615282; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1796010488; x=1796615288; darn=nongnu.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=6b30Wn1G7gvucwF/yXJkJ9Ajc6z9OQ6nZBJZ1YxS13c=;
- b=lLoQBKoa99Z+y+1stcYvr3zm3jexXULCt7X6wTnCPfxEfy0dCAcNUhWllagFtlE9W3
- 7uM7767VoNt+7ya7+RyhKjZsn+Zq/X0oIYy0rvk41s0wZd+sGHPE/kmoB9QGhPNBo29H
- Ovwv8hLaJlv9h6L0mODyWk096impYsS0GkONjUc15ndjx0aNJt56OrR7ZH2LtlvG6VSO
- bsG16Bl37zslFVTdXI3D2uGOCCvRUwK1k06FKCfsC5yzc9XNomvVrNj9sS3KdisCBUcQ
- GOiBsUrsNTycjjGp3fY07xCdMgHAGFwl50KO7+3VfNenLikvdnO7GtypMI9Io/DJ8+Jy
- UpJA==
+ bh=g6KENVDqtmqo+bMsjSjkr1OqVfmRX9iheoOssnuv6mE=;
+ b=e2iZY/eI9bykuz+uWXKxTCHE6AeZdr/jBC653kcMWZIMuy17PUShiFAk1+8vmFaF4i
+ WxYU7RGbhvQrpGPv7c1FimG4E756wIe+/mHLSz8UUDAkfAOAF0hOeTIVp1/qwmLmwG0T
+ UpeE+YrHMMJ9vOEMD6C3RVWkExEVqUxdPrvbCFWprfU0aAIz0mqg32u6QIwN28luPDJJ
+ giz6tkVqlolpnocl91CfSKuFgW8nkvj3U8IUEsRwITxHVw3/ocntiOamkbTPVnvpCGsU
+ OlXJj6UE46GAaqLXrxauP8m05lsVHV4PYIotrBacm85qCkGGR95U5BFHw3OFEI1hYj/U
+ 0U4g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796010482; x=1796615282;
+ d=1e100.net; s=20260707; t=1796010488; x=1796615288;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=6b30Wn1G7gvucwF/yXJkJ9Ajc6z9OQ6nZBJZ1YxS13c=;
- b=NYEtWLaGUXrk+3Q4NWW4zROb4i0SzUEoHdnGwm9T9NVkCH7jgngSg7xhrQpGFd1VGw
- x7pEOeBCce4HC/JAvyAVSw9AKSVXkepjJfJGnsRMYVd8sLqF/VoztWuN5RSXvlcs5jwg
- pQpJPUbIccInUeX7TYyP+f+2rBP3cd3nvpFHwKYhKkOrW6/TGbhl6fLUXCG5vZY6Payk
- mF12Y8QRWPH5rSXqcUQU3PMTN+u/u7sgmS+Ld0mlaVCfdNI3oA0WNCWatKQLUuH9HWJU
- LYy3juZCsr9dsp2kxFMJ3e2SSp45sM4IFNEdnodDHspiKyFIua4EZIQ8ElNtRG4E+YVL
- 0Aww==
-X-Gm-Message-State: APuU4Z/eiXt9begrC5oYiksWoaoZfd/+nb1ZRJYzb4KPiORwzZuslQ3t
- 32/Ho5iwYj/91Q1ltvKBI57Q2eIsODQ/Usi1q0T83pQNMtblge8uml5X
-X-Gm-Gg: AZFdTZcWRGy7OzOMufE1ledC+8VhCWUQn82imE8Lea2mbEsVFEPGc/ylZG+pqz6oPjn
- BnuIIkEDVFAF6H1v3hp5L42AyxQ9gJG/RP6634n98OApSqX77Lf+EzuPcvfBNgw7IykoCmudmQV
- 9w+eOdOfgbXxTDQS/2lhoRdziAnJs7v2sxRZNKkuRNpfabITgbVRQdG0bZaPJNfBqofGyV75Brg
- +Y8N9PEzheraOmgl287zCAmA913R8rWkiYK9I6ndSysCph46j6C77qy+Zg308bbIjuaxJwSbcoQ
- mS2Q7Cz13zXp5cwT8c9e0E+4yZAPgMdyMAXaDalA8yq0e+HCdpvpvbtYOoLuPGiV2wZ+RRx8ve7
- c9YFbWf/UqmL3f53+2g+FLnr8YJwic7JpivPvHzp+8dVrmrbTbymU9TnRxzQa75zzsXoEWecg8L
- qs83sg18Iv2DvS2B+0eyBSsdMAjcN7PMIlXGWdzehl8Np48bMY4CeuyK3Ms4E4KnRhjxzq1OCSj
- cPTcnL0uk6WgyD1UM1XGU8ZfohAK8K6Yd68vleNnMMcsxEhXNlbBn2w4x1sRcUldeMrPw52RppI
- vnjCbxoTTS9QlqfjwR+BGF1VREhXzwc7Q5yWg7Xm+3h0a284C+j5LT88v+GmCfJ/HEPrPvb9OY5
- I8A/mw6dQpZQiTbGwCajyWq/D1t2H5kc=
-X-Received: by 2002:a17:90b:1dcd:b0:3b0:bd53:8e5d with SMTP id
- 98e67ed59e1d1-3b41cb3e4b9mr25577638a91.58.1796010482561; 
- Sun, 29 Nov 2026 19:48:02 -0800 (PST)
+ bh=g6KENVDqtmqo+bMsjSjkr1OqVfmRX9iheoOssnuv6mE=;
+ b=bgGD/ZMFUB51po39c0ABJhhT1+/PCSkKqFevNmafDsa91Y3uFRb4sVQrIA749JcTIr
+ 341Xq8/P+JXiWxuPjWsrKoShTchtl65rBEHiQcfCk1xP1TuLU13QVOn0LkjPg9jtchlA
+ M90MD55YEcibt9PXfH2gAV3y2L02YnxpZkf1OzsfQj5Z9yEdUCyvokSxTzCJFMVPuuM1
+ jf/iE3u6GxWpo7+wgijV1aHr8VMktQPFPpO1buYXTfDD/AFbT3lS9asf9IigQkIeOyAK
+ bmpJTixiUA25RxBtcKH5C6p09fj6C1Lr4yFkwXm7OvM3dviACY3eCNq+loLYvGGeNiX6
+ 6wNw==
+X-Gm-Message-State: APuU4Z9QnA9Q26MoCot6Qqib1TJ/P9ZqJv2JqefzL/0ZuG/2t91quVoq
+ AJ2gnxukqwL66lyRsphc0BmRJq8+paQQPwdXX58fFDrjHTs/dXYjWBjUbhGfXJNp
+X-Gm-Gg: AZFdTZfw9GKRsrDgV2+kojGQaXK0SWyFTQ0BdimLbHrytiflc1jpqHifGwsGCP2+pwh
+ bDQLmUTGkm42hYxkLEdKpsB0kMmHp7uTgPkteYXJikef2SduPnbrmjeGJ1yObYyNfxbZ0qz+dgV
+ d/advUx/qlcZ3h4GzYHExEhi7DOIYQ338K+Pf0XwgDCtRXucxQdwsqfHYwsZw95dQLxakuZHQc/
+ nCfQOHWExoEsbx9rX8QM70y1UhOwq86ubOht3iiDZB23ZyKFOg6/vQZOX4JZpJlEnBz/nu+G/SN
+ GoWN13B5uBeVq6o7VVU/GQlMYtqzu8Kd7CEj4KZF9vtkh7NXo/t6E9n6Hv55v5b8EdVZ3RP79wQ
+ M07gUPGPDnGG2JnV0KLa+81h8cHgsCo8QSLxkHs6WkN3j8jCSz7dX10+gfdh+Lgzazzssfm8GOs
+ ROtuPNzt9bW7IizIq8pC3KDP1j5858WQHTPswNd5xDZHu4aaAr39f6G5fIxuKlIFllcz3gxWRr0
+ XaEf9S06Go3SiFyPcoIcOPMbJPqP4WoUj9Wby9O4Qg2nJ30ZqtKpA1ucuUL8jZwe4HzQpYYKU4L
+ rI82B1XCjF+mbAHYpSOCnmIv0NeTMza8TYe/xQZEls+itXfeTpjANbF+oI9vi+nEacwh/ucjOvr
+ shhM6QHGHw3tQedo2mzCsqKWxBlitIfw=
+X-Received: by 2002:a17:90b:240e:b0:3b4:f260:72d8 with SMTP id
+ 98e67ed59e1d1-3b4f260760emr12762663a91.58.1796010487803; 
+ Sun, 29 Nov 2026 19:48:07 -0800 (PST)
 Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
  [2605:bc80:3010:104:21e:67ff:fefd:7034])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b495035339sm37315894a91.0.2026.11.29.19.48.01
+ 98e67ed59e1d1-3b495035339sm37315894a91.0.2026.11.29.19.48.07
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 29 Nov 2026 19:48:02 -0800 (PST)
+ Sun, 29 Nov 2026 19:48:07 -0800 (PST)
 From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Mon, 30 Nov 2026 03:47:57 +0000
-Subject: [PATCH 1/8] hw/audio/via-ac97: Convert to Resettable interface
+Date: Mon, 30 Nov 2026 03:48:04 +0000
+Subject: [PATCH 8/8] hw/audio/ac97: Convert to Resettable interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261130-audio-resettable-v1-1-8c05d5953617@gmail.com>
+Message-Id: <20261130-audio-resettable-v1-8-8c05d5953617@gmail.com>
 References: <20261130-audio-resettable-v1-0-8c05d5953617@gmail.com>
 In-Reply-To: <20261130-audio-resettable-v1-0-8c05d5953617@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: Gerd Hoffmann <kraxel@redhat.com>, 
  =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
 X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::102c;
- envelope-from=aleszlucero@gmail.com; helo=mail-pj1-x102c.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::52d;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pg1-x52d.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -116,50 +116,59 @@ as TYPE_PCI_DEVICE does not implement a parent reset method.
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 ---
- hw/audio/via-ac97.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ hw/audio/ac97.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/hw/audio/via-ac97.c b/hw/audio/via-ac97.c
-index 9d61283..f2b4cf0 100644
---- a/hw/audio/via-ac97.c
-+++ b/hw/audio/via-ac97.c
-@@ -13,6 +13,7 @@
- 
- #include "qemu/osdep.h"
- #include "qemu/log.h"
+diff --git a/hw/audio/ac97.c b/hw/audio/ac97.c
+index fd74c24..f87e77a 100644
+--- a/hw/audio/ac97.c
++++ b/hw/audio/ac97.c
+@@ -22,6 +22,7 @@
+ #include "qemu/audio.h"
+ #include "hw/pci/pci_device.h"
+ #include "hw/core/qdev-properties.h"
 +#include "hw/core/resettable.h"
- #include "hw/isa/vt82c686.h"
- #include "ac97.h"
- #include "trace.h"
-@@ -414,9 +415,9 @@ static const MemoryRegionOps midi_ops = {
+ #include "migration/vmstate.h"
+ #include "qemu/module.h"
+ #include "system/dma.h"
+@@ -1254,9 +1255,9 @@ static const MemoryRegionOps ac97_io_nabm_ops = {
      .endianness = DEVICE_LITTLE_ENDIAN,
  };
  
--static void via_ac97_reset(DeviceState *dev)
-+static void via_ac97_reset_hold(Object *obj, ResetType type)
+-static void ac97_on_reset(DeviceState *dev)
++static void ac97_reset_hold(Object *obj, ResetType type)
  {
--    ViaAC97State *s = VIA_AC97(dev);
-+    ViaAC97State *s = VIA_AC97(obj);
+-    AC97LinkState *s = AC97(dev);
++    AC97LinkState *s = AC97(obj);
  
-     codec_reset(s);
+     reset_bm_regs(s, &s->bm_regs[0]);
+     reset_bm_regs(s, &s->bm_regs[1]);
+@@ -1294,7 +1295,7 @@ static void ac97_realize(PCIDevice *dev, Error **errp)
+     pci_register_bar(&s->dev, 0, PCI_BASE_ADDRESS_SPACE_IO, &s->io_nam);
+     pci_register_bar(&s->dev, 1, PCI_BASE_ADDRESS_SPACE_IO, &s->io_nabm);
+ 
+-    ac97_on_reset(DEVICE(s));
++    ac97_reset_hold(OBJECT(s), RESET_TYPE_COLD);
  }
-@@ -466,6 +467,7 @@ static void via_ac97_class_init(ObjectClass *klass, const void *data)
+ 
+ static void ac97_exit(PCIDevice *dev)
+@@ -1314,6 +1315,7 @@ static void ac97_class_init(ObjectClass *klass, const void *data)
  {
      DeviceClass *dc = DEVICE_CLASS(klass);
      PCIDeviceClass *k = PCI_DEVICE_CLASS(klass);
 +    ResettableClass *rc = RESETTABLE_CLASS(klass);
  
-     k->realize = via_ac97_realize;
-     k->exit = via_ac97_exit;
-@@ -476,7 +478,7 @@ static void via_ac97_class_init(ObjectClass *klass, const void *data)
-     device_class_set_props(dc, via_ac97_properties);
-     set_bit(DEVICE_CATEGORY_SOUND, dc->categories);
-     dc->desc = "VIA AC97";
--    device_class_set_legacy_reset(dc, via_ac97_reset);
-+    rc->phases.hold = via_ac97_reset_hold;
-     /* Reason: Part of a south bridge chip */
-     dc->user_creatable = false;
+     k->realize = ac97_realize;
+     k->exit = ac97_exit;
+@@ -1325,7 +1327,7 @@ static void ac97_class_init(ObjectClass *klass, const void *data)
+     dc->desc = "Intel 82801AA AC97 Audio";
+     dc->vmsd = &vmstate_ac97;
+     device_class_set_props(dc, ac97_properties);
+-    device_class_set_legacy_reset(dc, ac97_on_reset);
++    rc->phases.hold = ac97_reset_hold;
  }
+ 
+ static const TypeInfo ac97_info = {
 
 -- 
 2.53.0
