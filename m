@@ -1,42 +1,42 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2D30606A68D
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 14:38:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C78F606A33C
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 14:39:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=cbOhFvj1
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=dkwEeZxh
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xY2V0-0007pV-Cu; Mon, 30 Nov 2026 09:36:58 -0500
+	id 1xY2VM-0007xm-GG; Mon, 30 Nov 2026 09:37:20 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from
- <BATV+51eb82882c79c9fb32be+8499+infradead.org+dwmw2@casper.srs.infradead.org>)
- id 1xY2Uw-0007oT-SI
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 09:36:55 -0500
-Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
+ <BATV+edd8258456c3bd37dafc+8499+infradead.org+dwmw2@desiato.srs.infradead.org>)
+ id 1xY2V3-0007rj-PB
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 09:37:01 -0500
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from
- <BATV+51eb82882c79c9fb32be+8499+infradead.org+dwmw2@casper.srs.infradead.org>)
- id 1xY2Uq-0005sV-MN
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 09:36:53 -0500
+ <BATV+edd8258456c3bd37dafc+8499+infradead.org+dwmw2@desiato.srs.infradead.org>)
+ id 1xY2V0-00061B-PA
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 09:37:01 -0500
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=infradead.org; s=casper.20170209; h=Sender:Content-Transfer-Encoding:
- MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
- Reply-To:Content-Type:Content-ID:Content-Description;
- bh=9XjvkufjO8Jx6njtRSA2t6b2uHlBRO6pZ0v61lMU1M8=; b=cbOhFvj1nEaJm6GEVG191vH2T1
- KDLqMHlPmOgyw/0s6x/u5hPVlP5JwaerXrE3ufhY8Q4moRfAhmmLwZO3MJeEe+wmsbJNRtN7GqQ7n
- w5tFn+Td/oTz7HXAbr+aDv7ljVe5yB2gYoWbmpcrDX8Dt7jj0IkMzaO3ULvVh0RkxBY6AonMASv3V
- QVRVY31zaijiNIXprzpM3Av2R5BJFOB0klBtENkivOZj7zS0BA5IvlwZugYaishr2DGDk8+MMjas2
- n+QdEiO5IlaAkcuAzhB1tS7NvqeeGyE0R+rd0zluDGT/8neCvCY0RgCl9u7NCzDX867fGGvMPH6vQ
- kZ2+QWVQ==;
+ d=infradead.org; s=desiato.20200630; h=Sender:Content-Transfer-Encoding:
+ Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:
+ Content-ID:Content-Description:In-Reply-To:References;
+ bh=evWYCvWdSUVcB2KS8IGxNnq4TzThjdT8xX9b2tq8lAA=; b=dkwEeZxhbHUYzfNzTFYhW6QPUZ
+ 3FaMG5BLoPUsr4coQd9JD6j3C8JZKbQIfl/zA9POR8A4SQpxjOkgakQMf8uKXXT93kkUjYG0ZpQUa
+ bI9MPgpvo4DrK3oAUbU3lxenuFkJT34KYE+EylwtfA/WnjLX3430YRJ27UzoVgRebifwRvnPl1qV6
+ Pz4kY00hkEprgCs4ko+VX0vKsR3D0zU401tcB+Qswr3b9azFtQIrXGzlSRkpUCst2qtALnBgX2aVO
+ Gwk2dQCpv7BRo6FTLJwR+Ln8FO4l5jTGNgEWQJ8Teg0+rv2Uc0wzu1DIFmJy4dwa+MkEVlxymsUEd
+ iA0j9rcg==;
 Received: from [2001:8b0:10b:1::425] (helo=i7.infradead.org)
- by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
- id 1xY2UO-0000000EoKw-2DtM; Mon, 30 Nov 2026 14:36:20 +0000
+ by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+ id 1xY2UQ-0000000A0xG-3QAx; Mon, 30 Nov 2026 14:36:23 +0000
 Received: from dwoodhou by i7.infradead.org with local (Exim 4.99.5 #2 (Red
- Hat Linux)) id 1xY2UO-00000000v61-1V9T;
- Mon, 30 Nov 2026 14:36:20 +0000
+ Hat Linux)) id 1xY2UN-00000000v5B-3SUX;
+ Mon, 30 Nov 2026 14:36:19 +0000
 From: David Woodhouse <dwmw2@infradead.org>
 To: qemu-devel@nongnu.org
 Cc: xen-devel@lists.xenproject.org, kvm@vger.kernel.org,
@@ -54,21 +54,19 @@ Cc: xen-devel@lists.xenproject.org, kvm@vger.kernel.org,
  =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
  Hui Peng <benquike@gmail.com>, Mark Syms <mark.syms@citrix.com>,
  Feifan Qian <bea1e@proton.me>, David Woodhouse <dwmw@amazon.co.uk>
-Subject: [PULL 13/21] hw/char/xen_console: Fix buffer trim when size exceeds
- twice the limit
-Date: Mon, 30 Nov 2026 14:36:11 +0000
-Message-ID: <20261130143619.219423-14-dwmw2@infradead.org>
+Subject: [PULL 00/21] xen queue
+Date: Mon, 30 Nov 2026 14:35:58 +0000
+Message-ID: <20261130143619.219423-1-dwmw2@infradead.org>
 X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261130143619.219423-1-dwmw2@infradead.org>
-References: <20261130143619.219423-1-dwmw2@infradead.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by
- casper.infradead.org. See http://www.infradead.org/rpr.html
-Received-SPF: none client-ip=2001:8b0:10b:1236::1;
- envelope-from=BATV+51eb82882c79c9fb32be+8499+infradead.org+dwmw2@casper.srs.infradead.org;
- helo=casper.infradead.org
+ desiato.infradead.org. See http://www.infradead.org/rpr.html
+Received-SPF: none client-ip=2001:8b0:10b:1:d65d:64ff:fe57:4e05;
+ envelope-from=BATV+edd8258456c3bd37dafc+8499+infradead.org+dwmw2@desiato.srs.infradead.org;
+ helo=desiato.infradead.org
 X-Spam_score_int: -43
 X-Spam_score: -4.4
 X-Spam_bar: ----
@@ -88,70 +86,92 @@ List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-21.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: David Woodhouse <dwmw@amazon.co.uk>
 
-In buffer_append() we handle a full buffer by discarding bytes from the
-*middle*, preserving the oldest and the newest data. When the overflow
-exceeded the max capacity (a limit set by the guest), the memmove()
-destination was miscalculated and ended up before the start of the
-buffer. In that case there is no older data worth preserving anyway;
-just keep the newest max_capacity bytes.
+The following changes since commit 9cda597a1a3903d090e8e55e23f5b8a859da88ab:
 
-Fixes: CVE-2026-123071
-Fixes: e57dd20bb706 ("xen: add console backend driver.")
-Reported-by: Giovanni Vignone <https://gitlab.com/gio24>
-Reported-by: Hui Peng <benquike@gmail.com>
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4191
-Reviewed-by: Paul Durrant <paul@xen.org>
-Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
----
- hw/char/xen_console.c | 20 ++++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
+  Merge tag 'pbouvier/pr/fixes_11.2-20261127' of https://gitlab.com/p-b-o/qemu into staging (2026-11-29 13:42:36 -0800)
 
-diff --git a/hw/char/xen_console.c b/hw/char/xen_console.c
-index df6a708494..849a93a817 100644
---- a/hw/char/xen_console.c
-+++ b/hw/char/xen_console.c
-@@ -89,17 +89,25 @@ static bool buffer_append(XenConsole *con)
- 
-     if (buffer->max_capacity &&
-         buffer->size > buffer->max_capacity) {
--        /* Discard the middle of the data. */
--
-+        /*
-+         * Discard the middle of the data: keep the head of the buffer
-+         * up to where the overflowing data will be moved down to end
-+         * at max_capacity, and the newest 'keep' bytes. If the buffer
-+         * has grown to more than twice max_capacity (the frontend may
-+         * set an arbitrarily small 'limit'), there is no head to keep
-+         * and the newest max_capacity bytes alone remain.
-+         */
-         size_t over = buffer->size - buffer->max_capacity;
--        uint8_t *maxpos = buffer->data + buffer->max_capacity;
-+        size_t keep = MIN(over, buffer->max_capacity);
- 
--        memmove(maxpos - over, maxpos, over);
-+        memmove(buffer->data + buffer->max_capacity - keep,
-+                buffer->data + buffer->size - keep, keep);
-         buffer->data = g_realloc(buffer->data, buffer->max_capacity);
-         buffer->size = buffer->capacity = buffer->max_capacity;
- 
--        if (buffer->consumed > buffer->max_capacity - over)
--            buffer->consumed = buffer->max_capacity - over;
-+        if (buffer->consumed > buffer->max_capacity - keep) {
-+            buffer->consumed = buffer->max_capacity - keep;
-+        }
-     }
-     return true;
- }
--- 
-2.55.0
+are available in the Git repository at:
 
+  git://git.infradead.org/users/dwmw2/qemu.git tags/pull-xen-20261130-1
+
+for you to fetch changes up to 48dd923e01abb4afd56dda31596455df5c5888a6:
+
+  hw/i386/kvm/xen_evtchn: Allow unmapping an emulated MSI PIRQ (2026-11-30 13:50:20 +0000)
+
+----------------------------------------------------------------
+KVM/Xen fixes for 11.2
+
+Round up a bunch of open tickets in time for the 11.2 release. As noted in
+https://lore.kernel.org/all/20261124232247.23169-1-dwmw2@infradead.org/ I
+used AI for almost all of this. I was hoping the policy change would go in
+first, but I'm offering these for inclusion in time for 11.2 anyway.
+
+Most notably, this fixes:
+
+ • CVE-2026-61403: xen_xenstore get_req() copies a full header length
+   regardless of how much was already consumed, so a guest feeding the
+   header in two parts overshoots req_offset and the next length
+   calculation underflows: a guest-controlled linear heap overwrite.
+ • CVE-2026-123069: the per-vCPU Xen timers survive ACPI ejection of
+   their vCPU, with the freed CPUState as the callback opaque.
+ • CVE-2026-123070: PHYSDEVOP_eoi and irq_status_query index the PIRQ
+   tables with no bounds check (OOB read).
+ • CVE-2026-123071: the xen-console output trim underflows when the
+   frontend sets a small enough 'limit' — up to ~2 KiB of
+   guest-controlled bytes written *before* the buffer.
+ • CVE-2026-123072: xen-9p-backend re-reads the guest's ring indices
+   after validating the request, so the iovecs can reach up to 1 MiB
+   past the end of the ring mapping (OOB read, disclosable via Twrite).
+ • CVE-2026-123074: grant copy segments weren't validated against the
+   page size. I don't believe this one is guest-reachable in-tree
+   (xen-block already bounds its segments), so this is hardening to
+   match Xen's GNTST_bad_copy_arg.
+
+----------------------------------------------------------------
+David Woodhouse (21):
+      hw/xen: Fix partial request header handling in emulated XenStore
+      i386/xen: Don't resample GSI when per-vCPU upcall vector is in use
+      i386/xen: Free Xen vCPU timers when a vCPU is destroyed
+      hw/xen: Publish backend features before setting state to InitWait
+      hw/i386/kvm/xen_gnttab: Fix error handling in xen_be_gnttab_map_refs()
+      hw/xen: Validate grant copy segments against the page size
+      hw/i386/kvm/xen_evtchn: Validate PIRQ numbers in physdev operations
+      hw/i386/kvm/xen_evtchn: Fix off-by-one in do_remove_pci_vector()
+      i386/xen: Don't inject event on invalid port in qmp_xen_event_inject()
+      hw/i386/kvm/xen_evtchn: Reuse existing backend port in find_be_port()
+      hw/i386/kvm/xen: Don't leak gnttab handle on reset
+      hw/i386/kvm/xen_xenstore: Apply offset before truncation in xs_append_strings()
+      hw/char/xen_console: Fix buffer trim when size exceeds twice the limit
+      hw/9pfs/xen-9p-backend: Use validated snapshot for request iovecs
+      hw/9pfs/xen-9p-backend: Validate the request header size field
+      hw/9pfs/xen-9p-backend: Validate frontend-supplied connect parameters
+      hw/9pfs/xen-9p-backend: Close event channel handle on disconnect
+      hw/net/xen_nic: Bound the TX and RX rings' producer index
+      hw/xen: Bound the rep count of PIO and MMIO ioreqs
+      hw/i386/kvm/xen_evtchn: Hold port_lock for whole of bind_pirq_op
+      hw/i386/kvm/xen_evtchn: Allow unmapping an emulated MSI PIRQ
+
+ hw/9pfs/xen-9p-backend.c          | 65 +++++++++++++++++++++------------------
+ hw/char/xen_console.c             | 20 ++++++++----
+ hw/i386/kvm/xen_evtchn.c          | 58 ++++++++++++++++++++++------------
+ hw/i386/kvm/xen_gnttab.c          | 22 +++++++++++--
+ hw/i386/kvm/xen_primary_console.c |  3 ++
+ hw/i386/kvm/xen_xenstore.c        | 31 +++++++++++--------
+ hw/net/xen_nic.c                  |  9 +++++-
+ hw/xen/xen-bus.c                  | 16 +++++++++-
+ hw/xen/xen-hvm-common.c           | 19 ++++++++++--
+ hw/xen/xen-operations.c           | 11 +++++++
+ target/i386/kvm/kvm.c             |  6 ++++
+ target/i386/kvm/xen-emu.c         | 43 ++++++++++++++++++++++++--
+ target/i386/kvm/xen-emu.h         |  1 +
+ 13 files changed, 228 insertions(+), 76 deletions(-)
 
