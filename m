@@ -1,89 +1,89 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51E12606A31C
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 18:34:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C62D606A320
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 18:34:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vlnikS9q
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=azQSAqmq
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xY6CW-0006rV-P9; Mon, 30 Nov 2026 13:34:08 -0500
+	id 1xY6CY-0006t6-5I; Mon, 30 Nov 2026 13:34:10 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xY6CM-0006kz-2D
+ id 1xY6CL-0006jp-D7
  for qemu-devel@nongnu.org; Mon, 30 Nov 2026 13:34:00 -0500
-Received: from mail-pf1-x42a.google.com ([2607:f8b0:4864:20::42a])
+Received: from mail-pj1-x102d.google.com ([2607:f8b0:4864:20::102d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xY6CK-0008K2-Gm
+ id 1xY6CJ-0008Jo-Rk
  for qemu-devel@nongnu.org; Mon, 30 Nov 2026 13:33:57 -0500
-Received: by mail-pf1-x42a.google.com with SMTP id
- d2e1a72fcca58-8b32bc605d9so5195112b3a.2
- for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 10:33:56 -0800 (PST)
+Received: by mail-pj1-x102d.google.com with SMTP id
+ 98e67ed59e1d1-3b520f1604fso1862995a91.2
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 10:33:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796063635; x=1796668435; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1796063634; x=1796668434; darn=nongnu.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=WpNdlYy1JYskF7oMV0nKAv33SWMsFAY2zqB4Z+NkbWo=;
- b=vlnikS9qvIgzbVWyg4/0HD6Ky2sn2ra/CgPW4iBYhatD2QGY3aSQZuX57m1EKI69YL
- ZkBFXSfb9NS0Fpp7DlL3KX46Jx4L7HgAp+BuAjlsn3AbiqTzvFHSUgdYVR9U5GZnbTqN
- 8CwSn4VO873HxPM0X+JMUCZNOjp16q0Tutfsm1jDibXzexOPVkpuvq+pEo1HKhdlg6/e
- A6fXr1iyDjp/S1Yte6Cdc1VP8MapKqRrBeOr7bMuNAiLdjUCEbItT0b1J9ZfA5DdH8YZ
- JYRUOql73fBqyiHBVj+srcREEZifts7ym4pnFki1XjZhByiYNjj03bDlPc7rWW+bwpcd
- V20A==
+ bh=fpvlDtl9M+/VidIboEaUImQZRQtEwm0/Z4jDgB4R4bw=;
+ b=azQSAqmqakENAGxv++dr9ZVPi/tAj7gGNyUiQ6fLTfiZTg0orKy6K/JXVXGWGvwsBs
+ wjgpeG8DnN194nJkXU6yO7nCiTSrY8scBHS7D4/k4iCoEQW36C8R51t7/DrjNXYSN/lg
+ akJDl+zBNi4Ht97c+rJTOql3hkYXV//0MTsuBycBo27MP2tPnjeRBruXj+/L6aREi1b0
+ WvKIdBLCygAFUhE37QGsjg0ht88SOFAMeBOd1/yjsZZI79yxieEkNTERGJ5jnW1LkK2y
+ i8cD91GvvOlCh6JK27cOp9ILbgzZo0PSqdvvTTuIyIXtBzm3KurgaspHhrsypqa7cIA7
+ ngtw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796063635; x=1796668435;
+ d=1e100.net; s=20260707; t=1796063634; x=1796668434;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=WpNdlYy1JYskF7oMV0nKAv33SWMsFAY2zqB4Z+NkbWo=;
- b=QNcMCLRpNQ0Vbi1x/GCGQdC35nfcq3JDgnPPi+gOZnC+4RS53/BMxAOtFHptg1xnWf
- eVgHmMMsit/O5IAUcCTvvXmQ0ZnwrjAF/mllG1sESyvD/RUXYheZCE1BAaNnrZ6abfkd
- 5CTuiLRlDSIOxEtS3nKiAGyWB556ykfFrAPXwe5iLsUhXygvpZbG/FcXmCYH46vQ69By
- hPpmy63vjBCwSlm1XskIQPaoFV3/rylBQwJ3BsHUxQN0J6x3DIqHYtQDCVf/VSpbmds/
- 2jFll3uN60QOULfEMiWfiPtxSCN80ek+UCtnjYhKI1oPSiBan6Ovvm0pXHpWmVxWabEb
- +96w==
-X-Gm-Message-State: APuU4Z+uy6LhFrAAZ4ERAlhIkrvFqXYCJyFhErM3gw3X+Q7hq1h+SaoF
- pM4q4b2SwIoyvVtuwqL2YD2C8tEuaTUm24SHEqwGtFPiyhDpiDsZRceJ
-X-Gm-Gg: AZFdTZeW8egrU7+QJ181DkMJ0DvQTiy5eytF6WqWDjWy/xTHCNV7L+bFKRY4xrq/esB
- 4biC6UwvqzQ4+3MeBFzmFk28EdoWcHCZ64sZV50/bTzmPXdUrONag9lvGjoJfQMYNwja+RuU1rL
- GO6to9m6T+j3XbMpqU+neKb8CZpgWj3+kqtYeh0hgwT41yR1fVFyQBueKG57kPf0wWxZoD7hZxG
- ZuLSxuL7aSceA7xX3H91Aj7dzUkJ4Sbnd+r/2yaZfm1Ot7iuLhpzj7AXA/X9nytHQSQLkssZotu
- ZBbiOAIXXCzVxJMSL2n0HZVkzr/VuhKu1ns/mZFt2puvS5Z1/Zf4i/GK58Q8tzKrMFx3CVjD6J9
- rHsJMm0I2yVhm4KvUZxk9TpHc4AXmwJc6M25zEWG4KWL9XMyAAAaDSYRRJD1YsxmTu0pmwmDzew
- dgPcBvnE+Ds7FnIFHKfqOnDWuI5mX/kmrabd3MghR3q3FOwBuesmp2Rcj3+tE8/PtiNzubYr4BS
- 6U9DdygnOEv5qIRdTc7cqCG6JOWKM3HX87gC7uE0uLWI7XkrG2z18IGGzesTzvE9oq9jRMoVlD0
- S3yEzcsu8stq38Tnh8925CVJ/zCsBGCFTn3M7GQ7aCBZ7OpbuX6kIdWcFpvgdKDWHNP4raEw8ON
- smz19B07nrwqsJrkftZ7NkoZ80ZS8T48=
-X-Received: by 2002:a05:6300:2787:20b0:408:db20:8d58 with SMTP id
- adf61e73a8af0-408db20923emr13613874637.36.1796063634989; 
- Mon, 30 Nov 2026 10:33:54 -0800 (PST)
+ bh=fpvlDtl9M+/VidIboEaUImQZRQtEwm0/Z4jDgB4R4bw=;
+ b=ZhO/bOyYmIQ/MtFy3Q/wokB2ljNwRWPZEN/iCap0Aed4P4JWh2QwsAz23fhz+uwvQ/
+ m0nMI5Ja+V60jOiOn7eKfCHOrhSvjxicvc/ZnGstkIyelKBbjAdPkvF/zZNRa/EE48Ge
+ tPYNevYhDVAQ6QaoiXZvQ6jlxFr3vV084IPdDJB/gjIwf18z97xFjV2Zv4hNM9UCekxY
+ GAr3afcC1B/vHin8VTVptTdp7w1WrQiSM0ACcXCmLlY7AWgXNGq8K8o3g89vs24epH1m
+ HvTDZoTnTFjlyFEAiYW+9PcGnsceGE1DLDOB0u7cEhbCbyZocPp/lHEVBRzIKg7sGiEc
+ MpaA==
+X-Gm-Message-State: APuU4Z+Dg7zmOG1nVrNDMQBMMfxulu7DjYs7tMmts9USCeJncPzVV1T4
+ gzxSVoFbYmRZjLt5ow0sQdQqHD053rZsPkXBoGO1HNBZL579PMu65RCv
+X-Gm-Gg: AZFdTZfK53/R3jqD02VCRaI0i+QJ+4+LT5g+qWASwmeYp/44b91wGPhJy9ZodJoZsrd
+ DeaHfe5yJ269PycTVw0hmRwdDy7pK4XQeVbbhJ6nNPp8NxcFTXDQXnwc8Xb+BqL293gTBUVPDgq
+ vXPEfXVM6MWPFKMYTc0EbhYlX7IVMjUW54tvzQj1bxkRKd8GvgoW17T6WV/r5x7qVlNw5DgLHqX
+ pHUxyIcdT9bRIGdok05Z+uuIDL7F/idYgV/+ID0ZcujID0I8VLkU0LiOWSJjlB5whRzHc0PqQMn
+ Q/3FZ9PFu+z9BDhGI+bahL1KHQOhDJfSy+w0Ol86GYB1NuaeD1QH5T58GVWIVzKFeagyWJj4l0a
+ 5umDu1+rNqX0B48cUyen65pA03jXq8y2vheHlTla3/rTdHCG6x/j/mHrzhPswkz2hPVepGVV6h2
+ lZQ6p+AqqezoTQiymUHHFuPrJjND26s3I/14BdGKifUgISXcA/79wjUj8wKDro43cHWunX1+o/1
+ mGrjXZ/zF0fPSLTsSPsh7Pbqr2k1H0s01a8aw1op8OOURTiPFtJUbJ0t0lVjv48yp3eEoDGvda2
+ I4TxGEHaLTdUIulyhUq/cv3UaU6e8H4KCNClvFY1bexLRULhTSxjxEuvsuuCAGCFN9Bte6NL/3c
+ zvN9za+VmY2W2e9OY5K3drWY3dYy/dOtmsLH0OEjuuPc43TYgRDQI
+X-Received: by 2002:a17:90b:4d0a:b0:3b4:1352:6ae with SMTP id
+ 98e67ed59e1d1-3b41c905981mr32914727a91.30.1796063633915; 
+ Mon, 30 Nov 2026 10:33:53 -0800 (PST)
 Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
  [2605:bc80:3010:104:21e:67ff:fefd:7034])
  by smtp.gmail.com with ESMTPSA id
- 41be03b00d2f7-ce0ea3d3402sm2667832a12.14.2026.11.30.10.33.54
+ 41be03b00d2f7-ce0ea3d3402sm2667832a12.14.2026.11.30.10.33.53
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 10:33:54 -0800 (PST)
+ Mon, 30 Nov 2026 10:33:53 -0800 (PST)
 From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Mon, 30 Nov 2026 18:33:47 +0000
-Subject: [PATCH 2/2] hw/hyperv/vmbus: Convert to Resettable interface
+Date: Mon, 30 Nov 2026 18:33:46 +0000
+Subject: [PATCH 1/2] hw/hyperv/hyperv: Convert to Resettable interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261130-hyperv-resettable-v1-2-bc96d292edaa@gmail.com>
+Message-Id: <20261130-hyperv-resettable-v1-1-bc96d292edaa@gmail.com>
 References: <20261130-hyperv-resettable-v1-0-bc96d292edaa@gmail.com>
 In-Reply-To: <20261130-hyperv-resettable-v1-0-bc96d292edaa@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: "Maciej S. Szmigiero" <maciej.szmigiero@oracle.com>, 
  =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
 X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::42a;
- envelope-from=aleszlucero@gmail.com; helo=mail-pf1-x42a.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::102d;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pj1-x102d.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -112,39 +112,38 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Replace the transitional device_class_set_legacy_reset() wrapper with
 the ResettableClass interface by implementing the hold phase in
-vmbus_dev_reset_hold().
+synic_reset_hold().
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 ---
- hw/hyperv/vmbus.c | 6 +++---
+ hw/hyperv/hyperv.c | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/hw/hyperv/vmbus.c b/hw/hyperv/vmbus.c
-index ab99f08..ac6820d 100644
---- a/hw/hyperv/vmbus.c
-+++ b/hw/hyperv/vmbus.c
-@@ -2318,10 +2318,10 @@ error_out:
-     error_propagate(errp, err);
+diff --git a/hw/hyperv/hyperv.c b/hw/hyperv/hyperv.c
+index 900ff80..4c0380e 100644
+--- a/hw/hyperv/hyperv.c
++++ b/hw/hyperv/hyperv.c
+@@ -131,9 +131,9 @@ static void synic_realize(DeviceState *dev, Error **errp)
+     g_free(eventp_name);
  }
  
--static void vmbus_dev_reset(DeviceState *dev)
-+static void vmbus_dev_reset_hold(Object *obj, ResetType type)
+-static void synic_reset(DeviceState *dev)
++static void synic_reset_hold(Object *obj, ResetType type)
  {
-     uint16_t i;
--    VMBusDevice *vdev = VMBUS_DEVICE(dev);
-+    VMBusDevice *vdev = VMBUS_DEVICE(obj);
-     VMBusDeviceClass *vdc = VMBUS_DEVICE_GET_CLASS(vdev);
+-    SynICState *synic = SYNIC(dev);
++    SynICState *synic = SYNIC(obj);
+     memset(synic->msg_page, 0, sizeof(*synic->msg_page));
+     memset(synic->event_page, 0, sizeof(*synic->event_page));
+     synic_update(synic, false, 0, 0);
+@@ -145,7 +145,7 @@ static void synic_class_init(ObjectClass *klass, const void *data)
+     DeviceClass *dc = DEVICE_CLASS(klass);
  
-     if (vdev->channels) {
-@@ -2387,7 +2387,7 @@ static void vmbus_dev_class_init(ObjectClass *klass, const void *data)
-     kdev->bus_type = TYPE_VMBUS;
-     kdev->realize = vmbus_dev_realize;
-     kdev->unrealize = vmbus_dev_unrealize;
--    device_class_set_legacy_reset(kdev, vmbus_dev_reset);
-+    RESETTABLE_CLASS(klass)->phases.hold = vmbus_dev_reset_hold;
+     dc->realize = synic_realize;
+-    device_class_set_legacy_reset(dc, synic_reset);
++    RESETTABLE_CLASS(klass)->phases.hold = synic_reset_hold;
+     dc->user_creatable = false;
  }
  
- static void vmbus_dev_instance_init(Object *obj)
 
 -- 
 2.53.0
