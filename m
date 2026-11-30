@@ -1,81 +1,81 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7C88606A31C
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 14:03:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ED28606A31C
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 14:03:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=upYdclL8
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hL0GY50L
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xY1wA-0004FT-Hc; Mon, 30 Nov 2026 09:00:58 -0500
+	id 1xY1xz-0004mi-KF; Mon, 30 Nov 2026 09:02:54 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xY1vx-0004Ac-EH
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 09:00:46 -0500
-Received: from mail-pf1-x42e.google.com ([2607:f8b0:4864:20::42e])
+ id 1xY1w5-0004Dn-F3
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 09:00:56 -0500
+Received: from mail-pf1-x42f.google.com ([2607:f8b0:4864:20::42f])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xY1vu-0006R8-Hd
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 09:00:45 -0500
-Received: by mail-pf1-x42e.google.com with SMTP id
- d2e1a72fcca58-8a07078200fso5466424b3a.2
- for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 06:00:42 -0800 (PST)
+ id 1xY1w2-0006hn-UE
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 09:00:53 -0500
+Received: by mail-pf1-x42f.google.com with SMTP id
+ d2e1a72fcca58-8b29b83fdf1so5404975b3a.2
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 06:00:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796047241; x=1796652041; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1796047249; x=1796652049; darn=nongnu.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=j79X3BgMzy+ibb/et28kJp5HZGCZFr6NYkoNvgYKvoc=;
- b=upYdclL8zc8eeoztjlOdqOwAoAErvQ24m1EfqfJfMAXxmhH710hnOKU7V3CiejXTVF
- XwL8nqDHSGZ9299+lJW6zi+dtoM9U+/ZECweH8pPcv1xTg181tM5yvVhMdh5HFUxZHaZ
- Il1K64pGfyqBZNQ3EHtTC1BM7aCHFNOXJJBPknH8J7gjmNbyuikdfWsATv6y/MoFdnzu
- Tht5W5vimaVPOZ71lBcM0ugHLBJLDH19ChAneJlFX7d1n2SFxaR2HKzY7q0ASkTa5BZf
- cM/sSmjdiiQDeTZXVHFLc4MP7ir9KWDmyyRnVgJC7FtzW4KsS2DlnW+qtSvMpeBRdgn3
- rwcQ==
+ bh=zVc1LneN7GGpJDISUv5IpRBTNUKSzcmhH+Wkutcq8xA=;
+ b=hL0GY50L5eU9cEoSgp/3DIizYyo0ZIeW+rOq4rizUKHmvgmi5mAHZXmh2LvMK9OK+2
+ b2zeB/LOIyo9qwQO/y85f14VBpxbpQuqzO5x1yIVnEohx9VDBw7Q4qftwMHvIg40INlG
+ 4PpVPJSY5pO6mmSM+WP3nE76tA4fjKUY1WrCcgH9Xzq0E764DcVQliSv3LxVGzf7bew1
+ hl/ul9pweyvSYf25EbfaxTHC0ySvrUJXfG9UIHvN+fzPvvipXpvGIFJk9ZIoabGPlrvS
+ X8RkuTeAXU03unMDwUqlEAvywgNJEqApbbB6hvsICVPukpoWMv6Se8HiQnYsL7O+suTZ
+ 1HKg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796047241; x=1796652041;
+ d=1e100.net; s=20260707; t=1796047249; x=1796652049;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=j79X3BgMzy+ibb/et28kJp5HZGCZFr6NYkoNvgYKvoc=;
- b=jA90PB1ezq2/v+0ZrzXt4R9pNAJouQo9t4/KeAKf1C0sAdY+gN7Oa/izYn+zHLZs94
- T38xKhINtTlLX3tBSk/38r7RN3kQJEUHZ2OXeKBPq6GB+9Q7km3e/qEqacjuHq1mmT5z
- agHGyF3emL2yCvbps5mtvG3dcAU5tfdAzt1/pxmhnF+OjSYR4ZuuyGjgkZe3bLUN/T6s
- pEDbWmPYYGLj3RVsF81kJp5ABsdEmqzNsz9X//o149jzTfNrzX+oOcF7Smg2+DvmhkcQ
- WtjeA1OIMUzbKqlUjrbuDlb47UcGS70TTI69wTJtRbeKAKCHsgVXqhxX3mHsDYMkX2oT
- FLWg==
-X-Gm-Message-State: APuU4Z/KczPqBq/7YRcixm4PVjbh42wvIZc9znkHCgn40j21RENMM7qU
- 15KI6ilZqgZTEI+Qo+NfGQJ3u+UlYNjBgyDyQOp20E28hK+TluEzjDyy
-X-Gm-Gg: AZFdTZfmXayVwZS8uBtpF+E4YxhbUr5OsYQV5gp+IZvfSTDLWC+Zko1P6y9zZWEay/Q
- pQqIjft7+RSTFvshH1M8bwWHHqZ9oEJzS5UpVu0+cWpyD/vmT82oX1LhsVdpSmp8N2Wfk+XIlOF
- V2GWV+G+w2GmF6HHY4KC45CvhKwQTk15zBLX3R9pBTrrnqihQ1BpQruOsSOpQVj8jEXYLL3r7C9
- G2vntwZX9/Mk+2lGzkPj95OP/Neb9xxwIHr7NnePUlzdodRgUnPqZgsjzTPzncIzUS9jZ/GzJHA
- yhgn1vJR7+Ov9s+mFdFXYjk+y6Jm/Hr4xhGg/qB+IFeCg7ZoOfUbSsg9w4uwyxxBwWXW+h58ggt
- lMfusLWS7dfBgtyB6GeCz756dxj2quCOZSQR/1DfVeXs6bVDApCN+zLSAffbghr2MHVpEXCSX57
- b7TbWq5tPO6v0DJqvl1z6a15kV1gdg+8eUJW4neJPFM6AvROfwom7LhNBU6NysdphLuFj3A5On2
- 2S0saqPzeSGb6f9HpKNE25jCAMnKl48F8ML3xLX9ZQclCjU55fJuhsdIs7vh3ba2Edw9XZfsQJQ
- km4bgIqpq9cSPfr+NwCIP+rkjiY2QNgA/9z0jfVOup51Qv0S3Vv//XqKOCtazS66hIo4eOk+sH4
- R2jb2TGCakCzlekTNrf4w6vw5JtU5D+nD6XhwFbppT/maYL/MTtDz
-X-Received: by 2002:a05:6a00:3687:b0:8ba:f51a:1bc1 with SMTP id
- d2e1a72fcca58-8c87c38be55mr29835904b3a.24.1796047239592; 
- Mon, 30 Nov 2026 06:00:39 -0800 (PST)
+ bh=zVc1LneN7GGpJDISUv5IpRBTNUKSzcmhH+Wkutcq8xA=;
+ b=gkB38RTRWPvjkyNbdUjxVstDkLEYyGYRqQGAhlhbFfTfYpjtNshMqDJxBp5uctT5Ox
+ 654EPQQGxu1DpzINIE+KaJm+rwlLFBJajF9cIt6YvqkoBHmML5K9hNUKEvQhE9wSRO17
+ Yzvx4Fi+hkXHa5FiDh2Gvwn/xsJu0tSIL3s8xk/n2H/e1FZQEhQqlcL+GxsvP+mn5Nx4
+ DRuvNJN1WQX3H/oDjSMhnne8SqpPTHaEwWxpAIdFuYwLUm8AnTKKOt9wzfMQMGKGNGuR
+ LLHJdx9Yy1jH/3yzYz2/I0AypWsVjlTqLXlQobyzpYUJtTVlkzfvoZ47XiuKX7HS+rmL
+ CMqA==
+X-Gm-Message-State: APuU4Z91QOzm84MOab0hNH9YAcr70V3Vp/MFCLh8UGu/DgGvp7DCBQ94
+ XtjRa7zyjrVfyUebpKbQ1m36M2VUCsKTJoMg43lhqC9z9vXcyHt0B2Hf
+X-Gm-Gg: AZFdTZehzpgUCdT50s2+xzm5hAZZVtPy3t1LT8ZDflxfDxp+4gAj9yHbay1GRaxIQ6Y
+ Q+R7upEZiQCHhKbiHTqZww1YOoPTBgRYPXPrOpb5+XJ95xRLc+y5VrJ68LhK3LXOrvAo6xZIANe
+ I1GNjtaKc/NdqvJW73mxJY5FpVdUDXh8E1s5Jdqh+6sEYc8Kp9LZVhbq/ULX1ZMw/3XIH3fOV3I
+ 27b4Nikk6pLr5NeQqoe7XKiGmFvmZZeRzRj0j/OMv0AiVQUhMnoMkxmypkUtVYcg6XjO+Tv2WBv
+ eJ6QO9QOhEWTm68usJiOsXztBO+5jff13q+4ijptN4dTUhaZUxjhsgk713h72rLMrkTh8hKVvUY
+ qQrvoYaQvPwI1/qSBqCpu40rKNZjBp31lM+qswFNUAgnSxCrh2iQiliu5YdOuxMnx+CTkHP2qFj
+ Tw3EA8j6h44fzmdFKtqMYFdQKcmyMx2AekUBcFqObErbRw8OsUCF0/qFquLBqaZF4uCLsyf+u/d
+ H3UI/35PrVcfiImhvuLa/DmB6pxhJrlaunNHOjrtMpmCerY6UDm6ba9xKbonsmXv4kVv385i9cj
+ Qw+iY9GwBfXIq/ao4f/aCoy9hlSdBp9WNWWUruzBtEKKwxesvPpTMRrxOIvywwFhjcn8226uyTB
+ 2vi3UxSzWAyV1OHX9Hr+/MxSVNVmxP04=
+X-Received: by 2002:a05:6a00:b90:b0:888:4f06:903f with SMTP id
+ d2e1a72fcca58-8c87cb4bb44mr30857183b3a.38.1796047249287; 
+ Mon, 30 Nov 2026 06:00:49 -0800 (PST)
 Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
  [2605:bc80:3010:104:21e:67ff:fefd:7034])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8c908a56acfsm17014413b3a.23.2026.11.30.06.00.38
+ d2e1a72fcca58-8c908a56acfsm17014413b3a.23.2026.11.30.06.00.43
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 06:00:39 -0800 (PST)
+ Mon, 30 Nov 2026 06:00:43 -0800 (PST)
 From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Mon, 30 Nov 2026 14:00:36 +0000
-Subject: [PATCH 2/7] hw/i2c/exynos4210_i2c: Convert to Resettable interface
+Date: Mon, 30 Nov 2026 14:00:40 +0000
+Subject: [PATCH 6/7] hw/i2c/omap_i2c: Convert to Resettable interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261130-i2c-resettable-v1-2-20fd09c9c35f@gmail.com>
+Message-Id: <20261130-i2c-resettable-v1-6-20fd09c9c35f@gmail.com>
 References: <20261130-i2c-resettable-v1-0-20fd09c9c35f@gmail.com>
 In-Reply-To: <20261130-i2c-resettable-v1-0-20fd09c9c35f@gmail.com>
 To: qemu-devel@nongnu.org
@@ -85,8 +85,8 @@ Cc: Peter Maydell <peter.maydell@linaro.org>,
  Bernhard Beschow <shentey@gmail.com>, qemu-ppc@nongnu.org, 
  =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
 X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::42e;
- envelope-from=aleszlucero@gmail.com; helo=mail-pf1-x42e.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::42f;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pf1-x42f.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -108,48 +108,81 @@ Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Replace the deprecated device_class_set_legacy_reset() with the
 Resettable interface by implementing the hold phase in
-exynos4210_i2c_reset_hold().
+omap_i2c_reset_hold().
+
+Move the reset logic into omap_i2c_do_reset() so MMIO soft-reset writes
+do not call the Resettable phase handler directly.
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 ---
- hw/i2c/exynos4210_i2c.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ hw/i2c/omap_i2c.c | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/hw/i2c/exynos4210_i2c.c b/hw/i2c/exynos4210_i2c.c
-index 9fac588..95f5583 100644
---- a/hw/i2c/exynos4210_i2c.c
-+++ b/hw/i2c/exynos4210_i2c.c
-@@ -284,9 +284,9 @@ static const VMStateDescription exynos4210_i2c_vmstate = {
-     }
- };
+diff --git a/hw/i2c/omap_i2c.c b/hw/i2c/omap_i2c.c
+index d6e28a1..2b143b4 100644
+--- a/hw/i2c/omap_i2c.c
++++ b/hw/i2c/omap_i2c.c
+@@ -135,10 +135,8 @@ static void omap_i2c_fifo_run(OMAPI2CState *s)
+         s->control &= ~(1 << 1);                /* STP */
+ }
  
--static void exynos4210_i2c_reset(DeviceState *d)
-+static void exynos4210_i2c_reset_hold(Object *obj, ResetType type)
+-static void omap_i2c_reset(DeviceState *dev)
++static void omap_i2c_do_reset(OMAPI2CState *s)
  {
--    Exynos4210I2CState *s = EXYNOS4_I2C(d);
-+    Exynos4210I2CState *s = EXYNOS4_I2C(obj);
+-    OMAPI2CState *s = OMAP_I2C(dev);
+-
+     s->mask = 0;
+     s->stat = 0;
+     s->dma = 0;
+@@ -156,6 +154,11 @@ static void omap_i2c_reset(DeviceState *dev)
+     s->test = 0;
+ }
  
-     s->i2ccon  = 0x00;
-     s->i2cstat = 0x00;
-@@ -312,9 +312,10 @@ static void exynos4210_i2c_init(Object *obj)
- static void exynos4210_i2c_class_init(ObjectClass *klass, const void *data)
++static void omap_i2c_reset_hold(Object *obj, ResetType type)
++{
++    omap_i2c_do_reset(OMAP_I2C(obj));
++}
++
+ static uint32_t omap_i2c_read(void *opaque, hwaddr addr)
+ {
+     OMAPI2CState *s = opaque;
+@@ -328,7 +331,7 @@ static void omap_i2c_write(void *opaque, hwaddr addr,
+         }
+ 
+         if (value & 2) {
+-            omap_i2c_reset(DEVICE(s));
++            omap_i2c_do_reset(s);
+         }
+         break;
+ 
+@@ -336,7 +339,7 @@ static void omap_i2c_write(void *opaque, hwaddr addr,
+         s->control = value & 0xcf87;
+         if (~value & (1 << 15)) {               /* I2C_EN */
+             if (s->revision < OMAP2_INTR_REV) {
+-                omap_i2c_reset(DEVICE(s));
++                omap_i2c_do_reset(s);
+             }
+             break;
+         }
+@@ -521,9 +524,10 @@ static const Property omap_i2c_properties[] = {
+ static void omap_i2c_class_init(ObjectClass *klass, const void *data)
  {
      DeviceClass *dc = DEVICE_CLASS(klass);
 +    ResettableClass *rc = RESETTABLE_CLASS(klass);
  
-     dc->vmsd = &exynos4210_i2c_vmstate;
--    device_class_set_legacy_reset(dc, exynos4210_i2c_reset);
-+    rc->phases.hold = exynos4210_i2c_reset_hold;
- }
- 
- static const TypeInfo exynos4210_i2c_type_info = {
+     device_class_set_props(dc, omap_i2c_properties);
+-    device_class_set_legacy_reset(dc, omap_i2c_reset);
++    rc->phases.hold = omap_i2c_reset_hold;
+     /* Reason: pointer properties "iclk", "fclk" */
+     dc->user_creatable = false;
+     dc->realize = omap_i2c_realize;
 
 -- 
 2.53.0
