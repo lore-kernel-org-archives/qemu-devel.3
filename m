@@ -1,113 +1,151 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB282606A31C
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 16:53:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5185606A31C
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 16:56:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=sAToqdU+
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=i9S67Syj;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=avz6WKDP
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xY4dA-0008BW-3w; Mon, 30 Nov 2026 11:53:32 -0500
+	id 1xY4fG-00012y-Kh; Mon, 30 Nov 2026 11:55:44 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xY4d4-0008Ay-LA
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 11:53:30 -0500
-Received: from mail-yw1-x1131.google.com ([2607:f8b0:4864:20::1131])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xY4d2-00009y-Ho
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 11:53:26 -0500
-Received: by mail-yw1-x1131.google.com with SMTP id
- 00721157ae682-8b4c685c751so95243877b3.1
- for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 08:53:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796057602; cv=none;
- d=google.com; s=arc-20260327;
- b=rCfizpmQ5hDymvtb12iIXG6JL74xw0/Ws5jck/PaA8pOissvTuBxqQlGtePSfPFXLE
- A9TJFiryipjHYCjZOhbNGXa5bDFdqncZETeX16jESEeZg0ytXSJgC9iIjxXhzubu0HEK
- 7vAdbTx14XI66wtsJpyCxyhl8TaC+pUCl6h8Z4hkZxVmsEPS+/riE+xMLq/1HdvC42qf
- 49uBl7kGxQdSu1UxUR9jwrmnvIiZ221Vp/uFji1M/Ey8M8G5PIFri1d58Qywcdf6/Xi+
- 15DsYSDc9tHYNlRVIJzFJkI2K0EW1vknZPmyVnCxeAmpZLyettEWO5Nwtg+srO/Pitfy
- iG5w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=XCLjSztpI8OYjJQAt4GekUMbB7a4aNYDat/ZwEGENl4=;
- fh=cmrvGz0IiWrl/gInuSXWUDlSbIwVenPBQWAlpUE7yhg=;
- b=mrjGF8BpKGtox2e4P4hxJ7UTb9MRFuOBBJPFLPwkJe9ApimbqF9nBniVhKvNTyYOAp
- uc/knzDZOXMhqP+0hqlyGgJKa9+FpmXekv8H5DSIjmc5g3lGSGMoht1Y5bPhQ68v1jeP
- gtbLsvpLt4ZgemsKbO5cYnJVBADKdP5jfglGyqXpfmHjO4JGqwGlhObp2vz74Qx8N8gU
- Li1OwgAZlmYrq/ktIzATYa1QRbwJD5TiK4VszUO6VVHhLkT1ByAQzhhyQ4hwt8wnRs24
- 4b+w2l4W/pL6t9ruSBZeDyGAcI6mCfj4cAXtj9K4H4azAZt//ZkbAkcDZt5nJexwMyIB
- 49Pw==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
+ id 1xY4fB-00011U-3F
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 11:55:37 -0500
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
+ id 1xY4f7-00067D-9R
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 11:55:36 -0500
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6AUFjsuX3116171
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 16:55:31 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ +X3UUlf07zPFsZr8pMGkazfWTMckG1PSVLHTLlGsz0c=; b=i9S67Syj8DP9X9v6
+ sUnAOCJlQq8KnHWavURbSWUgbIgxGXWwH5JmQGXpTsMwNJ04A3PdW6rj2Y2yL0Ay
+ h79vRU7h4wCPegatvbUEFifAQB+5Ley7cG4urk7nTl4L7VUwZNxZsxLr8xvsp9Qz
+ xVWbo5MzrJx/OU9Ving0o+td7t16XbCg6tRcFIBJevQC+ClravhZ2wIyNeBBaG2R
+ k5lkDOZN5Xl7mqPsFraN3t2z0+XF6n5iJXuWmLB42TgHsxJIEgy27kLZ7dyQFVez
+ tdBPWQQB0q2NFOxN1NRev4nF9l/iAv6ZoSkBcL1wZpGjqPTGAPOq90ofucfoNSJ6
+ qLOaew==
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com
+ [209.85.222.197])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j95ndt1sm-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 16:55:30 +0000 (GMT)
+Received: by mail-qk1-f197.google.com with SMTP id
+ af79cd13be357-93f20addba1so1589221185a.1
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 08:55:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796057602; x=1796662402; darn=nongnu.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=XCLjSztpI8OYjJQAt4GekUMbB7a4aNYDat/ZwEGENl4=;
- b=sAToqdU+YrhT4CeJFemCZFAIPE0SBzEd37LimQkxPMY97wMBIB45ZehlWDpBsq874T
- 9hJ2kmQEwr33MDR2cHifD71WjWNQWxT5K+iv4eCkSt76LiHQqvU04+2DzXfjGfHmGmPV
- Im3j8Mxfsq5vYkENHBMocnoeUXaVbtHBGjEBhMHPWchca49UT2OHHMJ7OHE6BgodQ796
- lhoup2WuEno2MVgfin5GDBgMNlv9JFuJ0DHrXHQV59lk3ZUDpBNPNRiY+DmWcPt7lbV8
- ZMbT2zas3GlqGWzX8Otr5Wqnv7Gh8c9bw+9+SiN/sJRJTYs+EKPWMDAyIUgPI3EY1LNm
- XOVA==
+ d=oss.qualcomm.com; s=google; t=1796057730; x=1796662530; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:from:references
+ :cc:to:content-language:subject:user-agent:mime-version:date
+ :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=+X3UUlf07zPFsZr8pMGkazfWTMckG1PSVLHTLlGsz0c=;
+ b=avz6WKDP+l4SR8nYczlbUGI8wSPnFJhWfAbNHXMU2rYKUfGRpgJplxakTN0Zdkl2Z8
+ KsYE44DaKyZ/fW7Z+DarOSxG3yLNs7ln6y2qHC1OICOjMHKjwl/Wfh7rDYS95E1yDFLF
+ foCLaN4fJqsbHQw8Cq9XrHzz7hs+eX5zeDnqqaSZnudMkAubAHTav7az6YFNvgXMkYPh
+ l5nK5ZtAhW4AXKUYegC6AGpfFAXWRbozGPg+PNMym0F/1HNHXryswJP9EDETdf9b15Fb
+ ngOMFMBMnLQEpyjlHDiN1fNvYv8VsFib0OuR/iwa/noF+lmYFbP+OqhFmvjE3riRHIf/
+ 2PlA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796057602; x=1796662402;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=XCLjSztpI8OYjJQAt4GekUMbB7a4aNYDat/ZwEGENl4=;
- b=wJtAO/Em2G5jm6mmCWVtpQQR8ekBoJiTQ7Hq/wKafM0Y4uNPLQHPzffJ0cUdevFUrY
- fyFDwICeOMFn+N0c7Pf/nep888VN0FpUcVzGTnZ4/FpjKgyj/Dz1y+yJCBJ6ICp5sE6T
- PlAdr7Ig91GLYMDyNlyx6UKNQAqfb5s6eAUCg/CVQeH8Eo7VWC0BcAWBJcPCBDHRJTZx
- gsiY7EBUQ30rQbifqT3TbFyOkHduTUaytdI8Hoc9MbFoTI92bkn12qcfah9MFAbdUP4A
- tW2X0mCORgBTw5jOZ4iqM7VeAJhLK6u3xb20cgvMKMwio6CdP2NyBBZR5iDqt8pjVLHQ
- m72g==
-X-Forwarded-Encrypted: i=1;
- AL+hErGnQaWj862D6AhEIjciwnE39udvjNWZ+33P33/MnlemGf2vdKROVcKnAHkVLvXh+CtkDuBAB7sWAt5y@nongnu.org
-X-Gm-Message-State: APuU4Z/BOBPHUYvkVblp5Fdutfc95/Tp3iZ4Xroq58zKR5lmxi8z1eiy
- nGGiM0dCWZNK2k9bqznHGiC9jrF2AbNO0P+gIl9l6C6KGEQwuOS2mRpFm1D3I/2hWCOeYAa77v7
- 3mLfeCbxrrkKJETc/w1LTlX1q7CUiFAacA/zJqPnFjQ==
-X-Gm-Gg: AZFdTZeyWDFbwNbG5hXIKY5W2PhMdNFd4+QPOAh7udS6xxiEnzklYBOwwAmn4YaR7mM
- 1Q1CYoGVZL6FBb1+wEgMKPSz2s6ny3h483yPbI1uOm7B9kGzNP0smQ347ADZOxk5t2vZ6BJIod3
- 5/YXA5lGwl/H8J4td+h6IaqDBlLkkeML3nZph4eqxmLzMxL0d1qg2jgs/wSq4H7xbW+/LULULHF
- 9/6TFJtApd25g/DbnanZ8F1kiIDHvp8uXSL6YiqoAznQh7+0u3MuaTXgSHxOmFXY6BJilSegU92
- kXUG4Rc09fUUxrMsQ6HsvGWhziQZW5A0MOehSKFEtLWSQfFV7uGGIoM4p3YILMYsjNWUrrx29u8
- /d6HwvHNqtKG9WuuxigU4aHe0qYOiJyJAf+zYlcQSsealpNj7GKSf/f2y2U4sc7qtqjuxr8edWW
- FfWGoJdybc0PCrefZnYhHo
-X-Received: by 2002:a05:690c:448c:b0:8b4:d84d:cb72 with SMTP id
- 00721157ae682-8b52047e764mr120511317b3.54.1796057602397; Mon, 30 Nov 2026
- 08:53:22 -0800 (PST)
+ d=1e100.net; s=20260707; t=1796057730; x=1796662530;
+ h=content-transfer-encoding:content-type:in-reply-to:from:references
+ :cc:to:content-language:subject:user-agent:mime-version:date
+ :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=+X3UUlf07zPFsZr8pMGkazfWTMckG1PSVLHTLlGsz0c=;
+ b=ua6KcWaPts6255BaabzVem35+lEVAXzsMdY5qaEHFTZcn4lOco4ppSbvEHYEdxKvVW
+ AYYlyClVhzrYTzAM6ujXLxDVYEhfwLlB1lNff6T6HB5lGw/qrp+TH2Cg2um7zmr4KKgo
+ lO057HLQosp5usUsDljtQBA0ourJKJQx80kpsT6dqtFPs+1vbZlqULsI9/tvOgDrOGBe
+ 7ojfUBOBZ6H5K9kmsYxQayTBCpucGu5+BXa1BHDrrHtaDePpDxPhVhY/80pXxQxgBLyk
+ FaYEVz2HPaWkJT5jIZJ/IVyxZtwHr7mKfqWQb8YGzG+zq1UAhEap5QMdiMs6y7Ey1Vmf
+ J7xQ==
+X-Gm-Message-State: APuU4Z9BF+3w0d2D+PMe9OgvvZ4fwG8FO7brKKiBjOFDBC/6yKBPcdPa
+ XHkCxKgTc3GONbnykJPQE9CAE0UXec03P2HuKCj9dYG/yrglB4c612EsD47ycTBt1EdvvM2Ug2P
+ sFLjnndh59nPSD6byN4APpd3+gVocqrMiM+aJNAcCPFTPbkC0z42TgrP1yA==
+X-Gm-Gg: AZFdTZejNhcvg5uYKHOM47rVPrPBjxIKUWVyWKx6ifLhGAqydQvbBh46/Tfi4lwr2Iy
+ WIbiQoLuZh1lhGXLYVjYIWJSHvfTYrUKSY6i/+lBAGdGQOz38IsRO5RXdqGkvz58LJ8E9C5dsKU
+ agnvKkKHMI9CWsHUA13aclOov9bhJ2JYkwfAoDTgGKqn2X0QjPb3mZimXEk8bY7ThU78dEHfbbf
+ 4vli5n0bqWTSGp9ChAEM8MLV1tRw3d/QVKeEsDGHTSD0+JLyhpYmFeCs61yZl2wy8eXrLkDvbOH
+ sg/fR0lWsWkyAXxe5D3EcVQpO0UD1bSCqD8T5xTLjdIHBC+0P87e6S/ZOpeoBwlts9ZjReCbXud
+ TkYSTqeMi1arFIV/6V8OXecfZjSdbkxdBozykQPQjwm4oy1N48YgjTfhvG2ZMNPNXYzWDIi14AZ
+ 8yo2fR9cVZ/Dr6UpBx8dZin4Xl1jlQ3m0=
+X-Received: by 2002:a05:620a:4413:b0:944:1fb1:690e with SMTP id
+ af79cd13be357-949baa03ceemr6140563585a.63.1796057729731; 
+ Mon, 30 Nov 2026 08:55:29 -0800 (PST)
+X-Received: by 2002:a05:620a:4413:b0:944:1fb1:690e with SMTP id
+ af79cd13be357-949baa03ceemr6140557785a.63.1796057729225; 
+ Mon, 30 Nov 2026 08:55:29 -0800 (PST)
+Received: from [192.168.1.14] (alyon-655-1-564-32.w80-9.abo.wanadoo.fr.
+ [80.9.105.32]) by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4ab6a68048esm68906518f8f.29.2026.11.30.08.55.28
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 30 Nov 2026 08:55:28 -0800 (PST)
+Message-ID: <faeffe30-1374-4405-b206-3887401a6ae6@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 17:55:27 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261126143258.1056688-1-frank.mehnert@kernkonzept.com>
- <87zeuq48pt.fsf@draig.linaro.org>
- <CAFEAcA8XCnHrhsFbdkQT_ta_YV37AAthVE6Cpc-E3GQhZPDWVw@mail.gmail.com>
- <MIzUIurzSSybFI90q-KDKw@gmail.com>
-In-Reply-To: <MIzUIurzSSybFI90q-KDKw@gmail.com>
-From: Peter Maydell <peter.maydell@linaro.org>
-Date: Mon, 30 Nov 2026 16:53:09 +0000
-X-Gm-Features: Aa3M54rX9hrumhpdhFoOVOhdKklFA6G4W06_qFUuWfc7eZxV7No8zLmBu9gMm1s
-Message-ID: <CAFEAcA-Lwj_cgJ0vQhkyXs1WrrVCT-tZQRfByTvvCmVjjYc8YQ@mail.gmail.com>
-Subject: Re: [PATCH for-11.2 v2 1/2] target/arm: set the event register on a
- failed store-exclusive
-To: Frank Mehnert <frank.mehnert@gmail.com>
-Cc: =?UTF-8?B?QWxleCBCZW5uw6ll?= <alex.bennee@linaro.org>, 
- qemu-devel@nongnu.org, qemu-arm@nongnu.org, 
- Richard Henderson <richard.henderson@linaro.org>
-Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1131;
- envelope-from=peter.maydell@linaro.org; helo=mail-yw1-x1131.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH-for-11.2? 2/3] hw/block/pflash_cfi01: Allow zero-count
+ buffer write
+Content-Language: en-US
+To: Peter Maydell <peter.maydell@linaro.org>
+Cc: qemu-devel@nongnu.org, Hanna Reitz <hreitz@redhat.com>,
+ qemu-block@nongnu.org, Kevin Wolf <kwolf@redhat.com>,
+ qemu-stable@nongnu.org,
+ Daniel Skinstad Drabitzius <daniel.drabitzius@northern.tech>
+References: <20261124185556.81132-1-philmd@oss.qualcomm.com>
+ <20261124185556.81132-3-philmd@oss.qualcomm.com>
+ <CAFEAcA-cCgtPvJmqnwCw7PV6EcdheXLTQxt4JT7MW5J1G7oJtw@mail.gmail.com>
+From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
+In-Reply-To: <CAFEAcA-cCgtPvJmqnwCw7PV6EcdheXLTQxt4JT7MW5J1G7oJtw@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Authority-Analysis: v=2.4 cv=BPgmP1QG c=1 sm=1 tr=0 ts=6b0daa82 cx=c_pps
+ a=50t2pK5VMbmlHzFWWp8p/g==:117 a=lZDquRDjqjh+6htrSBzAZQ==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=p0WdMEafAAAA:8 a=EUspDBNiAAAA:8 a=69wJf7TsAAAA:8 a=KKAkSRfTAAAA:8
+ a=XnQB0uMNewl15h-D0eAA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=IoWCM6iH3mJn3m4BftBB:22 a=Fg1AiH1G6rFz08G2ETeA:22 a=cvBusfyB2V15izCimMoJ:22
+X-Proofpoint-GUID: 7a6BO_wMn7vNhmR1oZ9Z8H7EpmNYWuEe
+X-Proofpoint-ORIG-GUID: 7a6BO_wMn7vNhmR1oZ9Z8H7EpmNYWuEe
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA2NyBTYWx0ZWRfX4IKC6GShBYZr
+ s0R+cRCfTiCl8fGCglKU4ErwGF8w7nqzCZBhDoBrC9K2s+VWEuBl/6RAqBs3mgCzPliNJ0o2BwL
+ CVkLM1kuDpzgTgquk6Hck9zOS4ry/WY=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA2NyBTYWx0ZWRfX4/39cldwLQL9
+ a8UF3FJNdL5+dA9j0Xq7T+1WMDj6d0O2Yd/3GVaTqRXJlLusiU5NvaMDXs6h/kve3bqqBa1O4co
+ 6xVxIIE+6SItq8Md+YiezMs/2y/ZEOFpHVqEkS6QZ5vbth/P2p9+r8ZSRZVQLw6BkwbLIZQxyJW
+ r5nNVtE80VCpB98SblXAMQWqKYuXUgLyzI1ddcR3H53bhJrW4481EfD3dYISN3OYy6LSu9UvJDo
+ BZ9oYS7wAZpdRH7tm4gQVkWIzIlTEgtFFiZl5+hzP2BwLMS0+uRWqiMuJTVfIE4FKOrepPx3ReA
+ zVt4cseSwb/2gPUtX5JKwPtX2uJsYzc2EJZVbaEJym+HUjkMYVIazBdiqJMbzBjowV1MMZSfaHt
+ XAcf72NGi+pzeQSlycK4ouuIn9O6P2BFa2ahgoFsyz3vVkVtts0QFF5N5gwtjm5sLLPJmQGuMWp
+ nWR/zF25uznsesTEmhw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_04,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 priorityscore=1501 malwarescore=0 suspectscore=0
+ phishscore=0 clxscore=1015 impostorscore=0 bulkscore=0 spamscore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2611300067
+Received-SPF: pass client-ip=205.220.168.131;
+ envelope-from=philmd@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -119,71 +157,51 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-22.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 30 Nov 2026 at 16:36, Frank Mehnert <frank.mehnert@gmail.com> wrote:
->
-> On Montag, 30. November 2026 17:23 Peter Maydell wrote:
-> > Actually that makes me wonder; in the quoted lock sequence in the
-> > commit message / Arm ARM K11.3.4.1:
-> >
-> >      sevl   // make sure first iteration wfe doesn't sleep
-> >   1: wfe
-> >      ldaxr  w1, [x0]
-> >      cbnz   w1, 1b
-> >      stxr   w2, w3, [x0]
-> >      cbnz   w2, 1b
-> >
-> > and its corresponding lock-release:
-> >      stlr wzr, [x1]
-> >
-> > aren't we missing this case?
-> >
-> > This patch sets the event register when the stxr fails, which
-> > means we won't deadlock when we go round the loop from the
-> > second cbnz. But there's also a branch back up to the WFE for
-> > the "ldaxr load was not 0" case (i.e. where some other CPU already
-> > holds the lock). Architecturally the thing that wakes us up from
-> > that WFE is the fact that the ldaxr means our global monitor
-> > state is "Exclusive Access" and the other CPU doing the STLR
-> > into the lock address will push us out to Open Access, setting
-> > the event register and waking up the WFE.
->
-> That case is already covered by HELPER(wfe): after the ldaxr,
-> exclusive_addr is still set when the cbnz branches back, and WFE
-> returns immediately while the CPU is in an exclusive region (the check
-> added in 01b223f895a7). So the waiter spins instead of sleeping, but
-> it does not deadlock. Only the path from the failed stxr reaches WFE
-> with exclusive_addr == -1, which is what this patch addresses.
+On 27/11/26 15:16, Peter Maydell wrote:
+> On Tue, 24 Nov 2026 at 18:57, Philippe Mathieu-Daudé
+> <philmd@oss.qualcomm.com> wrote:
+>>
+>> Linux's Intel CFI driver emits a zero count for a single buffered
+>> write (one write cycle, at any bank width). The block update buffer
+>> was only started for non-zero counts, so the data was rejected with
+>> a programming error. Enable the block update buffer for any count.
+>>
+>> Cc: qemu-stable@nongnu.org
+>> Fixes: 2563be6317fa ("hw/pflash: fix block write start")
+>> Reported-by: Daniel Skinstad Drabitzius <daniel.drabitzius@northern.tech>
+>> Suggested-by: Daniel Skinstad Drabitzius <daniel.drabitzius@northern.tech>
+>> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4111
+>> Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+>> ---
+>>   hw/block/pflash_cfi01.c | 2 +-
+>>   1 file changed, 1 insertion(+), 1 deletion(-)
+>>
+>> diff --git a/hw/block/pflash_cfi01.c b/hw/block/pflash_cfi01.c
+>> index 78cb221ddab0..72c544dee8d2 100644
+>> --- a/hw/block/pflash_cfi01.c
+>> +++ b/hw/block/pflash_cfi01.c
+>> @@ -605,7 +605,7 @@ static void pflash_write(PFlashCFI01 *pfl, hwaddr offset,
+>>           switch (pfl->cmd) {
+>>           case 0xe8: /* Block write */
+>>               /* FIXME check @offset, @width */
+>> -            if (pfl->blk_offset == -1 && pfl->counter) {
+>> +            if (pfl->blk_offset == -1) {
+>>                   pflash_blk_write_start(pfl, offset);
+>>               }
+>>               if (!pfl->ro && (pfl->blk_offset != -1)) {
+>> --
+> 
+> Reviewed-by: Peter Maydell <peter.maydell@linaro.org>
 
-Thanks; yes, I'd just found that bit of code after sending the mail.
-
-> Regarding setting the event register unconditionally after done_label:
-> I agree. The event register is local to the PE, so after a successful
-> store-exclusive only the next WFE of this PE returns once without
-> sleeping, and lock loops typically start with SEVL anyway.
-
-I think we'll go with the version you have here. It's only
-turning an unconditional branch into a conditional one,
-rather than adding a branch where there was none before.
-
-I've queued these patches to target-arm.next, with a slightly
-beefed-up comment:
-
-+    /*
-+     * A failing store-exclusive means the global monitor for this CPU
-+     * was cleared, which is a transition that sets the event register.
-+     * Architecturally the transition and the wakeup event should have
-+     * happened when the store by the other CPU occurred; because we
-+     * don't model the local or global monitors we do it here, which is
-+     * late but good enough for the usual "lock loop with a WFE" idiom.
-+     */
-
-thanks
--- PMM
+Oops I thought it was reviewed and merged with the rest
+as c12cd67241c77dd601f62004aacd02a636ecb07f. Thanks for
+reviewing still.
 
