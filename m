@@ -1,81 +1,81 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1317606A31C
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 14:03:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7C88606A31C
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 14:03:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=noQ6Z4HU
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=upYdclL8
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xY1wD-0004Gu-1w; Mon, 30 Nov 2026 09:01:01 -0500
+	id 1xY1wA-0004FT-Hc; Mon, 30 Nov 2026 09:00:58 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xY1vx-0004Ab-ED
+ id 1xY1vx-0004Ac-EH
  for qemu-devel@nongnu.org; Mon, 30 Nov 2026 09:00:46 -0500
-Received: from mail-pf1-x432.google.com ([2607:f8b0:4864:20::432])
+Received: from mail-pf1-x42e.google.com ([2607:f8b0:4864:20::42e])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xY1vu-0006PZ-Fo
+ id 1xY1vu-0006R8-Hd
  for qemu-devel@nongnu.org; Mon, 30 Nov 2026 09:00:45 -0500
-Received: by mail-pf1-x432.google.com with SMTP id
- d2e1a72fcca58-8ca6a12efd9so3941914b3a.1
- for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 06:00:41 -0800 (PST)
+Received: by mail-pf1-x42e.google.com with SMTP id
+ d2e1a72fcca58-8a07078200fso5466424b3a.2
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 06:00:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=gmail.com; s=20260707; t=1796047241; x=1796652041; darn=nongnu.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=oHQuArUpkeQkoxXn3CjBjSCyCt+Gv7/4LD1qCJ3uCSA=;
- b=noQ6Z4HUW7K/gbQCSIaCXqxL37sew1sJ1B7U63MIpLb7e8l/Eq63mG9JIin9a6x06w
- e+bThE8X+DWnACr8W0GSeMHV3N+i9WoEovmkLpUPZ6bXll05GysPYJF33D/4DennpfWC
- FoQ55YZHe2g+Yg7gGPEzQh9468A2fbRfOkKPS2cQx713VlQV6hk8prEnzCUAYT3p/8ld
- +HEfWfzk3Nlr9x3NUE4RigpSkbSWLiq9ON58omJ1RufHdA/xbRCLypBr4x0HJTIjXBP6
- fwuFrjYwck0twDn2EdkVOSph+nrzhyO9dVtnKmAmv52TKHTnnwoXs9mg3drq9A/haB1N
- ORcQ==
+ bh=j79X3BgMzy+ibb/et28kJp5HZGCZFr6NYkoNvgYKvoc=;
+ b=upYdclL8zc8eeoztjlOdqOwAoAErvQ24m1EfqfJfMAXxmhH710hnOKU7V3CiejXTVF
+ XwL8nqDHSGZ9299+lJW6zi+dtoM9U+/ZECweH8pPcv1xTg181tM5yvVhMdh5HFUxZHaZ
+ Il1K64pGfyqBZNQ3EHtTC1BM7aCHFNOXJJBPknH8J7gjmNbyuikdfWsATv6y/MoFdnzu
+ Tht5W5vimaVPOZ71lBcM0ugHLBJLDH19ChAneJlFX7d1n2SFxaR2HKzY7q0ASkTa5BZf
+ cM/sSmjdiiQDeTZXVHFLc4MP7ir9KWDmyyRnVgJC7FtzW4KsS2DlnW+qtSvMpeBRdgn3
+ rwcQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20260707; t=1796047241; x=1796652041;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=oHQuArUpkeQkoxXn3CjBjSCyCt+Gv7/4LD1qCJ3uCSA=;
- b=GRQZJsdgePuFMlWJ8kh9rZD0aIG9dQD7oTskAL0CkK4QJtTa6iCK6KWoKWPMQYdsLF
- 0a6EZ030SAc+QpGc8O85Bpc/XJUf4x4fe6oT7m3bowhjtsCoIxyfGXY0KdKfdTbsjbmw
- XqU0yIYvHfOW2vC1DPCtz+5TYH22moWj1SusyP1zszG9/mDdmz+jAZQYeYgpSdkUK7AE
- SXnrHyu1N36GVdljFpWxS0RshB9CN9HaSSKLDyACD8jVGUAEp0e5h5gL4QlOHHO4Kwal
- hU4oQqTc2jzX6CCWw5JMu+5cdLkNKYjBm+pgOZYBbcD/AVGP4+9Rve1ToSm1Yw85svjX
- Lqmg==
-X-Gm-Message-State: APuU4Z8HS9qWuWym3i+qyzHxMvRTaVFB4KuF94sB7BKzgM2QukdmkRoa
- ulxPZ+Hw279DVJa1abXbqu52vzDqQLSnAlZy6pzLOYqUbOGT+cyRzQKb
-X-Gm-Gg: AZFdTZemzRDWLFBTpYY2OPv1R03HnR10/2IC0AOa/saup609p+hpm++kzxz4WndbNXh
- yOxOQClRZyl5tomEThUuR2awhSN0DdGW4gfrvbkGZWZQamPCk4swlQrSfJS/KL6haWryCl1uaae
- uy/oYSsXZniwiaH7suXAYwoXRsDdkZwk0nuTVcg5XtZ379SfRHqZipkUs26a44wivJfoMgKRdMJ
- nh4Vi9XubxdAaXs/XAEcTzZDtl5cUg2RUQT90WmT63aK0bXTuy/wljaV/aZenaeblfkgS8+RgWV
- Of+rYMN42VKtp6u2qqKh41vPUeYbhJy1/aOauDd5hqfFF53esS402KFBpDl3O54nTPV9DrMvzWm
- 36OESjWD0T7xxSdh8PSU3PDJ4xpRjsSy2o/vhnWEQcEdaN/5F6dV3rKJOiLMwHwOBFVRG8rufwt
- 14KTKoZL9eRiVhlWjXvnT84Gjy3zhHlsKciC/19iVJo0+o/l0vHUwnMzZ4ykEugB2xdCxmNZLVg
- 5WGrXW++uyUb98dRdBOEjB3tfG5zPsvvnJCKU9uIXziDLDvBF3hMP3v1IlncCZlLLApPAsHiZXH
- dg4teMKCg3VrSTYo+EeBNrhpC1GJtZvi3lZHLho8pX5oCGCgLXVCHdhh7PFeRTa6xY2XVkYoGO8
- d9JUb6gGDykHDDyyk3A/uqcWNTSBThW4=
-X-Received: by 2002:a05:6a00:4b10:b0:8a0:6860:cb16 with SMTP id
- d2e1a72fcca58-8c8792a4a84mr27872107b3a.8.1796047240512; 
- Mon, 30 Nov 2026 06:00:40 -0800 (PST)
+ bh=j79X3BgMzy+ibb/et28kJp5HZGCZFr6NYkoNvgYKvoc=;
+ b=jA90PB1ezq2/v+0ZrzXt4R9pNAJouQo9t4/KeAKf1C0sAdY+gN7Oa/izYn+zHLZs94
+ T38xKhINtTlLX3tBSk/38r7RN3kQJEUHZ2OXeKBPq6GB+9Q7km3e/qEqacjuHq1mmT5z
+ agHGyF3emL2yCvbps5mtvG3dcAU5tfdAzt1/pxmhnF+OjSYR4ZuuyGjgkZe3bLUN/T6s
+ pEDbWmPYYGLj3RVsF81kJp5ABsdEmqzNsz9X//o149jzTfNrzX+oOcF7Smg2+DvmhkcQ
+ WtjeA1OIMUzbKqlUjrbuDlb47UcGS70TTI69wTJtRbeKAKCHsgVXqhxX3mHsDYMkX2oT
+ FLWg==
+X-Gm-Message-State: APuU4Z/KczPqBq/7YRcixm4PVjbh42wvIZc9znkHCgn40j21RENMM7qU
+ 15KI6ilZqgZTEI+Qo+NfGQJ3u+UlYNjBgyDyQOp20E28hK+TluEzjDyy
+X-Gm-Gg: AZFdTZfmXayVwZS8uBtpF+E4YxhbUr5OsYQV5gp+IZvfSTDLWC+Zko1P6y9zZWEay/Q
+ pQqIjft7+RSTFvshH1M8bwWHHqZ9oEJzS5UpVu0+cWpyD/vmT82oX1LhsVdpSmp8N2Wfk+XIlOF
+ V2GWV+G+w2GmF6HHY4KC45CvhKwQTk15zBLX3R9pBTrrnqihQ1BpQruOsSOpQVj8jEXYLL3r7C9
+ G2vntwZX9/Mk+2lGzkPj95OP/Neb9xxwIHr7NnePUlzdodRgUnPqZgsjzTPzncIzUS9jZ/GzJHA
+ yhgn1vJR7+Ov9s+mFdFXYjk+y6Jm/Hr4xhGg/qB+IFeCg7ZoOfUbSsg9w4uwyxxBwWXW+h58ggt
+ lMfusLWS7dfBgtyB6GeCz756dxj2quCOZSQR/1DfVeXs6bVDApCN+zLSAffbghr2MHVpEXCSX57
+ b7TbWq5tPO6v0DJqvl1z6a15kV1gdg+8eUJW4neJPFM6AvROfwom7LhNBU6NysdphLuFj3A5On2
+ 2S0saqPzeSGb6f9HpKNE25jCAMnKl48F8ML3xLX9ZQclCjU55fJuhsdIs7vh3ba2Edw9XZfsQJQ
+ km4bgIqpq9cSPfr+NwCIP+rkjiY2QNgA/9z0jfVOup51Qv0S3Vv//XqKOCtazS66hIo4eOk+sH4
+ R2jb2TGCakCzlekTNrf4w6vw5JtU5D+nD6XhwFbppT/maYL/MTtDz
+X-Received: by 2002:a05:6a00:3687:b0:8ba:f51a:1bc1 with SMTP id
+ d2e1a72fcca58-8c87c38be55mr29835904b3a.24.1796047239592; 
+ Mon, 30 Nov 2026 06:00:39 -0800 (PST)
 Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
  [2605:bc80:3010:104:21e:67ff:fefd:7034])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8c908a56acfsm17014413b3a.23.2026.11.30.06.00.39
+ d2e1a72fcca58-8c908a56acfsm17014413b3a.23.2026.11.30.06.00.38
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 06:00:40 -0800 (PST)
+ Mon, 30 Nov 2026 06:00:39 -0800 (PST)
 From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Mon, 30 Nov 2026 14:00:37 +0000
-Subject: [PATCH 3/7] hw/i2c/imx_i2c: Convert to Resettable interface
+Date: Mon, 30 Nov 2026 14:00:36 +0000
+Subject: [PATCH 2/7] hw/i2c/exynos4210_i2c: Convert to Resettable interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261130-i2c-resettable-v1-3-20fd09c9c35f@gmail.com>
+Message-Id: <20261130-i2c-resettable-v1-2-20fd09c9c35f@gmail.com>
 References: <20261130-i2c-resettable-v1-0-20fd09c9c35f@gmail.com>
 In-Reply-To: <20261130-i2c-resettable-v1-0-20fd09c9c35f@gmail.com>
 To: qemu-devel@nongnu.org
@@ -85,8 +85,8 @@ Cc: Peter Maydell <peter.maydell@linaro.org>,
  Bernhard Beschow <shentey@gmail.com>, qemu-ppc@nongnu.org, 
  =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
 X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::432;
- envelope-from=aleszlucero@gmail.com; helo=mail-pf1-x432.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::42e;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pf1-x42e.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -115,65 +115,41 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Replace the deprecated device_class_set_legacy_reset() with the
 Resettable interface by implementing the hold phase in
-imx_i2c_reset_hold().
-
-Move the reset logic into imx_i2c_do_reset() so the soft-reset register
-path does not call the Resettable phase handler directly.
+exynos4210_i2c_reset_hold().
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 ---
- hw/i2c/imx_i2c.c | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ hw/i2c/exynos4210_i2c.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/hw/i2c/imx_i2c.c b/hw/i2c/imx_i2c.c
-index 9b2d100..a8f4c23 100644
---- a/hw/i2c/imx_i2c.c
-+++ b/hw/i2c/imx_i2c.c
-@@ -60,10 +60,8 @@ static inline bool imx_i2c_is_master(IMXI2CState *s)
-     return s->i2cr & I2CR_MSTA;
- }
- 
--static void imx_i2c_reset(DeviceState *dev)
-+static void imx_i2c_do_reset(IMXI2CState *s)
- {
--    IMXI2CState *s = IMX_I2C(dev);
--
-     if (s->address != ADDR_RESET) {
-         i2c_end_transfer(s->bus);
+diff --git a/hw/i2c/exynos4210_i2c.c b/hw/i2c/exynos4210_i2c.c
+index 9fac588..95f5583 100644
+--- a/hw/i2c/exynos4210_i2c.c
++++ b/hw/i2c/exynos4210_i2c.c
+@@ -284,9 +284,9 @@ static const VMStateDescription exynos4210_i2c_vmstate = {
      }
-@@ -77,6 +75,11 @@ static void imx_i2c_reset(DeviceState *dev)
-     s->i2dr_write = I2DR_RESET;
- }
+ };
  
-+static void imx_i2c_reset_hold(Object *obj, ResetType type)
-+{
-+    imx_i2c_do_reset(IMX_I2C(obj));
-+}
-+
- static inline void imx_i2c_raise_interrupt(IMXI2CState *s)
+-static void exynos4210_i2c_reset(DeviceState *d)
++static void exynos4210_i2c_reset_hold(Object *obj, ResetType type)
  {
-     if (imx_i2c_is_enabled(s)) {
-@@ -168,7 +171,7 @@ static void imx_i2c_write(void *opaque, hwaddr offset,
-         if (imx_i2c_is_enabled(s) && ((value & I2CR_IEN) == 0)) {
-             /* This is a soft reset. IADR is preserved during soft resets */
-             uint16_t iadr = s->iadr;
--            imx_i2c_reset(DEVICE(s));
-+            imx_i2c_do_reset(s);
-             s->iadr = iadr;
-         } else { /* normal write */
-             s->i2cr = value & I2CR_MASK;
-@@ -299,9 +302,10 @@ static void imx_i2c_realize(DeviceState *dev, Error **errp)
- static void imx_i2c_class_init(ObjectClass *klass, const void *data)
+-    Exynos4210I2CState *s = EXYNOS4_I2C(d);
++    Exynos4210I2CState *s = EXYNOS4_I2C(obj);
+ 
+     s->i2ccon  = 0x00;
+     s->i2cstat = 0x00;
+@@ -312,9 +312,10 @@ static void exynos4210_i2c_init(Object *obj)
+ static void exynos4210_i2c_class_init(ObjectClass *klass, const void *data)
  {
      DeviceClass *dc = DEVICE_CLASS(klass);
 +    ResettableClass *rc = RESETTABLE_CLASS(klass);
  
-     dc->vmsd = &imx_i2c_vmstate;
--    device_class_set_legacy_reset(dc, imx_i2c_reset);
-+    rc->phases.hold = imx_i2c_reset_hold;
-     dc->realize = imx_i2c_realize;
-     dc->desc = "i.MX I2C Controller";
+     dc->vmsd = &exynos4210_i2c_vmstate;
+-    device_class_set_legacy_reset(dc, exynos4210_i2c_reset);
++    rc->phases.hold = exynos4210_i2c_reset_hold;
  }
+ 
+ static const TypeInfo exynos4210_i2c_type_info = {
 
 -- 
 2.53.0
