@@ -1,100 +1,102 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4C24606A325
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 04:32:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21DE7606A31C
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 04:49:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EZqudgLH
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Soq5kaVU
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xXt2q-00025a-WE; Sun, 29 Nov 2026 23:31:17 -0500
+	id 1xXtJq-0002p9-1G; Sun, 29 Nov 2026 23:48:50 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xXt2A-0001wa-EM
- for qemu-devel@nongnu.org; Sun, 29 Nov 2026 23:30:36 -0500
-Received: from mail-pj1-x102e.google.com ([2607:f8b0:4864:20::102e])
+ (Exim 4.90_1) (envelope-from <shraavastib@gmail.com>)
+ id 1xXtJo-0002ow-DR
+ for qemu-devel@nongnu.org; Sun, 29 Nov 2026 23:48:48 -0500
+Received: from mail-ed1-x534.google.com ([2a00:1450:4864:20::534])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xXt26-0005J9-CS
- for qemu-devel@nongnu.org; Sun, 29 Nov 2026 23:30:33 -0500
-Received: by mail-pj1-x102e.google.com with SMTP id
- 98e67ed59e1d1-3b58cdb9088so56705a91.0
- for <qemu-devel@nongnu.org>; Sun, 29 Nov 2026 20:30:28 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <shraavastib@gmail.com>)
+ id 1xXtJm-0007BK-QM
+ for qemu-devel@nongnu.org; Sun, 29 Nov 2026 23:48:48 -0500
+Received: by mail-ed1-x534.google.com with SMTP id
+ 4fb4d7f45d1cf-6b8a52db5f9so12088205a12.3
+ for <qemu-devel@nongnu.org>; Sun, 29 Nov 2026 20:48:46 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796014125; cv=none;
+ d=google.com; s=arc-20260327;
+ b=bFisoU+cB0s4JKVMyClRy+OBhXYNsW2hz0jEsFIU8mMZ3T8KIWRx/iDo9+XmyK71IZ
+ Uw/LfYCQqUb7WojiKJwLOekMkBWRQOuE9O4JRSF/l/xlv6+n4J0v43VAXGCrXVY/7QSl
+ G+aCQDRVSTrP03OekuOzDA1C9eErci5dTHKqIEhg48uZRzyZJQzKI/Vrk/6zSs6r7zlo
+ wu5pUN8Sx8h+kx+sn9BNy9t5nmM+X64vWihrm6QbgL8ichnZ614tJuQaou+R6tGeifOT
+ X/E9imPh5lvhOX7uuHXy78sjhIkD0BPPMtwDoP0igisJ6ZkKkEbsPNrUcsaAF7IKhePY
+ vV7A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+ bh=1MLISaPbxwNetnysaApq/Vh80BGiEBsgGxBMIOhI8ko=;
+ fh=ECYj48rbTcLob8ETMuLE5da0k7+bDw/PG2yM2b0Tdf4=;
+ b=M7FEj1rq5c0mt2+uQqTNFOfOsdbl8Wv+LRHDtROO6uEKC7nCI9eiOKp5Taj3BhZhLV
+ O0ErhtzcAZYXjwjRgtF4h3kCtekTchpS1+W0xXpbwV6v6gFMoky7TYt39rLLk/ca/Qtu
+ klrERh9SsaQxtzY2yT9j0wmbVcgViEE3LZPzTRMknMBxlDVaAdC2BChUNtWyH9sXfEei
+ +y4fQqZP9U9tk5b4rwYv4w+WRJ49iGi/GXf31pON2gOz1QK3BBNskO57xm95rfl8gHs/
+ iubvSqJtKtkQ7lTgOmUqxHuEu0gDmgo5AzyHgj2WPbMPCTUeBVKCtSzySspu5IeYbHqe
+ B4yg==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796013028; x=1796617828; darn=nongnu.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=uyP9PjDIm29mz13l0DNEHWgyad4JM1CLNrM+eGahmeA=;
- b=EZqudgLHn2531YQSB0vFXoC1Xp+4ZUGDajTO4mpcQErx8JXpHTMIoHfqi5v4xq+dZS
- 5pf5YZXukbCRhNRjS35Ldi6luBm5GuAy/W/8Kpl1xiYf7Oit5k2UoyaA1cXa0xQqYtv6
- s04jpg7egAalQgprVbnhkDi4JEwUBgOTrrusbMj7wVEas1d/dn2aE8cSu4q6gJmoPM2z
- R6Xpw6k7tYnCMH9n2kW98yh1ooASZAVbfvNdELZxEFjAhtRV0byocMgnygP9nbSAc16y
- IAkDseb+XOfXpeyzRRmQfQo9LB7vAluKmCEnnLIRNac3wnlFiHJrIk9rby/MlU7jqjUi
- uyhw==
+ d=gmail.com; s=20260707; t=1796014125; x=1796618925; darn=nongnu.org;
+ h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=1MLISaPbxwNetnysaApq/Vh80BGiEBsgGxBMIOhI8ko=;
+ b=Soq5kaVU6T+7AAL17MUxVBiVvlKCn+zME2mCcbDnSyH9eMKu8+XYNuul7LZ4gioNjQ
+ A0wsO5KLDf1hkc0p2Zwomk2UlgPn1PF4sOSG6PntG179FjI404qUAI3+wU7LI6DcmSMJ
+ bnsP6TDyvFxBrH+GCuag8e0V1LvnB10IIdTUzLoWl42mmuowz0nYj8Z0gJMWoe6NmKsx
+ QAqUSDxjikhnAWK06m8CSnP3wqWk0snMm6+IDByQN/c8y2vBqdMNlkyK/EvMsawqQrH1
+ lwmJK+te+OWpelRF2vvji79lnJYH/0tTubA4vuub0kTJHUzJpa2LMI4oO4/r+hu6i/8v
+ L+PQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796013028; x=1796617828;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=uyP9PjDIm29mz13l0DNEHWgyad4JM1CLNrM+eGahmeA=;
- b=L4zImutGXIlLitcfgMUuJp950NyH2uxSBN3/KfX4P0tPioHrNuWC4xw7pTiQPi1siK
- QfM/ZOBSlZRssTUAW40GhLD+xxhTIme6Lr7vgwIO85HUdi29e3svZWtPsy/yjGGaVQpz
- L8TfYlWUruZxbdhvnkiyrqWqlgNIe2JNVLHiog851Szq7SIQ/TendlNUa965PZRNteNn
- +0+8NbL9UeHSt8Pp9zzvJm7nBxlvVeS0/4imxNaXfh57gRwgHalLBZJVc+Zf7JuJyHz3
- L5f+YM+Z8j4zStH1ZyRkF5KlwyLuQG20fwsvmAvc2NI223z/JgSqLD1Kr3L+943n5HTC
- UHew==
-X-Gm-Message-State: APuU4Z9n9mpPzvsfhejv/+VXO4xosGIS445XqhF0JoLzcqaMzo1hP0Ji
- uAvtPmIGLk0vtP9osLOa5qlNbaYhB+GzfegKDJfYCXMqQull/fldwbq24M2rUxBs
-X-Gm-Gg: AZFdTZdIwA1ANnHfVCQ18W04KI/VusqSbehi+TERipZ0nl+KIv2zGp65RTAMTZ72IH3
- RmMM159XMI4Od/H83FRb+t5TvzQBpWbAg0dVaoEb+284SFulBu5Ak+hymxEgZ0l2gfyKRQJKRwx
- PG5SErF30QXHKNmdsMZcOGQtAWMlRnOwjRk4fpaGpIj2tF4+2HEkY9BQToOdOHV36SDNTIaWAe1
- XV69lTNUw8G3aUsaFzXj4nGKsRl3vjlISgCHjepwN6WZJiyVHh9lo8Tda4oRDgiccdzyvHXDItg
- faFTxVpe32xPo/hruCadtuq/LGrhxotJIw1OmnTaQxyS5U6c95K/v63RUhun+y9jFUjWC57Ax9B
- iQv1fwKug/5ntnHg8L+iqEX10od8GCV7LtM4m3/dRQVFIeh1O8WkRboB8gQn0k149HAYVDlFKYS
- Lq3X3BZfOkzFKU6NvgYkbknU1iOkoSJEscHtcB2bfkAYCWHe2UqFjgGDFGdGtU75q1UV93UA87k
- f2li38VpOVC+w9DGlFH96yaNOkM0K5wMGqCiMayW+GqSPhLIgwpBqjELqSVIsHlJZHa5cKCwDRB
- /lpq8NqtB953Sm6v9dccXB+PvBcO89xW/MJBkXjU2upV1j+/ythBRg2pXx7BjQuwGnkCmibsIxH
- eRuARfpkEK1QEtmjQNzkOmw7B5T5OnrU=
-X-Received: by 2002:a17:90b:2585:b0:3ac:a11a:7c7f with SMTP id
- 98e67ed59e1d1-3b41c9cd182mr29241518a91.23.1796013027894; 
- Sun, 29 Nov 2026 20:30:27 -0800 (PST)
-Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
- [2605:bc80:3010:104:21e:67ff:fefd:7034])
- by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b40f4312dfsm52269511a91.3.2026.11.29.20.30.27
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 29 Nov 2026 20:30:27 -0800 (PST)
-From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Mon, 30 Nov 2026 04:30:25 +0000
-Subject: [PATCH 4/6] hw/block/pflash_cfi01: Convert to Resettable interface
+ d=1e100.net; s=20260707; t=1796014125; x=1796618925;
+ h=content-type:cc:to:subject:message-id:date:from:mime-version
+ :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=1MLISaPbxwNetnysaApq/Vh80BGiEBsgGxBMIOhI8ko=;
+ b=gRmr1eX2zlEDKQ6mNuawsGrb3vS6py692VSIOy7IcUeZe71ySqNviKT2/uk2DJrpUa
+ /3ZztUv+y4QA0X4JoPmdNPnyXZBIrYYny14z5fLfG6aQByDWvqgDbz9M8QBmWwd22CFj
+ s5tJOL4BgwVIcAzT0RwnGMNbFTKPXQGOakgwS4P3EB8LSVqUJ9ztG80KcjRR3qEZs3UF
+ vTpJ4y01JxzNDV6Yw4yzPp6y0CoaCSE3Zm1CuP8nmuPQ38lk8wJOfrQM+erCabqhC7SE
+ RroLLkDoGt1wferAGwOlMkOJzPigmPJWFSkGB8Ziw9VLa87SMKfTWCtHhpU8d3Qh4BIC
+ 3BrQ==
+X-Gm-Message-State: APuU4Z+BT5irM31eAow/YTJSepnJWS93AQ/0wjyTNQ7la/aveW+g2Axx
+ j+T95EgMy1E5rbW7cO3/hQXarjR0lClrHgTBa4dW6G7FIoAyIEvuFG5VBgPiZNbOfxzj5mdLtfk
+ tw3NIPx9UCFTOVrNtxH5ORnbgbUdUH7UX7IBYXxs=
+X-Gm-Gg: AZFdTZeEulQYkcXvHtKRInj+K5EiKHWe+0oVXzamccSYOC/zRxUif9SWzYKUR67RIp8
+ fCm4l9T+9o/fp/97feALokQkEobf/Qivbty1X2lAvGVavwouvoHyFkKIG9qn82aFPig8X3bBLDe
+ gazFeXsWZxDf8Kjh6EZ+wdmqPuuKaLX2I9Jkc2QQFqfTCkI23e7qberFVgM6lkSzen/9tsF8I56
+ 3jOAMq4XOOedcfz8AHvcf5FQEc2gpvNHGdMeh1L8PhEt6Zu2dLN0KSFtvPByQbSEceKsJMg2CIY
+ ADzLvpH4Xvk5Q/yp/VVoeK9s97eo2acsGefguW0bQFi7JdlG/s7UmzEIT/kVKAgE/RS4GC8Vj1r
+ H8Tog0819U/xoS2WsHRl8VUqnX1cIcRTBEhnB0Nib7m0zORXf3pyCMjevoABIO08HB0DZRbgGwj
+ 1g4A4I5/S5G33WUNv/1SjKPVM=
+X-Received: by 2002:a17:907:a88f:b0:c46:d493:501a with SMTP id
+ a640c23a62f3a-c513a8410d9mr2677558466b.22.1796014124856; Sun, 29 Nov 2026
+ 20:48:44 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261130-block-resettable-v1-4-4abdcf28df01@gmail.com>
-References: <20261130-block-resettable-v1-0-4abdcf28df01@gmail.com>
-In-Reply-To: <20261130-block-resettable-v1-0-4abdcf28df01@gmail.com>
+From: Shraavasti Bhat <shraavastib@gmail.com>
+Date: Sun, 29 Nov 2026 20:48:32 -0800
+X-Gm-Features: Aa3M54rrgw_-a6tSz8aMxb6Ly6tQz-M2kxnLYzcfRhuWzztF3Wz2rbzL6eAxcjs
+Message-ID: <CAGq_MYmGFn1pRfsMC4p1h4_ek1NnOrBCvPxbE4bex-6YOYwftg@mail.gmail.com>
+Subject: hw/pci/pcie_host: making pcie_host_mmcfg_map/unmap() static
 To: qemu-devel@nongnu.org
-Cc: John Snow <jsnow@redhat.com>, Kevin Wolf <kwolf@redhat.com>, 
- Hanna Reitz <hreitz@redhat.com>, qemu-block@nongnu.org, 
- Alistair Francis <alistair@alistair23.me>, 
- =?utf-8?q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>, 
- Laurent Vivier <laurent@vivier.eu>, 
- =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::102e;
- envelope-from=aleszlucero@gmail.com; helo=mail-pj1-x102e.google.com
+Cc: mst@redhat.com, jsnow@redhat.com
+Content-Type: multipart/alternative; boundary="000000000000ec7b420661771fdb"
+Received-SPF: pass client-ip=2a00:1450:4864:20::534;
+ envelope-from=shraavastib@gmail.com; helo=mail-ed1-x534.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -106,60 +108,57 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=0.2 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Replace the deprecated device_class_set_legacy_reset() with the
-three-phase ResettableClass interface by setting phases.hold directly,
-as TYPE_SYS_BUS_DEVICE does not implement a parent reset method.
+--000000000000ec7b420661771fdb
+Content-Type: text/plain; charset="UTF-8"
 
-Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
----
- hw/block/pflash_cfi01.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Hi Michael, John, and other qemu maintainers
 
-diff --git a/hw/block/pflash_cfi01.c b/hw/block/pflash_cfi01.c
-index 7975d35..e837744 100644
---- a/hw/block/pflash_cfi01.c
-+++ b/hw/block/pflash_cfi01.c
-@@ -40,6 +40,7 @@
- #include "hw/block/block.h"
- #include "hw/block/flash.h"
- #include "hw/core/qdev-properties.h"
-+#include "hw/core/resettable.h"
- #include "hw/core/qdev-properties-system.h"
- #include "system/block-backend.h"
- #include "qapi/error.h"
-@@ -873,9 +874,9 @@ static void pflash_cfi01_realize(DeviceState *dev, Error **errp)
-     pfl->blk_offset = -1;
- }
- 
--static void pflash_cfi01_system_reset(DeviceState *dev)
-+static void pflash_cfi01_system_reset_hold(Object *obj, ResetType type)
- {
--    PFlashCFI01 *pfl = PFLASH_CFI01(dev);
-+    PFlashCFI01 *pfl = PFLASH_CFI01(obj);
- 
-     trace_pflash_reset(pfl->name);
-     pflash_set_to_read_array_mode(pfl);
-@@ -928,8 +929,9 @@ static const Property pflash_cfi01_properties[] = {
- static void pflash_cfi01_class_init(ObjectClass *klass, const void *data)
- {
-     DeviceClass *dc = DEVICE_CLASS(klass);
-+    ResettableClass *rc = RESETTABLE_CLASS(klass);
- 
--    device_class_set_legacy_reset(dc, pflash_cfi01_system_reset);
-+    rc->phases.hold = pflash_cfi01_system_reset_hold;
-     dc->realize = pflash_cfi01_realize;
-     device_class_set_props(dc, pflash_cfi01_properties);
-     dc->vmsd = &vmstate_pflash;
+I'm a new contributor, and want to take one of the "Functions that should
+be static" items from the BiteSizedTasks wiki as my first patch.
 
--- 
-2.53.0
+   - pcie_host_mmcfg_map() and pcie_host_mmcfg_unmap() are listed in the
+   wiki and are still exported in include/hw/pci/pcie_host.h.
+   - As far as I can tell, their only caller is pcie_host_mmcfg_update() in
+   hw/pci/pcie_host.c. q35 and ppc440 go through that wrapper. Git history
+   shows no external caller since they were added in 2009.
+   - The patch would add "static" to the two definitions and drop their
+   prototypes from the header, with no functional change.
+   - I will test the patch with a build of all targets, the x86_64 qtests,
+   and an "info mtree" comparison on q35. Since 11.2 is in freeze, this would
+   be for 12.0.
 
+Could you confirm this is okay to work on and the gitlab issue assignment?
+
+Best,
+
+Shraav
+
+--000000000000ec7b420661771fdb
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">Hi Michael, John, and other qemu maintainers<div><br></div=
+><div>I&#39;m a new contributor, and want to take one of the &quot;Function=
+s that should be static&quot; items from the BiteSizedTasks wiki as my firs=
+t patch.=C2=A0</div><div><ul><li>pcie_host_mmcfg_map() and pcie_host_mmcfg_=
+unmap() are listed in the wiki and are still exported in include/hw/pci/pci=
+e_host.h.=C2=A0</li><li>As far as I can tell, their only caller is pcie_hos=
+t_mmcfg_update() in hw/pci/pcie_host.c. q35 and ppc440 go through that wrap=
+per. Git history shows no external caller since they were added in 2009.=C2=
+=A0</li><li>The patch would add &quot;static&quot; to the two definitions a=
+nd drop their prototypes from the header, with no functional change.=C2=A0<=
+/li><li>I will test the patch with a build of all targets, the x86_64 qtest=
+s, and an &quot;info mtree&quot; comparison on q35. Since 11.2 is in freeze=
+, this would be for 12.0.=C2=A0</li></ul>Could you confirm this is okay to =
+work on and the gitlab issue assignment?<br></div><div><br></div><div>Best,=
+</div><div><br></div><div>Shraav</div></div>
+
+--000000000000ec7b420661771fdb--
 
