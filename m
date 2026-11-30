@@ -1,103 +1,98 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAED1606A31C
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 02:40:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE69E606A31D
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 03:02:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QIFP1XK7
+	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=KgPi57hG
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xXrJ2-00080D-Lm; Sun, 29 Nov 2026 21:39:52 -0500
+	id 1xXrdv-00078W-Dp; Sun, 29 Nov 2026 22:01:27 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xXrIw-0007zz-OL
- for qemu-devel@nongnu.org; Sun, 29 Nov 2026 21:39:46 -0500
-Received: from mail-pl1-x632.google.com ([2607:f8b0:4864:20::632])
+ (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
+ id 1xXrdc-00077J-53
+ for qemu-devel@nongnu.org; Sun, 29 Nov 2026 22:01:17 -0500
+Received: from mail-yx1-xb12d.google.com ([2607:f8b0:4864:20::b12d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xXrIs-0002qL-QH
- for qemu-devel@nongnu.org; Sun, 29 Nov 2026 21:39:45 -0500
-Received: by mail-pl1-x632.google.com with SMTP id
- d9443c01a7336-2f0621eec70so71174025ad.2
- for <qemu-devel@nongnu.org>; Sun, 29 Nov 2026 18:39:42 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
+ id 1xXrdX-0002Ta-9o
+ for qemu-devel@nongnu.org; Sun, 29 Nov 2026 22:01:05 -0500
+Received: by mail-yx1-xb12d.google.com with SMTP id
+ 956f58d0204a3-67921b515a7so10047968d50.2
+ for <qemu-devel@nongnu.org>; Sun, 29 Nov 2026 19:01:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796006381; x=1796611181; darn=nongnu.org;
+ d=tenstorrent.com; s=google; t=1796007661; x=1796612461; darn=nongnu.org;
  h=cc:to:content-transfer-encoding:content-type:mime-version
  :message-id:date:subject:from:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=MR6kGz98dZ7XN52Oo5DyKMBbGhQhj7A/HfmY5Pb2+9g=;
- b=QIFP1XK74K0Ooo3w2zm8bDy7PRfxpNcn2HgaxUNhqZ32RUtZXLOgCBli4plSGR8rld
- 0FD44fdQxpb2WaTvw8OcJngoauxMS8gGX/778PTsnhBwp+JH19f4ZVMYzz+t5cu6dS+t
- 0MPyPStDqVEMLhJwqvVRIIhuRcCAMat0P7btTMd9fmnfhlX1yJQEDnYztpSPAD86xpLA
- Kw/RMX1WsgVUUsH/zsHHuy9ErguLctFOzSIKCUpd/nUBgo8js+X48qOqgMNDcasIJZ3i
- kuacRaK6fglrbuQ1g6E56C513m288Or7guAEz8s9XQpOfF+Z7qyIfADqNafCoLqrViUe
- yVgQ==
+ bh=FzkkzXod/+pvwAWkL0dx7+boB3af8tok5G8ldGQ+Cbo=;
+ b=KgPi57hGLDti6g1DNbJ5pFo3twRCKivNmuvaAtQTXYAYOzInROkSo8/EuGeUxD4vqY
+ DGJPEwknXcKrYeTYju70uefMjdxcbBJaL0kSczdclT7LaHsT5ZJ4eT+VYg2kU+7X6TO8
+ 180QyRNXlflTPHTVxz1rejCktxjpTszOXuI9imJY1NAWXWzvrQ0iCMKS/AcwhL4LVM/9
+ Ql+AxVAikDrfF3sLqxbYiWPBjjxH/rr53xq7uHw/sbBqOsFdAzDmRMbsQeVQRrZnDnF7
+ Z1dDUQj2RKbjeSBuvZm/Y0P2gT4UpAopNXIEaneN9uRD+uhWPluaX6tHwAnB9FP5vIcc
+ fNcw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796006381; x=1796611181;
+ d=1e100.net; s=20260707; t=1796007661; x=1796612461;
  h=cc:to:content-transfer-encoding:content-type:mime-version
  :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=MR6kGz98dZ7XN52Oo5DyKMBbGhQhj7A/HfmY5Pb2+9g=;
- b=sAdXHqblyeogTRQeLT7juw+xYsn1NXbLGoLe/O6hqDMD0f6lxRJNDHIlZ2ZrjT2wrH
- 6bPErSok2MCjKEXITYPVq7QEtFE7v1+6nGUzvWAiSNJa9lqnpatu5YcJ9Z1IBvtAnUj9
- gdFQfN9vgrF9Ob5uoxycswGe9rGz4sOOXg4cjby9xkIeNb+Si54oTIuAIy+TYmi9AAim
- GrP82lF79pemt0OhzuEThg/dVViITg7SgWcF/dzj/9FZn54hV+C/VeCm3J8NRfLlaUs9
- T7RyqBw5Mi0bmayS4k+GHEfoB1z8h1lv4pzOlAY7vsAdSjFPvhygP6B2y37UJqX5c4zS
- j4Gg==
-X-Gm-Message-State: APuU4Z9kYEJZLs3VWhGGapMksrxyDTXf7hGfU5QjVUh3PoJJyT9LfRKF
- GcU5/6w9Ofywb6B9dBVcTdpbhNSwDUz9CKoTwYNPPemXTVDddi87/ZxY
-X-Gm-Gg: AZFdTZefXnN3frSi5oI0WDFfGoh8ZnxMylNzJ6Ha20nsuddfyWK9SYTiOY0Ru90ZvXV
- yamOKVbkWpuSQsyY0pGsROQbFaC/p8yppLj/NOgT5pUQkRhHS/2fRc8NFI22WJfcR9h0TcMa8MP
- WtxUIsrFDb7kv3NJOm2oWQh1CkycPp8Ad/dyCddUuxj4ouL88nDcn8yitONnfO0NiNp6OFo6Ttk
- QQJNoCTcEp31mAnlXfuvuP4bHRkutHa22hu4jYS4sJjmR0zphXz8OPY2ytvUNO3TePwMOUTxhqB
- z1k++/Dg3a4udbtphO5JPC3jZp0HOkWMPsCWRoNZzl8hmqGlInLO/XzSI48SftWJgES8tmAb2lo
- dgTHytINZLnVtt0fXT5ICSHlHgvv2MkH/ByPAYT0Jd1C9em3BMvzn6Hum0vXBMUiZeEdJ1s9P61
- 5uBLrtACbE+58EApJP49HmErS1zYPG2LINRmuVh0hUnFCOiId7YJP1xt9xs8bJVvWky04kWo8oI
- 1W1dbH79lb0MRAyg/Xbq2PMwEDAHhgaQXKrHk6vATvVoeeUPmTOpeoN8XGghhOhghGNni/ZgpTK
- hshaAUFsHfN9aybdTpEcif6kaIQAKk6gDvarrNOPi4Iw4PLIEB42ctZ6+c3c7hy+FWiTFjJnOM5
- 6+XsfiwTDwBAUKP52uhkbnTpvRwNLQSY=
-X-Received: by 2002:a17:90a:d2c7:b0:3b1:21d9:4c3d with SMTP id
- 98e67ed59e1d1-3b41c9324bcmr29333368a91.39.1796006380749; 
- Sun, 29 Nov 2026 18:39:40 -0800 (PST)
-Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
- [2605:bc80:3010:104:21e:67ff:fefd:7034])
+ bh=FzkkzXod/+pvwAWkL0dx7+boB3af8tok5G8ldGQ+Cbo=;
+ b=nEMyqyceUb5vmEupU5su5KMaAWys2zNU51+gNnuaK1bSbKuNGQ0n0qsfLsSNiu/LG6
+ prki7jbe99GRkr3Cm5/zFXb/BLgL/gPzfKhQzqiCnWTnOtnWLziITPrf3ykH7/iTDEag
+ eDkhT3/bH6r8MN8bpkHeg5y/cYwOEPsvmjK6DkDXGLRY0sj7Otfu3s092jXBWpXMyamV
+ HEA8vXBu7XRgXNVVqE4a/Vr/2lDZHFtLzKMDduPgK7nDpdIT/1Sk55z51nC5+lAFeqRE
+ f+UEMwVp7Bm7jNpXKQptMQxkomojeI/r5I+UsxZZYvYq+0uIWwT6Xp0HkRP4nl+na7AF
+ hdmw==
+X-Gm-Message-State: APuU4Z+O+C/z9J3kvGoef6e4ADmW8WfrchKyxIxQZ2r5Psg6bOjevi4J
+ BVhDXFw2czVJacUvMMy7W8de3sS0fPdHOrrA8f78fkHlmzUwlc3woe178X2sPQwvcrM=
+X-Gm-Gg: AZFdTZeMBI56O6NL/Axqa65JfYbvuL5cK/HNJHtRXHQdVz7QKSpQryKkAnsqrBL2cCn
+ a3Pq8wsY8I6kh+rg938z7zR31t0GdpIweLnLDfUOy5dENQqckr88prmTOdM3Unx82QF8szRDfsg
+ gUGPIavYEN64swaqVI4RL8aqQd43GAM2vVkKeSyZLKXvNMhZmXt/i0O9dj2Nh2WGifWQ4hhuib/
+ xeZ10ey5Xylr4FflSqCS8fJ/F+RhczQboRI39daXhLNgrF2wV/NnLBbJjOUPImofEaNlnXKCteA
+ QGP84JS5AHVqH9MrkQw5qwKA80WGZkgd8DdExk543WNu3aHOsEbF3bterqROwQAz0aiF3gJ09wY
+ 5Iz7QbAckudSgxtN/2niQcYFmCouybpUgTa6JxxpqeAEHXuy0MQbazeQT4+g04b1F/zBXAOKZqq
+ XMOIiTr8IcjPteTtNTg6HJp6ZOAqpNPdDOwqAs85dd1OhriRAUukHySZWsRoVC0qnzkNhy/DKLd
+ +fwy4awiXlYWP1dZ8xLdepJ8y0kStio/1TGHCnc1w0vS8XXqHiI0SEkCO9dcfjbeBb+w188K529
+ ckrdNJPe1XOLNZOhTSSq5VXRGOKIdEmlF+ZCxjFp5SThPLPoBv7tXSIVZtgPAmW2P0HEWKhq88F
+ LMxK71fsL
+X-Received: by 2002:a05:690e:140e:b0:67d:ba3f:a9a8 with SMTP id
+ 956f58d0204a3-67df43cb8f1mr14531350d50.17.1796007661425; 
+ Sun, 29 Nov 2026 19:01:01 -0800 (PST)
+Received: from [192.168.2.129] ([2600:1700:220:59e0:eabe:45df:5245:bacb])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b405d63728sm56301786a91.8.2026.11.29.18.39.38
+ 956f58d0204a3-67e6aeb61d7sm4305038d50.3.2026.11.29.19.01.00
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 29 Nov 2026 18:39:39 -0800 (PST)
-From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Subject: [PATCH 0/3] hw/vfio: Convert remaining VFIO devices to Resettable
- interface.
-Date: Mon, 30 Nov 2026 02:39:36 +0000
-Message-Id: <20261130-vfio-resettable-v1-0-e98306f1a06a@gmail.com>
+ Sun, 29 Nov 2026 19:01:01 -0800 (PST)
+From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+Subject: [PATCH 0/2] Implement some missing UFS Functionality
+Date: Sun, 29 Nov 2026 21:00:33 -0600
+Message-Id: <20261129-ufs_fixes-v1-0-cd67a74b1ae3@oss.tenstorrent.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBG4avIrBvIGDDQq0gXUf/oSFHJpCKId
- 29ql9/ivZMUSaD0rE5K2EVlXQr4UVE/hWWEkaGYals3zM6aPcpqEhQ5h+4NE+3g2fvQsGMq1ZY
- Q5biP7etv/XQz+vzb0HV9AaU8G15zAAAA
-X-Change-ID: 20261130-vfio-resettable-f0d7177a6131
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIANHmDGsC/yXM0QpAMBTG8VdZ59rKJsKrSNrs4LgY7SAl7264/
+ PX9+y5gDIQMtbgg4EFMi49QiYB+Mn5ESS4adKoLpXQl94G7gU5k6Yw2uXK2tFUGsV8DfkPMm/Y
+ 373bGfnsP4L4fJ++HeG0AAAA=
+X-Change-ID: 20261129-ufs_fixes-da2a51db8b93
 To: qemu-devel@nongnu.org
-Cc: Alex Williamson <alex@shazbot.org>, 
- =?utf-8?q?C=C3=A9dric_Le_Goater?= <clg@redhat.com>, 
- Tony Krowiak <akrowiak@linux.ibm.com>, Halil Pasic <pasic@linux.ibm.com>, 
- Jason Herne <jjherne@linux.ibm.com>, Cornelia Huck <cohuck@redhat.com>, 
- Eric Farman <farman@linux.ibm.com>, Matthew Rosato <mjrosato@linux.ibm.com>, 
- qemu-s390x@nongnu.org, 
- =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::632;
- envelope-from=aleszlucero@gmail.com; helo=mail-pl1-x632.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+Cc: Jeuk Kim <jeuk20.kim@samsung.com>, 
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, 
+ Kevin Wolf <kwolf@redhat.com>, Hanna Reitz <hreitz@redhat.com>, 
+ qemu-block@nongnu.org, mps@arvanta.net, tgamblin@baylibre.com, 
+ Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+X-Mailer: b4 0.15.1
+Received-SPF: pass client-ip=2607:f8b0:4864:20::b12d;
+ envelope-from=asrinivasan@tenstorrent.com; helo=mail-yx1-xb12d.google.com
+X-Spam_score_int: -19
+X-Spam_score: -2.0
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_NONE=-0.0001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -109,35 +104,63 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series converts the remaining VFIO device models in hw/vfio/
-(ap, ccw, and pci) from the deprecated device_class_set_legacy_reset()
-to the three-phase ResettableClass interface.
+This series contains 2 patches to implement missing functionality in the
+UFS implementation.
 
-Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
----
-Oscar Alejandro Sánchez Lucero (3):
-      hw/vfio/ap: Convert to Resettable interface
-      hw/vfio/ccw: Convert to Resettable interface
-      hw/vfio/pci: Convert to Resettable interface
+Patch 1 adds a qdev property to allow configuring num_lanes reported to
+the guest. Linux fails to probe the UFS controller if this value doesn't 
+match a corresponding value in the DT. Patch 2 adds a minimal
+implementation of M-PHY FSM states that are to do with entering
+hibernation. This is needed to surpress repeated error prints in Linux
+while the device is in use.
 
- hw/vfio/ap.c  | 8 +++++---
- hw/vfio/ccw.c | 8 +++++---
- hw/vfio/pci.c | 8 +++++---
- 3 files changed, 15 insertions(+), 9 deletions(-)
+Both these patches are needed to get UFS working in Linux on the
+spacemit-k3 QEMU machine, which is under review [1]. UFS works in linux
+on this machine after adding the 2 patches in this series, plus this
+small fix to the machine to set num-lanes for the UFS controller to the
+correct alue.
+
+diff --git a/hw/ufs/spacemit_k3_ufs.c b/hw/ufs/spacemit_k3_ufs.c
+index 03a631e45f..addca022bb 100644
+--- a/hw/ufs/spacemit_k3_ufs.c
++++ b/hw/ufs/spacemit_k3_ufs.c
+@@ -64,6 +64,7 @@ static void spacemit_k3_ufs_realize(DeviceState *dev, Error **errp)
+                        K3_UFS_VENDOR_BASE + K3_UFS_VENDOR_SIZE);
+     sysbus_init_mmio(sbd, &s->container);
+ 
++    qdev_prop_set_uint8(DEVICE(&s->ufs), "num-lanes", 2);
+     sysbus_realize(ufs_sbd, errp);
+     memory_region_add_subregion(&s->container, 0,
+                                 sysbus_mmio_get_region(ufs_sbd, 0));
+
+[1] https://lore.kernel.org/qemu-riscv/20261129-spacemit_k3-v2-0-462c078463e9@oss.tenstorrent.com/
+
+Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
 ---
-base-commit: 9751c62358073580cbf330a4df22077a7c6a407c
-change-id: 20261130-vfio-resettable-f0d7177a6131
+Anirudh Srinivasan (2):
+      hw/ufs: Make num rx/tx lanes reported to the guest configurable
+      hw/ufs: Add minimal model for M-PHY TX/RX FSM states
+
+ docs/system/devices/ufs.rst | 11 ++++++++---
+ hw/ufs/ufs-pci.c            |  1 +
+ hw/ufs/ufs-sysbus.c         |  1 +
+ hw/ufs/ufs.c                | 27 ++++++++++++++++++++++-----
+ hw/ufs/ufs.h                |  2 ++
+ include/block/ufs.h         | 10 ++++++++++
+ 6 files changed, 44 insertions(+), 8 deletions(-)
+---
+base-commit: 9cda597a1a3903d090e8e55e23f5b8a859da88ab
+change-id: 20261129-ufs_fixes-da2a51db8b93
 
 Best regards,
 --  
-Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
 
 
