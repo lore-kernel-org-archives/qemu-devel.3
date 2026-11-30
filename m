@@ -1,101 +1,101 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABBC5606A320
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 20:35:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DA5A606A31A
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 20:35:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=C7G9pQOd;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KxBfL+Wu
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jugemzWZ;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ev2ZNjst
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xY84z-0001F0-3k; Mon, 30 Nov 2026 15:34:29 -0500
+	id 1xY85O-0001VO-Fw; Mon, 30 Nov 2026 15:34:54 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
- id 1xY84w-0001E3-ST
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 15:34:27 -0500
+ id 1xY85N-0001Ts-1I
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 15:34:53 -0500
 Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
- id 1xY84t-0005Sf-0a
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 15:34:26 -0500
+ id 1xY85L-0005Vr-EW
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 15:34:52 -0500
 Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6AUKQDn5486582
- for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 20:34:21 GMT
+ 6AUKQY75487369
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 20:34:50 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- q24Phj0GWHpSZjUhO6iKVcXLmoRgiIVRx4j9lCa5JvQ=; b=C7G9pQOdd7ZUIUoS
- 5Z04BsnUZC8r4htGidU+sEMJuDluxHmedMDEI+FoyyVQ46zXAr1F8iUN3Ue+sDD6
- uvmBTF60amhSq7CNN1zZQ8/Ckf2dq2dUk5K831J5NehsGYKDLFI6WPlHkYNCvPCY
- K3Nc/cXg1vR9MwBpn6PwdCy1wJJj9S6nZRd/kpy14xIVSBrjxdIy11RVbFD7FwYy
- jj755VxO71EMZLj4Nu5WqRXhgrKhSWTj2eAvUMKUGH2WCzb0Cj2R6JB04BiASrQK
- TRBnNQFg1MenjN5CTuymgPONNVoVuzCoKbHyUxcAJX6BDa/12w1dNnrIk0W75HhM
- iIIcgg==
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com
- [74.125.82.198])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j97xyja04-1
+ vZHL3YBDyIn1j1shvSkpi6KOypEqlceBx3styvQ5tPA=; b=jugemzWZygG/mavu
+ QQ9eLjlLQQH/OiJONbga0l2kRq0p5WKByO40yy3f/Fw9iYZDvTWkerfwnrCGhS9K
+ BWR3Lq4dcIru0ktxSXlOKinfPwjPnphXQfcQBePrqYiNMTPOMam6lNIg/wMj/m8J
+ liGLLBDjHwBR3I7b1x1na+ytZ8tGr5x6ZziB4vRJD7wkKI9IZvxt1eqRS/Md4FAK
+ fnk+6Fl67uYbi6NpSM58rqkY5FayPByUpug0IUl05NdkzSpORGIVCCJA/sBvmCAN
+ jBhOgoF4ib2mEgIpCMdp7Kq3POXico3stYxJAjwVVdHveVrF95YWVrR+Ogucr7vz
+ oUvd9A==
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com
+ [74.125.82.197])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j97xyja2y-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 20:34:20 +0000 (GMT)
-Received: by mail-dy1-f198.google.com with SMTP id
- 5a478bee46e88-386a0f79047so12040144eec.1
- for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 12:34:20 -0800 (PST)
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 20:34:50 +0000 (GMT)
+Received: by mail-dy1-f197.google.com with SMTP id
+ 5a478bee46e88-386a65fca25so10494134eec.0
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 12:34:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796070860; x=1796675660; darn=nongnu.org;
+ d=oss.qualcomm.com; s=google; t=1796070889; x=1796675689; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=q24Phj0GWHpSZjUhO6iKVcXLmoRgiIVRx4j9lCa5JvQ=;
- b=KxBfL+WuEGiTdPfvE4U1vLm1d5epxlDLNjGDLgHdOhnwTZOWOo+p5aKg+j0HJ1sTs8
- MG81mQXB9OJ2olE39U969+7Uyh38dZAFIbVDOWIae0i3VGgHyV0CFlqzdg9aj9ecLbrD
- SRCfMxNT2WxsTX/+7biP0JJqbUxmJaV+vtB91QKURUMdFgcvCN4yA2ye89934qWj3GAx
- A0UucFXcglcJR4iXLIxGbZ+E8rCnK9p+UK/QokveAH25J0CmeXskrXGOtDAM3NjFWaID
- MzaT8FC6eqqa5zEU7OxdQ1BsgOftU1uMhv3LJoX/G0dy3J2UjOcH8Wa8TrJMBdSFt1zv
- dFzg==
+ bh=vZHL3YBDyIn1j1shvSkpi6KOypEqlceBx3styvQ5tPA=;
+ b=Ev2ZNjst/Ikb5ecyUak+SIIIpdArSJ1y9rjhPPEMON9fjJRfz28mt0eOjP6/N4uBfs
+ l3IlP0PVzmKyKmXb+fLs/2Yxjk+Kwd9WhE++IqCfXRJQTkq8R8Tby1MW37iTkXNrkRCY
+ 8fPRInQgLgZTWoJO7WgJvt9yZQUIgp2NyMM4NCBHt/txNKKcdzvq9cau0heuoT72vnjk
+ DDQS3C0v9GPoW82J6EIZZfkWpR4uUzJPHWDB8iBzeNEIh8hayfL6UsKvhbgPPebqiY9+
+ gexEPRlz9jC5g6wzAvoAxL97tGNg9cwrGCsHHGx7JnPIho9jT6CWBZoMvCZ7nJJYsZB3
+ +ukA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796070860; x=1796675660;
+ d=1e100.net; s=20260707; t=1796070889; x=1796675689;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=q24Phj0GWHpSZjUhO6iKVcXLmoRgiIVRx4j9lCa5JvQ=;
- b=SUNzFMHj1xSDkl+NJCbZGwbFt6zJFDmAda0LS2LkK7o/fiqnCUFhK7gpfU45j2KCJY
- 779idzyZ1bvvQ3y0pgyQPh7msmcQrc8linTQbh+IG3UXamgUWMUOpYNQfV1RlSTUISvL
- VqaO4oC/excb6zv+ytK4infWdntS9pnJMlfDxAFT68eby7AJCxSQkTRSDYuVcMXJcK9b
- l5xESk4YZkwwiiKZekKt1jINbrKndu5A5Pize9MY7yPy3OzEmXdiTNzRut0xqokGYl4E
- 5Dp3kyWXAfrjKPTwjWtz8TyeYLJA44VR2knSQXQidg3SsIX4IilGu6jWkYSGlJA7yw6j
- 52hw==
+ bh=vZHL3YBDyIn1j1shvSkpi6KOypEqlceBx3styvQ5tPA=;
+ b=nvyziY441kCAMLFkvocBom3tVmzxNRtATyFE4jAC6a7mdjKMo5I9KRU39ORpXKYnb4
+ ZDvgUpDAAve70s9RZ6ilemQvA1EknFtAJPeGT4IUy8H4pHStZjf8HwIls40YQHq7mpXA
+ vXswzWaUduDQlbQHJoMBA4km5pZswmEwlV7Yl/qIPy2GaHMsT8L1KsYqVv2RzGlvfWZE
+ xr51JZw8VmyV/BB2lxA0o1biTf603qmyDBn40s2UYnJRaK0Z1PTCO2lVu4EV2I40erOn
+ G4asA+H9DN36DI+kxszZXl9qk0yFQMmSS3aBGjmNfsZ5mclsBOPf6WWA5yxWfILZwoVb
+ ooyg==
 X-Forwarded-Encrypted: i=1;
- AL+hErHCJxEa7mVpwbWnRLXw9XDYjFWleNMP4ElxjJvg0p4dew9OFHvoc9V9No9QMNcMVuLwvOmz7ye4O5qq@nongnu.org
-X-Gm-Message-State: APuU4Z8QYjiXze1kBw/4Lldq0eXgw+B9Ej0iHfCasyBVLXJvkizTLPwQ
- vBT5YwaPX4SNi7VoNmsTBO6J3fJDXAegkwD7PdqDy6zNsmEuVXXX23/taEWbOzji6rcuB/2Mee3
- FUvXWdIuAGwfWKSJISg/cyAl/qSKBAORZ8gCKW3j+iJcF2HhUZCDdF7WzUg==
-X-Gm-Gg: AZFdTZfCqWd7cTc5zww4SJswXZZB6+raWXeNlKcyHvSnLJhMUzuX5dD3vo5WpmOmwVz
- ImpzCaLbJTZ0jqsoN0Dm8mOco3B+A8CLYMRO/14SODjQhtNuN+UCausb4bDJuzHJZOAlkLvCucW
- PfRFX5xzgOsenuM5BOi5N5QGMX1mrKu4I7OryK2p6Div0IL7kIIWpSnH/c1dtCVVqf3ZBTST3tj
- Z5/ut728lEQ0tn9RX5K7adYhCrNOlKaITq3ldCwmcFSQJGARKI5/suKzLuaFQweFEGTMRvVwA51
- IF/C/Qq8B2LMiDBEj19RGdGBhRpETmpLNLUI8NMdO5lX8QfQSIVokl6lLzv9oS48Zp6QYXAeJ4J
- XrcFmz+TQks2hDIO5wSwc7S55Ej39h5pEl7EyNSP4j0FUIkAtoYNOdYGDk9cO9eXGaOC0Ioanr5
- 0oQCdMqOnoOHL/L0awLuHY7R/LcS199SM+vyjRpzqro54=
-X-Received: by 2002:a05:7300:ac82:b0:385:4b9:18f2 with SMTP id
- 5a478bee46e88-3857093f077mr49602515eec.21.1796070859902; 
- Mon, 30 Nov 2026 12:34:19 -0800 (PST)
-X-Received: by 2002:a05:7300:ac82:b0:385:4b9:18f2 with SMTP id
- 5a478bee46e88-3857093f077mr49602455eec.21.1796070859188; 
- Mon, 30 Nov 2026 12:34:19 -0800 (PST)
+ AL+hErFzaGaL5akOqXN89x7D3C60vcg7uo+yUhtc25XYmuYJpcPlXeplluYSvAI/B7CtJIb1lYVni2yfpSZ3@nongnu.org
+X-Gm-Message-State: APuU4Z/bd0HL34CljJEG3flLNVGs2i/BdbYv+5z6WMVR2mOpGW92N/6T
+ D3nNsLId/xWFVHZt6HbBJbJ7rG4Ted7Lk08/VtYB4VWu+JPw3oeboaOBlszicWc/TWewND5bFns
+ nLuQ/0hy/peFVpO5kQoB0gzUCX56s/rete0HUnWB9FwnAC4z6f4lGoJlMYw==
+X-Gm-Gg: AZFdTZea3/yYF97Tp0nOe0QCWfe1xv16u21LWtsh9SqrQqqMb//Fvkv7F9+PqAYQb9u
+ Mz7AlOt3DbKHDQDSSQcMMDiR2WusHACqxJcQ9/v/ZJ0rcZfFGdyZhlcDHiC3uJHq67EsieBtJAb
+ Q5jGzoHL1EKoOUgvol2ddvaXHuxb+jzCTjZUMtZ4xvFjhL/gGdRvZOlq+gVJ6J7TWAPgiMfnwyU
+ u6w8jLJ48QSHRxKGLuvBdmWuPgvXDfIePQfomkfMaHA/teI+NUXkkS7EuRmNGTECcqxDsoXIHlo
+ tm+aEeU+y5cmS6/bkC+Hw/SRu79aWnEbsfro3CWTyTXrYaQ0aMZS42mlC4Y50ys3d/iaGYoLwmb
+ OCiYhpVJyJXjnXuAYA9Yapn160j9bSjhHE+KL70JhTrMHFQZPEVSy2Ba8um8JNG24qM+JLzddVf
+ NmK6wAFKJwf1qeonUNI29amJSLbUkAC6boZsRgx/tee70=
+X-Received: by 2002:a05:693c:2181:b0:36c:b7b4:407e with SMTP id
+ 5a478bee46e88-3856fd57eb1mr34778816eec.22.1796070889494; 
+ Mon, 30 Nov 2026 12:34:49 -0800 (PST)
+X-Received: by 2002:a05:693c:2181:b0:36c:b7b4:407e with SMTP id
+ 5a478bee46e88-3856fd57eb1mr34778749eec.22.1796070888791; 
+ Mon, 30 Nov 2026 12:34:48 -0800 (PST)
 Received: from [192.168.1.199] (192-80-163-190.dyn.novuscom.net.
  [192.80.163.190]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38567cafec4sm114596751eec.26.2026.11.30.12.34.17
+ 5a478bee46e88-386ffc4ab65sm17648588eec.22.2026.11.30.12.34.46
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 30 Nov 2026 12:34:18 -0800 (PST)
-Message-ID: <6dc1341f-5c1b-4e81-8ec4-a3c522f76980@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 12:34:16 -0800
+ Mon, 30 Nov 2026 12:34:48 -0800 (PST)
+Message-ID: <ff2a1a4e-2cfc-4552-94bc-6659d3ed0a2f@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 12:34:46 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/4] scripts/tests: add regen-reference.sh
+Subject: Re: [PATCH 1/4] meson: expose MESON_SOURCE_ROOT to scripts
 To: =?UTF-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>,
  qemu-devel@nongnu.org
 Cc: =?UTF-8?Q?Daniel_P=2E_Berrang=C3=A9?= <berrange@redhat.com>,
@@ -124,31 +124,31 @@ Cc: =?UTF-8?Q?Daniel_P=2E_Berrang=C3=A9?= <berrange@redhat.com>,
  Chinmay Rath <rathc@linux.ibm.com>,
  Paolo Bonzini <pbonzini@redhat.com>, Bibo Mao <maobibo@loongson.cn>
 References: <20261130201623.159433-1-alex.bennee@linaro.org>
- <20261130201623.159433-3-alex.bennee@linaro.org>
+ <20261130201623.159433-2-alex.bennee@linaro.org>
 From: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
 Content-Language: en-US
-In-Reply-To: <20261130201623.159433-3-alex.bennee@linaro.org>
+In-Reply-To: <20261130201623.159433-2-alex.bennee@linaro.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA4MSBTYWx0ZWRfX55GRjGVD9AyP
- MbK9HEZooJ21GdWqIingQETeHGskCqNPuVJE4zoPO4GOYIvfCwMCWDV+X0xaGhia3C9AxfgNzWT
- VMeTqoMs9glaP7CdKNcAmQOpBG3NpU5Qr+DNWR+qw/8KGZujMbVj7GtrNStti/AywB+5dpcCZ7z
- ycKn/z0sVelpeciiggYpKswkVx6jSFRq6LVkqQSlTtuPgkqFa78O9uQq2rWH6RwOcN7rCQg1q42
- uPsmhDEp2Nl6hPi417Z+Us8rosnH91nVONM99X3z497KV+GiphK3moj6p2rapjDLb+IohlS2VJ2
- g0uxn9dlHJfU/tiYAZ85RJUvc9ycJimRiA12gUHOQ2ZY5vL2VTMnNU1kCppJssqGMwNhYmp5IqU
- yGeHfIPUFgXldRFFaVd+/cg9IdchpWGOLE318Z7vTsvwTK/KEIDi9LomKfSvQ36Eg80P03uo/re
- UuLQs26wBSQowjTIwvA==
-X-Proofpoint-ORIG-GUID: T3W6DlBB1buKhMNlxG-IdcjKfAiSo0Cy
-X-Authority-Analysis: v=2.4 cv=PscG/AM3 c=1 sm=1 tr=0 ts=6b0dddcc cx=c_pps
- a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=9852oil1ID9t5xBSyQ/BEA==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA4MSBTYWx0ZWRfX7Rg+IQDZNrWe
+ yTAUu5TJJrAEivSevOe2gqW/WyxngxZ/25EmHGjLLvA5TuE1PAXMpJaUkD7OP1il69FThLS39kk
+ 7QSX1JKGMjyWhJlN0HJ1cWioi3aTxN3Bt7FM3Bw3mjn13BMUfMc+Sa7QzmM7i5Uz0qB4IVM4PpT
+ o5EPK2Put+rhRrDB1+a2FdGC74UHeI1PtGnMSwEWAjSfhuvBs3083tt9T1Lgqs9tTVmSoF+dwLn
+ B2nnxdc4XTFcuBdSFPw8paEzFfRFbQ3GKCf/zICndTdnZAwJWM49dZ/+cE/iH5to3vcId+XH/NP
+ d5J91dMAFFBaMHD7NQeq6In6bcLmdxb3RJBLiITpmMZOZHjX5ZvXquhTa1csByGxtkvfq4XCub2
+ w8HA0Th9MGHpkYa3+yLu6UF5Kfa7eI63S/Kd4y4xDOtebFcsToS1PWCZu8goSs01sAGwU6SfQ4I
+ RIoWEgWH+6SzKkKh/ag==
+X-Proofpoint-ORIG-GUID: bniDS25O6B_mxa01YNNX8_zi3n5Ek-VA
+X-Authority-Analysis: v=2.4 cv=PscG/AM3 c=1 sm=1 tr=0 ts=6b0dddea cx=c_pps
+ a=Uww141gWH0fZj/3QKPojxA==:117 a=9852oil1ID9t5xBSyQ/BEA==:17
  a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
  a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=KKAkSRfTAAAA:8 a=KmATSGYdu4qzK8C9ON8A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=bBxd6f-gb0O0v-kibOvt:22 a=cvBusfyB2V15izCimMoJ:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA4MSBTYWx0ZWRfX8e60fg4ZXbeI
- jgGQLVwHV2ViV0/NuymRngLoOp1I3mvW3Dra6fXcchmBpNCwSoFa0J4zaqoJGka9AQh77HF6tWD
- GS4vBSd+AQwz1TZMVcflFK6GGxfrXok=
-X-Proofpoint-GUID: T3W6DlBB1buKhMNlxG-IdcjKfAiSo0Cy
+ a=KKAkSRfTAAAA:8 a=EUspDBNiAAAA:8 a=cI6YmQam_xyZuYowR48A:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=PxkB5W3o20Ba91AHUih5:22 a=cvBusfyB2V15izCimMoJ:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA4MSBTYWx0ZWRfXyx2hzXki6m9u
+ qbPXmjfq5yT/JPlzm/cGcIUdNoDo0TOFAuSZmH7tZZNmFSDil8bJPGM938/kc9I4/RJ9MCpzZ7x
+ QXPvwpDHEYKIWBbRHg2Xb6syz0rd8Yk=
+X-Proofpoint-GUID: bniDS25O6B_mxa01YNNX8_zi3n5Ek-VA
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-11-30_05,2026-11-30_01,2025-10-01_01
@@ -167,7 +167,7 @@ X-Spam_bar: --
 X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -188,129 +188,15 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 11/30/2026 12:16 PM, Alex Bennée wrote:
-> While we should verify references with real hardware we don't have
-> hardware for all cases. Since the meson conversion we've made
-> reference files mandatory so lets include a helper script to make
-> things a bit easier to update.
+> If we are mandating using the ./run wrapper when calling scripts we
+> should also expose the source root to save scripts having to jump
+> hoops to find it.
 > 
 > Signed-off-by: Alex Bennée <alex.bennee@linaro.org>
 > ---
->  scripts/tests/regen-reference.sh   | 87 ++++++++++++++++++++++++++++++
->  tests/tcg/mips64/float_madds.ref   | 64 ++++++++++++++++++++++
->  tests/tcg/mips64el/float_madds.ref | 64 ++++++++++++++++++++++
->  tests/tcg/mipsel/float_madds.ref   | 64 ++++++++++++++++++++++
->  tests/tcg/or1k/float_madds.ref     | 16 ++++++
->  tests/tcg/ppc64/float_madds.ref    | 64 ++++++++++++++++++++++
->  tests/tcg/riscv64/float_madds.ref  | 64 ++++++++++++++++++++++
-
-Seems like refs update belong to next commit.
-
->  7 files changed, 423 insertions(+)
->  create mode 100755 scripts/tests/regen-reference.sh
+>  meson.build | 1 +
+>  1 file changed, 1 insertion(+)
 > 
-> diff --git a/scripts/tests/regen-reference.sh b/scripts/tests/regen-reference.sh
-> new file mode 100755
-> index 00000000000..0600b56bef8
-> --- /dev/null
-> +++ b/scripts/tests/regen-reference.sh
-> @@ -0,0 +1,87 @@
-> +#!/bin/sh
-> +#
-> +# Regenerate TCG test reference files.
-> +#
-> +# SPDX-License-Identifier: GPL-2.0-or-later
-> +
-> +set -eu
-> +
-> +usage() {
-> +    cat <<EOF
-> +Usage: ./run $(basename "$0") [-n] <test-name-or-stub>
-> +
-> +Regenerate TCG reference (.ref) files for tests matching <test-name-or-stub>.
-> +This script must be executed from inside a QEMU build directory using the './run' wrapper.
-> +
-> +Options:
-> +  -n         Dry run (print commands without executing or overwriting files)
-> +  -h         Show this help message
-> +EOF
-> +    exit "${1:-1}"
-> +}
-> +
-> +DRY_RUN=0
-> +
-> +while getopts "nh" opt; do
-> +    case "$opt" in
-> +        n) DRY_RUN=1 ;;
-> +        h) usage 0 ;;
-> +        *) usage 1 ;;
-> +    esac
-> +done
-> +shift $((OPTIND - 1))
-> +
-> +if [ $# -lt 1 ]; then
-> +    usage 1
-> +fi
-> +
-> +TEST_PATTERN="$1"
-> +
-> +# Must be run using the ./run wrapper which provides MESON_SOURCE_ROOT and MESON_BUILD_ROOT
-> +if [ -z "${MESON_SOURCE_ROOT:-}" ] || [ -z "${MESON_BUILD_ROOT:-}" ]; then
-> +    echo "Error: MESON_SOURCE_ROOT or MESON_BUILD_ROOT is not set." >&2
-> +    echo "This script must be executed from inside a build directory using the './run' wrapper, e.g.:" >&2
-> +    echo "  cd <build-dir> && ./run \$PWD/../scripts/tests/regen-reference.sh ${TEST_PATTERN}" >&2
-> +    exit 1
-> +fi
-> +
-> +SRC_ROOT="$MESON_SOURCE_ROOT"
-> +BUILD_DIR="$MESON_BUILD_ROOT"
-> +
-> +# Ensure we are inside the build directory
-> +if [ ! -f "build.ninja" ] || [ "$(pwd -P)" != "$(cd "$BUILD_DIR" && pwd -P)" ]; then
-> +    echo "Error: This script must be executed from inside the build directory." >&2
-> +    echo "Please cd into your build directory and run via './run'." >&2
-> +    exit 1
-> +fi
-> +
-> +echo "!!! Warning: about to regenerate with TCG !!!"
-> +echo "You should verify the real hardware generates the same reference files where you can"
-> +
-> +# Query meson test list
-> +TEST_LIST=$(meson test --suite tcg --list "*${TEST_PATTERN}*" | grep -v "plugin")
-> +
-> +while IFS= read -r line; do
-> +    case "$line" in
-> +        *" / "*)
-> +            test_name="${line##* / }"
-> +            case "$test_name" in
-> +                *-linux-user-*)
-> +                    arch="${test_name%%-linux-user-*}"
-> +                    test_base="${test_name#*-linux-user-}"
-> +
-> +                    qemu_bin="./qemu-${arch}"
-> +                    test_bin="tests/tcg/${test_name}.test"
-> +                    ref_file="${SRC_ROOT}/tests/tcg/${arch}/${test_base}.ref"
-> +
-> +                    echo "${qemu_bin} ${test_bin} > ${ref_file}"
-> +                    if [ "$DRY_RUN" -eq 0 ]; then
-> +                        "${qemu_bin}" "${test_bin}" > "${ref_file}"
-> +                    fi
-> +                    ;;
-> +            esac
-> +            ;;
-> +    esac
-> +done <<EOF
-> +$TEST_LIST
-> +EOF
-Good idea.
 
-Let's make it simpler:
-- rename it regen-float-references.sh
-- no arguments (always cover all the tests available)
-- always rebuild by default (ninja tcg-tests) to make sure everything is
-up to date
-
-This way it's bulletproof and impossible to miss anything.
-
-Regards,
-Pierrick
+Reviewed-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
 
