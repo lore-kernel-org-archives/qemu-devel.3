@@ -1,102 +1,89 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B5E606A320
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 13:17:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D170606A32D
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 13:17:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=GlONtDCy
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=BXKjkqgX
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xY1Fu-0002uN-IC; Mon, 30 Nov 2026 08:17:18 -0500
+	id 1xY1EH-0001uk-EC; Mon, 30 Nov 2026 08:15:37 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xY1Fk-0002XG-B3
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 08:17:10 -0500
-Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333])
+ id 1xY1EC-0001sU-W7
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 08:15:33 -0500
+Received: from mail-wr1-x436.google.com ([2a00:1450:4864:20::436])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xY1Fi-0005UB-H6
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 08:17:08 -0500
-Received: by mail-wm1-x333.google.com with SMTP id
- 5b1f17b1804b1-4a1fbd52ab6so72366425e9.0
- for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 05:17:06 -0800 (PST)
+ id 1xY1EB-0005N1-6f
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 08:15:32 -0500
+Received: by mail-wr1-x436.google.com with SMTP id
+ ffacd0b85a97d-492690dd5daso8137263f8f.1
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 05:15:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796044625; x=1796649425; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :user-agent:references:in-reply-to:subject:cc:to:from:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=m2ymVcNa+NJdeZijCBjVDeukeet/UiYN1QAW8+/UiOY=;
- b=GlONtDCyjaHp2EHNS30dxQ+y5LyuW1Ap+67teI/uafEBZeat3hCDCHSNkKF9xk+Luf
- yq3tQtVq8yq3Im35kY3at+i9YIK1IbjF0eVstdY0jyb2aRuH5T7HoyrQwo9/0BKfo9FE
- xzniRBL6bmzI4G+FJGqVYvwo6fqJLwaDe86QZSwepOqdCfjndxtNqCp9LM/Ehy8Tte90
- ApTf4C5rpRsOrMt+G5nxdytboDmMDvGJOBLatRZ8WIeDrOoTCDpwxJaM9Xr35RtQewmX
- prUQ6tBojR+AfrgwgwaS41J+YmWlgXalWJxgcm5wkYt7uKU0QeCxjnQd/Q5NBstWBhz3
- 2YuQ==
+ d=linaro.org; s=google; t=1796044529; x=1796649329; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=M66zUcYwDfsRAvW5JXZkKV1StxlGjcuNLOR2DoZ9klU=;
+ b=BXKjkqgXBReAVVfA4EmYJUB+YuQ1ZMN12mTpEUXI+tdgu2fDMvaOfgU0XwVJKVZZ0N
+ pvkHXla07OPxDBQK0vHdE20xFy244OgRL+Fo+FzJbzZhCfNcu9QChk4Q2Olfkw8DF9qy
+ gLT/UhUFYVg21dxv+9G1TysFpvnWrpzkLq4/E/GiruyTqIPnaR9MB6lEFErkqiazVFGm
+ oz8Unvtxjqd+ouxqK7EpPvR5E0jhM/hwtY9DDwit+D4XyAj9/1Q5jK1QgmMbnDlkHSUJ
+ uZtuGhLrA+rrPQmeA84m726qCDxwVArCqpuhdQCmdBrELER7r3zwF/Sfr5gaPzU2dYtd
+ k6tQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796044625; x=1796649425;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :user-agent:references:in-reply-to:subject:cc:to:from:x-gm-gg
+ d=1e100.net; s=20260707; t=1796044529; x=1796649329;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=m2ymVcNa+NJdeZijCBjVDeukeet/UiYN1QAW8+/UiOY=;
- b=qCTYWloZhrgp2cpJ7UGfmgrZXk/rl38aBjpyv/321sum5cXOlyogptj4T8h8Kgf9Lc
- gnqEHXKJX09zCSS/7dLk4LHoriYgCs4Dsm7pqAYJMKyLqg++QM9pqDzdZB+tXFPFElte
- XMvmwG6U2pBO8S4p4PSe/dlVUiznKOVy63C/MRQUAh2jHlXzWkSE0+tnW5fH8uDpdhoI
- IziNVuJvkJBJ/t75mnp+dlF0Qt0mvj9BXIdoz4EdlQfqGDNq9bYCcxqQBgXHq6lDN0Ai
- RQfXvQxBmjcFJnhSRUFbUSqvhugRGjiUSu70nscDNbhA74DriKi73IVz4kJAREDznVrf
- zQZg==
-X-Gm-Message-State: APuU4Z9Y+3dsnOgNkDZ8+LTSf7NZf/cDwn4PED6JL8zJJko9wuB8xtoo
- MNV+5yOac1OEDflPit75OmCD801zUNTsQYy5ukwqylkD/QwwfGIFyWLKKTbD4ekhw88=
-X-Gm-Gg: AZFdTZeZAor/l+BXCM2iBEa7BPejb4sqFB/bpxXwKdbxvfhDrziaFPM8OJ/bX7ZAYDQ
- G6seM+POP/SkL01gfzPQyjsPUTSARHPzkrs8c0d4a0vPh6r7Mz0eFelgy/EWUfETFkPSg/ps6i3
- tpRIVzhf/zIDgdR1evdI301kaqBKwIGDhY/6PC/WT94tVN6gubGt/A9oQu97VDzN5hO9GFN8vde
- BCBBpP23tYaqqJsTV/Lz70dWcCig+PuW3Eb4IBseEH++Jn19Ip7p2YmaWmVp9iioTsnI6BVq/9u
- HoTQU1br7uLfbue4QEGOBrrvIExkW3iDTYk/IHwWvNTWv7Ej3PAr7lSAgT+lhLzXeWA/p5smKeH
- lDWC5hCvdVfDjLwvVC4pxXOysJBQbDJrXtnwa9wuB0lvjPtZlBEhTzaK6d7OFkRVdumI1k5igLu
- 7rMbpy1ecNaCXfvjrgaF510pc/JPcP2RPn5FKABqRlw2y2W0MouXO2j7Z9UNtXB2PIHlgXsISKE
- hurF+5LUiFi3AnhLTVuJnaVMW/CDGW8HURw9wPngjpZyVScqPU2mcwUK53hMsJ/fWkEegy2Yb5K
- 74+rIYnA+NRYIhAlcKCd5G5cZihh
-X-Received: by 2002:a05:600c:46cc:b0:4bb:69b3:2b42 with SMTP id
- 5b1f17b1804b1-4bb888277b3mr713735365e9.16.1796044624662; 
- Mon, 30 Nov 2026 05:17:04 -0800 (PST)
+ bh=M66zUcYwDfsRAvW5JXZkKV1StxlGjcuNLOR2DoZ9klU=;
+ b=KCJA6M5u+l3DBwNoLeFvTG6x2mzc9wGaItMXn1Spw4MdoEKpEbht5FkGS5chVIj6yA
+ A2yQuMpRH7srkv7xQC1YWK750Oja94P7dMhsqRH8PlVrMCphjLDO4bz2LHyHWfqzuRTi
+ oPmR6WVklXee3uXRN/stDGsxHFkzK3+J13rmahl2w9s5H5Ec3CR15UBKX5cwKmkUgqwh
+ LZa++CM8J23/JqwqNniRkquSfiCLMHz4xseQ2T+Y9VgynDN5hvlHKImThgEsCz7tpiuS
+ uEC1xOcm9+t8rxpl7Ae0buxVwbwwXEMpopDwfIJGFkKR9n+zdtwh2iNzBUMU7b/Wxgss
+ qkCA==
+X-Gm-Message-State: APuU4Z9ubnNkMPg/wBdCUeoF7ju07Gk4HsHZDdx4bFUAsiSdVonQEeY3
+ jui++mRJB1Dmy3eSJq/HfDlOrSB0Y3Nlxbmp3JIicwpDcVOcTTdWounnLVmNU/pkI3Q=
+X-Gm-Gg: AZFdTZfWlDJOqiwghuQhilRqfMNVeLPWZOXbWg4dzOo+fSH0qQHakQPHDWeBs44rwZT
+ xclnL7aRZPwMLr7VCOSt2o6kcHYGmWSoQ5YQaowQNpm25n9gkLwPCLFTqMI9025DdCl9e5j6igb
+ vnBYQvoDH+PjfC5ZnjkHT4Uue+upHisbH2IARzEfafkvM1V4P9s1m1dKcWd+8KgwKHL8pJMNblj
+ 5wkf/qud3qV9MhyNIVCGJtbbqx1izbzSJfRftB/mDs+42daxchYx5lD56uY3jMPL27/ptwKv8vf
+ IrHnJxLZznEEMM0E+w/bk9r8kIWy2QtIwmF3PIYgOzHnTfj/hxmggMDw+Ct0Vv3pqu16PEM/4Pd
+ 8Gm7ltyTqzfVsXruHh3YnIYbBFI8BExfMpOzjo1WKFrIgk0omPk1wCkkYtflFX8yMWhnZw8BAqW
+ zPa9XkvjFWVB/lbMXYIPXR4GLMZClu47f9mTqg83gJ7E1LHkUvkLCH0q2QUYzZcVGD5gmCHWiPH
+ YQRSf5juTZfZ8KVn9ulimKsVX+dAxWRDyOFR3T5RxNUAs7l1vAXwJy8PbULiPnT4oTAheXwwkKK
+ 1VDhLyedCPyuF5+fa4jSIZMh8PI8
+X-Received: by 2002:a05:600c:3511:b0:4ba:73f:ef5 with SMTP id
+ 5b1f17b1804b1-4bb88828304mr707775335e9.34.1796044529390; 
+ Mon, 30 Nov 2026 05:15:29 -0800 (PST)
 Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bba3d3679bsm209449825e9.2.2026.11.30.05.17.03
+ ffacd0b85a97d-4ab6b110c50sm63563640f8f.37.2026.11.30.05.15.25
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 05:17:03 -0800 (PST)
-Received: from draig (localhost [IPv6:::1])
- by draig.lan (Postfix) with ESMTP id 80CB15F88E;
- Mon, 30 Nov 2026 13:17:02 +0000 (GMT)
-From: =?utf-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
-To: David Woodhouse <dwmw2@infradead.org>
-Cc: qemu-devel@nongnu.org,  xen-devel@lists.xenproject.org,
- kvm@vger.kernel.org,  Paolo Bonzini <pbonzini@redhat.com>,  Peter Maydell
- <peter.maydell@linaro.org>,  Paul Durrant <paul@xen.org>,  Stefano
- Stabellini <sstabellini@kernel.org>,  Anthony PERARD
- <anthony@xenproject.org>,  "Edgar E . Iglesias"
- <edgar.iglesias@gmail.com>,  "Michael S . Tsirkin" <mst@redhat.com>,
- Richard Henderson <richard.henderson@linaro.org>,  Marcelo Tosatti
- <mtosatti@redhat.com>,  =?utf-8?Q?Marc-Andr=C3=A9?= Lureau
- <marcandre.lureau@redhat.com>,
- Jason Wang <jasowangio@gmail.com>,  Hui Peng <benquike@gmail.com>,  Mark
- Syms <mark.syms@citrix.com>,  Feifan Qian <bea1e@proton.me>,  David
- Woodhouse <dwmw@amazon.co.uk>
-Subject: Re: [PATCH v1 01/21] hw/xen: Fix partial request header handling in
- emulated XenStore
-In-Reply-To: <20261124232247.23169-2-dwmw2@infradead.org> (David Woodhouse's
- message of "Tue, 24 Nov 2026 23:22:27 +0000")
-References: <20261124232247.23169-1-dwmw2@infradead.org>
- <20261124232247.23169-2-dwmw2@infradead.org>
-User-Agent: mu4e 1.14.5-pre2; emacs 30.1
-Date: Mon, 30 Nov 2026 13:17:02 +0000
-Message-ID: <87h5gy5ui9.fsf@draig.linaro.org>
+ Mon, 30 Nov 2026 05:15:25 -0800 (PST)
+Received: from draig.lan (localhost [IPv6:::1])
+ by draig.lan (Postfix) with ESMTP id 9D26D5FA8F;
+ Mon, 30 Nov 2026 13:15:24 +0000 (GMT)
+From: =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>
+To: qemu-devel@nongnu.org
+Cc: =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
+ =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>
+Subject: [PULL 4/8] MAINTAINERS: update security reporting links
+Date: Mon, 30 Nov 2026 13:15:19 +0000
+Message-ID: <20261130131524.35590-5-alex.bennee@linaro.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261130131524.35590-1-alex.bennee@linaro.org>
+References: <20261130131524.35590-1-alex.bennee@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2a00:1450:4864:20::333;
- envelope-from=alex.bennee@linaro.org; helo=mail-wm1-x333.google.com
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2a00:1450:4864:20::436;
+ envelope-from=alex.bennee@linaro.org; helo=mail-wr1-x436.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -115,49 +102,36 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-David Woodhouse <dwmw2@infradead.org> writes:
+We've updated the online pages but we should make sure MAINTAINERS
+doesn't point people to the wrong place.
 
-> From: David Woodhouse <dwmw@amazon.co.uk>
->
-> When a XenStore request header is only partially received, QEMU copies
-> XENSTORE_HEADER_SIZE bytes instead of only the remaining header bytes.
->
-> Fix the length calculation to copy only the missing part of the header.
->
-> Closes: https://gitlab.com/qemu-project/qemu/-/work_items/3644
+Reviewed-by: Daniel P. Berrangé <berrange@redhat.com>
+Message-ID: <20261126143607.2374676-5-alex.bennee@linaro.org>
+Signed-off-by: Alex Bennée <alex.bennee@linaro.org>
 
-Should be Resolves:
+diff --git a/MAINTAINERS b/MAINTAINERS
+index cf701b11cf1..ad9dfc43898 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -82,9 +82,7 @@ F: docs/glossary.rst
+ 
+ Responsible Disclosure, Reporting Security Issues
+ -------------------------------------------------
+-W: https://wiki.qemu.org/SecurityProcess
+-M: Michael S. Tsirkin <mst@redhat.com>
+-L: qemu-security@nongnu.org
++W: https://www.qemu.org/contribute/security-process/
+ 
+ Trivial patches
+ ---------------
+-- 
+2.47.3
 
-> Fixes: f3341e7b915 ("hw/xen: Add basic ring handling to xenstore")
-> Fixes: CVE-2026-61403
-> Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
-> ---
->  hw/i386/kvm/xen_xenstore.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/hw/i386/kvm/xen_xenstore.c b/hw/i386/kvm/xen_xenstore.c
-> index 0dc0edf3bfd..7d6d6d5cbb7 100644
-> --- a/hw/i386/kvm/xen_xenstore.c
-> +++ b/hw/i386/kvm/xen_xenstore.c
-> @@ -1218,7 +1218,7 @@ static unsigned int get_req(XenXenstoreState *s)
->=20=20
->      if (s->req_offset < XENSTORE_HEADER_SIZE) {
->          void *ptr =3D s->req_data + s->req_offset;
-> -        unsigned int len =3D XENSTORE_HEADER_SIZE;
-> +        unsigned int len =3D XENSTORE_HEADER_SIZE - s->req_offset;
->          unsigned int copylen =3D copy_from_ring(s, ptr, len);
->=20=20
->          copied +=3D copylen;
-
---=20
-Alex Benn=C3=A9e
-Virtualisation Tech Lead @ Linaro
 
