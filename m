@@ -1,151 +1,116 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5A84606A31A
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 22:38:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFACF606A320
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 22:48:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=K+KhZ9eG;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hdU4i8BM
+	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=U5AFtfox;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=daltwjYt
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYA0u-0002oN-T1; Mon, 30 Nov 2026 17:38:25 -0500
+	id 1xYA9g-0006al-RK; Mon, 30 Nov 2026 17:47:28 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
- id 1xYA0t-0002o8-E1
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 17:38:23 -0500
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+ (Exim 4.90_1) (envelope-from <alex@shazbot.org>) id 1xYA9d-0006Yr-AA
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 17:47:27 -0500
+Received: from fout-b3-smtp.messagingengine.com ([202.12.124.146])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
- id 1xYA0r-0001N1-KU
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 17:38:23 -0500
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6AUKQD322032742
- for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 22:38:19 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- waX9Lhvw1/P82Dwj75NcDjfqKYgepJlJdAjyNlbMDkY=; b=K+KhZ9eG2+p/lXEW
- h8MXZJQdmIN8m48+zr6/M9a7YuWvRNqZ55g9CvKgc2zikH43F1YyIflX9prP2w7j
- 39tcw7Q2fCJGIuXj55zgbFOlQi4Y7rVAguCnnsRSLpSVtW6wOxTTg8B3oEodgukD
- VZWf7NdC0dAE8tD+2ob7MGBtSAtm4SfjWkf85LAtV2BkrhLcjjHk1vA+HnX++9Kx
- S5zbgOWgWU7kYb/rYp2M/+oU2zTRRHaP0rERsI6hJUmzQz0YnqGRgD6+rDqqoCl+
- Dj3peK/6F6dr+xAwdUI87stwLRZGfxdnZ+RnHlG+vHvaNI5oTolq6b+5ervU9wZX
- RMQxbQ==
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com
- [74.125.82.198])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9enx0sd9-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 22:38:19 +0000 (GMT)
-Received: by mail-dy1-f198.google.com with SMTP id
- 5a478bee46e88-375bac6bd21so10543084eec.0
- for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 14:38:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796078298; x=1796683098; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=waX9Lhvw1/P82Dwj75NcDjfqKYgepJlJdAjyNlbMDkY=;
- b=hdU4i8BM92O/puS/h/x/OV5K3VgA0Tnw4/j4Z9ZETZS5kh8EYG7T5e54CwxTRPgXuS
- ZWpMcxjlbjlkpkT+LT8R0L6c+HWRmBI7PrM60lSrLnCc5tVqfEwtK/bkWXEkp6fZg6ox
- eLmZIzOU98bG61A7EJhcBoo902fpRJ1ci7NoxgaKHbp8ZayaVt3ibvKVml3r3Iim4BnQ
- EXhJwkbbAdf+Q/TaxAlW9fpSeTDxh7XlMS5gu8JcMpD0blyTNSwB+1zncmGwbS5FAOLE
- xJU1TOFfFUGFvYPEKWn7hfcGnkDMli/AUpWHV0zUuehUHBxA92kQrJ/f3+KuCZK2Bmsx
- 6ofw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796078298; x=1796683098;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=waX9Lhvw1/P82Dwj75NcDjfqKYgepJlJdAjyNlbMDkY=;
- b=F03d1nNjnr60bztSHGaLwjM8Fbv/nlWsBIVIC+iMwtkIw9R2LrDM/AfCHDecs2izRW
- xQ2xGeHKZc9QS+rBEjYc3EZZQbc4nlx7wNKXBTn48C1JkTmKGqqxz9nXzV/IELbFr6sB
- wEqmS1QkjA50Hdt38LCQcj5JrGZT7FQcX/0IaOljEPhp+9VW7Hloi4c6Fi8h/OVeZipU
- CQqehSX2sEStZ388EHo8Xo3MLCADOS80TPkzpBXhF7Tr2VK2nGwCJ/S3ZckOUa0+S4b3
- uAA7+GKu9GjqEX+H09H0DjIw5GoUyrIJ6kRxVAXthbGhZTyGj2yB8s1Cix/ZKNzTKOaN
- EExQ==
-X-Gm-Message-State: APuU4Z+tVbGQFkrDC5MjW9aNcfePlf3LuaDD7oRcgHEzJsdjKeiI/PoR
- ToZjzxCaaBSjpufVjTUfBtL9QsS33L516xmPYMWihaDYnc8iu1K5VFdL0PbTieUCnWkk71hxzZM
- 3vcQq8UNS4Jg2io8ZQT2hZ72Cr8uLf9xAb/xGPDN/zhhyjdthNWs676Qh9g==
-X-Gm-Gg: AZFdTZcCTcINxcNtK0ZFNjD0jkIfSKOBXarACBFk67yX0T1luqZUxHycesOr7hc594B
- l56ZzqSolCJERFQirGOtlVDVyaqzca7GqJVb4Snsqwu+vWPMdR/Ycn+HGCNCwSexIeL7smgJTNS
- 7dis7Q0JrCjX7EN/9FMFpaTrzAbsNPdWIVb78e16f05nrLvWBlGVmDBCvOkjcoD+8zJQmfUbGqQ
- OJ5sXG0pyTZh2x0Lkig5Py+dXRqAVLPGXeKKcOmhiAMZH89FWCmDMK2OZzNfCvgHg/47qNrZSkp
- HB+X/TnZgM+d/XMkV+YEuGhT8mQ4uHWaDYPkii9KIjlln6WFsZ5MBvlV3Ek0l6B0dVf2xtSwP0J
- 6v9UQnUhQSk0TE8/x9b/Xm4UDtkeYbGxB7d/et4tmrBkBTQjRv6lJXqMcCB8AWtLAzgQCy4ToYP
- 81lQOa14mwmrZ3xHQQkwVMrYzD+pr9EYvMAIEUXgO45ns=
-X-Received: by 2002:a05:693c:20ce:20b0:381:761b:f335 with SMTP id
- 5a478bee46e88-3856f94eda0mr34273204eec.6.1796078298248; 
- Mon, 30 Nov 2026 14:38:18 -0800 (PST)
-X-Received: by 2002:a05:693c:20ce:20b0:381:761b:f335 with SMTP id
- 5a478bee46e88-3856f94eda0mr34273181eec.6.1796078297622; 
- Mon, 30 Nov 2026 14:38:17 -0800 (PST)
-Received: from [192.168.1.199] (192-80-163-190.dyn.novuscom.net.
- [192.80.163.190]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-385f68bc0adsm97404151eec.13.2026.11.30.14.38.16
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 30 Nov 2026 14:38:17 -0800 (PST)
-Message-ID: <741c45c6-fadb-4703-9458-85b3e80dc916@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 14:38:15 -0800
+ (Exim 4.90_1) (envelope-from <alex@shazbot.org>) id 1xYA9a-0003ZO-UZ
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 17:47:25 -0500
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+ by mailfout.stl.internal (Postfix) with ESMTP id 697451D00595
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 17:47:21 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+ by phl-compute-06.internal (MEProxy); Mon, 30 Nov 2026 17:47:21 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
+ cc:cc:content-transfer-encoding:content-type:content-type:date
+ :date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+ :references:reply-to:subject:subject:to:to; s=fm3; t=1796078841;
+ x=1796165241; bh=ePCsv5s5nC5pCTxklJ0HquWyUHQFCIED93z1Kwgz0T4=; b=
+ U5AFtfoxO4SuwvRTFOlfEwuNY6HnWGptSADZG+a/GVfNAeJ/U/+GTxKzNdaIcROz
+ Ut/i9w++Yz1TOK91UrJ25qDcfsGiuPVegFQMO9J5vSRMGylaV+fTcO1CkDC8PwMn
+ ltL66jBqbJoFzAYnqwcCN9iyT1/SHLmuboZrJpYl8vs2wja3gf+8J9ZobfDShqQt
+ QEV+grm6fpdY54JNbFbYm6GILSSOxPhYNeKh4nLOdLNhA+0VtdogiTU47c+V2xEQ
+ Gx/KaEQ2zp27FV3qTUXPvCvcBI9GuAeRKWTyL5ZjpxbC6HyOsrVVzSO+vdbt5yfF
+ viYx20jF1+Y8msL26DRV2Q==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+ messagingengine.com; h=cc:cc:content-transfer-encoding
+ :content-type:content-type:date:date:feedback-id:feedback-id
+ :from:from:in-reply-to:in-reply-to:message-id:mime-version
+ :references:reply-to:subject:subject:to:to:x-me-proxy
+ :x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796078841; x=
+ 1796165241; bh=ePCsv5s5nC5pCTxklJ0HquWyUHQFCIED93z1Kwgz0T4=; b=d
+ altwjYt8/yjPu6AlPMXzM8NTxWh0bsx9JYblwno3sgCpLMuiY3xQtUPOUnyUAYhL
+ iUvWfpbEdQxm+Os5WMfUEPY9b6aQTUd9aOI/fB3TQ6Izp9CM+rfuC/ECVboLoq2q
+ fllFFufI8c1z54pG5yrCEay7t5swETAC7ICOkuATNx9heiEF6Wow83QFNqiq9LWH
+ JwQu5MtzA0ejDnQ8luTm8U5VwGCmAuV6L2GVW2M6ReH/ffiucvvlzP9hsRWkqfYk
+ kEhZ0JzOCXW8EGWYVOYmyX4c/cZDh2fC99g0xvtQFc+FwCYs40CMurwDMRQaAB3O
+ xWzr4EnmAsgu15o3NCKTQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+ repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+ action=sign d=shazbot.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796078841; d=shazbot.org;
+ mf=PGFsZXhAc2hhemJvdC5vcmc+;
+ rt=PHFlbXUtZGV2ZWxAbm9uZ251Lm9yZz4=;
+ s=fm3:rsa-sha256:Z2i3xBYF7xRL+oDm9o7T9sSA4z05pLfyiFBESpjP67wXZI/
+ bVgkcHKBElmD79v+3RGfqGGgAQZhbY3kmALlevh6VWPW3pgF3SLOX4OTvKHAjI8f
+ zygLyMMVlEBlqM2UKIpuqiKgwzJsV6FseaWyArqxodijOrJZO2+7/uIWz3gfyjMm
+ nBrhqRQsoISlvdEEUL4tufXXCUn57RoNIPfXLcsSn2x0tCLvsYsK5TOtxV86UobZ
+ 9bDkZqhe0BCyREc32lfj4h6OKXVWelOh/vcsy5zLZ9IUuVuM6bfXLugWrGxRJtgF
+ ZZh89JP3/kcujQpLVUlpodDBEtfjOP8tNCDeitw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+ repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+ action=mi-m=1; hc=12;
+ hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+ from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1;
+ h=sha256:MSTpEFaQoacwAtVg22c2FSaYyGh1q/a3FILxSi4SONw=:mP+K4ngPFLfdjd3jC5ZWg+VsnmHEGhmEMlqf9O+zOOM=;
+X-ME-Sender: <xms:-PwNa-BrkqWt5EcNNa9uobUE28tykmHQUuSzH8AUuIlrS3BBcMQwqw>
+ <xme:-PwNa80ZW1x-ti6-6rGJhbraCmcEpYze1N-SMlJZmnC9V1ESonN3Lq2x2fdiD-Smn
+ q5VR7RJwBg39hoEBTE5yosrdwDNcoA6bdZJtt0CCTv404aYSfe_um8>
+X-ME-Received: <xmr:-PwNawvdiJbg7YSsYhPzTA0dpTk0E3RHCiJV6nbVXfWxVOIT_yxHe6LC94wPRQ>
+X-ME-Proxy-Cause: dmFkZTGaqODBX/0B7V1lTJBG3PB9pV7w6nKDMT+iWzN767csU4y9XM6Xl6PYCjAd1rPBk0
+ PIzpdlEkRY6/hE/O3QD1G72Id/cvQtydW4FqG7LfBjGKzXlWutGkQzO2/VDVDfNPPz5OvP
+ NMjkPunZPajM0yvgGvgzbJMisYaoP5GpmGW5tvcuaiAHi+TQMgB4ZoUgPKuqRTOFFglv1b
+ TwjywQ7XT5BD3pHhefJ2BXPNN+X0CGp8D1lRKavKAWmLLA0uz+Y9e0BqeELLGnIxaiU74x
+ GtMh+1KSbUu7bcAdBlVMSPv+GaFd3lAWCJHZxMIb4A2uhv3pXI6q7sNLxlS3Zz5ztbgdPU
+ Ax86XKNyDNhtxrcSoIBXbOxdq+kk+o5QFiLrrcE8Zsf+D3ooXgNzK1f4idNmfsMO8BOkkQ
+ frI+wPbO04/WS6Eo0uKndagEM1bHjQfVkE1YwI9KhiFkmOnJnyI+abv6mwaEmLHCgP3YO4
+ sjTHQKFjCg43ohJ83qZNlZaZNN2qocquJT5l/Gjec4gZ2bkZ6z3CePiLdrwv+mBqLEbSgB
+ kAlHcT8k4Rrf4VG52I4kpGgXEoh146EVFYjYE61vkqRrFgpbsZE66GbjLefngZ4esnH50J
+ 14LTRwmbrGTWvp7ZyGThJLFCqCrmcpeP0V1crySettuN0g8tvK5O4xV2Zsww
+X-ME-Proxy: <xmx:-PwNa0730xCeQFkj2N5weVyyaMtKKwTm0XjrIzvnp3QFj6s2WY5SJg>
+ <xmx:-PwNa5Jo1m75NZfdCAawEViYki0i9jq2OjKKtWOi5snF3ZTtOwsyhw>
+ <xmx:-PwNa841oL4NUjY-n7Mj_lTnhSxw1IqbXQPDQedZXJlDIdgczXKFGw>
+ <xmx:-PwNa0x418LutBEGpauzJa03KIliztMrJiac0JaU27AGb7FT-wK1fA>
+ <xmx:-fwNa1qyxVmof3nfZ_iuk_laHYnvPYcy-Q7C7viNRTI-nI25vpdLDvH5>
+Feedback-ID: i03f14258:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 30 Nov 2026 17:47:20 -0500 (EST)
+Date: Mon, 30 Nov 2026 15:47:18 -0700
+From: Alex Williamson <alex@shazbot.org>
+To: =?UTF-8?B?Q8OpZHJpYw==?= Le Goater <clg@redhat.com>
+Cc: qemu-devel@nongnu.org, alex@shazbot.org
+Subject: Re: [PATCH for-12.0 2/9] vfio/pci: Move vfio_mmap_set_enabled() to
+ region.c
+Message-ID: <20261130154718.53615361@shazbot.org>
+In-Reply-To: <20261109090625.908592-3-clg@redhat.com>
+References: <20261109090625.908592-1-clg@redhat.com>
+ <20261109090625.908592-3-clg@redhat.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] meson.build: windows-arm64 build fix, use _setjmpex
- instead of (removed) __mingw_setjmp
-To: Mohamed Mediouni <mohamed@unpredictable.fr>
-Cc: qemu-devel@nongnu.org, Paolo Bonzini <pbonzini@redhat.com>,
- =?UTF-8?Q?Daniel_P=2E_Berrang=C3=A9?= <berrange@redhat.com>,
- Richard Henderson <richard.henderson@linaro.org>,
- =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- Stefan Weil <sw@weilnetz.de>, =?UTF-8?Q?Marc-Andr=C3=A9_Lureau?=
- <marcandre.lureau@redhat.com>
-References: <20261130221153.1182504-1-pierrick.bouvier@oss.qualcomm.com>
- <A878B68C-546C-47C9-AF30-37B2A09168D0@unpredictable.fr>
-From: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <A878B68C-546C-47C9-AF30-37B2A09168D0@unpredictable.fr>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=Lv0HWXdc c=1 sm=1 tr=0 ts=6b0dfadb cx=c_pps
- a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=9852oil1ID9t5xBSyQ/BEA==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=NEAV23lmAAAA:8 a=EUspDBNiAAAA:8 a=KKAkSRfTAAAA:8 a=xAQfmbKKIbPc0aZLvkUA:9
- a=QEXdDO2ut3YA:10 a=bBxd6f-gb0O0v-kibOvt:22 a=cvBusfyB2V15izCimMoJ:22
-X-Proofpoint-ORIG-GUID: nTJpKDK30YgtyyFgoz5f8tI_POGBakQ0
-X-Proofpoint-GUID: nTJpKDK30YgtyyFgoz5f8tI_POGBakQ0
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA5MSBTYWx0ZWRfX5u/0SV0InVW9
- 3vLaS/FlH0rf387OdV1g9ttpAKKDmAHIca5p5aem09VrsRwGby9X4+bSouCPCWbCYojWWguB08d
- tlKQOugbdGSK9c7nYGf2kUnqmcR7cj0=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA5MSBTYWx0ZWRfX3NbXzXYK4uK8
- SgBzme6mGb7CXbqZB/QyNM+HKaORLAmbdLeZnNrMq80iZsqihG1ak8EuhN5QulzJra79Kyf42dU
- koyiBw3iIStwT5Xr3Bj3ItwbSQyhq+pJmc7PzCKhdTIhFBAuvIsvvTzi27v18RUrWbiANHki6vp
- KptNyuxzt6kLggFeatt3IYmeKw7wvFlmuac8k3FP6Zt8MLAQ+Kz14Sw8pyFWdEnm0dy+35sg+Fo
- CU2hTyxJOmSlsV3it5YkaQLDUlGJd2vlmMQxsZU22Z5xwn5+7xZ1sDGG/+4yvQzgMQm33EERI2P
- 4+05ddFGXJAs1kVW7LchLRGqCP284yH1oVkvYkrccQEWfoClIcaRL50vK4h1QL51MOZ8vm9WjUC
- EBba8JIlFhvyAKaH0bPwoQOMNLerVTLtrw2RGioaBPBzjZjUiDCHGXyUBMfxjIHoCJyM5BiKBv5
- QRzQm0HNP876OHf2CyQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_05,2026-11-30_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 phishscore=0 bulkscore=0 malwarescore=0 suspectscore=0
- priorityscore=1501 spamscore=0 clxscore=1015 impostorscore=0
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2611300091
-Received-SPF: pass client-ip=205.220.168.131;
- envelope-from=pierrick.bouvier@oss.qualcomm.com;
- helo=mx0a-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=202.12.124.146; envelope-from=alex@shazbot.org;
+ helo=fout-b3-smtp.messagingengine.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -160,42 +125,153 @@ List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_2 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/30/2026 2:15 PM, Mohamed Mediouni wrote:
-> 
-> 
->> On 30. Nov 2026, at 23:11, Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com> wrote:
->>
->> mingw-w64 removed __mingw_setjmp for aarch64, as its usage was
->> replaced by _setjmpex, which has the same functionality:
->> https://github.com/mingw-w64/mingw-w64/commit/326b51ef75c4dde099edb063a573b7d114a93af1
->>
->> This change reached MSYS2 with toolchain update a few days ago,
->> mingw-w64-clang-aarch64-crt14.0.0.r757.g7dceb7d77, and configure now
->> fails on windows-arm64:
->>
->>  ld.lld: error: undefined symbol: __mingw_setjmp
->>  ../meson.build:3226:4: ERROR: Problem encountered: mingw must provide
->>  setjmp/longjmp for windows-arm64
->>
->> _setjmpex is provided by the Windows CRT, so this works with
->> both older and newer mingw-w64 versions.
->>
->> Signed-off-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-> 
-> Reviewed-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
->
+On Mon,  9 Nov 2026 10:06:18 +0100
+C=C3=A9dric Le Goater <clg@redhat.com> wrote:
 
-Thanks for the quick review Mohamed, I forgot to add you in cc when
-thinking about a list of candidates for this patch :).
+> vfio_mmap_set_enabled() iterates over BAR regions calling
+> vfio_region_mmaps_set_enabled(). Move it from pci-irq.c to region.c
+> and rename it to vfio_region_set_enabled().
 
-I'll wait a few days and send this on friday if there are no other comments.
+I guess I don't understand the rename.  We're only toggling the enable
+of the mmap MemoryRegions.  The underlying MemoryRegions remain
+enabled.  The rename suggests a broader scope than what the function
+does.  Thanks,
 
-Regards,
-Pierrick
+Alex
+
+>=20
+> No functional change.
+>=20
+> Signed-off-by: C=C3=A9dric Le Goater <clg@redhat.com>
+> ---
+>  hw/vfio/pci.h         |  1 -
+>  hw/vfio/vfio-region.h |  4 +++-
+>  hw/vfio/pci-irq.c     | 15 +++------------
+>  hw/vfio/region.c      | 12 +++++++++++-
+>  4 files changed, 17 insertions(+), 15 deletions(-)
+>=20
+> diff --git a/hw/vfio/pci.h b/hw/vfio/pci.h
+> index 2e6c90cbf8ff..3315fb4fbceb 100644
+> --- a/hw/vfio/pci.h
+> +++ b/hw/vfio/pci.h
+> @@ -232,7 +232,6 @@ void vfio_update_msi(VFIOPCIDevice *vdev);
+>  bool vfio_msix_early_setup(VFIOPCIDevice *vdev, Error **errp);
+>  bool vfio_msi_setup(VFIOPCIDevice *vdev, int pos, Error **errp);
+>  bool vfio_msix_setup(VFIOPCIDevice *vdev, int pos, Error **errp);
+> -void vfio_mmap_set_enabled(VFIOPCIDevice *vdev, bool enabled);
+>  bool vfio_pci_interrupt_setup(VFIOPCIDevice *vdev, Error **errp);
+>  void vfio_pci_intx_eoi(VFIODevice *vbasedev);
+>  void vfio_pci_teardown_msi(VFIOPCIDevice *vdev);
+> diff --git a/hw/vfio/vfio-region.h b/hw/vfio/vfio-region.h
+> index abcfbacfff1b..51d4caf5dcd3 100644
+> --- a/hw/vfio/vfio-region.h
+> +++ b/hw/vfio/vfio-region.h
+> @@ -42,7 +42,6 @@ uint64_t vfio_region_read(void *opaque,
+>  int vfio_region_setup(Object *obj, VFIODevice *vbasedev, VFIORegion *reg=
+ion,
+>                        int index, const char *name, Error **errp);
+>  int vfio_region_mmap(VFIORegion *region);
+> -void vfio_region_mmaps_set_enabled(VFIORegion *region, bool enabled);
+>  void vfio_region_exit(VFIORegion *region);
+>  void vfio_region_finalize(VFIORegion *region);
+> =20
+> @@ -51,4 +50,7 @@ int vfio_region_setup_sparse_mmaps(VFIORegion *region,
+>                                      struct vfio_region_info *info,
+>                                      Error **errp);
+> =20
+> +struct VFIOPCIDevice;
+> +void vfio_region_set_enabled(struct VFIOPCIDevice *vdev, bool enabled);
+> +
+>  #endif /* HW_VFIO_REGION_H */
+> diff --git a/hw/vfio/pci-irq.c b/hw/vfio/pci-irq.c
+> index c68be22f8723..2b2a118b130a 100644
+> --- a/hw/vfio/pci-irq.c
+> +++ b/hw/vfio/pci-irq.c
+> @@ -93,7 +93,7 @@ static void vfio_intx_mmap_enable(void *opaque)
+>          return;
+>      }
+> =20
+> -    vfio_mmap_set_enabled(vdev, true);
+> +    vfio_region_set_enabled(vdev, true);
+>  }
+> =20
+>  static void vfio_intx_interrupt(void *opaque)
+> @@ -109,7 +109,7 @@ static void vfio_intx_interrupt(void *opaque)
+> =20
+>      vdev->intx.pending =3D true;
+>      pci_irq_assert(pdev);
+> -    vfio_mmap_set_enabled(vdev, false);
+> +    vfio_region_set_enabled(vdev, false);
+>      if (vdev->intx.mmap_timeout) {
+>          timer_mod(vdev->intx.mmap_timer,
+>                         qemu_clock_get_ms(QEMU_CLOCK_VIRTUAL) + vdev->int=
+x.mmap_timeout);
+> @@ -389,7 +389,7 @@ void vfio_intx_disable(VFIOPCIDevice *vdev)
+>      vfio_device_irq_disable(&vdev->vbasedev, VFIO_PCI_INTX_IRQ_INDEX);
+>      vdev->intx.pending =3D false;
+>      pci_irq_deassert(pdev);
+> -    vfio_mmap_set_enabled(vdev, true);
+> +    vfio_region_set_enabled(vdev, true);
+> =20
+>      fd =3D event_notifier_get_fd(&vdev->intx.interrupt);
+>      qemu_set_fd_handler(fd, NULL, NULL, vdev);
+> @@ -1439,15 +1439,6 @@ void vfio_pci_teardown_msi(VFIOPCIDevice *vdev)
+>      }
+>  }
+> =20
+> -void vfio_mmap_set_enabled(VFIOPCIDevice *vdev, bool enabled)
+> -{
+> -    int i;
+> -
+> -    for (i =3D 0; i < PCI_ROM_SLOT; i++) {
+> -        vfio_region_mmaps_set_enabled(&vdev->bars[i].region, enabled);
+> -    }
+> -}
+> -
+>  /*
+>   * Err/Req notifiers
+>   */
+> diff --git a/hw/vfio/region.c b/hw/vfio/region.c
+> index 30bc5079f1a7..d54d5e34cef5 100644
+> --- a/hw/vfio/region.c
+> +++ b/hw/vfio/region.c
+> @@ -30,6 +30,7 @@
+>  #include "qemu/units.h"
+>  #include "monitor/monitor.h"
+>  #include "system/ramblock.h"
+> +#include "pci.h"
+>  #include "vfio-helpers.h"
+> =20
+>  /*
+> @@ -539,7 +540,7 @@ void vfio_region_finalize(VFIORegion *region)
+>      region->nr =3D 0;
+>  }
+> =20
+> -void vfio_region_mmaps_set_enabled(VFIORegion *region, bool enabled)
+> +static void vfio_region_mmaps_set_enabled(VFIORegion *region, bool enabl=
+ed)
+>  {
+>      int i;
+> =20
+> @@ -556,3 +557,12 @@ void vfio_region_mmaps_set_enabled(VFIORegion *regio=
+n, bool enabled)
+>      trace_vfio_region_mmaps_set_enabled(memory_region_name(region->mem),
+>                                          enabled);
+>  }
+> +
+> +void vfio_region_set_enabled(VFIOPCIDevice *vdev, bool enabled)
+> +{
+> +    int i;
+> +
+> +    for (i =3D 0; i < PCI_ROM_SLOT; i++) {
+> +        vfio_region_mmaps_set_enabled(&vdev->bars[i].region, enabled);
+> +    }
+> +}
+
 
