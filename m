@@ -1,104 +1,96 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47C3E606A31C
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 03:15:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6ED6606A329
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 03:49:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cK8benXH
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hsdQ7Wsj
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xXrqQ-0005iz-LB; Sun, 29 Nov 2026 22:14:22 -0500
+	id 1xXsNF-0002B7-8M; Sun, 29 Nov 2026 22:48:17 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xXrqP-0005iK-1t
- for qemu-devel@nongnu.org; Sun, 29 Nov 2026 22:14:21 -0500
-Received: from mail-pl1-x62b.google.com ([2607:f8b0:4864:20::62b])
+ id 1xXsN6-00029W-K7
+ for qemu-devel@nongnu.org; Sun, 29 Nov 2026 22:48:09 -0500
+Received: from mail-pg1-x536.google.com ([2607:f8b0:4864:20::536])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xXrqN-0005ph-Dr
- for qemu-devel@nongnu.org; Sun, 29 Nov 2026 22:14:20 -0500
-Received: by mail-pl1-x62b.google.com with SMTP id
- d9443c01a7336-2f04e3bf46dso74138895ad.2
- for <qemu-devel@nongnu.org>; Sun, 29 Nov 2026 19:14:19 -0800 (PST)
+ id 1xXsN4-0008NL-TK
+ for qemu-devel@nongnu.org; Sun, 29 Nov 2026 22:48:08 -0500
+Received: by mail-pg1-x536.google.com with SMTP id
+ 41be03b00d2f7-cddc597d062so6012351a12.3
+ for <qemu-devel@nongnu.org>; Sun, 29 Nov 2026 19:48:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796008458; x=1796613258; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1796010485; x=1796615285; darn=nongnu.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=BNJUwgIfT3ZjLdURX2qvWRSedajqbZuxMvqKTjtwsIc=;
- b=cK8benXH3jTCYFXhvKwu5kZbOgyUPxeLoOxZdIyoRIxAuJqiFfsML5LyNxWTjKuSYO
- +tKgO5h3lsm18b/5jEhL8i7hI7cvm5ZAstqynxWPpfxXkOW1dsOGddEybvDkRQXgRJt0
- tCdKs6C0/ItIA5u7UC7AfjYeiBO7DdfN8fFOvBGCCruz5lTWqP4XYneJ5XINiod7QdXz
- sUdnIuXJPLJSbe742tcQvsmOdKZhVGRUXgEUofnhOhAAWz4BQTBA+XLg8eyaK136S4vK
- yxeaZn0GHzTApHbSJoP6lDXPda8qHzOQBIu2twYqDLmKaqKzWNR/N1F7EK5AGeGjN/XL
- RoRg==
+ bh=KU2DSJLq5CsLVTeXnm4J6auC4j8Y3xWJJIOa8Ej4b8c=;
+ b=hsdQ7Wsj2cp/BUfQvOnogPVYvj2ERswR9sYv/mKInaPTO3L3gANbEESMeQZdn5So/u
+ b9ZKhIHytcm4mu9qmvEN+4/fJ5phdP5OoHPj67ocuP8UcTuPknHxqas2zO4ciHv0dA7Z
+ InnVYPcJYNdXvlOhsmvQrY4Uy8s1OlCEqmQEUcVA6R/kv0mchO4e/SgbaMohWOOo+8UL
+ GMzvaN93/NHhu+qlDhuGh0aAokSIv9drwQngd/hehZaG6jtmnlmiv0rmobWbbbeTooKi
+ zK5vbIK9YuvUi3dsUWtqJ7gcYTJh2JMsNXoWtUTC848kqKUTyFUaa2qcvism7qwNAldb
+ cq6g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796008458; x=1796613258;
+ d=1e100.net; s=20260707; t=1796010485; x=1796615285;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=BNJUwgIfT3ZjLdURX2qvWRSedajqbZuxMvqKTjtwsIc=;
- b=X4vHVEDM8cnCOljLRmAnS+bFsVf8esbG1cRHtkQYzNP7UalN6O0IiBg1+0ho6X61xO
- sdU/z1nCW8F13nren7e4rOIij9VsA0HYTiMaYSpQSLmXsh4dzS96193KItYHlrK5E1Gt
- yh6nx5fb5igUuUsQd+zE53DGaT3cvKC2f1VAkQpPFbC6mGO556l7ckHLqoavr165Sdz/
- tDU1YV/tOipjvhPZ6yfF2JllSzr41QqT8fhNzRbIaNKzsLA1vnq3P8xem1k6dEuzv5AD
- NHy6aav697dVIoMsbBvb0/YYUFkyUD4wmtq9rHYXojSgBeeuPLaAmr2SCK+7cZyS6WWl
- iD/A==
-X-Gm-Message-State: APuU4Z+2WvXIDkFItXQmgq5gxveM28GlLGbVvOVkAkV4IuehgM1vzdCb
- GNv39v78xC6UvwZkH6NqxSOo5WU/QXqNDzJoO0YUF4I9DX0RwGVOBs1vKtA0rv0a
-X-Gm-Gg: AZFdTZfTkyn7Y2F+66qPc1TEqiq+fusjeKPPQIhV9fx7COEic7xNQMZFFA4uU2qWPDL
- WewW4pzFiMtJI8TYQFnnaHf4moqzPUcFjkmQpjy4yzxXujTQYlehqAIgg2lsIQE8V1GMFUtFHvM
- dYE3NmLqfj3xxFWt8EtnbpeCcYJ0fq99UaDb9oX1NQND423EYEmQEHPO78JgxZdQNHZiqqLgYGY
- JzgY16iaXWddIcWdzs9C8Ay/Lxsbl8cISYOKrJY1uviNZQBiYBn5n3rOuBpGmnJ5OF0wrTL+B6v
- x+4DgLyasmtIAQWuKO4529yfiz8Rp+ZbY+ZCRDU3Rhm1nbV5C19fRuRawyrQgCJqxapBJr5crew
- I2wfayrx87cPc82wVYTCqMa6xsSD0lFqKJeuMl6kvV9hx/aIT2Ja8CqUFignVC870St29suWMwJ
- HmHxlPcWM7+P1j/lXEUVekZRxZ3H+ul6+aEW5yTxL1RSTkZ9Jkv2WNoQmgsXWc/FG/3tAz4qQex
- rNzwo4psWmXElrH2Vg+zeAimXLnpXJznDdkwidZmBfD84m/36E+1ajbu9K+Zc7Ie7l/vnFAEdhn
- w14kFBMlw7jqkk9lg0i253a4Lj7JWRjHIh3P6CV7iiMTbu4G7HXTQ2GQfeVfXCF2rUFj/7zyIWJ
- Z4M86p+rLGNCM9XTZA/K9yrE1WDNVq+I=
-X-Received: by 2002:a17:90b:52:b0:3b4:f457:9e5d with SMTP id
- 98e67ed59e1d1-3b4f457a24amr18322199a91.9.1796008458024; 
- Sun, 29 Nov 2026 19:14:18 -0800 (PST)
+ bh=KU2DSJLq5CsLVTeXnm4J6auC4j8Y3xWJJIOa8Ej4b8c=;
+ b=LAveduGecbGDdElJRjykzVj/yG3afKb+QcMVTR8dymnPGm+KAuFoIIqqkhKP63Wk3j
+ 2Kf2gQsOVpYsef0jTLyQv12HuoNDHMOzJ9CBEauTEsPkNxjYyW2R4VI5hxXLNf4Ihj8O
+ 8coH3Hww/ynPc0kJUtXNqtyoCTpkUxejqtm5wBabr32gq7jZQK03YpVJo2BjD9T9haE5
+ 8y35ftIyhL0CSOIx7lsV7rL9bD/rmF4aZF/o0fGlSN6EsXCMVtt7/NaIXLlKlNyPc9tG
+ bSFtQLLm2YmghM1X+ogIIrebXuZ+a3xPcTdnaqYjE3aeEqvXlpExRQdTdwrvO6iKsL/u
+ 0mJg==
+X-Gm-Message-State: APuU4Z85hsFUIJhp1g774JGjmjhFRAUjnxG9h/0ABTiHxkXX1G2XkQ4Y
+ gpIMJCM/xDc92MDGu1rm2PuTzq2pEfP+eGSzgDr7H5OkgehKaGqEgC3Z
+X-Gm-Gg: AZFdTZdHSZOt7kfE8mKnhvsJg3A3X6vF21j7B/ssVMjcAQTmKYsmO0TuHTnmE4kyvHW
+ iCbCU3P+iGxIh7Oyn4tlgLF6lmiqvHD/sErgOfdSQkN+5wTh4esPtnnabCzrzgQL1p/WvGRKnnc
+ CxAmfX0B6lkcBOCf+dE6fjafb/ySxQgwfwhd37WYw8rovbw9xewY8HZ8QrZZmetSKtKDrhT93Da
+ uZLVU/DVKZXVAQOoczsVznMzvqs2U8SDJmkZE7JZNDHYzP1Mk/QGYVq0aTMSulJD9/EVYRURxpA
+ rS5q9hddqX48xKi6FkLmlQ01Uwsqr++kiIK1D2ulm9xZRc2urkhUkdf25ZmUG12XmGrEPO8uaUq
+ msmYNaYI3dKS7leW4WX1Flc1MsikrQ/OcuaXwIP9Lz607kL3Ps9hnz15xketbIEBZjLtz2fGKpl
+ ez8SG3h3YBsGlu4eiEe/9JFj+EMSSIq7YChmd1Coo4IIp4yZ1SEARWLoUoZPj2+8O0lynPGKMzQ
+ m7LgOK6FbPN0QJe2LGylK7DGX2bOpJ/YiAgmHq04Vw/+HzD0fak1uiaLolpbp5J8n6SnCPFbWCU
+ kN0MSWfQSnHs2JYcT0e7ftXmbEe6bb433b+2GYJSudSAxfNxcF5ps7BI1MXfESJRlH6C/YzG03p
+ I6PEg5kS6A8fSlhvTUqJBurfoCrjNiSA=
+X-Received: by 2002:a17:90b:1dcd:b0:3b0:9e2c:9b57 with SMTP id
+ 98e67ed59e1d1-3b41c7c7a57mr34267098a91.4.1796010485563; 
+ Sun, 29 Nov 2026 19:48:05 -0800 (PST)
 Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
  [2605:bc80:3010:104:21e:67ff:fefd:7034])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b40578d771sm51761615a91.1.2026.11.29.19.14.17
+ 98e67ed59e1d1-3b495035339sm37315894a91.0.2026.11.29.19.48.04
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 29 Nov 2026 19:14:17 -0800 (PST)
+ Sun, 29 Nov 2026 19:48:05 -0800 (PST)
 From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Mon, 30 Nov 2026 03:14:12 +0000
-Subject: [PATCH 3/4] hw/s390x/ipl: Convert to Resettable interface
+Date: Mon, 30 Nov 2026 03:48:01 +0000
+Subject: [PATCH 5/8] hw/audio/es1370: Convert to Resettable interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261130-s390x-resettable-v1-3-84ae89a7bc53@gmail.com>
-References: <20261130-s390x-resettable-v1-0-84ae89a7bc53@gmail.com>
-In-Reply-To: <20261130-s390x-resettable-v1-0-84ae89a7bc53@gmail.com>
+Message-Id: <20261130-audio-resettable-v1-5-8c05d5953617@gmail.com>
+References: <20261130-audio-resettable-v1-0-8c05d5953617@gmail.com>
+In-Reply-To: <20261130-audio-resettable-v1-0-8c05d5953617@gmail.com>
 To: qemu-devel@nongnu.org
-Cc: Halil Pasic <pasic@linux.ibm.com>, 
- Christian Borntraeger <borntraeger@linux.ibm.com>, 
- Jason Herne <jjherne@linux.ibm.com>, Eric Farman <farman@linux.ibm.com>, 
- Matthew Rosato <mjrosato@linux.ibm.com>, 
- Richard Henderson <richard.henderson@linaro.org>, 
- Ilya Leoshkevich <iii@linux.ibm.com>, David Hildenbrand <david@kernel.org>, 
- Cornelia Huck <cohuck@redhat.com>, qemu-s390x@nongnu.org, 
- Farhan Ali <alifm@linux.ibm.com>, Jared Rossi <jrossi@linux.ibm.com>, 
- Zhuoying Cai <zycai@linux.ibm.com>, Joshua Daley <jdaley@linux.ibm.com>, 
+Cc: Gerd Hoffmann <kraxel@redhat.com>, 
  =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
 X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::62b;
- envelope-from=aleszlucero@gmail.com; helo=mail-pl1-x62b.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::536;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pg1-x536.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -120,50 +112,54 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Replace the deprecated device_class_set_legacy_reset() with the
 three-phase ResettableClass interface by setting phases.hold directly,
-as TYPE_DEVICE does not implement a parent reset method.
+as TYPE_PCI_DEVICE does not implement a parent reset method.
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 ---
- hw/s390x/ipl.c | 8 +++++---
+ hw/audio/es1370.c | 8 +++++---
  1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/hw/s390x/ipl.c b/hw/s390x/ipl.c
-index fe107af..d30c475 100644
---- a/hw/s390x/ipl.c
-+++ b/hw/s390x/ipl.c
-@@ -21,6 +21,7 @@
- #include "elf.h"
- #include "hw/core/loader.h"
- #include "hw/core/qdev-properties.h"
+diff --git a/hw/audio/es1370.c b/hw/audio/es1370.c
+index ca7ad16..2b528a0 100644
+--- a/hw/audio/es1370.c
++++ b/hw/audio/es1370.c
+@@ -29,6 +29,7 @@
+ #include "hw/audio/model.h"
+ #include "qemu/audio.h"
+ #include "hw/pci/pci_device.h"
 +#include "hw/core/resettable.h"
- #include "hw/core/boards.h"
- #include "hw/s390x/virtio-ccw.h"
- #include "hw/s390x/vfio-ccw.h"
-@@ -938,9 +939,9 @@ void s390_ipl_prepare_cpu(S390CPU *cpu)
-     s390_ipl_prepare_qipl(cpu);
+ #include "migration/vmstate.h"
+ #include "qemu/cutils.h"
+ #include "qemu/module.h"
+@@ -821,9 +822,9 @@ static const VMStateDescription vmstate_es1370 = {
+     }
+ };
+ 
+-static void es1370_on_reset(DeviceState *dev)
++static void es1370_reset_hold(Object *obj, ResetType type)
+ {
+-    ES1370State *s = ES1370(dev);
++    ES1370State *s = ES1370(obj);
+ 
+     es1370_reset (s);
  }
- 
--static void s390_ipl_reset(DeviceState *dev)
-+static void s390_ipl_reset_hold(Object *obj, ResetType type)
+@@ -875,6 +876,7 @@ static void es1370_class_init(ObjectClass *klass, const void *data)
  {
--    S390IPLState *ipl = S390_IPL(dev);
-+    S390IPLState *ipl = S390_IPL(obj);
- 
-     if (ipl->reset_type != S390_RESET_REIPL) {
-         ipl->iplb_valid = false;
-@@ -951,10 +952,11 @@ static void s390_ipl_reset(DeviceState *dev)
- static void s390_ipl_class_init(ObjectClass *klass, const void *data)
- {
-     DeviceClass *dc = DEVICE_CLASS(klass);
+     DeviceClass *dc = DEVICE_CLASS (klass);
+     PCIDeviceClass *k = PCI_DEVICE_CLASS (klass);
 +    ResettableClass *rc = RESETTABLE_CLASS(klass);
  
-     dc->realize = s390_ipl_realize;
-     device_class_set_props(dc, s390_ipl_properties);
--    device_class_set_legacy_reset(dc, s390_ipl_reset);
-+    rc->phases.hold = s390_ipl_reset_hold;
-     dc->vmsd = &vmstate_ipl;
-     set_bit(DEVICE_CATEGORY_MISC, dc->categories);
-     /* Reason: Loads the ROMs and thus can only be used one time - internally */
+     k->realize = es1370_realize;
+     k->exit = es1370_exit;
+@@ -886,7 +888,7 @@ static void es1370_class_init(ObjectClass *klass, const void *data)
+     set_bit(DEVICE_CATEGORY_SOUND, dc->categories);
+     dc->desc = "ENSONIQ AudioPCI ES1370";
+     dc->vmsd = &vmstate_es1370;
+-    device_class_set_legacy_reset(dc, es1370_on_reset);
++    rc->phases.hold = es1370_reset_hold;
+     device_class_set_props(dc, es1370_properties);
+ }
+ 
 
 -- 
 2.53.0
