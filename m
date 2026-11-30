@@ -1,81 +1,81 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C77E4606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1B91606A333
 	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 02:40:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DN2R5mij
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lglLhAWv
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xXrJ9-00081a-Pq; Sun, 29 Nov 2026 21:39:59 -0500
+	id 1xXrJB-00081i-NC; Sun, 29 Nov 2026 21:40:01 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xXrIz-00080H-M4
- for qemu-devel@nongnu.org; Sun, 29 Nov 2026 21:39:52 -0500
-Received: from mail-pg1-x52d.google.com ([2607:f8b0:4864:20::52d])
+ id 1xXrIy-000808-Ro
+ for qemu-devel@nongnu.org; Sun, 29 Nov 2026 21:39:48 -0500
+Received: from mail-pf1-x431.google.com ([2607:f8b0:4864:20::431])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xXrIw-0002qe-FC
- for qemu-devel@nongnu.org; Sun, 29 Nov 2026 21:39:48 -0500
-Received: by mail-pg1-x52d.google.com with SMTP id
- 41be03b00d2f7-cdb9f760337so5240974a12.0
- for <qemu-devel@nongnu.org>; Sun, 29 Nov 2026 18:39:43 -0800 (PST)
+ id 1xXrIu-0002qT-QK
+ for qemu-devel@nongnu.org; Sun, 29 Nov 2026 21:39:47 -0500
+Received: by mail-pf1-x431.google.com with SMTP id
+ d2e1a72fcca58-8a070781f63so4621537b3a.1
+ for <qemu-devel@nongnu.org>; Sun, 29 Nov 2026 18:39:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=gmail.com; s=20260707; t=1796006382; x=1796611182; darn=nongnu.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=msfqJHDwPp0QatxMDvpoVdpwY0RI2ZygpbU5ZMfXD/c=;
- b=DN2R5mij1Hrx4al4YPO7MZUvpj8f7P5weYWfWMMUB9caai9wXQXrUmAsu7VDo6eRdc
- s3OLM3eYfKmmXtPOJpGh6958dIn6XFInYJeTFNJ9Tg00u4eTceYbvrQvny9w/uZPBqf8
- osZ5sHOqQIqgFETXYdKAIYQ5XPtC+y8m5L7fDuXnwm+lIM7Uf6INtC4aBOa4zRg//1l3
- g6mH4C/bu9HStHQe1G8lZ1lQAfOIRXSYZp6o36L+68aEEO1k9/dLSPCaqRnXgEUFXmKF
- vAzucplQjmXohD4s0tNoZH/bZ2UNikki8i7dV+83IC4XopXoJ7F2nfYaOVqS+Q+AauYN
- apMQ==
+ bh=zKC960rxlJ52sEaQ/htIffpglXNuW0gX2NE0LoQRhOU=;
+ b=lglLhAWvP8CdQMqY7muiZ7haX8UesBaQ8GcnqtBCngPAQW/PxaNB/rNbZXCjZWHLVH
+ cOtsTDRFAq9aeyy3pUi1sFdvBWd1IXrAykeMvF/uYViw/DT0yRqye8LusQqsx5KV0S6d
+ i9MKV4UPKCRkcm6XI4DVLdFpPxF72s3GmGe320YZyd5uO457FEHkNkNsHNGoRT6VrHQk
+ W/TGV5kbFmObofqywSoR6dcJuTOW96le16ArTAVn7g6QE0NTTvag0aFTc3ABKn9FZzPK
+ d4yWxzCYpd6qry7XdbJOEyMq1BoBC9PpSR4ho19FDl6qs399Se5VAjfDQKMPVrM0UgWN
+ pftw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20260707; t=1796006382; x=1796611182;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=msfqJHDwPp0QatxMDvpoVdpwY0RI2ZygpbU5ZMfXD/c=;
- b=r5Rv1P6yTQKiYXHsev++xUXYR+DdX0/0++rQdxSHCmm3m38GZ9TgMsFqbKnUX+ZNkC
- y67z4wwvErc41tWz9TcskjGtiVI1B/vrlJu7N6OYKQfwnbeNWsSdSMpivLxjiCLPm/j1
- yG9ZBdJng0nAZFv6phbvJZlw83iRQcv5xs70V+gYXKVg8QNvJB4VCA3FXqd1jVE6k5g7
- xfJEipm+lBQmuHmSjMIzsY3Ik/AaslSWfBsrYDlyYA0xv2P5w75kuCqRQKfwBmECloeB
- GtZ54vtfbfwQT9Q4rgOCmHEZUyFICzmVeaLJMWi9SOXTq9JsEW0235e4KhEwWJqF4vNQ
- Ouqg==
-X-Gm-Message-State: APuU4Z9KZJyAfFh7H8wqvAuGKhMvLGCRJS3DDQEGNBi3M3CVIKO/f4K7
- MqKjVQUv6y11+dTCzs7cLLcrT5IyCr10DUGsxUdA3ADMcKRpFgMK8YjZ
-X-Gm-Gg: AZFdTZfWjNtOTFa9qkkfn8aK7Q+MOB3H21MAKO9za/nZMP46b/sIphcVxnKYF/PpGGl
- 5xVlhmpo4E9FXicZyY9H//jCB4WxKc1/j73LoKhFQ1BHNxFEM4QgOxnFTJ/aB3ienfdThcaSxt1
- 8+92NImI7yMQbB+QFJF4AeaCow1GthQPU3/SxFHO1motNgt7e3s+nJUUGuI183hq36cFR6Ix0KP
- 82paBNdWrZiSFLufTGM9OMwvXyWn7R79XOyvHZUCmk80R+vgfJ910dmkG09HAWOpDrlVlm7TD9W
- ON2HPea97VetDskDdv9z3Jyet2aenkCCeEH6S1PAEer7Bz9ghuWiyFYJSF3IxM+tV3iEUvyC8nN
- m3ZKYrxPI4l1xyye1u0KXIB+QxNcgmKLtFT3wApbWCCCBa4ijuW3UZJwrVTZdspCL3/ba/cUZlb
- rAgQljyVjuv5qzBOGhsIncssfuKr9IH+MHypwZcxYe0M3KNlF6FgD6wCYmbBIzVSkxdGY5uYbfn
- wVfipVjrThu5smONuf43xr0BWiBlv+mhPvrn06W3PoEGIOWNutOlZgcvOxHmbfjiPAxdpo5j3Ms
- SsH4IuQi3gxpm8u1eOhjf7FMpGqB4e978F7ZcmTXlPQiD+5DFKnGyIrYvFwbAVZWgLwrWUcXRS+
- ZRDyGxLDB/F5D1RI+c33BSGvIy7o+W6c=
-X-Received: by 2002:a17:90b:248f:b0:3b4:fd89:5f58 with SMTP id
- 98e67ed59e1d1-3b4fd896972mr6922117a91.15.1796006382578; 
- Sun, 29 Nov 2026 18:39:42 -0800 (PST)
+ bh=zKC960rxlJ52sEaQ/htIffpglXNuW0gX2NE0LoQRhOU=;
+ b=ajZw1tbaLO+hcEh4kQX2s130Ld0j3HkK6FhLipOMTJKCq86WHXfaK+REf5kLzkfHUu
+ M/b4FYEBQheP/X+2Rd6UdRMC6g0gJV/p4MRdidwcq6RA3ty+n3s8DItDPJW8MejCgK4M
+ NVfn5UucR2h2BZXsSuqq7kWg2zEB0qbxX611pJddZS69FE1DxbOpE/31orYzo7AahNOw
+ Jp2e1hY6RyBFfb/wwvb5zyUyl0FwqZ2xNB4OPH1JjYrr97QmsK3/M4Qo9TtPD9x4IcdV
+ heY3yK78ruBBu4ubE7jjQJ2GOpwj8ODYHWky7aIQI9OIWdFNIDV7t6kZbwCAfFNnsK1U
+ sxJQ==
+X-Gm-Message-State: APuU4Z8vTfeMDMClAESF3rCRmrjNUgeH3qT2NI9EkyWfxwrPK3pqcNO4
+ m7XBbEafx1GZ3gqlQxGfH8TWqLuys4gBUuCWvcV62+S55+uhSX0xYPo7
+X-Gm-Gg: AZFdTZeRWSn32WfrMP77qmvMzN6StSOvBcUJXKV/vNMJJUXump40KROTlw+yA5UnRqN
+ cdUNjkrhZdrX1sYib+RHAWNwLq/iN65a2T6OybpmV+88PXYEKs+4bBR1+bOCAHmQD9i9WtlWLCb
+ Bve4bYLGm0Z0PUYFuFeTeDmY00MaS6E/BcjE38hd3DNQe8FWUp5KaAnORAkG1QpzSyWJq4dDYSk
+ P9c/EuHgyGmipViXnQcTI15dPtD31ePL8fcSFVN0sTXAunxgkczNo/R3Z5aoHseGVZoFPEEu5VM
+ BdyXzZC/DN5+RzLBPAleZhC4SquBmXHYy0KWl4s30VPgFkJ+SzqOQ4iYnbZN7SiYtVGccsE7Ayt
+ GNriUUo2ORMlrwPd2piTuG8npXkqFkEbg3bS5R4RbVLhupgQwDZh5fZmPzaeHOzIqyrtR9Sd+Bj
+ /euJkFKMO74DNvlG7Moz0W2xEpoOrAn4rON0y8RIQj/Zd5vQLk8z45mnR1csPI4PsXiKuQwoSl/
+ QTHiYtDsbUZxxIjq3azJk5HCer7E/EFXhC7Ypt7b79FFdnHCpQenFPJCSSp2C8w929XaRRfTbvr
+ v9Af3N1KdRYV5tW3qxf1SOV2igIMJ0n7doPERX321PMLlGEDJFq7XmKdtGMYZk2BXPSncdHt3bI
+ XQQ/NEGbV4ypq/D0eHF1nrJDVCMKrVDmW
+X-Received: by 2002:a17:90b:58ef:b0:3b5:532a:eef0 with SMTP id
+ 98e67ed59e1d1-3b5532aefe8mr6459814a91.59.1796006381659; 
+ Sun, 29 Nov 2026 18:39:41 -0800 (PST)
 Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
  [2605:bc80:3010:104:21e:67ff:fefd:7034])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b405d63728sm56301786a91.8.2026.11.29.18.39.41
+ 98e67ed59e1d1-3b405d63728sm56301786a91.8.2026.11.29.18.39.40
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 29 Nov 2026 18:39:42 -0800 (PST)
+ Sun, 29 Nov 2026 18:39:41 -0800 (PST)
 From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Mon, 30 Nov 2026 02:39:38 +0000
-Subject: [PATCH 2/3] hw/vfio/ccw: Convert to Resettable interface
+Date: Mon, 30 Nov 2026 02:39:37 +0000
+Subject: [PATCH 1/3] hw/vfio/ap: Convert to Resettable interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261130-vfio-resettable-v1-2-e98306f1a06a@gmail.com>
+Message-Id: <20261130-vfio-resettable-v1-1-e98306f1a06a@gmail.com>
 References: <20261130-vfio-resettable-v1-0-e98306f1a06a@gmail.com>
 In-Reply-To: <20261130-vfio-resettable-v1-0-e98306f1a06a@gmail.com>
 To: qemu-devel@nongnu.org
@@ -87,8 +87,8 @@ Cc: Alex Williamson <alex@shazbot.org>,
  qemu-s390x@nongnu.org, 
  =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
 X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::52d;
- envelope-from=aleszlucero@gmail.com; helo=mail-pg1-x52d.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::431;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pf1-x431.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -117,54 +117,55 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Replace the deprecated device_class_set_legacy_reset() with the
 three-phase ResettableClass interface by setting phases.hold directly,
-as TYPE_S390_CCW does not implement a parent reset method.
+as TYPE_AP_DEVICE does not implement a parent reset method.
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 ---
- hw/vfio/ccw.c | 8 +++++---
+ hw/vfio/ap.c | 8 +++++---
  1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/hw/vfio/ccw.c b/hw/vfio/ccw.c
-index 6d71e19..3c44bd4 100644
---- a/hw/vfio/ccw.c
-+++ b/hw/vfio/ccw.c
-@@ -25,6 +25,7 @@
- #include "hw/s390x/s390-ccw.h"
- #include "hw/s390x/vfio-ccw.h"
+diff --git a/hw/vfio/ap.c b/hw/vfio/ap.c
+index 45d67b8..dc736c0 100644
+--- a/hw/vfio/ap.c
++++ b/hw/vfio/ap.c
+@@ -28,6 +28,7 @@
+ #include "target/s390x/kvm/kvm_s390x.h"
+ #include "migration/vmstate.h"
  #include "hw/core/qdev-properties.h"
 +#include "hw/core/resettable.h"
- #include "hw/s390x/ccw-device.h"
+ #include "hw/s390x/ap-bridge.h"
  #include "system/address-spaces.h"
- #include "qemu/error-report.h"
-@@ -237,9 +238,9 @@ again:
-     }
- }
+ #include "qom/object.h"
+@@ -287,10 +288,10 @@ static const Property vfio_ap_properties[] = {
+                      TYPE_IOMMUFD_BACKEND, IOMMUFDBackend *),
+ };
  
--static void vfio_ccw_reset(DeviceState *dev)
-+static void vfio_ccw_reset_hold(Object *obj, ResetType type)
+-static void vfio_ap_reset(DeviceState *dev)
++static void vfio_ap_reset_hold(Object *obj, ResetType type)
  {
--    VFIOCCWDevice *vcdev = VFIO_CCW(dev);
-+    VFIOCCWDevice *vcdev = VFIO_CCW(obj);
+     int ret;
+-    VFIOAPDevice *vapdev = VFIO_AP_DEVICE(dev);
++    VFIOAPDevice *vapdev = VFIO_AP_DEVICE(obj);
  
-     ioctl(vcdev->vdev.fd, VFIO_DEVICE_RESET);
- }
-@@ -688,6 +689,7 @@ static void vfio_ccw_class_init(ObjectClass *klass, const void *data)
+     ret = ioctl(vapdev->vdev.fd, VFIO_DEVICE_RESET);
+     if (ret) {
+@@ -330,6 +331,7 @@ static void vfio_ap_set_fd(Object *obj, const char *str, Error **errp)
+ static void vfio_ap_class_init(ObjectClass *klass, const void *data)
  {
      DeviceClass *dc = DEVICE_CLASS(klass);
-     S390CCWDeviceClass *cdc = S390_CCW_DEVICE_CLASS(klass);
 +    ResettableClass *rc = RESETTABLE_CLASS(klass);
  
-     device_class_set_props(dc, vfio_ccw_properties);
-     object_class_property_add_str(klass, "fd", NULL, vfio_ccw_set_fd);
-@@ -696,7 +698,7 @@ static void vfio_ccw_class_init(ObjectClass *klass, const void *data)
-     set_bit(DEVICE_CATEGORY_MISC, dc->categories);
-     dc->realize = vfio_ccw_realize;
-     dc->unrealize = vfio_ccw_unrealize;
--    device_class_set_legacy_reset(dc, vfio_ccw_reset);
-+    rc->phases.hold = vfio_ccw_reset_hold;
+     device_class_set_props(dc, vfio_ap_properties);
+     object_class_property_add_str(klass, "fd", NULL, vfio_ap_set_fd);
+@@ -339,7 +341,7 @@ static void vfio_ap_class_init(ObjectClass *klass, const void *data)
+     dc->realize = vfio_ap_realize;
+     dc->unrealize = vfio_ap_unrealize;
+     dc->hotpluggable = true;
+-    device_class_set_legacy_reset(dc, vfio_ap_reset);
++    rc->phases.hold = vfio_ap_reset_hold;
+     dc->bus_type = TYPE_AP_BUS;
  
-     cdc->handle_request = vfio_ccw_handle_request;
-     cdc->handle_halt = vfio_ccw_handle_halt;
+     object_class_property_set_description(klass, /* 3.1 */
 
 -- 
 2.53.0
