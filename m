@@ -1,85 +1,83 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0CF1606A31C
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 04:31:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BDE6606A31C
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 04:32:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uCuovMoe
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FDAhEY8t
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xXt2I-0001yF-9L; Sun, 29 Nov 2026 23:30:42 -0500
+	id 1xXt2q-00025E-Cf; Sun, 29 Nov 2026 23:31:16 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xXt26-0001vh-JM
- for qemu-devel@nongnu.org; Sun, 29 Nov 2026 23:30:33 -0500
-Received: from mail-pj1-x102a.google.com ([2607:f8b0:4864:20::102a])
+ id 1xXt2E-0001xW-5u
+ for qemu-devel@nongnu.org; Sun, 29 Nov 2026 23:30:40 -0500
+Received: from mail-pj1-x1033.google.com ([2607:f8b0:4864:20::1033])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xXt22-0005IX-La
- for qemu-devel@nongnu.org; Sun, 29 Nov 2026 23:30:29 -0500
-Received: by mail-pj1-x102a.google.com with SMTP id
- 98e67ed59e1d1-3ae6b4c669fso8324017a91.0
- for <qemu-devel@nongnu.org>; Sun, 29 Nov 2026 20:30:25 -0800 (PST)
+ id 1xXt28-0005JV-7F
+ for qemu-devel@nongnu.org; Sun, 29 Nov 2026 23:30:34 -0500
+Received: by mail-pj1-x1033.google.com with SMTP id
+ 98e67ed59e1d1-3ae691283ecso4588492a91.0
+ for <qemu-devel@nongnu.org>; Sun, 29 Nov 2026 20:30:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796013024; x=1796617824; darn=nongnu.org;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=dl1c2DNnGObpq0k72izg28heD7T5Gj+iEz1p0XRZqEc=;
- b=uCuovMoe98+m29FgdLT3imMDyxoDrexshF8TZvK5QJRM94rNrglenRzMIjsFjSkyWM
- 81Ob2dde9L/bPzVSTbPDfQLjiAy6VtU6E3Rk9Px3gDBW1wHWbwEM/5cISZqINhFOVkvs
- Pmx0hpANyngfZHLqK5kBdBOoIAIlYId/SLZLd7XagBUOFbARi+Ngpa2fdBHNubw+MFtv
- Mb/4bjpYNXAjRgUHmeoivIk0/By+iR+syZ23xRsaotzN4+ZUN1+hR8DkZRZNp10iQh0W
- H2gPQkdDCxIFRns8su62IGZwwLnSmWoKgbdhJ5WRbDVM8AoPMLB3SEBZjBbntbtxwCwC
- 3Mwg==
+ d=gmail.com; s=20260707; t=1796013029; x=1796617829; darn=nongnu.org;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=mazhAcjxYnI38/JXpP2AK6hD2oVRBWAur1C+JW64zN4=;
+ b=FDAhEY8tJV80GQQGZQB85/0JXct2Ivg/NXiXVH7mdCkHnh0c15GOEcyZBEpd3sr6Jz
+ 0dUO8H69Hnwm2cXQaxpqjrFTJ/UtwN6HyoFaCLukjONoAWw1ZgeLhDG9xEpf7LVw5qNb
+ 2OJOdpofkibvgVjn6qYu+OiXvr0fx/DWv5WCK4mdwlrx+NBDzY4Z12JNzkAs0d6QoJIt
+ cb705YeSC8F8YXhgdrTjoO4FFQcofiKKWK9uIGpJDij3aNPRH4kKlDY1yWpGuxI0gpLk
+ Sy7XK9SHdnlZ0trlNGrbKldv+fq/tTRbfU1w4b+VJRzBtg/YEcLOQ4Dm9GhSXUsXkzrk
+ PxPg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796013024; x=1796617824;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=dl1c2DNnGObpq0k72izg28heD7T5Gj+iEz1p0XRZqEc=;
- b=QUScCDoji8IXRAgeJ7RZ4i8W6DSqtCnsY9p90rGBdTdBojUEGkh4XDaSQk4yzLd+Mu
- VCzeVup+haKfxlR+rWJOYo3DvtJ+PdxQUQN+hGeOybVNdUyQ4ne9R5sEBD5bh9ddFpaZ
- mBaH6G/nZ4HIuT16ARcLyDshVOvYjybVtelck1fqBvZHVkKyszQA7qGzYeJO7dUM4SFt
- dlFU2RnyGpDFC1GCT4WbLUpLAI5sXJ0MUAATe5epPRzuJl6lmP9tuxju0SZNvc5aRuit
- shpT9Z4PgnAFBocIcAu69NgBxyu4nVYkvvwx3BiDWguXxYZ4NsD6F9I3mBmodaItcVRh
- derQ==
-X-Gm-Message-State: APuU4Z92MJWL41/4pdduKshCTWsgQ1cJJQhD6oxpdoFFpit9JHUeXkQM
- Mc4ezd7h4SRLQYbCn1uj8y74V1uS52bi5XKMrOapdF5XLF6iIbe26JO5LXoHL3tA
-X-Gm-Gg: AZFdTZev2eKHH1n5aKfXIhjvVkeGV8wNXwf1bhh6JmjKMlP64EEK2YMtSOQsIXSDXp5
- WoDs34NWRDfv6g4SKBBltuzYypWAh+FKUSZoEqG/v9YOaNSYuB4AxmFyRsqJK6WrxX8F6UTnLN4
- KDWkFY0Mq/ohyO2g4Tr4Y40pMlH08I47Rbqy2AN245lmA3jLQZnX+Owase2fYdxbUru5EYUGaUq
- LDUBLrnLtXQca9Xw25ObM+7msJOGVFFLp9jX1k7nJhH/Cyf1eL+xVLgEJN9nm5pWBBCt+LC1Mld
- M1yF6OX8O2J3vLSMHJqVDV3dqbG03vNGnTe/nls/lGm/j0P1FTRHtibtrdBacRv3qwbVCzgHFzu
- YNag+XBM8+Sdax4TwN61nFx4+NO3e+nlWNSuUiY3132SoJef/Ss0DPSqiyD8R7HodBvV3z3XI15
- axMpRuS1x9WJysrZedzy0UuRWvnVRDYd3CkRv+FZi78PDg4M1RRWezXNr/Gj6oS0Is1/WzOBosF
- CUF52V4Xv4aXGtN8/dT/Vr9/a40826Mxj3AZJdakPswORcUSDO4RJTahmq2ym2U3hg7mvw+xb5I
- R2PpWGQIZC3dlr5Bb8vvh4pyUx54oAxFsp/8SmkO7ljEAcqfqe69MqS6G8LD/XI7oo5oTcbFYvM
- qWkrXf0C4s3k2T9Vy8XIjViozJ6vYcEwK
-X-Received: by 2002:a17:90a:e7c2:b0:3b4:f983:e52b with SMTP id
- 98e67ed59e1d1-3b4f983e5f7mr11796379a91.5.1796013024174; 
- Sun, 29 Nov 2026 20:30:24 -0800 (PST)
+ d=1e100.net; s=20260707; t=1796013029; x=1796617829;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=mazhAcjxYnI38/JXpP2AK6hD2oVRBWAur1C+JW64zN4=;
+ b=wC1SDeaPBE+NQ7wxdRWO5imdaLjAM6GDqNq0QKw2WXRg8BrLPQQcLnllTYCg/fVsjw
+ RRtyPfIJgkux8G+EJz0SM8TOPLCOVFI/9kElYXPm6iIE5EtF5FFkF7GSa/jT3S/dPy2+
+ SDUq8kTXHnlU42paxqMtA4jF4Hmwstr6uYmyLEjVXneRTRTATPqQvucyMoyL45hpMF4I
+ ldhLaZCTO9HNC4lWWrvE4quNeNAr82IRzA5U8h7ZjWFK82D2ZUNPlO8QMdrSYbvJKRFx
+ gmy8HyM9DF+SHRIHA5QCfy2qxMXRpC0n6B0xYwMmU3OyubiIWpvDZbgMG5bUTtltrn4W
+ 9j8Q==
+X-Gm-Message-State: APuU4Z8YccFUg6jpC1VpgOqAZ47HtEiuyW4I+VfzESZKmZS/jUJRFq9B
+ TEjQuYhfnTueRttq8L4NFYW0KmFeA/DBx/vdQMVe3IXx2fqA624Pr/i9xoFS5JhO
+X-Gm-Gg: AZFdTZczjhVzkaXQbq74kCqE7xM5GSHbn8c9tEmLzXQDAWgSLDrRTt7+TcWQziSxJI4
+ OF84nbL+bYLOByDTW8HBk1Yu4ji74yTQ2NjgEHpsuAQ3wutjo6mhM4PUWkFQX5UCDQ8APivVlpn
+ x+mET0BLNED7Qtk2cZJJ1/3TSL3NZKCwwyVIW9Fa7JQeqKH2so/+isouKfw9ExzbaAR7DzbmOo/
+ WV9YGv5rw8/vmu57aNiQw0CyX+tBWDfceKrNNvuJa+v1hKeH/h3GP3Hs3X1/vjg4wXAXSgVeaQU
+ i1/8ICukIHtkoWb03ysCUsWt7YUgZzxZXbs+4EB4OnAcmcXcK1e+g/MY/KQjfYGWpcNlDBW1HcU
+ FeEIaZ87lu4UK5RjgDtJoHkvVF28CX1hEkzG6hYEoQQSeOt40qnaAqWryo6YPtsYh04mukn8JrN
+ rNeEyM8AcyGD6VkRZz+8HRmzlCYvlVZkPW/8uqufIjbFaI9D9UjcnNLwzk1mBHT/LmfIPr38P6w
+ AwELLeidUPsUhNYNFKbHlENFsDOw1I1rcAjW+VSDgoqb8u00P0eNtqh+LwhPvLSFIpNO4js916M
+ +PMAu0NQbIHrnqjYhDdmaTkqtFIxc++R0XMDpyiFAVYC61GZh5ks6CbdUMFMip86huvEgkgCB5U
+ mlFQNfKMeKU6AFx/LakMOyP09x3B5cTnVUu646JWyAlbSNNcKCbN0
+X-Received: by 2002:a17:90b:56c3:b0:3b5:32db:130 with SMTP id
+ 98e67ed59e1d1-3b532db0459mr6799530a91.13.1796013029556; 
+ Sun, 29 Nov 2026 20:30:29 -0800 (PST)
 Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
  [2605:bc80:3010:104:21e:67ff:fefd:7034])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b40f4312dfsm52269511a91.3.2026.11.29.20.30.23
+ 98e67ed59e1d1-3b40f4312dfsm52269511a91.3.2026.11.29.20.30.28
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 29 Nov 2026 20:30:23 -0800 (PST)
+ Sun, 29 Nov 2026 20:30:29 -0800 (PST)
 From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Subject: [PATCH 0/6] hw/block: Convert remaining block devices to
- Resettable interface
-Date: Mon, 30 Nov 2026 04:30:21 +0000
-Message-Id: <20261130-block-resettable-v1-0-4abdcf28df01@gmail.com>
+Date: Mon, 30 Nov 2026 04:30:27 +0000
+Subject: [PATCH 6/6] hw/block/swim: Convert to Resettable interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBBG4auQWdukHRqJXsW4oOUHBgmYTjUmh
- LtbdPkt3ttIkQRK12qjhLeorEuBO1UUx3YZYKQrJrZ8dq62JsxrfJgERc5tmGFqe2mYvWPfeyr
- ZM6GXz295u/+trzAh5uND+/4FQKo1oHQAAAA=
-X-Change-ID: 20261130-block-resettable-3097224124f4
+Message-Id: <20261130-block-resettable-v1-6-4abdcf28df01@gmail.com>
+References: <20261130-block-resettable-v1-0-4abdcf28df01@gmail.com>
+In-Reply-To: <20261130-block-resettable-v1-0-4abdcf28df01@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: John Snow <jsnow@redhat.com>, Kevin Wolf <kwolf@redhat.com>, 
  Hanna Reitz <hreitz@redhat.com>, qemu-block@nongnu.org, 
@@ -88,8 +86,8 @@ Cc: John Snow <jsnow@redhat.com>, Kevin Wolf <kwolf@redhat.com>,
  Laurent Vivier <laurent@vivier.eu>, 
  =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
 X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::102a;
- envelope-from=aleszlucero@gmail.com; helo=mail-pj1-x102a.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1033;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pj1-x1033.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -116,34 +114,53 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series converts the remaining block device models in hw/block/
-(fdc-isa, fdc-sysbus, m25p80, pflash_cfi01, pflash_cfi02, and swim)
-from the deprecated device_class_set_legacy_reset() to the three-phase
-ResettableClass interface.
+Replace the deprecated device_class_set_legacy_reset() with the
+three-phase ResettableClass interface by setting phases.hold directly,
+as TYPE_SYS_BUS_DEVICE does not implement a parent reset method.
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 ---
-Oscar Alejandro Sánchez Lucero (6):
-      hw/block/fdc-isa: Convert to Resettable interface
-      hw/block/fdc-sysbus: Convert to Resettable interface
-      hw/block/m25p80: Convert to Resettable interface
-      hw/block/pflash_cfi01: Convert to Resettable interface
-      hw/block/pflash_cfi02: Convert to Resettable interface
-      hw/block/swim: Convert to Resettable interface
+ hw/block/swim.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
- hw/block/fdc-isa.c      | 8 +++++---
- hw/block/fdc-sysbus.c   | 8 +++++---
- hw/block/m25p80.c       | 8 +++++---
- hw/block/pflash_cfi01.c | 8 +++++---
- hw/block/pflash_cfi02.c | 8 +++++---
- hw/block/swim.c         | 8 +++++---
- 6 files changed, 30 insertions(+), 18 deletions(-)
----
-base-commit: 9751c62358073580cbf330a4df22077a7c6a407c
-change-id: 20261130-block-resettable-3097224124f4
+diff --git a/hw/block/swim.c b/hw/block/swim.c
+index 54b63bf..2a98c75 100644
+--- a/hw/block/swim.c
++++ b/hw/block/swim.c
+@@ -19,6 +19,7 @@
+ #include "hw/block/block.h"
+ #include "hw/block/swim.h"
+ #include "hw/core/qdev-properties.h"
++#include "hw/core/resettable.h"
+ #include "trace.h"
+ 
+ 
+@@ -467,9 +468,9 @@ static const MemoryRegionOps swimctrl_ism_ops = {
+     .endianness = DEVICE_BIG_ENDIAN,
+ };
+ 
+-static void sysbus_swim_reset(DeviceState *d)
++static void sysbus_swim_reset_hold(Object *obj, ResetType type)
+ {
+-    Swim *sys = SWIM(d);
++    Swim *sys = SWIM(obj);
+     SWIMCtrl *ctrl = &sys->ctrl;
+     int i;
+ 
+@@ -553,9 +554,10 @@ static const VMStateDescription vmstate_sysbus_swim = {
+ static void sysbus_swim_class_init(ObjectClass *oc, const void *data)
+ {
+     DeviceClass *dc = DEVICE_CLASS(oc);
++    ResettableClass *rc = RESETTABLE_CLASS(oc);
+ 
+     dc->realize = sysbus_swim_realize;
+-    device_class_set_legacy_reset(dc, sysbus_swim_reset);
++    rc->phases.hold = sysbus_swim_reset_hold;
+     dc->vmsd = &vmstate_sysbus_swim;
+ }
+ 
 
-Best regards,
---  
-Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+-- 
+2.53.0
 
 
