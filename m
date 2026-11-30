@@ -1,41 +1,41 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 305D9606A33A
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 14:38:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35FFE606A33A
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 14:38:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=anrfZaMt
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=iyU19C+D
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xY2V4-0007rv-SQ; Mon, 30 Nov 2026 09:37:03 -0500
+	id 1xY2W9-0000dV-Fk; Mon, 30 Nov 2026 09:38:09 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from
  <BATV+edd8258456c3bd37dafc+8499+infradead.org+dwmw2@desiato.srs.infradead.org>)
- id 1xY2V0-0007pf-HA
+ id 1xY2V0-0007ps-Gm
  for qemu-devel@nongnu.org; Mon, 30 Nov 2026 09:36:58 -0500
 Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from
  <BATV+edd8258456c3bd37dafc+8499+infradead.org+dwmw2@desiato.srs.infradead.org>)
- id 1xY2Uu-0006oe-P8
+ id 1xY2Uw-000617-HQ
  for qemu-devel@nongnu.org; Mon, 30 Nov 2026 09:36:58 -0500
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=infradead.org; s=desiato.20200630; h=Sender:Content-Transfer-Encoding:
  MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
  Reply-To:Content-Type:Content-ID:Content-Description;
- bh=uZGL/kXnWowFAYrcR0EiJrKsBW+rtUuJzs/5feznNmU=; b=anrfZaMt79Reutp4z7qxz2ZK+g
- zuJcjxNjrFH9+HjU7Lio1K22bxV8QOfseczJ78q0rZNIrdIMFliOYnFiYP495MGjUdByxVKvoU7Wy
- bwDDnfvVSFjXQVgoUTFyjFZo8QdweYowjOBnZBFhaPy/7NCeR+EGefsfHtmLBoAeOSqeUU6C639yx
- Bsmlu89FcET3DmvmZ6Wn+Kz/D53gPlB5wfMk/4Bs330QrTtQAKnxM1Kr97yEw6gwemtRhewKmRHX4
- Dz7uQ1ryQ+pF9x2JAxjjNRjOAqCc/olH6yWOH4aUVQmf3mj9/q+z0NqZSPUVozm9h3fX/wxTYQnXa
- TEIrNeww==;
+ bh=0RrKk3cMRkLM4a7lICfKpOEFlxAH0pdJ9npgkKxGnR0=; b=iyU19C+D6QeZ0kGMCUWrw1+j64
+ p1XPEmBKH2vzOeBtCVUMIsAJCOr+t4BnU8/lnAfJ1UXbNgfTUBBihfrR3FmOGFZ1yyT/6klGim/0p
+ Is9RciHCuhyJMcC7oAIwV702XhXEgpS9fBVi0/eM1/uGEsEqJCxkZSccFemo9DY0Uu6sdJLuejfuz
+ ZNTy2pTUVHZVTV7XH/yKgYjHG4lZJKBRFTWnhSFCMcJUMnE8s7LdJAZsQNenG34daNtH7SkyB4oJp
+ ct3LbWFsvFFR0wFtS907u24cpZeXdcoZ9jO+VdVRJL78n5/5wXhoC0zEHVByj/2mksJ59O4p+wgvt
+ 8y4BnVUg==;
 Received: from [2001:8b0:10b:1::425] (helo=i7.infradead.org)
  by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
- id 1xY2UQ-0000000A0xQ-3Qfy; Mon, 30 Nov 2026 14:36:41 +0000
+ id 1xY2UQ-0000000A0xN-3QXA; Mon, 30 Nov 2026 14:36:23 +0000
 Received: from dwoodhou by i7.infradead.org with local (Exim 4.99.5 #2 (Red
- Hat Linux)) id 1xY2UO-00000000v6N-24GK;
+ Hat Linux)) id 1xY2UO-00000000v6B-1mKn;
  Mon, 30 Nov 2026 14:36:20 +0000
 From: David Woodhouse <dwmw2@infradead.org>
 To: qemu-devel@nongnu.org
@@ -54,9 +54,10 @@ Cc: xen-devel@lists.xenproject.org, kvm@vger.kernel.org,
  =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
  Hui Peng <benquike@gmail.com>, Mark Syms <mark.syms@citrix.com>,
  Feifan Qian <bea1e@proton.me>, David Woodhouse <dwmw@amazon.co.uk>
-Subject: [PULL 18/21] hw/net/xen_nic: Bound the TX and RX rings' producer index
-Date: Mon, 30 Nov 2026 14:36:16 +0000
-Message-ID: <20261130143619.219423-19-dwmw2@infradead.org>
+Subject: [PULL 15/21] hw/9pfs/xen-9p-backend: Validate the request header size
+ field
+Date: Mon, 30 Nov 2026 14:36:13 +0000
+Message-ID: <20261130143619.219423-16-dwmw2@infradead.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261130143619.219423-1-dwmw2@infradead.org>
 References: <20261130143619.219423-1-dwmw2@infradead.org>
@@ -96,47 +97,53 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: David Woodhouse <dwmw@amazon.co.uk>
 
-net_tx_packets() consumed requests until req_cons caught up with the
-raw req_prod from the shared ring. A bogus req_prod made the loop
-process up to 2^32 stale slots while holding the BQL. Check
-RING_REQUEST_PROD_OVERFLOW on both rings, as xen-block already does.
+A request whose header declares a size smaller than the header itself
+was accepted, submitting a zero-length PDU and advancing nothing, to be
+re-processed on every ring kick. Reject it instead. Set inprogress only
+once a request is accepted, so returning early on a half-arrived or
+malformed request no longer wedges the ring until disconnect.
 
-Fixes: e613b064a88a ("xen: add net backend driver.")
+Fixes: 40a2389207fb ("xen/9pfs: implement in/out_iov_from_pdu and vmarshal/vunmarshal")
 Reported-by: Hui Peng <benquike@gmail.com>
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4515
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4523
 Reviewed-by: Paul Durrant <paul@xen.org>
 Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
 ---
- hw/net/xen_nic.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ hw/9pfs/xen-9p-backend.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/hw/net/xen_nic.c b/hw/net/xen_nic.c
-index e615303da6..4de2464376 100644
---- a/hw/net/xen_nic.c
-+++ b/hw/net/xen_nic.c
-@@ -138,6 +138,12 @@ static bool net_tx_packets(struct XenNetDev *netdev)
-         rp = netdev->tx_ring.sring->req_prod;
-         xen_rmb(); /* Ensure we see queued requests up to 'rp'. */
- 
-+        if (RING_REQUEST_PROD_OVERFLOW(&netdev->tx_ring, rp)) {
-+            qemu_log_mask(LOG_GUEST_ERROR, "vif%u: bad req_prod %u\n",
-+                          netdev->dev, rp);
-+            break;
-+        }
-+
-         while ((rc != rp)) {
-             if (RING_REQUEST_CONS_OVERFLOW(&netdev->tx_ring, rc)) {
-                 break;
-@@ -268,7 +274,8 @@ static ssize_t net_rx_packet(NetClientState *nc, const uint8_t *buf, size_t size
-     rp = netdev->rx_ring.sring->req_prod;
-     xen_rmb(); /* Ensure we see queued requests up to 'rp'. */
- 
--    if (rc == rp || RING_REQUEST_CONS_OVERFLOW(&netdev->rx_ring, rc)) {
-+    if (rc == rp || RING_REQUEST_PROD_OVERFLOW(&netdev->rx_ring, rp) ||
-+        RING_REQUEST_CONS_OVERFLOW(&netdev->rx_ring, rc)) {
+diff --git a/hw/9pfs/xen-9p-backend.c b/hw/9pfs/xen-9p-backend.c
+index 22b2190b1b..430de23fad 100644
+--- a/hw/9pfs/xen-9p-backend.c
++++ b/hw/9pfs/xen-9p-backend.c
+@@ -314,7 +314,6 @@ static int xen_9pfs_receive(Xen9pfsRing *ring)
+     if (queued < sizeof(h)) {
          return 0;
      }
-     if (size > XEN_PAGE_SIZE - NET_IP_ALIGN) {
+-    ring->inprogress = true;
+ 
+     masked_prod = xen_9pfs_mask(prod, XEN_FLEX_RING_SIZE(ring->ring_order));
+     masked_cons = xen_9pfs_mask(cons, XEN_FLEX_RING_SIZE(ring->ring_order));
+@@ -322,9 +321,18 @@ static int xen_9pfs_receive(Xen9pfsRing *ring)
+     xen_9pfs_read_packet((uint8_t *) &h, ring->ring.out, sizeof(h),
+                          masked_prod, &masked_cons,
+                          XEN_FLEX_RING_SIZE(ring->ring_order));
+-    if (queued < le32_to_cpu(h.size_le)) {
++    /*
++     * A size smaller than the header itself is malformed; returning
++     * with inprogress still clear means it is simply ignored until the
++     * guest fixes up the ring contents. Do not set inprogress before
++     * the request is accepted, or a half-arrived request would wedge
++     * the ring forever.
++     */
++    if (le32_to_cpu(h.size_le) < sizeof(h) ||
++        queued < le32_to_cpu(h.size_le)) {
+         return 0;
+     }
++    ring->inprogress = true;
+ 
+     /* cannot fail, because we only handle one request per ring at a time */
+     pdu = pdu_alloc(&ring->priv->state);
 -- 
 2.55.0
 
