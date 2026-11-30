@@ -1,82 +1,101 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2887606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2772606A327
 	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 13:15:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=F/Ftfq5z
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=g+5zx83G
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xY1EH-0001ut-Ew; Mon, 30 Nov 2026 08:15:37 -0500
+	id 1xY1EI-0001vs-Hi; Mon, 30 Nov 2026 08:15:38 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xY1EE-0001t5-5P
+ id 1xY1EE-0001tI-Iw
  for qemu-devel@nongnu.org; Mon, 30 Nov 2026 08:15:34 -0500
-Received: from mail-wr1-x42c.google.com ([2a00:1450:4864:20::42c])
+Received: from mail-wr1-x435.google.com ([2a00:1450:4864:20::435])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xY1EC-0005N8-0p
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 08:15:33 -0500
-Received: by mail-wr1-x42c.google.com with SMTP id
- ffacd0b85a97d-4ad6219f7d8so9536535f8f.0
+ id 1xY1EC-0005NK-Bs
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 08:15:34 -0500
+Received: by mail-wr1-x435.google.com with SMTP id
+ ffacd0b85a97d-4c4b8e58cfeso845869f8f.3
  for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 05:15:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796044529; x=1796649329; darn=nongnu.org;
+ d=linaro.org; s=google; t=1796044531; x=1796649331; darn=nongnu.org;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=7GoqV0bLzDNSyOHXEV2DNSRYZoR7P0TLynTId2Oc13M=;
- b=F/Ftfq5zI7waBoqeQRibSxZ4QaXDcNxdXKDFt21eLc+RLaBagK5D9AAYTS1w7PvMGd
- j25eS7sjeBn4rHdh1jFJmKp+Mm8c45j4kuQb4/HO0p/C9xOcgb5xoSLhACFcws+3S2z9
- bywKwOAmLUkCJC6Poae0clxI3P8durBTZVgakl0LEegi+vfDEbnNlCUHgPNASOffN3f/
- 7zMe8nIa5T/vgy3UUdP1mlm8p7iC043DU9+XrW7oES68N3nerYMPKPCD4JfB6JxcPyhh
- w1x66/HffnWNpoqynT3scKrxVA1D8GRHRSuxT8Vpt/cKmyLEBssi94sBySuETUndbJ7k
- 0qoA==
+ bh=GtSxQaqeHa6BvAChWRGXsQFxgYTkNFKAVuPrU9vQu3o=;
+ b=g+5zx83G+DZGlsmNlI9JG7gx4F8o0LBTciYFiKPgOGE4rmoRFZFDxCffqWxuKnz+ty
+ cqclfx3seAAVDavJ+KVgXTmJLXnazzTknoPTshAxlJbox78e5qK+0WS0YF/F0+fzSEwa
+ kxWIVBCL/nG9XGZTfAt0EFWW1rHJMx3oRHAcSsNwjUvBUREBN/bBTkAdpE8vCOjmB2tq
+ wQpVxz9wHYwycnMEXmrrHxbqtJ0pNYyFsp8agUBrcKeY6ulZawlrenMcGiZN9aYpmC8a
+ xJTsZIafOpASxY7PvQ9iWQZPRsXuJvER6gvkZfJiJNCjoRAvRC2NugaWdAZuLuouvL1s
+ 1s9g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796044529; x=1796649329;
+ d=1e100.net; s=20260707; t=1796044531; x=1796649331;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=7GoqV0bLzDNSyOHXEV2DNSRYZoR7P0TLynTId2Oc13M=;
- b=qA3QZHaoJ2RIPfDnQmU+gBsSymfNvD5hDfpvtBM5ZYhaFpSkGrmHYEdeFfSuZ8BtcG
- oZ3MchzbW9ESuTWruMDalwGQL+ppLlegSBm2sGpP9Yi+54qMetbmPNXxWFTN+6ePexqK
- Is9anpDyfQ/Z1ipLCfaXeuhV5TLQNXrJw4igN0Yv9bpaLXJJCbcWJzmpDdHh9QP7QK7N
- mafmPYHWQsCjHRpZtchbQBXeWcXYLzKS7GrBkFLvRUizcoqdgrNtMiMvcwEaZ+VGzZUD
- cwDGenkoo/wZbHXdMgdUAgMtjCdnqNp1HIuCOLWGj7gdN3Ky1CkLGGjyYGETLHMPDNIr
- bQxQ==
-X-Gm-Message-State: APuU4Z+bDPbCIEwS8xFEBkazNUOAc7MPGs+DT7IWkOci6EDR8DHphY8P
- y4b/GzYzU4/FRiqYpKsSytOCWnwo89kGoHeha08sY0/eEkcg2gm7UBCkG74fUIgyAiqenJqZKT8
- 6OvaG
-X-Gm-Gg: AZFdTZfQ5o1ZlZGp8SXodWeECCggRyjs2hSz7XOWG+TB8YCeCdE3kdR5w3Px8EULD/i
- yW5aohzokNedfKtossur0amGyizzbh4GBAfSvYurEi2VXSm1v8S6kphJ6VwYf8H+NwaIAvPZwSe
- uCwaeo3oyCkB1/FEwR2l9UD/hJ34No2192UE7T8jfgKU+aVZV2Inwn5YOQtgQ2+wTXOLch4RukE
- juOhb0cbKzF5ZY4injmf6rtn/5Jh72hyKIiF4mTv8A9ea8ueGsyNbFYfQshYNrm08505AYckqnW
- f9AJT8WvgC4JAyHp9s33HUAjbeQUpN0PPWvXWUQ0NfpQB5cVYW2AB9yxl5e6abVFZg0NSWjmuA2
- L7F24i8F5IZP3OzEglYOKX7LTIgCPpYv326nj9EjZ9a8tMGgVx8lRHbGiOKE5QGFj42WEzYP4lv
- DlpZo2MVtGwhF1BIofCIIN83ykk7rKdI37SNPl9W14gfcNiIgGQj/TWyubXIPAYG6+H/37Mkukk
- 1SrAmUUFMfnVDKfZtL8ohABlDHu+yl3ETbhyb7XP+ENtp4l4mX/USpf/pdhnKX3O8unMO6BfT+K
- 6wN6Z0EixpTOk80B0aT50buMdTtP
-X-Received: by 2002:a5d:5e87:0:b0:4a5:33ad:8724 with SMTP id
- ffacd0b85a97d-4aba57ea144mr61895467f8f.0.1796044526390; 
- Mon, 30 Nov 2026 05:15:26 -0800 (PST)
+ bh=GtSxQaqeHa6BvAChWRGXsQFxgYTkNFKAVuPrU9vQu3o=;
+ b=a+bakKdzg6aGtkkQbr0D6dDZoaY2x1SDq5jDBY75F37yw/B6IMmXiF57EmpFhRdtj7
+ vDXpA3y7EGzZ4jgxeMt1crp7kojD15PKRCyvt9tmXcdxiXnOuRmI+3AtIK+miHQPFSRJ
+ 7cE2ckvl/Vzd4V5S7B+vsadAtelTzIaiEzK1tETDdlj/gBLIDjW7ofbHTjGyB9YiCzo1
+ ckjgMJbL7amG2CPcyHbje3gKNBu1uRvxJ3rHSBYh6Coeh2vLUVeJZQ2lHlWyBmkUyTGe
+ UJ1VOZ7IFExBattHN6PLDsRpErZFiKjN7hnGOtImbGMLZkRr4jL6AY/fNoxtPH/E81bn
+ Hafw==
+X-Gm-Message-State: APuU4Z/2PgJv0VHunZ88DUx9s/xXyrYvoaPRoqKb/z6jjAhstI187TEe
+ /hUSNAwxZprfK+y9xpEYPRfBAdWWXhnErz3ScUfun41A+XQ6j399m3HvhncVm7bqykQ=
+X-Gm-Gg: AZFdTZejiiQ9qKsAUBgndu8SQPsUuEq1aOCYWlC8i02361aRP4qrufz3T33jXvKaWwA
+ pkEITi2fxt8oWHz9HJQqd2Tc234eh07YPu8/gQKOUKEvUmh1hR8OeQbazc9SNjmim2QgOSa5EGi
+ CWlj7OTKLaWLbL1iMv8QdTtHt8bD7aASYQ6WTIHKtZ5GzU2PxdKs3GbxPyk6Cn1VwpNQkPTL+zU
+ aI65kfD1z1LSpYf0tpL4c2YyuGMa1sSW69XCKOZK9iGBMdbNGXrmUp/yCZwS5F8UpDXZGTWUW0n
+ 0HKTkMan478u2Z08Dr4ZyKwaVucCT0DuREgQXQEqQw8MtIaa1zDfBxzoNVhy1CTGEZpLRIT3v4c
+ M7uFwptTUnTFwcC+DFM3zEc96K21t3BvQ/kNLmXbywXRcER40w+UoW4ca0o6TYUbynjOqCvn12d
+ oHGX3XfKQ2b8YRNd4xLjrtlTubhfz/oS8SePCQwZffuCfVfHLwcsbZBkveni9D3bLRiNCxG8/GE
+ bP1OMaiXBA+ToLzgjDF8fZe3dLlR+PLNiImrt9ng7Efm1YqBF7H1juT2hLkot8kIlAI6+KWlHoC
+ QK7MTDWWDnUQ5g2Kk9xConJ1EvD7
+X-Received: by 2002:a05:6000:184d:b0:4b7:66fb:b15d with SMTP id
+ ffacd0b85a97d-4b766fbb8b1mr41655640f8f.11.1796044530755; 
+ Mon, 30 Nov 2026 05:15:30 -0800 (PST)
 Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab6b2052c8sm65081439f8f.41.2026.11.30.05.15.25
+ ffacd0b85a97d-4ab6c61f558sm66608086f8f.58.2026.11.30.05.15.27
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 05:15:25 -0800 (PST)
+ Mon, 30 Nov 2026 05:15:29 -0800 (PST)
 Received: from draig.lan (localhost [IPv6:::1])
- by draig.lan (Postfix) with ESMTP id 5AE955F8CE;
+ by draig.lan (Postfix) with ESMTP id B95FD5FAE4;
  Mon, 30 Nov 2026 13:15:24 +0000 (GMT)
 From: =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>
 To: qemu-devel@nongnu.org
-Cc: =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
+Cc: =?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>,
+ Peter Maydell <peter.maydell@linaro.org>,
  =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>,
- =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-Subject: [PULL 1/8] MAINTAINERS: update Daniel's entries to be consistent
-Date: Mon, 30 Nov 2026 13:15:16 +0000
-Message-ID: <20261130131524.35590-2-alex.bennee@linaro.org>
+ =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
+ Kuan-Wei Chiu <visitorckw@gmail.com>,
+ Alistair Francis <alistair.francis@wdc.com>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Weiwei Li <liwei1518@gmail.com>,
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
+ Chao Liu <chao.liu@processmission.com>, Joel Stanley <joel@jms.id.au>,
+ Nicholas Piggin <npiggin@gmail.com>,
+ Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>,
+ Michael Ellerman <mpe@kernel.org>,
+ Portia Stephens <portias@oss.tenstorrent.com>,
+ Halil Pasic <pasic@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Eric Farman <farman@linux.ibm.com>,
+ Matthew Rosato <mjrosato@linux.ibm.com>,
+ "Michael S. Tsirkin" <mst@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
+ Zhao Liu <zhao1.liu@intel.com>, qemu-arm@nongnu.org (open list:Virt),
+ qemu-riscv@nongnu.org (open list:RISC-V TCG CPUs),
+ qemu-s390x@nongnu.org (open list:S390 Virtio-ccw)
+Subject: [PULL 5/8] tests/functional: use immutable tuxboot kernel URLs
+Date: Mon, 30 Nov 2026 13:15:20 +0000
+Message-ID: <20261130131524.35590-6-alex.bennee@linaro.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261130131524.35590-1-alex.bennee@linaro.org>
 References: <20261130131524.35590-1-alex.bennee@linaro.org>
@@ -84,8 +103,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::42c;
- envelope-from=alex.bennee@linaro.org; helo=mail-wr1-x42c.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::435;
+ envelope-from=alex.bennee@linaro.org; helo=mail-wr1-x435.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -112,148 +131,127 @@ X-Spam-Status: No, score=-23.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When testing my get_maintainers.py I was shocked to see:
+From: Marc-André Lureau <marcandre.lureau@redhat.com>
 
-  ➜  ./scripts/get_maintainer.py --list-absent-maintainers-since "2 years ago"
-  Maintainer              Last Seen   Email(s)                        Subsystems
-  ------------------------------------------------------------------------------
-  ...
-  Daniel P. Berrange      2024-06-10  berrange@redhat.com             QOM, QDev, Seccomp, Cryptography, Buffers, I/O Channels, User authorization, Sockets, File monitor, Functional testing framework, Build system architecture, Meson, GIT submodules
+tuxboot rebuilds the 6.18.54 kernel images in place, so the URLs
+without a datestamp now serve content that does not match the recorded
+hashes and the tuxrun tests fail to fetch their assets. Point the
+x86_64, arm64 and s390 tests at the immutable 20260930 snapshots and
+keep the hashes that were recorded against them, instead of implicitly
+switching to the rebuilt images.
 
-Which is of course incorrect but tripped up by the fact we have been
-utf-8 clean for some time. There are some entries that are correct so
-fix up the rest in solidarity with my fellow utf-8 using hackers ;-)
+Do the same for the riscv64 6.11.9 kernel assets, which still used
+non-datestamped URLs; their recorded hashes already match the 20241122
+snapshot.
 
+Fixes: 8ac1aab21fca ("tests/functional: update arm64 tuxrun images")
+Fixes: 09961fafc5a0 ("tests/functional: update s390x tuxrun images")
+Fixes: 467c9eb7dd31 ("tests/functional: update x86_64 tuxrun images")
+Signed-off-by: Marc-André Lureau <marcandre.lureau@redhat.com>
+Reviewed-by: Peter Maydell <peter.maydell@linaro.org>
 Reviewed-by: Daniel P. Berrangé <berrange@redhat.com>
-Tested-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
-Message-ID: <20261126143607.2374676-2-alex.bennee@linaro.org>
+Acked-by: Alex Bennée <alex.bennee@linaro.org>
+Reviewed-by: Kuan-Wei Chiu <visitorckw@gmail.com>
+Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
+Message-ID: <20261112133320.418012-2-marcandre.lureau@redhat.com>
+Message-ID: <20261126143607.2374676-6-alex.bennee@linaro.org>
 Signed-off-by: Alex Bennée <alex.bennee@linaro.org>
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 9e001a85ee3..8c5a40a6929 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -3750,7 +3750,7 @@ T: git https://github.com/kostyanf14/qemu.git qga-win32
+diff --git a/tests/functional/aarch64/test_tuxrun.py b/tests/functional/aarch64/test_tuxrun.py
+index 2ff321582d3..035984d8e3e 100755
+--- a/tests/functional/aarch64/test_tuxrun.py
++++ b/tests/functional/aarch64/test_tuxrun.py
+@@ -17,10 +17,10 @@
+ class TuxRunAarch64Test(TuxRunBaselineTest):
  
- QOM
- M: Paolo Bonzini <pbonzini@redhat.com>
--R: Daniel P. Berrange <berrange@redhat.com>
-+R: Daniel P. Berrangé <berrange@redhat.com>
- S: Supported
- F: docs/devel/qom.rst
- F: include/qom/
-@@ -3765,7 +3765,7 @@ F: tests/qtest/qom-test.c
+     ASSET_ARM64_KERNEL = Asset(
+-        'https://storage.tuxboot.com/kernels/6.18.54/arm64/Image.gz',
++        'https://storage.tuxboot.com/kernels/20260930/6.18.54/arm64/Image.gz',
+         '39f4633bbcb444267d4d829bd28d8868a287c4c160cda64b0fd23fb090571c4e')
+     ASSET_ARM64_VMLINUX = Asset(
+-        'https://storage.tuxboot.com/kernels/6.18.54/arm64/vmlinux.xz',
++        'https://storage.tuxboot.com/kernels/20260930/6.18.54/arm64/vmlinux.xz',
+         '6487eb113ef6e841aedab6cb6fa704006377d68f64dd544570aa42f462a52b85')
+     ASSET_ARM64_ROOTFS = Asset(
+         'https://storage.tuxboot.com/buildroot/20260924/arm64/rootfs.ext4.zst',
+diff --git a/tests/functional/riscv64/test_milkv_duo.py b/tests/functional/riscv64/test_milkv_duo.py
+index 6a7e2a5d196..fdc83d7c828 100755
+--- a/tests/functional/riscv64/test_milkv_duo.py
++++ b/tests/functional/riscv64/test_milkv_duo.py
+@@ -14,11 +14,11 @@ class MilkvDuoMachine(LinuxKernelTest):
+     timeout = 120
  
- QDev
- M: Paolo Bonzini <pbonzini@redhat.com>
--R: Daniel P. Berrange <berrange@redhat.com>
-+R: Daniel P. Berrangé <berrange@redhat.com>
- S: Supported
- F: docs/qdev-device-use.txt
- F: hw/core/qdev*
-@@ -3998,14 +3998,14 @@ F: tests/qtest/dbus*
- F: scripts/xml-preprocess*
+     ASSET_KERNEL = Asset(
+-        'https://storage.tuxboot.com/kernels/6.11.9/riscv64/Image',
++        'https://storage.tuxboot.com/kernels/20241122/6.11.9/riscv64/Image',
+         '174f8bb87f08961e54fa3fcd954a8e31f4645f6d6af4dd43983d5e9841490fb0'
+     )
+     ASSET_DTBS = Asset(
+-        'https://storage.tuxboot.com/kernels/6.11.9/riscv64/dtbs.tar.xz',
++        'https://storage.tuxboot.com/kernels/20241122/6.11.9/riscv64/dtbs.tar.xz',
+         '97e5e65a7e6c68303e53486af120c0846ee8df572e9c15f0c4dccb831d0cef4b'
+     )
+     ASSET_ROOTFS = Asset(
+diff --git a/tests/functional/riscv64/test_tt_atlantis.py b/tests/functional/riscv64/test_tt_atlantis.py
+index 48abd5cd27c..7cd5234432d 100755
+--- a/tests/functional/riscv64/test_tt_atlantis.py
++++ b/tests/functional/riscv64/test_tt_atlantis.py
+@@ -14,7 +14,7 @@
+ class TTAtlantis(LinuxKernelTest):
  
- Seccomp
--M: Daniel P. Berrange <berrange@redhat.com>
-+M: Daniel P. Berrangé <berrange@redhat.com>
- S: Odd Fixes
- F: system/qemu-seccomp.c
- F: include/system/seccomp.h
- F: tests/unit/test-seccomp.c
+     ASSET_KERNEL = Asset(
+-        'https://storage.tuxboot.com/kernels/6.11.9/riscv64/Image',
++        'https://storage.tuxboot.com/kernels/20241122/6.11.9/riscv64/Image',
+         '174f8bb87f08961e54fa3fcd954a8e31f4645f6d6af4dd43983d5e9841490fb0')
+     ASSET_ROOTFS = Asset(
+         ('https://github.com/groeck/linux-build-test/raw/'
+diff --git a/tests/functional/riscv64/test_tuxrun.py b/tests/functional/riscv64/test_tuxrun.py
+index 6203a45060c..b470c05300a 100755
+--- a/tests/functional/riscv64/test_tuxrun.py
++++ b/tests/functional/riscv64/test_tuxrun.py
+@@ -17,7 +17,7 @@
+ class TuxRunRiscV64Test(TuxRunBaselineTest):
  
- Cryptography
--M: Daniel P. Berrange <berrange@redhat.com>
-+M: Daniel P. Berrangé <berrange@redhat.com>
- S: Maintained
- F: crypto/
- F: include/crypto/
-@@ -4026,20 +4026,20 @@ F: include/qemu/coroutine*
- F: tests/unit/test-coroutine.c
+     ASSET_RISCV64_KERNEL = Asset(
+-        'https://storage.tuxboot.com/kernels/6.11.9/riscv64/Image',
++        'https://storage.tuxboot.com/kernels/20241122/6.11.9/riscv64/Image',
+         '174f8bb87f08961e54fa3fcd954a8e31f4645f6d6af4dd43983d5e9841490fb0')
+     ASSET_RISCV64_ROOTFS = Asset(
+         'https://storage.tuxboot.com/buildroot/20241119/riscv64/rootfs.ext4.zst',
+diff --git a/tests/functional/s390x/test_tuxrun.py b/tests/functional/s390x/test_tuxrun.py
+index 1dd662aaaf0..420e7146bb1 100755
+--- a/tests/functional/s390x/test_tuxrun.py
++++ b/tests/functional/s390x/test_tuxrun.py
+@@ -17,10 +17,10 @@
+ class TuxRunS390xTest(TuxRunBaselineTest):
  
- Buffers
--M: Daniel P. Berrange <berrange@redhat.com>
-+M: Daniel P. Berrangé <berrange@redhat.com>
- S: Odd Fixes
- F: util/buffer.c
- F: include/qemu/buffer.h
+     ASSET_S390X_KERNEL = Asset(
+-        'https://storage.tuxboot.com/kernels/6.18.54/s390/bzImage',
++        'https://storage.tuxboot.com/kernels/20260930/6.18.54/s390/bzImage',
+         '5efeb31754b211440e1595ab11355bb006fe78a2c0604ed0a8c55c4598b71aec')
+     ASSET_S390X_VMLINUX = Asset(
+-        'https://storage.tuxboot.com/kernels/6.18.54/s390/vmlinux.xz',
++        'https://storage.tuxboot.com/kernels/20260930/6.18.54/s390/vmlinux.xz',
+         '5bbd4d34e0950f88053a9bfd16078896df4b1ee1696fc2ad62488e681a6bdd8e')
+     ASSET_S390X_ROOTFS = Asset(
+         'https://storage.tuxboot.com/buildroot/20260924/s390/rootfs.ext4.zst',
+diff --git a/tests/functional/x86_64/test_tuxrun.py b/tests/functional/x86_64/test_tuxrun.py
+index 1a1138d16ae..d2e6008ae70 100755
+--- a/tests/functional/x86_64/test_tuxrun.py
++++ b/tests/functional/x86_64/test_tuxrun.py
+@@ -17,10 +17,10 @@
+ class TuxRunX86Test(TuxRunBaselineTest):
  
- I/O Channels
--M: Daniel P. Berrange <berrange@redhat.com>
-+M: Daniel P. Berrangé <berrange@redhat.com>
- S: Maintained
- F: io/
- F: include/io/
- F: tests/unit/test-io-*
- 
- User authorization
--M: Daniel P. Berrange <berrange@redhat.com>
-+M: Daniel P. Berrangé <berrange@redhat.com>
- S: Maintained
- F: authz/
- F: qapi/authz.json
-@@ -4047,14 +4047,14 @@ F: include/authz/
- F: tests/unit/test-authz-*
- 
- Sockets
--M: Daniel P. Berrange <berrange@redhat.com>
-+M: Daniel P. Berrangé <berrange@redhat.com>
- S: Maintained
- F: include/qemu/sockets.h
- F: util/qemu-sockets.c
- F: qapi/sockets.json
- 
- File monitor
--M: Daniel P. Berrange <berrange@redhat.com>
-+M: Daniel P. Berrangé <berrange@redhat.com>
- S: Odd Fixes
- F: util/filemonitor*.c
- F: include/qemu/filemonitor.h
-@@ -4192,7 +4192,7 @@ F: docs/specs/fsi.rst
- F: tests/qtest/aspeed_fsi-test.c
- 
- Firmware schema specifications
--R: Daniel P. Berrange <berrange@redhat.com>
-+R: Daniel P. Berrangé <berrange@redhat.com>
- R: Kashyap Chamarthy <kchamart@redhat.com>
- S: Orphan
- F: docs/interop/firmware.json
-@@ -4693,7 +4693,7 @@ F: tests/vm/freebsd
- Functional testing framework
- M: Thomas Huth <th.huth+qemu@posteo.eu>
- R: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
--R: Daniel P. Berrange <berrange@redhat.com>
-+R: Daniel P. Berrangé <berrange@redhat.com>
- S: Odd Fixes
- F: docs/devel/testing/functional.rst
- F: scripts/clean_functional_cache.py
-@@ -4725,7 +4725,7 @@ F: .gitlab-ci.d/custom-runners/debian-13-ppc64le.yml
- Documentation
- -------------
- Build system architecture
--M: Daniel P. Berrange <berrange@redhat.com>
-+M: Daniel P. Berrangé <berrange@redhat.com>
- S: Odd Fixes
- F: docs/devel/build-system.rst
- 
-@@ -4749,7 +4749,7 @@ Build System
- Meson
- M: Paolo Bonzini <pbonzini@redhat.com>
- R: Marc-André Lureau <marcandre.lureau@redhat.com>
--R: Daniel P. Berrange <berrange@redhat.com>
-+R: Daniel P. Berrangé <berrange@redhat.com>
- R: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
- S: Maintained
- F: meson.build
-@@ -4781,7 +4781,7 @@ F: hw/*/Kconfig*
- F: target/*/Kconfig*
- 
- GIT submodules
--M: Daniel P. Berrange <berrange@redhat.com>
-+M: Daniel P. Berrangé <berrange@redhat.com>
- S: Odd Fixes
- F: scripts/git-submodule.sh
- 
+     ASSET_X86_64_KERNEL = Asset(
+-        'https://storage.tuxboot.com/kernels/6.18.54/x86_64/bzImage',
++        'https://storage.tuxboot.com/kernels/20260930/6.18.54/x86_64/bzImage',
+         '24a3ade610c2cc426ff821050de8a35930b0371357d94cc2c334abac6658552b')
+     ASSET_X86_64_VMLINUX = Asset(
+-        'https://storage.tuxboot.com/kernels/6.18.54/x86_64/vmlinux.xz',
++        'https://storage.tuxboot.com/kernels/20260930/6.18.54/x86_64/vmlinux.xz',
+         '77bf44cca48c9c1b9c142e16a2311d58b8ae3462b61bce44bcaf9243b5f26628')
+     ASSET_X86_64_ROOTFS = Asset(
+         'https://storage.tuxboot.com/buildroot/20260924/x86_64/rootfs.ext4.zst',
 -- 
 2.47.3
 
