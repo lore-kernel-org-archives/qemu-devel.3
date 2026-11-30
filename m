@@ -1,150 +1,105 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5185606A31C
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 16:56:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0F8F606A327
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 16:57:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=i9S67Syj;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=avz6WKDP
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=cQ71BU7c
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xY4fG-00012y-Kh; Mon, 30 Nov 2026 11:55:44 -0500
+	id 1xY4gD-0001qn-16; Mon, 30 Nov 2026 11:56:41 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xY4fB-00011U-3F
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 11:55:37 -0500
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xY4f7-00067D-9R
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 11:55:36 -0500
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6AUFjsuX3116171
- for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 16:55:31 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- +X3UUlf07zPFsZr8pMGkazfWTMckG1PSVLHTLlGsz0c=; b=i9S67Syj8DP9X9v6
- sUnAOCJlQq8KnHWavURbSWUgbIgxGXWwH5JmQGXpTsMwNJ04A3PdW6rj2Y2yL0Ay
- h79vRU7h4wCPegatvbUEFifAQB+5Ley7cG4urk7nTl4L7VUwZNxZsxLr8xvsp9Qz
- xVWbo5MzrJx/OU9Ving0o+td7t16XbCg6tRcFIBJevQC+ClravhZ2wIyNeBBaG2R
- k5lkDOZN5Xl7mqPsFraN3t2z0+XF6n5iJXuWmLB42TgHsxJIEgy27kLZ7dyQFVez
- tdBPWQQB0q2NFOxN1NRev4nF9l/iAv6ZoSkBcL1wZpGjqPTGAPOq90ofucfoNSJ6
- qLOaew==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com
- [209.85.222.197])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j95ndt1sm-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 16:55:30 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id
- af79cd13be357-93f20addba1so1589221185a.1
- for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 08:55:30 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
+ id 1xY4g6-0001lF-8K
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 11:56:35 -0500
+Received: from mail-wm1-x335.google.com ([2a00:1450:4864:20::335])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
+ id 1xY4g3-0007jY-IO
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 11:56:34 -0500
+Received: by mail-wm1-x335.google.com with SMTP id
+ 5b1f17b1804b1-4bba5e17728so48104705e9.2
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 08:56:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796057730; x=1796662530; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:from:references
- :cc:to:content-language:subject:user-agent:mime-version:date
- :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=+X3UUlf07zPFsZr8pMGkazfWTMckG1PSVLHTLlGsz0c=;
- b=avz6WKDP+l4SR8nYczlbUGI8wSPnFJhWfAbNHXMU2rYKUfGRpgJplxakTN0Zdkl2Z8
- KsYE44DaKyZ/fW7Z+DarOSxG3yLNs7ln6y2qHC1OICOjMHKjwl/Wfh7rDYS95E1yDFLF
- foCLaN4fJqsbHQw8Cq9XrHzz7hs+eX5zeDnqqaSZnudMkAubAHTav7az6YFNvgXMkYPh
- l5nK5ZtAhW4AXKUYegC6AGpfFAXWRbozGPg+PNMym0F/1HNHXryswJP9EDETdf9b15Fb
- ngOMFMBMnLQEpyjlHDiN1fNvYv8VsFib0OuR/iwa/noF+lmYFbP+OqhFmvjE3riRHIf/
- 2PlA==
+ d=linaro.org; s=google; t=1796057789; x=1796662589; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :user-agent:references:in-reply-to:subject:cc:to:from:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=nqmjnxeXD4/jvXwZ2JO0Blbd5rcd/AOFajk6Y90lOLY=;
+ b=cQ71BU7ccM3qvCKCbvHNadfO1dWwtD3S1j7xIfU6f9+6D67AY7IBHOWT2bsEfdUtAx
+ 8lZ+BWckPY2o2pel/aVY6MRWi8T6y7LNC22I/p1zyZifhMbrVjXuLmtOgEhuwpjVyyfI
+ hqcgsIpquShHGBaZi1CPdsHARMhFrv2chAbkQzN2Hba7b2ZaY9vn1b7Yhk3aw5XkJGF8
+ TSNk4z4mKhg72rLmHbOtT6EBSFHGi4nTa9IM7PyysrRVZ7AdhusoUNqEF2SR6yh5ENfh
+ +U/oZLto67KeIJTTbXx8yLrCTrZFVHF8c8l220J4yFyPIQ0OjYp07n3/tZCCssrRwGEO
+ CugQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796057730; x=1796662530;
- h=content-transfer-encoding:content-type:in-reply-to:from:references
- :cc:to:content-language:subject:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=+X3UUlf07zPFsZr8pMGkazfWTMckG1PSVLHTLlGsz0c=;
- b=ua6KcWaPts6255BaabzVem35+lEVAXzsMdY5qaEHFTZcn4lOco4ppSbvEHYEdxKvVW
- AYYlyClVhzrYTzAM6ujXLxDVYEhfwLlB1lNff6T6HB5lGw/qrp+TH2Cg2um7zmr4KKgo
- lO057HLQosp5usUsDljtQBA0ourJKJQx80kpsT6dqtFPs+1vbZlqULsI9/tvOgDrOGBe
- 7ojfUBOBZ6H5K9kmsYxQayTBCpucGu5+BXa1BHDrrHtaDePpDxPhVhY/80pXxQxgBLyk
- FaYEVz2HPaWkJT5jIZJ/IVyxZtwHr7mKfqWQb8YGzG+zq1UAhEap5QMdiMs6y7Ey1Vmf
- J7xQ==
-X-Gm-Message-State: APuU4Z9BF+3w0d2D+PMe9OgvvZ4fwG8FO7brKKiBjOFDBC/6yKBPcdPa
- XHkCxKgTc3GONbnykJPQE9CAE0UXec03P2HuKCj9dYG/yrglB4c612EsD47ycTBt1EdvvM2Ug2P
- sFLjnndh59nPSD6byN4APpd3+gVocqrMiM+aJNAcCPFTPbkC0z42TgrP1yA==
-X-Gm-Gg: AZFdTZejNhcvg5uYKHOM47rVPrPBjxIKUWVyWKx6ifLhGAqydQvbBh46/Tfi4lwr2Iy
- WIbiQoLuZh1lhGXLYVjYIWJSHvfTYrUKSY6i/+lBAGdGQOz38IsRO5RXdqGkvz58LJ8E9C5dsKU
- agnvKkKHMI9CWsHUA13aclOov9bhJ2JYkwfAoDTgGKqn2X0QjPb3mZimXEk8bY7ThU78dEHfbbf
- 4vli5n0bqWTSGp9ChAEM8MLV1tRw3d/QVKeEsDGHTSD0+JLyhpYmFeCs61yZl2wy8eXrLkDvbOH
- sg/fR0lWsWkyAXxe5D3EcVQpO0UD1bSCqD8T5xTLjdIHBC+0P87e6S/ZOpeoBwlts9ZjReCbXud
- TkYSTqeMi1arFIV/6V8OXecfZjSdbkxdBozykQPQjwm4oy1N48YgjTfhvG2ZMNPNXYzWDIi14AZ
- 8yo2fR9cVZ/Dr6UpBx8dZin4Xl1jlQ3m0=
-X-Received: by 2002:a05:620a:4413:b0:944:1fb1:690e with SMTP id
- af79cd13be357-949baa03ceemr6140563585a.63.1796057729731; 
- Mon, 30 Nov 2026 08:55:29 -0800 (PST)
-X-Received: by 2002:a05:620a:4413:b0:944:1fb1:690e with SMTP id
- af79cd13be357-949baa03ceemr6140557785a.63.1796057729225; 
- Mon, 30 Nov 2026 08:55:29 -0800 (PST)
-Received: from [192.168.1.14] (alyon-655-1-564-32.w80-9.abo.wanadoo.fr.
- [80.9.105.32]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab6a68048esm68906518f8f.29.2026.11.30.08.55.28
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 30 Nov 2026 08:55:28 -0800 (PST)
-Message-ID: <faeffe30-1374-4405-b206-3887401a6ae6@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 17:55:27 +0100
+ d=1e100.net; s=20260707; t=1796057789; x=1796662589;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :user-agent:references:in-reply-to:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=nqmjnxeXD4/jvXwZ2JO0Blbd5rcd/AOFajk6Y90lOLY=;
+ b=zo0d0F5ANAor8gxbuOHn4kstQJpq5P6d5Ufwd93aXyI6+G+EDhaJbOrQR1Un2wN9v0
+ K2eu+NmuKFpZCkgUm6uup++Pd3PLiUQe4C3sugBnh1IYINieonO6oSq+6bev9mDhQKZa
+ 9QUNl7CPZGHsCNy5ccgFVucfhSX4grdhfaD5r3E6v1lomJddrjjGPI6nJnRuk8A5lhCa
+ MPssAafx7JfC8SPcnQZYFsg3NVsxKWbCeNKvlb3mAJh0DLfu7ap7YXuhLWX4Xg/3N3Ec
+ 2lNMBBtDZWICRpKc1+YmDuGO1JjdaJ5cDV6SPfoeIwQvEcUXiu4joKcgtx1uAwlXrw0h
+ Bssg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHy+OZGilBK9ktmZecxwIBbXcnOsxZpXvyolyOTBN0ASdGzsRKiSt585XR8xuev6/qi3Nj4viM7w34h@nongnu.org
+X-Gm-Message-State: APuU4Z+lQ49hmZSeMd5cLFVdPwj5I68FiAJ89XC7VcVtETXFq9O1m2bF
+ Pg8K+2lCWnw67bFnDn4M6JwCDAYIj/raQOKJQRDkJJr0T5+q0dRfILONvddGY2Eftcc=
+X-Gm-Gg: AZFdTZf5WI23spOWmCUWl2n9sf+ffUTdvm6/cCP4EmYPojEnuZ4RFQyMzPhOYhaUzaR
+ 5bGodpSajUUdP0NUbm+mihtXevw370ddNwJ5756u60CGZwMox3SAWk4Vn1Qv0O14qger2KIvZ8y
+ Q+e2fv9pGuuC20qolEi6l6/oJrk4hOQm3US4EZ+T3f4A1YGKinuvB4m3pU6UchBI8KXMpC+dsg6
+ ZxEEwbYB9g2Ig0zccTGB9BmMkSn4h4PDS3Ca9ahDZopA5IkM6tPglGllAaEqSXn3ga/LWmyPeJS
+ Dhmz1zJ7f96PauYJ0om5lGxujPkBsMHF5oCAQxkgJym9vPu/FWLmCBW3NdUVFPgYe1zZnDGS9/L
+ zEk2hdOoY+ALrdc0aS/aK6674PBViFie1UZ+LhZ/LuXPlpSEmYUkOCk4TjU1ZtFLwi9AWAfZpmB
+ l5c1YVZA0ggCTnBmT5PhtS1e9GmEuyOB+ut/0MbUOtFobFTy9RbcqKjTRZB6vfSYbQxwelNgEpn
+ TZ7yKDzekX5rlosEZrhWQMJ24Y7+6V3ZAQQRWDwkuciPcU8puyiZuYTW4HgrjvXOZmcSXW7datL
+ Zh8N0fVC5H+6DVx/9H4ehL5AhIBm
+X-Received: by 2002:a05:600c:3e0e:b0:4bb:6a5a:783d with SMTP id
+ 5b1f17b1804b1-4bb88929c63mr617690165e9.18.1796057789404; 
+ Mon, 30 Nov 2026 08:56:29 -0800 (PST)
+Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bb853a12acsm964132035e9.8.2026.11.30.08.56.28
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 30 Nov 2026 08:56:28 -0800 (PST)
+Received: from draig (localhost [IPv6:::1])
+ by draig.lan (Postfix) with ESMTP id 888C95F819;
+ Mon, 30 Nov 2026 16:56:27 +0000 (GMT)
+From: =?utf-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
+To: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+Cc: Brian Cain <brian.cain@oss.qualcomm.com>,  qemu-devel@nongnu.org,
+ qemu-arm@nongnu.org,  Daniel P . =?utf-8?Q?Berrang=C3=A9?=
+ <berrange@redhat.com>,  Peter
+ Maydell <peter.maydell@linaro.org>,  Strahinja Jankovic
+ <strahinja.p.jankovic@gmail.com>,  Niek Linnenbank
+ <nieklinnenbank@gmail.com>,  Paolo Bonzini <pbonzini@redhat.com>,  Thomas
+ Huth <thuth@redhat.com>
+Subject: Re: [PATCH for-11.2] tests/functional: skip tests using deleted
+ Armbian package
+In-Reply-To: <47c3dbf6-22d7-48c1-aace-888d58558252@oss.qualcomm.com> (Pierrick
+ Bouvier's message of "Mon, 30 Nov 2026 08:46:46 -0800")
+References: <20261130162700.3580719-1-brian.cain@oss.qualcomm.com>
+ <47c3dbf6-22d7-48c1-aace-888d58558252@oss.qualcomm.com>
+User-Agent: mu4e 1.14.5-pre2; emacs 30.1
+Date: Mon, 30 Nov 2026 16:56:27 +0000
+Message-ID: <87tsky45s4.fsf@draig.linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH-for-11.2? 2/3] hw/block/pflash_cfi01: Allow zero-count
- buffer write
-Content-Language: en-US
-To: Peter Maydell <peter.maydell@linaro.org>
-Cc: qemu-devel@nongnu.org, Hanna Reitz <hreitz@redhat.com>,
- qemu-block@nongnu.org, Kevin Wolf <kwolf@redhat.com>,
- qemu-stable@nongnu.org,
- Daniel Skinstad Drabitzius <daniel.drabitzius@northern.tech>
-References: <20261124185556.81132-1-philmd@oss.qualcomm.com>
- <20261124185556.81132-3-philmd@oss.qualcomm.com>
- <CAFEAcA-cCgtPvJmqnwCw7PV6EcdheXLTQxt4JT7MW5J1G7oJtw@mail.gmail.com>
-From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-In-Reply-To: <CAFEAcA-cCgtPvJmqnwCw7PV6EcdheXLTQxt4JT7MW5J1G7oJtw@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=BPgmP1QG c=1 sm=1 tr=0 ts=6b0daa82 cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=lZDquRDjqjh+6htrSBzAZQ==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=p0WdMEafAAAA:8 a=EUspDBNiAAAA:8 a=69wJf7TsAAAA:8 a=KKAkSRfTAAAA:8
- a=XnQB0uMNewl15h-D0eAA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=IoWCM6iH3mJn3m4BftBB:22 a=Fg1AiH1G6rFz08G2ETeA:22 a=cvBusfyB2V15izCimMoJ:22
-X-Proofpoint-GUID: 7a6BO_wMn7vNhmR1oZ9Z8H7EpmNYWuEe
-X-Proofpoint-ORIG-GUID: 7a6BO_wMn7vNhmR1oZ9Z8H7EpmNYWuEe
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA2NyBTYWx0ZWRfX4IKC6GShBYZr
- s0R+cRCfTiCl8fGCglKU4ErwGF8w7nqzCZBhDoBrC9K2s+VWEuBl/6RAqBs3mgCzPliNJ0o2BwL
- CVkLM1kuDpzgTgquk6Hck9zOS4ry/WY=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA2NyBTYWx0ZWRfX4/39cldwLQL9
- a8UF3FJNdL5+dA9j0Xq7T+1WMDj6d0O2Yd/3GVaTqRXJlLusiU5NvaMDXs6h/kve3bqqBa1O4co
- 6xVxIIE+6SItq8Md+YiezMs/2y/ZEOFpHVqEkS6QZ5vbth/P2p9+r8ZSRZVQLw6BkwbLIZQxyJW
- r5nNVtE80VCpB98SblXAMQWqKYuXUgLyzI1ddcR3H53bhJrW4481EfD3dYISN3OYy6LSu9UvJDo
- BZ9oYS7wAZpdRH7tm4gQVkWIzIlTEgtFFiZl5+hzP2BwLMS0+uRWqiMuJTVfIE4FKOrepPx3ReA
- zVt4cseSwb/2gPUtX5JKwPtX2uJsYzc2EJZVbaEJym+HUjkMYVIazBdiqJMbzBjowV1MMZSfaHt
- XAcf72NGi+pzeQSlycK4ouuIn9O6P2BFa2ahgoFsyz3vVkVtts0QFF5N5gwtjm5sLLPJmQGuMWp
- nWR/zF25uznsesTEmhw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_04,2026-11-30_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 priorityscore=1501 malwarescore=0 suspectscore=0
- phishscore=0 clxscore=1015 impostorscore=0 bulkscore=0 spamscore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2611300067
-Received-SPF: pass client-ip=205.220.168.131;
- envelope-from=philmd@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2a00:1450:4864:20::335;
+ envelope-from=alex.bennee@linaro.org; helo=mail-wm1-x335.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -157,51 +112,343 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-22.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 27/11/26 15:16, Peter Maydell wrote:
-> On Tue, 24 Nov 2026 at 18:57, Philippe Mathieu-Daudé
-> <philmd@oss.qualcomm.com> wrote:
->>
->> Linux's Intel CFI driver emits a zero count for a single buffered
->> write (one write cycle, at any bank width). The block update buffer
->> was only started for non-zero counts, so the data was rejected with
->> a programming error. Enable the block update buffer for any count.
->>
->> Cc: qemu-stable@nongnu.org
->> Fixes: 2563be6317fa ("hw/pflash: fix block write start")
->> Reported-by: Daniel Skinstad Drabitzius <daniel.drabitzius@northern.tech>
->> Suggested-by: Daniel Skinstad Drabitzius <daniel.drabitzius@northern.tech>
->> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4111
->> Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
->> ---
->>   hw/block/pflash_cfi01.c | 2 +-
->>   1 file changed, 1 insertion(+), 1 deletion(-)
->>
->> diff --git a/hw/block/pflash_cfi01.c b/hw/block/pflash_cfi01.c
->> index 78cb221ddab0..72c544dee8d2 100644
->> --- a/hw/block/pflash_cfi01.c
->> +++ b/hw/block/pflash_cfi01.c
->> @@ -605,7 +605,7 @@ static void pflash_write(PFlashCFI01 *pfl, hwaddr offset,
->>           switch (pfl->cmd) {
->>           case 0xe8: /* Block write */
->>               /* FIXME check @offset, @width */
->> -            if (pfl->blk_offset == -1 && pfl->counter) {
->> +            if (pfl->blk_offset == -1) {
->>                   pflash_blk_write_start(pfl, offset);
->>               }
->>               if (!pfl->ro && (pfl->blk_offset != -1)) {
->> --
-> 
-> Reviewed-by: Peter Maydell <peter.maydell@linaro.org>
+Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com> writes:
 
-Oops I thought it was reviewed and merged with the rest
-as c12cd67241c77dd601f62004aacd02a636ecb07f. Thanks for
-reviewing still.
+> On 11/30/2026 8:27 AM, Brian Cain wrote:
+>> Link: https://lore.kernel.org/qemu-devel/20261123170050.4166517-4-berran=
+ge@redhat.com/
+>> Signed-off-by: Brian Cain <brian.cain@oss.qualcomm.com>
+>> ---
+>>  tests/functional/arm/test_bpim2u.py     | 22 ++++++++++++++--------
+>>  tests/functional/arm/test_cubieboard.py | 15 ++++++++++-----
+>>  tests/functional/arm/test_orangepi.py   | 19 ++++++++++++-------
+>>  tests/functional/arm/test_replay.py     | 10 +++++++---
+>>  4 files changed, 43 insertions(+), 23 deletions(-)
+>>=20
+>> diff --git a/tests/functional/arm/test_bpim2u.py b/tests/functional/arm/=
+test_bpim2u.py
+>> index e6fd80ae9d0..81591346bb0 100755
+>> --- a/tests/functional/arm/test_bpim2u.py
+>> +++ b/tests/functional/arm/test_bpim2u.py
+>> @@ -5,6 +5,8 @@
+>>  #
+>>  # SPDX-License-Identifier: GPL-2.0-or-later
+>>=20=20
+>> +from unittest import skip
+>> +
+>>  from qemu_test import LinuxKernelTest, exec_command_and_wait_for_pattern
+>>  from qemu_test import Asset, interrupt_interactive_console_until_pattern
+>>  from qemu_test import skipBigDataTest
+>> @@ -13,7 +15,8 @@
+>>=20=20
+>>  class BananaPiMachine(LinuxKernelTest):
+>>=20=20
+>> -    ASSET_DEB =3D Asset(
+>> +    # Keep this out of asset precaching while the dependent tests are s=
+kipped.
+>> +    ARMBIAN_DEB =3D Asset(
+>>          ('https://apt.armbian.com/pool/main/l/linux-6.6.44/'
+>>           'linux-image-current-sunxi_24.8.2_armhf__6.6.44-'
+>>           'S7213-D53de-P4ceb-C697eH5c21-HK01ba-V014b-B58e9-R448a.deb'),
+>> @@ -35,13 +38,14 @@ class BananaPiMachine(LinuxKernelTest):
+>>           'openwrt-22.03.3-sunxi-cortexa7-sinovoip_bananapi-m2-ultra-ext=
+4-sdcard.img.gz'),
+>>          '5b41b4e11423e562c6011640f9a7cd3bdd0a3d42b83430f7caa70a432e6cd8=
+2c')
+>>=20=20
+>> +    @skip("Armbian 6.6.44 package is no longer available")
+>>      def test_arm_bpim2u(self):
+>>          self.set_machine('bpim2u')
+>>          kernel_path =3D self.archive_extract(
+>> -            self.ASSET_DEB, member=3D'boot/vmlinuz-6.6.44-current-sunxi=
+')
+>> +            self.ARMBIAN_DEB, member=3D'boot/vmlinuz-6.6.44-current-sun=
+xi')
+>>          dtb_path =3D ('usr/lib/linux-image-6.6.44-current-sunxi/'
+>>                      'sun8i-r40-bananapi-m2-ultra.dtb')
+>> -        dtb_path =3D self.archive_extract(self.ASSET_DEB, member=3Ddtb_=
+path)
+>> +        dtb_path =3D self.archive_extract(self.ARMBIAN_DEB, member=3Ddt=
+b_path)
+>>=20=20
+>>          self.vm.set_console()
+>>          kernel_command_line =3D (self.KERNEL_COMMON_COMMAND_LINE +
+>> @@ -54,13 +58,14 @@ def test_arm_bpim2u(self):
+>>          console_pattern =3D 'Kernel command line: %s' % kernel_command_=
+line
+>>          self.wait_for_console_pattern(console_pattern)
+>>=20=20
+>> +    @skip("Armbian 6.6.44 package is no longer available")
+>>      def test_arm_bpim2u_initrd(self):
+>>          self.set_machine('bpim2u')
+>>          kernel_path =3D self.archive_extract(
+>> -            self.ASSET_DEB, member=3D'boot/vmlinuz-6.6.44-current-sunxi=
+')
+>> +            self.ARMBIAN_DEB, member=3D'boot/vmlinuz-6.6.44-current-sun=
+xi')
+>>          dtb_path =3D ('usr/lib/linux-image-6.6.44-current-sunxi/'
+>>                      'sun8i-r40-bananapi-m2-ultra.dtb')
+>> -        dtb_path =3D self.archive_extract(self.ASSET_DEB, member=3Ddtb_=
+path)
+>> +        dtb_path =3D self.archive_extract(self.ARMBIAN_DEB, member=3Ddt=
+b_path)
+>>          initrd_path =3D self.uncompress(self.ASSET_INITRD)
+>>=20=20
+>>          self.vm.set_console()
+>> @@ -84,16 +89,17 @@ def test_arm_bpim2u_initrd(self):
+>>          # Wait for VM to shut down gracefully
+>>          self.vm.wait()
+>>=20=20
+>> +    @skip("Armbian 6.6.44 package is no longer available")
+>>      def test_arm_bpim2u_gmac(self):
+>>          self.set_machine('bpim2u')
+>>          self.require_netdev('user')
+>>=20=20
+>> -        deb_path =3D self.ASSET_DEB.fetch()
+>> +        deb_path =3D self.ARMBIAN_DEB.fetch()
+>>          kernel_path =3D self.archive_extract(
+>> -            self.ASSET_DEB, member=3D'boot/vmlinuz-6.6.44-current-sunxi=
+')
+>> +            self.ARMBIAN_DEB, member=3D'boot/vmlinuz-6.6.44-current-sun=
+xi')
+>>          dtb_path =3D ('usr/lib/linux-image-6.6.44-current-sunxi/'
+>>                      'sun8i-r40-bananapi-m2-ultra.dtb')
+>> -        dtb_path =3D self.archive_extract(self.ASSET_DEB, member=3Ddtb_=
+path)
+>> +        dtb_path =3D self.archive_extract(self.ARMBIAN_DEB, member=3Ddt=
+b_path)
+>>          rootfs_path =3D self.uncompress(self.ASSET_ROOTFS)
+>>          image_pow2ceil_expand(rootfs_path)
+>>=20=20
+>> diff --git a/tests/functional/arm/test_cubieboard.py b/tests/functional/=
+arm/test_cubieboard.py
+>> index eeafc26f90d..de0e5dbd0d3 100755
+>> --- a/tests/functional/arm/test_cubieboard.py
+>> +++ b/tests/functional/arm/test_cubieboard.py
+>> @@ -4,6 +4,8 @@
+>>  #
+>>  # SPDX-License-Identifier: GPL-2.0-or-later
+>>=20=20
+>> +from unittest import skip
+>> +
+>>  from qemu_test import LinuxKernelTest, Asset, exec_command_and_wait_for=
+_pattern
+>>  from qemu_test import interrupt_interactive_console_until_pattern
+>>  from qemu_test import skipBigDataTest
+>> @@ -12,7 +14,8 @@
+>>=20=20
+>>  class CubieboardMachine(LinuxKernelTest):
+>>=20=20
+>> -    ASSET_DEB =3D Asset(
+>> +    # Keep this out of asset precaching while the dependent tests are s=
+kipped.
+>> +    ARMBIAN_DEB =3D Asset(
+>>          ('https://apt.armbian.com/pool/main/l/linux-6.6.44/'
+>>           'linux-image-current-sunxi_24.8.2_armhf__6.6.44-'
+>>           'S7213-D53de-P4ceb-C697eH5c21-HK01ba-V014b-B58e9-R448a.deb'),
+>> @@ -35,13 +38,14 @@ class CubieboardMachine(LinuxKernelTest):
+>>           'openwrt-22.03.2-sunxi-cortexa8-cubietech_a10-cubieboard-ext4-=
+sdcard.img.gz'),
+>>          '94b5ecbfbc0b3b56276e5146b899eafa2ac5dc2d08733d6705af9f144f39f5=
+54')
+>>=20=20
+>> +    @skip("Armbian 6.6.44 package is no longer available")
+>>      def test_arm_cubieboard_initrd(self):
+>>          self.set_machine('cubieboard')
+>>          kernel_path =3D self.archive_extract(
+>> -            self.ASSET_DEB, member=3D'boot/vmlinuz-6.6.44-current-sunxi=
+')
+>> +            self.ARMBIAN_DEB, member=3D'boot/vmlinuz-6.6.44-current-sun=
+xi')
+>>          dtb_path =3D ('usr/lib/linux-image-6.6.44-current-sunxi/' +
+>>                      'sun4i-a10-cubieboard.dtb')
+>> -        dtb_path =3D self.archive_extract(self.ASSET_DEB, member=3Ddtb_=
+path)
+>> +        dtb_path =3D self.archive_extract(self.ARMBIAN_DEB, member=3Ddt=
+b_path)
+>>          initrd_path =3D self.uncompress(self.ASSET_INITRD)
+>>=20=20
+>>          self.vm.set_console()
+>> @@ -66,13 +70,14 @@ def test_arm_cubieboard_initrd(self):
+>>          # Wait for VM to shut down gracefully
+>>          self.vm.wait()
+>>=20=20
+>> +    @skip("Armbian 6.6.44 package is no longer available")
+>>      def test_arm_cubieboard_sata(self):
+>>          self.set_machine('cubieboard')
+>>          kernel_path =3D self.archive_extract(
+>> -            self.ASSET_DEB, member=3D'boot/vmlinuz-6.6.44-current-sunxi=
+')
+>> +            self.ARMBIAN_DEB, member=3D'boot/vmlinuz-6.6.44-current-sun=
+xi')
+>>          dtb_path =3D ('usr/lib/linux-image-6.6.44-current-sunxi/' +
+>>                      'sun4i-a10-cubieboard.dtb')
+>> -        dtb_path =3D self.archive_extract(self.ASSET_DEB, member=3Ddtb_=
+path)
+>> +        dtb_path =3D self.archive_extract(self.ARMBIAN_DEB, member=3Ddt=
+b_path)
+>>=20=20
+>>          rootfs_path =3D self.uncompress(self.ASSET_SATA_ROOTFS)
+>>=20=20
+>> diff --git a/tests/functional/arm/test_orangepi.py b/tests/functional/ar=
+m/test_orangepi.py
+>> index c9cfdbd67aa..b3926bd072c 100755
+>> --- a/tests/functional/arm/test_orangepi.py
+>> +++ b/tests/functional/arm/test_orangepi.py
+>> @@ -6,6 +6,7 @@
+>>  # SPDX-License-Identifier: GPL-2.0-or-later
+>>=20=20
+>>  import shutil
+>> +from unittest import skip
+>>=20=20
+>>  from qemu_test import LinuxKernelTest, exec_command_and_wait_for_pattern
+>>  from qemu_test import Asset, interrupt_interactive_console_until_pattern
+>> @@ -15,7 +16,8 @@
+>>=20=20
+>>  class OrangePiMachine(LinuxKernelTest):
+>>=20=20
+>> -    ASSET_DEB =3D Asset(
+>> +    # Keep this out of asset precaching while the dependent tests are s=
+kipped.
+>> +    ARMBIAN_DEB =3D Asset(
+>>          ('https://apt.armbian.com/pool/main/l/linux-6.6.44/'
+>>           'linux-image-current-sunxi_24.8.2_armhf__6.6.44-'
+>>           'S7213-D53de-P4ceb-C697eH5c21-HK01ba-V014b-B58e9-R448a.deb'),
+>> @@ -47,13 +49,14 @@ class OrangePiMachine(LinuxKernelTest):
+>>           'evbarm-earmv7hf/binary/gzimg/armv7.img.gz'),
+>>          '20d3e07dc057e15c12452620e90ecab2047f0f7940d9cba8182ebc79592717=
+7f')
+>>=20=20
+>> +    @skip("Armbian 6.6.44 package is no longer available")
+>>      def test_arm_orangepi(self):
+>>          self.set_machine('orangepi-pc')
+>>          kernel_path =3D self.archive_extract(
+>> -            self.ASSET_DEB, member=3D'boot/vmlinuz-6.6.44-current-sunxi=
+')
+>> +            self.ARMBIAN_DEB, member=3D'boot/vmlinuz-6.6.44-current-sun=
+xi')
+>>          dtb_path =3D ('usr/lib/linux-image-6.6.44-current-sunxi/' +
+>>                      'sun8i-h3-orangepi-pc.dtb')
+>> -        dtb_path =3D self.archive_extract(self.ASSET_DEB, member=3Ddtb_=
+path)
+>> +        dtb_path =3D self.archive_extract(self.ARMBIAN_DEB, member=3Ddt=
+b_path)
+>>=20=20
+>>          self.vm.set_console()
+>>          kernel_command_line =3D (self.KERNEL_COMMON_COMMAND_LINE +
+>> @@ -66,13 +69,14 @@ def test_arm_orangepi(self):
+>>          console_pattern =3D 'Kernel command line: %s' % kernel_command_=
+line
+>>          self.wait_for_console_pattern(console_pattern)
+>>=20=20
+>> +    @skip("Armbian 6.6.44 package is no longer available")
+>>      def test_arm_orangepi_initrd(self):
+>>          self.set_machine('orangepi-pc')
+>>          kernel_path =3D self.archive_extract(
+>> -            self.ASSET_DEB, member=3D'boot/vmlinuz-6.6.44-current-sunxi=
+')
+>> +            self.ARMBIAN_DEB, member=3D'boot/vmlinuz-6.6.44-current-sun=
+xi')
+>>          dtb_path =3D ('usr/lib/linux-image-6.6.44-current-sunxi/' +
+>>                      'sun8i-h3-orangepi-pc.dtb')
+>> -        dtb_path =3D self.archive_extract(self.ASSET_DEB, member=3Ddtb_=
+path)
+>> +        dtb_path =3D self.archive_extract(self.ARMBIAN_DEB, member=3Ddt=
+b_path)
+>>          initrd_path =3D self.uncompress(self.ASSET_INITRD)
+>>=20=20
+>>          self.vm.set_console()
+>> @@ -96,14 +100,15 @@ def test_arm_orangepi_initrd(self):
+>>          # Wait for VM to shut down gracefully
+>>          self.vm.wait()
+>>=20=20
+>> +    @skip("Armbian 6.6.44 package is no longer available")
+>>      def test_arm_orangepi_sd(self):
+>>          self.set_machine('orangepi-pc')
+>>          self.require_netdev('user')
+>>          kernel_path =3D self.archive_extract(
+>> -            self.ASSET_DEB, member=3D'boot/vmlinuz-6.6.44-current-sunxi=
+')
+>> +            self.ARMBIAN_DEB, member=3D'boot/vmlinuz-6.6.44-current-sun=
+xi')
+>>          dtb_path =3D ('usr/lib/linux-image-6.6.44-current-sunxi/' +
+>>                      'sun8i-h3-orangepi-pc.dtb')
+>> -        dtb_path =3D self.archive_extract(self.ASSET_DEB, member=3Ddtb_=
+path)
+>> +        dtb_path =3D self.archive_extract(self.ARMBIAN_DEB, member=3Ddt=
+b_path)
+>>          rootfs_path =3D self.uncompress(self.ASSET_ROOTFS)
+>>          image_pow2ceil_expand(rootfs_path)
+>>=20=20
+>> diff --git a/tests/functional/arm/test_replay.py b/tests/functional/arm/=
+test_replay.py
+>> index ee61f475930..9de6750be3c 100755
+>> --- a/tests/functional/arm/test_replay.py
+>> +++ b/tests/functional/arm/test_replay.py
+>> @@ -4,6 +4,8 @@
+>>  #
+>>  # SPDX-License-Identifier: GPL-2.0-or-later
+>>=20=20
+>> +from unittest import skip
+>> +
+>>  from qemu_test import Asset
+>>  from replay_kernel import ReplayKernelBase
+>>=20=20
+>> @@ -23,7 +25,8 @@ def test_virt(self):
+>>          console_pattern =3D 'VFS: Cannot open root device'
+>>          self.run_rr(kernel_path, kernel_command_line, console_pattern, =
+shift=3D1)
+>>=20=20
+>> -    ASSET_CUBIE_KERNEL =3D Asset(
+>> +    # Keep this out of asset precaching while the dependent test is ski=
+pped.
+>> +    ARMBIAN_CUBIE_KERNEL =3D Asset(
+>>          ('https://apt.armbian.com/pool/main/l/linux-6.6.44/'
+>>           'linux-image-current-sunxi_24.8.2_armhf__6.6.44-'
+>>           'S7213-D53de-P4ceb-C697eH5c21-HK01ba-V014b-B58e9-R448a.deb'),
+>> @@ -34,11 +37,12 @@ def test_virt(self):
+>>           '2eb0a73b5d5a28df3170c546ddaaa9757e1e0848/rootfs/arm/rootfs-ar=
+mv5.cpio.gz'),
+>>          '334b8d256db67a3f2b3ad070aa08b5ade39624e0e7e35b02f4359a577bc8f3=
+9b')
+>>=20=20
+>> +    @skip("Armbian 6.6.44 package is no longer available")
+>>      def test_cubieboard(self):
+>>          self.set_machine('cubieboard')
+>> -        kernel_path =3D self.archive_extract(self.ASSET_CUBIE_KERNEL,
+>> +        kernel_path =3D self.archive_extract(self.ARMBIAN_CUBIE_KERNEL,
+>>              member=3D'boot/vmlinuz-6.6.44-current-sunxi')
+>> -        dtb_path =3D self.archive_extract(self.ASSET_CUBIE_KERNEL,
+>> +        dtb_path =3D self.archive_extract(self.ARMBIAN_CUBIE_KERNEL,
+>>              member=3D'usr/lib/linux-image-6.6.44-current-sunxi/sun4i-a1=
+0-cubieboard.dtb')
+>>          initrd_path =3D self.uncompress(self.ASSET_CUBIE_INITRD)
+>>=20=20
+>
+> I cached the asset at:
+> https://github.com/p-b-o/qemu-tests-cache/releases/download/cache/
+> d960131bed01a8bf48882ff133a37826dfdce84138f9a82e0bea331ba795fe78.deb
+>
+> I'll let the tests folks see if they want to use it, or update to
+> another location.
+
+We should either update the tests to use an available package or drop
+the tests completely. It looks like Armbian is still going so it would
+at least be worth trying their trixie images.=20
+
+>
+> Regards,
+> Pierrick
+
+--=20
+Alex Benn=C3=A9e
+Virtualisation Tech Lead @ Linaro
 
