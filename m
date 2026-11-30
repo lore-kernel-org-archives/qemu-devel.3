@@ -1,58 +1,103 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A387D606A320
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 15:15:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09079606A31C
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 15:16:13 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GXpIaUbc
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xY369-0004Wu-RI; Mon, 30 Nov 2026 10:15:23 -0500
+	id 1xY35f-0004Ab-T9; Mon, 30 Nov 2026 10:14:53 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <balaton@eik.bme.hu>)
- id 1xY35t-0004K7-Am; Mon, 30 Nov 2026 10:15:08 -0500
-Received: from zero.eik.bme.hu ([152.66.115.2])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <balaton@eik.bme.hu>)
- id 1xY35r-0004G1-EA; Mon, 30 Nov 2026 10:15:05 -0500
-Received: from localhost (localhost [127.0.0.1])
- by zero.eik.bme.hu (Postfix) with ESMTP id D377760C1F4;
- Mon, 30 Nov 2026 16:14:57 +0100 (CET)
-X-Virus-Scanned: amavis at eik.bme.hu
-Received: from zero.eik.bme.hu ([127.0.0.1])
- by localhost (zero.eik.bme.hu [127.0.0.1]) (amavis, port 10028) with ESMTP
- id cTC71fdvfkyd; Mon, 30 Nov 2026 16:14:55 +0100 (CET)
-Received: by zero.eik.bme.hu (Postfix, from userid 432)
- id C168760C16B; Mon, 30 Nov 2026 16:14:55 +0100 (CET)
-Received: from localhost (localhost [127.0.0.1])
- by zero.eik.bme.hu (Postfix) with ESMTP id BE41A13B53E;
- Mon, 30 Nov 2026 16:14:55 +0100 (CET)
-Date: Mon, 30 Nov 2026 16:14:55 +0100 (CET)
-From: BALATON Zoltan <balaton@eik.bme.hu>
-To: =?ISO-8859-15?Q?Oscar_Alejandro_S=E1nchez_Lucero?= <aleszlucero@gmail.com>
-cc: qemu-devel@nongnu.org, Nicholas Piggin <npiggin@gmail.com>, 
- Aditya Gupta <adityag@linux.ibm.com>, Glenn Miles <milesg@linux.ibm.com>, 
- Harsh Prateek Bora <harshpb@linux.ibm.com>, qemu-ppc@nongnu.org, 
- Bernhard Beschow <shentey@gmail.com>, 
- Amit Machhiwal <amachhiw@linux.ibm.com>, 
- Peter Maydell <peter.maydell@linaro.org>
-Subject: Re: [PATCH 0/8] hw/ppc: Convert remaining PPC devices to Resettable
- interface
-In-Reply-To: <20261130-ppc-resettable-v1-0-dc9f7fe881e4@gmail.com>
-Message-ID: <882a09bc-e39b-deee-53d2-6298dc0fcb87@eik.bme.hu>
-References: <20261130-ppc-resettable-v1-0-dc9f7fe881e4@gmail.com>
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xY35U-000420-4r
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 10:14:40 -0500
+Received: from mail-pj1-x102e.google.com ([2607:f8b0:4864:20::102e])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xY35Q-0004Ap-Oc
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 10:14:39 -0500
+Received: by mail-pj1-x102e.google.com with SMTP id
+ 98e67ed59e1d1-3b564fe29cfso892715a91.3
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 07:14:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796051675; x=1796656475; darn=nongnu.org;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=TLn4U96j2rG7cZNJacOXA4yCBzX5yJfdKfh08MUtVWk=;
+ b=GXpIaUbc1j/Iq+rx4L2eqkjIL5tYHoSjOOeOLalmg+GZ4it1l4Yj1IYy3bAjPaIAOY
+ E6kAYLus4N7FQ1RvCrZOhJpYiSaCkLnKZJUGd/L/R4uCEtdVzo/QDZ8zplWsRfJzki88
+ u46b6bAzvNQrJTTLi4gjxALTdRo8MSHWGAj1RDJ6DIB5FErm6r4niUl2thqHY6fc4i4B
+ 3kBmhfmoplzNx6UNs0325bBvYDSk/Q4SvR1tdiZ1c7lKmm4ei4WjiW6PAU9uMh5Yog96
+ 1VKBOvEK5hkAdlXVnsxHn/ijrZzP1xdb106j4Q1NZSfSuegorGimaeTGkbh50P3EwRqU
+ l7sQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796051675; x=1796656475;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=TLn4U96j2rG7cZNJacOXA4yCBzX5yJfdKfh08MUtVWk=;
+ b=jgkOiVzC4XrlpF/0jmVTuoeQHc1vpe6nFz6hPgaosZKn9ZaPxR+/tTr/bnAnI9P3BT
+ 5jkG9o7CdyvdrG6Bc3ExzPTi/CX2tak2n9WofM9Z8EmkQW/lwW/GtBs1Rh2ruPzCs1Qe
+ /cqSt7BDlza/Mg9LRkYx/9f9GNcy4uyebkvSHaXfo7oqKjCA0W4zBy4hoVk7/8kJgQvo
+ 9NCvZ8/CTqj2qxeMcYKMsGbGa6J49R6KPBWrJSwyOncpyHMW2sl5ELuQ+SXh35FuRcoc
+ kjMJwaFUN3mQULMhc4LUS7iJUZKD3qhXx9B0U5h//uQ3+DG6tTapQdrV/3tpVOADamSa
+ skRA==
+X-Gm-Message-State: APuU4Z+CNBweBMTOW8SRQ1v5KC0gckppjLqc/RDbcnPjwLSiUyBcLTPC
+ wvYtKbrLVz7AWvXODAn0xwt/Bzdph9ETpT1juQB4LHOSUiVwXTJ/RnlG
+X-Gm-Gg: AZFdTZcr8l85/PkVKDpoajYngCI0cFNuzw4uUWQ29S2M5J5SYshVYl3aS1IVlm1MDYL
+ fMIcQZxLy6FGonUmfUtZ3uG+L9SuKz60n9zy3oBUtOJ8K2kHp6n3EwNJBXAmgU7v9lZsPrLc81Q
+ zS7THdVqJvAY+8tzsxKuPiQ1z40y8OpDnWgM/bh6DGkie2Yrvjik1zEE5KUNzZztSBnnJCMG60q
+ jdTh4q4a7ndykxPgzymUn90iZFwuTsv2LwYy9glhlz4Px8TcCzaxS7PdSpqxTbjt77eH30CbSIL
+ RGsYJBFMFYTFg+8AdrnaxQ4suaq60NTfase2G3i7zFSEu0qOumIfbfFGXDu2uClxTF240TR8Av0
+ UdSxe5lLCyBtVN73BzQYuH+bPDS+6Y32M/2CZ97loQLlsJZWgaKN8VtxDk2vu35e6CknhUjK6t3
+ +NRijpNAmmXBlNTrrMX+QdkiJuO43RXypywBQi0uCudbKjN2V0nMjUv4uKsK92F426YFR0EifFp
+ 64j80joyw6YO/lzL+hiVnassiiUfES+NtQM/gl0f6mTK5rOa8UNl2QPr2oaLpcKpbGMyPfO30u8
+ 1L8hRZCMQcA0qQ9JPVMaIq5b+mZBmQD9aZBEOg+7OpFOmQll0QjWwjB0KCGmVwOqqDKe1PLgQjM
+ OlWrh3wNw1pDscMakwnzc7ph9evjnaG8C97/oGR2ZyJ61N9kp1xOM
+X-Received: by 2002:a17:90b:3d92:b0:3ac:83c1:2c0 with SMTP id
+ 98e67ed59e1d1-3b41c9b2de6mr30507611a91.64.1796051675324; 
+ Mon, 30 Nov 2026 07:14:35 -0800 (PST)
+Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
+ [2605:bc80:3010:104:21e:67ff:fefd:7034])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b5210be133sm21457838a91.11.2026.11.30.07.14.34
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 30 Nov 2026 07:14:34 -0800 (PST)
+From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
+Date: Mon, 30 Nov 2026 15:14:03 +0000
+Subject: [PATCH v2 2/8] hw/sd/bcm2835_sdhost: Convert to Resettable interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/mixed;
- BOUNDARY="3866299591-1118886755-1796051457=:28973"
-Content-ID: <8dfe26e3-b434-b891-210b-b8f473450aad@eik.bme.hu>
-Received-SPF: pass client-ip=152.66.115.2; envelope-from=balaton@eik.bme.hu;
- helo=zero.eik.bme.hu
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261130-sd-resettable-v2-2-865a72f1ec6f@gmail.com>
+References: <20261130-sd-resettable-v2-0-865a72f1ec6f@gmail.com>
+In-Reply-To: <20261130-sd-resettable-v2-0-865a72f1ec6f@gmail.com>
+To: qemu-devel@nongnu.org
+Cc: Peter Maydell <peter.maydell@linaro.org>, 
+ Strahinja Jankovic <strahinja.p.jankovic@gmail.com>, qemu-arm@nongnu.org, 
+ =?utf-8?q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>, 
+ "Edgar E. Iglesias" <edgar.iglesias@gmail.com>, 
+ Alistair Francis <alistair@alistair23.me>, Tyrone Ting <kfting@nuvoton.com>, 
+ Hao Wu <wuhaotsh@google.com>, Bin Meng <bmeng.cn@gmail.com>, 
+ qemu-block@nongnu.org, 
+ =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>, 
+ Bin Meng <bin.meng@processmission.com>
+X-Mailer: b4 0.16.0
+Received-SPF: pass client-ip=2607:f8b0:4864:20::102e;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pj1-x102e.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -64,72 +109,53 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
+Replace the deprecated device_class_set_legacy_reset() with the
+Resettable interface by implementing the hold phase in
+bcm2835_sdhost_reset_hold().
 
---3866299591-1118886755-1796051457=:28973
-Content-Type: text/plain; CHARSET=ISO-8859-15; format=flowed
-Content-Transfer-Encoding: 8BIT
-Content-ID: <33aa7c9e-bc20-f1ac-f054-585aba576147@eik.bme.hu>
+Reviewed-by: Bin Meng <bin.meng@processmission.com>
+Signed-off-by: Oscar Alejandro SÃ¡nchez Lucero <aleszlucero@gmail.com>
+---
+ hw/sd/bcm2835_sdhost.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-On Mon, 30 Nov 2026, Oscar Alejandro Sánchez Lucero wrote:
-> This series converts the remaining PowerPC device models in hw/ppc/
-> (pnv_psi, ppc4xx_devs, ppc4xx_sdram, ppce500_spin, spapr_cpu_core,
-> spapr_iommu, spapr_pci, and spapr_vio) from the deprecated
-> device_class_set_legacy_reset() to the three-phase ResettableClass
-> interface.
+diff --git a/hw/sd/bcm2835_sdhost.c b/hw/sd/bcm2835_sdhost.c
+index 2736aa1..e549b57 100644
+--- a/hw/sd/bcm2835_sdhost.c
++++ b/hw/sd/bcm2835_sdhost.c
+@@ -409,9 +409,9 @@ static void bcm2835_sdhost_init(Object *obj)
+     sysbus_init_irq(SYS_BUS_DEVICE(s), &s->irq);
+ }
+ 
+-static void bcm2835_sdhost_reset(DeviceState *dev)
++static void bcm2835_sdhost_reset_hold(Object *obj, ResetType type)
+ {
+-    BCM2835SDHostState *s = BCM2835_SDHOST(dev);
++    BCM2835SDHostState *s = BCM2835_SDHOST(obj);
+ 
+     s->cmd = 0;
+     s->cmdarg = 0;
+@@ -428,8 +428,9 @@ static void bcm2835_sdhost_reset(DeviceState *dev)
+ static void bcm2835_sdhost_class_init(ObjectClass *klass, const void *data)
+ {
+     DeviceClass *dc = DEVICE_CLASS(klass);
++    ResettableClass *rc = RESETTABLE_CLASS(klass);
+ 
+-    device_class_set_legacy_reset(dc, bcm2835_sdhost_reset);
++    rc->phases.hold = bcm2835_sdhost_reset_hold;
+     dc->vmsd = &vmstate_bcm2835_sdhost;
+ }
+ 
 
-How is this different than what do_legacy_reset does calling a single 
-reset function at hold phase? While device_class_set_legacy_reset is 
-called legacy it does not mean it's deprecated for simple devices which 
-does not need multi-phase reset. Is there anything that this conversion is 
-needed for that cannot be done in do_legacy_reset keeping 
-device_class_set_legacy_reset as a convenience function for devices that 
-don't need multi-phase reset and avoid all this churn? If you're bothered 
-by the name it could be renamed to device_class_set_simple_reset or 
-device_class_set_reset_hold but that probably isn't worth the churn 
-either.
+-- 
+2.53.0
 
-Regards,
-BALATON Zoltan
-
-> Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
-> ---
-> Oscar Alejandro Sánchez Lucero (8):
->      hw/ppc/pnv_psi: Convert to Resettable interface
->      hw/ppc/ppc4xx_devs: Convert to Resettable interface
->      hw/ppc/ppc4xx_sdram: Convert to Resettable interface
->      hw/ppc/ppce500_spin: Convert to Resettable interface
->      hw/ppc/spapr_cpu_core: Convert to Resettable interface
->      hw/ppc/spapr_iommu: Convert to Resettable interface
->      hw/ppc/spapr_pci: Convert to Resettable interface
->      hw/ppc/spapr_vio: Convert to Resettable interface
->
-> hw/ppc/pnv_psi.c        | 24 +++++++++++++++++-------
-> hw/ppc/ppc4xx_devs.c    | 27 +++++++++++++++++----------
-> hw/ppc/ppc4xx_sdram.c   | 17 +++++++++++------
-> hw/ppc/ppce500_spin.c   |  9 +++++----
-> hw/ppc/spapr_cpu_core.c | 13 ++++++++-----
-> hw/ppc/spapr_iommu.c    |  8 +++++---
-> hw/ppc/spapr_pci.c      | 14 ++++++++------
-> hw/ppc/spapr_vio.c      |  8 +++++---
-> 8 files changed, 76 insertions(+), 44 deletions(-)
-> ---
-> base-commit: 9751c62358073580cbf330a4df22077a7c6a407c
-> change-id: 20261130-ppc-resettable-d073d385443e
->
-> Best regards,
-> --
-> Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
->
->
->
---3866299591-1118886755-1796051457=:28973--
 
