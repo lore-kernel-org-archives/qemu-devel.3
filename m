@@ -1,109 +1,96 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62B8A606A327
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 13:46:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1A04606A320
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 13:57:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=NkTOwrLY
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=R9xpxJ3J
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xY1hP-0002t7-E3; Mon, 30 Nov 2026 08:45:43 -0500
+	id 1xY1rv-0000Tl-GO; Mon, 30 Nov 2026 08:56:37 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xY1hI-0002pd-5y
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 08:45:36 -0500
-Received: from mail-yw1-x1133.google.com ([2607:f8b0:4864:20::1133])
+ (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
+ id 1xY1rl-0000HC-Kz
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 08:56:27 -0500
+Received: from mail-wm1-x32f.google.com ([2a00:1450:4864:20::32f])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xY1hG-0007lD-L2
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 08:45:35 -0500
-Received: by mail-yw1-x1133.google.com with SMTP id
- 00721157ae682-8b4ea3c5afaso70218397b3.1
- for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 05:45:34 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796046333; cv=none;
- d=google.com; s=arc-20260327;
- b=i3IowjtuOayrnWdbhFDVm/g90E4JQWubkX4/sqCbvvApNnOlX1ypap35AQtyxrw0Qd
- tIA6q9z619CRful0i34sPNlpyPp960/I3gQXg9bgRuMxK/Sb9qD8WTQHS2Ds/s1AUQGx
- LflzSXd4DfWlQW2r+F7hKazN/srcIw19UwCtpE+mV1uJBzCJ+O30+B3CUpqb9wFSKpBZ
- IGneIYZT8HfkD3ltG+zWNld/HoRbjiU3xkkO2tv+UWLD27F1MuHpt+zLXnfgckKjOFy5
- qSGoSWu1csWlS76I8fgF0ydVYJROtCIpF96v/EoLGWn5kEYv07Q0bEG0tXNo8GTc9aE+
- MAww==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=bIGUX8mnfs6RvK1HsfJY0yXuFYdcjkuOCdP4TMhlR8M=;
- fh=dnHeUpo98PG6oOwshEbsWlqCk+3Wl43+5DlHxJAXytQ=;
- b=CEHmYB/C+ptZFHzU5s85/k8uYCLnsE5Xl1QN0lRDR2jPdnpkzoPQVfQFaKLFrRLUCI
- fbWOGapAgedb0PIEWlfHy71JMHRPRoGIcsE1riNPrTpkAAJJEZ2yS94fkSbGE6v3OEH9
- KVe6pHqd5WpIB5NFmly9Z1r8zrcqC0IxF4pUJ5Mxh8F/e1sCU78PtIRdmaCS/f0PM/ox
- Cy7JBB/PV2fr75j40jUlJq5p0UZ8SjurxT5+vhGCXUIHLo0jrVv8HISRptNUXBf0KuIq
- MqBSSB1bwLdbgLQ7HhIHhh6DukgzUgLbTF8ZG5xp4hOnDjZmRisThK//qwoqWLrhe0yT
- TF+g==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
+ id 1xY1ri-0002qq-9u
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 08:56:25 -0500
+Received: by mail-wm1-x32f.google.com with SMTP id
+ 5b1f17b1804b1-4a5b2be99a8so82284575e9.2
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 05:56:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796046333; x=1796651133; darn=nongnu.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=bIGUX8mnfs6RvK1HsfJY0yXuFYdcjkuOCdP4TMhlR8M=;
- b=NkTOwrLYjP5quc+xaS/r4sP2SQEe5451r5+TPZDoBu46PwgValgUQw05a7orokpntR
- nFCOCrp7eS8C1oivNpLZhqXQYj/TlA52ASBBnnVpTmNfL5jbotWAXweRxVxRTn03RsPU
- G9cxayIsCfBSU/2AEDGn32GGfn/kZzXWA/EC7CIfkmiRLC4BNGWnSZyXnciY82X0xd/o
- 0wglNXxuGZTa2KkiFbSCLyzHit6qUEtzlYoL++7Srw5/9ulSC7cHzI1G6MalwVCjLnQ3
- QtaMLCHD3stQLe+RVhTkGcw/SyMS3QZjAbG/NWAZOYjFNWptYffXcIknlQh1nhr9Jj4e
- WNjg==
+ d=linaro.org; s=google; t=1796046980; x=1796651780; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :user-agent:references:in-reply-to:subject:cc:to:from:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=ecccGcPnav5+IQlyArhu/piMkEKRbo3Df3YrKS0E5uI=;
+ b=R9xpxJ3JglvX+k00PddHU87opKNZwkl0xg4sZ+4zjfn1pyAM1z+3x+KXi+Ip8HatyT
+ xHXt0EzE8/6sE94BlKCX8nsmT+vL5ysPUsT++rxiCc79yXy016vGKj2xZ9HBAz/ZRP5E
+ kD+gHurgbHTqRG/uHzjzhKfz7WfF8vAM6RD/YwmeY5CmmD0EFt3iuGLGZMDglsLerysI
+ oXoCxtaVrqacGX33lRrJLHruKosRwL9emoKf0ZJpLUSRbntBXuv2NVp6f9usa1Zf5ayq
+ 47tNbqL7hB3xSfZKRFau69QYkAE6TIgLSTcixUkRGghMVT491DnVp3TO0JUzIFqkp6sX
+ SrpQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796046333; x=1796651133;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
+ d=1e100.net; s=20260707; t=1796046980; x=1796651780;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :user-agent:references:in-reply-to:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=bIGUX8mnfs6RvK1HsfJY0yXuFYdcjkuOCdP4TMhlR8M=;
- b=vyz4JnfNVPDLTR7XdEwtcmZunreHM48gfugnDDSgacBhm6ZX33zVX/9jvlnYKpH+6y
- BSR6JRuMn+tDvbAdWZk1PkaJHJ9oOvfzxe3CNXl+gL2a7u7Xn/q+dN7euuNIUl6VGFkg
- xLuMcHaZLasfZbLO+wCqk3/Rd9uieTdi9zeUQBt8qA0OjgUkmhFwmAa7qakEaROBORij
- lICfULsuYizdhmwl44ctqeE+8bIl/hH6Q8U3FaLoGbrgtBahirs9ZXuWnkqXyAGwMp4d
- zlb0MAzg9pBuPBllgKqwXvJ8sj+UR9mSd0v17dL9lLuhyDvwzOZN+AHEoD922xX+6m1W
- ooUw==
+ bh=ecccGcPnav5+IQlyArhu/piMkEKRbo3Df3YrKS0E5uI=;
+ b=mtFUh4vHX9VwNBiYPCs7hbgvPaBAcvbR3ZeHiKZ1+zMnor9eYkf8K6lBzp9jGplmuk
+ UeGT9eIJCUyud6uFQknCXIJOVBU3srcfXNcDsJWgOcU/1OJVG6Ar91SVaXrPQrzlNeyd
+ oIEvsrrE3T5KdeTYqVoBqG9k6E40nM6IYnz4mQouJ35gxjboLwtYoZ0VVL3gJEmIvvDd
+ M9b3ujJPGi7s42dViqWQF8qKFx/1IUi1c10J9VQpxC/GRMrnMG7drYn68zx0zL+fT5fk
+ Hxn//QLMqFIbShSgu5BhhTeHbK+4+eAVbYd5ct6gPhjeksSGkPzfBhuTsnNncHeVcGlI
+ yfhA==
 X-Forwarded-Encrypted: i=1;
- AL+hErFZfnJ/m5f0yNduaUQiB/sjLUP/9Bs1OT10o/uRZhBtLvwpVXEFPwaO28Dv2wlMYMwnTjlU2rSnKU5S@nongnu.org
-X-Gm-Message-State: APuU4Z/1LNQZ2hRS3hagbmshi+JdEMmTvarEPhv0f2VUB3G0NGZpYyd+
- JHDCTcuwp4r4v2gNqP4rFykYPGiz9rBP32psxEwNsw11/KyHU7YpbY9SjRmfBTKSZBunSzVCTeP
- /h04pnyoMddQocVp07haUk2xiCFflSfZz5T+kn13moA==
-X-Gm-Gg: AZFdTZdAE3+fUxyAM8NqwAGSu738vRB7GRu/C4f1OxTDZuH/aW9VKwYg+c56ActY2HR
- uFgrNOKI6SkgaiOGuW17oIrAm8YLaEk9E5Zj1ObWslRK0GCwhJcKIJqhwx3DauMMCQ72oYD0IV/
- nfTdS/mT2v6UC6yLSBOgi2C1VD/xaHGnFg6OBNnzu0Cmy54D6Ig44CzK9LTVuhdw/bOTpAfbZdT
- ESdBHLtUSsKjyFGGC5f81uJ935PxAKSNW3tTY/74iTdJdF1PhlgFMLzJuQsOZbI21AA45+VGJAP
- QZXmDcgCuxcNJqXwBrHuL7iCcSqiRnUbE/FEtIr6G60pXkn9QFyImXWl1Qg5J1nSACQMPa3rikr
- wy9T2Q1wBzTaKfZ4z0GbxtBZjM9EYZnNFBIVghz2l6PJ8N8sfOXzJJAvZCF8u2/YKHZqmz+goSW
- Ba1VltN9EZTXO8kQxGVHSc
-X-Received: by 2002:a05:690e:408e:b0:67e:9fbc:5345 with SMTP id
- 956f58d0204a3-67e9fbd2fd3mr190454d50.95.1796046332956; Mon, 30 Nov 2026
- 05:45:32 -0800 (PST)
+ AL+hErHLrsEF/eTyjeNiO9ccr/WqGxZDVwVSRfwl3YsC7xGotTNjDLoSPEtkcTDMUzKWO0o6hJgBgO5dIz/l@nongnu.org
+X-Gm-Message-State: APuU4Z+V4/UTN11/Q8+ADjJMJm0zim+RgOtshDIXrR5HURAbA7FmvJIm
+ zgf9GncJzc2ySMocnAptMq5UChiNmsQ1YegRO7eYOmGHCDsFC/cuREqOlz9xrBvKL/c=
+X-Gm-Gg: AZFdTZcGvp+q+B5GaS3JAwuxfuChw4+Ps5tI3EmvfxjtgwnNrwKYhq4FGGazRv6KuQB
+ YbJA0BVDz4+2pwJnf+TsaYQN9p5UspH+9FjgviK6Ff2sBhxhWxr1u9VqbmSZgd8iDshioqnpZSk
+ knlCXGRfmBaVpnGEvapIZt1DaKoy1y8WXOkkog1oGI99H7b8A63w5b7guHh3MFSYyUS5UZ4SqLj
+ ipP0YjTt2OXQ9RW3RsI4j9Ox1+H/ZWDC7aqhYrrHaagQz30ItIY+GP+ypE2FortMD8RF2mjDW40
+ Qe/cSYu+h+OdtCTAzxPt6YXl0ScQJZQFBvVKFl1xUpRZIcYNn8O3rKQrfWf0urMe2CfnjVg/pUd
+ Gf+vZyz/JzKefVsIQx87wGRlWQ7FSw59KvltQKIVdd4xHS18FkbcbEBAOoTGA6xy+G7odMymw2S
+ 2NeDG2EZNTdY0ijBtiPdpWshUvcr4ONJdBygsxd8xrPOrPnXL+Ru6ke61RIWhcz/ghK4946d1/L
+ cqyOxUYYSI0co6e1oavZn6xMFIUqcV85bTgvztj29eAqqRzahzCDiEA+uhkAkFc4xm0LeHnvkTt
+ 0N/gngiw8RR9MeS1gR4F40s/o4oo
+X-Received: by 2002:a05:600c:4584:b0:4a7:c366:d791 with SMTP id
+ 5b1f17b1804b1-4bb887e266amr653872255e9.1.1796046980374; 
+ Mon, 30 Nov 2026 05:56:20 -0800 (PST)
+Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bb905f1489sm636455825e9.0.2026.11.30.05.56.18
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 30 Nov 2026 05:56:18 -0800 (PST)
+Received: from draig (localhost [IPv6:::1])
+ by draig.lan (Postfix) with ESMTP id 575DD5F88E;
+ Mon, 30 Nov 2026 13:56:17 +0000 (GMT)
+From: =?utf-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
+To: Peter Maydell <peter.maydell@linaro.org>
+Cc: Frank Mehnert <frank.mehnert@gmail.com>,  qemu-devel@nongnu.org,
+ qemu-arm@nongnu.org,  Frank Mehnert <frank.mehnert@kernkonzept.com>,
+ Richard Henderson <richard.henderson@linaro.org>
+Subject: Re: [PATCH for-11.2 v2 1/2] target/arm: set the event register on a
+ failed store-exclusive
+In-Reply-To: <CAFEAcA9hm7zA3cL-VBDevT5B6bhwOK18RgjDCnWfE3047mwzrQ@mail.gmail.com>
+ (Peter Maydell's message of "Mon, 30 Nov 2026 10:10:06 +0000")
+References: <20261126143258.1056688-1-frank.mehnert@kernkonzept.com>
+ <20261126143258.1056688-2-frank.mehnert@kernkonzept.com>
+ <CAFEAcA9hm7zA3cL-VBDevT5B6bhwOK18RgjDCnWfE3047mwzrQ@mail.gmail.com>
+User-Agent: mu4e 1.14.5-pre2; emacs 30.1
+Date: Mon, 30 Nov 2026 13:56:17 +0000
+Message-ID: <875wxe5sou.fsf@draig.linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261130-fix-virtio-console-port-name-v1-1-9a48f86aebc6@linaro.org>
- <DN8KZQZL4RB1.21IXQFUG3RC98@redhat.com>
- <CAAjaMXab+8HEAsVA2TuNrUs72EaPykQJxCW7TC3j750Ohh-j3w@mail.gmail.com>
-In-Reply-To: <CAAjaMXab+8HEAsVA2TuNrUs72EaPykQJxCW7TC3j750Ohh-j3w@mail.gmail.com>
-From: Peter Maydell <peter.maydell@linaro.org>
-Date: Mon, 30 Nov 2026 13:45:19 +0000
-X-Gm-Features: Aa3M54qVsQaIhEwGsGw7721wZmNOdsSqtglaNPYSfiEYLqosnVBZ0eY6wfTe6IU
-Message-ID: <CAFEAcA-04FT6n=zTxz4fK63aOZeXWjHhw-C8+DVkKhZcNXpZXA@mail.gmail.com>
-Subject: Re: [PATCH] virtio-console: skip NUL terminator in port name
-To: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
-Cc: Tommaso Califano <tcalifano@redhat.com>, qemu-devel@nongnu.org,
- qemu-stable@nongnu.org, 
- Laurent Vivier <lvivier@redhat.com>, Amit Shah <amit@kernel.org>, 
- "Michael S. Tsirkin" <mst@redhat.com>,
- qemu-devel-bounces+tcalifano=redhat.com@nongnu.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1133;
- envelope-from=peter.maydell@linaro.org; helo=mail-yw1-x1133.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::32f;
+ envelope-from=alex.bennee@linaro.org; helo=mail-wm1-x32f.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -122,40 +109,123 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 30 Nov 2026 at 13:41, Manos Pitsidianakis
-<manos.pitsidianakis@linaro.org> wrote:
+Peter Maydell <peter.maydell@linaro.org> writes:
+
+> On Thu, 26 Nov 2026 at 14:33, Frank Mehnert <frank.mehnert@gmail.com> wro=
+te:
+>>
+>> Since WFE may sleep on A-profile, a WFE executed outside an exclusive
+>> region halts the vCPU until an event arrives. Lock code commonly
+>> branches back to WFE after a failed store-exclusive, for example:
+>>
+>>   1: wfe
+>>      ldaxr  w1, [x0]
+>>      cbnz   w1, 1b
+>>      stxr   w2, w3, [x0]
+>>      cbnz   w2, 1b
+>>
+>> The store-exclusive clears exclusive_addr, so the following WFE sleeps.
+>> On hardware, the store by another PE that made the store-exclusive fail
+>> cleared the global monitor of this PE, and clearing the global monitor
+>> sets the Event Register (Arm ARM D1.6.1, R_XRZRK). The WFE then
+>> completes immediately. QEMU does not model this, so with interrupts
+>> masked and no event stream the vCPU sleeps until another PE executes
+>> SEV, which such lock code never does.
+>>
+>> Set the Event Register when a store-exclusive fails, in both the
+>> AArch64 and the AArch32 translator. A failure for another reason causes
+>> a spurious wakeup, which the architecture permits.
+>>
+>> Fixes: 01b223f895a7 ("target/arm: enable WFE sleeping for A-profile")
+>> Resolves: https://gitlab.com/qemu-project/qemu/-/issues/4938
+>> Reviewed-by: Alex Benn=C3=A9e <alex.bennee@linaro.org>
+>> Signed-off-by: Frank Mehnert <frank.mehnert@kernkonzept.com>
+>> ---
+>>  target/arm/tcg/translate-a64.c | 7 ++++++-
+>>  target/arm/tcg/translate.c     | 7 ++++++-
+>>  2 files changed, 12 insertions(+), 2 deletions(-)
+>>
+>> diff --git a/target/arm/tcg/translate-a64.c b/target/arm/tcg/translate-a=
+64.c
+>> index 49472f7d97..45f3b3df03 100644
+>> --- a/target/arm/tcg/translate-a64.c
+>> +++ b/target/arm/tcg/translate-a64.c
+>> @@ -3531,10 +3531,15 @@ static void gen_store_exclusive(DisasContext *s,=
+ int rd, int rt, int rt2,
+>>          tcg_gen_setcond_i64(TCG_COND_NE, tmp, tmp, cpu_exclusive_val);
+>>      }
+>>      tcg_gen_mov_i64(cpu_reg(s, rd), tmp);
+>> -    tcg_gen_br(done_label);
+>> +    tcg_gen_brcondi_i64(TCG_COND_EQ, tmp, 0, done_label);
+>>
+>>      gen_set_label(fail_label);
+>>      tcg_gen_movi_i64(cpu_reg(s, rd), 1);
+>> +    /*
+>> +     * A failing store-exclusive means the global monitor was cleared, =
+which
+>> +     * generates a WFE wakeup event.
+>> +     */
 >
-> On Mon, Nov 30, 2026 at 3:31=E2=80=AFPM Tommaso Califano <tcalifano@redha=
-t.com> wrote:
-
-> > > VIRTIO spec says:
-> > >
-> > >    VIRTIO_CONSOLE_PORT_NAME (7)
-> > >
-> > >       Sent by the device to give a tag to the port. This control comm=
-and is immediately followed by the UTF-8 name of the port for identificatio=
-n within the guest (without a NUL terminator).
-> >
-> > Please wrap the paragraph, lines should not be longer than 76
-> > characters.
+> We might add "Architecturally the wakeup event should have happened when
+> the store by the other CPU happened, but we do it here."
 >
-> checkpatch did not complain, so I see no reason to send a v2 just for
-> this. Thanks though!
+>> +    gen_event_reg();
+>>      gen_set_label(done_label);
+>>      tcg_gen_movi_i64(cpu_exclusive_addr, -1);
+>
+> The architecture permits the global monitor to be cleared when a
+> StoreExcl() succeeds as well as when it fails. Given that gen_event_reg()
+> is just a byte-store, we could also unconditionally do it after the
+> done_label, to avoid the branching around. Not sure which is
+> preferable.
 
-Checkpatch doesn't complain about lots of things that are standard
-QEMU style requirements. Commit messages definitely should be wrapped
-(except for special cases like "this is a URL" or "this is verbatim
-output" where wrapping would mangle things).
+Isn't the global monitor subtly different from the per-vcpu event
+register in this case as we are modelling the effect of it being cleared
+without properly modelling the actual global monitor itself? Or does our
+messing with cpu_exclusive_addr count?
 
-It's the kind of thing that can be fixed up by the applier, of course.
+However making the store occur always still passes the test case so I
+don't have any objection if this is easier.
 
-thanks
--- PMM
+>
+>>  }
+>> diff --git a/target/arm/tcg/translate.c b/target/arm/tcg/translate.c
+>> index 442c34ce84..2eef2ceef2 100644
+>> --- a/target/arm/tcg/translate.c
+>> +++ b/target/arm/tcg/translate.c
+>> @@ -2137,10 +2137,15 @@ static void gen_store_exclusive(DisasContext *s,=
+ int rd, int rt, int rt2,
+>>          tcg_gen_setcond_i32(TCG_COND_NE, t0, t0, t2);
+>>      }
+>>      tcg_gen_mov_i32(cpu_R[rd], t0);
+>> -    tcg_gen_br(done_label);
+>> +    tcg_gen_brcondi_i32(TCG_COND_EQ, t0, 0, done_label);
+>>
+>>      gen_set_label(fail_label);
+>>      tcg_gen_movi_i32(cpu_R[rd], 1);
+>> +    /*
+>> +     * A failing store-exclusive means the global monitor was cleared, =
+which
+>> +     * generates a WFE wakeup event.
+>> +     */
+>> +    gen_event_reg();
+>>      gen_set_label(done_label);
+>>      tcg_gen_movi_i64(cpu_exclusive_addr, -1);
+>>  }
+>> --
+>> 2.55.0
+>
+> -- PMM
+
+--=20
+Alex Benn=C3=A9e
+Virtualisation Tech Lead @ Linaro
 
