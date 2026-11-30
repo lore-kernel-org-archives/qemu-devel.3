@@ -1,142 +1,143 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B8AC606A69A
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 09:52:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBF27606A682
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 09:55:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=OtS7/N1R
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=tio8VIe5
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xXy32-0002Fl-0c; Mon, 30 Nov 2026 04:51:48 -0500
+	id 1xXy6Q-0004Ck-Ey; Mon, 30 Nov 2026 04:55:18 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <Honglei1.Huang@amd.com>)
- id 1xXy2z-0002DJ-7W
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 04:51:45 -0500
-Received: from mail-southcentralusazlp170130001.outbound.protection.outlook.com
- ([2a01:111:f403:c10c::1] helo=SA9PR02CU001.outbound.protection.outlook.com)
+ id 1xXy6M-0004CH-JH
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 04:55:14 -0500
+Received: from mail-westusazon11012038.outbound.protection.outlook.com
+ ([52.101.43.38] helo=SJ2PR03CU001.outbound.protection.outlook.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <Honglei1.Huang@amd.com>)
- id 1xXy2x-0002YA-3b
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 04:51:44 -0500
+ id 1xXy6K-0001Am-AI
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 04:55:14 -0500
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=WWcZO655we/miama+bKH4gznycS0wiyvZUqy3KDjwuC8WYTSAJ4yEzvM17ANilKocCcWBl9YMUdMHHHvvUHb4wYLCJq8eA1B22+9cCY4q6PAKvYJMGTpkgnYAQuKvW8Fc9IXg5xfMmLkMdL6eS7FGH+n5a3fNOrr1wEAxPtuIOgtQf3i5beie1qac6M2T/XNvuwJrYtL2vf8PWIF63XzBPi/0HPRuMlPyQX4LtVxB5YPA/PPEwfOZe9i2MKuEobP/c0zdow1BaDzcuJUbgcnKp/z0WP9Sv9OLbxsWYegoIiv0LQH8DXdp0PAi4h+75d0HW0OjudUFJer3tCeSdTBww==
+ b=qS4TwOEAPCNqGCp2MRNNvPHaQ4s/6nSvi7dCZbRJt7TskIw0N7xNkDjoulf/Pd/o5FCNXv2cA3Fl3klBhfPKgxzXzgySV8na9In7RC4TbrjPPdyvAZPwn0/yiqSEADqJCLnvIQyH8eu5zaVggiYcPnCyNXuN0DtQyjLDPGwygGHwS34S6eh1iBQuZdrygEvGnCWs8sRXwglw6sYKsg0YcNQ077QDvrcMsjAdwdZ2xrBIrTyqK1anLSr2jPpIi1cUhft9EITXrZQgcWmWIH4n2T+YVDcW5RBM/MTcHACO3VSt4QyBhCJBI7ac/ymLiJKMUsltttkAry6PuR5huf7UFQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=jHpPHkDSMZ4YLBlIIFstDw3Vh1IHHtv/cXFU5/6edew=;
- b=x4mFbiYDsqoG+HS5NsPL3WLYAo1p9cKljo5qzvN790MHSJ1NIosf6UWJjZsVaPsmHynn2I8J9UqpgN74d7wrSjWmOR0HRhwqK1njOH0an+zGGO0U/zxFc4YoXdQfRRxw0UNk6T8qOcNWh8lrdb+h4CH5NZCEAk/RQflcvz3JQxkFQB4dNKzGhGitxQS4df3v5uVkTcdRp7WN9xKGGzvWt0C688gUstCaCSS8VqGj8cEAAaBC04fy08zY0p4SofPiT5o61pcSgo/EyKqi6baIurnap3Mrwg9WTG3mt0emaz5s/Qsl3V6UsSC6M2mvA9Bwf/Rzdk8M3TIHUEBVVvE0/g==
+ bh=axWH6mfC26rS8PH4Aeje3ibGtAJB3wikzz/3gpqWO4E=;
+ b=T7yZIJEs4Wb6RPrSyCqQGyM4HZc2Wf9p2QkNI9bFzVFuzwDKiuH/JPQPnNfl3EoLxQF344TpfmJW5RHzl8E87TqEuotW2tPJniBB9rKQeQ/HACu9a7yTMMEmTtiCUQFDpEnZvqakjOQVnnDYM5Eb2tqMbZsP2tX/VNAwt0F2WEUWWHRqE1H1ah50oq/Y8pfEkMwJV5Jdks1HbDhfw9xbZjuaWDoz3JLAy4GBgz+t0mxELb5QJ4CxYxfTGJszgWA8or9cZ9E01ltVafr3ogpU0wWCqu69SpCqUK+TLf//JHWrwAX49h2PphpQrq/7Plz7PjDdXqE17q07mc17yaYktw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=jHpPHkDSMZ4YLBlIIFstDw3Vh1IHHtv/cXFU5/6edew=;
- b=OtS7/N1Re9AOUwUn5ii/yY9NYyuv0j/t3PJTWtcxvuTb5P6ByVGubAlLFHZzDxXjCK+w0CbQR/ARHPH/5ErWtQF3ZOXEBRFZImP/SdY76KzLK+rPf/iStw8VkmtuoQczVe79u9ZTfWO3Vno1dh/UhDOpIgrsRGQgNJ0UIc8oyvU=
+ bh=axWH6mfC26rS8PH4Aeje3ibGtAJB3wikzz/3gpqWO4E=;
+ b=tio8VIe5G7XtnGcAFvHQFNuZXzlf4yvI2ECNCXtBk8fROR0mIggZqEkuuOwINeQF0GQhQOPO3g58Ad5PsCZsd6Ducf+LiTsf2xhvBmBipKUn12t+rtSoASX2f4AkrJMdc92SsxObc6QfjC7IUgoXGXzwVJZNs2YvWxdfCnNAkSM=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=amd.com;
 Received: from CY8PR12MB7170.namprd12.prod.outlook.com (2603:10b6:930:5a::18)
- by SN7PR12MB7417.namprd12.prod.outlook.com (2603:10b6:806:2a4::18)
+ by MN0PR12MB6175.namprd12.prod.outlook.com (2603:10b6:208:3c4::19)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Mon, 30 Nov
- 2026 09:51:37 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 09:50:04 +0000
 Received: from CY8PR12MB7170.namprd12.prod.outlook.com
  ([fe80::7565:bdd3:383a:de5f]) by CY8PR12MB7170.namprd12.prod.outlook.com
  ([fe80::7565:bdd3:383a:de5f%3]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 09:51:37 +0000
-Message-ID: <fd7e6d98-668e-451c-acff-cb7fee84e37e@amd.com>
-Date: Mon, 30 Nov 2026 17:51:31 +0800
+ 09:50:04 +0000
+Message-ID: <4785211b-88ee-40c2-8c61-a90666612d0f@amd.com>
+Date: Mon, 30 Nov 2026 17:49:57 +0800
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v7 2/5] virtio-gpu: Add ROCm capability support
+Subject: Re: [RFC PATCH v7 5/5] virtio-gpu: advertise readonly blobs for ROCm
 To: Dmitry Osipenko <dmitry.osipenko@collabora.com>
 Cc: mst@redhat.com, cohuck@redhat.com, pbonzini@redhat.com,
  qemu-devel@nongnu.org, alex.bennee@linaro.org, odaki@rsg.ci.i.u-tokyo.ac.jp,
  Ray.Huang@amd.com
 References: <20261106082711.813336-1-honghuan@amd.com>
- <20261106082711.813336-3-honghuan@amd.com>
- <ae203d4a-691f-4cdf-bbe0-da1b2a28f823@collabora.com>
+ <20261106082711.813336-6-honghuan@amd.com>
+ <8aec6ee1-bde8-48a9-9332-89164b622133@collabora.com>
 Content-Language: en-US
 From: "Huang, Honglei" <honghuan@amd.com>
-In-Reply-To: <ae203d4a-691f-4cdf-bbe0-da1b2a28f823@collabora.com>
+In-Reply-To: <8aec6ee1-bde8-48a9-9332-89164b622133@collabora.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: SI2PR01CA0010.apcprd01.prod.exchangelabs.com
- (2603:1096:4:191::12) To CY8PR12MB7170.namprd12.prod.outlook.com
+X-ClientProxiedBy: SI2PR01CA0044.apcprd01.prod.exchangelabs.com
+ (2603:1096:4:193::8) To CY8PR12MB7170.namprd12.prod.outlook.com
  (2603:10b6:930:5a::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY8PR12MB7170:EE_|SN7PR12MB7417:EE_
-X-MS-Office365-Filtering-Correlation-Id: 15d752d6-fdc4-494e-1b35-08df4ec78691
+X-MS-TrafficTypeDiagnostic: CY8PR12MB7170:EE_|MN0PR12MB6175:EE_
+X-MS-Office365-Filtering-Correlation-Id: a844a5e6-4332-4946-bf41-08df4ec74ef9
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|23010399003|376014|366016|4143699003|6133799003|18002099003|22082099003|3023799007|11063799006|10067099003|5023799004|56012099006|261102123227099003|261021121427099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info: HOCC7ndAkryPrtEkmRD+n0qrFdGoSqHsbMTr6Av6Brt5g3paAqSPouMIoTTLTFH5IPl2LP4snueZcG4kqenB5caqDw2eA8s2ZvK8Q3Wvm2zFyyhFjB73zBz0a1C/OIkXmVfL4+j5l0Kff80Fi7ivdCYbl8A9FMpoA081ZSENw+xTE/cECUMyzc7hdL2o1hmqzIJYYh0vWFnhZuj5gu7f4L3EUl8yNRSVywr+GAuZ3Wt66q8b8MgB8EEwV+XKy0eibI0ZePdMt9TpNOi4Kz/CQfyJ89IEhQ7kn4OnPjWRqw/RHNu+v9Ql4sNBrVcEs8sP6jHD8t417Y6AlApmCsD8SbkM2YvzSo54uMLI6Ye+11Ac9b8C6Hm348txig+uHdU09+TnxwoBQiJFS3Ee1blsxyccllFhvNo5t9jf/ZZINUKskGFpGNWs1PwumPrNEq20IDU4/5lU8qmLrvqNr4QDc9mL55kDHfqxWwVSC9ETYgrbzW0I4fWO9KwEA9691Lt9VQdshHmFkQb1yCp1G1XsdbgGpn2R/SgEPPZfdG0pipG2xgXxTfR88oTuuCjsF8Ozck8L5JrdtKDEKmepJPSTbGzcLH1AfdWEvxLjV1NhiMGDeOaiqKuhDpfSq4bW8e3x+lPdZGE4II8xRy/HRetIpSx+GvJry3HYkt2lewFjlsQ=
+ ARA:13230040|376014|1800799024|366016|23010399003|5023799004|11063799006|4143699003|261009223027099003|18002099003|22082099003|3023799007|10067099003|56012099006|261102123227099003|261028144727099003|261026121527099003|261026140227099003|261021121427099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info: 6BrG/sG+BrT/NkK3l1rFjq/OwLHUdgUAUoqk307UXqUq+zyTkHzoPu+P25JltrEXejBCm4SD4gaN94qoqs5uGhEPacmUV8uPz1V3DeTa4o1p/9c2XnghHU/cOUcbgSaiTum9Q/nomTSd4JOt53umUqpDXrhB2+6GTHN4TVQW89KJDDHHakn2sgQ1Z7Wi5EqSJ3sThZcx2SNNJvouBaTIxXwvGLXXi0a+oL4vX3dQEwnaeqd8eEByY4wQPcGW4J6JbX1BunLAIP3dQhvTmp5taiPP+z7vsJY4mw6asjklJbmZvYZZvhilYQaBoSZE3emA+8l8B9l3RtJb+IiipPIErDFUHqBrs+MofXsgW1HbggmHq1O6q1kUvpaXve+EEs96mdfoaTLKxLIz3bpBxT+13/yPciPVxF2vebkRYJBwKnufq3WBEAV3XERSXDe/wQK9ULgvTZ29hnYbVsm4vcUSs8ecYhAJEuiCEC6k+mARNq/k3kixh+garMbZl4vz8oDp0Piyvl1OXIPrL8Y6o2Hckp4Rl4UAMDntSSjhD85oxdqaGLeXu6ZRwVJytkd+i9YsvTSHRmToB5uIO5UKvfnpk4jrYJsd4YAY4RsaCNPrlx1pWIWcH/ccY0/S1Rehvpyd2RhAkjntYEDezuYzuBfOxLD+ZrRZbrHhtqxcoAOVSsE=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:CY8PR12MB7170.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(23010399003)(376014)(366016)(4143699003)(6133799003)(18002099003)(22082099003)(3023799007)(11063799006)(10067099003)(5023799004)(56012099006)(261102123227099003)(261021121427099003)(261009223027099003);
+ SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(5023799004)(11063799006)(4143699003)(261009223027099003)(18002099003)(22082099003)(3023799007)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261022105027099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?VnRoNm1ZY2k2eVRqdGRhQ1Y1MThJRWMyS0hZWUdxUFZsNDR3QTFWZ2hwZ0lo?=
- =?utf-8?B?WEF2TXJlVE5aR3N0NytiOXlsWDNqa3BrWlppemVmTGIyU21zRTdDM1c2ZkpR?=
- =?utf-8?B?bXlYd2wxMm52UjRmckFJMjRJekJRcDlPRGEzWXV2L2tkcVM1R240c2xiS3B5?=
- =?utf-8?B?ZzZUeXJCN0NiKy80SDNNNkhQSmx1MUd2eFl6Tm5Wc2xscmdSc281d0NyYUNM?=
- =?utf-8?B?bS9haHF0bVBOUHRzdGtINStzNHUxQWo1cGFSazBXS2xkNytHaWZsL2p0SnA3?=
- =?utf-8?B?V3RHQ3pFWWZRa05uRElnQVV4Y2ErWEdlYmlmL0Y2QlN6VG01Z3U0Ui9DNC9w?=
- =?utf-8?B?dmFsUFRSSHh3WE92TXhGajdFNnJjcEFIV2FvQ0FzN3FBc0hNVFhReXFHSEZZ?=
- =?utf-8?B?TVZURG5GN2JPTjYrZUJHQkdzbWFNSURPbFppSzhWT3BIQi9pamNhdGptUjFr?=
- =?utf-8?B?N0tycXFrcVFRZU13RFdpVHNqTFU1OHA3a1ByV2M4ZEhnSHFHcDN6YlNYNS9L?=
- =?utf-8?B?QlhSZXVUTDE0K0c0V0RUMHdvVDgrdm5hQ1BCSVdnY1pVQTQzSnJaWmM5ZUZC?=
- =?utf-8?B?c3lzUnl5T09lRG5oSk5SRWRESkgrVW1SYWovUnJxQWRsdE5iSFVXYmplMDN6?=
- =?utf-8?B?ZDdXZWN3bVdHTWlMcmdLKzVxellJQjFJUHZLbmNHOTN1UGdleHJCR2FseFUr?=
- =?utf-8?B?aUxHdWxJM2dsU1JZSWRPVG5zRDRUNUxQeFRMc2RDWFBKbGFMU2RDMERCRUNV?=
- =?utf-8?B?bkNXRnBDMDdDd2sxN2ZHUkxLOUVSN3o3WkM2S1hWa1M5N1FqVE9jL1NXTFZB?=
- =?utf-8?B?UFVXbytXYlRRT2ZyMnR0eWVTOXpUaXpnVEFLOWxBV3p4VE9pMlJDSzA5MU4x?=
- =?utf-8?B?SUNoUXRKbUlmS3ZUN0VuNjZUVWFaNkZqdE5GVWYyMEM2ZU1uN3JqUERhb0li?=
- =?utf-8?B?MnNXZ2MzdmFmYVV6ZVhseitibThRRE1JL250UkEwWS85SWtYL1F2SExnVVEy?=
- =?utf-8?B?M3dDWEdSQ3k1MktWTkI1THhFYllKM0Yzbm1TbWtJWnoyNVJkOWErWkNHbFlW?=
- =?utf-8?B?VHJhbmJweG1YcHIrMVN0MGFyVnRhZEM0TWpad0pTNVZLb05qQkFFUkJYNGZx?=
- =?utf-8?B?RFBVVythTHQ1eVR2RGR4elh0UDJ6Y1QrdWhPbHhVU2UrdTh3VlVNWkxWRjhj?=
- =?utf-8?B?OUprMFhaU3YxUExMczIwd2VPdE9maTRVcHFMS2lHNWNwRzd3ZnQ2eFp1WDB5?=
- =?utf-8?B?cXRpcEdrRHQvaTRtNURLUmFwaWNNTFhBOXJIcS9BRDMvUGlGdXAvMnVsSnJi?=
- =?utf-8?B?MmtiQ2trekxmeHkzTWpVUzQwZnh5RkVLSW5PQnpnTzlaRWVkTFNCbFVuTWhZ?=
- =?utf-8?B?WG9PSHRDZ0Zpanozenh1a2R3NEMvYjZHV2I1RTRKRzlEbFM1b0twYzNDWitL?=
- =?utf-8?B?czkxM1JqdmoyWGFsNHVtWGV0V1QyYUtDWkoyTVBudlJRM0U2MVB6alRZY2E4?=
- =?utf-8?B?RXpVYUtqRzdpaGtycCttdzlTYjJmdjVza0UwYTY1TmIvMGlBN05zRHBKdm5q?=
- =?utf-8?B?OWtMVDRrajltKzRuaEdEdHZ0MjhzbTdKS3B1VFpST3B4eGRXUnBJeHJFN0Yz?=
- =?utf-8?B?NzhoUXN6YnpKVE1WaDdRVkRPSU8vWkUzc29MOEc5OWVIbVQyZTN6dE5EV2dI?=
- =?utf-8?B?dTdGRWl1NU5lQi9yUWJMT240cjRsSDJEMDZvdHpYY3F4cEFSaWc2OWFqTklq?=
- =?utf-8?B?SlN2RzhKRWpRR1BURDhhVFJXcHVkV1p0OWJUVzN1bkZQZnRWWVQ5NXAvc3la?=
- =?utf-8?B?bkUwZ0JhVFZMQk9nY3pVQVhKS2Zpb0NrdDNqNVlrSkluMzRnMitNWlNHTk9s?=
- =?utf-8?B?MEF2Y2QwcjdqV2dkcVZVMCtvTkZTSTkwZk05dm1SODE3SHN2RFE2eWFmeWhl?=
- =?utf-8?B?dWR1Z3daZG9hdytRbDNnSEd1MWkwenhIeFEvbDhldzRsQkk3eXd2V0JnVmpQ?=
- =?utf-8?B?OStScGVWZS95NmxvcEZDQ2w0M2VscXBTV3Z3TUFFN25TUWFZV1QrOHFSWGJy?=
- =?utf-8?B?NFFlMVFuaFBhMEdkOXU1cFM0ZElES1hDdmFNOVVBNGhiaHZwZWRUSWpia000?=
- =?utf-8?B?U043NHZKdlBodXFFTldHSXZGU3RuSksyekw3NG5ySmFIL0xRTmduTWhvbitQ?=
- =?utf-8?B?TXFiWXNyb1N6SmtSVUhLMW4rMzh2Zkhja0E0VDFkS09CanVyQ1dUVzJEc3B0?=
- =?utf-8?B?VXZua29yYlFBTUltK3FCZFBqTXRvVDhBd1ZJa05WcnVMTWdQdU0weGRORFhW?=
- =?utf-8?Q?leyG8nM5MzRHPIlZ0R?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?TnJmYjFIU3dPR1Z4VTZCQTFXNU9VWGVPc2tYZ3pRODdKa0p6NVozRDBqOGpH?=
+ =?utf-8?B?d3REeVNsbG4vSGpidG5iQXdBM1g2M05XalRiNFhST2lYSnRiUkR2TE5WMXp0?=
+ =?utf-8?B?S0VFRkxWcTNrYTRDSG1yd0xOYWVGOG9Ia1ZYbjEzaWhoKzI1QlYyY251SWQ4?=
+ =?utf-8?B?b3N1T1ZWM3NwbUJMYzVqR09CR2RLSE9KWnlVUzc1azVvTnNFb3NWSk5vdXZX?=
+ =?utf-8?B?R1pTRzdMSTliL1dFR3RrdjVBdURKaE5JbjJFa21xT0Nqb0huQ2V4WVArZGlK?=
+ =?utf-8?B?SDFIS0Zzc2U5TXhsWGxybUlyZTRhVG0xU091d3k0T0RUSU9uSzRYRFJmdGdW?=
+ =?utf-8?B?NGp4cm5BVC94NjVWa0ovTGJMbXM0ZkhPaUVSUTA0d1ZaYk85M04vVEJUcjI2?=
+ =?utf-8?B?R3F1Vk1nUGd0RkV5eHJpU2xkU1BJcjVWdlk4R3ZDUGJNRFhKRnROUk91d29Y?=
+ =?utf-8?B?b0Jld2NTUTc4TlVWcUtTQjdwbkwwbkhydUVXdFlLclFsck84OWFvc2YybHI2?=
+ =?utf-8?B?SWNPM1FiTnkxQ3JHNXNJbXdNaU9BTS8rTUdXOTNHdCtKeHh6RFc3SmhMWEFL?=
+ =?utf-8?B?aHdRM3gxL1VTV0tVWVFGYW9vc2RMRnE0TG50NGl5RkZSVXFHZVA2RHNrUkp1?=
+ =?utf-8?B?WDN0N0EyOGRORjJiMWRsRStDcWFwTlhkc1VVbCt6MmpKMGFuR1oydHZoT3lR?=
+ =?utf-8?B?UkEwdDdCbzlLYXF2ak1pY2UxbTRVMzNRKzVublhsd1ZtZk5FbSt2TTM4NXkw?=
+ =?utf-8?B?N0FqZGNTTmcrOW9JQWRzbStZekNlN2hKYitnR1VtNkpraWkxNERwQUlVTGNC?=
+ =?utf-8?B?MERjSkpxaXZNQStPVlZtTjM4bzRNNVcvOUl4ZDRzN2MyemVZaWhUV0N1QlNa?=
+ =?utf-8?B?VkR1QUFiYWdEMnNtSkJ3VDNLZ2ZLd1VKanYwUUJUUDIvZHgwS3R6TS9EUWtW?=
+ =?utf-8?B?RGtjMjM1bFVjZFNTMWhNRnphdlBTY3RyN01pL1FNcFdVcTN4Z1gzZDhFN0lQ?=
+ =?utf-8?B?TG5qLytWM1FzQUdzOE9iWGRMUkxGYjNsRVV5dFNQT1NCNjZuK2JKZEtxdExm?=
+ =?utf-8?B?Z3E4MDNaUjVCTGFOazZKclZydXFXWEtIZnFrelRwam9FT3BiTHhxaU95SmRW?=
+ =?utf-8?B?VGpCWGRtN1hxbUo3bGhpK2tJNnZKUU1YWlgrUXVmamIyNGZaMlc4a3d4V0ts?=
+ =?utf-8?B?V1BFVkh5VExabkFZdHMraEFKK2lDUUV1TnRucXY0YTYwampZbzhpS2c5cnJU?=
+ =?utf-8?B?L2JOU1JNdUlrU01xYWlEcmd1a01OTXN1K2c1dGJoZDhqa1RkYmNjMFdWUVFI?=
+ =?utf-8?B?L0YxZzU1V3RLOHdzVnlmbjljMEdnM3FTVGdSNUV3L0w1NHFSaXBibk02TXdv?=
+ =?utf-8?B?M3FqLytZMC9BK3hVV05CWmVROC8vMVZ2SHQ0NnBVYXdWLytSTlVMb1hSdTd6?=
+ =?utf-8?B?bC9HMVhtZGtYVmNoUGU4V2hydjd6TUVDR093czdSNU90STJ5czBzaWhhS2x1?=
+ =?utf-8?B?SWVOc3hOS3d0THNkR1k5blU2YVVGNklzT3AzRnU3VDNLUm1kK05hVTFmN0oy?=
+ =?utf-8?B?Um9kR0cwU0Y0ZTZDc0FSTmlGVm1RN2ZqaDVIdU9laHJwYUxpdXBSbjMxVGlO?=
+ =?utf-8?B?NFVDa1ZUeFRWcU5hdmlkUEhXeUllVlFTaEs0OTgvd0lDT1F2VmdEUVhDT2lk?=
+ =?utf-8?B?dDI0eXhZWHhsT1pOcTJYNGZUb0o4MjRNVlJGbVdWS0VtVE5LQ1Y2QWdRT3NK?=
+ =?utf-8?B?ekk3WW5TM0JKakgybWJaYkUwa01Ic3FQOWllb1JZYjd0SVJrRmNLak1lVE9N?=
+ =?utf-8?B?NjZQdkF2dzE2LzlsSk9yZU1yaERmMmtmOFM1eVExQVdWWERFbDRQT1Y4aHdW?=
+ =?utf-8?B?OWFOMkxBV0FHenBlZ0hkZkp6ZXE0RjVnMmhQb3Ftd1B6S2w0eFQ4VXhoaTdl?=
+ =?utf-8?B?S0NVOGdWRjZBVFRPa0JUUzQ5ejVoQWk2R1RwUE94Z09PVWQrS3FTa1Jsc1U1?=
+ =?utf-8?B?ekNlTVZBNWsxMUtzN3ZMSUNUbDVVRVIvUnYwTmRhRFFXYkttbis3Z1IrRzk0?=
+ =?utf-8?B?b3Znc0gyZlFkaEVUTlUrcWVCbFBPRzR2S09CeE11Y092ZWIxMW1KZ1p2dEd6?=
+ =?utf-8?B?Sk41dmp1ZjR4akVIcGFPaW1kTUF3RjREbXZGblltOUplNC9RdlFMN2c3UzZD?=
+ =?utf-8?B?ZmM4U2M2N0x0M1oyTDNzakY0WWF5aGJKZThUUlFXMWtLdnYwR05CczY5ZXNo?=
+ =?utf-8?B?RWE0U1hpYVh4cE40NDNMbml3ald2RUtKc2JvMjRHVDZRcXBVdXRON2E4U1Zj?=
+ =?utf-8?Q?k+L3KK1Aqa/azLtozx?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 15d752d6-fdc4-494e-1b35-08df4ec78691
+X-MS-Exchange-CrossTenant-Network-Message-Id: a844a5e6-4332-4946-bf41-08df4ec74ef9
 X-MS-Exchange-CrossTenant-AuthSource: CY8PR12MB7170.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 09:51:37.6013 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 09:50:04.3573 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ucc/O48KUuFGDPm0oKI8TynWxBKQ2Ed99fHtPmp2AzSMqQh3lngUNJ+6EX7g7/xl72GNKCedkXBgJy30GD8+Cw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB7417
-Received-SPF: pass client-ip=2a01:111:f403:c10c::1;
+X-MS-Exchange-CrossTenant-UserPrincipalName: yxQF1Ne9/8bHces81HAhQcg/1LnzI+QJZVHJjkjHD7iCLD8pRYghzDzZWc495pA2r4dwH81R/dG8b83uIMjo7A==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB6175
+Received-SPF: permerror client-ip=52.101.43.38;
  envelope-from=Honglei1.Huang@amd.com;
- helo=SA9PR02CU001.outbound.protection.outlook.com
+ helo=SJ2PR03CU001.outbound.protection.outlook.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=0.001, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -158,102 +159,86 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 
 
-On 11/27/2026 10:18 PM, Dmitry Osipenko wrote:
+On 11/27/2026 10:07 PM, Dmitry Osipenko wrote:
 > On 11/6/26 11:27, Honglei Huang wrote:
->> Add support for ROCm (Radeon Open Compute) capability in virtio-gpu.
->> This enables GPU compute workloads using AMD's ROCm platform through the
->> virtio-gpu interface.
->>
->> Changes include:
->> - Add "rocm" property to virtio-gpu-gl device
->> - Define VIRTIO_GPU_FLAG_ROCM_ENABLED flag
->> - Enable VIRGL_RENDERER_USE_ROCM flag when ROCm is enabled
->> - Add virtio_gpu_rocm_enabled() helper macro
->>
->> This allows guests to detect and utilize ROCm capabilities through the
->> virtio-gpu device when the feature is enabled.
+>> Mark readonly blobs available when the ROCm capset is present, and
+>> advertise the feature only for ROCm devices with blob support enabled.
+>> Treat readonly registration support as part of the paired ROCm backend.
 >>
 >> Signed-off-by: Honglei Huang <honghuan@amd.com>
 >> ---
->>   hw/display/virtio-gpu-gl.c     |  2 ++
->>   hw/display/virtio-gpu-virgl.c  | 17 +++++++++++++++++
->>   include/hw/virtio/virtio-gpu.h |  3 +++
->>   3 files changed, 22 insertions(+)
+>>   hw/display/virtio-gpu-base.c   | 4 ++++
+>>   hw/display/virtio-gpu-virgl.c  | 3 +++
+>>   include/hw/virtio/virtio-gpu.h | 3 +++
+>>   3 files changed, 10 insertions(+)
 >>
->> diff --git a/hw/display/virtio-gpu-gl.c b/hw/display/virtio-gpu-gl.c
->> index 2b7a41c4664..d1f11a5bb92 100644
->> --- a/hw/display/virtio-gpu-gl.c
->> +++ b/hw/display/virtio-gpu-gl.c
->> @@ -170,6 +170,8 @@ static const Property virtio_gpu_gl_properties[] = {
->>                       VIRTIO_GPU_FLAG_VENUS_ENABLED, false),
->>       DEFINE_PROP_BIT("drm_native_context", VirtIOGPU, 
->> parent_obj.conf.flags,
->>                       VIRTIO_GPU_FLAG_DRM_ENABLED, false),
->> +    DEFINE_PROP_BIT("rocm", VirtIOGPU, parent_obj.conf.flags,
->> +                    VIRTIO_GPU_FLAG_ROCM_ENABLED, false),
->>   };
->>   static void virtio_gpu_gl_device_unrealize(DeviceState *qdev)
+>> diff --git a/hw/display/virtio-gpu-base.c b/hw/display/virtio-gpu-base.c
+>> index 270fbaae102..b6333e67c0f 100644
+>> --- a/hw/display/virtio-gpu-base.c
+>> +++ b/hw/display/virtio-gpu-base.c
+>> @@ -269,6 +269,10 @@ virtio_gpu_base_get_features(VirtIODevice *vdev, 
+>> uint64_t features,
+>>       }
+>>       if (virtio_gpu_blob_enabled(g->conf)) {
+>>           features |= (1 << VIRTIO_GPU_F_RESOURCE_BLOB);
+>> +        if (virtio_gpu_rocm_enabled(g->conf) &&
+>> +            virtio_gpu_blob_readonly_enabled(g->conf)) {
+>> +            features |= (1 << VIRTIO_GPU_F_BLOB_READONLY);
+>> +        }
+>>       }
+>>       if (virtio_gpu_context_init_enabled(g->conf)) {
+>>           features |= (1 << VIRTIO_GPU_F_CONTEXT_INIT);
 >> diff --git a/hw/display/virtio-gpu-virgl.c b/hw/display/virtio-gpu- 
 >> virgl.c
->> index f71f287d948..f3512337d05 100644
+>> index f3512337d05..87ee7ac57c4 100644
 >> --- a/hw/display/virtio-gpu-virgl.c
 >> +++ b/hw/display/virtio-gpu-virgl.c
->> @@ -1514,6 +1514,14 @@ static int virtio_gpu_virgl_init(VirtIOGPU *g)
->>               return -EINVAL;
->>           }
->>       }
->> +    if (virtio_gpu_rocm_enabled(g->parent_obj.conf)) {
->> +#ifdef VIRGL_RENDERER_USE_ROCM
->> +        flags |= VIRGL_RENDERER_USE_ROCM;
->> +#else
->> +        error_report("rocm requires a ROCm-enabled virglrenderer");
->> +        return -EINVAL;
->> +#endif
->> +    }
->>   #endif
->>       ret = virgl_renderer_init(g, flags, &virtio_gpu_3d_cbs);
->> @@ -1615,5 +1623,14 @@ GArray *virtio_gpu_virgl_get_capsets(VirtIOGPU *g)
->>           }
->>       }
->> +    if (virtio_gpu_rocm_enabled(g->parent_obj.conf)) {
->> +        virgl_renderer_get_cap_set(VIRTIO_GPU_CAPSET_ROCM,
->> +                                   &capset_max_ver,
->> +                                   &capset_max_size);
->> +        if (capset_max_size) {
->> +            virtio_gpu_virgl_add_capset(capset_ids, 
+>> @@ -1593,6 +1593,7 @@ GArray *virtio_gpu_virgl_get_capsets(VirtIOGPU *g)
+>>       uint32_t capset_max_ver, capset_max_size;
+>>       GArray *capset_ids;
+>> +    g->parent_obj.conf.flags &= ~(1 << 
+>> VIRTIO_GPU_FLAG_BLOB_READONLY_ENABLED);
+>>       capset_ids = g_array_new(false, false, sizeof(uint32_t));
+>>       /* VIRGL is always supported. */
+>> @@ -1629,6 +1630,8 @@ GArray *virtio_gpu_virgl_get_capsets(VirtIOGPU *g)
+>>                                      &capset_max_size);
+>>           if (capset_max_size) {
+>>               virtio_gpu_virgl_add_capset(capset_ids, 
 >> VIRTIO_GPU_CAPSET_ROCM);
->> +        }
->> +    }
->> +
->>       return capset_ids;
->>   }
+>> +            g->parent_obj.conf.flags |=
+>> +                1 << VIRTIO_GPU_FLAG_BLOB_READONLY_ENABLED;
+>>           }
+>>       }
 >> diff --git a/include/hw/virtio/virtio-gpu.h b/include/hw/virtio/ 
 >> virtio-gpu.h
->> index 631dfc63a4d..3c5119ce0e4 100644
+>> index 3c5119ce0e4..dacf70b41a6 100644
 >> --- a/include/hw/virtio/virtio-gpu.h
 >> +++ b/include/hw/virtio/virtio-gpu.h
->> @@ -112,6 +112,7 @@ enum virtio_gpu_base_conf_flags {
->>       VIRTIO_GPU_FLAG_VENUS_ENABLED,
+>> @@ -113,6 +113,7 @@ enum virtio_gpu_base_conf_flags {
 >>       VIRTIO_GPU_FLAG_RESOURCE_UUID_ENABLED,
 >>       VIRTIO_GPU_FLAG_DRM_ENABLED,
->> +    VIRTIO_GPU_FLAG_ROCM_ENABLED,
+>>       VIRTIO_GPU_FLAG_ROCM_ENABLED,
+>> +    VIRTIO_GPU_FLAG_BLOB_READONLY_ENABLED,
 >>   };
 >>   #define virtio_gpu_virgl_enabled(_cfg) \
->> @@ -136,6 +137,8 @@ enum virtio_gpu_base_conf_flags {
->>       (_cfg.flags & (1 << VIRTIO_GPU_FLAG_VENUS_ENABLED))
->>   #define virtio_gpu_drm_enabled(_cfg) \
+>> @@ -139,6 +140,8 @@ enum virtio_gpu_base_conf_flags {
 >>       (_cfg.flags & (1 << VIRTIO_GPU_FLAG_DRM_ENABLED))
->> +#define virtio_gpu_rocm_enabled(_cfg) \
->> +    (_cfg.flags & (1 << VIRTIO_GPU_FLAG_ROCM_ENABLED))
+>>   #define virtio_gpu_rocm_enabled(_cfg) \
+>>       (_cfg.flags & (1 << VIRTIO_GPU_FLAG_ROCM_ENABLED))
+>> +#define virtio_gpu_blob_readonly_enabled(_cfg) \
+>> +    (_cfg.flags & (1 << VIRTIO_GPU_FLAG_BLOB_READONLY_ENABLED))
 >>   struct virtio_gpu_base_conf {
 >>       uint32_t max_outputs;
 > 
-> Reviewed-by: Dmitry Osipenko <dmitry.osipenko@collabora.com>
+> The RO flag is generic, it shouldn't be made specific to ROCm and should 
+> always present. Should be up to a context type how to handle this flag, 
+> AFAICT. Any reason it shouldn't be generic?
 
-Really thanks for the review, will send the next version soon.
+Got it will change it to generic, change it to always present.
 
 Regards,
 Honglei
+
 
 
 > 
