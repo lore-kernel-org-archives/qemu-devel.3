@@ -1,116 +1,94 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBC44606A31A
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 22:48:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1005D606A32C
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 22:51:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=Q92lL3xu;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=wfraENz1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=prt11nVb
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYA9n-0006fR-Qa; Mon, 30 Nov 2026 17:47:35 -0500
+	id 1xYACq-0008B5-CT; Mon, 30 Nov 2026 17:50:44 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <alex@shazbot.org>) id 1xYA9j-0006ey-G4
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 17:47:32 -0500
-Received: from fout-b3-smtp.messagingengine.com ([202.12.124.146])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <alex@shazbot.org>) id 1xYA9g-0003Zw-M1
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 17:47:31 -0500
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
- by mailfout.stl.internal (Postfix) with ESMTP id 8E66C1D00522
- for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 17:47:27 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
- by phl-compute-05.internal (MEProxy); Mon, 30 Nov 2026 17:47:27 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
- cc:cc:content-transfer-encoding:content-type:content-type:date
- :date:from:from:in-reply-to:in-reply-to:message-id:mime-version
- :references:reply-to:subject:subject:to:to; s=fm3; t=1796078847;
- x=1796165247; bh=3Cp135HZE8KQ1S8rx74Py/ivzlPFf6ekQ+k9GUj15q4=; b=
- Q92lL3xuVO9sgK5WWF7lBnihloFaVXfIUvptQ0gMUuh8HbLyUyw+KXL+OQ7Dp0fG
- MLxLXYYjNIjwWrRCgbx9QZAxeIZIKGkBe3HTutike09SXW2RvWF2K1Gaa+471bc4
- TiVylkfdGSze/r1RVQ7QP1WWpKPR/u5MM4eGMz6iVPebpl40R/897trcD/R+ZUbw
- +/pl1fYdBTpot85Wl+NFvkYtecuJt509cDYA+nTk8YmGVE6na0vFLtA4VrrH71nu
- d3MmoucmEMiGr0bueLn+L3bLY5LUytyDwIep2Je+FcedT8SDsZUW/IcvfCHjKkRa
- P9af1nXUY+4yw2YU8bei+g==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:cc:content-transfer-encoding
- :content-type:content-type:date:date:feedback-id:feedback-id
- :from:from:in-reply-to:in-reply-to:message-id:mime-version
- :references:reply-to:subject:subject:to:to:x-me-proxy
- :x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796078847; x=
- 1796165247; bh=3Cp135HZE8KQ1S8rx74Py/ivzlPFf6ekQ+k9GUj15q4=; b=w
- fraENz1Q5zA4MH1uZeCyzH6HhWrctJrEGeweZG64n7EfPDZ404xExnnWLfu0JvKI
- EmTVX8dcaPaWPJikv6JzUyfXO8ERlvfrhhJgmFKoXrPhT7H3ipXEpeska7+9iElm
- NCpvye7lKAdj2boaDoL5i9+gkBVJJg4xMmczipXfl/Rabr7OtodVMIwrBXykP3zi
- nDpoxPF2JPXtOX+nEwPUX37mFIzXltwRkCqfNbSED+0MBoF0wsWSfzdiRHxaVEmg
- gY10BK6dEwN7Bd2Nqjz988EAkj9oMB7ceh+niMmVduBaDcQvGvwoSHT5R1Q8iPhL
- j/81Hi+TntrPVZK/9wD2Q==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
- repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
- action=sign d=shazbot.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796078847; d=shazbot.org;
- mf=PGFsZXhAc2hhemJvdC5vcmc+;
- rt=PHFlbXUtZGV2ZWxAbm9uZ251Lm9yZz4=;
- s=fm3:rsa-sha256:A/6EUw3pqJO+MxdfB06mIjVV66/S+ZlR0yJWHm3YNNURUno
- A7kKv2cBC1FqOlsMItPZQFaxS/VpWikRqw6ropwC0bEp9youfiAaCtqK64Xx4qts
- Apn2lLqxApSUVQtC2RBk06qkwLEsP32Mx9nHprKnPzzBZbQs5HcBvqPXGnLRJ1Ih
- j1hrbJdUVMnaYm4tcqpv8ijk7itmg2gCbPk+vAOLlqQsQloDCUsPiRREyoOcnbwz
- tAONgUyjVem2yI3VIjsfmUsYdigCZ+Sea6rS6QoHI3cdeStTCqevMD4DCrZmWpjm
- QMhiWRDAr6ZS8fTLfMUTB/8wZjFctogRWSFqwdg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
- repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
- action=mi-m=1; hc=12;
- hn=cc,content-transfer-encoding,content-type,date,feedback-id,
- from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1;
- h=sha256:vBa++A5PdhMjlO/Tr3DRRAZ4Tn0juOgfpsatmDUDkqc=:sd083ocKHdoPiiEbVuhPRmiVe8emEfQ/5EpN2vyXXtU=;
-X-ME-Sender: <xms:__wNayNJ-o1CjT9ang4qZqSo30bdGknKwmsz635JoAJnc241Kk6vnw>
- <xme:__wNa1SBIrV95t4fxRXZT61WymBA8id4FxP9Mks3lvGlJuAbFjuXIn9dfzCctxtXt
- 6lTOGXYDy08SGpw_FveVzrpB4CeAAE9BcMTGKNUm5LsJT2XPgdTZPs>
-X-ME-Received: <xmr:__wNa4Y75wzkLi-eDQtsX-6wLez2-JJB19tbU1dhuCSSGeFVPs9hRM9KqTFTJA>
-X-ME-Proxy-Cause: dmFkZTGuM+ADuWsr6WiJIv2utm2On2RTPywzyIS2qxFryc+ADn69Fpg0bOmg3Ayghahf5H
- xfwBhQPtB/brz7hz7hrYl/WoPakKUqe3LFd4UsdSLfV1u6lDJvBSItUkjG2veoh/h3fxVb
- FY0720VV6xF+40FcUphTEpGsZqt3YAsFbcJb1H2mtCl3uOYYgKVDIjFFyEFERv/EgJ7WB2
- HReLM2FqmslP9r4wR7q2zsuZZy6H+Gkh2QEoU+SAQON03rxVDtiZ5GmaCb/+obD1qWMfHP
- tb+ohFNys0VcJgY0lho/HEox3iAk4ccNw8XDe0IVKkT2AQF9R9+uY4NI6JYi2+Td929CW7
- Zsg+aEASvv5gkfJnRO9P24Tr5S9vzru5sEyEWi2yF2d3jbi/vACOPI8IapQNcVu5QrsE5j
- V0kbIsHveSxdNcu5ZyC1jzgSTB+k2tmC0bXNOHD/hZ+9Uo/zdNEmmTfoHxay4wL9kcroXM
- Xdw2Y2XEVGKCyw2kiSUANEVpvMHsctLeuz2jyPjSEZGnd9i5rpApvVLHEJRESPxo5sL7c4
- OCzzjiI+4UX6Jy1GVcis/paizk7w+77NrI4m3aavz9Zu8oWRioZsZcVcJTt6UnbxPUjQL1
- DHU/nfKaW1T+Cm0wmeTn9heOZ/ZKU03oUOFFxlvHyzb8TKfmj9b5oV6J0BUQ
-X-ME-Proxy: <xmx:__wNa62zSAPj2m64AskXUJKceUPzJQirEuGsBuB5F-Vsmprzovgrwg>
- <xmx:__wNawX3W5V40hbSrG4ZHCySyOAcfAyZ2Crb9zYXUsBGptWEZm-UKg>
- <xmx:__wNa8UufS9TinHYz0tDJCbwZVNXfEk8W8DAxUXbN6IoN24ePJYT_Q>
- <xmx:__wNa3djTw6-0m2dWhdjCUzoze7yQsL0ogEoahNXq-CDrv_5lNEHHA>
- <xmx:__wNaxmHvLwq0tq1l9RZUIiygFdxv_EfPxbYrus3H04_OlaXRES1oQ7A>
-Feedback-ID: i03f14258:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 30 Nov 2026 17:47:26 -0500 (EST)
-Date: Mon, 30 Nov 2026 15:47:25 -0700
-From: Alex Williamson <alex@shazbot.org>
-To: =?UTF-8?B?Q8OpZHJpYw==?= Le Goater <clg@redhat.com>
-Cc: qemu-devel@nongnu.org, alex@shazbot.org
-Subject: Re: [PATCH for-12.0 3/9] vfio/pci: Rename IRQ functions
-Message-ID: <20261130154725.4e0a2f7a@shazbot.org>
-In-Reply-To: <20261109090625.908592-4-clg@redhat.com>
-References: <20261109090625.908592-1-clg@redhat.com>
- <20261109090625.908592-4-clg@redhat.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+ (Exim 4.90_1) (envelope-from <ralerrdirsardx@gmail.com>)
+ id 1xYACo-00089m-AR
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 17:50:42 -0500
+Received: from mail-ej1-x62d.google.com ([2a00:1450:4864:20::62d])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <ralerrdirsardx@gmail.com>)
+ id 1xYACl-0004KU-Nl
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 17:50:41 -0500
+Received: by mail-ej1-x62d.google.com with SMTP id
+ a640c23a62f3a-c4d28f75d62so1837997366b.0
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 14:50:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796079038; x=1796683838; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=u0x71e3xBOw37NfmbQjBFJeZtGhXoREpXqzL6JUojF8=;
+ b=prt11nVbF3EIw9RN4APqAI9dMXmUU4OKls2fHDG8UYvja8P9lUEEFPK3pqAjVa270i
+ ZfOlRmYVq99ILhLvf7Gnp1V0r7/2ESXwM0NYRm9QkLiUvmSKqREnG0X2eOryC4lyyErw
+ O0anSMh3TXIyMOQd7e8wDirJfVctfGiCpTa1Laf0BdCdv4nZ7bPXCm7xDJqGFAdiN1ud
+ kJoc9tgy1BT8SqMk8rV4E8An0dUSjMru18pE6KkZYkNj9VFwDlUOwfkOUvmnM7UUaSVg
+ ElpNx5ehOVz9PUYxaMRRcBzFl+Zc0rreDVk4bg9iRmpfL4JMQF2gdZ57nPUDA0WKFOhy
+ ZgQg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796079038; x=1796683838;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=u0x71e3xBOw37NfmbQjBFJeZtGhXoREpXqzL6JUojF8=;
+ b=IzjQjcdMBViWWtT+nQKK1CiQUPPKJAf+lUowyKjNYIIOWIV0ak/t287r97nySQIiax
+ cbLogyw0N0io4bPhb3S2aySkR4Ag5VGRdeWYreffjQwXrH2wHwdL3jGTVCWIewUuaIul
+ VX4purTDxZsz3IjRDVxkzGcYCps6ldjhaeqhLi8x/EhgjAskETb9p3pSLO1Lxvd46Vul
+ GM3HPU+F3rjOjtTcq3HU4Ids/2zO7SvI4HAqQdrI5jCKVIoc4Gw6f2XrK43IzXbdkor7
+ 7elozo0m+/H1n9jBSwAbXWdQBKPluC8CLEqdE1v8fgGpfbGvKgpnNfzUkhEPTTWUALvs
+ 0Nzw==
+X-Gm-Message-State: APuU4Z84IZtn9+UiYzAbWqnEWM1nu0LdhBXywilgLB0IgO6nhkIqYygW
+ 1nPTgMycwgJY0h51jVjBBoRQwE9khOaivI8ymbRKCzvczBg2PPLFxNLBQ3U8Tw==
+X-Gm-Gg: AZFdTZfBx6bLZDv18Do5GrZgx3/X4h127rLyqKyhinHZeulRR5rzV1HxXkhQGAplJM1
+ 5FfCUSbTsOAHW8NlKwXJxQbC157Z99QJt1oHgL5BDMGP6ABJPMdpev5lHNvTO5B2KSI3eqaA2Lq
+ LLycDsBiauzdeeVxMo5k7eMGdvtMp36/yEUhus964N4/nJPF5Fkkd3ViAJNG78EXzC2as7fmdsm
+ lSOQg0CYId/owuQbsiAn4r3WQao8LT8L4kPlUriUJm+P59CIDE79B4kMNQhhylKgjh1BgN+TNod
+ xDupep/ovCmJuaufrFq7eEKe9qKmBfo4GOKJJXFk1n8C375VBIRmY4z6FcPWTRzK9WpJN+M/yNx
+ WWCGf9odmCqtIa5ljKZqO8R/2W9b8CC2gyN88TsWG2FQXzH+fg2YLj0ElJjnM7peNN3MTwE0uxn
+ LBpMA8Jfq7+vOg/c0y/ygJ/U12+xdXpWLaXfz6N5upHg7hEpIrdq4YMGhVPl4tiT+vHei4uMoS7
+ +lTu474SFIrYWf9m1fbOfTA6glViJiusbo43aBNqyXoD5Szgvbw9VR/rfkWCDsCRKnbrOiNtSxx
+ i2nyNPs1kcLQT0kDzrlXtEUssJml9lbpwefIeHmQmDfTkOJeQ9FJmDVqoXIiY3rygjucFrMXcJn
+ D3hXLAPakSRWMP5Cbvfx8p3krXBO0whra6fcEPw==
+X-Received: by 2002:a17:907:fd15:b0:c50:f1c5:f815 with SMTP id
+ a640c23a62f3a-c513ab49777mr2798866066b.31.1796079037611; 
+ Mon, 30 Nov 2026 14:50:37 -0800 (PST)
+Received: from qblck ([163.245.50.18]) by smtp.gmail.com with ESMTPSA id
+ a640c23a62f3a-c513ae9dc7asm1211677866b.41.2026.11.30.14.50.36
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 30 Nov 2026 14:50:37 -0800 (PST)
+From: raaller <ralerrdirsardx@gmail.com>
+To: qemu-devel@nongnu.org
+Cc: qemu-arm@nongnu.org, laurent@vivier.eu, deller@gmx.de,
+ pierrick.bouvier@oss.qualcomm.com, peter.maydell@linaro.org,
+ alex.bennee@linaro.org, Artemii Mashanov <ralerrdirsardx@gmail.com>
+Subject: [PATCH v2] linux-user: retry ignored ELF load hints for PIE
+ executables
+Date: Tue,  1 Dec 2026 01:50:27 +0300
+Message-ID: <20261130225027.115785-1-ralerrdirsardx@gmail.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261128223749.347734-1-ralerrdirsardx@gmail.com>
+References: <20261128223749.347734-1-ralerrdirsardx@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=202.12.124.146; envelope-from=alex@shazbot.org;
- helo=fout-b3-smtp.messagingengine.com
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2a00:1450:4864:20::62d;
+ envelope-from=ralerrdirsardx@gmail.com; helo=mail-ej1-x62d.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -122,564 +100,213 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_2 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon,  9 Nov 2026 10:06:19 +0100
-C=C3=A9dric Le Goater <clg@redhat.com> wrote:
+From: Artemii Mashanov <ralerrdirsardx@gmail.com>
 
-> Normalize IRQ function names to a consistent vfio_pci_*_verb pattern:
->=20
->   vfio_pci_interrupt_setup     -> vfio_pci_irq_setup
->   vfio_disable_interrupts      -> vfio_pci_irq_disable
->   vfio_intx_enable             -> vfio_pci_intx_enable
->   vfio_intx_disable            -> vfio_pci_intx_disable
->   vfio_pci_vector_init         -> vfio_pci_msi_vector_use
->   vfio_msi_setup               -> vfio_pci_msi_setup
->   vfio_msi_enable              -> vfio_pci_msi_enable
->   vfio_msi_disable             -> vfio_pci_msi_disable
->   vfio_update_msi              -> vfio_pci_msi_update
->   vfio_pci_teardown_msi        -> vfio_pci_msi_teardown
+On x86_64 hosts that cannot map the preferred AArch64 ET_DYN base,
+mmap() may place the main image near QEMU's host mappings, causing
+subsequent brk growth to fail.
 
-I think this one was named differently because it does both MSI and
-MSI-X teardown.  It's not an exact opposite of vfio_pci_msi_setup as
-might be inferred from the new name.  Thanks,
+Retry with lower page-aligned hints for main ET_DYN images without
+reserved guest address space. Add an AArch64 static PIE regression
+for heap growth, memory access and restoration of the original break.
+Allow individual TCG tests to select static PIE linking.
 
-Alex
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/4645
+Signed-off-by: Artemii Mashanov <ralerrdirsardx@gmail.com>
+---
+ linux-user/elfload.c                | 24 +++++++++++++++++-------
+ tests/tcg/aarch64/meson.build       |  1 +
+ tests/tcg/meson.build               |  8 +++++---
+ tests/tcg/multiarch/linux/brk-pie.c | 28 ++++++++++++++++++++++++++++
+ 4 files changed, 51 insertions(+), 10 deletions(-)
+ create mode 100644 tests/tcg/multiarch/linux/brk-pie.c
 
->   vfio_msix_early_setup        -> vfio_pci_msix_early_setup
->   vfio_msix_setup              -> vfio_pci_msix_setup
->   vfio_msix_enable             -> vfio_pci_msix_enable
->   vfio_msix_disable            -> vfio_pci_msix_disable
->   vfio_unregister_err_notifier -> vfio_pci_unregister_err_notifier
->   vfio_unregister_req_notifier -> vfio_pci_unregister_req_notifier
->=20
-> Drop the vfio_pci_intx_enable() wrapper that called vfio_intx_enable()
-> and reorder the declarations in pci.h.
->=20
-> No functional change.
->=20
-> Signed-off-by: C=C3=A9dric Le Goater <clg@redhat.com>
-> ---
->  hw/vfio/pci.h      | 45 ++++++++++++++++++----------------
->  hw/vfio-user/pci.c |  4 +--
->  hw/vfio/cpr.c      |  2 +-
->  hw/vfio/pci-irq.c  | 61 +++++++++++++++++++++-------------------------
->  hw/vfio/pci.c      | 38 ++++++++++++++---------------
->  5 files changed, 74 insertions(+), 76 deletions(-)
->=20
-> diff --git a/hw/vfio/pci.h b/hw/vfio/pci.h
-> index 3315fb4fbceb..184df22b6e67 100644
-> --- a/hw/vfio/pci.h
-> +++ b/hw/vfio/pci.h
-> @@ -212,29 +212,32 @@ static inline bool vfio_is_base_display(VFIOPCIDevi=
-ce *vdev)
->  }
-> =20
->  /* MSI/MSI-X/INTx */
-> -void vfio_pci_vector_init(VFIOPCIDevice *vdev, int nr);
-> +bool vfio_pci_irq_setup(VFIOPCIDevice *vdev, Error **errp);
-> +void vfio_pci_irq_disable(VFIOPCIDevice *vdev);
-> +
-> +bool vfio_pci_intx_enable(VFIOPCIDevice *vdev, Error **errp);
-> +void vfio_pci_intx_disable(VFIOPCIDevice *vdev);
-> +void vfio_pci_intx_eoi(VFIODevice *vbasedev);
-> +void vfio_pci_intx_set_handler(VFIOPCIDevice *vdev, bool enable);
-> +
-> +bool vfio_pci_msi_setup(VFIOPCIDevice *vdev, int pos, Error **errp);
-> +void vfio_pci_msi_vector_use(VFIOPCIDevice *vdev, int nr);
-> +void vfio_pci_msi_enable(VFIOPCIDevice *vdev);
-> +void vfio_pci_msi_disable(VFIOPCIDevice *vdev);
-> +void vfio_pci_msi_update(VFIOPCIDevice *vdev);
-> +void vfio_pci_msi_set_handler(VFIOPCIDevice *vdev, int nr, bool enable);
-> +void vfio_pci_msi_teardown(VFIOPCIDevice *vdev);
-> +
-> +bool vfio_pci_msix_early_setup(VFIOPCIDevice *vdev, Error **errp);
-> +bool vfio_pci_msix_setup(VFIOPCIDevice *vdev, int pos, Error **errp);
-> +void vfio_pci_msix_enable(VFIOPCIDevice *vdev);
-> +void vfio_pci_msix_disable(VFIOPCIDevice *vdev);
-> +void vfio_pci_msix_set_notifiers(VFIOPCIDevice *vdev);
-> +
->  void vfio_pci_add_kvm_msi_virq(VFIOPCIDevice *vdev, VFIOMSIVector *vecto=
-r,
->                                 int vector_n, bool msix);
->  void vfio_pci_prepare_kvm_msi_virq_batch(VFIOPCIDevice *vdev);
->  void vfio_pci_commit_kvm_msi_virq_batch(VFIOPCIDevice *vdev);
-> -bool vfio_pci_intx_enable(VFIOPCIDevice *vdev, Error **errp);
-> -void vfio_pci_intx_set_handler(VFIOPCIDevice *vdev, bool enable);
-> -void vfio_pci_msix_set_notifiers(VFIOPCIDevice *vdev);
-> -void vfio_pci_msi_set_handler(VFIOPCIDevice *vdev, int nr, bool enable);
-> -void vfio_disable_interrupts(VFIOPCIDevice *vdev);
-> -bool vfio_intx_enable(VFIOPCIDevice *vdev, Error **errp);
-> -void vfio_intx_disable(VFIOPCIDevice *vdev);
-> -void vfio_msi_enable(VFIOPCIDevice *vdev);
-> -void vfio_msi_disable(VFIOPCIDevice *vdev);
-> -void vfio_msix_enable(VFIOPCIDevice *vdev);
-> -void vfio_msix_disable(VFIOPCIDevice *vdev);
-> -void vfio_update_msi(VFIOPCIDevice *vdev);
-> -bool vfio_msix_early_setup(VFIOPCIDevice *vdev, Error **errp);
-> -bool vfio_msi_setup(VFIOPCIDevice *vdev, int pos, Error **errp);
-> -bool vfio_msix_setup(VFIOPCIDevice *vdev, int pos, Error **errp);
-> -bool vfio_pci_interrupt_setup(VFIOPCIDevice *vdev, Error **errp);
-> -void vfio_pci_intx_eoi(VFIODevice *vbasedev);
-> -void vfio_pci_teardown_msi(VFIOPCIDevice *vdev);
-> =20
->  /* Config space */
->  int vfio_pci_config_space_read(VFIOPCIDevice *vdev, off_t offset,
-> @@ -301,9 +304,9 @@ extern const VMStateDescription vfio_display_vmstate;
-> =20
->  /* Notifiers */
->  void vfio_pci_register_err_notifier(VFIOPCIDevice *vdev);
-> -void vfio_unregister_err_notifier(VFIOPCIDevice *vdev);
-> +void vfio_pci_unregister_err_notifier(VFIOPCIDevice *vdev);
->  void vfio_pci_register_req_notifier(VFIOPCIDevice *vdev);
-> -void vfio_unregister_req_notifier(VFIOPCIDevice *vdev);
-> +void vfio_pci_unregister_req_notifier(VFIOPCIDevice *vdev);
-> =20
->  /**
->   * vfio_pci_from_vfio_device: Transform from VFIODevice to
-> diff --git a/hw/vfio-user/pci.c b/hw/vfio-user/pci.c
-> index c749ff149f8a..2a66500c1e6d 100644
-> --- a/hw/vfio-user/pci.c
-> +++ b/hw/vfio-user/pci.c
-> @@ -345,7 +345,7 @@ static void vfio_user_pci_realize(PCIDevice *pdev, Er=
-ror **errp)
->          vfio_user_msix_setup(vdev);
->      }
-> =20
-> -    if (!vfio_pci_interrupt_setup(vdev, errp)) {
-> +    if (!vfio_pci_irq_setup(vdev, errp)) {
->          goto out_teardown;
->      }
-> =20
-> @@ -355,7 +355,7 @@ static void vfio_user_pci_realize(PCIDevice *pdev, Er=
-ror **errp)
->      return;
-> =20
->  out_teardown:
-> -    vfio_pci_teardown_msi(vdev);
-> +    vfio_pci_msi_teardown(vdev);
->      vfio_pci_bars_exit(vdev);
->  error:
->      error_prepend(errp, VFIO_MSG_PREFIX, vdev->vbasedev.name);
-> diff --git a/hw/vfio/cpr.c b/hw/vfio/cpr.c
-> index 6e1659dcddc1..3c1304781d76 100644
-> --- a/hw/vfio/cpr.c
-> +++ b/hw/vfio/cpr.c
-> @@ -69,7 +69,7 @@ static void vfio_cpr_claim_vectors(VFIOPCIDevice *vdev,=
- int nr_vectors,
-> =20
->          fd =3D vfio_cpr_load_vector_fd(vdev, "interrupt", i);
->          if (fd >=3D 0) {
-> -            vfio_pci_vector_init(vdev, i);
-> +            vfio_pci_msi_vector_use(vdev, i);
->              vfio_pci_msi_set_handler(vdev, i, true);
->          }
-> =20
-> diff --git a/hw/vfio/pci-irq.c b/hw/vfio/pci-irq.c
-> index 2b2a118b130a..62b0e9a64d90 100644
-> --- a/hw/vfio/pci-irq.c
-> +++ b/hw/vfio/pci-irq.c
-> @@ -301,7 +301,7 @@ static void vfio_irqchip_change(Notifier *notify, voi=
-d *data)
->      vfio_intx_update(vdev, &vdev->intx.route);
->  }
-> =20
-> -bool vfio_intx_enable(VFIOPCIDevice *vdev, Error **errp)
-> +bool vfio_pci_intx_enable(VFIOPCIDevice *vdev, Error **errp)
->  {
->      PCIDevice *pdev =3D PCI_DEVICE(vdev);
->      uint32_t val =3D vfio_pci_read_config(pdev, PCI_INTERRUPT_PIN, 1);
-> @@ -329,7 +329,7 @@ bool vfio_intx_enable(VFIOPCIDevice *vdev, Error **er=
-rp)
->       * The incoming state is cleared thereafter.
->       */
->      if (!cpr_is_incoming()) {
-> -        vfio_disable_interrupts(vdev);
-> +        vfio_pci_irq_disable(vdev);
->      }
-> =20
->      vdev->intx.pin =3D pin - 1; /* Pin A (1) -> irq[0] */
-> @@ -377,7 +377,7 @@ skip_signaling:
->      return true;
->  }
-> =20
-> -void vfio_intx_disable(VFIOPCIDevice *vdev)
-> +void vfio_pci_intx_disable(VFIOPCIDevice *vdev)
->  {
->      PCIDevice *pdev =3D PCI_DEVICE(vdev);
->      int fd;
-> @@ -400,11 +400,6 @@ void vfio_intx_disable(VFIOPCIDevice *vdev)
->      trace_vfio_intx_disable(vdev->vbasedev.name);
->  }
-> =20
-> -bool vfio_pci_intx_enable(VFIOPCIDevice *vdev, Error **errp)
-> -{
-> -    return vfio_intx_enable(vdev, errp);
-> -}
-> -
->  void vfio_pci_intx_set_handler(VFIOPCIDevice *vdev, bool enable)
->  {
->      int fd =3D event_notifier_get_fd(&vdev->intx.interrupt);
-> @@ -629,7 +624,7 @@ static void set_irq_signalling(VFIODevice *vbasedev, =
-VFIOMSIVector *vector,
->      }
->  }
-> =20
-> -void vfio_pci_vector_init(VFIOPCIDevice *vdev, int nr)
-> +void vfio_pci_msi_vector_use(VFIOPCIDevice *vdev, int nr)
->  {
->      VFIOMSIVector *vector =3D &vdev->msi_vectors[nr];
->      PCIDevice *pdev =3D PCI_DEVICE(vdev);
-> @@ -660,7 +655,7 @@ static int vfio_msix_vector_do_use(PCIDevice *pdev, u=
-nsigned int nr,
->      vector =3D &vdev->msi_vectors[nr];
-> =20
->      if (!vector->use) {
-> -        vfio_pci_vector_init(vdev, nr);
-> +        vfio_pci_msi_vector_use(vdev, nr);
->      }
-> =20
->      qemu_set_fd_handler(event_notifier_get_fd(&vector->interrupt),
-> @@ -801,12 +796,12 @@ void vfio_pci_commit_kvm_msi_virq_batch(VFIOPCIDevi=
-ce *vdev)
->      }
->  }
-> =20
-> -void vfio_msix_enable(VFIOPCIDevice *vdev)
-> +void vfio_pci_msix_enable(VFIOPCIDevice *vdev)
->  {
->      PCIDevice *pdev =3D PCI_DEVICE(vdev);
->      int ret;
-> =20
-> -    vfio_disable_interrupts(vdev);
-> +    vfio_pci_irq_disable(vdev);
-> =20
->      vdev->msi_vectors =3D g_new0(VFIOMSIVector, vdev->msix->entries);
-> =20
-> @@ -856,12 +851,12 @@ void vfio_msix_enable(VFIOPCIDevice *vdev)
->      trace_vfio_msix_enable(vdev->vbasedev.name);
->  }
-> =20
-> -void vfio_msi_enable(VFIOPCIDevice *vdev)
-> +void vfio_pci_msi_enable(VFIOPCIDevice *vdev)
->  {
->      PCIDevice *pdev =3D PCI_DEVICE(vdev);
->      int ret, i;
-> =20
-> -    vfio_disable_interrupts(vdev);
-> +    vfio_pci_irq_disable(vdev);
-> =20
->      vdev->nr_vectors =3D msi_nr_vectors_allocated(pdev);
->  retry:
-> @@ -954,7 +949,7 @@ static void vfio_msi_disable_common(VFIOPCIDevice *vd=
-ev)
->      vdev->interrupt =3D VFIO_INT_NONE;
->  }
-> =20
-> -void vfio_msix_disable(VFIOPCIDevice *vdev)
-> +void vfio_pci_msix_disable(VFIOPCIDevice *vdev)
->  {
->      PCIDevice *pdev =3D PCI_DEVICE(vdev);
->      Error *err =3D NULL;
-> @@ -975,12 +970,12 @@ void vfio_msix_disable(VFIOPCIDevice *vdev)
-> =20
->      /*
->       * Always clear MSI-X IRQ index. A PF device could have enabled
-> -     * MSI-X with no vectors. See vfio_msix_enable().
-> +     * MSI-X with no vectors. See vfio_pci_msix_enable().
->       */
->      vfio_device_irq_disable(&vdev->vbasedev, VFIO_PCI_MSIX_IRQ_INDEX);
-> =20
->      vfio_msi_disable_common(vdev);
-> -    if (!vfio_intx_enable(vdev, &err)) {
-> +    if (!vfio_pci_intx_enable(vdev, &err)) {
->          error_reportf_err(err, VFIO_MSG_PREFIX, vdev->vbasedev.name);
->      }
-> =20
-> @@ -990,13 +985,13 @@ void vfio_msix_disable(VFIOPCIDevice *vdev)
->      trace_vfio_msix_disable(vdev->vbasedev.name);
->  }
-> =20
-> -void vfio_msi_disable(VFIOPCIDevice *vdev)
-> +void vfio_pci_msi_disable(VFIOPCIDevice *vdev)
->  {
->      Error *err =3D NULL;
-> =20
->      vfio_device_irq_disable(&vdev->vbasedev, VFIO_PCI_MSI_IRQ_INDEX);
->      vfio_msi_disable_common(vdev);
-> -    vfio_intx_enable(vdev, &err);
-> +    vfio_pci_intx_enable(vdev, &err);
->      if (err) {
->          error_reportf_err(err, VFIO_MSG_PREFIX, vdev->vbasedev.name);
->      }
-> @@ -1004,7 +999,7 @@ void vfio_msi_disable(VFIOPCIDevice *vdev)
->      trace_vfio_msi_disable(vdev->vbasedev.name);
->  }
-> =20
-> -void vfio_update_msi(VFIOPCIDevice *vdev)
-> +void vfio_pci_msi_update(VFIOPCIDevice *vdev)
->  {
->      PCIDevice *pdev =3D PCI_DEVICE(vdev);
->      int i;
-> @@ -1025,7 +1020,7 @@ void vfio_update_msi(VFIOPCIDevice *vdev)
->  /*
->   * Interrupt setup
->   */
-> -void vfio_disable_interrupts(VFIOPCIDevice *vdev)
-> +void vfio_pci_irq_disable(VFIOPCIDevice *vdev)
->  {
->      /*
->       * More complicated than it looks.  Disabling MSI/X transitions the
-> @@ -1033,17 +1028,17 @@ void vfio_disable_interrupts(VFIOPCIDevice *vdev)
->       * disable MSI/X and then cleanup by disabling INTx.
->       */
->      if (vdev->interrupt =3D=3D VFIO_INT_MSIX) {
-> -        vfio_msix_disable(vdev);
-> +        vfio_pci_msix_disable(vdev);
->      } else if (vdev->interrupt =3D=3D VFIO_INT_MSI) {
-> -        vfio_msi_disable(vdev);
-> +        vfio_pci_msi_disable(vdev);
->      }
-> =20
->      if (vdev->interrupt =3D=3D VFIO_INT_INTx) {
-> -        vfio_intx_disable(vdev);
-> +        vfio_pci_intx_disable(vdev);
->      }
->  }
-> =20
-> -bool vfio_msi_setup(VFIOPCIDevice *vdev, int pos, Error **errp)
-> +bool vfio_pci_msi_setup(VFIOPCIDevice *vdev, int pos, Error **errp)
->  {
->      PCIDevice *pdev =3D PCI_DEVICE(vdev);
->      uint16_t ctrl;
-> @@ -1259,7 +1254,7 @@ static bool vfio_pci_relocate_msix(VFIOPCIDevice *v=
-dev, Error **errp)
->   * need to first look for where the MSI-X table lives.  So we
->   * unfortunately split MSI-X setup across two functions.
->   */
-> -bool vfio_msix_early_setup(VFIOPCIDevice *vdev, Error **errp)
-> +bool vfio_pci_msix_early_setup(VFIOPCIDevice *vdev, Error **errp)
->  {
->      PCIDevice *pdev =3D PCI_DEVICE(vdev);
->      uint8_t pos;
-> @@ -1367,7 +1362,7 @@ bool vfio_msix_early_setup(VFIOPCIDevice *vdev, Err=
-or **errp)
->      return vfio_pci_relocate_msix(vdev, errp);
->  }
-> =20
-> -bool vfio_msix_setup(VFIOPCIDevice *vdev, int pos, Error **errp)
-> +bool vfio_pci_msix_setup(VFIOPCIDevice *vdev, int pos, Error **errp)
->  {
->      PCIDevice *pdev =3D PCI_DEVICE(vdev);
->      int ret;
-> @@ -1425,7 +1420,7 @@ bool vfio_msix_setup(VFIOPCIDevice *vdev, int pos, =
-Error **errp)
->      return true;
->  }
-> =20
-> -void vfio_pci_teardown_msi(VFIOPCIDevice *vdev)
-> +void vfio_pci_msi_teardown(VFIOPCIDevice *vdev)
->  {
->      PCIDevice *pdev =3D PCI_DEVICE(vdev);
-> =20
-> @@ -1503,7 +1498,7 @@ void vfio_pci_register_err_notifier(VFIOPCIDevice *=
-vdev)
->      }
->  }
-> =20
-> -void vfio_unregister_err_notifier(VFIOPCIDevice *vdev)
-> +void vfio_pci_unregister_err_notifier(VFIOPCIDevice *vdev)
->  {
->      Error *err =3D NULL;
-> =20
-> @@ -1577,7 +1572,7 @@ void vfio_pci_register_req_notifier(VFIOPCIDevice *=
-vdev)
->      }
->  }
-> =20
-> -void vfio_unregister_req_notifier(VFIOPCIDevice *vdev)
-> +void vfio_pci_unregister_req_notifier(VFIOPCIDevice *vdev)
->  {
->      Error *err =3D NULL;
-> =20
-> @@ -1596,7 +1591,7 @@ void vfio_unregister_req_notifier(VFIOPCIDevice *vd=
-ev)
->      vdev->req_enabled =3D false;
->  }
-> =20
-> -bool vfio_pci_interrupt_setup(VFIOPCIDevice *vdev, Error **errp)
-> +bool vfio_pci_irq_setup(VFIOPCIDevice *vdev, Error **errp)
->  {
->      PCIDevice *pdev =3D PCI_DEVICE(vdev);
-> =20
-> @@ -1620,11 +1615,11 @@ bool vfio_pci_interrupt_setup(VFIOPCIDevice *vdev=
-, Error **errp)
->          kvm_irqchip_add_change_notifier(&vdev->irqchip_change_notifier);
-> =20
->          /*
-> -         * During CPR, do not call vfio_intx_enable at this time.  Inste=
-ad,
-> +         * During CPR, do not call vfio_pci_intx_enable at this time.  I=
-nstead,
->           * call it from vfio_pci_post_load after the intx routing data h=
-as
->           * been loaded from vmstate.
->           */
-> -        if (!cpr_is_incoming() && !vfio_intx_enable(vdev, errp)) {
-> +        if (!cpr_is_incoming() && !vfio_pci_intx_enable(vdev, errp)) {
->              timer_free(vdev->intx.mmap_timer);
->              pci_device_set_intx_routing_notifier(pdev, NULL);
->              kvm_irqchip_remove_change_notifier(&vdev->irqchip_change_not=
-ifier);
-> diff --git a/hw/vfio/pci.c b/hw/vfio/pci.c
-> index 5fd099695c8e..9a3e960126ea 100644
-> --- a/hw/vfio/pci.c
-> +++ b/hw/vfio/pci.c
-> @@ -482,13 +482,13 @@ void vfio_pci_write_config(PCIDevice *pdev,
-> =20
->          if (!was_enabled) {
->              if (is_enabled) {
-> -                vfio_msi_enable(vdev);
-> +                vfio_pci_msi_enable(vdev);
->              }
->          } else {
->              if (!is_enabled) {
-> -                vfio_msi_disable(vdev);
-> +                vfio_pci_msi_disable(vdev);
->              } else {
-> -                vfio_update_msi(vdev);
-> +                vfio_pci_msi_update(vdev);
->              }
->          }
->      } else if (pdev->cap_present & QEMU_PCI_CAP_MSIX &&
-> @@ -500,9 +500,9 @@ void vfio_pci_write_config(PCIDevice *pdev,
->          is_enabled =3D msix_enabled(pdev);
-> =20
->          if (!was_enabled && is_enabled) {
-> -            vfio_msix_enable(vdev);
-> +            vfio_pci_msix_enable(vdev);
->          } else if (was_enabled && !is_enabled) {
-> -            vfio_msix_disable(vdev);
-> +            vfio_pci_msix_disable(vdev);
->          }
->      } else if (ranges_overlap(addr, len, PCI_BASE_ADDRESS_0, 24) ||
->          range_covers_byte(addr, len, PCI_COMMAND)) {
-> @@ -1021,14 +1021,14 @@ static bool vfio_add_std_cap(VFIOPCIDevice *vdev,=
- uint8_t pos, Error **errp)
-> =20
->      switch (cap_id) {
->      case PCI_CAP_ID_MSI:
-> -        ret =3D vfio_msi_setup(vdev, pos, errp);
-> +        ret =3D vfio_pci_msi_setup(vdev, pos, errp);
->          break;
->      case PCI_CAP_ID_EXP:
->          vfio_check_pcie_flr(vdev, pos);
->          ret =3D vfio_setup_pcie_cap(vdev, pos, size, errp);
->          break;
->      case PCI_CAP_ID_MSIX:
-> -        ret =3D vfio_msix_setup(vdev, pos, errp);
-> +        ret =3D vfio_pci_msix_setup(vdev, pos, errp);
->          break;
->      case PCI_CAP_ID_PM:
->          vfio_check_pm_reset(vdev, pos);
-> @@ -1361,7 +1361,7 @@ void vfio_pci_pre_reset(VFIOPCIDevice *vdev)
->      uint32_t val;
->      uint16_t cmd;
-> =20
-> -    vfio_disable_interrupts(vdev);
-> +    vfio_pci_irq_disable(vdev);
-> =20
->      /*
->       * Stop any ongoing DMA by disconnecting I/O, MMIO, and bus master.
-> @@ -1410,7 +1410,7 @@ void vfio_pci_post_reset(VFIOPCIDevice *vdev)
->      Error *err =3D NULL;
->      int ret, nr;
-> =20
-> -    if (!vfio_intx_enable(vdev, &err)) {
-> +    if (!vfio_pci_intx_enable(vdev, &err)) {
->          error_reportf_err(err, VFIO_MSG_PREFIX, vdev->vbasedev.name);
->      }
-> =20
-> @@ -1618,9 +1618,9 @@ static int vfio_pci_load_config(VFIODevice *vbasede=
-v, QEMUFile *f)
->      }
-> =20
->      if (msi_enabled(pdev)) {
-> -        vfio_msi_enable(vdev);
-> +        vfio_pci_msi_enable(vdev);
->      } else if (msix_enabled(pdev)) {
-> -        vfio_msix_enable(vdev);
-> +        vfio_pci_msix_enable(vdev);
->      }
-> =20
->      return ret;
-> @@ -1944,7 +1944,7 @@ bool vfio_pci_config_setup(VFIOPCIDevice *vdev, Err=
-or **errp)
-> =20
->      vfio_bars_prepare(vdev);
-> =20
-> -    if (!vfio_msix_early_setup(vdev, errp)) {
-> +    if (!vfio_pci_msix_early_setup(vdev, errp)) {
->          return false;
->      }
-> =20
-> @@ -2043,7 +2043,7 @@ static void vfio_pci_realize(PCIDevice *pdev, Error=
- **errp)
->          vfio_bar_quirk_setup(vdev, i);
->      }
-> =20
-> -    if (!vfio_pci_interrupt_setup(vdev, errp)) {
-> +    if (!vfio_pci_irq_setup(vdev, errp)) {
->          goto out_unset_idev;
->      }
-> =20
-> @@ -2097,7 +2097,7 @@ static void vfio_pci_realize(PCIDevice *pdev, Error=
- **errp)
->  out_deregister:
->      vfio_display_exit(vdev);
->      if (vdev->interrupt =3D=3D VFIO_INT_INTx) {
-> -        vfio_intx_disable(vdev);
-> +        vfio_pci_intx_disable(vdev);
->      }
->      pci_device_set_intx_routing_notifier(pdev, NULL);
->      if (vdev->irqchip_change_notifier.notify) {
-> @@ -2111,7 +2111,7 @@ out_unset_idev:
->          pci_device_unset_iommu_device(pdev);
->      }
->  out_teardown:
-> -    vfio_pci_teardown_msi(vdev);
-> +    vfio_pci_msi_teardown(vdev);
->      vfio_pci_bars_exit(vdev);
->  error:
->      error_prepend(errp, VFIO_MSG_PREFIX, vbasedev->name);
-> @@ -2130,17 +2130,17 @@ static void vfio_exitfn(PCIDevice *pdev)
->      VFIODevice *vbasedev =3D &vdev->vbasedev;
-> =20
->      vfio_display_exit(vdev);
-> -    vfio_unregister_req_notifier(vdev);
-> -    vfio_unregister_err_notifier(vdev);
-> +    vfio_pci_unregister_req_notifier(vdev);
-> +    vfio_pci_unregister_err_notifier(vdev);
->      pci_device_set_intx_routing_notifier(pdev, NULL);
->      if (vdev->irqchip_change_notifier.notify) {
->          kvm_irqchip_remove_change_notifier(&vdev->irqchip_change_notifie=
-r);
->      }
-> -    vfio_disable_interrupts(vdev);
-> +    vfio_pci_irq_disable(vdev);
->      if (vdev->intx.mmap_timer) {
->          timer_free(vdev->intx.mmap_timer);
->      }
-> -    vfio_pci_teardown_msi(vdev);
-> +    vfio_pci_msi_teardown(vdev);
->      vfio_pci_disable_rp_atomics(vdev);
->      vfio_pci_bars_exit(vdev);
->      vfio_migration_exit(vbasedev);
+diff --git a/linux-user/elfload.c b/linux-user/elfload.c
+index c188fa0..f45326a 100644
+--- a/linux-user/elfload.c
++++ b/linux-user/elfload.c
+@@ -934,7 +934,7 @@ static void load_elf_image(const char *image_name, const ImageSource *src,
+ {
+     g_autofree struct elf_phdr *phdr = NULL;
+     PGBRange range = { -1, 0 };
+-    abi_ulong load_addr, load_bias, error, align;
++    abi_ulong load_addr, load_bias, error, align, mmap_hint;
+     size_t reserve_size, align_size;
+     int i, prot_exec;
+     Error *err = NULL;
+@@ -1073,12 +1073,22 @@ static void load_elf_image(const char *image_name, const ImageSource *src,
+         align_size += align - 1;
+     }
+ 
+-    load_addr = target_mmap(load_addr, align_size, PROT_NONE,
+-                            MAP_PRIVATE | MAP_ANON | MAP_NORESERVE |
+-                            (ehdr->e_type == ET_EXEC ? MAP_FIXED_NOREPLACE : 0),
+-                            -1, 0);
+-    if (load_addr == -1) {
+-        goto exit_mmap;
++    mmap_hint = load_addr;
++    for (;;) {
++        load_addr = target_mmap(mmap_hint, align_size, PROT_NONE,
++                                MAP_PRIVATE | MAP_ANON | MAP_NORESERVE |
++                                (ehdr->e_type == ET_EXEC
++                                 ? MAP_FIXED_NOREPLACE : 0),
++                                -1, 0);
++        if (load_addr == -1) {
++            goto exit_mmap;
++        }
++        if (ehdr->e_type != ET_DYN || pinterp_name == NULL || reserved_va ||
++            load_addr == mmap_hint || mmap_hint == 0) {
++            break;
++        }
++        target_munmap(load_addr, align_size);
++        mmap_hint = (mmap_hint / 2) & TARGET_PAGE_MASK;
+     }
+ 
+     if (align_size != reserve_size) {
+diff --git a/tests/tcg/aarch64/meson.build b/tests/tcg/aarch64/meson.build
+index 2033356..e3aeb81 100644
+--- a/tests/tcg/aarch64/meson.build
++++ b/tests/tcg/aarch64/meson.build
+@@ -8,6 +8,7 @@ tests += tcg_tests['multiarch-linux-user']['tests']
+ # Base architecture tests
+ tests += {
+   '../arm/fcvt.c': {'cflags': '-lm', 'expected_output': 'fcvt.ref'},
++  '../multiarch/linux/brk-pie.c': {'pie': true},
+   'pcalign-a64.c': {},
+   'lse2-fault.c': {},
+   'test-2248.c': {},
+diff --git a/tests/tcg/meson.build b/tests/tcg/meson.build
+index 01c0aaf..32e09a1 100644
+--- a/tests/tcg/meson.build
++++ b/tests/tcg/meson.build
+@@ -35,6 +35,7 @@ tcg_tests = {}
+ #           'exe_name': ['provide an alternative binary name'],
+ #           'test_name': ['provide an alternative test name'],
+ #           'cflags': ['additional cflags to compile test', ...],
++#           'pie': bool,  # compile executable as PIE, default to false
+ #           'depends': [meson_dependency, ...],
+ #           'cc_feat': 'feature name, must be present in cc_feat_cflags',
+ #           'qemu_args': ['qemu command line flags', ...],
+@@ -324,8 +325,8 @@ foreach target, plan: tcg_tests
+       # return a clear error if user misspell a setup entry
+       foreach key, _ : setup
+         allowed = ['exe_name', 'env_var', 'expected_output', 'cc_feat', 'cflags',
+-                   'depends', 'gdb_feat', 'gdb_test', 'plugin_test', 'protocol',
+-                   'qemu_args', 'test_name', 'wrapper']
++                   'depends', 'gdb_feat', 'gdb_test', 'pie', 'plugin_test',
++                   'protocol', 'qemu_args', 'test_name', 'wrapper']
+         if key not in allowed
+           error('unknown tcg setup entry \'' + key + '\' for test ' + src +
+                 ' (possible: [' + ', '.join(allowed) + '])')
+@@ -438,10 +439,11 @@ foreach target, plan: tcg_tests
+ 
+       # build executable if needed
+       if exe_name not in built_tests
++        static_flag = setup.get('pie', false) ? '-static-pie' : '-static'
+         exe = custom_target(exe_name + '.test',
+                             input: file,
+                             command: [cc, '@INPUT@',
+-                                      '-o', '@OUTPUT@', '-static',
++                                      '-o', '@OUTPUT@', static_flag,
+                                       '-MMD', '-MF', '@DEPFILE@',
+                                       '-Wall', '-Werror',
+                                       '-O0', '-g', '-fno-strict-aliasing',
+diff --git a/tests/tcg/multiarch/linux/brk-pie.c b/tests/tcg/multiarch/linux/brk-pie.c
+new file mode 100644
+index 0000000..a3736ad
+--- /dev/null
++++ b/tests/tcg/multiarch/linux/brk-pie.c
+@@ -0,0 +1,28 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
++
++#define _DEFAULT_SOURCE
++#include <assert.h>
++#include <unistd.h>
++
++int main(void)
++{
++    enum { SIZE = 64 * 1024 };
++    void *initial = sbrk(0);
++    /* Keep heap accesses observable to the compiler. */
++    volatile unsigned char *heap = initial;
++
++    assert(initial != (void *)-1);
++    assert(sbrk(SIZE) == initial);
++    assert(sbrk(0) == (char *)initial + SIZE);
++
++    for (unsigned int i = 0; i < SIZE; i++) {
++        heap[i] = i;
++    }
++    for (unsigned int i = 0; i < SIZE; i++) {
++        assert(heap[i] == (unsigned char)i);
++    }
++
++    assert(sbrk(-SIZE) == (char *)initial + SIZE);
++    assert(sbrk(0) == initial);
++    return 0;
++}
+
+Interdiff against v1:
+  diff --git a/tests/tcg/aarch64/meson.build b/tests/tcg/aarch64/meson.build
+  index 14e9d78..e3aeb81 100644
+  --- a/tests/tcg/aarch64/meson.build
+  +++ b/tests/tcg/aarch64/meson.build
+  @@ -8,7 +8,7 @@ tests += tcg_tests['multiarch-linux-user']['tests']
+   # Base architecture tests
+   tests += {
+     '../arm/fcvt.c': {'cflags': '-lm', 'expected_output': 'fcvt.ref'},
+  -  '../multiarch/linux/brk-pie.c': {'static_pie': true},
+  +  '../multiarch/linux/brk-pie.c': {'pie': true},
+     'pcalign-a64.c': {},
+     'lse2-fault.c': {},
+     'test-2248.c': {},
+  diff --git a/tests/tcg/meson.build b/tests/tcg/meson.build
+  index 9c9698e..32e09a1 100644
+  --- a/tests/tcg/meson.build
+  +++ b/tests/tcg/meson.build
+  @@ -35,7 +35,7 @@ tcg_tests = {}
+   #           'exe_name': ['provide an alternative binary name'],
+   #           'test_name': ['provide an alternative test name'],
+   #           'cflags': ['additional cflags to compile test', ...],
+  -#           'static_pie': false,
+  +#           'pie': bool,  # compile executable as PIE, default to false
+   #           'depends': [meson_dependency, ...],
+   #           'cc_feat': 'feature name, must be present in cc_feat_cflags',
+   #           'qemu_args': ['qemu command line flags', ...],
+  @@ -325,8 +325,8 @@ foreach target, plan: tcg_tests
+         # return a clear error if user misspell a setup entry
+         foreach key, _ : setup
+           allowed = ['exe_name', 'env_var', 'expected_output', 'cc_feat', 'cflags',
+  -                   'depends', 'gdb_feat', 'gdb_test', 'plugin_test', 'protocol',
+  -                   'qemu_args', 'static_pie', 'test_name', 'wrapper']
+  +                   'depends', 'gdb_feat', 'gdb_test', 'pie', 'plugin_test',
+  +                   'protocol', 'qemu_args', 'test_name', 'wrapper']
+           if key not in allowed
+             error('unknown tcg setup entry \'' + key + '\' for test ' + src +
+                   ' (possible: [' + ', '.join(allowed) + '])')
+  @@ -439,11 +439,11 @@ foreach target, plan: tcg_tests
+   
+         # build executable if needed
+         if exe_name not in built_tests
+  -        link_flag = setup.get('static_pie', false) ? '-static-pie' : '-static'
+  +        static_flag = setup.get('pie', false) ? '-static-pie' : '-static'
+           exe = custom_target(exe_name + '.test',
+                               input: file,
+                               command: [cc, '@INPUT@',
+  -                                      '-o', '@OUTPUT@', link_flag,
+  +                                      '-o', '@OUTPUT@', static_flag,
+                                         '-MMD', '-MF', '@DEPFILE@',
+                                         '-Wall', '-Werror',
+                                         '-O0', '-g', '-fno-strict-aliasing',
+-- 
+2.56.0
 
 
