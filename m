@@ -1,99 +1,104 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B841D606A31C
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 03:02:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEB08606A32A
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 03:15:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=BCJQyks7
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NdHLDc6a
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xXrdv-00078Z-GG; Sun, 29 Nov 2026 22:01:27 -0500
+	id 1xXrqR-0005jH-Mi; Sun, 29 Nov 2026 22:14:23 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
- id 1xXrdd-00077M-QI
- for qemu-devel@nongnu.org; Sun, 29 Nov 2026 22:01:17 -0500
-Received: from mail-yx1-xb136.google.com ([2607:f8b0:4864:20::b136])
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xXrqO-0005i7-Do
+ for qemu-devel@nongnu.org; Sun, 29 Nov 2026 22:14:20 -0500
+Received: from mail-pj1-x1035.google.com ([2607:f8b0:4864:20::1035])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
- id 1xXrdb-0002Tp-Ki
- for qemu-devel@nongnu.org; Sun, 29 Nov 2026 22:01:09 -0500
-Received: by mail-yx1-xb136.google.com with SMTP id
- 956f58d0204a3-67df3b1ca06so11014651d50.2
- for <qemu-devel@nongnu.org>; Sun, 29 Nov 2026 19:01:03 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xXrqM-0005n2-GW
+ for qemu-devel@nongnu.org; Sun, 29 Nov 2026 22:14:20 -0500
+Received: by mail-pj1-x1035.google.com with SMTP id
+ 98e67ed59e1d1-3b405d8f1cfso4768260a91.3
+ for <qemu-devel@nongnu.org>; Sun, 29 Nov 2026 19:14:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=tenstorrent.com; s=google; t=1796007663; x=1796612463; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1796008457; x=1796613257; darn=nongnu.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=3t/lBj8c6dBCrvxAUIG7TpH9geouTj9mFrzsChPyXj4=;
- b=BCJQyks7v3fIfc8sbklCW9xtgHa+e0Ufoyq5wVj+pXOfNCzj+0FyX82VVXZAaKHK8F
- ipOHP8aS8831hoP/Fg8LxOSB6OnyorKqHIj85FBYyQOjfSK1EXBens4vkpGDMDGWSNbc
- xigJcNQ6miGcgCqLxvmZXF4YqcR5SnT8/H98Nd1UkOaR/y/sz8guWA31dVkcmVaZKPRC
- yWR+KmRiyOL9zkiHeh3tKfmqbKNIMewNqOMyMTyibjD4hOTWAuZBPJ+3UL8HgfobgMAc
- I0/aG7mZnlRNX74f2RKDCrVXPniZwycw/1uvlQPU/J/WmsoSI6Gqe4IsGWpvozTtcqWF
- G6rQ==
+ bh=TxtPsBtahVKoiuPoejCTuTxuFaAEeV+VVMMRDIslIsA=;
+ b=NdHLDc6a4+xdcz4PrNHSaCw5ssQFtqVqJ85z3e+qJM0rXjBVYu33mBXzqj5k7WTTpO
+ Gyp7CBBqgIjEEP2m/ZcHA7tHABSKTQUJjgkAsHP1QbDApRsxG/HAHHQs7ZxZDjUpSX8Z
+ 4qsFkPM0SjUR98uMF7IMT0tj9XecQpZunCEngh7HGuCyoDvJMDujyHMArjnyzRsP++0n
+ e6fiFDMeepd2pAKqJ3EqMEdA+2ssdbt+OtNLjnmpK6l4JCZXvG5hvJ45ESgZwem/dV/L
+ Q1a6jMEWPFAW+gmmufkQXnNpk0z5/rjcDk40o4Vcrc/A4DajyiVgNBA3kAiIQJqAVd0L
+ nciw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796007663; x=1796612463;
+ d=1e100.net; s=20260707; t=1796008457; x=1796613257;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=3t/lBj8c6dBCrvxAUIG7TpH9geouTj9mFrzsChPyXj4=;
- b=CNtjO5pqJ4E0iBNcrCzKdj033OYX2ywxH2JM99KPaI3NXUruXjPJIkw6ZOy4F26cPj
- n/efbGXJcU1aprdq0Iye9AEQtM4aYj2ZcTm7SrNSD+b6MUJID7LbQujk0HW1TZimbQ9m
- +iwQnY9A6n9FYo8SqWfMb8+B4Trh/vKoS5HO4wFA7V2oDlHEn+08RfKLSHHVZfz0D6sB
- 2Z3SQ5naS/kxOWZ0kFa72aZGtMV0pnS9rSeULU/sBfA1Sg0paShcPJswp+cfBH7RkeK7
- LFb8Quha25wujkQjYUqFbrj8L/dzGugwAtDW/J5eiXAWVRhnT5IzumT2zyL2Bom4IGHR
- OMfQ==
-X-Gm-Message-State: APuU4Z+8eZ45Jb2zsXLmkM3rAsk7LGH6zzQNpsUA9YOEVTd3MxMX79c0
- Zo5dccmL29XHnVGI20Het/k+8trIi4bSmBd9htJ/2jrYcFR+jGh+xC0N87oeaKHeY72DFHFwxev
- qG8cBjR4=
-X-Gm-Gg: AZFdTZdUUak06Czs4cPlaM41v79kioGZ+u4CTlbSDe2LSJpA7gP1A5oRevbJNzPz4Wt
- KCjU5+2Orhh2Hygs033IXZkzxFh6mkhNJygwosFjaTXMpoxHhDdsThsnSmQWsw9/jM/tw/HAyqY
- wY+k2hQWjTWfz26UkYXwlfaYSz+5w30cda2nwqqnecBCUF7D04ScZi66wGImAM9qKopZsA2vj5s
- pz+qjSjIZ38qP4+gWJAKD5LdfjnTwWaEBL9vLtLKaiwpIjRFz0huUBktnwqlTj8frlsCKkDxOH7
- oA5gy4iDzK8Jz91zPCTMGXSPmK1AibxhMHV4IlfkfOp/7azGEwnKZsgFclMcUQ39Niz6tTmbU3Y
- 8kz4euQq90rXjF8/42bMSIbvdIwk7WqtsJfSY4nGeT3scAWcHV/niPw8qFssgZLC6m1ndLKpuKJ
- xMGfkzF9xWCkbXzVH2j3jqVpEJ1WLoxahopBmlgjc+teTeHDAbN2dz6H0A1mQjrZJ8Sg3pBRB8u
- 2TnD5vVqBv4ewoP4dGeHXghhup5+9eLYKeIMBdTQtfo5blacIibskvMYSe8HGpkZW/9huIP1hEH
- vPjkPTHEQDFV7vUuLKAFkSmlS3xYZ8kI7nlg4RiAJHXHw+Pzzt0oz9hWE0vGlFKqtjbVsX0SxV3
- EgnV+f5g+eA==
-X-Received: by 2002:a05:690e:4594:10b0:67b:eedc:481d with SMTP id
- 956f58d0204a3-67df43f6dccmr9162806d50.35.1796007662522; 
- Sun, 29 Nov 2026 19:01:02 -0800 (PST)
-Received: from [192.168.2.129] ([2600:1700:220:59e0:eabe:45df:5245:bacb])
+ bh=TxtPsBtahVKoiuPoejCTuTxuFaAEeV+VVMMRDIslIsA=;
+ b=nKTJ2vdBmJHc/VaPzGqzMdOt7as9/le5/2EpBrANmLMJaL7/Xy0vsMNgZ/TgRgQUuP
+ 98DzaFu3y3Q3nCZ7NrtX1MbRCiaxsGtC9oXep7jd30L+NKrMddMogSnQIZuvNX7zbJLb
+ ptSwOxWvHfGz4fVzt2Vup0y9rmN8DWWiKXdgBUbYJYHmZvwlZo9Dnum4xEHv41z8j3r/
+ aROYbA8UsFbYAvdXF8oBM3MLFZ+dB2XPzPyZx24eJzL8tcTeLnfscYmH2inkkE/C7esi
+ 8xNw/CLxtxjhDODSoLuYvTfzOS54H8DLMsvrKd1LrGLGRwBD19R/ydxi21gW2GlPVmuS
+ Ns1Q==
+X-Gm-Message-State: APuU4Z+I7HlsjKnD/HKpy2P1s3VaI+Vhevn5RgX6c8snT8gMfm3Iiwm2
+ 54nlA52PAzlvsVsoJoLan7O9h11vivLcCE7I6Q2bvOM4MSjOK+u7tXX75VcaXCLa
+X-Gm-Gg: AZFdTZdanasD0QjG9yZmHo9saHMyUZi8uFCp46PzlTRhjsXu51bOwqP9IdW2tcE8W8r
+ U6Rtk6ldUh1Y8uh5LeAGkYSaW2HaCkZyxrVb+l76Os+tswe9m9pwCfHMNo1xkaU91hdf0Xh/Bvn
+ bNTIGtX5KGCAm8Mp221LZP7p/4n0D0XcAWistmhBk7+5hKvDUceUC2B8gZSOR5vJarFXiyLEwxj
+ 4uf/fc8gobqB+Jiz/hdOkhOYirqqSTzA0gOKaqBxM0SYS2Bts+UJ79WpEe9ueH8yANMZHI++Ypz
+ 0mMiyPNN0iCj6nQgzBG5QQBKtrNj662LGhHstFo8KL7C7Q3eOL/5lFwb0cuIdECFFZTrreCDjQP
+ t3OZYbU5sPeafVq7rl2JiOrn+OBCVds6KdgJNi3rQQ+8l2mjT7KQchL8o7/5k6FuCwHjOOW4KZr
+ 30xACPS0sShEQ2P+jsz5u33zw1B9PmJbuRalFew225Exd4TPGCBJ+81YFv3fK++b5ECiVVJYGCR
+ OipQqDy7vmiaa5zmk+iOU3LxttPnrbOA9G891B+FG9SEx+P4ntazqWU2w6+Ha1QS546taQUbH8p
+ 6ccSJQhzgIqKq/sz9xJGma15B/jlZUNZs3dibn2WvMQsT4RncnuoCNrcZ+MgROtTlfuNVjOK6CC
+ gVvUdx+MOwQmPmjKMUPDqtBhMY93E0yc=
+X-Received: by 2002:a17:90b:240f:b0:3b4:a7b8:7d97 with SMTP id
+ 98e67ed59e1d1-3b4a7b88040mr16384032a91.9.1796008456916; 
+ Sun, 29 Nov 2026 19:14:16 -0800 (PST)
+Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
+ [2605:bc80:3010:104:21e:67ff:fefd:7034])
  by smtp.gmail.com with ESMTPSA id
- 956f58d0204a3-67e6aeb61d7sm4305038d50.3.2026.11.29.19.01.01
+ 98e67ed59e1d1-3b40578d771sm51761615a91.1.2026.11.29.19.14.16
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 29 Nov 2026 19:01:02 -0800 (PST)
-From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
-Date: Sun, 29 Nov 2026 21:00:34 -0600
-Subject: [PATCH 1/2] hw/ufs: Make num rx/tx lanes reported to the guest
- configurable
+ Sun, 29 Nov 2026 19:14:16 -0800 (PST)
+From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
+Date: Mon, 30 Nov 2026 03:14:11 +0000
+Subject: [PATCH 2/4] hw/s390x/s390-pci-bus: Convert to Resettable interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-ufs_fixes-v1-1-cd67a74b1ae3@oss.tenstorrent.com>
-References: <20261129-ufs_fixes-v1-0-cd67a74b1ae3@oss.tenstorrent.com>
-In-Reply-To: <20261129-ufs_fixes-v1-0-cd67a74b1ae3@oss.tenstorrent.com>
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261130-s390x-resettable-v1-2-84ae89a7bc53@gmail.com>
+References: <20261130-s390x-resettable-v1-0-84ae89a7bc53@gmail.com>
+In-Reply-To: <20261130-s390x-resettable-v1-0-84ae89a7bc53@gmail.com>
 To: qemu-devel@nongnu.org
-Cc: Jeuk Kim <jeuk20.kim@samsung.com>, 
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, 
- Kevin Wolf <kwolf@redhat.com>, Hanna Reitz <hreitz@redhat.com>, 
- qemu-block@nongnu.org, mps@arvanta.net, tgamblin@baylibre.com, 
- Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
-X-Mailer: b4 0.15.1
-Received-SPF: pass client-ip=2607:f8b0:4864:20::b136;
- envelope-from=asrinivasan@tenstorrent.com; helo=mail-yx1-xb136.google.com
-X-Spam_score_int: -19
-X-Spam_score: -2.0
+Cc: Halil Pasic <pasic@linux.ibm.com>, 
+ Christian Borntraeger <borntraeger@linux.ibm.com>, 
+ Jason Herne <jjherne@linux.ibm.com>, Eric Farman <farman@linux.ibm.com>, 
+ Matthew Rosato <mjrosato@linux.ibm.com>, 
+ Richard Henderson <richard.henderson@linaro.org>, 
+ Ilya Leoshkevich <iii@linux.ibm.com>, David Hildenbrand <david@kernel.org>, 
+ Cornelia Huck <cohuck@redhat.com>, qemu-s390x@nongnu.org, 
+ Farhan Ali <alifm@linux.ibm.com>, Jared Rossi <jrossi@linux.ibm.com>, 
+ Zhuoying Cai <zycai@linux.ibm.com>, Joshua Daley <jdaley@linux.ibm.com>, 
+ =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
+X-Mailer: b4 0.16.0
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1035;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pj1-x1035.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_NONE=-0.0001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -105,145 +110,60 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Some SoCs have UFS controllers that support more than 1 Tx/Rx
-lane. A property in the DT node for the UFS controller
-"lanes-per-direction" specifies the value, and Linux checks value
-against what the controller returns. This check errors out in QEMU
-because the UFS implementation always returns 1.
+Replace the deprecated device_class_set_legacy_reset() with the
+three-phase ResettableClass interface by setting phases.hold directly,
+as TYPE_PCI_HOST_BRIDGE does not implement a parent reset method.
 
-[    1.644609] scsi host0: ufshcd
-[    1.656590] ufshcd-spacemit c0e00000.ufshc: Tx lane mismatch [config,reported] [2,1]
-[    1.657073] ufshcd-spacemit c0e00000.ufshc: link startup failed -67
-[    1.660505] ufshcd-spacemit c0e00000.ufshc: error -ENOLINK: Initialization failed with error -67
-[    1.661176] ufshcd-spacemit c0e00000.ufshc: probe with driver ufshcd-spacemit failed with error -67
-
-Add a "num-lanes" qdev property to the ufs controller to make this value
-configurable.
-
-Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 ---
- docs/system/devices/ufs.rst |  3 +++
- hw/ufs/ufs-pci.c            |  1 +
- hw/ufs/ufs-sysbus.c         |  1 +
- hw/ufs/ufs.c                | 17 ++++++++++++-----
- hw/ufs/ufs.h                |  1 +
- 5 files changed, 18 insertions(+), 5 deletions(-)
+ hw/s390x/s390-pci-bus.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/docs/system/devices/ufs.rst b/docs/system/devices/ufs.rst
-index 7e1fa671ab..c493806d53 100644
---- a/docs/system/devices/ufs.rst
-+++ b/docs/system/devices/ufs.rst
-@@ -63,6 +63,9 @@ Host Controller Properties
-   Maximum and minimum WriteBooster buffer size, in allocation units.
-   ``wb-min-size`` must not exceed ``wb-max-size``.
- 
-+``num-lanes`` (default 1, maximum 2)
-+  Number of Rx/Tx lanes supported by the controller advertised to the guest.
-+
- Logical Unit Properties
- =======================
- 
-diff --git a/hw/ufs/ufs-pci.c b/hw/ufs/ufs-pci.c
-index 8a2268f11f..f582b9baf4 100644
---- a/hw/ufs/ufs-pci.c
-+++ b/hw/ufs/ufs-pci.c
-@@ -79,6 +79,7 @@ static const Property ufs_pci_props[] = {
-                        ufs.params.fault_inject_mode,
-                        UFS_FAULT_INJECT_ABORT_SUCCESS,
-                        ufs_prop_fault_inject_mode, UfsFaultInjectMode),
-+    DEFINE_PROP_UINT8("num-lanes", UfsPciState, ufs.params.num_lanes, 1),
- };
- 
- static const VMStateDescription ufs_pci_vmstate = {
-diff --git a/hw/ufs/ufs-sysbus.c b/hw/ufs/ufs-sysbus.c
-index 7e85d8fc4c..1554cf1cc6 100644
---- a/hw/ufs/ufs-sysbus.c
-+++ b/hw/ufs/ufs-sysbus.c
-@@ -52,6 +52,7 @@ static const Property ufs_sysbus_props[] = {
-                        ufs.params.fault_inject_mode,
-                        UFS_FAULT_INJECT_ABORT_SUCCESS,
-                        ufs_prop_fault_inject_mode, UfsFaultInjectMode),
-+    DEFINE_PROP_UINT8("num-lanes", SysbusUfsState, ufs.params.num_lanes, 1),
- };
- 
- static const VMStateDescription ufs_sysbus_vmstate = {
-diff --git a/hw/ufs/ufs.c b/hw/ufs/ufs.c
-index 3de67831ea..4a5b07b102 100644
---- a/hw/ufs/ufs.c
-+++ b/hw/ufs/ufs.c
-@@ -28,6 +28,7 @@
- #define UFS_MAX_NUTRS 32
- #define UFS_MAX_NUTMRS 8
- #define UFS_MCQ_QCFGPTR 2
-+#define UFS_MAX_NUM_LANES 2
- 
- /* Each value represents the temperature in celsius as (value - 80) */
- #define UFS_TEMPERATURE 120
-@@ -393,17 +394,17 @@ static void ufs_process_db(UfsHc *u, uint32_t val)
- }
- 
- /*
-- * Return canned PA layer attribute values. The emulated link has no PHY,
-- * so these are purely declarative: a single lane in HS-Gear 4, FAST_MODE.
-+ * Return canned PA layer attribute values. The emulated link has no PHY, so
-+ * these are purely declarative: u->params.num_lanes in HS-Gear 4, FAST_MODE.
-  */
--static uint32_t ufs_uic_dme_get_value(uint16_t attr_id)
-+static uint32_t ufs_uic_dme_get_value(UfsHc *u, uint16_t attr_id)
- {
-     switch (attr_id) {
-     case UFS_ATTR_PA_AVAILTXDATALANES:
-     case UFS_ATTR_PA_AVAILRXDATALANES:
-     case UFS_ATTR_PA_CONNECTEDTXDATALANES:
-     case UFS_ATTR_PA_CONNECTEDRXDATALANES:
--        return 1;
-+        return u->params.num_lanes;
-     case UFS_ATTR_PA_MAXRXHSGEAR:
-     case UFS_ATTR_PA_MAXRXPWMGEAR:
-         return 4;
-@@ -434,7 +435,7 @@ static void ufs_process_uiccmd(UfsHc *u, uint32_t val)
-     case UFS_UIC_CMD_DME_GET:
-     case UFS_UIC_CMD_DME_PEER_GET:
-         attr_id = (u->reg.ucmdarg1 >> 16) & 0xFFFF;
--        u->reg.ucmdarg3 = ufs_uic_dme_get_value(attr_id);
-+        u->reg.ucmdarg3 = ufs_uic_dme_get_value(u, attr_id);
-         u->reg.ucmdarg2 = UFS_UIC_CMD_RESULT_SUCCESS;
-         break;
-     case UFS_UIC_CMD_DME_SET:
-@@ -3042,6 +3043,12 @@ static bool ufs_check_constraints(UfsHc *u, Error **errp)
-         return false;
+diff --git a/hw/s390x/s390-pci-bus.c b/hw/s390x/s390-pci-bus.c
+index 742c95a..2416064 100644
+--- a/hw/s390x/s390-pci-bus.c
++++ b/hw/s390x/s390-pci-bus.c
+@@ -23,6 +23,7 @@
+ #include "hw/core/boards.h"
+ #include "hw/pci/pci_bus.h"
+ #include "hw/core/qdev-properties.h"
++#include "hw/core/resettable.h"
+ #include "hw/pci/pci_bridge.h"
+ #include "hw/pci/msi.h"
+ #include "exec/cpu-common.h"
+@@ -1523,9 +1524,9 @@ static void s390_pci_clear_pending_sei(S390pciState *s)
      }
- 
-+    if (u->params.num_lanes > UFS_MAX_NUM_LANES) {
-+        error_setg(errp, "num-lanes must be less than or equal to %d",
-+                   UFS_MAX_NUM_LANES);
-+        return false;
-+    }
-+
-     return true;
  }
  
-diff --git a/hw/ufs/ufs.h b/hw/ufs/ufs.h
-index 0014978322..592a428d7f 100644
---- a/hw/ufs/ufs.h
-+++ b/hw/ufs/ufs.h
-@@ -122,6 +122,7 @@ typedef struct UfsParams {
-     uint32_t wb_min_size; /* WB Minimum allocation units */
-     uint32_t fault_inject_tag;
-     UfsFaultInjectMode fault_inject_mode;
-+    uint8_t num_lanes; /* Num Tx/Rx lanes reported to the host */
- } UfsParams;
+-static void s390_pcihost_reset(DeviceState *dev)
++static void s390_pcihost_reset_hold(Object *obj, ResetType type)
+ {
+-    S390pciState *s = S390_PCI_HOST_BRIDGE(dev);
++    S390pciState *s = S390_PCI_HOST_BRIDGE(obj);
+     PCIBus *bus = s->parent_obj.bus;
+     S390PCIBusDevice *pbdev, *next;
  
- /*
+@@ -1663,8 +1664,9 @@ static void s390_pcihost_class_init(ObjectClass *klass, const void *data)
+ {
+     DeviceClass *dc = DEVICE_CLASS(klass);
+     HotplugHandlerClass *hc = HOTPLUG_HANDLER_CLASS(klass);
++    ResettableClass *rc = RESETTABLE_CLASS(klass);
+ 
+-    device_class_set_legacy_reset(dc, s390_pcihost_reset);
++    rc->phases.hold = s390_pcihost_reset_hold;
+     dc->realize = s390_pcihost_realize;
+     dc->unrealize = s390_pcihost_unrealize;
+     hc->pre_plug = s390_pcihost_pre_plug;
 
 -- 
-2.43.0
+2.53.0
 
 
