@@ -1,81 +1,81 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F443606A31C
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 17:41:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C097B606A329
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 17:41:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xkt0Fp0p
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jCpRoAMm
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xY5MS-00046H-Ss; Mon, 30 Nov 2026 12:40:20 -0500
+	id 1xY5MS-00045n-QB; Mon, 30 Nov 2026 12:40:20 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xY5Lp-0003N4-FK
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 12:39:41 -0500
-Received: from mail-pj1-x1032.google.com ([2607:f8b0:4864:20::1032])
+ id 1xY5Lr-0003Ps-0m
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 12:39:43 -0500
+Received: from mail-pj1-x1030.google.com ([2607:f8b0:4864:20::1030])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xY5Ll-0005lX-0j
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 12:39:40 -0500
-Received: by mail-pj1-x1032.google.com with SMTP id
- 98e67ed59e1d1-3b43d30822fso5643601a91.3
- for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 09:39:33 -0800 (PST)
+ id 1xY5Lm-0005lk-B2
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 12:39:42 -0500
+Received: by mail-pj1-x1030.google.com with SMTP id
+ 98e67ed59e1d1-3b413997581so7459086a91.2
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 09:39:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796060373; x=1796665173; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1796060374; x=1796665174; darn=nongnu.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=fJuJiPuThAQQMguAgTxlnEXOvd4WUSmsId8dGlzyDH4=;
- b=Xkt0Fp0pnbCOW07sABX30vFRVKkhawpjp9IjI69W35YIYh0L/o0qBgeoaUL2pPKq6D
- bnSko6lGm/VmAdRCt/Wu58QXbpRZT/SUtOiJqceormIi8E2zMSHY7XrA12J7tSwY3TEt
- 3v7SgC3vYypm6f4ypF3p7TXcH4MPFqOPh5mqSTfAcgFl6VYPsRlUX90nGOOaE8bfgwJ5
- SwmJll12SCVO5m2KeShYLo01xbSCidwGcgaDWNFmjHnpPdJ2IDDvfN3rjqWeY0Rr3Udb
- rv6DyToH7X6Nd+hRuFYJXoffb4QDjAJsaEjtg08rFj5EdQ4RQtaMcHP+tKsiPAYGZYMD
- N45g==
+ bh=rUCbY5Sy63M89651QAk2gOZrJoq4oQecivabZTNpLw0=;
+ b=jCpRoAMmzlRjCwkFjPvnUIG5t8E7SUBoams/qBifjkjh0Bjv6/pyxPtN77GL3Yn1Kh
+ npnqHagAQBgUHtW8pkykWuBiik8NTE2Ku7xIWo3ZU31HjoXZ0776wCpfFIlE27QP/9wy
+ 9p0QS4btcqInzU4J8vhAs9RW8t9RHoZzu32jkF9M+X9iSjbxfPvMzV86IpmcC7bS64n8
+ TKhEfaBLmDRym5c2i0ynlDtXnw0okVl+Cfe0PmoQR5xZQw2VF0YhXpH2Fn+tf5iy230h
+ vmocDkkrohxCHrJDeEcaRtF1QQJ7Ut/4EEhw+wsd/aN3kXXU64WDYu5hh1+zqNp93SK5
+ f4BQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796060373; x=1796665173;
+ d=1e100.net; s=20260707; t=1796060374; x=1796665174;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=fJuJiPuThAQQMguAgTxlnEXOvd4WUSmsId8dGlzyDH4=;
- b=op5dQGgqWX7iQKUFVeTOyuDYauzXvVPaoUebSCHGJPFesJUFwjkDn8b49FNXpLcR6M
- 4HolhuQE1fF5NO6qe3WPHGKP1Iaa7sgZUuBL64KTF9nvrDUFFp2tWMnSzh9/lECVRWHh
- JXARsero5B6geRch8QoyOfvnrfvJUt+GuNWlNYCiBAmfFF9a6XHqYN/rxwArsrNgBgE6
- HqN3lFiKY2gqTdHPrGxRYKpLBKZUI4/TErl1ktRPZ6Yx87+nIO9/dHha5UD6xRWku8fw
- G6W+nxr90HHe/6XL7bDmIGwu4qCfquQ9LZFotj0bY92CyrzaVQRgv3CKR6ch9ajMqtJo
- aXIA==
-X-Gm-Message-State: APuU4Z+iVEM3GL4bU+L/VYXavA9neAw+JU3Y3MFep0qzMIF+dKGitgcj
- BrBhJpE5rAsnbMxOSSg4tYWygxSCmrHE1CyCHVIwQD6aCKFZwqdShEM7bgEB/776
-X-Gm-Gg: AZFdTZe/02XV2GJ7sefpLxKK5LOB3l5kYDUUiBFL8kNZbbPjmtIJgljixL+2l6KCRrD
- rdL87G8PXWcqA+T65UsAP+eagTk8RMRD30IUZI2aYocJgoGtN3L9IDjYQqfzWVAxgeu0jopgkZf
- Pn8Zy9Y54TIR2omhNSpmP4HCz7KQHL9AnQWEVHA95YoQOKCKDNvI8ghV4O0p1u04Ck/Hcrgq7K2
- gwT6A5qc9Sp4GfmFc+PwdQPQ2YRDgXXzJG+3cODfE+IXwWouJMzhlVsspztFZMXh0Z70RRLioZQ
- bk9D7xxH7S2gS/cqXj0NrP6gD/YS8IhlwGGnJbh2+C3UzuBlo2vtJq65Ty1nhO/zu7HaHjsuG9o
- ljOuo/HdGSZI1F9U2bv2Md4yRK2ZGmZxn95lP2AKXcrn9nnnC/1KruQ3Ez3kq6+eq9EJpxH2ir9
- CnwrIOoOMpQw7vvZOQQPJYtJAG7S9jW67MJ8XyH3Zvx/Rpwbu/TzJFRaJTWUM1cy616QhNT/lpx
- +Ekuo7Ui1JzHv0Fn3fBsE975T40QgP8c35/p43W1mKSMnVlakYajsovCMAxrLuX2Z1wOD3uAmJ7
- leI2Tu4SFhlsJgpouRWPo7rbByZi1u77vMfLfQcGLWDwfenXYq8RaYjPY5TuEpbR2hGjFKoxYGV
- buOeJLLQUmv5XVEuSG1QCqAA4MLm8rHjr
-X-Received: by 2002:a17:90b:3a4d:b0:3b4:52b:4dd with SMTP id
- 98e67ed59e1d1-3b41c9c0507mr35000816a91.65.1796060372640; 
- Mon, 30 Nov 2026 09:39:32 -0800 (PST)
+ bh=rUCbY5Sy63M89651QAk2gOZrJoq4oQecivabZTNpLw0=;
+ b=bYZESkB7H6fw8h6O/Jtg/h0267epe61IC6QWBZ37vAzc+JyXX1oaWEju8dDeLNeANp
+ xLlglyNRw6PcDkgkoy0qFJCzqjKyBlZa92C1hFzlUlbpSNOm5xI6xZ9xb+xLDuHV0YdP
+ OpIru1PL7FY1w0Q9LBJSVBNUCnMPcptu2ltdS5oGM1c8pexPOOhSdRISWCzXsxoIOB4v
+ Gu7ZGNQyn7m35FNHOohV2L3hJ2D5QZJYC4+Sjh65wokbCRFqI+vo+AAMheMWZS+Kjqdy
+ /1ZqJIpWt5/mYmg4n8HeyvjVspx472VJjjVaeO3cjAuPsOveGeMp0QgeBZ7PdKc+CAbd
+ 1CAw==
+X-Gm-Message-State: APuU4Z9Icrr3tfYBHXSAevm2YHv4Oa5pw9w5nVNDoWkCU7caHihbpWAI
+ n8gyzWiH+fEd5haBVDmTKW+MrQy+ZgQKw7dciy7l7l8mH6t+qEFyHmexKT95szjr
+X-Gm-Gg: AZFdTZdtAmZ4RVRrbEJXyCjljD6fP26JAtqEhy5weEaSYqgilMq7ke9Ns7CTfMlYzZr
+ BYGH59SfoiK5/WN6sYndUHOmnNfbfCnfTbsEGn6Ayeiwn5syVaA6oKHgb59JN327RtEBCIa75Wm
+ 6hos7WX1PpIDosKg3/Z2jpQ3GcdS9x8BHMewn8A1BxLrCfSbhutBaeiDORQsZWfhINrxNeAcUDz
+ HVSkN7ZuTFTYHO7QS0LC3dLWVbgh59/u8QdymQRlJmAOCQkFMnNoqtbbpwxW9WyLvMK7CWO6w9H
+ FpIg6CiKAXfxjUqhCXyPADZkSPOeueEjX8EL5SgFfykfjt1g7pNmsx5DKb5vM59S+eghFeoKImm
+ +ScOFCCO5sw0b0MlzC7PDTEt6Rs+XT+sxvE8sul7yffNAw+oxXUPyJLiB+T1MHH/LnW8CfqmlLo
+ 29C1Eg3npxWXPdxW06c8Qov6WDzX+V9cxRllhpXOJVTOtzquKrk/QO33EocVZwaBYH15NZwLrE1
+ uZjz7y/dYEOU69l8qmWAQiuZZUTaH/43zV84upFce3F0RihKXuL/j68cgQmMTdc5tU2BuMxgVuW
+ xUcseBC19nbx3aRyLGuzd3jxmeAJ64DGvzrrIrPzzoDqEclZes0yMsvm6SgBCKr+PI1tfMYwVej
+ FBLMiGuevRC6jc2nYJtC030aB4VM6+ec=
+X-Received: by 2002:a17:90b:3b86:b0:3b3:fe22:2739 with SMTP id
+ 98e67ed59e1d1-3b41c9c34b5mr33623549a91.54.1796060373532; 
+ Mon, 30 Nov 2026 09:39:33 -0800 (PST)
 Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
  [2605:bc80:3010:104:21e:67ff:fefd:7034])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b405ffa98esm56117068a91.17.2026.11.30.09.39.31
+ 98e67ed59e1d1-3b405ffa98esm56117068a91.17.2026.11.30.09.39.32
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 09:39:31 -0800 (PST)
+ Mon, 30 Nov 2026 09:39:33 -0800 (PST)
 From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Mon, 30 Nov 2026 17:38:48 +0000
-Subject: [PATCH 1/9] hw/ide/ahci-sysbus: Convert to Resettable interface
+Date: Mon, 30 Nov 2026 17:38:49 +0000
+Subject: [PATCH 2/9] hw/ide/cmd646: Convert to Resettable interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261130-ide-resettable-v1-1-b4601db78a8d@gmail.com>
+Message-Id: <20261130-ide-resettable-v1-2-b4601db78a8d@gmail.com>
 References: <20261130-ide-resettable-v1-0-b4601db78a8d@gmail.com>
 In-Reply-To: <20261130-ide-resettable-v1-0-b4601db78a8d@gmail.com>
 To: qemu-devel@nongnu.org
@@ -84,8 +84,8 @@ Cc: John Snow <jsnow@redhat.com>, "Denis V. Lunev" <den@openvz.org>,
  qemu-ppc@nongnu.org, 
  =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
 X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1032;
- envelope-from=aleszlucero@gmail.com; helo=mail-pj1-x1032.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1030;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pj1-x1030.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -114,38 +114,38 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Replace the transitional device_class_set_legacy_reset() wrapper with
 the ResettableClass interface by implementing the hold phase in
-sysbus_ahci_reset_hold().
+cmd646_reset_hold().
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 ---
- hw/ide/ahci-sysbus.c | 6 +++---
+ hw/ide/cmd646.c | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/hw/ide/ahci-sysbus.c b/hw/ide/ahci-sysbus.c
-index c722e91..8e82627 100644
---- a/hw/ide/ahci-sysbus.c
-+++ b/hw/ide/ahci-sysbus.c
-@@ -37,9 +37,9 @@ static const VMStateDescription vmstate_sysbus_ahci = {
-     },
- };
+diff --git a/hw/ide/cmd646.c b/hw/ide/cmd646.c
+index 79ab65d..fdac78b 100644
+--- a/hw/ide/cmd646.c
++++ b/hw/ide/cmd646.c
+@@ -208,9 +208,9 @@ static void cmd646_set_irq(void *opaque, int channel, int level)
+     cmd646_update_irq(pd);
+ }
  
--static void sysbus_ahci_reset(DeviceState *dev)
-+static void sysbus_ahci_reset_hold(Object *obj, ResetType type)
+-static void cmd646_reset(DeviceState *dev)
++static void cmd646_reset_hold(Object *obj, ResetType type)
  {
--    SysbusAHCIState *s = SYSBUS_AHCI(dev);
-+    SysbusAHCIState *s = SYSBUS_AHCI(obj);
+-    PCIIDEState *d = PCI_IDE(dev);
++    PCIIDEState *d = PCI_IDE(obj);
+     unsigned int i;
  
-     ahci_reset(&s->ahci);
- }
-@@ -73,7 +73,7 @@ static void sysbus_ahci_class_init(ObjectClass *klass, const void *data)
-     dc->realize = sysbus_ahci_realize;
-     dc->vmsd = &vmstate_sysbus_ahci;
-     device_class_set_props(dc, sysbus_ahci_properties);
--    device_class_set_legacy_reset(dc, sysbus_ahci_reset);
-+    RESETTABLE_CLASS(klass)->phases.hold = sysbus_ahci_reset_hold;
-     set_bit(DEVICE_CATEGORY_STORAGE, dc->categories);
- }
+     for (i = 0; i < 2; i++) {
+@@ -322,7 +322,7 @@ static void cmd646_ide_class_init(ObjectClass *klass, const void *data)
+     DeviceClass *dc = DEVICE_CLASS(klass);
+     PCIDeviceClass *k = PCI_DEVICE_CLASS(klass);
  
+-    device_class_set_legacy_reset(dc, cmd646_reset);
++    RESETTABLE_CLASS(klass)->phases.hold = cmd646_reset_hold;
+     dc->vmsd = &vmstate_ide_pci;
+     k->realize = pci_cmd646_ide_realize;
+     k->exit = pci_cmd646_ide_exitfn;
 
 -- 
 2.53.0
