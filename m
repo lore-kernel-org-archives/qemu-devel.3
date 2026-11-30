@@ -1,112 +1,119 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 390D3606A31C
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 10:11:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F0AB606A329
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 10:16:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KLLGrMxE
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=nh/TRjz/
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xXyLA-0006xD-N1; Mon, 30 Nov 2026 05:10:32 -0500
+	id 1xXyR4-0001RY-CE; Mon, 30 Nov 2026 05:16:38 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xXyL3-0006qD-Jp
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 05:10:27 -0500
-Received: from mail-yx1-xb135.google.com ([2607:f8b0:4864:20::b135])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xXyL1-0003Z5-1l
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 05:10:24 -0500
-Received: by mail-yx1-xb135.google.com with SMTP id
- 956f58d0204a3-67db3a48dc6so12071151d50.3
- for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 02:10:20 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796033419; cv=none;
- d=google.com; s=arc-20260327;
- b=hEIl1raXxTlo6JbxnRYZZ6Z6F56dtbsub7QKBRNAyT3oxEVeiEZKin58S9XqRpZSiO
- Tk7RQJ8+V1sgIH+fKaBO+2sXpwp/MF40+X7K19TNwuyG0+ygQAmdfvPkFyhEkIxsuhyx
- IV6/ulZO8uXlIfKY1rV55S7RYuRw/w9wAm9LdYS2t0J4mH8iEkhqD1MYz8Va9kV937/U
- W6KroOJ23+n54sBouKYeMUKV9jLS8xnmyU8t03uiplcRIwHtq51/YM7L43W1SlzuUaqS
- /3juEo1usrLOjsbwAYGBDU8XTgicgsHRSY2ClYEFEhGIwNZaYzejM0yDFdUpuuug5Db8
- yXpQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=CMBXxHPftUnlYIMwMgd1MSkg5YQE6M/Awi1HXnhTsiA=;
- fh=Wf4ICpUZ6j2hkdSdOb17Kx+8mqX0qfBfQxOPlfOLGu0=;
- b=oj3A1dvUlQynSQYzCTA5hdxICCL27GGMXL+0r/VGri2Bdpi+VXo1/QMaNZ7dopGocO
- P4+2/9HVtLYCzj0tqFVGvf+iEerONxAWxfmKI3CgPEXsI9iBidkWUFlDil2JqKhNUSSF
- 6SUvIjgjzoX2XvFElkPZsxwOSilKl3gfY+dCA1NJ98qzhLIWqM7+h7Bwbh+U7oMZc8iE
- 08jf0A31P+QU3o6h3iIlJ36zUsqPfOfhZAVM+tsSOyLC+5Q6/aPtjghM9ObIlFLhlhzD
- AMhepJsGn6AI8lg1tOKXUsDdi6ckpxV7BA7D98R329UGvJD/EFWkgEAhThrOocioiqUQ
- dMRA==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796033419; x=1796638219; darn=nongnu.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=CMBXxHPftUnlYIMwMgd1MSkg5YQE6M/Awi1HXnhTsiA=;
- b=KLLGrMxEMaH7QqzM5555O00vJUh7l+VxNFHgGJ7b0yuKUSUVHfZXyddGJXDp0qlPWt
- UI8cE4zWyfg9W91P7tUJo0Rdu350RS9xsePxw101IfPqmwgXhN5gA+G2uU0TbI2wS+dM
- PJU1fdT6m6p8uZ/0hWv2efDWeYO+r4seZGrlefnLjmXs+vT3Y2V+eba42kBCeoItdoh6
- 63mwfKzYw6wdJGRtkqNb2GFBWNUrJolgQ+BOX9vzIjy2XeBz68bL1DrDBPFbew74fXJu
- xBua29u/BtFgZDt5TOBQLbVEtzZhgnkcCyTxivi5/Q5eIrjb/ewyJtTf5nNuZxQE+4bW
- R7Hg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796033419; x=1796638219;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=CMBXxHPftUnlYIMwMgd1MSkg5YQE6M/Awi1HXnhTsiA=;
- b=cLO/ECG7VCTd3D2kMAgZ8NbDdksaIiJBZpx6C3hvIV2dJgjtyL+98OhR3XC9zoR5sG
- +vWxNDd8hnQhYGw8FWG1khFZkaf+n43hS6M5DuDxkLTBKa21slTaPFNHSOWAo8iL5ZXI
- d4xSFBNqcfS7F3uxGMzz9iZLFX9fV8MDpnpxz27aYxO9vNmd+6H16o65fMPI6C+2iyzF
- ZItkkTuQBRDTvJs670+kjOeuPrA2NBjZJaEn54/nkKjnO07EsVHV9tvBn3yoLYtvjuul
- GhTgZi/ph+qX8QlO23qcAre12ifPc9HhD+55qFFJCiCXHVJEiyWgCAD6zjZ5grfpk/I6
- AGvA==
-X-Gm-Message-State: APuU4Z+RvMoNAJj9R+k4cL3X38KAfr3mdBJ2CyMFqDvtlIJ8ms2anpMU
- cWDXTB1zT71jF771MCKeY+iekyT5Gfi2O8qsKZMk+GG79nV5GWvcqdLIVXYjz1L5SrykiUJiSaK
- 7RtV04Jgmu6z+XvZFgzgXnKwFNzp5Hkj32SPJnEpY4w==
-X-Gm-Gg: AZFdTZfDNKT8MXMCJRpuZm00kXrHHMeyZdDmvxJiAwNx2pGTQ2Jxxn9Ziar9vOt5VPq
- cI3i2DAKVMw6ztZNTwcbRRa/Z4jR4OLXO0QQtVHH3PW39MVvDcYboq0CfNtijXzMzdokVjr54Ag
- wZdH0XGtR/HPU3fSvCd2I4dTScwVjWTRJ9DK44bv3VxNzJ6Kccs77BNuqLCBg6wQq8Fr6GxmLkF
- aSvXm3PQ6iL6coX5XG2F+SfzzdICoi3t1RHMkMXG5aa7kRIAOaHGn46manuaT8jLN1NPruHjUEd
- JR9OkJrRqK5ckpt/TCBqmhbLG72qdZ5XjBSqrM8gW2HK1+F47RAEtft6BisM2yrIhR5FHYyQUTd
- GO481+tWXmUwKO4YSCveRg6XsGEwkcwSccCdZB620O+qVNptn0B282Jt0aqmEBS1BtlPdpH9bK+
- iNj/lJfjkY771pw6EOEFIa
-X-Received: by 2002:a05:690e:190a:b0:67c:1b55:8b28 with SMTP id
- 956f58d0204a3-67df441503fmr11935043d50.56.1796033419245; Mon, 30 Nov 2026
- 02:10:19 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <Sairaj.K@amd.com>) id 1xXyR0-0001Qv-Di
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 05:16:34 -0500
+Received: from mail-southcentralusazlp170130001.outbound.protection.outlook.com
+ ([2a01:111:f403:c10c::1] helo=SA9PR02CU001.outbound.protection.outlook.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <Sairaj.K@amd.com>) id 1xXyQy-0000t2-1T
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 05:16:34 -0500
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=xef2nwuQwFSjPTVr4a25k73hNlF+w/UAMqHEeUUOeVIhWuEKgaG1lAK/kGONTDtLVpNJA7eARMv+c7fEMMQSb9UMy7+3WrewLqXI9m8OC4ec8BrlnerN83fLDVDAk8eWPGLt0Q2bO+UKXA9WIChRuYvw/nwM3B/9zJDJtM7BmZpWfGwdQxk1BatuCpyeS3cyFBVtOJYIIoqUob2SUgzmGy9KfgXwnvqXnulG+XtgIFP8PjuxsxI6omyQsmvYaugLOwfr6LKmFSrV8OsikJLS2Ja3C559OrInk3b1hT3GNUQ2dT3EgA+Sv7KWA0I0gsl7Q8NcaAdnMNNeMbnEWH5PAw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ADQ9m9Jr0zBL+n1eFIm1NEBkIUXOarQcOeufm31WXow=;
+ b=jLcJM8tOCTEwajb9O6KlM+56+YhcwItT9VMrudcelWsMVVyNCtTWl9HoISrTHZiY6EkxM+1cS+Fc/2sJkhHtiHv/0RddVzeqKbdcLj1HpjUb4z3pXRjxiFkvMroh0Rj//XLtO7zheM2vzFhplIY4YgxFyvY3S+DA6KnbiAgxbk8wCSStQcPDNpAuDuSi3iL4okVBGherbiLHZIYtDtRqlQ0BvtpAMRt3LB1o24BAgvEPEGlIO2S2/8qIbR6jc9uvxSbg9LH5+2Rlky8fegE5RHpJ1Y08Jzx6JUEgO+9FWlUfvdHu7OB+XWIysGl1WBTYDA9VlpHcnfhZpLEft0fOMQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=bull.com smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ADQ9m9Jr0zBL+n1eFIm1NEBkIUXOarQcOeufm31WXow=;
+ b=nh/TRjz/Z90AjSuED5fXQ3QsTsETdZZPXI+gMnTJX+KFo0BQ2G1gzwN4TVgkQuZ1x1vq+41+SNWq0IRLzpNg0RuSUOToOZYwU14cWaImBYOchgm401/y/606Znzdb3/Ilxb6552OBgAxDyy/IMFsO/rRJTVTkmPwfZZ3++dYaZk=
+Received: from SJ0PR05CA0069.namprd05.prod.outlook.com (2603:10b6:a03:332::14)
+ by LV3PR12MB9096.namprd12.prod.outlook.com (2603:10b6:408:198::22)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
+ 2026 10:16:25 +0000
+Received: from SJ1PEPF00002322.namprd03.prod.outlook.com
+ (2603:10b6:a03:332:cafe::e) by SJ0PR05CA0069.outlook.office365.com
+ (2603:10b6:a03:332::14) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.3 via Frontend Transport; Mon, 30
+ Nov 2026 10:16:25 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ SJ1PEPF00002322.mail.protection.outlook.com (10.167.242.84) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 10:16:25 +0000
+Received: from BLR-L1-SARUNKOD.amd.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
+ 2026 04:16:20 -0600
+From: Sairaj Kodilkar <sarunkod@amd.com>
+To: =?UTF-8?q?Cl=C3=A9ment=20Mathieu--Drif?= <clement.mathieu--drif@bull.com>, 
+ "Michael S. Tsirkin" <mst@redhat.com>, Alejandro Jimenez
+ <alejandro.j.jimenez@oracle.com>, Ani Sinha <anisinha@redhat.com>, "Igor
+ Mammedov" <imammedo@redhat.com>, Jason Wang <jasowangio@gmail.com>, "Marcelo
+ Tosatti" <mtosatti@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>, "Richard
+ Henderson" <richard.henderson@linaro.org>, Sairaj Kodilkar
+ <sarunkod@amd.com>, Yi Liu <yi.l.liu@intel.com>, <kvm@vger.kernel.org>,
+ <qemu-devel@nongnu.org>
+CC: <Vasant.Hegde@amd.com>, <Suravee.Suthikulpanit@amd.com>
+Subject: [PATCH 1/6] hw/i386: Track the IOMMU to which IOAPIC is attached
+Date: Mon, 30 Nov 2026 15:42:32 +0530
+Message-ID: <20261130101237.1416-2-sarunkod@amd.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261130101237.1416-1-sarunkod@amd.com>
+References: <20261130101237.1416-1-sarunkod@amd.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261126143258.1056688-1-frank.mehnert@kernkonzept.com>
- <20261126143258.1056688-2-frank.mehnert@kernkonzept.com>
-In-Reply-To: <20261126143258.1056688-2-frank.mehnert@kernkonzept.com>
-From: Peter Maydell <peter.maydell@linaro.org>
-Date: Mon, 30 Nov 2026 10:10:06 +0000
-X-Gm-Features: Aa3M54ryMRNg7ykHtmh4s7Znevn-0eZFAaloVlAaZWVtBST38SqXngdIdYutKmI
-Message-ID: <CAFEAcA9hm7zA3cL-VBDevT5B6bhwOK18RgjDCnWfE3047mwzrQ@mail.gmail.com>
-Subject: Re: [PATCH for-11.2 v2 1/2] target/arm: set the event register on a
- failed store-exclusive
-To: Frank Mehnert <frank.mehnert@gmail.com>
-Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org, alex.bennee@linaro.org, 
- Frank Mehnert <frank.mehnert@kernkonzept.com>, 
- Richard Henderson <richard.henderson@linaro.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2607:f8b0:4864:20::b135;
- envelope-from=peter.maydell@linaro.org; helo=mail-yx1-xb135.google.com
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ1PEPF00002322:EE_|LV3PR12MB9096:EE_
+X-MS-Office365-Filtering-Correlation-Id: dac98b02-0765-4ac0-a0e9-08df4ecafd98
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|36860700016|1800799024|7416014|376014|23010399003|82310400026|921020|10067099003|56012099006|11063799006|261022105027099003|261021123027099003|261021121427099003|261026121527099003|261026140227099003|261028144727099003|261102123227099003|261009223027099003|18002099003|22082099003;
+X-Microsoft-Antispam-Message-Info: XOYAYi80OecfWsGhgEXE0JdiarJZozk6QMvOEczox0RVMO5Uana24RNshHCVIOP+AdUjQiCOG0bVNIyfzhOQyFTDmN5meXQX/ICgGjQhVNpbPiY2XKfloRLIxU4DrtIsORuF+KjZxai1sX8aPspCmDCHsAxmG4dJlmtfDCM4j4VB/JiptBDHo48hqPtEML+4Ksrven45H74ND1Zg80K9Yqlv1vB/4Cppgi/0o4ayIeiop3IqgsUJG6rU+WYwwlS3nweI/b/0nNkQmdNxJStotg0WGRIoyRojqDQCivWoAAcAtjU38ydTfSpImpFebDD7FNQbDECkFI4EEyWKxNh6FccZBV3gv0jMub7AMh9XPoi7aCQqX2W2dCs93B3mad284Row3fFVxb0pjya3TWYigMt3WrAWESku14x5Q2JEjmBBDGoS7FFhgKFZdtWfT8MD3YaL8kdJtqnoInkF/QWCMJGR1XtzS+kqJVBB7HIHMZPHAp2P4KHyTjB5VSBz6zC8TVv2n3iy/8YAzwKPnrWtgXuGA0uV+bipwrKJILC6mj7LNvdCcqcswHZGHuMwxmojFV5eRxBB2YedryI8W/XtnVWGZRhpZx5wwDtSRgnuZBV8zI9i8ChFSS1WMbD0F2T3pyPaJ9oEv41TNekCy4BBB0NuTcUd/GUqINnQpGMEZETuN+Bp/Lt+W50ErjmE72fIG9KedrmMh11m9jCKhB649/cX7cpUL8bgeM3EA4YEaWzGoOE8GeEHOHqxJh88j7B0
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(36860700016)(1800799024)(7416014)(376014)(23010399003)(82310400026)(921020)(10067099003)(56012099006)(11063799006)(261022105027099003)(261021123027099003)(261021121427099003)(261026121527099003)(261026140227099003)(261028144727099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: c3WegYsW4FXUa/9Fg41S9jOB5VOh6DR5Q+9Ocr+aEEcWHS58Askv3LoGTvsuS+7spYs84/ZIJdQMpK5IWHc9mfw6LJMOaEpKA6eY8PfxpVlC3tDIaxlkESdJFUrHkFnJkUUBKoPkvDKYOoMXvwKwXcmX7kipvwUd/BRcVpNBYXhwrqbapPjt6Tv21TBVquuB+pWK5Kl1zuAUiOV9f7a152AiEQDz7kchs6pKqEFsKyWv0O/zOp+R1Ss6E3MBX7OOfhFmOVM1wZTDuQkNW0uFpP1oi8PIcn/1RfRJavuAxBTYcEmIo/GmxD/itEcD1QeNf7IzKHzU6BaOqowtaOIQIiRqLkZbecW2GXmeAjT6OwHd3bpZfH29ACwYK0VRq926NNN7q7nfpvsSS7YS2ASTnHOovH10H1v/NIvWUEI2E3aGOXnz2MYnhnvLlPRFFoV5
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 10:16:25.4236 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: dac98b02-0765-4ac0-a0e9-08df4ecafd98
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: SJ1PEPF00002322.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV3PR12MB9096
+Received-SPF: pass client-ip=2a01:111:f403:c10c::1;
+ envelope-from=Sairaj.K@amd.com;
+ helo=SA9PR02CU001.outbound.protection.outlook.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -118,107 +125,172 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 26 Nov 2026 at 14:33, Frank Mehnert <frank.mehnert@gmail.com> wrote=
-:
->
-> Since WFE may sleep on A-profile, a WFE executed outside an exclusive
-> region halts the vCPU until an event arrives. Lock code commonly
-> branches back to WFE after a failed store-exclusive, for example:
->
->   1: wfe
->      ldaxr  w1, [x0]
->      cbnz   w1, 1b
->      stxr   w2, w3, [x0]
->      cbnz   w2, 1b
->
-> The store-exclusive clears exclusive_addr, so the following WFE sleeps.
-> On hardware, the store by another PE that made the store-exclusive fail
-> cleared the global monitor of this PE, and clearing the global monitor
-> sets the Event Register (Arm ARM D1.6.1, R_XRZRK). The WFE then
-> completes immediately. QEMU does not model this, so with interrupts
-> masked and no event stream the vCPU sleeps until another PE executes
-> SEV, which such lock code never does.
->
-> Set the Event Register when a store-exclusive fails, in both the
-> AArch64 and the AArch32 translator. A failure for another reason causes
-> a spurious wakeup, which the architecture permits.
->
-> Fixes: 01b223f895a7 ("target/arm: enable WFE sleeping for A-profile")
-> Resolves: https://gitlab.com/qemu-project/qemu/-/issues/4938
-> Reviewed-by: Alex Benn=C3=A9e <alex.bennee@linaro.org>
-> Signed-off-by: Frank Mehnert <frank.mehnert@kernkonzept.com>
-> ---
->  target/arm/tcg/translate-a64.c | 7 ++++++-
->  target/arm/tcg/translate.c     | 7 ++++++-
->  2 files changed, 12 insertions(+), 2 deletions(-)
->
-> diff --git a/target/arm/tcg/translate-a64.c b/target/arm/tcg/translate-a6=
-4.c
-> index 49472f7d97..45f3b3df03 100644
-> --- a/target/arm/tcg/translate-a64.c
-> +++ b/target/arm/tcg/translate-a64.c
-> @@ -3531,10 +3531,15 @@ static void gen_store_exclusive(DisasContext *s, =
-int rd, int rt, int rt2,
->          tcg_gen_setcond_i64(TCG_COND_NE, tmp, tmp, cpu_exclusive_val);
->      }
->      tcg_gen_mov_i64(cpu_reg(s, rd), tmp);
-> -    tcg_gen_br(done_label);
-> +    tcg_gen_brcondi_i64(TCG_COND_EQ, tmp, 0, done_label);
->
->      gen_set_label(fail_label);
->      tcg_gen_movi_i64(cpu_reg(s, rd), 1);
-> +    /*
-> +     * A failing store-exclusive means the global monitor was cleared, w=
-hich
-> +     * generates a WFE wakeup event.
-> +     */
+Hardware accelerated vIOMMU on AMD requires one vIOMMU per host IOMMU
+that backs assigned devices, so a guest can have multiple AMD vIOMMUs.
 
-We might add "Architecturally the wakeup event should have happened when
-the store by the other CPU happened, but we do it here."
+The IOAPIC sits outside the PCI hierarchy, so its IOMMU cannot be
+looked up from a PCI bus. With multiple vIOMMUs, x86_iommu_get_default()
+no longer identifies it, yet KVM MSI route fixup, IVRS construction and
+the IEC notifier registration all need the IOMMU that remaps IOAPIC
+interrupts.
 
-> +    gen_event_reg();
->      gen_set_label(done_label);
->      tcg_gen_movi_i64(cpu_exclusive_addr, -1);
+Record it in the x86 machine state when the IOMMU is realized.
 
-The architecture permits the global monitor to be cleared when a
-StoreExcl() succeeds as well as when it fails. Given that gen_event_reg()
-is just a byte-store, we could also unconditionally do it after the
-done_label, to avoid the branching around. Not sure which is preferable.
+Signed-off-by: Sairaj Kodilkar <sarunkod@amd.com>
+---
+ hw/i386/acpi-build.c  |  4 +++-
+ hw/i386/amd_iommu.c   |  4 +++-
+ hw/i386/intel_iommu.c |  1 +
+ hw/i386/pc.c          |  1 +
+ hw/intc/ioapic.c      | 18 +++++++++---------
+ include/hw/i386/x86.h |  4 ++++
+ target/i386/kvm/kvm.c |  4 ++--
+ 7 files changed, 23 insertions(+), 13 deletions(-)
 
->  }
-> diff --git a/target/arm/tcg/translate.c b/target/arm/tcg/translate.c
-> index 442c34ce84..2eef2ceef2 100644
-> --- a/target/arm/tcg/translate.c
-> +++ b/target/arm/tcg/translate.c
-> @@ -2137,10 +2137,15 @@ static void gen_store_exclusive(DisasContext *s, =
-int rd, int rt, int rt2,
->          tcg_gen_setcond_i32(TCG_COND_NE, t0, t0, t2);
->      }
->      tcg_gen_mov_i32(cpu_R[rd], t0);
-> -    tcg_gen_br(done_label);
-> +    tcg_gen_brcondi_i32(TCG_COND_EQ, t0, 0, done_label);
->
->      gen_set_label(fail_label);
->      tcg_gen_movi_i32(cpu_R[rd], 1);
-> +    /*
-> +     * A failing store-exclusive means the global monitor was cleared, w=
-hich
-> +     * generates a WFE wakeup event.
-> +     */
-> +    gen_event_reg();
->      gen_set_label(done_label);
->      tcg_gen_movi_i64(cpu_exclusive_addr, -1);
->  }
-> --
-> 2.55.0
+diff --git a/hw/i386/acpi-build.c b/hw/i386/acpi-build.c
+index 84a8b14d83a6..a2a04de15ba1 100644
+--- a/hw/i386/acpi-build.c
++++ b/hw/i386/acpi-build.c
+@@ -1885,6 +1885,8 @@ build_amd_iommu(GArray *table_data, BIOSLinker *linker, const char *oem_id,
+ {
+     AMDVIState *s = AMD_IOMMU_DEVICE(x86_iommu_get_default());
+     GArray *ivhd_blob = g_array_new(false, true, 1);
++    X86IOMMUState *x86_iommu = X86_IOMMU_DEVICE(s);
++    X86MachineState *x86ms = X86_MACHINE(qdev_get_machine());
+     AcpiTable table = { .sig = "IVRS", .rev = 1, .oem_id = oem_id,
+                         .oem_table_id = oem_table_id };
+     uint16_t iommu_devid = pci_get_bdf(&s->pci->dev);
+@@ -1930,7 +1932,7 @@ build_amd_iommu(GArray *table_data, BIOSLinker *linker, const char *oem_id,
+      * Linux IOMMU driver checks for the special IVHD device (type IO-APIC).
+      * See Linux kernel commit 'c2ff5cf5294bcbd7fa50f7d860e90a66db7e5059'
+      */
+-    if (x86_iommu_ir_supported(x86_iommu_get_default())) {
++    if (x86ms->ioapic_iommu == x86_iommu) {
+         build_append_int_noprefix(ivhd_blob,
+                                  (0x1ull << 56) |           /* type IOAPIC */
+                                  (IOAPIC_SB_DEVID << 40) |  /* IOAPIC devid */
+diff --git a/hw/i386/amd_iommu.c b/hw/i386/amd_iommu.c
+index be4b9b28ef60..031ecbdb3de5 100644
+--- a/hw/i386/amd_iommu.c
++++ b/hw/i386/amd_iommu.c
+@@ -2732,6 +2732,7 @@ static void amdvi_sysbus_realize(DeviceState *dev, Error **errp)
+     MachineState *ms = MACHINE(qdev_get_machine());
+     PCMachineState *pcms = PC_MACHINE(ms);
+     X86MachineState *x86ms = X86_MACHINE(ms);
++    X86IOMMUState *x86_iommu = X86_IOMMU_DEVICE(s);
+     PCIBus *iommu_bus;
+ 
+     if (s->pci_id) {
+@@ -2796,9 +2797,10 @@ static void amdvi_sysbus_realize(DeviceState *dev, Error **errp)
+      * AMD IOMMU IVRS, hence create a ioapic_as with root bus even though AMD
+      * IOMMU is not serving devices attached to root bus.
+      */
+-    if (x86_iommu_ir_supported(X86_IOMMU_DEVICE(s))) {
++    if (!x86ms->ioapic_iommu && x86_iommu_ir_supported(X86_IOMMU_DEVICE(s))) {
+         x86ms->ioapic_as = amdvi_host_dma_iommu(pcms->pcibus, s,
+                                                 AMDVI_IOAPIC_SB_DEVID);
++        x86ms->ioapic_iommu = x86_iommu;
+     }
+ 
+     if (kvm_enabled() && x86ms->apic_id_limit > 255 && !s->xtsup) {
+diff --git a/hw/i386/intel_iommu.c b/hw/i386/intel_iommu.c
+index 01befad9a55b..5c1afeaa3940 100644
+--- a/hw/i386/intel_iommu.c
++++ b/hw/i386/intel_iommu.c
+@@ -5704,6 +5704,7 @@ static void vtd_realize(DeviceState *dev, Error **errp)
+     pci_setup_iommu(bus, &vtd_iommu_ops, dev);
+     /* Pseudo address space under root PCI bus. */
+     x86ms->ioapic_as = vtd_host_dma_iommu(bus, s, Q35_PSEUDO_DEVFN_IOAPIC);
++    x86ms->ioapic_iommu = X86_IOMMU_DEVICE(dev);
+ }
+ 
+ static void vtd_class_init(ObjectClass *klass, const void *data)
+diff --git a/hw/i386/pc.c b/hw/i386/pc.c
+index 4737eb471c14..f36fd02e9823 100644
+--- a/hw/i386/pc.c
++++ b/hw/i386/pc.c
+@@ -920,6 +920,7 @@ void pc_memory_init(PCMachineState *pcms,
+ 
+     /* Init default IOAPIC address space */
+     x86ms->ioapic_as = &address_space_memory;
++    x86ms->ioapic_iommu = NULL;
+ 
+     /* Init ACPI memory hotplug IO base address */
+     pcms->memhp_io_base = ACPI_MEMORY_HOTPLUG_BASE;
+diff --git a/hw/intc/ioapic.c b/hw/intc/ioapic.c
+index e171cf843247..2f0b4b3dcce4 100644
+--- a/hw/intc/ioapic.c
++++ b/hw/intc/ioapic.c
+@@ -439,15 +439,15 @@ static void ioapic_machine_done_notify(Notifier *notifier, void *data)
+     IOAPICCommonState *s = container_of(notifier, IOAPICCommonState,
+                                         machine_done);
+     X86MachineState *x86ms = X86_MACHINE(qdev_get_machine());
+-
+-    if (accel_irqchip_is_split() && x86ms->ioapic_as != &address_space_memory) {
+-        X86IOMMUState *iommu = x86_iommu_get_default();
+-        if (iommu) {
+-            /* Register this IOAPIC with IOMMU IEC notifier, so that
+-             * when there are IR invalidates, we can be notified to
+-             * update kernel IR cache. */
+-            x86_iommu_iec_register_notifier(iommu, ioapic_iec_notifier, s);
+-        }
++    X86IOMMUState *iommu = x86ms->ioapic_iommu;
++
++    if (accel_irqchip_is_split() && iommu) {
++        /*
++         * Register this IOAPIC with IOMMU IEC notifier, so that
++         * when there are IR invalidates, we can be notified to
++         * update kernel IR cache.
++         */
++        x86_iommu_iec_register_notifier(iommu, ioapic_iec_notifier, s);
+     }
+ #endif
+ }
+diff --git a/include/hw/i386/x86.h b/include/hw/i386/x86.h
+index abb073ca47d3..43da8ced1933 100644
+--- a/include/hw/i386/x86.h
++++ b/include/hw/i386/x86.h
+@@ -26,6 +26,7 @@
+ #include "hw/isa/isa.h"
+ #include "qom/object.h"
+ #include "system/igvm-cfg.h"
++#include "hw/i386/x86-iommu.h"
+ 
+ struct X86MachineClass {
+     MachineClass parent;
+@@ -85,6 +86,9 @@ struct X86MachineState {
+      */
+     AddressSpace *ioapic_as;
+ 
++    /* IOMMU used by IOAPIC */
++    X86IOMMUState *ioapic_iommu;
++
+     /*
+      * Ratelimit enforced on detected bus locks in guest.
+      * The default value of the bus_lock_ratelimit is 0 per second,
+diff --git a/target/i386/kvm/kvm.c b/target/i386/kvm/kvm.c
+index 76528f1123f4..9bedf1fe680b 100644
+--- a/target/i386/kvm/kvm.c
++++ b/target/i386/kvm/kvm.c
+@@ -6771,8 +6771,8 @@ int kvm_arch_fixup_msi_route(struct kvm_irq_routing_entry *route,
+ 
+     if (dev) {
+         iommu = x86_iommu_device_get(dev);
+-    } else if (x86ms->ioapic_as != &address_space_memory) {
+-        iommu = x86_iommu_get_default();
++    } else if (x86ms->ioapic_iommu) {
++        iommu = x86ms->ioapic_iommu;
+     }
+ 
+     if (iommu) {
+-- 
+2.34.1
 
--- PMM
 
