@@ -1,100 +1,83 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEBD4606A31C
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 06:11:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78720606A31C
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 06:46:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N9HDuTX2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LpXXQqbP
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xXucB-0008HV-AZ; Mon, 30 Nov 2026 01:11:51 -0500
+	id 1xXv8p-0004Y5-Br; Mon, 30 Nov 2026 01:45:35 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xXuZ9-0006NO-JD
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 01:08:45 -0500
-Received: from mail-pl1-x631.google.com ([2607:f8b0:4864:20::631])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xXuZ7-0001c7-Sz
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 01:08:43 -0500
-Received: by mail-pl1-x631.google.com with SMTP id
- d9443c01a7336-2f045b921caso56756775ad.3
- for <qemu-devel@nongnu.org>; Sun, 29 Nov 2026 22:08:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796018919; x=1796623719; darn=nongnu.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=NfxgsfFL3z+BqjUmRheA551jcR6Rdy5eIG2i035fG30=;
- b=N9HDuTX2s+EGcyUVR4l0Geb/QspLo+TYHoP6Ukmzhv9NovrH2wiu+5cHnikbJSOdfz
- TOPi1m6VaLmm538U1b9fi2TqzkHw+IeuHz34ErLLScxCwUq7ihkpO4B/Qm+9n4n+/kDy
- wEux+VcoJue7HDvt3WDDuJbLSnJOBLkNdA+zP2z3l3A0z37cfeqsyKmqcPjPNgqgUAoI
- Pv7X1u42cXn4lPtNNK10+e5PDET8aRgvjG3145pdaofJx/scQbMSffwOr3z2v/SkrLXj
- qF7jWn1/C+fRKfc/eBz+thRmH1P9LOVQQkyqHh6eXImON1ef3pqbaXGJLfRFBDkz1eKY
- qzcQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796018919; x=1796623719;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=NfxgsfFL3z+BqjUmRheA551jcR6Rdy5eIG2i035fG30=;
- b=qFZC9KVNOBNn79bEQgogFJ/HAQVjj3xbUMXSp/xLaHRGBgHVnARFcBrotxAGVAYRH9
- LVBuWVNun1/zAB6xvIw1d85xN1CgXHxzqNzOmhah6fn9iYCpjr1he3sqpU53epWeQp1o
- 39xjCo1fxOMmMr0caJLC2m/PkUBwXRqVdIC1BUtNoED9D+VbDP4rJKiLJiDRhbmus2Qs
- IuC7VZ66dtpagSPi9lf9hmN0VwuwgOgBIf2+H43fHrbLQ/RR2La4gbBWQLWNnJTc2coZ
- yAaukWr05PWFk8EddJaxpc0V8lsG3frTHzcbMA94ZpMjqvWtbwN7aMWPSIlc+0g2Vblt
- 8H+Q==
-X-Gm-Message-State: APuU4Z8ZKmaMcVnley4x+lLd/LeMmPB7yjPOlMUdI8X5YJsC5SkdZqCg
- jcVR/2Fnsb/gUzFFEgitcWsIgvp0eDv7C/OgOPbAiXgKlRZezOwd4Vov
-X-Gm-Gg: AZFdTZd11JpVxwO5iBKwO1peKuuhvUvwSyiEHL3xYrtwSrPFQ/zB3vomWYAU3Os8Juk
- nC/+9++KhLNr7QXl1wv10ljDQhjAvv4h6yNVbxoWWhvbiolK5cIqUCEyhGe3d8JEfRfO7a7PLx4
- 6D6ql5wPfhCnYM5fmNzehhFCtDl9mzGZ2SHUVMfIFPX770FcwPiuAoJF7CNb5TMln5eKfi1Ot5p
- qxQk1vEhHCS6J7Xc8r7nePwvRWKf07pgJWwCkf5vlxBtnZa3AKys20YclTp2tncWAbuoG1fWJZV
- C8pZ2C3i4UiijqYW9d9hqCC2vEMtagEy7FCxmLrv7sN95H74ee3GH1FLeQGQzdeIl0aaO6DUU2m
- /ZQBPi0zRWmkxJ/ELmt47jAHpnmhQIPKWGI22Xy35XCDkVXfMYMkUpgl6cBAX+9mBTGx0L0oU/8
- V+tS4RGWLKYc25J6xu74Nb2cGzdG1LJG4gDXa4YnvWTlEJ3OFGceZfAnsXjdcnZbmZp8SDyn/Xb
- FWxRrdU/wRs7T6n+OME6xbHq8udBq68jqTO9jy+9Ot6Sp+e1sTSnfQYeLapgwQV7dWmRisepCS8
- 7H09NrYO5wCrqpaJtD+2a9zLibSitX4WVHpPkBA0tKM0zGw3hm/DyiuP3dHRzHvZ84oEXSfs5ml
- NUvzOwKvv8K0Mx6tOxCGWDxRbTj9C5Zk=
-X-Received: by 2002:a17:903:f83:b0:2df:8f19:5db8 with SMTP id
- d9443c01a7336-2f03f1d09e3mr330570865ad.59.1796018918926; 
- Sun, 29 Nov 2026 22:08:38 -0800 (PST)
-Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
- [2605:bc80:3010:104:21e:67ff:fefd:7034])
- by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f03f0c42a6sm160787805ad.23.2026.11.29.22.08.38
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 29 Nov 2026 22:08:38 -0800 (PST)
-From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Mon, 30 Nov 2026 06:08:24 +0000
-Subject: [PATCH 4/8] hw/ppc/ppce500_spin: Convert to Resettable interface
+ (Exim 4.90_1) (envelope-from <fustini@kernel.org>)
+ id 1xXv8n-0004Uy-Ac; Mon, 30 Nov 2026 01:45:33 -0500
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <fustini@kernel.org>)
+ id 1xXv8k-0003OJ-DC; Mon, 30 Nov 2026 01:45:33 -0500
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 1436843C07;
+ Mon, 30 Nov 2026 06:45:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94AD41F00896;
+ Mon, 30 Nov 2026 06:45:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796021129;
+ bh=MnRNQsRTpgGwunWk0HVvWn2VMokxbdOtJk4QL6r+AOQ=;
+ h=From:Date:Subject:References:In-Reply-To:To:Cc;
+ b=LpXXQqbP3V94gZX/d/3gkyv1yymGH6byqpii0admFNHxWAsr9jC3JnrGA0PgZUzhs
+ MitRKHQJA1KpAmTYK80LTu05qLf76wXNXsGvXRgvmDNcx1d/fQJCy4f2ZuGeGZNxvA
+ yN/H+PjrwLkOH2aPWTUzjc3m3KHOL8ymn/zM7ICdOQsq9VnrMKjdnKqimAjV6ftIBU
+ PUlzBQd4ADn2FD93Lf9piaR2CVgfc7GV8e3xwWhTLyIzEsmKL6176uAhTSg1cubX3k
+ kTb2+rY6LcuA3c70EIsqp8fFTOSwEm8/wnC7zlhf7zUcJYZfNe9Arnw1rJLaWQUhiO
+ 07dDVzNMJATSA==
+From: Drew Fustini <fustini@kernel.org>
+Date: Sun, 29 Nov 2026 22:45:26 -0800
+Subject: [PATCH v3 2/2] hw/riscv: add support for ACPI RQSC table
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261130-ppc-resettable-v1-4-dc9f7fe881e4@gmail.com>
-References: <20261130-ppc-resettable-v1-0-dc9f7fe881e4@gmail.com>
-In-Reply-To: <20261130-ppc-resettable-v1-0-dc9f7fe881e4@gmail.com>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261129-riscv-rqsc-v3-2-dc15db6e9915@kernel.org>
+References: <20261129-riscv-rqsc-v3-0-dc15db6e9915@kernel.org>
+In-Reply-To: <20261129-riscv-rqsc-v3-0-dc15db6e9915@kernel.org>
 To: qemu-devel@nongnu.org
-Cc: Nicholas Piggin <npiggin@gmail.com>, 
- Aditya Gupta <adityag@linux.ibm.com>, Glenn Miles <milesg@linux.ibm.com>, 
- Harsh Prateek Bora <harshpb@linux.ibm.com>, qemu-ppc@nongnu.org, 
- Bernhard Beschow <shentey@gmail.com>, 
- Amit Machhiwal <amachhiw@linux.ibm.com>, 
- =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::631;
- envelope-from=aleszlucero@gmail.com; helo=mail-pl1-x631.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+Cc: qemu-riscv@nongnu.org, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Alistair Francis <alistair.francis@wdc.com>, 
+ Sunil V L <sunilvl@oss.qualcomm.com>, 
+ Anup Patel <anup.patel@oss.qualcomm.com>, Weiwei Li <liwei1518@gmail.com>, 
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>, 
+ Liu Zhiwei <zhiwei_liu@linux.alibaba.com>, 
+ Chao Liu <chao.liu@processmission.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+ Nicolas Pitre <npitre@baylibre.com>, 
+ =?utf-8?q?Kornel_Dul=C4=99ba?= <mindal@semihalf.com>, 
+ Atish Patra <atish.patra@linux.dev>, 
+ =?utf-8?q?Radim_Kr=C4=8Dm=C3=A1=C5=99?= <radim.krcmar@oss.qualcomm.com>, 
+ yunhui cui <cuiyunhui@bytedance.com>, Chen Pei <cp0613@linux.alibaba.com>, 
+ guo.wenjia23@zte.com.cn, liu.qingtao2@zte.com.cn, 
+ Jinjie Ruan <ruanjinjie@huawei.com>, Jinjie Ruan <2118537295@qq.com>, 
+ "Michael S. Tsirkin" <mst@redhat.com>, Igor Mammedov <imammedo@redhat.com>, 
+ Ani Sinha <anisinha@redhat.com>, Vasudevan Srinivasan <vasu@rivosinc.com>, 
+ Drew Fustini <fustini@kernel.org>
+X-Mailer: b4 0.16-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=15349; i=fustini@kernel.org;
+ h=from:subject:message-id; bh=z2gazhpzUWEn4CzgogNFPVe1P2O7Uw+bFG5+lSCA3PQ=;
+ b=owGbwMvMwCV2+43O4ZsaG3kYT6slMWTzSrdfOznj2ykzCU6Zemn76s6Jup9nHrBZc5PT++C5f
+ Vs7D2pf6ChlYRDjYpAVU2TZ9CHvwhKv0K8L5r/YBjOHlQlkCAMXpwBMJPYEw28WYY7M7cGBa+wn
+ vz20XlLuEZdG68+ftzb9Ei19Mmu3obkVw1/pb0WzDK6dr5qSVrHt6/F0vRmGK/dNLb9wanrZzqt
+ ave+YAQ==
+X-Developer-Key: i=fustini@kernel.org; a=openpgp;
+ fpr=1B6F948213EA489734F3997035D5CD577C1E6010
+Received-SPF: pass client-ip=2600:3c0a:e001:78e:0:1991:8:25;
+ envelope-from=fustini@kernel.org; helo=sea.source.kernel.org
+X-Spam_score_int: -43
+X-Spam_score: -4.4
+X-Spam_bar: ----
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -106,61 +89,443 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-23.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Replace the deprecated device_class_set_legacy_reset() with the
-three-phase ResettableClass interface by setting phases.hold directly,
-as TYPE_SYS_BUS_DEVICE does not implement a parent reset method.
+Build the ACPI RISC-V Quality of Service Controllers (RQSC) table for
+the virt machine when CBQRI controllers are present. A capacity
+controller is described by the PPTT Cache ID of the cache it backs and
+a bandwidth controller by the SRAT proximity domain of its NUMA node.
 
-Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+Make RISCV_VIRT select RISCV_CBQRI as the table code calls into the
+CBQRI devices.
+
+Link: https://github.com/riscv-non-isa/riscv-rqsc/releases/tag/v1.0.0
+Co-developed-by: Vasudevan Srinivasan <vasu@rivosinc.com>
+Signed-off-by: Vasudevan Srinivasan <vasu@rivosinc.com>
+Signed-off-by: Drew Fustini <fustini@kernel.org>
 ---
- hw/ppc/ppce500_spin.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ hw/riscv/Kconfig           |   2 +-
+ hw/riscv/cbqri_bandwidth.c |  11 ++
+ hw/riscv/cbqri_capacity.c  |  11 ++
+ hw/riscv/virt-acpi-build.c | 292 ++++++++++++++++++++++++++++++++++++++++++++-
+ include/hw/riscv/cbqri.h   |  18 +++
+ 5 files changed, 332 insertions(+), 2 deletions(-)
 
-diff --git a/hw/ppc/ppce500_spin.c b/hw/ppc/ppce500_spin.c
-index 85bdcac..6f25b9d 100644
---- a/hw/ppc/ppce500_spin.c
-+++ b/hw/ppc/ppce500_spin.c
-@@ -31,6 +31,7 @@
- #include "qemu/module.h"
- #include "qemu/units.h"
- #include "hw/core/hw-error.h"
-+#include "hw/core/resettable.h"
- #include "hw/core/sysbus.h"
- #include "system/hw_accel.h"
- #include "hw/ppc/ppc.h"
-@@ -57,9 +58,9 @@ struct SpinState {
-     SpinInfo spin[MAX_CPUS];
- };
+diff --git a/hw/riscv/Kconfig b/hw/riscv/Kconfig
+index 983b90982549..0fb1f1f48685 100644
+--- a/hw/riscv/Kconfig
++++ b/hw/riscv/Kconfig
+@@ -76,7 +76,7 @@ config RISCV_VIRT
+     select ACPI
+     select ACPI_PCI
+     select RISCV_DEVICE_COMMON
+-    imply RISCV_CBQRI
++    select RISCV_CBQRI
  
--static void spin_reset(DeviceState *dev)
-+static void spin_reset_hold(Object *obj, ResetType type)
- {
--    SpinState *s = E500_SPIN(dev);
-+    SpinState *s = E500_SPIN(obj);
-     int i;
- 
-     for (i = 0; i < MAX_CPUS; i++) {
-@@ -176,9 +177,9 @@ static void ppce500_spin_initfn(Object *obj)
- 
- static void ppce500_spin_class_init(ObjectClass *klass, const void *data)
- {
--    DeviceClass *dc = DEVICE_CLASS(klass);
-+    ResettableClass *rc = RESETTABLE_CLASS(klass);
- 
--    device_class_set_legacy_reset(dc, spin_reset);
-+    rc->phases.hold = spin_reset_hold;
+ config RISCV_SERVER_PLATFORM_REF
+     bool
+diff --git a/hw/riscv/cbqri_bandwidth.c b/hw/riscv/cbqri_bandwidth.c
+index 6c33d1738d27..8f4247b2b72c 100644
+--- a/hw/riscv/cbqri_bandwidth.c
++++ b/hw/riscv/cbqri_bandwidth.c
+@@ -760,4 +760,15 @@ DeviceState *riscv_cbqri_bc_create(hwaddr addr,
+     return dev;
  }
  
- static const TypeInfo ppce500_spin_info = {
++void riscv_cbqri_bc_get_details(DeviceState *ds, RqscController *rqsc)
++{
++    RiscvCbqriBandwidthState *bcs = RISCV_CBQRI_BC(ds);
++
++    rqsc->type = RQSC_CONTROLLER_TYPE_BANDWIDTH;
++    rqsc->mmio_base = bcs->mmio_base;
++    rqsc->rcid_count = bcs->nb_rcids;
++    rqsc->mcid_count = bcs->nb_mcids;
++    rqsc->node = bcs->node;
++}
++
+ type_init(riscv_cbqri_bc_register_types)
+diff --git a/hw/riscv/cbqri_capacity.c b/hw/riscv/cbqri_capacity.c
+index 288f0b9e0d77..e91a62e3bd75 100644
+--- a/hw/riscv/cbqri_capacity.c
++++ b/hw/riscv/cbqri_capacity.c
+@@ -809,4 +809,15 @@ DeviceState *riscv_cbqri_cc_create(hwaddr addr,
+     return dev;
+ }
+ 
++void riscv_cbqri_cc_get_details(DeviceState *ds, RqscController *rqsc)
++{
++    RiscvCbqriCapacityState *ccs = RISCV_CBQRI_CC(ds);
++
++    rqsc->type = RQSC_CONTROLLER_TYPE_CAPACITY;
++    rqsc->mmio_base = ccs->mmio_base;
++    rqsc->rcid_count = ccs->nb_rcids;
++    rqsc->mcid_count = ccs->nb_mcids;
++    rqsc->cache_level = ccs->cache_level;
++}
++
+ type_init(riscv_cbqri_cc_register_types)
+diff --git a/hw/riscv/virt-acpi-build.c b/hw/riscv/virt-acpi-build.c
+index 74a3eec592c4..f159ce270fc1 100644
+--- a/hw/riscv/virt-acpi-build.c
++++ b/hw/riscv/virt-acpi-build.c
+@@ -34,6 +34,7 @@
+ #include "hw/pci-host/gpex.h"
+ #include "hw/riscv/virt.h"
+ #include "hw/riscv/numa.h"
++#include "hw/riscv/cbqri.h"
+ #include "hw/virtio/virtio-acpi.h"
+ #include "kvm/kvm_riscv.h"
+ #include "migration/vmstate.h"
+@@ -279,6 +280,289 @@ spcr_setup(GArray *table_data, BIOSLinker *linker, RISCVVirtState *s)
+ /* RHCT Node[N] starts at offset 56 */
+ #define RHCT_NODE_ARRAY_OFFSET 56
+ 
++/*
++ * RISC-V Quality of Service Controllers (RQSC) table, v1.0
++ * https://github.com/riscv-non-isa/riscv-rqsc/releases/tag/v1.0.0
++ */
++
++/* RQSC Resource Type and Resource ID Type */
++#define RQSC_RESOURCE_TYPE_CACHE                0
++#define RQSC_RESOURCE_TYPE_MEMORY               1
++#define RQSC_RESOURCE_ID_TYPE_PROCESSOR_CACHE   0
++#define RQSC_RESOURCE_ID_TYPE_MEMORY_RANGE      1
++
++#define RQSC_MAX_CONTROLLERS                    10
++
++/* PPTT nodes start after the 36-byte table header */
++#define PPTT_NODE_ARRAY_OFFSET                  36
++/* PPTT revision 3 Cache Type Structure */
++#define PPTT_NODE_TYPE_CACHE                    1
++#define PPTT_CACHE_NODE_LEN                     28
++#define PPTT_CACHE_ID_OFFSET                    24
++
++static bool virt_has_cbqri(RISCVVirtState *vs)
++{
++    BusChild *kid;
++
++    if (!vs->platform_bus_dev) {
++        return false;
++    }
++
++    QTAILQ_FOREACH(kid, &vs->platform_bus_dev->parent_bus->children, sibling) {
++        const char *type = object_get_typename(OBJECT(kid->child));
++
++        if (!strcmp(type, TYPE_RISCV_CBQRI_BC) ||
++            !strcmp(type, TYPE_RISCV_CBQRI_CC)) {
++            return true;
++        }
++    }
++
++    return false;
++}
++
++static int rqsc_cmp_mmio_base(const void *a, const void *b)
++{
++    const RqscController *x = a, *y = b;
++
++    return x->mmio_base < y->mmio_base ? -1 : x->mmio_base > y->mmio_base;
++}
++
++static unsigned int gather_cbqri_details(RISCVVirtState *vs,
++                                         RqscController rqsc[])
++{
++    BusChild *kid;
++    unsigned int count = 0;
++
++    if (!vs->platform_bus_dev) {
++        return 0;
++    }
++
++    QTAILQ_FOREACH(kid, &vs->platform_bus_dev->parent_bus->children, sibling) {
++        const char *type = object_get_typename(OBJECT(kid->child));
++        bool is_bc = !strcmp(type, TYPE_RISCV_CBQRI_BC);
++        bool is_cc = !strcmp(type, TYPE_RISCV_CBQRI_CC);
++
++        if (!is_bc && !is_cc) {
++            continue;
++        }
++
++        if (count == RQSC_MAX_CONTROLLERS) {
++            error_setg(&error_fatal, "RQSC: more than %d CBQRI controllers",
++                       RQSC_MAX_CONTROLLERS);
++        }
++
++        if (is_bc) {
++            riscv_cbqri_bc_get_details(kid->child, &rqsc[count]);
++        } else {
++            riscv_cbqri_cc_get_details(kid->child, &rqsc[count]);
++        }
++        count++;
++    }
++
++    /*
++     * The bus lists its children newest first. Order the controllers by
++     * address so that the n-th capacity controller of a cache level is
++     * the one backing the n-th cache of that level.
++     */
++    qsort(rqsc, count, sizeof(*rqsc), rqsc_cmp_mmio_base);
++
++    return count;
++}
++
++/*
++ * Return the PPTT Cache ID of the idx-th unified cache of the given level,
++ * or -1 when there is none. Walk possible_cpus the way build_pptt() does.
++ */
++static int64_t rqsc_pptt_cache_id(MachineState *ms, unsigned int level,
++                                  unsigned int idx, unsigned int *num_caches)
++{
++    const CPUArchIdList *cpus = ms->possible_cpus;
++    int64_t socket_id = -1, cluster_id = -1, core_id = -1;
++    unsigned int n, found = 0;
++    CpuTopologyLevel topo;
++
++    *num_caches = 0;
++
++    switch (level) {
++    case 2:
++        topo = machine_get_cache_topo_level(ms, CACHE_LEVEL_AND_TYPE_L2);
++        break;
++    case 3:
++        topo = machine_get_cache_topo_level(ms, CACHE_LEVEL_AND_TYPE_L3);
++        break;
++    default:
++        return -1;
++    }
++
++    for (n = 0; n < cpus->len; n++) {
++        const CpuInstanceProperties *p = &cpus->cpus[n].props;
++        bool first;
++
++        switch (topo) {
++        case CPU_TOPOLOGY_LEVEL_SOCKET:
++            first = p->socket_id != socket_id;
++            break;
++        case CPU_TOPOLOGY_LEVEL_CLUSTER:
++            first = p->socket_id != socket_id || p->cluster_id != cluster_id;
++            break;
++        case CPU_TOPOLOGY_LEVEL_CORE:
++            first = p->socket_id != socket_id ||
++                    p->cluster_id != cluster_id || p->core_id != core_id;
++            break;
++        default:
++            return -1;
++        }
++
++        if (!first) {
++            continue;
++        }
++
++        socket_id = p->socket_id;
++        cluster_id = p->cluster_id;
++        core_id = p->core_id;
++
++        if (found++ == idx) {
++            return PPTT_CACHE_ID(UNIFIED_CACHE, level, n);
++        }
++    }
++
++    *num_caches = found;
++    return -1;
++}
++
++/*
++ * Return true if the PPTT at pptt_start holds a Cache Type Structure with
++ * the given Cache ID. build_pptt() does not emit every cache level for
++ * every smp-cache layout, for example an L3 cache placed at core level.
++ */
++static bool rqsc_pptt_has_cache_id(GArray *table_data, unsigned int pptt_start,
++                                   uint32_t id)
++{
++    const uint8_t *pptt = (const uint8_t *)table_data->data + pptt_start;
++    uint32_t len = ldl_le_p(pptt + 4);
++    uint32_t off = PPTT_NODE_ARRAY_OFFSET;
++
++    while (off + PPTT_CACHE_NODE_LEN <= len) {
++        uint8_t node_len = pptt[off + 1];
++
++        if (pptt[off] == PPTT_NODE_TYPE_CACHE &&
++            node_len >= PPTT_CACHE_NODE_LEN &&
++            ldl_le_p(pptt + off + PPTT_CACHE_ID_OFFSET) == id) {
++            return true;
++        }
++        if (!node_len) {
++            break;
++        }
++        off += node_len;
++    }
++
++    return false;
++}
++
++static void build_rqsc(GArray *table_data, BIOSLinker *linker,
++                       RISCVVirtState *s, unsigned int pptt_start)
++{
++    MachineState *ms = MACHINE(s);
++    RqscController rqsc[RQSC_MAX_CONTROLLERS];
++    unsigned int num, i, nr_cc[4] = {};
++    AcpiTable table = { .sig = "RQSC", .rev = 1, .oem_id = s->oem_id,
++                        .oem_table_id = s->oem_table_id };
++
++    acpi_table_begin(&table, table_data);
++
++    num = gather_cbqri_details(s, rqsc);
++
++    /* Number of QoS Controllers */
++    build_append_int_noprefix(table_data, num, 4);
++
++    for (i = 0; i < num; i++) {
++        bool is_cc = rqsc[i].type == RQSC_CONTROLLER_TYPE_CAPACITY;
++        /* A Memory resource carries 8 bytes of Bandwidth per Block */
++        unsigned int res_len = is_cc ? 20 : 28;
++        uint8_t res_type, id_type;
++        int64_t id;
++
++        if (is_cc) {
++            unsigned int level = rqsc[i].cache_level;
++            unsigned int num_caches;
++
++            res_type = RQSC_RESOURCE_TYPE_CACHE;
++            id_type = RQSC_RESOURCE_ID_TYPE_PROCESSOR_CACHE;
++            id = rqsc_pptt_cache_id(ms, level, nr_cc[level]++, &num_caches);
++            if (id < 0 && !num_caches) {
++                error_setg(&error_fatal,
++                           "CBQRI capacity controller at 0x%" PRIx64
++                           " backs an L%u cache, but no smp-cache option"
++                           " places the L%u cache",
++                           rqsc[i].mmio_base, level, level);
++            } else if (id < 0) {
++                error_setg(&error_fatal,
++                           "CBQRI capacity controller at 0x%" PRIx64
++                           " is L%u controller %u, but the smp-cache"
++                           " topology has only %u L%u cache%s",
++                           rqsc[i].mmio_base, level, nr_cc[level] - 1,
++                           num_caches, level, num_caches == 1 ? "" : "s");
++            } else if (!rqsc_pptt_has_cache_id(table_data, pptt_start, id)) {
++                error_setg(&error_fatal,
++                           "CBQRI capacity controller at 0x%" PRIx64
++                           " backs an L%u cache, but the PPTT has no L%u"
++                           " cache with ID 0x%" PRIx64,
++                           rqsc[i].mmio_base, level, level, (uint64_t)id);
++            }
++        } else {
++            res_type = RQSC_RESOURCE_TYPE_MEMORY;
++            id_type = RQSC_RESOURCE_ID_TYPE_MEMORY_RANGE;
++            id = rqsc[i].node;
++        }
++
++        /* Controller Type */
++        build_append_int_noprefix(table_data, rqsc[i].type, 1);
++        /* Reserved */
++        build_append_int_noprefix(table_data, 0, 1);
++        /* Length */
++        build_append_int_noprefix(table_data, 24 + res_len, 2);
++        /* Register Interface Address */
++        build_append_gas(table_data,
++                AML_AS_SYSTEM_MEMORY,
++                0,
++                0,
++                4,
++                rqsc[i].mmio_base);
++        /* RCID Count */
++        build_append_int_noprefix(table_data, rqsc[i].rcid_count, 2);
++        /* MCID Count */
++        build_append_int_noprefix(table_data, rqsc[i].mcid_count, 2);
++        /* Controller Flags */
++        build_append_int_noprefix(table_data, 0, 2);
++        /* Number of Resources, one per controller */
++        build_append_int_noprefix(table_data, 1, 2);
++
++        /* Resource Structure */
++        /* Resource Type */
++        build_append_int_noprefix(table_data, res_type, 1);
++        /* Reserved */
++        build_append_int_noprefix(table_data, 0, 1);
++        /* Length of Resource Structure */
++        build_append_int_noprefix(table_data, res_len, 2);
++        /* Resource Flags */
++        build_append_int_noprefix(table_data, 0, 2);
++        /* Reserved */
++        build_append_int_noprefix(table_data, 0, 1);
++        /* Resource ID Type */
++        build_append_int_noprefix(table_data, id_type, 1);
++        /* Resource ID 1: PPTT Cache ID or SRAT Proximity Domain */
++        build_append_int_noprefix(table_data, id, 8);
++        /* Resource ID 2 */
++        build_append_int_noprefix(table_data, 0, 4);
++        if (!is_cc) {
++            /* Bandwidth per Block, 0 means not provided */
++            build_append_int_noprefix(table_data, 0, 8);
++        }
++    }
++
++    acpi_table_end(linker, &table);
++}
++
+ /*
+  * ACPI spec, Revision 6.6
+  * 5.2.37 RISC-V Hart Capabilities Table (RHCT)
+@@ -879,7 +1163,7 @@ build_srat(GArray *table_data, BIOSLinker *linker, RISCVVirtState *vms)
+ static void virt_acpi_build(RISCVVirtState *s, AcpiBuildTables *tables)
+ {
+     GArray *table_offsets;
+-    unsigned dsdt, xsdt;
++    unsigned dsdt, xsdt, pptt_start;
+     GArray *tables_blob = tables->table_data;
+     MachineState *ms = MACHINE(s);
+     CPUCoreCaches caches[CPU_MAX_CACHES];
+@@ -913,9 +1197,15 @@ static void virt_acpi_build(RISCVVirtState *s, AcpiBuildTables *tables)
+     }
+ 
+     acpi_add_table(table_offsets, tables_blob);
++    pptt_start = tables_blob->len;
+     build_pptt(tables_blob, tables->linker, ms, s->oem_id,
+                s->oem_table_id, num_caches, caches);
+ 
++    if (virt_has_cbqri(s)) {
++        acpi_add_table(table_offsets, tables_blob);
++        build_rqsc(tables_blob, tables->linker, s, pptt_start);
++    }
++
+     acpi_add_table(table_offsets, tables_blob);
+ 
+     if (ms->acpi_spcr_enabled) {
+diff --git a/include/hw/riscv/cbqri.h b/include/hw/riscv/cbqri.h
+index 10b64613599f..3a504cb8d0f3 100644
+--- a/include/hw/riscv/cbqri.h
++++ b/include/hw/riscv/cbqri.h
+@@ -78,4 +78,22 @@ DeviceState *riscv_cbqri_cc_create(hwaddr addr,
+                                    const RiscvCbqriCapacityCaps *caps);
+ DeviceState *riscv_cbqri_bc_create(hwaddr addr,
+                                    const RiscvCbqriBandwidthCaps *caps);
++
++/* RQSC QoS Controller Type */
++#define RQSC_CONTROLLER_TYPE_CAPACITY   0
++#define RQSC_CONTROLLER_TYPE_BANDWIDTH  1
++
++/* What the ACPI RQSC table reports about one CBQRI controller */
++typedef struct RqscController {
++    uint8_t type;           /* RQSC_CONTROLLER_TYPE_* */
++    uint64_t mmio_base;
++    uint16_t rcid_count;
++    uint16_t mcid_count;
++    uint8_t cache_level;    /* capacity controllers */
++    uint32_t node;          /* bandwidth controllers */
++} RqscController;
++
++void riscv_cbqri_bc_get_details(DeviceState *ds, RqscController *rqsc);
++void riscv_cbqri_cc_get_details(DeviceState *ds, RqscController *rqsc);
++
+ #endif
 
 -- 
-2.53.0
+2.43.0
 
 
