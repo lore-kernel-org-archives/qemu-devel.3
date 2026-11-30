@@ -1,94 +1,94 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E799C606A31C
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 08:01:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89734606A31C
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 08:01:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dCYah/TK;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=XfSAu3al
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=io8LMIAt;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ZNNZ1tH7
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xXwJf-0002DR-4Q; Mon, 30 Nov 2026 03:00:51 -0500
+	id 1xXwK0-0002GD-Al; Mon, 30 Nov 2026 03:01:16 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xXwJd-0002D4-3M
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 03:00:49 -0500
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xXwJl-0002Eb-K4
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 03:00:59 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xXwJZ-0001P9-LV
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 03:00:48 -0500
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xXwJj-0002BN-VD
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 03:00:57 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796025644;
+ s=mimecast20190719; t=1796025655;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
- bh=WlwZm+71XJFCGbnJea6sso7o/FC8DEFVPl27Eitx9Fo=;
- b=dCYah/TKVHdHY+q+4IB0MyVicIhHeNz960egi6nqEd/aCF/AVkA1OdVw4QRdHgz3OHaMJY
- iY8d+DRW7k/ObT/aXRCorv/CSjLUgzQQKFHRfqnOuBWOEfYOVScAltbAUze2KmamqiA6JN
- uZMYeQlRM5kVbfjA/xmg7myS0pNV6P8=
-Received: from mail-lf1-f69.google.com (mail-lf1-f69.google.com
- [209.85.167.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=kcxHKiKpjY8lUKeyezPzp3I9HQpr0z7YSUdwOs67PAM=;
+ b=io8LMIAtvJejTc5UW/4DtRwIX98zlqRA4nXn6iU9Ac++JmIxLb5aUDOSwk8jOWBOV3Vq9H
+ xyw7/BBEeeVke22bWGbpQZe9b1V2DuIacz94cFCnT2BOYqQvDrDBYG3i6Vh3RTYGWTPf6c
+ cOEjp8Rd+tex75bGkNUDHmuD39LaJXg=
+Received: from mail-ed1-f69.google.com (mail-ed1-f69.google.com
+ [209.85.208.69]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-691-fMB4e6PGOXCYBKkcemgvqw-1; Mon, 30 Nov 2026 08:00:42 +0000
-X-MC-Unique: fMB4e6PGOXCYBKkcemgvqw-1
-X-Mimecast-MFC-AGG-ID: fMB4e6PGOXCYBKkcemgvqw_1796025640
-Received: by mail-lf1-f69.google.com with SMTP id
- 2adb3069b0e04-5c34cc38174so524363e87.1
- for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 00:00:41 -0800 (PST)
+ us-mta-513-UZD8fVIeOeecUJZplTKHEg-1; Mon, 30 Nov 2026 08:00:53 +0000
+X-MC-Unique: UZD8fVIeOeecUJZplTKHEg-1
+X-Mimecast-MFC-AGG-ID: UZD8fVIeOeecUJZplTKHEg_1796025652
+Received: by mail-ed1-f69.google.com with SMTP id
+ 4fb4d7f45d1cf-6b85c9f9af9so2725181a12.0
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 00:00:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1796025640; x=1796630440; darn=nongnu.org;
+ d=redhat.com; s=google; t=1796025652; x=1796630452; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:autocrypt
  :content-language:from:references:cc:to:subject:user-agent
  :mime-version:date:message-id:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=WlwZm+71XJFCGbnJea6sso7o/FC8DEFVPl27Eitx9Fo=;
- b=XfSAu3alQfDxUrH6EUitkK388XA+gRorX5C5V1rk33E1Up5NAGRNa+6HZBJUO/tsjj
- NAlgucJIeGN8vn5kWnaTpiBz2XaelXSg2nK9AmyQ0jGfT9B5CzNUDqC0h3WGey+jg7wp
- u4KqHYzqjqo+PSi6yiTUM2pB1g/19qecGR00OleH73Cgev4PCMb8eiSSr16XQ5i1pnh6
- zfddfvaBjxZrfmmdHPxKbcwZooh+d9NTXlFu49hlRChF0Nuvi+cURIUHgJAxfB2wBvp8
- WhjogyI0Ut0nC0OnvmgMEMndV0/ERlza6A6pLCWqDadDzHUCHgwdHjF9QC3Pgzj3jQWR
- XVUw==
+ bh=kcxHKiKpjY8lUKeyezPzp3I9HQpr0z7YSUdwOs67PAM=;
+ b=ZNNZ1tH7dAFf3DKycYu6zFoa1xzlpvAowjKUnc6VSYd+BvcEYy5RrlxP+FJnnzayOM
+ 494bSQejZKJnR07JOQTpNNQ62N965UijBId4ZzKya+XEic5jITtDChZgD/D1PoNM2fRZ
+ Gtv0AElxw+eNuQUxg4vvDiaH5OtgDj6+DORt1IFFE5wljiwaynLQNX36JlEwzeXKd+9O
+ Hew2N0qBglGzUCsCzdJrdWc9hUARqLfNLDXYXyeARXxn5cdznKu0gfz8WIF6r8feUZpr
+ 4kcNp6+bGrOBbGGHKUVY2kBfuevZbpMVf/XSqGSEtZSz2Uzfp2NDtvk5tgMgQMNnvX/B
+ jjfA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796025640; x=1796630440;
+ d=1e100.net; s=20260707; t=1796025652; x=1796630452;
  h=content-transfer-encoding:content-type:in-reply-to:autocrypt
  :content-language:from:references:cc:to:subject:user-agent
  :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=WlwZm+71XJFCGbnJea6sso7o/FC8DEFVPl27Eitx9Fo=;
- b=iPnFFaFiedzMxSyeDt38mIip8Vnco2VI5zW/OdlrEQ/Jumdt1zsoKwDJGLSiV8uko/
- vbEzXUZyV/C5LIyAHL8QdU0UV8AnWsF2IMYvq4jYHLY9z5l2ud7j36Ei7STdHEPXxzb4
- kRKu8imFA/rAepA8MaHwQaOVN4pHvGUSOVJbAj6+W/srwoYYY/BQ8aaT6RSfchW19MqD
- VVnwVI3MRtULIoC4Lxut/5Tj3Ij7ijE/fYagfZqaPiq1PKaQR4jXvoMZcyMR30VSZROv
- h2FuT3r3BISRnvYVi29MTh3VApBv8g3zRAUtHF/awgRD4Q1sO1UiUKSvtYQfKi/TBaDw
- 9g5g==
+ bh=kcxHKiKpjY8lUKeyezPzp3I9HQpr0z7YSUdwOs67PAM=;
+ b=hht+usGkU3wNZhm9pNrUSeurhrCdp8YyPI6/fGxNY+QWaZkC0CSLnFb+pAsETxSR9/
+ WduUI1ZKIhS+5Sc8YgYKi7qrtRKkYMVR5Br1/7VQnI5RxfMJSPFBUJ7jepTrsnkkVEMd
+ 93IJN9n7mIeullKRKPEqLchXR0nRQR9kKVR4/dGhM00tBw00gkPXT4VygmKTfvzfsOFR
+ eID0bltxlzwoN/fh/7zrcUfTndjUHEWNAFbm2O3m044AgvxwlvdWyFd/pl8puQK8URaQ
+ Igqe8GQA2FgimIi7erA5PClKIGV204m5Rmz8kldqc4cAINVrdvIEjZUvCMpHGMfKjHoI
+ dHFQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErEXS6l7MYBenL1JcPPixYG0yvezKbv9p/ZjBH/QD0WtdT8vJoytOb/pTuRa/6rGbGeiLIPh9CX1s1LG@nongnu.org
-X-Gm-Message-State: APuU4Z8yAzVTncUBviTg3JPkF1avIg62JFx3frBn+HqSoc56XHh6U725
- pQRUoK1Lo4Jy71PKLk506BnAN45I86E+J0qmq0Up504Qx+kOunDEOVxvuEz+MNJ0F2xbdpiGPgj
- XIa/DcNWr8OtB/OGQ+aFA+3Gi7qXCrGo7l9fZYe2XP0vWI6HAdLEpIfb6
-X-Gm-Gg: AZFdTZdQX8zCAtcYXvw46jTlf9JnJLeET6ktX+AcM+N1iKyZAg9wmbNRGNcEyBU7MND
- Cnb4iugshi9FdgjITZzG4FWXwpq5QesoCNRYf5qW1Bu+Fm5tBx3FPBn6ySK0L0+iePqSYL+JQKs
- Ek0S3K7DWGHAJgZz7ewjIUHiCFT6B59RXRxTZhw2ghFmLxQOxSUlK32imgYEolPB9XRFYSp1kEV
- Oplqjqmxw7IArp7ogoi1cisGynkCWvURq9aryBbMBa7KasmKCKUYKYEmaiaShc20cyrYidHFJWE
- 7e8NjfVEteGkETP3wmB0NEJT9NzyPi1BSA4dlnt7i9v6+7+rPjZXArKc1oSPIkJo1CxLuKp22hu
- RmLEZTJPoMvi1cBrpGKdTY8qT1Z/EyHPN0tNodcScQY7mkhRM3EVAH/DDGx44bU/FL/foMpj+Is
- 4Ap5e0yBDZ1pI3ZQ==
-X-Received: by 2002:a05:6512:1081:b0:5c1:44ea:cfa6 with SMTP id
- 2adb3069b0e04-5c1bc7bcc56mr9686367e87.18.1796025640329; 
- Mon, 30 Nov 2026 00:00:40 -0800 (PST)
-X-Received: by 2002:a05:6512:1081:b0:5c1:44ea:cfa6 with SMTP id
- 2adb3069b0e04-5c1bc7bcc56mr9686340e87.18.1796025638513; 
- Mon, 30 Nov 2026 00:00:38 -0800 (PST)
+ AL+hErHEck3txYwlogEGO9P2mhqXQGsb/76WauwSTH5xCdMZIbpt3x2A8AgupWfFHZxH99e+3SA/Uppv+/ZB@nongnu.org
+X-Gm-Message-State: APuU4Z+9G/LLjXUHJmeuD6SSt0xeMcv0RMw1XCNzaalhJgpoBLjvoNuM
+ RZXhM21Mjaj/5DLm7cYrgm9/5vV9mspvWbXlA16Nv0dk+pJM/oS7tjpAtK/ucEPUj84lw71swDi
+ fduj+rLdrfATpnm8c3Rgz37bcuVlN6TmA9rqd2aUmjh0VrwP/xT11PRSD
+X-Gm-Gg: AZFdTZefIeokrmapU3Pmm7SB0oa4w5G/PxBKBaiSkUwt79ZEzGfAzk6Gkz4hb7P43Qy
+ 7BaCsp/GccNYcI5AMKQT2yjeysSe6Cm6J+XYnvwPT+SfHKyGzcpuV7tMoVeySR04PCbgAq2CwNh
+ Kse324zq7mx8QKPmRICIlcvJ5VITWWcoV8GeHOnaklaimjAPAsHNVqbsr3tzeMwHsK8R0L3zBgI
+ 39BtcOIpj093fXQDqGd+55TB/zyhosRW3kCJR0hXwJEAjqNkJZTHS2kz5Lcp5LaYtOBrrORAVhL
+ kso0YLMJnHZFA8RSp2Zb8lU7p184ZIbEN9XCsfQLfdDgkWAsn3Cr7j/grg+oC7chntfqxgtcYYQ
+ wot3PLk3K5zeGYdBapncTFEqbAoM+w3SjPKcQryWZNxn0T+3OeOY4I4NvWCHKhTeFMliqx8Zc0s
+ h40uQMDJ6zSo0oVw==
+X-Received: by 2002:a05:6402:274d:b0:6bb:6a9:d2c2 with SMTP id
+ 4fb4d7f45d1cf-6bb06a9d451mr14133248a12.8.1796025651379; 
+ Mon, 30 Nov 2026 00:00:51 -0800 (PST)
+X-Received: by 2002:a05:6402:274d:b0:6bb:6a9:d2c2 with SMTP id
+ 4fb4d7f45d1cf-6bb06a9d451mr14133124a12.8.1796025649440; 
+ Mon, 30 Nov 2026 00:00:49 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:1292:d530:adab:2c08:97de:c619?
  ([2a01:e0a:1292:d530:adab:2c08:97de:c619])
  by smtp.gmail.com with ESMTPSA id
- 2adb3069b0e04-5c1bcff6e32sm8063535e87.17.2026.11.30.00.00.36
+ 4fb4d7f45d1cf-6ba36e35ca6sm14262592a12.4.2026.11.30.00.00.47
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 30 Nov 2026 00:00:37 -0800 (PST)
-Message-ID: <5ed31725-6792-4335-8ef7-4961a03e547b@redhat.com>
-Date: Mon, 30 Nov 2026 09:00:34 +0100
+ Mon, 30 Nov 2026 00:00:48 -0800 (PST)
+Message-ID: <196ff810-6c8f-4f10-a171-7038ccc12644@redhat.com>
+Date: Mon, 30 Nov 2026 09:00:47 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
@@ -147,7 +147,7 @@ Autocrypt: addr=clg@redhat.com; keydata=
  uVKe8BVz4atMOoktmt0GWTOC8P4=
 In-Reply-To: <20261127165922.66105-1-kaynak.oguzhan0@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 Received-SPF: pass client-ip=170.10.129.124; envelope-from=clg@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -27
@@ -230,7 +230,7 @@ On 11/27/26 17:59, Oguzhan KAYNAK wrote:
 >       vfio_pci_put_device(vdev);
 >   }
 
-Reviewed-by: Cédric Le Goater <clg@redhat.com>
+Applied to vfio-next.
 
 Thanks,
 
