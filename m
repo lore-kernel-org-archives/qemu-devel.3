@@ -1,104 +1,152 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE156606A320
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 15:53:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 568A1606A31C
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 15:53:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=HZuHvV99
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XnXSFGH1;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kJTbrnBj
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xY3go-0002z4-Sq; Mon, 30 Nov 2026 10:53:14 -0500
+	id 1xY3hL-0003Sr-J1; Mon, 30 Nov 2026 10:53:47 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xY3gi-0002xI-ND
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 10:53:10 -0500
-Received: from mail-wm1-x330.google.com ([2a00:1450:4864:20::330])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xY3gg-0002VN-Ik
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 10:53:08 -0500
-Received: by mail-wm1-x330.google.com with SMTP id
- 5b1f17b1804b1-4bb6ba3b244so109597615e9.3
- for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 07:53:06 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
+ id 1xY3hK-0003PC-4Z
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 10:53:46 -0500
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
+ id 1xY3hI-0002Yp-Dr
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 10:53:45 -0500
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6AUFjvNW1406659
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 15:53:43 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ biN29hjJkE7adhU36qDE+OfFvLwuRqwr/UeN44hsbWQ=; b=XnXSFGH1qJftt/OG
+ W1gI73JYqAzNoqygnhwY+wb+BxjqNyPnO7GNk+vZVXT7Uh9ih9FuvSfZ05OMfnQz
+ b4AZfBwceKRmw7eS4GYoT1etFaWffLlKU1sBKkhgl+Tpa1pg1kidR1UqtOxbgk4T
+ vLWQUDUIw+jNjIbbelVCKQL6Rm1H5BLKPV29YswXuxCnwNuGvMUkelSAZZ1Q8QJQ
+ h5A8+94eXIGqjeqj0CX0aDjRy4TwYcxSnVlf3Lgb7iOMEiwxd882+Q74pglVXGRa
+ xv5E2vTYxuQ95niZ5H9xgNAgPeJOP8lJBn5OG95RNR2SIGNunZvbxSa1IBcocPW9
+ 0BVB0g==
+Received: from mail-vk1-f199.google.com (mail-vk1-f199.google.com
+ [209.85.221.199])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j94jrj1w2-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 15:53:42 +0000 (GMT)
+Received: by mail-vk1-f199.google.com with SMTP id
+ 71dfb90a1353d-5ec3e1921ecso6967934e0c.1
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 07:53:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796053985; x=1796658785; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :user-agent:references:in-reply-to:subject:cc:to:from:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=hLMynhS0xPc+3Vu0JRF5WPCDR1ZUCtPbgTQ3tg6+AFM=;
- b=HZuHvV99BHVyvriS+OBstwAKcSRlEYZiLrPjUHoAxUqRvh4G4AJWB49QMDnTXgw9Lj
- /5whOW3v1CkDEOpUZzHtbEyQF+S/PB8iotyqQZ5dovYldnjFmSjwumFgwjvQZXA7Etqg
- KJY9NItj2s9HimKTUAZoRAUda77949gCfWxXAE4I35lCSkWDBaerV2x/E6l7NgOE8sAv
- 9dFANA4i8aIgJHvGDbtWwducq9c9fETTaKjJEhAynHGn+ujwrScGCC6Axtg126DspLjX
- hEP+nCMxi4xOD1GVvM2+3dAmHj0x9pkvtaKQ2/rjjes0KXfgQIZGciax+YRYQ/Ec1kPu
- TV3Q==
+ d=oss.qualcomm.com; s=google; t=1796053940; x=1796658740; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:from:references
+ :cc:to:content-language:subject:user-agent:mime-version:date
+ :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=biN29hjJkE7adhU36qDE+OfFvLwuRqwr/UeN44hsbWQ=;
+ b=kJTbrnBjxWefSTuARQzttLOFgEkwO23QAE2IgbmK3oyY4+ps0i//FDHRl9p+ciOSNT
+ zLv3VsmTlO0SU4UYcKU8ogC/lboeOakWLQ1YixI5EvT4trI694AJOf+5xnPJUO1LCK/a
+ tw1nMuQ43cw+qYFgAsYVeUkzS2MSw0RlA8+VfLBn8MEEawre5GM8npnl917vRhq75dT9
+ p1nRVc5AUNacHJTPEDSH9oDt8hlLUf/H0hSFNON/CBDaVtYy7Pe2JSbhqtKyS3xlJd8M
+ 0+MYxW9iWtkzwt3e/tJg2zHxIHLQ5mnHNeaWBOqaw6mwH0c/wRuaWaW1S3IDg6g4UTwV
+ 0zKA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796053985; x=1796658785;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :user-agent:references:in-reply-to:subject:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=hLMynhS0xPc+3Vu0JRF5WPCDR1ZUCtPbgTQ3tg6+AFM=;
- b=w8ox8Yt1OFq0QQF2DgMwGTqijA2jneIR/QpMQUPXMOseDZbprgJSWbKTNze+crzY9x
- nlj+5OOO1Q6UzI6HZnCGp5qS2miylElnI9Cm2DTgxVWlDQ7FZBPiHMSlDNzshdQu0H51
- jtwYEdhnKxhP1i3dUZdvh05hoyElwmFRTesdobbQjI8kk1gCJecB3oUk2eSLNvf20024
- p0EtZaEuL5vxEN4Ttay5hbxgaDhbTdMilnwR77divqbBYoD7wO1u1z0XjcZjXY1VJbwk
- aAOmFMRNakPaRuE4T6j3/1MoeBI4F0Iag/ID+vUhPcw6WpZLMLaTaDqEoLozX4YQqEgF
- yOqw==
+ d=1e100.net; s=20260707; t=1796053940; x=1796658740;
+ h=content-transfer-encoding:content-type:in-reply-to:from:references
+ :cc:to:content-language:subject:user-agent:mime-version:date
+ :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=biN29hjJkE7adhU36qDE+OfFvLwuRqwr/UeN44hsbWQ=;
+ b=gf9O3Sh0LEsv11yoo+8g40q19T1CqjtxrwAvtnpTJqHqFnfRjWessatouyc5/9+thJ
+ gsVgGcxThEw42CvfYCevmgK/i92pGyv2MUWGYHrEnkI7NxvDb2W1XfAB/JkKtuK2IGUI
+ j6nu6epAsi08QKy94ukkI7lDoamIR+m1fjQeVCcdPgDZ97YvnWSNTce10UwSC0WcOAN2
+ dwbwnmlfn3tNLuhiPC/yfhvo2GL8GuAwOI12FwRzAf1zgT5famQr9aVlOSJd2YwgY2nY
+ 7dwRbdWa5vPYZgR3YhXXBTkv4LzfooYLGSmBmqr14eUu5z9wIiUPKtWurAM+lkg6sZHQ
+ LCJQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErH+D5/yhwwprI+by67tTaGV2O21+7vOIQbgJwqQHbv/Skolt7w8hw0OlEHIhU1Zza4OtirICVbqL5a5@nongnu.org
-X-Gm-Message-State: APuU4Z/p9/oH4zYZ1P9IbZ1/HqjUfDM85V6QPDl2blQmBLjg5FZdFcgJ
- 7yCDTmFVYMkM5cSrOGTSIsR/VSESkWkoJZpI3KX5SLrla4Dp3IFFB/u6CyzT3fI/3/E=
-X-Gm-Gg: AZFdTZcP57V3U7kmgq4rcVLolBHg+RCYdhTuYr5QqmS5Qi7Z7u2MRCsGbJlTh63pRfs
- gyjjTPQUK19qi6DWDg1OU1AEHHpcy/Inu/Vt5wo40wNC0AcNcuPm7diYsBus74FEwUIpDWJb2ET
- 1snls4gG5IiguLhLd57hKGpUuENq7GJUJxQhultSEq56ySh/qwIeuBXGWVG59E6rjZzCKKGoAp+
- RIU+8EJRjRk33CRwmsqqHwgADTgrLpVcC/fX0mzsPW1co/zGlPDAtxZ3wntx3z1SXzocjqFQoKB
- QeNbPsf4YJmKnriUBe2FiKjUgcC66zxIs8IM+1jVnxERFLmWCIjaTxpbGrZoKQaJJH3+DE2PJh6
- blIQ1cAlsFYH4aVb7Xei60JQ1kQBMyRzR1lQckO4d0ZzrBF7+g62hrq0X00EbvQSKdZ0KvnY6Aw
- 1f3htOl1mKxTPzmgbJXjaXRvwAeMsLmmdv3hkc4f3cmjuRyYYYSQAfCc4N7yaB15tR30kcFclfF
- 9Mc61YQkPJPcraE/0HQ3cnqF6SPC7Ot+Kgd5emPOmJbvlT+4HdGMv0Ax5w8OlbaofhpRP+rDls+
- xH+xmwCKbBikbwMoTzvoJv4x+fuB
-X-Received: by 2002:a05:600c:1115:b0:4bb:a602:6c8b with SMTP id
- 5b1f17b1804b1-4bba60271damr274339265e9.14.1796053984706; 
- Mon, 30 Nov 2026 07:53:04 -0800 (PST)
-Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab6c61e53asm71731797f8f.59.2026.11.30.07.53.03
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 07:53:04 -0800 (PST)
-Received: from draig (localhost [IPv6:::1])
- by draig.lan (Postfix) with ESMTP id E4D6F5F88E;
- Mon, 30 Nov 2026 15:53:02 +0000 (GMT)
-From: =?utf-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
-To: Peter Maydell <peter.maydell@linaro.org>
-Cc: Frank Mehnert <frank.mehnert@gmail.com>,  qemu-devel@nongnu.org,
- qemu-arm@nongnu.org,  Frank Mehnert <frank.mehnert@kernkonzept.com>,
- Richard Henderson <richard.henderson@linaro.org>
-Subject: Re: [PATCH for-11.2 v2 1/2] target/arm: set the event register on a
- failed store-exclusive
-In-Reply-To: <CAFEAcA_E4kgXJU7SeaH4SgZQ3LYUBXwPBj0qFYFPOBVNUeCHuw@mail.gmail.com>
- (Peter Maydell's message of "Mon, 30 Nov 2026 15:00:14 +0000")
-References: <20261126143258.1056688-1-frank.mehnert@kernkonzept.com>
- <20261126143258.1056688-2-frank.mehnert@kernkonzept.com>
- <CAFEAcA9hm7zA3cL-VBDevT5B6bhwOK18RgjDCnWfE3047mwzrQ@mail.gmail.com>
- <875wxe5sou.fsf@draig.linaro.org>
- <CAFEAcA_E4kgXJU7SeaH4SgZQ3LYUBXwPBj0qFYFPOBVNUeCHuw@mail.gmail.com>
-User-Agent: mu4e 1.14.5-pre2; emacs 30.1
-Date: Mon, 30 Nov 2026 15:53:02 +0000
-Message-ID: <87zeuq48pt.fsf@draig.linaro.org>
+ AL+hErGMCAb8Vf2OohK5ekGd7w4eo/HtKKJ+7abc6gQkdZdIRVH0VWFYY85pBFDVSIxrEV0PZ2mpkk7LQfTN@nongnu.org
+X-Gm-Message-State: APuU4Z+azFuS7Vyj2ZwY81BOmsmW0aeZbB9N0hu9AeqtSrJo+YZgZwCD
+ OkaaPjtXRFK6fGaH1H2yZ9ekYrzW4W+CLEqWtVnz/+s6zxB/R0Sj3ffR/DPpogmFq935k9ZGiAb
+ bnKfHvrd40xBUr1NwT32Ek/lH13NgQH22TfBQgIM8baU6AiR/buj4MTCvQQ==
+X-Gm-Gg: AZFdTZe2Iq5VXZzcBk0nWHbiw1/6uiVcvVqXXGFs8+p0Hf1xC0ezm9jVHbufes2zNRN
+ vYysB6lNzxddL5NuNH6VsIST+cDfOwAbd9WcByn0lhKSHig59GpNju5o5EqFzH8h+h2UyJQdGbD
+ JToa3bMHekjv+bt/dppw8Q5ORaJJpFB6M+nugHt9m9IuMR679rZouqoeXnVCW2fe5vSN0BuNSWM
+ JlgDjP7IHqjzNoaQp32mMUmwp1BpIdWP6E58hsTmx3cwqalNu7ZboyG3hqyvl2NH5lTfj4P6n16
+ ZwdJ3n9hL1yfq8BJqKE/pFfyTH3x8hDz6Ffxd3e4dC+DT+dj2fUgUM4hhBxk0YewumjwghRlatF
+ 99qfzA+PTctEbpf4NYZs/IeSpYdV3JvPIW/HhMhwlNuGjbDSqW8KD2NhD62TzzjbwfVBBsle8G4
+ BWLSNCtQr4jlNpvx2thSEopfRJnAbKI+8=
+X-Received: by 2002:ac5:cf1d:0:b0:5ed:e8fc:b13c with SMTP id
+ 71dfb90a1353d-5ee8261f236mr11233574e0c.8.1796053939995; 
+ Mon, 30 Nov 2026 07:52:19 -0800 (PST)
+X-Received: by 2002:ac5:cf1d:0:b0:5ed:e8fc:b13c with SMTP id
+ 71dfb90a1353d-5ee8261f236mr11233534e0c.8.1796053939157; 
+ Mon, 30 Nov 2026 07:52:19 -0800 (PST)
+Received: from [192.168.1.14] (alyon-655-1-564-32.w80-9.abo.wanadoo.fr.
+ [80.9.105.32]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bb853ca452sm895798455e9.15.2026.11.30.07.52.17
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 30 Nov 2026 07:52:18 -0800 (PST)
+Message-ID: <9f89b34e-9a32-4ee8-85c1-6fef7edea491@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 16:52:17 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2a00:1450:4864:20::330;
- envelope-from=alex.bennee@linaro.org; helo=mail-wm1-x330.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH for-11.2 1/3] hw/misc/mac_via: register VM change state
+ handler once
+Content-Language: en-US
+To: Peter Maydell <peter.maydell@linaro.org>, qemu-devel@nongnu.org
+Cc: Kevin Wolf <kwolf@redhat.com>, Hanna Reitz <hreitz@redhat.com>,
+ Laurent Vivier <laurent@vivier.eu>, Nicholas Piggin <npiggin@gmail.com>,
+ Harsh Prateek Bora <harshpb@linux.ibm.com>,
+ Amit Machhiwal <amachhiw@linux.ibm.com>, qemu-block@nongnu.org,
+ qemu-ppc@nongnu.org
+References: <20261127144439.627586-1-peter.maydell@linaro.org>
+ <20261127144439.627586-2-peter.maydell@linaro.org>
+From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
+In-Reply-To: <20261127144439.627586-2-peter.maydell@linaro.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA2MyBTYWx0ZWRfX5qGTgbSIn6Ih
+ nPKw8bcQISIh6TNlGLFa7d9X4SncphCt+hfxe0TCkAwU8rPOUvyRuO6WSRc0+f5ZOfXqjSKmC8k
+ aChXuV0e/EN5CL5Yckt9j4bb88SxdtiDbZlz8uL3AMscTO6hKf+BQignQVUqKCUA45xC2fJneiz
+ 7KYrfk4KLR7P4t0zMOQO8755vSI462pT2fUJs5ky2kQSqOVLQk56SaAXLRRkuP/eefj/oEBR5Ta
+ EgrBVWv5DjEFrW2GR/Bqe7bEaFrn4CvmJ2jPm99bxSIlGXHqPb0eTTBeU7GfaNoWk1eqEVrkzZO
+ hyyxTKQ+5DkUuaYDkfPwTVSrf9DTpsMrs6amAUcx+sfaUU0HyUfIwJS+72wP0g76t8PQxjS3GBi
+ zQZwPMM9bUfmJ0VvmYzhFxHfryt7phyqz+sHHxi1WXH8b9hR2kURFx9P7XiUVYGcFm2I+Av7lc5
+ AsxOaCFjkj+l6KpasUw==
+X-Proofpoint-ORIG-GUID: zZKY8ZYRlqOwrUgx7-6KsCJq-llkg67o
+X-Proofpoint-GUID: zZKY8ZYRlqOwrUgx7-6KsCJq-llkg67o
+X-Authority-Analysis: v=2.4 cv=NepzRGD4 c=1 sm=1 tr=0 ts=6b0d9c06 cx=c_pps
+ a=+D9SDfe9YZWTjADjLiQY5g==:117 a=lZDquRDjqjh+6htrSBzAZQ==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=69wJf7TsAAAA:8 a=KKAkSRfTAAAA:8 a=EUspDBNiAAAA:8 a=nduAlACe2qzP6_SDP94A:9
+ a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=vmgOmaN-Xu0dpDh8OwbV:22
+ a=Fg1AiH1G6rFz08G2ETeA:22 a=cvBusfyB2V15izCimMoJ:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA2MyBTYWx0ZWRfX2KXaXQ0P46HX
+ gqGZ9QMNWhrFfzDPkJSDaNP6qRyuRyenvhVbbpdw121TlBqpwX6FujNTaGt8KsCGkB+mJ6eQfzF
+ ltAEhdj7oavhU4pbTfBCSAPOJO1Yk2I=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_04,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 lowpriorityscore=0 malwarescore=0 phishscore=0
+ priorityscore=1501 suspectscore=0 clxscore=1015 adultscore=0 spamscore=0
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2611300063
+Received-SPF: pass client-ip=205.220.168.131;
+ envelope-from=philmd@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -111,131 +159,56 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Peter Maydell <peter.maydell@linaro.org> writes:
+On 27/11/26 15:44, Peter Maydell wrote:
+> In the mac_via post-load function we register a VM change state
+> handler callback, which is a one-shot (it deletes itself when run).
+> 
+> However, loading twice before the VM resumes means the post_load hook
+> adds the handler again, overwriting the old v1s->vmstate.  This can
+> result in a use-after-free on resume because the first-registered
+> callback does not delete itself (which is permitted) but the
+> second-registered callback (which is not).
+> 
+> Follow the pattern used by vapic.c and only register the callback
+> if it has not already been registered.
+> 
+> Cc: qemu-stable@nongnu.org
+> Fixes: eb064db94ccd62f054 ("q800: add a block backend to the PRAM")
+> Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
+> ---
+>   hw/misc/mac_via.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/hw/misc/mac_via.c b/hw/misc/mac_via.c
+> index 26ee230dcc4..dfc7d304ffc 100644
+> --- a/hw/misc/mac_via.c
+> +++ b/hw/misc/mac_via.c
+> @@ -1192,7 +1192,7 @@ static int via1_post_load(void *opaque, int version_id)
+>   {
+>       MOS6522Q800VIA1State *v1s = MOS6522_Q800_VIA1(opaque);
+>   
+> -    if (v1s->blk) {
+> +    if (v1s->blk && !v1s->vmstate) {
+>           v1s->vmstate = qemu_add_vm_change_state_handler(
+>                              via1_postload_update_cb, v1s);
+>       }
 
-> On Mon, 30 Nov 2026 at 13:56, Alex Benn=C3=A9e <alex.bennee@linaro.org> w=
-rote:
->>
->> Peter Maydell <peter.maydell@linaro.org> writes:
->>
->> > On Thu, 26 Nov 2026 at 14:33, Frank Mehnert <frank.mehnert@gmail.com> =
-wrote:
->> >>
->> >> Since WFE may sleep on A-profile, a WFE executed outside an exclusive
->> >> region halts the vCPU until an event arrives. Lock code commonly
->> >> branches back to WFE after a failed store-exclusive, for example:
->> >>
->> >>   1: wfe
->> >>      ldaxr  w1, [x0]
->> >>      cbnz   w1, 1b
->> >>      stxr   w2, w3, [x0]
->> >>      cbnz   w2, 1b
->> >>
->> >> The store-exclusive clears exclusive_addr, so the following WFE sleep=
-s.
->> >> On hardware, the store by another PE that made the store-exclusive fa=
-il
->> >> cleared the global monitor of this PE, and clearing the global monitor
->> >> sets the Event Register (Arm ARM D1.6.1, R_XRZRK). The WFE then
->> >> completes immediately. QEMU does not model this, so with interrupts
->> >> masked and no event stream the vCPU sleeps until another PE executes
->> >> SEV, which such lock code never does.
->> >>
->> >> Set the Event Register when a store-exclusive fails, in both the
->> >> AArch64 and the AArch32 translator. A failure for another reason caus=
-es
->> >> a spurious wakeup, which the architecture permits.
->> >>
->> >> Fixes: 01b223f895a7 ("target/arm: enable WFE sleeping for A-profile")
->> >> Resolves: https://gitlab.com/qemu-project/qemu/-/issues/4938
->> >> Reviewed-by: Alex Benn=C3=A9e <alex.bennee@linaro.org>
->> >> Signed-off-by: Frank Mehnert <frank.mehnert@kernkonzept.com>
->> >> ---
->> >>  target/arm/tcg/translate-a64.c | 7 ++++++-
->> >>  target/arm/tcg/translate.c     | 7 ++++++-
->> >>  2 files changed, 12 insertions(+), 2 deletions(-)
->> >>
->> >> diff --git a/target/arm/tcg/translate-a64.c b/target/arm/tcg/translat=
-e-a64.c
->> >> index 49472f7d97..45f3b3df03 100644
->> >> --- a/target/arm/tcg/translate-a64.c
->> >> +++ b/target/arm/tcg/translate-a64.c
->> >> @@ -3531,10 +3531,15 @@ static void gen_store_exclusive(DisasContext =
-*s, int rd, int rt, int rt2,
->> >>          tcg_gen_setcond_i64(TCG_COND_NE, tmp, tmp, cpu_exclusive_val=
-);
->> >>      }
->> >>      tcg_gen_mov_i64(cpu_reg(s, rd), tmp);
->> >> -    tcg_gen_br(done_label);
->> >> +    tcg_gen_brcondi_i64(TCG_COND_EQ, tmp, 0, done_label);
->> >>
->> >>      gen_set_label(fail_label);
->> >>      tcg_gen_movi_i64(cpu_reg(s, rd), 1);
->> >> +    /*
->> >> +     * A failing store-exclusive means the global monitor was cleare=
-d, which
->> >> +     * generates a WFE wakeup event.
->> >> +     */
->> >
->> > We might add "Architecturally the wakeup event should have happened wh=
-en
->> > the store by the other CPU happened, but we do it here."
->> >
->> >> +    gen_event_reg();
->> >>      gen_set_label(done_label);
->> >>      tcg_gen_movi_i64(cpu_exclusive_addr, -1);
->> >
->> > The architecture permits the global monitor to be cleared when a
->> > StoreExcl() succeeds as well as when it fails. Given that gen_event_re=
-g()
->> > is just a byte-store, we could also unconditionally do it after the
->> > done_label, to avoid the branching around. Not sure which is
->> > preferable.
->>
->> Isn't the global monitor subtly different from the per-vcpu event
->> register in this case as we are modelling the effect of it being cleared
->> without properly modelling the actual global monitor itself? Or does our
->> messing with cpu_exclusive_addr count?
->
-> We're quite a long way out of spec on our exclusives handling, so
-> anything we're doing here is in the realm of "try to make the common
-> cases continue to work". The interaction here is that the event register
-> spec defines that the CPU's event register is cleared when the global
-> monitor for that CPU goes from "exclusive" to "open". Since we don't
-> really model the global monitor we're trying to patch things up by
-> doing it after the fact for at least some cases where we notice that
-> that transition would have happened. There will still be cases
-> where we should have set the event register and don't, we just hope
-> they don't matter in practice...
->
->> However making the store occur always still passes the test case so I
->> don't have any objection if this is easier.
->
-> Given that you're allowed to set the event register for any
-> IMPDEF reason, setting it more often is always safe. The tradeoff
-> I think is between "every store exclusive takes an extra conditional
-> branch" and "WFE spuriously wakes up more often". As I say, I don't
-> know which side of that we should prefer.
+The logic is a bit convoluted. Why do we call
+qemu_del_vm_change_state_handler in the handler, and
+clear vmstate there?
+Can't we just call pram_update in via1_postload_update_cb,
+eventually checking v1s->blk.
+Where should qemu_del_vm_change_state_handler be called?
 
-WFE doesn't wake up here, the event register is local to the PE which is
-currently executing a StoreExcl - it just skips the first attempt to
-sleep after the StoreExcl.
+Anyway,
+Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 
-Only SEV broadcasts causes the other PE's to wake up.
-
->
-> thanks
-> -- PMM
-
---=20
-Alex Benn=C3=A9e
-Virtualisation Tech Lead @ Linaro
 
