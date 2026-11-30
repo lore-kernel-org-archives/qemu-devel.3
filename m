@@ -1,88 +1,88 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6550606A320
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 11:21:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD26A606A31C
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 11:21:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I6XfJrzI
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EDzNrzes
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xXzRj-0005OJ-Ku; Mon, 30 Nov 2026 06:21:25 -0500
+	id 1xXzRY-0005IZ-3I; Mon, 30 Nov 2026 06:21:15 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xXzRE-0005Gb-Qy
+ id 1xXzRD-0005GX-Sk
  for qemu-devel@nongnu.org; Mon, 30 Nov 2026 06:20:52 -0500
-Received: from mail-pf1-x429.google.com ([2607:f8b0:4864:20::429])
+Received: from mail-pj1-x1033.google.com ([2607:f8b0:4864:20::1033])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xXzRB-00022J-Ok
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 06:20:52 -0500
-Received: by mail-pf1-x429.google.com with SMTP id
- d2e1a72fcca58-8c700d6cc0bso5376618b3a.1
- for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 03:20:49 -0800 (PST)
+ id 1xXzRB-0001ux-2b
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 06:20:51 -0500
+Received: by mail-pj1-x1033.google.com with SMTP id
+ 98e67ed59e1d1-3b567ae3d54so623221a91.0
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 03:20:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796037648; x=1796642448; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1796037647; x=1796642447; darn=nongnu.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=0QFfvm93GqLvaQBszsM7EuWWKXXeTLBWKRpXLrmrj/k=;
- b=I6XfJrzIYU/o6dea8T4vL8dBcdFaOLfaAdeaihXwcKo4BOQpp6GnMc/0UIIOZrduVh
- KNjpn/pcFqsjUI2LuZZdK6anZHRjRXB14UdP5XNgO61s/IpZKXvHeOC/M1U0Z2HPFtEE
- Qu5b432bsHukdSYCbohT+kRciSJvaxVfmUXKpfRAFCVlcWlG7/pDqDCTMoOR/Qb6ygkP
- nC3rnmFvO4RiGsTKF2rvynmqhoyHkXaX+X6UNySdeso3uH+n/jfvbFx9uw7ceqHTjEHI
- 7Vve0I1ZqA0wjyXPTtzJM1y1JswlMPGIKtgzU2gUHctufD89PZjCviDuCQNrPK6PjYDr
- ewYQ==
+ bh=fl3vnHRpbG+Op8qmW8O8OGYuTV3/Eg1vah7p1WqCn2Y=;
+ b=EDzNrzes6BKEYbO/Kcp+5b7y/ruJxgzMNMplS2LUByIQSryBeVd7Bmp29kCNTCCCV+
+ QOvUQUnAPBCl0msO/q8WhikE03HA5gr/gBEwLDb+k3/JZkG3WE2JJCOM28iY5K+mCOpn
+ tOjuHg5g53RGxdbq/FOswPlogmEh8grpFq56xSsvTf4ii8xPYpbRjoJ5KluEmnzqEmjk
+ vCUycnC8bt2rbArw6H5FsL7AtqTfdQB1NDwW3tUlk16XjYto7KiTvFvPXuxPWj3+Esml
+ KoQmuxVEsjqEh86pVmqyjavH0snjIVDqlFb/3ifs8Vrnbbi3kMieUXPFNAnrqh3mL2gX
+ 7FoA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796037648; x=1796642448;
+ d=1e100.net; s=20260707; t=1796037647; x=1796642447;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=0QFfvm93GqLvaQBszsM7EuWWKXXeTLBWKRpXLrmrj/k=;
- b=1gmPgB1g7SNKXP5WhTNJBTecR/N8zNjKlsjfQyXyynkGXSQ+4vbW3HI4n0x5Pml6SF
- nW1LMyY1wW8BiC2xiHZvKuTSZfjl7Ozkc4iqzU8T1BQOaEvJbc3JpdJkX3F+Gr/oK6Ti
- 5OyxYYUEnXMaRfgWpdI9A34sCyb8FLDSE3LpJyptBQamggO0KZ0STSByotgoRRCxmMkk
- CYcR8qe2cuMvXxVGp5TA5BpkPizOCvSQDVK58sqdyyT/B8W0/rP7n4/2HNPJfqfD/IaY
- 7uySIQC+Qtk2+ht46sLQI0JCO1oJfCE577jRR8G+diyVtgWba+z21C2S3/fHUw97QdCP
- 1acg==
-X-Gm-Message-State: APuU4Z8vmJWSnTNU+lGOsZClfy1RMlyTKynQyfhf0ugsN7ObRlMO6HIT
- PdexYfMS0OWQrEcjVBEY0gYQO61Js/t/46OTBjyLVjQB97Je0jFwjVoHo+JDUPEd
-X-Gm-Gg: AZFdTZdoG6fsIb0HgOXIp3FzXvmHU+LQ/e3F1ZoWMkQ5JNak/yRxjCyHVhaMZPiTiW2
- Ht07Xk90Kbwb3FwpSPKqQcWelszQEXGRVW8RpftUbQn3Uq7eb6dComgOKq2aDXG7T25+hsZn1E7
- J55bzlL7HqRxKkzOEWtDdlFRL2FGQr+YXvHhjqRXPPjjB/RgZ4evc6x6Hu4b0+vdYyKzn420PHO
- gBgIbZhGEGyGnfFYPp5es6Km7MDuZSfmSGrSA3GNmHM0v2WbFYSK7drSvyySCHclx495dNKgmG9
- FtItGJ0f53gc7fSMGDSwYxrNXBMEsF2GJDnaHd3Or6TrVDlcu5GDAw9bkv2NPNYzhAi4VawJ7af
- 1uGUbAzuuYKFEhWYwqtJ0zKn9cG6sHhU332kGgfom8/kxYHR2RE4YDj+9bqUDB0SZRXbkjA57q8
- hy/IKqGtJLJjM8jh+hJldbUQVOkQKta1JxHO3+S4M3h8/o9qZuLHgNh2wcNbQYmfa9EwQWDcCEn
- bpAmUEbsuCxz9rGl1cmzz8uHTLhMMze5UY0lpUF8D2EXzRIzCfT/9njD+/4giChiFeevn/1peGv
- qRoWCZwcPvDu1DmmsqSiG7sbmw7aW4U+WFJVO+6c5kfO3fIcrTx4nZk6WYtgr3Wfk7iSizO+Hnf
- lN3J/Q/B1hVyCQbWvLbtmx4k893Tsa+w=
-X-Received: by 2002:a05:6372:458f:b0:40a:4e99:c664 with SMTP id
- adf61e73a8af0-40a4ea90cc8mr10539296637.0.1796037648260; 
- Mon, 30 Nov 2026 03:20:48 -0800 (PST)
+ bh=fl3vnHRpbG+Op8qmW8O8OGYuTV3/Eg1vah7p1WqCn2Y=;
+ b=bQldhLT8enVAI+CiSBA6b/M/VXeQOdhZThWM9nFT/xM4C5ef8jq71qebdr6HnK+Efk
+ 0SEjb4mnLwgU9JLe5EXzZcxrPp6tIZTDGdO5Av8HKPVOd70hjbogbQ+e7R6MpthOiwGa
+ 8jQWiVDcEeIi7+ZPSNbMcRkAVXiYdQDrKRjukHLASQvYEluLWeGTRf8rRajxnUBzC8aQ
+ ekvVR0Lh9jqKNYOiYHcAuA3huGgNtlHCvytcb8FqgmVm0Z0lvkuoMOvEWjblwbiEjkAk
+ Z3i2Zuz3gf0Y2GY5DMXx/f56J6vT7X6KN3X/lPmtR0Qeh8yDiHhY/z3OL78BxEWbT7qH
+ CwkA==
+X-Gm-Message-State: APuU4Z/+/2S5iEdDYyLOTkb3wG6YPI+s/jsTMxLWD9MZcIO3AQHBT/5F
+ Y4mUYAabAUrHcFi5p7739zkjnJvz+ossg6UwIRh9FaF1oWhyackXPUhceky2fA==
+X-Gm-Gg: AZFdTZcSRzpbq47TKblzSLD6fWCkMPW22SVL/xtZ5FOGsl7jZXxwajO3qwi6G8nZaWc
+ S7o1qRcvdWoxI+B2iNaHg+0uNrRvQraAY670LWCkSJMiFTqsviHWQbHJgaBJWEtC6gD+dX79S40
+ wuxOP2ueJE2DkRa2jkCBLs9bFnFk33618duFvb0LthwShL9KCbN/cxp4WW9I9D+URBAXtt4G/zc
+ y9MwMruwSY52Lx5VlCJvgdc/EBhKyec5Etr9ZAfvUc2VoAAPX2tbD5sGgXURzE5W6SgSbBvszXZ
+ 4FzOAH0Oo36RfHmloUISTICPmA0+ZfSQHRpPzKRswok13fhLVzhjrhT07sndRo98daMw+WjL0Mb
+ ebI2GpkFO5P0NgC44ZI4/IRknDCWkb/8elbI6F248BKURbLg43U8z/CqUg4+SNu/sNd6VtVhKBY
+ 4F7dVIFurid+ifqlprZGz6N0X+LHEai69Vf1/JuEO2+bLk8fr44H+dFg1F4A9bk8V8n617WcBRL
+ HQdd9x45wPTvpdxCpffSBKR1AhfwGKVkeVDYbE23QN/3fveA5peTWwn53wfpKkcl8sj32ygGp6z
+ MltivFHh5Y/qI4U+/DfKpjwyrdPKg0TYj22A59sq06n0LZ6y3gtt5yfsnSyAuR5qX3hJ3EvPirM
+ x9TYF5RjAeKLIX3OOyZ2UrQbvdTVw8+I=
+X-Received: by 2002:a17:90b:5543:b0:3a7:250:333e with SMTP id
+ 98e67ed59e1d1-3b41c8dd197mr32278765a91.11.1796037646400; 
+ Mon, 30 Nov 2026 03:20:46 -0800 (PST)
 Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
  [2605:bc80:3010:104:21e:67ff:fefd:7034])
  by smtp.gmail.com with ESMTPSA id
- 41be03b00d2f7-cde6cfc8829sm17847014a12.8.2026.11.30.03.20.47
+ 41be03b00d2f7-cde6cfc8829sm17847014a12.8.2026.11.30.03.20.45
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 03:20:47 -0800 (PST)
+ Mon, 30 Nov 2026 03:20:45 -0800 (PST)
 From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Mon, 30 Nov 2026 11:20:43 +0000
-Subject: [PATCH 5/5] hw/watchdog/wdt_imx2: Convert to Resettable interface
+Date: Mon, 30 Nov 2026 11:20:41 +0000
+Subject: [PATCH 3/5] hw/watchdog/sbsa_gwdt: Convert to Resettable interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261130-watchdog-resettable-v1-5-e6616b35ad64@gmail.com>
+Message-Id: <20261130-watchdog-resettable-v1-3-e6616b35ad64@gmail.com>
 References: <20261130-watchdog-resettable-v1-0-e6616b35ad64@gmail.com>
 In-Reply-To: <20261130-watchdog-resettable-v1-0-e6616b35ad64@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
 X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::429;
- envelope-from=aleszlucero@gmail.com; helo=mail-pf1-x429.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1033;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pj1-x1033.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -111,42 +111,66 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Replace the deprecated device_class_set_legacy_reset() with the
 Resettable interface by implementing the hold phase in
-imx2_wdt_reset_hold().
+wdt_sbsa_gwdt_reset_hold().
+
+Extract the internal reset logic into sbsa_gwdt_do_reset() so that
+sbsa_gwdt_timer_sysinterrupt() can reset the device without invoking the
+Resettable phase handler directly.
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 ---
- hw/watchdog/wdt_imx2.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ hw/watchdog/sbsa_gwdt.c | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/hw/watchdog/wdt_imx2.c b/hw/watchdog/wdt_imx2.c
-index b4196de..e526c34 100644
---- a/hw/watchdog/wdt_imx2.c
-+++ b/hw/watchdog/wdt_imx2.c
-@@ -43,9 +43,9 @@ static void imx2_wdt_expired(void *opaque)
+diff --git a/hw/watchdog/sbsa_gwdt.c b/hw/watchdog/sbsa_gwdt.c
+index 671eb26..4ccedeb 100644
+--- a/hw/watchdog/sbsa_gwdt.c
++++ b/hw/watchdog/sbsa_gwdt.c
+@@ -214,10 +214,8 @@ static void sbsa_gwdt_write(void *opaque, hwaddr offset, uint64_t data,
      }
  }
  
--static void imx2_wdt_reset(DeviceState *dev)
-+static void imx2_wdt_reset_hold(Object *obj, ResetType type)
+-static void wdt_sbsa_gwdt_reset(DeviceState *dev)
++static void sbsa_gwdt_do_reset(SBSA_GWDTState *s)
  {
--    IMX2WdtState *s = IMX2_WDT(dev);
-+    IMX2WdtState *s = IMX2_WDT(obj);
+-    SBSA_GWDTState *s = SBSA_GWDT(dev);
+-
+     trace_sbsa_gwdt_reset();
+     timer_del(s->timer);
  
-     ptimer_transaction_begin(s->timer);
-     ptimer_stop(s->timer);
-@@ -301,10 +301,11 @@ static const Property imx2_wdt_properties[] = {
- static void imx2_wdt_class_init(ObjectClass *klass, const void *data)
+@@ -229,6 +227,11 @@ static void wdt_sbsa_gwdt_reset(DeviceState *dev)
+     s->id = SBSA_GWDT_ID;
+ }
+ 
++static void wdt_sbsa_gwdt_reset_hold(Object *obj, ResetType type)
++{
++    sbsa_gwdt_do_reset(SBSA_GWDT(obj));
++}
++
+ static void sbsa_gwdt_timer_sysinterrupt(void *opaque)
+ {
+     SBSA_GWDTState *s = SBSA_GWDT(opaque);
+@@ -254,7 +257,7 @@ static void sbsa_gwdt_timer_sysinterrupt(void *opaque)
+         case WATCHDOG_ACTION_PAUSE:
+             break;
+         default:
+-            wdt_sbsa_gwdt_reset(DEVICE(s));
++            sbsa_gwdt_do_reset(s);
+         }
+         watchdog_perform_action();
+     }
+@@ -323,9 +326,10 @@ static const Property wdt_sbsa_gwdt_props[] = {
+ static void wdt_sbsa_gwdt_class_init(ObjectClass *klass, const void *data)
  {
      DeviceClass *dc = DEVICE_CLASS(klass);
 +    ResettableClass *rc = RESETTABLE_CLASS(klass);
  
-     device_class_set_props(dc, imx2_wdt_properties);
-     dc->realize = imx2_wdt_realize;
--    device_class_set_legacy_reset(dc, imx2_wdt_reset);
-+    rc->phases.hold = imx2_wdt_reset_hold;
-     dc->vmsd = &vmstate_imx2_wdt;
-     dc->desc = "i.MX2 watchdog timer";
-     set_bit(DEVICE_CATEGORY_WATCHDOG, dc->categories);
+     dc->realize = wdt_sbsa_gwdt_realize;
+-    device_class_set_legacy_reset(dc, wdt_sbsa_gwdt_reset);
++    rc->phases.hold = wdt_sbsa_gwdt_reset_hold;
+     dc->hotpluggable = false;
+     /* requires machine-specific wiring (MMIO/IRQ/FDT) at plug time */
+     dc->user_creatable = true;
 
 -- 
 2.53.0
