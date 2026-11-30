@@ -1,54 +1,54 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1301C606A31C
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 05:15:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48622606A31C
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 05:16:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E27MFHSC
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H593oqRV
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xXtjg-0001PF-1a; Mon, 30 Nov 2026 00:15:32 -0500
+	id 1xXtjH-0007q4-C7; Mon, 30 Nov 2026 00:15:07 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dlemoal@kernel.org>)
- id 1xXtjX-0000wi-J4; Mon, 30 Nov 2026 00:15:24 -0500
+ id 1xXtiC-0006yx-Iw; Mon, 30 Nov 2026 00:14:01 -0500
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dlemoal@kernel.org>)
- id 1xXtjV-0002I2-QW; Mon, 30 Nov 2026 00:15:23 -0500
+ id 1xXti9-00021m-9w; Mon, 30 Nov 2026 00:14:00 -0500
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 7623441856;
- Mon, 30 Nov 2026 05:15:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28AB71F008A0;
- Mon, 30 Nov 2026 05:15:19 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 5152B403DA;
+ Mon, 30 Nov 2026 05:13:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D955E1F00898;
+ Mon, 30 Nov 2026 05:13:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796015720;
- bh=rZJYwlI5/A1JOHuRtNpP0/aFXm24VvqH34E1Hf8X0IY=;
+ s=k20260515; t=1796015635;
+ bh=rlpVmoWYN+d8UmVj73srY0qtNKPnHtmv3WEfpZuCvvg=;
  h=Date:Subject:To:Cc:References:From:In-Reply-To;
- b=E27MFHSCV+Zrszov0bCastH13df7iAYuM+fmKtc1AEAWUNp+YUU2RSjb4ecLXlL1J
- FbanH9GKWCQ30ohhCpxISwrtEQkq3fUrrTVypcDlIdUwFCkCvftdt8zNJ3aZggUDEx
- PY+UzadlxpCnv4NQQx21735N5vg0VgQ7l6Y//zyxzYxlPVdTT3Z9GBMqT4CLhMTt2U
- 88Il6/hY2mEwG/iwdQF5QI7q7FKd9RtxdujdgWoM7U5GWZ5UwmQCIFtFgnqcMWPt8W
- vqKDbhp7MrSQHH17nf3+dIO5FtiFEUM/kz4puZK3kuecsKU16LwplQ+aJ7UajRx/U+
- Lp5xJAIdYfMFw==
-Message-ID: <7a75f1df-68ca-41d7-a648-ed1d1a66c6ce@kernel.org>
-Date: Mon, 30 Nov 2026 14:15:17 +0900
+ b=H593oqRV5W+LA6DEH9XUu3cXzdt6BrQI0rLMex/eTqbxJFQZ/B2aoEJNTqZ4OeUQu
+ oQRJ5jJcAAdZvmQ7sC8hJSilefFAfcy92cVpp7geBMRu21uNaiABdi47laCxHJuU5x
+ jTRZIxgA5WsE4EbiJwEdeCQMlNP8hfZp4oUwHGAt9pTn+M9pad2Q2AuJlP4/w6UPEu
+ TdWVqClu3PR4ca37GKsjsshddtgpFWs1x0Ypt4xFN7qkrHpRV80UZm/vxES9qVritW
+ d+AGPiTwX9RX+zAMY8MP8xHG/7uv+NqWEpdU7Youwn/Uu+O9Ec2kB+fKPcH7/M6oRr
+ cSfrMZ5RQTsyw==
+Message-ID: <c294f845-616d-4199-bb68-923a18fa51b4@kernel.org>
+Date: Mon, 30 Nov 2026 14:13:52 +0900
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 03/13] hw/ide/ahci: clear a stale error status when an NCQ
- command is queued
+Subject: Re: [PATCH 02/13] hw/ide/ahci: stop processing commands after a fatal
+ error
 To: Niklas Cassel <cassel@kernel.org>, John Snow <jsnow@redhat.com>,
  "Denis V. Lunev" <den@openvz.org>, Fabiano Rosas <farosas@suse.de>,
  Laurent Vivier <lvivier@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>
 Cc: qemu-block@nongnu.org, qemu-devel@nongnu.org
 References: <20261127191250.3298004-1-cassel@kernel.org>
- <20261127191250.3298004-4-cassel@kernel.org>
+ <20261127191250.3298004-3-cassel@kernel.org>
 From: Damien Le Moal <dlemoal@kernel.org>
 Content-Language: en-US
 Organization: Western Digital Research
-In-Reply-To: <20261127191250.3298004-4-cassel@kernel.org>
+In-Reply-To: <20261127191250.3298004-3-cassel@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 Received-SPF: pass client-ip=2600:3c0a:e001:78e:0:1991:8:25;
@@ -79,24 +79,33 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 11/28/26 04:12, Niklas Cassel wrote:
-> Successfully queueing an NCQ command should clear ERR_STAT, BUSY and
-> DRQ, see ACS-6 table 369 and SATA 3.5a DFPDMAQ2.
+> As per AHCI 1.3.1, 6.2.2, after a fatal error, the HBA should not
+> process any further commands until software clears PxCMD.ST.
 > 
-> Simply restarting the port after a fatal error does not clear ERR_STAT.
-> The task file status in PxTFD only changes when the device sends a FIS,
-> i.e. when queueing a new NCQ command.
+> This was previously missing in the QEMU model, which emulates both
+> both the drive and the HBA.
+
+double "both".
+
 > 
-> Without this, we would incorrectly again enter the HBA stopped state
-> when queueing a new NCQ command after restarting the port. Add a qtest
-> that issues an NCQ command after a failed WRITE DMA EXT.
+> Previously, QEMU went on processing commands, and as a failed command
+> keeps its bit in PxCI, check_cmd() executed it again when the host issued
+> another command without restarting the port.
 > 
-> Fixes: 2967dc8209dd ("hw/ide/ahci: write D2H FIS when processing NCQ command")
+> Add a new state that halts the port after a fatal error.
+> Linux, SeaBIOS and libqos already restart the port using PxCMD.ST after
+> an error.
+> 
+> Add a qtest that checks that a command issued after a failed WRITE DMA
+> EXT, without restarting the port, is not processed, and that the failed
+> write is not executed again.
+> 
+> Fixes: 1a16ce64fda1 ("hw/ide/ahci: PxCI should not get cleared when ERR_STAT is set")
 > Signed-off-by: Niklas Cassel <cassel@kernel.org>
 
-Looks good to me.
+Other than the nit above, looks OK to me.
 
 Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
-
 
 -- 
 Damien Le Moal
