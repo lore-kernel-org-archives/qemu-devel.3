@@ -1,103 +1,103 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10612606A329
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 18:54:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AC64606A31C
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 18:54:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SuavQAIw;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=bdp49Ows
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=g5RNgNa1;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=s8c+LMjL
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xY6VX-0006OI-GP; Mon, 30 Nov 2026 13:53:47 -0500
+	id 1xY6WT-0006lS-1B; Mon, 30 Nov 2026 13:54:45 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xY6VS-0006Nt-64
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 13:53:42 -0500
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xY6WP-0006i1-7W
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 13:54:41 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xY6VP-0002j9-RC
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 13:53:41 -0500
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xY6WN-0002n9-GZ
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 13:54:40 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796064819;
+ s=mimecast20190719; t=1796064879;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
- bh=1VbYpquOy9q3OIQyP8ii+H5KBzamBK0uxlWAlbg1Sk8=;
- b=SuavQAIwdb+Pw06kowiNDfsUwVYfSeolPAVz1xVTHyOy8HK3unctry667a61WwpY8XpWCJ
- HsFzwqEz+hP3pmFUBqD0A7y/E7+mj4NyokaKxpeTnX0AxZ1Ghmi7xvzSBv1cjIis1HHxtK
- DIkc5oVpfgX7EicQbsZAwYfGUfcXtRw=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=r6L8mx8EpY8gUNrddI8KwXoFdMMCDv8h7jbJwQLeACk=;
+ b=g5RNgNa1Njhwe3tsKFS9ttAzX9eh/HJ4+ouovYvL3GWlxXQAUPSilYRr9cU3T78JZ+kNl4
+ 1ShCm/kaj+TOiXkdFfls+IgsvCbdVX3thhfdnHuSZQR0vJJ2JcDz20AnHXgIp3JEAS+wYK
+ OsLdhuR49Nw66OahN8VF58cB8dDu3po=
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-379-QvgY4g8gOz-fr_uk-8Y9wA-1; Mon, 30 Nov 2026 18:53:36 +0000
-X-MC-Unique: QvgY4g8gOz-fr_uk-8Y9wA-1
-X-Mimecast-MFC-AGG-ID: QvgY4g8gOz-fr_uk-8Y9wA_1796064815
-Received: by mail-wr1-f70.google.com with SMTP id
- ffacd0b85a97d-4a82fb7e71eso6083405f8f.0
- for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 10:53:35 -0800 (PST)
+ us-mta-357-hnpCFIIsMLGOGrb9f5sSBA-1; Mon, 30 Nov 2026 18:54:36 +0000
+X-MC-Unique: hnpCFIIsMLGOGrb9f5sSBA-1
+X-Mimecast-MFC-AGG-ID: hnpCFIIsMLGOGrb9f5sSBA_1796064875
+Received: by mail-wr1-f72.google.com with SMTP id
+ ffacd0b85a97d-48df02b91f9so6537701f8f.1
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 10:54:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1796064815; x=1796669615; darn=nongnu.org;
+ d=redhat.com; s=google; t=1796064875; x=1796669675; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:autocrypt
  :content-language:from:references:cc:to:subject:user-agent
  :mime-version:date:message-id:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=1VbYpquOy9q3OIQyP8ii+H5KBzamBK0uxlWAlbg1Sk8=;
- b=bdp49Ows1yRUiNcpp+FOO46ybMGoVFZBo/KzpbADsNjHGRm4WGGNOSMFoQgFRDzV+B
- SR0l26PO1mRFHdHuKWxtl3pyjfKefl3zEiS9nt24G638AqbfZwulOu+J7ASbpjDQ/m22
- gn7UXGQAe3FZxgFHTDyvFYyhbtYvEvTn+lfX6duTcv3tdmwdk7UiygNUqnodOM5uaiGZ
- XZKEUFY+yGhIxu3RUr9Okr6pU1wdy/GQFDMPg7Iwbbh8D3n/gi0AqcX7StRkXYDO1iZA
- 08WqiQbp+0iGH75Vm5f/nNouH9LIE8PPPfQcmLvwg8dg5mEOIw4vF+M5byqVYZcFBSZj
- TWbw==
+ bh=r6L8mx8EpY8gUNrddI8KwXoFdMMCDv8h7jbJwQLeACk=;
+ b=s8c+LMjL0mYIfo+eN3AhBVKr1HsU79JSetV99/KkkYSJ9NLYlh14d85yPCSHfLyHw8
+ ojI9lCsqYO0RurP5pbGs/311YaykgAcyUhm2JTFEUei/KBZbOz4f4ogasF88Gv+5Prr6
+ kVVqhSBbPiWZ+lC8zCzG1Nc8IbomLxfbbkNGxoZ/Zly5ZQDOCSNgsTUOke/ojmSXOM6S
+ eJq8T8BPyd0DJ5Xkl0nkVGeZhlZA4NGwT3DeTqrKuwId0irFihhPMlIxF4egZhenzncY
+ iBhV7Q0VMHnyX8wYHhJKtF/wybpD3KchsMiAW9Z2zQmgszf3n6og0nOTacerwsHX6nzY
+ JKTg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796064815; x=1796669615;
+ d=1e100.net; s=20260707; t=1796064875; x=1796669675;
  h=content-transfer-encoding:content-type:in-reply-to:autocrypt
  :content-language:from:references:cc:to:subject:user-agent
  :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=1VbYpquOy9q3OIQyP8ii+H5KBzamBK0uxlWAlbg1Sk8=;
- b=BkPCo7ZBVtdGVErgi6S69034dvIyZly5uognWClcXBIPcnaPNMjaPDsuJwZrSGEZ6y
- T2mAzJigXoOm+i3Evs7oQivhDYJgRbmhDLUMahD2AFk3fN/2kAfW6qpea20O8/J+c8dn
- Qa8c+Od60wUtyPzXpuuqZlNmZKVBFv+o0ZPK18f/X8tCSIhJmp6mLy1e9q2/pErgkvX9
- V7N/u2f9s1L/B8tBshMjQskIITWD6YUc7IyG3uvF2N2A/BzAVlH2UoyntajOV1vBxAsn
- Sby0pdtaEJLesi2atoJ9ftvXsaFXmnX5HMY7CQJnuCPL1tpQEL+M3+T7k2hbd62DUk1i
- TVKw==
-X-Gm-Message-State: APuU4Z9oXQOgT8NJqFxwrg1QtcCz8AePsW2mJ89AQ0y/S9abVglqpRJy
- YhrXAcy9/42vka6ddS0JdcPpHdbj7ocHm0YLSCWVzWB7ojewIdzSMm7+oZZgMk8LXRLFPOJHzsa
- SIycsFLgkeBdWfA78qFuPjfIwCSLaFBaJUrOQl3Oc0a+XiJTWvpIsI7kOcWZlHBgl9bds39MsGG
- xAoQ5lCeAUHTAk1o4zQPC+H0IgLptMTOct3w==
-X-Gm-Gg: AZFdTZd/HtM79fCmY9KOKdzx9mTSUJYGBzwfbR/AvJIasHW8MUUsQpfc516ZXRYgfip
- uzhj610jpdd8M7E7RZ5tn1pFSdHm9QewTt0SDs25KWwW+tOzO37r7TWhDZv4j113qH+D0tZ40+2
- 1UohfhLGxtHuobTdqyS5MZzZx+sFJxGhaM4ocvwYS3m0At2Qpnc2k2mx7i6mA0UIok5KeJWaT4v
- Wrqm0o8SwR0Cboa+zAJfYDKeIlFeHEXRDd3dxISyAlLGZcx1346q3q+adZBOPrLCmWrUYpi5C4F
- n4BByZh0i2ueGwWp+Xy2VPxRCeUiil8JX4lY6vnI+RQQlYAfo7kUHrkAM343p2Oz//Uu6rl0ln+
- 90MNJxFSryAZW3bJGb/2HYddSqm21mtH0It6HUIx0UPccOm7Nu7j7SAdK2voEa/ISnfjA0dIvvI
- I1jiyeZRCRSOkFOQ==
-X-Received: by 2002:a5d:5f4b:0:b0:4c9:845e:7722 with SMTP id
- ffacd0b85a97d-4c9845e7738mr170994f8f.3.1796064814813; 
- Mon, 30 Nov 2026 10:53:34 -0800 (PST)
-X-Received: by 2002:a5d:5f4b:0:b0:4c9:845e:7722 with SMTP id
- ffacd0b85a97d-4c9845e7738mr170965f8f.3.1796064814381; 
- Mon, 30 Nov 2026 10:53:34 -0800 (PST)
+ bh=r6L8mx8EpY8gUNrddI8KwXoFdMMCDv8h7jbJwQLeACk=;
+ b=Sds/uEPXjxm3h2/0ppuY+53KkLe0QIa5/U/8i4YzMHUnlNgEqS9GRXqXZnNshSTwO5
+ HppmsBdwxLfisS910VarlHEVuLo2A8SNnPnZfGsFS2nv2gTj5Kn5a8Pglo4fzGYuhAye
+ tn0gMntU0Z/YBmnG2PaEfOJ9DUGqUzeSkMg/iYdWZbfblbsHtQhbZw87oky2UKz6fMgV
+ u95BCv8mONZbKJEoz2anHoIv9PgQTN4Iluv0fnrp0Kb0DZBVzz0HHam0HmgtnGDpOR3d
+ V/C2NQUsjsCBUDOZQR/ayHA5rGo89aKQ+kUx6H2erBeZpK5O/4dC7LWbUhrWsmhZjE5V
+ 0eTA==
+X-Gm-Message-State: APuU4Z+kq1oV+YFcnqLG12osLfFTA4CBbV5/fbW3A68d2kiZng9Zbn/A
+ jJDMZDAYdMROEBuVd1ds/NkiEvBPyISUFriFVru/ERVvbwxUkgDg7PDCYamv56sHkZa3Ll6QJfN
+ lzFsKH2CtqadIj1DV+xYjCZzx0T8svOT/HmWQajARz38rsHlMYrf6s8bt
+X-Gm-Gg: AZFdTZcoG2Y7djuXifBoWzfi/6DRA2xItHkYwLrBMF+JDEpgtwWuvP9e6pTlsmLX8nS
+ Ag9NdgGjCM5iuJbnYstGBune9jkqf3nrBObUKzi6q2oRQWNJeJcw5eoe8B6H/Ol9H6hHMMryls0
+ w3VvxwunLGGDlOW3J5WQofjx3/58U3o3n5nHRxlm2bI7YVfQlH4NUv/GWXUSBbV2dCzrp8y2VjC
+ y70TNRfr98VGmzkE/KJgBggkxypecXZJy+oAX6urCPCIiTXzoVctnnMcWwLZsGptzrPABknEmpK
+ qVGn3mKKGO7Cy5Qn7Z2/fzalVPkbUCgieLEmu2fdQk0BT/fXY7miW7VB1Z2gXF4b6LI+RgiXQtm
+ RikP/EgaGHTl24gJYN17l8rQz0/tM6+cWa1KH9t/BolK3ZW5+0cIwCB0t/S0jirKl3jgSaDfBlf
+ w34uP3T0YlOBfa1A==
+X-Received: by 2002:a05:600c:4585:b0:4a1:c6f5:2450 with SMTP id
+ 5b1f17b1804b1-4bb8881b8e4mr717016105e9.17.1796064875241; 
+ Mon, 30 Nov 2026 10:54:35 -0800 (PST)
+X-Received: by 2002:a05:600c:4585:b0:4a1:c6f5:2450 with SMTP id
+ 5b1f17b1804b1-4bb8881b8e4mr717015695e9.17.1796064874835; 
+ Mon, 30 Nov 2026 10:54:34 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:1292:d530:adab:2c08:97de:c619?
  ([2a01:e0a:1292:d530:adab:2c08:97de:c619])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab6c61e53asm72682631f8f.59.2026.11.30.10.53.33
+ 5b1f17b1804b1-4bbab390cf5sm520923015e9.7.2026.11.30.10.54.33
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 30 Nov 2026 10:53:33 -0800 (PST)
-Message-ID: <8e68a94d-a559-41ae-835d-98c699e583ab@redhat.com>
-Date: Mon, 30 Nov 2026 19:53:32 +0100
+ Mon, 30 Nov 2026 10:54:34 -0800 (PST)
+Message-ID: <ecbe7932-62de-4f8b-944c-bff3e905bf49@redhat.com>
+Date: Mon, 30 Nov 2026 19:54:33 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] vfio/region: Skip IOMMU mapping for BARs when dma-buf is
- unavailable
-To: qemu-devel@nongnu.org
-Cc: qemu-arm@nongnu.org, Alex Williamson <alex@shazbot.org>,
- Shameer Kolothum <skolothumtho@nvidia.com>,
- Nicolin Chen <nicolinc@nvidia.com>, Eric Auger <eric.auger@redhat.com>
-References: <20261106145144.1352917-1-clg@redhat.com>
+Subject: Re: [PATCH 0/5] Fix build with clang 23
+To: Peter Xu <peterx@redhat.com>
+Cc: qemu-devel@nongnu.org, Paolo Bonzini <pbonzini@redhat.com>,
+ Fabiano Rosas <farosas@suse.de>, Laurent Vivier <lvivier@redhat.com>,
+ Zhao Liu <zhao1.liu@intel.com>
+References: <20261130125615.728947-1-clg@redhat.com>
+ <1407d0e4-8cab-4df2-bc47-c9e94adfe990@redhat.com>
+ <aw3CYnlGDp_oMIyq@zhexu-thinkpadt14gen5.rmtcaon.csb>
 From: =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@redhat.com>
 Content-Language: en-US, fr
 Autocrypt: addr=clg@redhat.com; keydata=
@@ -143,7 +143,7 @@ Autocrypt: addr=clg@redhat.com; keydata=
  HQoPn9qrDJgsgcbBVc1gkUT6hnxShKPp4PlsZVMNjvPAnr5TEBgHkk54HQRhhwcYv1T2QumQ
  izDiU6iOrUzBThaMhZO3i927SG2DwWDVzZltKrCMD1aMPvb3NU8FOYRhNmIFR3fcalYr+9gD
  uVKe8BVz4atMOoktmt0GWTOC8P4=
-In-Reply-To: <20261106145144.1352917-1-clg@redhat.com>
+In-Reply-To: <aw3CYnlGDp_oMIyq@zhexu-thinkpadt14gen5.rmtcaon.csb>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 Received-SPF: pass client-ip=170.10.129.124; envelope-from=clg@redhat.com;
@@ -166,64 +166,27 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/6/26 15:51, Cédric Le Goater wrote:
-> When the kernel does not support the VFIO_DEVICE_FEATURE_DMA_BUF
-> feature (e.g. old kernel or out-of-tree vGPU driver),
-> vfio_region_create_dma_buf() returns with a warning and no fd is
-> assigned to the BAR RAMBlocks. Later, when the VFIO listener tries
-> to DMA-map these BAR regions, the iommufd backend falls back to
-> IOMMU_IOAS_MAP with a vaddr pointing at device MMIO. The kernel cannot
-> pin device memory and fails with EFAULT on aarch64, producing these
-> warnings:
+On 11/30/26 19:37, Peter Xu wrote:
+> On Mon, Nov 30, 2026 at 03:39:43PM +0100, Cédric Le Goater wrote:
+>> Drat. I thought I was done :/
 > 
->    qemu-kvm: warning: VFIO dma-buf not supported in kernel, using mmap fallback, P2P DMA will not work
->    qemu-kvm: warning: IOMMU_IOAS_MAP failed: Bad address, PCI BAR?
->    qemu-kvm: warning: vfio_container_dma_map(0xaaabb9621a90, 0x88400000000, 0x10000, 0xfffe50100000) = -14 (Bad address)
->    hostdev0: PCI peer-to-peer transactions on BARs are not supported.
+> :-(
 > 
-> memory_region_set_skip_iommu_map() was recently introduced by commit
-> 11b9798c7b52 ("memory: Allow RAM device regions to skip IOMMU
-> mapping") for the Tegra CMDQV case. Use it to mark BAR mmap regions
-> when dma-buf is unavailable so the VFIO listener skips them. This
-> drops the last three messages and covers both the iommufd and legacy
-> Type1 IOMMU backends.
+>> This needs to be fully addressed, so not for QEMU 11.2.
 > 
-> Cc: Shameer Kolothum <skolothumtho@nvidia.com>
-> Cc: Nicolin Chen <nicolinc@nvidia.com>
-> Cc: Eric Auger <eric.auger@redhat.com>
-> Fixes: 8cfaf22668c7 ("hw/vfio/region: Create dmabuf for PCI BAR per region")
-> Signed-off-by: Cédric Le Goater <clg@redhat.com>
-> ---
->   hw/vfio/region.c | 3 +++
->   1 file changed, 3 insertions(+)
+> For the existing five, feel free to take,
 > 
-> diff --git a/hw/vfio/region.c b/hw/vfio/region.c
-> index 996bc523edfe10bd256f5b09dec45cb5c9f543f0..4148d0ea8e35496e4c5a2bf97d1ef6974df7ccbb 100644
-> --- a/hw/vfio/region.c
-> +++ b/hw/vfio/region.c
-> @@ -362,6 +362,9 @@ static bool vfio_region_create_dma_buf(VFIORegion *region, Error **errp)
->           if (ret == -ENOTTY) {
->               warn_report_once("VFIO dma-buf not supported in kernel, "
->                                "using mmap fallback, P2P DMA will not work");
-> +            for (i = 0; i < region->nr_mmaps; i++) {
-> +                memory_region_set_skip_iommu_map(&region->mmaps[i].mem, true);
-> +            }
->               return true;
->           }
->           error_setg_errno(errp, -ret, "%s: dma-buf unavailable, "
+> Reviewed-by: Peter Xu <peterx@redhat.com>
 
-
-It would be good to have in QEMU 11.2. Any objections ?
-
-Still, I would prefer the patch to be reviewed.
+ok then, I will send these with a few other VFIO patches tomorrow.
+It's good to take anyhow.
 
 Thanks,
 
