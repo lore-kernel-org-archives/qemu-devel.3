@@ -1,116 +1,111 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEE92606A325
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 10:11:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 390D3606A31C
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 10:11:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=gKnlCeWt;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=mvsEKm9I;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=HqENqayY;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=0Z4wT7Mw
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KLLGrMxE
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xXyLB-0006yN-M1; Mon, 30 Nov 2026 05:10:33 -0500
+	id 1xXyLA-0006xD-N1; Mon, 30 Nov 2026 05:10:32 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <farosas@suse.de>) id 1xXyL7-0006w4-8h
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 05:10:29 -0500
-Received: from smtp-out2.suse.de ([2a07:de40:b251:101:10:150:64:2])
+ (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
+ id 1xXyL3-0006qD-Jp
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 05:10:27 -0500
+Received: from mail-yx1-xb135.google.com ([2607:f8b0:4864:20::b135])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <farosas@suse.de>) id 1xXyL5-0003rS-FX
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 05:10:29 -0500
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org
- [IPv6:2a07:de40:b281:104:10:150:64:97])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
- (No client certificate requested)
- by smtp-out2.suse.de (Postfix) with ESMTPS id 1D7B61F390;
- Mon, 30 Nov 2026 10:10:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
- t=1796033422; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=YAVuiwJnmXlafLCnmmn1+c3nLbTUbvmuTdgO6szMlfs=;
- b=gKnlCeWtAjijCq1Gl9DsYJ10rZ9sz4NaUg0L1PEEVybacDPHNYEEs4o/yRCd3BwhLQ4xtu
- uuK3UaFKMQK/2HwB0MPJTvjcIagLrI7Tl9Eat4D57BMdc1qQdGBmD80Bg3AMxO1twYj24n
- sKXtOl6Ms8Ty0s0qocbfviEuwqFaXWo=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
- s=susede2_ed25519; t=1796033422;
- h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=YAVuiwJnmXlafLCnmmn1+c3nLbTUbvmuTdgO6szMlfs=;
- b=mvsEKm9IwoGKyd2LvIHUM8ZjdjHTfcobVahM5Yp1zbU+hXs7Z8pCNpcRdxoIE/T2yvxif/
- zPcf/LZPvUip23Dw==
-Authentication-Results: smtp-out2.suse.de;
- dkim=pass header.d=suse.de header.s=susede2_rsa header.b=HqENqayY;
- dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=0Z4wT7Mw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
- t=1796033421; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=YAVuiwJnmXlafLCnmmn1+c3nLbTUbvmuTdgO6szMlfs=;
- b=HqENqayYcnScIwbI4dsgw11pLJ/IMNISVXqLD243T0QdKs22VvZ9oiEGzxMajkAsPyXHqL
- i/65/7NRgEe78X+jtQsyZVQPr1rlRNxlL2UdqVNMmm+dlx6q6ASrClW5Vdf9+tbWV1R0CY
- grCRZavlOhS8xnQN74NVptgfao2XC3I=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
- s=susede2_ed25519; t=1796033421;
- h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=YAVuiwJnmXlafLCnmmn1+c3nLbTUbvmuTdgO6szMlfs=;
- b=0Z4wT7Mw6x4xmP7DzUTk2nt+RDwy2BL3pd6tWAUp7KicLCP/Y/WQKo2yfTlwdehiKPpCNl
- nmxqi4yfsqdTE5CA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
- (No client certificate requested)
- by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 86D5713408;
- Mon, 30 Nov 2026 10:10:20 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
- by imap1.dmz-prg2.suse.org with ESMTPSA id 5ZtGCIxLDWtcfgAAD6G6ig
- (envelope-from <farosas@suse.de>); Mon, 30 Nov 2026 10:10:20 +0000
-From: Fabiano Rosas <farosas@suse.de>
-To: Thomas Huth <thuth@redhat.com>, qemu-devel@nongnu.org
-Cc: Laurent Vivier <lvivier@redhat.com>, Paolo Bonzini
- <pbonzini@redhat.com>, Alex =?utf-8?Q?Benn=C3=A9e?=
- <alex.bennee@linaro.org>, berrange@redhat.com
-Subject: Re: [PATCH for-12.0] tests/qtest: Speed up qmp_fd_receive() by
- doing fewer systemcalls
-In-Reply-To: <20261126160743.276957-1-thuth@redhat.com>
-References: <20261126160743.276957-1-thuth@redhat.com>
-Date: Mon, 30 Nov 2026 07:10:18 -0300
-Message-ID: <87pkvmfx4l.fsf@suse.de>
+ (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
+ id 1xXyL1-0003Z5-1l
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 05:10:24 -0500
+Received: by mail-yx1-xb135.google.com with SMTP id
+ 956f58d0204a3-67db3a48dc6so12071151d50.3
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 02:10:20 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796033419; cv=none;
+ d=google.com; s=arc-20260327;
+ b=hEIl1raXxTlo6JbxnRYZZ6Z6F56dtbsub7QKBRNAyT3oxEVeiEZKin58S9XqRpZSiO
+ Tk7RQJ8+V1sgIH+fKaBO+2sXpwp/MF40+X7K19TNwuyG0+ygQAmdfvPkFyhEkIxsuhyx
+ IV6/ulZO8uXlIfKY1rV55S7RYuRw/w9wAm9LdYS2t0J4mH8iEkhqD1MYz8Va9kV937/U
+ W6KroOJ23+n54sBouKYeMUKV9jLS8xnmyU8t03uiplcRIwHtq51/YM7L43W1SlzuUaqS
+ /3juEo1usrLOjsbwAYGBDU8XTgicgsHRSY2ClYEFEhGIwNZaYzejM0yDFdUpuuug5Db8
+ yXpQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=CMBXxHPftUnlYIMwMgd1MSkg5YQE6M/Awi1HXnhTsiA=;
+ fh=Wf4ICpUZ6j2hkdSdOb17Kx+8mqX0qfBfQxOPlfOLGu0=;
+ b=oj3A1dvUlQynSQYzCTA5hdxICCL27GGMXL+0r/VGri2Bdpi+VXo1/QMaNZ7dopGocO
+ P4+2/9HVtLYCzj0tqFVGvf+iEerONxAWxfmKI3CgPEXsI9iBidkWUFlDil2JqKhNUSSF
+ 6SUvIjgjzoX2XvFElkPZsxwOSilKl3gfY+dCA1NJ98qzhLIWqM7+h7Bwbh+U7oMZc8iE
+ 08jf0A31P+QU3o6h3iIlJ36zUsqPfOfhZAVM+tsSOyLC+5Q6/aPtjghM9ObIlFLhlhzD
+ AMhepJsGn6AI8lg1tOKXUsDdi6ckpxV7BA7D98R329UGvJD/EFWkgEAhThrOocioiqUQ
+ dMRA==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1796033419; x=1796638219; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=CMBXxHPftUnlYIMwMgd1MSkg5YQE6M/Awi1HXnhTsiA=;
+ b=KLLGrMxEMaH7QqzM5555O00vJUh7l+VxNFHgGJ7b0yuKUSUVHfZXyddGJXDp0qlPWt
+ UI8cE4zWyfg9W91P7tUJo0Rdu350RS9xsePxw101IfPqmwgXhN5gA+G2uU0TbI2wS+dM
+ PJU1fdT6m6p8uZ/0hWv2efDWeYO+r4seZGrlefnLjmXs+vT3Y2V+eba42kBCeoItdoh6
+ 63mwfKzYw6wdJGRtkqNb2GFBWNUrJolgQ+BOX9vzIjy2XeBz68bL1DrDBPFbew74fXJu
+ xBua29u/BtFgZDt5TOBQLbVEtzZhgnkcCyTxivi5/Q5eIrjb/ewyJtTf5nNuZxQE+4bW
+ R7Hg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796033419; x=1796638219;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=CMBXxHPftUnlYIMwMgd1MSkg5YQE6M/Awi1HXnhTsiA=;
+ b=cLO/ECG7VCTd3D2kMAgZ8NbDdksaIiJBZpx6C3hvIV2dJgjtyL+98OhR3XC9zoR5sG
+ +vWxNDd8hnQhYGw8FWG1khFZkaf+n43hS6M5DuDxkLTBKa21slTaPFNHSOWAo8iL5ZXI
+ d4xSFBNqcfS7F3uxGMzz9iZLFX9fV8MDpnpxz27aYxO9vNmd+6H16o65fMPI6C+2iyzF
+ ZItkkTuQBRDTvJs670+kjOeuPrA2NBjZJaEn54/nkKjnO07EsVHV9tvBn3yoLYtvjuul
+ GhTgZi/ph+qX8QlO23qcAre12ifPc9HhD+55qFFJCiCXHVJEiyWgCAD6zjZ5grfpk/I6
+ AGvA==
+X-Gm-Message-State: APuU4Z+RvMoNAJj9R+k4cL3X38KAfr3mdBJ2CyMFqDvtlIJ8ms2anpMU
+ cWDXTB1zT71jF771MCKeY+iekyT5Gfi2O8qsKZMk+GG79nV5GWvcqdLIVXYjz1L5SrykiUJiSaK
+ 7RtV04Jgmu6z+XvZFgzgXnKwFNzp5Hkj32SPJnEpY4w==
+X-Gm-Gg: AZFdTZfDNKT8MXMCJRpuZm00kXrHHMeyZdDmvxJiAwNx2pGTQ2Jxxn9Ziar9vOt5VPq
+ cI3i2DAKVMw6ztZNTwcbRRa/Z4jR4OLXO0QQtVHH3PW39MVvDcYboq0CfNtijXzMzdokVjr54Ag
+ wZdH0XGtR/HPU3fSvCd2I4dTScwVjWTRJ9DK44bv3VxNzJ6Kccs77BNuqLCBg6wQq8Fr6GxmLkF
+ aSvXm3PQ6iL6coX5XG2F+SfzzdICoi3t1RHMkMXG5aa7kRIAOaHGn46manuaT8jLN1NPruHjUEd
+ JR9OkJrRqK5ckpt/TCBqmhbLG72qdZ5XjBSqrM8gW2HK1+F47RAEtft6BisM2yrIhR5FHYyQUTd
+ GO481+tWXmUwKO4YSCveRg6XsGEwkcwSccCdZB620O+qVNptn0B282Jt0aqmEBS1BtlPdpH9bK+
+ iNj/lJfjkY771pw6EOEFIa
+X-Received: by 2002:a05:690e:190a:b0:67c:1b55:8b28 with SMTP id
+ 956f58d0204a3-67df441503fmr11935043d50.56.1796033419245; Mon, 30 Nov 2026
+ 02:10:19 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Spamd-Result: default: False [-13.51 / 50.00]; SUSE_INTERNAL_BYPASS(-9.00)[];
- BAYES_HAM(-3.00)[100.00%]; NEURAL_HAM_LONG(-1.00)[-1.000];
- R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
- NEURAL_HAM_SHORT(-0.20)[-1.000]; MIME_GOOD(-0.10)[text/plain];
- MX_GOOD(-0.01)[]; RCVD_VIA_SMTP_AUTH(0.00)[];
- RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from]; 
- ARC_NA(0.00)[]; MIME_TRACE(0.00)[0:+]; MISSING_XM_UA(0.00)[];
- TO_DN_SOME(0.00)[]; RCVD_TLS_ALL(0.00)[];
- MID_RHS_MATCH_FROM(0.00)[]; RCPT_COUNT_FIVE(0.00)[6];
- FROM_EQ_ENVFROM(0.00)[]; FROM_HAS_DN(0.00)[];
- RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
- RCVD_COUNT_TWO(0.00)[2]; TO_MATCH_ENVRCPT_ALL(0.00)[];
- DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.de:email,suse.de:dkim];
- DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
- DKIM_TRACE(0.00)[suse.de:+]
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Score: -13.51
-X-Rspamd-Queue-Id: 1D7B61F390
-Received-SPF: pass client-ip=2a07:de40:b251:101:10:150:64:2;
- envelope-from=farosas@suse.de; helo=smtp-out2.suse.de
+References: <20261126143258.1056688-1-frank.mehnert@kernkonzept.com>
+ <20261126143258.1056688-2-frank.mehnert@kernkonzept.com>
+In-Reply-To: <20261126143258.1056688-2-frank.mehnert@kernkonzept.com>
+From: Peter Maydell <peter.maydell@linaro.org>
+Date: Mon, 30 Nov 2026 10:10:06 +0000
+X-Gm-Features: Aa3M54ryMRNg7ykHtmh4s7Znevn-0eZFAaloVlAaZWVtBST38SqXngdIdYutKmI
+Message-ID: <CAFEAcA9hm7zA3cL-VBDevT5B6bhwOK18RgjDCnWfE3047mwzrQ@mail.gmail.com>
+Subject: Re: [PATCH for-11.2 v2 1/2] target/arm: set the event register on a
+ failed store-exclusive
+To: Frank Mehnert <frank.mehnert@gmail.com>
+Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org, alex.bennee@linaro.org, 
+ Frank Mehnert <frank.mehnert@kernkonzept.com>, 
+ Richard Henderson <richard.henderson@linaro.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2607:f8b0:4864:20::b135;
+ envelope-from=peter.maydell@linaro.org; helo=mail-yx1-xb135.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -123,102 +118,107 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thomas Huth <thuth@redhat.com> writes:
-
-> qmp_fd_receive() currently reads each byte individually via recv()
-> from the socket. For tests that do a lot of traffic via QMP, this
-> can be a significant overhead. Unfortunately, we cannot easily use
-> a buffer for storing characters here, since we don't know the amount
-> of characters in the current QMP reply yet, and thus we might read
-> into the next reply already, i.e. the data that is required for the
-> next call to qmp_fd_receive() instead. A buffer would be required to
-> be stored on the caller side, and implementing this would be a major
-> rework in this library and the code using it.
+On Thu, 26 Nov 2026 at 14:33, Frank Mehnert <frank.mehnert@gmail.com> wrote=
+:
 >
-> So this patch follows a slightly different approach instead: Read the
-> bytes into a buffer with MSG_PEEK first - this does not remove the
-> bytes from the socket queue yet. Then we try to consume as many bytes
-> from the buffer as possible until a full response has been recognized
-> or the buffer has been fully consumed. At the end, we then can
-> finally remove the amount of consumed bytes from the socket queue.
+> Since WFE may sleep on A-profile, a WFE executed outside an exclusive
+> region halts the vCPU until an event arrives. Lock code commonly
+> branches back to WFE after a failed store-exclusive, for example:
 >
-> This improvement especially speeds up the device-introspect-test in
-> thorough mode.
+>   1: wfe
+>      ldaxr  w1, [x0]
+>      cbnz   w1, 1b
+>      stxr   w2, w3, [x0]
+>      cbnz   w2, 1b
 >
-> Before the change:
+> The store-exclusive clears exclusive_addr, so the following WFE sleeps.
+> On hardware, the store by another PE that made the store-exclusive fail
+> cleared the global monitor of this PE, and clearing the global monitor
+> sets the Event Register (Arm ARM D1.6.1, R_XRZRK). The WFE then
+> completes immediately. QEMU does not model this, so with interrupts
+> masked and no event stream the vCPU sleeps until another PE executes
+> SEV, which such lock code never does.
 >
->  $ export QTEST_QEMU_BINARY=./qemu-system-aarch64
->  $ time tests/qtest/device-introspect-test -m thorough >/dev/null
+> Set the Event Register when a store-exclusive fails, in both the
+> AArch64 and the AArch32 translator. A failure for another reason causes
+> a spurious wakeup, which the architecture permits.
 >
->  real	5m8,861s
->  user	2m37,489s
->  sys	2m33,150s
->
-> With this change included:
->
->  $ export QTEST_QEMU_BINARY=./qemu-system-aarch64
->  $ time tests/qtest/device-introspect-test -m thorough >/dev/null
->
->  real	3m21,598s
->  user	2m11,187s
->  sys	1m11,032s
->
-> Signed-off-by: Thomas Huth <thuth@redhat.com>
+> Fixes: 01b223f895a7 ("target/arm: enable WFE sleeping for A-profile")
+> Resolves: https://gitlab.com/qemu-project/qemu/-/issues/4938
+> Reviewed-by: Alex Benn=C3=A9e <alex.bennee@linaro.org>
+> Signed-off-by: Frank Mehnert <frank.mehnert@kernkonzept.com>
 > ---
->  tests/qtest/libqmp.c | 24 ++++++++++++++----------
->  1 file changed, 14 insertions(+), 10 deletions(-)
+>  target/arm/tcg/translate-a64.c | 7 ++++++-
+>  target/arm/tcg/translate.c     | 7 ++++++-
+>  2 files changed, 12 insertions(+), 2 deletions(-)
 >
-> diff --git a/tests/qtest/libqmp.c b/tests/qtest/libqmp.c
-> index cd12bd26782..9dddeb1eed5 100644
-> --- a/tests/qtest/libqmp.c
-> +++ b/tests/qtest/libqmp.c
-> @@ -68,23 +68,27 @@ QDict *qmp_fd_receive(int fd)
->      qmp.response = NULL;
->      json_message_parser_init(&qmp.parser, qmp_response, &qmp, NULL);
->      while (!qmp.response) {
-> -        ssize_t len;
-> -        char c;
-> +        ssize_t len, consumed;
-> +        char buf[512];
->  
-> -        len = recv(fd, &c, 1, 0);
-> -        if (len == -1 && errno == EINTR) {
-> -            continue;
-> -        }
-> -
-> -        if (len == -1 || len == 0) {
-> +        /* Get copy of the available data without removing it from the queue */
-> +        len = RETRY_ON_EINTR(recv(fd, buf, sizeof(buf), MSG_PEEK));
-> +        if (len <= 0) {
->              fprintf(stderr, "Broken pipe\n");
->              abort();
->          }
->  
-> +        for (consumed = 0; consumed < len && !qmp.response; consumed++) {
-> +            json_message_parser_feed(&qmp.parser, &buf[consumed], 1);
-> +        }
-> +
->          if (log) {
-> -            g_assert(write(2, &c, 1) == 1);
-> +            g_assert(write(2, buf, consumed) == consumed);
->          }
-> -        json_message_parser_feed(&qmp.parser, &c, 1);
-> +
-> +        /* Remove the handled characters from the queue */
-> +        len = RETRY_ON_EINTR(recv(fd, buf, consumed, 0));
-> +        g_assert_cmpint(len, ==, consumed);
+> diff --git a/target/arm/tcg/translate-a64.c b/target/arm/tcg/translate-a6=
+4.c
+> index 49472f7d97..45f3b3df03 100644
+> --- a/target/arm/tcg/translate-a64.c
+> +++ b/target/arm/tcg/translate-a64.c
+> @@ -3531,10 +3531,15 @@ static void gen_store_exclusive(DisasContext *s, =
+int rd, int rt, int rt2,
+>          tcg_gen_setcond_i64(TCG_COND_NE, tmp, tmp, cpu_exclusive_val);
 >      }
->      if (log) {
->          g_assert(write(2, "\n", 1) == 1);
+>      tcg_gen_mov_i64(cpu_reg(s, rd), tmp);
+> -    tcg_gen_br(done_label);
+> +    tcg_gen_brcondi_i64(TCG_COND_EQ, tmp, 0, done_label);
+>
+>      gen_set_label(fail_label);
+>      tcg_gen_movi_i64(cpu_reg(s, rd), 1);
+> +    /*
+> +     * A failing store-exclusive means the global monitor was cleared, w=
+hich
+> +     * generates a WFE wakeup event.
+> +     */
 
-Tested-by: Fabiano Rosas <farosas@suse.de>
+We might add "Architecturally the wakeup event should have happened when
+the store by the other CPU happened, but we do it here."
 
-Queued for qtest-next.
+> +    gen_event_reg();
+>      gen_set_label(done_label);
+>      tcg_gen_movi_i64(cpu_exclusive_addr, -1);
+
+The architecture permits the global monitor to be cleared when a
+StoreExcl() succeeds as well as when it fails. Given that gen_event_reg()
+is just a byte-store, we could also unconditionally do it after the
+done_label, to avoid the branching around. Not sure which is preferable.
+
+>  }
+> diff --git a/target/arm/tcg/translate.c b/target/arm/tcg/translate.c
+> index 442c34ce84..2eef2ceef2 100644
+> --- a/target/arm/tcg/translate.c
+> +++ b/target/arm/tcg/translate.c
+> @@ -2137,10 +2137,15 @@ static void gen_store_exclusive(DisasContext *s, =
+int rd, int rt, int rt2,
+>          tcg_gen_setcond_i32(TCG_COND_NE, t0, t0, t2);
+>      }
+>      tcg_gen_mov_i32(cpu_R[rd], t0);
+> -    tcg_gen_br(done_label);
+> +    tcg_gen_brcondi_i32(TCG_COND_EQ, t0, 0, done_label);
+>
+>      gen_set_label(fail_label);
+>      tcg_gen_movi_i32(cpu_R[rd], 1);
+> +    /*
+> +     * A failing store-exclusive means the global monitor was cleared, w=
+hich
+> +     * generates a WFE wakeup event.
+> +     */
+> +    gen_event_reg();
+>      gen_set_label(done_label);
+>      tcg_gen_movi_i64(cpu_exclusive_addr, -1);
+>  }
+> --
+> 2.55.0
+
+-- PMM
 
