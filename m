@@ -1,164 +1,97 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12817606A31C
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 16:31:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3401606A31C
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 16:37:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=RWdEFxlC
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hds0SmUN
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xY4I2-0004ys-N4; Mon, 30 Nov 2026 11:31:44 -0500
+	id 1xY4ML-0006Xq-57; Mon, 30 Nov 2026 11:36:09 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <farman@linux.ibm.com>)
- id 1xY4Ht-0004yR-T6; Mon, 30 Nov 2026 11:31:35 -0500
-Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <farman@linux.ibm.com>)
- id 1xY4Hr-0007fl-GM; Mon, 30 Nov 2026 11:31:33 -0500
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6AUG4aFG3588421; Mon, 30 Nov 2026 16:31:21 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
- :content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=pp1; bh=n0zNjV
- ra0E77tmp3pjk/blw2BNiDvFQ4wxqjEZki6KM=; b=RWdEFxlCW9JuvKzU69/VNx
- 9ygIWWi6nuKMLgUFhSCll6h9fThAVJRAnCDmSefDUk84cAxkOLSMfmCyexkMOaTI
- 3VijWLdgPhK/fw0SJ8Z2s3INAtypvV3nFCU3a3oZ5aZDzJkSYknkQboWCA5BfLIR
- Pz7yP316mTT/wrB4Z8OydOy1VB09crKLjuB2kTQqh2Tn1u3Y5jBIZCjMM8Nq+pkQ
- Y6+jfyy6Y/w044cRDcTablrO7nFiAKSgjE11i1uBTlPLfvr6CKvAiWiJ6XHCepH4
- ByCOp4I9b2SMrzVXK0Cp79wmGNHsyb9TpVG/FRLN32R9iq2kVnUJIztkguZYxEvg
- ==
-Received: from ppma13.dal12v.mail.ibm.com
- (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pp5rqnt-1
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Mon, 30 Nov 2026 16:31:20 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
- by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6AUFnGW93263602; Mon, 30 Nov 2026 16:31:20 GMT
-Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
- by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j8bggddpq-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Mon, 30 Nov 2026 16:31:20 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com
- [10.39.53.229])
- by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 6AUGVIZb8716974
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Mon, 30 Nov 2026 16:31:19 GMT
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id D70565805D;
- Mon, 30 Nov 2026 16:31:18 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id A7B3F5805E;
- Mon, 30 Nov 2026 16:31:17 +0000 (GMT)
-Received: from [9.61.155.81] (unknown [9.61.155.81])
- by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
- Mon, 30 Nov 2026 16:31:17 +0000 (GMT)
-Message-ID: <e4762a8c-91ce-490c-9e88-512550c4549b@linux.ibm.com>
-Date: Mon, 30 Nov 2026 11:31:17 -0500
+ (Exim 4.90_1) (envelope-from <frank.mehnert@gmail.com>)
+ id 1xY4MH-0006XX-Dr
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 11:36:05 -0500
+Received: from mail-wr1-x42a.google.com ([2a00:1450:4864:20::42a])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <frank.mehnert@gmail.com>)
+ id 1xY4MF-00012b-7t
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 11:36:05 -0500
+Received: by mail-wr1-x42a.google.com with SMTP id
+ ffacd0b85a97d-4a9be758734so6812396f8f.1
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 08:36:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796056561; x=1796661361; darn=nongnu.org;
+ h=content-type:content-transfer-encoding:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=ujrf0fsK47RPfneseYdmyetJcPAN718a9Wwc7kwdQ0Q=;
+ b=hds0SmUN7Yf4Y5dLQ8PPlzpKAdewxziFCXbyd+D6zqweH/ObEOWQOXl2zNiNAHQNHI
+ XPNfHSCKqTRMGRipgmWoxfyhY1Ra2pKhCO8Q+BmWms7rrwaGfMdsm69rBnvIwdxe3G8O
+ cc4K0gkALAe0+0W7lnB/7nAecRp+C8Av31Q0Okv8beHhUkgo/gPoxRKHwZcmesL4sxSo
+ uu2ek39e1PvwxOsaq7eqWCWej3oX2CbolBfjEYEvopFnUhJeleG8t+59er4cWX65ExQw
+ ISGH4CTcZtTda5qo2Al8KMgZ3Kp0tgIEWVzPIZZWgiWqFOnu3w0eTdu6ju92GmVCEeGa
+ S3KQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796056561; x=1796661361;
+ h=content-type:content-transfer-encoding:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=ujrf0fsK47RPfneseYdmyetJcPAN718a9Wwc7kwdQ0Q=;
+ b=awiYnpU3fuHiA7TKxz7wGBdgDX7mtSvWFC91dfs6IVe0kAr5qNE6hcyDPv4ehwTk8I
+ vC23/nPJ95bIhKwKeybk3SiF2rnf8uWxfD6Wiqs+ahSzeUHF1ZcBAY6CE4qSURMxEmap
+ M55HZe2oe6rqsMZryIMiA66tDGt+WicvIaAqdvRdJuYQXmO+unGm6j34OT+3nL1EcwbQ
+ aocLC4RQ32XpIxPXyQXijyiu+kfxZZsJzGFA+C6Kqo3BNm6iuGvtEyPUh5lyvixoh+/F
+ 2LmM9Iup/EPzSD0a/p5qE9voPpWBab1/ZBFNdLxrS7Db3wYGUHkDa94da8H8KdEx7rlI
+ Dwdg==
+X-Gm-Message-State: APuU4Z+3HQtHTvohyJ48cPHk+GKzaPEHdrAnBijxEjbwuHnXY4ZutGFL
+ lhys8icMz8sF4aYM77Fm3pQ+U+J6zNPCCZz621I1XdCARa0zyfxqnyC5
+X-Gm-Gg: AZFdTZf5cbEkM4olkMDSRQViLTLTEfBCElMlWZ/pumC7tIYRViPwBE2DsiiITtHzOMW
+ 2L2Xh5yD1wpLlZpPccMZkxSEuu2WsqEqYGPP4uKGWSHSicOXY6Du7t1p4IiZWHFENfyh02rxHdv
+ MyA6F1CTkujYpTIQhh8ZKscFqNfFNxNkmxVb2ipBc7WDJ6EiLyTanInLBT9plQgdHg7bA58Hz6l
+ +RTHFSmzn+hiUIsMki4iDl2JiCP4dfJ/5hc6K7i8Yrf1jVhSOf8S8DkQA6C1B/JnB5ZBIlA7yM9
+ 9nia3/UTy4HsOQva+tJaBEKcAYiBbxzs0lJiukEMoE/WD1hKkGbHb7LpCDGTxP9iz9d9Rkr6aC5
+ vg3AyjzcBUjyNlKw3MRrPdUasKm0uwJvqgDwYDZEF8PfIZaMuPQy8SEhwJBKOnbPEbDRWRN5p2V
+ Jvf76svQbqJ1lbP4xF+BuUGzXS49XqUW4StMbEn/aBmiDhxc5KfbQ/luTqLByxwh2rQO2XJt0bl
+ 63m9iapKk7dS3ekf3FYFAHA2meJX30YIkOm+RY4B0errUYDTfpYXjyYCh1dg2Bos8LRC0u+FJ4g
+ TP+TqVF8gijKMhuzYlYhf4o04YeddcN69TD8XNcvgv62wA5ofcnMs1fO6uV37ShMOtYHpuyGopB
+ AvG3l/qURjYbe
+X-Received: by 2002:a05:6000:4203:b0:4a7:557:f96 with SMTP id
+ ffacd0b85a97d-4b10dc5e3ccmr53014472f8f.21.1796056561143; 
+ Mon, 30 Nov 2026 08:36:01 -0800 (PST)
+Received: from noys4.localnet (ip-178-026-066-148.vkd85.pools.vodafone-ip.de.
+ [178.26.66.148]) by smtp.googlemail.com with ESMTPSA id
+ ffacd0b85a97d-4ab6a67f204sm82000855f8f.21.2026.11.30.08.36.00
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 30 Nov 2026 08:36:00 -0800 (PST)
+From: Frank Mehnert <frank.mehnert@gmail.com>
+To: Alex =?UTF-8?B?QmVubsOpZQ==?= <alex.bennee@linaro.org>,
+ Peter Maydell <peter.maydell@linaro.org>
+Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org,
+ Richard Henderson <richard.henderson@linaro.org>
+Subject: Re: [PATCH for-11.2 v2 1/2] target/arm: set the event register on a
+ failed store-exclusive
+Date: Mon, 30 Nov 2026 17:35:59 +0100
+Message-ID: <MIzUIurzSSybFI90q-KDKw@gmail.com>
+In-Reply-To: <CAFEAcA8XCnHrhsFbdkQT_ta_YV37AAthVE6Cpc-E3GQhZPDWVw@mail.gmail.com>
+References: <20261126143258.1056688-1-frank.mehnert@kernkonzept.com>
+ <87zeuq48pt.fsf@draig.linaro.org>
+ <CAFEAcA8XCnHrhsFbdkQT_ta_YV37AAthVE6Cpc-E3GQhZPDWVw@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH for 11.2] backends/iommufd: Delete FD during backend
- cleanup
-To: "Duan, Zhenzhong" <zhenzhong.duan@intel.com>,
- "Liu, Yi L" <yi.l.liu@intel.com>, Eric Auger <eric.auger@redhat.com>
-Cc: "qemu-devel@nongnu.org" <qemu-devel@nongnu.org>,
- "qemu-s390x@nongnu.org" <qemu-s390x@nongnu.org>,
- Matthew Rosato <mjrosato@linux.ibm.com>,
- Omar Elghoul <oelghoul@linux.ibm.com>
-References: <20261113134335.2451039-1-farman@linux.ibm.com>
- <65204740-1995-4a14-b803-35dad498af97@linux.ibm.com>
- <IA3PR11MB91367BB9464D88D270CCFC2492452@IA3PR11MB9136.namprd11.prod.outlook.com>
- <IA3PR11MB91369A336DD62E830F0B7FF592452@IA3PR11MB9136.namprd11.prod.outlook.com>
-Content-Language: en-US
-From: Eric Farman <farman@linux.ibm.com>
-Autocrypt: addr=farman@linux.ibm.com; keydata=
- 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
- y8m0x6unNti2MZIUMy0m2gcE
-In-Reply-To: <IA3PR11MB91369A336DD62E830F0B7FF592452@IA3PR11MB9136.namprd11.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: N66boHDqeAmI6zHFAW-OXSXmpVxG4n7d
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA2NCBTYWx0ZWRfX/LY3aq0idhF8
- /xQtDkeec2paqmv0QjHhC7cJAOboSbKxOJKa9H87gf5JReIrTNewzSK6wipU35QxC8BdoKAPi+Q
- 4HJ5C54czW2bb+kCWXuAU6tu5sUdZ7g=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA2NCBTYWx0ZWRfXxOhEM+sSGyps
- qSFq2+hkOVboL6cv9t2W4mEzhquJ26wAwZZR3AKiW9kVYDFeCZ/VdJcOd+io2a/Pjsu62V05HOo
- vQQqYLdg4pXCMV0LIMBtA11NrI5n7Qsl9Gg/awmGxBsZY1tWhYqonKVCCtK5fWldc9zXMyeVKT/
- cIYL0HgqTWt69D0sl6HeQvGiPNtXXRJriIxB379yV4V8j7SUylPKcVdsFRqd0kd4xFOykM5N8zE
- ZCeYRCfTNNaQsvUo2KcwyQJrWbI636x9PFcwUN6AlpVdFeiap1pZCc3s8RGeQhlsiDSG8mhGsct
- 1bU6zLk3scA4sWteVVgHtneJq6oLb+dpQMt8I10qVOqQ9U+fRx8rc3owh5qbnHSTjSu+YONVqbh
- +r5qnYnMdE/ZG4t92OHOHQAP7d4x9zokzdwQlbxsD5JPWmYjvEF7xZDf6jsLJhsGvaRtXKVIaFm
- s1uno4sLA6rE1WCnHRg==
-X-Authority-Analysis: v=2.4 cv=Ae8kjHXG c=1 sm=1 tr=0 ts=6b0da4d8 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=QyXUC8HyAAAA:8 a=zhvyuhnjEpK27SuyglcA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: N66boHDqeAmI6zHFAW-OXSXmpVxG4n7d
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_04,2026-11-30_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 adultscore=0 spamscore=0 malwarescore=0 phishscore=0
- lowpriorityscore=0 bulkscore=0 priorityscore=1501 impostorscore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2611300064
-Received-SPF: pass client-ip=148.163.156.1; envelope-from=farman@linux.ibm.com;
- helo=mx0a-001b2d01.pphosted.com
-X-Spam_score_int: -26
-X-Spam_score: -2.7
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Received-SPF: pass client-ip=2a00:1450:4864:20::42a;
+ envelope-from=frank.mehnert@gmail.com; helo=mail-wr1-x42a.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
- RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -171,106 +104,199 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Montag, 30. November 2026 17:23 Peter Maydell wrote:
+> On Mon, 30 Nov 2026 at 15:53, Alex Benn=C3=A9e <alex.bennee@linaro.org> w=
+rote:
+> >
+> > Peter Maydell <peter.maydell@linaro.org> writes:
+> >
+> > > On Mon, 30 Nov 2026 at 13:56, Alex Benn=C3=A9e <alex.bennee@linaro.or=
+g> wrote:
+> > >>
+> > >> Peter Maydell <peter.maydell@linaro.org> writes:
+> > >>
+> > >> > On Thu, 26 Nov 2026 at 14:33, Frank Mehnert <frank.mehnert@gmail.c=
+om> wrote:
+> > >> >>
+> > >> >> Since WFE may sleep on A-profile, a WFE executed outside an exclu=
+sive
+> > >> >> region halts the vCPU until an event arrives. Lock code commonly
+> > >> >> branches back to WFE after a failed store-exclusive, for example:
+> > >> >>
+> > >> >>   1: wfe
+> > >> >>      ldaxr  w1, [x0]
+> > >> >>      cbnz   w1, 1b
+> > >> >>      stxr   w2, w3, [x0]
+> > >> >>      cbnz   w2, 1b
+> > >> >>
+> > >> >> The store-exclusive clears exclusive_addr, so the following WFE s=
+leeps.
+> > >> >> On hardware, the store by another PE that made the store-exclusiv=
+e fail
+> > >> >> cleared the global monitor of this PE, and clearing the global mo=
+nitor
+> > >> >> sets the Event Register (Arm ARM D1.6.1, R_XRZRK). The WFE then
+> > >> >> completes immediately. QEMU does not model this, so with interrup=
+ts
+> > >> >> masked and no event stream the vCPU sleeps until another PE execu=
+tes
+> > >> >> SEV, which such lock code never does.
+> > >> >>
+> > >> >> Set the Event Register when a store-exclusive fails, in both the
+> > >> >> AArch64 and the AArch32 translator. A failure for another reason =
+causes
+> > >> >> a spurious wakeup, which the architecture permits.
+> > >> >>
+> > >> >> Fixes: 01b223f895a7 ("target/arm: enable WFE sleeping for A-profi=
+le")
+> > >> >> Resolves: https://gitlab.com/qemu-project/qemu/-/issues/4938
+> > >> >> Reviewed-by: Alex Benn=C3=A9e <alex.bennee@linaro.org>
+> > >> >> Signed-off-by: Frank Mehnert <frank.mehnert@kernkonzept.com>
+> > >> >> ---
+> > >> >>  target/arm/tcg/translate-a64.c | 7 ++++++-
+> > >> >>  target/arm/tcg/translate.c     | 7 ++++++-
+> > >> >>  2 files changed, 12 insertions(+), 2 deletions(-)
+> > >> >>
+> > >> >> diff --git a/target/arm/tcg/translate-a64.c b/target/arm/tcg/tran=
+slate-a64.c
+> > >> >> index 49472f7d97..45f3b3df03 100644
+> > >> >> --- a/target/arm/tcg/translate-a64.c
+> > >> >> +++ b/target/arm/tcg/translate-a64.c
+> > >> >> @@ -3531,10 +3531,15 @@ static void gen_store_exclusive(DisasCont=
+ext *s, int rd, int rt, int rt2,
+> > >> >>          tcg_gen_setcond_i64(TCG_COND_NE, tmp, tmp, cpu_exclusive=
+_val);
+> > >> >>      }
+> > >> >>      tcg_gen_mov_i64(cpu_reg(s, rd), tmp);
+> > >> >> -    tcg_gen_br(done_label);
+> > >> >> +    tcg_gen_brcondi_i64(TCG_COND_EQ, tmp, 0, done_label);
+> > >> >>
+> > >> >>      gen_set_label(fail_label);
+> > >> >>      tcg_gen_movi_i64(cpu_reg(s, rd), 1);
+> > >> >> +    /*
+> > >> >> +     * A failing store-exclusive means the global monitor was cl=
+eared, which
+> > >> >> +     * generates a WFE wakeup event.
+> > >> >> +     */
+> > >> >
+> > >> > We might add "Architecturally the wakeup event should have happene=
+d when
+> > >> > the store by the other CPU happened, but we do it here."
+> > >> >
+> > >> >> +    gen_event_reg();
+> > >> >>      gen_set_label(done_label);
+> > >> >>      tcg_gen_movi_i64(cpu_exclusive_addr, -1);
+> > >> >
+> > >> > The architecture permits the global monitor to be cleared when a
+> > >> > StoreExcl() succeeds as well as when it fails. Given that gen_even=
+t_reg()
+> > >> > is just a byte-store, we could also unconditionally do it after the
+> > >> > done_label, to avoid the branching around. Not sure which is
+> > >> > preferable.
+> > >>
+> > >> Isn't the global monitor subtly different from the per-vcpu event
+> > >> register in this case as we are modelling the effect of it being cle=
+ared
+> > >> without properly modelling the actual global monitor itself? Or does=
+ our
+> > >> messing with cpu_exclusive_addr count?
+> > >
+> > > We're quite a long way out of spec on our exclusives handling, so
+> > > anything we're doing here is in the realm of "try to make the common
+> > > cases continue to work". The interaction here is that the event regis=
+ter
+> > > spec defines that the CPU's event register is cleared when the global
+> > > monitor for that CPU goes from "exclusive" to "open". Since we don't
+> > > really model the global monitor we're trying to patch things up by
+> > > doing it after the fact for at least some cases where we notice that
+> > > that transition would have happened. There will still be cases
+> > > where we should have set the event register and don't, we just hope
+> > > they don't matter in practice...
+> > >
+> > >> However making the store occur always still passes the test case so I
+> > >> don't have any objection if this is easier.
+> > >
+> > > Given that you're allowed to set the event register for any
+> > > IMPDEF reason, setting it more often is always safe. The tradeoff
+> > > I think is between "every store exclusive takes an extra conditional
+> > > branch" and "WFE spuriously wakes up more often". As I say, I don't
+> > > know which side of that we should prefer.
+> >
+> > WFE doesn't wake up here, the event register is local to the PE which is
+> > currently executing a StoreExcl - it just skips the first attempt to
+> > sleep after the StoreExcl.
+>=20
+> Yes, which is WFE waking up spuriously (it could/should have gone to
+> sleep but immediately returned instead).
+>=20
+> > Only SEV broadcasts causes the other PE's to wake up.
+>=20
+> Other PEs doing stores can also cause other PEs to wake up:
+>=20
+>  * the state for CPU X in a global monitor goes from "Exclusive
+>    Access" to "Open Access" if CPU Y stores to the marked address
+>    (i.e. to an address that CPU X has done a LoadExcl on)
+>    [fig B2-5 in B2.12.2.1.1 in rev M.d of the Arm ARM, specifically
+>    the "Store(Marked_address,!n)" transition]
+>  * clearing the global monitor for CPU X sets the event
+>    register for CPU X
+>    [R_XRZRK, section D1.7.1]
+>  * this event is a WFE wakeup event for CPU X
+>    [R_KBMFC, section D1.7.1.4]
+>=20
+> So architecturally a sequence like "ldrex from addr; wfe" is supposed to
+> be wakeable by another CPU doing a plain store to addr.
+>=20
+> Actually that makes me wonder; in the quoted lock sequence in the
+> commit message / Arm ARM K11.3.4.1:
+>=20
+>      sevl   // make sure first iteration wfe doesn't sleep
+>   1: wfe
+>      ldaxr  w1, [x0]
+>      cbnz   w1, 1b
+>      stxr   w2, w3, [x0]
+>      cbnz   w2, 1b
+>=20
+> and its corresponding lock-release:
+>      stlr wzr, [x1]
+>=20
+> aren't we missing this case?
+>=20
+> This patch sets the event register when the stxr fails, which
+> means we won't deadlock when we go round the loop from the
+> second cbnz. But there's also a branch back up to the WFE for
+> the "ldaxr load was not 0" case (i.e. where some other CPU already
+> holds the lock). Architecturally the thing that wakes us up from
+> that WFE is the fact that the ldaxr means our global monitor
+> state is "Exclusive Access" and the other CPU doing the STLR
+> into the lock address will push us out to Open Access, setting
+> the event register and waking up the WFE.
 
+That case is already covered by HELPER(wfe): after the ldaxr,
+exclusive_addr is still set when the cbnz branches back, and WFE
+returns immediately while the CPU is in an exclusive region (the check
+added in 01b223f895a7). So the waiter spins instead of sleeping, but
+it does not deadlock. Only the path from the failed stxr reaches WFE
+with exclusive_addr =3D=3D -1, which is what this patch addresses.
 
-On 11/23/26 2:27 AM, Duan, Zhenzhong wrote:
-> 
-> 
->> -----Original Message-----
->> From: Duan, Zhenzhong
->> Subject: RE: [PATCH for 11.2] backends/iommufd: Delete FD during backend
->> cleanup
->>
->>
->>
->>> -----Original Message-----
->>> From: Eric Farman <farman@linux.ibm.com>
->>> Subject: Re: [PATCH for 11.2] backends/iommufd: Delete FD during backend
->>> cleanup
->>>
->>> Ping?
->>>
->>> Would like this to get fixed for 11.2, as it fixes the regression
->>> mentioned here:
->>>
->>> https://lore.kernel.org/qemu-devel/133cca35-7ff1-4010-9ad9-
->>> 4b3e32ed3e17@linux.ibm.com/
->>
->> The code change looks good.
->>
->> Fixes: 2a3f0a59bd64 ("vfio/iommufd: preserve descriptors")
+Regarding setting the event register unconditionally after done_label:
+I agree. The event register is local to the PE, so after a successful
+store-exclusive only the next WFE of this PE returns once without
+sleeping, and lock loops typically start with SEVL anyway.
 
-(How did I miss that, oops.)
+I can send a v3, unless you prefer to keep the conditional version.
 
->> Link: https://lore.kernel.org/qemu-devel/133cca35-7ff1-4010-9ad9-
->> 4b3e32ed3e17@linux.ibm.com/
->>
->> Reviewed-by: Zhenzhong Duan <zhenzhong.duan@intel.com>
->>
->> Thanks
->> Zhenzhong
->>
->>>
->>> On 11/13/26 8:43 AM, Eric Farman wrote:
->>>> Commit de8002534892 ("migration/cpr: forbid saving duplicate CprFds into
->>>> hash table") added enforcement that the hash of file descriptors be
->>>> stored under a unique key, and will reject duplicates in the table.
->>>> When using a device with an iommufd backend, performing an unplug
->>>> and replug presents the following messages and subsequent hang as
->>>> reported by the host kernel:
->>>>
->>>>     virtqemud[1172]: internal error: unable to execute QEMU command
->>>>       'object- add': cpr fd 'iommufd0' id 0 is already registered
->>>>     virtqemud[1172]: internal error: unable to execute QEMU command
->>>>       'closefd': File descriptor named 'iommufd' not found
->>>>     kernel: mlx5_vfio_pci 0004:00:00.0: No device request channel
->>>>       registered, blocked until released by user
->>>>
->>>> What is missing is the cleanup of the iommufd fd upon the unplug,
->>>> such that a re-plug is able to create a new connection with a new fd.
->>>> Add this to the iommufd_backend_prepare_delete() routine once the
->>>> user count drops to zero, to allow subsequent (re)plugs to succeed.
->>>>
->>>> Signed-off-by: Eric Farman <farman@linux.ibm.com>
->>>> ---
->>>>    backends/iommufd.c | 3 +++
->>>>    1 file changed, 3 insertions(+)
->>>>
->>>> diff --git a/backends/iommufd.c b/backends/iommufd.c
->>>> index ecf4caee1a8..bb3219767f0 100644
->>>> --- a/backends/iommufd.c
->>>> +++ b/backends/iommufd.c
->>>> @@ -72,6 +72,9 @@ static bool
->>> iommufd_backend_prepare_delete(UserCreatable *uc, Error **errp)
->>>>                       object_get_canonical_path_component(OBJECT(uc)),
->> be-
->>>> users);
->>>>            return false;
->>>>        }
->>>> +    if (!be->owned) {
->>>> +        cpr_delete_fd(iommufd_fd_name(be), 0);
-> 
-> Oh, I find I missed one thing, if we should delete cpr entry
-> when not owned, should we also take responsibility to close
-> iommufd fd when destroy this iommufd instance?
+Thanks,
 
-(Sorry for the delay, been on holiday here.)
+=46rank
 
-Ah, perhaps yes. I'll get a v2 tested up and sent today. Thanks!
-
-> 
-> 
->>>> +    }
->>>>        return true;
->>>>    }
->>>>
-> 
 
 
