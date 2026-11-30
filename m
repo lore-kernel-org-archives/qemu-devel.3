@@ -1,97 +1,147 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3401606A31C
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 16:37:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F1B8606A329
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 16:40:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hds0SmUN
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ONJiopNO;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XuUIFOuZ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xY4ML-0006Xq-57; Mon, 30 Nov 2026 11:36:09 -0500
+	id 1xY4Pq-0000Qx-Eg; Mon, 30 Nov 2026 11:39:46 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <frank.mehnert@gmail.com>)
- id 1xY4MH-0006XX-Dr
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 11:36:05 -0500
-Received: from mail-wr1-x42a.google.com ([2a00:1450:4864:20::42a])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <frank.mehnert@gmail.com>)
- id 1xY4MF-00012b-7t
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 11:36:05 -0500
-Received: by mail-wr1-x42a.google.com with SMTP id
- ffacd0b85a97d-4a9be758734so6812396f8f.1
- for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 08:36:02 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <brian.cain@oss.qualcomm.com>)
+ id 1xY4Pn-0000Oh-Rm
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 11:39:43 -0500
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <brian.cain@oss.qualcomm.com>)
+ id 1xY4Pl-0006bn-8x
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 11:39:43 -0500
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6AUFkApD3209174
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 16:39:39 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ IDtaq52enkKBGiM44c8px1H86xriYsAaODMt5kJmQkA=; b=ONJiopNOr+ax9nEj
+ 3C+oxaVwf18k/BlhDZdYEghjHHVtXIg0jsVI4dTgE7gOPt5P0DqDIINhxvkBIz8g
+ wO5FaGWkk62w+GfJr0UaZZMlSq7nVMplKvyXnJmnRcAOXwkLb/NdxBQZyP6ECF+W
+ WEoTJZge1oAsSswGz0WMNvnxFryQyF9e8qVzcMsLlMrWhG5Di6JES1ABT0q8qg8w
+ FL26z7GJdDQCVJ32+4qMTtTcBhsCldEAnw9q1PrBkDbXUp1KSztfofrut5GLCdpr
+ pAGDG3f6f4DZMr/Rk1NM9znTk9H9zLKwGtjHb6ths+PBb5Tebm5LPhyHD4ulVrSF
+ cWz0oQ==
+Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j96c0ssrn-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 16:39:38 +0000 (GMT)
+Received: by mail-dl1-f69.google.com with SMTP id
+ a92af1059eb24-1b56c696405so1870812c88.1
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 08:39:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796056561; x=1796661361; darn=nongnu.org;
- h=content-type:content-transfer-encoding:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=ujrf0fsK47RPfneseYdmyetJcPAN718a9Wwc7kwdQ0Q=;
- b=hds0SmUN7Yf4Y5dLQ8PPlzpKAdewxziFCXbyd+D6zqweH/ObEOWQOXl2zNiNAHQNHI
- XPNfHSCKqTRMGRipgmWoxfyhY1Ra2pKhCO8Q+BmWms7rrwaGfMdsm69rBnvIwdxe3G8O
- cc4K0gkALAe0+0W7lnB/7nAecRp+C8Av31Q0Okv8beHhUkgo/gPoxRKHwZcmesL4sxSo
- uu2ek39e1PvwxOsaq7eqWCWej3oX2CbolBfjEYEvopFnUhJeleG8t+59er4cWX65ExQw
- ISGH4CTcZtTda5qo2Al8KMgZ3Kp0tgIEWVzPIZZWgiWqFOnu3w0eTdu6ju92GmVCEeGa
- S3KQ==
+ d=oss.qualcomm.com; s=google; t=1796056778; x=1796661578; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :references:cc:to:from:subject:user-agent:mime-version:date
+ :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=IDtaq52enkKBGiM44c8px1H86xriYsAaODMt5kJmQkA=;
+ b=XuUIFOuZplqG0vlVhX5sXOgydYYBNv/jkVScin1HUJlS/dKM4ZPYT0N03aALZDbB3Z
+ b4diMQyyRGv1U9doS3BIW533di0sVwzLl4C6SVtMVGtAZLW75Lx7R2Oa9Fofku6pDBRL
+ yPBuyzAZ+XhbK+uku3QsASVAfv4j14dl3RnzidbOBWJQnk6D8H5gT57Ft+ba7hOSrb5A
+ UIHeKnWeBikyxysfoQ8aQc9/K68GMLWEzqonyswsQe45y2yqlEHp02L+o/7l/SXtJ06s
+ TX0OFC5boOv50wWhNvRpCt97c+QbMQekB9aD2okLrjnA0I3JlXaZF+LptKjgAUBKz66g
+ z25Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796056561; x=1796661361;
- h=content-type:content-transfer-encoding:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=ujrf0fsK47RPfneseYdmyetJcPAN718a9Wwc7kwdQ0Q=;
- b=awiYnpU3fuHiA7TKxz7wGBdgDX7mtSvWFC91dfs6IVe0kAr5qNE6hcyDPv4ehwTk8I
- vC23/nPJ95bIhKwKeybk3SiF2rnf8uWxfD6Wiqs+ahSzeUHF1ZcBAY6CE4qSURMxEmap
- M55HZe2oe6rqsMZryIMiA66tDGt+WicvIaAqdvRdJuYQXmO+unGm6j34OT+3nL1EcwbQ
- aocLC4RQ32XpIxPXyQXijyiu+kfxZZsJzGFA+C6Kqo3BNm6iuGvtEyPUh5lyvixoh+/F
- 2LmM9Iup/EPzSD0a/p5qE9voPpWBab1/ZBFNdLxrS7Db3wYGUHkDa94da8H8KdEx7rlI
- Dwdg==
-X-Gm-Message-State: APuU4Z+3HQtHTvohyJ48cPHk+GKzaPEHdrAnBijxEjbwuHnXY4ZutGFL
- lhys8icMz8sF4aYM77Fm3pQ+U+J6zNPCCZz621I1XdCARa0zyfxqnyC5
-X-Gm-Gg: AZFdTZf5cbEkM4olkMDSRQViLTLTEfBCElMlWZ/pumC7tIYRViPwBE2DsiiITtHzOMW
- 2L2Xh5yD1wpLlZpPccMZkxSEuu2WsqEqYGPP4uKGWSHSicOXY6Du7t1p4IiZWHFENfyh02rxHdv
- MyA6F1CTkujYpTIQhh8ZKscFqNfFNxNkmxVb2ipBc7WDJ6EiLyTanInLBT9plQgdHg7bA58Hz6l
- +RTHFSmzn+hiUIsMki4iDl2JiCP4dfJ/5hc6K7i8Yrf1jVhSOf8S8DkQA6C1B/JnB5ZBIlA7yM9
- 9nia3/UTy4HsOQva+tJaBEKcAYiBbxzs0lJiukEMoE/WD1hKkGbHb7LpCDGTxP9iz9d9Rkr6aC5
- vg3AyjzcBUjyNlKw3MRrPdUasKm0uwJvqgDwYDZEF8PfIZaMuPQy8SEhwJBKOnbPEbDRWRN5p2V
- Jvf76svQbqJ1lbP4xF+BuUGzXS49XqUW4StMbEn/aBmiDhxc5KfbQ/luTqLByxwh2rQO2XJt0bl
- 63m9iapKk7dS3ekf3FYFAHA2meJX30YIkOm+RY4B0errUYDTfpYXjyYCh1dg2Bos8LRC0u+FJ4g
- TP+TqVF8gijKMhuzYlYhf4o04YeddcN69TD8XNcvgv62wA5ofcnMs1fO6uV37ShMOtYHpuyGopB
- AvG3l/qURjYbe
-X-Received: by 2002:a05:6000:4203:b0:4a7:557:f96 with SMTP id
- ffacd0b85a97d-4b10dc5e3ccmr53014472f8f.21.1796056561143; 
- Mon, 30 Nov 2026 08:36:01 -0800 (PST)
-Received: from noys4.localnet (ip-178-026-066-148.vkd85.pools.vodafone-ip.de.
- [178.26.66.148]) by smtp.googlemail.com with ESMTPSA id
- ffacd0b85a97d-4ab6a67f204sm82000855f8f.21.2026.11.30.08.36.00
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 08:36:00 -0800 (PST)
-From: Frank Mehnert <frank.mehnert@gmail.com>
-To: Alex =?UTF-8?B?QmVubsOpZQ==?= <alex.bennee@linaro.org>,
- Peter Maydell <peter.maydell@linaro.org>
-Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org,
- Richard Henderson <richard.henderson@linaro.org>
-Subject: Re: [PATCH for-11.2 v2 1/2] target/arm: set the event register on a
- failed store-exclusive
-Date: Mon, 30 Nov 2026 17:35:59 +0100
-Message-ID: <MIzUIurzSSybFI90q-KDKw@gmail.com>
-In-Reply-To: <CAFEAcA8XCnHrhsFbdkQT_ta_YV37AAthVE6Cpc-E3GQhZPDWVw@mail.gmail.com>
-References: <20261126143258.1056688-1-frank.mehnert@kernkonzept.com>
- <87zeuq48pt.fsf@draig.linaro.org>
- <CAFEAcA8XCnHrhsFbdkQT_ta_YV37AAthVE6Cpc-E3GQhZPDWVw@mail.gmail.com>
+ d=1e100.net; s=20260707; t=1796056778; x=1796661578;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :references:cc:to:from:subject:user-agent:mime-version:date
+ :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=IDtaq52enkKBGiM44c8px1H86xriYsAaODMt5kJmQkA=;
+ b=cpdWCt3+gV7l6Q01haogFr7nLZPw11Q6MDasa2z6ygbh5ztZ3MN+6cZukb6UO9HSYp
+ XWYYAHDZ/6j474Y1vuhzHFfXQkpuGbMuK12xS/VAwvBW0W2yopic58H5LKxFK780ZsDI
+ lCNgJBpl7FH5I4z1Q8rHBUpDazC2s7xPfvToT/2Xzm8SKnGjw9+NMaLhP9aGoPMnViKu
+ 0D+9npYWKTyQQQCAo25q8OdOwIs84oI5W9lLWqt5A9aLjzoQzKufFK4qPH6Gez2RdDNi
+ 2MJ08+36+I5gMe+ilkuWYtgqM3bDMxTKksYBoMby/NCz9KSdPxJqhFOZnw0GS1Zo0cg7
+ +f3w==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHNkvBzaTn3TDjgfBA4q3UYNdLHuO99zBoegibjBQDE42M15kZBSPWXq7rW77NTvSBpCovlWtkM60mC@nongnu.org
+X-Gm-Message-State: APuU4Z+dXrsXvQnaEn+bEc0abjSWC0gVVdT01rqi0Nju8mkBql60Uu+G
+ W6Crzzsa8u8lVlHZMx1CXAaZbfydzUqPxmdjS5ROsKfMSS6qQtxVR9T6NpPTJOjulZs/ML4xWAY
+ CAp9ghgcGP+xi3MkHxpNp1zumB/9r//UW6zrly+rseGSGEAlLFT3Rgo007xTbZQXHdw==
+X-Gm-Gg: AZFdTZeWpAgn+hZewkrqspGnfQU3KFjf5G1w0kb6T03HNHHzX/1ZfVScG/xHhmvXmWo
+ +KYhZ0MQDWjjKx93QGKHakD5JZDpn7QFb6hiyfYrYMMJQ1fYObegiSRXFnIG9Z4qG64Wvt3wbbf
+ uI39S+6DbEotiLh7E8O3w9+Kn5FxobgrGU4sXRYrg9XFFA7IhpBokUZppPywxiEOpR5y1Jdzve2
+ Qkvgll20A33mziF1VuUTfVVy9KPrHg/q4phzbU+l+GykGAbYDGZE2yJf/LSbflZWTQa1cmipHY5
+ 9rgbbuIxsbTFB7DSpVBBgg8mGMT0pivwrFoJlHUFt6gGQeGWagOn17GKbN0CgotyLiT0chF4Q7h
+ qClbPKfydqeTyS2eDJhAJFvyIdg60Dt4epfbYnSV9ZYpvBtUepBAwbAW4z3Q8x4qqck62c2OvZ8
+ EVU2OR6vWTNGK7dkSaLoSJ0beFrkCUtSSwDZkXfw==
+X-Received: by 2002:a05:701a:844d:10b0:1b5:888a:a1ab with SMTP id
+ a92af1059eb24-1b5888aa35bmr18985816c88.15.1796056777609; 
+ Mon, 30 Nov 2026 08:39:37 -0800 (PST)
+X-Received: by 2002:a05:690e:190a:b0:67d:ebad:8c79 with SMTP id
+ 956f58d0204a3-67df43cd1damr15825913d50.26.1796056280991; 
+ Mon, 30 Nov 2026 08:31:20 -0800 (PST)
+Received: from [10.222.168.147] (Global_NAT1_IAD_FW.qualcomm.com.
+ [129.46.232.65]) by smtp.gmail.com with ESMTPSA id
+ 6a1803df08f44-921349d2322sm303498186d6.19.2026.11.30.08.31.19
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 30 Nov 2026 08:31:20 -0800 (PST)
+Message-ID: <42cc8575-75e0-4776-9d58-eb939203fae6@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 10:31:19 -0600
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-Received-SPF: pass client-ip=2a00:1450:4864:20::42a;
- envelope-from=frank.mehnert@gmail.com; helo=mail-wr1-x42a.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PULL 3/6] tests/functional: update to newer sunxi kernel package
+From: Brian Cain <brian.cain@oss.qualcomm.com>
+To: =?UTF-8?Q?Daniel_P=2E_Berrang=C3=A9?= <berrange@redhat.com>,
+ qemu-devel@nongnu.org
+Cc: Thomas Huth <thuth@redhat.com>
+References: <20261123170050.4166517-1-berrange@redhat.com>
+ <20261123170050.4166517-4-berrange@redhat.com>
+ <dcaca27b-bfeb-4a08-92d9-7f59e6b3ba7c@oss.qualcomm.com>
+Content-Language: en-US
+In-Reply-To: <dcaca27b-bfeb-4a08-92d9-7f59e6b3ba7c@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-GUID: Mfb5bmMSTuoa2Z_6lkxVMNcdFo9m4me8
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA2NiBTYWx0ZWRfX2UYKptAbftIZ
+ OYw1qltkkKpoAUbqkcpsRI1JW20kQ06dTMuzdKIJWcs3xzfxOm6T9Sn2rAQ8jfLDzOLWClXYEd9
+ 7kwkZdQyv+Dlt7zzUlJRJ8Rbh0GTjBE=
+X-Authority-Analysis: v=2.4 cv=OvnaWC/t c=1 sm=1 tr=0 ts=6b0da6ca cx=c_pps
+ a=kVLUcbK0zfr7ocalXnG1qA==:117 a=C3Dk8TwHQYyIj7nOf9RCJw==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=qsnOFFJyAAAA:8 a=NEAV23lmAAAA:8
+ a=20KFwNOVAAAA:8 a=5cWirD77fXSWRxkfDqMA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=vr4QvYf-bLy2KjpDp97w:22 a=XyjvrzS8eiKZ9-X2-Dxq:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA2NiBTYWx0ZWRfX3wjMjLSdYQ39
+ ey3Hupm0CFY5M1uhEadLXnnvwgFk3i82y4oCHaEX1p2JaxuWVM7NKFpTOkPK2SpBksT/xo+3hlH
+ K6cX3n9my7lFFes4uqumLDSF/BQk19QGQbknquZTYp8N5ffzD1q8S93BcoTk297Y6xQtFkRcIPd
+ zGIwaimec+VDIpB1bRxHOnGN2qssAtrDwxvtMfP98NvBKnC0j+SkR0tIvo5f0K0SjVlaZ199Uwt
+ yF56JnO5JSKk8cWzmT4dpoXKhTJvkAX2OTieU8jwz7GGSG7li4q5aL1zoMHdFZC/qbx7f0OqOAS
+ KVLpqIi55Jigqs4u/NwP7h85OortJgPttFF3qk9Hm3rh65uaDepPbNMxwSQ8JPdKOPimELaHpfj
+ mDIUZc/FH1DZSC9I3smTKKD9W26NpQKt41tZXyP+le4j1NCh03u5Zk0vmSEhcLrG0aLdqsSNkim
+ anDmVlIxbtgzxX+MCWQ==
+X-Proofpoint-ORIG-GUID: Mfb5bmMSTuoa2Z_6lkxVMNcdFo9m4me8
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_04,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 priorityscore=1501 malwarescore=0 clxscore=1015 suspectscore=0
+ lowpriorityscore=0 adultscore=0 impostorscore=0 spamscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300066
+Received-SPF: pass client-ip=205.220.180.131;
+ envelope-from=brian.cain@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -104,199 +154,223 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-22.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Montag, 30. November 2026 17:23 Peter Maydell wrote:
-> On Mon, 30 Nov 2026 at 15:53, Alex Benn=C3=A9e <alex.bennee@linaro.org> w=
-rote:
-> >
-> > Peter Maydell <peter.maydell@linaro.org> writes:
-> >
-> > > On Mon, 30 Nov 2026 at 13:56, Alex Benn=C3=A9e <alex.bennee@linaro.or=
-g> wrote:
-> > >>
-> > >> Peter Maydell <peter.maydell@linaro.org> writes:
-> > >>
-> > >> > On Thu, 26 Nov 2026 at 14:33, Frank Mehnert <frank.mehnert@gmail.c=
-om> wrote:
-> > >> >>
-> > >> >> Since WFE may sleep on A-profile, a WFE executed outside an exclu=
-sive
-> > >> >> region halts the vCPU until an event arrives. Lock code commonly
-> > >> >> branches back to WFE after a failed store-exclusive, for example:
-> > >> >>
-> > >> >>   1: wfe
-> > >> >>      ldaxr  w1, [x0]
-> > >> >>      cbnz   w1, 1b
-> > >> >>      stxr   w2, w3, [x0]
-> > >> >>      cbnz   w2, 1b
-> > >> >>
-> > >> >> The store-exclusive clears exclusive_addr, so the following WFE s=
-leeps.
-> > >> >> On hardware, the store by another PE that made the store-exclusiv=
-e fail
-> > >> >> cleared the global monitor of this PE, and clearing the global mo=
-nitor
-> > >> >> sets the Event Register (Arm ARM D1.6.1, R_XRZRK). The WFE then
-> > >> >> completes immediately. QEMU does not model this, so with interrup=
-ts
-> > >> >> masked and no event stream the vCPU sleeps until another PE execu=
-tes
-> > >> >> SEV, which such lock code never does.
-> > >> >>
-> > >> >> Set the Event Register when a store-exclusive fails, in both the
-> > >> >> AArch64 and the AArch32 translator. A failure for another reason =
-causes
-> > >> >> a spurious wakeup, which the architecture permits.
-> > >> >>
-> > >> >> Fixes: 01b223f895a7 ("target/arm: enable WFE sleeping for A-profi=
-le")
-> > >> >> Resolves: https://gitlab.com/qemu-project/qemu/-/issues/4938
-> > >> >> Reviewed-by: Alex Benn=C3=A9e <alex.bennee@linaro.org>
-> > >> >> Signed-off-by: Frank Mehnert <frank.mehnert@kernkonzept.com>
-> > >> >> ---
-> > >> >>  target/arm/tcg/translate-a64.c | 7 ++++++-
-> > >> >>  target/arm/tcg/translate.c     | 7 ++++++-
-> > >> >>  2 files changed, 12 insertions(+), 2 deletions(-)
-> > >> >>
-> > >> >> diff --git a/target/arm/tcg/translate-a64.c b/target/arm/tcg/tran=
-slate-a64.c
-> > >> >> index 49472f7d97..45f3b3df03 100644
-> > >> >> --- a/target/arm/tcg/translate-a64.c
-> > >> >> +++ b/target/arm/tcg/translate-a64.c
-> > >> >> @@ -3531,10 +3531,15 @@ static void gen_store_exclusive(DisasCont=
-ext *s, int rd, int rt, int rt2,
-> > >> >>          tcg_gen_setcond_i64(TCG_COND_NE, tmp, tmp, cpu_exclusive=
-_val);
-> > >> >>      }
-> > >> >>      tcg_gen_mov_i64(cpu_reg(s, rd), tmp);
-> > >> >> -    tcg_gen_br(done_label);
-> > >> >> +    tcg_gen_brcondi_i64(TCG_COND_EQ, tmp, 0, done_label);
-> > >> >>
-> > >> >>      gen_set_label(fail_label);
-> > >> >>      tcg_gen_movi_i64(cpu_reg(s, rd), 1);
-> > >> >> +    /*
-> > >> >> +     * A failing store-exclusive means the global monitor was cl=
-eared, which
-> > >> >> +     * generates a WFE wakeup event.
-> > >> >> +     */
-> > >> >
-> > >> > We might add "Architecturally the wakeup event should have happene=
-d when
-> > >> > the store by the other CPU happened, but we do it here."
-> > >> >
-> > >> >> +    gen_event_reg();
-> > >> >>      gen_set_label(done_label);
-> > >> >>      tcg_gen_movi_i64(cpu_exclusive_addr, -1);
-> > >> >
-> > >> > The architecture permits the global monitor to be cleared when a
-> > >> > StoreExcl() succeeds as well as when it fails. Given that gen_even=
-t_reg()
-> > >> > is just a byte-store, we could also unconditionally do it after the
-> > >> > done_label, to avoid the branching around. Not sure which is
-> > >> > preferable.
-> > >>
-> > >> Isn't the global monitor subtly different from the per-vcpu event
-> > >> register in this case as we are modelling the effect of it being cle=
-ared
-> > >> without properly modelling the actual global monitor itself? Or does=
- our
-> > >> messing with cpu_exclusive_addr count?
-> > >
-> > > We're quite a long way out of spec on our exclusives handling, so
-> > > anything we're doing here is in the realm of "try to make the common
-> > > cases continue to work". The interaction here is that the event regis=
-ter
-> > > spec defines that the CPU's event register is cleared when the global
-> > > monitor for that CPU goes from "exclusive" to "open". Since we don't
-> > > really model the global monitor we're trying to patch things up by
-> > > doing it after the fact for at least some cases where we notice that
-> > > that transition would have happened. There will still be cases
-> > > where we should have set the event register and don't, we just hope
-> > > they don't matter in practice...
-> > >
-> > >> However making the store occur always still passes the test case so I
-> > >> don't have any objection if this is easier.
-> > >
-> > > Given that you're allowed to set the event register for any
-> > > IMPDEF reason, setting it more often is always safe. The tradeoff
-> > > I think is between "every store exclusive takes an extra conditional
-> > > branch" and "WFE spuriously wakes up more often". As I say, I don't
-> > > know which side of that we should prefer.
-> >
-> > WFE doesn't wake up here, the event register is local to the PE which is
-> > currently executing a StoreExcl - it just skips the first attempt to
-> > sleep after the StoreExcl.
->=20
-> Yes, which is WFE waking up spuriously (it could/should have gone to
-> sleep but immediately returned instead).
->=20
-> > Only SEV broadcasts causes the other PE's to wake up.
->=20
-> Other PEs doing stores can also cause other PEs to wake up:
->=20
->  * the state for CPU X in a global monitor goes from "Exclusive
->    Access" to "Open Access" if CPU Y stores to the marked address
->    (i.e. to an address that CPU X has done a LoadExcl on)
->    [fig B2-5 in B2.12.2.1.1 in rev M.d of the Arm ARM, specifically
->    the "Store(Marked_address,!n)" transition]
->  * clearing the global monitor for CPU X sets the event
->    register for CPU X
->    [R_XRZRK, section D1.7.1]
->  * this event is a WFE wakeup event for CPU X
->    [R_KBMFC, section D1.7.1.4]
->=20
-> So architecturally a sequence like "ldrex from addr; wfe" is supposed to
-> be wakeable by another CPU doing a plain store to addr.
->=20
-> Actually that makes me wonder; in the quoted lock sequence in the
-> commit message / Arm ARM K11.3.4.1:
->=20
->      sevl   // make sure first iteration wfe doesn't sleep
->   1: wfe
->      ldaxr  w1, [x0]
->      cbnz   w1, 1b
->      stxr   w2, w3, [x0]
->      cbnz   w2, 1b
->=20
-> and its corresponding lock-release:
->      stlr wzr, [x1]
->=20
-> aren't we missing this case?
->=20
-> This patch sets the event register when the stxr fails, which
-> means we won't deadlock when we go round the loop from the
-> second cbnz. But there's also a branch back up to the WFE for
-> the "ldaxr load was not 0" case (i.e. where some other CPU already
-> holds the lock). Architecturally the thing that wakes us up from
-> that WFE is the fact that the ldaxr means our global monitor
-> state is "Exclusive Access" and the other CPU doing the STLR
-> into the lock address will push us out to Open Access, setting
-> the event register and waking up the WFE.
 
-That case is already covered by HELPER(wfe): after the ldaxr,
-exclusive_addr is still set when the cbnz branches back, and WFE
-returns immediately while the CPU is in an exclusive region (the check
-added in 01b223f895a7). So the waiter spins instead of sleeping, but
-it does not deadlock. Only the path from the failed stxr reaches WFE
-with exclusive_addr =3D=3D -1, which is what this patch addresses.
+On 11/30/2026 10:21 AM, Brian Cain wrote:
+>
+> On 11/23/2026 11:00 AM, Daniel P. Berrangé wrote:
+>> The version we currently reference has been deleted from the
+>> the apt.armbian.com host. 6.6.44 is the next oldest build
+>> that is available.
+>
+> This seems to be failing with 404 now - presumably the new image has 
+> also been deleted?  Can we ask the armbian project to "pin" some 
+> binaries?
+>
+>
+> Should we skip the tests until we find a more stable location?
 
-Regarding setting the event register unconditionally after done_label:
-I agree. The event register is local to the PE, so after a successful
-store-exclusive only the next WFE of this PE returns once without
-sleeping, and lock loops typically start with SEVL anyway.
+Not sure what the right way to handle it is.  But just in case it turns 
+out we want to skip them - I sent a patch:
 
-I can send a v3, unless you prefer to keep the conditional version.
-
-Thanks,
-
-=46rank
+https://lore.kernel.org/qemu-devel/20261130162700.3580719-1-brian.cain@oss.qualcomm.com/
 
 
+>
+>
+>>
+>> Reviewed-by: Thomas Huth <thuth@redhat.com>
+>> Signed-off-by: Daniel P. Berrangé <berrange@redhat.com>
+>> ---
+>>   tests/functional/arm/test_bpim2u.py     | 19 ++++++++++---------
+>>   tests/functional/arm/test_cubieboard.py | 15 ++++++++-------
+>>   tests/functional/arm/test_orangepi.py   | 19 ++++++++++---------
+>>   tests/functional/arm/test_replay.py     | 12 ++++++------
+>>   4 files changed, 34 insertions(+), 31 deletions(-)
+>>
+>> diff --git a/tests/functional/arm/test_bpim2u.py 
+>> b/tests/functional/arm/test_bpim2u.py
+>> index 9192a2fbec4..e6fd80ae9d0 100755
+>> --- a/tests/functional/arm/test_bpim2u.py
+>> +++ b/tests/functional/arm/test_bpim2u.py
+>> @@ -14,9 +14,10 @@
+>>   class BananaPiMachine(LinuxKernelTest):
+>>         ASSET_DEB = Asset(
+>> -        ('https://apt.armbian.com/pool/main/l/linux-6.6.16/'
+>> - 
+>> 'linux-image-current-sunxi_24.2.1_armhf__6.6.16-Seb3e-D6b4a-P2359-Ce96bHfe66-HK01ba-V014b-B067e-R448a.deb'),
+>> - '3d968c15b121ede871dce49d13ee7644d6f74b6b121b84c9a40f51b0c80d6d22')
+>> +        ('https://apt.armbian.com/pool/main/l/linux-6.6.44/'
+>> +         'linux-image-current-sunxi_24.8.2_armhf__6.6.44-'
+>> + 'S7213-D53de-P4ceb-C697eH5c21-HK01ba-V014b-B58e9-R448a.deb'),
+>> + 'd960131bed01a8bf48882ff133a37826dfdce84138f9a82e0bea331ba795fe78')
+>>         ASSET_INITRD = Asset(
+>>           ('https://github.com/groeck/linux-build-test/raw/'
+>> @@ -37,8 +38,8 @@ class BananaPiMachine(LinuxKernelTest):
+>>       def test_arm_bpim2u(self):
+>>           self.set_machine('bpim2u')
+>>           kernel_path = self.archive_extract(
+>> -            self.ASSET_DEB, member='boot/vmlinuz-6.6.16-current-sunxi')
+>> -        dtb_path = ('usr/lib/linux-image-6.6.16-current-sunxi/'
+>> +            self.ASSET_DEB, member='boot/vmlinuz-6.6.44-current-sunxi')
+>> +        dtb_path = ('usr/lib/linux-image-6.6.44-current-sunxi/'
+>>                       'sun8i-r40-bananapi-m2-ultra.dtb')
+>>           dtb_path = self.archive_extract(self.ASSET_DEB, 
+>> member=dtb_path)
+>>   @@ -56,8 +57,8 @@ def test_arm_bpim2u(self):
+>>       def test_arm_bpim2u_initrd(self):
+>>           self.set_machine('bpim2u')
+>>           kernel_path = self.archive_extract(
+>> -            self.ASSET_DEB, member='boot/vmlinuz-6.6.16-current-sunxi')
+>> -        dtb_path = ('usr/lib/linux-image-6.6.16-current-sunxi/'
+>> +            self.ASSET_DEB, member='boot/vmlinuz-6.6.44-current-sunxi')
+>> +        dtb_path = ('usr/lib/linux-image-6.6.44-current-sunxi/'
+>>                       'sun8i-r40-bananapi-m2-ultra.dtb')
+>>           dtb_path = self.archive_extract(self.ASSET_DEB, 
+>> member=dtb_path)
+>>           initrd_path = self.uncompress(self.ASSET_INITRD)
+>> @@ -89,8 +90,8 @@ def test_arm_bpim2u_gmac(self):
+>>             deb_path = self.ASSET_DEB.fetch()
+>>           kernel_path = self.archive_extract(
+>> -            self.ASSET_DEB, member='boot/vmlinuz-6.6.16-current-sunxi')
+>> -        dtb_path = ('usr/lib/linux-image-6.6.16-current-sunxi/'
+>> +            self.ASSET_DEB, member='boot/vmlinuz-6.6.44-current-sunxi')
+>> +        dtb_path = ('usr/lib/linux-image-6.6.44-current-sunxi/'
+>>                       'sun8i-r40-bananapi-m2-ultra.dtb')
+>>           dtb_path = self.archive_extract(self.ASSET_DEB, 
+>> member=dtb_path)
+>>           rootfs_path = self.uncompress(self.ASSET_ROOTFS)
+>> diff --git a/tests/functional/arm/test_cubieboard.py 
+>> b/tests/functional/arm/test_cubieboard.py
+>> index b536c2f77a0..eeafc26f90d 100755
+>> --- a/tests/functional/arm/test_cubieboard.py
+>> +++ b/tests/functional/arm/test_cubieboard.py
+>> @@ -13,9 +13,10 @@
+>>   class CubieboardMachine(LinuxKernelTest):
+>>         ASSET_DEB = Asset(
+>> -        ('https://apt.armbian.com/pool/main/l/linux-6.6.16/'
+>> - 
+>> 'linux-image-current-sunxi_24.2.1_armhf__6.6.16-Seb3e-D6b4a-P2359-Ce96bHfe66-HK01ba-V014b-B067e-R448a.deb'),
+>> - '3d968c15b121ede871dce49d13ee7644d6f74b6b121b84c9a40f51b0c80d6d22')
+>> +        ('https://apt.armbian.com/pool/main/l/linux-6.6.44/'
+>> +         'linux-image-current-sunxi_24.8.2_armhf__6.6.44-'
+>> + 'S7213-D53de-P4ceb-C697eH5c21-HK01ba-V014b-B58e9-R448a.deb'),
+>> + 'd960131bed01a8bf48882ff133a37826dfdce84138f9a82e0bea331ba795fe78')
+>>         ASSET_INITRD = Asset(
+>>           ('https://github.com/groeck/linux-build-test/raw/'
+>> @@ -37,8 +38,8 @@ class CubieboardMachine(LinuxKernelTest):
+>>       def test_arm_cubieboard_initrd(self):
+>>           self.set_machine('cubieboard')
+>>           kernel_path = self.archive_extract(
+>> -            self.ASSET_DEB, member='boot/vmlinuz-6.6.16-current-sunxi')
+>> -        dtb_path = ('usr/lib/linux-image-6.6.16-current-sunxi/' +
+>> +            self.ASSET_DEB, member='boot/vmlinuz-6.6.44-current-sunxi')
+>> +        dtb_path = ('usr/lib/linux-image-6.6.44-current-sunxi/' +
+>>                       'sun4i-a10-cubieboard.dtb')
+>>           dtb_path = self.archive_extract(self.ASSET_DEB, 
+>> member=dtb_path)
+>>           initrd_path = self.uncompress(self.ASSET_INITRD)
+>> @@ -68,8 +69,8 @@ def test_arm_cubieboard_initrd(self):
+>>       def test_arm_cubieboard_sata(self):
+>>           self.set_machine('cubieboard')
+>>           kernel_path = self.archive_extract(
+>> -            self.ASSET_DEB, member='boot/vmlinuz-6.6.16-current-sunxi')
+>> -        dtb_path = ('usr/lib/linux-image-6.6.16-current-sunxi/' +
+>> +            self.ASSET_DEB, member='boot/vmlinuz-6.6.44-current-sunxi')
+>> +        dtb_path = ('usr/lib/linux-image-6.6.44-current-sunxi/' +
+>>                       'sun4i-a10-cubieboard.dtb')
+>>           dtb_path = self.archive_extract(self.ASSET_DEB, 
+>> member=dtb_path)
+>>   diff --git a/tests/functional/arm/test_orangepi.py 
+>> b/tests/functional/arm/test_orangepi.py
+>> index 09780236553..c9cfdbd67aa 100755
+>> --- a/tests/functional/arm/test_orangepi.py
+>> +++ b/tests/functional/arm/test_orangepi.py
+>> @@ -16,9 +16,10 @@
+>>   class OrangePiMachine(LinuxKernelTest):
+>>         ASSET_DEB = Asset(
+>> -        ('https://apt.armbian.com/pool/main/l/linux-6.6.16/'
+>> - 
+>> 'linux-image-current-sunxi_24.2.1_armhf__6.6.16-Seb3e-D6b4a-P2359-Ce96bHfe66-HK01ba-V014b-B067e-R448a.deb'),
+>> - '3d968c15b121ede871dce49d13ee7644d6f74b6b121b84c9a40f51b0c80d6d22')
+>> +        ('https://apt.armbian.com/pool/main/l/linux-6.6.44/'
+>> +         'linux-image-current-sunxi_24.8.2_armhf__6.6.44-'
+>> + 'S7213-D53de-P4ceb-C697eH5c21-HK01ba-V014b-B58e9-R448a.deb'),
+>> + 'd960131bed01a8bf48882ff133a37826dfdce84138f9a82e0bea331ba795fe78')
+>>         ASSET_INITRD = Asset(
+>>           ('https://github.com/groeck/linux-build-test/raw/'
+>> @@ -49,8 +50,8 @@ class OrangePiMachine(LinuxKernelTest):
+>>       def test_arm_orangepi(self):
+>>           self.set_machine('orangepi-pc')
+>>           kernel_path = self.archive_extract(
+>> -            self.ASSET_DEB, member='boot/vmlinuz-6.6.16-current-sunxi')
+>> -        dtb_path = ('usr/lib/linux-image-6.6.16-current-sunxi/' +
+>> +            self.ASSET_DEB, member='boot/vmlinuz-6.6.44-current-sunxi')
+>> +        dtb_path = ('usr/lib/linux-image-6.6.44-current-sunxi/' +
+>>                       'sun8i-h3-orangepi-pc.dtb')
+>>           dtb_path = self.archive_extract(self.ASSET_DEB, 
+>> member=dtb_path)
+>>   @@ -68,8 +69,8 @@ def test_arm_orangepi(self):
+>>       def test_arm_orangepi_initrd(self):
+>>           self.set_machine('orangepi-pc')
+>>           kernel_path = self.archive_extract(
+>> -            self.ASSET_DEB, member='boot/vmlinuz-6.6.16-current-sunxi')
+>> -        dtb_path = ('usr/lib/linux-image-6.6.16-current-sunxi/' +
+>> +            self.ASSET_DEB, member='boot/vmlinuz-6.6.44-current-sunxi')
+>> +        dtb_path = ('usr/lib/linux-image-6.6.44-current-sunxi/' +
+>>                       'sun8i-h3-orangepi-pc.dtb')
+>>           dtb_path = self.archive_extract(self.ASSET_DEB, 
+>> member=dtb_path)
+>>           initrd_path = self.uncompress(self.ASSET_INITRD)
+>> @@ -99,8 +100,8 @@ def test_arm_orangepi_sd(self):
+>>           self.set_machine('orangepi-pc')
+>>           self.require_netdev('user')
+>>           kernel_path = self.archive_extract(
+>> -            self.ASSET_DEB, member='boot/vmlinuz-6.6.16-current-sunxi')
+>> -        dtb_path = ('usr/lib/linux-image-6.6.16-current-sunxi/' +
+>> +            self.ASSET_DEB, member='boot/vmlinuz-6.6.44-current-sunxi')
+>> +        dtb_path = ('usr/lib/linux-image-6.6.44-current-sunxi/' +
+>>                       'sun8i-h3-orangepi-pc.dtb')
+>>           dtb_path = self.archive_extract(self.ASSET_DEB, 
+>> member=dtb_path)
+>>           rootfs_path = self.uncompress(self.ASSET_ROOTFS)
+>> diff --git a/tests/functional/arm/test_replay.py 
+>> b/tests/functional/arm/test_replay.py
+>> index e002e6a2647..ee61f475930 100755
+>> --- a/tests/functional/arm/test_replay.py
+>> +++ b/tests/functional/arm/test_replay.py
+>> @@ -24,10 +24,10 @@ def test_virt(self):
+>>           self.run_rr(kernel_path, kernel_command_line, 
+>> console_pattern, shift=1)
+>>         ASSET_CUBIE_KERNEL = Asset(
+>> -        ('https://apt.armbian.com/pool/main/l/linux-6.6.16/'
+>> -         'linux-image-current-sunxi_24.2.1_armhf_'
+>> - '_6.6.16-Seb3e-D6b4a-P2359-Ce96bHfe66-HK01ba-V014b-B067e-R448a.deb'),
+>> - '3d968c15b121ede871dce49d13ee7644d6f74b6b121b84c9a40f51b0c80d6d22')
+>> +        ('https://apt.armbian.com/pool/main/l/linux-6.6.44/'
+>> +         'linux-image-current-sunxi_24.8.2_armhf__6.6.44-'
+>> + 'S7213-D53de-P4ceb-C697eH5c21-HK01ba-V014b-B58e9-R448a.deb'),
+>> + 'd960131bed01a8bf48882ff133a37826dfdce84138f9a82e0bea331ba795fe78')
+>>         ASSET_CUBIE_INITRD = Asset(
+>>           ('https://github.com/groeck/linux-build-test/raw/'
+>> @@ -37,9 +37,9 @@ def test_virt(self):
+>>       def test_cubieboard(self):
+>>           self.set_machine('cubieboard')
+>>           kernel_path = self.archive_extract(self.ASSET_CUBIE_KERNEL,
+>> -            member='boot/vmlinuz-6.6.16-current-sunxi')
+>> +            member='boot/vmlinuz-6.6.44-current-sunxi')
+>>           dtb_path = self.archive_extract(self.ASSET_CUBIE_KERNEL,
+>> - 
+>> member='usr/lib/linux-image-6.6.16-current-sunxi/sun4i-a10-cubieboard.dtb')
+>> + 
+>> member='usr/lib/linux-image-6.6.44-current-sunxi/sun4i-a10-cubieboard.dtb')
+>>           initrd_path = self.uncompress(self.ASSET_CUBIE_INITRD)
+>>             kernel_command_line = (self.KERNEL_COMMON_COMMAND_LINE +
 
