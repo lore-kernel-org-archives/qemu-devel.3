@@ -1,83 +1,82 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87695606A338
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 13:16:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0756C606A32C
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 13:17:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=mnAPINPA
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=T0D7pvv4
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xY1EJ-0001w6-8s; Mon, 30 Nov 2026 08:15:39 -0500
+	id 1xY1EK-0001wi-R4; Mon, 30 Nov 2026 08:15:41 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xY1EG-0001uS-6Q
+ id 1xY1EF-0001uP-VV
  for qemu-devel@nongnu.org; Mon, 30 Nov 2026 08:15:36 -0500
-Received: from mail-wm1-x332.google.com ([2a00:1450:4864:20::332])
+Received: from mail-wm1-x32b.google.com ([2a00:1450:4864:20::32b])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xY1EE-0005O3-49
+ id 1xY1ED-0005Nl-RN
  for qemu-devel@nongnu.org; Mon, 30 Nov 2026 08:15:35 -0500
-Received: by mail-wm1-x332.google.com with SMTP id
- 5b1f17b1804b1-4a9a8d6cea8so133349875e9.1
+Received: by mail-wm1-x32b.google.com with SMTP id
+ 5b1f17b1804b1-4b79502c27aso104755305e9.1
  for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 05:15:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=linaro.org; s=google; t=1796044532; x=1796649332; darn=nongnu.org;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=MCbRCUg4w8SJ9EsXbuddzBhsQTl0oqHyurrYrJftPgw=;
- b=mnAPINPA4idqx02+DQDvkZhX6IqmNbizDOFENO+4NQOKtMB/jBZq7tS6PnfmdiqFPR
- tWf9NxR56PvWWkGd1UHQg0UddfwI0GXFmc0HRlGguQqbWOzIBMYO2zFTlNUT5LRnQzOY
- TykbZI0FLYxILgQin1BeTImoqS6JO24e2wr6+rwu9d1wtSCjbO7uzAX6fCX9f7CDTyYQ
- JJM/8X0P0N84QThJqGqB2V7Pq0XFExS3mg/UJneCy/duIXl9dT4zH/fCkUC61XFyffq2
- jKmOvPiVX3tnKN+1aHTgKOAr8NIM0c7sli+k9fkQBAuAzPdECj7RqTu7+Jfv2vRSiDYB
- tx8A==
+ bh=mdr/eSf3mKpnLYw9/DIuCatAfzpEGmkekTVq7NzhGwE=;
+ b=T0D7pvv4djFwbbqQBMuy7aKdZMt/bB6Ce5etwG+eSSfiJTjy2/tqWDYkVwVGrf1zZH
+ Llq7b9mQuh2MimfJ8WDSSTmRhl3MilADmbg3dDfd4hfft4I8pKqzTSgrrmh0JSgf+ESt
+ dakeA3tfWE6jaAJGfALyhM4q9O2smEEd4ruScAdRhPBprsOF31RwY1uljbj+quwaiTk6
+ iiNDtHU6sMvTfM7zzKpQLllguSdrvB19cmIafvBr4fILRgSivy3CyWtxY/AwZM7mEJuf
+ 74eKLKFo4/iKGTS4uGDndpR3gIlFskDtlcNdnG3oOq9U+qaF0RO5L25fo2hJduubJQe0
+ Cwww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20260707; t=1796044532; x=1796649332;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=MCbRCUg4w8SJ9EsXbuddzBhsQTl0oqHyurrYrJftPgw=;
- b=dGQ02OjuZey9SpV7tj+R+0ez5fTtJki4USSjg6UwrYZhQ3ARYgUnkeejmV7NhVqx5x
- +kq7LxxjyZlwmB8Ic0eTbyXDXcBKA+QZGLo6rr6heaDUklcfW87iZ0kK2wnPOXczJHTI
- uG/yhYfVcodQ7E/AkdRJlfTKlbcHv/JIyWu/dVMr5CRYNwU5ayvKePn9QYBFwlgUfkeU
- 6nCU+yGw+xGmEzbLFs0ZpkWdP3bqhytq0/jDPeu+bAaaIW/KsrDaCOraRj9NH0cPHdc9
- OnFtPt8cWc7I0Y9n6kBRiA3zac3LGtQgM1yruYC0mGNwqwLHeUV0IlPOx/5sJ2kL4hA5
- m60g==
-X-Gm-Message-State: APuU4Z8iwICcHBhb+KswsvK9Oia1BdT1Jse0uVSrCdymkK6zpubCIA1k
- Z5JZ4Gs9PvsX/vJt+5h4dmrI3f7CWr298dTuAH0UeOi6R08QSoqHwipj/Ayt1XTwxHw=
-X-Gm-Gg: AZFdTZeT5MXZOobYKGTGfgMMvoEagGkVdDqoGYd5xnn/wliHFKY4et8IptCy4zMK9s8
- IM22viMe5k9qVDVUDIeo0dLW04GZuYuleQ3bXqxb0Gwp+scTVJe/5c3dlTQRuSOBeH9F5TCEX10
- KQwr41WZABOuSPskPY3gX89ZnHv/1/1pkEGOeb2i1N1YBTJyc2DVrTmF0eK5mn4pl3EahCPzmXi
- weHBiin0LvlUeeFyRSQO1oV/YA5W+NUu8UigiNcMSDPXEXzPXbbVcC/TKUQ1+uGYu9SRxv0X4Pj
- JmdW/Qs/pBB6eYxxI/eLsbIZMitq1rfnhxYVPFNgdh20mMf/6B3Po/kzDSxWJQzBE2wdrRFIH6r
- UZLLYU+yVfCCANBI1gS6xnCTEc+UxuRlt6zpdtYkvNC/YknoKOBmsHkfTbeNBvGK1UjysSafsSa
- RfmC6LJbWhx+XIw+lM9rXYThK2/e1NL4TsR/kJWtefuU94WufzLKd5XGgP7HaTyRNOZVQ+M5O1M
- +F2L+IBfhZpM5IR/azE45Ri35y9A65M0sc85MKZEsCSHXFpkyF3fgFkITr3+jQrC0SVt2fA5FYn
- hl3tBtqqMYvwFbHaA0X5cH7j6eV2
-X-Received: by 2002:a05:600c:491e:b0:4bb:5f12:336a with SMTP id
- 5b1f17b1804b1-4bb8614f0d8mr518460905e9.10.1796044532552; 
- Mon, 30 Nov 2026 05:15:32 -0800 (PST)
+ bh=mdr/eSf3mKpnLYw9/DIuCatAfzpEGmkekTVq7NzhGwE=;
+ b=GIOYHsbAgcniZWixKJ/Y0cTHnh2rLMEWFb1+kVB6t03eerutgKR0Gx6zNxGjlfN+3l
+ kh7d9yq34r8F0qVFKxIXc1+Sg8tPfLxhUH6c2ufdy5mYvHNdgGEAaFucj2QAld1GTo6q
+ hRJc9RnkZLbxxwBe2pdAwlE9dtwhRt8K6EHpFb3G36ibxqs/KYM4gsAWcQwATwhIMJDU
+ zSsQqEZEjmrxWPGLimTb+tpb7UxsyxTTGrYDkrLE1bsQAELKm6PqoSrwLRYqkjFs+Em6
+ Y6OIGxq4ebzPfXElQ5jzARfiu+YwcNNNCk/LLgdvvZ6PLxny1eSaS++/MegFd51z6tGK
+ F6ZA==
+X-Gm-Message-State: APuU4Z8uOKN0dPq8/J0F1LDNdzQ9TTHul00Qqxp7ZPofNlaXDXS0kpsl
+ 8VKVgKLr0Jczv9N7PjQVHkET+A7cj5j8Dx+d0Nhg4KcKNHHJkCI4Du/K5JVTgLWJ5Sc=
+X-Gm-Gg: AZFdTZdZuAxCwtDafPuXQygeSKQT6GJBuSORoZFwezFXpn65snU/bHYziPKcIA4SD9x
+ poIe99Y0VlfSuP/5ekqV9qkd91p1Z0mRk7XekyJeKIcXaPJzCMTItpJiGatkxlQQzgRtI1YMtem
+ 6QTlIV8gniWOEZMlwNB+cJQ77yxD4ZcZ0yz9XSMfDlO4/ErYjk+pi+nnyXNdsLsxFIP40eWS9g/
+ dsX+UpIhQFRZuxrwbmBSGb99202Lfv1j/CapLrdIsYXA/0zDWH5qALDvDddzNlwDysk3+aXy9TB
+ mRfVmjHhSxlSqlPGhviwzmzdzi+IUfDd9IiYgAxlLBKNqQPu5YnTlm8ZacwOZWibLSkWsIq/Nvc
+ poEsSfbekbI4Q3cQI4gUVkF4dBHHZOwt453t0oe7KU/yB+NivBvCHU7xycA+Mw+pY3EvLGhv07N
+ OP93SVV/ZT0sZ02VqrIqXXc1eZsv+6DnqrHtsAQGYhbGLVAaU99/MIfRHDEx0yiVNVQ1GkB0qXA
+ s6XDHIKJacAaFDL4zY8kcSfB6MPtALqhdB4zFQwbuG/+/suZRA1sZ1o0Swa/enqCND2oikWOyEh
+ gbCzVHXogZaHe89hG3oXP8FwNTKU
+X-Received: by 2002:a05:600c:848d:b0:4a4:3a2d:15da with SMTP id
+ 5b1f17b1804b1-4bb88812026mr632557095e9.15.1796044531840; 
+ Mon, 30 Nov 2026 05:15:31 -0800 (PST)
 Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab6ae2dcf9sm63507843f8f.32.2026.11.30.05.15.27
+ 5b1f17b1804b1-4bb906cdcc1sm590401245e9.2.2026.11.30.05.15.28
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
  Mon, 30 Nov 2026 05:15:29 -0800 (PST)
 Received: from draig.lan (localhost [IPv6:::1])
- by draig.lan (Postfix) with ESMTP id D32BA5FE3E;
+ by draig.lan (Postfix) with ESMTP id EADDA5FF85;
  Mon, 30 Nov 2026 13:15:24 +0000 (GMT)
 From: =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>
 To: qemu-devel@nongnu.org
-Cc: Brad Smith <brad@comstyle.com>,
- =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>,
- =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
- Fabiano Rosas <farosas@suse.de>, Laurent Vivier <lvivier@redhat.com>,
+Cc: =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
+ =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ Richard Henderson <richard.henderson@linaro.org>,
  Paolo Bonzini <pbonzini@redhat.com>
-Subject: [PULL 6/8] tests/qtest: remove unused prctl/procctl headers
-Date: Mon, 30 Nov 2026 13:15:21 +0000
-Message-ID: <20261130131524.35590-7-alex.bennee@linaro.org>
+Subject: [PULL 7/8] accel/tcg: update stale comment for cpu_io_recompile
+Date: Mon, 30 Nov 2026 13:15:22 +0000
+Message-ID: <20261130131524.35590-8-alex.bennee@linaro.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261130131524.35590-1-alex.bennee@linaro.org>
 References: <20261130131524.35590-1-alex.bennee@linaro.org>
@@ -85,8 +84,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::332;
- envelope-from=alex.bennee@linaro.org; helo=mail-wm1-x332.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::32b;
+ envelope-from=alex.bennee@linaro.org; helo=mail-wm1-x32b.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -112,40 +111,32 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Brad Smith <brad@comstyle.com>
+since 18a536f1f8d6 ("accel/tcg: Always require can_do_io") we always
+trigger a recompile when we detect i/o mid-block. Update the comment
+to reflect that.
 
-Commit 6cbde91a2758 ("tests/qtest: use prctl(PR_SET_PDEATHSIG) as
-fallback to kill QEMU") added <sys/prctl.h> for PR_SET_PDEATHSIG on
-Linux, and commit 49e9f8644b03 ("qtest: kill orphaned qtest QEMU
-processes on FreeBSD") added <sys/procctl.h> for PROC_PDEATHSIG_CTL
-on FreeBSD. Those calls were later replaced by -run-with
-exit-with-parent=on, but the headers were left behind.
-
-Remove them.
-
-Signed-off-by: Brad Smith <brad@comstyle.com>
-Message-ID: <awPwS_xYsv2v9oKu@humpty.home.comstyle.com>
-Reviewed-by: Daniel P. Berrangé <berrange@redhat.com>
-Message-ID: <20261126143607.2374676-7-alex.bennee@linaro.org>
+Fixes: 18a536f1f8d6 ("accel/tcg: Always require can_do_io")
+Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+Message-ID: <20261126143607.2374676-8-alex.bennee@linaro.org>
 Signed-off-by: Alex Bennée <alex.bennee@linaro.org>
 
-diff --git a/tests/qtest/libqtest.c b/tests/qtest/libqtest.c
-index b859ff728bf..739ae034178 100644
---- a/tests/qtest/libqtest.c
-+++ b/tests/qtest/libqtest.c
-@@ -21,12 +21,6 @@
- #include <sys/wait.h>
- #include <sys/un.h>
- #endif /* _WIN32 */
--#ifdef __linux__
--#include <sys/prctl.h>
--#endif /* __linux__ */
--#ifdef __FreeBSD__
--#include <sys/procctl.h>
--#endif /* __FreeBSD__ */
+diff --git a/accel/tcg/translate-all.c b/accel/tcg/translate-all.c
+index ea8257935ed..2918aa890ae 100644
+--- a/accel/tcg/translate-all.c
++++ b/accel/tcg/translate-all.c
+@@ -566,8 +566,10 @@ void tb_check_watchpoint(CPUState *cpu, uintptr_t retaddr)
  
- #include "libqtest.h"
- #include "libqmp.h"
+ #ifndef CONFIG_USER_ONLY
+ /*
+- * In deterministic execution mode, instructions doing device I/Os
+- * must be at the end of the TB.
++ * Instructions doing device I/Os must happen at the end
++ * of the TB as they can change system state affecting following
++ * instructions. When we detect mid-block IO we trigger a re-compile
++ * with the TB cflags.
+  *
+  * Called by softmmu_template.h, with iothread mutex not held.
+  */
 -- 
 2.47.3
 
