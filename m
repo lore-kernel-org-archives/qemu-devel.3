@@ -1,89 +1,90 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C62D606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BFD3606A327
 	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 18:34:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=azQSAqmq
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MqQk0cQH
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xY6CY-0006t6-5I; Mon, 30 Nov 2026 13:34:10 -0500
+	id 1xY6Co-00072U-E9; Mon, 30 Nov 2026 13:34:26 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xY6CL-0006jp-D7
+ id 1xY6CL-0006jo-C2
  for qemu-devel@nongnu.org; Mon, 30 Nov 2026 13:34:00 -0500
-Received: from mail-pj1-x102d.google.com ([2607:f8b0:4864:20::102d])
+Received: from mail-pf1-x42b.google.com ([2607:f8b0:4864:20::42b])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xY6CJ-0008Jo-Rk
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 13:33:57 -0500
-Received: by mail-pj1-x102d.google.com with SMTP id
- 98e67ed59e1d1-3b520f1604fso1862995a91.2
- for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 10:33:55 -0800 (PST)
+ id 1xY6CJ-0008If-9D
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 13:33:56 -0500
+Received: by mail-pf1-x42b.google.com with SMTP id
+ d2e1a72fcca58-8b5a6f2f27fso4089727b3a.3
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 10:33:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796063634; x=1796668434; darn=nongnu.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=fpvlDtl9M+/VidIboEaUImQZRQtEwm0/Z4jDgB4R4bw=;
- b=azQSAqmqakENAGxv++dr9ZVPi/tAj7gGNyUiQ6fLTfiZTg0orKy6K/JXVXGWGvwsBs
- wjgpeG8DnN194nJkXU6yO7nCiTSrY8scBHS7D4/k4iCoEQW36C8R51t7/DrjNXYSN/lg
- akJDl+zBNi4Ht97c+rJTOql3hkYXV//0MTsuBycBo27MP2tPnjeRBruXj+/L6aREi1b0
- WvKIdBLCygAFUhE37QGsjg0ht88SOFAMeBOd1/yjsZZI79yxieEkNTERGJ5jnW1LkK2y
- i8cD91GvvOlCh6JK27cOp9ILbgzZo0PSqdvvTTuIyIXtBzm3KurgaspHhrsypqa7cIA7
- ngtw==
+ d=gmail.com; s=20260707; t=1796063633; x=1796668433; darn=nongnu.org;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=adhhdIchrzYnMH8JPlgistSpCgfZq/dfh3R2QNBODxQ=;
+ b=MqQk0cQH/niYssQ4cCUXsKBqW4MX22EjzspQH+eZDzD0uJmpebK9K1lLQ2gR5IoXMk
+ 0QCYbED8UlcBQPiQC+wq9Mj+IdHgB0IHETdGap0Apwb+oaPYvZuETRzmHvx515JRSH4u
+ hck6TFhfA8ArUVGC9n+dqO5w/MCoke8R/ezcRVshjygDpqSZ+3Tv5bSHDIUDNwub6Lum
+ cFYutIzV1ljrT7WhNCyEwyiTIZsG45cYavEEy0O035EinQMjBocR4g0oKuYgYahwNWnE
+ D0k6aFwPK3Au0i8Jux34PTh0k3nzlAie9VHSx9sghgUG/Ia32XU0xeIIvCInuboDywx7
+ hU4A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796063634; x=1796668434;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=fpvlDtl9M+/VidIboEaUImQZRQtEwm0/Z4jDgB4R4bw=;
- b=ZhO/bOyYmIQ/MtFy3Q/wokB2ljNwRWPZEN/iCap0Aed4P4JWh2QwsAz23fhz+uwvQ/
- m0nMI5Ja+V60jOiOn7eKfCHOrhSvjxicvc/ZnGstkIyelKBbjAdPkvF/zZNRa/EE48Ge
- tPYNevYhDVAQ6QaoiXZvQ6jlxFr3vV084IPdDJB/gjIwf18z97xFjV2Zv4hNM9UCekxY
- GAr3afcC1B/vHin8VTVptTdp7w1WrQiSM0ACcXCmLlY7AWgXNGq8K8o3g89vs24epH1m
- HvTDZoTnTFjlyFEAiYW+9PcGnsceGE1DLDOB0u7cEhbCbyZocPp/lHEVBRzIKg7sGiEc
- MpaA==
-X-Gm-Message-State: APuU4Z+Dg7zmOG1nVrNDMQBMMfxulu7DjYs7tMmts9USCeJncPzVV1T4
- gzxSVoFbYmRZjLt5ow0sQdQqHD053rZsPkXBoGO1HNBZL579PMu65RCv
-X-Gm-Gg: AZFdTZfK53/R3jqD02VCRaI0i+QJ+4+LT5g+qWASwmeYp/44b91wGPhJy9ZodJoZsrd
- DeaHfe5yJ269PycTVw0hmRwdDy7pK4XQeVbbhJ6nNPp8NxcFTXDQXnwc8Xb+BqL293gTBUVPDgq
- vXPEfXVM6MWPFKMYTc0EbhYlX7IVMjUW54tvzQj1bxkRKd8GvgoW17T6WV/r5x7qVlNw5DgLHqX
- pHUxyIcdT9bRIGdok05Z+uuIDL7F/idYgV/+ID0ZcujID0I8VLkU0LiOWSJjlB5whRzHc0PqQMn
- Q/3FZ9PFu+z9BDhGI+bahL1KHQOhDJfSy+w0Ol86GYB1NuaeD1QH5T58GVWIVzKFeagyWJj4l0a
- 5umDu1+rNqX0B48cUyen65pA03jXq8y2vheHlTla3/rTdHCG6x/j/mHrzhPswkz2hPVepGVV6h2
- lZQ6p+AqqezoTQiymUHHFuPrJjND26s3I/14BdGKifUgISXcA/79wjUj8wKDro43cHWunX1+o/1
- mGrjXZ/zF0fPSLTsSPsh7Pbqr2k1H0s01a8aw1op8OOURTiPFtJUbJ0t0lVjv48yp3eEoDGvda2
- I4TxGEHaLTdUIulyhUq/cv3UaU6e8H4KCNClvFY1bexLRULhTSxjxEuvsuuCAGCFN9Bte6NL/3c
- zvN9za+VmY2W2e9OY5K3drWY3dYy/dOtmsLH0OEjuuPc43TYgRDQI
-X-Received: by 2002:a17:90b:4d0a:b0:3b4:1352:6ae with SMTP id
- 98e67ed59e1d1-3b41c905981mr32914727a91.30.1796063633915; 
+ d=1e100.net; s=20260707; t=1796063633; x=1796668433;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=adhhdIchrzYnMH8JPlgistSpCgfZq/dfh3R2QNBODxQ=;
+ b=lfgR3M8ejjoRA83VLdNpIXrsuZWwM2oABIACj9J66zqMMdpsHWCi5SpQ4LUGk3fUXD
+ xhDNE8tQQG/LQbtK5VgGQi0eU8CJFaiLfZNIk26it0OM/Fb5/Hc3uqh6QLQU2nDrLcif
+ V+HI2ef6U2f/1CgK8x0D7trGrscTKNyedG0A7Pf+p6VicX4T+Ea90P5qlfFNZ/Dvxiur
+ b+88TeqNL5mPSvXEa8HUjNG8r0k9XmtFSy6Am0QrsPKUpESb0Xc7rXVP6QPcXJaJ+Cr1
+ pKqms9R7s4y7Bn9XVDIWym+3QEBozTdhai1zg1sSY/KC/b2p7DbdNLuXdic6zXGqCZcO
+ bRYw==
+X-Gm-Message-State: APuU4Z8IkxQfuyrR3DmRMk7MWFwJRuCGW5B9eHVpUl1f6ORSGpsI78Ih
+ S/CEbaS//n0sDdug0Or1KGU8A8oZREKynSGPu8dDczi8PdmSW8Uo7E69
+X-Gm-Gg: AZFdTZfWUVuW4xiPARu0QSUppCi+vGc9vYI8g2ArtU5BOcpt9+tFuJctmfTkAbMVwoe
+ oDd/14KCSW4R5qCwEzwy4ElrLAII5t7Hi+XjQJtDaBTR5nzua03N9FNKgHPG5xS8fyPhMvK5VYX
+ 4MZtv7CkTlTCZRgVp02nd4XOPmC8nvwKdqcK7QtSh23Z7EK8pKOU4kB0H7ua5sJxtM/vGBHVkw5
+ Kr+TaWjE/qflsnoiFvmKNkJiFnXsN7HImh6+3OVuu7IXAQ4OgMRvkL4rax8boK0vSXV6Fp2YTDS
+ 0a0y6wSoxvJLxY+L+SzgJ0BVYI8ANhTJXy2y3kKyUqJIsL4vpg4RcJJ/cRvWX80poT7BaLMNfrX
+ xk11GFbSQCoee1Vr60kCqhWNDLynF3Nl3Vw0rmdOLePvRT76g2J6cDrcLbH3jsD9o/iDCjhFZqI
+ PNGsuz/8ukY/emnMxoCqMEyNaGv4rSMFXUBvf8iXyimeowfFiUIjUzuZvFBVsyjbpCLEvBUyDkC
+ uLdC+6VAE36DJ2IwFJbDTzMdm4w9WUABlAiHrFuaH88ZDqmRfC9s4ijCy4uh/hXKEbyaHotgTi4
+ fotMIfaD2n7sYB3LfQTcpuyhR+tGQ4JnPtKPRZod42NNqth+ZDhIKDEVKO7h64mzBUhMKSLJn8q
+ BovhlnQg/4ZBPmPb6aHnZbvf2kAZJdVo=
+X-Received: by 2002:a05:6a20:e347:b0:3fa:63d2:4aa6 with SMTP id
+ adf61e73a8af0-4014d45eee1mr37814679637.36.1796063633173; 
  Mon, 30 Nov 2026 10:33:53 -0800 (PST)
 Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
  [2605:bc80:3010:104:21e:67ff:fefd:7034])
  by smtp.gmail.com with ESMTPSA id
- 41be03b00d2f7-ce0ea3d3402sm2667832a12.14.2026.11.30.10.33.53
+ 41be03b00d2f7-ce0ea3d3402sm2667832a12.14.2026.11.30.10.33.52
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 10:33:53 -0800 (PST)
+ Mon, 30 Nov 2026 10:33:52 -0800 (PST)
 From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Mon, 30 Nov 2026 18:33:46 +0000
-Subject: [PATCH 1/2] hw/hyperv/hyperv: Convert to Resettable interface
+Subject: [PATCH 0/2] hw/hyperv: Convert Hyper-V devices to Resettable interface
+Date: Mon, 30 Nov 2026 18:33:45 +0000
+Message-Id: <20261130-hyperv-resettable-v1-0-bc96d292edaa@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261130-hyperv-resettable-v1-1-bc96d292edaa@gmail.com>
-References: <20261130-hyperv-resettable-v1-0-bc96d292edaa@gmail.com>
-In-Reply-To: <20261130-hyperv-resettable-v1-0-bc96d292edaa@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMywqDMBBG4VeRWTdg4gXxVaQLjb86pajMRGkR3
+ 72pLr/FOQcphKFUJwcJdlZe5gj7SMhP7TzCcB9NLnWltVlqpu8K2Y1AEULbvWGKPC98ZTPfu4p
+ itwoG/lzP5nlbt+4FH/4jOs8fdjLUtHUAAAA=
+X-Change-ID: 20261130-hyperv-resettable-5445c813cd28
 To: qemu-devel@nongnu.org
 Cc: "Maciej S. Szmigiero" <maciej.szmigiero@oracle.com>, 
  =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
 X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::102d;
- envelope-from=aleszlucero@gmail.com; helo=mail-pj1-x102d.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::42b;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pf1-x42b.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -110,42 +111,27 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Replace the transitional device_class_set_legacy_reset() wrapper with
-the ResettableClass interface by implementing the hold phase in
-synic_reset_hold().
+Convert the remaining Hyper-V device models in hw/hyperv/ (hyperv-synic
+and vmbus-device) from the transitional device_class_set_legacy_reset()
+wrapper to the ResettableClass interface (hold phase), moving towards
+removing the legacy_reset callback from DeviceClass once all callers are
+migrated (as noted in include/hw/core/qdev.h).
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 ---
+Oscar Alejandro Sánchez Lucero (2):
+      hw/hyperv/hyperv: Convert to Resettable interface
+      hw/hyperv/vmbus: Convert to Resettable interface
+
  hw/hyperv/hyperv.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ hw/hyperv/vmbus.c  | 6 +++---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+---
+base-commit: 9751c62358073580cbf330a4df22077a7c6a407c
+change-id: 20261130-hyperv-resettable-5445c813cd28
 
-diff --git a/hw/hyperv/hyperv.c b/hw/hyperv/hyperv.c
-index 900ff80..4c0380e 100644
---- a/hw/hyperv/hyperv.c
-+++ b/hw/hyperv/hyperv.c
-@@ -131,9 +131,9 @@ static void synic_realize(DeviceState *dev, Error **errp)
-     g_free(eventp_name);
- }
- 
--static void synic_reset(DeviceState *dev)
-+static void synic_reset_hold(Object *obj, ResetType type)
- {
--    SynICState *synic = SYNIC(dev);
-+    SynICState *synic = SYNIC(obj);
-     memset(synic->msg_page, 0, sizeof(*synic->msg_page));
-     memset(synic->event_page, 0, sizeof(*synic->event_page));
-     synic_update(synic, false, 0, 0);
-@@ -145,7 +145,7 @@ static void synic_class_init(ObjectClass *klass, const void *data)
-     DeviceClass *dc = DEVICE_CLASS(klass);
- 
-     dc->realize = synic_realize;
--    device_class_set_legacy_reset(dc, synic_reset);
-+    RESETTABLE_CLASS(klass)->phases.hold = synic_reset_hold;
-     dc->user_creatable = false;
- }
- 
-
--- 
-2.53.0
+Best regards,
+--  
+Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
 
