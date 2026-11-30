@@ -1,42 +1,42 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A960606A331
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 14:38:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78B96606A680
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 14:38:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=dMI/z9ay
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=Ef9+1By6
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xY2W4-0000Kh-IZ; Mon, 30 Nov 2026 09:38:04 -0500
+	id 1xY2Vr-0008SK-KA; Mon, 30 Nov 2026 09:37:53 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from
- <BATV+edd8258456c3bd37dafc+8499+infradead.org+dwmw2@desiato.srs.infradead.org>)
- id 1xY2V2-0007qz-7b
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 09:37:00 -0500
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+ <BATV+51eb82882c79c9fb32be+8499+infradead.org+dwmw2@casper.srs.infradead.org>)
+ id 1xY2Uy-0007pS-Tb
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 09:36:58 -0500
+Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from
- <BATV+edd8258456c3bd37dafc+8499+infradead.org+dwmw2@desiato.srs.infradead.org>)
- id 1xY2Uw-000619-I8
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 09:36:59 -0500
+ <BATV+51eb82882c79c9fb32be+8499+infradead.org+dwmw2@casper.srs.infradead.org>)
+ id 1xY2Uq-0005sW-LC
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 09:36:56 -0500
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=infradead.org; s=desiato.20200630; h=Sender:Content-Transfer-Encoding:
+ d=infradead.org; s=casper.20170209; h=Sender:Content-Transfer-Encoding:
  MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
  Reply-To:Content-Type:Content-ID:Content-Description;
- bh=3fdjt108bKWnyNfLjI4zCCQIkzjMoyKbH99X/F44oWg=; b=dMI/z9ayD7nxbG5g9yjX8p78Wu
- M4gGyGpDupxCmnSkYYN/Rcmjq1ZTHCPpW8aCJsRzFjZATFbBRKxbcqtzcq8JZmXKGrZEVs037HRVH
- +kX8SDLuHuctO3vwCNdrXeX14XxNtNChL04ZbM5oNwrcIEKUvVTOBjkiuelxyaI5eXqW8I8EMyM0G
- hZLGelqPZpPgSH9awVTqheRtzM9DYD2jcs9VvCdSPnoH+pdqwEUF6b+qmIV0/78/dNn5h1NatYIPN
- 5zd2FcPkMnOsDpSw6VDrSfd0rvK2vTyTHNqY6+Qdy5o1Rkn4jTAo1h7yI7vW+EDfAMiASZbjRtMaE
- zvibADjw==;
+ bh=gvgjY55IHWAJ7eIM91ucdn3ylrQp+1LTnS+Sc6EIjLI=; b=Ef9+1By6e+HQxPz3E1YL9vscOw
+ 808UGXaofO9Jp7om1XNvTUBvvZOx2zPvDAmlB7PDELU3Anx7cL42IaGhSme5ZRU1YAEpNjjUWkqi5
+ 7GFRtiiXryXes7FqUTbnIb0fY1tfdsJxZ8beO4ZTA6j7nrIM6XyPJLV3tdLGamiIzMKg7B23iJ2+U
+ qnfApAlnKmC+QcUO04iDid9YMV6CRHeOxzinv+iLbmHW3Gn5mPYO4F6dJQ85u0NK4q0M1P8c52E81
+ PxH4NNtpajXpFOKmtyHu6bzO+KHgbUOISwZfnyEWGGEUzWRz2bj69mKbBLGRkN+qRde9dS33ILkhN
+ 6qLidDUQ==;
 Received: from [2001:8b0:10b:1::425] (helo=i7.infradead.org)
- by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
- id 1xY2UQ-0000000A0xP-3QZf; Mon, 30 Nov 2026 14:36:23 +0000
+ by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+ id 1xY2UO-0000000EoJW-0MZH; Mon, 30 Nov 2026 14:36:20 +0000
 Received: from dwoodhou by i7.infradead.org with local (Exim 4.99.5 #2 (Red
- Hat Linux)) id 1xY2UO-00000000v6J-1yIg;
- Mon, 30 Nov 2026 14:36:20 +0000
+ Hat Linux)) id 1xY2UN-00000000v5E-3jpj;
+ Mon, 30 Nov 2026 14:36:19 +0000
 From: David Woodhouse <dwmw2@infradead.org>
 To: qemu-devel@nongnu.org
 Cc: xen-devel@lists.xenproject.org, kvm@vger.kernel.org,
@@ -54,10 +54,10 @@ Cc: xen-devel@lists.xenproject.org, kvm@vger.kernel.org,
  =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
  Hui Peng <benquike@gmail.com>, Mark Syms <mark.syms@citrix.com>,
  Feifan Qian <bea1e@proton.me>, David Woodhouse <dwmw@amazon.co.uk>
-Subject: [PULL 17/21] hw/9pfs/xen-9p-backend: Close event channel handle on
- disconnect
-Date: Mon, 30 Nov 2026 14:36:15 +0000
-Message-ID: <20261130143619.219423-18-dwmw2@infradead.org>
+Subject: [PULL 01/21] hw/xen: Fix partial request header handling in emulated
+ XenStore
+Date: Mon, 30 Nov 2026 14:35:59 +0000
+Message-ID: <20261130143619.219423-2-dwmw2@infradead.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261130143619.219423-1-dwmw2@infradead.org>
 References: <20261130143619.219423-1-dwmw2@infradead.org>
@@ -65,10 +65,10 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by
- desiato.infradead.org. See http://www.infradead.org/rpr.html
-Received-SPF: none client-ip=2001:8b0:10b:1:d65d:64ff:fe57:4e05;
- envelope-from=BATV+edd8258456c3bd37dafc+8499+infradead.org+dwmw2@desiato.srs.infradead.org;
- helo=desiato.infradead.org
+ casper.infradead.org. See http://www.infradead.org/rpr.html
+Received-SPF: none client-ip=2001:8b0:10b:1236::1;
+ envelope-from=BATV+51eb82882c79c9fb32be+8499+infradead.org+dwmw2@casper.srs.infradead.org;
+ helo=casper.infradead.org
 X-Spam_score_int: -43
 X-Spam_score: -4.4
 X-Spam_bar: ----
@@ -97,33 +97,33 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: David Woodhouse <dwmw@amazon.co.uk>
 
-Disconnect only unbound the port, then dropped the pointer, leaking the
-handle and its file descriptor on every disconnect/reconnect cycle.
-Close the handle; closing also unbinds.
+When a XenStore request header is only partially received, QEMU copies
+XENSTORE_HEADER_SIZE bytes instead of only the remaining header bytes.
 
-Fixes: b37eeb020123 ("xen/9pfs: introduce Xen 9pfs backend")
-Reported-by: Hui Peng <benquike@gmail.com>
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4523
+Fix the length calculation to copy only the missing part of the header.
+
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/3644
+Fixes: f3341e7b915 ("hw/xen: Add basic ring handling to xenstore")
+Fixes: CVE-2026-61403
 Reviewed-by: Paul Durrant <paul@xen.org>
 Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
 ---
- hw/9pfs/xen-9p-backend.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ hw/i386/kvm/xen_xenstore.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/hw/9pfs/xen-9p-backend.c b/hw/9pfs/xen-9p-backend.c
-index 6e26a445a0..612f19c45c 100644
---- a/hw/9pfs/xen-9p-backend.c
-+++ b/hw/9pfs/xen-9p-backend.c
-@@ -392,8 +392,7 @@ static void xen_9pfs_disconnect(struct XenLegacyDevice *xendev)
-         if (xen_9pdev->rings[i].evtchndev != NULL) {
-             qemu_set_fd_handler(qemu_xen_evtchn_fd(xen_9pdev->rings[i].evtchndev),
-                                 NULL, NULL, NULL);
--            qemu_xen_evtchn_unbind(xen_9pdev->rings[i].evtchndev,
--                                   xen_9pdev->rings[i].local_port);
-+            qemu_xen_evtchn_close(xen_9pdev->rings[i].evtchndev);
-             xen_9pdev->rings[i].evtchndev = NULL;
-         }
-         if (xen_9pdev->rings[i].data != NULL) {
+diff --git a/hw/i386/kvm/xen_xenstore.c b/hw/i386/kvm/xen_xenstore.c
+index 0dc0edf3bf..7d6d6d5cbb 100644
+--- a/hw/i386/kvm/xen_xenstore.c
++++ b/hw/i386/kvm/xen_xenstore.c
+@@ -1218,7 +1218,7 @@ static unsigned int get_req(XenXenstoreState *s)
+ 
+     if (s->req_offset < XENSTORE_HEADER_SIZE) {
+         void *ptr = s->req_data + s->req_offset;
+-        unsigned int len = XENSTORE_HEADER_SIZE;
++        unsigned int len = XENSTORE_HEADER_SIZE - s->req_offset;
+         unsigned int copylen = copy_from_ring(s, ptr, len);
+ 
+         copied += copylen;
 -- 
 2.55.0
 
