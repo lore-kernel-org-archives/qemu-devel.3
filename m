@@ -1,145 +1,79 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FDA9606A320
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 13:32:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6878606A31C
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 13:35:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZHg6QtLL;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KinU58oy
+	dkim=pass (2048-bit key, unprotected) header.d=fel.cvut.cz header.i=@fel.cvut.cz header.a=rsa-sha256 header.s=felmail header.b=WWvh0sJe
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xY1UT-0002Ce-He; Mon, 30 Nov 2026 08:32:21 -0500
+	id 1xY1XI-0004jZ-0R; Mon, 30 Nov 2026 08:35:16 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
- id 1xY1UP-00027T-VJ
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 08:32:19 -0500
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
- id 1xY1UO-0002Df-6e
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 08:32:17 -0500
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6AUD838A3096748
- for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 13:32:15 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- lpFwI9sRi30a3aEV9zYlkl8izspbE/W4U157l4kmmHw=; b=ZHg6QtLLUGrHNlca
- HrRRhLbibxL7vPUxTiisWMN41ViOT1lw71DvY4vFQQL/sxnvxpon/0wsqNn0Rh/z
- eJXhiO/igtjvU2zi82wiackRy2fpC+qgyNwkxDhupkW9raz6cjav6w1cwRRe08Lu
- YD4NUJGMCKRztLtXJAYqgZtl4mt2wB3MUULAQdfTEQc0GaBWvqq4WozKtF+Upp9f
- 20148DXzcAMtkkZxzHbae0Llbn7EBYMVsLv/AaYSCiZHLXltISR+VjXJ5lEXxKfV
- 3UisaJTNiYbuxhVZ70RNoTlXG/6a+r/VrDRBawId3696uh8YqVxLGJsFXMHmAjJa
- qRZKnw==
-Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j98ud8aac-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 13:32:14 +0000 (GMT)
-Received: by mail-dl1-f69.google.com with SMTP id
- a92af1059eb24-14373747468so10061170c88.1
- for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 05:32:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796045534; x=1796650334; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=lpFwI9sRi30a3aEV9zYlkl8izspbE/W4U157l4kmmHw=;
- b=KinU58oyP0OrKAaK0FIQuMpz/PQdxGmPV4UdrvsfvI/IlqoAIjgQPDROgir/sSmhRz
- g6BsKVS0npBQmgltPOaHuYDkvRPq/wHKLNieQaBe58QQGcHF0jSa1RB17v3GzQHvpDc7
- 0cTOnpHrsY1FHrxoQlZ3sPKjg9IwI6UQfovN2Ta2yo8PIT338JcF1FMg9Ixy1vC8oLVk
- 43YnIGBJqc4yPYt0rdvaA3zApm5EAvOduoJU7+bIkqE37on8mX+/IOfzn7SbzUpA1Txp
- FCMM/umBkE9U8S2xV1rOikOpZ7/NBdScLA2kgEbe4gaY/Pi35fP9Kzoxtg7HfwOeUfnm
- 5Wfw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796045534; x=1796650334;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=lpFwI9sRi30a3aEV9zYlkl8izspbE/W4U157l4kmmHw=;
- b=Ben0PzFbZiE+52j4JO47qC5r8vsTbedN58uwSpHdeao+okIE7lSv0goR0WMBJEGFVp
- I9eQzoY5jZfbKgixKeuBCXoOdLXMNc+AkH+D4HNayL6AOw0cC+8dhUHljRBa6A8VGl61
- YNb9Vxc3HulCVBr6xuRGFXkFlq860UAO0CPUi9d3NzFUga79GpiVtlU+fdff4CsrVmGF
- Cc9F0o3S39CFWi3V0pVszb+u2emq0Ow1Ri8l9SBhZSuvczNsDpkHD8v2v/gDpKviNZ/7
- uMIIPOXdkzJuCbFYbE1zzVhTPDFpto9L0Crzdk/WBfjn9XDpYLIAiPHFp/olgCSCo3iX
- /lXg==
-X-Gm-Message-State: APuU4Z+udFrAbcsBq+AH371grLWqe9dPDXm+QZrRLZkVdbmvQcdRBYrB
- 6dkJFOirrojTqZnmvxlqU/CCpTPHzmVcbq1k9Q6qoe0o3GRxGzRQf3+v+gZtGbasJAMzPc6M7bD
- 76XTmKRZgqCRzU+MJ7Ko4NNK6xC9hIBtnhhdMiy7pgTeEpiozxRF9mcFax7Ak0RE89w==
-X-Gm-Gg: AZFdTZfpW397rEs5lbY0Q0HAtdth5/HY6qD2V6ydL5gSiAbr4aUBWtAKi9WAj1r2edZ
- nzd2ObeIeJjBDyOJMrl/VWVQV/HoW/IdoWB2RxMq7+6/qbsnSx54c3+JZl9ljrXBqOmMkwGb9Go
- 8wiagZ6nf8H3GExJcxPEtHJek6PxLOqfMmRX/lna66aMhYNviUHTy3kKCvbCuz7DTgXa9ULdzze
- pu871NMHJDNqIJdUBPSNViQpv/2tBe9Sl8rR7E5t0lvRIcGQqvKEqjxzdIiXqGdb29HUeUCJ5uK
- l2Wei4oTUuRRy0d20QmS2cnYS0JmLTEPEJ32SqsMWmvdMH5SDQrfAXS7ZraRuJtl7PkZWoi/lAv
- /CMJqV5ahu4v29bOwqVVxd2KX1/cPJUoCbeWk2NJwKJQ/fM/dltIgsCSijKqMmq2usv3BnAsgsQ
- v0leqe5TxBlYd5woWm6P39pnut2k7YSe4H2kd909t1feE=
-X-Received: by 2002:a05:701a:c96a:b0:14a:8cff:fbb8 with SMTP id
- a92af1059eb24-1b5568c8dffmr26839986c88.28.1796045533752; 
- Mon, 30 Nov 2026 05:32:13 -0800 (PST)
-X-Received: by 2002:a05:701a:c96a:b0:14a:8cff:fbb8 with SMTP id
- a92af1059eb24-1b5568c8dffmr26839959c88.28.1796045533130; 
- Mon, 30 Nov 2026 05:32:13 -0800 (PST)
-Received: from [192.168.1.199] (192-80-163-190.dyn.novuscom.net.
- [192.80.163.190]) by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1b5567ff27bsm91602162c88.6.2026.11.30.05.32.12
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 30 Nov 2026 05:32:12 -0800 (PST)
-Message-ID: <e8a77bc9-d012-4aea-90c6-cebc00877188@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 05:32:11 -0800
+ (Exim 4.90_1) (envelope-from <pisa@fel.cvut.cz>) id 1xY1XE-0004hR-L0
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 08:35:12 -0500
+Received: from smtpx.feld.cvut.cz ([147.32.210.153] helo=smtpx.fel.cvut.cz)
+ by eggs.gnu.org with esmtps (TLS1.2:DHE_RSA_CHACHA20_POLY1305:256)
+ (Exim 4.90_1) (envelope-from <pisa@fel.cvut.cz>) id 1xY1XB-00016S-Sa
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 08:35:12 -0500
+Received: from localhost (unknown [192.168.200.27])
+ by smtpx.fel.cvut.cz (Postfix) with ESMTP id D587FFED4;
+ Mon, 30 Nov 2026 14:35:02 +0100 (CET)
+X-Virus-Scanned: IMAP STYX AMAVIS
+Received: from smtpx.fel.cvut.cz ([192.168.200.2])
+ by localhost (cerokez-250.feld.cvut.cz [192.168.200.27]) (amavis, port 10060)
+ with ESMTP id SxTQY5vxoq8E; Mon, 30 Nov 2026 14:35:01 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fel.cvut.cz;
+ s=felmail; t=1796045533;
+ bh=cLUsfYa0kr2qw1zjHhmELnvp9xuYKPR2G8uAzj/5rK4=;
+ h=From:To:Subject:Date:Cc:References:In-Reply-To:From;
+ b=WWvh0sJeWcly5qpPEc/UC0e3+QDqEeqh1QggVRj14qQd++KSMLjGFmJvgzqLrfI/J
+ lhAe1GNPw32lZA+PqzHajjPdsmLBpA8wB9P06BkUYctRRdttZ6W2TwKqag9Duo5UT+
+ qpWTqzPNI6ZeosSI2mR9fGHVgi7lOCDxK3e74zQ5fxqjCdNEmShJ6DAw2oXyztPV2Z
+ UULnYCqc4K7poV7V/9+NRDQt8VuqN5niKax0BWqOWNbcMXl1chzXZXJ0RPrtgIVaEs
+ rNT7/hnEaggT8pDQ+muHbZkKV33jh4YAWY1Nai8u22G8fR4ETdj34NZ9iVdgGtJ50r
+ cbz7e5Q+1jN/w==
+Received: from baree.pikron.com (static-84-242-78-234.bb.vodafone.cz
+ [84.242.78.234])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested) (Authenticated sender: pisa)
+ by smtpx.fel.cvut.cz (Postfix) with ESMTPSA id B4DDEFD72;
+ Mon, 30 Nov 2026 14:32:12 +0100 (CET)
+From: Pavel Pisa <pisa@fel.cvut.cz>
+To: qemu-devel@nongnu.org
+Subject: Re: [PATCH v3 1/2] hw/net/can/ctucan: send a Ready TXT buffer that
+ has priority 0
+Date: Mon, 30 Nov 2026 14:32:12 +0100
+User-Agent: KMail/1.9.10
+Cc: Yashaswin Sharma Puranik <puranikyashaswinsharma@gmail.com>,
+ Francisco Iglesias <francisco.iglesias@amd.com>,
+ Vikram Garhwal <vgarhw@gmail.com>, Jason Wang <jasowangio@gmail.com>,
+ Jiri Novak <jnovak@fel.cvut.cz>,
+ Jan Charvat <jancharvat.charvat@gmail.com>,
+ Michal Lenc <michallenc7@gmail.com>, Ondrej Ille <ondrej.ille@gmail.com>,
+ Fabiano Rosas <farosas@suse.de>, Laurent Vivier <lvivier@redhat.com>,
+ Paolo Bonzini <pbonzini@redhat.com>
+References: <20261130111155.17021-1-puranikyashaswinsharma@gmail.com>
+ <20261130111155.17021-2-puranikyashaswinsharma@gmail.com>
+In-Reply-To: <20261130111155.17021-2-puranikyashaswinsharma@gmail.com>
+X-KMail-QuotePrefix: > 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] gdbstub: reset supported features on Supported request
-To: qemu-devel@nongnu.org
-Cc: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- marco.liebel@oss.qualcomm.com, =?UTF-8?Q?Alex_Benn=C3=A9e?=
- <alex.bennee@linaro.org>,
- brian.cain@oss.qualcomm.com, Justin Sapp <jsapp@qti.qualcomm.com>
-References: <20261105075346.52926-1-pierrick.bouvier@oss.qualcomm.com>
-From: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <20261105075346.52926-1-pierrick.bouvier@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA1MyBTYWx0ZWRfXzXLDkuI8GShU
- i/Eo86bJNNVKdrua3/aLG0D0Cn7qT9o3loDOI5jEelrkdbuO5VONoMZ6ZEMDt8g/rdwoEH4Pvuw
- 3vbszfgqw3LQwnKNnfsP9xmk7V15c6c=
-X-Authority-Analysis: v=2.4 cv=edqo7LEH c=1 sm=1 tr=0 ts=6b0d7ade cx=c_pps
- a=kVLUcbK0zfr7ocalXnG1qA==:117 a=9852oil1ID9t5xBSyQ/BEA==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=CCpqsmhAAAAA:8 a=EUspDBNiAAAA:8 a=lDtavSEJtHVKaDUYZlkA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=vr4QvYf-bLy2KjpDp97w:22 a=ul9cdbp4aOFLsgKbc677:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA1MyBTYWx0ZWRfXwwW/S0n02eLB
- N1a7IcjZf5y06Go36J4rXOhRqHwH0g/DnBz0kx/suZDjc5hF7Dy5vnffGb87RZJfnp/IPPhAxFs
- pI5Gl/HmXo8ZDsePAzr3zvbkvv1EbG/MsnqWQnuiwr55eJzqIkpdMLbvSfeJiP4sYEF+yFYpWpC
- yxeSqi4JC37myLiAIK814bserRbzObJS3bvHEyYMufvnKAgFYI1A5Q2g8eIH3fwTn/A3V0XwTlf
- A8A3TSbiDFLFMd5NprBPHCKyf4X95TK0bCyQUjCjJlW+/3xRIh73yqfGhXL2K1MZsv/brdJYQ04
- 2346kHhwlr5XwXHA7U8SNCHKurxcjbMC0QPFBodC56EucThGAmV92e/Q2UquXhAQXYYeDVv/1fS
- 0I95ph7XJpX9u1YG2tmmGQ7exiTrMcQMUl10or0PWz2lhOK2c3GNJSP/FKXL8WpKpqCz7/LfkhA
- WKd7ZLq+6OorB7Q3b0Q==
-X-Proofpoint-GUID: KiDOYvWZuC1Nr8yB0fXGqIS-mf0rp425
-X-Proofpoint-ORIG-GUID: KiDOYvWZuC1Nr8yB0fXGqIS-mf0rp425
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_04,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 impostorscore=0 bulkscore=0 lowpriorityscore=0 malwarescore=0
- phishscore=0 spamscore=0 adultscore=0 suspectscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300053
-Received-SPF: pass client-ip=205.220.168.131;
- envelope-from=pierrick.bouvier@oss.qualcomm.com;
- helo=mx0a-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+Content-Type: Text/Plain;
+  charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <202611301432.12123.pisa@fel.cvut.cz>
+Received-SPF: pass client-ip=147.32.210.153; envelope-from=pisa@fel.cvut.cz;
+ helo=smtpx.fel.cvut.cz
+X-Spam_score_int: -59
+X-Spam_score: -6.0
+X-Spam_bar: ------
+X-Spam_report: (-6.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, NICE_REPLY_A=-1.724,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -152,41 +86,126 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/4/2026 11:53 PM, Pierrick Bouvier wrote:
-> From: Justin Sapp <jsapp@qti.qualcomm.com>
-> 
-> https://sourceware.org/gdb/current/onlinedocs/gdb.html/General-Query-Packets.html#qSupported
-> ```
-> Whenever the stub receives a ‘qSupported’ request, the supplied set
-> of GDB features should override any previous request. This allows GDB to
-> put the stub in a known state, even if the stub had previously been
-> communicating with a different version of GDB.
-> ```
-> 
-> We exposed this by connecting to gdbstub using a gdb client first, and
-> then WinDbg (EXDI) for windows kernel debugging. Since they both
-> differ in their multiprocess support, this was confusing EXDI.
-> 
-> While we are here, fix the same for fork_events in user mode.
-> Simplify control flow to always call gdb_handle_query_supported_user.
-> 
-> Signed-off-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+Dear Yashaswin Sharma Puranik,
+
+thanks for update
+
+On Monday 30 of November 2026 12:11:54 Yashaswin Sharma Puranik wrote:
+> ctucan_send_ready_buffers() starts each round with tx_prio_max = 0 and
+> takes a Ready buffer only when its priority is higher. A Ready buffer
+> with priority 0 is never picked. It stays Ready and the frame is never
+> sent.
+>
+> The CTU CAN FD datasheet (v2.7.0, section 2.9) has no such rule. The
+> Ready buffer with the highest priority is sent, and of two buffers with
+> equal priority the one with the lower index goes first. TX_PRIORITY
+> resets to 0 for every buffer but the first. Linux does not hit this
+> with four buffers, because it rotates the priorities 7 down to 4.
+>
+> Select the first Ready buffer regardless of its priority. Replace it
+> only for a strictly higher priority, so that the lower index still goes
+> first when priorities are equal.
+>
+> Fixes: aa406e8b7ecd ("hw/net/can: CTU CAN FD IP open hardware core
+> emulation.") Suggested-by: Pavel Pisa <pisa@cmp.felk.cvut.cz>
+> Signed-off-by: Yashaswin Sharma Puranik <puranikyashaswinsharma@gmail.com>
+
+Tested-by: Pavel Pisa <pisa@fel.cvut.cz>
+Acked-by: Pavel Pisa <pisa@fel.cvut.cz>
+
+The test with PCI and Linux kernel support on mainline QEMU integrated
+CTU CAN FD mapping
+
+qemu-system-x86_64 -enable-kvm -kernel $KERNEL \
+      -m 512M \
+      -initrd ramdisk.cpio \
+      -virtfs local,path=shareddir,security_model=none,mount_tag=shareddir \
+      -vga cirrus \
+      -append "console=ttyS0 pci=resource_alignment=00:06.0" \
+      -object can-bus,id=canbus0-bus \
+      -object can-host-socketcan,if=can0,canbus=canbus0-bus,id=canbus0-socketcan \
+      -device kvaser_pci,canbus=canbus0-bus \
+      -device ctucan_pci,canbus0=canbus0-bus,canbus1=canbus0-bus \
+      -nographic \
+
+Tested even on my branch net-can-ctucanfd-platform
+https://github.com/ppisa/qemu/tree/net-can-ctucanfd-platform
+with GNU/Linux on AMD/XilinX Zynq with mapping to FPGA area.
+
+I am waiting still to receive some suggestion how to implement
+this valuable feature mainline acceptable way
+
+qemu-system-arm -m 1G -M xilinx-zynq-a9 \
+      -kernel kernel-zynq \
+      -dtb zynq-microzed-uart1-2x-xcan-4x-ctu-axi.dtb \
+      -initrd ramdisk.cpio \
+      -serial null -serial mon:stdio \
+      -nographic \
+      -object can-bus,id=canbus0-bus \
+      -object can-host-socketcan,if=can0,canbus=canbus0-bus,id=canbus0-socketcan \
+      -device ctucan_mm,iobase=0x43c30000,irqnum=29,irqctrl=/machine/unattached/device[3],canbus=canbus0-bus \
+      -device ctucan_mm,iobase=0x43c70000,irqnum=30,irqctrl=/machine/unattached/device[3],canbus=canbus0-bus \
+      -device ctucan_mm,iobase=0x43bf0000,irqnum=31,irqctrl=/machine/unattached/device[3],canbus=canbus0-bus \
+      -device ctucan_mm,iobase=0x43bb0000,irqnum=32,irqctrl=/machine/unattached/device[3],canbus=canbus0-bus \
+
 > ---
->  gdbstub/gdbstub.c | 15 +++++++--------
->  gdbstub/user.c    |  4 +---
->  2 files changed, 8 insertions(+), 11 deletions(-)
-> 
+> v3: No change to this patch. Patch 2/2 adds a qtest. On master
+>     9751c6235807 it fails without this patch and passes with it.
+> v2: Use the unset buffer index to recognize the first candidate and
+>     leave the priority types unchanged (Pavel Pisa).
+>
+> Tested with this change on v6.2.0, where this function is the same as
+> on master. Guest: QNX 8.0 on ctucan_pci, connected to a host vcan. A
+> small program writes the registers directly, with no driver loaded.
+>
+>   one buffer Ready, priority 0:    before: stays Ready, no frame
+>                                    after:  TX OK, frame on the bus
+>   four buffers Ready, priority 0:  before: none sent
+>                                    after:  all sent, lowest index first
+>   priorities 0, 0 and 5:           before: only the priority 5 buffer
+>                                    after:  priority 5 first, then the
+>                                            other two, lowest index first
+>   one buffer Ready, priority 3:    sent before and after
+>
+> The test suite of our QNX driver (43 tests) passes with the change.
+>
+>  hw/net/can/ctucan_core.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/hw/net/can/ctucan_core.c b/hw/net/can/ctucan_core.c
+> index f6ff4ad..380a3ee 100644
+> --- a/hw/net/can/ctucan_core.c
+> +++ b/hw/net/can/ctucan_core.c
+> @@ -259,7 +259,7 @@ static void ctucan_send_ready_buffers(CtuCanCoreState
+> *s) continue;
+>              }
+>              prio = (s->tx_priority.u32 >> (i * 4)) & 0x7;
+> -            if (tx_prio_max < prio) {
+> +            if (tx_prio_max < prio || buff2tx_idx == -1) {
+>                  tx_prio_max = prio;
+>                  buff2tx_idx = i;
+>              }
 
-This was merged into master (9cda597a1a3903d090e8e55e23f5b8a859da88ab).
-
-Regards,
-Pierrick
+--
+                Pavel Pisa
+    phone:      +420 603531357
+    e-mail:     pisa@cmp.felk.cvut.cz
+    Department of Control Engineering FEE CVUT
+    Karlovo namesti 13, 121 35, Prague 2
+    university: http://control.fel.cvut.cz/
+    personal:   http://cmp.felk.cvut.cz/~pisa
+    social:     https://social.kernel.org/ppisa
+    projects:   https://www.openhub.net/accounts/ppisa
+    CAN related:http://canbus.pages.fel.cvut.cz/
+    RISC-V education: https://comparch.edu.cvut.cz/
+    Open Technologies Research Education and Exchange Services
+    https://gitlab.fel.cvut.cz/otrees/org/-/wikis/home
 
