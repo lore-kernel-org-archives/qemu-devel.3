@@ -1,39 +1,44 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4A69606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99483606A325
 	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 11:14:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ovhcloud.com header.i=@ovhcloud.com header.a=rsa-sha256 header.s=mailout header.b=dAOpw6K/
+	dkim=pass (1024-bit key) header.d=ovhcloud.com header.i=@ovhcloud.com header.a=rsa-sha256 header.s=mailout header.b=sxUkc9C1
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xXzKu-0001X4-0A; Mon, 30 Nov 2026 06:14:20 -0500
+	id 1xXzKq-0001S9-SH; Mon, 30 Nov 2026 06:14:17 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <guillaume.vincke@ovhcloud.com>)
- id 1xXzKm-0001PA-LW; Mon, 30 Nov 2026 06:14:13 -0500
-Received: from 2.mo508.mail-out.ovh.net ([5.135.90.177])
+ id 1xXzKl-0001Oy-4e
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 06:14:11 -0500
+Received: from 1.mo508.mail-out.ovh.net ([5.135.90.176])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <guillaume.vincke@ovhcloud.com>)
- id 1xXzKj-0001T9-DO; Mon, 30 Nov 2026 06:14:12 -0500
+ id 1xXzKj-0001Vf-4V
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 06:14:10 -0500
 Received: from DAGFR11EX3.OVH.local (unknown [10.110.0.169])
- by mo508.mail-out.ovh.net (Postfix) with ESMTPS id 4jdLxX2WY5z7tDV;
+ by mo508.mail-out.ovh.net (Postfix) with ESMTPS id 4jdLxX6k5cz7tGm;
  Mon, 30 Nov 2026 11:13:52 +0000 (UTC)
 Received: from ovhcloud.com (109.190.254.61) by DAGFR11EX3.OVH.local
  (172.16.2.113) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
- 2026 12:13:47 +0100
+ 2026 12:13:48 +0100
 From: Guillaume Vincke <guillaume.vincke@ovhcloud.com>
 To: <qemu-devel@nongnu.org>
 CC: <qemu-block@nongnu.org>, Eric Blake <eblake@redhat.com>, Vladimir
  Sementsov-Ogievskiy <vsementsov@yandex-team.ru>, Kevin Wolf
  <kwolf@redhat.com>, Hanna Reitz <hreitz@redhat.com>, Markus Armbruster
  <armbru@redhat.com>, Guillaume Vincke <guillaume.vincke@ovhcloud.com>
-Subject: [PATCH v3 0/2] nbd: Add an unstable query for the client state
-Date: Mon, 30 Nov 2026 12:13:25 +0100
-Message-ID: <20261130111327.178850-1-guillaume.vincke@ovhcloud.com>
+Subject: [PATCH v3 2/2] iotests: Add coverage for x-debug-query-nbd-client QMP
+ command
+Date: Mon, 30 Nov 2026 12:13:27 +0100
+Message-ID: <20261130111327.178850-3-guillaume.vincke@ovhcloud.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261130111327.178850-1-guillaume.vincke@ovhcloud.com>
+References: <20261130111327.178850-1-guillaume.vincke@ovhcloud.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -41,25 +46,25 @@ Content-Type: text/plain
 X-ClientProxiedBy: CAS4.OVH.local (172.16.1.4) To DAGFR11EX3.OVH.local
  (172.16.2.113)
 X-OVH-CORPLIMIT-SKIP: true
-x-ovh-tracer-id: 6516708662225093048
+x-ovh-tracer-id: 6516990136056234424
 X-VR-SPAMSTATE: OK
 X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTEGJ76nj+ZcUNpvX8/1g2p5+7+cJ4WBlfo9u7NAgx3pzmhj/Plk+WbteN9IHfP0PhxtMK69ZZcD7XtAP90oZyv7k+4lcsKNEvlios2+JDxzyVfNZMCBljwOS0yvJGXfz/ySrqLWpK/5H+5x2nZeUWsLOhsJuJqwZnncwVTe0+2EwR2QIsuXudTSWkSpQtw7jzerxYgWAdil15Fn6ji8PVzb+JFGGJ7xXuvqwoedDrj8bj/8hk1NUocnJYVvSez54e+uuF42LvKOeNu6BbzxBYZ/AbCmBJLX9Ss3frx8xdbdXT5tj93eKZpXf8Q2NQYz7Aq1ThAeGLczj2No+qI4E6T3J9W6ferpFXik6oVxAYz5sRR4Mx7ShCdCxMq9YDsB41cle9IxJDQ+c8cghi8Xj56mgdYiPHuTv3vF96pODuTJHcWA3gajcuUTa0L2lCt6vmsHM7q/m8z5pUxchrhsj20O4NIRXoQ1BrVcczH/ckFZkj6HHJ89YcVilYLTMvk0NgHfn4y56n4s6oMmzvTkqt53F28rpkKP+H80YTdrqSmXJOTcdbSAMPMXSAyacJXYNaHEBnltwHnOYZX2v2cCfRek3mQDvUPAXyKUMcr/E4uxmS1pdRZZiHz8fez5HDuNbWSzxBdrFrCUcxIIbVpATlSlrMSz0P9uc56OIMHA2Jbuaw
-DKIM-Signature: a=rsa-sha256; bh=mOMBxnRLTMM4tUfk389oWXXxmti+Mut1PW33+sMyVYs=; 
+X-VR-SPAMCAUSE: dmFkZTEto2/n9/fqQi/a47Aq9KAo+1M1PMHHly+Z7VPNYtddY/FdjEzCWzpm4BQwgkIj4rh72LKoRZxh1sfSBrx/r7a5ys03z0+8a4EnoOGwBUcgqohh3abCaUfsAOn7e70+6OzzDDnPWwZLq9rYeCVEBcJPN+k88WoVenefQ5iNbivzMKZuBDqWrJv2xTiIMeUu4zD0vAL1g09DUR96c9sRMrrag5WK4Xg0C7zeKL6pKWrf7Zq49X1IDEkz6mRWtNBwaJ09LiQRJmnSpQseklK+6vximmTnJEhFLKYCm5ShE/cQOXeMoI7Hf9pKX87vYisedO/IFIbmqpUp9aziHNfbsjD+pVSpi0GylEO4lJ04ijRxR+UcZiYb8dGh5zypwkgpZsKxxlF1Dn1lFjQa+ZfdTvjzG9IBXBuRyIBZjjH9SX6/Em3BC4nG4YEC1owg2oGu3GKH/0q6BvxK9e8+3Iov0vOc3wS20djoRcGtUZF3IajZBbgd4CZnBL5Fxb+XmRo+xEbVvgmVt5XHLPdpz6TjOxU1G2Y2c0xHnJEvzx5GZKq5EVY3+ZBAW90AdiKi/Ydbf6vWUUFXuktxsO0JwMgU8mmN1wzvWTiNLvFlHGYpasa1CafNhd1D9ZE6QmbahnJFPw5IfVp1PCCY9wT5jt9LUqSh1CsUoYl9dnX8rZ3Z4wV+/g
+DKIM-Signature: a=rsa-sha256; bh=Og1oRrreHIMepEq/06sCuClqKQRAWacCwmJc8yk4G9I=; 
  c=relaxed/relaxed; d=ovhcloud.com; h=From; s=mailout;
- t=1796037232; v=1; 
- b=dAOpw6K/ZoKzWPGXv3yWC9SKR6cAFE+kliABfJZoixB2RVq0M71BQeUTou5yS1F/438SmwkC
- OajqCVeFmORYzg+KCbMgE/ZUjFov+lCYIWCfqL6rP90/Kq8XZBL1Ub/XJ10cyaSElAJJqwH2fNH
- HrD54N2lEIq/zm/EwA+HhPzI=
-Received-SPF: pass client-ip=5.135.90.177;
- envelope-from=guillaume.vincke@ovhcloud.com; helo=2.mo508.mail-out.ovh.net
-X-Spam_score_int: -19
-X-Spam_score: -2.0
+ t=1796037233; v=1; 
+ b=sxUkc9C14ELlnV4dBeCjK60nBYti5lIsflfqe6anH6pDUdJ7I2i8QfXqaztH0EjheMCrrUYz
+ h5NuD4VlKtS2K8j6KAaVIi6BbgR1NXEKvDRZtzaP0uyVjxUAGaAprwL/ZCpulOHKvq10BPBG9Ty
+ gicnUbHQX0g3eCpaa6GZemwc=
+Received-SPF: pass client-ip=5.135.90.176;
+ envelope-from=guillaume.vincke@ovhcloud.com; helo=1.mo508.mail-out.ovh.net
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, MXG_EMAIL_FRAG=0.1,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -72,62 +77,127 @@ List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Reply-To: guillaume.vincke@ovhcloud.com
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-13.7 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MXG_EMAIL_FRAG,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-These changes follow the discussion on:
-https://patchew.org/QEMU/20261105164124.249395-1-guillaume.vincke@ovhcloud.com/#au4tsMuhKjq62dVB@redhat.com
-Even though Eric Blake suggested a query for NBD server state,
-considering the nbd-stale-connection test we are trying to make
-deterministic relies on qemu-nbd, which does not have QMP, this
-patchset adds a command to query the NBD client state.
+Check that running it on a nonexistent or non-nbd node fails. Also
+check each state reached when the server restarts.
 
-The created QMP command output lists the client internals. The
-connector field is used to give the NBD client connection thread
-details, i.e. when idle, running or when a channel is ready to be
-picked up. Other fields such as in-flight or negotiated size can easily
-be added at the top level while others like the connector's last error
-would be added into the connector one.
+Running x-qemu-io on a bare node would drain its temporary
+BlockBackend, which blocks until the request completes and hides
+connecting-wait. We force the I/O to go through a device to avoid this
+issue.
 
-Considering this command accesses the client's private state, it is
-implemented in block/nbd.c where BDRVNBDState is defined.
-
-v1: https://patchew.org/QEMU/20261109160609.1434289-1-guillaume.vincke@ovhcloud.com
-v2: https://patchew.org/QEMU/20261113140852.702959-1-guillaume.vincke@ovhcloud.com
-
-v1 -> v2:
-- patch 1: Connector is now always present, with an idle state. Read
-client and connector states under the same lock. Add the NBD state
-information to the QMP documentation. Fix documentation wording and
-version number.
-- patch 2: Simplify the connector lookup using the new QMP command
-output.
-
-v2 -> v3:
-- Break dependency on <20261105164124.249395-1-guillaume.vincke@ovhcloud.com>
-- patch 1: Add Markus Armbruster's Acked-by
-- patch 2: Replace the integration into an existing test with a new one
-  covering the command capabilities. nbd-stale-connection changes move
-  to its own v4 patchset.
-
-Guillaume Vincke (2):
-  nbd: Add an unstable query for the client state
-  iotests: Add coverage for x-debug-query-nbd-client QMP command
-
- qapi/block-core.json                          | 87 +++++++++++++++++++
- include/block/nbd.h                           |  9 ++
- block/nbd.c                                   | 57 ++++++++++++
- nbd/client-connection.c                       | 22 +++++
- tests/qemu-iotests/tests/nbd-client-query     | 73 ++++++++++++++++
- tests/qemu-iotests/tests/nbd-client-query.out | 13 +++
- 6 files changed, 261 insertions(+)
+Signed-off-by: Guillaume Vincke <guillaume.vincke@ovhcloud.com>
+---
+ tests/qemu-iotests/tests/nbd-client-query     | 73 +++++++++++++++++++
+ tests/qemu-iotests/tests/nbd-client-query.out | 13 ++++
+ 2 files changed, 86 insertions(+)
  create mode 100755 tests/qemu-iotests/tests/nbd-client-query
  create mode 100644 tests/qemu-iotests/tests/nbd-client-query.out
 
+diff --git a/tests/qemu-iotests/tests/nbd-client-query b/tests/qemu-iotests/tests/nbd-client-query
+new file mode 100755
+index 0000000000..bdd4d95d72
+--- /dev/null
++++ b/tests/qemu-iotests/tests/nbd-client-query
+@@ -0,0 +1,73 @@
++#!/usr/bin/env python3
++# group: rw auto quick
++#
++# Test the x-debug-query-nbd-client QMP command
++#
++# Copyright (C) 2026 OVHcloud
++#
++# SPDX-License-Identifier: GPL-2.0-or-later
++
++import time
++import iotests
++
++
++iotests.script_initialize(supported_fmts=['qcow2'])
++nbd_sock = iotests.file_path('nbd-sock', base_dir=iotests.sock_dir)
++disk = iotests.file_path('disk')
++iotests.qemu_img_create('-f', iotests.imgfmt, disk, '1M')
++node_name = 'nbd0'
++
++
++def wait_for_state(virtm, state, connector_state):
++    with iotests.Timeout(30, f"did not reach {state}/{connector_state}"):
++        while True:
++            resp = virtm.qmp('x-debug-query-nbd-client', node_name=node_name)
++            resp_st = resp['return']['state']
++            resp_conn_st = resp['return']['connector']['state']
++            if resp_st == state and resp_conn_st == connector_state:
++                break
++            time.sleep(0.1)
++        iotests.log(resp)
++
++
++with iotests.VM() as vm:
++    vm.add_device('virtio-scsi,id=scsi0')
++    vm.launch()
++
++    # error when the node does not exist
++    iotests.log(vm.qmp('x-debug-query-nbd-client', node_name=node_name))
++
++    # error when the node is not an nbd client
++    vm.cmd('blockdev-add', driver='null-co', node_name='null0')
++    iotests.log(vm.qmp('x-debug-query-nbd-client', node_name='null0'))
++
++    # start the server
++    with iotests.qemu_nbd_popen('-k', nbd_sock, '-f', iotests.imgfmt, disk):
++        # add a nbd node
++        vm.cmd('blockdev-add', {
++            'driver': 'nbd',
++            'node-name': 'nbd0',
++            'server': {'type': 'unix', 'path': nbd_sock},
++            'reconnect-delay': 2,
++        })
++        vm.cmd('device_add', driver='scsi-hd', drive='nbd0', id='dev0')
++        # the client is connected
++        iotests.log(vm.qmp('x-debug-query-nbd-client', node_name=node_name))
++
++    # server is down. An IO moves it to the connecting-wait state
++    iotests.log(
++        vm.qmp('x-qemu-io', qdev='dev0', command='aio_write -P 0x5a 0 64k'))
++    wait_for_state(vm, 'connecting-wait', 'running')
++
++    # when reconnect delay is reached, we get to connecting-nowait
++    wait_for_state(vm, 'connecting-nowait', 'running')
++
++    # restart the server
++    with iotests.qemu_nbd_popen('-k', nbd_sock, '-f', iotests.imgfmt, disk):
++        # the connector gets to the parked state
++        wait_for_state(vm, 'connecting-nowait', 'parked')
++
++        # new request is successful and the client is back in connected
++        iotests.log(
++            vm.qmp('x-qemu-io', qdev='dev0', command='write -P 0x5a 0 64k'))
++        iotests.log(vm.qmp('x-debug-query-nbd-client', node_name=node_name))
+diff --git a/tests/qemu-iotests/tests/nbd-client-query.out b/tests/qemu-iotests/tests/nbd-client-query.out
+new file mode 100644
+index 0000000000..188078676e
+--- /dev/null
++++ b/tests/qemu-iotests/tests/nbd-client-query.out
+@@ -0,0 +1,13 @@
++{"error": {"class": "GenericError", "desc": "Node 'nbd0' not found"}}
++{"error": {"class": "GenericError", "desc": "Node 'null0' is not an NBD client"}}
++Start NBD server
++{"return": {"connector": {"state": "idle"}, "state": "connected"}}
++Kill NBD server
++{"return": {}}
++{"return": {"connector": {"state": "running"}, "state": "connecting-wait"}}
++{"return": {"connector": {"state": "running"}, "state": "connecting-nowait"}}
++Start NBD server
++{"return": {"connector": {"state": "parked"}, "state": "connecting-nowait"}}
++{"return": {}}
++{"return": {"connector": {"state": "idle"}, "state": "connected"}}
++Kill NBD server
 -- 
 2.43.0
 
