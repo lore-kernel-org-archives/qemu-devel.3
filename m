@@ -1,101 +1,69 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E7FB606A32D
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 11:12:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0585606A31C
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 11:14:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=omi9FlSB
+	dkim=pass (1024-bit key, unprotected) header.d=ovhcloud.com header.i=@ovhcloud.com header.a=rsa-sha256 header.s=mailout header.b=CsU8g7Jy
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xXzJ1-0007iQ-1w; Mon, 30 Nov 2026 06:12:23 -0500
+	id 1xXzKq-0001S0-Cc; Mon, 30 Nov 2026 06:14:16 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <puranikyashaswinsharma@gmail.com>)
- id 1xXzIy-0007hF-71
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 06:12:21 -0500
-Received: from mail-dy1-x1333.google.com ([2607:f8b0:4864:20::1333])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <puranikyashaswinsharma@gmail.com>)
- id 1xXzIv-0000m2-LA
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 06:12:19 -0500
-Received: by mail-dy1-x1333.google.com with SMTP id
- 5a478bee46e88-386d1859e1cso4480038eec.0
- for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 03:12:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796037136; x=1796641936; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=MEi35LQC4twE0g5FfoM4emK7p6v6vbb7AlcZf0Uj57c=;
- b=omi9FlSBKusVQ2dxgWdsJ4jezYzShclrAhxUQnqv3Ay0LxdqC7TWK/H8s6t+LlbYlO
- NdOqf5EPZ3v0/Knjls1vxWUr3JHi+JPKZagUX+F7sFbLEMRQyp02WZrzh0j6N3fK1GTb
- Jz+zCg9ILVE9gTTkwhA3xqekOBqf5q1xaZL9BqRtQFSKzk4aYaKHhQRMxwl8CvPpoQWG
- gAD+nveDiMpYHD2vE9srkxF/JuDshrJSpU/Pjxl1WgRHnyE7WnxYD1UeJ7ExEmGaRwBB
- ZadtPRQWPJ6JchjKl7sLvw3INbxREfxcAsdht9jLD3UqVJirr5dlxkCy38sUda9nBpwT
- Xgsw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796037136; x=1796641936;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=MEi35LQC4twE0g5FfoM4emK7p6v6vbb7AlcZf0Uj57c=;
- b=YqgXU8zrFGPJ+cs4bT9JgURs1Ul/2+YZU4AFtm69iGENy84P2hUViydBGZfmusDEw5
- 6OKlIE+9EZby0CyCDz1LUFpTCKHPJLMK+UGbc80T4AtoQP7TOdLzayjAhkHrBIiwa8F+
- F5RhN5d8LDBGu5gaRFP6mFFi0VhWSnc7u4Gph+awCRaJVJDnvpKotFo+mtHOp5KOwD08
- e2ctdRRSUqJBLikoQISYEfrgK+Ni8FOirmsua7kezVBSBh/ps+qINuMuBHT0BmX6niAK
- Lq066shBp9ED3SG2vNZ1/63DAU5nGhm0b/ov4QNw7JFe9tA0baNxNF9XdYpxTk40N4y0
- B1bg==
-X-Gm-Message-State: APuU4Z93M4ZkuFmHD41MXx6BjDhshbZKOhZIZAfBtLpojP0z/LUA7/l+
- uA3ePrnS1S0VVzuRMTH3TqtdeLdkJwmZvIpYt1i9TS75KREv152VT1wxXgUS28QiA5M=
-X-Gm-Gg: AZFdTZfPON2O+7AiA+hmlPKobfF5cKIYIcspuDjVE1YmFm+cM5nNMqTnqgjqsiCGW63
- NzVZrmnUEdEWoqOWv1dN7uDX898Cvp9qhid1sH7n923gqNkD+gehwjx6+vlHhkCm80lqnw5EtBx
- n3RPBvrNxhmb41Q6bQH7JGj1hKTCfdn6/8TEzK61Y/XMidH1BTlWicCy4vI9u0G/xnfkCR5wOCL
- cTC0qSoTuACHCB4mqqYGFCxiOEkAb82HXxwagSZxZ0Bga+G6/hW1rCDYJ8/mDiaLtg2TVYdnMIG
- vgeYimZTgmP1v/DouHkvsiRErYMaaDl1nsEKYZ1svHZiGnQK6EAzNG5Qq2+r5lpaVU3tgb9wMoQ
- Dap1+9iwLzkixrzLcpq02/wO+KDlgFJPYS0DpEWEcn+u2/BhIik4ZkXgbcWHP5pIOjYVpUgBp50
- /PDvhU+XyXrhV2zaaUKDAfYQsYUOf2QYj8XesFQo/iI4uO5Uin9HzSWJElSGD6grOmSwumK5QEh
- kem6NAfwC8DUC2Q6aJK5+paN8FST/3pBCDvnmYj3oNAZSxnvtyYnPzpP+TlXJ+aLrrsYzwL8ws7
- D9hJwq36OsTiKl5AGxrZew1OLRw+Ii8B5gUrhdj9AMjPze4zbb8U6/bG8sKWFi2s/1Pc/753hzU
- ZciWgn8nfNuZtJxtbb5dB8jmej9JGvLmasttgBCuLzSPznGzD9Mo30jw2vtEayK/79X0FkDXozY
- QjO9rsbYbic6Cdgl3ANBt2WuBnaowgbXhK/h5FdiZQ7LLh1yIVdKI5h8+UaYL+ZK6PNW+J8P4Yi
- X+FzubROQ==
-X-Received: by 2002:a05:7301:fd07:b0:36d:be15:2dd6 with SMTP id
- 5a478bee46e88-38570844f7cmr31900652eec.11.1796037135654; 
- Mon, 30 Nov 2026 03:12:15 -0800 (PST)
-Received: from localhost.localdomain ([182.156.3.86])
- by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-386d605c894sm41886305eec.2.2026.11.30.03.12.10
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Mon, 30 Nov 2026 03:12:15 -0800 (PST)
-From: Yashaswin Sharma Puranik <puranikyashaswinsharma@gmail.com>
-To: qemu-devel@nongnu.org
-Cc: Pavel Pisa <pisa@cmp.felk.cvut.cz>,
- Francisco Iglesias <francisco.iglesias@amd.com>,
- Vikram Garhwal <vgarhw@gmail.com>, Jason Wang <jasowangio@gmail.com>,
- Jiri Novak <jnovak@fel.cvut.cz>,
- Jan Charvat <jancharvat.charvat@gmail.com>,
- Michal Lenc <michallenc7@gmail.com>, Ondrej Ille <ondrej.ille@gmail.com>,
- Fabiano Rosas <farosas@suse.de>, Laurent Vivier <lvivier@redhat.com>,
- Paolo Bonzini <pbonzini@redhat.com>
-Subject: [PATCH v3 2/2] tests/qtest: add a test for the CTU CAN FD PCI device
-Date: Mon, 30 Nov 2026 16:41:55 +0530
-Message-ID: <20261130111155.17021-3-puranikyashaswinsharma@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261130111155.17021-1-puranikyashaswinsharma@gmail.com>
-References: <20261130111155.17021-1-puranikyashaswinsharma@gmail.com>
+ (Exim 4.90_1) (envelope-from <guillaume.vincke@ovhcloud.com>)
+ id 1xXzKm-0001PB-Oz
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 06:14:13 -0500
+Received: from 2.mo508.mail-out.ovh.net ([5.135.90.177])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <guillaume.vincke@ovhcloud.com>)
+ id 1xXzKj-0001UL-AB
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 06:14:12 -0500
+Received: from DAGFR11EX3.OVH.local (unknown [10.110.0.169])
+ by mo508.mail-out.ovh.net (Postfix) with ESMTPS id 4jdLxX4r4pz7tGl;
+ Mon, 30 Nov 2026 11:13:52 +0000 (UTC)
+Received: from ovhcloud.com (109.190.254.61) by DAGFR11EX3.OVH.local
+ (172.16.2.113) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
+ 2026 12:13:47 +0100
+From: Guillaume Vincke <guillaume.vincke@ovhcloud.com>
+To: <qemu-devel@nongnu.org>
+CC: <qemu-block@nongnu.org>, Eric Blake <eblake@redhat.com>, Vladimir
+ Sementsov-Ogievskiy <vsementsov@yandex-team.ru>, Kevin Wolf
+ <kwolf@redhat.com>, Hanna Reitz <hreitz@redhat.com>, Markus Armbruster
+ <armbru@redhat.com>, Guillaume Vincke <guillaume.vincke@ovhcloud.com>
+Subject: [PATCH v3 1/2] nbd: Add an unstable query for the client state
+Date: Mon, 30 Nov 2026 12:13:26 +0100
+Message-ID: <20261130111327.178850-2-guillaume.vincke@ovhcloud.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261130111327.178850-1-guillaume.vincke@ovhcloud.com>
+References: <20261130111327.178850-1-guillaume.vincke@ovhcloud.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1333;
- envelope-from=puranikyashaswinsharma@gmail.com; helo=mail-dy1-x1333.google.com
-X-Spam_score_int: 12
-X-Spam_score: 1.2
-X-Spam_bar: +
-X-Spam_report: (1.2 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
- DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_SBL_CSS=3.335, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+Content-Type: text/plain
+X-ClientProxiedBy: CAS4.OVH.local (172.16.1.4) To DAGFR11EX3.OVH.local
+ (172.16.2.113)
+X-OVH-CORPLIMIT-SKIP: true
+x-ovh-tracer-id: 6516708662356820408
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: -100
+X-VR-SPAMCAUSE: dmFkZTEto2/n9/fqQi/a47Aq9KAo+1M1PMHHly+Z7VPNYtddY/FdjEzCWzpm4BQwgkIj4rh72LKoRZxh1sfSBrx/r7a5ys03z0+8a4EnoOGwBUcgqohh3abCaUfsAOn7e70+6OzzDDnPWwZLq9rYeCVEBcJPN+k88WoVenefQ5iNbivzMKZuBDqWrJv2xTiIMeUu4zD0vAL1g09DUR96c9sRMrrag5WK4Xg0C7zeKL6pKWrf7Zq49X1IDEkz6mRWtNBwaJ09LiQRJmnSpQseklK+6vximmTnJEhFLKYCm5ShE/cQOXeMoI7Hf9pKX87vYisedO/IFIbmqpUp9aziHNfbsjD+ZcbAtxWIRm1aJFnFuCMsSNMfe6DmMEFYeqCueVCRvuRn9FXjj4gzEQsqCgXF+LvcoxWqkZ94HvWAMXFwYvmOCHPeYY1JDe3B7B1nWfKRrWIajOJwxKiNvI6SQaRpQf85kVDvGujCNQ7TGoGwa0otdSwd3ZJtKISKWmdF++A4KhidgVeIrIi5x4ymqGxyYcV6nXsmM5h6KFyUiaw+zzPgn9hpWwvwk+45dr3eU4Y/gzpYZF09OyBZHkcU7LxO09juOPMpkAN/m73wiE5xxGKNMl4sIBQK3FCE2hG/HxECPIDyboBFwfsPCoCFq2oRDffKu6wU8UXpiujFLa/shgOfUw
+DKIM-Signature: a=rsa-sha256; bh=+Ty5HDgbS8cRyKMuF7nkPsleyanMv0PcYuznceFpUqc=; 
+ c=relaxed/relaxed; d=ovhcloud.com; h=From; s=mailout;
+ t=1796037232; v=1; 
+ b=CsU8g7Jyr+r2qVQoHmpBlnTpJPDwgrl67KbmQkveDIf7kXmh5Bw2Xgowsll6w231wgOR9Faq
+ 05DrvAUZbAC793GCw4ICtz4D4eF0q0o4mIr0GAmEFhB/2XEWJc2fnjZNFAkjJsvIZ5CzwUU7NR2
+ pEzbHQ9b0EG/HNUKaFScU+VE=
+Received-SPF: pass client-ip=5.135.90.177;
+ envelope-from=guillaume.vincke@ovhcloud.com; helo=2.mo508.mail-out.ovh.net
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -106,442 +74,269 @@ List-Post: <mailto:qemu-devel@nongnu.org>
 List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
+Reply-To: guillaume.vincke@ovhcloud.com
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-There is no qtest for the CTU CAN FD model yet. Add one that uses the
-two cores of one ctucan_pci device. Both cores are connected to the
-same can-bus object, so core 0 sends and core 1 receives, and no host
-CAN interface is needed. All register accesses are 32 bits wide.
+At the moment, NBD client internals cannot be accessed. Therefore,
+tests have to infer the client state from I/O results and wait with
+sleeps, which is racy.
 
-The first test sends one frame with an extended identifier and 8 data
-bytes and checks it on the receiving core. The other tests fill all
-four TXT buffers and make some of them Ready with one TX_COMMAND write,
-so that all of them are Ready when the core picks the first frame.
-They check the order in which the frames arrive:
+Add the x-debug-query-nbd-client QMP command that reports the state of
+the client's connection and of its connector. Other fields will be
+added when needed.
 
-  one Ready buffer with priority 0
-  four Ready buffers, all with priority 0
-  four Ready buffers with priorities 1, 4, 7 and 2
-  four Ready buffers with priorities 3, 7, 3 and 0
-
-The expected order follows the datasheet (section 2.9). The Ready
-buffer with the highest priority goes first. Of two buffers with equal
-priority, the one with the lower index goes first. A buffer with
-priority 0 is sent as well.
-
-The three tests with a priority 0 buffer pass only with the fix
-"hw/net/can/ctucan: send a Ready TXT buffer that has priority 0".
-
-Signed-off-by: Yashaswin Sharma Puranik <puranikyashaswinsharma@gmail.com>
+Signed-off-by: Guillaume Vincke <guillaume.vincke@ovhcloud.com>
+Acked-by: Markus Armbruster <armbru@redhat.com>
 ---
-v3: New patch.
+ qapi/block-core.json    | 87 +++++++++++++++++++++++++++++++++++++++++
+ include/block/nbd.h     |  9 +++++
+ block/nbd.c             | 57 +++++++++++++++++++++++++++
+ nbd/client-connection.c | 22 +++++++++++
+ 4 files changed, 175 insertions(+)
 
-Run on master 9751c6235807 with the x86_64 target:
-
-  without 1/2:  tx_rx_basic and tx_prio_order pass.
-                tx_prio0_single, tx_prio0_index_order and
-                tx_prio_order_with_prio0 fail. TX_FR_CTR reads 0, 0 and 3
-                where 1, 4 and 4 frames are Ready.
-  with 1/2:     all five tests pass.
-
- MAINTAINERS               |   1 +
- tests/qtest/ctucan-test.c | 354 ++++++++++++++++++++++++++++++++++++++
- tests/qtest/meson.build   |   1 +
- 3 files changed, 356 insertions(+)
- create mode 100644 tests/qtest/ctucan-test.c
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 9e001a8..4c3aa4f 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -3118,6 +3118,7 @@ F: net/can/*
- F: hw/net/can/*
- F: include/net/can_*.h
- F: docs/system/devices/can.rst
-+F: tests/qtest/ctucan-test.c
+diff --git a/qapi/block-core.json b/qapi/block-core.json
+index 23c5787d99..0aa3ced3fe 100644
+--- a/qapi/block-core.json
++++ b/qapi/block-core.json
+@@ -2217,6 +2217,93 @@
+   'features': [ 'unstable' ],
+   'allow-preconfig': true }
  
- OpenPIC interrupt controller
- M: Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>
-diff --git a/tests/qtest/ctucan-test.c b/tests/qtest/ctucan-test.c
-new file mode 100644
-index 0000000..c7e3915
---- /dev/null
-+++ b/tests/qtest/ctucan-test.c
-@@ -0,0 +1,354 @@
-+/*
-+ * QTest testcase for the CTU CAN FD PCI device (ctucan_pci)
-+ *
-+ * Both cores of the device are connected to one can-bus object, so core 0
-+ * sends and core 1 receives without a host CAN interface. The tests check
-+ * a plain transfer and the choice among several Ready TXT buffers: the
-+ * highest priority goes first, a buffer with priority 0 is sent as well,
-+ * and buffers of equal priority go out in the order of their index.
-+ *
-+ * Copyright (c) 2026 Yashaswin Sharma Puranik
-+ *     <puranikyashaswinsharma@gmail.com>
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
++##
++# @XDbgNbdClientState:
++#     An enumeration of NBD client states.
++#
++# @connecting-wait: No active connection.  Reached when the client
++#     hits an I/O error.  A request waits for the connection attempt
++#     to finish, while reconnect-delay has not expired.
++#
++# @connecting-nowait: No active connection.  Reached when
++#     reconnect-delay expires.  A request fails at once if no channel
++#     is ready.
++#
++# @connected: Client has a valid connection.  Reached when a request
++#     gets a channel from the connector.
++#
++# @quit: Client stopped and will never reconnect.  New requests
++#     fail.  A running attempt or a parked channel stays until the
++#     node is closed.  Reached on fatal error, teardown or yank.
++#
++# Since: 12.0
++##
++{ 'enum': 'XDbgNbdClientState',
++  'data': [ 'connecting-wait', 'connecting-nowait', 'connected', 'quit' ] }
 +
-+#include "qemu/osdep.h"
-+#include "qemu/bitops.h"
-+#include "libqtest.h"
-+#include "libqos/pci.h"
-+#include "libqos/pci-pc.h"
++##
++# @XDbgNbdClientConnectorState:
++#     An enumeration of NBD client connector states.
++#
++# @idle: No connection attempt running and no parked channel.  In
++#     'connecting-wait' or 'connecting-nowait', the next request
++#     starts an attempt.
++#
++# @running: Connection attempt is in progress.  A request waits or
++#     fails, as described in 'connecting-wait' and
++#     'connecting-nowait'.
++#
++# @parked: Connection was successful and channel is kept.  The next
++#     request takes the channel and the client goes to 'connected'.
++#
++# Since: 12.0
++##
++{ 'enum': 'XDbgNbdClientConnectorState',
++  'data': [ 'idle', 'running', 'parked' ] }
 +
-+/* The same guard as in hw/net/can/ctucan_core.h. */
-+#if !HOST_BIG_ENDIAN
-+#define __LITTLE_ENDIAN_BITFIELD 1
-+#endif
-+#include "hw/net/can/ctu_can_fd_frame.h"
-+#include "hw/net/can/ctu_can_fd_regs.h"
++##
++# @XDbgNbdClientConnector:
++#     The NBD connector information.
++#
++# @state: State of the connector.
++#
++# Since: 12.0
++##
++{ 'struct': 'XDbgNbdClientConnector',
++  'data': { 'state': 'XDbgNbdClientConnectorState' } }
 +
-+/*
-+ * The bus id must differ from the link names "canbus0" and "canbus1",
-+ * else QEMU cannot resolve the second link without ambiguity.
-+ */
-+#define CTUCAN_QEMU_ARGS        "-object can-bus,id=qcan0 "             \
-+                                "-device ctucan_pci,addr=04.0,"         \
-+                                "canbus0=qcan0,canbus1=qcan0"
++##
++# @XDbgNbdClient:
++#     The NBD connection state of the client and its connector.
++#
++# @state: The client state.
++#
++# @connector: The connector details.
++#
++# Since: 12.0
++##
++{ 'struct': 'XDbgNbdClient',
++  'data': { 'state': 'XDbgNbdClientState',
++            'connector': 'XDbgNbdClientConnector' } }
 +
-+/* Slot of the device and the BAR that holds the cores (ctucan_pci.c). */
-+#define CTUCAN_DEVFN            QPCI_DEVFN(4, 0)
-+#define CTUCAN_CORES_BAR        1
-+/* Distance between two cores inside that BAR (CTUCAN_PCI_BYTES_PER_CORE). */
-+#define CTUCAN_CORE_SPAN        0x4000
++##
++# @x-debug-query-nbd-client:
++#     Get the NBD client state.
++#
++# @node-name: node name of a block node using the nbd driver.
++#     Use `query-named-block-nodes` to list block nodes.
++#
++# Features:
++#
++# @unstable: This command is meant for debugging and testing.
++#
++# Since: 12.0
++##
++{ 'command': 'x-debug-query-nbd-client',
++  'data': { 'node-name': 'str' },
++  'returns': 'XDbgNbdClient',
++  'features': [ 'unstable' ] }
 +
-+#define CTUCAN_TX_CORE          0
-+#define CTUCAN_RX_CORE          1
+ ##
+ # @drive-mirror:
+ #     Start mirroring a block device's writes to a new destination.
+diff --git a/include/block/nbd.h b/include/block/nbd.h
+index ab40842da9..15ddec91ac 100644
+--- a/include/block/nbd.h
++++ b/include/block/nbd.h
+@@ -492,6 +492,15 @@ const char *nbd_mode_lookup(NBDMode mode);
+ /* nbd/client-connection.c */
+ void nbd_client_connection_enable_retry(NBDClientConnection *conn);
+ 
++typedef enum NBDClientConnectionThreadState {
++    NBD_CLIENT_CONNECTION_THREAD_IDLE,
++    NBD_CLIENT_CONNECTION_THREAD_RUNNING,
++    NBD_CLIENT_CONNECTION_THREAD_PARKED,
++} NBDClientConnectionThreadState;
 +
-+#define CTUCAN_TXBUF_NUM        4
-+#define CTUCAN_TXBUF_SPAN       (CTU_CAN_FD_TXTB2_DATA_1 - \
-+                                 CTU_CAN_FD_TXTB1_DATA_1)
++NBDClientConnectionThreadState
++nbd_client_connection_get_thread_state(NBDClientConnection *conn);
 +
-+/* The frame sent from TXT buffer n has the standard identifier ID_BASE + n. */
-+#define CTUCAN_ID_BASE          0x100
-+
-+/* RWCNT does not count FRAME_FORM_W: identifier and two timestamps. */
-+#define CTUCAN_EMPTY_FRAME_RWCNT 3
-+
-+typedef struct CtuCanTest {
-+    QTestState *qts;
-+    QPCIBus *pcibus;
-+    QPCIDevice *dev;
-+    QPCIBar bar;
-+} CtuCanTest;
-+
-+static uint32_t ctucan_read(CtuCanTest *t, int core, uint32_t reg)
+ NBDClientConnection *nbd_client_connection_new(const SocketAddress *saddr,
+                                                bool do_negotiation,
+                                                const char *export_name,
+diff --git a/block/nbd.c b/block/nbd.c
+index fb4295bb23..93d84e2a47 100644
+--- a/block/nbd.c
++++ b/block/nbd.c
+@@ -35,9 +35,11 @@
+ #include "qemu/cutils.h"
+ #include "qemu/main-loop.h"
+ 
++#include "qapi/qapi-commands-block-core.h"
+ #include "qapi/qapi-visit-sockets.h"
+ #include "qobject/qstring.h"
+ #include "qapi/clone-visitor.h"
++#include "qapi/error.h"
+ 
+ #include "block/qdict.h"
+ #include "block/nbd.h"
+@@ -2305,6 +2307,61 @@ static BlockDriver bdrv_nbd_unix = {
+     .bdrv_detach_aio_context    = nbd_detach_aio_context,
+ };
+ 
++XDbgNbdClient *qmp_x_debug_query_nbd_client(const char *node_name,
++                                            Error **errp)
 +{
-+    return qpci_io_readl(t->dev, t->bar, core * CTUCAN_CORE_SPAN + reg);
-+}
++    BlockDriverState *bs;
++    BDRVNBDState *s;
++    XDbgNbdClient *info;
 +
-+static void ctucan_write(CtuCanTest *t, int core, uint32_t reg, uint32_t val)
-+{
-+    qpci_io_writel(t->dev, t->bar, core * CTUCAN_CORE_SPAN + reg, val);
-+}
++    bs = bdrv_find_node(node_name);
++    if (!bs) {
++        error_setg(errp, "Node '%s' not found", node_name);
++        return NULL;
++    }
 +
-+static void ctucan_enable_core(CtuCanTest *t, int core)
-+{
-+    union ctu_can_fd_mode_settings mode;
++    if (bs->drv != &bdrv_nbd &&
++        bs->drv != &bdrv_nbd_tcp &&
++        bs->drv != &bdrv_nbd_unix) {
++        error_setg(errp, "Node '%s' is not an NBD client", node_name);
++        return NULL;
++    }
 +
-+    /* A core that is not enabled drops every frame from the bus. */
-+    mode.u32 = 0;
-+    mode.s.fde = 1;
-+    mode.s.ena = 1;
-+    ctucan_write(t, core, CTU_CAN_FD_MODE, mode.u32);
-+}
-+
-+static void ctucan_start(CtuCanTest *t)
-+{
-+    union ctu_can_fd_device_id_version idver;
-+
-+    t->qts = qtest_init(CTUCAN_QEMU_ARGS);
-+    t->pcibus = qpci_new_pc(t->qts, NULL);
-+    t->dev = qpci_device_find(t->pcibus, CTUCAN_DEVFN);
-+    g_assert_nonnull(t->dev);
-+    qpci_device_enable(t->dev);
-+    t->bar = qpci_iomap(t->dev, CTUCAN_CORES_BAR, NULL);
-+
-+    idver.u32 = ctucan_read(t, CTUCAN_TX_CORE, CTU_CAN_FD_DEVICE_ID);
-+    g_assert_cmphex(idver.s.device_id, ==, CTU_CAN_FD_ID);
-+
-+    ctucan_enable_core(t, CTUCAN_TX_CORE);
-+    ctucan_enable_core(t, CTUCAN_RX_CORE);
-+}
-+
-+static void ctucan_stop(CtuCanTest *t)
-+{
-+    g_free(t->dev);
-+    qpci_free_pc(t->pcibus);
-+    qtest_quit(t->qts);
-+}
-+
-+static uint32_t ctucan_txbuf_base(unsigned buf)
-+{
-+    return CTU_CAN_FD_TXTB1_DATA_1 + buf * CTUCAN_TXBUF_SPAN;
-+}
-+
-+/* Write an empty standard frame with identifier ID_BASE + buf into a buffer. */
-+static void ctucan_fill_txbuf(CtuCanTest *t, unsigned buf)
-+{
-+    union ctu_can_fd_frame_form_w form;
-+    union ctu_can_fd_identifier_w ident;
-+    uint32_t base = ctucan_txbuf_base(buf);
-+
-+    form.u32 = 0;
-+    form.s.dlc = 0;
-+    form.s.rwcnt = CTUCAN_EMPTY_FRAME_RWCNT;
-+    ident.u32 = 0;
-+    ident.s.identifier_base = CTUCAN_ID_BASE + buf;
-+
-+    ctucan_write(t, CTUCAN_TX_CORE, base + CTU_CAN_FD_FRAME_FORM_W, form.u32);
-+    ctucan_write(t, CTUCAN_TX_CORE, base + CTU_CAN_FD_IDENTIFIER_W,
-+                 ident.u32);
-+}
-+
-+/* prio[n] is the priority of TXT buffer n (TXTnP, a higher value wins). */
-+static void ctucan_set_priorities(CtuCanTest *t, const unsigned *prio)
-+{
-+    union ctu_can_fd_tx_priority p;
-+
-+    p.u32 = 0;
-+    p.s.txt1p = prio[0];
-+    p.s.txt2p = prio[1];
-+    p.s.txt3p = prio[2];
-+    p.s.txt4p = prio[3];
-+    ctucan_write(t, CTUCAN_TX_CORE, CTU_CAN_FD_TX_PRIORITY, p.u32);
-+}
-+
-+/*
-+ * Set the buffers in "mask" (bit n is buffer n) to Ready with one write,
-+ * so that all of them are Ready when the core picks the first one.
-+ * The model sends all Ready buffers inside that write.
-+ */
-+static void ctucan_make_ready(CtuCanTest *t, unsigned mask)
-+{
-+    union ctu_can_fd_tx_command cmd;
-+    union ctu_can_fd_tx_command first;
-+    unsigned i;
-+
-+    cmd.u32 = 0;
-+    cmd.s.txcr = 1;
-+    first.u32 = 0;
-+    first.s.txb1 = 1;
-+    for (i = 0; i < CTUCAN_TXBUF_NUM; i++) {
-+        if (mask & (1u << i)) {
-+            cmd.u32 |= first.u32 << i;
++    s = bs->opaque;
++    info = g_new0(XDbgNbdClient, 1);
++    WITH_QEMU_LOCK_GUARD(&s->requests_lock) {
++        switch (s->state) {
++        case NBD_CLIENT_CONNECTING_WAIT:
++            info->state = XDBG_NBD_CLIENT_STATE_CONNECTING_WAIT;
++            break;
++        case NBD_CLIENT_CONNECTING_NOWAIT:
++            info->state = XDBG_NBD_CLIENT_STATE_CONNECTING_NOWAIT;
++            break;
++        case NBD_CLIENT_CONNECTED:
++            info->state = XDBG_NBD_CLIENT_STATE_CONNECTED;
++            break;
++        case NBD_CLIENT_QUIT:
++            info->state = XDBG_NBD_CLIENT_STATE_QUIT;
++            break;
 +        }
-+    }
-+    ctucan_write(t, CTUCAN_TX_CORE, CTU_CAN_FD_TX_COMMAND, cmd.u32);
-+}
 +
-+/* The four bits of buffer n in TX_STATUS (TX1S to TX4S). */
-+static unsigned ctucan_txbuf_state(CtuCanTest *t, unsigned buf)
-+{
-+    uint32_t status = ctucan_read(t, CTUCAN_TX_CORE, CTU_CAN_FD_TX_STATUS);
-+
-+    return extract32(status, buf * 4, 4);
-+}
-+
-+static unsigned ctucan_rx_frame_count(CtuCanTest *t)
-+{
-+    union ctu_can_fd_rx_status_rx_settings rx;
-+
-+    rx.u32 = ctucan_read(t, CTUCAN_RX_CORE, CTU_CAN_FD_RX_STATUS);
-+    return rx.s.rxfrc;
-+}
-+
-+/* Take one empty frame out of the RX FIFO of core 1, return its id. */
-+static unsigned ctucan_pop_empty_frame(CtuCanTest *t)
-+{
-+    union ctu_can_fd_frame_form_w form;
-+    union ctu_can_fd_identifier_w ident;
-+    unsigned i;
-+
-+    form.u32 = ctucan_read(t, CTUCAN_RX_CORE, CTU_CAN_FD_RX_DATA);
-+    ident.u32 = ctucan_read(t, CTUCAN_RX_CORE, CTU_CAN_FD_RX_DATA);
-+    g_assert_cmpuint(form.s.dlc, ==, 0);
-+    g_assert_cmpuint(form.s.rwcnt, ==, CTUCAN_EMPTY_FRAME_RWCNT);
-+    g_assert_cmpuint(form.s.ide, ==, 0);
-+
-+    /* The rest of the frame: the two timestamp words. */
-+    for (i = 0; i < form.s.rwcnt - 1; i++) {
-+        ctucan_read(t, CTUCAN_RX_CORE, CTU_CAN_FD_RX_DATA);
-+    }
-+    return ident.s.identifier_base;
-+}
-+
-+/*
-+ * Fill all four TXT buffers, set their priorities, make the buffers in
-+ * "mask" Ready at once, and check that core 1 received exactly "count"
-+ * frames from the buffers listed in "order", in that order.
-+ */
-+static void ctucan_test_order(const unsigned *prio, unsigned mask,
-+                              const unsigned *order, unsigned count)
-+{
-+    CtuCanTest t;
-+    unsigned i;
-+
-+    ctucan_start(&t);
-+    for (i = 0; i < CTUCAN_TXBUF_NUM; i++) {
-+        ctucan_fill_txbuf(&t, i);
-+    }
-+    ctucan_set_priorities(&t, prio);
-+    ctucan_make_ready(&t, mask);
-+
-+    /* Every Ready buffer was sent and is now TX OK. */
-+    g_assert_cmpuint(ctucan_read(&t, CTUCAN_TX_CORE, CTU_CAN_FD_TX_FR_CTR),
-+                     ==, count);
-+    for (i = 0; i < CTUCAN_TXBUF_NUM; i++) {
-+        if (mask & (1u << i)) {
-+            g_assert_cmpuint(ctucan_txbuf_state(&t, i), ==, TXT_TOK);
++        info->connector = g_new0(XDbgNbdClientConnector, 1);
++        switch (nbd_client_connection_get_thread_state(s->conn)) {
++        case NBD_CLIENT_CONNECTION_THREAD_IDLE:
++            info->connector->state = XDBG_NBD_CLIENT_CONNECTOR_STATE_IDLE;
++            break;
++        case NBD_CLIENT_CONNECTION_THREAD_RUNNING:
++            info->connector->state = XDBG_NBD_CLIENT_CONNECTOR_STATE_RUNNING;
++            break;
++        case NBD_CLIENT_CONNECTION_THREAD_PARKED:
++            info->connector->state = XDBG_NBD_CLIENT_CONNECTOR_STATE_PARKED;
++            break;
 +        }
 +    }
 +
-+    g_assert_cmpuint(ctucan_rx_frame_count(&t), ==, count);
-+    g_assert_cmpuint(ctucan_read(&t, CTUCAN_RX_CORE, CTU_CAN_FD_RX_FR_CTR),
-+                     ==, count);
-+    for (i = 0; i < count; i++) {
-+        g_assert_cmphex(ctucan_pop_empty_frame(&t), ==,
-+                        CTUCAN_ID_BASE + order[i]);
++    return info;
++}
++
+ static void bdrv_nbd_init(void)
+ {
+     bdrv_register(&bdrv_nbd);
+diff --git a/nbd/client-connection.c b/nbd/client-connection.c
+index 6a4f080717..580ebe160b 100644
+--- a/nbd/client-connection.c
++++ b/nbd/client-connection.c
+@@ -42,6 +42,10 @@ struct NBDClientConnection {
+     bool do_negotiation;
+     bool do_retry;
+ 
++    /*
++     * @mutex is taken under BDRVNBDState.requests_lock. Calling back into the
++     * block driver with it held is unsafe.
++     */
+     QemuMutex mutex;
+ 
+     NBDExportInfo updated_info;
+@@ -78,6 +82,24 @@ void nbd_client_connection_enable_retry(NBDClientConnection *conn)
+     conn->do_retry = true;
+ }
+ 
++NBDClientConnectionThreadState
++nbd_client_connection_get_thread_state(NBDClientConnection *conn)
++{
++    NBDClientConnectionThreadState ret;
++
++    WITH_QEMU_LOCK_GUARD(&conn->mutex) {
++        if (conn->running) {
++            ret = NBD_CLIENT_CONNECTION_THREAD_RUNNING;
++        } else if (conn->sioc) {
++            ret = NBD_CLIENT_CONNECTION_THREAD_PARKED;
++        } else {
++            ret = NBD_CLIENT_CONNECTION_THREAD_IDLE;
++        }
 +    }
-+    g_assert_cmpuint(ctucan_rx_frame_count(&t), ==, 0);
 +
-+    ctucan_stop(&t);
++    return ret;
 +}
 +
-+/* One frame with an extended identifier and 8 data bytes, core 0 to 1. */
-+static void test_tx_rx_basic(void)
-+{
-+    const unsigned prio[] = { 1, 0, 0, 0 };
-+    const uint32_t data[] = { 0x44332211, 0x88776655 };
-+    union ctu_can_fd_frame_form_w form;
-+    union ctu_can_fd_identifier_w ident;
-+    uint32_t base = ctucan_txbuf_base(0);
-+    CtuCanTest t;
-+    unsigned i;
-+
-+    ctucan_start(&t);
-+
-+    form.u32 = 0;
-+    form.s.dlc = 8;
-+    form.s.ide = 1;
-+    form.s.rwcnt = 5;
-+    ident.u32 = 0;
-+    ident.s.identifier_base = 0x123;
-+    ident.s.identifier_ext = 0x2345;
-+    ctucan_write(&t, CTUCAN_TX_CORE, base + CTU_CAN_FD_FRAME_FORM_W,
-+                 form.u32);
-+    ctucan_write(&t, CTUCAN_TX_CORE, base + CTU_CAN_FD_IDENTIFIER_W,
-+                 ident.u32);
-+    for (i = 0; i < ARRAY_SIZE(data); i++) {
-+        ctucan_write(&t, CTUCAN_TX_CORE,
-+                     base + CTU_CAN_FD_DATA_1_4_W + i * 4, data[i]);
-+    }
-+
-+    /* TXT1P = 1 is the reset value given in the datasheet. */
-+    ctucan_set_priorities(&t, prio);
-+    ctucan_make_ready(&t, 1u << 0);
-+
-+    g_assert_cmpuint(ctucan_read(&t, CTUCAN_TX_CORE, CTU_CAN_FD_TX_FR_CTR),
-+                     ==, 1);
-+    g_assert_cmpuint(ctucan_txbuf_state(&t, 0), ==, TXT_TOK);
-+    g_assert_cmpuint(ctucan_rx_frame_count(&t), ==, 1);
-+
-+    form.u32 = ctucan_read(&t, CTUCAN_RX_CORE, CTU_CAN_FD_RX_DATA);
-+    g_assert_cmpuint(form.s.dlc, ==, 8);
-+    g_assert_cmpuint(form.s.ide, ==, 1);
-+    g_assert_cmpuint(form.s.fdf, ==, 0);
-+    g_assert_cmpuint(form.s.rwcnt, ==, 5);
-+    ident.u32 = ctucan_read(&t, CTUCAN_RX_CORE, CTU_CAN_FD_RX_DATA);
-+    g_assert_cmphex(ident.s.identifier_base, ==, 0x123);
-+    g_assert_cmphex(ident.s.identifier_ext, ==, 0x2345);
-+
-+    /* Skip the two timestamp words, then compare the data. */
-+    ctucan_read(&t, CTUCAN_RX_CORE, CTU_CAN_FD_RX_DATA);
-+    ctucan_read(&t, CTUCAN_RX_CORE, CTU_CAN_FD_RX_DATA);
-+    for (i = 0; i < ARRAY_SIZE(data); i++) {
-+        g_assert_cmphex(ctucan_read(&t, CTUCAN_RX_CORE, CTU_CAN_FD_RX_DATA),
-+                        ==, data[i]);
-+    }
-+    g_assert_cmpuint(ctucan_rx_frame_count(&t), ==, 0);
-+
-+    ctucan_stop(&t);
-+}
-+
-+/* One Ready buffer with priority 0 is sent. */
-+static void test_prio0_single(void)
-+{
-+    const unsigned prio[] = { 0, 0, 0, 0 };
-+    const unsigned order[] = { 1 };
-+
-+    ctucan_test_order(prio, 1u << 1, order, ARRAY_SIZE(order));
-+}
-+
-+/* All four buffers Ready with priority 0: they go in the order of index. */
-+static void test_prio0_index_order(void)
-+{
-+    const unsigned prio[] = { 0, 0, 0, 0 };
-+    const unsigned order[] = { 0, 1, 2, 3 };
-+
-+    ctucan_test_order(prio, 0xf, order, ARRAY_SIZE(order));
-+}
-+
-+/* All four buffers Ready with different priorities: the highest first. */
-+static void test_prio_order(void)
-+{
-+    const unsigned prio[] = { 1, 4, 7, 2 };
-+    const unsigned order[] = { 2, 1, 3, 0 };
-+
-+    ctucan_test_order(prio, 0xf, order, ARRAY_SIZE(order));
-+}
-+
-+/*
-+ * All four buffers Ready with priorities 3, 7, 3 and 0: the 7 goes first,
-+ * then the two buffers with priority 3 by index, then the 0.
-+ */
-+static void test_prio_order_with_prio0(void)
-+{
-+    const unsigned prio[] = { 3, 7, 3, 0 };
-+    const unsigned order[] = { 1, 0, 2, 3 };
-+
-+    ctucan_test_order(prio, 0xf, order, ARRAY_SIZE(order));
-+}
-+
-+int main(int argc, char **argv)
-+{
-+    g_test_init(&argc, &argv, NULL);
-+
-+    qtest_add_func("/net/ctucan/tx_rx_basic", test_tx_rx_basic);
-+    qtest_add_func("/net/ctucan/tx_prio0_single", test_prio0_single);
-+    qtest_add_func("/net/ctucan/tx_prio0_index_order",
-+                   test_prio0_index_order);
-+    qtest_add_func("/net/ctucan/tx_prio_order", test_prio_order);
-+    qtest_add_func("/net/ctucan/tx_prio_order_with_prio0",
-+                   test_prio_order_with_prio0);
-+
-+    return g_test_run();
-+}
-diff --git a/tests/qtest/meson.build b/tests/qtest/meson.build
-index 6e2938d..5089341 100644
---- a/tests/qtest/meson.build
-+++ b/tests/qtest/meson.build
-@@ -96,6 +96,7 @@ qtests_i386 = \
-   (config_all_devices.has_key('CONFIG_TPM_TIS_ISA') ? ['tpm-tis-test'] : []) +              \
-   (config_all_devices.has_key('CONFIG_TPM_TIS_ISA') ? ['tpm-tis-swtpm-test'] : []) +        \
-   (config_all_devices.has_key('CONFIG_RTL8139_PCI') ? ['rtl8139-test'] : []) +              \
-+  (config_all_devices.has_key('CONFIG_CAN_CTUCANFD_PCI') ? ['ctucan-test'] : []) +          \
-   (config_all_devices.has_key('CONFIG_E1000E_PCI_EXPRESS') ? ['fuzz-e1000e-test'] : []) +   \
-   (config_all_devices.has_key('CONFIG_MEGASAS_SCSI_PCI') ? ['fuzz-megasas-test'] : []) +    \
-   (config_all_devices.has_key('CONFIG_LSI_SCSI_PCI') ? ['fuzz-lsi53c895a-test'] : []) +     \
+ NBDClientConnection *nbd_client_connection_new(const SocketAddress *saddr,
+                                                bool do_negotiation,
+                                                const char *export_name,
 -- 
-2.56.1
+2.43.0
 
 
