@@ -1,102 +1,97 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 159B1606A320
-	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 14:31:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD4C4606A338
+	for <qemu-devel@archiver.kernel.org>; Mon, 30 Nov 2026 14:33:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VgwwOjea
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EBrRhKQB
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xY2Ox-0003lc-UG; Mon, 30 Nov 2026 09:30:43 -0500
+	id 1xY2RN-0005J8-Mx; Mon, 30 Nov 2026 09:33:13 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <puranikyashaswinsharma@gmail.com>)
- id 1xY2Ot-0003kb-66
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 09:30:40 -0500
-Received: from mail-dy1-x1336.google.com ([2607:f8b0:4864:20::1336])
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xY2RF-0005C0-CB
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 09:33:06 -0500
+Received: from mail-pf1-x432.google.com ([2607:f8b0:4864:20::432])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <puranikyashaswinsharma@gmail.com>)
- id 1xY2Ok-0003dw-Nl
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 09:30:35 -0500
-Received: by mail-dy1-x1336.google.com with SMTP id
- 5a478bee46e88-386ab9ab619so15651438eec.1
- for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 06:30:30 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xY2R6-0006d8-Am
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 09:33:05 -0500
+Received: by mail-pf1-x432.google.com with SMTP id
+ d2e1a72fcca58-8c6c06b3321so8360349b3a.3
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 06:32:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796049029; x=1796653829; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ d=gmail.com; s=20260707; t=1796049175; x=1796653975; darn=nongnu.org;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=FvZhjfwW6YVdoVH22/Sib8yLYTtJbwwHgf6S/0jO5fQ=;
- b=VgwwOjealyf+8dR0+AdzLq5J+aQtUykQGbJjDosAopSxX58DyF0p2A3iY5y3wWmQ87
- jzSJOZx2UKYlLC5w6QHiVWovhVhBpM7bflHN7yId2ikrWwmtNQsM+sDQwynmJ1JEitUm
- l6/4qUazdiEHoDpIXO7lOXpTFA1EsISWFdftbisphU2EEn9ZPwcGlxERTX8/gHjX0Q7F
- DGMTef+iT+PRi+i4YFSGgM4OlMoK7zrchnOqzenlNc8vgiNax3ZQ4JRxcwPtgf5m8fTO
- E2GTaNJWBMUQFOu3k9ODL3HoD26MJ2NhYgViNH7mxHDUATX+x0CQAZrGJrjz87C42ZOP
- Ry5A==
+ bh=xD9/J+pA/ohIWFVbIJlBgDJ2kLUh3CKjGFh+NqRLT7o=;
+ b=EBrRhKQBfLASvCxQYoTCOVFH6CR63CHD0MFLsJnBwhXI0B3BRvkzNJ+93iSPO6RDPm
+ Bmh1vx3Qftz0+2WvQKX2qedI5/c2sPa8gTKzOrX7B4GF8xwCcM20XPAnPCGtdm0bIY98
+ jBnmfVjW8NNqPx6oH8cRrdh7SAPVfQJayBUCAXgk0tGkuu4u6LD7eRLMdLSVhtJhhTr+
+ tEfM6iZc0EC1XFePT9UsW9Ov7rH3TmDiYDvpvUyuV7kgJobz/dTgEy5L58M0uAFCT8/6
+ MRFbNTMs2Xq5pe1w+9J978WEvihNba28LaF5M3n3Y20H665Xj4j8x9Ndbi9IJMKlghHf
+ aRBg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796049029; x=1796653829;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=FvZhjfwW6YVdoVH22/Sib8yLYTtJbwwHgf6S/0jO5fQ=;
- b=omBXMNCfvFELSrOLhNOiZRQZqbD5luWSL80vf13nRPOuQUlHVJpknOGeDdIW03qP/X
- ZfON3oHLomfYvYjGLCDS3FEr/Yvbq0+5025FtrhP7Lfs7KckuBfPhVFiYWG3hUOg0lHQ
- d9wbDBj3keyD+0yqCaserImvqEwUBb4KPT+cxdIPKVKeFriV5lYaNrYRDGypNVDoSbl6
- wzEZDlmW/QsQbckjzU6MW0ojiBqOCPn2lTMMdHTLhLGDcaL5qArMuNNJqZ6ozyqVNIpZ
- M1oDc15RiuOoS+AHAF3kaHANzCPWHExjaEpeK1cGDN13AmLy1ovfRav8/w8ka8qAhByL
- Gd/w==
-X-Gm-Message-State: APuU4Z/nfdJ0hcEVd7Fal2NjPFKtcfEcZqS1aXYjLWSXQr6+odpXycPw
- vcK08NL0o6dh8Mmwf1nEObyPkhrNQDeeDsVSdRLoykHHjLVbTOzAyTbTm6zpPTuPd4Q=
-X-Gm-Gg: AZFdTZchgCuptSSMWBfdAwiHrd4ntGWbVklS1KBHxEAN5Kv44cUmS2KgCxVCcPHcroC
- jCyim+X0LMZ8ThEGuaAEXr0WIBwqE7++b0FyRFLYHmM4Aa2kCj4xxbJMWjKcuX3CEqq8/3mAUqq
- N+8Dj1UHKemkXVuc/m4+K2aayc4dR9qM9552kURhIm3Roch5T3+gz7cLdwLqZj0Bk/n8ah4kzdO
- Z2YTtz13UXmFKBC7SqYziY77Eo2PbSq40ph1yltXUDGJlIxuVJ+Lp4dWXHNgZeNKMzoUwQQjwba
- OPSAIPQkO8IUF59eM6dnLtw95sNJ8gm1ICCDjG+CRXAlpROalmFn60j2kHVxI1iV+aGwGyZWyNz
- Vjp2gxfOgSItbmaeXAFCs89LEz6Jizisxh6JdtDtgdAKbddb0ejtB/GmZfCFRxv4V+vBnZiIe57
- XHF2jBIGREvTtHKEvBiotRB3S2eUvyXvodInCJUKqwUid/S9tgKX/WMOvTqxej36WWqPglacOX6
- JkB6PHAB2wmZXa1wfVaxHLdD93QKd9b/RXulLfTO9ySedONAxzwgGFeJgX0L4QSThWVELF5U7WN
- 5fUbpeqwKSvcRKAUJgKUbbZcnu7KF6yBErOMdmcdbNuymqF23XSbiqwLBbgjZ5BoLw0H7HU2JQ8
- DuPj8PwS+8aJBnqOfxBYafcMHBQ6Gymf5jZOAER4LInaLayUbS7YSETHRC3kO8z5L2MnMCqonD4
- S8hpiNJJCIhBexGJw1Gw5PjfJNUXJTjTE1FCku5nrRiFuribKZMjh3RNIFDLbh0FNdVyu6zLBFb
- mKigB5S
-X-Received: by 2002:a05:7301:391c:b0:384:df31:69fd with SMTP id
- 5a478bee46e88-3856fb6a672mr37700909eec.14.1796049028461; 
- Mon, 30 Nov 2026 06:30:28 -0800 (PST)
-Received: from localhost.localdomain ([182.156.3.86])
+ d=1e100.net; s=20260707; t=1796049175; x=1796653975;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=xD9/J+pA/ohIWFVbIJlBgDJ2kLUh3CKjGFh+NqRLT7o=;
+ b=bZRR4zU1nsHZ+IcuKsBOGW0GjiQll536gxPPzYOGz0ooj3JZYYFXRA6StEYjpsEbUk
+ pL+9tegmzuswnrTvNGSnuRjOH2e3vA1X4omiXoF94dCSSrxXbLb/J33BmS+pf9xTnJ14
+ SIDQdEn+1CtvXdSzllmpmbGFhfuNpdFmKMosX+ncv0z/rHH7PHtUFebbCCNKcQhm6urG
+ /lNG7TLc6gIEGH1LKgrA8p0p+epu627ejdlpXSGzdllWjfCcnTGssAlxg6i5l/GByfuL
+ R3e0yQlHyGP0qN5JeiSpkNP5etGPNuYuuQUkyVU3e6rKigt7foD77Bd3CoqbI68ajdxs
+ KltA==
+X-Gm-Message-State: APuU4Z/IMXIaPJvPUiYjo2iMVQGYUEVx8im/T5jqpFPZpfimHTB+RsEf
+ hAxLdcxkU9L5zXQmWqX+MHbEYBjNUw6FWy0JJl4GrZ2xzIdhFyPtjts34ECYY0HS
+X-Gm-Gg: AZFdTZcKfm0T78Hp2/a6nrjMx+dtKis5jEae5SDnI8tv/vT61CvRWA9MVuPkS+G2Xds
+ rTtUBYhj/fnoycMChyRF4JVuS9xBRAzhdFysdDC3/N9EIhEUCBic97tvmokG3QGOSPs3hrEd92b
+ iN2kIvZ/HipcNdsTIDIPwNAI/uMdBBc9ErFUwxQivJAkpN6knrygzu4/gTNcmo03VPvb/znABqp
+ 2xdwsASeGrZ6RTpqXLHxRzh1LkRrI5cIerDEijO+LXjee2EllHybDnbbM+9wnrqE3sQC4EiHW5q
+ Plw/aVAy/6MKXyTgjt7gCQBtygaxKt9s37p6PublKPiaa7N0CP91VghzZ7cUitUP1EOR80krMfw
+ Fzf45U68QNF0zuG70hLI9i6kVt0YIEQnY+1q1GIt3Oa3sSweV87XRxOnMa7laeSHKxhJEOzo/1l
+ O6GY7fiS8f+BMXLPxzoOQ4G0TJMEl7PSWr6qMeqz2GdPmQdK2/BT0VYS2+qkr90DYdAsrPleV6m
+ tPCZ6xvKcH6a6XnLdG/+wPnd0Q0Tw3ZvB3nbYbbbwXSRJ5Iupur4rY4FAvTVrrtnkgSlJOVtYDc
+ 9SqKzpkz4i3kcV5UI88yCQkP4pcc3JU7YnycPOKfSQtnlkQB2tnbD1sn+ATXLb797CZvadyAXH0
+ EyTt0WJSUdHHL10fsd8jcHHngH/vgxc6y0P34WMNKwsEXN54hUZO6
+X-Received: by 2002:a05:6a00:1483:b0:89d:7d72:3433 with SMTP id
+ d2e1a72fcca58-8c87c388447mr33519944b3a.21.1796049174715; 
+ Mon, 30 Nov 2026 06:32:54 -0800 (PST)
+Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
+ [2605:bc80:3010:104:21e:67ff:fefd:7034])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-385666e7fc3sm89114353eec.8.2026.11.30.06.30.23
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Mon, 30 Nov 2026 06:30:28 -0800 (PST)
-From: Yashaswin Sharma Puranik <puranikyashaswinsharma@gmail.com>
-To: qemu-devel@nongnu.org
-Cc: Pavel Pisa <pisa@cmp.felk.cvut.cz>,
- Francisco Iglesias <francisco.iglesias@amd.com>,
- Vikram Garhwal <vgarhw@gmail.com>, Jason Wang <jasowangio@gmail.com>,
- Jiri Novak <jnovak@fel.cvut.cz>,
- Jan Charvat <jancharvat.charvat@gmail.com>,
- Michal Lenc <michallenc7@gmail.com>, Ondrej Ille <ondrej.ille@gmail.com>,
- Fabiano Rosas <farosas@suse.de>, Laurent Vivier <lvivier@redhat.com>,
- Paolo Bonzini <pbonzini@redhat.com>
-Subject: [PATCH v4 1/2] hw/net/can/ctucan: send a Ready TXT buffer that has
- priority 0
-Date: Mon, 30 Nov 2026 20:00:14 +0530
-Message-ID: <20261130143015.98626-2-puranikyashaswinsharma@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261130143015.98626-1-puranikyashaswinsharma@gmail.com>
-References: <20261130143015.98626-1-puranikyashaswinsharma@gmail.com>
+ d2e1a72fcca58-8c873c1cfa0sm17685591b3a.48.2026.11.30.06.32.53
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 30 Nov 2026 06:32:54 -0800 (PST)
+From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
+Date: Mon, 30 Nov 2026 14:32:52 +0000
+Subject: [PATCH 1/3] hw/input/adb-kbd: Convert to Resettable interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1336;
- envelope-from=puranikyashaswinsharma@gmail.com; helo=mail-dy1-x1336.google.com
-X-Spam_score_int: 12
-X-Spam_score: 1.2
-X-Spam_bar: +
-X-Spam_report: (1.2 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
- DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_SBL_CSS=3.335, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+Message-Id: <20261130-input-resettable-v1-1-e5c5893abf4f@gmail.com>
+References: <20261130-input-resettable-v1-0-e5c5893abf4f@gmail.com>
+In-Reply-To: <20261130-input-resettable-v1-0-e5c5893abf4f@gmail.com>
+To: qemu-devel@nongnu.org
+Cc: Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>, qemu-ppc@nongnu.org, 
+ "Michael S. Tsirkin" <mst@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+ =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
+X-Mailer: b4 0.16.0
+Received-SPF: pass client-ip=2607:f8b0:4864:20::432;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pf1-x432.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -116,65 +111,44 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ctucan_send_ready_buffers() starts each round with tx_prio_max = 0 and
-takes a Ready buffer only when its priority is higher. A Ready buffer
-with priority 0 is never picked. It stays Ready and the frame is never
-sent.
+Replace the deprecated device_class_set_legacy_reset() with the
+Resettable interface by implementing the hold phase in
+adb_kbd_reset_hold().
 
-The CTU CAN FD datasheet (v2.7.0, section 2.9) has no such rule. The
-Ready buffer with the highest priority is sent, and of two buffers with
-equal priority the one with the lower index goes first. TX_PRIORITY
-resets to 0 for every buffer but the first. Linux does not hit this
-with four buffers, because it rotates the priorities 7 down to 4.
-
-Select the first Ready buffer regardless of its priority. Replace it
-only for a strictly higher priority, so that the lower index still goes
-first when priorities are equal.
-
-Fixes: aa406e8b7ecd ("hw/net/can: CTU CAN FD IP open hardware core emulation.")
-Suggested-by: Pavel Pisa <pisa@cmp.felk.cvut.cz>
-Signed-off-by: Yashaswin Sharma Puranik <puranikyashaswinsharma@gmail.com>
-Tested-by: Pavel Pisa <pisa@fel.cvut.cz>
-Acked-by: Pavel Pisa <pisa@fel.cvut.cz>
+Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 ---
-v4: No change to the code. Add Tested-by and Acked-by from Pavel Pisa.
-v3: No change to this patch. Patch 2/2 adds a qtest. On master
-    9751c6235807 it fails without this patch and passes with it.
-v2: Use the unset buffer index to recognize the first candidate and
-    leave the priority types unchanged (Pavel Pisa).
+ hw/input/adb-kbd.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Tested with this change on v6.2.0, where this function is the same as
-on master. Guest: QNX 8.0 on ctucan_pci, connected to a host vcan. A
-small program writes the registers directly, with no driver loaded.
+diff --git a/hw/input/adb-kbd.c b/hw/input/adb-kbd.c
+index ece51d5..ffd5bf8 100644
+--- a/hw/input/adb-kbd.c
++++ b/hw/input/adb-kbd.c
+@@ -342,10 +342,10 @@ static const VMStateDescription vmstate_adb_kbd = {
+     }
+ };
+ 
+-static void adb_kbd_reset(DeviceState *dev)
++static void adb_kbd_reset_hold(Object *obj, ResetType type)
+ {
+-    ADBDevice *d = ADB_DEVICE(dev);
+-    KBDState *s = ADB_KEYBOARD(dev);
++    ADBDevice *d = ADB_DEVICE(obj);
++    KBDState *s = ADB_KEYBOARD(obj);
+ 
+     d->handler = 1;
+     d->devaddr = ADB_DEVID_KEYBOARD;
+@@ -400,7 +400,7 @@ static void adb_kbd_class_init(ObjectClass *oc, const void *data)
+ 
+     adc->devreq = adb_kbd_request;
+     adc->devhasdata = adb_kbd_has_data;
+-    device_class_set_legacy_reset(dc, adb_kbd_reset);
++    RESETTABLE_CLASS(oc)->phases.hold = adb_kbd_reset_hold;
+     dc->vmsd = &vmstate_adb_kbd;
+ }
+ 
 
-  one buffer Ready, priority 0:    before: stays Ready, no frame
-                                   after:  TX OK, frame on the bus
-  four buffers Ready, priority 0:  before: none sent
-                                   after:  all sent, lowest index first
-  priorities 0, 0 and 5:           before: only the priority 5 buffer
-                                   after:  priority 5 first, then the
-                                           other two, lowest index first
-  one buffer Ready, priority 3:    sent before and after
-
-The test suite of our QNX driver (43 tests) passes with the change.
-
- hw/net/can/ctucan_core.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/hw/net/can/ctucan_core.c b/hw/net/can/ctucan_core.c
-index f6ff4ad..380a3ee 100644
---- a/hw/net/can/ctucan_core.c
-+++ b/hw/net/can/ctucan_core.c
-@@ -259,7 +259,7 @@ static void ctucan_send_ready_buffers(CtuCanCoreState *s)
-                 continue;
-             }
-             prio = (s->tx_priority.u32 >> (i * 4)) & 0x7;
--            if (tx_prio_max < prio) {
-+            if (tx_prio_max < prio || buff2tx_idx == -1) {
-                 tx_prio_max = prio;
-                 buff2tx_idx = i;
-             }
 -- 
-2.56.1
+2.53.0
 
 
