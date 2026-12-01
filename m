@@ -1,102 +1,95 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 440B9606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 20:25:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61989606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 20:26:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fjsjGang
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dcRWVL7J
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYUOa-0007go-Cr; Tue, 01 Dec 2026 15:24:12 -0500
+	id 1xYUQN-0001uI-B2; Tue, 01 Dec 2026 15:26:04 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xYUMy-0006ut-6x
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 15:22:37 -0500
-Received: from mail-pj1-x102f.google.com ([2607:f8b0:4864:20::102f])
+ (Exim 4.90_1) (envelope-from <anisa.su887@gmail.com>)
+ id 1xYUQ0-0001qV-IN
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 15:25:44 -0500
+Received: from mail-dy1-x1333.google.com ([2607:f8b0:4864:20::1333])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xYUMj-00080r-E6
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 15:22:20 -0500
-Received: by mail-pj1-x102f.google.com with SMTP id
- 98e67ed59e1d1-3ac78f4c10bso5348222a91.1
- for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 12:22:16 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <anisa.su887@gmail.com>)
+ id 1xYUPx-0003sZ-F2
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 15:25:40 -0500
+Received: by mail-dy1-x1333.google.com with SMTP id
+ 5a478bee46e88-386d1859e1cso6141342eec.0
+ for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 12:25:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796156535; x=1796761335; darn=nongnu.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=9BaogQjfeeRXWA8P3hI2IL7TSiCvo/GH6jRj5LGq36g=;
- b=fjsjGang1/8/JomoFyY1yyOfk0kU6BtnZAbvbLmxeyA08J1emf1RZmd/7JvUD446Pk
- 7riyzugWFXTBGc3JXjM+5wygZOcw3eCfPEk8teoYH059OKER8o86s6aWptPnms03VnHM
- 0idwGsB5pFt6ES/zeXud6a00jiqvB1kjui+e1OMThXPBksnM7415mmB3o+IhhhUZdXAk
- vq+4NoD9IFsmtG2QCZiPfSZKHZgOw829awBm7uHaRFPieKyw87WGLlDM65bcnuYYJ47U
- UCcm2YjIgKsL2g6cVyf1YGYD0Zht3EhN9KJr7ItQsPnQVPU2x7sJ9Thn/z+k1EMZ62AV
- szrQ==
+ d=gmail.com; s=20260707; t=1796156735; x=1796761535; darn=nongnu.org;
+ h=in-reply-to:content-transfer-encoding:content-disposition
+ :content-type:mime-version:references:message-id:subject:cc:to:date
+ :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=9A0Klk7t2EuSAK4UGe2wb4L5Nlj5s/3QVBdM7Mdgyvk=;
+ b=dcRWVL7JapZykIMu7ZOZOQq+n2rxQySOz36t2fOx3HlQRnxXH/Bw9mbqp0UsnrW476
+ vXUrDRIGyiHaUIIC8yvb4cXvaYhl+X45Nqv+MumH4Pr5JxIocTHKGplU2ZEobILyQ/wL
+ 3C+w0j5mUv+PXsZh+FXrsKQMGCq32poF7PDf5iHHrDZYoIzDh0T1mSWilChJ9Yo5BWoD
+ GJMmTEJQ5ah15tXItE2BSna0gFbD0k0aAo4ayQyDGEozz5A+Ihgc1fCexA/AED1dgLbW
+ EyFruInH16XhjTeI+1mxH4dLLr1E6Sj0j0UfqWdmiRcw44mZZDj/b72uBQmJ+r6rTPI8
+ xUcA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796156535; x=1796761335;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=9BaogQjfeeRXWA8P3hI2IL7TSiCvo/GH6jRj5LGq36g=;
- b=CgPLA9JJ/uHU2aBZrKTKbEKDlQYjtlUAz87gFif6ZBfrYKgW4C7ifO0nBTNkfMwuJt
- JUWZmsuvwaDW25EoZ9Zf2PRXpr1irHeue2tguA4BGK3p3jmYw+TxomEaUiNR0HW9FL3C
- rr1tn2lvLiuhQKVWG5E6qK6/JeR3roxUnf1TYSPgV9MQnFrWY2ttGuXsFavSviROEfUf
- fCtnMEpgIyzlHWKxnYsprEf9UEYloc9xFaZcrlnLEzL/konHzwWJ0XBUJ3rhVtxYs15U
- 2VlF2f+Zn5JmRl2039Gbk/eSzh61HbqU3JXV0b6VQdIBtQHyGLJBbnaDVYMN0TYneWgx
- VafQ==
-X-Gm-Message-State: APuU4Z/aKYDXxuUA8Y1tOaxe2RqUROU1IH9vFTE1okggFqTiR8PUJlqr
- JF98JYMAJC4D8rw84DEP920SrZVRjBgQ/gKjQZcOIievKV8ScPQ4A6cFWPBtWlkd
-X-Gm-Gg: AZFdTZdi8e3aG2+NW2coYK66hmYhs7zP8p/6GxWemWmytUHG1TjXuyx8H1A0+DLNNWk
- PTMFKHWuutoWK3yloy1Z8WfhZ/15HTNyo9yGmp7WF4eID6/N6Qpm++dAQFSVydUOjZn+Q4NeKVb
- fmkOZs/kORCIe5X/rfdZKTqpTWFdfxy4nXyJ48NSJGJb4cXIg2RDxgUJp1Ziaws4M0F9TnbHB/a
- 0VLXGtpbsWOp8dx6f2repIMDR/u/YnTsvlemM2SKPrNuvU7hPLWfPD4+zKADKlv2CzLU1KRIvSa
- f84g92VR24+eqLm2q//Bb03p5V+KY54LuIF1XBZMbP0dUntRKhyU9Y0X9WAqrzzLR/aiVjW0hFM
- aMUUQbQsIUbdy4ARh/bUGsXHrQpHX4ox2RC200pkXs3knuTQq2CuqZHmXCafZq1G73ChA1a+eSz
- dYos4rftwZQRYWEtv2UWHV3BIhSfthG86OTLhE1XxhPg2Sdr+9pee8xQGRvwUbuEChR2glYNZR3
- ol6bDOCUUDtFgJQaKGI2ZNl6wpxkHvF/Gld9CHZ1RKI/8bIqIKOjhf4uw2GXPPsze7qVf/RDIi9
- 0ydoHb8V0XprefRM9jgMRCkNZyCZoXWmgEcWvZboXWPaDe0c0rFdTXqro+qR/Kct4e6g4XZ7sAe
- ZrrrVdqJvhoq6Rrmo5KpWx0zibuPjmTo=
-X-Received: by 2002:a17:90b:3d4d:b0:3b4:1ada:3c81 with SMTP id
- 98e67ed59e1d1-3b41c9080fdmr37587547a91.34.1796156535476; 
- Tue, 01 Dec 2026 12:22:15 -0800 (PST)
-Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
- [2605:bc80:3010:104:21e:67ff:fefd:7034])
- by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b41abb1b66sm61016138a91.1.2026.12.01.12.22.14
+ d=1e100.net; s=20260707; t=1796156735; x=1796761535;
+ h=in-reply-to:content-transfer-encoding:content-disposition
+ :content-type:mime-version:references:message-id:subject:cc:to:date
+ :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=9A0Klk7t2EuSAK4UGe2wb4L5Nlj5s/3QVBdM7Mdgyvk=;
+ b=IyPUPGmZIeMcxUkmlIk/eCRq4GBMqWU02gOC1LC0Lb3eHGr1WfgZrL0DYkrNsCfFtK
+ sdFSPuLeS/N+bjyP+Ulx3ZQ8liy/4i+4htyREC2HbhfN2bHCgp5RxHA1b3EgyLwjsKV5
+ 3iEOnZ7BbMuUvYYsvKKuWtRqYcTooJfoR52HagHO9rPhVYNAZSI1JPHpWQC+jHnPfW/n
+ CTSV4nVLSioFiTcH2nbyV9Oe5tfbtVL5fDadsYouaDey490oPOSBO1s3hyo2MGd/MAoH
+ zYEMNPTPcFSI2kLfY81gd1GD0R/HveHvbtIaq9xsp4laxJRvrIx4JDyfffh7/6ev+NR2
+ bmXA==
+X-Gm-Message-State: APuU4Z+++MIaDpd+0kNnulHzvw8c89ei8Q5Fzgax5ZEib1QwLPgrQyeg
+ TnC3DiXKIW98Xx2xb40fa/JLNz0WyKsOVmxge1yueQPeO51pSG/ZQUn9
+X-Gm-Gg: AZFdTZdLF+Oy9sQNeCHkR//0l2jWqfjqCE2CkFJhfZ/c5l+wHa4MT0BtCumi8HTMV7s
+ MCfLuSwq8qeSEIeNs7Pu6UPN44FH9gJiL5Mi8znQyv2h74lgVCvAKsBXbC/NB5Wqbh7b7zjPwZT
+ v5+ljqx5vIVUl5NluVEVRTbvU/0YMGwoptduTulB+c83v0WoC14p3jx6nGo8U14NUP759n7egk+
+ WvuHwWEOJiixM8NXwM31DvRim8BaYrxWWqt9uOMdYvKz8Z+x64z0rfmLtTlwgsg/EEV9jhg/8ga
+ KjnCbLFnxblT0cp3cAm77HbFubWVyOJr2G2ZKvtIwk0LiwyaQQ9awyZzhWeETe/hAg5WD4Ta5A5
+ cAUgJA4TLLeWJ1pocRxGE0yTy88bfizDN7vmNUNyoEusUOJ8EgfUbH2GzcB6lEWGesv5jdOaIpf
+ VlVNLyB+pN/8EmPnDckbfUP6XIaUcJMKvsO+gqD1chVZfD8Y6ktTeaVlJc4w0Dr5GCWA5tXFm1K
+ VA51fmw192DJD4RIkk0Cd02rU8EttmDKLgTDi798/oH4kgZ3Rc66y6h5kilfMO/y8qDD5EQxR6p
+ D+XOS8AQquienjC5Y0zY6OOZJA==
+X-Received: by 2002:a05:693c:20ce:20b0:381:761b:f335 with SMTP id
+ 5a478bee46e88-3856f94eda0mr37163144eec.6.1796156734813; 
+ Tue, 01 Dec 2026 12:25:34 -0800 (PST)
+Received: from cxlqual ([220.120.90.131]) by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-386d605c894sm52530712eec.2.2026.12.01.12.25.32
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 12:22:15 -0800 (PST)
-From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Tue, 01 Dec 2026 20:22:11 +0000
-Subject: [PATCH 2/8] hw/pci-host/gt64120: Convert to Resettable interface
+ Tue, 01 Dec 2026 12:25:34 -0800 (PST)
+From: Anisa Su <anisa.su887@gmail.com>
+X-Google-Original-From: Anisa Su <anisa.su@samsung.com>
+Date: Wed, 2 Dec 2026 05:27:31 +0900
+To: Oscar Alejandro =?iso-8859-1?Q?S=E1nchez?= Lucero <aleszlucero@gmail.com>
+Cc: qemu-devel@nongnu.org, Jonathan Cameron <jic23@kernel.org>,
+ Junjie Cao <junjie.cao@linux.dev>, linux-cxl@vger.kernel.org
+Subject: Re: [PATCH] hw/cxl/switch-mailbox-cci: Convert to Resettable interface
+Message-ID: <aw8tswjByQrWO_CC@cxlqual>
+References: <20261129-cxl-resettable-v1-1-590dac4d72fa@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261201-pci-host-resettable-v1-2-df08972f92c3@gmail.com>
-References: <20261201-pci-host-resettable-v1-0-df08972f92c3@gmail.com>
-In-Reply-To: <20261201-pci-host-resettable-v1-0-df08972f92c3@gmail.com>
-To: qemu-devel@nongnu.org
-Cc: Richard Henderson <richard.henderson@linaro.org>, 
- Helge Deller <deller@gmx.de>, 
- =?utf-8?q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>, 
- Aurelien Jarno <aurelien@aurel32.net>, BALATON Zoltan <balaton@eik.bme.hu>, 
- qemu-ppc@nongnu.org, "Michael S. Tsirkin" <mst@redhat.com>, 
- Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>, 
- Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org, 
- =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::102f;
- envelope-from=aleszlucero@gmail.com; helo=mail-pj1-x102f.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+In-Reply-To: <20261129-cxl-resettable-v1-1-590dac4d72fa@gmail.com>
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1333;
+ envelope-from=anisa.su887@gmail.com; helo=mail-dy1-x1333.google.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
+X-Spam_bar: -
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -108,54 +101,83 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Replace the deprecated device_class_set_legacy_reset() with the
-Resettable interface by implementing the hold phase in
-gt64120_reset_hold().
+On Sun, Nov 29, 2026 at 07:54:24AM +0000, Oscar Alejandro Sánchez Lucero wrote:
+> Replace the deprecated device_class_set_legacy_reset() with the three-phase ResettableClass interface by setting phases.hold directly, as TYPE_PCI_DEVICE does not implement a parent reset method.
+> 
+Wrap commit message at 80 please.
 
-Signed-off-by: Oscar Alejandro SÃ¡nchez Lucero <aleszlucero@gmail.com>
----
- hw/pci-host/gt64120.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+And one nit below. Otherwise:
+Reviewed-by: Anisa Su <anisa.su@samsung.com>
+> Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+> ---
+>  hw/cxl/switch-mailbox-cci.c | 7 ++++---
+>  1 file changed, 4 insertions(+), 3 deletions(-)
+> 
+> diff --git a/hw/cxl/switch-mailbox-cci.c b/hw/cxl/switch-mailbox-cci.c
+> index 5ba587b..9f99c23 100644
+> --- a/hw/cxl/switch-mailbox-cci.c
+> +++ b/hw/cxl/switch-mailbox-cci.c
+> @@ -19,9 +19,9 @@
+>  
+>  #define CXL_SWCCI_MSIX_MBOX 3
+>  
+> -static void cswmbcci_reset(DeviceState *dev)
+> +static void cswmbcci_reset_hold(Object *obj, ResetType type)
+>  {
+> -    CSWMBCCIDev *cswmb = CXL_SWITCH_MAILBOX_CCI(dev);
+> +    CSWMBCCIDev *cswmb = CXL_SWITCH_MAILBOX_CCI(obj);
+>      cxl_device_register_init_swcci(cswmb, CXL_SWCCI_MSIX_MBOX);
+>  }
+>  
+> @@ -76,6 +76,7 @@ static void cswmbcci_class_init(ObjectClass *oc, const void *data)
+>  {
+>      DeviceClass *dc = DEVICE_CLASS(oc);
+>      PCIDeviceClass *pc = PCI_DEVICE_CLASS(oc);
+> +    ResettableClass *rc = RESETTABLE_CLASS(oc);
+>  
+>      pc->realize = cswbcci_realize;
+>      pc->exit = cswmbcci_exit;
+> @@ -90,7 +91,7 @@ static void cswmbcci_class_init(ObjectClass *oc, const void *data)
+>      pc->device_id = 0xa123;
+>      pc->revision = 0;
+>      dc->desc = "CXL Switch Mailbox CCI";
+> -    device_class_set_legacy_reset(dc, cswmbcci_reset);
+> +    rc->phases.hold = cswmbcci_reset_hold;
 
-diff --git a/hw/pci-host/gt64120.c b/hw/pci-host/gt64120.c
-index 566f928..e00d1ec 100644
---- a/hw/pci-host/gt64120.c
-+++ b/hw/pci-host/gt64120.c
-@@ -1034,9 +1034,9 @@ static const MemoryRegionOps gt64120_pci_data_ops = {
-     },
- };
- 
--static void gt64120_reset(DeviceState *dev)
-+static void gt64120_reset_hold(Object *obj, ResetType type)
- {
--    GT64120State *s = GT64120_PCI_HOST_BRIDGE(dev);
-+    GT64120State *s = GT64120_PCI_HOST_BRIDGE(obj);
- 
-     /* FIXME: Malta specific hw assumptions ahead */
- 
-@@ -1297,10 +1297,11 @@ static const Property gt64120_properties[] = {
- static void gt64120_class_init(ObjectClass *klass, const void *data)
- {
-     DeviceClass *dc = DEVICE_CLASS(klass);
-+    ResettableClass *rc = RESETTABLE_CLASS(klass);
- 
-     device_class_set_props(dc, gt64120_properties);
-     dc->realize = gt64120_realize;
--    device_class_set_legacy_reset(dc, gt64120_reset);
-+    rc->phases.hold = gt64120_reset_hold;
-     dc->vmsd = &vmstate_gt64120;
- }
- 
+I don't see anything wrong with setting phases.hold directly but in Junjie's commit
+(ce8cae) which replaces the deprecated legacy_reset in cxl_type3.c, he calls:
+    resettable_class_set_parent_phases(rc, NULL, ct3d_reset_hold, NULL,
+                                       &cvc->parent_phases);
 
--- 
-2.53.0
+which is consistent with what's done for cxl_rp. From his commit
+message: "The
+    parent hold phase is chained for correctness: TYPE_PCI_DEVICE installs
+    no hold phase today, so parent_phases.hold is currently NULL and the
+    chained call is a no-op, but capturing and invoking it is the correct
+    forward-compatible pattern and mirrors cxl_rp_reset_hold()."
 
+So for consistency within hw/cxl, maybe refer to ce8cae.
+
+Thanks,
+Anisa
+>      device_class_set_props(dc, cxl_switch_cci_props);
+>  }
+>  
+> 
+> ---
+> base-commit: 9751c62358073580cbf330a4df22077a7c6a407c
+> change-id: 20261129-cxl-resettable-c40b4642695e
+> 
+> Best regards,
+> --  
+> Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+> 
 
