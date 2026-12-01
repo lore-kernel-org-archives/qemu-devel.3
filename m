@@ -1,94 +1,78 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FC1C606A68A
-	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 11:36:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5E6B606A320
+	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 12:07:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=qE97JqeE
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=F1MjsK/J
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYMA5-0001fo-Ac; Tue, 01 Dec 2026 06:36:41 -0500
+	id 1xYMdP-0008Nj-7L; Tue, 01 Dec 2026 07:06:59 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xYMA3-0001fP-9F
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 06:36:39 -0500
-Received: from mail-wm1-x332.google.com ([2a00:1450:4864:20::332])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xYMA0-0007MP-Ft
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 06:36:39 -0500
-Received: by mail-wm1-x332.google.com with SMTP id
- 5b1f17b1804b1-4a2d6d01ecbso61706135e9.0
- for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 03:36:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796124995; x=1796729795; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=YUK9a+PUjKNR/RE+U9t7hGt3C01xjIwwiWHdTsneGMg=;
- b=qE97JqeEUOmFb+7txUbYWmOadN95+Vy+bnWmsXiz2A1pwS7Mo/lIb5g/Th2OXg4Zuh
- ojSUFQl1FFDw7x62sCvsJ9Dek1xpttC3dLswp58AwQW32+kxkCn/8SpYBdqjzlIBH98R
- AvltVyVNnx5Hn6EJlKW4bmQKOI2sM+qOFTRmP9/6tRVkPsmJPxO2WjY5BVk6HdlN61iJ
- aCh1GMZxG46TnJ8VXrljwq4bL9lqQjgfa6rNfvEadK7Drzu9uIM1iHnsMcPaea2jwZVT
- s3jSAUGIPhEHxqwhzXqqO+SdmmsQcRB2lf6TBOWsX3nIJW0tJbAYTS4SO4XTGv0VJneQ
- 0EjA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796124995; x=1796729795;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=YUK9a+PUjKNR/RE+U9t7hGt3C01xjIwwiWHdTsneGMg=;
- b=pH3adiRY1ZpXwpB1NLYNulOJTSwOE4fnsEvil+gu0I+yAfVaO55X3zTXPkguCR7jSX
- RwRGV3lJGu6bcTKuXHH2fBw6ZlU8A8cwYbcCGxwYNb2md89RRQbAzI4V/XaWtPFV20vS
- StoJBJ/TL3h1kP8gck41WtryyB7NvIgVfUpagkpHEucwhmjk/QEK/s4AMXdx8agAfQRq
- 57hI/2XzAKXZBMca1R3++Bu4UWAVll+68LEP0oKhRI2ImYmDfRxOGkdyyzrpE+gcWwLw
- vrkeu1mHKejph5OCAiMkPOryp0f29w1+FCZbExEy8j/q9aUBtgOfXcWfYtCFAp8knZUO
- Xr5w==
-X-Forwarded-Encrypted: i=1;
- AL+hErHybs4h1fkdh91uRWbWy8Ft0j3RTDIEcJBktBs4md4D6JQdNQq91tWVwtniuIxefQySVTRcagnZBCzF@nongnu.org
-X-Gm-Message-State: APuU4Z8PnnAkEwyAPFzOMysZ/u6dDVACn+FT9dQ/2wrtV8fEVMQODpz9
- zxSGFWFP1bav08NfUVr0tuJ2XFqZ/62P9y3cVh1Y7OL23npf/f36JZvAiTn/EDvCw5U=
-X-Gm-Gg: AZFdTZfi+dKbRLcwvXFolv30SohAkarCGEV+AJqGfO6gS1scks/T6N6tblCPTzj8HBu
- JamxxlH6qA7EhVaLO2AkhLW+hgmPsDnsqJt7LE+eZNZoN6tkKwnPLjLxxWOXKsN2vs7y7lECvdK
- LxdIqBjAKbWxQWwu482ND/Zuq+ztW84Ois6c14cjabzMEhQZtCNn5Q3PI0z0I/POQRUQMOlctvf
- in9CVRQXmrb2+5cvJC4HYWGxDzeLZMPlmtdblDWtg/kSihTTAVRV4BR27BTu0OATo8IiMg8IQfx
- iPCjSoKQ8+Ppwt5NATRz5ubyUezRMH30zhFiDRDQ3ppwNscbtXrSRC6roBfLOOh7Er8NsiPsHm6
- KjJuT+Tz0vy8u5562AdLyySq8007f3dxmI45LEHrFwyD08SMy+EyQi+CfhBv0S44OdhIIFyiooq
- fIFb/DOV4HTYweQVFtNHJaIEiO2BhZbEHAODFaSs8USepcqEggCbOxFjw7UV0ekai5yY+3UcEU/
- iIwlIGtABQIIgsaTDIUL+uGXULZ5gIRZkxHTa2CEMOuBIVNZh0OSAOy4hG8m+FhMG0Y3KW9kHv2
- G3i6Uve5IkYzbvMmtOvSrjNwWplGDpXoa8O5B/C40Af6MbwoTRelzM2T6TreP0LNnPLCHOiWIBm
- l1eoVxKqjlsclkcQZNmGfEZLefMvWIpbCe++CWnn8h5fwpUjDU2D6+dk=
-X-Received: by 2002:a05:600c:530e:b0:4b2:2ec5:8a2b with SMTP id
- 5b1f17b1804b1-4bb887fe8f1mr708724005e9.10.1796124994841; 
- Tue, 01 Dec 2026 03:36:34 -0800 (PST)
-Received: from lanath.. (wildly.archaic.org.uk. [81.2.115.145])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab6b110c3csm67695290f8f.36.2026.12.01.03.36.33
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 03:36:34 -0800 (PST)
-From: Peter Maydell <peter.maydell@linaro.org>
-To: qemu-arm@nongnu.org,
-	qemu-devel@nongnu.org
-Cc: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-Subject: [PATCH] hw/intc/arm_gicv5: Make lpi_cache hash value be L2 ISTE,
- not pointer to it
-Date: Tue,  1 Dec 2026 11:36:33 +0000
-Message-ID: <20261201113633.1083586-1-peter.maydell@linaro.org>
-X-Mailer: git-send-email 2.43.0
+ (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
+ id 1xYMdN-0008NP-Kp
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 07:06:57 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
+ id 1xYMdL-00030t-36
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 07:06:56 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1796126815;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding;
+ bh=qPInbmJ6pThT6zYLdI683iCI3aOR52wbGVWcpzBGeFU=;
+ b=F1MjsK/JBbnfOq0t5fQ8cMBnpQPx6a8DnUl7OL4XnZ6Lna4loYOm6auV7TB9yZ1dYcV7dM
+ JawsLdlZTy83Vc3rsicGKLiH9+iNi2iCQJXMxaaXJ3JYcQDZ3JWCZX8LYlukws2TKRkL3Q
+ ceglXt7HvpU0Scz1KhG2HBqOAtQOXig=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-696-JLvLPYkvOl6xOCdDYXZHWw-1; Tue,
+ 1 Dec 2026 12:06:50 +0000
+X-MC-Unique: JLvLPYkvOl6xOCdDYXZHWw-1
+X-Mimecast-MFC-AGG-ID: JLvLPYkvOl6xOCdDYXZHWw_1796126809
+Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id C7735180251E; Tue,  1 Dec 2026 12:06:48 +0000 (UTC)
+Received: from berrange.csb (headnet04.pony-001.prod.iad2.dc.redhat.com
+ [10.2.32.116])
+ by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
+ id 605571955F75; Tue,  1 Dec 2026 12:06:46 +0000 (UTC)
+From: =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>
+To: qemu-devel@nongnu.org
+Cc: qemu-arm@nongnu.org, Niek Linnenbank <nieklinnenbank@gmail.com>,
+ Peter Maydell <peter.maydell@linaro.org>,
+ =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ Brian Cain <brian.cain@oss.qualcomm.com>,
+ Strahinja Jankovic <strahinja.p.jankovic@gmail.com>,
+ =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Huth <thuth@redhat.com>,
+ =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>
+Subject: [PATCH for 11.2] tests/functional: update to newer sunxi kernels again
+Date: Tue,  1 Dec 2026 12:06:44 +0000
+Message-ID: <20261201120644.2591936-1-berrange@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::332;
- envelope-from=peter.maydell@linaro.org; helo=mail-wm1-x332.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=berrange@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -100,168 +84,231 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The GICv5 model uses a hashtable to cache the L2 ISTE words for
-interrupts which are currently pending.  For this hashtable, the keys
-are GINT_TO_POINTER of the interrupt ID, and the values are pointers
-to allocated memory containing the L2 ISTE value.
+The recent update to 6.6.44 kernels did not survive long, before
+armbian purged that version from their download site.
 
-Because the L2 ISTE value is only 32 bits, we can avoid the memory
-allocations by having the values be GINT_TO_POINTER of the L2 ISTE.
+Update to the newer 6.18.65 version that is the newest version
+published which has 'linux-image-current' kernels for sunxi.
 
-If we ever wanted to use the architecturally permitted option to
-store implementation-specific metadata in guest memory in an L2 ISTE
-(which makes L2 ISTEs bigger than 32 bits) then we would need to
-return to having hash values be pointers to allocated memory, but it
-is unlikely that QEMU's implementation will ever need to do that.
+The newer kernels do not detect a gmac device, possibly due to
+the driver being disabled.
 
-Suggested-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
-Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
+Signed-off-by: Daniel P. Berrangé <berrange@redhat.com>
 ---
-This for-12.0 patch cleans something up that Philippe pointed
-out during code review of a GICv5 bugfix patch.
----
- hw/intc/arm_gicv5.c | 67 ++++++++++++++++++++-------------------------
- 1 file changed, 30 insertions(+), 37 deletions(-)
+ tests/functional/arm/test_bpim2u.py     | 26 ++++++++++++++-----------
+ tests/functional/arm/test_cubieboard.py | 16 +++++++--------
+ tests/functional/arm/test_orangepi.py   | 20 +++++++++----------
+ tests/functional/arm/test_replay.py     | 12 ++++++------
+ 4 files changed, 39 insertions(+), 35 deletions(-)
 
-diff --git a/hw/intc/arm_gicv5.c b/hw/intc/arm_gicv5.c
-index 59b8596bf0c..5a923eae6cf 100644
---- a/hw/intc/arm_gicv5.c
-+++ b/hw/intc/arm_gicv5.c
-@@ -390,7 +390,7 @@ typedef struct GetHPPIUserData {
- static void lpi_cache_get_hppi(gpointer key, gpointer value, gpointer user_data)
- {
-     uint64_t id = GPOINTER_TO_INT(key);
--    uint32_t l2_iste = *(uint32_t *)value;
-+    uint32_t l2_iste = GPOINTER_TO_INT(value);
-     uint32_t prio, iaffid;
-     GetHPPIUserData *ud = user_data;
+diff --git a/tests/functional/arm/test_bpim2u.py b/tests/functional/arm/test_bpim2u.py
+index e6fd80ae9d0..69cb3e6f31f 100755
+--- a/tests/functional/arm/test_bpim2u.py
++++ b/tests/functional/arm/test_bpim2u.py
+@@ -10,14 +10,16 @@
+ from qemu_test import skipBigDataTest
+ from qemu_test.utils import image_pow2ceil_expand
  
-@@ -646,12 +646,8 @@ static bool write_l2_iste_mem(GICv5Common *cs, const GICv5ISTConfig *cfg,
- typedef struct L2_ISTE_Handle {
-     /* Guest memory address of the L2 ISTE; valid only if !hashed */
-     hwaddr l2_iste_addr;
--    union {
--        /* Actual L2_ISTE word; valid only if !hashed */
--        uint32_t l2_iste;
--        /* Pointer to L2 ISTE word; valid only if hashed */
--        uint32_t *l2_iste_p;
--    };
-+    /* Actual L2_ISTE word */
-+    uint32_t l2_iste;
-     uint32_t id;
-     /* True if this ISTE is currently in the cache */
-     bool hashed;
-@@ -674,22 +670,20 @@ static uint32_t *get_l2_iste(GICv5Common *cs, const GICv5ISTConfig *cfg,
-      * If the ISTE could not be read (typically because of a memory
-      * error), return NULL.
-      */
--    uint32_t *hashvalue;
-+    gpointer hashvalue;
++from unittest import skip
++
  
-     if (!cfg->valid) {
-         /* Catch invalid config early, it has no lpi_cache */
-         return NULL;
-     }
+ class BananaPiMachine(LinuxKernelTest):
  
--    hashvalue = g_hash_table_lookup(cfg->lpi_cache,
--                                    GINT_TO_POINTER(id));
--
-     h->id = id;
+     ASSET_DEB = Asset(
+-        ('https://apt.armbian.com/pool/main/l/linux-6.6.44/'
+-         'linux-image-current-sunxi_24.8.2_armhf__6.6.44-'
+-         'S7213-D53de-P4ceb-C697eH5c21-HK01ba-V014b-B58e9-R448a.deb'),
+-        'd960131bed01a8bf48882ff133a37826dfdce84138f9a82e0bea331ba795fe78')
++        ('https://apt.armbian.com/pool/main/l/linux-6.18.65/'
++         'linux-image-current-sunxi_26.11.4_armhf__6.18.65-'
++         'S4700-D7c7d-P2865-C70ca-H4b9e-HKff8b-V014b-Bdf9b-CVEfee3-R448a.deb'),
++        '2884801a24fa8da60b8ee07ec7650c1cc73571a4013c0bf4a986c136bd077715')
  
--    if (hashvalue) {
-+    if (g_hash_table_lookup_extended(cfg->lpi_cache, GINT_TO_POINTER(id),
-+                                     NULL, &hashvalue)) {
-         h->hashed = true;
--        h->l2_iste_p = hashvalue;
--        return hashvalue;
-+        h->l2_iste = GPOINTER_TO_INT(hashvalue);
-+        return &h->l2_iste;
-     }
+     ASSET_INITRD = Asset(
+         ('https://github.com/groeck/linux-build-test/raw/'
+@@ -38,8 +40,8 @@ class BananaPiMachine(LinuxKernelTest):
+     def test_arm_bpim2u(self):
+         self.set_machine('bpim2u')
+         kernel_path = self.archive_extract(
+-            self.ASSET_DEB, member='boot/vmlinuz-6.6.44-current-sunxi')
+-        dtb_path = ('usr/lib/linux-image-6.6.44-current-sunxi/'
++            self.ASSET_DEB, member='boot/vmlinuz-6.18.65-current-sunxi')
++        dtb_path = ('usr/lib/linux-image-6.18.65-current-sunxi/'
+                     'sun8i-r40-bananapi-m2-ultra.dtb')
+         dtb_path = self.archive_extract(self.ASSET_DEB, member=dtb_path)
  
-     h->hashed = false;
-@@ -708,32 +702,31 @@ static void put_l2_iste(GICv5Common *cs, const GICv5ISTConfig *cfg,
-      * Once this has been called the L2_ISTE_Handle @h and the pointer
-      * to the L2 ISTE word are no longer valid.
-      */
--    if (h->hashed) {
--        uint32_t l2_iste = *h->l2_iste_p;
--        if (!FIELD_EX32(l2_iste, L2_ISTE, PENDING)) {
--            /*
--             * We just made this not pending: remove from hash table
--             * and write back to memory.
--             */
--            hwaddr l2_iste_addr;
-+    if (h->hashed && !FIELD_EX32(h->l2_iste, L2_ISTE, PENDING)) {
-+        /*
-+         * We just made this not pending: remove from hash table
-+         * and write back to memory.
-+         */
-+        hwaddr l2_iste_addr;
+@@ -57,8 +59,8 @@ def test_arm_bpim2u(self):
+     def test_arm_bpim2u_initrd(self):
+         self.set_machine('bpim2u')
+         kernel_path = self.archive_extract(
+-            self.ASSET_DEB, member='boot/vmlinuz-6.6.44-current-sunxi')
+-        dtb_path = ('usr/lib/linux-image-6.6.44-current-sunxi/'
++            self.ASSET_DEB, member='boot/vmlinuz-6.18.65-current-sunxi')
++        dtb_path = ('usr/lib/linux-image-6.18.65-current-sunxi/'
+                     'sun8i-r40-bananapi-m2-ultra.dtb')
+         dtb_path = self.archive_extract(self.ASSET_DEB, member=dtb_path)
+         initrd_path = self.uncompress(self.ASSET_INITRD)
+@@ -84,14 +86,15 @@ def test_arm_bpim2u_initrd(self):
+         # Wait for VM to shut down gracefully
+         self.vm.wait()
  
--            g_hash_table_remove(cfg->lpi_cache, GINT_TO_POINTER(h->id));
--            if (get_l2_iste_addr(cs, cfg, h->id, &l2_iste_addr)) {
--                write_l2_iste_mem(cs, cfg, l2_iste_addr, l2_iste);
--                /* Writeback errors are ignored. */
--            }
-+        g_hash_table_remove(cfg->lpi_cache, GINT_TO_POINTER(h->id));
-+        if (get_l2_iste_addr(cs, cfg, h->id, &l2_iste_addr)) {
-+            write_l2_iste_mem(cs, cfg, l2_iste_addr, h->l2_iste);
-+            /* Writeback errors are ignored. */
-         }
-         return;
-     }
++    @skip("latest armbian sunxi kernels appear to be missing gmac driver")
+     def test_arm_bpim2u_gmac(self):
+         self.set_machine('bpim2u')
+         self.require_netdev('user')
  
-     if (FIELD_EX32(h->l2_iste, L2_ISTE, PENDING)) {
-         /*
--         * We just made this pending: add it to the hash table, and
--         * don't bother writing it back to memory.
-+         * Either we just made this pending and need to add this to the
-+         * hash table, or else it was already pending and we need to
-+         * update the hash table with the altered l2_iste value.
-+         * Either way, insert or update the hash table value, and don't
-+         * bother writing it back to memory.
-          */
--        uint32_t *hashvalue = g_new(uint32_t, 1);
--        *hashvalue = h->l2_iste;
--        g_hash_table_insert(cfg->lpi_cache, GINT_TO_POINTER(h->id), hashvalue);
-+        g_hash_table_insert(cfg->lpi_cache, GINT_TO_POINTER(h->id),
-+                            GINT_TO_POINTER(h->l2_iste));
-         return;
-     }
-     write_l2_iste_mem(cs, cfg, h->l2_iste_addr, h->l2_iste);
-@@ -1268,7 +1261,7 @@ static gboolean irs_clean_lpi_cache_entry(gpointer key, gpointer value,
-     CleanLPICacheUserData *ud = user_data;
-     hwaddr l2_iste_addr;
-     uint64_t id = GPOINTER_TO_INT(key);
--    uint32_t l2_iste = *(uint32_t *)value;
-+    uint32_t l2_iste = GPOINTER_TO_INT(value);
+         deb_path = self.ASSET_DEB.fetch()
+         kernel_path = self.archive_extract(
+-            self.ASSET_DEB, member='boot/vmlinuz-6.6.44-current-sunxi')
+-        dtb_path = ('usr/lib/linux-image-6.6.44-current-sunxi/'
++            self.ASSET_DEB, member='boot/vmlinuz-6.18.65-current-sunxi')
++        dtb_path = ('usr/lib/linux-image-6.18.65-current-sunxi/'
+                     'sun8i-r40-bananapi-m2-ultra.dtb')
+         dtb_path = self.archive_extract(self.ASSET_DEB, member=dtb_path)
+         rootfs_path = self.uncompress(self.ASSET_ROOTFS)
+@@ -118,7 +121,8 @@ def test_arm_bpim2u_gmac(self):
+         exec_command_and_wait_for_pattern(self, 'cat /proc/partitions',
+                                                 'mmcblk')
+         exec_command_and_wait_for_pattern(self, 'ifconfig eth0 up',
+-                                                 'eth0: Link is Up')
++                                                 'eth0: Link is Up',
++                                                 'No such device')
+         exec_command_and_wait_for_pattern(self, 'udhcpc eth0',
+             'udhcpc: lease of 10.0.2.15 obtained')
+         exec_command_and_wait_for_pattern(self, 'ping -c 3 10.0.2.2',
+diff --git a/tests/functional/arm/test_cubieboard.py b/tests/functional/arm/test_cubieboard.py
+index eeafc26f90d..83c654ad959 100755
+--- a/tests/functional/arm/test_cubieboard.py
++++ b/tests/functional/arm/test_cubieboard.py
+@@ -13,10 +13,10 @@
+ class CubieboardMachine(LinuxKernelTest):
  
-     if (!get_l2_iste_addr(ud->cs, ud->cfg, id, &l2_iste_addr) ||
-         !write_l2_iste_mem(ud->cs, ud->cfg, l2_iste_addr, l2_iste)) {
-@@ -1394,11 +1387,11 @@ static void irs_ist_baser_write(GICv5 *s, GICv5Domain domain, uint64_t value)
-         if (!cfg->lpi_cache) {
-             /*
-              * Keys are GINT_TO_POINTER(intid), so we want the g_direct_hash
--             * and g_direct_equal hash and equality functions. We don't
--             * want to free the keys, but we do want to free the values
--             * (which are pointer-to-uint32_t).
-+             * and g_direct_equal hash and equality functions. Keys are
-+             * GINT_TO_POINTER(L2_ISTE). We don't want the hash table to try
-+             * to free either keys or values.
-              */
--            cfg->lpi_cache = g_hash_table_new_full(NULL, NULL, NULL, g_free);
-+            cfg->lpi_cache = g_hash_table_new(NULL, NULL);
-         }
-         cfg->valid = true;
-         trace_gicv5_ist_valid(domain_name[domain], cfg->base, cfg->id_bits,
+     ASSET_DEB = Asset(
+-        ('https://apt.armbian.com/pool/main/l/linux-6.6.44/'
+-         'linux-image-current-sunxi_24.8.2_armhf__6.6.44-'
+-         'S7213-D53de-P4ceb-C697eH5c21-HK01ba-V014b-B58e9-R448a.deb'),
+-        'd960131bed01a8bf48882ff133a37826dfdce84138f9a82e0bea331ba795fe78')
++        ('https://apt.armbian.com/pool/main/l/linux-6.18.65/'
++         'linux-image-current-sunxi_26.11.4_armhf__6.18.65-'
++         'S4700-D7c7d-P2865-C70ca-H4b9e-HKff8b-V014b-Bdf9b-CVEfee3-R448a.deb'),
++        '2884801a24fa8da60b8ee07ec7650c1cc73571a4013c0bf4a986c136bd077715')
+ 
+     ASSET_INITRD = Asset(
+         ('https://github.com/groeck/linux-build-test/raw/'
+@@ -38,8 +38,8 @@ class CubieboardMachine(LinuxKernelTest):
+     def test_arm_cubieboard_initrd(self):
+         self.set_machine('cubieboard')
+         kernel_path = self.archive_extract(
+-            self.ASSET_DEB, member='boot/vmlinuz-6.6.44-current-sunxi')
+-        dtb_path = ('usr/lib/linux-image-6.6.44-current-sunxi/' +
++            self.ASSET_DEB, member='boot/vmlinuz-6.18.65-current-sunxi')
++        dtb_path = ('usr/lib/linux-image-6.18.65-current-sunxi/' +
+                     'sun4i-a10-cubieboard.dtb')
+         dtb_path = self.archive_extract(self.ASSET_DEB, member=dtb_path)
+         initrd_path = self.uncompress(self.ASSET_INITRD)
+@@ -69,8 +69,8 @@ def test_arm_cubieboard_initrd(self):
+     def test_arm_cubieboard_sata(self):
+         self.set_machine('cubieboard')
+         kernel_path = self.archive_extract(
+-            self.ASSET_DEB, member='boot/vmlinuz-6.6.44-current-sunxi')
+-        dtb_path = ('usr/lib/linux-image-6.6.44-current-sunxi/' +
++            self.ASSET_DEB, member='boot/vmlinuz-6.18.65-current-sunxi')
++        dtb_path = ('usr/lib/linux-image-6.18.65-current-sunxi/' +
+                     'sun4i-a10-cubieboard.dtb')
+         dtb_path = self.archive_extract(self.ASSET_DEB, member=dtb_path)
+ 
+diff --git a/tests/functional/arm/test_orangepi.py b/tests/functional/arm/test_orangepi.py
+index c9cfdbd67aa..2c690a9dcf0 100755
+--- a/tests/functional/arm/test_orangepi.py
++++ b/tests/functional/arm/test_orangepi.py
+@@ -16,10 +16,10 @@
+ class OrangePiMachine(LinuxKernelTest):
+ 
+     ASSET_DEB = Asset(
+-        ('https://apt.armbian.com/pool/main/l/linux-6.6.44/'
+-         'linux-image-current-sunxi_24.8.2_armhf__6.6.44-'
+-         'S7213-D53de-P4ceb-C697eH5c21-HK01ba-V014b-B58e9-R448a.deb'),
+-        'd960131bed01a8bf48882ff133a37826dfdce84138f9a82e0bea331ba795fe78')
++        ('https://apt.armbian.com/pool/main/l/linux-6.18.65/'
++         'linux-image-current-sunxi_26.11.4_armhf__6.18.65-'
++         'S4700-D7c7d-P2865-C70ca-H4b9e-HKff8b-V014b-Bdf9b-CVEfee3-R448a.deb'),
++        '2884801a24fa8da60b8ee07ec7650c1cc73571a4013c0bf4a986c136bd077715')
+ 
+     ASSET_INITRD = Asset(
+         ('https://github.com/groeck/linux-build-test/raw/'
+@@ -50,8 +50,8 @@ class OrangePiMachine(LinuxKernelTest):
+     def test_arm_orangepi(self):
+         self.set_machine('orangepi-pc')
+         kernel_path = self.archive_extract(
+-            self.ASSET_DEB, member='boot/vmlinuz-6.6.44-current-sunxi')
+-        dtb_path = ('usr/lib/linux-image-6.6.44-current-sunxi/' +
++            self.ASSET_DEB, member='boot/vmlinuz-6.18.65-current-sunxi')
++        dtb_path = ('usr/lib/linux-image-6.18.65-current-sunxi/' +
+                     'sun8i-h3-orangepi-pc.dtb')
+         dtb_path = self.archive_extract(self.ASSET_DEB, member=dtb_path)
+ 
+@@ -69,8 +69,8 @@ def test_arm_orangepi(self):
+     def test_arm_orangepi_initrd(self):
+         self.set_machine('orangepi-pc')
+         kernel_path = self.archive_extract(
+-            self.ASSET_DEB, member='boot/vmlinuz-6.6.44-current-sunxi')
+-        dtb_path = ('usr/lib/linux-image-6.6.44-current-sunxi/' +
++            self.ASSET_DEB, member='boot/vmlinuz-6.18.65-current-sunxi')
++        dtb_path = ('usr/lib/linux-image-6.18.65-current-sunxi/' +
+                     'sun8i-h3-orangepi-pc.dtb')
+         dtb_path = self.archive_extract(self.ASSET_DEB, member=dtb_path)
+         initrd_path = self.uncompress(self.ASSET_INITRD)
+@@ -100,8 +100,8 @@ def test_arm_orangepi_sd(self):
+         self.set_machine('orangepi-pc')
+         self.require_netdev('user')
+         kernel_path = self.archive_extract(
+-            self.ASSET_DEB, member='boot/vmlinuz-6.6.44-current-sunxi')
+-        dtb_path = ('usr/lib/linux-image-6.6.44-current-sunxi/' +
++            self.ASSET_DEB, member='boot/vmlinuz-6.18.65-current-sunxi')
++        dtb_path = ('usr/lib/linux-image-6.18.65-current-sunxi/' +
+                     'sun8i-h3-orangepi-pc.dtb')
+         dtb_path = self.archive_extract(self.ASSET_DEB, member=dtb_path)
+         rootfs_path = self.uncompress(self.ASSET_ROOTFS)
+diff --git a/tests/functional/arm/test_replay.py b/tests/functional/arm/test_replay.py
+index ee61f475930..b8015e2ee52 100755
+--- a/tests/functional/arm/test_replay.py
++++ b/tests/functional/arm/test_replay.py
+@@ -24,10 +24,10 @@ def test_virt(self):
+         self.run_rr(kernel_path, kernel_command_line, console_pattern, shift=1)
+ 
+     ASSET_CUBIE_KERNEL = Asset(
+-        ('https://apt.armbian.com/pool/main/l/linux-6.6.44/'
+-         'linux-image-current-sunxi_24.8.2_armhf__6.6.44-'
+-         'S7213-D53de-P4ceb-C697eH5c21-HK01ba-V014b-B58e9-R448a.deb'),
+-        'd960131bed01a8bf48882ff133a37826dfdce84138f9a82e0bea331ba795fe78')
++        ('https://apt.armbian.com/pool/main/l/linux-6.18.65/'
++         'linux-image-current-sunxi_26.11.4_armhf__6.18.65-'
++         'S4700-D7c7d-P2865-C70ca-H4b9e-HKff8b-V014b-Bdf9b-CVEfee3-R448a.deb'),
++        '2884801a24fa8da60b8ee07ec7650c1cc73571a4013c0bf4a986c136bd077715')
+ 
+     ASSET_CUBIE_INITRD = Asset(
+         ('https://github.com/groeck/linux-build-test/raw/'
+@@ -37,9 +37,9 @@ def test_virt(self):
+     def test_cubieboard(self):
+         self.set_machine('cubieboard')
+         kernel_path = self.archive_extract(self.ASSET_CUBIE_KERNEL,
+-            member='boot/vmlinuz-6.6.44-current-sunxi')
++            member='boot/vmlinuz-6.18.65-current-sunxi')
+         dtb_path = self.archive_extract(self.ASSET_CUBIE_KERNEL,
+-            member='usr/lib/linux-image-6.6.44-current-sunxi/sun4i-a10-cubieboard.dtb')
++            member='usr/lib/linux-image-6.18.65-current-sunxi/sun4i-a10-cubieboard.dtb')
+         initrd_path = self.uncompress(self.ASSET_CUBIE_INITRD)
+ 
+         kernel_command_line = (self.KERNEL_COMMON_COMMAND_LINE +
 -- 
-2.43.0
+2.56.1
 
 
