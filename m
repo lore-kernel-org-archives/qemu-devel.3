@@ -1,62 +1,66 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3BA9606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 22:01:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16712606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 22:25:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GXIr6tDF
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=jASTIsW3
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYVtx-0002wL-Ue; Tue, 01 Dec 2026 17:00:42 -0500
+	id 1xYWHG-0001wb-PL; Tue, 01 Dec 2026 17:24:46 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xYVtj-0002sR-R0
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 17:00:29 -0500
+ (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xYWH9-0001ss-Gh
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 17:24:40 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xYVti-0002vi-9F
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 17:00:27 -0500
+ (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xYWH7-0001PN-Ou
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 17:24:39 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796162426;
+ s=mimecast20190719; t=1796163877;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding;
- bh=fLSawVySdDCtcR5EggqqaTzuVACXBGf6/3AaaKJ2N2g=;
- b=GXIr6tDFo7GeCcNvGIZ9mENaaopOz8EGb7bT8qLAs0A34sTMBGKqz9fxx/6Jjj+egVOKBr
- OemtCwUSMdsNmkHQVJhBlWjHS09e2W4hywDWYQnigSGjgFYwSC04hWTgkZ99mf5p/rxQ4q
- O1pP21bom74PRRSeBEErDZsBTxPjpMQ=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=JwqrB914FOvhM0U3m6biOlkbs47PIalDanXngl/jaNo=;
+ b=jASTIsW3stoBHig5L5harjT3pg8Km3Pq1iZr4s6MjbSVCF6O9FKnYnc9eO62dr34DaXS+a
+ 9y1/9AQtSBvObdTRFvGKVluUqBGCAevL8X6D3xTAkQSpDLpbw9Nxfy8PZHIgz4BZ48T4CZ
+ 87TXK6LBrJtL2K14AH4pWA7A/mzJ2qo=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-686-rRRnTPWkNqiRHdZZDRQgGw-1; Tue,
- 1 Dec 2026 22:00:20 +0000
-X-MC-Unique: rRRnTPWkNqiRHdZZDRQgGw-1
-X-Mimecast-MFC-AGG-ID: rRRnTPWkNqiRHdZZDRQgGw_1796162419
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-508-qgUM6fEtO3ihdy5reW38cg-1; Tue,
+ 1 Dec 2026 22:24:24 +0000
+X-MC-Unique: qgUM6fEtO3ihdy5reW38cg-1
+X-Mimecast-MFC-AGG-ID: qgUM6fEtO3ihdy5reW38cg_1796163863
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 291BA1933E86; Tue,  1 Dec 2026 22:00:19 +0000 (UTC)
-Received: from eblake.csb (headnet04.pony-001.prod.iad2.dc.redhat.com
+ by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 7CF9F196DFC0
+ for <qemu-devel@nongnu.org>; Tue,  1 Dec 2026 22:24:23 +0000 (UTC)
+Received: from redhat.com (headnet04.pony-001.prod.iad2.dc.redhat.com
  [10.2.32.116])
- by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id CBBC81954217; Tue,  1 Dec 2026 22:00:16 +0000 (UTC)
+ by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id F04022F3; Tue,  1 Dec 2026 22:24:21 +0000 (UTC)
+Date: Tue, 1 Dec 2026 16:24:16 -0600
 From: Eric Blake <eblake@redhat.com>
-To: qemu-devel@nongnu.org
-Cc: Kevin Wolf <kwolf@redhat.com>, Hanna Reitz <hreitz@redhat.com>,
- Vladimir Sementsov-Ogievskiy <vsementsov@yandex-team.ru>,
- qemu-block@nongnu.org (open list:Block layer core)
-Subject: [PATCH] nbd/server: Reject tls-authz without tls-creds
-Date: Tue,  1 Dec 2026 15:59:59 -0600
-Message-ID: <20261201220009.406226-2-eblake@redhat.com>
+To: Daniel =?utf-8?B?UC4gQmVycmFuZ8Op?= <berrange@redhat.com>
+Cc: qemu-devel@nongnu.org
+Subject: Re: [PATCH for 11.2] io: fix EOF check in websocket decoding code
+Message-ID: <aw9IiJy4tGr8bH72@redhat.com>
+References: <20261201184542.3212486-1-berrange@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-type: text/plain
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
+In-Reply-To: <20261201184542.3212486-1-berrange@redhat.com>
+User-Agent: NeoMutt/20260616
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 Received-SPF: pass client-ip=170.10.133.124; envelope-from=eblake@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: 5
@@ -78,45 +82,66 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-22.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-qemu-nbd already rejects --tls-authz without --tls-creds on the
-command line. However, the QMP nbd-server-start command was silent
-when requesting tls-authz without tls-creds, even though
-authentication is only possible when coupled with a TLS handshake.
-Although this is only a configuration bug on the part of the user, it
-is worth being noisy about the inconsistent request.
+On Tue, Dec 01, 2026 at 06:45:42PM +0000, Daniel P. Berrangé wrote:
+> qio_channel_websock_read_wire() will only mark the channel as
+> having hit EOF if the underlying channel reports EOF, and there
+> is no encoded data pending.
+> 
+> This is incorrect behaviour because 'encinput' may contain
+> cached data from a previous read off the wire, which is none the
+> less too short to allow a new websocket frame to be decoded
+> into 'rawinput'.
+> 
+> In this situation, if there is a watch on G_IO_IN, the code will
+> busy-wait repeatedly getting EOF from the underlying channel but
+> not reporting EOF upwards due to undecoded 'encinput'
+> 
+> To correctly handle this, when seeing EOF from the underlying
+> stream, only bubble it upwards if we failed to decode any
+> additional frames.
+> 
+> Fixes: https://gitlab.com/qemu-project/qemu/-/work_items/5030
+> Fixes: CVE-2026-141286
+> Signed-off-by: Daniel P. Berrangé <berrange@redhat.com>
+> ---
+>  io/channel-websock.c | 42 +++++++++++++++++++++++++++++++++++++-----
+>  1 file changed, 37 insertions(+), 5 deletions(-)
+> 
+> diff --git a/io/channel-websock.c b/io/channel-websock.c
+> index 646cd45be2a..eb999c2f4f0 100644
+> --- a/io/channel-websock.c
+> +++ b/io/channel-websock.c
+> @@ -965,10 +965,25 @@ static void qio_channel_websock_finalize(Object *obj)
+>  }
+>  
+>  
+> +/*
+> + * Called when either:
+> + *   - rawinput is empty and an read operation wants
+> + *     to decode more data
+> + *   - something has a watch on G_IO_IN and wants
+> + *     to know if decoded data is available
+> + *
+> + * At start of the call encinput may contain data
+> + * previously read off the wire during the handshake
+> + * that can be immediately decoded without reading
+> + * more data, or incomplete  frames that could not
 
-Reported-by: Kathryn Walker
-Fixes: https://gitlab.com/qemu-project/qemu/-/work-items/5028
-Signed-off-by: Eric Blake <eblake@redhat.com>
----
- blockdev-nbd.c | 5 +++++
- 1 file changed, 5 insertions(+)
+The doubled space is odd. That can be fixed up without needing a v2.
 
-diff --git a/blockdev-nbd.c b/blockdev-nbd.c
-index 696474aea93..e92a76f471e 100644
---- a/blockdev-nbd.c
-+++ b/blockdev-nbd.c
-@@ -171,6 +171,11 @@ void nbd_server_start(SocketAddress *addr, uint32_t handshake_max_secs,
-         return;
-     }
+Reviewed-by: Eric Blake <eblake@redhat.com>
 
-+    if (tls_authz && !tls_creds) {
-+        error_setg(errp, "tls-authz only makes sense with tls-creds");
-+        return;
-+    }
-+
-     nbd_server = g_new0(NBDServerData, 1);
-     nbd_server->max_connections = max_connections;
-     nbd_server->handshake_max_secs = handshake_max_secs;
 -- 
-2.56.1
+Eric Blake, Principal Software Engineer
+Red Hat, Inc.
+Virtualization:  qemu.org | libguestfs.org
 
 
