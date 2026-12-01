@@ -1,72 +1,80 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 115E5606A33D
-	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 17:09:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE734606A32F
+	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 17:15:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ovhcloud.com header.i=@ovhcloud.com header.a=rsa-sha256 header.s=mailout header.b=NqLfs4B2
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZkwZDZqS
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYRLY-00050N-93; Tue, 01 Dec 2026 12:08:53 -0500
+	id 1xYRQz-000788-Vf; Tue, 01 Dec 2026 12:14:29 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <guillaume.vincke@ovhcloud.com>)
- id 1xYRLM-0004zd-K4
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 12:08:42 -0500
-Received: from 2.mo15.mail-out.ovh.net ([5.135.90.179])
+ (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
+ id 1xYRQy-000779-3S
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 12:14:28 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <guillaume.vincke@ovhcloud.com>)
- id 1xYRLK-0005kb-91
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 12:08:40 -0500
-Received: from DAGFR11EX3.OVH.local (unknown [10.110.58.128])
- by mo15.mail-out.ovh.net (Postfix) with ESMTPS id 4jf6mL31szz3xWQ;
- Tue,  1 Dec 2026 17:08:34 +0000 (UTC)
-Received: from [10.15.146.202] (109.190.254.61) by DAGFR11EX3.OVH.local
- (172.16.2.113) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
- 2026 18:08:33 +0100
-Message-ID: <d304f23f-5cfa-48b4-8645-e68e68637736@ovhcloud.com>
-Date: Tue, 1 Dec 2026 18:08:33 +0100
+ (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
+ id 1xYRQw-0004KX-9w
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 12:14:27 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1796145264;
+ h=from:from:reply-to:reply-to:subject:subject:date:date:
+ message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+ content-type:content-type:in-reply-to:in-reply-to:  references:references;
+ bh=Hk5vGdbBVhwS6ihg5QFDpjdYJoYKHyFIOoHLcPlgjGM=;
+ b=ZkwZDZqS/vvxeGsaKAdTpbWTCYZAFapeMPpfPDXCkgiNGztgqYtNhdl2w/WDmTyDE8CGqe
+ 4QP2ljJ8sYcjmYtAaDqAaVlWmqUkG8j/XmBPXan/aYz8fKnA5DLUVr+s6fMlzQm8yYNl3O
+ sCAW+d0P2NtE02xAK5QEIBDt1mhspg0=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-671-9zrEKNo6NNCQCF88trDcjw-1; Tue,
+ 1 Dec 2026 17:14:20 +0000
+X-MC-Unique: 9zrEKNo6NNCQCF88trDcjw-1
+X-Mimecast-MFC-AGG-ID: 9zrEKNo6NNCQCF88trDcjw_1796145259
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 0F7921977310; Tue,  1 Dec 2026 17:14:19 +0000 (UTC)
+Received: from redhat.com (headnet04.pony-001.prod.iad2.dc.redhat.com
+ [10.2.32.116])
+ by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 4A1AF18046EB; Tue,  1 Dec 2026 17:14:17 +0000 (UTC)
+Date: Tue, 1 Dec 2026 17:14:14 +0000
+From: Daniel =?utf-8?B?UC4gQmVycmFuZ8Op?= <berrange@redhat.com>
+To: Guillaume Vincke <guillaume.vincke@ovhcloud.com>
+Cc: qemu-devel@nongnu.org, qemu-block@nongnu.org,
+ Eric Blake <eblake@redhat.com>,
+ Vladimir Sementsov-Ogievskiy <vsementsov@yandex-team.ru>,
+ Kevin Wolf <kwolf@redhat.com>, Hanna Reitz <hreitz@redhat.com>
+Subject: Re: [PATCH v4 1/3] nbd/client-connection: Fix client returning a
+ closed channel
+Message-ID: <aw8AZvHZeLu3DpCM@redhat.com>
+References: <20261130124444.256725-1-guillaume.vincke@ovhcloud.com>
+ <20261130124444.256725-2-guillaume.vincke@ovhcloud.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 1/2] nbd: Add an unstable query for the client state
-To: <eblake@redhat.com>
-CC: <qemu-devel@nongnu.org>, <qemu-block@nongnu.org>, Vladimir
- Sementsov-Ogievskiy <vsementsov@yandex-team.ru>, Kevin Wolf
- <kwolf@redhat.com>, Hanna Reitz <hreitz@redhat.com>, Markus Armbruster
- <armbru@redhat.com>
-References: <20261130111327.178850-1-guillaume.vincke@ovhcloud.com>
- <20261130111327.178850-2-guillaume.vincke@ovhcloud.com>
- <aw7amVX7A5ibWgTw@redhat.com>
-Content-Language: en-US
-From: guillaume vincke <guillaume.vincke@ovhcloud.com>
-In-Reply-To: <aw7amVX7A5ibWgTw@redhat.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: CAS4.OVH.local (172.16.1.4) To DAGFR11EX3.OVH.local
- (172.16.2.113)
-X-OVH-CORPLIMIT-SKIP: true
-x-ovh-tracer-id: 18379753033507946936
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTGgKSpX7qIIoGvokDz3kgLmZDMgzPUcDB80aGbircYlMzESmTLWCOAwhg2/V6nCOaRKvNKNfEAVIot3GAt3QxfgD8Ekd076dShB7zACa2B56MO1tkx5SaTa44P1JTG1bQyYusdvH//GqMkxDSr9W1D/cPaeYfrZfxhwmRiGRTH/yW8o95xhYvJtdY0ZS0XIDsukekXoFz/AduGaJxgGXLDFGLz7TU46gh+zhYr7/RrG5KoJhqKsDXch76kIKDxQlznH3mSuZjTHxb7+KWNSEUqldzIz+t1X9MLzHC/bS8SiaNlGVHLba4W3BAyx3z7o4a7pQP9/tAx0vSVFW5+xCFJkStyEZ0DxZ8Fzib7VEuvV1XuBVVgvX94P74QebEExgoymhNnMzljtpjY+jzA8A1aYP6e1EafHXGVZ5O+bHBbWezK1G4Y2OBv2iOw2kE2XPrIna7Aho1h2sWlT2vkbSIdcaHbiaKKttHiRajNMQPvMKIMrB+tehrJ+Bz3IBHNno0W8UyMVIsJhXfiGogbBafTDEfck5c+V95Aww0zYWYt2RyBeHYySHwECweRRsoQy8yKSz/ju8u93ZlvYbPtHEAWTlwZHoZBJO25KM6fMtMXDWsM7cJMCiHXiEUq4hMbQVwM9RiVWQF3M+m0ksSl853LndvYLlgOX4GuE3IeA2uwEKQ
-DKIM-Signature: a=rsa-sha256; bh=VCmo500mpskSVF+Efa2YkVrQ4Z6kYOb1LBJbH9l6sgk=; 
- c=relaxed/relaxed; d=ovhcloud.com; h=From; s=mailout;
- t=1796144914; v=1; 
- b=NqLfs4B2VFMtVNL7rlaV8fw5bZRx3sDTqJEUztMZv/sDLThLk/+iUiwLcCTww+T83cXohWT9
- xSAKpHtIo2ntOxbytPj1qnbkg/ZyiWi0u/GoRwS/r2eun2wbtaksfCssPuTyEpNeLkiXtqBr45m
- g4+HtaaqVGd+r19D9/ZT16NE=
-Received-SPF: pass client-ip=5.135.90.179;
- envelope-from=guillaume.vincke@ovhcloud.com; helo=2.mo15.mail-out.ovh.net
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261130124444.256725-2-guillaume.vincke@ovhcloud.com>
+User-Agent: Mutt/2.4.3 (2026-10-09)
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=berrange@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: 5
+X-Spam_score: 0.5
+X-Spam_bar: /
+X-Spam_report: (0.5 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -77,146 +85,120 @@ List-Post: <mailto:qemu-devel@nongnu.org>
 List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
+Reply-To: Daniel =?utf-8?B?UC4gQmVycmFuZ8Op?= <berrange@redhat.com>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/1/26 15:59, Eric Blake wrote:
-> On Mon, Nov 30, 2026 at 12:13:26PM +0100, Guillaume Vincke wrote:
->> At the moment, NBD client internals cannot be accessed. Therefore,
->> tests have to infer the client state from I/O results and wait with
->> sleeps, which is racy.
->>
->> Add the x-debug-query-nbd-client QMP command that reports the state of
->> the client's connection and of its connector. Other fields will be
->> added when needed.
->>
->> Signed-off-by: Guillaume Vincke <guillaume.vincke@ovhcloud.com>
->> Acked-by: Markus Armbruster <armbru@redhat.com>
->> ---
->>   qapi/block-core.json    | 87 +++++++++++++++++++++++++++++++++++++++++
->>   include/block/nbd.h     |  9 +++++
->>   block/nbd.c             | 57 +++++++++++++++++++++++++++
->>   nbd/client-connection.c | 22 +++++++++++
->>   4 files changed, 175 insertions(+)
->>
+On Mon, Nov 30, 2026 at 01:44:42PM +0100, Guillaume Vincke wrote:
+> When a server closes the connection after a successful handshake but
+> before running any operations, the channel returned by
+> nbd_co_establish_connection() is the closed one and the connect thread
+> is not started.
 > 
->> +++ b/qapi/block-core.json
+> When configured with reconnect-delay=0 (the default), this situation
+> generates at least two IO errors. The first one happens when trying to
+> issue an operation to the closed socket. The connect thread will be
+> started on the next request, which may happen long after, and will
+> create the second error as nbd_co_establish_connection() returns a NULL
+> channel.
 > 
->> +##
->> +{ 'enum': 'XDbgNbdClientConnectorState',
->> +  'data': [ 'idle', 'running', 'parked' ] }
+> Peeking the channel to detect FIN or RST avoids the first IO error and
+> does not delay the starting of the connect thread.
 > 
-> QAPI gives us an enum,...
+> Signed-off-by: Guillaume Vincke <guillaume.vincke@ovhcloud.com>
+> Reviewed-by: Eric Blake <eblake@redhat.com>
+> ---
+>  nbd/client-connection.c | 32 ++++++++++++++++++++++++++++++++
+>  1 file changed, 32 insertions(+)
 > 
->> +++ b/include/block/nbd.h
->> @@ -492,6 +492,15 @@ const char *nbd_mode_lookup(NBDMode mode);
->>   /* nbd/client-connection.c */
->>   void nbd_client_connection_enable_retry(NBDClientConnection *conn);
->>   
->> +typedef enum NBDClientConnectionThreadState {
->> +    NBD_CLIENT_CONNECTION_THREAD_IDLE,
->> +    NBD_CLIENT_CONNECTION_THREAD_RUNNING,
->> +    NBD_CLIENT_CONNECTION_THREAD_PARKED,
->> +} NBDClientConnectionThreadState;
-> 
-> ...but you are defining yet another one with similar naming. Is there
-> a reason we can't reuse the generated enum from QAPI?
+> diff --git a/nbd/client-connection.c b/nbd/client-connection.c
+> index 580ebe160b..78caea3c37 100644
+> --- a/nbd/client-connection.c
+> +++ b/nbd/client-connection.c
+> @@ -296,6 +296,23 @@ void nbd_client_connection_release(NBDClientConnection *conn)
+>      }
+>  }
+>  
+> +/* Only true when the peer closed the channel. Does not detect if dead. */
+> +static bool nbd_channel_is_closed(QIOChannel *ioc)
+> +{
+> +    char data;
+> +    struct iovec iov = { .iov_base = &data, .iov_len = 1 };
+> +    ssize_t len = -1;
+> +
+> +    if (!qio_channel_has_feature(ioc, QIO_CHANNEL_FEATURE_READ_MSG_PEEK)) {
+> +        return false;
+> +    }
+> +
+> +    len = qio_channel_readv_full(
+> +        ioc, &iov, 1, NULL, NULL, QIO_CHANNEL_READ_FLAG_MSG_PEEK, NULL);
+> +
+> +    return len == 0 || (len < 0 && len != QIO_CHANNEL_ERR_BLOCK);
+> +}
+> +
+>  /*
+>   * Get a new connection in context of @conn:
+>   *   if the thread is running, wait for completion
+> @@ -317,6 +334,7 @@ nbd_co_establish_connection(NBDClientConnection *conn, NBDExportInfo *info,
+>                              bool blocking, Error **errp)
+>  {
+>      QemuThread thread;
+> +    QIOChannel *ioc;
+>  
+>      if (conn->do_negotiation) {
+>          assert(info);
+> @@ -330,6 +348,20 @@ nbd_co_establish_connection(NBDClientConnection *conn, NBDExportInfo *info,
+>          assert(!conn->wait_co);
+>  
+>          if (!conn->running) {
+> +            if (conn->sioc) {
+> +                /* discard if the socket got closed by its peer */
+> +                ioc = QIO_CHANNEL(conn->sioc);
+> +                if (!qio_channel_set_blocking(ioc, false, NULL) ||
+> +                    nbd_channel_is_closed(ioc)) {
+> +
+> +                    qio_channel_close(ioc, NULL);
+> +                    object_unref(OBJECT(conn->sioc));
+> +                    conn->sioc = NULL;
+> +                    object_unref(OBJECT(conn->ioc));
+> +                    conn->ioc = NULL;
+> +                }
+> +            }
 
-My goal was to be consistent for both enums and decided to go with the
-extra one. I will remove it in v4.
+ nbd_channel_is_closed() could return "FALSE", and then the
+client could go away, before we get to this next part.
 
-> 
->> +++ b/block/nbd.c
-> 
->> +XDbgNbdClient *qmp_x_debug_query_nbd_client(const char *node_name,
->> +                                            Error **errp)
->> +{
->> +    BlockDriverState *bs;
->> +    BDRVNBDState *s;
->> +    XDbgNbdClient *info;
->> +
->> +    bs = bdrv_find_node(node_name);
->> +    if (!bs) {
->> +        error_setg(errp, "Node '%s' not found", node_name);
->> +        return NULL;
->> +    }
->> +
->> +    if (bs->drv != &bdrv_nbd &&
->> +        bs->drv != &bdrv_nbd_tcp &&
->> +        bs->drv != &bdrv_nbd_unix) {
->> +        error_setg(errp, "Node '%s' is not an NBD client", node_name);
->> +        return NULL;
->> +    }
->> +
->> +    s = bs->opaque;
->> +    info = g_new0(XDbgNbdClient, 1);
->> +    WITH_QEMU_LOCK_GUARD(&s->requests_lock) {
->> +        switch (s->state) {
->> +        case NBD_CLIENT_CONNECTING_WAIT:
->> +            info->state = XDBG_NBD_CLIENT_STATE_CONNECTING_WAIT;
->> +            break;
->> +        case NBD_CLIENT_CONNECTING_NOWAIT:
->> +            info->state = XDBG_NBD_CLIENT_STATE_CONNECTING_NOWAIT;
->> +            break;
->> +        case NBD_CLIENT_CONNECTED:
->> +            info->state = XDBG_NBD_CLIENT_STATE_CONNECTED;
->> +            break;
->> +        case NBD_CLIENT_QUIT:
->> +            info->state = XDBG_NBD_CLIENT_STATE_QUIT;
->> +            break;
->> +        }
-> 
-> Another example of mapping between an existing enum and a
-> QAPI-generated one; would it be smarter to just use the QAPI-generated
-> one everywhere? Although in that case, we would want naming better
-> than the XDBG_ prefix.
+IOW, peeking at the channel doesn't look like it is inherently
+fixing anything, instead it is playing with a race condition
+for when the peer closed the connection.
 
-I'd be happy to replace the NBDClientState with the QAPI enum if you
-think the XDBG prefix can be removed.
-Markus, would that be acceptable for the QAPI schema ?
 
+
+> +
+>              if (conn->sioc) {
+
+Identical condition to the newly added one above, so they
+could be one single condition
+
+>                  /* Previous attempt finally succeeded in background */
+>                  if (conn->do_negotiation) {
+> -- 
+> 2.43.0
 > 
->> +++ b/nbd/client-connection.c
->> @@ -42,6 +42,10 @@ struct NBDClientConnection {
->>       bool do_negotiation;
->>       bool do_retry;
->>   
->> +    /*
->> +     * @mutex is taken under BDRVNBDState.requests_lock. Calling back into the
->> +     * block driver with it held is unsafe.
->> +     */
->>       QemuMutex mutex;
->>   
->>       NBDExportInfo updated_info;
->> @@ -78,6 +82,24 @@ void nbd_client_connection_enable_retry(NBDClientConnection *conn)
->>       conn->do_retry = true;
->>   }
->>   
->> +NBDClientConnectionThreadState
->> +nbd_client_connection_get_thread_state(NBDClientConnection *conn)
->> +{
->> +    NBDClientConnectionThreadState ret;
->> +
->> +    WITH_QEMU_LOCK_GUARD(&conn->mutex) {
->> +        if (conn->running) {
->> +            ret = NBD_CLIENT_CONNECTION_THREAD_RUNNING;
->> +        } else if (conn->sioc) {
->> +            ret = NBD_CLIENT_CONNECTION_THREAD_PARKED;
->> +        } else {
->> +            ret = NBD_CLIENT_CONNECTION_THREAD_IDLE;
->> +        }
->> +    }
->> +
->> +    return ret;
->> +}
 > 
-> Overall, the idea makes sense.
 > 
+
+With regards,
+Daniel
+-- 
+|: https://berrange.com       ~~        https://hachyderm.io/@berrange :|
+|: https://libvirt.org          ~~          https://entangle-photo.org :|
+|: https://pixelfed.art/berrange   ~~    https://fstop138.berrange.com :|
 
 
