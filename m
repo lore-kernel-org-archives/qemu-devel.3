@@ -1,89 +1,87 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9D8B606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 15:18:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F665606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 15:24:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CuU8c8Va
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AU7GXMHb
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYPcb-0006Nh-Kk; Tue, 01 Dec 2026 10:18:23 -0500
+	id 1xYPie-0001Hs-S9; Tue, 01 Dec 2026 10:24:36 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xYPbM-0005tH-HY
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 10:17:05 -0500
-Received: from mail-pg1-x52d.google.com ([2607:f8b0:4864:20::52d])
+ (Exim 4.90_1) (envelope-from <daoen.zeng@gmail.com>)
+ id 1xYPid-0001Hg-MK
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 10:24:35 -0500
+Received: from mail-dl1-x1229.google.com ([2607:f8b0:4864:20::1229])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xYPbC-0003g4-Uu
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 10:16:59 -0500
-Received: by mail-pg1-x52d.google.com with SMTP id
- 41be03b00d2f7-cc4aa18f9afso4809163a12.3
- for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 07:16:52 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <daoen.zeng@gmail.com>)
+ id 1xYPib-0003zj-VZ
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 10:24:35 -0500
+Received: by mail-dl1-x1229.google.com with SMTP id
+ a92af1059eb24-1b563e32936so7470831c88.1
+ for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 07:24:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796138211; x=1796743011; darn=nongnu.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ d=gmail.com; s=20260707; t=1796138672; x=1796743472; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=dxe/JKFSq5t1Mrl6NNDwSWGIAOyWZC1v/5ThTAcRwRE=;
- b=CuU8c8Va/sSTEkgqts3+6F0m4uLd9bdc/KCeIXVj10r0rgbdvEp6uZWxxZRJy3IGhb
- SjtLW7ufbb0IIcJNoOuYbhWBwEvBI5+m23hsZF5g+wsxD7bvtDRurpwIzvX5IumoPoKo
- UVSLizn2SVoybwLBjZlZKi7mw9e12HA+f5N9Y/a4XcDCV8CD86BjKUqKOT18zvVWuB1Q
- SdWIzDRuxz7zDuwbZDoUBRdsltUlmFvSszbQaG4q6uWt3luZwg2eokGJtDzUk9Xm198W
- jH7w6mrJ4Az9Ppo+I1NCJCfCV+XjIfIBD9PJp2AJkW+a8OUauUHaAC7h7hRLccZ6ln33
- 5uSg==
+ bh=HKsEqwI/yfcl5v/heKwSJGg/BwrKR5zbLvJb2njRnoo=;
+ b=AU7GXMHblj9LOF86OTQWta6R10LOK7soOMutaWCfbMu73ghasHlP6kZxTHOc9siz3M
+ EqK5nLyFJ1ymW6ld9FbQwCxggACBBkvZQWgTJeNdlO/sMNxUJ5SoaKeEf2AtQ7s8k/Z2
+ cXd3EsLin2rSNjfWXw7cFh2sDaGxxqRndybYK7ecdqyMmFT6Iz+nuJhAb2YJu5mmb3nj
+ 6h4dG6rX456IrMhtea7KyXUbVAPUnqthEttgdTl8rkcSCIMAZ6ec5b7Ca4Std8upTccZ
+ 44HMB68V9OjPwBdrQBU3HligGC7rrfJV98uNXY4RXYc0jvdRkHqcmKM/NwLmVjqW6IzJ
+ dZpw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796138211; x=1796743011;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=dxe/JKFSq5t1Mrl6NNDwSWGIAOyWZC1v/5ThTAcRwRE=;
- b=Op5ESuvV/lbrGzq/cBVZiGtX3jA3kafjB//3LuYi+aCP8QM1mhc3iTNKSBFT75yG8q
- UjGYSujaTlf+dju7Kn4RvrAoHJS8iCzz2gGRlAJDBcuOQ3I4B+kIuNBzaKO3EAn3l+9Q
- xeVmsjpgF+IFSLVuZGbP8/0JufVOdKX3gh3x1pEe4Q8uxEq6TuAvffvGTfRCObv7hm4o
- MlagMfSdQI1BmoO6puB9fNz4bI80LIWOUq6wVQB5g+bUmK/Z5h/zEsQHw6QmVZy2JF3D
- fNk3pJ1/lolgReRjPrz2Hd3Dwr4obgovSI+Qzpg3mTb4czk+jdOyXiwFWYRAKJtO1CAM
- E6Uw==
-X-Gm-Message-State: APuU4Z8+eIbbYaqCYDWTaQcEQFPwVdIrzW8MDmIV5SDnAYbkxT3dgQt2
- azWqMNTeDPC1ndueizMEHiuIe7hbPcPNDvQJniXNpG2m+lKIZEh8L//S
-X-Gm-Gg: AZFdTZftlq6+fUIG9BS4tQCWtwgn/dYhM+4zJNYB0z7jnLNXlmuyjqmsnwYiw2CVFzY
- 844crX/onsBrEt+U+K/P6i3FKa1IXV257di/H0Mbk0Yrqdht/Y82EDpny7XlIt59H13I65PN13x
- uegS9WXLDK1StXENiDbymxAXn/w0Q9P/v+i4huszZbt/Men1A+IX0Ykw/ewD4NEw84xgixMkxEG
- Wgd2Ic0Cl0Ntf+cwz8dDDcA19zITa6ibsuDn7YJAdmCkj25lE/jRT0r1YJIEnf2r3XqGSTEz5bJ
- zVJIoyUWPK40dJVnDjVzAOankR7PrHRVGOc9E5aWKOozjkWA/jrImffn5r8mmYTNYug0TcvDdRu
- 0zIIPVNElvW31OiSbndAloJyQx5XGeHVcVHr1LngpHIQmpu3X/Npk3dzjoA8bwDjb3sDRJoJ+nL
- EthOiz4mS8kmkaDfDtB6Fq5YAEd5TI9kWNl/rslbn9TOuPCmnzjWubra+P/YcbY7SZNY1efKdnS
- 5QuHdYUlEkPATGfgfZviyT0i0FiB8axoHgesTeVPsAdccbi9GN3UDzVxqPfGKfQLDynxNHHXpVl
- b665WhTi2w+gG9XUaQbsupB5QC/LXJkfEpUgfv2YnTsLx8nPVWbkMfRnNpCsUoq2/s1SDevA6by
- IZ4yFQACCn0ul6lOm
-X-Received: by 2002:a17:90b:17cd:b0:3b4:1926:9e9c with SMTP id
- 98e67ed59e1d1-3b41c8ff562mr38588994a91.30.1796138211215; 
- Tue, 01 Dec 2026 07:16:51 -0800 (PST)
-Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
- [2605:bc80:3010:104:21e:67ff:fefd:7034])
- by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b4b0f482bdsm42865699a91.14.2026.12.01.07.16.50
+ d=1e100.net; s=20260707; t=1796138672; x=1796743472;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=HKsEqwI/yfcl5v/heKwSJGg/BwrKR5zbLvJb2njRnoo=;
+ b=l9fdKMCDHg6q2Hkg/JuAlfGnNgtNBYXrIVaRQS32OF/rLsju6z3994sossB9e3Ur52
+ NooO0e2rmK5PaJgKQAY+kT6roQCxi24B6le5VrJI8nDmkkHQk+z3/W15ug8OLp3V5+JD
+ RA9udAaEpPndasMZ+eUKPrj0b1XUO7YCFtkMX3Ps9xgNykchB20T+CV29dFUJCORTLeB
+ lScHSj4t+a/VuzLKPKdXOJyG+8qCFjQQKxpMdchWv6NnOEwa+rxnYY/RXbGbEbuS6tA/
+ pGs8n5m+ZKgHonNVin9ECftO+D7LpDyOagxli8V/8lUH04MbagSXcxbktPoE95JxcuDY
+ yr+A==
+X-Gm-Message-State: APuU4Z+e1zpmGgSpcqmQk6EU3hbHov3LkltgEjImJ5CRCNWnxCdxzm+1
+ to9V9iRFyMGX71PWAyba/Ls2/8MptrtNK7tYfSFhE3ysKG2W9OpRzoN7zASGz3PFmnk=
+X-Gm-Gg: AZFdTZewNKoc6lcjs5dMOX2qPxCRtwPLmcYW1UHPfYEtcBfQ69Co4RCOEJJrCCBWviv
+ t7v3DKELly9PgW6yw9LufpeeqieMN4yWvqKCSSKKSIsA9qJWfQ5/Ox8fdaBMkmQ+L5/h9IPYSkQ
+ 2GcJVE834bizuZjcLbXfkSchaIXVgALEcMlrM5KPU0O9VSpe7CPqt70/yAXB68sAHBbdPARm+Tn
+ VL4M5LdDzpNPZni7loRduCZyNEYgvXL9TPIacfCloFT6/i/IBvYMq9rwNUD43+qo+qKbwlvgfU4
+ jar2hafjkATPjMM/ybV82oFF7A67ZpLP04dLosbUajbM99TGV/Gym/ONv7VMQKfG6utonZVkYAp
+ D84ca2XP38NDd5cTlPCm3l8lksO9KVw5sXKXWT6V/cvAP6lkcePSl/3hdAIDBTmgrAhrFC2kAms
+ y/bAA2PI7qaXkpIv3IVwBWijoFUivIF4dPuvvJ1gls7Serr0FUhonoaCTAdgPJVfRP5uxd+FNp+
+ x4Ag0jd7hq+0Z7SGZuyl3ZIMAyXjR+oWIA560wTyCZTFQQiSedaabw9syzg+Rld228ljAvOMEHT
+ df+Qml/5UkhFAWFAkl2x06eMS8orI5PiiORjf8HtBX3pn+NLgNqJ699B1jccps0yZvxQWFAb6o7
+ IOQ==
+X-Received: by 2002:a05:7022:170d:b0:1b5:1c22:6fea with SMTP id
+ a92af1059eb24-1b5566a60efmr32767896c88.0.1796138672344; 
+ Tue, 01 Dec 2026 07:24:32 -0800 (PST)
+Received: from debian-zde-02.taild3f7fd.ts.net (45.62.118.35.16clouds.com.
+ [45.62.118.35]) by smtp.gmail.com with ESMTPSA id
+ a92af1059eb24-1b5568592adsm83501587c88.15.2026.12.01.07.24.30
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 07:16:50 -0800 (PST)
-From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Tue, 01 Dec 2026 15:16:49 +0000
-Subject: [PATCH 2/3] hw/sensor/emc141x: Convert to Resettable interface
+ Tue, 01 Dec 2026 07:24:31 -0800 (PST)
+From: Daoen Zeng <daoen.zeng@gmail.com>
+To: qemu-devel@nongnu.org
+Cc: kraxel@redhat.com, marcandre.lureau@redhat.com, farosas@suse.de,
+ lvivier@redhat.com, pbonzini@redhat.com
+Subject: [PATCH 2/3] audio/wavcapture,
+ ui/vnc: clear capture pointers on destroy
+Date: Tue,  1 Dec 2026 10:23:47 -0500
+Message-ID: <20261201152348.1108407-3-daoen.zeng@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261201152348.1108407-1-daoen.zeng@gmail.com>
+References: <20261201152348.1108407-1-daoen.zeng@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261201-sensor-resettable-v1-2-497c3be8ae80@gmail.com>
-References: <20261201-sensor-resettable-v1-0-497c3be8ae80@gmail.com>
-In-Reply-To: <20261201-sensor-resettable-v1-0-497c3be8ae80@gmail.com>
-To: qemu-devel@nongnu.org
-Cc: =?utf-8?q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>, 
- =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::52d;
- envelope-from=aleszlucero@gmail.com; helo=mail-pg1-x52d.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1229;
+ envelope-from=daoen.zeng@gmail.com; helo=mail-dl1-x1229.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -110,44 +108,62 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Replace the deprecated device_class_set_legacy_reset() with the
-Resettable interface by implementing the hold phase in
-emc141x_reset_hold().
+When an audio backend is cleaned up before frontend teardown,
+capture destroy callbacks run early. Clear the stored capture and
+backend pointers in wav_destroy() and audio_capture_destroy(), and
+guard wav_capture_destroy() against a NULL capture handle to avoid
+duplicate audio_be_del_capture() calls on exit.
 
-Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+Signed-off-by: Daoen Zeng <daoen.zeng@gmail.com>
 ---
- hw/sensor/emc141x.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ audio/wavcapture.c | 9 +++++++--
+ ui/vnc.c           | 3 +++
+ 2 files changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/hw/sensor/emc141x.c b/hw/sensor/emc141x.c
-index f53ee9f..d183fae 100644
---- a/hw/sensor/emc141x.c
-+++ b/hw/sensor/emc141x.c
-@@ -238,9 +238,9 @@ static const VMStateDescription vmstate_emc141x = {
+diff --git a/audio/wavcapture.c b/audio/wavcapture.c
+index 67bac380ac..df748997ae 100644
+--- a/audio/wavcapture.c
++++ b/audio/wavcapture.c
+@@ -67,9 +67,12 @@ static void wav_destroy (void *opaque)
+         if (fclose (wav->f)) {
+             error_report("wav_destroy: fclose failed: %s", strerror(errno));
+         }
++        wav->f = NULL;
      }
- };
  
--static void emc141x_reset(DeviceState *dev)
-+static void emc141x_reset_hold(Object *obj, ResetType type)
+-    g_free (wav->path);
++    wav->cap = NULL;
++    wav->audio_be = NULL;
++    g_clear_pointer(&wav->path, g_free);
+ }
+ 
+ static void wav_capture(void *opaque, const void *buf, int size)
+@@ -86,7 +89,9 @@ static void wav_capture_destroy (void *opaque)
  {
--    EMC141XState *s = EMC141X(dev);
-+    EMC141XState *s = EMC141X(obj);
-     int i;
+     WAVState *wav = opaque;
  
-     for (i = 0; i < SENSORS_COUNT_MAX; i++) {
-@@ -270,8 +270,9 @@ static void emc141x_class_init(ObjectClass *klass, const void *data)
+-    audio_be_del_capture(wav->audio_be, wav->cap, wav);
++    if (wav->cap) {
++        audio_be_del_capture(wav->audio_be, wav->cap, wav);
++    }
+     g_free (wav);
+ }
+ 
+diff --git a/ui/vnc.c b/ui/vnc.c
+index 10acb3e1e6..5c1114e66b 100644
+--- a/ui/vnc.c
++++ b/ui/vnc.c
+@@ -1244,6 +1244,9 @@ static void audio_capture_notify(void *opaque, audcnotification_e cmd)
+ 
+ static void audio_capture_destroy(void *opaque)
  {
-     DeviceClass *dc = DEVICE_CLASS(klass);
-     I2CSlaveClass *k = I2C_SLAVE_CLASS(klass);
-+    ResettableClass *rc = RESETTABLE_CLASS(klass);
++    VncState *vs = opaque;
++
++    vs->audio_cap = NULL;
+ }
  
--    device_class_set_legacy_reset(dc, emc141x_reset);
-+    rc->phases.hold = emc141x_reset_hold;
-     k->event = emc141x_event;
-     k->recv = emc141x_rx;
-     k->send = emc141x_tx;
-
+ static void audio_capture(void *opaque, const void *buf, int size)
 -- 
-2.53.0
+2.47.3
 
 
