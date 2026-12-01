@@ -1,57 +1,57 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5521F606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 10:53:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B437606A32A
+	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 10:53:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=CWvldS2e
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bXcrsd5V
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYLTm-0001JA-Uk; Tue, 01 Dec 2026 05:52:59 -0500
+	id 1xYLTm-0001Iw-PS; Tue, 01 Dec 2026 05:52:58 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xYLTX-0001FT-I6
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xYLTU-0001FB-P6
  for qemu-devel@nongnu.org; Tue, 01 Dec 2026 05:52:44 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xYLTU-0006XM-Jy
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 05:52:42 -0500
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xYLTP-0006Ws-OU
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 05:52:38 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796122360;
+ s=mimecast20190719; t=1796122355;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=IU6hfLd3Y3+ZNYqaKliiospN9NtFVqoJL+DZXcpob3U=;
- b=CWvldS2e0MAHC3JrdD2F3bh21AyV2QjGzhSQo7yAhZ2r6cM6D2WBnOjnd6Z30ML1Q0ummx
- kehknIEhMQhbnBZlbc8FlKRuD8ZicTgaKt0J40U+uiNIK4GOESiZvv+QMoLhpGPYgQqtS/
- 5fqzd8j+v4A0l/AoClspN40hli/VMJo=
+ bh=d/MrZUb08RZuCnkqw522rz9sOc055SosneU6SnLaKL0=;
+ b=bXcrsd5Vl4U7r34cGgUKBcQjbq+31p898xNTT4FeRwOySlZDXFjZSv3+e4ZPcRN3cWSxpx
+ RuCO5FQTs4d7Oji8VMysEgHShBWQWJ+mCTwVf4VgvmkRpjvMd6cAw2DgK+nkZRCtDbjBxf
+ 3CB+yl5dHhuHxKIfsilVuz6pmf4U9S8=
 Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-511-33NOOEeAMJq4R-rK41C43w-1; Tue,
- 1 Dec 2026 10:52:36 +0000
-X-MC-Unique: 33NOOEeAMJq4R-rK41C43w-1
-X-Mimecast-MFC-AGG-ID: 33NOOEeAMJq4R-rK41C43w_1796122356
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-614-V5goxXTvNdCFHVTzNkFJkg-1; Tue,
+ 1 Dec 2026 10:52:31 +0000
+X-MC-Unique: V5goxXTvNdCFHVTzNkFJkg-1
+X-Mimecast-MFC-AGG-ID: V5goxXTvNdCFHVTzNkFJkg_1796122350
 Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com
  (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
  by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id C6F191802509
- for <qemu-devel@nongnu.org>; Tue,  1 Dec 2026 10:52:35 +0000 (UTC)
+ id 6703E180250E
+ for <qemu-devel@nongnu.org>; Tue,  1 Dec 2026 10:52:30 +0000 (UTC)
 Received: from circe.redhat.com (unknown [10.44.48.27])
  by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 8463330002D3; Tue,  1 Dec 2026 10:52:34 +0000 (UTC)
+ id C7AE730002E8; Tue,  1 Dec 2026 10:52:28 +0000 (UTC)
 From: =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@redhat.com>
 To: qemu-devel@nongnu.org
 Cc: =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@redhat.com>,
- Peter Xu <peterx@redhat.com>
-Subject: [PULL 4/7] tests/unit/test-qtree: Drop unused destroy counters
-Date: Tue,  1 Dec 2026 11:52:21 +0100
-Message-ID: <20261201105224.175168-5-clg@redhat.com>
+ Anthony Harivel <aharivel@redhat.com>, Peter Xu <peterx@redhat.com>
+Subject: [PULL 1/7] qemu-vmsr-helper: Actually drop privileges
+Date: Tue,  1 Dec 2026 11:52:18 +0100
+Message-ID: <20261201105224.175168-2-clg@redhat.com>
 In-Reply-To: <20261201105224.175168-1-clg@redhat.com>
 References: <20261201105224.175168-1-clg@redhat.com>
 X-Archived-By: <archiver.kernel.org>
@@ -59,14 +59,14 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=clg@redhat.com;
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=clg@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
 X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
  SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -86,50 +86,52 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-destroyed_key_count and destroyed_value_count have been incremented in
-the key and value destroy notifies since the QTree import (commit
-e3feb2cc224f) but never checked. clang 23 reports them as
--Wunused-but-set-global:
+The uid and gid parsed from -u/--user and -g/--group are never used.
+clang 23 reports them as -Wunused-but-set-global:
 
-../tests/unit/test-qtree.c:42:14: error: variable 'destroyed_key_count' set but not used [-Werror,-Wunused-but-set-global]
-   42 | static guint destroyed_key_count;
-      |              ^
-../tests/unit/test-qtree.c:43:14: error: variable 'destroyed_value_count' set but not used [-Werror,-Wunused-but-set-global]
-   43 | static guint destroyed_value_count;
-      |              ^
+../tools/i386/qemu-vmsr-helper.c:59:12: error: variable 'uid' set but not used [-Werror,-Wunused-but-set-global]
+   59 | static int uid = -1;
+      |            ^
+../tools/i386/qemu-vmsr-helper.c:60:12: error: variable 'gid' set but not used [-Werror,-Wunused-but-set-global]
+   60 | static int gid = -1;
+      |            ^
 2 errors generated.
 
+The warning hides a real bug: drop_privileges() never calls
+capng_apply() and never switches to the requested user. Call
+capng_change_id() before capng_apply() so CAP_SYS_RAWIO survives the
+uid change.
+
+Fixes: 84369d762127 ("tools: build qemu-vmsr-helper")
+Cc: Anthony Harivel <aharivel@redhat.com>
 Reviewed-by: Peter Xu <peterx@redhat.com>
-Link: https://lore.kernel.org/qemu-devel/20261130125615.728947-5-clg@redhat.com
+Link: https://lore.kernel.org/qemu-devel/20261130125615.728947-2-clg@redhat.com
 Signed-off-by: Cédric Le Goater <clg@redhat.com>
 ---
- tests/unit/test-qtree.c | 4 ----
- 1 file changed, 4 deletions(-)
+ tools/i386/qemu-vmsr-helper.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/tests/unit/test-qtree.c b/tests/unit/test-qtree.c
-index 4d836d22c717..1f506ac72ef5 100644
---- a/tests/unit/test-qtree.c
-+++ b/tests/unit/test-qtree.c
-@@ -39,19 +39,15 @@ static gint my_search(gconstpointer a, gconstpointer b)
+diff --git a/tools/i386/qemu-vmsr-helper.c b/tools/i386/qemu-vmsr-helper.c
+index f12fd3c3e816..7b65387f9938 100644
+--- a/tools/i386/qemu-vmsr-helper.c
++++ b/tools/i386/qemu-vmsr-helper.c
+@@ -323,6 +323,16 @@ static int drop_privileges(void)
+         return -1;
+     }
  
- static gpointer destroyed_key;
- static gpointer destroyed_value;
--static guint destroyed_key_count;
--static guint destroyed_value_count;
- 
- static void my_key_destroy(gpointer key)
- {
-     destroyed_key = key;
--    destroyed_key_count++;
++    if (uid != -1 || gid != -1) {
++        if (capng_change_id(uid, gid, CAPNG_DROP_SUPP_GRP) < 0) {
++            return -1;
++        }
++    }
++
++    if (capng_apply(CAPNG_SELECT_BOTH) != 0) {
++        return -1;
++    }
++
+     return 0;
  }
- 
- static void my_value_destroy(gpointer value)
- {
-     destroyed_value = value;
--    destroyed_value_count++;
- }
- 
- static gint my_traverse(gpointer key, gpointer value, gpointer data)
+ #endif
 -- 
 2.56.1
 
