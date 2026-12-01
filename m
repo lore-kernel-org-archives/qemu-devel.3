@@ -1,97 +1,103 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27AFB606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 16:07:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32156606A32D
+	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 16:07:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wm30wAx5
+	dkim=pass (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=HGosN7L/
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYQNc-00024P-EQ; Tue, 01 Dec 2026 11:07:02 -0500
+	id 1xYQLL-0005V1-D6; Tue, 01 Dec 2026 11:04:35 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xYQNP-0001wd-GQ
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 11:06:43 -0500
-Received: from mail-pj1-x102f.google.com ([2607:f8b0:4864:20::102f])
+ (Exim 4.90_1) (envelope-from <max.chou@sifive.com>)
+ id 1xYQJy-0000j5-UQ
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 11:03:12 -0500
+Received: from mail-pl1-x635.google.com ([2607:f8b0:4864:20::635])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xYQNN-0005or-Fs
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 11:06:42 -0500
-Received: by mail-pj1-x102f.google.com with SMTP id
- 98e67ed59e1d1-3ac78f4c10bso5241034a91.1
- for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 08:06:40 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <max.chou@sifive.com>)
+ id 1xYQJv-0006Ot-RP
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 11:03:10 -0500
+Received: by mail-pl1-x635.google.com with SMTP id
+ d9443c01a7336-2f020d0169eso59606665ad.0
+ for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 08:03:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796141200; x=1796746000; darn=nongnu.org;
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=d/x0CTjMe3FVkjnLWAEjvtduQB4cC8gbTkJB+hKh+cQ=;
- b=wm30wAx5TA42BqkJIgwBOpd7/8qgsxSTFKWXHNGCJwIh0FZ1haiVlmn3q9H/QJd0Jo
- kc7HwszepeU61cfwKuyB7DTG0bj792EfWMtT1tSX+e80Vh4ByfpQ7XiNco1vwCt73yRe
- 7mwKk2R9RuwaCMrDEExtQX9rpEO4QlV6tbzPKmOIXx7a0pCmPh/zwy3SS4shUjKpo7bw
- RqrUDdLZ5EwZe+nRpZwAb39SiAOPSdog2+BkgEYQ0/z8i/JvYvspP5p4ylBuzHUcI693
- ht3Bd1KTmA/PXLmg7z149B/HVuqEqy5PBYkE3GS5FLfBZK8eWr0rF2jPQYlw0KVYsvBk
- 38kQ==
+ d=sifive.com; s=google; t=1796140986; x=1796745786; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=13EDeSlqL+uDdFeVdgBxRhVf48/WQPHEtPKc2q+8Kao=;
+ b=HGosN7L/5F+1MY4gu2rNROKzKifi4X8ms34+mMo2lv6TC6/83LWDJWoRRk3g5Ij6IB
+ kx8oefToL4vvKfhu229IQBAoKcGTWfRHcr+/NnuxoJ/uyqHhCHHIiYLS8EZtPHusxLfa
+ MrQ/P9CxJy4bBaXd9CyxRJ/UvRpdsMBqtZQlXLMdXJM92lo7iDYs3cU67xkoxJraaa2O
+ W9l1S09gAfPHYu4B6panB6yqtKeO77FwEmB3TAIC2G5bmPCqtIdBJoDlmNoSb/VAhvpP
+ LkzsuhFylI1ywiV8Lh85F6UKAB0jUvzDTczG9KOIlwgQgCCXcTbs/Fw4iFO/pAdXtuP2
+ wI+g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796141200; x=1796746000;
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=d/x0CTjMe3FVkjnLWAEjvtduQB4cC8gbTkJB+hKh+cQ=;
- b=uCLiYO0yP36kGO4Y+muWLvYpaohxgILZhbCd7vbeBd8l0puBj4ucg+1RgHIPzNqMUl
- sJKhNj9VBd7sRggKqzloDYPfTZpn4rjPqr+tbKQsLcZQW9uxk0yT/pDFmrOEd4rkNPbE
- WbbdTdzxTcsueoIwpBSmztP1EhkvOR0etD3LxpCGVgKuXHIwYrIxkLq1KaTCR+oEAjA9
- F7Jlw/ZWo5ad7Go3UwSdKd8ddJEAA1cJM1JfNFrt4B7wYxq8FEN7DQwSsX4FSDFcPIsM
- j/gTR3Ggx0gFZwVrhw0iMJGyvmK3qSvSLvBbQqxUKCX4Kr4ljTmrLY7t86HdjqBmDkNu
- MMIA==
-X-Gm-Message-State: APuU4Z81FCZeXaOz/H+5ff7e7YYJo3oNhGVbLih7E3m3mWcXBa6KBxLs
- NvtCMA9nVFZawYOmup8pC9UG2sREG8D0J5b6bCdQFMsZSEkeCS19txsU
-X-Gm-Gg: AZFdTZeNRLQRifA27e/Jb/oCFGGM2URiTlBJ+DLF6nSupLpl3sXkggEKBCZJ6Xu1Vsy
- yb6c71xbNetNF9lCGIRS9I5cSzW3ei3QMkXb3L9hSHwI7ugml1Y4V4213ACQ+j56BMS+cICZQ+r
- Fh5fSP2OcXd4aaYINgUwvQaCf9xMVLwhTqFwq1afNiut42W/TDx9xgRKduirSzZJp+vFqRVRhHi
- mXMs08aRhyF0pbLSNYAeA4pfv/Ly+UCRWYKfCHkctPskMZaYDHkTzrQH+ASWHTHiocpSwBYJsm0
- yfshXyLheZrrkUmTazIzdjSSl/MzG4LkjPjlePqZUkRIWO6CrltL1CHtjlEyjgbZPJdhj6PB/Fm
- h8SPt4XFrAyiDvnBNJGwgK2QAyzzVePoi6t+CmW72TEEnMp9D9fSCnOLCnUyk3np8oEPTuX85U4
- Yc0+JHvd7WLdzuyBgC4L11V1/as8pH5G9QbioOuJQdNBE5Z+ItPsHKcqh579jmsk0qdjcSAv1Fh
- beO9398+asUGX2Xmls6t17UPRQfKYGfG70sSmd3NR+W6n90mZZu1lTYUCS6ie1ClGC4physJpky
- bzNL3jaFy/C91s3GqYkErgnkZ1wtApkC5C5D888gMfZIyq7z64p7VruqLt9Nv/MBIHXm8b4K1Km
- /sUgcYcXzvn5J/CTeeQK+gNEz5bJqW40=
-X-Received: by 2002:a17:90b:3d92:b0:3b0:91ce:672e with SMTP id
- 98e67ed59e1d1-3b41c8dc8a3mr34393401a91.17.1796141199605; 
- Tue, 01 Dec 2026 08:06:39 -0800 (PST)
-Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
- [2605:bc80:3010:104:21e:67ff:fefd:7034])
- by smtp.gmail.com with ESMTPSA id
- 41be03b00d2f7-cde6cfcadffsm20237299a12.9.2026.12.01.08.06.38
+ d=1e100.net; s=20260707; t=1796140986; x=1796745786;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=13EDeSlqL+uDdFeVdgBxRhVf48/WQPHEtPKc2q+8Kao=;
+ b=TEb/HNoTVUTGfEn0cvXbUyseXvKg4YJqHSuUK32yDZT8sb2i1pCFXzRnTfP5C1Uadg
+ jEos3wiKpFtYYr40bUVQV4UdBU2k+sRf78ZLkUnk3ceX7ovJ3cOTznnC7+uWVLuhoDSU
+ dknVQ2n060BW/dE4yqv+kSuBVsLg1SUKi32ULi2HpkAgiKYjJZdkpoiES4srSBPhJbcX
+ Ze3jM2V/narcRP6o9nhV/WgqzWq95aWsC+iv5bVmeLSNOSIXOx4JLvPbUCOp6rQc3S/t
+ 79LjqOeyqsMYqtG5v/N+8sdHhbDJkqoOEl0LPIP2pRFXgkR6rWtmWWs+zgMGSlM1BOES
+ Ge/Q==
+X-Gm-Message-State: APuU4Z9ZgCjM6DD8OUppZ7/LBzmv6GO+LM3favzh7KlyGrRevvK+1U84
+ 579d9vlvFDoXj1hHUO0P8l+dXfUEv8cZ50XCGOYGulpbVBQXGenvr73qNI+cbidd8TraO6IsGEB
+ 0qOxmEU2N2gBe7knRwLnIVweN+RBCyZBTa2nowOXj9QRI5vS7mf3Dq+afDZY0cpEcW8B8UPZ7Wg
+ e9P9gPRwiJIk8lsOlBEKKbmXU8BnEjryFBfDkwvz4=
+X-Gm-Gg: AZFdTZcx6vTTde2F+zkWF1Y6GK5m5wcYIJsC6aicrZpP1czd9596cYOPhAD5SPQIttr
+ oFuhA0pmfo37Au+CwLZRQPnLT42HoFtG0Sj9dENnZPBXBl9L6MiU8FPeTvaYsg3yaQoYlqlKPsC
+ Zq2ttMOPa8WIbtiSLr3SlHE7oDw2ZfiSKbpTvCJo/hgYCuKRM7LdfZd7SOLDjTt7R6Z2Y9gw+nh
+ qwT2yNp6Bn24zxsJ+Kq6/DVZd7YDczFkpMcKrKSbqs8x2HIUDJYuETx4dnhKNtaCAT+FVxFJuJV
+ YA1thgdD/7Mu+KHi6MZdPWZ9bN7O9drO9zeMFlLwhjnAgVokv2eMrpPtWgkoFRLtDg6RJAuCaFW
+ y27WU2kGpWPHabfhhYkg/AS6jmJyyMZX6qgNPdgKv+UAwSJUJf3apu+7CYWeSWAqSDPTkyrXqY+
+ UxndZMzz7A313RrSBgzF6pu0eAqe1hJ1ilSEwfvXkmoUC3LTPMBkGmT9g17VZhM1PDBEP63iEid
+ SgMNllGEwLJhH5b8Yxc+ducd0yluO4Q/XU5XOIr5BSypwZmb+vSzSc837KjbTuyKISUlC9RRozi
+ p1GzAQwlRqBDd/uaJxloAzWO9dkEUDxixnEGIGxFlV8+ztTyT3BC1iSBkGLdY5tg5CPAyYMgnPh
+ n/3+GOZ6iAtB+4AE1ZDc3gXSlRA60kCzrk5r2yuUBMp/A7eOCEo1vsWbGq5E6NfUVRHNXDIv8xO
+ Nw64nIFCQSnODO7Q==
+X-Received: by 2002:a17:902:cf0b:b0:2ed:4c7a:31e4 with SMTP id
+ d9443c01a7336-2f03ef59365mr378301445ad.1.1796140984772; 
+ Tue, 01 Dec 2026 08:03:04 -0800 (PST)
+Received: from duncan.localdomain (114-35-142-126.hinet-ip.hinet.net.
+ [114.35.142.126]) by smtp.gmail.com with ESMTPSA id
+ d9443c01a7336-2f08d73dfe0sm149803225ad.69.2026.12.01.08.03.02
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 08:06:39 -0800 (PST)
-From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Tue, 01 Dec 2026 16:06:38 +0000
-Subject: [PATCH] hw/tricore/tricore_testdevice: Drop empty legacy reset handler
+ Tue, 01 Dec 2026 08:03:04 -0800 (PST)
+From: Max Chou <max.chou@sifive.com>
+To: qemu-devel@nongnu.org,
+	qemu-riscv@nongnu.org
+Cc: Palmer Dabbelt <palmer@dabbelt.com>,
+ Alistair Francis <Alistair.Francis@wdc.com>,
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ Aurelien Jarno <aurelien@aurel32.net>,
+ Peter Maydell <peter.maydell@linaro.org>,
+ =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
+ Weiwei Li <liwei1518@gmail.com>, Liu Zhiwei <zhiwei_liu@linux.alibaba.com>,
+ Chao Liu <chao.liu@processmission.com>, Max Chou <max.chou@sifive.com>
+Subject: [PATCH v1 37/38] disas/riscv: Support Zvfbdota32f extension
+Date: Wed,  2 Dec 2026 00:00:57 +0800
+Message-ID: <20261201160100.1911581-38-max.chou@sifive.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261201160100.1911581-1-max.chou@sifive.com>
+References: <20261201160100.1911581-1-max.chou@sifive.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261201-tricore-resettable-v1-1-784df2009941@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBBG4auQWdukHQGJVzEsoPzAGANmphoTw
- t2puvwW721kUIHRtdhI8RaTdckIp4Li3C0TnAzZxJ7rwD64pBJXhVMYUur6BxxXgRvflJdzWVE
- On4pRPr/prf3bXv0dMX1PtO8HJ30SnHYAAAA=
-X-Change-ID: 20261201-tricore-resettable-251280847345
-To: qemu-devel@nongnu.org
-Cc: qemu-trivial@nongnu.org, 
- =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::102f;
- envelope-from=aleszlucero@gmail.com; helo=mail-pj1-x102f.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::635;
+ envelope-from=max.chou@sifive.com; helo=mail-pl1-x635.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -103,67 +109,51 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-tricore_testdevice_reset() is an empty no-op and TYPE_TRICORE_TESTDEVICE
-inherits directly from TYPE_SYS_BUS_DEVICE which does not implement a
-reset method. Remove the empty callback, its legacy reset registration,
-and the now-empty class_init function.
+Adds support to disassemble Zvfbdota32f instructions.
+- vfbdota.vv
 
-Cc: qemu-trivial@nongnu.org
-Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Reviewed-by: Chao Liu <chao.liu@processmission.com>
+Tested-by: Chao Liu <chao.liu@processmission.com>
+Signed-off-by: Max Chou <max.chou@sifive.com>
 ---
- hw/tricore/tricore_testdevice.c | 12 ------------
- 1 file changed, 12 deletions(-)
+ disas/riscv-op.c.inc | 1 +
+ disas/riscv.c        | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/hw/tricore/tricore_testdevice.c b/hw/tricore/tricore_testdevice.c
-index 2eb1673..b543c43 100644
---- a/hw/tricore/tricore_testdevice.c
-+++ b/hw/tricore/tricore_testdevice.c
-@@ -36,10 +36,6 @@ static uint64_t tricore_testdevice_read(void *opaque, hwaddr offset,
-     return 0xdeadbeef;
- }
- 
--static void tricore_testdevice_reset(DeviceState *dev)
--{
--}
--
- static const MemoryRegionOps tricore_testdevice_ops = {
-     .read = tricore_testdevice_read,
-     .write = tricore_testdevice_write,
-@@ -58,19 +54,11 @@ static void tricore_testdevice_init(Object *obj)
-                           "tricore_testdevice", 0x4);
- }
- 
--static void tricore_testdevice_class_init(ObjectClass *klass, const void *data)
--{
--    DeviceClass *dc = DEVICE_CLASS(klass);
--
--    device_class_set_legacy_reset(dc, tricore_testdevice_reset);
--}
--
- static const TypeInfo tricore_testdevice_info = {
-     .name          = TYPE_TRICORE_TESTDEVICE,
-     .parent        = TYPE_SYS_BUS_DEVICE,
-     .instance_size = sizeof(TriCoreTestDeviceState),
-     .instance_init = tricore_testdevice_init,
--    .class_init    = tricore_testdevice_class_init,
- };
- 
- static void tricore_testdevice_register_types(void)
-
----
-base-commit: 9751c62358073580cbf330a4df22077a7c6a407c
-change-id: 20261201-tricore-resettable-251280847345
-
-Best regards,
---  
-Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+diff --git a/disas/riscv-op.c.inc b/disas/riscv-op.c.inc
+index 58f6ddac35a..779fc26a27c 100644
+--- a/disas/riscv-op.c.inc
++++ b/disas/riscv-op.c.inc
+@@ -538,6 +538,7 @@ OP(vdivu_vv, "vdivu.vv", rv_codec_v_r, rv_fmt_vd_vs2_vs1_vm)
+ OP(vdivu_vx, "vdivu.vx", rv_codec_v_r, rv_fmt_vd_vs2_rs1_vm)
+ OP(vfadd_vf, "vfadd.vf", rv_codec_v_r, rv_fmt_vd_vs2_fs1_vm)
+ OP(vfadd_vv, "vfadd.vv", rv_codec_v_r, rv_fmt_vd_vs2_vs1_vm)
++OP(vfbdota_vv, "vfbdota.vv", rv_codec_v_r_ci, rv_fmt_vd_vs2_vs1_ci_vm)
+ OP(vfclass_v, "vfclass.v", rv_codec_v_r, rv_fmt_vd_vs2_vm)
+ OP(vfcvt_f_x_v, "vfcvt.f.x.v", rv_codec_v_r, rv_fmt_vd_vs2_vm)
+ OP(vfcvt_f_xu_v, "vfcvt.f.xu.v", rv_codec_v_r, rv_fmt_vd_vs2_vm)
+diff --git a/disas/riscv.c b/disas/riscv.c
+index a124cbb4bbe..8330ba34a30 100644
+--- a/disas/riscv.c
++++ b/disas/riscv.c
+@@ -2647,6 +2647,7 @@ static const rv_opcode_data *decode_inst_opcode(rv_decode *dec, rv_isa isa)
+                 case 36: return &op_vfwdota_vv;
+                 case 38: return &op_vfqwdota_vv;
+                 case 39: return &op_vfqwdota_alt_vv;
++                case 43: return &op_vfbdota_vv;
+                 case 44: return &op_vfwbdota_vv;
+                 case 46: return &op_vfqwbdota_vv;
+                 case 47: return &op_vfqwbdota_alt_vv;
+-- 
+2.43.0
 
 
