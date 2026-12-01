@@ -1,87 +1,83 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F665606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 15:24:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2B61606A331
+	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 15:24:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AU7GXMHb
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EzgVILG7
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYPie-0001Hs-S9; Tue, 01 Dec 2026 10:24:36 -0500
+	id 1xYPiU-0001GE-8S; Tue, 01 Dec 2026 10:24:26 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daoen.zeng@gmail.com>)
- id 1xYPid-0001Hg-MK
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 10:24:35 -0500
-Received: from mail-dl1-x1229.google.com ([2607:f8b0:4864:20::1229])
+ id 1xYPiS-0001Fn-06
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 10:24:24 -0500
+Received: from mail-dl1-x1234.google.com ([2607:f8b0:4864:20::1234])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <daoen.zeng@gmail.com>)
- id 1xYPib-0003zj-VZ
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 10:24:35 -0500
-Received: by mail-dl1-x1229.google.com with SMTP id
- a92af1059eb24-1b563e32936so7470831c88.1
- for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 07:24:33 -0800 (PST)
+ id 1xYPiQ-00035w-8y
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 10:24:23 -0500
+Received: by mail-dl1-x1234.google.com with SMTP id
+ a92af1059eb24-1b5a2fca231so766579c88.1
+ for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 07:24:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796138672; x=1796743472; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=HKsEqwI/yfcl5v/heKwSJGg/BwrKR5zbLvJb2njRnoo=;
- b=AU7GXMHblj9LOF86OTQWta6R10LOK7soOMutaWCfbMu73ghasHlP6kZxTHOc9siz3M
- EqK5nLyFJ1ymW6ld9FbQwCxggACBBkvZQWgTJeNdlO/sMNxUJ5SoaKeEf2AtQ7s8k/Z2
- cXd3EsLin2rSNjfWXw7cFh2sDaGxxqRndybYK7ecdqyMmFT6Iz+nuJhAb2YJu5mmb3nj
- 6h4dG6rX456IrMhtea7KyXUbVAPUnqthEttgdTl8rkcSCIMAZ6ec5b7Ca4Std8upTccZ
- 44HMB68V9OjPwBdrQBU3HligGC7rrfJV98uNXY4RXYc0jvdRkHqcmKM/NwLmVjqW6IzJ
- dZpw==
+ d=gmail.com; s=20260707; t=1796138660; x=1796743460; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=Z4b3C684tAVIHNEB788Ri5m+rnvgtF5s988j2p19qbE=;
+ b=EzgVILG7vU3JkAeoO/3JZq0WkddWA6xiAhYmrCBq/LhJLGzA1ilBCm5K01GB4MJpWX
+ eWRm0uYhkA2yjiB+atGs4qyvhAg3hoU46Lcad1Uf2SJ2ZkzTVTulnSl7YQqvhva3gYdP
+ HZaV5HiFno1P0MPZk3ORbuB5Rm65TRmQY28MtGwFwwYafusmwebsmyC9OBjhThKuXSfU
+ 0KMWWFAPgxEbp6Ul9se4JmQCGOoC0NltRHcyelAx2O9V1zlqWUuFSIfQRkaFcJp8tKR3
+ Hcx2HFt4vMk5VAUOjXSsLqKZYoZsCjAHnCJlQGcOessJGg5RfwDGmTap4Aor6uhFh6Jp
+ tSLQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796138672; x=1796743472;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=HKsEqwI/yfcl5v/heKwSJGg/BwrKR5zbLvJb2njRnoo=;
- b=l9fdKMCDHg6q2Hkg/JuAlfGnNgtNBYXrIVaRQS32OF/rLsju6z3994sossB9e3Ur52
- NooO0e2rmK5PaJgKQAY+kT6roQCxi24B6le5VrJI8nDmkkHQk+z3/W15ug8OLp3V5+JD
- RA9udAaEpPndasMZ+eUKPrj0b1XUO7YCFtkMX3Ps9xgNykchB20T+CV29dFUJCORTLeB
- lScHSj4t+a/VuzLKPKdXOJyG+8qCFjQQKxpMdchWv6NnOEwa+rxnYY/RXbGbEbuS6tA/
- pGs8n5m+ZKgHonNVin9ECftO+D7LpDyOagxli8V/8lUH04MbagSXcxbktPoE95JxcuDY
- yr+A==
-X-Gm-Message-State: APuU4Z+e1zpmGgSpcqmQk6EU3hbHov3LkltgEjImJ5CRCNWnxCdxzm+1
- to9V9iRFyMGX71PWAyba/Ls2/8MptrtNK7tYfSFhE3ysKG2W9OpRzoN7zASGz3PFmnk=
-X-Gm-Gg: AZFdTZewNKoc6lcjs5dMOX2qPxCRtwPLmcYW1UHPfYEtcBfQ69Co4RCOEJJrCCBWviv
- t7v3DKELly9PgW6yw9LufpeeqieMN4yWvqKCSSKKSIsA9qJWfQ5/Ox8fdaBMkmQ+L5/h9IPYSkQ
- 2GcJVE834bizuZjcLbXfkSchaIXVgALEcMlrM5KPU0O9VSpe7CPqt70/yAXB68sAHBbdPARm+Tn
- VL4M5LdDzpNPZni7loRduCZyNEYgvXL9TPIacfCloFT6/i/IBvYMq9rwNUD43+qo+qKbwlvgfU4
- jar2hafjkATPjMM/ybV82oFF7A67ZpLP04dLosbUajbM99TGV/Gym/ONv7VMQKfG6utonZVkYAp
- D84ca2XP38NDd5cTlPCm3l8lksO9KVw5sXKXWT6V/cvAP6lkcePSl/3hdAIDBTmgrAhrFC2kAms
- y/bAA2PI7qaXkpIv3IVwBWijoFUivIF4dPuvvJ1gls7Serr0FUhonoaCTAdgPJVfRP5uxd+FNp+
- x4Ag0jd7hq+0Z7SGZuyl3ZIMAyXjR+oWIA560wTyCZTFQQiSedaabw9syzg+Rld228ljAvOMEHT
- df+Qml/5UkhFAWFAkl2x06eMS8orI5PiiORjf8HtBX3pn+NLgNqJ699B1jccps0yZvxQWFAb6o7
- IOQ==
-X-Received: by 2002:a05:7022:170d:b0:1b5:1c22:6fea with SMTP id
- a92af1059eb24-1b5566a60efmr32767896c88.0.1796138672344; 
- Tue, 01 Dec 2026 07:24:32 -0800 (PST)
+ d=1e100.net; s=20260707; t=1796138660; x=1796743460;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=Z4b3C684tAVIHNEB788Ri5m+rnvgtF5s988j2p19qbE=;
+ b=i4nrfys3EiUGb3BOkhEQnwc2l2sHd3atRrH+/oqPFqAbH9BY7RpXK3JsVh8Z5DJEDO
+ gLcLOpRa4XUgOkCo3EeP+73AasYthSsH06UNd2d5bohSFqCuxF2DM5wdeiQDyz6qQ3MF
+ sa9OJPTclzasC9YhAcK7lC2n5EXi6NRGG96gdp2WtvxDsAd/9oszpj9Q2D1CuegjzUA1
+ mzCGTnXxhCSUQccLBWstobAYE9aKI5Z13+q0Gh2zzyE68eYXEzvnQuyXOj8VBP5HCq2w
+ h/9IoHu4QStEid5CratqQH8/49fWqeLA7gYluLlYv7WJIe0a3KyEi8t62A9NQHg0LVsp
+ zPEg==
+X-Gm-Message-State: APuU4Z+koYI5QFBbH6mlUc/9ib/irNz8EZkMdTmtFHChHEyjgabTN6wz
+ JL5CMD/0MZt8619VJrJNF1CZnPjygmY4WoKMDQ29tfVBFkLW7Og9suB82T7iN5kvUdQ=
+X-Gm-Gg: AZFdTZeYixZm2FX+Kzl7L/llLBNF1bHq8pCBg+UG/Jcc1YaHbMVMHFc8co6H0WiKB7V
+ EpGQZmjfS8ApxrTfpzIrRTTvgF3ogvFMSyWAFt1g9Hj11htzHAClVq/KwCPe/ysaQdnagCwiYZ9
+ mpV/paUqlwICaJRw7pI3ZsPayanAUJAVZpD09hQTkEyncbbSd88fN8uFXXF2yF9ohdgBOyT9KvG
+ p4+DaB+xq82H96kFhhbEDbQ2yz9b/UqhpGnYOWxAZvyzFWj062aQ/iRXdfzX8Pydw8ZSHsOWRco
+ xOFgxpstsPLN7Uo1+tSTm37M6f4MNed+PbOWeve5hx9lGraIS31spCxJo8h5iP6yn4LgPc1Cuw4
+ Qu3kOQ9aMWmUB6TUYxFEYa1xoIxkFSfU0ntI+fEjGze1DRX934Kt7KqMha4pieL1zJDKG1XJD2h
+ b1vdPgNIoGLj9ydu7YNjMAIr83iwm4Bgt8MTmj4TXS9oG1e02aoLAowHJwGVqaoM2m/0DqFkiks
+ 00pUp56jcxr+9sn2Ki9iFIaBrVWkSooIH4N5348e+ZRmyvC31bpktZtclwSieKUUaZlE314fmR2
+ 9ypLxdXc8HCTO4nj01jgFWz4L4dZKQFGYEppKUQXduc5sPqJ05HKCGjKoBKYin1yIb0p8xY/Sum
+ LDg==
+X-Received: by 2002:a05:701b:4506:20b0:14e:61bb:ec3d with SMTP id
+ a92af1059eb24-1b556906918mr34390922c88.16.1796138659994; 
+ Tue, 01 Dec 2026 07:24:19 -0800 (PST)
 Received: from debian-zde-02.taild3f7fd.ts.net (45.62.118.35.16clouds.com.
  [45.62.118.35]) by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1b5568592adsm83501587c88.15.2026.12.01.07.24.30
+ a92af1059eb24-1b5568592adsm83501587c88.15.2026.12.01.07.24.17
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 07:24:31 -0800 (PST)
+ Tue, 01 Dec 2026 07:24:18 -0800 (PST)
 From: Daoen Zeng <daoen.zeng@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: kraxel@redhat.com, marcandre.lureau@redhat.com, farosas@suse.de,
  lvivier@redhat.com, pbonzini@redhat.com
-Subject: [PATCH 2/3] audio/wavcapture,
- ui/vnc: clear capture pointers on destroy
-Date: Tue,  1 Dec 2026 10:23:47 -0500
-Message-ID: <20261201152348.1108407-3-daoen.zeng@gmail.com>
+Subject: [PATCH 0/3] audio: clean up audio backends before QOM finalize
+Date: Tue,  1 Dec 2026 10:23:45 -0500
+Message-ID: <20261201152348.1108407-1-daoen.zeng@gmail.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261201152348.1108407-1-daoen.zeng@gmail.com>
-References: <20261201152348.1108407-1-daoen.zeng@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1229;
- envelope-from=daoen.zeng@gmail.com; helo=mail-dl1-x1229.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1234;
+ envelope-from=daoen.zeng@gmail.com; helo=mail-dl1-x1234.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -100,69 +96,44 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When an audio backend is cleaned up before frontend teardown,
-capture destroy callbacks run early. Clear the stored capture and
-backend pointers in wav_destroy() and audio_capture_destroy(), and
-guard wav_capture_destroy() against a NULL capture handle to avoid
-duplicate audio_be_del_capture() calls on exit.
+During QEMU shutdown, audio_cleanup() unparents the audiodevs
+container. However, remaining software and hardware voices hold
+references to their audio backends, preventing backend finalization.
 
-Signed-off-by: Daoen Zeng <daoen.zeng@gmail.com>
----
- audio/wavcapture.c | 9 +++++++--
- ui/vnc.c           | 3 +++
- 2 files changed, 10 insertions(+), 2 deletions(-)
+For the WAV backend, this leaves the RIFF header incomplete when
+QEMU exits before any audio samples are played.
 
-diff --git a/audio/wavcapture.c b/audio/wavcapture.c
-index 67bac380ac..df748997ae 100644
---- a/audio/wavcapture.c
-+++ b/audio/wavcapture.c
-@@ -67,9 +67,12 @@ static void wav_destroy (void *opaque)
-         if (fclose (wav->f)) {
-             error_report("wav_destroy: fclose failed: %s", strerror(errno));
-         }
-+        wav->f = NULL;
-     }
- 
--    g_free (wav->path);
-+    wav->cap = NULL;
-+    wav->audio_be = NULL;
-+    g_clear_pointer(&wav->path, g_free);
- }
- 
- static void wav_capture(void *opaque, const void *buf, int size)
-@@ -86,7 +89,9 @@ static void wav_capture_destroy (void *opaque)
- {
-     WAVState *wav = opaque;
- 
--    audio_be_del_capture(wav->audio_be, wav->cap, wav);
-+    if (wav->cap) {
-+        audio_be_del_capture(wav->audio_be, wav->cap, wav);
-+    }
-     g_free (wav);
- }
- 
-diff --git a/ui/vnc.c b/ui/vnc.c
-index 10acb3e1e6..5c1114e66b 100644
---- a/ui/vnc.c
-+++ b/ui/vnc.c
-@@ -1244,6 +1244,9 @@ static void audio_capture_notify(void *opaque, audcnotification_e cmd)
- 
- static void audio_capture_destroy(void *opaque)
- {
-+    VncState *vs = opaque;
-+
-+    vs->audio_cap = NULL;
- }
- 
- static void audio_capture(void *opaque, const void *buf, int size)
+This series introduces an explicit audio backend cleanup method
+before object unparenting, updates capture frontend pointers when
+their captures are destroyed, and adds a qtest to verify the WAV
+header after QEMU exits normally.
+
+Daoen Zeng (3):
+  audio: introduce audio_be_cleanup() before QOM finalize
+  audio/wavcapture, ui/vnc: clear capture pointers on destroy
+  tests/qtest: add test for audio backend cleanup on exit
+
+ MAINTAINERS                      |   1 +
+ audio/audio-be.c                 |  16 +++++
+ audio/audio-mixeng-be.c          | 105 +++++++++++++++++++------------
+ audio/audio.c                    |  19 +++++-
+ audio/audio_template.h           |  21 +++++++
+ audio/wavcapture.c               |   9 ++-
+ include/qemu/audio.h             |   2 +
+ tests/qtest/audio-cleanup-test.c |  50 +++++++++++++++
+ tests/qtest/meson.build          |   1 +
+ ui/vnc.c                         |   3 +
+ 10 files changed, 184 insertions(+), 43 deletions(-)
+ create mode 100644 tests/qtest/audio-cleanup-test.c
+
 -- 
 2.47.3
 
