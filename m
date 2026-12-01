@@ -1,56 +1,58 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21D8E606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 10:53:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C20A606A327
+	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 10:53:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Z160bh3b
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=i+tt6H55
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYLUD-0001ci-Jz; Tue, 01 Dec 2026 05:53:25 -0500
+	id 1xYLUC-0001Xl-5n; Tue, 01 Dec 2026 05:53:25 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xYLTf-0001IP-KY
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 05:52:51 -0500
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xYLTX-0001FV-Ig
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 05:52:44 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xYLTe-0006YF-1D
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 05:52:51 -0500
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xYLTV-0006XU-HR
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 05:52:43 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796122370;
+ s=mimecast20190719; t=1796122361;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=B62qg5sdZcalZOOCfjXrWkllLS8t62zSugzPeYqz4sQ=;
- b=Z160bh3bXDjHDgjPW73NfN9K+e0LkjluCizkuJXUVrvIVcfvHUEXPO2l4CrhFTKG3rfGk/
- zcMVmw3hoiaVeHliA2wa/2xOL/yYqTktDsJmwdvVKCO/7Cp7lDDki/UxqnS2tZi7pr3zMA
- w0rE5Ph8DTSlQrBr+p1xVZP1j/fwQx0=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ bh=Jr/kfxm3fi1Lv6ZYMjK5IoOV1OszihkQc4B0eNpyjWg=;
+ b=i+tt6H55JuVVKhVc85TQvh5saS0GTE8XGffHAy+Tq25RwBnCg2mMFF5n+d/NtlTPtfotS3
+ oeWLVRyhLJqk8FSuIpyVqEmpALCchQJB3V5bhAyJl8J/pRoI/D92SXQkYIiEtPsIoG61qr
+ RbIGETMONUWlkHuqHSTtnWIoXifM/TM=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-692-o4X_g9d6MECvVQI4KI7llw-1; Tue,
- 1 Dec 2026 10:52:40 +0000
-X-MC-Unique: o4X_g9d6MECvVQI4KI7llw-1
-X-Mimecast-MFC-AGG-ID: o4X_g9d6MECvVQI4KI7llw_1796122359
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-620-QP2_yPiIMgmwaCzlUxz41Q-1; Tue,
+ 1 Dec 2026 10:52:38 +0000
+X-MC-Unique: QP2_yPiIMgmwaCzlUxz41Q-1
+X-Mimecast-MFC-AGG-ID: QP2_yPiIMgmwaCzlUxz41Q_1796122357
 Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com
  (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 490D21802506; Tue,  1 Dec 2026 10:52:39 +0000 (UTC)
+ by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 99F1E180ACF2
+ for <qemu-devel@nongnu.org>; Tue,  1 Dec 2026 10:52:37 +0000 (UTC)
 Received: from circe.redhat.com (unknown [10.44.48.27])
  by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 1543030002E9; Tue,  1 Dec 2026 10:52:37 +0000 (UTC)
+ id 6BC3730002D3; Tue,  1 Dec 2026 10:52:36 +0000 (UTC)
 From: =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@redhat.com>
 To: qemu-devel@nongnu.org
 Cc: =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@redhat.com>,
- =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-Subject: [PULL 6/7] vfio/pci: Fix crash when BAR has zero size
-Date: Tue,  1 Dec 2026 11:52:23 +0100
-Message-ID: <20261201105224.175168-7-clg@redhat.com>
+ Peter Xu <peterx@redhat.com>
+Subject: [PULL 5/7] tests/unit/test-rcu-list: Drop unused n_nodes/n_updates
+ counters
+Date: Tue,  1 Dec 2026 11:52:22 +0100
+Message-ID: <20261201105224.175168-6-clg@redhat.com>
 In-Reply-To: <20261201105224.175168-1-clg@redhat.com>
 References: <20261201105224.175168-1-clg@redhat.com>
 X-Archived-By: <archiver.kernel.org>
@@ -78,48 +80,88 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When the host kernel fails to assign a BAR (broken BIOS "Above 4G
-Decoding" or ReBAR configuration), the VFIO kernel interface reports
-a zero size. In that case, vfio_region_setup() skips allocating
-region->mem, leaving it NULL.
+n_nodes lost its last user when commit 8a5956ad6392 ("rcu tests: fix
+compilation on 32-bit ppc") dropped the "val" list member; n_updates
+was never read. clang 23 reports them as -Wunused-but-set-global:
 
-Then, vfio_bar_quirk_setup() calls the BAR quirk probes and passes
-a NULL region->mem pointer to memory_region_add_subregion_overlap(),
-causing a segfault in memory_region_update_container_subregions().
+../tests/unit/test-rcu-list.c:34:18: error: variable 'n_updates' set but not used [-Werror,-Wunused-but-set-global]
+   34 | static long long n_updates = 0LL;
+      |                  ^
+../tests/unit/test-rcu-list.c:37:18: error: variable 'n_nodes' set but not used [-Werror,-Wunused-but-set-global]
+   37 | static long long n_nodes = 0LL;
+      |                  ^
+2 errors generated.
 
-Skip quirk setup in vfio_realize() for zero size regions.
+Remove both globals and the local accumulators feeding them.
 
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/2732
-Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
-Link: https://lore.kernel.org/qemu-devel/20261109121401.973836-1-clg@redhat.com
+Reviewed-by: Peter Xu <peterx@redhat.com>
+Link: https://lore.kernel.org/qemu-devel/20261130125615.728947-6-clg@redhat.com
 Signed-off-by: Cédric Le Goater <clg@redhat.com>
 ---
- hw/vfio/pci.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ tests/unit/test-rcu-list.c | 11 -----------
+ 1 file changed, 11 deletions(-)
 
-diff --git a/hw/vfio/pci.c b/hw/vfio/pci.c
-index 960786607779..cb7cc011fcca 100644
---- a/hw/vfio/pci.c
-+++ b/hw/vfio/pci.c
-@@ -3658,7 +3658,9 @@ static void vfio_pci_realize(PCIDevice *pdev, Error **errp)
-     }
+diff --git a/tests/unit/test-rcu-list.c b/tests/unit/test-rcu-list.c
+index 8dde3e61a84b..e0c2778d47db 100644
+--- a/tests/unit/test-rcu-list.c
++++ b/tests/unit/test-rcu-list.c
+@@ -31,10 +31,8 @@
  
-     for (i = 0; i < PCI_ROM_SLOT; i++) {
--        vfio_bar_quirk_setup(vdev, i);
-+        if (vdev->bars[i].size) {
-+            vfio_bar_quirk_setup(vdev, i);
-+        }
-     }
+ static QemuMutex counts_mutex;
+ static long long n_reads = 0LL;
+-static long long n_updates = 0LL;
+ static int64_t n_reclaims;
+ static int64_t n_nodes_removed;
+-static long long n_nodes = 0LL;
+ static int g_test_in_charge = 0;
  
-     if (!vfio_pci_interrupt_setup(vdev, errp)) {
+ static int nthreadsrunning;
+@@ -200,8 +198,6 @@ static void *rcu_q_reader(void *arg)
+ static void *rcu_q_updater(void *arg)
+ {
+     int j, target_el;
+-    long long n_nodes_local = 0;
+-    long long n_updates_local = 0;
+     long long n_removed_local = 0;
+     struct list_element *el, *prev_el;
+ 
+@@ -234,19 +230,15 @@ static void *rcu_q_updater(void *arg)
+             j++;
+             if (target_el == j) {
+                 struct list_element *new_el = g_new(struct list_element, 1);
+-                n_nodes_local++;
+                 TEST_LIST_INSERT_AFTER_RCU(el, new_el, entry);
+                 break;
+             }
+         }
+ 
+-        n_updates_local += 2;
+         synchronize_rcu();
+     }
+     synchronize_rcu();
+     qemu_mutex_lock(&counts_mutex);
+-    n_nodes += n_nodes_local;
+-    n_updates += n_updates_local;
+     qatomic_set(&n_nodes_removed, n_nodes_removed + n_removed_local);
+     qemu_mutex_unlock(&counts_mutex);
+     return NULL;
+@@ -262,9 +254,6 @@ static void rcu_qtest_init(void)
+         new_el = g_new(struct list_element, 1);
+         TEST_LIST_INSERT_HEAD_RCU(&Q_list_head, new_el, entry);
+     }
+-    qemu_mutex_lock(&counts_mutex);
+-    n_nodes += RCU_Q_LEN;
+-    qemu_mutex_unlock(&counts_mutex);
+ }
+ 
+ static void rcu_qtest_run(int duration, int nreaders)
 -- 
 2.56.1
 
