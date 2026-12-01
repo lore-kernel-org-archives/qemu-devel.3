@@ -1,109 +1,68 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F023606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 14:59:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2562C606A329
+	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 15:00:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LsJIiXno;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ebQcjdte
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eYOtJZJa
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYPKE-00075s-PT; Tue, 01 Dec 2026 09:59:22 -0500
+	id 1xYPKm-0007LN-2Q; Tue, 01 Dec 2026 09:59:56 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <tcalifano@redhat.com>)
- id 1xYPKD-00075R-DJ
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 09:59:21 -0500
+ (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xYPKc-0007Im-CP
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 09:59:49 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <tcalifano@redhat.com>)
- id 1xYPKB-000750-4u
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 09:59:21 -0500
+ (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xYPKa-0000dm-P1
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 09:59:46 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796137158;
+ s=mimecast20190719; t=1796137183;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=cE8w5PjjRGgXFYZdcHge1NCqeE+c6XEyzNRn2D4scqE=;
- b=LsJIiXnodEJmJB8EwiLdCQyr5J3twni0xuc/MPslMV3t/pDsutg/nBAmCEwQu9fpb7QRbD
- mxNGLw3TFSvxsviGQMcjRuhGHVTHczAGoQk+MCynbFBYTpUKY+3lGHbi250K4XrELvVNy/
- MyNVswE5TvaDq45whXIEc62UecLVei4=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-368-IN9xCFOYOdORJ3YByHXDuQ-1; Tue, 1 Dec 2026 14:59:17 +0000
-X-MC-Unique: IN9xCFOYOdORJ3YByHXDuQ-1
-X-Mimecast-MFC-AGG-ID: IN9xCFOYOdORJ3YByHXDuQ_1796137156
-Received: by mail-wr1-f70.google.com with SMTP id
- ffacd0b85a97d-4915ba023d4so7805770f8f.0
- for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 06:59:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1796137156; x=1796741956; darn=nongnu.org;
- h=in-reply-to:references:cc:to:from:subject:message-id:date
- :content-type:content-transfer-encoding:mime-version:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=cE8w5PjjRGgXFYZdcHge1NCqeE+c6XEyzNRn2D4scqE=;
- b=ebQcjdteVctUqEckn9K00Y/X0DRSRDTPuPElyDOdC25PgOZGZXWOV1TRsIIvb7HC9J
- E9zln7q4vmHZN23prwKMrKTr3uPKPEB6BvBQZy1rcx+356coknpBlknIed2BaD+m0UMJ
- aQkJ3lk0+tbUA9Ze4XYZ/vApBe6MhURyeWeOKq2pQ8coIPWU1wGvukF6FJ8al6PyMcGx
- N3peu1b6iwMmnvhVVD2iSJQWYTBOGBPDFpRDDmvUw6dyRkloDAnxcMcHcbZBuwqI/fK1
- osOUziTHaSoHWt5+bFxjOqPif0vXGt0w1lpo476EX9A08JssiBmSfmLkdEtYx9xzHAYH
- cJEg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796137156; x=1796741956;
- h=in-reply-to:references:cc:to:from:subject:message-id:date
- :content-type:content-transfer-encoding:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=cE8w5PjjRGgXFYZdcHge1NCqeE+c6XEyzNRn2D4scqE=;
- b=N90V7hUImK2Jzyr/LT7lsVshnHiRPha1QD9yJbshFQ1yfdQTq1yDWRAckiQVjNqkIb
- ZY6LQ60jz06JkuOh6vsuesRKj98Gc0Y85U7PBNXXRczt778KxNaBcVtvJGcWNGFpn0+n
- lBOUMseJrmHo+TmmgGhRvqIDIZ2jR5H94jLLXUXBpygj22kYyusJe3zBEZsDsA0eXX2j
- Yv9daBhvKJl4oe5z293QS2fw1GBN9wcHRTmY/VQG/Go5HVPnvoA5CPhcgLCxOWtuo0bg
- ZqKBIPT2yy0kD0LV1Gulv6hUV+m61KbKQyf+9zqNOlRltRjFLSVxSe1QSaE2xzSCDs0s
- Y94g==
-X-Forwarded-Encrypted: i=1;
- AL+hErF5vHlBhRlJAXkrexVXdZHSVJKa4kH/90+0FP6O3+MXoQ0sAdTRKluxIQNdY2DBGztrgN/EJxLs+psC@nongnu.org
-X-Gm-Message-State: APuU4Z9p5YM1J2TOHy/UqteEpF+qnsHcgn+NLsiZ7JDARXTSffrQ/Uvc
- 8eAQ3yUc/A0sfP7BFntrtivgGgW/B/uHfpzzt/iasBiflB3QU5TOoZxCxqR89zH/FCVJilDookR
- cX1cxr9GS22XOKAq075fWGRXO0dOxplKy/PWvYIJ3WtFaeKGrHU4UrF52
-X-Gm-Gg: AZFdTZfHBFTWz39Mr/Ac3fjzfUilfroxbYwvWPBYP2rduD1NeYGcFivPCYMopU2QqRl
- MQK27CiNwEqANVPYZuhiTvrk0NZYfn1XR/u/5Gp2QM56z3eW4+/MzerXHRKa6gFVsCfxtraaS61
- beiRsEzD2PRaaTTc4HqliguM7D5yZGj/pdNfHgNdrvkZM7dnxBNxE5tOyAvhDArok4+MX0q4t2D
- VadYSfSYOoBiCxYwFdLv0wNOP9EMFUcZKxsZujzLhDAb3VcgBNE9UxG25ZVuk6FK3IWw2ITFvhy
- fXjCEse7/1fLxfje7l0oQPurCGKLlMEmA5EetDRvFw0B7AssbXC//RpdNOfxbvqTlqIjo0/CUzK
- gKrIQM2yNE0LDNgmPQ4Fh/5+rnUjieihYqBA=
-X-Received: by 2002:a05:600c:a086:b0:4af:c210:5b3f with SMTP id
- 5b1f17b1804b1-4bb88817ef1mr773358065e9.24.1796137155778; 
- Tue, 01 Dec 2026 06:59:15 -0800 (PST)
-X-Received: by 2002:a05:600c:a086:b0:4af:c210:5b3f with SMTP id
- 5b1f17b1804b1-4bb88817ef1mr773355875e9.24.1796137153619; 
- Tue, 01 Dec 2026 06:59:13 -0800 (PST)
-Received: from localhost ([213.175.37.14]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bb853a9846sm1181245885e9.11.2026.12.01.06.59.12
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 01 Dec 2026 06:59:13 -0800 (PST)
+ bh=W/qVKkxYvR5q/yzP2y1pguXS8H2O2KB2RKzVmxovm4g=;
+ b=eYOtJZJa1YsXzad1RNhBuu8aLxt82Cs+74m/ZO3ho8UZzI+wQFXZHhDo6TFuZraJQFI+cv
+ lg79EZzl7nHU3lrAiJshzYMJAFuaMTkoNyNrf2aGR7jQvD4gEhSHi4jaF8FDGXSfbhszHJ
+ TuetVO3FYf3EmoOj7R6p9wZXW1otnYY=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-684-LK062kIZO8O-jRVL-c4y4w-1; Tue,
+ 1 Dec 2026 14:59:39 +0000
+X-MC-Unique: LK062kIZO8O-jRVL-c4y4w-1
+X-Mimecast-MFC-AGG-ID: LK062kIZO8O-jRVL-c4y4w_1796137175
+Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id ADF97180A9E0; Tue,  1 Dec 2026 14:59:34 +0000 (UTC)
+Received: from redhat.com (headnet04.pony-001.prod.iad2.dc.redhat.com
+ [10.2.32.116])
+ by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id A90D81955F0E; Tue,  1 Dec 2026 14:59:30 +0000 (UTC)
+Date: Tue, 1 Dec 2026 08:59:25 -0600
+From: Eric Blake <eblake@redhat.com>
+To: Guillaume Vincke <guillaume.vincke@ovhcloud.com>
+Cc: qemu-devel@nongnu.org, qemu-block@nongnu.org, 
+ Vladimir Sementsov-Ogievskiy <vsementsov@yandex-team.ru>,
+ Kevin Wolf <kwolf@redhat.com>, Hanna Reitz <hreitz@redhat.com>, 
+ Markus Armbruster <armbru@redhat.com>
+Subject: Re: [PATCH v3 1/2] nbd: Add an unstable query for the client state
+Message-ID: <aw7amVX7A5ibWgTw@redhat.com>
+References: <20261130111327.178850-1-guillaume.vincke@ovhcloud.com>
+ <20261130111327.178850-2-guillaume.vincke@ovhcloud.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 01 Dec 2026 15:59:12 +0100
-Message-Id: <DN9HHCMG6T54.3MIQV5NUR4YNA@redhat.com>
-Subject: Re: [PATCH 11/11] hw/usb/pc87560-ohci: Convert to Resettable interface
-From: "Tommaso Califano" <tcalifano@redhat.com>
-To: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>,
- <qemu-devel@nongnu.org>
-Cc: "Peter Maydell" <peter.maydell@linaro.org>, "Jean-Christophe Dubois"
- <jcd@tribudubois.net>, <qemu-arm@nongnu.org>, "Richard Henderson"
- <richard.henderson@linaro.org>, "Helge Deller" <deller@gmx.de>,
- <qemu-devel-bounces+tcalifano=redhat.com@nongnu.org>
-X-Mailer: aerc 0.22.0
-References: <20261130-b4-usb-resettable-v1-0-2ee503f50c8a@gmail.com>
- <20261130-b4-usb-resettable-v1-11-2ee503f50c8a@gmail.com>
-In-Reply-To: <20261130-b4-usb-resettable-v1-11-2ee503f50c8a@gmail.com>
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=tcalifano@redhat.com;
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130111327.178850-2-guillaume.vincke@ovhcloud.com>
+User-Agent: NeoMutt/20260616
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=eblake@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
@@ -123,64 +82,139 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon Nov 30, 2026 at 9:02 PM CET, Oscar Alejandro S=C3=A1nchez Lucero wro=
-te:
-> Replace the transitional device_class_set_legacy_reset() wrapper with
-> the ResettableClass interface by implementing the hold phase in
-> usb_ohci_reset_pci_hold().
->
-> Signed-off-by: Oscar Alejandro S=C3=A1nchez Lucero <aleszlucero@gmail.com=
->
-
-Reviewed-by: Tommaso Califano <tcalifano@redhat.com>
-
+On Mon, Nov 30, 2026 at 12:13:26PM +0100, Guillaume Vincke wrote:
+> At the moment, NBD client internals cannot be accessed. Therefore,
+> tests have to infer the client state from I/O results and wait with
+> sleeps, which is racy.
+> 
+> Add the x-debug-query-nbd-client QMP command that reports the state of
+> the client's connection and of its connector. Other fields will be
+> added when needed.
+> 
+> Signed-off-by: Guillaume Vincke <guillaume.vincke@ovhcloud.com>
+> Acked-by: Markus Armbruster <armbru@redhat.com>
 > ---
->  hw/usb/pc87560-ohci.c | 8 ++++----
->  1 file changed, 4 insertions(+), 4 deletions(-)
->
-> diff --git a/hw/usb/pc87560-ohci.c b/hw/usb/pc87560-ohci.c
-> index cc00f6e..5c18206 100644
-> --- a/hw/usb/pc87560-ohci.c
-> +++ b/hw/usb/pc87560-ohci.c
-> @@ -280,10 +280,9 @@ static void usb_ohci_exit(PCIDevice *dev)
->      timer_free(s->eof_timer);
->  }
-> =20
-> -static void usb_ohci_reset_pci(DeviceState *d)
-> +static void usb_ohci_reset_pci_hold(Object *obj, ResetType type)
->  {
-> -    PCIDevice *dev =3D PCI_DEVICE(d);
-> -    OHCIPCIState *ohci =3D NSC_PCI_OHCI(dev);
-> +    OHCIPCIState *ohci =3D NSC_PCI_OHCI(obj);
->      OHCIState *s =3D &ohci->state;
-> =20
->      ohci_hard_reset(s);
-> @@ -315,6 +314,7 @@ static void ohci_pci_class_init(ObjectClass *klass, c=
-onst void *data)
->  {
->      DeviceClass *dc =3D DEVICE_CLASS(klass);
->      PCIDeviceClass *k =3D PCI_DEVICE_CLASS(klass);
-> +    ResettableClass *rc =3D RESETTABLE_CLASS(klass);
-> =20
->      k->realize       =3D usb_ohci_realize_pci;
->      k->exit          =3D usb_ohci_exit;
-> @@ -333,7 +333,7 @@ static void ohci_pci_class_init(ObjectClass *klass, c=
-onst void *data)
->      dc->hotpluggable =3D false;
->      dc->user_creatable =3D false;
->      dc->vmsd         =3D &vmstate_ohci;
-> -    device_class_set_legacy_reset(dc, usb_ohci_reset_pci);
-> +    rc->phases.hold =3D usb_ohci_reset_pci_hold;
->  }
-> =20
->  static const TypeInfo ohci_pci_info =3D {
+>  qapi/block-core.json    | 87 +++++++++++++++++++++++++++++++++++++++++
+>  include/block/nbd.h     |  9 +++++
+>  block/nbd.c             | 57 +++++++++++++++++++++++++++
+>  nbd/client-connection.c | 22 +++++++++++
+>  4 files changed, 175 insertions(+)
+> 
 
+> +++ b/qapi/block-core.json
+
+> +##
+> +{ 'enum': 'XDbgNbdClientConnectorState',
+> +  'data': [ 'idle', 'running', 'parked' ] }
+
+QAPI gives us an enum,...
+
+> +++ b/include/block/nbd.h
+> @@ -492,6 +492,15 @@ const char *nbd_mode_lookup(NBDMode mode);
+>  /* nbd/client-connection.c */
+>  void nbd_client_connection_enable_retry(NBDClientConnection *conn);
+>  
+> +typedef enum NBDClientConnectionThreadState {
+> +    NBD_CLIENT_CONNECTION_THREAD_IDLE,
+> +    NBD_CLIENT_CONNECTION_THREAD_RUNNING,
+> +    NBD_CLIENT_CONNECTION_THREAD_PARKED,
+> +} NBDClientConnectionThreadState;
+
+...but you are defining yet another one with similar naming. Is there
+a reason we can't reuse the generated enum from QAPI?
+
+> +++ b/block/nbd.c
+
+> +XDbgNbdClient *qmp_x_debug_query_nbd_client(const char *node_name,
+> +                                            Error **errp)
+> +{
+> +    BlockDriverState *bs;
+> +    BDRVNBDState *s;
+> +    XDbgNbdClient *info;
+> +
+> +    bs = bdrv_find_node(node_name);
+> +    if (!bs) {
+> +        error_setg(errp, "Node '%s' not found", node_name);
+> +        return NULL;
+> +    }
+> +
+> +    if (bs->drv != &bdrv_nbd &&
+> +        bs->drv != &bdrv_nbd_tcp &&
+> +        bs->drv != &bdrv_nbd_unix) {
+> +        error_setg(errp, "Node '%s' is not an NBD client", node_name);
+> +        return NULL;
+> +    }
+> +
+> +    s = bs->opaque;
+> +    info = g_new0(XDbgNbdClient, 1);
+> +    WITH_QEMU_LOCK_GUARD(&s->requests_lock) {
+> +        switch (s->state) {
+> +        case NBD_CLIENT_CONNECTING_WAIT:
+> +            info->state = XDBG_NBD_CLIENT_STATE_CONNECTING_WAIT;
+> +            break;
+> +        case NBD_CLIENT_CONNECTING_NOWAIT:
+> +            info->state = XDBG_NBD_CLIENT_STATE_CONNECTING_NOWAIT;
+> +            break;
+> +        case NBD_CLIENT_CONNECTED:
+> +            info->state = XDBG_NBD_CLIENT_STATE_CONNECTED;
+> +            break;
+> +        case NBD_CLIENT_QUIT:
+> +            info->state = XDBG_NBD_CLIENT_STATE_QUIT;
+> +            break;
+> +        }
+
+Another example of mapping between an existing enum and a
+QAPI-generated one; would it be smarter to just use the QAPI-generated
+one everywhere? Although in that case, we would want naming better
+than the XDBG_ prefix.
+
+> +++ b/nbd/client-connection.c
+> @@ -42,6 +42,10 @@ struct NBDClientConnection {
+>      bool do_negotiation;
+>      bool do_retry;
+>  
+> +    /*
+> +     * @mutex is taken under BDRVNBDState.requests_lock. Calling back into the
+> +     * block driver with it held is unsafe.
+> +     */
+>      QemuMutex mutex;
+>  
+>      NBDExportInfo updated_info;
+> @@ -78,6 +82,24 @@ void nbd_client_connection_enable_retry(NBDClientConnection *conn)
+>      conn->do_retry = true;
+>  }
+>  
+> +NBDClientConnectionThreadState
+> +nbd_client_connection_get_thread_state(NBDClientConnection *conn)
+> +{
+> +    NBDClientConnectionThreadState ret;
+> +
+> +    WITH_QEMU_LOCK_GUARD(&conn->mutex) {
+> +        if (conn->running) {
+> +            ret = NBD_CLIENT_CONNECTION_THREAD_RUNNING;
+> +        } else if (conn->sioc) {
+> +            ret = NBD_CLIENT_CONNECTION_THREAD_PARKED;
+> +        } else {
+> +            ret = NBD_CLIENT_CONNECTION_THREAD_IDLE;
+> +        }
+> +    }
+> +
+> +    return ret;
+> +}
+
+Overall, the idea makes sense.
+
+-- 
+Eric Blake, Principal Software Engineer
+Red Hat, Inc.
+Virtualization:  qemu.org | libguestfs.org
 
 
