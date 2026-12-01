@@ -1,153 +1,61 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D670606A336
-	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 09:45:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E5B8606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 10:18:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iDt7nuMN;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=S4OPwD8Y
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=5WF5vgdm
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYKQD-0002F5-Gs; Tue, 01 Dec 2026 04:45:13 -0500
+	id 1xYKq3-0001RC-8p; Tue, 01 Dec 2026 05:11:55 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xYKQB-0002E0-Eo
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 04:45:11 -0500
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+ (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
+ id 1xYKpk-0001Lh-6t; Tue, 01 Dec 2026 05:11:36 -0500
+Received: from canpmsgout02.his.huawei.com ([113.46.200.217])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xYKQ9-00063q-5s
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 04:45:10 -0500
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B14u5vc742680
- for <qemu-devel@nongnu.org>; Tue, 1 Dec 2026 09:45:06 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- +lWaQi5LENu9tWkLsuVcJyMmn5Fi7DI2ECyLLILjH0U=; b=iDt7nuMNxCDqEZsH
- aac04fzwnZbgVK7XOrd8WCiar7/TWjjOj5h+C6xSBQQBaSFe/nb3+fzmmWlN7c5a
- tz9WzpfU96BVQEwuwA4noncbOBwl1lb+fb9fEcjHwfTXqBYjvrUexPCNCOM0PQsx
- H3lasSnAPntUGOLU+DpjZfE2hGxRASvzio3QLE/1kQ3s3qpMQLyiJZzozRccw+Zw
- 4atdNck1+W/4TZyI9TZHZz029LayGJw4xAZIU9WJ5Fu8kYTgoyf4YTa7W4R+ZK7h
- s6XH4ZwhoC2BVNnsLirIMsMqVE6CPXLEN1xAoAQS9OU2dfyT2entqX94nzhP2Pq6
- Qy5m/A==
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com
- [74.125.82.197])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9qn4s5fg-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 09:45:06 +0000 (GMT)
-Received: by mail-dy1-f197.google.com with SMTP id
- 5a478bee46e88-33713e5e6daso17165110eec.0
- for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 01:45:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796118305; x=1796723105; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=+lWaQi5LENu9tWkLsuVcJyMmn5Fi7DI2ECyLLILjH0U=;
- b=S4OPwD8YPkrSQccZ/VWtWEO62M5e3dP+3yyXxB38xTQVn1It4fqBCoPTFeh+jlapD6
- /am0FHOnB3b03a5/jFf4t3yIvxZujYd8eJtXVPZ+qrx5KT68q3VFDfNtMCzW2Gk/da+Y
- Jkcl6jX5obQ9GTJvu0fBCzaSl4YaSeRLnHchTpbullL7sOwcSzIDUbxZ1l6Y1dnerK6J
- MY6Sd9ewvPy/R1fOgbwjBVmiSlzORX2opBt+wDqiQlmRLMk65W6uzIKLSCUX9DtEQZHn
- YXiJRCrSY+OUfQIH9NYpgvF8PfsOUndT6ie1tCbL+Q5BdgaGY6CLf6M68lVLrWuvortY
- GyNw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796118305; x=1796723105;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=+lWaQi5LENu9tWkLsuVcJyMmn5Fi7DI2ECyLLILjH0U=;
- b=KnsRblvMeEuKVWSo40Fz5Zo/ThOd/PCahmTXmwA7JDvQ1u1XjhMKg5/WTaytjHQ6w/
- a0bRcp2f1qxHAwACSNfCvOvGK/bf0GBDloQo5c/1nqacb5ht9beENZQTrJDZnOvEdhu5
- 23sIbWn1I1L1HB1WWr5xUAZ8BYxVQxrMxzTyPYqB0dsvWBayVVsKZ0Kno6OVVjElHO/a
- S8lIIV+CFw9JlTCVy+SLOZfrxbsmNoDtp19G13F7V8MRcdm0QKcYkDRtXZFyUH6c7NYG
- 1N6kOylziMNxzgg7yp8GTIbEmixhI4RDC/J2uuTau5p54wnuJkPAMV8fGgANwN60GkJc
- ag4w==
-X-Forwarded-Encrypted: i=1;
- AL+hErFWTIG737x3Cc8XR3XQnFzPNXw6zZtBqurKkes0HZgu3NHLoDnk21KvDWhxDVGV8utieAJ+pUrfKThO@nongnu.org
-X-Gm-Message-State: APuU4Z/+n7MB5Q413n3KcSP/cDz1UT8oJZotR5ULswWSxLxp6kQvXh9H
- FdQT83qkzUX28DSPPZRJeFpo48Ah86rtJlMJi/PDFlYjJOgkMLmtzHie0hcOmokThf9VXmGfx/s
- 5uttFW+tPmBKfrRz30AvrfkPCv6oc+vNOMmwL5cKAOAVwT3Q3teqPnuwepg==
-X-Gm-Gg: AZFdTZf3Ky/QXrETWnWVribP3W64NPnN82PZx+gmAxJDqySFYtmR2f8hAt68rs6xTvg
- tDdyR6JkFSrtpiYH1psxPhnwflsf30Mc4qX9kqP/HNCpi0E5sPiVERu24yJQsuRi57dmWZURnwd
- ckbBlNnjK2CR8d9KovzX8c/MBIJal/GVGfo/GhE13SY9ZPGNoEPj3t2lZz1eeSV0LwkKAT3uu5F
- pDufOTRgTjcmV2XjkV/31u5KDcgGgOX6DCeOt8Qv+QX0AdBIEEZx3p8C4V1uoD9GtvAYY51MXv4
- BxELbsrpGETo62gW9U6/RGbNva7kCgxkdWDtAAT1NKI2VXZcX9pD2y4iX46dAxA+kmzFzNGGicQ
- 44ujFR/9KfKEj63YVqQdFUa30jcTBsb0Vlr3/qC79OYD2JU0uErM2vjCRFz9zLL+hlRY+s1ta6o
- +AmHZhFAjD
-X-Received: by 2002:a05:7300:c00f:10b0:386:c3ad:dc25 with SMTP id
- 5a478bee46e88-386c3adde30mr25708813eec.34.1796118305463; 
- Tue, 01 Dec 2026 01:45:05 -0800 (PST)
-X-Received: by 2002:a05:7300:c00f:10b0:386:c3ad:dc25 with SMTP id
- 5a478bee46e88-386c3adde30mr25708784eec.34.1796118304907; 
- Tue, 01 Dec 2026 01:45:04 -0800 (PST)
-Received: from [192.168.68.101] ([187.101.184.216])
- by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-385672ce402sm101529665eec.16.2026.12.01.01.45.01
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 01 Dec 2026 01:45:04 -0800 (PST)
-Message-ID: <5169f168-5c4c-4390-b5e4-16dc1987689b@oss.qualcomm.com>
-Date: Tue, 1 Dec 2026 06:44:59 -0300
+ (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
+ id 1xYKpg-0004RT-NT; Tue, 01 Dec 2026 05:11:35 -0500
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+ c=relaxed/relaxed; q=dns/txt; h=From;
+ bh=Zi+aitJ2GKgYr3y0dQRBYFsj0rahvHwHAsTzO9kpsAk=;
+ b=5WF5vgdma/sHFinS2aF9AAJo7uK9aQova/Q5JW18gY4uTCA1e8+1dAQDzmgu+G1IGOx8atb0d
+ i9QHRcufdEb+i0PRr4MONgDvoKQ15bAE71BghJ9YBd/oDMMYAw0lFNx4LmPaS+lgWR8A0IzdLzF
+ wpYYMuv41KzjR21fCYBPUY8=
+Received: from mail.maildlp.com (unknown [172.19.162.140])
+ by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jdxTH1DnpzcbMh;
+ Tue,  1 Dec 2026 18:09:55 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+ by mail.maildlp.com (Postfix) with ESMTPS id B8173202E6;
+ Tue,  1 Dec 2026 18:11:11 +0800 (CST)
+Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 1 Dec
+ 2026 18:11:11 +0800
+Message-ID: <9ff1fccc-a803-47ae-9fce-8ce6d70e0372@huawei.com>
+Date: Tue, 1 Dec 2026 18:11:10 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] target/riscv: add SiFive S7-AD CPU profile
-To: Alistair Francis <Alistair.Francis@wdc.com>,
- "pierrick.bouvier@oss.qualcomm.com" <pierrick.bouvier@oss.qualcomm.com>,
- "qemu-devel@nongnu.org" <qemu-devel@nongnu.org>
-Cc: "fea.wang@sifive.com" <fea.wang@sifive.com>,
- "frank.chang@sifive.com" <frank.chang@sifive.com>,
- "quic_gzancane@quicinc.com" <quic_gzancane@quicinc.com>,
- "jay.chang@sifive.com" <jay.chang@sifive.com>,
- "gzancane@qti.qualcomm.com" <gzancane@qti.qualcomm.com>,
- "qemu-riscv@nongnu.org" <qemu-riscv@nongnu.org>,
- "brian.cain@oss.qualcomm.com" <brian.cain@oss.qualcomm.com>,
- "mburton@qti.qualcomm.com" <mburton@qti.qualcomm.com>,
- "jim.shu@sifive.com" <jim.shu@sifive.com>,
- "max.chou@sifive.com" <max.chou@sifive.com>
-References: <20261127174640.406897-1-pierrick.bouvier@oss.qualcomm.com>
- <011f230320ee1458615f3d6a6ab40de8ef3b9125.camel@wdc.com>
-From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <011f230320ee1458615f3d6a6ab40de8ef3b9125.camel@wdc.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Subject: Re: [PATCH 07/37] hw/arm/mpam: Add mpam-msc-mem memory-side MSC
+ subtype
+To: Jonathan Cameron <jic23@kernel.org>, Jinjie Ruan <2118537295@qq.com>
+CC: <anisinha@redhat.com>, <armbru@redhat.com>, <eblake@redhat.com>,
+ <imammedo@redhat.com>, <michael.roth@amd.com>, <mst@redhat.com>,
+ <pbonzini@redhat.com>, <peter.maydell@linaro.org>, <qemu-devel@nongnu.org>,
+ <qemu-arm@nongnu.org>
+References: <20261016094733.1898485-1-2118537295@qq.com>
+ <tencent_2A6A4523CD66C21191EC56406A7866E2B805@qq.com>
+ <20261103010508.4e123573@jic23-hlaptop>
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+In-Reply-To: <20261103010508.4e123573@jic23-hlaptop>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAzOCBTYWx0ZWRfXwcreoKacSuLc
- RojHEA03l/PpXlXNwinNn2oE+rdTOk4bEwpxhodvy+16IoQZr0COzn1R2340JdY1yuyrdpQGIO+
- SrG0eu7JnBPF8JZUXKkor+FoRJZJ2WlIEB6vckMR1vwWy4ITLUhEWxEWxBeSya9Jq+3hyjOAo6G
- M/1a7/EeYq5aiINpIAdbZ6LuUtyJHlKzReu8RIkQA36DYasyoWdmC+9BnvoQLV7GgwME7ssfJ4f
- fM4aPpc0o94dL/tWnnO17rLOu/RPWNv0bLdvsRVqo8qjKJ4JXae/gcMtFMtxDx1sybNP6i40XiR
- NU0wKjCGmcGMlVZlipotIu84sMHZDXfgP0iZS37B/2b0O9iMCE85AEVhq32MOku+rlhggBQ0As1
- ujVKG7ROA3xY/K+V4MsTK7or2+cFdI8ESS80HjedSiPyzJ/hqmXcjr1JgUAhW3BkkhQ+Kk6L8KK
- xu5FTZ9Wc8+t3cuDlAA==
-X-Authority-Analysis: v=2.4 cv=JoBkP84C c=1 sm=1 tr=0 ts=6b0e9722 cx=c_pps
- a=Uww141gWH0fZj/3QKPojxA==:117 a=oV8YuB1CG/W4MzZqpn4HVQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=pFyQfRViAAAA:8 a=COk6AnOGAAAA:8 a=EUspDBNiAAAA:8 a=JF9118EUAAAA:8
- a=YA3gvu2dXrO20vuQZ48A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=PxkB5W3o20Ba91AHUih5:22 a=oJz5jJLG1JtSoe7EL652:22 a=TjNXssC_j7lpFel5tvFf:22
- a=xVlTc564ipvMDusKsbsT:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAzOCBTYWx0ZWRfX2OXwAstG/rN4
- ST1HppMWY/peE7tX5I7So/GLFx+5yAJf6wy6051rWG9ZStQspiUg0askIU1TyfJeDG6STdoCpc6
- eXN76oBSjNKtu8/Unu3Qy60h2pWO6fI=
-X-Proofpoint-GUID: oSRuoNiB3bXf5FvPtghzEbd2rTYxbi0e
-X-Proofpoint-ORIG-GUID: oSRuoNiB3bXf5FvPtghzEbd2rTYxbi0e
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 priorityscore=1501 impostorscore=0 clxscore=1015
- phishscore=0 suspectscore=0 spamscore=0 bulkscore=0 malwarescore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612010038
-Received-SPF: pass client-ip=205.220.180.131;
- envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
+X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
+Received-SPF: pass client-ip=113.46.200.217;
+ envelope-from=ruanjinjie@huawei.com; helo=canpmsgout02.his.huawei.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
@@ -176,98 +84,154 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 
 
-On 12/1/2026 1:54 AM, Alistair Francis wrote:
-> On Fri, 2026-11-27 at 10:46 -0700, Pierrick Bouvier wrote:
->> From: Gary Zancanelli <quic_gzancane@quicinc.com>
->>
->> We are using this cpu internally at Qualcomm. After a conversation
->> with
->> SiFive folks, we publish this in case it might interest upstream.
->>
+在 2026/11/3 9:05, Jonathan Cameron 写道:
+> On Fri, 16 Oct 2026 17:47:01 +0800
+> Jinjie Ruan <2118537295@qq.com> wrote:
 > 
-> It looks like you are missing Gary's Signed-off-by
+>> From: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 
 
-And while we're at it might as well add a doc link in the commit msg
-too:
+Hi Jonathan,
+
+>>
+>> Add the mpam-msc-mem subtype for memory-side components.  Its
+>> realize assembles the identity view of MPAMF_IDR (PARTID space,
+>> optional RIS support, HAS_ESR/HAS_EXTD_ESR, HAS_PARTID_NRW when
+>> the internal PARTID space is smaller) plus IIDR/AIDR, and
+>> advertises no partitioning features yet: the bandwidth controls
+>> come with the MBW patch.
+>>
+>> Based on an RFC series by Jonathan Cameron.
+>>
+>> Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+>> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+> 
+> Just some minor comments, mostly about comments I left lying around
+> that I now don't see any purpose in keeping.
+> 
+> 
+>> ---
+>>  hw/arm/mpam.c | 68 +++++++++++++++++++++++++++++++++++++++++++++++++++
+>>  1 file changed, 68 insertions(+)
+>>
+>> diff --git a/hw/arm/mpam.c b/hw/arm/mpam.c
+>> index b1d6472..8a85c3b 100644
+>> --- a/hw/arm/mpam.c
+>> +++ b/hw/arm/mpam.c
+>> @@ -260,8 +260,15 @@ typedef struct MPAMMSCState {
+>>  
+>>  } MPAMMSCState;
+>>  
+>> +typedef struct MPAMMSCMemState {
+>> +    MPAMMSCState parent;
+>> +} MPAMMSCMemState;
+>> +
+>>  DECLARE_INSTANCE_CHECKER(MPAMMSCState, MPAM_MSC_DEVICE, TYPE_MPAM_MSC);
+>>  
+>> +DECLARE_INSTANCE_CHECKER(MPAMMSCMemState, MPAM_MSC_MEM_DEVICE,
+>> +                         TYPE_MPAM_MSC_MEM);
+>> +
+>>  static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset,
+>>                                    unsigned size)
+>>  {
+>> @@ -367,6 +374,52 @@ static void mpam_msc_realize(DeviceState *dev, Error **errp)
+>>      sysbus_init_mmio(SYS_BUS_DEVICE(dev), &s->mr);
+>>  }
+>>  
+>> +static void mpam_msc_mem_realize(DeviceState *dev, Error **errp)
+>> +{    MPAMMSCState *s = MPAM_MSC_DEVICE(dev);
+>> +    int i;
+>> +
+>> +    mpam_msc_realize(dev, errp);
+>> +
+>> +    for (i = 0; i < s->num_ris; i++) {
+>     for (int i = 0; ..
+
+OK.
+
+> 
+>> +        Mpamf *mpamf = &s->mpamf[i];
+>> +
+>> +        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, PART_ID_MAX,
+>> +                                s->num_partid - 1);
+>> +        /* No PCMG for now */
+>> +        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, PMG_MAX, 0);
+>> +        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, EXT, 1);
+> 
+> I guess if being flexible this would emulate with and without
+> EXT, but meh, not sure it adds much value.
+
+It seems that this EXT bit only affects whether MPAMF_IDR is 32-bit or
+64-bit?
+
+Maybe we implement it as 64-bit but use default values for the upper 32
+bits.
+
+> 
+>> +        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_RIS, s->num_ris > 1);
+>> +        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, RIS_MAX,
+>> +                                  s->num_ris > 1 ? s->num_ris - 1 : 0);
+>> +         /* Optional - test with and without */
+> 
+> Should drop that comment, or add the ability to test with and without
+
+OK, will drop the comment.
+
+> - honestly I'm not sure which field that was even referring too as
+> kind of applies to all the HAS_ ones.
 
 
-https://www.sifive.com/cores/automotive-s7-ad
+Does it mean that error reporting on invalid parameters is not implemented?
+
+> 
+> 
+>> +        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_ESR, 1);
+>> +        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_EXTD_ESR, 1);
+>> +        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_PARTID_NRW,
+>> +                                s->num_int_partid < s->num_partid);
+>> +
+>> +        /* We won't implement any implementation specific stuff */
+>> +        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, NO_IMPL_PART, 1);
+>> +        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, NO_IMPL_MSMON, 1);
+>> +
+>> +        mpamf->iidr = FIELD_DP64(mpamf->iidr, MPAMF_IIDR, IMPLEMENTER,
+>> +                                 MPAM_IIDR_IMPLEMENTER);
+>> +        mpamf->iidr = FIELD_DP64(mpamf->iidr, MPAMF_IIDR, REVISION, 0);
+>> +        mpamf->iidr = FIELD_DP64(mpamf->iidr, MPAMF_IIDR, VARIANT, 0);
+>> +        /* FIXME get allocation for this emulation */
+> 
+> That still needs fixing before this can be merged. If sticking to Hisilicon
+> implementer, need to get one set aside so it is never real hardware - just
+> in case we run into problems.
+> 
+> Or... Use implementer 0 which is reserved for software use on CPUs and
+> hence I assume is fine here?  Maybe then set the product ID to 'Q' like
+> the gicv2m emulation does?
+
+I will use 0  and 'Q' here.
 
 
 Thanks,
-Daniel
+Jinjie
 
 > 
->> Signed-off-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
 > 
-> Otherwise:
+>> +        mpamf->iidr = FIELD_DP64(mpamf->iidr, MPAMF_IIDR, PRODUCT_ID, 42);
 > 
-> Acked-by: Alistair Francis <alistair.francis@wdc.com>
+> :)  I was clearly having one of those sorts of days.
 > 
-> Alistair
-> 
->> ---
->>   target/riscv/cpu-qom.h |  1 +
->>   target/riscv/cpu.c     | 24 ++++++++++++++++++++++++
->>   2 files changed, 25 insertions(+)
->>
->> diff --git a/target/riscv/cpu-qom.h b/target/riscv/cpu-qom.h
->> index 61234842e3c..0aa38544094 100644
->> --- a/target/riscv/cpu-qom.h
->> +++ b/target/riscv/cpu-qom.h
->> @@ -49,6 +49,7 @@
->>   #define TYPE_RISCV_CPU_SIFIVE_E31       RISCV_CPU_TYPE_NAME("sifive-
->> e31")
->>   #define TYPE_RISCV_CPU_SIFIVE_E34       RISCV_CPU_TYPE_NAME("sifive-
->> e34")
->>   #define TYPE_RISCV_CPU_SIFIVE_E51       RISCV_CPU_TYPE_NAME("sifive-
->> e51")
->> +#define TYPE_RISCV_CPU_SIFIVE_S7_AD     RISCV_CPU_TYPE_NAME("sifive-
->> s7-ad")
->>   #define TYPE_RISCV_CPU_SIFIVE_U         RISCV_CPU_TYPE_NAME("sifive-
->> u")
->>   #define TYPE_RISCV_CPU_SIFIVE_U34       RISCV_CPU_TYPE_NAME("sifive-
->> u34")
->>   #define TYPE_RISCV_CPU_SIFIVE_U54       RISCV_CPU_TYPE_NAME("sifive-
->> u54")
->> diff --git a/target/riscv/cpu.c b/target/riscv/cpu.c
->> index 15c27f4ce46..87b15692326 100644
->> --- a/target/riscv/cpu.c
->> +++ b/target/riscv/cpu.c
->> @@ -3608,6 +3608,30 @@ static const TypeInfo riscv_cpu_type_infos[] =
->> {
->>           .misa_mxl_max = MXL_RV64
->>       ),
->>   
->> +    DEFINE_RISCV_CPU(TYPE_RISCV_CPU_SIFIVE_S7_AD,
->> TYPE_RISCV_VENDOR_CPU,
->> +        .misa_mxl_max = MXL_RV64,
->> +        .misa_ext = RVI | RVM | RVA | RVC | RVS | RVU,
->> +        .priv_spec = PRIV_VERSION_1_12_0,
 >> +
->> +        .cfg.mmu = true,
->> +        .cfg.ext_zifencei = true,
->> +        .cfg.ext_zicsr = true,
->> +        .cfg.pmp = true,
->> +        .cfg.pmp_regions = 8,
->> +        .cfg.ext_zihintpause = true,
->> +        .cfg.ext_zba = true,
->> +        .cfg.ext_zbb = true,
->> +        .cfg.ext_zkt = true,
->> +        .cfg.ext_sscofpmf = true,
->> +        .cfg.ext_svadu = false,
->> +        .cfg.pmu_mask = MAKE_64BIT_MASK(3, 29),
->> +        .cfg.max_satp_mode = VM_1_10_MBARE,
+>> +        mpamf->aidr = FIELD_DP64(mpamf->aidr, MPAMF_AIDR, ARCH_MINOR_REV, 1);
+>> +        mpamf->aidr = FIELD_DP64(mpamf->aidr, MPAMF_AIDR, ARCH_MAJOR_REV, 1);
 >> +
->> +        .cfg.mvendorid = 0x489,
->> +        .cfg.marchid = UINT64_C(0x8000000000000d07),
->> +        .cfg.mimpid = UINT64_C(0x0a231123),
->> +    ),
->> +
->>       DEFINE_RISCV_CPU(TYPE_RISCV_CPU_SIFIVE_U54,
->> TYPE_RISCV_CPU_SIFIVE_U,
->>           .misa_mxl_max = MXL_RV64,
->>       ),
+>> +        if (s->num_int_partid < s->num_partid) {
+>> +            mpamf->partid_nrw_idr = FIELD_DP32(mpamf->partid_nrw_idr,
+>> +                                               MPAMF_PARTID_NRW_IDR,
+>> +                                               INTPARTID_MAX,
+>> +                                               s->num_int_partid - 1);
+>> +        }
+>> +    }
+>> +}
+> 
 
 
