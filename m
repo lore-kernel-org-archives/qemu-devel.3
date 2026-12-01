@@ -1,101 +1,95 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0400606A32D
-	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 00:10:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 254F5606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 00:16:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=unpredictable.fr header.i=@unpredictable.fr header.a=rsa-sha256 header.s=sig1 header.b=S8Os7bG7
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=hr2fJ2IQ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYBRG-00066V-Sk; Mon, 30 Nov 2026 19:09:42 -0500
+	id 1xYBWh-0008Jv-Mn; Mon, 30 Nov 2026 19:15:19 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mohamed@unpredictable.fr>)
- id 1xYBRE-00065e-QO
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 19:09:40 -0500
-Received: from ci-2002a-snip6-11.eps.apple.com ([2a01:b747:3005:206::d]
- helo=outbound.ci.icloud.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mohamed@unpredictable.fr>)
- id 1xYBRC-0007fX-DY
- for qemu-devel@nongnu.org; Mon, 30 Nov 2026 19:09:40 -0500
-Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
- by p00-icloudmta-asmtp-us-central-1k-60-percent-0 (Postfix) with ESMTPS id
- DA45B180051D; Tue, 01 Dec 2026 00:09:36 +0000 (UTC)
-X-ICL-RepId: 01a22eef-7d13-7ff8-8583-0d9bb23d3596
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=unpredictable.fr;
- s=sig1; t=1796083777; x=1827619777;
- bh=nvtqgSd3dJGfC2qzyyY6x/yOluRUlV/dzekxth0Rc1k=;
- h=Content-Type:Mime-Version:Subject:From:Date:Message-Id:To:x-icloud-hme;
- b=S8Os7bG7fg7MW+6K94h48OZaSCXQScDqe5EBE2DORCohdcyDtxx+TT+9ewFJunFNBse7wiL5pOkEehyK/rb9NtjThTRJaoufDPVTb257+CeRCfnfFJjDUWA0mEVXWOk0Kg8AU/7RYSthBTb+cC5RgkiltEEjrkXySkrgr5mzv5OT6uFXPggozcJ4ofD5ZR4qnOKuZAXD51mMEvNbpYRJcUnbxxtByVwwsgKkESN7VgHmdLdRMpcQ2kkpp/r2AhumsRsdn+MJuidj/F9T57I4JNTkF82Kiw/tui+cqD4TpdeH04t16D7AKr1fwKJXnYdq5qs7z4C4AtWeO7J/GBjg/A==
-mail-alias-created-date: 1752046281608
-Received: from smtpclient.apple (unknown [17.57.156.36])
- by p00-icloudmta-asmtp-us-central-1k-60-percent-0 (Postfix) with ESMTPSA id
- CA6241800171; Tue, 01 Dec 2026 00:09:35 +0000 (UTC)
-Content-Type: text/plain;
-	charset=utf-8
+ (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
+ id 1xYBWf-0008Is-IU
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 19:15:17 -0500
+Received: from mail-pg1-x530.google.com ([2607:f8b0:4864:20::530])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
+ id 1xYBWd-0007dC-NQ
+ for qemu-devel@nongnu.org; Mon, 30 Nov 2026 19:15:17 -0500
+Received: by mail-pg1-x530.google.com with SMTP id
+ 41be03b00d2f7-cdb628232d2so6082964a12.0
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 16:15:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1796084113; x=1796688913; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:to:subject:user-agent:mime-version:date:message-id
+ :from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=0818yOyasjIYeMUWAXwrgiZSq0t49Zkm57avz2NqH5s=;
+ b=hr2fJ2IQeoX4ijhD4VAqBXyjd9Us6lNPFQ+2km42sJLqzMgokZlqeu1ufMyBMCf4P0
+ nL6hlw8POmQkE/DzbNV3GTQJ/Tjy+fkbNyJN9A2Hj7gIATp6dCt2GGLkEQie3b/rV2SZ
+ i+dLpqkzufBaHFyWBtbWv6RsCsFpPVJ5yd8X/z5sEWNqEdLguRhDxHu0eQtGzVZK7TpV
+ mdjH96QkedaOkgKokNgKO3iDwXy9+yS38hsuhXCtZX0texUzOR13revRcMEzUgM+vci9
+ PcULN4CJAUHtp7ph2NmjrkUJb7ZOMXtzO4hzlvN+jLHedAu6x/uAwHZXgixyn2Clq30q
+ CCbQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796084113; x=1796688913;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:to:subject:user-agent:mime-version:date:message-id
+ :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=0818yOyasjIYeMUWAXwrgiZSq0t49Zkm57avz2NqH5s=;
+ b=BK4bWWE+Cb6S7x9KYH3CbebFz30gAPrNOeTJ+yPKEGa8gXvsSqMf6QjwaeEjYQDdLg
+ 4vazOtQqUjL+a2TapqO5x6p61jDh/KU/alXQAxvubE39gz22daOl2Cr0OfWoz8bwAVQA
+ BdEAaWA2kDnS2JjfSDGFdpzlgOkInmZMqrTolAhKHog/3wXsF4bO0a7oEWpFHFaSi0W7
+ gfJ4QfVmjFdMnbvQm8FeT/8UuRVUboZ3tdjP8snlBeUKsYDUkY53SEplV20ULg8gxhzG
+ tdzaF14yVn4ovlfaQaEROTeqya9HlmFTaIwVwmzlVtKKrzd5xh+uFkXCQBWEPKttuNLC
+ c2GQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFiyVscZGQxJu1PtBJgVZU/OsZuwS1DW2/LafOwDi3feiaVyfmF8DhdXmdGnbpWgxDqz49sK/luvf+m@nongnu.org
+X-Gm-Message-State: APuU4Z9WJ3sZ6f+pGRGACX+gZZ8b+kbvRXPv3n46/9bGw4W3/2gdIluH
+ 4Os7sAuc4XZd97EKnDwqQiDlH/S7ATZD6CxjWwegvTfyOyFgqGT3umqxFQ45L6UjUgs=
+X-Gm-Gg: AZFdTZeS9gEkOKH1ybJlciaosYKDEDeiMu6n0TmNbx9+mq5B2rUc5ZqDreM0RV08IuY
+ APAoMly9SJAa63NqFcQsIWJ2/ot56I6nvWyVKCacxuhM6TCUHrw8wq9rx01Yj4b2/4T6QLuC4s/
+ O/kqyK9aaBiyjDkG3fye7wZrM4AdcRJ3XZjt4y6wRXShfFibGR/Tao/c1FUXdBnDdIgL+BMu7h9
+ qneDWN51I0iM+jrtHY8lDjpyKdXhgbjcqMKiNTGxpe2udumitixoKx6G5O5D0ZihSk/0ZptZ48A
+ 9NfMEssqdLTusUMhSLIyUKFGMXfRbco7qgZJHEaOFhTlkBH6VeIkq96UpVA9yEINBm9x6xdNWAV
+ HtZZn9Y2MepvM2dwa+/tmq5yyU3bKdrYKeHMbdLZ0yoKx0NVCa3HTFp1nySdXAp/DG4va+pCp7I
+ TMbCwfyWHu7BArsEYu2SCWCosDuZhrTpTPyZKavwvGDOh+1am5tVMmk9g9ded7uOXzw9T29Dru+
+ LUeB4djNN75aE/ieNdUSme0iOLDM8Au/30W4qS/sNbN24r5FfoR8JmoxeUz6TwRlViSMsUWkVO6
+ bIJcrDI1gYEgpVO7TXwM4eOCSeecvW2CD72jP52NHY8vs2/QZ7R1Wy4tyC/hx+F4M3+/Zjs=
+X-Received: by 2002:a17:90b:4483:b0:3b0:9deb:d991 with SMTP id
+ 98e67ed59e1d1-3b41c92cbb8mr34922067a91.35.1796084113319; 
+ Mon, 30 Nov 2026 16:15:13 -0800 (PST)
+Received: from [192.168.0.4] (174-21-68-150.tukw.qwest.net. [174.21.68.150])
+ by smtp.gmail.com with ESMTPSA id
+ 41be03b00d2f7-cde6cfcadffsm18670814a12.9.2026.11.30.16.15.12
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 30 Nov 2026 16:15:12 -0800 (PST)
+Message-ID: <03dbba21-60f3-41bf-b416-73e7d3d6f7fa@linaro.org>
+Date: Mon, 30 Nov 2026 16:15:11 -0800
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [RFC PATCH 00/11] Implementing FEAT_BTIE
-From: Mohamed Mediouni <mohamed@unpredictable.fr>
-In-Reply-To: <20261201000426.84449-1-mohamed@unpredictable.fr>
-Date: Tue, 1 Dec 2026 01:09:23 +0100
-Cc: Peter Maydell <peter.maydell@linaro.org>,
- =?utf-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- Zhao Liu <zhao1.liu@intel.com>, qemu-arm@nongnu.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <58AE46BB-3EE7-4504-B66E-73E5BCE134CC@unpredictable.fr>
-References: <20261201000426.84449-1-mohamed@unpredictable.fr>
-To: qemu-devel@nongnu.org
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-Authority-Info-Out: v=2.4 cv=AfgkjHXG c=1 sm=1 tr=0 ts=6b0e1041
- cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
- a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=51JdnUhQRHFq8RItG6ly:22 a=XqUgTU364RIWfhS-Fj-h:22
- a=7CQSdrXTAAAA:8 a=GaQpPoNlAAAA:8 a=KKAkSRfTAAAA:8 a=NEAV23lmAAAA:8
- a=_xgodEac6JEBEI2uCrgA:9 a=QEXdDO2ut3YA:10 a=a-qgeE7W1pNrGK8U0ZQC:22
- a=xF5q_uoM5gZT5J3czcBi:22 a=cvBusfyB2V15izCimMoJ:22
-X-Proofpoint-ORIG-GUID: HVR5V1fNfroEi_whKvYkchDkztztL4FG
-X-Proofpoint-GUID: HVR5V1fNfroEi_whKvYkchDkztztL4FG
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAwMCBTYWx0ZWRfXzvnP6U6M72hO
- GVWcHSPSn1K7iW4R6r8kKxdCl6eXwtwEYWFCdK7tNQ3eS22nlewjAM0Rn7hvNYK40NEeq0TIY79
- N1cukIQQCSxwbMhChCLdLoCg8tdw47k=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAwMCBTYWx0ZWRfX9WDjRmcXDbFo
- 0k50gGGC7MLcX9cTQYL/p+kFqeuVAfym+rSKopeY2d1gYWIUud4VgZEEmB0xb4Oe5DrmFc9NnC/
- yJtV+dpZm7BVRLu67Un2G927KUGKDg3CQoPz7/W1uAFs/LOCHLPpv1MomMyGT7nsfFCZ8IYmGHS
- SsYuJIO81UTXfi1sZse1PnrykT6mpwCCiyQBjoBikhwhDtN+SMXZ3J+PqslrnVJti7oPjfh8z+m
- IRQEZtRYTMhSw+pMqh65cK3XEHfU+gxqhlC1VMN4eJKpAPhrJgeB2Ka0v8Gouopin5CtF/ze+x6
- ArdrY6n9Ek4wnbLc9TlH2UGM3sFX9U36BtYaKREwsJdbCbJ/NOIjP942tDnHP4=
-X-JNJ: AAAAAAABoSpoSiD3r4+dxayFMBADzU9DksXZuq/ICPXfviw1f8tTa2CCmpmktaBtSElUJy
- gXGkhqg13mfQHMXiLWP+0Uh6Jo1+Xh077RHdRJnaXX0QoKbedZzcmDYUvuVkgv7uXqxVQM
- oIKUyPBGY3L62W6y7eaT/ttuiWBYUhU/IYPqnKqd49/atp8Kf4oPee0AAqzcvrqO1u3CDb
- 0Lo3mot/BQxrK02UHaY0/N+kcVarGK4AMMV3JCR5zL7l3J9+5An5L4vFb4SiUFU3hoy4wo
- ALr3lcoDKebG8H9X7ZYqRVpir39N7CR66PKu9rkkcc2a5vWmVo3gk2eUjykxYdENgpWOFA
- t5lPtEHgJ9pe1C7YOirPa26Snrs0axJKlFvgJyUW00vVdtHV2+K/7eHoUq8g9gTO2J8SGr
- IElOiyztMj5yyyLJ4MMNBgGJL6mzXbYQtkX3opo8MyFwxZZwWjF0QcIvUrcGTzLBstwSe+
- 7nFoIvFNWkT9CJfv6WW7GI2WMGVN6NNVhbQyEwK8nADFDWjj3wvSzADdmn/fLDKVuMXsPe
- XaE67RsOtzQ0pzqKuHujbEXFOdwvxBMx94cSXUs4KAW6nffWCXUuXcg8XVdIeu8y6jmmZe
- bGnzl1HiEPfbEY0ITwg9Iwkde0NT4Wpcq/wWHIYpGtJ5Px8olPHXairWDR+MNLJ3k3iDr0
- DFDgEtz5tDf24QFiUAbqs/ejY3+yk7R4KUfgnI6RD6VYPy9AMrYSfvEFGqVCqrD5rg1wHJ
- 5b+N8dl0kMhxyNOXghTDWXGtq6ZB73FYfp0TE87+7P2lK15aYGUUhM7twxlkesS2BVOXsd
- YN5VhJW3lUXhWFOjMTLw9T+puFhZUZO/tex7o+lVNWvuhwScTCGeFDdWbdSU8FwnkTOlk7
- Z84PaJ3XkFP8IZhrbwhHYo0dzrPPppPA2KAxZXIb4CfOXtkuRen6VLsOYcqive2IZs66Gf
- 7j7sXZc7dWOJxIyd5YxVI/L6PeLHUgE58FATRo2qsPF0aa2JL5E+1QFr2KLk4M+HZCKWok
- uwdPNpoxBLRWWSp8AWiCcDXiOzdx+e3mr0CaUCfHgAqg7tSb2bfXJXYjC5xpJaGydnL7lm
- gZnNo5KA0pgHobvQeRfho0X5DRL7yjrMrvZPkQ3R4/iUtEIZ8RPzwY2KAxADOMXdysbw+C
- JHhGvI8XhwYDIjkEbQNms5/iZIC/UWNNlWfiFX6bWIY0G4tOxWZgQznwCyhqEKApYLrNoC
- ePwIadxJiR3O4Ind3NnNySYA6Gx2sKZ0xL9MplMSKAF8lrIkhxD1SLmKwJjZJg9MLvIwzo
- SjctiNwdlZsCgCAiyhpJaN+OcxvJSa4wRVMPqIeinGiujEXwJem3qKn9QVBYemdu3Hxr7I
- lt4rcwR35iIxhdpe4nkCsiPHPDcdzdG4PJZ0uQ6zbQ==
-Received-SPF: pass client-ip=2a01:b747:3005:206::d;
- envelope-from=mohamed@unpredictable.fr; helo=outbound.ci.icloud.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PULL 0/7] hex queue
+To: Brian Cain <brian.cain@oss.qualcomm.com>, qemu-devel@nongnu.org,
+ peter.maydell@linaro.org
+References: <20261130182834.3899244-1-brian.cain@oss.qualcomm.com>
+From: Richard Henderson <richard.henderson@linaro.org>
+Content-Language: en-US
+In-Reply-To: <20261130182834.3899244-1-brian.cain@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::530;
+ envelope-from=richard.henderson@linaro.org; helo=mail-pg1-x530.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_PASS=-0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -108,71 +102,31 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On 11/30/26 10:28, Brian Cain wrote:
+> The following changes since commit 9cda597a1a3903d090e8e55e23f5b8a859da88ab:
+> 
+>    Merge tag 'pbouvier/pr/fixes_11.2-20261127' ofhttps://gitlab.com/p-b-o/qemu into staging (2026-11-29 13:42:36 -0800)
+> 
+> are available in the Git repository at:
+> 
+>    https://github.com/qualcomm/qemu tags/pull-hex-20261130
+> 
+> for you to fetch changes up to 23f93333cd0a9c82f9d1e0d920a9b194426fd8d8:
+> 
+>    hw/hexagon: honor configured RAM backends (2026-11-29 20:59:24 -0800)
+> 
+> ----------------------------------------------------------------
+> hexagon: fix page-cross ELR, p0-3/c4, fp excp
 
+Applied, thanks.
 
-> On 1. Dec 2026, at 01:04, Mohamed Mediouni <mohamed@unpredictable.fr> =
-wrote:
->=20
-> FEAT_BTIE is an Arm extension part of Future Architecture =
-Technologies.
->=20
-> It has a high level overview documentation at:
-> =
-https://support.arm.com/documentation/109697/2026_09/Feature-descriptions/=
-Future-Architecture-Technologies?lang=3Den
->=20
-> And is documented more in detail in the Arm FAT system register and =
-instruction documentation,
-> together with the pseudocode in the XML provided as part of the =
-Exploration Tools.
->=20
-> FEAT_BTIE is a prerequisite for FEAT_S1POE2.
-
-Oops, to clarify this patchset applies on top of Richard Henderson=E2=80=99=
-s=20
-target/arm: Use tcg_gen_goto_jc* for aarch64 series at
-=
-https://patchew.org/QEMU/20261030194318.319310-1-richard.henderson@linaro.=
-org/
-
-Did push a tag to GitHub at =
-https://github.com/mediouni-m/qemu/tree/btie-v1
-
->=20
-> Mohamed Mediouni (11):
->  target/arm: ptw: implement enhanced guarded page bit
->  target/arm: cpu: handle 3-bit BTYPE
->  target/arm: translate-a64: query whether the page is an EGP
->  target/arm: translate-a64: implementing btype_destination_ok for BTIE
->  target/arm: translate-a64: determine BTI state ahead of time
->  target/arm: translate-a64: set btype on returns
->  target/arm: translate-a64: set BTYPE for b/bl
->  target/arm: translate-a64: set BTYPE on conditional branches
->  target/arm: translate-a64: set BTYPE for an always taken B.cond
->  target/arm: translate-a64: rework BTI for BR
->  target/arm: cpu64: add FAT architecture
->=20
-> include/hw/core/cpu.h            |   4 +
-> target/arm/cpu-features.h        |   5 +
-> target/arm/cpu.h                 |  12 +-
-> target/arm/internals.h           |   1 +
-> target/arm/ptw.c                 |  34 +++--
-> target/arm/tcg/cpu64.c           |  21 ++++
-> target/arm/tcg/helper-a64-defs.h |   3 +-
-> target/arm/tcg/helper-a64.c      |  41 ++----
-> target/arm/tcg/translate-a64.c   | 207 ++++++++++++++++++++++++++++---
-> target/arm/tcg/translate.h       |   2 +
-> 10 files changed, 265 insertions(+), 65 deletions(-)
->=20
-> --=20
-> 2.54.0 (Apple Git-157)
->=20
-
+r~
 
