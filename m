@@ -1,76 +1,109 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2562C606A329
-	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 15:00:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ACDA606A320
+	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 15:00:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eYOtJZJa
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UgQa/vT2
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYPKm-0007LN-2Q; Tue, 01 Dec 2026 09:59:56 -0500
+	id 1xYPL1-0007bh-Pf; Tue, 01 Dec 2026 10:00:11 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xYPKc-0007Im-CP
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 09:59:49 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xYPKa-0000dm-P1
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 09:59:46 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796137183;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=W/qVKkxYvR5q/yzP2y1pguXS8H2O2KB2RKzVmxovm4g=;
- b=eYOtJZJa1YsXzad1RNhBuu8aLxt82Cs+74m/ZO3ho8UZzI+wQFXZHhDo6TFuZraJQFI+cv
- lg79EZzl7nHU3lrAiJshzYMJAFuaMTkoNyNrf2aGR7jQvD4gEhSHi4jaF8FDGXSfbhszHJ
- TuetVO3FYf3EmoOj7R6p9wZXW1otnYY=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-684-LK062kIZO8O-jRVL-c4y4w-1; Tue,
- 1 Dec 2026 14:59:39 +0000
-X-MC-Unique: LK062kIZO8O-jRVL-c4y4w-1
-X-Mimecast-MFC-AGG-ID: LK062kIZO8O-jRVL-c4y4w_1796137175
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id ADF97180A9E0; Tue,  1 Dec 2026 14:59:34 +0000 (UTC)
-Received: from redhat.com (headnet04.pony-001.prod.iad2.dc.redhat.com
- [10.2.32.116])
- by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id A90D81955F0E; Tue,  1 Dec 2026 14:59:30 +0000 (UTC)
-Date: Tue, 1 Dec 2026 08:59:25 -0600
-From: Eric Blake <eblake@redhat.com>
-To: Guillaume Vincke <guillaume.vincke@ovhcloud.com>
-Cc: qemu-devel@nongnu.org, qemu-block@nongnu.org, 
- Vladimir Sementsov-Ogievskiy <vsementsov@yandex-team.ru>,
- Kevin Wolf <kwolf@redhat.com>, Hanna Reitz <hreitz@redhat.com>, 
- Markus Armbruster <armbru@redhat.com>
-Subject: Re: [PATCH v3 1/2] nbd: Add an unstable query for the client state
-Message-ID: <aw7amVX7A5ibWgTw@redhat.com>
-References: <20261130111327.178850-1-guillaume.vincke@ovhcloud.com>
- <20261130111327.178850-2-guillaume.vincke@ovhcloud.com>
+ (Exim 4.90_1) (envelope-from <bmeng.cn@gmail.com>)
+ id 1xYPKx-0007Tw-SU
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 10:00:07 -0500
+Received: from mail-yw1-x1132.google.com ([2607:f8b0:4864:20::1132])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <bmeng.cn@gmail.com>)
+ id 1xYPKw-0002cF-79
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 10:00:07 -0500
+Received: by mail-yw1-x1132.google.com with SMTP id
+ 00721157ae682-8b4f4095a7aso106053707b3.0
+ for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 07:00:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796137205; cv=none;
+ d=google.com; s=arc-20260327;
+ b=EGLTU/W4DNGWgXGsyiPtLiIHuOBVPgSmDAjdIIM2vdxSVKziLqNV0mcyHWOST8vGLV
+ W8d0nmq+bXzsOHsUDBAs8uwqdjSb0Nf8tSdFlpgXlIDYBjl6dzdpYbNHa7TCDPWp1UDC
+ HXKvl89pCjcoQ17DBy/KrBGgXMEDz7f2bzWkYduav0XjGbalbwSto+qTbbQLD8tV/x5A
+ h3A+8Ve12u88kL5Pg63IqaEPTveyVdrh4DovsvOtESjk4MPpNk5u7XdE+rgKsLSf7r21
+ IywdlRGKIbVCUuGTOVVUtTseHgwL2rpWDi2YIlkIVyWdg2ZFt3rapVShDySIWNgwkFYg
+ 3q7w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=mMBhzITLK8MuXfdcmo1Mlqs005f7CcayRyXvtVM58Lg=;
+ fh=Fvxnz0h9F6aMe0z0fSf2qZfySn16+HXKJhmgkTzNX08=;
+ b=VV4Vhn802+aGv9bXY40p8xzKHz72Yt1b8fOq3G2ZZvSLRd2e/wEty+XAepw6V/vF/F
+ zvuvaBFU6tvs1mbjGtMpx8UdwL8tL0vmK8juJ78mqNxUq+HNUm/dZoK0zh9VggKCVQbD
+ s0L1kNsab6Sg3n0PHw1qBo/dOJ8b2XF9QjXmIYFXKKBGKD60AJOJrwE3a890Z+CRkheB
+ jaYQNjqPUQ6vYQUA8yF7Rutlry9ic02FW29L+YP6MUovc6EMqvdRQr5WWFoTm0QlcEAN
+ tQI7h7zrbdRvFA1GOeeN3UcPS/ggFIcvxKL5Cmb0DfJxwx2x9xNyx8MVh/dSh600DwyV
+ jBXg==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796137205; x=1796742005; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=mMBhzITLK8MuXfdcmo1Mlqs005f7CcayRyXvtVM58Lg=;
+ b=UgQa/vT2Sm6ZB9C9VpupUv5EbVDP2zwWtsfYtnd5iUDh8llSoWwz/OVAyeS4aAHDdb
+ bBrDZWKw4saTVpwvX8kaqx6lOQ+z2Oil8czXeh3MWCRNCIe2tTQ5sBFjaqpxFC3MZ3RS
+ Y6Od5YfT8Es1I6pix8Ze1bq+yuiZ88iIlxXekoubRyvpgdTOPUF8oZDkqDVHGiF24Mji
+ p3tP3f6i1NwjcvRnJc1KxHG6+dUXprYlZZKZhJgjBvTQxxMoIV6yre1HPtk2gWP2qSbV
+ WEOMkv7+jNaiwVXHoK+GDREUPDWNqJg5IZ9mOCl554cXFVdXF0rDPTfToaBFu6JjNaOv
+ /fVA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796137205; x=1796742005;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=mMBhzITLK8MuXfdcmo1Mlqs005f7CcayRyXvtVM58Lg=;
+ b=ysqZ4RPxdUI/1htgi9REE1/YMlrMtgWRrrgugJPZKfRZJceYPaWJ1Pgg8gLGdF+sN+
+ eCIa+DQd6KUL1YljWe4SMd1iV3OLsdmkFkuhD8mD6AInALwkNXyvpApRrQPCe+F1zNmM
+ 86tfZI4EEXDVIv35W9mI0rOjOHtPbuR+a867NKyuHoiJO5OHA56puf7cATC8FeonuBGP
+ nueP4rKFGm0BcYAcifkkVCT8e+N606oc4icnb44WtPMkuuyn+ODxxVM6YK6VaWRoHzZh
+ rDfPaKdaVn922raLLFB77VKbbF2ngQCSTwigKTkYPSC2kxVc61fohOh9VgoX7O4gntMs
+ 2SNQ==
+X-Gm-Message-State: APuU4Z9CJqldsqYsASOh1O/RusvkmVRjzca3vB26iQRxj95uiuBr/dqM
+ xMYPk4SBN7FQr4fkGJa8p+I4Xel5N22ax031x22iT3HOt35OUJziR2KhiUGyKDy1fWZWrLi31kv
+ TGyAu0fKKLi4QzxklmsAtp5LbAguSVgs=
+X-Gm-Gg: AZFdTZftMMFEj+ZE1WS27xn46e32oEaVDaMAvEVKFLOZp2S8yv5xKzL/3YYmEXD56vH
+ 24kaNZ0xLuVFxlCFDMAZiJBBGYmmVGGQlZolv0PQ+EIrxg5d3iM8zutzQuJ8tfeokBk1PtuH9EE
+ aourvJJkX/lRts+sLmIL1DLhC0nceqjyaBSSrkEKnA1EZFWR2qaRvH41tUOSjaxsQMql+8p8t/G
+ Q90xoCl1LGTHtJhTDEzx9E1+142IqYkx/oU33LsCJgpaFxaIqLJq3n9OrfVZlBSJfxYbgd7d/YL
+ AzGlEz7Htjl2QnE8c6X5yuHlNtwwEXFkTVVCQDDdGxJCeR8hWN2xdcOrp1TW7dpQ2xH5vOWHXlz
+ cA4EYnq9GGlxbJdU4bZvaGtOCwrzlAcV9YvUIgy2+AbzuJTOCNT9lT1k6k3Hn1IDRv+aaqlgHF8
+ q/ZWe0VTl3HS6F
+X-Received: by 2002:a05:690e:479f:10b0:676:7f47:5e19 with SMTP id
+ 956f58d0204a3-67df4498232mr12987959d50.93.1796137204924; Tue, 01 Dec 2026
+ 07:00:04 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130111327.178850-2-guillaume.vincke@ovhcloud.com>
-User-Agent: NeoMutt/20260616
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=eblake@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+References: <20261130-sun4u-qemu-set-irq-v1-1-1897caace653@gmail.com>
+In-Reply-To: <20261130-sun4u-qemu-set-irq-v1-1-1897caace653@gmail.com>
+From: Bin Meng <bmeng.cn@gmail.com>
+Date: Tue, 1 Dec 2026 22:59:52 +0800
+X-Gm-Features: Aa3M54pyHHMOpErYlSrz8EMODQ2PQds7hFviKyoioonnUAVipLEukoVphsJajm8
+Message-ID: <CAEUhbmWVR8YRC7pNm-L8VSvWZLzK2xr4=HxcEV7-DrtHf+y9wA@mail.gmail.com>
+Subject: Re: [PATCH] hw/sparc64/sun4u: Drop redundant NULL check before
+ qemu_set_irq()
+To: =?UTF-8?Q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
+Cc: qemu-devel@nongnu.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1132;
+ envelope-from=bmeng.cn@gmail.com; helo=mail-yw1-x1132.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -82,139 +115,25 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30, 2026 at 12:13:26PM +0100, Guillaume Vincke wrote:
-> At the moment, NBD client internals cannot be accessed. Therefore,
-> tests have to infer the client state from I/O results and wait with
-> sleeps, which is racy.
-> 
-> Add the x-debug-query-nbd-client QMP command that reports the state of
-> the client's connection and of its connector. Other fields will be
-> added when needed.
-> 
-> Signed-off-by: Guillaume Vincke <guillaume.vincke@ovhcloud.com>
-> Acked-by: Markus Armbruster <armbru@redhat.com>
+On Mon, Nov 30, 2026 at 3:22=E2=80=AFPM Oscar Alejandro S=C3=A1nchez Lucero
+<aleszlucero@gmail.com> wrote:
+>
+> qemu_set_irq() already handles NULL irq pointers safely.
+>
+> Signed-off-by: Oscar Alejandro S=C3=A1nchez Lucero <aleszlucero@gmail.com=
+>
 > ---
->  qapi/block-core.json    | 87 +++++++++++++++++++++++++++++++++++++++++
->  include/block/nbd.h     |  9 +++++
->  block/nbd.c             | 57 +++++++++++++++++++++++++++
->  nbd/client-connection.c | 22 +++++++++++
->  4 files changed, 175 insertions(+)
-> 
+>  hw/sparc64/sun4u.c | 5 +----
+>  1 file changed, 1 insertion(+), 4 deletions(-)
+>
 
-> +++ b/qapi/block-core.json
-
-> +##
-> +{ 'enum': 'XDbgNbdClientConnectorState',
-> +  'data': [ 'idle', 'running', 'parked' ] }
-
-QAPI gives us an enum,...
-
-> +++ b/include/block/nbd.h
-> @@ -492,6 +492,15 @@ const char *nbd_mode_lookup(NBDMode mode);
->  /* nbd/client-connection.c */
->  void nbd_client_connection_enable_retry(NBDClientConnection *conn);
->  
-> +typedef enum NBDClientConnectionThreadState {
-> +    NBD_CLIENT_CONNECTION_THREAD_IDLE,
-> +    NBD_CLIENT_CONNECTION_THREAD_RUNNING,
-> +    NBD_CLIENT_CONNECTION_THREAD_PARKED,
-> +} NBDClientConnectionThreadState;
-
-...but you are defining yet another one with similar naming. Is there
-a reason we can't reuse the generated enum from QAPI?
-
-> +++ b/block/nbd.c
-
-> +XDbgNbdClient *qmp_x_debug_query_nbd_client(const char *node_name,
-> +                                            Error **errp)
-> +{
-> +    BlockDriverState *bs;
-> +    BDRVNBDState *s;
-> +    XDbgNbdClient *info;
-> +
-> +    bs = bdrv_find_node(node_name);
-> +    if (!bs) {
-> +        error_setg(errp, "Node '%s' not found", node_name);
-> +        return NULL;
-> +    }
-> +
-> +    if (bs->drv != &bdrv_nbd &&
-> +        bs->drv != &bdrv_nbd_tcp &&
-> +        bs->drv != &bdrv_nbd_unix) {
-> +        error_setg(errp, "Node '%s' is not an NBD client", node_name);
-> +        return NULL;
-> +    }
-> +
-> +    s = bs->opaque;
-> +    info = g_new0(XDbgNbdClient, 1);
-> +    WITH_QEMU_LOCK_GUARD(&s->requests_lock) {
-> +        switch (s->state) {
-> +        case NBD_CLIENT_CONNECTING_WAIT:
-> +            info->state = XDBG_NBD_CLIENT_STATE_CONNECTING_WAIT;
-> +            break;
-> +        case NBD_CLIENT_CONNECTING_NOWAIT:
-> +            info->state = XDBG_NBD_CLIENT_STATE_CONNECTING_NOWAIT;
-> +            break;
-> +        case NBD_CLIENT_CONNECTED:
-> +            info->state = XDBG_NBD_CLIENT_STATE_CONNECTED;
-> +            break;
-> +        case NBD_CLIENT_QUIT:
-> +            info->state = XDBG_NBD_CLIENT_STATE_QUIT;
-> +            break;
-> +        }
-
-Another example of mapping between an existing enum and a
-QAPI-generated one; would it be smarter to just use the QAPI-generated
-one everywhere? Although in that case, we would want naming better
-than the XDBG_ prefix.
-
-> +++ b/nbd/client-connection.c
-> @@ -42,6 +42,10 @@ struct NBDClientConnection {
->      bool do_negotiation;
->      bool do_retry;
->  
-> +    /*
-> +     * @mutex is taken under BDRVNBDState.requests_lock. Calling back into the
-> +     * block driver with it held is unsafe.
-> +     */
->      QemuMutex mutex;
->  
->      NBDExportInfo updated_info;
-> @@ -78,6 +82,24 @@ void nbd_client_connection_enable_retry(NBDClientConnection *conn)
->      conn->do_retry = true;
->  }
->  
-> +NBDClientConnectionThreadState
-> +nbd_client_connection_get_thread_state(NBDClientConnection *conn)
-> +{
-> +    NBDClientConnectionThreadState ret;
-> +
-> +    WITH_QEMU_LOCK_GUARD(&conn->mutex) {
-> +        if (conn->running) {
-> +            ret = NBD_CLIENT_CONNECTION_THREAD_RUNNING;
-> +        } else if (conn->sioc) {
-> +            ret = NBD_CLIENT_CONNECTION_THREAD_PARKED;
-> +        } else {
-> +            ret = NBD_CLIENT_CONNECTION_THREAD_IDLE;
-> +        }
-> +    }
-> +
-> +    return ret;
-> +}
-
-Overall, the idea makes sense.
-
--- 
-Eric Blake, Principal Software Engineer
-Red Hat, Inc.
-Virtualization:  qemu.org | libguestfs.org
-
+Reviewed-by: Bin Meng <bin.meng@processmission.com>
 
