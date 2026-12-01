@@ -1,102 +1,102 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61779606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 13:10:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBC11606A69A
+	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 13:10:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ENOQLeXr
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C/bWLrfe
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYNcM-00063I-O7; Tue, 01 Dec 2026 08:09:58 -0500
+	id 1xYNcr-0006e5-MS; Tue, 01 Dec 2026 08:10:29 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <bmeng.cn@gmail.com>)
- id 1xYNcL-00062w-Pc
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 08:09:57 -0500
-Received: from mail-yx1-xb129.google.com ([2607:f8b0:4864:20::b129])
+ id 1xYNci-0006ab-FW
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 08:10:22 -0500
+Received: from mail-yx1-xb134.google.com ([2607:f8b0:4864:20::b134])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <bmeng.cn@gmail.com>)
- id 1xYNcK-0003LQ-Am
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 08:09:57 -0500
-Received: by mail-yx1-xb129.google.com with SMTP id
- 956f58d0204a3-67db5e13b0cso10798544d50.3
- for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 05:09:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796130594; cv=none;
+ id 1xYNcf-0003ZL-JR
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 08:10:18 -0500
+Received: by mail-yx1-xb134.google.com with SMTP id
+ 956f58d0204a3-67db3a48dc6so14183047d50.3
+ for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 05:10:17 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796130616; cv=none;
  d=google.com; s=arc-20260327;
- b=otcJXxscGIPfgWv5hdqwdGQwNhP07CFZ9K/Zkwb53wPN4ZdXkXlhCdH/+m7biYAiz1
- g57ugMwVczWwdxvBHxU2LqHcQrkuSjgTviPQpSJ6BtJYz+JcImJpmfpUx6pjWmEIRgk0
- lIcKdPBeVwnOKbZ0IjqLZQVEf4YymB6dy71WzAoLyNmDOgBgRW43q2v0DTOUyzKqOm+9
- JaUTSLXoXLYZZPxFsF6JvhIjl8RYcl8aRM+HNkJ+TxHVBvEY7nqWCfJ3k8Ua8MdDZ612
- gfldo2Ff6SG9S3LilbMvm65w1ol2H+usNwrE4+/h6y+SM0D2a60k3tq8LMuWCbB/0/Fs
- yzwQ==
+ b=KQS2ARlCT3v7bwxVWNH3gf/G52UcmnpB1wbvmAX84TMm3MGX9aHEkALvgTUTh6tCSU
+ NSFOwLvsR5ppfXHao+Xew0d3vQHqC0wB1O4o4P1qkb0NUJKtCwsQhbjHVkbrtXxhjyP2
+ G2RT84VU8QpQeiJMmDm7ZsaxoOtgs1a/E4bK5ISEZw0tzo5+Hf1e3HbCkyEC39VtCCQ9
+ qouNKVYUL3t/QCOuA4ZHtOquQ6tPIMz9JLdJpGj9FpfFjFgCFAPkR2e0FEYGPkmDCzFi
+ mRInW4W9vfW+QNoWbLbQLpFySvEVqTVG1q/IkyVIRO1D6l9X+LsLnNLdVsQN95kWpfND
+ 89xQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=content-transfer-encoding:cc:to:subject:message-id:date:from
  :in-reply-to:references:mime-version:dkim-signature;
- bh=yFOZp6BSmKejZEtcrPjr+ltXBofDRDVQv467OqcVAuc=;
+ bh=+Fp43KXw/HM5iXJ6uHHsVZH+lExAINBlg5vF78XWIpE=;
  fh=q217hdQA5EougQ2QQeQqaZMYsRSDdYyGrzoz06BtFGk=;
- b=K+gGtAtOGiSrNk2TWrPsH556Unv6WqAnqyG9cmDbSGl5YKaYgfXVqVbsodoZFgTPBS
- +929/O8F8cyO2i9ZcPlR2yqALifU2FdD1ZNtodrY/PpwL2qnfRGxdZr+LW+cwQZKbRF1
- K6noh8Rn3zp1pyEOXvZQc/YW+KMH676r6cprtC2avJq+bBr+z+6/E1P6T6EyzD4+pwFD
- ryqYEXSSB/aY7re3aA9Rt0f72JqsRwWRKdvs3vIi5DKgS9rE7ftyUxytLxGNbMv8OSZc
- M1dpSWYGbBl5L9xSvpUG6/CW1VO3DRUprH29LriSKwq3X1pyNaRCVOeGKKEtkQi/z1Yb
- 0pGw==; darn=nongnu.org
+ b=T7oLrbRgiq4H1Y5bAhwl/CJx+kwbORZfvA3cKXA7B5cighz/gwTOhSgYIMzWnCYwBX
+ qoHagvKLEUQufbFJqS9q4YlyZdmFQEt5n0J/V0lbqy4EICyaJ4zT0tCHy+3pq3iCXp4P
+ DJRV4L375OoqLjVTUr1A5j9Ve9yXx57pe3QwAlVF9pDCAL4m1NhifzSmb1XjPu8QPp04
+ PMT3wVTZMTCwwCGi5w8Pz4LkazCNtue4B4S93iAviqWDgzlTBe/fW2otp+xTw26OZXB8
+ 2YrJyCCE2xu2UciIiFgLXt4IeBhNjMX7e0Ip8bjPG1B7lD1BPAS07BtbCZiL6+VhBCt7
+ SK9w==; darn=nongnu.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796130594; x=1796735394; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1796130616; x=1796735416; darn=nongnu.org;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=yFOZp6BSmKejZEtcrPjr+ltXBofDRDVQv467OqcVAuc=;
- b=ENOQLeXrEH18pYU1BbiGoi3Llrk6B6GtmkOyApZoBhG3od6INRsYit2crwNhL0TM1e
- MRvM4Zmdr5X/ITnl1StilYa4eV9A60f/0hrNma/nqyr/50JSZBAuAlw3qz9G60mIkILc
- XgW347Y8R4bfP9M434FFAXMquZ9mCvVR9v94P92ZjwmZz6+2ioMOfPoEvq7hntrutYrv
- zgtwMgD8pstZvsvlqOyGYwE0Lxq7Gd8B1TE7DldG63AFqC43QsvJKrLPhvhCLo3NFZy+
- Z2388v2KcGowu1yhGkE6ikiAtt31Oguyso/J86VxnE71TSR+/MOM8pANfM7J71XWBbTD
- jVBg==
+ bh=+Fp43KXw/HM5iXJ6uHHsVZH+lExAINBlg5vF78XWIpE=;
+ b=C/bWLrfeeglUlYTP47CAFkZvBGzU896DWs5Ht15tDkVbM/g/pQ/I/CIQ0l+et2rUtB
+ U2rXk4weimTBn9+u7y2/VRSr1UGqC2GaW7TkAwgmyQ38tawvdisU7KEfRNUc4qljiUAR
+ yKMSbbPqE+aFyZdZZhgUvnM+47DXFYcGftZ45xslsPFr6vSCFRtFssUPQ5lsoAC59VnF
+ n78luDF39+Bhet+ZF7jdArMPex0BokMc25Z0ifoDTUh7KTVlNNijmfg+i4b9y/ZZ9k42
+ u9ykEviQ9mk6gBXR4tIxCLOWfaW0L6zSxPEqIIoqVRsgb4rLhBgItXe6AW7hVZEYtyyo
+ CwOg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796130594; x=1796735394;
+ d=1e100.net; s=20260707; t=1796130616; x=1796735416;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=yFOZp6BSmKejZEtcrPjr+ltXBofDRDVQv467OqcVAuc=;
- b=xjAJmX0ma+480mALTjRVE/Zv6l6fM6U1HmiHQijYC2UsDOgCUPKob0Yqj+/GCfHZ+s
- 2WjpHc3e64wUV9661OUR4b+PbasHV0kPROtxHm/hkHbdk1nzOLBgZtwnFW8vL0QrMFw+
- LPrUNzgBIMpg88RdyFozFE5cXCE2AXfbsTC7TGOsAUYiB1QpCxGZXsrZzzq5H5lWHIu6
- gAWJ5nokL86PEepAYSiw4Xbi9f+hWsHqgcBv0jjaIt0UPaNABLcMidbtmCko9rOlp8dj
- s3uy+H9QIjiexUenqFG83r8/DHzYQEx4xpMxKzMPGWeyXa3RBtbziH+aYSHYoXhKnj2B
- EL3A==
-X-Gm-Message-State: APuU4Z9yZ+xDDThhcEZH+657pEapGvlpQK1zZVEUqwM/7twgrH5enezF
- t66glFvQ84cTx3s4wsZnjFj2NY8nnEtQaCQbkIQZgBsB57sA4J115o+AXA2vMbAiwBLEML/YOK/
- oNNAuTzvpQ14yEH8Cqu82PHwMCy2JRcs=
-X-Gm-Gg: AZFdTZdAvindXyAmApjgPfF9K6/NkwyEiX9rTfjN+stpTVTjxVq15jxdJypH9WcIoCP
- kxcdSJxNmsRRiW49o20pU08Isfi1V/tprAyrM6VdfM6gtakcXga/nrLv8rUcePHjKgOf07BS+sC
- gegAhWkEUOVwcPZ2uB5pc/4XEsM3+0oX9vrCgCHvQTkqEu8ck0jc8LcQg9G2ozS0SGyR7z5E3ya
- gG4v7R0iOdXUCCWsMy8WrzIAltDkF9CLgYnTYH3vBQp4Z6/WFFlMbeDL+Wim6xB4EZEW+AF7cFi
- i2UKrNBI+ooC/wRDTVI8VoYmzIRQhNcTmLPZHf0A+DuMy387+sDMB3lzsyl1pWKPs8c6OBe0Rzx
- 8RfaCu5c0Rv1jPW+g9UagdWF25/A3zwAGccqWNQS4wmADwcl1xlAO95Frd0Iie6d/rDo=
-X-Received: by 2002:a05:690e:47c8:10b0:67c:3a93:628d with SMTP id
- 956f58d0204a3-67df442315fmr8293207d50.26.1796130594548; Tue, 01 Dec 2026
- 05:09:54 -0800 (PST)
+ bh=+Fp43KXw/HM5iXJ6uHHsVZH+lExAINBlg5vF78XWIpE=;
+ b=yQmlrxmc7iu+ETBVsoWDK3N9EiH+aAieJQcAzPkcXOsWH084w/VphAM/J2wLFgy89+
+ YUs85KhrLz8PvvbMGArb2EONSaN35VoAyiwLqup6BQQm0D/Y87hdv7XTkaBz3e7sty7c
+ 1T9EhEjNGH4mYvc1u6tXQXyn8MMBWA3ohsLToxfyBDR4QKpr1zIpyB3Dz7cvIhEKn1Gl
+ A3GocipvMFPJYVKwM8HowCenMopHRI/qQ+DzlouXNGWUytWCC2C6wApmztZ+NK3zCMTY
+ lPCoukBVNy8jOIqtka//XIJukf3m4WVvS9YABhnNfPfqxamlWirPcBHqzInfq0VksYaN
+ QEow==
+X-Gm-Message-State: APuU4Z+22QR/+dIOr8Rpp3muhbQf0wRn/26ErIL+fMKhoofvlK8mEp1r
+ nujF3iPODLrjzZASXH01RETfQzbVD82I5JTzx6MkP5yQa+BZKxLKiDAagVwJ0Dh6CgpJjhCHVx6
+ YpP/RkxtP6ovEeA0CaDwIi/RdD10GLqfu10p6yw6tVA==
+X-Gm-Gg: AZFdTZeTmtPdyxu1IteYuN/28TwVSdu0Cof2Vhd/ivtC4u7bTFpL4dCjARoyVrDT/kp
+ DrKKUU/S6cGQMKRYboctlnoJlh5KvDzqnT6/t8O0NfbVzrFX+VbTkLF56Uvm0CpsTsi6sOxE1iU
+ Ht1P/jz9N5Q9p2TvN1/bHuTffz1EPNwFYPqP8ucQgiruB1nO7IktkmbTwcOMbFbcaG7mD46CEZ6
+ C8+OmEAjnZi2lBFvdmSMPhkqg9KhwMrRDUaPLENjNZ+4k7Qlu6dUUype/VM3a0cnLQT5svZm0Wp
+ JDgKBW1pe+j/jzsZ/IVEv1a6/jz5MB/YIjFXBs+dlKUI6rYNYUTpCxgS8oKH+21e9P45hEv8dPe
+ Z1/UlC/6HDJW06sCS7VsIl8ecLITYSEpt2vU/8OjuTcoSb0HzBcdrBxhnz8QTfF/SVBQ=
+X-Received: by 2002:a05:690e:11cf:b0:67d:c1b2:3e2c with SMTP id
+ 956f58d0204a3-67df42b56e7mr15088654d50.2.1796130616492; Tue, 01 Dec 2026
+ 05:10:16 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 References: <20261130-fsi-resettable-v1-0-199ff0ffb3d9@gmail.com>
- <20261130-fsi-resettable-v1-2-199ff0ffb3d9@gmail.com>
-In-Reply-To: <20261130-fsi-resettable-v1-2-199ff0ffb3d9@gmail.com>
+ <20261130-fsi-resettable-v1-3-199ff0ffb3d9@gmail.com>
+In-Reply-To: <20261130-fsi-resettable-v1-3-199ff0ffb3d9@gmail.com>
 From: Bin Meng <bmeng.cn@gmail.com>
-Date: Tue, 1 Dec 2026 21:09:43 +0800
-X-Gm-Features: Aa3M54opqh1iFUwH2IkILd-FSNozzV4RXkezeyxL21fthMZ3zKEtCQH7ifTEiAg
-Message-ID: <CAEUhbmXGOKCZw=PFN68hPMEYncg3v8DrVrucFWaPoAgfbJn4Kg@mail.gmail.com>
-Subject: Re: [PATCH 2/3] hw/fsi/fsi: Convert to Resettable interface
+Date: Tue, 1 Dec 2026 21:10:06 +0800
+X-Gm-Features: Aa3M54rztnbuOMnixJlGyTfoIJJxDoozzd83d5b-KF9ac03KJIHpYjOXqaJjwzk
+Message-ID: <CAEUhbmWN+qsrACT+-gkQY_oKEfv7ph8J=S0c=cpkEKs+e8-b_g@mail.gmail.com>
+Subject: Re: [PATCH 3/3] hw/fsi/lbus: Convert to Resettable interface
 To: =?UTF-8?Q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
 Cc: qemu-devel@nongnu.org, Ninad Palsule <ninad@linux.ibm.com>, 
  =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@kaod.org>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2607:f8b0:4864:20::b129;
- envelope-from=bmeng.cn@gmail.com; helo=mail-yx1-xb129.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::b134;
+ envelope-from=bmeng.cn@gmail.com; helo=mail-yx1-xb134.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -128,12 +128,12 @@ On Mon, Nov 30, 2026 at 7:29=E2=80=AFPM Oscar Alejandro S=C3=A1nchez Lucero
 >
 > Replace the deprecated device_class_set_legacy_reset() with the
 > Resettable interface by implementing the hold phase in
-> fsi_slave_reset_hold().
+> fsi_scratchpad_reset_hold().
 >
 > Signed-off-by: Oscar Alejandro S=C3=A1nchez Lucero <aleszlucero@gmail.com=
 >
 > ---
->  hw/fsi/fsi.c | 7 ++++---
+>  hw/fsi/lbus.c | 7 ++++---
 >  1 file changed, 4 insertions(+), 3 deletions(-)
 >
 
