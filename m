@@ -1,74 +1,74 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F058F606A322
-	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 16:02:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 527E9606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 16:03:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=gVNaT0Ma
+	dkim=pass (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=IHCfw1Vn
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYQIc-0007NK-Ng; Tue, 01 Dec 2026 11:01:48 -0500
+	id 1xYQIw-0007Z8-1D; Tue, 01 Dec 2026 11:02:06 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <max.chou@sifive.com>)
- id 1xYQIQ-0007IO-Rc
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 11:01:35 -0500
-Received: from mail-pg1-x52f.google.com ([2607:f8b0:4864:20::52f])
+ id 1xYQIW-0007Lz-LO
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 11:01:41 -0500
+Received: from mail-pl1-x62f.google.com ([2607:f8b0:4864:20::62f])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <max.chou@sifive.com>)
- id 1xYQIN-00088v-G0
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 11:01:34 -0500
-Received: by mail-pg1-x52f.google.com with SMTP id
- 41be03b00d2f7-cde5a7d7849so5195919a12.0
- for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 08:01:30 -0800 (PST)
+ id 1xYQIU-0000MH-Gt
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 11:01:40 -0500
+Received: by mail-pl1-x62f.google.com with SMTP id
+ d9443c01a7336-2f04bea9a93so104371465ad.3
+ for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 08:01:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=sifive.com; s=google; t=1796140890; x=1796745690; darn=nongnu.org;
+ d=sifive.com; s=google; t=1796140897; x=1796745697; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=DBK/fsnC+gWtAEp9gFOciP2+BJQl44LxslCvMY1paiw=;
- b=gVNaT0Ma8RlSNmjtPWW33nNVylUQQENJdovmwbB66dd8xWRUDixdtr0vA3GIXiMzn9
- boWXBr8rbDntTrd+zyomyRtBeTnFExkOO2Fu1ZF6L8/80P7uam+zTSKeqWkOk30eqC8+
- O2qjkChjrNVupX496ZeLKoZew6QTH8fSKl0MO6dbDkHZ8+I4LTMNVlUMxDzSOmpCK59Q
- 948FwDQbkdJ65DjBsOFge1q1+kDvaBQ/WNgL4VH7KLdVnxYJs2+rvK2V6yvzCEI82mSH
- T319AEhOnTL1HkvelSS63DYQkpXU69ocLx8i72UyLDGm9I9QfIVPyeD8Ywre+u6yb5kK
- EA3w==
+ bh=aFieVq3xnkmQsDy0W1DA4tfXxXrH5k5OXBgo2b43Pb8=;
+ b=IHCfw1VnaZkaCQcY3dhX+Nj6STVsAbp//gXOx6jf60jUhCWYGVaO6xHSFP8H9mHbKN
+ euHtGpu34YRQc9N+IjU1/rvDhj+8GLz34gnDL1wqKnsdI5/fOwYsXCgi+/ruJ8F1MH/i
+ f4gMtq/OqIRepKF7CJ/ZgqO80+RP2vRiqs6Be4zVc1KZP1trEHKATP7fApJma5ac8v88
+ BX/CT2LwQhSnacCA7mbp+y4cGsnIKbvrzjFEq9G1HB2aarhjgs+/1J4L8NsRc4VUIMqE
+ fOCHw7o0KMrIuuzwKV3/bEJmuIzgpWMvCd8f0MvMThq4FAPrxUoIXxwVoje99VoRnWlK
+ nx7Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796140890; x=1796745690;
+ d=1e100.net; s=20260707; t=1796140897; x=1796745697;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=DBK/fsnC+gWtAEp9gFOciP2+BJQl44LxslCvMY1paiw=;
- b=FFPH9VwESz8feNLeVOJu6e6OrBNDD4HLc7F7FfstuxiUxSqe4UFi56xWLtwQ/NVYmj
- ygrvGEsTwj9DOWAXkt1MyDF2hVk1zOJd82NidrUWkZbfOn2uhTp69A4Ri2dpqi4p7wOb
- rtGv5H/AhiWXlLgBz0WDxj4Kag3arG164Wy1y9TiQ4Gphr/qxO/mtltir00xlyZgBfwR
- lFqxsw+xv2xaezSxDGXaVNMgYPe2gHzUCyrff1038gigbbjua2lzPIGakwjkmbEe0GQc
- 9JgcjydcK7N6vUbJ8rZ5Cg0Z4FTtXi5nrtgk7d7684AWvzqiE9wFewY/jG+Xl7H32ZgO
- AJ0g==
-X-Gm-Message-State: APuU4Z/R8SRv/y+nNjZOqDIYP0K7mQbHnOe6lvbsadroX+ay+ZgULL+P
- KKyTlNdDudimiXw2WQ8aFqK6o54CBTPG7oQUoUGvBno1C7/+7vczP1hHvR+DHdPPUjoiX1am8qD
- VNGNjRDuH6y+ipeBeo5cRhpzVmSc+94XpEvg/5M+HE8lrtpRcuTdtYyqQLN2FJZk5qV83Am8Dh7
- EycflX6Q3i8jAAqQoVkg5Fzvn+d1Yi2zGNth72
-X-Gm-Gg: AZFdTZeYqfk09n3SvTkRFm8px1oij/GvenlSfbz9DGRL5LLYoIYq8PUG4pNi1G9zf7c
- D5TxnUxPw7ZixiSD2M+YQbmq+ek8f1WvjJU/PpUvtUM0OZclj3zOT4zt580HcdzPMnfB6vzMFth
- 4CKevjp/Qk7yapxEHNMtK//8s1pabykGo+Z9zDy6PLogVWNhaf4aUC6xgDYqRaznysIptU7/e2H
- MzLb3UhnB52CmOMYyLLqorbS5okowFGAFQ5LrERC6kEF6Pv76vg0fJ6m7NQ8WoKJmeEeoV+iGVv
- yJAAW9yeEw0WuFtlBcd3S0vQyAYiFEZPFm9TPXDx91/uzmkkWFdW8URJH8iWzapMKTZJkeb65Wk
- Fc84yDeXNncysIfHv9xpGPNJkG9k3DWYxvR80XDdPAL8RA668CEIAELlZjWN4lA1vP7ubBNYqMr
- ZT+yrFaRSEYZrgQAvgVXBdYXdDgzTlKi6kKuMTwhxaWtUuyAEpfI9pXiNyOkvgSa3xxYgwllP9b
- EHQQ1z9AG39MbqfKspsBL/0o0a9EgQImPem1h9aUnI3tuyikn/oW62SrjBe8etAV9LLZuJcTuf5
- rffsw09yqWz3+B6Ce2wV2lvJay9x22kiAtzrljzCglPUNhOz+o8aAvKu53Z14aRb6SgaaPegTCg
- U3kkjURWoU4QfXV0GtB9kMOoD/QMsMJVHlQ2R1k9UpvJdXrdizK7U8N3c9MLWYxN46iRAD2vFUV
- lzoQ26kULhtCXrJA==
-X-Received: by 2002:a17:902:eccf:b0:2e9:64b9:a333 with SMTP id
- d9443c01a7336-2f03f17c766mr392644985ad.19.1796140887897; 
- Tue, 01 Dec 2026 08:01:27 -0800 (PST)
+ bh=aFieVq3xnkmQsDy0W1DA4tfXxXrH5k5OXBgo2b43Pb8=;
+ b=xj4od3+ym7QU6yoGwPDqncci2r9SX57r2ZbOsmypQp4tulQVeE09YpEEOVxlY9fYIw
+ 2xiU/UjSt+rFjF+wPMn4pWT64xr+rLRkDXUB8xjWIg4tkIugDBFJXh/lmaVr1UEC0eqw
+ MW0oRRAKv8JI5e/ZIcqgZw+RmqXYSTDHBSiQwCsFYJ1Z+XvpQ74LpP1mF36K8wqV1wz0
+ 44VBcNEetBvr6b1lb/WVoPPD4xttqftzcx7ox/+8+NPzAwX1irTtWaRKL0OdpZ2lA/tA
+ lADR4U2SkTp2LB/9VH5GCtGgndfpxKzmVsYO8bJxjoFmFsV+m8yCPDi/1+A1gkQ1GpLP
+ 8sqQ==
+X-Gm-Message-State: APuU4Z/Eoq1WdyWOGQur1n5P5KopUATXU1h+5mglOBtSnZH1unjypUUS
+ OBvk8I21KcT6Q2U8utAJ42Eue/dB503F2DVtUP6ReufIfREibnxTlI/WPGFNYO5GgLf0HA8Ip74
+ 5galWZla7LHU18FkOQUb3kUF5KJzm3DV5iKw1Daa11F41dDRK14k8/cRIwuZczAUUDDUi2rol4x
+ pzr1oq1yOh2QqBBGVcBxhLvY7GenB6nOXVRmBLtGU=
+X-Gm-Gg: AZFdTZdOl8vsF61fp2sNzcIYuC4YmqzrvhVMAtEXLxJH+JU9EzJYhAd8ne8yJzOJTxo
+ rXfWfc47LqZMd2tGkkBlWVFCXxkp8auqGID4ZV6slBtXVrpJu+omGtBY72Wv+Kkxi32WURsGxL7
+ hdl+zhu1e4IY3RRqkyaIXE7Lr7ruJcD5nkZEGRy0O7XUX4n5lBUE6AtzaF1NTPLCHLPzMLZmQMY
+ 39wlZOVtDB0yZEdLFz8G24NmSaRh1922u6cPBf+DpNlele4EwlAbhGLf1azuLOWvhlIn4TbU06y
+ 8dKGMEp2EYTBF5V6BDPWVOXjklKmz8fyTqri5lIIFG0M4gJPdI/kuPByYt8vkIaHQfLkVaOwnmz
+ 2AtTwP/eFfRQxQUvD0hYoeytT2YgfXbBf9TN5ZJb2iTFhuXkxCAbCEps1Q+NDtqmaL9l4NLlnKU
+ WBjyB3oCrBbWOVFxdyoGeib0N/tpUtNG2V23lNgVgGoJub3i9Ob4QDnohaQYMHjiKemHSSc43Sy
+ QW1E+TwK8GaNShiQMR8hwLafahos6Q9eifPEqWY2FrDpNAemPw9kaO+zu/ghcUQSnfwSDIlnFhq
+ 5GgbQAc2Y0pE8WkLmIDNJily4bkajq6oIsz/2RaYoHLq8Z6Mo3Ccx3sBpNHmTSqa2MKQjhiTq9G
+ QSXp3wmaOnssQVjcvOToA1g10z7hVw1UH92R+qa+eMmQkIZbt21ocJsp/9T2SZwsAFWPaoloJnt
+ fBXNWQTPqjXBusgg==
+X-Received: by 2002:a17:902:f545:b0:2f0:3123:8995 with SMTP id
+ d9443c01a7336-2f03f1e856dmr452409025ad.22.1796140897084; 
+ Tue, 01 Dec 2026 08:01:37 -0800 (PST)
 Received: from duncan.localdomain (114-35-142-126.hinet-ip.hinet.net.
  [114.35.142.126]) by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f08d73dfe0sm149803225ad.69.2026.12.01.08.01.24
+ d9443c01a7336-2f08d73dfe0sm149803225ad.69.2026.12.01.08.01.34
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 08:01:27 -0800 (PST)
+ Tue, 01 Dec 2026 08:01:36 -0800 (PST)
 From: Max Chou <max.chou@sifive.com>
 To: qemu-devel@nongnu.org,
 	qemu-riscv@nongnu.org
@@ -81,24 +81,24 @@ Cc: Palmer Dabbelt <palmer@dabbelt.com>,
  Weiwei Li <liwei1518@gmail.com>, Liu Zhiwei <zhiwei_liu@linux.alibaba.com>,
  Chao Liu <chao.liu@processmission.com>, Max Chou <max.chou@sifive.com>,
  Alistair Francis <alistair.francis@wdc.com>
-Subject: [PATCH v1 06/38] target/riscv: rvv: Implement Zvqwdota8i instructions
-Date: Wed,  2 Dec 2026 00:00:26 +0800
-Message-ID: <20261201160100.1911581-7-max.chou@sifive.com>
+Subject: [PATCH v1 09/38] target/riscv: Add Zvqwdota16i dependency imply rule
+Date: Wed,  2 Dec 2026 00:00:29 +0800
+Message-ID: <20261201160100.1911581-10-max.chou@sifive.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261201160100.1911581-1-max.chou@sifive.com>
 References: <20261201160100.1911581-1-max.chou@sifive.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::52f;
- envelope-from=max.chou@sifive.com; helo=mail-pg1-x52f.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::62f;
+ envelope-from=max.chou@sifive.com; helo=mail-pl1-x62f.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -110,182 +110,51 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNWANTED_LANGUAGE_BODY,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Implement the vqwdotau.vv and vqwdotas.vv instructions from the
-Zvqwdota8i extension. These instructions compute a dot product between
-two 8-bit integer vectors, accumulating into a 32-bit scalar in vd[0].
+According to the Zvbdota isa spec, Zvqwdota16i requires Zve64x.
 
 Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 Reviewed-by: Chao Liu <chao.liu@processmission.com>
 Tested-by: Chao Liu <chao.liu@processmission.com>
 Signed-off-by: Max Chou <max.chou@sifive.com>
 ---
- target/riscv/helper.h                       |  4 ++
- target/riscv/insn32.decode                  |  4 ++
- target/riscv/tcg/insn_trans/trans_rvv.c.inc | 40 ++++++++++++
- target/riscv/tcg/vector_helper.c            | 70 +++++++++++++++++++++
- 4 files changed, 118 insertions(+)
+ target/riscv/cpu.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/target/riscv/helper.h b/target/riscv/helper.h
-index 1cffcad580c..54df39944e2 100644
---- a/target/riscv/helper.h
-+++ b/target/riscv/helper.h
-@@ -1387,6 +1387,10 @@ DEF_HELPER_1(ssamoswap_disabled, void, env)
- /* Zalrsc SC write probe */
- DEF_HELPER_FLAGS_3(sc_probe_write, TCG_CALL_NO_WG, void, env, tl, tl)
+diff --git a/target/riscv/cpu.c b/target/riscv/cpu.c
+index 2edaeabf3c9..652e508f12f 100644
+--- a/target/riscv/cpu.c
++++ b/target/riscv/cpu.c
+@@ -2876,6 +2876,15 @@ static RISCVCPUImpliedExtsRule ZVFHMIN_IMPLIED = {
+     },
+ };
  
-+/* Zvqwdota8i - 8-bit integer dot product */
-+DEF_HELPER_6(vqwdotau_vv_b, void, ptr, ptr, ptr, ptr, env, i32)
-+DEF_HELPER_6(vqwdotas_vv_b, void, ptr, ptr, ptr, ptr, env, i32)
++static RISCVCPUImpliedExtsRule ZVQWDOTA16I_IMPLIED = {
++    .ext = CPU_CFG_OFFSET(ext_zvqwdota16i),
++    .implied_multi_exts = {
++        CPU_CFG_OFFSET(ext_zve64x),
 +
- /* SiFive Custom int8 Matrix-Multiply */
- DEF_HELPER_5(sf_vqmaccu_4x8x4, void, ptr, ptr, ptr, env, i32)
- DEF_HELPER_5(sf_vqmacc_4x8x4, void, ptr, ptr, ptr, env, i32)
-diff --git a/target/riscv/insn32.decode b/target/riscv/insn32.decode
-index 795badc8a7d..cc7d639ab73 100644
---- a/target/riscv/insn32.decode
-+++ b/target/riscv/insn32.decode
-@@ -1097,3 +1097,7 @@ vwabda_vv     111101 . ..... ..... 000 ..... 1010111 @r_vm
- vwabda_vx     111101 . ..... ..... 100 ..... 1010111 @r_vm
- vwabdau_vv    111110 . ..... ..... 000 ..... 1010111 @r_vm
- vwabdau_vx    111110 . ..... ..... 100 ..... 1010111 @r_vm
++        RISCV_IMPLIED_EXTS_RULE_END
++    },
++};
 +
-+# *** Zvqwdota8i 8-bit Integer Dot-Product Extension ***
-+vqwdotau_vv  100110 . ..... ..... 000 ..... 1110111 @r_vm
-+vqwdotas_vv  100111 . ..... ..... 000 ..... 1110111 @r_vm
-diff --git a/target/riscv/tcg/insn_trans/trans_rvv.c.inc b/target/riscv/tcg/insn_trans/trans_rvv.c.inc
-index a1807cc911c..b52b58a9e40 100644
---- a/target/riscv/tcg/insn_trans/trans_rvv.c.inc
-+++ b/target/riscv/tcg/insn_trans/trans_rvv.c.inc
-@@ -4135,3 +4135,43 @@ GEN_ABD_OPIVV_WIDEN_TRANS(vwabda_vv, vwabd_vv_check)
- GEN_ABD_OPIVX_WIDEN_TRANS(vwabda_vx, vwabd_vx_check)
- GEN_ABD_OPIVV_WIDEN_TRANS(vwabdau_vv, vwabd_vv_check)
- GEN_ABD_OPIVX_WIDEN_TRANS(vwabdau_vx, vwabd_vx_check)
-+
-+/*
-+ * Zvdota/Zvbdota families of dot-product extensions
-+ */
-+#define GEN_ZVDOTA_INT_TRANS(NAME, CHECK)                                    \
-+static bool trans_##NAME(DisasContext *s, arg_rmrr *a)                       \
-+{                                                                            \
-+    static gen_helper_gvec_4_ptr * const fns[2] = {                          \
-+        gen_helper_##NAME##_b, NULL                                          \
-+    };                                                                       \
-+    if (CHECK(s, a)) {                                                       \
-+        return opivv_trans(a->rd, a->rs1, a->rs2, a->vm, fns[s->sew], s);    \
-+    }                                                                        \
-+    return false;                                                            \
-+}
-+
-+static bool vext_zvdota_base_check(DisasContext *s, arg_rmrr * a)
-+{
-+    return require_rvv(s) &&
-+           vext_check_isa_ill(s) &&
-+           s->vstart_eq_zero &&
-+           require_align(a->rs1, s->lmul) &&
-+           require_align(a->rs2, s->lmul) &&
-+           require_vm(a->vm, a->rd) &&
-+           require_noover(a->rd, 0, a->rs1, s->lmul) &&
-+           require_noover(a->rd, 0, a->rs2, s->lmul) &&
-+           vext_check_input_eew(s, a->rs1, s->sew, a->rs2, s->sew, a->vm);
-+}
-+
-+/*
-+ * Zvqwdota8i - 8-bit integer dot-product extension
-+ */
-+static bool vext_vqwdota_check(DisasContext *s, arg_rmrr *a)
-+{
-+    return vext_zvdota_base_check(s, a) &&
-+           (s->cfg_ptr->ext_zvqwdota8i && s->sew == MO_8);
-+}
-+
-+GEN_ZVDOTA_INT_TRANS(vqwdotau_vv, vext_vqwdota_check)
-+GEN_ZVDOTA_INT_TRANS(vqwdotas_vv, vext_vqwdota_check)
-diff --git a/target/riscv/tcg/vector_helper.c b/target/riscv/tcg/vector_helper.c
-index 4ba0a89f4b5..9cca73033f2 100644
---- a/target/riscv/tcg/vector_helper.c
-+++ b/target/riscv/tcg/vector_helper.c
-@@ -5970,3 +5970,73 @@ GEN_VEXT_VV(vwabdau_vv_b, 2)
- GEN_VEXT_VV(vwabdau_vv_h, 4)
- GEN_VEXT_VX(vwabdau_vx_b, 2)
- GEN_VEXT_VX(vwabdau_vx_h, 4)
-+
-+static inline uint32_t vext_zvbdota_total_elems(uint32_t desc, uint32_t esz)
-+{
-+    return (simd_maxsz(desc) << vext_lmul(desc)) / esz;
-+}
-+
-+#define GEN_OP_DOTA_INT(NAME, WD, WS, T2, HD, HS)                    \
-+static void do_##NAME(void *vd, void *v0, void *vs1, void *vs2,      \
-+                      uint32_t ci, bool batched, CPURISCVState *env, \
-+                      uint32_t desc)                                 \
-+{                                                                    \
-+    uint32_t vm = vext_vm(desc);                                     \
-+    uint32_t vl = env->vl;                                           \
-+    uint32_t vta = vext_vta(desc);                                   \
-+    uint32_t vlenb = riscv_cpu_cfg(env)->vlenb;                      \
-+    uint32_t log_esz = ctzl(sizeof(T2));                             \
-+    uint32_t vlmax = batched ? vlenb >> log_esz :                    \
-+                               vext_max_elems(desc, log_esz);        \
-+    uint32_t total_elems = batched ?                                 \
-+        vext_zvbdota_total_elems(desc, sizeof(uint##WD##_t)) :       \
-+        vlenb >> ctzl(sizeof(uint##WD##_t));                         \
-+    uint32_t outputs = batched ? 8 : 1;                              \
-+    uint8_t altfmt = FIELD_EX64(env->vtype, VTYPE, ALTFMT);          \
-+    uint32_t i, n;                                                   \
-+    uint##WD##_t acc, a, b;                                          \
-+                                                                     \
-+    VSTART_CHECK_EARLY_EXIT(env, vl);                                \
-+                                                                     \
-+    for (n = 0; n < outputs; n++) {                                  \
-+        if (batched && !vm && !vext_elem_mask(v0, ci + n)) {         \
-+            continue;                                                \
-+        }                                                            \
-+                                                                     \
-+        acc = *((uint##WD##_t *)vd + HD(ci + n));                    \
-+        for (i = 0; i < vl; i++) {                                   \
-+            if (!batched && !vm && !vext_elem_mask(v0, i)) {         \
-+                continue;                                            \
-+            }                                                        \
-+            b = *((const T2 *)vs2 + n * vlmax + HS(i));              \
-+            if (altfmt) {                                            \
-+                a = *((const int##WS##_t *)vs1 + HS(i));             \
-+            } else {                                                 \
-+                a = *((const uint##WS##_t *)vs1 + HS(i));            \
-+            }                                                        \
-+            acc += a * b;                                            \
-+        }                                                            \
-+        *((uint##WD##_t *)vd + HD(ci + n)) = acc;                    \
-+    }                                                                \
-+                                                                     \
-+    env->vstart = 0;                                                 \
-+                                                                     \
-+    vext_set_elems_1s(vd, vta, (ci + outputs) * sizeof(int##WD##_t), \
-+                      total_elems * sizeof(int##WD##_t));            \
-+}
-+
-+GEN_OP_DOTA_INT(dotau_b, 32, 8, uint8_t, H4, H1)
-+GEN_OP_DOTA_INT(dotas_b, 32, 8, int8_t, H4, H1)
-+
-+/*
-+ * Zvqwdota8i - 8-bit integer dot product
-+ */
-+#define GEN_VEXT_ZVDOTA_INT(NAME, OP)                        \
-+void HELPER(NAME)(void *vd, void *v0, void *vs1, void *vs2,  \
-+                  CPURISCVState *env, uint32_t desc)         \
-+{                                                            \
-+    OP(vd, v0, vs1, vs2, 0, false, env, desc);               \
-+}
-+
-+GEN_VEXT_ZVDOTA_INT(vqwdotau_vv_b, do_dotau_b)
-+GEN_VEXT_ZVDOTA_INT(vqwdotas_vv_b, do_dotas_b)
+ static RISCVCPUImpliedExtsRule ZVQWDOTA8I_IMPLIED = {
+     .ext = CPU_CFG_OFFSET(ext_zvqwdota8i),
+     .implied_multi_exts = {
+@@ -3089,6 +3098,7 @@ RISCVCPUImpliedExtsRule *riscv_multi_ext_implied_rules[] = {
+     &ZVKS_IMPLIED,
+     &ZVKSC_IMPLIED,
+     &ZVKSG_IMPLIED,
++    &ZVQWDOTA16I_IMPLIED,
+     &ZVQWDOTA8I_IMPLIED,
+     &SHA_IMPLIED,
+     &SSCFG_IMPLIED,
 -- 
 2.43.0
 
