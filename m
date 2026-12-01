@@ -1,74 +1,74 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3348606A325
-	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 16:08:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E07F606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 16:08:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=PQOMPt9a
+	dkim=pass (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=Hw5wLcwo
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYQLK-0005Nq-G0; Tue, 01 Dec 2026 11:04:34 -0500
+	id 1xYQL8-0004G7-Pa; Tue, 01 Dec 2026 11:04:22 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <max.chou@sifive.com>)
- id 1xYQJo-0000Mq-LP
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 11:03:00 -0500
-Received: from mail-pl1-x62a.google.com ([2607:f8b0:4864:20::62a])
+ id 1xYQJq-0000TW-Ae
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 11:03:02 -0500
+Received: from mail-pl1-x62e.google.com ([2607:f8b0:4864:20::62e])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <max.chou@sifive.com>)
- id 1xYQJl-0006Lb-Gl
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 11:03:00 -0500
-Received: by mail-pl1-x62a.google.com with SMTP id
- d9443c01a7336-2f03920c477so99995265ad.2
- for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 08:02:57 -0800 (PST)
+ id 1xYQJo-0006NL-Jt
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 11:03:02 -0500
+Received: by mail-pl1-x62e.google.com with SMTP id
+ d9443c01a7336-2f06ff94acfso57888145ad.0
+ for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 08:03:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=sifive.com; s=google; t=1796140976; x=1796745776; darn=nongnu.org;
+ d=sifive.com; s=google; t=1796140979; x=1796745779; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=AhpMmUFyfCN/y2HsOtX0ed5dC7k9SoB2dPQsqFnXex8=;
- b=PQOMPt9ab7/C62WdUKFxvT7BLfpMcg+jjehASnLr110MrSarDM8WeoYl2TK21iaM8V
- B7Xt8B5JJLbdLibjGbjt0p+ga7/N26Qw1ZlknW5NwTbwu/nGT+wBprvjgBenX6FCVXGT
- DQuGatwwKk0/blzQz4QFTKQqU1RZlWaMarWaAGMol3yqwN8U/74+QW+iQt7LatztvSld
- uycZniXrNPCBZsk/Sf8Wk6LsFKh87iy8aSAT7ggz6DJbsJi7SlIB/qx88lKKeyfY+8P1
- 7wOWQpwCpTkDrxE227j7RSTcvXl0g/NJOBokLZlkdW3Jqj560qlDttZm2iyLB6aF+qBC
- Rewg==
+ bh=Ehs1P5BYM4EpDSc/flVconG6YV2Ue2tqiULWrTyy1Rw=;
+ b=Hw5wLcwoiXuMSLHvFonR70aGlZmklGsbhlF0zrF2iWTvRoefodxfT+Sx0Xi/XB6U9T
+ YGTVHWko+PemdOP+NoeFtdfeC6fZHWVZT6mBBhPHS9lon0xQjrtshB1oJuiYRUKHfPwN
+ W87IVYUq3J0pD3yfrt+xPwppeTPn+roudXqSbPFrkFe/UHYvFj3D5LXCAVyoH8BwVHRd
+ oUqAi47LJ4eZN1OszF1cnAUct51lB3lApRjbQNNFMAnGhwa7060ioagFDbvislR63wfg
+ MpmVuIgm1M7BtrsytOlUhVOiCCH0S8asotW/4qr9/Um2vKOsQId3TEEmJ99s0a7creEQ
+ h/9w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796140976; x=1796745776;
+ d=1e100.net; s=20260707; t=1796140979; x=1796745779;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=AhpMmUFyfCN/y2HsOtX0ed5dC7k9SoB2dPQsqFnXex8=;
- b=K+C9QtJTufqbqXS96OLXWQFafsg2Gb1JvEY8U1UzWr88kR46Z9Q2eF9gufNuMGx76I
- BKJOY78brAqeNhOKlG03BTZRiqa77k3zteeAJvUjgFd/ZCVkmnDKvSbzxjnSUgnlxaHZ
- QsvRu7G7yc+EmoG6dII6xkzS07puqQOIJa6yuO/EuNZrC0JwvB//U1gsirlNvUO9hLNO
- V6SFCTr58Om3xeHEvwYaYSh+bgZV8oIos2Eu+jOPXBG3nBA6dhla+MTcvrXikmvOuid4
- uvUbebW2LLJ90CnL+T4mL7ouF5IcZ1FVHGvk/PFNbXnw8vF835EyCK7RfbvfU8+ADr+n
- t//w==
-X-Gm-Message-State: APuU4Z8L35XGj3IHGsiFi1hqMi874bkfqsY11H2X/uvXirUXV8fdRJwn
- iaQwVcqfpq1gSc8mZsyHCVyvLLheQU9ehYokOSITWS6z1KCZOhhvlPkRoFGRtMeLdy3GZX/mpJt
- jTg9BT0d5+uYqt9Sbk58SxCNQbD8PiAQ2YT2wdnsREXQHAZYZcsx9OnZCG5X1JJ2ifWTOUp7+qz
- DL+c7k70e5ouLLlY2yI0ethKb1ZKJMM1j16AcEwQc=
-X-Gm-Gg: AZFdTZeS5sqvJ3eudzXFuM617f1ZRmSobKI+2b7kLmZgyo9o77xv60e+v7EOhYLYKSM
- Ubs9bVM2c779zLxPn8SoEJ2wGCka81sk5tIDytfHQyLs3cpT4a64xMLKlDc/ZKfWXg6F7SAmeA3
- +1Cwz76P0Lawz+xtWGzopgtJ2S9UaQ9V3M7EaWSlH9D/zBnSAxpI3IdBQspGCMKgM3+0gj364mq
- zrrxmd1E0vFMwJP9Dd0IvvCFZEAdHdaRgrgO2DsGeq2yF/rIoz+5WLUvLAMjMI6XF+1+rhSyBDi
- XE2r5S0Ux5qYCtb2pnaRfKbk5+HLnByvGP43jHeYUiJT84Je/YfdhixoM4UiptQdo2kpnIJAPyW
- RDN+sR4bjWhA6A9Jt62ewzmA3EooNVGyYT1zc5qU/od3tYugNrzxl9S+af8AXp8FCaVzViObmpv
- A9sRsuY9VJlVPSQYDDAYpCmUUxiCVoQM3IDeNP+h/lyMBtixdvHPIg38/GcuFR6FXDecmqwNyTh
- KgHRGKd/cM1LuilNfCAgHCeM7DCHWaiZrql2GzRlvkzwy3usEx3IANjGeS0haJGqHsvN7g2mBRy
- n/uK1v+KGeVOBqylTox2SFZYyUXJKAHYZg3k3qKaKUnNOAO/TZuWOOVzvrRKd7osn4wt/3BA2Ma
- iH3PdZZVYKxZMmQEoRLMCbRWyP0P8dGpfF510VmiQRbNoxsjZM1ywlX+1dly6g/5+yLzEmFQmn3
- ZkxtXebw/QwJ7PnQ==
-X-Received: by 2002:a17:903:2b0f:b0:2ef:d981:9576 with SMTP id
- d9443c01a7336-2f03f181ee6mr384696245ad.54.1796140975807; 
- Tue, 01 Dec 2026 08:02:55 -0800 (PST)
+ bh=Ehs1P5BYM4EpDSc/flVconG6YV2Ue2tqiULWrTyy1Rw=;
+ b=fomWkTgN8cGIfqvXl35vBaJiJfab0P1bscBvuhBKgHfKbcpVuFzjIB9p1adswjcCAL
+ uN1U8utiUDO1uFSMa+GIALfpnwzyDYR8TYUyRU3m8tF6PKstFcWA0LAloNTDISMW1gQf
+ NcHRE/mgu2bRuCG5FtWvByPjx+a5yFznfmjDIqzQFKBTZSIAyJgpLCS+vK410ngsEIHy
+ n6r9z37ihBN5WUhibBzEyHnmcFqlXcWma1FHuNGHwH6NHlKVQe6CZ+hjNJJWTdQNRlvW
+ 9JRnRAEUkJ8nRlos2FgaSMwaRIw5Bi0BSN25fu1elf08cn1YdM5ySCJlg10fqp1i+9en
+ b8Cg==
+X-Gm-Message-State: APuU4Z9uUsUAUsXylCE1lAoDiXdB+wm3hhZ0+hy2hFwqldP9q6jlIcyT
+ BItFeeKJyZNzySxgR4mHkrACx4fQEQZi5ouWUFUOstZG08MZ1zgybU69BCDGfjcpJrN9Yqs1GHU
+ lDIkW0324SNrxBPg1vF6+LWPdxMHzvi1ilr6JOIfVBIUTxpT1o0mIwIGBlKwiu6lTWErogXWHrU
+ T5qI1VJnoFidiSkDDNi90QsZKWv9j71ZvEkMeD6wg=
+X-Gm-Gg: AZFdTZfgqJ3KUsYhddBm0OnIXO/wSqdep34lc3qOIcqOWZJTC5/SaHKGxfWKWwUysg5
+ s5On5TlRWA26oZwLgxOPenunO5ZGuRX5vkL84Mr9Kjz3pONwrMGlXeCaGsmSzPRfYtpjqCctfUG
+ i/nEegB+oiURSiSS9+Hl9yGdLJbiD9q4Thuz1vS/QavmswCVzjINF/3hE6Vpaa3WrrMCFYhvA7O
+ 6Z/me8Gy7Cy25E8fBrwoNp9cJ0gBQjeITZDMRYdrqh4L6ks76+P6hGolDx6FgIkG1bwvygnNCSq
+ 5KS8vdURYNbcKIA1CPFO3/8sZ0ArT1sbegKOSL9/a9h88a27X4WxU7Z+jTO66ULDc6N28S13vrN
+ DoMgschw+iPruPjzqFCEmDWzXGuazZSIRZ3Av8Viz86tm+bt0pNLQECBM18TBW7JF5S1o4i9WT6
+ yG3J3fsY1QZG4knAhQLtK06qVb/KDS5SAwJbfhamVZC9ht2XGTQEst6sa3oeunYPf5ECsuVgu8P
+ /HWH+ZpEgErrcvCLsuqajy+wFKm8GHSwzq2SHPIUvZoY9awoNlTBlc2kdYQsbWufmKygc6h6Yue
+ wEqsM41VYEA77230NlTPIjrxijWfAMIFjPK/QkYdzw1Mkm7V0hQ3tLp9uyo03VhUPX2L1y+6FZs
+ vMK1Xg5xMIyDMQ1AKoXhFxMApfgUZ3pA4jmSZlMRmWLHjvuKTJRracNepdYW2SsRorCs9kGObq/
+ DPagF3l4E8jfvUnA==
+X-Received: by 2002:a17:902:ec87:b0:2ef:da34:7575 with SMTP id
+ d9443c01a7336-2f0f4d08cd5mr207591665ad.69.1796140978914; 
+ Tue, 01 Dec 2026 08:02:58 -0800 (PST)
 Received: from duncan.localdomain (114-35-142-126.hinet-ip.hinet.net.
  [114.35.142.126]) by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f08d73dfe0sm149803225ad.69.2026.12.01.08.02.53
+ d9443c01a7336-2f08d73dfe0sm149803225ad.69.2026.12.01.08.02.56
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 08:02:55 -0800 (PST)
+ Tue, 01 Dec 2026 08:02:58 -0800 (PST)
 From: Max Chou <max.chou@sifive.com>
 To: qemu-devel@nongnu.org,
 	qemu-riscv@nongnu.org
@@ -81,18 +81,18 @@ Cc: Palmer Dabbelt <palmer@dabbelt.com>,
  Weiwei Li <liwei1518@gmail.com>, Liu Zhiwei <zhiwei_liu@linux.alibaba.com>,
  Chao Liu <chao.liu@processmission.com>, Max Chou <max.chou@sifive.com>,
  Alistair Francis <alistair.francis@wdc.com>
-Subject: [PATCH v1 34/38] target/riscv: Add cfg property for Zvfbdota32f
+Subject: [PATCH v1 35/38] target/riscv: Add implied rules for Zvfbdota32f
  extension
-Date: Wed,  2 Dec 2026 00:00:54 +0800
-Message-ID: <20261201160100.1911581-35-max.chou@sifive.com>
+Date: Wed,  2 Dec 2026 00:00:55 +0800
+Message-ID: <20261201160100.1911581-36-max.chou@sifive.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261201160100.1911581-1-max.chou@sifive.com>
 References: <20261201160100.1911581-1-max.chou@sifive.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::62a;
- envelope-from=max.chou@sifive.com; helo=mail-pl1-x62a.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::62e;
+ envelope-from=max.chou@sifive.com; helo=mail-pl1-x62e.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -119,60 +119,45 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add CPU configuration property of Zvfbdota32f extension which depends on
-the Zve32f extension per the specification.
+Add implied rules to enable the implied extensions of Zvfbdota32f
+extension recursively.
 
 Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 Reviewed-by: Chao Liu <chao.liu@processmission.com>
 Tested-by: Chao Liu <chao.liu@processmission.com>
 Signed-off-by: Max Chou <max.chou@sifive.com>
 ---
- target/riscv/cpu.c                | 2 ++
- target/riscv/cpu_cfg_fields.h.inc | 1 +
- target/riscv/tcg/tcg-cpu.c        | 5 +++++
- 3 files changed, 8 insertions(+)
+ target/riscv/cpu.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/target/riscv/cpu.c b/target/riscv/cpu.c
-index 085f3c1e986..6a3875f61f0 100644
+index 6a3875f61f0..9a1c20006b7 100644
 --- a/target/riscv/cpu.c
 +++ b/target/riscv/cpu.c
-@@ -231,6 +231,8 @@ const RISCVIsaExtData isa_edata_arr[] = {
-     ISA_EXT_DATA_ENTRY(zve64f, PRIV_VERSION_1_10_0, ext_zve64f),
-     ISA_EXT_DATA_ENTRY(zve64d, PRIV_VERSION_1_10_0, ext_zve64d),
-     ISA_EXT_DATA_ENTRY(zve64x, PRIV_VERSION_1_10_0, ext_zve64x),
-+    ISA_EXPERIMENTAL_EXT_DATA_ENTRY(zvfbdota32f, PRIV_VERSION_1_13_0,
-+                                    ext_zvfbdota32f),
-     ISA_EXT_DATA_ENTRY(zvfbfa, PRIV_VERSION_1_13_0, ext_zvfbfa),
-     ISA_EXT_DATA_ENTRY(zvfbfmin, PRIV_VERSION_1_12_0, ext_zvfbfmin),
-     ISA_EXT_DATA_ENTRY(zvfbfwma, PRIV_VERSION_1_12_0, ext_zvfbfwma),
-diff --git a/target/riscv/cpu_cfg_fields.h.inc b/target/riscv/cpu_cfg_fields.h.inc
-index 0385b58de0a..d85dd2cfd53 100644
---- a/target/riscv/cpu_cfg_fields.h.inc
-+++ b/target/riscv/cpu_cfg_fields.h.inc
-@@ -101,6 +101,7 @@ BOOL_FIELD(ext_zvks)
- BOOL_FIELD(ext_zvksc)
- BOOL_FIELD(ext_zvksg)
- BOOL_FIELD(ext_zmmul)
-+BOOL_FIELD(ext_zvfbdota32f)
- BOOL_FIELD(ext_zvfbfa)
- BOOL_FIELD(ext_zvfbfmin)
- BOOL_FIELD(ext_zvfbfwma)
-diff --git a/target/riscv/tcg/tcg-cpu.c b/target/riscv/tcg/tcg-cpu.c
-index a52637f5ca9..32b6f9894fc 100644
---- a/target/riscv/tcg/tcg-cpu.c
-+++ b/target/riscv/tcg/tcg-cpu.c
-@@ -731,6 +731,11 @@ void riscv_cpu_validate_set_extensions(RISCVCPU *cpu, Error **errp)
-         return;
-     }
+@@ -2926,6 +2926,15 @@ static RISCVCPUImpliedExtsRule ZVFQWBDOTA8F_IMPLIED = {
+     },
+ };
  
-+    if (cpu->cfg.ext_zvfbdota32f && !cpu->cfg.ext_zve32f) {
-+        error_setg(errp, "Zvfbdota32f extension depends on Zve32f extension");
-+        return;
-+    }
++static RISCVCPUImpliedExtsRule ZVFBDOTA32F_IMPLIED = {
++    .ext = CPU_CFG_OFFSET(ext_zvfbdota32f),
++    .implied_multi_exts = {
++        CPU_CFG_OFFSET(ext_zve32f),
 +
-     if ((cpu->cfg.ext_zdinx || cpu->cfg.ext_zhinxmin) && !cpu->cfg.ext_zfinx) {
-         error_setg(errp, "Zdinx/Zhinx/Zhinxmin extensions require Zfinx");
-         return;
++        RISCV_IMPLIED_EXTS_RULE_END
++    },
++};
++
+ static RISCVCPUImpliedExtsRule ZVFWBDOTA16BF_IMPLIED = {
+     .ext = CPU_CFG_OFFSET(ext_zvfwbdota16bf),
+     .implied_multi_exts = {
+@@ -3154,6 +3163,7 @@ RISCVCPUImpliedExtsRule *riscv_multi_ext_implied_rules[] = {
+     &ZVE64D_IMPLIED,
+     &ZVE64F_IMPLIED,
+     &ZVE64X_IMPLIED,
++    &ZVFBDOTA32F_IMPLIED,
+     &ZVFBFA_IMPLIED,
+     &ZVFBFMIN_IMPLIED,
+     &ZVFBFWMA_IMPLIED,
 -- 
 2.43.0
 
