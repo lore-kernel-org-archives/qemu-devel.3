@@ -1,58 +1,56 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C20A606A327
-	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 10:53:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD71B606A325
+	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 10:54:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=i+tt6H55
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WXuYPODJ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYLUC-0001Xl-5n; Tue, 01 Dec 2026 05:53:25 -0500
+	id 1xYLUI-0001kb-Jx; Tue, 01 Dec 2026 05:53:30 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xYLTX-0001FV-Ig
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xYLTX-0001FU-I6
  for qemu-devel@nongnu.org; Tue, 01 Dec 2026 05:52:44 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xYLTV-0006XU-HR
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 05:52:43 -0500
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xYLTU-0006XN-Hp
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 05:52:41 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796122361;
+ s=mimecast20190719; t=1796122360;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=Jr/kfxm3fi1Lv6ZYMjK5IoOV1OszihkQc4B0eNpyjWg=;
- b=i+tt6H55JuVVKhVc85TQvh5saS0GTE8XGffHAy+Tq25RwBnCg2mMFF5n+d/NtlTPtfotS3
- oeWLVRyhLJqk8FSuIpyVqEmpALCchQJB3V5bhAyJl8J/pRoI/D92SXQkYIiEtPsIoG61qr
- RbIGETMONUWlkHuqHSTtnWIoXifM/TM=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ bh=suU4veXMI2NUfwO7siDk+W36iacQYiNSvM74dpZHn/k=;
+ b=WXuYPODJppGaqQ98hB7akARKqQ3W0qF91NB+iT0oq5izV3NcYk84hh2WxGgsy/YCI48+u8
+ pF2ZnFRk4PLS7o8SxUsBBCNgdyELXQ/Kh4pmCXuklekxH5WuZo2j8DqJJo16rM8rwx6kZA
+ mb8sQ+lAhgCcqXrOgFzKP9apZ5MYK2w=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-620-QP2_yPiIMgmwaCzlUxz41Q-1; Tue,
- 1 Dec 2026 10:52:38 +0000
-X-MC-Unique: QP2_yPiIMgmwaCzlUxz41Q-1
-X-Mimecast-MFC-AGG-ID: QP2_yPiIMgmwaCzlUxz41Q_1796122357
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-660-55JIPmTdNxuGAFdW-x2W6g-1; Tue,
+ 1 Dec 2026 10:52:35 +0000
+X-MC-Unique: 55JIPmTdNxuGAFdW-x2W6g-1
+X-Mimecast-MFC-AGG-ID: 55JIPmTdNxuGAFdW-x2W6g_1796122354
 Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com
  (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 99F1E180ACF2
- for <qemu-devel@nongnu.org>; Tue,  1 Dec 2026 10:52:37 +0000 (UTC)
+ by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 18372180250F; Tue,  1 Dec 2026 10:52:34 +0000 (UTC)
 Received: from circe.redhat.com (unknown [10.44.48.27])
  by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 6BC3730002D3; Tue,  1 Dec 2026 10:52:36 +0000 (UTC)
+ id 9B1DE30002D3; Tue,  1 Dec 2026 10:52:32 +0000 (UTC)
 From: =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@redhat.com>
 To: qemu-devel@nongnu.org
 Cc: =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@redhat.com>,
- Peter Xu <peterx@redhat.com>
-Subject: [PULL 5/7] tests/unit/test-rcu-list: Drop unused n_nodes/n_updates
- counters
-Date: Tue,  1 Dec 2026 11:52:22 +0100
-Message-ID: <20261201105224.175168-6-clg@redhat.com>
+ Fabiano Rosas <farosas@suse.de>, Peter Xu <peterx@redhat.com>
+Subject: [PULL 3/7] tests/qtest/migration: Drop orphaned tmpfs global
+Date: Tue,  1 Dec 2026 11:52:20 +0100
+Message-ID: <20261201105224.175168-4-clg@redhat.com>
 In-Reply-To: <20261201105224.175168-1-clg@redhat.com>
 References: <20261201105224.175168-1-clg@redhat.com>
 X-Archived-By: <archiver.kernel.org>
@@ -87,81 +85,48 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-n_nodes lost its last user when commit 8a5956ad6392 ("rcu tests: fix
-compilation on 32-bit ppc") dropped the "val" list member; n_updates
-was never read. clang 23 reports them as -Wunused-but-set-global:
+tmpfs has no users left since the unix migration tests derive the
+socket path from MigrationTestEnv (commit 718b9e4eb6bc and friends).
+clang 23 reports the leftover as -Wunused-but-set-global:
 
-../tests/unit/test-rcu-list.c:34:18: error: variable 'n_updates' set but not used [-Werror,-Wunused-but-set-global]
-   34 | static long long n_updates = 0LL;
-      |                  ^
-../tests/unit/test-rcu-list.c:37:18: error: variable 'n_nodes' set but not used [-Werror,-Wunused-but-set-global]
-   37 | static long long n_nodes = 0LL;
-      |                  ^
-2 errors generated.
+../tests/qtest/migration/compression-tests.c:21:14: error: variable 'tmpfs' set but not used [-Werror,-Wunused-but-set-global]
+   21 | static char *tmpfs;
+      |              ^
+1 error generated.
 
-Remove both globals and the local accumulators feeding them.
+Remove the leftover global.
 
+Reviewed-by: Fabiano Rosas <farosas@suse.de>
 Reviewed-by: Peter Xu <peterx@redhat.com>
-Link: https://lore.kernel.org/qemu-devel/20261130125615.728947-6-clg@redhat.com
+Link: https://lore.kernel.org/qemu-devel/20261130125615.728947-4-clg@redhat.com
 Signed-off-by: Cédric Le Goater <clg@redhat.com>
 ---
- tests/unit/test-rcu-list.c | 11 -----------
- 1 file changed, 11 deletions(-)
+ tests/qtest/migration/compression-tests.c | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/tests/unit/test-rcu-list.c b/tests/unit/test-rcu-list.c
-index 8dde3e61a84b..e0c2778d47db 100644
---- a/tests/unit/test-rcu-list.c
-+++ b/tests/unit/test-rcu-list.c
-@@ -31,10 +31,8 @@
+diff --git a/tests/qtest/migration/compression-tests.c b/tests/qtest/migration/compression-tests.c
+index 848576054ff9..9aa5063871e8 100644
+--- a/tests/qtest/migration/compression-tests.c
++++ b/tests/qtest/migration/compression-tests.c
+@@ -17,9 +17,6 @@
+ #include "migration/migration-util.h"
+ #include "qemu/module.h"
  
- static QemuMutex counts_mutex;
- static long long n_reads = 0LL;
--static long long n_updates = 0LL;
- static int64_t n_reclaims;
- static int64_t n_nodes_removed;
--static long long n_nodes = 0LL;
- static int g_test_in_charge = 0;
- 
- static int nthreadsrunning;
-@@ -200,8 +198,6 @@ static void *rcu_q_reader(void *arg)
- static void *rcu_q_updater(void *arg)
+-
+-static char *tmpfs;
+-
+ static void set_multifd_compression(QTestState *from, QTestState *to,
+                                     const char *method)
  {
-     int j, target_el;
--    long long n_nodes_local = 0;
--    long long n_updates_local = 0;
-     long long n_removed_local = 0;
-     struct list_element *el, *prev_el;
+@@ -174,8 +171,6 @@ static void migration_test_add_compression_smoke(MigrationTestEnv *env)
  
-@@ -234,19 +230,15 @@ static void *rcu_q_updater(void *arg)
-             j++;
-             if (target_el == j) {
-                 struct list_element *new_el = g_new(struct list_element, 1);
--                n_nodes_local++;
-                 TEST_LIST_INSERT_AFTER_RCU(el, new_el, entry);
-                 break;
-             }
-         }
+ void migration_test_add_compression(MigrationTestEnv *env)
+ {
+-    tmpfs = env->tmpfs;
+-
+     migration_test_add_compression_smoke(env);
  
--        n_updates_local += 2;
-         synchronize_rcu();
-     }
-     synchronize_rcu();
-     qemu_mutex_lock(&counts_mutex);
--    n_nodes += n_nodes_local;
--    n_updates += n_updates_local;
-     qatomic_set(&n_nodes_removed, n_nodes_removed + n_removed_local);
-     qemu_mutex_unlock(&counts_mutex);
-     return NULL;
-@@ -262,9 +254,6 @@ static void rcu_qtest_init(void)
-         new_el = g_new(struct list_element, 1);
-         TEST_LIST_INSERT_HEAD_RCU(&Q_list_head, new_el, entry);
-     }
--    qemu_mutex_lock(&counts_mutex);
--    n_nodes += RCU_Q_LEN;
--    qemu_mutex_unlock(&counts_mutex);
- }
- 
- static void rcu_qtest_run(int duration, int nreaders)
+     if (!env->full_set) {
 -- 
 2.56.1
 
