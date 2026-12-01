@@ -1,95 +1,99 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F4C9606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 15:47:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93ADE606A320
+	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 16:01:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x2hkwfAn
+	dkim=pass (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=VBlgqcDl
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYQ4J-0000h0-8U; Tue, 01 Dec 2026 10:46:59 -0500
+	id 1xYQII-0007EO-UB; Tue, 01 Dec 2026 11:01:26 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xYQ4B-0000d0-0u
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 10:46:51 -0500
-Received: from mail-pg1-x534.google.com ([2607:f8b0:4864:20::534])
+ (Exim 4.90_1) (envelope-from <max.chou@sifive.com>)
+ id 1xYQI6-00077l-O6
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 11:01:21 -0500
+Received: from mail-pl1-x62f.google.com ([2607:f8b0:4864:20::62f])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xYQ49-0005OC-4B
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 10:46:50 -0500
-Received: by mail-pg1-x534.google.com with SMTP id
- 41be03b00d2f7-cde5a7d7849so5188121a12.0
- for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 07:46:48 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <max.chou@sifive.com>)
+ id 1xYQI3-0006WP-BY
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 11:01:14 -0500
+Received: by mail-pl1-x62f.google.com with SMTP id
+ d9443c01a7336-2f03920c477so99978575ad.2
+ for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 08:01:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796140008; x=1796744808; darn=nongnu.org;
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=r0Ck8VDUc828mjgLDwy9ZR9Gxr/BJ9HI+xGKIQZlBaY=;
- b=x2hkwfAnJXwZx4YEvll3TJXAhLIbevXsKaBbDMM1F657v/RZDjNyxw/kCWJtiAndjX
- nd37hAufcfZ3s7RDD+39RRHJILHN/4eUR9afMjZm8PtSWeJrXGzXS2Bko6FG1uzg6b9B
- XXn0XPc0/VtwivjYCyAOU6RYslLtyTlh8Q6ioLeIBt248xHamYNqH48dCvFEKz1Da3WZ
- zBn3hXOOF0YSoHa4ETvwfGSYkyBH5OH1TGE6DjEg11Y9FJ9gkWO4z+BjkqJOs3zZ9ACe
- +OtLjKwiVdNxGfHnUU3bIhaTgjuJMqExkgbwdJg6YaghTbxKXoi4Xey/biTEg7fHtnZZ
- gNFA==
+ d=sifive.com; s=google; t=1796140869; x=1796745669; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=WWPcFdgIhTOJyC/dHdnHqnNpgOQ6eySOqQTCQQAVFsw=;
+ b=VBlgqcDlbT2v1NJ4XbvAlmQuL69jsLazgNvsQUCvRQO0qvyIdN3x4KV+X+r6fiYBn9
+ wnbhF08XnvaLNpo6UX9KfJeSC01OC9R5UVKuV0eAbFEtYh2XzUWGVVqgZLmhsAja7+HN
+ ptY2VMawCF1I5HJtSTCGdkByg6ZfQZVUdttY2iHyOb+6OOJ0t6r1L1zDujUzpgA4OCCF
+ VQC8PB/FWFhBffsqPvfF8GCAWzQBk0iwzUh4TXHXGSpH4ZhCBIfWki5WYT2xxMEB4QMZ
+ yIY1/3wVHneV8sQ/wTUqusiabJMGN6pO0pvzhZ3dWoU+R32t38Bt4Rku7mA4U4e4Xp+J
+ Tueg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796140008; x=1796744808;
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=r0Ck8VDUc828mjgLDwy9ZR9Gxr/BJ9HI+xGKIQZlBaY=;
- b=s8/eLK95Po5tzou+aPZ8AiX82UkZZDl+cNlLM1y/Bax9Pe2we+uYIq4n4+UymtGidk
- dzugQsZSw/yVa/FBl34a8QbQbdbeyNNDbB6Tg9IuLso8KZZTIAEYYRGtDeI0wlwwcRsd
- wD7gD/Elxa2plKLDNXFkXAh1JdOcCMzyP1T8kIhii4w1up4XH9b3qjfqiHnDCLF49t3Z
- KZifkm24teeTElr7Gu1FlX/tbnAh1lVGGqRtkxe00L8+7f3zMOhnQtz8k7wfpNKrCLsE
- QInDhVQPPWRyhGK5Ax5Aqk17+GEvwK2P1hwq7IhMpoHwAGy5B/xUxYKjhOmPCc9mj4yN
- LPKQ==
-X-Gm-Message-State: APuU4Z/pvWpLpDqh4ClLhF+9xQnqTeQ8wrdiinBsi9qtiiCRFwOrBKB/
- C5jmb8U6qITqmATX0kNYKZXterDIWWTPIK8kD0RXlm/ntTBM0B2uCwTnWBh0lQ==
-X-Gm-Gg: AZFdTZeRt+2kbcP1QQGcNEgefNpkLKwtrZHewvFkzQqyqYp0SJ1erG5LjLY71KbaJl9
- SB5H55X0YulNLhuTRKWkP8ZSkMfPXozdG2bxNkmsNuJo6x874CFGS39eh0EYVl8wv/jJCF6JN6p
- 307BFbnpTYw5wxrW3rxUTlK46PtKQJSNUai1ao3jtOo3bC396lN3w+Eett4cATqRHfcvOWZI2cF
- ChjHnRRwuaGgutV+JGzqHS67zdCjSUAlddrB5auOA5fvXzihyTPgs9v+ZhTV1tvxsmE45QfmgqL
- PjPkNvZ/mkPsJk7O5uior17BqOND2pTExe01ar0Wz/HX0vVvPWBhaUqjwNzQzakIr8189g4li4C
- HIBGa1xovl85LpjfUlBYh4M1JCdOpqYCleEJgVgBq2cOPIhOAD3gpwpCOWMh5w0Oaw3qPXDJ7mp
- Cz4cQBp8MM6wmKlzRQww3fyVDCm5venVRaed0odv7p5NUEVZV8b25JSYcCVwQGFS2N5jkYMSBl6
- BWaS7WecNaFSrU0YwuYb4kp+LGDahJrGSd3CuLZsC5cQwjoQTbLV2WlZzc3Jv5E6uQbvBV3yvz8
- 5ezBtpqsA+dcTO0WuuiK13hoUF45WaLuVO59862DlAjyk1NzA6qtQU4YciPpKoZ0VO62C6w6+Pd
- 2GbqEnoVoXn7mopClzg/UEt0i7WLVjnQ=
-X-Received: by 2002:a17:90b:5543:b0:3a7:250:333e with SMTP id
- 98e67ed59e1d1-3b41c8dd197mr36752069a91.11.1796140007534; 
- Tue, 01 Dec 2026 07:46:47 -0800 (PST)
-Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
- [2605:bc80:3010:104:21e:67ff:fefd:7034])
- by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b41ad92c07sm59327674a91.13.2026.12.01.07.46.46
+ d=1e100.net; s=20260707; t=1796140869; x=1796745669;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=WWPcFdgIhTOJyC/dHdnHqnNpgOQ6eySOqQTCQQAVFsw=;
+ b=Ql7uVh0Jcfe1PyjIaxYbBUB9R+ieH2sFitxCxvncqcSA0BQN2uY7TsFq15GEyDddJo
+ jT8oBlGJ9qfr6yhQciyoZsnzDVa5cs93Qb7TA3ZxgsSup5s543epozsWY6q1wsKTOHJ+
+ t6ZgEjcHJwXtH4lMJWHTvanWYuL9iaNDirh515GWECt0438+TzQu9XTjK8SNKd0Lfax7
+ kJgO3x15czZLmtUDknH4SlKB0a6hamDLG2uCkC14zXdw+vlBhcyOXfeAvpNssymnM0zY
+ ZpdKZFvHzEST4m8ZuA0WwHpiYdHIo6Qiy+4DxEbUc42W2xAPWW2fsgZYw4BVTd0GaoLx
+ aGQg==
+X-Gm-Message-State: APuU4Z/eQQxXgm6LlGma4XQQ2N/0ay7KLoOymkLgZz38dxZdzQHV18xn
+ HdvF2Lri60MxvZETMDZ8cktAoFnssEjOxUhPeLZxSn4Zdu9iuCUc4wFf1F5B6EfUORC/Z/0sXMr
+ wb2pL12GnDDIDfD2jzWd/XfCq6NtgrE/ydcjNwMGeQysnGPo0/wwuGD/UafsQ4CoPRWbmhgtAXK
+ mX+BtgVxZ0Enods00XAVLO+Og7QZezELn2GYm08Y4=
+X-Gm-Gg: AZFdTZdMSkLgPxgn1d4nIPExZe3HFl9DGSVtgXeQtfcIC4mOSObjfURtCFJcGL11r5Z
+ WrDGokqwhtWwTE3Z6TNeIXOoEwLvd8+mxCx59qyMcCDOzjCdP3pjv54i3d21hc3+czdPI7vbkvu
+ 8JDaxZo9LPuN4vCyEJWg3xpD8aWQqolw/636PnYNBS9X6PriPOu5veezCH0wjJjPAVmXAaWeEUU
+ HIQu2hR+5wTIAGX3CBmVfeuHExJpYzU04uY/ddmlC4sUgB/aV2uMlbfvIZqIETNpMdlk3Kka5eU
+ aKz0NYCyDT9x+5zluaE0vrPFw1e2CS/Ca9EzZ4+Zm9Dd2v6VniiWluln18Qf+4GrcbE2TBJyJZC
+ WBrQFPR6/heq4uIHtUdknpYqn2Ilkr5iNM0qcgE+gcmhUMdGiXDLxXm1oY5jufBRqQ+Vb26fz1D
+ 776YBBAGhVZxJOexclnxkwVSKhNNvl1m0u6vnvn1dsJDomKVN6JX/zky0IjDztYZjcm8Je4a4MU
+ FyhK4fLfwyx1H/hvrfNTRgw5zTpvyMQ/Kwlp5LcIJPs9wIxyL0YsrLksRzLsbHEBdW7rwjzgJ/s
+ wU+xTRFw2n3cnr+MdtPbnD/3BUzWeaJBTeq+fenPRYIDc8tqoXZS5W0NGX/lHn8/AchsemFbuGS
+ QUfIIubot8Q38iBSfjZtI7Nz5RfaVCvTY8ESt+5azEOYlyglrQ14Tve6aXvm/RCID0HYXShQfXI
+ MB6FzFmSfLekeoVA==
+X-Received: by 2002:a17:903:3d8d:b0:2f1:7129:3222 with SMTP id
+ d9443c01a7336-2f171293693mr7570615ad.62.1796140868880; 
+ Tue, 01 Dec 2026 08:01:08 -0800 (PST)
+Received: from duncan.localdomain (114-35-142-126.hinet-ip.hinet.net.
+ [114.35.142.126]) by smtp.gmail.com with ESMTPSA id
+ d9443c01a7336-2f08d73dfe0sm149803225ad.69.2026.12.01.08.01.05
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 07:46:47 -0800 (PST)
-From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Tue, 01 Dec 2026 15:46:37 +0000
-Subject: [PATCH] hw/virtio/virtio-mmio: Convert to Resettable interface
+ Tue, 01 Dec 2026 08:01:08 -0800 (PST)
+From: Max Chou <max.chou@sifive.com>
+To: qemu-devel@nongnu.org,
+	qemu-riscv@nongnu.org
+Cc: Palmer Dabbelt <palmer@dabbelt.com>,
+ Alistair Francis <Alistair.Francis@wdc.com>,
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ Aurelien Jarno <aurelien@aurel32.net>,
+ Peter Maydell <peter.maydell@linaro.org>,
+ =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
+ Weiwei Li <liwei1518@gmail.com>, Liu Zhiwei <zhiwei_liu@linux.alibaba.com>,
+ Chao Liu <chao.liu@processmission.com>, Max Chou <max.chou@sifive.com>
+Subject: [PATCH v1 00/38] target/riscv: Add Zvdota/Zvbdota families of
+ dot-product extensions
+Date: Wed,  2 Dec 2026 00:00:20 +0800
+Message-ID: <20261201160100.1911581-1-max.chou@sifive.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261201-virtio-mmio-resettable-v1-1-e0e69f498efd@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQ6CMBCE4Vche7YJXcCgr2I8FBh1iYDZrQ0J4
- d2tepnkO8y/kUEFRudiI0USk2XO8IeC+keY73AyZBOXfPRcepdEoyxumvIoDDGG7gkXuGob5sC
- nuqF8filusv7Cl+vf9u5G9PFbo33/AG+HeEF6AAAA
-X-Change-ID: 20261201-virtio-mmio-resettable-a238522a2945
-To: qemu-devel@nongnu.org
-Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
- =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::534;
- envelope-from=aleszlucero@gmail.com; helo=mail-pg1-x534.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::62f;
+ envelope-from=max.chou@sifive.com; helo=mail-pl1-x62f.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
@@ -103,58 +107,117 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Replace the deprecated device_class_set_legacy_reset() with the
-Resettable interface by implementing the hold phase in
-virtio_mmio_reset_hold().
+This patchset introduces the Zvdota/Zvbdota families of dot-product
+extensions based on the freeze ISA specification
+(https://github.com/riscv/riscv-isa-manual/releases/tag/zvdota-0.9 v0.9 freeze)
+- Zvdota: Zvqwdota8i/Zvqwdota16i/Zvfwdota16bf/Zvfqwdota8f
+- Zvbdota: Zvqwbdota8i/Zvqwbdota16i/Zvfwbdota16bf/Zvfqwbdota8f/Zvfbdota32f
 
-Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
----
- hw/virtio/virtio-mmio.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+This patchset assigns the Zvdota/Zvbdota cpu properties as the
+experimental cpu isa extension properties. These experimental cpu isa
+extension properties will be replaced after the Zvdota/Zvbdota isa
+specification is ratified.
 
-diff --git a/hw/virtio/virtio-mmio.c b/hw/virtio/virtio-mmio.c
-index f51c8d1..abb0323 100644
---- a/hw/virtio/virtio-mmio.c
-+++ b/hw/virtio/virtio-mmio.c
-@@ -638,9 +638,9 @@ static bool virtio_mmio_has_extra_state(DeviceState *opaque)
-     return !proxy->legacy;
- }
- 
--static void virtio_mmio_reset(DeviceState *d)
-+static void virtio_mmio_reset_hold(Object *obj, ResetType type)
- {
--    VirtIOMMIOProxy *proxy = VIRTIO_MMIO(d);
-+    VirtIOMMIOProxy *proxy = VIRTIO_MMIO(obj);
-     int i;
- 
-     virtio_mmio_soft_reset(proxy);
-@@ -767,9 +767,10 @@ static void virtio_mmio_realizefn(DeviceState *d, Error **errp)
- static void virtio_mmio_class_init(ObjectClass *klass, const void *data)
- {
-     DeviceClass *dc = DEVICE_CLASS(klass);
-+    ResettableClass *rc = RESETTABLE_CLASS(klass);
- 
-     dc->realize = virtio_mmio_realizefn;
--    device_class_set_legacy_reset(dc, virtio_mmio_reset);
-+    rc->phases.hold = virtio_mmio_reset_hold;
-     set_bit(DEVICE_CATEGORY_MISC, dc->categories);
-     device_class_set_props(dc, virtio_mmio_properties);
- }
+The toolchains support Zvdota/Zvbdota families extensions:
+ - LLVM (after 23.1.0)
+   - Support v0.2 Zvdota/Zvbdota extensions
+     - https://releases.llvm.org/23.1.0/docs/RISCVUsage.html
+   - llvm/llvm-project#196467, commit d25ec4b84487, merged 2026-05-27.
+     - https://github.com/llvm/llvm-project/pull/196467
+ - GCC (reviewing)
+   - Upstream patchset: <20261014093604.829234-3-jiawei@iscas.ac.cn>
 
----
-base-commit: 9751c62358073580cbf330a4df22077a7c6a407c
-change-id: 20261201-virtio-mmio-resettable-a238522a2945
+Changes since RFC <20261104194155.679241-1-max.chou@sifive.com>:
+ - Rebase on the latest riscv-to-apply.next branch (commit id: 4ac269e)
+ - Fix the OFP8 checking functions patch description typo.
+ - Use g_autofree for the temporary floating-point input arrays.
+ - Simplify the RVBNA final accumulator addition exception flag handling.
+ - Remove the unused FP16 RVBNA function and declaration.
+ - Share the scalar and batched integer dot-product helper implementation.
+ - Gather the broadcast vs1 input once for active batched fp outputs.
+ - Share the batched translation setup and reuse the common scalar vector
+   translation setup.
+ - Consolidate the batched destination capacity and tail handling.
+ - Add the review and test tags recorded in the v1 patches.
 
-Best regards,
---  
-Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+References:
+ - riscv-isa-manual tag: https://github.com/riscv/riscv-isa-manual/releases/tag/zvdota-0.9
+
+rnax
+
+Max Chou (38):
+  fpu/softfloat: Support OCP(Open Compute Project) OFP8 checking
+    functions
+  target/riscv: Introduce riscv_init_fp_status
+  target/riscv: rvv: Introduce RVBNA algorithm for Zvdota/Zvbdota
+    extensions
+  target/riscv: Add cfg property for Zvqwdota8i extension
+  target/riscv: Add implied rules for Zvqwdota8i extension
+  target/riscv: rvv: Implement Zvqwdota8i instructions
+  disas/riscv: Support Zvqwdota8i extension
+  target/riscv: Add Zvqwdota16i cpu property
+  target/riscv: Add Zvqwdota16i dependency imply rule
+  target/riscv: rvv: Implement Zvqwdota16i instructions
+  target/riscv: Add cfg property for Zvfwdota16bf extension
+  target/riscv: Add implied rules for Zvfwdota16bf extension
+  target/riscv: rvv: Implement Zvfwdota16bf instruction
+  disas/riscv: Support Zvfwdota16bf extension
+  target/riscv: Add cfg property for Zvfqwdota8f extension
+  target/riscv: Add implied rules for Zvfqwdota8f extension
+  target/riscv: rvv: Implement Zvfqwdota8f instructions
+  disas/riscv: Support Zvfqwdota8f extension
+  target/riscv: Add cfg property for Zvqwbdota8i extension
+  target/riscv: Add implied rules for Zvqwbdota8i extension
+  target/riscv: rvv: Implement Zvqwbdota8i instructions
+  disas/riscv: Support Zvqwbdota8i extension
+  target/riscv: Add cfg property for Zvqwbdota16i extension
+  target/riscv: Add implied rules for Zvqwbdota16i extension
+  target/riscv: rvv: Implement Zvqwbdota16i instructions
+  target/riscv: Add cfg property for Zvfwbdota16bf extension
+  target/riscv: Add implied rules for Zvfwbdota16bf extension
+  target/riscv: rvv: Implement Zvfwbdota16bf instruction
+  disas/riscv: Support Zvfwbdota16bf extension
+  target/riscv: Add cfg property for Zvfqwbdota8f extension
+  target/riscv: Add implied rules for Zvfqwbdota8f extension
+  target/riscv: rvv: Implement Zvfqwbdota8f instructions
+  disas/riscv: Support Zvfqwbdota8f extension
+  target/riscv: Add cfg property for Zvfbdota32f extension
+  target/riscv: Add implied rules for Zvfbdota32f extension
+  target/riscv: rvv: Implement Zvfbdota32f instructions
+  disas/riscv: Support Zvfbdota32f extension
+  tests/tcg/riscv64: Add test for Zvdota/Zvbdota extensions
+
+ MAINTAINERS                                 |   6 +
+ disas/riscv-op.c.inc                        |  12 +
+ disas/riscv.c                               |  26 ++
+ disas/riscv.h                               |   2 +
+ fpu/softfloat-specialize.c.inc              |  55 ++++
+ include/fpu/softfloat.h                     |  70 ++++
+ target/riscv/cpu.c                          | 121 ++++++-
+ target/riscv/cpu_cfg_fields.h.inc           |   9 +
+ target/riscv/helper.h                       |  29 ++
+ target/riscv/insn32.decode                  |  25 ++
+ target/riscv/tcg/insn_trans/trans_rvv.c.inc | 203 ++++++++++++
+ target/riscv/tcg/meson.build                |   2 +-
+ target/riscv/tcg/rvbna.c                    | 182 +++++++++++
+ target/riscv/tcg/rvbna.h                    |  37 +++
+ target/riscv/tcg/tcg-cpu.c                  |  45 +++
+ target/riscv/tcg/vector_helper.c            | 288 +++++++++++++++-
+ tests/tcg/riscv64/system/meson.build        |  12 +
+ tests/tcg/riscv64/test-zvdota.S             | 343 ++++++++++++++++++++
+ 18 files changed, 1460 insertions(+), 7 deletions(-)
+ create mode 100644 target/riscv/tcg/rvbna.c
+ create mode 100644 target/riscv/tcg/rvbna.h
+ create mode 100644 tests/tcg/riscv64/test-zvdota.S
+
+-- 
+2.43.0
 
 
