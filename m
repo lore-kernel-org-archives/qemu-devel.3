@@ -1,89 +1,91 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9A85606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 15:18:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFB78606A320
+	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 15:18:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I5zpu6Kp
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rILoYvl5
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYPcI-00068R-CO; Tue, 01 Dec 2026 10:18:02 -0500
+	id 1xYPcR-0006Hx-U2; Tue, 01 Dec 2026 10:18:13 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xYPbM-0005tG-JV
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 10:17:05 -0500
-Received: from mail-pj1-x102f.google.com ([2607:f8b0:4864:20::102f])
+ id 1xYPbK-0005rL-Lv
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 10:17:04 -0500
+Received: from mail-pg1-x533.google.com ([2607:f8b0:4864:20::533])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xYPbE-0003gD-ON
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 10:16:59 -0500
-Received: by mail-pj1-x102f.google.com with SMTP id
- 98e67ed59e1d1-3ae1da332bcso5846107a91.2
- for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 07:16:53 -0800 (PST)
+ id 1xYPbA-0003fr-N6
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 10:16:58 -0500
+Received: by mail-pg1-x533.google.com with SMTP id
+ 41be03b00d2f7-cdb2dfcca94so5126782a12.1
+ for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 07:16:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796138212; x=1796743012; darn=nongnu.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=2KsOgqf0LjP4V3i3FOKWGIDK8aMhClTTiGz7VdqQbao=;
- b=I5zpu6KpvFps0rXlGKhvwe/+Vrgo/BhVeOVnO+DW/8maMYyLYhuXhs1ou6RkA+b0PV
- CcUW9dkmAvd7wy6m4m/6xPN8cBXjIxokt3yWzOkSaPvCqoiYF36uC3qUq4z2uJTzNirY
- nEnWOP/LV6nuF9dgYSeu0XZxrX18rxP9GE48l3dVGrUBQa+MNilfdk/gMaNz2MIJT22f
- nte5CuvCoW4NCj22nNTV4ieN68x6MvOWreEWwsZQBTEnHlQtEJwsI/ENKj9ZPi1r5YNw
- gruwoISkXPGGGRnSUcopKLl1zKhzdpLZGAcE3ZDAFKjTGOiot2x2Pl6C14OLl7Jy49uw
- 0j2g==
+ d=gmail.com; s=20260707; t=1796138210; x=1796743010; darn=nongnu.org;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=iSByj0uWhmxrrqdbAqFp1u8Sl0vrDmtA0EA2bZLAKrY=;
+ b=rILoYvl5iD2dwKvHGaSDb7NNJenv6EyzWdohR69mRpdYNVtby8AWnLufjqow/lJXza
+ jZKWS8WpAcnK+WQh74/EKgDazwEwMOHc3wlaCt7i05hyf4YL65C5EB14BjgJKNDbXb/H
+ BFYSqel6ZIap94XbkXh2V5mycg06EUTGPSlZH7eMDwtB4OO+CIRSTNAcPjn3i/8H3EJB
+ ua/bFz5mKiXmmXuWJ8/FvHmdg7Uqe39myYKvXFi0dpfOFa28EfpZBKbO3Q917BVUTiPN
+ yqCuSKpl0PzuKSw5b2qEn8+1XiNkv4bHoRhCIcbjQ3GuZ8+QHriczCQBt+niCRME6+TY
+ dpZA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796138212; x=1796743012;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=2KsOgqf0LjP4V3i3FOKWGIDK8aMhClTTiGz7VdqQbao=;
- b=eUB80FF8LQhCbC594AH+gxCfdGViirYE5AOj7pJ2TRXoCy+klNjQOk/I8f7B3hp9/r
- ruNT4Jt/XxDk6tWM5nthPhU6xDKmNN52CQ6r8n18iP14s8gDYlfcdIezYpPuCaTaVhQG
- mR/vSfkr1pgG0rugswNs16c1MJ3sAlRGv076TZ2aveGXTTDfcMUzJkcqmA44AIa+OZXx
- X3qzibbQoM/Lu/NTqsTzls/nip1Ue7SJE7lq+S8Dff9LFknIdkvy2qYPsC1xjSEnxZPx
- MuTbJKRVkImAsjPwt0s/CbjgsIOHLL8+WkkQbgJw8AMYPLxT6bdsWJmeY8Q4pWkzty/S
- ZOAA==
-X-Gm-Message-State: APuU4Z9ufq/QpINmzrbO12kmuL9+K2sREoGAVcPdP0IW62jTGY9VKKoy
- j9qgV+DYQDO13SUZksqGpte8C/NqIMnbLhpfKCaOr6x3H0FJ9yBWXBWM
-X-Gm-Gg: AZFdTZdF/sG4F8PrD26m0o93m5udRAt+goccXMr7HFKZXzHqeC+qg/cZ4Gufm7r3m/c
- aUSUqL6fikGVdLj4WYVAj0jX3BF+7rGafAeMCzTIDEnUDWE4+Ue6SRJS4+fhS4FQo7WbIXzhx/G
- LcsbUL4Jc37ZaoSEtLj/Ebo+54Z4g/dBLiv9Q/X9qqb1MFI3Qq9PSCIkkG5NdAIq2WQ7WFrKYSA
- HUKc8UNMfJEOuXRI9ZO03aN+CkHDtpE3CLcYOAKD9pmzAf85hbwct10esGIsX2KGxR790L0YB7r
- rrYv8wwvdjiAh4CA2UpwhOOVpwZUZUKW8Y7ffCe9sp8qzJlF07NUjzu5bGYz9UAPUn9BGkYVkZk
- xrp9cdoUfMv520fL8jxrkcFxWWx0rVkq8KStN0URh6v0Z9yPQBo/msxogowrGVeAvjJMlzd+OWS
- MUyoJds4iADUUVHzkh1MzN0dZElDunsKvyhtLzkCUcUKzvJs7iFkDi67TRHOZIfg8LrT2mHHEfZ
- h78StqVgGhPyEWhFrQccvG5jpI7xBPTAfE3qecrB6BdDAuG00L1rLK04LiiDIWMLDt4g9Vqn9pO
- 0HMoAnjF0BOt7t7fylJKmuML7tNJMMDggyruGTujridtrPgEmVu1eRybYOt7IR6yaWSy7wtwi0y
- kQwksURGbz2aq84u5284kmQAiBqISHd4=
-X-Received: by 2002:a17:90b:4a48:b0:3ab:2d17:51c5 with SMTP id
- 98e67ed59e1d1-3b41c7b60b5mr35090400a91.6.1796138212014; 
- Tue, 01 Dec 2026 07:16:52 -0800 (PST)
+ d=1e100.net; s=20260707; t=1796138210; x=1796743010;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=iSByj0uWhmxrrqdbAqFp1u8Sl0vrDmtA0EA2bZLAKrY=;
+ b=kWK/b7yFEL3ZEbrU0+F+La4LK9s5PYAP6+mxc7s9vmEVrTvjRQQ/wPlmDF6L5ZIsDA
+ FVD72e+PWy2uXgMMl+SpVegXFINkqYub58QF6eJ/I9btwW8/UrSMtaTKDRI/kBG86sJg
+ w7nelKG+iYVwrlfmgEeYoMztf4MzTZvWKpv/5ouqyXQeAsPGfVofQA2xwarA6bE8+ncA
+ 4KRhX4/SnXruBhE83b3iXinlNAFQlEFICKb5TvEbjrHMfqUPq0/RW91fmBq2SB1oU7Fb
+ 7FdzB5fxRUsbNemjw8EM3OkrewpQm5GaWwZepA0tVZNAVl/V6mAN59T2mM7b8SfcLI6x
+ //Xw==
+X-Gm-Message-State: APuU4Z+e5LjuvBqug6/FrYrJcK1Eia49ANlaESfhztFfZTj723GIVMCY
+ IF/Wzf7zPqOTZEiZVFx4kK+JVISmJdGyXhLO8Gno5jLX469zmK2K8w68
+X-Gm-Gg: AZFdTZd2TEM7t+lzYGE00cZEUbBz3sEGVPIRsaE7Y/g4B56PihI1wVAd6fgjo6+Q3mS
+ np7JeakXYwSFsDHhcbV39SR+TK99pDQMuNMA+vKtpmygPtI9jTcwAwkuT2iJki7Xj8/RWaY5FVs
+ 02MoZUa+UZ9fJxejz+S/iEECEaqTZ4cCuFIEgDATWNbclUwpiAgj+afFUDRsNsuKnCndlaa3ji0
+ Z3KnXub5AMd70iLtXi7xQmrePlXRtxLPk4fQDBGWooH/D6fLWaRBZGsTQZU5mgcIKIMqJWg3fmh
+ JcTUv8y2yoxSTj6NCcYefVORwAMCkrBsDDrTTFYwX36fFehND8OEnnnTyQTODCJerPP1YOHSiQx
+ l3aTKRlqKOcvqCHC5mW+ty8JRwD7xu5H+0rC4RHTRuVOgKtsjoHqpsuKs6zyOnlhn4m81hnRepq
+ klzROGEN6iQydktiGCpBXZQ6i92IZBFfht9RDF0Vv69xf1Z97BIAe0Icdg7hE1+RH46M+szpGZQ
+ LwAXZ821sWUy3s67ynIch0VTj6Hz2gFCGM6BZvnDDE8m8utdbspkdymUjVJTPNSpv/wxxYqnuV+
+ CruHOM+SpHVp9XL38tSHDpaeWxSBaa7yG8jqLFR//Sk3Dms+n97F8pMc0Vzt4+5kLGNCvhU3/g4
+ YwUdd/nP7PKVkHl9Aox/oqMaoM1W4GP8=
+X-Received: by 2002:a17:90b:4d10:b0:3ac:a1c7:20fd with SMTP id
+ 98e67ed59e1d1-3b41c7ac351mr36026682a91.4.1796138209581; 
+ Tue, 01 Dec 2026 07:16:49 -0800 (PST)
 Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
  [2605:bc80:3010:104:21e:67ff:fefd:7034])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b4b0f482bdsm42865699a91.14.2026.12.01.07.16.51
+ 98e67ed59e1d1-3b4b0f482bdsm42865699a91.14.2026.12.01.07.16.48
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 07:16:51 -0800 (PST)
+ Tue, 01 Dec 2026 07:16:49 -0800 (PST)
 From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Tue, 01 Dec 2026 15:16:50 +0000
-Subject: [PATCH 3/3] hw/sensor/lsm303dlhc_mag: Convert to Resettable interface
+Subject: [PATCH 0/3] hw/sensor: Convert I2C sensor devices to Resettable
+ interface
+Date: Tue, 01 Dec 2026 15:16:47 +0000
+Message-Id: <20261201-sensor-resettable-v1-0-497c3be8ae80@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261201-sensor-resettable-v1-3-497c3be8ae80@gmail.com>
-References: <20261201-sensor-resettable-v1-0-497c3be8ae80@gmail.com>
-In-Reply-To: <20261201-sensor-resettable-v1-0-497c3be8ae80@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBG4avIrA2YUGvxKsVFjH/aKSWWmbQUx
+ Lsbdfkt3ltIIQylvlpI8GPlORXYuqLw9OkBw1MxucZdrWusUSSdxQgUOfvxDdPFLob2houfApX
+ uI4j8P5734bR+xxdC3ke0rhtvmyBjdQAAAA==
+X-Change-ID: 20261201-sensor-resettable-7f7fc58e4adc
 To: qemu-devel@nongnu.org
 Cc: =?utf-8?q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>, 
  =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
 X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::102f;
- envelope-from=aleszlucero@gmail.com; helo=mail-pj1-x102f.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::533;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pg1-x533.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -110,45 +112,29 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Replace the deprecated device_class_set_legacy_reset() with the
-Resettable interface by implementing the hold phase in
-lsm303dlhc_mag_reset_hold().
+Convert the remaining I2C sensor devices in hw/sensor/ away from the
+deprecated device_class_set_legacy_reset() wrapper to the
+ResettableClass interface (hold phase), moving towards removing the
+legacy_reset callback from DeviceClass once all callers are migrated
+(as noted in include/hw/core/qdev.h).
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 ---
+Oscar Alejandro Sánchez Lucero (3):
+      hw/sensor/dps310: Convert to Resettable interface
+      hw/sensor/emc141x: Convert to Resettable interface
+      hw/sensor/lsm303dlhc_mag: Convert to Resettable interface
+
+ hw/sensor/dps310.c         | 7 ++++---
+ hw/sensor/emc141x.c        | 7 ++++---
  hw/sensor/lsm303dlhc_mag.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ 3 files changed, 12 insertions(+), 10 deletions(-)
+---
+base-commit: 9751c62358073580cbf330a4df22077a7c6a407c
+change-id: 20261201-sensor-resettable-7f7fc58e4adc
 
-diff --git a/hw/sensor/lsm303dlhc_mag.c b/hw/sensor/lsm303dlhc_mag.c
-index 1045473..7abb618 100644
---- a/hw/sensor/lsm303dlhc_mag.c
-+++ b/hw/sensor/lsm303dlhc_mag.c
-@@ -496,10 +496,9 @@ static void lsm303dlhc_mag_default_cfg(LSM303DLHCMagState *s)
- /*
-  * Callback handler when DeviceState 'reset' is set to true.
-  */
--static void lsm303dlhc_mag_reset(DeviceState *dev)
-+static void lsm303dlhc_mag_reset_hold(Object *obj, ResetType type)
- {
--    I2CSlave *i2c = I2C_SLAVE(dev);
--    LSM303DLHCMagState *s = LSM303DLHC_MAG(i2c);
-+    LSM303DLHCMagState *s = LSM303DLHC_MAG(obj);
- 
-     /* Set the device into its default reset state. */
-     lsm303dlhc_mag_default_cfg(s);
-@@ -534,8 +533,9 @@ static void lsm303dlhc_mag_class_init(ObjectClass *klass, const void *data)
- {
-     DeviceClass *dc = DEVICE_CLASS(klass);
-     I2CSlaveClass *k = I2C_SLAVE_CLASS(klass);
-+    ResettableClass *rc = RESETTABLE_CLASS(klass);
- 
--    device_class_set_legacy_reset(dc, lsm303dlhc_mag_reset);
-+    rc->phases.hold = lsm303dlhc_mag_reset_hold;
-     dc->vmsd = &vmstate_lsm303dlhc_mag;
-     k->event = lsm303dlhc_mag_event;
-     k->recv = lsm303dlhc_mag_recv;
-
--- 
-2.53.0
+Best regards,
+--  
+Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
 
