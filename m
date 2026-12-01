@@ -1,95 +1,95 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 882DB606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 07:01:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16A84606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 07:02:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VwQaLMCO
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fgBHQCcw
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYHs2-0007FG-2s; Tue, 01 Dec 2026 02:01:46 -0500
+	id 1xYHsN-0007qu-OY; Tue, 01 Dec 2026 02:02:07 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <bmeng.cn@gmail.com>)
- id 1xYHrv-00072p-8W
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 02:01:40 -0500
-Received: from mail-yx1-xb133.google.com ([2607:f8b0:4864:20::b133])
+ id 1xYHsG-0007ZN-F2
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 02:02:02 -0500
+Received: from mail-yx1-xb134.google.com ([2607:f8b0:4864:20::b134])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <bmeng.cn@gmail.com>)
- id 1xYHrr-00005b-I6
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 02:01:38 -0500
-Received: by mail-yx1-xb133.google.com with SMTP id
- 956f58d0204a3-67db763cec7so11588888d50.1
- for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 23:01:34 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796108494; cv=none;
+ id 1xYHsD-00007d-1D
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 02:01:59 -0500
+Received: by mail-yx1-xb134.google.com with SMTP id
+ 956f58d0204a3-67db3a48dc6so13785506d50.3
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 23:01:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796108515; cv=none;
  d=google.com; s=arc-20260327;
- b=Z/RGgqELA/YzAinJu/Lzltd2ZLzs3hQI5SOdsx7ICFhIU4Rnsox4A4rANKPtpaJKsG
- fIKBxV6axpLdh1Ss2woCsh1o2cFnIwhpzzm7Z+IRTWKdB+ZCUz4rDc+7jJpbBfESlJR+
- CJbugftnuqy78wstvSztQ9pGmUe0PVRzRQ+XL5qHBJxn/dz3+6XXO+T/TNdIT8LtNLyj
- d/ep0SsVvzGM/9vO04I3HURfNISsckap03rzW8cG0DSrhctgxp6QhWVF7KFFtis/OXNU
- YmopPrC5v8qtPtgIvwjWG5T/HCSe1gkasZ5GPYJfuOWqdN2rz2uYgCyZ/QgmFzEVsYEI
- URQQ==
+ b=AmZRQulQJhWhiw9Il8MTdA7rtaznRfN2azUK3rmJIj65MXTg18oddKFUJLUXdhaEVt
+ 3CUiUDdOMXvdhabi6hjJ3EphURK+wt4zuyxeHTW6GyZ/2CW0OW3K8TcqyQn11b3NwUjT
+ rlWEMDXU6Zprx+3ODVm3QVgm9FlD3b1NJlfX4+hPCr2kw0hq/Km0dTT95cXGW1BSMOhm
+ GriRaKX8V6+CldXo6kc4Wcoo+pybZdGQN/XCQ9tEjacaRarpYPuMqRp3ZNYmSvd1C2Ek
+ riAnHa+A1NFPD9Y6SVenRemuaDfCEMzuTC6ofk8js6Lcd2CRlFZLisz4l3A8i7eB2Qzw
+ MlLQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=content-transfer-encoding:cc:to:subject:message-id:date:from
  :in-reply-to:references:mime-version:dkim-signature;
- bh=YS+5QcNuDXUwpROY4vfLf09cQ6Tb3NlJgCYcrxaWsvg=;
+ bh=lpvG3GbP1SidH9DvuBJ136qpHRt0UrFO5mp8PDiiHyw=;
  fh=ukIoOLm5FTfPMvmaVr4XYHEPSxPSesA4wmTmJxyXQRE=;
- b=sRc9rAzAnj9SGEnKY9TYpXfAxlrLXKAbE0JaX5l3g1tJCD4LktsQcBUc9tD+yE73c5
- M9MQZUbpMdV0cefnWd50vnuUhL18GsI4+QcZ9hy6YyviHpptQkm1eJXMomzLYa/GOXw2
- m4QrBd6o5q8o5EiftigTwquAtnUgHmWFOzeVj3V+vT3Dt2Ybrzl2/MMFGxQf6B/7WtPt
- sPUxevj6Z6MftshtAhQdE7aYYSpOQGgmuPI2kOG5yreEtodEu1bJSeMtmj73OaVt1pE1
- oSVvsM8EZw1qrvXH0thIIAD8+46HrFRP2eM/xw1L1YmlAcRuTEkOc8S3S+u26pHdsf7C
- Jt9A==; darn=nongnu.org
+ b=TM5nlNhhAimcYODQSLAuUgvaj1xdb20081yw1JZ4XObqWJpEs3WkuHpIzqK9fge36u
+ 9DxdzGtcld02uwmIW7fGnsX2U3FfzFHHDybVCRM6BBXmmSdEhv4qfLnLPeC7Pj0D+QaU
+ f27pH/ZQ4mlsVMqky6RqsRnZTfjuYDlZrcOA+h/UK2ZWND6E1VxjNIjtJQ3I7855huXp
+ Bc74FicMQuVl3rjfYhliUhQp0H6bBsWeDxSrur19++8MlNgQnWYQzm+OuCXDmGPkL8DU
+ PzXR87ikKazF8U4lJ1u5Yujdm8JZjDO4zmWL7fsc3EJb14epkWBIGVHf5yI4Ni1jkI6U
+ hRyA==; darn=nongnu.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796108494; x=1796713294; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1796108515; x=1796713315; darn=nongnu.org;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=YS+5QcNuDXUwpROY4vfLf09cQ6Tb3NlJgCYcrxaWsvg=;
- b=VwQaLMCORfCepJb8Ti/OOUuQgfgpBb0pVcnwC3Hc2kt4T8TmsCxqHVFC/JXxuqjTdM
- nU02/ZeX1M1DiEaIcBHdttkAk2WbZPpNRsnuCzkmHxjuNjwIT2unyNYQSdxgP7LWslPG
- W5a6ZzYjC38Zmb4P0eRvHFFUawhq1LX2yqDhd2TDuEnlni/DD6jczPlfGRiAbpQLbKo8
- MX9NVbO5yW1jGceLLTei97GgZo9qyKeLiun0EnjQcVvMRCCObpTEIT0sya1p06Fp7fQr
- zKvbz+9dQ0UnIm4QLebTgCGWdVP8fBHRB8DPdtFyVwM4EGo+9t20XuUdtL1DaUFYWguv
- 29cA==
+ bh=lpvG3GbP1SidH9DvuBJ136qpHRt0UrFO5mp8PDiiHyw=;
+ b=fgBHQCcw/ownSbaMQuOtzAiwPJt2PpLs8iFcEQBGlSvPBZBq8vLKQ97fqgumJlVRiU
+ wjaI9k96m8RFPRi3JpWqfpm9KfCQsDCjO0VgmNzQNFgwUiqTwgCxILYVNJtFohCIbhhZ
+ 5PQTP6I3VA++FFv92jP3DjdZ3hTlMvsLMf4eoLdLUDRpowBbVYZtxCaqekYm6FlSV23C
+ 7BJd2cM/ycjVYzos/UXpgKCClp2kkhK56ycKJK74n358WBJS9vQY3VKw4V/Ys2+MP8VR
+ chMiOVpK82fyUOzSfXVbkUVpv+oBk/HBXS3FsHDa/UrbErDtvajqp32rUtRlh1Rf+fSe
+ uU3Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796108494; x=1796713294;
+ d=1e100.net; s=20260707; t=1796108515; x=1796713315;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=YS+5QcNuDXUwpROY4vfLf09cQ6Tb3NlJgCYcrxaWsvg=;
- b=WrNSXKv/xUj7MqZNdftgxBwqit3tF3t2mJ4PHPL/AgTdzL3+ccrVg7Ah4004iiqrE+
- QN1xoBQvtXrb+rV1U/b9aerBWZQ0oqQiNQRLVJ2YDS+86Vl8ljhXW9c/fnasU95nskwx
- SmI7IBggDeddOCKbUyvb4G9OFlf26+s35s9aX+SILFgQc1rn7xPhAWHLPsni5BHZhn8a
- CAJT9r4Gol/oOKgsgmjhfwtL2I/GhQq8HTboHUVD6f6XkTFpXjQQOYkt1Xqtztakit0m
- rVAITpQWUbo+4NLjPHpLLCSGtB7EhOSPmIHGG8IW/vgUNzINjyTgC7hT/3MOkZ0vb4pn
- dJpw==
-X-Gm-Message-State: APuU4Z++jEezixv6GjpbUT1NtZIB6kCaOmWCp0+acN7OR8hiuAnmQnKi
- Isq6xaWr6wF3kumbGqm7NBwNbCESpdXTqXFabVQlRdRFFeaQ8CrLImJn3qNBeappQTDSq/UR/KW
- pJed77/j6NPI9975U0DnI5Vf1+07rTJY=
-X-Gm-Gg: AZFdTZfFL/ghnF3NtFJyG0ywl6kt/xKV3RHLuQdQ7AD13o8nwdDHpWcniPy5Q5IYbvS
- QKImkom6rn/SCG6ITRZTOk/mc2EQXTxF7LM+PQx46lzsrJsYo4VMSGsjWyPpQkgXbKOB1/DfuPE
- fDwbTY3PQuv+u/gJQ/9eOFPxIo3fc43fiLncYUK1CJz4rCDvsxUdTo/Ws9QgTg5BnqE3bZ/xjdX
- tmKwO5PzaodLp5a31s8vAh0m8ypwK+0gXvYSr3tmHXRCYIWZhvq0mVsRYmQ8IGcffzjWN5jRywN
- B2qa/u019ITZ6vW7HAmY+IiQSEJ/0A47Fz1vJ07jzgAzynPOB1LgzQBMebBaTmLPzgBmDeXQ2Au
- XDLO0s0OdNx9EYEUq33Ox80b7meJJpv3QRZiLFSdrmur3Gr9gJMpT3haroXSbsAzK4QEHVp0=
-X-Received: by 2002:a05:690e:400a:b0:675:5fb9:b75a with SMTP id
- 956f58d0204a3-67df455318dmr13642969d50.157.1796108493830; Mon, 30 Nov 2026
- 23:01:33 -0800 (PST)
+ bh=lpvG3GbP1SidH9DvuBJ136qpHRt0UrFO5mp8PDiiHyw=;
+ b=TRa24b3xTB7j4ZEhY2lEtZs4puFxbbh7a7S8pMt4ABj6M/5j78XmBbxnTyjP6xovcj
+ jTzOrppv4M+iN81QTnsScvbi2j1QSk3wF/I40SNz+YwF0xHxKls88no+lQN0fFTE+2Es
+ vFbqpbLcpZDFdPfXkk52a6RY64//Ej4HP8TGlLVDcSoRFRX3V4B3oyUWJFuTEHjhRcHM
+ 5T/nMavv+QbAq7P/x5Td0FYg5DUphjyP4Eja2tqYn2ZpM/bAyF+Q8V7XtfzLWv3Ka2Ta
+ W1rWx85ckeU49F9dYeuZNz9Y9VoxpVEaG/Ju0nr/MoXe8WALvWav5Nyi20TscZLqyU/A
+ Tmuw==
+X-Gm-Message-State: APuU4Z+Ikt9GU6D9ROSFsd20uUts6VGY0Qiw7Ej1Emc7WXwaki7582LZ
+ ZpC8S+XdcYnslO500o1nBuHxuwJkoklw41kq01GoLHTQAmSXvswyv4x5dIW5HfuIorNvgxORdVK
+ XUPsApWrMZOBvasg00+9hBuGIxyQzwOU=
+X-Gm-Gg: AZFdTZeI9nIxJkkOoAGS2ak7E3wCvIc4SulGOP3U6YXbQBBmFLyrTsJXqg7LO00td4B
+ hX/JtXD+kHoqHlinUSCGCpAty3c2zs0hd39vvBz7ZP6ik6pPYf/EYiMasPRVVRJo3m1ZIVVZ6K1
+ rzERjj1syMcBEJxKr1c3LCzYczDPjwyH5BLeAP0GIkT7JnkBug65bNScELKs0eesD/jcsq7td1H
+ 7kW6JN6UtBjuMmOAtl/7r6kC7AEMgPOTiHZNXDu8PjPMOEHZlMji8DhtFT2tYDobsKuWvijvVnc
+ WzN4l0TXR3SyyWcz1dWKld6aJ/kyYl/+A2lmcaULumhHzxBuYL5ImIO2olB/Lm+PQICltHipevB
+ Hma02KWoBOchMnE66g/wPPOU4B4tjqsAXxiHdTrtaWGUblZDvm8Z2oPXpy9njIaOqgqaWgaM=
+X-Received: by 2002:a05:690e:801:20b0:67d:d7ec:58d with SMTP id
+ 956f58d0204a3-67df443b41dmr8102723d50.80.1796108515121; Mon, 30 Nov 2026
+ 23:01:55 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 References: <20261130-scsi-resettable-v1-0-5ad16e5754e5@gmail.com>
- <20261130-scsi-resettable-v1-4-5ad16e5754e5@gmail.com>
-In-Reply-To: <20261130-scsi-resettable-v1-4-5ad16e5754e5@gmail.com>
+ <20261130-scsi-resettable-v1-5-5ad16e5754e5@gmail.com>
+In-Reply-To: <20261130-scsi-resettable-v1-5-5ad16e5754e5@gmail.com>
 From: Bin Meng <bmeng.cn@gmail.com>
-Date: Tue, 1 Dec 2026 15:01:21 +0800
-X-Gm-Features: Aa3M54ocwY4ULaYoxENQsaVgDzVMc-8_3HihNlWphl5jPaKnGk37lLHl1DCvLzw
-Message-ID: <CAEUhbmUYB83NuRs5Am1_+TVSZRP=q1CkwNrR0C+P5zbiWDHYHQ@mail.gmail.com>
-Subject: Re: [PATCH 4/9] hw/scsi/lsi53c895a: Convert to Resettable interface
+Date: Tue, 1 Dec 2026 15:01:42 +0800
+X-Gm-Features: Aa3M54qY1dkihFUiRvDkb1KGRdKRaw65RxmDUf59ZeDxN48Adv3g-xYPJKzOuo8
+Message-ID: <CAEUhbmVevWdVJ24F2trnrZTPbrXhGobfwEY+1LDECsFvVJOQKQ@mail.gmail.com>
+Subject: Re: [PATCH 5/9] hw/scsi/megasas: Convert to Resettable interface
 To: =?UTF-8?Q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
 Cc: qemu-devel@nongnu.org, Paolo Bonzini <pbonzini@redhat.com>,
  Fam Zheng <fam@euphon.net>, 
@@ -97,8 +97,8 @@ Cc: qemu-devel@nongnu.org, Paolo Bonzini <pbonzini@redhat.com>,
  qemu-block@nongnu.org, Dmitry Fleytman <dmitry.fleytman@gmail.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2607:f8b0:4864:20::b133;
- envelope-from=bmeng.cn@gmail.com; helo=mail-yx1-xb133.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::b134;
+ envelope-from=bmeng.cn@gmail.com; helo=mail-yx1-xb134.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -135,7 +135,7 @@ On Mon, Nov 30, 2026 at 1:15=E2=80=AFPM Oscar Alejandro S=C3=A1nchez Lucero
 > Signed-off-by: Oscar Alejandro S=C3=A1nchez Lucero <aleszlucero@gmail.com=
 >
 > ---
->  hw/scsi/lsi53c895a.c | 8 +++++---
+>  hw/scsi/megasas.c | 8 +++++---
 >  1 file changed, 5 insertions(+), 3 deletions(-)
 >
 
