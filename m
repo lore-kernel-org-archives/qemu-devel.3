@@ -1,103 +1,99 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83C37606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 18:30:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8FA7606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 18:38:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=NiThL7sc
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CcfAS2pp
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYScm-0001cB-MF; Tue, 01 Dec 2026 13:30:44 -0500
+	id 1xYSjj-0002gA-Nz; Tue, 01 Dec 2026 13:37:55 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jim.macarthur@linaro.org>)
- id 1xYScc-0001b9-KD
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 13:30:35 -0500
-Received: from mail-wm1-x329.google.com ([2a00:1450:4864:20::329])
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xYSja-0002cM-6O
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 13:37:47 -0500
+Received: from mail-pj1-x1034.google.com ([2607:f8b0:4864:20::1034])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <jim.macarthur@linaro.org>)
- id 1xYScb-00042Y-1N
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 13:30:34 -0500
-Received: by mail-wm1-x329.google.com with SMTP id
- 5b1f17b1804b1-4bb6057b333so61775975e9.3
- for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 10:30:31 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xYSjX-0007Kq-UZ
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 13:37:45 -0500
+Received: by mail-pj1-x1034.google.com with SMTP id
+ 98e67ed59e1d1-3b421e8d111so7747288a91.3
+ for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 10:37:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796149830; x=1796754630; darn=nongnu.org;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=gC/blw/WIqpzGH3ffQLfkoUAx2LgAOusTsr15/sv1nc=;
- b=NiThL7sc7WiSSVsjEjOtNSVXhF6TFI4yL2Gz/Cv2vqcWjaFtD91ATR9Nl2H9M6DAUO
- BZ02JxqehDtEGW8P6+JnqDd+UA8koutMLS2l057DOoiyDlY54rpIrKr4+jEcUIJEDu2y
- ii8KiwdXHqq0i/cxT0q4Gl7ireMrfCsB215UtsmUd9lO56s6I7LdiUSaRuz6xc/40Xpf
- lEeNyUIySffMjAloEwJ8fZZBNI0YpRWZprTflsI6/tgY7XcxF06myyXGAP5B+KFQxmY/
- W01y1yFAkrygw0mR2REkCOX9uWDY2QxumvAXMR6jxD3/B/dkEfHsvUakrVT+ydxoQAHP
- JVbw==
+ d=gmail.com; s=20260707; t=1796150262; x=1796755062; darn=nongnu.org;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=TRxj7O02ppqaeosKNyi8p2vcfQa2FGmyiD+sfNXnh38=;
+ b=CcfAS2ppqedv6y4kXTilezCB9/KNNUplp+sEYZuyx/fnMApzURdzQKAUTzTe33VEnV
+ FvpzFa+eqhpoQ051kAEf+Gc/qcgb8u+HuFj3YhXN+frjAUF0BppIFW0/okbr9QUyDjzm
+ PuMNlhI+QOoE9LZCCaDWaFNFC0cxJehh7dMLm/xJBLVeODgVJ8g8gmyXhy/6JA5UdBff
+ oPTxXeDssveg1EUqMM0Tv9bdgJN0JLBKhlrEG4eoJ4v411a7NmN1V0F7oRc/QfstWidc
+ kiyWTA7trdt6A7k/VO7e2/icXJw6/Plr6U/FdsJDULxQ4ChzFlH8EJE3an078SVEzwe+
+ EPFA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796149830; x=1796754630;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:x-gm-gg
+ d=1e100.net; s=20260707; t=1796150262; x=1796755062;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=gC/blw/WIqpzGH3ffQLfkoUAx2LgAOusTsr15/sv1nc=;
- b=cS5159Q4PJzhTNmyvhsK3JIq6Pg0XLSDJpt2GGirUzj/fPkw7a5mDHwWF2t+Hm9R7C
- hV0ZjbYCBOB7RhDfd+N+AIMhnjBCxzJts4GI3lOO83fkr5nrB6gyAtwK7l1lqxfWopxP
- wvFTmXfF3pfQVo+R76sT+cLVK0/N+ZmamnWDJ7fQndOfaFm70X512yRs/P/S8yQifTYj
- oU0OgmwGIWUCScdECHiAgAtPMxm8T0TiAGNopSgXoH1WxFFMUdsKezitxYCXwffpgQ9t
- UUTa7G4hHZCbPN+xo70D2593+gPoYmedjn4b9ZuIYU1T1Vhw7hvVJZVSDsb2/GVKD3vG
- A56Q==
-X-Forwarded-Encrypted: i=1;
- AL+hErGzsDh+q9SsLgKa5rjyBY1tjwlhWAP3ufvangnvG3j+nfvr4OQYpyul990N+dpTnRakDH2K38zBwnTX@nongnu.org
-X-Gm-Message-State: APuU4Z8Yjp/MgdESx9iNKRWIze8mEkktkiWB9SYxKnx5Dz/NHrA0sip8
- sKyNf5xVbAHci4KT4rdh+xl4v+ga5qS7vp1F+pI/VhXx+xFMoPQYcWWPVTUyP2G/rjk=
-X-Gm-Gg: AZFdTZfu8drWUoeEYFFf6sPs4cSww9G1kl6ppxQzzB1XYiRuLrZ3Di9yueCLoumhXI1
- dAiKkOPXrqheGwvyR21VmRg5kbWsU+adMowVlOBmpifcsZU8AQgRdZzuBiJDZnNB51lTmJKv3jc
- 4Fz9cXZwC69D+TtSFKasRMgZiQtWwTm+619dF2toT13xX6VXPcXlAu4OM3Xyo0L4uJ1NTNygTCg
- zzV+PUa9KhNtb00XkbWrWpvyYy/QyfU2CkXC/M52nBDe8/PIeDglbrVfmz23YTXDgc7h5cmF6p1
- qgdKzRFCxv+607+sNnM4XG3URWXw5PFWOlUiMm280q4Q1gJWr446qbQj03rpn2jxP2U67ujksAU
- oQa2sqAJCPyGO0HCeWqJdHvJTBgJ6kxnqXKr5Zatg6dzM9fAj2jNP1tk8VEJ47xn+IeHBe9PRMA
- Ho3FhSEE2VCBuH78aLEzOyaFCmWOKpUKJbyymar/18KgikFsl+kr9gmaqWmZl+/U7nfaugkh7e+
- F9fqpIJpcQcZULPEVSDcY49g+x8ID3m7oGY/SUgsiyojO3JG3YKvWX7ggq5bQt9lwR5MWnmn5UW
- eIJT0MJjr7QmXh8pMHRtPzaLblicVAS5
-X-Received: by 2002:a05:600c:198b:b0:4bb:c483:ec99 with SMTP id
- 5b1f17b1804b1-4bbc483edcfmr152598695e9.4.1796149829863; 
- Tue, 01 Dec 2026 10:30:29 -0800 (PST)
-Received: from linaro.org ([2a10:d582:31e:0:98ce:7668:4de0:ee9c])
+ bh=TRxj7O02ppqaeosKNyi8p2vcfQa2FGmyiD+sfNXnh38=;
+ b=UTiq4y9PfwkizdcCaFvQD5rAemxsuA02CDlobd7gfrQCwVpBfqFkIfwDxlAo32Jo13
+ /+2nNrb2dQV4qKssbc32bmCoty/meSGq8fwn0UhHZm512sOXW7mvZicaLFzjTj3yb75U
+ 2muz3hZuk99u9sBtrpFN1rv8iEFBa364VtweQOE2gb93MfffrVkOfVeDFnQV3oB+Jrp5
+ vzUWdwdnAV+3V2Au1Z1PKNxndZWegjI80YhepJo5rZ5+fgwx8goB5M8h0GPUgUA5Q37c
+ NIvwedlDpGyXL+2rPKmrtoSdjNOY0OuE6iY31MHroyvhAXHuNUdf2UrKdsY0HMy7lgzJ
+ tIUA==
+X-Gm-Message-State: APuU4Z8Eb9lEWPy3SFiNrWg5ZbuCRSrG+oIr9viRSrQNDr+KLUuYe/TU
+ BzcWmvl3HBbleeCEP3zSk91vKWRkA2caJsrQKwO/oZPlHYELxN0Q9ffn
+X-Gm-Gg: AZFdTZcwVbAKFG75cjr+vo6aB98qbCsXWTtACwdI7Nbr92VDitEljYqTxW511CF1Y4A
+ Nw4XWW55k53lh0U4LB6FyjuDp9gORSwq4+4ja3+KH13StKkGVQEgg1Ox18Xk344Ge9xKOgQGVjK
+ 4xQhA3/geanLhXAU35bWzBJFbJhJdXvuQz+hrr4PMvTO29HRTQbnqsda+QyzdmBTSprLS/61+0Q
+ 0iuXjzgtMqvVl3uzjPA1QqTLOYegyJZlG90m4Atg0Y+w5GrKu1yHN2eZFiouGsl71B9nJLZC5RE
+ PSV/LnFdMZjnCAY6hEHWaQd8A5dVYzLV+JnVbTZvjxDQ0Ixl26mIHGnu1UVVbMdRnW6Up07ytf/
+ rgnyID4t25+Jm4Oaw491tJW2itWY/GZPMOCYZzv2JkLZtDPNc9OpDNPzQqxn4JGCmWmCARJt8hm
+ gG/T7g4NtBzAFzCvMNLLP3G4hEAAEAMHweNLlcoo9rZS3Jpe6iuNDewC41xO3+LbnLqUo1oHzeN
+ QU//HbemNQXXnO7AoeDz+Y105hjEk8vTYvr4sQ5EqrRzGZ63IbPZUlNC+da4pGA8CIwR+XeUUrT
+ gc2AKwdvUeHbftfEYj8+shWV+xGV1tvQJhxhmIq/+ifgd1W5A/gPGmhSBrpAETyNVZVG7yLFAYc
+ TJrdK1WHJfYuV0uPyTjfRHACalgRAwUc=
+X-Received: by 2002:a17:90b:388c:b0:3ac:e6a:1b2b with SMTP id
+ 98e67ed59e1d1-3b41c5585femr39069553a91.0.1796150261941; 
+ Tue, 01 Dec 2026 10:37:41 -0800 (PST)
+Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
+ [2605:bc80:3010:104:21e:67ff:fefd:7034])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bbab390cf5sm607301055e9.7.2026.12.01.10.30.28
+ d9443c01a7336-2f17040cc30sm7805165ad.16.2026.12.01.10.37.41
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 10:30:29 -0800 (PST)
-Date: Tue, 1 Dec 2026 18:30:27 +0000
-From: Jim MacArthur <jim.macarthur@linaro.org>
-To: Tao Tang <tangtao1634@phytium.com.cn>
-Cc: Peter Maydell <peter.maydell@linaro.org>,
- Eric Auger <eric.auger@redhat.com>,
- Philippe =?iso-8859-1?Q?Mathieu-Daud=E9?= <philmd@oss.qualcomm.com>,
- qemu-devel@nongnu.org, qemu-arm@nongnu.org,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- Mostafa Saleh <smostafa@google.com>,
- Chao Liu <chao.liu@processmission.com>,
- Chen Baozi <chenbaozi@phytium.com.cn>
-Subject: Re: [PATCH v6 20/35] hw/arm/smmuv3: Fix ATC invalidation command
- checks
-Message-ID: <aw8SQ_jOLX4k7aUn@linaro.org>
-References: <20261114154623.3599750-1-tangtao1634@phytium.com.cn>
- <20261114161915.3647430-1-tangtao1634@phytium.com.cn>
+ Tue, 01 Dec 2026 10:37:41 -0800 (PST)
+From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
+Date: Tue, 01 Dec 2026 18:37:40 +0000
+Subject: [PATCH 2/4] hw/i386/kvm/i8259: Convert to Resettable interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261114161915.3647430-1-tangtao1634@phytium.com.cn>
-Received-SPF: pass client-ip=2a00:1450:4864:20::329;
- envelope-from=jim.macarthur@linaro.org; helo=mail-wm1-x329.google.com
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261201-i386-kvm-resettable-v1-2-533d6089e8e9@gmail.com>
+References: <20261201-i386-kvm-resettable-v1-0-533d6089e8e9@gmail.com>
+In-Reply-To: <20261201-i386-kvm-resettable-v1-0-533d6089e8e9@gmail.com>
+To: qemu-devel@nongnu.org
+Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
+ Paolo Bonzini <pbonzini@redhat.com>, 
+ Richard Henderson <richard.henderson@linaro.org>, 
+ David Woodhouse <dwmw2@infradead.org>, Paul Durrant <paul@xen.org>, 
+ =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
+X-Mailer: b4 0.16.0
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1034;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pj1-x1034.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -110,59 +106,51 @@ List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Nov 15, 2026 at 12:19:15AM +0800, Tao Tang wrote:
-> Report CERROR_ILL for CMD_ATC_INV when SMMU_IDR0.ATS is zero, before
-> checking the target SID or whether the issuing interface is enabled.
-> 
-> When ATS is advertised, ignore the command if SMMUEN is clear in the
-> issuing command queue's register bank, as required by IHI 0070G.b,
-> section 4.5.1. Use the queue's sec_sid for this check while retaining
-> the Non-secure target for both Non-secure and Secure command queues.
-> 
-> Fixes: dadd1a0809b1 ("hw/arm/smmuv3: Queue helpers")
-> Fixes: f7f5013a55a3 ("hw/arm/smmuv3-accel: Add support for ATS")
-> Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
-> ---
->  hw/arm/smmuv3.c | 15 +++++++++++++--
->  1 file changed, 13 insertions(+), 2 deletions(-)
-> 
-> diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
-> index 98e45e33082..716520d5eb8 100644
-> --- a/hw/arm/smmuv3.c
-> +++ b/hw/arm/smmuv3.c
-> @@ -1669,9 +1669,20 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
->              break;
->          case SMMU_CMD_ATC_INV:
->          {
-> -            SMMUDevice *sdev = smmu_find_sdev(bs, CMD_SID(&cmd));
-> +            SMMUDevice *sdev;
->  
-> -            if (!sdev || !smmuv3_ats_enabled(s)) {
-> +            if (!smmuv3_ats_enabled(s)) {
-> +                cmd_error = SMMU_CERROR_ILL;
-> +                break;
-> +            }
-> +
-> +            /* Check SMMUEN for the issuing command queue's security state. */
-> +            if (!smmu_enabled(s, sec_sid)) {
-> +                break;
-> +            }
-> +
-> +            sdev = smmu_find_sdev(bs, CMD_SID(&cmd));
-> +            if (!sdev) {
->                  trace_smmuv3_unhandled_cmd(type);
->                  break;
->              }
-> -- 
-> 2.34.1
-> 
-Reviewed-by: Jim MacArthur <jim.macarthur@linaro.org>
+Replace the deprecated device_class_set_legacy_reset() with the
+Resettable interface by implementing the hold phase in
+kvm_i8259_reset_hold().
 
+Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+---
+ hw/i386/kvm/i8259.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/hw/i386/kvm/i8259.c b/hw/i386/kvm/i8259.c
+index bf5ae33..6cadf2c 100644
+--- a/hw/i386/kvm/i8259.c
++++ b/hw/i386/kvm/i8259.c
+@@ -132,9 +132,9 @@ static bool kvm_i8259_pic_get_statistics(InterruptStatsProvider *obj,
+     return true;
+ }
+ 
+-static void kvm_i8259_reset(DeviceState *dev)
++static void kvm_i8259_reset_hold(Object *obj, ResetType type)
+ {
+-    I8259CommonState *cs = I8259_COMMON(dev);
++    I8259CommonState *cs = I8259_COMMON(obj);
+ 
+     cs->elcr = 0;
+     i8259_common_reset(cs);
+@@ -187,8 +187,9 @@ static void kvm_i8259_class_init(ObjectClass *klass, const void *data)
+     KVMI8259Class *kpc = KVM_I8259_CLASS(klass);
+     I8259CommonClass *k = I8259_COMMON_CLASS(klass);
+     DeviceClass *dc = DEVICE_CLASS(klass);
++    ResettableClass *rc = RESETTABLE_CLASS(klass);
+ 
+-    device_class_set_legacy_reset(dc, kvm_i8259_reset);
++    rc->phases.hold = kvm_i8259_reset_hold;
+     device_class_set_parent_realize(dc, kvm_i8259_realize,
+                                     &kpc->parent_realize);
+     k->pre_save   = kvm_i8259_get;
+
+-- 
+2.53.0
 
 
