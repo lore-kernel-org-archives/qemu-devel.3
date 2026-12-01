@@ -1,93 +1,107 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC053606A320
-	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 13:40:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A868B606A33A
+	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 13:41:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=NSB7oBIO
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xl7oU4zt
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYO5Z-00024R-JC; Tue, 01 Dec 2026 08:40:09 -0500
+	id 1xYO76-00039C-3L; Tue, 01 Dec 2026 08:41:44 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xYO5Y-000244-FN
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 08:40:08 -0500
-Received: from mail-wr1-x42a.google.com ([2a00:1450:4864:20::42a])
+ (Exim 4.90_1) (envelope-from <bmeng.cn@gmail.com>)
+ id 1xYO72-000391-Qj
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 08:41:41 -0500
+Received: from mail-yx1-xb12e.google.com ([2607:f8b0:4864:20::b12e])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xYO5W-0000FY-77
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 08:40:08 -0500
-Received: by mail-wr1-x42a.google.com with SMTP id
- ffacd0b85a97d-4c4b8e58cfeso1765750f8f.3
- for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 05:40:05 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <bmeng.cn@gmail.com>)
+ id 1xYO71-0000Ih-8w
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 08:41:40 -0500
+Received: by mail-yx1-xb12e.google.com with SMTP id
+ 956f58d0204a3-6798eb0d190so9441548d50.3
+ for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 05:41:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796132498; cv=none;
+ d=google.com; s=arc-20260327;
+ b=Kmt3YTpeIT9q7IVxtztYwbAfec2b93BoBi2uRh+v6PByPiGaHTA8Z0zH516s43u8J4
+ cfe3ZLfjggh7D21BU6yIeaVvW96oSvxWg8suSy53xvvwmmKDChf+pBn/rdKETgtyXnZ+
+ h0Z7Qzn7CX66m+f6wv1n31Cw/2xRvxMAoav8tAyMVYysWMUzjC4tLlboRBNyiYf2nset
+ HYYXh3sIH6O5mqPB1ef5VbZfgYL/ZrpIL1QCIj307JEHzHJpGjnMT/lpiv7mBJqeZ6tR
+ 5dpgKpMC2egId3xMORk1+Z/5o6CRDZ8Zklwdd25ZAUoEO2jxtWKXsGLDLN8YWHlHIuk3
+ kbXA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=t7OiVHWCmQkE0t+ysPCFn7Vi+wUJ+jNMQVaZbtq6Wok=;
+ fh=MuU8N0uWW7PeNKqGeUofsHdO7XwlZMrJJGHcs/6hKRI=;
+ b=abJxYSgvOuNv6/nFNLOp2hlnVb8aSeU3+LaEDiyYs29yN4X86QgtkD4WDvUefN8deb
+ KjBPj12N9MQ/P1EF4oqc1PKAGlLhTczi+gWMKwwofFAHRhNgRLuqMj04A6GrZ/cJr9dH
+ 8UXNiomcukILJja2g1SJDh2UOkrDUAonyLM1fTGuX/IxChwQHLrMDQvFWCeE040Nvo0q
+ lLCT0COME37338OiRDcJRD3ci7vcygbKMTR+9UX64R2ssiXCjB7FKKR+78BQg8CBLIBE
+ BPCaEtzENVG4yCzWxQ7VKjfI01YRx0wIha1d4Gq/Q+R7Elb8JbLUdCuTK4Ooitoz9M+p
+ nsoA==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796132404; x=1796737204; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=4SNCxEaMWATnJCN1AVBb7+/4xvpDGkPqrxVlyMZqJ9Q=;
- b=NSB7oBIOqt4NLCAlmjXNy3lbfV5jSX94gjfj1FCT1L6tmZrOEwzEI7Jl51rIvNRlSg
- KpCVTR15fBQpjncs5YkKvBFBkdyaGvzjpTLawrNgd+En1LqDhfiFiGlpLjuwpLNRymRF
- XJACQUXOdNYZY92arH6zxPp3ufP1r8Un1MldjOMlzbcIU4iQKgqqaqmZWuHlBxmia9xr
- B4VPk3SU0ephncjSAAfMx/0gVCAep+qpbCwSrQAoKlt2IN29Za0X1Se4/GgLFJhsZ71G
- /SvqX9d4mQg+JXU9LWFtUcxXksWupF6ynJUo510duak/4CJNXbS3LKO9965kV49ji7+t
- ex7A==
+ d=gmail.com; s=20260707; t=1796132498; x=1796737298; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=t7OiVHWCmQkE0t+ysPCFn7Vi+wUJ+jNMQVaZbtq6Wok=;
+ b=xl7oU4ztdJx1QpvDNCzMWrITfeUEhEk4xrlf+SIsxei+4bNJjsSTiLWXzsloC2Rfv4
+ 6K2STOjrl97p6nXEsYzVzAtLXrdh5l/OC3VDpfqRB6WoRJBzyxbTyk63fJrad23z3Uw7
+ 1zu1Y0ZbSSfylm+yq423M/tKJBRVzEoG8G0A+wqNuY0QxdX8sfZIau4Dt78Zaoj1l9cq
+ 83zEUZ0c3M/B2z8DcZZZHCwPy9xnHk+6loCtxaNj3O/5dcC7s2JinLDwouzB5KULrIZA
+ GyZGgrjkrs2jy+Z8UFdyWkBVyERr8x8/ZGd1Qgg/Rncdw//oqCOCrT2ZCWlxTMepfUfv
+ 9HWw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796132404; x=1796737204;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:to:from:x-gm-gg
+ d=1e100.net; s=20260707; t=1796132498; x=1796737298;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=4SNCxEaMWATnJCN1AVBb7+/4xvpDGkPqrxVlyMZqJ9Q=;
- b=NyYmbgWjhnqMX+crggQmBBc1xvg6Eq/1fxPw7FiPW1gLXpk0H83JH3vQ3wFb1N0s8C
- N1tI3yR6rsi6dKdtidehuLIaLcnl1ClIGFxlf9Krl3KKrLoBokYlM7wp0fNuGVF0JAXh
- e867mYmGui6vhkLnrubdi1RFNbHcKl7wU4XZDDNo3z6h0ZUmp3s3G/ntjod70cU9lxZg
- ErXmaa6P1D8/lfTKhLYOfT9pWsqE4IwfLjh/i64NGp6wtLrm1OjM1IaH7Q0XQKwvhbUF
- LBgyk8pffFJQ59ohkr729wMujHleZf8MSaxt9yKW11LXZ8hfzXyI96bOxGE99X76p+44
- YSAg==
-X-Gm-Message-State: APuU4Z9873J1KDz2L+aA1jGymMx69Rh8twlfMQxfCgn4VbK2HMjrZUO4
- HvJxAMrVboDWblwICnPnFJgCdExPyBQ1sKHkZThNMwodZQAZeIsJ5ky4UnkYE6sKATmY5mmhcrX
- +5m4p
-X-Gm-Gg: AZFdTZdLDh04yEf72vlNfdfJoYv6BuXMmxiRVMVuv3XEgL0TDu6Z9T1DjeX52bKzAhZ
- VRzCdMyb97WM4AnnLXUrQV57X19i3GZ++vKowYONO31qzT/BkN6awOxOiePUdRtFioCb/remjYd
- azwPLO/pBpPZyCEiFgEfeEBWsLAlzrLjfOgNxz8yNRLbtMTMHbe8RMmvPJCV5N3iEKdNXOE6h9e
- dHZMOBvi8bGR97VRpDoqkfm8DRcTVxdwYeVdh7uCgUv3dtdS0oJR5Hx5C+Qyh3a6RD2Uw++uaz8
- 9/yu7oCWRkJBJCPeR4Q1/79e4i3UfSX/Jhkoe/WAZQSNz8B/xkDDKKXhIp4+PeimnL7z7clK7ZW
- PRDi88ILhKzD4QfDNwMUaZkzIjf3kBjQfPB8GS6XgNa8OFhRf+tGh7GyFyTMdswmKd/0rWfRiEr
- tq+m3ybOsH53KDJRBJIsyBeULywh88wU3RUbim1IdIpKbh5YVzDyoSJJylj9lqd4dWUSQIca45R
- h3nmoLnd/Tug6CLJAWSyOkNunnFgSiDypxB8Zgy0g17oNy675/ykBLNeTlRqB62HAkXW3v4MtFq
- tJePya4oR6nWSglmhzrznd6UgEisEvbAOKmUdxrttxyvOQhZbbmpc7CiXptYNLieI9M2LAK30kP
- vhuzOACorRJ58ntkqkvw=
-X-Received: by 2002:a5d:64ef:0:b0:4a7:5eea:fd1b with SMTP id
- ffacd0b85a97d-4abb954dafcmr71445373f8f.49.1796132403732; 
- Tue, 01 Dec 2026 05:40:03 -0800 (PST)
-Received: from lanath.. (wildly.archaic.org.uk. [81.2.115.145])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4abbd84e661sm66144094f8f.18.2026.12.01.05.40.02
- for <qemu-devel@nongnu.org>
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 05:40:02 -0800 (PST)
-From: Peter Maydell <peter.maydell@linaro.org>
-To: qemu-devel@nongnu.org
-Subject: [PULL 2/2] tests/tcg/aarch64: test WFE after a failed store-exclusive
-Date: Tue,  1 Dec 2026 13:39:59 +0000
-Message-ID: <20261201133959.1091637-3-peter.maydell@linaro.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261201133959.1091637-1-peter.maydell@linaro.org>
-References: <20261201133959.1091637-1-peter.maydell@linaro.org>
+ bh=t7OiVHWCmQkE0t+ysPCFn7Vi+wUJ+jNMQVaZbtq6Wok=;
+ b=a37W9cy/TIfAoV2+9f1Ecbi3LoRd4bszlbemr9tiKqEr/YjTGOUDREZbRXCqvpjkUS
+ sgZKXqXWX7AGn51xflvLHRo2faDB6rDO43uqUrx6FNQ1fooMCNzDhLgK+2VWgQvDoigQ
+ iPcwRH2NJg4ZuGrswIXy7HAlqyW6asDmkKol2b8AumnCwHaL/GZ/C2Pmh2NyKAKikdcn
+ RBDJAwKYJYTo3TW0Ni3Zv9N1l1s2giYgs2cL9gYmW2OndM84ioOj7yTtYwt7M2ngs8kj
+ lEKlmFPTu5Jb7c56FGOjG4Ump4uSqTYLb31gEermYfhNWl9vICGyOutWu15fJ8vtB8XM
+ l4TQ==
+X-Gm-Message-State: APuU4Z8Z19a2jOyQ0dw4fAkNDVLoaqGusvEpqPLiYM326QPVxtGhcv9H
+ wjvz2QPCemqskYS3e0fC48gPDO5QJoSCNOk06bfS9/qv1skVP4riaI3ivnTwzSehwd7xdXoLEFq
+ t6N4HZoQwrFGKWIAJUG9pY/4K+KaxP3Q=
+X-Gm-Gg: AZFdTZdI4/STZkIHGq0wFOSAJ7/1Vd4Rz0I2aJctLbuA9Niobnfm6DM7wriFkOc4Jue
+ Tvf5PNgmqitpCNhgu7K2UqGCgcKKqQcIWvSemTiseENtW5lM9zaLoNdMrIfNH07dBlhoWc65Bnp
+ RI+G0agSGhwAov8MZw9Cu5L2yjtzJyQBYekhkZS8ghkDG0DAocHLs9+Mlvf7XHFkFjLkkGjMZOt
+ APq315LczmttY+IZhgwIPnqfTFEENFio8YvL+vuPePXaoEqVJ2xnj2rA9waqU3tjomdl6E2w8ap
+ bgqWPpETTzflOf/7jyBpO80oqPwgiAj2G93bTaqn8DQTSJ1yGM6QscIcq26+N9m/ovTjYByreI3
+ x9tgDkFFUQUc/eFtn/y7/eZBXeneC1Gs0OIvd6sWCenJNGuDS/KxNwkVcfyk8dAgxH3tSegx72u
+ im80nTXRwT9EDG
+X-Received: by 2002:a05:690e:1446:b0:67c:1fc:2a4a with SMTP id
+ 956f58d0204a3-67df44556b9mr18981927d50.79.1796132498095; Tue, 01 Dec 2026
+ 05:41:38 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::42a;
- envelope-from=peter.maydell@linaro.org; helo=mail-wr1-x42a.google.com
+References: <20261130-hyperv-resettable-v1-0-bc96d292edaa@gmail.com>
+ <20261130-hyperv-resettable-v1-1-bc96d292edaa@gmail.com>
+In-Reply-To: <20261130-hyperv-resettable-v1-1-bc96d292edaa@gmail.com>
+From: Bin Meng <bmeng.cn@gmail.com>
+Date: Tue, 1 Dec 2026 21:41:27 +0800
+X-Gm-Features: Aa3M54rpWMJPn7CDtPs6Jzzel0PaYXhPwHs4PtlSLQNwrxgGk5xmwPffFC0Ap2o
+Message-ID: <CAEUhbmUEQqNukQLr9uUuwmOu=7Wt5q17B-UaSVtRyr3EtKO5EA@mail.gmail.com>
+Subject: Re: [PATCH 1/2] hw/hyperv/hyperv: Convert to Resettable interface
+To: =?UTF-8?Q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
+Cc: qemu-devel@nongnu.org, "Maciej S. Szmigiero" <maciej.szmigiero@oracle.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2607:f8b0:4864:20::b12e;
+ envelope-from=bmeng.cn@gmail.com; helo=mail-yx1-xb12e.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
@@ -101,178 +115,27 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Frank Mehnert <frank.mehnert@gmail.com>
+On Tue, Dec 1, 2026 at 2:34=E2=80=AFAM Oscar Alejandro S=C3=A1nchez Lucero
+<aleszlucero@gmail.com> wrote:
+>
+> Replace the transitional device_class_set_legacy_reset() wrapper with
+> the ResettableClass interface by implementing the hold phase in
+> synic_reset_hold().
+>
+> Signed-off-by: Oscar Alejandro S=C3=A1nchez Lucero <aleszlucero@gmail.com=
+>
+> ---
+>  hw/hyperv/hyperv.c | 6 +++---
+>  1 file changed, 3 insertions(+), 3 deletions(-)
+>
 
-Add a test case for the common spin lock pattern "WFE, load-exclusive,
-store-exclusive, on failure back to WFE", where the lock is released by
-a plain store and without SEV.
-
-CPU 0 executes LDAXR on the free lock, then CPU 1 takes the lock with
-a plain store. The following STXR of CPU 0 must fail, and the WFE after
-it must complete at once because the store of CPU 1 cleared the global
-monitor of CPU 0, which generates a WFE wakeup event. The virtual
-timer interrupt, 1s out, ends a WFE that misses the event, so the test
-fails instead of hanging.
-
-The test starts CPU 1 through PSCI and therefore needs two CPUs.
-
-Signed-off-by: Frank Mehnert <frank.mehnert@kernkonzept.com>
-Tested-by: Alex Bennée <alex.bennee@linaro.org>
-Reviewed-by: Alex Bennée <alex.bennee@linaro.org>
-Message-id: 20261126143258.1056688-3-frank.mehnert@kernkonzept.com
-Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
----
- tests/tcg/aarch64/system/wfxt.c      | 103 ++++++++++++++++++++++++++-
- tests/tcg/aarch64/system/meson.build |   2 +-
- 2 files changed, 103 insertions(+), 2 deletions(-)
-
-diff --git a/tests/tcg/aarch64/system/wfxt.c b/tests/tcg/aarch64/system/wfxt.c
-index 9d50590a684..2cec6cfbbec 100644
---- a/tests/tcg/aarch64/system/wfxt.c
-+++ b/tests/tcg/aarch64/system/wfxt.c
-@@ -1,5 +1,5 @@
- /*
-- * WFIT/WFET timeout test
-+ * WFIT/WFET timeout test, WFE wakeup after a failed store-exclusive
-  *
-  * Copyright (c) 2026 Google LLC
-  * Author: Fuad Tabba <fuad.tabba@linux.dev>
-@@ -91,6 +91,106 @@ static int test_one(const char *name, void (*wait)(uint64_t), uint64_t freq)
-     return 0;
- }
- 
-+/*
-+ * At EL2 with virtualization enabled, QEMU's PSCI implementation uses the
-+ * SMC conduit.
-+ */
-+#define PSCI_CPU_ON 0xc4000003UL
-+
-+static uint64_t psci_cpu_on(uint64_t mpidr, uint64_t entry)
-+{
-+    register uint64_t x0 asm("x0") = PSCI_CPU_ON;
-+    register uint64_t x1 asm("x1") = mpidr;
-+    register uint64_t x2 asm("x2") = entry;
-+    register uint64_t x3 asm("x3") = 0;
-+
-+    asm volatile("smc #0" : "+r" (x0) : "r" (x1), "r" (x2), "r" (x3)
-+                 : "memory");
-+    return x0;
-+}
-+
-+static uint32_t lock_word;
-+static uint32_t lock_step;
-+
-+asm(".pushsection .bss\n"
-+    ".balign 16\n"
-+    "secondary_stack:\n"
-+    ".space 4096\n"
-+    "secondary_stack_end:\n"
-+    ".popsection\n"
-+    ".global secondary_entry\n"
-+    "secondary_entry:\n"
-+    "adrp x0, secondary_stack_end\n"
-+    "add x0, x0, :lo12:secondary_stack_end\n"
-+    "mov sp, x0\n"
-+    "b secondary_main\n");
-+
-+/* CPU 1 takes the lock while CPU 0 is between LDAXR and STXR. */
-+static void __attribute__((used)) secondary_main(void)
-+{
-+    while (__atomic_load_n(&lock_step, __ATOMIC_ACQUIRE) != 1) {
-+    }
-+    __atomic_store_n(&lock_word, 1, __ATOMIC_RELAXED);
-+    __atomic_store_n(&lock_step, 2, __ATOMIC_RELEASE);
-+
-+    for (;;) {
-+        asm volatile("wfi");
-+    }
-+}
-+
-+/*
-+ * Spin lock pattern: "LDAXR, STXR, on failure WFE" with a lock released
-+ * by a plain store and without SEV. The store-exclusive fails because
-+ * another CPU took the lock. That store cleared the global monitor of
-+ * this CPU, which generates a WFE wakeup event, so the following WFE
-+ * must complete at once.
-+ */
-+static int test_wfe_lock(uint64_t freq)
-+{
-+    uint64_t entry, now, elapsed;
-+    uint32_t val, status;
-+
-+    asm("adrp %0, secondary_entry\n"
-+        "add %0, %0, :lo12:secondary_entry" : "=r" (entry));
-+    if (psci_cpu_on(1, entry) != 0) {
-+        ml_printf("FAIL: cannot start CPU 1\n");
-+        return 1;
-+    }
-+
-+    /* Clear the event register */
-+    asm volatile("sevl; wfe");
-+
-+    asm volatile("ldaxr %w0, [%1]" : "=r" (val) : "r" (&lock_word)
-+                 : "memory");
-+    __atomic_store_n(&lock_step, 1, __ATOMIC_RELEASE);
-+    while (__atomic_load_n(&lock_step, __ATOMIC_ACQUIRE) != 2) {
-+    }
-+    asm volatile("stxr %w0, %w2, [%1]" : "=&r" (status)
-+                 : "r" (&lock_word), "r" (1) : "memory");
-+
-+    if (val != 0 || status == 0) {
-+        ml_printf("FAIL: store-exclusive succeeded on a taken lock\n");
-+        return 1;
-+    }
-+
-+    /* The virtual timer interrupt, 1s out, wakes the CPU if WFE sleeps */
-+    now = read_sysreg(cntvct_el0);
-+    write_sysreg(cntv_cval_el0, now + freq);
-+    write_sysreg(cntv_ctl_el0, 1);
-+
-+    asm volatile("wfe");
-+
-+    elapsed = read_sysreg(cntvct_el0) - now;
-+    write_sysreg(cntv_ctl_el0, 0);
-+
-+    ml_printf("wfe after failed stxr: woke after %ld ticks\n", elapsed);
-+    if (elapsed > freq / 2) {
-+        ml_printf("FAIL: wfe missed the event of the failed stxr\n");
-+        return 1;
-+    }
-+    return 0;
-+}
-+
- int main(void)
- {
-     uint64_t freq;
-@@ -113,6 +213,7 @@ int main(void)
- 
-     ret = test_one("wfit", wfit, freq);
-     ret |= test_one("wfet", wfet, freq);
-+    ret |= test_wfe_lock(freq);
- 
-     return ret;
- }
-diff --git a/tests/tcg/aarch64/system/meson.build b/tests/tcg/aarch64/system/meson.build
-index 8710ebfdad3..a3cc77c1a0d 100644
---- a/tests/tcg/aarch64/system/meson.build
-+++ b/tests/tcg/aarch64/system/meson.build
-@@ -75,7 +75,7 @@ tests += {
-   'wfxt.c': {
-     'cflags': cflags,
-     'qemu_args': ['-M', 'virt,virtualization=on,gic-version=2',
--                  '-cpu', 'max', '-smp', '1',
-+                  '-cpu', 'max', '-smp', '2',
-                   '-semihosting-config', 'enable=on,arg=2',
-                   qemu_base_args]
-   },
--- 
-2.43.0
-
+Reviewed-by: Bin Meng <bin.meng@processmission.com>
 
