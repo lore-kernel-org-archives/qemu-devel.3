@@ -1,85 +1,83 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADC9E606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 18:38:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E1A6606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 18:38:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WyskOtVP
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P1Wvcup3
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYSjf-0002cl-Qq; Tue, 01 Dec 2026 13:37:52 -0500
+	id 1xYSjq-0002h3-EI; Tue, 01 Dec 2026 13:38:02 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xYSjY-0002c9-AD
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 13:37:45 -0500
-Received: from mail-pf1-x429.google.com ([2607:f8b0:4864:20::429])
+ id 1xYSjd-0002ch-Vx
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 13:37:51 -0500
+Received: from mail-pl1-x633.google.com ([2607:f8b0:4864:20::633])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xYSjW-0007Kg-4n
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 13:37:44 -0500
-Received: by mail-pf1-x429.google.com with SMTP id
- d2e1a72fcca58-8b2382bf051so6341665b3a.3
- for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 10:37:41 -0800 (PST)
+ id 1xYSjZ-0007L7-Un
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 13:37:49 -0500
+Received: by mail-pl1-x633.google.com with SMTP id
+ d9443c01a7336-2f0458cc9easo94417785ad.3
+ for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 10:37:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796150260; x=1796755060; darn=nongnu.org;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=xB6VyEh6rgypqtme1HAByNOsOm2E5VDfOA8mpSReJ8g=;
- b=WyskOtVPwopL9+/IPttumrowNFOibXBE4A6XXyf/2wlbZCh9I2pVqc0q1WiWqeBHfR
- zLSqIH3hBccOVpuY39s4bUzLsT9k6Kliaq0KrGKPNd/qOOPMFTJwClpGWp11PWSNB15q
- Rs2B9v84nIowEXDJ4W1Xyw2lp8HsnE4yeDJJ8vxTajOMsTY8FywiRUpKg9mIsVr+8rOI
- GM2P/s6jbIOFKz9GFjzaFTEiCKkxzX9oPavrAhmoBDz2nThyKkdlgo/4shHy3Hj0E+gx
- ThPmOzvo131K1p87C+9jVxjGZuWZgE6/4AZsFjDDCEFe2kLCpWCFImyXGwcBfigeEtbz
- jWZw==
+ d=gmail.com; s=20260707; t=1796150264; x=1796755064; darn=nongnu.org;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=dgt/AlaUtgGN0NJbfz7MXQ6m+dtkXq9MJrK4nJ9X4/Q=;
+ b=P1Wvcup3jSHdwj8fPC1mTrVT+imjjHmAuNs3jKEpVzSNyvEohqaOmL6At6JAtdEr+C
+ SNtoaCOKVTZc23XCD0vcGceDLI8I2sm06JourIPCGsKyFd/9rxzbGBDNLw5uzlhVnwQP
+ f8lc1X8Xpb93DTPPv3BHLjbdfk8oC/y/oLrjCM90D695OvwQ2exmnyUvFDaixSQtAToQ
+ FwZK7BmDxNkCVI2N8NJvvwI7qStg1CLU8ADV4bk8bpI13pVN5QV3O5RTnYzqVhv1Wh6d
+ 2dVED0Ysosbi893UqN9zVZO1GZeJWu1GLMHMwvWJWelxuYohSEHZzfbDcieewiov3okw
+ m0Sg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796150260; x=1796755060;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=xB6VyEh6rgypqtme1HAByNOsOm2E5VDfOA8mpSReJ8g=;
- b=IIzNi6Eg6zJEOm+Th8S3GcbFPtw0SycrdIEAiVjEYmmnL7dJu+JbS3yMniR/Fjog+v
- CYJtHizQWgr4bU6ixc6qebDFBAD6P8ycRaRQIbWCxuaXVpnYJ8b7zjuUkfBr06luDfdB
- TvMoZ56V3M3s95kaOPjIR/xYlPy/EXTM66GiCx2wiy3B745rqPdwkd5DL9v/Tsq6dZaj
- y0W3T7fchixrTriuDGEESHkA9IB+/cIJiJghciTEQMZDlXgdIUGGGytat8BcnAdxv/zE
- gaLA5LDwlnr31Vrz1ejaNS5c5L5Tv1shQ7mjyymGMYF/4f3OMOM0fYzE6t8Qw8BADn1P
- rE6A==
-X-Gm-Message-State: APuU4Z/FoIsyWtut092tT2qKqF2x21asednDHan+BsregtAzf3CYwWio
- PKBDYlznGXXAj1F7521G+nCjmVTAgXg5/L7XD5kkieAsVGf0kDRILXtJ
-X-Gm-Gg: AZFdTZciuk95XGtaF+H/4i1q5z5lOn0pWZWNlGO5W/qUlVib3TUBcpZJ8ot0pDhHLnP
- 1NpaQlQU1c4U24GqWjfiv4+KNIC5L7eDko5fOh3Hqie5Y2Nlutd4nlPtamhmvyBwMW4ofnD3ecR
- RvkrM8r7X8E/Hzbhv4uNP2fAZWpb9qRYpU/edO1AehCN20C98Ih8CXsBmt6n4lJUbqzQTVy+/dV
- PVJP3zFh9FzZ2Y+Rr+sxk1JsO4dGE+eK08czcqXpttLSr95N9m+Ct8gmRQ4xqyLZAs9+KGDfvPS
- 87+/33CCna+ew+u9mHYaAq/CbnwfZTtiWQsOAbHoPgdQfsH3OGlE1Skytrfp28w0u/hKY468Y04
- nWYordp+c3XHvGh1AVPEtel2ezZksJr/7KcNA58+YqpPzOILCxU9qFaIqPQ1nwM8v/1qjYOkU8g
- PQ0a8IuMX+/HpKOH//1+3OIaAXRVR4DPdIsw9vVXnr3RycGT7fJLkM9ZtrB5DXIRGvGrQLaS/58
- PT9JbJBasDGsijv47MCepRNvjdwQrfENAgB+TpGLa+5cxcoorimfGILwBMkAyvbKpUvXAdoRtie
- os6INI0d1dgJkgYYizcE4pLCcbcqvjCgG9qnQ1ZarCvhbgznU+QHD0Z3osYcrnJH695UXOFCcXP
- 0bcVS+xPzJt8IeCLaYmvrd9OY2MbHwzM=
-X-Received: by 2002:a17:902:cec4:b0:2df:8382:918b with SMTP id
- d9443c01a7336-2f03edd6e5amr405130665ad.0.1796150260368; 
- Tue, 01 Dec 2026 10:37:40 -0800 (PST)
+ d=1e100.net; s=20260707; t=1796150264; x=1796755064;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=dgt/AlaUtgGN0NJbfz7MXQ6m+dtkXq9MJrK4nJ9X4/Q=;
+ b=Da3wTe0cqoTcds89gT9w6rByMJcqM+d3e9Ir4RjZbO2W+M1SZ2ntutOCZjzF5Jxmbb
+ SbLRZpheFwCM035N2mEUYRdhPGJ9XdLzXad/AKiDi5Ag3213sFgBJsoN2uJI4zzMy/ti
+ WoIS6qxycdN/yB292zQCeAXihiSDUiT6YN996gDZ3QKRGXlUlTPQHQnHCAA5UOdQRVqu
+ fC75ElMoEQ9pGhnldoRxASdtkD5bIDIo6NeafUnZtcBUJBmDJjKmf4MjgHhj08vUchyt
+ vpBQiC5ZLPl2n9skK/Zx4hn8UNMuSyQT022NnYzTHsmKiOrRGSBwphw1M7clnh7RQ1YL
+ ZmiQ==
+X-Gm-Message-State: APuU4Z+1eUf3jSD1nlPQY0A6roCoJ9gY+wTfSq5H4ISqabSkqTGBzZG4
+ i5TF0juoXsVOesizhEUGjNMGOqkX8u2AnQpIAX8BYQE9xwDFxvNjcs7p
+X-Gm-Gg: AZFdTZfKAI790eXG6Yj+y8A4DMbNa7jo7nsHwCw+vJTpNIF7BiK5nS7w8YDLjMShtw4
+ IwBSzqKVnhM2b+580X9ouYE3ORoU8JR+1ndTUIM3vzUJLrtqA7srAfTW4TiPTmhAGe9x/gso2Vn
+ C1hH+/v/B4CJcEF1e8kF4G1c4YA+LnmxsdAKoa4GnywHjiHvOou6J+EAxZbPw/FOVRJ1gmPsUYy
+ JjES5R/X72zMUCXiRhIG0qv8CwOSH3Ja4QjXxG7cfHwS7MlzfDSNw6wl/n5jF8HzhYS1h5bLMD5
+ 8NnG5/mxdy5/ERGyO9DByM8SPGsA8b+lkvftW9DjBJXjjmsSq2JBitzlSLy58gvlfXrK1KRJg/G
+ O6p0RqZpOuedDxH+AqX1SX3g57/EwGxqXyhcSBzPJqhjzbhDvVQPnt9j1uTo+UUYwS9tEDOVKif
+ 7U6YVt6aL8vahfCczNE6OjEFBwf5XLexo1w4Z9TYi05D2yMFmrVZmCMlWlvSmOwBvTyRzUeApki
+ vvpeGmvpvcjlOBikg1r1NIXldpsSpTG371kmgK//v+N6wWPSOkTOQfyHlPuCmQ87sM9SVL9qR/k
+ RGOlDVMJeRk2Ry5BO+Jq8rHQg+Ie+boEB4ipteTuXRCRAirJtjb9mkOp+QebSSnQsTu8ICq5rc2
+ TOXaM21p7+CMQ6nbXLEwQ7ms3qQPP5o0=
+X-Received: by 2002:a17:903:b0e:b0:2eb:1bba:abbd with SMTP id
+ d9443c01a7336-2f03f2069c2mr363042305ad.60.1796150263740; 
+ Tue, 01 Dec 2026 10:37:43 -0800 (PST)
 Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
  [2605:bc80:3010:104:21e:67ff:fefd:7034])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f17040cc30sm7805165ad.16.2026.12.01.10.37.39
+ d9443c01a7336-2f17040cc30sm7805165ad.16.2026.12.01.10.37.43
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 10:37:39 -0800 (PST)
+ Tue, 01 Dec 2026 10:37:43 -0800 (PST)
 From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Subject: [PATCH 0/4] hw/i386/kvm: Convert KVM in-kernel devices to
- Resettable interface
-Date: Tue, 01 Dec 2026 18:37:38 +0000
-Message-Id: <20261201-i386-kvm-resettable-v1-0-533d6089e8e9@gmail.com>
+Date: Tue, 01 Dec 2026 18:37:42 +0000
+Subject: [PATCH 4/4] hw/i386/kvm/xen_overlay: Convert to Resettable interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw6CMBBG4Vchs3aStkIjvopxUcqvjhc0nUpMC
- O9ugeW3OGciRRIoHauJEkZReQ8FdldRvIXhCpa+mJxx3jpjWfYHz4/xxQmKnEP3BNdtbEJft4A
- 3VMpPwkV+6/V03qzf7o6YlxXN8x/I73tddwAAAA==
-X-Change-ID: 20261201-i386-kvm-resettable-49c5ad49ee60
+Message-Id: <20261201-i386-kvm-resettable-v1-4-533d6089e8e9@gmail.com>
+References: <20261201-i386-kvm-resettable-v1-0-533d6089e8e9@gmail.com>
+In-Reply-To: <20261201-i386-kvm-resettable-v1-0-533d6089e8e9@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
  Paolo Bonzini <pbonzini@redhat.com>, 
@@ -87,8 +85,8 @@ Cc: "Michael S. Tsirkin" <mst@redhat.com>,
  David Woodhouse <dwmw2@infradead.org>, Paul Durrant <paul@xen.org>, 
  =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
 X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::429;
- envelope-from=aleszlucero@gmail.com; helo=mail-pf1-x429.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::633;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pl1-x633.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -115,31 +113,41 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Convert the KVM devices in hw/i386/kvm/ (PIT, PIC, IOAPIC, and Xen
-overlay) away from the deprecated device_class_set_legacy_reset()
-wrapper to the ResettableClass interface (hold phase), moving towards
-removing the legacy_reset callback from DeviceClass once all callers are
-migrated (as noted in include/hw/core/qdev.h).
+Replace the deprecated device_class_set_legacy_reset() with the
+Resettable interface by implementing the hold phase in
+xen_overlay_reset_hold().
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 ---
-Oscar Alejandro Sánchez Lucero (4):
-      hw/i386/kvm/i8254: Convert to Resettable interface
-      hw/i386/kvm/i8259: Convert to Resettable interface
-      hw/i386/kvm/ioapic: Convert to Resettable interface
-      hw/i386/kvm/xen_overlay: Convert to Resettable interface
-
- hw/i386/kvm/i8254.c       | 7 ++++---
- hw/i386/kvm/i8259.c       | 7 ++++---
- hw/i386/kvm/ioapic.c      | 9 +++++----
  hw/i386/kvm/xen_overlay.c | 5 +++--
- 4 files changed, 16 insertions(+), 12 deletions(-)
----
-base-commit: bbece0805c03c25f51a8cd89c39142f4f76a6567
-change-id: 20261201-i386-kvm-resettable-49c5ad49ee60
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Best regards,
---  
-Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+diff --git a/hw/i386/kvm/xen_overlay.c b/hw/i386/kvm/xen_overlay.c
+index 74cadff..423da73 100644
+--- a/hw/i386/kvm/xen_overlay.c
++++ b/hw/i386/kvm/xen_overlay.c
+@@ -146,7 +146,7 @@ static const VMStateDescription xen_overlay_vmstate = {
+     }
+ };
+ 
+-static void xen_overlay_reset(DeviceState *dev)
++static void xen_overlay_reset_hold(Object *obj, ResetType type)
+ {
+     kvm_xen_soft_reset();
+ }
+@@ -154,8 +154,9 @@ static void xen_overlay_reset(DeviceState *dev)
+ static void xen_overlay_class_init(ObjectClass *klass, const void *data)
+ {
+     DeviceClass *dc = DEVICE_CLASS(klass);
++    ResettableClass *rc = RESETTABLE_CLASS(klass);
+ 
+-    device_class_set_legacy_reset(dc, xen_overlay_reset);
++    rc->phases.hold = xen_overlay_reset_hold;
+     dc->realize = xen_overlay_realize;
+     dc->vmsd = &xen_overlay_vmstate;
+ }
+
+-- 
+2.53.0
 
 
