@@ -1,98 +1,98 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB21A606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 13:08:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0B95606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 13:09:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0gkNxwsQ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HjdeAxrM
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYNb0-0004bk-UP; Tue, 01 Dec 2026 08:08:36 -0500
+	id 1xYNbt-0005X7-8Y; Tue, 01 Dec 2026 08:09:29 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <bmeng.cn@gmail.com>)
- id 1xYNav-0004Y2-Al
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 08:08:29 -0500
+ id 1xYNbr-0005Wn-HQ
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 08:09:27 -0500
 Received: from mail-yx1-xb135.google.com ([2607:f8b0:4864:20::b135])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <bmeng.cn@gmail.com>)
- id 1xYNat-0002yx-8V
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 08:08:28 -0500
+ id 1xYNbq-0003Bz-6l
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 08:09:27 -0500
 Received: by mail-yx1-xb135.google.com with SMTP id
- 956f58d0204a3-67da564d9f2so15159565d50.1
- for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 05:08:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796130506; cv=none;
+ 956f58d0204a3-675617e81f9so13684055d50.3
+ for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 05:09:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796130565; cv=none;
  d=google.com; s=arc-20260327;
- b=BWtN/Ez46FmfOxjCiYtzsMOeS6nPxGSoJIquVVPLj2lF45IP7wNnxPtrdCL7ivXslx
- 94yCNTUt4X70jyD+b2yBN6Ln+l0O/g+ZSH7z3SEfuyPTo4VDjcfhHGOvkYiY33ulcSUh
- UuGop365Pd04TTb5WSXz4dhyLWbxCgB5RjRDjlKmaaDqDCGf2Axk+KId5do56iItZ8Sl
- iCzYWh4m3i4/8HSmPtnrG+m57PTdmK9cnUENz4wNzgZ3W/aM2eY6HX5wXBEZpOdel9Ck
- MJFA350r8ZHpTCcvkBY5YOwERiIsFII7jUpW4rjnHJwrWZLKoLatf/MVw/h7K0AlRqdZ
- 8wfg==
+ b=HThetoikaC+ugFE2XgDJ96An9QydmzDbfk3Su1DocdH8CyJ85hch2gIXb156J3NH/K
+ pIQNs0VVLyW8lw8LE92+IdgsKEjbBzl9iMHmCcWZOBH33juR/1AUKwRdRvXrTYQK7LZP
+ xDn9BFUuKamv1gKR7gOUGIQHmsE9btZNxoNMWAiGk+jrIU4qST8vNo/uuIw8nK2kd9kd
+ PfoVCz7fxiTBltZYxDd2qsTnXlRnUl5GeVPkX0xs8eooKQgECQDSY61uVG5dOoJukuTi
+ BzeNggxHv+X+t+1hexteTgOKPtw4wa61jSD44u7LYssJvWjoEAC6w5WYgbTCaPGN37Cx
+ /Nug==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=content-transfer-encoding:cc:to:subject:message-id:date:from
  :in-reply-to:references:mime-version:dkim-signature;
- bh=lT0kQ10JT2gOQLUqmvCTTz41O3JGLsoQi54Fa4tAihA=;
- fh=Fvxnz0h9F6aMe0z0fSf2qZfySn16+HXKJhmgkTzNX08=;
- b=fPNoCo1+H04Dwjj/A7QAvs8Qi52opGZEda80sC7lic0flXcnGq7IMbd7wRNGjEkGR5
- 199ddSZk0xXEbcLo07BDvPF/Q0+cUkTkLCGKHeGyRzbEOldGU+jcuW42mPQR4OiOVzlF
- wA3hk+19g7AkDmjklV2EVlfckrhBtbHWt/NgQ27aS9LtKIe0sbcmtA6Ib2pFWApfkqgX
- NxnheUyrSWfn7zUGfBk9P7LMjZ67y7MZYS/s6NpBG9QijHyjpntkr3r1doCS62xB2sol
- N+o9/AGpnpW+bARlkx3QW7XlryistqUl0mLwsVfStEW0SHwcQjhIOYhIvZwwsejyrVz8
- d1hA==; darn=nongnu.org
+ bh=Lv0uB6CVwpiSRQ8/J7CZycZ/HHfqkKhj7ckMU4bl6FE=;
+ fh=q217hdQA5EougQ2QQeQqaZMYsRSDdYyGrzoz06BtFGk=;
+ b=XjtR0PT4z53qPNDA+Nw525uURQ3uK53GtYcPL5KeSk2rh9JB6kZx1Yk1pnurac3s3O
+ Wj8c24euvxtUkMPYEF3D+psXnQ7EYQT98LDfuiN6gvgf6g/+1JJgIHPJAQl9lQUyHMYK
+ AChJH5ZVyzsJeezfoQN+sLuyD14siTHZ1OSDvktLXGwgDrJg3cnM7fjrbMhCYPiXf8CO
+ GYZSuxssF83LI6KcouYWXvybtXDlC4w8iUq6M3CflIKBSd7sTGxgKfPb0jas0gU17kyw
+ Q/gheVrfwiIihTplPCo0Id00XAYRLMANmtVfu0A2lNd46RWgrD3F8s6akByF9H8Jkv5T
+ 6IJw==; darn=nongnu.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796130506; x=1796735306; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1796130565; x=1796735365; darn=nongnu.org;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=lT0kQ10JT2gOQLUqmvCTTz41O3JGLsoQi54Fa4tAihA=;
- b=0gkNxwsQjzGbSmnmH7/xarAUePig7NLtx+KRdCOIOuuQhAzSAN07JWfC2KK2tZONFj
- T2tuRvIaPfSiAxRPKwB4ojkzG8DrSW3/aXs/7qcmHz+hXWnqUUUC2Yu7dnm3KITwqvZi
- WBglbe06mWsUAdB0oBRPAuwEJoLd0pXkEbg66Uu5W+JCQ7dWBHn6Vp72W0oc5khqc/fj
- j/aqjsEe2WHUry76F17uQS03vILNOa3BVjqGf0k1Nk5zzUzIbSCnqvcaphlueMznPECO
- OgObulLzLp+h+IlsFAwk27sGhK2YmXebdPWy6o0BSAbxCUhL67aLJdabDplJlqZZFVNH
- P8gA==
+ bh=Lv0uB6CVwpiSRQ8/J7CZycZ/HHfqkKhj7ckMU4bl6FE=;
+ b=HjdeAxrMM5kjnvorIOhcAhZ5TZbuhgY8hd0qihhRgfQVK0xWxIpCJNxNIfhMwwWE9v
+ R7CF9yG5DpdMqu/aB/Kiu1aRRuX+rXhBzYxqoXvZSvMAqLkGjmzK5cQZSWBb7JDDpL4E
+ xu5MW2gh78D1IMI30YsjpkLuJt30AVXw+1rRd5cyHj+r5HK2/s+55fitbk0eQYtfIPfI
+ DCPrFH2x30ROqEreTdpQD/vR+022BSnYQqZsCkvhTg9t/RoXt0+aB7B/I0Y1lXGYJzc4
+ BrYw9nxvSHoS59FC/o0tR0nF2z3pKbEgxF399WEIe32fMZFmy7wqnlWaNGjPZ01a/rDM
+ lvlg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796130506; x=1796735306;
+ d=1e100.net; s=20260707; t=1796130565; x=1796735365;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=lT0kQ10JT2gOQLUqmvCTTz41O3JGLsoQi54Fa4tAihA=;
- b=h6O563SRPPxUMgANRrkXnza/wwKlHDxIEBszaXjp/7J+H8mLmZu3u+9DQfo0OiYQ+v
- ekIvQIn5lHQiLtOZvP2zlNDVQ+QnRHGEPmJLYXzPpY6LcTLgyqpH/KeQEViQrwG06h3H
- RorW1ygrGKvRjq1So+bAVBxPURbQ0b7MU9+SxD0JhDDmG9f1R3i00AAEbQTL897iUWD0
- v60qlHitrUKlHTDoOxTqususmI2Np+qhhPLbMq2qZgJT+QqlEn23hDMarrxeQXa+suob
- GCjdRNTgOlOpdFAoT7WZVl1/1xnbqhDn5+rX+wqSA0m4EbE2CL/MxHwT0mFhyyX4kL/2
- 7M0Q==
-X-Gm-Message-State: APuU4Z92jKi94rROuHYUT4cWNRClysa/kHN1vA1+yA6TCXG3890eUUvE
- yGW3PQ5T5aF7L/8oSehb2odeVgkV9gHo99zglI+oVj5ZUoWIisj70DpgBG/a+Dw/2rBkI2E1Pcf
- w8WSPnUwx4zAU1EIazbTinqkhrMI5En8=
-X-Gm-Gg: AZFdTZc5yQvgO57iixRm4gd70WrNAc89YKAvaZq9/+GEZ1q31B50V33NaZ2U44jCpmR
- 6CrnDbFi303cciqDnm0EywPFdwlbKd2v5s7TN4sPc+4kzMcCIRkwS5yvqmnR79DLYjdR5WKTQoa
- eF/1unBq//2I27YMVHMwBT+S5H3z1Tvc5kBwUcL37ARAeeM2aMymXIoiBEso9IGKRUY42kbxcRD
- X2VHhkC3yHGrF8KI82YlocWEUtXTY8U/LSGrwAxVAXeqm6LKvvFWJVFjpAJhYPsUyg5gosgvWtP
- ThBg4A1c9TLbpLYu+hyex3chBkF3JfMHlu6Cr7mseqKPVKA+OvyRgYbVUXqbtcmXUo1ejYUob6u
- 3z2129W5QuBdcYFxreiMEyKe6Z5j22Vg6ti48+4lpufq4edrOxGz169IyrbseqXkSxN9q9bmSZf
- SIs5ohCrAlZUti
-X-Received: by 2002:a05:690e:1908:b0:67e:9212:9b8a with SMTP id
- 956f58d0204a3-67e9212aa9amr4681662d50.94.1796130505907; Tue, 01 Dec 2026
- 05:08:25 -0800 (PST)
+ bh=Lv0uB6CVwpiSRQ8/J7CZycZ/HHfqkKhj7ckMU4bl6FE=;
+ b=HBDMz2wo8EhbkgSGvwLjOm9lRBZX73xaTrbF+7gN6HtlE3R0y1dHB/4x88oKR9Wiun
+ fyNx1+qQEXnnhoB4KGYRCCIYwIU5e9oZIzbSq3JaJBegOo4X9pvwRWJqoisnGXQBEWad
+ xlT8RerfVWrgFFaHcz1dePkd6OG2vY0XjGhnD7ijDmRTiBAJseK4UPf8y0uf6i6aTfux
+ eC0Qxlx4iNXw4r2byXPTHssrUlNpGebZkbHs6AfKbAXz3YPi0CB5GLiA/gnMfKX9o8nX
+ PmMFKIkhbsJVktf21CjFS8LxvML4Lkja6eRDwTUK46ygdf/ljE6JmKNXHk8wqg4Xgcfd
+ xUmQ==
+X-Gm-Message-State: APuU4Z970vvovaIhCD/Ub/Fax2aSYNgSMpidhH0dOrx1bOwZM1xYhAe2
+ kRCqddZ266RGKDVnALY41uNgDbxyI8lTy3meaX6npjELGhib6sbAVy409sNgOciBdJh6dj4sQB6
+ aYogbGNTi4paZ3SjDqEAOg4uHrvSQ4TY=
+X-Gm-Gg: AZFdTZd4cPiWxgINLsfV0ZdjpmUOWRNlRgiF9Ai8j6ULQ0wNiqL8LJMp33woM1Q3yJd
+ BM6uiz7snSviyVtfN0l7bFfB3xqVdy2ZyJqDvEXnpZp16O7LN9vlgnoHslbr/6nrN0yXtX1vIRR
+ SF0qFLY/CSDuX3b22R3Ky8V3piJMGHg/ddbRE9X68nRBkT5+KCx+yQWc6j15zX1wsrXX0G4mM9f
+ gp/p6PCkj5XanyAqYqu+Ub0EaNa8IdIc4VTa0z9gfIiU/cw//FICsaQYyYfFeCWheBn9K9ex63H
+ TOKgnpfO9uyamd8AvmEfo8xjpKnA9BFY0ketJzslBg18V97p7MLyxuHtHEzBrlgJV645TU29eRX
+ VS4eE0JoPWN4z9RQqhALo1o/oOP/sm+NkxQWFXvjtR47iSwCcpzHO15W58epNy9k8uTY=
+X-Received: by 2002:a05:690e:168a:b0:67d:994d:391a with SMTP id
+ 956f58d0204a3-67df448b439mr17661927d50.95.1796130565187; Tue, 01 Dec 2026
+ 05:09:25 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261130-watchdog-resettable-v1-0-e6616b35ad64@gmail.com>
- <20261130-watchdog-resettable-v1-5-e6616b35ad64@gmail.com>
-In-Reply-To: <20261130-watchdog-resettable-v1-5-e6616b35ad64@gmail.com>
+References: <20261130-fsi-resettable-v1-0-199ff0ffb3d9@gmail.com>
+ <20261130-fsi-resettable-v1-1-199ff0ffb3d9@gmail.com>
+In-Reply-To: <20261130-fsi-resettable-v1-1-199ff0ffb3d9@gmail.com>
 From: Bin Meng <bmeng.cn@gmail.com>
-Date: Tue, 1 Dec 2026 21:08:15 +0800
-X-Gm-Features: Aa3M54r7alJlhKcG9HeJDcxeJpb8ZbYiNrU_pFb0z-PHg1AhzR5AEIsCaCEfvqk
-Message-ID: <CAEUhbmWo5nQ7M9nHHQrCAZX-Giw_SMmqw5LsFB5stsiqvequ9A@mail.gmail.com>
-Subject: Re: [PATCH 5/5] hw/watchdog/wdt_imx2: Convert to Resettable interface
+Date: Tue, 1 Dec 2026 21:09:14 +0800
+X-Gm-Features: Aa3M54qgc_14FfT_2P5MWOefxsmUYb8aqiPs8t4VNUhgkoaaLQ5HguSkdFzSR5c
+Message-ID: <CAEUhbmXdRf5uyM6jDuBrC2+Q0hNVG17u-_A-sSRUyeN8ZwbPMA@mail.gmail.com>
+Subject: Re: [PATCH 1/3] hw/fsi/fsi-master: Convert to Resettable interface
 To: =?UTF-8?Q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Cc: qemu-devel@nongnu.org
+Cc: qemu-devel@nongnu.org, Ninad Palsule <ninad@linux.ibm.com>, 
+ =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@kaod.org>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 Received-SPF: pass client-ip=2607:f8b0:4864:20::b135;
@@ -123,17 +123,17 @@ X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30, 2026 at 7:22=E2=80=AFPM Oscar Alejandro S=C3=A1nchez Lucero
+On Mon, Nov 30, 2026 at 7:30=E2=80=AFPM Oscar Alejandro S=C3=A1nchez Lucero
 <aleszlucero@gmail.com> wrote:
 >
 > Replace the deprecated device_class_set_legacy_reset() with the
 > Resettable interface by implementing the hold phase in
-> imx2_wdt_reset_hold().
+> fsi_master_reset_hold().
 >
 > Signed-off-by: Oscar Alejandro S=C3=A1nchez Lucero <aleszlucero@gmail.com=
 >
 > ---
->  hw/watchdog/wdt_imx2.c | 7 ++++---
+>  hw/fsi/fsi-master.c | 7 ++++---
 >  1 file changed, 4 insertions(+), 3 deletions(-)
 >
 
