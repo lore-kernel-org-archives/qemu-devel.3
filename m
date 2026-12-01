@@ -1,119 +1,67 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63FE6606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 11:31:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1870A606A320
+	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 11:31:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=TdBk+eXZ
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=OftOPOy8
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYM44-0004p7-2O; Tue, 01 Dec 2026 06:30:28 -0500
+	id 1xYM50-0005up-F3; Tue, 01 Dec 2026 06:31:26 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xYM3t-0004YF-0S
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 06:30:17 -0500
-Received: from mail-wm1-x336.google.com ([2a00:1450:4864:20::336])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xYM3n-0000MT-89
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 06:30:16 -0500
-Received: by mail-wm1-x336.google.com with SMTP id
- 5b1f17b1804b1-4a35ac4475dso82771715e9.2
- for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 03:30:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796124610; x=1796729410; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=36AaKjwnpTdPPDc6YyUzP1ooeT3Kfc3emEHE0paZdno=;
- b=TdBk+eXZxhBcCBoF45TUIOxwjhSyAp0yt7nQeicryFq+h51/z67NIh/haGOhjmCRpK
- wwxzl+l4NfAXVM7UZXYLinnEfjZz1nyeER0lNgZy+UUNCx56F6ldOPPNZSSsJR5QNBcT
- 4cpspE8x8faa0ItqE7D9gcaSh1VV5rA97JfHfq9EWV8yrBkVdtahNm+s0LAjzMnLnnuS
- XPt3AXhkDslqjoZZCtcElwMo98f6HlLK8yLYfl49ZL1yyoKoxw93OYdgtFdGman8yGvC
- aGS1o6B2eh8EMuCYYWwXwIuZE8GwgsjN964X4Dhqe+HW5DtJZn3tLsOm+CTPSDu9/Ffm
- qHjw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796124610; x=1796729410;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=36AaKjwnpTdPPDc6YyUzP1ooeT3Kfc3emEHE0paZdno=;
- b=goVTFWoIPKoTG168/nYESI4rr6c1YU7I48kdTuGDVGqefvpopBVVivT/1CaZmfM7/J
- rf8rL23qugihIObji4dqwTRzd9s/VNFPJptFm1CusEqoGJvIxO1Yk2WXdRpEkp5/YDCY
- /3mXcaP367VBNQUusk3/2Mbs1TrIP0iJgkRQ+g9KbRJqUvDpsd00nX7u5y6CJO537KGF
- X6hwC4WzS73dElejtFAxmkq+r18HuRnJsfkVJkjf0vp72Rd/By7JipS0GmGQKunkxT+K
- 6c/gxrz/ZMQHFBz7caKdZCJoQan/53yVl8ZfV/J+mV8d4Z+sRbuLs8PIomoZg7YLLSbZ
- HBlw==
-X-Gm-Message-State: APuU4Z9/MPIZIPsiPkk3S0xw0EqWgIH+msBkACvfZTZF+XkDxeav1ryd
- 6z9JfBDUMGzASWgu7LuHk++xFBUSZsbI8k3NqGM7MVESa0reSxlOIPbV6xmmPB5zuZA=
-X-Gm-Gg: AZFdTZcPEGck07PdFuPTjl7BbS7hglNp889Y3UM7ywAyPO9jKIErzPPj1Q8IxtZZ1Xp
- IieSba/m91m2+seeXiGWJ7tc7UembwE5/s8UYUAuea6lGQvZXIuzd3kikd5gVwYdSLHWiQedzI/
- ZmL7boAMqS0mK+NL904QL2yIky4I2AqrKA6SL/wFOu4PqbMRIXTPdO1VZNM/t3IiPBCv64pNTo3
- gLByEYUlC+nUwKXprD860aYg9s286tB0uUPMaMpWHZfwi1phkUhqobUEmryIF0wDV22BhKeoclc
- iDGGyKEo78lhmhfjpL9TcPeBd7nIYSt7NNF0+ExueEM+ILIKda/D8aC3/6odbtjGqtJd5e7+bqV
- 2Cpz6H1GAMbeTjn2FbYxY3zt0TLITH4tKPknwHxxN3BYsE4Wu3AQjSuNeLjZrdhH2mTgtHN/Awo
- A7PIcBQYE+GLW6/KlfCLcNmCGAmhhuUktPPzYWIafc5dHEmBuEacFSHa34tFudUUANwd9zHjXHB
- 5gId3P58gxbE7TZJgE9u72coILAkNBViWY1/oMY8rxImK/i0vJBO121hiol/1I+2MiiWPJ2/kNS
- bOYGW2s+tQ00++0MUIxbJ6+zW+bI
-X-Received: by 2002:a05:600c:c84:b0:4a8:9a2f:d27 with SMTP id
- 5b1f17b1804b1-4bb8881f47emr755582225e9.25.1796124609602; 
- Tue, 01 Dec 2026 03:30:09 -0800 (PST)
-Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bb853ca452sm957893795e9.15.2026.12.01.03.30.06
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 03:30:07 -0800 (PST)
-Received: from draig.lan (localhost [IPv6:::1])
- by draig.lan (Postfix) with ESMTP id EED695FA8F;
- Tue, 01 Dec 2026 11:30:05 +0000 (GMT)
-From: =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>
-To: qemu-devel@nongnu.org
-Cc: Aurelien Jarno <aurelien@aurel32.net>,
- =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>,
- Chinmay Rath <rathc@linux.ibm.com>, Helge Deller <deller@gmx.de>,
- Chao Liu <chao.liu@processmission.com>, Weiwei Li <liwei1518@gmail.com>,
- David Hildenbrand <david@kernel.org>,
- =?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>,
- LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- qemu-riscv@nongnu.org, qemu-s390x@nongnu.org,
- Brian Cain <brian.cain@oss.qualcomm.com>,
- Alistair Francis <alistair.francis@wdc.com>,
- Ilya Leoshkevich <iii@linux.ibm.com>,
- =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- Song Gao <17746591750@163.com>, Palmer Dabbelt <palmer@dabbelt.com>,
- qemu-arm@nongnu.org, Stafford Horne <shorne@gmail.com>,
- Peter Maydell <peter.maydell@linaro.org>,
- Yoshinori Sato <yoshinori.sato@nifty.com>, qemu-ppc@nongnu.org,
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
- Bibo Mao <maobibo@loongson.cn>, Xianglai Li <lixianglai@loongson.cn>,
- Laurent Vivier <laurent@vivier.eu>, Jiaxun Yang <jiaxun.yang@flygoat.com>,
- Richard Henderson <richard.henderson@linaro.org>,
- Harsh Prateek Bora <harshpb@linux.ibm.com>,
- =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
- Nicholas Piggin <npiggin@gmail.com>, Aleksandar Rikalo <arikalo@gmail.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Glenn Miles <milesg@linux.ibm.com>
-Subject: [PATCH v2 4/6] fpu/softfloat: gate hardfloat on working fmaf
-Date: Tue,  1 Dec 2026 11:30:02 +0000
-Message-ID: <20261201113005.394788-5-alex.bennee@linaro.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261201113005.394788-1-alex.bennee@linaro.org>
-References: <20261201113005.394788-1-alex.bennee@linaro.org>
+ (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
+ id 1xYM4Z-0005Bi-MN; Tue, 01 Dec 2026 06:31:00 -0500
+Received: from canpmsgout12.his.huawei.com ([113.46.200.227])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
+ id 1xYM4V-0000V0-G1; Tue, 01 Dec 2026 06:30:59 -0500
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+ c=relaxed/relaxed; q=dns/txt; h=From;
+ bh=DOx93/BOHghBj7xM/EUWGUzI9HPSPeETFOj5FRhzN0M=;
+ b=OftOPOy8TUlbysReVZFNXbTvxoqxOSEduFPzxCnVoZ7ADQwMHGtkiUKBHgq2qxhHXUd90EWJ2
+ u6OudnBEiW4RhErC2pEYW/Eh3GO7fOs1/2eXjC8zV8VE0X6qgO/clqGpyz1p0GwT3Z6zU20Hio2
+ 4xdhK9fY5feoPGaR6kF8RK0=
+Received: from mail.maildlp.com (unknown [172.19.163.127])
+ by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jdzFf670cznTbg;
+ Tue,  1 Dec 2026 19:29:58 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+ by mail.maildlp.com (Postfix) with ESMTPS id 59C3B40561;
+ Tue,  1 Dec 2026 19:30:44 +0800 (CST)
+Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 1 Dec
+ 2026 19:30:43 +0800
+Message-ID: <647d6c33-6fa7-428e-9728-ef9cd8c95f95@huawei.com>
+Date: Tue, 1 Dec 2026 19:30:42 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 09/37] hw/arm/mpam: Handle MPAMCFG_PART_SEL selection
+To: Jonathan Cameron <jic23@kernel.org>, Jinjie Ruan <2118537295@qq.com>
+CC: <anisinha@redhat.com>, <armbru@redhat.com>, <eblake@redhat.com>,
+ <imammedo@redhat.com>, <michael.roth@amd.com>, <mst@redhat.com>,
+ <pbonzini@redhat.com>, <peter.maydell@linaro.org>, <qemu-devel@nongnu.org>,
+ <qemu-arm@nongnu.org>
+References: <20261016094733.1898485-1-2118537295@qq.com>
+ <tencent_841229DA998C63C495D7B4DB092844DA5B07@qq.com>
+ <20261103011449.4ea8d138@jic23-hlaptop>
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+In-Reply-To: <20261103011449.4ea8d138@jic23-hlaptop>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::336;
- envelope-from=alex.bennee@linaro.org; helo=mail-wm1-x336.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
+Received-SPF: pass client-ip=113.46.200.227;
+ envelope-from=ruanjinjie@huawei.com; helo=canpmsgout12.his.huawei.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -125,46 +73,104 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-23.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-We already had a test against fma to catch broken glibc's but
-apparently there are mingw64 cases that are broken for fmaf on
-Windows. Add a test to softfloat_init so we can disable if we detect
-the brokenness.
 
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/5023
-Reviewed-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-Signed-off-by: Alex Bennée <alex.bennee@linaro.org>
----
- fpu/softfloat.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
 
-diff --git a/fpu/softfloat.c b/fpu/softfloat.c
-index bc244a44ffb..4531de5e6cf 100644
---- a/fpu/softfloat.c
-+++ b/fpu/softfloat.c
-@@ -5161,4 +5161,14 @@ static void __attribute__((constructor)) softfloat_init(void)
-     if (ur.s != 0x0020000000000001ULL) {
-         force_soft_fma = true;
-     }
-+
-+    /*
-+     * Test that the host's fmaf is not obviously broken. For example,
-+     * mingw-w64 can perform an incorrect fmaf on certain hosts; see
-+     *   https://gitlab.com/qemu-project/qemu/-/issues/5023
-+     *   https://sourceforge.net/p/mingw-w64/bugs/848/
-+     */
-+    if (fmaf(FLT_MAX, 2.0f, -FLT_MAX) != FLT_MAX) {
-+        force_soft_fma = true;
-+    }
- }
--- 
-2.47.3
+在 2026/11/3 9:15, Jonathan Cameron 写道:
+> On Fri, 16 Oct 2026 17:47:03 +0800
+> Jinjie Ruan <2118537295@qq.com> wrote:
+> 
+>> From: Jinjie Ruan <ruanjinjie@huawei.com>
+>>
+>> Add read/write handling for the MPAMCFG_PART_SEL selector: the
+>> RIS field switches the per-RIS register bank (rejecting RIS
+>> values beyond num-ris, and nonzero RIS on an MSC without RIS
+>> support), and PARTID_SEL/INTERNAL record the selected partition
+>> for the configuration registers.  Writes are stored per RIS so
+>> the selector reads back as written.
+> 
+> For all these patches, the commit message wrap seems a touch short.
+> Probably wrap at 75ish.
+> 
+> Otherwise a suggestion inline.
+> 
+> With that
+> Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+> 
+> 
+>>
+>> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+>> ---
+>>  hw/arm/mpam.c | 32 ++++++++++++++++++++++++++++++++
+>>  1 file changed, 32 insertions(+)
+>>
+>> diff --git a/hw/arm/mpam.c b/hw/arm/mpam.c
+>> index 17ca286..c21a737 100644
+>> --- a/hw/arm/mpam.c
+>> +++ b/hw/arm/mpam.c
+>> @@ -329,6 +329,8 @@ static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset,
+>>          return mpamf->csumon_idr;
+>>      case A_MPAMF_MBWUMON_IDR:
+>>          return mpamf->mbwumon_idr;
+>> +    case A_MPAMF_CFG_PART_SEL:
+>> +        return mpamf->cfg_part_sel;
+>>      default:
+>>          qemu_log_mask(LOG_UNIMP,
+>>                        "MPAM: Unexpected read of %lx\n", offset);
+>> @@ -339,7 +341,37 @@ static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset,
+>>  static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
+>>                                 unsigned size)
+>>  {
+>> +    MPAMMSCState *s = MPAM_MSC_DEVICE(opaque);
+>> +    /* Update in the ris setting path */
+>> +    Mpamf *mpamf = &s->mpamf[s->ris];
+>> +
+>>      switch (offset) {
+>> +    case A_MPAMF_CFG_PART_SEL:
+>> +        if (value & ~MPAMF_CFG_PART_SEL_WRITE_MASK) {
+>> +            qemu_log_mask(LOG_UNIMP,
+>> +                          "MPAM: Unexpected write to CFG_PART_SEL Mask=%x Value=%lx\n",
+>> +                          MPAMF_CFG_PART_SEL_WRITE_MASK, value);
+>> +        }
+>> +        /* Field matches for all RIS */
+>> +        if (!FIELD_EX64(mpamf->idr, MPAMF_IDR, HAS_RIS) &&
+>> +            FIELD_EX32(value, MPAMF_CFG_PART_SEL, RIS) != 0) {
+>> +            qemu_log_mask(LOG_UNIMP,
+>> +                          "MPAM: Unexpected write of non 0 RIS on MSC with !HAS_RIS\n");
+>> +            return;
+>> +        }
+>> +        if (FIELD_EX32(value, MPAMF_CFG_PART_SEL, RIS) >= s->num_ris) {
+>> +            qemu_log_mask(LOG_GUEST_ERROR,
+>> +                          "MPAM: RIS %d out of range (num-ris %d)\n",
+>> +                          FIELD_EX32(value, MPAMF_CFG_PART_SEL, RIS),
+>> +                          s->num_ris);
+>> +            return;
+>> +        }
+>> +        s->ris = FIELD_EX32(value, MPAMF_CFG_PART_SEL, RIS);
+> It seems like this is reused a fair bit above.  Perhaps put it in a
+> local variable.
+>       ris = FIELD_EX32(value, MPAMF_CFG_PART_SEL, RIS);
+> and then here
+>       s->ris = ris;
+
+OK, that will more clearer.
+
+> 
+>> +        s->part_sel = FIELD_EX32(value, MPAMF_CFG_PART_SEL, PARTID_SEL);
+>> +        s->internal_part_sel = FIELD_EX32(value, MPAMF_CFG_PART_SEL, INTERNAL);
+>> +        mpamf = &s->mpamf[s->ris];
+>> +        mpamf->cfg_part_sel = value;
+>> +        return;
+>>      default:
+>>          qemu_log_mask(LOG_UNIMP,
+>>                        "MPAM: Write to unexpected register Addr %lx Value=%lx\n",
+> 
 
 
