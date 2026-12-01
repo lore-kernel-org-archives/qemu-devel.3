@@ -1,57 +1,56 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B437606A32A
-	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 10:53:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21D8E606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 10:53:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bXcrsd5V
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Z160bh3b
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYLTm-0001Iw-PS; Tue, 01 Dec 2026 05:52:58 -0500
+	id 1xYLUD-0001ci-Jz; Tue, 01 Dec 2026 05:53:25 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xYLTU-0001FB-P6
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 05:52:44 -0500
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xYLTf-0001IP-KY
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 05:52:51 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xYLTP-0006Ws-OU
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 05:52:38 -0500
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xYLTe-0006YF-1D
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 05:52:51 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796122355;
+ s=mimecast20190719; t=1796122370;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=d/MrZUb08RZuCnkqw522rz9sOc055SosneU6SnLaKL0=;
- b=bXcrsd5Vl4U7r34cGgUKBcQjbq+31p898xNTT4FeRwOySlZDXFjZSv3+e4ZPcRN3cWSxpx
- RuCO5FQTs4d7Oji8VMysEgHShBWQWJ+mCTwVf4VgvmkRpjvMd6cAw2DgK+nkZRCtDbjBxf
- 3CB+yl5dHhuHxKIfsilVuz6pmf4U9S8=
+ bh=B62qg5sdZcalZOOCfjXrWkllLS8t62zSugzPeYqz4sQ=;
+ b=Z160bh3bXDjHDgjPW73NfN9K+e0LkjluCizkuJXUVrvIVcfvHUEXPO2l4CrhFTKG3rfGk/
+ zcMVmw3hoiaVeHliA2wa/2xOL/yYqTktDsJmwdvVKCO/7Cp7lDDki/UxqnS2tZi7pr3zMA
+ w0rE5Ph8DTSlQrBr+p1xVZP1j/fwQx0=
 Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-614-V5goxXTvNdCFHVTzNkFJkg-1; Tue,
- 1 Dec 2026 10:52:31 +0000
-X-MC-Unique: V5goxXTvNdCFHVTzNkFJkg-1
-X-Mimecast-MFC-AGG-ID: V5goxXTvNdCFHVTzNkFJkg_1796122350
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-692-o4X_g9d6MECvVQI4KI7llw-1; Tue,
+ 1 Dec 2026 10:52:40 +0000
+X-MC-Unique: o4X_g9d6MECvVQI4KI7llw-1
+X-Mimecast-MFC-AGG-ID: o4X_g9d6MECvVQI4KI7llw_1796122359
 Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com
  (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
  by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 6703E180250E
- for <qemu-devel@nongnu.org>; Tue,  1 Dec 2026 10:52:30 +0000 (UTC)
+ id 490D21802506; Tue,  1 Dec 2026 10:52:39 +0000 (UTC)
 Received: from circe.redhat.com (unknown [10.44.48.27])
  by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id C7AE730002E8; Tue,  1 Dec 2026 10:52:28 +0000 (UTC)
+ id 1543030002E9; Tue,  1 Dec 2026 10:52:37 +0000 (UTC)
 From: =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@redhat.com>
 To: qemu-devel@nongnu.org
 Cc: =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@redhat.com>,
- Anthony Harivel <aharivel@redhat.com>, Peter Xu <peterx@redhat.com>
-Subject: [PULL 1/7] qemu-vmsr-helper: Actually drop privileges
-Date: Tue,  1 Dec 2026 11:52:18 +0100
-Message-ID: <20261201105224.175168-2-clg@redhat.com>
+ =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
+Subject: [PULL 6/7] vfio/pci: Fix crash when BAR has zero size
+Date: Tue,  1 Dec 2026 11:52:23 +0100
+Message-ID: <20261201105224.175168-7-clg@redhat.com>
 In-Reply-To: <20261201105224.175168-1-clg@redhat.com>
 References: <20261201105224.175168-1-clg@redhat.com>
 X-Archived-By: <archiver.kernel.org>
@@ -79,59 +78,48 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The uid and gid parsed from -u/--user and -g/--group are never used.
-clang 23 reports them as -Wunused-but-set-global:
+When the host kernel fails to assign a BAR (broken BIOS "Above 4G
+Decoding" or ReBAR configuration), the VFIO kernel interface reports
+a zero size. In that case, vfio_region_setup() skips allocating
+region->mem, leaving it NULL.
 
-../tools/i386/qemu-vmsr-helper.c:59:12: error: variable 'uid' set but not used [-Werror,-Wunused-but-set-global]
-   59 | static int uid = -1;
-      |            ^
-../tools/i386/qemu-vmsr-helper.c:60:12: error: variable 'gid' set but not used [-Werror,-Wunused-but-set-global]
-   60 | static int gid = -1;
-      |            ^
-2 errors generated.
+Then, vfio_bar_quirk_setup() calls the BAR quirk probes and passes
+a NULL region->mem pointer to memory_region_add_subregion_overlap(),
+causing a segfault in memory_region_update_container_subregions().
 
-The warning hides a real bug: drop_privileges() never calls
-capng_apply() and never switches to the requested user. Call
-capng_change_id() before capng_apply() so CAP_SYS_RAWIO survives the
-uid change.
+Skip quirk setup in vfio_realize() for zero size regions.
 
-Fixes: 84369d762127 ("tools: build qemu-vmsr-helper")
-Cc: Anthony Harivel <aharivel@redhat.com>
-Reviewed-by: Peter Xu <peterx@redhat.com>
-Link: https://lore.kernel.org/qemu-devel/20261130125615.728947-2-clg@redhat.com
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/2732
+Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+Link: https://lore.kernel.org/qemu-devel/20261109121401.973836-1-clg@redhat.com
 Signed-off-by: Cédric Le Goater <clg@redhat.com>
 ---
- tools/i386/qemu-vmsr-helper.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ hw/vfio/pci.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/tools/i386/qemu-vmsr-helper.c b/tools/i386/qemu-vmsr-helper.c
-index f12fd3c3e816..7b65387f9938 100644
---- a/tools/i386/qemu-vmsr-helper.c
-+++ b/tools/i386/qemu-vmsr-helper.c
-@@ -323,6 +323,16 @@ static int drop_privileges(void)
-         return -1;
+diff --git a/hw/vfio/pci.c b/hw/vfio/pci.c
+index 960786607779..cb7cc011fcca 100644
+--- a/hw/vfio/pci.c
++++ b/hw/vfio/pci.c
+@@ -3658,7 +3658,9 @@ static void vfio_pci_realize(PCIDevice *pdev, Error **errp)
      }
  
-+    if (uid != -1 || gid != -1) {
-+        if (capng_change_id(uid, gid, CAPNG_DROP_SUPP_GRP) < 0) {
-+            return -1;
+     for (i = 0; i < PCI_ROM_SLOT; i++) {
+-        vfio_bar_quirk_setup(vdev, i);
++        if (vdev->bars[i].size) {
++            vfio_bar_quirk_setup(vdev, i);
 +        }
-+    }
-+
-+    if (capng_apply(CAPNG_SELECT_BOTH) != 0) {
-+        return -1;
-+    }
-+
-     return 0;
- }
- #endif
+     }
+ 
+     if (!vfio_pci_interrupt_setup(vdev, errp)) {
 -- 
 2.56.1
 
