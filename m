@@ -1,85 +1,86 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26ABB606A32F
-	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 09:30:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 301F0606A330
+	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 09:30:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s90Dm+Zz
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wnEb0DgH
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYKBM-0006BY-1u; Tue, 01 Dec 2026 04:29:52 -0500
+	id 1xYKBZ-0006F7-NK; Tue, 01 Dec 2026 04:30:05 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <w1355457260@gmail.com>)
- id 1xYKBK-0006B2-Mt
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 04:29:50 -0500
-Received: from mail-pj2-x04.google.com ([2607:f8b0:4864:39::4])
+ id 1xYKBX-0006Db-KK
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 04:30:03 -0500
+Received: from mail-pj2-x06.google.com ([2607:f8b0:4864:39::6])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <w1355457260@gmail.com>)
- id 1xYKBJ-0000Ak-40
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 04:29:50 -0500
-Received: by mail-pj2-x04.google.com with SMTP id
- d9443c01a7336-2f14dd53363so6843855ad.1
- for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 01:29:48 -0800 (PST)
+ id 1xYKBV-0000Cp-VV
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 04:30:03 -0500
+Received: by mail-pj2-x06.google.com with SMTP id
+ 98e67ed59e1d1-3b497279c25so4111880a91.0
+ for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 01:30:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796117387; x=1796722187; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1796117400; x=1796722200; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=YGQ21iFO01CpIV+LyPen2+OTIxiPhZghq1Rut8xmwXc=;
- b=s90Dm+Zzh4ftOTuiNGDCNMTDm4/0fOA6SArkGvmDOzLsDPyRSRiKCozNrbKvC8c7qk
- 2/tjWK0VsYWwE3qotqVaezC50GKIi0RMvVC0rHvWu6BWRD5SXXNRmdxsbT9fjhNye4As
- OB4/sGKc8GqSj7yv6HGyvk002sZN2aPGXDEK4NoFJrcaKdan03NYYyksCYOqSrKXga7B
- ROtqvBZX9I7UKtN+FMMN8s09ujkD/Pw2wNbuEtACJ1B8zdORXpFjkuxtQwt9Ts41Aq5s
- ilkMN/R2+IXCWEHac3BqwgW//lolQuYZA13zegYF0aEsEydUU2Fr2VVFGYqZQFauZtWA
- I4Og==
+ bh=m2bseeO4JXOEVGedATshVjF67tRXetvq3rLk1DdL97w=;
+ b=wnEb0DgHP3sssWTOhSiK8F3RqpctzzjkvNE1RCFsk5oylOKvYICoUC6qhhDFa4dUkA
+ vCAnnSBfuQVzjxQtDhQocIqFl8wDYMI1HJJy7kms8ROYXlYwlu4XVeozchCv1AbcjlG1
+ TG4uM6lNcfynkoW+2PdjuAgnzJ/QdGv7evZXQ+jdeAIaYt8kR6HOQ6QUnZLmR00RK3w6
+ eG0iXD7SAMyam+wPXlmoSBa9qOqo9hEo2Ue1KA+yLOY8cFePaQe+ZO4eXFEEg8G6EJTO
+ Bu0zBxLn9PLs0EJc8g3d/r9KsH4D/1ApkK5NurIN/8l5gwDNs81cwAnNRwvAlvnSaqCq
+ AX+Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796117387; x=1796722187;
+ d=1e100.net; s=20260707; t=1796117400; x=1796722200;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=YGQ21iFO01CpIV+LyPen2+OTIxiPhZghq1Rut8xmwXc=;
- b=ebmKfsJtcVSHvfuUG8Ze23Hsr3hpZGCSeAAtFexH0N/Lw0+Ye6gfprBI6Mh+S0CO+w
- sGdMeGE3tZPjza2oj4NJmSG6DChYfnsSEGJEgTASF8+zGrSOCASZeY+Lab6sGPmVa7zn
- TRtb65y7VMg/yg4If8GATnbinRxeDxxj3bMDqAxG1oRu3u7820R/Lxug2wTwaOi0WvWv
- mFrYBq9l6SOSlTqX/RZVF+B9Pq5jsG/sEA1OLuvSk1yquauJZbKKxfjiqFZrCujvIive
- ODj7JBC4lRmmNhLSbaKIW8DI+7Vddv29Wr1Ylw1bzMMauMSsFJePiqUeqK0W/vWDaBf4
- +Imw==
-X-Gm-Message-State: APuU4Z9G2mO2pqm4F5QlHmsTm11EOHA61q2daH6MEWc3Ge9OZmu8Z4ev
- O1Eto9T1AJnPqwYZYb66rFHFLcey9brhHEDjuyfA1g2J17NT12hNKE/C
-X-Gm-Gg: AZFdTZePuPSI1MLKDQO+/Op49RYdvxIMxUd+BuUBUlQ+ioUe9fHngidOwilLjPS63u9
- ZVl3lqUO8sls4d6/eht3drxIBbBCam8aq5p+i8ExeQF22Lv+r/5TCFtE37+vV5sfe8WB4fkGM5T
- sp3YeQ/hqIjEgkr/q7TMKrr0gJZ7NnVOp2ZzBnevcHLwG1k7lL+UNa/8g6brcHDV3cTziwDw0R/
- LROVRLr2P6zTI8hr/c+f+WUixsGPJMbZqXKettUE8S1KVv+bDQZ+m27hk9IhnU7A1x2V6lmE3ex
- RMndK4S/bDUwspCXfL3+xjzhRI4oBPDSmxxKrnO2Cy5A9T9vajNyt/X+nyD69mqMk7vyUc5vzAR
- Y74zU9xUZka7L9yoacQCUApyZMliED+AWfuOf+2X0ZMwPe0PzUTBS5Ccq5i+i5UB0oyakV2NWI8
- QyHikFj160s7dx361Yo2M38H5i8dpC4n++AKnmOfgZr6W6AF5td2mxDjrgNQ83lBW9PPo+5CDZ/
- zJ2yuuFqo3IPzBQ44s+LisLlH2k1Sn4nUfNF1B9dYAI/I1tvThcMTFwZM4O+ZeNhR3xz8szGIyL
- MzRfo7KXQ0HvEMf/Ef8zUOaJcw==
-X-Received: by 2002:a17:90a:e7d0:b0:3ab:e588:c275 with SMTP id
- 98e67ed59e1d1-3b41c8d4881mr33315166a91.20.1796117387035; 
- Tue, 01 Dec 2026 01:29:47 -0800 (PST)
+ bh=m2bseeO4JXOEVGedATshVjF67tRXetvq3rLk1DdL97w=;
+ b=etgEAy5X+EIZjwAuVTa6qAzCanA+YoQOkPrK8SicdXNNhqtPdUAhQhfLCQsbVW76A5
+ bZHxNdwGhCDN3rdx0R9pCvmcosjBd8BmnM0DfkEB3mAR5GotG2gzUy95XXb3TAOUrJQM
+ WiaXJKQfCVKYIbMOaEHIIq0hHhazzCdVHq89rILUZZZZbK0Z5EDV4SV2B0dGzBbypBbV
+ 1dj0KX12KtPjo4gvgcA07pgaAyMmwRmvTUhXD0qF2HEH8VAL/OOYk4EaBAGrDA2EXmkZ
+ G8y6iy/3ucS1etbGaKY6XcrICKjgzTrrAVmYURrJn3KSN/AY4uD7Y9GyBNqagRYjNYQx
+ 3scQ==
+X-Gm-Message-State: APuU4Z+zPcAu4tmr/FLAZ4oCFBXp1wfT1Bw+s+IujlkXkCDwwykUBidA
+ zXmuqa1U6ZXxqrIJfAT6C/rLtvlMOMDttmR00cFZWfO8W/MurVswHhpK
+X-Gm-Gg: AZFdTZd0TR4aM16KZP7z97EHkI2fsw1shG2a214Bv4084VilV76wGO0vIdZZAF3yLgy
+ R94kD5oNqLnWW06X5ZXPczAMftPE+O1f7SbCtlWWZAJWuvV1eWwotdOks5DBElrYxuwZVcZbcRp
+ AbN9VJFRKM9t/9dJThSW+wA9DHVjrzDKNDsSjja8bty9RTEtrx9HscuMw6jlZwNhQQUyoeTRAim
+ jPnnBrB5TVWKTSC2h7j/HviQtBflEMd6dQNQNIpv//mmIITw9J/sVY6l2/kMCU0rwhpYwAGu40v
+ kTRnQLnj2qKpQ7czv0ZoonPDOrqRFETVvo/jVSrG7Z6GHDZ/3jrTMbwWMxoHQ9c7KbK0QECS5Ir
+ 5ge3JrcJJeB5P0+Bbt5c8C3Q8epYrgtVZSf2xDJGTz5GoWbWM0t4H2uyDiqWIT+K6XdVD2IYAz7
+ hjaAvTsa3JwPMPez4BtN0Hyv0SLsi+8+rxC0Fn2AGYvPMdRtp9QacQSm9IR9C57tgGmobcAZMZk
+ 8fRtpdNwN9CG59/fHD2oXD3C7olt04sXSbDKdTY5lD/CyfXxs9V4jyFKlQxGWEAwtdla+mnTysf
+ Qgk0ygZe4B+jH7GsZLAzjFgBdQ==
+X-Received: by 2002:a17:90b:2e47:b0:3b4:1884:9846 with SMTP id
+ 98e67ed59e1d1-3b41c7e0d55mr33405868a91.6.1796117400417; 
+ Tue, 01 Dec 2026 01:30:00 -0800 (PST)
 Received: from nixos ([2409:8a28:ae4:7f20:f19c:719b:b7de:b33a])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b4b3c71192sm41348996a91.5.2026.12.01.01.29.44
+ 98e67ed59e1d1-3b41abb1b66sm58745119a91.1.2026.12.01.01.29.57
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 01:29:46 -0800 (PST)
+ Tue, 01 Dec 2026 01:29:59 -0800 (PST)
 From: Zixin Wang <w1355457260@gmail.com>
 To: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
 Cc: qemu-devel@nongnu.org,
 	qemu-riscv@nongnu.org
-Subject: Re: [PATCH v2 0/9] Add Spacemit K3 Machine
-Date: Tue,  1 Dec 2026 09:29:31 +0000
-Message-ID: <20261201092931.806171-1-w1355457260@gmail.com>
+Subject: Re: [PATCH v2 7/9] hw/riscv/spacemit-k3: SMP support for Spacemit K3
+ machine
+Date: Tue,  1 Dec 2026 09:29:47 +0000
+Message-ID: <20261201092947.806339-1-w1355457260@gmail.com>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261129-spacemit_k3-v2-0-462c078463e9@oss.tenstorrent.com>
-References: <20261129-spacemit_k3-v2-0-462c078463e9@oss.tenstorrent.com>
+In-Reply-To: <20261129-spacemit_k3-v2-7-462c078463e9@oss.tenstorrent.com>
+References: <20261129-spacemit_k3-v2-7-462c078463e9@oss.tenstorrent.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:39::4;
- envelope-from=w1355457260@gmail.com; helo=mail-pj2-x04.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:39::6;
+ envelope-from=w1355457260@gmail.com; helo=mail-pj2-x06.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -99,55 +100,37 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Hi Anirudh,
 
-I tested v2 (base 8f66cb7904) on x86_64 with TCG.
+While adding an address-map qtest I found that reading the M-IMSIC
+window crashes QEMU:
 
-All four functional tests pass:
+  $ printf 'readl 0xf1000000\n' | qemu-system-riscv64 -qtest stdio \
+        -M spacemit-k3 -bios none -display none -nodefaults -accel qtest
+  ...
+  Segmentation fault (exit 139)
 
-  ok 1 test_spacemit_k3.SpacemitK3Machine.test_spacemit_k3_nor_linux
-  ok 2 test_spacemit_k3.SpacemitK3Machine.test_spacemit_k3_nor_ufs
-  ok 3 test_spacemit_k3.SpacemitK3Machine.test_spacemit_k3_sd_linux
-  ok 4 test_spacemit_k3.SpacemitK3Machine.test_spacemit_k3_sd_ufs
+  #0  0x0000000000000000
+  #1  memory_region_read_with_attrs_accessor (mr=..., addr=0, ...)
+      at ../system/memory.c:464
 
-The Linux boots reach "smp: Brought up 1 node, 8 CPUs" and the shell
-through SPL -> OpenSBI -> U-Boot, and both UFS cases list hello.txt with
-"scsi scan" and "ext4ls scsi 0:1 /".
+This patch maps the APMU mimsic_overlay over the whole 64 KiB M-IMSIC
+window with priority 2, but the overlay's MemoryRegionOps (added in 4/9)
+only implements .write, so the memory core calls a NULL read callback for
+any access in 0xf1000000-0xf100ffff. This is the same memory-core path a
+guest MMIO load takes under TCG; the firmware in the current boot flow
+just does not happen to read that window.
 
-I also adapted the qtest from my model to your machine; all five tests
-pass:
-
-  ok 1 /riscv64/spacemit-k3/topology
-  ok 2 /riscv64/spacemit-k3/address-map
-  ok 3 /riscv64/spacemit-k3/timer-sstc
-  ok 4 /riscv64/spacemit-k3/imsic-routing
-  ok 5 /riscv64/spacemit-k3/uart-aplic-imsic
-
-They cover the 8-hart topology and QOM paths, the SRAM/DRAM/APLIC/
-IMSIC/UART address map, the ACLINT timebase and stimecmp, IMSIC routing
-between harts, and the UART0 -> APLIC -> IMSIC path. mip.SEIP and the
-MENVCFG.STCE interrupt checks are not testable under -accel qtest because
-it does not run the TCG timer setup or the riscv_cpu_set_irq() mip
-update.
-
-As a regression check I also ran the other riscv64 qtests (riscv-csr,
-iommu-riscv, milkv-duo, k230-ddr/wdt/gsdma/decomp-gzip); all 33 tests
-pass.
-
-One crash found by the address-map test: reads of the M-IMSIC window
-dereference a NULL MemoryRegionOps.read. I sent the details as a reply
-to 7/9.
-
-For the series:
-Tested-by: Zixin Wang <w1355457260@gmail.com>
+Adding a .read callback fixes it, either forwarding to
+s->mimsic_regions[hart] with memory_region_dispatch_read(), or returning
+0 like the IMSIC MSI page does.
 
 Thanks,
 Zixin
