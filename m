@@ -1,72 +1,74 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FC80606A322
-	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 14:19:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DA8F606A686
+	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 14:19:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dBpY6MgJ
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=f2EPsm6d
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYOhi-00023g-P3; Tue, 01 Dec 2026 09:19:34 -0500
+	id 1xYOhC-0001KD-6v; Tue, 01 Dec 2026 09:19:02 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <kwolf@redhat.com>) id 1xYOhg-000204-CC
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 09:19:32 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ (Exim 4.90_1) (envelope-from <kwolf@redhat.com>) id 1xYOgz-000186-BY
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 09:18:53 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <kwolf@redhat.com>) id 1xYOhY-0004RM-UG
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 09:19:32 -0500
+ (Exim 4.90_1) (envelope-from <kwolf@redhat.com>) id 1xYOgw-0002hP-VV
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 09:18:48 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796134767;
+ s=mimecast20190719; t=1796134726;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=umETMK/KYkzZhef8D1R/idbyQQZlDMICQm4xJamI/O4=;
- b=dBpY6MgJcIZxYoMINu/jxr88lp30K3aREE63DhcgUD0IIWT83TW7u+xsJIWzuTIRJVKbDX
- Sy+cyo5VcHTZccJ70T837wRAVy3UyMcRNcTe5R0PWVJkhi30NV4zt4Gm0l7WWGVA23yKOi
- k6eL4N2msz70cEK8RW+miFtFShTHVbo=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ bh=81RY8t0poQHkhCsKFt0oS3w6G++WIG2iuVt3wXsjvJg=;
+ b=f2EPsm6d6zDrQJN4Ki1+p3h02pbQ2Ihtnz+K/LoGHmCzJmi1JyKuw8x90JemwyGOPHosnA
+ 1K1hsM7H/E/smwitORS1UK51uTnDdaJTmawzeFuLGWM4Ge2xRltmTTtgXdty6RCJYVDZnl
+ n4RZ4hQrhDW0J5F486CEO09RiLwfEDg=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-645-O2tApZR1Pfiir70jTRGuRA-1; Tue,
- 1 Dec 2026 14:18:53 +0000
-X-MC-Unique: O2tApZR1Pfiir70jTRGuRA-1
-X-Mimecast-MFC-AGG-ID: O2tApZR1Pfiir70jTRGuRA_1796134719
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-606-H7442ElcO_SS5CArgyq38g-1; Tue,
+ 1 Dec 2026 14:18:41 +0000
+X-MC-Unique: H7442ElcO_SS5CArgyq38g-1
+X-Mimecast-MFC-AGG-ID: H7442ElcO_SS5CArgyq38g_1796134720
 Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com
  (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 8D3C9180A202; Tue,  1 Dec 2026 14:18:35 +0000 (UTC)
+ by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id CC7E01944DFB; Tue,  1 Dec 2026 14:18:40 +0000 (UTC)
 Received: from merkur.fritz.box (unknown [10.44.32.40])
  by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 34AC618011D8; Tue,  1 Dec 2026 14:18:33 +0000 (UTC)
+ id 7B80C18011F1; Tue,  1 Dec 2026 14:18:39 +0000 (UTC)
 From: Kevin Wolf <kwolf@redhat.com>
 To: qemu-block@nongnu.org
 Cc: kwolf@redhat.com,
 	richard.henderson@linaro.org,
 	qemu-devel@nongnu.org
-Subject: [PULL 3/6] block: Restore fast path for non-serialising requests
-Date: Tue,  1 Dec 2026 15:18:23 +0100
-Message-ID: <20261201141826.295840-4-kwolf@redhat.com>
+Subject: [PULL 6/6] tests/qemu-iotests: cover the dmg LZFSE truncated-decode
+ fix
+Date: Tue,  1 Dec 2026 15:18:26 +0100
+Message-ID: <20261201141826.295840-7-kwolf@redhat.com>
 In-Reply-To: <20261201141826.295840-1-kwolf@redhat.com>
 References: <20261201141826.295840-1-kwolf@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=kwolf@redhat.com;
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=kwolf@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+X-Spam_score_int: 5
+X-Spam_score: 0.5
+X-Spam_bar: /
+X-Spam_report: (0.5 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -85,46 +87,185 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Commit 0bd5a1b3d60c added a bdrv_wait_serialising_requests_locked() call
-without the fast path for bs->serialising_in_flight == 0, which was
-present in the bdrv_wait_serialising_requests() it replaced (removed in
-cf4f672c11d6). This causes performance regressions when there are no
-serialising requests in flight: Instead of just comparing the counter,
-this now has to iterate through the whole list of tracked requests.
+From: Julio Faracco <jcfaracco@gmail.com>
 
-Add the fast path back in bdrv_wait_serialising_requests_locked().
+Add a regression test for the LZFSE truncated-decode heap disclosure.
+It builds a minimal DMG (koly trailer, plist, BLKX block, LZFSE data
+fork) whose chunk declares two sectors of output while its LZFSE stream
+only decodes to one, and checks that reading the chunk now fails with an
+Input/output error instead of leaking stale heap bytes.
 
-Now that all users of bs->serialising_in_flight hold the mutex, more
-changes could be made (e.g. it doesn't have to be atomic any more, or it
-could be changed to keep a separate list of serialising requests), but
-given how late we're in the release cycle, this is left for another day.
+A valid single-sector DMG is verified first with qemu-io; if the
+'dmg-lzfse module is missing' error occurs, the test is skipped. Any
+other failure is treated as a regression.
 
-Cc: qemu-stable@nongnu.org
-Fixes: 0bd5a1b3d60c ('block: Fix corruption from broken RMW atomicity')
-Reported-by: Christian Borntraeger <borntraeger@linux.ibm.com>
-Signed-off-by: Kevin Wolf <kwolf@redhat.com>
-Message-ID: <20261130103501.38910-1-kwolf@redhat.com>
-Tested-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+Signed-off-by: Julio Faracco <jcfaracco@gmail.com>
+Message-ID: <20261123-dmg-short-decode-v2-v2-2-e1dee5893891@gmail.com>
+[kwolf: Fixed up pylint errors]
+Reviewed-by: Kevin Wolf <kwolf@redhat.com>
 Signed-off-by: Kevin Wolf <kwolf@redhat.com>
 ---
- block/io.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ tests/qemu-iotests/tests/dmg-lzfse-short     | 141 +++++++++++++++++++
+ tests/qemu-iotests/tests/dmg-lzfse-short.out |   2 +
+ 2 files changed, 143 insertions(+)
+ create mode 100755 tests/qemu-iotests/tests/dmg-lzfse-short
+ create mode 100644 tests/qemu-iotests/tests/dmg-lzfse-short.out
 
-diff --git a/block/io.c b/block/io.c
-index e4568d4d244..5e2734e540a 100644
---- a/block/io.c
-+++ b/block/io.c
-@@ -703,6 +703,10 @@ bdrv_wait_serialising_requests_locked(BdrvTrackedRequest *self)
- {
-     BdrvTrackedRequest *req;
- 
-+    if (!qatomic_read(&self->bs->serialising_in_flight)) {
-+        return;
-+    }
+diff --git a/tests/qemu-iotests/tests/dmg-lzfse-short b/tests/qemu-iotests/tests/dmg-lzfse-short
+new file mode 100755
+index 00000000000..691f83f04b1
+--- /dev/null
++++ b/tests/qemu-iotests/tests/dmg-lzfse-short
+@@ -0,0 +1,141 @@
++#!/usr/bin/env python3
++# group: rw quick
++#
++# Regression test for the dmg LZFSE short-decode heap disclosure.
++#
++# Copyright (C) 2026 Red Hat, Inc.
++#
++# This program is free software; you can redistribute it and/or modify
++# it under the terms of the GNU General Public License as published by
++# the Free Software Foundation; either version 2 of the License, or
++# (at your option) any later version.
++#
++# This program is distributed in the hope that it will be useful,
++# but WITHOUT ANY WARRANTY; without even the implied warranty of
++# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++# GNU General Public License for more details.
++#
++# You should have received a copy of the GNU General Public License
++# along with this program.  If not, see <http://www.gnu.org/licenses/>.
++#
++# A crafted DMG can declare a chunk output size larger than its LZFSE
++# stream actually produces.  dmg_uncompress_lzfse_do() used to accept
++# such a short decode and hand the untouched tail of the (unzeroed)
++# uncompressed chunk buffer to the guest -- a heap disclosure.  Reading
++# such a chunk must now fail with an I/O error instead.
 +
-     while ((req = bdrv_find_conflicting_request(self))) {
-         /*
-          * If this request is the active owner of the data blocks it accesses,
++import base64
++import struct
++
++import iotests
++
++ULFO = 0x80000007  # LZFSE compressed block type
++SECTOR = 512
++
++
++def lzfse_uncompressed_stream(payload: bytes) -> bytes:
++    """A valid LZFSE stream: one uncompressed block + end-of-stream marker."""
++    return (b'bvx-' + struct.pack('<I', len(payload))  # uncompressed block
++            + payload
++            + b'bvx$')                                   # end of stream
++
++
++def build_dmg(stream: bytes, decl_sectors: int, total_sectors: int) -> bytes:
++    """
++    Build a minimal DMG with a single LZFSE chunk.  The chunk declares
++    decl_sectors sectors of output; when that exceeds what 'stream'
++    decodes to, the decoded output is truncated.
++    """
++    data_fork = stream
++
++    # BLKX ("mish") block: 204-byte header followed by one 40-byte entry.
++    mish = bytearray(204)
++    struct.pack_into('>I', mish, 0x00, 0x6d697368)        # 'mish' magic
++    struct.pack_into('>I', mish, 0x04, 1)                 # version
++    struct.pack_into('>Q', mish, 0x08, 0)                 # first sector number
++    struct.pack_into('>Q', mish, 0x10, total_sectors)     # sector count
++    struct.pack_into('>Q', mish, 0x18, 0)                 # data fork offset
++
++    entry = bytearray(40)
++    struct.pack_into('>I', entry, 0x00, ULFO)             # entry type
++    struct.pack_into('>Q', entry, 0x08, 0)                # sector number
++    struct.pack_into('>Q', entry, 0x10, decl_sectors)     # sector count
++    struct.pack_into('>Q', entry, 0x18, 0)                # compressed offset
++    struct.pack_into('>Q', entry, 0x20, len(data_fork))   # compressed length
++    mish += entry
++
++    xml = (b'<plist><dict><data>'
++           + base64.b64encode(bytes(mish))
++           + b'</data></dict></plist>')
++
++    buf = bytearray()
++    buf += data_fork
++    xml_off = len(buf)
++    buf += xml
++    koly_off = len(buf)
++
++    # UDIF trailer ("koly" block), 512 bytes, big-endian.
++    koly = bytearray(512)
++    struct.pack_into('>4s', koly, 0x000, b'koly')         # signature
++    struct.pack_into('>I',  koly, 0x004, 4)               # version
++    struct.pack_into('>I',  koly, 0x008, 512)             # header size
++    struct.pack_into('>Q',  koly, 0x018, 0)               # DataForkOffset
++    struct.pack_into('>Q',  koly, 0x020, len(data_fork))  # DataForkLength
++    struct.pack_into('>Q',  koly, 0x028, 0)               # RsrcForkOffset
++    struct.pack_into('>Q',  koly, 0x030, 0)               # RsrcForkLength
++    struct.pack_into('>Q',  koly, 0x0d8, xml_off)         # XMLOffset
++    struct.pack_into('>Q',  koly, 0x0e0, len(xml))        # XMLLength
++    struct.pack_into('>q',  koly, 0x1ec, total_sectors)   # SectorCount
++    buf += koly
++
++    assert koly_off == len(buf) - 512
++    return bytes(buf)
++
++
++def main() -> None:
++    payload = b'\xab' * SECTOR
++
++    with iotests.FilePath('good.dmg') as good_path, \
++         iotests.FilePath('evil.dmg') as evil_path:
++
++        # A well-formed single-sector chunk must be readable.  Skip only
++        # when QEMU was built without the LZFSE module; treat any other
++        # failure as a real regression.
++        good = build_dmg(lzfse_uncompressed_stream(payload),
++                         decl_sectors=1, total_sectors=1)
++        with open(good_path, 'wb') as f:
++            f.write(good)
++
++        res = iotests.qemu_io('-f', 'dmg', '-r', '-c', 'read -P 0xab 0 512',
++                              good_path, check=False)
++        if res.returncode != 0:
++            if 'dmg-lzfse module is missing' in res.stdout:
++                iotests.notrun('LZFSE decompression not available')
++            iotests.log('FAIL: valid LZFSE chunk failed to read')
++            iotests.log(res.stdout)
++            return
++        iotests.log('valid LZFSE chunk reads: ok')
++
++        # Same 512-byte stream, but the chunk claims two sectors (1024 bytes).
++        # The decoded output is truncated and must be rejected with an I/O
++        # error.
++        evil = build_dmg(lzfse_uncompressed_stream(payload),
++                         decl_sectors=2, total_sectors=2)
++        with open(evil_path, 'wb') as f:
++            f.write(evil)
++
++        res = iotests.qemu_io('-f', 'dmg', '-r', '-c', 'read 0 1024',
++                              evil_path, check=False)
++        if res.returncode == 0:
++            iotests.log('FAIL: truncated LZFSE decode was accepted')
++            return
++        if 'Input/output error' not in res.stdout:
++            iotests.log('FAIL: unexpected error reading truncated LZFSE chunk')
++            iotests.log(res.stdout)
++            return
++        iotests.log('truncated LZFSE decode rejected: ok')
++
++
++iotests.script_main(main, supported_fmts=['dmg'],
++                    supported_protocols=['file'],
++                    supported_platforms=['linux'])
+diff --git a/tests/qemu-iotests/tests/dmg-lzfse-short.out b/tests/qemu-iotests/tests/dmg-lzfse-short.out
+new file mode 100644
+index 00000000000..03014a6d28a
+--- /dev/null
++++ b/tests/qemu-iotests/tests/dmg-lzfse-short.out
+@@ -0,0 +1,2 @@
++valid LZFSE chunk reads: ok
++truncated LZFSE decode rejected: ok
 -- 
 2.56.1
 
