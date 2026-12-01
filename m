@@ -1,77 +1,96 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6A0C606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 15:40:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A47E2606A320
+	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 15:44:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Nm4hvtBa
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FGcPxWKd
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYPy0-0005WW-2L; Tue, 01 Dec 2026 10:40:28 -0500
+	id 1xYQ12-0006Zs-Nw; Tue, 01 Dec 2026 10:43:38 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xYPxy-0005VY-Sk
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 10:40:26 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xYPxx-0005m6-F4
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 10:40:26 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796139624;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=BKnHh32jWtN1TVR1xqAr+rzNuoH7pssVlR+FCKBmi8s=;
- b=Nm4hvtBaI+kmnerziBWdwZADptDhemH4oZUs76eXFcR25C7+D60ijK9pSPl0O9Ef2rfPfi
- FaL3s5idGEJgGSfVZz8aRJ68GKYOafWtGE7vjgST2mhk2IwrV0GVhJMAlfhO3+L2YJGugP
- AvA0NaGmU+5iu1rc3Ix8Hm65fagMiSE=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-471-CQa5dsAnOz275gPuKjkPgw-1; Tue,
- 1 Dec 2026 15:40:18 +0000
-X-MC-Unique: CQa5dsAnOz275gPuKjkPgw-1
-X-Mimecast-MFC-AGG-ID: CQa5dsAnOz275gPuKjkPgw_1796139617
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id C47A8183B4FE; Tue,  1 Dec 2026 15:40:02 +0000 (UTC)
-Received: from redhat.com (headnet04.pony-001.prod.iad2.dc.redhat.com
- [10.2.32.116])
- by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 5996B1955D4F; Tue,  1 Dec 2026 15:40:00 +0000 (UTC)
-Date: Tue, 1 Dec 2026 09:39:57 -0600
-From: Eric Blake <eblake@redhat.com>
-To: Guillaume Vincke <guillaume.vincke@ovhcloud.com>
-Cc: qemu-devel@nongnu.org, qemu-block@nongnu.org, 
- Vladimir Sementsov-Ogievskiy <vsementsov@yandex-team.ru>,
- Kevin Wolf <kwolf@redhat.com>, Hanna Reitz <hreitz@redhat.com>, 
- Markus Armbruster <armbru@redhat.com>
-Subject: Re: [PATCH v3 2/2] iotests: Add coverage for
- x-debug-query-nbd-client QMP command
-Message-ID: <aw7ic1JFB_UcOj2u@redhat.com>
-References: <20261130111327.178850-1-guillaume.vincke@ovhcloud.com>
- <20261130111327.178850-3-guillaume.vincke@ovhcloud.com>
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xYQ0p-0006Vu-JW
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 10:43:24 -0500
+Received: from mail-pf1-x433.google.com ([2607:f8b0:4864:20::433])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xYQ0m-000567-7c
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 10:43:22 -0500
+Received: by mail-pf1-x433.google.com with SMTP id
+ d2e1a72fcca58-8b67f25e6e1so5952353b3a.0
+ for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 07:43:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796139799; x=1796744599; darn=nongnu.org;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=jOs8LH5oJ16K80G4CcmlLYtaEF8/jUeBBuOVcaOJ7/o=;
+ b=FGcPxWKdj+AyySuhNj2LMZrJL+W7StNH1bEy2LZfWYAls17qQE6/JXZf5BtisA9GO7
+ t07lR/Ayd6ox8qy1sQpOWsTqa8MJP3xReqHc+U3r8dd1Qn3XVbAsJ57unM4qEZXrCtsW
+ 35nu9CIs0eAl1SbfGzoT/ztvZPf6bBJfB/fruX85hBiT+CXO9dQpPVezEluugLdw54KY
+ zswISPn46EPcWXR7r/xBVn/m47yu+Z5Ja8gHmyCnbAxzgCwBhGpatBxqHRmYsqC54aQN
+ 2ZrKmAKqIH0GgUtmocNO4hzPkJHdFg1wcDmAqihVKrXaN+v9N3shQ7E3/lexlqg1P+BV
+ y8Wg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796139799; x=1796744599;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=jOs8LH5oJ16K80G4CcmlLYtaEF8/jUeBBuOVcaOJ7/o=;
+ b=12igu1E5S6cYwLp1Wo1gC/F9KYQlXFQxB9ReirRpwOiTT8Z6Ei8SrxqLXkzdgzphmk
+ h/TsdCGCq0eGfvJSLfFdpT5U5+9R8D+2lEm2AFhteBjs7b6ShU5jI4SL2LbIBaSZF8Wm
+ x3VxdUFDNdQj9OMWF6y0KUXlWCLLzTBe3k6Zflcy14c048+3dA+vjT24tw4byZI/x73/
+ /aj5hVTwelVVaFgkivwDkoPMV5t8qOxzvnbi8JY1JUueCWujnoUzhQDLSclgKly80D2W
+ CD+TlmpQeoa2THSXWx/rhsJRXV1cb4U7BmjHREuB4W7HB6LiqTDwOhWxF++/5FukuizJ
+ M9gQ==
+X-Gm-Message-State: APuU4Z+scu+Gkne6GPOiK6IeZIfqY77pq8lcot89gaa4kwL5sIWhQyiH
+ krQuBsPR1PWmrYOeViOKmfe59kvvGl65niJNbwH1/T/pAU5dPm58ARyPBuHEHGNa
+X-Gm-Gg: AZFdTZdUtAjpOkT6wiFoT4l/HYhFQhrO7+3Ph3gXnlNl2Vfl9st0AOdXUOxj3ZeCBcU
+ g+AqvxmFYX707ahEDbdQO3g5ModDYRcIuYRv/aLcw4WPUGu4xhsoqDlgjGUuDs0XdT9fEM0ohUd
+ nIhyYF/4ajUV33iwPsuOQseC3pqMhU7mzZbD5PRcUXbOJeJL2Wp7wwim1no9mb2rrvrdabYWCgG
+ 6qYvjVOYzZGowc8X15xIHBBGvFay2QAme+cYmSEZERAn3Pnunn/LrHGtRBmPmy78vNlWN2JS3iO
+ PCmzhc4F68BAe899e6qVq2gqaEklL3fE6IpZGERTSMDleao1BqkPhskjvVU7PSH9k7q/F+7Ab9B
+ j5q1eOMo3cYOKS+31Rn6+5d/YSyBw22BArqaD0Ym4+nA/rZw0haZRdeHlPSY1O3eV2ybW8QHfT7
+ JO+hn/I8aq999P27Vtlg7pkUgjuY+egX7oB2oBBPjGjB5nMfTWjX22ihLKO649ZyvwfOcj2azzW
+ m0cggwE4nPhtRpebs3sQ7HBU1JzmQEs7IHRW7oHiBjijuaQdbJst0fkQwsCkVMzrm8G7aYhEjiD
+ KmBaEoBqBkU9Dc5WRyETSFgfY9ccb/OM3mA+d/tMeZ7+nMQ7pCR+tR7sO3KVWeiIWTxz/OFmpPo
+ +BCguMeeXTqOEJwnTVJDPazu1FeFtKQY=
+X-Received: by 2002:a05:6a20:c915:b0:3cd:7ba2:e669 with SMTP id
+ adf61e73a8af0-4014a276b5bmr39298557637.10.1796139798924; 
+ Tue, 01 Dec 2026 07:43:18 -0800 (PST)
+Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
+ [2605:bc80:3010:104:21e:67ff:fefd:7034])
+ by smtp.gmail.com with ESMTPSA id
+ 41be03b00d2f7-cde6cea7c29sm20100069a12.1.2026.12.01.07.43.18
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 01 Dec 2026 07:43:18 -0800 (PST)
+From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
+Date: Tue, 01 Dec 2026 15:43:14 +0000
+Subject: [PATCH 3/3] hw/m68k/next-kbd: Convert to Resettable interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130111327.178850-3-guillaume.vincke@ovhcloud.com>
-User-Agent: NeoMutt/20260616
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=eblake@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261201-m68k-resettable-v1-3-53dca9f2a7b8@gmail.com>
+References: <20261201-m68k-resettable-v1-0-53dca9f2a7b8@gmail.com>
+In-Reply-To: <20261201-m68k-resettable-v1-0-53dca9f2a7b8@gmail.com>
+To: qemu-devel@nongnu.org
+Cc: Thomas Huth <th.huth+qemu@posteo.eu>, 
+ =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
+X-Mailer: b4 0.16.0
+Received-SPF: pass client-ip=2607:f8b0:4864:20::433;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pf1-x433.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -83,60 +102,56 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30, 2026 at 12:13:27PM +0100, Guillaume Vincke wrote:
-> Check that running it on a nonexistent or non-nbd node fails. Also
-> check each state reached when the server restarts.
-> 
-> Running x-qemu-io on a bare node would drain its temporary
-> BlockBackend, which blocks until the request completes and hides
-> connecting-wait. We force the I/O to go through a device to avoid this
-> issue.
-> 
-> Signed-off-by: Guillaume Vincke <guillaume.vincke@ovhcloud.com>
-> ---
->  tests/qemu-iotests/tests/nbd-client-query     | 73 +++++++++++++++++++
->  tests/qemu-iotests/tests/nbd-client-query.out | 13 ++++
->  2 files changed, 86 insertions(+)
->  create mode 100755 tests/qemu-iotests/tests/nbd-client-query
->  create mode 100644 tests/qemu-iotests/tests/nbd-client-query.out
+Replace the deprecated device_class_set_legacy_reset() with the
+Resettable interface by implementing the hold phase in
+nextkbd_reset_hold().
 
-> +++ b/tests/qemu-iotests/tests/nbd-client-query.out
-> @@ -0,0 +1,13 @@
-> +{"error": {"class": "GenericError", "desc": "Node 'nbd0' not found"}}
-> +{"error": {"class": "GenericError", "desc": "Node 'null0' is not an NBD client"}}
-> +Start NBD server
-> +{"return": {"connector": {"state": "idle"}, "state": "connected"}}
-> +Kill NBD server
-> +{"return": {}}
-> +{"return": {"connector": {"state": "running"}, "state": "connecting-wait"}}
-> +{"return": {"connector": {"state": "running"}, "state": "connecting-nowait"}}
-> +Start NBD server
-> +{"return": {"connector": {"state": "parked"}, "state": "connecting-nowait"}}
-> +{"return": {}}
-> +{"return": {"connector": {"state": "idle"}, "state": "connected"}}
-> +Kill NBD server
-> --
+Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+---
+ hw/m68k/next-kbd.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-I tried to think of a reliable way to show a client in the "quit"
-state, but am not coming up with anything easy. If I understand, that
-state exists in the small window between when the client has stopped
-transmission (such as if we just did a yank on the client) but the
-socket still hasn't been cleaned up.  So the set of states that you
-did manage to test is reasonable.
-
-Reviewed-by: Eric Blake <eblake@redhat.com>
+diff --git a/hw/m68k/next-kbd.c b/hw/m68k/next-kbd.c
+index 84a610e..120791e 100644
+--- a/hw/m68k/next-kbd.c
++++ b/hw/m68k/next-kbd.c
+@@ -290,9 +290,9 @@ static const QemuInputHandler nextkbd_handler = {
+     .event = nextkbd_event,
+ };
+ 
+-static void nextkbd_reset(DeviceState *dev)
++static void nextkbd_reset_hold(Object *obj, ResetType type)
+ {
+-    NextKBDState *nks = NEXTKBD(dev);
++    NextKBDState *nks = NEXTKBD(obj);
+ 
+     memset(&nks->queue, 0, sizeof(KBDQueue));
+     nks->shift = 0;
+@@ -323,12 +323,13 @@ static const VMStateDescription nextkbd_vmstate = {
+ static void nextkbd_class_init(ObjectClass *oc, const void *data)
+ {
+     DeviceClass *dc = DEVICE_CLASS(oc);
++    ResettableClass *rc = RESETTABLE_CLASS(oc);
+ 
+     set_bit(DEVICE_CATEGORY_INPUT, dc->categories);
+     dc->vmsd = &nextkbd_vmstate;
+     dc->realize = nextkbd_realize;
+     dc->unrealize = nextkbd_unrealize;
+-    device_class_set_legacy_reset(dc, nextkbd_reset);
++    rc->phases.hold = nextkbd_reset_hold;
+ }
+ 
+ static const TypeInfo nextkbd_info = {
 
 -- 
-Eric Blake, Principal Software Engineer
-Red Hat, Inc.
-Virtualization:  qemu.org | libguestfs.org
+2.53.0
 
 
