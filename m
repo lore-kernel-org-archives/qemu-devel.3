@@ -1,81 +1,81 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD17A606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD9AA606A322
 	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 18:28:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T5sVPpxk
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HhauN8n7
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYSZe-0007Rh-Ow; Tue, 01 Dec 2026 13:27:30 -0500
+	id 1xYSZc-0007N7-9R; Tue, 01 Dec 2026 13:27:28 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xYSZZ-0007J7-Us
+ id 1xYSZY-0007Il-La
  for qemu-devel@nongnu.org; Tue, 01 Dec 2026 13:27:25 -0500
-Received: from mail-pg1-x52b.google.com ([2607:f8b0:4864:20::52b])
+Received: from mail-pj1-x102f.google.com ([2607:f8b0:4864:20::102f])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xYSZV-0002bA-Ev
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 13:27:25 -0500
-Received: by mail-pg1-x52b.google.com with SMTP id
- 41be03b00d2f7-cde1479f76fso6466801a12.0
+ id 1xYSZV-0002Wy-Dy
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 13:27:24 -0500
+Received: by mail-pj1-x102f.google.com with SMTP id
+ 98e67ed59e1d1-3b439e37813so6448329a91.3
  for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 10:27:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796149640; x=1796754440; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1796149639; x=1796754439; darn=nongnu.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=VsU/uzh3EddtrZrlF/c0W5ETki+Aw/qJWwZ89vX8lXw=;
- b=T5sVPpxkJUxIEMluEYAguMCLrYqv6Eqt0JjM+lj+aFqDdLq4lEtM8NmJF7gN+Z9KzF
- h2BBMVXN+zdHAKSfNyszqoJEN7PEWLM6Kdl2xpVc81J1a2X072BzQsHJcCicYD6Qa0/j
- oSLjGHGOFrxkRQ4juY6Mf35z2E65fxwh8/Fd4q+60zuvwufifxE0NYBfRzFkGXT7kvYd
- YB2xjBih/bjBF8Vk3gnoYz2NPGVMrp8TfyhwEgcgf+/A8GgTivUgO+oiAknWNzaMgDYg
- ishromnpH+SpYv2cfKtGabZppWpswHX5zv06Xj4Qv5dlYSObiLh3rOsW8qrv51gs0XQv
- mm8g==
+ bh=cTp0jRfYU/8TVAVKGBsIh5HKHAR6Ac0pgA8LgrSPQ/4=;
+ b=HhauN8n7gQ5exzTBuw0odFVcrMBODXVYlSangmXb7YFf7+NIzBTSEYmAj53xgrcf7i
+ oRERetpZ7miMNxtZBhTNb+u9VjiUAVefE20wx1d/dcfdzWi3mzj2J7prrGn7Se4kDpEJ
+ NXN66sSzmoX/D9EJpaZc7VGolL9yKLbQmJNfTjcAJUcr/CtTaTRzyCi+JIIV3jeaWjYJ
+ g3LBi78LJYJGZkzl6O58nTHoz0zIRuIIynQRUvtm3hyfKG80DfzlZbH69umkcn6UPWa6
+ Gn3qeEnrh8dfkUHlI9lSVbPZx7z2cc96dk4w7fxpr/I3mqFWGCnXt+wSQE7D3S6RCEvb
+ GaQQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796149640; x=1796754440;
+ d=1e100.net; s=20260707; t=1796149639; x=1796754439;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=VsU/uzh3EddtrZrlF/c0W5ETki+Aw/qJWwZ89vX8lXw=;
- b=Jyv0cTtaPy3HOFVYq30fVn5W+p1iQ7/EoTzMdSkLylLwj0mTLqm3WGxnMSj6xRUx8F
- V0Fpy2pIEwO3dMExkqVzvWJXtYCkL6oCr4LNHymanX1Gaqi82R/2cL5pBr7XB5tB/wT6
- ec4QrabIhhjY/tVlogKJhSh5mig851C+YYBmMi4qy8yhVt8Jiu6v7zUDMXVrLtvJ+GLh
- H1iVaeyDzRUNwbFYBlZ+88pMQvc+v1i1fJNGcjyf5lTwBBZKmxgwOSz4xPI4CMLE3VY8
- HXO1s7YIvslj9t7ibHsjxmdLajXsVQCJpG4ah+QPuOenDwloy9Lbui+U01BL77xBvp05
- gYSw==
-X-Gm-Message-State: APuU4Z9z6ax4abyJ17BmTnwslpVkrhEx9kde/tVPoTZj75LttwHtWYTq
- RyX0tS06Jz7o403Z8GC2cVTQS63sGKpOn9SdCt5y+NpUt2abzsGlNl0jKPAxqh8B
-X-Gm-Gg: AZFdTZeOh3E1LeUGVwqeVbbaAuSgDnKmjd7Pt/0yDtPGlwhAaRL6VApThSlKBQffMhS
- pvB55aPeVxofdkGsS519YYLGil+17L9McFV42pXm89zaFYFGKT29yX1KswZUscgdcG98MOCXrMa
- F4bVo5Wc/5lbkzi44V9YFa/gmx/D7MFVwGFJrK0yvHOhhp58kaEvi8dWKQGek8WRRRMt2H5aJrX
- hbOxGAdnWsKGQd+qCMDNSH90s12Up0S9lt4vsFjdBQZz/NmSj/muJRT2OqzrFwux/81qfkwuJWO
- sOiIvyXDZuqegXbo+TDpLDAemek97KN2lj+3Vm5O1Vl+suvq9KCiE0nJeCUtXID+iDFg/ja20dZ
- 0p8Ln3ZMGdMZB8MT5t/T2FO/665BQ7tzsQpD3ufC+qo8cqRiBznSKmb8mDdJAloDtg5qv8HN0uO
- tdVIGe5UyfjRYI1wenbl6im/74DwrWyi6wzwNufmqmJ7HMTrh7TnTTTqSndqz26eUOTQSVtZ1W6
- ajxl4wZXDZhzfwZ83YhcJJkSYwHWv9FaFlcbnaW0OwfXi8ns19mQv8h5ndAPMjIMSEBVzZKbd0G
- tMJsX/0vyKgtHX4FhZPcwiLHtWdpLuw9+BOR10E40D1KV+LEupPJ1e5Vq6jXDElsOob3cnwC0EV
- cdSdS0rV1iZDfg7vlee5zIK0THm25wDN2/xdpXuqCMbSVxB9pPDV6
-X-Received: by 2002:a17:90b:3c06:b0:3b3:c9d1:9b65 with SMTP id
- 98e67ed59e1d1-3b41c94d32emr38498153a91.51.1796149639762; 
- Tue, 01 Dec 2026 10:27:19 -0800 (PST)
+ bh=cTp0jRfYU/8TVAVKGBsIh5HKHAR6Ac0pgA8LgrSPQ/4=;
+ b=fqehA0SncLyz4ORGjnFGAz8b9A7zXaP4JvHJ2Co41/TPDSFj6VWaTbQfByskOyC8CD
+ Dz+3jNh/gxCxb6/tvAbI8STthd0RDpNhMvBTXW/wTbHFP5XEnMBMYcH+oAU9F3l3AqDz
+ N/bn6dlNlJ7tIRkBvNcDHGBEw9Vq6mi+2fBti1ukpaBsOX7AfUWfc94int3ktrI7qysV
+ 9f5hOAD4WzfA4LkykpS7thZjBI9IsaDJZixqYtVFd2GGJiJ/0hwnCH6VVqVQVoXyt+hm
+ rOF4QGpHlIVdthULfwiI9p2wI9x5F7WdCggMzzBaPwcTzcgLygZeWwhHL2Qbf0e9hdXi
+ j3HQ==
+X-Gm-Message-State: APuU4Z/yL8C3PxxIZPIl2Z9yIjaQomRrVaFR0AF6RS5iJbb93Vs/Hnyz
+ UXgt6NnSE2q4wMAhP88JJrXvAOWtY1DW7VnWMyEljiFvKPa7s4I6hvdo
+X-Gm-Gg: AZFdTZd16tLPiBlW/OCfx+8PCmpmkAVSgo9q6rQ6S3rMCz66PXqGhYR5mSHpMOkzjuB
+ kkm+ABMBhf3Y/Nsa4/Fx6srQokSkCk7iLmmPF58G48xlXJcqN6thLUxQiIyQ1pTzZ8gp06GYJsq
+ lm9SPr+Sv9cu7XZh0/UQSWrvko6wbEScZIB7G5Hb7PtUoCt2Y80uIiOcuuSvJgqSDRvsScElTwW
+ wapkEDYqaWlkxYkRY56bimdMplmBqN9W5xAYdeMfLCX0qQJz3N6DxCbhplisR1buda8t3+4yNnw
+ BceLmGyHY52kmI1F4xFihy9xeTHfAF879+orpCRv9BXWb+I+WZ2WLXJUuaNrIIg/TbqsVwdxXBX
+ I/ASXkrA2zqdoRQEVb9K7VgGfHMq3+qQckvLAIB5hFY5+ZVSBKaRmmzIhRHuYDVqguWH8caKhJ0
+ lK/27NT6HRRAW+DKArsCb+9MUH3AHm67IRGI5jPf0V+ge6zzyuBnP8N2oT3CUICBXQ6nQXluyde
+ mL7U1qaYsuoiAMMSMpnE9kI410A0uTQ9hZFDevVfOK7BiHyreLkbFQWfQKNCK9g5se7hMd3pJmp
+ M1IgrMWqCRcQV3EwTohEKMIBg6hlh/N//TmY8Qd0lqYB1BmRDcTcbOTHuab4BMP24u5Bp98Qo+j
+ SnM5BggiVVGizxDtDW6Z1AoBkHuQNDxM=
+X-Received: by 2002:a17:90b:4b8b:b0:3b3:b9e4:e3ed with SMTP id
+ 98e67ed59e1d1-3b41cb47a0cmr35580895a91.63.1796149638835; 
+ Tue, 01 Dec 2026 10:27:18 -0800 (PST)
 Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
  [2605:bc80:3010:104:21e:67ff:fefd:7034])
  by smtp.gmail.com with ESMTPSA id
  98e67ed59e1d1-3b44b217a5bsm28981101a91.0.2026.12.01.10.27.18
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 10:27:19 -0800 (PST)
+ Tue, 01 Dec 2026 10:27:18 -0800 (PST)
 From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Tue, 01 Dec 2026 18:27:17 +0000
-Subject: [PATCH 2/4] hw/i386/port92: Convert to Resettable interface
+Date: Tue, 01 Dec 2026 18:27:16 +0000
+Subject: [PATCH 1/4] hw/i386/amd_iommu: Convert to Resettable interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261201-i386-resettable-v1-2-b814eea0bed1@gmail.com>
+Message-Id: <20261201-i386-resettable-v1-1-b814eea0bed1@gmail.com>
 References: <20261201-i386-resettable-v1-0-b814eea0bed1@gmail.com>
 In-Reply-To: <20261201-i386-resettable-v1-0-b814eea0bed1@gmail.com>
 To: qemu-devel@nongnu.org
@@ -85,8 +85,8 @@ Cc: Alejandro Jimenez <alejandro.j.jimenez@oracle.com>,
  "Michael S. Tsirkin" <mst@redhat.com>, 
  =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
 X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::52b;
- envelope-from=aleszlucero@gmail.com; helo=mail-pg1-x52b.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::102f;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pj1-x102f.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -115,41 +115,40 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Replace the deprecated device_class_set_legacy_reset() with the
 Resettable interface by implementing the hold phase in
-port92_reset_hold().
+amdvi_sysbus_reset_hold().
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 ---
- hw/i386/port92.c | 7 ++++---
+ hw/i386/amd_iommu.c | 7 ++++---
  1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/hw/i386/port92.c b/hw/i386/port92.c
-index 48a1743..ab9cbba 100644
---- a/hw/i386/port92.c
-+++ b/hw/i386/port92.c
-@@ -61,9 +61,9 @@ static const VMStateDescription vmstate_port92_isa = {
-     }
- };
- 
--static void port92_reset(DeviceState *d)
-+static void port92_reset_hold(Object *obj, ResetType type)
- {
--    Port92State *s = PORT92(d);
-+    Port92State *s = PORT92(obj);
- 
-     s->outport &= ~1;
+diff --git a/hw/i386/amd_iommu.c b/hw/i386/amd_iommu.c
+index be4b9b2..ad0e5bf 100644
+--- a/hw/i386/amd_iommu.c
++++ b/hw/i386/amd_iommu.c
+@@ -2607,9 +2607,9 @@ static void amdvi_pci_realize(PCIDevice *pdev, Error **errp)
+             AMDVI_PA_SIZE_52 | AMDVI_GVA_SIZE_48 | AMDVI_VA_SIZE_64);
  }
-@@ -100,9 +100,10 @@ static void port92_realizefn(DeviceState *dev, Error **errp)
- static void port92_class_initfn(ObjectClass *klass, const void *data)
+ 
+-static void amdvi_sysbus_reset(DeviceState *dev)
++static void amdvi_sysbus_reset_hold(Object *obj, ResetType type)
+ {
+-    AMDVIState *s = AMD_IOMMU_DEVICE(dev);
++    AMDVIState *s = AMD_IOMMU_DEVICE(obj);
+ 
+     msi_reset(&s->pci->dev);
+     amdvi_init(s);
+@@ -2833,8 +2833,9 @@ static void amdvi_sysbus_class_init(ObjectClass *klass, const void *data)
  {
      DeviceClass *dc = DEVICE_CLASS(klass);
+     X86IOMMUClass *dc_class = X86_IOMMU_DEVICE_CLASS(klass);
 +    ResettableClass *rc = RESETTABLE_CLASS(klass);
  
-     dc->realize = port92_realizefn;
--    device_class_set_legacy_reset(dc, port92_reset);
-+    rc->phases.hold = port92_reset_hold;
-     dc->vmsd = &vmstate_port92_isa;
-     /*
-      * Reason: unlike ordinary ISA devices, this one needs additional
+-    device_class_set_legacy_reset(dc, amdvi_sysbus_reset);
++    rc->phases.hold = amdvi_sysbus_reset_hold;
+     dc->vmsd = &vmstate_amdvi_sysbus;
+     dc->hotpluggable = false;
+     dc_class->realize = amdvi_sysbus_realize;
 
 -- 
 2.53.0
