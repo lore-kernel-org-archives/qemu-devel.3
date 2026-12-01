@@ -1,124 +1,164 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2008F606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 09:04:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 192A6606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 09:05:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=4l02cnBT
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ewV/ODXV;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=rchXdOu5
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYJmU-0006Yy-DL; Tue, 01 Dec 2026 04:04:10 -0500
+	id 1xYJn2-0006iV-B8; Tue, 01 Dec 2026 04:04:44 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <Sairaj.K@amd.com>) id 1xYJmT-0006Yo-HV
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 04:04:09 -0500
-Received: from mail-westcentralusazlp170130007.outbound.protection.outlook.com
- ([2a01:111:f403:c112::7] helo=CY3PR05CU001.outbound.protection.outlook.com)
+ (Exim 4.90_1) (envelope-from <thuth@redhat.com>) id 1xYJn0-0006i4-Q6
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 04:04:42 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <Sairaj.K@amd.com>) id 1xYJmR-0005EG-J9
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 04:04:09 -0500
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=XX147PXtNsRxJIUIm5opIjD+Ui9Z/KTvbtnSqaJUCHWsO1czHit5F1U4SsgXIc2RuKUaLjm3h9gpnTBE3JIxBUnwt1Eh0jo25yq9AnypZG9GLgn5iXFWyU7/Oz9TrWkLz9VZIsHe+Sq2EFTXLANxI8GWxqo+oVT6h63rEFD9uVaOv9wu/17wTCbjrLQsWDqD+slpCbnus97KLDF3sN9wjei1rqi38PkoZT0XrFqWI4x8CfgQXWp9q3IX1zyc4+5cKei5vrWyjA0wtvKoDzHjB52SZ5WNRMYm44sSZxWUQ4ICVrNH6mGkeuytDAK9kPSLbV6jwH1vbyulU3AC6CVX7g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=eacG/sbScoMJ1nWvDn8U4TxVWc2HHFBcCDu7ig/zMIQ=;
- b=Ym8oSwxSzTlEeuMYUym/AF0lxr25LUgfB6BumfFqSGovjaVyFLbplQi/AgmLSXIR7kZtfIyjOMdsDmOhusy1UCp2JF2Axi7+/70XTPd+98RbuY+kjLMYBnAzK/VANHwTr2wbSVwsHgqQxg3s6B4cWwOn+4AD8xIxy6gnlXQFRFH0Y5LFdc6AeqYZgHMkYM8AJzGQPvR55alEo39OKufA72dcBc8GqTSkEphHB/mkHJSzaVLtBpV8aCKkdDE11zBmUkToEGBYFygcilenIYmt4rhwpeVqqD36Ny1C8YzrU5y99e3q9ydyPR+qdxRd2ZMUhroMUxBQLoOYjKtE+naj2w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=bull.com smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=eacG/sbScoMJ1nWvDn8U4TxVWc2HHFBcCDu7ig/zMIQ=;
- b=4l02cnBTomjV9wN7oVPpOwufh36Z5rbeiMS8K5KMbDtJAnpoGdBEwYKwfFJUJwqbsOR/wm2d9nBJbURj52MyNm7LUf+aiBcYQMyjHpUNl3qAP8nez4pmw2JUgBK/q51Mf1U00RqlR+Ty8u2kPuTJt9f9La9OkVSmRa79z70mu+8=
-Received: from PH7P220CA0157.NAMP220.PROD.OUTLOOK.COM (2603:10b6:510:33b::23)
- by CH3PR12MB9080.namprd12.prod.outlook.com (2603:10b6:610:1a7::12)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Tue, 1 Dec
- 2026 09:03:59 +0000
-Received: from SJ1PEPF000037A5.namprd04.prod.outlook.com
- (2603:10b6:510:33b:cafe::ac) by PH7P220CA0157.outlook.office365.com
- (2603:10b6:510:33b::23) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Tue, 1
- Dec 2026 09:03:59 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- SJ1PEPF000037A5.mail.protection.outlook.com (10.167.244.137) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 09:03:58 +0000
-Received: from [192.168.1.3] (10.180.168.240) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
- 2026 03:03:53 -0600
-Message-ID: <2a384ab2-19f3-4432-9fd1-b9f3d6ab0794@amd.com>
-Date: Tue, 1 Dec 2026 14:33:50 +0530
+ (Exim 4.90_1) (envelope-from <thuth@redhat.com>) id 1xYJmz-0005fw-0V
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 04:04:42 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1796115881;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+ bh=W5YK8aUKA5JHKT10nfidK/zOPytHQTrsrlOAGmFHuJw=;
+ b=ewV/ODXV45scxauxothEdEMJ2BtrvhfmcEUtr7VQXUcAZRqDUrvZ5aloVxZAFVfAuhYaDa
+ k5rPjqk/YXicUWqdllgovbBBav37fbmTOJthYQ5O7UGrii68GCQ7gU2Ac84s8VLLTaEx7W
+ gOtYhZbyZsIFoLp+sHIgPaJIlIMuVis=
+Received: from mail-ej1-f72.google.com (mail-ej1-f72.google.com
+ [209.85.218.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-422-g-4Z8z1NNQSbatCfWfSYQA-1; Tue, 1 Dec 2026 09:04:37 +0000
+X-MC-Unique: g-4Z8z1NNQSbatCfWfSYQA-1
+X-Mimecast-MFC-AGG-ID: g-4Z8z1NNQSbatCfWfSYQA_1796115876
+Received: by mail-ej1-f72.google.com with SMTP id
+ a640c23a62f3a-c5095dd1514so1028447666b.0
+ for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 01:04:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=redhat.com; s=google; t=1796115876; x=1796720676; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=W5YK8aUKA5JHKT10nfidK/zOPytHQTrsrlOAGmFHuJw=;
+ b=rchXdOu5jQUdoG/ufb9gDIFVjW4S171T0c1iwVkonsA4scgm9bukiy9TRM5ObgKo1B
+ 4vajjfxQlj7kFgBFJGv9nIISgGtHlqXPLEY1+A7HG3ypaF4BoqLSkPLhCXxzt1cJ0nz5
+ 87z9olTlxDFLznEFcbuQzOkb9i6Ic6ynkArqLyNEcRXAD3H23E9rcrhLGkNx5wAj0vKT
+ GXoS5CCPmdMC7pw1p9woBJH4BmTvmI/FfWBxKZssqmRzd9XfTG9vZEicNZ/UxE8XAKMl
+ rilfPzj67V1AEOqDc3XmKYAUxJ3J+KYoADWvJYDTd/nGyLSfryUWj6FcRUMWk1ZgVS5g
+ 8BYw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796115876; x=1796720676;
+ h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=W5YK8aUKA5JHKT10nfidK/zOPytHQTrsrlOAGmFHuJw=;
+ b=DFw8u7Zr4hN1N+4niiN3AKu/oSvPe6KuN2C9KHUX7zHn0BjWLcSLaAtW00koVupX5q
+ RGCaEvTfbpxEgGsR5kKo4jbbTRo9woK9TOlqpL75ZTLz4ge0nDIB0VGQsnIywqxhzKU1
+ 3M4/mSqfOPMl3Z/qfQh6GjflKGJRIvalXv1SXkOS27ITZOoW/oY1M86cZYcTPaZGAMvS
+ V6uMYTVT3/ib8Qw9dTZ9I/aSRShnLhpL8Mt1CpV75mc6Woib8BSVH7osq1/JSev7wvVY
+ WgJKaNgJ4WZRQvQnzc5n1C31lLcmQE0jaIuElnKD6GYMvYyu1niqoCecrV1/LIIcqAro
+ x7uw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErG0wkN2hbNkjsqsxVjJwqUadCgNUuu9qquDGFtdjwsqhzuQ0ctmo2fMNpIN5ij86pybkIG9oX3ml4DN@nongnu.org
+X-Gm-Message-State: APuU4Z/HoJCpapRJhpQZy+2AmjKixpbNCm+Ek+TC0f9qpeBp1ngTRJ+5
+ zxmV7HrRvjFE2XMW/JAHOpe/aY9gNqZKeuKI2+2v5++PhMjkQ0ibBPWIFP4ZYIxBOhA8M0CqJnj
+ uWTKZ7dr2YLnWJo5W+YpAMNXvYxC2HFva/R3rlOkF7vHYWSELbFNBJAbv
+X-Gm-Gg: AZFdTZclvMZvk0XoCS/xt+qGbEXoOVigPzlcOkYUJqOa8vb1iriqtg9VaKa7Zqtm5PG
+ PeCfcClPgOr4ZBlq+e1B4nFglOmJHB6NTA40pN3RVK43tXiPPSZLRee6A/aG+HR9+e2fmx3WOwS
+ Wh2TaNhDRJptJcH3ol5bB+MoRXQmybApi8DC/ex0us4VF9lWu66rnpCelhVa+3BIRby/vtQw9dT
+ 69dvtWgqTSjnMyfyRuf33RzfFfoQf91d+4CyIK5nhDeN0bk7lT4i90YOyiPTjz4HBbcz5AkICpp
+ tmvf3rEaSUcqYGWpN0RvIh6MWUQdMF0HIzSq/WKCjcGZtJpCEijRkq1LvZKZ2uB2IwIwKbYMI9B
+ 58sZ7ulKwqS+mRIK9jGsKsHW66jUEaI/gwtJvX+U6cXk=
+X-Received: by 2002:a17:906:4446:b0:c51:a127:efd0 with SMTP id
+ a640c23a62f3a-c51a127f3abmr1252861666b.21.1796115876453; 
+ Tue, 01 Dec 2026 01:04:36 -0800 (PST)
+X-Received: by 2002:a17:906:4446:b0:c51:a127:efd0 with SMTP id
+ a640c23a62f3a-c51a127f3abmr1252859366b.21.1796115876039; 
+ Tue, 01 Dec 2026 01:04:36 -0800 (PST)
+Received: from [192.168.0.9] ([47.64.113.95]) by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4ab6c61e53asm76474513f8f.59.2026.12.01.01.04.34
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Tue, 01 Dec 2026 01:04:35 -0800 (PST)
+Message-ID: <083eb355-d3b5-4950-af5b-157fef57d4c6@redhat.com>
+Date: Tue, 1 Dec 2026 10:04:33 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-CC: <sarunkod@amd.com>, "Vasant.Hegde@amd.com" <Vasant.Hegde@amd.com>,
- "Suravee.Suthikulpanit@amd.com" <Suravee.Suthikulpanit@amd.com>
-Subject: Re: [PATCH 6/6] x86-iommu: Allow multiple AMD vIOMMU devices
+Subject: Re: [PATCH for-11.2] tests/functional: skip tests using deleted
+ Armbian package
+To: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ =?UTF-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+Cc: Brian Cain <brian.cain@oss.qualcomm.com>, qemu-devel@nongnu.org,
+ qemu-arm@nongnu.org, =?UTF-8?Q?Daniel_P=2EBerrang=C3=A9?=
+ <berrange@redhat.com>, Peter Maydell <peter.maydell@linaro.org>,
+ Strahinja Jankovic <strahinja.p.jankovic@gmail.com>,
+ Niek Linnenbank <nieklinnenbank@gmail.com>,
+ Paolo Bonzini <pbonzini@redhat.com>
+References: <20261130162700.3580719-1-brian.cain@oss.qualcomm.com>
+ <47c3dbf6-22d7-48c1-aace-888d58558252@oss.qualcomm.com>
+ <87tsky45s4.fsf@draig.linaro.org>
+ <69b696a1-4679-4d7c-ae72-cf3ec624f48e@oss.qualcomm.com>
 Content-Language: en-US
-To: =?UTF-8?Q?Cl=C3=A9ment_MATHIEU--DRIF?= <clement.mathieu--drif@bull.com>,
- "Michael S. Tsirkin" <mst@redhat.com>, Alejandro Jimenez
- <alejandro.j.jimenez@oracle.com>, Ani Sinha <anisinha@redhat.com>, "Igor
- Mammedov" <imammedo@redhat.com>, Jason Wang <jasowangio@gmail.com>, "Marcelo
- Tosatti" <mtosatti@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>, "Richard
- Henderson" <richard.henderson@linaro.org>, Yi Liu <yi.l.liu@intel.com>,
- "kvm@vger.kernel.org" <kvm@vger.kernel.org>, "qemu-devel@nongnu.org"
- <qemu-devel@nongnu.org>
-References: <20261130101237.1416-1-sarunkod@amd.com>
- <20261130101237.1416-7-sarunkod@amd.com>
- <380c6454d556d234ca52f8df2bc481177b9e28a6.camel@bull.com>
-From: Sairaj Kodilkar <sarunkod@amd.com>
-In-Reply-To: <380c6454d556d234ca52f8df2bc481177b9e28a6.camel@bull.com>
-Content-Type: text/plain; charset="UTF-8"
+From: Thomas Huth <thuth@redhat.com>
+Autocrypt: addr=thuth@redhat.com; keydata=
+ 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
+In-Reply-To: <69b696a1-4679-4d7c-ae72-cf3ec624f48e@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
- (10.181.42.216)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ1PEPF000037A5:EE_|CH3PR12MB9080:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2c5c6176-db85-484a-c25d-08df4f8a092e
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|82310400026|7416014|376014|36860700016|1800799024|23010399003|11063799006|4143699003|261009223027099003|22082099003|18002099003|13003099007|921020|10067099003|56012099006|261102123227099003|261026140227099003|261026121527099003|261021121427099003|261021123027099003|261028144727099003|261022105027099003|261022075727099003|261022113327099003;
-X-Microsoft-Antispam-Message-Info: HX4ifhC6pHlcL11tD/4A9liVLyYR4gr8MTcpSER2K/zIYpsthWLSPt97CQ01OEvKGvg8vB6wkD9nySdT5+PyvoAlXBeAYE8Hd8Cc9gMKSeWXp64Q7j1K75mmfQirkoY6KJXTOGUCz8nn69XfWPJaXXDyiCTujm1OmieAl7C3zvtQB6KyojeB16OSfhsh/twie9b38tVgo8o5oMkiON/dVD/VDfOK8C8w+8/7Fm44pbRYeXvE6vV1hJHHcC9OLFHdeoMcnjckdlaE0HrWufhSJsLhvKavhsHZMUXAU6sqA2DhrwTd8/rAEeq0w6p0JdffeeSQAKxng0ZNW5F/7ITDhsKHwNBJkDRwC+VPtPR39nDEYv0gAqzpimyDtVZPdUcy72aIsK5tk6UIo4sxEzPTgAi19bIthiHMOYldfbJA7avWERNiKVWnroT4/VfGr1bKdiWk1ZzaMFpT87XyioiEQMaK9ybcKGuqPoW4m5tsrqvdGUf6i7kivtIy451Bc9ncwE0qNC8wgdAuzuo1ZD7NNzKHM5mA9eS4KOVmmQfMqP8HbsRg5L/gsP7Ce1WepTKHB1Cr2xC+8NoknyQtlCXdKREph2zWsS79q195HtT78ggNr0WBXIXx/MoUEeKfDS8EZZRiWzILpoFDeskIjxGnSvw2qqG6KCUbcLV+pmN56CPG6flVDe0Gc91pbRLf70/PIyttXAuy2B6RhSLXkx/XgCKr5S21vvPDs4Nz/jdAdmpXZA18CL8AbAx2qbO6viiT
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(82310400026)(7416014)(376014)(36860700016)(1800799024)(23010399003)(11063799006)(4143699003)(261009223027099003)(22082099003)(18002099003)(13003099007)(921020)(10067099003)(56012099006)(261102123227099003)(261026140227099003)(261026121527099003)(261021121427099003)(261021123027099003)(261028144727099003)(261022105027099003)(261022075727099003)(261022113327099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: g9lXjB3depepTdFlz/ju+FlfqFbJkYGF69Uj5bTkgtDN4kqdXUpI3dxBpjZVfAnCoxEqsCQLsQ84leAw/QXCI37ilN9PhDLFyBW+nEEQ0dM5jv1I18bf6xLfxAj/+K15MyKUpHW+WjkkEDYy/eRRa+dxLiAG9BwADKJZBRvgi8Ux6j9BLk1+FJv/674OxaHuyGKnDavJg/42FBcPFiN0Ii5wgC3+ns1FayihIG1cFISRp93R1Hy4y8bWAAdCPWXNDdoqRwjeFWke3JKkxpFGM1RYkL1jI6WQrWdKMgUmF40wsabPvgXore7yATHs1FtEAnQzueN4w/7nClWNDaeBv916frYE9WMMvLhGJ/mQsv4HHceNEB82tv8PlHdctziQIgFMGO351RmBkLCkC/NCRNTTuTDAluDHkcKva5xziUPe8072OVOieRFxNPoSgrdY
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 09:03:58.7047 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2c5c6176-db85-484a-c25d-08df4f8a092e
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: SJ1PEPF000037A5.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB9080
-Received-SPF: pass client-ip=2a01:111:f403:c112::7;
- envelope-from=Sairaj.K@amd.com;
- helo=CY3PR05CU001.outbound.protection.outlook.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=thuth@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -130,81 +170,59 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-22.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-
-On 12/1/2026 1:02 PM, Clément MATHIEU--DRIF wrote:
-> [Some people who received this message don't often get email from clement.mathieu--drif@bull.com. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
+Am 30.11.26 um 18:30 schrieb Philippe Mathieu-Daudé:
+> On 30/11/26 17:56, Alex BennÃ©e wrote:
+>> Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com> writes:
+>>
+>>> On 11/30/2026 8:27 AM, Brian Cain wrote:
+>>>> Link: https://lore.kernel.org/qemu-devel/20261123170050.4166517-4- 
+>>>> berrange@redhat.com/
+>>>> Signed-off-by: Brian Cain <brian.cain@oss.qualcomm.com>
+>>>> ---
+>>>>   tests/functional/arm/test_bpim2u.py     | 22 ++++++++++++++--------
+>>>>   tests/functional/arm/test_cubieboard.py | 15 ++++++++++-----
+>>>>   tests/functional/arm/test_orangepi.py   | 19 ++++++++++++-------
+>>>>   tests/functional/arm/test_replay.py     | 10 +++++++---
+>>>>   4 files changed, 43 insertions(+), 23 deletions(-)
 > 
-> I think I would have split the error detection to avoid giving two error messages in once.
-> I don't have strong argument for this.
-
-Could you please clarify what you mean by split the error detection ?
-
-Thanks
-Sairaj
-
 > 
-> In any case
+>>> I cached the asset at:
+>>> https://github.com/p-b-o/qemu-tests-cache/releases/download/cache/
+>>> d960131bed01a8bf48882ff133a37826dfdce84138f9a82e0bea331ba795fe78.deb
+>>>
+>>> I'll let the tests folks see if they want to use it, or update to
+>>> another location.
+>>
+>> We should either update the tests to use an available package or drop
+>> the tests completely. It looks like Armbian is still going so it would
+>> at least be worth trying their trixie images.
 > 
-> Reviewed-by: Clement Mathieu--Drif <clement.mathieu--drif@bull.com>
-> 
-> On Mon, 2026-11-30 at 15:42 +0530, Sairaj Kodilkar wrote:
->> Caution: External email. Do not open attachments or click links, unless this email comes from a known sender and you know the content is safe.
->>
->>
->> pc_iommu_pre_plug() used to reject any second vIOMMU unconditionally.
->> Relax that for TYPE_AMD_IOMMU_DEVICE so several AMD IOMMU instances can
->> be plugged into the machine.
->>
->> The check looks at the first vIOMMU as well as the new one, so an AMD
->> IOMMU cannot be combined with an Intel or virtio IOMMU in either order.
->> Intel and virtio vIOMMUs are still limited to a single instance.
->>
->> Signed-off-by: Sairaj Kodilkar <[sarunkod@amd.com](mailto:sarunkod@amd.com)>
->> ---
->>  hw/i386/pc.c | 10 +++++++---
->>  1 file changed, 7 insertions(+), 3 deletions(-)
->>
->> diff --git a/hw/i386/pc.c b/hw/i386/pc.c
->> index 1b1101af0c79..21135f984e8c 100644
->> --- a/hw/i386/pc.c
->> +++ b/hw/i386/pc.c
->> @@ -56,6 +56,7 @@
->>  #include "hw/cxl/cxl_host.h"
->>  #include "hw/usb/usb.h"
->>  #include "hw/i386/intel_iommu.h"
->> +#include "amd_iommu.h"
->>  #include "hw/net/ne2000-isa.h"
->>  #include "hw/virtio/virtio-iommu.h"
->>  #include "hw/virtio/virtio-md-pci.h"
->> @@ -1321,11 +1322,14 @@ static void pc_sp_mem_plug(const HotplugHandler *hotplug_dev,
->>  static void pc_iommu_pre_plug(PCMachineState *pcms, DeviceState *dev,
->>                                Error **errp)
->>  {
->> +    PCIOMMUEntry *first = QTAILQ_FIRST(&pcms->iommus);
->>      PCIOMMUEntry *entry;
->>
->> -    if (!QTAILQ_EMPTY(&pcms->iommus)) {
->> -        error_setg(errp, "QEMU does not support multiple vIOMMUs "
->> -                   "for x86 yet.");
->> +    if (first &&
->> +        !(object_dynamic_cast(OBJECT(dev), TYPE_AMD_IOMMU_DEVICE) &&
->> +          object_dynamic_cast(OBJECT(first->dev), TYPE_AMD_IOMMU_DEVICE))) {
->> +        error_setg(errp, "QEMU supports multiple vIOMMUs for x86 only with "
->> +                   "AMD IOMMU, and they cannot be mixed with other types");
->>          return;
->>      }
->>
->> --
->> 2.34.1
->>
+> These cases are useful for my area of maintenance please do not
+> drop them, it is still cached and working for maintainers and
+> developers to run tests since some time. OK to mark it skipped
+> on gitlab or if no cache available. It isn't because nobody is
+> willing to serve the files on public places that tests has to be
+> removed. This has be discussed over the last 5 years and there is
+> no official decision taken by the community on how to handle that.
+
+IMHO tests need to be reproducible by everybody, so if the asset is not 
+available in the internet anymore, it does not make too much sense to keep 
+the test around for private use. Otherwise we also won't know when a test 
+has been completely bitrotted unless one of the few private users tell us.
+
+So we should either update this test to use Pierrick's copy, or update to a 
+newer version of the asset on armbian.com. Could anybody propose a patch, 
+please?
+
+  Thanks,
+   Thomas
 
 
