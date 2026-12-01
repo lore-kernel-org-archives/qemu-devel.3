@@ -1,63 +1,107 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C97E606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 06:37:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DDB9606A325
+	for <qemu-devel@archiver.kernel.org>; Tue,  1 Dec 2026 06:45:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=picoheart.com header.i=@picoheart.com header.a=rsa-sha256 header.s=feishu2604151535 header.b=JzFCpACt
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xClKqbqJ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYHTq-0003am-Dp; Tue, 01 Dec 2026 01:36:46 -0500
+	id 1xYHc6-0006ue-NI; Tue, 01 Dec 2026 01:45:18 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <zhumingjie.123@picoheart.com>)
- id 1xYHTo-0003aH-T3
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 01:36:44 -0500
-Received: from va-2-29.ptr.blmpb.com ([209.127.231.29])
+ (Exim 4.90_1) (envelope-from <bmeng.cn@gmail.com>)
+ id 1xYHby-0006tQ-So
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 01:45:11 -0500
+Received: from mail-yx1-xb12e.google.com ([2607:f8b0:4864:20::b12e])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <zhumingjie.123@picoheart.com>)
- id 1xYHTm-0001qM-MK
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 01:36:44 -0500
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=feishu2604151535; d=picoheart.com; t=1796106989; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=y2pMa4bO2hJpNxMJnAUZ8q7t9E6F6t62XpaZRlfdmZk=;
- b=JzFCpACtPxsypI1SVK1fJGC2rb0Hv5N8+lM9NQaKv4PkcBVya/rscNwSfclPP4J3oQQHjC
- 9ca4CJNSez7ppauoBpD4zAc9CZRKCj8mLH68Y3aU7ZyAM2gSo5dTeypZtaRzOamDKrxqw0
- sSUduhWqYpUvzZT9KK91f1/44QqbSyJbu/QwNkaUKWLcKztuDttfJ+9xg5wBknIWyDwz6H
- st6HGaGfw+06m1TNzAfU+YQyQotGaWex+Kzo5RlzS8Dm1xUuOJceMXv7QD9TgDSbcr7xI1
- LFVvHbseyS6KKUle4yh2U8t+DrlUvfVWtmCp8J2zZqU5LOf97p87z1B8LWJo+A==
-X-Lms-Return-Path: <lba+26b0e6aeb+4c7dca+nongnu.org+zhumingjie.123@picoheart.com>
-In-Reply-To: <20261123090355.30085-1-zhumingjie.123@picoheart.com>
-Cc: <richard.henderson@linaro.org>, <pbonzini@redhat.com>, 
- <peterx@redhat.com>, <philmd@oss.qualcomm.com>, <npiggin@gmail.com>, 
- <adityag@linux.ibm.com>, <milesg@linux.ibm.com>, <harshpb@linux.ibm.com>, 
- <qemu-ppc@nongnu.org>, <wangziang.ok@picoheart.com>, 
- "Mingjie Zhu" <zhumingjie.123@picoheart.com>
-Received: from L67K0VQC6L ([114.94.228.66]) by smtp.feishu.cn with ESMTPS;
- Tue, 01 Dec 2026 14:36:26 +0800
-To: <qemu-devel@nongnu.org>
-Message-Id: <20261201063623.24919-1-zhumingjie.123@picoheart.com>
+ (Exim 4.90_1) (envelope-from <bmeng.cn@gmail.com>)
+ id 1xYHbu-0003TI-Tu
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 01:45:09 -0500
+Received: by mail-yx1-xb12e.google.com with SMTP id
+ 956f58d0204a3-67da62357acso1215851d50.0
+ for <qemu-devel@nongnu.org>; Mon, 30 Nov 2026 22:45:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796107503; cv=none;
+ d=google.com; s=arc-20260327;
+ b=Fnjf26cNAOPPy6+2Mdogk5yHCHpUJ/5oEjH5qVftps90bEfQfRK6K3jUtKZRYLMOmD
+ mqyfPXHDKRlPctah4FIibKoXtowigVRCU/v7U+nW7qQZicSJWIMlGssLgDApbr5CtQZA
+ zDAwUSG0ZPhwAJVOszGVy8qpBVeuGyEpm0hlB2dADJGL2FvfI2M4ndCJ3/9IZnk1MD+w
+ 2qMZD+Bj73ytC1xNlkyhx0AH2Du8AUoj8y0rrXku6uldj1+M324TvmuHAjt1FqXbb9um
+ hvdSJraK0bp9KN2z/rIspbDc1HEowNIKxmY7Q12Nkw3TfVe5noqCG5Rq7oG4qdylfnEY
+ PsGQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=lmD3RnyVUTYOgL43Ibxb7xX4Bwp0IcgddLYamqW+q+s=;
+ fh=qFRJImwOvcUy47w/xZa0bVMPmwnSToieZom3O1I5Dtk=;
+ b=PQO7Yly9D9JUOeHM0AzOufPcMMf4SdVFDMxP6+rfSu/DNtBjzF8WxHaMrgYVjSHnqv
+ eV6/sM+NpJthOTEerhLy/C3ZMasyJlV8H2pMjthcLJ9bWdwllw/igrgtKf9xE+IIrZlj
+ DhES/XK+TVJm5FxRL6WLhwIZdzvfnoneiddREgea9G0UVrpDT9v8HhJcTZ9ig2sTl9dY
+ h6DXL6TT71yXDnaozSg4A9BuTw8OtpxzUN2uGZB3y0E+BZICOlWVIfoevDJ702lWf+3Q
+ oieFLuqTcHtXDUu74vVpX+So1TOHZqZkn6KNhby42ffn15gsC73BWzXty3KFUgdsQ1aR
+ U+UQ==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796107503; x=1796712303; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=lmD3RnyVUTYOgL43Ibxb7xX4Bwp0IcgddLYamqW+q+s=;
+ b=xClKqbqJCihg1nLfdZvrSvkZsW8BXhbsZUO3sO2HXEGL4kvtmjxAdik7dzQvpnoNN5
+ Ogns3rzf+2Vp7QjQDjXumi70XyMjcav61vF9LiU+lTP4iicBbTa2RtUp76z6GogxzgrB
+ rFUoS4sdxgt5yXVTccr4uNa6oGDlsl1EN0eSq5d3OV7Kq2T04of5Ax3uT3J5V62eIul6
+ OnhEKO0ZzcqSi9pgpoLKJ28x11TV8NkHIcIh4KvZWnFeBlQ/ibjfhXvvcUCHP3YdXZfh
+ hrAnS0JGQVV2HV7wluk3tSeYOCqF8n75z7N9Q5NL8kL98n+h2uDnu+iwHsThuj3ToVcE
+ BgYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796107503; x=1796712303;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=lmD3RnyVUTYOgL43Ibxb7xX4Bwp0IcgddLYamqW+q+s=;
+ b=vpRAyz9+Q3VLtYG8utECg2dkTbqjm82y++8BxvWLln1qAVcx1Cnk7i4ctr/xXQeuAv
+ +lSmlBSJgD0U8iUhnyyxZuImrSu/XcUhDEpp44NfQGLuvoUQHFwAy8E4d8dkC5zllO7E
+ AXz8djiEpffKKd4NSaoBi3PF7bl/94oyq2xtQlH2bVy+Q3Dv+lTvfiUSQTk7TtEOKggs
+ l0j6ttjuXWsh3C7KjLwjsGxMbAicY7HX4IAZIlyHUyd74ITneyFTb2ZxGRAnqywfgOjQ
+ phe+lLQMzZoLhr8TJMKSPNAy9cRocxWY2U5PA6D3Q3eOR9HXrlxULJ5n4EdcOP3wITkC
+ H2dw==
+X-Gm-Message-State: APuU4Z/w3m41TZOCZOeTpZxCXeJz4Ggwzqb+tlPQBfGifIiFO4hc4OtF
+ Q6mx96ijbKWFETALbQ3Kbk7cAQ6Wqthjh6miGhpXfY3IQvuWDFUxPJ56qkubF8sc33JDrYve40x
+ ZKwGaldDuhFt3notwEAFlO7m2kPs0+Ig=
+X-Gm-Gg: AZFdTZckxu9XFWk6ds2h3z1E8r0i/XAN2ZI1m5gE1OqKvYTeYwgE0aZO3EObbiqcUfP
+ h4RNU3fuCNhzwMNdywG1g3UdOsZLTIq+7w1BQbXBRqTcJoNk9xymRIw9oTjIzrarHUCG/byQT4j
+ Oob8DR6n9ccUySPbW95HnLArCvG1fhU3/S9ABM/pYTIg3GnvHcepGEl4wH2su/DYnw94lkAWTnp
+ eOrV1rTzUhhq19fB6jPyMW1Uko7tzzm1KNulOss3dKdx+22bSMNrZd3B8AIee3rx9G+lS5QMMiQ
+ ckwA7xIjq7XkcbeooQLNPOzLDXMSEfIk6PiB8wdUbIa7rtITONmm3kqz5H4ZDNCzghHOmnIZ0GL
+ f1DlK7lOuQ+foxd0TuglHxJ9zq1OKb5BzwCclqT2uQMGjmFlaMYgvwZuxKpBBFtr7OkVuRls=
+X-Received: by 2002:a53:ac86:0:b0:67d:abbf:f8c8 with SMTP id
+ 956f58d0204a3-67df44dac20mr17535329d50.91.1796107503063; Mon, 30 Nov 2026
+ 22:45:03 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.54.0
-X-Original-From: Mingjie Zhu <zhumingjie.123@picoheart.com>
-Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset=UTF-8
-From: "Mingjie Zhu" <zhumingjie.123@picoheart.com>
-Subject: [PATCH v2] accel/tcg: Reject misaligned MMIO via the transaction
- failure path
-Date: Tue,  1 Dec 2026 14:36:23 +0800
-References: <20261123090355.30085-1-zhumingjie.123@picoheart.com>
-Received-SPF: pass client-ip=209.127.231.29;
- envelope-from=zhumingjie.123@picoheart.com; helo=va-2-29.ptr.blmpb.com
+MIME-Version: 1.0
+References: <20261130-audio-resettable-v1-0-8c05d5953617@gmail.com>
+ <20261130-audio-resettable-v1-1-8c05d5953617@gmail.com>
+In-Reply-To: <20261130-audio-resettable-v1-1-8c05d5953617@gmail.com>
+From: Bin Meng <bmeng.cn@gmail.com>
+Date: Tue, 1 Dec 2026 14:44:50 +0800
+X-Gm-Features: Aa3M54qSdNpR9TkJbns8yNmXj9cZ9Zdz40Po5TceniQhzmoQcQP5rwgLrwF0Y9U
+Message-ID: <CAEUhbmVuNDtY15WoUSdz7JQhjg8XKcmuwL1a+0gLB+T+FLP24A@mail.gmail.com>
+Subject: Re: [PATCH 1/8] hw/audio/via-ac97: Convert to Resettable interface
+To: =?UTF-8?Q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
+Cc: qemu-devel@nongnu.org, Gerd Hoffmann <kraxel@redhat.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2607:f8b0:4864:20::b12e;
+ envelope-from=bmeng.cn@gmail.com; helo=mail-yx1-xb12e.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -70,149 +114,28 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-23.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-int_ld_mmio_beN() and int_st_mmio_leN() split an MMIO access into
-aligned pieces and dispatch the first piece before any later check, so
-a region that rejects unaligned access can never refuse the original
-transaction (issue #3578).
+On Mon, Nov 30, 2026 at 11:48=E2=80=AFAM Oscar Alejandro S=C3=A1nchez Lucer=
+o
+<aleszlucero@gmail.com> wrote:
+>
+> Replace the deprecated device_class_set_legacy_reset() with the
+> three-phase ResettableClass interface by setting phases.hold directly,
+> as TYPE_PCI_DEVICE does not implement a parent reset method.
+>
+> Signed-off-by: Oscar Alejandro S=C3=A1nchez Lucero <aleszlucero@gmail.com=
+>
+> ---
+>  hw/audio/via-ac97.c | 8 +++++---
+>  1 file changed, 5 insertions(+), 3 deletions(-)
+>
 
-Add mmio_unaligned_rejected(), run once before the split while the
-original width is known.  It passes the access when it is aligned, when
-the region sets valid.unaligned, or when it is aligned to the device
-register width MIN(impl.max_access_size ?: 4, size); otherwise it asks
-for the transaction to fail.  Using the register width rather than the
-merged width keeps an 8-byte STRD that only needs 4-byte alignment
-legal.
-
-On failure call io_failed(MEMTX_DECODE_ERROR) without returning.  When
-the target turns the failure into a guest exception it does not return,
-so no fragment reaches the device; if failures are ignored, the hook is
-absent, or the hook simply returns, execution falls through to the
-unchanged split loop, preserving upstream behaviour instead of dropping
-the access.
-
-The sub-page container only forwards accesses and has no alignment
-constraint of its own, so mark it valid.unaligned; otherwise the check
-reads the container's zero default as the leaf device's policy and
-rejects legal accesses such as a PCI 16550 read at offset +1.
-
-The OCC common area is a byte-granular SRAM image with constant lookup
-reads and ignored writes (impl.min_access_size = 1), and skiboot reads
-a 2-byte field here from the odd offset 0x1f.  Mark its ops
-valid.unaligned to match the implementation; this affects only the
-common area window, not XSCOM or the other OCC register regions.
-
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/3578
-Signed-off-by: Mingjie Zhu <zhumingjie.123@picoheart.com>
----
-Changes since v1:
-- report the device fault with io_failed(MEMTX_DECODE_ERROR) instead
-  of cpu_unaligned_access(), and fall through to the split loop when
-  the target cannot take the fault;
-- mark the sub-page container and the OCC common area
-  valid.unaligned rather than assuming the flag is set everywhere;
-- measure alignment against MIN(impl.max_access_size ?: 4, size), not
-  the merged access width, so a 4-byte-aligned STRD stays allowed.
-
-Testing:
-- ACLINT mtimecmp +4 8-byte access: mcause 5 on load and 7 on store,
-  with zero device-side fragments;
-- PCI 16550 +1 and a virtio-mmio device behind a sub-page keep the
-  upstream split accesses;
-- the page-boundary two-byte read still returns 0xff5a;
-- x86 VGA unaligned store/load readback succeeds with no fault
-  synthesised;
-- AST1030 I3C STRD attaches, and PowerNV 8/9/10/11 skiboot reach the
-  "Kernel is zeros" checkpoint with no Fatal MCE.
-
- accel/tcg/cputlb.c | 27 +++++++++++++++++++++++++++
- hw/ppc/pnv_occ.c   |  1 +
- system/physmem.c   |  1 +
- 3 files changed, 29 insertions(+)
-
-diff --git a/accel/tcg/cputlb.c b/accel/tcg/cputlb.c
-index d79eae58df..1fa7d7e2d3 100644
---- a/accel/tcg/cputlb.c
-+++ b/accel/tcg/cputlb.c
-@@ -1263,6 +1263,23 @@ static void io_failed(CPUState *cpu, CPUTLBEntryFull *full, vaddr addr,
-     }
- }
- 
-+static bool mmio_unaligned_rejected(MemoryRegion *mr,
-+                                    hwaddr mr_offset, unsigned size)
-+{
-+    if (likely((mr_offset & (size - 1)) == 0) ||
-+        mr->ops->valid.unaligned) {
-+        return false;
-+    }
-+    {
-+        unsigned unit = mr->ops->impl.max_access_size ?: 4;
-+        unit = MIN(unit, size);
-+        if ((mr_offset & (unit - 1)) == 0) {
-+            return false;
-+        }
-+    }
-+    return true;
-+}
-+
- /* Return true if ADDR is present in the victim tlb, and has been copied
-    back to the main tlb.  */
- static bool victim_tlb_hit(CPUState *cpu, size_t mmu_idx, size_t index,
-@@ -1896,6 +1913,11 @@ static uint64_t int_ld_mmio_beN(CPUState *cpu, CPUTLBEntryFull *full,
-                                 int mmu_idx, MMUAccessType type, uintptr_t ra,
-                                 MemoryRegion *mr, hwaddr mr_offset)
- {
-+    if (mmio_unaligned_rejected(mr, mr_offset, size)) {
-+        io_failed(cpu, full, addr, size, type, mmu_idx,
-+                  MEMTX_DECODE_ERROR, ra);
-+    }
-+
-     do {
-         MemOp this_mop;
-         unsigned this_size;
-@@ -2410,6 +2432,11 @@ static uint64_t int_st_mmio_leN(CPUState *cpu, CPUTLBEntryFull *full,
-                                 int mmu_idx, uintptr_t ra,
-                                 MemoryRegion *mr, hwaddr mr_offset)
- {
-+    if (mmio_unaligned_rejected(mr, mr_offset, size)) {
-+        io_failed(cpu, full, addr, size, MMU_DATA_STORE, mmu_idx,
-+                  MEMTX_DECODE_ERROR, ra);
-+    }
-+
-     do {
-         MemOp this_mop;
-         unsigned this_size;
-diff --git a/hw/ppc/pnv_occ.c b/hw/ppc/pnv_occ.c
-index b9f69daffc..a395d39201 100644
---- a/hw/ppc/pnv_occ.c
-+++ b/hw/ppc/pnv_occ.c
-@@ -167,6 +167,7 @@ const MemoryRegionOps pnv_occ_sram_ops = {
-     .write = pnv_occ_common_area_write,
-     .valid.min_access_size = 1,
-     .valid.max_access_size = 8,
-+    .valid.unaligned = true,
-     .impl.min_access_size = 1,
-     .impl.max_access_size = 8,
-     .endianness = DEVICE_BIG_ENDIAN,
-diff --git a/system/physmem.c b/system/physmem.c
-index a7300bb9d9..6aeafa3bbe 100644
---- a/system/physmem.c
-+++ b/system/physmem.c
-@@ -2958,6 +2958,7 @@ static const MemoryRegionOps subpage_ops = {
-     .impl.max_access_size = 8,
-     .valid.min_access_size = 1,
-     .valid.max_access_size = 8,
-+    .valid.unaligned = true,
-     .valid.accepts = subpage_accepts,
-     .endianness = DEVICE_NATIVE_ENDIAN,
- };
--- 
-2.34.1
+Reviewed-by: Bin Meng <bin.meng@processmission.com>
 
