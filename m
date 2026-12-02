@@ -1,88 +1,90 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2B6760A5BD3
-	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 22:50:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69552606A322
+	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 22:56:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=hVCsG7EX
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=DAZlVRMy
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYt8x-0002A6-4h; Wed, 02 Dec 2026 17:49:44 -0500
+	id 1xYtEr-0003Zn-LX; Wed, 02 Dec 2026 17:55:49 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xYt8s-00029o-0K
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 17:49:38 -0500
-Received: from mail-pf1-x431.google.com ([2607:f8b0:4864:20::431])
+ id 1xYtEp-0003Z8-K7
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 17:55:47 -0500
+Received: from mail-pf1-x429.google.com ([2607:f8b0:4864:20::429])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xYt8q-0003kZ-4G
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 17:49:37 -0500
-Received: by mail-pf1-x431.google.com with SMTP id
- d2e1a72fcca58-8b32bc605d9so6579480b3a.2
- for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 14:49:35 -0800 (PST)
+ id 1xYtEo-0007P1-4A
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 17:55:47 -0500
+Received: by mail-pf1-x429.google.com with SMTP id
+ d2e1a72fcca58-8c20d68c83fso190390b3a.0
+ for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 14:55:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796251774; x=1796856574; darn=nongnu.org;
+ d=linaro.org; s=google; t=1796252144; x=1796856944; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:to:subject:user-agent:mime-version:date:message-id
  :from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=fI5uTNSq6347xLRlFQa9eAm9932OQH6UA7D2exSqJps=;
- b=hVCsG7EXwFiDlKLGY1GTxGHT6nZynxTi4zFAUC5pPRFe5jhq7x/Q8sNo3vXfFDpeMY
- 7EKio0n/dsj/mQt6+mrJgNQ2JO5aISeY5SNxqqdoUoAwCxRquWt0uADPv72f3aOJUqAI
- 3Qz6RQjWGnUa8c12iBcLsJk8802d6T5N9+v2gcZjDWYBEcRSif59aC7t1QomtQNS4wTt
- Dv9VhJ+lF+zmuChW3RFut0Q/AJfiVbSai6FSbthTpfnP8eMiPgFSphfPtGoHrnEjEQq2
- NSXwX2Kw/Bui4pZKAnDEuFk9I26uNx2NGQCgvbmHbjLwzZM1rJMJEp4suG3QBs8R1R3V
- gZiw==
+ bh=RqLYRuH5FOId1Leag0d+BtXm5NK5kWUo/zD+oRxXifs=;
+ b=DAZlVRMy36uLN71L375A5x9LenIzArXzSpoeNNeDDtZ4yhTjILQMnwmnXXekhYQTgE
+ O1t4tiwEUh1uTybcze+qQ3Y12tVBV7cAQHDoa2dh/pcVAi2zj8khsOxBppOsk0FnRsGT
+ zxqWEd2Gm+OJpcJf8R6wWKaPoU/zfycGX0Y9xzOjDgCFUA4VhAnFf/oZDoAzZfJZ0eVC
+ JcrhgIwFyyLNueNJcyGWWppYLgyxF8pqcIggs4zpBkrxFpkcfStoh20vNSvDmfYw/Dgj
+ VEI0qVM91a6qy+1ZGQps221sU9W0lguGGez3o027rksDEqArFB1tvf2qtJYfjjHsAFio
+ LpLA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796251774; x=1796856574;
+ d=1e100.net; s=20260707; t=1796252144; x=1796856944;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:to:subject:user-agent:mime-version:date:message-id
  :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=fI5uTNSq6347xLRlFQa9eAm9932OQH6UA7D2exSqJps=;
- b=keyhMYb+9heQmCOWHHCtSB18E9PGJcKJ76GbuBeLA28ptYbVHdSmODVup4UvMoBZgk
- ROJs1k2GWwIvvKAhaF8h+kpeUNrz/vXGM2XPQjz9JkT88DPnWhftxt1507sh6SW37ZYt
- zp6GDXMRRDVvEkL85ekUARer4nzu8AHmGV9YyQ5eGy7Nm/7yCD4LQYtNiiM6pRsemj2Z
- NID3+VMlgeZcCeU5QkCMTjz1hYfdRqpIUpCevS5D6S3c5siswkLPaE0DUDC8OQR+y/cR
- VXugytP7s6Gj/GNhnQIYBPkLKkZb+7PRWKP8AvfTn7qvqOvmFRdM1s/QcqDV8y3V6YB7
- Jwxg==
-X-Gm-Message-State: APuU4Z/xIgds/CCT0tL0NtL4YqRJll+t4xgTzpGSaG+aGqycsWu0RfVb
- xvO73Dh7KYtL0bEBTsoN7h8D3u+Z1B4m6Sme8tzrpmOpWVAOBW3/BMxSxAMFTSsiBKhwQ+eXlwT
- mLKPQ
-X-Gm-Gg: AZFdTZetx4darT+LqKP203+HMcCu93qZnRzO//u0IhB0mIDpgbFTbHv4exSj1nPD/aO
- bLQKxS29YWuuX0uiy/gE4i6zys3LDnKKseXl0BRjQP08RijxRiP14GRh8grmyR/vgx5Hx001/kV
- 2dhwAjB0LM+t/qALYIIySDZ42RsmU5sgU65M4C/WAkvFpyvW7wM/81P8/Qf8MkWfoZROnmNRSiF
- rx6yOL7Qz1fww4rkzKsIEHEAwJfB58dnk5L2D/aZLHSVoNZYD/WF7DrCk6piN1+Ln0UMyK5fk8k
- 2tGy1PA8IDtwMHNfrO3PkHTdR4IWrjJhtS4mrplDbWhF5HpgUDvrHMGMST3C+tWQF7zTduLpDd5
- 3kZesjChzRx6zUKaIjDBLBd4Ul/vu9CTNHgImiOCRUE9itnHoV5TvHc3x3Xzgt3TYE/j7RIce3a
- VaBGpHsW2yIRIhyFnIiiW6sawLKz4YASBeNLWLOFdETtKvoLMlvlLIT6AK/ZWnB634KSiUqJzcw
- ZDWTegawsqUYnkc73150sjZoES20YPjl4myCd83KdWrAlrxJWCJMgIKPUpEOFxHGSznikP64f21
- zJNt/7zxh5g+RT6jxBSBT1WKe3zzPwtzU2UQuIWOlOfrKWeEuI+xcJBar02lMxjqn8HkfA==
-X-Received: by 2002:a05:6a00:1d8b:b0:881:fffd:26ab with SMTP id
- d2e1a72fcca58-8c87bfa89d3mr41872136b3a.24.1796251774132; 
- Wed, 02 Dec 2026 14:49:34 -0800 (PST)
+ bh=RqLYRuH5FOId1Leag0d+BtXm5NK5kWUo/zD+oRxXifs=;
+ b=JfE35e1vyrrJ42COQ87XLyHq4Te+h2bIwLLgjSm1rVzvaAriytaTN6itn8VDsFDUKF
+ KDNxbbWpauvAkuKa7kvwJY2qFjLB+LThrwyyfv1Biq0nM8k7aKA+TuWc6t9XaZ19alrV
+ ChuSifrpRXBIvka8W04YTjxMRRlsGEt9+xCKN178g7jiZKyzZAfuzNT6GjYk9USGfxcW
+ cj3pTAdo3LSUhHoKlGdue5f2ddDqzl4jHs+DQGJ0D3ex049R+epJPozoUAjeG1kG0rk5
+ cIwAzvtMKabResIJc3DYWCwkzqPGYT7KFmLX3lPa3AGhxiordHb4xljsahm1vQvLwGxA
+ s8ag==
+X-Gm-Message-State: APuU4Z9mnrNJ5w2h87mTTnq9UOdwM6J3PGmwfSeTsBOUZ9ZZbD1zFH0I
+ bANYkDRO97NDnDmZMa0cJJ+ZCJPn0ntJnT+47mkRzvEvTpskMH6MqBBllyzIgHjvm85D7825DYD
+ ElED0
+X-Gm-Gg: AZFdTZfytaGcw8R9+sDYjk1XOaPaRR9fpGDeQJJbDDQyt3ALrpLD9QlvfCzvctZ2XZI
+ syAXnz2r0WJPWrLKrSf/WM4eQgjhNPVKooTgxUsK/23jEma6MNNdUTY+Xuul2V/CQv9u9u4KgcU
+ SsYypg3NNknL74VkY+/Z1uiLSOoiP7KlUdG6yit3gQoGK/0JRrj37XxKx2NM4QYL3qPAQhub4Q1
+ RhEtIsybYwW3JYsBVFWs1NyALHB667hhk8NuMIdHnAxHs2uKffz/ncvIAQ/GHUwEI+OdnG39p6j
+ JkuqPm+eNMhsnp00XGJHUM/0FtY6z1tpAYta32l6ybW/UTqnFjM9h/sd7afkvQozEjL18C0ZLHz
+ s2m6LNFcOkn27BJDfT7sUs10aDPgF2H11g7KbLG2pHNc4nyLnPfXUgXVFi/Rbma+VPFKCL9egFh
+ mH6BHn8XLLeUAEctvgs6aXSwZIl4ID2aR1HHkaQeFm+uxXpB01om1VVS2/oFLTxdHeMWA1qUTsR
+ HU4UyC3xPgkSoSSvGLccAtWod7DsKqamyPXBqpn7iUj/bND/P9KEpnw14R9736f1j4KxBI2fo2r
+ eZIA4l3REdr8Ef4xBT8rUqHOX0c8p7/NW3u4cgV9xgVUvh+zrWOgjLJlFovhmwr/7smqZISxeDB
+ fp80SZ97pni9T5bM=
+X-Received: by 2002:a05:6a00:908e:b0:888:cf3:e4b6 with SMTP id
+ d2e1a72fcca58-8dccc50bdaamr130789b3a.30.1796252144019; 
+ Wed, 02 Dec 2026 14:55:44 -0800 (PST)
 Received: from [192.168.0.4] (174-21-68-150.tukw.qwest.net. [174.21.68.150])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8c873c1cfafsm22922377b3a.50.2026.12.02.14.49.33
+ d2e1a72fcca58-8d329855224sm10842264b3a.38.2026.12.02.14.55.43
  for <qemu-devel@nongnu.org>
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 02 Dec 2026 14:49:33 -0800 (PST)
-Message-ID: <b13ba86b-e31e-4e8c-b5cf-2bc711e988e8@linaro.org>
-Date: Wed, 2 Dec 2026 14:49:31 -0800
+ Wed, 02 Dec 2026 14:55:43 -0800 (PST)
+Message-ID: <c7b7341f-7ec3-46cc-8c87-cf435a09b74a@linaro.org>
+Date: Wed, 2 Dec 2026 14:55:42 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RISU] configure: Support native OpenBSD builds
+Subject: Re: [PATCH RISU] risu: Handle short reads when replaying a trace from
+ stdin
 To: qemu-devel@nongnu.org
-References: <20261202214336.43803-1-philmd@oss.qualcomm.com>
+References: <20261202215113.44179-1-philmd@oss.qualcomm.com>
 From: Richard Henderson <richard.henderson@linaro.org>
 Content-Language: en-US
-In-Reply-To: <20261202214336.43803-1-philmd@oss.qualcomm.com>
+In-Reply-To: <20261202215113.44179-1-philmd@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::431;
- envelope-from=richard.henderson@linaro.org; helo=mail-pf1-x431.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::429;
+ envelope-from=richard.henderson@linaro.org; helo=mail-pf1-x429.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -109,53 +111,23 @@ X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/2/26 13:43, Philippe Mathieu-Daudé wrote:
-> OpenBSD has no gcc, use cc. Also do not run 'ln -sf Makefile .' in an
-> in-tree build: BSD ln replaces the Makefile by a symlink to itself.
+On 12/2/26 13:51, Philippe Mathieu-Daudé wrote:
+> With "-t -" the trace is read from a pipe, where read() may return
+> fewer bytes than requested, which was reported as an I/O error.
+> Loop until the whole record is read, retrying on EINTR.
 > 
-> Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+> Without zlib this is how a compressed trace has to be replayed:
+> 
+>    $ gunzip -c trace.gz | risu -t - image.bin
+> 
+> Signed-off-by: Philippe Mathieu-Daudé<philmd@oss.qualcomm.com>
 > ---
->   configure | 7 ++++++-
->   1 file changed, 6 insertions(+), 1 deletion(-)
-> 
-> diff --git a/configure b/configure
-> index 39275a2..ec351f0 100755
-> --- a/configure
-> +++ b/configure
-> @@ -171,6 +171,10 @@ for opt do
->     esac
->   done
->   
-> +# OpenBSD has no gcc, its native compiler is cc (clang)
-> +if test "x${CROSS_PREFIX}" = "x" && test "$(uname -s)" = "OpenBSD"; then
-> +    CC="${CC-cc}"
-> +fi
->   CC="${CC-${CROSS_PREFIX}gcc}"
->   AS="${AS-${CROSS_PREFIX}as}"
->   LD="${LD-${CROSS_PREFIX}ld}"
-> @@ -183,7 +187,8 @@ fi
->   
->   # Are we in a separate build tree? If so, link the Makefile
->   # so that 'make' works.
-> -if test ! -e Makefile || test -s Makefile; then
-> +# (not in-tree: BSD "ln -sf" would turn the Makefile into a loop)
-> +if test "${SRCDIR}" != "$(pwd)"; then
->       echo "linking Makefile..."
->       BUILD_INC="-I $(pwd)"
->       ln -sf "${SRCDIR}/Makefile" .
+>   risu.c | 16 +++++++++++++++-
+>   1 file changed, 15 insertions(+), 1 deletion(-)
 
-Maybe better to match qemu:
+Reviewed-by: Richard Henderson <richard.henderson@linaro.org>
 
-# Preferred compiler:
-#  ${CC} (if set)
-#  ${cross_prefix}gcc (if cross-prefix specified)
-#  system compiler
-if test -z "${CC}${cross_prefix}"; then
-   cc="cc"
-else
-   cc="${CC-${cross_prefix}gcc}"
-fi
-
+That said, why wouldn't you have native libz.a?
 
 r~
 
