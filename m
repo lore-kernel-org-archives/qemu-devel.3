@@ -1,66 +1,97 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D023606A31A
-	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 08:07:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15733606A31A
+	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 08:09:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=EiyXfKps
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q77HhTSf
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYfMZ-00055s-1N; Wed, 02 Dec 2026 03:06:51 -0500
+	id 1xYfOh-00060C-9m; Wed, 02 Dec 2026 03:09:03 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xYfMU-00055C-UL; Wed, 02 Dec 2026 03:06:47 -0500
-Received: from canpmsgout05.his.huawei.com ([113.46.200.220])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xYfMS-00089Q-8L; Wed, 02 Dec 2026 03:06:46 -0500
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
- c=relaxed/relaxed; q=dns/txt; h=From;
- bh=4yBmvuB3nfZr4UgcPd3yjfQDp0GJpJvavAsTu1NFICM=;
- b=EiyXfKps/wEIqZy3pZlKnXEGWs9Y4ZxV6sFXldaP36owDqsfTAcvfYKCRNww4uRAADOq7rABB
- U7hOgSs1EEoPOLmShdNnqtJy9Zm0vI5+V+5ypRC48eDYgCx5mJMFECRZVgwreUApRRETI1/oByH
- w565YtuKf8WIuFaobLxeuq4=
-Received: from mail.maildlp.com (unknown [172.19.163.104])
- by canpmsgout05.his.huawei.com (SkyGuard) with ESMTPS id 4jfVgb5HRKz12LJb;
- Wed,  2 Dec 2026 16:05:47 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
- by mail.maildlp.com (Postfix) with ESMTPS id 4AAE74057F;
- Wed,  2 Dec 2026 16:06:31 +0800 (CST)
-Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 2 Dec
- 2026 16:06:30 +0800
-Message-ID: <d9b0f299-8625-411d-a17f-4aab609ebc16@huawei.com>
-Date: Wed, 2 Dec 2026 16:06:30 +0800
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xYfOf-0005zR-8u
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 03:09:01 -0500
+Received: from mail-pj1-x1035.google.com ([2607:f8b0:4864:20::1035])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xYfOd-0007f0-R7
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 03:09:01 -0500
+Received: by mail-pj1-x1035.google.com with SMTP id
+ 98e67ed59e1d1-3b532f8a51eso2476290a91.1
+ for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 00:08:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796198938; x=1796803738; darn=nongnu.org;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=xaDtJWqFzwq4ttX6HlsR32BtSbTztanNgIPG7HcKWos=;
+ b=q77HhTSf+aFdSs2rVJv25flD5NSCK1fxgVwKciujxd9LnLvioStjZ7LaE+Hg0FavgD
+ q1+y3oOhh7BVtsU3Pw0ufvsy3sWanuio4swgiy3PO8k2jPeocpFVDnmLnw5m2LBW8is/
+ q2XPHEV82RKlF8LvnpGqhRdqhgXLH8ekMWr7JwpeEl1boMtVweHXB/4SiWU7KmPi/OKv
+ eFyDDCDDMiRUrjiyS7qMxsyEUMr7/j6eujtA92AJRmxlYnuQvAhH8iI0RMbeMyGm/ZBp
+ zXkeVK0Jk3heept5T+zes3R7gVRwUmaYwXB3z/tP9zlSAhDcGFJ2yb0KiVYh5g4bK9QF
+ 5tSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796198938; x=1796803738;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=xaDtJWqFzwq4ttX6HlsR32BtSbTztanNgIPG7HcKWos=;
+ b=ce/CLIAVafFeHEv9tFbypvZrDshs3aVz9HCt76/iqzedgmLn9HOZqaUfvbKH3EF7+m
+ 6gqmYOMxQPQtiTvgsrrrdvq82J+C82B1Zbl8zD+X+eF0vfZGWRz4bifU4N+wAL32cZ7Y
+ dQGIS9kSBzF/tbXNglt7sGAKSP3vQXoK8FxSNWMUhere2+f2Me2JzP8tYc/YxZf/FZj6
+ VHoTEmIpH9EHNJYFnJYBaUxAUtSN29Vdn1ABP62EMDB33whYZNvXURXjgdrPti+HGVGZ
+ QzcK0tTH7ndCbesu52MMENsvjUiLQCRJWNmYgJPoNbGmOXZGtn7KCkAGbT5mrg3GguHH
+ vhvQ==
+X-Gm-Message-State: APuU4Z+pP+KglAn2XeglW5mbwCbLLMb7MlOls5iXXHi7J5Vn0/7QfQeE
+ t4rqkiEO15iaqH0Q0DgLpkZFPeXFYznr2rXhcp+vR39NvzH6lJ33e2TUupDpYKBJ
+X-Gm-Gg: AZFdTZeQMhU208A9wr8kraskSwduDzzskanSQ1gff2VZDxQ6aKtH9WTnNQ9Fz/G3oFR
+ GHeL2sTCYvqs0im/CIMWEu3j9Lo1mIed8r5r7hc3xyEcltk/L5FjIM0Wr9b2j04dBZq7un7H9JY
+ pauYkco2i6ZMKk/KrAOD0Mwu99RFenGH2cJrBajagl7zkIYHALTjAUDFvmR7machVKJr94cfX7Q
+ 9fyJjv0dyKuGPaCCq7vcWjiRP+yi/tRPk1FgiWFKIYPxGgAAqHhFaOQnjabqluVkyU62+NFwN2M
+ mzx/Z1oUuRw5B5Oi+leezv8Re89Yb8tTFSXcL+Gx+2DRTey1cWq2mOO5O+VHlZTL3hOJt4GzK6R
+ QXskSMzFMH0QQJ+XseCdNAHYCoreu6eHf5TlppOFiacPnhEvldiLxvpPC4n89zqwQjXPuO4h5a3
+ qZiigToHSRzIQdFKmblrYDcyaGaPWRNDsoiGWQ1UO48xB08aagqGX10nCGwU9Ued5GCX+sGGcRr
+ eBFSg0hhBmG6FslFuDdbu+YtAyrxtFwNnduvd7vrUHBbdvpOTrJMz9/ATx4Jz3jVWT4xPebJxyD
+ JvAAKruHpenOcdIY3s4W6LZivtZb3EErkqE+ljpWFB6SQlffjqg7+LJxRGCKt7SazbSG3a2kUsD
+ fecrZunrsCEJkvPMMDz4NPSGhsoqRyGkp
+X-Received: by 2002:a17:90b:4ad0:b0:3b3:cae0:2b68 with SMTP id
+ 98e67ed59e1d1-3b41c95e7cbmr41233418a91.48.1796198938139; 
+ Wed, 02 Dec 2026 00:08:58 -0800 (PST)
+Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
+ [2605:bc80:3010:104:21e:67ff:fefd:7034])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b53479b149sm27891374a91.6.2026.12.02.00.08.57
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 02 Dec 2026 00:08:57 -0800 (PST)
+From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
+Subject: [PATCH 0/4] hw/misc/macio: Convert PowerMac devices to Resettable
+ interface
+Date: Wed, 02 Dec 2026 08:08:55 +0000
+Message-Id: <20261202-macio-resettable-v1-0-29edd4e17400@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 12/37] hw/arm/mpam: Implement MBW bandwidth partitioning
-To: Jonathan Cameron <jic23@kernel.org>, Jinjie Ruan <2118537295@qq.com>
-CC: <anisinha@redhat.com>, <armbru@redhat.com>, <eblake@redhat.com>,
- <imammedo@redhat.com>, <michael.roth@amd.com>, <mst@redhat.com>,
- <pbonzini@redhat.com>, <peter.maydell@linaro.org>, <qemu-devel@nongnu.org>,
- <qemu-arm@nongnu.org>
-References: <20261016094733.1898485-1-2118537295@qq.com>
- <tencent_9549CC801F23AD64A5614E042356DD964B0A@qq.com>
- <20261103013131.25c03bf4@jic23-hlaptop>
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-In-Reply-To: <20261103013131.25c03bf4@jic23-hlaptop>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
- kwepemk200008.china.huawei.com (7.202.194.74)
-Received-SPF: pass client-ip=113.46.200.220;
- envelope-from=ruanjinjie@huawei.com; helo=canpmsgout05.his.huawei.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIKGbm5icma9blFqcWlKSmJSTqmthnpZonmZpmWZiYaAE1FZQlJqWWQE
+ 2MjoWwi8uTcpKTS4BmaNUWwsAtMGI9nQAAAA=
+X-Change-ID: 20261202-macio-resettable-87fa7f99f480
+To: qemu-devel@nongnu.org
+Cc: Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>, qemu-ppc@nongnu.org, 
+ =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
+X-Mailer: b4 0.16.0
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1035;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pj1-x1035.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -73,76 +104,39 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Convert all remaining devices in hw/misc/macio away from the deprecated
+device_class_set_legacy_reset() wrapper to the ResettableClass interface
+(hold phase), moving towards removing the legacy_reset callback from
+DeviceClass once all callers are migrated (as noted in
+include/hw/core/qdev.h).
 
+Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+---
+Oscar Alejandro Sánchez Lucero (4):
+      hw/misc/macio/cuda: Convert to Resettable interface
+      hw/misc/macio/gpio: Convert to Resettable interface
+      hw/misc/macio/mac_dbdma: Convert to Resettable interface
+      hw/misc/macio/pmu: Convert to Resettable interface
 
-在 2026/11/3 9:31, Jonathan Cameron 写道:
-> On Fri, 16 Oct 2026 17:47:06 +0800
-> Jinjie Ruan <2118537295@qq.com> wrote:
-> 
->> From: Jinjie Ruan <ruanjinjie@huawei.com>
->>
->> Add the memory-bandwidth controls: MPAMF_MBW_IDR (16-bit BWA_WD
->> fraction, MIN/MAX/PBM/PROP support, BWPBM_WD = MPAM_MBW_PART)
->> with HAS_MBW_PART on the memory subtype, and read/write handling
->> for MBW_MIN, MBW_MAX, MBW_PROP and the MBW_PBM bitmap per
->> selected internal PARTID.
->>
->> Note the MBW_MIN write mask check references the CMIN mask --
->> a leftover fixed later by the CMIN/CASSOC patch.
->>
->> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-> 
-> I'm a bit amused that the Todo from my RFC is still here and
-> not fixed.  Needs doing.
-> 
->> ---
->>  hw/arm/mpam.c | 73 +++++++++++++++++++++++++++++++++++++++++++++++++++
->>  1 file changed, 73 insertions(+)
->>
->> diff --git a/hw/arm/mpam.c b/hw/arm/mpam.c
->> index 2b1401e..7c33ec4 100644
->> --- a/hw/arm/mpam.c
->> +++ b/hw/arm/mpam.c
-> 
->>      case A_MPAMF_MPAMCFG_CPBM0...
->>          (A_MPAMF_MPAMCFG_CPBM0 + ((MPAM_CACHE_PART + 31) / 32 - 1) * 4):
->>      {
->> @@ -445,6 +490,22 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
->>          mpamf->per_nrw_id[nrw_part_sel].cfg_cpbm[array_offset] = value;
->>          return;
->>      }
->> +    case A_MPAMF_MPAMCFG_MBW_PBM0...
->> +        (A_MPAMF_MPAMCFG_MBW_PBM0 + ((MPAM_MBW_PART + 31) / 32 - 1) * 4):
->> +    {
->> +        uint32_t array_offset;
->> +
->> +        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_MBW_PART)) {
->> +            qemu_log_mask(LOG_UNIMP,
->> +                          "MPAM: Unexpected write to MBW_PBM when !HAS_MBW_PART\n");
->> +            return;
->> +        }
->> +        /* TODO: Figure out write mask to check this stays in write bits */
-> 
-> Indeed that needs doing.  Wasn't I lazy in that RFC? :)
+ hw/misc/macio/cuda.c      | 7 ++++---
+ hw/misc/macio/gpio.c      | 7 ++++---
+ hw/misc/macio/mac_dbdma.c | 7 ++++---
+ hw/misc/macio/pmu.c       | 7 ++++---
+ 4 files changed, 16 insertions(+), 12 deletions(-)
+---
+base-commit: bbece0805c03c25f51a8cd89c39142f4f76a6567
+change-id: 20261202-macio-resettable-87fa7f99f480
 
-Will update the author and do the todo.
-
-> 
-> 
-> 
->> +        array_offset = (offset - A_MPAMF_MPAMCFG_MBW_PBM0) / sizeof(uint32_t);
->> +
->> +        mpamf->per_nrw_id[nrw_part_sel].cfg_mbw_pbm[array_offset] = value;
->> +        return;
->> +    }
-> 
+Best regards,
+--  
+Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
 
