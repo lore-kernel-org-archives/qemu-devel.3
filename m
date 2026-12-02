@@ -1,97 +1,102 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF80A606A334
-	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 15:36:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8430606A33A
+	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 15:42:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ksJ614jC
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ygI8HpaQ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYmNh-0007g1-4d; Wed, 02 Dec 2026 10:36:29 -0500
+	id 1xYmSw-0000Od-LN; Wed, 02 Dec 2026 10:41:54 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xYmNL-0007dn-V9
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 10:36:08 -0500
-Received: from mail-wr1-x431.google.com ([2a00:1450:4864:20::431])
+ id 1xYmSs-0000Nj-4o
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 10:41:50 -0500
+Received: from mail-wm1-x336.google.com ([2a00:1450:4864:20::336])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xYmNG-0007wE-5k
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 10:36:05 -0500
-Received: by mail-wr1-x431.google.com with SMTP id
- ffacd0b85a97d-492f0a1b685so9566788f8f.0
- for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 07:36:01 -0800 (PST)
+ id 1xYmSp-0003Kz-NG
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 10:41:49 -0500
+Received: by mail-wm1-x336.google.com with SMTP id
+ 5b1f17b1804b1-4bb9d8e8e90so101319205e9.3
+ for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 07:41:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796225760; x=1796830560; darn=nongnu.org;
+ d=linaro.org; s=google; t=1796226105; x=1796830905; darn=nongnu.org;
  h=content-transfer-encoding:content-type:mime-version:message-id:date
  :user-agent:references:in-reply-to:subject:cc:to:from:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=828fLO41ByYi+Lc547c/1vN0DxWGYiqC09oKqcY96dI=;
- b=ksJ614jCitNiHoqSQydT11tJ8s4EBZ1FqUEnKEv8/bEk/x23NXnk15V68aFZIyfHzt
- aGE4LrjRmfnsVXi049RWRwBpiP7GF2G9uhvpfU2Ygc8UvvVZXaX9vY3RD422vlovVJVG
- ZM7R4iiWLQb3j8kc05L6HsU5JiaPEma5JLmjS9g90/kpVZXsJuK8bdFpxQ3ltR9Epiy9
- 2VcZC+QouUKJBayEmtJJvk47aT5YhVX8mZ8Bzn37I7JNCxzAcU5OkUqBPWAdM6/XR4mA
- 9JOgpZ7rC5pns3DCIIsnAZSr6RzAuWeqpVHRcxdl1FFEvwuk3nt9MfAj8WD978bB11HY
- 0g+Q==
+ bh=Yj6BktGPow1YqOUN09OuuRoee8z+9KdVmwoCT72AsuY=;
+ b=ygI8HpaQfo7R696MBVy+rAEM03GT1/2VL00csQhM6h2QBSQvo6tE5app200SlH7/zB
+ Y2i32l6diIYvThqigmSwvYO8BgkcTePLxChh0CA+Uxf/OsZWsX7adTLNbwBOjYq9r+PI
+ 9/BGR4V3mwppHzHaTgcmEVpja34JWpPFS6dq6hIsaLa6h0hodVdX38Ss8/MPKhaKFf1u
+ ZOV3zAY91VgO0CW6BctZq3MeQlZWdjcsO7tLispneVBqY4zkzbNl+2cgT5+LyI5ya3si
+ OKxdyMdICtiGvLFaNADHfuyxtk5IwC9ebAl1iZ6cQCZ7Z3m5epk/QmrBQ/jQFmkz3OvV
+ ceNA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796225760; x=1796830560;
+ d=1e100.net; s=20260707; t=1796226105; x=1796830905;
  h=content-transfer-encoding:content-type:mime-version:message-id:date
  :user-agent:references:in-reply-to:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=828fLO41ByYi+Lc547c/1vN0DxWGYiqC09oKqcY96dI=;
- b=B9O1y143/DZZJfMU6QhR5VsoKezbTELtcOmo2WAlhGNGJbqk/zKJfbU6bRU6EyaZLm
- V/TGsPgJDyBSxoEK9sps+6DGGU376yzFOoIDdIE+WeSH6Ar7z0uLaZHQy3F2zkAx1lyc
- QkWRNnNw44PgFlvcbmQYbTeusvEgcHBmI8K7dsNa5Dd785PHCQHEDKR2k1bEJS4g2gce
- pDoJ8pyMUCBD6TBjDYidiSmdiALlcL4O0nAhExk82Of25azwKVoY9xH05itTgbLg6TQ9
- VpwP4IbJxN3jcizpc4fSSI5fyGHp9SmBqtzcpP2k4tKfupXJQVDmJIFONrNafahM3Cu2
- GRgw==
-X-Gm-Message-State: APuU4Z+PiD4FHqnsYEdN4VyZhpI9iXABQ4uJue9z4qz1I4DdLJp8SCJD
- 1TRYDFrpCSUT1/lbUHQy0nZ8+srBZc9i4plGB1OXCGnl4E5+gsqi4K+Ov3oE+UTsB8g=
-X-Gm-Gg: AZFdTZcuye6s5mCuynYcyHmx94QDIxq2kCpzRrKMgfRVTLY/F2lbui92Zkdtn9BbyQ4
- G5jk7RsMmxAPSJ/fhGMQh4CjhDOWMt9MPHDpzSk17E++gAfkV40sijsBbtY3J04lgWWFYX9xxHR
- UXh+l02EjWi91xifEgYpSNn4XNqDimOTf2lDyy7eV9nWY21TKV9ZjMQbyt+Jlhnlwj3kouWbFG9
- HVCN/MS2j6E6Lx55iQ1ImBHIJSTlBmZy5hqFWvnGSF3gqj9lIi5ROPMmtYkOKODgUMZvQ+/qTi+
- bstK36HsjPeVBGqiHS6blzfrGLS5lg5snR9Hlm8zTdHuSrYIjERAghkm75rfHXS/Zzs54JtqETt
- adfjPfaIwXlEXIf8HcrIn2bNzp1XM7ci01fzC8wJnEXPmR5rPbf8vVKrpJSFKCO57LQYa7L2KTA
- beREcdRNLqN/9jbpnw9tetWN7UCDbYDCo2H1LqNlahivdVzEGdZeoY0fOHrowPr1ByqjMQJ9Bin
- Wh5FNl4TjTvYGaOFKDxx/9aqfGG9QzhLCk52ap3fJXVnkGPCc434LQe4M59VBqBbzGuBCirHg6q
- QB2csayHt9DAaK7xSFnSPznCxtvz
-X-Received: by 2002:a05:6000:29c3:b0:4ce:a6cc:18d2 with SMTP id
- ffacd0b85a97d-4cea6cc1bcdmr1265f8f.10.1796225760030; 
- Wed, 02 Dec 2026 07:36:00 -0800 (PST)
+ bh=Yj6BktGPow1YqOUN09OuuRoee8z+9KdVmwoCT72AsuY=;
+ b=vLq/MnYg9nL8DJJT/92i6ALd7pzG8XUY9g02fDbZI/v7smoQFfTmOhByeCyVARkSVS
+ WUgN+/7uio1CYTDjHOw4hbqoyMyeg4htzALP8EtGdSbTvB3PmDYgSl7rHVPKvFYUAbQY
+ jJKW6UEThnOC0QGwJlVdMpBwM9px7VFVlAqpky3WYSNwFde/TPNkVfijg1goTxhEZqbl
+ 3lpHYJOHcQ2t1xAwGHCTqgR3kNshKHk15aW/rTIN/RKMXqHlP0Wzox2BEYT9SeL+ZyZ7
+ VoY1fKQNNy/V3ocmy3+IluolYoA41g0DVedFSGDzy/03v0xc+L376dNs00dP/DgWIlcg
+ f/GQ==
+X-Gm-Message-State: APuU4Z+nyt1UrI+DglOrV3mJdcAv7eoB4n3yrBFhLjrKJOTn5BV0a/94
+ hS5oWjCejrCkCWjlaRhf2sFqcbefNFC/Cg5H2nwA78k66wxTFFrOuj7Rb4Ur1dRrTuk=
+X-Gm-Gg: AZFdTZcKPs2J3LFTO3RS3IIGcyt7hUth9aW1eB3/QWG33fr89AlrH04ri+lOLwNMaTR
+ tVtFedyGGcjbKMq7uWPc6y0YKkg1xXo+pfmDVAsbJI+3QNsyQAJeJYpuwvDlOsjVUA948nzmiSG
+ ktwIDG30K8HiE54t5Q6aRKec/jzORFoWjRQKIoqQ2e6Q6A/CkXzT63Ot0CjJcAiN2j70LWiw9Xh
+ UlWH5IEyRt9fvR1MH/awGlnE+4n6a7Ut5XxK3mQ+zavuh/i/iQAPqqYRt5ruOPBoTzFDeBkxHHL
+ UgdFl8Eg9C2c+b7sWha9Cw8wQpryyWnn8GXteEmSLq+GY5klKPYGX0rcQbfN/k0bmPXNaTCs5ms
+ lRgatbTIlDTGUwrm4beC3omEHvqkgmexr8gDy3NWjS3gu0syZmnl/XTXR1QTiePBa/WD48PHAjd
+ lscNaptWWV1J8pDMNWsh/5HLU8LCHKSOpaAzvlaVOIWV65mbFL52czbibETjVSM/qrCFpNKiZ55
+ 83uO4syZYPTqKWj4j3rBwJ6xcv3u7DXjNcEYujjQP+0M4VXUCTvtk6HKKkFA/DPSfoJvxTvaPD1
+ Pyy8k5KP4tMMEiX6F+2XwofZplkRVA==
+X-Received: by 2002:a05:600c:4e0b:b0:49f:e772:6ddf with SMTP id
+ 5b1f17b1804b1-4bb8881ae90mr831539835e9.32.1796226105422; 
+ Wed, 02 Dec 2026 07:41:45 -0800 (PST)
 Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab6b2052c8sm78802024f8f.41.2026.12.02.07.35.59
+ ffacd0b85a97d-4ab6a67fe75sm89707514f8f.24.2026.12.02.07.41.43
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 07:35:59 -0800 (PST)
+ Wed, 02 Dec 2026 07:41:43 -0800 (PST)
 Received: from draig (localhost [IPv6:::1])
- by draig.lan (Postfix) with ESMTP id 1A5535F9CE;
- Wed, 02 Dec 2026 15:35:58 +0000 (GMT)
+ by draig.lan (Postfix) with ESMTP id 1ED395F9CE;
+ Wed, 02 Dec 2026 15:41:42 +0000 (GMT)
 From: =?utf-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
-To: Arkadiusz Grzelka <arkadiusz.grzelka@arivemb.com>
-Cc: qemu-devel@nongnu.org,  pbonzini@redhat.com
-Subject: Re: [PATCH] replay: split long instruction gaps into several
- EVENT_INSTRUCTION
-In-Reply-To: <20261202132030.7-1-arkadiusz.grzelka@arivemb.com> (Arkadiusz
- Grzelka's message of "Wed, 2 Dec 2026 13:20:30 +0000")
-References: <20261202132030.7-1-arkadiusz.grzelka@arivemb.com>
+To: Daniel P. =?utf-8?Q?Berrang=C3=A9?= <berrange@redhat.com>
+Cc: qemu-devel@nongnu.org,  qemu-arm@nongnu.org,  Niek Linnenbank
+ <nieklinnenbank@gmail.com>,  Peter Maydell <peter.maydell@linaro.org>,
+ Philippe =?utf-8?Q?Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,  Brian
+ Cain <brian.cain@oss.qualcomm.com>,  Strahinja Jankovic
+ <strahinja.p.jankovic@gmail.com>,  Paolo Bonzini <pbonzini@redhat.com>,
+ Thomas Huth <thuth@redhat.com>
+Subject: Re: [PATCH for 11.2] tests/functional: update to newer sunxi
+ kernels again
+In-Reply-To: <20261201120644.2591936-1-berrange@redhat.com> ("Daniel P.
+ =?utf-8?Q?Berrang=C3=A9=22's?= message of "Tue, 1 Dec 2026 12:06:44 +0000")
+References: <20261201120644.2591936-1-berrange@redhat.com>
 User-Agent: mu4e 1.14.5-pre2; emacs 30.1
-Date: Wed, 02 Dec 2026 15:35:58 +0000
-Message-ID: <87zeun1yqp.fsf@draig.linaro.org>
+Date: Wed, 02 Dec 2026 15:41:42 +0000
+Message-ID: <87tskv1yh5.fsf@draig.linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2a00:1450:4864:20::431;
- envelope-from=alex.bennee@linaro.org; helo=mail-wr1-x431.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::336;
+ envelope-from=alex.bennee@linaro.org; helo=mail-wm1-x336.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -103,21 +108,28 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Arkadiusz Grzelka <arkadiusz.grzelka@arivemb.com> writes:
+Daniel P. Berrang=C3=A9 <berrange@redhat.com> writes:
 
-> In record mode the instruction count is written only when a replay
-> event happens. A guest that spins with no timer, interrupt or I/O
-> (and with -icount sleep=3Doff, so no warp checkpoint is taken) produces
-> no event, and the gap since the last one grows without bound.
+> The recent update to 6.6.44 kernels did not survive long, before
+> armbian purged that version from their download site.
+>
+> Update to the newer 6.18.65 version that is the newest version
+> published which has 'linux-image-current' kernels for sunxi.
+>
+> The newer kernels do not detect a gmac device, possibly due to
+> the driver being disabled.
+>
+> Signed-off-by: Daniel P. Berrang=C3=A9 <berrange@redhat.com>
 
-What sort of guest has no timers, IRQ or I/O?
+Reviewed-by: Alex Benn=C3=A9e <alex.bennee@linaro.org>
+Tested-by: Alex Benn=C3=A9e <alex.bennee@linaro.org>
 
 --=20
 Alex Benn=C3=A9e
