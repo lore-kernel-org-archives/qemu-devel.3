@@ -1,104 +1,116 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D722A606A31A
-	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 14:47:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D35F3606A31A
+	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 14:47:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OXRszBva
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=sYVdy5rL
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYlbe-0001vL-PW; Wed, 02 Dec 2026 09:46:52 -0500
+	id 1xYlcA-0001xf-Lc; Wed, 02 Dec 2026 09:47:31 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daoen.zeng@gmail.com>)
- id 1xYlbX-0001v0-Be
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 09:46:43 -0500
-Received: from mail-pf1-x42e.google.com ([2607:f8b0:4864:20::42e])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <daoen.zeng@gmail.com>)
- id 1xYlbR-0000xD-HI
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 09:46:40 -0500
-Received: by mail-pf1-x42e.google.com with SMTP id
- d2e1a72fcca58-8a06e79e152so6369608b3a.0
- for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 06:46:33 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796222792; cv=none;
- d=google.com; s=arc-20260327;
- b=UcidjdcuLMyMAOmSS+LGISh2MrnCku5LGU/tmSNfltRfdRl0uqM/apNODFGNvkWpMC
- 9WNOZj8LRo54suR0N7kxCW9MNyBMfuUvtkczD5OfxUqUBWFgJ6C3oVwc1SjduDiBP6ns
- 4YLTK+rvWchqMfkcLqHX3MFoR11CdOGESVHrQlC8cY1TVcUjEI12i5CE6CPOK5jLMbpK
- WBFF+QvWPPOtcy8/8WB2ic76L08AgE70W2u91TP0gjgm6Na/dn0d+uQHSGuuHERPe/ic
- o9ujO2giQBybL9Sk2RdFFMwM7Ga6uX2pmHXpRmoJ6IMUqRki+REOqAHwQQxQhBc9TMuU
- zZlw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
- bh=mRmZa30V9aKxWtpQc+wurNNr6KzyM/wqZeBJoNTq5Vs=;
- fh=0OpZL9ktR9CgDvFKlfXbaAwhsUj9UCDBwMqiML09Pfk=;
- b=f02BVmeoxYLYBMU/qgRq8JFA2Qoqg6ae39fd13Gkd4bA65BnnWFlVdh1RbmmH4aJpy
- iG7iXfd50ofWpoBhGsxdMaOR78SkfzyjusZ4ZQSOXrnI5pp/9ufc7Lp2D/nu3NRQBSC5
- HYM6b5hMIRFTs+b6SyTbymr5Qj6pdnaPfCSd5D8TXyUWQs43u6RThX8T0GwOy0Ancq1S
- mXQww8CwvWBa3sYmO8sqQZdeKqFQxswQwOtcM2PAuliJXk74L59Y7S4UTMLXKl/vsWmZ
- OzpHS0QWDn2IvW8Kj6xO8qv2nKQSq8I+t3LGJL/J840W7w2ruuyE6iYioWCkke2sTZKu
- IjEg==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796222792; x=1796827592; darn=nongnu.org;
- h=content-type:cc:to:subject:message-id:date:from:mime-version:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=mRmZa30V9aKxWtpQc+wurNNr6KzyM/wqZeBJoNTq5Vs=;
- b=OXRszBvaUs75Blxp5+AmZnJ1zRMx3pyn2R07DmVXtt1DPDufo7Yqy/UI28/qp3ke2+
- tdU466Dg0Vngw6eIzDHj535CU83CRnmlrTPH4j0hhRWX5OpO32RVCYnfEDpI12zyAo/p
- EG/dU+BgUWodUXChfLAcGLzBQcJ7w/i80519Wu1zz5rIbkElrJJ8cyrPHrqlEFbH0GfM
- c8YgR/9x3LDmmXUegvYn2A0ACxsrEin70Ge166KwUi5FcyRVgmIx3vNwlE9k+IZWZ+Ty
- CxsZ17xi4knoEfTQA71vWKwWJX8o9a4/3K+p+5T+lLRTUIEQJthBmLOQ8xvO3pQvh2HP
- WxPA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796222792; x=1796827592;
- h=content-type:cc:to:subject:message-id:date:from:mime-version
- :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=mRmZa30V9aKxWtpQc+wurNNr6KzyM/wqZeBJoNTq5Vs=;
- b=iIMHBiB2yzptYwyKpWo0WWBIc2i/LMV+UlUk7JmGfFnHoVF4BfNJMakQ1Dx+NIK2Xg
- sOFxpVrfhlJDGztHiZn6+nnl0lSmw7R8qN5rG4D1pPmwCvC/R0kRCQb7jAyUgHBo0gcv
- Tvbl4hHuqCY93FU1qrhYcmKrBdqbogZUYU+uj7mR2L8D7apHOYm7C8VBNJh6/YFSEVHV
- hwpR/i/VLwXXWdOnDgej860AIG9l5fnRCcYqhgT23/FLHxcyuIlcAM3FE6fgpwaZDm/0
- TvwsUWIsA0aNeOVpGLAGLd/sQq1r5cwbu42GiWmWJT6xwor5a5HrezqZh7umTx+S79d2
- +72Q==
-X-Gm-Message-State: APuU4Z/1wHC4/8zxj90nbmBV7OTCKZqByQzU2YZSrnyZxBokLMpyjUss
- BMNp8oeg1SDOtcjbYpoNFTLCnVh+oNVPone7S4fq6EqtPcCBpp4kUdulvztmAF7clEadLnBW/cg
- mBddEX/lCAcdYiKerznqqkq1x/ol/z1viQ/+drdNpPg==
-X-Gm-Gg: AZFdTZep8SUGbST5D1RIKkz/9H9G1eS/4CVELAy0kmvZcJ8j7fFw7k7c9BiQOculi7j
- KaSA4HDNI7BWOradhSHikSPhylBPUQF7MyJjOT/ljO3c5iwKBHiTL0uVhGOhePk0MgAtp1xWRDj
- H59MR1u5MNlPj2c9p5Zchzl/Z9Ube0LraRFNWtd6bavZBG9Kem9/eDLqHsG4FA4qLqWmTmEzq23
- cQ6MShRdw38/EmYghg/2bUYPEnOSNR1JOUNXV7Zl4Qfnb0m9rk2N2uLao5N1Ljwn5At2tSlmCH+
- 2lTcjzWetlb+tjjXiaOiO5NvDAEgir2LBTEharEJDh4R01dPEKRrYkKeceoXcU4uEilTOrIPiKx
- 9UYQeuj0mIKqrgsIRvqS3xMxgGmST/0eIOw==
-X-Received: by 2002:a05:6300:8095:b0:3eb:485f:7c9c with SMTP id
- adf61e73a8af0-4014c94a4c6mr33183350637.29.1796222792193; Wed, 02 Dec 2026
- 06:46:32 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST; 
- Wed, 2 Dec 2026 06:46:30 -0800
+ (Exim 4.90_1) (envelope-from <Ankit.Soni@amd.com>)
+ id 1xYlbu-0001xK-U4
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 09:47:07 -0500
+Received: from mail-westus3azlp170100009.outbound.protection.outlook.com
+ ([2a01:111:f403:c107::9] helo=PH7PR06CU001.outbound.protection.outlook.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <Ankit.Soni@amd.com>)
+ id 1xYlbs-0005nL-QC
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 09:47:06 -0500
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=bw7z6B6cLaR/j9mXit/G0LCbYY+5UH19rAEQk/V2iaU7t3HB/GBEmvTum2XaUU7bpjGcGkU7uwJVigpecaFGyoV4o/J6NQZosczgIyrj2HQ21ys7savxFKLolbmQ5USL0X8khbGr0HtVD3FuARSZtL/XEttSoQjgl6naIOJr9Zg71vmOOJIjRYyzfMTN4xKKGokphd0x2/hhpBs1C+AHH6X03UDSZPva+mgzRELkXkYeZcMZfoRG482AQLJzYlspQ2sD5uIJ5q3tW3zAKc+7sLQcapoXQ7ynTXaXbcFloTVCBAlX0bmUbMf/LHpxwYQKtPsZn8HqlG/ANpdDWYOpTQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=KCuAIzr1BkqIdKvLWjiyrsy3Z79syzX+3tJZrb41QQA=;
+ b=OyRYWk6mRSu1sXtTPjj4J5BIZBF9QYwKFXNajnOCWgBwpze61ZOPIMHIAFhSjm4EXB6y8n10a8T+b53kpkdm0C0jri5H2GtjSRv0woPcObTvDaDVcDb7jdeR+Tsec+EpscI4rlNKfz63sE9dXz32zkYRDkzRCpWINIc0I0eWd5LBf1gah8NnGuD0hMu9xSO5sfkBnLSjOUb9hcagrpa8D0PFgQLO7nhwxue751fdc8/ds531CVMFg0Bxuqz0JhNaaqC4W43bxFLvl0OSeLi6lCYc8h9S6kB9eFOtHcCDRvBkyujOGRQOdkAZkWt6ZxLohY07m6gp8LH8ea9pP5YK2g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=nongnu.org smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=KCuAIzr1BkqIdKvLWjiyrsy3Z79syzX+3tJZrb41QQA=;
+ b=sYVdy5rLjz1X2PO/xH7P4l55jLBA6KumQOLMvdDuKKPLgHhe/OWlL5wXyUoPv/MapS7BhInqib5W2RVZHjdaOZRPju3WNLcF+/Sdw3wKAMdO8WzoyUy0bLD2EcGBhPrUyYqBUgCs6ia4ZAA/HA9mIn7Yf1leKd7/tSMXypDYhlw=
+Received: from SJ0PR03CA0190.namprd03.prod.outlook.com (2603:10b6:a03:2ef::15)
+ by SA1PR12MB7320.namprd12.prod.outlook.com (2603:10b6:806:2b7::17)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
+ 2026 14:46:55 +0000
+Received: from MWH0EPF000A6734.namprd04.prod.outlook.com
+ (2603:10b6:a03:2ef:cafe::5e) by SJ0PR03CA0190.outlook.office365.com
+ (2603:10b6:a03:2ef::15) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.11 via Frontend Transport; Wed, 2
+ Dec 2026 14:46:55 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ MWH0EPF000A6734.mail.protection.outlook.com (10.167.249.26) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 14:46:54 +0000
+Received: from BLRANKISONI.amd.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
+ 2026 08:46:50 -0600
+From: Ankit Soni <Ankit.Soni@amd.com>
+To: <qemu-devel@nongnu.org>
+CC: Alejandro Jimenez <alejandro.j.jimenez@oracle.com>, Sairaj Kodilkar
+ <sarunkod@amd.com>, "Michael S. Tsirkin" <mst@redhat.com>, Paolo Bonzini
+ <pbonzini@redhat.com>, Richard Henderson <richard.henderson@linaro.org>,
+ Fabiano Rosas <farosas@suse.de>, Laurent Vivier <lvivier@redhat.com>, "Igor
+ Mammedov" <imammedo@redhat.com>, Ani Sinha <anisinha@redhat.com>
+Subject: [PATCH v2 0/4] hw/i386: amd-iommu: add FCH stub at 00:14.0
+Date: Wed, 2 Dec 2026 14:46:37 +0000
+Message-ID: <cover.1796205050.git.Ankit.Soni@amd.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: boa <daoen.zeng@gmail.com>
-Date: Wed, 2 Dec 2026 06:46:30 -0800
-X-Gm-Features: Aa3M54q60YmyMZx_d4VBeKIzO6NZeWT_rcItdTc2J3zHq8X-zHfLZ-BQZwiCjbk
-Message-ID: <CANKpWRRRjVS2faPnFBWp5GUcYQK7FXCwXQdxoBxy6HJQyRkkyg@mail.gmail.com>
-Subject: [RFC] SPI NAND flash support in QEMU
-To: qemu-devel@nongnu.org
-Cc: alistair@alistair23.me, kwolf@redhat.com, hreitz@redhat.com, 
- qemu-block@nongnu.org, peter.maydell@linaro.org, daoen.zeng@gmail.com
-Content-Type: multipart/alternative; boundary="000000000000775bca0661a7b523"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::42e;
- envelope-from=daoen.zeng@gmail.com; helo=mail-pf1-x42e.google.com
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MWH0EPF000A6734:EE_|SA1PR12MB7320:EE_
+X-MS-Office365-Filtering-Correlation-Id: 99d67e47-01ef-409c-8457-08df50831c00
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|36860700016|376014|23010399003|1800799024|82310400026|10067099003|56012099006|261022105027099003|261021121427099003|261026140227099003|261028144727099003|261102123227099003|261009223027099003|18002099003|11063799006;
+X-Microsoft-Antispam-Message-Info: EHZWxYZQ2ImIVxeydt9u36OXDPN9a//Ba18xxoynn0rdIwmJL1aoNG814MwYas3jAK0UPJd2F+4CdBlnRhYO09GUVYf75vTZkTnKGTTS4tJoySXudfJXd14h0zuHxPNAWAgAUVh+YpvLsWXTG9qGC6uPyx3rJn93ze3b/jrCYyUaqJYsqGcBiFeTFnBsviyu1q0gLKdjaLfjwNvtmqwOAb6t1zik/7ku1OCv9//HCV+rnQ2d0QP4fT9aHj9qmxagKjRkIybXALZLERO1c+B0b4TRNVIeGEo0GFg4kV+OyRQBAkDmNDDpwPrWvoLlFgke1WLJPMBnp9QsGDGMJVDF7speX4IHJ8MjdduwE6e1jPLxd3kGZCEWfVUN55AsThNixdO5b2grkHfq867hslwyhFR1QqG+rWEZbLSYmiBIIpZPK/TKgkpKEVZroM5AH6aisLfajANS37NBFk4rVQxJS7gs2NflIwrwHWsE5A4tesfJmblnt10U54N24rUQp5FHK5tO8EATIAVVrZZfWTEE6QtglYcSymIjpxdN1uFvxE6dlvz1kEFZ1deM4ENgZzIO9Baoe0csnW5ydW0yIo5IMEZCGm9vR88+O1k2Y/BpjV8vEMNI6zP9Sd3PEYqgwb3EWN+XD9gKc3J2ljP5Sia1ctZ6jvzUBSrGMyphz69OiX0+jUQr9eM/pq0zeewvqNehi0fut0FOfdYfhv6/kCIe7A==
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(36860700016)(376014)(23010399003)(1800799024)(82310400026)(10067099003)(56012099006)(261022105027099003)(261021121427099003)(261026140227099003)(261028144727099003)(261102123227099003)(261009223027099003)(18002099003)(11063799006);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: eL9cpgBH38KH+HEHEhDWQz1iUYItcblVgUB98EzJZ3gs/cQkdXbiuynUErgjq7ZT9O0MsnRIuaBFriaAIKDMJKbbk5FAMl2oZwsFatPUPSKEzyW8VtWS85AeRUj1EdwqkmdVi5GeAYMxudEoU8zrdjtuP+N2U5ZU/ZrWBCTHhZK0q8tlZtIAU1P9BDJxiIQ3AQymBdisiHuevitycn2fLtifTVCyPE2VT4/WENz3/5O5DBvqWKuhrCfph79LiLXiUToM+X7SDind4QFfGDDw39EOpN1ibgMtefPnSv+8M2a503+pj0lGhoAHee9ec+UGuCI5EMrb+daPhn4Ftwia5b1J9b/a4lEqb3zx7ozQIAsD+tK1JFSHOETQmSfH0Gt4wiBVHhD6PLmgirxAJYG4P7plwMEsTRS7x8+Tpu/nkj7uqh4Sct7R0eAV5XhFjtCh
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 14:46:54.9288 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 99d67e47-01ef-409c-8457-08df50831c00
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: MWH0EPF000A6734.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB7320
+Received-SPF: pass client-ip=2a01:111:f403:c107::9;
+ envelope-from=Ankit.Soni@amd.com;
+ helo=PH7PR06CU001.outbound.protection.outlook.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -110,85 +122,54 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-4.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---000000000000775bca0661a7b523
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Linux AMD IOMMU interrupt remapping needs an FCH at the IVRS
+southbridge IOAPIC SID. q35 leaves 00:14.0 empty, so the guest
+class check fails and remapping stays off.
 
-Hi all,
+This series puts an SMBus-class stub at 00:14.0 when amd-iommu
+is realized. ICH9 stays at 00:1f.x. If the stub is already at
+00:14.0, it is reused. If another device occupies 00:14.0, realize
+fails.
 
-While working on emulation of ArtInChip SoCs, I have encountered a need for
-SPI NAND flash emulation in QEMU.
+QEMU ACPI tests require the usual blob update steps:
+  1. whitelist DSDT.ivrs and IVRS.ivrs
+  2. FCH stub and vmstate
+  3. qtest for the stub
+  4. new expected blobs, empty whitelist
 
-QEMU already provides SPI NOR flash support through the m25p80 device
-model, but as far as I can tell, there is currently no SPI NAND device
-model in mainline QEMU.
+The stub uses AMD FCH SMBus ids (1022:790b) so it looks like an
+FCH. Linux IOMMU only checks class. i2c-piix4 may still match
+the id and fail probe. That is dmesg noise, not a timer hang.
 
-In my downstream work, I have been experimenting with a Winbond W25N01GV
-model based on the existing SSI infrastructure and BlockBackend, supporting
-basic page read, program, erase and OOB access.
+Changes since v1:
+- Patch 2: reuse the FCH stub if one is already at 00:14.0, so a 
+  second amd-iommu no longer fails realize. Any other device at
+  00:14.0 still fails realize.
+- Rebased on current upstream master.
 
-I have also noticed SPI NAND implementations in other downstream QEMU
-projects, including OpenIPC=E2=80=99s qemu-bench:
+Ankit Soni (4):
+  tests/acpi: allow q35 IVRS DSDT/IVRS blob updates
+  hw/i386: amd-iommu: add FCH stub at 00:14.0
+  tests/qtest: amd-iommu: test FCH stub at 00:14.0
+  tests/acpi: update q35 IVRS expected blobs
 
-https://github.com/OpenIPC/qemu-bench
+ hw/i386/amd_iommu.c               |  65 ++++++++++++++++++++++++++++++
+ hw/i386/amd_iommu.h               |   2 +
+ tests/data/acpi/x86/q35/DSDT.ivrs | Bin 8445 -> 8462 bytes
+ tests/data/acpi/x86/q35/IVRS.ivrs | Bin 176 -> 184 bytes
+ tests/qtest/amd-iommu-test.c      |  30 ++++++++++++++
+ 5 files changed, 97 insertions(+)
 
-This suggests that SPI NAND emulation may be useful beyond a single SoC or
-machine.
 
-Before starting work towards an upstream implementation, I would appreciate
-some feedback on the following questions:
+base-commit: 3c061218fcf37a98c944ecb88cff56f94f5c0a43
+-- 
+2.43.0
 
-   1. Would a reusable SPI NAND device model be of interest to QEMU?
-   2. Would it be preferable to start with a single chip model, such as the
-   W25N01GV, or introduce a common SPI NAND framework from the beginning?
-   3. Would a raw backing image containing interleaved page data and OOB
-   data be an appropriate initial approach?
-   4. Would an independently tested device model be acceptable, or should
-   the initial submission also include an in-tree machine that uses it?
-
-Thanks,
-Daoen Zeng
-
---000000000000775bca0661a7b523
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<p>Hi all,</p>
-<p>While working on emulation of ArtInChip SoCs, I have encountered a need =
-for SPI NAND flash emulation in QEMU.</p>
-<p>QEMU already provides SPI NOR flash support through the m25p80 device mo=
-del, but as far as I can tell, there is currently no SPI NAND device model =
-in mainline QEMU.</p>
-<p>In my downstream work, I have been experimenting with a Winbond W25N01GV=
- model based on the existing SSI infrastructure and BlockBackend, supportin=
-g basic page read, program, erase and OOB access.</p>
-<p>I have also noticed SPI NAND implementations in other downstream QEMU pr=
-ojects, including OpenIPC=E2=80=99s qemu-bench:</p>
-<p><a href=3D"https://github.com/OpenIPC/qemu-bench">https://github.com/Ope=
-nIPC/qemu-bench</a></p>
-<p>This suggests that SPI NAND emulation may be useful beyond a single SoC =
-or machine.</p>
-<p>Before starting work towards an upstream implementation, I would appreci=
-ate some feedback on the following questions:</p>
-<ol>
-<li>Would a reusable SPI NAND device model be of interest to QEMU?</li>
-<li>Would it be preferable to start with a single chip model, such as the W=
-25N01GV, or introduce a common SPI NAND framework from the beginning?</li>
-<li>Would a raw backing image containing interleaved page data and OOB data=
- be an appropriate initial approach?</li>
-<li>Would an independently tested device model be acceptable, or should the=
- initial submission also include an in-tree machine that uses it?</li>
-</ol>
-<p>Thanks,<br>
-Daoen Zeng</p>
-
---000000000000775bca0661a7b523--
 
