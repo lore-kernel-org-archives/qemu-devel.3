@@ -1,163 +1,113 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A563F606A31A
-	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 15:21:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94546606A327
+	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 15:22:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Y+APOREz;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=hRPgqEsp
+	dkim=pass (2048-bit key, unprotected) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=G4G7bPbX
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYm8j-00047v-EJ; Wed, 02 Dec 2026 10:21:02 -0500
+	id 1xYm9f-0004hS-4E; Wed, 02 Dec 2026 10:21:59 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <thuth@redhat.com>) id 1xYm87-0003zF-4D
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 10:20:30 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <thuth@redhat.com>) id 1xYm83-0002WQ-Ca
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 10:20:22 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796224819;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
- bh=F67NZgMwDssm7kE6plXILXF5Vm0v8fV8L7BwRGB1Co4=;
- b=Y+APOREz0Z6GbHUaVToLqQhPmQZYHY7xGXL6QTJ75BdIx0we1xeEwZR76xlJsqN8GTqM4J
- 0X6wNeXnroSbBGwhPqxURB6Tl4T4Jcabq8WuiNn51SXWylEGZmIghAJ7AyyUFBQMzBEYff
- 9H6cRWVfyR1qJ46Rcci2fy0HC8KduBQ=
-Received: from mail-ed1-f69.google.com (mail-ed1-f69.google.com
- [209.85.208.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-370-eL3LpTwZOGOZLVOZ8APl-g-1; Wed, 2 Dec 2026 15:20:15 +0000
-X-MC-Unique: eL3LpTwZOGOZLVOZ8APl-g-1
-X-Mimecast-MFC-AGG-ID: eL3LpTwZOGOZLVOZ8APl-g_1796224814
-Received: by mail-ed1-f69.google.com with SMTP id
- 4fb4d7f45d1cf-6b897016acbso1074199a12.3
- for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 07:20:14 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <alex@amutable.com>) id 1xYm9b-0004h5-3I
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 10:21:55 -0500
+Received: from mail-ua1-x934.google.com ([2607:f8b0:4864:20::934])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <alex@amutable.com>) id 1xYm9Y-0006KE-OO
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 10:21:54 -0500
+Received: by mail-ua1-x934.google.com with SMTP id
+ a1e0cc1a2514c-9908c849564so3832132241.3
+ for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 07:21:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796224911; cv=none;
+ d=google.com; s=arc-20260327;
+ b=SlwueS2SnB5q4oltoj0J3o936/6SxGUyBeNic63w21hYHMFzuc0JXEVF08/GPXBBJf
+ inlfe86UuINL7SBllIHvXUiQNbZy6NnsiTSPt69yz8XNz9FPYeF68La9po1QxTLhFHwI
+ shrjUVtG6b8QS6PQHE0iPGk0DzeWu2lKtEaURfH3Jua1u9FJ0pK6guFsVFT7BpuzE/BA
+ jxLOPUa+mHHqEYActwN+ufc2f6Z0mfH+yh6Qzbt0T2X8QsLjl0ycvaXU7oSX45Bri+Lu
+ QVctAFwhq4yn8lGKZf9NiUK/Tjaz1C8qtjU2abTAhlB8gRIbOzACWBPi72BA6JojcGvB
+ Bn1g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=rKje7zlZpUFo4RMzrr/2hevjC7ffk+eZQjfIYLHHi48=;
+ fh=VwGOKvzw7ddIEXged7HQCn3fpT6BJYrkFreG8BUy2oo=;
+ b=f7FVtY6GH9O2C+pxH101yX5O6oTkWb0j36GnKvjkYQRnZPAbbXUJnK0sxARfO4oyT7
+ N07JRhgYkb098f8FxdrmBG07DZT8lm6u9+4R9jdormhqtGBntxLifOxYCgf26AQAGnPg
+ 9FbYm79IW/5EmA4MFEmbnOFYBNVFFUQnB4V4UckeO0cj3lGZIqZdREenKtZIkNFmNsQt
+ +mYBAVdjr7/StvZW+bluwV/Gheo1hpYcV2noHzZVRw3Gzw7r0qyR6e4RLIiJJsoLU1Jp
+ P1BJhOnMbeylCD3oAHS20Hah9D+EtZgt4WvE99jPMNE2ghhrcdQpxikD2Jnwn8A56VtP
+ LLuw==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1796224814; x=1796829614; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=F67NZgMwDssm7kE6plXILXF5Vm0v8fV8L7BwRGB1Co4=;
- b=hRPgqEspfM9dpXk2xBFJ1XSbZgNOyLC8Ns2Q4N0y0n0N0msErK9Is8Uz0seX1kEw9R
- Y6PsMx7hlOP4XooFvQNxhz5bSOFstddCW4XYPaYw8YrlG5+/hL44+WKV0I7PjKql4yU4
- ApYcFZo9S5CKeRxfQ+2qTKsuAYhQASDDmqDYH/y62k6bEv8qGXd57bDTzs4mMEMLQY/z
- jwBTq5TuaYr3pN8a2IG2LN3aHEbsFFtVbF3tmjqOzfybogm6DlM/5LgQ9OkJhapJwG9n
- If9lDfP/1HHFupNPlfzO3lpTsVUfuhLHfdDo3dM731SX64/rwGCSEmKZNYQ6v/IRxT3/
- 3nqg==
+ d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1796224911; x=1796829711;
+ darn=nongnu.org; 
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=rKje7zlZpUFo4RMzrr/2hevjC7ffk+eZQjfIYLHHi48=;
+ b=G4G7bPbX874q9+mzZgIm3xTCIxHyaedqoSjfJEz4hb8zg3NBb6M0XxZ1A+5O7xCVpd
+ LJ2h3SWjvkwHWZawxgACp28nfGSVpKLPaKUfyl0qui97nLyHK1Ptokeh9FD3wa66UZ+7
+ UQbxcE9PkF5q2zf5j5X9k/UmblzktaP5uvjXeQVt6gpaPcM/8jPOeaxEBu2gPByFz5Y5
+ u+yRI4GlC6PWiD2arOPMcRO4r0jIeJAdM8aeLio1dDQIVXYMvb+H3I2DtTMzv9NlHeYp
+ X0KzyaLA4pw5AXjpOjka0yGK+veGAEzrviPwa/GNv9ZEl/HgUoGMBuaO2mfu0Uja3YIa
+ wnnA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796224814; x=1796829614;
- h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=F67NZgMwDssm7kE6plXILXF5Vm0v8fV8L7BwRGB1Co4=;
- b=dYagYx22Pzu9WzOLuRwM26Kw23sTLPZLjdkJFddMwvhIM9XDLnjzFf9D2PZbWe5fSa
- +jzzMLwU5yciADplKD+tiTmBf/xP89dDTFte8g7UXFXVRotql2gGiigJQCTQgsoCfgZ0
- FYGJxUoRN9UMWyaP9vs2cGeb18fn2o3OCTZHv2FORDKgTvS/kXwV1AZaEalTiVkAZEpZ
- TK8x6BK+5mC7L2wikgdO/9jD3KQnVmYifKX2DY/yCbLTLcbpNbxO5OR96GKP7ujH/M5M
- xbF+B3mxsW9orxBAwWD8Vbx7lz6uOC8BOXeHng+HYCOOnu4l+pHSs2cNdN7TmRZm0Vp6
- zD4A==
-X-Gm-Message-State: APuU4Z+vMTAFacEPxNfPGT+9AtWKp58AtGFN2Zheh5ygPp7+zMVM3OHP
- 7nj+pyhmxC6XS7/eeptVJrQiIEtaFaY0y6++1DTKSKEIkFB7khvb9tqLtz3PaKlRfwl6ldcatl6
- Nz7qgGMZOShSRB/abIwP7+kiAN1YVUB/0kcXdMhAO8JH1B3bm8RsBqwWiyJhUtRs9nmQRWGL8wB
- DxU/o8qDcR0NEOgEWO+FhIkztEBdS6HPSVNcZRvFw=
-X-Gm-Gg: AZFdTZdiYv9HS5ryKscKH0As1N8isTf8VS3KYmfPDkHYNieIRQQxIaG1pyvyp/i1j4i
- vf5MCLOoA0gRNSwCc0sGn/Xa9ihsV7WUwl+10OLRqvKNu0ulYkbjwwJ6fTWeUfdLdOxveAzLSOs
- v4gLHeIubNJs4cAIGbBwpNCkTC83HtAMtHVCKJqpppPFlLX1zO3ZktUwc5M1GicqEei5pTTeh1h
- 4Ami0ADGnbMQDNcwM0lldv3WVJab7SUFEu7Q0pzmSV9AZ7Kv5424shMmGChe6NqTcnSV4h5LZHi
- 0Zi16GAizEeDTjdpQTyw9tBflU6c6qfRbLXJt4UyeoFWt8OtNNSiW7C212Xt5cRzkohGbvNjp/N
- Kvu5E6WbNrbSPcoEkWsu1/IueZEWzp42LBgJEpuKSHmzaDlCwET0mYt+/5PJqsk+LTW1pN3hTst
- gJY5NLfm4k+Dii
-X-Received: by 2002:a05:6402:5cd:b0:6b8:7ede:72c4 with SMTP id
- 4fb4d7f45d1cf-6bbc9cf2656mr9606926a12.33.1796224813755; 
- Wed, 02 Dec 2026 07:20:13 -0800 (PST)
-X-Received: by 2002:a05:6402:5cd:b0:6b8:7ede:72c4 with SMTP id
- 4fb4d7f45d1cf-6bbc9cf2656mr9606899a12.33.1796224813261; 
- Wed, 02 Dec 2026 07:20:13 -0800 (PST)
-Received: from ?IPV6:2a01:599:11e:5427:2e1f:a7c2:40b2:f25f?
- ([2a01:599:11e:5427:2e1f:a7c2:40b2:f25f])
- by smtp.gmail.com with ESMTPSA id
- 4fb4d7f45d1cf-6bb07844211sm10360014a12.6.2026.12.02.07.20.11
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 02 Dec 2026 07:20:12 -0800 (PST)
-Message-ID: <4b9642f4-df88-4675-be1f-9d55ae5f480d@redhat.com>
-Date: Wed, 2 Dec 2026 16:20:10 +0100
+ d=1e100.net; s=20260707; t=1796224911; x=1796829711;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=rKje7zlZpUFo4RMzrr/2hevjC7ffk+eZQjfIYLHHi48=;
+ b=ZslNaWSMHcxiMszQvFI+YHzxvPwgk1O+I3p1e9v1XXd9/sCIqbLJEF0jS5JkwEtDxn
+ hjCXaos1x3DabiMrMuSAFl9V7mmsivefpT12XJzW+ahHxWGR4z8n3txvD+d3/D53DQnJ
+ RlyliQe/6tMnzpgZMxqx5mCT/D7zRcgKIpXb5UVZpkmvRCyJSPXJkwChAy/JNr42kapY
+ UzJKRUovTxKOTd5Pt3Nh5rUaomSlClyb3WzEkAyt+mYKheNzfwDTx2ORB0JSOc1WWMoz
+ s+Rb6wnGVrDJIibrlUTLZVG42H1+lnxdjYgEIgfB3SB6USFrZAWtY01InprDV5V2NQek
+ /Y1Q==
+X-Gm-Message-State: APuU4Z9Z4EHv/uW1dBlg0cRv3vzafTf4kFXzlJ0qjGwhiwmPPePr+jwM
+ ea19iBTM1/XSffSCB2wZMN2XP7h2LSCFDKp2LOTSqmGwKI2d9Q8k8RVahOErYfu9Hgy/yZNbu86
+ JLRC3WsmIEYsbBd37k0hPs3t0nshaU+d2ZmwsI7lHS3w=
+X-Gm-Gg: AZFdTZfrXZzGp0J1q+6A3SHXIBk74cToju+y6xX5QXPEw/8ARjL+d1sRflKzY1VHnA6
+ ligCMtOpy83DWA3toy8g2EsmPXhi/GVwctOE1BIFfn0wMTP4ZcLSxuGX/l3SHvTVRfAo35yedSE
+ LQCpEF54H5QhW6g89mdnWNQG+WOB/VXAe1bmSP4mbXrQAoj71r63Zi3D1Wesd1gP+3Go8wJxp/6
+ RWOj2EPBan56SI/5IazhgoK0gYf/yFFG0TuLqIgvVGGmGzPUDFyv5Zs29jFfCiyajKltnUbO0JN
+ XQHXXf2PwYlMMX+Z9pSnOFjGC+Pv4lsFQEVR4dmBWNVk4TUeSdpk2UNG1hcwI5ouSN93ER4M/uC
+ 2D8Z9OMHljpAQpf+Hu+Xw5B5S1u/yeUG95iY4CKE3fpbK4xf6YgLmRLoXuoA4vONKYxA/
+X-Received: by 2002:a05:6123:12f:b0:5ea:c51a:37a1 with SMTP id
+ 71dfb90a1353d-5ee8aeaa907mr25370858e0c.8.1796224911141; Wed, 02 Dec 2026
+ 07:21:51 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 05/12] hw/s390x/ccw: Remove deprecated s390-ccw-virtio-5.2
- machine
-To: qemu-devel@nongnu.org, =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?=
- <philmd@oss.qualcomm.com>, Eric Farman <farman@linux.ibm.com>,
- Matthew Rosato <mjrosato@linux.ibm.com>, Cornelia Huck <cohuck@redhat.com>
-Cc: Richard Henderson <richard.henderson@linaro.org>,
- Jason Herne <jjherne@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Halil Pasic <pasic@linux.ibm.com>, qemu-s390x@nongnu.org,
- Ilya Leoshkevich <iii@linux.ibm.com>
-References: <20251017133002.61410-1-philmd@linaro.org>
- <20251017133002.61410-6-philmd@linaro.org>
-Content-Language: en-US
-From: Thomas Huth <thuth@redhat.com>
-Autocrypt: addr=thuth@redhat.com; keydata=
- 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
-In-Reply-To: <20251017133002.61410-6-philmd@linaro.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=thuth@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+References: <20261121184301.21112-1-alex@amutable.com>
+ <99e96424636a55eb9c897ab03c04d1a47666eb3c.camel@amutable.com>
+ <875wxb3eps.fsf@draig.linaro.org>
+In-Reply-To: <875wxb3eps.fsf@draig.linaro.org>
+From: Alexander Mikhalitsyn <alex@amutable.com>
+Date: Wed, 2 Dec 2026 16:21:39 +0100
+X-Gm-Features: Aa3M54p_oRj_VM023wApNkVjUfv78SxMlwqkvfOPyskBddcb_d5cmhS_gOv1Z9o
+Message-ID: <CAL65ydQ9-sZ996sVVLMZFuq-8_6Uq9zKin+rL9nCL2pdqTFUSA@mail.gmail.com>
+Subject: Re: [PATCH] tests/functional/x86_64: fix race in NVMe live migration
+ test
+To: =?UTF-8?B?QWxleCBCZW5uw6ll?= <alex.bennee@linaro.org>
+Cc: qemu-devel@nongnu.org, peterx@redhat.com, 
+ =?UTF-8?Q?St=C3=A9phane_Graber?= <stgraber@stgraber.org>, 
+ Zhao Liu <zhao1.liu@intel.com>, Klaus Jensen <its@irrelevant.dk>,
+ Keith Busch <kbusch@kernel.org>, 
+ Paolo Bonzini <pbonzini@redhat.com>, Fabiano Rosas <farosas@suse.de>, 
+ Jesper Devantier <foss@defmacro.it>, qemu-block@nongnu.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2607:f8b0:4864:20::934;
+ envelope-from=alex@amutable.com; helo=mail-ua1-x934.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -169,53 +119,214 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Am 17.10.25 um 15:29 schrieb Philippe Mathieu-Daudé:
-> This machine has been supported for a period of more than 6 years.
-> According to our versioned machine support policy (see commit
-> ce80c4fa6ff "docs: document special exception for machine type
-> deprecation & removal") it can now be removed.
-> 
-> Signed-off-by: Philippe Mathieu-Daudé <philmd@linaro.org>
-> ---
->   hw/s390x/s390-virtio-ccw.c | 12 ------------
->   1 file changed, 12 deletions(-)
-> 
-> diff --git a/hw/s390x/s390-virtio-ccw.c b/hw/s390x/s390-virtio-ccw.c
-> index 7be998168e8..103b0c4d73f 100644
-> --- a/hw/s390x/s390-virtio-ccw.c
-> +++ b/hw/s390x/s390-virtio-ccw.c
-> @@ -1109,18 +1109,6 @@ static void ccw_machine_6_0_class_options(MachineClass *mc)
->   }
->   DEFINE_CCW_MACHINE(6, 0);
->   
-> -static void ccw_machine_5_2_instance_options(MachineState *machine)
-> -{
-> -    ccw_machine_6_0_instance_options(machine);
-> -}
-> -
-> -static void ccw_machine_5_2_class_options(MachineClass *mc)
-> -{
-> -    ccw_machine_6_0_class_options(mc);
-> -    compat_props_add(mc->compat_props, hw_compat_5_2, hw_compat_5_2_len);
-> -}
-> -DEFINE_CCW_MACHINE(5, 2);
-> -
->   static void ccw_machine_register_types(void)
->   {
->       type_register_static(&ccw_machine_info);
+On Wed, Dec 2, 2026 at 4:05=E2=80=AFPM Alex Benn=C3=A9e <alex.bennee@linaro=
+.org> wrote:
+>
+> Alexander Mikhalitsyn <alex@amutable.com> writes:
+>
+> > On Sat, 2026-11-21 at 19:43 +0100, Alexander Mikhalitsyn wrote:
+> >> This test uses /tmp to hold test_nvme_mig_workload.pid file, which
+> >> is a PID of a "workload" process (producing heavy read I/O).
+> >>
+> >> Earlier I did a mistake and forgot to mount /tmp as tmpfs, instead
+> >> /tmp was using the same storage as root-filesystem (which lives on
+> >> NVMe device).
+> >>
+> >> The problem here is that for this device we use "snapshot=3Don" mode,
+> >> so after live migration all data that was written on the underlying
+> >> disk is lost. It is not critical for the test itself (because it's
+> >> read-only test by design), but very critical for the test logic
+> >> that uses /tmp to find out the PID of the workload process to kill it
+> >> after live migration. Absence of this file causes test to fail
+> >> spontaneously.
+> >>
+> >> Link:
+> >> https://lore.kernel.org/all/20260921190345.1709227-1-alex.bennee@linar=
+o.org/
+> >> Reported-by: Alex Benn=C3=A9e <alex.bennee@linaro.org>
+> >> Tested-by: Peter Xu <peterx@redhat.com>
+> >> Signed-off-by: Alexander Mikhalitsyn <alex@amutable.com>
+> >> ---
+> >>  tests/functional/x86_64/test_nvme_migration.py | 2 ++
+> >>  1 file changed, 2 insertions(+)
+> >>
+> >> diff --git a/tests/functional/x86_64/test_nvme_migration.py
+> >> b/tests/functional/x86_64/test_nvme_migration.py
+> >> index 890f0aab6d..a8fb5f9e81 100755
+> >> --- a/tests/functional/x86_64/test_nvme_migration.py
+> >> +++ b/tests/functional/x86_64/test_nvme_migration.py
+> >> @@ -94,6 +94,8 @@ def launch_source_vm(self, vm):
+> >>                                            prompt, vm=3Dvm)
+> >>          exec_command_and_wait_for_pattern(self, 'mount -t sysfs
+> >> sysfs /sys',
+> >>                                            prompt, vm=3Dvm)
+> >> +        exec_command_and_wait_for_pattern(self, 'mount -t tmpfs
+> >> tmpfs /tmp',
+> >> +                                          prompt, vm=3Dvm)
+> >>
+> >>          # Run workload before migration to check if it continues
+> >>          # to run properly after migration.
+> >
+> > Gentle ping
 
+Dear Alex,
 
-I think this could now be included (for QEMU 12.0), and patch looks fine to 
-me, thus:
+>
+> Sorry I did look at this when you posted but I ran into errors but
+> didn't have time to diagnose:
 
-Reviewed-by: Thomas Huth <thuth@redhat.com>
+No worries, thanks for reporting this! Let me try to figure this out.
 
+Please can you try 2nd chunk from
+https://lore.kernel.org/all/CAJqdLrqxJF4tgfRYrm27rGivP-HyLUX=3DYCNUiaFqq4nD=
+q0a5pQ@mail.gmail.com/
+
+I mean this one:
+--- a/tests/functional/x86_64/test_nvme_migration.py
++++ b/tests/functional/x86_64/test_nvme_migration.py
+@@ -75,6 +75,11 @@ def configure_machine(self, vm):
+     def launch_source_vm(self, vm):
+         vm.launch()
+
++        vm.cmd('migrate-set-parameters', **{
++            'downtime-limit': 2000000,
++            'max-bandwidth': 10 * 1024**3,
++        })
++
+         self.wait_for_console_pattern('Entering emergency mode.', vm)
+         prompt =3D '# '
+         self.wait_for_console_pattern(prompt, vm)
+
+I wonder if this helps to make timings more consistent.
+
+Kind regards,
+Alex
+
+>
+>   =E2=9E=9C  ./run meson test --suite thorough func-x86_64-nvme_migration
+>   ninja: Entering directory `/home/alex/lsrc/qemu.git/builds/all'
+>   [2/2] Generating pyvenv/pyvenv_functests_group with a custom command
+>   mkvenv: checking for pygdbmi>=3D0.11.0.0
+>   mkvenv: checking for pylint>=3D3.0.0
+>   mkvenv: installing pygdbmi=3D=3D0.11.0.0
+>   1/1 qemu:func-thorough+func-x86_64-thorough+thorough / func-x86_64-nvme=
+_migration        ERROR          48.29s   exit status 1
+>   >>> QEMU_TEST_QEMU_IMG=3D/home/alex/lsrc/qemu.git/builds/all/qemu-img U=
+BSAN_OPTIONS=3Dhalt_on_error=3D1:abort_on_error=3D1:print_summary=3D1:print=
+_stacktrace=3D1 MSAN_OPTIONS=3Dhalt_on_error=3D1:abort_on_error=3D1:print_s=
+ummary=3D1:print_stacktrace=3D1 MALLOC_PERTURB_=3D232 ASAN_OPTIONS=3Dhalt_o=
+n_error=3D1:abort_on_error=3D1:print_summary=3D1 QEMU_TEST_QEMU_BINARY=3D/h=
+ome/alex/lsrc/qemu.git/builds/all/qemu-system-x86_64 LD_LIBRARY_PATH=3D/hom=
+e/alex/lsrc/qemu.git/builds/all/contrib/plugins:/home/alex/lsrc/qemu.git/bu=
+ilds/all/tests/tcg/plugins:/home/alex/src/emacs/install/lib/x86_64-linux-gn=
+u:/home/alex/src/emacs/install/lib:/home/alex/.local/lib MESON_TEST_ITERATI=
+ON=3D1 QEMU_TEST_GDB=3D/usr/bin/gdb-multiarch PYTHONPATH=3D/home/alex/lsrc/=
+qemu.git/python:/home/alex/lsrc/qemu.git/tests/functional:/home/alex/lsrc/q=
+emu.git/python:/home/alex/lsrc/qemu.git/tests/functional RUST_BACKTRACE=3D1=
+ /home/alex/lsrc/qemu.git/builds/all/pyvenv/bin/python3 /home/alex/lsrc/qem=
+u.git/tests/functional/x86_64/test_nvme_migration.py
+>
+>
+>   Ok:                 0
+>   Expected Fail:      0
+>   Fail:               1
+>   Unexpected Pass:    0
+>   Skipped:            0
+>   Timeout:            0
+>
+>   Full log written to /home/alex/lsrc/qemu.git/builds/all/meson-logs/test=
+log.txt
+>
+> From the log:
+>
+>   =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D 1/1 =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D
+>   test:         qemu:func-thorough+func-x86_64-thorough+thorough / func-x=
+86_64-nvme_migration
+>   start time:   14:52:19
+>   duration:     48.29s
+>   result:       exit status 1
+>   command:      QEMU_TEST_QEMU_IMG=3D/home/alex/lsrc/qemu.git/builds/all/=
+qemu-img UBSAN_OPTIONS=3Dhalt_on_error=3D1:abort_on_error=3D1:print_summary=
+=3D1:print_stacktrace=3D1 MSAN_OPTIONS=3Dhalt_on_error=3D1:abort_on_error=
+=3D1:print_summary=3D1:print_stacktrace=3D1 MALLOC_PERTURB_=3D232 ASAN_OPTI=
+ONS=3Dhalt_on_error=3D1:abort_on_error=3D1:print_summary=3D1 QEMU_TEST_QEMU=
+_BINARY=3D/home/alex/lsrc/qemu.git/builds/all/qemu-system-x86_64 LD_LIBRARY=
+_PATH=3D/home/alex/lsrc/qemu.git/builds/all/contrib/plugins:/home/alex/lsrc=
+/qemu.git/builds/all/tests/tcg/plugins:/home/alex/src/emacs/install/lib/x86=
+_64-linux-gnu:/home/alex/src/emacs/install/lib:/home/alex/.local/lib MESON_=
+TEST_ITERATION=3D1 QEMU_TEST_GDB=3D/usr/bin/gdb-multiarch PYTHONPATH=3D/hom=
+e/alex/lsrc/qemu.git/python:/home/alex/lsrc/qemu.git/tests/functional:/home=
+/alex/lsrc/qemu.git/python:/home/alex/lsrc/qemu.git/tests/functional RUST_B=
+ACKTRACE=3D1 /home/alex/lsrc/qemu.git/builds/all/pyvenv/bin/python3 /home/a=
+lex/lsrc/qemu.git/tests/functional/x86_64/test_nvme_migration.py
+>   ----------------------------------- stdout ----------------------------=
+-------
+>   TAP version 13
+>   ok 1 test_nvme_migration.X8664NVMeMigrationTest.test_migration_with_exe=
+c
+>   not ok 2 test_nvme_migration.X8664NVMeMigrationTest.test_migration_with=
+_tcp_localhost
+>   ok 3 test_nvme_migration.X8664NVMeMigrationTest.test_migration_with_uni=
+x
+>   1..3
+>
+> It looks like it is not completing:
+>
+>   Traceback (most recent call last):
+>     File "/home/alex/lsrc/qemu.git/tests/functional/x86_64/test_nvme_migr=
+ation.py", line 158, in test_migration_with_tcp_localhost
+>       self.migration_with_tcp_localhost()
+>       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+>     File "/home/alex/lsrc/qemu.git/tests/functional/migration.py", line 9=
+4, in migration_with_tcp_localhost
+>       self.migrate(dst_uri)
+>       ~~~~~~~~~~~~^^^^^^^^^
+>     File "/home/alex/lsrc/qemu.git/tests/functional/migration.py", line 7=
+8, in migrate
+>       self.migrate_vms(dst_uri, src_uri, dst_vm, src_vm)
+>       ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+>     File "/home/alex/lsrc/qemu.git/tests/functional/migration.py", line 6=
+2, in migrate_vms
+>       self.assert_migration(src_vm, dst_vm)
+>       ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+>     File "/home/alex/lsrc/qemu.git/tests/functional/migration.py", line 3=
+8, in assert_migration
+>       self.assertEqual(src_vm.cmd('query-migrate')['status'], 'completed'=
+)
+>       ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^=
+^
+>   AssertionError: 'active' !=3D 'completed'
+>   - active
+>   + completed
+>
+> It does pass sometimes although the run time seems to vary wildly:
+>
+>   retry.py -n 10 -c -- ./run env QEMU_TEST_QEMU_BINARY=3D/home/alex/lsrc/=
+qemu.git/builds/all/qemu-system-x86_64 /home/alex/lsrc/qemu.git/builds/all/=
+pyvenv/bin/python3 /home/alex/lsrc/qemu.git/tests/functional/x86_64/test_nv=
+me_migration.py -k test_nvme_migration.X8664NVMeMigrationTest.test_migratio=
+n_with_tcp_localhost
+>   ...
+>   Results summary:
+>   0: 6 times (60.00%), avg time 16.634 (26.36 varience/5.13 deviation)
+>   1: 4 times (40.00%), avg time 61.842 (5159.11 varience/71.83 deviation)
+>   Ran command 10 times, 6 passes
+>
+> >
+> > Kind regards,
+> > Alex
+>
+> --
+> Alex Benn=C3=A9e
+> Virtualisation Tech Lead @ Linaro
 
