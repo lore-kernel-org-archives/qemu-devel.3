@@ -1,81 +1,81 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63324606A322
-	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 20:39:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B620606A322
+	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 20:40:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q6Eu088l
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tE3WjZfN
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYr5o-0001IV-5D; Wed, 02 Dec 2026 15:38:20 -0500
+	id 1xYr68-00028j-NO; Wed, 02 Dec 2026 15:38:41 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xYr4z-0000je-9M
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 15:37:32 -0500
-Received: from mail-pf1-x42c.google.com ([2607:f8b0:4864:20::42c])
+ id 1xYr5B-0000ow-27
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 15:37:44 -0500
+Received: from mail-pf1-x433.google.com ([2607:f8b0:4864:20::433])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xYr4t-0003gP-Bz
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 15:37:26 -0500
-Received: by mail-pf1-x42c.google.com with SMTP id
- d2e1a72fcca58-8a06cc097c7so8016955b3a.0
- for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 12:37:19 -0800 (PST)
+ id 1xYr54-0003hH-OR
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 15:37:39 -0500
+Received: by mail-pf1-x433.google.com with SMTP id
+ d2e1a72fcca58-8a05b210703so6422244b3a.0
+ for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 12:37:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796243839; x=1796848639; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1796243841; x=1796848641; darn=nongnu.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=tqvmxHuZ+CfC7tXzUpstqD8NpGvOUGcHWelBMSf6nBM=;
- b=Q6Eu088lCcXH19sCDCGIBrXmWHixRV4QQ9bAMeAxsS/x0JN6UrXtUAPSq51vEooSpL
- aGMbVkhE9uyEaHlb2R1WDBazBpxHhwzIJtMRpeJgEht/zwmmWioT9Tz6H4M00pRxyQzL
- ipfg9gg51qiObeYNRkCVOGeU2IJxkuGzYFXKWFCWyFMxHe3BYvvZ+tobGC7V8DAa/MXJ
- bNVpXmWoRKCTYtL3wjK/WkdY53kPUVqxD143UbMHVHVF2YWaUVfr3IqZkSLneCor1B3O
- rq+UDTLbNPTxFEdepypNfYhVGxwJLj1Mjo57I545frZMxNSQoHhXe7uw1vg4iYw6dkZx
- jr+A==
+ bh=sEUbsvM6zA5gjDd7GlyRO7sLKax43huCRSPOPTejC84=;
+ b=tE3WjZfNl/D2dZcoPxiUIeaifZzLl0RQNY/TaIM3w4fHa5BMkKRa7gmNDMsmmw+RMw
+ d/O/nR0JfxcVW2DrHZmEMEBCvs8tq9a18eEKCjKP79VBki4IyuL4jCosfXjY6iJYo+Nc
+ X2o18JVh0EU+Wm0q7VGquBbUeDQnnufiRvX7HBGitUWopRBeB2/E381nYVTu9ZW+dETt
+ A1xaIzHYf+RPlneHBkFlWvC06Xgm68QJz/eowEEyyGMzjVZUlQ93tjYsbFxeoCGrA3EU
+ 3LTZ3dH+TPRBtwE1sN5fg8/bMiL0fdMaLYJb3v3q4uQXKCz4JyWEVsIWF0xdNI84GPPQ
+ WV7A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796243839; x=1796848639;
+ d=1e100.net; s=20260707; t=1796243841; x=1796848641;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=tqvmxHuZ+CfC7tXzUpstqD8NpGvOUGcHWelBMSf6nBM=;
- b=u8y6Nq03FJZjaW+tRjXYjQhdJG869lSmmQQk0YRxhsVOoTeouozpC0zHEyEJWIaRcF
- YImabMgtrQFpXbbFETAXLJHxHHS0AJL8+YxZ7mmJE8oUKJjK4+IVNO3YmsTvR9MTBxnm
- OAS01E90/CS7XScA+D/+1Jt+Ujhv/wQW5eLQIZL08o4lXTGwb5i1DM5PrEpiXyUiZ23V
- CvpwJo8XpSQBNKnNFBY73m9tfuEb/WP641Jo8zzTV0WPn6YFydSU0XoaNXot2HLuLccv
- rmMGwTx/k28sWMUik//d7GfLSSlN2UpY85xMS0RE7NCelwHhdYrIWT4uV13DQ9gNXU+q
- QR4A==
-X-Gm-Message-State: APuU4Z/pVPqxW34sIOmVpkhiEiwcrLfqkIYq4u2Rf+B+8yc61L6+NFTc
- Z5SAE6u6Zr2Jd3FTM6F5CZ9lCFBZ84pIeREDmreKRG7YLZHRY9FaQs1g
-X-Gm-Gg: AZFdTZfbgrfGQfL3huQZsueMv8QbHnlZ6tTUeOInhB5d3pIUEjIvPL2zqMI+q4Voh63
- AHBaZCynV0iGd2zxSmO8cNDaKEvqxL8gwfhjS73o4lNVtVhez5Y/xO8xU8UiZy0iqL4zzw9Nh2f
- ty1l9lMsJmDGU1gNOirYvFlZ1D0veN3rm25BN2NTi2wjZvh+4V81zKTqaWBVgiSqvRGcReCVwBE
- z24ZghYrdOrk6wsYBwTTwo6eVUpRC2mnRPf8O2/Gdy7euZpAKbb9bhiZ1cwmYnXNtXQoyKVT75F
- v0YZ2cXC3pKHDXuk+MYIO9IvBxPmcd5byyYDY5KsNVmo/nu0106FMGJXZrasPOA2wWH3jL0NPxI
- YKeNXlloGtvVDDMIA0iFxZ6cznysy1IH01lDqxRlKxQd/ryC701K+YxOzC7/8PVZbUHvNBkaNnO
- UIQL57gatSkmZ4sUCvlA4xMPo8iRGhqayKU4W6luOyQ0F+cA9psJ91QRLHOH9gWlSEf4eRHRPeW
- I7p8NGWYtLwpqkE+MH7HAPW+a9xEtkzTqxcDMX4t8mPT5o+1McrL6wtwLiAfrs7+Ec/7A36Qz/j
- ABtwJrU7LUyWfWdk1Wq8F50d6KBKoI2vBVqw9mDOTozvnbxvrD5sUS3bzDrMYfrFo8rDUkSUWSf
- YhZi24H7liErgWrQ6NSnzn1Ro8sDQbg0=
-X-Received: by 2002:a05:6a00:3902:b0:8b4:b88a:c2d4 with SMTP id
- d2e1a72fcca58-8c87d51b319mr46236610b3a.59.1796243838982; 
- Wed, 02 Dec 2026 12:37:18 -0800 (PST)
+ bh=sEUbsvM6zA5gjDd7GlyRO7sLKax43huCRSPOPTejC84=;
+ b=i7cXhK2Ju4UW/wUmr/fYXgmAPxX55YFZ4sFKbbEbMC+2/IxCcBLJQ5s3i7Ww4rk8D2
+ gl6CYeD/ymQ3RCX7eOi+NcClgnM5q7SrbhZ54JOp6BdUw5q7Ua4Kv3ubPalt9I+Kngml
+ rxKMG5hGGl3ttKCA9yfxANK1gwTSfziFCLwHt34Buh0WfCNZE6+IDPUxAVlYYvOLIWhs
+ yEddwV9dk4WglQjlPDyJ22wGqR8E13kPDRFUh+OJ8zw3K4dJ+ab+P5eIrXC6O8HroArF
+ HsjMsZuSuIullqdeAzwJHQcYKd7lNAmwuzBRyGXbkRntzgBgifcvdLBufzTMTHcP8Wah
+ iBxQ==
+X-Gm-Message-State: APuU4Z/9vIYB0Rd3bX+NqosdKe2rHlnoG53WCCwcCY4UOPWz1wPbqa6I
+ NV1wyYsAHmOE5+9GuH1fkO2x/LkchslGlsEAm7eKegpTakM++3xVoJuj
+X-Gm-Gg: AZFdTZeNVWNEMmD/uwh6joctwSVt5/K/YKnlbyV7cv51AoGrPj2Peiv4st+0CVLWKAB
+ P56ab26TnWBVBfFEs0OEy1um3NnRp5kgHx6IbHMRJkfM2rBGuoZuvUoU87saFRF8UwQkq5x6eAc
+ Xh5P9uiQD9pVBe7tsuhZH+Tgckc4Bj0lITrFA/rrliyYUzmjFSEtTykwIsomUOyIDuxnSvM4EIN
+ RRUQ6kNNmhJeEX03b/ZKECmYSHTu/DFOThaYgSDjkui8SMgjdTF8wQcqvnWkAHrP7W9P4pSOz2r
+ cg/7roMx1PEHWbQ4an4H1MWg3IdrP67JZh3FEaxbsrnRK5uyQ8234aVHciAryF7Ov+faK8qrxMW
+ fDRl3su5UYd7labfPsgWk3Y8uz+glogVNu8/SRpSg4NR0pM5UjiGnyIk1ZA/jkMBLMZM/MddUHu
+ 014She087lQtH0a1x24+pND22BeFtjenlq5D6yx/SBP37RmTivFAnWNli3f//87SU/Hgszikd1O
+ 9zchMHBC3jlFJ9xE87mMZUro1ro/WXXKPoo8JZWJr9mfGf7LqREs6lI52+VSdbTY9uddS02RiI/
+ 7OzwDUx1kr0WVGX53iDC4lijZs5DOi8povODlUXl4bl8A7petxVck+p3hNPJtbSJKQSGFIDwOYk
+ r1xtDm8bDkCCe8SAGI96zlz0bG4AmEgA=
+X-Received: by 2002:a05:6a00:4d09:b0:8c8:ee55:4e44 with SMTP id
+ d2e1a72fcca58-8c8ee555082mr29350922b3a.7.1796243841211; 
+ Wed, 02 Dec 2026 12:37:21 -0800 (PST)
 Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
  [2605:bc80:3010:104:21e:67ff:fefd:7034])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8cdfd2d2fc4sm16732891b3a.49.2026.12.02.12.37.17
+ d2e1a72fcca58-8cdfd2d2fc4sm16732891b3a.49.2026.12.02.12.37.20
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 12:37:18 -0800 (PST)
+ Wed, 02 Dec 2026 12:37:20 -0800 (PST)
 From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Wed, 02 Dec 2026 20:37:12 +0000
-Subject: [PATCH 07/15] hw/display/jazz_led: Convert to Resettable interface
+Date: Wed, 02 Dec 2026 20:37:14 +0000
+Subject: [PATCH 09/15] hw/display/sii9022: Convert to Resettable interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261202-display-resettable-1-v1-7-5a38ea0f926c@gmail.com>
+Message-Id: <20261202-display-resettable-1-v1-9-5a38ea0f926c@gmail.com>
 References: <20261202-display-resettable-1-v1-0-5a38ea0f926c@gmail.com>
 In-Reply-To: <20261202-display-resettable-1-v1-0-5a38ea0f926c@gmail.com>
 To: qemu-devel@nongnu.org
@@ -90,8 +90,8 @@ Cc: Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>,
  "Edgar E. Iglesias" <edgar.iglesias@gmail.com>, 
  =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
 X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::42c;
- envelope-from=aleszlucero@gmail.com; helo=mail-pf1-x42c.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::433;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pf1-x433.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -120,42 +120,44 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Replace the deprecated device_class_set_legacy_reset() with the
 Resettable interface by implementing the hold phase in
-jazz_led_reset_hold().
+sii9022_reset_hold().
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 ---
- hw/display/jazz_led.c | 7 ++++---
+ hw/display/sii9022.c | 7 ++++---
  1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/hw/display/jazz_led.c b/hw/display/jazz_led.c
-index 84fe105840..d21c7b0dd0 100644
---- a/hw/display/jazz_led.c
-+++ b/hw/display/jazz_led.c
-@@ -287,9 +287,9 @@ static void jazz_led_realize(DeviceState *dev, Error **errp)
-     s->con = qemu_graphic_console_create(dev, 0, &jazz_led_ops, s);
+diff --git a/hw/display/sii9022.c b/hw/display/sii9022.c
+index d00d3e9fc5..040ae4a040 100644
+--- a/hw/display/sii9022.c
++++ b/hw/display/sii9022.c
+@@ -148,9 +148,9 @@ static int sii9022_tx(I2CSlave *i2c, uint8_t data)
+     return 0;
  }
  
--static void jazz_led_reset(DeviceState *d)
-+static void jazz_led_reset_hold(Object *obj, ResetType type)
+-static void sii9022_reset(DeviceState *dev)
++static void sii9022_reset_hold(Object *obj, ResetType type)
  {
--    LedState *s = JAZZ_LED(d);
-+    LedState *s = JAZZ_LED(obj);
+-    sii9022_state *s = SII9022(dev);
++    sii9022_state *s = SII9022(obj);
  
-     s->segments = 0;
-     s->state = REDRAW_SEGMENTS | REDRAW_BACKGROUND;
-@@ -299,10 +299,11 @@ static void jazz_led_reset(DeviceState *d)
- static void jazz_led_class_init(ObjectClass *klass, const void *data)
+     s->ptr = 0;
+     s->addr_byte = false;
+@@ -170,12 +170,13 @@ static void sii9022_realize(DeviceState *dev, Error **errp)
+ static void sii9022_class_init(ObjectClass *klass, const void *data)
  {
      DeviceClass *dc = DEVICE_CLASS(klass);
 +    ResettableClass *rc = RESETTABLE_CLASS(klass);
+     I2CSlaveClass *k = I2C_SLAVE_CLASS(klass);
  
-     dc->desc = "Jazz LED display",
-     dc->vmsd = &vmstate_jazz_led;
--    device_class_set_legacy_reset(dc, jazz_led_reset);
-+    rc->phases.hold = jazz_led_reset_hold;
-     dc->realize = jazz_led_realize;
+     k->event = sii9022_event;
+     k->recv = sii9022_rx;
+     k->send = sii9022_tx;
+-    device_class_set_legacy_reset(dc, sii9022_reset);
++    rc->phases.hold = sii9022_reset_hold;
+     dc->realize = sii9022_realize;
+     dc->vmsd = &vmstate_sii9022;
  }
- 
 
 -- 
 2.53.0
