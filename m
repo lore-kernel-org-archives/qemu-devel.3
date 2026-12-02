@@ -1,162 +1,105 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6274D606A322
-	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 16:50:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E68E606A327
+	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 16:53:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Mnai4OJp
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=LVC3n3JR
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYnWw-0006jw-QR; Wed, 02 Dec 2026 11:50:06 -0500
+	id 1xYnZZ-0007ie-LR; Wed, 02 Dec 2026 11:52:49 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <farman@linux.ibm.com>)
- id 1xYnWu-0006jg-Ml; Wed, 02 Dec 2026 11:50:04 -0500
-Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <farman@linux.ibm.com>)
- id 1xYnWs-0004XD-RO; Wed, 02 Dec 2026 11:50:04 -0500
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B2GZpfa966800; Wed, 2 Dec 2026 16:49:59 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
- :content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=pp1; bh=1lGsKh
- D1cXEnuQZnm9V5ZjdHhtJbAAFdEmCM+oOy3hY=; b=Mnai4OJpF7FwKv8FbVUOwu
- iMfoiWXeGzif0AnXYuclPwcBo8UqAiGEZKufOONKZJK/zygWnifDNA7TGWQsxGK8
- rQlaC5FJAEk2iHNtgJ6iOz5NgPRUi/aEFiRIe7mfUASMaR1orxoKOXl6L2NDWyTH
- wc2bTmnGP2VLSRr22NIfHEPy2DDwgig19J+2j2hIR1+YbIktU72HwrTUAgoVTEfu
- HgMWCVl6hocqTIxXppqkSjOi5oLFlUbtntuPD7QWFGfAIHnD2WR64bILyXWLdt+G
- rk5PjkDvu1HAzMRKA++dE3FDuIyssNd694deb5ND7azPeXJ5nBNkolEp2Nlb5GSA
- ==
-Received: from ppma13.dal12v.mail.ibm.com
- (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jan7urmq0-1
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Wed, 02 Dec 2026 16:49:59 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
- by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B2GcEJg2277181; Wed, 2 Dec 2026 16:49:58 GMT
-Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
- by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4ja0pq4ut0-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Wed, 02 Dec 2026 16:49:58 +0000 (GMT)
-Received: from smtpav04.wdc07v.mail.ibm.com (smtpav04.wdc07v.mail.ibm.com
- [10.39.53.231])
- by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 6B2Gnvci34013788
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Wed, 2 Dec 2026 16:49:57 GMT
-Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 0856858050;
- Wed,  2 Dec 2026 16:49:57 +0000 (GMT)
-Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 4BD9458045;
- Wed,  2 Dec 2026 16:49:56 +0000 (GMT)
-Received: from [9.61.151.80] (unknown [9.61.151.80])
- by smtpav04.wdc07v.mail.ibm.com (Postfix) with ESMTP;
- Wed,  2 Dec 2026 16:49:56 +0000 (GMT)
-Message-ID: <633f5823-d3b9-49b3-9482-01be40b648d3@linux.ibm.com>
-Date: Wed, 2 Dec 2026 11:49:55 -0500
+ (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
+ id 1xYnZV-0007hP-7o
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 11:52:45 -0500
+Received: from mail-wr1-x436.google.com ([2a00:1450:4864:20::436])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
+ id 1xYnZR-00059f-D2
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 11:52:44 -0500
+Received: by mail-wr1-x436.google.com with SMTP id
+ ffacd0b85a97d-4acb44dcd7bso11682876f8f.0
+ for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 08:52:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1796230359; x=1796835159; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :user-agent:references:in-reply-to:subject:cc:to:from:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=4Q3yvMpCISauq5ZkJz/flpjObfAMw6pY9H/kgX2VmKc=;
+ b=LVC3n3JRxydSQ2a34EJ131Wq5cSJe0JqN0wCZB3PCE4LSKt6W8tpCNdtBLQL1T35vH
+ 9hGscMg4rGkXHtCUSgC7GyKb0UtjlkLlyiH6g5+aUK9lfxc1Ie/KmGwnyuzD9sTmKTUv
+ jGyOt6NjxFEvuKvM6FPiINhTnNhQ/M6TF/xOT5S6A4MVcLhHGqPdmIeSMFi3t9WJm6vs
+ wesh1Fqs/wvKkgIu3D2MG13fGwPrVjj/eT7wglWEpqh/qUdjE5Q1ANY79/QKeg8Lr6eG
+ pckzSPdwS2ma+TPzTretiLng9itsnE0W4PhGvTP16fWZ9AUIuMFsCChhwsmPLsOwY6J2
+ JcQw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796230359; x=1796835159;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :user-agent:references:in-reply-to:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=4Q3yvMpCISauq5ZkJz/flpjObfAMw6pY9H/kgX2VmKc=;
+ b=eujvUsn6Bm9vUID7WlUwU5X8xFquavZa3rjDvUiQSlvat5IqsWM9klBjVAuP+4SY19
+ RaU6bOJqAoHcUUsWSI0PkMWjO3iLx2Zjzf2XzMTlxXftEIg1A7/CEifc0IlZl0abzsJm
+ tRMtCuEdww5Gh3ARyMdaF7r8cgw5QJsD9ZY8/cyepsbybUxxYRy0EWvchtQ49Z4FDFd+
+ taaebLxuf+QdYBcbV08W7MtvMeB/NZIwlM4xhnlk4hhhsfNdu6ddtgZNcEAcpF0Y9QeB
+ JmRu9dZ2Q3+4lGKufHP3qbkMvS5sQ3ATZhrulmZG32QYVY6j/EChAu3bxQrjB0A98/TE
+ psxQ==
+X-Gm-Message-State: APuU4Z+p4daOAepwicpVbWV0lgLPObkNa/mwZuojLodY03iChhXkNFQS
+ vMwbd1oK1XZJx4+1GrZnIxfF1ySQpiB2rBQbFQnbLQG0UdnIO/vVq1dePbWFrBxOlYE=
+X-Gm-Gg: AZFdTZeFLrCjxxIkZHWn0+K0QgA3o+834d8KqfJdPoJhZ3hcmOjvC3oKR+a0CqBvao1
+ XR5Wcwp2uf0bLPU7HudVEi8pQlKqEn5FBbBAqGuVdoC7dCR5zQfoRuHz76CcHgnZu/KgwldQvUq
+ p7ItkbU+e1EqQ+j1JQ8R+seR7hqpe/Kt4p6mH00uh69p4y9ktwdsL463a+7SLELik1Y8A6vUg+y
+ cPsdQHCw1MVt8CWDbpNUqIWkDCPWqMSOsUXjGPnRN/vjqoWpf/f32Lj6zz5mYJPeT8YQvcPIqrq
+ gOY+zeaWupoM1bRkT1CAn0wsqQCEcsSOk8pMbuHZyfZq2jyzX6hhlSTAcD9BDFCi6LfGV41zb3V
+ z8ESxulZery5mDMBiS4+ye/XsS9RFlBp9lqHOXAJEAI9/F6sty2zScbf4S7n3kTLCrebMYpccB4
+ WIx9nVSeCSf6lE/OyVL6hs4YaYzRIRecUp7gRpOTAfxTv2gwTtHXd67NiIFxEITGl/uoZxFAZkU
+ iCaOZiGWY6zLxd3u/iuJnBmVT+V5CqLCkvYWCyBjK5C/Oipa95u8a82QvhyE8cprV9UBovG6BOa
+ xzsZcEdH9DzpSquPwzLUfk6ivIxC
+X-Received: by 2002:a05:6000:29d5:b0:4a9:1649:9eb9 with SMTP id
+ ffacd0b85a97d-4abb2168fcemr57452605f8f.16.1796230359446; 
+ Wed, 02 Dec 2026 08:52:39 -0800 (PST)
+Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4ab6c4353d6sm75247691f8f.56.2026.12.02.08.52.38
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 02 Dec 2026 08:52:38 -0800 (PST)
+Received: from draig (localhost [IPv6:::1])
+ by draig.lan (Postfix) with ESMTP id 813745F9CE;
+ Wed, 02 Dec 2026 16:52:37 +0000 (GMT)
+From: =?utf-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
+To: Alexander Mikhalitsyn <alex@amutable.com>
+Cc: qemu-devel@nongnu.org,  peterx@redhat.com,  =?utf-8?Q?St=C3=A9phane?=
+ Graber
+ <stgraber@stgraber.org>,  Zhao Liu <zhao1.liu@intel.com>,  Klaus Jensen
+ <its@irrelevant.dk>,  Keith Busch <kbusch@kernel.org>,  Paolo Bonzini
+ <pbonzini@redhat.com>,  Fabiano Rosas <farosas@suse.de>,  Jesper Devantier
+ <foss@defmacro.it>,  qemu-block@nongnu.org
+Subject: Re: [PATCH] tests/functional/x86_64: fix race in NVMe live
+ migration test
+In-Reply-To: <CAL65ydQ9-sZ996sVVLMZFuq-8_6Uq9zKin+rL9nCL2pdqTFUSA@mail.gmail.com>
+ (Alexander Mikhalitsyn's message of "Wed, 2 Dec 2026 16:21:39 +0100")
+References: <20261121184301.21112-1-alex@amutable.com>
+ <99e96424636a55eb9c897ab03c04d1a47666eb3c.camel@amutable.com>
+ <875wxb3eps.fsf@draig.linaro.org>
+ <CAL65ydQ9-sZ996sVVLMZFuq-8_6Uq9zKin+rL9nCL2pdqTFUSA@mail.gmail.com>
+User-Agent: mu4e 1.14.5-pre2; emacs 30.1
+Date: Wed, 02 Dec 2026 16:52:37 +0000
+Message-ID: <87ik1b1v6y.fsf@draig.linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH for 11.2 v3] backends/iommufd: Delete FD during backend
- cleanup
-To: "Duan, Zhenzhong" <zhenzhong.duan@intel.com>,
- "qemu-devel@nongnu.org" <qemu-devel@nongnu.org>,
- "Liu, Yi L" <yi.l.liu@intel.com>, Eric Auger <eric.auger@redhat.com>
-Cc: "qemu-s390x@nongnu.org" <qemu-s390x@nongnu.org>,
- Matthew Rosato <mjrosato@linux.ibm.com>,
- Omar Elghoul <oelghoul@linux.ibm.com>
-References: <20261201134622.2249501-1-farman@linux.ibm.com>
- <IA3PR11MB9136106FF88FF10068D8C7F5924C2@IA3PR11MB9136.namprd11.prod.outlook.com>
-Content-Language: en-US
-From: Eric Farman <farman@linux.ibm.com>
-Autocrypt: addr=farman@linux.ibm.com; keydata=
- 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
- y8m0x6unNti2MZIUMy0m2gcE
-In-Reply-To: <IA3PR11MB9136106FF88FF10068D8C7F5924C2@IA3PR11MB9136.namprd11.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Authority-Analysis: v=2.4 cv=Vvy2kO2n c=1 sm=1 tr=0 ts=6b104c37 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=QyXUC8HyAAAA:8 a=h6iGU8_Vy625SxK2IEYA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: BBk_T3O4Aespyx_stIp9nwdMA3g9hoyo
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA2NiBTYWx0ZWRfX0eliv8lM+DcC
- +HMuUJdBF9eCEkUOLJmFJ86qoKXBg5stPGIJ4mS4Fuec2D9ymIxYNBdmwq7JNSXwlzNkmqhMn5x
- 99ptI4wM2h8vxH85qVuFBAZdA452tw8=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA2NiBTYWx0ZWRfXwM2TZhTYZb9D
- 8Ci/W2Scqd0zR8hmJnM3reTMoxhCH9LIYS9gr2PootgNTp3rRvevnAwRa8AqMStEIQYF/5o0tbs
- vKUs474mUBO8+DEFSZmyGAeeNENubbOHol9uMrRe/NoRxxVc2AsSLHL7ehLlGLi7zqhgTy3utHi
- ZDbWQWK5A4gnfHdIN8ti6g5qQOj+bUc4rSngatebIOVWyjjbmn0ySaGyFt2euYdG3sie5jc8p28
- 6xBln+MpkEqmxb+u+fIkM+CI/NMOCrAoCpSmctM2hB5uLmokeG5XOjH6wykz9euap/PeUkJztSy
- NEZJvgPjbxUmwhtLeaqTZ6JqQPp4M3gFVHzSzFMNW755HmDd2dN8xU2tiJv+cPVMehNbZzTRHyX
- bHdR5SvrHgEk+k5xAHxwRWCSOpiowDv+llC5s7G5O/73YyJienHzqEV2GJS+gjy8sccN8GQMYRv
- dE69xuJYXYQaTRctuug==
-X-Proofpoint-ORIG-GUID: BBk_T3O4Aespyx_stIp9nwdMA3g9hoyo
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_04,2026-12-02_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 adultscore=0 priorityscore=1501 spamscore=0 impostorscore=0
- phishscore=0 clxscore=1015 lowpriorityscore=0 suspectscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020066
-Received-SPF: pass client-ip=148.163.158.5; envelope-from=farman@linux.ibm.com;
- helo=mx0b-001b2d01.pphosted.com
-X-Spam_score_int: -26
-X-Spam_score: -2.7
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2a00:1450:4864:20::436;
+ envelope-from=alex.bennee@linaro.org; helo=mail-wr1-x436.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
- RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -168,55 +111,297 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-10.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Alexander Mikhalitsyn <alex@amutable.com> writes:
+
+> On Wed, Dec 2, 2026 at 4:05=E2=80=AFPM Alex Benn=C3=A9e <alex.bennee@lina=
+ro.org> wrote:
+>>
+>> Alexander Mikhalitsyn <alex@amutable.com> writes:
+>>
+>> > On Sat, 2026-11-21 at 19:43 +0100, Alexander Mikhalitsyn wrote:
+>> >> This test uses /tmp to hold test_nvme_mig_workload.pid file, which
+>> >> is a PID of a "workload" process (producing heavy read I/O).
+>> >>
+>> >> Earlier I did a mistake and forgot to mount /tmp as tmpfs, instead
+>> >> /tmp was using the same storage as root-filesystem (which lives on
+>> >> NVMe device).
+>> >>
+>> >> The problem here is that for this device we use "snapshot=3Don" mode,
+>> >> so after live migration all data that was written on the underlying
+>> >> disk is lost. It is not critical for the test itself (because it's
+>> >> read-only test by design), but very critical for the test logic
+>> >> that uses /tmp to find out the PID of the workload process to kill it
+>> >> after live migration. Absence of this file causes test to fail
+>> >> spontaneously.
+>> >>
+>> >> Link:
+>> >> https://lore.kernel.org/all/20260921190345.1709227-1-alex.bennee@lina=
+ro.org/
+>> >> Reported-by: Alex Benn=C3=A9e <alex.bennee@linaro.org>
+>> >> Tested-by: Peter Xu <peterx@redhat.com>
+>> >> Signed-off-by: Alexander Mikhalitsyn <alex@amutable.com>
+>> >> ---
+>> >>  tests/functional/x86_64/test_nvme_migration.py | 2 ++
+>> >>  1 file changed, 2 insertions(+)
+>> >>
+>> >> diff --git a/tests/functional/x86_64/test_nvme_migration.py
+>> >> b/tests/functional/x86_64/test_nvme_migration.py
+>> >> index 890f0aab6d..a8fb5f9e81 100755
+>> >> --- a/tests/functional/x86_64/test_nvme_migration.py
+>> >> +++ b/tests/functional/x86_64/test_nvme_migration.py
+>> >> @@ -94,6 +94,8 @@ def launch_source_vm(self, vm):
+>> >>                                            prompt, vm=3Dvm)
+>> >>          exec_command_and_wait_for_pattern(self, 'mount -t sysfs
+>> >> sysfs /sys',
+>> >>                                            prompt, vm=3Dvm)
+>> >> +        exec_command_and_wait_for_pattern(self, 'mount -t tmpfs
+>> >> tmpfs /tmp',
+>> >> +                                          prompt, vm=3Dvm)
+>> >>
+>> >>          # Run workload before migration to check if it continues
+>> >>          # to run properly after migration.
+>> >
+>> > Gentle ping
+>
+> Dear Alex,
+>
+>>
+>> Sorry I did look at this when you posted but I ran into errors but
+>> didn't have time to diagnose:
+>
+> No worries, thanks for reporting this! Let me try to figure this out.
+>
+> Please can you try 2nd chunk from
+> https://lore.kernel.org/all/CAJqdLrqxJF4tgfRYrm27rGivP-HyLUX=3DYCNUiaFqq4=
+nDq0a5pQ@mail.gmail.com/
+
+That is this thread right?
+
+>
+> I mean this one:
+> --- a/tests/functional/x86_64/test_nvme_migration.py
+> +++ b/tests/functional/x86_64/test_nvme_migration.py
+> @@ -75,6 +75,11 @@ def configure_machine(self, vm):
+>      def launch_source_vm(self, vm):
+>          vm.launch()
+>
+> +        vm.cmd('migrate-set-parameters', **{
+> +            'downtime-limit': 2000000,
+> +            'max-bandwidth': 10 * 1024**3,
+> +        })
+> +
+>          self.wait_for_console_pattern('Entering emergency mode.', vm)
+>          prompt =3D '# '
+>          self.wait_for_console_pattern(prompt, vm)
+
+Manually applying these changes certainly help:
+
+  retry.py -n 10 -c -- ./run env QEMU_TEST_QEMU_BINARY=3D/home/alex/lsrc/qe=
+mu.git/builds/all/qemu-system-x86_64 /home/alex/lsrc/qemu.git/builds/all/py=
+venv/bin/python3 /home/alex/lsrc/qemu.git/tests/functional/x86_64/test_nvme=
+_migration.py -k test_nvme_migration.X8664NVMeMigrationTest.test_migration_=
+with_tcp_localhost
+  retry.py called with ['./run', 'env', 'QEMU_TEST_QEMU_BINARY=3D/home/alex=
+/lsrc/qemu.git/builds/all/qemu-system-x86_64', '/home/alex/lsrc/qemu.git/bu=
+ilds/all/pyvenv/bin/python3', '/home/alex/lsrc/qemu.git/tests/functional/x8=
+6_64/test_nvme_migration.py', '-k', 'test_nvme_migration.X8664NVMeMigration=
+Test.test_migration_with_tcp_localhost']
+  Results:
+  Run, Ret, Pass/Fail, Time, Total Pass, Total Run
+  TAP version 13
+  ok 1 test_nvme_migration.X8664NVMeMigrationTest.test_migration_with_tcp_l=
+ocalhost
+  1..1
+  1, 0, PASS, 6.753956, 1, 1, -
+  TAP version 13
+  ok 1 test_nvme_migration.X8664NVMeMigrationTest.test_migration_with_tcp_l=
+ocalhost
+  1..1
+  2, 0, PASS, 6.755757, 2, 2, -
+  TAP version 13
+  ok 1 test_nvme_migration.X8664NVMeMigrationTest.test_migration_with_tcp_l=
+ocalhost
+  1..1
+  3, 0, PASS, 6.755513, 3, 3, -
+  TAP version 13
+  ok 1 test_nvme_migration.X8664NVMeMigrationTest.test_migration_with_tcp_l=
+ocalhost
+  1..1
+  4, 0, PASS, 6.756819, 4, 4, -
+  TAP version 13
+  ok 1 test_nvme_migration.X8664NVMeMigrationTest.test_migration_with_tcp_l=
+ocalhost
+  1..1
+  5, 0, PASS, 7.005975, 5, 5, -
+  TAP version 13
+  ok 1 test_nvme_migration.X8664NVMeMigrationTest.test_migration_with_tcp_l=
+ocalhost
+  1..1
+  6, 0, PASS, 7.005582, 6, 6, -
+  TAP version 13
+  ok 1 test_nvme_migration.X8664NVMeMigrationTest.test_migration_with_tcp_l=
+ocalhost
+  1..1
+  7, 0, PASS, 7.006506, 7, 7, -
+  TAP version 13
+  ok 1 test_nvme_migration.X8664NVMeMigrationTest.test_migration_with_tcp_l=
+ocalhost
+  1..1
+  8, 0, PASS, 6.756830, 8, 8, -
+  TAP version 13
+  ok 1 test_nvme_migration.X8664NVMeMigrationTest.test_migration_with_tcp_l=
+ocalhost
+  1..1
+  9, 0, PASS, 6.755800, 9, 9, -
+  TAP version 13
+  ok 1 test_nvme_migration.X8664NVMeMigrationTest.test_migration_with_tcp_l=
+ocalhost
+  1..1
+  10, 0, PASS, 7.005840, 10, 10, -
+  Results summary:
+  0: 10 times (100.00%), avg time 6.856 (0.02 varience/0.13 deviation)
+  Ran command 10 times, 10 passes
+
+So with the bw change:
+
+Tested-by: Alex Benn=C3=A9e <alex.bennee@linaro.org>
 
 
-On 12/1/26 9:29 PM, Duan, Zhenzhong wrote:
-> 
-> 
->> -----Original Message-----
->> From: Eric Farman <farman@linux.ibm.com>
->> Subject: [PATCH for 11.2 v3] backends/iommufd: Delete FD during backend
->> cleanup
+>
+> I wonder if this helps to make timings more consistent.
+>
+> Kind regards,
+> Alex
+>
 >>
->> Commit de8002534892 ("migration/cpr: forbid saving duplicate CprFds into
->> hash table") added enforcement that the hash of file descriptors be stored
->> under a unique key, and will reject duplicates in the table.
->> When using a device with an iommufd backend, performing an unplug and
->> replug presents the following messages and subsequent hang as reported by
->> the host kernel:
+>>   =E2=9E=9C  ./run meson test --suite thorough func-x86_64-nvme_migration
+>>   ninja: Entering directory `/home/alex/lsrc/qemu.git/builds/all'
+>>   [2/2] Generating pyvenv/pyvenv_functests_group with a custom command
+>>   mkvenv: checking for pygdbmi>=3D0.11.0.0
+>>   mkvenv: checking for pylint>=3D3.0.0
+>>   mkvenv: installing pygdbmi=3D=3D0.11.0.0
+>>   1/1 qemu:func-thorough+func-x86_64-thorough+thorough / func-x86_64-nvm=
+e_migration        ERROR          48.29s   exit status 1
+>>   >>> QEMU_TEST_QEMU_IMG=3D/home/alex/lsrc/qemu.git/builds/all/qemu-img =
+UBSAN_OPTIONS=3Dhalt_on_error=3D1:abort_on_error=3D1:print_summary=3D1:prin=
+t_stacktrace=3D1 MSAN_OPTIONS=3Dhalt_on_error=3D1:abort_on_error=3D1:print_=
+summary=3D1:print_stacktrace=3D1 MALLOC_PERTURB_=3D232 ASAN_OPTIONS=3Dhalt_=
+on_error=3D1:abort_on_error=3D1:print_summary=3D1 QEMU_TEST_QEMU_BINARY=3D/=
+home/alex/lsrc/qemu.git/builds/all/qemu-system-x86_64 LD_LIBRARY_PATH=3D/ho=
+me/alex/lsrc/qemu.git/builds/all/contrib/plugins:/home/alex/lsrc/qemu.git/b=
+uilds/all/tests/tcg/plugins:/home/alex/src/emacs/install/lib/x86_64-linux-g=
+nu:/home/alex/src/emacs/install/lib:/home/alex/.local/lib MESON_TEST_ITERAT=
+ION=3D1 QEMU_TEST_GDB=3D/usr/bin/gdb-multiarch PYTHONPATH=3D/home/alex/lsrc=
+/qemu.git/python:/home/alex/lsrc/qemu.git/tests/functional:/home/alex/lsrc/=
+qemu.git/python:/home/alex/lsrc/qemu.git/tests/functional RUST_BACKTRACE=3D=
+1 /home/alex/lsrc/qemu.git/builds/all/pyvenv/bin/python3 /home/alex/lsrc/qe=
+mu.git/tests/functional/x86_64/test_nvme_migration.py
 >>
->>   virtqemud[1172]: internal error: unable to execute QEMU command
->>     'object- add': cpr fd 'iommufd0' id 0 is already registered
->>   virtqemud[1172]: internal error: unable to execute QEMU command
->>     'closefd': File descriptor named 'iommufd' not found
->>   kernel: mlx5_vfio_pci 0004:00:00.0: No device request channel
->>     registered, blocked until released by user
 >>
->> What is missing is the cleanup of the iommufd fd upon the unplug, such that
->> a re-plug is able to create a new connection with a new fd.
->> Add this to the iommufd_backend_prepare_delete() routine once the user
->> count drops to zero, to allow subsequent (re)plugs to succeed.
+>>   Ok:                 0
+>>   Expected Fail:      0
+>>   Fail:               1
+>>   Unexpected Pass:    0
+>>   Skipped:            0
+>>   Timeout:            0
 >>
->> Fixes: 2a3f0a59bd64 ("vfio/iommufd: preserve descriptors")
->> Link: https://lore.kernel.org/qemu-devel/133cca35-7ff1-4010-9ad9-
->> 4b3e32ed3e17@linux.ibm.com/
->> Reviewed-by: Zhenzhong Duan <zhenzhong.duan@intel.com>
->> Signed-off-by: Eric Farman <farman@linux.ibm.com>
-> 
-> LGTM.
-> Reviewed-by: Zhenzhong Duan <zhenzhong.duan@intel.com>
-Thanks, Zhenzhong! I took the liberty of sending a PR for this via our 
-fixes tree to get this repaired before the end of the release:
+>>   Full log written to /home/alex/lsrc/qemu.git/builds/all/meson-logs/tes=
+tlog.txt
+>>
+>> From the log:
+>>
+>>   =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D 1/1 =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D
+>>   test:         qemu:func-thorough+func-x86_64-thorough+thorough / func-=
+x86_64-nvme_migration
+>>   start time:   14:52:19
+>>   duration:     48.29s
+>>   result:       exit status 1
+>>   command:      QEMU_TEST_QEMU_IMG=3D/home/alex/lsrc/qemu.git/builds/all=
+/qemu-img UBSAN_OPTIONS=3Dhalt_on_error=3D1:abort_on_error=3D1:print_summar=
+y=3D1:print_stacktrace=3D1 MSAN_OPTIONS=3Dhalt_on_error=3D1:abort_on_error=
+=3D1:print_summary=3D1:print_stacktrace=3D1 MALLOC_PERTURB_=3D232 ASAN_OPTI=
+ONS=3Dhalt_on_error=3D1:abort_on_error=3D1:print_summary=3D1 QEMU_TEST_QEMU=
+_BINARY=3D/home/alex/lsrc/qemu.git/builds/all/qemu-system-x86_64 LD_LIBRARY=
+_PATH=3D/home/alex/lsrc/qemu.git/builds/all/contrib/plugins:/home/alex/lsrc=
+/qemu.git/builds/all/tests/tcg/plugins:/home/alex/src/emacs/install/lib/x86=
+_64-linux-gnu:/home/alex/src/emacs/install/lib:/home/alex/.local/lib MESON_=
+TEST_ITERATION=3D1 QEMU_TEST_GDB=3D/usr/bin/gdb-multiarch PYTHONPATH=3D/hom=
+e/alex/lsrc/qemu.git/python:/home/alex/lsrc/qemu.git/tests/functional:/home=
+/alex/lsrc/qemu.git/python:/home/alex/lsrc/qemu.git/tests/functional RUST_B=
+ACKTRACE=3D1 /home/alex/lsrc/qemu.git/builds/all/pyvenv/bin/python3 /home/a=
+lex/lsrc/qemu.git/tests/functional/x86_64/test_nvme_migration.py
+>>   ----------------------------------- stdout ---------------------------=
+--------
+>>   TAP version 13
+>>   ok 1 test_nvme_migration.X8664NVMeMigrationTest.test_migration_with_ex=
+ec
+>>   not ok 2 test_nvme_migration.X8664NVMeMigrationTest.test_migration_wit=
+h_tcp_localhost
+>>   ok 3 test_nvme_migration.X8664NVMeMigrationTest.test_migration_with_un=
+ix
+>>   1..3
+>>
+>> It looks like it is not completing:
+>>
+>>   Traceback (most recent call last):
+>>     File "/home/alex/lsrc/qemu.git/tests/functional/x86_64/test_nvme_mig=
+ration.py", line 158, in test_migration_with_tcp_localhost
+>>       self.migration_with_tcp_localhost()
+>>       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+>>     File "/home/alex/lsrc/qemu.git/tests/functional/migration.py", line =
+94, in migration_with_tcp_localhost
+>>       self.migrate(dst_uri)
+>>       ~~~~~~~~~~~~^^^^^^^^^
+>>     File "/home/alex/lsrc/qemu.git/tests/functional/migration.py", line =
+78, in migrate
+>>       self.migrate_vms(dst_uri, src_uri, dst_vm, src_vm)
+>>       ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+>>     File "/home/alex/lsrc/qemu.git/tests/functional/migration.py", line =
+62, in migrate_vms
+>>       self.assert_migration(src_vm, dst_vm)
+>>       ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+>>     File "/home/alex/lsrc/qemu.git/tests/functional/migration.py", line =
+38, in assert_migration
+>>       self.assertEqual(src_vm.cmd('query-migrate')['status'], 'completed=
+')
+>>       ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^=
+^^
+>>   AssertionError: 'active' !=3D 'completed'
+>>   - active
+>>   + completed
+>>
+>> It does pass sometimes although the run time seems to vary wildly:
+>>
+>>   retry.py -n 10 -c -- ./run env QEMU_TEST_QEMU_BINARY=3D/home/alex/lsrc=
+/qemu.git/builds/all/qemu-system-x86_64 /home/alex/lsrc/qemu.git/builds/all=
+/pyvenv/bin/python3 /home/alex/lsrc/qemu.git/tests/functional/x86_64/test_n=
+vme_migration.py -k test_nvme_migration.X8664NVMeMigrationTest.test_migrati=
+on_with_tcp_localhost
+>>   ...
+>>   Results summary:
+>>   0: 6 times (60.00%), avg time 16.634 (26.36 varience/5.13 deviation)
+>>   1: 4 times (40.00%), avg time 61.842 (5159.11 varience/71.83 deviation)
+>>   Ran command 10 times, 6 passes
+>>
+>> >
+>> > Kind regards,
+>> > Alex
+>>
+>> --
+>> Alex Benn=C3=A9e
+>> Virtualisation Tech Lead @ Linaro
 
-https://lore.kernel.org/qemu-devel/20261202154448.1590968-1-farman@linux.ibm.com/
-
-Thanks,
-Eric
+--=20
+Alex Benn=C3=A9e
+Virtualisation Tech Lead @ Linaro
 
