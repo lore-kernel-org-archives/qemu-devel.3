@@ -1,149 +1,95 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22A2B606A322
-	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 20:11:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8380C606A322
+	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 20:18:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SwNWnbpc;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GFnO9pHt
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ZJx40MCa
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYqfW-0001y3-ML; Wed, 02 Dec 2026 15:11:12 -0500
+	id 1xYqm7-0004LR-0R; Wed, 02 Dec 2026 15:17:59 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
- id 1xYqfL-0001wi-NS
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 15:11:01 -0500
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
- id 1xYqfJ-0007g4-Mr
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 15:10:59 -0500
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B2ItlPY644357
- for <qemu-devel@nongnu.org>; Wed, 2 Dec 2026 20:10:55 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- FsElAu12OV+qqsf+2Z6u5SxSelznfJade0BFJAnIm00=; b=SwNWnbpc2BePnFUJ
- tDiRg3H5QXLDlB9h8Keo7kUqQIvbINDDBRz9Oe6Ab0pLxnQ3OCpL2xzAtIqSvc2t
- Mt9MqT7iPdQ7KnZ+XxUyWPmbMWSASZ4dw4alPv38vWEnLr2zEoIA2IQnnH4iY8nc
- GEkegLt9xAKFkSuxYjdlQFJ0iCV0Lmxs4mRbHWT2Onm1xSDL9RY9WP1yjfStMME8
- Yo+rIsfnbJR3TLEZ6cfvFUX6i3iTrlEk7anRgqwoPDX00a1P3KBtpjXsdnbJ2IMX
- NxU9SHs3L7X0J/fZ9hUikrE2xUFTCFhtS2Zgs9Et0XALpIUxwzT4jRjTy6HOV3ux
- q71dyA==
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com
- [74.125.82.198])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jahbx2d9x-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 20:10:54 +0000 (GMT)
-Received: by mail-dy1-f198.google.com with SMTP id
- 5a478bee46e88-384c78aa0dbso16541236eec.0
- for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 12:10:54 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
+ id 1xYqm0-0004L8-BQ
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 15:17:53 -0500
+Received: from mail-pj1-x1035.google.com ([2607:f8b0:4864:20::1035])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
+ id 1xYqly-0002ly-Ax
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 15:17:52 -0500
+Received: by mail-pj1-x1035.google.com with SMTP id
+ 98e67ed59e1d1-3b501791bb5so3866056a91.1
+ for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 12:17:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796242254; x=1796847054; darn=nongnu.org;
+ d=linaro.org; s=google; t=1796242668; x=1796847468; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=FsElAu12OV+qqsf+2Z6u5SxSelznfJade0BFJAnIm00=;
- b=GFnO9pHtcS37aLaIQUAHFZAw9W0+aNx1FD+hdp7H0gyYTK12p90hrt/UpNFqlSsFqZ
- 4/IPQlku6dr2tX9/HagcX+WeJSjgmPN21+zAqO/KH66eY3vNAt3UvovzOVTtclMRs981
- ef1ssGSWsF5uHNeabgASIFN5BhziHmMo737DDVAOeHfQUmHGHTQEiWnuhTod+4PaLvbt
- q3WjIT5GvseHXOsVDlKQRI0lXdBkJVW9noFXWyZEqE0kUtrDZBvgHZxtfCxx+iuJurHt
- iBigN4/Q5ngZuE8BoL19th0Vl334p+Kq5ZP4v7jSHYc1ko7dgjE3OPW7n6atJpRjkNPE
- 2QlA==
+ bh=HsslcPZkoD1w/rt+dJlANTNGAXvamxH8oE5C40gP2AQ=;
+ b=ZJx40MCaSbe3g8yUNjQRgcqGDn7yqb97nQAXPYPrxrtyT2XzW1jbsUEdH1lHwJ5PaN
+ iBgcl365PeaQIvaN5o34R+by8GxY+K+4PckDG9FW3JGPr4bQlkFCWDrC52y/ikwMu8gx
+ ZAZ/1ngg6u4Akf5V0Ce2uIriS3cL4xWsR3ILxNkqKJNKlUjdbaTAsw3udWzBVkbVnSpw
+ etEX0ntBXjFR3DTVnU1OyUNkpOiIhkyippqa1Ntz0xGBKE1b++a9t4PcbHSFkK22ChnR
+ SmMujMXS3BKxwvsW0NNKLGRYytAwr74jV/K3St7rlS4gcYXRCujXrI0BWzyY4JGZU23h
+ ITfQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796242254; x=1796847054;
+ d=1e100.net; s=20260707; t=1796242668; x=1796847468;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=FsElAu12OV+qqsf+2Z6u5SxSelznfJade0BFJAnIm00=;
- b=H9VZToyB6pspRup7DtV7+F6VEyqCiCxinqNmfgb1wPjAYMCY2GJj2tFulYpF777+yx
- xQM6wWcBX4wfbx+uuR+1qifLkZ3f7A6+fbdwlRAL01dqDWx8unkdZursJOR/7/17xDaU
- qIeCOdgi6J/xyZ72V9/7P7y2vHBOwBb8tmG/qG+mmslCegJ1qkK1/zjYmtcpd3iG31TC
- nXSy2gS1ttow6OUMqNv2hagqxdG3AJxIf8v0ARZdk0zQljQb/FW0c6X3p3c0Sr6tquq9
- jmdbXj87g19l0q6tsjhjNRYAoSZ30KGetElN7tCgwcKWxzP281T/ABHvWxtZ1rsUP1/E
- YbbA==
+ bh=HsslcPZkoD1w/rt+dJlANTNGAXvamxH8oE5C40gP2AQ=;
+ b=xnQ8DsTu6oWoYTH8gGTlMmLMcU2ygMSoMSF4xUNA2S8HAMRtm03SP4BEQ3RbeAEzuP
+ eifiGvEibGSc9Sq9E8U4WDCupwyVUGs3W5QItI/x6T2dYWm5wi3NeDyx024h+Jly4GZi
+ cz7ZzpWrCB8aYEKbskSt0z2qi5/ZhHzfHF2g0oymSc1fJq5/PsqgQ4ALT9yz5D6Ftjr8
+ Hupg42x/OV7QQ1RX3v8F47yfsO+O7oWIUidqp3iKwUJJZxsOmUyFCRSk8DI121TMcQRL
+ 4fJQfmJRj+bYhgwr+tVahdDS0cLHJqI7w96peSHHEsgrqIkUYUaQu2naU4FSNu8YlmKf
+ WBdQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErESWv4E4Umu9uYjXsXi3L6Ke9vFTkZ1xL4hVos55hsTFReaRNrBsqZp15q9kdAdUAeAO20WabneuKCh@nongnu.org
-X-Gm-Message-State: APuU4Z9H1iWdQR/1f+EUdMQ3L3pSrw9uqXz3xGKWru57r/lwQ1kjm5Vn
- POzzqdsx89o3zE3VtgNNrzLvl7g2Ezi5gNYF+Z/d+gpp1ws/f4ZcC+wy9D6/TQEZmpoMZXugqbq
- jnEj7a+2rory6SQWQSidPe52CSkzkGReiabN4+nw3S7myIK5HFQYbybH3pw==
-X-Gm-Gg: AZFdTZciUs+g4qdo8yLcq/JHT+bM5Xt92uxoXraXCxnXIdRdp664W6A0RCsvArqeIEl
- B3+PoxrIebeSzkaCu3wlHuNDlW5QmwzhmehGebq+XBGNUEkJYYlTjowmWkDF2hpV9EdEeq97QkT
- nNgMs1O+sv9dF9lZqNwGGYyKDLxaJAh5avycTAkMjhnpiRsBVu58kerv6h0+q6irjA0MiU4Gp4Y
- isronCqFC0vxRVfJ5P3wLjTvipuGdrgTu8InMFndvnPzMHEHJmsVp6V4+6nG7ufNeYcFbKU43AY
- AaTLWJlBwLv4FuhqCceIRyUf2aGHywpgsGRLDWrIMp6w4MTIY0gkRaMHbWH6iJx3usyGDhtZ58s
- 05TyFWnGcaMVkQGtwS8wWO6evPZwk4JuauANPvNpGeVqkj59lOsjtaF59gNO1dgbjnpDUvXVGKS
- 0bBi0ghrLzNdTiv+mDyoLkazwe2ks3NKUp1rzBsEWYkA==
-X-Received: by 2002:a05:7300:1c1b:b0:386:9d31:2d18 with SMTP id
- 5a478bee46e88-3869d313208mr33327483eec.0.1796242253743; 
- Wed, 02 Dec 2026 12:10:53 -0800 (PST)
-X-Received: by 2002:a05:7300:1c1b:b0:386:9d31:2d18 with SMTP id
- 5a478bee46e88-3869d313208mr33327454eec.0.1796242252823; 
- Wed, 02 Dec 2026 12:10:52 -0800 (PST)
-Received: from [192.168.1.199] (192-80-163-190.dyn.novuscom.net.
- [192.80.163.190]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-3866f299d0bsm106430074eec.19.2026.12.02.12.10.51
+ AL+hErF81pcqLDYI2TXLlHBsMsas47Ot7YW3fRrcCx1SIZaOxgNB6vgQdGY2wa3ABj/Mu57/lCtPQYRQWIZK@nongnu.org
+X-Gm-Message-State: APuU4Z/IaLmRzCkqtnrnMPRnK2EQn/XmOjOxzBgSTCxE/WZIaY/fOweg
+ bOeWDqIsD4U+nfJ4H3K/3K/vn1eeXGmTGfPka4FaNUvjMpEhM1Q4PiGnZmEBsNydMGs=
+X-Gm-Gg: AZFdTZfz83Hu6m9r8ow0461TKaZZb6wSvt9IKfTc4EYF1fTgDBMuNYEIttSva0pYug7
+ Ynw7dV5QTp+ITUvC+XkmFgF1o5wso6VYWkZNpPvl87q5iLAuwXxR2XfYZpBWJ37qYElbOWnT41X
+ kYUd2d6wHwWSbI8EIB5NGOiekrzF4UaDlt720wAVQrjxjUZmNQcDJHBzjRpxo/WrOlXr++99nKd
+ A41JWsOjhCkWBmP0EdZyOl0hlMrzYAOfJZmNaABHnhcfaZJiXidysDcW8hEmYdsG3pYl2v3Jn0C
+ rz8Ebn8a/0z5+xG5hgalnmTQu0cJMP7M58oxj4CQ6BN05SoUmQWHeCa5JEa8vs3Tzcvv04gSwZC
+ hHp6bX1c8buXwP5sJ7Ychlzo5LM2W+sjAnYt0qjTRt6cZnhZwhST9RiX4V6DyupPqJiMop7gl0j
+ JiDSMxILD3JEqr7P5x4FAvoZaJM8obd+NEWaPjy7NFbEqfYtsni4FLaqPgE+FCgTSYjo5Lc6wsJ
+ 2AiycyevGXGUty2EOGX1y7+xxzH6MUA/neyjDO8cxz1gE8nA89fjp9tUbmBVVdAjtf5baXtxfzK
+ Sg6GtTcAELkFKQnje7SuuhDvqxw3riuM/zQ49iTQycDI7n3UmPJkLR0mPzb2ZErJiGodBg==
+X-Received: by 2002:a17:90b:17cd:b0:3ac:9599:a689 with SMTP id
+ 98e67ed59e1d1-3b41c9d3111mr36507383a91.34.1796242668343; 
+ Wed, 02 Dec 2026 12:17:48 -0800 (PST)
+Received: from [192.168.0.4] (174-21-68-150.tukw.qwest.net. [174.21.68.150])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b5c78821a4sm698675a91.12.2026.12.02.12.17.47
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 02 Dec 2026 12:10:52 -0800 (PST)
-Message-ID: <02286c4c-3bea-4f90-9fb6-ee47677bfcfc@oss.qualcomm.com>
-Date: Wed, 2 Dec 2026 12:10:51 -0800
+ Wed, 02 Dec 2026 12:17:47 -0800 (PST)
+Message-ID: <956092b9-f784-4591-b238-6d90eddac15f@linaro.org>
+Date: Wed, 2 Dec 2026 12:17:46 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC] docs/code-provenance: Use of AI-generated content
-To: Christian Schoenebeck <qemu_oss@crudebyte.com>, qemu-devel@nongnu.org
-Cc: Peter Maydell <peter.maydell@linaro.org>,
- Richard Henderson <richard.henderson@linaro.org>,
- Paolo Bonzini <pbonzini@redhat.com>, Greg Kurz <groug@kaod.org>,
- =?UTF-8?Q?Daniel_P=2E_Berrang=C3=A9?= <berrange@redhat.com>
-References: <3792703.R56niFO833@weasel> <axBa_sfgClUb4B6Q@redhat.com>
- <3714435.V25eIC5XRa@weasel>
-From: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+Subject: Re: [PULL 00/21] xen queue
+To: David Woodhouse <dwmw2@infradead.org>, qemu-devel@nongnu.org
+Cc: xen-devel@lists.xenproject.org
+References: <20261130143619.219423-1-dwmw2@infradead.org>
+From: Richard Henderson <richard.henderson@linaro.org>
 Content-Language: en-US
-In-Reply-To: <3714435.V25eIC5XRa@weasel>
-Content-Type: text/plain; charset=UTF-8
+In-Reply-To: <20261130143619.219423-1-dwmw2@infradead.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=K5+3jCWI c=1 sm=1 tr=0 ts=6b107b4e cx=c_pps
- a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=9852oil1ID9t5xBSyQ/BEA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=lxec27fA8M2HgrcuVTkA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=bBxd6f-gb0O0v-kibOvt:22
-X-Proofpoint-GUID: 7TuY380LHGuphGt_tDGVNP0JVz0tRtlB
-X-Proofpoint-ORIG-GUID: 7TuY380LHGuphGt_tDGVNP0JVz0tRtlB
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA4MCBTYWx0ZWRfXy7Phk95URYgA
- Veavu1K+yfRlldJlZMg+RT/stjMOAseHz7DOna9jJti01mdQhfi0pwrUdVJXOwlzi7QxJ5lXwyu
- LzFID+6Sy6m+g3HHk1i+iWy3w67R7tM=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA4MCBTYWx0ZWRfX6/dNbR/BE4WT
- JAGZVluV1eFfT/83K7LIo/fVZxMlnUjbSWlhEjgXZspGwUL80w/7EzIXDMainLEwJs8j1rBQNdh
- p4aySj0JcPPlYqlHVtupbirzhXE9PTgaeAzJSpSnt5gNIesBWMIxDylUiwxHIx6TZexnr0q2RKb
- PiOG026zk583E7eAy2/v44g6LIm15VQHuSXZEC/vs5YCpEp6Ui4ygmnpq7mus3+H/qFvN/x0OkR
- vydvUJxGxdTsa7s59mLcmwMdMCVEkFhTgzvW1jZ0zESBR82pw/KpUcAY/7FegK3QDnrPJzAHBUz
- Xci1XhNLukrPpuWmnnj6JaCOjyTHDx9nF1lKt40DiRCM+HGItnyl4XzgrHec9nKotcvTdgYi06d
- vC8EWh+L+MxVICsWYsSdspbMovkTMpoPSNLCvg8nhWn366KwbnPw0f5Me7aphOgjQfqfbI3wqz2
- 4R2xbXrEmOs4SuOAQCQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_05,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 clxscore=1015 phishscore=0 spamscore=0 impostorscore=0
- malwarescore=0 adultscore=0 bulkscore=0 lowpriorityscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020080
-Received-SPF: pass client-ip=205.220.168.131;
- envelope-from=pierrick.bouvier@oss.qualcomm.com;
- helo=mx0a-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1035;
+ envelope-from=richard.henderson@linaro.org; helo=mail-pj1-x1035.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -156,111 +102,59 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Christian,
+On 11/30/26 06:35, David Woodhouse wrote:
+> From: David Woodhouse<dwmw@amazon.co.uk>
+> 
+> The following changes since commit 9cda597a1a3903d090e8e55e23f5b8a859da88ab:
+> 
+>    Merge tag 'pbouvier/pr/fixes_11.2-20261127' ofhttps://gitlab.com/p-b-o/qemu into staging (2026-11-29 13:42:36 -0800)
+> 
+> are available in the Git repository at:
+> 
+>    git://git.infradead.org/users/dwmw2/qemu.git tags/pull-xen-20261130-1
+> 
+> for you to fetch changes up to 48dd923e01abb4afd56dda31596455df5c5888a6:
+> 
+>    hw/i386/kvm/xen_evtchn: Allow unmapping an emulated MSI PIRQ (2026-11-30 13:50:20 +0000)
+> 
+> ----------------------------------------------------------------
+> KVM/Xen fixes for 11.2
+> 
+> Round up a bunch of open tickets in time for the 11.2 release. As noted in
+> https://lore.kernel.org/all/20261124232247.23169-1-dwmw2@infradead.org/ I
+> used AI for almost all of this. I was hoping the policy change would go in
+> first, but I'm offering these for inclusion in time for 11.2 anyway.
+> 
+> Most notably, this fixes:
+> 
+>   • CVE-2026-61403: xen_xenstore get_req() copies a full header length
+>     regardless of how much was already consumed, so a guest feeding the
+>     header in two parts overshoots req_offset and the next length
+>     calculation underflows: a guest-controlled linear heap overwrite.
+>   • CVE-2026-123069: the per-vCPU Xen timers survive ACPI ejection of
+>     their vCPU, with the freed CPUState as the callback opaque.
+>   • CVE-2026-123070: PHYSDEVOP_eoi and irq_status_query index the PIRQ
+>     tables with no bounds check (OOB read).
+>   • CVE-2026-123071: the xen-console output trim underflows when the
+>     frontend sets a small enough 'limit' — up to ~2 KiB of
+>     guest-controlled bytes written*before* the buffer.
+>   • CVE-2026-123072: xen-9p-backend re-reads the guest's ring indices
+>     after validating the request, so the iovecs can reach up to 1 MiB
+>     past the end of the ring mapping (OOB read, disclosable via Twrite).
+>   • CVE-2026-123074: grant copy segments weren't validated against the
+>     page size. I don't believe this one is guest-reachable in-tree
+>     (xen-block already bounds its segments), so this is hardening to
+>     match Xen's GNTST_bad_copy_arg.
 
-On 12/2/2026 11:31 AM, Christian Schoenebeck wrote:
-> On Wednesday, 2 December 2026 18:53:02 CET Daniel P. Berrangé wrote:
->> On Wed, Dec 02, 2026 at 04:48:16PM +0100, Christian Schoenebeck wrote:
-> [...]
->>> 1. So right now, QEMU submaintainers are told to throw away AI generated
->>> code contributions, and re-write them by hand. The problem: that is still
->>> *derived* from AI generated content.
->>
->> There is no requirement/expectation that maintainers re-write
->> stuff by hand. If someone sends a AI generated patch, it should
->> just be rejected.
->>
->> I get that if it was fixing a valid bug, you might none the less
->> want to have a patch, but that's a separate matter, once the
->> initial AI patch is rejected.
-> 
-> But that's exactly what I do here for last couple of year: processing bug 
-> reports and make sure they get fixed. All of them are AI generated nowadays. 
-> And that consequently means I must rewrite them by hand; fixes and test code.
-> 
->>> 2. The conduct is not even clear on what "content" means. I think the
->>> intention was "code", but the word "content" legally includes bug reports,
->>> analysis/debugging results or any AI generated data in general actually.
->>
->> "content" was intended to mean anything that gets committed to
->> qemu.git, as the contents of git are what QEMU distributes and
->> end users deploy and what the licenses apply to.
-> 
-> I know what the intention was, but the way the current conduct is written, it 
-> makes more harm than use.
-> 
-> And yes, Warner made me aware there is a new version of the policy by Paolo 
-> in-flight, which is good.
->  
->>> 3. And at the same time, submaintainers are asked to take personal
->>> *responsibility* for accepting parts being *derived* from AI sources via
->>> their "Signed-off-by" label.
->>
->> Yes, adding your own S-o-B line to any patch indicates that you
->> have blessed it in accordance with the DCO. If you have doubts
->> about a patch, then don't accept it, or ask the contributor to
->> clarify.
-> 
-> I have no problem with the DCO. The DCO is about the copyright being sane.
-> 
-> The problem I have are all the vague AI restrictions (their precise wordings) 
-> that were subsequently added on top of that.
-> 
->>> Keep in mind: even if you fixed the conduct wording of what was actually
->>> meant; all AI assisted/generated reports nowadays include code, and you
->>> have to look at this code to a) understand the issue and b) identify
->>> false positives. Often that code is even directly within the report, not
->>> just as an attachment. And by just looking at that code, any code you'll
->>> come up with, will be "derived" from that AI generated code.
->>
->> Merely looking at code does not taint you. That is an extreme view
->> commonly promoted by proprietary software companies to constrict/
->> control your ability to work.
->>
->> If you're writing a patch from first principals, without directly
->> referring to the other invalid patch, I see no problem even if you
->> happen to have read the original patch previously.
->>
->> With some fixes there may be only a single way a fix can be done,
->> such that your new patch comes out essentially identical. That is
->> only likely to be the case for code that is so trivial that it is
->> likely not eligible for copyright protection making the whole
->> concern irrelevant.
-> 
-> Exactly! And that is my point, that the currently effective complete AI ban is 
-> completely irrational: I mangle bugs, fixes and test code. None of these have 
-> any potential to violate copyright of people outside of QEMU. Most of these 
-> changes are so little, that you can easily argue whether they would earn any 
-> copyright whatsoever.
-> 
-> But the way the *current* QEMU policy is expressed, I am already in a grey 
-> zone no matter what.
-> 
-> So at least from my side, until that new policy version proposed by Paolo 
-> lands, I rather consider stepping down and downgrade myself to a pure reviewer  
-> until the policy gets updated.
->
+Applied, thanks.
 
-I think the (simple) summary is that if you are not ill-intentioned and
-code looks ok, no one will blame you for having integrated a potentially
-AI written patch, so don't feel scared as a maintainer.
-
-If you see an patch (AI written or not) coming in that looks bad, ask
-people to refactor it, until it's good enough for being integrated. Our
-quality standards are still the same. Personally, they are even higher
-when I know an agent can refactor the thing for "free" in a few minutes.
-
-As least it's my understanding today, but I might be wrong.
-
-It would be sad to see any maintainer feeling blocked by this policy.
-
-Regards,
-Pierrick
+r~
 
