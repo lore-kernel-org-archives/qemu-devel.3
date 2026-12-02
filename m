@@ -1,67 +1,107 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BA62606A332
-	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:21:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25727606A33F
+	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:21:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=brnj1uJQ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SOYMfr4Y
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYgVz-0003Ci-Pg; Wed, 02 Dec 2026 04:20:40 -0500
+	id 1xYgW9-0003dM-GT; Wed, 02 Dec 2026 04:20:49 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xYgVT-00025N-5J; Wed, 02 Dec 2026 04:20:10 -0500
-Received: from canpmsgout12.his.huawei.com ([113.46.200.227])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xYgVN-0007G8-EK; Wed, 02 Dec 2026 04:20:05 -0500
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
- c=relaxed/relaxed; q=dns/txt; h=From;
- bh=o/lRboKHS25vO5xEeeyMaA0GOp6pmgUT6OeMmDtAV/k=;
- b=brnj1uJQfk0YhiTwS4ZYHuJDWxr4zAv/eR/YZ1/+JQM1XT2JiTu9TR35WQWqkNfdGxGEaphLB
- 5iJMi9eu3MSprbI55KcO3PteEGm+gHi/ortB+26RjldDFuRmjt9waLVOG+uZ3Ma4v09kvxEo9/Y
- W+pT531mibuK6iqJ7Jqna8k=
-Received: from mail.maildlp.com (unknown [172.19.163.214])
- by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jfXJD3vgvznTYT;
- Wed,  2 Dec 2026 17:19:08 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
- by mail.maildlp.com (Postfix) with ESMTPS id 7CBA940580;
- Wed,  2 Dec 2026 17:19:53 +0800 (CST)
-Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 2 Dec
- 2026 17:19:52 +0800
-Message-ID: <7c7790c8-3ee6-40ce-a401-37d7abd73d6c@huawei.com>
-Date: Wed, 2 Dec 2026 17:19:52 +0800
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xYgVm-0002RC-7P
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 04:20:29 -0500
+Received: from mail-pj1-x1033.google.com ([2607:f8b0:4864:20::1033])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xYgVi-000859-9A
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 04:20:24 -0500
+Received: by mail-pj1-x1033.google.com with SMTP id
+ 98e67ed59e1d1-3b41e5a1719so5336666a91.3
+ for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 01:20:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796203204; x=1796808004; darn=nongnu.org;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=DVwpXXUBPNn5h7jbc5VQDHrdocrLgfErZnxvokYDeZQ=;
+ b=SOYMfr4YcR02WHkSjvm9aXhBE0axZIO90sp1yTUtiHE3+d7KrMVc3kFodgDP+RMD3F
+ Wj2FWR3zZdXE0qOsh5rTDRda3ODy7YNgnWhvqM98UhL4NZo6sOCl9rhU3iz0rRQgbDlb
+ SogP8V3NPfjwxffuTP6DojKUIcZt7ndNiuFdUVBoUrRgX0/QEjd5Z2Wu8hBO/jYGfcwY
+ 5h5Tvc9BnZ0+qg9K6jxEiuZaaVdUMAWj32W4q6Ujy9jp08CSnun2BV51m6oGG8oGoW6D
+ MECT9g/9zmzZ+JA5vA9t/YN+6Dik8fIsW+72kLh/nK3jfuTPtC/485gLatr9O7YabfIO
+ m3cA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796203204; x=1796808004;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=DVwpXXUBPNn5h7jbc5VQDHrdocrLgfErZnxvokYDeZQ=;
+ b=xHBwX31skxgacCQiHaP2IhIkmwHd3g4ZRNb+0G4Wnq6ZXkFzX+WG5aFfXwo4nttvpn
+ +tIOQREMKfb/Yp1wmylg9KE9L4fbqCta5TjToVeMWnFnJ7z6JA6cNacNpbUX41SBjJSW
+ IdEtVgbaKU8ofubLr5X6dG60nFRPOYUEkGG2TlyAkbFtRvKiQTbAfj7ngPSFg97V4FO9
+ oLFFK+tSICnKcwhbutRn01uOAFkdWSrFEs1mo9xUKk7QmJgBJEGDh8YeeRs5jXdEYznR
+ hvT0rJvpBURSHOkpGGuYSRNoh4sVLmYX69I3c6ZvNsa+n/CaA6gVC210uaA/GHSffIzF
+ WT5g==
+X-Gm-Message-State: APuU4Z9mTthQVJQg4VG6QaIE5tZ7nD4EYsm9zszGSwToYveWMBqLjdwd
+ enAOz0hZjFKzsC0VBkioglUZg9unrYhKEZhSu6WQygchoeSndQL+Fy+p
+X-Gm-Gg: AZFdTZc/vaaWVHuMmXpwSGNNlk32IVut5sYFZgJ+OsbzhIwLDZCq2Jlck8R2PvY3427
+ 5cS7hqMp9ZSRHe3xTKlKszbPRrcVG7DWsGdQfdPtNgifF90YTCJsYIMPeT9z9Iqi1S3aByscYCR
+ Wn7Pw63B5c9daX4sqzG6QaOn99SIshQ4Lgx1ilDtaaMZ/iXJFeZ6nzWZSn+C9h2n7FLh0DKebDa
+ ZTQNnEc+JeKJGrQ78YbbWZv+xNY2PAs9YhdQZmW/EcmsWWsIygcdC1TL9eoIlrYb9/0lSbtOdHi
+ MhX4SUWq7IpRVt5ZiwA4tDs9GM89ea/bjeWd15Oz94Ijjj4AC6HxHgGzaSovYsfwyGju+bZWMQK
+ ZvrQIlq0nxcA54NqmPUuaLCaPVbdCcsrL5axcdEiXpfz0S7x6A0HG4n/Hwzb3svHAiXG9tThZDv
+ 7jD+iNQlLD5oUK0r0C+DShkahg/bfQb/adWuNu+u+Bra0PU54p21vi3WhHkp+27n/5G/XIJhoNi
+ 4k+UZY5RZW0ySgBQgkwq/BOIeh5e3g8jCF9N6jnlZRjOC913xjIbZXPMo8SIOGZDZtmB0tKKYrO
+ nlrn3UcuuzyBcqus7NQ2HNxG3ah8lHvfvJIwxKcLrYey2YNQxXEuveqEleM9NAzCFQAJIuHdiTM
+ IyR/dSkHLboF3HmDzYxk7eex1F/SqlBw=
+X-Received: by 2002:a17:90b:4b05:b0:3a0:516d:9f88 with SMTP id
+ 98e67ed59e1d1-3b41c911c9emr37015941a91.26.1796203203809; 
+ Wed, 02 Dec 2026 01:20:03 -0800 (PST)
+Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
+ [2605:bc80:3010:104:21e:67ff:fefd:7034])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b5b59f520bsm2560807a91.15.2026.12.02.01.20.02
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 02 Dec 2026 01:20:03 -0800 (PST)
+From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
+Date: Wed, 02 Dec 2026 09:19:58 +0000
+Subject: [PATCH 07/11] hw/ssi/sifive_spi: Convert to Resettable interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 16/37] hw/arm/mpam: Implement PARTID narrowing
-To: Jonathan Cameron <jic23@kernel.org>, Jinjie Ruan <2118537295@qq.com>
-CC: <anisinha@redhat.com>, <armbru@redhat.com>, <eblake@redhat.com>,
- <imammedo@redhat.com>, <michael.roth@amd.com>, <mst@redhat.com>,
- <pbonzini@redhat.com>, <peter.maydell@linaro.org>, <qemu-devel@nongnu.org>,
- <qemu-arm@nongnu.org>
-References: <20261016094733.1898485-1-2118537295@qq.com>
- <tencent_5414CB4CE9B1F60A7E9AC6041DE2F22D9B06@qq.com>
- <20261103014824.1174340e@jic23-hlaptop>
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-In-Reply-To: <20261103014824.1174340e@jic23-hlaptop>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
- kwepemk200008.china.huawei.com (7.202.194.74)
-Received-SPF: pass client-ip=113.46.200.227;
- envelope-from=ruanjinjie@huawei.com; helo=canpmsgout12.his.huawei.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+Message-Id: <20261202-ssi-resettable-v1-7-87fe635d023e@gmail.com>
+References: <20261202-ssi-resettable-v1-0-87fe635d023e@gmail.com>
+In-Reply-To: <20261202-ssi-resettable-v1-0-87fe635d023e@gmail.com>
+To: qemu-devel@nongnu.org
+Cc: Peter Maydell <peter.maydell@linaro.org>, 
+ =?utf-8?q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>, 
+ Alistair Francis <alistair@alistair23.me>, qemu-arm@nongnu.org, 
+ Alistair Francis <Alistair.Francis@wdc.com>, qemu-riscv@nongnu.org, 
+ Jean-Christophe Dubois <jcd@tribudubois.net>, 
+ Subbaraya Sundeep <sundeep.lkml@gmail.com>, 
+ Nicholas Piggin <npiggin@gmail.com>, Aditya Gupta <adityag@linux.ibm.com>, 
+ Glenn Miles <milesg@linux.ibm.com>, 
+ Harsh Prateek Bora <harshpb@linux.ibm.com>, qemu-ppc@nongnu.org, 
+ Palmer Dabbelt <palmer@dabbelt.com>, 
+ "Edgar E. Iglesias" <edgar.iglesias@gmail.com>, 
+ Francisco Iglesias <francisco.iglesias@amd.com>, 
+ =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
+X-Mailer: b4 0.16.0
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1033;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pj1-x1033.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -73,121 +113,53 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Replace the deprecated device_class_set_legacy_reset() with the
+Resettable interface by implementing the hold phase in
+sifive_spi_reset_hold().
 
+Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+---
+ hw/ssi/sifive_spi.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-在 2026/11/3 9:48, Jonathan Cameron 写道:
-> On Fri, 16 Oct 2026 17:47:10 +0800
-> Jinjie Ruan <2118537295@qq.com> wrote:
-> 
->> From: Jinjie Ruan <ruanjinjie@huawei.com>
->>
->> The MPAMCFG_INTPARTID register (0x600) was defined but never handled,
-> 
-> Never handled in original set?  I can't remember but it seems an odd
-> comment to have in this series.   Or is intent to say it's there earlier
-> in the series.  If so I'd say "has been define but not yet handled"
-> 
-> I'm guessing it was buggy in the RFC. Not sure I tested it so I'm
-> certainly not surprised it was!
-> 
->> so a guest could not program the request PARTID to internal PARTID
->> mapping that PARTID narrowing is based on. Add read/write support:
->>
->> - Writing MPAMCFG_INTPARTID stores the mapping for the request PARTID
->>   selected by MPAMCFG_PART_SEL; reads return the stored mapping.
->> - At realize, initialise the map to partid % num_int_partid so the
->>   indirection is always in range before a driver programs it,
->>   mirroring the Linux driver's fallback mapping. MBW_MAX also resets
->>   to 0xffff (full bandwidth) for every internal PARTID, matching
->>   hardware: an unprogrammed PARTID must not read as zero bandwidth.
->> - Clamp the narrowing indirection lookup to num_int_partid, and wrap
->>   MPAMCFG_PART_SEL writes into the supported PARTID space (the
->>   narrowed space for INTERNAL selectors) so a guest cannot trigger
->>   out-of-bounds accesses on the emulated arrays.
->>
->> A guest driver can now exercise PARTID narrowing: several request
->> PARTIDs share one internal PARTID's configuration, and the guest can
->> re-map them at runtime.
->>
->> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-> 
-> Just trivial stuff. Looks good to me and having looked again,
-> the RFC clearly failed to do half of what was needed :(
-> 
-> Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-> 
-> 
->> @@ -482,12 +497,38 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
->>                            s->num_ris);
->>              return;
->>          }
->> +        {
->> +            /*
->> +             * IHI 0099 7.2.1: the MSC does not check PARTID_SEL on write
->> +             * (the first IMPLEMENTATION DEFINED behaviour); the selector
->> +             * wraps into the supported PARTID space instead.
->> +             */
->> +            uint32_t limit = FIELD_EX32(value, MPAMF_CFG_PART_SEL, INTERNAL) ?
->> +                             s->num_int_partid : s->num_partid;
->> +
->> +            s->part_sel = FIELD_EX32(value, MPAMF_CFG_PART_SEL,
->> +                                     PARTID_SEL) % limit;
-> 
-> I'd rewrap that.  I think slightly over 80 chars is fine here.
+diff --git a/hw/ssi/sifive_spi.c b/hw/ssi/sifive_spi.c
+index 2ece780..fc2d8ef 100644
+--- a/hw/ssi/sifive_spi.c
++++ b/hw/ssi/sifive_spi.c
+@@ -106,9 +106,9 @@ static void sifive_spi_update_irq(SiFiveSPIState *s)
+     qemu_set_irq(s->irq, level);
+ }
+ 
+-static void sifive_spi_reset(DeviceState *d)
++static void sifive_spi_reset_hold(Object *obj, ResetType type)
+ {
+-    SiFiveSPIState *s = SIFIVE_SPI(d);
++    SiFiveSPIState *s = SIFIVE_SPI(obj);
+ 
+     memset(s->regs, 0, sizeof(s->regs));
+ 
+@@ -335,9 +335,10 @@ static const Property sifive_spi_properties[] = {
+ static void sifive_spi_class_init(ObjectClass *klass, const void *data)
+ {
+     DeviceClass *dc = DEVICE_CLASS(klass);
++    ResettableClass *rc = RESETTABLE_CLASS(klass);
+ 
+     device_class_set_props(dc, sifive_spi_properties);
+-    device_class_set_legacy_reset(dc, sifive_spi_reset);
++    rc->phases.hold = sifive_spi_reset_hold;
+     dc->realize = sifive_spi_realize;
+ }
+ 
 
-Will be more clear, Thank you
-
-> 
->> +        }
-> 
->>      case A_MPAMF_MPAMCFG_CMAX:
->>          if (value & ~MPAMF_MPAMCFG_CMAX_WRITE_MASK) {
->>              qemu_log_mask(LOG_UNIMP,
->> @@ -619,8 +660,25 @@ static void mpam_msc_realize(DeviceState *dev, Error **errp)
->>  
->>      s->mpamf = g_new0(Mpamf, s->num_ris);
->>      for (i = 0; i < s->num_ris; i++) {
->> +        int p;
->> +
->>          s->mpamf[i].per_nrw_id = g_new0(MpamfPerNrwId, s->num_int_partid);
->>          s->mpamf[i].cfg_intpartid = g_new0(uint32_t, s->num_partid);
->> +        /*
->> +         * Until resctrl programs the map, wrap each request PARTID onto an
->> +         * internal PARTID so the narrowing indirection is always in range.
->> +         */
->> +        for (p = 0; p < s->num_partid; p++) {
->         for (int p = 0;
->> +            s->mpamf[i].cfg_intpartid[p] = p % s->num_int_partid;
-
-OK
-
->> +        }
->> +        /*
->> +         * per_nrw_id is indexed by INTERNAL PARTID: it has num_int_partid
->> +         * entries, not num_partid.
->> +         */
->> +        for (p = 0; p < s->num_int_partid; p++) {
->         for (int p = 0;
-> 
-> particularly given it has a different use to previous p!
-
-ok
-
-> 
->> +            /* MBW_MAX resets to full bandwidth on real hardware */
->> +            s->mpamf[i].per_nrw_id[p].cfg_mbw_max = 0xffff;
->> +        }
->>      }
->>  
->>      memory_region_init_io(&s->mr, OBJECT(s), &mpam_msc_ops, s, "mpam_msc",
-> 
+-- 
+2.53.0
 
 
