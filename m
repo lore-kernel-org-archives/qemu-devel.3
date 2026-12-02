@@ -1,98 +1,98 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F8AD606A32F
-	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 08:41:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5167606A329
+	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 08:43:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=gSzPEjcK
+	dkim=pass (2048-bit key) header.d=spacecubics-com.20260707.gappssmtp.com header.i=@spacecubics-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=nvFwzhVx
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYfta-00022h-EL; Wed, 02 Dec 2026 03:40:58 -0500
+	id 1xYfvc-0002Ug-21; Wed, 02 Dec 2026 03:43:06 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <alex@amutable.com>) id 1xYftK-00022B-As
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 03:40:43 -0500
-Received: from mail-wr1-x435.google.com ([2a00:1450:4864:20::435])
+ (Exim 4.90_1) (envelope-from <maxz@spacecubics.com>)
+ id 1xYfvZ-0002UI-NU
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 03:43:02 -0500
+Received: from mail-dy1-x132a.google.com ([2607:f8b0:4864:20::132a])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <alex@amutable.com>) id 1xYftI-0004vk-HH
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 03:40:42 -0500
-Received: by mail-wr1-x435.google.com with SMTP id
- ffacd0b85a97d-48e09aa5264so7372489f8f.2
- for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 00:40:38 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <maxz@spacecubics.com>)
+ id 1xYfvY-00058V-7C
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 03:43:01 -0500
+Received: by mail-dy1-x132a.google.com with SMTP id
+ 5a478bee46e88-386bd881d39so7495398eec.1
+ for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 00:42:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1796200837; x=1796805637;
- darn=nongnu.org; 
- h=mime-version:user-agent:content-transfer-encoding:content-type
- :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=yiwSj4omOjiDAfXEVIFHNcDxEsgW+Kk5J3Js5nhsh8k=;
- b=gSzPEjcKyu2YL1XRYcuwolGIjxrlTScZ52xbtfUAJlTVSzpEgQeh83HLYufCLGBr8o
- YXm0n5frk23TYaseVrFeYINBFDwMUpnBX/SGviC2Dmfn1XKHMU9MxRuZB1jBxPtFhQ/7
- HFh0CJ9CUCEcINWDienEazwbSyAjB5HiakcTNoPpkSUrv6J8ZiPvZY6/oq+mupupiAnZ
- RU1qgcauXyH4QXRPGOuSOnaeoEs+gczndS9qXAjFTkElOT5p5G72bhLEjSGnR4024Bgu
- n2dSQ3JibOwJYTvc1pC3RPyaT01FSx8Pzgq6GIkYisYCngUzcrE6nS/ogP0F5Wg4Tt7d
- 8V0w==
+ d=spacecubics-com.20260707.gappssmtp.com; s=20260707; t=1796200976;
+ x=1796805776; darn=nongnu.org; 
+ h=in-reply-to:content-transfer-encoding:content-disposition
+ :content-type:mime-version:references:message-id:subject:cc:to:from
+ :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=3kv648EfUMXhCI/mn62Vh8h3NfRxaYiqJmdrP+zzjs0=;
+ b=nvFwzhVx3rBgZ1YdUai+5iWC+0mvgc6j2pyewJ29OkIoq+sfcnroK7iOLKAT8jKJcj
+ Da5Id5UNtusZgAYtNZti0CdKSPUx9Pn0ZNekKVlzY0SgG7WdPnOq3NGdCY9Rk9sPcb2/
+ Zs9q6fMMIAfrIYgI054XeBBIdonnSuD1OzKM0/ewYap8ZXnFoRTS9QXDzBmwKo/PkMKy
+ /UvB+q5dW0Y/Jk7sJAR46j5nc9sXsN5ZhBdhacPVD92qX/P1M+pUTQSBbVrIiJnRwoRC
+ wbO7lZnjSTpHBl7TPLgYuVbqhgpYBKGTzFlLrD7kRsbsFZoaH6kmOY9bh+mj7IC56a38
+ bJVw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796200837; x=1796805637;
- h=mime-version:user-agent:content-transfer-encoding:content-type
- :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=yiwSj4omOjiDAfXEVIFHNcDxEsgW+Kk5J3Js5nhsh8k=;
- b=Vy5x3b9x3KODzql4q5mXZcDZ/Ti9tlCMgqfn+czjg1k4hPbC9Vu5lppfP4ICLxMrkC
- Q1gOQNoDXOLpJY18zm1R+gojKsfZlMRlowIxGqXQREkDW/SVLIMjm+BceiqF3IKMoVYq
- JL7N4e4GywYrlkMLFNBeRRkZTWFXyAslI/sVVbl65qNzNYZRywDgigCKoGPKg+tu1DiG
- 9Sh1Y6meuX31+SZeL+qM/8ly11MK1oZBGKspmf1PSmc2zHFRx7J7L7tykxtoDX0NMLl0
- FgWBnVpjlB8ehhvxTZDpLdYBiY+AwryRL4fWT/77SHddcZ65NqAkS9OXDrnYZKWhD61j
- xn3g==
-X-Gm-Message-State: APuU4Z/EOxInpMntDbn7rZylXXhHTWGYBCeEueWzYpj52asSDZ7obSyR
- XJX16cjTEqzgeCURFU7MWNNlsgXUShSg3XQSFbKiaS6N0WuuoL3yiuodc25PVPT1vR1YmxJimoC
- K3kzO6kgq
-X-Gm-Gg: AZFdTZcaTNLVhlthFHVRaBoHpP+LqxjQO+eWD937bWxv4F72USfHa6usNqgsNKDZXcy
- cG0jkJFKlOIC5yNZ2+pgifFzUsekjXLy+cxdYuX9wp/5sXRhOU0kDsets1Xczqx07lB2WyLVgwW
- m1IFpYBvqJ+FS5KOp6oSH97wKMmutAACbCMFXFULOiX+2FB1n4N7X5/ze5NVDIQFxNbvIaQIN8y
- sqxxllwPU3bCgBeIR6IlMiuwJ0CYof2BEFFG7CDYPZ2WxfRao9VKTJs56+V+wXAAXmBqb6ubC2n
- cnbvV1T6tRs8y3UXxhmDMOMTQygzpkKy0cisE4hoZEeTXxZsLskWsmMJOjaVRZv5GS35w0/mm/k
- wTj3HKsS22ifgtpnFt7CRPlQBgPsbg3FaGOVM3Pp9iNKEQrDmSwuPMNlTkyWYUXMmSB4ukQ6Kuk
- 8+IgQ2BbyHPd2+amouRAK8GNWXEfms3bqrejbgcpKkHBabV4G+aoDQwQI8Qh14oA6UkmUIpISgt
- v1RHqm89ijjxTduYEerqVu7gfEtNP2BZi7nqilJlg0JU/XJc17gspPihEdbkgcusLaLwZg1BlLz
- snGf6qI38bmN+D2D3O5MPjIbFhTmY3dMFwEPkhGm3E1eJgzipbMWuenJDqBSPBpqQQ==
-X-Received: by 2002:a05:6000:200e:b0:4aa:76ce:4b9f with SMTP id
- ffacd0b85a97d-4abb6746af3mr76634315f8f.56.1796200837172; 
- Wed, 02 Dec 2026 00:40:37 -0800 (PST)
-Received: from [10.0.0.233] (tmo-084-240.customers.d1-online.com.
- [80.187.84.240]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab6b10b5f6sm70950648f8f.34.2026.12.02.00.40.35
+ d=1e100.net; s=20260707; t=1796200976; x=1796805776;
+ h=in-reply-to:content-transfer-encoding:content-disposition
+ :content-type:mime-version:references:message-id:subject:cc:to:from
+ :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=3kv648EfUMXhCI/mn62Vh8h3NfRxaYiqJmdrP+zzjs0=;
+ b=TU4YOYOp4idrZA3ZefQydZGmz5UJ4bkC3mb++gZTH7mKX5krgKfKZsyDWxLFx/Ov8l
+ fTyReLJ9SkZeGGGup+xZLb/JbTi/bR9EsKsHL1wNof/eJGHQ70Zshe/8hzcCYoNXgHTH
+ j/VSCh7Z19R7Fdob2dnGUGZOUxokH2D+2q6qVNg6SHbCCr4thQ5FYuRuAcnFo+tf4Txu
+ mVgwjYCcuNzS55BPaNpVejzux4i0V8zkIas0nEv6jYGWI2e4YADz4KOvBox7wM5qOYeF
+ VjIi9J1/xkzv1L7h6/fAYa0jfRWiq/dJ/wjTWdNMHxJ63A/VntYNcwgTvTE/BnGQ1pjd
+ EjFA==
+X-Gm-Message-State: APuU4Z8u5ZG8yJxFcVmoFbaoftFrlelE5hsLubevlBv+H/XdDlNs4ynq
+ wmgzA7HMdWydl2de7xg0PIG+nYx+N/rb6WCDwR2NncWE5sEj6EgDI6K5BtIaMnt+g/Q=
+X-Gm-Gg: AZFdTZctRUWPhobcYteKLE4dul0AgLUiBY/cZHf2O4RE9TBErEBdgJBIUGj95QqN/SS
+ efIvL0shZllTfJpBH/moyus04WeLJ4sD7pNz8zK/XxDo5gFexCyXZW/CzobLl3prqwRyx2sTey0
+ Qy2uup6ej8Lf9NCmx6m4ToY7T2AIgV9rnXJhZ4L8enkrwvsyFn57NJSdEE013rrCUSH+mDg1Qwq
+ /Pws5HP8/D4n78RdP8+3VrE8TyKe5SyZGVbqlMXkFxqXiysDHKy2G+qexJQ+KcsPfzz116K9+CA
+ rEAbh6YxmFo2yg0McS1LMO56OGMi4QBFPQ6vkxCWATYXz4w2yzwkL7vEwVF2u5M63Nja5TPZNsN
+ N0/VewmcqgqSkSvOR+9/URougxj6bY3a7k+FfL0hqY3YNLyNd9Hpjos549xoXzXkmPY/3T7wvtd
+ MDi6VgXuBfdrTcC4+/FSLplweLM0P7X1vtUo1i5VJrAoOA5aI1vyIBfViB65dOO+Qs1oNUBhjmb
+ SgJavglnOIp4UD3UFXDp94NN3iCiRff5XlqfInYnyt8PRFYEUZTv0T2oxNDq4hwc4txjC8xKPJh
+ P/ipOFEuE1QAA0B0q0nzQWa7VCKvNRgpv0ZJqgNzw9QDN6ONwHjaaHRHkbA4QSa31aKJX19m
+X-Received: by 2002:a05:7301:550e:b0:386:e952:3455 with SMTP id
+ 5a478bee46e88-386e952358cmr18078709eec.34.1796200975512; 
+ Wed, 02 Dec 2026 00:42:55 -0800 (PST)
+Received: from Toshiko (58-189-220-39f1.hyg1.eonet.ne.jp. [58.189.220.39])
+ by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-385646633d0sm199844930eec.3.2026.12.02.00.42.54
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 00:40:36 -0800 (PST)
-Message-ID: <99e96424636a55eb9c897ab03c04d1a47666eb3c.camel@amutable.com>
-Subject: Re: [PATCH] tests/functional/x86_64: fix race in NVMe live
- migration test
-From: Alexander Mikhalitsyn <alex@amutable.com>
-To: qemu-devel@nongnu.org, peterx@redhat.com
-Cc: =?ISO-8859-1?Q?St=E9phane?= Graber <stgraber@stgraber.org>, Zhao Liu	
- <zhao1.liu@intel.com>, Klaus Jensen <its@irrelevant.dk>, Peter Xu	
- <peterx@redhat.com>, Keith Busch <kbusch@kernel.org>, Alex
- =?ISO-8859-1?Q?Benn=E9e?=	 <alex.bennee@linaro.org>, Paolo Bonzini
- <pbonzini@redhat.com>, Fabiano Rosas	 <farosas@suse.de>, Jesper Devantier
- <foss@defmacro.it>, qemu-block@nongnu.org
-Date: Wed, 02 Dec 2026 09:40:35 +0100
-In-Reply-To: <20261121184301.21112-1-alex@amutable.com>
-References: <20261121184301.21112-1-alex@amutable.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+ Wed, 02 Dec 2026 00:42:55 -0800 (PST)
+Date: Wed, 2 Dec 2026 17:42:47 +0900
+From: Maximilian Zimmermann <maxz@spacecubics.com>
+To: Alex =?utf-8?Q?Benn=C3=A9e?= <alex.bennee@linaro.org>
+Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org, 
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ Peter Maydell <peter.maydell@linaro.org>, 
+ Paolo Bonzini <pbonzini@redhat.com>
+Subject: Re: [PATCH 1/3] hw/arm: Add Space Cubics SC-OBC Module A1 board
+Message-ID: <aw_TfUD0M8qbJOwo@Toshiko>
+References: <20261127-add-scobc-a1-board-v1-0-b572280dcde1@spacecubics.com>
+ <20261127-add-scobc-a1-board-v1-1-b572280dcde1@spacecubics.com>
+ <874id2tc9y.fsf@draig.linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Received-SPF: pass client-ip=2a00:1450:4864:20::435;
- envelope-from=alex@amutable.com; helo=mail-wr1-x435.google.com
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <874id2tc9y.fsf@draig.linaro.org>
+Received-SPF: none client-ip=2607:f8b0:4864:20::132a;
+ envelope-from=maxz@spacecubics.com; helo=mail-dy1-x132a.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
 X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_NONE=0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -104,71 +104,50 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, 2026-11-21 at 19:43 +0100, Alexander Mikhalitsyn wrote:
-> This test uses /tmp to hold test_nvme_mig_workload.pid file, which
-> is a PID of a "workload" process (producing heavy read I/O).
->=20
-> Earlier I did a mistake and forgot to mount /tmp as tmpfs, instead
-> /tmp was using the same storage as root-filesystem (which lives on
-> NVMe device).
->=20
-> The problem here is that for this device we use "snapshot=3Don" mode,
-> so after live migration all data that was written on the underlying
-> disk is lost. It is not critical for the test itself (because it's
-> read-only test by design), but very critical for the test logic
-> that uses /tmp to find out the PID of the workload process to kill it
-> after live migration. Absence of this file causes test to fail
-> spontaneously.
->=20
-> Link:
-> https://lore.kernel.org/all/20260921190345.1709227-1-alex.bennee@linaro.o=
-rg/
-> Reported-by: Alex Benn=C3=A9e <alex.bennee@linaro.org>
-> Tested-by: Peter Xu <peterx@redhat.com>
-> Signed-off-by: Alexander Mikhalitsyn <alex@amutable.com>
-> ---
-> =C2=A0tests/functional/x86_64/test_nvme_migration.py | 2 ++
-> =C2=A01 file changed, 2 insertions(+)
->=20
-> diff --git a/tests/functional/x86_64/test_nvme_migration.py
-> b/tests/functional/x86_64/test_nvme_migration.py
-> index 890f0aab6d..a8fb5f9e81 100755
-> --- a/tests/functional/x86_64/test_nvme_migration.py
-> +++ b/tests/functional/x86_64/test_nvme_migration.py
-> @@ -94,6 +94,8 @@ def launch_source_vm(self, vm):
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 prompt, vm=3Dvm)
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 exec_command_and_wait_fo=
-r_pattern(self, 'mount -t sysfs
-> sysfs /sys',
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 prompt, vm=3Dvm)
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 exec_command_and_wait_for_pat=
-tern(self, 'mount -t tmpfs
-> tmpfs /tmp',
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0 prompt, vm=3Dvm)
-> =C2=A0
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 # Run workload before mi=
-gration to check if it continues
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 # to run properly after =
-migration.
+(Re-adding qemu-devel to Cc)
 
-Gentle ping
+> This looks fine so:
+> 
+> Reviewed-by: Alex Bennée <alex.bennee@linaro.org>
+> 
+> What is the intention going forward, will the other parts of memory map
+> get implemented in the future? Is this model useful to anybody beyond
+> booting an Arm kernel and accessing the UART?
 
-Kind regards,
-Alex
+Thank you for the review!
+
+The intention is to implement all devices, with the most probable next
+devices being I2C, sysmon and sysreg. Generally for all devices the
+FPGA register map is available online.
+
+Currently I agree that the base board is not that useful in terms of
+modeled hardware, but instead of creating a large patch series as a
+first time contributor, I decided to start with a small subset, which
+allows basic usage in Zephyr. If you would prefer a larger series
+(with more devices already implemented) I can also follow that
+approach.
+
+Another point I would like to ask about is how to best handle device
+changes. For example the currently modeled board is Rev. 2. In the
+future some devices may change, so the currently used Xilinx UART will
+be replaced by our SC-UART. In that case, I would introduce a subclass
+for each revision and use a base class for shared hardware, similar to
+hw/arm/mps2.c. Is it better to introduce this structure already or
+wait until a revision change becomes necessary? Also would you prefer
+-M scobc-a1 pointing at the latest revision, while keeping the revision
+explicit with scobc-a1-rev2 or just the latter with no alias?
+
+> 
+> It might be worth adding a link to the Zephyr board docs:
+> 
+>   https://docs.zephyrproject.org/latest/boards/sc/scobc_a1/doc/index.html
+
+Will do!
 
