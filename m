@@ -1,91 +1,104 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1F6D606A323
-	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:36:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B7FB606A335
+	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:46:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g6yAQb3y
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sbvhyMDa
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYgkI-0003pP-LZ; Wed, 02 Dec 2026 04:35:26 -0500
+	id 1xYguz-0006gJ-2a; Wed, 02 Dec 2026 04:46:29 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <fritchleybohrer@gmail.com>)
- id 1xYgkH-0003nI-2U
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 04:35:25 -0500
-Received: from mail-pj2-x0a.google.com ([2607:f8b0:4864:39::a])
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xYguS-0006YL-BH
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 04:46:02 -0500
+Received: from mail-pg1-x530.google.com ([2607:f8b0:4864:20::530])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <fritchleybohrer@gmail.com>)
- id 1xYgkF-0008RZ-4W
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 04:35:24 -0500
-Received: by mail-pj2-x0a.google.com with SMTP id
- d9443c01a7336-2f0f18feff0so17924395ad.1
- for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 01:35:22 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xYguN-00056v-JQ
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 04:45:54 -0500
+Received: by mail-pg1-x530.google.com with SMTP id
+ 41be03b00d2f7-cde5a7d7849so5580755a12.0
+ for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 01:45:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796204121; x=1796808921; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=Xl19peAFKWak6HbpkRR2aHGUByjgnRoCUrz3hZCAHQc=;
- b=g6yAQb3yQSJkL88OtsIUFwDl4YuvXUQal7J5xx7zb/LnY4qOwm7wYAy1XdXCDbFDMb
- MSAZ8zl4CAhvZVJiEYFnb5huc2PaHUg/nBhhfE2bnkReIyQZM1qoBEksivsrVPdYrTSs
- G8Qi+PiZZbGu13SMTjHOhSePDk96AFxt5ScxR5BMeLMjRq2QOI5JnT3WCtEGoXrF70Di
- OvrRe+s7XZhMjoUIzjIdgCaWm3rAkiP6Nf4l2icWWpC810Yb71GOipgLu6jP7sluZrlz
- FvfQe2v9xhONEINWpHcR/XRX/MMVV3WCbTNVAl9pJIkEw1GqLQwoVkJnBnLa/dOErf1o
- Hzwg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796204121; x=1796808921;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=gmail.com; s=20260707; t=1796204746; x=1796809546; darn=nongnu.org;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=Xl19peAFKWak6HbpkRR2aHGUByjgnRoCUrz3hZCAHQc=;
- b=Jo9oIsVdc5si7eAUlHSCFC+5Uqadh07g24I1OVPF6WRDYbiSZK1mV4yDPeVAp2x7oW
- +g96TAT5ZRhjQyKfqpOQKtSeZMNEt2aWJDRVKOkEqcVmLTjCFUMtzN2tMN7Ocya1oWS0
- 0/rUWJuNEG6PRK8S6sSvUrY1x00rdK9vtY6tEZHCuJ5fkHVDRnDKcfv6wrQYOYw7EL56
- TdmoxKpS2bcvNvZ65qn3u5ai2nPXMPOWzWpz+K9J32VcTOLu1gVi9AQFnpeAqGK1O7ng
- Sm7YckRohvyt8Tt3zSI49SDmwvwQt5zFPrLow4xgov+HMmSx+H1c4itnBP1dpiwxmiQi
- StBQ==
-X-Gm-Message-State: APuU4Z/Cl/vOR2Gnv5lfsyniErQXimfXUoVgKDk3137+Hv82OqHsmvd7
- 710gVr2bUUwOlUcEvl8W0pDJSXwH1V2yo3/armQEwCjiwoJYk3XZeKFQupeJiGvWG4/lL8H4
-X-Gm-Gg: AZFdTZcvwEs5OVb/eTC3UtM+XXYLu09dse4cl+KdAjI/GdGGROe2P1uGaBXpSgZHYlP
- LLH73wG/qwUT7wRWhEJfoNgZ+2WV+y9YUwsJHU3FwCKHaNrz62cZ+p0dLk8e4u2S3gwl/81ax4V
- Aq6XYZS/K94owKeSovNcNo+0WfLxBGn/O7hJde41hSW66x9hCsn662kbldzKYRwoVuFYOlyiWRD
- k95tQVxHcuCto63JJyjccwmCZtKdDqvjLfchV2m7Q6dQRb5SiAaruppCu4SammBRA7w7mbphfNO
- S1rFs7zZgsnb1zoar2y8n5HryaxVU8VKJ3xtS6oT6s7aqTEoEPcuy/ieO8uD9svps/hsSR+aYa6
- Kwh5dXlN3BcpSNA1ndFTMbUPDXvnH5JotvanKzutjc7+Uif109EbDlFOthTw5RGm7gDvh941xlx
- +S6SmfLJeheOC0xyqlEfnrxzkA7ZRXthV1AK8h2Xm81pCh5YjCLrqF3AjY1EZCwB8tYcWwhuU8Z
- vrMdRiL38ZsRpFCRrhlZBW4VXgk2OnQg+uIn+OyA8BwR5lH4asT+i6DtwGIoe/rwfC5EqiMTnEE
- KKN+wMS7LRtW9ROGV/Anvje2HpCPwQJJxMTDwunlX3IGd91o8v+Jo5BIDNE0a2r30A/p2hWXRlq
- 8
-X-Received: by 2002:a17:903:41c3:b0:2ed:acb:aa95 with SMTP id
- d9443c01a7336-2f0ea5c0e46mr217702115ad.32.1796204120535; 
- Wed, 02 Dec 2026 01:35:20 -0800 (PST)
-Received: from Dell-WorkStation.localdomain ([138.2.118.134])
+ bh=XuW6LoUigzQ4mCfZBXTSjJPQadRBiDTLauGH61uroT4=;
+ b=sbvhyMDaEzdJf9lUUMRTYBmGcXnkKeD58bkwXMfZsHMjSh9/AKKlcND3adrDaUcxO/
+ 0aV7rT2aKgTuCVJJReIHRnZvrePZdOxh5jbzp4wQWjw+1lDSGl7drOr+FqX0CUtBKOqx
+ rIK83ZY6rw219wbikPvMQOmzReOZiPATbOxwH5NtGK8mpJIu33RQoDJYe5oLI73F3HOW
+ u65IhZC/1j2VZsFrvn0PS4a8M6bqjzSFVOyqT8vUzYNZhEyUJLb3GHRbN8lZQJ0C7FiY
+ F78sgsE3TQQBbhx+T7mzcSL8WzUMAsguYLmRls6vu8BPRRT3IFDjfnLHbcF5+7pWycjH
+ S5Cw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796204746; x=1796809546;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=XuW6LoUigzQ4mCfZBXTSjJPQadRBiDTLauGH61uroT4=;
+ b=naSYnSmVjNW6lGUIqroYnpNPlG7oHIvj5qMPqPoP8Td6Vre9z6G2bQDshY0E0ro9uP
+ 5OExqTzPqPZba2KiaByrO+/IyiIzD0Rw+gzy10RBjccKC20AioBv3HCorPT8R5K6TDaB
+ 9SgpjjIkB9f9PuWk72rbyWrOpgQC+eOcF8lQ99u0SgBf1pmO/8cRd+zAxRiSEUQOdvXy
+ 8nfpjDPxfnGxUAPjX0Hl3zoTowRUqu++bCYjeHAfjD/5yKh9yggk5lzmL2sctU36AVDg
+ kO4LfCwYaBcTcZ6nXlzCJDpq5iHXwPZyiBE1z/3VwGmx/aRtbFqZEfjEuG0McMTjIUpX
+ 89Yg==
+X-Gm-Message-State: APuU4Z9LTRTmLAORbjHKPsXB8BaKe4Lqps6U0K2HpDmKYDdRDJiMZHVP
+ cqK+6Rol9lJvvPhahHsBcfGgAyFibUTu1WD/L620ARnU+MC3u0r8xr7N
+X-Gm-Gg: AZFdTZcO84vgcWB1e9C8Hdi+HiqwK5aoTfumxa/UBp817mQZmFlwifMD8J2vWpeXOxe
+ EeNeFsFOHROIh186ciDnVLjKSWe/ikhoVZ+IBgvH7GBymNClMaN65v8drwFh/WK3zJxsyJV6vv+
+ L1K/lNuKIXJ/Qk7KOYfCPKv4IZyQiLulIpNvuYbbyUA3bCB0GAEqf78VE3IJNyWHJkAujfyqyiT
+ 7NVWZ7Km1DiLXlku3287XHujG0s/oaesKUfnfQJS2FsR89bF9PN296Pq4m7ZViC13pB5xCILI3g
+ ZqrvIMrUZfV2d9Y7tNzZR7vrTLJN4tXpTRU0o1YKdSiMkkd7j1VjKmlhmmCopZoyxZ91zJo8MpH
+ JDl358OQXH3/bj0vVsvHm1nIpr4Lo7QDzVZkGkimiN9RuWkLAVh3tXBwqjERCwlfFbsSIinAPAv
+ r72UA1m/aQsml3O+6ABNJfsEsfokU3UzpmrZgh2v0y9/oWXjSSlmYKzRL7hpTejS6tNUUHqfyrw
+ TfIgge56jn4HH1Ky2ZMOPV15curJlgMSNUevrS7pS+1DdQBAstw20cv+BxTcH6iUg8gS482eYYl
+ LOcmKUXze83RH9FO68R5iWlGxhzL2+pFOmfFt2BP6Ximm4ng84rkYRIqpZVX7n4ZjkphTbnB9+E
+ fi+oi0NP8un1TojAfl5Hz2x/Y5V5U0IWgdcWR4IRyRbiIMoNEQwkr
+X-Received: by 2002:a17:90a:d2c6:b0:3ac:4e18:237c with SMTP id
+ 98e67ed59e1d1-3b41c57565emr46511797a91.0.1796204745711; 
+ Wed, 02 Dec 2026 01:45:45 -0800 (PST)
+Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
+ [2605:bc80:3010:104:21e:67ff:fefd:7034])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f03f0c1f2csm200211265ad.22.2026.12.02.01.35.16
+ 98e67ed59e1d1-3b44b21e19fsm24414884a91.0.2026.12.02.01.45.44
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 01:35:20 -0800 (PST)
-From: Zephyr Li <fritchleybohrer@gmail.com>
-To: qemu-devel@nongnu.org
-Cc: qemu-riscv@nongnu.org, palmer@dabbelt.com, alistair.francis@wdc.com,
- liwei1518@gmail.com, daniel.barboza@oss.qualcomm.com,
- zhiwei_liu@linux.alibaba.com, chao.liu@processmission.com
-Subject: [PATCH] target/riscv: Fix RVF-only GDB FPR writes
-Date: Wed,  2 Dec 2026 17:34:55 +0800
-Message-ID: <20261202093455.241264-1-fritchleybohrer@gmail.com>
-X-Mailer: git-send-email 2.43.0
+ Wed, 02 Dec 2026 01:45:45 -0800 (PST)
+From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
+Date: Wed, 02 Dec 2026 09:45:25 +0000
+Subject: [PATCH 07/10] hw/char/grlib_apbuart: Convert to Resettable interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:39::a;
- envelope-from=fritchleybohrer@gmail.com; helo=mail-pj2-x0a.google.com
+Message-Id: <20261202-char-resettable-1-v1-7-4c01e5a91154@gmail.com>
+References: <20261202-char-resettable-1-v1-0-4c01e5a91154@gmail.com>
+In-Reply-To: <20261202-char-resettable-1-v1-0-4c01e5a91154@gmail.com>
+To: qemu-devel@nongnu.org
+Cc: Michael Rolnik <mrolnik@gmail.com>, 
+ =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>, 
+ Paolo Bonzini <pbonzini@redhat.com>, 
+ Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org, 
+ Antony Pavlov <antonynpavlov@gmail.com>, Laurent Vivier <laurent@vivier.eu>, 
+ =?utf-8?q?Cl=C3=A9ment_Chigot?= <chigot@adacore.com>, 
+ Frederic Konrad <konrad.frederic@yahoo.fr>, 
+ Alistair Francis <Alistair.Francis@wdc.com>, qemu-riscv@nongnu.org, 
+ Thomas Huth <th.huth+qemu@posteo.eu>, 
+ =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
+X-Mailer: b4 0.16.0
+Received-SPF: pass client-ip=2607:f8b0:4864:20::530;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pg1-x530.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -97,104 +110,53 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The RVF-only GDB register feature advertises 32-bit FPRs, but the
-write callback loads and reports eight bytes for every FPR.
+Replace the deprecated device_class_set_legacy_reset() with the
+Resettable interface by implementing the hold phase in
+grlib_apbuart_reset_hold().
 
-Register accessors alongside their matching XML feature so their width
-also stays consistent if a guest changes misa after registration. Load
-and report four bytes for the 32-bit feature, and NaN-box the value in
-the internal FPR. Keep the full eight-byte write for the 64-bit feature.
-
-Fixes: 5371f5cd7170 ("RISC-V: Add hooks to use the gdb xml files.")
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/4427
-Signed-off-by: Zephyr Li <fritchleybohrer@gmail.com>
+Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 ---
- target/riscv/gdbstub.c | 40 +++++++++++++++++++++++++++++-----------
- 1 file changed, 29 insertions(+), 11 deletions(-)
+ hw/char/grlib_apbuart.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/target/riscv/gdbstub.c b/target/riscv/gdbstub.c
-index 50e834e367..3138bf474a 100644
---- a/target/riscv/gdbstub.c
-+++ b/target/riscv/gdbstub.c
-@@ -109,29 +109,47 @@ int riscv_cpu_gdb_write_register(CPUState *cs, uint8_t *mem_buf, int n)
-     return regsize;
+diff --git a/hw/char/grlib_apbuart.c b/hw/char/grlib_apbuart.c
+index d828c3f..8691206 100644
+--- a/hw/char/grlib_apbuart.c
++++ b/hw/char/grlib_apbuart.c
+@@ -264,9 +264,9 @@ static void grlib_apbuart_realize(DeviceState *dev, Error **errp)
+     sysbus_init_mmio(sbd, &uart->iomem);
  }
  
--static int riscv_gdb_get_fpu(CPUState *cs, GByteArray *buf, int n)
-+static int riscv_gdb_get_fpu32(CPUState *cs, GByteArray *buf, int n)
+-static void grlib_apbuart_reset(DeviceState *d)
++static void grlib_apbuart_reset_hold(Object *obj, ResetType type)
  {
-     RISCVCPU *cpu = RISCV_CPU(cs);
-     CPURISCVState *env = &cpu->env;
+-    UART *uart = GRLIB_APB_UART(d);
++    UART *uart = GRLIB_APB_UART(obj);
  
-     if (n < 32) {
--        if (env->misa_ext & RVD) {
--            return gdb_get_reg64(buf, env->fpr[n]);
--        }
--        if (env->misa_ext & RVF) {
--            return gdb_get_reg32(buf, env->fpr[n]);
--        }
-+        return gdb_get_reg32(buf, env->fpr[n]);
-+    }
-+    return 0;
-+}
-+
-+static int riscv_gdb_set_fpu32(CPUState *cs, uint8_t *mem_buf, int n)
-+{
-+    RISCVCPU *cpu = RISCV_CPU(cs);
-+    CPURISCVState *env = &cpu->env;
-+
-+    if (n < 32) {
-+        env->fpr[n] = nanbox_s(env, ldn(env, mem_buf, 4));
-+        return sizeof(uint32_t);
-+    }
-+    return 0;
-+}
-+
-+static int riscv_gdb_get_fpu64(CPUState *cs, GByteArray *buf, int n)
-+{
-+    RISCVCPU *cpu = RISCV_CPU(cs);
-+    CPURISCVState *env = &cpu->env;
-+
-+    if (n < 32) {
-+        return gdb_get_reg64(buf, env->fpr[n]);
-     }
-     return 0;
+     /* Transmitter FIFO and shift registers are always empty in QEMU */
+     uart->status =  UART_TRANSMIT_FIFO_EMPTY | UART_TRANSMIT_SHIFT_EMPTY;
+@@ -284,9 +284,10 @@ static const Property grlib_apbuart_properties[] = {
+ static void grlib_apbuart_class_init(ObjectClass *klass, const void *data)
+ {
+     DeviceClass *dc = DEVICE_CLASS(klass);
++    ResettableClass *rc = RESETTABLE_CLASS(klass);
+ 
+     dc->realize = grlib_apbuart_realize;
+-    device_class_set_legacy_reset(dc, grlib_apbuart_reset);
++    rc->phases.hold = grlib_apbuart_reset_hold;
+     device_class_set_props(dc, grlib_apbuart_properties);
  }
  
--static int riscv_gdb_set_fpu(CPUState *cs, uint8_t *mem_buf, int n)
-+static int riscv_gdb_set_fpu64(CPUState *cs, uint8_t *mem_buf, int n)
- {
-     RISCVCPU *cpu = RISCV_CPU(cs);
-     CPURISCVState *env = &cpu->env;
- 
-     if (n < 32) {
--        env->fpr[n] = ldn(env, mem_buf, 8); /* always 64-bit */
-+        env->fpr[n] = ldn(env, mem_buf, 8);
-         return sizeof(uint64_t);
-     }
-     return 0;
-@@ -348,10 +366,10 @@ void riscv_cpu_register_gdb_regs_for_features(CPUState *cs)
-     RISCVCPU *cpu = RISCV_CPU(cs);
-     CPURISCVState *env = &cpu->env;
-     if (env->misa_ext & RVD) {
--        gdb_register_coprocessor(cs, riscv_gdb_get_fpu, riscv_gdb_set_fpu,
-+        gdb_register_coprocessor(cs, riscv_gdb_get_fpu64, riscv_gdb_set_fpu64,
-                                  gdb_find_static_feature("riscv-64bit-fpu.xml"));
-     } else if (env->misa_ext & RVF) {
--        gdb_register_coprocessor(cs, riscv_gdb_get_fpu, riscv_gdb_set_fpu,
-+        gdb_register_coprocessor(cs, riscv_gdb_get_fpu32, riscv_gdb_set_fpu32,
-                                  gdb_find_static_feature("riscv-32bit-fpu.xml"));
-     }
-     if (cpu->cfg.ext_zve32x) {
+
 -- 
-2.43.0
+2.53.0
 
 
