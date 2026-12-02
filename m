@@ -1,183 +1,93 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F3F4606A31A
-	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 11:49:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3B64606A31A
+	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 12:03:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=proofpoint20171006 header.b=n6wabDVH;
-	dkim=pass (2048-bit key, unprotected) header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=selector1 header.b=WzFqhrCQ
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=NYRztfBc
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYipJ-0005Eb-CW; Wed, 02 Dec 2026 06:48:47 -0500
+	id 1xYj3G-0008E8-8J; Wed, 02 Dec 2026 07:03:10 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mark.caveayland@nutanix.com>)
- id 1xYipD-0005D8-Ml
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 06:48:41 -0500
-Received: from mx0a-002c1b01.pphosted.com ([148.163.151.68])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mark.caveayland@nutanix.com>)
- id 1xYipB-0006xb-TE
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 06:48:39 -0500
-Received: from pps.filterd (m0127837.ppops.net [127.0.0.1])
- by mx0a-002c1b01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B26qEZi597076; Wed, 2 Dec 2026 03:48:30 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nutanix.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=
- proofpoint20171006; bh=Ccvt01+6Hzf5qo7Q25r5vr0CkV4n7mR3yHioQ3MVQ
- A8=; b=n6wabDVHklDVcY3HF+lJ71VT3XIPX4FkPK2ae8/neViUprW12C9mXk02d
- BnkjSkb/RFrf20anyGDgxiZTLbkRqIF9ZZExclyBWdbtfhY/eomcwqfYNPQQrRsA
- QWhUGDpTvdV3BaewCo2T0FlKoZwR43e906IujOLFuBbsJa0Nrgnv1of20m4Eo3Xx
- 8KxV6R3yAgpZMNFvmdQmyN4uE3OfO/UwayiPC2VFCB0m6qh5TwTPmQBkUMuqGs1D
- UymoJ0vKPxRSKiaZgVA4ZiFh7uaU/xPeT0y3tLs1DF02nUcw1Kcb59dtR36K3deL
- AMkEXFEEamOnxkSJjQ4dvtJnxjkFw==
-Received: from bl0pr03cu003.outbound.protection.outlook.com
- (mail-eastusazon11022072.outbound.protection.outlook.com [52.101.53.72])
- by mx0a-002c1b01.pphosted.com (PPS) with ESMTPS id 4j9emvdwmd-1
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Wed, 02 Dec 2026 03:48:30 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=GgDITeqAEuYCu/F+0EMcLQJ1vTpy9UyewfGWCdhx5eFuAqZH/hgVaj8Rla8m9EKfuQQIEW5ttHauR/KdMCwF9xZN888WtxiRrwiyhn5+HAs4f10VNNZuIl6m9OhbUDpxEFRDwjJxb4i0x5OZHF545x2/rf7rirfp3nc+bIXY3RK4JkFfpcL3l/kYh5GkphjE9yYfA/2cJwZAkOuBIf5Pn4inmmnhiaZLhJaVlq5p0oXpCalNIdLAkvm7mIUTJ5JhMQ90pyxkuRdGIuUIrHT3bu0IJBKlQufiatsFfx6RPosNflaO/TgBugjMtlU0sskbJVbJdqnZFW3xerWfmZAdkg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Ccvt01+6Hzf5qo7Q25r5vr0CkV4n7mR3yHioQ3MVQA8=;
- b=rmiACxoNOwFhk/pci+oTTuGZHnDPZclargQAZ+6MCiKyCfQvOgrnPcwNVPzll4hxRHB9amkl9xfhVUW0Ub2TrQQsZYBvzfPNy8k9yayp+O2o7JDlYkdT9zt6c4fpIkgr7gkOkQktOG2Ted1DL1XQqPB/5bOAkggpPDW5iOtjTBasSIYLqZPE2ANPqznZ+ii8wIAtPvSbyb2yfLcwQDqVgkx3EP83G4bteVsv1VulCdcIZHWOGraJ3SX3oXoxBWrrZBOM0zH+tk2Wm61BPTRKMUexjl7OyxsOoxgDzdfhqozeAQo5JAr3Nc92TaHDNyi1oGbMyaWB4g2z2btNC48nFQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nutanix.com; dmarc=pass action=none header.from=nutanix.com;
- dkim=pass header.d=nutanix.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nutanix.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Ccvt01+6Hzf5qo7Q25r5vr0CkV4n7mR3yHioQ3MVQA8=;
- b=WzFqhrCQ7Fa52D8xmEMF3hYDbrJNr6gGSAtaoWi7+lXHAGswwdz0k+6EiDbHz9PAeYzd73+xTTeVe0sXsoFrZgir8OhQEe/ALr+pwE++ABw63DRdlgbeWWeKHyP4HfCv2X2ZtIG8aZ3I3/niZUDnfavMUqmSp3XlT0AhzsnRzV9Ds1vHucPs6tatjNoH/mBl8i7A9IxkAXWYU+zO2IbIogUjkx7qVnAeiwrloTYNh1KBjjecNRJzn17iLnhsiyiC/MRqeMElZ0kxkQdfR/fyYb7OqjRlagnYrHbYSwKNeK4uxFx1ZG6MgxWfLRCoGM6IoCHdn8OFi43008YjRRdpIA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nutanix.com;
-Received: from PH0PR02MB7159.namprd02.prod.outlook.com (2603:10b6:510:16::8)
- by SN4PR0201MB8743.namprd02.prod.outlook.com (2603:10b6:806:1ea::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
- 2026 11:48:28 +0000
-Received: from PH0PR02MB7159.namprd02.prod.outlook.com
- ([fe80::8e97:bc32:822c:b250]) by PH0PR02MB7159.namprd02.prod.outlook.com
- ([fe80::8e97:bc32:822c:b250%5]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 11:48:28 +0000
-Message-ID: <62c3d8c1-717c-46ec-8606-08f95f83747c@nutanix.com>
-Date: Wed, 2 Dec 2026 11:48:24 +0000
-User-Agent: Mozilla Thunderbird
-Subject: Re: How to run the tests in tests/qtest/pca95*-test.c?
-To: Emmanuel Blot <emmanuel.blot@free.fr>
-Cc: QEMU Developers <qemu-devel@nongnu.org>, Glenn Miles <milesg@linux.ibm.com>
-References: <c9bdc876-1e28-4e2a-8f02-76f37746f56a@nutanix.com>
- <0BE01B87-055A-488F-AA79-04BBAA8A8932@free.fr>
-Content-Language: en-US
-From: Mark Cave-Ayland <mark.caveayland@nutanix.com>
-In-Reply-To: <0BE01B87-055A-488F-AA79-04BBAA8A8932@free.fr>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: DU7P189CA0006.EURP189.PROD.OUTLOOK.COM
- (2603:10a6:10:552::6) To PH0PR02MB7159.namprd02.prod.outlook.com
- (2603:10b6:510:16::8)
+ (Exim 4.90_1) (envelope-from <jim.macarthur@linaro.org>)
+ id 1xYj3E-0008E0-V8
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 07:03:08 -0500
+Received: from mail-wm1-x32f.google.com ([2a00:1450:4864:20::32f])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <jim.macarthur@linaro.org>)
+ id 1xYj3D-0004YK-8s
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 07:03:08 -0500
+Received: by mail-wm1-x32f.google.com with SMTP id
+ 5b1f17b1804b1-4b467581b98so120482415e9.0
+ for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 04:03:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1796212985; x=1796817785; darn=nongnu.org;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=Zf6EKzQQe2VAlrcSW8ee8yj0dAuP5r1gUkaoT9x3D1g=;
+ b=NYRztfBcqtz7M+H1kR3m87pw6UCoyhXl7cG3Vkm+WucZEbWHDIRXs2UdWKBxVBwBp0
+ kMPLN6eg75xYrR53VG+mEhEX1LaAXkKu2RQF5+w7ici7e8JZ9i9BF7euCIpi7zujcJRJ
+ Hvu3I4a2Bvp7ILsJbWWzKeYseeQ6XeO0feMokQKW2+XNxDHLRsaZPpdr95dHoIhrDSoM
+ c6KMb+L0oDibSa0QwS3bF5SYyz9hj1S8/7xvzIF4hSNTkG4v6MJCLtqs0gtiZyUyHiSM
+ 1N1A5o47xM/YvqhGcWRRGokAkzCI4EzWAZKASR79T84hMZmwsWwGSpaGxGdXBcTy8QEh
+ W4Fw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796212985; x=1796817785;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=Zf6EKzQQe2VAlrcSW8ee8yj0dAuP5r1gUkaoT9x3D1g=;
+ b=HJ7KhyvPimlnyfCS347F/WxcqN6a0VHWmB8RGB7QzWZ7sTvtO0v95uvzvXPP4D5MA9
+ 9M50IO2xtQUdSJt+zjijgkC/C43lgowPX1x0FEQt7A4rXYWRPiYljt3rswjH6kAQuYsR
+ f+IVFmOWVeao5fn9/t/zR/8duFZwcEYOBE+mM5qVPoyccQHs0FpWdGWmB7bkkH5JV/OD
+ YmcxElFFRpDV9KTJZDtB2gsfl0erw+H9+Pnhnoby0tfd8em8ctjpCkdspLYjhrmJ0PN/
+ e70LZdlZ5Y0iTa97jtVRIrNAE5YT8S95DfZ53OvExv4q3TLcKFRJMVye4P/TdJ5kPor8
+ uscw==
+X-Gm-Message-State: APuU4Z8OH/8EcaBdOhHIIej3vKv6fhGA7ZWPFtjlFuzZES8MAN7m87lQ
+ a/I8K7e/2b7TGd9JNQfp6IJWQCXHfZAMwFkoHeSWVCLsR2bcwDvuteo7GzQoJ6U2E6Q=
+X-Gm-Gg: AZFdTZf6DgVNUOA0IJ7Jtnryp4ypB2AsP3yy7/VzOERWYKGEFAkIkjN92njxKh8BORD
+ wNYI4Dd0KWLiIuTJ5foK2NYx++o/nvL9ShTHEn/Wzpoon40WwvqvmsXuJIL10BKuDO38g/bcZvc
+ XSeDoC5cRGV9QmTtlgzP7GL9JNjTjl69aKaaXO9s126des4Ui6vSrjAnLpHWFT/J1XoCY39Z2oA
+ He+fgChcLyL4SUkFALL1LiI45Bz0x1pLCMss2FLvGUlDw/HNWft/aF9MakEOkyKZa3KWKixtABG
+ oNun82sOHsJLPqn5OvBx8oOMzmMVRyq+W/foxJNfFl7OLuQ9JGrpVEt9TgCho7sjYYtstXpEJ+p
+ 3YjoPLTS+tYyEAWgiQ/L/vBnuDPDysKY1fzLkUNrjRSJ2oSO/jme//WsitLwMBd7Pze/T0qnVg7
+ UhrIG85XJhRkD2m/znkcEytEvXz0IGv8A6qFimOAgPBzZ1in3Jak/zSB9R+EHca38vxGeMa3oqJ
+ feaO+UQstEQNsIHCJuW37non1Jnve55lKTgMQMm3NIogsZg9fCgGWA/i1aqnckCFFdEeqUVme0v
+ oHdkibl38+0Zy03yafUbbn8OlatptRE=
+X-Received: by 2002:a05:600c:a55:b0:4a1:992f:d0e7 with SMTP id
+ 5b1f17b1804b1-4bb889234a7mr762395495e9.16.1796212985310; 
+ Wed, 02 Dec 2026 04:03:05 -0800 (PST)
+Received: from linaro.org ([2a10:d582:31e:0:c9d9:d338:21ea:5f32])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bb8526cbd0sm1450365045e9.0.2026.12.02.04.03.04
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 02 Dec 2026 04:03:04 -0800 (PST)
+Date: Wed, 2 Dec 2026 12:03:03 +0000
+From: Jim MacArthur <jim.macarthur@linaro.org>
+To: Gustavo Romero <gromero@redhat.com>
+Cc: qemu-devel@nongnu.org, "Michael S. Tsirkin" <mst@redhat.com>
+Subject: Re: [PATCH 1/4] hw/pci-bridge: Add pcie_add_dvsec_capability helper
+Message-ID: <axAI92_e7Nd_otL3@linaro.org>
+References: <20261029-jmac-pcie-rme-extensions-v1-0-212d2409563e@linaro.org>
+ <20261029-jmac-pcie-rme-extensions-v1-1-212d2409563e@linaro.org>
+ <5ypckdele5g7ttn4bojpgipyriirbch2ngoq5bhbafrtfv6ohl@kda4ym255hhq>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH0PR02MB7159:EE_|SN4PR0201MB8743:EE_
-X-MS-Office365-Filtering-Correlation-Id: 70af2ebe-4407-4f33-f04d-08df506a2e62
-x-proofpoint-crosstenant: true
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|376014|18002099003|22082099003|10067099003|56012099006|261102130727099003|261026121527099003|4143699003|41080700001;
-X-Microsoft-Antispam-Message-Info: WRSrg5x3NgU4IK8W6+8an25dzDPVeYidrlyhbkHTFVzj63xms6p9K0gECvhfRNB5VISmmkeTKdNNgHEb6JpDH9/4Al7TUa6bI0OsG/LqkWXexsbuE1DSn4PnAluNUSXFk+H63vPD2KBTeNidepEYRSPJ2TSpCC7141eL9Sfec5zZc23Nn/MG+1FwgVZ9RMb+a+BKvbFYysHVwfTQ7sK8VmN6Tt/SAwqat2l0imOBZv/AtlOjigd1Nr6LWuZlcz3PWozTlssPll4MSA+Bcs2SOqF0FhQ59VYABqRRh/PJPaFBffIR/YlAmJJ1SDx/R1VrNQvxaMZN4oLtc3JWZHbbKX0VkMlzWiklRCqE1MxXGG5Xr7Si8mEdRB0jVoesSyMfXKtplxOnPT8EhSXoGnUGgE1FGCX8hFZAjEzhbN8gzwwtpTJOfyeHDSKvEDZVR1FOWs8ZY94o0FuybY4K9SWRKRXUb3GNxBAqwMtlm1XD3Jd3rsjs3iFGjq+q0y0I4Qz68Tl2D5EqGeL5eZX3rkn4Sw3MbAz10ITSzR6NQ8DoVI0yITTD0ta2kGZ6aDZ5OyjfijHLY2ELX7/4SPbtN2Kzdq1z4atx1vpwT+PTDFGY6/tzLDhvm8LOFchygOWiZ/Z8OVdCUOxeSwf0RM19hn2MDH/PjMOy1gXNwpBV6ayNe0MyRSkohHIct7cm2TrdmHZ6anHAhuOexiyK10R+x/SfAaCfUQDrvB4dPuL/SfOUy9U=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:PH0PR02MB7159.namprd02.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(261102130727099003)(261026121527099003)(4143699003)(41080700001);
- DIR:OUT; SFP:1102; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?b09GeWZua0dMcFFOcXJSWHNnUlNVY0lYQ3U4QzdTVXUxc09XRmladXlKdk1F?=
- =?utf-8?B?MElocDJJYmZXVnAvT293dkdPMW9GN2QwT0QwQVRDelZuRE93TGV6MGN2azZt?=
- =?utf-8?B?ZnhBcGE3UEwvM3pJUVczTksyS2pTckM0L3FKakxtb3VZMG9SNXlGODMyanNl?=
- =?utf-8?B?YXZQcys2ejFUb1RISS9qNVEzWDdRUE5QUk9XMS93cGl3dS85aWpzalM5QUt2?=
- =?utf-8?B?c1Z1d2ZzRnRuanV3SXJabnNXSWlUam5xMXJjQTcwL0hoK0NES0pCeDRYdURI?=
- =?utf-8?B?RE5YS0NacmhYL2l2c3FuNmI2SDgwTk1mQ0VheGlSZDArSU8zNXNjMGlhMGNq?=
- =?utf-8?B?YWtWc1dnL0owNXV2M0ZFeVB0NkhrWG9rMU9GZk9hZmpvTG5KTi9UV0IvYmdQ?=
- =?utf-8?B?MHlSdVBxZlAwbFYweklmL0IxajF1bDJXaHBRMHBjR3JyK2d1eit4aTJ4TmFv?=
- =?utf-8?B?SnMrY3ZSdFRKZjdzMGozTXNzcWRWZjdSRG1SVWVNbEh3QXJ4RytkSk9yanBn?=
- =?utf-8?B?R1g5LzJGZytmQWFMdGVSampmRmVuZ2w2bFN3Z1czYkk3ZitOS2lISnJabEYv?=
- =?utf-8?B?QkpNQjRjS2RKYVJiQ0cxaVlsaVpFL1lMeW1aYkk0VTZnVlJXTXJSL0FHc0M3?=
- =?utf-8?B?WFBISExnRzNpUU1XNGdLRnl4OG9iKzczcDVwSkQrWG9vRm5QSmhKTS8yTm5X?=
- =?utf-8?B?anhtd0FlSUJJWlhQZDdDMlFDZWM3K0pkTkwrL0JLT0pSSEp2Tk9pUGhhS2lS?=
- =?utf-8?B?cU13c3JvZmZxc3JVTFVPMjAvM2pMR28yWk40NXVlVUkxOUs3bzNYMnp2a3Zm?=
- =?utf-8?B?ejNKbE1jZG5KV21mUy9WdnFKMWpMMHp4NGIzaWtWRHRJUGFCSEVnNUsvRzdZ?=
- =?utf-8?B?VkZ3cUhURVhpSU81UHc4eENscFA2NWdCQzVob3dWVmJEWWlVT3YxSVNVL0o5?=
- =?utf-8?B?Z2pIcmFHK2VPUDZ5UlNnd3hZZEx3OWE3OGtTWHE1V2JMNEd4enMvNko2TUJz?=
- =?utf-8?B?VnNLZlYvZUpkY1BBL0pJbldOdEo0d3RxbTc0UEtVSU1HRWRobWxpcEZHYllv?=
- =?utf-8?B?NHN3aS9BN0lZcVY2NEVEVkhiQnVNaEhxdVcrdUtrUzFqQzBEMVJlb0RMQTJi?=
- =?utf-8?B?bjdBbVdSMXVUSUFTRUJ2a25CclYzTmk4TDFDaE5SbUUxZnNhWElCN05TSGRT?=
- =?utf-8?B?QW1jRHdHQTF2bExRTDdXZ1F2NWErUE1uSEM2VTlFQWtXZUVuS0JFQ05hM1Vx?=
- =?utf-8?B?b2FMLzhtUzJoSDAxTk44OStGeVRaSkJOWGFKTHNUODBKM2U5bHpEV3UzNnVj?=
- =?utf-8?B?ZFZ2b3BCMTR5OXhJcjRZeWVmUGc5a2xwNTA2MTA0L2Zqdkxzd2I1WHFiUkpK?=
- =?utf-8?B?VlZja08vanVQUWZPR1E2SkREREFaajZZU0k2Vlp0UWpZSUtsR2lRbWxoVFJU?=
- =?utf-8?B?clllQ0RhUjdSY3BIc2lEamxhTVVLV2ZoeXN0Nk9YZE9ZTCt0cVVwanNYSks4?=
- =?utf-8?B?eFdpeEdZUVV6NFZDaWEwSFdVUDJHU3pCQTJSMlhpNldRZGVLUTg3cytUTTR3?=
- =?utf-8?B?bE5NWkU4Qm1wU0YyWjZiUGZLcEFJSzhhOXUzWEVQMFdJSVdsdVVQSjgxSjBO?=
- =?utf-8?B?Q1hNNWFPRlpRakphTTR3cVpLNTdlaHNPSHV5VkVZSkZjT2FuTTV3TTROQkZz?=
- =?utf-8?B?d01jaGJ0RHZHbkxqTDdRSzE3V1Z3NTRvcDczYktDVFpGLzFWNmtlOTZzUnNh?=
- =?utf-8?B?ZDNGMWFpUkpkNjZualhFcm1nbE9aUjNEbWptYmFlRER1QUZmbDE0aVA3Z2J2?=
- =?utf-8?B?QktrK3MrRmlLdXNHNmE5TFltdGpiVzNYazBPZ0lzaktFQWc3MkxWRW5WM1Rz?=
- =?utf-8?B?R2J3NEJ5Vm5xeVNsWEV2TEVES2VxUmVVUkJtM0lScTdocTAvOGpQdnRuV1Jo?=
- =?utf-8?B?ektORTZuU3JKdUg1UlExQVE4bkNkZ1AxdUFiLzRKaFRESXN6UldJc092dW5D?=
- =?utf-8?B?TEp6UGlpaWZHYXF1b3pXUDMzZFdKTFF4NnFaazVmQ05NUWpleEdINDRsT1Bo?=
- =?utf-8?B?UnVBeUtKOEh2ZEtBcndQVmU0R1M4QTJZbEJpSEEzMXdESkEvOVMvU0ZHQUJL?=
- =?utf-8?B?SHdMWno4K2wrM3pJSzFuVlRId2VtTFFEYVZzT1d0VGZTRWVxVlN2bEI5UGhB?=
- =?utf-8?B?MG4yOUFWNVBXZkc1OHhWSklRaWVDRUFrTnVjdE44VkloN3Jta2JGT1greGd4?=
- =?utf-8?B?Wjc3STNFVEVLVU5TK0JLTVVLRGJxSlFVcHpmRWJXTm0wM0ZuajRFeXZuY1Fh?=
- =?utf-8?B?Nks5RS9EZWUzNzhLZmExNGpWL2VsMDZTZlRPczhRNkY0STRSRUxqYjYwZlZM?=
- =?utf-8?Q?oCp1FvmXcBbjGAlo=3D?=
-X-Exchange-RoutingPolicyChecked: Gvxoj7T83WzGejdL64vbX/nrofxWAuA53zoNuxXWkU0Qb0kArp6etye5xva8O6yi4ucW24mZ+fiL0KDzbYhWMZNSbNGq2q2S7NBN7/AaxzzT+slSHom3/a3qdZ/xdbwfH13QwKQdtDvfmKk+PfQ5P0a5tUG4jZR9zG7X5EpJWGj90wkjF/ljj+Fp5LrNIemd6TTKK5M+cnwBaLbVkBomXZFVlvmyv1iIMwbja1Kn1aGGkn9ePBe3ETtVaI/eahH59Z1jy5mWwzOlQAC2um+xyPOgQq++jFTgPTeQKI8S4rT8G26R8iMXLUPP60+Jh3IiDEyk+SAU75irWXPl8CpSAw==
-X-OriginatorOrg: nutanix.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 70af2ebe-4407-4f33-f04d-08df506a2e62
-X-MS-Exchange-CrossTenant-AuthSource: PH0PR02MB7159.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 11:48:28.7324 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bb047546-786f-4de1-bd75-24e5b6f79043
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: nGrQbZakIINpchK5NfyJePF2OYbn6xIBra7wjgkCpFGaHOo4ONt847nx2D1IdnccElE9ASC8lqnFrFeclsoIad1Qfsvxc51voKJcmXJN5jg=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN4PR0201MB8743
-X-Proofpoint-ORIG-GUID: iPWfHk55_dqG5qc2AVy5Pq6fXoXiLBbi
-X-Authority-Analysis: v=2.4 cv=fbc4WEQF c=1 sm=1 tr=0 ts=6b10058e cx=c_pps
- a=INeTqmUF62tx7pR8qDg5kQ==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
- a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
- a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=0kUYKlekyDsA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=VofLwUrZ8Iiv6rRUPXIb:22 a=Ap8k9tRZuQ82DLYWQqG7:22
- a=m4DGfu23dOQbtE9RZuEA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: iPWfHk55_dqG5qc2AVy5Pq6fXoXiLBbi
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0NiBTYWx0ZWRfX+i+ufvB/aS/7
- z2ScZ5nmlrEQvpDBoSU6Ng5z/mz1oUUGyQWriwBiH7fQbcfPZb1z/3IpkfO2gqmav9paEpsdI0A
- k6ybQU0okvLw61HWyCCaM+pc3MITG77NVVbFuVQ+GHhLetlSYhhO5IorO326I6KyLJVKWsm7zyC
- djPRqsERpASMDwkAK66F/gtPf1qM2Nct2ihGfukTmlL2PC6nDACFoCe7cz6bUyBV6yhTuIEt8Ww
- kzjPTBsOJmQLqZ2cO9jPrvC9jcBJc/vWFiN/+Mp+eFbnV5DxlvJ0P7X3zgNP69iow5m5VhfkkzJ
- dOyUwMvbUjTtqeG0hTsW/wpTAod/MUbU+KrLAtVOFZ74qjoIyLUpfh1Ix2LI4gqaYFuGfiQwS5c
- Jt9CXzoAchAdoVg4xTp1mZfvXvRgASqR0JqypeVWHnHLhBB+ooczBfKyJ/7jELeJ2JS0RQa60aa
- zs96UCkJpNAnT6XGrIg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0NiBTYWx0ZWRfX60hkjfMphpXX
- gpXx4IYsTB4L/tgCvow3LMPbAQ0v83LyRtlfJy0a7tca7SfWcTYjfPyngKUDwzh6XjcOmTdGtDj
- 2Lk44jLpMsqzhIc4vOvGCwrAq/xE7F4=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Reason: safe
-Received-SPF: pass client-ip=148.163.151.68;
- envelope-from=mark.caveayland@nutanix.com; helo=mx0a-002c1b01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <5ypckdele5g7ttn4bojpgipyriirbch2ngoq5bhbafrtfv6ohl@kda4ym255hhq>
+Received-SPF: pass client-ip=2a00:1450:4864:20::32f;
+ envelope-from=jim.macarthur@linaro.org; helo=mail-wm1-x32f.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -190,38 +100,89 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 02/12/2026 11:25, Emmanuel Blot wrote:
-
-> On 2 Dec 2026, at 12:13, Mark Cave-Ayland wrote:
+On Mon, Nov 09, 2026 at 02:08:55AM +0100, Gustavo Romero wrote:
+> Hi Jim,
 > 
->> Can someone point me towards a suitable command line for running the above qtests for the PCA95XX devices? I've tried various combinations of "./run meson test" for both ppc64 and aarch64 targets but they never seem to get selected?
+> On Thu, Oct 29, 2026 at 03:05:10PM +0000, Jim MacArthur wrote:
 > 
-> Hi Mark,
+> Please add a commit message to this patch. Even for small changes, a few lines
+> of context help reviewers now and anyone reading the history later. For example:
+> why a DVSEC helper is needed, what this capability allows, which upcoming patch
+> uses it, DVSEC meaning, PCIe spec reference, etc.
 > 
-> There might be a more effective way to run them, but this should work:
 > 
-> ./configure --target-list=arm-softmmu --disable-docs
-> cd build
-> ninja qemu-system-arm tests/qtest/dos-test
-> export QTEST_QEMU_BINARY=./qemu-system-arm
-> for tc in $(./tests/qtest/qos-test -l | grep '/pca95'); do ./tests/qtest/qos-test --tap -p "$tc"; done
+> > Signed-off-by: Jim MacArthur <jim.macarthur@linaro.org>
+> > ---
+> >  hw/pci/pcie.c         | 16 ++++++++++++++++
+> >  include/hw/pci/pcie.h |  4 ++++
+> >  2 files changed, 20 insertions(+)
+> > 
+> > diff --git a/hw/pci/pcie.c b/hw/pci/pcie.c
+> > index 42bcb9206d..42c4997b42 100644
+> > --- a/hw/pci/pcie.c
+> > +++ b/hw/pci/pcie.c
+> > @@ -1157,6 +1157,22 @@ void pcie_add_capability(PCIDevice *dev,
+> >      memset(dev->cmask + offset, 0xFF, size);
+> >  }
+> >  
+> > +/*
+> > + * Add a DVSEC capability. As per pcie_add_capability, the caller must
+> > + * ensure (offset, size) does not overlap any other capability or extend
+> > + * past the extended configuration space.
+> > + */
+> > +void pcie_add_dvsec_capability(PCIDevice *device, uint16_t capability_id,
+> > +                               uint8_t version, uint32_t offset,
+> > +                               uint16_t size_bytes, uint16_t vendor_id,
+> > +                               uint8_t dvsec_version, uint16_t dvsec_id)
+> > +{
+> > +    const uint32_t header1 = size_bytes << 20 | version << 16 | vendor_id;
 > 
-> HTH,
-> Emmanuel.
+> Header 1 should have 'dvsec_version' in it, not 'version'. As a side effect
+> 'dvsec_version' is left unused here. Also I think it should be 'dvsec_revision',
+> not 'dvsec_version'.
+> 
+> I also think it's better s/size_bytes/dvsec_length/ and
+> s/vendor_id/dvsec_vendor_id for consistence.
+> 
+> It's also better to add range checks for 'dvsec_length' and 'dvsec_revision'
+> since their size don't match, respectively, size 16b and 8b, like:
+> 
+>       assert((dvsec_length & ~0xfff) == 0); 
+>       assert((dvsec_revision & ~0xf) == 0);
+> 
+> 
+> > +    pcie_add_capability(device, capability_id, version, offset, size_bytes);
+> 
+> To me, capability_id and version should actually be hardecoded because a DVSEC
+> is by definition PCI_EXT_CAP_ID_DVSEC with Capability Version 1, so:
+> 
+> pcie_add_capability(dev, PCI_EXT_CAP_ID_DVSEC, 1, offset, dvsec_length);
+> 
+> I'm looking at PCIe spec rev. 7.0.
+> 
+> 
+> > +    pci_set_long(device->config + offset + 0x4, header1);
+> 
+> Could we use PCI_DVSEC_HEADER1 here instead of 0x4?
+> 
+> 
+> > +    pci_set_word(device->config + offset + 0x8, dvsec_id);
+> 
+> Could we use PCI_DVSEC_HEADER2 here instead of 0x8?
+> 
+> 
+> Cheers,
+> Gustavo
 
-Yes, that works - thanks! Looks like the key is to build a 32-bit ARM 
-target for the tests to run.
+All good points - thanks for the review!
 
-
-ATB,
-
-Mark.
+Jim
 
 
