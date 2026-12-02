@@ -1,128 +1,148 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A33EB606A322
-	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 13:35:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7AB1606A31A
+	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 13:35:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=joTMBqGj
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nongnu.org;
-	 s=lists1p-gnu-org; h=From:MIME-Version:Date:Subject:To:in-reply-to:
-	references; bh=KSO6TEzyvh7trZ6QfNntfdnpqTOSjg1pZmo9oWTIfYU=; b=joTMBqGj+EF+3j
-	89B4+Dax9dbDSOR3ahNOU5nfNwEruIrYZa/KiG3oNHxf0d2lLAtyqaVfe25BInjP5YsR/lULUW1my
-	Bwymmw1KkgWl8+E/b0vDfxvYstflmArC824iWahB4Gzg7e+SwFq+TAG3M4teFf/LMPpESRyfYR6EE
-	AdPLB8PCxMKHTEnSLGbn8YtrWXlgysF+j9X9ZzVzzy3YxsZXVUcGhSBX3yJpfJnL0ZipQESRkLaT6
-	+rPhkpQESSNY6XFCWneWY1QvVJC/oZb8L1x8WzZwajyJ44coQm7btQtMj2baLQ6bIgh8eyTpnq3E7
-	SsvI5Hy6/5MVc95Y7oHw==;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=i6iyTREd;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=L6on9SID
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYkUc-0005yd-Na; Wed, 02 Dec 2026 08:35:30 -0500
+	id 1xYkUb-0005yY-Lx; Wed, 02 Dec 2026 08:35:29 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <arkadiusz.grzelka@arivemb.com>)
- id 1xYkGz-0001ui-FI; Wed, 02 Dec 2026 08:21:27 -0500
-Received: from mail-southindiaazlp170100001.outbound.protection.outlook.com
- ([2a01:111:f403:c409::1] helo=MA0PR01CU009.outbound.protection.outlook.com)
+ (Exim 4.90_1) (envelope-from <bhaskar.valaboju@oss.qualcomm.com>)
+ id 1xYjgx-0000FY-N5
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 07:44:11 -0500
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <arkadiusz.grzelka@arivemb.com>)
- id 1xYkGv-0007FY-GJ; Wed, 02 Dec 2026 08:21:24 -0500
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=DRh3ipEZbiaEIkKNExZO8ana9V7Oxp8UxX2p+PnwhloSq9e+YAkFuZXcXQECXNzFtLeXktebXRW2gRXT07Q2oDrDCjdbVQ5vayNboK6JavWxKUotbsrejzLPlDF4BL+8Cyvwe84TBvm/qVO7hP+2ZEGlZ6RyXPDiCBX2jnfFQyIImkAjqKdOVNoaT0IaQC0Qag4kQil5xgHMtUWTYT+WB6x4ZedsdKUKSlpLjxXP4Nl1+WBWBJh/TFJSSoE6ixiuiUsaDfzKXWQLUa2sUdUCzNMorm6zZUEZYU5Hpt7E9z9eI+4DLX1uuJ+2yn5hVyB18mdby8lLumPbSLhEzhvADQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=KSO6TEzyvh7trZ6QfNntfdnpqTOSjg1pZmo9oWTIfYU=;
- b=UVwl5+Nw/KWAAoVY/kGs4aZdVQpw0XpJ84WXSTeBrgdaY4RPNaoInLmch+h2nsDznSvCsfZuvqXe2NO1pTvm3vWl3SuwaJiLr6mqSU2s4egqB++IgP0yIzz5y+/yWwDSIMfkvH96E1MzwHWZ37cZ7zdwuxmz5UMunluXG02Zxa7oCJt5433uJdSQYXaMISRf/9btcgTHZK5wT1h4R0RTpqgURu4g52m51MSTj7/Pjwt1ryYZ1LI6ztcX9qZ5yi62H6C72El5IDDUV7mG05Nw8dBiOBf5D21I7hYvtJRXKuTKKn0VvA48QWgVOXNtO0FScJWkP+viBAtqa63BYPxE6Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=arivemb.com; dmarc=pass action=none header.from=arivemb.com;
- dkim=pass header.d=arivemb.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=arivemb.com;
-Received: from PN3P287MB1189.INDP287.PROD.OUTLOOK.COM (2603:1096:c01:196::14)
- by PN2P287MB1197.INDP287.PROD.OUTLOOK.COM (2603:1096:c01:1b5::5) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 13:20:41 +0000
-Received: from PN3P287MB1189.INDP287.PROD.OUTLOOK.COM
- ([fe80::edbd:4f01:ca92:72c3]) by PN3P287MB1189.INDP287.PROD.OUTLOOK.COM
- ([fe80::edbd:4f01:ca92:72c3%6]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 13:20:41 +0000
-To: qemu-devel@nongnu.org
-Cc: pbonzini@redhat.com, peterx@redhat.com, farosas@suse.de, iii@linux.ibm.com,
- qemu-stable@nongnu.org
-Subject: [PATCH] util/qemu-timer: restore expired timers into the list on
- snapshot load
-Date: Wed,  2 Dec 2026 13:20:36 +0000
-Message-ID: <20261202132036.7-1-arkadiusz.grzelka@arivemb.com>
-X-Mailer: git-send-email 2.47.3
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: WA3PEPF00000512.POLP291.PROD.OUTLOOK.COM
- (2603:10a6:1d8::666) To PN3P287MB1189.INDP287.PROD.OUTLOOK.COM
- (2603:1096:c01:196::14)
+ (Exim 4.90_1) (envelope-from <bhaskar.valaboju@oss.qualcomm.com>)
+ id 1xYjgu-0003J9-Sa
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 07:44:11 -0500
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6B2CC5iI3684826
+ for <qemu-devel@nongnu.org>; Wed, 2 Dec 2026 12:44:06 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:message-id
+ :mime-version:subject:to; s=qcppdkim1; bh=Ycpicf9kURmpYOE9h/Xi/+
+ NmwQ6BJ5qD4ad7+zAl7Aw=; b=i6iyTREd8JoMffHLg7BemqtzMRlKf0+DOqAcXT
+ xM0cn4IZ87MdhOaNClcBHZ0lBGM3V6fqT4R77SbZIQcqXSELkxHxTns/Vj3CzWbr
+ TdiKXgIKFmgiF17dYmQqmk6DLe0FHhgBdf3Y3PdUI7Xq4VJB+R0uitAAbZE9dQ/8
+ nUu0mwQHk2ES+PriV5uHg5Hg7alY0ppk1uzUJe/aXHtLcgMdb+/koHw84Rl3E+UZ
+ LESrTmatJi5e65Y+lkE0I728av0ilD3lI7M1ClPZp5to7Oev8b24T9SW1d0CHmSM
+ 4wV0uIIkRjBDe6CqraJy8vZv9D8n9tAmKKCNX/9BW5ZLPQGg==
+Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4k1bm1v-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 12:44:06 +0000 (GMT)
+Received: by mail-dl1-f70.google.com with SMTP id
+ a92af1059eb24-1b58804285aso139964c88.2
+ for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 04:44:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1796215445; x=1796820245; darn=nongnu.org;
+ h=cc:to:message-id:content-transfer-encoding:content-type
+ :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=Ycpicf9kURmpYOE9h/Xi/+NmwQ6BJ5qD4ad7+zAl7Aw=;
+ b=L6on9SIDetcUi93pRQjr2G4od9m9/G48tAVE64r8lwa9tQqAXDlC7EMr6bvqnc7U11
+ VU6H+aGKcqs9S4G31ivZp3mTZWD4N7cWkCElweZH4aYvWH5qLZpmgnSFrRXW0r8/KJGh
+ RPGRfZI02fwIieNIBr7jAjn+KvJmVrhJ+AZhxEUR0uPehnAE3LrXhZWsFAYPBZoa4UUo
+ qBEqQpHPz1yJLPyY/taiioDS/7fNJLj9e6iQpmTlBfNnhgo2w+A7PnCHMfoZ/waI21l9
+ SC6S0o4ip8qFEPByl3wqeh2oWEeEv0E7bpzXGI09HkJ5pXDXyfj2kuXLCR+W5NkOJhf0
+ JbYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796215445; x=1796820245;
+ h=cc:to:message-id:content-transfer-encoding:content-type
+ :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+ :cc:subject:date:message-id:reply-to:content-type;
+ bh=Ycpicf9kURmpYOE9h/Xi/+NmwQ6BJ5qD4ad7+zAl7Aw=;
+ b=UXgON0uzadxWXYbgJSjSiu87Iz9wrneerQ4n3EfjfxZEf4/TM7IGj5slI49vL/hNos
+ OtGTY7aigpfQRgdFCgfU6O04epVxEJDG7fwhtZTW0KhDN5iigqt4BivG1/KvkSyd4l1u
+ Js7iWo1oHMmDQm7KGr95CnCMv3evLkpvL3Xw2Y+du/SyJ2Q+HKHOVI1P4qtjJdgGDsR7
+ bAwyXO6GVXSjbcHNHQjfitSUACh/gldFwicIaV7kl9JyRxFwx+o0SxE4s/4FSxgw0FGi
+ /7PAJC+UuPzOh8hr43H71xm8HWplpPv9hVhGmkNdDrg4MAplWnOQsKz/re/jbfedhyJc
+ aSyA==
+X-Gm-Message-State: APuU4Z98nxvfQc4Y7aEQw1lVldzyXh0lLK8ij8sHKHs5qRczusWaFzgw
+ kgvcy995ydaPrVEZ1xL21RloQWNX1XLbloddIAJsoLP8WonzXFow02RN+tIIw0lABX+kmyD3j5f
+ eAOZ4/iDg748GAYsIfext5nYkq2HKbBp7xBj1cNzXcmdJTKAC/o75V5Jv7w==
+X-Gm-Gg: AZFdTZfMUfPNoVx2uDNivNItSr2I8pYmyX/mzBtKxeGBiPfSjZheR1O1kcLq3IB61fb
+ YZangs43J6BeD+WlT2+pUGyzC7yWKAHkCFk9Z21mkGxSeQQRJE6mDpLwQ6at2DFPVjgN7IZebhS
+ TOTgeXJ9oqOrH9iEyJdcbhIasqiH97R/BoywJOqHzbntaBZPwQr0uMZeuuqm9k1SIJnR7cR4vjE
+ EDthji0SGcpaZu7a6V642bbWvJNzyBelFbRmNez4fJU7QH4okzh2vankWIqKgMnORz6SJg3hu/y
+ CNrnGBT3dqT+P4lpsdHW590gwZV8r0F5rM/SIuNqBj2MWDNypf8x+G04Ri9uWWmuRtRjGOluNvv
+ gSyFiPiRkW7gp+pC+CG+DSdyzQj+6w3DLFvhuEE1PebVJjfTwP2QmAyMV83D3UwpHR+hsPElnqd
+ rGYAraZ8KrnKE=
+X-Received: by 2002:a05:701b:450e:20b0:1b5:b37f:4934 with SMTP id
+ a92af1059eb24-1b5b37f4b87mr13845433c88.0.1796215444598; 
+ Wed, 02 Dec 2026 04:44:04 -0800 (PST)
+X-Received: by 2002:a05:701b:450e:20b0:1b5:b37f:4934 with SMTP id
+ a92af1059eb24-1b5b37f4b87mr13845379c88.0.1796215443807; 
+ Wed, 02 Dec 2026 04:44:03 -0800 (PST)
+Received: from bhaskar-desktop.localdomain ([106.222.234.87])
+ by smtp.gmail.com with ESMTPSA id
+ a92af1059eb24-1b556847fdasm103635675c88.13.2026.12.02.04.44.00
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 02 Dec 2026 04:44:03 -0800 (PST)
+From: Bhaskar Valaboju <bhaskar.valaboju@oss.qualcomm.com>
+Date: Wed, 02 Dec 2026 12:43:56 +0000
+Subject: [PATCH] hw/arm/virt: Add optional secure PL022 SPI controller with
+ SPI NOR flash
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PN3P287MB1189:EE_|PN2P287MB1197:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9eb46e4c-e99b-4683-a935-08df50770ffc
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|1800799024|376014|23010399003|56012099006|261021123027099003|261026140227099003|261021121427099003|261102123227099003|261028144727099003|10067099003|261022105027099003|261022075727099003|261009223027099003|5023799004|18002099003|3023799007;
-X-Microsoft-Antispam-Message-Info: f4zcba5toMLoDIrpFzR5yR3lmCqEoVxL1Ldlv0gytDP9K0NFl6QiF5rz1ctB3dM21xf+7VMu0rEURNFaW3+a759+UpM90b3d+8C5xIZ4amrZ58ng4wdXyYeuF6yL/DEbz0qq1/DT4bsGH9XDxxypMtMlc+MNUt/51tHwyHT+14LYAXMCUdVmbddHWRd4oo91CWWPPQ9WRvWsIpeT0yYxUNTpo04LQ1KtuWCcdyunNhqhQ+AFbUbvqyNssYPMDzogaLHsBn9Yu7KAiy7iAaYvx63du9scZoDUJgQOalkrhTFUeoFhnTNMrigOlQbItRwVttqD5da1qzxpnz/viAOemjEggnPencmEPqF2vVL5NldX5Mao02drhc4npnLZHAVX53yIEt9gpYh0luYTN46gd6ZDtT183vwtnWIin+5oNk5o1FGTTXhSzSDyzH2sfih2SUhe+qAJDQx4F6nADLN1/DO33gE8zy7s8xKRKMn9iIf/0yxpMuTElaF1wpjTWFEOrie4uYu7f4SA1Jvqdno+LyWq2azi/RGAlzhp/3wmUPNtpE7/gUSe970zv9/UHaA2G3OkvLCgFaabMQ4fIunnA47L1oCxs76sOiZBJTBeTEftw4iUFHvNVsPB2kV6f71TDwzXis1Mm3DG/ZPgawLL2h/DuapCoh3DmJwyXLOyiqE=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:PN3P287MB1189.INDP287.PROD.OUTLOOK.COM; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(56012099006)(261021123027099003)(261026140227099003)(261021121427099003)(261102123227099003)(261028144727099003)(10067099003)(261022105027099003)(261022075727099003)(261009223027099003)(5023799004)(18002099003)(3023799007);
- DIR:OUT; SFP:1102; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?IOzNpznXfHUkH5+sNvl2YIWpnyAfgeUQVEVaol5Hy7X7cPIRUL7Wj6ZJJGX8?=
- =?us-ascii?Q?jcMRRaS1Ctx/M3s75UyFFx5JFV/bXz6gTyJuY+zqLuZvWtDkNclp6qNxIoXR?=
- =?us-ascii?Q?1zGCmBwQJq2CgokCI/ee1w7aGTshCMHimVlmAEIJ/FoTdbv1/aqj66//aV23?=
- =?us-ascii?Q?BACMB4KSHS5aztHIB6kc5+4KEV+0CnG87SZadtMEVxJOBKzvbHyK2Itp6AN+?=
- =?us-ascii?Q?WQQMOzj6VP4xZUVT9RoqGuuRMOvRVpqvPTae6D2eM9JeQCKQZs7siK7vdZQB?=
- =?us-ascii?Q?cfAKwwiPVMY3aLpdniCKo9tlQUPR5z7WKUmODwsui2KqyIXId+SZXEvHek4A?=
- =?us-ascii?Q?GIyN5fNgbXcbI+WqMs1Ciw01Z4nstSLzUrdEngqWGF5UlgxBqUV6PXd2le9Z?=
- =?us-ascii?Q?b/a4OW83RZFGZxpmpA7B3h53kS3v1fbGcjVxgGcAZiGRf03oTVvwl55TqL8m?=
- =?us-ascii?Q?ySvz8/XtiQ8+9ixnOuhmUqm1WyfxhriCsKU76RfnBbbOT+FBqceze450sG/j?=
- =?us-ascii?Q?QToWVmSbOx04nEutkgCUwWZlJtWaOCeJl9EjacreL7IZwjvwe4ulmuRFCqMp?=
- =?us-ascii?Q?mfnFCci6AiEelYZCBz2rdxfJxNWzRKylqjmO8dlpg4noXtQdSrjjXjdJHEnJ?=
- =?us-ascii?Q?rR1oQd45Hk/mtKfVS/bkM/p1CxaMfQI4XOu3NMfb25NX23BaoWxIzNArnFgv?=
- =?us-ascii?Q?u22EzL2XSsOPwHApG70JqHnVsfD+boG5QGsPw6SH7629ptgXN1f7alTqRbfC?=
- =?us-ascii?Q?iG8hh4n8PBAvLMZizp9KuaMiidLw0jE+aRHT0BZXwz+3M+wr2ABupVZYl8dl?=
- =?us-ascii?Q?XbzQtdzUoz7Z0VlBEpMJyxRfihlklddRnaFZ3viNPX79bUyIPuScSO3BlL8U?=
- =?us-ascii?Q?1RJwL3tkwJb4vAnY+cMq24BR78DYAT00fIuYUngR9D+iZHUU34oKX8mAcF4s?=
- =?us-ascii?Q?LADgqQGzQ/pMiqxsgS9Im7W6Um+T2FaNBRPy24i2+GYdTvM9dgp8oqhvhiKL?=
- =?us-ascii?Q?nOI+ZNXnIp1XbSVXla8ijFaB5SYvM6B1C5yq87vcZurNGQzA3V9Vt+MG6/jW?=
- =?us-ascii?Q?uOnK67GmDh+Kl0xJgY9Cbinjxa8qNtazS7MQDuQaeWmblsa+IvIHs6iSKmrl?=
- =?us-ascii?Q?Yn0v6R247hiHgayAGW6cHuY/TEAQk5tds71N7T08s+TLwYjpdyP9HdhraRKZ?=
- =?us-ascii?Q?djECC+rdsgmBOYiHX5eODfgS0NtrNDh0hIaSUAwPrRe5E9BywhoJ4qEc+6Ie?=
- =?us-ascii?Q?I8xnAM+8uYelDjyN8oHib9Xo/n/C2a2CJiLupmNdPgC92jTsNrbNt2rSX2aZ?=
- =?us-ascii?Q?hGc+9gqMO9uWZ9ltgbqT11vNDLv5ioufsXfr/P9AQkWcB+tbaV4CcXDSGooG?=
- =?us-ascii?Q?sHZ2erPsltymUYzJJGJ+a4OS/Pk6ljL9EH702/1wUE0N6AMM8cNlajZ7tW9C?=
- =?us-ascii?Q?VVaM4bNd/0pKAueIuGyNebUQ4GPXN1rrmE2BAaTFCI21pXDfwh2zkQa4/Wc7?=
- =?us-ascii?Q?0IPJLmwe/kJEu+53evkKBJtXiyqkj0j0hwLLDe5WBo5lcn6KNnO34W/sKbvU?=
- =?us-ascii?Q?d1UUfIz32aTngF+YPESwG3jEb496EntXwblCEGiDVV6w4DkdnpU6S3Tki8ha?=
- =?us-ascii?Q?CBivk3JaK6Vm392/AGTcLl5YFAfRlTQ/mon4buMhVGjR8zp7czm8S3CMkHwc?=
- =?us-ascii?Q?r1ZsWTSXEGec3hJA8etslI4MTm9D+DNvxFLVaSDQX/gtQKVCwptp9B0DUmqM?=
- =?us-ascii?Q?c3CZRKQ5I2z5INOl8jL4oTcb6fx3Xw4=3D?=
-X-OriginatorOrg: arivemb.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9eb46e4c-e99b-4683-a935-08df50770ffc
-X-MS-Exchange-CrossTenant-AuthSource: PN3P287MB1189.INDP287.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 13:20:41.0044 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 0da69f4d-e180-47b8-9ef2-0eda68c86ebf
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 30WGCanZ4tASuHXyDSllIAAC23odZnyWk4RyczQW9a/gamm5PTQEFPDO5MMLh0WqbkuYqBVrVKOIHGocinIVlZeKuNAQhmZuGq8eCQo5LfI=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PN2P287MB1197
-Received-SPF: pass client-ip=2a01:111:f403:c409::1;
- envelope-from=arkadiusz.grzelka@arivemb.com;
- helo=MA0PR01CU009.outbound.protection.outlook.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-virt-secure-spi-v1-1-7c714084359a@oss.qualcomm.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDQBBE0atIr22IBjTxKuJinCmTzkKlWwdBv
+ HtG3RS8Rf2dDCowarKdFFFMpjGhyDPyXzd+wBKSqXyUVZGGo+jCBr8q2GZhF15v/+zrMMBRes2
+ KQbar2Ha3be1/8MuZoeP4A/2BgMZzAAAA
+X-Change-ID: 20261202-virt-secure-spi-ad89c3b7dfea
+To: qemu-devel@nongnu.org
+Cc: Sumit Garg <sumit.garg@kernel.org>,
+ Jens Wiklander <jens.wiklander@linaro.org>,
+ Peter Maydell <peter.maydell@linaro.org>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, qemu-arm@nongnu.org,
+ Bhaskar Valaboju <bhaskar.valaboju@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Proofpoint-GUID: ZpcAV-6eiw7mMlp0z2n-g6PJxBVbObU-
+X-Proofpoint-ORIG-GUID: ZpcAV-6eiw7mMlp0z2n-g6PJxBVbObU-
+X-Authority-Analysis: v=2.4 cv=F5DC5ahN c=1 sm=1 tr=0 ts=6b101296 cx=c_pps
+ a=SvEPeNj+VMjHSW//kvnxuw==:117 a=rhAvW2LpFdk2y8TNhmGq6w==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=NEAV23lmAAAA:8 a=EUspDBNiAAAA:8 a=YM1gp4wz5HpfFbPPkT0A:9 a=QEXdDO2ut3YA:10
+ a=Kq8ClHjjuc5pcCNDwlU0:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1MCBTYWx0ZWRfX02oaS3oSmtJS
+ E4Jj9CW1HvoIB0cTlvhl99h/x0QEeaOubcD023l7eiO2pBk6WPz5pJIOs4Md8xdjLl64FygQN1A
+ VXx8MwbM58eUGxmCC1ZANnQx5sWHEqautMV5GYoCicpT0S+hdg3sTNasm0YeMdMXeeDQU7nPADz
+ 5BGbHE+5p1V0bnG1CbnLILveAYh4JjH2cipmoskv2TuVXsCoBAZeUdwOYyfbrjApTO701pKlE4z
+ RmMWvRVThXgosMUE9lZux7TYXhvKtWvVZyQwLj3J29/70jdig6nzdaE89xr4BQpKtlgCaxjKFBV
+ 5wUBorjV3dKbsaRH2kQh+sZzg9a4htkBqTbDFb6udL9rg331gcvO5FUlAPE65Ao8bpS3P1Uy9xa
+ /Ma2nax2ljEF0JdGb/o7GFus0hzR8ejyMNSzzSEvAqD8SfJggVtcqzyLUPlpz5Lom5dhTmj92Kf
+ buXqPLTM8TaPiGKdwPQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1MCBTYWx0ZWRfX008WmfvYxlv/
+ lRhHx3gIu+Rxfc+JMXyp/kpfwJip0T9v6ZBgnKJj2eTMr1q6TXHSIuZrkNR3/BhepjFdiq0/xwb
+ 5HM5jvUzjmPla5+GU5Oa107aDwjxYUA=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 suspectscore=0 malwarescore=0 lowpriorityscore=0 impostorscore=0
+ phishscore=0 priorityscore=1501 adultscore=0 clxscore=1011 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020050
+Received-SPF: pass client-ip=205.220.180.131;
+ envelope-from=bhaskar.valaboju@oss.qualcomm.com;
+ helo=mx0b-0031df01.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-Mailman-Approved-At: Wed, 02 Dec 2026 08:35:26 -0500
 X-BeenThere: qemu-devel@nongnu.org
@@ -134,159 +154,317 @@ List-Post: <mailto:qemu-devel@nongnu.org>
 List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
-Reply-to:  Arkadiusz Grzelka <arkadiusz.grzelka@arivemb.com>
-From:  Arkadiusz Grzelka via qemu development <qemu-devel@nongnu.org>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-24.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-23.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Since commit f098c32db487, timer_mod_ns() turns a QEMU_CLOCK_VIRTUAL timer
-armed already expired into CPU work when record/replay is active, so
-that its callback is ordered against CPU work deterministically.
+Secure-World firmware on virt has no flash it can own: the secure
+flash is a CFI pflash bank holding the boot firmware. Firmware such
+as OP-TEE that keeps its data in a SPI NOR flash cannot be tested on
+virt with a real SPI controller and flash model.
 
-timer_get() restores timers from a snapshot through timer_mod_ns() as
-well. A snapshot taken in replay at the exact instruction count where a
-virtual timer is due holds that timer pending and expired, and the log
-at that point expects the CHECKPOINT_CLOCK_VIRTUAL at which it fires.
-On load the timer is converted to CPU work, its callback runs without
-consuming the checkpoint, and nothing is left to consume it: the vCPU
-gets no instruction budget and the replay hangs. Reverse debugging hits
-this whenever reverse-step or reverse-continue loads such a snapshot.
+Add a "secure-spi" machine property (default off) that gives the
+Secure World a PL022 SPI controller with a 32MB Winbond W25Q256 SPI NOR
+flash on chip select 0. The PL022 has no chip select output, so the
+flash CS# is driven by line 0 of a dedicated PL061 GPIO controller.
+Like the secure UART and GPIO, both devices are mapped in the secure
+address space only, and their DT nodes are marked status = "disabled"
+and secure-status = "okay". The flash contents are backed by
+"-drive if=mtd,index=0".
 
-Such a timer is not armed anew; it was pending when the state was saved
-and fired from the timer list in the original run. Add
-timer_restore_ns(), which puts the timer back in the list as it was,
-and use it in timer_get(). Timers armed by device code, including from
-post_load hooks as in the s390x case, still go through timer_mod_ns().
+secure-spi=on requires secure=on. With the default of off, the machine
+is unchanged.
 
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5068
-Fixes: f098c32db487 ("target/s390x: Fix infinite loop during replay")
-Signed-off-by: Arkadiusz Grzelka <arkadiusz.grzelka@arivemb.com>
+Signed-off-by: Bhaskar Valaboju <bhaskar.valaboju@oss.qualcomm.com>
 ---
-Reproduced:
+This adds a SPI controller with a SPI NOR flash to the virt machine,
+for Secure-World firmware, so SPI NOR flash drivers can be developed
+and tested against a real controller and flash model.
 
-aarch64 -M virt -cpu cortex-a57, bare-metal guest with the CNTV timer
-every 1 ms through the GICv2. Snapshot at a timer checkpoint count:
-replay from it killed after 30 s. One instruction later: finishes in 32
-ms.
+Tested on qemu-system-arm with OP-TEE (vexpress-qemu_virt) and
+-machine virt,secure=on,secure-spi=on, using OP-TEE's existing PL022
+and PL061 drivers and its SPI NOR secure storage, under review at
+https://github.com/OP-TEE/optee_os/pull/8318: the flash is probed
+through the PL022 with the PL061 chip select (JEDEC ID ef 40 19,
+SFDP), OP-TEE secure storage on the flash passes xtest, and the
+contents persist across reboots with
+-drive if=mtd,index=0,format=raw,file=flash.img. secure-spi=on without
+secure=on is rejected.
+---
+ docs/system/arm/virt.rst |  11 ++++
+ hw/arm/Kconfig           |   2 +
+ hw/arm/virt.c            | 140 +++++++++++++++++++++++++++++++++++++++++++++++
+ include/hw/arm/virt.h    |   3 +
+ 4 files changed, 156 insertions(+)
 
-Checked after the fix:
-
-- Replay from the same snapshot: exit 0 in 31 ms.
-- gdb: bs and bc across the snapshots work; register state at the
-  breakpoint identical in all 6 runs (before and after, snapshot offset
-  0, 1 and init only).
-- Not tested: s390x (the case f098c32db487 fixed), upstream functional
-  replay tests.
-
- include/qemu/timer.h | 15 +++++++++++++++
- migration/savevm.c   |  2 +-
- util/qemu-timer.c    | 24 ++++++++++++++++++++----
- 3 files changed, 36 insertions(+), 5 deletions(-)
-
-diff --git a/include/qemu/timer.h b/include/qemu/timer.h
-index 9a62ac8cde..2f16865ccc 100644
---- a/include/qemu/timer.h
-+++ b/include/qemu/timer.h
-@@ -652,6 +652,21 @@ static inline void timer_free(QEMUTimer *ts)
-  */
- void timer_mod_ns(QEMUTimer *ts, int64_t expire_time);
+diff --git a/docs/system/arm/virt.rst b/docs/system/arm/virt.rst
+index 5f6dd17978..1f28b37496 100644
+--- a/docs/system/arm/virt.rst
++++ b/docs/system/arm/virt.rst
+@@ -56,6 +56,8 @@ The virt board supports:
+   - A second PL061 GPIO controller, with GPIO lines for triggering
+     a system reset or system poweroff
+   - A secure flash memory
++  - An optional PL022 SPI controller with a SPI NOR flash
++    (see ``secure-spi``)
+   - 16MB of secure RAM
  
-+/**
-+ * timer_restore_ns:
-+ * @ts: the timer
-+ * @expire_time: the expiry time in nanoseconds
-+ *
-+ * Re-arm a timer from saved state to expire at @expire_time.  Unlike
-+ * timer_mod_ns(), a timer that has already expired stays in the timer
-+ * list in record/replay mode, so that it fires at its recorded
-+ * checkpoint.
-+ *
-+ * This function is thread-safe but the timer and its timer list must not be
-+ * freed while this function is running.
-+ */
-+void timer_restore_ns(QEMUTimer *ts, int64_t expire_time);
+ The second NonSecure UART only exists if a backend is configured
+@@ -112,6 +114,15 @@ secure
+   Set ``on``/``off`` to enable/disable emulating a guest CPU which implements the
+   Arm Security Extensions (TrustZone). The default is ``off``.
+ 
++secure-spi
++  Set ``on``/``off`` to enable/disable a Secure-World-only PL022 SPI
++  controller with a 32MB Winbond W25Q256 SPI NOR flash. The PL022 has no
++  chip select output, so a dedicated Secure-World-only PL061 GPIO
++  controller drives the flash chip select on its line 0. The flash
++  contents are backed by ``-drive if=mtd,index=0``; without it the flash
++  starts erased and its contents are lost at exit. Requires ``secure=on``.
++  The default is ``off``.
 +
- /**
-  * timer_mod_anticipate_ns:
-  * @ts: the timer
-diff --git a/migration/savevm.c b/migration/savevm.c
-index fe94ba96e4..13a4898b28 100644
---- a/migration/savevm.c
-+++ b/migration/savevm.c
-@@ -199,7 +199,7 @@ void timer_get(QEMUFile *f, QEMUTimer *ts)
- 
-     expire_time = qemu_get_be64(f);
-     if (expire_time != -1) {
--        timer_mod_ns(ts, expire_time);
-+        timer_restore_ns(ts, expire_time);
-     } else {
-         timer_del(ts);
+ virtualization
+   Set ``on``/``off`` to enable/disable emulating a guest CPU which implements the
+   Arm Virtualization Extensions. The default is ``off``.
+diff --git a/hw/arm/Kconfig b/hw/arm/Kconfig
+index e9f796f718..4f4bfdaf42 100644
+--- a/hw/arm/Kconfig
++++ b/hw/arm/Kconfig
+@@ -21,6 +21,8 @@ config ARM_VIRT
+     select PL011 # UART
+     select PL031 # RTC
+     select PL061 # GPIO
++    select PL022 # SPI
++    select SSI_M25P80
+     select GPIO_PWR
+     select PLATFORM_BUS
+     select SMBIOS
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index 0b11f7e328..204726c06a 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -62,6 +62,10 @@
+ #include "hw/core/sysbus-fdt.h"
+ #include "hw/core/platform-bus.h"
+ #include "hw/core/qdev-properties.h"
++#include "hw/core/qdev-properties-system.h"
++#include "hw/ssi/ssi.h"
++#include "system/blockdev.h"
++#include "system/block-backend.h"
+ #include "hw/arm/fdt.h"
+ #include "hw/intc/arm_gic.h"
+ #include "hw/intc/arm_gicv3_common.h"
+@@ -210,6 +214,8 @@ static const MemMapEntry base_memmap[] = {
+     [VIRT_PVTIME] =             { 0x090a0000, 0x00010000 },
+     [VIRT_SECURE_GPIO] =        { 0x090b0000, 0x00001000 },
+     [VIRT_ACPI_PCIHP] =         { 0x090c0000, ACPI_PCIHP_SIZE },
++    [VIRT_SECURE_SPI] =         { 0x090d0000, 0x00001000 },
++    [VIRT_SECURE_SPI_GPIO] =    { 0x090e0000, 0x00001000 },
+     [VIRT_MMIO] =               { 0x0a000000, 0x00000200 },
+     /* ...repeating for a total of NUM_VIRTIO_TRANSPORTS, each of that size */
+     [VIRT_PLATFORM_BUS] =       { 0x0c000000, 0x02000000 },
+@@ -267,6 +273,8 @@ static const int a15irqmap[] = {
+     [VIRT_UART1] = 8,
+     [VIRT_ACPI_GED] = 9,
+     [VIRT_GWDT_WS0] = 10,
++    [VIRT_SECURE_SPI] = 11,
++    [VIRT_SECURE_SPI_GPIO] = 12,
+     [VIRT_MMIO] = 16, /* ...to 16 + NUM_VIRTIO_TRANSPORTS - 1 */
+     [VIRT_GIC_V2M] = 48, /* ...to 48 + NUM_GICV2M_SPIS - 1 */
+     [VIRT_SMMU] = 74,    /* ...to 74 + NUM_SMMU_IRQS - 1 */
+@@ -1718,6 +1726,109 @@ static void create_gpio_devices(const VirtMachineState *vms, int gpio,
      }
-diff --git a/util/qemu-timer.c b/util/qemu-timer.c
-index d93a020064..e4e32caff9 100644
---- a/util/qemu-timer.c
-+++ b/util/qemu-timer.c
-@@ -396,7 +396,8 @@ static void timer_fire(CPUState *cpu, run_on_cpu_data data)
  }
  
- static bool timer_mod_ns_locked(QEMUTimerList *timer_list,
--                                QEMUTimer *ts, int64_t expire_time)
-+                                QEMUTimer *ts, int64_t expire_time,
-+                                bool restore)
- {
-     QEMUTimer **pt, *t;
- 
-@@ -413,7 +414,7 @@ static bool timer_mod_ns_locked(QEMUTimerList *timer_list,
-      *
-      * Convert such timers to CPU work in order to avoid it.
-      */
--    if (replay_mode != REPLAY_MODE_NONE &&
-+    if (!restore && replay_mode != REPLAY_MODE_NONE &&
-         timer_list->clock->type == QEMU_CLOCK_VIRTUAL &&
-         !(ts->attributes & QEMU_TIMER_ATTR_EXTERNAL) &&
-         expire_time <= qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL)) {
-@@ -464,7 +465,22 @@ void timer_mod_ns(QEMUTimer *ts, int64_t expire_time)
- 
-     qemu_mutex_lock(&timer_list->active_timers_lock);
-     timer_del_locked(timer_list, ts);
--    rearm = timer_mod_ns_locked(timer_list, ts, expire_time);
-+    rearm = timer_mod_ns_locked(timer_list, ts, expire_time, false);
-+    qemu_mutex_unlock(&timer_list->active_timers_lock);
++/* Line of the secure SPI PL061 that drives the flash CS# */
++#define SECURE_SPI_GPIO_CS 0
 +
-+    if (rearm) {
-+        timerlist_rearm(timer_list);
++/*
++ * Secure-World-only PL022 SPI controller with a SPI NOR flash, for
++ * firmware such as OP-TEE that keeps its data in flash. The PL022 has
++ * no chip select output, so the flash CS# is driven by a dedicated PL061
++ * GPIO controller. The flash contents come from "-drive if=mtd,index=0".
++ */
++static void create_secure_spi(const VirtMachineState *vms, MemoryRegion *mem)
++{
++    hwaddr base = vms->memmap[VIRT_SECURE_SPI].base;
++    hwaddr size = vms->memmap[VIRT_SECURE_SPI].size;
++    hwaddr gpio_base = vms->memmap[VIRT_SECURE_SPI_GPIO].base;
++    hwaddr gpio_size = vms->memmap[VIRT_SECURE_SPI_GPIO].size;
++    int irq = vms->irqmap[VIRT_SECURE_SPI];
++    int gpio_irq = vms->irqmap[VIRT_SECURE_SPI_GPIO];
++    const char gpio_compat[] = "arm,pl061\0arm,primecell";
++    const char spi_compat[] = "arm,pl022\0arm,primecell";
++    const char spi_clocknames[] = "sspclk\0apb_pclk";
++    MachineState *ms = MACHINE(vms);
++    DeviceState *pl022, *pl061, *flash;
++    DriveInfo *dinfo;
++    SysBusDevice *s;
++    SSIBus *bus;
++    uint32_t gpio_phandle;
++    char *gpio_node, *spi_node, *flash_node;
++
++    pl061 = qdev_new("pl061");
++    /* Keep CS# deasserted until the guest drives it */
++    qdev_prop_set_uint8(pl061, "pullups", BIT(SECURE_SPI_GPIO_CS));
++    qdev_prop_set_uint8(pl061, "pulldowns", 0xff & ~BIT(SECURE_SPI_GPIO_CS));
++    s = SYS_BUS_DEVICE(pl061);
++    sysbus_realize_and_unref(s, &error_fatal);
++    memory_region_add_subregion(mem, gpio_base, sysbus_mmio_get_region(s, 0));
++    sysbus_connect_irq(s, 0, qdev_get_gpio_in(vms->gic, gpio_irq));
++
++    pl022 = qdev_new("pl022");
++    s = SYS_BUS_DEVICE(pl022);
++    sysbus_realize_and_unref(s, &error_fatal);
++    memory_region_add_subregion(mem, base, sysbus_mmio_get_region(s, 0));
++    sysbus_connect_irq(s, 0, qdev_get_gpio_in(vms->gic, irq));
++    bus = (SSIBus *)qdev_get_child_bus(pl022, "ssi");
++
++    flash = qdev_new("w25q256");
++    dinfo = drive_get(IF_MTD, 0, 0);
++    if (dinfo) {
++        qdev_prop_set_drive_err(flash, "drive", blk_by_legacy_dinfo(dinfo),
++                                &error_fatal);
 +    }
++    ssi_realize_and_unref(flash, bus, &error_fatal);
++    qdev_connect_gpio_out(pl061, SECURE_SPI_GPIO_CS,
++                          qdev_get_gpio_in_named(flash, SSI_GPIO_CS, 0));
++
++    gpio_phandle = qemu_fdt_alloc_phandle(ms->fdt);
++    gpio_node = g_strdup_printf("/pl061@%" PRIx64, gpio_base);
++    qemu_fdt_add_subnode(ms->fdt, gpio_node);
++    qemu_fdt_setprop_sized_cells(ms->fdt, gpio_node, "reg",
++                                 2, gpio_base, 2, gpio_size);
++    qemu_fdt_setprop(ms->fdt, gpio_node, "compatible",
++                     gpio_compat, sizeof(gpio_compat));
++    qemu_fdt_setprop_cell(ms->fdt, gpio_node, "#gpio-cells", 2);
++    qemu_fdt_setprop(ms->fdt, gpio_node, "gpio-controller", NULL, 0);
++    qemu_fdt_setprop_cells(ms->fdt, gpio_node, "interrupts",
++                           gic_fdt_irq_type_spi(vms), gpio_irq,
++                           GIC_FDT_IRQ_FLAGS_LEVEL_HI);
++    qemu_fdt_setprop_cell(ms->fdt, gpio_node, "clocks", vms->clock_phandle);
++    qemu_fdt_setprop_string(ms->fdt, gpio_node, "clock-names", "apb_pclk");
++    qemu_fdt_setprop_cell(ms->fdt, gpio_node, "phandle", gpio_phandle);
++    qemu_fdt_setprop_string(ms->fdt, gpio_node, "status", "disabled");
++    qemu_fdt_setprop_string(ms->fdt, gpio_node, "secure-status", "okay");
++
++    spi_node = g_strdup_printf("/spi@%" PRIx64, base);
++    qemu_fdt_add_subnode(ms->fdt, spi_node);
++    qemu_fdt_setprop_sized_cells(ms->fdt, spi_node, "reg", 2, base, 2, size);
++    qemu_fdt_setprop(ms->fdt, spi_node, "compatible",
++                     spi_compat, sizeof(spi_compat));
++    qemu_fdt_setprop_cells(ms->fdt, spi_node, "interrupts",
++                           gic_fdt_irq_type_spi(vms), irq,
++                           GIC_FDT_IRQ_FLAGS_LEVEL_HI);
++    qemu_fdt_setprop_cells(ms->fdt, spi_node, "clocks",
++                           vms->clock_phandle, vms->clock_phandle);
++    qemu_fdt_setprop(ms->fdt, spi_node, "clock-names",
++                     spi_clocknames, sizeof(spi_clocknames));
++    qemu_fdt_setprop_cell(ms->fdt, spi_node, "#address-cells", 1);
++    qemu_fdt_setprop_cell(ms->fdt, spi_node, "#size-cells", 0);
++    /* CS# is active low */
++    qemu_fdt_setprop_cells(ms->fdt, spi_node, "cs-gpios",
++                           gpio_phandle, SECURE_SPI_GPIO_CS, 1);
++    qemu_fdt_setprop_string(ms->fdt, spi_node, "status", "disabled");
++    qemu_fdt_setprop_string(ms->fdt, spi_node, "secure-status", "okay");
++
++    flash_node = g_strdup_printf("%s/flash@0", spi_node);
++    qemu_fdt_add_subnode(ms->fdt, flash_node);
++    qemu_fdt_setprop_string(ms->fdt, flash_node, "compatible", "jedec,spi-nor");
++    qemu_fdt_setprop_cell(ms->fdt, flash_node, "reg", 0);
++    qemu_fdt_setprop_cell(ms->fdt, flash_node, "spi-max-frequency", 12000000);
++
++    g_free(flash_node);
++    g_free(spi_node);
++    g_free(gpio_node);
 +}
 +
-+void timer_restore_ns(QEMUTimer *ts, int64_t expire_time)
-+{
-+    QEMUTimerList *timer_list = ts->timer_list;
-+    bool rearm;
-+
-+    qemu_mutex_lock(&timer_list->active_timers_lock);
-+    timer_del_locked(timer_list, ts);
-+    rearm = timer_mod_ns_locked(timer_list, ts, expire_time, true);
-     qemu_mutex_unlock(&timer_list->active_timers_lock);
+ static void create_virtio_devices(const VirtMachineState *vms)
+ {
+     int i;
+@@ -3235,6 +3346,14 @@ static void machvirt_init(MachineState *machine)
+         create_gpio_devices(vms, VIRT_SECURE_GPIO, secure_sysmem);
+     }
  
-     if (rearm) {
-@@ -485,7 +501,7 @@ void timer_mod_anticipate_ns(QEMUTimer *ts, int64_t expire_time)
-             if (ts->expire_time != -1) {
-                 timer_del_locked(timer_list, ts);
-             }
--            rearm = timer_mod_ns_locked(timer_list, ts, expire_time);
-+            rearm = timer_mod_ns_locked(timer_list, ts, expire_time, false);
-         } else {
-             rearm = false;
-         }
++    if (vms->secure_spi) {
++        if (!vms->secure) {
++            error_report("mach-virt: secure-spi=on requires secure=on");
++            exit(1);
++        }
++        create_secure_spi(vms, secure_sysmem);
++    }
++
+      /* connect powerdown request */
+      vms->powerdown_notifier.notify = virt_powerdown_req;
+      qemu_register_powerdown_notifier(&vms->powerdown_notifier);
+@@ -3289,6 +3408,20 @@ static void virt_set_secure(Object *obj, bool value, Error **errp)
+     vms->secure = value;
+ }
+ 
++static bool virt_get_secure_spi(Object *obj, Error **errp)
++{
++    VirtMachineState *vms = VIRT_MACHINE(obj);
++
++    return vms->secure_spi;
++}
++
++static void virt_set_secure_spi(Object *obj, bool value, Error **errp)
++{
++    VirtMachineState *vms = VIRT_MACHINE(obj);
++
++    vms->secure_spi = value;
++}
++
+ static bool virt_get_virt(Object *obj, Error **errp)
+ {
+     VirtMachineState *vms = VIRT_MACHINE(obj);
+@@ -4228,6 +4361,13 @@ static void virt_machine_class_init(ObjectClass *oc, const void *data)
+                                                 "Set on/off to enable/disable the ARM "
+                                                 "Security Extensions (TrustZone)");
+ 
++    object_class_property_add_bool(oc, "secure-spi", virt_get_secure_spi,
++                                   virt_set_secure_spi);
++    object_class_property_set_description(oc, "secure-spi",
++                                          "Set on/off to add a Secure-World-only "
++                                          "PL022 SPI controller with a SPI NOR "
++                                          "flash (requires secure=on)");
++
+     object_class_property_add_bool(oc, "virtualization", virt_get_virt,
+                                    virt_set_virt);
+     object_class_property_set_description(oc, "virtualization",
+diff --git a/include/hw/arm/virt.h b/include/hw/arm/virt.h
+index 22e66d1a11..94cf7c44c8 100644
+--- a/include/hw/arm/virt.h
++++ b/include/hw/arm/virt.h
+@@ -100,6 +100,8 @@ enum {
+     VIRT_GWDT_WS0,
+     VIRT_GWDT_REFRESH,
+     VIRT_GWDT_CONTROL,
++    VIRT_SECURE_SPI,
++    VIRT_SECURE_SPI_GPIO,
+     VIRT_LOWMEMMAP_LAST,
+ };
+ 
+@@ -166,6 +168,7 @@ struct VirtMachineState {
+     FWCfgState *fw_cfg;
+     PFlashCFI01 *flash[2];
+     bool secure;
++    bool secure_spi;
+     bool highmem;
+     bool highmem_compact;
+     bool highmem_cxl;
 
+---
 base-commit: 3c061218fcf37a98c944ecb88cff56f94f5c0a43
--- 
-2.43.0
+change-id: 20261202-virt-secure-spi-ad89c3b7dfea
 
+Best regards,
+--  
+Bhaskar Valaboju <bhaskar.valaboju@oss.qualcomm.com>
 
 
