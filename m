@@ -1,107 +1,107 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BC13606A31A
-	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 15:19:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A563F606A31A
+	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 15:21:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NHl7PZbj;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Hyz8VnCO
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Y+APOREz;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=hRPgqEsp
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYm6w-0003ib-NA; Wed, 02 Dec 2026 10:19:10 -0500
+	id 1xYm8j-00047v-EJ; Wed, 02 Dec 2026 10:21:02 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <thuth@redhat.com>) id 1xYm6r-0003iE-VS
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 10:19:06 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ (Exim 4.90_1) (envelope-from <thuth@redhat.com>) id 1xYm87-0003zF-4D
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 10:20:30 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <thuth@redhat.com>) id 1xYm6q-000795-DT
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 10:19:05 -0500
+ (Exim 4.90_1) (envelope-from <thuth@redhat.com>) id 1xYm83-0002WQ-Ca
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 10:20:22 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796224744;
+ s=mimecast20190719; t=1796224819;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
- bh=4Lp5Qu1Yv2f+YUqmcXz2oBnwmdDfc2C0/W+zh9Dexgs=;
- b=NHl7PZbjHLWO9TfdfogxZ5xchi01OEAxorQq7jtluYMJ1/9ReHlSLA29JhStWPX7B7LpUp
- bG9nTn1q80m1SGsJIaCT15gOVyfOg6rNjSWl92CK++pvUyaxYqqjSq4wY0Z5tRtSyKXBfX
- zo51a/4y1yDdo++4T2eOKTdyNJtezMc=
-Received: from mail-ej1-f70.google.com (mail-ej1-f70.google.com
- [209.85.218.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=F67NZgMwDssm7kE6plXILXF5Vm0v8fV8L7BwRGB1Co4=;
+ b=Y+APOREz0Z6GbHUaVToLqQhPmQZYHY7xGXL6QTJ75BdIx0we1xeEwZR76xlJsqN8GTqM4J
+ 0X6wNeXnroSbBGwhPqxURB6Tl4T4Jcabq8WuiNn51SXWylEGZmIghAJ7AyyUFBQMzBEYff
+ 9H6cRWVfyR1qJ46Rcci2fy0HC8KduBQ=
+Received: from mail-ed1-f69.google.com (mail-ed1-f69.google.com
+ [209.85.208.69]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-653-hexrOo9gPjGjHQ42yoJmKg-1; Wed, 2 Dec 2026 15:18:59 +0000
-X-MC-Unique: hexrOo9gPjGjHQ42yoJmKg-1
-X-Mimecast-MFC-AGG-ID: hexrOo9gPjGjHQ42yoJmKg_1796224738
-Received: by mail-ej1-f70.google.com with SMTP id
- a640c23a62f3a-c50e035a2d5so1215683366b.3
- for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 07:18:59 -0800 (PST)
+ us-mta-370-eL3LpTwZOGOZLVOZ8APl-g-1; Wed, 2 Dec 2026 15:20:15 +0000
+X-MC-Unique: eL3LpTwZOGOZLVOZ8APl-g-1
+X-Mimecast-MFC-AGG-ID: eL3LpTwZOGOZLVOZ8APl-g_1796224814
+Received: by mail-ed1-f69.google.com with SMTP id
+ 4fb4d7f45d1cf-6b897016acbso1074199a12.3
+ for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 07:20:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1796224738; x=1796829538; darn=nongnu.org;
+ d=redhat.com; s=google; t=1796224814; x=1796829614; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
  :content-language:references:cc:to:subject:user-agent:mime-version
  :date:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=4Lp5Qu1Yv2f+YUqmcXz2oBnwmdDfc2C0/W+zh9Dexgs=;
- b=Hyz8VnCOELTpjjgHub0bGfMBtMalYEKNZthFvGzEjcPllTJhzejpw0VREkR1iCPGCZ
- kPzKlWOobriNwebvY1T2peJZnfE4Hzdpq0nwuNEa0XrneJGEDnXuuCjB9k43xSoUjIVZ
- 5W6hg2l+31zvuEX4jaM4B0vMnMHt6b8qNO/L5LN0L+PW2jc2CR5ffuqS6YEZT7odbD4f
- 5aGhwX5n4v0vDSZ9C6w4DvcQlkooVRMSkVqnCD1AlsLNL+yyORN+1txlTCw9ZUgSHF8a
- Pk3zY8oJj/lHBzQDnrjlwrPLzf+/uvY540bVf1jbIP5n3K0ZoufEhsdtgjCm6wf72XwT
- VlwQ==
+ :content-type; bh=F67NZgMwDssm7kE6plXILXF5Vm0v8fV8L7BwRGB1Co4=;
+ b=hRPgqEspfM9dpXk2xBFJ1XSbZgNOyLC8Ns2Q4N0y0n0N0msErK9Is8Uz0seX1kEw9R
+ Y6PsMx7hlOP4XooFvQNxhz5bSOFstddCW4XYPaYw8YrlG5+/hL44+WKV0I7PjKql4yU4
+ ApYcFZo9S5CKeRxfQ+2qTKsuAYhQASDDmqDYH/y62k6bEv8qGXd57bDTzs4mMEMLQY/z
+ jwBTq5TuaYr3pN8a2IG2LN3aHEbsFFtVbF3tmjqOzfybogm6DlM/5LgQ9OkJhapJwG9n
+ If9lDfP/1HHFupNPlfzO3lpTsVUfuhLHfdDo3dM731SX64/rwGCSEmKZNYQ6v/IRxT3/
+ 3nqg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796224738; x=1796829538;
+ d=1e100.net; s=20260707; t=1796224814; x=1796829614;
  h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
  :content-language:references:cc:to:subject:user-agent:mime-version
  :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=4Lp5Qu1Yv2f+YUqmcXz2oBnwmdDfc2C0/W+zh9Dexgs=;
- b=h5o51hVChmp7uiRyinu54UjsCN4FgX41lXiUnwazxuZfiVWS8u+ABBAWck0O42Hj2h
- lqVN1UqwRDcNbYJlNQCbYcdYrYcDcj0eIEm0eduQZ91kQdXJU2WITuK3PGDQYkIoLrtt
- rttabjb5lUwEB0/hgyzfxEK4Zxb/OOovMjH4zu0upGFM+HFnOfq4YeTDjrAKFFApjMwq
- l8rLvsOYiti8VJr2kGKASnxx+AhtCN+Nbv6Ug1iOzl8ZeiEeFP90juobwDLOeWdoAsWh
- yWOUcAIYq32SqbnibaGZdGvUgs2qzu1LTFzO13RSVIb1MS+9gEp8Tki6CLWnFG7vJmIL
- 9B+A==
-X-Gm-Message-State: APuU4Z8pZvjHYqUCVNUSW0Yz8HA6VZGkj/+q9HVPaLgkIBmRXPh3daFL
- tcC1Gi9LAZn3yIDsTViQDRa2rsEILGfvIqScEaczpsjRvSKB80FcpooydllrJfu73l0NOKr2V4I
- QvheVwn5HpMDegj+KhODmetV089tFxNspMnUhR7DWz2up5ksBZ7Hj8KUcHHFLriCKPoAEJUEfaC
- gP3xPlLwaXlX7tLFVKhjrjFII/kW2XnIBoRsZwiRk=
-X-Gm-Gg: AZFdTZdiSwo/qUr1Zyhw8hNG2fVSdm5ZiMSXo59i0djxawJlb/tLogGOLGvy23JLTPR
- Eb7SjBjDrItniZhxElNlE5ii8tJwV8J++edezst+3DczS1y5Wpe9H3yV4uYAUBFhhECy0GI0glT
- AGt2TGjxF3ZQIKmno1Y3VKCbdz+S6QAe7qbdE6IrPEOEqbUwXCxnpOnyAMzeg/lRZW7HOntX2Fg
- KDAUP88qOL9FQrzC0y3ll47jA8loh1k9+XGNJxu5XlheEgeClCntpTYY7P8ONzMFV5ytNSW9hsZ
- DBpPkQ1t0Kd0RdkbMOwGwUcaVYv8E+Zj5OgP59HblgVWE/p1VxyLGrlgmjPzVI2vGfZ5NbofK37
- GhrrvVJpyrW7wBuRGc34CQv7De39kj2ndlelG64IBtw+/CHRe1DKXA9HB4nIkrpzFez0xkg3LQw
- rW84fecVl4cHIK
-X-Received: by 2002:a17:907:96a0:b0:c51:3cf8:7d07 with SMTP id
- a640c23a62f3a-c513cf87f18mr3071017066b.29.1796224738122; 
- Wed, 02 Dec 2026 07:18:58 -0800 (PST)
-X-Received: by 2002:a17:907:96a0:b0:c51:3cf8:7d07 with SMTP id
- a640c23a62f3a-c513cf87f18mr3071013266b.29.1796224737612; 
- Wed, 02 Dec 2026 07:18:57 -0800 (PST)
+ bh=F67NZgMwDssm7kE6plXILXF5Vm0v8fV8L7BwRGB1Co4=;
+ b=dYagYx22Pzu9WzOLuRwM26Kw23sTLPZLjdkJFddMwvhIM9XDLnjzFf9D2PZbWe5fSa
+ +jzzMLwU5yciADplKD+tiTmBf/xP89dDTFte8g7UXFXVRotql2gGiigJQCTQgsoCfgZ0
+ FYGJxUoRN9UMWyaP9vs2cGeb18fn2o3OCTZHv2FORDKgTvS/kXwV1AZaEalTiVkAZEpZ
+ TK8x6BK+5mC7L2wikgdO/9jD3KQnVmYifKX2DY/yCbLTLcbpNbxO5OR96GKP7ujH/M5M
+ xbF+B3mxsW9orxBAwWD8Vbx7lz6uOC8BOXeHng+HYCOOnu4l+pHSs2cNdN7TmRZm0Vp6
+ zD4A==
+X-Gm-Message-State: APuU4Z+vMTAFacEPxNfPGT+9AtWKp58AtGFN2Zheh5ygPp7+zMVM3OHP
+ 7nj+pyhmxC6XS7/eeptVJrQiIEtaFaY0y6++1DTKSKEIkFB7khvb9tqLtz3PaKlRfwl6ldcatl6
+ Nz7qgGMZOShSRB/abIwP7+kiAN1YVUB/0kcXdMhAO8JH1B3bm8RsBqwWiyJhUtRs9nmQRWGL8wB
+ DxU/o8qDcR0NEOgEWO+FhIkztEBdS6HPSVNcZRvFw=
+X-Gm-Gg: AZFdTZdiYv9HS5ryKscKH0As1N8isTf8VS3KYmfPDkHYNieIRQQxIaG1pyvyp/i1j4i
+ vf5MCLOoA0gRNSwCc0sGn/Xa9ihsV7WUwl+10OLRqvKNu0ulYkbjwwJ6fTWeUfdLdOxveAzLSOs
+ v4gLHeIubNJs4cAIGbBwpNCkTC83HtAMtHVCKJqpppPFlLX1zO3ZktUwc5M1GicqEei5pTTeh1h
+ 4Ami0ADGnbMQDNcwM0lldv3WVJab7SUFEu7Q0pzmSV9AZ7Kv5424shMmGChe6NqTcnSV4h5LZHi
+ 0Zi16GAizEeDTjdpQTyw9tBflU6c6qfRbLXJt4UyeoFWt8OtNNSiW7C212Xt5cRzkohGbvNjp/N
+ Kvu5E6WbNrbSPcoEkWsu1/IueZEWzp42LBgJEpuKSHmzaDlCwET0mYt+/5PJqsk+LTW1pN3hTst
+ gJY5NLfm4k+Dii
+X-Received: by 2002:a05:6402:5cd:b0:6b8:7ede:72c4 with SMTP id
+ 4fb4d7f45d1cf-6bbc9cf2656mr9606926a12.33.1796224813755; 
+ Wed, 02 Dec 2026 07:20:13 -0800 (PST)
+X-Received: by 2002:a05:6402:5cd:b0:6b8:7ede:72c4 with SMTP id
+ 4fb4d7f45d1cf-6bbc9cf2656mr9606899a12.33.1796224813261; 
+ Wed, 02 Dec 2026 07:20:13 -0800 (PST)
 Received: from ?IPV6:2a01:599:11e:5427:2e1f:a7c2:40b2:f25f?
  ([2a01:599:11e:5427:2e1f:a7c2:40b2:f25f])
  by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c513ae6841asm1369676666b.24.2026.12.02.07.18.55
+ 4fb4d7f45d1cf-6bb07844211sm10360014a12.6.2026.12.02.07.20.11
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 02 Dec 2026 07:18:56 -0800 (PST)
-Message-ID: <07fc01e8-09c9-401c-a022-b4f7e1177592@redhat.com>
-Date: Wed, 2 Dec 2026 16:18:55 +0100
+ Wed, 02 Dec 2026 07:20:12 -0800 (PST)
+Message-ID: <4b9642f4-df88-4675-be1f-9d55ae5f480d@redhat.com>
+Date: Wed, 2 Dec 2026 16:20:10 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 04/12] hw/s390x/ccw: Remove deprecated s390-ccw-virtio-5.1
+Subject: Re: [PATCH 05/12] hw/s390x/ccw: Remove deprecated s390-ccw-virtio-5.2
  machine
-To: qemu-devel@nongnu.org, Eric Farman <farman@linux.ibm.com>,
- =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- Cornelia Huck <cohuck@redhat.com>, Matthew Rosato <mjrosato@linux.ibm.com>
+To: qemu-devel@nongnu.org, =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?=
+ <philmd@oss.qualcomm.com>, Eric Farman <farman@linux.ibm.com>,
+ Matthew Rosato <mjrosato@linux.ibm.com>, Cornelia Huck <cohuck@redhat.com>
 Cc: Richard Henderson <richard.henderson@linaro.org>,
  Jason Herne <jjherne@linux.ibm.com>,
  Christian Borntraeger <borntraeger@linux.ibm.com>,
  Halil Pasic <pasic@linux.ibm.com>, qemu-s390x@nongnu.org,
  Ilya Leoshkevich <iii@linux.ibm.com>
 References: <20251017133002.61410-1-philmd@linaro.org>
- <20251017133002.61410-5-philmd@linaro.org>
+ <20251017133002.61410-6-philmd@linaro.org>
 Content-Language: en-US
 From: Thomas Huth <thuth@redhat.com>
 Autocrypt: addr=thuth@redhat.com; keydata=
@@ -146,17 +146,17 @@ Autocrypt: addr=thuth@redhat.com; keydata=
  oiT+z+/E59qj/EKfyce3sbC9XLjXv3mHMrq1tKX4G7IJGnS989E/fg6crv6NHae9Ckm7+lSs
  IQu4bBP2GxiRQ+NV3iV/KU3ebMRzqIC//DCOxzQNFNJAKldPe/bKZMCxEqtVoRkuJtNdp/5a
  yXFZ6TfE1hGKrDBYAm4vrnZ4CXFSBDllL59cFFOJCkn4Xboj/aVxxJxF30bn
-In-Reply-To: <20251017133002.61410-5-philmd@linaro.org>
+In-Reply-To: <20251017133002.61410-6-philmd@linaro.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=thuth@redhat.com;
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=thuth@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
 X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
  SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -189,31 +189,33 @@ Am 17.10.25 um 15:29 schrieb Philippe Mathieu-Daudé:
 >   1 file changed, 12 deletions(-)
 > 
 > diff --git a/hw/s390x/s390-virtio-ccw.c b/hw/s390x/s390-virtio-ccw.c
-> index e1868eb7cc8..7be998168e8 100644
+> index 7be998168e8..103b0c4d73f 100644
 > --- a/hw/s390x/s390-virtio-ccw.c
 > +++ b/hw/s390x/s390-virtio-ccw.c
-> @@ -1121,18 +1121,6 @@ static void ccw_machine_5_2_class_options(MachineClass *mc)
+> @@ -1109,18 +1109,6 @@ static void ccw_machine_6_0_class_options(MachineClass *mc)
 >   }
->   DEFINE_CCW_MACHINE(5, 2);
+>   DEFINE_CCW_MACHINE(6, 0);
 >   
-> -static void ccw_machine_5_1_instance_options(MachineState *machine)
+> -static void ccw_machine_5_2_instance_options(MachineState *machine)
 > -{
-> -    ccw_machine_5_2_instance_options(machine);
+> -    ccw_machine_6_0_instance_options(machine);
 > -}
 > -
-> -static void ccw_machine_5_1_class_options(MachineClass *mc)
+> -static void ccw_machine_5_2_class_options(MachineClass *mc)
 > -{
-> -    ccw_machine_5_2_class_options(mc);
-> -    compat_props_add(mc->compat_props, hw_compat_5_1, hw_compat_5_1_len);
+> -    ccw_machine_6_0_class_options(mc);
+> -    compat_props_add(mc->compat_props, hw_compat_5_2, hw_compat_5_2_len);
 > -}
-> -DEFINE_CCW_MACHINE(5, 1);
+> -DEFINE_CCW_MACHINE(5, 2);
 > -
 >   static void ccw_machine_register_types(void)
 >   {
 >       type_register_static(&ccw_machine_info);
 
+
 I think this could now be included (for QEMU 12.0), and patch looks fine to 
 me, thus:
 
 Reviewed-by: Thomas Huth <thuth@redhat.com>
+
 
