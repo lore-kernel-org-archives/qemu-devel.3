@@ -1,80 +1,97 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A7DD606A32D
-	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 17:53:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84D67606A32C
+	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 18:13:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UMqjylBi
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=HT2s+TIe
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYoWF-0001Ui-Ei; Wed, 02 Dec 2026 12:53:27 -0500
+	id 1xYopQ-0003Se-Sp; Wed, 02 Dec 2026 13:13:16 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xYoW7-0001Tm-0W
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 12:53:21 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xYoW3-0005d6-RO
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 12:53:18 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796233995;
- h=from:from:reply-to:reply-to:subject:subject:date:date:
- message-id:message-id:to:to:cc:cc:mime-version:mime-version:
- content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=JHmOXE6JuQQFAEj8d9dM1LyxwB+fbfxwMd7jb6VmMaA=;
- b=UMqjylBiwtm0CJTNWVXpV7hKN3Gu+PUTilp8v7Hr08kizZsBPqlw3rsgiYkB3xX/bxM8Zs
- ZNg3rqdrhbfOGY99gnZDlJXI4LwCnTi0dJ3X+P9iAOIaJDKRgTgklYfEe/ugcOi/qj+ny9
- fIGTRztbHP2CAOkq6ht0IQnMo1qBTHw=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-92-79TkhfnvPyG5IVu0Vuv0VA-1; Wed,
- 2 Dec 2026 17:53:09 +0000
-X-MC-Unique: 79TkhfnvPyG5IVu0Vuv0VA-1
-X-Mimecast-MFC-AGG-ID: 79TkhfnvPyG5IVu0Vuv0VA_1796233988
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 9CFEF1865552; Wed,  2 Dec 2026 17:53:07 +0000 (UTC)
-Received: from redhat.com (headnet04.pony-001.prod.iad2.dc.redhat.com
- [10.2.32.116])
- by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 569111801A6D; Wed,  2 Dec 2026 17:53:05 +0000 (UTC)
-Date: Wed, 2 Dec 2026 17:53:02 +0000
-From: Daniel =?utf-8?B?UC4gQmVycmFuZ8Op?= <berrange@redhat.com>
-To: Christian Schoenebeck <qemu_oss@crudebyte.com>
-Cc: qemu-devel@nongnu.org, Peter Maydell <peter.maydell@linaro.org>,
- Richard Henderson <richard.henderson@linaro.org>,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Greg Kurz <groug@kaod.org>
-Subject: Re: [RFC] docs/code-provenance: Use of AI-generated content
-Message-ID: <axBa_sfgClUb4B6Q@redhat.com>
-References: <3792703.R56niFO833@weasel>
+ (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
+ id 1xYopD-0003RY-Ln
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 13:13:07 -0500
+Received: from mail-pj1-x102a.google.com ([2607:f8b0:4864:20::102a])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
+ id 1xYopB-0001Bo-Ao
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 13:13:02 -0500
+Received: by mail-pj1-x102a.google.com with SMTP id
+ 98e67ed59e1d1-3b402824d07so8501362a91.1
+ for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 10:13:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1796235180; x=1796839980; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=f6/0vOr/MIoOhux29wwTKdHxTStwpK1WCd+gnvuY7gU=;
+ b=HT2s+TIeLe2wT7qJc6vWKypK0gg2GKLRHD0bbz0UhGh6Uyg4yRXsKUu6RkpNVj+UDc
+ 6v3UgNE+gMvgz/iNSTtW4F+Ld7ztQcNaM8rvIOIwOCLmG2wwpV3g2Tjg2aMKCgrliwDz
+ R9lOvCrMUHIQ2mA7KowB2YQtj8wRyjkI2q8juejQVPmotNJay6b/tC0I8rjrHahjbcNE
+ nHu8wX62V/HS2GrTBjY4t6ziOsG6LWDOTmvm6EBo7tEI06Uf1WPbVFhzgdpSsi+2+jB7
+ beeMEQKB9o294F/MJLvOzItkmvrQqt83WaSvUUq7nPk7TR/TJg7b6/vttoJBWG93Vfuo
+ 1s7A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796235180; x=1796839980;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=f6/0vOr/MIoOhux29wwTKdHxTStwpK1WCd+gnvuY7gU=;
+ b=nrRRMl3kUlok4pj/zgHldktHqq5DE8W/asQosTVvOhcnn5Q8LxRWhhGKiCtDKstOAg
+ WM8VQeY5k4lgm6duDpQEhJo2THfpFYb8sqG0dLhHDwg6vpZdwAV0DfC2co6tI3ZSNHVO
+ A47gfCxBS+mpffC1kdBOAz4sbhXKbRrIT+xg/7z4L7njlRyLAS4k8hl7knxQRinKixgy
+ u53b6/991VUiGCYP7QgDZ6JegqboivpUAKLOV+8k5K4g47aPXrrDFIaa+Uz8B5Tru2fs
+ cEFlta9BymJDyzxYIvSafuFqd43siZEAsjn6/NkMoefYSV6NAntxeW18ag19L49vlGOT
+ g9pg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFytEx5BqTiGHQf4CsKMfoj4s0ZQTPP03tCMHnOCmOKa2MhaSOsbsf/F+fmzJXWlyEr0fGeRJMatmQ5@nongnu.org
+X-Gm-Message-State: APuU4Z/qV1Gf1QpSnGm+MIsUMH9g9YzwnKE2zrnDzEkU2xzwuBZuaFb+
+ Ae+rcVwA0BNB98zrTJHOt+1/JKOicLng9ogo9r6ygmDEjOGfhQPMbIPVJ8oOtKrK//U=
+X-Gm-Gg: AZFdTZcky2o8o8YF9NM7mWk7zyU9q1aJN/E/l1PO9NVRZpHlqsDgwkjRKAXrK5JzNSB
+ m6PzOaxn0/j8QMIs0b2eP1zBbK9oeqYkHdosoqpahGS8ON83BI+CaqfsKPiFI5/9RkpXO34aYXt
+ Pf1nu/5F/YGx6Rf+yV784l8i+hnG8ToRbx9lqoyUKvwf3TH8FV69gU1RtipSorAFlr8/81b5Elg
+ WIX+KGjvQvmiIKxDEKbmLA+C6hNpx7aenp7NCoZDcGgwrkvQ2u4n5Xy6F9qHuTJQjvcJCY4Sfej
+ 7CgSJOZURaSj6MWuovIhbPrSZKSzAbYWeoGl9EEWk4cn+27xpYFfEXO/n0bZXYJTdIJ732rp4dA
+ 0gOgtxdH+3E8HoVLkHUAV0A9GCM+fB71SU9IZAMpFaoHJSNeV3WjfvrVKBtuV1gAb87JnzitntF
+ HcMUxDYD56LBHzS4QCyLVBUn4mD7TXadRrjQTTcn54PnTW60xYAcXBw/HBVQyPz2YIuhuJMBYV9
+ XW07wX7EJvuiENh8w2b5UFfmD05b11SqRGIscIP5NbDPwVKAYjb6MK7M4ij+Ew+E8ZmTyCNVAyE
+ f1F4Cm2FC3/WoNTOsNBPPCPwB2/FjJw1jgxdlR+z4jQ5KaDgAIivgVSa8c03cEz1TjqxHw==
+X-Received: by 2002:a17:90b:2701:b0:3b0:ab34:afc8 with SMTP id
+ 98e67ed59e1d1-3b41c8d9280mr37287388a91.20.1796235179440; 
+ Wed, 02 Dec 2026 10:12:59 -0800 (PST)
+Received: from [192.168.0.4] (174-21-68-150.tukw.qwest.net. [174.21.68.150])
+ by smtp.gmail.com with ESMTPSA id
+ 41be03b00d2f7-cde6d002a77sm21947797a12.16.2026.12.02.10.12.58
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Wed, 02 Dec 2026 10:12:59 -0800 (PST)
+Message-ID: <ce983cf0-d73a-47fa-8b51-5f0199ead506@linaro.org>
+Date: Wed, 2 Dec 2026 10:12:57 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <3792703.R56niFO833@weasel>
-User-Agent: Mutt/2.4.3 (2026-10-09)
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=berrange@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] util/host-utils: use unsigned shift in divu256
+To: Bill Ma <billma@utexas.edu>, qemu-devel@nongnu.org
+Cc: qemu-ppc@nongnu.org, Chinmay Rath <rathc@linux.ibm.com>,
+ Nicholas Piggin <npiggin@gmail.com>
+References: <20261201202514.145065-1-billma@utexas.edu>
+From: Richard Henderson <richard.henderson@linaro.org>
+Content-Language: en-US
+In-Reply-To: <20261201202514.145065-1-billma@utexas.edu>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::102a;
+ envelope-from=richard.henderson@linaro.org; helo=mail-pj1-x102a.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -85,113 +102,50 @@ List-Post: <mailto:qemu-devel@nongnu.org>
 List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
-Reply-To: Daniel =?utf-8?B?UC4gQmVycmFuZ8Op?= <berrange@redhat.com>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-22.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 02, 2026 at 04:48:16PM +0100, Christian Schoenebeck wrote:
-> Hi,
+On 12/1/26 12:25, Bill Ma wrote:
+> In divu256(), dhighest holds the top sh bits of the dividend's
+> high half, which are shifted out when the divisor is normalized.
+> It is computed with int128_rshift() which is an arithmetic shift,
+> so the most significant bit in the dividend's high half is
+> copied into the vacated bits.
 > 
-> may I ask for an update on how to handle A.I. generated content with QEMU?
+> Use int128_urshift() instead so that dhighest is zero-extended.
 > 
-> Because right now I am honestly puzzled how to proceed - like at all - given
-> the mass of A.I. generated reports alone and looking on what QEMU's code
-> provenance currently mandates [docs/devel/code-provenance.rst], quote:
+> The bug is hit when the divisor's most significant bit is clear
+> and the dividend's high half has its most significant bit set.
+> A test case is added to check this. Dividing
+> 0x80000000000000000000000000000001_00000000000000000000000000000003
+> by 2 should give a quotient whose high 64 bits are
+> 0x4000000000000000, but without this fix they come out as
+> 0xc000000000000000.
 > 
-> `Current QEMU project policy is to DECLINE any contributions which are
->  believed to include or *derive* from AI generated content.´
-> 
-> Then goes on with contradicting itself by:
-> 
-> `This policy does not apply to other uses of AI, such as researching APIs
->  or algorithms, static analysis, or debugging, provided their output is not
->  included in contributions.´
-> 
-> And it ends with this inevitable burden:
-> 
-> `In particular, the "Signed-off-by" label in a patch submission is a statement  
->  that the author takes responsibility for the entire contents of the patch,
->  including any parts that were *generated* or assisted by *AI* tools or other 
->  tools.´
-> 
-> 1. So right now, QEMU submaintainers are told to throw away AI generated code
-> contributions, and re-write them by hand. The problem: that is still *derived*
-> from AI generated content.
+> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4782
+> Signed-off-by: Bill Ma <billma@utexas.edu>
+...
+> diff --git a/util/host-utils.c b/util/host-utils.c
+> index fb91bcba82..7082a79a14 100644
+> --- a/util/host-utils.c
+> +++ b/util/host-utils.c
+> @@ -364,7 +364,7 @@ Int128 divu256(Int128 *plow, Int128 *phigh, Int128 divisor)
+>               if (sh != 0) {
+>                   /* normalize the divisor, shifting the dividend accordingly */
+>                   divisor = int128_lshift(divisor, sh);
+> -                dhighest = int128_rshift(dhi, (128 - sh));
+> +                dhighest = int128_urshift(dhi, (128 - sh));
+>                   dhi = int128_or(int128_lshift(dhi, sh),
+>                                   int128_urshift(dlo, (128 - sh)));
+>                   dlo = int128_lshift(dlo, sh);
 
-There is no requirement/expectation that maintainers re-write
-stuff by hand. If someone sends a AI generated patch, it should
-just be rejected.
+Reviewed-by: Richard Henderson <richard.henderson@linaro.org>
 
-I get that if it was fixing a valid bug, you might none the less
-want to have a patch, but that's a separate matter, once the
-initial AI patch is rejected.
-
-
-> 2. The conduct is not even clear on what "content" means. I think the
-> intention was "code", but the word "content" legally includes bug reports,
-> analysis/debugging results or any AI generated data in general actually.
-
-"content" was intended to mean anything that gets committed to
-qemu.git, as the contents of git are what QEMU distributes and
-end users deploy and what the licenses apply to.
-
-> 3. And at the same time, submaintainers are asked to take personal
-> *responsibility* for accepting parts being *derived* from AI sources via their
-> "Signed-off-by" label.
-
-Yes, adding your own S-o-B line to any patch indicates that you
-have blessed it in accordance with the DCO. If you have doubts
-about a patch, then don't accept it, or ask the contributor to
-clarify.
-
-> What I am *rather* worried about, is that current QEMU policies make sub-
-> maintainers aggressively liable for violating QEMU's own policy.
-> 
-> Because as a QEMU submaintainer, when I look at these project policies, I have
-> no other chance than either discarding any AI generated report immediately
-> (without even looking at it), or proceed the way it's currently habit, and
-> knowingly violating QEMU's policy and making myself liable.
-
-Merely looking at a patch doesn't make you liable.
-
-If there is no indication that the patch  was done with AI,  and you
-accept it in good faith based on what you know at the time, then you're
-not liable. The original contributor who added their SoB to an AI patch
-is liable as they're the party who signed off the contribution without
-complying with the policy.
-
-> Keep in mind: even if you fixed the conduct wording of what was actually
-> meant; all AI assisted/generated reports nowadays include code, and you have
-> to look at this code to a) understand the issue and b) identify false
-> positives. Often that code is even directly within the report, not just as an
-> attachment. And by just looking at that code, any code you'll come up with,
-> will be "derived" from that AI generated code.
-
-Merely looking at code does not taint you. That is an extreme view
-commonly promoted by proprietary software companies to constrict/
-control your ability to work.
-
-If you're writing a patch from first principals, without directly
-referring to the other invalid patch, I see no problem even if you
-happen to have read the original patch previously.
-
-
-With some fixes there may be only a single way a fix can be done,
-such that your new patch comes out essentially identical. That is
-only likely to be the case for code that is so trivial that it is
-likely not eligible for copyright protection making the whole
-concern irrelevant.
-
-With regards,
-Daniel
--- 
-|: https://berrange.com       ~~        https://hachyderm.io/@berrange :|
-|: https://libvirt.org          ~~          https://entangle-photo.org :|
-|: https://pixelfed.art/berrange   ~~    https://fstop138.berrange.com :|
-
+r~
 
