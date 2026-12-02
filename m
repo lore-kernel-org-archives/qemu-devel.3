@@ -1,65 +1,99 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7160C606A31A
-	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 00:59:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A851606A322
+	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 01:18:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D+j/ITe1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BJo9j6po
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYYh5-0008LO-50; Tue, 01 Dec 2026 19:59:35 -0500
+	id 1xYYyv-0004hW-TB; Tue, 01 Dec 2026 20:18:01 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jic23@kernel.org>)
- id 1xYYh2-0008Kc-Lt; Tue, 01 Dec 2026 19:59:32 -0500
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jic23@kernel.org>)
- id 1xYYgz-00084d-T8; Tue, 01 Dec 2026 19:59:31 -0500
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 99EB0408A9;
- Wed,  2 Dec 2026 00:59:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 287501F00893;
- Wed,  2 Dec 2026 00:59:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796173168;
- bh=UG1qlPGWwEn4tmgUO7pAACQVkNuGZfqrIuQXiKi/KNY=;
- h=Date:From:To:Cc:Subject:In-Reply-To:References;
- b=D+j/ITe19Y4EwA4ph0hEX7mzkjLTmU0hd8Nnh4a+ocairojuyk967BdoUTPwwIvU3
- FZAhpSylTZMGmhXzL7kv5hAz1DTVg07Tf4eMU6cNgnRU1yCdCg5iJ3Jbp0wXjhN/wp
- hTLU7/bz+9BTE5j+SVMPcH7qumy7vAI1W0KOVlIug7899XzX7sSEruVt8CpLVzq/qw
- Y7xASJG6Q/iHfyxS2eb45qnF3xyJ/o+obgZpo8EMHyfKn7GNAIO6PobTHM3E3kRrWk
- 3sZJI/xq+pXx1x/ikrzv4uFJ1drYCtulFBxldSOpwQGVMbW2RclBGwd1VoPZNt+iRK
- PBoy4ng0ZRSdQ==
-Date: Wed, 2 Dec 2026 00:59:23 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Jinjie Ruan <ruanjinjie@huawei.com>
-Cc: Jinjie Ruan <2118537295@qq.com>, <anisinha@redhat.com>,
- <armbru@redhat.com>, <eblake@redhat.com>, <imammedo@redhat.com>,
- <michael.roth@amd.com>, <mst@redhat.com>, <pbonzini@redhat.com>,
- <peter.maydell@linaro.org>, <qemu-devel@nongnu.org>, <qemu-arm@nongnu.org>
-Subject: Re: [PATCH 07/37] hw/arm/mpam: Add mpam-msc-mem memory-side MSC
- subtype
-Message-ID: <20261202005923.07423c50@jic23-hlaptop>
-In-Reply-To: <9ff1fccc-a803-47ae-9fce-8ce6d70e0372@huawei.com>
-References: <20261016094733.1898485-1-2118537295@qq.com>
- <tencent_2A6A4523CD66C21191EC56406A7866E2B805@qq.com>
- <20261103010508.4e123573@jic23-hlaptop>
- <9ff1fccc-a803-47ae-9fce-8ce6d70e0372@huawei.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xYYyt-0004h3-Ns
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 20:17:59 -0500
+Received: from mail-pj1-x102b.google.com ([2607:f8b0:4864:20::102b])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xYYyr-0001Zy-WE
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 20:17:59 -0500
+Received: by mail-pj1-x102b.google.com with SMTP id
+ 98e67ed59e1d1-3b0e0e65adbso5544112a91.3
+ for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 17:17:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796174276; x=1796779076; darn=nongnu.org;
+ h=cc:to:message-id:content-transfer-encoding:content-type
+ :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=t8gdyQTJE18u+rc2hBZlJ8wGp+RMhvsj43rr5PGjllw=;
+ b=BJo9j6pob9agWGjjgCsT27rrm3oxigT9WP5J2uItzbfb2PPaFImW1GyJF3lC9thOiG
+ 0LHpvrzJtvFIb6ppUTSYOkpaALNQwCTahRuiisBbC4sRBxJxwWHBUbonMS0e68EFYnvS
+ jthCztrtLpK68ABful5sfkTjFkhnEQfJnp/y+aE903vLf2NypNIlTc/SfD4yl09rsr1Y
+ DqR3mgXKvCKu8vDev6BBIuERBqZqa+EdKHEN1XyZ1BLxxSwFYDw929k950ieXcBhgZFi
+ IPEvpuv45eBLaYROFnbuRiz/IeKQRqJ0QcdhoavDOgjymW80uRD1Ky40LMwr78ZOlPWV
+ fjIQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796174276; x=1796779076;
+ h=cc:to:message-id:content-transfer-encoding:content-type
+ :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+ :cc:subject:date:message-id:reply-to:content-type;
+ bh=t8gdyQTJE18u+rc2hBZlJ8wGp+RMhvsj43rr5PGjllw=;
+ b=a8ZwL9y8tKXmfwaYGOg4y8EZBAUq62YZaB6bDcdMnv7RGlCIL+UPW44+QlRHuUS24G
+ lOQTbF+XunfLNwD1ZvuqWqS5QXNkG+u2Q67zXpUGBOoC44bqxKvQIim8k7XrJdiXJrbF
+ kVMYErmqzx5NfV6TIcha7e5ajVcYn5CoOqtk52D0y5yVAYIe4iiwocFbL5kNZw4x0vlr
+ vKVjpaSRRdgArBFJn6Trnu03qDmfMYHaR6kfl6SJGRMAsh0nBfXtzpK2yMyIQfMnyumg
+ gio/0qhELjo6owvx4fZknccZstMSlChNzl2gx/kc9EX8dfbuUa9Zmruqc5Jan6GVwyRz
+ GdRA==
+X-Gm-Message-State: APuU4Z/rGQqPGYymP/IVPWGF3T1aIffcRS9M1EFMkvtH/QfTwywBlgK0
+ 4ihWG+IJVn5MbyQC1iV2zDJ0P0ziuAAlKtHOQfvsur/0lTvgmCu86ebJ
+X-Gm-Gg: AZFdTZef5sZKcyyKPj4ptx5NwZprsRhtTvnh7TyvKOfS+TRST2/kpIQZuy5RQBKXaDf
+ EMcvN+Xft6iCJ7qRP34nnJQxa3bOoHZ4WrkCL0ntBiCOSiCqEk0hCSmnMKc7ogC4aNtsHn582Tf
+ ZcDoiJBHPsmAp1YA4nxns6mc+zK8QlY+q/DWN2HnXOp+IA9WQUCDTtESObxNC5FKSkeXDhZQ8y6
+ mdpLpJ9+wT0hUxA06tYVrtbfuiDk0+oESX2DLc1hCn5D4BjQzsjT7aU18rYMjtBDaUii3Ji1NNi
+ Ibg6uf0qIfTdixg4Kw/qoE8TOkfM60hz+uAfNTBmk/M4d68IUa5MK9rkfBpJ7xQOzw/zPbPY/NP
+ Eu8aNOTB8SSA+M53xzH/xJP6mpndfYVeF7xo7sFx3QgUY8YI9DAGKHwI+a+pz3SZclE5/mOPOnI
+ AS2sA/K7R9Ipc5qQoRgEM8NmWv7cy8e2v8qdSlvm0Swp/8En4yTvWjA/KPGLawUQYsUvP/HgbmC
+ QW0e5kO5/IaYhNbvE6vY6flbgfR9HqgJtGYEbAtpM4fq6j0Pt4oP1sS1rULiQ8LEsok7KJ8zMTt
+ /4QoTz5oqoylS0yUT1FIuEo30dIPIWYPXTp7xiZ7J7Gt8GRJl5jNkh2rxavpBJAxUJVVz1uvCwv
+ 2/LyKEXv3Guliv342d62F+4rnfGlVuUo=
+X-Received: by 2002:a17:90a:e7d0:b0:3ac:929e:691 with SMTP id
+ 98e67ed59e1d1-3b41c8d5a52mr36996993a91.17.1796174276412; 
+ Tue, 01 Dec 2026 17:17:56 -0800 (PST)
+Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
+ [2605:bc80:3010:104:21e:67ff:fefd:7034])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b5210be133sm28397262a91.11.2026.12.01.17.17.55
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 01 Dec 2026 17:17:55 -0800 (PST)
+From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
+Date: Wed, 02 Dec 2026 01:17:55 +0000
+Subject: [PATCH v2] hw/cxl/switch-mailbox-cci: Convert to Resettable interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2600:3c0a:e001:78e:0:1991:8:25;
- envelope-from=jic23@kernel.org; helo=sea.source.kernel.org
-X-Spam_score_int: -43
-X-Spam_score: -4.4
-X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261202-cxl-resettable-v2-1-18362e101f79@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNyw6CMBBFf4XM2hraFAyu/A/DorQDjOGVTm0wh
+ H+34NrlSc49dwNGT8hwzzbwGIlpnhKoSwa2N1OHglxiULkqpVSVsOsgPDKGYJoBhdV5o0utyqp
+ ASKPFY0vrGXzWP+Z380Ibjsph9MRh9p/zMcrD+xuPUkhRVLkzVrubas2jGw0NVzuPUO/7/gU7d
+ Kw5vgAAAA==
+X-Change-ID: 20261129-cxl-resettable-c40b4642695e
+To: qemu-devel@nongnu.org
+Cc: Jonathan Cameron <jic23@kernel.org>, Junjie Cao <junjie.cao@linux.dev>, 
+ Anisa Su <anisa.su@samsung.com>, linux-cxl@vger.kernel.org, 
+ Bin Meng <bmeng.cn@gmail.com>, 
+ =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
+X-Mailer: b4 0.16.0
+Received-SPF: pass client-ip=2607:f8b0:4864:20::102b;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pj1-x102b.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -72,132 +106,109 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_2 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 1 Dec 2026 18:11:10 +0800
-Jinjie Ruan <ruanjinjie@huawei.com> wrote:
+Replace the deprecated device_class_set_legacy_reset() with the
+three-phase ResettableClass interface, chaining the hold phase to the
+parent class for consistency with other CXL devices.
 
-> =E5=9C=A8 2026/11/3 9:05, Jonathan Cameron =E5=86=99=E9=81=93:
-> > On Fri, 16 Oct 2026 17:47:01 +0800
-> > Jinjie Ruan <2118537295@qq.com> wrote:
-> >  =20
-> >> From: Jonathan Cameron <Jonathan.Cameron@huawei.com> =20
->=20
->=20
-> Hi Jonathan,
->=20
-> >>
-> >> Add the mpam-msc-mem subtype for memory-side components.  Its
-> >> realize assembles the identity view of MPAMF_IDR (PARTID space,
-> >> optional RIS support, HAS_ESR/HAS_EXTD_ESR, HAS_PARTID_NRW when
-> >> the internal PARTID space is smaller) plus IIDR/AIDR, and
-> >> advertises no partitioning features yet: the bandwidth controls
-> >> come with the MBW patch.
-> >>
-> >> Based on an RFC series by Jonathan Cameron.
-> >>
-> >> Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
-> >> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com> =20
-> >=20
-> > Just some minor comments, mostly about comments I left lying around
-> > that I now don't see any purpose in keeping.
-> >=20
-> >  =20
-> >> ---
-> >>  hw/arm/mpam.c | 68 +++++++++++++++++++++++++++++++++++++++++++++++++++
-> >>  1 file changed, 68 insertions(+)
-> >>
-> >> diff --git a/hw/arm/mpam.c b/hw/arm/mpam.c
-> >> index b1d6472..8a85c3b 100644
-> >> --- a/hw/arm/mpam.c
-> >> +++ b/hw/arm/mpam.c
-> >> @@ -260,8 +260,15 @@ typedef struct MPAMMSCState {
-> >> =20
-> >>  } MPAMMSCState;
-> >> =20
-> >> +typedef struct MPAMMSCMemState {
-> >> +    MPAMMSCState parent;
-> >> +} MPAMMSCMemState;
-> >> +
-> >>  DECLARE_INSTANCE_CHECKER(MPAMMSCState, MPAM_MSC_DEVICE, TYPE_MPAM_MSC=
-);
-> >> =20
-> >> +DECLARE_INSTANCE_CHECKER(MPAMMSCMemState, MPAM_MSC_MEM_DEVICE,
-> >> +                         TYPE_MPAM_MSC_MEM);
-> >> +
-> >>  static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset,
-> >>                                    unsigned size)
-> >>  {
-> >> @@ -367,6 +374,52 @@ static void mpam_msc_realize(DeviceState *dev, Er=
-ror **errp)
-> >>      sysbus_init_mmio(SYS_BUS_DEVICE(dev), &s->mr);
-> >>  }
-> >> =20
-> >> +static void mpam_msc_mem_realize(DeviceState *dev, Error **errp)
-> >> +{    MPAMMSCState *s =3D MPAM_MSC_DEVICE(dev);
-> >> +    int i;
-> >> +
-> >> +    mpam_msc_realize(dev, errp);
-> >> +
-> >> +    for (i =3D 0; i < s->num_ris; i++) { =20
-> >     for (int i =3D 0; .. =20
->=20
-> OK.
->=20
-> >  =20
-> >> +        Mpamf *mpamf =3D &s->mpamf[i];
-> >> +
-> >> +        mpamf->idr =3D FIELD_DP64(mpamf->idr, MPAMF_IDR, PART_ID_MAX,
-> >> +                                s->num_partid - 1);
-> >> +        /* No PCMG for now */
-> >> +        mpamf->idr =3D FIELD_DP64(mpamf->idr, MPAMF_IDR, PMG_MAX, 0);
-> >> +        mpamf->idr =3D FIELD_DP64(mpamf->idr, MPAMF_IDR, EXT, 1); =20
-> >=20
-> > I guess if being flexible this would emulate with and without
-> > EXT, but meh, not sure it adds much value. =20
->=20
-> It seems that this EXT bit only affects whether MPAMF_IDR is 32-bit or
-> 64-bit?
->=20
-> Maybe we implement it as 64-bit but use default values for the upper 32
-> bits.
+Reviewed-by: Anisa Su <anisa.su@samsung.com>
+Reviewed-by: Bin Meng <bmeng.cn@gmail.com>
+Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+---
+Changes in v2:
+- Wrap commit message at 80 columns (Anisa Su).
+- Chain parent_phases.hold via resettable_class_set_parent_phases() for
+  consistency with commit ce8cae (Anisa Su).
+- Link to v1: https://lore.kernel.org/qemu-devel/20261129-cxl-resettable-v1-1-590dac4d72fa@gmail.com
 
-I'd emulate with EXT always set. Forwards looking approach.
-Agreed that we can do that and use defaults to make life easy.
+To: qemu-devel@nongnu.org
+Cc: Jonathan Cameron <jic23@kernel.org>
+Cc: Junjie Cao <junjie.cao@linux.dev>
+Cc: Anisa Su <anisa.su@samsung.com>
+Cc: linux-cxl@vger.kernel.org
+---
+ hw/cxl/switch-mailbox-cci.c | 15 ++++++++++++---
+ include/hw/cxl/cxl_device.h |  5 +++++
+ 2 files changed, 17 insertions(+), 3 deletions(-)
 
-I don't think this one is particular important for testing but could be wro=
-ng.
+diff --git a/hw/cxl/switch-mailbox-cci.c b/hw/cxl/switch-mailbox-cci.c
+index 5ba587b..157f6f6 100644
+--- a/hw/cxl/switch-mailbox-cci.c
++++ b/hw/cxl/switch-mailbox-cci.c
+@@ -19,9 +19,14 @@
+ 
+ #define CXL_SWCCI_MSIX_MBOX 3
+ 
+-static void cswmbcci_reset(DeviceState *dev)
++static void cswmbcci_reset_hold(Object *obj, ResetType type)
+ {
+-    CSWMBCCIDev *cswmb = CXL_SWITCH_MAILBOX_CCI(dev);
++    CSWMBCCIDev *cswmb = CXL_SWITCH_MAILBOX_CCI(obj);
++    CSWMBCCIClass *ccc = CXL_SWITCH_MAILBOX_CCI_GET_CLASS(obj);
++
++    if (ccc->parent_phases.hold) {
++        ccc->parent_phases.hold(obj, type);
++    }
+     cxl_device_register_init_swcci(cswmb, CXL_SWCCI_MSIX_MBOX);
+ }
+ 
+@@ -76,6 +81,8 @@ static void cswmbcci_class_init(ObjectClass *oc, const void *data)
+ {
+     DeviceClass *dc = DEVICE_CLASS(oc);
+     PCIDeviceClass *pc = PCI_DEVICE_CLASS(oc);
++    ResettableClass *rc = RESETTABLE_CLASS(oc);
++    CSWMBCCIClass *ccc = CXL_SWITCH_MAILBOX_CCI_CLASS(oc);
+ 
+     pc->realize = cswbcci_realize;
+     pc->exit = cswmbcci_exit;
+@@ -90,7 +97,8 @@ static void cswmbcci_class_init(ObjectClass *oc, const void *data)
+     pc->device_id = 0xa123;
+     pc->revision = 0;
+     dc->desc = "CXL Switch Mailbox CCI";
+-    device_class_set_legacy_reset(dc, cswmbcci_reset);
++    resettable_class_set_parent_phases(rc, NULL, cswmbcci_reset_hold, NULL,
++                                       &ccc->parent_phases);
+     device_class_set_props(dc, cxl_switch_cci_props);
+ }
+ 
+@@ -98,6 +106,7 @@ static const TypeInfo cswmbcci_info = {
+     .name = TYPE_CXL_SWITCH_MAILBOX_CCI,
+     .parent = TYPE_PCI_DEVICE,
+     .class_init = cswmbcci_class_init,
++    .class_size = sizeof(CSWMBCCIClass),
+     .instance_size = sizeof(CSWMBCCIDev),
+     .interfaces = (const InterfaceInfo[]) {
+         { INTERFACE_PCIE_DEVICE },
+diff --git a/include/hw/cxl/cxl_device.h b/include/hw/cxl/cxl_device.h
+index 608d051..35a2712 100644
+--- a/include/hw/cxl/cxl_device.h
++++ b/include/hw/cxl/cxl_device.h
+@@ -827,6 +827,11 @@ struct CSWMBCCIDev {
+     CXLCCI *cci;
+ };
+ 
++struct CSWMBCCIClass {
++    PCIDeviceClass parent_class;
++    ResettablePhases parent_phases;
++};
++
+ #define TYPE_CXL_SWITCH_MAILBOX_CCI "cxl-switch-mailbox-cci"
+ OBJECT_DECLARE_TYPE(CSWMBCCIDev, CSWMBCCIClass, CXL_SWITCH_MAILBOX_CCI)
+ 
 
+---
+base-commit: 9751c62358073580cbf330a4df22077a7c6a407c
+change-id: 20261129-cxl-resettable-c40b4642695e
 
->=20
-> >  =20
-> >> +        mpamf->idr =3D FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_RIS, s->=
-num_ris > 1);
-> >> +        mpamf->idr =3D FIELD_DP64(mpamf->idr, MPAMF_IDR, RIS_MAX,
-> >> +                                  s->num_ris > 1 ? s->num_ris - 1 : 0=
-);
-> >> +         /* Optional - test with and without */ =20
-> >=20
-> > Should drop that comment, or add the ability to test with and without =
-=20
->=20
-> OK, will drop the comment.
->=20
-> > - honestly I'm not sure which field that was even referring too as
-> > kind of applies to all the HAS_ ones. =20
->=20
->=20
-> Does it mean that error reporting on invalid parameters is not implemente=
-d?
-
-I can't remember :(
-
-Jonathan
+Best regards,
+--  
+Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
 
