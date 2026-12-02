@@ -1,135 +1,138 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 736E3606A325
-	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 00:47:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC220606A68A
+	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 00:47:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LtRJ/+M+;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=THFerEcJ
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KZ5GCLKc;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PEKJRMJm
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYYUR-0003r0-5y; Tue, 01 Dec 2026 19:46:31 -0500
+	id 1xYYVS-0004YE-NA; Tue, 01 Dec 2026 19:47:34 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
- id 1xYYUP-0003qW-Rw
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 19:46:29 -0500
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+ id 1xYYVR-0004Xn-EO
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 19:47:33 -0500
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
- id 1xYYUM-0006tn-6r
- for qemu-devel@nongnu.org; Tue, 01 Dec 2026 19:46:28 -0500
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+ id 1xYYVP-0003Hq-Rn
+ for qemu-devel@nongnu.org; Tue, 01 Dec 2026 19:47:33 -0500
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B1NVj2G4073837
- for <qemu-devel@nongnu.org>; Wed, 2 Dec 2026 00:46:24 GMT
+ 6B1NVCJt1228104
+ for <qemu-devel@nongnu.org>; Wed, 2 Dec 2026 00:47:30 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:date:from:in-reply-to:message-id
- :mime-version:references:subject:to; s=qcppdkim1; bh=+b+JIyW4Due
- L0tOPBCy02ZhYR2FibcGnnj4HTtpFimM=; b=LtRJ/+M+U47aKJfKdSSKBtwgWad
- sF1THPtgkFCzSE/dnk26xkhtdOC5utMImJVb/Olp1T+B9ZlzWRvJ+e6fPvmBNhRj
- 0V1dKFg+fdgw8w67WQ3MCRXtkBWiJgNVvYqmyqPvGCRIAQ/mPxkDRsFyV35gcGF7
- ugOmfB5EzzCE0oCJf28AEzzLDTmVhY3KoPGtxVw/MoH/AuAmTLOjMk8je9RXbj1O
- 1xeoundNy30q9RzcLiDLbL8wZ5C2W/bvyvdX+Uowj/M5NOeAWzrYMfdnmhjs9k48
- IbywmN17CpaAwCWwKo/Pkwj/dKQdyxOjBKPxC22IfB2A+1UfrWsY2Oa8DYw==
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com
- [209.85.216.70])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4ky907f-1
+ content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ riDl+3KOGBV8FVd2HnV3dwV0GX16fLPL4wEGp58fis4=; b=KZ5GCLKc5U4BpRju
+ FG8SwDMTYTYZe2+Fe5Y9KXFAQM1VkIG4T8ngsxouYZgmbkv0DnqOdXUBVedw912n
+ MgInne7MyUigsWm5cUrB26SaBL+owWsOTXqP3B8TlfJfCCX6gjf9e36PJjbd4P0w
+ dzcwYYx29BMV9FWKtwm8csTace+WWT78pgMo5zUgJ0cbljF7bvoJQ/10AvaXzJED
+ MBPQ0jvK0e5IG1WaC/itjG4aELD3TMTOb65b/W/GFvIP5ShDkiIVUSv7MdIsK6oo
+ 1PIPzJ+YXKdipaCYQpzeqN/yVNutlR+rKDfjqSEhotPv6fWZPv+NkWEhraj7q7qj
+ V6pVRQ==
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com
+ [209.85.214.198])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja7v3g8df-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 00:46:24 +0000 (GMT)
-Received: by mail-pj1-f70.google.com with SMTP id
- 98e67ed59e1d1-3b57ee0749fso2426284a91.1
- for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 16:46:24 -0800 (PST)
+ for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 00:47:30 +0000 (GMT)
+Received: by mail-pl1-f198.google.com with SMTP id
+ d9443c01a7336-2f0467a525eso96457785ad.2
+ for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 16:47:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796172384; x=1796777184; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=+b+JIyW4DueL0tOPBCy02ZhYR2FibcGnnj4HTtpFimM=;
- b=THFerEcJybvVMRR7qJOaj7hLfPQ/2AUEM4cdDSRzKfAGYxLPgKtK/iokDFlDptziDS
- +eFg7AFLU2pXkr31zSD1AQm91eHagiVGSLoFzdPxDeag1iM013GGIwD40gMIm95woO+g
- OKWRgAgT8K4hEa4Rl3thCj+F7D12FnFccYfM9MpUhzP8KuvcqNTv32pNiOGN46bxXsCT
- m1CHvvIOl7xiowrHMys2+EscAc2dP6t9QLE7a13l/0kDQAFq7h6vYQCgWX/f2vj3SZWz
- rGiXSIWZkVCySOHVE5Ow7meGmqOF3/f4XB9Vwheli7y3MtHY5MylMbOezu35AUnMFXfi
- +H4A==
+ d=oss.qualcomm.com; s=google; t=1796172449; x=1796777249; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:to:subject:user-agent:mime-version:date:message-id
+ :from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=riDl+3KOGBV8FVd2HnV3dwV0GX16fLPL4wEGp58fis4=;
+ b=PEKJRMJm/pteh0uhYVe5YpxOAQphF9i/HokiQDbIu3DSkoomuDYfn3aJ75ggXx4kjc
+ /JBcM1J+CdYCyYY9Bq18fLErgMkBcPscGHNXiCQfdvYfeVXoL0Bg6o78Zxr7PklWZ8Vg
+ eMIjeG3ITcozQWRM2ZktfAlByafWPbmYKM2cggL66ypHdA/e5WYWZkqG2LfAsPntD5zJ
+ M7fFhy6LvSdsqa8zzr95sXMTs9RiPWSSCJAj88DPtXNWYwsu34QiQ4aCD7q2fd0u3wJG
+ ZziW2rEpfCpDNn8yN3/4SuuwIl+WgPm3Sqk+3Sr6V8ZTuK9+jrzQrLxaaQ7q0Jex94za
+ 2Txg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796172384; x=1796777184;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=+b+JIyW4DueL0tOPBCy02ZhYR2FibcGnnj4HTtpFimM=;
- b=AERQ9N5MFCYaH3yCsquLCzroZZJEjSF8fi3YIVv7qDKb9C5omlvMlTIEolBLpK/orW
- 8VwIzrUEqt8/4DXV2iSGJ/gjZbZqgKKlQKDfBMJXdALzYZ2AYCSI7Ddr18oDuWDFcP2E
- FzVtryQJ0iXYimIToRXvj+W6r4LlOreQD4u/Q793OYmRTU+TtlJr8yFwZhk15qhr4bkt
- LerlzBIFrltDSiqIBAkEUkoaZv8iw8aoNweQRp/q736tSCyDEVMcs/qCr07c40JZCIdc
- 4gIkd9PAGKpKPeZb+WOQ2+LTjBXpY/L9+LO2EMlTHKTr+Z658lejyDLYPH7GaOdnmktE
- r0fw==
-X-Gm-Message-State: APuU4Z+/hbwzJf0c2L9aIr1otveBR6fkW3xksVURTjb+hwEn0muAIhxX
- mxfASWtf/TDDx7Lop8CGYS5BD8skRWbYxIG6cNnGAWaCGkCIQBAMjPGB7EjRcyMfLH8Efv6epZw
- CuykOFYjXg78FRhsnMUpmQxvRMiIn7gYbDnAX86YnJaj5pX7klBJ9ISSV9mongsU1KQ==
-X-Gm-Gg: AZFdTZc5uH66E9OIMQ/0+rBbBl/g2B3Saz1+9DV1Se+qGxyFdGztPM7zh8jj+mdrDwW
- /C3fG0KQE5q4ecICgdW0TxhQ3ZjqpIg+coK0UAei5wukxJNRrhkwY5fmQIb/RmaWVNa2n3qWczu
- ZMsB/Kylk5a2ouwa355nzkLCDhlsykSp4pJcOs/frdMydKB4rvxZ56e9uVO1kGEP/3h007UaaDP
- UkyJjfcYeSU5p9MDq61B45LTMGZUSanliiQnayYZhJsrGhgoKr/fHjP/xQ04IW65SErBCR5xn4a
- bGA5QF2AnxEQPAO5YFhfxRORPZWuvx1msiE2qgsa+C5ilIjRrkBzgVcccA53xyG73WTlTR9Np5U
- Y0wGKXoRibPqoe41HO3AMP0ppVJA3S98VkNKiOqdYQ/f1K8YcjqUfdqxLGxBFvEhnQmqUUXhu29
- ImRBkAOtwWwOyTah19j7ImCPe+PaXAyX1y45ra
-X-Received: by 2002:a17:90b:6c6:b0:3b5:32db:12a with SMTP id
- 98e67ed59e1d1-3b532db0513mr17965068a91.19.1796172383476; 
- Tue, 01 Dec 2026 16:46:23 -0800 (PST)
-X-Received: by 2002:a17:90b:6c6:b0:3b5:32db:12a with SMTP id
- 98e67ed59e1d1-3b532db0513mr17965047a91.19.1796172382915; 
- Tue, 01 Dec 2026 16:46:22 -0800 (PST)
-Received: from pc.taild8403c.ts.net (192-80-163-190.dyn.novuscom.net.
+ d=1e100.net; s=20260707; t=1796172449; x=1796777249;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:to:subject:user-agent:mime-version:date:message-id
+ :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=riDl+3KOGBV8FVd2HnV3dwV0GX16fLPL4wEGp58fis4=;
+ b=IQ4w5pfxnEP7UeMXxu+mMnLyHrMCn4d5dpSrkbd6vzh+9dAuYpNcfXYnQWhDMcKGPO
+ +2gs53CkolqHd8zk1XCXufbzrdDCRfQCK30ksHgIYBEJ1Vnq6UZ8aPawcwFbIsWDT7Xa
+ Vkz2xahBKoYm9cmnIrzhJEX/8GrWmioTjZRcZBBUbGTi56YumQmUmEq6xmXuWAYIsjfX
+ pYr1lCorHqSkcY4GV7UOBurvGP4J96grMiPG7X7de1HCjZO77xG3CFvDnjqmtHV2LLcs
+ 8d1LScxtwOotST5gAeppb68hLixV9vLR6IdKkBK+OrGbP43NYJGtHGQw00jE9ik7jjnK
+ 3jxA==
+X-Gm-Message-State: APuU4Z/e5YjEidQUWG+VKzRlR7uro9SuBPBi3GA3zuI/cBSWi4ZRRS6p
+ 9IZJo2ocfkHnqHiaSgFVl1z98Aqu9Jn/bTeS+RtDj6LmD34RMmL/4VGViae8hdH9AEIecZMtmEZ
+ jgF21CNu2DnKeQa6Xue+FqSLxy/TXreg5u7/d8qtvVNN6k6VhncbZcUgH0IemJi4R0w==
+X-Gm-Gg: AZFdTZcyjlv0DEQLtyTVYD6pl1HoE7O7Vrgud1wBRfXJ8tQlbYp9TLhHBjcT3Ssz28S
+ k7PyNmGfpBOoG6I5BcLyTDLJecQlhDneWXB9N7+Me9nc07NRGKaPSHQQbR8TVC74mo2BXnDNNR0
+ QHM9YXLe8uy75ziWrkH11RvPBU1G6V7sjqqE9Eza4n49dexk2NsY8Sw0RdygzragEpsbthmFndH
+ wkS4KSylnHS6jouvv/0PUyXllr2itPsYKFPqVKps1987hvM1e1jKOy2tvBq1+lyhaYCGvKmmEs6
+ ZtJ8pEVFv6NOnpPHlI9Uj7z4GRisQM678qstuuzYZ5r56GLEa1Y+ryzIjM44CnovfBAVgb3gBky
+ ZtWypsWHkYzhJqHOo7xHrRSUEN4GY8hE0hHiTkMmSdUE1OieTXXLNOMcOfm70H75KoDhW/xAPLw
+ AX60TzqgLdHdHzNDpEadqevW68o/Mb
+X-Received: by 2002:a17:902:ec8b:b0:2ed:e35b:7ef with SMTP id
+ d9443c01a7336-2f03f1a4972mr392884245ad.29.1796172449121; 
+ Tue, 01 Dec 2026 16:47:29 -0800 (PST)
+X-Received: by 2002:a17:902:ec8b:b0:2ed:e35b:7ef with SMTP id
+ d9443c01a7336-2f03f1a4972mr392884095ad.29.1796172448680; 
+ Tue, 01 Dec 2026 16:47:28 -0800 (PST)
+Received: from [192.168.1.169] (192-80-163-190.dyn.novuscom.net.
  [192.80.163.190]) by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b44b217a5bsm29510776a91.0.2026.12.01.16.46.22
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 16:46:22 -0800 (PST)
-From: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-To: qemu-devel@nongnu.org, peter.maydell@linaro.org,
- richard.henderson@linaro.org, pbonzini@redhat.com, stefanha@redhat.com
-Cc: pierrick.bouvier@oss.qualcomm.com
-Subject: [PULL 1/1] meson.build: windows-arm64 build fix,
- use _setjmpex instead of (removed) __mingw_setjmp
-Date: Tue,  1 Dec 2026 17:46:03 -0700
-Message-ID: <20261202004603.2002932-2-pierrick.bouvier@oss.qualcomm.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261202004603.2002932-1-pierrick.bouvier@oss.qualcomm.com>
-References: <20261202004603.2002932-1-pierrick.bouvier@oss.qualcomm.com>
+ d9443c01a7336-2f070a12491sm167564945ad.8.2026.12.01.16.47.28
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Tue, 01 Dec 2026 16:47:28 -0800 (PST)
+Message-ID: <837d3535-880a-42c0-a71c-460f41bd5742@oss.qualcomm.com>
+Date: Tue, 1 Dec 2026 17:47:27 -0700
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=O8ysLx9W c=1 sm=1 tr=0 ts=6b0f6a60 cx=c_pps
- a=0uOsjrqzRL749jD1oC5vDA==:117 a=9852oil1ID9t5xBSyQ/BEA==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=NEAV23lmAAAA:8
- a=p0WdMEafAAAA:8 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=KKAkSRfTAAAA:8
- a=rKrTJiUdjvPNUgpcW0gA:9 a=mQ_c8vxmzFEMiUWkPHU9:22 a=cvBusfyB2V15izCimMoJ:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAwMiBTYWx0ZWRfX/A5ppeYDglaY
- Y0up4ZRIJ9uNKw/nPMQFePgG6OH04hpMOuKPNAnCoqMVQ5b0AAuqP0z2PUcoa5hm0X5jxEDgl0y
- NGA/4MndbDxU20hxUel/T6bOi9PKlLw=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAwMiBTYWx0ZWRfXyK/7n+UG60Bn
- j68vMEQlZTSPIuOvAlIzvJeDccQiPOIDwuIdnVVRsWjQWbQF44hP8nMmiHoi0FAVIQ3mDH1VPkp
- E+RFBFyf8hnr/R/thEaily7PHSBG2y7Vh/DHMH2l1wEqv9Umoi0OXol1ePs7V+2xC8NCpAa8OGx
- rJOsWEYBhUiIj9sna6YmyfWo9dYJYPMxAnhiffHvKGtqH9KoS9MuiNbWgqsltoqugVqyygIGAwo
- cvgwmEVXJXpg1OjvZBBiOeYgF/UMwXlnYuGVvGyUVuwJpX8t+hWPp/MPdPURHlyXQmY1q26D5Bk
- PfHV6N6IgSR2NTM8o2J5J0W/NmLXqNJmfFkofTQGhXq8tB6+XfIFcULzUrtvBN5G72DKl9sjeAQ
- P0gRJ08WO0ur8mdCb3NoK4U406DUclxWeP8UJH+6BP3DK9iha0BFq4U55aKt3VBQz7SMQbxh5UY
- 6pm+Aiu5HPosvMW8TaA==
-X-Proofpoint-ORIG-GUID: tbwcTR7CUIGP8GTUDZzmGdz8zojkd8i-
-X-Proofpoint-GUID: tbwcTR7CUIGP8GTUDZzmGdz8zojkd8i-
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PULL 0/1] 11.2 - Build fix windows-arm64
+To: qemu-devel@nongnu.org, peter.maydell@linaro.org,
+ richard.henderson@linaro.org, pbonzini@redhat.com, stefanha@redhat.com
+References: <20261202004603.2002932-1-pierrick.bouvier@oss.qualcomm.com>
+From: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+Content-Language: en-US
+In-Reply-To: <20261202004603.2002932-1-pierrick.bouvier@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=WJ7qzXsR c=1 sm=1 tr=0 ts=6b0f6aa2 cx=c_pps
+ a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=9852oil1ID9t5xBSyQ/BEA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=-AnQz9JOAAAA:8 a=p0WdMEafAAAA:8 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8
+ a=ADDWPjf6Pdgp38tVQ4YA:9 a=QEXdDO2ut3YA:10 a=GvdueXVYPmCkWapjIL-Q:22
+ a=3bnadFWGKyIZm4bBUiDd:22
+X-Proofpoint-GUID: bhEOMk6GOmkGsREzYx_moXRD7iPRpyHc
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAwMiBTYWx0ZWRfX+To/BjUJZGZg
+ qhoHGcjplgZX1Rr7gHB0vVhFZbgp83yMzYgD0gLv2cawyDUNLJbNpQCKsBbme1YA1LGss6/5I1s
+ 1c2+vVkmMbrrq33boII4pgsgW4XCyeA=
+X-Proofpoint-ORIG-GUID: bhEOMk6GOmkGsREzYx_moXRD7iPRpyHc
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAwMiBTYWx0ZWRfX2MTzcXZVeDBD
+ yPFkKGuh/RbIl/JfAeMGng5uKNCpr5yoh4oDnJXMG2FfY6NFrqkRMtfxR0k/+bmt9kzak0nJSyO
+ +wEQYuoZZ6KShLJZgALpEqW5oUX2ZWA0siLvifLCNKSdgTLJP5CmQlvJZrgfe3+RU+9g2cLOXJQ
+ WDMVIFKu9xpKe4QKUDc8VbHrE/G7W+oxeJgavatfpB3lhA6IPwFh1L9/MDT6b83ijsaay9C0IrC
+ vuFrVsDvI4EGtcrvOuBdCLXKaJFr42A4BDRum7+PTSvxTE6QH7CfcjXutVxgL6XT3sXkvakA345
+ b8iiaaMxi2KCFegWsfgJSW9kV8KYndzFa/0yT5UP8P6V5IBxPFrj0CwBfxXhPqc50SSQh3lhEiX
+ M0jCC3bOa9Mp/3A7po1fXh5LyAnljgm+CoUBVhhPLTFj8KZwZaCQZW/Qruy075pgBPPjEUsNpe1
+ +28HQBVY54aUcWHaA0g==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-01_05,2026-12-01_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 phishscore=0 bulkscore=0 priorityscore=1501 impostorscore=0
- suspectscore=0 adultscore=0 spamscore=0 lowpriorityscore=0 malwarescore=0
+ clxscore=1015 priorityscore=1501 bulkscore=0 malwarescore=0 adultscore=0
+ spamscore=0 phishscore=0 impostorscore=0 suspectscore=0 lowpriorityscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020002
-Received-SPF: pass client-ip=205.220.168.131;
+Received-SPF: pass client-ip=205.220.180.131;
  envelope-from=pierrick.bouvier@oss.qualcomm.com;
- helo=mx0a-0031df01.pphosted.com
+ helo=mx0b-0031df01.pphosted.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
@@ -148,94 +151,43 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-23.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-22.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-mingw-w64 removed __mingw_setjmp for aarch64, as its usage was
-replaced by _setjmpex, which has the same functionality:
-https://github.com/mingw-w64/mingw-w64/commit/326b51ef75c4dde099edb063a573b7d114a93af1
+On 12/1/26 5:46 PM, Pierrick Bouvier wrote:
+> The following changes since commit 3c061218fcf37a98c944ecb88cff56f94f5c0a43:
+> 
+>    Merge tag 'for-upstream' of https://repo.or.cz/qemu/kevin into staging (2026-12-01 07:34:03 -0800)
+> 
+> are available in the Git repository at:
+> 
+>    https://gitlab.com/p-b-o/qemu tags/pbouvier/pr/build_windows_arm64-20261201
+> 
+> for you to fetch changes up to 36dcd51bbd87168879a29620e8bbefe678d82c12:
+> 
+>    meson.build: windows-arm64 build fix, use _setjmpex instead of (removed) __mingw_setjmp (2026-12-01 17:45:13 -0700)
+> 
+> ----------------------------------------------------------------
+> Changes:
+> - [PATCH] meson.build: windows-arm64 build fix, (Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>)
+>    Link: https://lore.kernel.org/qemu-devel/20261130221153.1182504-1-pierrick.bouvier@oss.qualcomm.com
+> 
+> ----------------------------------------------------------------
+> Pierrick Bouvier (1):
+>        meson.build: windows-arm64 build fix, use _setjmpex instead of (removed) __mingw_setjmp
+> 
+>   include/system/os-win32.h | 14 ++++++++------
+>   meson.build               |  6 +++---
+>   2 files changed, 11 insertions(+), 9 deletions(-)
 
-This change reached MSYS2 with toolchain update a few days ago,
-mingw-w64-clang-aarch64-crt14.0.0.r757.g7dceb7d77, and configure now
-fails on windows-arm64:
+The timing for this regression is a bit unfortunate, just before our 
+release, but would definitely be great if we could have this for 11.2.
 
-  ld.lld: error: undefined symbol: __mingw_setjmp
-  ../meson.build:3226:4: ERROR: Problem encountered: mingw must provide
-  setjmp/longjmp for windows-arm64
-
-_setjmpex is provided by the Windows CRT, so this works with
-both older and newer mingw-w64 versions.
-
-Reviewed-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/5052
-Link: https://lore.kernel.org/qemu-devel/20261130221153.1182504-1-pierrick.bouvier@oss.qualcomm.com
-Signed-off-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
----
- include/system/os-win32.h | 14 ++++++++------
- meson.build               |  6 +++---
- 2 files changed, 11 insertions(+), 9 deletions(-)
-
-diff --git a/include/system/os-win32.h b/include/system/os-win32.h
-index 22d72babdf4..f3896763cdd 100644
---- a/include/system/os-win32.h
-+++ b/include/system/os-win32.h
-@@ -56,19 +56,21 @@ extern "C" {
- /*
-  * On windows-arm64, setjmp is available in only one variant, and longjmp always
-  * does stack unwinding. This crash with generated code.
-- * Thus, we use another implementation of setjmp (not windows one), coming from
-+ * Thus, we use another implementation of longjmp (not windows one), coming from
-  * mingw, which never performs stack unwinding.
-+ *
-+ * mingw used to provide __mingw_setjmp, but it was removed in favor of
-+ * _setjmpex(env, NULL):
-+ * https://github.com/mingw-w64/mingw-w64/commit/326b51ef75c4dde099edb063a573b7d114a93af1
-  */
- #undef setjmp
- #undef longjmp
- /*
-- * These functions are not declared in setjmp.h because __aarch64__ defines
-- * setjmp to _setjmpex instead. However, they are still defined in libmingwex.a,
-- * which gets linked automatically.
-+ * __mingw_longjmp is not always declared in setjmp.h, but it is defined in
-+ * libmingwex.a, which gets linked automatically.
-  */
--int __mingw_setjmp(jmp_buf);
- void __attribute__((noreturn)) __mingw_longjmp(jmp_buf, int);
--#define setjmp(env) __mingw_setjmp(env)
-+#define setjmp(env) _setjmpex(env, NULL)
- #define longjmp(env, val) __mingw_longjmp(env, val)
- #elif defined(_WIN64)
- /*
-diff --git a/meson.build b/meson.build
-index f8dd3926dd8..35e10d8cf10 100644
---- a/meson.build
-+++ b/meson.build
-@@ -3209,15 +3209,15 @@ endif
- if host_os == 'windows'
-   mingw_has_setjmp_longjmp = cc.links('''
-     #include <setjmp.h>
-+    #include <stddef.h>
-     int main(void) {
-       /*
--       * These functions are not available in setjmp header, but may be
-+       * __mingw_longjmp is not always declared in setjmp header, but may be
-        * available at link time, from libmingwex.a.
-        */
--      extern int __mingw_setjmp(jmp_buf);
-       extern void __attribute__((noreturn)) __mingw_longjmp(jmp_buf, int);
-       jmp_buf env;
--      __mingw_setjmp(env);
-+      _setjmpex(env, NULL);
-       __mingw_longjmp(env, 0);
-     }
-   ''', name: 'mingw setjmp and longjmp')
--- 
-2.47.3
-
+Regards,
+Pierrick
 
