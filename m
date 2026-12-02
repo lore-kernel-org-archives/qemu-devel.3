@@ -1,90 +1,92 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA1E2606A322
-	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 11:06:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 120A0606A31A
+	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 11:10:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=phVxNPXw
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SytCdMYC
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYi9w-0005Si-OD; Wed, 02 Dec 2026 06:06:00 -0500
+	id 1xYiDe-00063U-Qz; Wed, 02 Dec 2026 06:09:51 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xYi9v-0005SY-NY
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 06:05:59 -0500
-Received: from mail-pj1-x1033.google.com ([2607:f8b0:4864:20::1033])
+ id 1xYiDd-000636-1g
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 06:09:49 -0500
+Received: from mail-pg1-x532.google.com ([2607:f8b0:4864:20::532])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xYi9u-0000My-0p
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 06:05:59 -0500
-Received: by mail-pj1-x1033.google.com with SMTP id
- 98e67ed59e1d1-3b532dfb874so3718352a91.3
- for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 03:05:57 -0800 (PST)
+ id 1xYiDb-0008VA-Bl
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 06:09:48 -0500
+Received: by mail-pg1-x532.google.com with SMTP id
+ 41be03b00d2f7-cddc250d815so5055382a12.2
+ for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 03:09:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796209556; x=1796814356; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1796209786; x=1796814586; darn=nongnu.org;
  h=cc:to:message-id:content-transfer-encoding:content-type
  :mime-version:subject:date:from:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=JaBipe6mlFhiwg5+eGPjqiCPJPV3yvQgiO8c/C5qovs=;
- b=phVxNPXwysAQ2yk+vetsnRAdQh5I0zSubJX/MOG+BAmkLJAWzAZuROr9hWT78lelOX
- f23o8bQbfh9JH+C+gCQzsSv/HzRcPbPfZgjS9Sgy1T8KCTd+htOFlMdGbvMR/Ndx45HW
- fOHpzNhkJTCDpCnBFXfmFZKhcNNr5bo03kqm1+pXoObm8S1q9BU2+szL7nUhojmyqyl3
- K/XKABDIalw8kFtsvvNhCk6GGO8I6BROM1P5qkbc6szukVuFSNK+dK1ulKIqPFEcQINd
- 0ggd1NRLo6Bki0nt4swqDrogGWJmNghUVSuyyVK5DnfBpZQPRSUXxoQtq9Xv3m4DkZ9U
- EpAg==
+ bh=OQ2i7bCBcjftU3NouXp94VMFA9YtnR1D/44MZ1FLd7w=;
+ b=SytCdMYCTgK5HzM3sogeCyEfLVAexBVdjO2HcpD+o3IyaDJDLWJRv/vflKMdXJ0deK
+ EjU00ttxvzH+DL34W6tqo1XfKVTm/ScxiFKB3YnY1S2AKHQ6Ep3JaPtmtyntl8BFRXIG
+ r1HQE8BS3HJgl2b4v+W8Pa5VlcgHvJ2AzZX5RfwQRhQFlJ2nMyGjpP37htF3sNNwomKe
+ f29LVG4UHf1t9iYXLclRXen1N9Yqcs1VPrKJnJm05cn9+XZNlR9khuDLjYhc65F/hJod
+ LrDKn5GmgkwkfmgdBx2lxQE4TrfX5SmAvw0K+zDYxamp7GEkPvZ5NZRzYsKSfJ9vGRwZ
+ uUng==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796209556; x=1796814356;
+ d=1e100.net; s=20260707; t=1796209786; x=1796814586;
  h=cc:to:message-id:content-transfer-encoding:content-type
  :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
  :cc:subject:date:message-id:reply-to:content-type;
- bh=JaBipe6mlFhiwg5+eGPjqiCPJPV3yvQgiO8c/C5qovs=;
- b=sSJkYL2DR5jujM6utIrP1cwrXoQNYRT+0IAN0WGkMWFMPp/QIx+5Eq9JIYi4ZjfTtg
- QAWWWI5NXAhIQmUKl00pIGAerNz7eCcoUqsNye0AobCIwwMUKOJtwr1rHdcjiB7cHLnU
- bAaDfzRHcsYvHqsobeDX90ZHp69JSC3EW9sme8K34UOrvpuzAHxkqaEdTGpZHsMgd4EE
- oKA8gX0oD4cDvmDoIPub+Ml+12pN9WCI1uvzt/VL/dA3LFgexhXq8dLUXAGtWYzCgf9S
- r4T5FL7eLq0q/KH6YT8PK3RyruWWL1i1wqJgWNW2ahhRc7TBlAW/loqYa96W9xH9O50u
- TBdg==
-X-Gm-Message-State: APuU4Z+HRycnDp0ntD5XcxXHWeBZ5VfZ5S44aU/a+/rxbXgaAAJl4dYO
- /DBrPpdv4DJEjrCiskkW1Uop80dbwnFWkFADW5jUpnF9QNlgBK8nVgCz
-X-Gm-Gg: AZFdTZf8Qry0JxQJjaokYgucQOKdAgBnHt5EvaX55Jn02wXShfy2iCsULVrwbbvZaht
- 9KNHxom7sXgihXLujC8TZ6TrZHKX3hkYkrPEDMyX+iuD43fkBQJYsl81QD6yCGMjiNvWXp4VFso
- Nue8ZHattJf63ziWkckYZ4wLumjJkDB+3BQ1AL2UW+30S44SkXiL1zjNE3vu79+cOfmteTcwJnp
- mqpSA8effg2Is5Ps3PomL4mscTJa3KK1ZJ8W27ek9RXJXhwLx7vrs0kHbAEaSJoxwBCAVg+Cp+t
- PbheD2y+u56n2BEy2NVeTwiy44XvN/zkvBs6MlPMD/9gS3lDquWAABuu98WtuRkbQ8EZbZhDb+C
- /huk2G81AQgRToO4nYE83oUamRNoQesl0UWMVpWpjGDsqs8xpMlBaQjUeAmKfZAZP4rny+Bb2p9
- AN4OHgpj2ITLAEdbg6X+rqDGDDK0igi6nWjK9p+VnXqPbFrJjqNSw1iypxMhvdZWWsBP+jjjOTr
- mM1BFiRfS05IHP6PZ9Vcc3xtO+6yEjMgrM+R2gfea/d8y30Oq0vfKeCDyqYzlzQZ+XNdGBmKYNb
- JuwUZh7qtUvalPjezHm4aButzjBbTO6I85Ief6/srH3nhAk5Y9mbqacSbQgavCDIPhxXJkukaSj
- 0y2FOMjMJiIxY867bzt2MDhFru60Xe+s=
-X-Received: by 2002:a17:90b:1dcd:b0:3b0:968f:fdef with SMTP id
- 98e67ed59e1d1-3b41c9758d8mr42904333a91.49.1796209556466; 
- Wed, 02 Dec 2026 03:05:56 -0800 (PST)
+ bh=OQ2i7bCBcjftU3NouXp94VMFA9YtnR1D/44MZ1FLd7w=;
+ b=JgleEci4LdWbGRCjisSbNCM4NEiggQ1xqJdiGFOST+mriJKai153MQNW3l65jiIn9V
+ 6Bpv96oBJqLYTwXjBV7QXtX5E9TaMv0Zzc6Q9cPZVQ/fBLucDhdwNX7Vfz79NGOPzsyO
+ m9KWObwGFqcnlejz2RSt9geg9mTeOwn4yW9c4vZA37V4xrt55LdYAE0o+i2cm3tNWo51
+ 79ecRuT/oWnp6a1zimR7uv1vSvhNw+pi228Oa7bWw85MpGJl0u4pEjtHs9F4XzcM7nfk
+ i+STB9kb7AE+fvcAF0Bf3pX16sMJyeSv69LHeDAWh+k3x8lFOXhU16Gs3MVpHXSQKO6q
+ +6QQ==
+X-Gm-Message-State: APuU4Z89HmPbR3ueSdIjk48t2jjXMmJS/UdK3xRGo12xuB3WuRFSsvjE
+ 07ziorDFx2D9r0gshB/X8651o6sqpkRi8O7mzoYjdUrfvbuDxwYbg4dJ
+X-Gm-Gg: AZFdTZeNsBY9/5zq57chwwil5NNDeXUmz5XOmAYvYtp1RWgh8w7mZ2Q0g5n4Sp+Ho58
+ z5tJIx+EEicq8Lqn+UJehrG0ejLQosdtIXa1KZSDdo5F9cxxcL5olbe9ifyb4Vs8dxwzURtLu2h
+ osePj+3u6w308bl3kldUXlzAXBNm71FGLv+ixR1fL3yGBH/LpQ9QsFcA9gqI57AYLaTSSKfu/Ic
+ e9bcvbZrRYl6Jwdg9Qxt6lJqfwMzlFb5B2raeMIAHynpmROCxACL1XnsB9d3EIkNCVSeaZH83VZ
+ uR/HKqz9b+MA666ldQl+/1xufIIQJqYvW0BCHXncETRHMVjak2TXtHdUL4Ol+14m/IGHEzSqKFI
+ BE+KsNlEgA1KkAqUA36P3fWtDUox0iD+m/JkehZQRl/wTEMNbQas6auVJ5tWUbFQ0DFxySA3GCz
+ 7SN46PDUU1HeafEWnfGef+L06UI6si1JspRWEGkf1WKaFdomBLei5cmbjqYIWX2VX6fLEFPn91h
+ 0n20xCU29Muq4ZCgUesDN0m0DZdH0lvYauqBiMrZuT6IRFz9A8B63pl2rdelW6ro1AYOJqkog5w
+ tSU3fAtuIV6FhjKBEpi1jl3KvhCON3w1VbaqUtqmHW8Mc91Vw7/3S25lShsUFJxWkIqaeBhvU5K
+ WvoWEc+lBXNtrowHRxg9M76gmXWRlMWK9
+X-Received: by 2002:a05:6a20:734b:b0:3eb:80ad:687e with SMTP id
+ adf61e73a8af0-4014a47032amr44811223637.10.1796209785734; 
+ Wed, 02 Dec 2026 03:09:45 -0800 (PST)
 Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
  [2605:bc80:3010:104:21e:67ff:fefd:7034])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b50234fb25sm16479766a91.2.2026.12.02.03.05.55
+ 41be03b00d2f7-cde6d028a54sm20302206a12.18.2026.12.02.03.09.45
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 03:05:55 -0800 (PST)
+ Wed, 02 Dec 2026 03:09:45 -0800 (PST)
 From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Wed, 02 Dec 2026 11:05:55 +0000
-Subject: [PATCH] hw/i2c/smbus_eeprom: Convert to Resettable interface
+Date: Wed, 02 Dec 2026 11:09:44 +0000
+Subject: [PATCH] hw/ppc/spapr_cpu_core: Convert to Resettable interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261202-i2c-smbus-eeprom-resettable-v1-1-f1851d7ac10e@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMSwrCQBBF0a2EGltgN0HFrYiD/rzEEvOhqiNCy
- N5t4+TCmdyVDCowujYrKd5iMo0V7tBQeoSxB0uuJn/0J1fD4hPbEBdjYNZpYIWhlBBf4PaSOxd
- De3Y5Uz3Mik4++/12/9uW+EQqvyVt2xdV6rWTfwAAAA==
-X-Change-ID: 20261202-i2c-smbus-eeprom-resettable-48df1ba471dd
+Message-Id: <20261202-ppc-spapr-cpu-core-resettable-v1-1-47568cd0c9be@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCMBBG4auUWTvQBCnEq4iLdPqrEWmHmVSE0
+ rsbdfPg27yNHFbgdOo2MryKl2VuCIeO5J7nG7hMzRT7OIQWVhV2zWosurIsBjY4as3jExySTH2
+ MQzrmRO2hhmt5//7ny9++jg9I/U5p3z/hKJ+KgQAAAA==
+X-Change-ID: 20261202-ppc-spapr-cpu-core-resettable-19cd022694a9
 To: qemu-devel@nongnu.org
-Cc: Corey Minyard <cminyard@mvista.com>, 
+Cc: Nicholas Piggin <npiggin@gmail.com>, 
+ Harsh Prateek Bora <harshpb@linux.ibm.com>, 
+ Amit Machhiwal <amachhiw@linux.ibm.com>, qemu-ppc@nongnu.org, 
  =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
 X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1033;
- envelope-from=aleszlucero@gmail.com; helo=mail-pj1-x1033.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::532;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pg1-x532.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -111,55 +113,58 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Replace the deprecated device_class_set_legacy_reset() with the Resettable interface by implementing the hold phase in smbus_eeprom_reset_hold().
+Replace the deprecated device_class_set_legacy_reset() with the Resettable interface by implementing the hold phase in spapr_cpu_core_reset_hold().
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 ---
- hw/i2c/smbus_eeprom.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ hw/ppc/spapr_cpu_core.c | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/hw/i2c/smbus_eeprom.c b/hw/i2c/smbus_eeprom.c
-index 693d476..d1ed109 100644
---- a/hw/i2c/smbus_eeprom.c
-+++ b/hw/i2c/smbus_eeprom.c
-@@ -117,9 +117,9 @@ static const VMStateDescription vmstate_smbus_eeprom = {
-  * the contents and restore that on startup, and not do this on reset.
-  * But until that time, act as if we had been stopped and restarted.
+diff --git a/hw/ppc/spapr_cpu_core.c b/hw/ppc/spapr_cpu_core.c
+index 9a93519..551b91c 100644
+--- a/hw/ppc/spapr_cpu_core.c
++++ b/hw/ppc/spapr_cpu_core.c
+@@ -212,10 +212,10 @@ static void spapr_unrealize_vcpu(PowerPCCPU *cpu, SpaprCpuCore *sc)
+ /*
+  * Called when CPUs are hot-plugged.
   */
--static void smbus_eeprom_reset(DeviceState *dev)
-+static void smbus_eeprom_reset_hold(Object *obj, ResetType type)
+-static void spapr_cpu_core_reset(DeviceState *dev)
++static void spapr_cpu_core_reset_hold(Object *obj, ResetType type)
  {
--    SMBusEEPROMDevice *eeprom = SMBUS_EEPROM(dev);
-+    SMBusEEPROMDevice *eeprom = SMBUS_EEPROM(obj);
+-    CPUCore *cc = CPU_CORE(dev);
+-    SpaprCpuCore *sc = SPAPR_CPU_CORE(dev);
++    CPUCore *cc = CPU_CORE(obj);
++    SpaprCpuCore *sc = SPAPR_CPU_CORE(obj);
+     int i;
  
-     memcpy(eeprom->data, eeprom->init_data, SMBUS_EEPROM_SIZE);
-     eeprom->offset = 0;
-@@ -129,7 +129,7 @@ static void smbus_eeprom_realize(DeviceState *dev, Error **errp)
+     for (i = 0; i < cc->nr_threads; i++) {
+@@ -228,7 +228,7 @@ static void spapr_cpu_core_reset(DeviceState *dev)
+  */
+ static void spapr_cpu_core_reset_handler(void *opaque)
  {
-     SMBusEEPROMDevice *eeprom = SMBUS_EEPROM(dev);
+-    spapr_cpu_core_reset(opaque);
++    device_cold_reset(DEVICE(opaque));
+ }
  
--    smbus_eeprom_reset(dev);
-+    device_cold_reset(dev);
-     if (eeprom->init_data == NULL) {
-         error_setg(errp, "init_data cannot be NULL");
-     }
-@@ -138,10 +138,11 @@ static void smbus_eeprom_realize(DeviceState *dev, Error **errp)
- static void smbus_eeprom_class_initfn(ObjectClass *klass, const void *data)
+ static void spapr_delete_vcpu(PowerPCCPU *cpu)
+@@ -376,11 +376,12 @@ static const Property spapr_cpu_core_properties[] = {
+ static void spapr_cpu_core_class_init(ObjectClass *oc, const void *data)
  {
-     DeviceClass *dc = DEVICE_CLASS(klass);
-+    ResettableClass *rc = RESETTABLE_CLASS(klass);
-     SMBusDeviceClass *sc = SMBUS_DEVICE_CLASS(klass);
+     DeviceClass *dc = DEVICE_CLASS(oc);
++    ResettableClass *rc = RESETTABLE_CLASS(oc);
+     SpaprCpuCoreClass *scc = SPAPR_CPU_CORE_CLASS(oc);
  
-     dc->realize = smbus_eeprom_realize;
--    device_class_set_legacy_reset(dc, smbus_eeprom_reset);
-+    rc->phases.hold = smbus_eeprom_reset_hold;
-     sc->receive_byte = eeprom_receive_byte;
-     sc->write_data = eeprom_write_data;
-     dc->vmsd = &vmstate_smbus_eeprom;
+     dc->realize = spapr_cpu_core_realize;
+     dc->unrealize = spapr_cpu_core_unrealize;
+-    device_class_set_legacy_reset(dc, spapr_cpu_core_reset);
++    rc->phases.hold = spapr_cpu_core_reset_hold;
+     device_class_set_props(dc, spapr_cpu_core_properties);
+     scc->cpu_type = data;
+ }
 
 ---
 base-commit: 9751c62358073580cbf330a4df22077a7c6a407c
-change-id: 20261202-i2c-smbus-eeprom-resettable-48df1ba471dd
+change-id: 20261202-ppc-spapr-cpu-core-resettable-19cd022694a9
 
 Best regards,
 --  
