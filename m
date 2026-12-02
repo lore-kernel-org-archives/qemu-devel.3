@@ -1,115 +1,115 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05211606A31A
-	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 13:48:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69369606A327
+	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 13:49:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IWQQvlQb;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=dUdR/o6T
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GqoCv7//;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=IURU2kW6
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYkgx-00031c-Lb; Wed, 02 Dec 2026 08:48:15 -0500
+	id 1xYkhy-0003Qe-GA; Wed, 02 Dec 2026 08:49:18 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mlureau@redhat.com>)
- id 1xYkgu-00031G-U5
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 08:48:12 -0500
+ id 1xYkho-0003OG-NE
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 08:49:10 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mlureau@redhat.com>)
- id 1xYkgs-0005ji-J3
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 08:48:12 -0500
+ id 1xYkhm-0007p2-JO
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 08:49:07 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796219288;
+ s=mimecast20190719; t=1796219344;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=reZtHi1aMOQzgLNRtE3ElXWxCEVo7KVhQlTscL094Bw=;
- b=IWQQvlQbh3kZApbZu0cih3oZiejmGWeD3iEkgday1p0Y8ClJnE2PLue6+8SwlCi6ib1j4C
- SEcKo5NiuJebMm19XVl/c6dcb3CZ8IfyRmoI4SyKKlBYgMZQnP0xfkLf9ETQiXdPizQC7/
- Bm38gEfLvfwVnzZUlCsotwV3tIvufBU=
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com
- [209.85.214.199]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=EBOAjgkQeiccMGElp7bkcBkXXo8BpI03zYcybmlwI0Q=;
+ b=GqoCv7//WwVVddBWxl/PTCuSW37Sp6ZQjImiSAOVjrLg1EgCK7IzAMUH99nc4Ajqxk/8lL
+ 1fT2U+nUDZxZYXr01UVC4K0z6zx3NQL9zO10Z1nbsIv5pakfSZG58Y8I0kDl6PWqJ3Exyl
+ 4ecN+G3gq/LOp8ZMYgbvhoq2ys/W+NY=
+Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com
+ [209.85.215.200]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-676-ZNT8huLkN2iKYO1dDW14KQ-1; Wed, 2 Dec 2026 13:48:06 +0000
-X-MC-Unique: ZNT8huLkN2iKYO1dDW14KQ-1
-X-Mimecast-MFC-AGG-ID: ZNT8huLkN2iKYO1dDW14KQ_1796219285
-Received: by mail-pl1-f199.google.com with SMTP id
- d9443c01a7336-2f04580de55so77465515ad.0
- for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 05:48:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796219285; cv=none;
+ us-mta-550-s-wQw5rQPSeWM6hxemo2bg-1; Wed, 2 Dec 2026 13:49:02 +0000
+X-MC-Unique: s-wQw5rQPSeWM6hxemo2bg-1
+X-Mimecast-MFC-AGG-ID: s-wQw5rQPSeWM6hxemo2bg_1796219342
+Received: by mail-pg1-f200.google.com with SMTP id
+ 41be03b00d2f7-cdea3a64d1bso7175527a12.1
+ for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 05:49:02 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796219342; cv=none;
  d=google.com; s=arc-20260327;
- b=QyigmtrD29t0B69CNILAR+B9CZLtiahFfRKxtcpkaZvMrb2GPRcJcbvRbZkCj7VcDK
- ePdeeCd7fdEbKxPqvVqgijnFCOtQsZaIsFdAaA7Gl8AtIOI9hny3pfVoz4FEyQNvr76x
- bcOHA0nWNxOS4/X8USkCkOmeS5n7Ghx7ZJ7jgIiQXbJO1F0duBU27hpYkvh2D/M2GCbk
- bDmHUOVM+Gd2+BIt6lKx+FZQEAFuebjFHqIPvjWX83kCbREkFPYyTnb7UXjs2YRMIbIz
- c6wmeS/cj3nWybVEf6jEsbJlUTJJjUUUlbqylcNPYqYCbTqAXbqMNIa5P4FG0jdyojQ4
- O54Q==
+ b=TgcafmhFk154k2Hn0IIZDwtaEesT8wXnqCjAxsNixvGdRWy7W2LThlo8lHaFvoxFqd
+ VFN6GakdCCJfA87PuNC+ajyTsUDJpdkJFXNq9thvdML2V4XG3u9ix9jRIHhlU1UnsZVt
+ z8D0A9z60yyGkvj6rlrLC9hiP8pko8VeNxcTjlQpzHK9k9HImXDZGjLFTgpwbURLES2z
+ 0o0rwXAdlw9BxUVumjkg56MEwbH4kZLgRYj+oBVSA3SueP1T7mbJDVjqevI2ZUI5KQJh
+ O72QwML8PxKwdPhTueJMfcpR/JZLY5QYZP9ROJyQM4mgSUGqwH1hKXeiu6KqD1y6el+d
+ d2hg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=content-transfer-encoding:cc:to:subject:message-id:date:from
  :in-reply-to:references:mime-version:dkim-signature;
- bh=reZtHi1aMOQzgLNRtE3ElXWxCEVo7KVhQlTscL094Bw=;
+ bh=EBOAjgkQeiccMGElp7bkcBkXXo8BpI03zYcybmlwI0Q=;
  fh=Axw69BLJIcXJ5TDGvYeLz7PdBt8bLaVTWMH/48vBhoo=;
- b=Xfeyi8XHQf4HW7FsOqFOQO6vfOxhMviCm1HpWqspLSc0tqltalVvavoFvsYO4wj/TZ
- JyeDW7HUgdyZyI/pBy662w62S1r6MpQ+Bk+1bdaiP9QeVIzU162scIm503NgV3DuQeD+
- g+fhCghfqJevb1IzxExjWsZOot3lfZMIksPIOu5Iq89KNtAtYlDcohr4qtoPM6vm5gKp
- JOmMosFAZ67JYLO2B06mZXJeeYd7aZbr7EnLeROxE+2vCQEqPv4wKk6ATIv7RlLN80E7
- 1IYFYc8bzXVh8Ud+CcRtSLUUwGP0oZ6LjhXNfk3o5vfLNs3pZflfShEg6Aclf63XsLAn
- c6Sw==; darn=nongnu.org
+ b=DY4Ys/3havIRwT3Id9OR/LSE5DpXid1UWcFC2Q/i9mK+nwyWqvbQY+4aCWz+kx19ID
+ cl0sr0L9zo5bNu99dMAcsL0zOULUTQJ1u6QluXNUXAALNE5JUI4KN0xeRrznCMu61BlF
+ Pb83byvQCP1IxQ4fecZ3ebzBUayvHC3ZKpKQ/eo/n/m1CcWOxL34zmLjxRHlYaQFd18g
+ 6VVOJ9Nz348DR1rrkRpWV/SQecHnca/OVvSIh5fniRqgtWOIIWo/XFImqiR7026iLJHM
+ aKlK9M5qEWzMHkjlnr3Tb+wxt9AMpcaJocj0IyglYXbpOhot29GSI5wyFNKVIfC6EBY4
+ KOvg==; darn=nongnu.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1796219285; x=1796824085; darn=nongnu.org;
+ d=redhat.com; s=google; t=1796219342; x=1796824142; darn=nongnu.org;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=reZtHi1aMOQzgLNRtE3ElXWxCEVo7KVhQlTscL094Bw=;
- b=dUdR/o6TUe9B27+f2Jde6BipwvWuM3Rk6b6tl1wlEHxxZhHkUJ82yUfBrNKQCcc0zA
- MEi7pBO/Y0lIm1aVHv/CkGZMdw3EIwbr1y9fjzmYHEJetYx370t71MqDf2/Wn91n3v+v
- TLviwzvhHopwbsGB+7d6GpbgbyVXSpTQkRnWogUmGc4Lsh92tp6hGY4PJU1cyRF442wL
- Ez4bNe8VZXLBTETiOr7y6jbOB+ES11RxjkuE7zpY52TubB6gcDtIyipql70pK56VDJKz
- yzzUPDsKDERjS+NemuW90aMwy5tpeokHeWmf66h+xjSlHpBFpDBiw8YJXh25VJErFERI
- PrFw==
+ bh=EBOAjgkQeiccMGElp7bkcBkXXo8BpI03zYcybmlwI0Q=;
+ b=IURU2kW61geB1wv3r6TcT2NW+g+DexzMjfYAAOqTx06vVZSb+/Xw0hDjTSmLpOAKgx
+ CoRg8XmiJv/4g+DYEw8KgPbDMg+cv6wATF8SCHLdwldULYfPk+3/QrwugEb/xmSRQECX
+ E/8g3t7OKFPb6PSlyR9rXnRKZYgTw4jUTUbFpO1lVx/on0HOt6U0nI+VhKR6T3p48VYn
+ vMb1V9h+zuYe2R6KYDJ+3AUSeN5x0UYhIPT7GhsHrEvN1Q4hsXW+sISqFwjMealykRnQ
+ kr+1kjCU5JF0lz5yRUuATC3KWYQlEpFtHT1kGDH2PsBOKt3dnc8XLZyZ2IzY/YOxP4Lq
+ j4Dw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796219285; x=1796824085;
+ d=1e100.net; s=20260707; t=1796219342; x=1796824142;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=reZtHi1aMOQzgLNRtE3ElXWxCEVo7KVhQlTscL094Bw=;
- b=TQ8+WsWzNYixw8spweHZyAHz4SuJ5ZVooLeCSXFRuOJ+DvFJsZGhCoV3CppTGJ4kBv
- BNmjPjWl8PyOK6WGHv0Do8GcMnqnT18c9nKk0HnU+cuZzZwVD7PAi2OIMAQ4y5Ce+p1y
- RaFC1GbuLUvOP44sBnEhbAkPvtX9+cEZ19y8uUbOK4ZBKDebDijHOkug4XRsZ1z76Oil
- VgzeRDt8u3plUcucRgODnFf79qecyHv5qm2va0Z/tk8IudQlBqtApUVkRa8be6iX0kiL
- NVXs0X5Y1NAdn3/6YTDnF2Fe6LsXLi5jJojWMv8L7jJRx4RljwCFmkfr8OAo9X6w5+X2
- LMtw==
-X-Gm-Message-State: APuU4Z/ptlLvCXLIdYYZWEe/qq27YchOr2JVCCNlP+RrtDDtjm0qTCyk
- owYCVz94d1md+MOvINCApHjF10VXT2+zMa6PAZ3iVaCSVFAgsuscw3eB56ifi57Dj/1QqjdgmXQ
- eG5RWq8ZqEAlyrLdGuCnkDbfUGqFiPh4Tsp1zUgqIG/mezO3vWGQCUntfanbQsrcL0/DdaPzKNj
- A1sV7CFqu5AWVabxQCX1A8Pn4cvMp9Bv4=
-X-Gm-Gg: AZFdTZcEBON4iN+D9Pzeqz0qLANOSDiV+54TNc7dmKG8jJpYIlmA6s9rMyS08gydEj4
- 3/UBgQMNxOkvi7W/NEZnhZD0Rk2mJ5WHKoTmkqfEoIAOdy9g/p8I7KbAVnpEPIcdrKL+oLA+HOv
- PpICMHw+H1BGvhvGZvNlN4IYM0uwPTDoI7604TS2D8/Zfiyys1jvawGsaz4L6DXMIiueniOw3dz
- MTQgrQieh4s39VSmr5wQ2qa8AMjvCg2lyYl3WK4XLgd0key4tfF7wOGZLZ10ZM1tQyCx95eTriM
- eA==
-X-Received: by 2002:a17:902:db08:b0:2e9:5ed2:c394 with SMTP id
- d9443c01a7336-2f03f1ba92amr447487345ad.44.1796219285122; 
- Wed, 02 Dec 2026 05:48:05 -0800 (PST)
-X-Received: by 2002:a17:902:db08:b0:2e9:5ed2:c394 with SMTP id
- d9443c01a7336-2f03f1ba92amr447487105ad.44.1796219284538; Wed, 02 Dec 2026
- 05:48:04 -0800 (PST)
+ bh=EBOAjgkQeiccMGElp7bkcBkXXo8BpI03zYcybmlwI0Q=;
+ b=BL1okOyr3TonXZpCTZgMwHbzVEO6plks5S+ttWsa9OuhfvHBJamMBYIbb8pH9gftuI
+ LqXqyHh2cH2FxqQUCaPfjdRfGDYJOghk5UpJl/Ogg+O3ESQBUc9HC+H1q+bQy3JJpsrk
+ Bl6rHpiRlE/QcA8gW0X6xBCoPkEYH62aUPKvBXRzIUgPjkiG2hYXs/lkFxX3eGOipcWd
+ otzyPXGGycya+hlBY0tHj/SIIdy6KNZFMO//FpdPVQsEWOqlVIsY78ggHqRTAbw75rOM
+ A2ZVtoVbowGTm5/+vHQuZv2MuU+Uor7AGZ0LrRZxNSZGJtoQQ+GZ8wG7U53CJMCtKIm4
+ +ydg==
+X-Gm-Message-State: APuU4Z8qTeiILl/YY4BZfDjeewucu6n5pUYF8PTz5jdFbLdsoLcofwT3
+ k1kM2tOTPLUgSULTsZogOIQePeN7BNVJ6E+CNpXQYWwo3/TupD8+aQFXBxL6pf+gCdm6KvHnTac
+ nzBQLLfQR+KcDmiLuvxW8rbobE+DB0LGPMtTLSUy513OubjGC5S+sCAAvrF6rPjP6xGohGo+Mxi
+ v2kElFb3WqZUFYir6gDVMhrehRMG3toKM=
+X-Gm-Gg: AZFdTZdoMkFkEhjILzo2FS5bBbdooYcfjab4F5ga/pLBcLU1UxfXb1PYkDcQ+jsfM9E
+ 9jBDbaVgo0hPZ1m8vyTsYeTAZENvbSkzoR+F+6HgmzRJlmXYcS8MiZTNQSG7rj0bcgGHxTVpWCw
+ 29r5BkAu4fHWKxDoWzu5pk1TSYoVeTrGtkko4XllqvyPcok/ptzaQlZnemeEbDnUtwRdfY60eeu
+ ZSEXoytcpIw9bvZylnj/TQ02xC3AX1eLaxfXx3vvBYIW7mqaOPtMyGIoZrZBshdP5I2XrDWv/aJ
+ Ug==
+X-Received: by 2002:a17:903:1a68:b0:2e9:4175:3077 with SMTP id
+ d9443c01a7336-2f03f0fdaddmr416303025ad.15.1796219341751; 
+ Wed, 02 Dec 2026 05:49:01 -0800 (PST)
+X-Received: by 2002:a17:903:1a68:b0:2e9:4175:3077 with SMTP id
+ d9443c01a7336-2f03f0fdaddmr416302785ad.15.1796219341241; Wed, 02 Dec 2026
+ 05:49:01 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 References: <20261202134446.2060496-1-daoen.zeng@gmail.com>
- <20261202134446.2060496-2-daoen.zeng@gmail.com>
-In-Reply-To: <20261202134446.2060496-2-daoen.zeng@gmail.com>
+ <20261202134446.2060496-3-daoen.zeng@gmail.com>
+In-Reply-To: <20261202134446.2060496-3-daoen.zeng@gmail.com>
 From: =?UTF-8?B?TWFyYy1BbmRyw6kgTHVyZWF1?= <marcandre.lureau@redhat.com>
-Date: Wed, 2 Dec 2026 17:47:52 +0400
-X-Gm-Features: Aa3M54q5O_K2_u5SzHqg6zf95Zah1Pq-3O0K1PhsiLH5mv-KTPPAsxqU-eDJ2wk
-Message-ID: <CAMxuvaw0EUo3sc3_RJpPF2yNt-s3xd49cXAezPKf+Yy4G+-Aag@mail.gmail.com>
-Subject: Re: [PATCH v3 1/2] audio: clean up audio backends on exit
+Date: Wed, 2 Dec 2026 17:48:50 +0400
+X-Gm-Features: Aa3M54p9Zm2AGWXv5hcPTUNT5es-BPCJOKUFAGRXQh1xCUQO7w9-5LXbFQhV3Ec
+Message-ID: <CAMxuvawU+yATkGvUsLmA7fXQhp-h_Xt3qZRorcUMKB7-VML+2A@mail.gmail.com>
+Subject: Re: [PATCH v3 2/2] tests/qtest: add test for audio cleanup on exit
 To: Daoen Zeng <daoen.zeng@gmail.com>
 Cc: qemu-devel@nongnu.org, kraxel@redhat.com, farosas@suse.de, 
  lvivier@redhat.com, pbonzini@redhat.com
@@ -135,228 +135,122 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On Wed, Dec 2, 2026 at 5:45=E2=80=AFPM Daoen Zeng <daoen.zeng@gmail.com> wr=
 ote:
 >
-> A device can keep a reference to its audio backend (e.g. through its
-> audiodev property), and an open voice keeps a reference to the backend
-> too.  For that reason audio_cleanup() cannot rely on object_unparent()
-> to run the backend's instance_finalize() before the process exits: the
-> backend may outlive the audio subsystem and never finalize.  This is
-> what leaves a WAV output file with an unfinalized header on a normal
-> QEMU exit.
+> Add a qtest verifying that quitting QEMU with an active WAV audiodev
+> and an AC97 device flushes a valid WAV header on exit: the file must
+> be exactly 44 bytes, with a RIFF chunk size of 36 and an empty data
+> chunk.  Without the exit-time flush the RIFF size is still 0.
 >
-> Add an optional AudioBackendClass::cleanup() method and
-> audio_be_cleanup() to dispatch it.  In audio_cleanup(), walk the direct
-> children of /audiodevs and clean up each backend before calling
-> object_unparent(), so backends can finalize buffered data while their
-> subclass state is still valid.
->
-> Implement the method for the WAV backend: wav_flush_out() rewrites the
-> RIFF and data chunk sizes from the bytes written so far, then restores
-> the file position so later writes keep appending.  wav_fini_out()
-> reuses it before closing the file.  The flush only updates the file
-> header; it does not close the stream or tear down voices.
->
-> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/5047
 > Signed-off-by: Daoen Zeng <daoen.zeng@gmail.com>
 
-Reviewed-by: Marc-Andr=C3=A9 Lureau <marcandre.lureau@redhat.com>
+Acked-by: Marc-Andr=C3=A9 Lureau <marcandre.lureau@redhat.com>
 
 > ---
->  audio/audio-be.c     |  9 ++++++++
->  audio/audio.c        | 17 ++++++++++++++-
->  audio/wavaudio.c     | 51 ++++++++++++++++++++++++++++++++++++++------
->  include/qemu/audio.h |  3 +++
->  4 files changed, 72 insertions(+), 8 deletions(-)
+>  MAINTAINERS                      |  1 +
+>  tests/qtest/audio-cleanup-test.c | 50 ++++++++++++++++++++++++++++++++
+>  tests/qtest/meson.build          |  1 +
+>  3 files changed, 52 insertions(+)
+>  create mode 100644 tests/qtest/audio-cleanup-test.c
 >
-> diff --git a/audio/audio-be.c b/audio/audio-be.c
-> index ee065fa496..3f43f5c094 100644
-> --- a/audio/audio-be.c
-> +++ b/audio/audio-be.c
-> @@ -261,6 +261,15 @@ AudioBackend *audio_be_new(Audiodev *dev, Error **er=
-rp)
->      return be;
->  }
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index ad9dfc4389..52193a1591 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -3247,6 +3247,7 @@ X: audio/spiceaudio.c
+>  F: include/qemu/audio*.h
+>  F: qapi/audio.json
+>  F: tests/audio/
+> +F: tests/qtest/audio-cleanup-test.c
 >
-> +void audio_be_cleanup(AudioBackend *be)
-> +{
-> +    AudioBackendClass *klass =3D AUDIO_BACKEND_GET_CLASS(be);
+>  ALSA Audio backend
+>  M: Gerd Hoffmann <kraxel@redhat.com>
+> diff --git a/tests/qtest/audio-cleanup-test.c b/tests/qtest/audio-cleanup=
+-test.c
+> new file mode 100644
+> index 0000000000..201a5d79d1
+> --- /dev/null
+> +++ b/tests/qtest/audio-cleanup-test.c
+> @@ -0,0 +1,50 @@
+> +/* SPDX-License-Identifier: GPL-2.0-or-later */
 > +
-> +    if (klass->cleanup) {
-> +        klass->cleanup(be);
-> +    }
+> +#include "qemu/osdep.h"
+> +#include "qemu/bswap.h"
+> +#include "libqtest.h"
+> +
+> +static void test_wav_cleanup_on_quit(void)
+> +{
+> +    g_autofree char *path =3D g_build_filename(g_get_tmp_dir(),
+> +                                             "qtest-audio-cleanup-XXXXXX=
+",
+> +                                             NULL);
+> +    g_autofree char *data =3D NULL;
+> +    gsize size =3D 0;
+> +    QTestState *qts;
+> +    int fd;
+> +
+> +    fd =3D g_mkstemp(path);
+> +    g_assert_cmpint(fd, >=3D, 0);
+> +    close(fd);
+> +
+> +    qts =3D qtest_initf("-M pc -nodefaults -S "
+> +                      "-audiodev wav,id=3Dwav0,path=3D%s "
+> +                      "-device AC97,audiodev=3Dwav0",
+> +                      path);
+> +    qtest_qmp_assert_success(qts, "{'execute':'quit'}");
+> +    qtest_wait_qemu(qts);
+> +    qtest_quit(qts);
+> +
+> +    g_assert_true(g_file_get_contents(path, &data, &size, NULL));
+> +    g_assert_cmpuint(size, =3D=3D, 44);
+> +    g_assert_cmpmem(data, 4, "RIFF", 4);
+> +    g_assert_cmpuint(ldl_le_p(data + 4), =3D=3D, 36);
+> +    g_assert_cmpmem(data + 8, 4, "WAVE", 4);
+> +    g_assert_cmpmem(data + 12, 4, "fmt ", 4);
+> +    g_assert_cmpmem(data + 36, 4, "data", 4);
+> +    g_assert_cmpuint(ldl_le_p(data + 40), =3D=3D, 0);
+> +
+> +    g_assert_cmpint(g_unlink(path), =3D=3D, 0);
 > +}
 > +
->  static const TypeInfo audio_types[] =3D {
->      {
->          .name =3D TYPE_AUDIO_BACKEND,
-> diff --git a/audio/audio.c b/audio/audio.c
-> index 6f10ee470e..56f9e1c513 100644
-> --- a/audio/audio.c
-> +++ b/audio/audio.c
-> @@ -55,11 +55,26 @@ static Object *get_audiodevs_root(void)
->      return object_get_container("audiodevs");
->  }
->
-> +static int audio_cleanup_backend(Object *child, void *opaque)
+> +int main(int argc, char **argv)
 > +{
-> +    AudioBackend *be =3D (AudioBackend *)object_dynamic_cast(child,
-> +                                                          TYPE_AUDIO_BAC=
-KEND);
+> +    g_test_init(&argc, &argv, NULL);
 > +
-> +    if (be) {
-> +        audio_be_cleanup(be);
+> +    if (qtest_has_machine("pc") && qtest_has_device("AC97")) {
+> +        qtest_add_func("/audio-cleanup/wav-quit", test_wav_cleanup_on_qu=
+it);
 > +    }
-> +    return 0;
+> +
+> +    return g_test_run();
 > +}
-> +
->  void audio_cleanup(void)
->  {
-> +    Object *root =3D get_audiodevs_root();
-> +
->      default_audio_be =3D NULL;
->
-> -    object_unparent(get_audiodevs_root());
-> +    /* FIXME: Workaround for devices not being unrealized properly on ex=
-it. */
-> +    object_child_foreach(root, audio_cleanup_backend, NULL);
-> +    object_unparent(root);
->  }
->
->  void audio_create_default_audiodevs(void)
-> diff --git a/audio/wavaudio.c b/audio/wavaudio.c
-> index d247dd3ffe..0dd3801c1b 100644
-> --- a/audio/wavaudio.c
-> +++ b/audio/wavaudio.c
-> @@ -136,39 +136,64 @@ static int wav_init_out(HWVoiceOut *hw, struct auds=
-ettings *as)
->      return 0;
->  }
->
-> -static void wav_fini_out (HWVoiceOut *hw)
-> +static void wav_flush_out(HWVoiceOut *hw)
->  {
->      WAVVoiceOut *wav =3D (WAVVoiceOut *) hw;
->      uint8_t rlen[4];
->      uint8_t dlen[4];
->      uint32_t datalen =3D wav->total_samples * hw->info.bytes_per_frame;
->      uint32_t rifflen =3D datalen + 36;
-> +    fpos_t pos;
->
->      if (!wav->f) {
->          return;
->      }
->
-> +    if (fgetpos(wav->f, &pos)) {
-> +        error_report("wav: fgetpos failed: %s", strerror(errno));
-> +        return;
-> +    }
-> +
->      le_store (rlen, rifflen, 4);
->      le_store (dlen, datalen, 4);
->
->      if (fseek (wav->f, 4, SEEK_SET)) {
->          error_report("wav: fseek to rlen failed: %s", strerror(errno));
-> -        goto doclose;
-> +        goto restore;
->      }
->      if (fwrite (rlen, 4, 1, wav->f) !=3D 1) {
->          error_report("wav: failed to write rlen: %s", strerror(errno));
-> -        goto doclose;
-> +        goto restore;
->      }
-> -    if (fseek (wav->f, 32, SEEK_CUR)) {
-> +    if (fseek(wav->f, 40, SEEK_SET)) {
->          error_report("wav: fseek to dlen failed: %s", strerror(errno));
-> -        goto doclose;
-> +        goto restore;
->      }
->      if (fwrite (dlen, 4, 1, wav->f) !=3D 1) {
->          error_report("wav: failed to write dlen: %s", strerror(errno));
-> -        goto doclose;
-> +        goto restore;
-> +    }
-> +    if (fflush(wav->f)) {
-> +        error_report("wav: failed to flush header: %s", strerror(errno))=
-;
-> +    }
-> +
-> + restore:
-> +    if (fsetpos(wav->f, &pos)) {
-> +        error_report("wav: failed to restore file position: %s",
-> +                     strerror(errno));
-> +    }
-> +}
-> +
-> +static void wav_fini_out(HWVoiceOut *hw)
-> +{
-> +    WAVVoiceOut *wav =3D (WAVVoiceOut *) hw;
-> +
-> +    if (!wav->f) {
-> +        return;
->      }
->
-> - doclose:
-> +    wav_flush_out(hw);
-> +
->      if (fclose (wav->f))  {
->          error_report("wav: fclose failed: %s", strerror(errno));
->      }
-> @@ -184,10 +209,22 @@ static void wav_enable_out(HWVoiceOut *hw, bool ena=
-ble)
->      }
->  }
->
-> +static void wav_cleanup(AudioBackend *be)
-> +{
-> +    AudioMixengBackend *s =3D AUDIO_MIXENG_BACKEND(be);
-> +    HWVoiceOut *hw;
-> +
-> +    QLIST_FOREACH(hw, &s->hw_head_out, entries) {
-> +        wav_flush_out(hw);
-> +    }
-> +}
-> +
->  static void audio_wav_class_init(ObjectClass *klass, const void *data)
->  {
-> +    AudioBackendClass *be =3D AUDIO_BACKEND_CLASS(klass);
->      AudioMixengBackendClass *k =3D AUDIO_MIXENG_BACKEND_CLASS(klass);
->
-> +    be->cleanup =3D wav_cleanup;
->      k->max_voices_out =3D 1;
->      k->max_voices_in =3D 0;
->      k->voice_size_out =3D sizeof(WAVVoiceOut);
-> diff --git a/include/qemu/audio.h b/include/qemu/audio.h
-> index cff8a334f3..15670c1c40 100644
-> --- a/include/qemu/audio.h
-> +++ b/include/qemu/audio.h
-> @@ -71,6 +71,8 @@ typedef struct AudioBackendClass {
->      ObjectClass parent_class;
->
->      bool (*realize)(AudioBackend *be, Audiodev *dev, Error **errp);
-> +    /* Called before object_unparent() and must not close voices or stre=
-ams. */
-> +    void (*cleanup)(AudioBackend *be);
->      const char *(*get_id)(AudioBackend *be);
->      SWVoiceOut *(*open_out)(AudioBackend *be,
->                              SWVoiceOut *sw,
-> @@ -112,6 +114,7 @@ typedef struct AudioBackendClass {
->  bool audio_be_check(AudioBackend **be, Error **errp);
->
->  AudioBackend *audio_be_new(Audiodev *dev, Error **errp);
-> +void audio_be_cleanup(AudioBackend *be);
->
->  SWVoiceOut *audio_be_open_out(
->      AudioBackend *be,
+> diff --git a/tests/qtest/meson.build b/tests/qtest/meson.build
+> index 6e2938d913..95316bcf4e 100644
+> --- a/tests/qtest/meson.build
+> +++ b/tests/qtest/meson.build
+> @@ -103,6 +103,7 @@ qtests_i386 =3D \
+>    (config_all_devices.has_key('CONFIG_VIRTIO_BALLOON') ? ['virtio-balloo=
+n-test'] : []) + \
+>    (config_all_devices.has_key('CONFIG_Q35') ? ['q35-test'] : []) +      =
+                    \
+>    (config_all_devices.has_key('CONFIG_SB16') ? ['fuzz-sb16-test'] : []) =
++                   \
+> +  (config_all_devices.has_key('CONFIG_AC97') ? ['audio-cleanup-test'] : =
+[]) +               \
+>    (config_all_devices.has_key('CONFIG_SDHCI_PCI') ? ['fuzz-sdcard-test']=
+ : []) +            \
+>    (config_all_devices.has_key('CONFIG_ESP_PCI') ? ['am53c974-test'] : []=
+) +                 \
+>    (config_all_devices.has_key('CONFIG_AMD_IOMMU') ? ['amd-iommu-test'] :=
+ []) +             \
 > --
 > 2.47.3
 >
