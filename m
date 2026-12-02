@@ -1,115 +1,133 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67FFB606A31A
-	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 13:29:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A52D5606A323
+	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 13:35:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=qaVR+eds
+	dkim=pass (2048-bit key, unprotected) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=IlDpoFBz
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nongnu.org;
+	 s=lists1p-gnu-org; h=From:MIME-Version:Date:Subject:To:in-reply-to:
+	references; bh=uTT2AkkUgP3MIPjGYp5SGZfdnQWl3h8sL3y6aJV1SMY=; b=IlDpoFBzrE/PWE
+	7yJ/NRbwXG9QbMKRGhBQLUVGW5JHnGz0rZKBdEGGSvV8p3SE2uw2Rs/Uuy8ExKyx+3JL20U8fTiCa
+	TEdcPn316vNcSdJ9s+ncA2RkqAuSnP95NcyQFw12EypG4eDjEFls+3JvwHRTRT5On1qg0MEOFlKHP
+	F2Fiz1y26/Rrnpar14InzATsAeuJLZAPlDL9qNW/l1MlHdbQm3O6L/jcENJayhZgDdjrUYMhxx4IF
+	QNNc9aMxdtqWZuHC1Haib3/4j3THVoL5oKOIGPNpQJBTqwR6ZdCznNDljNzHS0ruZrzwqnYK03KNc
+	HJfKihqentbxXPxSHFjg==;
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYkOj-00040C-0F; Wed, 02 Dec 2026 08:29:25 -0500
+	id 1xYkUb-0005yX-J0; Wed, 02 Dec 2026 08:35:29 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xYkOg-0003yk-0v
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 08:29:22 -0500
-Received: from mail-yx1-xb129.google.com ([2607:f8b0:4864:20::b129])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xYkOd-00008U-Al
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 08:29:21 -0500
-Received: by mail-yx1-xb129.google.com with SMTP id
- 956f58d0204a3-67ea52372f7so1736085d50.1
- for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 05:29:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796218158; cv=none;
- d=google.com; s=arc-20260327;
- b=P/Md85wYbA9eSfLNi58QWZAJw33WbKabwZOd0KKUUlpwo3PF2tAx+OdvCZRuzFdbGo
- f7IrXUK6dKSeaIvAoc/YshrQi3zBgkwnUkQh4ox8IwXc9jQaMG+o44pJDDhKa36ovnbD
- lneeJhRTwT2BSp1uHEC8uUDHzI9mMOjEL8reYl2fMkHh9p/BIZy1RHE6tFomra0ZCnrr
- L/iSLV0V1rIxG+Wpf9Q4W0fDY8MJdXQsg2QOopwUV6+eYS3/a7XslhKJpW8rnXohUPgU
- 70z7aUQsPhrHMdafkZMp/wDuYPvucfe0pjWcCtrYJz8VpnFFr9HIIBCANVP/LCLetWE5
- rTNA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=KpOgjARi8d5V7RMh7OtBwCkCHIniQ5AiDjUuDDT6EkI=;
- fh=7CTitiEYriuGIhO2rLfhBqGDRjmeIVGpqYFQBXdL50w=;
- b=C3KA10kjKeS5bOmgLlGMwVKo6yXho7fmi8PJIs8RefhAn6dA6y8RXPQ2DXykEmwAOR
- 84FGLnlo5aUoG9egBl6XtKl2gSqgaoYwU6LMgeXCDTPbufteY9v6AkyZ66AFaNJuIa4C
- un6sqSSyxABAeYMn986hSBJX2lv1KMPRqR1KXMqRnQhsck534eUnnT56eEW7+KHpKHN7
- NuCFgs3CiPXQ+p3PrTjnzZrPGa89iYF1je2GOPMu0sAW2QB5xS9e8ohpJ2mZ62dBeR8p
- TGcB7DMIUex9j2/ShoUf8YHlfGCyqtQlJUpW9XLPGmzhZ3oKIRqNV29Jfn063pDKFCMx
- 9vhA==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796218158; x=1796822958; darn=nongnu.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=KpOgjARi8d5V7RMh7OtBwCkCHIniQ5AiDjUuDDT6EkI=;
- b=qaVR+edsSRYgJ1LxfjY4y8/6gdPV4lIoNWC2W1YBZIZv57TNeezcPNx77M5zIrAcHd
- PEIRMugU+xm10/2VGr/D+c+yA8qLwPjgAf2CsU7Xl0J8/Ia/O1EUggp7q0JiJ0Ic0qyJ
- 2BvNGDIkyiA4u3L7Ag6mc04dLJ1oyHGZOkcK233I47rX3a4aeoEL8f0TUDKAnOFrb5Lw
- bBTo6bYWrDAqDhoAyZ3Mt8179Djuw+xfrJgnPQ4bTmihaSKtRzfS5fDHSjSa+O0UjqIO
- Vh10CB0mm0shcTrsl1COfDbDbIvhWTTZJbO6h/ZvYjX232hxnQJmmvUgKYoRayoGSsO6
- iuGw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796218158; x=1796822958;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=KpOgjARi8d5V7RMh7OtBwCkCHIniQ5AiDjUuDDT6EkI=;
- b=a1y4qEpiD6fI3Mb0yQ4zuygFE+7ze/sThulN3TEKXwrgcrrQtQph9fLhqlf+VC6OlW
- PAN01V8/pDjarGKxrOQjRY2+N1cALm727Dd3A7D6tKbOVO/sdIYKBknJJ8XjTJGpltLs
- jv5ayK4ZIFIKpB5HhhOTuis6MX7AGBQzCW2mit5vcJYzhCHkfrFayVCbI2g5KvFvff5i
- 9TcR6PitjijgVcrzOqj/uMiZS3UvqjC5bPlw+kG5Tv7Fv4B7YupBOEK4zVzKLN6koVxr
- p/Au+fgQ1kzgkYgXFbFnkuC26rZxNyvw80ue64b6w+OTwpl2nZ+A8tme33H34wGkP6K2
- lauQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErE+52gtU55Wdji9GWCdPurz3Hp4Nm7HpDiqkLVtESxeh+nOvcN8ryPgvEVoQ+WtKMUsMNfq58dQ783A@nongnu.org
-X-Gm-Message-State: APuU4Z8q2iKC7GJ0SlATIjPuM+W0q+E4UwjX94PSpeacFPDKRAvu7aHi
- ltri4PbQHASNWbtk/cTgOJPySI/W7FKvxcvke689GTjzbxzH5YzTA0SMg0U7/FX4W72yWVa6XyI
- AnPYTbxZXqFar05oXxwLGMfbvl8RKv3+rWSzpameoDQ==
-X-Gm-Gg: AZFdTZeDI1iXjA3n1UPvyY2XSZJO7oswdge57kqIHUoDAJOvEbCo6E9dwbNNXab13Mr
- /1gyLIDk5R98skzblAEMSlhNgK03rh/tLCn1FhAQywxH72tuJrTzSagLUke1louw2uyENvYzDUR
- PD0GRkPFZ6M4VAsre+ox03dL5pDRGhRsJGK96sOos+J/woAgpfAxKQTGM/RQmOK6/L9youR2giC
- QMPF8FVN1MhGZABS2EdDV++0gUZJC7SKjPFpyROg/9FPfhlIZy0x7RqsYXZslbugpbqgEqRtGpa
- LxLmo+34kK1ujXZ7CNj4PAl7tri5TGoMeufnxi2lElxYIx11lRUSATsEudKxB/GpnXt1CxW0TiK
- IO07/kv4bjH+VNnvWuS/KKUe15748EIYo96tAxyIGRVwjgVisw6qre76roAqc55qCVSftxCRo7R
- TvG1lnyBEXoYPMl+SqhkoYUldXh57nbMvnKFdLNo8M9w==
-X-Received: by 2002:a05:690e:b8e:b0:67d:a102:b8f4 with SMTP id
- 956f58d0204a3-67dec16b427mr15127533d50.0.1796218157711; Wed, 02 Dec 2026
- 05:29:17 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <arkadiusz.grzelka@arivemb.com>)
+ id 1xYkLA-000318-Of
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 08:25:44 -0500
+Received: from mail-southindiaazon11021081.outbound.protection.outlook.com
+ ([40.107.57.81] helo=MA0PR01CU012.outbound.protection.outlook.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <arkadiusz.grzelka@arivemb.com>)
+ id 1xYkL8-00053v-St
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 08:25:44 -0500
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=va8zrQ8iIZlk4uGPYkr07/fRuu+iOPra60gjzExC7XSs1MtoMGMw+XCKfNHa9XyJSZNlElsfICV4EoUExTDFjUvF1Iy6maEMO/vl5SWCeKAEHWzBa9aZUfwdJSGtDKuc/YCoHy5qVLWRfAYkgNXNXGkoZ/Th/xRBrjelQC+mNcRa5ixIqOfEgmzKPLf4NiGALtblLMsWPF3TUpjFCt+tpRYqPYVlga3oVIT4Y2QqdkszL0TKRTSRuNPiaPY0XuQm13Mz7IJ3d6htL8XEkZjCZWQbT5PfnbON7S6Z+0PdiR37vCLDwH/3cXS+h3BgpvSWSsR7nQpozl+BgW0x3AEMrQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=uTT2AkkUgP3MIPjGYp5SGZfdnQWl3h8sL3y6aJV1SMY=;
+ b=Jmq8WrEJTzy2sj2cFxPM1BBASGB9py2aiByxyAaf9XPUR1m4AToMBzBwnxvI/JRYMxBe30TV8t/EXLKQhxsbH80Op4vsQgAHTshc9V390dTHjfqTeXrITLQbZ6f1cL0skb469/NPR9g/Rfh/1fHrxZ1IYbak8XhnheDHbmIpFb3FrBokUDH5O5EeOWjfbspTZ+Fwa+yKEm/+MPT3qZooTzc+E4qgymRBuGupwFsK5opgDuBzBGOif75Agi5ciQD0wFGDHgG1jjSE0YYda6+A2LwaeBk8Pfw7VnIGI6rfNlMQ9epsNIUaLsl1sdpsYpsb+zgKbprze04AqDHwXbZopg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=arivemb.com; dmarc=pass action=none header.from=arivemb.com;
+ dkim=pass header.d=arivemb.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=arivemb.com;
+Received: from PN3P287MB1189.INDP287.PROD.OUTLOOK.COM (2603:1096:c01:196::14)
+ by PN2P287MB1197.INDP287.PROD.OUTLOOK.COM (2603:1096:c01:1b5::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 13:20:34 +0000
+Received: from PN3P287MB1189.INDP287.PROD.OUTLOOK.COM
+ ([fe80::edbd:4f01:ca92:72c3]) by PN3P287MB1189.INDP287.PROD.OUTLOOK.COM
+ ([fe80::edbd:4f01:ca92:72c3%6]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 13:20:34 +0000
+To: qemu-devel@nongnu.org
+Cc: pbonzini@redhat.com,
+	alex.bennee@linaro.org
+Subject: [PATCH] replay: split long instruction gaps into several
+ EVENT_INSTRUCTION
+Date: Wed,  2 Dec 2026 13:20:30 +0000
+Message-ID: <20261202132030.7-1-arkadiusz.grzelka@arivemb.com>
+X-Mailer: git-send-email 2.47.3
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: BE1P281CA0400.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:b10:80::13) To PN3P287MB1189.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:c01:196::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261201-4836-cpu-host-error-v3-1-e8ebdbadc4e7@gmail.com>
- <aw_daboxUBSi-_KL@redhat.com>
-In-Reply-To: <aw_daboxUBSi-_KL@redhat.com>
-From: Peter Maydell <peter.maydell@linaro.org>
-Date: Wed, 2 Dec 2026 13:29:04 +0000
-X-Gm-Features: Aa3M54qdoEGZcpgwJywzeS1VyU58bGR5j8z3XvgO8MyRbsOTgv65vDRbd_9rRdY
-Message-ID: <CAFEAcA8-Ksb9zC6SHZECa3wDHKpWcBku+8AXCQNqJSkKuJ3QZA@mail.gmail.com>
-Subject: Re: [PATCH v3] target/i386: make error message for -cpu host more
- informative
-To: =?UTF-8?Q?Daniel_P=2E_Berrang=C3=A9?= <berrange@redhat.com>
-Cc: Andrew Nguyen <xmphyr@gmail.com>, qemu-devel@nongnu.org, 
- Paolo Bonzini <pbonzini@redhat.com>, Zhao Liu <zhao1.liu@intel.com>, 
- =?UTF-8?Q?Philippe_Mathieu=2DDaud=C3=A9?= <philmd@oss.qualcomm.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2607:f8b0:4864:20::b129;
- envelope-from=peter.maydell@linaro.org; helo=mail-yx1-xb129.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PN3P287MB1189:EE_|PN2P287MB1197:EE_
+X-MS-Office365-Filtering-Correlation-Id: 832e7c91-75b7-40a5-f2b7-08df50770c27
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|366016|1800799024|376014|23010399003|56012099006|261021123027099003|261026140227099003|261021121427099003|261102123227099003|261028144727099003|10067099003|261022105027099003|261022075727099003|261009223027099003|18002099003|3023799007;
+X-Microsoft-Antispam-Message-Info: KdauImkmmKTVaPlld3Qg8MVnBd7cQrGKl9U3YOvWKVYib2h4h4TEry0Dr4k/9sBBiV1hT97TWG+fEqkq42BT+qtDTdt3L9MlDxBGGPo8Dy8E1GDfOZJYnDPPS5Jqt2R8yY7LR/5FkDmXFS/bg6cmfkMGoDvJcifnjhcz9AUsCcwK7LE/olxzcVOlYM1QhCYpHaXC2XDdMHntygDn58GnDUPBWVoUPop8lOx1RI6WTJKvcxp23Cb7uWkpnLcnmu5o+wbSIh0dNmSRUgZ88BE7lCnzk5KzQgchKamZ8RpCUrW65WKtQagXhzS3UIl6/NDlNdLNYkj8Swc0RFdfC5gZC+RuY8aPmanDUd+v1JB4VyTCB0eHVQxZmNgU9Ll9xo0Fnaw0sg3dxmis9yagr6sSVm12P4BOCawJ3v/05/g9C4cyparrJU+pPp8lSilq56SXLzES/FZKPp0b+R2N1KOmybxrHEJjueAUG96Hjjq8MsRUxe6xQzRJ8LanQShPDfFdPezjkVv10OFKqgelEYOKmlj+3Hlv9bfx6XJPQ0FmVl2Yviqaz4dp6KjU5Y0Zq2b+B40riKrbjK3vrOotxvHuGkiXkdM7tZj5wIYL4E9Bo32+op+Ihh0pdV8BD/UKhAGXBlK9YjIuJUBHz6OWpdLerIXSxReo1p1VchUuVzSIapA=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:PN3P287MB1189.INDP287.PROD.OUTLOOK.COM; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(56012099006)(261021123027099003)(261026140227099003)(261021121427099003)(261102123227099003)(261028144727099003)(10067099003)(261022105027099003)(261022075727099003)(261009223027099003)(18002099003)(3023799007);
+ DIR:OUT; SFP:1102; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?7s/oEEZBpwyCAJWOiCTtswKgFyyyGDBt+Z1/PNdu4a8rVi+5IPOtT0wESwxT?=
+ =?us-ascii?Q?KyVRQVNBBI3yD1w1yKtz6gNH1iufsRfTAh3jWBxaSPl6HQbl7TECPGAMrf9H?=
+ =?us-ascii?Q?uLuZw3RMfpkZu9Wk8JhEmXj8QuqwouMqJe90Q1k1b6AIJUZkKm4/gbdQ1UJh?=
+ =?us-ascii?Q?zExKRH+KNH42Ef/ZJCMqutEUAz+fSufJCXTcJeZ98PwRqHcN5jte3uEPWz+X?=
+ =?us-ascii?Q?aVizWScizQirtcURtV8wm+itnwqu0CqBAUFhMK+thYlt3h4N4+rNatcE5yoV?=
+ =?us-ascii?Q?l2lQa/HnYZKkP12f1hhXJGlY2csqzGWnQeLikdi12Yfd6xK7mWwquyIe88rm?=
+ =?us-ascii?Q?l9O++aF+t1lrswx4XqEvE6fakBsSABt++YeH+zEcg4fS94sZmrictIcgm6DO?=
+ =?us-ascii?Q?TDaqT0aSElRoyOre0Nc/DpYnHQaO8HSKuVQj2bWupRku+Md5IMzEPZfKsIi5?=
+ =?us-ascii?Q?9HbaU+f+l4L3iuOpL5AcL7tmvoBu56zY5OWVN4xB8eIXU9OWFd0LlDfnunme?=
+ =?us-ascii?Q?dSBW1BKAHAjl2FfwAVLTegaDKwEW9NHbL2kd9cPgyVLFzPqTVuvQzkt6H9pu?=
+ =?us-ascii?Q?5Aaxsfld1Ds6kAs/dpNTRjyahfTO0i3xDTX0rsaytsXWp90yXDzFtUs3vQac?=
+ =?us-ascii?Q?JtoN9qxXZdbXNsZ5cLBI/nYL/2w16lkUMWu4AykhwSaItDc3ee6PYQqbRZI2?=
+ =?us-ascii?Q?W5+zdLQ5MoXPTn4GU1u4q7h01V+uvNSQ/iOUCO5ZAitUUxnjaJc0/XOv6TJa?=
+ =?us-ascii?Q?RjZOva1Ok+CfGhSNx0eR/Hv32351wfJVokHLoQ/IJ5eoxKQbalBG+9WRQ2cs?=
+ =?us-ascii?Q?xmaCV1nlPV6zECf86PjXwqG5HuyjIFAh4WV8NAGDPaz69nSZRvP1a8gfZUHF?=
+ =?us-ascii?Q?eV3WI98737AqXFlXYhhaJaSVemj8uUSaoDbXLO2oBbIlHwhimeN6T50X+E+6?=
+ =?us-ascii?Q?trlOBeWnjQfHZO7K5CZcyoSiagsTK3NZTmkIjSWiqRkKtwe/gZ58Hk/ElsvG?=
+ =?us-ascii?Q?E3AN/mUyViO/qg2IOtwjSR+EWmZf00LEKq9CnON8afdSEGj5zWB0mQaiWWRF?=
+ =?us-ascii?Q?9W6A1dFBQvi9UlikKi518KmdBWbs5yJhk0RhUg0BQXFfiIQ8q9cPalsWhflz?=
+ =?us-ascii?Q?+I97VVWTCUZ2HEBVS2FyGHkHbbOVVQx3lPr3eAPJt7CjPJPMaTtm7uR3/FA5?=
+ =?us-ascii?Q?ps3gQ/o2sUDy0+bnu8j5SCeL+JhJtFdY/g1qRdfpiiyMHXt+dVd2sB9kLgSy?=
+ =?us-ascii?Q?vCJHMTa+WYHXC5JnVitY7eCUByYYOYsdEfijm41Boujdt/KROMPE1qMraaS5?=
+ =?us-ascii?Q?wOv/jdW+TolrWgJwl8S1x0ekGwtjpHnm8ZUV7aDCinHB3TnGKaeMOabZ2S6A?=
+ =?us-ascii?Q?4qe09IG0Z41X9PyBIaSQ6gSfe+SbfO/M1jzQ63FOYzhVTU9ehKBcUtCgpBZX?=
+ =?us-ascii?Q?ZOYmz+XEwyUuND02W9J6XFKLW0biXsgCzSUc2TO1Lx2rm2WQuRN/tCNcvIo7?=
+ =?us-ascii?Q?7SeHXL+aCR2M4reddV89STgjZ8jy0j0O/PMDI9YojfwvGOQpKrKDhyBiDvF9?=
+ =?us-ascii?Q?cZVkqHLroKL6FLUQOijY2WDNmM9iROiVeloekVtQKdZGwrNTl9K3v6JbzXQc?=
+ =?us-ascii?Q?AB558oBX9sUykaCixdtiiGE1na9RfBKx+eEc5euLABRjKlTyHeu69jefVYCg?=
+ =?us-ascii?Q?CtLA7k8kDS2dnQj1JTxR9qgw2rD6xTrjqgNlDqNvF2pVl13eJVVig5eVlq05?=
+ =?us-ascii?Q?oU7rmavu+O+xfxFvFRFnALs31O8SS7w=3D?=
+X-OriginatorOrg: arivemb.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 832e7c91-75b7-40a5-f2b7-08df50770c27
+X-MS-Exchange-CrossTenant-AuthSource: PN3P287MB1189.INDP287.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 13:20:34.7537 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 0da69f4d-e180-47b8-9ef2-0eda68c86ebf
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 1jBPONXlKbdUFrtZYoVRS1gXdYLd0zMYRn8CUdDqhE3CuL1IFYXdvIaGHDHTwpysiDsQRBpCoSZJmJKQd0DBwKmZuLRU5B30cH6MiMCHbeM=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PN2P287MB1197
+Received-SPF: pass client-ip=40.107.57.81;
+ envelope-from=arkadiusz.grzelka@arivemb.com;
+ helo=MA0PR01CU012.outbound.protection.outlook.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_NONE=-0.0001,
+ RCVD_IN_MSPIKE_H2=0.001, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Wed, 02 Dec 2026 08:35:26 -0500
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -119,84 +137,99 @@ List-Post: <mailto:qemu-devel@nongnu.org>
 List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
+Reply-to:  Arkadiusz Grzelka <arkadiusz.grzelka@arivemb.com>
+From:  Arkadiusz Grzelka via qemu development <qemu-devel@nongnu.org>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-24.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 2 Dec 2026 at 08:57, Daniel P. Berrang=C3=A9 <berrange@redhat.com> =
-wrote:
->
-> On Tue, Dec 01, 2026 at 10:58:34PM -0600, Andrew Nguyen wrote:
-> > "-cpu host" by itself is not permitted; an accelerator must be
-> > provided as well. Not only did the original code for this not even
-> > check if an accelerator was not being used, but it also did not list
-> > the accelerators for some host OSs, notably WHPX for Windows.
-> >
-> > This change adds a check for a hardware accelerator and adds WHPX and
-> > NVMM to the list in the error message when no accelerator is provided.
-> > This change also moves the list to be returned by a function in an
-> > easier-to-find spot to make appending more hardware accelerators in
-> > the future easier.
-> >
-> > Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4836
-> >
-> > Signed-off-by: Andrew Nguyen <xmphyr@gmail.com>
+In record mode the instruction count is written only when a replay
+event happens. A guest that spins with no timer, interrupt or I/O
+(and with -icount sleep=off, so no warp checkpoint is taken) produces
+no event, and the gap since the last one grows without bound.
 
-> > diff --git a/include/system/hw_accel.h b/include/system/hw_accel.h
-> > index f0c10b6d80..04608073f7 100644
-> > --- a/include/system/hw_accel.h
-> > +++ b/include/system/hw_accel.h
-> > @@ -54,4 +54,14 @@ static inline bool hwaccel_enabled(void)
-> >          || whpx_enabled();
-> >  }
-> >
-> > +/**
-> > + * hwaccel_names:
-> > + *
-> > + * Returns: String of supported hardware accelerators.
-> > + */
-> > +static inline const char *hwaccel_names(void)
-> > +{
-> > +    return "kvm, hvf, whpx, or nvmm";
-> > +}
+replay_advance_current_icount() truncates that gap to an int. Past
+2^31 instructions the final replay_save_instructions() from
+replay_finish() sees a negative value and aborts on
+assert(diff >= 0), leaving an empty log. Past 2^32 the value wraps
+positive again and the log silently holds a count 2^32 too small, so
+the replay ends early.
 
-> > @@ -10226,9 +10227,11 @@ static void x86_cpu_realizefn(DeviceState *dev=
-, Error **errp)
-> >          return;
-> >      }
-> >
-> > -    if (xcc->host_cpuid_required && !accel_uses_host_cpuid()) {
-> > +    if (xcc->host_cpuid_required && (!accel_uses_host_cpuid() ||
-> > +        !hwaccel_enabled())) {
-> >          g_autofree char *name =3D x86_cpu_class_get_model_name(xcc);
-> > -        error_setg(&local_err, "CPU model '%s' requires KVM or HVF", n=
-ame);
-> > +        error_setg(&local_err, "The '%s' CPU type can only be used wit=
-h "
-> > +            "hardware accelerators %s", name, hwaccel_names());
->
-> This results in us telling the user to enable a bunch of accelerators
-> that are not available on either their architecture and/or their OS.
-> The existing erorr message had that problem, and this change just
-> makes it more obvious. Check the CONFIG_xxx variables to determine
-> what hardware accelerator is available on the platform.
+Compute the gap as int64_t and write it as several EVENT_INSTRUCTION
+records of at most INT32_MAX each; the reader keeps the count in an
+int. Replay already consumes consecutive EVENT_INSTRUCTION records:
+when one is used up, replay_finish_event() fetches the next one. The
+log format and REPLAY_VERSION are unchanged.
 
-And either way we still have a problem that we were trying to avoid:
-the code needs to be updated for every new accelerator we add, and
-people forget to do that.
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5067
+Fixes: 26bc60ac82f8 ("replay: introduce icount event")
+Signed-off-by: Arkadiusz Grzelka <arkadiusz.grzelka@arivemb.com>
+---
+Reproduced:
 
-We could either:
- (1) iterate through the TYPE_ACCEL objects and call a (new) method
-     on them to ask "does this accelerator support "-cpu host"
-     (that method would also be usable in accel_uses_host_cpuid())
- (2) use a more generic error message that doesn't try to explicitly
-     list the other options required for "-cpu host" to work
+aarch64 -M virt -cpu cortex-a57, guest 00 00 00 14 (b .) as -bios,
+-icount shift=0,sleep=off,rr=record, stopped past 2^31 + 2^27.
 
-thanks
--- PMM
+Checked after the fix:
+
+- SIGTERM and QMP quit: exit 0, logs of 144 and 155 bytes.
+- Replay with replay-break 2^20 before the end, and on the 2^31 and 2^32
+  record boundaries: STOP at the exact count.
+- An unpatched binary replays a split log correctly; log format and
+  REPLAY_VERSION unchanged.
+- Not tested: snapshots or replay-seek inside a split gap.
+
+ replay/replay-internal.c | 11 +++++++----
+ replay/trace-events      |  2 +-
+ 2 files changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/replay/replay-internal.c b/replay/replay-internal.c
+index 4839f2b632..89ca98389c 100644
+--- a/replay/replay-internal.c
++++ b/replay/replay-internal.c
+@@ -278,17 +278,20 @@ void replay_mutex_unlock(void)
+ 
+ void replay_advance_current_icount(uint64_t current_icount)
+ {
+-    int diff = (int)(current_icount - replay_state.current_icount);
++    int64_t diff = current_icount - replay_state.current_icount;
+ 
+     /* Time can only go forward */
+     trace_replay_advance_current_icount(replay_state.current_icount, diff);
+     assert(diff >= 0);
+ 
+     if (replay_mode == REPLAY_MODE_RECORD) {
+-        if (diff > 0) {
++        while (diff > 0) {
++            int32_t step = MIN(diff, INT32_MAX);
++
+             replay_put_event(EVENT_INSTRUCTION);
+-            replay_put_dword(diff);
+-            replay_state.current_icount += diff;
++            replay_put_dword(step);
++            replay_state.current_icount += step;
++            diff -= step;
+         }
+     } else if (replay_mode == REPLAY_MODE_PLAY) {
+         if (diff > 0) {
+diff --git a/replay/trace-events b/replay/trace-events
+index e9c887a6c5..290c08809f 100644
+--- a/replay/trace-events
++++ b/replay/trace-events
+@@ -9,4 +9,4 @@ replay_get_dword(uint32_t dword) "%08x"
+ replay_get_qword(uint64_t qword) "%016" PRIx64
+ replay_fetch_data_kind(void) ""
+ replay_get_event(uint32_t current, uint8_t data) "#%u data=%02x"
+-replay_advance_current_icount(uint64_t current_icount, int diff) "current=%" PRIu64 " diff=%d"
++replay_advance_current_icount(uint64_t current_icount, int64_t diff) "current=%" PRIu64 " diff=%" PRId64
+
+base-commit: 3c061218fcf37a98c944ecb88cff56f94f5c0a43
+-- 
+2.43.0
+
+
 
