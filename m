@@ -1,141 +1,155 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43A87606A32C
-	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 21:34:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4F99606A32C
+	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 21:36:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KVyRSsHz;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ecQH0dRy
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Q3RevdFK;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RiPP0k8o
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYry6-0006gr-Nq; Wed, 02 Dec 2026 16:34:26 -0500
+	id 1xYrz8-0007Ec-II; Wed, 02 Dec 2026 16:35:35 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
- id 1xYrxz-0006gF-R7
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 16:34:20 -0500
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+ id 1xYryy-0007DO-MZ
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 16:35:21 -0500
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
- id 1xYrxx-00014W-TL
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 16:34:19 -0500
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+ id 1xYryx-0006Dd-0Z
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 16:35:20 -0500
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B2LGoK32211522
- for <qemu-devel@nongnu.org>; Wed, 2 Dec 2026 21:34:16 GMT
+ 6B2LGApU4132394
+ for <qemu-devel@nongnu.org>; Wed, 2 Dec 2026 21:35:17 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:date:from:message-id:mime-version
- :subject:to; s=qcppdkim1; bh=vHwaBHcdNJCALhYNBXJ94NpClnR1tJ2uN/M
- GJwrcJIs=; b=KVyRSsHzsgn1TVEXohq6liXKR5J9l6ucSIc5ENKUeswwmbceflc
- dkg422NT1K6y/uQ/jEbxnLMLb+fqdCpRnCvsnpuQDN023A45vN6XLkKlK+yMJYYs
- qaFXxcobUkNDGHMB4iFA6c5QTyQM74tIBXSCYyPC73M1ARGAkSbwvpIykxDsws3P
- GoG4tXip0x9bH0w0uZNrOK3McaCcvoT9nly+aU56y8OS8BArC0Osa9sVNqkYO1X5
- mII7fzv+Jph7V4GVYYftX609SP4iWt8q5fbUxs97UCnxHCxvXSvsqEYABsijv1cj
- tK4+/ByO6yjxj7l3SYcSDHsfHr7VU2isLwA==
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com
- [209.85.216.72])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jaj432eq1-1
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ sMA8FDUQmp/uQo5w9p/r782lX8XytnolxiMd2ynIRCo=; b=Q3RevdFKUDrMrmzk
+ OLL+1rypsZRZkKqPZrpIkuCt5JIDzkHbPya114cWk3ocnwvOyt1YpixZtm1LmBpa
+ q3vb5yfAIwThQsWmSIR96cAsgbKhIzCeHsLQ3BfF4wC3hkdff1pCnJ5pKXc9kJVK
+ Nn67n5I5IY3DfMGFjNPX7QDEd+0xhkKvE/ypUrxwkIwy2egrL7/ZDJc5nnj1fMZ9
+ 7KvzLpGImDyC1863+sH2EGedHepylxwhntBLlTutzO1CZdxX6Qgx0zZTU307UyP4
+ J69hBHFmLvdHDs4KpuY9t6jJZ2+p/m7oYVr0ivSRKE2Y5JEZ1TvMHGjoOKQcKXjb
+ RJUVrQ==
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com
+ [74.125.82.200])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jaqrt8v92-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 21:34:15 +0000 (GMT)
-Received: by mail-pj1-f72.google.com with SMTP id
- 98e67ed59e1d1-3b4b76a2b95so12808216a91.1
- for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 13:34:15 -0800 (PST)
+ for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 21:35:17 +0000 (GMT)
+Received: by mail-dy1-f200.google.com with SMTP id
+ 5a478bee46e88-3854627c1c8so17584849eec.1
+ for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 13:35:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796247255; x=1796852055; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=vHwaBHcdNJCALhYNBXJ94NpClnR1tJ2uN/MGJwrcJIs=;
- b=ecQH0dRyPdMR5HH2RDg+YSdan6Vo85ciXQemne1rwYfy76WKe6yU6c1j7+UYxLxEmk
- vVJafQEUGkv4uz2jQa5MQV+fwhh7ANjLbZF1f/r7Z56jfQyDuNrbz+Zb3AIPcNXT913G
- Fsu32M6+9U/1BzQliCizhCWryEaEKYyZAt7+7mxchpRIpJcgdRzdKR7rEF++rgKijdrN
- Ue5Q8ELu+a7/YMCOlv2QJpwqS+wCeUCbS2LHFmT/5VhxvWyY+RyJFWRkQZ3ngP9Y214N
- Fxga1GFMJ+is/eMcVZEJVANAVghGV/d05ofM2bo++6wnoufQdxDlkmVrx4h/Y/5Of20Z
- AH+w==
+ d=oss.qualcomm.com; s=google; t=1796247317; x=1796852117; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=sMA8FDUQmp/uQo5w9p/r782lX8XytnolxiMd2ynIRCo=;
+ b=RiPP0k8ogEYswQ29gsH/XLKJa72IpEo0Y+/ZmVGavtc3kK9qCJhMbIMDW9uX3kVuKK
+ Ch3SpoB+yj5PJkUWTPxuyDK6DXwEiGZ4g23+faXyDfkE2VYHU7bkCALxNAZ+ZXSzN6z4
+ p/qcP/uVpei+h+NRHe4sVsYW9spFKRzu5Cgqu1qk3P0ltZstTrxk+7/S+3yFXyw+HHmR
+ AvZk6qsX5xmCnDD+RueaAkcwnfWkNpUg+uHL4C8gXvseXjdzx8NccyUQngDKjoL0I+DA
+ 68cxODppScytpq0bA3oAqQ+p0XlTBxAldYKlqyrsjbAYlNzLFnPyO93invlj1PYWXNtb
+ dDFw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796247255; x=1796852055;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=1e100.net; s=20260707; t=1796247317; x=1796852117;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=vHwaBHcdNJCALhYNBXJ94NpClnR1tJ2uN/MGJwrcJIs=;
- b=PKv4jO2Ke3CtSqNnBh5GgszGUu6L6MYsI6mZONwLl6o+/CyuXz2lztSm39Mi8k1MOO
- gmJkS8aFhI6I0k9GX+/HkLIghZUySgSP2lvRs5SyqVIT6rhnFd/UWr4b/uGqkTFdK1Et
- uZkH83V/BAU/6t/VzLyggJFPTH5EoP2SbrU48VkWQoc2fxeUCVuZ0F1Ga/iFCwJyIQCr
- 7genuj1sarKq8k75RGjSZK8hLQpyOIR5B9eUBLbQA4MatVCw1KMd1g9+6ErjwMn8T5t5
- +c3xYFqdB7eZUIJzZnQUeUTRMaA6Hua/yrfhkH3yc3Ur0oh/dMPjl4yR1TIovoTocdZz
- 0YEQ==
-X-Gm-Message-State: APuU4Z8cWecMtSkyLCnqomV1WWUznplpVnBwqBnGmrTBsf7vCcrTq1RH
- a7XtxQXgavNubbKWx08eWozldXhLlKOjQk3LVoxzHDPtVReQf75396WnyKKyp+ruK1EanSUITMn
- wXw+loikkDEBgpIqv4uva450yz6KOWImiEaGI3sv7xrdQv17Y2v7bbSQX1f/ZSRuUlQ==
-X-Gm-Gg: AZFdTZc0E/7A7S1YXc4retxLyo3db13lwqvYHj7/EwvZGrqFh+WBYdaoOm9je51R5lC
- zxJhq1BInKLbVGVJj+MZH4i1wZIn/dY5OJuq+oK7I7Sii+F8AdYOYZ1rOHcsPJwFzepgsOb3um5
- ewQ+SnlFeFHwK8A9zLMKgGkkEjrvHcVCRZBA/Bi2V3pHlLaXkgNqCfMD9iiEXabJtTFwxtntMC2
- E2beFlK6shaeCJ402C1hBi6L6OuEXy8o8BwAslyHb+uuj2vLlRs/5DF9H3sM9M4uzi/fuuMKdrE
- QIoVW0L7mNi1FvWkcxkmZIeEC2ekzFfVd7gIWfSrC32YgQSEQmDWo1u7ntJFNNaITorrFMIpy06
- LcNjeQD3pizOv0LSqtM63pzmlerBisQwSn9cSFitOLVG3ZBzzynRABVH9k68FP0l5a8uswJdGh1
- an/ydzaBxlbmwhTTxWZPSK/J6eLuqhI36OzEQ4
-X-Received: by 2002:a17:90a:e705:b0:3a5:147a:3b63 with SMTP id
- 98e67ed59e1d1-3b41c7e11bemr40674900a91.8.1796247255142; 
- Wed, 02 Dec 2026 13:34:15 -0800 (PST)
-X-Received: by 2002:a17:90a:e705:b0:3a5:147a:3b63 with SMTP id
- 98e67ed59e1d1-3b41c7e11bemr40674878a91.8.1796247254644; 
- Wed, 02 Dec 2026 13:34:14 -0800 (PST)
-Received: from pc.taild8403c.ts.net (192-80-163-190.dyn.novuscom.net.
+ bh=sMA8FDUQmp/uQo5w9p/r782lX8XytnolxiMd2ynIRCo=;
+ b=15JFw31KYf0o7nkIuJfSGfkYdTYzaeY0PXyJxyySyvmi3BHKj8Z00lDFfL+34AAm+x
+ lbjWt7WWDgx7b50KqECLh7Dtk/iy38TPF5FMsUVKgtOIu8odXodHHQCI/zykevUXMag9
+ azFkpvOy7mFE5eNaClMnk3EqYqUw5hGlp87OQHMqAvn1mI+krl3N5CMCM2B2t7a0dliA
+ QVLuU0jx0Rp5Df/yAXMF/8v6IQcY762Zl/f2X/y8DVOC0vPq94QCscD0H9fGL9sl6xXi
+ SnnUMH2tlLEhR/Yd1QzbSkjVOv4NkvG5ABgId3rJf5zPSdBtLKoYj1kFz4CPHq5ImivN
+ sUtg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEF9Vo6uNJhnq1cAg1xMdhDQT3aOsqgBAm9vLnCTbUJ2zeJEl/jEzpXA6ymVk9XHHqmdpkdSOd4u0eu@nongnu.org
+X-Gm-Message-State: APuU4Z8xxTz6tngKZck+sEx/xc/3PABTkyXXWPtEa/uf8Vpmo5uLI/h8
+ qaq9EMBKQA/w80azpciUovUvZPYbGFA/jkTW3BTz9LyXe1LU7LlmJPRaVhfKxzk3JPEHHOhAVS3
+ leLGnpkMnlUutcJ4J5gKB8JGYru4br/ARQJmgly6TTBjAZ9S5bH3vgC0Nzg==
+X-Gm-Gg: AZFdTZcVqTHew3sr10XXkS3i87354rt/6jEBhW/F4cAAQa4QC5ri3Mi9ma9hyWgqqgM
+ 6k6+/abwDpLFrqzlJNlRheUWbmO9bHAKyw5La1ORn1u8jEWnuboPlN3dlMDZTzAHExv6YtTQZEA
+ 1n/cTbywIa3OBCNlZWwwmfyQv/2NDTcCIEcIV3Mn5OpcDtetTad6LfQnjE35drAA+nFeQhJYLYr
+ SRCN2TXFCieN20lKQYBgKoS4Uf15pIQPPmuE9f8/6lfcMVY4QaGCb4AwPbt56YKMvC7O7FRDbXi
+ t46wGbQcEqfk7UlPiv9W6MAFqdVnOn1BQ7JjQJF87wiDiKRo2KOEDueRkL5KXxLFGfgGQgQi/ib
+ ppYwnU5e9qu/fOKx8nkKc+UVQxn376hgiIsppidK0zOn1w10gWrlIiXsVrdd2oEiBE4epZzWilc
+ ehbAVo/qijSf0DG3bMKoHAqHf07iPF6MHKeJ0x2Rr+Yw==
+X-Received: by 2002:a05:7301:d81b:b0:386:3e56:d039 with SMTP id
+ 5a478bee46e88-386b844ed9fmr27871268eec.9.1796247316574; 
+ Wed, 02 Dec 2026 13:35:16 -0800 (PST)
+X-Received: by 2002:a05:7301:d81b:b0:386:3e56:d039 with SMTP id
+ 5a478bee46e88-386b844ed9fmr27871247eec.9.1796247316053; 
+ Wed, 02 Dec 2026 13:35:16 -0800 (PST)
+Received: from [192.168.1.199] (192-80-163-190.dyn.novuscom.net.
  [192.80.163.190]) by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b44b6fc28asm32235348a91.1.2026.12.02.13.34.13
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 13:34:14 -0800 (PST)
-From: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-To: qemu-devel@nongnu.org
-Cc: Alistair Francis <alistair.francis@wdc.com>,
- "Fea.Wang" <fea.wang@sifive.com>,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- qemu-riscv@nongnu.org, Gary Zancanelli <quic_gzancane@quicinc.com>,
- Jay Chang <jay.chang@sifive.com>,
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
- Gary Zancanelli <gzancane@qti.qualcomm.com>,
- Frank Chang <frank.chang@sifive.com>, Jim Shu <jim.shu@sifive.com>,
- brian.cain@oss.qualcomm.com, Mark Burton <mburton@qti.qualcomm.com>,
- Max Chou <max.chou@sifive.com>
-Subject: [PATCH v2] target/riscv: add SiFive S7-AD CPU profile
-Date: Wed,  2 Dec 2026 21:33:57 +0000
-Message-ID: <20261202213357.10067-1-pierrick.bouvier@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
+ 5a478bee46e88-385666e99fdsm139478989eec.5.2026.12.02.13.35.14
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Wed, 02 Dec 2026 13:35:15 -0800 (PST)
+Message-ID: <e3f14a00-40a8-48e0-acd0-d865cf4d5cfa@oss.qualcomm.com>
+Date: Wed, 2 Dec 2026 13:35:14 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA4NSBTYWx0ZWRfX7SmpCgOMUEbQ
- sdbs0BY6p5zKKfp6FAJIYrNtQIu41ejKgsvEbV7cnIZ3XLYB6YFtQe32kdoOlRzyuLQm9f+w7m2
- rOuCiD2Hf8K5q8j8yIMiVyAExhrtESfAC9Mj5XlUguUdpb3025SrycWaBmFvTdR2YkbSPhmsrlI
- RlQTjL1jOkIbT96ft+AzPFIPKAllMpMII8EkfDmGwga4nmWzYY2I1nV2t/EyeL6hhHDqyP+yZ3z
- V1CRqo6FXqADTSBn7myTaekgj+WqJmfMuDbROYAjhCEomklLqAVR6yPc2F8s9Yy1kUqI1WQNXkm
- NBQTpyT7Rjuga/0njsGDgJO3hxksyk8CfgnVOgsC9VEDaO6n4cm0Tq6k8cumuEwtLcjePMopyB0
- ZYkcaG6PcT7yYiGzTbxExSLkbE88FHx89gTyZAKWbasYaG9jHWYXRkbM7O4In/MhLQ7Xge7Dzh+
- eq/qstu3V5cx07tRRyg==
-X-Authority-Analysis: v=2.4 cv=X7nHu2Te c=1 sm=1 tr=0 ts=6b108ed7 cx=c_pps
- a=RP+M6JBNLl+fLTcSJhASfg==:117 a=9852oil1ID9t5xBSyQ/BEA==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=pFyQfRViAAAA:8
- a=COk6AnOGAAAA:8 a=JF9118EUAAAA:8 a=EUspDBNiAAAA:8 a=qG8Q9LRaRvQBqPQxwa0A:9
- a=iS9zxrgQBfv6-_F4QbHw:22 a=oJz5jJLG1JtSoe7EL652:22 a=TjNXssC_j7lpFel5tvFf:22
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] target/riscv: add SiFive S7-AD CPU profile
+To: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ Alistair Francis <Alistair.Francis@wdc.com>,
+ "qemu-devel@nongnu.org" <qemu-devel@nongnu.org>
+Cc: "fea.wang@sifive.com" <fea.wang@sifive.com>,
+ "frank.chang@sifive.com" <frank.chang@sifive.com>,
+ "quic_gzancane@quicinc.com" <quic_gzancane@quicinc.com>,
+ "jay.chang@sifive.com" <jay.chang@sifive.com>,
+ "gzancane@qti.qualcomm.com" <gzancane@qti.qualcomm.com>,
+ "qemu-riscv@nongnu.org" <qemu-riscv@nongnu.org>,
+ "brian.cain@oss.qualcomm.com" <brian.cain@oss.qualcomm.com>,
+ "mburton@qti.qualcomm.com" <mburton@qti.qualcomm.com>,
+ "jim.shu@sifive.com" <jim.shu@sifive.com>,
+ "max.chou@sifive.com" <max.chou@sifive.com>
+References: <20261127174640.406897-1-pierrick.bouvier@oss.qualcomm.com>
+ <011f230320ee1458615f3d6a6ab40de8ef3b9125.camel@wdc.com>
+ <5169f168-5c4c-4390-b5e4-16dc1987689b@oss.qualcomm.com>
+From: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+Content-Language: en-US
+In-Reply-To: <5169f168-5c4c-4390-b5e4-16dc1987689b@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: XM2QAIZqZx56HrkYECoJb6UuI77AmNbG
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA4NSBTYWx0ZWRfXwd5JllkU4NAt
+ kd+J37c+uRuyrVSAZkZCYf/LQV4PR3zD6jr82WjXwsjcknhGk4ZKYRqDsv38sdzQLUIHSwvxny9
+ Pv3FNBzp08We8jNVzI0rqRDomGrkOug=
+X-Proofpoint-ORIG-GUID: XM2QAIZqZx56HrkYECoJb6UuI77AmNbG
+X-Authority-Analysis: v=2.4 cv=B54sQ+tM c=1 sm=1 tr=0 ts=6b108f15 cx=c_pps
+ a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=9852oil1ID9t5xBSyQ/BEA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=pFyQfRViAAAA:8 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=COk6AnOGAAAA:8
+ a=JF9118EUAAAA:8 a=DKfSK1zRuZvDVGoYXhwA:9 a=QEXdDO2ut3YA:10
+ a=6Ab_bkdmUrQuMsNx7PHu:22 a=oJz5jJLG1JtSoe7EL652:22 a=TjNXssC_j7lpFel5tvFf:22
  a=xVlTc564ipvMDusKsbsT:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA4NSBTYWx0ZWRfX9ZnMNuq6PX/9
- S6FQozKamVNvDbgxmUWIurONEKx4xCcdqRK6gcC2GdBLTlnf5ubCNt5XFtcPMt5KQI0FUKacwRx
- 0eY6DNrpebOXwklJuFOq9SGnmGxOhe8=
-X-Proofpoint-GUID: F7J1qc6TaOZwNxgM9hnClpeLiTBJZlXF
-X-Proofpoint-ORIG-GUID: F7J1qc6TaOZwNxgM9hnClpeLiTBJZlXF
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA4NSBTYWx0ZWRfX9eg1UBnQJAVG
+ rbNh5Qj0Fmy6C0qzdmT4b0STUSmhi+qQv3je97fUYTfKtN/jYvy/3723eOxBxOhtpvq+pVrtz+6
+ dYzB3ZJ7LotIDbzclzSqqqoaNbkw9suBFzO66DQP6MWkuiaYIy8fixPmVR2IEFCgZoh7SDQpYs6
+ up+aC25GixyT0ucZw9tSuyXYpwd7KgOE95fUwjzoJ+4fSsVg15fh4fSehPV/DgTmKFB5NNH75TO
+ 6wFnRdMFHjddnOLY++FDtrnA7DNeKoGphdmkfskMlZxTxvrzxonYfJjnEPS5PEoIbIJYf+X5Qzg
+ qpC3AxEFO9bizLyItijLMFyA7JbEykfvl+HRQwB5Ck1KdFWkw/BSgx8Ua4i1eXez3u+wATI4ftH
+ Z2X85j4fAsOzHbiO1zCbPT8FP5kCJoiPL0ixyzR1x4fuM2had/NzyS9uhg9RHLo7ylwPUQxfI3D
+ cQlJnAHTVvxMgjbprhQ==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-02_06,2026-12-02_07,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 adultscore=0 bulkscore=0 clxscore=1015
- priorityscore=1501 spamscore=0 malwarescore=0 lowpriorityscore=0
+ lowpriorityscore=0 impostorscore=0 priorityscore=1501 adultscore=0
+ spamscore=0 bulkscore=0 clxscore=1015 malwarescore=0 phishscore=0
  suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
  definitions=main-2612020085
-Received-SPF: pass client-ip=205.220.168.131;
+Received-SPF: pass client-ip=205.220.180.131;
  envelope-from=pierrick.bouvier@oss.qualcomm.com;
- helo=mx0a-0031df01.pphosted.com
+ helo=mx0b-0031df01.pphosted.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
@@ -154,76 +168,59 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Gary Zancanelli <quic_gzancane@quicinc.com>
+On 12/1/2026 1:44 AM, Daniel Henrique Barboza wrote:
+> 
+> 
+> On 12/1/2026 1:54 AM, Alistair Francis wrote:
+>> On Fri, 2026-11-27 at 10:46 -0700, Pierrick Bouvier wrote:
+>>> From: Gary Zancanelli <quic_gzancane@quicinc.com>
+>>>
+>>> We are using this cpu internally at Qualcomm. After a conversation
+>>> with
+>>> SiFive folks, we publish this in case it might interest upstream.
+>>>
+>>
+>> It looks like you are missing Gary's Signed-off-by
+> 
+> 
+> And while we're at it might as well add a doc link in the commit msg
+> too:
+> 
+> 
+> https://www.sifive.com/cores/automotive-s7-ad
+> 
+> 
+> Thanks,
+> Daniel
+> 
+>>
+>>> Signed-off-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+>>
+>> Otherwise:
+>>
+>> Acked-by: Alistair Francis <alistair.francis@wdc.com>
+>>
+>> Alistair
+>>
+>>> ---
+>>>   target/riscv/cpu-qom.h |  1 +
+>>>   target/riscv/cpu.c     | 24 ++++++++++++++++++++++++
+>>>   2 files changed, 25 insertions(+)
+>>>
 
-See https://www.sifive.com/cores/automotive-s7-ad for more details.
+Thanks to both of you.
 
-We are using this cpu internally at Qualcomm. After a conversation with
-SiFive folks, we publish this in case it might interest upstream.
+I updated the commit message and added Gary's SoB.
+https://lore.kernel.org/qemu-devel/20261202213357.10067-1-pierrick.bouvier@oss.qualcomm.com/T/#u
 
-Acked-by: Alistair Francis <alistair.francis@wdc.com>
-Signed-off-by: Gary Zancanelli <quic_gzancane@quicinc.com>
-Signed-off-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
----
- target/riscv/cpu-qom.h |  1 +
- target/riscv/cpu.c     | 24 ++++++++++++++++++++++++
- 2 files changed, 25 insertions(+)
-
-diff --git a/target/riscv/cpu-qom.h b/target/riscv/cpu-qom.h
-index 61234842e3c..0aa38544094 100644
---- a/target/riscv/cpu-qom.h
-+++ b/target/riscv/cpu-qom.h
-@@ -49,6 +49,7 @@
- #define TYPE_RISCV_CPU_SIFIVE_E31       RISCV_CPU_TYPE_NAME("sifive-e31")
- #define TYPE_RISCV_CPU_SIFIVE_E34       RISCV_CPU_TYPE_NAME("sifive-e34")
- #define TYPE_RISCV_CPU_SIFIVE_E51       RISCV_CPU_TYPE_NAME("sifive-e51")
-+#define TYPE_RISCV_CPU_SIFIVE_S7_AD     RISCV_CPU_TYPE_NAME("sifive-s7-ad")
- #define TYPE_RISCV_CPU_SIFIVE_U         RISCV_CPU_TYPE_NAME("sifive-u")
- #define TYPE_RISCV_CPU_SIFIVE_U34       RISCV_CPU_TYPE_NAME("sifive-u34")
- #define TYPE_RISCV_CPU_SIFIVE_U54       RISCV_CPU_TYPE_NAME("sifive-u54")
-diff --git a/target/riscv/cpu.c b/target/riscv/cpu.c
-index 15c27f4ce46..87b15692326 100644
---- a/target/riscv/cpu.c
-+++ b/target/riscv/cpu.c
-@@ -3608,6 +3608,30 @@ static const TypeInfo riscv_cpu_type_infos[] = {
-         .misa_mxl_max = MXL_RV64
-     ),
- 
-+    DEFINE_RISCV_CPU(TYPE_RISCV_CPU_SIFIVE_S7_AD, TYPE_RISCV_VENDOR_CPU,
-+        .misa_mxl_max = MXL_RV64,
-+        .misa_ext = RVI | RVM | RVA | RVC | RVS | RVU,
-+        .priv_spec = PRIV_VERSION_1_12_0,
-+
-+        .cfg.mmu = true,
-+        .cfg.ext_zifencei = true,
-+        .cfg.ext_zicsr = true,
-+        .cfg.pmp = true,
-+        .cfg.pmp_regions = 8,
-+        .cfg.ext_zihintpause = true,
-+        .cfg.ext_zba = true,
-+        .cfg.ext_zbb = true,
-+        .cfg.ext_zkt = true,
-+        .cfg.ext_sscofpmf = true,
-+        .cfg.ext_svadu = false,
-+        .cfg.pmu_mask = MAKE_64BIT_MASK(3, 29),
-+        .cfg.max_satp_mode = VM_1_10_MBARE,
-+
-+        .cfg.mvendorid = 0x489,
-+        .cfg.marchid = UINT64_C(0x8000000000000d07),
-+        .cfg.mimpid = UINT64_C(0x0a231123),
-+    ),
-+
-     DEFINE_RISCV_CPU(TYPE_RISCV_CPU_SIFIVE_U54, TYPE_RISCV_CPU_SIFIVE_U,
-         .misa_mxl_max = MXL_RV64,
-     ),
--- 
-2.43.0
-
+Regards,
+Pierrick
 
