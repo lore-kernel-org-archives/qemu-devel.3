@@ -1,115 +1,64 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56005606A329
-	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 08:38:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4C2E606A323
+	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 08:38:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=PUc9RGW2
+	dkim=pass (1024-bit key, unprotected) header.d=pond.sub.org header.i=@pond.sub.org header.a=rsa-sha256 header.s=mail header.b=Fez2eDaB
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYfqL-0000iD-Bk; Wed, 02 Dec 2026 03:37:37 -0500
+	id 1xYfqt-00013x-D9; Wed, 02 Dec 2026 03:38:11 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <manos.pitsidianakis@linaro.org>)
- id 1xYfqI-0000hP-Df
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 03:37:34 -0500
-Received: from mail-wr1-x433.google.com ([2a00:1450:4864:20::433])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <manos.pitsidianakis@linaro.org>)
- id 1xYfqG-0004Px-EL
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 03:37:34 -0500
-Received: by mail-wr1-x433.google.com with SMTP id
- ffacd0b85a97d-490c3ae81d3so8102171f8f.2
- for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 00:37:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796200650; x=1796805450; darn=nongnu.org;
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=23h9ynUb/e1zO6HosGEQjQQjdcdRKlWpTmBgkhg8KdM=;
- b=PUc9RGW2cfy6XgQnwQ3h4fSJ6vM3BY09VdBCUmNuIInpjwVK3ab7ig1AwStKPO37s5
- LbeqjEwqaCPBM5JrzQ1ydD5fSx/YhYy7UjcKJiGzGbGVcqL1QgcmUKoVHa/jJSus8zIc
- oXIqRdadzbl1JxiYuXlRKJQPPwpBESuiNTAUt8Eq+5SDL8VpSgc97WwkOS98bhJJFYMI
- ooM7ufDlzyVDBFB77y48wy2aVIW/nAIH7QFhm90d+Zbp7fLUdLLN/9azq2xWxd/g8fpm
- 05eQJXRMHWHKVvyoBd3LmtXo/eeREUMahBhV3nKqzuvuFoymsjnl3g9TOBBSYlSbR4aq
- DEpg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796200650; x=1796805450;
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=23h9ynUb/e1zO6HosGEQjQQjdcdRKlWpTmBgkhg8KdM=;
- b=smeiYLh8Mh93rbfO+QloHsCH6jY9pRjz4yiNS4IFcnvikygYjLeNu2L48vGGXiBaeC
- 7xx1SlvxB6i6DGbfru3g0Fz5+rFDVJjVpjp6vYL9SPVlqZzSC/Z1tZw46Mm2W5Gh4Lqj
- C9EEgyDTgdPjBGf7PqUkHi8q0dsVw5BE8qbUB+uz/p2SjY31HUEerpEcRE24UidAKIqJ
- OxlyBI7YecHEpNQCP8Mejm2cmdzmSR+NwYkTqeNFNOg8Ub4/OGb5QM4lfCQBgjRbOfc3
- /p+zBsJPEhXRq3sJFEPoIiCGiSKCjmjsMHTv0Hqk9uN/HwN4Rs0tumjj3mR7EKo7fmeO
- PzWw==
-X-Gm-Message-State: APuU4Z+K/E7kvv+OExKEVgr5aMy+ioYKjAW1Z0Bb6zZPnBpxHTdX4ixN
- TMsoa5WPOrpRQtpBIokZJed6Brx+Axz79SjrsaskfYYyNxgLCS/e2YKhNH4kaDmAqWQ=
-X-Gm-Gg: AZFdTZd6bx8eT6DYA1Y/nyawotByghEguIpyuG3DK1a6dd7Foh0idiL1MH64y5e75hD
- JICD3BMuttoVVtTT4sc3ItMm3F1t2cor31JoXv5hsqkm5TSzRB6mI2pcyCYVYkJIQFBSusn5o2M
- RsUmu6WEXIjYuHM2UBWqurmVMWdor/XuwJsF6TVexIiXTYphhE0d0Mxws47OfCd7hoMuMZ6wyML
- qVRxdLu/HAio5r3mtnT1xtMAm9yQ+yfUteJAE6KSsFVWreHv9uCgfNh80zAJmAVAbhCEran4rlf
- mgzpuuBq6gg7hk83q42Uf5jlujpVS/bCLLyiqT9JPmVspjCHkflhBlkQ3SlD5tKVV3z0aqltv6K
- U+CfGjPv0entg/SOmMcGz5ak8UqgPtqLCiJcruMTEkyV4Dp2T93JUNOw50QworO2rNCYKCIbEes
- NpFS2f4vLc7DDdqucYy+73uBKgLH5ZRbKz7UgfC+kzw9jlcepKeHRWZxX7gjYkpxxNKJ7K0NKZE
- zd5SPMMXjJEWlecw9r5EjK2SWp1KvwK6OYra0X8ElLD9NgN79MKiBleTzeARM7rN/ZMG5bdZfGM
- Ge8ntJB7k7/Swj91EC/04ZN97dgNZVJg1cR8b9StbKtxa2W7KC8C4fW1RdMq4ZliM0mQxr3wCH5
- ZgsF9IuvbSJJU8MZ92+eOqd3JzZrgIWdg7H52G6k5hcoCeCeN23KIu/YZNghDdhX10LUhbEcubI
- 3rvxv4/83aXvLj/uD/wdmKP0KRu37ffRt1LbP4NPJ3dcuKSUZlHHcAA0qMbUEH6dfMJF/RpeMcA
- ws90ws7Vcc=
-X-Received: by 2002:a05:600c:a11:b0:4bb:69f2:87f7 with SMTP id
- 5b1f17b1804b1-4bb88812c92mr817908615e9.18.1796200650070; 
- Wed, 02 Dec 2026 00:37:30 -0800 (PST)
-Received: from satan.lan (athedsl-4431069.home.otenet.gr. [79.129.140.205])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bb85399d52sm1007931165e9.6.2026.12.02.00.37.29
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 00:37:29 -0800 (PST)
-From: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
-Date: Wed, 02 Dec 2026 10:37:27 +0200
-Subject: [PATCH] target/arm: Implement FEAT_HAFT
+ (Exim 4.90_1) (envelope-from <armbru@pond.sub.org>)
+ id 1xYfqr-00011H-8n; Wed, 02 Dec 2026 03:38:09 -0500
+Received: from oxygen.pond.sub.org ([94.130.129.15])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <armbru@pond.sub.org>)
+ id 1xYfqp-000736-3j; Wed, 02 Dec 2026 03:38:09 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=pond.sub.org; s=mail;
+ t=1796200670; bh=WqUH8U+26m4I2BsOXiCbKF5lg9H9oWwyPF01VP+P5ec=;
+ h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+ b=Fez2eDaBxTOHdWfuIO9sJ6onhfDwRWDgsrNgti+pB2JtpKAgLVNfF29O/mVj/LRwP
+ AZ9Aa+69I5YNmsRlhpcDGup8j1YI2Hfae1oYCx+ybI2/MSvF41a0vx9f6TaJdLaoeh
+ RWBYgN++CpnXg0/ZsfVaXUAV9jyHIHHXpFhwWsRA=
+Received: from blackfin.pond.sub.org (p4fd045cf.dip0.t-ipconnect.de
+ [79.208.69.207])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (Client did not present a certificate)
+ by oxygen.pond.sub.org (Postfix) with ESMTPSA id 1CEB320F0F;
+ Wed, 02 Dec 2026 09:37:49 +0100 (CET)
+Received: by blackfin.pond.sub.org (Postfix, from userid 1000)
+ id 8CE1B21E6A04; Wed, 02 Dec 2026 09:37:58 +0100 (CET)
+From: Markus Armbruster <armbru@pond.sub.org>
+To: Eric Blake <eblake@redhat.com>
+Cc: guillaume vincke <guillaume.vincke@ovhcloud.com>,
+ qemu-devel@nongnu.org,  qemu-block@nongnu.org,  Vladimir
+ Sementsov-Ogievskiy <vsementsov@yandex-team.ru>,  Kevin Wolf
+ <kwolf@redhat.com>,  Hanna Reitz <hreitz@redhat.com>
+Subject: Re: [PATCH v3 1/2] nbd: Add an unstable query for the client state
+In-Reply-To: <aw8CmBdg3a-mkbl1@redhat.com> (Eric Blake's message of "Tue, 1
+ Dec 2026 11:26:35 -0600")
+References: <20261130111327.178850-1-guillaume.vincke@ovhcloud.com>
+ <20261130111327.178850-2-guillaume.vincke@ovhcloud.com>
+ <aw7amVX7A5ibWgTw@redhat.com>
+ <d304f23f-5cfa-48b4-8645-e68e68637736@ovhcloud.com>
+ <aw8CmBdg3a-mkbl1@redhat.com>
+Date: Wed, 02 Dec 2026 09:37:58 +0100
+Message-ID: <87v75cdqmx.fsf@pond.sub.org>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-feat_haft-v1-1-eda8a1a90816@linaro.org>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXM0QpAMBSA4VfRubbapjCvIungjOMCbSMl7264/
- Orvv8CTY/JQJRc4OtjzukSoNIF+wmUkwUM0aKlzpaUSljC0E9ogSmkM6mwwmBcQ+82R5fN71c1
- vv3cz9eEdwH0/WhM4om0AAAA=
-X-Change-ID: 20261201-feat_haft-8099a23d9a67
-To: qemu-devel@nongnu.org
-Cc: Peter Maydell <peter.maydell@linaro.org>, richard.henderson@linaro.org, 
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, qemu-arm@nongnu.org, 
- Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6295;
- i=manos.pitsidianakis@linaro.org; h=from:subject:message-id;
- bh=Erc1OtMUTWkKl5JbBUqhTIWQbBCFF/miDsfdpWD2sLE=;
- b=owEBiQJ2/ZANAwAKAXcpx3B/fgnQAcsmYgBrD9jJCMr6Bq7EDwj90HEq5UGshWKndmUXYzF0f
- BBroVz8sbiJAk8EAAEKADkWIQTMXBtORKBW84dwHRB3Kcdwf34J0AUCaw/YyRsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwwLDMACgkQdynHcH9+CdByiBAAmNu9R7hYXpoWx151nyT3sk7hUfc5R1I
- s35SDuWaKmh4CKXs4281NxxxYLookdHnXn30cdvS/DVhmbYWxDb2gjXnzRlrPoYwQ1i82Y6uE5U
- lyOJMpzAYii+TFJsUo6cbv+MToQQ/k/1Hj2tb8Vmdq8SaZgVj0E8EpoCBhBr2zIC1XuKAfyLNR1
- k5CSENg+5Gq/8ijVRrSNNeaDoxASv7gaEHulP0d+bKDP8GfugdS9WJUan/ZJ5ZK06r1VQDerCOp
- mSNF7WIaEkv1JbyW8xGbWOP5t93QtsYpaqAwyyY1zQEJYgl0mdayirATHIGfoeHP/00VYcfRbb/
- Rh2b5/2CyqFjAl7wTomjr5Ub6+8mLLylFJCfMn9HRu87V+wuOl3FtwZOh8m2lhEXu2afrz/c76J
- jnilDfzVeLCLL2MaZBBbom4iFXHSuKAoJkXvW4nHvKNFLEV9Y7uWQ0yLzI/4Ni8l+eFD5oNt9rc
- cMqHZV/VER/3PWpumIDmlGVfx0OlosVynXAduL8STT5cCjV5RX2O1WgytFgzBUesOyvUI4/rhF0
- e+DslD5Ad0Kvq+gAJnzRrAl19mqifKVYzMgXN2PJTCQM8l2BVYUrVIESvxxQrgcbg+efb/Ugjsl
- +/VQAeicG96/kNsPcMPK5D49EgYg5Hs++XYrhVZADEI+34PuEs4c=
-X-Developer-Key: i=manos.pitsidianakis@linaro.org; a=openpgp;
- fpr=7C721DF9DB3CC7182311C0BF68BC211D47B421E1
-Received-SPF: pass client-ip=2a00:1450:4864:20::433;
- envelope-from=manos.pitsidianakis@linaro.org; helo=mail-wr1-x433.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+Content-Type: text/plain
+Received-SPF: pass client-ip=94.130.129.15; envelope-from=armbru@pond.sub.org;
+ helo=oxygen.pond.sub.org
+X-Spam_score_int: -19
+X-Spam_score: -2.0
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -122,162 +71,91 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-We already have hardware access flag management[0] so it's just a matter of
-get_phys_addr_lpae() setting the access flag bit in the table descriptor
-if necessary.
+Eric Blake <eblake@redhat.com> writes:
 
-[0]: added with FEAT_HAFDBS support in
-  <20221024051851.3074715-1-richard.henderson@linaro.org>
+> On Tue, Dec 01, 2026 at 06:08:33PM +0100, guillaume vincke wrote:
+>> On 12/1/26 15:59, Eric Blake wrote:
+>> > On Mon, Nov 30, 2026 at 12:13:26PM +0100, Guillaume Vincke wrote:
+>> > > At the moment, NBD client internals cannot be accessed. Therefore,
+>> > > tests have to infer the client state from I/O results and wait with
+>> > > sleeps, which is racy.
+>> > > 
+>> > > Add the x-debug-query-nbd-client QMP command that reports the state of
+>> > > the client's connection and of its connector. Other fields will be
+>> > > added when needed.
+>> > > 
+>> > > Signed-off-by: Guillaume Vincke <guillaume.vincke@ovhcloud.com>
+>> > > Acked-by: Markus Armbruster <armbru@redhat.com>
+>> > > ---
+>> > >   qapi/block-core.json    | 87 +++++++++++++++++++++++++++++++++++++++++
+>> > >   include/block/nbd.h     |  9 +++++
+>> > >   block/nbd.c             | 57 +++++++++++++++++++++++++++
+>> > >   nbd/client-connection.c | 22 +++++++++++
+>> > >   4 files changed, 175 insertions(+)
+>> > > 
+>> > 
+>> > > +++ b/qapi/block-core.json
+>> > 
+>> > > +##
+>> > > +{ 'enum': 'XDbgNbdClientConnectorState',
+>> > > +  'data': [ 'idle', 'running', 'parked' ] }
+>> > 
+>> > QAPI gives us an enum,...
+>> > 
+>> > > +++ b/include/block/nbd.h
+>> > > @@ -492,6 +492,15 @@ const char *nbd_mode_lookup(NBDMode mode);
+>> > >   /* nbd/client-connection.c */
+>> > >   void nbd_client_connection_enable_retry(NBDClientConnection *conn);
+>> > > +typedef enum NBDClientConnectionThreadState {
+>> > > +    NBD_CLIENT_CONNECTION_THREAD_IDLE,
+>> > > +    NBD_CLIENT_CONNECTION_THREAD_RUNNING,
+>> > > +    NBD_CLIENT_CONNECTION_THREAD_PARKED,
+>> > > +} NBDClientConnectionThreadState;
+>> > 
+>> > ...but you are defining yet another one with similar naming. Is there
+>> > a reason we can't reuse the generated enum from QAPI?
 
-Signed-off-by: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
----
- docs/system/arm/emulation.rst |  1 +
- target/arm/cpu-features.h     |  5 +++++
- target/arm/helper.c           | 10 +++++++++-
- target/arm/internals.h        |  2 ++
- target/arm/ptw.c              | 17 +++++++++++++++++
- target/arm/tcg/cpu64.c        |  2 +-
- 6 files changed, 35 insertions(+), 2 deletions(-)
+Eric has a point there.  I didn't see this because I only looked at the
+QAPI schema.
 
-diff --git a/docs/system/arm/emulation.rst b/docs/system/arm/emulation.rst
-index d1467ef4bf..828fd08c0f 100644
---- a/docs/system/arm/emulation.rst
-+++ b/docs/system/arm/emulation.rst
-@@ -97,6 +97,7 @@ the following architecture extensions:
- - FEAT_GCS (Guarded Control Stack Extension)
- - FEAT_GTG (Guest translation granule size)
- - FEAT_HAF (Hardware management of the Access flag)
-+- FEAT_HAFT (Hardware managed Access Flag for Table descriptors)
- - FEAT_HAFDBS (Hardware management of the access flag and dirty bit state)
- - FEAT_HBC (Hinted conditional branches)
- - FEAT_HCX (Support for the HCRX_EL2 register)
-diff --git a/target/arm/cpu-features.h b/target/arm/cpu-features.h
-index b0edec2837..164cf1aa16 100644
---- a/target/arm/cpu-features.h
-+++ b/target/arm/cpu-features.h
-@@ -1386,6 +1386,11 @@ static inline bool isar_feature_aa64_hdbs(const ARMISARegisters *id)
-     return FIELD_EX64_IDREG(id, ID_AA64MMFR1, HAFDBS) >= 2;
- }
- 
-+static inline bool isar_feature_aa64_haft(const ARMISARegisters *id)
-+{
-+    return FIELD_EX64_IDREG(id, ID_AA64MMFR1, HAFDBS) >= 3;
-+}
-+
- static inline bool isar_feature_aa64_tts2uxn(const ARMISARegisters *id)
- {
-     return FIELD_EX64_IDREG(id, ID_AA64MMFR1, XNX) != 0;
-diff --git a/target/arm/helper.c b/target/arm/helper.c
-index f413b15eb7..37345c2943 100644
---- a/target/arm/helper.c
-+++ b/target/arm/helper.c
-@@ -10108,7 +10108,7 @@ ARMVAParameters aa64_va_parameters(CPUARMState *env, uint64_t va,
-                                    bool el1_is_aa32)
- {
-     uint64_t tcr = regime_tcr(env, mmu_idx);
--    bool epd, hpd, tsz_oob, ds, ha, hd, pie = false;
-+    bool epd, hpd, tsz_oob, ds, ha, hd, haft = false, pie = false;
-     bool mtx, aie = false;
-     int select, tsz, tbi, max_tsz, min_tsz, ps, sh;
-     ARMGranuleSize gran;
-@@ -10144,6 +10144,10 @@ ARMVAParameters aa64_va_parameters(CPUARMState *env, uint64_t va,
-         sh = extract32(tcr, 12, 2);
-         ps = extract32(tcr, 16, 3);
-         ha = extract32(tcr, 21, 1) && cpu_isar_feature(aa64_hafs, cpu);
-+
-+        /* TCR_EL3 or VTCR_EL2 */
-+        haft = extract64(tcr, r_el == 3 ? 42 : 44, 1)
-+               && cpu_isar_feature(aa64_haft, cpu) && ha;
-         hd = extract32(tcr, 22, 1) && cpu_isar_feature(aa64_hdbs, cpu);
-         ds = extract64(tcr, 32, 1);
-         mtx = extract64(tcr, 33, 1) && cpu_isar_feature(aa64_mte_mtx, cpu);
-@@ -10187,6 +10191,9 @@ ARMVAParameters aa64_va_parameters(CPUARMState *env, uint64_t va,
-             && (r_el == 2 || (arm_hcrx_el2_eff(env) & HCRX_TCR2EN))) {
-             pie = env->cp15.tcr2_el[r_el] & TCR2_PIE;
-             aie = env->cp15.tcr2_el[r_el] & TCR2_AIE;
-+            /* TCR2_EL1 / TCR2_EL2 */
-+            haft = (env->cp15.tcr2_el[r_el] & TCR2_HAFT)
-+                   && cpu_isar_feature(aa64_haft, cpu) && ha;
-         }
-     }
-     hpd |= pie;
-@@ -10266,6 +10273,7 @@ ARMVAParameters aa64_va_parameters(CPUARMState *env, uint64_t va,
-         .tsz_oob = tsz_oob,
-         .ds = ds,
-         .ha = ha,
-+        .haft = haft,
-         .hd = ha && hd,
-         .gran = gran,
-         .pie = pie,
-diff --git a/target/arm/internals.h b/target/arm/internals.h
-index 033d6d66da..0b7966737b 100644
---- a/target/arm/internals.h
-+++ b/target/arm/internals.h
-@@ -1447,6 +1447,8 @@ typedef struct ARMVAParameters {
-     bool ds         : 1;
-     bool ha         : 1;
-     bool hd         : 1;
-+    /* TCR{2}_ELx.HAFT or VTCR_EL2.HAFT */
-+    bool haft       : 1;
-     ARMGranuleSize gran : 2;
-     bool pie        : 1;
-     bool aie        : 1;
-diff --git a/target/arm/ptw.c b/target/arm/ptw.c
-index e36d2ff938..d6ccc86113 100644
---- a/target/arm/ptw.c
-+++ b/target/arm/ptw.c
-@@ -2215,6 +2215,23 @@ static bool get_phys_addr_lpae(CPUARMState *env, S1Translate *ptw,
-          * which are all arranged so that 0 means "no effect", so
-          * we can gather them up by ORing in the bits at each level).
-          */
-+        if (!((descriptor & (1 << 10)) > 0) && param.haft) {
-+            /*
-+             * FEAT_HAFT needs to update table descriptor in memory.
-+             *
-+             * We need to store the update before going to the next level.
-+             */
-+            new_descriptor |= 1 << 10;
-+            new_descriptor =
-+                arm_casq_ptw(env, descriptor, new_descriptor, ptw, fi);
-+            if (fi->type != ARMFault_None) {
-+                goto do_fault;
-+            }
-+            if (new_descriptor != descriptor) {
-+                descriptor = new_descriptor;
-+                goto restart_atomic_update;
-+            }
-+        }
-         tableattrs |= extract64(descriptor, 59, 5);
-         level++;
-         indexmask = indexmask_grainsize;
-diff --git a/target/arm/tcg/cpu64.c b/target/arm/tcg/cpu64.c
-index e46cdd3167..2d15e11a2f 100644
---- a/target/arm/tcg/cpu64.c
-+++ b/target/arm/tcg/cpu64.c
-@@ -1327,7 +1327,7 @@ void aarch64_max_v8_tcg_initfn(Object *obj)
-     SET_IDREG(isar, ID_AA64MMFR0, t);
- 
-     t = GET_IDREG(isar, ID_AA64MMFR1);
--    t = FIELD_DP64(t, ID_AA64MMFR1, HAFDBS, 2);   /* v8.0: FEAT_HAFDBS */
-+    t = FIELD_DP64(t, ID_AA64MMFR1, HAFDBS, 3);   /* v8.7: FEAT_HAFT */
-     t = FIELD_DP64(t, ID_AA64MMFR1, VMIDBITS, 2); /* v8.0: FEAT_VMID16 */
-     t = FIELD_DP64(t, ID_AA64MMFR1, VH, 1);       /* v8.0: FEAT_VHE */
-     t = FIELD_DP64(t, ID_AA64MMFR1, HPDS, 2);     /* v8.1: FEAT_HPDS2 */
+>> My goal was to be consistent for both enums and decided to go with the
+>> extra one. I will remove it in v4.
+>> 
+>
+>> > > +        case NBD_CLIENT_QUIT:
+>> > > +            info->state = XDBG_NBD_CLIENT_STATE_QUIT;
+>> > > +            break;
+>> > > +        }
+>> > 
+>> > Another example of mapping between an existing enum and a
+>> > QAPI-generated one; would it be smarter to just use the QAPI-generated
+>> > one everywhere? Although in that case, we would want naming better
+>> > than the XDBG_ prefix.
+>> 
+>> I'd be happy to replace the NBDClientState with the QAPI enum if you
+>> think the XDBG prefix can be removed.
+>> Markus, would that be acceptable for the QAPI schema ?
+>
+> The type names in QAPI are flexible and don't get exposed to the end
+> user over introspection.
 
----
-base-commit: fae886567b48c672977acde6b775dd7e2d2121c1
-change-id: 20261201-feat_haft-8099a23d9a67
+Correct.
 
-Best regards,
---  
-Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
+>                          I get why you initially used the XDbg prefix
+> on the types, to make it easier to match the x-debug- command you
+> added; but unless Markus sees a problem that I'm overlooking, there's
+> nothing that prevents you from just naming the new enum type
+> NbdClientConnectorState instead of XDbgNbdClientConnectorState, since
+> you would then be using the type in more use cases than just the
+> x-debug- command.
 
+Renaming types is fine.  Use the type name that makes the most sense.
 
