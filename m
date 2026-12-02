@@ -1,89 +1,92 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8380C606A322
-	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 20:18:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 556B8606A32C
+	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 20:22:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ZJx40MCa
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=EjTcyHvc
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYqm7-0004LR-0R; Wed, 02 Dec 2026 15:17:59 -0500
+	id 1xYqqC-0005Jj-6r; Wed, 02 Dec 2026 15:22:12 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xYqm0-0004L8-BQ
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 15:17:53 -0500
-Received: from mail-pj1-x1035.google.com ([2607:f8b0:4864:20::1035])
+ id 1xYqq4-0005HP-Fj
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 15:22:04 -0500
+Received: from mail-pl1-x62d.google.com ([2607:f8b0:4864:20::62d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xYqly-0002ly-Ax
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 15:17:52 -0500
-Received: by mail-pj1-x1035.google.com with SMTP id
- 98e67ed59e1d1-3b501791bb5so3866056a91.1
- for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 12:17:49 -0800 (PST)
+ id 1xYqq1-00044S-GU
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 15:22:04 -0500
+Received: by mail-pl1-x62d.google.com with SMTP id
+ d9443c01a7336-2f03eeda984so73470725ad.2
+ for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 12:22:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796242668; x=1796847468; darn=nongnu.org;
+ d=linaro.org; s=google; t=1796242920; x=1796847720; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=HsslcPZkoD1w/rt+dJlANTNGAXvamxH8oE5C40gP2AQ=;
- b=ZJx40MCaSbe3g8yUNjQRgcqGDn7yqb97nQAXPYPrxrtyT2XzW1jbsUEdH1lHwJ5PaN
- iBgcl365PeaQIvaN5o34R+by8GxY+K+4PckDG9FW3JGPr4bQlkFCWDrC52y/ikwMu8gx
- ZAZ/1ngg6u4Akf5V0Ce2uIriS3cL4xWsR3ILxNkqKJNKlUjdbaTAsw3udWzBVkbVnSpw
- etEX0ntBXjFR3DTVnU1OyUNkpOiIhkyippqa1Ntz0xGBKE1b++a9t4PcbHSFkK22ChnR
- SmMujMXS3BKxwvsW0NNKLGRYytAwr74jV/K3St7rlS4gcYXRCujXrI0BWzyY4JGZU23h
- ITfQ==
+ :from:references:to:subject:user-agent:mime-version:date:message-id
+ :from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=Ieux7oj4++GZbncrdeY/Ti6hu1JGfMMixYt4cITIxEs=;
+ b=EjTcyHvc4IfhY82+hXnQEje2+hsYbhe4oXq39cyxKzsUVPoOaabbWOBRCfNtGAjInW
+ ZfsX3LF62x4aerlLQYPyymHii73iWQQxneuBzPEsbluGvvY41xPOVLqH2N2gaNbrG9AC
+ RyRDns4ZnaD8NBsG6bGlqkqNGx50izuFzfo4aX+LBS0tg+9lzm6Sy0XBPPGTmLdgFZw8
+ m/S6Z5k5nFoY2zCRMtD/AoqidbFbFUdriOJ0lQ1H89g3pj5+XBagmDS2w5xLvElpgAmD
+ WFsd77zNplfXlQf/KjGEkXfyZSEIUZB2blPX0N0lHi4pvAYchlwrWUAHIcGt4A4GbEyw
+ XjWQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796242668; x=1796847468;
+ d=1e100.net; s=20260707; t=1796242920; x=1796847720;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=HsslcPZkoD1w/rt+dJlANTNGAXvamxH8oE5C40gP2AQ=;
- b=xnQ8DsTu6oWoYTH8gGTlMmLMcU2ygMSoMSF4xUNA2S8HAMRtm03SP4BEQ3RbeAEzuP
- eifiGvEibGSc9Sq9E8U4WDCupwyVUGs3W5QItI/x6T2dYWm5wi3NeDyx024h+Jly4GZi
- cz7ZzpWrCB8aYEKbskSt0z2qi5/ZhHzfHF2g0oymSc1fJq5/PsqgQ4ALT9yz5D6Ftjr8
- Hupg42x/OV7QQ1RX3v8F47yfsO+O7oWIUidqp3iKwUJJZxsOmUyFCRSk8DI121TMcQRL
- 4fJQfmJRj+bYhgwr+tVahdDS0cLHJqI7w96peSHHEsgrqIkUYUaQu2naU4FSNu8YlmKf
- WBdQ==
+ :from:references:to:subject:user-agent:mime-version:date:message-id
+ :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=Ieux7oj4++GZbncrdeY/Ti6hu1JGfMMixYt4cITIxEs=;
+ b=SrBDKctfcDxBCh2bNwjOQ502JLbrJrWDaTAOO2DZaYYqVeEqIdJuEbaV2hBP/exffk
+ DRofZ+Ri7fTAalbMAdIMfBSosvrvlZnHqdFqzVqeUgH3jQbEP0TvyWN23/P3y3RrMYeR
+ CmhJI1PTwe1h0B9vJnNd2wLsjXDNUoKRpPCOXUVG0z8BFrK7+Lr82e6X3+KZCoZ7AdKi
+ dCf7GEfeW906Psw1RNMHoo27sjLs/UJMq9bx9NlVzoRNzk/6jX82/wPTQWlQpXuVJG7+
+ BvcYRR1/2uUtfbQ2+yuh3FDyCdfq1mpgR9LY6Of+YqTJQBwvan/rBjQqFxgr2FYxn0tD
+ hHYA==
 X-Forwarded-Encrypted: i=1;
- AL+hErF81pcqLDYI2TXLlHBsMsas47Ot7YW3fRrcCx1SIZaOxgNB6vgQdGY2wa3ABj/Mu57/lCtPQYRQWIZK@nongnu.org
-X-Gm-Message-State: APuU4Z/IaLmRzCkqtnrnMPRnK2EQn/XmOjOxzBgSTCxE/WZIaY/fOweg
- bOeWDqIsD4U+nfJ4H3K/3K/vn1eeXGmTGfPka4FaNUvjMpEhM1Q4PiGnZmEBsNydMGs=
-X-Gm-Gg: AZFdTZfz83Hu6m9r8ow0461TKaZZb6wSvt9IKfTc4EYF1fTgDBMuNYEIttSva0pYug7
- Ynw7dV5QTp+ITUvC+XkmFgF1o5wso6VYWkZNpPvl87q5iLAuwXxR2XfYZpBWJ37qYElbOWnT41X
- kYUd2d6wHwWSbI8EIB5NGOiekrzF4UaDlt720wAVQrjxjUZmNQcDJHBzjRpxo/WrOlXr++99nKd
- A41JWsOjhCkWBmP0EdZyOl0hlMrzYAOfJZmNaABHnhcfaZJiXidysDcW8hEmYdsG3pYl2v3Jn0C
- rz8Ebn8a/0z5+xG5hgalnmTQu0cJMP7M58oxj4CQ6BN05SoUmQWHeCa5JEa8vs3Tzcvv04gSwZC
- hHp6bX1c8buXwP5sJ7Ychlzo5LM2W+sjAnYt0qjTRt6cZnhZwhST9RiX4V6DyupPqJiMop7gl0j
- JiDSMxILD3JEqr7P5x4FAvoZaJM8obd+NEWaPjy7NFbEqfYtsni4FLaqPgE+FCgTSYjo5Lc6wsJ
- 2AiycyevGXGUty2EOGX1y7+xxzH6MUA/neyjDO8cxz1gE8nA89fjp9tUbmBVVdAjtf5baXtxfzK
- Sg6GtTcAELkFKQnje7SuuhDvqxw3riuM/zQ49iTQycDI7n3UmPJkLR0mPzb2ZErJiGodBg==
-X-Received: by 2002:a17:90b:17cd:b0:3ac:9599:a689 with SMTP id
- 98e67ed59e1d1-3b41c9d3111mr36507383a91.34.1796242668343; 
- Wed, 02 Dec 2026 12:17:48 -0800 (PST)
+ AL+hErEqz7A0pumJ5O9tsMwApj+CoxDt0THGP44mnb8njaQ72/DZxH8h78ZKgZKBYv/ftfH37OvnDQaL/yLj@nongnu.org
+X-Gm-Message-State: APuU4Z9sgmkeAaGFsS/Ep//8dUTWVf22/ISKTC3W9cHY0CDJh2rf+iiq
+ BLzEIsDbNpxpNb6tidEjrZC1sHwEY7doNp6CL03w8rUswlQ6PCy5VcT6EqwKQVtPMHM=
+X-Gm-Gg: AZFdTZcsY1vL3wn7QQWV9AtcBVLGnBZxWpsM+MAAg6GGeB+agb9FPResGsgjBvBPluU
+ oGoh5aQYxWwzVGAxlaCXN0g1jU4yUXWZU5Gm2LrlQpeWNlj8jKw1Tj7DIH8/Y4obzLm4pU9G5UJ
+ dQDmnjqxmnS1uIC4sMHiAwMiJtFah4FCncON0dFnGZWkADFPTaK+X8kJpLPnl+LwozDVuEDEzs0
+ aei2cMmtGY5iCvUl0KYBEVi7sdw/P7WGVd3a9twt/5T3A/P/XEhIbIXcT3g3RX21e+tEAUFur/G
+ wGcSDn+kA8+M7agbUm+FXxXIsmbtPqeKEOIUsXVSVYRpa3zd7uczOdIVF01ard644OXbKPW3BRY
+ oBDWyS3cR9PnAh6G8UW9mY/CxfzFM2Iwvl93G7g076BpTmOuttfNrjxwoG1TFnwjtjcgPS/KBgY
+ vijhu4uUqyvSZyeSkg3TwN2+ahlwl7lNP2/5vUO/eOf8/yzX7bx8vcKmC44kSRf4QNusrkoMwYA
+ TaZsgr7Y7/hyiEVdaX1QP0xFXO6rOdqqNA4DA/zlZ1zwtLFNWJTCL5kB+o+fhbsS9Lnz56lyeeN
+ Qw9gkQyuNAR3TH6JMLaIjjJjUJA+TgxHkQdhDoW0eKBPkDRgFATkTl/0gyBycBJm9P41CQ==
+X-Received: by 2002:a17:902:d48e:b0:2f0:8965:58e0 with SMTP id
+ d9443c01a7336-2f089655a40mr390133525ad.4.1796242919876; 
+ Wed, 02 Dec 2026 12:21:59 -0800 (PST)
 Received: from [192.168.0.4] (174-21-68-150.tukw.qwest.net. [174.21.68.150])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b5c78821a4sm698675a91.12.2026.12.02.12.17.47
+ d9443c01a7336-2f1542d2db2sm50376695ad.36.2026.12.02.12.21.59
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 02 Dec 2026 12:17:47 -0800 (PST)
-Message-ID: <956092b9-f784-4591-b238-6d90eddac15f@linaro.org>
-Date: Wed, 2 Dec 2026 12:17:46 -0800
+ Wed, 02 Dec 2026 12:21:59 -0800 (PST)
+Message-ID: <697571d6-8dbf-4a82-aad8-c88e963ba3bb@linaro.org>
+Date: Wed, 2 Dec 2026 12:21:58 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PULL 00/21] xen queue
-To: David Woodhouse <dwmw2@infradead.org>, qemu-devel@nongnu.org
-Cc: xen-devel@lists.xenproject.org
-References: <20261130143619.219423-1-dwmw2@infradead.org>
+Subject: Re: [PULL 1/1] meson.build: windows-arm64 build fix, use _setjmpex
+ instead of (removed) __mingw_setjmp
+To: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ qemu-devel@nongnu.org, peter.maydell@linaro.org, pbonzini@redhat.com,
+ stefanha@redhat.com
+References: <20261202004603.2002932-1-pierrick.bouvier@oss.qualcomm.com>
+ <20261202004603.2002932-2-pierrick.bouvier@oss.qualcomm.com>
 From: Richard Henderson <richard.henderson@linaro.org>
 Content-Language: en-US
-In-Reply-To: <20261130143619.219423-1-dwmw2@infradead.org>
+In-Reply-To: <20261202004603.2002932-2-pierrick.bouvier@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1035;
- envelope-from=richard.henderson@linaro.org; helo=mail-pj1-x1035.google.com
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::62d;
+ envelope-from=richard.henderson@linaro.org; helo=mail-pl1-x62d.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -102,59 +105,97 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-22.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/30/26 06:35, David Woodhouse wrote:
-> From: David Woodhouse<dwmw@amazon.co.uk>
+On 12/1/26 16:46, Pierrick Bouvier wrote:
+> mingw-w64 removed __mingw_setjmp for aarch64, as its usage was
+> replaced by _setjmpex, which has the same functionality:
+> https://github.com/mingw-w64/mingw-w64/commit/326b51ef75c4dde099edb063a573b7d114a93af1
 > 
-> The following changes since commit 9cda597a1a3903d090e8e55e23f5b8a859da88ab:
+> This change reached MSYS2 with toolchain update a few days ago,
+> mingw-w64-clang-aarch64-crt14.0.0.r757.g7dceb7d77, and configure now
+> fails on windows-arm64:
 > 
->    Merge tag 'pbouvier/pr/fixes_11.2-20261127' ofhttps://gitlab.com/p-b-o/qemu into staging (2026-11-29 13:42:36 -0800)
+>    ld.lld: error: undefined symbol: __mingw_setjmp
+>    ../meson.build:3226:4: ERROR: Problem encountered: mingw must provide
+>    setjmp/longjmp for windows-arm64
 > 
-> are available in the Git repository at:
+> _setjmpex is provided by the Windows CRT, so this works with
+> both older and newer mingw-w64 versions.
 > 
->    git://git.infradead.org/users/dwmw2/qemu.git tags/pull-xen-20261130-1
+> Reviewed-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
+> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/5052
+> Link: https://lore.kernel.org/qemu-devel/20261130221153.1182504-1-pierrick.bouvier@oss.qualcomm.com
+> Signed-off-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+> ---
+>   include/system/os-win32.h | 14 ++++++++------
+>   meson.build               |  6 +++---
+>   2 files changed, 11 insertions(+), 9 deletions(-)
 > 
-> for you to fetch changes up to 48dd923e01abb4afd56dda31596455df5c5888a6:
-> 
->    hw/i386/kvm/xen_evtchn: Allow unmapping an emulated MSI PIRQ (2026-11-30 13:50:20 +0000)
-> 
-> ----------------------------------------------------------------
-> KVM/Xen fixes for 11.2
-> 
-> Round up a bunch of open tickets in time for the 11.2 release. As noted in
-> https://lore.kernel.org/all/20261124232247.23169-1-dwmw2@infradead.org/ I
-> used AI for almost all of this. I was hoping the policy change would go in
-> first, but I'm offering these for inclusion in time for 11.2 anyway.
-> 
-> Most notably, this fixes:
-> 
->   • CVE-2026-61403: xen_xenstore get_req() copies a full header length
->     regardless of how much was already consumed, so a guest feeding the
->     header in two parts overshoots req_offset and the next length
->     calculation underflows: a guest-controlled linear heap overwrite.
->   • CVE-2026-123069: the per-vCPU Xen timers survive ACPI ejection of
->     their vCPU, with the freed CPUState as the callback opaque.
->   • CVE-2026-123070: PHYSDEVOP_eoi and irq_status_query index the PIRQ
->     tables with no bounds check (OOB read).
->   • CVE-2026-123071: the xen-console output trim underflows when the
->     frontend sets a small enough 'limit' — up to ~2 KiB of
->     guest-controlled bytes written*before* the buffer.
->   • CVE-2026-123072: xen-9p-backend re-reads the guest's ring indices
->     after validating the request, so the iovecs can reach up to 1 MiB
->     past the end of the ring mapping (OOB read, disclosable via Twrite).
->   • CVE-2026-123074: grant copy segments weren't validated against the
->     page size. I don't believe this one is guest-reachable in-tree
->     (xen-block already bounds its segments), so this is hardening to
->     match Xen's GNTST_bad_copy_arg.
+> diff --git a/include/system/os-win32.h b/include/system/os-win32.h
+> index 22d72babdf4..f3896763cdd 100644
+> --- a/include/system/os-win32.h
+> +++ b/include/system/os-win32.h
+> @@ -56,19 +56,21 @@ extern "C" {
+>   /*
+>    * On windows-arm64, setjmp is available in only one variant, and longjmp always
+>    * does stack unwinding. This crash with generated code.
+> - * Thus, we use another implementation of setjmp (not windows one), coming from
+> + * Thus, we use another implementation of longjmp (not windows one), coming from
+>    * mingw, which never performs stack unwinding.
+> + *
+> + * mingw used to provide __mingw_setjmp, but it was removed in favor of
+> + * _setjmpex(env, NULL):
+> + * https://github.com/mingw-w64/mingw-w64/commit/326b51ef75c4dde099edb063a573b7d114a93af1
+>    */
+>   #undef setjmp
+>   #undef longjmp
+>   /*
+> - * These functions are not declared in setjmp.h because __aarch64__ defines
+> - * setjmp to _setjmpex instead. However, they are still defined in libmingwex.a,
+> - * which gets linked automatically.
+> + * __mingw_longjmp is not always declared in setjmp.h, but it is defined in
+> + * libmingwex.a, which gets linked automatically.
+>    */
+> -int __mingw_setjmp(jmp_buf);
+>   void __attribute__((noreturn)) __mingw_longjmp(jmp_buf, int);
+> -#define setjmp(env) __mingw_setjmp(env)
+> +#define setjmp(env) _setjmpex(env, NULL)
+>   #define longjmp(env, val) __mingw_longjmp(env, val)
+>   #elif defined(_WIN64)
+>   /*
+> diff --git a/meson.build b/meson.build
+> index f8dd3926dd8..35e10d8cf10 100644
+> --- a/meson.build
+> +++ b/meson.build
+> @@ -3209,15 +3209,15 @@ endif
+>   if host_os == 'windows'
+>     mingw_has_setjmp_longjmp = cc.links('''
+>       #include <setjmp.h>
+> +    #include <stddef.h>
+>       int main(void) {
+>         /*
+> -       * These functions are not available in setjmp header, but may be
+> +       * __mingw_longjmp is not always declared in setjmp header, but may be
+>          * available at link time, from libmingwex.a.
+>          */
+> -      extern int __mingw_setjmp(jmp_buf);
+>         extern void __attribute__((noreturn)) __mingw_longjmp(jmp_buf, int);
+>         jmp_buf env;
+> -      __mingw_setjmp(env);
+> +      _setjmpex(env, NULL);
+>         __mingw_longjmp(env, 0);
 
-Applied, thanks.
+
+Is it really a good idea to mix interfaces like this?
+Surely _setjmpex should be paired with _longjmpex.
+
 
 r~
 
