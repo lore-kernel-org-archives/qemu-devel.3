@@ -1,116 +1,93 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CA12606A322
-	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 05:20:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8332E606A31A
+	for <qemu-devel@archiver.kernel.org>; Wed,  2 Dec 2026 05:27:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=VD9pPCIV
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AX2dGlHD
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYckl-0007e8-81; Wed, 02 Dec 2026 00:19:39 -0500
+	id 1xYcrQ-0008VZ-8s; Wed, 02 Dec 2026 00:26:32 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <Sairaj.K@amd.com>) id 1xYckj-0007e0-VG
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 00:19:37 -0500
-Received: from mail-eastus2azon11011024.outbound.protection.outlook.com
- ([52.101.57.24] helo=BN8PR05CU002.outbound.protection.outlook.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <Sairaj.K@amd.com>) id 1xYckh-0001Jp-Tu
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 00:19:37 -0500
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=e+VM/Tpzc6XLVQR5cHRUUiLBzmVv8h1CuloMdt71ppumcrQfEINzIQkkT24G/JvNs04GtYs5L9e+wpaMZDBcK6uU+gO9f4DWkESd21n+2JHsqwLh6UvvlgtdMPTZnNdVc9xVFUFrrNk57bM3YJdTwv4kaxcoDzol8VfMP1T2JiJTPDb4Mf0ZjNBlaitYv4F3OqLz+D4XDtHyW4rmB1X9k5QsvKmtEc3Sc87g4CZFcNMk7jjBZ2K5+3mPH8ykPval2UVBMyOW+4TWsYFKp9R4IGwoSKYKbiDD8DwY8PRm3g6O0KXiuhrSCXQyM09ruu79ZBhfkoilyghInpKBD6auZA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=nLEuDotbmT15e/hEFHwRetIxq5C/EkEsQKsMxxdpvx4=;
- b=VEsn4V9j1n9QGHl8zN4CFzLXkZ3apfRR34qn3NA3C/BUy6wv37ia9/pN9186V/QKB8X6CLOw1bTJjZHRzNVUraT6ojnnOxLqmcrxf1kYGfn7AJ+UUilSTl3OlMoC0YRAUzdwJoZfdPWD8mAnAMIqdKAP3Kpmj6SehpleiIwd6lxAtvWJ28vi94RcEOny90p/UpUpzp37+3SHmH29bQBcR9bHPtvKJ9P1T+vQLYhxvijp6VrCUlvbSOMHyWmlxng326M8VtDktFnG3F5qt9rYd6m/vFuyH5zbnKOChsCdxxS+T13rE0n3KUiCpEnKwgI01X3rNJ0MDzNl3Yir5aYTQQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=gmail.com smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=nLEuDotbmT15e/hEFHwRetIxq5C/EkEsQKsMxxdpvx4=;
- b=VD9pPCIVKfLMT7R7FFwTltLIgm9A52rGwZ5aztUNym5dcCGwMJ0VMoJGzUK3GbICBVH7zSUYezmP/qxY2lnRz9LVJ2LxiEZY2nxCoI/+51IgcwEUp613J4s99Z3LgsJBiI6f7fCxXB9PtroTElsCcN0cwBssYePtoXRxAFhB/ic=
-Received: from CH2PR11CA0002.namprd11.prod.outlook.com (2603:10b6:610:54::12)
- by DS2PR12MB9799.namprd12.prod.outlook.com (2603:10b6:8:270::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Wed, 2 Dec
- 2026 05:14:28 +0000
-Received: from MN1PEPF000793FE.namprd05.prod.outlook.com
- (2603:10b6:610:54:cafe::6) by CH2PR11CA0002.outlook.office365.com
- (2603:10b6:610:54::12) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Wed, 2
- Dec 2026 05:14:28 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- MN1PEPF000793FE.mail.protection.outlook.com (10.167.249.202) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 05:14:27 +0000
-Received: from [192.168.1.4] (10.180.168.240) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
- 2026 23:14:25 -0600
-Message-ID: <6f8a09b5-6860-4448-8982-902fa738b4e1@amd.com>
-Date: Wed, 2 Dec 2026 10:44:17 +0530
+ (Exim 4.90_1) (envelope-from <jeuk20.kim@gmail.com>)
+ id 1xYcrM-0008V9-LD
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 00:26:29 -0500
+Received: from mail-pf1-x436.google.com ([2607:f8b0:4864:20::436])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <jeuk20.kim@gmail.com>)
+ id 1xYcrK-0005Pu-DR
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 00:26:27 -0500
+Received: by mail-pf1-x436.google.com with SMTP id
+ d2e1a72fcca58-8b5a6f2f27fso4858206b3a.3
+ for <qemu-devel@nongnu.org>; Tue, 01 Dec 2026 21:26:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796189184; x=1796793984; darn=nongnu.org;
+ h=message-id:date:references:in-reply-to:cc:to:from:subject
+ :content-transfer-encoding:content-type:mime-version:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=dwn/fqS14pkXVL41kd392CXB87/XC8vMQLdQTh0PoX4=;
+ b=AX2dGlHD6SjJ5DO+onQkC09psp4pJXt6uVICyYdse2NHkKTNmRCiVvyI/e8ZxNIoLd
+ AZaD278cIs+tmKdM8sYlHtW6aT9VyxFk+1WvOj+p2hm9Cug7Zs0k/5bd3DgnEAIbLzFq
+ J/2BneighMAfbH90yCVhXk76nclBv5ZNBmhBZfI8jePU64SZDMCrZ2evwOn6mJhu06p4
+ rrqQ51NWtlMJZR2HhsOLTSzXvF3aHOTeFAKfrQHl551WLDPRYq08LE/ulXfZOuW9jBWd
+ xzgu5sgmMiXoQbY22gjUSYMuZ+MWSX99O6nhAssOFqy56dZQgfiW2UWJSVjxl7H19J4P
+ 9Sog==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796189184; x=1796793984;
+ h=message-id:date:references:in-reply-to:cc:to:from:subject
+ :content-transfer-encoding:content-type:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=dwn/fqS14pkXVL41kd392CXB87/XC8vMQLdQTh0PoX4=;
+ b=EBQJboHAQeJH1BusAZfqYA3kS0LO9rBetkKWAJJSpxZaHMNscg1zd5tmP/GtExoFKw
+ dxmmkwhnxImfojebmuAUE6D+NOdXZUmEG3VX5TL5ZIZIbwcbJASuyjt86Z1Tu3NUazG1
+ ioAFiLa7sHFyICXCFi1tGEheiAHBGsjdQ8l/FnY6O6q4pCx93SIXfJiqDohOL5XKLik8
+ Sq9TvFgr2olpQ3bxvbMkjsXOHbQ6y81phUVWk668Y5oQ+g+TU8JcGRqMIXNRh8SjYJI6
+ 3HzLel9m+vnaAbKv/VX6VvAStIiP9nfAdTpv6lVWkpRR4XLjGAbecYq2tLPJxoTRlgIr
+ I0KA==
+X-Gm-Message-State: APuU4Z+F2l6rlme7hk6bQecdTHS+8y53Fl0Sv8fYEDRJCfU56xMD4LnA
+ /QU1HF5Ev8Ggz5IoC8cGrhl/j5FsOmUtia3SLaNIa8UhQIJty9jTtsnf
+X-Gm-Gg: AZFdTZfyJzbTjlky5HSOip+U0WMK95HhIDceiRQPtmAjFVGDjQ9Tmoy6TN8lI7nVeyA
+ cvIMR87xZOasDm1ZQkxm5ZH34tA8zKvlWxpywawFQ+ICuFsPd37U/Tw2z1MHK3x0alc5RoPGbec
+ eRgyif4vv+sPGKVUYesQWuZjakP3s4o7mM3iXdVsigIhppI/Rmxhj0gE7EhdJOXcjcSLVg74M83
+ fWn9uxuYgeCoWWz+JypYCkl5XVxUvB/jNYlD5Rf+rWdc8UpmaV5a7h5FnjcXCqtV3mTWy6PNxdh
+ AclRjbIPzkA0Ej9Oc26AGLWABlMOkvB6Xrh43w9HeUUAIE9VzgGr+UozVfwvwWWg6JwQJhGrwG9
+ u3SYlKAqUcIlyau9odwAeR6ncfXBKIFzmEkAJ38pSYPgsuev6WxlqeYDDw/60HLhHj8Po/Hftlb
+ yY289xAQgY2qdPxTIUHckUDr/wTV/woSjKjyZs4n8kyUpBSEJVMS/9yGTIFs9WdCHKanf3MSOwT
+ 0NDqMFvB6PUg5XlV90w11/Cq0sqVm0mkLKxujywIuR4pQd9Il5VxIAuFq1XXZSp3T9Ed2GDc8/R
+ H9CXYIqMVSp79rJ1b8x5W5Xsv2SO8nLz+/5Cw/d5w4akGuSw/ioDRbU7rxSNpA==
+X-Received: by 2002:a05:6300:270c:10b0:40b:ae8c:6b08 with SMTP id
+ adf61e73a8af0-40bae8c7350mr13653665637.50.1796189184462; 
+ Tue, 01 Dec 2026 21:26:24 -0800 (PST)
+Received: from [127.0.1.1] ([211.226.54.223]) by smtp.gmail.com with ESMTPSA id
+ d2e1a72fcca58-8c873c1cfa0sm20793128b3a.48.2026.12.01.21.26.22
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 01 Dec 2026 21:26:24 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-CC: <sarunkod@amd.com>, Alejandro Jimenez <alejandro.j.jimenez@oracle.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Richard Henderson
- <richard.henderson@linaro.org>, "Michael S. Tsirkin" <mst@redhat.com>
-Subject: Re: [PATCH 1/4] hw/i386/amd_iommu: Convert to Resettable interface
-Content-Language: en-US
-To: =?UTF-8?Q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>,
- <qemu-devel@nongnu.org>
-References: <20261201-i386-resettable-v1-0-b814eea0bed1@gmail.com>
- <20261201-i386-resettable-v1-1-b814eea0bed1@gmail.com>
-From: Sairaj Kodilkar <sarunkod@amd.com>
-In-Reply-To: <20261201-i386-resettable-v1-1-b814eea0bed1@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
- (10.181.42.216)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MN1PEPF000793FE:EE_|DS2PR12MB9799:EE_
-X-MS-Office365-Filtering-Correlation-Id: 04a175f4-1f84-41b6-6b6d-08df50332376
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|82310400026|36860700016|1800799024|23010399003|5023799004|4143699003|11063799006|261009223027099003|18002099003|22082099003|13003099007|261021121427099003|10067099003|56012099006|261026121527099003|261026140227099003|261022105027099003|261028144727099003|261022075727099003|261102123227099003|261021123027099003;
-X-Microsoft-Antispam-Message-Info: CgpEuSxrJXi1fwVAgZcUjpoAU/L9ztn6xe8hBoWgo22z3qJSRBL+Qk6lCkpJkpCEGSLDDFHvjrfIGvG28TKikOua1JUJ8D+Si6HmeJRfegBRSsS8eztZZyem2pgYvzeM8Ko/0XNNVRBF0n889LI871ZSY4mgA62EWOl7tUCvSjrozWZozmwxg37oAcW9FOcodhStV+L/I2E3Po91tEJs9/J9fHv+fKTGqukDzOioRH6LxT25VmfP1FenIGYWvXCVGNFDm7pddGjjvRjKNeMkJr4xEyp0AhGBlYnA4NE3bOMYPEKMkhFptJZFYZ4DU/zadRPByu6RmG94BXv4+aC5Bf1iCOQaZl35hzDVGyETFEx/Ygl66/Z4FidxQNGlYPo0XPds8X7IFotGwHE2R+KdWND1lE2MZjTjfZqukFcQyKxhmBBxSEglacQiJPgl/9s6qxrcI5r+bz7CLbxSMPMO89qq9UqeZ4n8t8Tvz5nc50Iwnp3Zd1b4ZrlX+0z05dhZZa24sibqHYLZ+kXH4GdX/DCIVIP7p06siFZMhO5faoX3dUJIu7XyOlu4XP07Cbo/eD5QJEmAbvtL9A6Wf1tn3T3kRdDmQhTcu2iGcZqWTv0Ag7zy0IOwQHjKAVfltUny8EgUiRWYTiSeAmqFKisXOqWDK6GBHvJUMoTgkmvb2FjI5MzqaUDLBxO2EpIhgHhQLewQjxNly19JEP9I+tgtcQ==
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(376014)(82310400026)(36860700016)(1800799024)(23010399003)(5023799004)(4143699003)(11063799006)(261009223027099003)(18002099003)(22082099003)(13003099007)(261021121427099003)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261022105027099003)(261028144727099003)(261022075727099003)(261102123227099003)(261021123027099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 8ghQUbR0hnOgh53O2MuLMefxidYcxDGmtJLNDNKh/FL13iGdCkoUABbfSLJ6VDzk5beuRPZkMUworGZf0oXb6WWegzEGmMs8eP/ky9qSl2nYBtBzLa582hrRS6gl9FuKdHOZEQExcoRPg7oDn9r0pAmsRZ+9LR0/2etPh7olKbdWxUBHJaEracFclxrUR+wmkk7j91PnIOSEgaEZNDgNdrLCCsWrH4E9bbF+jhlhBG+Os+unqJ7S4yeuZH74gOM44YfobQwRq4q1eyUGD4Ng1d6sq9ouml+IWvnsEvM3QRYhOZC8psa+GxbhNckVDS7kBS6dppiI6J16C6DgqGNd01NB9NNyqhF6/ZrIgZntwEGmCQ7OFIbSC3XrwNTASBaswfsv2JVL7OAY1NxZZKANei7jWyFuxlDBPWrbYGeocj3LKnic4nhoIMJAXdgteHAb
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 05:14:27.7976 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 04a175f4-1f84-41b6-6b6d-08df50332376
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: MN1PEPF000793FE.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS2PR12MB9799
-Received-SPF: permerror client-ip=52.101.57.24; envelope-from=Sairaj.K@amd.com;
- helo=BN8PR05CU002.outbound.protection.outlook.com
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] hw/ufs: Complete rejected query requests with OCS SUCCESS
+From: Jeuk Kim <jeuk20.kim@gmail.com>
+To: qemu-devel@nongnu.org, nayeoni.kim@samsung.com
+Cc: Jeuk Kim <jeuk20.kim@samsung.com>, farosas@suse.de, lvivier@redhat.com, 
+ pbonzini@redhat.com, j-young.choi@samsung.com
+In-Reply-To: <20261113042310epcms2p7ebd28a583ec7a5b7af016f674d88d63c@epcms2p7>
+References: <CGME20261113042310epcms2p7ebd28a583ec7a5b7af016f674d88d63c@epcms2p7>
+ <20261113042310epcms2p7ebd28a583ec7a5b7af016f674d88d63c@epcms2p7>
+Date: Wed, 02 Dec 2026 14:26:13 +0900
+Message-Id: <179618917346.401302.12108730332370945122.b4-review@b4>
+X-Mailer: b4 0.17-dev
+Received-SPF: pass client-ip=2607:f8b0:4864:20::436;
+ envelope-from=jeuk20.kim@gmail.com; helo=mail-pf1-x436.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=0.001, SPF_HELO_PASS=-0.001,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -123,75 +100,26 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Fri, 13 Nov 2026 13:23:10 +0900, Nayeon Kim <nayeoni.kim@samsung.com> wrote:
+> When the device rejects a QUERY REQUEST, ufs_exec_query_cmd() puts the
+> Query Response code in the QUERY RESPONSE UPIU but also returns
+> UFS_REQUEST_FAIL, so the UTRD OCS becomes INVALID COMMAND TABLE
+> ATTRIBUTES. A rejected query is a device response, not a host
+> controller error. UFSHCI states that the QUERY RESPONSE UPIU completes
+> the request.
+> 
+> [...]
 
+Reviewed-by: Jeuk Kim <jeuk20.kim@samsung.com>
 
-On 12/1/2026 11:57 PM, Oscar Alejandro Sánchez Lucero wrote:
-> [You don't often get email from aleszlucero@gmail.com. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
-> 
-> Replace the deprecated device_class_set_legacy_reset() with the
-> Resettable interface by implementing the hold phase in
-> amdvi_sysbus_reset_hold().
-> 
-> Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
-> ---
->  hw/i386/amd_iommu.c | 7 ++++---
->  1 file changed, 4 insertions(+), 3 deletions(-)
-> 
-> diff --git a/hw/i386/amd_iommu.c b/hw/i386/amd_iommu.c
-> index be4b9b2..ad0e5bf 100644
-> --- a/hw/i386/amd_iommu.c
-> +++ b/hw/i386/amd_iommu.c
-> @@ -2607,9 +2607,9 @@ static void amdvi_pci_realize(PCIDevice *pdev, Error **errp)
->              AMDVI_PA_SIZE_52 | AMDVI_GVA_SIZE_48 | AMDVI_VA_SIZE_64);
->  }
-> 
-> -static void amdvi_sysbus_reset(DeviceState *dev)
-> +static void amdvi_sysbus_reset_hold(Object *obj, ResetType type)
->  {
-> -    AMDVIState *s = AMD_IOMMU_DEVICE(dev);
-> +    AMDVIState *s = AMD_IOMMU_DEVICE(obj);
-> 
->      msi_reset(&s->pci->dev);
->      amdvi_init(s);
-> @@ -2833,8 +2833,9 @@ static void amdvi_sysbus_class_init(ObjectClass *klass, const void *data)
->  {
->      DeviceClass *dc = DEVICE_CLASS(klass);
->      X86IOMMUClass *dc_class = X86_IOMMU_DEVICE_CLASS(klass);
-> +    ResettableClass *rc = RESETTABLE_CLASS(klass);
-> 
-> -    device_class_set_legacy_reset(dc, amdvi_sysbus_reset);
-> +    rc->phases.hold = amdvi_sysbus_reset_hold;
->      dc->vmsd = &vmstate_amdvi_sysbus;
->      dc->hotpluggable = false;
->      dc_class->realize = amdvi_sysbus_realize;
-> 
-> --
-> 2.53.0
-> 
-
-Hi Oscar,
-
-I think reset should happen in exit phase instead of hold phase.
-See the following lines in docs/devel/reset.rst. I understand that
-device_class_set_legacy_reset() uses hold phase to reset device but
-Since you're removing it, we can take this opportunity to align the 
-implementation with what the documentation recommends.
-
-"
-DMA capable devices are expected to cancel all outstanding DMA operations
-during either 'enter' or 'hold' phases. IOMMUs are expected to reset during
-the 'exit' phase and this sequencing makes sure no outstanding DMA request
-will fault.
-"
-
-Thanks
-Sairaj
+-- 
+Jeuk Kim <jeuk20.kim@samsung.com>
 
