@@ -1,96 +1,97 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D230A606A339
-	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 12:17:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED7FC606A32D
+	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 12:18:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=lYngLm1p
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=E6cCxGJe
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZ4lx-0002Yi-2H; Thu, 03 Dec 2026 06:14:45 -0500
+	id 1xZ4jx-0004aa-Mk; Thu, 03 Dec 2026 06:12:41 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xZ4ji-00049r-Ci
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 06:12:31 -0500
-Received: from mail-wr1-x42f.google.com ([2a00:1450:4864:20::42f])
+ id 1xZ4j0-0003fO-JR
+ for qemu-devel@nongnu.org; Thu, 03 Dec 2026 06:11:44 -0500
+Received: from mail-wr1-x430.google.com ([2a00:1450:4864:20::430])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xZ4jW-00019d-7C
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 06:12:24 -0500
-Received: by mail-wr1-x42f.google.com with SMTP id
- ffacd0b85a97d-4aa5833c263so13506277f8f.2
- for <qemu-devel@nongnu.org>; Thu, 03 Dec 2026 03:12:13 -0800 (PST)
+ id 1xZ4iy-00087B-JJ
+ for qemu-devel@nongnu.org; Thu, 03 Dec 2026 06:11:42 -0500
+Received: by mail-wr1-x430.google.com with SMTP id
+ ffacd0b85a97d-48e3b22e971so7279163f8f.0
+ for <qemu-devel@nongnu.org>; Thu, 03 Dec 2026 03:11:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796296333; x=1796901133; darn=nongnu.org;
+ d=linaro.org; s=google; t=1796296299; x=1796901099; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=J55VeDSYNJpQnlqeMmHvQI9Lcmoeu/ASAfEnFsjMHJo=;
- b=lYngLm1pUwZS2DUCTLBud5ZNDcby1FMWs4o6pwH/SDxT1UJFb72h124C/YgYiXajfs
- +pfcIdNJ8Cedjdl++aiYMh58VEXCaNngStQryh7R6BcMqhh9I0Jj7SCXM+UnaEbP4a7E
- 9nZMuW3NtoHFudQpOrbW/wdHDKQ+YnUC+ghCKcxQxsqKMLzIKPw1C7HwLpnV1Aaq3m+u
- ngD4BW1bo5QjqbnOPBbVUqoJQVpa10rutBKd97A8ctK97hJOUq63/rEpGngYjEMquLoR
- 4+tsPhankp2+/Ufi9TfCrs3a2vSMgsln3Zhtmux6//m2Qsds5D8rfYppEPgsdsvidl1R
- +EMA==
+ bh=N+v82W3NR48EWWfwn0V1Vi84YETPghUPElI2ddqHVds=;
+ b=E6cCxGJePyETxhz/8glaCQv3RGPCN2vAsNwOOgTyfQzeD8Zuxm0g+/RO0/88AHfPRO
+ BEFCeX8FpRQHmiwB9nc/tLshpc4EZx95LWqzz7NkPAN+sHv6Vj9a68oP7Jl/2D9keYbi
+ f23asb2wYmix8ev51cPfOq9LbRYNOpMSMiFKT0Oo3gvNThSabHOddn2rLGwM1uwaYWTn
+ /50sEK1AmEa8jpQIxjbGcHeXs4vc70/mecBYd8to6sTz+ANnujfnwW7lE9rK/+pu/CBn
+ 2ULnsZIWUbqVfkE8r8gavfl74M5e9/SwY18/lZ1Ji5IWfyVQaNJ2HnkCfh+hqJ7Iv0Zx
+ QHPw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796296333; x=1796901133;
+ d=1e100.net; s=20260707; t=1796296299; x=1796901099;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=J55VeDSYNJpQnlqeMmHvQI9Lcmoeu/ASAfEnFsjMHJo=;
- b=AfqRHEkysztyFdmWoCtkIU7pUfkmwCM4RGDMbXNitfkBLxqPr6b16QV0ttZv6ufU5H
- lZgQYqNXP0i+ASvfgm/t+GvDGQUqDoMfEPps+wgHQnrzacZ/iiTjVEYpymYv+Dd97bKK
- naKOCxo6cotBtGBCrQdCivvLsd7dMUuHqWcxpjjlm9ww/D8vHObgEQCOEQiAnhoyX54g
- qRTFzzs96gye1neRG/fe9a6SOv9Io5sgCan+WHjuwRJ6E6W/pPZBeBmWMKsm+Kp2rC5k
- RNn/Xm+hDltIpLU5HXBG4F7sbXFMF/A2NjMraPejrXPcEzqr/iasltULjs3eZkd5MENF
- Xpdw==
+ bh=N+v82W3NR48EWWfwn0V1Vi84YETPghUPElI2ddqHVds=;
+ b=SN4aqn5iMc20V7TPy3EVwDKEG8kPbJR9aCQ2ggeTR6cxg1jMUrkXrnGrrNmoECPMNt
+ rNYvujAK1aOKeeHyiWWIjH0OTRZ3ss9x2/nY1kcR3AJxz5w8MVZcTbAFEmA2qPMVcXdq
+ yJB2fFiAKeasRTCnOyC1DCXQvLFkUYDp6Z+hmT/AmVbxfniIs9ozvdpQIlYutW6W89HS
+ uAbjiUHSuJhIQ5kYwPDaofKQ49eJmoVx2Fv8GBJxFJyjvtTSNbcZS+g2ie1CoP8X5qTl
+ XY+6MYT0kpX0rapDr5lnHANS2qPm2zAaTu+z54yB1AMFwqxpWPSw6zi+2eux3xOCiPTX
+ qw8g==
 X-Forwarded-Encrypted: i=1;
- AL+hErErVYhuzm5ns2BkGT0w5rtqW2ZAmojPwyByJ8CMKFBmDsBYXDPjshcexw/k5J3Gl8WKcNqsBBrIJCyE@nongnu.org
-X-Gm-Message-State: APuU4Z+cY26MiI+okV5qQ/po27jpf6Lqk6YWgGeE760Gfsf34YrdNXT9
- Ri0bjKNxkFsRTOP8J0aajyGoicH+qG+nEk9sNxM/eSqhiNvPd0dx22SLH76+dpAfoJE=
-X-Gm-Gg: AZFdTZchfPKkDSbbt3j9cbnRTuQIeAnWoUZ2rfTcHk4cgYFlJ2g6krKVM3J4hcTT0wd
- yl9g8cJtNyi6rp2qCWZfhfxU9+X+WIfa/N5oR1D1ar+rPNB/un4riPgbXp3pJAgf6hQCfe33LTi
- GmxxkylXRYSmHhsOXkrC6Ahd1TWcfgofaySyNNIvCVEcWMfLyJRxsDOXnI/v3Zx9YKkApX6SVTj
- FxbwJmGwelmbPqYy055QqsWzISyZmj1C9Dc9UqOmpTWQNX/AoJxjl0dcv9IOTriWvijPzui6V/P
- W1crnU12dDGk1XMPOrWdcfJ2OzgG2absPykw6RhJbOdw57rbKc5v/56L+Zc2h1Iz7XijvVLF96Z
- QajH6SbTEUrKK7/e8ahUikhBiFSHYAoLxO3uRBBhBB3jq3QUfXiSGYHD5cbUGDIlZ7IlArACaeC
- TVj2GTDfM8dDi23TmMUQExpymlwc1/TEp1tjndqcNWr5hJhKLCng5143odNAqv5Q4M2X8oNV9bd
- FXRtznoojaeBmMScGvxpRskYWPIn5XA4xcmCFWjpoEkj0dPi+bn2XXm8CXBPzAnE8rTlvnxQvsm
- 6hiH6N4EbXX5Bde5332cGAWFfY7SPhARZrO/uQBiG/YoVU07QFusDmCXWS3Ao+z4eYvScfGoGhs
- 8hTXYcJo+A2iCd8nJUYJofQAM0Ppaax8o+w==
-X-Received: by 2002:a05:6000:18ad:b0:4cc:2387:f571 with SMTP id
- ffacd0b85a97d-4cc2387f646mr10586328f8f.36.1796296332761; 
- Thu, 03 Dec 2026 03:12:12 -0800 (PST)
+ AL+hErFzNsgKZrOlNlPpwJfPb2mDigre0bJr7sGHG1MWJRKUFjG4Ao4Pcg2y41x7R8CaKJtQcaOObnfAPFbo@nongnu.org
+X-Gm-Message-State: APuU4Z/2bdg8Zi9Tdxn2enmPN0R1YszUEwFd2O0rmkg6D9pSTOyDNlnO
+ hDDDfwYDxYWhtLJ9jY+vSq2vrONLDP3wBXU1xd9XoBBeTCqAOzj2ZGdqYn/WLBuYFd0=
+X-Gm-Gg: AZFdTZdWixX+kp1rkrw35MkF7etz0o2EZnT0Ku/mNG8al/jkPEpK0R19bqb0VmIEPG+
+ HbRHFr70bkMw2HRuUjFq7vkwv64omdzB7pOGbV4AuaYR0fA9aMYGRtxvDbLmSsI+nofLkDzkb1l
+ TM0cCkqJ5DhmpKXhfNN2v5XN+KFcqIjeVxdlIyZcKfRKw8pLyCoJmlr0SUcJ2kDasjRPL8nFHRF
+ kbJPQEaKk966NMe2OVD8XBoj/GfNhxVmkxhEmF5s3snIIc/TRScB0NNA1e1GLoaNSgYE8bEZDyJ
+ pqbgWa0362qxFkyOvgLDCWxRVn6g56yMEgUP76KDpt61WuNi92vAKJZUTrZV+2huOgKUW/VZBBV
+ rt4qXycV784te/vkfc9xtviYxJ2MU2CgKWLvrHQTJzATaNNG2HMEElS5HvquRVkvYynPT8fNEpU
+ 38qjSeN6QtEZYJnvXmIgVESizaiOCmCAhsFcsuWhDkm18u0Ie9W66hiU9Sg2OoF+/VAyNkzDZWz
+ ZMtJYsx0lOVFlju2DogG+wNvD0GAjtV1ZGleA9ngrhl2g1UgjFXtCAa2eimQXsTfMvljd3AAt/H
+ UrVgiC8juNgLdxEhVlKujmI/F6Q7fTBroaxPh0pLCr8eWWpwXhZNJxwKNfDXboYtm2ezBSJqAEW
+ 88tKETkf3WlSXQdRCePforQUY/iYWmdusIA==
+X-Received: by 2002:a5d:5849:0:b0:4a4:4229:c3a2 with SMTP id
+ ffacd0b85a97d-4abaf7401bbmr90823210f8f.11.1796296299138; 
+ Thu, 03 Dec 2026 03:11:39 -0800 (PST)
 Received: from lanath.. (wildly.archaic.org.uk. [81.2.115.145])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab69bf630esm85714755f8f.16.2026.12.03.03.12.11
+ ffacd0b85a97d-4ab69bf630esm85714755f8f.16.2026.12.03.03.11.38
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 03:12:12 -0800 (PST)
+ Thu, 03 Dec 2026 03:11:38 -0800 (PST)
 From: Peter Maydell <peter.maydell@linaro.org>
 To: qemu-arm@nongnu.org,
 	qemu-devel@nongnu.org
 Cc: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
-Subject: [PATCH v2 51/77] hw/intc/arm_gicv5: Implement IRS_VMAP_VISTR
-Date: Thu,  3 Dec 2026 11:10:52 +0000
-Message-ID: <20261203111118.1380524-52-peter.maydell@linaro.org>
+Subject: [PATCH v2 19/77] target/arm: GICv5 cpuif: Add comment about
+ ICV_PPI_HMR<n>_EL1
+Date: Thu,  3 Dec 2026 11:10:20 +0000
+Message-ID: <20261203111118.1380524-20-peter.maydell@linaro.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203111118.1380524-1-peter.maydell@linaro.org>
 References: <20261203111118.1380524-1-peter.maydell@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::42f;
- envelope-from=peter.maydell@linaro.org; helo=mail-wr1-x42f.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::430;
+ envelope-from=peter.maydell@linaro.org; helo=mail-wr1-x430.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -105,268 +106,70 @@ Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A VM in the VM table does not have to specify the LPI and
-SPI ISTs up-front. Instead, it can leave the VMTE LPI_IST_VALID
-or SPI_IST_VALID bits 0, and set up the IST later using
-IRS_VMAP_VISTR. The sequence here is:
- * software writes to the L2 VM table entry to set the
-   configuration fields associated with the IST
- * software writes to IRS_VMAP_VISTR
- * the IRS reads the info from the L2 VM table entry,
-   sets up the IST, and writes to the VALID bit in the
-   L2 VM table entry
+The ICC_PPI_HMR<n>_EL1 and ICV_PPI_HMR<n>_EL1 registers are both
+read-only and report whether PPIs have the edge or level handling
+mode.  This doesn't change under virtualization and there is no
+mechanism for the hypervisor to report a different value to the
+guest.  However, we do need to honour the ICH_PPI_HVI bits that
+make the PPI behave as if it was unimplemented (bit is RAZ/WI).
 
-Software can also use IRS_VMAP_VISTR to change an IST from
-valid to invalid.
+Add a readfn for these registers so we can mask them when they are
+read by the hypervisor guest.
 
 Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
 ---
- include/hw/intc/arm_gicv5_common.h |   1 +
- hw/intc/arm_gicv5.c                | 154 +++++++++++++++++++++++++++++
- hw/intc/arm_gicv5_common.c         |   1 +
- hw/intc/trace-events               |   1 +
- 4 files changed, 157 insertions(+)
+ target/arm/tcg/gicv5-cpuif.c | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-diff --git a/include/hw/intc/arm_gicv5_common.h b/include/hw/intc/arm_gicv5_common.h
-index 5707111b98a..19e13693de9 100644
---- a/include/hw/intc/arm_gicv5_common.h
-+++ b/include/hw/intc/arm_gicv5_common.h
-@@ -93,6 +93,7 @@ struct GICv5Common {
-     uint32_t irs_vmt_cfgr[NUM_GICV5_DOMAINS];
-     uint64_t irs_vmap_l2_vmtr[NUM_GICV5_DOMAINS];
-     uint64_t irs_vmap_vmr[NUM_GICV5_DOMAINS];
-+    uint64_t irs_vmap_vistr[NUM_GICV5_DOMAINS];
- 
-     /*
-      * Pointer to an array of state information for the SPIs.  Array
-diff --git a/hw/intc/arm_gicv5.c b/hw/intc/arm_gicv5.c
-index 2eb85d0e504..37114b30620 100644
---- a/hw/intc/arm_gicv5.c
-+++ b/hw/intc/arm_gicv5.c
-@@ -1432,6 +1432,29 @@ static void irs_clean_vm_cache(GICv5Common *cs, GICv5VMTConfig *cfg)
-     g_hash_table_foreach_remove(cfg->vm_cache, irs_clean_vm_cache_entry, &ud);
+diff --git a/target/arm/tcg/gicv5-cpuif.c b/target/arm/tcg/gicv5-cpuif.c
+index 40653410f85..075dd069553 100644
+--- a/target/arm/tcg/gicv5-cpuif.c
++++ b/target/arm/tcg/gicv5-cpuif.c
+@@ -425,6 +425,23 @@ static void gic_cdhm_write(CPUARMState *env, const ARMCPRegInfo *ri,
+     gicv5_set_handling(gic, id, hm, domain, type, virtual);
  }
  
-+static void invalidate_vlpi_ist_config(GICv5Common *cs, GICv5Domain domain,
-+                                       VMTE *vmte)
++static uint64_t gic_ppi_hmr_read(CPUARMState *env, const ARMCPRegInfo *ri)
 +{
-+    /*
-+     * Make the VLPI IST invalid. The caller must also update the
-+     * VALID bit in the L2 VMTE in guest memory.
-+     * We must write any cached VLPI IST info back to guest memory,
-+     */
-+    irs_clean_lpi_cache(cs, &vmte->lpi_ist);
-+    vmte->lpi_ist.valid = false;
++    uint64_t value = raw_read(env, ri);
++
++    if (gicv5_icv_access(env)) {
++        /*
++         * The spec defines ICV_PPI_HMR<n>_EL1 virtual versions of these
++         * registers, but they are read-only and can only ever report the
++         * same value as the physical ICC_ versions. However we do need
++         * to make sure the bits RAZ/WI if the hypervisor has made the
++         * PPI appear disabled to the guest via ICH_PPI_HVIR<n>_EL2.
++         */
++        value &= ~env->gicv5_cpuif.ich_ppi_hvi[ri->opc2 & 1];
++    }
++    return value;
 +}
 +
-+static void invalidate_vspi_ist_config(GICv5Common *cs, GICv5Domain domain,
-+                                       VMTE *vmte)
-+{
-+    /*
-+     * Make the VSPI IST invalid. The caller must also update the
-+     * VALID bit in the L2 VMTE in guest memory.
-+     */
-+    irs_clean_lpi_cache(cs, &vmte->spi_ist);
-+    vmte->spi_ist.valid = false;
-+}
-+
- static void irs_vmt_baser_write(GICv5 *s, GICv5Domain domain, uint64_t value)
+ static void gic_ppi_cactive_write(CPUARMState *env, const ARMCPRegInfo *ri,
+                                   uint64_t value)
  {
-     GICv5Common *cs = ARM_GICV5_COMMON(s);
-@@ -1667,6 +1690,101 @@ txfail:
-                   "physical address 0x" HWADDR_FMT_plx "\n", vmid, l1_addr);
- }
- 
-+static void irs_vmap_vistr_write(GICv5 *s, GICv5Domain domain, uint64_t value)
-+{
-+    GICv5Common *cs = ARM_GICV5_COMMON(s);
-+    GICv5VMTConfig *cfg = &s->vmt_config[domain];
-+    uint32_t vmid = FIELD_EX64(value, IRS_VMAP_VISTR, VM_ID);
-+    bool m = FIELD_EX64(value,  IRS_VMAP_VISTR, M);
-+    /* U = 0 for "make invalid", 1 for "make valid" */
-+    bool valid = !FIELD_EX64(value,  IRS_VMAP_VISTR, U);
-+    GICv5IntType type = FIELD_EX64(value, IRS_VMAP_VISTR, TYPE);
-+    uint64_t l2_vmte[L2_VMTE_WORDS];
-+    MemTxResult res;
-+    VMTE *vmte;
-+    bool was_valid;
-+
-+    if (!gicv5_domain_has_virt(cs, domain) || !cfg->valid) {
-+        /* Whole register RAZ/WI if no virt or no VM table */
-+        return;
-+    }
-+
-+    /* M bit is WO/UNKNOWN; write the other fields */
-+    cs->irs_vmap_vistr[domain] = value & ~R_IRS_VMAP_VISTR_M_MASK;
-+
-+    /*
-+     * M = 0 and bad VMID must be ignored; invalid TYPE is
-+     * UNPREDICTABLE, and we choose to ignore
-+     */
-+    if (!m || vmid >= (1 << cfg->vm_id_bits) ||
-+        (type != GICV5_LPI && type != GICV5_SPI)) {
-+        return;
-+    }
-+
-+    trace_gicv5_irs_vmap_vistr_write(domain_name[domain], vmid,
-+                                     inttype_name(type),
-+                                     valid ? "valid" : "invalid");
-+
-+    vmte = g_hash_table_lookup(cfg->vm_cache, GINT_TO_POINTER(vmid));
-+    if (!vmte) {
-+        /* VM is not valid */
-+        return;
-+    }
-+
-+    was_valid = type == GICV5_LPI ? vmte->lpi_ist.valid : vmte->spi_ist.valid;
-+    /* Ignore request to make IST valid/invalid when it already is so */
-+    if (valid == was_valid) {
-+        return;
-+    }
-+
-+    if (!read_first_vmte_word(cs, cfg, vmte->vmte_addr, l2_vmte) ||
-+        !read_other_vmte_words(cs, cfg, vmte->vmte_addr, l2_vmte)) {
-+        goto txfail;
-+    }
-+
-+    switch (type) {
-+    case GICV5_LPI:
-+        l2_vmte[2] = FIELD_DP64(l2_vmte[2], L2_VMTE_2, LPI_IST_VALID, valid);
-+        address_space_stq_le(&cs->dma_as,
-+                             vmte->vmte_addr + sizeof(uint64_t) * 2,
-+                             l2_vmte[2], cfg->txattrs, &res);
-+        if (res != MEMTX_OK) {
-+            goto txfail;
-+        }
-+
-+        if (valid) {
-+            initialize_vlpi_ist_config(cs, domain, vmte, l2_vmte);
-+        } else {
-+            invalidate_vlpi_ist_config(cs, domain, vmte);
-+        }
-+        break;
-+    case GICV5_SPI:
-+        l2_vmte[3] = FIELD_DP64(l2_vmte[3], L2_VMTE_3, SPI_IST_VALID, valid);
-+        address_space_stq_le(&cs->dma_as,
-+                             vmte->vmte_addr + sizeof(uint64_t) * 3,
-+                             l2_vmte[3], cfg->txattrs, &res);
-+        if (res != MEMTX_OK) {
-+            goto txfail;
-+        }
-+
-+        if (valid) {
-+            initialize_vspi_ist_config(cs, domain, vmte, l2_vmte);
-+        } else {
-+            invalidate_vspi_ist_config(cs, domain, vmte);
-+        }
-+        break;
-+    default:
-+        g_assert_not_reached();
-+    }
-+    return;
-+
-+txfail:
-+    /* Reportable with EC=0x0 if sw error reporting implemented */
-+    qemu_log_mask(LOG_GUEST_ERROR, "L2 VMTE update failed for VMID 0x%x at "
-+                  "physical address 0x" HWADDR_FMT_plx "\n",
-+                  vmid, vmte->vmte_addr);
-+}
-+
- static void spi_sample(GICv5SPIState *spi)
- {
-     /*
-@@ -1838,6 +1956,22 @@ static bool config_readl(GICv5 *s, GICv5Domain domain, hwaddr offset,
-             *data = 0;
-         }
-         return true;
-+    case A_IRS_VMAP_VISTR:
-+        if (gicv5_domain_has_virt(cs, domain) && s->vmt_config[domain].valid) {
-+            *data = extract64(cs->irs_vmap_vistr[domain], 0, 32);
-+        } else {
-+            /* RAZ/WI if no virt or no VM table */
-+            *data = 0;
-+        }
-+        return true;
-+    case A_IRS_VMAP_VISTR + 4:
-+        if (gicv5_domain_has_virt(cs, domain) && s->vmt_config[domain].valid) {
-+            *data = extract64(cs->irs_vmap_vistr[domain], 32, 32);
-+        } else {
-+            /* RAZ/WI if no virt or no VM table */
-+            *data = 0;
-+        }
-+        return true;
-     case A_IRS_SPI_STATUSR:
-         /*
-          * QEMU writes to IRS_SPI_{CFGR,DOMAINR,SELR,VMR} take effect
-@@ -1978,6 +2112,15 @@ static bool config_writel(GICv5 *s, GICv5Domain domain, hwaddr offset,
-         irs_vmap_vmr_write(s, domain,
-                            deposit64(cs->irs_vmap_vmr[domain], 32, 32, data));
-         return true;
-+    case A_IRS_VMAP_VISTR:
-+        irs_vmap_vistr_write(s, domain,
-+                             deposit64(cs->irs_vmap_vistr[domain], 0, 32, data));
-+        return true;
-+    case A_IRS_VMAP_VISTR + 4:
-+        irs_vmap_vistr_write(s, domain,
-+                             deposit64(cs->irs_vmap_vistr[domain],
-+                                       32, 32, data));
-+        return true;
-     case A_IRS_SPI_SELR:
-         cs->irs_spi_selr[domain] = data;
-         return true;
-@@ -2086,6 +2229,14 @@ static bool config_readll(GICv5 *s, GICv5Domain domain, hwaddr offset,
-             *data = 0;
-         }
-         return true;
-+    case A_IRS_VMAP_VISTR:
-+        if (gicv5_domain_has_virt(cs, domain) && s->vmt_config[domain].valid) {
-+            *data = cs->irs_vmap_vistr[domain];
-+        } else {
-+            /* RAZ/WI if no virt or no VM table */
-+            *data = 0;
-+        }
-+        return true;
-     }
- 
-     return false;
-@@ -2107,6 +2258,9 @@ static bool config_writell(GICv5 *s, GICv5Domain domain, hwaddr offset,
-     case A_IRS_VMAP_VMR:
-         irs_vmap_vmr_write(s, domain, data);
-         return true;
-+    case A_IRS_VMAP_VISTR:
-+        irs_vmap_vistr_write(s, domain, data);
-+        return true;
-     }
- 
-     return false;
-diff --git a/hw/intc/arm_gicv5_common.c b/hw/intc/arm_gicv5_common.c
-index 19338ad5b9c..181171e000b 100644
---- a/hw/intc/arm_gicv5_common.c
-+++ b/hw/intc/arm_gicv5_common.c
-@@ -110,6 +110,7 @@ static void gicv5_common_reset_hold(Object *obj, ResetType type)
-         memset(cs->irs_vmt_cfgr, 0, sizeof(cs->irs_vmt_cfgr));
-         memset(cs->irs_vmap_l2_vmtr, 0, sizeof(cs->irs_vmap_l2_vmtr));
-         memset(cs->irs_vmap_vmr, 0, sizeof(cs->irs_vmap_vmr));
-+        memset(cs->irs_vmap_vistr, 0, sizeof(cs->irs_vmap_vistr));
-     }
- }
- 
-diff --git a/hw/intc/trace-events b/hw/intc/trace-events
-index 623953b8ddf..e8b4a5108e5 100644
---- a/hw/intc/trace-events
-+++ b/hw/intc/trace-events
-@@ -250,6 +250,7 @@ gicv5_vmt_valid(const char *domain, uint64_t base, uint8_t vm_id_bits, bool stru
- gicv5_vmt_invalid(const char *domain) "GICv5 IRS %s VM table no longer valid"
- gicv5_vmap_l2_vmtr(const char *domain, uint32_t vmid) "GICv5 IRS %s VM ID %u now valid"
- gicv5_cache_vmte(const char *domain, uint32_t vmid) "GICv5 IRS %s VM ID %u valid and cached"
-+gicv5_irs_vmap_vistr_write(const char *domain, uint32_t vmid, const char *type, const char *what) "GICv5 IRS %s VM ID %u %s IST now %s"
- 
- # arm_gicv5_common.c
- gicv5_common_realize(uint32_t irsid, uint32_t num_cpus, uint32_t spi_base, uint32_t spi_irs_range, uint32_t spi_range) "GICv5 IRS realized: IRS ID %u, %u CPUs, SPI base %u, SPI IRS range %u, SPI range %u"
+@@ -1054,6 +1071,7 @@ static const ARMCPRegInfo gicv5_cpuif_reginfo[] = {
+         .access = PL1_R, .type = ARM_CP_IO | ARM_CP_NO_RAW,
+         .fgt = FGT_ICC_PPI_HMRN_EL1,
+         .fieldoffset = offsetof(CPUARMState, gicv5_cpuif.ppi_hm[0]),
++        .readfn = gic_ppi_hmr_read,
+         .resetvalue = PPI_HMR0_RESET,
+     },
+     {   .name = "ICC_PPI_HMR1_EL1", .state = ARM_CP_STATE_AA64,
+@@ -1061,6 +1079,7 @@ static const ARMCPRegInfo gicv5_cpuif_reginfo[] = {
+         .access = PL1_R, .type = ARM_CP_IO | ARM_CP_NO_RAW,
+         .fgt = FGT_ICC_PPI_HMRN_EL1,
+         .fieldoffset = offsetof(CPUARMState, gicv5_cpuif.ppi_hm[1]),
++        .readfn = gic_ppi_hmr_read,
+         .resetvalue = PPI_HMR1_RESET,
+     },
+     {   .name = "ICC_HPPIR_EL1", .state = ARM_CP_STATE_AA64,
 -- 
 2.43.0
 
