@@ -1,79 +1,98 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB5CC606A322
-	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 15:54:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5536606A32F
+	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 15:55:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=a1kXO6il
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=VwUaj50y
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZ98P-0000PE-Hk; Thu, 03 Dec 2026 10:54:13 -0500
+	id 1xZ99u-0002dp-M3; Thu, 03 Dec 2026 10:55:46 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xZ98J-0000Gt-KJ
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 10:54:07 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xZ98H-0000vP-Q5
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 10:54:07 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796313244;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=hgjS1tEQ/ZARE0ACv7xnO5Ym6gi/9huchQULOjUZbX0=;
- b=a1kXO6ilqkDKWzjr6du/0qhl96whzOpUDtKSQommuzTXmc9llHiNEGg+emiSci8CWE1g8x
- iPgfqge31b8TKVxqNVjEyQixy6iuRq7Xkf+myD4rGCT5gKej+SrGk5ynP9gIlX6/xB6uRI
- GUtrSVvkPVSINPhwE0RPvXfmY/jys0Y=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-515-pBUe2PkFNxS0GiMAZelFEA-1; Thu,
- 3 Dec 2026 15:53:57 +0000
-X-MC-Unique: pBUe2PkFNxS0GiMAZelFEA-1
-X-Mimecast-MFC-AGG-ID: pBUe2PkFNxS0GiMAZelFEA_1796313236
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 46FFC18D7253; Thu,  3 Dec 2026 15:53:56 +0000 (UTC)
-Received: from redhat.com (headnet04.pony-001.prod.iad2.dc.redhat.com
- [10.2.32.116])
- by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 088711955F17; Thu,  3 Dec 2026 15:53:53 +0000 (UTC)
-Date: Thu, 3 Dec 2026 09:53:51 -0600
-From: Eric Blake <eblake@redhat.com>
-To: guillaume vincke <guillaume.vincke@ovhcloud.com>
-Cc: qemu-devel@nongnu.org, qemu-block@nongnu.org, 
- Vladimir Sementsov-Ogievskiy <vsementsov@yandex-team.ru>,
- Kevin Wolf <kwolf@redhat.com>, Hanna Reitz <hreitz@redhat.com>
-Subject: Re: [PATCH v4 3/3] iotests: Add coverage for NBD connect thread
- start delay
-Message-ID: <axGOvSJdyXaI7YtA@redhat.com>
-References: <20261130124444.256725-1-guillaume.vincke@ovhcloud.com>
- <20261130124444.256725-4-guillaume.vincke@ovhcloud.com>
- <aw75OAttRL8QCaVW@redhat.com>
- <eda279c9-f9e2-4277-83fa-a5f48bc1bc9b@ovhcloud.com>
+ (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
+ id 1xZ99a-0002Xd-Q6
+ for qemu-devel@nongnu.org; Thu, 03 Dec 2026 10:55:29 -0500
+Received: from mail-pl1-x634.google.com ([2607:f8b0:4864:20::634])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
+ id 1xZ99Y-0000QW-Uh
+ for qemu-devel@nongnu.org; Thu, 03 Dec 2026 10:55:26 -0500
+Received: by mail-pl1-x634.google.com with SMTP id
+ d9443c01a7336-2f04e3bf46dso25225ad.2
+ for <qemu-devel@nongnu.org>; Thu, 03 Dec 2026 07:55:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1796313323; x=1796918123; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=LeDeJdwdKIXrZEpGT2T9IWCiFhHvlXgopBnukw73DmE=;
+ b=VwUaj50yTLSX4k00jE6zj0CCrH2e8qFr4gsHGwj2JiiywScJBOCWZF35DwPlazUme9
+ PUPvGshf7qWbW1kakGxOeWUKv6e8zZmMbMREM9WqkSDPRL6+mssat23D/Q6KeTZvyYQP
+ 2OF/q8XeyOByZwbsr8rxjs0qijvqEGmuYGQvxnOo6czdbzMfnpeDbl9Dm7SzxGe3yp8+
+ JFKtp/vT6COZ1DCdTitjGOfwJMOF0oFQxVNr8xjITD/yOuQAO/oIABPBDpICgtGptCzZ
+ DcYq6ckMc346x8XW9q+xKgJHsdCdoHNneIk9HUowM4IByGjOsAeI9SyNPXASi+AfvGGW
+ cSDg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796313323; x=1796918123;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=LeDeJdwdKIXrZEpGT2T9IWCiFhHvlXgopBnukw73DmE=;
+ b=G8eYmjP/QC2Y867CHI4jr0iqJ/ScANBLaNz44Hbd3DijdLXoUDmYZkldHoIf+c+0cC
+ HmNcvWodeWK65zWeoZ+1gitJiBEG7SgBx4xp4XbLPhiQJUbldwPuPk0ox6Mv0TMKSFzw
+ bGOz+pHKhLGe+M/8RtuiOnLcR2z1W4jrwCWcOzOR7wR2csWLoEnCuRleFzVWBFGkSfYB
+ Snph1W851vkGsscVtZRXJXhu4lpFKRNQ0Jw60m+mSMrE8uQdi/vI7rXceQ7+nkcY0LkQ
+ w9noQ3TFXYvUjXhis6CUWS3PYjufJzRmbHOqzDsZ9puD2a7NIDTqiviXh8zBMT8TrOp2
+ nljg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEvbdmey+BhRBsKAnmkvV0mG1LXnZDCLA0Lu3j5AsAcqhnMPK6Sjtee0iyW836JJPJ8f1/K2zHdzbb0@nongnu.org
+X-Gm-Message-State: APuU4Z+5PMkMuvyQAWyd+ujr6b7I6LZI43oa6w5j14TunQ6vOVnk/cLC
+ eXIs4mZ1FIJifnndd74+R31frgJBUHEFUXogfw3XeEmuFPkHtZs2DOJXALXOFMAb/qZPAKy9Mqc
+ K0OIW
+X-Gm-Gg: AZFdTZd9zOg/VOk7p1NktKZzrfyRFwjM/F24033Li44Z8nF3V7oEKdpoeR+meziEFQN
+ 8PJyxsPC+lzDiyuTfwf0VUUsSBAkFZeUFJ4SEe1E3E/KNedLOYh5evrf7YJpYse9YxVFr7mqtbr
+ pr3Nt7OdpTaE+fdyee2ZMnAATz2liF4ek6BWFxLED/o0Avrr3un/xWomuTSsm8w/nWvTDeS1a5w
+ O2hKh/9XplrY4tmPKI0i+Tj4vy8zVW6hNj/UHDW3U0E0jiQ9HvXW8B+nWxISEj+xMkOC3gck+3c
+ Ii3xkh0nRKEg6+ViKmwkh8ExTBatbWrsWq2Ls60jfpNxYugpwEO4L/J4R5DQyOhvHtcduC7CZNy
+ 9ETJYYYrrwDGqC1CExKYo5M5aqq6qHXpZXRrNnTLLG0fHCE9xM0AAIIVcCx96BJg7ob2fH3lKZX
+ 3oMOKSiR4z4vATmXaSbpBy5uPUETYZ89Gv3luIfiszQK/ldBF+buXVwkw9L9HNyZOzfShXO4Cr5
+ DJ4ekaRZveLxT1Vm+KYz5TjM9V4bA3qTMNv14wnV8V/L1//XaYzGR2DFoHDN8GKRxdeU1yJMrWN
+ pprpk+L/brjgutVTMoltTptQ0rfJ+M+FXGPq8yYOHeXqV/+re0QdBnR8zoXGm4z1DnQ7pQ==
+X-Received: by 2002:a17:903:32cc:b0:2e9:4175:3079 with SMTP id
+ d9443c01a7336-2f03f1cf4b6mr504857315ad.21.1796313322715; 
+ Thu, 03 Dec 2026 07:55:22 -0800 (PST)
+Received: from [192.168.0.4] (174-21-68-150.tukw.qwest.net. [174.21.68.150])
+ by smtp.gmail.com with ESMTPSA id
+ d9443c01a7336-2f0b5647b94sm173235975ad.14.2026.12.03.07.55.22
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Thu, 03 Dec 2026 07:55:22 -0800 (PST)
+Message-ID: <da4b3b1a-a696-4767-81ef-cb40b06b155e@linaro.org>
+Date: Thu, 3 Dec 2026 07:55:20 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <eda279c9-f9e2-4277-83fa-a5f48bc1bc9b@ovhcloud.com>
-User-Agent: NeoMutt/20260616
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=eblake@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: 3
-X-Spam_score: 0.3
-X-Spam_bar: /
-X-Spam_report: (0.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.24,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] target/arm: Implement FEAT_HAFT
+To: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>, qemu-devel@nongnu.org
+Cc: Peter Maydell <peter.maydell@linaro.org>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, qemu-arm@nongnu.org
+References: <20261203-feat_haft-v2-1-dca67710a28e@linaro.org>
+From: Richard Henderson <richard.henderson@linaro.org>
+Content-Language: en-US
+In-Reply-To: <20261203-feat_haft-v2-1-dca67710a28e@linaro.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::634;
+ envelope-from=richard.henderson@linaro.org; helo=mail-pl1-x634.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -85,55 +104,43 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 04:31:08PM +0100, guillaume vincke wrote:
-> > 
-> > I'm impressed that you went ahead and basically implemented a
-> > bare-bones TLS server just to test this. I don't know if it is worth
-> > merging some of this implementation with
-> > qemu-iotests/nbd-fault-injector.py to be more reusable across other
-> > NBD TLS tests.  Still, './run tests/qemu-iotests/check 297' (our
-> > linter test) didn't complain about too much code repetition, so I'm
-> > not going to hold up this series by insisting on such refactoring.
+On 12/3/26 01:14, Manos Pitsidianakis wrote:
+> We already have hardware access flag management[0] so it's just a matter of
+> get_phys_addr_lpae() setting the access flag bit in the table descriptor
+> if necessary.
 > 
-> I did not realize there was already an NBD server implementation in
-> tests. Changing it to support TLS will be quite a refactor though. Would
-> it be fine to implement that as a follow up? It could also address your
-> next point.
+> [0]: added with FEAT_HAFDBS support in
+>    <20221024051851.3074715-1-richard.henderson@linaro.org>
+> 
+> Signed-off-by: Manos Pitsidianakis<manos.pitsidianakis@linaro.org>
+> ---
+> Changes in v2:
+> - Correct TCR2_EL2 case (thanks rth for pointing it out)
+> - Link to v1:https://lore.kernel.org/qemu-devel/20261202-feat_haft-v1-1- 
+> eda8a1a90816@linaro.org
+> 
+> To:qemu-devel@nongnu.org
+> Cc: Peter Maydell<peter.maydell@linaro.org>
+> Cc: Pierrick Bouvier<pierrick.bouvier@oss.qualcomm.com>
+> Cc:qemu-arm@nongnu.org
+> ---
+>   docs/system/arm/emulation.rst |  1 +
+>   target/arm/cpu-features.h     |  5 +++++
+>   target/arm/helper.c           | 10 +++++++++-
+>   target/arm/internals.h        |  2 ++
+>   target/arm/ptw.c              | 17 +++++++++++++++++
+>   target/arm/tcg/cpu64.c        |  2 +-
+>   6 files changed, 35 insertions(+), 2 deletions(-)
 
-No rush on refactoring nbd-fault-injector.py. I've had some of my
-recent NBD CVE patches where I also looked at whether it was worth
-refactoring the existing server or just implementing a bare-bones
-one-shot second server for the bug in question (although with
-plaintext, rather than with the additional complication of TLS). And
-so far my answer has also been that a one-shot server per test (as you
-did in this patch) is good enough.
+Reviewed-by: Richard Henderson <richard.henderson@linaro.org>
 
-True, we may be building up technical debt, where consolidating things
-into a more parameterized single server that can meet the needs of
-multiple tests would avoid duplication.  But that refactoring costs
-more engineering effort, and that is effort spent on a unit test
-rather than on QEMU proper.  So delaying to a later follow up series,
-or not ever doing the refactoring, are both viable answers - I already
-am at the point where I don't want to hold up THIS series by insisting
-on such a refactoring, and I'm also trying to be explicit that I am
-not demanding you volunteer for that as a follow up task (but if you
-DO volunteer, I won't ignore the effort).
-
-I am a bit worried that doing such a refactor (if we choose to) will
-be easier with LLM tooling - but until the QEMU policy on LLM
-contributions is more permissive, kicking the can of whether to
-refactor to a point down the road is not hurting us.
-
--- 
-Eric Blake, Principal Software Engineer
-Red Hat, Inc.
-Virtualization:  qemu.org | libguestfs.org
-
+r~
 
