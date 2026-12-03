@@ -1,52 +1,52 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CC6D606A322
-	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 17:12:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B68FC606A322
+	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 17:12:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OQiF7DD5
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=in96UAnd
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZAM1-0000Sd-Qx; Thu, 03 Dec 2026 12:12:21 -0500
+	id 1xZAMQ-0001c6-1n; Thu, 03 Dec 2026 12:12:46 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <eric.auger@redhat.com>)
- id 1xZAL9-0008C1-I0
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 12:11:29 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ id 1xZALI-0008GJ-Ok
+ for qemu-devel@nongnu.org; Thu, 03 Dec 2026 12:11:39 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <eric.auger@redhat.com>)
- id 1xZAL3-0006gi-PY
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 12:11:27 -0500
+ id 1xZALH-0006kJ-3j
+ for qemu-devel@nongnu.org; Thu, 03 Dec 2026 12:11:36 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796317881;
+ s=mimecast20190719; t=1796317895;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=wSXH1kiXcMRWnvemL/c94/UBOWRT1iLb7RH/oFltVe4=;
- b=OQiF7DD55ZkMad97+i/vAgdZVImICfDQqRvmqQfCeMCXanPLE6YL2xqDWD5w9XYo8kkCH2
- QU5AabjO2NlvPAhrQfXOJIKPA2taYbpLcPuIA9zfbQtHVVpZpC7zOV94fTDYVkpz+Jz1Dm
- CkZ/wK4Url8cHElxzlFm+sImMqeh+bY=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ bh=cQjdgOaskLiv6d7GSC/sNErKAkLnFuOyQO2cMWcmHTE=;
+ b=in96UAndn6VcYcV59OYXX4cRZV6SFfTOpxYoZPRf8xcF0MMIlYJ51hQckvOKJjK46q6++E
+ ax8VCIo7R7xoicBiVZANiIdg9fw4YHo0M3Tt0+ljxt05pmcHevBTzmUq62kY4gvyjEb2K7
+ zXyY0xdCORZd52CvNVNoV6Ntr68r6gw=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-631-kCmwdQnFPGe-3Ne2kcsSPA-1; Thu,
- 3 Dec 2026 17:11:13 +0000
-X-MC-Unique: kCmwdQnFPGe-3Ne2kcsSPA-1
-X-Mimecast-MFC-AGG-ID: kCmwdQnFPGe-3Ne2kcsSPA_1796317871
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-648-s3L-p5nZMum9nfNvwPz7bA-1; Thu,
+ 3 Dec 2026 17:11:29 +0000
+X-MC-Unique: s3L-p5nZMum9nfNvwPz7bA-1
+X-Mimecast-MFC-AGG-ID: s3L-p5nZMum9nfNvwPz7bA_1796317886
 Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com
  (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id A1CC5189AEF2; Thu,  3 Dec 2026 17:10:56 +0000 (UTC)
+ by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 7460A18BE389; Thu,  3 Dec 2026 17:11:26 +0000 (UTC)
 Received: from eauger-thinkpadp1gen8.rmtfr.csb
  (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
  by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 5EAF61955F03; Thu,  3 Dec 2026 17:10:53 +0000 (UTC)
+ id 3C39D1955F7A; Thu,  3 Dec 2026 17:11:23 +0000 (UTC)
 From: Eric Auger <eric.auger@redhat.com>
 To: eric.auger.pro@gmail.com, eric.auger@redhat.com, qemu-devel@nongnu.org,
  qemu-arm@nongnu.org, peter.maydell@linaro.org, shaju.abraham@nutanix.com,
@@ -55,26 +55,26 @@ To: eric.auger.pro@gmail.com, eric.auger@redhat.com, qemu-devel@nongnu.org,
 Cc: armbru@redhat.com,
 	mbawa@redhat.com,
 	cohuck@redhat.com
-Subject: [PATCH v11 05/20] target/arm/cpu-idregs.h.inc: Generate reserved
- fields
-Date: Thu,  3 Dec 2026 18:08:54 +0100
-Message-ID: <20261203171020.2594683-6-eric.auger@redhat.com>
+Subject: [PATCH v11 13/20] target/arm/kvm: Introduce kvm_arm_set_idreg_field
+ helper
+Date: Thu,  3 Dec 2026 18:09:02 +0100
+Message-ID: <20261203171020.2594683-14-eric.auger@redhat.com>
 In-Reply-To: <20261203171020.2594683-1-eric.auger@redhat.com>
 References: <20261203171020.2594683-1-eric.auger@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
-Received-SPF: pass client-ip=170.10.129.124;
+Received-SPF: pass client-ip=170.10.133.124;
  envelope-from=eric.auger@redhat.com; helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: 3
 X-Spam_score: 0.3
 X-Spam_bar: /
 X-Spam_report: (0.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.24,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001, SPF_PASS=-0.001,
- UPPERCASE_50_75=0.008 autolearn=no autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -86,620 +86,113 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UPPERCASE_50_75 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Extract reserved fields: RES0, RES1, RAZ, ...
+Introduce kvm_arm_set_idreg_field() helper that allows
+to read an ID register value from a vcpu fd, override a
+given field value and write the new register value back in
+the guest vcpu. It eventually returns the field value read
+after the override, which may be different from the one we
+attempted to write.
 
-The extra complexity comes from the fact several reserved
-fields may exist in the register, as opposed to named fields.
+The helper is not used yet, hence the G_GNUC_UNUSED marker.
+It will be used in subsequent patch to apply a new field
+value set through SYSREG property.
 
 Signed-off-by: Eric Auger <eric.auger@redhat.com>
 
 ---
 
-v7 -> v8:
-- fix WithShifts issue
+v10 -> v11:
+- renamed the helper
+- take an ARMCPU handle instead of fd and also return the appliedfv
 ---
- target/arm/cpu-idregs.h.inc                   | 65 ++++++++++++++
- .../update-aarch64-cpu-sysreg-properties.py   | 85 +++++++++++++++----
- 2 files changed, 134 insertions(+), 16 deletions(-)
+ target/arm/kvm.c        | 54 +++++++++++++++++++++++++++++++++++++++++
+ target/arm/trace-events |  1 +
+ 2 files changed, 55 insertions(+)
 
-diff --git a/target/arm/cpu-idregs.h.inc b/target/arm/cpu-idregs.h.inc
-index be3540d41b..b9beda484b 100644
---- a/target/arm/cpu-idregs.h.inc
-+++ b/target/arm/cpu-idregs.h.inc
-@@ -13,16 +13,20 @@ IDREG_START(AIDR_EL1)
- IDREG_END(AIDR_EL1)
+diff --git a/target/arm/kvm.c b/target/arm/kvm.c
+index 762c384cce..c84b304e03 100644
+--- a/target/arm/kvm.c
++++ b/target/arm/kvm.c
+@@ -1259,6 +1259,60 @@ bool kvm_arm_cpu_post_load(ARMCPU *cpu)
+     return true;
+ }
  
- IDREG_START(CCSIDR2_EL1)
-+    IDREG_FIELD(CCSIDR2_EL1, RES0, 24, 40)
-     IDREG_FIELD(CCSIDR2_EL1, NumSets, 0, 24)
- IDREG_END(CCSIDR2_EL1)
- 
- IDREG_START(CCSIDR_EL1)
-+    IDREG_FIELD(CCSIDR_EL1, RES0, 56, 8)
-     IDREG_FIELD(CCSIDR_EL1, NumSets, 32, 24)
-+    IDREG_FIELD(CCSIDR_EL1, RES0, 24, 8)
-     IDREG_FIELD(CCSIDR_EL1, Associativity, 3, 21)
-     IDREG_FIELD(CCSIDR_EL1, LineSize, 0, 3)
- IDREG_END(CCSIDR_EL1)
- 
- IDREG_START(CLIDR_EL1)
-+    IDREG_FIELD(CLIDR_EL1, RES0, 47, 17)
-     IDREG_FIELD(CLIDR_EL1, Ttype7, 45, 2)
-     IDREG_FIELD(CLIDR_EL1, Ttype6, 43, 2)
-     IDREG_FIELD(CLIDR_EL1, Ttype5, 41, 2)
-@@ -46,7 +50,10 @@ IDREG_START(CLIDR_EL1)
- IDREG_END(CLIDR_EL1)
- 
- IDREG_START(CTR_EL0)
-+    IDREG_FIELD(CTR_EL0, RES0, 38, 26)
-     IDREG_FIELD(CTR_EL0, TminLine, 32, 6)
-+    IDREG_FIELD(CTR_EL0, RES1, 31, 1)
-+    IDREG_FIELD(CTR_EL0, RES0, 30, 1)
-     IDREG_FIELD_ENUM(CTR_EL0, DIC, 29, 1,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-@@ -59,10 +66,12 @@ IDREG_START(CTR_EL0)
-     IDREG_FIELD_ENUM(CTR_EL0, L1Ip, 14, 2,
-                  IDREG_ARCH_VALUE_RANGE(0, 3)
-     )
-+    IDREG_FIELD(CTR_EL0, RES0, 4, 10)
-     IDREG_FIELD(CTR_EL0, IminLine, 0, 4)
- IDREG_END(CTR_EL0)
- 
- IDREG_START(DCZID_EL0)
-+    IDREG_FIELD(DCZID_EL0, RES0, 9, 55)
-     IDREG_FIELD(DCZID_EL0, TBS, 5, 4)
-     IDREG_FIELD_ENUM(DCZID_EL0, DZP, 4, 1,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-@@ -71,13 +80,16 @@ IDREG_START(DCZID_EL0)
- IDREG_END(DCZID_EL0)
- 
- IDREG_START(GMID_EL1)
-+    IDREG_FIELD(GMID_EL1, RES0, 4, 60)
-     IDREG_FIELD(GMID_EL1, BS, 0, 4)
- IDREG_END(GMID_EL1)
- 
- IDREG_START(ID_AA64AFR0_EL1)
-+    IDREG_FIELD(ID_AA64AFR0_EL1, RES0, 32, 32)
- IDREG_END(ID_AA64AFR0_EL1)
- 
- IDREG_START(ID_AA64AFR1_EL1)
-+    IDREG_FIELD(ID_AA64AFR1_EL1, RES0, 0, 64)
- IDREG_END(ID_AA64AFR1_EL1)
- 
- IDREG_START(ID_AA64DFR0_EL1)
-@@ -110,6 +122,7 @@ IDREG_START(ID_AA64DFR0_EL1)
-     IDREG_FIELD_ENUM(ID_AA64DFR0_EL1, CTX_CMPs, 28, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 15)
-     )
-+    IDREG_FIELD(ID_AA64DFR0_EL1, RES0, 24, 4)
-     IDREG_FIELD_ENUM(ID_AA64DFR0_EL1, WRPs, 20, 4,
-                  IDREG_ARCH_VALUE_RANGE(1, 15)
-     )
-@@ -169,6 +182,7 @@ IDREG_START(ID_AA64DFR1_EL1)
- IDREG_END(ID_AA64DFR1_EL1)
- 
- IDREG_START(ID_AA64DFR2_EL1)
-+    IDREG_FIELD(ID_AA64DFR2_EL1, RES0, 28, 36)
-     IDREG_FIELD_ENUM(ID_AA64DFR2_EL1, TRBE_EXC, 24, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-@@ -178,6 +192,7 @@ IDREG_START(ID_AA64DFR2_EL1)
-     IDREG_FIELD_ENUM(ID_AA64DFR2_EL1, SPE_EXC, 16, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-+    IDREG_FIELD(ID_AA64DFR2_EL1, RES0, 8, 8)
-     IDREG_FIELD_ENUM(ID_AA64DFR2_EL1, BWE, 4, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 2)
-     )
-@@ -187,6 +202,7 @@ IDREG_START(ID_AA64DFR2_EL1)
- IDREG_END(ID_AA64DFR2_EL1)
- 
- IDREG_START(ID_AA64FPFR0_EL1)
-+    IDREG_FIELD(ID_AA64FPFR0_EL1, RES0, 32, 32)
-     IDREG_FIELD_ENUM(ID_AA64FPFR0_EL1, F8CVT, 31, 1,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-@@ -205,9 +221,12 @@ IDREG_START(ID_AA64FPFR0_EL1)
-     IDREG_FIELD_ENUM(ID_AA64FPFR0_EL1, F8MM4, 26, 1,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-+    IDREG_FIELD(ID_AA64FPFR0_EL1, RES0, 16, 10)
-     IDREG_FIELD_ENUM(ID_AA64FPFR0_EL1, F16MM2, 15, 1,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-+    IDREG_FIELD(ID_AA64FPFR0_EL1, RES0, 8, 7)
-+    IDREG_FIELD(ID_AA64FPFR0_EL1, RAZ, 2, 6)
-     IDREG_FIELD_ENUM(ID_AA64FPFR0_EL1, F8E4M3, 1, 1,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-@@ -244,6 +263,7 @@ IDREG_START(ID_AA64ISAR0_EL1)
-     IDREG_FIELD_ENUM(ID_AA64ISAR0_EL1, RDM, 28, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-+    IDREG_FIELD(ID_AA64ISAR0_EL1, RES0, 24, 4)
-     IDREG_FIELD_ENUM(ID_AA64ISAR0_EL1, Atomic, 20, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 0),
-                  IDREG_ARCH_VALUE_RANGE(2, 3)
-@@ -260,6 +280,7 @@ IDREG_START(ID_AA64ISAR0_EL1)
-     IDREG_FIELD_ENUM(ID_AA64ISAR0_EL1, AES, 4, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 2)
-     )
-+    IDREG_FIELD(ID_AA64ISAR0_EL1, RES0, 0, 4)
- IDREG_END(ID_AA64ISAR0_EL1)
- 
- IDREG_START(ID_AA64ISAR1_EL1)
-@@ -366,6 +387,7 @@ IDREG_START(ID_AA64ISAR2_EL1)
- IDREG_END(ID_AA64ISAR2_EL1)
- 
- IDREG_START(ID_AA64ISAR3_EL1)
-+    IDREG_FIELD(ID_AA64ISAR3_EL1, RES0, 48, 16)
-     IDREG_FIELD_ENUM(ID_AA64ISAR3_EL1, LSCP, 44, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-@@ -411,6 +433,7 @@ IDREG_START(ID_AA64MMFR0_EL1)
-     IDREG_FIELD_ENUM(ID_AA64MMFR0_EL1, FGT, 56, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 2)
-     )
-+    IDREG_FIELD(ID_AA64MMFR0_EL1, RES0, 48, 8)
-     IDREG_FIELD_ENUM(ID_AA64MMFR0_EL1, ExS, 44, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-@@ -517,6 +540,7 @@ IDREG_START(ID_AA64MMFR2_EL1)
-     IDREG_FIELD_ENUM(ID_AA64MMFR2_EL1, TTL, 48, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-+    IDREG_FIELD(ID_AA64MMFR2_EL1, RES0, 44, 4)
-     IDREG_FIELD_ENUM(ID_AA64MMFR2_EL1, FWB, 40, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-@@ -562,6 +586,7 @@ IDREG_START(ID_AA64MMFR3_EL1)
-     IDREG_FIELD_ENUM(ID_AA64MMFR3_EL1, SDERR, 52, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 3)
-     )
-+    IDREG_FIELD(ID_AA64MMFR3_EL1, RES0, 48, 4)
-     IDREG_FIELD_ENUM(ID_AA64MMFR3_EL1, ANERR, 44, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 3)
-     )
-@@ -739,6 +764,7 @@ IDREG_START(ID_AA64PFR1_EL1)
-     IDREG_FIELD_ENUM(ID_AA64PFR1_EL1, SME, 24, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 2)
-     )
-+    IDREG_FIELD(ID_AA64PFR1_EL1, RES0, 20, 4)
-     IDREG_FIELD_ENUM(ID_AA64PFR1_EL1, MPAM_frac, 16, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-@@ -757,6 +783,7 @@ IDREG_START(ID_AA64PFR1_EL1)
- IDREG_END(ID_AA64PFR1_EL1)
- 
- IDREG_START(ID_AA64PFR2_EL1)
-+    IDREG_FIELD(ID_AA64PFR2_EL1, RES0, 48, 16)
-     IDREG_FIELD_ENUM(ID_AA64PFR2_EL1, VMTETCL, 44, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-@@ -799,6 +826,7 @@ IDREG_START(ID_AA64SMFR0_EL1)
-     IDREG_FIELD_ENUM(ID_AA64SMFR0_EL1, FA64, 63, 1,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-+    IDREG_FIELD(ID_AA64SMFR0_EL1, RES0, 62, 1)
-     IDREG_FIELD_ENUM(ID_AA64SMFR0_EL1, LUT6, 61, 1,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-@@ -812,6 +840,7 @@ IDREG_START(ID_AA64SMFR0_EL1)
-                  IDREG_ARCH_VALUE_RANGE(0, 0),
-                  IDREG_ARCH_VALUE_RANGE(15, 15)
-     )
-+    IDREG_FIELD(ID_AA64SMFR0_EL1, RES0, 49, 3)
-     IDREG_FIELD_ENUM(ID_AA64SMFR0_EL1, F64F64, 48, 1,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-@@ -847,6 +876,7 @@ IDREG_START(ID_AA64SMFR0_EL1)
-     IDREG_FIELD_ENUM(ID_AA64SMFR0_EL1, F32F32, 32, 1,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-+    IDREG_FIELD(ID_AA64SMFR0_EL1, RES0, 31, 1)
-     IDREG_FIELD_ENUM(ID_AA64SMFR0_EL1, SF8FMA, 30, 1,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-@@ -856,6 +886,7 @@ IDREG_START(ID_AA64SMFR0_EL1)
-     IDREG_FIELD_ENUM(ID_AA64SMFR0_EL1, SF8DP2, 28, 1,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-+    IDREG_FIELD(ID_AA64SMFR0_EL1, RES0, 26, 2)
-     IDREG_FIELD_ENUM(ID_AA64SMFR0_EL1, SBitPerm, 25, 1,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-@@ -865,15 +896,18 @@ IDREG_START(ID_AA64SMFR0_EL1)
-     IDREG_FIELD_ENUM(ID_AA64SMFR0_EL1, SFEXPA, 23, 1,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-+    IDREG_FIELD(ID_AA64SMFR0_EL1, RES0, 17, 6)
-     IDREG_FIELD_ENUM(ID_AA64SMFR0_EL1, STMOP, 16, 1,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-+    IDREG_FIELD(ID_AA64SMFR0_EL1, RES0, 1, 15)
-     IDREG_FIELD_ENUM(ID_AA64SMFR0_EL1, SMOP4, 0, 1,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
- IDREG_END(ID_AA64SMFR0_EL1)
- 
- IDREG_START(ID_AA64ZFR0_EL1)
-+    IDREG_FIELD(ID_AA64ZFR0_EL1, RES0, 60, 4)
-     IDREG_FIELD_ENUM(ID_AA64ZFR0_EL1, F64MM, 56, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-@@ -889,9 +923,11 @@ IDREG_START(ID_AA64ZFR0_EL1)
-     IDREG_FIELD_ENUM(ID_AA64ZFR0_EL1, SM4, 40, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-+    IDREG_FIELD(ID_AA64ZFR0_EL1, RES0, 36, 4)
-     IDREG_FIELD_ENUM(ID_AA64ZFR0_EL1, SHA3, 32, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-+    IDREG_FIELD(ID_AA64ZFR0_EL1, RES0, 28, 4)
-     IDREG_FIELD_ENUM(ID_AA64ZFR0_EL1, B16B16, 24, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 3)
-     )
-@@ -904,6 +940,7 @@ IDREG_START(ID_AA64ZFR0_EL1)
-     IDREG_FIELD_ENUM(ID_AA64ZFR0_EL1, EltPerm, 12, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-+    IDREG_FIELD(ID_AA64ZFR0_EL1, RES0, 8, 4)
-     IDREG_FIELD_ENUM(ID_AA64ZFR0_EL1, AES, 4, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 3)
-     )
-@@ -913,9 +950,11 @@ IDREG_START(ID_AA64ZFR0_EL1)
- IDREG_END(ID_AA64ZFR0_EL1)
- 
- IDREG_START(ID_AFR0_EL1)
-+    IDREG_FIELD(ID_AFR0_EL1, RES0, 0, 64)
- IDREG_END(ID_AFR0_EL1)
- 
- IDREG_START(ID_DFR0_EL1)
-+    IDREG_FIELD(ID_DFR0_EL1, RES0, 32, 32)
-     IDREG_FIELD_ENUM(ID_DFR0_EL1, TraceFilt, 28, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-@@ -944,6 +983,7 @@ IDREG_START(ID_DFR0_EL1)
- IDREG_END(ID_DFR0_EL1)
- 
- IDREG_START(ID_DFR1_EL1)
-+    IDREG_FIELD(ID_DFR1_EL1, RES0, 8, 56)
-     IDREG_FIELD_ENUM(ID_DFR1_EL1, HPMN0, 4, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-@@ -954,6 +994,7 @@ IDREG_START(ID_DFR1_EL1)
- IDREG_END(ID_DFR1_EL1)
- 
- IDREG_START(ID_ISAR0_EL1)
-+    IDREG_FIELD(ID_ISAR0_EL1, RES0, 28, 36)
-     IDREG_FIELD_ENUM(ID_ISAR0_EL1, Divide, 24, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 2)
-     )
-@@ -978,6 +1019,7 @@ IDREG_START(ID_ISAR0_EL1)
- IDREG_END(ID_ISAR0_EL1)
- 
- IDREG_START(ID_ISAR1_EL1)
-+    IDREG_FIELD(ID_ISAR1_EL1, RES0, 32, 32)
-     IDREG_FIELD_ENUM(ID_ISAR1_EL1, Jazelle, 28, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-@@ -1005,6 +1047,7 @@ IDREG_START(ID_ISAR1_EL1)
- IDREG_END(ID_ISAR1_EL1)
- 
- IDREG_START(ID_ISAR2_EL1)
-+    IDREG_FIELD(ID_ISAR2_EL1, RES0, 32, 32)
-     IDREG_FIELD_ENUM(ID_ISAR2_EL1, Reversal, 28, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 2)
-     )
-@@ -1032,6 +1075,7 @@ IDREG_START(ID_ISAR2_EL1)
- IDREG_END(ID_ISAR2_EL1)
- 
- IDREG_START(ID_ISAR3_EL1)
-+    IDREG_FIELD(ID_ISAR3_EL1, RES0, 32, 32)
-     IDREG_FIELD_ENUM(ID_ISAR3_EL1, T32EE, 28, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-@@ -1060,6 +1104,7 @@ IDREG_START(ID_ISAR3_EL1)
- IDREG_END(ID_ISAR3_EL1)
- 
- IDREG_START(ID_ISAR4_EL1)
-+    IDREG_FIELD(ID_ISAR4_EL1, RES0, 32, 32)
-     IDREG_FIELD_ENUM(ID_ISAR4_EL1, SWP_frac, 28, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-@@ -1089,12 +1134,14 @@ IDREG_START(ID_ISAR4_EL1)
- IDREG_END(ID_ISAR4_EL1)
- 
- IDREG_START(ID_ISAR5_EL1)
-+    IDREG_FIELD(ID_ISAR5_EL1, RES0, 32, 32)
-     IDREG_FIELD_ENUM(ID_ISAR5_EL1, VCMA, 28, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-     IDREG_FIELD_ENUM(ID_ISAR5_EL1, RDM, 24, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-+    IDREG_FIELD(ID_ISAR5_EL1, RES0, 20, 4)
-     IDREG_FIELD_ENUM(ID_ISAR5_EL1, CRC32, 16, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-@@ -1113,6 +1160,7 @@ IDREG_START(ID_ISAR5_EL1)
- IDREG_END(ID_ISAR5_EL1)
- 
- IDREG_START(ID_ISAR6_EL1)
-+    IDREG_FIELD(ID_ISAR6_EL1, RES0, 32, 32)
-     IDREG_FIELD_ENUM(ID_ISAR6_EL1, CLRBHB, 28, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-@@ -1140,6 +1188,7 @@ IDREG_START(ID_ISAR6_EL1)
- IDREG_END(ID_ISAR6_EL1)
- 
- IDREG_START(ID_MMFR0_EL1)
-+    IDREG_FIELD(ID_MMFR0_EL1, RES0, 32, 32)
-     IDREG_FIELD_ENUM(ID_MMFR0_EL1, InnerShr, 28, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 1),
-                  IDREG_ARCH_VALUE_RANGE(15, 15)
-@@ -1169,6 +1218,7 @@ IDREG_START(ID_MMFR0_EL1)
- IDREG_END(ID_MMFR0_EL1)
- 
- IDREG_START(ID_MMFR1_EL1)
-+    IDREG_FIELD(ID_MMFR1_EL1, RES0, 32, 32)
-     IDREG_FIELD_ENUM(ID_MMFR1_EL1, BPred, 28, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 4)
-     )
-@@ -1196,6 +1246,7 @@ IDREG_START(ID_MMFR1_EL1)
- IDREG_END(ID_MMFR1_EL1)
- 
- IDREG_START(ID_MMFR2_EL1)
-+    IDREG_FIELD(ID_MMFR2_EL1, RES0, 32, 32)
-     IDREG_FIELD_ENUM(ID_MMFR2_EL1, HWAccFlg, 28, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-@@ -1221,6 +1272,7 @@ IDREG_START(ID_MMFR2_EL1)
- IDREG_END(ID_MMFR2_EL1)
- 
- IDREG_START(ID_MMFR3_EL1)
-+    IDREG_FIELD(ID_MMFR3_EL1, RES0, 32, 32)
-     IDREG_FIELD_ENUM(ID_MMFR3_EL1, Supersec, 28, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 0),
-                  IDREG_ARCH_VALUE_RANGE(15, 15)
-@@ -1249,6 +1301,7 @@ IDREG_START(ID_MMFR3_EL1)
- IDREG_END(ID_MMFR3_EL1)
- 
- IDREG_START(ID_MMFR4_EL1)
-+    IDREG_FIELD(ID_MMFR4_EL1, RES0, 32, 32)
-     IDREG_FIELD_ENUM(ID_MMFR4_EL1, EVT, 28, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 2)
-     )
-@@ -1276,6 +1329,7 @@ IDREG_START(ID_MMFR4_EL1)
- IDREG_END(ID_MMFR4_EL1)
- 
- IDREG_START(ID_MMFR5_EL1)
-+    IDREG_FIELD(ID_MMFR5_EL1, RES0, 8, 56)
-     IDREG_FIELD_ENUM(ID_MMFR5_EL1, nTLBPA, 4, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-@@ -1285,6 +1339,7 @@ IDREG_START(ID_MMFR5_EL1)
- IDREG_END(ID_MMFR5_EL1)
- 
- IDREG_START(ID_PFR0_EL1)
-+    IDREG_FIELD(ID_PFR0_EL1, RES0, 32, 32)
-     IDREG_FIELD_ENUM(ID_PFR0_EL1, RAS, 28, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 3)
-     )
-@@ -1313,6 +1368,7 @@ IDREG_START(ID_PFR0_EL1)
- IDREG_END(ID_PFR0_EL1)
- 
- IDREG_START(ID_PFR1_EL1)
-+    IDREG_FIELD(ID_PFR1_EL1, RES0, 32, 32)
-     IDREG_FIELD_ENUM(ID_PFR1_EL1, GIC, 28, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 1),
-                  IDREG_ARCH_VALUE_RANGE(3, 3)
-@@ -1342,6 +1398,7 @@ IDREG_START(ID_PFR1_EL1)
- IDREG_END(ID_PFR1_EL1)
- 
- IDREG_START(ID_PFR2_EL1)
-+    IDREG_FIELD(ID_PFR2_EL1, RES0, 12, 52)
-     IDREG_FIELD_ENUM(ID_PFR2_EL1, RAS_frac, 8, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-@@ -1375,10 +1432,13 @@ IDREG_START(MIDR_EL1)
- IDREG_END(MIDR_EL1)
- 
- IDREG_START(MPIDR_EL1)
-+    IDREG_FIELD(MPIDR_EL1, RES0, 40, 24)
-     IDREG_FIELD(MPIDR_EL1, Aff3, 32, 8)
-+    IDREG_FIELD(MPIDR_EL1, RES1, 31, 1)
-     IDREG_FIELD_ENUM(MPIDR_EL1, U, 30, 1,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-+    IDREG_FIELD(MPIDR_EL1, RES0, 25, 5)
-     IDREG_FIELD_ENUM(MPIDR_EL1, MT, 24, 1,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-@@ -1388,6 +1448,7 @@ IDREG_START(MPIDR_EL1)
- IDREG_END(MPIDR_EL1)
- 
- IDREG_START(MVFR0_EL1)
-+    IDREG_FIELD(MVFR0_EL1, RES0, 32, 32)
-     IDREG_FIELD_ENUM(MVFR0_EL1, FPRound, 28, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-@@ -1415,6 +1476,7 @@ IDREG_START(MVFR0_EL1)
- IDREG_END(MVFR0_EL1)
- 
- IDREG_START(MVFR1_EL1)
-+    IDREG_FIELD(MVFR1_EL1, RES0, 32, 32)
-     IDREG_FIELD_ENUM(MVFR1_EL1, SIMDFMAC, 28, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 1)
-     )
-@@ -1442,6 +1504,7 @@ IDREG_START(MVFR1_EL1)
- IDREG_END(MVFR1_EL1)
- 
- IDREG_START(MVFR2_EL1)
-+    IDREG_FIELD(MVFR2_EL1, RES0, 8, 56)
-     IDREG_FIELD_ENUM(MVFR2_EL1, FPMisc, 4, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 4)
-     )
-@@ -1454,6 +1517,7 @@ IDREG_START(REVIDR_EL1)
- IDREG_END(REVIDR_EL1)
- 
- IDREG_START(SMIDR_EL1)
-+    IDREG_FIELD(SMIDR_EL1, RES0, 60, 4)
-     IDREG_FIELD_ENUM(SMIDR_EL1, NSMC, 56, 4,
-                  IDREG_ARCH_VALUE_RANGE(0, 15)
-     )
-@@ -1479,6 +1543,7 @@ IDREG_START(SMIDR_EL1)
-     IDREG_FIELD_ENUM(SMIDR_EL1, SH, 13, 2,
-                  IDREG_ARCH_VALUE_RANGE(0, 3)
-     )
-+    IDREG_FIELD(SMIDR_EL1, RES0, 12, 1)
-     IDREG_FIELD(SMIDR_EL1, Affinity, 0, 12)
- IDREG_END(SMIDR_EL1)
- 
-diff --git a/scripts/update-aarch64-cpu-sysreg-properties.py b/scripts/update-aarch64-cpu-sysreg-properties.py
-index b4b548a6e2..86a2d2db84 100644
---- a/scripts/update-aarch64-cpu-sysreg-properties.py
-+++ b/scripts/update-aarch64-cpu-sysreg-properties.py
-@@ -78,9 +78,13 @@ def collect_fields(fieldset, bit_offset=0):
- 
-     # Field Types
-     leaf_types = ['Fields.Field', 'Fields.ConstantField',
--                  'Fields.EnumeratedField', 'Fields.Bitfield']
-+                  'Fields.EnumeratedField', 'Fields.Bitfield', 'Fields.Reserved']
-     if _type in leaf_types:
-         field_copy = fieldset.copy()
++static int G_GNUC_UNUSED
++kvm_arm_set_idreg_field(ARMCPU *cpu, ARM64SysRegField *field,
++                        uint64_t newfv, uint64_t *appliedfv, Error **errp)
++{
++    uint64_t current, currentfv, value;
++    struct kvm_one_reg kvm_reg;
++    int index = field->index;
++    int length = field->length;
++    int lower = field->shift;
++    int fd = CPU(cpu)->kvm_fd;
++    ARM64SysReg *reg;
++    uint64_t kvm_idx;
++    int ret;
 +
-+        if _type == 'Fields.Reserved' and not field_copy.get('name'):
-+            field_copy['name'] = fieldset.get('value', 'RES0')
++    reg = &arm64_id_regs[index];
 +
-         if field_copy.get('rangeset'):
-             new_ranges = []
-             for r in field_copy['rangeset']:
-@@ -92,7 +96,7 @@ def collect_fields(fieldset, bit_offset=0):
-         return fields
++    kvm_idx = idregs_sysreg_to_kvm_reg(id_register_sysreg[index]);
++
++    ret = read_sys_reg64(fd, &current, kvm_idx);
++    if (ret) {
++        error_setg(errp, "failed to read %s current value", reg->name);
++        return ret;
++    }
++    currentfv = extract64(current, lower, length);
++
++    if (currentfv != newfv) {
++        value = deposit64(current, lower, length, newfv);
++        kvm_reg.id = kvm_idx;
++        kvm_reg.addr = (uintptr_t)&value;
++
++        ret = ioctl(fd, KVM_SET_ONE_REG, &kvm_reg);
++        if (ret) {
++            error_setg(errp,
++                       "ID register field %s.%s: fail to apply new value=0x%"
++                       PRIx64" (current is 0x%"PRIx64"): %m",
++                       reg->name, field->name, newfv, currentfv);
++
++            return ret;
++        }
++    }
++
++    /* read again to get the applied value */
++    ret = read_sys_reg64(fd, &current, kvm_idx);
++    if (ret) {
++        error_setg(errp, "failed to read %s applied value", reg->name);
++        return ret;
++    }
++    *appliedfv = extract64(current, lower, length);
++
++    trace_kvm_arm_set_idreg_field(reg->name, field->name,
++                                  currentfv, newfv, *appliedfv);
++    return 0;
++}
++
+ void kvm_arm_reset_vcpu(ARMCPU *cpu)
+ {
+     int ret;
+diff --git a/target/arm/trace-events b/target/arm/trace-events
+index ddc79eb666..fce80175e3 100644
+--- a/target/arm/trace-events
++++ b/target/arm/trace-events
+@@ -14,6 +14,7 @@ arm_gt_update_irq(int timer, int irqstate) "gt_update_irq: timer %d irqstate %d"
+ # kvm.c
+ kvm_arm_fixup_msi_route(uint64_t iova, uint64_t gpa) "MSI iova = 0x%"PRIx64" is translated into 0x%"PRIx64
+ get_host_cpu_idregs(const char *name, uint64_t value) "scratch vcpu host value for %s is 0x%"PRIx64
++kvm_arm_set_idreg_field(const char *reg_name, const char *field_name, uint64_t currentfv, uint64_t newfv, uint64_t appliedfv) "%s.%s current=0x%"PRIx64" new=0x%"PRIx64" applied=0x%"PRIx64
  
-     # Traverse the hierarchy for other cases
--    for key in ['fields', 'values', 'fieldsets']:
-+    for key in ['fields', 'values', 'fieldsets', 'constants']:
-         for nested in fieldset.get(key, []):
-             fields.extend(collect_fields(nested, bit_offset))
- 
-@@ -210,43 +214,92 @@ def generate_sysreg_properties_from_registers_json(idregs, raw_json_path):
- 
-         final_output += f"IDREG_START({reg_name})\n"
- 
--        unique_fields = {}
-+        fieldset_variants = []
-+
-         for fieldset in register.get('fieldsets', []):
-+            current_fieldset_fields = {}
-             candidates = collect_fields(fieldset)
-+
-             for val in candidates:
--                name = (val.get('name') or val.get('label', '')).strip()
--                if not name or "RESERVED" in name.upper():
-+                # reserved fields may leave the 'name' empty or set to None and use
-+                # value or label instead. Last '' garantees we fall back to an empty
-+                # string and prevent the next line from cashing
-+                raw_name = val.get('name') or val.get('label') or val.get('value') or ''
-+                name = raw_name.strip()
-+                if not name:
-                     continue
-+
-+                name_upper = name.upper()
-+
-+                base_reserved = None
-+                for r_type in ["RES0", "RES1", "RAZ", "RAO", "WI", "UNKNOWN"]:
-+                    if r_type == name_upper:
-+                        # Turn UNKNOWN to RES0
-+                        base_reserved = "RES0" if r_type == "UNKNOWN" else r_type
-+                        break
-+
-+                if base_reserved:
-+                    name = base_reserved
-+                elif "RESERVED" in name_upper:
-+                    continue
-+
-                 for r in val.get('rangeset', []):
-                     lsb = int(r.get('start'))
-                     width = r.get('width')
-                     msb = lsb + int(width) - 1
- 
--                    # In json, some idregs may have multiple fielsets, depending
--                    # on some architecture configurations. If this happens, pick
--                    # up a single one with the largest msb (known one is CCSIDR
--                    # which is currently skipped)
--                    if name not in unique_fields or msb > unique_fields[name]['msb']:
--                        # extract enum values if any
-+                    if base_reserved:
-+                        # reserved fields have same name so append their lsb
-+                        # to prevent fields from overriding each other
-+                        unique_key = f"{name}_{lsb}"
-+                    else:
-+                        unique_key = name
-+
-+                    # within the same fieldset we can have fields with the
-+                    # same name and different msbs. Keep the largest.
-+                    if unique_key not in current_fieldset_fields or \
-+                       msb > current_fieldset_fields[unique_key]['msb']:
-                         enums = extract_field_enums(val)
--                        unique_fields[name] = \
--                            {'lsb': lsb, 'msb': msb, 'width': width, 'enums': enums}
-+                        current_fieldset_fields[unique_key] = {
-+                            'raw_name': name,
-+                            'lsb': lsb,
-+                            'msb': msb,
-+                            'width': width,
-+                            'enums': enums
-+                        }
-+
-+            if current_fieldset_fields:
-+                fieldset_variants.append(current_fieldset_fields)
-+
-+        best_fieldset = {}
-+        max_total_width = -1
-+
-+        # among several variants of a fieldset keep the largest one
-+        for variant in fieldset_variants:
-+            total_width = sum(f['width'] for f in variant.values())
-+
-+            if total_width > max_total_width:
-+                max_total_width = total_width
-+                best_fieldset = variant
-+
-+        unique_fields = best_fieldset
- 
-         # Sort by decreasing lsbs
-         sorted_fields = sorted(unique_fields.items(),
-                                key=lambda x: x[1]['lsb'], reverse=True)
- 
--        for name, bits in sorted_fields:
-+        for unique_key, bits in sorted_fields:
-             enums_list = bits.get('enums', [])
-+            clean_name = bits.get('raw_name', unique_key)
- 
-             if enums_list:
-                 final_output += format_field_enum(
--                    reg_name, name, bits['lsb'], bits['width'],
-+                    reg_name, clean_name, bits['lsb'], bits['width'],
-                     merge_enum_ranges(enums_list))
-             else:
-                 final_output += (
-                     f"    IDREG_FIELD({reg_name}, "
--                    f"{name}, {bits['lsb']}, {bits['width']})\n"
-+                    f"{clean_name}, {bits['lsb']}, {bits['width']})\n"
-                 )
- 
-         final_output += f"IDREG_END({reg_name})\n"
+ # cpu.c
+ arm_cpu_reset(uint64_t mp_aff) "cpu %" PRIu64
 -- 
 2.56.1
 
