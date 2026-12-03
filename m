@@ -1,52 +1,52 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F35FD606A32C
-	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 17:12:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26140606A336
+	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 17:13:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=R8ofQRGw
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bgNF0/VO
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZAM6-0000ig-Sk; Thu, 03 Dec 2026 12:12:26 -0500
+	id 1xZAM1-0000S4-Hp; Thu, 03 Dec 2026 12:12:21 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <eric.auger@redhat.com>)
- id 1xZALB-0008CQ-Ay
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 12:11:32 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ id 1xZAL7-0008BG-Qh
+ for qemu-devel@nongnu.org; Thu, 03 Dec 2026 12:11:27 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <eric.auger@redhat.com>)
- id 1xZAL9-0006hr-2G
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 12:11:29 -0500
+ id 1xZAL3-0006gg-3U
+ for qemu-devel@nongnu.org; Thu, 03 Dec 2026 12:11:25 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796317887;
+ s=mimecast20190719; t=1796317881;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=nZlAFnE2IVEQ5vZgDcsRk2aPzjNyKChcjlHm47T+Ims=;
- b=R8ofQRGw7yKUsw2sNVXCJKMJ3HdJlRPtakHW2CrkMYtdOyoClLfpWHMcMfeu+t7+8m5bKM
- 7tOQr1GANfTuXo9uP9NMjRgCGE2wOLbgRZdixC/WBjRsd2zjntbOJGKATw2cuWEtU3KSL/
- UZ10FMqslg/9y00EYIEBewQv5du+D48=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ bh=5DPXf6gmy+0553+wcH8FJX+RFvz4HLmbMepOwMOz2Zo=;
+ b=bgNF0/VO7abaYwGi79Lm0OX8nQg2CrIZuAffHwJfQxZ9ywtY66hzR7WYK1FgVorMeTRakT
+ 68U7h9VfQHRiZprbIC5SDPyTPOBsz9rWh05AysCfKIX/NV623DBCBJPj4gAVD3W8rRMgYJ
+ FgPUpfRHaw4mcRwo4z+T+CwyLi4u0Lc=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-221-9sZuF-prPBa9JdksSy3G2A-1; Thu,
- 3 Dec 2026 17:11:21 +0000
-X-MC-Unique: 9sZuF-prPBa9JdksSy3G2A-1
-X-Mimecast-MFC-AGG-ID: 9sZuF-prPBa9JdksSy3G2A_1796317880
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-378-nO-UYNRpP1qR1NBuxynDwQ-1; Thu,
+ 3 Dec 2026 17:11:14 +0000
+X-MC-Unique: nO-UYNRpP1qR1NBuxynDwQ-1
+X-Mimecast-MFC-AGG-ID: nO-UYNRpP1qR1NBuxynDwQ_1796317871
 Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com
  (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 0705018B6266; Thu,  3 Dec 2026 17:11:15 +0000 (UTC)
+ by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 03236188CD90; Thu,  3 Dec 2026 17:10:53 +0000 (UTC)
 Received: from eauger-thinkpadp1gen8.rmtfr.csb
  (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
  by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id C31E7195605B; Thu,  3 Dec 2026 17:11:11 +0000 (UTC)
+ id D7CCF195605B; Thu,  3 Dec 2026 17:10:48 +0000 (UTC)
 From: Eric Auger <eric.auger@redhat.com>
 To: eric.auger.pro@gmail.com, eric.auger@redhat.com, qemu-devel@nongnu.org,
  qemu-arm@nongnu.org, peter.maydell@linaro.org, shaju.abraham@nutanix.com,
@@ -55,25 +55,26 @@ To: eric.auger.pro@gmail.com, eric.auger@redhat.com, qemu-devel@nongnu.org,
 Cc: armbru@redhat.com,
 	mbawa@redhat.com,
 	cohuck@redhat.com
-Subject: [PATCH v11 10/20] target/arm/cpu64: Add properties for writable IDReg
- fields
-Date: Thu,  3 Dec 2026 18:08:59 +0100
-Message-ID: <20261203171020.2594683-11-eric.auger@redhat.com>
+Subject: [PATCH v11 04/20] target/arm/cpu-idregs.h.inc: Generate enum values
+Date: Thu,  3 Dec 2026 18:08:53 +0100
+Message-ID: <20261203171020.2594683-5-eric.auger@redhat.com>
 In-Reply-To: <20261203171020.2594683-1-eric.auger@redhat.com>
 References: <20261203171020.2594683-1-eric.auger@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
-Received-SPF: pass client-ip=170.10.129.124;
+Received-SPF: pass client-ip=170.10.133.124;
  envelope-from=eric.auger@redhat.com; helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -29
 X-Spam_score: -3.0
 X-Spam_bar: ---
 X-Spam_report: (-3.0 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.24,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001,
+ UPPERCASE_75_100=0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -88,204 +89,2059 @@ Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,UPPERCASE_75_100 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-For KVM vcpu models, we add properties for all writable
-ID reg fields. This relies on the idreg writable mask retrieved
-from KVM, which is matched against the register description
-found in target/arm/cpu-idregs.h.inc.
+Modify the python script so that enum values are also
+extracted from Registers.json.
 
-REVIDR_EL1 and AIDR_EL1 are writable but they do not expose any
-field. So they will need to be handled separately.
+Single Values and ValueRange are wrapped as
 
-The setter and getter are not yet implemented and currently
-return an error.
+IDREG_FIELD_ENUM(REG, FIELD, SHIFT, LENGTH,
+                 IDREG_ARCH_VALUE_RANGE(LO, HI), ...).
 
-Note in the future, other acceleration types may benefit from
-those properties.
+Consecutive values are merged.
+
+Using ranges even for single values produces a more compact
+header, which generally have at least 2 values and brings the
+benefice to have direct compact support for ValueRange.
 
 Signed-off-by: Eric Auger <eric.auger@redhat.com>
-Suggested-by: Khushit Shah <khushit.shah@nutanix.com>
-
 ---
+ target/arm/cpu-idregs.h.inc                   | 1685 +++++++++++++----
+ .../update-aarch64-cpu-sysreg-properties.py   |  125 +-
+ 2 files changed, 1395 insertions(+), 415 deletions(-)
 
-v10 -> v11:
-- Remove writable_only
-- add &uint64_type_info in object_property_add
-
-v9 -> v10
-- instead of parsing the writable mask, scroll through the fields
-  but still do some sanity checks. Add the writable param
-- move the code to cpu64.c Do not pass any ARM64SysReg handle
-  anymore. Rename the functions
-
-v7 -> v8
-- scratch the '!' in the error_setg
-- addapt to the removal of struct ArmIdRegArchVal
-
-v5 -> v6
-- for enum values, check against value value when setting the prop
-- do not check writable_map flag anymore
-
-v4 -> v5:
-- free prop_name
-- check cpu->writable_map as a preamble in kvm_arm_expose_idreg_properties
----
- target/arm/cpu64.c      | 107 ++++++++++++++++++++++++++++++++++++++++
- target/arm/trace-events |   6 +++
- 2 files changed, 113 insertions(+)
-
-diff --git a/target/arm/cpu64.c b/target/arm/cpu64.c
-index 0e5956e5fe..003e8fbdf7 100644
---- a/target/arm/cpu64.c
-+++ b/target/arm/cpu64.c
-@@ -38,6 +38,8 @@
- #include "hw/core/qdev-properties.h"
- #include "internals.h"
- #include "cpu-features.h"
-+#include "cpu-idregs.h"
-+#include "trace.h"
+diff --git a/target/arm/cpu-idregs.h.inc b/target/arm/cpu-idregs.h.inc
+index a10d750123..be3540d41b 100644
+--- a/target/arm/cpu-idregs.h.inc
++++ b/target/arm/cpu-idregs.h.inc
+@@ -4,7 +4,9 @@
  
- /* convert between <register>_IDX and SYS_<register> */
- #define DEF(NAME, OP0, OP1, CRN, CRM, OP2)      \
-@@ -812,6 +814,110 @@ static void kvm_arm_set_cpreg_mig_tolerances(ARMCPU *cpu)
-     arm_register_cpreg_mig_tolerance(cpu, KVM_REG_ARM_FW_FEAT_BMAP_REG(3),
-                                      UINT64_MAX, 0, ToleranceOnlySrcTestValue);
- }
-+
-+static void set_sysreg_prop(Object *obj, Visitor *v,
-+                            const char *name, void *opaque,
-+                            Error **errp)
-+{
-+    error_setg(errp, "%s setter not yet implemented", name);
-+}
-+
-+static void get_sysreg_prop(Object *obj, Visitor *v,
-+                            const char *name, void *opaque,
-+                            Error **errp)
-+{
-+    error_setg(errp, "%s getter not yet implemented", name);
-+}
-+
-+/**
-+ * aarch64_add_idreg_properties: Add SYSREG_<REG>_<FIELD> properties
-+ * for named fields of an ID register
-+ *
-+ * @obj: CPU object
-+ * @reg: Description of the sysreg
-+ *
-+ * Always check the consistency between writable_mask and register
-+ * fields description: if a field is writable make sure all its bits
-+ * are writable. Also make sure only named fields are writable.
-+ */
-+static int
-+aarch64_add_one_idreg_properties(Object *obj, ARM64SysReg *reg)
-+{
-+    uint64_t map = reg->writable_mask;
-+    int nb_sysreg_props = 0;
-+
-+    for (int i = 0; i < reg->fields_count; i++) {
-+        ARM64SysRegField *field = &reg->fields[i];
-+        int lower = field->shift;
-+        int length = field->length;
-+        int upper = lower + length - 1;
-+        uint64_t field_writable_mask = extract64(map, lower, length);
-+        uint64_t field_mask = MAKE_64BIT_MASK(lower, length);
-+        char *prop_name;
-+
-+        /* skip reserved fields, but still account them in writable_mask */
-+        if (g_str_equal(field->name, "RES0") ||
-+            g_str_equal(field->name, "RES1") ||
-+            g_str_equal(field->name, "RAZ")) {
-+            map &= ~field_mask;
-+            continue;
-+        }
-+
-+        if (field_writable_mask &&
-+            field_writable_mask != MAKE_64BIT_MASK(0, length)) {
-+            /* only a part of the field is writable, this should never happen */
-+            error_report("field %s is not fully writable! (0x%"PRIx64")",
-+                         field->name, field_writable_mask);
-+        }
-+        map = map & ~field_mask;
-+
-+        if (!field_writable_mask) {
-+            continue;
-+        }
-+
-+        prop_name = g_strdup_printf("SYSREG_%s_%s", reg->name, field->name);
-+        object_property_add(obj, prop_name, "uint64", &uint64_type_info,
-+                            get_sysreg_prop, set_sysreg_prop, NULL, field);
-+        trace_add_idreg_property(prop_name, lower, upper, field_writable_mask);
-+        g_free(prop_name);
-+        nb_sysreg_props++;
-+    }
-+    if (map) {
-+        error_report("%s has writable bits which do not match "
-+                     "any named field! (0x%" PRIx64")", reg->name, map);
-+    }
-+    trace_nb_sysreg_props(reg->name, nb_sysreg_props);
-+    return 0;
-+}
-+
-+
-+/**
-+ * aarch64_add_idreg_properties:
-+ *
-+ * Add SYSREG_<REG>_<FIELD> properties for every IDReg fields
-+ *
-+ * @cpu: cpu the properties are attached to
-+ */
-+static void aarch64_add_idreg_properties(Object *obj)
-+{
-+    for (int i = 0; i < NUM_ID_IDX; i++) {
-+        ARM64SysReg *sysregdesc = &arm64_id_regs[i];
-+
-+        if (!sysregdesc->writable_mask) {
-+            continue;
-+        }
-+        /*
-+         * special case REVIDR_EL1 and AIDR_EL1 which are writable but
-+         * do not expose named fields. They will need to be handled
-+         * separately
-+         */
-+        if (!strcmp(sysregdesc->name, "REVIDR_EL1") ||
-+            !strcmp(sysregdesc->name, "AIDR_EL1")) {
-+            continue;
-+        }
-+        aarch64_add_one_idreg_properties(obj, sysregdesc);
-+    }
-+}
- #endif
+ /* IDREG_START(REG) */
+ /*     IDREG_FIELD(REG, FIELD, SHIFT, LENGTH) */
+-/* ... */
++/*     or for fields with enum / ValueRange constraints */
++/*     IDREG_FIELD_ENUM(REG, FIELD, SHIFT, LENGTH, */
++/*                      IDREG_ARCH_VALUE_RANGE(LO, HI), ...) */
+ /* IDREG_END(REG) */
  
- void aarch64_host_initfn(Object *obj)
-@@ -829,6 +935,7 @@ void aarch64_host_initfn(Object *obj)
-     kvm_arm_set_cpreg_mig_tolerances(cpu);
-     kvm_arm_set_cpu_features_from_host(cpu);
-     aarch64_add_sve_properties(obj);
-+    aarch64_add_idreg_properties(obj);
- #elif defined(CONFIG_HVF)
-     hvf_arm_set_cpu_features_from_host(cpu);
- #elif defined(CONFIG_WHPX)
-diff --git a/target/arm/trace-events b/target/arm/trace-events
-index 8c7faf57c7..ddc79eb666 100644
---- a/target/arm/trace-events
-+++ b/target/arm/trace-events
-@@ -19,6 +19,12 @@ get_host_cpu_idregs(const char *name, uint64_t value) "scratch vcpu host value f
- arm_cpu_reset(uint64_t mp_aff) "cpu %" PRIu64
- arm_emulate_firmware_reset(uint64_t mp_aff, unsigned target_el) "cpu %" PRIu64 " @EL%u"
+ IDREG_START(AIDR_EL1)
+@@ -28,7 +30,9 @@ IDREG_START(CLIDR_EL1)
+     IDREG_FIELD(CLIDR_EL1, Ttype3, 37, 2)
+     IDREG_FIELD(CLIDR_EL1, Ttype2, 35, 2)
+     IDREG_FIELD(CLIDR_EL1, Ttype1, 33, 2)
+-    IDREG_FIELD(CLIDR_EL1, ICB, 30, 3)
++    IDREG_FIELD_ENUM(CLIDR_EL1, ICB, 30, 3,
++                 IDREG_ARCH_VALUE_RANGE(0, 7)
++    )
+     IDREG_FIELD(CLIDR_EL1, LoUU, 27, 3)
+     IDREG_FIELD(CLIDR_EL1, LoC, 24, 3)
+     IDREG_FIELD(CLIDR_EL1, LoUIS, 21, 3)
+@@ -43,18 +47,26 @@ IDREG_END(CLIDR_EL1)
  
-+# cpu64.c
-+add_idreg_property(const char* name, int lower, int upper, bool writable) "%s [%d:%d] writable=%d"
-+get_sysreg_prop(const char *name, uint64_t value) "%s 0x%"PRIx64
-+set_sysreg_prop(const char *name, uint64_t old, uint64_t mask, uint64_t field_value, uint64_t new) "%s old reg value=0x%"PRIx64" mask=0x%"PRIx64" new field value=0x%"PRIx64" new reg value=0x%"PRIx64
-+nb_sysreg_props(const char *name, int count) "%s: %d SYSREG properties"
+ IDREG_START(CTR_EL0)
+     IDREG_FIELD(CTR_EL0, TminLine, 32, 6)
+-    IDREG_FIELD(CTR_EL0, DIC, 29, 1)
+-    IDREG_FIELD(CTR_EL0, IDC, 28, 1)
++    IDREG_FIELD_ENUM(CTR_EL0, DIC, 29, 1,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(CTR_EL0, IDC, 28, 1,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
+     IDREG_FIELD(CTR_EL0, CWG, 24, 4)
+     IDREG_FIELD(CTR_EL0, ERG, 20, 4)
+     IDREG_FIELD(CTR_EL0, DminLine, 16, 4)
+-    IDREG_FIELD(CTR_EL0, L1Ip, 14, 2)
++    IDREG_FIELD_ENUM(CTR_EL0, L1Ip, 14, 2,
++                 IDREG_ARCH_VALUE_RANGE(0, 3)
++    )
+     IDREG_FIELD(CTR_EL0, IminLine, 0, 4)
+ IDREG_END(CTR_EL0)
+ 
+ IDREG_START(DCZID_EL0)
+     IDREG_FIELD(DCZID_EL0, TBS, 5, 4)
+-    IDREG_FIELD(DCZID_EL0, DZP, 4, 1)
++    IDREG_FIELD_ENUM(DCZID_EL0, DZP, 4, 1,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
+     IDREG_FIELD(DCZID_EL0, BS, 0, 4)
+ IDREG_END(DCZID_EL0)
+ 
+@@ -69,549 +81,1404 @@ IDREG_START(ID_AA64AFR1_EL1)
+ IDREG_END(ID_AA64AFR1_EL1)
+ 
+ IDREG_START(ID_AA64DFR0_EL1)
+-    IDREG_FIELD(ID_AA64DFR0_EL1, HPMN0, 60, 4)
+-    IDREG_FIELD(ID_AA64DFR0_EL1, ExtTrcBuff, 56, 4)
+-    IDREG_FIELD(ID_AA64DFR0_EL1, BRBE, 52, 4)
+-    IDREG_FIELD(ID_AA64DFR0_EL1, MTPMU, 48, 4)
+-    IDREG_FIELD(ID_AA64DFR0_EL1, TraceBuffer, 44, 4)
+-    IDREG_FIELD(ID_AA64DFR0_EL1, TraceFilt, 40, 4)
+-    IDREG_FIELD(ID_AA64DFR0_EL1, DoubleLock, 36, 4)
+-    IDREG_FIELD(ID_AA64DFR0_EL1, PMSVer, 32, 4)
+-    IDREG_FIELD(ID_AA64DFR0_EL1, CTX_CMPs, 28, 4)
+-    IDREG_FIELD(ID_AA64DFR0_EL1, WRPs, 20, 4)
+-    IDREG_FIELD(ID_AA64DFR0_EL1, PMSS, 16, 4)
+-    IDREG_FIELD(ID_AA64DFR0_EL1, BRPs, 12, 4)
+-    IDREG_FIELD(ID_AA64DFR0_EL1, PMUVer, 8, 4)
+-    IDREG_FIELD(ID_AA64DFR0_EL1, TraceVer, 4, 4)
+-    IDREG_FIELD(ID_AA64DFR0_EL1, DebugVer, 0, 4)
++    IDREG_FIELD_ENUM(ID_AA64DFR0_EL1, HPMN0, 60, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64DFR0_EL1, ExtTrcBuff, 56, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64DFR0_EL1, BRBE, 52, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_AA64DFR0_EL1, MTPMU, 48, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1),
++                 IDREG_ARCH_VALUE_RANGE(15, 15)
++    )
++    IDREG_FIELD_ENUM(ID_AA64DFR0_EL1, TraceBuffer, 44, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_AA64DFR0_EL1, TraceFilt, 40, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64DFR0_EL1, DoubleLock, 36, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 0),
++                 IDREG_ARCH_VALUE_RANGE(15, 15)
++    )
++    IDREG_FIELD_ENUM(ID_AA64DFR0_EL1, PMSVer, 32, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 6)
++    )
++    IDREG_FIELD_ENUM(ID_AA64DFR0_EL1, CTX_CMPs, 28, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 15)
++    )
++    IDREG_FIELD_ENUM(ID_AA64DFR0_EL1, WRPs, 20, 4,
++                 IDREG_ARCH_VALUE_RANGE(1, 15)
++    )
++    IDREG_FIELD_ENUM(ID_AA64DFR0_EL1, PMSS, 16, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64DFR0_EL1, BRPs, 12, 4,
++                 IDREG_ARCH_VALUE_RANGE(1, 15)
++    )
++    IDREG_FIELD_ENUM(ID_AA64DFR0_EL1, PMUVer, 8, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1),
++                 IDREG_ARCH_VALUE_RANGE(4, 9),
++                 IDREG_ARCH_VALUE_RANGE(15, 15)
++    )
++    IDREG_FIELD_ENUM(ID_AA64DFR0_EL1, TraceVer, 4, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64DFR0_EL1, DebugVer, 0, 4,
++                 IDREG_ARCH_VALUE_RANGE(6, 11)
++    )
+ IDREG_END(ID_AA64DFR0_EL1)
+ 
+ IDREG_START(ID_AA64DFR1_EL1)
+-    IDREG_FIELD(ID_AA64DFR1_EL1, ABL_CMPs, 56, 8)
+-    IDREG_FIELD(ID_AA64DFR1_EL1, DPFZS, 52, 4)
+-    IDREG_FIELD(ID_AA64DFR1_EL1, EBEP, 48, 4)
+-    IDREG_FIELD(ID_AA64DFR1_EL1, ITE, 44, 4)
+-    IDREG_FIELD(ID_AA64DFR1_EL1, ABLE, 40, 4)
+-    IDREG_FIELD(ID_AA64DFR1_EL1, PMICNTR, 36, 4)
+-    IDREG_FIELD(ID_AA64DFR1_EL1, SPMU, 32, 4)
+-    IDREG_FIELD(ID_AA64DFR1_EL1, CTX_CMPs, 24, 8)
+-    IDREG_FIELD(ID_AA64DFR1_EL1, WRPs, 16, 8)
+-    IDREG_FIELD(ID_AA64DFR1_EL1, BRPs, 8, 8)
+-    IDREG_FIELD(ID_AA64DFR1_EL1, SYSPMUID, 0, 8)
++    IDREG_FIELD_ENUM(ID_AA64DFR1_EL1, ABL_CMPs, 56, 8,
++                 IDREG_ARCH_VALUE_RANGE(0, 63)
++    )
++    IDREG_FIELD_ENUM(ID_AA64DFR1_EL1, DPFZS, 52, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64DFR1_EL1, EBEP, 48, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64DFR1_EL1, ITE, 44, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64DFR1_EL1, ABLE, 40, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64DFR1_EL1, PMICNTR, 36, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64DFR1_EL1, SPMU, 32, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_AA64DFR1_EL1, CTX_CMPs, 24, 8,
++                 IDREG_ARCH_VALUE_RANGE(0, 63)
++    )
++    IDREG_FIELD_ENUM(ID_AA64DFR1_EL1, WRPs, 16, 8,
++                 IDREG_ARCH_VALUE_RANGE(0, 63)
++    )
++    IDREG_FIELD_ENUM(ID_AA64DFR1_EL1, BRPs, 8, 8,
++                 IDREG_ARCH_VALUE_RANGE(0, 63)
++    )
++    IDREG_FIELD_ENUM(ID_AA64DFR1_EL1, SYSPMUID, 0, 8,
++                 IDREG_ARCH_VALUE_RANGE(0, 31)
++    )
+ IDREG_END(ID_AA64DFR1_EL1)
+ 
+ IDREG_START(ID_AA64DFR2_EL1)
+-    IDREG_FIELD(ID_AA64DFR2_EL1, TRBE_EXC, 24, 4)
+-    IDREG_FIELD(ID_AA64DFR2_EL1, SPE_nVM, 20, 4)
+-    IDREG_FIELD(ID_AA64DFR2_EL1, SPE_EXC, 16, 4)
+-    IDREG_FIELD(ID_AA64DFR2_EL1, BWE, 4, 4)
+-    IDREG_FIELD(ID_AA64DFR2_EL1, STEP, 0, 4)
++    IDREG_FIELD_ENUM(ID_AA64DFR2_EL1, TRBE_EXC, 24, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64DFR2_EL1, SPE_nVM, 20, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64DFR2_EL1, SPE_EXC, 16, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64DFR2_EL1, BWE, 4, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_AA64DFR2_EL1, STEP, 0, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
+ IDREG_END(ID_AA64DFR2_EL1)
+ 
+ IDREG_START(ID_AA64FPFR0_EL1)
+-    IDREG_FIELD(ID_AA64FPFR0_EL1, F8CVT, 31, 1)
+-    IDREG_FIELD(ID_AA64FPFR0_EL1, F8FMA, 30, 1)
+-    IDREG_FIELD(ID_AA64FPFR0_EL1, F8DP4, 29, 1)
+-    IDREG_FIELD(ID_AA64FPFR0_EL1, F8DP2, 28, 1)
+-    IDREG_FIELD(ID_AA64FPFR0_EL1, F8MM8, 27, 1)
+-    IDREG_FIELD(ID_AA64FPFR0_EL1, F8MM4, 26, 1)
+-    IDREG_FIELD(ID_AA64FPFR0_EL1, F16MM2, 15, 1)
+-    IDREG_FIELD(ID_AA64FPFR0_EL1, F8E4M3, 1, 1)
+-    IDREG_FIELD(ID_AA64FPFR0_EL1, F8E5M2, 0, 1)
++    IDREG_FIELD_ENUM(ID_AA64FPFR0_EL1, F8CVT, 31, 1,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64FPFR0_EL1, F8FMA, 30, 1,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64FPFR0_EL1, F8DP4, 29, 1,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64FPFR0_EL1, F8DP2, 28, 1,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64FPFR0_EL1, F8MM8, 27, 1,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64FPFR0_EL1, F8MM4, 26, 1,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64FPFR0_EL1, F16MM2, 15, 1,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64FPFR0_EL1, F8E4M3, 1, 1,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64FPFR0_EL1, F8E5M2, 0, 1,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
+ IDREG_END(ID_AA64FPFR0_EL1)
+ 
+ IDREG_START(ID_AA64ISAR0_EL1)
+-    IDREG_FIELD(ID_AA64ISAR0_EL1, RNDR, 60, 4)
+-    IDREG_FIELD(ID_AA64ISAR0_EL1, TLB, 56, 4)
+-    IDREG_FIELD(ID_AA64ISAR0_EL1, TS, 52, 4)
+-    IDREG_FIELD(ID_AA64ISAR0_EL1, FHM, 48, 4)
+-    IDREG_FIELD(ID_AA64ISAR0_EL1, DP, 44, 4)
+-    IDREG_FIELD(ID_AA64ISAR0_EL1, SM4, 40, 4)
+-    IDREG_FIELD(ID_AA64ISAR0_EL1, SM3, 36, 4)
+-    IDREG_FIELD(ID_AA64ISAR0_EL1, SHA3, 32, 4)
+-    IDREG_FIELD(ID_AA64ISAR0_EL1, RDM, 28, 4)
+-    IDREG_FIELD(ID_AA64ISAR0_EL1, Atomic, 20, 4)
+-    IDREG_FIELD(ID_AA64ISAR0_EL1, CRC32, 16, 4)
+-    IDREG_FIELD(ID_AA64ISAR0_EL1, SHA2, 12, 4)
+-    IDREG_FIELD(ID_AA64ISAR0_EL1, SHA1, 8, 4)
+-    IDREG_FIELD(ID_AA64ISAR0_EL1, AES, 4, 4)
++    IDREG_FIELD_ENUM(ID_AA64ISAR0_EL1, RNDR, 60, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR0_EL1, TLB, 56, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR0_EL1, TS, 52, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR0_EL1, FHM, 48, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 3)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR0_EL1, DP, 44, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR0_EL1, SM4, 40, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR0_EL1, SM3, 36, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR0_EL1, SHA3, 32, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR0_EL1, RDM, 28, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR0_EL1, Atomic, 20, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 0),
++                 IDREG_ARCH_VALUE_RANGE(2, 3)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR0_EL1, CRC32, 16, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR0_EL1, SHA2, 12, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR0_EL1, SHA1, 8, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR0_EL1, AES, 4, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
+ IDREG_END(ID_AA64ISAR0_EL1)
+ 
+ IDREG_START(ID_AA64ISAR1_EL1)
+-    IDREG_FIELD(ID_AA64ISAR1_EL1, LS64, 60, 4)
+-    IDREG_FIELD(ID_AA64ISAR1_EL1, XS, 56, 4)
+-    IDREG_FIELD(ID_AA64ISAR1_EL1, I8MM, 52, 4)
+-    IDREG_FIELD(ID_AA64ISAR1_EL1, DGH, 48, 4)
+-    IDREG_FIELD(ID_AA64ISAR1_EL1, BF16, 44, 4)
+-    IDREG_FIELD(ID_AA64ISAR1_EL1, SPECRES, 40, 4)
+-    IDREG_FIELD(ID_AA64ISAR1_EL1, SB, 36, 4)
+-    IDREG_FIELD(ID_AA64ISAR1_EL1, FRINTTS, 32, 4)
+-    IDREG_FIELD(ID_AA64ISAR1_EL1, GPI, 28, 4)
+-    IDREG_FIELD(ID_AA64ISAR1_EL1, GPA, 24, 4)
+-    IDREG_FIELD(ID_AA64ISAR1_EL1, LRCPC, 20, 4)
+-    IDREG_FIELD(ID_AA64ISAR1_EL1, FCMA, 16, 4)
+-    IDREG_FIELD(ID_AA64ISAR1_EL1, JSCVT, 12, 4)
+-    IDREG_FIELD(ID_AA64ISAR1_EL1, API, 8, 4)
+-    IDREG_FIELD(ID_AA64ISAR1_EL1, APA, 4, 4)
+-    IDREG_FIELD(ID_AA64ISAR1_EL1, DPB, 0, 4)
++    IDREG_FIELD_ENUM(ID_AA64ISAR1_EL1, LS64, 60, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 4)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR1_EL1, XS, 56, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR1_EL1, I8MM, 52, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR1_EL1, DGH, 48, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR1_EL1, BF16, 44, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR1_EL1, SPECRES, 40, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR1_EL1, SB, 36, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR1_EL1, FRINTTS, 32, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR1_EL1, GPI, 28, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR1_EL1, GPA, 24, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR1_EL1, LRCPC, 20, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 3)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR1_EL1, FCMA, 16, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR1_EL1, JSCVT, 12, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR1_EL1, API, 8, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 6)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR1_EL1, APA, 4, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 6)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR1_EL1, DPB, 0, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
+ IDREG_END(ID_AA64ISAR1_EL1)
+ 
+ IDREG_START(ID_AA64ISAR2_EL1)
+-    IDREG_FIELD(ID_AA64ISAR2_EL1, ATS1A, 60, 4)
+-    IDREG_FIELD(ID_AA64ISAR2_EL1, LUT, 56, 4)
+-    IDREG_FIELD(ID_AA64ISAR2_EL1, CSSC, 52, 4)
+-    IDREG_FIELD(ID_AA64ISAR2_EL1, RPRFM, 48, 4)
+-    IDREG_FIELD(ID_AA64ISAR2_EL1, PCDPHINT, 44, 4)
+-    IDREG_FIELD(ID_AA64ISAR2_EL1, PRFMSLC, 40, 4)
+-    IDREG_FIELD(ID_AA64ISAR2_EL1, SYSINSTR_128, 36, 4)
+-    IDREG_FIELD(ID_AA64ISAR2_EL1, SYSREG_128, 32, 4)
+-    IDREG_FIELD(ID_AA64ISAR2_EL1, CLRBHB, 28, 4)
+-    IDREG_FIELD(ID_AA64ISAR2_EL1, PAC_frac, 24, 4)
+-    IDREG_FIELD(ID_AA64ISAR2_EL1, BC, 20, 4)
+-    IDREG_FIELD(ID_AA64ISAR2_EL1, MOPS, 16, 4)
+-    IDREG_FIELD(ID_AA64ISAR2_EL1, APA3, 12, 4)
+-    IDREG_FIELD(ID_AA64ISAR2_EL1, GPA3, 8, 4)
+-    IDREG_FIELD(ID_AA64ISAR2_EL1, RPRES, 4, 4)
+-    IDREG_FIELD(ID_AA64ISAR2_EL1, WFxT, 0, 4)
++    IDREG_FIELD_ENUM(ID_AA64ISAR2_EL1, ATS1A, 60, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR2_EL1, LUT, 56, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR2_EL1, CSSC, 52, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR2_EL1, RPRFM, 48, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR2_EL1, PCDPHINT, 44, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR2_EL1, PRFMSLC, 40, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR2_EL1, SYSINSTR_128, 36, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR2_EL1, SYSREG_128, 32, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR2_EL1, CLRBHB, 28, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR2_EL1, PAC_frac, 24, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR2_EL1, BC, 20, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR2_EL1, MOPS, 16, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR2_EL1, APA3, 12, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 6)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR2_EL1, GPA3, 8, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR2_EL1, RPRES, 4, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR2_EL1, WFxT, 0, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 0),
++                 IDREG_ARCH_VALUE_RANGE(2, 2)
++    )
+ IDREG_END(ID_AA64ISAR2_EL1)
+ 
+ IDREG_START(ID_AA64ISAR3_EL1)
+-    IDREG_FIELD(ID_AA64ISAR3_EL1, LSCP, 44, 4)
+-    IDREG_FIELD(ID_AA64ISAR3_EL1, LSCSHINT, 40, 4)
+-    IDREG_FIELD(ID_AA64ISAR3_EL1, MTETC, 36, 4)
+-    IDREG_FIELD(ID_AA64ISAR3_EL1, PAC_frac2, 32, 4)
+-    IDREG_FIELD(ID_AA64ISAR3_EL1, FPRCVT, 28, 4)
+-    IDREG_FIELD(ID_AA64ISAR3_EL1, LSUI, 24, 4)
+-    IDREG_FIELD(ID_AA64ISAR3_EL1, OCCMO, 20, 4)
+-    IDREG_FIELD(ID_AA64ISAR3_EL1, LSFE, 16, 4)
+-    IDREG_FIELD(ID_AA64ISAR3_EL1, PACM, 12, 4)
+-    IDREG_FIELD(ID_AA64ISAR3_EL1, TLBIW, 8, 4)
+-    IDREG_FIELD(ID_AA64ISAR3_EL1, FAMINMAX, 4, 4)
+-    IDREG_FIELD(ID_AA64ISAR3_EL1, CPA, 0, 4)
++    IDREG_FIELD_ENUM(ID_AA64ISAR3_EL1, LSCP, 44, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR3_EL1, LSCSHINT, 40, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR3_EL1, MTETC, 36, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR3_EL1, PAC_frac2, 32, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR3_EL1, FPRCVT, 28, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR3_EL1, LSUI, 24, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR3_EL1, OCCMO, 20, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR3_EL1, LSFE, 16, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR3_EL1, PACM, 12, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR3_EL1, TLBIW, 8, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR3_EL1, FAMINMAX, 4, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ISAR3_EL1, CPA, 0, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
+ IDREG_END(ID_AA64ISAR3_EL1)
+ 
+ IDREG_START(ID_AA64MMFR0_EL1)
+-    IDREG_FIELD(ID_AA64MMFR0_EL1, ECV, 60, 4)
+-    IDREG_FIELD(ID_AA64MMFR0_EL1, FGT, 56, 4)
+-    IDREG_FIELD(ID_AA64MMFR0_EL1, ExS, 44, 4)
+-    IDREG_FIELD(ID_AA64MMFR0_EL1, TGran4_2, 40, 4)
+-    IDREG_FIELD(ID_AA64MMFR0_EL1, TGran64_2, 36, 4)
+-    IDREG_FIELD(ID_AA64MMFR0_EL1, TGran16_2, 32, 4)
+-    IDREG_FIELD(ID_AA64MMFR0_EL1, TGran4, 28, 4)
+-    IDREG_FIELD(ID_AA64MMFR0_EL1, TGran64, 24, 4)
+-    IDREG_FIELD(ID_AA64MMFR0_EL1, TGran16, 20, 4)
+-    IDREG_FIELD(ID_AA64MMFR0_EL1, BigEndEL0, 16, 4)
+-    IDREG_FIELD(ID_AA64MMFR0_EL1, SNSMem, 12, 4)
+-    IDREG_FIELD(ID_AA64MMFR0_EL1, BigEnd, 8, 4)
+-    IDREG_FIELD(ID_AA64MMFR0_EL1, ASIDBits, 4, 4)
+-    IDREG_FIELD(ID_AA64MMFR0_EL1, PARange, 0, 4)
++    IDREG_FIELD_ENUM(ID_AA64MMFR0_EL1, ECV, 60, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR0_EL1, FGT, 56, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR0_EL1, ExS, 44, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR0_EL1, TGran4_2, 40, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 3)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR0_EL1, TGran64_2, 36, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR0_EL1, TGran16_2, 32, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 3)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR0_EL1, TGran4, 28, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1),
++                 IDREG_ARCH_VALUE_RANGE(15, 15)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR0_EL1, TGran64, 24, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 0),
++                 IDREG_ARCH_VALUE_RANGE(15, 15)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR0_EL1, TGran16, 20, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR0_EL1, BigEndEL0, 16, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR0_EL1, SNSMem, 12, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR0_EL1, BigEnd, 8, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR0_EL1, ASIDBits, 4, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 0),
++                 IDREG_ARCH_VALUE_RANGE(2, 2)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR0_EL1, PARange, 0, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 7)
++    )
+ IDREG_END(ID_AA64MMFR0_EL1)
+ 
+ IDREG_START(ID_AA64MMFR1_EL1)
+-    IDREG_FIELD(ID_AA64MMFR1_EL1, ECBHB, 60, 4)
+-    IDREG_FIELD(ID_AA64MMFR1_EL1, CMOW, 56, 4)
+-    IDREG_FIELD(ID_AA64MMFR1_EL1, TIDCP1, 52, 4)
+-    IDREG_FIELD(ID_AA64MMFR1_EL1, nTLBPA, 48, 4)
+-    IDREG_FIELD(ID_AA64MMFR1_EL1, AFP, 44, 4)
+-    IDREG_FIELD(ID_AA64MMFR1_EL1, HCX, 40, 4)
+-    IDREG_FIELD(ID_AA64MMFR1_EL1, ETS, 36, 4)
+-    IDREG_FIELD(ID_AA64MMFR1_EL1, TWED, 32, 4)
+-    IDREG_FIELD(ID_AA64MMFR1_EL1, XNX, 28, 4)
+-    IDREG_FIELD(ID_AA64MMFR1_EL1, SpecSEI, 24, 4)
+-    IDREG_FIELD(ID_AA64MMFR1_EL1, PAN, 20, 4)
+-    IDREG_FIELD(ID_AA64MMFR1_EL1, LO, 16, 4)
+-    IDREG_FIELD(ID_AA64MMFR1_EL1, HPDS, 12, 4)
+-    IDREG_FIELD(ID_AA64MMFR1_EL1, VH, 8, 4)
+-    IDREG_FIELD(ID_AA64MMFR1_EL1, VMIDBits, 4, 4)
+-    IDREG_FIELD(ID_AA64MMFR1_EL1, HAFDBS, 0, 4)
++    IDREG_FIELD_ENUM(ID_AA64MMFR1_EL1, ECBHB, 60, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR1_EL1, CMOW, 56, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR1_EL1, TIDCP1, 52, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR1_EL1, nTLBPA, 48, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR1_EL1, AFP, 44, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR1_EL1, HCX, 40, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR1_EL1, ETS, 36, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 3)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR1_EL1, TWED, 32, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR1_EL1, XNX, 28, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR1_EL1, SpecSEI, 24, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR1_EL1, PAN, 20, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 3)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR1_EL1, LO, 16, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR1_EL1, HPDS, 12, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR1_EL1, VH, 8, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR1_EL1, VMIDBits, 4, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 0),
++                 IDREG_ARCH_VALUE_RANGE(2, 2)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR1_EL1, HAFDBS, 0, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 4)
++    )
+ IDREG_END(ID_AA64MMFR1_EL1)
+ 
+ IDREG_START(ID_AA64MMFR2_EL1)
+-    IDREG_FIELD(ID_AA64MMFR2_EL1, E0PD, 60, 4)
+-    IDREG_FIELD(ID_AA64MMFR2_EL1, EVT, 56, 4)
+-    IDREG_FIELD(ID_AA64MMFR2_EL1, BBM, 52, 4)
+-    IDREG_FIELD(ID_AA64MMFR2_EL1, TTL, 48, 4)
+-    IDREG_FIELD(ID_AA64MMFR2_EL1, FWB, 40, 4)
+-    IDREG_FIELD(ID_AA64MMFR2_EL1, IDS, 36, 4)
+-    IDREG_FIELD(ID_AA64MMFR2_EL1, AT, 32, 4)
+-    IDREG_FIELD(ID_AA64MMFR2_EL1, ST, 28, 4)
+-    IDREG_FIELD(ID_AA64MMFR2_EL1, NV, 24, 4)
+-    IDREG_FIELD(ID_AA64MMFR2_EL1, CCIDX, 20, 4)
+-    IDREG_FIELD(ID_AA64MMFR2_EL1, VARange, 16, 4)
+-    IDREG_FIELD(ID_AA64MMFR2_EL1, IESB, 12, 4)
+-    IDREG_FIELD(ID_AA64MMFR2_EL1, LSM, 8, 4)
+-    IDREG_FIELD(ID_AA64MMFR2_EL1, UAO, 4, 4)
+-    IDREG_FIELD(ID_AA64MMFR2_EL1, CnP, 0, 4)
++    IDREG_FIELD_ENUM(ID_AA64MMFR2_EL1, E0PD, 60, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR2_EL1, EVT, 56, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR2_EL1, BBM, 52, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 3)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR2_EL1, TTL, 48, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR2_EL1, FWB, 40, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR2_EL1, IDS, 36, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR2_EL1, AT, 32, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR2_EL1, ST, 28, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR2_EL1, NV, 24, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR2_EL1, CCIDX, 20, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR2_EL1, VARange, 16, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR2_EL1, IESB, 12, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR2_EL1, LSM, 8, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR2_EL1, UAO, 4, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR2_EL1, CnP, 0, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
+ IDREG_END(ID_AA64MMFR2_EL1)
+ 
+ IDREG_START(ID_AA64MMFR3_EL1)
+-    IDREG_FIELD(ID_AA64MMFR3_EL1, Spec_FPACC, 60, 4)
+-    IDREG_FIELD(ID_AA64MMFR3_EL1, ADERR, 56, 4)
+-    IDREG_FIELD(ID_AA64MMFR3_EL1, SDERR, 52, 4)
+-    IDREG_FIELD(ID_AA64MMFR3_EL1, ANERR, 44, 4)
+-    IDREG_FIELD(ID_AA64MMFR3_EL1, SNERR, 40, 4)
+-    IDREG_FIELD(ID_AA64MMFR3_EL1, D128_2, 36, 4)
+-    IDREG_FIELD(ID_AA64MMFR3_EL1, D128, 32, 4)
+-    IDREG_FIELD(ID_AA64MMFR3_EL1, MEC, 28, 4)
+-    IDREG_FIELD(ID_AA64MMFR3_EL1, AIE, 24, 4)
+-    IDREG_FIELD(ID_AA64MMFR3_EL1, S2POE, 20, 4)
+-    IDREG_FIELD(ID_AA64MMFR3_EL1, S1POE, 16, 4)
+-    IDREG_FIELD(ID_AA64MMFR3_EL1, S2PIE, 12, 4)
+-    IDREG_FIELD(ID_AA64MMFR3_EL1, S1PIE, 8, 4)
+-    IDREG_FIELD(ID_AA64MMFR3_EL1, SCTLRX, 4, 4)
+-    IDREG_FIELD(ID_AA64MMFR3_EL1, TCRX, 0, 4)
++    IDREG_FIELD_ENUM(ID_AA64MMFR3_EL1, Spec_FPACC, 60, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR3_EL1, ADERR, 56, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 3)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR3_EL1, SDERR, 52, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 3)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR3_EL1, ANERR, 44, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 3)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR3_EL1, SNERR, 40, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 3)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR3_EL1, D128_2, 36, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR3_EL1, D128, 32, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR3_EL1, MEC, 28, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR3_EL1, AIE, 24, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR3_EL1, S2POE, 20, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR3_EL1, S1POE, 16, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR3_EL1, S2PIE, 12, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR3_EL1, S1PIE, 8, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR3_EL1, SCTLRX, 4, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR3_EL1, TCRX, 0, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
+ IDREG_END(ID_AA64MMFR3_EL1)
+ 
+ IDREG_START(ID_AA64MMFR4_EL1)
+-    IDREG_FIELD(ID_AA64MMFR4_EL1, MTEFGT, 60, 4)
+-    IDREG_FIELD(ID_AA64MMFR4_EL1, SCRX, 56, 4)
+-    IDREG_FIELD(ID_AA64MMFR4_EL1, TEV, 52, 4)
+-    IDREG_FIELD(ID_AA64MMFR4_EL1, TPS, 48, 4)
+-    IDREG_FIELD(ID_AA64MMFR4_EL1, SRMASK, 44, 4)
+-    IDREG_FIELD(ID_AA64MMFR4_EL1, TLBID, 40, 4)
+-    IDREG_FIELD(ID_AA64MMFR4_EL1, E3DSE, 36, 4)
+-    IDREG_FIELD(ID_AA64MMFR4_EL1, EAESR, 32, 4)
+-    IDREG_FIELD(ID_AA64MMFR4_EL1, RMEGDI, 28, 4)
+-    IDREG_FIELD(ID_AA64MMFR4_EL1, E2H0, 24, 4)
+-    IDREG_FIELD(ID_AA64MMFR4_EL1, NV_frac, 20, 4)
+-    IDREG_FIELD(ID_AA64MMFR4_EL1, FGWTE3, 16, 4)
+-    IDREG_FIELD(ID_AA64MMFR4_EL1, HACDBS, 12, 4)
+-    IDREG_FIELD(ID_AA64MMFR4_EL1, ASID2, 8, 4)
+-    IDREG_FIELD(ID_AA64MMFR4_EL1, EIESB, 4, 4)
+-    IDREG_FIELD(ID_AA64MMFR4_EL1, PoPS, 0, 4)
++    IDREG_FIELD_ENUM(ID_AA64MMFR4_EL1, MTEFGT, 60, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR4_EL1, SCRX, 56, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR4_EL1, TEV, 52, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR4_EL1, TPS, 48, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR4_EL1, SRMASK, 44, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR4_EL1, TLBID, 40, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR4_EL1, E3DSE, 36, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR4_EL1, EAESR, 32, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR4_EL1, RMEGDI, 28, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR4_EL1, E2H0, 24, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 0),
++                 IDREG_ARCH_VALUE_RANGE(14, 15)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR4_EL1, NV_frac, 20, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 3)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR4_EL1, FGWTE3, 16, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR4_EL1, HACDBS, 12, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR4_EL1, ASID2, 8, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR4_EL1, EIESB, 4, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 3),
++                 IDREG_ARCH_VALUE_RANGE(15, 15)
++    )
++    IDREG_FIELD_ENUM(ID_AA64MMFR4_EL1, PoPS, 0, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
+ IDREG_END(ID_AA64MMFR4_EL1)
+ 
+ IDREG_START(ID_AA64PFR0_EL1)
+-    IDREG_FIELD(ID_AA64PFR0_EL1, CSV3, 60, 4)
+-    IDREG_FIELD(ID_AA64PFR0_EL1, CSV2, 56, 4)
+-    IDREG_FIELD(ID_AA64PFR0_EL1, RME, 52, 4)
+-    IDREG_FIELD(ID_AA64PFR0_EL1, DIT, 48, 4)
+-    IDREG_FIELD(ID_AA64PFR0_EL1, AMU, 44, 4)
+-    IDREG_FIELD(ID_AA64PFR0_EL1, MPAM, 40, 4)
+-    IDREG_FIELD(ID_AA64PFR0_EL1, SEL2, 36, 4)
+-    IDREG_FIELD(ID_AA64PFR0_EL1, SVE, 32, 4)
+-    IDREG_FIELD(ID_AA64PFR0_EL1, RAS, 28, 4)
+-    IDREG_FIELD(ID_AA64PFR0_EL1, GIC, 24, 4)
+-    IDREG_FIELD(ID_AA64PFR0_EL1, AdvSIMD, 20, 4)
+-    IDREG_FIELD(ID_AA64PFR0_EL1, FP, 16, 4)
+-    IDREG_FIELD(ID_AA64PFR0_EL1, EL3, 12, 4)
+-    IDREG_FIELD(ID_AA64PFR0_EL1, EL2, 8, 4)
+-    IDREG_FIELD(ID_AA64PFR0_EL1, EL1, 4, 4)
+-    IDREG_FIELD(ID_AA64PFR0_EL1, EL0, 0, 4)
++    IDREG_FIELD_ENUM(ID_AA64PFR0_EL1, CSV3, 60, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64PFR0_EL1, CSV2, 56, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 3)
++    )
++    IDREG_FIELD_ENUM(ID_AA64PFR0_EL1, RME, 52, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 3)
++    )
++    IDREG_FIELD_ENUM(ID_AA64PFR0_EL1, DIT, 48, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_AA64PFR0_EL1, AMU, 44, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_AA64PFR0_EL1, MPAM, 40, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64PFR0_EL1, SEL2, 36, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64PFR0_EL1, SVE, 32, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64PFR0_EL1, RAS, 28, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 3)
++    )
++    IDREG_FIELD_ENUM(ID_AA64PFR0_EL1, GIC, 24, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1),
++                 IDREG_ARCH_VALUE_RANGE(3, 3)
++    )
++    IDREG_FIELD_ENUM(ID_AA64PFR0_EL1, AdvSIMD, 20, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1),
++                 IDREG_ARCH_VALUE_RANGE(15, 15)
++    )
++    IDREG_FIELD_ENUM(ID_AA64PFR0_EL1, FP, 16, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1),
++                 IDREG_ARCH_VALUE_RANGE(15, 15)
++    )
++    IDREG_FIELD_ENUM(ID_AA64PFR0_EL1, EL3, 12, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_AA64PFR0_EL1, EL2, 8, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_AA64PFR0_EL1, EL1, 4, 4,
++                 IDREG_ARCH_VALUE_RANGE(1, 2)
++    )
++    IDREG_FIELD_ENUM(ID_AA64PFR0_EL1, EL0, 0, 4,
++                 IDREG_ARCH_VALUE_RANGE(1, 2)
++    )
+ IDREG_END(ID_AA64PFR0_EL1)
+ 
+ IDREG_START(ID_AA64PFR1_EL1)
+-    IDREG_FIELD(ID_AA64PFR1_EL1, PFAR, 60, 4)
+-    IDREG_FIELD(ID_AA64PFR1_EL1, DF2, 56, 4)
+-    IDREG_FIELD(ID_AA64PFR1_EL1, MTEX, 52, 4)
+-    IDREG_FIELD(ID_AA64PFR1_EL1, THE, 48, 4)
+-    IDREG_FIELD(ID_AA64PFR1_EL1, GCS, 44, 4)
+-    IDREG_FIELD(ID_AA64PFR1_EL1, MTE_frac, 40, 4)
+-    IDREG_FIELD(ID_AA64PFR1_EL1, NMI, 36, 4)
+-    IDREG_FIELD(ID_AA64PFR1_EL1, CSV2_frac, 32, 4)
+-    IDREG_FIELD(ID_AA64PFR1_EL1, RNDR_trap, 28, 4)
+-    IDREG_FIELD(ID_AA64PFR1_EL1, SME, 24, 4)
+-    IDREG_FIELD(ID_AA64PFR1_EL1, MPAM_frac, 16, 4)
+-    IDREG_FIELD(ID_AA64PFR1_EL1, RAS_frac, 12, 4)
+-    IDREG_FIELD(ID_AA64PFR1_EL1, MTE, 8, 4)
+-    IDREG_FIELD(ID_AA64PFR1_EL1, SSBS, 4, 4)
+-    IDREG_FIELD(ID_AA64PFR1_EL1, BT, 0, 4)
++    IDREG_FIELD_ENUM(ID_AA64PFR1_EL1, PFAR, 60, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64PFR1_EL1, DF2, 56, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64PFR1_EL1, MTEX, 52, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64PFR1_EL1, THE, 48, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64PFR1_EL1, GCS, 44, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64PFR1_EL1, MTE_frac, 40, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 0),
++                 IDREG_ARCH_VALUE_RANGE(15, 15)
++    )
++    IDREG_FIELD_ENUM(ID_AA64PFR1_EL1, NMI, 36, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64PFR1_EL1, CSV2_frac, 32, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_AA64PFR1_EL1, RNDR_trap, 28, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64PFR1_EL1, SME, 24, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_AA64PFR1_EL1, MPAM_frac, 16, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64PFR1_EL1, RAS_frac, 12, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64PFR1_EL1, MTE, 8, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 3)
++    )
++    IDREG_FIELD_ENUM(ID_AA64PFR1_EL1, SSBS, 4, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_AA64PFR1_EL1, BT, 0, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
+ IDREG_END(ID_AA64PFR1_EL1)
+ 
+ IDREG_START(ID_AA64PFR2_EL1)
+-    IDREG_FIELD(ID_AA64PFR2_EL1, VMTETCL, 44, 4)
+-    IDREG_FIELD(ID_AA64PFR2_EL1, VMTETC, 40, 4)
+-    IDREG_FIELD(ID_AA64PFR2_EL1, VMTE, 36, 4)
+-    IDREG_FIELD(ID_AA64PFR2_EL1, FPMR, 32, 4)
+-    IDREG_FIELD(ID_AA64PFR2_EL1, MPAM2, 28, 4)
+-    IDREG_FIELD(ID_AA64PFR2_EL1, FGDT, 24, 4)
+-    IDREG_FIELD(ID_AA64PFR2_EL1, MTEEIRG, 20, 4)
+-    IDREG_FIELD(ID_AA64PFR2_EL1, UINJ, 16, 4)
+-    IDREG_FIELD(ID_AA64PFR2_EL1, GCIE, 12, 4)
+-    IDREG_FIELD(ID_AA64PFR2_EL1, MTEFAR, 8, 4)
+-    IDREG_FIELD(ID_AA64PFR2_EL1, MTESTOREONLY, 4, 4)
+-    IDREG_FIELD(ID_AA64PFR2_EL1, MTEPERM, 0, 4)
++    IDREG_FIELD_ENUM(ID_AA64PFR2_EL1, VMTETCL, 44, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64PFR2_EL1, VMTETC, 40, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 3)
++    )
++    IDREG_FIELD_ENUM(ID_AA64PFR2_EL1, VMTE, 36, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_AA64PFR2_EL1, FPMR, 32, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64PFR2_EL1, MPAM2, 28, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64PFR2_EL1, FGDT, 24, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_AA64PFR2_EL1, MTEEIRG, 20, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64PFR2_EL1, UINJ, 16, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64PFR2_EL1, GCIE, 12, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64PFR2_EL1, MTEFAR, 8, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64PFR2_EL1, MTESTOREONLY, 4, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64PFR2_EL1, MTEPERM, 0, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
+ IDREG_END(ID_AA64PFR2_EL1)
+ 
+ IDREG_START(ID_AA64SMFR0_EL1)
+-    IDREG_FIELD(ID_AA64SMFR0_EL1, FA64, 63, 1)
+-    IDREG_FIELD(ID_AA64SMFR0_EL1, LUT6, 61, 1)
+-    IDREG_FIELD(ID_AA64SMFR0_EL1, LUTv2, 60, 1)
+-    IDREG_FIELD(ID_AA64SMFR0_EL1, SMEver, 56, 4)
+-    IDREG_FIELD(ID_AA64SMFR0_EL1, I16I64, 52, 4)
+-    IDREG_FIELD(ID_AA64SMFR0_EL1, F64F64, 48, 1)
+-    IDREG_FIELD(ID_AA64SMFR0_EL1, I16I32, 44, 4)
+-    IDREG_FIELD(ID_AA64SMFR0_EL1, B16B16, 43, 1)
+-    IDREG_FIELD(ID_AA64SMFR0_EL1, F16F16, 42, 1)
+-    IDREG_FIELD(ID_AA64SMFR0_EL1, F8F16, 41, 1)
+-    IDREG_FIELD(ID_AA64SMFR0_EL1, F8F32, 40, 1)
+-    IDREG_FIELD(ID_AA64SMFR0_EL1, I8I32, 36, 4)
+-    IDREG_FIELD(ID_AA64SMFR0_EL1, F16F32, 35, 1)
+-    IDREG_FIELD(ID_AA64SMFR0_EL1, B16F32, 34, 1)
+-    IDREG_FIELD(ID_AA64SMFR0_EL1, BI32I32, 33, 1)
+-    IDREG_FIELD(ID_AA64SMFR0_EL1, F32F32, 32, 1)
+-    IDREG_FIELD(ID_AA64SMFR0_EL1, SF8FMA, 30, 1)
+-    IDREG_FIELD(ID_AA64SMFR0_EL1, SF8DP4, 29, 1)
+-    IDREG_FIELD(ID_AA64SMFR0_EL1, SF8DP2, 28, 1)
+-    IDREG_FIELD(ID_AA64SMFR0_EL1, SBitPerm, 25, 1)
+-    IDREG_FIELD(ID_AA64SMFR0_EL1, AES, 24, 1)
+-    IDREG_FIELD(ID_AA64SMFR0_EL1, SFEXPA, 23, 1)
+-    IDREG_FIELD(ID_AA64SMFR0_EL1, STMOP, 16, 1)
+-    IDREG_FIELD(ID_AA64SMFR0_EL1, SMOP4, 0, 1)
++    IDREG_FIELD_ENUM(ID_AA64SMFR0_EL1, FA64, 63, 1,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64SMFR0_EL1, LUT6, 61, 1,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64SMFR0_EL1, LUTv2, 60, 1,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64SMFR0_EL1, SMEver, 56, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 4)
++    )
++    IDREG_FIELD_ENUM(ID_AA64SMFR0_EL1, I16I64, 52, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 0),
++                 IDREG_ARCH_VALUE_RANGE(15, 15)
++    )
++    IDREG_FIELD_ENUM(ID_AA64SMFR0_EL1, F64F64, 48, 1,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64SMFR0_EL1, I16I32, 44, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 0),
++                 IDREG_ARCH_VALUE_RANGE(5, 5)
++    )
++    IDREG_FIELD_ENUM(ID_AA64SMFR0_EL1, B16B16, 43, 1,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64SMFR0_EL1, F16F16, 42, 1,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64SMFR0_EL1, F8F16, 41, 1,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64SMFR0_EL1, F8F32, 40, 1,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64SMFR0_EL1, I8I32, 36, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 0),
++                 IDREG_ARCH_VALUE_RANGE(15, 15)
++    )
++    IDREG_FIELD_ENUM(ID_AA64SMFR0_EL1, F16F32, 35, 1,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64SMFR0_EL1, B16F32, 34, 1,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64SMFR0_EL1, BI32I32, 33, 1,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64SMFR0_EL1, F32F32, 32, 1,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64SMFR0_EL1, SF8FMA, 30, 1,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64SMFR0_EL1, SF8DP4, 29, 1,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64SMFR0_EL1, SF8DP2, 28, 1,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64SMFR0_EL1, SBitPerm, 25, 1,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64SMFR0_EL1, AES, 24, 1,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64SMFR0_EL1, SFEXPA, 23, 1,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64SMFR0_EL1, STMOP, 16, 1,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64SMFR0_EL1, SMOP4, 0, 1,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
+ IDREG_END(ID_AA64SMFR0_EL1)
+ 
+ IDREG_START(ID_AA64ZFR0_EL1)
+-    IDREG_FIELD(ID_AA64ZFR0_EL1, F64MM, 56, 4)
+-    IDREG_FIELD(ID_AA64ZFR0_EL1, F32MM, 52, 4)
+-    IDREG_FIELD(ID_AA64ZFR0_EL1, F16MM, 48, 4)
+-    IDREG_FIELD(ID_AA64ZFR0_EL1, I8MM, 44, 4)
+-    IDREG_FIELD(ID_AA64ZFR0_EL1, SM4, 40, 4)
+-    IDREG_FIELD(ID_AA64ZFR0_EL1, SHA3, 32, 4)
+-    IDREG_FIELD(ID_AA64ZFR0_EL1, B16B16, 24, 4)
+-    IDREG_FIELD(ID_AA64ZFR0_EL1, BF16, 20, 4)
+-    IDREG_FIELD(ID_AA64ZFR0_EL1, BitPerm, 16, 4)
+-    IDREG_FIELD(ID_AA64ZFR0_EL1, EltPerm, 12, 4)
+-    IDREG_FIELD(ID_AA64ZFR0_EL1, AES, 4, 4)
+-    IDREG_FIELD(ID_AA64ZFR0_EL1, SVEver, 0, 4)
++    IDREG_FIELD_ENUM(ID_AA64ZFR0_EL1, F64MM, 56, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ZFR0_EL1, F32MM, 52, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ZFR0_EL1, F16MM, 48, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ZFR0_EL1, I8MM, 44, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ZFR0_EL1, SM4, 40, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ZFR0_EL1, SHA3, 32, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ZFR0_EL1, B16B16, 24, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 3)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ZFR0_EL1, BF16, 20, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ZFR0_EL1, BitPerm, 16, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ZFR0_EL1, EltPerm, 12, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ZFR0_EL1, AES, 4, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 3)
++    )
++    IDREG_FIELD_ENUM(ID_AA64ZFR0_EL1, SVEver, 0, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 4)
++    )
+ IDREG_END(ID_AA64ZFR0_EL1)
+ 
+ IDREG_START(ID_AFR0_EL1)
+ IDREG_END(ID_AFR0_EL1)
+ 
+ IDREG_START(ID_DFR0_EL1)
+-    IDREG_FIELD(ID_DFR0_EL1, TraceFilt, 28, 4)
+-    IDREG_FIELD(ID_DFR0_EL1, PerfMon, 24, 4)
+-    IDREG_FIELD(ID_DFR0_EL1, MProfDbg, 20, 4)
+-    IDREG_FIELD(ID_DFR0_EL1, MMapTrc, 16, 4)
+-    IDREG_FIELD(ID_DFR0_EL1, CopTrc, 12, 4)
+-    IDREG_FIELD(ID_DFR0_EL1, MMapDbg, 8, 4)
++    IDREG_FIELD_ENUM(ID_DFR0_EL1, TraceFilt, 28, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_DFR0_EL1, PerfMon, 24, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 9),
++                 IDREG_ARCH_VALUE_RANGE(15, 15)
++    )
++    IDREG_FIELD_ENUM(ID_DFR0_EL1, MProfDbg, 20, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_DFR0_EL1, MMapTrc, 16, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_DFR0_EL1, CopTrc, 12, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_DFR0_EL1, MMapDbg, 8, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 0),
++                 IDREG_ARCH_VALUE_RANGE(4, 5)
++    )
+     IDREG_FIELD(ID_DFR0_EL1, CopSDbg, 4, 4)
+-    IDREG_FIELD(ID_DFR0_EL1, CopDbg, 0, 4)
++    IDREG_FIELD_ENUM(ID_DFR0_EL1, CopDbg, 0, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 0),
++                 IDREG_ARCH_VALUE_RANGE(2, 11)
++    )
+ IDREG_END(ID_DFR0_EL1)
+ 
+ IDREG_START(ID_DFR1_EL1)
+-    IDREG_FIELD(ID_DFR1_EL1, HPMN0, 4, 4)
+-    IDREG_FIELD(ID_DFR1_EL1, MTPMU, 0, 4)
++    IDREG_FIELD_ENUM(ID_DFR1_EL1, HPMN0, 4, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_DFR1_EL1, MTPMU, 0, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1),
++                 IDREG_ARCH_VALUE_RANGE(15, 15)
++    )
+ IDREG_END(ID_DFR1_EL1)
+ 
+ IDREG_START(ID_ISAR0_EL1)
+-    IDREG_FIELD(ID_ISAR0_EL1, Divide, 24, 4)
+-    IDREG_FIELD(ID_ISAR0_EL1, Debug, 20, 4)
+-    IDREG_FIELD(ID_ISAR0_EL1, Coproc, 16, 4)
+-    IDREG_FIELD(ID_ISAR0_EL1, CmpBranch, 12, 4)
+-    IDREG_FIELD(ID_ISAR0_EL1, BitField, 8, 4)
+-    IDREG_FIELD(ID_ISAR0_EL1, BitCount, 4, 4)
+-    IDREG_FIELD(ID_ISAR0_EL1, Swap, 0, 4)
++    IDREG_FIELD_ENUM(ID_ISAR0_EL1, Divide, 24, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR0_EL1, Debug, 20, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR0_EL1, Coproc, 16, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 4)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR0_EL1, CmpBranch, 12, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR0_EL1, BitField, 8, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR0_EL1, BitCount, 4, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR0_EL1, Swap, 0, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
+ IDREG_END(ID_ISAR0_EL1)
+ 
+ IDREG_START(ID_ISAR1_EL1)
+-    IDREG_FIELD(ID_ISAR1_EL1, Jazelle, 28, 4)
+-    IDREG_FIELD(ID_ISAR1_EL1, Interwork, 24, 4)
+-    IDREG_FIELD(ID_ISAR1_EL1, Immediate, 20, 4)
+-    IDREG_FIELD(ID_ISAR1_EL1, IfThen, 16, 4)
+-    IDREG_FIELD(ID_ISAR1_EL1, Extend, 12, 4)
+-    IDREG_FIELD(ID_ISAR1_EL1, Except_AR, 8, 4)
+-    IDREG_FIELD(ID_ISAR1_EL1, Except, 4, 4)
+-    IDREG_FIELD(ID_ISAR1_EL1, Endian, 0, 4)
++    IDREG_FIELD_ENUM(ID_ISAR1_EL1, Jazelle, 28, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR1_EL1, Interwork, 24, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 3)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR1_EL1, Immediate, 20, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR1_EL1, IfThen, 16, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR1_EL1, Extend, 12, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR1_EL1, Except_AR, 8, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR1_EL1, Except, 4, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR1_EL1, Endian, 0, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
+ IDREG_END(ID_ISAR1_EL1)
+ 
+ IDREG_START(ID_ISAR2_EL1)
+-    IDREG_FIELD(ID_ISAR2_EL1, Reversal, 28, 4)
+-    IDREG_FIELD(ID_ISAR2_EL1, PSR_AR, 24, 4)
+-    IDREG_FIELD(ID_ISAR2_EL1, MultU, 20, 4)
+-    IDREG_FIELD(ID_ISAR2_EL1, MultS, 16, 4)
+-    IDREG_FIELD(ID_ISAR2_EL1, Mult, 12, 4)
+-    IDREG_FIELD(ID_ISAR2_EL1, MultiAccessInt, 8, 4)
+-    IDREG_FIELD(ID_ISAR2_EL1, MemHint, 4, 4)
+-    IDREG_FIELD(ID_ISAR2_EL1, LoadStore, 0, 4)
++    IDREG_FIELD_ENUM(ID_ISAR2_EL1, Reversal, 28, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR2_EL1, PSR_AR, 24, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR2_EL1, MultU, 20, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR2_EL1, MultS, 16, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 3)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR2_EL1, Mult, 12, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR2_EL1, MultiAccessInt, 8, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR2_EL1, MemHint, 4, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 4)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR2_EL1, LoadStore, 0, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
+ IDREG_END(ID_ISAR2_EL1)
+ 
+ IDREG_START(ID_ISAR3_EL1)
+-    IDREG_FIELD(ID_ISAR3_EL1, T32EE, 28, 4)
+-    IDREG_FIELD(ID_ISAR3_EL1, TrueNOP, 24, 4)
+-    IDREG_FIELD(ID_ISAR3_EL1, T32Copy, 20, 4)
+-    IDREG_FIELD(ID_ISAR3_EL1, TabBranch, 16, 4)
+-    IDREG_FIELD(ID_ISAR3_EL1, SynchPrim, 12, 4)
+-    IDREG_FIELD(ID_ISAR3_EL1, SVC, 8, 4)
+-    IDREG_FIELD(ID_ISAR3_EL1, SIMD, 4, 4)
+-    IDREG_FIELD(ID_ISAR3_EL1, Saturate, 0, 4)
++    IDREG_FIELD_ENUM(ID_ISAR3_EL1, T32EE, 28, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR3_EL1, TrueNOP, 24, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR3_EL1, T32Copy, 20, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR3_EL1, TabBranch, 16, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR3_EL1, SynchPrim, 12, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR3_EL1, SVC, 8, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR3_EL1, SIMD, 4, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1),
++                 IDREG_ARCH_VALUE_RANGE(3, 3)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR3_EL1, Saturate, 0, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
+ IDREG_END(ID_ISAR3_EL1)
+ 
+ IDREG_START(ID_ISAR4_EL1)
+-    IDREG_FIELD(ID_ISAR4_EL1, SWP_frac, 28, 4)
+-    IDREG_FIELD(ID_ISAR4_EL1, PSR_M, 24, 4)
+-    IDREG_FIELD(ID_ISAR4_EL1, SynchPrim_frac, 20, 4)
+-    IDREG_FIELD(ID_ISAR4_EL1, Barrier, 16, 4)
+-    IDREG_FIELD(ID_ISAR4_EL1, SMC, 12, 4)
+-    IDREG_FIELD(ID_ISAR4_EL1, Writeback, 8, 4)
+-    IDREG_FIELD(ID_ISAR4_EL1, WithShifts, 4, 4)
+-    IDREG_FIELD(ID_ISAR4_EL1, Unpriv, 0, 4)
++    IDREG_FIELD_ENUM(ID_ISAR4_EL1, SWP_frac, 28, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR4_EL1, PSR_M, 24, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR4_EL1, SynchPrim_frac, 20, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 0),
++                 IDREG_ARCH_VALUE_RANGE(3, 3)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR4_EL1, Barrier, 16, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR4_EL1, SMC, 12, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR4_EL1, Writeback, 8, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR4_EL1, WithShifts, 4, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1),
++                 IDREG_ARCH_VALUE_RANGE(3, 4)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR4_EL1, Unpriv, 0, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
+ IDREG_END(ID_ISAR4_EL1)
+ 
+ IDREG_START(ID_ISAR5_EL1)
+-    IDREG_FIELD(ID_ISAR5_EL1, VCMA, 28, 4)
+-    IDREG_FIELD(ID_ISAR5_EL1, RDM, 24, 4)
+-    IDREG_FIELD(ID_ISAR5_EL1, CRC32, 16, 4)
+-    IDREG_FIELD(ID_ISAR5_EL1, SHA2, 12, 4)
+-    IDREG_FIELD(ID_ISAR5_EL1, SHA1, 8, 4)
+-    IDREG_FIELD(ID_ISAR5_EL1, AES, 4, 4)
+-    IDREG_FIELD(ID_ISAR5_EL1, SEVL, 0, 4)
++    IDREG_FIELD_ENUM(ID_ISAR5_EL1, VCMA, 28, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR5_EL1, RDM, 24, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR5_EL1, CRC32, 16, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR5_EL1, SHA2, 12, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR5_EL1, SHA1, 8, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR5_EL1, AES, 4, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR5_EL1, SEVL, 0, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
+ IDREG_END(ID_ISAR5_EL1)
+ 
+ IDREG_START(ID_ISAR6_EL1)
+-    IDREG_FIELD(ID_ISAR6_EL1, CLRBHB, 28, 4)
+-    IDREG_FIELD(ID_ISAR6_EL1, I8MM, 24, 4)
+-    IDREG_FIELD(ID_ISAR6_EL1, BF16, 20, 4)
+-    IDREG_FIELD(ID_ISAR6_EL1, SPECRES, 16, 4)
+-    IDREG_FIELD(ID_ISAR6_EL1, SB, 12, 4)
+-    IDREG_FIELD(ID_ISAR6_EL1, FHM, 8, 4)
+-    IDREG_FIELD(ID_ISAR6_EL1, DP, 4, 4)
+-    IDREG_FIELD(ID_ISAR6_EL1, JSCVT, 0, 4)
++    IDREG_FIELD_ENUM(ID_ISAR6_EL1, CLRBHB, 28, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR6_EL1, I8MM, 24, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR6_EL1, BF16, 20, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR6_EL1, SPECRES, 16, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR6_EL1, SB, 12, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR6_EL1, FHM, 8, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR6_EL1, DP, 4, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_ISAR6_EL1, JSCVT, 0, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
+ IDREG_END(ID_ISAR6_EL1)
+ 
+ IDREG_START(ID_MMFR0_EL1)
+-    IDREG_FIELD(ID_MMFR0_EL1, InnerShr, 28, 4)
+-    IDREG_FIELD(ID_MMFR0_EL1, FCSE, 24, 4)
+-    IDREG_FIELD(ID_MMFR0_EL1, AuxReg, 20, 4)
+-    IDREG_FIELD(ID_MMFR0_EL1, TCM, 16, 4)
+-    IDREG_FIELD(ID_MMFR0_EL1, ShareLvl, 12, 4)
+-    IDREG_FIELD(ID_MMFR0_EL1, OuterShr, 8, 4)
+-    IDREG_FIELD(ID_MMFR0_EL1, PMSA, 4, 4)
+-    IDREG_FIELD(ID_MMFR0_EL1, VMSA, 0, 4)
++    IDREG_FIELD_ENUM(ID_MMFR0_EL1, InnerShr, 28, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1),
++                 IDREG_ARCH_VALUE_RANGE(15, 15)
++    )
++    IDREG_FIELD_ENUM(ID_MMFR0_EL1, FCSE, 24, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_MMFR0_EL1, AuxReg, 20, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_MMFR0_EL1, TCM, 16, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 3)
++    )
++    IDREG_FIELD_ENUM(ID_MMFR0_EL1, ShareLvl, 12, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_MMFR0_EL1, OuterShr, 8, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1),
++                 IDREG_ARCH_VALUE_RANGE(15, 15)
++    )
++    IDREG_FIELD_ENUM(ID_MMFR0_EL1, PMSA, 4, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 3)
++    )
++    IDREG_FIELD_ENUM(ID_MMFR0_EL1, VMSA, 0, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 5)
++    )
+ IDREG_END(ID_MMFR0_EL1)
+ 
+ IDREG_START(ID_MMFR1_EL1)
+-    IDREG_FIELD(ID_MMFR1_EL1, BPred, 28, 4)
+-    IDREG_FIELD(ID_MMFR1_EL1, L1TstCln, 24, 4)
+-    IDREG_FIELD(ID_MMFR1_EL1, L1Uni, 20, 4)
+-    IDREG_FIELD(ID_MMFR1_EL1, L1Hvd, 16, 4)
+-    IDREG_FIELD(ID_MMFR1_EL1, L1UniSW, 12, 4)
+-    IDREG_FIELD(ID_MMFR1_EL1, L1HvdSW, 8, 4)
+-    IDREG_FIELD(ID_MMFR1_EL1, L1UniVA, 4, 4)
+-    IDREG_FIELD(ID_MMFR1_EL1, L1HvdVA, 0, 4)
++    IDREG_FIELD_ENUM(ID_MMFR1_EL1, BPred, 28, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 4)
++    )
++    IDREG_FIELD_ENUM(ID_MMFR1_EL1, L1TstCln, 24, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_MMFR1_EL1, L1Uni, 20, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_MMFR1_EL1, L1Hvd, 16, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 3)
++    )
++    IDREG_FIELD_ENUM(ID_MMFR1_EL1, L1UniSW, 12, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 3)
++    )
++    IDREG_FIELD_ENUM(ID_MMFR1_EL1, L1HvdSW, 8, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 3)
++    )
++    IDREG_FIELD_ENUM(ID_MMFR1_EL1, L1UniVA, 4, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_MMFR1_EL1, L1HvdVA, 0, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
+ IDREG_END(ID_MMFR1_EL1)
+ 
+ IDREG_START(ID_MMFR2_EL1)
+-    IDREG_FIELD(ID_MMFR2_EL1, HWAccFlg, 28, 4)
+-    IDREG_FIELD(ID_MMFR2_EL1, WFIStall, 24, 4)
+-    IDREG_FIELD(ID_MMFR2_EL1, MemBarr, 20, 4)
+-    IDREG_FIELD(ID_MMFR2_EL1, UniTLB, 16, 4)
++    IDREG_FIELD_ENUM(ID_MMFR2_EL1, HWAccFlg, 28, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_MMFR2_EL1, WFIStall, 24, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_MMFR2_EL1, MemBarr, 20, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_MMFR2_EL1, UniTLB, 16, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 6)
++    )
+     IDREG_FIELD(ID_MMFR2_EL1, HvdTLB, 12, 4)
+-    IDREG_FIELD(ID_MMFR2_EL1, L1HvdRng, 8, 4)
+-    IDREG_FIELD(ID_MMFR2_EL1, L1HvdBG, 4, 4)
+-    IDREG_FIELD(ID_MMFR2_EL1, L1HvdFG, 0, 4)
++    IDREG_FIELD_ENUM(ID_MMFR2_EL1, L1HvdRng, 8, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_MMFR2_EL1, L1HvdBG, 4, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_MMFR2_EL1, L1HvdFG, 0, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
+ IDREG_END(ID_MMFR2_EL1)
+ 
+ IDREG_START(ID_MMFR3_EL1)
+-    IDREG_FIELD(ID_MMFR3_EL1, Supersec, 28, 4)
+-    IDREG_FIELD(ID_MMFR3_EL1, CMemSz, 24, 4)
+-    IDREG_FIELD(ID_MMFR3_EL1, CohWalk, 20, 4)
+-    IDREG_FIELD(ID_MMFR3_EL1, PAN, 16, 4)
+-    IDREG_FIELD(ID_MMFR3_EL1, MaintBcst, 12, 4)
+-    IDREG_FIELD(ID_MMFR3_EL1, BPMaint, 8, 4)
+-    IDREG_FIELD(ID_MMFR3_EL1, CMaintSW, 4, 4)
+-    IDREG_FIELD(ID_MMFR3_EL1, CMaintVA, 0, 4)
++    IDREG_FIELD_ENUM(ID_MMFR3_EL1, Supersec, 28, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 0),
++                 IDREG_ARCH_VALUE_RANGE(15, 15)
++    )
++    IDREG_FIELD_ENUM(ID_MMFR3_EL1, CMemSz, 24, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_MMFR3_EL1, CohWalk, 20, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_MMFR3_EL1, PAN, 16, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_MMFR3_EL1, MaintBcst, 12, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_MMFR3_EL1, BPMaint, 8, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_MMFR3_EL1, CMaintSW, 4, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_MMFR3_EL1, CMaintVA, 0, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
+ IDREG_END(ID_MMFR3_EL1)
+ 
+ IDREG_START(ID_MMFR4_EL1)
+-    IDREG_FIELD(ID_MMFR4_EL1, EVT, 28, 4)
+-    IDREG_FIELD(ID_MMFR4_EL1, CCIDX, 24, 4)
+-    IDREG_FIELD(ID_MMFR4_EL1, LSM, 20, 4)
+-    IDREG_FIELD(ID_MMFR4_EL1, HPDS, 16, 4)
+-    IDREG_FIELD(ID_MMFR4_EL1, CnP, 12, 4)
+-    IDREG_FIELD(ID_MMFR4_EL1, XNX, 8, 4)
+-    IDREG_FIELD(ID_MMFR4_EL1, AC2, 4, 4)
+-    IDREG_FIELD(ID_MMFR4_EL1, SpecSEI, 0, 4)
++    IDREG_FIELD_ENUM(ID_MMFR4_EL1, EVT, 28, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_MMFR4_EL1, CCIDX, 24, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_MMFR4_EL1, LSM, 20, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_MMFR4_EL1, HPDS, 16, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_MMFR4_EL1, CnP, 12, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_MMFR4_EL1, XNX, 8, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_MMFR4_EL1, AC2, 4, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_MMFR4_EL1, SpecSEI, 0, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
+ IDREG_END(ID_MMFR4_EL1)
+ 
+ IDREG_START(ID_MMFR5_EL1)
+-    IDREG_FIELD(ID_MMFR5_EL1, nTLBPA, 4, 4)
+-    IDREG_FIELD(ID_MMFR5_EL1, ETS, 0, 4)
++    IDREG_FIELD_ENUM(ID_MMFR5_EL1, nTLBPA, 4, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_MMFR5_EL1, ETS, 0, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 3)
++    )
+ IDREG_END(ID_MMFR5_EL1)
+ 
+ IDREG_START(ID_PFR0_EL1)
+-    IDREG_FIELD(ID_PFR0_EL1, RAS, 28, 4)
+-    IDREG_FIELD(ID_PFR0_EL1, DIT, 24, 4)
+-    IDREG_FIELD(ID_PFR0_EL1, AMU, 20, 4)
+-    IDREG_FIELD(ID_PFR0_EL1, CSV2, 16, 4)
+-    IDREG_FIELD(ID_PFR0_EL1, State3, 12, 4)
+-    IDREG_FIELD(ID_PFR0_EL1, State2, 8, 4)
+-    IDREG_FIELD(ID_PFR0_EL1, State1, 4, 4)
+-    IDREG_FIELD(ID_PFR0_EL1, State0, 0, 4)
++    IDREG_FIELD_ENUM(ID_PFR0_EL1, RAS, 28, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 3)
++    )
++    IDREG_FIELD_ENUM(ID_PFR0_EL1, DIT, 24, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_PFR0_EL1, AMU, 20, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_PFR0_EL1, CSV2, 16, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_PFR0_EL1, State3, 12, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_PFR0_EL1, State2, 8, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_PFR0_EL1, State1, 4, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1),
++                 IDREG_ARCH_VALUE_RANGE(3, 3)
++    )
++    IDREG_FIELD_ENUM(ID_PFR0_EL1, State0, 0, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
+ IDREG_END(ID_PFR0_EL1)
+ 
+ IDREG_START(ID_PFR1_EL1)
+-    IDREG_FIELD(ID_PFR1_EL1, GIC, 28, 4)
+-    IDREG_FIELD(ID_PFR1_EL1, Virt_frac, 24, 4)
+-    IDREG_FIELD(ID_PFR1_EL1, Sec_frac, 20, 4)
+-    IDREG_FIELD(ID_PFR1_EL1, GenTimer, 16, 4)
+-    IDREG_FIELD(ID_PFR1_EL1, Virtualization, 12, 4)
+-    IDREG_FIELD(ID_PFR1_EL1, MProgMod, 8, 4)
+-    IDREG_FIELD(ID_PFR1_EL1, Security, 4, 4)
+-    IDREG_FIELD(ID_PFR1_EL1, ProgMod, 0, 4)
++    IDREG_FIELD_ENUM(ID_PFR1_EL1, GIC, 28, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1),
++                 IDREG_ARCH_VALUE_RANGE(3, 3)
++    )
++    IDREG_FIELD_ENUM(ID_PFR1_EL1, Virt_frac, 24, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_PFR1_EL1, Sec_frac, 20, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_PFR1_EL1, GenTimer, 16, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_PFR1_EL1, Virtualization, 12, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_PFR1_EL1, MProgMod, 8, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 0),
++                 IDREG_ARCH_VALUE_RANGE(2, 2)
++    )
++    IDREG_FIELD_ENUM(ID_PFR1_EL1, Security, 4, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(ID_PFR1_EL1, ProgMod, 0, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
+ IDREG_END(ID_PFR1_EL1)
+ 
+ IDREG_START(ID_PFR2_EL1)
+-    IDREG_FIELD(ID_PFR2_EL1, RAS_frac, 8, 4)
+-    IDREG_FIELD(ID_PFR2_EL1, SSBS, 4, 4)
+-    IDREG_FIELD(ID_PFR2_EL1, CSV3, 0, 4)
++    IDREG_FIELD_ENUM(ID_PFR2_EL1, RAS_frac, 8, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_PFR2_EL1, SSBS, 4, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(ID_PFR2_EL1, CSV3, 0, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
+ IDREG_END(ID_PFR2_EL1)
+ 
+ IDREG_START(MIDR_EL1)
+-    IDREG_FIELD(MIDR_EL1, Implementer, 24, 8)
++    IDREG_FIELD_ENUM(MIDR_EL1, Implementer, 24, 8,
++                 IDREG_ARCH_VALUE_RANGE(0, 0),
++                 IDREG_ARCH_VALUE_RANGE(65, 68),
++                 IDREG_ARCH_VALUE_RANGE(70, 70),
++                 IDREG_ARCH_VALUE_RANGE(73, 73),
++                 IDREG_ARCH_VALUE_RANGE(77, 78),
++                 IDREG_ARCH_VALUE_RANGE(80, 81),
++                 IDREG_ARCH_VALUE_RANGE(86, 86),
++                 IDREG_ARCH_VALUE_RANGE(105, 105),
++                 IDREG_ARCH_VALUE_RANGE(192, 192)
++    )
+     IDREG_FIELD(MIDR_EL1, Variant, 20, 4)
+-    IDREG_FIELD(MIDR_EL1, Architecture, 16, 4)
++    IDREG_FIELD_ENUM(MIDR_EL1, Architecture, 16, 4,
++                 IDREG_ARCH_VALUE_RANGE(1, 7),
++                 IDREG_ARCH_VALUE_RANGE(15, 15)
++    )
+     IDREG_FIELD(MIDR_EL1, PartNum, 4, 12)
+     IDREG_FIELD(MIDR_EL1, Revision, 0, 4)
+ IDREG_END(MIDR_EL1)
+ 
+ IDREG_START(MPIDR_EL1)
+     IDREG_FIELD(MPIDR_EL1, Aff3, 32, 8)
+-    IDREG_FIELD(MPIDR_EL1, U, 30, 1)
+-    IDREG_FIELD(MPIDR_EL1, MT, 24, 1)
++    IDREG_FIELD_ENUM(MPIDR_EL1, U, 30, 1,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(MPIDR_EL1, MT, 24, 1,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
+     IDREG_FIELD(MPIDR_EL1, Aff2, 16, 8)
+     IDREG_FIELD(MPIDR_EL1, Aff1, 8, 8)
+     IDREG_FIELD(MPIDR_EL1, Aff0, 0, 8)
+ IDREG_END(MPIDR_EL1)
+ 
+ IDREG_START(MVFR0_EL1)
+-    IDREG_FIELD(MVFR0_EL1, FPRound, 28, 4)
+-    IDREG_FIELD(MVFR0_EL1, FPShVec, 24, 4)
+-    IDREG_FIELD(MVFR0_EL1, FPSqrt, 20, 4)
+-    IDREG_FIELD(MVFR0_EL1, FPDivide, 16, 4)
+-    IDREG_FIELD(MVFR0_EL1, FPTrap, 12, 4)
+-    IDREG_FIELD(MVFR0_EL1, FPDP, 8, 4)
+-    IDREG_FIELD(MVFR0_EL1, FPSP, 4, 4)
+-    IDREG_FIELD(MVFR0_EL1, SIMDReg, 0, 4)
++    IDREG_FIELD_ENUM(MVFR0_EL1, FPRound, 28, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(MVFR0_EL1, FPShVec, 24, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(MVFR0_EL1, FPSqrt, 20, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(MVFR0_EL1, FPDivide, 16, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(MVFR0_EL1, FPTrap, 12, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(MVFR0_EL1, FPDP, 8, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(MVFR0_EL1, FPSP, 4, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(MVFR0_EL1, SIMDReg, 0, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
+ IDREG_END(MVFR0_EL1)
+ 
+ IDREG_START(MVFR1_EL1)
+-    IDREG_FIELD(MVFR1_EL1, SIMDFMAC, 28, 4)
+-    IDREG_FIELD(MVFR1_EL1, FPHP, 24, 4)
+-    IDREG_FIELD(MVFR1_EL1, SIMDHP, 20, 4)
+-    IDREG_FIELD(MVFR1_EL1, SIMDSP, 16, 4)
+-    IDREG_FIELD(MVFR1_EL1, SIMDInt, 12, 4)
+-    IDREG_FIELD(MVFR1_EL1, SIMDLS, 8, 4)
+-    IDREG_FIELD(MVFR1_EL1, FPDNaN, 4, 4)
+-    IDREG_FIELD(MVFR1_EL1, FPFtZ, 0, 4)
++    IDREG_FIELD_ENUM(MVFR1_EL1, SIMDFMAC, 28, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(MVFR1_EL1, FPHP, 24, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 3)
++    )
++    IDREG_FIELD_ENUM(MVFR1_EL1, SIMDHP, 20, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 2)
++    )
++    IDREG_FIELD_ENUM(MVFR1_EL1, SIMDSP, 16, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(MVFR1_EL1, SIMDInt, 12, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(MVFR1_EL1, SIMDLS, 8, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(MVFR1_EL1, FPDNaN, 4, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(MVFR1_EL1, FPFtZ, 0, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
+ IDREG_END(MVFR1_EL1)
+ 
+ IDREG_START(MVFR2_EL1)
+-    IDREG_FIELD(MVFR2_EL1, FPMisc, 4, 4)
+-    IDREG_FIELD(MVFR2_EL1, SIMDMisc, 0, 4)
++    IDREG_FIELD_ENUM(MVFR2_EL1, FPMisc, 4, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 4)
++    )
++    IDREG_FIELD_ENUM(MVFR2_EL1, SIMDMisc, 0, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 3)
++    )
+ IDREG_END(MVFR2_EL1)
+ 
+ IDREG_START(REVIDR_EL1)
+ IDREG_END(REVIDR_EL1)
+ 
+ IDREG_START(SMIDR_EL1)
+-    IDREG_FIELD(SMIDR_EL1, NSMC, 56, 4)
+-    IDREG_FIELD(SMIDR_EL1, HIP, 52, 4)
++    IDREG_FIELD_ENUM(SMIDR_EL1, NSMC, 56, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 15)
++    )
++    IDREG_FIELD_ENUM(SMIDR_EL1, HIP, 52, 4,
++                 IDREG_ARCH_VALUE_RANGE(0, 15)
++    )
+     IDREG_FIELD(SMIDR_EL1, Affinity2, 32, 20)
+-    IDREG_FIELD(SMIDR_EL1, Implementer, 24, 8)
++    IDREG_FIELD_ENUM(SMIDR_EL1, Implementer, 24, 8,
++                 IDREG_ARCH_VALUE_RANGE(0, 0),
++                 IDREG_ARCH_VALUE_RANGE(65, 68),
++                 IDREG_ARCH_VALUE_RANGE(70, 70),
++                 IDREG_ARCH_VALUE_RANGE(73, 73),
++                 IDREG_ARCH_VALUE_RANGE(77, 78),
++                 IDREG_ARCH_VALUE_RANGE(80, 81),
++                 IDREG_ARCH_VALUE_RANGE(86, 86),
++                 IDREG_ARCH_VALUE_RANGE(105, 105),
++                 IDREG_ARCH_VALUE_RANGE(192, 192)
++    )
+     IDREG_FIELD(SMIDR_EL1, Revision, 16, 8)
+-    IDREG_FIELD(SMIDR_EL1, SMPS, 15, 1)
+-    IDREG_FIELD(SMIDR_EL1, SH, 13, 2)
++    IDREG_FIELD_ENUM(SMIDR_EL1, SMPS, 15, 1,
++                 IDREG_ARCH_VALUE_RANGE(0, 1)
++    )
++    IDREG_FIELD_ENUM(SMIDR_EL1, SH, 13, 2,
++                 IDREG_ARCH_VALUE_RANGE(0, 3)
++    )
+     IDREG_FIELD(SMIDR_EL1, Affinity, 0, 12)
+ IDREG_END(SMIDR_EL1)
+ 
+diff --git a/scripts/update-aarch64-cpu-sysreg-properties.py b/scripts/update-aarch64-cpu-sysreg-properties.py
+index 436e36ef58..b4b548a6e2 100644
+--- a/scripts/update-aarch64-cpu-sysreg-properties.py
++++ b/scripts/update-aarch64-cpu-sysreg-properties.py
+@@ -9,7 +9,10 @@
+ #
+ # IDREG_START(REG)
+ #    IDREG_FIELD(REG, FIELD, SHIFT, LENGTH)
+-# ...
++#    or for fields with enum / ValueRange constraints
++#    IDREG_FIELD_ENUM(REG, FIELD, SHIFT, LENGTH,
++#                     IDREG_ARCH_VALUE_RANGE(LO, HI), ...)
++#    ../..
+ # IDREG_END(REG)
+ #
+ # Copyright (C) 2026 Red Hat, Inc.
+@@ -95,6 +98,102 @@ def collect_fields(fieldset, bit_offset=0):
+ 
+     return fields
+ 
++# Helper to unwrap integer values from strings and interpret
++# the value as a binary or a decimal. example: "'0011'"
++def parse_value(val_obj):
++    if isinstance(val_obj, dict):
++        val_obj = val_obj.get("value")
 +
- # arm-powerctl.c
- arm_powerctl_set_cpu_on(uint64_t mp_aff, unsigned target_el, const char *mode, uint64_t entry, uint64_t context_id) "cpu %" PRIu64 " (EL %u, %s) @ 0x%" PRIx64 " with R0 = 0x%" PRIx64
- arm_powerctl_set_cpu_on_and_reset(uint64_t mp_aff) "cpu %" PRIu64
++    if val_obj is None:
++        return None
++
++    # remove '
++    clean_str = str(val_obj).strip().replace("'", "")
++    try:
++        # try binary extraction
++        return int(clean_str, 2)
++    except ValueError:
++        try:
++            # fall back to decimal extraction
++            return int(clean_str, 0)
++        except ValueError:
++            return None
++
++def process_value_container(node, enums):
++    if not isinstance(node, dict):
++        return
++
++    entry_type = node.get("_type", "")
++
++    if entry_type == "Values.ValueRange":
++        s = parse_value(node.get("start"))
++        e = parse_value(node.get("end"))
++        if s is not None and e is not None:
++            enums.append({'lo': s, 'hi': e})
++        return
++
++    # Leaf single value (Values.Value) → singleton range
++    int_val = parse_value(node)
++    if int_val is not None:
++        enums.append({'lo': int_val, 'hi': int_val})
++        return
++
++    # Non leaf elements (ImplementationDefined, ConditionalValue, etc.)
++    for key in ["constraints", "values", "value", "then", "else", "items"]:
++        sub = node.get(key)
++        if isinstance(sub, list):
++            # list of values
++            for item in sub:
++                process_value_container(item, enums)
++        elif isinstance(sub, dict):
++            process_value_container(sub, enums)
++
++def extract_field_enums(field):
++    enums = []
++    if not isinstance(field, dict):
++        return enums
++
++    if "value" in field and isinstance(field["value"], dict):
++        process_value_container(field["value"], enums)
++    elif "values" in field:
++        process_value_container(field["values"], enums)
++
++    # Deduplicate identical (lo, hi) pairs while preserving order.
++    already_collected = set()
++    unique_enums = []
++    for item in enums:
++        key = (item['lo'], item['hi'])
++        if key not in already_collected:
++            already_collected.add(key)
++            unique_enums.append(item)
++
++    return unique_enums
++
++def merge_enum_ranges(ranges):
++    if not ranges:
++        return []
++    ordered = sorted(ranges, key=lambda r: (r['lo'], r['hi']))
++    merged = [{'lo': ordered[0]['lo'], 'hi': ordered[0]['hi']}]
++    for item in ordered[1:]:
++        cur = merged[-1]
++        if item['lo'] <= cur['hi'] + 1:
++            cur['hi'] = max(cur['hi'], item['hi'])
++        else:
++            merged.append({'lo': item['lo'], 'hi': item['hi']})
++    return merged
++
++def format_field_enum(reg_name, field_name, lsb, width, ranges):
++    """IDREG_FIELD_ENUM(..., IDREG_ARCH_VALUE_RANGE(...), ...)."""
++    lines = [
++        f"    IDREG_FIELD_ENUM({reg_name}, {field_name}, {lsb}, {width},\n"
++    ]
++    for i, item in enumerate(ranges):
++        lo, hi = item['lo'], item['hi']
++        comma = "," if i + 1 < len(ranges) else ""
++        lines.append(f"                 IDREG_ARCH_VALUE_RANGE({lo}, {hi}){comma}\n")
++    lines.append("    )\n")
++    return "".join(lines)
++
+ def generate_sysreg_properties_from_registers_json(idregs, raw_json_path):
+     with open(raw_json_path, 'r') as f:
+         register_data = json.load(f)
+@@ -128,16 +227,28 @@ def generate_sysreg_properties_from_registers_json(idregs, raw_json_path):
+                     # up a single one with the largest msb (known one is CCSIDR
+                     # which is currently skipped)
+                     if name not in unique_fields or msb > unique_fields[name]['msb']:
+-                       unique_fields[name] = {'lsb': lsb, 'msb': msb, 'width': width}
++                        # extract enum values if any
++                        enums = extract_field_enums(val)
++                        unique_fields[name] = \
++                            {'lsb': lsb, 'msb': msb, 'width': width, 'enums': enums}
+ 
+         # Sort by decreasing lsbs
+         sorted_fields = sorted(unique_fields.items(),
+                                key=lambda x: x[1]['lsb'], reverse=True)
+ 
+         for name, bits in sorted_fields:
+-            line = (f"    IDREG_FIELD({reg_name}, "
+-                    f"{name}, {bits['lsb']}, {bits['width']})\n")
+-            final_output += line
++            enums_list = bits.get('enums', [])
++
++            if enums_list:
++                final_output += format_field_enum(
++                    reg_name, name, bits['lsb'], bits['width'],
++                    merge_enum_ranges(enums_list))
++            else:
++                final_output += (
++                    f"    IDREG_FIELD({reg_name}, "
++                    f"{name}, {bits['lsb']}, {bits['width']})\n"
++                )
++
+         final_output += f"IDREG_END({reg_name})\n"
+         final_output += "\n"
+ 
+@@ -147,7 +258,9 @@ def generate_sysreg_properties_from_registers_json(idregs, raw_json_path):
+         f.write("/* SPDX-License-Identifier: GPL-2.0-or-later */\n\n")
+         f.write("/* IDREG_START(REG) */\n")
+         f.write("/*     IDREG_FIELD(REG, FIELD, SHIFT, LENGTH) */\n")
+-        f.write("/* ... */\n")
++        f.write("/*     or for fields with enum / ValueRange constraints */\n")
++        f.write("/*     IDREG_FIELD_ENUM(REG, FIELD, SHIFT, LENGTH, */\n")
++        f.write("/*                      IDREG_ARCH_VALUE_RANGE(LO, HI), ...) */\n")
+         f.write("/* IDREG_END(REG) */\n\n")
+         f.write(final_output)
+ 
 -- 
 2.56.1
 
