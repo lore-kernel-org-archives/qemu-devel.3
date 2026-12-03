@@ -1,77 +1,99 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E20E606A32C
-	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 14:11:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00903606A322
+	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 14:19:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=WsL+hIiZ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JE9j7f+K
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZ7QO-0007Pf-Cp; Thu, 03 Dec 2026 09:04:42 -0500
+	id 1xZ7eY-0003Uu-GM; Thu, 03 Dec 2026 09:19:18 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <w-yf22@mails.tsinghua.edu.cn>)
- id 1xZ7PC-0007DO-SL; Thu, 03 Dec 2026 09:03:30 -0500
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net ([162.243.164.118])
- by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <w-yf22@mails.tsinghua.edu.cn>)
- id 1xZ7P9-0000mF-PX; Thu, 03 Dec 2026 09:03:26 -0500
+ (Exim 4.90_1) (envelope-from <dherechaitanya@gmail.com>)
+ id 1xYyFD-0003P0-T5
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 23:16:33 -0500
+Received: from mail-pl1-x633.google.com ([2607:f8b0:4864:20::633])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <dherechaitanya@gmail.com>)
+ id 1xYyFB-0003Ag-VD
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 23:16:31 -0500
+Received: by mail-pl1-x633.google.com with SMTP id
+ d9443c01a7336-2f04bea9a93so122122015ad.3
+ for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 20:16:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
- Date:Message-ID:In-Reply-To:References:MIME-Version:
- Content-Transfer-Encoding; bh=N5VyuwywxYeQt1TFqrmH7Sf1fwm3CODr3N
- eZApedmlI=; b=WsL+hIiZLMtZGZGghTupYzLkqROK/O8y7+29dm1IAp56EBIzDC
- JiCW0j6yyApL1v/ifHqNVWxTxg10uk1vYVEAIWnOQt3+uIuDew9rCNWH5+4SrIMN
- 9UcAd80rCMfcxwfUEjSTL2S0/L06mlBYV7Nim/kvVHKH5O3KJA6veAeGI=
-Received: from ubuntu (unknown [101.5.155.157])
- by web3 (Coremail) with SMTP id ygQGZQA3242SdhFrYrvpAA--.57140S7;
- Thu, 03 Dec 2026 22:03:17 +0800 (CST)
-From: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
-To: qemu-devel@nongnu.org
-Cc: bin.meng@processmission.com, tangtao1634@phytium.com.cn,
- Chao Liu <chao.liu@processmission.com>,
- Alistair Francis <alistair@alistair23.me>, Kevin Wolf <kwolf@redhat.com>,
- Hanna Reitz <hreitz@redhat.com>, qemu-block@nongnu.org
-Subject: [PATCH v3 05/22] hw/block/m25p80: add the XTX XT25F128 SPI NOR flash
-Date: Thu,  3 Dec 2026 22:02:39 +0800
-Message-ID: <c6977de8d4296ac821825102968b225f69638b02.1796304943.git.w-yf22@mails.tsinghua.edu.cn>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1796304943.git.w-yf22@mails.tsinghua.edu.cn>
-References: <cover.1796304943.git.w-yf22@mails.tsinghua.edu.cn>
+ d=gmail.com; s=20260707; t=1796271388; x=1796876188; darn=nongnu.org;
+ h=cc:to:message-id:content-transfer-encoding:content-type
+ :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=yKZj0mt95IVUKrRGG27l0B0jIL2i9WBOgEKuDjSkGGQ=;
+ b=JE9j7f+Kpt+5/rqY4PWZxiZdnsQpIG/GOLJVWqXqxXS6cH6PQvbbTxAX3AdMQZv1D4
+ 5/4nDYxn/Oie5RAch1FzlPX1VQHxhZvxXELr/JbojHvQPNE50hHaBbenMOl10WZLxRAT
+ v/apdakut0WxCn2s8kCU655Fwzt53tWQ/ToqKZlBkMk6P2rFkljjUZiuNkeOAWK5mH6N
+ JkqGi29yRORUDCi2bdoKgYGpnfpsjiNSFx6XOBWFT7GRctFD8wZwP171DArJ0uLi5sKd
+ U6ypL93tQF9jTsuZdw8moQePWuce91/NSZpsKXngq37o6pER0In5f3mT2H4eYnGxJmOT
+ RXvA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796271388; x=1796876188;
+ h=cc:to:message-id:content-transfer-encoding:content-type
+ :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+ :cc:subject:date:message-id:reply-to:content-type;
+ bh=yKZj0mt95IVUKrRGG27l0B0jIL2i9WBOgEKuDjSkGGQ=;
+ b=KIkCwSYpWhAHVG9vNliT1ALoZvdVV5HjPjzrf923m2Jn12zR0nau2FQzt0LnFNgyX0
+ PdVQDbHkYZbuDC1X1sdWPMO87uqEFVkAcr9XwO3gM0Vbe6FJQ3gvlXpRDOA26hJ9vLJT
+ Hexzr7l/SIXi9DPT7C71nrBKJVXaIrDj2AaYvxrbfpklXwaMxyUM/1Wgq+JD1pL7Sq2F
+ m97jQ/p8n7y65c1nuFLr+3AuFSijBVY1G6xLDEI3ZNkZPELGOBNC0N8BRXy+Q8WQvAaJ
+ uiiFrDpwj81nx1hv1+pgUAtnrGAuifdlQvOgms5Q3MMjM4uLCyCgMRYyRNJbZBD7tFhL
+ B4yw==
+X-Gm-Message-State: APuU4Z9cc8NjoGPrO/bSbwRI7McdRVlxREYpgCc5rmHz3vMoJOyQEylB
+ JIJZFQda/xbw4UksTiU8g6PVCUK/XE+fo0YwXIBuGd+r7KJAcEOC1bUG
+X-Gm-Gg: AZFdTZexIy/HdOqVfp2PnJpUtCtYpLSH3HeVirNxV5S3CZ1R6x9PV4M9NLVWu+sFGPU
+ Y87ZAtr/N0/7RIJFYLjGjMZbH8/xI+U/teIpsvFIcJqIQd66YwKy/7GF5ThQhXjDUWTCBR6WFYk
+ 1KR3wzAy2RdVxq+DCiTvdC0qkCsyT/Jsyr95VRoyQjPmNQeok+pUzUMx5nO+32GZyu1gCiJoj3L
+ sv+8TLQZtpDGleBdZZWtLkfb/T8zDIS6QdqFnKvNCO6GZHyvcNS1R4/asxBG4mVlM6FvOgHNP26
+ rO8mXAJRy824dzbpNgi+KAT7QzNZ4VpanpP939We6/pvvqhmw4/pak25lsTSQ2WskrJB5HTLMa/
+ GLKO/36bihifLxNiuQtFDtKj2FMcNl+W/emiy2FooTDAntr5xzf+hXnFa4KA8uwQjcsHut4FoZy
+ ZkRMk85NQrL+qN/ISNrGSM54DetkOBXlBOO8E/9QHW4XsUjGxB0z9HX1gfwTekun9w6AcW9m9XW
+ J0RG7CjMA051u+xn632L+4SpmJAOxgXtxf5ScpPBz6tpvOyJjEyyYpMNPnp79j9cpJj2lV7+tur
+ UITnTKAi1wSlXEgBNbDaGkS+pQtiSpaMNX/VUVTIQwRJ46k+x2G+rni2BKkgtFK7WQoQ
+X-Received: by 2002:a17:902:e788:b0:2f0:6a92:721d with SMTP id
+ d9443c01a7336-2f06a9273d7mr396474585ad.36.1796271388337; 
+ Wed, 02 Dec 2026 20:16:28 -0800 (PST)
+Received: from [127.0.1.1] ([2402:e280:3e29:628:70c7:ab63:5fe6:92a3])
+ by smtp.gmail.com with ESMTPSA id
+ d9443c01a7336-2f0bc695f31sm155102095ad.49.2026.12.02.20.16.25
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 02 Dec 2026 20:16:27 -0800 (PST)
+From: Chaitanya Dhere <dherechaitanya@gmail.com>
+Date: Thu, 03 Dec 2026 09:46:23 +0530
+Subject: [PATCH] hw/misc/i2c-echo: Fix quick smbus transfer
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: ygQGZQA3242SdhFrYrvpAA--.57140S7
-X-Coremail-Antispam: 1UD129KBjvJXoWxCryDZr4rAw1xXFy7Kw4Uurg_yoWrGF45pr
- 4DXan8Kr4FqF17Cw4fuayxZr1UZr9Fq3yxKw4Fqw1SgFW7Gwn8Zr1kCrW8KF97ur9ay3Wr
- CFs8WrsxWan5J37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDU0xBIdaVrnRJUUUmmb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
- 0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
- 8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28C
- jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWDJVCq3wA2z4x0Y4vE2Ix0cI
- 8IcVCY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E
- 87Iv6xkF7I0E14v26rxl6s0DM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20x
- vEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15McIj
- 6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lc7
- CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6ry5MxAIw28IcxkI7VAKI48JMxC20s026xCa
- FVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_Jr
- Wlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1I
- 6r4UMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWxJVW8Jr1lIxAIcVCF04k26cxKx2IYs7xG6r
- 1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1U
- YxBIdaVFxhVjvjDU0xZFpf9x07j8vtAUUUUU=
-X-CM-SenderInfo: fzn1wj2s6ptxtovo32xlqjx3vdohv3gofq/
-Received-SPF: pass client-ip=162.243.164.118;
- envelope-from=w-yf22@mails.tsinghua.edu.cn;
- helo=zg8tmtyylji0my4xnjqumte4.icoremail.net
-X-Spam_score_int: -26
-X-Spam_score: -2.7
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261203-fix-i2c-echo-bug-v1-1-32dde8137769@gmail.com>
+X-B4-Tracking: v=1; b=H4sIABbtEGsC/yWMzQpAUBBGX0WzNsXN/6vIwh2DsUD3IiXvbrD56
+ tR3zgWenbCHKrjA8SFellkhDgOgsZ0HRumUwUQmi3WwlxPFEDKNC9p9wKTMbZS2hbHEoNrqWD9
+ fsm5+9rudmLa3A/f9AKd46fd0AAAA
+X-Change-ID: 20261202-fix-i2c-echo-bug-497b05a82bce
+To: qemu-devel@nongnu.org
+Cc: =?utf-8?q?C=C3=A9dric_Le_Goater?= <clg@kaod.org>, 
+ Peter Maydell <peter.maydell@linaro.org>, 
+ Jamin Lin <jamin_lin@aspeedtech.com>, Kane Chen <kane_chen@aspeedtech.com>, 
+ qemu-arm@nongnu.org, Chaitanya Dhere <dherechaitanya@gmail.com>
+X-Mailer: b4 0.15.2
+Received-SPF: pass client-ip=2607:f8b0:4864:20::633;
+ envelope-from=dherechaitanya@gmail.com; helo=mail-pl1-x633.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
- RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Thu, 03 Dec 2026 09:19:14 -0500
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -82,142 +104,76 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chao Liu <chao.liu@processmission.com>
+Avoid initiating a echo transfer when I2C_FINISH
+is received with zero payload bytes. This is
+observed during an quick transfer leading to a
+interrupt mismatch.
 
-Add the 16 MiB XTX XT25F128 SPI NOR flash to m25p80 with JEDEC ID
-0b 40 18, 64 KiB sectors and 4 KiB erase. XTX parts handle the status
-registers, the quad enable bit and the read dummy cycles like Winbond
-parts.
+Fix the i2c-echo code to handle both the cases
+when payload is zero and otherwise. Add a check
+in functional test to validate the change.
 
-Signed-off-by: Chao Liu <chao.liu@processmission.com>
-Signed-off-by: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4457
+
+Signed-off-by: Chaitanya Dhere <dherechaitanya@gmail.com>
 ---
- hw/block/m25p80.c | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+ hw/misc/i2c-echo.c                                    | 10 +++++++---
+ tests/functional/arm/test_aspeed_ast2600_buildroot.py |  6 ++++++
+ 2 files changed, 13 insertions(+), 3 deletions(-)
 
-diff --git a/hw/block/m25p80.c b/hw/block/m25p80.c
-index 92e67fdc5e..b14375e834 100644
---- a/hw/block/m25p80.c
-+++ b/hw/block/m25p80.c
-@@ -356,6 +356,7 @@ static const FlashPartInfo known_devices[] = {
-     { INFO("w25q32dw",    0xef6016,      0,  64 << 10,  64, ER_4K) },
-     { INFO("w25q33pw",    0xef6016,      0,  64 << 10,  64, ER_4K | ER_32K),
-       .sfdp_read = m25p80_sfdp_w25q33pw },
-+    { INFO("xt25f128",    0x0b4018,      0,  64 << 10, 256, ER_4K) },
-     { INFO("w25x64",      0xef3017,      0,  64 << 10, 128, ER_4K) },
-     { INFO("w25q64",      0xef4017,      0,  64 << 10, 128, ER_4K) },
-     { INFO("w25q80",      0xef5014,      0,  64 << 10,  16, ER_4K) },
-@@ -468,6 +469,7 @@ typedef enum {
-     MAN_MACRONIX,
-     MAN_NUMONYX,
-     MAN_WINBOND,
-+    MAN_XTX,
-     MAN_SST,
-     MAN_ISSI,
-     MAN_GENERIC,
-@@ -545,6 +547,8 @@ static inline Manufacturer get_man(Flash *s)
-         return MAN_NUMONYX;
-     case 0xEF:
-         return MAN_WINBOND;
-+    case 0x0B:
-+        return MAN_XTX;
-     case 0x01:
-         return MAN_SPANSION;
-     case 0xC2:
-@@ -652,6 +656,9 @@ static void flash_erase(Flash *s, int offset, FlashCMD cmd)
-     }
-     memset(s->storage + offset, 0xff, len);
-     flash_sync_area(s, offset, len);
-+    if (get_man(s) == MAN_XTX) {
-+        s->write_enable = false;
-+    }
- }
+diff --git a/hw/misc/i2c-echo.c b/hw/misc/i2c-echo.c
+index 54d07db6fa..936a4cc05b 100644
+--- a/hw/misc/i2c-echo.c
++++ b/hw/misc/i2c-echo.c
+@@ -90,9 +90,13 @@ static int i2c_echo_event(I2CSlave *s, enum i2c_event event)
+         break;
  
- static inline void flash_sync_dirty(Flash *s, int64_t newpage)
-@@ -821,6 +828,7 @@ static void complete_collecting_data(Flash *s)
-             }
-             break;
-         case MAN_WINBOND:
-+        case MAN_XTX:
-             if (s->len > 1) {
-                 s->quad_enable = !!(s->data[1] & 0x02);
-             }
-@@ -835,6 +843,7 @@ static void complete_collecting_data(Flash *s)
-     case WRSR2:
-         switch (get_man(s)) {
-         case MAN_WINBOND:
-+        case MAN_XTX:
-             s->quad_enable = !!(s->data[0] & 0x02);
-             break;
-         default:
-@@ -1086,6 +1095,7 @@ static void decode_fast_read_cmd(Flash *s)
-         s->needed_bytes += 1;
-         break;
-     case MAN_WINBOND:
-+    case MAN_XTX:
-         s->needed_bytes += 1;
-         break;
-     case MAN_NUMONYX:
-@@ -1124,6 +1134,7 @@ static void decode_dio_read_cmd(Flash *s)
-     /* Dummy cycles modeled with bytes writes instead of bits */
-     switch (get_man(s)) {
-     case MAN_WINBOND:
-+    case MAN_XTX:
-         s->needed_bytes += WINBOND_CONTINUOUS_READ_MODE_CMD_LEN;
-         break;
-     case MAN_SPANSION:
-@@ -1160,6 +1171,7 @@ static void decode_qio_read_cmd(Flash *s)
-     /* Dummy cycles modeled with bytes writes instead of bits */
-     switch (get_man(s)) {
-     case MAN_WINBOND:
-+    case MAN_XTX:
-         s->needed_bytes += WINBOND_CONTINUOUS_READ_MODE_CMD_LEN;
-         s->needed_bytes += 2;
-         break;
-@@ -1338,6 +1350,7 @@ static void decode_new_cmd(Flash *s, uint32_t value)
-             s->state = STATE_COLLECTING_VAR_LEN_DATA;
-             break;
-         case MAN_WINBOND:
-+        case MAN_XTX:
-             s->needed_bytes = 2;
-             s->state = STATE_COLLECTING_VAR_LEN_DATA;
-             break;
-@@ -1364,6 +1377,7 @@ static void decode_new_cmd(Flash *s, uint32_t value)
- 
-         switch (get_man(s)) {
-         case MAN_WINBOND:
-+        case MAN_XTX:
-             s->needed_bytes = 1;
-             s->state = STATE_COLLECTING_DATA;
-             s->pos = 0;
-@@ -1543,6 +1557,7 @@ static void decode_new_cmd(Flash *s, uint32_t value)
-             s->quad_enable = true;
-             break;
-         case MAN_WINBOND:
-+        case MAN_XTX:
-             s->data[0] = (!!s->quad_enable) << 1;
-             s->pos = 0;
-             s->len = 1;
-@@ -1602,6 +1617,11 @@ static int m25p80_cs(SSIPeripheral *ss, bool select)
-         if (s->state == STATE_COLLECTING_VAR_LEN_DATA) {
-             complete_collecting_data(s);
-         }
-+        if (get_man(s) == MAN_XTX &&
-+            s->state == STATE_PAGE_PROGRAM &&
-+            s->cmd_in_progress != AAI_WP) {
-+            s->write_enable = false;
+     case I2C_FINISH:
+-        state->pos = 0;
+-        state->state = I2C_ECHO_STATE_START_SEND;
+-        i2c_bus_master(state->bus, state->bh);
++        if (state->pos == 0) {
++            state->state = I2C_ECHO_STATE_IDLE;
++        } else {
++            state->pos = 0;
++            state->state = I2C_ECHO_STATE_START_SEND;
++            i2c_bus_master(state->bus, state->bh);
 +        }
-         s->len = 0;
-         s->pos = 0;
-         s->state = STATE_IDLE;
--- 
-2.53.0
+ 
+         trace_i2c_echo_event(DEVICE(s)->canonical_path, "I2C_FINISH");
+         break;
+diff --git a/tests/functional/arm/test_aspeed_ast2600_buildroot.py b/tests/functional/arm/test_aspeed_ast2600_buildroot.py
+index cc5ab9796a..5d7ff56738 100755
+--- a/tests/functional/arm/test_aspeed_ast2600_buildroot.py
++++ b/tests/functional/arm/test_aspeed_ast2600_buildroot.py
+@@ -51,6 +51,12 @@ def test_arm_ast2600_evb_buildroot(self):
+         year = time.strftime("%Y")
+         exec_command_and_wait_for_pattern(self, 'hwclock -f /dev/rtc1', year)
+ 
++        exec_command_and_wait_for_pattern(self,
++            "i2cdetect -y 3 0x42 0x42 | grep -q '42' && "
++            "printf 'I2C_ECHO_QUICK_%s\\n' OK",
++            "I2C_ECHO_QUICK_OK",
++            "irq handled != irq")
++
+         exec_command_and_wait_for_pattern(self,
+              'echo slave-24c02 0x1064 > /sys/bus/i2c/devices/i2c-3/new_device',
+              'i2c i2c-3: new_device: Instantiated device slave-24c02 at 0x64')
+
+---
+base-commit: 3c061218fcf37a98c944ecb88cff56f94f5c0a43
+change-id: 20261202-fix-i2c-echo-bug-497b05a82bce
+
+Best regards,
+--  
+Chaitanya Dhere <dherechaitanya@gmail.com>
 
 
