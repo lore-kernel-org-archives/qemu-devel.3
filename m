@@ -1,51 +1,51 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15A1B606A687
-	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 21:52:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB706606A322
+	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 21:56:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Jlppx5EB
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Sn0Oftyx
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZEj1-0003Ex-VM; Thu, 03 Dec 2026 16:52:23 -0500
+	id 1xZEmU-0003t4-Qi; Thu, 03 Dec 2026 16:55:58 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xZEiz-0003EU-Sw
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 16:52:21 -0500
+ (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xZEmT-0003su-KV
+ for qemu-devel@nongnu.org; Thu, 03 Dec 2026 16:55:57 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xZEiy-0007tB-E8
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 16:52:21 -0500
+ (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xZEmS-0005z0-3I
+ for qemu-devel@nongnu.org; Thu, 03 Dec 2026 16:55:57 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796334740;
+ s=mimecast20190719; t=1796334956;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=eO8GZDGLLJf0cAgnt9hrJqCDjMcTF24YF1zy6OJ5ln8=;
- b=Jlppx5EBwkG76UkL1P1iAqhe1ySBb5TgbJvk58fddUgIo2Ny/sK8CQ78JOJzYRBREkjdwj
- WcjXqixIpY/esyvSi0j/9XLr4sqLrOmtGZ595h39/k2T5by16YVA/5U6L46Wm7vhStoRz+
- L8MoDdUy6sWtuLA8kphiSKorDahcbAc=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ bh=hyrRt1kR/Lo6Lq4zI2NHoiwkQj6fuUCjittjVLhXffw=;
+ b=Sn0OftyxGZF7UM7T6O8P7KdgwIU0ccT57LXE42jiiwMMykZQzMKJheXF7P/aeZOheqfCJd
+ dczfPX1S0HBmJSL2rz91V46t7bVrb50r9ouwBKDTKgyH8sZXvQgkUo3I78vxB+KYeVswTS
+ R4O2/4oGGW0ZSA9Hu2+Uk4gEMwlX7Ek=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-584-oh1C0ivjNA6rJSybBuKirw-1; Thu,
- 3 Dec 2026 21:52:15 +0000
-X-MC-Unique: oh1C0ivjNA6rJSybBuKirw-1
-X-Mimecast-MFC-AGG-ID: oh1C0ivjNA6rJSybBuKirw_1796334733
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-368-5k7IoEMdNKuZtHQrljUGfg-1; Thu,
+ 3 Dec 2026 21:55:51 +0000
+X-MC-Unique: 5k7IoEMdNKuZtHQrljUGfg-1
+X-Mimecast-MFC-AGG-ID: 5k7IoEMdNKuZtHQrljUGfg_1796334950
+Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 382D9192EF4C; Thu,  3 Dec 2026 21:52:13 +0000 (UTC)
+ by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id A80381920A57; Thu,  3 Dec 2026 21:55:49 +0000 (UTC)
 Received: from redhat.com (headnet04.pony-001.prod.iad2.dc.redhat.com
  [10.2.32.116])
- by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id BA4A81955F01; Thu,  3 Dec 2026 21:52:10 +0000 (UTC)
-Date: Thu, 3 Dec 2026 15:52:08 -0600
+ by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 58B621954B19; Thu,  3 Dec 2026 21:55:47 +0000 (UTC)
+Date: Thu, 3 Dec 2026 15:55:44 -0600
 From: Eric Blake <eblake@redhat.com>
 To: Daniel =?utf-8?B?UC4gQmVycmFuZ8Op?= <berrange@redhat.com>
 Cc: qemu-devel@nongnu.org, Markus Armbruster <armbru@redhat.com>, 
@@ -53,18 +53,18 @@ Cc: qemu-devel@nongnu.org, Markus Armbruster <armbru@redhat.com>,
  =?utf-8?Q?Marc-Andr=C3=A9?= Lureau <marcandre.lureau@redhat.com>, 
  Paolo Bonzini <pbonzini@redhat.com>, Peter Maydell <peter.maydell@linaro.org>, 
  Richard Henderson <richard.henderson@linaro.org>
-Subject: Re: [PATCH 4/6] util: convert log code to support QMessageFormat
-Message-ID: <axHkPRbNoHG3Gihj@redhat.com>
+Subject: Re: [PATCH 5/6] util: convert error report code to use QMessageFormat
+Message-ID: <axHkj25oHhjVwvue@redhat.com>
 References: <20261203172543.676434-1-berrange@redhat.com>
- <20261203172543.676434-5-berrange@redhat.com>
+ <20261203172543.676434-6-berrange@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261203172543.676434-5-berrange@redhat.com>
+In-Reply-To: <20261203172543.676434-6-berrange@redhat.com>
 User-Agent: NeoMutt/20260616
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 Received-SPF: pass client-ip=170.10.133.124; envelope-from=eblake@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: 3
@@ -86,27 +86,24 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 05:25:41PM +0000, Daniel P. Berrangé wrote:
-> The log code is currently hardcoded to emit a timestamp prefix
-> based on the '-msg timestamp=on|off' flag. This extends the
-> API to allow a full message format string to be configured,
-> with the default being "{timestamp} " when '-msg timestamp=on'
-> or empty string otherwise.
+On Thu, Dec 03, 2026 at 05:25:42PM +0000, Daniel P. Berrangé wrote:
+> Currently the vreport() function (called from error_report and
+> friends), will optionally print the timestamp and the guest
+> name, followed by the program name (if set) and the location
+> (if set).
+> 
+> Convert to the QMessageFormat APIs to unlock the ability to make
+> the message format configurable at runtime.
 > 
 > Signed-off-by: Daniel P. Berrangé <berrange@redhat.com>
 > ---
->  include/qemu/log.h |  3 +++
->  util/log.c         | 32 +++++++++++++++++++++++++++-----
->  2 files changed, 30 insertions(+), 5 deletions(-)
->
 
 Reviewed-by: Eric Blake <eblake@redhat.com>
 
