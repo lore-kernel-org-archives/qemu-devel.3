@@ -1,89 +1,88 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACC16606A32F
-	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 00:07:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85A9F606A32F
+	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 00:08:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y/uxqdRD
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=amcg97gT
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYuM9-0003iK-AF; Wed, 02 Dec 2026 19:07:25 -0500
+	id 1xYuMV-0003o3-Ma; Wed, 02 Dec 2026 19:07:48 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xYuM6-0003hf-1n
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 19:07:23 -0500
-Received: from mail-pl1-x631.google.com ([2607:f8b0:4864:20::631])
+ id 1xYuMN-0003m0-Gi
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 19:07:42 -0500
+Received: from mail-pl1-x634.google.com ([2607:f8b0:4864:20::634])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xYuM4-0004uR-3Q
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 19:07:21 -0500
-Received: by mail-pl1-x631.google.com with SMTP id
- d9443c01a7336-2f045b921caso79060765ad.3
- for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 16:07:19 -0800 (PST)
+ id 1xYuML-0006Yq-6m
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 19:07:38 -0500
+Received: by mail-pl1-x634.google.com with SMTP id
+ d9443c01a7336-2f048476ab9so94676865ad.0
+ for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 16:07:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796256438; x=1796861238; darn=nongnu.org;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=5MIUORnw8CTX+doBTZ/2JyMsyVwcAIorgOgN26SRnsI=;
- b=Y/uxqdRD+aVyK4HeIkHzXPw6Yz5qk06JsQuAOHYhR0IbzZpDwNJdUukjWk2uOvYCxw
- 7fGpHQnHa0gXeKSDqpGVhSPSIbmcRV9L7ZecIpo+RdmtApLl64mcec+RCsd7+Tg6bzOk
- 8LIduZXcAC4T0vDr48AUUyJX1y2JWJrmkJcW+EOqVHNlHXJnwzlyurTMsdVD33Fm8191
- QoGwjXsbBl7mYJevc6FPvR23RbgeFhvFNF+SUs9tyowpVEQ0Qso9WTTd81yMvDUVgFRS
- CVak8FRnBSRDc3fFZStLLYmH1vNNZXPcmh2vZtZm73CirlWYCZyYzlciFBLzhzTcUJmW
- uYtg==
+ d=gmail.com; s=20260707; t=1796256455; x=1796861255; darn=nongnu.org;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=dFuPZddBiCTa5ATYEKgTGA1JDy1SkFm6KeoQBMGPga4=;
+ b=amcg97gTWxYfEepM2xcYqeCXat2n6g5VhYU/Hn4nVtY3jTCiIhtWCrIzl38urbJUrS
+ 074NOJ4qq2g0pGNfVZhvx49W08LEfQjQbt/E7ygDO+GOaTV4LhlPKvnibXFlJp+7eby9
+ fAoGeWgJgDi3vUUM7mhX01a47uWyymVVrH6gNffE4YdDoY7N0YznIyAUBm/qex0OKASC
+ 9bi4pGxYtEBTIAuyVI/+20WE3Fzp3EuZandalH1NqoL89/4eB2WeszOwtlCIEJoDYs+5
+ bXJW0KiOadsEDUl0Ro4uPgOm6iitKu2btcdEcmqXVDQ7BJgBcnEqF/t3zpuP1TfZGZF2
+ f3UA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796256438; x=1796861238;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=5MIUORnw8CTX+doBTZ/2JyMsyVwcAIorgOgN26SRnsI=;
- b=J72cqVv5BGVnG5w44EKPqtX8YcUb1dc33ctnL2r5gTTp0DowWvtylZ6wCwMzIUA9bP
- KZVVF8GLFPvHPwDart9AGNpImwWAcmBw3v6S3X9Pvr263thUhdeTGuBJsotd0RTCFw73
- oJwkZeD4mkFrF6c76wHfkkA69MaWoaTKPhjXyrXmpJFhR20DK2WC87AFwgDbJeRATe+4
- Ktl38xTxyMhc3Ut5SR/G0haILE06hexgPNBKDs8lpGw7S66JbwALmjnCgsNbFfA2NQGn
- 2Q0iiW/XS8AJgKGb3VxE+RokZQjklbjI1sRcm0xLYSxXlcvE0pLy68qabUhJdKNvSu0h
- l5mA==
-X-Gm-Message-State: APuU4Z9ypIjkR7u+sJfFA23JD0CL8bzdqJPPxHmpApoOWw61UttsdEqu
- AirRiA6sMKYXiQjJQyqL/v6hre2lkC0SsdcTXZ99f4zqDOmPAd6zNt+YlsE8z2qc
-X-Gm-Gg: AZFdTZfixsNONSQ9Y6Q22iEF6R5Z1xefgDq5IO5tysXIps4fPSkmOg2ArB+OR4yQ6KQ
- hjfNl7RX4jtbO7w2pqgEByiZPHmGAgcBL8mZeBvQVQ8ip4GdhFLyvxGlqf7nOhP+7xEuSfVBJPs
- ZoR65AgF6Gc/+onCLW5pAn7d1eWAOR9SbUruxDYcdybkOqpGj6/QwJvRKJryqVQ80XpmmBzAQGL
- DJFeKHq82dnzfJ4sXrkYmyCCPZJM+RTGOiOIQrHkw0O2eAVeyMfVCVUqGKHndtN14QKgKdLE1BB
- r/5F4hMXUIzr0QNePLNbzoyyV7iw3uLaKb2s7iTDVFujX7ddBihsN0Ddsj4yNaSnJpW8kLH/oik
- QscJtNtKI++VNsXMQoTjWraDxVQgmbH8heMqcPuQnEQXMpEY/uU27ksXBiN9yhwvLXeeCtaa0P3
- rT86zhPQdV3BZLj3mGhuh9OrGpmZYz/1Em26D9jsFLtq7DKNtXGQAxacxgZEctSfHLNp1TVAydj
- koL8QyA3zl584Ud66uYraUKYXXk85PIrrSmRoC7LS/TNt+xmsQU78OXY+ol+2GV9Mnv8YtxCFaz
- /zdbEe+sNolcGSh5L0GS+KpZyq4vZytPIJ7Vpdy2GCRfwjXSDeLS2StU3XFk4E9NNCFIMu8tqg9
- FfLLa3jkzlazCFANab946bfLYZ8pnq0HnnSVzEy5aBea72n6d1xMH
-X-Received: by 2002:a17:90b:4c0b:b0:3b4:12a9:2e1 with SMTP id
- 98e67ed59e1d1-3b41c931d36mr43679404a91.33.1796256438092; 
- Wed, 02 Dec 2026 16:07:18 -0800 (PST)
+ d=1e100.net; s=20260707; t=1796256455; x=1796861255;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=dFuPZddBiCTa5ATYEKgTGA1JDy1SkFm6KeoQBMGPga4=;
+ b=0R4BQUFu6WTlU61AE+l6lQsVquqtBD4t2GhCH4uIcEtLqY0AsfDB7SybqBS3b2LN/3
+ 96yTgDgZmU4JYLYKAQcyX8CiwWK22DE6z31LIGERvdl7r1d7RPgy2h0ChZX7paGZX54f
+ QnQXRijZuXJuEulbm7CXsmxN5PSAg3IEW1NupljEO3iEpuvMmJ0ijqg4nzllhq3UVfac
+ tYzmtCP185tvjUrvYIMTxi6AwjzEx6Zir91tNMnQUWSsSyqgRUD5lntR2kkf7i2UxLUd
+ FzzqvwhL5igZN1O5Mx2J4I+HuqHnlcRbKWeeLpix/F0EsYLOD+LR/AMhPDr3W2/xgUxH
+ DqxA==
+X-Gm-Message-State: APuU4Z+44ifCP9qZGrERme6BN02epv0Q8u9UrV8fL9IG1EQZ0hw4uLMP
+ g1blqqD5QLzkqyukGiUvo8p8meKJnNoIbOKbYPYQiVdlPojgNexpsoIpVB2MlBvl
+X-Gm-Gg: AZFdTZcevJgDVr5azFKcN6QY/dNLFfKQs6QW9gA/0c/xLtnfA/B+b291yeBcExCiXpo
+ GCTrt3bfdp9TB17QCibp2aDa/6Y1m3ekzU04NF727QfV3T/NOyu12HguVMZZh5ekmeDKpDrDKPd
+ +lAQdaVZHw2d8ZENy4r6pTTGj1I9Kih4EzUPhdmj5W1GQaYS/PmrWv+x/ATN3T5Z7/1EFizSHRT
+ q7VIQqv50UP+1zEUUTIVkFmfyjK2FpUYHzIlaFdIgVLfs6UTuT+N1FIcWQEPIatgiZ7XuOG9kdd
+ Kntrjrx5TGoBWuFZ5yQysYWGG+M6U9vbu4YMmIVJqirYT/WqNL6rp3MhG7o3N4rkCIfNGTQuFA/
+ qYIuxbfVngXdkGhwqds/Tkeh3faD73Z/ph6YcLlXQOos2uSwQ6EAtCjW9oT87NNzANyobJgawTV
+ DA5C9fzqYODC13WWhewShwrCbruLRxG9akwhBGYASUT2pGOEoob8gla5JrwZeMxKIedjXZQ09Ym
+ cKf8WrDNioSj2rxwGJPH9ywdkfdIElCDTUyGemC6xc8IolxxKsq/KU5ryhZT4i/fVzK3zM+TODr
+ dajEVY9gP1M4t5l8DOqwDWovD8gYT0Y1MARM8/hUtpYgAuGPG6BN7FZ5GLagPEABf9hBv6F/Z+3
+ Uj7zhPSCm0lJUUJnMQJPPpYR3Pw9Q7Hc=
+X-Received: by 2002:a17:90b:4e83:b0:3b3:ff70:4d06 with SMTP id
+ 98e67ed59e1d1-3b41c9b324emr40446957a91.16.1796256454984; 
+ Wed, 02 Dec 2026 16:07:34 -0800 (PST)
 Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
  [2605:bc80:3010:104:21e:67ff:fefd:7034])
  by smtp.gmail.com with ESMTPSA id
- 41be03b00d2f7-cde6cff4c1asm22727840a12.15.2026.12.02.16.07.17
+ 41be03b00d2f7-cde6cff4c1asm22727840a12.15.2026.12.02.16.07.34
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 16:07:17 -0800 (PST)
+ Wed, 02 Dec 2026 16:07:34 -0800 (PST)
 From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Subject: [PATCH 00/17] hw/net: Convert network devices to Resettable interface
-Date: Thu, 03 Dec 2026 00:07:11 +0000
-Message-Id: <20261203-net-resettable-1-v1-0-ede819bdf74a@gmail.com>
+Date: Thu, 03 Dec 2026 00:07:27 +0000
+Subject: [PATCH 16/17] hw/net/xilinx_axienet: Convert to Resettable interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQrCMBCE4Vcpe+6CaaFoX0U8bJJRVySVbJRC6
- bs3tZeB7zD/QoasMBqbhTJ+ajqlCtc2FJ6SHmCN1dSdusHV4YTCGYZSxL/Bjp30/hwvEvsgVG+
- fjLvO/+T1dti+/oVQ9g6t6wbqkNJtdAAAAA==
-X-Change-ID: 20261202-net-resettable-1-1a3b8d9ad3ca
+Message-Id: <20261203-net-resettable-1-v1-16-ede819bdf74a@gmail.com>
+References: <20261203-net-resettable-1-v1-0-ede819bdf74a@gmail.com>
+In-Reply-To: <20261203-net-resettable-1-v1-0-ede819bdf74a@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
 X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::631;
- envelope-from=aleszlucero@gmail.com; helo=mail-pl1-x631.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::634;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pl1-x634.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -110,55 +109,46 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Convert standalone network controllers in hw/net/ from the deprecated
-device_class_set_legacy_reset() API to the three-phase Resettable
-interface by implementing the hold phase.
+Replace the deprecated device_class_set_legacy_reset() with the
+Resettable interface by implementing the hold phase in
+xilinx_axienet_reset_hold().
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 ---
-Oscar Alejandro Sánchez Lucero (17):
-      hw/net/cadence_gem: Convert to Resettable interface
-      hw/net/dp8393x: Convert to Resettable interface
-      hw/net/fsl_etsec/etsec: Convert to Resettable interface
-      hw/net/lance: Convert to Resettable interface
-      hw/net/lasi_i82596: Convert to Resettable interface
-      hw/net/msf2-emac: Convert to Resettable interface
-      hw/net/npcm7xx_emc: Convert to Resettable interface
-      hw/net/npcm_gmac: Convert to Resettable interface
-      hw/net/opencores_eth: Convert to Resettable interface
-      hw/net/pcnet-pci: Convert to Resettable interface
-      hw/net/stellaris_enet: Convert to Resettable interface
-      hw/net/sungem: Convert to Resettable interface
-      hw/net/sunhme: Convert to Resettable interface
-      hw/net/tulip: Convert to Resettable interface
-      hw/net/vmxnet3: Convert to Resettable interface
-      hw/net/xilinx_axienet: Convert to Resettable interface
-      hw/net/xilinx_ethlite: Convert to Resettable interface
+ hw/net/xilinx_axienet.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
- hw/net/cadence_gem.c     | 7 ++++---
- hw/net/dp8393x.c         | 7 ++++---
- hw/net/fsl_etsec/etsec.c | 7 ++++---
- hw/net/lance.c           | 7 ++++---
- hw/net/lasi_i82596.c     | 7 ++++---
- hw/net/msf2-emac.c       | 7 ++++---
- hw/net/npcm7xx_emc.c     | 7 ++++---
- hw/net/npcm_gmac.c       | 7 ++++---
- hw/net/opencores_eth.c   | 7 ++++---
- hw/net/pcnet-pci.c       | 7 ++++---
- hw/net/stellaris_enet.c  | 7 ++++---
- hw/net/sungem.c          | 7 ++++---
- hw/net/sunhme.c          | 7 ++++---
- hw/net/tulip.c           | 7 ++++---
- hw/net/vmxnet3.c         | 7 ++++---
- hw/net/xilinx_axienet.c  | 7 ++++---
- hw/net/xilinx_ethlite.c  | 7 ++++---
- 17 files changed, 68 insertions(+), 51 deletions(-)
----
-base-commit: 3c061218fcf37a98c944ecb88cff56f94f5c0a43
-change-id: 20261202-net-resettable-1-1a3b8d9ad3ca
+diff --git a/hw/net/xilinx_axienet.c b/hw/net/xilinx_axienet.c
+index d35f4a847d..8d30a830ac 100644
+--- a/hw/net/xilinx_axienet.c
++++ b/hw/net/xilinx_axienet.c
+@@ -427,9 +427,9 @@ static inline int axienet_newfunc_enabled(XilinxAXIEnet *s)
+     return !!(s->regs[R_RAF] & RAF_NEWFUNC_EN);
+ }
+ 
+-static void xilinx_axienet_reset(DeviceState *d)
++static void xilinx_axienet_reset_hold(Object *obj, ResetType type)
+ {
+-    XilinxAXIEnet *s = XILINX_AXI_ENET(d);
++    XilinxAXIEnet *s = XILINX_AXI_ENET(obj);
+ 
+     axienet_rx_reset(s);
+     axienet_tx_reset(s);
+@@ -1024,10 +1024,11 @@ static const Property xilinx_enet_properties[] = {
+ static void xilinx_enet_class_init(ObjectClass *klass, const void *data)
+ {
+     DeviceClass *dc = DEVICE_CLASS(klass);
++    ResettableClass *rc = RESETTABLE_CLASS(klass);
+ 
+     dc->realize = xilinx_enet_realize;
+     device_class_set_props(dc, xilinx_enet_properties);
+-    device_class_set_legacy_reset(dc, xilinx_axienet_reset);
++    rc->phases.hold = xilinx_axienet_reset_hold;
+ }
+ 
+ static void xilinx_enet_control_stream_class_init(ObjectClass *klass,
 
-Best regards,
---  
-Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+-- 
+2.53.0
 
 
