@@ -1,108 +1,106 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84C31606A322
-	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 09:39:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDD7A606A32C
+	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 09:40:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QOJ540Gg
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kJ3ZhPD8
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZ3Hh-0003Tf-40; Thu, 03 Dec 2026 04:39:25 -0500
+	id 1xZ3II-000420-EI; Thu, 03 Dec 2026 04:40:02 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <drifabdelmalekmohamedsaid@gmail.com>)
- id 1xZ3He-0003OG-US
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 04:39:22 -0500
-Received: from mail-ej1-x62c.google.com ([2a00:1450:4864:20::62c])
+ id 1xZ3IG-00041E-Vo
+ for qemu-devel@nongnu.org; Thu, 03 Dec 2026 04:40:01 -0500
+Received: from mail-ej1-x632.google.com ([2a00:1450:4864:20::632])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <drifabdelmalekmohamedsaid@gmail.com>)
- id 1xZ3Hc-0007qP-VE
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 04:39:22 -0500
-Received: by mail-ej1-x62c.google.com with SMTP id
- a640c23a62f3a-c50d3ac6b51so125987566b.1
- for <qemu-devel@nongnu.org>; Thu, 03 Dec 2026 01:39:20 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796290759; cv=none;
+ id 1xZ3IF-0002av-AP
+ for qemu-devel@nongnu.org; Thu, 03 Dec 2026 04:40:00 -0500
+Received: by mail-ej1-x632.google.com with SMTP id
+ a640c23a62f3a-c51c294cef6so817518266b.3
+ for <qemu-devel@nongnu.org>; Thu, 03 Dec 2026 01:39:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796290797; cv=none;
  d=google.com; s=arc-20260327;
- b=QMOxaoI5ZdbOl2mRoal/Z2eQfWKnUriX3KvMZimH8gpWKYulwMICcLduYY33016GY0
- LqpPG0AltJqI1+5/vxzTFDGop0DueOPNY7oa2f8nabmvajnJcL21YrGMdX9o8CSmdopu
- Vjv8VtGUXqpo/D+7xuSAbhfvTkiPFEFnPM0XKUijOyuHNVLj3Cq1YrFzjcvqrBcxs0zj
- 2Li/itBYXXYirXG7TPCa5ZjPQQZTO+lUuCFz5rZjO6d/84m77qbWkWGvNQlTvsVjt0oP
- ggucPTHT6xoj7Rop2iLhTszor9x3rj1jKXv3vTbXJEI+g0UyxSmxHuOmD+Kr9EP0J1zw
- rCsQ==
+ b=jR2G4wn9cB1nvFyp2t6gM2ZSl7Quwmgw8j/2lg7Jn3e8u5SIiUm46nP9wJfhOSOw6G
+ YmrPi55ugaM0HJKeq/gHjrQjuAfpYeMEsR9ZmRrIRHRBS8IUOrXOqzmlDo4czcp+hzIT
+ fwjv4Xyk/Go7reB3S50U70yMgVuxX5WTmVe5qdM8nr+uF6pNZxM2+kq03u4maXzV2oEc
+ YwQxJuCwNQ7+lY26pFfmLtVk625zxNcTrOz+DSiOFjwYGDCMwHOpNfl6zVubBHifsNPQ
+ DXy62v2wWmVLbwXtqW35/A4ZAasCkVgDmILV9SrBcX89zruXn186a+ZtQeRJLyAZfG49
+ aJ1g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=content-transfer-encoding:cc:to:subject:message-id:date:from
  :in-reply-to:references:mime-version:dkim-signature;
- bh=3aJFr5yq54DDocGW7NGe+hESoC8prDjQGqloB1RGiJg=;
- fh=7Szy0Du7zjaUY/wY0xo8ID5JvzcM5WaOz+8Hpsx9nHQ=;
- b=Fg4zKBLO2vGsfH+pbBeikjAyVuOav8lZtAfRyRjlm5ZD8e+n9GPTqj1iildQzZPGJa
- aU/6SfuO6tPU4IW7rAR/RjgTikRPCdh33+Y93qYedrQxrrcbu5o3wy8N3w+OC71y3zfk
- xbMU4vOf5QY6GLcJaumL8fP4+LUas+SJfT+N2r43dkULHV4QUwAR1vliZ614AARTpv7i
- NcipltR7kf9Sql2b86kYKPJu7YhPpU3RbFkkY5DOsg3WPY4v0ACOyOWjIuoewnPYfL6Y
- cP0IcNZ3rUtn7J+i8RRVts6E9TAGE4q19INaOsuTTDoX1mECoJ6wdL4vVbhp5RO8y9/O
- fVuA==; darn=nongnu.org
+ bh=6o9OQSMmF7qBS5l53c1Cxpzy7ewhTVi4A2BB44kEfSE=;
+ fh=H51xl4ogd4TN10lhvWEHwiX2g94PvysPj381n/N9mUI=;
+ b=o+HSazZz+hxJLi1/90Jy+xfa7SeXgRJBhjd1Ax0q9xctpqidzwKSQ/BzxbvdAbtPFB
+ jQUg+MTNz+hv6vkrEkP6nqhTSEgzKQeBZKDmAVnAfCL8ouIc7ysBVjXEfcc6RwFJJe9q
+ h63v+AnGP7dm/5e8GpoypSO/4JHgUaG83WywB1991ByBakwh1p5Zyvk0r38vNwnTHyb3
+ bC4cJl1+JYoZkHErCXathqXcL7TjIHDGidWLFN2t0p0MDxW0OWnb43H39P/tpjsutW5s
+ ca/ZjFhmnsaJUdK2fJ1guxpz8N7uaFh57PXT2bmUgDsc7jq6P2rMOfy3M7NfHUQ/OzN9
+ ckvw==; darn=nongnu.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796290759; x=1796895559; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1796290797; x=1796895597; darn=nongnu.org;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=3aJFr5yq54DDocGW7NGe+hESoC8prDjQGqloB1RGiJg=;
- b=QOJ540GgkRYGxW89p+/t9UOU4oS/MGRGlodVuRJg/qWWAIHdoXQERZZwvwW/IQ/PR8
- DZvdsiiapECBHm3vvsuOO9Jt6wsOqhoilLoUfqT+e9eW4b2PTruO2nHWyxdd5/qGPGv2
- 4wfee0A1jAl3BaiMg1rZBa8t/n4ZvJeHE92xG2urpOrA+j24hsxRlGpKIKn/HP0m2ODc
- qrQQQ3xFZigY1ME7pvJ2lRvbWUqgOXgvcTwtiIVqAiuGgnZYGMDZCDT0oknD/QxTPxni
- JKbZlBpHXoP44eXKnW91mVsKxnXgNgsYR36hhBAdC1KZI7CGvH5wP4Aobs39vkaMe5WA
- Pttw==
+ bh=6o9OQSMmF7qBS5l53c1Cxpzy7ewhTVi4A2BB44kEfSE=;
+ b=kJ3ZhPD8Q9Rqxw+yU+wiC/D2b8/P7Wsn6R+e1EEZwYoq6N8oDdpbWGxKgL+z+SA/ny
+ o2IOMDzDCJW9y4yyY+GzFAsLgbFZfihTu21M3BD8jsDJs/cT1Ah/X4PbJWn7d/jJjP1l
+ sEH+Nmzmfsn2bvCwSrbUIgFC6J4pJSr/3NOePA1jafZXxI5wPAdaKZ5eybN521XRz0x6
+ gKTBp2mLHbIX+aYXT3AamfGqgDHE3SUfyTAnQAhtHwJJnojXteSDBOkj4Q4Bw4EG+FKM
+ +8DdifghV+rnYkyMI++Q1MCRvYq73aOz3x5NdMkuhQg1YdqobjzgLVAhzJ2W8QL/uYQ6
+ kT/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796290759; x=1796895559;
+ d=1e100.net; s=20260707; t=1796290797; x=1796895597;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=3aJFr5yq54DDocGW7NGe+hESoC8prDjQGqloB1RGiJg=;
- b=SJsJte7CAKQZRStGWEphbEkdLo6581tEKQ5OkfGvEOT74ZVpORW2xGGrBfiG/YWvlZ
- AO4zxd3nYp33T3CK4jtZSTR6gcTJ99bTIqY+Zb2WsV9c7VE8PkIo9Kr1xjN83EeZvtGg
- c++4ufQ+qGhxIlMRRK7hxRSnJnbksLEn/mxw2iIwJpWp7+mGmpUU8JNMVTieEO6ryijE
- RXgnc6xidkz0sw3eiGc0dYZ1jlEXQFXyY+jH9Y7w7HbbCOt/G88fVYzHj4bSYvrogU/h
- qdfYOYOlTGZ6NRj6WLGt385p61XLtxkZKNWfcg4NFkHfGOTicdZQ+d8+iGrM1NOC2YNF
- myBQ==
-X-Gm-Message-State: APuU4Z+PigaVTHUGBLxydOdjNEIouby57EkaDhQ1lmol8mmOJthWb7vj
- x2SJNWbgZ/U8FqCwMX1CYaHYLjysMwdVNt7RTNpQet+Dv9hegC0Xof2l5k8T2srKGxX8TLHlya4
- TW0K21iJ36DgVupEBZjC+Fx6ElYbh8qODpA==
-X-Gm-Gg: AZFdTZc7Z6VQtzLGEyEVTHyIFCH/HNRUZjl5fiSz5VA/D43ajPq+GWWRov99/mJWlhK
- X0vFYu0BkNBVlZggSAWJcdPugBDTFTm1h3dB5ys/ZTY0B56hXz8WZXydYYcQ4LEsM87wqL9WJ4V
- YAYFvpBuDExfBJdpBFlF/HoLPqyIL4KVDTO0iGWJgK9vFmtPLNEVMUdiVxLFU1lR99g0+8cncIS
- jcr24L51C0/bhCy0EW84LYjwAIHxEITDPXUTwwDfDM+B5NP0bIxv3LyAHCg/TN4GOQM00wFfI1B
- aryqEz1ssLV+Zv0NUr04QrB9xqk/OsRtRlJY3y0qlysnZHQBBPvRq8bFO/3/2eFIKgTVnlHv/zS
- 1T877ZTVxAyH58NHlkf6us1pMWVc08BDIroWLzZ3mKvTZqSJP4wL7bCyPmsi1WaUA5sWucrlbho
- yH/PAuE9GGGk3mX4VLhg==
-X-Received: by 2002:a17:907:3f8a:b0:c4c:a409:5aa3 with SMTP id
- a640c23a62f3a-c5248ff3f3cmr108288466b.17.1796290758773; Thu, 03 Dec 2026
- 01:39:18 -0800 (PST)
+ bh=6o9OQSMmF7qBS5l53c1Cxpzy7ewhTVi4A2BB44kEfSE=;
+ b=AShxf/BKycJiKJ9cuyz0YB6kXUcYcO7/2rw2a61KBIqZmSyQx8pj6QFRfY+yUz682L
+ GmSD1TeUtWgiDjbFibTRWcwV7HWJomvhTlZM5be131sYQY7zSZK22fPCE7bJ5iZfSoZZ
+ 02a6QFsIjdSuJTExmdY9Z5Ffy+GMnwjAjHLNP3UQ4hAl0aJcDUx6AjbufnqISgA3ykNT
+ 0wlbS5HaWI73mNTL9f9wf1wVQxXVuc2o2iM3WpjFq4w38LurXwL2V9o8WjaqU+nry3gI
+ bn+obOQoLWaQM0yCRAQHw+2xHpI9P2uFsxxCVf8ItDEUlhDtcvwy0Jycx2US7mS9TZMm
+ 0Ibg==
+X-Gm-Message-State: APuU4Z+n6QA4beXMX91QCgm1yxT2EtGR5IIc0i9b5dviWvUPlYM8+41v
+ kyWIBae6ABc6Bcq9A821/+93NJCPL1Uwkpn9yD9MfzNGp/aQuo0m/jGJpXv6BA8mnw1GGrzUeK+
+ cn1b9uIOBhN1ZYbrIACacGp1a0fEBub5HYLyL
+X-Gm-Gg: AZFdTZfRodEYv8J6as8xvs2DU/RMK8aPvdlEVPHDulyaHFhl5B03fCSFSDUTWrWbySV
+ hC/NWKIJ87tl9lq/t/yBvPfY0f12IuQdPF6u08MQ5uHPbHqj1jH343E297DeeA1YLIac2oMoAWw
+ hFioTYg+yB/qhGpxKNBwMAWx4Xpw8KNcCm+rCm6kNttx/cLD3XBUULegqzxmTIGFp5ktjubP9Pu
+ rIlKM1ahAocjHSu1Z347Q7NSD3EkK6JZ7GLyE34tVvGCdag7tVho+DcIJRSTCUXWk4kEfumJqWI
+ IbD8kXUTIprmvK47lsiGciUl4fho6EM3kmorS47oCYeTTseO4BU2vQyvEbR4sNug+eb3Dz0hieP
+ 6nvt7Dl4g+xZPRvmo44lLAl31WNqi8rJBkGvXL1U6sI1SCDR/igJQUmQFeIst8NKmmz8eSP/2qi
+ eTUwS2bWwQuWm+KHUbeStpakzJ9TXJ8EeDcEqF2dM=
+X-Received: by 2002:a17:907:b053:20b0:c49:8fa2:4a22 with SMTP id
+ a640c23a62f3a-c513acaefdfmr2408140666b.41.1796290797346; Thu, 03 Dec 2026
+ 01:39:57 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261203093600.11378-1-drifabdelmalekmohamedsaid@gmail.com>
-In-Reply-To: <20261203093600.11378-1-drifabdelmalekmohamedsaid@gmail.com>
+References: <20261128103100.357-1-drifabdelmalekmohamedsaid@gmail.com>
+ <8faacf4dcfcc5af8f16f1750be46c7e4eeac9ec9.camel@infradead.org>
+In-Reply-To: <8faacf4dcfcc5af8f16f1750be46c7e4eeac9ec9.camel@infradead.org>
 From: DRIF ABDELMALEK MOHAMED SAID <drifabdelmalekmohamedsaid@gmail.com>
-Date: Thu, 3 Dec 2026 10:39:07 +0100
-X-Gm-Features: Aa3M54rkj_gTpPFpb8wPrXM8hdE7b6ZXtiyM4Ba3UNiEvunM7NPx0K4MzHe-2XI
-Message-ID: <CA+xk8n8hoQcPW1HsJb0=wJe_RqGKAAftfkyEVeTeiMbAZGX+KA@mail.gmail.com>
-Subject: Re: [PATCH v2] Replace qemu_mutex_lock()/qemu_mutex_unlock() pairs
- with QEMU_LOCK_GUARD()/WITH_QEMU_LOCK_GUARD() in functions with error paths
- and early returns: xen_evtchn_bind_pirq_op(), xen_physdev_unmap_pirq(),
- xen_be_evtchn_bind_interdomain() and xen_be_evtchn_unbind().
-To: David Woodhouse <dwmw2@infradead.org>, Paul Durrant <paul@xen.org>, 
- Paolo Bonzini <pbonzini@redhat.com>,
- Richard Henderson <richard.henderson@linaro.org>, 
+Date: Thu, 3 Dec 2026 10:39:46 +0100
+X-Gm-Features: Aa3M54poys0OMTaBPZDNyH34p_hsOy-We0a7VEu9wjlik7PfZMQi8svW0aK7sCs
+Message-ID: <CA+xk8n_GBcPUzaM9EWdSs2Okro++zCwJnvmVHLaaMAA94m04Pw@mail.gmail.com>
+Subject: Re: [PATCH RESEND] hw/i386/kvm/xen_evtchn: use lock guards
+To: David Woodhouse <dwmw2@infradead.org>
+Cc: qemu-devel@nongnu.org, qemu-trivial@nongnu.org, 
+ Paul Durrant <paul@xen.org>, Paolo Bonzini <pbonzini@redhat.com>, 
+ Richard Henderson <richard.henderson@linaro.org>,
  "Michael S . Tsirkin" <mst@redhat.com>
-Cc: qemu-devel@nongnu.org, qemu-trivial@nongnu.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2a00:1450:4864:20::62c;
+Received-SPF: pass client-ip=2a00:1450:4864:20::632;
  envelope-from=drifabdelmalekmohamedsaid@gmail.com;
- helo=mail-ej1-x62c.google.com
+ helo=mail-ej1-x632.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -129,163 +127,53 @@ X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Sorry, bad title
+Hello David,
 
-On Thu, Dec 3, 2026 at 10:36=E2=80=AFAM Drif Abdelmalek Mohamed Said
-<drifabdelmalekmohamedsaid@gmail.com> wrote:
+Thanks for the feedback, I just sent the v2, here is the lore link:
+https://lore.kernel.org/qemu-devel/20261203093851.11510-1-drifabdelmalekmoh=
+amedsaid@gmail.com/T/#u
+
+Cordially,
+
+
+On Thu, Dec 3, 2026 at 9:17=E2=80=AFAM David Woodhouse <dwmw2@infradead.org=
+> wrote:
 >
-> No functional change intended.
+> On Sat, 2026-11-28 at 11:31 +0100, Drif Abdelmalek Mohamed Said wrote:
+> > Replace qemu_mutex_lock()/qemu_mutex_unlock() pairs with
+> > QEMU_LOCK_GUARD()/WITH_QEMU_LOCK_GUARD() in functions with error paths
+> > and early returns: xen_evtchn_bind_pirq_op(), xen_physdev_unmap_pirq(),
+> > xen_be_evtchn_bind_interdomain() and xen_be_evtchn_unbind().
+> >
+> > No functional change intended.
+> >
+> > Signed-off-by: Drif Abdelmalek Mohamed Said <drifabdelmalekmohamedsaid@=
+gmail.com>
 >
-> Signed-off-by: Drif Abdelmalek Mohamed Said <drifabdelmalekmohamedsaid@gm=
-ail.com>
-> ---
-> v2:
->   - Rebased on top of current master (some changes from time of sending 1=
-st patch)
-> v1: https://lore.kernel.org/all/20261128103100.357-1-drifabdelmalekmohame=
-dsaid@gmail.com/#t
->  hw/i386/kvm/xen_evtchn.c | 62 +++++++++++++++-------------------------
->  1 file changed, 23 insertions(+), 39 deletions(-)
+> Thanks. I'm not a big fan of the lock guards (at least, not
+> retrofitting them to existing code which already has traditional
+> unlocking). But if that's the way we're going, so be it.
 >
-> diff --git a/hw/i386/kvm/xen_evtchn.c b/hw/i386/kvm/xen_evtchn.c
-> index 5a986c1e2a..5d09d52ba3 100644
-> --- a/hw/i386/kvm/xen_evtchn.c
-> +++ b/hw/i386/kvm/xen_evtchn.c
-> @@ -1916,29 +1916,26 @@ int xen_physdev_unmap_pirq(struct physdev_unmap_p=
-irq *unmap)
->      }
+> Please could you rebase this on top of the current git HEAD though;
+> some of this has changed.
 >
->      BQL_LOCK_GUARD();
-> -    qemu_mutex_lock(&s->port_lock);
-> +    WITH_QEMU_LOCK_GUARD(&s->port_lock) {
-> +        if (!pirq_inuse(s, pirq)) {
-> +            return -ENOENT;
-> +        }
+> Also...
 >
-> -    if (!pirq_inuse(s, pirq)) {
-> -        qemu_mutex_unlock(&s->port_lock);
-> -        return -ENOENT;
-> -    }
-> +        gsi =3D s->pirq[pirq].gsi;
+> > @@ -2140,12 +2125,10 @@ int xen_be_evtchn_unbind(struct xenevtchn_handl=
+e *xc, evtchn_port_t port)
+> >          return -EFAULT;
+> >      }
+> >
+> > -    qemu_mutex_lock(&s->port_lock);
+> > +    QEMU_LOCK_GUARD(&s->port_lock);
+> >
+> > -    if (port && port !=3D xc->be_port) {
+> > -        ret =3D -EINVAL;
+> > -        goto out;
+> > -    }
+> > +    if (port && port !=3D xc->be_port)
+> > +        return -EINVAL;
 >
-> -    gsi =3D s->pirq[pirq].gsi;
-> +        /* We can only unmap GSI PIRQs and emulated MSIs */
-> +        if (gsi < 0 && gsi !=3D IRQ_MSI_EMU) {
-> +            return -EINVAL;
-> +        }
->
-> -    /* We can only unmap GSI PIRQs and emulated MSIs */
-> -    if (gsi < 0 && gsi !=3D IRQ_MSI_EMU) {
-> -        qemu_mutex_unlock(&s->port_lock);
-> -        return -EINVAL;
-> -    }
-> +        if (gsi >=3D 0) {
-> +            s->gsi_pirq[gsi] =3D 0;
-> +        }
-> +        s->pirq[pirq].gsi =3D IRQ_UNBOUND; /* Doesn't actually matter be=
-cause: */
-> +        pirq_inuse_word(s, pirq) &=3D ~pirq_inuse_bit(pirq);
->
-> -    if (gsi >=3D 0) {
-> -        s->gsi_pirq[gsi] =3D 0;
-> +        trace_kvm_xen_unmap_pirq(pirq, gsi);
->      }
-> -    s->pirq[pirq].gsi =3D IRQ_UNBOUND; /* Doesn't actually matter becaus=
-e: */
-> -    pirq_inuse_word(s, pirq) &=3D ~pirq_inuse_bit(pirq);
-> -
-> -    trace_kvm_xen_unmap_pirq(pirq, gsi);
-> -    qemu_mutex_unlock(&s->port_lock);
->
->      if (gsi =3D=3D IRQ_MSI_EMU) {
->          kvm_update_msi_routes_all(NULL, true, 0, 0);
-> @@ -2095,7 +2092,7 @@ int xen_be_evtchn_bind_interdomain(struct xenevtchn=
-_handle *xc, uint32_t domid,
->          return -EINVAL;
->      }
->
-> -    qemu_mutex_lock(&s->port_lock);
-> +    QEMU_LOCK_GUARD(&s->port_lock);
->
->      /* The guest has to have an unbound port waiting for us to bind */
->      gp =3D &s->port_table[guest_port];
-> @@ -2112,15 +2109,14 @@ int xen_be_evtchn_bind_interdomain(struct xenevtc=
-hn_handle *xc, uint32_t domid,
->              if (kvm_xen_has_cap(EVTCHN_SEND)) {
->                  assign_kernel_eventfd(gp->type, guest_port, xc->fd);
->              }
-> -            break;
-> +            return ret;
->          }
->          /* fall through */
->
->      case EVTCHNSTAT_unbound:
->          be_port =3D find_be_port(s, xc);
->          if (!be_port) {
-> -            ret =3D -ENOSPC;
-> -            goto out;
-> +            return -ENOSPC;
->          }
->
->          gp->type =3D EVTCHNSTAT_interdomain;
-> @@ -2130,24 +2126,16 @@ int xen_be_evtchn_bind_interdomain(struct xenevtc=
-hn_handle *xc, uint32_t domid,
->          if (kvm_xen_has_cap(EVTCHN_SEND)) {
->              assign_kernel_eventfd(gp->type, guest_port, xc->fd);
->          }
-> -        ret =3D be_port;
-> -        break;
-> +        return be_port;
->
->      default:
-> -        ret =3D -EINVAL;
-> -        break;
-> +        return -EINVAL;
->      }
-> -
-> - out:
-> -    qemu_mutex_unlock(&s->port_lock);
-> -
-> -    return ret;
->  }
->
->  int xen_be_evtchn_unbind(struct xenevtchn_handle *xc, evtchn_port_t port=
-)
->  {
->      XenEvtchnState *s =3D xen_evtchn_singleton;
-> -    int ret;
->
->      if (!s) {
->          return -ENOTSUP;
-> @@ -2157,11 +2145,10 @@ int xen_be_evtchn_unbind(struct xenevtchn_handle =
-*xc, evtchn_port_t port)
->          return -EFAULT;
->      }
->
-> -    qemu_mutex_lock(&s->port_lock);
-> +    QEMU_LOCK_GUARD(&s->port_lock);
->
->      if (port && port !=3D xc->be_port) {
-> -        ret =3D -EINVAL;
-> -        goto out;
-> +        return -EINVAL;
->      }
->
->      if (xc->guest_port) {
-> @@ -2181,10 +2168,7 @@ int xen_be_evtchn_unbind(struct xenevtchn_handle *=
-xc, evtchn_port_t port)
->
->      s->be_handles[xc->be_port] =3D NULL;
->      xc->be_port =3D 0;
-> -    ret =3D 0;
-> - out:
-> -    qemu_mutex_unlock(&s->port_lock);
-> -    return ret;
-> +    return 0;
->  }
->
->  int xen_be_evtchn_close(struct xenevtchn_handle *xc)
-> --
-> 2.47.3
->
+> I'm not a great fan of this requirement either, but that return should
+> have {} braces around it, shouldn't it?
 
