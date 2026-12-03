@@ -1,74 +1,74 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF548606A322
-	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 21:09:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 004C6606A33E
+	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 21:09:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=d1YUxGeb
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=g0QRcR0Z
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZE2s-0000fq-JO; Thu, 03 Dec 2026 16:08:50 -0500
+	id 1xZE3M-0000uu-E2; Thu, 03 Dec 2026 16:09:20 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <smostafa@google.com>)
- id 1xZE2n-0000e2-2I
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 16:08:45 -0500
-Received: from mail-wm1-x330.google.com ([2a00:1450:4864:20::330])
+ id 1xZE3G-0000r8-A8
+ for qemu-devel@nongnu.org; Thu, 03 Dec 2026 16:09:16 -0500
+Received: from mail-wm1-x32a.google.com ([2a00:1450:4864:20::32a])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <smostafa@google.com>)
- id 1xZE2l-0005je-1I
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 16:08:44 -0500
-Received: by mail-wm1-x330.google.com with SMTP id
- 5b1f17b1804b1-4a018493d57so21465e9.0
- for <qemu-devel@nongnu.org>; Thu, 03 Dec 2026 13:08:42 -0800 (PST)
+ id 1xZE3D-0007wZ-Ep
+ for qemu-devel@nongnu.org; Thu, 03 Dec 2026 16:09:13 -0500
+Received: by mail-wm1-x32a.google.com with SMTP id
+ 5b1f17b1804b1-4a018493d57so21625e9.0
+ for <qemu-devel@nongnu.org>; Thu, 03 Dec 2026 13:09:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796332121; x=1796936921; darn=nongnu.org;
+ d=google.com; s=20260707; t=1796332150; x=1796936950; darn=nongnu.org;
  h=in-reply-to:content-disposition:content-type:mime-version
  :references:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=xr7ApeTnLl4mRkhYr8hImhn5TLzXQS9HQ3cONu0SAG8=;
- b=d1YUxGeb8sliatPxbBR9frFvKPHf0zfUvHxldKiAHUPFoT4tRr5QiTwMXWNGqz6Nir
- A6wVT/EETtm4xSbr/I6N8N8iQAxk/oVShzn7lBRCEvV87LJTVszMYFsuC1VGokgaVjA1
- NyxSwDx8GVRX6EDzIJoAH8S/yH8vOGS7OO9K4PL7TSSaSBSwpCSijVdggaeQ45zdVH1w
- GleOPP5SSP1O1SdEzf/2ti0+weIKhL36U7atT2OLqMyCI6ejYJtDfYEvqhESRa9s5UjC
- 24J0f+giuejvTKyYmbZxOQySiHt+zYIVUd1RzofbC7kAliMlTY8h5u8aTae2foH4TXSb
- 8EYA==
+ bh=Q8HzTy7PES1CPahD0AtP9aOWCpkKnF2/Qo5ucVSaiaI=;
+ b=g0QRcR0ZdfN9Ol4piPpkhYdfr5SDbyT1t5Zh95iZAGznRUkuKM1nn/poUw/DXuVoTn
+ HponP+yb9uugRoUo0LIMk75HPM+on3kU9kthtNBHm7SMPzVTYu9Uh0A9srtoksl0GpZD
+ lLS37d9csO2/5t9Xz96+Xe3kxT3hAcJ7M8WS6BQnXgUspHN+jcvPiH8RAaAwkVIpumZE
+ 8CYBRa596G4rfH8zLkMFaWy4yLSWv2TkZyBesj56sqS/KlDfVsN+K8D/sE4XoGEwjEjN
+ qLSwNEfVcgWu7Fpvt6TvBzG0iSAUx99Ota0r/6mxzr1EUc3BUvqLcuHESQH8Yz/mAUVI
+ fCEw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796332121; x=1796936921;
+ d=1e100.net; s=20260707; t=1796332150; x=1796936950;
  h=in-reply-to:content-disposition:content-type:mime-version
  :references:message-id:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=xr7ApeTnLl4mRkhYr8hImhn5TLzXQS9HQ3cONu0SAG8=;
- b=a/JjWCFHRCQE3TUBZAUa9UHxtSBYY/fk0t2GE1V8SJUmT2EOf2lzBaxxeeQKpplgy0
- oKq2g5iKP/xNHiUhMHfoanMNiq1b0zTXJF0gYTPkBb5rQhfhFYyAsm51vB0qjMHNv7kn
- vZxk5a2nOzQiZZ9yGhpMyYKYIzDOJM+GOaivJVIwr57+rpyMkiCBs+Os4DJ7YuwaRuaH
- H32KO2WprYSG3+3jw6As8ee2mj2EigCa/VHs2VTbKT5mpAWZsksObQRPSoyH9rsSqPhb
- TIST5dUwVYpMfJac9guMD/NQQ4MOytr6rG9p+otyqXpMQyV8N6VSBI6P0kOQd3ISZaOD
- HYVg==
+ bh=Q8HzTy7PES1CPahD0AtP9aOWCpkKnF2/Qo5ucVSaiaI=;
+ b=WejJecLpJlFLbmjXG06EgCQCTwvkPhL++XecKv09hXcEtsdlvYMN9YyVZKD/jc5Z8k
+ R3dTiixAoxbz3jEbjGUCbkPXrPotd1oAK337EwlP67/uaK9g9h7XOuU5lUW1GKYguFJ4
+ aTHqVE0/Kl/jKZFMHBg2uhYTYzzGAuYDTXf/yDPB1pRkzRWKZyvjSurz4bWQuZtq66W3
+ ByfQ3iKC4vlyBDBi126gHfNlzEhPGVkM+yN1r+Qq3iB8mnGlz9eVXLonEgJlMFyQAgBo
+ pZ6qjPx/dbd02hMlyKUbUbG1hLmWZ0RdZGoURgHHjpp8lnQwF05TM8GiLLB2sei7yZAO
+ KGYQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErFhYDiQPmPd33VuZMHwj1T87pHRd0T2PQo2uVdb2jScQhFW7hJrU89b55FIW21bFjPP/omV5srVVjm0@nongnu.org
-X-Gm-Message-State: APuU4Z9NZyCw6G3mWZCs+wUZ33/lbY2GRe85wWuyc+x5yNmjRV0h0oGZ
- c6VL3n37Lx+N2JS4I7BqO5LSOWgh4fX3fbrZx+f8G3IeTxxQG9D/SrHdUfg1Xcuksg==
-X-Gm-Gg: AZFdTZdWzMW8i4Bc2l3SSlnxoEqwm7CdS/9uLE15f7PksTW2L1Khtgxkn1488Nwa6AG
- CYEMBtfl0Iknadhw10BOeH9CJKJGk/vWEDkagonCuum0B5SWrndG+YlfNVKjD3qTHioWqgtuaR3
- nTvBFirY+un3jlULhLggOVRVqwp8ifK5GAlCPQ8NlrS5RrFl5MwvK86pl+jTVG93JxYZvIJg+9F
- qZJ4Ze/FErkvp/cMpRVx3QbrjkF3EN0tkJZSV/wS+Gp9PXjSoSjedM5QN1DjsisQyXngZ+u+rR7
- hfMlzWzZuB1+IwOoYYsrrIjIlpjb5CR9o1gqDjupLcNYRHdaHQIYVyd7h13mZWStU7fVNST5kBa
- C2aQ2uerBI1bOXkvU9s2Y/E1EP0dRYVv8Q2gIFgK8Vnwrd9/O5sUh+xu7qhkku27P9fo4sfG+nj
- U9aO7WyNMk1QOgOE8/vWS5DJbuqW095WXwftmdobuoFRnloYqXPSb/xd0DXVqa9aW2AKxPN3emv
- r0o0q9M7xx03Fl8/cQDmDEb8qdFbQUxDaHmuCnXVLwETeyFFsB9oZV94/wlQHXS9hs0vlv9sjas
- dyOfmZQkipMqkHboN2lmZTv/qAlWEvuSW/y+JxZKLxH7G1B4tlk9lYOVCLPFMHzTUKwZPg==
-X-Received: by 2002:a05:600c:6d10:b0:4a1:e7d5:5132 with SMTP id
- 5b1f17b1804b1-4bbeacb08e9mr94055e9.3.1796332121122; 
- Thu, 03 Dec 2026 13:08:41 -0800 (PST)
+ AL+hErGvssNaZ9tYUveWi8JByo2/uffbHes0Qis37Xyu4W1aoPXRhpxvDsc2Z1NyP+9qQv6xtKtTCgZbayvS@nongnu.org
+X-Gm-Message-State: APuU4Z/hMiOJ+U6Kcxu7A3coy8FL0ZzKGBgSskXx5HExseYeqnj/1Fgl
+ 39+gjRGBP7otMIacwNrb4NWKKEeVWzDG8cNd6fvIHOVKFzWOm90qTuCpSnR+3+cQXA==
+X-Gm-Gg: AZFdTZcZaWfTTYm+IUrQSJlodyd93e0nW7V5dIthCtU0aIC5N1qWWX4ivgsWh1fPMyZ
+ MWJvXi2J/6lGUJI17eAQSg1XMPVdg7PQ68SVfOifYiU2rv85o1Zw6EJcBD4L7iqAl+7rMvDWhkr
+ H/IB29/JRok+ueYEEgO8YeLE7wXFnPi6rjajf4VVdwUohR1ZzgjJViTdylSSCsJqPCsxkJEO1SP
+ CN61w65TdJnDPSzBGQq8dVsedV6RKLCp2EZzien2PjtT6kfmdJ27aEhLTphinEIPYGEkMR1JK/g
+ adPRmz87W2kypdzoQpIxl43KZJdMOpKiMeo2FGfHwCCC60CxdQu4zKSaAZzbRVusY8xpKwq3XG1
+ 2axD38FN8Nv3RUc5/d/vKXJ17/aQlxryjOCKRLjH+nZg4dl8WVqJuihjMbyef/5ggtve/Xgocz5
+ hKqMYInIu9c10EO3WdmY2oL3KBLFllIn0GJ/86TIk2TjmxBIMm6ZbFnLgUNCISWwZ5hXIfZo674
+ sadRzVbvJ3BzELp7id6wv6pFpscav0as/NvNpgQJzJvVY6O6pu4WR+x+SQ9PPvWA4bFkZRNib+v
+ GgdPKAlNsuAvqjKgT5HHeB5a7ey3r8pp7k/eToHwwJB+DUM3s1bSRH0tB4aiUNraSy8YcQ==
+X-Received: by 2002:a05:600d:864f:20b0:4a1:6f41:90f9 with SMTP id
+ 5b1f17b1804b1-4bbead202c8mr34235e9.14.1796332149568; 
+ Thu, 03 Dec 2026 13:09:09 -0800 (PST)
 Received: from google.com (160.193.189.35.bc.googleusercontent.com.
  [35.189.193.160]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d174452809sm1391975f8f.53.2026.12.03.13.08.40
+ 5b1f17b1804b1-4bbe00792besm101579665e9.4.2026.12.03.13.09.08
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 13:08:40 -0800 (PST)
-Date: Thu, 3 Dec 2026 21:08:36 +0000
+ Thu, 03 Dec 2026 13:09:08 -0800 (PST)
+Date: Thu, 3 Dec 2026 21:09:05 +0000
 From: Mostafa Saleh <smostafa@google.com>
 To: Tao Tang <tangtao1634@phytium.com.cn>
 Cc: Peter Maydell <peter.maydell@linaro.org>,
@@ -79,18 +79,18 @@ Cc: Peter Maydell <peter.maydell@linaro.org>,
  Chao Liu <chao.liu@processmission.com>,
  Chen Baozi <chenbaozi@phytium.com.cn>,
  Jim MacArthur <jim.macarthur@linaro.org>
-Subject: Re: [PATCH v6 29/35] hw/arm/smmuv3: Harden security checks in MMIO
- handlers
-Message-ID: <axHaVAPfh_Mo94ol@google.com>
+Subject: Re: [PATCH v6 32/35] hw/arm/smmuv3: Reject IOMMU notifiers for
+ non-NS devices
+Message-ID: <axHacXDUR5tEjv7W@google.com>
 References: <20261114154623.3599750-1-tangtao1634@phytium.com.cn>
- <20261114161949.3648535-1-tangtao1634@phytium.com.cn>
+ <20261114162001.3648796-1-tangtao1634@phytium.com.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261114161949.3648535-1-tangtao1634@phytium.com.cn>
-Received-SPF: pass client-ip=2a00:1450:4864:20::330;
- envelope-from=smostafa@google.com; helo=mail-wm1-x330.google.com
+In-Reply-To: <20261114162001.3648796-1-tangtao1634@phytium.com.cn>
+Received-SPF: pass client-ip=2a00:1450:4864:20::32a;
+ envelope-from=smostafa@google.com; helo=mail-wm1-x32a.google.com
 X-Spam_score_int: -144
 X-Spam_score: -14.5
 X-Spam_bar: --------------
@@ -113,122 +113,47 @@ Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-23.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=unavailable autolearn_force=no
+	SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Nov 15, 2026 at 12:19:49AM +0800, Tao Tang wrote:
-> This patch hardens the security validation within the main MMIO
-> dispatcher functions (smmu_read_mmio and smmu_write_mmio).
+On Sun, Nov 15, 2026 at 12:20:01AM +0800, Tao Tang wrote:
+> VFIO and vhost IOMMU notifiers currently support only the Non-secure
+> system-memory path. Reject notifier registration for non-NS devices
+> instead of allowing an unsupported configuration.
 > 
-> First, accesses to the Secure register space are gated by whether
-> SECURE_IMPL is enabled. When it is disabled, all SMMU_S_* registers are
-> read-as-zero and write-ignored.
-> 
-> Second, the check for the input stream's security is made more robust.
-> It now validates not only the legacy MemTxAttrs.secure bit, but also
-> the .space field. This improves compatibility with Arm security space
-> handling.
-> 
-
-I feel like this should be squashed with patch 26, but no strong
-opinion.
-
 > Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
-> Reviewed-by: Pierrick Bouvier <pierrick.bouvier@linaro.org>
-> Reviewed-by: Jim MacArthur <jim.macarthur@linaro.org>
-> ---
->  hw/arm/smmuv3.c | 48 ++++++++++++++++++++++++++++++++++++++++++++++++
->  1 file changed, 48 insertions(+)
-> 
-> diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
-> index 5c3d8b4bd98..0c367dc5221 100644
-> --- a/hw/arm/smmuv3.c
-> +++ b/hw/arm/smmuv3.c
-> @@ -1455,6 +1455,12 @@ static bool smmu_strtab_base_writable(SMMUv3State *s, SMMUSecSID sec_sid)
->      return !smmu_enabled(s, sec_sid);
->  }
->  
-> +/* Check if the SMMU hardware itself implements Secure state features */
-> +static inline bool smmu_hw_secure_implemented(SMMUv3State *s)
-> +{
-> +    return FIELD_EX32(s->bank[SMMU_SEC_SID_S].idr[1], S_IDR1, SECURE_IMPL);
-> +}
-> +
->  static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
->  {
->      SMMUState *bs = ARM_SMMU(s);
-> @@ -1771,6 +1777,37 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
->      return 0;
->  }
->  
-> +/*
-> + * Helper function for Secure register access validation.
-> + *
-> + * Follow S_IDR1.SECURE_IMPL accessibility rules for SMMU_S_*:
-> + *  - SECURE_IMPL == 0: Secure state is not implemented; SMMU_S_* are RAZ/WI to
-> + *    all accesses.
-> + *  - SECURE_IMPL == 1: Non-secure accesses to SMMU_S_* are RAZ/WI.
-> + */
-> +static bool smmu_check_secure_access(SMMUv3State *s, MemTxAttrs attrs,
-> +                                     hwaddr offset, bool is_read)
-> +{
-> +    /* Check if the access is Secure */
-> +    if (!(attrs.space == ARMSS_Secure ||
-ARMSS_Secure is 0 and MEMTXATTRS_UNSPECIFIED has all fields zero except
-"unspecified", can we check for "unspecified" also or drop the
-ARMSS_Secure check?
+> Reviewed-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+> Reviewed-by: Eric Auger <eric.auger@redhat.com>
+
+Reviewed-by: Mostafa Saleh <smostafa@google.com>
 
 Thanks,
 Mostafa
 
-> +          attrs.secure == 1)) {
-> +        qemu_log_mask(LOG_GUEST_ERROR,
-> +            "%s: Non-secure %s at offset 0x%" PRIx64 "\n",
-> +            __func__, is_read ? "read" : "write", offset);
-> +        return false;
+> ---
+>  hw/arm/smmuv3.c | 7 +++++++
+>  1 file changed, 7 insertions(+)
+> 
+> diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
+> index 04955d0691b..9ca52a10a37 100644
+> --- a/hw/arm/smmuv3.c
+> +++ b/hw/arm/smmuv3.c
+> @@ -2663,6 +2663,13 @@ static int smmuv3_notify_flag_changed(IOMMUMemoryRegion *iommu,
+>      SMMUv3State *s3 = sdev->smmu;
+>      SMMUState *s = &(s3->smmu_state);
+>  
+> +    if (new != IOMMU_NOTIFIER_NONE && sdev->sec_sid != SMMU_SEC_SID_NS) {
+> +        error_setg(errp,
+> +                   "SMMUv3 does not support IOMMU notifiers for "
+> +                   "Secure devices");
+> +        return -EINVAL;
 > +    }
 > +
-> +    /* Check if the Secure state is implemented. */
-> +    if (!smmu_hw_secure_implemented(s)) {
-> +        qemu_log_mask(LOG_GUEST_ERROR,
-> +            "%s: Secure %s at offset 0x%" PRIx64
-> +            ": Secure state is not implemented\n",
-> +            __func__, is_read ? "read" : "write", offset);
-> +        return false;
-> +    }
-> +    return true;
-> +}
-> +
->  static bool smmuv3_reg_is_raz_wi(hwaddr offset, SMMUSecSID reg_sec_sid)
->  {
->      switch (offset) {
-> @@ -2065,6 +2102,11 @@ static MemTxResult smmu_write_mmio(void *opaque, hwaddr offset, uint64_t data,
->       * translate the Secure window to its bank-local register offsets.
->       */
->      if (offset >= SMMU_SECURE_REG_START) {
-> +        if (!smmu_check_secure_access(s, attrs, offset, false)) {
-> +            trace_smmuv3_write_mmio(offset, data, size, MEMTX_OK);
-> +            /* WI */
-> +            return MEMTX_OK;
-> +        }
->          reg_sec_sid = SMMU_SEC_SID_S;
->          offset -= SMMU_SECURE_REG_START;
->      }
-> @@ -2244,6 +2286,12 @@ static MemTxResult smmu_read_mmio(void *opaque, hwaddr offset, uint64_t *data,
->      /* CONSTRAINED UNPREDICTABLE choice to have page0/1 be exact aliases */
->      offset &= ~0x10000;
->      if (offset >= SMMU_SECURE_REG_START) {
-> +        if (!smmu_check_secure_access(s, attrs, offset, true)) {
-> +            /* RAZ */
-> +            *data = 0;
-> +            trace_smmuv3_read_mmio(offset, *data, size, MEMTX_OK);
-> +            return MEMTX_OK;
-> +        }
->          reg_sec_sid = SMMU_SEC_SID_S;
->          offset -= SMMU_SECURE_REG_START;
->      }
+>      if (new & IOMMU_NOTIFIER_DEVIOTLB_UNMAP) {
+>          error_setg(errp, "SMMUv3 does not support dev-iotlb yet");
+>          return -EINVAL;
 > -- 
 > 2.34.1
 > 
