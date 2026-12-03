@@ -1,52 +1,52 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B1A6606A322
-	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 17:13:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 408AA606A32F
+	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 17:15:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=fKJdIGm+
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=W+mkFwHH
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZAMN-0001JN-GO; Thu, 03 Dec 2026 12:12:43 -0500
+	id 1xZAMt-0003vp-5H; Thu, 03 Dec 2026 12:13:15 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <eric.auger@redhat.com>)
- id 1xZAL8-0008BI-AG
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 12:11:27 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ id 1xZALj-0000GK-DR
+ for qemu-devel@nongnu.org; Thu, 03 Dec 2026 12:12:14 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <eric.auger@redhat.com>)
- id 1xZAL3-0006gk-Jc
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 12:11:26 -0500
+ id 1xZALf-0006oD-JL
+ for qemu-devel@nongnu.org; Thu, 03 Dec 2026 12:12:02 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796317881;
+ s=mimecast20190719; t=1796317919;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=eFSCY3b6noiEYd24dBbtxFsTyUELRP5C7xTmmaOvYhM=;
- b=fKJdIGm+FQxjMJjgRKcfnhg4q6EAMR/MjNll+ftL1+0JL1WzGUyXR/03BYFV3LFjJbguLo
- IAzdUNGtz5bl9Mz8aUoKKZ0ZJwhGU6l0ewptGWjxhobsTmPTUcTtkVhRFCwKaqX2sGlN4/
- omokyrucnnQEW2zIDz9VwlByYf0I1TQ=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ bh=TEhawr2tauPbMENkX3hzAgd/KnxB0A15Aalh4Q+p2tE=;
+ b=W+mkFwHHRD3zbkBMKTRaAs8V8sa3T5HgffA4MDatU5JhqTIgSnDyG/E4NfhAQDa3+pm+ah
+ 0E41xu220VfoSzTDuI6rDyWizfihekvN9Jw+Y2K47U/24ur75x93obnk+LGrB6rIeaUrwF
+ 2gKYCNJyJv3Ii5FnR5kC/qq2iQHgz00=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-111-XIxApWi1NpC6wqn8Z_xtUQ-1; Thu,
- 3 Dec 2026 17:11:16 +0000
-X-MC-Unique: XIxApWi1NpC6wqn8Z_xtUQ-1
-X-Mimecast-MFC-AGG-ID: XIxApWi1NpC6wqn8Z_xtUQ_1796317874
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-202-tNnsO9AXNaC0rIh6nn0vKQ-1; Thu,
+ 3 Dec 2026 17:11:54 +0000
+X-MC-Unique: tNnsO9AXNaC0rIh6nn0vKQ-1
+X-Mimecast-MFC-AGG-ID: tNnsO9AXNaC0rIh6nn0vKQ_1796317912
 Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com
  (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 682BC18A9C76; Thu,  3 Dec 2026 17:11:00 +0000 (UTC)
+ by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 608BD1889B71; Thu,  3 Dec 2026 17:11:52 +0000 (UTC)
 Received: from eauger-thinkpadp1gen8.rmtfr.csb
  (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
  by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 0A5111955F7D; Thu,  3 Dec 2026 17:10:56 +0000 (UTC)
+ id 004051955F7D; Thu,  3 Dec 2026 17:11:48 +0000 (UTC)
 From: Eric Auger <eric.auger@redhat.com>
 To: eric.auger.pro@gmail.com, eric.auger@redhat.com, qemu-devel@nongnu.org,
  qemu-arm@nongnu.org, peter.maydell@linaro.org, shaju.abraham@nutanix.com,
@@ -55,25 +55,24 @@ To: eric.auger.pro@gmail.com, eric.auger@redhat.com, qemu-devel@nongnu.org,
 Cc: armbru@redhat.com,
 	mbawa@redhat.com,
 	cohuck@redhat.com
-Subject: [PATCH v11 06/20] target/arm/cpu-features.h: Remove SEBEP and TME
-Date: Thu,  3 Dec 2026 18:08:55 +0100
-Message-ID: <20261203171020.2594683-7-eric.auger@redhat.com>
+Subject: [PATCH v11 20/20] arm/cpu-features: Document ID reg properties
+Date: Thu,  3 Dec 2026 18:09:09 +0100
+Message-ID: <20261203171020.2594683-21-eric.auger@redhat.com>
 In-Reply-To: <20261203171020.2594683-1-eric.auger@redhat.com>
 References: <20261203171020.2594683-1-eric.auger@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
-Received-SPF: pass client-ip=170.10.129.124;
+Received-SPF: pass client-ip=170.10.133.124;
  envelope-from=eric.auger@redhat.com; helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: 3
-X-Spam_score: 0.3
-X-Spam_bar: /
-X-Spam_report: (0.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.24,
+X-Spam_score_int: -29
+X-Spam_score: -3.0
+X-Spam_bar: ---
+X-Spam_report: (-3.0 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.24,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -92,86 +91,171 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-FEAT_TME (Transactional Memory Extension) and FEAT_SEBEP (Synchronous
-Exception-based Event Profiling) are both withdraw architecture features.
+From: Cornelia Huck <cohuck@redhat.com>
 
-They are not permitted to be included in any version of the
-architecture. So let's remove them. Those fields are now RES0.
+Add some documentation for how individual ID registers can be
+configured with the host cpu model.
 
 Signed-off-by: Eric Auger <eric.auger@redhat.com>
+Signed-off-by: Cornelia Huck <cohuck@redhat.com>
 
 ---
 
-This was found by inspecting the differences between the field
-descriptions in target/arm/cpu-features.h versus those in
-generated target/arm/cpu-idregs.h.inc.
-
-Other differences are:
-- CCSIDR_EL1: cpu-features.h describes both layouts, with and without
-  FEAT_CCIDX while cpu-idregs.h.inc only describes the layout with
-  FEAT_CCIDX, ie.  the 64b version of CCSIDR_EL1
-
-- only in cpu-features.h: debug AArch32
-  DBGDEVID, DBGDEVID1, DBGDIDR
-
-- only in cpu-idregs.h.inc:
-  CCSIDR2, DCZID, GMID, MPIDR, ID_AA64DFR1/2, ...
-
-- Some field names differ: capital letter and also specifically 3
-  fields have different names:
-  - ID_AA64ZFR0(_EL1): BFLOAT16 (cpu-features.h) vs BF16 in cpu-idregs.h.inc
-  - MVFR1(_EL1): MVE (M-profile only) vs SIMDLS in cpu-idregs.h.inc
-  - MVFR1(_EL1): FP16 (M-profile only) vs SIMDHP
-  For those cpu-idregs.h.inc naming seem to be the good ones listed in
-  2026-09 spec
+9 -> 10:
+- document the fact some props may be willingly hidden because they
+  conflict with legacy composite options
+- mention max model too
 ---
- target/arm/cpu-features.h | 2 --
- target/arm/cpu.h          | 5 -----
- 2 files changed, 7 deletions(-)
+ docs/system/arm/cpu-features.rst | 111 ++++++++++++++++++++++++++++---
+ 1 file changed, 102 insertions(+), 9 deletions(-)
 
-diff --git a/target/arm/cpu-features.h b/target/arm/cpu-features.h
-index b0edec2837..6f3c972d98 100644
---- a/target/arm/cpu-features.h
-+++ b/target/arm/cpu-features.h
-@@ -200,7 +200,6 @@ FIELD(ID_AA64ISAR0, SHA1, 8, 4)
- FIELD(ID_AA64ISAR0, SHA2, 12, 4)
- FIELD(ID_AA64ISAR0, CRC32, 16, 4)
- FIELD(ID_AA64ISAR0, ATOMIC, 20, 4)
--FIELD(ID_AA64ISAR0, TME, 24, 4)
- FIELD(ID_AA64ISAR0, RDM, 28, 4)
- FIELD(ID_AA64ISAR0, SHA3, 32, 4)
- FIELD(ID_AA64ISAR0, SM3, 36, 4)
-@@ -374,7 +373,6 @@ FIELD(ID_AA64DFR0, PMUVER, 8, 4)
- FIELD(ID_AA64DFR0, BRPS, 12, 4)
- FIELD(ID_AA64DFR0, PMSS, 16, 4)
- FIELD(ID_AA64DFR0, WRPS, 20, 4)
--FIELD(ID_AA64DFR0, SEBEP, 24, 4)
- FIELD(ID_AA64DFR0, CTX_CMPS, 28, 4)
- FIELD(ID_AA64DFR0, PMSVER, 32, 4)
- FIELD(ID_AA64DFR0, DOUBLELOCK, 36, 4)
-diff --git a/target/arm/cpu.h b/target/arm/cpu.h
-index b2f393f501..9dc09f5637 100644
---- a/target/arm/cpu.h
-+++ b/target/arm/cpu.h
-@@ -1511,10 +1511,6 @@ void pmu_init(ARMCPU *cpu);
- #define SCTLR_DSSBS_64 (1ULL << 44) /* v8.5, AArch64 only */
- #define SCTLR_TWEDEn  (1ULL << 45)  /* FEAT_TWED */
- #define SCTLR_TWEDEL  MAKE_64_MASK(46, 4)  /* FEAT_TWED */
--#define SCTLR_TMT0    (1ULL << 50) /* FEAT_TME */
--#define SCTLR_TMT     (1ULL << 51) /* FEAT_TME */
--#define SCTLR_TME0    (1ULL << 52) /* FEAT_TME */
--#define SCTLR_TME     (1ULL << 53) /* FEAT_TME */
- #define SCTLR_EnASR   (1ULL << 54) /* FEAT_LS64_V */
- #define SCTLR_EnAS0   (1ULL << 55) /* FEAT_LS64_ACCDATA */
- #define SCTLR_EnALS   (1ULL << 56) /* FEAT_LS64 */
-@@ -1828,7 +1824,6 @@ static inline void xpsr_write(CPUARMState *env, uint32_t val, uint32_t mask)
- #define SCR_ECVEN             (1ULL << 28)
- #define SCR_TWEDEN            (1ULL << 29)
- #define SCR_TWEDEL            MAKE_64BIT_MASK(30, 4)
--#define SCR_TME               (1ULL << 34)
- #define SCR_AMVOFFEN          (1ULL << 35)
- #define SCR_ENAS0             (1ULL << 36)
- #define SCR_ADEN              (1ULL << 37)
+diff --git a/docs/system/arm/cpu-features.rst b/docs/system/arm/cpu-features.rst
+index 10b0eff27e..13454783cf 100644
+--- a/docs/system/arm/cpu-features.rst
++++ b/docs/system/arm/cpu-features.rst
+@@ -2,8 +2,11 @@ Arm CPU Features
+ ================
+ 
+ CPU features are optional features that a CPU of supporting type may
+-choose to implement or not.  In QEMU, optional CPU features have
+-corresponding boolean CPU proprieties that, when enabled, indicate
++choose to implement or not.  QEMU provides two different mechanisms
++to configure those features:
++
++1. For most CPU models, optional CPU features may have
++corresponding boolean CPU properties that, when enabled, indicate
+ that the feature is implemented, and, conversely, when disabled,
+ indicate that it is not implemented. An example of an Arm CPU feature
+ is the Performance Monitoring Unit (PMU).  CPU types such as the
+@@ -31,6 +34,34 @@ running guests in AArch32.
+ CPU features that are inherently specific to KVM are
+ prefixed with "kvm-" and are described in "KVM VCPU Features".
+ 
++2. Additionally, the ``host`` and ``max`` CPU models on KVM allow
++overwriting a subset of the ID register fields. Not all ID register
++fields are writable: this depends on the host. For those which are
++writable, and for those only, these models expose
++``SYSREG_<IDREG>_<FIELD>`` properties. IDREG and FIELD names are those
++used in the ARM Architecture Reference Manual. QEMU may still omit some
++writable fields that conflict with legacy composite options (for example
++EL3/secure, MTE, SVE, or pauth).
++
++Values set with those properties override the initial values retrieved
++from the vCPU after legacy composite property settings (``sve``,
++``pauth``, ...) have been applied, whether at machine level or at vCPU
++level.
++
++``SYSREG_<IDREG>_<FIELD>`` properties are applied at the end of the chain
++and do not substitute for legacy composite options. In other words, if
++you want to use pauth, you still need to set ``pauth=on``. Indeed legacy
++options do more than exposing a different value for ID registers. They
++may also interact with KVM to prepare the vCPU for this feature (for
++instance at vCPU init time). Whereas ``SYSREG_<IDREG>_<FIELD>`` properties
++only change the final value of the ID register. Inconsistent settings
++between legacy composite options (at machine level or CPU level) which
++impact the vCPU and low-level ``SYSREG_<IDREG>_<FIELD>`` properties are
++rejected. ``SYSREG_<IDREG>_<FIELD>`` properties are essentially used to
++tune the ``host``/``max`` vCPU model so that it allows migration between
++different hardware.
++
++
+ CPU Feature Probing
+ ===================
+ 
+@@ -126,13 +157,21 @@ A note about CPU models and KVM
+ 
+ Named CPU models generally do not work with KVM.  There are a few cases
+ that do work, e.g. using the named CPU model ``cortex-a57`` with KVM on a
+-seattle host, but mostly if KVM is enabled the ``host`` CPU type must be
+-used.  This means the guest is provided all the same CPU features as the
+-host CPU type has.  And, for this reason, the ``host`` CPU type should
+-enable all CPU features that the host has by default.  Indeed it's even
+-a bit strange to allow disabling CPU features that the host has when using
+-the ``host`` CPU type, but in the absence of CPU models it's the best we can
+-do if we want to launch guests without all the host's CPU features enabled.
++seattle host, but mostly if KVM is enabled, the ``host`` CPU model must be
++used.
++
++Using the ``host`` type means the guest is provided all the same CPU
++features as the host CPU type has.  And, for this reason, the ``host``
++CPU type should enable all CPU features that the host has by default.
++
++In case some features need to be tuned for the guest, and the host kernel
++supports it, the ``host`` and ``max`` models can be instructed to change
++individual ID register field values. This is especially useful for
++migration purposes.
++However, this interface will not allow configuring an arbitrary set of
++features; the ID registers must describe a subset of the host's features,
++and all differences to the host's configuration must actually be supported
++by the kernel to be deconfigured.
+ 
+ Enabling KVM also affects the ``query-cpu-model-expansion`` QMP command.  The
+ affect is not only limited to specific features, as pointed out in example
+@@ -169,6 +208,15 @@ disabling many SVE vector lengths would be quite verbose, the ``sve<N>`` CPU
+ properties have special semantics (see "SVE CPU Property Parsing
+ Semantics").
+ 
++Additionally, if supported by KVM on the host kernel, the ``host`` and
++``max`` CPU models may be configured via individual ID register field
++properties, for example::
++
++  $ qemu-system-aarch64 -M virt -cpu host,SYSREG_ID_AA64ISAR0_EL1_DP=0x0
++
++This forces ID_AA64ISAR0_EL1 DP field to 0. The same property syntax works
++with ``-cpu max``.
++
+ KVM VCPU Features
+ =================
+ 
+@@ -495,3 +543,48 @@ Legal values for ``S`` are 30, 34, 36, and 39; the default is 30.
+ 
+ As with ``x-rme``, the ``x-l0gptsz`` property may be renamed or
+ removed in some future QEMU release.
++
++Configuring CPU features via ID register fields
++===============================================
++
++Note that this is currently only supported under KVM, and with the
++``host`` or ``max`` CPU models.
++
++Querying available ID register fields
++-------------------------------------
++
++QEMU will create properties for ID register fields that are reported as
++being writable by the kernel, known to the QEMU instance, and not omitted
++because they conflict with legacy composite options. Therefore, the same
++QEMU binary may expose different properties when run under a different
++kernel.
++
++To find out the available ID register field properties, use the
++``query-cpu-model-expansion`` QMP command::
++
++  (QEMU) query-cpu-model-expansion type=full model={"name":"host"}
++  {"return": {
++   "model": {"name": "host", "props": {
++   "SYSREG_ID_AA64PFR0_EL1_EL2": 1, "SYSREG_ID_AA64ISAR2_EL1_CLRBHB": 0,
++   "SYSREG_CTR_EL0_L1Ip": 3, "SYSREG_CTR_EL0_DminLine": 4,
++   "SYSREG_ID_AA64MMFR0_EL1_BIGEND": 1, "SYSREG_ID_AA64MMFR1_EL1_ECBHB": 0,
++   "SYSREG_ID_AA64MMFR2_EL1_CnP": 1, "SYSREG_ID_DFR0_EL1_PerfMon": 4,
++   "SYSREG_ID_AA64PFR0_EL1_DIT": 0, "SYSREG_ID_AA64MMFR1_EL1_HAFDBS": 2,
++   "SYSREG_ID_AA64ISAR0_EL1_FHM": 0, "SYSREG_ID_AA64ISAR2_EL1_CSSC": 0,
++   "SYSREG_ID_AA64ISAR0_EL1_DP": 1, (...)
++   }}}}
++
++If a certain field in an ID register does not show up in this list, it is
++either not writable with the specific host kernel, unknown to this QEMU
++build, or intentionally not exposed because it overlaps a legacy composite
++option.
++
++A note on compatibility
++-----------------------
++
++A common use case for providing a defined set of ID register values is
++to be able to present a fixed set of features to a guest, often referred
++to as "stable guest ABI". This may take the form of ironing out differences
++between two similar CPUs with the intention of being able to migrate
++between machines with those CPUs, or providing the same CPU across Linux
++kernel updates on the host.
 -- 
 2.56.1
 
