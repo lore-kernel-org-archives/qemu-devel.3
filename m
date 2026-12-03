@@ -1,82 +1,82 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DE95606A32C
-	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 04:52:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83DDF606A322
+	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 04:53:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fv6/F/JQ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OAAS9hov
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYyn6-0002hO-UW; Wed, 02 Dec 2026 23:51:32 -0500
+	id 1xYyn6-0002gK-Cs; Wed, 02 Dec 2026 23:51:32 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xYyn4-0002cv-1c
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 23:51:30 -0500
-Received: from mail-pj1-x102a.google.com ([2607:f8b0:4864:20::102a])
+ id 1xYyn2-0002bL-Ay
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 23:51:28 -0500
+Received: from mail-pg1-x530.google.com ([2607:f8b0:4864:20::530])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xYyn2-0002OS-E7
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 23:51:29 -0500
-Received: by mail-pj1-x102a.google.com with SMTP id
- 98e67ed59e1d1-3b41e5a1719so5859625a91.3
- for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 20:51:28 -0800 (PST)
+ id 1xYyn0-0002Lo-KH
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 23:51:28 -0500
+Received: by mail-pg1-x530.google.com with SMTP id
+ 41be03b00d2f7-cc758830601so9929383a12.2
+ for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 20:51:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796273487; x=1796878287; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1796273485; x=1796878285; darn=nongnu.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=EIv+3ZHKdjrwNxv3ff2B3bDDz1onT5jv0AZtO3zCkKg=;
- b=fv6/F/JQPD9YXZkIAXHHzcJcUG70lrKkGyIHNwu6vL2n8o/kpLljXf6DnJuhUYriek
- ilP0cCSp4ufsmVoxbfmIEflIL2LUYn9WAl3dbaE8X7LjVjC/M++QXg+6iL19Jhe7MTY9
- Qw0dNfZ1LK4AeADdBUvEgnBjFwMStmCO3luBkA9INgEw6kpD/6HJ2a0vqh7JFdREPoVC
- Hx/PqT7nxJIXns+TRUVCC43GE83h0q0JukSnDG2TxDWXrCQkEv8AEK7p2yjpHTo7pI/+
- CNREPKQaat85yM4ZsxLxlNpO9vzqcne7cS5lnd2ZeuUN+bNsIYVaWWzhC7sbN+TkY+Y3
- kPBw==
+ bh=T2Vgz38koQDUK7yC+zMCJtTiJ+8t6xHWRlyE3UCfqR4=;
+ b=OAAS9hovQ0zllmZAyHgYmYp5TYKgnzJiVXSUs5tJNqg5CtsXqsDpSZSXixVqu4dbFF
+ kNeJ7zQQ0drTVG81x1VtZAh+/RKMOIMJuyhAQ5YqrH4d6o5vcHQJbi/3gAWekL+mwIA4
+ Zj9p1fZIrmiJAcxNl7HCqv7eMEiJ7IO5tuLBkfRgSCb2TOejEFJnCM0YDdXD+pNzojyn
+ XtOACw9OKFqSuXGdvHsxBUER+FESaCpE+DjaH3WiJHv4YdRPHJJi1ZxKABeV1VufFVmD
+ Epfb3AhP/CXC8Ms1njcsyBW2xmujsHQaK7fbsPEgbQbm9YhbJC2uXOUMA79212KYcQo9
+ gk4Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796273487; x=1796878287;
+ d=1e100.net; s=20260707; t=1796273485; x=1796878285;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=EIv+3ZHKdjrwNxv3ff2B3bDDz1onT5jv0AZtO3zCkKg=;
- b=cAOJVwno3PI1GTPDNzvVbJmYSZz9Gyo0Lz6QNe7xZy8U8ysgqmlgTlNiCCj1kuzh3K
- eiTDUp06uv0alL/cOT4NX2ZDmIvy/KzqHgd9TBuTRvc7GoSsTzBcFO7Xv3tJP3j1ypng
- fUD1GKMiZX+QYJGne0NRYzoIxqcsYev9JCO6/AiqHogNuwDkKdfJgw+OfZzW0Um35tDs
- NPGSDqbUrh34pgA66Hmj9mixLd6JTyKUjGmUjRKFTZ8ZDCv+rUKOj4lEPz+m+z0+q75q
- ZJASgNG6hqExJd3u9UKu5B7NleY7v3ZQy/uOI1/zP1lzCSinUFwSLj8Jk8i+KAaXmyE3
- PZ8A==
-X-Gm-Message-State: APuU4Z9ZrwsX3AWj3GGUzJAJV6AwTicMDyh9g2yFfpRA8tTZ9zda6GA9
- uJ3OvPAol8EXSotrIA06x6F2VMj+5XrINPxw0yxYEtL9S+fVvGQ2DbYd
-X-Gm-Gg: AZFdTZexvLTzHhM2TNRPWRqoJRFPpnVIu7I5y1bphadQ3X3W09plU/c8+09zR0a3zlu
- mbMllJxi8PAD6qkbKanH72csVpKIEpQ3NFkF+avTKnxSN0jElEPgyLJybgahm/cLWeue8yZFvtp
- dVk59Y5l4+9qRcAVcbyx5SUzBugzl/cNprCPFIghOdxs47giEpf41LBdAdnnapfdIGFQdkquoEa
- RDFMjs8skv/AP0VnLLpMVPplqvedd9TivYpgTnC7b5mCe7tP0Wuf8ye6EOeWQw068J84VJ574yM
- d6jQa2+8mZc5uINFkJojDc9mo6P/CgML+Z1ft1Y6b2DKJHHRyfeoGtVzB0IcLuluwcbjp0b+hcD
- JIkTVtJS2hzicv3e6INqcSLqVKWbQx3jB6OyguVcSR0JS7E2FubFK3/kw1PdL4qMkKga0OuvpZz
- O0JqwEaJcxw6UOEfAj7n5ivdV4zEN4AEsND7QaQwqT03xvYFDjB+AIq71iE8VGOqZErTKwKMlTn
- AF7/2fM0ZQt2f92SGR2AKMCmgH9NORl3SlgmqlCX9sAGK0sAjK2So9z8wgqnToUleAR5Gwenin4
- Vxgr92QArGMyngeTf/EWxg3IwiEbWPmzFEi7O6jMZP31rbVVIrbHPsIh4+1yRPZV19JcYRmtD1h
- 0Ag3rGwgtBxv50NucCd+gkXiJVQdrc6Y=
-X-Received: by 2002:a17:90b:2cce:b0:3ac:a521:953 with SMTP id
- 98e67ed59e1d1-3b41c982ee6mr42614047a91.46.1796273487023; 
- Wed, 02 Dec 2026 20:51:27 -0800 (PST)
+ bh=T2Vgz38koQDUK7yC+zMCJtTiJ+8t6xHWRlyE3UCfqR4=;
+ b=J4DRweKwHJgOABQpFppGQwwUJh3i+GWu0k0lLOoxz2iRKmfogiYvWlnfVnPb2wi9VP
+ +LtZKfT+gDduTJqTGCZTi/YPNemQA5CrjR53PxsYuSq8KId2ZNSTtMRixgarMMD9F+sq
+ GGul3GRc8GZTdkxNxu0HjW39jRk97LIv5XhbZCwygCMiuh5gSnI4+tAbyrsohNiNAG4Y
+ XIKx2pI6X4r2RTIY+WYSJTwr7i23dRIZRt/h7q6opOeesjL9C3992geMKEC6YKeDcozl
+ CP58NyXitwKCHgjpS2sDz47ziIzkQRCrpfq2UOMONVTrtTmnGOr7N2aMp8MnfFmHpNeO
+ qZUA==
+X-Gm-Message-State: APuU4Z+RNLmcUzhOjJTJSQ55uGC3Vh8lbm2Id08mAdCyEsUH0wmSLxzr
+ m9On7IgWn+tePlcWglBPSvIAppGfFMqAEF4oM6oEmk2mhi2MmM4nXEnM
+X-Gm-Gg: AZFdTZeDVUp9fl4eiQP96nO7bmT04y9qWd6Tf9U/YC+nAM/L/I/hJQ1bv+LT6oBOEcR
+ PYfeX+EYcbs9cWGylCk/ue7o/vP5hRQUPZPqerShjFqalHJ3f8zUlfS+XrtakBVPbeHmUm+VzYh
+ NGilIiBA9/bJBXwefilHBhWcPiqgrd+fJiLKo4eSlQUZjbitwQb88ZPkGJ+ztcnCvAZxVT4kZBY
+ S4SpbHnTE6kXpBb6y+vgQDJVhMHfgjg/deCwCEBes8SAhcXD0P1/U+rXqDK3wEZJgrkESby7MH+
+ aLwCOPGeehfAbuitHxMIhm4QERiLvr1/eMyi74l6LH5MsCcOn3okCj8Q1XFlIe7vy6hRhbhQ9tu
+ 7omlpC8veCAlAnbFpsPBWnxXkFRiVWmtBvT/t+9CbYvGGf4xW5kRe6kuRvKUNugok35FXPyp2AZ
+ cfTjt63nJO1qkdAbzKH56QQ0i48iKRR6tRRUIJe/2e69iqyFzwn4ukT104uegoY8ikoIVc2Y+ho
+ h3e4edxgGOHIc7L+SNUSvZ8LgOtMAJA6FYWfJ4bkZcBQQjQkqGq+cCBQKGwwqrk2vlQ5bpO6+iB
+ 8ujuizfFVkCIVxj3elJeSVPBdeDboQN5jVu7YyaPj9DVVPuEtT/AE+pAkXZEzQjQnIhgKtLOOl4
+ 1WkgBxiyNc96bsxd+5ZaA69iZkwtS3Ic=
+X-Received: by 2002:a17:90a:e7d0:b0:3b4:1877:8d31 with SMTP id
+ 98e67ed59e1d1-3b41c97b893mr46455539a91.55.1796273485284; 
+ Wed, 02 Dec 2026 20:51:25 -0800 (PST)
 Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
  [2605:bc80:3010:104:21e:67ff:fefd:7034])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b5c784e6d1sm2274344a91.5.2026.12.02.20.51.26
+ 98e67ed59e1d1-3b5c784e6d1sm2274344a91.5.2026.12.02.20.51.24
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 20:51:26 -0800 (PST)
+ Wed, 02 Dec 2026 20:51:24 -0800 (PST)
 From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Thu, 03 Dec 2026 04:51:18 +0000
-Subject: [PATCH 5/7] hw/timer/slavio_timer: Migrate from legacy_reset to
+Date: Thu, 03 Dec 2026 04:51:16 +0000
+Subject: [PATCH 3/7] hw/timer/sifive_pwm: Migrate from legacy_reset to
  Resettable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261203-reset-timer-nonarm-v1-5-67415f7726c7@gmail.com>
+Message-Id: <20261203-reset-timer-nonarm-v1-3-67415f7726c7@gmail.com>
 References: <20261203-reset-timer-nonarm-v1-0-67415f7726c7@gmail.com>
 In-Reply-To: <20261203-reset-timer-nonarm-v1-0-67415f7726c7@gmail.com>
 To: qemu-devel@nongnu.org
@@ -90,8 +90,8 @@ Cc: "Michael S. Tsirkin" <mst@redhat.com>,
  Yoshinori Sato <yoshinori.sato@nifty.com>, 
  =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
 X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::102a;
- envelope-from=aleszlucero@gmail.com; helo=mail-pj1-x102a.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::530;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pg1-x530.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -118,41 +118,41 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Convert slavio_timer from the deprecated device_class_set_legacy_reset()
+Convert sifive_pwm from the deprecated device_class_set_legacy_reset()
 interface to the three-phase Resettable interface, implementing the hold phase.
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 ---
- hw/timer/slavio_timer.c | 7 ++++---
+ hw/timer/sifive_pwm.c | 7 ++++---
  1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/hw/timer/slavio_timer.c b/hw/timer/slavio_timer.c
-index eccdc532fb..cae0c315c4 100644
---- a/hw/timer/slavio_timer.c
-+++ b/hw/timer/slavio_timer.c
-@@ -367,9 +367,9 @@ static const VMStateDescription vmstate_slavio_timer = {
-     }
- };
+diff --git a/hw/timer/sifive_pwm.c b/hw/timer/sifive_pwm.c
+index 4f4f566cd4..a081ab3edd 100644
+--- a/hw/timer/sifive_pwm.c
++++ b/hw/timer/sifive_pwm.c
+@@ -371,9 +371,9 @@ static void sifive_pwm_write(void *opaque, hwaddr addr,
+     sifive_pwm_set_alarms(s);
+ }
  
--static void slavio_timer_reset(DeviceState *d)
-+static void slavio_timer_hold_reset(Object *obj, ResetType type)
+-static void sifive_pwm_reset(DeviceState *dev)
++static void sifive_pwm_hold_reset(Object *obj, ResetType type)
  {
--    SLAVIO_TIMERState *s = SLAVIO_TIMER(d);
-+    SLAVIO_TIMERState *s = SLAVIO_TIMER(obj);
-     unsigned int i;
-     CPUTimerState *curr_timer;
+-    SiFivePwmState *s = SIFIVE_PWM(dev);
++    SiFivePwmState *s = SIFIVE_PWM(obj);
+     uint64_t now = qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL);
  
-@@ -437,8 +437,9 @@ static const Property slavio_timer_properties[] = {
- static void slavio_timer_class_init(ObjectClass *klass, const void *data)
+     s->pwmcfg = 0x00000000;
+@@ -444,8 +444,9 @@ static void sifive_pwm_realize(DeviceState *dev, Error **errp)
+ static void sifive_pwm_class_init(ObjectClass *klass, const void *data)
  {
      DeviceClass *dc = DEVICE_CLASS(klass);
 +    ResettableClass *rc = RESETTABLE_CLASS(klass);
  
--    device_class_set_legacy_reset(dc, slavio_timer_reset);
-+    rc->phases.hold = slavio_timer_hold_reset;
-     dc->vmsd = &vmstate_slavio_timer;
-     device_class_set_props(dc, slavio_timer_properties);
- }
+-    device_class_set_legacy_reset(dc, sifive_pwm_reset);
++    rc->phases.hold = sifive_pwm_hold_reset;
+     device_class_set_props(dc, sifive_pwm_properties);
+     dc->vmsd = &vmstate_sifive_pwm;
+     dc->realize = sifive_pwm_realize;
 
 -- 
 2.53.0
