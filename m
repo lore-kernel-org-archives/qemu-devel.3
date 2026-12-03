@@ -1,149 +1,108 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF732606A322
-	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 17:16:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D9B5606A322
+	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 17:16:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KrNiwqL9;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hTWcjnK1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UaIJuRIX
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZAPW-0006lf-2T; Thu, 03 Dec 2026 12:15:58 -0500
+	id 1xZAPp-0007Jd-Kd; Thu, 03 Dec 2026 12:16:21 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xZAP4-0006Vb-P2
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 12:15:32 -0500
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xZAP3-0001Vp-5Y
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 12:15:30 -0500
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B3FmTl73918660
- for <qemu-devel@nongnu.org>; Thu, 3 Dec 2026 17:15:27 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- R/5i/dO199gmilCa6iJ5N75AGGNQnQ90aTRtDHrIY18=; b=KrNiwqL9WCD2oRns
- Eq1/m82j7DfrSFgaPYhzFLyrlsY5B4yxBe7IctWjwTPYxup6G9dvc8+muLPQFhmX
- CxrxezMwCp4z6o03BqIlHrgVnfnPTofXjkIMSgSB/g9tBLoWkEhf8Affva2gW1zk
- JTS2dQ6gYzl+rK/SRsIhLd3jOYSPDjJ0zuf7BuRKrjykOUkMjUjXX0quWYTeBmT0
- dR+enqICDf9j5pM6jFCD3XLhLBh7jp8u4/KKwR3OL/i5TzkfTXnYVFQTiPV/BIZP
- CtpaFbX2NoqZUczIYrbwL5rRu2V59LCy52GzZo7rVZ1qKBU05w9fmxfkp/3sVirZ
- 2mJqLA==
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com
- [209.85.214.197])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb7xq1c2t-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Thu, 03 Dec 2026 17:15:27 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id
- d9443c01a7336-2f05b674e3eso854455ad.0
- for <qemu-devel@nongnu.org>; Thu, 03 Dec 2026 09:15:27 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xZAPa-00074a-Di
+ for qemu-devel@nongnu.org; Thu, 03 Dec 2026 12:16:02 -0500
+Received: from mail-pl1-x632.google.com ([2607:f8b0:4864:20::632])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xZAPY-0001ZX-De
+ for qemu-devel@nongnu.org; Thu, 03 Dec 2026 12:16:02 -0500
+Received: by mail-pl1-x632.google.com with SMTP id
+ d9443c01a7336-2f02ee04378so1115945ad.1
+ for <qemu-devel@nongnu.org>; Thu, 03 Dec 2026 09:16:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796318126; x=1796922926; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=R/5i/dO199gmilCa6iJ5N75AGGNQnQ90aTRtDHrIY18=;
- b=hTWcjnK1Pb3JacNM77k3CKOCepB6ncKgQO6HVIMRhu3LUZ8cOgOZwaR0M+ZisAOQBh
- YU2Mg3apnuAQAhubSXfjEs7ELLAl496VvQTi8tunnpSfXY5+o8Uxx/dtqCn7cGapl9Xn
- TEyWyGS66ZwCNY/QvaAkV3dfDR5lp73Ft9FUuAREef7Y+da0l3iILzU+RNzlcRru+sPV
- 6Qcms2ey+u/iOdgVlo1IjS3oiQgeCBhdhybz81xf53fMqxWkw4zkH5mdsAiDuaqRfo1+
- v1RHeXk3q/vL6kpTCNFZUqIGsJvGlWwbHQC2d6vgLrVU2w3myU78K9Y3/7CLei4sImeH
- 5fTw==
+ d=gmail.com; s=20260707; t=1796318159; x=1796922959; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=CN3YlJyzpjcf8jSLC2Cr8Pqyhv1Rtw/Xd4rJD69cdCY=;
+ b=UaIJuRIXVk/lY3mDnfoTPArgUMOWCXwbwdScaW5hQXpShJJr4cC0VlK2uz61OtBM8g
+ 9qTI1kTUxKia6W7PFr+pDlZtmv+2H1JffSJRdyjEYVEN1sKaQMQHikooDf2Pxi+/wXH3
+ flsxzvD8QgKdnr3BMwrIvCTm95OKZiQOulZKmTZZWqM1AlmYc4qPYxBhq8PcJYsY1Ih7
+ ThdKmC7iH7TYM3T+0n1DYwcpNeArU7QisNjf4OzpsjZuWXfA6WLtGkuJXBZ4IiQpFuIj
+ ohOupzLgnXwaXXLANp4a45x6oUcyJd5upvSatxxxN5+O9a9q6DVBAf0UgtA32TZLzQcy
+ /FrA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796318126; x=1796922926;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=R/5i/dO199gmilCa6iJ5N75AGGNQnQ90aTRtDHrIY18=;
- b=Do3521f92rdCI26dhaJz9ZWdVxBlJvFQn02oArwD3O7fAUCY/9JqLPunqX73159HRC
- l6vMX7E22VE+t7RWxqnAlvSbsA0J+0JPOEp2S+SxSTjowXU0I3oeGo33htm2v1+Kl+1y
- of1WEK4HNX8Pm4oBnvk05NqP3gADB2jcnK26RbOJxPm3WTwhKnCrfahZJh7w3wUj4r2g
- etMjFAk8wP1f3Anueh6sP5gmjI3AEgITcImzGgyK9g6JdZojd+au2Ps83Ilcr5x6Hxt+
- VxJv0e3bm0Qi50XlBFUcGyC2eziYo5HrmaluJuv/IpbWmLjf8jw2hm1pKiP6o6DcWfje
- ezsg==
+ d=1e100.net; s=20260707; t=1796318159; x=1796922959;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=CN3YlJyzpjcf8jSLC2Cr8Pqyhv1Rtw/Xd4rJD69cdCY=;
+ b=J2sx71uUEsYyRMkOu43MXJXAu99w1ckNNmW5LkTWglQmT0M1nvoXGwBpEtkW0ycavk
+ 2IUhe8xrTqXfLqU9oDCA+gq304y5tjDxYe1v7stavVBZhAWQJbqINzyYRh2BJndur8zo
+ EGYPKLwfRvLI269dtUZtmoqNJMw/2ujAd17RIT4/VwuPYziKu0ekizSX5VStqBeeB4i1
+ Llj3deXLspMyNBC1X1itfi+Vz+ZsTA4Fzg5/jii2Ha7skUeh2MmHVWow5wwm9c0LaH9X
+ TSIF8alrakYGJjabGVXk5ukAIKVI6xQuP7A/B30RLQ/+/37DYnAIH+c0LAEz4eRK2icm
+ klaw==
 X-Forwarded-Encrypted: i=1;
- AL+hErFmQYtr51tvCgk15pdSHEjG4rt0ucBkeShOTLztSgP4NbN/g6tbuZSvJPXmovOj65PCRPPPAZbUr4cy@nongnu.org
-X-Gm-Message-State: APuU4Z+q6QFiFi3i6DH5MdvANXrYtV9B09pPVs1H4yLyH8bhWN9JSfyq
- WV7GOPNp1/p+UsPO/VDD356B5btbMa/cTSHo17Y2u5+VSapu+6LCZwzr1hQD5/yQw3zmRB5yj9v
- /ROuAzw9JsYz3x9RKhOiOIWYOGIuoIV+iA3Nsrke/PBu4QqK2iRh9hgL1yQ==
-X-Gm-Gg: AZFdTZcxZczeqlrxsWyD7mh/O0i7Mv2uK00B6fcaJE9yyCJkONF7/5WsmpzB3opmjSZ
- CzrR7NBGthuhH/syUseiY3YBj1Z3b0HNGOtNZE+GccArDGeftgGkUbS3dJ+Qgc7T4xy9GUxOovf
- Edp6D//8x9OLzF9Iu+m5FsxzpL/bKzepzp4KC9RjsMv3tpBkEc5nwmqqf5dupWu5eID0Grme0ZA
- QRzS83LIKyS7SS6sPRlfbevXOTksrrvDIk1BmpvxhCiBP0BCBJ2bowJoV0lJG/NcTE9KR6ex8d6
- gXM9q4qvURsq1QTkHGUTkzRtifHi5isg0VELQEx2tvCYyfIg8xvIgDcmOahKQDaIHjeVdi7YJ57
- o7w2gMys+5QU1b9fm2uMsJj4SsV++/dLtrEYmYpFFSpKlROksWdefDqJfCTrDO43jPxJOiGZC2b
- NIysXyVEc=
-X-Received: by 2002:a17:903:19cb:b0:2e5:c563:c0dc with SMTP id
- d9443c01a7336-2f03f1c06f3mr469615315ad.42.1796318126035; 
- Thu, 03 Dec 2026 09:15:26 -0800 (PST)
-X-Received: by 2002:a17:903:19cb:b0:2e5:c563:c0dc with SMTP id
- d9443c01a7336-2f03f1c06f3mr469614945ad.42.1796318125465; 
- Thu, 03 Dec 2026 09:15:25 -0800 (PST)
-Received: from [192.168.68.101] ([179.133.98.224])
+ AL+hErHJ+T/VXJVATSJ5OPC7bre6MssSsPEQ2Z3K44og0M6lHCYmJ0oQuJJs/HEQMuSVSCdOPfMYcGzRzpzG@nongnu.org
+X-Gm-Message-State: APuU4Z+RJISVrxhbHWlz0y+8vDEiMB2mb3fUcbYm7veZi9gFsasDJJNJ
+ KuLJOCRHxrzf4KyN4KZBD18wPWLw6bJFoFnPSDWMOASN1oG+QwXMN+Qe
+X-Gm-Gg: AZFdTZdWNcZsWciZz4VCHyiIakGIlg4zk1/2p/r5jRCq7oVtWFJMMNW4pFQUrcsDMpg
+ n3WZ64Y6KuLrhotmbrA6HUx3GQlHxQSirnlnLV3zzAnznHNuovQQUllRV3eAaSNxjfkbsWxfvDv
+ 0tzH4eCpD6bN8u23azEEAmgz8lWQnXVkSUtn0UWLBylFDPQmZhzwx5KfrHQpJu4mrC5vn8orAjx
+ 4yuPSzVwoY9gy9cw67J375+hLsI95frm8O06/YoFQqzWPZeV3Hvvzgavzm6oz3bMsu3R00PchFJ
+ nYKFlcYp/kx5DjIPWlc7PsnSErWK/UiRUyOJbh6uTgNzC6vpAhEkg/Mh6zWXAc6yEhNEDiCQ3gC
+ twI09cn904dIpEtXsWld0NwXWkolUdNWYwf6OOUZfioMRDYc8wM9LF0nv75jkNEQEnGbYEyXYR1
+ rVm1QCpQrT6AcT2QQY6+v0rxnre0KUJWL+OiO+brVbN0SxlbaLye7QpinojNcxktUpUxDF2kb5r
+ SY5NMv9i5OSUWQUoL/dmTf8xPJ6HrzZ68fLti/GBykQsxG5BMmF1JGfX812rZTKFmHeuVpZPMGI
+ dmDU6tlaUnPDyloKpNwdlGMalnsYyRMWBLCKRpX7mlZsC1TSxO6pqzhRkHzsm/7dSTbqFYkX5qP
+ 9OgPMG1FnUlDGTbPtUzBYX/H9CSk9dEk=
+X-Received: by 2002:a17:90b:2c84:b0:3b4:a90:7f2e with SMTP id
+ 98e67ed59e1d1-3b41c7c4e5cmr46888533a91.5.1796318158817; 
+ Thu, 03 Dec 2026 09:15:58 -0800 (PST)
+Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
+ [2605:bc80:3010:104:21e:67ff:fefd:7034])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f03f0c42a6sm226537505ad.23.2026.12.03.09.15.22
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 03 Dec 2026 09:15:24 -0800 (PST)
-Message-ID: <ee68ed8a-b50f-43e7-8988-fc182acb660d@oss.qualcomm.com>
-Date: Thu, 3 Dec 2026 14:15:20 -0300
+ 98e67ed59e1d1-3b5c7649b90sm5155715a91.4.2026.12.03.09.15.57
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 03 Dec 2026 09:15:58 -0800 (PST)
+From: =?UTF-8?q?Oscar=20Alejandro=20S=C3=A1nchez=20Lucero?=
+ <aleszlucero@gmail.com>
+To: BALATON Zoltan <balaton@eik.bme.hu>
+Cc: =?UTF-8?q?Oscar=20Alejandro=20S=C3=A1nchez=20Lucero?=
+ <aleszlucero@gmail.com>, qemu-devel@nongnu.org,
+ Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>,
+ Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org,
+ =?UTF-8?q?Herv=C3=A9=20Poussineau?= <hpoussin@reactos.org>,
+ Aleksandar Rikalo <arikalo@gmail.com>,
+ Jean-Christophe Dubois <jcd@tribudubois.net>,
+ Gerd Hoffmann <kraxel@redhat.com>,
+ Dmitry Fleytman <dmitry.fleytman@gmail.com>,
+ Alistair Francis <alistair@alistair23.me>,
+ "Edgar E . Iglesias" <edgar.iglesias@gmail.com>
+Subject: Re: [PATCH 00/15] hw/display: Convert display devices to Resettable
+ interface
+Date: Thu,  3 Dec 2026 17:14:39 +0000
+Message-ID: <20261203171446.2853781-1-aleszlucero@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <07126b79-b419-c61a-8fe8-f090e48233fa@eik.bme.hu>
+References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] target/riscv: enable cbo.clean/cbo.flush in linux-user
- with Zicbom
-To: Victor Jimenez <victor.jimenez@colorado.edu>, qemu-devel@nongnu.org
-Cc: qemu-riscv@nongnu.org, Palmer Dabbelt <palmer@dabbelt.com>,
- Alistair Francis <alistair.francis@wdc.com>, Weiwei Li
- <liwei1518@gmail.com>, Liu Zhiwei <zhiwei_liu@linux.alibaba.com>,
- Chao Liu <chao.liu@processmission.com>,
- wangyang <wangyang25@otcaix.iscas.ac.cn>, qemu-stable@nongnu.org
-References: <20261124213959.1699580-1-victor.jimenez@colorado.edu>
-From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <20261124213959.1699580-1-victor.jimenez@colorado.edu>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA2OCBTYWx0ZWRfX+InkU6nwFwkP
- q/48krGiSDv6r5uLRy2qtAmAuRE6mAlV39N2sAdneUlH82fU7VpHvpqkmMqpEdhOHNlIuEvoAy5
- S6S5fTuEAoWwAJlhoABVRWtowM93yDY=
-X-Proofpoint-ORIG-GUID: XpnRQHo3ErcEzBfyOIKaPWC-yIUJaQDC
-X-Proofpoint-GUID: XpnRQHo3ErcEzBfyOIKaPWC-yIUJaQDC
-X-Authority-Analysis: v=2.4 cv=cMh1IVeN c=1 sm=1 tr=0 ts=6b11a3af cx=c_pps
- a=cmESyDAEBpBGqyK7t0alAg==:117 a=MQ8T2A7RkUMw5vfm3Gk7XQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=69wJf7TsAAAA:8 a=EUspDBNiAAAA:8 a=S122YuDuOSDkTqsUIgYA:9 a=QEXdDO2ut3YA:10
- a=1OuFwYUASf3TG4hYMiVC:22 a=Fg1AiH1G6rFz08G2ETeA:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA2OCBTYWx0ZWRfXwSBxZpcteLwn
- Mn2VOy1Vlz8W+a1n/2hCBadlsaKjSM8YlwFlg5wMUjBZLITfUyCMJoKioplGWYXAL+08Mgoh49h
- G0474nNclUSoga1Se2GlyGREForDm34dAWsOx4X70B2cIGIl53suT2lH37zKPTPfoDqCvBn9VyM
- 4R2W0c37FCc6KvG11RsEWfi5lygPmVjBmFI7wDpD3drvwpke6QfG2mJgrqiCgF3jixqYU2oT8h+
- c6fBetnDQ/2mpVkNzx67mTqty0xINvS3d7gnzxEqF3hJ/gKtA7Nfvws3wavSEEhHi3+QemyHN7g
- JLR4BdQnedyqn2yBeiNaua9ozoCS5PYzJucQ0bxMrM/s5vG9WPjtMuHB/CeeIymaUoE34dmgMzK
- zOS0z+ILa/4Okp4fa8wSWq6HP/drxdIJvSY89EssRYMZjTZUAko5HqVnuWcNe47achh+3z+IvxL
- x9b+mkqfXzGlpwqnxXQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_04,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 malwarescore=0 spamscore=0 bulkscore=0 priorityscore=1501
- lowpriorityscore=0 phishscore=0 impostorscore=0 adultscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030068
-Received-SPF: pass client-ip=205.220.180.131;
- envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::632;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pl1-x632.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -156,56 +115,82 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Zoltan,
 
+I don't keep a single monolithic branch—each subsystem is split into its own b4 series on top of master. Here is the diffstat per branch across the 59 Resettable series submitted so far:
 
-On 11/24/2026 6:39 PM, Victor Jimenez wrote:
-> Linux has enabled cbo.clean and cbo.flush for user mode with Zicbom
-> since 6.15 (Linux commit de70b532f91b). However, linux-user only sets
-> SENVCFG_CBZE at reset, so cbo.clean and cbo.flush raise an illegal
-> instruction exception, even though hwprobe reports Zicbom. Set
-> SENVCFG_CBCFE as well when Zicbom is enabled.
-> 
-> Fixes: 12289f2f9a0f ("target/riscv: honor zicbo* envcfg gating in linux-user mode")
-> Cc: qemu-stable@nongnu.org
-> Signed-off-by: Victor Jimenez <victor.jimenez@colorado.edu>
-> ---
+  b4/acpi-resettable                  | 2 files changed, 6 insertions(+), 6 deletions(-)
+  b4/adc-resettable                   | 2 files changed, 8 insertions(+), 6 deletions(-)
+  b4/arm-resettable                   | 2 files changed, 12 insertions(+), 9 deletions(-)
+  b4/audio-resettable                 | 8 files changed, 42 insertions(+), 26 deletions(-)
+  b4/block-resettable                 | 6 files changed, 30 insertions(+), 18 deletions(-)
+  b4/can-resettable                   | 5 files changed, 20 insertions(+), 15 deletions(-)
+  b4/char-resettable-1                | 10 files changed, 42 insertions(+), 32 deletions(-)
+  b4/char-resettable-2                | 10 files changed, 41 insertions(+), 30 deletions(-)
+  b4/cxl-resettable                   | 2 files changed, 17 insertions(+), 3 deletions(-)
+  b4/display-resettable-1             | 15 files changed, 60 insertions(+), 45 deletions(-)
+  b4/display-resettable-2             | 5 files changed, 25 insertions(+), 24 deletions(-)
+  b4/dma-resettable                   | 10 files changed, 41 insertions(+), 31 deletions(-)
+  b4/fsi-resettable                   | 3 files changed, 12 insertions(+), 9 deletions(-)
+  b4/gpio-resettable                  | 12 files changed, 48 insertions(+), 36 deletions(-)
+  b4/hyperv-resettable                | 2 files changed, 6 insertions(+), 6 deletions(-)
+  b4/i2c-resettable                   | 7 files changed, 49 insertions(+), 31 deletions(-)
+  b4/i2c-smbus-eeprom-resettable      | 1 file changed, 5 insertions(+), 4 deletions(-)
+  b4/i386-kvm-resettable              | 4 files changed, 16 insertions(+), 12 deletions(-)
+  b4/i386-resettable                  | 4 files changed, 16 insertions(+), 12 deletions(-)
+  b4/ide-resettable                   | 9 files changed, 29 insertions(+), 29 deletions(-)
+  b4/input-resettable                 | 3 files changed, 16 insertions(+), 14 deletions(-)
+  b4/isa-resettable                   | 4 files changed, 32 insertions(+), 26 deletions(-)
+  b4/m68k-resettable                  | 3 files changed, 12 insertions(+), 9 deletions(-)
+  b4/macio-resettable                 | 4 files changed, 16 insertions(+), 12 deletions(-)
+  b4/net-resettable-1                 | 17 files changed, 68 insertions(+), 51 deletions(-)
+  b4/net-resettable-2                 | 8 files changed, 42 insertions(+), 35 deletions(-)
+  b4/nvme-resettable                  | 1 file changed, 4 insertions(+), 4 deletions(-)
+  b4/nvram-resettable                 | 4 files changed, 12 insertions(+), 14 deletions(-)
+  b4/pci-bridge-resettable            | 4 files changed, 24 insertions(+), 16 deletions(-)
+  b4/pci-host-resettable              | 8 files changed, 37 insertions(+), 28 deletions(-)
+  b4/ppc-resettable                   | 7 files changed, 71 insertions(+), 41 deletions(-)
+  b4/ppc-spapr-cpu-core-resettable    | 1 file changed, 6 insertions(+), 5 deletions(-)
+  b4/remote-proxy-resettable          | 1 file changed, 5 insertions(+), 4 deletions(-)
+  b4/reset-intc-arm-soc               | 7 files changed, 28 insertions(+), 21 deletions(-)
+  b4/reset-intc-arm-xilinx            | 4 files changed, 16 insertions(+), 12 deletions(-)
+  b4/reset-intc-misc-arch             | 7 files changed, 28 insertions(+), 21 deletions(-)
+  b4/reset-intc-ppc                   | 4 files changed, 17 insertions(+), 14 deletions(-)
+  b4/reset-intc-x86                   | 3 files changed, 15 insertions(+), 7 deletions(-)
+  b4/reset-timer-arm                  | 13 files changed, 52 insertions(+), 39 deletions(-)
+  b4/reset-timer-imx                  | 2 files changed, 8 insertions(+), 6 deletions(-)
+  b4/reset-timer-nonarm               | 7 files changed, 29 insertions(+), 22 deletions(-)
+  b4/reset-timer-special              | 3 files changed, 14 insertions(+), 11 deletions(-)
+  b4/rtc-resettable                   | 7 files changed, 29 insertions(+), 22 deletions(-)
+  b4/s390x-resettable                 | 4 files changed, 20 insertions(+), 12 deletions(-)
+  b4/scsi-resettable                  | 9 files changed, 45 insertions(+), 28 deletions(-)
+  b4/sd-resettable                    | 8 files changed, 42 insertions(+), 28 deletions(-)
+  b4/sensor-resettable                | 3 files changed, 12 insertions(+), 10 deletions(-)
+  b4/sparc-iommu-resettable           | 1 file changed, 4 insertions(+), 3 deletions(-)
+  b4/sparc64-iommu-resettable         | 1 file changed, 4 insertions(+), 3 deletions(-)
+  b4/ssi-resettable                   | 12 files changed, 59 insertions(+), 39 deletions(-)
+  b4/tpm-resettable                   | 3 files changed, 15 insertions(+), 12 deletions(-)
+  b4/uefi-vars-resettable             | 1 file changed, 4 insertions(+), 3 deletions(-)
+  b4/usb-resettable                   | 11 files changed, 58 insertions(+), 39 deletions(-)
+  b4/vfio-resettable                  | 3 files changed, 15 insertions(+), 9 deletions(-)
+  b4/virtio-mmio-resettable           | 1 file changed, 4 insertions(+), 3 deletions(-)
+  b4/watchdog-resettable              | 5 files changed, 25 insertions(+), 17 deletions(-)
+  b4/watchdog-resettable-part2        | 2 files changed, 11 insertions(+), 9 deletions(-)
+  b4/xen-platform-resettable          | 1 file changed, 4 insertions(+), 3 deletions(-)
+  b4/xlnx-csu-dma-cleanups            | 1 file changed, 10 insertions(+), 9 deletions(-)
+  Total across submitted series       | 307 files changed, 1438 insertions(+), 1045 deletions(-) (net +393 lines)
 
-Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Most standalone devices add 1 net line (declaring `ResettableClass *rc = RESETTABLE_CLASS(klass);`).
 
->   target/riscv/cpu.c | 9 ++++++---
->   1 file changed, 6 insertions(+), 3 deletions(-)
-> 
-> diff --git a/target/riscv/cpu.c b/target/riscv/cpu.c
-> index 15c27f4ce4..09332cd32e 100644
-> --- a/target/riscv/cpu.c
-> +++ b/target/riscv/cpu.c
-> @@ -1077,13 +1077,16 @@ static void riscv_cpu_reset_hold(Object *obj, ResetType type)
->       env->priv = PRV_U;
->       env->senvcfg = 0;
->       /*
-> -     * Match the user-mode view of a typical firmware/kernel setup where
-> -     * cbo.zero is enabled for user mode; the CBCFE/CBIE bits stay zero,
-> -     * so the cache-management operations remain illegal in user mode.
-> +     * Match Linux, which enables cbo.zero for user mode when the harts
-> +     * have Zicboz and cbo.clean/cbo.flush when they have Zicbom, but
-> +     * never cbo.inval.
->        */
->       if (riscv_cpu_cfg(env)->ext_zicboz) {
->           env->senvcfg |= SENVCFG_CBZE;
->       }
-> +    if (riscv_cpu_cfg(env)->ext_zicbom) {
-> +        env->senvcfg |= SENVCFG_CBCFE;
-> +    }
->       env->menvcfg = 0;
->   #endif /* !CONFIG_USER_ONLY */
->   
+On current master, 76 files under hw/ still call device_class_set_legacy_reset() (64 in hw/misc/ and 12 across hw/core/, hw/pci-bridge/, hw/pci-host/, hw/ppc/, and hw/vfio-user/ waiting on in-flight series). I am splitting the remaining hw/misc/ conversions into small per-architecture/maintainer batches, so let me know if you prefer a different grouping or pace.
 
+Best regards,
+Oscar
 
