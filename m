@@ -1,52 +1,52 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93770606A322
-	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 17:13:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECFA6606A32C
+	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 17:13:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YueyLUXC
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VGKKDvxG
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZAMr-0003mH-9X; Thu, 03 Dec 2026 12:13:13 -0500
+	id 1xZAMT-0001pk-F5; Thu, 03 Dec 2026 12:12:50 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <eric.auger@redhat.com>)
- id 1xZALQ-0008KH-77
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 12:11:46 -0500
+ id 1xZAMO-0001YK-TP
+ for qemu-devel@nongnu.org; Thu, 03 Dec 2026 12:12:45 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <eric.auger@redhat.com>)
- id 1xZALO-0006lg-2W
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 12:11:43 -0500
+ id 1xZAMN-0006tg-4Z
+ for qemu-devel@nongnu.org; Thu, 03 Dec 2026 12:12:44 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796317902;
+ s=mimecast20190719; t=1796317963;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=28JFGDEiGG5FLyOwaHwfnlln8k8WoOjBK+ghu4X99Zk=;
- b=YueyLUXCWSZYFPgtzdibsfkrB9yjICBtH+/jZER98TOyW3NjLHFYRvr//1tUNbR0y0Wc+s
- 9fvgaiCBO0H67aB2nLXWNbH7xgfk5I/dm0ZKAeTQvEfFzghKLpMshx/D7snblGCQlWUDrw
- g2JwkdceBwuwtWedM8y7W+qBBiMcQw8=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ bh=EuJ2c/W2NNLtdbqRHoiSlhkpNRt9Kf5uiO8H//hTuRA=;
+ b=VGKKDvxGEf+rJ9VhC323I4Tvfyyx1cxW5TTl/7REcnqZo5D/gi+9tYUyC+GbcHrGE2zMsN
+ 2iQyTnCnSMS+Fz+V2Yq1RlSaeYztHQC1KiI6MeRNzTD+VmhWGlFhspbM253Rqh8GgJf4wW
+ U8tqm5ecfh3zxFtrXjmkYoihwqjZE+0=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-639-XKaGmAuyPI6nLvMAYIaPHw-1; Thu,
- 3 Dec 2026 17:11:35 +0000
-X-MC-Unique: XKaGmAuyPI6nLvMAYIaPHw-1
-X-Mimecast-MFC-AGG-ID: XKaGmAuyPI6nLvMAYIaPHw_1796317894
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-441-6-BrLvtDOuWTzsqBygCuAw-1; Thu,
+ 3 Dec 2026 17:12:03 +0000
+X-MC-Unique: 6-BrLvtDOuWTzsqBygCuAw-1
+X-Mimecast-MFC-AGG-ID: 6-BrLvtDOuWTzsqBygCuAw_1796317901
 Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com
  (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id D6A3218BEE6F; Thu,  3 Dec 2026 17:11:33 +0000 (UTC)
+ by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 4F2BE19146D5; Thu,  3 Dec 2026 17:11:41 +0000 (UTC)
 Received: from eauger-thinkpadp1gen8.rmtfr.csb
  (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
  by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 9C977195605B; Thu,  3 Dec 2026 17:11:30 +0000 (UTC)
+ id D43C7195605B; Thu,  3 Dec 2026 17:11:37 +0000 (UTC)
 From: Eric Auger <eric.auger@redhat.com>
 To: eric.auger.pro@gmail.com, eric.auger@redhat.com, qemu-devel@nongnu.org,
  qemu-arm@nongnu.org, peter.maydell@linaro.org, shaju.abraham@nutanix.com,
@@ -55,10 +55,10 @@ To: eric.auger.pro@gmail.com, eric.auger@redhat.com, qemu-devel@nongnu.org,
 Cc: armbru@redhat.com,
 	mbawa@redhat.com,
 	cohuck@redhat.com
-Subject: [PATCH v11 15/20] target/arm/kvm: Add consistency checking for SYSREG
- props
-Date: Thu,  3 Dec 2026 18:09:04 +0100
-Message-ID: <20261203171020.2594683-16-eric.auger@redhat.com>
+Subject: [PATCH v11 17/20] target/arm/cpu64: Add helper to test SYSREG props
+ against a scratch vcpu
+Date: Thu,  3 Dec 2026 18:09:06 +0100
+Message-ID: <20261203171020.2594683-18-eric.auger@redhat.com>
 In-Reply-To: <20261203171020.2594683-1-eric.auger@redhat.com>
 References: <20261203171020.2594683-1-eric.auger@redhat.com>
 X-Archived-By: <archiver.kernel.org>
@@ -93,184 +93,107 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Since legacy composite options (such as SVE, virtualization, ...)
-and new SYSREG props coexist, add some basic consistency checks.
+Add kvm_idreg_write_scratch_vcpu helper that will be used
+by qmp_query_cpu_model_expansion code to test SYSREG settings
+against a scratch vcpu.
 
-Those checks are performed in kvm_arch_init_vcpu() before
-applying the SYSREG props at the end of the initialization chain.
-
-Some ID reg fields corresponding to legacy composite option scope
-are not (yet) writable (MTE, SVE, ...). As such they are not
-supposed to be exposed through SYSREG properties. However in the
-hypothesis they would become writable, and thus would be exposed
-and attempted to be set, we need to reject any setting because no
-consistency check is implemented yet.
-
-The function is exported because it will be used on the qmp
-expansion path too.
+As the scratch vcpu does not follow the kvm_create_vcpu() path,
+the kvm_fd is set by the expansion code. In the helper we
+assert it was properly set by the caller.
 
 Signed-off-by: Eric Auger <eric.auger@redhat.com>
 
 ---
 
-v10 -> v11
-- Revert the aarch64_sysreg_prop_skipped approach. In case those
-  fields become writable they will be exposed but the end user will
-  be prevented from setting them as in v9.
-- add check for ID_AA64PFR0_EL1_EL3 which is actually writable
-
-v9 -> v10
-- improve commit description
-- fix return in !arm_feature(&cpu->env, ARM_FEATURE_AARCH64) block
-- removed cpu_isar_feature(aa64_sve, cpu) && value == 0 check
+v10 -> v11:
+- change the proto to remove the fd. The precondition is the kvm_fd
+  has been set
 ---
- target/arm/cpu-idregs.h | 17 +++++++
- target/arm/cpu64.c      | 99 +++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 116 insertions(+)
+ target/arm/kvm_arm.h    |  3 +++
+ target/arm/kvm-stub.c   |  6 ++++++
+ target/arm/kvm.c        | 23 +++++++++++++++++++++++
+ target/arm/trace-events |  1 +
+ 4 files changed, 33 insertions(+)
 
-diff --git a/target/arm/cpu-idregs.h b/target/arm/cpu-idregs.h
-index ed1883b7fa..d3c8c8af74 100644
---- a/target/arm/cpu-idregs.h
-+++ b/target/arm/cpu-idregs.h
-@@ -58,4 +58,21 @@ int arm_cpu_apply_sysreg_props(ARMCPU *cpu,
-                                ARMSysregPropApplyFn accel_set_idreg_field_fn,
-                                Error **errp);
+diff --git a/target/arm/kvm_arm.h b/target/arm/kvm_arm.h
+index 9c7e7f654a..8d8700e499 100644
+--- a/target/arm/kvm_arm.h
++++ b/target/arm/kvm_arm.h
+@@ -14,6 +14,7 @@
+ #include "qapi/qapi-types-misc-arm.h"
+ #include "system/kvm.h"
+ #include "target/arm/cpu-qom.h"
++#include "cpu-idregs.h"
  
-+/**
-+ * arm_cpu_validate_sysreg_prop:
-+ *
-+ * accelerator agnostic validation of a field value (especially regarding
-+ * the consistency with legacy composite options such as virtualization, pmu,
-+ * sve ...)
-+ *
-+ * @cpu: vcpu the field value is validated against
-+ * @field: field the value is applied to
-+ * @value: field value to be validated
-+ * @errp: error handle set if validation fails
-+ *
-+ * returns true if validation succeeds
-+ */
-+bool arm_cpu_validate_sysreg_prop(ARMCPU *cpu, ARM64SysRegField *field,
-+                                  uint64_t value, Error **errp);
-+
+ #define KVM_ARM_VGIC_V2   (1 << 0)
+ #define KVM_ARM_VGIC_V3   (1 << 1)
+@@ -241,4 +242,6 @@ void arm_gic_cap_kvm_probe(GICCapability *v2, GICCapability *v3);
+  */
+ char *kvm_print_register_name(uint64_t regidx);
+ 
++bool kvm_idreg_write_scratch_vcpu(ARMCPU *cpu, ARM64SysRegField *field,
++                                  uint64_t newfv, Error **errp);
  #endif
-diff --git a/target/arm/cpu64.c b/target/arm/cpu64.c
-index 38964e5341..5f07af288f 100644
---- a/target/arm/cpu64.c
-+++ b/target/arm/cpu64.c
-@@ -835,6 +835,101 @@ static ARM64SysRegField *arm_sysreg_get_field(ARM64SysReg *reg, int bit)
-     return NULL;
+diff --git a/target/arm/kvm-stub.c b/target/arm/kvm-stub.c
+index 88cbe8d85c..029514a53d 100644
+--- a/target/arm/kvm-stub.c
++++ b/target/arm/kvm-stub.c
+@@ -119,3 +119,9 @@ char *kvm_print_register_name(uint64_t regidx)
+ {
+     g_assert_not_reached();
+ }
++
++bool kvm_idreg_write_scratch_vcpu(ARMCPU *cpu, ARM64SysRegField *field,
++                                  uint64_t newfv, Error **errp)
++{
++    g_assert_not_reached();
++}
+diff --git a/target/arm/kvm.c b/target/arm/kvm.c
+index a7f8f0c46b..4c3d69b7b2 100644
+--- a/target/arm/kvm.c
++++ b/target/arm/kvm.c
+@@ -1313,6 +1313,29 @@ kvm_arm_set_idreg_field(ARMCPU *cpu, ARM64SysRegField *field,
+     return 0;
  }
  
-+/*
-+ * SYSREG properties that are not exposed yet because the fields
-+ * are not yet writable and which are known to conflict with legacy
-+ * composite options (EL3, MTE, SVE, pauth, ...). In case they get
-+ * exposed by the kernel we will mention qemu is not ready to support
-+ * them
-+ */
-+static const char * const aarch64_sysreg_prop_not_fully_handled[] = {
-+    "SYSREG_ID_AA64PFR1_EL1_MTE",
-+    "SYSREG_ID_AA64PFR0_EL1_SVE",
-+    "SYSREG_ID_AA64ISAR1_EL1_APA",
-+    "SYSREG_ID_AA64ISAR1_EL1_API",
-+    "SYSREG_ID_AA64ISAR1_EL1_GPA",
-+    "SYSREG_ID_AA64ISAR1_EL1_GPI",
-+    "SYSREG_ID_AA64ISAR2_EL1_APA3",
-+    "SYSREG_ID_AA64ISAR2_EL1_GPA3",
-+};
-+
-+static bool
-+aarch64_sysreg_prop_is_not_fully_handled(const char *prop_name)
++bool kvm_idreg_write_scratch_vcpu(ARMCPU *cpu, ARM64SysRegField *field,
++                                  uint64_t newfv, Error **errp)
 +{
-+    for (int i = 0; i < ARRAY_SIZE(aarch64_sysreg_prop_not_fully_handled); i++) {
-+        if (g_str_equal(prop_name, aarch64_sysreg_prop_not_fully_handled[i])) {
-+            return true;
-+        }
-+    }
-+    return false;
-+}
++    uint64_t appliedfv;
++    int ret;
 +
-+/**
-+ * arm_cpu_validate_sysreg_prop:
-+ *
-+ * Validate a SYSREG field value against legacy composite options
-+ * (virtualization, pmu, sve, aarch64, ...)
-+ */
-+bool arm_cpu_validate_sysreg_prop(ARMCPU *cpu, ARM64SysRegField *field,
-+                                  uint64_t value, Error **errp)
-+{
-+    ARM64SysReg *sysregdesc = &arm64_id_regs[field->index];
-+    g_autofree char *propname =
-+        g_strdup_printf("SYSREG_%s_%s", sysregdesc->name, field->name);
++    assert(CPU(cpu)->kvm_fd);
 +
-+    /* virtualization */
-+    if (!strcmp(propname, "SYSREG_ID_AA64PFR0_EL1_EL2")) {
-+        if (cpu->has_el2 && value == 0) {
-+            error_setg(errp,
-+                       "Inconsistent -machine virtualization=on and %s=0",
-+                       propname);
-+            return false;
-+        } else if (!cpu->has_el2 && value > 0) {
-+            error_setg(errp,
-+                       "Inconsistent -machine virtualization=off and %s > 0",
-+                       propname);
-+            return false;
-+        }
-+    } else if (!strcmp(propname, "SYSREG_ID_AA64PFR0_EL1_EL3")) {
-+        if (!cpu->has_el3 && value) {
-+            error_setg(errp,
-+                       "Inconsistent -machine secure=off and %s > 0",
-+                       propname);
-+            return false;
-+        }
-+    } else if (!strcmp(propname, "SYSREG_ID_AA64ZFR0_EL1_SVEver")) {
-+        if (!cpu_isar_feature(aa64_sve, cpu) && value > 0) {
-+            error_setg(errp, "sve is not set but %s is greater than 0",
-+                       propname);
-+            return false;
-+        }
-+    /* PMU */
-+    } else if (!strcmp(propname, "SYSREG_ID_AA64DFR0_EL1_PMUVer")) {
-+        if (cpu->has_pmu && value == 0) {
-+            error_setg(errp, "%s is 0 whereas pmu is set", propname);
-+            return false;
-+        } else if (!cpu->has_pmu && value) {
-+            error_setg(errp, "%s is non null whereas pmu is unset", propname);
-+            return false;
-+        }
-+    /* aarch64=off */
-+    } else if (!arm_feature(&cpu->env, ARM_FEATURE_AARCH64)) {
-+        if ((!strcmp(propname, "SYSREG_ID_AA64PFR0_EL1_EL0") ||
-+             !strcmp(propname, "SYSREG_ID_AA64PFR0_EL1_EL1") ||
-+             !strcmp(propname, "SYSREG_ID_AA64PFR0_EL1_EL2")) && value < 2) {
-+            error_setg(errp, "%s is < 2 while aarch64 is set to off",
-+                       propname);
-+            return false;
-+        }
-+    }
-+    if (aarch64_sysreg_prop_is_not_fully_handled(propname)) {
-+        error_setg(errp, "%s is now exposed but qemu is not ready to support it",
-+                   propname);
++    if (!arm_cpu_validate_sysreg_prop(cpu, field, newfv, errp)) {
 +        return false;
 +    }
++
++    ret = kvm_arm_set_idreg_field(cpu, field, newfv, &appliedfv, errp);
++    if (ret) {
++        return false;
++    }
++
++    cpu->isar.idregs[field->index] =
++        deposit64(cpu->isar.idregs[field->index],
++                  field->shift, field->length, appliedfv);
 +    return true;
 +}
 +
- /**
-  * arm_cpu_apply_sysreg_props:
-  *
-@@ -866,6 +961,10 @@ int arm_cpu_apply_sysreg_props(ARMCPU *cpu,
-             return -EINVAL;
-         }
+ void kvm_arm_reset_vcpu(ARMCPU *cpu)
+ {
+     int ret;
+diff --git a/target/arm/trace-events b/target/arm/trace-events
+index fce80175e3..9179a90f6d 100644
+--- a/target/arm/trace-events
++++ b/target/arm/trace-events
+@@ -15,6 +15,7 @@ arm_gt_update_irq(int timer, int irqstate) "gt_update_irq: timer %d irqstate %d"
+ kvm_arm_fixup_msi_route(uint64_t iova, uint64_t gpa) "MSI iova = 0x%"PRIx64" is translated into 0x%"PRIx64
+ get_host_cpu_idregs(const char *name, uint64_t value) "scratch vcpu host value for %s is 0x%"PRIx64
+ kvm_arm_set_idreg_field(const char *reg_name, const char *field_name, uint64_t currentfv, uint64_t newfv, uint64_t appliedfv) "%s.%s current=0x%"PRIx64" new=0x%"PRIx64" applied=0x%"PRIx64
++kvm_arm_idreg_write_scratch_vcpu(const char *name, uint64_t oldfv, uint64_t newfv, uint64_t actualfv) "successful dry-run for %s old=0x%"PRIx64" new=0x%"PRIx64" actual=0x%"PRIx64
  
-+        if (!arm_cpu_validate_sysreg_prop(cpu, field, newfv, errp)) {
-+            return -EINVAL;
-+        }
-+
-         ret = accel_set_idreg_field_fn(cpu, field, newfv, &appliedfv, errp);
-         if (ret) {
-             return ret;
+ # cpu.c
+ arm_cpu_reset(uint64_t mp_aff) "cpu %" PRIu64
 -- 
 2.56.1
 
