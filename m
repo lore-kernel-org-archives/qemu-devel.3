@@ -1,56 +1,57 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D810606A322
-	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 22:04:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93C89606A322
+	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 22:04:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LI1NmNMX
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=h95GH91u
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZEsV-0005Ih-3H; Thu, 03 Dec 2026 17:02:11 -0500
+	id 1xZEsQ-0005HA-Dy; Thu, 03 Dec 2026 17:02:06 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <jcameron@qualcomm.com>)
- id 1xZEs8-0005Ce-Mi
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 17:02:00 -0500
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+ id 1xZEs8-0005Cc-F1
+ for qemu-devel@nongnu.org; Thu, 03 Dec 2026 17:01:54 -0500
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <jcameron@qualcomm.com>)
- id 1xZErv-0006MO-RG
+ id 1xZErv-0006Om-S5
  for qemu-devel@nongnu.org; Thu, 03 Dec 2026 17:01:47 -0500
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B3L6Gad605739; Thu, 3 Dec 2026 22:01:25 GMT
+ 6B3L6Hr73345918; Thu, 3 Dec 2026 22:01:24 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  content-transfer-encoding:date:from:in-reply-to:message-id
- :mime-version:references:subject:to; s=qcppdkim1; bh=lWy2DEkIkbb
- VK2Z3FYf18z8tvEmp3PL5A5VYoW+/OEo=; b=LI1NmNMX1RQxxBY2sxOnItd0JA9
- CzYN6lBhTmA0OuzmDeR49FE6ryOzdGzTy9TdGWQpIDjPRTZ0Pm3douhe8IAPeH26
- CvwLPxCbLHOrf6yBLyZsP9F8HTWy2sGDoEmxbFLnm/0cGZFrxYyIrBqcE2TfoAnk
- sNUomLCnUw2iebGZPQOM7tT1Iiaafmi8nqc/xiaRNegzWAWji24oFi5j9GDz12xj
- /3DKLBVdGFz7MMjZzEH3V147wPwNw4C27Xgv1mmVF6Qv6AULbzQpAVzLalIccWQ+
- tcw2YfssmZS/bj/waac0//ybUDVSF6FR8Qk1lwgVNouKYx6Kk6j00yx0VhA==
-Received: from nalasppmta02.qualcomm.com (Global_NAT1.qualcomm.com
+ :mime-version:references:subject:to; s=qcppdkim1; bh=llLPqYypdNQ
+ rxmfTuDJRh+3Ms+6Of0Kj4JB5xiMrzNI=; b=h95GH91uc4m5KDngXFYArkL/pYr
+ uUdNdYPPU+ijbHa5IgPiy27zBiBb0DPe8z9Z/tH4TR8yzm96mahm0ZxIvcn4dr+g
+ HGofudK4czL6jFjuxLjpN2DMsIDz3jkxgVad8Yi757ie2OVzpmNARXHRKmcJb4p4
+ 0Pq/sB7a46QiRWAOJi9YL4/HxbTYA0NfHARBPhw0rRvgTNUYY/XRWUWWrTOJnW5e
+ mgot5T2Tt54bK37+hgjfkWlipjKat5qdGitueedWT+jOm54WxPXqGxi/EHf5bPB9
+ O8+oQb3ysAnzzx4bSdj2VaZq4fXEN7t+e9z/jjJDev8ytzqnl594PK/CzUw==
+Received: from nalasppmta01.qualcomm.com (Global_NAT1.qualcomm.com
  [129.46.96.20])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbg20g5rt-1
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbg2085u7-1
  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
  Thu, 03 Dec 2026 22:01:24 +0000 (GMT)
 Received: from hu-devc-lv-u24-a.qualcomm.com (hu-jcameron-lv.qualcomm.com
  [10.81.84.69])
- by NALASPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTPS id
- 6B3M1NKZ4159215
+ by NALASPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTPS id
+ 6B3M1NHt4029321
  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
  Thu, 3 Dec 2026 22:01:23 GMT
 Received: by hu-devc-lv-u24-a.qualcomm.com (Postfix, from userid 4846927)
- id C8F1824F7B; Thu,  3 Dec 2026 14:01:23 -0800 (PST)
+ id E175524D9B; Thu,  3 Dec 2026 14:01:23 -0800 (PST)
 From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 To: Junjie Cao <junjie.cao@linux.dev>, Anisa Su <anisa.su@samsung.com>,
  linux-cxl@vger.kernel.org, "Michael S . Tsirkin" <mst@redhat.com>,
  qemu-devel@nongnu.org
-Subject: [QEMU PATCH 06/13] hw/cxl: Implement missing clear all events support.
-Date: Thu,  3 Dec 2026 14:01:16 -0800
-Message-ID: <20261203220123.3082009-7-jonathan.cameron@oss.qualcomm.com>
+Subject: [QEMU PATCH 11/13] hw/cxl: For features check size that would be
+ returned not what is requested.
+Date: Thu,  3 Dec 2026 14:01:21 -0800
+Message-ID: <20261203220123.3082009-12-jonathan.cameron@oss.qualcomm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203220123.3082009-1-jonathan.cameron@oss.qualcomm.com>
 References: <20261203220123.3082009-1-jonathan.cameron@oss.qualcomm.com>
@@ -58,33 +59,34 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-QCInternal: smtphost
-X-Authority-Analysis: v=2.4 cv=KfpHIgYD c=1 sm=1 tr=0 ts=6b11e6b4 cx=c_pps
+X-Authority-Analysis: v=2.4 cv=QYPzLcbv c=1 sm=1 tr=0 ts=6b11e6b4 cx=c_pps
  a=ouPCqIW2jiPt+lZRy3xVPw==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=ZpdpYltYx_vBUK5n70dp:22 a=EUspDBNiAAAA:8 a=luhEIVIpyAaMNM-pq3wA:9
-X-Proofpoint-ORIG-GUID: S-vcH3IrDqHec37_gmJ0WgYzhRuOm-7n
-X-Proofpoint-GUID: S-vcH3IrDqHec37_gmJ0WgYzhRuOm-7n
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA4NyBTYWx0ZWRfX9QhLHOtCffxO
- oQ15WiyHJrCZhIC7hYIbpKWcdlgP9f64jjpDHILOhdVjtGvBEN3ISNev2n3JhH7aZjTyP/D3DsV
- wyfz6yrPyw/B7qy5DMxq/U57O/AZTn8=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA4NyBTYWx0ZWRfX4uuW3ABhj7zL
- lOpNpd9xYn5Aua0DHbKBhwY8HaiNROV6eSLBmskaTPyVZxq0XWsbPApWtMHD1OnUSn3Ke/e3wyw
- uHpftwFkqlibtSnl8oCC4MMnqoaxUmprLEAfD1+CNTzeDdrRpPkNDMW5WqhyFDXr8UKKj7zVppq
- ulwdoIbPduErAsm+M6HRjYR6guiJW4YSI7irenI2I+O+TXyH4tmetHGl9y1SpaJfJ3DYX19IFwb
- kf6z3QVup9VNv76VuwHg7AfXpLgDSS4H7ugjRnr0fgypsHMFCRZ1Q0SRRVaiXmKtWd9fKVwq59i
- hKf84Is9Z0FI+pzKSWsWu4JA+E1K6px7zNhkTfqN6Veo0yF4EuhMWogUOQHqh1AVTM0ypodXvjQ
- 86L9z3MLsV48O73GjulLptiZsh0JPo+4YRIivKJ8Oz/DZUy6qDU2S+sAeapbrq0VUSXooloSTeN
- s123EWz/Ou20U4SntZQ==
+ a=Jxd01IAsoKwg05NN:21 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=EUspDBNiAAAA:8
+ a=KzEJVWhw5SPygDU4PtMA:9
+X-Proofpoint-ORIG-GUID: vX46lItoOXjX1AA2jR4Nkqw6dCakNT7e
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA4NyBTYWx0ZWRfXyatc82+GETF7
+ z14U4YIBPDGp1QyiAgb6qpf3U1BkHJj7j5sUTa2McAtcY+50hkSFMldsEiYvzO8XzHKFDDdnOTP
+ XRPHONEkigVQPYB4E6Lkm2Y4HVYDbfg=
+X-Proofpoint-GUID: vX46lItoOXjX1AA2jR4Nkqw6dCakNT7e
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA4NyBTYWx0ZWRfX/ovmot009kDM
+ hxrWKZUp527sAD994GzohyvFULk2WTL3AUHKzhvvzQ2WSF/sBD0Nat/ScyQZyoBQO7M5gsfIxnX
+ KdG1QahBruvRHxM8B8F/0isRt0YbVN2Ba+ly9W5U7Q7v1EdBgI39FQWy3WMRbIL+kTD9w7Mxkgq
+ vY2Ys02TFo6RcqcnsnxJ2A/TmhJE9qD93VvMpBLVxBf+doF1YRKzAHQkYfW0UmZ+wd35sBuQk7M
+ UzrlT+BKCzrlLxUxsqZZvQumHC7bbF45dXYKuQWa9SJbpaZKui/XfRNcgNDLQf6/yIXlexV+KIV
+ FzZyc2rdNahITY9vNRe+c6UGlWDs5Q2nRyeNBxmMeDGU8BZB2nj3ZA9XqTBJ0ZZBsShMveFtxM6
+ P5e+8BpzjLssVwPL90/5OHqnlTcFmWLRR9MzLgzpplgY2NPPJcT63q0d5pBykxZ+PGDbejn9N2g
+ vSZq2ULtyRukG3KQ5qQ==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-03_05,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 phishscore=0 lowpriorityscore=0 spamscore=0 priorityscore=1501
- bulkscore=0 suspectscore=0 adultscore=0 impostorscore=0 malwarescore=0
+ clxscore=1015 adultscore=0 suspectscore=0 phishscore=0 priorityscore=1501
+ bulkscore=0 malwarescore=0 impostorscore=0 lowpriorityscore=0 spamscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612010000 definitions=main-2612030087
-Received-SPF: pass client-ip=205.220.180.131;
- envelope-from=jcameron@qualcomm.com; helo=mx0b-0031df01.pphosted.com
+Received-SPF: pass client-ip=205.220.168.131;
+ envelope-from=jcameron@qualcomm.com; helo=mx0a-0031df01.pphosted.com
 X-Spam_score_int: -26
 X-Spam_score: -2.7
 X-Spam_bar: --
@@ -109,55 +111,127 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When clearing events either they are specified one by one or a flag is set
-that indicates they should all be cleared.
+Subtle spec point that it is acceptable to issue a request that could not
+be satisfied within the response size, as long as the actual smaller amount
+of data to satisfy the request is available.  E.g. can request such that size
+X is needed for x elements. But there are only y elements, so the device will
+only return size Y which does fit.
 
-That flag is not optional and until now QEMU just ignored it.
-Add the rather trivial support for this.
+End result is move the check to after the response size is known and only
+fail if that does not fit in the buffer.
 
-Fixes: 22d7e3be0714 ("hw/cxl/events: Wire up get/clear event mailbox commands")
-AI-used-for: Tests that found the gap
+In practice Linux doesn't request more than will fit, but maybe other OS
+does.
+
+Fixes: d80378943a6b ("hw/cxl/cxl-mailbox-utils: Add support for feature commands (8.2.9.6)")
+AI-used-for: Test generation + spec references to understand the bug
 Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 ---
- hw/cxl/cxl-events.c         | 12 ++++++++++++
- include/hw/cxl/cxl_events.h |  1 +
- 2 files changed, 13 insertions(+)
+ hw/cxl/cxl-mailbox-utils.c | 35 ++++++++++++++++++++++++++++++++---
+ 1 file changed, 32 insertions(+), 3 deletions(-)
 
-diff --git a/hw/cxl/cxl-events.c b/hw/cxl/cxl-events.c
-index 9302d55321..1e1b230249 100644
---- a/hw/cxl/cxl-events.c
-+++ b/hw/cxl/cxl-events.c
-@@ -208,6 +208,18 @@ CXLRetCode cxl_event_clear_records(CXLDeviceState *cxlds,
-     log = &cxlds->event_logs[log_type];
+diff --git a/hw/cxl/cxl-mailbox-utils.c b/hw/cxl/cxl-mailbox-utils.c
+index d443ebb0da..b35113d8b1 100644
+--- a/hw/cxl/cxl-mailbox-utils.c
++++ b/hw/cxl/cxl-mailbox-utils.c
+@@ -1609,9 +1609,6 @@ static CXLRetCode cmd_features_get_feature(const struct cxl_cmd *cmd,
+     if (get_feature->selection != CXL_GET_FEATURE_SEL_CURRENT_VALUE) {
+         return CXL_MBOX_UNSUPPORTED;
+     }
+-    if (get_feature->offset + get_feature->count > cci->response_payload_max) {
+-        return CXL_MBOX_INVALID_INPUT;
+-    }
  
-     QEMU_LOCK_GUARD(&log->lock);
-+
-+    if (pl->clear_flags & CXL_CLEAR_EVENT_FLAG_ALL) {
-+        if (!log->overflow_err_count) {
+     if (qemu_uuid_is_equal(&get_feature->uuid, &patrol_scrub_uuid)) {
+         if (get_feature->offset >= sizeof(CXLMemPatrolScrubReadAttrs)) {
+@@ -1620,6 +1617,10 @@ static CXLRetCode cmd_features_get_feature(const struct cxl_cmd *cmd,
+         bytes_to_copy = sizeof(CXLMemPatrolScrubReadAttrs) -
+                                              get_feature->offset;
+         bytes_to_copy = MIN(bytes_to_copy, get_feature->count);
++        if (get_feature->offset + bytes_to_copy > cci->response_payload_max) {
 +            return CXL_MBOX_INVALID_INPUT;
 +        }
-+        entry = cxl_event_get_head(log);
-+        for (nr = 0; entry; nr++) {
-+            cxl_event_delete_head(cxlds, log_type, log);
-+            entry = cxl_event_get_head(log);
++
+         memcpy(payload_out,
+                (uint8_t *)&ct3d->patrol_scrub_attrs + get_feature->offset,
+                bytes_to_copy);
+@@ -1629,6 +1630,10 @@ static CXLRetCode cmd_features_get_feature(const struct cxl_cmd *cmd,
+         }
+         bytes_to_copy = sizeof(CXLMemECSReadAttrs) - get_feature->offset;
+         bytes_to_copy = MIN(bytes_to_copy, get_feature->count);
++        if (get_feature->offset + bytes_to_copy > cci->response_payload_max) {
++            return CXL_MBOX_INVALID_INPUT;
 +        }
-+        return CXL_MBOX_SUCCESS;
-+    }
-     /*
-      * Must iterate the queue twice.
-      * "The device shall verify the event record handles specified in the input
-diff --git a/include/hw/cxl/cxl_events.h b/include/hw/cxl/cxl_events.h
-index 89f6aad531..784b7423ae 100644
---- a/include/hw/cxl/cxl_events.h
-+++ b/include/hw/cxl/cxl_events.h
-@@ -81,6 +81,7 @@ typedef struct CXLGetEventPayload {
-  * Clear Event Records input payload
-  * CXL r3.1 section 8.2.9.2.3; Table 8-54
-  */
-+#define CXL_CLEAR_EVENT_FLAG_ALL BIT(0)
- typedef struct CXLClearEventPayload {
-     uint8_t event_log;      /* CXLEventLogType */
-     uint8_t clear_flags;
++
+         memcpy(payload_out,
+                (uint8_t *)&ct3d->ecs_attrs + get_feature->offset,
+                bytes_to_copy);
+@@ -1639,6 +1644,10 @@ static CXLRetCode cmd_features_get_feature(const struct cxl_cmd *cmd,
+         bytes_to_copy = sizeof(CXLMemSoftPPRReadAttrs) -
+                         get_feature->offset;
+         bytes_to_copy = MIN(bytes_to_copy, get_feature->count);
++        if (get_feature->offset + bytes_to_copy > cci->response_payload_max) {
++            return CXL_MBOX_INVALID_INPUT;
++        }
++
+         memcpy(payload_out,
+                (uint8_t *)&ct3d->soft_ppr_attrs + get_feature->offset,
+                bytes_to_copy);
+@@ -1649,6 +1658,10 @@ static CXLRetCode cmd_features_get_feature(const struct cxl_cmd *cmd,
+         bytes_to_copy = sizeof(CXLMemHardPPRReadAttrs) -
+                         get_feature->offset;
+         bytes_to_copy = MIN(bytes_to_copy, get_feature->count);
++        if (get_feature->offset + bytes_to_copy > cci->response_payload_max) {
++            return CXL_MBOX_INVALID_INPUT;
++        }
++
+         memcpy(payload_out,
+                (uint8_t *)&ct3d->hard_ppr_attrs + get_feature->offset,
+                bytes_to_copy);
+@@ -1660,6 +1673,10 @@ static CXLRetCode cmd_features_get_feature(const struct cxl_cmd *cmd,
+         bytes_to_copy = sizeof(CXLMemSparingReadAttrs) -
+                                              get_feature->offset;
+         bytes_to_copy = MIN(bytes_to_copy, get_feature->count);
++        if (get_feature->offset + bytes_to_copy > cci->response_payload_max) {
++            return CXL_MBOX_INVALID_INPUT;
++        }
++
+         memcpy(payload_out,
+                (uint8_t *)&ct3d->cacheline_sparing_attrs + get_feature->offset,
+                bytes_to_copy);
+@@ -1670,6 +1687,10 @@ static CXLRetCode cmd_features_get_feature(const struct cxl_cmd *cmd,
+         bytes_to_copy = sizeof(CXLMemSparingReadAttrs) -
+                                              get_feature->offset;
+         bytes_to_copy = MIN(bytes_to_copy, get_feature->count);
++        if (get_feature->offset + bytes_to_copy > cci->response_payload_max) {
++            return CXL_MBOX_INVALID_INPUT;
++        }
++
+         memcpy(payload_out,
+                (uint8_t *)&ct3d->row_sparing_attrs + get_feature->offset,
+                bytes_to_copy);
+@@ -1680,6 +1701,10 @@ static CXLRetCode cmd_features_get_feature(const struct cxl_cmd *cmd,
+         bytes_to_copy = sizeof(CXLMemSparingReadAttrs) -
+                                              get_feature->offset;
+         bytes_to_copy = MIN(bytes_to_copy, get_feature->count);
++        if (get_feature->offset + bytes_to_copy > cci->response_payload_max) {
++            return CXL_MBOX_INVALID_INPUT;
++        }
++
+         memcpy(payload_out,
+                (uint8_t *)&ct3d->bank_sparing_attrs + get_feature->offset,
+                bytes_to_copy);
+@@ -1690,6 +1715,10 @@ static CXLRetCode cmd_features_get_feature(const struct cxl_cmd *cmd,
+         bytes_to_copy = sizeof(CXLMemSparingReadAttrs) -
+                                              get_feature->offset;
+         bytes_to_copy = MIN(bytes_to_copy, get_feature->count);
++        if (get_feature->offset + bytes_to_copy > cci->response_payload_max) {
++            return CXL_MBOX_INVALID_INPUT;
++        }
++
+         memcpy(payload_out,
+                (uint8_t *)&ct3d->rank_sparing_attrs + get_feature->offset,
+                bytes_to_copy);
 -- 
 2.43.0
 
