@@ -1,90 +1,81 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00903606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 354C1606A32C
 	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 14:19:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JE9j7f+K
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QgHTRV92
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZ7eY-0003Uu-GM; Thu, 03 Dec 2026 09:19:18 -0500
+	id 1xZ7ee-0003aA-AE; Thu, 03 Dec 2026 09:19:24 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dherechaitanya@gmail.com>)
- id 1xYyFD-0003P0-T5
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 23:16:33 -0500
-Received: from mail-pl1-x633.google.com ([2607:f8b0:4864:20::633])
+ (Exim 4.90_1) (envelope-from <boxzxd@gmail.com>) id 1xZ4hy-0003LP-Sq
+ for qemu-devel@nongnu.org; Thu, 03 Dec 2026 06:10:39 -0500
+Received: from mail-dy1-x132e.google.com ([2607:f8b0:4864:20::132e])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dherechaitanya@gmail.com>)
- id 1xYyFB-0003Ag-VD
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 23:16:31 -0500
-Received: by mail-pl1-x633.google.com with SMTP id
- d9443c01a7336-2f04bea9a93so122122015ad.3
- for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 20:16:29 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <boxzxd@gmail.com>) id 1xZ4hv-000508-N9
+ for qemu-devel@nongnu.org; Thu, 03 Dec 2026 06:10:37 -0500
+Received: by mail-dy1-x132e.google.com with SMTP id
+ 5a478bee46e88-386cf1041cdso15959603eec.0
+ for <qemu-devel@nongnu.org>; Thu, 03 Dec 2026 03:10:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796271388; x=1796876188; darn=nongnu.org;
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=yKZj0mt95IVUKrRGG27l0B0jIL2i9WBOgEKuDjSkGGQ=;
- b=JE9j7f+Kpt+5/rqY4PWZxiZdnsQpIG/GOLJVWqXqxXS6cH6PQvbbTxAX3AdMQZv1D4
- 5/4nDYxn/Oie5RAch1FzlPX1VQHxhZvxXELr/JbojHvQPNE50hHaBbenMOl10WZLxRAT
- v/apdakut0WxCn2s8kCU655Fwzt53tWQ/ToqKZlBkMk6P2rFkljjUZiuNkeOAWK5mH6N
- JkqGi29yRORUDCi2bdoKgYGpnfpsjiNSFx6XOBWFT7GRctFD8wZwP171DArJ0uLi5sKd
- U6ypL93tQF9jTsuZdw8moQePWuce91/NSZpsKXngq37o6pER0In5f3mT2H4eYnGxJmOT
- RXvA==
+ d=gmail.com; s=20260707; t=1796296233; x=1796901033; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=9tbqh8RSkxnGXp62MOzvsgqrAK+chff8VdRk3+KdX5U=;
+ b=QgHTRV92hz6Prxj3GktU+CVdmfkBBMwwjwkDJODdidgROM4Zs3vB/IbJSP+S4CXLdR
+ m6FoPhW15LrlPoosd2YLvWzg/kzCYSLCrf2zbOVbqEJqRow2G1PWKpeTkHg12KVH15pG
+ 92HDgExTwBJ94NF27bAGR9U0H192Dx2IZTTCH/0mfKfBb+2l8I8v7y4VN0H/X3sWsKRj
+ nvjkkqy/QkqD/4rN6icbuXYmhzsFiOVfu5X6LtrZBzB4MkFZ7ejKO7Q5wZvc4afYlq4R
+ uJgroaGYz7WvKHy0qmjOhbUlOOhl6lxfzdug3uIk903O0DOjqiCmqyDNf8rxTNNfln1o
+ pMtg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796271388; x=1796876188;
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=yKZj0mt95IVUKrRGG27l0B0jIL2i9WBOgEKuDjSkGGQ=;
- b=KIkCwSYpWhAHVG9vNliT1ALoZvdVV5HjPjzrf923m2Jn12zR0nau2FQzt0LnFNgyX0
- PdVQDbHkYZbuDC1X1sdWPMO87uqEFVkAcr9XwO3gM0Vbe6FJQ3gvlXpRDOA26hJ9vLJT
- Hexzr7l/SIXi9DPT7C71nrBKJVXaIrDj2AaYvxrbfpklXwaMxyUM/1Wgq+JD1pL7Sq2F
- m97jQ/p8n7y65c1nuFLr+3AuFSijBVY1G6xLDEI3ZNkZPELGOBNC0N8BRXy+Q8WQvAaJ
- uiiFrDpwj81nx1hv1+pgUAtnrGAuifdlQvOgms5Q3MMjM4uLCyCgMRYyRNJbZBD7tFhL
- B4yw==
-X-Gm-Message-State: APuU4Z9cc8NjoGPrO/bSbwRI7McdRVlxREYpgCc5rmHz3vMoJOyQEylB
- JIJZFQda/xbw4UksTiU8g6PVCUK/XE+fo0YwXIBuGd+r7KJAcEOC1bUG
-X-Gm-Gg: AZFdTZexIy/HdOqVfp2PnJpUtCtYpLSH3HeVirNxV5S3CZ1R6x9PV4M9NLVWu+sFGPU
- Y87ZAtr/N0/7RIJFYLjGjMZbH8/xI+U/teIpsvFIcJqIQd66YwKy/7GF5ThQhXjDUWTCBR6WFYk
- 1KR3wzAy2RdVxq+DCiTvdC0qkCsyT/Jsyr95VRoyQjPmNQeok+pUzUMx5nO+32GZyu1gCiJoj3L
- sv+8TLQZtpDGleBdZZWtLkfb/T8zDIS6QdqFnKvNCO6GZHyvcNS1R4/asxBG4mVlM6FvOgHNP26
- rO8mXAJRy824dzbpNgi+KAT7QzNZ4VpanpP939We6/pvvqhmw4/pak25lsTSQ2WskrJB5HTLMa/
- GLKO/36bihifLxNiuQtFDtKj2FMcNl+W/emiy2FooTDAntr5xzf+hXnFa4KA8uwQjcsHut4FoZy
- ZkRMk85NQrL+qN/ISNrGSM54DetkOBXlBOO8E/9QHW4XsUjGxB0z9HX1gfwTekun9w6AcW9m9XW
- J0RG7CjMA051u+xn632L+4SpmJAOxgXtxf5ScpPBz6tpvOyJjEyyYpMNPnp79j9cpJj2lV7+tur
- UITnTKAi1wSlXEgBNbDaGkS+pQtiSpaMNX/VUVTIQwRJ46k+x2G+rni2BKkgtFK7WQoQ
-X-Received: by 2002:a17:902:e788:b0:2f0:6a92:721d with SMTP id
- d9443c01a7336-2f06a9273d7mr396474585ad.36.1796271388337; 
- Wed, 02 Dec 2026 20:16:28 -0800 (PST)
-Received: from [127.0.1.1] ([2402:e280:3e29:628:70c7:ab63:5fe6:92a3])
+ d=1e100.net; s=20260707; t=1796296233; x=1796901033;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=9tbqh8RSkxnGXp62MOzvsgqrAK+chff8VdRk3+KdX5U=;
+ b=hJM3QMjPp7wS5Mxc3vOJ/qEFgbL7fmE4/xfNspFDv7ldNnGleX4kNyc6GwX/oJxREf
+ q2SjUrx7ZReyGz84NXRcARRuNQdN4d0ZMiHPIx81oGb0KFQCWQK/gdWhCnaPiWpUF4QB
+ JRAjzxeXkF3ZBjE965hLWWA30qH+Fj3QgGufZe0NpZ3xJ71XJqKpBIaw8vSXNLP1UpQg
+ zQnZDWS9DeA7WwCckcuXByVEHyrMpr8P1TkxCRB/U5UPMhLQHPpE2oCfAzDmzA58AVGV
+ y/sme2UcY0jQlLxYeZZxelGbvj4YFAXPbblkhLfubKAqNp6XVyu2FoHldGgFCGObCuCK
+ BtRg==
+X-Gm-Message-State: APuU4Z/buSPifwz1K7PpnfFHyVNBpz938Eb4svyoM3cItYwnzb7YF8h6
+ gsNZFA68MU9HV3vFWTGb72Y5Xm9/uREi/IWT8rYwGIX5X9MBAJKvIgl/oQ8m6VKKVlJiZQSl
+X-Gm-Gg: AZFdTZdpanzPQFdsilGs3UzKpa76L210EOHM1GILgKMBuhoQaP+h+RskJBZBbSIQsWo
+ o6MtcQ7LLdv9Nx+pGCQ/laAzDwnk5eDvTW3x66HqKY0hZO7h4/wFYsYwoodntxX0e8bedEfxn92
+ PIwKAuWUBuhENWb7EODwIAtuh30oD1YpUuIgdIY8k2Sd46MM7RkELrkdFra+qLMZwo5PA5ImFXU
+ mdKNcv2Iu4oueOzYpYK2MwBVDMUMrMmwlBXDO4S93dAjhHgTkfdyaRUerbgtyYC729JCO81d143
+ KoQ3/E5MQfs2U+AJBg6gE3av13XRPu6XRmrmsP2wPy6RAQsigTEGFYRRcsJn9G8cd///lgOWKNe
+ 1/CQFmSVkTVvRr8S45CRUfKSqzNYE72r8ktjOpqVY0x4E2+cGLSsu3tffI7TbMt/7r7rsFxxOdT
+ VeFI+1aNN15il7jn6raqKUfSB77nurcXArM3dm1SAxoOH7xiBCmet7RQ89xXnZ+z81Pd/p3Lcs4
+ VYoJTBJbWIDe1MymxMARQwnaUc3fubTfL1Y463XOrSK3mZNYDfEo4ADMxAquKmlHr3Q6dtK0wf5
+ OS/gSDNlwDWfyYUVLg2zHU+gj0WzK9PXTWGLQI9pDoSSTh3Onul7Bbt6rg==
+X-Received: by 2002:a05:7301:fc04:b0:386:ea31:7123 with SMTP id
+ 5a478bee46e88-386ea318008mr21942787eec.25.1796296233054; 
+ Thu, 03 Dec 2026 03:10:33 -0800 (PST)
+Received: from canxin-Standard-PC-i440FX-PIIX-1996.lan ([45.59.186.47])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f0bc695f31sm155102095ad.49.2026.12.02.20.16.25
+ 5a478bee46e88-38566cd40c5sm158542406eec.10.2026.12.03.03.10.31
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 20:16:27 -0800 (PST)
-From: Chaitanya Dhere <dherechaitanya@gmail.com>
-Date: Thu, 03 Dec 2026 09:46:23 +0530
-Subject: [PATCH] hw/misc/i2c-echo: Fix quick smbus transfer
+ Thu, 03 Dec 2026 03:10:32 -0800 (PST)
+From: Xudong Zhang <boxzxd@gmail.com>
+To: qemu-devel@nongnu.org
+Cc: qemu-arm@nongnu.org, Peter Maydell <peter.maydell@linaro.org>,
+ Xudong Zhang <boxzxd@gmail.com>
+Subject: [PATCH] hw/arm/armv7m: register CPU reset handler in armv7m_realize
+Date: Thu,  3 Dec 2026 19:10:28 +0800
+Message-ID: <20261203111028.3402031-1-boxzxd@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-fix-i2c-echo-bug-v1-1-32dde8137769@gmail.com>
-X-B4-Tracking: v=1; b=H4sIABbtEGsC/yWMzQpAUBBGX0WzNsXN/6vIwh2DsUD3IiXvbrD56
- tR3zgWenbCHKrjA8SFellkhDgOgsZ0HRumUwUQmi3WwlxPFEDKNC9p9wKTMbZS2hbHEoNrqWD9
- fsm5+9rudmLa3A/f9AKd46fd0AAAA
-X-Change-ID: 20261202-fix-i2c-echo-bug-497b05a82bce
-To: qemu-devel@nongnu.org
-Cc: =?utf-8?q?C=C3=A9dric_Le_Goater?= <clg@kaod.org>, 
- Peter Maydell <peter.maydell@linaro.org>, 
- Jamin Lin <jamin_lin@aspeedtech.com>, Kane Chen <kane_chen@aspeedtech.com>, 
- qemu-arm@nongnu.org, Chaitanya Dhere <dherechaitanya@gmail.com>
-X-Mailer: b4 0.15.2
-Received-SPF: pass client-ip=2607:f8b0:4864:20::633;
- envelope-from=dherechaitanya@gmail.com; helo=mail-pl1-x633.google.com
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::132e;
+ envelope-from=boxzxd@gmail.com; helo=mail-dy1-x132e.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -112,68 +103,84 @@ X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Avoid initiating a echo transfer when I2C_FINISH
-is received with zero payload bytes. This is
-observed during an quick transfer leading to a
-interrupt mismatch.
+armv7m_reset() was only registered inside armv7m_load_kernel(), which dual-core
+SSE-200 / Musca boards invoke solely on CPU0. Register armv7m_reset() in
+armv7m_realize() so SWRESET.SWRESETREQ resets secondary M-profile CPUs per
+Arm CoreLink SSE-200 TRM (101104_0200) §2.3.3 and §3.6.4.
 
-Fix the i2c-echo code to handle both the cases
-when payload is zero and otherwise. Add a check
-in functional test to validate the change.
-
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4457
-
-Signed-off-by: Chaitanya Dhere <dherechaitanya@gmail.com>
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5090
+Signed-off-by: Xudong Zhang <boxzxd@gmail.com>
 ---
- hw/misc/i2c-echo.c                                    | 10 +++++++---
- tests/functional/arm/test_aspeed_ast2600_buildroot.py |  6 ++++++
- 2 files changed, 13 insertions(+), 3 deletions(-)
+ hw/arm/armv7m.c | 34 +++++++++++++++++-----------------
+ 1 file changed, 17 insertions(+), 17 deletions(-)
 
-diff --git a/hw/misc/i2c-echo.c b/hw/misc/i2c-echo.c
-index 54d07db6fa..936a4cc05b 100644
---- a/hw/misc/i2c-echo.c
-+++ b/hw/misc/i2c-echo.c
-@@ -90,9 +90,13 @@ static int i2c_echo_event(I2CSlave *s, enum i2c_event event)
-         break;
+diff --git a/hw/arm/armv7m.c b/hw/arm/armv7m.c
+index 68a1cbd..1287a7e 100644
+--- a/hw/arm/armv7m.c
++++ b/hw/arm/armv7m.c
+@@ -277,6 +277,13 @@ static void armv7m_instance_init(Object *obj)
+     s->cpuclk = qdev_init_clock_in(DEVICE(obj), "cpuclk", NULL, NULL, 0);
+ }
  
-     case I2C_FINISH:
--        state->pos = 0;
--        state->state = I2C_ECHO_STATE_START_SEND;
--        i2c_bus_master(state->bus, state->bh);
-+        if (state->pos == 0) {
-+            state->state = I2C_ECHO_STATE_IDLE;
-+        } else {
-+            state->pos = 0;
-+            state->state = I2C_ECHO_STATE_START_SEND;
-+            i2c_bus_master(state->bus, state->bh);
-+        }
- 
-         trace_i2c_echo_event(DEVICE(s)->canonical_path, "I2C_FINISH");
-         break;
-diff --git a/tests/functional/arm/test_aspeed_ast2600_buildroot.py b/tests/functional/arm/test_aspeed_ast2600_buildroot.py
-index cc5ab9796a..5d7ff56738 100755
---- a/tests/functional/arm/test_aspeed_ast2600_buildroot.py
-+++ b/tests/functional/arm/test_aspeed_ast2600_buildroot.py
-@@ -51,6 +51,12 @@ def test_arm_ast2600_evb_buildroot(self):
-         year = time.strftime("%Y")
-         exec_command_and_wait_for_pattern(self, 'hwclock -f /dev/rtc1', year)
- 
-+        exec_command_and_wait_for_pattern(self,
-+            "i2cdetect -y 3 0x42 0x42 | grep -q '42' && "
-+            "printf 'I2C_ECHO_QUICK_%s\\n' OK",
-+            "I2C_ECHO_QUICK_OK",
-+            "irq handled != irq")
++static void armv7m_reset(void *opaque)
++{
++    ARMCPU *cpu = opaque;
 +
-         exec_command_and_wait_for_pattern(self,
-              'echo slave-24c02 0x1064 > /sys/bus/i2c/devices/i2c-3/new_device',
-              'i2c i2c-3: new_device: Instantiated device slave-24c02 at 0x64')
-
----
-base-commit: 3c061218fcf37a98c944ecb88cff56f94f5c0a43
-change-id: 20261202-fix-i2c-echo-bug-497b05a82bce
-
-Best regards,
---  
-Chaitanya Dhere <dherechaitanya@gmail.com>
++    cpu_reset(CPU(cpu));
++}
++
+ static void armv7m_realize(DeviceState *dev, Error **errp)
+ {
+     ARMv7MState *s = ARMV7M(dev);
+@@ -548,6 +555,16 @@ static void armv7m_realize(DeviceState *dev, Error **errp)
+             object_unparent(OBJECT(&s->bitband[i]));
+         }
+     }
++
++    /*
++     * CPU objects (unlike devices) are not automatically reset on system
++     * reset, so register a per-ARMv7MState reset handler for this CPU here.
++     * Doing this per ARMv7MState ensures secondary M-profile cores (e.g.
++     * SSE-200) and boards that instantiate TYPE_ARMV7M without calling
++     * armv7m_load_kernel() are all reset without touching unrelated CPUs
++     * on heterogeneous machines.
++     */
++    qemu_register_reset(armv7m_reset, s->cpu);
+ }
+ 
+ static const Property armv7m_properties[] = {
+@@ -594,13 +611,6 @@ static const TypeInfo armv7m_info = {
+     .class_init = armv7m_class_init,
+ };
+ 
+-static void armv7m_reset(void *opaque)
+-{
+-    ARMCPU *cpu = opaque;
+-
+-    cpu_reset(CPU(cpu));
+-}
+-
+ void armv7m_load_kernel(ARMCPU *cpu, const char *kernel_filename,
+                         hwaddr mem_base, int mem_size)
+ {
+@@ -630,16 +640,6 @@ void armv7m_load_kernel(ARMCPU *cpu, const char *kernel_filename,
+             exit(1);
+         }
+     }
+-
+-    /* CPU objects (unlike devices) are not automatically reset on system
+-     * reset, so we must always register a handler to do so. Unlike
+-     * A-profile CPUs, we don't need to do anything special in the
+-     * handler to arrange that it starts correctly.
+-     * This is arguably the wrong place to do this, but it matches the
+-     * way A-profile does it. Note that this means that every M profile
+-     * board must call this function!
+-     */
+-    qemu_register_reset(armv7m_reset, cpu);
+ }
+ 
+ static const Property bitband_properties[] = {
+-- 
+2.43.0
 
 
