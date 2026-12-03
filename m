@@ -1,82 +1,81 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBA0C606A322
-	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 04:52:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1FC5606A322
+	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 04:52:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AhZ5OLbe
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZyjfaxrK
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYyn5-0002fJ-8I; Wed, 02 Dec 2026 23:51:31 -0500
+	id 1xYyn2-0002bh-P6; Wed, 02 Dec 2026 23:51:28 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xYyn3-0002cP-H6
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 23:51:29 -0500
-Received: from mail-pj1-x1032.google.com ([2607:f8b0:4864:20::1032])
+ id 1xYyn0-0002aD-Vh
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 23:51:27 -0500
+Received: from mail-pj1-x102c.google.com ([2607:f8b0:4864:20::102c])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xYyn2-0002M9-04
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 23:51:29 -0500
-Received: by mail-pj1-x1032.google.com with SMTP id
- 98e67ed59e1d1-3b4021b572dso8445123a91.2
- for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 20:51:27 -0800 (PST)
+ id 1xYymy-0002F9-Ts
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 23:51:26 -0500
+Received: by mail-pj1-x102c.google.com with SMTP id
+ 98e67ed59e1d1-3b49a6e8212so6712326a91.2
+ for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 20:51:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796273486; x=1796878286; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1796273483; x=1796878283; darn=nongnu.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=49iJz/6W80mnxSlHAnnMO3+MS/qQXwCEdXaPYoGq8lc=;
- b=AhZ5OLbeFaOKbc8FHOqpGzK81GEq3ogpjtgVQERflpwdQxs45LTYFlXfvbtxPG0uTw
- ZN4KHYZjXQ0kQMs7zIFNO+BmGEs0CEMK5uFSP1fVRlqTQNYf+PYAPZqxQc1fx3Kwz/wb
- WC5q1Zecvaii2L1xEA1LYjjuEZvEbHeXQ6cXZZXWP3eml+wLXexTkvNF/ofwWev23qn2
- XnqHjVg/7C6cVn8N9F0ZotI+RZKebZPaEXpMoZNNy0DChR3S2pkRRdZBQsbRXeeGs/ed
- BKwhDLvghd7g+77nj9/AOJCUZKFP9HRMmBXmETISskmz+S2wL8nJYvI4v2jdG4Mf0WsX
- al/A==
+ bh=dwTmKepM3VARPrduNePHzYyNSUBaCeqxzR2/0sZVkdQ=;
+ b=ZyjfaxrKQKl3DmBQ/JVqegEA1VfG1tg3oVreKkU5cCAso/G4TWYTmBngiblsHZP/mj
+ FRHssVUcMo6pqjAFfhPW2KvRIg7pxekYvPd0ZUx4QKxcfYJ+UUc1ItGVnXeqok6wqkz2
+ UrG1Hyh0MkE5qq52F9EhD/M2B+y4yEV3zg55WcrXZ9/lf75hwpPC0XXDaZXtBBJFfCeH
+ sPiHW2B83LBQqrv4qmp82DZEHDVtvlFsMa/TUxmRd71LK2FdyAn99cWyn37MH//1pfJz
+ huqlH+cr+0GQsrXNSuPufSMvrLZmlx1BXtmV6C0o4W9vABzwd0gBochys3kDjGrusDLS
+ BWSQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796273486; x=1796878286;
+ d=1e100.net; s=20260707; t=1796273483; x=1796878283;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=49iJz/6W80mnxSlHAnnMO3+MS/qQXwCEdXaPYoGq8lc=;
- b=k6z3j2I+NGwsH5mlevj9miWz1+5FcLeRLQ1dTzrTV+4VUlidzEUbt+8jbsEKkGKC8X
- vFFw+FFhVChfcepKEACcMe5QxRuSSmj5JYobieOr9o6mrPF5XfTglUfirQnjKPJsBGUw
- YZ8obaTtbUep9ZoMKrxTHh90XE/EnO/SmBSsceHj4mFTX90YkAIdf+OayPKNKNJeSm9N
- 4TybqCZqIaYTaTLKU8bGAaMpFNduF9h7IeQBxpjl04hAHxdluCfR6/7juqQTJlO7PoR+
- Oy/ckWri/87jBQFffFP3sKeOM5RBVSShX7udeA8BbIm+Ey8BHzV8cl4lCVxZ4Wr8qzdT
- fjEw==
-X-Gm-Message-State: APuU4Z9h/up79ym022cx/usFvKD4FudlKvcCewRoqVSROiCCObsDPKuU
- A4u0aKft0akz0n54r1EZK6DGH+9KN/GB855NRysLaQQej62OyygW12qg
-X-Gm-Gg: AZFdTZfMIrK8bwSv00llp4bjYfDZSBDeyvaUfEXraOPUfu1pfcXodgWmH7AjODLoLS2
- X5JolX1LgD021ptTC81xxjY6lHpj1DM+LBiS9up6udMGvgSR59muxC1xSz9TRQ6f1Eapp2r7tnk
- pkcS4PMUiTO2OPUNqJk24ZlK+3vpUiXXC+kkBzS12rYvbw2Je+M+pAq+XYK/jRG0f1TKMKG2sGm
- x7TBO7Ns6OXn3WB8Bmh9mdytdaMc6psJhSZg7A0q+aLJKjo9TOpxBTlt2izkU0PVRMXM7T16eXp
- 5/fI5l6XfkzJv0ST2kl8gO43EuugIzf1SMM55TOSH8MnpUIyQS1nYTMIrZQL26uljaQKr/FPVxS
- 1Bm9c1OsmaIoU1cjPRGNsMsxNXs8nF/RCQa+F5/B2t9QQEzxTkFPlRf5tSUcD6iH1G51zOsA+w/
- PiO0JT1hJ/1J7UzhVocMRO2A6YbaU5KEd2qIR7K7jNTlwNDoyW2HNjyj0dnZK89YmN0uYdM7WEC
- J36cSX/pKjloioh6otaE7RfoGRyk1nuM1fwn3PwSROH1JSFco8VPOSlG7EtsNQ6lRpYKsr83jhn
- o4P2bp5Wi83ZhRqlq+TDuUu8tIMBh3yQ++iAaqwOWLWhD1IqSPxh2YY7JchhC8nphyINcb4t1fN
- VjvLPXeGSgca3YH2hIXLVHk/ydWZHufs=
-X-Received: by 2002:a17:90a:d2c7:b0:3b1:21d9:4c3d with SMTP id
- 98e67ed59e1d1-3b41c9324bcmr39384598a91.39.1796273486114; 
- Wed, 02 Dec 2026 20:51:26 -0800 (PST)
+ bh=dwTmKepM3VARPrduNePHzYyNSUBaCeqxzR2/0sZVkdQ=;
+ b=pZqogQVGmpy0X+754uFTiccY027OOAtP6X6fzi6mymzt5gqbqkvdR6hPkVqS2FHuiP
+ Ee0GbtOYmOyeld+sfzL+1P1lplq+V/KkhxQE0wnp+JLHNPP2kZTPUJrIoukymMXhN27u
+ zT3/Sng+nezDHgUz7KK+6q1+TwaNoJuyxgHDT1cM+y0D11EVgArpUC6hv3VdRK34SRIN
+ hGru6ZOkdhwomKNW9OnQjZ2mzv4QczxEjcaLA/UjhNNUU3cyOfp2HqEpv7YdF+cD1qBC
+ fAg92C8+/ZVSXq2aMj4AaJS+mST0OGzm4ZTMctO+5zWOmN8E46Ft81NRclMTwWNOkYpx
+ 5snA==
+X-Gm-Message-State: APuU4Z8uru5O9rgfTZGrYEU2XYAfj9DmRUC4RcVFdGqYBhx2EdSdIjLF
+ RJd3GEPLBI0Ky768EaS2VqCt5Z5FswDfvCdRLIg2SA8AQqqhFwxCC1UF
+X-Gm-Gg: AZFdTZeR4Zym298dS7pwtmRAFoYCqAUIvWLHBeY4Iq7j2e8Zs4dIj2YdVSTuiwl/3hH
+ q/jQUmU14hAR9rhdNvSzQX2OYP7scHRArfqQrWW5CRmZifm481ipcjHzSkFC5hOc63iAbEdqvyK
+ Q0D0A9b2FsUoZSfNAiDzWlB694hYTT3TVGwfX1fSEuROz8PXNs2SXjPYccoBbpmS9BV3Mzgtw6Q
+ IyiBz6GSPBDHR/O/ZoPtfym07RkCeKM1TFa9idboGTxfrcK5WWlV0PgUL68QTzf/u2BPpkWfkl5
+ OlzdJYqXoP7scX4a0WAXCBatSDGG/bD1lquqK4CC8dAwMrxJt3OjDhdEU0Zhg0mEIy7zSfLB1Az
+ mXpxhm08Eyfb5UjoTMAdQCZ+yodaeFt7RYp0sJtrrxMIKKfvYCCmthwo7+/lPahdtAK2Ndl+jsS
+ Dn4C4NK+S2z5JlN6Ha9vDFplv16/c36VvijN1WolK2qj8CJ1XC5InbY8dDXoZ6rf6DZKXpXOX7p
+ BiqUPVtjCaXqwLHqpMeR16UHUrJd67ZHxB9qWu9MjYDDWtbufP3Vry+DzmoK/8/dZLbiijgjIUg
+ tgd7bprFplWlRk5TgWSz9X+j7ltKVvOXuMvg/LxTmI1Vwy26MSO+JO/xt+MSmnKSrhb1n4bfIAe
+ sVoZ5VDQ9Hz8cFZ8XC+r5sg4CbjI4JlY=
+X-Received: by 2002:a17:90b:39a7:b0:3b3:9ce9:f747 with SMTP id
+ 98e67ed59e1d1-3b41c9b2d4fmr43001316a91.19.1796273483456; 
+ Wed, 02 Dec 2026 20:51:23 -0800 (PST)
 Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
  [2605:bc80:3010:104:21e:67ff:fefd:7034])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b5c784e6d1sm2274344a91.5.2026.12.02.20.51.25
+ 98e67ed59e1d1-3b5c784e6d1sm2274344a91.5.2026.12.02.20.51.22
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 20:51:25 -0800 (PST)
+ Wed, 02 Dec 2026 20:51:23 -0800 (PST)
 From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Thu, 03 Dec 2026 04:51:17 +0000
-Subject: [PATCH 4/7] hw/timer/grlib_gptimer: Migrate from legacy_reset to
- Resettable
+Date: Thu, 03 Dec 2026 04:51:14 +0000
+Subject: [PATCH 1/7] hw/timer/hpet: Migrate from legacy_reset to Resettable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261203-reset-timer-nonarm-v1-4-67415f7726c7@gmail.com>
+Message-Id: <20261203-reset-timer-nonarm-v1-1-67415f7726c7@gmail.com>
 References: <20261203-reset-timer-nonarm-v1-0-67415f7726c7@gmail.com>
 In-Reply-To: <20261203-reset-timer-nonarm-v1-0-67415f7726c7@gmail.com>
 To: qemu-devel@nongnu.org
@@ -90,15 +89,15 @@ Cc: "Michael S. Tsirkin" <mst@redhat.com>,
  Yoshinori Sato <yoshinori.sato@nifty.com>, 
  =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
 X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1032;
- envelope-from=aleszlucero@gmail.com; helo=mail-pj1-x1032.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::102c;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pj1-x102c.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -118,42 +117,44 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Convert grlib_gptimer from the deprecated device_class_set_legacy_reset()
-interface to the three-phase Resettable interface, implementing the hold phase.
+Convert HPET from the deprecated device_class_set_legacy_reset() interface
+to the three-phase Resettable interface, implementing the hold phase.
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 ---
- hw/timer/grlib_gptimer.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ hw/timer/hpet.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/hw/timer/grlib_gptimer.c b/hw/timer/grlib_gptimer.c
-index 54998981db..7042388954 100644
---- a/hw/timer/grlib_gptimer.c
-+++ b/hw/timer/grlib_gptimer.c
-@@ -339,9 +339,9 @@ static const MemoryRegionOps grlib_gptimer_ops = {
-     },
+diff --git a/hw/timer/hpet.c b/hw/timer/hpet.c
+index 42285cff76..b88c91b2cb 100644
+--- a/hw/timer/hpet.c
++++ b/hw/timer/hpet.c
+@@ -648,10 +648,10 @@ static const MemoryRegionOps hpet_ram_ops = {
+     .endianness = DEVICE_LITTLE_ENDIAN,
  };
  
--static void grlib_gptimer_reset(DeviceState *d)
-+static void grlib_gptimer_hold_reset(Object *obj, ResetType type)
+-static void hpet_reset(DeviceState *d)
++static void hpet_hold_reset(Object *obj, ResetType type)
  {
--    GPTimerUnit *unit = GRLIB_GPTIMER(d);
-+    GPTimerUnit *unit = GRLIB_GPTIMER(obj);
-     int          i    = 0;
+-    HPETState *s = HPET(d);
+-    SysBusDevice *sbd = SYS_BUS_DEVICE(d);
++    HPETState *s = HPET(obj);
++    SysBusDevice *sbd = SYS_BUS_DEVICE(obj);
+     int i;
  
-     assert(unit != NULL);
-@@ -412,9 +412,10 @@ static const Property grlib_gptimer_properties[] = {
- static void grlib_gptimer_class_init(ObjectClass *klass, const void *data)
+     for (i = 0; i < s->num_timers; i++) {
+@@ -768,9 +768,10 @@ static const Property hpet_device_properties[] = {
+ static void hpet_device_class_init(ObjectClass *klass, const void *data)
  {
      DeviceClass *dc = DEVICE_CLASS(klass);
 +    ResettableClass *rc = RESETTABLE_CLASS(klass);
  
-     dc->realize = grlib_gptimer_realize;
--    device_class_set_legacy_reset(dc, grlib_gptimer_reset);
-+    rc->phases.hold = grlib_gptimer_hold_reset;
-     device_class_set_props(dc, grlib_gptimer_properties);
+     dc->realize = hpet_realize;
+-    device_class_set_legacy_reset(dc, hpet_reset);
++    rc->phases.hold = hpet_hold_reset;
+     dc->vmsd = &vmstate_hpet;
+     device_class_set_props(dc, hpet_device_properties);
  }
- 
 
 -- 
 2.53.0
