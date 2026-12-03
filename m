@@ -1,88 +1,88 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85A9F606A32F
-	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 00:08:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A10B606A32C
+	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 00:08:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=amcg97gT
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IhN6cKAS
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYuMV-0003o3-Ma; Wed, 02 Dec 2026 19:07:48 -0500
+	id 1xYuMT-0003nf-Uu; Wed, 02 Dec 2026 19:07:46 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xYuMN-0003m0-Gi
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 19:07:42 -0500
-Received: from mail-pl1-x634.google.com ([2607:f8b0:4864:20::634])
+ id 1xYuMF-0003kt-Tk
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 19:07:35 -0500
+Received: from mail-pf1-x435.google.com ([2607:f8b0:4864:20::435])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xYuML-0006Yq-6m
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 19:07:38 -0500
-Received: by mail-pl1-x634.google.com with SMTP id
- d9443c01a7336-2f048476ab9so94676865ad.0
- for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 16:07:36 -0800 (PST)
+ id 1xYuMD-0005rj-ET
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 19:07:31 -0500
+Received: by mail-pf1-x435.google.com with SMTP id
+ d2e1a72fcca58-8b271e573adso5984330b3a.2
+ for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 16:07:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796256455; x=1796861255; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1796256448; x=1796861248; darn=nongnu.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=dFuPZddBiCTa5ATYEKgTGA1JDy1SkFm6KeoQBMGPga4=;
- b=amcg97gTWxYfEepM2xcYqeCXat2n6g5VhYU/Hn4nVtY3jTCiIhtWCrIzl38urbJUrS
- 074NOJ4qq2g0pGNfVZhvx49W08LEfQjQbt/E7ygDO+GOaTV4LhlPKvnibXFlJp+7eby9
- fAoGeWgJgDi3vUUM7mhX01a47uWyymVVrH6gNffE4YdDoY7N0YznIyAUBm/qex0OKASC
- 9bi4pGxYtEBTIAuyVI/+20WE3Fzp3EuZandalH1NqoL89/4eB2WeszOwtlCIEJoDYs+5
- bXJW0KiOadsEDUl0Ro4uPgOm6iitKu2btcdEcmqXVDQ7BJgBcnEqF/t3zpuP1TfZGZF2
- f3UA==
+ bh=zYX/82qgC43x+a78PgcoCZkMd/NYEHpt8BZ+D8/KkV4=;
+ b=IhN6cKASqKM1VAUqC3EJXw6m8Ug+qnwyujhBoE5hJOkb4jtHjftezTcSYnzRe3PgSi
+ 1HA4mzZN5b4sugjRpltDbSGFfamEVUmPdIvuiSRstabuT5Q8SvLXdujOsG3VdacMoyb3
+ 1RoXNW779MB+W6pZtHPbmlu/mehxMNxPkN4V0RXzzUp9iJobPRSFi9FnmM3hIYOa8FL2
+ ZUlE7myy2hRHyB2Ysb+ZW0f3BL7lHI8bnfHbHUX0H/H5HXysCEsV/ZTW4f7R5kkUVa3R
+ tr61sN8ii3L5oS/QwcgINqAf5bicm0Youp7FxcOqj4LmxVYr6mn/h4HB7Ij4YjRGCLMN
+ adjA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796256455; x=1796861255;
+ d=1e100.net; s=20260707; t=1796256448; x=1796861248;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=dFuPZddBiCTa5ATYEKgTGA1JDy1SkFm6KeoQBMGPga4=;
- b=0R4BQUFu6WTlU61AE+l6lQsVquqtBD4t2GhCH4uIcEtLqY0AsfDB7SybqBS3b2LN/3
- 96yTgDgZmU4JYLYKAQcyX8CiwWK22DE6z31LIGERvdl7r1d7RPgy2h0ChZX7paGZX54f
- QnQXRijZuXJuEulbm7CXsmxN5PSAg3IEW1NupljEO3iEpuvMmJ0ijqg4nzllhq3UVfac
- tYzmtCP185tvjUrvYIMTxi6AwjzEx6Zir91tNMnQUWSsSyqgRUD5lntR2kkf7i2UxLUd
- FzzqvwhL5igZN1O5Mx2J4I+HuqHnlcRbKWeeLpix/F0EsYLOD+LR/AMhPDr3W2/xgUxH
- DqxA==
-X-Gm-Message-State: APuU4Z+44ifCP9qZGrERme6BN02epv0Q8u9UrV8fL9IG1EQZ0hw4uLMP
- g1blqqD5QLzkqyukGiUvo8p8meKJnNoIbOKbYPYQiVdlPojgNexpsoIpVB2MlBvl
-X-Gm-Gg: AZFdTZcevJgDVr5azFKcN6QY/dNLFfKQs6QW9gA/0c/xLtnfA/B+b291yeBcExCiXpo
- GCTrt3bfdp9TB17QCibp2aDa/6Y1m3ekzU04NF727QfV3T/NOyu12HguVMZZh5ekmeDKpDrDKPd
- +lAQdaVZHw2d8ZENy4r6pTTGj1I9Kih4EzUPhdmj5W1GQaYS/PmrWv+x/ATN3T5Z7/1EFizSHRT
- q7VIQqv50UP+1zEUUTIVkFmfyjK2FpUYHzIlaFdIgVLfs6UTuT+N1FIcWQEPIatgiZ7XuOG9kdd
- Kntrjrx5TGoBWuFZ5yQysYWGG+M6U9vbu4YMmIVJqirYT/WqNL6rp3MhG7o3N4rkCIfNGTQuFA/
- qYIuxbfVngXdkGhwqds/Tkeh3faD73Z/ph6YcLlXQOos2uSwQ6EAtCjW9oT87NNzANyobJgawTV
- DA5C9fzqYODC13WWhewShwrCbruLRxG9akwhBGYASUT2pGOEoob8gla5JrwZeMxKIedjXZQ09Ym
- cKf8WrDNioSj2rxwGJPH9ywdkfdIElCDTUyGemC6xc8IolxxKsq/KU5ryhZT4i/fVzK3zM+TODr
- dajEVY9gP1M4t5l8DOqwDWovD8gYT0Y1MARM8/hUtpYgAuGPG6BN7FZ5GLagPEABf9hBv6F/Z+3
- Uj7zhPSCm0lJUUJnMQJPPpYR3Pw9Q7Hc=
-X-Received: by 2002:a17:90b:4e83:b0:3b3:ff70:4d06 with SMTP id
- 98e67ed59e1d1-3b41c9b324emr40446957a91.16.1796256454984; 
- Wed, 02 Dec 2026 16:07:34 -0800 (PST)
+ bh=zYX/82qgC43x+a78PgcoCZkMd/NYEHpt8BZ+D8/KkV4=;
+ b=rrvJJsFss0LExETayzEt0DjzSvCxu9pXqTPyN6Ry2yOgmA/fJs6v02o558I5c4fWhz
+ dXbV9HCtjJJGCVyTban692YNxPfKMUOOtcZ9SYLKEbbH0kKd36VtrHVZWgDCmLBWiqSY
+ A1gRR8le9BtQHbTGHO/FzN03Pxu1Bje293ajXfIh5VpbFgn8Qmcrf0JHjXx1ci8g5iDh
+ tqLjQLdy9x0HNP8JZuYAwK1U+R+Q3ACeHog1IR7plyznvYjs4/Vpyx6nOYJZzIzZzRGp
+ 1FY1yIl7fRai2xjUcHMeBlPC6VFPh8XyW8UMWi3FYp7zH+63+bXFqCXG4eVwcR2jOJ98
+ +anQ==
+X-Gm-Message-State: APuU4Z/CG9Hani7qD4ewW3geI+XYP0Amh/EewbZX9LshIgdqWgRyQCxF
+ ZMCIwYVqsXPJjubaoZlibAwEc4d0LtdO92WzQ3AJrQoYeGmvGFOYSnigVDjnna78
+X-Gm-Gg: AZFdTZdHZFB/U3c9rSczUQRcD6G0OUUPqu4ydZ0pgwTJEX1wgP3M35Gpl366TYPQd+2
+ YGQJzyb1NajreAaGCnVAiK5sZDDz0EJ0fEZ0dJrEoUfNJrm05F8qUdWThzQv/2jQQAQ5B31roCq
+ VSkame42ijW1JAm1s9FkVo03aZh3DJW61IXpp6fkzmKLJlZRc72tG8SY84mJgDlrbAlU3p1tMev
+ yyOTd5S9avvcH10QAUdB9+UsHTdDbPKmRZGGtvyCiZnyj8R/POOH8gd9D3r4UrxNGNctX/U7cgs
+ ZfXwwoUqiUbv+Fw4f9eQUalpaQgE1RK65JDSJ0g0naFMwPdiPkTTWXqM1m3J83gvOa7MBgBt2uA
+ LoXXubH9+VlHh3S1lHV/W7UognCsrjC71QVnJfpa1DzR3nqNflsO5LGdcapdWb4KxeCPMtJNZEz
+ onJOyw7aZbHpTXRCHQdKw04CSH/cQcUTn21glrcy2k3YzSXBFJOjIG8TOJ/mWurwyPSLXFZC1NY
+ 9l2dfFHhL7a99SUDDjEaisu2mYN7AepbmKwKvoCqf3iIxBt2FoDiHXIkJljTBfybxJkffNj4vw5
+ QCt6ICxKr5s3feAyebPmznRgGEXqnXCFBDyvAB1jq3B4rkFdFHeBoTuzJG5D9a4sbdAeY3/tLoI
+ GOc2b1B4MgGTmAW3W7Oj9+6EHPDYeRK9pXbwNCI+oaK5PVH94IZKV
+X-Received: by 2002:a05:6a20:6a28:b0:3e1:4424:8f72 with SMTP id
+ adf61e73a8af0-4014d35cae7mr48132988637.69.1796256447675; 
+ Wed, 02 Dec 2026 16:07:27 -0800 (PST)
 Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
  [2605:bc80:3010:104:21e:67ff:fefd:7034])
  by smtp.gmail.com with ESMTPSA id
- 41be03b00d2f7-cde6cff4c1asm22727840a12.15.2026.12.02.16.07.34
+ 41be03b00d2f7-cde6cff4c1asm22727840a12.15.2026.12.02.16.07.24
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 16:07:34 -0800 (PST)
+ Wed, 02 Dec 2026 16:07:24 -0800 (PST)
 From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Thu, 03 Dec 2026 00:07:27 +0000
-Subject: [PATCH 16/17] hw/net/xilinx_axienet: Convert to Resettable interface
+Date: Thu, 03 Dec 2026 00:07:19 +0000
+Subject: [PATCH 08/17] hw/net/npcm_gmac: Convert to Resettable interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261203-net-resettable-1-v1-16-ede819bdf74a@gmail.com>
+Message-Id: <20261203-net-resettable-1-v1-8-ede819bdf74a@gmail.com>
 References: <20261203-net-resettable-1-v1-0-ede819bdf74a@gmail.com>
 In-Reply-To: <20261203-net-resettable-1-v1-0-ede819bdf74a@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
 X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::634;
- envelope-from=aleszlucero@gmail.com; helo=mail-pl1-x634.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::435;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pf1-x435.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -111,42 +111,44 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Replace the deprecated device_class_set_legacy_reset() with the
 Resettable interface by implementing the hold phase in
-xilinx_axienet_reset_hold().
+npcm_gmac_reset_hold().
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 ---
- hw/net/xilinx_axienet.c | 7 ++++---
+ hw/net/npcm_gmac.c | 7 ++++---
  1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/hw/net/xilinx_axienet.c b/hw/net/xilinx_axienet.c
-index d35f4a847d..8d30a830ac 100644
---- a/hw/net/xilinx_axienet.c
-+++ b/hw/net/xilinx_axienet.c
-@@ -427,9 +427,9 @@ static inline int axienet_newfunc_enabled(XilinxAXIEnet *s)
-     return !!(s->regs[R_RAF] & RAF_NEWFUNC_EN);
+diff --git a/hw/net/npcm_gmac.c b/hw/net/npcm_gmac.c
+index d9902d9ab5..045cfb4548 100644
+--- a/hw/net/npcm_gmac.c
++++ b/hw/net/npcm_gmac.c
+@@ -853,9 +853,9 @@ static void npcm_gmac_write(void *opaque, hwaddr offset,
+     gmac_update_irq(gmac);
  }
  
--static void xilinx_axienet_reset(DeviceState *d)
-+static void xilinx_axienet_reset_hold(Object *obj, ResetType type)
+-static void npcm_gmac_reset(DeviceState *dev)
++static void npcm_gmac_reset_hold(Object *obj, ResetType type)
  {
--    XilinxAXIEnet *s = XILINX_AXI_ENET(d);
-+    XilinxAXIEnet *s = XILINX_AXI_ENET(obj);
+-    NPCMGMACState *gmac = NPCM_GMAC(dev);
++    NPCMGMACState *gmac = NPCM_GMAC(obj);
  
-     axienet_rx_reset(s);
-     axienet_tx_reset(s);
-@@ -1024,10 +1024,11 @@ static const Property xilinx_enet_properties[] = {
- static void xilinx_enet_class_init(ObjectClass *klass, const void *data)
+     npcm_gmac_soft_reset(gmac);
+     memcpy(gmac->phy_regs[0], phy_reg_init, sizeof(phy_reg_init));
+@@ -931,12 +931,13 @@ static const Property npcm_gmac_properties[] = {
+ static void npcm_gmac_class_init(ObjectClass *klass, const void *data)
  {
      DeviceClass *dc = DEVICE_CLASS(klass);
 +    ResettableClass *rc = RESETTABLE_CLASS(klass);
  
-     dc->realize = xilinx_enet_realize;
-     device_class_set_props(dc, xilinx_enet_properties);
--    device_class_set_legacy_reset(dc, xilinx_axienet_reset);
-+    rc->phases.hold = xilinx_axienet_reset_hold;
+     set_bit(DEVICE_CATEGORY_NETWORK, dc->categories);
+     dc->desc = "NPCM GMAC Controller";
+     dc->realize = npcm_gmac_realize;
+     dc->unrealize = npcm_gmac_unrealize;
+-    device_class_set_legacy_reset(dc, npcm_gmac_reset);
++    rc->phases.hold = npcm_gmac_reset_hold;
+     dc->vmsd = &vmstate_npcm_gmac;
+     device_class_set_props(dc, npcm_gmac_properties);
  }
- 
- static void xilinx_enet_control_stream_class_init(ObjectClass *klass,
 
 -- 
 2.53.0
