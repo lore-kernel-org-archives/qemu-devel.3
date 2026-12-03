@@ -1,90 +1,89 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89989606A33E
-	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 11:59:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 722F0606A684
+	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 11:59:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=BmEsS392
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=kzMe/LMV
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZ4mD-0003rP-Of; Thu, 03 Dec 2026 06:15:01 -0500
+	id 1xZ4jH-0003vE-54; Thu, 03 Dec 2026 06:11:59 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xZ4jy-0004eU-E1
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 06:12:43 -0500
-Received: from mail-wr1-x435.google.com ([2a00:1450:4864:20::435])
+ id 1xZ4ip-0003YN-Na
+ for qemu-devel@nongnu.org; Thu, 03 Dec 2026 06:11:32 -0500
+Received: from mail-wr1-x42f.google.com ([2a00:1450:4864:20::42f])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xZ4js-0002EL-9P
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 06:12:42 -0500
-Received: by mail-wr1-x435.google.com with SMTP id
- ffacd0b85a97d-4c4b8e58c9aso3330137f8f.0
- for <qemu-devel@nongnu.org>; Thu, 03 Dec 2026 03:12:35 -0800 (PST)
+ id 1xZ4ik-0007iF-G0
+ for qemu-devel@nongnu.org; Thu, 03 Dec 2026 06:11:30 -0500
+Received: by mail-wr1-x42f.google.com with SMTP id
+ ffacd0b85a97d-4a68190a2a7so11730875f8f.1
+ for <qemu-devel@nongnu.org>; Thu, 03 Dec 2026 03:11:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796296355; x=1796901155; darn=nongnu.org;
+ d=linaro.org; s=google; t=1796296284; x=1796901084; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=ab4vYFmFmzDyEBWSvYaf1+bvvP1BnYiitdr5suRte0U=;
- b=BmEsS392XpyLnBgrqIT2i7QfqtqZuVjO+QVUmogZ3D7pIetaA3QhadSNa7rF2/tA3P
- 1X1YcQnfLTuEVzPzwolq8Uuv/aUlCXdnKuCUT6L4BZSiowhnLVEC9nGcPeRLlc9Lxnop
- A7j60XXkwMhw6BockhSSqh4x8W8vKqXl2xmirJLxpO1ypefkdjQcayFHvuIi2YLKzQ0L
- 3UkIq4M9+SL76ZJTXiItQLm6FA+LIOncTWEBgyAW5ULQipaxV7fG+dUvyPMEbo+c9C3D
- MIWUstNMhq25I9REeVXgvYC+pl54hRAEUO82DLJmOv31lW73s7v2sXTosmg77IgzSNQ9
- dARQ==
+ bh=wHFSUPhPbmVccLRPXLyAa4BImNRbBX1g9lh3mR0Hggc=;
+ b=kzMe/LMVvjW05IePABd8Pwuv2Uq5UYjnjgZ8Xg1pKDKF/uOFjfy7j9NQuIEHla8cMu
+ 0NKIQiogkTGgwYW+uARaPCxB8V6o8aqMh55/c6bQif8rQSbx9t2TOtrp5EEgmhtcFPqv
+ ULP2IA+rQlNJEZHRIAU2htumYlZcUo+YO9Qa4WPo+uzcCsgqWJDN0eh9RKjL3eGDTxRz
+ 3VfMaRWKE5ANeDLx6aJZ4QAscUuYKDSzQ10TcQgg4s8DNgoJn4wM2A7W+1iz53uA58hD
+ WKVeytBwZVUyHbYUmE3LCiogSeTWZzzvCW639dzirfYjZFBF5whcwHpmCdI9H4LoBLR+
+ /1ew==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796296355; x=1796901155;
+ d=1e100.net; s=20260707; t=1796296284; x=1796901084;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=ab4vYFmFmzDyEBWSvYaf1+bvvP1BnYiitdr5suRte0U=;
- b=y80ZbK/qn6mixhr6z9MrFPsZ4aKjMjDh43n56jhg8yqsyCi3PUE481GrgjcOpp/wBE
- Wo7ryHNh5pxId0UfQ7VGX6msecYlXFc3RN05P3nIrhtFBHkjG6OeX8FjWV5XGRiCeMgD
- AVtgva+spoyQabnp0pFIXRmC/s5W30+E/qnOMqtSkEPMCwrcJ587wJjGqkFoSVcwJguw
- toiCXS5nqfsoWG7PmllYTdLWDrh76Ftf5Hs4PDK5xqlsRfbJpYb5tyokWvsqeBP7Fgxm
- fLUDZzqaEjXWWh8WKuucrveTWQz4YEJp2X3pK0A9Dou/6rmUwUuo4g92Lf26eEUQhzAI
- rWzg==
+ bh=wHFSUPhPbmVccLRPXLyAa4BImNRbBX1g9lh3mR0Hggc=;
+ b=Z7uvE88xZ22Bdta1ihuXjXuMcblZkO79NvGZ6PxIp54K1pXELYsUzCaVpaXBv281NT
+ tUp9GF8iRk8dTIbgPGp91V71ETT/t0Tq9ngtuheCR0eujUDEqR1BHK4nez/2Ro5Vol94
+ TZYaqjLITXe0biIpVWt5DMf4fuSrEFLz9x5b/MwMYaMjOYFXqxVgM7FB/a+7A0J2z0SP
+ ni+QYwJvPs8XWaeIh181JhzkEwocX3JwNr8aw/5Jz88n25tVg7bly6RBXkKH60Wit+yw
+ j/2Ase2XH0qGTbYsuLjUWTyHP8IAJ5/yHScogFlb2hwWph6Tzxaumqble5t7UXnscAd7
+ rlvg==
 X-Forwarded-Encrypted: i=1;
- AL+hErHgGmPEwsfXMsQ0V7MbeqIoFtYULp6uPdfgRnGE63703nr3JQIsgSTUY0FuR+ERDNW8v1nwRnM4gUtX@nongnu.org
-X-Gm-Message-State: APuU4Z87SwwHNugU3c/ee9Z4G02B6TpFSLuORAeOHrwvk0MdvV27hI2z
- 4PzsCPLP/Xh1CYwqJMWjnvBd6yPRAxSQ23+Q+Y9uTAk1AXenrVA2nV3E3Uq6bmmUrHE=
-X-Gm-Gg: AZFdTZfI8FyatEuZIGwUvS4yaneww1e/pK4eXHi52bRSkKHmUSz4XQUmYlSXpR7GJSf
- GU0/ZgIaeFPoVfxLYTlSUTDfvT/6osJMjN4IDmxe5BVzTMTAYYhEKbPa4f/A8frxh/8y6PIHBkv
- iakxCfkP7/n9P3CZ0lgQ0ced5vVdTzz7MycijCYlTf8gu1VD2SOnYdQgqIdHjeDA2xT6zUb2os1
- JlVI2IqeUZd7C+3riLSfnGa9C4rkry6nseXTaR4Qr9pnjbgypUQMRIipJkhn2iQXDWIUhTwC4Qq
- JnqTE3JGhjgN8WbnHirFwfVgsxqo9O7eHfpLmIBs6P5/On6bYBFxiDLHG2Lm0Z4SJ67ERq2RL+M
- p1RY7jizQRSPxX1ajeX4NBEtOC96GeV/vypOVKzyzg78SW54cvsuQ88g/YEmdaoTLwe/MPEZoK7
- rUjSGk9WNpOaIisl8ZkIVXEZ/h8AIdHo5Qtpx6kRZ8crCqmxYl4xgvzqCX72TtuwvcR8/93xDnB
- rlJHQsLE4HfpZuCDH6RJzwWIttNUNu0RhIQ4w0mpxwMIlB98kxYxGCeee84QCJVGk84nU9n5SD+
- JRwCb4tdMqupl+6Puh1vAQYguZtknh9KK2esQC2ugH+XFLXI5MJntvDrwFIsxV9bYmmA0fEMGCX
- WJvfbhcuZAvJBRTjYtmSikbom33K3KLiRwg==
-X-Received: by 2002:a5d:5c05:0:b0:4b7:760c:71ac with SMTP id
- ffacd0b85a97d-4b7760c729emr63019038f8f.24.1796296354846; 
- Thu, 03 Dec 2026 03:12:34 -0800 (PST)
+ AL+hErFpBMOozJXvGxP7GRvWjQ5lPoSUvZz8bKnf4H3iOSy8V214o5xxbhmZlFtHVTrZ0bAIv8CHxmRv/ons@nongnu.org
+X-Gm-Message-State: APuU4Z/Idl0SJftsaeToI7UuTQFGxwYudl08ejVOFjOJ+1ie/tdLIe01
+ ikPi2cC5zwhA3Sslf7Z4lDX2tsGyfKCkK9si0C1A/O47VaPwdnkqjgIq8zvm7wKg3Do=
+X-Gm-Gg: AZFdTZcuEj/8hhHxrET+VKEnXAnvYbxqRvh7uzLWPgtTnodb4qPMY4q/2ax91+rBaJ6
+ fi1DvawuS74I4pVNNADxBC08FD0T5utl4rE0xNfMhzrKO0ZhTopXz0YObuSXGPuyCehWtELgBwQ
+ 2WhWf/K/DDCpF1uHdzQDXuF7GecM+xv1l8Sf1SbSUWfZWt6wzxFx+yd6aJcJJ2IuWdpJUMNLBoT
+ p+CLS/UnKumIUl5Iq3GytraoZVdQmfuz17y0GwN+Z8FqLZjBnBiCgXICTVnL/PS3uqUKR4bIO88
+ vS8wNIfiLn8qRnvg4lf6V6oOrR1jyEfzuIZ6ZaivkYrqumgLSEM6PkCt2JLaoDhmciBmHlVuVg9
+ fZ03AINgZ1yd6j4azxUS2FrJiKT7ao7XgivHT2h4DMV/Kp2o09TbKaosHrogei7WiueyFM1PYzE
+ LQVqW4UE/AMTFrO705SqdXCpWwLR4oW0bEHoUfNfaaRIaaURPNU2I3dv3hHqI01gCBNEnXYaHmo
+ E8d534hkEhIdRQ/jOu3e1TEphVzOxlWao+39GZAJeR5yi40KYlQhz/FrOm7IBu7IMsJaLltquLS
+ T0gX3luoydb+P/L61PFLjdqi9BiJBeA2ZtWltEiUkM+6oTFl9ioUiguQ8nwQUSEE+KWAm+s5fch
+ k23yTdmX5An1EL1GgqOPzW4JDi+b09CvtY+VXEj0GMeNZPnIvwyEIdmg=
+X-Received: by 2002:a05:600c:5395:b0:4b1:4017:c4f4 with SMTP id
+ 5b1f17b1804b1-4bb8880ca2fmr831083745e9.20.1796296283606; 
+ Thu, 03 Dec 2026 03:11:23 -0800 (PST)
 Received: from lanath.. (wildly.archaic.org.uk. [81.2.115.145])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab69bf630esm85714755f8f.16.2026.12.03.03.12.33
+ ffacd0b85a97d-4ab69bf630esm85714755f8f.16.2026.12.03.03.11.22
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 03:12:33 -0800 (PST)
+ Thu, 03 Dec 2026 03:11:22 -0800 (PST)
 From: Peter Maydell <peter.maydell@linaro.org>
 To: qemu-arm@nongnu.org,
 	qemu-devel@nongnu.org
 Cc: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
-Subject: [PATCH v2 72/77] hw/intc/arm_gicv5: Implement ringing doorbells for
- VPEs
-Date: Thu,  3 Dec 2026 11:11:13 +0000
-Message-ID: <20261203111118.1380524-73-peter.maydell@linaro.org>
+Subject: [PATCH v2 04/77] target/arm: GICv5 cpuif: Implement ICH_APR_EL2
+Date: Thu,  3 Dec 2026 11:10:05 +0000
+Message-ID: <20261203111118.1380524-5-peter.maydell@linaro.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203111118.1380524-1-peter.maydell@linaro.org>
 References: <20261203111118.1380524-1-peter.maydell@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::435;
- envelope-from=peter.maydell@linaro.org; helo=mail-wr1-x435.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::42f;
+ envelope-from=peter.maydell@linaro.org; helo=mail-wr1-x42f.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -106,136 +105,110 @@ Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-For the GICv5, if the IRS has a potential virtual interrupt for a VPE
-which is not currently resident on some CPU, then it might need to
-"ring the doorbell" by triggering a physical LPI to tell the
-hypervisor that it ought to schedule the VPE so it can handle the
-virtual interrupt.
+Implement the ICH_APR_EL2 register.  This is part of the hypervisor
+control register interface, and is the hypervisor-facing access to
+the state which holds the guest's its active priority register.
 
-The conditions when we need to do this are defined in the spec by
-R_CWZMW: the VPE must be non-resident, have valid doorbell settings
-that request a doorbell, and the pending virtual interrupt must be
-high enough priority to satisfy the doorbell priority mask.  We thus
-need to reconsider whether to ring the doorbell when the vHPPI for
-the VPE changes, when the VPE transitions between resident and
-non-resident, and when the doorbell settings are changed.
+The only slightly non-straightforward part of this is that because
+the GICv5 allows a hypervisor to give its guest a GICv3-compatible
+virtual CPU interface, this register has to UNDEF to the inner guest
+when legacy-vcpu operation is enabled.  We don't implement
+GCIE_LEGACY in QEMU yet, but since we expect to do so in future, the
+handling for this is implemented here.
 
 Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
 ---
- hw/intc/arm_gicv5.c  | 62 ++++++++++++++++++++++++++++++++++++--------
- hw/intc/trace-events |  1 +
- 2 files changed, 52 insertions(+), 11 deletions(-)
+ target/arm/cpu.h             |  2 ++
+ target/arm/tcg/gicv5-cpuif.c | 44 ++++++++++++++++++++++++++++++++++++
+ 2 files changed, 46 insertions(+)
 
-diff --git a/hw/intc/arm_gicv5.c b/hw/intc/arm_gicv5.c
-index 078c90c765a..fdecf8b5157 100644
---- a/hw/intc/arm_gicv5.c
-+++ b/hw/intc/arm_gicv5.c
-@@ -566,6 +566,53 @@ static hwaddr l1_vmte_addr(GICv5Common *cs, const GICv5VMTConfig *cfg,
-     return cfg->base + (l1_index * 8);
+diff --git a/target/arm/cpu.h b/target/arm/cpu.h
+index b2f393f5018..5985e0a86e1 100644
+--- a/target/arm/cpu.h
++++ b/target/arm/cpu.h
+@@ -596,6 +596,8 @@ typedef struct CPUArchState {
+ 
+         /* Cached highest-priority pending PPI for each domain */
+         GICv5PendingIrq ppi_hppi[NUM_GICV5_DOMAINS];
++
++        uint64_t ich_apr_el2;
+     } gicv5_cpuif;
+ 
+     struct {
+diff --git a/target/arm/tcg/gicv5-cpuif.c b/target/arm/tcg/gicv5-cpuif.c
+index 46039fe4a4c..a9308d8b2eb 100644
+--- a/target/arm/tcg/gicv5-cpuif.c
++++ b/target/arm/tcg/gicv5-cpuif.c
+@@ -90,6 +90,15 @@ static GICv5Common *gicv5_get_gic(CPUARMState *env)
+     return env->gicv5.gicv5state;
  }
  
-+static void irs_maybe_ring_doorbell(GICv5 *s, VPE *vpe)
++/*
++ * Return true if GIC virtual interface legacy operation is enabled.
++ * We don't currently implement FEAT_GCIE_LEGACY.
++ */
++static bool gicv5_legacy_enabled(CPUARMState *env)
 +{
-+    /*
-+     * Ring the doorbell for the VPE if required by the conditions
-+     * defined in R_CWZMW: the VPE must be non-resident, and have
-+     * valid doorbell settings that actually request a doorbell, and
-+     * a doorbell priority mask that allows it.
-+     */
-+    GICv5Common *cs = ARM_GICV5_COMMON(s);
-+    GICv5ISTConfig *cfg;
-+    L2_ISTE_Handle h;
-+    uint32_t *l2_iste_p;
-+    uint32_t iaffid;
-+
-+    if (!vpe->valid || vpe->resident || !vpe->db_valid || !vpe->db_req) {
-+        return;
-+    }
-+    if (vpe->vhppi.prio > vpe->dbpm) {
-+        return;
-+    }
-+    trace_gicv5_irs_ring_doorbell(domain_name[vpe->vmte->domain],
-+                                  vpe->vmte->vmid, vpe->db_intid);
-+    /*
-+     * Generate the doorbell event, and clear db_req so we only do it once.
-+     * This is a SET_EDGE event for an LPI, so (R_HHKMN) it forces the
-+     * LPI's handling mode to Edge ond its Pending state to Pending.
-+     * If the LPI is unreachable (no LPI table, etc) then we would
-+     * report it in IRS_SWERR_STATUSR if we implemented error reporting;
-+     * the doorbell is marked as no-longer-requested regardless.
-+     */
-+    vpe->db_req = false;
-+
-+    cfg = &s->phys_lpi_config[vpe->vmte->domain];
-+    if (!cfg) {
-+        return;
-+    }
-+    l2_iste_p = get_l2_iste(cs, cfg, vpe->db_intid, &h);
-+    if (!l2_iste_p) {
-+        return;
-+    }
-+    *l2_iste_p = FIELD_DP32(*l2_iste_p, L2_ISTE, PENDING, true);
-+    *l2_iste_p = FIELD_DP32(*l2_iste_p, L2_ISTE, HM, GICV5_EDGE);
-+    iaffid = FIELD_EX32(*l2_iste_p, L2_ISTE, IAFFID);
-+    put_l2_iste(cs, cfg, &h);
-+    irs_recalc_hppi(s, vpe->vmte->domain, iaffid);
++    return false;
 +}
 +
- static void irs_recalc_vhppi(GICv5 *s, VMTE *vmte, uint32_t iaffid)
+ static GICv5Domain gicv5_logical_domain(CPUARMState *env)
  {
      /*
-@@ -606,7 +653,7 @@ static void irs_recalc_vhppi(GICv5 *s, VMTE *vmte, uint32_t iaffid)
-         gicv5_forward_interrupt(cs->cpus[vpe->cpuidx], vmte->domain, true);
+@@ -696,6 +705,34 @@ static void gic_cddi_write(CPUARMState *env, const ARMCPRegInfo *ri,
      }
- 
--    /* TODO: we may need to generate a doorbell interrupt. */
-+    irs_maybe_ring_doorbell(s, vpe);
  }
  
- static void irs_recalc_all_vhppi_for_vm(GICv5 *s, VMTE *vmte)
-@@ -1422,11 +1469,7 @@ bool gicv5_set_resident(GICv5Common *cs, GICv5Domain domain, bool valid,
- 
-         trace_gicv5_set_non_resident(domain_name[domain], cpuidx, db, dbpm);
- 
--        /*
--         * TODO: when we implement VPE doorbells, we should check whether
--         * we should immediately generate a doorbell for a VPE that has
--         * just been made non-resident.
--         */
-+        irs_maybe_ring_doorbell(s, vpe);
-     }
- 
++static CPAccessResult access_gicv5_ich_reg(CPUARMState *env,
++                                           const ARMCPRegInfo *ri,
++                                           bool isread)
++{
++    /*
++     * accessfn for GICv5 ICH regs. The NV behaviour here is a little
++     * different from usual because of the optional legacy GIC feature.
++     *
++     * At EL1, if GCIE_LEGACY is disabled or not implemented, these
++     * behave like normal EL2 registers, which is that they redirect
++     * to memory if NV2 is enabled and trap to EL2 if not.  If legacy
++     * operation is enabled, these registers must UNDEF to EL1
++     * (because from the inner guest's point of view it has a GICv3
++     * and this sysreg doesn't exist).
++     *
++     * The UNDEF at EL1 when NV==0 is handled already because of the
++     * .access = PL2_RW setting on the cpreg.
++     */
++    if (arm_current_el(env) == 1 && gicv5_legacy_enabled(env)) {
++        return CP_ACCESS_UNDEFINED;
++    }
++    /*
++     * continue to either redirect-to-memory, trap-to-EL2 or (if
++     * current EL is 2 or 3) access the register
++     */
++    return CP_ACCESS_OK;
++}
++
+ static const ARMCPRegInfo gicv5_cpuif_reginfo[] = {
      /*
-@@ -2369,11 +2412,8 @@ static void irs_vpe_dbr_write(GICv5 *s, GICv5Domain domain, uint64_t value)
-                                                  IRS_VPE_SELR, VPE_ID),
-                                       vpe->dbpm, vpe->db_intid, vpe->db_req);
+      * Barrier: wait until the effects of a cpuif system register
+@@ -893,6 +930,13 @@ static const ARMCPRegInfo gicv5_cpuif_reginfo[] = {
+         .writefn = gic_icc_pcr_el1_write,
+         .resetfn = gic_icc_pcr_el1_reset,
+     },
++    {   .name = "ICH_APR_EL2", .state = ARM_CP_STATE_AA64,
++        .opc0 = 3, .opc1 = 4, .crn = 12, .crm = 8, .opc2 = 4,
++        .access = PL2_RW, .type = ARM_CP_NO_RAW,
++        .nv2_redirect_offset = 0xb00,
++        .accessfn = access_gicv5_ich_reg,
++        .fieldoffset = offsetof(CPUARMState, gicv5_cpuif.ich_apr_el2),
++    },
+ };
  
--        /*
--         * TODO: when we implement VPE doorbells, check here whether
--         * this config change means we should now generate a VPE
--         * doorbell event for this VPE.
--         */
-+        /* This config change might mean we now need to ring the doorbell */
-+        irs_maybe_ring_doorbell(s, vpe);
-     } else {
-         trace_gicv5_irs_vpe_dbr_write_nv(domain_name[domain], vpe->vmte->vmid,
-                                          FIELD_EX64(cs->irs_vpe_selr[domain],
-diff --git a/hw/intc/trace-events b/hw/intc/trace-events
-index c3142fbc08e..0f6fab89605 100644
---- a/hw/intc/trace-events
-+++ b/hw/intc/trace-events
-@@ -260,6 +260,7 @@ gicv5_irs_vpe_dbr_write(const char *domain, uint32_t vmid, uint32_t vpeid, uint8
- gicv5_irs_vpe_dbr_write_nv(const char *domain, uint32_t vmid, uint32_t vpeid) "GICv5 IRS %s VM ID %u VPE %u IRS_VPE_DBR doorbell info no longer valid"
- gicv5_set_resident(const char *domain, uint32_t vmid, uint32_t vpeid, uint32_t cpuidx) "GICv5 IRS %s VM ID %u VPE %u set_resident phys CPU idx %u: now resident"
- gicv5_set_non_resident(const char *domain, uint32_t cpuidx, bool db, uint8_t dbpm) "GICv5 IRS %s set_resident phys CPU idx %u: now no resident VPE; db_req %d dbpm %u"
-+gicv5_irs_ring_doorbell(const char *domain, uint32_t vmid, uint32_t db_intid) "GICv5 IRS %s VM ID %u: ringing doorbell LPI %u"
- 
- # arm_gicv5_common.c
- gicv5_common_realize(uint32_t irsid, uint32_t num_cpus, uint32_t spi_base, uint32_t spi_irs_range, uint32_t spi_range) "GICv5 IRS realized: IRS ID %u, %u CPUs, SPI base %u, SPI IRS range %u, SPI range %u"
+ void define_gicv5_cpuif_regs(ARMCPU *cpu)
 -- 
 2.43.0
 
