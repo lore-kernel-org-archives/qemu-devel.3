@@ -1,90 +1,92 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8819606A322
-	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 05:41:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 421D5606A334
+	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 05:42:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oje5orKp
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IeL2GjEc
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYzZZ-0007ZX-Ue; Thu, 03 Dec 2026 00:41:37 -0500
+	id 1xYzZR-0007YG-Tu; Thu, 03 Dec 2026 00:41:30 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xYzZQ-0007YK-UQ
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 00:41:29 -0500
-Received: from mail-pl1-x62a.google.com ([2607:f8b0:4864:20::62a])
+ id 1xYzZN-0007Y2-7D
+ for qemu-devel@nongnu.org; Thu, 03 Dec 2026 00:41:25 -0500
+Received: from mail-pl1-x635.google.com ([2607:f8b0:4864:20::635])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xYzZP-0002zW-8p
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 00:41:28 -0500
-Received: by mail-pl1-x62a.google.com with SMTP id
- d9443c01a7336-2f041f88577so75933655ad.1
- for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 21:41:26 -0800 (PST)
+ id 1xYzZL-0002jX-It
+ for qemu-devel@nongnu.org; Thu, 03 Dec 2026 00:41:24 -0500
+Received: by mail-pl1-x635.google.com with SMTP id
+ d9443c01a7336-2f037bc348dso108902535ad.0
+ for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 21:41:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796276486; x=1796881286; darn=nongnu.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=sUF/T+YYArwvDtVC16M+KiHfp3HYZEOUrM2iXgaJLcY=;
- b=oje5orKpnX3fBBDfipUC/AaxWLoaEZoOm1AihO5BqHmqZpzIPfFWJ/E2c0iGR6fxF7
- cOCgqM0KKc6wEogPkAMLqTYgDM/gosqn/PqnZjMuBRFifLntjiYXhfXcihEAE9P8w5SA
- vwmA0QEORT05CcyJ7gQS/KI2BFnUoa+hYzMnanu/l5uOZLGdOWhRVqgdLLTUQlW7aWjc
- hemiUq1MEVrCfeqORcL/BpyrI6tnHR+iuzZGbQjOC96kHsUAT4zxWUo+EcDaLjvneufJ
- Nw1pESkemXpo+BgWn5e8T1hnWzkEZgXeGlJJEVFwPgnsiG1HMEwCSFkfSW6SlWoTI6Fl
- iNoQ==
+ d=gmail.com; s=20260707; t=1796276482; x=1796881282; darn=nongnu.org;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=NHmq8qFqqFg1ImUaZcYJlFunneb6Hk668sMzRRDXHM8=;
+ b=IeL2GjEcI5Pm27RsMae+q1x/EWu7EIGr/C3BDGZNMfFvDMoCxL43Aw+abGB5F/XtbC
+ czg0tnFWY0MxpX0nW10hCiBfVt2RCiJkyxSIeLPn8cu+de8V3AbOejFnNUE00dc2BpgW
+ rN0RqSL0ttS/jwp6bfE62j7BaNEFQq4Lt5x1ZL1QOZA9JFxENrtOqoyIRJ7Eq/QuwsbI
+ 49FdZks3mJar1OjOzVOn+lzm9fxZcXTZ0HLRokPh1vLXBFaF1DGtORWecnkiU47rcNvr
+ hQegWLZXyCBvf51gzhBFf8g1VryHtCFgxXsJNjOnWkYVET8sbMg+oy9cAlxyhGrfqK9y
+ aO/g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796276486; x=1796881286;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=sUF/T+YYArwvDtVC16M+KiHfp3HYZEOUrM2iXgaJLcY=;
- b=EtO2spwamERIJRTugUTKUknypTh0DvCFSq+/n2Y1U5czPKgFcVSLZ4FEX9Kcl7Irid
- CSMOT1ZrM7iGVZ5hUO828XSPmdar4QD4pC7eKESq84RQWfSh8AiyrSYnDek3zBBDOJQb
- 34L2NAm3k3tsPAIdAXeuwZKbXnLN1twCbbsIL4YP4l/8rhCKaINS7NzA0LzHEyHG2qJ2
- zBL8RuGJ58P3IAuDkom7Z6XMnZgzif2fTWFr40yH0zmkuyseOhbEZb/H9R5VqP8og9QN
- eIZiGmEwKA5EigjkdpNsIsBxVhdfU1ausSuIVJEqNFcskEUUEDOQvZe3zDgiUgG2kkIw
- 3u7w==
-X-Gm-Message-State: APuU4Z9ASBJJe0BmL7Rr0226ikGZMm95fXxgQEmpbf3x8u60l2a4mdBj
- hRUM98PuJWkn2uqetF7x6qjVCkdgFBlgp8RVDByFSAdU6z+aE2pB/Yyx
-X-Gm-Gg: AZFdTZcbfzMA5SXS2V9uRH/djeJHMUcjKvoiSNk6CqKZwoHOcfXXTfaFSSFDdbkae6V
- hLtZM1Mf/QLWjD03rtZamTRfdQ/LlI+PDN4b+NW908WY47P5mbg5nn5fJRbGHuouBsmqIViJuOC
- ULHpLqx9LX/IFB2U79j3ZpIpLzHzAJufWxb/tvbBGgCJCCA8O8H2kLOlxNxhZYQc89hlBg6fA8H
- CIoSVGJ4OWaRbzXlEDmTDJZn4E8DBINt3lNdOqVM0EXnd0xS5rBG83O+q/3WKYF2iN/AMntAyGw
- Osc8Baywf5YoFP/5oEDzPeg4HnmGMxw5AHEnoNZd9aaD4+Md5GbGML+ByQZmt7XD2oA8nN+whZb
- rVCglnNYZ9RDenarbNT0SpxybTaTMmH6y689ffb9C13sDVVoX1dhEBjNTSkyCUdAvb5yXlnOb4Z
- bNMRI7/8drKMDOFSU56OabiQckgsh8GSUuhJIqQvgzJoiHa6tY8gPznt0mSYdFly8onAE8NiAFI
- XKlfnB6dgfKsTx8nJ7GWWP1/97dRcQXWjdTdRydJrQMGJFiCqz+SmNCIYQfE9EeAC71Y95MbS+H
- dx64vYmh9ertDnex9OyXkwMCTP02Mdnqr58MJv/OZE4vN8Rjzv5Bun0t24jzbRz/uMqyOeOgeRE
- QC5A6Abp8A8hfBBicXGeHRDLY8I4NSkg=
-X-Received: by 2002:a17:902:db08:b0:2ed:790:b8f8 with SMTP id
- d9443c01a7336-2f03ef5a24fmr471024145ad.2.1796276485587; 
- Wed, 02 Dec 2026 21:41:25 -0800 (PST)
+ d=1e100.net; s=20260707; t=1796276482; x=1796881282;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=NHmq8qFqqFg1ImUaZcYJlFunneb6Hk668sMzRRDXHM8=;
+ b=FIV3zWq5dASY40LA7iHokHfDVED6IGWBv7h9L0ULWPj1E2v1yc5HsBRAPlQUHfiIoc
+ 6urpPB+Dt9diApyjq/8YT53JVcuxbg1O7U5V47x8xYNLqX0sn6tl7xNUeenRg4gM9POv
+ I6CrWvdCKzBxVbhf4b59Ny7G444sdpYZZYgP8KY+JKtymsB/PYztDWQTw0y5xMMHxYNb
+ v3n6g+pgvhxQ2oE3jUh67UeBr/VsRxk0Kfqmiav6fir6GNjeN5QOSL7lnZD27eTiDWFn
+ q6ReRP0qYA6fheUi7S3qWODCUX9jr6tWfOv74zNp9bWdK1VlS0TO/GWjJo5Eb5wOZKDS
+ xbog==
+X-Gm-Message-State: APuU4Z/buLTwwGWxbqrY0gA8H/ARW6x1hhBVLrEUAW4mo35O8mfxS6Vp
+ K8tayHKP/Ke8C8qWx8xOXESz1I7HFsPJHC2UIXbGSlvH1CTWnLANNWvv
+X-Gm-Gg: AZFdTZclRUelk8eJmg3cADU5hDYrXLbwRKcFqBfbfycccshNWSHrkj0iz5GSdqb/1eS
+ oFPvuT2wzmlsvNl9tV4ncbfaPzXrLAjQ4mA47SYdkQ66KXibqqxjGeb0OaVDgEpOFdA7hUOd3h7
+ zFeAkGEudP1dJQDWrqS/PfnDKBeRgw5QUx5QlyEBzMD7XFXJ71vh258VrZMT8e1BoxZUDi0Mz8L
+ of/F52DNZC1Apl9av/iYPObWp2p/WvNOwUH8Cw1iweSxU2fDyrAWtWUK/nRY5CfC6gRPYLg+l8R
+ guTDwyv9Z1nikRd2rWUzDTFYB/I2K9bPjp5PLrt/+nSDH4WacLBGOPH7Oa9YwDVqVdSv7iL7E9d
+ XjQH+VLNKZKh3MyENfe90SLDzlwHbvegDIzFv0k0nB9i82oplQbBjcVwvg1zOA6A7PEnDUtALZ/
+ 2Jbf8Dgl51C65H98D28wA9g2ExvgNqqYtnscZObSdEf6wZuEsmO8cNdO5LQROY45MrnRisy8rJh
+ N+rPTZbSXuvi2QY6vghL2tAN8UqeplYxD09099LeWFRhPRxfj1Ve17fSjiCRfRNYfnNp7hvj5tz
+ 4jvMIToWSk20lGGPacEE84umdzxBti366q+0O5GY1SU0mumfcEDmmOzMGPt2HQ/KCEUKjlrGsOU
+ NOBdYd9hTjxHmlt5KCMOGTlTxQTsamCQ=
+X-Received: by 2002:a17:903:19cb:b0:2ef:f37c:722 with SMTP id
+ d9443c01a7336-2f03f1cfac2mr455755685ad.17.1796276481859; 
+ Wed, 02 Dec 2026 21:41:21 -0800 (PST)
 Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
  [2605:bc80:3010:104:21e:67ff:fefd:7034])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f03ee84294sm210659785ad.9.2026.12.02.21.41.23
+ d9443c01a7336-2f03ee84294sm210659785ad.9.2026.12.02.21.41.21
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 21:41:24 -0800 (PST)
+ Wed, 02 Dec 2026 21:41:21 -0800 (PST)
 From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Thu, 03 Dec 2026 05:41:20 +0000
-Subject: [PATCH 2/3] hw/intc/i8259: Migrate from legacy_reset to Resettable
+Subject: [PATCH 0/3] hw/intc: Migrate x86 interrupt controllers from
+ legacy_reset to Resettable
+Date: Thu, 03 Dec 2026 05:41:18 +0000
+Message-Id: <20261203-reset-intc-x86-v1-0-96c6f6b3e4a3@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261203-reset-intc-x86-v1-2-96c6f6b3e4a3@gmail.com>
-References: <20261203-reset-intc-x86-v1-0-96c6f6b3e4a3@gmail.com>
-In-Reply-To: <20261203-reset-intc-x86-v1-0-96c6f6b3e4a3@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBBG4auQWTtJKUKEqxgWOPzouKikUwgJ4
+ e5WWX6L93YyRIVRV+wUsarpJ2SUl4LkNYQnWMds8s43pXcVRxgSa0jC263h2lVXtFJLO4yUozl
+ i0u0/vPenbXm8Iel3oeP4Aj6hzeZyAAAA
+X-Change-ID: 20261203-reset-intc-x86-5034e9c5c9ad
 To: qemu-devel@nongnu.org
 Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
  Paolo Bonzini <pbonzini@redhat.com>, 
  =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
 X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::62a;
- envelope-from=aleszlucero@gmail.com; helo=mail-pl1-x62a.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::635;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pl1-x635.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -111,44 +113,28 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Convert i8259 from the deprecated device_class_set_legacy_reset()
-interface to the three-phase Resettable interface, implementing the hold phase.
+This series migrates the x86 interrupt controller devices (apic_common,
+i8259, and ioapic) from the deprecated device_class_set_legacy_reset()
+interface to the three-phase Resettable interface, implementing the
+hold phase.
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 ---
- hw/intc/i8259.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Oscar Alejandro Sánchez Lucero (3):
+      hw/intc/apic_common: Migrate from legacy_reset to Resettable
+      hw/intc/i8259: Migrate from legacy_reset to Resettable
+      hw/intc/ioapic: Migrate from legacy_reset to Resettable
 
-diff --git a/hw/intc/i8259.c b/hw/intc/i8259.c
-index 6c784ef2a4..7fa98f23f0 100644
---- a/hw/intc/i8259.c
-+++ b/hw/intc/i8259.c
-@@ -231,9 +231,9 @@ static void i8259_init_reset(I8259CommonState *cs)
-     i8259_update_irq(cs);
- }
- 
--static void i8259_reset(DeviceState *dev)
-+static void i8259_hold_reset(Object *obj, ResetType type)
- {
--    I8259CommonState *cs = I8259_COMMON(dev);
-+    I8259CommonState *cs = I8259_COMMON(obj);
- 
-     cs->elcr = 0;
-     cs->ltim = 0;
-@@ -444,9 +444,10 @@ static void i8259_class_init(ObjectClass *klass, const void *data)
- {
-     I8259Class *k = I8259_CLASS(klass);
-     DeviceClass *dc = DEVICE_CLASS(klass);
-+    ResettableClass *rc = RESETTABLE_CLASS(klass);
- 
-     device_class_set_parent_realize(dc, i8259_realize, &k->parent_realize);
--    device_class_set_legacy_reset(dc, i8259_reset);
-+    rc->phases.hold = i8259_hold_reset;
- }
- 
- 
+ hw/intc/apic_common.c | 7 ++++---
+ hw/intc/i8259.c       | 7 ++++---
+ hw/intc/ioapic.c      | 8 +++++++-
+ 3 files changed, 15 insertions(+), 7 deletions(-)
+---
+base-commit: 3c061218fcf37a98c944ecb88cff56f94f5c0a43
+change-id: 20261203-reset-intc-x86-5034e9c5c9ad
 
--- 
-2.53.0
+Best regards,
+--  
+Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
 
