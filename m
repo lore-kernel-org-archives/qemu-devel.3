@@ -1,91 +1,94 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EC9160A2621
-	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 12:04:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D21D606A691
+	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 12:06:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=yauSrPSp
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=HsHhvzOV
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZ4kh-0007Vz-5w; Thu, 03 Dec 2026 06:13:27 -0500
+	id 1xZ5Z7-0004sI-F4; Thu, 03 Dec 2026 07:05:35 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xZ4jc-00045D-B7
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 06:12:27 -0500
-Received: from mail-wr1-x436.google.com ([2a00:1450:4864:20::436])
+ (Exim 4.90_1) (envelope-from <manos.pitsidianakis@linaro.org>)
+ id 1xZ5Z2-0004rR-M9
+ for qemu-devel@nongnu.org; Thu, 03 Dec 2026 07:05:29 -0500
+Received: from mail-wm1-x334.google.com ([2a00:1450:4864:20::334])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xZ4jU-00010i-61
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 06:12:19 -0500
-Received: by mail-wr1-x436.google.com with SMTP id
- ffacd0b85a97d-48dee593f18so13518855f8f.3
- for <qemu-devel@nongnu.org>; Thu, 03 Dec 2026 03:12:11 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <manos.pitsidianakis@linaro.org>)
+ id 1xZ5Z0-0001xh-SC
+ for qemu-devel@nongnu.org; Thu, 03 Dec 2026 07:05:28 -0500
+Received: by mail-wm1-x334.google.com with SMTP id
+ 5b1f17b1804b1-4b467581b98so130946805e9.0
+ for <qemu-devel@nongnu.org>; Thu, 03 Dec 2026 04:05:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796296330; x=1796901130; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=7gHnBkdzPxMnhEnM3bxndDQ/nYNOZcyzeLwcBwP2Gko=;
- b=yauSrPSp6uA2a3RQb9G+yk1LQn4X+Lm1OCEQupl7YH9m+ZRigNfpQl35sSNTKajmr5
- m2Okc6nS8uyGvNl5yfCwPycVup7LZ03oVtfhz/zQLhW2PmBeOXYxlDNvMh/FX7ZClHHd
- tEzkA0CAy9kqIN5WrzisWkbuNfhRd8D6aJtil3rsaM8N1/Apht09PlwPkwx156Aj9gDD
- u6KwhnIFn0pY5VA1gQonlix3zAdDgYu/Beh1PYxZz+jXysLYDLHI+oURspVNEhpqTtrz
- kere7t1UcrzpdtjMfgU3CnDlL3O+/usiaY85xt3IUa+OtMpYTrWhBQ21S93W4ZxJ78c/
- /3zw==
+ d=linaro.org; s=google; t=1796299525; x=1796904325; darn=nongnu.org;
+ h=content-type:content-transfer-encoding:mime-version:message-id
+ :in-reply-to:references:user-agent:subject:cc:to:from:date:from:to
+ :cc:subject:date:message-id:reply-to:content-type;
+ bh=/yHeBK7hoNd40SncSU8d0FtdqsAlCEjX14jWxCRaVnw=;
+ b=HsHhvzOVn2vZvT2NpOS9SydYmVQSdD8785Xm5doSh9IbcpI8NR67kyMdQKj2pmGjSn
+ 29llRodhhlgQLIBpy4DpeG5Wi7lzroPwYV8+iRavPH0rZz7eVNkziuMWBqaW5NaZOIk0
+ pKYHU9uKhhitcu3qq+VHZkispwO4b0X7KQ5nHuzZdr3xKbU7H2BR6FasF2kdD70MImjX
+ 3tjJ23UB+Laa+zQuf8JC5ol6mwgyQWrnH22jqd9vUZpDMvORJplw2lLYoBP+6xLpxDqZ
+ WuFMIWaWIq8jhP+HT2CHil2Q8rDzNhLhnpQ5CtpITIawqnEQIrAKDQqvy2yn6u2oFQ1w
+ /RAA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796296330; x=1796901130;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=7gHnBkdzPxMnhEnM3bxndDQ/nYNOZcyzeLwcBwP2Gko=;
- b=KZc2ajIcudd5Ksgv3A2sCnH05r/7nZI8jey6W70hD+/fSlmtBWjWO+/mzMkZTqPqTX
- gYT+4E5WUBXaUhx9Li90iq/rq9WVCklaZGpNyNE3g9qxIbstBY1pwVSH8IqgwXwAmIx1
- a5NuZKvxK2mOPj6aN88NM77uujCkN26srUI1iyYN1iS5Y5RXnmlJnsoHpTDqAmcH8GL7
- mGMUl/RScS0yoV+wbxr5pn6Eme9JrFhNimtzlaZ4pWVDbsA22/FkzUpqHzyL0eo7khUG
- X7nlQ8sQVMcuYFcXu7xta3GDBbkOIeaCNg7J4k5vbb9tvusHzsR1IjwEx0bP5JwGMk5T
- OEGg==
+ d=1e100.net; s=20260707; t=1796299525; x=1796904325;
+ h=content-type:content-transfer-encoding:mime-version:message-id
+ :in-reply-to:references:user-agent:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=/yHeBK7hoNd40SncSU8d0FtdqsAlCEjX14jWxCRaVnw=;
+ b=fBBzzcont+REC9iFd1WxdBYcT6OMUVEDgFigBdJJqteb5YlbOeVSVKpneV0RMRWWZW
+ fCc5g3d9egPePu5TOas/ewmX63DxmdPnJqrKy+t1u2g7G9qrASNCVkIHJQFXUz3WPoV2
+ 1bhuhmD5Mp3LO0G52vaDa9brSNeie/AQEEqiO4VGvcp272QXjij4E3xztMd+c6c5wUCg
+ y0y24bobDPKQ/voCuE5NSONP3sfmaoC5wVHFAxhCCHLQ5UvV/jqFq7HiNizpCsg9VQSr
+ sP7BTDiwILJyt2ledznGl7TFxUtGqJ6jNqFLVvIMCHrFnhFtwnnA1cQUHlmzjpofIC/L
+ zP+g==
 X-Forwarded-Encrypted: i=1;
- AL+hErFpkXPJoAeN1rtKGdu5qSimUcUpRoHuviNayYaepq+e4iEoyKVMh7KqxzWTob/RomAyjblauEV+CYov@nongnu.org
-X-Gm-Message-State: APuU4Z8lhDiT2tFUrqAWEdMMfQyyfdXy3A9UfzNribdb+mRKQzD07dVz
- spgOVhpI/f1tO9G+SeR7pIMc6eLp3GkRvPSP7yu6T6nkaWNv5/sZSJHCuIizc60/PBEHGMILbnT
- 6Wefe
-X-Gm-Gg: AZFdTZeYh6ip/aDMo2wRH53pcUgkSGc7ceqoN5OtHwdDgRDwUznoQ7d8BqbaVM75qia
- mtHOmmyjVPcK3OLOYnGgg4GVvDdlR7vBOy+b5foks5g/F7cassqH8NbYmTyFgOHP/tWj3lfWir2
- EdycwW49uSZj5ggZB+kHok4ynpbpvl1VD8BskM9Tx1gFLg4LSkrQcVxcEzFsabiBhWmzxStyv+o
- SNiCmSEzcq438kiq7inn2mvMCKbghisX1ThDfSUejGpSKuFNdsNk6NmtmJUMeteklKFYeYuK6pp
- OWDsP5unj/e29/qL1Vhj0vt0+jigEK1rdMwOCRVolfqFijUBRTBrHitHuEV97XLZfOHf8hK7VP/
- JI1b9IfV0dC/5ouSwx6xMjxZ6mgLrxAi2YXn3JRGsb7It+LkZqbdQqCpSGFAYAHsqikIPaO5m6b
- s/Bfhxj9CpPiqyUOlnAL1yU81Z0XfXsfkYFz/8yYX4F4duyftpUNXDcVwG7pFhDU/wALLEr+Jr/
- ClPO4vSgsqb+HoRs4KYADKhuHAW18woUw1RFPX5yAT+VLNpXw1dtacsP1EEjj40H1f77Z585Zvv
- NKk8xp3w+EBAuRBs8JGuS2a5aeJPntY6Q+z3VBSGQRkDT38hMLZL8kWVq+sBYFYGfxlSoT2E19H
- R/TJo7hXKqLxc/zwO6yHDK8zTZJN195KJig==
-X-Received: by 2002:a05:6000:41c3:b0:4cd:2310:d329 with SMTP id
- ffacd0b85a97d-4cd2310d9camr8278228f8f.11.1796296330155; 
- Thu, 03 Dec 2026 03:12:10 -0800 (PST)
-Received: from lanath.. (wildly.archaic.org.uk. [81.2.115.145])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab69bf630esm85714755f8f.16.2026.12.03.03.12.09
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 03:12:09 -0800 (PST)
-From: Peter Maydell <peter.maydell@linaro.org>
-To: qemu-arm@nongnu.org,
-	qemu-devel@nongnu.org
-Cc: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ AL+hErEPhGFRMGZdDoZGSIN7GZ9ADnA2MxERKuAcOWY/2ckM5X9rW3rwN3AfWbxGwq5MKPJPfn0IG1xYd8r+@nongnu.org
+X-Gm-Message-State: APuU4Z9F1B4ut5qMX/z75TevZ8TciR/4yIFUUlAtEVgtdiNb8zN9e55f
+ H5znnfZquFu2xImBymahu5XzlACrtbCquSieePRxhr1XsWFnMvEOwBAkdcMeebBwrnU=
+X-Gm-Gg: AZFdTZeNZjsYJDpk6EzVpuVlalx2yOcvElIqVWsf2uW3LV0Re0o3isW0g1kA9h21KE6
+ chmUQRE3SaTY6RKBxDlzlnpKUZyVb2K69rHG8IC78ZKEFIFoBc61D7A0vL4rBRx8ow9RaQGFiSB
+ N6sn6azI1OjvU8FrsvZM7oU6DfTVEudRe4YJpenqzE9pHt7ellYcJAnBVAQAdy76WXku1YIrmt5
+ q00eY8sYmVE8QyN8Suw0l44tgkG0MqOCbKFSjloNDzwJeMj5JW+rBSo+2hKgrypzlP/TBYRkK1H
+ ntDjFbJf0ZFYKGsBqY6i6EhHQWsI21slRk6uHRjUKu+MQ1Hv0gzS1jl5nV+SiltKO/8RlYw6KwE
+ tEtvjYg/BJEJoTplgsaf6mL9LfFFjJ0MUbhvkma27YjxxdFFINSSWWdwx5ym7qjOe7uXrLaZO4N
+ laJgAwd+0mFrgi1e7lR8Vl1jlSsQzQa6zqS8dkIZf7DnLEpTE+mNOEhVWKyGbXf/05HSmKx7VqX
+ rrU2C8UIDrZcxmImQOoHUc+mayx6mii9/EH9cajBxNFgcO7JGKblysw+wj/M4bx+KeBuN7nVkl1
+ ylLxX+/9KC4rP/p8HgLAx1c97vDErkTgjn6y/5kxR7myT0s+LY9TKIIoQS6f2LWluNztkDl7OLy
+ WoVUpxM0Zxwcsd+MqO1PyBstHsjGQ3lQLNUeu8zh8TdO7AH0iCLwOgYDNkop7aRCg5BRaijfCQ/
+ sixHOD0i+HDgKEqkHa9QGwC+lAyLdT7aGabOhZOqMLMBaVQ/kepxb8RVbhYFdqH/BY3yCa
+X-Received: by 2002:a05:600c:4f48:b0:4a6:44b:2593 with SMTP id
+ 5b1f17b1804b1-4bb8893ab9cmr921012595e9.29.1796299525247; 
+ Thu, 03 Dec 2026 04:05:25 -0800 (PST)
+Received: from meli-email.org (athedsl-4431069.home.otenet.gr.
+ [79.129.140.205]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bba6a0d65fsm697884375e9.3.2026.12.03.04.05.24
+ (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+ Thu, 03 Dec 2026 04:05:25 -0800 (PST)
+Date: Thu, 03 Dec 2026 14:02:49 +0200
+From: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
+To: Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org,
+ qemu-devel@nongnu.org
+Cc: Philippe Mathieu-Daud=?UTF-8?B?w6k=?= <philmd@oss.qualcomm.com>,
  Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
-Subject: [PATCH v2 48/77] hw/intc/arm_gicv5: Factor out code to fill in a
- GICv5ISTConfig
-Date: Thu,  3 Dec 2026 11:10:49 +0000
-Message-ID: <20261203111118.1380524-49-peter.maydell@linaro.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261203111118.1380524-1-peter.maydell@linaro.org>
+Subject: Re: [PATCH v2 08/77] target/arm: GICv5 cpuif: Implement ICH_VCTLR_EL2
+ and ICH_VCMR_EL2
+User-Agent: meli/0.9.0
 References: <20261203111118.1380524-1-peter.maydell@linaro.org>
+ <20261203111118.1380524-9-peter.maydell@linaro.org>
+In-Reply-To: <20261203111118.1380524-9-peter.maydell@linaro.org>
+Message-ID: <tpgxl0.1hkzl5w8ah44f@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::436;
- envelope-from=peter.maydell@linaro.org; helo=mail-wr1-x436.google.com
+Content-Type: text/plain; charset="utf-8"; format=flowed
+Received-SPF: pass client-ip=2a00:1450:4864:20::334;
+ envelope-from=manos.pitsidianakis@linaro.org; helo=mail-wm1-x334.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -104,233 +107,96 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-irs_ist_baser_write() has code that fills in a GICv5ISTConfig based
-on various register fields, including sanitizing uses of reserved
-values, enforcing minimum and maximum values, and pre-calculating how
-many bits index the L2 table.
+On Thu, 03 Dec 2026 13:10, Peter Maydell <peter.maydell@linaro.org> wrote:
+>Implement the ICH_VCTLR_EL2 and ICH_VMCR_EL2 registers, which hold
+>hypervisor state for controlling its guest's GICv5 virtual cpu
+>interface.
+>
+>We give these write functions and mark them as ARM_CP_IO even though
+>they currently don't do anything special on write, because later on
+>we will need changes to fields in these registers to trigger a
+>recalculation of whether the VIRQ and VFIQ interrupts are signalled.
 
-We will want exactly the same logic for setting up GICv5ISTConfig
-structs for a VM's LPI and SPI IST structures based on the fields in
-the L2 VMTE.  Factor out the "fill in the GICv5ISTConfig" code to a
-separate function that we can call.
++ And also toggle legacy operation for FEAT_GCIE_LEGACY in 
+ICH_VCTLR_EL2.
 
-Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
----
- hw/intc/arm_gicv5.c | 181 ++++++++++++++++++++++++--------------------
- 1 file changed, 100 insertions(+), 81 deletions(-)
+>
+>Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
+>---
 
-diff --git a/hw/intc/arm_gicv5.c b/hw/intc/arm_gicv5.c
-index 410b7b45251..db814e12cae 100644
---- a/hw/intc/arm_gicv5.c
-+++ b/hw/intc/arm_gicv5.c
-@@ -970,6 +970,96 @@ void gicv5_deactivate(GICv5Common *cs, uint32_t id, GICv5Domain domain,
-     irs_recalc_hppi(s, domain, iaffid);
- }
- 
-+static void initialize_ist_config(GICv5Common *cs, GICv5Domain domain,
-+                                  GICv5ISTConfig *cfg,
-+                                  hwaddr base,
-+                                  uint8_t id_bits, uint8_t istsz, uint8_t l2sz,
-+                                  bool structure)
-+{
-+    uint8_t istbits, l2bits, l2_idx_bits;
-+    int tableszbits;
-+
-+    switch (istsz) {
-+    case 0:
-+    case 3: /* reserved: acts like the minimum required size */
-+        istbits = 2;
-+        break;
-+    case 1:
-+        istbits = 3;
-+        break;
-+    case 2:
-+        istbits = 4;
-+        break;
-+    default:
-+        g_assert_not_reached();
-+    }
-+    switch (l2sz) {
-+    case 0:
-+    case 3: /* reserved; CONSTRAINED UNPREDICTABLE */
-+        l2bits = 12; /* 4K: 12 bits */
-+        break;
-+    case 1:
-+        l2bits = 14; /* 16K: 14 bits */
-+        break;
-+    case 2:
-+        l2bits = 16; /* 64K: 16 bits */
-+        break;
-+    default:
-+        g_assert_not_reached();
-+    }
-+    /*
-+     * Calculate how many bits of an ID index the L2 table
-+     * (e.g. if we need 14 bits to index each byte in a 16K L2 table,
-+     * but each entry is 4 bytes wide then we need 14 - 2 = 12 bits
-+     * to index an entry in the table).
-+     */
-+    l2_idx_bits = l2bits - istbits;
-+    cfg->base = base;
-+    cfg->txattrs = irs_txattrs(cs, domain);
-+    cfg->id_bits = id_bits;
-+    cfg->istsz = 1 << istbits;
-+    cfg->l2_idx_bits = l2_idx_bits;
-+    cfg->l2bits = l2bits;
-+    cfg->structure = structure;
-+
-+    /*
-+     * Bits [N:0] of the base addr are ignored, to enforce that in a
-+     * 1-level IST it is aligned to the size of the ISTE array,
-+     * and in a 2-level IST it is aligned to the size of the L1 table.
-+     * The spec defines N in terms of the raw L2SZ, ISTSZ and LPI_ID_BITS
-+     * fields, but we have already sanitized these to
-+     *  istbits = ISTSZ + 2
-+     *  l2bits = (L2SZ * 2) + 12
-+     *  id_bits = LPI_ID_BITS
-+     * We have also already enforced the "bottom 6 bits are 0" via
-+     * the fixed field mask, so can skip the Max() operation.
-+     * We want tableszbits == the number of bits to zero, which is N + 1.
-+     */
-+    if (cfg->structure) {
-+        /*
-+         * L1 table is indexed by the (id_bits - l2_idx_bits) bits in
-+         * the ID, so has 2^(id_bits - l2_idx_bits) entries, and each
-+         * entry is 8 bytes == 2^3.
-+         */
-+        tableszbits = id_bits - l2_idx_bits + 3;
-+    } else {
-+        /* table has 2^id_bits entries of 2^istbits size each */
-+        tableszbits = id_bits + istbits;
-+    }
-+    cfg->base &= ~MAKE_64BIT_MASK(0, tableszbits);
-+
-+    if (!cfg->lpi_cache) {
-+        /*
-+         * Keys are GINT_TO_POINTER(intid), so we want the g_direct_hash
-+         * and g_direct_equal hash and equality functions. Keys are
-+         * GINT_TO_POINTER(L2_ISTE). We don't want the hash table to try
-+         * to free either keys or values.
-+         */
-+        cfg->lpi_cache = g_hash_table_new(NULL, NULL);
-+    }
-+    cfg->valid = true;
-+}
-+
- static void irs_map_l2_istr_write(GICv5 *s, GICv5Domain domain, uint64_t value)
- {
-     GICv5Common *cs = ARM_GICV5_COMMON(s);
-@@ -1080,92 +1170,21 @@ static void irs_ist_baser_write(GICv5 *s, GICv5Domain domain, uint64_t value)
-          * sanitize the reserved values, and expand fields out into byte counts.
-          */
-         GICv5ISTConfig *cfg = &s->phys_lpi_config[domain];
--        uint8_t istbits, l2bits, l2_idx_bits;
--        int tableszbits;
-+        hwaddr base = cs->irs_ist_baser[domain] & R_IRS_IST_BASER_ADDR_MASK;
-         uint8_t id_bits = FIELD_EX64(cs->irs_ist_cfgr[domain],
-                                      IRS_IST_CFGR, LPI_ID_BITS);
--        id_bits = MIN(MAX(id_bits, QEMU_GICV5_MIN_LPI_ID_BITS), QEMU_GICV5_ID_BITS);
--
--        switch (FIELD_EX64(cs->irs_ist_cfgr[domain], IRS_IST_CFGR, ISTSZ)) {
--        case 0:
--        case 3: /* reserved: acts like the minimum required size */
--            istbits = 2;
--            break;
--        case 1:
--            istbits = 3;
--            break;
--        case 2:
--            istbits = 4;
--            break;
--        default:
--            g_assert_not_reached();
--        }
--        switch (FIELD_EX64(cs->irs_ist_cfgr[domain], IRS_IST_CFGR, L2SZ)) {
--        case 0:
--        case 3: /* reserved; CONSTRAINED UNPREDICTABLE */
--            l2bits = 12; /* 4K: 12 bits */
--            break;
--        case 1:
--            l2bits = 14; /* 16K: 14 bits */
--            break;
--        case 2:
--            l2bits = 16; /* 64K: 16 bits */
--            break;
--        default:
--            g_assert_not_reached();
--        }
--        /*
--         * Calculate how many bits of an ID index the L2 table
--         * (e.g. if we need 14 bits to index each byte in a 16K L2 table,
--         * but each entry is 4 bytes wide then we need 14 - 2 = 12 bits
--         * to index an entry in the table).
--         */
--        l2_idx_bits = l2bits - istbits;
--        cfg->base = cs->irs_ist_baser[domain] & R_IRS_IST_BASER_ADDR_MASK;
--        cfg->txattrs = irs_txattrs(cs, domain),
--        cfg->id_bits = id_bits;
--        cfg->istsz = 1 << istbits;
--        cfg->l2_idx_bits = l2_idx_bits;
--        cfg->l2bits = l2bits;
--        cfg->structure = FIELD_EX64(cs->irs_ist_cfgr[domain],
-+        uint8_t istsz = FIELD_EX64(cs->irs_ist_cfgr[domain],
-+                                   IRS_IST_CFGR, ISTSZ);
-+        uint8_t l2sz = FIELD_EX64(cs->irs_ist_cfgr[domain],
-+                                  IRS_IST_CFGR, L2SZ);
-+        bool structure = FIELD_EX64(cs->irs_ist_cfgr[domain],
-                                     IRS_IST_CFGR, STRUCTURE);
- 
--        /*
--         * Bits [N:0] of the base addr are ignored, to enforce that in a
--         * 1-level IST it is aligned to the size of the ISTE array,
--         * and in a 2-level IST it is aligned to the size of the L1 table.
--         * The spec defines N in terms of the raw L2SZ, ISTSZ and LPI_ID_BITS
--         * fields, but we have already sanitized these to
--         *  istbits = ISTSZ + 2
--         *  l2bits = (L2SZ * 2) + 12
--         *  id_bits = LPI_ID_BITS
--         * We have also already enforced the "bottom 6 bits are 0" via
--         * R_IRS_IST_BASER_ADDR_MASK, so can skip the Max() operation.
--         * We want tableszbits == the number of bits to zero, which is N + 1.
--         */
--        if (cfg->structure) {
--            /*
--             * L1 table is indexed by the (id_bits - l2_idx_bits) bits in
--             * the ID, so has 2^(id_bits - l2_idx_bits) entries, and each
--             * entry is 8 bytes == 2^3.
--             */
--            tableszbits = id_bits - l2_idx_bits + 3;
--        } else {
--            /* table has 2^id_bits entries of 2^istbits size each */
--            tableszbits = id_bits + istbits;
--        }
--        cfg->base &= ~MAKE_64BIT_MASK(0, tableszbits);
-+        id_bits = MIN(MAX(id_bits, QEMU_GICV5_MIN_LPI_ID_BITS), QEMU_GICV5_ID_BITS);
-+
-+        initialize_ist_config(cs, domain, cfg, base, id_bits,
-+                              istsz, l2sz, structure);
- 
--        if (!cfg->lpi_cache) {
--            /*
--             * Keys are GINT_TO_POINTER(intid), so we want the g_direct_hash
--             * and g_direct_equal hash and equality functions. Keys are
--             * GINT_TO_POINTER(L2_ISTE). We don't want the hash table to try
--             * to free either keys or values.
--             */
--            cfg->lpi_cache = g_hash_table_new(NULL, NULL);
--        }
--        cfg->valid = true;
-         trace_gicv5_ist_valid(domain_name[domain], cfg->base, cfg->id_bits,
-                               cfg->l2_idx_bits, cfg->istsz, cfg->structure);
-         irs_recalc_hppi_all_cpus(s, domain);
--- 
-2.43.0
+Reviewed-by: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
 
+> target/arm/cpu.h             |  2 ++
+> target/arm/tcg/gicv5-cpuif.c | 28 ++++++++++++++++++++++++++++
+> 2 files changed, 30 insertions(+)
+>
+>diff --git a/target/arm/cpu.h b/target/arm/cpu.h
+>index 384c15586eb..5e52d552a8a 100644
+>--- a/target/arm/cpu.h
+>+++ b/target/arm/cpu.h
+>@@ -598,6 +598,8 @@ typedef struct CPUArchState {
+>         GICv5PendingIrq ppi_hppi[NUM_GICV5_DOMAINS];
+> 
+>         uint64_t ich_apr_el2;
+>+        uint64_t ich_vctlr_el2;
+>+        uint64_t ich_vmcr_el2;
+>         uint64_t ich_ppi_active[GICV5_NUM_PPIS / 64];
+>         uint64_t ich_ppi_pend[GICV5_NUM_PPIS / 64];
+>         uint64_t ich_ppi_enable[GICV5_NUM_PPIS / 64];
+>diff --git a/target/arm/tcg/gicv5-cpuif.c b/target/arm/tcg/gicv5-cpuif.c
+>index 233adc42440..1a89f56b94c 100644
+>--- a/target/arm/tcg/gicv5-cpuif.c
+>+++ b/target/arm/tcg/gicv5-cpuif.c
+>@@ -493,6 +493,18 @@ static void gic_ich_ppi_dvi_write(CPUARMState *env, const ARMCPRegInfo *ri,
+>     raw_write(env, ri, value);
+> }
+> 
+>+static void gic_ich_vctlr_write(CPUARMState *env, const ARMCPRegInfo *ri,
+>+                                uint64_t value)
+>+{
+>+    raw_write(env, ri, value);
+>+}
+>+
+>+static void gic_ich_vmcr_write(CPUARMState *env, const ARMCPRegInfo *ri,
+>+                               uint64_t value)
+>+{
+>+    raw_write(env, ri, value);
+>+}
+>+
+> /*
+>  * ICC_APR_EL1 is banked and reads/writes as the version for the
+>  * current logical interrupt domain.
+>@@ -1034,6 +1046,22 @@ static const ARMCPRegInfo gicv5_cpuif_reginfo[] = {
+>         .fieldoffset = offsetof(CPUARMState, gicv5_cpuif.ich_ppi_active[1]),
+>         .writefn = gic_ich_ppi_active_write,
+>     },
+>+    {   .name = "ICH_VCTLR_EL2", .state = ARM_CP_STATE_AA64,
+>+        .opc0 = 3, .opc1 = 4, .crn = 12, .crm = 11, .opc2 = 4,
+>+        .access = PL2_RW, .type = ARM_CP_IO | ARM_CP_NO_RAW,
+>+        .nv2_redirect_offset = 0xb28,
+>+        .accessfn = access_gicv5_ich_reg,
+>+        .fieldoffset = offsetof(CPUARMState, gicv5_cpuif.ich_vctlr_el2),
+>+        .writefn = gic_ich_vctlr_write,
+>+    },
+>+    {   .name = "ICH_VMCR_EL2", .state = ARM_CP_STATE_AA64,
+>+        .opc0 = 3, .opc1 = 4, .crn = 12, .crm = 11, .opc2 = 7,
+>+        .access = PL2_RW, .type = ARM_CP_IO | ARM_CP_NO_RAW,
+>+        .nv2_redirect_offset = 0x4c8,
+>+        .accessfn = access_gicv5_ich_reg,
+>+        .fieldoffset = offsetof(CPUARMState, gicv5_cpuif.ich_vmcr_el2),
+>+        .writefn = gic_ich_vmcr_write,
+>+    },
+> };
+> 
+> void define_gicv5_cpuif_regs(ARMCPU *cpu)
+>-- 
+>2.43.0
+>
 
