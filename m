@@ -1,51 +1,53 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBE1C606A330
-	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 08:57:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1943B606A32C
+	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 08:59:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=MX9c4vwr
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=b5I/9NvC
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZ2cn-000340-Lj; Thu, 03 Dec 2026 03:57:11 -0500
+	id 1xZ2eJ-0003RL-Bb; Thu, 03 Dec 2026 03:58:43 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>) id 1xZ2cj-00033Z-KL
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 03:57:05 -0500
+ (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
+ id 1xZ2eH-0003QZ-1O; Thu, 03 Dec 2026 03:58:41 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>) id 1xZ2ch-00030m-2o
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 03:57:05 -0500
+ (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
+ id 1xZ2eF-0005XK-GM; Thu, 03 Dec 2026 03:58:40 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1796288218; bh=vBTHkS+AZ9gLp9wy/HzxREtUjKbPGDnqkr4TYRVkKP8=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To;
- b=MX9c4vwr5u2ptaKA3QnsyewH/Cgde9UpPzSntYzoId8aHmcdEGzhukxxbAQFWIhSA
- bkjLpLPtSItUILLV8q/auuKc5zS+TYX81NhRHOMILBQ1H7zUZ8aw13Whq/vAE7z/oy
- 3gCBpSmUR1Ym28bPyjtJgSZgEieShumelyNRQTJztc8PeWbqaBsk6b2Cv/EOERqBa4
- ++64e+Etsm/eDmC+nDnp2gGzYZrdo65FA3YXXT4I9w7rS/REQqxOMcOZWcJxXwKi+1
- o5YpHSLqRRn4m9GkTR9Wrw26JbKlTpr8XtvsZDRXgYaiy9G0jx4i+7LrNMqONkSIad
- 2f1zgopLjr4cQ==
+ t=1796288316; bh=jYIaxhUCAIxetfQ5MPvZkuz/U44cJCE8zPwEav/DK/Y=;
+ h=Date:Subject:From:To:Cc:References:In-Reply-To;
+ b=b5I/9NvCVz5jqK0Ihv/TqZ5mIlgTX0l5EbJjcBNs38swmyT+eTsJL1jbEnk5G+2pI
+ H9qmUdK+U+qnvjQ3rGRSTPY7KJ/CyM7fTGmSV5bElrDyA/1BEwYUQnAelMsp1/RIJY
+ UzlAPZdw/Et447a+Qo+4q1a5wy2yi9OUxO0xCUETOV1HK05SodVoofanSU0xl2hJPy
+ Rl7em4EAXLzua2Qx9+lQCvZYJBx20XVc59x1JcJ4SK/3vN4RbqcUa/sNyhoR+qh7pn
+ 0joWOWGRN0z2wA4vuPCtIQnMojmdD8L+Y+mLHQiJc/BSu5Ssiq+pcKObRBhrZJcbGi
+ UwwHrUJjtFMJg==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id BA1661EC4B8;
- Thu, 03 Dec 2026 11:56:58 +0300 (MSK)
+ by isrv.corpit.ru (Postfix) with ESMTP id B2A381EC4BB;
+ Thu, 03 Dec 2026 11:58:36 +0300 (MSK)
 Received: from [192.168.177.130] (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id AB32746EB0E;
- Thu, 03 Dec 2026 11:56:58 +0300 (MSK)
-Message-ID: <58d3179f-952f-4ee5-9106-4bddd3c8db89@tls.msk.ru>
-Date: Thu, 3 Dec 2026 11:56:58 +0300
+ by tsrv.corpit.ru (Postfix) with ESMTP id A5CD246EB0F;
+ Thu, 03 Dec 2026 11:58:36 +0300 (MSK)
+Message-ID: <d340037e-5324-4aff-8ad2-47db59bec05f@tls.msk.ru>
+Date: Thu, 3 Dec 2026 11:58:36 +0300
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PULL for 11.2 0/4] Hppa fixes patches
-To: Helge Deller <deller@kernel.org>, qemu-devel@nongnu.org
-Cc: "Kirill A . Korinsky" <kirill@korins.ky>, Helge Deller <deller@gmx.de>
-References: <20261201232154.3178-1-deller@kernel.org>
-Content-Language: en-US, ru-RU
 From: Michael Tokarev <mjt@tls.msk.ru>
-In-Reply-To: <20261201232154.3178-1-deller@kernel.org>
+To: Helge Deller <deller@kernel.org>, qemu-devel@nongnu.org
+Cc: "Kirill A . Korinsky" <kirill@korins.ky>, Helge Deller <deller@gmx.de>,
+ QEMU Stable <qemu-stable@nongnu.org>
+References: <20261201232154.3178-1-deller@kernel.org>
+ <58d3179f-952f-4ee5-9106-4bddd3c8db89@tls.msk.ru>
+Content-Language: en-US, ru-RU
+In-Reply-To: <58d3179f-952f-4ee5-9106-4bddd3c8db89@tls.msk.ru>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 Received-SPF: pass client-ip=212.248.84.144; envelope-from=mjt@tls.msk.ru;
  helo=isrv.corpit.ru
 X-Spam_score_int: -19
@@ -72,39 +74,20 @@ X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/2/26 02:21, Helge Deller wrote:
-...
-> target/hppa patches
+On 12/3/26 11:56, Michael Tokarev wrote:
+..
+> the effort to back-port the first 3.  The main omission
+> seems to be
 > 
-> Add the missing FREM asm instruction to fix OpenBSD, and
-> one fix for goto_tb which prevented boot of some versions
-> of HP-UX 10.20 on B160L (issue #4835).
+>    508cfc77153 target/hppa: restore lazy FPU context isolation
 > 
-> ----------------------------------------------------------------
+> which, when picked up too, makes everything to apply cleanly,
+> and this one feels like a bugfix too.
 > 
-> Kirill A. Korinsky (4):
->    target/hppa: Emulate FREM
->    target/hppa: Defer PA7300LC FCNVFF on NaNs
->    target/hppa: Defer PA7300LC multiply assists
->    target/hppa: Fix tcg_gen_goto_tb assertion
-
-Hi!
-
-Which changes from the above 4 should not be picked up for the
-currently active stable qemu series?
-
-The first 3 does not apply neither to 10.0.x nor to 11.1.x,
-but the last one applies cleanly.  I'm not sure it's worth
-the effort to back-port the first 3.  The main omission
-seems to be
-
-   508cfc77153 target/hppa: restore lazy FPU context isolation
-
-which, when picked up too, makes everything to apply cleanly,
-and this one feels like a bugfix too.
-
-Or do we not care about hppa in stable series, especially in
-older stable qemu series like 10.0.x?
+> Or do we not care about hppa in stable series, especially in
+> older stable qemu series like 10.0.x?
+Or maybe it's the other way 'round, and we should pick other
+hppa fixes too :)
 
 Thanks,
 
