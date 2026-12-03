@@ -1,113 +1,91 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FEE5606A322
-	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 14:19:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58DAA606A32C
+	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 14:19:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=S2e0H+RO;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=lH+1/JYt
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zf02iqoF
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZ7eK-00039y-NO; Thu, 03 Dec 2026 09:19:04 -0500
+	id 1xZ7ea-0003Wt-3L; Thu, 03 Dec 2026 09:19:20 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mst@redhat.com>) id 1xZ7e7-00031w-Gq
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 09:18:52 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mst@redhat.com>) id 1xZ7e5-0002w7-DA
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 09:18:50 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796307528;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=/vob8WcXttYJg8KwXEuBga/GexZfjC06TfnhyTMpgXY=;
- b=S2e0H+RObfm2oPf+e5QYDKISdNM0TtzwYmOOsloj21AXwAn1zYO7Z6K67mDNOPBKG/Vkam
- vlOizSgDCNX4gxBvNK0PSFBa0giDZPZeGjbNU3+CnPH9LV+v2zH+Gg6JL3oOkRwLzlOq/B
- 8Ssy0XTEKybZNu159xwPmqELR7zU92g=
-Received: from mail-lj1-f198.google.com (mail-lj1-f198.google.com
- [209.85.208.198]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-610-OoTJx1nBM0GdKxecERjkaQ-1; Thu, 3 Dec 2026 14:18:45 +0000
-X-MC-Unique: OoTJx1nBM0GdKxecERjkaQ-1
-X-Mimecast-MFC-AGG-ID: OoTJx1nBM0GdKxecERjkaQ_1796307524
-Received: by mail-lj1-f198.google.com with SMTP id
- 38308e7fff4ca-3afe56c776bso6071481fa.1
- for <qemu-devel@nongnu.org>; Thu, 03 Dec 2026 06:18:45 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <boxzxd@gmail.com>) id 1xZ4i9-0003Nt-9Y
+ for qemu-devel@nongnu.org; Thu, 03 Dec 2026 06:10:51 -0500
+Received: from mail-dl1-x1231.google.com ([2607:f8b0:4864:20::1231])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <boxzxd@gmail.com>) id 1xZ4i5-00050i-VW
+ for qemu-devel@nongnu.org; Thu, 03 Dec 2026 06:10:47 -0500
+Received: by mail-dl1-x1231.google.com with SMTP id
+ a92af1059eb24-1b5ade5e0c1so10225506c88.1
+ for <qemu-devel@nongnu.org>; Thu, 03 Dec 2026 03:10:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1796307523; x=1796912323; darn=nongnu.org;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=/vob8WcXttYJg8KwXEuBga/GexZfjC06TfnhyTMpgXY=;
- b=lH+1/JYt/WCO4PclhcwYeqEVID491W5AGWsy08WLmvmeyco3kthL9rG7ibV0GYraBC
- 6W48pNSAqauBbjz/g16ubXMC4Om31MxuKZmSZ6N3VRWCw3g3Pk8/O/SteKhnxUG6GCyL
- 3AHPy7WCwFh0Q3ihWLJXyFHhEqaD1rGPbRBZak2MWyUqMkdwWsFBRBhfD1Z8x8Pavqtw
- LKlcXiiUpxSUnI/VDIAgEqkviZ49fdz7sLyemrJ+AryvpS09wkgAa6SvHdX9OJmrRBv3
- OQVvzBf963fWLALAyfO710FWPWSaRUL/WHad+EqBo87Bwk4l/nYatJJbitUHvZdEVKS8
- qr7Q==
+ d=gmail.com; s=20260707; t=1796296242; x=1796901042; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=/oMLz26+O4qucBDI3IeRGqlxfH0AHB4bCM8n0Sx1y8s=;
+ b=Zf02iqoF+sG0S0C0Zn/BPGWgV9oZbTQAxwN2GJMqVr+gvm/kqrkiFvYfiEW/wNh4JM
+ Hoj1T/7B4pE/KQdFQoSy7P1Y6rltpbblrsZJ0RH7Z44HD2B4DsgFmUMN3qidgo21lLzo
+ onEf42aYu32EhDxI27+YRPnWzywewAgqsoT+srBfFs3e8LjFPq8NFJ0WkrVMV5CH2HxB
+ hxqDI413D3TakcnlEAZY4mk89z4gQ7A6CQ/2zqhuY1OS07pmux3XKeLHNyGTybeuBp3i
+ bVN6f3mwVOh5PeMSrcAF3YrhOofKukQWYz3wYrW/4/3yJYygeJniOeuY0T3/zZdCYidp
+ a6UA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796307523; x=1796912323;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=/vob8WcXttYJg8KwXEuBga/GexZfjC06TfnhyTMpgXY=;
- b=TKAgYMS6b/q+fzEQUEiFids1P+7/BRssryGIikAc/+6eP+hQ3MB6AH6y+B1g6ZYIq0
- UryvEm52esGwD3MbBhyaX9OA5Zfd8Dkj+m0rXq+5IdtHtb3bdczjMTPFtGgPLrXQR6MU
- UQc3Wf1ExlKB8Bv3STqUvbiTitV7qtitWMLdxMbxAGbx9oqVd9LYWUkUCJR2/kPkmxh9
- InrGQA6BwRulO+7f9R0KGG/ZG9CPvU0kpFauGjVw5y7p4Zpc3HGmnRH2LXrkQHwEOx6c
- AEUEm9rwpc6ZE5l+NSOTyy+h1Yo7HXubfznWKkqb6P1hPifbs5pYh4mYDXBq6bzGcUpG
- ErDg==
-X-Gm-Message-State: APuU4Z9LZUxgtbvVij1gqQflxnK6dfNKmKtnYNVgEHRLMutK+Zw8rwFt
- rsxPuRESJnFCPGuynJViAxt8eAJILB8rEUXpvzWj8hoRIqUM2a69TWYKAiEVfquJHTLcLtFLi06
- XHX1MZVkGdWWBk7Q+ksBcjmBREU4/Et2QrOCmjv5DL6BQiKhTKqScns3C
-X-Gm-Gg: AZFdTZfMXNFDzH0p2vZXSbZpnk8qUgvpzhfbu90BAtxl1mce4WGa0ignjCPMfk7SHxp
- mX7aynuytRKriEfLw6JljAu8zAXTkefp8LOfMeA3SAUq2B/T/YYpaWzw2ozbkb0HYWP9YFW/ZuP
- 9MzESWV3H9Ys6mPt4/MRthPSrJ8pwTJa5GTNvVZoqJ2ojOPT0eEnTzDPeQqA2LLzO9AvpN2v12o
- ZudJ+KP27qdr1qguRVPOKQ1PSbC2gImweG9bCH8kqHmhNN0nhVn9JaGptAaPEhIgDS8ows0IqBc
- 89J5vAeCrv8OBcslc7CP0ZsxSuEG1IKhhCtZ6yLsGdjSjDyWBocIVyP1WriECxqCZTgdjODSVKp
- jtQNmlZmrPdHMusNwPXoNwYX7Evs8q+djt/EshzgmqQ==
-X-Received: by 2002:a05:6512:2305:b0:5c1:7c6a:ff0b with SMTP id
- 2adb3069b0e04-5c379893571mr616841e87.9.1796307523379; 
- Thu, 03 Dec 2026 06:18:43 -0800 (PST)
-X-Received: by 2002:a05:6512:2305:b0:5c1:7c6a:ff0b with SMTP id
- 2adb3069b0e04-5c379893571mr616833e87.9.1796307522684; 
- Thu, 03 Dec 2026 06:18:42 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:153a:4c00:6468:7acf:febf:a046])
+ d=1e100.net; s=20260707; t=1796296242; x=1796901042;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=/oMLz26+O4qucBDI3IeRGqlxfH0AHB4bCM8n0Sx1y8s=;
+ b=2wIaH665xl4F/H5YeIQ/Digg/Wc2GnenOL2hjh8njX6GmePCcsdMMGFGfMic+lmtf+
+ 8734Yu8MPubWxbZ8j4kJes30QvTuC7i1BEGcyUPM/0Cvw2L7RFAo7/VoDT6X6eRGi/Q2
+ TRY8r/ByuZGNlDReAFBpXmjuIJRtF7PZmSYBkPDG4VsycteUZj2xhjs5wRyWbjCw9Cn0
+ MMTqaoxH28On2ggjP0vPAz2wub4RF/K2osof67ZcSiPFoWpup5qpEOXOfpmJvp2MZ1AO
+ Ewuey48dCmKdZHyOxJy/kmgqkhyZVM3Sn+9vdforHVOW0YvlXbSuCLrNralC8XamGOfa
+ P/NA==
+X-Gm-Message-State: APuU4Z9Cc8DqO5qUrtmHPaSIHUQLyQ2ycwwr6Dms4KYfdev5uZr03pSg
+ /4qzzdD0jRR1Qg8Lkc8JQGY8+XCBO6/v1/FKhlWG4StOnIMJykdOjHWrrngQDh5Wn7lCKMsB
+X-Gm-Gg: AZFdTZfpXYj/LLW7M4tFea8FjKC8h24D3k/2qUYAyxTTwqXuZukan88EKKluc0aBHsn
+ CP3aXOYQ4ZONsx058vhJggez0qAEtw8hNIxu/lkQ2PwXfpVJ0VgyTRdUCwpcwRI8wglWCFg0rLZ
+ 8M6el8Kc6eqksl/mEzZ+KKEwtdutF7enWGBnSBSMRxJX8fKcjoIitwATjY3MpqQSuO/pR48r608
+ twZXz3UcW7/uQpeb1aHZ8o1lBSPM8+6LACRVKRLeMzhgPSpV0B/m72DbzelAe8tBMLnnbPSs44T
+ 2k2qvMYqWulSPDByx7vJD7wx8z8nZyeI0E6Gxt1E2AK1KqkzKCl3HQ8L6h9CPf7xYfuuvWGrVPO
+ VHnXTyoXdsjrSECFA/KGRpz3d6zHdews4X4H8iGsrvCjANXgDRqu8FwxKhumAZpkeJdGzx9QFOH
+ Gv8czv6iKvzEgENA0nlmeT+ji+x/kYccAzMg2UpoEkjwu9aOWhiNTalptButIzyPSuDN14Z8rK+
+ g3S0jho5VqoFD/zLkfHfFjKqMAvGyjiDdoZQwFGe6etbWwd/Z64tT3UWTD6htx+u9AEPqizl7e5
+ 6BrnTYO33vEVvPX1uA4IRQMJmauzu9y9Uhzt2J3sb4c3W6RN3MGpKd0fogfriE05vL4fVn9JtvT
+ ZEWs=
+X-Received: by 2002:a05:7022:ea8a:b0:149:49c:233 with SMTP id
+ a92af1059eb24-1b5568bd774mr35974972c88.27.1796296241594; 
+ Thu, 03 Dec 2026 03:10:41 -0800 (PST)
+Received: from canxin-Standard-PC-i440FX-PIIX-1996.lan ([45.59.186.47])
  by smtp.gmail.com with ESMTPSA id
- 2adb3069b0e04-5c1bd0176fcsm10449433e87.34.2026.12.03.06.18.41
+ a92af1059eb24-1b55684c85fsm160071692c88.14.2026.12.03.03.10.40
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 06:18:41 -0800 (PST)
-Date: Thu, 3 Dec 2026 09:18:39 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Michael Tokarev <mjt@tls.msk.ru>
-Cc: qemu-devel@nongnu.org, qemu-stable@nongnu.org,
- Peter Maydell <peter.maydell@linaro.org>,
- Daniel =?iso-8859-1?Q?P=2E_Berrang=E9?= <berrange@redhat.com>
-Subject: Re: [RFC PATCH] virtio: compensate for incoming migration of virtio
- queues from broken stable series
-Message-ID: <20261203091800-mutt-send-email-mst@kernel.org>
-References: <20261203131137.3127943-1-mjt@tls.msk.ru>
- <20261203085900-mutt-send-email-mst@kernel.org>
- <7e5cbb67-ef1e-4316-b41f-73d30edd85e1@tls.msk.ru>
+ Thu, 03 Dec 2026 03:10:41 -0800 (PST)
+From: Xudong Zhang <boxzxd@gmail.com>
+To: qemu-devel@nongnu.org
+Cc: qemu-arm@nongnu.org, Peter Maydell <peter.maydell@linaro.org>,
+ Xudong Zhang <boxzxd@gmail.com>
+Subject: [PATCH] target/arm: ignore issuer TBI on broadcast VA-based TLBI
+Date: Thu,  3 Dec 2026 19:10:37 +0800
+Message-ID: <20261203111037.3402046-1-boxzxd@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <7e5cbb67-ef1e-4316-b41f-73d30edd85e1@tls.msk.ru>
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=mst@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -29
-X-Spam_score: -3.0
-X-Spam_bar: ---
-X-Spam_report: (-3.0 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.24,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1231;
+ envelope-from=boxzxd@gmail.com; helo=mail-dl1-x1231.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Thu, 03 Dec 2026 09:19:14 -0500
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -118,58 +96,100 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 05:08:29PM +0300, Michael Tokarev wrote:
-> On 12/3/26 17:02, Michael S. Tsirkin wrote:
-> > On Thu, Dec 03, 2026 at 04:11:37PM +0300, Michael Tokarev wrote:
-> > > Commit fbb87b0d358a "virtio-mmio: fix QUEUE_NUM_MAX" (v11.1.0)
-> > > increased queue sizes for virtio-mmio device for older machine
-> > > types to 1024.  This commit were back-ported to older stable
-> > > series (v10.0.13 and v11.0.5) incorrectly, increasing queue
-> > > sizes not just for virtio-mmio but for all virtio devices.
-> > > The result is that for non-mmio virtio devices with queues,
-> > > migration from these broken versions to curren fails, since
-> > > the destination expects smaller queue than 1024.
-> > > 
-> > > Instead of making queue size tied to type of device and
-> > > machine version, we can reallocate the queue at the load
-> > > time to match the source.  This way, there's no need to
-> > > have fbb87b0d358a to compensate for the original bug either,
-> > > as the queues will be adjusted on load.
-> > > 
-> > > Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/5042
-> > > Cc: qemu-stable@nongnu.org
-> > > Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
-> > 
-> > Fun times. And then people will complain that incoming
-> > migration can cause dos by drinking up unlimited memory.
-> > If we really have to, let's put this behind a machine
-> > compat flag that will just trigger for the broken
-> > machines.
-> 
-> This is exactly why I put a check for initially empty queue.
-> In 10.0.13 and 11.0.4, *all* virtio queues are allocated with
-> 1024 entries at qemu startup already.  And this is why I asked
-> for the amount of damage - how much is that, currently?
-> 
-> But yes, it was my first thought too, to limit this to some
-> machine versions (11.1 and 10.0), or at least to <11.1.  The
-> only prob is that I dunno how to do this properly :)
->  I have
-> your example though, and can try to go from there.
-> 
-> Thanks,
-> 
-> /mjt
+tlbi_aa64_va_is_write() masked the invalidation page address using the
+issuing PE's TCR_ELx.TBI settings, missing tagged TLB entries cached on
+remote PEs with TBI enabled. Pass synchronized address bits [55:12] without
+issuer TBI stripping per Arm DDI 0487 §C5.5.2 and §D8.17.
 
-Compat property, as usual.
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5091
+Signed-off-by: Xudong Zhang <boxzxd@gmail.com>
+---
+ target/arm/tcg/tlb-insns.c | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
+diff --git a/target/arm/tcg/tlb-insns.c b/target/arm/tcg/tlb-insns.c
+index b24eb57..27ad3d2 100644
+--- a/target/arm/tcg/tlb-insns.c
++++ b/target/arm/tcg/tlb-insns.c
+@@ -437,9 +437,12 @@ static void tlbi_aa64_vae1is_write(CPUARMState *env, const ARMCPRegInfo *ri,
+     CPUState *cs = env_cpu(env);
+     int mask = vae1_tlbmask(env);
+     uint64_t pageaddr = sextract64(value << 12, 0, 56);
+-    int bits = vae1_tlbbits(env, pageaddr);
+ 
+-    tlb_flush_page_bits_by_mmuidx_all_cpus_synced(cs, pageaddr, mask, bits);
++    /*
++     * Remote PEs in the shareability domain may have TBI enabled even when
++     * the issuing PE does not, so match on the low 56 VA bits.
++     */
++    tlb_flush_page_bits_by_mmuidx_all_cpus_synced(cs, pageaddr, mask, 56);
+ }
+ 
+ static void tlbi_aa64_vae1_write(CPUARMState *env, const ARMCPRegInfo *ri,
+@@ -454,11 +457,11 @@ static void tlbi_aa64_vae1_write(CPUARMState *env, const ARMCPRegInfo *ri,
+     CPUState *cs = env_cpu(env);
+     int mask = vae1_tlbmask(env);
+     uint64_t pageaddr = sextract64(value << 12, 0, 56);
+-    int bits = vae1_tlbbits(env, pageaddr);
+ 
+     if (tlb_force_broadcast(env)) {
+-        tlb_flush_page_bits_by_mmuidx_all_cpus_synced(cs, pageaddr, mask, bits);
++        tlb_flush_page_bits_by_mmuidx_all_cpus_synced(cs, pageaddr, mask, 56);
+     } else {
++        int bits = vae1_tlbbits(env, pageaddr);
+         tlb_flush_page_bits_by_mmuidx(cs, pageaddr, mask, bits);
+     }
+ }
+@@ -469,9 +472,8 @@ static void tlbi_aa64_vae2is_write(CPUARMState *env, const ARMCPRegInfo *ri,
+     CPUState *cs = env_cpu(env);
+     int mask = vae2_tlbmask(env);
+     uint64_t pageaddr = sextract64(value << 12, 0, 56);
+-    int bits = vae2_tlbbits(env, pageaddr);
+ 
+-    tlb_flush_page_bits_by_mmuidx_all_cpus_synced(cs, pageaddr, mask, bits);
++    tlb_flush_page_bits_by_mmuidx_all_cpus_synced(cs, pageaddr, mask, 56);
+ }
+ 
+ static void tlbi_aa64_vae3is_write(CPUARMState *env, const ARMCPRegInfo *ri,
+@@ -479,10 +481,9 @@ static void tlbi_aa64_vae3is_write(CPUARMState *env, const ARMCPRegInfo *ri,
+ {
+     CPUState *cs = env_cpu(env);
+     uint64_t pageaddr = sextract64(value << 12, 0, 56);
+-    int bits = tlbbits_for_regime(env, ARMMMUIdx_E3, pageaddr);
+ 
+     tlb_flush_page_bits_by_mmuidx_all_cpus_synced(cs, pageaddr,
+-                                                  vae3_tlbmask(), bits);
++                                                  vae3_tlbmask(), 56);
+ }
+ 
+ static int ipas2e1_tlbmask(CPUARMState *env, int64_t value)
+@@ -893,15 +894,15 @@ static void do_rvae_write(CPUARMState *env, uint64_t value,
+     int bits;
+ 
+     range = tlbi_aa64_get_range(env, one_idx, value);
+-    bits = tlbbits_for_regime(env, one_idx, range.base);
+ 
+     if (synced) {
+         tlb_flush_range_by_mmuidx_all_cpus_synced(env_cpu(env),
+                                                   range.base,
+                                                   range.length,
+                                                   idxmap,
+-                                                  bits);
++                                                  56);
+     } else {
++        bits = tlbbits_for_regime(env, one_idx, range.base);
+         tlb_flush_range_by_mmuidx(env_cpu(env), range.base,
+                                   range.length, idxmap, bits);
+     }
 -- 
-MST
+2.43.0
+
 
