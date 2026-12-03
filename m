@@ -1,97 +1,98 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2603E606A32D
-	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 12:22:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6475A606A330
+	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 12:26:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=BXgz6kmw
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=o9D/qnd8
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZ4kv-0007wK-TG; Thu, 03 Dec 2026 06:13:43 -0500
+	id 1xZ4j4-0003hx-1O; Thu, 03 Dec 2026 06:11:46 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xZ4js-0004JJ-GU
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 06:12:39 -0500
-Received: from mail-wr1-x436.google.com ([2a00:1450:4864:20::436])
+ id 1xZ4in-0003Xz-QB
+ for qemu-devel@nongnu.org; Thu, 03 Dec 2026 06:11:31 -0500
+Received: from mail-wr1-x432.google.com ([2a00:1450:4864:20::432])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xZ4ji-0001ic-1r
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 06:12:36 -0500
-Received: by mail-wr1-x436.google.com with SMTP id
- ffacd0b85a97d-48e3b22e971so7279648f8f.0
- for <qemu-devel@nongnu.org>; Thu, 03 Dec 2026 03:12:25 -0800 (PST)
+ id 1xZ4ij-0007YN-MQ
+ for qemu-devel@nongnu.org; Thu, 03 Dec 2026 06:11:29 -0500
+Received: by mail-wr1-x432.google.com with SMTP id
+ ffacd0b85a97d-491846221ffso12364970f8f.3
+ for <qemu-devel@nongnu.org>; Thu, 03 Dec 2026 03:11:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796296344; x=1796901144; darn=nongnu.org;
+ d=linaro.org; s=google; t=1796296282; x=1796901082; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=ZwBrRdLPxDAFspgUzv2eZoGmnth/xc9L36H99x8+gJQ=;
- b=BXgz6kmwO8O9duA4dyNeeh+KNaRO0VavMS4SxV4fmg95UXP+yLGbZdk8e3ASaaEZrJ
- 13yM3C47Y/muUe9v+lgKLn57GiJPCgfsmmDmD2RUCTG7fFSCU3Vmp+MiKTvhnI9jTDEs
- H9+CoWVy0XzPttlgnJZcCff0Y+rZ78y+UG9h1R8BBu+DjGCx0rpVqiC8vXepDB5loBrU
- 7q5981AetmpSKXjd6XtT5wfLPAOxQtr6TV2R8wHxLV5lR0GmbSE1btkg2OLvjzzAQCIL
- dvPRhCIhijLGKLwR8P0u1m7nOBD3nBCEStWEC/w8XAG1l617UosI5wRRStiTkliXcM46
- 016Q==
+ bh=8PKg1p5vr/jhE0joz3wboL6zPDoGHy5UxWItMIPdX8A=;
+ b=o9D/qnd8FTTl8hahAhSm2Banq4YUp4X1hcDn8vdR8RVOy0EKzyyEGOpBQvN4dwPp2H
+ z2YDkZ6MM0AHeqgvZID/TLNiT17h70tU+KDGBq/h1ddWk+ixyjorZgDqnS/t2qwn+PM8
+ Ls5re3yvNUIMomY8fD/WwoktmElo7RinZ/1aRaDGy2pVwAS9TcFW//Z2tjV2JPAwaLnI
+ Ips4I/VTI+RIRAD/EaMmBkytlKALgyepTHmIJITATatt1eXu3neB36uGno4Myp0YISCM
+ Wilos1Ls5YL/Co/WU9FqHnqjzOo6Qm6kEc47NPe9OgfVHqMJ3uhHiPMqx2XDMRUQZSlI
+ aMMg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796296344; x=1796901144;
+ d=1e100.net; s=20260707; t=1796296282; x=1796901082;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=ZwBrRdLPxDAFspgUzv2eZoGmnth/xc9L36H99x8+gJQ=;
- b=yUfgPbv0PoaMQqU0jfNCG0LTT8QUzOgMGfDoGzUcraNFpu/4qzCm3j50AnJ6pR+IJU
- EGK3QWFrJAcEuGlTtst/EYToV8QPCShI9SsThuL1WdjYRxjcEdGa4IC7XyXg7JXGubV1
- tkIC4Exj9LG6+7ofUD9Ogc2wAIJTz4ck+Beo5KAYwhuay7tlzH7/8sVbS2cQe7dpRdBz
- rjQdy/mVii4d8N05KTHHVpNvTWd4/lfecGamvPmZZeXkoFrz/mGm8vmfR3vX3t4+peF9
- mfKjku8XuqFCqOodt/PgW3asxrrOMsjGkt4vn6DY2ewyNqUmfwqPYwquPIaXC7f4kXlr
- ZN8Q==
+ bh=8PKg1p5vr/jhE0joz3wboL6zPDoGHy5UxWItMIPdX8A=;
+ b=n+PFsPEfI7itpJ8wB1lO2XfMFdY184+FoNkQUew3XxbEx0pUyGArYgxzxPQRmihLRs
+ 7dXlWjZ89zm6sAxAINKhyyeVqaoYLQDjtV+UbJjlBjg9jVBCOA0dW5lDtmptE3Skw15E
+ v1Oev51KKDALjdFcwoT5COuIWtschco3GXpFsjUAnJTq9qutwgGtQ8+EQuYcXubrlv9H
+ lvc0/+AkF7dw73QaQAbkjCycgNDiY1Fta92/sV2gSJds4/iIW+jOpsuKb8NPFzDw37Im
+ TqJD97hVJ/n0elbFI8/rr1bjU8yDVXR9Z5nUG0WVbYVGpzoTNoEFv1479PAuS9THt9QU
+ hXrQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErFocyrF4bUx1J1n/QuboiEc/tmoR4UD1urAstwtB8I5v9+XuEsNnS+tRZB+vsy72loNWoHS2N//9EoR@nongnu.org
-X-Gm-Message-State: APuU4Z8yormEXwtahVsMDmOAy+hC7wzdIIjICE9SWYxCGHwC8dTuuWu2
- 2KOOgfUUUliTzPWQVnnuN8Qd879DpBS8WVY8tQts7pjz8m5zXGnWTd+uQHMUBKDpsLE=
-X-Gm-Gg: AZFdTZfgTX5OHLbchIinjhZCMQDvewP6LzNdk/zl1uD40S3iCOLxmbTC4xZj+Pe8tph
- gWIqTIB9sag4MJEQY+b6dEyorjB3jJPqnrclEBbkq+qGh6ADpn9Eels5J+cQuB7+1nRPRwQna45
- mo666DO+lhp34kF72a4ztG8NHGDMxQWVaHFo/BGgtFJBOxYhZysl4+293FosF0abAbHp5YKPozA
- EHm26WFdTNWpj2wDtm29dw98bGjMF2zuKl8jVq8Z9a5NrYT7jFuDd0qsN44C2lNzpdcnmf3zEI7
- akq8GHdl49IVRXNP5SYxlKpip7gheQ/5g1IA19ByGoCMVLeA4IcHhpfU+ITnZzDT9SwVXxPkZ64
- nRFut4Syuf4V8gbCWasBX3UMuNqqi+wq5VDlYwa1eXsbc4qgyYn6l4vSMCcnOHZGkJWBkP1B8Zp
- ov5dzq79kfBdyLO+giilBVeg50OCprRGcJ8ufbiV3u2vhrDBYp2x9yr025rdMofmczLA1pXZGCf
- JjkY/lwhD+sS7tbKG722qGfaCTOqyvcNsug5aVZfKt+VXaWkAqVWMypPRTVmUGQOPfkhOmuyLNg
- ZGMNQek13ewqqLvg06kmQVx9rbTqQl+KGatWjJl1GCnCrQWmntJjK5engihXh0wHkX63wAVI6Ru
- 0TaWXRRJNR1NnSL9mYoECtgwkHgzGYWUuBA==
-X-Received: by 2002:a05:6000:4028:b0:4a6:bc53:246c with SMTP id
- ffacd0b85a97d-4abb3956374mr84695017f8f.42.1796296344289; 
- Thu, 03 Dec 2026 03:12:24 -0800 (PST)
+ AL+hErGMjjf8IYXhHsgZp1XZlJzxKGMXsYClqlZCfLiu9K7Mk3BwGDyIEr00ZVy4Amz9S8Fl3lvrO+jPJywW@nongnu.org
+X-Gm-Message-State: APuU4Z8/ZVTFR7Z6S9BIwxK/0wYoRQGNlOgtzoZSrgpIaJDAJ5DBsanq
+ 87rneXjcI1kRb2BEvUlagVU+ZsLSlxinP8cOIX8cx7MS5ixd10EU9K4qD1mfI1jMtLG/RB+RHpf
+ Y0MYJ
+X-Gm-Gg: AZFdTZcN1wuyCn87YpMT7joRmXpiu/nZBOcfELm2Sxs17tsEivrR89XeQhwyb3HHt+1
+ 7vxLGcd+CmjkTOMkcHPcwc9mD+3y+uUmAzgxZP92BiaVvSwfrYXtleiioM6zKzRP3UO0Q69LwYE
+ TrKo0KI5NGZerUf/vfzxEQc3PY7FmfQB1tNiUHlUy3S7fiqqUHBV5dPbfk0euEanys1A91wyDlZ
+ ndvzjSJZ9DOEYb4MTKYf8kIskCnHqpjkQ7JhGdHxPkO+YkPR7VCaYcbu0rE4aio+1qsAZ+5jwNF
+ eTgNlHqvnonomVsLtFrLGgX/8+UkUc0Oi/BAORY/DEokwBLZx0ModTbxaRQdx8vIpr+6/LVZl/Y
+ W1lTSkYDwtIEJ4IDnhS6otV+5VazWIHe4U2J8wfiJ9t54WeyhB1Ss966U6YaBXnG0U48Vkemqtr
+ +08+EuyMtEEaH/Z/H28QCTC9qrnAJpt7yPNCO1zb92pKmcikK83P0aG0gsYV6QtMLm51TKJqunc
+ uqyyMyumZsuH/fo36UyYx4m51Q44gOx+NSxEAG5E5990q/1BrV4ioJVd1u4a6lxvs3bwHnYbvdZ
+ XVXzLueWyzVah7ihGaDCBVBC5ARQLEAcEieCgQT+Y6QE57GTqXwPRU9AreHUwFc49dI+14484Qg
+ Xx7u8fp0oJtFTy8vSOB1rYajsh9VM1ktXeA==
+X-Received: by 2002:a05:6000:200f:b0:4c3:5e14:c4 with SMTP id
+ ffacd0b85a97d-4c35e14011amr29873279f8f.11.1796296281862; 
+ Thu, 03 Dec 2026 03:11:21 -0800 (PST)
 Received: from lanath.. (wildly.archaic.org.uk. [81.2.115.145])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab69bf630esm85714755f8f.16.2026.12.03.03.12.23
+ ffacd0b85a97d-4ab69bf630esm85714755f8f.16.2026.12.03.03.11.21
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 03:12:23 -0800 (PST)
+ Thu, 03 Dec 2026 03:11:21 -0800 (PST)
 From: Peter Maydell <peter.maydell@linaro.org>
 To: qemu-arm@nongnu.org,
 	qemu-devel@nongnu.org
 Cc: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
-Subject: [PATCH v2 63/77] hw/intc/arm_gicv5: Handle virtual=true for setting
- pending
-Date: Thu,  3 Dec 2026 11:11:04 +0000
-Message-ID: <20261203111118.1380524-64-peter.maydell@linaro.org>
+Subject: [PATCH v2 02/77] hw/intc/arm_gicv5: Fix type of "id" in hashtable
+ foreach fns
+Date: Thu,  3 Dec 2026 11:10:03 +0000
+Message-ID: <20261203111118.1380524-3-peter.maydell@linaro.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203111118.1380524-1-peter.maydell@linaro.org>
 References: <20261203111118.1380524-1-peter.maydell@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::436;
- envelope-from=peter.maydell@linaro.org; helo=mail-wr1-x436.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::432;
+ envelope-from=peter.maydell@linaro.org; helo=mail-wr1-x432.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -111,79 +112,42 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add virtual=true support to gicv5_set_pending(). This is similar
-to the handling for set_priority and friends, except that the
-Pending state is the one change a cpuif can make to an interrupt
-that doesn't require a VPE for the VM to be resident on it.
-Instead gicv5_set_pending() is passed the VM ID to operate on.
+lpi_cache_get_hppi() and irs_clean_lpi_cache_entry() are both
+functions that we pass to g_hash_table_foreach() to iterate over the
+LPI cache hashtable.  They both get the interrupt ID with "uint64_t
+id = GPOINTER_TO_INT(key)".  This isn't the right type: interrupt IDs
+are 32 bits and the gicv5 code uses uint32_t for them as a general
+rule.  The use of uint64_t here has no harmful effects, but we should
+use uint32_t as it matches both how the hash key was set and how we
+use the variable within these functions.
 
 Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
 ---
- hw/intc/arm_gicv5.c | 34 ++++++++++++++++++++++++++--------
- 1 file changed, 26 insertions(+), 8 deletions(-)
+ hw/intc/arm_gicv5.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/hw/intc/arm_gicv5.c b/hw/intc/arm_gicv5.c
-index 6a42246fb95..bc542ab6a88 100644
+index 5a923eae6cf..28ef3e71e3f 100644
 --- a/hw/intc/arm_gicv5.c
 +++ b/hw/intc/arm_gicv5.c
-@@ -637,6 +637,7 @@ static const GICv5ISTConfig *ist_for_vint(GICv5 *s,
- DEF_SET_FIELD_FOR_IST(priority, uint8_t, PRIORITY)
- DEF_SET_FIELD_FOR_IST(enabled, bool, ENABLE)
- DEF_SET_FIELD_FOR_IST(handling, bool, HM)
-+DEF_SET_FIELD_FOR_IST(pending, bool, PENDING)
+@@ -389,7 +389,7 @@ typedef struct GetHPPIUserData {
  
- void gicv5_set_priority(GICv5Common *cs, uint32_t id, uint8_t priority,
-                         GICv5Domain domain, GICv5IntType type, bool virtual,
-@@ -755,8 +756,30 @@ void gicv5_set_pending(GICv5Common *cs, uint32_t id, bool pending,
-     trace_gicv5_set_pending(domain_name[domain], inttype_name(type), virtual,
-                             vm, id, pending);
-     if (virtual) {
--        qemu_log_mask(LOG_GUEST_ERROR, "gicv5_set_pending: tried to set "
--                      "pending state of a virtual interrupt\n");
-+        /*
-+         * SetPending is the one operation on an interrupt that a cpuif
-+         * can do without having a VPE for the VM resident. Instead it
-+         * passes us the VM ID to operate on, and we must look up the
-+         * IST to use that way rather than with ist_for_vint().
-+         */
-+        GICv5VMTConfig *vmcfg = &s->vmt_config[domain];
-+        const GICv5ISTConfig *cfg;
-+        VMTE *vmte;
-+
-+        if (!gicv5_domain_has_virt(cs, domain) || !vmcfg->valid) {
-+            return;
-+        }
-+
-+        vmte = g_hash_table_lookup(vmcfg->vm_cache, GINT_TO_POINTER(vm));
-+        if (!vmte) {
-+            return;
-+        }
-+
-+        cfg = type == GICV5_LPI ? &vmte->lpi_ist : &vmte->spi_ist;
-+        if (!set_pending_for_ist(cs, cfg, id, pending, &iaffid)) {
-+            return;
-+        }
-+        irs_recalc_vhppi(s, vmte, iaffid);
-         return;
-     }
+ static void lpi_cache_get_hppi(gpointer key, gpointer value, gpointer user_data)
+ {
+-    uint64_t id = GPOINTER_TO_INT(key);
++    uint32_t id = GPOINTER_TO_INT(key);
+     uint32_t l2_iste = GPOINTER_TO_INT(value);
+     uint32_t prio, iaffid;
+     GetHPPIUserData *ud = user_data;
+@@ -1260,7 +1260,7 @@ static gboolean irs_clean_lpi_cache_entry(gpointer key, gpointer value,
+     /* Drop this entry from the LPI cache, writing it back to guest memory. */
+     CleanLPICacheUserData *ud = user_data;
+     hwaddr l2_iste_addr;
+-    uint64_t id = GPOINTER_TO_INT(key);
++    uint32_t id = GPOINTER_TO_INT(key);
+     uint32_t l2_iste = GPOINTER_TO_INT(value);
  
-@@ -764,15 +787,10 @@ void gicv5_set_pending(GICv5Common *cs, uint32_t id, bool pending,
-     case GICV5_LPI:
-     {
-         const GICv5ISTConfig *cfg = &s->phys_lpi_config[domain];
--        L2_ISTE_Handle h;
--        uint32_t *l2_iste_p = get_l2_iste(cs, cfg, id, &h);
- 
--        if (!l2_iste_p) {
-+        if (!set_pending_for_ist(cs, cfg, id, pending, &iaffid)) {
-             return;
-         }
--        *l2_iste_p = FIELD_DP32(*l2_iste_p, L2_ISTE, PENDING, pending);
--        iaffid = FIELD_EX32(*l2_iste_p, L2_ISTE, IAFFID);
--        put_l2_iste(cs, cfg, &h);
-         break;
-     }
-     case GICV5_SPI:
+     if (!get_l2_iste_addr(ud->cs, ud->cfg, id, &l2_iste_addr) ||
 -- 
 2.43.0
 
