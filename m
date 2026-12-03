@@ -1,92 +1,93 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A452606A322
-	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 14:20:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E163C606A322
+	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 14:20:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=utexas.edu header.i=@utexas.edu header.a=rsa-sha256 header.s=google header.b=Zk9JJnqw
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nzk8Be6C
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZ7ef-0003ah-Dt; Thu, 03 Dec 2026 09:19:25 -0500
+	id 1xZ7eu-0003qO-4X; Thu, 03 Dec 2026 09:19:40 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <gordonworldlee@utexas.edu>)
- id 1xYxou-0008PH-Cm
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 22:49:21 -0500
-Received: from mail-ot1-x331.google.com ([2607:f8b0:4864:20::331])
+ (Exim 4.90_1) (envelope-from <dherechaitanya@gmail.com>)
+ id 1xYyD5-0003Ba-IQ
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 23:14:19 -0500
+Received: from mail-pf1-x42d.google.com ([2607:f8b0:4864:20::42d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <gordonworldlee@utexas.edu>)
- id 1xYxos-0006F9-4A
- for qemu-devel@nongnu.org; Wed, 02 Dec 2026 22:49:19 -0500
-Received: by mail-ot1-x331.google.com with SMTP id
- 46e09a7af769-863bc454a85so2156370a34.1
- for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 19:49:15 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <dherechaitanya@gmail.com>)
+ id 1xYyD1-00077F-VT
+ for qemu-devel@nongnu.org; Wed, 02 Dec 2026 23:14:18 -0500
+Received: by mail-pf1-x42d.google.com with SMTP id
+ d2e1a72fcca58-8a9f9473029so10318731b3a.2
+ for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 20:14:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=utexas.edu; s=google; t=1796269755; x=1796874555; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=aR1a6h8Upf9lPTsy5615XCwf4OnYziDE/mfDOr6fUrU=;
- b=Zk9JJnqwm1AoucVQG+m9i47PPe2Z2qHZcj5FDomBJs14zgSJMmsglBJyrJfIjuUnaM
- 8zcDb0KgYxojQo3KEva2KkQeBTnzBEbDMuaFa66SjB18WDyJuNDrqvD9I93K6b3H+DMW
- xCyBUTKJgzVgjWvC2N2V5ZIQrEhczy3RlJyJCQu8EWsgBG1tnQqrDXJnz5zZ9eVQLqNt
- adlhlC4vjrtpClxlLDBVaALWbqthJl1qDCMZbPE9hz1GfIMe63rgvx6+wUV3qSFaC0XF
- /BcYcLvboRJtlJ0bEDCCC8pqB6lIzxHJ7KVWnVDhn3nJNpaPBy+jfPpSR0A1ZIwQZaeD
- fDKg==
+ d=gmail.com; s=20260707; t=1796271252; x=1796876052; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=yKZj0mt95IVUKrRGG27l0B0jIL2i9WBOgEKuDjSkGGQ=;
+ b=Nzk8Be6Covk+Qeb1MxpMLrtwln3hmdsYBE1yOtCI0STgRo/WSxIveJZ9MxKBoxfqxk
+ 3JkJuNoaLdqqWyb91ZK7g33LlND1gODeawftbe8+tFDqnKpyzK+CJO0jmIjuwhHoZORu
+ y7DUWiQcRXDzDvGSa20KMrT8Jk7S/NCmAAvAy9K9jfcqvLUU8LP0pz73L4RLEWW2O/a+
+ g3YoD1K6xQ6TvnV89S0FP2dQ8j9gNyoQ33u4TAGbeRu65Vmu1uzxGDLIhcpjP+/45dum
+ luaxDc/wtpt2gX0cFAClqQrUjAgqBJ7CWGjaK5vPtd5OfOybUTgzLQxxpKPAmOQC7zyj
+ gP5A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796269755; x=1796874555;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=1e100.net; s=20260707; t=1796271252; x=1796876052;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=aR1a6h8Upf9lPTsy5615XCwf4OnYziDE/mfDOr6fUrU=;
- b=o93o6CHc9Iin3bd4zHZ20PDnlKt4+paEiymK/j1U2g9QNYH63BcdJGZTWO6LpcNi0J
- 5WceDx278vmPIZ16MjHfzf7guvoIbjv93aTTsA70kXv4oHW7B1t4M0AhNApgHSlDAouQ
- QATbYsJGlamPmqZnmsMwSmvcWgzuR2PwNg/b+pxxKs+gY5ijrnhO+ImdirZhDndU7iRh
- XtwsspZ6+3+mWTwPOl7e9MsRET1RtoYje3bB5BFeFik7GfbmKB9/7HwUEatTe7pOUPdf
- WjYpvb9mLWGPsfsVLQI69CKSbTx6G54fs5OIIkNmJ7/tJN2PsIXQRo4EYCd6L+rj8KSy
- V60A==
-X-Gm-Message-State: APuU4Z+J5Ig65wiCMdxERQss/+gDtLIyWYUBwiHzWQ1gh6MEaPD/mAPt
- +g9/EhR1myTQvsF3bPZZ1TbAevf6LED3bvVw8jgcWehUF6j2DmwJQRuZM/UX3b7q5PrgkhGaOhz
- e1ffxyA/UsaklgSkpKF3FFKgK8tKiLnwE0219tjNjo15qtj5iwre6dwFFz5MVGGXfIL9FrzjklG
- 2KqGyQ8mM475R/Y8QfPR7tK32gSiImNWKhbkeXVC1ONRDet8ghsos=
-X-Gm-Gg: AZFdTZdy7P9kRdIScXsyFoiWL6OLOLyqb5nmjrhQUT/9rOpDs+HwXhfSqR5je1fgsfq
- O7yIylqdnZE/Pznn78pxjFePZTxHTba6Rgug+is8mHuxAPr7FiWS9KeN7u6WOdKugiWgpIX3Khq
- D85aSIQY45j7l6jAFKfqCIz4nlRzg8DJ0FCd3HAsFD/egQJ8LZXxSq81BuNQ5zlBiZtbQW6mXcs
- 3SpBH2idFuaowqRwH+DeJdkJ7sy7vXULZkk3NtAGoiMCJ4jfp4uWDGJgQIp6AxMNGa0tthaSiGk
- KLvZamoS49wfnLNE7NhnCvC4oP91tQIDY2Gs5YagfDuXU+4rNSrrsjlFLlEljPWQr8wGR3QFLbD
- 9HOmp8h5QR7RT/Jw+sojGhYQS+XutvaEb37vMR5DcFG37oWwnw6MvFct91FuXqR+h6Y0z1HtTOg
- kQdXD3TjKLufbzK8HfzJXP5B3JmX0eXPNwGsalfl0mG8pkT5wN68cMdH3zE4VQaE9E41C6GlDXE
- fyqObrZ9IZJzoBgLlERWXKu5UR1GMUkRKo4M6w3V01cC1Qeliayjv6/lxBc0NxfYcIKP5z4uPCw
- NDNxYfnxwvkxXL2L1nH/X8KL8R8mvvlwuo7qKDF3rxZ62Ks8iKYxSFcCpVVVkuaV3HtQOmerP7Z
- 9kBaUdaARoa4s5xUt7GN8/LGONDTw4vEttbPc5t0oJpQaGE8OjTUqf/sVJKoq9wEPpje7hamLzV
- W7rHmwRw==
-X-Received: by 2002:a05:6830:2709:b0:862:b748:25c2 with SMTP id
- 46e09a7af769-863159a6f90mr42751600a34.23.1796269754605; 
- Wed, 02 Dec 2026 19:49:14 -0800 (PST)
-Received: from wireless-10-146-113-33.public.utexas.edu
- (nat-128-62-39-19.public.utexas.edu. [128.62.39.19])
+ bh=yKZj0mt95IVUKrRGG27l0B0jIL2i9WBOgEKuDjSkGGQ=;
+ b=f0Clv0REYwB06+pJ399wSqKh78J9FUdJAldcKX6+scXzx9qIlTwjNLcxaAI2/c9V+q
+ wh3E0DqChYvTI3TwkAaPUeYhHNpUOo1SRDvl++mh8GWHvsTWe7NQ8LG3eKq+YOyMc4Xk
+ CjE9uXyhfP0r5ZobWHzq//JntpdOXXKHLpFKTP8HZEjV7asqCXnoexJHK8W8XnZFA9WP
+ 1taoO5qyuygI9e3Io6gJVb7U12X2XlMJtM2IoDxG/SeqIzRYPfoFGJslOWufTc1gpVcc
+ 3L8WhaLaPYQJ2BEGBymV89OOtHHo632NpPiLwGrSSGA6vTeygxJsU3SMkWaV6gNa2V5P
+ Gteg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErF8GhylpJbIBSzLOELNzO2xvlbf0l1lf6AE2xRW916wvmNFKVQW9siQqJF4vIwMmsx0WxcgjtT5qmfW@nongnu.org
+X-Gm-Message-State: APuU4Z/MZ19hHfobp8Bpm8+Z3cFa9zKJSRFa+dAryPTdIIQ6Si2c3Hfm
+ ZEbspt2YTeYnKf2tVUUaZO6/Mxb95Lu7OjWRD5iCtk2vT8gYm4DsGTtZ
+X-Gm-Gg: AZFdTZedVdb1cW9AiKiheOkAtLXr1goQTLEIr1NE5WMrm615Xxay8W4q85ckLFP35Ad
+ sjLocO7akfz43dpbXahch5h9pmMqgRWZQK9VGxxQhbsJZfcpeEmzKTxl4WJp/x4gIIL8VloONNt
+ cpCxa28c40sSeyCD3Bui0SNjY1VgaTD1lS1CaLWT46GNWyk22emw0wQ/dWVZ63+qy+hjFOCYdrw
+ EbWAN9UnmuWoqDdL4Vy3LeBSdHtyi4bMjyRESTXQhWN5Rg50d/55KJO6BDYNpTw6+GpEhxBiu4e
+ Ky9UZ4/5JzbPGKexv4ey5PwiqdjSAZ2jjvvpKqrm3KFnbPZbODRFceFF1RGga9BcPrgvZnALM2Z
+ Ei4cy2eW08FsoJ996I0BuvCi3xSgDDME9WCoe9t9tnCV15guMY69xzYXdywxAQhlpy3rsRefk4x
+ 34ZVNQwl59XoheqdFcRpksaj0+bKrICDIh63tRXSMl0XUTv3qrR+7tI8NtWZ/3IWE2/z6SwxuNW
+ mk3bkE38YtVF9Mqns12aaEDv8hqoBi8h7DSE+8daJ1iNqLDCIvzDaaSON9iClfiNDJA1j5ZYnZN
+ SCvB87clz1A/6JmzmUFzJj3FCSVXoYuN+8YVrhWbytHxOiOkliwGZn/wBxnsAWDCzyStvYRQiwL
+ p5rHVLqw=
+X-Received: by 2002:a05:6a00:94c5:b0:89e:b291:89c1 with SMTP id
+ d2e1a72fcca58-8c87d519a93mr41842729b3a.53.1796271252063; 
+ Wed, 02 Dec 2026 20:14:12 -0800 (PST)
+Received: from chais-ryzen-thinkpad..
+ ([2402:e280:3e29:628:70c7:ab63:5fe6:92a3])
  by smtp.gmail.com with ESMTPSA id
- 46e09a7af769-8639242b7eesm15135685a34.24.2026.12.02.19.49.14
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Wed, 02 Dec 2026 19:49:14 -0800 (PST)
-From: Gordon Lee <gordonworldlee@utexas.edu>
-To: qemu-devel@nongnu.org
-Cc: kraxel@redhat.com, marcandre.lureau@redhat.com,
- Gordon Lee <gordonworldlee@utexas.edu>
-Subject: [PATCH] audio/wav: flush output stream after each write
-Date: Wed,  2 Dec 2026 21:49:11 -0600
-Message-ID: <20261203034911.64402-1-gordonworldlee@utexas.edu>
-X-Mailer: git-send-email 2.47.1
+ d2e1a72fcca58-8c87420be40sm22655110b3a.57.2026.12.02.20.14.10
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 02 Dec 2026 20:14:11 -0800 (PST)
+From: Chaitanya Dhere <dherechaitanya@gmail.com>
+To: dherechaitanya@gmail.com,
+	qemu-devel@nongnu.org
+Subject: [PATCH] hw/misc/i2c-echo: Fix quick smbus transfer
+Date: Thu,  3 Dec 2026 09:44:08 +0530
+Message-Id: <20261202-fix-i2c-echo-bug-v1-1-4be3a00610a1@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+X-Change-ID: 20261202-fix-i2c-echo-bug-497b05a82bce
+X-Mailer: b4 0.15.2
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::331;
- envelope-from=gordonworldlee@utexas.edu; helo=mail-ot1-x331.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::42d;
+ envelope-from=dherechaitanya@gmail.com; helo=mail-pf1-x42d.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
@@ -101,50 +102,76 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-23.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The wav audio backend opens its output with fopen() and writes data using
-fwrite(), never flushing the stream until the file is closed. When the
-guest stops playing audio, trailing samples remain trapped in the stdio
-buffer indefinitely.
+Avoid initiating a echo transfer when I2C_FINISH
+is received with zero payload bytes. This is
+observed during an quick transfer leading to a
+interrupt mismatch.
 
-Call fflush() after each non-empty fwrite() in wav_write_out() so audio
-data reaches pipe readers promptly.
+Fix the i2c-echo code to handle both the cases
+when payload is zero and otherwise. Add a check
+in functional test to validate the change.
 
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/4780
-Signed-off-by: Gordon Lee <gordonworldlee@utexas.edu>
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4457
+
+Signed-off-by: Chaitanya Dhere <dherechaitanya@gmail.com>
 ---
- audio/wavaudio.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ hw/misc/i2c-echo.c                                    | 10 +++++++---
+ tests/functional/arm/test_aspeed_ast2600_buildroot.py |  6 ++++++
+ 2 files changed, 13 insertions(+), 3 deletions(-)
 
-diff --git a/audio/wavaudio.c b/audio/wavaudio.c
-index d247dd3ffe..4e0cf1d4e8 100644
---- a/audio/wavaudio.c
-+++ b/audio/wavaudio.c
-@@ -50,9 +50,13 @@ static size_t wav_write_out(HWVoiceOut *hw, void *buf, size_t len)
-     int64_t bytes = audio_rate_get_bytes(&wav->rate, &hw->info, len);
-     assert(bytes % hw->info.bytes_per_frame == 0);
+diff --git a/hw/misc/i2c-echo.c b/hw/misc/i2c-echo.c
+index 54d07db6fa..936a4cc05b 100644
+--- a/hw/misc/i2c-echo.c
++++ b/hw/misc/i2c-echo.c
+@@ -90,9 +90,13 @@ static int i2c_echo_event(I2CSlave *s, enum i2c_event event)
+         break;
  
--    if (bytes && fwrite(buf, bytes, 1, wav->f) != 1) {
--        error_report("wav: fwrite of %" PRId64 " bytes failed: %s",
--                     bytes, strerror(errno));
-+    if (bytes) {
-+        if (fwrite(buf, bytes, 1, wav->f) != 1) {
-+            error_report("wav: fwrite of %" PRId64 " bytes failed: %s",
-+                         bytes, strerror(errno));
-+        } else if (fflush(wav->f) == EOF) {
-+            error_report("wav: fflush failed: %s", strerror(errno));
+     case I2C_FINISH:
+-        state->pos = 0;
+-        state->state = I2C_ECHO_STATE_START_SEND;
+-        i2c_bus_master(state->bus, state->bh);
++        if (state->pos == 0) {
++            state->state = I2C_ECHO_STATE_IDLE;
++        } else {
++            state->pos = 0;
++            state->state = I2C_ECHO_STATE_START_SEND;
++            i2c_bus_master(state->bus, state->bh);
 +        }
-     }
  
-     wav->total_samples += bytes / hw->info.bytes_per_frame;
--- 
-2.47.1
+         trace_i2c_echo_event(DEVICE(s)->canonical_path, "I2C_FINISH");
+         break;
+diff --git a/tests/functional/arm/test_aspeed_ast2600_buildroot.py b/tests/functional/arm/test_aspeed_ast2600_buildroot.py
+index cc5ab9796a..5d7ff56738 100755
+--- a/tests/functional/arm/test_aspeed_ast2600_buildroot.py
++++ b/tests/functional/arm/test_aspeed_ast2600_buildroot.py
+@@ -51,6 +51,12 @@ def test_arm_ast2600_evb_buildroot(self):
+         year = time.strftime("%Y")
+         exec_command_and_wait_for_pattern(self, 'hwclock -f /dev/rtc1', year)
+ 
++        exec_command_and_wait_for_pattern(self,
++            "i2cdetect -y 3 0x42 0x42 | grep -q '42' && "
++            "printf 'I2C_ECHO_QUICK_%s\\n' OK",
++            "I2C_ECHO_QUICK_OK",
++            "irq handled != irq")
++
+         exec_command_and_wait_for_pattern(self,
+              'echo slave-24c02 0x1064 > /sys/bus/i2c/devices/i2c-3/new_device',
+              'i2c i2c-3: new_device: Instantiated device slave-24c02 at 0x64')
+
+---
+base-commit: 3c061218fcf37a98c944ecb88cff56f94f5c0a43
+change-id: 20261202-fix-i2c-echo-bug-497b05a82bce
+
+Best regards,
+--  
+Chaitanya Dhere <dherechaitanya@gmail.com>
 
 
