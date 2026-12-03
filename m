@@ -1,99 +1,79 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EEF4606A322
-	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 21:39:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B78C606A32C
+	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 21:44:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=JtapC4fg
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Mghy5DLt
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZEVM-0006qp-TS; Thu, 03 Dec 2026 16:38:17 -0500
+	id 1xZEbJ-00009T-7q; Thu, 03 Dec 2026 16:44:25 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xZEVJ-0006qQ-90
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 16:38:13 -0500
-Received: from mail-wr1-x42f.google.com ([2a00:1450:4864:20::42f])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xZEVG-0004KU-6S
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 16:38:12 -0500
-Received: by mail-wr1-x42f.google.com with SMTP id
- ffacd0b85a97d-48e47347279so209190f8f.1
- for <qemu-devel@nongnu.org>; Thu, 03 Dec 2026 13:38:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796333888; x=1796938688; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :user-agent:references:in-reply-to:subject:cc:to:from:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=3A7wJarK8y3iUmn4z8Ji7Lt8Srqjk2/Y2IlCETPHrTk=;
- b=JtapC4fgAF593bddZ+45rsKkJduXwo2aVYTVEHkvVdAaIksG5dc3dxcPg25vpSsXs1
- XBYRNE7ghok9cOx3lIBDdVIQSU8PP+JxBjpZToK/r3JVmpbEDToVPhs9ILL5u6P40OAh
- 7oxMiecmrKSdo/hiC29MfDNnQGVPg4h/FcWRZm7+Vm3mfNM3FniQNaYcQGi7a0soB1kr
- 13+O1VWpG9pMsc4E07l353KU4Cm2p0jsqXbIzhredCo5lqCwYtBLk0hE468vj4Ywy7ss
- vx0UgtOPun1q54DcHAsj+lDGyJvBs/8FFHL159EwKTtG6jTa5faGz/+7TH4UGteJvomy
- cgQA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796333888; x=1796938688;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :user-agent:references:in-reply-to:subject:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=3A7wJarK8y3iUmn4z8Ji7Lt8Srqjk2/Y2IlCETPHrTk=;
- b=m8KzFbTu/oey5D7YRumkwKOnAbbCny8lXoE4q8j3fLZyoTV+VelAkCiovEW3OR4bHX
- dkOFTKvuiD33VUvu+KH/ZTLH0Z7MmZR741mgRbN8FPoChEkf2dfHME18XzdCQAFz414E
- YCcZAl2Qycs0uqvCV/E8U9VqcruBxbUAvy8s9Vq2YFwyglXQBcPNO+ClHuN7dRI/hjLm
- 4sDNSeu4e4jI0bjj1HZMLDwvEp3+0UNiOFYvCKN5Rj78HXw6afx+28fMBIALjRFCw4aO
- fvQmQWqCO8//XiuPWoW22RFTCt0aa8IEKlcVHYMFS+LK7POu7Rjj0fTm7Qm2JgIwclUS
- Au9A==
-X-Gm-Message-State: APuU4Z8aArUZ2O4BB8rb5zy+Pgxm9jfDPb+NzJeEqKm0ARCjDVwZea+/
- 7mkwRiNoqNgbtm6vDpUbpiVThE/0Zi+ALvb2LKAmbWvitqsSjMwlYR/R34cmrWssRi4=
-X-Gm-Gg: AZFdTZed5bYU3KzBBI4+SNDLBJVBjf9q5XXOyWDBRPd14WXaJ0IiE88yE89GJjX38vQ
- GrSibT43Z+X8FWvWByt8g5MxaXWgVZ30qKgejroJtWt2VD4tsiyfJllKtQ/Gy2JMAVdiEESr8/5
- /ClH83p/CI2RSNh0GgWlSOJvygD0SkXf9rqg2VSMaIngxVv+VPxhwkPNQWXq+ROhVNF9qIzcdw7
- YanyJPkkd3fc3UKatCwyC8Lm4tpp2API8F5DHQ0kssyVuKkLGTPt00QjYcV3lAu2RZcLQMT9837
- x+ZanlQipB7qXQ3JcM1SFh/GGnMkMiqGjuVZ5GCz4vf3aLUJ4uzP+R54ByESKV5V8J6z/FDsRgU
- xSRLjl78HFpprTvmpg3mlutKl8zicUrRr3NQXjb8mnYZJmZWKfdb8Wcl76kR3kmMxk9j+6kHCwr
- bK4GGSP/FK4uEWGzmrfWZjt0Bzepp1Evh8r/twBsRS+zctKWaZWwTVsf7a6ePhd7xXVq684Yf7q
- YxVGXW6udSshJEQnd2lU/3x+T7XbCpE57RDiMA+mcAzviRVScfPLUX+irhWqSUnHhgVn7eRofHa
- VKQ/AXzB1o++2/gK7Tl+/AjTaA8w2A==
-X-Received: by 2002:a05:6000:1a8f:b0:4aa:842f:5f78 with SMTP id
- ffacd0b85a97d-4d1ea4b3a15mr258372f8f.46.1796333887619; 
- Thu, 03 Dec 2026 13:38:07 -0800 (PST)
-Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d172e41e27sm1325641f8f.21.2026.12.03.13.38.05
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 13:38:05 -0800 (PST)
-Received: from draig (localhost [IPv6:::1])
- by draig.lan (Postfix) with ESMTP id 4907C5F8DE;
- Thu, 03 Dec 2026 21:38:04 +0000 (GMT)
-From: =?utf-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
-To: Xudong Zhang <boxzxd@gmail.com>
-Cc: qemu-devel@nongnu.org,  qemu-arm@nongnu.org,  Peter Maydell
- <peter.maydell@linaro.org>,  Richard Henderson
- <richard.henderson@linaro.org>
-Subject: Re: [PATCH] accel/tcg, target/arm: Close softmmu MTTCG cross-PE
- CMODX stale-TB races
-In-Reply-To: <20261203174513.167750-1-boxzxd@gmail.com> (Xudong Zhang's
- message of "Fri, 4 Dec 2026 01:45:13 +0800")
-References: <20261203174513.167750-1-boxzxd@gmail.com>
-User-Agent: mu4e 1.14.5-pre2; emacs 30.1
-Date: Thu, 03 Dec 2026 21:38:04 +0000
-Message-ID: <87se0eyrib.fsf@draig.linaro.org>
+ (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xZEbH-00008s-N9
+ for qemu-devel@nongnu.org; Thu, 03 Dec 2026 16:44:23 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xZEbF-0004dx-IK
+ for qemu-devel@nongnu.org; Thu, 03 Dec 2026 16:44:23 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1796334261;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=uzRNpRXlSNDUPsekfwo/8RRj2/bZKpzc/FoVUuNa9As=;
+ b=Mghy5DLt14RRvwer31b/V0zhlZ3W4qrwYxKaLFUdzi8BLlzG+wfhlD0krZjp3a/pxYfbev
+ mobtbHofFVHSqdUblMX9ntlxyOXBe7ipAG7yONsxmaCEYYC1fQAiv8Gmoseda4PIJg8QtF
+ xZ0r4B7euljfBImAwbY794cTTy3AFVk=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-586-iE1999UPPpW8pwFexrLWrg-1; Thu,
+ 3 Dec 2026 21:44:15 +0000
+X-MC-Unique: iE1999UPPpW8pwFexrLWrg-1
+X-Mimecast-MFC-AGG-ID: iE1999UPPpW8pwFexrLWrg_1796334254
+Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id C239A18B50D6; Thu,  3 Dec 2026 21:44:13 +0000 (UTC)
+Received: from redhat.com (headnet04.pony-001.prod.iad2.dc.redhat.com
+ [10.2.32.116])
+ by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 38D3D1955F7D; Thu,  3 Dec 2026 21:44:11 +0000 (UTC)
+Date: Thu, 3 Dec 2026 15:44:08 -0600
+From: Eric Blake <eblake@redhat.com>
+To: Daniel =?utf-8?B?UC4gQmVycmFuZ8Op?= <berrange@redhat.com>
+Cc: qemu-devel@nongnu.org, Markus Armbruster <armbru@redhat.com>, 
+ "Dr. David Alan Gilbert" <dave@treblig.org>,
+ =?utf-8?Q?Marc-Andr=C3=A9?= Lureau <marcandre.lureau@redhat.com>, 
+ Paolo Bonzini <pbonzini@redhat.com>, Peter Maydell <peter.maydell@linaro.org>, 
+ Richard Henderson <richard.henderson@linaro.org>
+Subject: Re: [PATCH 3/6] util: introduce a configurable message format template
+Message-ID: <axHWdEu4fnbvJqsu@redhat.com>
+References: <20261203172543.676434-1-berrange@redhat.com>
+ <20261203172543.676434-4-berrange@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2a00:1450:4864:20::42f;
- envelope-from=alex.bennee@linaro.org; helo=mail-wr1-x42f.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261203172543.676434-4-berrange@redhat.com>
+User-Agent: NeoMutt/20260616
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=eblake@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -29
+X-Spam_score: -3.0
+X-Spam_bar: ---
+X-Spam_report: (-3.0 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.24,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -105,61 +85,308 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Xudong Zhang <boxzxd@gmail.com> writes:
+On Thu, Dec 03, 2026 at 05:25:40PM +0000, Daniel P. Berrangé wrote:
+> Currently error messages, generic log messages and chardev logs
+> can all have a timestamp prepended, by using the '-msg' argument's
+> 'timestamp' flag.
+> 
+> There are various extra bits of information that are interesting
+> to emit in various scenarios. Rather than adding many more flags
+> to '-msg' and hardcoding the order they are emitted in, this
+> introcuces a configuraable message format template.
 
-> Close the softmmu MTTCG cross-PE concurrent modification and execution of
-> instructions (CMODX) races required by the Arm Architecture Reference Man=
-ual for
-> A-profile architecture (Arm DDI 0487, =C2=A7B2.2.5 "Concurrent modificati=
-on and
-> execution of instructions" and =C2=A7B2.4.4 (Issue M.d =C2=A7B2.7.4) "Syn=
-chronization and coherency issues
-> between data and instruction accesses") across three coupled mechanisms w=
-ithout
-> altering guest-visible `CTR_EL0.DIC` live-migration ABI or introducing gl=
-obal
-> stop-the-world `tb_flush()` calls:
-> 1. Defer `TLB_NOTDIRTY` clearing and re-invalidate TBs after RAM stores c=
-ommit
->    in `accel/tcg/cputlb.c` (normal `do_st_*` and atomic RMW helpers), whi=
-le
->    synchronizing `physical_memory_is_clean()` checks under `tlb.c.lock` in
->    `tlb_set_page_full()` and `tlb_set_dirty()`.
-> 2. Protect newly translated code pages in `accel/tcg/tb-maint.c`
->    (`tb_lock_page0()` / `tb_lock_page1()`) **before** `setjmp_gen_code()`
->    reads guest instruction bytes, closing the fast-path-store vs. first-TB
->    translation race.
-> 3. Extend `ic_ivau_write()` in `target/arm/helper.c` to softmmu under MTT=
-CG
->    for AArch64 `IC_IVAU` and AArch32 `ICIMVAU`, closing both pre-protect
->    in-flight fast-path stores and direct-RAM `probe_access*()` writes (su=
-ch as
->    SVE `ST1W`, `DC ZVA`, and MOPS) when followed by architectural `IC IVA=
-U` /
->    `ICIMVAU`.
->
-> Reproducer: https://gist.github.com/canxin121/34f26564c3667e2b250becdd0b5=
-a331f
-> Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5099
-> Signed-off-by: Xudong Zhang <boxzxd@gmail.com>
+introduces, configurable
+
+> 
+> A format string template is a concatenation of the following
+> components
+> 
+>   * literal string:
+> 
+>       text
+> 
+>     In the literal text, a '\' must be used to escape any '{',
+>     '}' or '\' characters.
+> 
+>   * a variable substition:
+> 
+>       {variablename}
+> 
+>     where variable name is one of:
+> 
+>      - 'timestamp': the ISO 8601 formatted current time
+>      - 'progname': the current program name
+>      - 'thread': the current thread name
+>      - 'tid': the thread ID
+>      - 'pid': the process ID
+>      - 'location': the current input location
+
+Missing mention of 'guestname', 'level', and 'levelalt' from the
+implementation [1]. Maybe it is sufficient to have the commit message
+point to the .h file and maybe just summarize things with a subset,
+rather than trying to duplicate the list in two places then ending up
+inconsistent.
+
+> 
+>   * an conditional expression
+
+s/an /a /
+
+> 
+>       {?{variablename}formatstring}
+>       {!{variablename}formatstring}
+> 
+>     which evaluates whether the variable is non-empty or empty
+>     respectively, and processes the nested format string.
+> 
+> As example:
+> 
+>   "Demo {pid}{?{progname} (in program '}{progname}{?{progname}')}"
+> 
+> Given a 'pid' value of '123' will print the following
+> if progname is empty:
+> 
+>    "Demo 123"
+> 
+> or, if the program name is the strnig 'qemu', will print:
+
+string
+
+> 
+>    "Demo text (in program 'qemu')"
+
+s/text/123/ to match the earlier explanation.
+
+> 
+> Signed-off-by: Daniel P. Berrangé <berrange@redhat.com>
 > ---
->  accel/tcg/cputlb.c   | 156 ++++++++++++++++++++++++++++++++++---------
->  accel/tcg/tb-maint.c |  31 +++++++--
->  target/arm/helper.c  |  68 ++++++++++++++-----
->  3 files changed, 204 insertions(+), 51 deletions(-)
+> +++ b/include/qemu/message-format.h
+> @@ -0,0 +1,97 @@
+...
+> + * In either the literal text, or the prefix and suffix
+> + * of a conditional placeholder, '\' can be used to
+> + * escape the special meaning of '{', '}' and '\'.
+> + *
+> + * As example:
+> + *
+> + *   "Demo {pid}{? (in program '{progname}')}"
+> + *
+> + * Given a 'pid' value of '123' will print
+> + *
+> + *    "Demo 123"
+> + *
+> + * or, if the program name is available, will print:
+> + *
+> + *    "Demo text (in program 'qemu')"
 
-NACK - this is an AI generated slop patch and isn't a carefully
-considered approach to the locking around TB code generation.
+s/text/123/
 
---=20
-Alex Benn=C3=A9e
-Virtualisation Tech Lead @ Linaro
+> + *
+> + * Currently defined placeholders are:
+> + *
+> + *  - 'timestamp': the ISO 8601 formatted current time
+> + *  - 'progname': the current program name
+> + *  - 'thread': the current thread name
+> + *  - 'tid': the thread ID
+> + *  - 'pid': the process ID
+> + *  - 'location': the current input location
+> + *  - 'guestname': the current guest name
+> + *  - 'level': the message level (debug, info, warning, error)
+> + *  - 'levelalt': as 'level' but no string printed for 'error'
+> + *                or 'debug'
+
+[1] see comment above about commit message.
+
+> + *
+> + * Returns: a new message format, or NULL on error
+> + */
+> +QMessageFormat *qmessage_format_new_from_string(const char *formatstr,
+> +                                                Error **errp);
+...
+
+> +++ b/tests/unit/test-util-message-format.c
+> @@ -0,0 +1,226 @@
+> +/* SPDX-License-Identifier: GPL-2.0-or-later */
+> +
+> +#include "qemu/osdep.h"
+> +#include "qemu/message-format.h"
+> +#include "qemu/location.h"
+> +#include "qemu/error-report.h"
+> +
+> +
+> +/*
+> + * functions we "mock" override to give predictable
+> + * output for testing
+> + */
+> +GDateTime *g_date_time_new_now_utc(void)
+> +{
+> +    return g_date_time_new_from_unix_utc(872835240);
+
+Anything special about that date in 1997? :)
+
+> +static void test_util_message_format_escapes(void)
+> +{
+> +    g_autoptr(GString) str = g_string_new(NULL);
+> +    g_autoptr(QMessageFormat) format =
+> +        qmessage_format_new_from_string(
+> +            "Test: {progname}{?{progname}\\\\\\}\\\\}!", &error_abort);
+
+Leaning toothpicks! But literal \ in error strings is rare enough that
+I don't mind this choice of escape.
+
+> +
+> +static void test_util_message_format_everything(void)
+> +{
+> +    g_autoptr(GString) str = g_string_new(NULL);
+> +    g_autoptr(QMessageFormat) format =
+> +        qmessage_format_new_from_string(
+> +            "{timestamp}: [{level}] {progname}:"
+> +            "{location}({pid}:[{thread}:{tid}]): {guestname}: OK",
+> +            &error_abort);
+
+Misses {levelalt}. But I'm liking the flexibility.
+
+test_util_message_format_bad() covers incomplete strings, like
+"{timestamp" (no terminating "}"); but should it also cover the case of
+an unrecognized variable, such as "{bogus}"?
+
+> +++ b/util/message-format.c
+> @@ -0,0 +1,449 @@
+
+> +
+> +static char *qmessage_format_unescape_text(const char *text,
+> +                                           size_t textlen)
+> +{
+> +    size_t i, n;
+> +    bool escape = false;
+> +    char *rawtext = g_new0(char, textlen + 1);
+> +    for (i = 0, n = 0; i < textlen; i++) {
+> +        if (escape || text[i] != '\\') {
+> +            rawtext[n++] = text[i];
+> +            escape = false;
+> +        } else {
+> +            escape = true;
+> +        }
+> +    }
+
+Technically, this means \ escapes any character, not just \,{,} as
+documented. If we want to add other escape sequences later (unlikely?)
+then being noisy on unknown escape sequences now would make later
+additions less likely to change behavior if they are accidentally
+used; but costs more validation effort.  I'm inclined to leave it the
+way you have it.
+
+> +static const char *
+> +qmessage_format_end_of_literal(const char *formatstr,
+> +                               const char *tmp,
+> +                               char terminator,
+> +                               Error **errp)
+> +{
+> +    bool escape = false;
+> +    while (1) {
+> +        if (escape) {
+> +            if (*tmp == '\0') {
+> +                error_setg(errp,
+> +                           "Unterminated escape at and of format string '%s'",
+
+s/and/end/
+
+> +                           formatstr);
+> +                return NULL;
+> +            } else if (*tmp != '\\' && *tmp != '{' && *tmp != '}') {
+> +                error_setg(errp,
+> +                           "Unrecognised escape char '\\%c' in string '%s'",
+> +                           *tmp, formatstr);
+> +                return NULL;
+> +            }
+> +            escape = false;
+
+While here, you are checking for known escapes.
+
+> +        } else {
+> +            switch (*tmp) {
+> +            case '\\':
+> +                escape = true;
+> +                break;
+> +            case '{':
+> +            case '}':
+> +            case '\0':
+> +                return tmp;
+> +            }
+> +        }
+> +        tmp++;
+> +    }
+> +    g_assert_not_reached();
+> +}
+> +
+> +
+> +static QMessageFormat *
+> +qmessage_format_new_internal(const char *formatstr,
+> +                             const char **tmpptr,
+> +                             char terminator,
+> +                             Error **errp)
+> +{
+> +    g_autoptr(QMessageFormat) format = g_new0(QMessageFormat, 1);
+> +    const char *tmp = *tmpptr;
+> +
+> +    /*
+> +     * We're parsing 'formatstr' which can be a concatenation
+> +     * of any of the following
+> +     *
+> +     * a. literal text:
+> +     *
+> +     *  text
+> +     *
+> +     * b. variable subsitution
+
+substitution
+
+> +     *
+> +     *  {variable}
+> +     *
+> +     * c. expression with literal text
+> +     *
+> +     *  {?{variable}formatstr}
+> +     *  {!{variable}formatstr}
+> +     *
+> +     * Literal 'text' can use '\' to escape '{', '}' or '\'
+> +     */
+> +
+> +void qmessage_format_emit(QMessageFormat *format,
+> +                          QMessageLevel level,
+> +                          QMessageWriteFunc writefn,
+> +                          void *opaque)
+> +{
+> +    size_t i;
+> +
+> +#define WRITE(str) \
+> +    writefn(opaque, str, strlen(str))
+
+Looks funny to define this...
+
+> +
+> +    for (i = 0; i < format->nfields; i++) {
+> +        QMessageFormatField *field = &(format->fields[i]);
+> +        bool empty = false;
+> +
+> +        switch (field->type) {
+> +        case QMESSAGE_FORMAT_TYPE_LITERAL:
+> +            writefn(opaque, field->data.literal,
+> +                    strlen(field->data.literal));
+
+...and then not use it as WRITE(field->data.literal);
+
+-- 
+Eric Blake, Principal Software Engineer
+Red Hat, Inc.
+Virtualization:  qemu.org | libguestfs.org
+
 
