@@ -1,98 +1,70 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 666E0606A334
-	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 12:21:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9417606A33A
+	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 12:21:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=OE0i/ebh
+	dkim=pass (1024-bit key, unprotected) header.d=ovhcloud.com header.i=@ovhcloud.com header.a=rsa-sha256 header.s=mailout header.b=BjXjerxZ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZ4mB-0003dy-05; Thu, 03 Dec 2026 06:14:59 -0500
+	id 1xZ5ob-0008Fy-8C; Thu, 03 Dec 2026 07:21:33 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xZ4jg-00049O-DM
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 06:12:30 -0500
-Received: from mail-wr1-x433.google.com ([2a00:1450:4864:20::433])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xZ4jW-000166-53
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 06:12:23 -0500
-Received: by mail-wr1-x433.google.com with SMTP id
- ffacd0b85a97d-4a5024b3c28so474208f8f.0
- for <qemu-devel@nongnu.org>; Thu, 03 Dec 2026 03:12:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796296332; x=1796901132; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=VICiNhSUdnrpNdX/8pfuUVp41GeP4L7Pe+6rY814i8A=;
- b=OE0i/ebhCIVlvI8Yo2j5N0BNCMT1+LwsV4pIH5LjmAHY1YA9fjZhDHbt/j4lafdsDp
- nhs7WVQhwjHlRbQsh4Ak5+Gv0ua5GmBb6mFlnjcK6pETwJ9Vr5Qtzl6WS56xsHYHLGQX
- w3E18oZE9SeAhP/eV94nY82s5ZIWf0mWKxjld8a5jv9C8CqZNxDqzRzuCaTYzj4QjEOP
- Gl3yXnQAKaMk8iNxlPV7HW/W83nv+q4tIX9eLO/Lhu/NeqNE+G+TQd7KmO4dRZXY6wwo
- 2N8PaJqoGXD+Ng0UVTxldldxx/klGMTAGakJuj/6XAqQdwoJYvckminSzfbl1q1gWl9K
- 8kQA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796296332; x=1796901132;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=VICiNhSUdnrpNdX/8pfuUVp41GeP4L7Pe+6rY814i8A=;
- b=c0wJDdRL2tbf07n+A3qUxX86IJPt9Lp+zIk1BXpniUpa4E/Q/v4E7iqCjLdMYutdkv
- 5YmFbohGIjV4AT9T3s3Ht4OxObkttBRYtw2OFhTkQf0T35LRWPro3neq27VYsgPOxdxx
- vOUVyiujBcDXZ/U+acPVcyolNUdKdWY1oTtBp5znJWV3GyFdz8g+Y09qwQBPHPP6r4rQ
- lxaw2xfu4mCe4T3eEmmnaTrl/a4XGkvsi+aOcvPgu8pTEl0Nps6bg2ahRqKU/QeA7wlJ
- j2+H0Jo9lBsk323CmT0lClKVGzXj38EocgWqaBV9W1bXntxX7EvrB7t+nW7GOnFeJkNP
- hmww==
-X-Forwarded-Encrypted: i=1;
- AL+hErF7bsmyPrJT9Kab7zxQx5k/VyT4V6A4JwmITpw5Jo96tHrlQyROvwmsZFHzISOGglSmzIcIB2sG3p3y@nongnu.org
-X-Gm-Message-State: APuU4Z/IT2G/jJ3SLwOTFOczxQ7RWuL2vYPWwbfMFBVhAtfe/R1KDMon
- Uf5vlltPJ/BNZJn1FwnVFhxdgaT1TZa9rvhK1aYD1pKK2zEN+Qr49iLZjwf24IDeglmSwwg1e1j
- oMwog
-X-Gm-Gg: AZFdTZf+7/qU0iW/yX9Mq6qBj5XCAHskg8TSIncYZ+C9BCUYd6/rnhQIT+ON33gY4N7
- cQUcP0GvVK+hDMFVfJ9GaqOn22BiMe8WqK8C7bsriqXb3CSPHp7yEogyY8DcNF9jM5izAQKaibS
- eERWNdIqxxezs9LvBSgTaGDdurdZsonmi9V/zYuL1jpwkkql4KKfZP14If2647jwNZ09rRf+0iC
- qJROg5h2eznxczxxJplQdzls42FeA6owSkYkFQNDX2QqfcqhKv95aOuXFwN+mjRfoYeQuuOpUhF
- c1aG/rKrHNFnOTu32fAxdMbWl8kCvlsIpPbGK1QWpowu6Xel6M9tQs9Tzzx+no6wufQXgy8rmmf
- G9I7v/bpraQpuwQqR4BKySAqEQGr/v8AvdtQ3vwKlCDeUVwkBWOWpZoz/OFWNbwkV2X3jhDFxQ8
- zf2cdO115RDAdANKZfG66QWylVRnH3xUyYiddgxolqdGvJPxktHYxsTP+K3GdTTAQ1VHHcAiVpe
- p5W4Y3cDr4I9eJ644KJ83cOHMq8cAaUrT4f74O7/HRDnFBs4iFHxEyrIP8Za/D4PUkPMHlnvBND
- K0hun3P2CkW8UrgfM8ZrODiefAPNuat0xIEKMnvONe/jFi5Ml4FzVz2swR63fTSFKzwLYDU+rvL
- 8RnfkkSyUR6N/DmRSVGYFpJimlUMFV2l8lg==
-X-Received: by 2002:a05:6000:4606:b0:4ce:4963:cbdd with SMTP id
- ffacd0b85a97d-4cf4413ff91mr3358874f8f.5.1796296331903; 
- Thu, 03 Dec 2026 03:12:11 -0800 (PST)
-Received: from lanath.. (wildly.archaic.org.uk. [81.2.115.145])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab69bf630esm85714755f8f.16.2026.12.03.03.12.11
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 03:12:11 -0800 (PST)
-From: Peter Maydell <peter.maydell@linaro.org>
-To: qemu-arm@nongnu.org,
-	qemu-devel@nongnu.org
-Cc: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
-Subject: [PATCH v2 50/77] hw/intc/arm_gicv5: Populate VM cache when VM table
- becomes valid
-Date: Thu,  3 Dec 2026 11:10:51 +0000
-Message-ID: <20261203111118.1380524-51-peter.maydell@linaro.org>
+ (Exim 4.90_1) (envelope-from <guillaume.vincke@ovhcloud.com>)
+ id 1xZ5oY-0008Ap-Id
+ for qemu-devel@nongnu.org; Thu, 03 Dec 2026 07:21:30 -0500
+Received: from 2.mo15.mail-out.ovh.net ([5.135.90.179])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <guillaume.vincke@ovhcloud.com>)
+ id 1xZ5oU-00066u-VQ
+ for qemu-devel@nongnu.org; Thu, 03 Dec 2026 07:21:30 -0500
+Received: from DAGFR11EX3.OVH.local (unknown [10.110.54.78])
+ by mo15.mail-out.ovh.net (Postfix) with ESMTPS id 4jgDHt71bMz3xgC;
+ Thu,  3 Dec 2026 12:21:14 +0000 (UTC)
+Received: from ovhcloud.com (109.190.254.5) by DAGFR11EX3.OVH.local
+ (172.16.2.113) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 3 Dec
+ 2026 13:21:14 +0100
+From: Guillaume Vincke <guillaume.vincke@ovhcloud.com>
+To: <qemu-devel@nongnu.org>
+CC: <qemu-block@nongnu.org>, Eric Blake <eblake@redhat.com>, Vladimir
+ Sementsov-Ogievskiy <vsementsov@yandex-team.ru>, Kevin Wolf
+ <kwolf@redhat.com>, Hanna Reitz <hreitz@redhat.com>, Markus Armbruster
+ <armbru@redhat.com>, Guillaume Vincke <guillaume.vincke@ovhcloud.com>
+Subject: [PATCH v4 2/2] iotests: Add coverage for x-debug-query-nbd-client QMP
+ command
+Date: Thu, 3 Dec 2026 13:20:55 +0100
+Message-ID: <20261203122055.134148-3-guillaume.vincke@ovhcloud.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261203111118.1380524-1-peter.maydell@linaro.org>
-References: <20261203111118.1380524-1-peter.maydell@linaro.org>
+In-Reply-To: <20261203122055.134148-1-guillaume.vincke@ovhcloud.com>
+References: <20261203122055.134148-1-guillaume.vincke@ovhcloud.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::433;
- envelope-from=peter.maydell@linaro.org; helo=mail-wr1-x433.google.com
+Content-Type: text/plain
+X-ClientProxiedBy: CAS2.OVH.local (172.16.1.2) To DAGFR11EX3.OVH.local
+ (172.16.2.113)
+X-OVH-CORPLIMIT-SKIP: true
+x-ovh-tracer-id: 6826049662360830392
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: -100
+X-VR-SPAMCAUSE: dmFkZTEq69cDspz7zuhH0FURZWXz6atqakHey8PophP8M2DiIlvZ4H+96a5ELjwWZUdwBNiQAgv50Rb+1KnwqqQ6dZ3/JsGrQj/F+t0QzcNdfzRm/gmVmdJ10bFSthYwPK/q0HAe+qy7+VlaJynKsTYtDl/jZ16ZYfRItYPkYoRLK3OmXA8KilnRB7jHCx9wLhZUWbVDEi3ZisBJXi1uRRWPLE3x1uZpxNXmLfbvCFuHmmWZ/0R7b66SxiyrQLwV3Kpq8/TkDLr7heyJiNLTsJdZICd92s9PVh0ADl4q4cDi61Nxia051oWO60Q7AxeZew84lDp2BSFIBmMyMZFXS1ZcW927RM9V3Ib/9WMDlq+Vo06fkP/emXxWLRPVv9v3NQXkdOSEWjD/lz9Dyzrm3En2HuzCkN6nJ83UKwFytaoR3BAHAiuDRJlE2+stpSc8CVvMJMMEBZCWxxYEMLKZPMzyUf2IcG52qi3HN9erWWOHyvUlF4W6Fwi38HXQiDMh42Qa/YYk3vE+dpUWYPUZogbFIsT7y3S8FgxhJC64gF3jPMAb7QqoXHgwOVHIBsLhtwmFe/DDTVAyr+DJeJjlZkB73QzM/6F/PUlBS8DJ3bJTF/wv3jMEmKuSPbETUgM1GMBjOCMIXTQl6oNcbIu9kwVCWBhtM+lsQmqx60Ndy8VCluvt0Q
+DKIM-Signature: a=rsa-sha256; bh=a/z/7O19/IIs9+RHeZbLb8m+iLFrM4hJ8R9zGCuRHmA=; 
+ c=relaxed/relaxed; d=ovhcloud.com; h=From; s=mailout;
+ t=1796300475; v=1; 
+ b=BjXjerxZVb71og+MQieoE4cMVyEnqLBHsRB6fsliXuYWch/ISP2hqIRhn8eAfRzvux3stXxk
+ ptO75/o6+Oe1n20impZAr814xlazZa7bMJL0QOJY6c0I0Tdrm56oydpynWpZRukSR30L++/ZXnz
+ L8Eu4zDiKbjs3OxbX4iAfAwI=
+Received-SPF: pass client-ip=5.135.90.179;
+ envelope-from=guillaume.vincke@ovhcloud.com; helo=2.mo15.mail-out.ovh.net
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -103,160 +75,138 @@ List-Post: <mailto:qemu-devel@nongnu.org>
 List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
+Reply-To: guillaume.vincke@ovhcloud.com
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Unlike the IST data structure, the VM table entries are allowed to be
-set up in guest memory with the VALID bit set, so that the VM becomes
-valid when whe VM table is made valid (e.g.  by setting up the L1 VM
-table in IRS_VMT_BASER, or by making an L2 VM table valid through
-IRS_VMAP_L2_VMTR).  So we need to scan through the VM table in memory
-to populate the hash table when these things happen.
+Check that running it on a nonexistent or non-nbd node fails. Also
+check each state reached when the server restarts.
 
-Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
+Running x-qemu-io on a bare node would drain its temporary
+BlockBackend, which blocks until the request completes and hides
+connecting-wait. We force the I/O to go through a device to avoid this
+issue.
+
+Signed-off-by: Guillaume Vincke <guillaume.vincke@ovhcloud.com>
+Reviewed-by: Eric Blake <eblake@redhat.com>
+Tested-by: Eric Blake <eblake@redhat.com>
 ---
- include/hw/intc/arm_gicv5_regs.h |  3 ++
- hw/intc/arm_gicv5.c              | 80 +++++++++++++++++++++++++++++++-
- 2 files changed, 82 insertions(+), 1 deletion(-)
+ tests/qemu-iotests/tests/nbd-client-query     | 78 +++++++++++++++++++
+ tests/qemu-iotests/tests/nbd-client-query.out | 15 ++++
+ 2 files changed, 93 insertions(+)
+ create mode 100755 tests/qemu-iotests/tests/nbd-client-query
+ create mode 100644 tests/qemu-iotests/tests/nbd-client-query.out
 
-diff --git a/include/hw/intc/arm_gicv5_regs.h b/include/hw/intc/arm_gicv5_regs.h
-index a2bd6e4fe17..a08aff61a20 100644
---- a/include/hw/intc/arm_gicv5_regs.h
-+++ b/include/hw/intc/arm_gicv5_regs.h
-@@ -296,12 +296,15 @@ FIELD(L2_VMTE_3, SPI_ID_BITS, 59, 5)
- 
- /* Size of L2 VMTE in 64-bit words */
- #define L2_VMTE_WORDS 4
-+/* ...and in bytes */
-+#define L2_VMTE_BYTES (L2_VMTE_WORDS * sizeof(uint64_t))
- 
- /*
-  * L2 VMTEs are always 32 bytes, and the L2 table is always 4KB,
-  * so the lower 7 bits in a VM ID index the L2 table.
-  */
- #define VMT_L2_IDX_BITS 7
-+#define VMT_L2_TABLE_SIZE 4096
- 
- /*
-  * Format used for gicv5_request_config() return value, which matches
-diff --git a/hw/intc/arm_gicv5.c b/hw/intc/arm_gicv5.c
-index 1120026851a..2eb85d0e504 100644
---- a/hw/intc/arm_gicv5.c
-+++ b/hw/intc/arm_gicv5.c
-@@ -1251,6 +1251,72 @@ static void cache_vmte(GICv5Common *cs, GICv5Domain domain,
-     trace_gicv5_cache_vmte(domain_name[domain], vmid);
- }
- 
-+static void fill_vmt_cache_from_l2_vmt(GICv5Common *cs, GICv5Domain domain,
-+                                       GICv5VMTConfig *cfg, hwaddr l2_addr,
-+                                       hwaddr l2_limit, uint32_t vmid)
-+{
-+    /*
-+     * Scan an L2 VM table in guest memory, and populate our VMT
-+     * cache for each entry that is marked as valid.
-+     */
-+    for (; l2_addr < l2_limit; l2_addr += 32, vmid += 1) {
-+        uint64_t l2_vmte[L2_VMTE_WORDS];
+diff --git a/tests/qemu-iotests/tests/nbd-client-query b/tests/qemu-iotests/tests/nbd-client-query
+new file mode 100755
+index 0000000000..1cc2be7404
+--- /dev/null
++++ b/tests/qemu-iotests/tests/nbd-client-query
+@@ -0,0 +1,78 @@
++#!/usr/bin/env python3
++# group: rw auto quick
++#
++# Test the x-debug-query-nbd-client QMP command
++#
++# Copyright (C) 2026 OVHcloud
++#
++# SPDX-License-Identifier: GPL-2.0-or-later
 +
-+        if (!read_first_vmte_word(cs, cfg, l2_addr, l2_vmte)) {
-+            goto txfail;
-+        }
-+        if (FIELD_EX64(l2_vmte[0], L2_VMTE_0, VALID) == 0) {
-+            continue;
-+        }
-+        if (!read_other_vmte_words(cs, cfg, l2_addr, l2_vmte)) {
-+            goto txfail;
-+        }
-+        cache_vmte(cs, domain, cfg, vmid, l2_vmte, l2_addr);
-+    }
++import time
++import iotests
 +
-+txfail:
-+    /* Reportable with EC=0x0 if sw error reporting implemented */
-+    qemu_log_mask(LOG_GUEST_ERROR, "L2 VMTE read failed for VMID 0x%x at "
-+                  "physical address 0x" HWADDR_FMT_plx "\n", vmid, l2_addr);
-+}
 +
-+static void fill_vmt_cache_from_l1_vmt(GICv5Common *cs, GICv5Domain domain,
-+                                       GICv5VMTConfig *cfg)
-+{
-+    /*
-+     * Scan the whole VM table in guest memory, and populate our VMT
-+     * cache for each entry that is marked as valid.
-+     */
-+    if (!cfg->structure) {
-+        hwaddr l2_limit = cfg->base + (1ULL << cfg->vm_id_bits) * L2_VMTE_BYTES;
++iotests.script_initialize(supported_fmts=['qcow2'])
++nbd_sock = iotests.file_path('nbd-sock', base_dir=iotests.sock_dir)
++disk = iotests.file_path('disk')
++iotests.qemu_img_create('-f', iotests.imgfmt, disk, '1M')
++node_name = 'nbd0'
 +
-+        fill_vmt_cache_from_l2_vmt(cs, domain, cfg, cfg->base, l2_limit, 0);
-+    } else {
-+        uint32_t vmid = 0;
-+        hwaddr l1_limit = l1_vmte_addr(cs, cfg, (1ULL << cfg->vm_id_bits));
 +
-+        for (hwaddr l1_addr = cfg->base;
-+             l1_addr < l1_limit;
-+             l1_addr += 8, vmid += VMT_L2_TABLE_SIZE / L2_VMTE_BYTES) {
-+            MemTxResult res;
-+            uint64_t l1_vmte;
-+            hwaddr l2_addr;
++def wait_for_state(virtm, state, connector_state):
++    with iotests.Timeout(30, f"did not reach {state}/{connector_state}"):
++        while True:
++            resp = virtm.qmp('x-debug-query-nbd-client', node_name=node_name)
++            resp_st = resp['return']['state']
++            resp_conn_st = resp['return']['connector']['state']
++            if resp_st == state and resp_conn_st == connector_state:
++                break
++            time.sleep(0.1)
++        iotests.log(resp)
 +
-+            l1_vmte = address_space_ldq_le(&cs->dma_as, l1_addr,
-+                                           cfg->txattrs, &res);
-+            if (res != MEMTX_OK) {
-+                continue;
-+            }
-+            if (FIELD_EX64(l1_vmte, L1_VMTE, VALID) == 0) {
-+                continue;
-+            }
-+            l2_addr = l1_vmte & R_L1_VMTE_L2_ADDR_MASK;
-+            fill_vmt_cache_from_l2_vmt(cs, domain, cfg, l2_addr,
-+                                       l2_addr + VMT_L2_TABLE_SIZE, vmid);
-+        }
-+    }
-+}
 +
- /* Data we need to pass through to irs_clean_lpi_cache_entry() */
- typedef struct CleanLPICacheUserData {
-     GICv5Common *cs;
-@@ -1455,6 +1521,9 @@ static void irs_vmt_baser_write(GICv5 *s, GICv5Domain domain, uint64_t value)
- 
-         cfg->valid = true;
- 
-+        /* The VMT may already have some VMTEs with VALID=1 */
-+        fill_vmt_cache_from_l1_vmt(cs, domain, cfg);
++with iotests.VM() as vm:
++    vm.add_device('virtio-scsi,id=scsi0')
++    vm.launch()
 +
-         trace_gicv5_vmt_valid(domain_name[domain], cfg->base,
-                               cfg->vm_id_bits, cfg->structure);
-     }
-@@ -1466,7 +1535,7 @@ static void irs_vmap_l2_vmtr_write(GICv5 *s, GICv5Domain domain, uint64_t value)
-     GICv5VMTConfig *cfg = &s->vmt_config[domain];
-     uint32_t vmid = FIELD_EX64(value, IRS_VMAP_L2_VMTR, VM_ID);
-     bool m = FIELD_EX64(value, IRS_VMAP_L2_VMTR, M);
--    hwaddr l1_addr;
-+    hwaddr l1_addr, l2_addr;
-     uint64_t l1_vmte;
-     MemTxResult res;
- 
-@@ -1513,6 +1582,15 @@ static void irs_vmap_l2_vmtr_write(GICv5 *s, GICv5Domain domain, uint64_t value)
-         goto txfail;
-     }
- 
-+    /*
-+     * The L2 VM table we just made valid can have VMTEs which
-+     * already have VALID=1 set: read them into the VM cache.
-+     */
-+    l2_addr = l1_vmte & R_L1_VMTE_L2_ADDR_MASK;
-+    fill_vmt_cache_from_l2_vmt(cs, domain, cfg, l2_addr,
-+                               l2_addr + VMT_L2_TABLE_SIZE,
-+                               vmid & ~MAKE_64BIT_MASK(0, VMT_L2_IDX_BITS));
++    # error when the node does not exist
++    iotests.log(vm.qmp('x-debug-query-nbd-client', node_name=node_name))
 +
-     trace_gicv5_vmap_l2_vmtr(domain_name[domain], vmid);
- 
-     return;
++    # error when the node is not an nbd client
++    vm.cmd('blockdev-add', driver='null-co', node_name='null0')
++    iotests.log(vm.qmp('x-debug-query-nbd-client', node_name='null0'))
++
++    # start the server
++    with iotests.qemu_nbd_popen('-k', nbd_sock, '-f', iotests.imgfmt, disk):
++        # add a nbd node
++        vm.cmd('blockdev-add', {
++            'driver': 'nbd',
++            'node-name': 'nbd0',
++            'server': {'type': 'unix', 'path': nbd_sock},
++            'reconnect-delay': 2,
++        })
++        vm.cmd('device_add', driver='scsi-hd', drive='nbd0', id='dev0')
++        # the client is connected
++        iotests.log(vm.qmp('x-debug-query-nbd-client', node_name=node_name))
++
++    # server is down. An IO moves it to the connecting-wait state
++    iotests.log(
++        vm.qmp('x-qemu-io', qdev='dev0', command='aio_write -P 0x5a 0 64k'))
++    wait_for_state(vm, 'connecting-wait', 'running')
++
++    # when reconnect delay is reached, we get to connecting-nowait
++    wait_for_state(vm, 'connecting-nowait', 'running')
++
++    # restart the server
++    with iotests.qemu_nbd_popen('-k', nbd_sock, '-f', iotests.imgfmt, disk):
++        # the connector gets to the parked state
++        wait_for_state(vm, 'connecting-nowait', 'parked')
++
++        # new request is successful and the client is back in connected
++        iotests.log(
++            vm.qmp('x-qemu-io', qdev='dev0', command='write -P 0x5a 0 64k'))
++        iotests.log(vm.qmp('x-debug-query-nbd-client', node_name=node_name))
++
++        # yanking the NBD node moves the client to the quit state
++        nbd_block_node = {'type': 'block-node', 'node-name': node_name}
++        iotests.log(vm.qmp('yank', instances=[nbd_block_node]))
++        iotests.log(vm.qmp('x-debug-query-nbd-client', node_name=node_name))
+diff --git a/tests/qemu-iotests/tests/nbd-client-query.out b/tests/qemu-iotests/tests/nbd-client-query.out
+new file mode 100644
+index 0000000000..100b66df64
+--- /dev/null
++++ b/tests/qemu-iotests/tests/nbd-client-query.out
+@@ -0,0 +1,15 @@
++{"error": {"class": "GenericError", "desc": "Node 'nbd0' not found"}}
++{"error": {"class": "GenericError", "desc": "Node 'null0' is not an NBD client"}}
++Start NBD server
++{"return": {"connector": {"state": "idle"}, "state": "connected"}}
++Kill NBD server
++{"return": {}}
++{"return": {"connector": {"state": "running"}, "state": "connecting-wait"}}
++{"return": {"connector": {"state": "running"}, "state": "connecting-nowait"}}
++Start NBD server
++{"return": {"connector": {"state": "parked"}, "state": "connecting-nowait"}}
++{"return": {}}
++{"return": {"connector": {"state": "idle"}, "state": "connected"}}
++{"return": {}}
++{"return": {"connector": {"state": "idle"}, "state": "quit"}}
++Kill NBD server
 -- 
 2.43.0
 
