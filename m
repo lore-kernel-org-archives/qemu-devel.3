@@ -1,27 +1,25 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8454606A335
-	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 12:21:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0987F606A32D
+	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 12:21:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ovhcloud.com header.i=@ovhcloud.com header.a=rsa-sha256 header.s=mailout header.b=mRVhKXYB
+	dkim=pass (1024-bit key) header.d=ovhcloud.com header.i=@ovhcloud.com header.a=rsa-sha256 header.s=mailout header.b=ibn3joXy
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZ5oZ-0008Eh-O8; Thu, 03 Dec 2026 07:21:31 -0500
+	id 1xZ5ob-0008GK-Sq; Thu, 03 Dec 2026 07:21:33 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <guillaume.vincke@ovhcloud.com>)
- id 1xZ5oX-00089s-Mm
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 07:21:29 -0500
-Received: from 2.mo15.mail-out.ovh.net ([5.135.90.179])
+ id 1xZ5oY-0008Ax-J1; Thu, 03 Dec 2026 07:21:30 -0500
+Received: from 1.mo15.mail-out.ovh.net ([5.135.90.178])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <guillaume.vincke@ovhcloud.com>)
- id 1xZ5oU-00065b-HL
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 07:21:29 -0500
+ id 1xZ5oU-000648-VP; Thu, 03 Dec 2026 07:21:30 -0500
 Received: from DAGFR11EX3.OVH.local (unknown [10.110.54.78])
- by mo15.mail-out.ovh.net (Postfix) with ESMTPS id 4jgDHt4Ph8z3xg3;
- Thu,  3 Dec 2026 12:21:14 +0000 (UTC)
+ by mo15.mail-out.ovh.net (Postfix) with ESMTPS id 4jgDHt1480z3wlp;
+ Thu,  3 Dec 2026 12:21:13 +0000 (UTC)
 Received: from ovhcloud.com (109.190.254.5) by DAGFR11EX3.OVH.local
  (172.16.2.113) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 3 Dec
@@ -32,12 +30,10 @@ CC: <qemu-block@nongnu.org>, Eric Blake <eblake@redhat.com>, Vladimir
  Sementsov-Ogievskiy <vsementsov@yandex-team.ru>, Kevin Wolf
  <kwolf@redhat.com>, Hanna Reitz <hreitz@redhat.com>, Markus Armbruster
  <armbru@redhat.com>, Guillaume Vincke <guillaume.vincke@ovhcloud.com>
-Subject: [PATCH v4 1/2] nbd: Add an unstable query for the client state
-Date: Thu, 3 Dec 2026 13:20:54 +0100
-Message-ID: <20261203122055.134148-2-guillaume.vincke@ovhcloud.com>
+Subject: [PATCH v4 0/2] nbd: Add an unstable query for the client state
+Date: Thu, 3 Dec 2026 13:20:53 +0100
+Message-ID: <20261203122055.134148-1-guillaume.vincke@ovhcloud.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261203122055.134148-1-guillaume.vincke@ovhcloud.com>
-References: <20261203122055.134148-1-guillaume.vincke@ovhcloud.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -45,23 +41,23 @@ Content-Type: text/plain
 X-ClientProxiedBy: CAS2.OVH.local (172.16.1.2) To DAGFR11EX3.OVH.local
  (172.16.2.113)
 X-OVH-CORPLIMIT-SKIP: true
-x-ovh-tracer-id: 6825768185579323832
+x-ovh-tracer-id: 6825768187632173496
 X-VR-SPAMSTATE: OK
 X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTEq69cDspz7zuhH0FURZWXz6atqakHey8PophP8M2DiIlvZ4H+96a5ELjwWZUdwBNiQAgv50Rb+1KnwqqQ6dZ3/JsGrQj/F+t0QzcNdfzRm/gmVmdJ10bFSthYwPK/q0HAe+qy7+VlaJynKsTYtDl/jZ16ZYfRItYPkYoRLK3OmXA8KilnRB7jHCx9wLhZUWbVDEi3ZisBJXi1uRRWPLE3x1uZpxNXmLfbvCFuHmmWZ/0R7b66SxiyrQLwV3Kpq8/TkDLr7heyJiNLTsJdZICd92s9PVh0ADl4q4cDi61Nxia051oWO60Q7AxeZew84lDp2BSFIBmMyMZFXS1ZcW927IIcQbV9aE/H+NaMtIqRUrRCmNrC72kPSSM5XKdspC2nqr7n0Cc3vahbaelMqvvvPdL0YUrSc1Dx0d3HcPcuQKuOgrUX4zeFjokBecigBaanwmTV6qZGpFqEMVBWiozryFkZEe1uPLJnhfePyDTymbb+qxIJhS00kpKpCP8BmTDkytpmERgY8XREYFVKBu4iGYp6Px7sJyC/a6dIeuQn0e0K7mDJI+GMlewhSCb/6nhI65/vxb6YOgyiaKKas5iKyGZw7ZQKEgC7qUixoem1ndZzkOCsNv7FzOemz00RQyaXeNWXOAyetokQSPvaAjwbmQzgp2FGOiIL0T/rs4v0zUQ
-DKIM-Signature: a=rsa-sha256; bh=N14VBHoL+eKtaSw+idQtm4Jum9rRbzIdoW6fQbhgnHo=; 
+X-VR-SPAMCAUSE: dmFkZTEOd1XTTILEYBvhajEkXgUnhauG4d/GgEre4i0HYBkBAyaWASGldi/GI65sZJehG6aGjwaUPfN21y2op+MTIyo6mdkr9M7ez0KLYOU0rYHkYdIzmj9tbOg8L/Sj+HQo7aWT4rNZs3EM7QZE2bbSwqDi7IF7K1uTdz+U0iIKD8Jr+6ChjKGjuHcbimRV+JEgqk6dC3w3J4ARRWAGMjZL9h7RYZcXq5yZjkjul322uxoxmTo2wm6VwKAAUCaEPzXE/ts2nP/WQ1W2JdORtuhD7QPQO+onGGLhIMrhQo/wPkBZAvRhPzjltHzz61e4PAWVJx9IK5C6Bwz3qdiMfJYWkWtMVSgA150esU/K+PMXRtXh3KNM0IFnFmdMoFmMdWDa2MUUyxCx04Gt1RbZU/L1nO5S6Tn+APlTVhp7/Ywv/b58aLymjeLG+0AiBYuAeHyp8TYzE8GAi+lwVPtg2zIJUYQslCkNszEUxDgm4wApEle7C1WQZKG7qmSC2OaFnY+7laOkrXEMmGjnHLU7COYhZOcKKSboMMXsx+MP1LUtvcev6Vo9fD+QE+WkQQxbbyz1sgBt8Ly4qSF8FLTmGgtyXeocUeesC7EN4j3RkkbY9wlSdiC5wEdc27U9nnO9c1QXX3cBdN7Gd7AveuysA1ITlhn7ICq91moI+7VGpxxNnd0Kyg
+DKIM-Signature: a=rsa-sha256; bh=SPSPGZjD+cxU1bts4q8zNQOR4ROzgtAo2F6iXWxJxE0=; 
  c=relaxed/relaxed; d=ovhcloud.com; h=From; s=mailout;
  t=1796300474; v=1; 
- b=mRVhKXYByovGPgIN4LQxSv50RypMYLmHJivj4AWS7/ddTuSVFypOjqc7KUiWL99PNxB04a4H
- 1YR25sRnny1qYX4dcVaYML/m5nrgT1UETKfVfv/RGMBSk+1blNMrOO7NFiyhMJVaGLZaAqeUJf5
- EGbe4NlyDJ54eT1hC5cTyZHo=
-Received-SPF: pass client-ip=5.135.90.179;
- envelope-from=guillaume.vincke@ovhcloud.com; helo=2.mo15.mail-out.ovh.net
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+ b=ibn3joXynfo167vOPykW3VUw1g+IgBPxVrI0e/DAHt9z9MzxUudWUF+In6IH93FXYuvtGcXo
+ p7Qu1ZAQaWSgYrd/TAbJl2g0NVSNvKbuKY/YHAUBQV+32/Qf1SAAi8Ap8JIQnEjAA5Zmt3qbxqq
+ al6MsCWUeSI+Hx3UTHA4lNvg=
+Received-SPF: pass client-ip=5.135.90.178;
+ envelope-from=guillaume.vincke@ovhcloud.com; helo=1.mo15.mail-out.ovh.net
+X-Spam_score_int: -19
+X-Spam_score: -2.0
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, MXG_EMAIL_FRAG=0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
@@ -76,408 +72,70 @@ List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Reply-To: guillaume.vincke@ovhcloud.com
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.7 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MXG_EMAIL_FRAG,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-At the moment, NBD client internals cannot be accessed. Therefore,
-tests have to infer the client state from I/O results and wait with
-sleeps, which is racy.
+These changes follow the discussion on:
+https://patchew.org/QEMU/20261105164124.249395-1-guillaume.vincke@ovhcloud.com/#au4tsMuhKjq62dVB@redhat.com
+Even though Eric Blake suggested a query for NBD server state,
+considering the nbd-stale-connection test we are trying to make
+deterministic relies on qemu-nbd, which does not have QMP, this
+patchset adds a command to query the NBD client state.
 
-Add the x-debug-query-nbd-client QMP command that reports the state of
-the client's connection and of its connector. Other fields will be
-added when needed.
+The created QMP command output lists the client internals. The
+connector field is used to give the NBD client connection thread
+details, i.e. when idle, running or when a channel is ready to be
+picked up. Other fields such as in-flight or negotiated size can easily
+be added at the top level while others like the connector's last error
+would be added into the connector one.
 
-Signed-off-by: Guillaume Vincke <guillaume.vincke@ovhcloud.com>
-Acked-by: Markus Armbruster <armbru@redhat.com>
----
- qapi/block-core.json    | 87 +++++++++++++++++++++++++++++++++++++++++
- include/block/nbd.h     |  4 ++
- block/nbd.c             | 84 +++++++++++++++++++++++++--------------
- nbd/client-connection.c | 22 +++++++++++
- 4 files changed, 168 insertions(+), 29 deletions(-)
+Considering this command accesses the client's private state, it is
+implemented in block/nbd.c where BDRVNBDState is defined.
 
-diff --git a/qapi/block-core.json b/qapi/block-core.json
-index 7aa4fa2df9..be5d120071 100644
---- a/qapi/block-core.json
-+++ b/qapi/block-core.json
-@@ -2217,6 +2217,93 @@
-   'features': [ 'unstable' ],
-   'allow-preconfig': true }
- 
-+##
-+# @NbdClientState:
-+#     An enumeration of NBD client states.
-+#
-+# @connecting-wait: No active connection.  Reached when the client
-+#     hits an I/O error.  A request waits for the connection attempt
-+#     to finish, while reconnect-delay has not expired.
-+#
-+# @connecting-nowait: No active connection.  Reached when
-+#     reconnect-delay expires.  A request fails at once if no channel
-+#     is ready.
-+#
-+# @connected: Client has a valid connection.  Reached when a request
-+#     gets a channel from the connector.
-+#
-+# @quit: Client stopped and will never reconnect.  New requests
-+#     fail.  A running attempt or a parked channel stays until the
-+#     node is closed.  Reached on fatal error, teardown or yank.
-+#
-+# Since: 12.0
-+##
-+{ 'enum': 'NbdClientState',
-+  'data': [ 'connecting-wait', 'connecting-nowait', 'connected', 'quit' ] }
-+
-+##
-+# @NbdClientConnectorState:
-+#     An enumeration of NBD client connector states.
-+#
-+# @idle: No connection attempt running and no parked channel.  In
-+#     'connecting-wait' or 'connecting-nowait', the next request
-+#     starts an attempt.
-+#
-+# @running: Connection attempt is in progress.  A request waits or
-+#     fails, as described in 'connecting-wait' and
-+#     'connecting-nowait'.
-+#
-+# @parked: Connection was successful and channel is kept.  The next
-+#     request takes the channel and the client goes to 'connected'.
-+#
-+# Since: 12.0
-+##
-+{ 'enum': 'NbdClientConnectorState',
-+  'data': [ 'idle', 'running', 'parked' ] }
-+
-+##
-+# @XDbgNbdClientConnector:
-+#     The NBD connector information.
-+#
-+# @state: State of the connector.
-+#
-+# Since: 12.0
-+##
-+{ 'struct': 'XDbgNbdClientConnector',
-+  'data': { 'state': 'NbdClientConnectorState' } }
-+
-+##
-+# @XDbgNbdClient:
-+#     The NBD connection state of the client and its connector.
-+#
-+# @state: The client state.
-+#
-+# @connector: The connector details.
-+#
-+# Since: 12.0
-+##
-+{ 'struct': 'XDbgNbdClient',
-+  'data': { 'state': 'NbdClientState',
-+            'connector': 'XDbgNbdClientConnector' } }
-+
-+##
-+# @x-debug-query-nbd-client:
-+#     Get the NBD client state.
-+#
-+# @node-name: node name of a block node using the nbd driver.
-+#     Use `query-named-block-nodes` to list block nodes.
-+#
-+# Features:
-+#
-+# @unstable: This command is meant for debugging and testing.
-+#
-+# Since: 12.0
-+##
-+{ 'command': 'x-debug-query-nbd-client',
-+  'data': { 'node-name': 'str' },
-+  'returns': 'XDbgNbdClient',
-+  'features': [ 'unstable' ] }
-+
- ##
- # @drive-mirror:
- #     Start mirroring a block device's writes to a new destination.
-diff --git a/include/block/nbd.h b/include/block/nbd.h
-index ab40842da9..b7a1a8ebbe 100644
---- a/include/block/nbd.h
-+++ b/include/block/nbd.h
-@@ -23,6 +23,7 @@
- #include "block/export.h"
- #include "io/channel-socket.h"
- #include "crypto/tlscreds.h"
-+#include "qapi/qapi-types-block-core.h"
- #include "qapi/error.h"
- #include "qemu/bswap.h"
- 
-@@ -492,6 +493,9 @@ const char *nbd_mode_lookup(NBDMode mode);
- /* nbd/client-connection.c */
- void nbd_client_connection_enable_retry(NBDClientConnection *conn);
- 
-+NbdClientConnectorState
-+nbd_client_get_connector_state(NBDClientConnection *conn);
-+
- NBDClientConnection *nbd_client_connection_new(const SocketAddress *saddr,
-                                                bool do_negotiation,
-                                                const char *export_name,
-diff --git a/block/nbd.c b/block/nbd.c
-index fb4295bb23..01f27db726 100644
---- a/block/nbd.c
-+++ b/block/nbd.c
-@@ -35,9 +35,11 @@
- #include "qemu/cutils.h"
- #include "qemu/main-loop.h"
- 
-+#include "qapi/qapi-commands-block-core.h"
- #include "qapi/qapi-visit-sockets.h"
- #include "qobject/qstring.h"
- #include "qapi/clone-visitor.h"
-+#include "qapi/error.h"
- 
- #include "block/qdict.h"
- #include "block/nbd.h"
-@@ -58,13 +60,6 @@ typedef struct {
-     bool receiving;         /* sleeping in the yield in nbd_receive_replies */
- } NBDClientRequest;
- 
--typedef enum NBDClientState {
--    NBD_CLIENT_CONNECTING_WAIT,
--    NBD_CLIENT_CONNECTING_NOWAIT,
--    NBD_CLIENT_CONNECTED,
--    NBD_CLIENT_QUIT
--} NBDClientState;
--
- typedef struct BDRVNBDState {
-     QIOChannel *ioc; /* The current I/O channel */
-     NBDExportInfo info;
-@@ -74,7 +69,7 @@ typedef struct BDRVNBDState {
-      * reconnect_delay_timer.
-      */
-     QemuMutex requests_lock;
--    NBDClientState state;
-+    NbdClientState state;
-     CoQueue free_sema;
-     unsigned in_flight;
-     NBDClientRequest requests[MAX_NBD_REQUESTS];
-@@ -176,17 +171,17 @@ static void coroutine_fn nbd_recv_coroutines_wake(BDRVNBDState *s)
- /* Called with s->requests_lock held.  */
- static void coroutine_fn nbd_channel_error_locked(BDRVNBDState *s, int ret)
- {
--    if (s->state == NBD_CLIENT_CONNECTED) {
-+    if (s->state == NBD_CLIENT_STATE_CONNECTED) {
-         qio_channel_shutdown(s->ioc, QIO_CHANNEL_SHUTDOWN_BOTH, NULL);
-     }
- 
-     if (ret == -EIO) {
--        if (s->state == NBD_CLIENT_CONNECTED) {
--            s->state = s->reconnect_delay ? NBD_CLIENT_CONNECTING_WAIT :
--                                            NBD_CLIENT_CONNECTING_NOWAIT;
-+        if (s->state == NBD_CLIENT_STATE_CONNECTED) {
-+            s->state = s->reconnect_delay ? NBD_CLIENT_STATE_CONNECTING_WAIT :
-+                                            NBD_CLIENT_STATE_CONNECTING_NOWAIT;
-         }
-     } else {
--        s->state = NBD_CLIENT_QUIT;
-+        s->state = NBD_CLIENT_STATE_QUIT;
-     }
- }
- 
-@@ -210,10 +205,10 @@ static void reconnect_delay_timer_cb(void *opaque)
- 
-     reconnect_delay_timer_del(s);
-     WITH_QEMU_LOCK_GUARD(&s->requests_lock) {
--        if (s->state != NBD_CLIENT_CONNECTING_WAIT) {
-+        if (s->state != NBD_CLIENT_STATE_CONNECTING_WAIT) {
-             return;
-         }
--        s->state = NBD_CLIENT_CONNECTING_NOWAIT;
-+        s->state = NBD_CLIENT_STATE_CONNECTING_NOWAIT;
-     }
-     nbd_co_establish_connection_cancel(s->conn);
- }
-@@ -243,7 +238,7 @@ static void nbd_teardown_connection(BlockDriverState *bs)
-     }
- 
-     WITH_QEMU_LOCK_GUARD(&s->requests_lock) {
--        s->state = NBD_CLIENT_QUIT;
-+        s->state = NBD_CLIENT_STATE_QUIT;
-     }
- }
- 
-@@ -279,7 +274,7 @@ static bool nbd_client_will_reconnect(BDRVNBDState *s)
-      * Called only after a socket error, so this is not performance sensitive.
-      */
-     QEMU_LOCK_GUARD(&s->requests_lock);
--    return s->state == NBD_CLIENT_CONNECTING_WAIT;
-+    return s->state == NBD_CLIENT_STATE_CONNECTING_WAIT;
- }
- 
- /*
-@@ -371,7 +366,7 @@ int coroutine_fn nbd_co_do_establish_connection(BlockDriverState *bs,
- 
-     /* successfully connected */
-     WITH_QEMU_LOCK_GUARD(&s->requests_lock) {
--        s->state = NBD_CLIENT_CONNECTED;
-+        s->state = NBD_CLIENT_STATE_CONNECTED;
-     }
- 
-     return 0;
-@@ -380,15 +375,15 @@ int coroutine_fn nbd_co_do_establish_connection(BlockDriverState *bs,
- /* Called with s->requests_lock held.  */
- static bool nbd_client_connecting(BDRVNBDState *s)
- {
--    return s->state == NBD_CLIENT_CONNECTING_WAIT ||
--        s->state == NBD_CLIENT_CONNECTING_NOWAIT;
-+    return s->state == NBD_CLIENT_STATE_CONNECTING_WAIT ||
-+        s->state == NBD_CLIENT_STATE_CONNECTING_NOWAIT;
- }
- 
- /* Called with s->requests_lock taken.  */
- static void coroutine_fn GRAPH_RDLOCK nbd_reconnect_attempt(BDRVNBDState *s)
- {
-     int ret;
--    bool blocking = s->state == NBD_CLIENT_CONNECTING_WAIT;
-+    bool blocking = s->state == NBD_CLIENT_STATE_CONNECTING_WAIT;
- 
-     /*
-      * Now we are sure that nobody is accessing the channel, and no one will
-@@ -402,7 +397,7 @@ static void coroutine_fn GRAPH_RDLOCK nbd_reconnect_attempt(BDRVNBDState *s)
-     if (blocking && !s->reconnect_delay_timer) {
-         /*
-          * It's the first reconnect attempt after switching to
--         * NBD_CLIENT_CONNECTING_WAIT
-+         * NBD_CLIENT_STATE_CONNECTING_WAIT
-          */
-         g_assert(s->reconnect_delay);
-         reconnect_delay_timer_init(s,
-@@ -517,17 +512,17 @@ nbd_co_send_request(BlockDriverState *bs, NBDRequest *request,
- 
-     qemu_mutex_lock(&s->requests_lock);
-     while (s->in_flight == MAX_NBD_REQUESTS ||
--           (s->state != NBD_CLIENT_CONNECTED && s->in_flight > 0)) {
-+           (s->state != NBD_CLIENT_STATE_CONNECTED && s->in_flight > 0)) {
-         qemu_co_queue_wait(&s->free_sema, &s->requests_lock);
-     }
- 
-     s->in_flight++;
--    if (s->state != NBD_CLIENT_CONNECTED) {
-+    if (s->state != NBD_CLIENT_STATE_CONNECTED) {
-         if (nbd_client_connecting(s)) {
-             nbd_reconnect_attempt(s);
-             qemu_co_queue_restart_all(&s->free_sema);
-         }
--        if (s->state != NBD_CLIENT_CONNECTED) {
-+        if (s->state != NBD_CLIENT_STATE_CONNECTED) {
-             rc = -EIO;
-             goto err;
-         }
-@@ -1573,7 +1568,7 @@ static void nbd_yank(void *opaque)
- 
-     QEMU_LOCK_GUARD(&s->requests_lock);
-     qio_channel_shutdown(s->ioc, QIO_CHANNEL_SHUTDOWN_BOTH, NULL);
--    s->state = NBD_CLIENT_QUIT;
-+    s->state = NBD_CLIENT_STATE_QUIT;
- }
- 
- static void nbd_client_close(BlockDriverState *bs)
-@@ -2016,7 +2011,7 @@ static int nbd_open(BlockDriverState *bs, QDict *options, int flags,
-                         s->open_timeout * NANOSECONDS_PER_SECOND);
-     }
- 
--    s->state = NBD_CLIENT_CONNECTING_WAIT;
-+    s->state = NBD_CLIENT_STATE_CONNECTING_WAIT;
-     ret = nbd_do_establish_connection(bs, true, errp);
-     if (ret < 0) {
-         goto fail;
-@@ -2185,8 +2180,8 @@ static void nbd_cancel_in_flight(BlockDriverState *bs)
-     reconnect_delay_timer_del(s);
- 
-     qemu_mutex_lock(&s->requests_lock);
--    if (s->state == NBD_CLIENT_CONNECTING_WAIT) {
--        s->state = NBD_CLIENT_CONNECTING_NOWAIT;
-+    if (s->state == NBD_CLIENT_STATE_CONNECTING_WAIT) {
-+        s->state = NBD_CLIENT_STATE_CONNECTING_NOWAIT;
-     }
-     qemu_mutex_unlock(&s->requests_lock);
- 
-@@ -2305,6 +2300,37 @@ static BlockDriver bdrv_nbd_unix = {
-     .bdrv_detach_aio_context    = nbd_detach_aio_context,
- };
- 
-+XDbgNbdClient *qmp_x_debug_query_nbd_client(const char *node_name,
-+                                            Error **errp)
-+{
-+    BlockDriverState *bs;
-+    BDRVNBDState *s;
-+    XDbgNbdClient *info;
-+
-+    bs = bdrv_find_node(node_name);
-+    if (!bs) {
-+        error_setg(errp, "Node '%s' not found", node_name);
-+        return NULL;
-+    }
-+
-+    if (bs->drv != &bdrv_nbd &&
-+        bs->drv != &bdrv_nbd_tcp &&
-+        bs->drv != &bdrv_nbd_unix) {
-+        error_setg(errp, "Node '%s' is not an NBD client", node_name);
-+        return NULL;
-+    }
-+
-+    s = bs->opaque;
-+    info = g_new0(XDbgNbdClient, 1);
-+    WITH_QEMU_LOCK_GUARD(&s->requests_lock) {
-+        info->state = s->state;
-+        info->connector = g_new0(XDbgNbdClientConnector, 1);
-+        info->connector->state = nbd_client_get_connector_state(s->conn);
-+    }
-+
-+    return info;
-+}
-+
- static void bdrv_nbd_init(void)
- {
-     bdrv_register(&bdrv_nbd);
-diff --git a/nbd/client-connection.c b/nbd/client-connection.c
-index 6a4f080717..231164766e 100644
---- a/nbd/client-connection.c
-+++ b/nbd/client-connection.c
-@@ -42,6 +42,10 @@ struct NBDClientConnection {
-     bool do_negotiation;
-     bool do_retry;
- 
-+    /*
-+     * @mutex is taken under BDRVNBDState.requests_lock. Calling back into the
-+     * block driver with it held is unsafe.
-+     */
-     QemuMutex mutex;
- 
-     NBDExportInfo updated_info;
-@@ -78,6 +82,24 @@ void nbd_client_connection_enable_retry(NBDClientConnection *conn)
-     conn->do_retry = true;
- }
- 
-+NbdClientConnectorState
-+nbd_client_get_connector_state(NBDClientConnection *conn)
-+{
-+    NbdClientConnectorState ret;
-+
-+    WITH_QEMU_LOCK_GUARD(&conn->mutex) {
-+        if (conn->running) {
-+            ret = NBD_CLIENT_CONNECTOR_STATE_RUNNING;
-+        } else if (conn->sioc) {
-+            ret = NBD_CLIENT_CONNECTOR_STATE_PARKED;
-+        } else {
-+            ret = NBD_CLIENT_CONNECTOR_STATE_IDLE;
-+        }
-+    }
-+
-+    return ret;
-+}
-+
- NBDClientConnection *nbd_client_connection_new(const SocketAddress *saddr,
-                                                bool do_negotiation,
-                                                const char *export_name,
+v1: https://patchew.org/QEMU/20261109160609.1434289-1-guillaume.vincke@ovhcloud.com
+v2: https://patchew.org/QEMU/20261113140852.702959-1-guillaume.vincke@ovhcloud.com
+v3: https://patchew.org/QEMU/20261130111327.178850-1-guillaume.vincke@ovhcloud.com
+
+v1 -> v2:
+- patch 1: Connector is now always present, with an idle state. Read
+  client and connector states under the same lock. Add the NBD state
+  information to the QMP documentation. Fix documentation wording and
+  version number.
+- patch 2: Simplify the connector lookup using the new QMP command
+  output.
+
+v2 -> v3:
+- Break dependency on <20261105164124.249395-1-guillaume.vincke@ovhcloud.com>
+- patch 1: Add Markus Armbruster's Acked-by
+- patch 2: Replace the integration into an existing test with a new one
+  covering the command capabilities. nbd-stale-connection changes move
+  to its own v4 patchset.
+
+v3 -> v4:
+- patch 1: Drop the XDbg prefix from enum types and use them
+  internally. Kept Markus's Acked-by as he validated the change.
+- patch 2: Yank the node to move the client into the "quit" state.
+
+Guillaume Vincke (2):
+  nbd: Add an unstable query for the client state
+  iotests: Add coverage for x-debug-query-nbd-client QMP command
+
+ qapi/block-core.json                          | 87 +++++++++++++++++++
+ include/block/nbd.h                           |  4 +
+ block/nbd.c                                   | 84 +++++++++++-------
+ nbd/client-connection.c                       | 22 +++++
+ tests/qemu-iotests/tests/nbd-client-query     | 78 +++++++++++++++++
+ tests/qemu-iotests/tests/nbd-client-query.out | 15 ++++
+ 6 files changed, 261 insertions(+), 29 deletions(-)
+ create mode 100755 tests/qemu-iotests/tests/nbd-client-query
+ create mode 100644 tests/qemu-iotests/tests/nbd-client-query.out
+
+
+base-commit: fbb87b0d358a3e8ab11d59bcdf80ac34c97f6e3e
 -- 
 2.43.0
 
