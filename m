@@ -1,78 +1,79 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A895606A32D
-	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 06:01:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3731606A322
+	for <qemu-devel@archiver.kernel.org>; Thu,  3 Dec 2026 06:01:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kH/tpurq
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lfsif0X2
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xYzrR-00030m-1N; Thu, 03 Dec 2026 01:00:05 -0500
+	id 1xYzrI-0002xd-06; Thu, 03 Dec 2026 00:59:56 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <wxchen0913@gmail.com>)
- id 1xYzrP-0002zu-4t
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 01:00:03 -0500
-Received: from mail-pl1-x629.google.com ([2607:f8b0:4864:20::629])
+ id 1xYzrG-0002xG-Do
+ for qemu-devel@nongnu.org; Thu, 03 Dec 2026 00:59:54 -0500
+Received: from mail-pl1-x630.google.com ([2607:f8b0:4864:20::630])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <wxchen0913@gmail.com>)
- id 1xYzrM-0001i9-1e
- for qemu-devel@nongnu.org; Thu, 03 Dec 2026 01:00:02 -0500
-Received: by mail-pl1-x629.google.com with SMTP id
- d9443c01a7336-2f07a960666so109505055ad.1
- for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 21:59:59 -0800 (PST)
+ id 1xYzrD-0008Bc-3n
+ for qemu-devel@nongnu.org; Thu, 03 Dec 2026 00:59:52 -0500
+Received: by mail-pl1-x630.google.com with SMTP id
+ d9443c01a7336-2f06ff94acfso69435645ad.0
+ for <qemu-devel@nongnu.org>; Wed, 02 Dec 2026 21:59:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796277599; x=1796882399; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1796277590; x=1796882390; darn=nongnu.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=sPZzKUtyVz0JbZ6IPev+gIEKK7nnV/HM4DQYyycRym0=;
- b=kH/tpurqUBIT1KZ6WwdTavVfhXtpyExf8t8CuhQ2sggVrqVK86hkQjLz4tYaueYaYz
- qOl1BXCOSgdc6Dru0sja/U3/fDr8KcRA5c41ONwxAAgOuQQERe+R79f2Rk1Cfb+gQbNm
- I9u2CCD7V7SL+JA+6mjMa6Uq1FL23qcX+2oZvpjqlRh0+ugHFo+crT15GkKGaVgQotGJ
- JNQVYRG2+TVX5e5U58sPb+QIp8Ee4pCvzkov092j01Ll4YRqQMtEQFP3oat/S/HDKiyL
- XZoMPtpB+UbLiiGl/m9g68rC5nNPWh+gjK9N5xyGKkeoPmmZrbIhOE0yxH9YpkZvOSfV
- H4fg==
+ bh=8OUSLGw4P84Dsga3gVLrpiXzZtRkgcIVWDki3wL7OMQ=;
+ b=lfsif0X2xwjYrOY5ksoqMuTm8hIIP/Ll3Z0BFJdutF+ZKaeDTPaAXOUgDxsGI7td0w
+ Jwt3kZPNAGnMDEE0MhemY+1VQtBIxM1zEtdRV2KpQwj0z0T/BMqKGgXcXPSggTSs1Bvo
+ cD9Sm1xHCCQOV2wtdR4ReIzrt76mGJNkN/s4QYY2CEVDyZ+0NUSqguBBavtaAgPn2d6l
+ U1cvfcyht8UEwgJReJXFRhbDTh+/2px+JUBZszPOYNmsF3IQBYuF505VIayMFbecoxnk
+ nJX2zsVHKr44pfUa9f+QPQjWPT4a5x/B9aPRO4nx86/cznHNg/nEUwW7Dt7K10t0l4DG
+ IZTA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796277599; x=1796882399;
+ d=1e100.net; s=20260707; t=1796277590; x=1796882390;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=sPZzKUtyVz0JbZ6IPev+gIEKK7nnV/HM4DQYyycRym0=;
- b=UoF5CS6EQ+AVRBArMLcqKD+K1OdKzawVOOksy25+2qQOhNbLPaOiZF2RNHRWGK5ABk
- 8UkI0AghUx8IdkVzhNYvwR8YJcpnZyXVIg5CeKXTO3UR6JsOqwZr/QgCy4KrrBgD8k2D
- expqNYw1Ipr0zGjXRwaIBXEBkZebn7lVjIejcDGsQ5nuP7yn0OXMsOMbjPVhsPGriRT8
- 4UFOo/wdIoQ61VNfLqRIMwIelrwrH5zu2zZA/W3EncOzGbCaUvY6J6id7rPmEkr+X/1d
- /x4Q2ftBZ3Oqw+ja/L41wF899DoSuDHAvcbNrVrXnq1PKV4dZJ8NjrArIuVLaEnFtivQ
- kCBg==
-X-Gm-Message-State: APuU4Z/1bx2zcsj0PWMuYlcjPuVKIOZDsOqmXeU5/xQAK2H8nyc5mB6j
- wyjNvpHVDRWcKcdv3i0hsILu9XekbfGS+/ZehSgcgJ3FOKL/ezBxA3tH
-X-Gm-Gg: AZFdTZeDxCgMbHIjWbraO5tSt6IPIfLSBgvdHIguOaYsXYC1vdP2kHVc3DaY4KtXkdG
- dbXqDsXekqobM/aTvMriYIILYyD0vk6ZH193gCUciuUIrtQPN0r4L1EY+wZ2wfQjB3X+asBnNzT
- jeaG4ZzmwWY2Kl164Ffp7nYuCkGPVK1llJVuyJAw+5g2dM4z6RPdgINeWoYfDAU+Bv1RYvPO4Nl
- FasjCNNHolI29YJ7uG+YYBziNStci/H/HDNdyxNT401ZFcpmwABuOr6WWFyNSLEBxpbdw1aFley
- PKsKd9gKJYa9xyNs2C+8YJB3KMZg+9/iamMKHB8aZGjKCoshkzYMQHloUFc4fmB39tqGB3cxA8B
- rQjPJKIVQd+cKa0L1K0Jh/msWAnbQP4wR0E05BQPxTymme2oYxBdQ4zs4u12CqYFKtbImbfPYeE
- ylMpKzBTIM5H5BRZfHzfEy0Rut2wyoQREDhWSkHRdUoO1mTHrT+yA3+rW5zTF/HwyEV+RrSi/AM
- lWLbSzh6cx7WlHLqvjMicng8QsZ0XDQmf9dzrPk/eomtdPOZJa0MdfdRDEkS8elWRe12s7+jwVQ
- PwYOmV5KVBOtZlSlNvr1mFBy8077
-X-Received: by 2002:a17:902:eccf:b0:2e9:77c0:c7ab with SMTP id
- d9443c01a7336-2f03f1277f8mr449732545ad.29.1796277598624; 
- Wed, 02 Dec 2026 21:59:58 -0800 (PST)
+ bh=8OUSLGw4P84Dsga3gVLrpiXzZtRkgcIVWDki3wL7OMQ=;
+ b=olqTX6qdIN4UciAy0FZ9Bg0Guwh08AOFBv1KgXtWNHRdDhGSeNbFEDq8vU9XrY0D8F
+ KW9GUqzztPFbb1FBr/lWBaD/1xF8C/w4yqGaqd1P46G/wrEPSge4OUR9C7exyCwLi/FA
+ tlgTUALzDwKUvJjEn8uqI5399tv7XiBpzgwffyJyJ+fluEqTX3hEvsYuKJBdT49auWRA
+ ES+CIvhw8kD7B6H6YVCXAcqd4TElvdDZtiIPtku49DrlQFe77FB3/jduA99b/NJlCpFq
+ nMseFxcM7rrcjg9p36w3DEBvrlbDDTOfzeEWOpI7aJz6nUpGNZLx+MO/mKESN+sEjb4N
+ EkaA==
+X-Gm-Message-State: APuU4Z88ICasKYTcRaJQ6R5hUS8xJv8F8UOX/gA2he+8ayUw2QvYYMN2
+ rUbslyNAi9pee4tOlP1qoSgQ6qDOWhNCauWQ60+t7g+bvBWmQhLcteyJ
+X-Gm-Gg: AZFdTZdIG4GRPVdwGlkr7UasFQtkISrhXbnwzptjXy9rwUt6RQMverjzbx/r2b430nF
+ FgE6P8tVhwWQgmgty24gZvLdlip7qSb+FwlskrFrVxkQygBSoRxeXxCe6E6lzaSUNN6Xg9uifEc
+ SzcArwDsBX4aAHuKi38p2N0rSkDAbXqn5Cu0bc5i5elhUsq/6F0Rw9uiFrakE2v/40+RDsWT0UA
+ LcAG8/vtd9u0daMmXfLNBaQLppRTPGqhh/nmGIGKcIYRQqnkiDIO2uSR7r5KrvVSeWP5eETZBoh
+ UZVAtvqXhEM6FKlDGcGn3omVtbU1NH1wu8S7gKWqoR2il/Mx/j5wMzvCajbzvGC3OhhRUSSRAGt
+ Fy+sRi2cGebg03jKuI0eQHry02B48qhc2dFDJUgiAiSnDoAqN/IufnZObwkACh41paYAImvyV6B
+ TsS/xwke08YGs6FcLKJ6OJQCEH6tGGdjVeosQZAchN3AAfQVbl9qAv0A49BRz8gxwQiZf/NF3q/
+ hXLD8qOyTj5i8TrXFD2prxB0ImOmexRgfj2nTIAVviY5A/N+guWAsTDvzqyjOoFodZ/ItqnxQgT
+ svtcJXFqdGeyKsB3u6gsjrdaNgia
+X-Received: by 2002:a17:903:2410:b0:2ef:cf88:25e1 with SMTP id
+ d9443c01a7336-2f03ef59bd9mr440868795ad.5.1796277589704; 
+ Wed, 02 Dec 2026 21:59:49 -0800 (PST)
 Received: from [127.0.1.1] ([183.6.125.102]) by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f0d537a522sm142086775ad.47.2026.12.02.21.59.54
+ d9443c01a7336-2f0d537a522sm142086775ad.47.2026.12.02.21.59.45
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 21:59:58 -0800 (PST)
+ Wed, 02 Dec 2026 21:59:49 -0800 (PST)
 From: WX Chen <wxchen0913@gmail.com>
-Date: Thu, 03 Dec 2026 13:59:19 +0800
-Subject: [PATCH 3/3] target/riscv: Use GVEC for vmacc.vv and vnmsac.vv
+Date: Thu, 03 Dec 2026 13:59:17 +0800
+Subject: [PATCH 1/3] target/riscv: Add a macro for three-operand integer
+ vector helpers
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-optim-rvv_gvec-v1-3-062bda6c3495@gmail.com>
+Message-Id: <20261203-optim-rvv_gvec-v1-1-062bda6c3495@gmail.com>
 References: <20261203-optim-rvv_gvec-v1-0-062bda6c3495@gmail.com>
 In-Reply-To: <20261203-optim-rvv_gvec-v1-0-062bda6c3495@gmail.com>
 To: qemu-devel@nongnu.org
@@ -86,15 +87,15 @@ Cc: Palmer Dabbelt <palmer@dabbelt.com>,
  Richard Henderson <richard.henderson@linaro.org>, 
  WX Chen <wxchen0913@gmail.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796277580; l=7380;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796277580; l=2068;
  i=wxchen0913@gmail.com; s=20260725; h=from:subject:message-id;
- bh=NGcyHUBbKlqRScE515YkAJ5PaSH/kqy8VxJrzQtHf/8=;
- b=ulYO0kIavZ0djg/l/dZkO/+o1+bMv23yTWUIxlU/II2CmT9SXY4WQjSf48zKBF9zyVkSCU0vS
- fhoDAU3l3OHBAnfY3R2XQPCE75PZDvs7B0gYLswuseJh/WFdN6ScQvx
+ bh=VSH0e3i5R6Vy5jcwVxspdt4oAf9sQhiEQIhsV+yjjgg=;
+ b=5AYM/dEDzuwSVoHcZGZg1H0NmByqSK4FZcqOGHQFHQLmTI39Z4zddQ1k80jbkN5NzYATURvgs
+ x7FseUfd+CHCtafTEgrpuwZrylHXE50WJNM2OOI7mnhifCSPYVm+w75
 X-Developer-Key: i=wxchen0913@gmail.com; a=ed25519;
  pk=FX63IRxmtz1BCNzHxOOWDPTo8L/D0YUxlIKc1WKi7wo=
-Received-SPF: pass client-ip=2607:f8b0:4864:20::629;
- envelope-from=wxchen0913@gmail.com; helo=mail-pl1-x629.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::630;
+ envelope-from=wxchen0913@gmail.com; helo=mail-pl1-x630.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -122,190 +123,49 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add GVEC inline expansion and helpers for vmacc.vv and vnmsac.vv.
+Add GEN_VEC_OPIVV3 to generate GVEC helpers that read two source
+elements and the old destination element.
+
+Here I separate the arithmetic and storage type considering that the
+type narrower than int will be promoted to signed int in C, which
+may cause undefined signed integer overflow.
+
+The following patches use this macro for single-width integer
+multiply-add and multiply-subtract instructions:
+- vmadd.vv
+- vnmsub.vv
+- vmacc.vv
+- vnmsac.vv
 
 Signed-off-by: WX Chen <wxchen0913@gmail.com>
 ---
- target/riscv/helper.h                       |   8 ++
- target/riscv/tcg/insn_trans/trans_rvv.c.inc | 115 +++++++++++++++++++++++++++-
- target/riscv/tcg/vector_helper.c            |  10 +++
- 3 files changed, 131 insertions(+), 2 deletions(-)
+ target/riscv/tcg/vector_helper.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/target/riscv/helper.h b/target/riscv/helper.h
-index dea63603842ba7d2847ac47f6887634bdd90619f..83849618854520d60b16fe00b8b2b465e6aee814 100644
---- a/target/riscv/helper.h
-+++ b/target/riscv/helper.h
-@@ -597,10 +597,18 @@ DEF_HELPER_6(vmacc_vv_b, void, ptr, ptr, ptr, ptr, env, i32)
- DEF_HELPER_6(vmacc_vv_h, void, ptr, ptr, ptr, ptr, env, i32)
- DEF_HELPER_6(vmacc_vv_w, void, ptr, ptr, ptr, ptr, env, i32)
- DEF_HELPER_6(vmacc_vv_d, void, ptr, ptr, ptr, ptr, env, i32)
-+DEF_HELPER_FLAGS_4(vec_vmacc8, TCG_CALL_NO_RWG, void, ptr, ptr, ptr, i32)
-+DEF_HELPER_FLAGS_4(vec_vmacc16, TCG_CALL_NO_RWG, void, ptr, ptr, ptr, i32)
-+DEF_HELPER_FLAGS_4(vec_vmacc32, TCG_CALL_NO_RWG, void, ptr, ptr, ptr, i32)
-+DEF_HELPER_FLAGS_4(vec_vmacc64, TCG_CALL_NO_RWG, void, ptr, ptr, ptr, i32)
- DEF_HELPER_6(vnmsac_vv_b, void, ptr, ptr, ptr, ptr, env, i32)
- DEF_HELPER_6(vnmsac_vv_h, void, ptr, ptr, ptr, ptr, env, i32)
- DEF_HELPER_6(vnmsac_vv_w, void, ptr, ptr, ptr, ptr, env, i32)
- DEF_HELPER_6(vnmsac_vv_d, void, ptr, ptr, ptr, ptr, env, i32)
-+DEF_HELPER_FLAGS_4(vec_vnmsac8, TCG_CALL_NO_RWG, void, ptr, ptr, ptr, i32)
-+DEF_HELPER_FLAGS_4(vec_vnmsac16, TCG_CALL_NO_RWG, void, ptr, ptr, ptr, i32)
-+DEF_HELPER_FLAGS_4(vec_vnmsac32, TCG_CALL_NO_RWG, void, ptr, ptr, ptr, i32)
-+DEF_HELPER_FLAGS_4(vec_vnmsac64, TCG_CALL_NO_RWG, void, ptr, ptr, ptr, i32)
- DEF_HELPER_6(vmadd_vv_b, void, ptr, ptr, ptr, ptr, env, i32)
- DEF_HELPER_6(vmadd_vv_h, void, ptr, ptr, ptr, ptr, env, i32)
- DEF_HELPER_6(vmadd_vv_w, void, ptr, ptr, ptr, ptr, env, i32)
-diff --git a/target/riscv/tcg/insn_trans/trans_rvv.c.inc b/target/riscv/tcg/insn_trans/trans_rvv.c.inc
-index 5a4906b83d6d700e9f5f4f1cd6644705e5f6a081..afddccb8907665a01a98fd9b6e290d0cf0fc9f08 100644
---- a/target/riscv/tcg/insn_trans/trans_rvv.c.inc
-+++ b/target/riscv/tcg/insn_trans/trans_rvv.c.inc
-@@ -2125,13 +2125,124 @@ GEN_OPIVX_WIDEN_TRANS(vwmulu_vx, opivx_widen_check)
- GEN_OPIVX_WIDEN_TRANS(vwmulsu_vx, opivx_widen_check)
- 
- /* Vector Single-Width Integer Multiply-Add Instructions */
--GEN_OPIVV_TRANS(vmacc_vv, opivv_check)
--GEN_OPIVV_TRANS(vnmsac_vv, opivv_check)
- GEN_OPIVX_TRANS(vmacc_vx, opivx_check)
- GEN_OPIVX_TRANS(vnmsac_vx, opivx_check)
- GEN_OPIVX_TRANS(vmadd_vx, opivx_check)
- GEN_OPIVX_TRANS(vnmsub_vx, opivx_check)
- 
-+static void gen_vmacc_vec(unsigned vece, TCGv_vec d, TCGv_vec a, TCGv_vec b)
-+{
-+    tcg_gen_mul_vec(vece, a, a, b);
-+    tcg_gen_add_vec(vece, d, d, a);
-+}
-+
-+static void gen_vmacc_i32(TCGv_i32 d, TCGv_i32 a, TCGv_i32 b)
-+{
-+    tcg_gen_mul_i32(a, a, b);
-+    tcg_gen_add_i32(d, d, a);
-+}
-+
-+static void gen_vmacc_i64(TCGv_i64 d, TCGv_i64 a, TCGv_i64 b)
-+{
-+    tcg_gen_mul_i64(a, a, b);
-+    tcg_gen_add_i64(d, d, a);
-+}
-+
-+static void gen_vnmsac_vec(unsigned vece, TCGv_vec d, TCGv_vec a, TCGv_vec b)
-+{
-+    tcg_gen_mul_vec(vece, a, a, b);
-+    tcg_gen_sub_vec(vece, d, d, a);
-+}
-+
-+static void gen_vnmsac_i32(TCGv_i32 d, TCGv_i32 a, TCGv_i32 b)
-+{
-+    tcg_gen_mul_i32(a, a, b);
-+    tcg_gen_sub_i32(d, d, a);
-+}
-+
-+static void gen_vnmsac_i64(TCGv_i64 d, TCGv_i64 a, TCGv_i64 b)
-+{
-+    tcg_gen_mul_i64(a, a, b);
-+    tcg_gen_sub_i64(d, d, a);
-+}
-+
-+static void tcg_gen_gvec_vmacc_vv(unsigned vece, uint32_t dofs,
-+                                  uint32_t aofs, uint32_t bofs,
-+                                  uint32_t oprsz, uint32_t maxsz)
-+{
-+    static const TCGOpcode vecop_list[] = {
-+        INDEX_op_mul_vec, INDEX_op_add_vec, 0
-+    };
-+    static const GVecGen3 vmacc_op[4] = {
-+        { .fniv = gen_vmacc_vec,
-+          .fno = gen_helper_vec_vmacc8,
-+          .load_dest = true,
-+          .opt_opc = vecop_list,
-+          .vece = MO_8 },
-+        { .fniv = gen_vmacc_vec,
-+          .fno = gen_helper_vec_vmacc16,
-+          .load_dest = true,
-+          .opt_opc = vecop_list,
-+          .vece = MO_16 },
-+        { .fni4 = gen_vmacc_i32,
-+          .fniv = gen_vmacc_vec,
-+          .fno = gen_helper_vec_vmacc32,
-+          .load_dest = true,
-+          .opt_opc = vecop_list,
-+          .vece = MO_32 },
-+        { .fni8 = gen_vmacc_i64,
-+          .fniv = gen_vmacc_vec,
-+          .fno = gen_helper_vec_vmacc64,
-+          .load_dest = true,
-+          .prefer_i64 = true,
-+          .opt_opc = vecop_list,
-+          .vece = MO_64 },
-+    };
-+
-+    tcg_debug_assert(vece <= MO_64);
-+    tcg_gen_gvec_3(dofs, aofs, bofs, oprsz, maxsz, &vmacc_op[vece]);
-+}
-+
-+static void tcg_gen_gvec_vnmsac_vv(unsigned vece, uint32_t dofs,
-+                                   uint32_t aofs, uint32_t bofs,
-+                                   uint32_t oprsz, uint32_t maxsz)
-+{
-+    static const TCGOpcode vecop_list[] = {
-+        INDEX_op_mul_vec, INDEX_op_sub_vec, 0
-+    };
-+    static const GVecGen3 vnmsac_op[4] = {
-+        { .fniv = gen_vnmsac_vec,
-+          .fno = gen_helper_vec_vnmsac8,
-+          .load_dest = true,
-+          .opt_opc = vecop_list,
-+          .vece = MO_8 },
-+        { .fniv = gen_vnmsac_vec,
-+          .fno = gen_helper_vec_vnmsac16,
-+          .load_dest = true,
-+          .opt_opc = vecop_list,
-+          .vece = MO_16 },
-+        { .fni4 = gen_vnmsac_i32,
-+          .fniv = gen_vnmsac_vec,
-+          .fno = gen_helper_vec_vnmsac32,
-+          .load_dest = true,
-+          .opt_opc = vecop_list,
-+          .vece = MO_32 },
-+        { .fni8 = gen_vnmsac_i64,
-+          .fniv = gen_vnmsac_vec,
-+          .fno = gen_helper_vec_vnmsac64,
-+          .load_dest = true,
-+          .prefer_i64 = true,
-+          .opt_opc = vecop_list,
-+          .vece = MO_64 },
-+    };
-+
-+    tcg_debug_assert(vece <= MO_64);
-+    tcg_gen_gvec_3(dofs, aofs, bofs, oprsz, maxsz, &vnmsac_op[vece]);
-+}
-+
-+GEN_OPIVV_GVEC_TRANS(vmacc_vv, vmacc_vv)
-+GEN_OPIVV_GVEC_TRANS(vnmsac_vv, vnmsac_vv)
-+
- static void gen_vmadd_vec(unsigned vece, TCGv_vec d, TCGv_vec a, TCGv_vec b)
- {
-     tcg_gen_mul_vec(vece, b, b, d);
 diff --git a/target/riscv/tcg/vector_helper.c b/target/riscv/tcg/vector_helper.c
-index bfef44a70534bca8a8087bf4fbcea721198b79b0..8897b63c5044cb48822d8bf342cadca09acf4134 100644
+index 917a48b5106fbbafe46b7a10a5febcd4d003eb69..79908fae0b42e6e47578f98214b860bffd80d6a7 100644
 --- a/target/riscv/tcg/vector_helper.c
 +++ b/target/riscv/tcg/vector_helper.c
-@@ -2062,6 +2062,16 @@ GEN_VEXT_VV(vnmsub_vv_h, 2)
- GEN_VEXT_VV(vnmsub_vv_w, 4)
- GEN_VEXT_VV(vnmsub_vv_d, 8)
+@@ -2012,6 +2012,19 @@ static void do_##NAME(void *vd, void *vs1, void *vs2, int i)       \
+     *((TD *)vd + HD(i)) = OP(s2, s1, d);                           \
+ }
  
-+GEN_VEC_OPIVV3(vec_vmacc8, uint8_t, uint32_t, DO_MACC)
-+GEN_VEC_OPIVV3(vec_vmacc16, uint16_t, uint32_t, DO_MACC)
-+GEN_VEC_OPIVV3(vec_vmacc32, uint32_t, uint32_t, DO_MACC)
-+GEN_VEC_OPIVV3(vec_vmacc64, uint64_t, uint64_t, DO_MACC)
++#define GEN_VEC_OPIVV3(NAME, ETYPE, ATYPE, OP)                               \
++void HELPER(NAME)(void *d, void *a, void *b, uint32_t desc)                  \
++{                                                                            \
++    intptr_t oprsz = simd_oprsz(desc);                                       \
++    intptr_t i;                                                              \
++                                                                             \
++    for (i = 0; i < oprsz; i += sizeof(ETYPE)) {                             \
++        *(ETYPE *)(d + i) = OP((ATYPE)(*(ETYPE *)(a + i)),                   \
++                               (ATYPE)(*(ETYPE *)(b + i)),                   \
++                               (ATYPE)(*(ETYPE *)(d + i)));                  \
++    }                                                                        \
++}
 +
-+GEN_VEC_OPIVV3(vec_vnmsac8, uint8_t, uint32_t, DO_NMSAC)
-+GEN_VEC_OPIVV3(vec_vnmsac16, uint16_t, uint32_t, DO_NMSAC)
-+GEN_VEC_OPIVV3(vec_vnmsac32, uint32_t, uint32_t, DO_NMSAC)
-+GEN_VEC_OPIVV3(vec_vnmsac64, uint64_t, uint64_t, DO_NMSAC)
-+
- GEN_VEC_OPIVV3(vec_vmadd8, uint8_t, uint32_t, DO_MADD)
- GEN_VEC_OPIVV3(vec_vmadd16, uint16_t, uint32_t, DO_MADD)
- GEN_VEC_OPIVV3(vec_vmadd32, uint32_t, uint32_t, DO_MADD)
+ #define DO_MACC(N, M, D) (M * N + D)
+ #define DO_NMSAC(N, M, D) (-(M * N) + D)
+ #define DO_MADD(N, M, D) (M * D + N)
 
 -- 
 2.48.1
