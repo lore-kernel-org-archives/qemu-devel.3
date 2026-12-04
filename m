@@ -1,77 +1,97 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5B41606A335
-	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 13:07:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94EFA606A33D
+	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 13:20:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZPl+V9Zv
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ecfaZuob
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZT0C-0005CL-D6; Fri, 04 Dec 2026 08:07:05 -0500
+	id 1xZTCa-0002DN-RI; Fri, 04 Dec 2026 08:19:52 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xZSyd-0003cB-80
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 08:05:31 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xZSyZ-0003YD-DL
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 08:05:26 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796389523;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=ljz5ttCJftboQ6vtSGr4EVVdrKL+3A+Y6FJxwE6Krko=;
- b=ZPl+V9ZvA6PDpdikvBuQJIZM9igSvwVn9tuuwkAzAo/zUgSGsq4AAm6mqAhQPwgSt9WlXR
- HL1DChWasrobgSAjhi1WLn1gcwwDz0+9u2yeumS8xqOAW0XU5xGiDxDUjH5YTR73Pjr940
- AgSiTBgL8D714EnnzFDUY3zuPywIneQ=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-616-3II__w2pNLCac3GChwqreQ-1; Fri,
- 4 Dec 2026 13:05:17 +0000
-X-MC-Unique: 3II__w2pNLCac3GChwqreQ-1
-X-Mimecast-MFC-AGG-ID: 3II__w2pNLCac3GChwqreQ_1796389517
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id D73C6191BF1B; Fri,  4 Dec 2026 13:05:16 +0000 (UTC)
-Received: from berrange.csb (headnet04.pony-001.prod.iad2.dc.redhat.com
- [10.2.32.116])
- by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id AA0531954236; Fri,  4 Dec 2026 13:05:15 +0000 (UTC)
-From: =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>
+ (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
+ id 1xZTCZ-0002CU-Ch
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 08:19:51 -0500
+Received: from mail-wr1-x430.google.com ([2a00:1450:4864:20::430])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
+ id 1xZTCX-0004tO-FX
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 08:19:51 -0500
+Received: by mail-wr1-x430.google.com with SMTP id
+ ffacd0b85a97d-4c84abcb549so759608f8f.1
+ for <qemu-devel@nongnu.org>; Fri, 04 Dec 2026 05:19:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1796390388; x=1796995188; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=yNx/ebD8y6d6My7fUlHh0oX04hU2S8EgCZJByev6SwE=;
+ b=ecfaZuobhrgt9cR4lAvQ3OTxO1sJ8YviO5+LltvgaunsDKH2HBpPOsWK6pw66cx1lz
+ sSt51M15jUJSt2/1wIVg61CBPwC6PxE2il08u+fuNqWYhRgkgWuPpLuL3dwa2oQ04ozP
+ j+PacEuQM6Cie5TE+mARp3/sM3ASDXYSvnWmZQVEi8e4bWQ+BOji0kfbVtDy53Wg9vem
+ j5CYA8HpnIxLUlqcFmALroPQQ/z15pgYNg5haqIUPg/Q6gk3ylKMN3fl5GKORKd3bXtx
+ O0fLw9Hto9NDnxY9izvorInDT0Tu7Tj0cu+58J7evRvu2dx4lguRAUnBfJqlBPQqMXLg
+ /bUw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796390388; x=1796995188;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=yNx/ebD8y6d6My7fUlHh0oX04hU2S8EgCZJByev6SwE=;
+ b=c9UukL+dpW3Vs7Ni/fIVy1PTjvJh9q9X1oRWgrko17clDvHDnqQWPyh3izgceLGjOv
+ /Ykzx4U6bPiLd5o4Whl5QQtphqxJxgpo7Bcdc6JRClu5GO/lWNbRdY0Chq+NLT5z1PFD
+ sJvfVzgpCkvWua3wlIB/MpeHLgs0xBxembCPk5ZuGJKD7mqsmG3mqNsZGE039e5nP/ja
+ ulUVm3T5FJgHAZuWzuc1VypRnXLwGhFTh+ZtEoTMJeTiPCr44NvzJZkStQ/K8d1DJVqf
+ zUHBzswsDuh7ZcCoM0F2fIaYW6yh4en1ojDn560IA0Xh27rcJIyUWNan4+VTcJYyyPeu
+ 6WTQ==
+X-Gm-Message-State: APuU4Z/9ihDXhQ9ClYHLxMj8N2Ld6gLP7MCwlLdQNKdAWm4Uv6XtPT3M
+ Yc9V4FO0JDLfglMxYU6e4pB/GcFzOP8fiHbRY/mI+MKF7Wr0WHH0q8msKrENfgYUQvx4tabYkIA
+ x/6Oo
+X-Gm-Gg: AZFdTZeMPJDiruV+EPUKHeSKHBWGahDvNg0sP60qqAFKcUYZ28Oq3mtP9/kusr60eIo
+ FKMGLrjdRHA2MwWOp/5+JkqP/g2eK5cxeDik1nzuvyOnds+pig47b0t5Z16NpK7pB75XrE87pKg
+ Poa7M+94TfrK7YIuC4bGj0wNKc7HyCXNU8zhk7eJ95X1EZhT1CdViSzJ9kqqfKMdLMoWkKK7zyq
+ 2ysvOFzB+/wzichtOeyYa6DFiCO9/l0SVyY4zQKP4Xjuu8bak267qsVV9yyQz2eFIuG6hkrDQ1N
+ WgfwwAcJQJk8N79ePa/XHyaqsBM/XazDxZP9NxAOArCwX9QeBeP/Af1aHHKJtb3/bgbO93f02rH
+ 5bGVNhZH0c0V8MUpxoho6aKmwFBhDHGrhEru3HST+bXCNXesWrq2iPfkkza3fN7vWX8uET5Hswa
+ a5ifXBbwCsgtofN9SizjvnuLddfaOEkuAHL31iba54/S+UyTL2weobuR/kLmhzi80Gwd3jHLDWi
+ ysi8cbvErmLYDsCJ358nZN2rp3wYbPCDLzW0evvF3rtbsuvg/DtyyG4x/cNy+r2x7ap24mtHSo2
+ +4fBPX/qupKdWsKehF6ZCtm5olNp8F88tgBjTV3ts10yzvdaYm1XYwS/B/RN8FKsTY1jhGjrJh7
+ o2NnvWkHHxil6hRVyEk1ZVTTViIY/WBpqXKHP80s/TUoCSOSbecQ+Q8E=
+X-Received: by 2002:a05:6000:18a5:b0:4b9:8ac3:f5fa with SMTP id
+ ffacd0b85a97d-4d1ec16d4b7mr4068079f8f.48.1796390387686; 
+ Fri, 04 Dec 2026 05:19:47 -0800 (PST)
+Received: from lanath.. (wildly.archaic.org.uk. [81.2.115.145])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4d1738cfb80sm5342097f8f.36.2026.12.04.05.19.46
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 04 Dec 2026 05:19:47 -0800 (PST)
+From: Peter Maydell <peter.maydell@linaro.org>
 To: qemu-devel@nongnu.org
-Cc: =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>,
- Thomas Huth <thuth@redhat.com>,
- =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>
-Subject: [PULL 3/4] tests/functional: update to newer sunxi kernels again
-Date: Fri,  4 Dec 2026 13:05:09 +0000
-Message-ID: <20261204130510.855744-4-berrange@redhat.com>
-In-Reply-To: <20261204130510.855744-1-berrange@redhat.com>
-References: <20261204130510.855744-1-berrange@redhat.com>
+Cc: Jason Wang <jasowangio@gmail.com>, Stefan Hajnoczi <stefanha@redhat.com>,
+ Fam Zheng <fam@euphon.net>,
+ Manos Pitsidianakis <manos.pitsidianakis@linaro.org>,
+ =?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>,
+ Samuel Thibault <samuel.thibault@ens-lyon.org>,
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Huth <thuth@redhat.com>,
+ qemu-rust@nongnu.org
+Subject: [PATCH 0/6] util/qemu-timer: Support reentrancy guard and use in
+ pcnet, hcd-xhci
+Date: Fri,  4 Dec 2026 13:19:40 +0000
+Message-ID: <20261204131946.2175006-1-peter.maydell@linaro.org>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=berrange@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: 4
-X-Spam_score: 0.4
-X-Spam_bar: /
-X-Spam_report: (0.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.142,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+Received-SPF: pass client-ip=2a00:1450:4864:20::430;
+ envelope-from=peter.maydell@linaro.org; helo=mail-wr1-x430.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -83,234 +103,80 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-21.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The recent update to 6.6.44 kernels did not survive long, before
-armbian purged that version from their download site.
+It's common for devices that use QEMU timers to do things in their
+timer callbacks that may either directly be a DMA operation, or to
+call out to other device models (e.g.  by setting an interrupt) that
+might indirectly trigger a DMA operation.  If the guest can arrange
+for that DMA operation to be to an address which is in the device's
+own memory-mapped registers, the device code will be re-entered in a
+way it doesn't expect.
 
-Update to the newer 6.18.65 version that is the newest version
-published which has 'linux-image-current' kernels for sunxi.
+Our mechanism for avoiding that is the MemReentrancyGuard.  We
+automatically set that when calling into a device's memory operation
+read and write functions, and if the device directly uses the QEMUBH
+API they can ask for the BH callbacks to be guarded (via e.g.
+aio_bh_new_guarded() or qemu_bh_new_guarded()), but for a timer
+callback the device has to manually enable its guard.  We did that
+for the USB XHCI device in commit f91b0544fe1f ("hw/usb/hcd-xhci: Set
+reentrancy guard in timer functions").
 
-The newer kernels do not detect a gmac device, possibly due to
-the driver being disabled.
+To make it less awkward for devices to enable a reentrancy guard for
+their timer callbacks, add support for the guard to the QEMU timer
+API, in the same way that we did for the BH API in commit 9c86c97f12
+("async: Add an optional reentrancy guard to the BH API").
 
-Reviewed-by: Thomas Huth <thuth@redhat.com>
-Reviewed-by: Alex Bennée <alex.bennee@linaro.org>
-Tested-by: Alex Bennée <alex.bennee@linaro.org>
-Signed-off-by: Daniel P. Berrangé <berrange@redhat.com>
----
- tests/functional/arm/test_bpim2u.py     | 26 ++++++++++++++-----------
- tests/functional/arm/test_cubieboard.py | 16 +++++++--------
- tests/functional/arm/test_orangepi.py   | 20 +++++++++----------
- tests/functional/arm/test_replay.py     | 12 ++++++------
- 4 files changed, 39 insertions(+), 35 deletions(-)
+This patchset updates the timer API, reworks the hcd-xhci fix to use
+it instead of manually enabling the guard, and uses the new API to fix
+a bug in the pcnet device. (This isn't a security issue as that device
+is outside the security umbrella.)
 
-diff --git a/tests/functional/arm/test_bpim2u.py b/tests/functional/arm/test_bpim2u.py
-index e6fd80ae9d0..69cb3e6f31f 100755
---- a/tests/functional/arm/test_bpim2u.py
-+++ b/tests/functional/arm/test_bpim2u.py
-@@ -10,14 +10,16 @@
- from qemu_test import skipBigDataTest
- from qemu_test.utils import image_pow2ceil_expand
- 
-+from unittest import skip
-+
- 
- class BananaPiMachine(LinuxKernelTest):
- 
-     ASSET_DEB = Asset(
--        ('https://apt.armbian.com/pool/main/l/linux-6.6.44/'
--         'linux-image-current-sunxi_24.8.2_armhf__6.6.44-'
--         'S7213-D53de-P4ceb-C697eH5c21-HK01ba-V014b-B58e9-R448a.deb'),
--        'd960131bed01a8bf48882ff133a37826dfdce84138f9a82e0bea331ba795fe78')
-+        ('https://apt.armbian.com/pool/main/l/linux-6.18.65/'
-+         'linux-image-current-sunxi_26.11.4_armhf__6.18.65-'
-+         'S4700-D7c7d-P2865-C70ca-H4b9e-HKff8b-V014b-Bdf9b-CVEfee3-R448a.deb'),
-+        '2884801a24fa8da60b8ee07ec7650c1cc73571a4013c0bf4a986c136bd077715')
- 
-     ASSET_INITRD = Asset(
-         ('https://github.com/groeck/linux-build-test/raw/'
-@@ -38,8 +40,8 @@ class BananaPiMachine(LinuxKernelTest):
-     def test_arm_bpim2u(self):
-         self.set_machine('bpim2u')
-         kernel_path = self.archive_extract(
--            self.ASSET_DEB, member='boot/vmlinuz-6.6.44-current-sunxi')
--        dtb_path = ('usr/lib/linux-image-6.6.44-current-sunxi/'
-+            self.ASSET_DEB, member='boot/vmlinuz-6.18.65-current-sunxi')
-+        dtb_path = ('usr/lib/linux-image-6.18.65-current-sunxi/'
-                     'sun8i-r40-bananapi-m2-ultra.dtb')
-         dtb_path = self.archive_extract(self.ASSET_DEB, member=dtb_path)
- 
-@@ -57,8 +59,8 @@ def test_arm_bpim2u(self):
-     def test_arm_bpim2u_initrd(self):
-         self.set_machine('bpim2u')
-         kernel_path = self.archive_extract(
--            self.ASSET_DEB, member='boot/vmlinuz-6.6.44-current-sunxi')
--        dtb_path = ('usr/lib/linux-image-6.6.44-current-sunxi/'
-+            self.ASSET_DEB, member='boot/vmlinuz-6.18.65-current-sunxi')
-+        dtb_path = ('usr/lib/linux-image-6.18.65-current-sunxi/'
-                     'sun8i-r40-bananapi-m2-ultra.dtb')
-         dtb_path = self.archive_extract(self.ASSET_DEB, member=dtb_path)
-         initrd_path = self.uncompress(self.ASSET_INITRD)
-@@ -84,14 +86,15 @@ def test_arm_bpim2u_initrd(self):
-         # Wait for VM to shut down gracefully
-         self.vm.wait()
- 
-+    @skip("latest armbian sunxi kernels appear to be missing gmac driver")
-     def test_arm_bpim2u_gmac(self):
-         self.set_machine('bpim2u')
-         self.require_netdev('user')
- 
-         deb_path = self.ASSET_DEB.fetch()
-         kernel_path = self.archive_extract(
--            self.ASSET_DEB, member='boot/vmlinuz-6.6.44-current-sunxi')
--        dtb_path = ('usr/lib/linux-image-6.6.44-current-sunxi/'
-+            self.ASSET_DEB, member='boot/vmlinuz-6.18.65-current-sunxi')
-+        dtb_path = ('usr/lib/linux-image-6.18.65-current-sunxi/'
-                     'sun8i-r40-bananapi-m2-ultra.dtb')
-         dtb_path = self.archive_extract(self.ASSET_DEB, member=dtb_path)
-         rootfs_path = self.uncompress(self.ASSET_ROOTFS)
-@@ -118,7 +121,8 @@ def test_arm_bpim2u_gmac(self):
-         exec_command_and_wait_for_pattern(self, 'cat /proc/partitions',
-                                                 'mmcblk')
-         exec_command_and_wait_for_pattern(self, 'ifconfig eth0 up',
--                                                 'eth0: Link is Up')
-+                                                 'eth0: Link is Up',
-+                                                 'No such device')
-         exec_command_and_wait_for_pattern(self, 'udhcpc eth0',
-             'udhcpc: lease of 10.0.2.15 obtained')
-         exec_command_and_wait_for_pattern(self, 'ping -c 3 10.0.2.2',
-diff --git a/tests/functional/arm/test_cubieboard.py b/tests/functional/arm/test_cubieboard.py
-index eeafc26f90d..83c654ad959 100755
---- a/tests/functional/arm/test_cubieboard.py
-+++ b/tests/functional/arm/test_cubieboard.py
-@@ -13,10 +13,10 @@
- class CubieboardMachine(LinuxKernelTest):
- 
-     ASSET_DEB = Asset(
--        ('https://apt.armbian.com/pool/main/l/linux-6.6.44/'
--         'linux-image-current-sunxi_24.8.2_armhf__6.6.44-'
--         'S7213-D53de-P4ceb-C697eH5c21-HK01ba-V014b-B58e9-R448a.deb'),
--        'd960131bed01a8bf48882ff133a37826dfdce84138f9a82e0bea331ba795fe78')
-+        ('https://apt.armbian.com/pool/main/l/linux-6.18.65/'
-+         'linux-image-current-sunxi_26.11.4_armhf__6.18.65-'
-+         'S4700-D7c7d-P2865-C70ca-H4b9e-HKff8b-V014b-Bdf9b-CVEfee3-R448a.deb'),
-+        '2884801a24fa8da60b8ee07ec7650c1cc73571a4013c0bf4a986c136bd077715')
- 
-     ASSET_INITRD = Asset(
-         ('https://github.com/groeck/linux-build-test/raw/'
-@@ -38,8 +38,8 @@ class CubieboardMachine(LinuxKernelTest):
-     def test_arm_cubieboard_initrd(self):
-         self.set_machine('cubieboard')
-         kernel_path = self.archive_extract(
--            self.ASSET_DEB, member='boot/vmlinuz-6.6.44-current-sunxi')
--        dtb_path = ('usr/lib/linux-image-6.6.44-current-sunxi/' +
-+            self.ASSET_DEB, member='boot/vmlinuz-6.18.65-current-sunxi')
-+        dtb_path = ('usr/lib/linux-image-6.18.65-current-sunxi/' +
-                     'sun4i-a10-cubieboard.dtb')
-         dtb_path = self.archive_extract(self.ASSET_DEB, member=dtb_path)
-         initrd_path = self.uncompress(self.ASSET_INITRD)
-@@ -69,8 +69,8 @@ def test_arm_cubieboard_initrd(self):
-     def test_arm_cubieboard_sata(self):
-         self.set_machine('cubieboard')
-         kernel_path = self.archive_extract(
--            self.ASSET_DEB, member='boot/vmlinuz-6.6.44-current-sunxi')
--        dtb_path = ('usr/lib/linux-image-6.6.44-current-sunxi/' +
-+            self.ASSET_DEB, member='boot/vmlinuz-6.18.65-current-sunxi')
-+        dtb_path = ('usr/lib/linux-image-6.18.65-current-sunxi/' +
-                     'sun4i-a10-cubieboard.dtb')
-         dtb_path = self.archive_extract(self.ASSET_DEB, member=dtb_path)
- 
-diff --git a/tests/functional/arm/test_orangepi.py b/tests/functional/arm/test_orangepi.py
-index c9cfdbd67aa..2c690a9dcf0 100755
---- a/tests/functional/arm/test_orangepi.py
-+++ b/tests/functional/arm/test_orangepi.py
-@@ -16,10 +16,10 @@
- class OrangePiMachine(LinuxKernelTest):
- 
-     ASSET_DEB = Asset(
--        ('https://apt.armbian.com/pool/main/l/linux-6.6.44/'
--         'linux-image-current-sunxi_24.8.2_armhf__6.6.44-'
--         'S7213-D53de-P4ceb-C697eH5c21-HK01ba-V014b-B58e9-R448a.deb'),
--        'd960131bed01a8bf48882ff133a37826dfdce84138f9a82e0bea331ba795fe78')
-+        ('https://apt.armbian.com/pool/main/l/linux-6.18.65/'
-+         'linux-image-current-sunxi_26.11.4_armhf__6.18.65-'
-+         'S4700-D7c7d-P2865-C70ca-H4b9e-HKff8b-V014b-Bdf9b-CVEfee3-R448a.deb'),
-+        '2884801a24fa8da60b8ee07ec7650c1cc73571a4013c0bf4a986c136bd077715')
- 
-     ASSET_INITRD = Asset(
-         ('https://github.com/groeck/linux-build-test/raw/'
-@@ -50,8 +50,8 @@ class OrangePiMachine(LinuxKernelTest):
-     def test_arm_orangepi(self):
-         self.set_machine('orangepi-pc')
-         kernel_path = self.archive_extract(
--            self.ASSET_DEB, member='boot/vmlinuz-6.6.44-current-sunxi')
--        dtb_path = ('usr/lib/linux-image-6.6.44-current-sunxi/' +
-+            self.ASSET_DEB, member='boot/vmlinuz-6.18.65-current-sunxi')
-+        dtb_path = ('usr/lib/linux-image-6.18.65-current-sunxi/' +
-                     'sun8i-h3-orangepi-pc.dtb')
-         dtb_path = self.archive_extract(self.ASSET_DEB, member=dtb_path)
- 
-@@ -69,8 +69,8 @@ def test_arm_orangepi(self):
-     def test_arm_orangepi_initrd(self):
-         self.set_machine('orangepi-pc')
-         kernel_path = self.archive_extract(
--            self.ASSET_DEB, member='boot/vmlinuz-6.6.44-current-sunxi')
--        dtb_path = ('usr/lib/linux-image-6.6.44-current-sunxi/' +
-+            self.ASSET_DEB, member='boot/vmlinuz-6.18.65-current-sunxi')
-+        dtb_path = ('usr/lib/linux-image-6.18.65-current-sunxi/' +
-                     'sun8i-h3-orangepi-pc.dtb')
-         dtb_path = self.archive_extract(self.ASSET_DEB, member=dtb_path)
-         initrd_path = self.uncompress(self.ASSET_INITRD)
-@@ -100,8 +100,8 @@ def test_arm_orangepi_sd(self):
-         self.set_machine('orangepi-pc')
-         self.require_netdev('user')
-         kernel_path = self.archive_extract(
--            self.ASSET_DEB, member='boot/vmlinuz-6.6.44-current-sunxi')
--        dtb_path = ('usr/lib/linux-image-6.6.44-current-sunxi/' +
-+            self.ASSET_DEB, member='boot/vmlinuz-6.18.65-current-sunxi')
-+        dtb_path = ('usr/lib/linux-image-6.18.65-current-sunxi/' +
-                     'sun8i-h3-orangepi-pc.dtb')
-         dtb_path = self.archive_extract(self.ASSET_DEB, member=dtb_path)
-         rootfs_path = self.uncompress(self.ASSET_ROOTFS)
-diff --git a/tests/functional/arm/test_replay.py b/tests/functional/arm/test_replay.py
-index ee61f475930..b8015e2ee52 100755
---- a/tests/functional/arm/test_replay.py
-+++ b/tests/functional/arm/test_replay.py
-@@ -24,10 +24,10 @@ def test_virt(self):
-         self.run_rr(kernel_path, kernel_command_line, console_pattern, shift=1)
- 
-     ASSET_CUBIE_KERNEL = Asset(
--        ('https://apt.armbian.com/pool/main/l/linux-6.6.44/'
--         'linux-image-current-sunxi_24.8.2_armhf__6.6.44-'
--         'S7213-D53de-P4ceb-C697eH5c21-HK01ba-V014b-B58e9-R448a.deb'),
--        'd960131bed01a8bf48882ff133a37826dfdce84138f9a82e0bea331ba795fe78')
-+        ('https://apt.armbian.com/pool/main/l/linux-6.18.65/'
-+         'linux-image-current-sunxi_26.11.4_armhf__6.18.65-'
-+         'S4700-D7c7d-P2865-C70ca-H4b9e-HKff8b-V014b-Bdf9b-CVEfee3-R448a.deb'),
-+        '2884801a24fa8da60b8ee07ec7650c1cc73571a4013c0bf4a986c136bd077715')
- 
-     ASSET_CUBIE_INITRD = Asset(
-         ('https://github.com/groeck/linux-build-test/raw/'
-@@ -37,9 +37,9 @@ def test_virt(self):
-     def test_cubieboard(self):
-         self.set_machine('cubieboard')
-         kernel_path = self.archive_extract(self.ASSET_CUBIE_KERNEL,
--            member='boot/vmlinuz-6.6.44-current-sunxi')
-+            member='boot/vmlinuz-6.18.65-current-sunxi')
-         dtb_path = self.archive_extract(self.ASSET_CUBIE_KERNEL,
--            member='usr/lib/linux-image-6.6.44-current-sunxi/sun4i-a10-cubieboard.dtb')
-+            member='usr/lib/linux-image-6.18.65-current-sunxi/sun4i-a10-cubieboard.dtb')
-         initrd_path = self.uncompress(self.ASSET_CUBIE_INITRD)
- 
-         kernel_command_line = (self.KERNEL_COMMON_COMMAND_LINE +
+There are a lot of timer_new* and timer_init* variants; I have only
+added versions that let you set the guard for the specific case that I
+needed for this device, rather than adding a lot of new wrapper
+functions with no callers. We can add others as we need them.
+
+NB: the change to the Rust code is a one-liner to pass an extra
+NULL argument, but it is essentially untested by me.
+
+Side question that I thought of while doing this: should the code that
+enables a reentrancy guard take a QOM reference on the device while it
+holds the guard? This timer code, like the AIO code, imposes an
+implicit requirement that the AIO BH or timer callback doesn't
+actually free the device (since it holds a pointer to the
+MemReentrancyGuard across the callback call).  That seems reasonable,
+but maybe holding a ref would be more bulletproof?
+
+thanks
+-- PMM
+
+Peter Maydell (6):
+  util/qemu-timer: Make timerlist_run_timers() file local
+  util/qemu-timer: Add optional reentrancy guard to the timer API
+  util/qemu-timer: Add MemRentrancyGuard to timer_{init,new}_full()
+  util/qemu_timer: Add timer_new_ns_guarded()
+  hw/usb/hcd-xhci: Use timer reentrancy-guard API
+  hw/net/pcnet: Use timer_new_ns_guarded()
+
+ include/qemu/aio.h             |  8 ++---
+ include/qemu/timer.h           | 56 +++++++++++++++++++++++++---------
+ hw/net/pcnet.c                 |  4 ++-
+ hw/usb/hcd-xhci.c              | 20 ++++--------
+ net/slirp.c                    |  4 +--
+ tests/unit/ptimer-test-stubs.c |  4 ++-
+ ui/input.c                     |  3 +-
+ util/qemu-timer.c              | 44 +++++++++++++++++++++++---
+ rust/util/src/timer.rs         |  1 +
+ util/trace-events              |  3 ++
+ 10 files changed, 105 insertions(+), 42 deletions(-)
+
 -- 
-2.56.1
+2.43.0
 
 
