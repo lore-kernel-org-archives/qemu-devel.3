@@ -1,90 +1,92 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE6E1606A322
-	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 05:08:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1307C606A32D
+	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 05:09:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kIjWnaO6
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YXQTZeZ1
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZLWf-0004l6-3u; Fri, 04 Dec 2026 00:08:06 -0500
+	id 1xZLWM-0004eF-CW; Fri, 04 Dec 2026 00:07:48 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xZLWV-0004ho-7U
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 00:07:55 -0500
-Received: from mail-pl1-x632.google.com ([2607:f8b0:4864:20::632])
+ id 1xZLWD-0004cb-4H
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 00:07:38 -0500
+Received: from mail-pf1-x42b.google.com ([2607:f8b0:4864:20::42b])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xZLWK-0002Fx-TU
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 00:07:49 -0500
-Received: by mail-pl1-x632.google.com with SMTP id
- d9443c01a7336-2f041f88577so3743245ad.1
- for <qemu-devel@nongnu.org>; Thu, 03 Dec 2026 21:07:41 -0800 (PST)
+ id 1xZLWA-0002DR-Mc
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 00:07:36 -0500
+Received: by mail-pf1-x42b.google.com with SMTP id
+ d2e1a72fcca58-8b612fd74e1so260307b3a.0
+ for <qemu-devel@nongnu.org>; Thu, 03 Dec 2026 21:07:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796360860; x=1796965660; darn=nongnu.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=0AaRXaUikneGAOAL9SdJVp845OSLcEXh7SXz+QAtSSw=;
- b=kIjWnaO6/Juvjy1brnP8ZcevpuDFvJwF3p4KmXMSSHqSa1kj5x9aQ3xHGwxe+ml5X3
- njwUhDpzDKQCziQYbOIBepMU9G+HXwRltizNrQnPU9IPtb9acqMzN1z6jBPhaNZdtVTO
- J3HuaNmG5qydrpCKbeIFLHq/FPqWIHDuxDqFJVx1SuSSJeTYCouSCvHaqEHyki3YH0Gr
- fxPAGiirUlMwE1Uxj4ewXV7SWgVowyuSytI80L+uYNnz8JTBhZnsyiOEy3FiLs6/3Nl+
- skkuzRcVokvF10+ZRasdoVR2rr4DtKbBRcHO/xzX8RskbM8gdMo1CplufyMJWXMSKqDZ
- nyEA==
+ d=gmail.com; s=20260707; t=1796360851; x=1796965651; darn=nongnu.org;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=KvLJPKq7EhbXOoAHvf6wHlcromIlTc+yNoJQtTsmJRk=;
+ b=YXQTZeZ1Fr7TNW4VKmQRVbRN4anK6GNyH4YzMj5zK71t/pYpwvmCYmXQQaPAxYYJbI
+ S35MuLfSWpBPzuYqODKc0rZ/kUuBswt+RYG3k3ujhJfZ8uvIudgQF6QBjnUMWDHCaPMx
+ 4/tGSsrT92UYKQxJdXssyMkBGX7YlGBt5XP5igzssmZiNjxuaakQZ+ex2BMg2/87GCFj
+ ITkfpFykVC5v6XIwyKvlGbl9qf4aKWpi/QdEpzALieCu4tDhq/O/GOx8iBtcMu5XuvJp
+ +XGk+UY7EBNmluvQThOYfgxkegt5P2rvMHcpESqPUOdNgRRVAvm1CryXUUDMkOwVkx1t
+ OXxQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796360860; x=1796965660;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=0AaRXaUikneGAOAL9SdJVp845OSLcEXh7SXz+QAtSSw=;
- b=C7BxtUFwII9XHTgC8r8DB116o/XBHJr6fcrPN7UvBmfDwvy/SFCKAG+b52RARwEv4D
- nlNtHaUOMYxUszWvmZkIak0bDQ45bTLtQbuNAkpNDWHWgZABaJm5sfiraoC45j6CbNba
- 8BLNXnRocTqXdZmoYt7FMB9fa9nvD9oOBOhW/T3SnnIhmJ2ieDKvTH+P0KVjx7nWqBOv
- MGexsc6LLfWJyvqLVmEwkuy/2GoLWXb5Fk6xA/YcYt8JzxkF5nNklIRsfBLqXK359Dk4
- QlFkt0BDmhursfY1bP0KJqjPiTPuDT4Rjb/9v6xABWL/d6iAe2aPc8puf5R/+QY3CCx7
- QGpw==
-X-Gm-Message-State: APuU4Z/x0fLEbkPPi0T6ttwYAX97dzLuTe2gUdLobKotmQhNHXCSv7LX
- d3SeSGUbM4QWtNb0XMg5Vl+yAMyVuJtm1lPJVtI1FMvpsyqC3FybJgQspZ4eDb+RMak=
-X-Gm-Gg: AZFdTZeRf+oWvBzIYkuCKM6laVdBaAHXJcD6Of2d08Q5wnzoHcTkHRRZ/srTFTwnd3r
- 9lSwMVtRXPoGnXi3hLZEpfOrryALFngC//ALCrOzVobrjhhwvuO7Hz/QUgDoF4Kd6t1CFpdadbB
- tVWf+sG8dc44rkU7GGU42sEDzsnQaJ12fbZ8n04RAPoyrUm9PO5bkCVQjCPmS7Ize308tZvALyK
- mWefQf7tlJKJyYL2y6njqbyEYMJrVCtEdSh+3Elbx/MX96/4zBEc6Wu2M4sohH0nf/a4VjcTM6x
- yth0A1KOnH6CSa7wUWsW3ndsreMMlGot6/jOnCNTwpjrRshnxL69P8iifAe09s4z1zxhXBXIGVs
- j0U2vIfnwnH1RHV7hOH9iZkvagXX1YS/oOj1PzygIm4bUoLji9jAii55VxikApdL9r113qWubwC
- V3508KiyEtonHgcYkUxreom+r9N+158Jdjx5sfzh/R3mUG0vKDEAEW4lqNMQGCjMhaE5nxy78vx
- YIqMKI4vN0hDi+q4YPUT8IWXe/dUGFtxHhCKsrJmkdivsHipet38iKr/HqUUHvunwZmzT5R7MjN
- Dv0mYTCIT7dl2uptNnZDJSFpChEYOLVW9gir4eWxTqTmmabHl+UxuIcoFdzW5NUNPRC9mfeVRT7
- bD+xNT/wAPoPlCFLVENHUN1Zln9t8acVoiyX/m5BXkLtmrb8fro9v
-X-Received: by 2002:a17:90b:4fc6:b0:3a0:7261:d58e with SMTP id
- 98e67ed59e1d1-3b5e0692386mr698767a91.22.1796360860382; 
- Thu, 03 Dec 2026 21:07:40 -0800 (PST)
+ d=1e100.net; s=20260707; t=1796360851; x=1796965651;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=KvLJPKq7EhbXOoAHvf6wHlcromIlTc+yNoJQtTsmJRk=;
+ b=DQmXM6VPWdeojahjl/J4pmVISMSJrKMEpeGa9bkWf4JVP6W2lFfvTEYMnNUa9vRuZ8
+ OzUHgwXw16YLqfb9QOxIX85s7YpZCA+TOH5LYgulOfDiFXqysRJgCVzwz/qo7Dl7eUPM
+ M6dxs4cmiGhQEHGJrLHU/888u5H2JhsHz3Yj1ufkpJ1yuzZ+ZH7dAYljmtzX+eoi3DLH
+ X0bRQ2zYXYYZyyRONdxE5lqstsps0iIPdD93Kvlp0bCZiwyuXY9YpvopbTN8TRM446F7
+ H5xv7HkazmWTXz7Nl4rohJ+MVFRoeTFedQm/HFEG/slloecDxV1Q0ZSmHce46QAOVM/5
+ IeVg==
+X-Gm-Message-State: APuU4Z8hsU58A3g5BgBSW694hCItFJnAbJK8LSwvJj1uNlBe26JIzz0i
+ rh91xaFeD6CNfmiAdxlGcE7t28u2LqX/7GTqucnfobBCn7M7mxo0NbTlyFxMKQ8g4dk=
+X-Gm-Gg: AZFdTZd/cjwalhvr59s+BJrnH4D/uNdgEo+6S3gwHiaY77mB+DXmyD/3x9aDQP9pmSK
+ PxL8p/8MjzJbDaHIjAvwbBGGNtWH+CBAGuGENkstyQBUs6ZT5GMUu9F0CvCT5D24lhPKDV3zj5V
+ gXgCW3u+Btu+hWRWWMfmW0Etu1stcSI7wwchgK7+7w1mwiAi5yvLrqbdjtBaKWC6YB539ZbE+L3
+ X1+S/AlPPyd76VSoYClO4Y8sZDnQSu6Wz7psSAzZx7tpEU3JzofhDwt3QdJA8B15TaQZYjDQQ13
+ lQXJbPY83G1Luzg3Bh5UUSUqgpmfYzZfkwxKbjkjxNtSkd9nvJf2aMyQHgQKDpE/mMh7uSiPc7O
+ WUtTJNAVCVj8aQ6GMF/H9XW2Zh9nf7l4xCu969r3IZqLvwy7a76UB+4SItZss85+d52CZRyFVVy
+ P+1LxBCPYTZYyiz3NRgxlx6pcKQZ9TTnfM1v1J+2VpLegdT3bD7uh+2SkfpGGbmGVD7wCWParlP
+ 2elY0yr1Lrarief2S84IlCp0J28vtSXFgnxMt40R+wX0CMVUJd7ynk9zZ7AzXkMDmEkzV9YFMWk
+ XLUZuXJkOQAbI/xYs13Adw0K2Xpu4uTQ4zdF7roQFPiJ2dURVEGCS8AyTed846BYdf3vEMv+Sso
+ 3ri/TMlrwRCvqAjJRzATw7/GIlY/p4rGD
+X-Received: by 2002:a17:90b:5868:b0:3b5:a3:442f with SMTP id
+ 98e67ed59e1d1-3b5e067e843mr701327a91.41.1796360851139; 
+ Thu, 03 Dec 2026 21:07:31 -0800 (PST)
 Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
  [2605:bc80:3010:104:21e:67ff:fefd:7034])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b5dfe8b44asm618263a91.2.2026.12.03.21.07.39
+ 98e67ed59e1d1-3b5dfe8b44asm618263a91.2.2026.12.03.21.07.30
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 21:07:39 -0800 (PST)
+ Thu, 03 Dec 2026 21:07:30 -0800 (PST)
 From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Fri, 04 Dec 2026 05:07:36 +0000
-Subject: [PATCH 11/13] hw/misc/tz-mpc: Convert to Resettable interface
+Subject: [PATCH 00/13] hw/misc: Convert ARM and TrustZone devices to
+ Resettable interface
+Date: Fri, 04 Dec 2026 05:07:25 +0000
+Message-Id: <20261204-misc-resettable-arm-v1-0-7ceccd0579bc@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261204-misc-resettable-arm-v1-11-7ceccd0579bc@gmail.com>
-References: <20261204-misc-resettable-arm-v1-0-7ceccd0579bc@gmail.com>
-In-Reply-To: <20261204-misc-resettable-arm-v1-0-7ceccd0579bc@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCMBBG4auUWTvQxFCoVxEXafqnjtgqM1GE0
+ rsb7fJbvLeSQQVGp2YlxVtMHkuFOzSUrnGZwDJWk29953wbeBZLrDCUEoc7OOrMLvcBeQz9sUt
+ Uy6ciy+d/PV9222u4IZXfirbtC6H8eHh3AAAA
+X-Change-ID: 20261204-misc-resettable-arm-1f94efd4936c
 To: qemu-devel@nongnu.org
 Cc: Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org, 
  Joel Stanley <joel@jms.id.au>, 
  =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
 X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::632;
- envelope-from=aleszlucero@gmail.com; helo=mail-pl1-x632.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::42b;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pf1-x42b.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -111,46 +113,48 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Convert hw/misc/tz-mpc.c from the deprecated
-device_class_set_legacy_reset() interface to the three-phase Resettable
-interface, implementing the hold phase.
+Convert standalone ARM, ARMSSE, IoTKit, MPS2, nRF51, and TrustZone
+peripheral devices in hw/misc/ from the deprecated
+device_class_set_legacy_reset() API to the three-phase Resettable
+interface by implementing the hold phase.
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 ---
- hw/misc/tz-mpc.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Oscar Alejandro Sánchez Lucero (13):
+      hw/misc/a9scu: Convert to Resettable interface
+      hw/misc/arm_l2x0: Convert to Resettable interface
+      hw/misc/arm_sysctl: Convert to Resettable interface
+      hw/misc/armsse-cpu-pwrctrl: Convert to Resettable interface
+      hw/misc/armsse-mhu: Convert to Resettable interface
+      hw/misc/iotkit-secctl: Convert to Resettable interface
+      hw/misc/iotkit-sysctl: Convert to Resettable interface
+      hw/misc/mps2-fpgaio: Convert to Resettable interface
+      hw/misc/mps2-scc: Convert to Resettable interface
+      hw/misc/nrf51_rng: Convert to Resettable interface
+      hw/misc/tz-mpc: Convert to Resettable interface
+      hw/misc/tz-msc: Convert to Resettable interface
+      hw/misc/tz-ppc: Convert to Resettable interface
 
-diff --git a/hw/misc/tz-mpc.c b/hw/misc/tz-mpc.c
-index 02fe0bcb1d..a2280404e0 100644
---- a/hw/misc/tz-mpc.c
-+++ b/hw/misc/tz-mpc.c
-@@ -469,9 +469,9 @@ static int tz_mpc_num_indexes(IOMMUMemoryRegion *iommu)
-     return IOMMU_NUM_INDEXES;
- }
- 
--static void tz_mpc_reset(DeviceState *dev)
-+static void tz_mpc_hold_reset(Object *obj, ResetType type)
- {
--    TZMPC *s = TZ_MPC(dev);
-+    TZMPC *s = TZ_MPC(obj);
- 
-     s->ctrl = 0x00000100;
-     s->blk_idx = 0;
-@@ -595,10 +595,11 @@ static const Property tz_mpc_properties[] = {
- static void tz_mpc_class_init(ObjectClass *klass, const void *data)
- {
-     DeviceClass *dc = DEVICE_CLASS(klass);
-+    ResettableClass *rc = RESETTABLE_CLASS(klass);
- 
-     dc->realize = tz_mpc_realize;
-     dc->vmsd = &tz_mpc_vmstate;
--    device_class_set_legacy_reset(dc, tz_mpc_reset);
-+    rc->phases.hold = tz_mpc_hold_reset;
-     device_class_set_props(dc, tz_mpc_properties);
- }
- 
+ hw/misc/a9scu.c              | 7 ++++---
+ hw/misc/arm_l2x0.c           | 7 ++++---
+ hw/misc/arm_sysctl.c         | 7 ++++---
+ hw/misc/armsse-cpu-pwrctrl.c | 7 ++++---
+ hw/misc/armsse-mhu.c         | 7 ++++---
+ hw/misc/iotkit-secctl.c      | 7 ++++---
+ hw/misc/iotkit-sysctl.c      | 7 ++++---
+ hw/misc/mps2-fpgaio.c        | 7 ++++---
+ hw/misc/mps2-scc.c           | 7 ++++---
+ hw/misc/nrf51_rng.c          | 7 ++++---
+ hw/misc/tz-mpc.c             | 7 ++++---
+ hw/misc/tz-msc.c             | 7 ++++---
+ hw/misc/tz-ppc.c             | 7 ++++---
+ 13 files changed, 52 insertions(+), 39 deletions(-)
+---
+base-commit: f210851c088e477e9b79fa906b60c4f15a8bb011
+change-id: 20261204-misc-resettable-arm-1f94efd4936c
 
--- 
-2.53.0
+Best regards,
+--  
+Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
 
