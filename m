@@ -1,67 +1,111 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2181C606A322
-	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 09:35:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 342DC606A32D
+	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 09:37:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=02a0VZaK
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=n1UDAssR
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZPha-0005ma-8s; Fri, 04 Dec 2026 04:35:38 -0500
+	id 1xZPjc-0006Ia-7U; Fri, 04 Dec 2026 04:37:44 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xZPhV-0005m0-2D; Fri, 04 Dec 2026 04:35:33 -0500
-Received: from canpmsgout03.his.huawei.com ([113.46.200.218])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xZPhQ-0002JT-CW; Fri, 04 Dec 2026 04:35:32 -0500
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
- c=relaxed/relaxed; q=dns/txt; h=From;
- bh=i8vc8aJk5aITatq1Wu4bP2DYUkCk3muiFnX5uuKwSWs=;
- b=02a0VZaKvfeq68hvTglCNbXGcX9thhk1mDqITxb/H3tvoC/MWBhsVIWNfLxvrgzsC3hXnyu3M
- MDlq+4CBpFxR+p0TI55wmXbdEd/6APcw27h1rD/ydD2t87XwUXHyN1cJz6efjJ9s7iVlAdOlYZO
- Z40auMLDwelyjVzK1uWAtZk=
-Received: from mail.maildlp.com (unknown [172.19.162.140])
- by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jgmXJ1R0bzpStH;
- Fri,  4 Dec 2026 17:33:52 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
- by mail.maildlp.com (Postfix) with ESMTPS id 8CD5A20333;
- Fri,  4 Dec 2026 17:35:10 +0800 (CST)
-Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Fri, 4 Dec
- 2026 17:35:09 +0800
-Message-ID: <3eece0dc-b8cf-4049-8f5f-96d983093ba2@huawei.com>
-Date: Fri, 4 Dec 2026 17:35:09 +0800
+ (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
+ id 1xZPjR-0006Ho-Iw
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 04:37:34 -0500
+Received: from mail-yx1-xb131.google.com ([2607:f8b0:4864:20::b131])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
+ id 1xZPjO-0000ou-Je
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 04:37:33 -0500
+Received: by mail-yx1-xb131.google.com with SMTP id
+ 956f58d0204a3-677d35fd1d2so727449d50.1
+ for <qemu-devel@nongnu.org>; Fri, 04 Dec 2026 01:37:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796377047; cv=none;
+ d=google.com; s=arc-20260327;
+ b=NVlKnArM+1RlaMtkOMJhdDlRSeG1wu+uAdyV/atxO37SiXtu7M4FH7uy7+CcFtHUiy
+ atGYijhXeGWwmzQeO2Lufwn5a1fSnQvD9I/aOapPPbskjv6k/wdB34hURVMXoiV/Iw1U
+ W5qiIObal6YMa0TT+JpOd0ZUgTJKj31eMyiJjtqIDxeA1Mcjch3wxkEyXlLV1ZYqqiZo
+ qb+suwxXfpto0SRgC5htDPnHc9EehB7sPX6G5SAgD+4yC0c8yBvnUJztWN5TCkwG17HK
+ sNC++KcJwqzYOhHorbGkQ5hDvfMrADyyKCaLCpy5/wC+2A1JiCtFJ8lb6p2q4Tcor9Lw
+ /CCg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=IuunvGRNPZeZnPR8Wvy+p727hhI5NC0/N3HDCZB9eTI=;
+ fh=8w6r/demFpSLheg2/e3+q4n5XpgEjssbZa5Oj3nquYs=;
+ b=q50zuKyaP3B4m0QZEbRuWCM95f90xKdYn9E1HsSG/HRbB8YdlGfGlN7z4LbgOtGXyC
+ gh5RcoFgl5pZ1gIZ9orOxtffZ0juTRRYoX1tOp7cBGaZvhJT/xmks8cROr59JDtjvY43
+ X46O3SQSOsc6vO7Z51cvNSaG/ZDvXICufYUfkpe+M4ImT2ZJlbfyT4uuEIKj6ZlAJe1h
+ sOMMsLb3y0TKEZ1XLMJj0X+nYpXLLO9XiWcZuTA3RWJadG8wNmbnjw/uVb+34NEQw90b
+ FTdIWH+wZybvC/nCyVYXqNnTEDjgRwa5QhEkHYAHKD1zKH6kXe6Pd/1c7AZtdmAAVHN9
+ YNrA==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1796377047; x=1796981847; darn=nongnu.org;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=IuunvGRNPZeZnPR8Wvy+p727hhI5NC0/N3HDCZB9eTI=;
+ b=n1UDAssRoY/3pNNzeMNsgV/nvnW3Djbm8v4m3GEuePZx0X0SQDxHb0qSAt2eoH7qI1
+ quF89rg/+TIyb4wf+noCWLavmGuHilNY/Q8XtFE/UezOx3ID3AemL+lSJxvOv6JkrzyJ
+ KpEsV3d5O2fIPblMSb4CuEUtTKO+oJ4T6Uvt4Ctg/OTHTP38+uc5L5QlSYbQ9PsDQv4H
+ Pod8c3HBL1y7x/3JLTCN/eEZOGUHGe6yuTzwQT0N7avGVfwN4Fe7SWLrjoMRvg/XyZr2
+ 5Tl3/tMOaFAqRjYRXxopUZ9HIPJ227DaIpDRk86aaDPNqYiWk2DEs9NcS4xmka5h/IQI
+ ScBQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796377047; x=1796981847;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=IuunvGRNPZeZnPR8Wvy+p727hhI5NC0/N3HDCZB9eTI=;
+ b=H5Df5z/EY8AyfkmrXC7rgQPXcL7SNhhHDzM0VzdmR4d40QCHA09pGMe4AjgkBuZs9j
+ wK2/JnN+b2idi4SPlKn/FIrGwohRIXQWefg6I2vSk4W4813A5G8e7Xj9u7IJctLI1Y6U
+ 5LQcHrvwtLTzKbDtfEK8fEMUyzgiI3HkeaMzdgaHSGyF3uyClI6i4cnAepiFqCtMRqXJ
+ Zbgeys7VwXdN2uOyN5DAEyNgZW0G0BbBSa2Lr5YrbflzvKFBvpU9SZpE7CdNZwwvjW75
+ JE90/rXld+qjTrf1M9eZIjrs1x8dLZF/NP9FB4a0McQRylAOyexVH1UeQo/EHMIMnUSu
+ sLiQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFhq42MzJK83XL8Tf/AetCEbl4cAcjbAv5jF5U/A2IxBTaZS5mlJ1YxgS/YedzG5C3g43WINAz1EYhZ@nongnu.org
+X-Gm-Message-State: AB4q+uEnA9ZfAKMElHW0b/0H2p+nYM6++/yQK3FGtG71iAkgTxJNAxLI
+ kWB/ts5NZE7VcFGUtc7G/DfAV66vzry+lsuCp123BJyaPJMPliQizBK5ZCQE04yjbcRgF0sMkcy
+ +Q5u78IZsn4eoCHwWUDXPzPaiAZ12zrZrc7xKmJywaw==
+X-Gm-Gg: AZFdTZdsKajCipfKZrIF0sNO5RUDiFCRFWoJItCefMHY6/0NWVU5cuY+aFCbUbldT3z
+ 6slgcPHPjLvOBpv/gKPGr0BeBvv8jcZArni96QIqwHBVlXTYpMPdebtDORz3tp/yj5wcfVqDUsx
+ yZxS/8xDWZxoliFyKDSy5m7wv4B8eKWwCSaDzypPl9JpJxEp5ASbcb9a7XPRrXUpkHKpVuEWHll
+ 8rezJLAf5sSY/RCJormxpH71tuD3xm3v0qhvHdZeZyZgHgJ8cUR4f27iyWWKO+W5uxMl9KyNb6j
+ CewweyIxo3P6+qIQH7Ile8Xr5OQPrpXV74UZY7SBj/2XykfEyjtnKaJd2UqY/q0qwd6Qki70vjr
+ 1QYo5iZwkspa9+5hSkhgCWRPrEvwWl9MBuYI41ramRmzN7L2zqX8pKbHOxc8Lvzqw6xTibH5Tl6
+ K6zjXmnURtUegKulOEr4Bo
+X-Received: by 2002:a05:690c:6d08:b0:8b1:3707:86a7 with SMTP id
+ 00721157ae682-8b660d7e35emr7722507b3.83.1796377047633; Fri, 04 Dec 2026
+ 01:37:27 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 23/37] hw/acpi: Build the MPAM ACPI table
-To: Jonathan Cameron <jic23@kernel.org>, Jinjie Ruan <2118537295@qq.com>
-CC: <anisinha@redhat.com>, <armbru@redhat.com>, <eblake@redhat.com>,
- <imammedo@redhat.com>, <michael.roth@amd.com>, <mst@redhat.com>,
- <pbonzini@redhat.com>, <peter.maydell@linaro.org>, <qemu-devel@nongnu.org>,
- <qemu-arm@nongnu.org>
-References: <20261016101058.1900808-1-2118537295@qq.com>
- <tencent_CCF4A4F14E44206EDE9A4871CF981EA7AE0A@qq.com>
- <20261103024750.35a367ca@jic23-hlaptop>
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-In-Reply-To: <20261103024750.35a367ca@jic23-hlaptop>
+References: <20261203111118.1380524-1-peter.maydell@linaro.org>
+ <20261203111118.1380524-28-peter.maydell@linaro.org>
+ <tpigkg.349nt7rj43p29@linaro.org>
+In-Reply-To: <tpigkg.349nt7rj43p29@linaro.org>
+From: Peter Maydell <peter.maydell@linaro.org>
+Date: Fri, 4 Dec 2026 09:37:16 +0000
+X-Gm-Features: Aa3M54p2BTypGtqOugjTMRUyRAAfxAqwgz-cJB-aCS4bhIt6RHxwmIxo7JvkqH8
+Message-ID: <CAFEAcA_aBOmSiTY1KHRuz+kLKVYSO70XZDKiv=y5KgqmSCWAnQ@mail.gmail.com>
+Subject: Re: [PATCH v2 27/77] target/arm: GICv5 cpuif: ask the GIC for the
+ virtual HPPI
+To: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
+Cc: qemu-arm@nongnu.org, qemu-devel@nongnu.org, 
+ =?UTF-8?Q?Philippe_Mathieu=2DDaud=C3=A9?= <philmd@oss.qualcomm.com>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
- kwepemk200008.china.huawei.com (7.202.194.74)
-Received-SPF: pass client-ip=113.46.200.218;
- envelope-from=ruanjinjie@huawei.com; helo=canpmsgout03.his.huawei.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+Received-SPF: pass client-ip=2607:f8b0:4864:20::b131;
+ envelope-from=peter.maydell@linaro.org; helo=mail-yx1-xb131.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -73,165 +117,53 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Fri, 4 Dec 2026 at 07:53, Manos Pitsidianakis
+<manos.pitsidianakis@linaro.org> wrote:
+>
+> On Thu, 03 Dec 2026 13:10, Peter Maydell <peter.maydell@linaro.org> wrote:
+> >Now that we have an implementation of ICH_CONTEXTR_EL2 and the API to
+> >the IRS provides a way to query the virtual HPPI candidate, we can
+> >fix the TODO remark in gic_virt_hppi() by making the cpuif ask the
+> >IRS for its virtual HPPI candidate.
+> >
+> >Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
+> >---
+> > target/arm/tcg/gicv5-cpuif.c | 27 +++++++++++++++++++++------
+> > 1 file changed, 21 insertions(+), 6 deletions(-)
+> >
+> >diff --git a/target/arm/tcg/gicv5-cpuif.c b/target/arm/tcg/gicv5-cpuif.c
+> >index e862afa966f..6d90f3133c9 100644
+> >--- a/target/arm/tcg/gicv5-cpuif.c
+> >+++ b/target/arm/tcg/gicv5-cpuif.c
+> >@@ -214,6 +214,19 @@ static GICv5PendingIrq gic_hppi(CPUARMState *env, GICv5Domain domain)
+> >     return best;
+> > }
+> >
+> >+static bool gic_get_irs_virt_hppi(CPUARMState *env)
+> >+{
+> >+    /*
+> >+     * Return true if we should ask the IRS for its candidate virtual
+> >+     * HPPI. We do this only if we have a resident VPE and are not
+> >+     * ignoring IRS candidate HPPIs because of IRICHPPIDIS.
+> >+     */
+>
+> You could move the doc comment above the function instead of in the
+> body.
 
+This is part of a personal style quirk I have, where for
+file-local functions I put the "what does this do" comment
+inside the function, and as an informal description.
+Functions with a wider scope get doc-comment-format comments
+with their prototype. You'll find a lot of this style all
+over the Arm parts of QEMU by now :-)
 
-在 2026/11/3 10:47, Jonathan Cameron 写道:
-> On Fri, 16 Oct 2026 18:10:43 +0800
-> Jinjie Ruan <2118537295@qq.com> wrote:
-> 
->> From: Jinjie Ruan <ruanjinjie@huawei.com>
->>
->> Assemble the MPAM table when vms->mpam is set: walk the QOM tree
->> for the board-created MSCs and emit each as a memory-controller or
->> cache-controller node with its MMIO base, wired interrupt GSIVs
->> and per-RIS locators -- per-node instances scope their locator to
->> their own NUMA node, single-MSC instances span every memory node,
->> and cache nodes carry the PPTT-referencing cache id.
->>
->> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-> 
-> One thing around IDs I don't follow. See below.
-> 
->> ---
->>  hw/arm/virt-acpi-build.c | 101 +++++++++++++++++++++++++++++++++++++++
->>  1 file changed, 101 insertions(+)
->>
->> diff --git a/hw/arm/virt-acpi-build.c b/hw/arm/virt-acpi-build.c
->> index 871ee45..3b71af9 100644
->> --- a/hw/arm/virt-acpi-build.c
->> +++ b/hw/arm/virt-acpi-build.c
->> @@ -985,6 +985,102 @@ static void build_msc_cache_controller(GArray *table_data, int identifier,
->>      }
->>  }
->>  
->> +struct mpam_stat {
->> +    MachineState *ms;
->> +    GArray *table_data;
->> +    hwaddr base_addr;
->> +    int count;
->> +    int cpu_count;
->> +    uint32_t mpam_id; /* Just needs to be unique */
->> +};
->> +
->> +static int mpam_add_msc(Object *obj, void *opaque)
->> +{
->> +    if (object_dynamic_cast(obj, TYPE_MPAM_MSC_MEM)) {
->> +        struct mpam_stat *mpam_s = opaque;
->> +        SysBusDevice *s = SYS_BUS_DEVICE(obj);
->> +        int num_ris = object_property_get_uint(obj, "num-ris", &error_fatal);
->> +        uint32_t oflow_gsiv = object_property_get_uint(obj, "oflow-gsiv",
->> +                                                       &error_fatal);
->> +        uint32_t err_gsiv = object_property_get_uint(obj, "err-gsiv",
->> +                                                     &error_fatal);
->> +        uint64_t *ids = g_new0(uint64_t, num_ris);
->> +        int j = 0;
->> +        int i;
->> +
->> +        /*
->> +         * Locator for each RIS.  A per-node instance (node property set)
->> +         * covers exactly its own NUMA node; a single-MSC instance spans
->> +         * every memory-bearing node, one RIS each.
->> +         */
->> +        if (object_property_get_uint(obj, "node", &error_fatal) != UINT16_MAX) {
->> +            ids[j++] = object_property_get_uint(obj, "node", &error_fatal);
-> 
-> I'm confused.  Why are we setting one id here and the rest below?  What is this
-> first id?
-
-The first id is the per-node MSC's own NUMA node; the loop is only for
-the single-MSC case that spans all memory nodes.
-
-> 
->> +        }
->> +        for (i = 0; i < mpam_s->ms->numa_state->num_nodes; i++) {
-> 
->        for (int i = 0;
-> to keep the scope clearly defined.
-
-OK
-
-> 
->> +            if (j >= num_ris) {
->> +                break;
->> +            }
->> +            if (mpam_s->ms->numa_state->nodes[i].node_mem) {
->> +                ids[j++] = i;
->> +            }
->> +        }
->> +
->> +        build_msc_memory_controller(mpam_s->table_data, mpam_s->count,
->> +                                    s->mmio[0].addr, mpam_s->mpam_id++,
->> +                                    num_ris, ids, oflow_gsiv, err_gsiv);
->> +        mpam_s->count++;
->> +        g_free(ids);
->> +    }
->> +
->> +    if (object_dynamic_cast(obj, TYPE_MPAM_MSC_CACHE)) {
->> +        struct mpam_stat *mpam_s = opaque;
->> +        SysBusDevice *s = SYS_BUS_DEVICE(obj);
->> +        int num_ris = 1;
->> +        uint64_t *ids = g_new0(uint64_t, num_ris);
->> +        uint8_t cache_level = object_property_get_uint(obj, "cache-level",
->> +                                                       &error_fatal);
->> +        uint8_t cache_type = object_property_get_uint(obj, "cache-type",
->> +                                                      &error_fatal);
->> +        uint16_t cpu = object_property_get_uint(obj, "cpu", &error_fatal);
->> +        uint32_t oflow_gsiv = object_property_get_uint(obj, "oflow-gsiv",
->> +                                                       &error_fatal);
->> +        uint32_t err_gsiv = object_property_get_uint(obj, "err-gsiv",
->> +                                                     &error_fatal);
->> +
->> +        ids[0] = PPTT_CACHE_ID(cache_type, cache_level, cpu);
->> +        build_msc_cache_controller(mpam_s->table_data, mpam_s->count,
->> +                                   s->mmio[0].addr, mpam_s->mpam_id++,
->> +                                   num_ris, ids, oflow_gsiv, err_gsiv);
->> +        mpam_s->count++;
->> +        g_free(ids);
->> +    }
->> +
->> +    return 0;
->> +}
->> +
->> +static void
->> +build_mpam(GArray *table_data, BIOSLinker *linker, VirtMachineState *vms)
->> +{
->> +    AcpiTable table = {
->> +        .sig = "MPAM",
->> +        .rev = 1,
-> 
-> Is there a reason not to go directly to a newer version?
-> Doesn't seem like that much changed and it might save us some churn at 
-> somepoint such as when adding mpam_fb option.
-
-mpam_fb is exposed as interface_type PCC (0x0A) while DEN0065 keeps
-table   Revision 1 for both 2.0 and 3.0-beta, so .rev = 1 already
-matches the newer spec and needs no bump when mpam_fb is added.
-
-> 
->> +        .oem_id = vms->oem_id,
->> +        .oem_table_id = vms->oem_table_id,
->> +    };
->> +    struct mpam_stat mpam_s = {
->> +        .ms = MACHINE(vms),
->> +        .count = 0,
->> +        .base_addr = vms->memmap[VIRT_MPAM_MSC].base,
->> +        .table_data = table_data,
->> +    };
->> +
->> +    acpi_table_begin(&table, table_data);
->> +
->> +    object_child_foreach_recursive(object_get_root(), mpam_add_msc, &mpam_s);
->> +
->> +    acpi_table_end(linker, &table);
->> +}
-> 
-
+thanks
+-- PMM
 
