@@ -1,105 +1,100 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3D6C606A322
-	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 15:53:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 006D4606A322
+	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 16:05:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=N23rXOh6
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=V9TqLv7C
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZVaU-0005OT-4t; Fri, 04 Dec 2026 10:52:47 -0500
+	id 1xZVme-0006wV-BD; Fri, 04 Dec 2026 11:05:16 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xZVaD-0005Np-Je
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 10:52:25 -0500
-Received: from mail-yx1-xb130.google.com ([2607:f8b0:4864:20::b130])
+ id 1xZVmc-0006vA-3D
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 11:05:14 -0500
+Received: from mail-yw1-x112a.google.com ([2607:f8b0:4864:20::112a])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xZVaB-0000g6-RM
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 10:52:25 -0500
-Received: by mail-yx1-xb130.google.com with SMTP id
- 956f58d0204a3-67dae7d3f7dso1193712d50.2
- for <qemu-devel@nongnu.org>; Fri, 04 Dec 2026 07:52:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796399542; cv=none;
+ id 1xZVma-0000Ve-HW
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 11:05:13 -0500
+Received: by mail-yw1-x112a.google.com with SMTP id
+ 00721157ae682-8b60548d721so7855617b3.2
+ for <qemu-devel@nongnu.org>; Fri, 04 Dec 2026 08:05:11 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796400310; cv=none;
  d=google.com; s=arc-20260327;
- b=pG8WiLs5Cj4m6KGEgf1XN7boEcbYl7inV2m++4dPBA0v/oP2PlA7w6fsASBrVjZrQ8
- nkdlocCo0O05QISZvhO5ov7qCBRQ3twNVkDrfju1w5xl72jviyi/ZE7GHK2qLge1Mzda
- evBIQPgDM3qHDQlXsD/jpGE+edeDTfGVdA40zqVvoA3ZPsclVExqjhikBiUpsm/GcV5R
- O50quO2J4Hj0pxXiP/SykuxUAaIlPZ7ZLPfWyP1AHFRqpyFDiQVZ9VaqZB2BXSTH6kbY
- hgt/Iii+W3iIEUWquE4jKztXK/gR64jcsJ/BBuX8IDScF3OqMWuaHEiWKi+uDTkga5/Q
- tc9Q==
+ b=EaERKiikkk6FgR32BfX72G8BroxEPxO73ASkTE0hAcXfo8zqIcJZThUIz/i1EWjzHA
+ D2B/6Bj/QTEkA2OqTS2zpKHPq/0k+rKvhUedQp2FNfdTumhnPfV0AEeATvt+VdX1Tr7f
+ 8il2hMxSxGED2yG/C+eiNRF4z2alTeq54OPg+U2VYPMuUCfwVjiRWUpo7f5pMfwIJVX6
+ kgGaGZITSq3JH8DBjv38fpeC6Wwv/j9Ovr+cfhvePdGK01R7Eu6GX9eJa9LiS14b2eTO
+ Xv1cOKdmNfuZcdYP6W/HQTBsBU+kai1mrJds3pduvkpqvlWf2bq+e4OenmHzVicwHBSJ
+ 9oPA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=cc:to:subject:message-id:date:from:in-reply-to:references
  :mime-version:dkim-signature;
- bh=J3E/Zz+XND3N/z+fG+AxafmUlUibKvT1KaqXrLDFx6Y=;
- fh=+hrPjvPyLDpsRHaEa+5zsFEuYBbcRUymEP2yCEfM6Rc=;
- b=jJVCDp6l91eTfjTM85iTIOVRMze3meN+FZVTr861DA5eQ5WFjzpNZQl3GlLNOhPM7K
- 4o7hAuwtxeSo8FkXvqPjIiz2pugfYqxovB05DHiSEJvrjsgIalC4YMHTGGKwfCl2+UnI
- 4GbhtEvlh8Ac4P/c8deSP3QeiGfK3Us1/XXzxZafR4g0r3v18kOIHr9Uc/1yDQA2OZvu
- o9/pRV+sQyV0joZgc+mIgOd7S9BCFqFv4sK4nLWHFxv0r1ebrdemSINhMfmLAQZcfpOk
- WfJAiReMTbWEhLmf/AybxLXlT5lKTWS/YQJHDZD/FKaRftn2ek2tVJabVr54ouzq6Pt6
- nHWA==; darn=nongnu.org
+ bh=u1hSOQ43Yc4FQClyA5V//K4al6dPtiGTTk2BouKvTEM=;
+ fh=09volXtoA7lRlLSK4qHYRwBZ6JU2vPAwUv5IpGdJXDI=;
+ b=QdBgX8mvwFVUse73cJv9yTIBAbaYNCpcwK6LBs4vDHN2zgzKgVCHZR5lgeZMeO88gR
+ B/37FI1HD9gXmq72Rqwl6rg5y78B49bF3sSu6vogJ/1lPOEYrhTVUQfVHMaW7CsoO2BE
+ aussbBO9BPzGWY4gxAbx6FUxYWgPu0oWeEeHL11XkqIRNTJqEfv0vabGggUN+a5UiLnd
+ vzmjL69NZujo/BVCaqcCCBmFbcYRe4RM9Gn234H5JO4Rtb65D6E0yIaEgkfW+s/Jtadg
+ ZisL7AWsP3ZkAoJHT7iTiiccPVEncwu6nZqSuGcep1Z7hyAGrDTesgR0TbeJWSfskHVk
+ kDzg==; darn=nongnu.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796399542; x=1797004342; darn=nongnu.org;
+ d=linaro.org; s=google; t=1796400310; x=1797005110; darn=nongnu.org;
  h=content-type:cc:to:subject:message-id:date:from:in-reply-to
  :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=J3E/Zz+XND3N/z+fG+AxafmUlUibKvT1KaqXrLDFx6Y=;
- b=N23rXOh6ST8NiRXKsX1oIZpirEaEN5c4OPN0Q6H+85DpsofAxAJNkV6MKsPnEC4MrF
- 2cL+bk4Cyk/WaMqCJGrC/JuLPZvWvaAFUfFJ24I7UcHIFX7Uc0UEZREY0ATGpSJYEuLJ
- p40T4H91wBeovMCSYSi+WSw432yu1fk9/ZbS9DJwLW6kAmgu5XJFb4GhHuh9pGuw7nOi
- 7mr8ZPOQLQh2DllgXiQ+F4NCYspdkBzbhOWV+QUzWamxrv59hxzBWTh0BSrBAGfXWjLW
- aaRjYl2BHUUgK8gKF9QsRcQU3RMC3f/rX41hLRjjxWXJgq+TgNBjB/74cdHCMEhbgBVZ
- isFQ==
+ :content-type; bh=u1hSOQ43Yc4FQClyA5V//K4al6dPtiGTTk2BouKvTEM=;
+ b=V9TqLv7CoGpm3RvSdse61RVwUV5dJ+vXq8PGk/mjHsmGoYzAXzwQLyHjWPCoNPpCxk
+ 4qQlxc9oqv/DE9QUjmr16kQlK2nAm2ilIueGHmLe3zB1wMP7ZjY9ut7lUIzBQ6T8vcct
+ tsBq63QDDKz4ymamFRprEEwSvYDWty3kDuzz8Qe0vO+rKHSSkOfb7+MirmyDbnr8jFW6
+ ZKsoGkXSTiEkEEuTnGxM7bCa0y9poJMaDsVHFKewfmky9I2YSzvIVCSW5+zdDkPF/xSn
+ TF9TjKIcr7Z4kmf2HwFC4oe9cVccFmeEjgNbTXj3WM3olyQuk63GV5ZJfkS0FiL9HzL7
+ fy6Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796399542; x=1797004342;
+ d=1e100.net; s=20260707; t=1796400310; x=1797005110;
  h=content-type:cc:to:subject:message-id:date:from:in-reply-to
  :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=J3E/Zz+XND3N/z+fG+AxafmUlUibKvT1KaqXrLDFx6Y=;
- b=L3E7tCq1j0gRssoHi+f2YT9nD6b0gPg/G+A+8znfdDDxgfQn9ZY/RvD0BaVutNp/Or
- ITh6y/6b6oyA+n8WMJifYvWVtlqoeTCg70ZFKOHVhCgYQ0ZQWiauWZ3G61tiMMrolZTm
- 4cHViQgt7skXG6DANya2lpEWouGn9huYeJmQc6jRoJ3OiNYzMupyXHCgyr+6+MXjqVbq
- NkpKKak2uygBMwz9wIE2TKPAYxiGT+xDAenn06txPtC06my8kEFwZ62O3IkYsy1/izQ+
- WEQKPOr/kBbNtD2ucWazE+I/ZX5WQu+C5XIj9XPTjhCQqTDtF/5VKU9k4K3Ml64ot4MZ
- gQyg==
-X-Gm-Message-State: AB4q+uHe1++5wqLwQWeyMIUB1L8x2Y/5Aoi7koxbPnAtchcOekAu/1nt
- s6ecAqII93z87uyllargIj2KqmNGzgzHF/YO1gEz/SBy2pRfZkl0XwXFRha2iMg7EYek1S+2rny
- P8HHEKdEElEYnBuZUqCv1eSs/I3YoWXZ5wcC2AVzkbw==
-X-Gm-Gg: AZFdTZcCSqsSC00WUIs9dh3UuHAvoq9AdqRj2q1TdKN9a05ohlAL8Wno8z2DxH7B0yV
- /2TX7fhFsrJbC+MvewwDtMk8wN/99DEJ+GJ2VWQKLFh4A+FplN02LPvmsCfYZTmP+VhWOVizDCk
- S0O/SMZ2T4zfgBnkAhcEipHHCOMFBY1k4dvmIFY7FYow/Hmu1S03p4voSOkhgpLp7c5jjuYS4Tb
- POdGS3YXVqDkg8jzMC8kaRdjC5jA7mOQVkYDjCCbfS5hGnfR46cLSDGAYKJImZlouwHuUF71HJb
- e8/sypWUiUxYxslvvN4NcmxnbuVJshFiyu1dqKqneSbATKjmXsBxvrY+2aJuxhSdjnbFqzUWxIC
- 67qfuubr4W671ElBXg/NCcFQbU9XBrIMZ+80WS5CBK/x7MaP1EQtcpqS9f6mW48SMw/vsNReiAZ
- bXQiJVDdW8FUpnRsp+APNIPg==
-X-Received: by 2002:a05:690e:1905:b0:67c:3a93:638b with SMTP id
- 956f58d0204a3-67f6a3bce26mr1079690d50.12.1796399542193; Fri, 04 Dec 2026
- 07:52:22 -0800 (PST)
+ bh=u1hSOQ43Yc4FQClyA5V//K4al6dPtiGTTk2BouKvTEM=;
+ b=TB0BzkQtBK+RCf3S6xRmck5vs4Y+eM/kcHG1GSaMtjPZGIV+jClbSgH2PV+Btvtdm+
+ 374bL0f62wiI3zG7FWEBx4GDt7K5D4aRGIjLckdDE0RJ374+59ZbJVBUbZJY/aWZdi+q
+ mzf/O7NRHUnhWPioJp4MUM/WnXAYVyFHxpI/dvAoJDxWx+GBc8gGIWseC6zpAgnAjMFM
+ R/UkGVaaSpK5ZVyrwEYHFdbQ1eKfcc1uKWjysc15panBJq1meOaumDo3iz5JhvN2gPfg
+ to50kmRPFuUA3vXYWlf2MKx7bQJmqif9STtdag2gSoFLZwpjt7tvCbDSESPhcc8nEi1+
+ vKjA==
+X-Gm-Message-State: AB4q+uGup6yoQbvz4nJ4LMde1NLzpPt0Fl2E8vbhwu4vNNacOtnTFoff
+ Ga1Zkt/P2O0hcE2KAj2FV6XXjc20uOXFmIghgeR1GrErbUBoSQ2fFwq++GtWZj4H7ttyi8UVTa4
+ 6duI7Nkn2ipxfm6v4PAaEYzvPMSC0pjIyxE32brP2TA==
+X-Gm-Gg: AZFdTZd2gcjGkyHEapSCwRHkRn/1Gscs6bu3sjq9VmM4+WjVnto1EjSgPkazB3WS/b+
+ suFqND/Qd76OANctm+lt2Wxi9OVZlcWJdmgHPnQrAH16L5/n2vpI0HWrNI+FKRbwx1RqGG1Co0G
+ CZBq2UZRlPrEw5VbShYVwesIy0JLc9PvrGEg705LwMvdDQA0okKGv03tqTiPVhb74AgxCKgRJJT
+ 34Wtq2aOYhI80BhIfzfGxUuJ9ziy5eqJv/2HUpmq7JXjqvhOwSCzh1FA9wp8qjxlf+Xzbt2aBcm
+ NrhwnIuG6V340pAOEoZoHoTXaLY+t5npqdFpL2+796emFz7UN5uGNyMl56qEijAojIkGMrw5Wc+
+ o6S7BoHk7rrYs/rfwIF8Go//AzfxUC905VuuSbrBAoPfgFldUfqUjdfiaCvB2nFnkBkIgsNsds+
+ 9PbvQm+i+lnkKqY3WP3vqF
+X-Received: by 2002:a05:690c:7409:b0:8b4:dc8e:2e6f with SMTP id
+ 00721157ae682-8b660ddb296mr9765137b3.63.1796400310303; Fri, 04 Dec 2026
+ 08:05:10 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261204131946.2175006-1-peter.maydell@linaro.org>
- <20261204131946.2175006-5-peter.maydell@linaro.org>
- <caf4505f-e9fd-426e-bc2d-112b0bc4807b@redhat.com>
-In-Reply-To: <caf4505f-e9fd-426e-bc2d-112b0bc4807b@redhat.com>
+References: <20261204113924.2038677-1-peter.maydell@linaro.org>
+ <20261204104327-mutt-send-email-mst@kernel.org>
+In-Reply-To: <20261204104327-mutt-send-email-mst@kernel.org>
 From: Peter Maydell <peter.maydell@linaro.org>
-Date: Fri, 4 Dec 2026 15:52:10 +0000
-X-Gm-Features: Aa3M54p34uoNw6qfTX5W_NiWo9G_WilYBBAb2Nc2zS7qptz0pQ7_r1bGhlfFR1g
-Message-ID: <CAFEAcA_JX4A3ZUhaAP9Sc6v-2KQZTLDrEC+u-i97x3duwUtY6g@mail.gmail.com>
-Subject: Re: [PATCH 4/6] util/qemu_timer: Add timer_new_ns_guarded()
-To: Thomas Huth <thuth@redhat.com>
-Cc: qemu-devel@nongnu.org, Jason Wang <jasowangio@gmail.com>, 
- Stefan Hajnoczi <stefanha@redhat.com>, Fam Zheng <fam@euphon.net>, 
- Manos Pitsidianakis <manos.pitsidianakis@linaro.org>, 
- =?UTF-8?B?TWFyYy1BbmRyw6kgTHVyZWF1?= <marcandre.lureau@redhat.com>, 
- Samuel Thibault <samuel.thibault@ens-lyon.org>,
- Paolo Bonzini <pbonzini@redhat.com>, qemu-rust@nongnu.org
+Date: Fri, 4 Dec 2026 16:04:58 +0000
+X-Gm-Features: Aa3M54p3HXRfFh5yG-2L7PF-tbytKYf-yrgoAHjXAK5e8-ctyy2-Ug9w3lTaUSQ
+Message-ID: <CAFEAcA_X43pVkqzfw8WsVrh+U_aV96PbYLYmaq==7kKyWhWLhA@mail.gmail.com>
+Subject: Re: [PATCH 0/2] virtio-crypto: two easy fixes
+To: "Michael S. Tsirkin" <mst@redhat.com>
+Cc: qemu-devel@nongnu.org, "Gonglei (Arei)" <arei.gonglei@huawei.com>, 
+ zhenwei pi <zhenwei.pi@linux.dev>
 Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::b130;
- envelope-from=peter.maydell@linaro.org; helo=mail-yx1-xb130.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::112a;
+ envelope-from=peter.maydell@linaro.org; helo=mail-yw1-x112a.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -118,88 +113,32 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 4 Dec 2026 at 15:26, Thomas Huth <thuth@redhat.com> wrote:
+On Fri, 4 Dec 2026 at 15:44, Michael S. Tsirkin <mst@redhat.com> wrote:
 >
-> Am 04.12.26 um 14:19 schrieb Peter Maydell:
-> > Add a timer_new_ns_guarded() function which is the same as
-> > timer_new_ns() but takes a MemReentrancyGuard.
-> >
-> > There are a lot of different sub-flavours of timer_new() and
-> > timer_init() wrappers which could have _guarded() versions added;
-> > rather than adding half a dozen functions which have no callers,
-> > start with just the one we want for the two devices we plan to make
-> > use it.
+> On Fri, Dec 04, 2026 at 11:39:22AM +0000, Peter Maydell wrote:
+> > We've decided to mark virtio-crypto as outside the security support
+> > umbrella, but before I realized that I did two fixes for easy issues
+> > that have been in the bug tracking system for several months,
+> > so I figured I might as well send them. These are both "virtio-crypto
+> > doesn't sanity check arguments from the guest and so a bogus value
+> > can make it crash or assert".
+
+> Reviewed-by: Michael S. Tsirkin <mst@redhat.com>
 >
-> "... to make use *of* it" ? (I'm not a native speaker, though, so I might be
-> wrong)
-
-This is correct, though on reread perhaps a bit confusing.
-It's "we plan to make the two devices use it" but rearranged
-so that "the two devices" is the head of a noun phrase
-and the rest is its subordinate defining clause.
-
-Maybe better just to simplify to
-
-"start with just the one we need right now".
-
-> > Cc: qemu-stable@nongnu.org
-> > Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
-> > ---
-> >   include/qemu/timer.h | 27 +++++++++++++++++++++++++++
-> >   1 file changed, 27 insertions(+)
-> >
-> > diff --git a/include/qemu/timer.h b/include/qemu/timer.h
-> > index 1287682de61..85504e2bc53 100644
-> > --- a/include/qemu/timer.h
-> > +++ b/include/qemu/timer.h
-> > @@ -562,6 +562,33 @@ static inline QEMUTimer *timer_new_ns(QEMUClockType type, QEMUTimerCB *cb,
-> >       return timer_new(type, SCALE_NS, cb, opaque);
-> >   }
-> >
-> > +/**
-> > + * timer_new_ns_guarded:
-> > + * @type: the clock type to associate with the timer
-> > + * @cb: the callback to call when the timer expires
-> > + * @opaque: the opaque pointer to pass to the callback
-> > + * @reentrancy_guard: A guard set when entering @cb to prevent
 >
-> Should be only "guard" instead of "reentrancy_guard" to match the parameter
-> list below.
->
-> > + *    device-rentrancy issues
->
-> Missing "e" again in "rentrancy".
+> do you want to merge them now? or after release through
+> my tree? I didn't plan another pull.
 
-Wow, I apparently really love this typo :-)
-
-> > + * Create a new timer with nanosecond scale on the default timer list
-> > + * associated with the clock, and a reentrancy guard.
-> > + * See timer_new_full for details.
-> > + *
-> > + * The timer returned must be freed using timer_free().
-> > + *
-> > + * The guard is optional, but if you aren't specifying it then
-> > + * you can just use timer_new_ns() instead.
-> > + *
-> > + * Returns: a pointer to the newly created timer
-> > + */
-> > +static inline QEMUTimer *timer_new_ns_guarded(QEMUClockType type,
-> > +                                              QEMUTimerCB *cb,
-> > +                                              void *opaque,
-> > +                                              MemReentrancyGuard *guard)
-> > +{
-> > +    return timer_new_full(NULL, type, SCALE_NS, 0, cb, opaque, guard);
-> > +}
-> With the doc comment fixed:
->
-> Reviewed-by: Thomas Huth <thuth@redhat.com>
+I don't think there's a huge hurry here, and these aren't
+so important that we need to rush them into 11.2, so let's
+just wait for 12.0.
 
 thanks
 -- PMM
