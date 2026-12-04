@@ -1,79 +1,75 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA665606A322
-	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 13:06:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FB17606A322
+	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 13:06:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WD8qdMFw
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YK+gwFyY
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZSx2-0002W3-E9; Fri, 04 Dec 2026 08:03:50 -0500
+	id 1xZSwy-0002UJ-Eg; Fri, 04 Dec 2026 08:03:46 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mani@kernel.org>)
- id 1xZSwF-0002JF-MJ; Fri, 04 Dec 2026 08:03:01 -0500
-Received: from tor.source.kernel.org ([172.105.4.254])
+ id 1xZSwE-0002J0-NY; Fri, 04 Dec 2026 08:03:01 -0500
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mani@kernel.org>)
- id 1xZSw9-0002br-4U; Fri, 04 Dec 2026 08:02:56 -0500
+ id 1xZSw9-0002U1-4N; Fri, 04 Dec 2026 08:02:56 -0500
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 1ABA76337D;
- Fri,  4 Dec 2026 13:02:51 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 1F68E6339A;
+ Fri,  4 Dec 2026 13:02:50 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1796389370;
- b=uLRYRHK7O2mPlT03rZpKCAn4wxiykUUvBI/p0vztbwp3JPGMMcWopxHKahYnXYQDK6Ck
- JvKQcDlGF5Fz8PhctFpcOMXlgBtD5KjWRk4QTETwDeO2P8295fBKNsBYiEhr6u8t9lmiY
- BZobf8Lznm9GXewKeRPa/6PvCNljyPg2xDNin7o1l80PDJWy+ekfr51tkAqLRqrK8Vxks
- o9ICeMUfHOjxeH0wB1UF8517LhiwmhlZQaXD5HO02x0ohFF5oFafpkw+7NDHX1ymH2Eqs
- 4ABLPthS9UDr7poYmn+h+KTiK0i1rBnfD2AzJNaseBqa4wz96NDeSGySdf+KLuyxm5g==
+ t=1796389369;
+ b=DHVGVbezmOJTyvZlwfUJInbrFV+mCGC5nxE1KQgBeIF8HWzI7x5o+8it87W1+iSexxmM
+ xNjtGZKG1q3Yuv/X4sYjO5M8N+kJHui+BhMed/uPHZmmKJEylf5/Nypu2O1V76n5yKcd8
+ WrsXt7DReYn2H2syFz3DOtQ9I0p1aSP7/hZJeMP/FMwLFsBUDdj7VWLo+WJ6gaMl8gRZU
+ mM/oh5jMnunsrm+7JDH1+AK9dDMRFYcqSYvjxcIWF29mvt6jW93g23TPgkSL1fK+YVjx3
+ nqrTwytm8tU6KFpO+qi8/V55s1c9LZCMGGdBhMXgA/R/Xeiotw9s0u9SgUtKC73kxpQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1796389370;
- h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
- Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
- Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
- X-Endpoint-Received;
- bh=Yg77tkeRl/C9FAiO939aFuy5cDKoVxoQGiFVpoM1piY=;
- b=RF1QFQ5Po4f1hHv1BKLSooijNibg86BIHxVAK7Wg+S2PDoyRdOtPH9cYyuGq409hXElT
- CgwsnP3zMUD8Ajl0BT4HT+B0o+guKbcJvao5FFSFuQ/jiINVIyFoK9lNSukbMHcfyRv/Q
- W0dluj84QkKxr8j7yYMDc6wNWaGc43NzETLGSI/PKiF8SX0pQFNVt46OYGAhIrMwJ7Nz3
- 3kCX5NTz8sb6IGUscTEqI7685Y8Xr4XbbRbsm2aaaa0epsE/FjoUtRsuPxdq2yVw9wtdo
- k5c1+o/1ttSPZK5wM6AodLnVjkuuR0ii8Bq/74IWwvTEH/evxSLFEgIvCLbQcAtee/w==
+ c=relaxed/relaxed; t=1796389369;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+ X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received;
+ bh=J1dBJUqcIFe1HYSOfbkF9wLFn+h8PVsUBmZP6wDjeY8=;
+ b=hO44eJjnpIjEWOmxntgrjKqso3S9rl7CSGRGcyMQuSkDUMtTAknlTM7to5cP4FuTe4O7
+ iSvJPHzCKdnCgeYjrRYiUgv6Y6RR6xnGpfhMC1BaQMJGkFOQKqrWQ4Y+nim/j2G4se5VA
+ W9DzmF4dGvIfCZi6lshey/BqPUC5YaMQhBt+8BI15pgp6o3VgNO5QgMR6cJ/rwR3JAaoU
+ DCFmhJe69Mu0wAn4EcVmEoSjDYTvluF0QrJtAC6BE0xqYkgry5I0ypiDA3Gga+DLerBXL
+ oNZwaA3G74KyJ25KxizUibDZ/84OqpjM9k2MjGU8XpEyffZ/9M3cbusjSgkr9tDxTFQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id D812F1F00934;
- Fri,  4 Dec 2026 13:02:28 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id 50C3B1F0093B;
+ Fri,  4 Dec 2026 13:02:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796389370;
- bh=Yg77tkeRl/C9FAiO939aFuy5cDKoVxoQGiFVpoM1piY=;
- h=From:Subject:Date:To:Cc;
- b=WD8qdMFw73nxdQ/A3Zts2D8JoQzKE8OtPur4MdJJTeoIaf2SlPq1zH5aAs1XOQjul
- u7CAYeLfAoTqDN7uqHHK1Xx1cw5C6Jj8qTTGV1V6VPenttPcE5NSqED0YBX3b5kicI
- id+dM2cyHN217gvVbvKQqX10FAFmLywRnbfsPhmpZoTHYoNdAu7MgSUN75Mp7RvOuR
- es7u/ShIWp5l0/tGGyyLQrJ5rxXr8/yFdrOVY2wLhFBdkf9TngLyya6krkRJaojW5E
- UeghZKB5Ujj87SzjL19S+YAiOx4yRLLOyJX8tUE6ZAjWWSdLsNxWffWmL2uMg3T1l3
- 2EJBSHUnbxYaw==
+ s=k20260515; t=1796389369;
+ bh=J1dBJUqcIFe1HYSOfbkF9wLFn+h8PVsUBmZP6wDjeY8=;
+ h=From:Date:Subject:References:In-Reply-To:To:Cc;
+ b=YK+gwFyY9nb2im8+fMw/igKQctqS171TLS1EUx1Zd48/05XhNGMHVndat3SeGeJSf
+ i6g08FBwuhYOddEImp+LiRhrojAkOeklL/2SERMyITVWa7jmScK0zMw8Cyri7f2BhI
+ j6WSBpxLzEym2bof4Q7wLyETk7jjt9Xm1F6kL8WRIjZYs5Gyjj4v23Ux0sdpHt2ipu
+ UJSBoAzvAmg1IqyRfygrobEComcIkmT+Qum24WJWWmENHBDwS9BtD3fEQNevuUcXXU
+ ZOOzHKC7Of65vVH2KgAQFDiuJ70+I8d5YAsRbvkdeZIVhSb4NRc2uqv1QX8SHHhqYK
+ 1oOjIqMg1qFGw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 360C14DAD7;
+ by lkml.kernel.org (Postfix) with ESMTP id D1BDC4DAF2;
  Fri,  4 Dec 2026 13:02:28 +0000 (UTC)
 From: Manivannan Sadhasivam <mani@kernel.org>
-Subject: [PATCH v2 0/5] Add PCIe Endpoint emulation for the Linux PCI
- Endpoint framework
-Date: Fri, 04 Dec 2026 18:32:15 +0530
-Message-Id: <20261204-pcie-ep-emulation-v2-0-ce3b3a393e7f@kernel.org>
+Date: Fri, 04 Dec 2026 18:32:19 +0530
+Subject: [PATCH v2 4/5] hw/arm/virt: Add PCIe Endpoint Controller support
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyjHQUlJIzE
- vPSU3UzU4B8JSMDIzNDIwMT3YLkzFTd1ALd1NzSnMQSoGrdxDQzizTLJENTIFYC6isoSk3LrAC
- bGR0L4ReXJmWlJpeADFKqrQUAn8W4QXUAAAA=
-X-Change-ID: 20261204-pcie-ep-emulation-af68f9b159b1
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261204-pcie-ep-emulation-v2-4-ce3b3a393e7f@kernel.org>
+References: <20261204-pcie-ep-emulation-v2-0-ce3b3a393e7f@kernel.org>
+In-Reply-To: <20261204-pcie-ep-emulation-v2-0-ce3b3a393e7f@kernel.org>
 To: qemu-devel@nongnu.org
 Cc: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, 
  Manivannan Sadhasivam <mani@kernel.org>, 
@@ -81,21 +77,21 @@ Cc: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
  Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org, 
  Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6265; i=mani@kernel.org;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6114; i=mani@kernel.org;
  h=from:subject:message-id;
- bh=8RWLtXvFMYVA7ejoj2B3M+kghzlZJGXfNskax4vcbKE=;
- b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrErnfpIvJwuqB6jNIbjGW8YTXGwmkCOjxsytM1
- iaE9WXNbdKJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxK53wAKCRBVnxHm/pHO
- 9dpLB/4hAh3c8mA73v3K/QobRj0vp8ZYmc6JqzpweLDDTX1ggdOzQw2mIureGxgktpp3J1ZZTHE
- 24PCN5O1/YpYYLRf5nbljNBivjlFE+BqXFgYJ11MJ8ILiH8AK50bjbZIJfx9sDG4r1jrUuTC2Rw
- w/QJNpTl0CJZBMK4CnrdkU2MbULPejiRYpmyigR739N+9yoSos9JEqLX7LLiOW7txH0tZLcyrIe
- Hgk28TfF3gsdNBiTK+8rbvvCox5O2KFT1jhzVdHgZdzOTJcYImJHNiBUIdXw6AwgbF4BqY6An/W
- lFXcshmTPJibqeoiK+LmUpRbN7Ptpc57koj2FKktY3Rd8i/X
+ bh=uywQkSQ1cQN15eUMkoSKg8Eo2nKWA6eRWdurjSuo9j4=;
+ b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrErnh9RzN3if2n5V+nSDVYbWZX6Ofkpp7Cr6uj
+ Z9YTxhyjROJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxK54QAKCRBVnxHm/pHO
+ 9QyLCACUdEUd6qV+HZuiEKUK/kjgKO4SAMrWP5tF447JRAsUw64H9Xq9Aap7dLwu46G0aKsz+cB
+ cEXuOGa5C5yWXVMGu3vZktagmAJzEKzTlyi/MuQZA/l+/R8acoGPndrwG7n/vN2O0ArayWUTcWr
+ Mw5nLaoFp2M2yCZK8bKMQ3xP67snBq5ul3Qy+JcpgMLEe2mg3nWP65woAMRaztEdQMj5uZqZfoy
+ NjzLEwpvJiHI8xMRd2Ke24djnw9NQPVrL4NsDVMlvk5llbodeyN0NX2RXrWAifCRktYTkdocu1d
+ CK4kSL+MPpAoirodS+asFEf9Y/GU/4KPFBs/c6vw6XxyL9v1
 X-Developer-Key: i=mani@kernel.org; a=openpgp;
  fpr=C668AEC3C3188E4C611465E7488550E901166008
 X-Endpoint-Received: by B4 Relay for mani@kernel.org/default with auth_id=787
-Received-SPF: pass client-ip=172.105.4.254; envelope-from=mani@kernel.org;
- helo=tor.source.kernel.org
+Received-SPF: pass client-ip=2600:3c04:e001:324:0:1991:8:25;
+ envelope-from=mani@kernel.org; helo=tor.source.kernel.org
 X-Spam_score_int: -44
 X-Spam_score: -4.5
 X-Spam_bar: ----
@@ -114,154 +110,172 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-24.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Linux PCI Endpoint framework lets a Linux system act as the
-peripheral side of a PCI link instead of the host. It runs on SoCs whose
-PCIe controller supports Endpoint mode, with Linux running on the
-Endpoint device itself. The kernel there uses the framework to set up the
-PCI config space (vendor and device IDs, class), expose BARs backed by
-local memory, negotiate MSI and MSI-X, map host memory, and raise
-interrupts to the host. The personality the Endpoint presents is provided
-by an Endpoint Function driver, for example pci-epf-test or pci-epf-nvme,
-bound to an Endpoint Controller (EPC) driver through configfs. This is how
-a Linux SoC can be turned into a device such as an NVMe drive or a test
-function that a separate host enumerates as an ordinary PCI device.
+From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 
-Working on this code today requires real Endpoint-capable hardware and a
-second host machine connected over a physical PCIe link. Such setups are
-not widely available and are impractical for continuous integration, so
-the framework, EPC drivers, and Endpoint Function drivers cannot be
-exercised in a plain QEMU or CI environment.
+Wire the pcie-ep-ctrl controller into the ARM virt machine as a dynamic
+sysbus device on the platform bus.
 
-This series closes that gap by emulating a PCIe Endpoint Controller and a
-PCIe Endpoint Function in QEMU. It lets developers run the Linux Endpoint
-stack, both EPC drivers and Endpoint Function drivers such as
-pci-epf-test, entirely inside QEMU without real Endpoint hardware.
+  -device pcie-ep-ctrl,target-bus=ID
 
-Two devices are added:
+The platform bus assigns the MMIO windows, so the machine emits the
+device tree node (compatible "pci-ep-generic") with the resolved
+addresses. The node is also marked dma-coherent. This allows the
+Endpoint Controller driver to allocate coherent DMA memory from system
+RAM for the Endpoint Function BARs.
 
-  - pcie-ep-ctrl (hw/misc): a SysBus platform device that emulates the
-    Endpoint Controller. It exposes an MMIO register interface
-    compatible with the pci-ep-generic Linux EPC driver and orchestrates
-    the Endpoint Function.
+Allow the device on the platform bus with
+machine_class_allow_dynamic_sysbus_dev(). Also register a no_fdt_node
+binding in hw/core/sysbus-fdt.c so the generic platform bus code leaves
+the node to the machine.
 
-  - pcie-ep-generic (hw/pci): the PCIe Endpoint Function. The controller
-    builds it from the staged registers and hotplugs it onto a Root Port
-    when the Endpoint driver starts the link.
+The target-bus property is used to identify the PCIe Root Port onto which
+the Endpoint Function is hotplugged when the Link comes up.
 
-Everything runs in a single QEMU instance. One guest kernel acts as both
-the Endpoint Controller and the PCI host that enumerates the resulting
-Function, sharing one guest address space. Outbound maps are memory
-region aliases onto guest RAM and interrupts are raised directly on the
-Function, so no second QEMU instance or inter-process protocol is
-needed.
-
-The controller is wired into the ARM virt machine, which emits the
-device tree node the pci-ep-generic EPC driver binds to.
-
-Testing
--------
-
-The pci-ep-generic EPC driver that binds to this controller is not
-upstream yet. The kernel used for testing includes this out-of-tree
-commit:
-
-  https://github.com/Mani-Sadhasivam/linux/commit/3c7b580b6df85dbaf6db63aeae49fa138b1752cb
-
-Built for aarch64 and run under TCG on the virt machine with a single
-guest kernel that provides both Endpoint and host support
-(CONFIG_PCI_EP_GENERIC, CONFIG_PCI_EPF_TEST, CONFIG_PCI_ENDPOINT_TEST):
-
-  qemu-system-aarch64 -machine virt -cpu cortex-a57 -m 1G \
-    -kernel Image -initrd rootfs.cpio.gz -display none -no-reboot \
-    -device pcie-root-port,id=rp0,bus=pcie.0,chassis=1,slot=1,hotplug=on \
-    -device pcie-ep-ctrl,target-bus=rp0 \
-    -append "console=ttyAMA0"
-
-Bring up the Function through configfs, binding pci_epf_test to the
-controller, then start the link:
-
-  cd /sys/kernel/config/pci_ep
-  CTRL=$(ls controllers/ | head -n 1)
-  mkdir functions/pci_epf_test/ep0
-  echo 0x104c > functions/pci_epf_test/ep0/vendorid
-  echo 0xb00d > functions/pci_epf_test/ep0/deviceid
-  echo 1 > functions/pci_epf_test/ep0/msi_interrupts
-  echo 1 > functions/pci_epf_test/ep0/msix_interrupts
-  ln -s functions/pci_epf_test/ep0 controllers/$CTRL/
-  echo 1 > controllers/$CTRL/start
-
-Once /dev/pci-endpoint-test.0 appears, run the kernel selftest at
-tools/testing/selftests/pci_endpoint/pci_endpoint_test. Result on this
-setup:
-
-  Totals: pass:10 fail:10 skip:3
-
-The passing cases include all six BAR tests and the memcpy READ, WRITE
-and COPY transfers, which exercise the memory-aliasing data path. The
-failures are environmental: the DMA subtests need a DMA engine that TCG
-does not emulate, INTx is not routed on the virt machine, and the
-doorbell test is not implemented.
-
-For convenience, I also included a functional test with this series that
-downloads the build artifacts like kernel, rootfs and executes the test:
-
-  $ export QEMU_TEST_QEMU_BINARY=./build/qemu-system-aarch64
-  $ ./build/run tests/functional/aarch64/test_pcie_ep.py
-
-Expected output:
-
-  TAP version 13
-  ok 1 test_pcie_ep.Aarch64PcieEndpoint.test_pcie_ep
-  1..1
+A single guest kernel then drives the controller through the
+pci-ep-generic EPC driver. In the same kernel, it enumerates the
+resulting Function as a PCI host. This allows running Linux EPF drivers
+such as pci-epf-test against the matching host driver without a second
+QEMU instance.
 
 Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 ---
-Changes in v2:
-- Added the functional test for testing the whole setup
-- Moved the offsets due to change in the way Linux kernel driver handles
-  multiple physical functions
-- Minor cleanups
+ hw/arm/Kconfig       |  1 +
+ hw/arm/virt.c        | 57 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ hw/core/sysbus-fdt.c |  2 ++
+ 3 files changed, 60 insertions(+)
 
----
-Manivannan Sadhasivam (5):
-      docs/system/devices: Add PCIe Endpoint emulation documentation
-      hw/pci: Add PCIe Endpoint Function device (pcie-ep-generic)
-      hw/misc: Add PCIe Endpoint Controller emulation (pcie-ep-ctrl)
-      hw/arm/virt: Add PCIe Endpoint Controller support
-      tests/functional: Add a test for the PCIe Endpoint devices
+diff --git a/hw/arm/Kconfig b/hw/arm/Kconfig
+index e9f796f718..263936117f 100644
+--- a/hw/arm/Kconfig
++++ b/hw/arm/Kconfig
+@@ -37,6 +37,7 @@ config ARM_VIRT
+     select ACPI_CXL
+     select ACPI_HMAT
+     select WDT_SBSA
++    select PCIE_EP_CTRL
+ 
+ config CUBIEBOARD
+     bool
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index 0b11f7e328..da283f50d4 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -92,6 +92,7 @@
+ #include "hw/core/cpu.h"
+ #include "hw/cxl/cxl.h"
+ #include "hw/cxl/cxl_host.h"
++#include "hw/misc/pcie-ep-ctrl.h"
+ #include "qemu/guest-random.h"
+ #include "hw/watchdog/sbsa_gwdt.h"
+ 
+@@ -1585,6 +1586,57 @@ static void create_rtc(const VirtMachineState *vms)
+     g_free(nodename);
+ }
+ 
++/*
++ * Create the device tree node for a pcie-ep-ctrl device instantiated on the
++ * platform bus and hand the device the absolute addresses the bus assigned to
++ * its regions. Called from the plug handler once platform_bus_link_device() has
++ * placed the MMIO regions, mirroring how the SMMUv3 device builds its own
++ * node in create_smmuv3_dev_dtb().
++ */
++static void create_pcie_ep_ctrl_dtb(VirtMachineState *vms, DeviceState *dev)
++{
++    PlatformBusDevice *pbus = PLATFORM_BUS_DEVICE(vms->platform_bus_dev);
++    SysBusDevice *sbdev = SYS_BUS_DEVICE(dev);
++    PCIeEPCtrlState *ec = PCIE_EP_CTRL(dev);
++    MachineState *ms = MACHINE(vms);
++    hwaddr pbus_base = vms->memmap[VIRT_PLATFORM_BUS].base;
++    hwaddr ctrl_base, ob_base;
++    hwaddr ctrl_size, ob_size;
++    char *nodename;
++    static const char compat[] = "pci-ep-generic";
++    static const char reg_names[] = "ctrl\0outbound";
++
++    /* Absolute base of each region as the platform bus mapped it. */
++    ctrl_base = pbus_base + platform_bus_get_mmio_addr(pbus, sbdev, 0);
++    ob_base = pbus_base + platform_bus_get_mmio_addr(pbus, sbdev, 1);
++
++    ctrl_size = memory_region_size(sysbus_mmio_get_region(sbdev, 0));
++    ob_size = memory_region_size(sysbus_mmio_get_region(sbdev, 1));
++
++    /*
++     * The EP guest programs outbound window addresses using these absolute CPU
++     * addresses, so the device must know where the platform bus placed the
++     * region to translate them back into window offsets.
++     */
++    ec->ob_base = ob_base;
++
++    nodename = g_strdup_printf("/pcie-ep@%" PRIx64, ctrl_base);
++    qemu_fdt_add_subnode(ms->fdt, nodename);
++    qemu_fdt_setprop(ms->fdt, nodename, "compatible",
++                     compat, sizeof(compat));
++    qemu_fdt_setprop_sized_cells(ms->fdt, nodename, "reg",
++                                 2, ctrl_base, 2, ctrl_size,
++                                 2, ob_base, 2, ob_size);
++    qemu_fdt_setprop(ms->fdt, nodename, "reg-names",
++                     reg_names, sizeof(reg_names));
++    /*
++     * Mark the controller DMA-coherent so the EPC driver's dma_alloc_coherent
++     * returns cacheable coherent RAM for the Endpoint BAR backing buffers.
++     */
++    qemu_fdt_setprop(ms->fdt, nodename, "dma-coherent", NULL, 0);
++    g_free(nodename);
++}
++
+ static DeviceState *gpio_key_dev;
+ static void virt_powerdown_req(Notifier *n, void *opaque)
+ {
+@@ -3930,6 +3982,10 @@ static void virt_machine_device_plug_cb(const HotplugHandler *hotplug_dev,
+         if (device_is_dynamic_sysbus(mc, dev)) {
+             platform_bus_link_device(PLATFORM_BUS_DEVICE(vms->platform_bus_dev),
+                                      SYS_BUS_DEVICE(dev));
++
++            if (object_dynamic_cast(OBJECT(dev), TYPE_PCIE_EP_CTRL)) {
++                create_pcie_ep_ctrl_dtb(vms, dev);
++            }
+         }
+     }
+ 
+@@ -4183,6 +4239,7 @@ static void virt_machine_class_init(ObjectClass *oc, const void *data)
+ #ifdef CONFIG_TPM
+     machine_class_allow_dynamic_sysbus_dev(mc, TYPE_TPM_TIS_SYSBUS);
+ #endif
++    machine_class_allow_dynamic_sysbus_dev(mc, TYPE_PCIE_EP_CTRL);
+     mc->block_default_type = IF_VIRTIO;
+     mc->no_cdrom = 1;
+     mc->pci_allow_0_address = true;
+diff --git a/hw/core/sysbus-fdt.c b/hw/core/sysbus-fdt.c
+index 12238570b5..d59defa45e 100644
+--- a/hw/core/sysbus-fdt.c
++++ b/hw/core/sysbus-fdt.c
+@@ -37,6 +37,7 @@
+ #include "hw/uefi/var-service-api.h"
+ #include "hw/arm/fdt.h"
+ #include "hw/watchdog/sbsa_gwdt.h"
++#include "hw/misc/pcie-ep-ctrl.h"
+ 
+ /*
+  * internal struct that contains the information to create dynamic
+@@ -142,6 +143,7 @@ static const BindingEntry bindings[] = {
+     TYPE_BINDING(TYPE_RAMFB_DEVICE, no_fdt_node),
+     TYPE_BINDING(TYPE_UEFI_VARS_SYSBUS, add_uefi_vars_node),
+     TYPE_BINDING(TYPE_WDT_SBSA, no_fdt_node),
++    TYPE_BINDING(TYPE_PCIE_EP_CTRL, no_fdt_node),
+     TYPE_BINDING("", NULL), /* last element */
+ };
+ 
 
- MAINTAINERS                              |  10 +
- docs/system/device-emulation.rst         |   1 +
- docs/system/devices/pcie-ep.rst          | 141 +++++++
- hw/arm/Kconfig                           |   1 +
- hw/arm/virt.c                            |  57 +++
- hw/core/sysbus-fdt.c                     |   2 +
- hw/misc/Kconfig                          |   4 +
- hw/misc/meson.build                      |   1 +
- hw/misc/pcie-ep-ctrl.c                   | 659 +++++++++++++++++++++++++++++++
- hw/pci/Kconfig                           |   4 +
- hw/pci/meson.build                       |   1 +
- hw/pci/pcie-ep-generic.c                 | 236 +++++++++++
- include/hw/misc/pcie-ep-ctrl.h           |  68 ++++
- include/hw/pci/pcie-ep-generic.h         |  64 +++
- tests/functional/aarch64/meson.build     |   2 +
- tests/functional/aarch64/test_pcie_ep.py | 114 ++++++
- 16 files changed, 1365 insertions(+)
----
-base-commit: fae886567b48c672977acde6b775dd7e2d2121c1
-change-id: 20261204-pcie-ep-emulation-af68f9b159b1
-
-Best regards,
---  
-மணிவண்ணன் சதாசிவம்
+-- 
+2.53.0
 
 
 
