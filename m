@@ -1,81 +1,116 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB2F1606A337
-	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 12:00:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D45FC606A332
+	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 12:00:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=aTzXbmJV
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iP7wZLqb
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZRwv-0005DB-6b; Fri, 04 Dec 2026 06:59:37 -0500
+	id 1xZRxb-0005qY-NI; Fri, 04 Dec 2026 07:00:19 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xZRws-0005BJ-Th
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 06:59:34 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xZRwr-0006ze-3b
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 06:59:34 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796385571;
- h=from:from:reply-to:reply-to:subject:subject:date:date:
- message-id:message-id:to:to:cc:cc:mime-version:mime-version:
- content-type:content-type:in-reply-to:in-reply-to:  references:references;
- bh=aO6D1h+icY/2VmkDyPUtFmfxw+7hXTg5F6a16AmXZp4=;
- b=aTzXbmJVafJvyVoiCM/vVsAM8VIPpEqovIHTaeCVpaHmdCH19n9otW1cRQC/IihQuSxx64
- KVseiXMRv8wiqb6Qag8OZNAtrEu8R+Ns0IjA+3MgnwSrXx21FrEGm0O2S6HP3iR12jM/eS
- 2OiYpxNrhMTAUSlQJtzpGA9U2QJOMik=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-213-sMc2RIZtNNm2PS5ZBdl58Q-1; Fri,
- 4 Dec 2026 11:59:27 +0000
-X-MC-Unique: sMc2RIZtNNm2PS5ZBdl58Q-1
-X-Mimecast-MFC-AGG-ID: sMc2RIZtNNm2PS5ZBdl58Q_1796385565
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id E7952191BF3F; Fri,  4 Dec 2026 11:59:23 +0000 (UTC)
-Received: from redhat.com (headnet04.pony-001.prod.iad2.dc.redhat.com
- [10.2.32.116])
- by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id AFD0B1954231; Fri,  4 Dec 2026 11:59:16 +0000 (UTC)
-Date: Fri, 4 Dec 2026 11:59:13 +0000
-From: Daniel =?utf-8?B?UC4gQmVycmFuZ8Op?= <berrange@redhat.com>
-To: Christian Quante <christian@quante.one>
-Cc: qemu-devel@nongnu.org, kraxel@redhat.com, balaton@eik.bme.hu,
- mst@redhat.com, pbonzini@redhat.com, peterx@redhat.com,
- philmd@oss.qualcomm.com, kwolf@redhat.com, jsnow@redhat.com,
- hreitz@redhat.com, farosas@suse.de, lvivier@redhat.com,
- marcandre.lureau@redhat.com, odaki@rsg.ci.i.u-tokyo.ac.jp,
- richard.henderson@linaro.org, mjt@tls.msk.ru, qemu-block@nongnu.org,
- qemu-stable@nongnu.org
-Subject: Re: Withdrawal of my pending patches (written with AI assistance)
-Message-ID: <axKrEZKEWjN7ny92@redhat.com>
-References: <20261116162123.8527-1-christian@quante.one>
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xZRxY-0005m7-Kq
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 07:00:16 -0500
+Received: from mail-ej1-x632.google.com ([2a00:1450:4864:20::632])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xZRxW-0007Fk-83
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 07:00:16 -0500
+Received: by mail-ej1-x632.google.com with SMTP id
+ a640c23a62f3a-c527383d51eso15761966b.0
+ for <qemu-devel@nongnu.org>; Fri, 04 Dec 2026 04:00:13 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796385612; cv=none;
+ d=google.com; s=arc-20260327;
+ b=Mm/WpYsJtvDpTk2TH/1fz7jJSSRJD5Ll70xnYGQUJ1G4Yl3g93Yd2ztlRHAiSePKTn
+ ixuLbyIBrM8t9VyZTuDkokWmtNZnf3DgLG2E2R0qgYFb8uL6dpHZvMyu4tzCseTGk4kN
+ OSPnEkuvb7gwB/xvoGFGT1NSGHOL9iaUiVADM3lbh0hC4UQ5xjwQUnlLDV0hbRy13kET
+ 2vRod3WdOLeWNqWXrt8KNtZqffC3OnOI+/coZ5n5svdqYVk8+98xotxovro6d/K94F//
+ +XGIY4wWlqh6Kodftp+7NllCobkxN0CjmY+Fd/CQdR3q+IDcD5+RDwT16x2XkaLFVYBV
+ 1S+A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=ZaG9eRG5h8XYg07Cj6Z9bv2yvmJDfszDjxHf6dxLwdc=;
+ fh=lAV9Rn22ofz5Xn3BTA/3G/Y8aiafUdor440pOiJs6qI=;
+ b=hAvQuSCULwEYWvubfc2bs5oBDVM+KUAn1arRIxXOdTbzJI9+8PUcyPrO4NafOZCcLV
+ 5SR9o65begr5rdATFFfQOd5khA9QgthHjRsa0oFPqEKAbwd+7OosV7reMlNwV7QvDQkT
+ vYNfSma3UKXhLo9OKCdw3JVc2X1cMhMrpgn/l/gFYz2RDyC90zqBXSjoV8I7UJN4ntOJ
+ a6au119s2e9yVf3EVkAKxbL922ZLl0ikDiUy/yew7OVPd/DwSQA5Hti1/ADUlP7h58pf
+ VR5GbgfCEjg3KrE7aZcTUBpCaD926LL2QgiBtWbvLDO/N0Vn8yyUvdKFB838kyUkGtFO
+ Gdiw==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796385612; x=1796990412; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=ZaG9eRG5h8XYg07Cj6Z9bv2yvmJDfszDjxHf6dxLwdc=;
+ b=iP7wZLqb4DmLWlesYbWeA2sTpRIBOjR5VIFs/lCHTJsD+004n3aQhCCj6A+409TVfv
+ PTnyYl29qVKLs/KJMXkSSm1Ffq8dQyBmjML33I1t/hyVw7aEd26izxWLpI9sam7Z8l9E
+ IOJrK7uIOKFa6QYHhFNpugeJvVXHaEszvmGu2gx4OL5IZ4j4RQvl8XtyFnRrU7teD3ZR
+ 2tDI5mr39YAh4rIVeg54Jw0Pa80dgt3p7mARxGvqzQMyP316c05dbzNGMAWGJfNLy+Zi
+ tI9+XXU2CzqjBlgSxN8DqL5/Jb7tp7iRSzZ7naXQSHxPZznhkCr2DJVrrLi9MRpEfEAK
+ TYSg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796385612; x=1796990412;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=ZaG9eRG5h8XYg07Cj6Z9bv2yvmJDfszDjxHf6dxLwdc=;
+ b=EZJHYYuqPPg/KtzrsyO6Ehgwt1hPHLxBZnRTFP5jezCG3tbwAHZtT7HoLNc+M2a+u4
+ k+RsiEaHReqzUMdxmclAORc6P5k2HUJINHLLkozfxSzti7FpOyfkt/I75gtPuAxeAPqe
+ 1wWBEqM2HMNaOIOyCZJ2FsImyW36/FWHyUuRYdqAZscK3KKxn/H1z2hFDNUxv8/dyHxz
+ feoLffyeV5vpyv6CyWNJCoHqy5wP1jFhDOtRHTdrl2ytisb0jnHRFiRG9XvAv5UPFhn1
+ Ri6QwPNy0B/xNYaPae0dT8p1uvoNMbWkCVGTTAyQ8cz5PDeOLzFjIT3PQe66mwI7mfOj
+ TjrA==
+X-Gm-Message-State: APuU4Z9UqyAZO/twcrSFe3U4wqd97ktAXomgStpc/nT0FzwrjXyKh3QM
+ SSg7qZZSFJuagr2T0vPFKNPCUQFBcIKpKZn87Fl7GgWg1R3TLsfePLDpFcCs/WleCCoDW3+ID0Q
+ xlhPV9klislUIhj/4FBAVQCRMg1JW8ng=
+X-Gm-Gg: AZFdTZfgFEMWLr3KM0fyRmGEQHEJg7ZFCLZT6o0AcAemhrEJfOaBQ6pVlxAGAkZULWH
+ nNrj1vjM8IbRh7g5ibmQaqWTEQZZmzuHnNN+G3pInvloLepAJqIviEyz2GcZ6my9ycYFhmnYysW
+ r2AvN+Uft+QDo75urqXdsz9CpPxeWv/6SHnEUFbBpwq51rxa27XsNbsuEoIVjuyFhG/TNIxdSoq
+ 5AEfUSHGZ46qQo2CQ3QC0OACJ6LHlX7R7VcO+KizFJrwoiwPMFTRY7jC8vv00s9WZcayyYkBFLI
+ OBDa5OT/Q38rlEZZq4rTb8Vs3EnSR3FGIzFpnYufM4A4Cc8WMGOeWml0aRgrMbRAtTqqMyAjbQH
+ +MiUageIxcsfMLlITvxMYqK0S6gxzQoJ7OjqMvsuOXDUPtIxsjwqFx3mOPtMiiyV/DHaX7gnoYY
+ 3++jtG/zNOfg==
+X-Received: by 2002:a17:906:9fd1:b0:c52:58b1:aae4 with SMTP id
+ a640c23a62f3a-c5258b1ab7amr198831766b.21.1796385612110; Fri, 04 Dec 2026
+ 04:00:12 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261116162123.8527-1-christian@quante.one>
-User-Agent: Mutt/2.4.3 (2026-10-09)
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=berrange@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: 3
-X-Spam_score: 0.3
-X-Spam_bar: /
-X-Spam_report: (0.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.24,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+References: <20261204-misc-resettable-xilinx-pci-v1-0-570848db8663@gmail.com>
+ <axKllCZsUBNNq7Sm@redhat.com>
+In-Reply-To: <axKllCZsUBNNq7Sm@redhat.com>
+From: Alejandro Lucero <aleszlucero@gmail.com>
+Date: Fri, 4 Dec 2026 05:59:59 -0600
+X-Gm-Features: Aa3M54ppeS0JSdEMgFbFOJP6GEJ4b3tY2mxh2tr_gm-tAghfyQ8PQXLUHXIh510
+Message-ID: <CAHDi9tosT_r8LT9zk6YLtn50-HJ4R_Ji42aQtnyFxkdYccfEGA@mail.gmail.com>
+Subject: Re: [PATCH 0/6] hw/misc: Convert Xilinx and PCI/generic devices to
+ Resettable interface
+To: =?UTF-8?Q?Daniel_P=2E_Berrang=C3=A9?= <berrange@redhat.com>
+Cc: qemu-devel@nongnu.org, Francisco Iglesias <francisco.iglesias@amd.com>, 
+ Alistair Francis <alistair@alistair23.me>,
+ "Edgar E. Iglesias" <edgar.iglesias@gmail.com>, 
+ Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org, 
+ Tao Tang <tangtao1634@phytium.com.cn>, 
+ =?UTF-8?Q?Philippe_Mathieu=2DDaud=C3=A9?= <philmd@oss.qualcomm.com>, 
+ "Michael S. Tsirkin" <mst@redhat.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2a00:1450:4864:20::632;
+ envelope-from=aleszlucero@gmail.com; helo=mail-ej1-x632.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -86,101 +121,106 @@ List-Post: <mailto:qemu-devel@nongnu.org>
 List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
-Reply-To: Daniel =?utf-8?B?UC4gQmVycmFuZ8Op?= <berrange@redhat.com>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-7.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Christian,
+Hi Daniel,
 
-First thanks for being open about the accidental mistake with
-the contributions.
+Thank you for the review and feedback.
 
-FYI, with a pull request sent for merge today, QEMU's AI policy
-is being changed (loosened) to some extent:
+I apologize for sending such a large volume of patches in a short window
+without coordinating on the list before. I will hold off on sending the
+remaining tail of dependent patches until the current patches are
+processed. I understand if maintainers need time or prefer to leave
+these for later. Whenever reviews come in, I will be around and happy to
+follow up, address feedback, or resend as needed.
 
-  https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg01259.html
+About how the patches were created: I did not use an unsupervised LLM
+agent to generate or push commits. I used Python scripts and LLM
+assistance to help analyze the tree and draft the boilerplate changes,
+while inspecting each file individually to verify its QOM hierarchy,
+parent reset behavior, internal reset call sites, and the phase
+semantics (such as IOMMU exit phases, parent phase chaining, and soft
+reset paths). Every patch was also built locally and verified with
+scripts/checkpatch.pl before sending.
 
-Once that merges, the updated policy text will show up on QEMU's
-online docs as a new LLM usage section linked from 
+Thank you again for your time. Going forward, I will pace submissions
+more slowly and discuss any cleanups on the list first.
 
-  https://www.qemu.org/docs/master/devel/index.html
+Best regards,
+Alejandro
 
-I've not looked the specific patches you've mention below, but
-those which are short bug fixes may well now fall under the
-permitted scope if you wish to continue contributing to QEMU.
-
-With regards,
-Daniel
-
-On Mon, Nov 16, 2026 at 05:21:23PM +0100, Christian Quante wrote:
-> Hi all,
-> 
-> I recently learned that QEMU does not accept contributions that include
-> AI-generated content (docs/devel/code-provenance.rst, in place since
-> June 2025).  I did not know this when I sent my patches.  The code,
-> the commit messages and my mails on this list were drafted with
-> Anthropic's Claude; I reviewed, corrected and tested them.
-> 
-> I apologize for this.  My aim was to make QEMU better at running old
-> operating systems and software, not to be disrespectful or to waste
-> your time.
-> 
-> I withdraw these pending submissions:
-> 
-> - hw/display/cirrus_vga: fix four BitBLT bugs seen with old guest
->   drivers (5 patches)
->   https://lore.kernel.org/qemu-devel/20261018050643.9288-1-christian@quante.one/
-> - hw/input/pckbd: raise the keyboard irq for 0xd2 also while disabled
->   https://lore.kernel.org/qemu-devel/20261018051715.12267-1-christian@quante.one/
-> - system/memory: keep coalesced MMIO zones when RAM is mapped over them
->   (v1 and v2)
->   https://lore.kernel.org/qemu-devel/20261018051813.12379-1-christian@quante.one/
->   https://lore.kernel.org/qemu-devel/20261027093223.129015-1-christian@quante.one/
-> 
-> Zoltan and Philippe, I am sorry that I cannot follow up on your
-> reviews of these patches.
-> 
-> The following patches were made the same way and are already merged,
-> some of them also in stable releases:
-> 
-> - hw/block/fdc: do not claim a diskette that is not there (2 patches,
->   since 11.1.0)
->   https://lore.kernel.org/qemu-devel/20260714164031.60551-1-christian@quante.one/
-> - hw/input/ps2: answer unknown mouse commands with a resend (2 patches;
->   the first one also in the stable releases since 11.1.2, 11.0.5 and
->   10.0.14)
->   https://lore.kernel.org/qemu-devel/20260825075127.34876-1-christian@quante.one/
-> - tests/qtest/fdc-test: give each test case its own instance (3 patches)
->   https://lore.kernel.org/qemu-devel/20260822104329.42121-1-christian@quante.one/
-> - hw/block/fdc: account for read and write requests
->   https://lore.kernel.org/qemu-devel/20260824114216.231916-1-christian@quante.one/
-> - tests/qtest/fdc-test: check block accounting of non-DMA reads
->   https://lore.kernel.org/qemu-devel/20261011081433.73397-1-christian@quante.one/
-> - ui/dbus: send a Scanout before the first Update of a new surface
->   (2 patches)
->   https://lore.kernel.org/qemu-devel/20261022134335.12241-1-christian@quante.one/
-> 
-> The same applies to my Tested-by for "target/i386: Update cc_op for
-> SAHF" and the issues #3959 and #3971.
-> 
-> Whether you keep or revert the merged patches is your decision; I will
-> not object to a revert.  Now that I know the policy, I will of course
-> respect it.
-> 
-> Regards,
-> Christian Quante
-> 
-
-With regards,
-Daniel
--- 
-|: https://berrange.com       ~~        https://hachyderm.io/@berrange :|
-|: https://libvirt.org          ~~          https://entangle-photo.org :|
-|: https://pixelfed.art/berrange   ~~    https://fstop138.berrange.com :|
-
+El vie, 4 dic 2026 a la(s) 5:35=E2=80=AFa.m., Daniel P. Berrang=C3=A9
+(berrange@redhat.com) escribi=C3=B3:
+>
+> I now count on the order of 460 patches sent in the space of a week,
+> which of course matches the number of deviecs not using Resettable
+> yet. None the less this is a huge volume to drop on the QEMU in such
+> a timeframe.
+>
+> Please be aware that the most limited resource we have in the QEMU
+> project is maintainer review time, and this cleanup is going to
+> have a notable impact on that.
+>
+> If you're going to do such *giant* cleanups in a project, please
+> communicate the intent before sending patches, to understand if
+> the benefits of a cleanup are going to outweigh the review costs
+> from the POV of maintainers.
+>
+> Finally, can you confirm *how* you have created these patches ?
+>
+> Did you do the conversions manually yourself, or use an automated
+> tool like coccocinelle to do an automated deterministic conversion,
+> or use an LLM agent to do a automated non-deterministic conversion ?
+> Knowing the approach taken influences the level of attention that
+> reviewers will need to put into the patches.
+>
+> On Fri, Dec 04, 2026 at 05:43:23AM +0000, Oscar Alejandro S=C3=A1nchez Lu=
+cero wrote:
+> > Convert Xilinx Versal/Zynq, PCI test/shared-memory, and LED devices in
+> > hw/misc/ from the deprecated device_class_set_legacy_reset() API to the
+> > three-phase Resettable interface by implementing the hold phase.
+> >
+> > Signed-off-by: Oscar Alejandro S=C3=A1nchez Lucero <aleszlucero@gmail.c=
+om>
+> > ---
+> > Oscar Alejandro S=C3=A1nchez Lucero (6):
+> >       hw/misc/xlnx-versal-cfu: Convert to Resettable interface
+> >       hw/misc/xlnx-zynq-ddrc: Convert to Resettable interface
+> >       hw/misc/iommu-testdev: Convert to Resettable interface
+> >       hw/misc/ivshmem-pci: Convert to Resettable interface
+> >       hw/misc/led: Convert to Resettable interface
+> >       hw/misc/pci-testdev: Convert to Resettable interface
+> >
+> >  hw/misc/iommu-testdev.c   | 7 ++++---
+> >  hw/misc/ivshmem-pci.c     | 7 ++++---
+> >  hw/misc/led.c             | 7 ++++---
+> >  hw/misc/pci-testdev.c     | 7 ++++---
+> >  hw/misc/xlnx-versal-cfu.c | 7 ++++---
+> >  hw/misc/xlnx-zynq-ddrc.c  | 7 ++++---
+> >  6 files changed, 24 insertions(+), 18 deletions(-)
+> > ---
+> > base-commit: f210851c088e477e9b79fa906b60c4f15a8bb011
+> > change-id: 20261204-misc-resettable-xilinx-pci-8544f5b18208
+> >
+> > Best regards,
+> > --
+> > Oscar Alejandro S=C3=A1nchez Lucero <aleszlucero@gmail.com>
+> >
+> >
+> >
+>
+> With regards,
+> Daniel
+> --
+> |: https://berrange.com       ~~        https://hachyderm.io/@berrange :|
+> |: https://libvirt.org          ~~          https://entangle-photo.org :|
+> |: https://pixelfed.art/berrange   ~~    https://fstop138.berrange.com :|
+>
 
