@@ -1,71 +1,75 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A84C3606A322
-	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 13:36:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B95D1606A6A4
+	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 13:44:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nifty.com header.i=@nifty.com header.a=rsa-sha256 header.s=default-1th84yt82rvi header.b=XjdQsZdM
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=J4DTKGNr
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZTSS-0000Ml-9v; Fri, 04 Dec 2026 08:36:16 -0500
+	id 1xZTZi-00033v-VW; Fri, 04 Dec 2026 08:43:47 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <yoshinori.sato@nifty.com>)
- id 1xZTSP-0000Cf-V1; Fri, 04 Dec 2026 08:36:13 -0500
-Received: from mta-snd-w05.mail.nifty.com ([106.153.227.37])
+ (Exim 4.90_1) (envelope-from <kwolf@redhat.com>) id 1xZTZb-00031z-AF
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 08:43:39 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <yoshinori.sato@nifty.com>)
- id 1xZTSM-0001dL-Ox; Fri, 04 Dec 2026 08:36:13 -0500
-Received: from sakura.ysato.name by mta-snd-w05.mail.nifty.com with ESMTP
- id <20261204133606214.KUUV.117312.sakura.ysato.name@nifty.com>;
- Fri, 4 Dec 2026 22:36:06 +0900
-Received: from SIOS1075.ysato.ml (ZM005235.ppp.dion.ne.jp [222.8.5.235])
- by sakura.ysato.name (Postfix) with ESMTPSA id 3B3DF1C0368;
- Fri,  4 Dec 2026 22:36:05 +0900 (JST)
-Date: Fri, 04 Dec 2026 22:36:04 +0900
-Message-ID: <87a4mlxj5n.wl-yoshinori.sato@nifty.com>
-From: yoshinori.sato@nifty.com
-To: Oscar Alejandro =?ISO-8859-1?Q?S=E1nchez?= Lucero <aleszlucero@gmail.com>
-Cc: qemu-devel@nongnu.org,	Conor Dooley <conor@kernel.org>,	Sebastian Huber
- <sebastian.huber@embedded-brains.de>,	=?ISO-8859-1?Q?Marc-Andr=E9?= Lureau
- <marcandre.lureau@redhat.com>,	Paolo Bonzini <pbonzini@redhat.com>,
- qemu-riscv@nongnu.org,	Joel Stanley <joel@jms.id.au>,	Peter Maydell
- <peter.maydell@linaro.org>,	qemu-arm@nongnu.org,	Cornelia Huck
- <cohuck@redhat.com>,	Eric Farman <farman@linux.ibm.com>,	Matthew Rosato
- <mjrosato@linux.ibm.com>,	Halil Pasic <pasic@linux.ibm.com>,	Christian
- Borntraeger <borntraeger@linux.ibm.com>,	Jason Herne
- <jjherne@linux.ibm.com>,	qemu-s390x@nongnu.org,	Alistair Francis
- <alistair@alistair23.me>,	"Edgar E. Iglesias" <edgar.iglesias@gmail.com>
-Subject: Re: [PATCH 07/10] hw/char/sh_serial: Convert to Resettable interface
-In-Reply-To: <20261202-char-resettable-2-v1-7-5e5744748015@gmail.com>
-References: <20261202-char-resettable-2-v1-0-5e5744748015@gmail.com>
- <20261202-char-resettable-2-v1-7-5e5744748015@gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?ISO-8859-4?Q?Goj=F2?=) APEL-LB/10.8 EasyPG/1.0.0
- Emacs/30.1 (x86_64-pc-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+ (Exim 4.90_1) (envelope-from <kwolf@redhat.com>) id 1xZTZY-00058w-TR
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 08:43:38 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1796391816;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=+6AI69PG7VjuivUBlbM4Y8DD4kmRrEP4JyW6kHOdQTk=;
+ b=J4DTKGNrMl+bRwuJD83JZc6LECswozSVL0m470LkpBJIbTsrwY/j0YZfmyagA1DF3Q7tiZ
+ b1aOFTbP0CnpU9YxkTtT5qHVdHtog38jK7XiY2Fj2n4K182ze8jsUQ1Xyc6hJ77h+m9hwv
+ Ovjo+kdfrdgHqIBcG6OQkKtqEGpAXT4=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-83-yzgLAu21MYWrOewQmHPoFQ-1; Fri,
+ 4 Dec 2026 13:43:30 +0000
+X-MC-Unique: yzgLAu21MYWrOewQmHPoFQ-1
+X-Mimecast-MFC-AGG-ID: yzgLAu21MYWrOewQmHPoFQ_1796391809
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 3C49B190561D
+ for <qemu-devel@nongnu.org>; Fri,  4 Dec 2026 13:43:29 +0000 (UTC)
+Received: from redhat.com (unknown [10.44.48.9])
+ by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id B2509180A30C; Fri,  4 Dec 2026 13:43:27 +0000 (UTC)
+Date: Fri, 4 Dec 2026 14:43:25 +0100
+From: Kevin Wolf <kwolf@redhat.com>
+To: Markus Armbruster <armbru@redhat.com>
+Cc: qemu-devel@nongnu.org, Eric Blake <eblake@redhat.com>,
+ Hanna Czenczek <hreitz@redhat.com>
+Subject: Re: How to replace deprecated nbd-server-add by block-export-add
+Message-ID: <axLDfTthRZrY2QxG@redhat.com>
+References: <87ik1ably8.fsf@pond.sub.org>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nifty.com;
- s=default-1th84yt82rvi; t=1796391366; 
- bh=Cp1RrYr1A2d55R2OuLb9OeeZiDJ/V87o5X+y652I9rg=;
- h=Date:From:To:Cc:Subject:In-Reply-To;
- b=XjdQsZdMnKlsnmd1QlIyeLM9yVdnR252GELxUlJC0tz/zQFmSUYgjznhxA0xDdV8kpXuEgwB
- 5Xsm8vnoy0ZepJqLXAj/qeCkOkXUvc1X7byS/m7eUdlz5zROSJjcw3wzpSPT994C96ojDYFFxx
- bh+3+xyr3d803XMQK6ko0muhoZBa+AOkv298wnW3uLs1S7e8JsXogXannnD5OnbgjPUiuf/H8E
- 68Ieq86cF4jvcewouQx7+BlpcxLi0Os5QTEdhI073sDj4jLpV9I8xL1t4PL0kfsO4Jge/FZyCJ
- bvFJlIycLpjl/W8IsuUqA15gPr1ktWN91IwH9LKgAkGyvhUQ==
-Received-SPF: pass client-ip=106.153.227.37;
- envelope-from=yoshinori.sato@nifty.com; helo=mta-snd-w05.mail.nifty.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <87ik1ably8.fsf@pond.sub.org>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=kwolf@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: 4
+X-Spam_score: 0.4
+X-Spam_bar: /
+X-Spam_report: (0.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.142,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -77,62 +81,46 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 02 Dec 2026 18:55:19 +0900,
-Oscar Alejandro S=E1nchez Lucero wrote:
->=20
-> Replace the deprecated device_class_set_legacy_reset() with the
-> Resettable interface by implementing the hold phase in
-> sh_serial_reset_hold().
->=20
-> Signed-off-by: Oscar Alejandro S=E1nchez Lucero <aleszlucero@gmail.com>
-> ---
->  hw/char/sh_serial.c | 7 ++++---
->  1 file changed, 4 insertions(+), 3 deletions(-)
->=20
-> diff --git a/hw/char/sh_serial.c b/hw/char/sh_serial.c
-> index 8933af2..9e53204 100644
-> --- a/hw/char/sh_serial.c
-> +++ b/hw/char/sh_serial.c
-> @@ -384,9 +384,9 @@ static const MemoryRegionOps sh_serial_ops =3D {
->      .endianness =3D DEVICE_NATIVE_ENDIAN,
->  };
-> =20
-> -static void sh_serial_reset(DeviceState *dev)
-> +static void sh_serial_reset_hold(Object *obj, ResetType type)
->  {
-> -    SHSerialState *s =3D SH_SERIAL(dev);
-> +    SHSerialState *s =3D SH_SERIAL(obj);
-> =20
->      s->flags =3D SH_SERIAL_FLAG_TEND | SH_SERIAL_FLAG_TDE;
->      s->rtrg =3D 1;
-> @@ -445,11 +445,12 @@ static const Property sh_serial_properties[] =3D {
->  static void sh_serial_class_init(ObjectClass *oc, const void *data)
->  {
->      DeviceClass *dc =3D DEVICE_CLASS(oc);
-> +    ResettableClass *rc =3D RESETTABLE_CLASS(oc);
-> =20
->      device_class_set_props(dc, sh_serial_properties);
->      dc->realize =3D sh_serial_realize;
->      dc->unrealize =3D sh_serial_unrealize;
-> -    device_class_set_legacy_reset(dc, sh_serial_reset);
-> +    rc->phases.hold =3D sh_serial_reset_hold;
->      /* Reason: part of SuperH CPU/SoC, needs to be wired up */
->      dc->user_creatable =3D false;
->  }
->=20
-> --=20
-> 2.53.0
->=20
+Am 03.12.2026 um 13:14 hat Markus Armbruster geschrieben:
+> When replacing an nbd-server-add command by a block_export_type_nbd
+> command
+> [...]
+> * "node name of @device" is the spicy one:
+> 
+>   - If @device is a node name, I need to pass that.  Not a problem.
+> 
+>   - If @device is a device name, I need to figure out its node name, and
+>     pass that.
+> 
+>     · If the thing was created with a user-specified node name, I need
+>       to find the command that created it in the test / the doc example.
+>       Not a problem.
+> 
+>     · Else, the node name is something QEMU made up on the spot, such as
+>       "#block158".  Problem: I can't predict that name.
+> 
+>       Is block-export-add missing a way to specify a device name?
+> 
+>       Or is exporting something without a node-name deprecated without
+>       replacement?
 
-Reviewed-by: Yoshinori Sato <yoshinori.sato@nifty.com>
+Just setting a node-name is the easiest way, I don't think there is ever
+a reason not to do this. (It would also be a nice opportunity to stop
+using -drive, except maybe in test cases explicitly testing -drive, but
+that makes the change a bit bigger.)
 
---=20
-Yosinori Sato
+If you insist on using BlockBackend names only when creating the VM,
+it's a bit more involved, but 'query-block' can tell you the node name
+of a given BlockBackend even if it's automatically generated, and then
+you can use that.
+
+Kevin
+
 
