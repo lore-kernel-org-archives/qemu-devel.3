@@ -1,121 +1,145 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A385606A322
-	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 14:44:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EEDE606A322
+	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 14:50:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HEAhP7rO;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=NAbXdT0p
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CzvaEERb;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=c0e37/2y
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZUW8-0005wf-70; Fri, 04 Dec 2026 09:44:09 -0500
+	id 1xZUc6-0007h1-AM; Fri, 04 Dec 2026 09:50:18 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xZUW0-0005w6-GZ
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 09:44:02 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
+ id 1xZUbp-0007fX-Oe
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 09:50:02 -0500
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xZUVy-0000cv-TQ
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 09:44:00 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796395438;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=qXhDE9X1d2OPZQuPaAHhg2VNRqjZvNS3LfRSLoSNSNA=;
- b=HEAhP7rO5KsskArvrASn2hV5MI1c60BoN3A7MlM/L0I9EEffaxxf2ggoGmwgw1i9ITEu8p
- wCRDXwk7u+THUQ9Zrf6/slvf/tb6TasV9FLAtdkGHP7lqr4UVsA6bFAXuOVvpAv31ocnjl
- KD/oGnnUyKZGGUVEctlmxedC3UEdOdA=
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
- [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-43-pwxAyV_HOQ61nD7Y_0_lmw-1; Fri, 4 Dec 2026 14:43:55 +0000
-X-MC-Unique: pwxAyV_HOQ61nD7Y_0_lmw-1
-X-Mimecast-MFC-AGG-ID: pwxAyV_HOQ61nD7Y_0_lmw_1796395433
-Received: by mail-wm1-f69.google.com with SMTP id
- 5b1f17b1804b1-4bb67b2c00cso13326295e9.1
- for <qemu-devel@nongnu.org>; Fri, 04 Dec 2026 06:43:54 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
+ id 1xZUbo-0003N2-1K
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 09:50:01 -0500
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6B4ERQ802628904
+ for <qemu-devel@nongnu.org>; Fri, 4 Dec 2026 14:49:57 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ iRtsthq85sFBjBoT9FklJZdEyjdIzmO20V1AgH5iUlc=; b=CzvaEERb+2am2TZF
+ jSa61KIGJpwSXmRjhCot6/jjckiAKDKr4xCwiwrUsqsQCNmLD0N0+2WgJF7LbA8m
+ I3yWuYrpI6Gcpn7s2KDPQiKde2/MotUTHeKLgo8aG3aECjMd9ibd1x4YHRUr1Wys
+ MabwSqwKhh9g/scZUaZEN+CyGvkhZ68enuhnAgbI4mCWOrcL1TN6n0nJ9POQhdQv
+ +3SOzRAYXH+rlsGkCLGZwepRixrxNnkiIRh6E7GJN+SgMh1E+NgAgCX/e3YGD2YE
+ Un5pLOiX086VKc54ccHFS9YMP0riTvcfhlC2L0ri0ESt6kLM9oQKf/X+K7uvpyAy
+ FVDvmw==
+Received: from mail-ua1-f71.google.com (mail-ua1-f71.google.com
+ [209.85.222.71])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq7rhpcq-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <qemu-devel@nongnu.org>; Fri, 04 Dec 2026 14:49:57 +0000 (GMT)
+Received: by mail-ua1-f71.google.com with SMTP id
+ a1e0cc1a2514c-99e0e6de971so168358241.3
+ for <qemu-devel@nongnu.org>; Fri, 04 Dec 2026 06:49:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1796395433; x=1797000233; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=qXhDE9X1d2OPZQuPaAHhg2VNRqjZvNS3LfRSLoSNSNA=;
- b=NAbXdT0pMXiBRovLZr3UQBtmyWerfXYmkJlYUeeb7m5uhtwf5Fi+78zHpj4ZByBUqZ
- jlM51zLVxDNgb4n4cR8ssJ6Imn3egQdcTubfGa2emDYZyx4T3XUKKw06bwIzHXZamG62
- FoEN17oeSd7FXDyBKF/ruBOMIFQrhxZ82SlRfcxMvDATf8RHH7Xvvq/F1LzzaHtMhhVN
- IXsvpXzNF4YnTPi6iaTdNxYr8byelrBSV7PFs4BAgzufAyGyW/BXPyeLWx4AiqPdwewo
- eWNd4ay9HLnah2FnNaK9pSB5a4boe/WDrKTXNGxNGJ6ym/4Rx3qclnAlpWGzkOtLPUr7
- D3kg==
+ d=oss.qualcomm.com; s=google; t=1796395796; x=1797000596; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:from:references
+ :cc:to:content-language:subject:user-agent:mime-version:date
+ :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=iRtsthq85sFBjBoT9FklJZdEyjdIzmO20V1AgH5iUlc=;
+ b=c0e37/2ygdd6VABxlNfkZxYov6TaL1p+jsttJkbUHPi7Y4YSDhmgIfdunE++ttaxub
+ ahy+uB8hBpb4G3YGOf+7I+RqxaCrYzPADe+ZVM1ZL1hsI+xWlMbpnegYWtwAYfVfpFMp
+ /OTKvAZ2w2TwMvmX98sRNrXZBIA16Z69B265Pj2SjWp0XH3iXiqNMq1zmzZOLj/gnXVZ
+ VY2AUrDkmwd/HprpWBGKUlaVsLwAHRla0GlkrY6lxG1HiXvQ5d7g9Potgt3vkU9GVamB
+ hWzGRbfKduf82kD+L7/xPP0xP24WgtumQRut1sH1S8jGTgo4WdC2GWVZcbIi6PStGiyD
+ aykA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796395433; x=1797000233;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=1e100.net; s=20260707; t=1796395796; x=1797000596;
+ h=content-transfer-encoding:content-type:in-reply-to:from:references
+ :cc:to:content-language:subject:user-agent:mime-version:date
+ :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=qXhDE9X1d2OPZQuPaAHhg2VNRqjZvNS3LfRSLoSNSNA=;
- b=sGQYEN9HB9X0eT1TZfalkgNKHErTWaOJIVt+A0YhO+vDCBkV7CZCegxV9seM/DhaEI
- NV3473ndXb5904qD1hv8LVe/TQWFh83PFeJbLKJbi9NpYSyinjYVxZAMAsdetRJ2Bjf5
- 3PfHD61yM76he9L2ft35QTHuq+VEV5yFuMZFizfTYtpdGSqusE3869cKrBThv23mvOuL
- GEjgJ6WGOCNHMRJKQyCRJTZZ8LesDVFNe0oqiHYxn7isRaviODWB5LTC3UM/xUc7Qhk2
- m+gj2jFVOBCWcHz/tdc/QYwVr6mrd7KSGMAzJhZQRA2CKqJtSsK4Dibs7+H8xOv47gCH
- ulhg==
-X-Gm-Message-State: APuU4Z88D4skVo5FaYnFe+XvqUbKmzRIzAv7n0efjBkiEbVeePeZIYrK
- YS5q6IDGR2ZxwzX0kWNJmr0kRA/DYMOC2vlbFXMGxb1fRwCpYDHU/hDj/LcUKbqx19pmiJXu8TD
- eXZ/SEMpeE/T3GsqP38wPE2m8R5iITMhsqozsww32jxwTRWakRj1HMK5K
-X-Gm-Gg: AZFdTZexAJfpR2jYu9LLEt5PhawYw9l+Ar5zZkxAO+ZzPcoJy/ZgvqTsf9HE4gLn+Cm
- +51nRC9JXm6X4oaEX36UPLcejmUQjfRTyYpciGD1/wS/FDYpU5exWNTMMMaEi3lqYAVcHSUJotW
- 6n16aqt+jHx2ACtCFBLwrGFj7M5ME3rd3gYIA8iDnBe/fz9ObCWHP4N71KIwmb1fScoeL4u72BV
- zWIna9sgzPepV8RVBRyDnE06qBjnXz7b1Q0T97o453mFJW5g9UNi4HXYexCevaFR1t/nh/KgimA
- LuGFUfZeZtXoPWp25125kFg1yfpwCZTuXrkvpSBnJ/CiM4mQUQxf37q6V2V4b4p41PL8aDtFOYC
- eZZ7LLW7sapGig49niEFaKW6n6RUjoBr/q6IlaF2pxdv8NzZgYTU+ADT+tFFRCIY62QZNV9LyAb
- jj8jpozv0h6BRpJZw=
-X-Received: by 2002:a05:600c:3ac4:b0:4bb:e68d:786a with SMTP id
- 5b1f17b1804b1-4bbeb8bb2ebmr46703875e9.14.1796395433091; 
- Fri, 04 Dec 2026 06:43:53 -0800 (PST)
-X-Received: by 2002:a05:600c:3ac4:b0:4bb:e68d:786a with SMTP id
- 5b1f17b1804b1-4bbeb8bb2ebmr46703575e9.14.1796395432689; 
- Fri, 04 Dec 2026 06:43:52 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9?
- ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
+ bh=iRtsthq85sFBjBoT9FklJZdEyjdIzmO20V1AgH5iUlc=;
+ b=yv8gUqRSooQO6p66JHXOHPDahVxIvaSMoMilpRSVrHdS1beM2qH5JgrrBTX38umXIr
+ v2JFQsNwxzq4CK/pBPm4UD/xAt6WEOs3hpkJ3r7GCxFa6341wYuZZ7hovI7VNLiSrWpH
+ /W0OLspcL/uvfV7GjxdvxUEmT2B+GLzgNTm+XIgG94JxoyUGpI3yHbpyCw79CFrplkBE
+ 99tMykSEeQU9NBfGGA+jj9v0Xv6xh+w1BX7Kaw2oTtAyRomreD0wU6ENUYL0t5pt9dIs
+ hTk0x9Jc02vtBEjV4fV4Hi5BU866qzug+k/fYrL5vtvRvilJ9j399QsHApqh4xB7RzQU
+ OcMQ==
+X-Gm-Message-State: APuU4Z95CI3+GRruYJzwxLic084nZXw64xAJkELS6TXdLk5M/NMDxKw2
+ 6a3z3hpxZXusFE82Vy4s5V5e2JdjvJH3GG/eTuhTkHtaPDmLq0f9+1qvPqnAIsdxyIPttdJFkY9
+ m3aVlcLFjvi8pDJm7ZzbaLlDZawmE9S0JhPDNlKn5hWO9r7FJGFYy2NJnfA==
+X-Gm-Gg: AZFdTZd19gLmeme5TOO2wZqpBv4PyA+aQzJpW6b7+rdhkGm9HHnKWxxzMIqXiuJTEv2
+ 6OO2vdX4oXbT2bCXOQSI8X+oZWOUMBrI+WOjoOGRPpw9hq6dzcCDj7iRKdqGtzI0IAT/jyFsGfW
+ 6wl5iN9eV7rKiNyMVCY5f7GV8MEFQoT7qAsYFS4+faUmdFruqtcYaP1IoFO71HIXqtuGC2jZbs/
+ sIMx6lHSeijdraYNuO/mmENQW4NbNVmOISfJ6ZMHDD+yz88VRLd1wHZapG+5U0mi7t+Q9KGfaUV
+ 8VSeKZsj7LsRrxdpA6oFDVtinrmv12IR4yB9QhV9zlFEmRVEKbCafcdReRQyJFWXTP982a+KQCI
+ xss1BC/6qLJrlefxnH/lRwBVPUG+5HPqUm1VdXk78wkA3D9VwPex9IxOY7NXSw6qcSdPdwoYcPf
+ FlqzugYUkwjL1ynh91MQ==
+X-Received: by 2002:a05:6102:26d1:b0:7d2:cddd:935a with SMTP id
+ ada2fe7eead31-7daec8043aemr1568045137.16.1796395795996; 
+ Fri, 04 Dec 2026 06:49:55 -0800 (PST)
+X-Received: by 2002:a05:6102:26d1:b0:7d2:cddd:935a with SMTP id
+ ada2fe7eead31-7daec8043aemr1568026137.16.1796395795492; 
+ Fri, 04 Dec 2026 06:49:55 -0800 (PST)
+Received: from [10.60.206.224] (196.153.128.77.rev.sfr.net. [77.128.153.196])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bbea25cd84sm57333125e9.3.2026.12.04.06.43.51
+ ffacd0b85a97d-4d172f3635csm5689899f8f.26.2026.12.04.06.49.54
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Fri, 04 Dec 2026 06:43:52 -0800 (PST)
-Message-ID: <41d5a1ed-ffc1-4d6b-a6da-42c3d515179b@redhat.com>
-Date: Fri, 4 Dec 2026 15:43:50 +0100
+ Fri, 04 Dec 2026 06:49:54 -0800 (PST)
+Message-ID: <7f276bdf-4043-410f-a26e-f1b84943492d@oss.qualcomm.com>
+Date: Fri, 4 Dec 2026 15:49:53 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 15/35] hw/arm/smmuv3: Limit IOMMU notifications to
- Non-secure targets
-To: Tao Tang <tangtao1634@phytium.com.cn>,
- Peter Maydell <peter.maydell@linaro.org>, Eric Auger
- <eric.auger@redhat.com>, =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?=
- <philmd@oss.qualcomm.com>
-Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- Mostafa Saleh <smostafa@google.com>, Chao Liu <chao.liu@processmission.com>,
- Chen Baozi <chenbaozi@phytium.com.cn>,
- Jim MacArthur <jim.macarthur@linaro.org>
-References: <20261114154623.3599750-1-tangtao1634@phytium.com.cn>
- <20261114161753.3645568-6-tangtao1634@phytium.com.cn>
+Subject: Re: [PATCH for-11.2-rc3] igvm: push the new cpu states after igvm
+ processing into kvm
 Content-Language: en-US
-From: Eric Auger <eauger@redhat.com>
-In-Reply-To: <20261114161753.3645568-6-tangtao1634@phytium.com.cn>
-Content-Type: text/plain; charset=UTF-8
+To: Ani Sinha <anisinha@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Stefano Garzarella <sgarzare@redhat.com>
+Cc: qemu-devel@nongnu.org
+References: <20261204144016.34725-1-anisinha@redhat.com>
+From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
+In-Reply-To: <20261204144016.34725-1-anisinha@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=eauger@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -28
-X-Spam_score: -2.9
+X-Proofpoint-ORIG-GUID: xkI56uyhAkdsStQVUXEoe-IDnHwcXE5j
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA1OCBTYWx0ZWRfX5rR4YFPAbSAc
+ mWi61vhmzdwWATlbeY/m3K6ciPxvD7MTBpnk7H9f56MmnBNCN1Zc3miRcqJ3fXEHJr3KA+78k1D
+ qiV+NQDfmdWPPtzhmbOnHSOTWgI7Pg0=
+X-Authority-Analysis: v=2.4 cv=PtEG/AM3 c=1 sm=1 tr=0 ts=6b12d315 cx=c_pps
+ a=KB4UBwrhAZV1kjiGHFQexw==:117 a=IQ6KZ/e+kiAnNLEYD3dqHg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=20KFwNOVAAAA:8 a=opXeNmii_vgX6BqhjXcA:9 a=QEXdDO2ut3YA:10
+ a=o1xkdb1NAhiiM49bd1HK:22
+X-Proofpoint-GUID: xkI56uyhAkdsStQVUXEoe-IDnHwcXE5j
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA1OCBTYWx0ZWRfX57bKe19W1cHT
+ fA0DiRsqS6ejXqmI2okDpuxFWMriwJmxvoCdVHGD0bv6FxpgD9r0UJPiXMNieHrZRZCobm8U49y
+ wn51xB0DQjDiF3z9Gp/WhPLRFktZwjz9MV5zH6Nxo9aruH9686R6Pvw8jxFoWdrMJrxNGlNHQNX
+ DBTU4jU79T8txnVkPZjZRqdLRflv1ic6v+RZyyrunDldwwBSYlR4/AVl73DzA1jVB/L3LqcUa6E
+ d5YZUTValoYdXKkTHeYqm5qZ6mrs9KGHQeqmV+v6Xqdqeo8/VbkPgIlSTJZVI6mcnShoNaEsn0Y
+ qZtQZfCsKSkn2JPSA41/v+UHDei+bA/mWiq3mO1rgIYyZTMZr9y/iUXy9MXfoAYY8DSWkuDZ7ON
+ wkPbG++XsvAf6PDSL3nzY8ZS9G3B3z4N3RUspdODRe9/O9nsQijSayZy38lRUaApSSwc37ZQBaf
+ +hKpAUFuAGVfO1yJCog==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_03,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 lowpriorityscore=0 suspectscore=0 spamscore=0 adultscore=0
+ priorityscore=1501 bulkscore=0 malwarescore=0 clxscore=1015 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040058
+Received-SPF: pass client-ip=205.220.168.131;
+ envelope-from=philmd@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.142,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -127,114 +151,54 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Ani,
 
-
-On 11/14/26 5:17 PM, Tao Tang wrote:
-> IOMMU notifiers are supported only for Non-secure devices. Add a wrapper
-> for full invalidation notifications and filter range notifications by
-> the target SEC_SID before walking the registered notifier list.
+On 4/12/26 15:40, Ani Sinha wrote:
+> Once the igvm file has been processed, QEMU has new cpu states. These states
+> needs to be pushed into KVM before finalizing and locking in the launch state.
+> Fix that.
 > 
-> Keep the underlying common notifier helpers unchanged. Command handlers
-> can then select whether to notify according to the invalidation target.
-> 
-> Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
-Reviewed-by: Eric Auger <eric.auger@redhat.com>
-
-Eric
+> Signed-off-by: Ani Sinha <anisinha@redhat.com>
 > ---
->  hw/arm/smmuv3.c | 27 +++++++++++++++++++++------
->  1 file changed, 21 insertions(+), 6 deletions(-)
+>   backends/igvm-cfg.c | 4 ++++
+>   1 file changed, 4 insertions(+)
 > 
-> diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
-> index f7ca3859bc2..ce00461210b 100644
-> --- a/hw/arm/smmuv3.c
-> +++ b/hw/arm/smmuv3.c
-> @@ -1307,10 +1307,16 @@ static void smmuv3_notify_iova(IOMMUMemoryRegion *mr,
->  /* invalidate an asid/vmid/iova range tuple in all mr's */
->  static void smmuv3_inv_notifiers_iova(SMMUState *s, int asid, int vmid,
->                                        dma_addr_t iova, uint8_t tg,
-> -                                      uint64_t num_pages, int stage)
-> +                                      uint64_t num_pages, int stage,
-> +                                      SMMUSecSID sec_sid)
->  {
->      SMMUDevice *sdev;
->  
-> +    /* IOMMU notifiers are supported only for Non-secure devices. */
-> +    if (sec_sid != SMMU_SEC_SID_NS) {
-> +        return;
-> +    }
+> diff --git a/backends/igvm-cfg.c b/backends/igvm-cfg.c
+> index 653f79bef5..7967087ff6 100644
+> --- a/backends/igvm-cfg.c
+> +++ b/backends/igvm-cfg.c
+> @@ -14,6 +14,7 @@
+>   #include "system/igvm.h"
+>   #include "system/igvm-cfg.h"
+>   #include "system/igvm-internal.h"
+> +#include "system/cpus.h"
+>   #include "system/reset.h"
+>   #include "qom/object_interfaces.h"
+>   #include "hw/core/qdev.h"
+> @@ -68,6 +69,9 @@ static void igvm_reset_hold(Object *obj, ResetType type)
+>       /* cleanup existing memory regions first */
+>       qigvm_cleanup_memory(igvm);
+>       qigvm_process_file(igvm, ms, false, &error_fatal);
 > +
->      QLIST_FOREACH(sdev, &s->devices_with_notifiers, next) {
->          IOMMUMemoryRegion *mr = &sdev->iommu;
->          IOMMUNotifier *n;
-> @@ -1324,6 +1330,14 @@ static void smmuv3_inv_notifiers_iova(SMMUState *s, int asid, int vmid,
->      }
->  }
->  
-> +static void smmuv3_inv_notifiers_all(SMMUState *s, SMMUSecSID sec_sid)
-> +{
-> +    /* IOMMU notifiers are supported only for Non-secure devices. */
-> +    if (sec_sid == SMMU_SEC_SID_NS) {
-> +        smmu_inv_notifiers_all(s);
-> +    }
-> +}
-> +
->  static void smmuv3_range_inval(SMMUState *s, Cmd *cmd, SMMUStage stage,
->                                 SMMUSecSID sec_sid)
->  {
-> @@ -1352,7 +1366,8 @@ static void smmuv3_range_inval(SMMUState *s, Cmd *cmd, SMMUStage stage,
->      if (!tg) {
->          trace_smmuv3_range_inval(sec_sid, vmid, asid, addr,
->                                   tg, 1, ttl, leaf, stage);
-> -        smmuv3_inv_notifiers_iova(s, asid, vmid, addr, tg, 1, stage);
-> +        smmuv3_inv_notifiers_iova(s, asid, vmid, addr, tg, 1, stage,
-> +                                  sec_sid);
->          if (stage == SMMU_STAGE_1) {
->              smmu_iotlb_inv_iova(s, asid, vmid, addr, tg, 1, ttl, sec_sid);
->          } else {
-> @@ -1376,7 +1391,7 @@ static void smmuv3_range_inval(SMMUState *s, Cmd *cmd, SMMUStage stage,
->          trace_smmuv3_range_inval(sec_sid, vmid, asid, addr, tg,
->                                   num_pages, ttl, leaf, stage);
->          smmuv3_inv_notifiers_iova(s, asid, vmid, addr, tg,
-> -                                  num_pages, stage);
-> +                                  num_pages, stage, sec_sid);
->          if (stage == SMMU_STAGE_1) {
->              smmu_iotlb_inv_iova(s, asid, vmid, addr, tg,
->                                  num_pages, ttl, sec_sid);
-> @@ -1530,7 +1545,7 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
->              }
->  
->              trace_smmuv3_cmdq_tlbi_nh_asid(sec_sid, asid);
-> -            smmu_inv_notifiers_all(&s->smmu_state);
-> +            smmuv3_inv_notifiers_all(bs, sec_sid);
->              smmu_iotlb_inv_asid_vmid(bs, asid, vmid, sec_sid);
->              if (!smmuv3_accel_issue_inv_cmd(s, &cmd, NULL, errp)) {
->                  cmd_error = SMMU_CERROR_ILL;
-> @@ -1561,7 +1576,7 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
->          }
->          case SMMU_CMD_TLBI_NSNH_ALL:
->              trace_smmuv3_cmdq_tlbi_nsnh();
-> -            smmu_inv_notifiers_all(&s->smmu_state);
-> +            smmuv3_inv_notifiers_all(bs, SMMU_SEC_SID_NS);
->              smmu_iotlb_inv_all(bs);
->              if (!smmuv3_accel_issue_inv_cmd(s, &cmd, NULL, errp)) {
->                  cmd_error = SMMU_CERROR_ILL;
-> @@ -1590,7 +1605,7 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
->              }
->  
->              trace_smmuv3_cmdq_tlbi_s12_vmid(vmid);
-> -            smmu_inv_notifiers_all(&s->smmu_state);
-> +            smmuv3_inv_notifiers_all(bs, SMMU_SEC_SID_NS);
->              smmu_iotlb_inv_vmid(bs, vmid, SMMU_SEC_SID_NS);
->              break;
->          }
+> +    /* push the new cpu state to kvm */
+> +    cpu_synchronize_all_post_init();
+
+I'm suspicious about a such call from hw, as I'd expect more
+to be necessary from KVM perspective, like kvm_reset_vmfd().
+
+I'm surprised this is discovered at rc3, this is a kind of
+invasive change.
+
+>   }
+>   
+>   static void igvm_reset_exit(Object *obj, ResetType type)
 
 
