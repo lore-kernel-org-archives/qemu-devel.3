@@ -1,72 +1,72 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DE43606A32D
-	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 13:20:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7659606A32C
+	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 13:20:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=tRG7jHaV
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=SfLVztMj
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZTCg-0002H2-F2; Fri, 04 Dec 2026 08:19:58 -0500
+	id 1xZTCd-0002EQ-0x; Fri, 04 Dec 2026 08:19:55 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xZTCe-0002Fk-Pc
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 08:19:56 -0500
-Received: from mail-wm1-x329.google.com ([2a00:1450:4864:20::329])
+ id 1xZTCa-0002DP-Ql
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 08:19:52 -0500
+Received: from mail-wr1-x42f.google.com ([2a00:1450:4864:20::42f])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xZTCc-0004un-9D
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 08:19:56 -0500
-Received: by mail-wm1-x329.google.com with SMTP id
- 5b1f17b1804b1-4a3517554f7so7819725e9.2
- for <qemu-devel@nongnu.org>; Fri, 04 Dec 2026 05:19:53 -0800 (PST)
+ id 1xZTCY-0004ta-3e
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 08:19:52 -0500
+Received: by mail-wr1-x42f.google.com with SMTP id
+ ffacd0b85a97d-4ac109a8a12so565595f8f.3
+ for <qemu-devel@nongnu.org>; Fri, 04 Dec 2026 05:19:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796390393; x=1796995193; darn=nongnu.org;
+ d=linaro.org; s=google; t=1796390388; x=1796995188; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=mDI0aEPlnFbSUb5y+rDIdkh3gacUUdShJ7JA7o8MRSc=;
- b=tRG7jHaVSiH56y9Rfi8kldezvk8yMBqnTOhLp9Rwbnp47NVZyFZ/P3WfWA5JdPpf/R
- VgvzhJ/yovvlky8+JDpSC7vBponW/SQNCuMf+tmcdpUjoEMhpGKLCROPXm3TtbNy4kku
- V40LnzSk9w+jZIG+PkYzOWu/dXRmtMyVnljMo3iM1IQuR7InwC2yuRG1Fy7xoifNU/rU
- dYLqd4IUzrWSgY1gu9EK2kBdY/OwSIT5CmMwtWslgBhSzVyXk5hLjxyF9OK5JF0FK7RV
- e74AlB0ITZ73APirjfg+2QeXnfSt/yyCzRTtXx4PEOT9D67TYwbfANNaaoS3lnN59ITB
- szxA==
+ bh=YpvkdfTJAAEmAG7xI7C5LOceQmabsrgmwkqFMBrriZo=;
+ b=SfLVztMj+bIlX9GbqtyEDZPkkMA+GBWLWfCJ9Tjx9gxn1QqYUdJauk7kOC+5TpCex0
+ 23jEDhP8+qZHa0PAs7jXx/40tsB8geQu3MoQNgjgZZhO3ngs9YOLeUe941t5fH5OYjV6
+ 4Ip5x0fpbfsEM5RNWolbl5S55dIM9QaGWQqt2Dhze1bkaBTrYD3r2kM3P8+Yp/WUB0il
+ qJgTTc9rVrSrA4eFZU8Nq/qH0hSmJlQa0K/KLL0WYEc8ukjGutGKwU3hmyYEPXlwLSNF
+ /mpzra0s9c6cchM99zOyTvD4CuEs3h39lhUXNh6/uQk/FfuWwooFj1CwQJPN/K8vl5qX
+ K+oA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796390393; x=1796995193;
+ d=1e100.net; s=20260707; t=1796390388; x=1796995188;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=mDI0aEPlnFbSUb5y+rDIdkh3gacUUdShJ7JA7o8MRSc=;
- b=qzNG4qGe1jen82p7BDVEM4EIOBslIvIVcc9yP2c+Q1fThiSoELdaLiDOvxkYq61Ims
- U2ySoxv/Jlq6q8ORb0q25i6QkiDyZ5uuSFrSSlWwghNLz7S3K6ceTBtb015ROpjPRtOW
- N+2iyl1NvoRJcufw7LzfIWgIGibg0NDioaSQp+hTJo12TYsm9H25aIjE+NCIni0yMVBv
- w6jk288K4ez/JqsjfG7dyc5FMEkvZkNdDZxk3RGqKnjnX0Z+7W1hq+CJwfx4SGzzt9kN
- XhwQdUv2TfciTLfQIaIYRLWWOH4hD2ZzuyZCRWv8zB+dLmbS+sHFKjvv5o7bEmQD7Ef4
- XRBQ==
-X-Gm-Message-State: APuU4Z9PYzk135I14oo5tSw60P2Mi1Z1XJDF9q7s23kCqCj57FXJUvrP
- prDpC+cRcDXhhewjKtubX4cZCfdtbuZo1zIiw3ASazRNHkJGXouvb2L1fQQ2sh1N79xazbtYQXF
- lC1SZ
-X-Gm-Gg: AZFdTZdUuhde/P0IWP7FQwPfipE19LcuA27o33m8kMDQEPSdoEA6ElM1WEavxTACrbD
- rYhK6gYgWUsQKHITFuOU9Z1yUwiz84JcVu0rnVk5+qdM+QWMqG2my3iO8Yegva+uyBx0YuB0AKb
- +0DDUrf3+E7j5pJM00svZVWScA0NouOsabiYC79R4cvcEElB8jwoFA0xeOv7hdZLKT3E4aaFpXQ
- G522QqMnI1/7fjn8uBemetJEEcCguTTSQRtKpkyUytPIPATeX1RIR6Go3LuFucTTC75bAzQ3FE+
- CT4xdUIgGZdWDyeL31+7hoEcvt+aot7QcmPkns/4FW8rCnQv8MXgkFz7p7JlAfvN8vL33g/sHeY
- xTHWP1gUf4R3tlqBfct70psS/9YKvpsfO1jAId/CJnUWinkC7hvABuxqOsYThdAb+Ts9OzYhxj9
- O5chpjHD4lTVnutGIu8BvpquKvLTtjLV00kyqBmL+UdLdRn5ueTkoBydyq7RdJ4jecWtgdjLN3v
- 7ZvXHibjloY/fYg4wC6hDDfDbfvSxsdHPfcFjMSgDsab40zJrJ/Lwx3LEXBqTRb9/T8yy4Ap+On
- r3Tadpe+IkbqfkwixTYoyqShG1+tbbBX2uAg9L9xQJ/aL3hHOfmeyxEQw9AegCUPY2Q8tRY74fx
- Hy9iwYpedVK83RUsdrG6gr2vj0RpN1sCCiflYasVd1uVGmS+kCuXp2Co=
-X-Received: by 2002:a05:600c:1384:b0:4a3:5d64:df91 with SMTP id
- 5b1f17b1804b1-4bbeb8b930emr41399685e9.18.1796390392806; 
- Fri, 04 Dec 2026 05:19:52 -0800 (PST)
+ bh=YpvkdfTJAAEmAG7xI7C5LOceQmabsrgmwkqFMBrriZo=;
+ b=lepRfUJfAbajjxKQENk3CAdr682HjDr4Lhf0fxrtKBDF8zhn0EOEeBOoj4GReBx5gN
+ voDI9szFIAxOLGSj3UHFWxbciX46PedYlnbNSK+EtlFWIkBgBMQEKcV2m1bqTsnEZ/xN
+ WvLCNPqfGr0XSWWISGOrCmjCKcjXnb4vABlZWgK7o9BKyRoaLriZYz+Qxuy37jfKCTSn
+ 7WF877c1H95X2xRcy+V1VGFQQyxOvmQs+jhViKq+oQ5gr2yDykzI34kweJGzDAYvAZaw
+ 2X0u43fwzWUKLgK/jYGb6hGJnBAD8wymGSsylspUcFGhfH1yrhV9bFYHMQT8VX+cDcQm
+ 4ExA==
+X-Gm-Message-State: AB4q+uGx9t4GrUqTi1f69aMXkyOIfeTEScdQaPB0fixX+0V1q8Jwih7g
+ 7NZLWW5uYIy3rkjdDi1Muy/mYxxSHHjvedcLZPmwO/4BFuU9X3G8y9GpJguMONS0IA0KPklC2fK
+ ZaMew
+X-Gm-Gg: AZFdTZeiIfQhfr1ZorSs/jEbMp7zSuID2r30xyYng4yK6jNm9D+Atn2RlKeEcEtlg23
+ +NREKspn9MVll5inoYpNQLSwL+BLVsdrTSGH0ZJ/iWiG2DRcn35SX56V7w2g6GWnK891gsCuSsm
+ BnL+Dzm9g0H3lxl02Wgucq8en/5Dl9tFdoCnJSTF+8GoGys54BP2OF50ZPStLSYuLAacvgaMKiE
+ dN39GJMT8hCWNzQckG0l9YFTpYUMqbSv1E0RvNVHHnOrrRrPLN3cRyVFlzM4RCk9iITwux6d/8b
+ LfHNg6m4Hn0cwp1WJRE14TLkQuQBT1ohdK5JeQ7kurbmnQKyyWYDq9JzouNGObQKNwkwIayPN+N
+ lI7uKt24Bt//Ue0VaD9AhHMUDFuO1VXoaz8aEUeQIZLM3SNZ3kitEoj6ZPmJ1mGf3KMnTDhWpze
+ SQMR1GaWerd/0lEBKLJQOJC96QrwcHf4KDYqqVhgLt6ja3FCUaafx/f7o299xNjUCUsqO8vgHLM
+ DuM3pLEjeu7JcLlJwclQwO1fmmyjR1mArentPdfXPzhnq6UBFiITei5wEN84rr/Lkq+SrsbCtGi
+ bJt7IG96H3ktJ9Ykz+lmyiKtwXTWwJiQEUKzP/3dqd4j9/SKn6k9ERIdSE28vzeh/VgfH50ITds
+ r1GGLmJ+uMSb2Lu+qxbsTWp6MKn9R1I6HSA==
+X-Received: by 2002:a05:6000:990:b0:4a6:b87:d77f with SMTP id
+ ffacd0b85a97d-4d1e851d92cmr4133558f8f.12.1796390388571; 
+ Fri, 04 Dec 2026 05:19:48 -0800 (PST)
 Received: from lanath.. (wildly.archaic.org.uk. [81.2.115.145])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d1738cfb80sm5342097f8f.36.2026.12.04.05.19.51
+ ffacd0b85a97d-4d1738cfb80sm5342097f8f.36.2026.12.04.05.19.47
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 05:19:52 -0800 (PST)
+ Fri, 04 Dec 2026 05:19:48 -0800 (PST)
 From: Peter Maydell <peter.maydell@linaro.org>
 To: qemu-devel@nongnu.org
 Cc: Jason Wang <jasowangio@gmail.com>, Stefan Hajnoczi <stefanha@redhat.com>,
@@ -76,24 +76,24 @@ Cc: Jason Wang <jasowangio@gmail.com>, Stefan Hajnoczi <stefanha@redhat.com>,
  Samuel Thibault <samuel.thibault@ens-lyon.org>,
  Paolo Bonzini <pbonzini@redhat.com>, Thomas Huth <thuth@redhat.com>,
  qemu-rust@nongnu.org
-Subject: [PATCH 5/6] hw/usb/hcd-xhci: Use timer reentrancy-guard API
-Date: Fri,  4 Dec 2026 13:19:45 +0000
-Message-ID: <20261204131946.2175006-6-peter.maydell@linaro.org>
+Subject: [PATCH 1/6] util/qemu-timer: Make timerlist_run_timers() file local
+Date: Fri,  4 Dec 2026 13:19:41 +0000
+Message-ID: <20261204131946.2175006-2-peter.maydell@linaro.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261204131946.2175006-1-peter.maydell@linaro.org>
 References: <20261204131946.2175006-1-peter.maydell@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::329;
- envelope-from=peter.maydell@linaro.org; helo=mail-wm1-x329.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::42f;
+ envelope-from=peter.maydell@linaro.org; helo=mail-wr1-x42f.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -113,74 +113,58 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In commit f91b0544fe1 ("hw/usb/hcd-xhci: Set reentrancy guard in
-timer functions") we manually applied a reentrancy guard in the
-xhci_mfwrap_timer() and xhci_ep_kick_timer() timer callback
-functions.  Now that the timer API supports automatically applying a
-guard when it calls a callback, use that instead.
+The timerlist_run_timers() function is called only from other
+functions in qemu-timer.c, so it doesn't need to be global.  Make it
+file-local instead.
 
 Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
 ---
- hw/usb/hcd-xhci.c | 20 ++++++--------------
- 1 file changed, 6 insertions(+), 14 deletions(-)
+ include/qemu/timer.h | 10 ----------
+ util/qemu-timer.c    | 10 +++++++++-
+ 2 files changed, 9 insertions(+), 11 deletions(-)
 
-diff --git a/hw/usb/hcd-xhci.c b/hw/usb/hcd-xhci.c
-index aac7f6788e0..a9f7d1abbbe 100644
---- a/hw/usb/hcd-xhci.c
-+++ b/hw/usb/hcd-xhci.c
-@@ -456,15 +456,9 @@ static void xhci_mfwrap_timer(void *opaque)
+diff --git a/include/qemu/timer.h b/include/qemu/timer.h
+index 9a62ac8cded..8e7c217306b 100644
+--- a/include/qemu/timer.h
++++ b/include/qemu/timer.h
+@@ -317,16 +317,6 @@ bool timerlist_expired(QEMUTimerList *timer_list);
+  */
+ int64_t timerlist_deadline_ns(QEMUTimerList *timer_list);
+ 
+-/**
+- * timerlist_run_timers:
+- * @timer_list: the timer list to use
+- *
+- * Call all expired timers associated with the timer list.
+- *
+- * Returns: true if any timer expired
+- */
+-bool timerlist_run_timers(QEMUTimerList *timer_list);
+-
+ /**
+  * timerlist_notify:
+  * @timer_list: the timer list to use
+diff --git a/util/qemu-timer.c b/util/qemu-timer.c
+index d93a020064f..f7920130854 100644
+--- a/util/qemu-timer.c
++++ b/util/qemu-timer.c
+@@ -515,7 +515,15 @@ bool timer_expired(const QEMUTimer *timer_head, int64_t current_time)
+     return timer_expired_ns(timer_head, current_time * timer_head->scale);
+ }
+ 
+-bool timerlist_run_timers(QEMUTimerList *timer_list)
++/**
++ * timerlist_run_timers:
++ * @timer_list: the timer list to use
++ *
++ * Call all expired timers associated with the timer list.
++ *
++ * Returns: true if any timer expired
++ */
++static bool timerlist_run_timers(QEMUTimerList *timer_list)
  {
-     XHCIState *xhci = opaque;
-     XHCIEvent wrap = { ER_MFINDEX_WRAP, CC_SUCCESS };
--    MemReentrancyGuard *guard = &xhci->parent.mem_reentrancy_guard;
--
--    assert(!guard->engaged_in_io);
--    guard->engaged_in_io = true;
- 
-     xhci_event(xhci, &wrap, 0);
-     xhci_mfwrap_update(xhci);
--
--    guard->engaged_in_io = false;
- }
- 
- static void xhci_die(XHCIState *xhci)
-@@ -1110,14 +1104,8 @@ static void xhci_set_ep_state(XHCIState *xhci, XHCIEPContext *epctx,
- static void xhci_ep_kick_timer(void *opaque)
- {
-     XHCIEPContext *epctx = opaque;
--    MemReentrancyGuard *guard = &epctx->xhci->parent.mem_reentrancy_guard;
--
--    assert(!guard->engaged_in_io);
--    guard->engaged_in_io = true;
- 
-     xhci_kick_epctx(epctx, 0);
--
--    guard->engaged_in_io = false;
- }
- 
- static XHCIEPContext *xhci_alloc_epctx(XHCIState *xhci,
-@@ -1132,7 +1120,9 @@ static XHCIEPContext *xhci_alloc_epctx(XHCIState *xhci,
-     epctx->epid = epid;
- 
-     QTAILQ_INIT(&epctx->transfers);
--    epctx->kick_timer = timer_new_ns(QEMU_CLOCK_VIRTUAL, xhci_ep_kick_timer, epctx);
-+    epctx->kick_timer = timer_new_ns_guarded(QEMU_CLOCK_VIRTUAL,
-+                                             xhci_ep_kick_timer, epctx,
-+                                             &xhci->parent.mem_reentrancy_guard);
- 
-     return epctx;
- }
-@@ -3477,7 +3467,9 @@ static void usb_xhci_realize(DeviceState *dev, Error **errp)
-     }
- 
-     usb_xhci_init(xhci);
--    xhci->mfwrap_timer = timer_new_ns(QEMU_CLOCK_VIRTUAL, xhci_mfwrap_timer, xhci);
-+    xhci->mfwrap_timer = timer_new_ns_guarded(QEMU_CLOCK_VIRTUAL,
-+                                              xhci_mfwrap_timer, xhci,
-+                                              &xhci->parent.mem_reentrancy_guard);
- 
-     memory_region_init(&xhci->mem, OBJECT(dev), "xhci", XHCI_LEN_REGS);
-     memory_region_init_io(&xhci->mem_cap, OBJECT(dev), &xhci_cap_ops, xhci,
+     QEMUTimer *ts;
+     int64_t current_time;
 -- 
 2.43.0
 
