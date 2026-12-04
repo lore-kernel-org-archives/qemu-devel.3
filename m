@@ -1,98 +1,100 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDA3D606A682
-	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 11:00:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D75ED606A322
+	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 11:10:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yNM1n1kD
+	dkim=pass (2048-bit key, unprotected) header.d=unpredictable.fr header.i=@unpredictable.fr header.a=rsa-sha256 header.s=sig1 header.b=Mbx1v5q5
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZR1z-0002Gz-UQ; Fri, 04 Dec 2026 06:00:47 -0500
+	id 1xZRAk-0003R7-DI; Fri, 04 Dec 2026 06:09:52 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xZR1y-0002Gl-5g
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 06:00:46 -0500
-Received: from mail-pg1-x536.google.com ([2607:f8b0:4864:20::536])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xZR1v-0004uc-TT
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 06:00:45 -0500
-Received: by mail-pg1-x536.google.com with SMTP id
- 41be03b00d2f7-cdb2e0062bbso357670a12.1
- for <qemu-devel@nongnu.org>; Fri, 04 Dec 2026 03:00:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796382042; x=1796986842; darn=nongnu.org;
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=GL3Prvmmy2+uTiQUdTg7WCria/ouDB7sTwRrChnUFbI=;
- b=yNM1n1kD7wbPtxiWcVv8xLt7ymsH6Pwa688y9bCncoW/t7AWdGSJ85plc+5Bz5oOVW
- aV08PBD34JIl6AnJMKUuLQDCMPzfjq9f3wtpBMM3XbyRQQQdhms9mWJ/gyI+5Ghx6e4C
- N9Q66qh++tfd8yNYBHzIhJvSbsD/NxcDMAqd2m8L0gBAgRVvidHtnEubHcv+awA68e4o
- T5uslXrcbaIMrZKLJf5k1gWB/nw4K4dyZyACBgHBPUctyGTnLVRLTKplay283H6KRt2n
- nY3GdAnDls7XOxnfOBH62szBeaSH74dPmvC8URxmVWZBOXPHd6vFrbVH5XSuLphqWHc5
- jD7A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796382042; x=1796986842;
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=GL3Prvmmy2+uTiQUdTg7WCria/ouDB7sTwRrChnUFbI=;
- b=pa8WMW8QyfZDjs+6Tq1zFMawg7y7jVJIjFid8cH2HuhISWvCuoFZuoUBENudGutxdD
- K92iseMqrl5qdRD5ocl+BW2YVph3onzTDQ/NIUCZTG8+YFGMrIOJOUWrRc5C+WfKaVsn
- 7EDk2v3kZKqizkzeN1joI33u6npfMfSK7/JNYRRPgxeyhvzLSEcSsBq9CqljSGbDbo9F
- zw3yQg8NwgCpFJxuxLrnjkVS5f9s6G/9LMusLBg7coqYviAU91ExscHUQCaeIHu5rmTN
- JPiW7RohCiocqAEz3B6pMNUZngxBRQNsMUTNO5NiGx7rIROaRD+FjY+ZXbd6Y4vIACfD
- /+Zg==
-X-Gm-Message-State: APuU4Z8YysyVl6xotvwW4tRm2WXDQMGxVDOiV1TxiGPZ9hVQ0HvY6B04
- 7KnbIcPEyskYglFGWUh9vYd8gLpiGP+IU/RhGak23NvUc0nTW3rEi1di
-X-Gm-Gg: AZFdTZfzD0wldwPlYwjL12d7yOvUQl9Hgwwcr8X+r6wYYO0WJCfl6/XPvbpXeN76t4G
- YevlpSlpE4xlIRqrJrYGQWHFsBXjz2xDUWZftQE1R7JDWsyPJ2hKV+E2s49n2ocRYnxGd10ScK/
- Mo/mUpgYGo+pCz0RMlAYChqgIW6+4nDmtASkglx80sacNGnrTiGhNTlolzlDiRDUIQaXydUhxJq
- YOj6ECWQtij0mwSH70OO0EYyMTk8xdZ6jnyXy/SSNL3mY+eHSkDHOGF53dVgwM/kZO1Z/KhbNF5
- 2k5LUSToro3BOCt9dZ1zyOzDhhcsdXgFT4BT4xmwTYWtVEy3bTxysTR5HN5/xLJRCHCpXLGjsP1
- n+Tb+b27B/oeq8dI5a7gxksuUQpHf2ojdFPLTpxsJBGF+PPNF4Kql4pWhKtBxN+Nk9Ap7DLadZh
- E2GdupEpipSEO5iw9QvtOBCIXY0ihWlJU6A6M93A0KSDhIrzBBtAeTp2Vx8/II6SYQlRdbSwLDh
- xxXLiNhtAljnceyTlWwVX8SXy1u7HegQhGUsSOBhGr64t0a7BAwVSdI8rmgXN5OcKYdTcvZcC19
- RLn1ejFeMEcEkDJMyd3UfZHtmkaFswKKuP6YCOciiuNwZ4S4y8m+D1EZoKErZjkmd3mjC3oTGTL
- kouYkoHPsd2jqD+eMHIedn+hI2Ilvn40=
-X-Received: by 2002:a05:6a20:c6c8:b0:3e2:1418:aae8 with SMTP id
- adf61e73a8af0-41562b15386mr1524649637.72.1796382042338; 
- Fri, 04 Dec 2026 03:00:42 -0800 (PST)
-Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
- [2605:bc80:3010:104:21e:67ff:fefd:7034])
- by smtp.gmail.com with ESMTPSA id
- 41be03b00d2f7-ce1237b964dsm1108559a12.19.2026.12.04.03.00.41
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 03:00:41 -0800 (PST)
-From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Fri, 04 Dec 2026 11:00:40 +0000
-Subject: [PATCH] net/colo-compare: Convert object properties to class
- properties
+ (Exim 4.90_1) (envelope-from <mohamed@unpredictable.fr>)
+ id 1xZRAg-0003Qq-8X
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 06:09:46 -0500
+Received: from ci-2006h-snip6-11.eps.apple.com ([2a01:b747:3005:201::53]
+ helo=outbound.ci.icloud.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <mohamed@unpredictable.fr>)
+ id 1xZRAa-0002C2-9l
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 06:09:42 -0500
+Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
+ by p00-icloudmta-asmtp-us-central-1k-100-percent-3 (Postfix) with ESMTPS id
+ 5A15F18001E9; Fri, 04 Dec 2026 11:09:32 +0000 (UTC)
+X-ICL-RepId: 01a240be-c1f7-7e6e-83fa-afcb81666b00
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=unpredictable.fr;
+ s=sig1; t=1796382575; x=1827918575;
+ bh=c+9Qe6ItJDyjEXWhRrd+oP8z79I4NEMvJzhChFjATQY=;
+ h=Content-Type:Mime-Version:Subject:From:Date:Message-Id:To:x-icloud-hme;
+ b=Mbx1v5q5IUYx32AV9jjv6cvMSJFco6+YZ5tbKPWPNcl3ivEYnOTrXKRxhX+4eUBg4BXYJgaYaK+PNQxBIOKgbzvsgJoP7G0a04bMv4846bANvEwfmtJMZiG3dIw4rhwFDVaamhnTplUbo8HH8txpMWdtPJm3i8WLxhshGC3wFZHW6x8PkkitU2kDylkGoR1iXLKiW8dWwNVwFO6KRPixIoygzqhfA+pW1HfVSi22/9mcTjYzc3t+mjEpZx5V8LdQb0Of5BzgtRkJSYgSQNuLHjY3H+1CuUZS6Iey2cFJXu8P+6S/Ze2ATL5krGNQwccahsBn9iWNAUQGPcW4E+h1ig==
+mail-alias-created-date: 1752046281608
+Received: from smtpclient.apple (unknown [17.57.156.36])
+ by p00-icloudmta-asmtp-us-central-1k-100-percent-3 (Postfix) with ESMTPSA id
+ D50601800258; Fri, 04 Dec 2026 11:09:31 +0000 (UTC)
+Content-Type: text/plain;
+	charset=utf-8
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261204-colo-compare-class-props-v1-1-e4c44a07c318@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CQAyF4auQrm0CM0SCVzEuhk6REmQmrRoTw
- t0ZdfOSb/H+DYxV2OBSbaD8FpO0FjSnCmgK651RYjG42p0bV7dIaUllHjkoIy3BDLOmbOiHMfg
- u9uRdhHLPyqN8funr7W97DTPT89uDfT8ALXD+UnwAAAA=
-X-Change-ID: 20261204-colo-compare-class-props-3bfa37d9c32d
-To: qemu-devel@nongnu.org
-Cc: Zhang Chen <zhangckid@gmail.com>, Li Zhijian <lizhijian@fujitsu.com>, 
- Jason Wang <jasowangio@gmail.com>, 
- =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::536;
- envelope-from=aleszlucero@gmail.com; helo=mail-pg1-x536.google.com
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: Security support scope of WHPX in QEMU 11.1.4
+From: Mohamed Mediouni <mohamed@unpredictable.fr>
+In-Reply-To: <bdb89ce5-d93d-420d-a66c-cf13fd9c737b@redhat.com>
+Date: Fri, 4 Dec 2026 12:09:19 +0100
+Cc: =?utf-8?B?IkRhbmllbCBQLiBCZXJyYW5nw6ki?= <berrange@redhat.com>,
+ qemu-devel@nongnu.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <74E9F059-256C-44F5-ABE6-A816EE6D6D24@unpredictable.fr>
+References: <CAAy6j2jPxJxVSak9U0AzaDC075zzvnwz7W=voOaf9hTpGfWpSA@mail.gmail.com>
+ <axKAeQ9nMQEWtAmQ@redhat.com>
+ <bdb89ce5-d93d-420d-a66c-cf13fd9c737b@redhat.com>
+To: Thomas Huth <thuth@redhat.com>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA0NCBTYWx0ZWRfX35D8qMbCmri3
+ 0n6/E/eNbvgiO8Kf3EagxSu0bXTfliWwhjGlLWy7wKJ/yL/itsCEVVjDgge7om9UVAjOlIsFdDO
+ sa0lI+IGOTH63FkJvrdfKqc8P6i6PikxRhsgfvHDb0nE5OtL3zsU2S27cAZ5FkOsVclHmKYW7fT
+ 40PPBHcluTq9INkPG/O+0dDN+IY3ngtc/KroZAWK0fph2IEYJXwIxi5vUW26g6hLJJuC9wz4U5w
+ sPufdH6yfjXpTx+6NYXcE1nDmVA8f7T5b5aayyUe2sGgp/p0rm6h8WSDN6scKzA0PVlJUyu1k83
+ oN5Pt3j5KeBWGHn1jxKO3QyC3a8xxod3oVwRSwVZkFqeMwR9QnwuPPH9pEhUpE=
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA0NCBTYWx0ZWRfXyKQThfqZZIf+
+ yRU4iHHxrgPc0aSNa/860iWegyh4GNoXAudnwbXdeMKOB0sAK5DxCeKCtYgvZxS4ryBn+crZV3L
+ kW5GM64XMOiN6m+yhRo9JQdYtFcY0xE=
+X-Proofpoint-ORIG-GUID: xINckdVFK1GlASshHfLnoi3eXKeDvEe1
+X-Proofpoint-GUID: xINckdVFK1GlASshHfLnoi3eXKeDvEe1
+X-Authority-Info-Out: v=2.4 cv=SqQFe/O0 c=1 sm=1 tr=0 ts=6b129f6d
+ cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
+ a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=AZoGnDOZhPiq548KR6q9:22 a=RKZYdrCfCo-aMvuV6FxS:22
+ a=ID6ng7r3AAAA:8 a=GaQpPoNlAAAA:8 a=20KFwNOVAAAA:8 a=asLDv5spQIOzc00zPA4A:9
+ a=QEXdDO2ut3YA:10 a=AkheI1RvQwOzcTXhi5f4:22 a=xF5q_uoM5gZT5J3czcBi:22
+X-JNJ: AAAAAAABK86NLZfI5TFW2nCKR+Baor1uMFndnhqP9sEqQ01domQ43He6eXmjzBOAYIxjXA
+ doKL6eB1msZbdEsZ7JvMwrbIHQQTecPW3exQP3AQb1uEqFiM3+mERN++oGis4qWIoD+9UO
+ 300ThbyH68YyjgtF6lnrE8L4a5HqczPmNjBXZOsRvD+aftUfdX++Cu+1RjM0PZjI0nUERT
+ rZMfWXxdww3ei9Z2GFYB2LxAWP+8PzB+TqmLWPomvvCeGtkIV3S72DDUozJjkAL4A8PXGY
+ tKLIV0oG2jHnYvcF+B3CKGunc0+7NsMCOr09+TtDvQojRapXeRPr00O9p3MuwfT5SGiNpK
+ 1qSDOiPEce77LaA6vA9rnacFL9iE4cZCZKtwLdlUW+oGE6M2mYlNL3SQcxDbL8kobzdTKT
+ 1IulvImQ2x3GkXez8wcbGAo3x8GVrbv5GzNiu2S8g6/zGAfk60f+pJMcz8D4cIMbvkwrmG
+ MQEjoUgidnjxT8YcG+6Hi3eRaea0+X7llksewi2uL8zvKuKv5g20IjB8dL4bEmgFu2Wk/O
+ uQ2EQBHSkVFDTgZ3jgHsNBcbUoLBrKPY17DNVO7UIil1U7zWGPXi8fo08zMJCqvnhSpdvc
+ LqDlwTVtui88jcHMwbO6dtta3NP0+t//Dth4W8KNCHlAbtpg2zs17IkcvaLisjIG3RbJna
+ 08TGbgImK49y34ZUW4fWRiiad/K6sFsqGjg47i8fQxWGO3Z3KKdZqB/zXgMxO09NYs6dgY
+ Oznuuf0Xoi6/SVwvpXOwIV+dTtLN9CYKqrG0vnZh/KG6tdOnDH7WOpWX7mdncpUSMLtJ0c
+ 3mC3sJ4WOyAxY7khw9W7noM9MM5LVEgKuMJL+gvLMTqo39CtlG0K1Db+5M7mHkfwiC/PV1
+ MJ2jD+sL6UAUMY1sWr3Uw3Op/qVkOeOfZtI8h/Tqf1Qyr9e6R8F+HVUE2nB1hh8WXcn7ZY
+ uSSNVa4gf64UPGb2uuIQPqdR10KJy5oqrnxKY3aq83Cl6vZbDsLKuRFn7YXs55xfo5PpmI
+ foL6xf7OfW2JqUDTV8T964zGu4bF2A0N86AUBLKfErd6jvjBdQedaMWEVUe8WS6TmCBoYC
+ b8pDysDbqulLSfvVlKWIWklUkWgzQDQ0Tup3SgrBXn+Ft4i/fAsjvgArxAunRedPMmXzlu
+ hNK5dOrxUZptxIWgbYv5kpxbQ/ukvjIe4LaUz4PU13b35Um+uzUM3X2roYbyx5cI4+IIeu
+ hooxazhtnYbAd8/hVngJEEVwZM3SJN7NuS36ERgcy/4jsfGkyoQf+9/qfo4RSQzXSnBbX+
+ v8+LlMUtpa4hUlrH/LER0DZ9iCWyhr68SRRB7IfFcSjAb1I4RPdY/eiizvNrH7rSxCShFe
+ vjOo5f5aUXAX/Ad3hupUUDXmeY9SuIrL1dwCesE=
+Received-SPF: pass client-ip=2a01:b747:3005:201::53;
+ envelope-from=mohamed@unpredictable.fr; helo=outbound.ci.icloud.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -105,110 +107,80 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Convert net/colo-compare.c from deprecated instance-level
-object_property_add*() calls to class-level
-object_class_property_add*() in colo_compare_class_init().
 
-Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
----
- net/colo-compare.c | 62 ++++++++++++++++++++++++++++++------------------------
- 1 file changed, 34 insertions(+), 28 deletions(-)
 
-diff --git a/net/colo-compare.c b/net/colo-compare.c
-index 9b04b28484..0987e356c6 100644
---- a/net/colo-compare.c
-+++ b/net/colo-compare.c
-@@ -1354,41 +1354,47 @@ static void colo_compare_class_init(ObjectClass *oc, const void *data)
-     UserCreatableClass *ucc = USER_CREATABLE_CLASS(oc);
- 
-     ucc->complete = colo_compare_complete;
-+
-+    object_class_property_add_str(oc, "primary_in",
-+                                  compare_get_pri_indev, compare_set_pri_indev);
-+    object_class_property_add_str(oc, "secondary_in",
-+                                  compare_get_sec_indev, compare_set_sec_indev);
-+    object_class_property_add_str(oc, "outdev",
-+                                  compare_get_outdev, compare_set_outdev);
-+    object_class_property_add_link(oc, "iothread", TYPE_IOTHREAD,
-+                                   offsetof(CompareState, iothread),
-+                                   object_property_allow_set_link,
-+                                   OBJ_PROP_LINK_STRONG);
-+    /* This parameter just for Xen COLO */
-+    object_class_property_add_str(oc, "notify_dev",
-+                                  compare_get_notify_dev,
-+                                  compare_set_notify_dev);
-+
-+    object_class_property_add(oc, "compare_timeout", "uint64",
-+                              &uint64_type_info,
-+                              compare_get_timeout,
-+                              compare_set_timeout, NULL, NULL);
-+
-+    object_class_property_add(oc, "expired_scan_cycle", "uint32",
-+                              &uint32_type_info,
-+                              compare_get_expired_scan_cycle,
-+                              compare_set_expired_scan_cycle, NULL, NULL);
-+
-+    object_class_property_add(oc, "max_queue_size", "uint32",
-+                              &uint32_type_info,
-+                              get_max_queue_size,
-+                              set_max_queue_size, NULL, NULL);
-+
-+    object_class_property_add_bool(oc, "vnet_hdr_support",
-+                                   compare_get_vnet_hdr,
-+                                   compare_set_vnet_hdr);
- }
- 
- static void colo_compare_init(Object *obj)
- {
-     CompareState *s = COLO_COMPARE(obj);
- 
--    object_property_add_str(obj, "primary_in",
--                            compare_get_pri_indev, compare_set_pri_indev);
--    object_property_add_str(obj, "secondary_in",
--                            compare_get_sec_indev, compare_set_sec_indev);
--    object_property_add_str(obj, "outdev",
--                            compare_get_outdev, compare_set_outdev);
--    object_property_add_link(obj, "iothread", TYPE_IOTHREAD,
--                            (Object **)&s->iothread,
--                            object_property_allow_set_link,
--                            OBJ_PROP_LINK_STRONG);
--    /* This parameter just for Xen COLO */
--    object_property_add_str(obj, "notify_dev",
--                            compare_get_notify_dev, compare_set_notify_dev);
--
--    object_property_add(obj, "compare_timeout", "uint64", &uint64_type_info,
--                        compare_get_timeout,
--                        compare_set_timeout, NULL, NULL);
--
--    object_property_add(obj, "expired_scan_cycle", "uint32", &uint32_type_info,
--                        compare_get_expired_scan_cycle,
--                        compare_set_expired_scan_cycle, NULL, NULL);
--
--    object_property_add(obj, "max_queue_size", "uint32", &uint32_type_info,
--                        get_max_queue_size,
--                        set_max_queue_size, NULL, NULL);
--
-     s->vnet_hdr = false;
--    object_property_add_bool(obj, "vnet_hdr_support", compare_get_vnet_hdr,
--                             compare_set_vnet_hdr);
- }
- 
- void colo_compare_cleanup(void)
+> On 4. Dec 2026, at 11:45, Thomas Huth <thuth@redhat.com> wrote:
+>=20
+> Am 04.12.26 um 09:57 schrieb Daniel P. Berrang=C3=A9:
+>> On Thu, Dec 03, 2026 at 04:08:58PM -0500, Badie Triki wrote:
+>>> Hello QEMU maintainers,
+>>>=20
+>>> We are evaluating QEMU 11.1.4 with WHPX on Windows 11 x64 for an
+>>> isolated, offline Linux guest.
+>>>=20
+>>> Could you please clarify:
+>>>=20
+>>> - Is WHPX covered by the QEMU virtualization security support policy
+>>> in version 11.1.4?
+>> No, only  KVM, Xen and Nitro accelerators are declared to provide
+>> a security boundary.
+> I just realized that the wording on =
+https://www.qemu.org/docs/master/system/security.html#virtualization-use-c=
+ase is rather unfortunate since it only mentions KVM and HVF ... we =
+should maybe update that sentence there to explicitly list the =
+accelerators that we consider as secure?
+>=20
+> Thomas
+>=20
+>=20
 
----
-base-commit: f210851c088e477e9b79fa906b60c4f15a8bb011
-change-id: 20261204-colo-compare-class-props-3bfa37d9c32d
+Hi,
 
-Best regards,
---  
-Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+For reference HVF itself isn=E2=80=99t considered as secure either=E2=80=A6=
+
+
+Despite what the sec policy document says=E2=80=A6
+
+There=E2=80=99s a discussion to be made about these other accelerators.
+
+As of WHPX patches I=E2=80=99m struggling to get a review for:
+
+=
+https://patchew.org/QEMU/20261125150952.48332-1-mohamed@unpredictable.fr/
+=
+https://patchew.org/QEMU/20261201003224.89150-1-mohamed@unpredictable.fr/
+
+I=E2=80=99d really like for those to make their way to 11.2 but that =
+depends on a reviewer
+being around.
+
+More of a reply on the broader =E2=80=9Cis it considered as secure=E2=80=9D=
+ story:
+
+I don=E2=80=99t have all the answers yet for that, there were some =
+discussions
+but nothing concrete yet on whether to commit to the security policy
+as-is.
+
+The mshv backend hasn=E2=80=99t graduated to production quite yet =
+either, and
+that=E2=80=99s targeting the same hypervisor but from another part of =
+the org
+chart.
+
+Will talk a bit more with the mshv people to see what=E2=80=99s the =
+right way
+to deal with this=E2=80=A6 but this is a story beyond just WHP.
+
+But as of today, even if I write patches I have no guarantee of having
+somebody else paid for it to do the review part.
+
 
 
