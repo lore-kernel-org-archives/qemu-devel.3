@@ -1,54 +1,54 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B701606A322
-	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 09:23:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC01F606A332
+	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 09:24:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ANuoVwIu
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NrXljm/e
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZPVS-0001wt-7G; Fri, 04 Dec 2026 04:23:06 -0500
+	id 1xZPWA-00022D-SO; Fri, 04 Dec 2026 04:23:50 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xZPVR-0001wj-08
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 04:23:05 -0500
+ id 1xZPW9-00021w-DA
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 04:23:49 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xZPVO-0007yl-Ft
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 04:23:04 -0500
+ id 1xZPW7-00080A-9x
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 04:23:48 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796376182;
+ s=mimecast20190719; t=1796376227;
  h=from:from:reply-to:reply-to:subject:subject:date:date:
  message-id:message-id:to:to:cc:cc:mime-version:mime-version:
  content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=A7IyvvnM9yLgKKFH2UBT09D4ma1LQrM6/Kdon8nzGew=;
- b=ANuoVwIuryooo5se7PyKeVfWln+zllXMs5C4eDM+NFYf5Za/tuXQGrttaiv05i+ywUm9Gn
- yUnG0EX7jiOB4rPsPP/PQ+W07nABb1FVXy1CAmFPcE4iDYSLSZ8rObDe0HjZcQ5vblNVzV
- +hojpEzkgU/BIHS5l94Dol0yFB6IY7A=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ bh=wk8pT5PJBMc9fyjGOAQSiamIlx8Bu2sY32e3Kafw9MA=;
+ b=NrXljm/eYKJoXuRo/ZhUo9+SA8WBMkWz28QoVGaYCTmL5WNfZiWraC6sO8f+rf7G/ZnDF1
+ HfjYvya3WDkoYiqTo7QCo5N7yF3AOE3jqdYn1exajTzceD7Az6C9Mm7dUV3RJYpuVp9RcE
+ r3yeyKhFah+epn7u7+DQmshvNMiMjmw=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-39-U9_b8kgXNJOuR8nRpwHYrA-1; Fri,
- 4 Dec 2026 09:22:57 +0000
-X-MC-Unique: U9_b8kgXNJOuR8nRpwHYrA-1
-X-Mimecast-MFC-AGG-ID: U9_b8kgXNJOuR8nRpwHYrA_1796376176
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-493-90YJFLVtPGGT_9jrcESz1w-1; Fri,
+ 4 Dec 2026 09:23:43 +0000
+X-MC-Unique: 90YJFLVtPGGT_9jrcESz1w-1
+X-Mimecast-MFC-AGG-ID: 90YJFLVtPGGT_9jrcESz1w_1796376222
 Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com
  (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id ED289188EEE0; Fri,  4 Dec 2026 09:22:55 +0000 (UTC)
+ by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id AD8F6189C2E5; Fri,  4 Dec 2026 09:23:41 +0000 (UTC)
 Received: from redhat.com (headnet04.pony-001.prod.iad2.dc.redhat.com
  [10.2.32.116])
  by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 8F3A4B9A; Fri,  4 Dec 2026 09:22:53 +0000 (UTC)
-Date: Fri, 4 Dec 2026 09:22:50 +0000
+ id 6F9EAB9A; Fri,  4 Dec 2026 09:23:39 +0000 (UTC)
+Date: Fri, 4 Dec 2026 09:23:36 +0000
 From: Daniel =?utf-8?B?UC4gQmVycmFuZ8Op?= <berrange@redhat.com>
 To: Eric Blake <eblake@redhat.com>
 Cc: qemu-devel@nongnu.org, Markus Armbruster <armbru@redhat.com>,
@@ -57,17 +57,17 @@ Cc: qemu-devel@nongnu.org, Markus Armbruster <armbru@redhat.com>,
  Paolo Bonzini <pbonzini@redhat.com>,
  Peter Maydell <peter.maydell@linaro.org>,
  Richard Henderson <richard.henderson@linaro.org>
-Subject: Re: [PATCH 3/6] util: introduce a configurable message format template
-Message-ID: <axKGaldpZpxOXIgv@redhat.com>
+Subject: Re: [PATCH 6/6] util: add '-msg format=FORMATSTR' argument
+Message-ID: <axKGmEXyiKxbK3s2@redhat.com>
 References: <20261203172543.676434-1-berrange@redhat.com>
- <20261203172543.676434-4-berrange@redhat.com>
- <axHWdEu4fnbvJqsu@redhat.com>
+ <20261203172543.676434-7-berrange@redhat.com>
+ <axHlaaClj8rKE6v9@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <axHWdEu4fnbvJqsu@redhat.com>
+In-Reply-To: <axHlaaClj8rKE6v9@redhat.com>
 User-Agent: Mutt/2.4.3 (2026-10-09)
 X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 Received-SPF: pass client-ip=170.10.129.124; envelope-from=berrange@redhat.com;
@@ -91,223 +91,96 @@ List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Reply-To: Daniel =?utf-8?B?UC4gQmVycmFuZ8Op?= <berrange@redhat.com>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-7.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 03:44:08PM -0600, Eric Blake wrote:
-> On Thu, Dec 03, 2026 at 05:25:40PM +0000, Daniel P. Berrangé wrote:
-> > Currently error messages, generic log messages and chardev logs
-> > can all have a timestamp prepended, by using the '-msg' argument's
-> > 'timestamp' flag.
+On Thu, Dec 03, 2026 at 04:02:50PM -0600, Eric Blake wrote:
+> On Thu, Dec 03, 2026 at 05:25:43PM +0000, Daniel P. Berrangé wrote:
+> > Allow the prefix for error messages and log messages to be runtime
+> > configurable by introducing the '-msg format=FORMATSTR' argument.
+> > This accepts a QMessageFormat templated string, and if set, the
+> > existing 'timestamp' and 'guest-name' options to -msg must not
+> > be used.
 > > 
-> > There are various extra bits of information that are interesting
-> > to emit in various scenarios. Rather than adding many more flags
-> > to '-msg' and hardcoding the order they are emitted in, this
-> > introcuces a configuraable message format template.
+> > Signed-off-by: Daniel P. Berrangé <berrange@redhat.com>
+> > ---
+> >  qemu-options.hx | 72 ++++++++++++++++++++++++++++++++++++++++++++++---
+> >  system/vl.c     | 35 ++++++++++++++++++++++--
+> >  2 files changed, 102 insertions(+), 5 deletions(-)
+> > 
 > 
-> introduces, configurable
+> > +++ b/qemu-options.hx
 > 
-> > 
-> > A format string template is a concatenation of the following
-> > components
-> > 
-> >   * literal string:
-> > 
-> >       text
-> > 
-> >     In the literal text, a '\' must be used to escape any '{',
-> >     '}' or '\' characters.
-> > 
-> >   * a variable substition:
-> > 
-> >       {variablename}
-> > 
-> >     where variable name is one of:
-> > 
-> >      - 'timestamp': the ISO 8601 formatted current time
-> >      - 'progname': the current program name
-> >      - 'thread': the current thread name
-> >      - 'tid': the thread ID
-> >      - 'pid': the process ID
-> >      - 'location': the current input location
+> > +``-msg [timestamp=on|off][,guest-name=on|off][,format=FORMATSTR]``
+> >      Control error message format.
+> >  
+> > +    The simple historical options are:
+> > +
+> >      ``timestamp=on|off``
+> >          Prefix messages with a timestamp. Default is off.
+> >  
+> >      ``guest-name=on|off``
+> >          Prefix messages with guest name but only if -name guest option is set
+> >          otherwise the option is ignored. Default is off.
+> > +
+> > +    These are mutually exclusive with the new more flexible
+> > +    format string option:
 > 
-> Missing mention of 'guestname', 'level', and 'levelalt' from the
-> implementation [1]. Maybe it is sufficient to have the commit message
-> point to the .h file and maybe just summarize things with a subset,
-> rather than trying to duplicate the list in two places then ending up
-> inconsistent.
-
-It is triplicated actually, as I added it to qemu-options.hx too
-in the final patch 6 :-)
-
-Yes, it is overkill to have it in the commit message.
-
-
-
-> > +/*
-> > + * functions we "mock" override to give predictable
-> > + * output for testing
-> > + */
-> > +GDateTime *g_date_time_new_now_utc(void)
-> > +{
-> > +    return g_date_time_new_from_unix_utc(872835240);
+> Mutually exclusive, yet...
 > 
-> Anything special about that date in 1997? :)
-
-Lets just say the magic numbers in this commit all share
-a common theme :-)
-
-> > +static void test_util_message_format_escapes(void)
-> > +{
-> > +    g_autoptr(GString) str = g_string_new(NULL);
-> > +    g_autoptr(QMessageFormat) format =
-> > +        qmessage_format_new_from_string(
-> > +            "Test: {progname}{?{progname}\\\\\\}\\\\}!", &error_abort);
+> > +
+> > +    ``format=FORMATSTR``
+> > +        Prefix log and error messages with a string constructed from FMTSTR.
+> > +
+> > +    A ``FORMATSTR`` string is a concatenation of any of the following:
+> ...
+> > +    The default built-in format is:
+> > +
+> > +    ``"{progname}{?{progname}: }{location}{?{location}: }{levelalt}{?{levelalt}: }"``
+> > +
+> > +    If ``timestamp=on`` and ``guest-name=on`` are given, then
+> > +    the above default format is further prefixed with:
+> > +
+> > +    ``"{timestamp} {guestname} "``
 > 
-> Leaning toothpicks! But literal \ in error strings is rare enough that
-> I don't mind this choice of escape.
+> ...this could be implied to mean that they can still be used. Maybe
+> word it along the lines of "The default built-in format, when
+> FORMATSTR is not specified, is:".
 
-And this only looks so awful because we're doing it in C
-code.
-
-In the shell, one would just use single quotes to avoid the
-need to escape the escapes, so real usage would be
-
-   -msg format='Test: {progname}{?{progname}\\\}\\}!'
-
-which would result in output
-
-    Test: qemu\}\
-
-
-> > +static void test_util_message_format_everything(void)
-> > +{
-> > +    g_autoptr(GString) str = g_string_new(NULL);
-> > +    g_autoptr(QMessageFormat) format =
-> > +        qmessage_format_new_from_string(
-> > +            "{timestamp}: [{level}] {progname}:"
-> > +            "{location}({pid}:[{thread}:{tid}]): {guestname}: OK",
-> > +            &error_abort);
-> 
-> Misses {levelalt}. But I'm liking the flexibility.
-
-Ah yes.
+Hmmm, yes, that is poorly worded currently, I'll fix it.
 
 > 
-> test_util_message_format_bad() covers incomplete strings, like
-> "{timestamp" (no terminating "}"); but should it also cover the case of
-> an unrecognized variable, such as "{bogus}"?
-
-Sure, I can add such example
-
-
-> > +static char *qmessage_format_unescape_text(const char *text,
-> > +                                           size_t textlen)
-> > +{
-> > +    size_t i, n;
-> > +    bool escape = false;
-> > +    char *rawtext = g_new0(char, textlen + 1);
-> > +    for (i = 0, n = 0; i < textlen; i++) {
-> > +        if (escape || text[i] != '\\') {
-> > +            rawtext[n++] = text[i];
-> > +            escape = false;
-> > +        } else {
-> > +            escape = true;
-> > +        }
+> > +++ b/system/vl.c
+> 
+> > +static bool configure_msg(QemuOpts *opts)
+> >  {
+> > +    Error *local_err = NULL;
+> > +    const char *formatstr = qemu_opt_get(opts, "format");
+> >      message_with_timestamp = qemu_opt_get_bool(opts, "timestamp", false);
+> >      error_with_guestname = qemu_opt_get_bool(opts, "guest-name", false);
+> > +
+> > +    if (formatstr && (message_with_timestamp || error_with_guestname)) {
+> > +        error_report("-msg 'format' is mutually exclusive with "
+> > +                     "'timestamp' and 'guest-name'");
+> > +        return false;
 > > +    }
 > 
-> Technically, this means \ escapes any character, not just \,{,} as
-> documented. If we want to add other escape sequences later (unlikely?)
-> then being noisy on unknown escape sequences now would make later
-> additions less likely to change behavior if they are accidentally
-> used; but costs more validation effort.  I'm inclined to leave it the
-> way you have it.
-
-We don't need  to validate in this method, because it should
-only be reachable after a prior call to the next method below
-which does fuller validation. I'll add a comment to explain this
-less obvious dependency
-
-> 
-> > +static const char *
-> > +qmessage_format_end_of_literal(const char *formatstr,
-> > +                               const char *tmp,
-> > +                               char terminator,
-> > +                               Error **errp)
-> > +{
-> > +    bool escape = false;
-> > +    while (1) {
-> > +        if (escape) {
-> > +            if (*tmp == '\0') {
-> > +                error_setg(errp,
-> > +                           "Unterminated escape at and of format string '%s'",
-> 
-> s/and/end/
-> 
-> > +                           formatstr);
-> > +                return NULL;
-> > +            } else if (*tmp != '\\' && *tmp != '{' && *tmp != '}') {
-> > +                error_setg(errp,
-> > +                           "Unrecognised escape char '\\%c' in string '%s'",
-> > +                           *tmp, formatstr);
-> > +                return NULL;
-> > +            }
-> > +            escape = false;
-> 
-> While here, you are checking for known escapes.
-
-Yep, this is what avoids the need for the other method to validate
-
-> 
-> > +        } else {
-> > +            switch (*tmp) {
-> > +            case '\\':
-> > +                escape = true;
-> > +                break;
-> > +            case '{':
-> > +            case '}':
-> > +            case '\0':
-> > +                return tmp;
-> > +            }
-> > +        }
-> > +        tmp++;
-> > +    }
-> > +    g_assert_not_reached();
-> > +}
-> > +
-
-> > +void qmessage_format_emit(QMessageFormat *format,
-> > +                          QMessageLevel level,
-> > +                          QMessageWriteFunc writefn,
-> > +                          void *opaque)
-> > +{
-> > +    size_t i;
-> > +
-> > +#define WRITE(str) \
-> > +    writefn(opaque, str, strlen(str))
-> 
-> Looks funny to define this...
+> At least you are diagnosing it up front, so it doesn't cause confusing
+> output later.
 > 
 > > +
-> > +    for (i = 0; i < format->nfields; i++) {
-> > +        QMessageFormatField *field = &(format->fields[i]);
-> > +        bool empty = false;
-> > +
-> > +        switch (field->type) {
-> > +        case QMESSAGE_FORMAT_TYPE_LITERAL:
-> > +            writefn(opaque, field->data.literal,
-> > +                    strlen(field->data.literal));
+> > +    if (formatstr) {
 > 
-> ...and then not use it as WRITE(field->data.literal);
+> Two conditionals in a row gated by formatstr; is it worth moving 'if
+> (message_with_timestamp || error_with_guestname)' inside the one 'if
+> (formatstr)' block?
 
-WRITE() is obsolete cruft. In an earlier draft the code was more
-complicated, justifying the macro but it doesn't add benefit in
-the final posting. I'll delete the unused macro.
-
+Yes.
 
 With regards,
 Daniel
