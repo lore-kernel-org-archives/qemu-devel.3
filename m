@@ -1,91 +1,95 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DDCE606A330
-	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 12:31:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C4B1606A32F
+	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 12:52:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=HwMU7s68
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ce9Lu7MV
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZSRJ-0003c6-DC; Fri, 04 Dec 2026 07:31:01 -0500
+	id 1xZSl0-0007Ck-Eg; Fri, 04 Dec 2026 07:51:22 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xZSRI-0003bv-H4
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 07:31:00 -0500
-Received: from mail-wr1-x42c.google.com ([2a00:1450:4864:20::42c])
+ id 1xZSku-0007CQ-9z
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 07:51:16 -0500
+Received: from mail-wm1-x32a.google.com ([2a00:1450:4864:20::32a])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xZSRH-0000dI-1b
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 07:31:00 -0500
-Received: by mail-wr1-x42c.google.com with SMTP id
- ffacd0b85a97d-498f5fa5103so574601f8f.2
- for <qemu-devel@nongnu.org>; Fri, 04 Dec 2026 04:30:57 -0800 (PST)
+ id 1xZSkr-0006YK-Q6
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 07:51:15 -0500
+Received: by mail-wm1-x32a.google.com with SMTP id
+ 5b1f17b1804b1-4a35ac4475dso6083165e9.2
+ for <qemu-devel@nongnu.org>; Fri, 04 Dec 2026 04:51:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796387456; x=1796992256; darn=nongnu.org;
+ d=linaro.org; s=google; t=1796388672; x=1796993472; darn=nongnu.org;
  h=content-transfer-encoding:content-type:mime-version:message-id:date
  :user-agent:references:in-reply-to:subject:cc:to:from:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=ysfLFwk40D4zSvBHqU8uavKHklbCxsG628MPjS7LZVI=;
- b=HwMU7s68kZOl4K0kyRrYKekUMMe4q1jeS+HKSXjieN+uaepVmSv4R+SCV9KBWVFmVT
- e2v/kWyNBP4sWECtoWONhrf2+0NfuAPE6MB2gqu01XsvpWELHyn8X3Bl8lgggBbuIYsp
- kgwzGTqBhTKP+Cm2J+dPp5PyiwiZwYdaX9ehY1kSS0XwrlJIqCFV8eRt9vph6FAxKVh6
- nvXdxH4pb+O4ovHMIlzc2HcZMwLNk5EgUNTm26Q+E/HhJDT1feiKNXyJf7ElNDz2Gw6V
- SYWM/twCqyghVjuKxGiWWOz1CqNd7e86BXedpSk1RMtaql0PT9YdlnQ774eE6GO9O479
- DOZQ==
+ bh=OP5me6OR5K4SVELeH1FBdI4pjaAuycycq/lnV721r10=;
+ b=ce9Lu7MVmrrgxeeMrrDO+A4kS9hQmygBcPFR/PytQlVvwgpqSr5cptWjrEGq5g80rk
+ m1a5wWRBgJ7AYMAcYl25CWqNAgR1mMetFC2xF6d6TZoEscDv62YTGfJ4bzsN8q4wy0Or
+ 8CNQ3WnpdinsujHUcA1tY56/iPpb2j5a8G4C30bn+l6Fr5+D3n3Lq00U6P9lMxLclhYp
+ 7aciCIxxs3pM/6W+WP/xdlr2moMMDxOml8lgkdV4MzYIfRE4/AHNaoRNlBJXOGO2gkPj
+ z5j1UpZtIYjKVFtozWFvJYgD3AIpbmurMvowUz1gAiGJkGmiQS3QPwI+KWag7fzRiA7D
+ oRuQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796387456; x=1796992256;
+ d=1e100.net; s=20260707; t=1796388672; x=1796993472;
  h=content-transfer-encoding:content-type:mime-version:message-id:date
  :user-agent:references:in-reply-to:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=ysfLFwk40D4zSvBHqU8uavKHklbCxsG628MPjS7LZVI=;
- b=hdzk6PACsE6w2WocKrXpzWdIrtn+G1ij02y7I5vWN7PqK12yhXZeOBPEFCmOE7Ldvz
- l1NaGj5l2bm2g3A5wj9EDN+nOdORpOojVf3IWxrtsTsxbhwUu4aWj6V3aHuAfxBaJVyQ
- 34DtoeeG9Oqwzte7+bLIxHhRcKddcxq1OC9xMaRVmus8lWr6K+MuLQcSxWndpslS5ZH+
- uJwvjnthJPSTvgnFwgV5bxRCpldl3sTJmB6dEUpj4AW+NcLLVkMuDrOzIh7AOXXR3kpg
- 5WvRt6SH2yJd0jlPe687XQF1EUSlJdn3rZcNBERqDGKO4cGcoyUqZhT6t7Re+iGAZX8K
- 9pfw==
-X-Gm-Message-State: APuU4Z+fnWiYYL8DyU7acxzuyXUCVy3cd41b09EsMFS/H6UM3N6Iuzr+
- 96rmjB0QGZXclEUp3begs4Oc5pglrnwRAeM5I25CNGG3yYdSTzv7hWcMgTn5C6yLBBM=
-X-Gm-Gg: AZFdTZfuTo6nRXXApgXkf0joCFBl7ih5IHSy4sd8/r+ryUXAK5ITQ17sgRlcpdXAEeK
- NP7oudOuWkTYr4olh+n8sYrsBzc3jOintiGtvcjT98wu1wQvGrwbzi5uRmCF3WgqJ8ij0F22IQ3
- VJTs7IFwxu8ndYseFU2RiprWRINYe50XXCWTlOMFVbLDbuwtCmNaKBouoiuH4v/EBXrf43N8NYF
- oUYHHanmEKuXOxQelBiyH97ztjWhcVh5OkErgmnZkxWA0W9jfnmZV8ZU0jLQ2TbD5Vgxqh+nLwd
- Ug3Fy9ne8Iwmv60PvCjTeLF8JEEfjaXDM6OSPM01UvNvz6HtYnWr3ZI4S1ac6oASDjq/Sfx2zkx
- lxKkPkrGfBgQDBO+Tl4Qq6p7sYqwzgl4h7xwK3WtIGrCvNNDCR82jjW6Hniav02MxIv9+WjG06D
- u9TW8cj7Cazp8BognF4le+FZM/JfRxRTqDhues+MaCXYKIa4JbtBL3Ew2NqIXuM+mAux0WqJfOi
- el0+wggjqgihqxVvLPKMa3SNkSc1ePc13JV6ZqF3XCh5ikHgYEA6XEkXlEUTWLVQQCrn7d0TPDb
- M9gZUfy3+N4ikictgLkbjlIXhVF8
-X-Received: by 2002:a05:6000:4707:b0:48d:e61d:68da with SMTP id
- ffacd0b85a97d-4d1e7999126mr3765125f8f.20.1796387456333; 
- Fri, 04 Dec 2026 04:30:56 -0800 (PST)
+ bh=OP5me6OR5K4SVELeH1FBdI4pjaAuycycq/lnV721r10=;
+ b=epxVwrLb114NbTrlgMLMnikFUv16bHauSGeB4XAgu5qzPcY6xm1aIjF1LUXtZRMD25
+ 1mRET101dCrLNs5om/v+9otQmoD0QDZjQuK5HYVQhsNDS9rxPc+/q+xrscfuvrqufCvE
+ ut3qi6BWrnNHY0LpXJAyf/tVNR7XEt2pQEMtzHSl0RfEblkw0EoPbXyGAq3xMwZNG3kK
+ /23ObYsSDN8WM4ZHHndVc6517D9fhX2dff69+YSk90loPJ5j1gdlR8/EvE/qu2OiFhgM
+ 89RNqqOM/FRxMmya5EumFJKO4U5i4FHeB+wzM8En2+qrkc20YSfarU2RrZ5tky2mdF4N
+ +byg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErG2qGU2egtr61ajvR+xzVATq+ftePs1YucQV0LwHD48luoVnMeX3QjeKyvfqpMb0G3eSDTBIeJznB3J@nongnu.org
+X-Gm-Message-State: APuU4Z/8xRsJtQ2YYYKhPVds8ytEt2Ax4fOmfoORcAiAvKX7Tw2xetXn
+ NXher9joLKw7RUtNWb/Q26Df+tYhtcsm4zZuDuemwkAGrYNEta6zCTDaVezsEphxJiw=
+X-Gm-Gg: AZFdTZeueD2DDbdJ+jTDKUnSTGjIQ1HSwVoZbu+G8revCzWjwArpD6ednLEZhXzGGYd
+ MnOOXiaXEosuOmLrnYUdLAl5WoaqzRkLp2aXepHkITCU2YHrK7l/diMnqygKsUlOrnFEHgaNm1z
+ mOQG9f5sPNtKBgl+7jNE8kQD0EW1Dh04xaL5L+1xVPBhdSyqDuH6jA+IvtKuf74oHHiXyehONY/
+ UuLZ1BXa06O5UMp7nmoXEfV25VwWgyGiLVfy4uN5Vw50311bQGd483DtxirW87NsKRYRpW9CBaY
+ RrGwafT4ilUmSUoc/g/55MAf/p70uR0fYVgYlQIxLs1qiwXsYhJbEjrMxrJTjB6n+bAaipx4ZEM
+ lH8NgtVT5qThHoWuJHE3ov7J4WNu6ks8KY8ZiRwmeVtQwQt+VNyWjinsyJCAduTe4XbdDSwPsFW
+ SAN2hDPvzMFWW9hjqSRJNB+QwJ7noywG5FPY1rePDWHnQgfkReEszVLQWlYaqAg6bedMGXPPAAw
+ U0ZBTe5dLOEMCOvknYR2b7QKnFTLUJlqv152EGhkeFsgnvRu9govrxAsnzYPAWyhRi4BJX3QgEC
+ g7N0YN9SFyV+eL+jmRQYfLfdTl/m
+X-Received: by 2002:a05:600c:8b5c:b0:4a1:7e77:c382 with SMTP id
+ 5b1f17b1804b1-4bbeb8bd7c1mr34186205e9.5.1796388671681; 
+ Fri, 04 Dec 2026 04:51:11 -0800 (PST)
 Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d172f363b8sm5466769f8f.22.2026.12.04.04.30.55
+ 5b1f17b1804b1-4bbeb700675sm30975885e9.5.2026.12.04.04.51.10
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 04:30:55 -0800 (PST)
+ Fri, 04 Dec 2026 04:51:11 -0800 (PST)
 Received: from draig (localhost [IPv6:::1])
- by draig.lan (Postfix) with ESMTP id 96A435F8D7;
- Fri, 04 Dec 2026 12:30:54 +0000 (GMT)
+ by draig.lan (Postfix) with ESMTP id D29E95F8D7;
+ Fri, 04 Dec 2026 12:51:09 +0000 (GMT)
 From: =?utf-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
-To: Daniel P. =?utf-8?Q?Berrang=C3=A9?= <berrange@redhat.com>
-Cc: qemu-devel@nongnu.org,  Peter Maydell <peter.maydell@linaro.org>,
- "Michael S. Tsirkin" <mst@redhat.com>,  "Gonglei (Arei)"
- <arei.gonglei@huawei.com>
-Subject: Re: [PATCH for-11.2] hw/virtio: don't mark virtio-crypto as secure
-In-Reply-To: <20261204111126.798503-1-berrange@redhat.com> ("Daniel P.
- =?utf-8?Q?Berrang=C3=A9=22's?= message of "Fri, 4 Dec 2026 11:11:26 +0000")
-References: <20261204111126.798503-1-berrange@redhat.com>
+To: Honglei Huang <honghuan@amd.com>
+Cc: <dmitry.osipenko@collabora.com>,  <odaki@rsg.ci.i.u-tokyo.ac.jp>,
+ <Ray.Huang@amd.com>,  <mst@redhat.com>,  <cohuck@redhat.com>,
+ <pbonzini@redhat.com>,  <qemu-devel@nongnu.org>
+Subject: Re: [RFC PATCH v8 3/5] virtio-gpu: remove the artificial IOV
+ mapping limit
+In-Reply-To: <20261203014352.1792475-4-honghuan@amd.com> (Honglei Huang's
+ message of "Thu, 3 Dec 2026 09:43:50 +0800")
+References: <20261203014352.1792475-1-honghuan@amd.com>
+ <20261203014352.1792475-4-honghuan@amd.com>
 User-Agent: mu4e 1.14.5-pre2; emacs 30.1
-Date: Fri, 04 Dec 2026 12:30:54 +0000
-Message-ID: <87tsktxm69.fsf@draig.linaro.org>
+Date: Fri, 04 Dec 2026 12:51:09 +0000
+Message-ID: <87o6b1xl8i.fsf@draig.linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2a00:1450:4864:20::42c;
- envelope-from=alex.bennee@linaro.org; helo=mail-wr1-x42c.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::32a;
+ envelope-from=alex.bennee@linaro.org; helo=mail-wm1-x32a.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -104,22 +108,79 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Daniel P. Berrang=C3=A9 <berrange@redhat.com> writes:
+Honglei Huang <honghuan@amd.com> writes:
 
-> This device was deprecated in aaf25b4ccc, and given the messaging
-> in that deprecation, it is inappropriate to claim it is intended
-> to provide a security boundary going forward.
+> Userptr-backed blobs can require a very large number of
+> virtio_gpu_mem_entry elements when their pages are not contiguous. The
+> guest virtio-gpu frontend forwards that entry count and does not impose
+> the 16384-entry cap previously enforced by
+> virtio_gpu_create_mapping_iov().
 >
-> Signed-off-by: Daniel P. Berrang=C3=A9 <berrange@redhat.com>
+> Replace that QEMU-only limit with a check that the entry array size
+> does not overflow size_t, which can happen on 32-bit hosts. Make the
+> entry loop counter unsigned like nr_entries so it cannot overflow
+> either. Keep the existing allocation, copy-size, and DMA mapping checks.
+>
+> Signed-off-by: Honglei Huang <honghuan@amd.com>
+> ---
+>  hw/display/virtio-gpu.c | 12 +++++-------
+>  1 file changed, 5 insertions(+), 7 deletions(-)
+>
+> diff --git a/hw/display/virtio-gpu.c b/hw/display/virtio-gpu.c
+> index d248e50abcb..79968dcf12f 100644
+> --- a/hw/display/virtio-gpu.c
+> +++ b/hw/display/virtio-gpu.c
+> @@ -988,16 +988,14 @@ int virtio_gpu_create_mapping_iov(VirtIOGPU *g,
+>  {
+>      struct virtio_gpu_mem_entry *ents;
+>      size_t esize, s;
+> -    int e, v;
+> +    uint32_t e;
+> +    int v;
+>=20=20
+> -    if (nr_entries > 16384) {
+> -        qemu_log_mask(LOG_GUEST_ERROR,
+> -                      "%s: nr_entries is too big (%d > 16384)\n",
+> +    if (__builtin_mul_overflow(sizeof(*ents), nr_entries, &esize)) {
+> +        qemu_log_mask(LOG_GUEST_ERROR, "%s: entry count is too large (%u=
+)\n",
+>                        __func__, nr_entries);
 
-Reviewed-by: Alex Benn=C3=A9e <alex.bennee@linaro.org>
+I guess we don't have a size_t equivalent of the [su]mul[32|64]_overflow
+in host_utils?
+
+I wonder if it's worth adding? The only other place that uses the
+__builtin directly is the pixman code but usually __builtin use is
+hidden in compiler.h to deal with potential differences amongst the
+compilers we support.
+
+>          return -1;
+>      }
+> -
+> -    esize =3D sizeof(*ents) * nr_entries;
+>      ents =3D g_try_malloc(esize);
+>      if (!ents && esize) {
+>          return -1;
+> @@ -1030,7 +1028,7 @@ int virtio_gpu_create_mapping_iov(VirtIOGPU *g,
+>                                   MEMTXATTRS_UNSPECIFIED);
+>              if (!map) {
+>                  qemu_log_mask(LOG_GUEST_ERROR, "%s: failed to map MMIO m=
+emory for"
+> -                              " element %d\n", __func__, e);
+> +                              " element %u\n", __func__, e);
+
+If e is uint32_t we should use "%"PRIu32"\n" instead for cleanliness
+even though we don't have to deal with 32 bit hosts anymore.
+
+>                  goto err;
+>              }
 
 --=20
 Alex Benn=C3=A9e
