@@ -1,141 +1,141 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C45E3606A322
-	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 10:13:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D145606A322
+	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 10:23:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XovubNeu;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZMBA3xwX
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gyiCnWcA;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UCNKYpXD
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZQIE-0007TD-OW; Fri, 04 Dec 2026 05:13:30 -0500
+	id 1xZQR6-0000xy-L4; Fri, 04 Dec 2026 05:22:40 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xZQIC-0007Ss-Kc
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 05:13:28 -0500
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+ id 1xZQR4-0000xd-9U
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 05:22:38 -0500
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xZQIA-0003fg-Mi
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 05:13:28 -0500
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+ id 1xZQR2-0002PI-LV
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 05:22:38 -0500
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B45GILC2911628
- for <qemu-devel@nongnu.org>; Fri, 4 Dec 2026 10:13:22 GMT
+ 6B45JWiF2777982
+ for <qemu-devel@nongnu.org>; Fri, 4 Dec 2026 10:22:34 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- n6Kh2HmGXQhoWKDTUCl2FacHnZu5mJC9ImoWNQRMMso=; b=XovubNeu3ZojuCoB
- MASNwwIZZBWTVX3PUfuQJ/8GrDWnBhO71KXGnbTo0hbdhig83ZD5GeMkhoIwBPX1
- 5t20gwpa8dFOB3cGR1JNdir+8T+UUFW9zrp9Re6lvBTRHXJ1PuBPmrd6j7Mi9fD7
- 8/D4+dmwliBchKnFvcRLWHfa+670w8uD86eNaRN/pWHZwPeMNxh+vKsLjciJutVC
- eBMSXcpdwFYEf/CYadZD7z+42NG5HJbAYfd7KI75OSACS1hvbE/BbDZYOF0P/4ly
- IRny5zaVQl/TEEtJdZBQfX0hkA7qm9sqKVh5mWd6lRJ76lSAn77G++KyNdO6Ru3x
- oK5P+g==
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
- [209.85.222.199])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq7qrv3q-1
+ gPEpYBZqvc8Ftb4HtAQ2zikFZ7ZGsXXDx4eYG3Ow7QQ=; b=gyiCnWcAxXKRUZrC
+ l23wyqSk8si6koSAooVBRL+4A4NbURSaRMZgZfmwUq/CKnPgqyMNUPA0Y1Z8PvK7
+ H+SCk2320s3yht3wTDw1Cb1tROvZyLTuABrwGtLmPYd57KAcVxSpCQ/rm5MIUx1n
+ tqZQoKr4iFq7I6uok5t2fMKK984/RL2w2aZkLym9llKVG2Vj/nfpYivM5XxuJT9Y
+ X89Q5x0MCoDuSHPSBuEEBW0/uKDYRhNoDCVpczZZNCruhMLw4dP9qRumvk2wRB8K
+ QfzEIK7oa0GdmwEkmPWr+gZI8z5fudZjZ/RMbTwB37XTxsfm5R16obFoLAZ6eZXM
+ 1m9Cdg==
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com
+ [209.85.222.197])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq7s0we9-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Fri, 04 Dec 2026 10:13:21 +0000 (GMT)
-Received: by mail-qk1-f199.google.com with SMTP id
- af79cd13be357-93f32050e72so199943885a.1
- for <qemu-devel@nongnu.org>; Fri, 04 Dec 2026 02:13:21 -0800 (PST)
+ for <qemu-devel@nongnu.org>; Fri, 04 Dec 2026 10:22:34 +0000 (GMT)
+Received: by mail-qk1-f197.google.com with SMTP id
+ af79cd13be357-949dc497896so79828985a.0
+ for <qemu-devel@nongnu.org>; Fri, 04 Dec 2026 02:22:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796379201; x=1796984001; darn=nongnu.org;
+ d=oss.qualcomm.com; s=google; t=1796379754; x=1796984554; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:from:references
  :cc:to:content-language:subject:user-agent:mime-version:date
  :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=n6Kh2HmGXQhoWKDTUCl2FacHnZu5mJC9ImoWNQRMMso=;
- b=ZMBA3xwXIJxt1vAKF+kA/0J2j1T5BZ/nTf2Ry7dsWs2Dx7xRoDkNSA3Uw/J5qmqa3H
- QY/fgmtAaVERTxq821+zY1yKLNilS+jG2dNBy/21MDaxHd9Fl+OHNm2c7VBtVZJb9wRW
- JVFbtW8gu9RY53LMa1OLYdUk6Y+BhtCKIYUE4O2QSW9WLOBn0RZmRJ3qHiU34imh8r7R
- RjxgvrbAqim+iVRfJdcmmVbikZLR/8HoKl8ytEIjbkNKUncU8jHX4bGrfH43lT8XKnrm
- aOoTE1+P7ViWeiWGM5dpVkGC6oQLcYvRiwfiTjyRmtw9Nqnl/pxLzGAtzDJ2+SNDrtdg
- FStw==
+ bh=gPEpYBZqvc8Ftb4HtAQ2zikFZ7ZGsXXDx4eYG3Ow7QQ=;
+ b=UCNKYpXDCXT9HOjuNoAoFAYNDDIrIDsEuMCCWaBRz/XEJt5RRJqeqoJeOZJAkjDNS4
+ NEKWPxdV0Gib9dUxUXZKBcKhWVsOrcYk/jUz1mxAlVbUfq098hfFiLTCzpAQRGTiyL+l
+ +G8UAk84qd16nitbEgn+xde305A+TNuFZakzi1IivMFKSzWwIcyMYvI+you+5Hi1lWO9
+ wMapuL8GV3Ai6E6lMaTI0Y7ivNHwuAh/QMKKU9CpSpf3RP1WzhyyUMVFSo5R+NYcurBJ
+ Nts3eceM7A0yt6sr9ZKQHjZ+rcJZkdaV+YgL0krI2jbmULUFV5u+RFhyw3XuFGLV4K3Z
+ tCUw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796379201; x=1796984001;
+ d=1e100.net; s=20260707; t=1796379754; x=1796984554;
  h=content-transfer-encoding:content-type:in-reply-to:from:references
  :cc:to:content-language:subject:user-agent:mime-version:date
  :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=n6Kh2HmGXQhoWKDTUCl2FacHnZu5mJC9ImoWNQRMMso=;
- b=14XhK/cYywnwdqpaDgxUXdtu1x3tIzOJypGa7V0YKyM6R/iFfpcZ4LnGorYR43TLJc
- +nnv8iaOMJ7Mwp8BswWLC5aIe2NoFvfmHZYGM2w1sOCBpefR/EXK/mcKxOpIxxUwYWuO
- DL5sW3MFj50NjpP4A7c/y+I7bkInxAK4qdtBGnoZF0CTW4gj2bK14Q69PcPrroA7PDHe
- k5pLOl64ACIIHz9QOuQlyyc3NJp0Kx/aBYRP07Q3Z8u3t/6fgKIBMDGmAMu/iFdlbrHJ
- ylRgB5mAhuqBE4G+kvnPwkek8n+S2gimyhCbGhkrngloGmrPgkI0fA4M3qJdeAou5ToT
- G30w==
+ bh=gPEpYBZqvc8Ftb4HtAQ2zikFZ7ZGsXXDx4eYG3Ow7QQ=;
+ b=vea86quh2nQP/tOALFhSWEptZ3P/DyyN3Cc95VxoYS65oXGT3Ar9trvxpqlb8bAto6
+ PiyUD/Mste1ILIVczuOG+kY1MJeQp0mfhU9W4IHfpXaWlMlPuOlDM6KhWmGbsYVfRxgY
+ D9Hboaeua1tvJcETDesVvNBa52WkHO11dmwc2lVVspp5xVH2Y2xi0E05dBu3lSecgiwy
+ qIcsvi8FN0xaYbfcOiDk03lHDR2RRg5OZFd7GT49rkZxGFWRiPA5WnUom1AeaP3s0wwM
+ liJHVf7+C/6iSZDS1L8l8bLjVfPnNG740qZXC1JGpEEXjI/eAA52WIbpJYR22EqFEXgw
+ cmQw==
 X-Forwarded-Encrypted: i=1;
- AL+hErG2lMMddAZvH64QJuTq8sCHyB6SBTq/y3jCwPS7zbItUh+1XonjAYDUwPXzQQEEtNQ7jVyB3QHGWVJA@nongnu.org
-X-Gm-Message-State: APuU4Z9m+Rp6eY7hdVdRXeM74OUmRNUg8wppHxXuLfBM8HeT6QQACuP1
- T2dagwSYvWP+bEQkFLDwHGpJspivCpG96VN10TPAo2W17GafngwXED4QO9cayHWhp4VlpzICVCY
- oxawLV89prCNgfPb0FE+WxS7z+f20wY709MT3+eStDQoKAtSaIHcmL3mL/w==
-X-Gm-Gg: AZFdTZc+oxzOObtmsF8o4pFUaM6zTl+HI//sFpBNspBdS0cmIm43lAAgyQG2r/SvqDp
- SlzaSvJC1pE3tb6sPrfRtiVA+OFLjmwDsx2NOKIaceak+fncwLh1JXfbArxjm4NpYOZx5P6umgo
- PHJ4r67BmMFBjc1R9v743asUHo/WlOtGsR5GQYVzhcxhgUhNRRJRpm6Fn1ETvjeqIofAIv2YvIB
- CVV9KYzqJLY0AZE5hIDNa6QGOoyH9TPs0USbjIpYdi2Lsbtn05y8wHmKb7lmOo4ICLkPDancYw3
- LzOAG2j40tWy3k+dkyqiJoTjfDHqWTqcGYc1QOVMOmNKM/gu73uw6tm+jZl89ZOrmM/5TkLkE1F
- f4ejxOq7Bx4MmccjhLxRj+6JtxX5Ud4JaJe57qHGIBWS68fojiTQTI40zZ+4F0y/IfxzaqM3vsR
- hcxyGpjRB8oH45qYNffA==
-X-Received: by 2002:a05:620a:27d6:b0:93e:7dfa:2f3f with SMTP id
- af79cd13be357-94a82e196a4mr212421585a.62.1796379200669; 
- Fri, 04 Dec 2026 02:13:20 -0800 (PST)
-X-Received: by 2002:a05:620a:27d6:b0:93e:7dfa:2f3f with SMTP id
- af79cd13be357-94a82e196a4mr212416785a.62.1796379199762; 
- Fri, 04 Dec 2026 02:13:19 -0800 (PST)
-Received: from [10.60.206.224] (197.153.128.77.rev.sfr.net. [77.128.153.197])
+ AL+hErFkA7pmPHgq6X3KGyj7tjpMj4/PFf4Uajjp2biHOauniqIOmkXgSBylYPSZmxtRtADa4s5eZKCqYnlx@nongnu.org
+X-Gm-Message-State: APuU4Z/1EszgKkcSwZlliMNHU1wLOPWACtDTRm8DaOsPdPUzJt2VFqqX
+ YnUdTgBfBWzqcBtzW+rvp8H8IF2UqP/Rsmcf1tPdm7SohgBU0mIHs4Q4DJxbSzAb3Hth+pHsLv+
+ yv53C5noBV70tj2MtByD8OZdtgEj5x5uyp/ZxAL+ztQYBEfCvPh4lxRmugA==
+X-Gm-Gg: AZFdTZegQK2IiwnvyevRjjGRN8pmBhBgr/P2Fzahlt/OcsrItR8DETwG1BtfHUzUXdi
+ xmB4pBi2CXs9qA1LFunjjaHSzAQh60jT2MaEG135YVXLJOFbegr2eOf9y0/+O74Qs31bqZTweaS
+ wl4VWYc5XXeI9bsUWUhO+lojTbFrPOAGovOFR7KaeGxEWeXp5LauN3BNFX13BHobBb9ryRh+OYN
+ aeWcmM0/OO8Ofb7H35T0GpY1nVt4Hlk7D7yzSxR8jPHheBfrywLgcPcj3eGVfUkCo9d15fdwSnw
+ tJ3QVRQ2JNDPzXVQ/F0AHVmiXKsGleSKaD8WOmb4sAIHfb9xPBr2HO7YgcktJWVul+MY/xoyRBA
+ jhQa/chgEo2Quhf3lQZDk6rOAhuAeJyibLgZQ/KBxI+8WsMNZ17T4MHB+FFuovprIx7PKRepbTn
+ 6/+JxJQDHZ9MFc76TsGA==
+X-Received: by 2002:a05:620a:2952:b0:93f:102:566 with SMTP id
+ af79cd13be357-94a82df4176mr208958285a.67.1796379753937; 
+ Fri, 04 Dec 2026 02:22:33 -0800 (PST)
+X-Received: by 2002:a05:620a:2952:b0:93f:102:566 with SMTP id
+ af79cd13be357-94a82df4176mr208954785a.67.1796379753498; 
+ Fri, 04 Dec 2026 02:22:33 -0800 (PST)
+Received: from [10.60.206.224] (196.153.128.77.rev.sfr.net. [77.128.153.196])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bbea297f3fsm39858515e9.1.2026.12.04.02.13.18
+ 5b1f17b1804b1-4bbe00792besm140043105e9.4.2026.12.04.02.22.32
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Fri, 04 Dec 2026 02:13:18 -0800 (PST)
-Message-ID: <19a2aa06-8e28-47dc-ad8a-1d81ec5b047a@oss.qualcomm.com>
-Date: Fri, 4 Dec 2026 11:13:16 +0100
+ Fri, 04 Dec 2026 02:22:32 -0800 (PST)
+Message-ID: <cd7ccf47-86eb-41c8-a2f0-c796ad918480@oss.qualcomm.com>
+Date: Fri, 4 Dec 2026 11:22:31 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH for-11.2?] hw/usb/ccid-card-emulated: Avoid fixed sized
- buffer for option processing
+Subject: Re: [PATCH] target/i386/tcg: ensure clear cc_op_dirty is clear after
+ assume_cc_op()
 Content-Language: en-US
-To: Peter Maydell <peter.maydell@linaro.org>, qemu-devel@nongnu.org
-Cc: =?UTF-8?Q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>
-References: <20261203160413.1857735-1-peter.maydell@linaro.org>
+To: Paolo Bonzini <pbonzini@redhat.com>, qemu-devel@nongnu.org
+Cc: Hungyu Lin <dennylin0707@gmail.com>,
+ Richard Henderson <richard.henderson@linaro.org>
+References: <20261204073729.1765687-1-pbonzini@redhat.com>
 From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-In-Reply-To: <20261203160413.1857735-1-peter.maydell@linaro.org>
+In-Reply-To: <20261204073729.1765687-1-pbonzini@redhat.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=Ne9zRGD4 c=1 sm=1 tr=0 ts=6b129241 cx=c_pps
- a=HLyN3IcIa5EE8TELMZ618Q==:117 a=3PGnfVE6aMqSbrjLu2aZqA==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA0MSBTYWx0ZWRfX9R+djZ/qeMaT
+ 7qpiikIdo4TwxIGWj1uVs0tZQyQDoYqHjUaNCRozcoKkWTXhUQ7l0nRIJzrdaQtOZATfL2rrsWb
+ vuznmSn8KLgG9hipUW3WEsGoJnBSNh2TyhdBSTDQa/DiUGDyqAtA7qNe1snndOC7fHITdbu1yY4
+ 8D2pUcj5ASYJfDWxp/ChaBOp+z4ic2ZIdn2hlCyJZRZ3nX1RaRoXKMU6lBx3P0hbha/928qGUDL
+ d2jWmVoPlsvCkxt0u8kmokAsCH/1dxWPdZpdQmCixADlPM0SLr29/GTC4XzFeKnt8VNRCsbFlad
+ uqkrgMvhTpuogOWUxIRHYI5rCv9Uqz0giAtnCDs2WAkSoMWMBdkBohtUjPmJNn+hBhIw788gb98
+ OkS/L8s2j2Hcsf9iZY6pgx9rhyX2IHU0byj+lqZMvSgU6Xly4lhQsOGTHQoAmN5lvKiGXpCgbhU
+ 8g1KGdGA0g0tgJqJ0ow==
+X-Proofpoint-ORIG-GUID: 9I_K6JEXFQo2e47QAoVs5NBXKWgeBJTU
+X-Proofpoint-GUID: 9I_K6JEXFQo2e47QAoVs5NBXKWgeBJTU
+X-Authority-Analysis: v=2.4 cv=AOKPfg2Y c=1 sm=1 tr=0 ts=6b12946a cx=c_pps
+ a=50t2pK5VMbmlHzFWWp8p/g==:117 a=IQ6KZ/e+kiAnNLEYD3dqHg==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=69wJf7TsAAAA:8 a=KKAkSRfTAAAA:8 a=EUspDBNiAAAA:8 a=2OjgDUmBihQb5WMb22wA:9
- a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=bTQJ7kPSJx9SKPbeHEYW:22
- a=Fg1AiH1G6rFz08G2ETeA:22 a=cvBusfyB2V15izCimMoJ:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA0MCBTYWx0ZWRfX3EAWTpifj1AE
- zzGF5er7ZdZyY2XypzDQTVsNEINvdCGRKbZoPFw+BtNWqzvMDzhGl7X6ah7raq0esUD0uEz9N49
- QOcPa6ZWKEuJimwhdyOOmbPt01RUOsJcG+AsZ//+E6/4pcGwCfUgTrgjbGU2W4eTHRjMutflMGV
- V/9oqVYbIAYoaI9gb5SxDj4GXjHCVl1PfL7QC8tB5dcdVxtR30jh6/lDx70eqM7fBe8Woc9OWhc
- CvjntmOPLad4IgcdPQXMnqLXDc20qZi7N7HtfifxngKUrzy3gJcnO/+Ego9ntbHoQFeLbKAO52+
- /3SMRVK3LhpQhQUlX+AC7jlmnhLMyoWwLmhltiw51qawPmghI5BokF+COFiMM6+J3ChnX+cd2uh
- yi2P95ULmAzXiPUrC7q+X+6Rozpn4tNgq9B07wEbshHL8Qo/Tgd0dHYXs7bTiAbiz2gWtO88f6P
- QXmw/apayprZImYQdcg==
-X-Proofpoint-ORIG-GUID: f86gLxZz6tKG6f4GRpRgr7DR4x7hkhmT
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA0MCBTYWx0ZWRfX2DQn5l0g7OWe
- CZrTE/ymF8sVvX5QpXsBeIgfdvh6LKsfNMuACzVhdleLw3/lCKoYzvYg+QoyI3E0SwQzQBFlG1D
- cWcGdD2ghEvA+oHz/oBYC4Xa1iACOfU=
-X-Proofpoint-GUID: f86gLxZz6tKG6f4GRpRgr7DR4x7hkhmT
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=pGLkceISAAAA:8 a=KKAkSRfTAAAA:8 a=20KFwNOVAAAA:8 a=EUspDBNiAAAA:8
+ a=1tSEMpTH9XP_W59IOagA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=IoWCM6iH3mJn3m4BftBB:22 a=cvBusfyB2V15izCimMoJ:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA0MSBTYWx0ZWRfX5LyRHqlNJ6+h
+ 1yDA4RmtrvtpW3Pb1SrFOGtPO58m2vqK/ySA7qNUJT+9HfIx7WzxTR4jLO3BGK/r6pogC8yWvEH
+ lSQ+EGSmCBWYxr1Ljy9YaIXf5gB98v4=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 priorityscore=1501 phishscore=0 lowpriorityscore=0
- impostorscore=0 suspectscore=0 malwarescore=0 clxscore=1015 adultscore=0
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612040040
-Received-SPF: pass client-ip=205.220.168.131;
- envelope-from=philmd@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
+ clxscore=1015 impostorscore=0 malwarescore=0 phishscore=0 bulkscore=0
+ suspectscore=0 priorityscore=1501 spamscore=0 adultscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040041
+Received-SPF: pass client-ip=205.220.180.131;
+ envelope-from=philmd@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
@@ -162,54 +162,21 @@ X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 3/12/26 17:04, Peter Maydell wrote:
-> emulated_initialize_vcard_from_certificates() construct an argument
-> string for libcacard based on the CERTIFICATES_ARGS_TEMPLATE
-> format string. It uses a 200 byte buffer for this. Since it uses
-> snprintf() this doesn't overflow if the user passes a long
-> directory string, but it will be truncated. Not only will this
-> fail to do what the user asked, it will also cause libcacard to
-> try to allocate a very large buffer, because it is not careful
-> in its option string parsing when it's looking for a sub-option
-> terminator character that isn't present.
+On 4/12/26 08:37, Paolo Bonzini wrote:
+> If an instruction sets a cc_op (for example a self-XOR setting
+> CC_OP_EFLAGS) and a subsequent helper also sets the same, it is
+> not necessary to flush the cc_op at the end of the translation
+> block.
 > 
-> For a command line like
->   qemu-system-x86_64 -serial stdio -display none -vga none -machine q35 \
->     -cpu Nehalem -m 1G -usb -device usb-ccid \
->     -device ccid-card-emulated,backend=certificates,db=sql:/home/pm215/qemu/build/x86-tgt-san-dbg/tests/functional/x86_64/test_ccid_emulated.CCIDEmulatedTest.test_ccid/scratch/certs,cert1=id-cert,cert2=signing-cert,cert3=encryption-cert
+> Always consider whether cc_op needs to written back, even if the
+> set_cc_op_1() call is otherwise a no-op.
 > 
-> emul_args is the truncated string
->    "db=\"sql:/home/pm215/qemu/build/x86-tgt-san-dbg/tests/functional/x86_64/test_ccid_emulated.CCIDEmulatedTest.test_ccid/scratch/certs\" use_hw=no soft=(,Virtual Reader,CAC,,id-cert,signing-cert,encrypti\000"
-> 
-> and the address sanitizer complains:
-> 
-> ==1738272==ERROR: AddressSanitizer: requested allocation size 0xffff8000123d3923 (0xffff8000123d4928 after adjustments for alignment, red zones etc.) exceeds maximum supported size of 0x10000000000 (thread T0)
-> [Detaching after fork from child process 1738297]
->      #0 0x55555769c5e3 in malloc (/home/pm215/qemu/build/x86-tgt-san-dbg/qemu-system-x86_64+0x21485e3) (BuildId: b25d287eb5d26e4d61d6b02c69801354717b3c6c)
->      #1 0x7ffff7119b79 in g_malloc /usr/src/glib2.0-2.80.0-6ubuntu3.10/debian/build/deb/../../../glib/gmem.c:100:13
->      #2 0x7ffff712fa87 in g_strndup /usr/src/glib2.0-2.80.0-6ubuntu3.10/debian/build/deb/../../../glib/gstrfuncs.c:419:17
->      #3 0x7ffff5e2099f in vcard_emul_options (/lib/x86_64-linux-gnu/libcacard.so.0+0xb99f) (BuildId: 6339b327365bc4d2e4a31ab390cac012fc67fa9f)
->      #4 0x55555938dfdd in emulated_initialize_vcard_from_certificates /home/pm215/qemu/build/x86-tgt-san-dbg/../../hw/usb/ccid-card-emulated.c:447:15
->      #5 0x55555938c236 in emulated_realize /home/pm215/qemu/build/x86-tgt-san-dbg/../../hw/usb/ccid-card-emulated.c:518:19
->      #6 0x555558ca6da7 in ccid_card_realize /home/pm215/qemu/build/x86-tgt-san-dbg/../../hw/usb/dev-smartcard-reader.c:1533:9
-> 
-> Use g_strdup_printf() instead.
-> 
-> Cc: qemu-stable@nongnu.org
-> Fixes: 585738a6e62eb5 ("ccid: add ccid-card-emulated device")
-> Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
+> Reported-by: Hungyu Lin <dennylin0707@gmail.com>
+> Cc: Richard Henderson <richard.henderson@linaro.org>
+> Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 > ---
-> I found this because the new ccid-emulated functional test was
-> failing in my sanitizer runs due to the pathname length. It's
-> possible the libcacard-side bug is fixed in a newer version
-> than the one shipped with Ubuntu 24.04.
-> 
-> This could go into 11.2 as it's a bugfix but given where we are
-> in the release cycle I think it might be better waiting for 12.0,
-> as the consquences are mild.
-> ---
->   hw/usb/ccid-card-emulated.c | 9 +++++----
->   1 file changed, 5 insertions(+), 4 deletions(-)
+>   target/i386/tcg/translate.c | 1 +
+>   1 file changed, 1 insertion(+)
 
 Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 
