@@ -1,79 +1,112 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B602E606A322
-	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 15:48:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3D6C606A322
+	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 15:53:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Gi5aOxTk
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=N23rXOh6
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZVVh-0004RW-7x; Fri, 04 Dec 2026 10:47:45 -0500
+	id 1xZVaU-0005OT-4t; Fri, 04 Dec 2026 10:52:47 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xZVVb-0004R5-DG
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 10:47:40 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xZVVZ-0005dn-QT
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 10:47:39 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796399257;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=qd+MVR4t+1ULEwAv+ohA9HL5IR9VjBhkudJhkcmkrMM=;
- b=Gi5aOxTkshUqCkkjACGr4Vmhu5zTFDJUr3yMpBPatNJjBd/fZILnt6026hG0m156+0WcFJ
- kiZ2uYRgXq9hXFC5PZx/ZVovAKZmsZROxA3+9GeJnvr9bnoq46bGbOPEsPiHN4XrY4biLg
- wGUcdZjlGjE3UhBfpDn6B/8IJUNEcII=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-645-nGLlPp66MniyhzNgroG_eQ-1; Fri,
- 4 Dec 2026 15:47:33 +0000
-X-MC-Unique: nGLlPp66MniyhzNgroG_eQ-1
-X-Mimecast-MFC-AGG-ID: nGLlPp66MniyhzNgroG_eQ_1796399252
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id A63DC18FC174
- for <qemu-devel@nongnu.org>; Fri,  4 Dec 2026 15:47:32 +0000 (UTC)
-Received: from redhat.com (headnet04.pony-001.prod.iad2.dc.redhat.com
- [10.2.32.116])
- by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 1453018019C9; Fri,  4 Dec 2026 15:47:30 +0000 (UTC)
-Date: Fri, 4 Dec 2026 09:47:28 -0600
-From: Eric Blake <eblake@redhat.com>
-To: Daniel =?utf-8?B?UC4gQmVycmFuZ8Op?= <berrange@redhat.com>
-Cc: qemu-devel@nongnu.org, 
- =?utf-8?Q?qemu-stable=40nongnu=2Eorg_Marc-Andr=C3=A9?= Lureau
- <marcandre.lureau@redhat.com>
-Subject: Re: [PULL 1/4] io: fix busy-wait when uncorking
-Message-ID: <axLgA9ldIso4Bj3V@redhat.com>
-References: <20261204130510.855744-1-berrange@redhat.com>
- <20261204130510.855744-2-berrange@redhat.com>
+ (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
+ id 1xZVaD-0005Np-Je
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 10:52:25 -0500
+Received: from mail-yx1-xb130.google.com ([2607:f8b0:4864:20::b130])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
+ id 1xZVaB-0000g6-RM
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 10:52:25 -0500
+Received: by mail-yx1-xb130.google.com with SMTP id
+ 956f58d0204a3-67dae7d3f7dso1193712d50.2
+ for <qemu-devel@nongnu.org>; Fri, 04 Dec 2026 07:52:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796399542; cv=none;
+ d=google.com; s=arc-20260327;
+ b=pG8WiLs5Cj4m6KGEgf1XN7boEcbYl7inV2m++4dPBA0v/oP2PlA7w6fsASBrVjZrQ8
+ nkdlocCo0O05QISZvhO5ov7qCBRQ3twNVkDrfju1w5xl72jviyi/ZE7GHK2qLge1Mzda
+ evBIQPgDM3qHDQlXsD/jpGE+edeDTfGVdA40zqVvoA3ZPsclVExqjhikBiUpsm/GcV5R
+ O50quO2J4Hj0pxXiP/SykuxUAaIlPZ7ZLPfWyP1AHFRqpyFDiQVZ9VaqZB2BXSTH6kbY
+ hgt/Iii+W3iIEUWquE4jKztXK/gR64jcsJ/BBuX8IDScF3OqMWuaHEiWKi+uDTkga5/Q
+ tc9Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=J3E/Zz+XND3N/z+fG+AxafmUlUibKvT1KaqXrLDFx6Y=;
+ fh=+hrPjvPyLDpsRHaEa+5zsFEuYBbcRUymEP2yCEfM6Rc=;
+ b=jJVCDp6l91eTfjTM85iTIOVRMze3meN+FZVTr861DA5eQ5WFjzpNZQl3GlLNOhPM7K
+ 4o7hAuwtxeSo8FkXvqPjIiz2pugfYqxovB05DHiSEJvrjsgIalC4YMHTGGKwfCl2+UnI
+ 4GbhtEvlh8Ac4P/c8deSP3QeiGfK3Us1/XXzxZafR4g0r3v18kOIHr9Uc/1yDQA2OZvu
+ o9/pRV+sQyV0joZgc+mIgOd7S9BCFqFv4sK4nLWHFxv0r1ebrdemSINhMfmLAQZcfpOk
+ WfJAiReMTbWEhLmf/AybxLXlT5lKTWS/YQJHDZD/FKaRftn2ek2tVJabVr54ouzq6Pt6
+ nHWA==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1796399542; x=1797004342; darn=nongnu.org;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=J3E/Zz+XND3N/z+fG+AxafmUlUibKvT1KaqXrLDFx6Y=;
+ b=N23rXOh6ST8NiRXKsX1oIZpirEaEN5c4OPN0Q6H+85DpsofAxAJNkV6MKsPnEC4MrF
+ 2cL+bk4Cyk/WaMqCJGrC/JuLPZvWvaAFUfFJ24I7UcHIFX7Uc0UEZREY0ATGpSJYEuLJ
+ p40T4H91wBeovMCSYSi+WSw432yu1fk9/ZbS9DJwLW6kAmgu5XJFb4GhHuh9pGuw7nOi
+ 7mr8ZPOQLQh2DllgXiQ+F4NCYspdkBzbhOWV+QUzWamxrv59hxzBWTh0BSrBAGfXWjLW
+ aaRjYl2BHUUgK8gKF9QsRcQU3RMC3f/rX41hLRjjxWXJgq+TgNBjB/74cdHCMEhbgBVZ
+ isFQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796399542; x=1797004342;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=J3E/Zz+XND3N/z+fG+AxafmUlUibKvT1KaqXrLDFx6Y=;
+ b=L3E7tCq1j0gRssoHi+f2YT9nD6b0gPg/G+A+8znfdDDxgfQn9ZY/RvD0BaVutNp/Or
+ ITh6y/6b6oyA+n8WMJifYvWVtlqoeTCg70ZFKOHVhCgYQ0ZQWiauWZ3G61tiMMrolZTm
+ 4cHViQgt7skXG6DANya2lpEWouGn9huYeJmQc6jRoJ3OiNYzMupyXHCgyr+6+MXjqVbq
+ NkpKKak2uygBMwz9wIE2TKPAYxiGT+xDAenn06txPtC06my8kEFwZ62O3IkYsy1/izQ+
+ WEQKPOr/kBbNtD2ucWazE+I/ZX5WQu+C5XIj9XPTjhCQqTDtF/5VKU9k4K3Ml64ot4MZ
+ gQyg==
+X-Gm-Message-State: AB4q+uHe1++5wqLwQWeyMIUB1L8x2Y/5Aoi7koxbPnAtchcOekAu/1nt
+ s6ecAqII93z87uyllargIj2KqmNGzgzHF/YO1gEz/SBy2pRfZkl0XwXFRha2iMg7EYek1S+2rny
+ P8HHEKdEElEYnBuZUqCv1eSs/I3YoWXZ5wcC2AVzkbw==
+X-Gm-Gg: AZFdTZcCSqsSC00WUIs9dh3UuHAvoq9AdqRj2q1TdKN9a05ohlAL8Wno8z2DxH7B0yV
+ /2TX7fhFsrJbC+MvewwDtMk8wN/99DEJ+GJ2VWQKLFh4A+FplN02LPvmsCfYZTmP+VhWOVizDCk
+ S0O/SMZ2T4zfgBnkAhcEipHHCOMFBY1k4dvmIFY7FYow/Hmu1S03p4voSOkhgpLp7c5jjuYS4Tb
+ POdGS3YXVqDkg8jzMC8kaRdjC5jA7mOQVkYDjCCbfS5hGnfR46cLSDGAYKJImZlouwHuUF71HJb
+ e8/sypWUiUxYxslvvN4NcmxnbuVJshFiyu1dqKqneSbATKjmXsBxvrY+2aJuxhSdjnbFqzUWxIC
+ 67qfuubr4W671ElBXg/NCcFQbU9XBrIMZ+80WS5CBK/x7MaP1EQtcpqS9f6mW48SMw/vsNReiAZ
+ bXQiJVDdW8FUpnRsp+APNIPg==
+X-Received: by 2002:a05:690e:1905:b0:67c:3a93:638b with SMTP id
+ 956f58d0204a3-67f6a3bce26mr1079690d50.12.1796399542193; Fri, 04 Dec 2026
+ 07:52:22 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261204130510.855744-2-berrange@redhat.com>
-User-Agent: NeoMutt/20260616
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=eblake@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: 4
-X-Spam_score: 0.4
-X-Spam_bar: /
-X-Spam_report: (0.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.142,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+References: <20261204131946.2175006-1-peter.maydell@linaro.org>
+ <20261204131946.2175006-5-peter.maydell@linaro.org>
+ <caf4505f-e9fd-426e-bc2d-112b0bc4807b@redhat.com>
+In-Reply-To: <caf4505f-e9fd-426e-bc2d-112b0bc4807b@redhat.com>
+From: Peter Maydell <peter.maydell@linaro.org>
+Date: Fri, 4 Dec 2026 15:52:10 +0000
+X-Gm-Features: Aa3M54p34uoNw6qfTX5W_NiWo9G_WilYBBAb2Nc2zS7qptz0pQ7_r1bGhlfFR1g
+Message-ID: <CAFEAcA_JX4A3ZUhaAP9Sc6v-2KQZTLDrEC+u-i97x3duwUtY6g@mail.gmail.com>
+Subject: Re: [PATCH 4/6] util/qemu_timer: Add timer_new_ns_guarded()
+To: Thomas Huth <thuth@redhat.com>
+Cc: qemu-devel@nongnu.org, Jason Wang <jasowangio@gmail.com>, 
+ Stefan Hajnoczi <stefanha@redhat.com>, Fam Zheng <fam@euphon.net>, 
+ Manos Pitsidianakis <manos.pitsidianakis@linaro.org>, 
+ =?UTF-8?B?TWFyYy1BbmRyw6kgTHVyZWF1?= <marcandre.lureau@redhat.com>, 
+ Samuel Thibault <samuel.thibault@ens-lyon.org>,
+ Paolo Bonzini <pbonzini@redhat.com>, qemu-rust@nongnu.org
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=2607:f8b0:4864:20::b130;
+ envelope-from=peter.maydell@linaro.org; helo=mail-yx1-xb130.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -85,49 +118,89 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 04, 2026 at 01:05:07PM +0000, Daniel P. Berrangé wrote:
-> If we have corked data pending on the TLS channel, when uncorking
-> if we don't make progress sending any data, the code currently
-> busy-waits as it mistakenly expects QCRYPTO_TLS_SESSION_ERR_BLOCK.
-> 
-> This return value is never set by the uncork method, as that will
-> always return the amount of outstanding data. IOW, to detect this
-> situation we need to look for the amount of corked data being
-> unchanged.
-> 
-> The busy-waiting would allow a lesser privileged, but none the less
-> authenticated & authorized, network client to create a denial of
-> service attack on the whole VM which can be owned by a user with
-> high privileges.
-> 
-> Fixes: https://gitlab.com/qemu-project/qemu/-/work_items/5027
-> Fixes: CVE-2026-141376
-> Fixes: 99a8b5a0 ("io: cork TLW writes to avoid small TLS records", v11.2.0-rc0)
+On Fri, 4 Dec 2026 at 15:26, Thomas Huth <thuth@redhat.com> wrote:
+>
+> Am 04.12.26 um 14:19 schrieb Peter Maydell:
+> > Add a timer_new_ns_guarded() function which is the same as
+> > timer_new_ns() but takes a MemReentrancyGuard.
+> >
+> > There are a lot of different sub-flavours of timer_new() and
+> > timer_init() wrappers which could have _guarded() versions added;
+> > rather than adding half a dozen functions which have no callers,
+> > start with just the one we want for the two devices we plan to make
+> > use it.
+>
+> "... to make use *of* it" ? (I'm not a native speaker, though, so I might be
+> wrong)
 
-(oops - I typo'd s/TLS/TLW/ when feeding a line to Dan, who then
-pasted it in as I typed)
+This is correct, though on reread perhaps a bit confusing.
+It's "we plan to make the two devices use it" but rearranged
+so that "the two devices" is the head of a noun phrase
+and the rest is its subordinate defining clause.
 
-cc: qemu-stable
+Maybe better just to simplify to
 
-since the original commit has already been included by backport in
-stable releases
+"start with just the one we need right now".
 
-> Reviewed-by: Eric Blake <eblake@redhat.com>
-> Reviewed-by: Marc-André Lureau <marcandre.lureau@redhat.com>
-> Signed-off-by: Daniel P. Berrangé <berrange@redhat.com>
-> ---
+> > Cc: qemu-stable@nongnu.org
+> > Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
+> > ---
+> >   include/qemu/timer.h | 27 +++++++++++++++++++++++++++
+> >   1 file changed, 27 insertions(+)
+> >
+> > diff --git a/include/qemu/timer.h b/include/qemu/timer.h
+> > index 1287682de61..85504e2bc53 100644
+> > --- a/include/qemu/timer.h
+> > +++ b/include/qemu/timer.h
+> > @@ -562,6 +562,33 @@ static inline QEMUTimer *timer_new_ns(QEMUClockType type, QEMUTimerCB *cb,
+> >       return timer_new(type, SCALE_NS, cb, opaque);
+> >   }
+> >
+> > +/**
+> > + * timer_new_ns_guarded:
+> > + * @type: the clock type to associate with the timer
+> > + * @cb: the callback to call when the timer expires
+> > + * @opaque: the opaque pointer to pass to the callback
+> > + * @reentrancy_guard: A guard set when entering @cb to prevent
+>
+> Should be only "guard" instead of "reentrancy_guard" to match the parameter
+> list below.
+>
+> > + *    device-rentrancy issues
+>
+> Missing "e" again in "rentrancy".
 
--- 
-Eric Blake, Principal Software Engineer
-Red Hat, Inc.
-Virtualization:  qemu.org | libguestfs.org
+Wow, I apparently really love this typo :-)
 
+> > + * Create a new timer with nanosecond scale on the default timer list
+> > + * associated with the clock, and a reentrancy guard.
+> > + * See timer_new_full for details.
+> > + *
+> > + * The timer returned must be freed using timer_free().
+> > + *
+> > + * The guard is optional, but if you aren't specifying it then
+> > + * you can just use timer_new_ns() instead.
+> > + *
+> > + * Returns: a pointer to the newly created timer
+> > + */
+> > +static inline QEMUTimer *timer_new_ns_guarded(QEMUClockType type,
+> > +                                              QEMUTimerCB *cb,
+> > +                                              void *opaque,
+> > +                                              MemReentrancyGuard *guard)
+> > +{
+> > +    return timer_new_full(NULL, type, SCALE_NS, 0, cb, opaque, guard);
+> > +}
+> With the doc comment fixed:
+>
+> Reviewed-by: Thomas Huth <thuth@redhat.com>
+
+thanks
+-- PMM
 
