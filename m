@@ -1,123 +1,62 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BE71606A322
-	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 09:30:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29E36606A322
+	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 09:32:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kaod.org header.i=@kaod.org header.a=rsa-sha256 header.s=ovhmo393970-selector1 header.b=L36qBUZq
+	dkim=pass (1024-bit key, unprotected) header.d=pond.sub.org header.i=@pond.sub.org header.a=rsa-sha256 header.s=mail header.b=jZfnqxeD
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZPcL-0003VS-KI; Fri, 04 Dec 2026 04:30:13 -0500
+	id 1xZPeO-0004Lq-2x; Fri, 04 Dec 2026 04:32:22 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@kaod.org>)
- id 1xZPcG-0003Ui-T7; Fri, 04 Dec 2026 04:30:09 -0500
-Received: from smtpout1.mo2.mail-out.ovh.net ([79.137.123.219])
+ (Exim 4.90_1) (envelope-from <armbru@pond.sub.org>)
+ id 1xZPdr-0004II-Jg
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 04:31:49 -0500
+Received: from oxygen.pond.sub.org ([2a01:4f8:13b:3ad0:1::3])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@kaod.org>)
- id 1xZPcE-0004sP-VK; Fri, 04 Dec 2026 04:30:08 -0500
-Received: from director6.derp.mail-out.ovh.net
- (director6.derp.mail-out.ovh.net [79.137.60.226])
- by mo2.mail-out.ovh.net (Postfix) with ESMTPS id 4jgmRt1vgmz4227;
- Fri,  4 Dec 2026 09:30:01 +0000 (UTC)
-Received: from director6.derp.mail-out.ovh.net
- (director6.derp.mail-out.ovh.net. [127.0.0.1])
- by director6.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
- for <jamin_lin@aspeedtech.com>; Fri,  4 Dec 2026 09:30:01 +0000 (UTC)
-Received: from mta10.priv.ovhmail-u2.ea.mail.ovh.net (unknown [10.110.113.247])
- by director6.derp.mail-out.ovh.net (Postfix) with ESMTPS id 4jgmRs0RTnz45x7;
- Fri,  4 Dec 2026 09:30:01 +0000 (UTC)
-Received: from kaod.org (unknown [10.1.6.6])
- (Authenticated sender: clg@kaod.org)
- by mta10.priv.ovhmail-u2.ea.mail.ovh.net (Postfix) with ESMTPSA id
- 816E21922BB7; Fri,  4 Dec 2026 09:30:00 +0000 (UTC)
-Authentication-Results: garm.ovh; auth=pass
- (GARM-95G0013a4f3a1d-0d1c-4d94-9ce5-62ec936e922b,
- B28C945B33D13C9AABB67E0E1C477D3EE4429F37) smtp.auth=clg@kaod.org
-X-OVh-ClientIp: 82.64.250.170
-Message-ID: <d3847ff1-6a13-4067-9e2f-7628da06097f@kaod.org>
-Date: Fri, 4 Dec 2026 10:29:59 +0100
+ (Exim 4.90_1) (envelope-from <armbru@pond.sub.org>)
+ id 1xZPdn-00006J-Nj
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 04:31:47 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=pond.sub.org; s=mail;
+ t=1796376685; bh=IuQYZwa1DFlLqL630hzqViQV1PqbWciuMXg/z2ujnoo=;
+ h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+ b=jZfnqxeDnpT7LfpMKUG6zz4aBuR5qY+IE8qS6Uv1g4+7hw991sLZX66YNpXeQ8eRp
+ uXMIebGyD4gUQ5FwcPtn23tiPwEzUQg6/UhXL7Dv2n28z6wUZJAjkjL1YI9Hcu492c
+ FdGMnG/pgSZxBLcYpmYUe4uE3OLZNz4YF2//y08Q=
+Received: from blackfin.pond.sub.org (p4fd045cf.dip0.t-ipconnect.de
+ [79.208.69.207])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (Client did not present a certificate)
+ by oxygen.pond.sub.org (Postfix) with ESMTPSA id DA2FA211EC
+ for <qemu-devel@nongnu.org>; Fri, 04 Dec 2026 10:31:25 +0100 (CET)
+Received: by blackfin.pond.sub.org (Postfix, from userid 1000)
+ id 8E32221E6A04; Fri, 04 Dec 2026 10:31:37 +0100 (CET)
+From: Markus Armbruster <armbru@pond.sub.org>
+To: Eric Blake <eblake@redhat.com>
+Cc: qemu-devel@nongnu.org,  Kevin Wolf <kwolf@redhat.com>,  Hanna Czenczek
+ <hreitz@redhat.com>
+Subject: Re: How to replace deprecated nbd-server-add by block-export-add
+In-Reply-To: <axGc9JNQ27ey9Ddq@redhat.com> (Eric Blake's message of "Thu, 3
+ Dec 2026 11:06:44 -0600")
+References: <87ik1ably8.fsf@pond.sub.org> <axGc9JNQ27ey9Ddq@redhat.com>
+Date: Fri, 04 Dec 2026 10:31:37 +0100
+Message-ID: <87ik198k92.fsf@pond.sub.org>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 2/3] hw/usb/hcd-ehci-pci: Use DEFINE_TYPES
-To: Jamin Lin <jamin_lin@aspeedtech.com>,
- Peter Maydell <peter.maydell@linaro.org>,
- Kane Chen <kane_chen@aspeedtech.com>,
- "open list:ASPEED BMCs" <qemu-arm@nongnu.org>,
- "open list:All patches CC here" <qemu-devel@nongnu.org>
-Cc: Troy Lee <troy_lee@aspeedtech.com>
-References: <20261125031225.3810653-1-jamin_lin@aspeedtech.com>
- <20261125031225.3810653-3-jamin_lin@aspeedtech.com>
-From: =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@kaod.org>
-Content-Language: en-US, fr
-Autocrypt: addr=clg@kaod.org; keydata=
- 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
-In-Reply-To: <20261125031225.3810653-3-jamin_lin@aspeedtech.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-x-ovh-tracer-id: 9806869665589210123
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTEZ5WsEP9UA+Jo7HvLZt0HgrquPtTM0f1t8BBXwr6rnedH7f1cO46SFHEk0EWHUql3wiAraAzxJt7XjmevKFanM9ot2nlg67pKwBZjKTfy2frAJTSwDsDOEwpTUTReDz4uAXbmZdg9ZrDqByubyS9I2BXSk5Eho5YY+aQBOThngd65kDpFbX7WkFKGHJ4Ax5Z+LZG/1UOK23PcYB1eGiMQbIc2zjF1KJ4pRhRMbI0w9bLfrKOUp1g8FZAQ6M2LLLnWvgkaKHjPN7Wd5usqo/TZE7GWdKsu8+AbH5/Z1ShvWkKFLcJCZeEJHhKhoBWQp3I3Iiq5F0J/SBNILNOaU12/9YqKS2tepmG5H8AKZI95nsYVuEAkKAtsD/iCjp+q1izT9hMBKKvlWyfPjXZR2Hu0vEuSa7lvFP/UzBOEwwvczIN3CRHjttbToLLbR2mvXeVe0vUitt3DgLlbnecwYmOuI+h6cIT09ciFNdHezUZ9ZCPbF4Vu+PAgxKjKUoemf6NWzSSo7Rdn3kuvgHhDQknQJAHUhAzczqnz3fTU6wHAZhhdTg5pTi2EAfONQR2EvU7EwPlkLPV07HFfVfacbvnlc638P8BNX65Ik0IA368TU2uF09faMuB8XRKZaiGCKQiS0DLJfOVXGa6n59piJLq3hvXnVtbx0+GImXiU7ZcmhxQ
-DKIM-Signature: a=rsa-sha256; bh=uhB/4qDXK5+WNKknupZYZYuxHGPiewVogkgBMydHkRI=; 
- c=relaxed/relaxed; d=kaod.org; h=From; s=ovhmo393970-selector1;
- t=1796376603; v=1;
- b=L36qBUZq+hLhCBphDfFm3Y8qFiWU3pfte0Eo0m3tpOOykZ+TXm/O2WJHqkQ/IdSgzAX1YsH+
- HljXpYxrpZ8K32cJ2T9ALwqR+Qu4hUPR9fZIBbPzRSK6bJjN65qu7V8/WUGnVW3yHbrw8WTnSQl
- KpJOoDhVJ7oTp6aSWaT3jPtE8v+0R2wboBTXPbyzR1j2wHamXR+s1mXcPpTB/rDtZtPHC+KDZyO
- 1Da+nPNP0IueBlAHE6rV3PgSYwiOQJVJ47/o55RJtfuxmiqf1IVZI345Bj3+3k4d0UyxJHiHTlz
- o4eIDqvxqZrD6PxrcHCQfja8BnZhj0rsd3z/JaYp75kSQ==
-Received-SPF: pass client-ip=79.137.123.219; envelope-from=clg@kaod.org;
- helo=smtpout1.mo2.mail-out.ovh.net
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2a01:4f8:13b:3ad0:1::3;
+ envelope-from=armbru@pond.sub.org; helo=oxygen.pond.sub.org
+X-Spam_score_int: -19
+X-Spam_score: -2.0
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -129,156 +68,141 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/25/26 04:12, Jamin Lin wrote:
-> Register the EHCI PCI types with one TypeInfo array and DEFINE_TYPES().
-> This is the current QEMU style for registering types.
-> 
-> No functional change.
-> 
-> Signed-off-by: Jamin Lin <jamin_lin@aspeedtech.com>
-> ---
->   hw/usb/hcd-ehci-pci.c | 99 ++++++++++++++++++++++---------------------
->   1 file changed, 50 insertions(+), 49 deletions(-)
-> 
-> diff --git a/hw/usb/hcd-ehci-pci.c b/hw/usb/hcd-ehci-pci.c
-> index fd35d25340..c35529eece 100644
-> --- a/hw/usb/hcd-ehci-pci.c
-> +++ b/hw/usb/hcd-ehci-pci.c
-> @@ -23,7 +23,6 @@
->   #include "qemu/range.h"
->   
->   typedef struct EHCIPCIInfo {
-> -    const char *name;
->       uint16_t vendor_id;
->       uint16_t device_id;
->       uint8_t  revision;
-> @@ -164,20 +163,6 @@ static void ehci_class_init(ObjectClass *klass, const void *data)
->       device_class_set_legacy_reset(dc, usb_ehci_pci_reset);
->   }
->   
-> -static const TypeInfo ehci_pci_type_info = {
-> -    .name = TYPE_PCI_EHCI,
-> -    .parent = TYPE_PCI_DEVICE,
-> -    .instance_size = sizeof(EHCIPCIState),
-> -    .instance_init = usb_ehci_pci_init,
-> -    .instance_finalize = usb_ehci_pci_finalize,
-> -    .abstract = true,
-> -    .class_init = ehci_class_init,
-> -    .interfaces = (const InterfaceInfo[]) {
-> -        { INTERFACE_CONVENTIONAL_PCI_DEVICE },
-> -        { },
-> -    },
-> -};
-> -
->   static void ehci_data_class_init(ObjectClass *klass, const void *data)
->   {
->       PCIDeviceClass *k = PCI_DEVICE_CLASS(klass);
-> @@ -193,42 +178,58 @@ static void ehci_data_class_init(ObjectClass *klass, const void *data)
->       }
->   }
->   
-> -static struct EHCIPCIInfo ehci_pci_info[] = {
-> -    {
-> -        .name      = "usb-ehci",
-> -        .vendor_id = PCI_VENDOR_ID_INTEL,
-> -        .device_id = PCI_DEVICE_ID_INTEL_82801D, /* ich4 */
-> -        .revision  = 0x10,
-> -    },{
-> -        .name      = "ich9-usb-ehci1", /* 00:1d.7 */
-> -        .vendor_id = PCI_VENDOR_ID_INTEL,
-> -        .device_id = PCI_DEVICE_ID_INTEL_82801I_EHCI1,
-> -        .revision  = 0x03,
-> -        .companion = true,
-> -    },{
-> -        .name      = "ich9-usb-ehci2", /* 00:1a.7 */
-> -        .vendor_id = PCI_VENDOR_ID_INTEL,
-> -        .device_id = PCI_DEVICE_ID_INTEL_82801I_EHCI2,
-> -        .revision  = 0x03,
-> -        .companion = true,
-> -    }
-> +static const EHCIPCIInfo usb_ehci_info = {
-> +    .vendor_id = PCI_VENDOR_ID_INTEL,
-> +    .device_id = PCI_DEVICE_ID_INTEL_82801D, /* ich4 */
-> +    .revision  = 0x10,
->   };
->   
-> -static void ehci_pci_register_types(void)
-> -{
-> -    TypeInfo ehci_type_info = {
-> -        .parent        = TYPE_PCI_EHCI,
-> -        .class_init    = ehci_data_class_init,
-> -    };
-> -    int i;
-> +static const EHCIPCIInfo ich9_usb_ehci1_info = {
-> +    .vendor_id = PCI_VENDOR_ID_INTEL,
-> +    .device_id = PCI_DEVICE_ID_INTEL_82801I_EHCI1,
-> +    .revision  = 0x03,
-> +    .companion = true,
-> +};
->   
-> -    type_register_static(&ehci_pci_type_info);
-> +static const EHCIPCIInfo ich9_usb_ehci2_info = {
-> +    .vendor_id = PCI_VENDOR_ID_INTEL,
-> +    .device_id = PCI_DEVICE_ID_INTEL_82801I_EHCI2,
-> +    .revision  = 0x03,
-> +    .companion = true,
-> +};
->   
-> -    for (i = 0; i < ARRAY_SIZE(ehci_pci_info); i++) {
-> -        ehci_type_info.name = ehci_pci_info[i].name;
-> -        ehci_type_info.class_data = ehci_pci_info + i;
-> -        type_register_static(&ehci_type_info);
-> -    }
-> -}
-> +static const TypeInfo ehci_pci_types[] = {
-> +    {
-> +        .name          = TYPE_PCI_EHCI,
-> +        .parent        = TYPE_PCI_DEVICE,
-> +        .instance_size = sizeof(EHCIPCIState),
-> +        .instance_init = usb_ehci_pci_init,
-> +        .instance_finalize = usb_ehci_pci_finalize,
-> +        .abstract      = true,
-> +        .class_init    = ehci_class_init,
-> +        .interfaces    = (const InterfaceInfo[]) {
-> +            { INTERFACE_CONVENTIONAL_PCI_DEVICE },
-> +            { },
-> +        },
-> +    },
-> +    {
-> +        .name          = "usb-ehci",
-> +        .parent        = TYPE_PCI_EHCI,
-> +        .class_init    = ehci_data_class_init,
-> +        .class_data    = &usb_ehci_info,
-> +    },
-> +    {
-> +        .name          = "ich9-usb-ehci1", /* 00:1d.7 */
-> +        .parent        = TYPE_PCI_EHCI,
-> +        .class_init    = ehci_data_class_init,
-> +        .class_data    = &ich9_usb_ehci1_info,
-> +    },
-> +    {
-> +        .name          = "ich9-usb-ehci2", /* 00:1a.7 */
-> +        .parent        = TYPE_PCI_EHCI,
-> +        .class_init    = ehci_data_class_init,
-> +        .class_data    = &ich9_usb_ehci2_info,
-> +    },
-> +};
->   
-> -type_init(ehci_pci_register_types)
-> +DEFINE_TYPES(ehci_pci_types)
+Eric Blake <eblake@redhat.com> writes:
 
-Reviewed-by: Cédric Le Goater <clg@kaod.org>
+> On Thu, Dec 03, 2026 at 01:14:23PM +0100, Markus Armbruster wrote:
+>> It's been years since commit 443127e81b9b (nbd: Deprecate
+>> nbd-server-add/remove) went into v5.2.0.  I tried to remove it, but
+>> there are speedbumps:
+>>=20
+>> (1) The HMP commands still wrap around the deprecated QMP commands
+>>     instead of their replacements or the internal interface.
+>>=20
+>> (2) There are several occurences in docs/.
+>>=20
+>> (3) There are quite a few occurences in tests/qemu-iotests/.
+>
+> Instances in qemu-iotests are internal, so we should be able to update
+> them without holding up any deprecation action. More telling is
+> whether the out-of-date places in the iotests have been copied and
+> pasted into clients outside of QEMU, where our internal use of old
+> practices is prolonging their external use.
 
-Thanks,
+I started looking into this with a "time to finish the job, should be
+easy, just collect the garbage" attitude.  I've since come to to realize
+the deprecation was flawed: we left internal uses alone, and because of
+that didn't realize that converting from the deprecated interface to its
+proposed replacement is unreasonably hard.  I now think the job that
+needs finishing is the deprecation, and that we probably should restart
+the grace period once that's done.
 
-C.
+[...]
+>> * "node name of @device" is the spicy one:
+>>=20
+>>   - If @device is a node name, I need to pass that.  Not a problem.
+>>=20
+>>   - If @device is a device name, I need to figure out its node name, and
+>>     pass that.
+>>=20
+>>     =C2=B7 If the thing was created with a user-specified node name, I n=
+eed
+>>       to find the command that created it in the test / the doc example.
+>>       Not a problem.
+>>=20
+>>     =C2=B7 Else, the node name is something QEMU made up on the spot, su=
+ch as
+>>       "#block158".  Problem: I can't predict that name.
+>>=20
+>>       Is block-export-add missing a way to specify a device name?
+>
+> Is it possible to see if a given string is a node name, and if not,
+> automatically check if it is a device name?
 
+We do that, but the other way round.
+
+We look up nodes by node name with bdrv_find_node(), and block backends
+by name with blk_by_name().  There's also bdrv_lookup_bs(), which looks
+up nodes by block backend or node name.  It takes two arguments, block
+backend name @device and node name @node_name.  If @device isn't null
+and blk_by_name(device) succeeds, it returns its node.  Else if
+@node_name isn't null and bdrv_find_node(nodename) succeeds, it returns
+that.
+
+This enables several kinds of interfaces:
+
+* Accept both a device and a node name.  This is problematic.  What if
+  you give both, and they resolve to different nodes?  The device name
+  would take precedence.  Can't find examples in the schema, but see the
+  next item.
+
+* Accept either a device or a node name, but not both.  Example:
+  block_resize, blockdev-snapshot-sync.  As far as I can tell, these do
+  not enforce "not both".  Instead, the device name takes precedence.
+  So this is actually the previous item's problematic interface.
+
+* Accept a single name with overloaded meaning, i.e. device or else node
+  name.  The parameter is commonly called @node-name, which could
+  perhaps be confusing.  Example: drive-backup, blockdev-backup,
+  change-backing-file, block-commit, drive-mirror, blockdev-mirror,
+  block-stream, blockdev-snapshot-internal-sync,
+  blockdev-snapshot-delete-internal-sync, nbd-server-add.
+
+* Accept only node name.  Example: blockdev-del, blockdev-set-active,
+  block-set-write-threshold, blockdev-insert-medium, block-export-add.
+
+* Accept only device name.  Can't find examples offhand.
+
+Having three kinds is unfortunate.  But it is what it is.
+
+Changing block-export-add from "accept only node name" to "single name
+with overloaded meaning" would would take care of the spicy part of
+nbd-server-add to block-export-add conversion.
+
+But is this the interface we want for block-export-add?
+
+> You're right that node names are not always predictable, although
+> we've been encouraging people to use node names rather than rely on
+> generated ones.  The generated node names cannot match device names,
+> but I recall that was intentional - the leading # is not valid in a
+> device name, so we gave ourselves a namespace such that any device
+> without a node name is guaranteed that it picks a node name that does
+> not collide; although the choice of names is non-deterministic to
+> avoid reliance on that algorithm.
+>
+>>=20
+>>       Or is exporting something without a node-name deprecated without
+>>       replacement?
+>
+> The libvirt folks would need to double check that they have been
+> naming every node, and thus not relying on generated node names. I
+> think another way to word your question is "Have we reached the point
+> where use of generated node names is no longer supported", at which
+> point we can get rid of ALL support for #block158 naming in the code
+> base (a larger cleanup than just nbd-server-add changing to
+> block-export-add).
+
+I do not think we have reached this point.  -hda, -cdrom, -drive, and so
+forth still create nodes with generated node names.
+
+> I think we've documented our intentions long enough, that I would be
+> in favor of eliminating support for generated node names. Whether we
+> can do it right away, or still need a couple more releases (but this
+> time with actual warning messages being output any time a name is
+> generated) may depend on what else we can dig up in the way of users
+> that did not create devices with explicit node names.
+
+I don't think we can eliminate now.  Even deprecation would take
+additional work.  We'd first have to make -hda and the like create node
+names, not just device names.  And either do the same for -drive, or
+find a way to deprecate it.
+
+If deprecating -drive was easy, we would've done it years ago, I
+believe.
 
