@@ -1,79 +1,78 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52705606A32C
-	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 19:32:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08951606A322
+	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 19:52:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HWTz5do6
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UL4RHXsV
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZZ0i-0003GC-Vs; Fri, 04 Dec 2026 14:32:01 -0500
+	id 1xZZJt-0006lQ-NH; Fri, 04 Dec 2026 14:51:49 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xZZ0e-0003EB-34
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 14:31:57 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xZZJp-0006kv-Rm
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 14:51:46 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xZZ0c-0004o7-Eq
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 14:31:55 -0500
+ (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xZZJn-0006kT-Us
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 14:51:45 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796412714;
+ s=mimecast20190719; t=1796413903;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=cER9Og7OLwsRv4+QzL41USseFAcvizznFhA9SLsso0c=;
- b=HWTz5do6W0jTWG4aufkTPb+N6aHu1pp+CWVRHJFJCqFcIqcQy/G7ZE8vLVb3w68tlltuTJ
- 3cCMd5Fc3Cr15ZdGx5H+mo0DLeB0XUdtV95uK8TuuugJ3dxKBIa01QyMJ9TjYTX3d30koD
- ZDKS0EXbRRwHkL1xLdEi+259LkYdUSY=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ bh=HFdiVFP3OP2L64G2FWoeV1nRMs31adQSyF0e1Hld+Y0=;
+ b=UL4RHXsV8EBNsAIYh4GTPspJEJqkJvYIIlT5pSBDVuIUpxh4gNSJOYQcYGiMRdWA3vNdfT
+ zWrKmj0HeRB692kV8KF3j8rrDqCuDTI662wygPD29+TCKyE5PhZ3YPW3Wopx+M/KocW+K5
+ QmxXH+1nZ4DutV0/scbuTN8J0+tNCkc=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-552-oqGuFLcLPN-HEUaO7wJ3HA-1; Fri,
- 4 Dec 2026 19:31:49 +0000
-X-MC-Unique: oqGuFLcLPN-HEUaO7wJ3HA-1
-X-Mimecast-MFC-AGG-ID: oqGuFLcLPN-HEUaO7wJ3HA_1796412708
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-589-v1ERc01PNKKqnZntbse2lw-1; Fri,
+ 4 Dec 2026 19:51:38 +0000
+X-MC-Unique: v1ERc01PNKKqnZntbse2lw-1
+X-Mimecast-MFC-AGG-ID: v1ERc01PNKKqnZntbse2lw_1796413897
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 0F0FA18B95D7; Fri,  4 Dec 2026 19:31:48 +0000 (UTC)
+ by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id BC7AD18F6541; Fri,  4 Dec 2026 19:51:36 +0000 (UTC)
 Received: from redhat.com (headnet04.pony-001.prod.iad2.dc.redhat.com
  [10.2.32.116])
- by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 8A56518019ED; Fri,  4 Dec 2026 19:31:45 +0000 (UTC)
-Date: Fri, 4 Dec 2026 13:31:43 -0600
+ by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 8D0E6180A7C6; Fri,  4 Dec 2026 19:51:35 +0000 (UTC)
+Date: Fri, 4 Dec 2026 13:51:33 -0600
 From: Eric Blake <eblake@redhat.com>
 To: Daniel =?utf-8?B?UC4gQmVycmFuZ8Op?= <berrange@redhat.com>
-Cc: qemu-devel@nongnu.org, Paolo Bonzini <pbonzini@redhat.com>, 
- Kevin Wolf <kwolf@redhat.com>,
- =?utf-8?Q?Marc-Andr=C3=A9?= Lureau <marcandre.lureau@redhat.com>, 
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- Hanna Reitz <hreitz@redhat.com>, qemu-block@nongnu.org
-Subject: Re: [PATCH v3] iotests: better heuristics to find I/O tests
- build/source dirs
-Message-ID: <axMU7xRkEP2tUJnn@redhat.com>
-References: <20261204141336.911814-1-berrange@redhat.com>
+Cc: qemu-devel@nongnu.org, 
+ Philippe =?utf-8?Q?Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
+Subject: Re: [PATCH v2 1/4] crypto: set default initializer hmac/hash arrays
+ to -1
+Message-ID: <axMZbTl9b5StqbYH@redhat.com>
+References: <20261102122343.3348956-1-berrange@redhat.com>
+ <20261102122343.3348956-2-berrange@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261204141336.911814-1-berrange@redhat.com>
+In-Reply-To: <20261102122343.3348956-2-berrange@redhat.com>
 User-Agent: NeoMutt/20260616
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=eblake@redhat.com;
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=eblake@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -28
-X-Spam_score: -2.9
-X-Spam_bar: --
-X-Spam_report: (-2.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.142,
+X-Spam_score_int: 4
+X-Spam_score: 0.4
+X-Spam_bar: /
+X-Spam_report: (0.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.142,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -85,30 +84,45 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-12.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-22.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 04, 2026 at 02:13:36PM +0000, Daniel P. Berrangé wrote:
-> Currently the I/O tests cannot be run if executing directly
-> from the source directory, even when wrapped by the 'run'
-> script, due to inadequate heuristics to guess the directories.
+On Mon, Nov 02, 2026 at 12:23:40PM +0000, Daniel P. Berrangé wrote:
+> The default static array initializer of 0 is not suitable for
+> the glib hash/hmac backends, as G_CHECKSUM_MD5 has a value of
+> 0. Instead elements must be initialized to -1, but remembering
+> todo that as new algorithms are defined is errorprone. The
+> SM3 algorithm initializer is missing, leading to it being
+> mapped to MD5. This could potentially be a security flaw through
+> use of the wrong (much weaker) hashing algorithm, if a further
+> bug elsewhere didn't mask the issue.
 > 
-> If using the 'run' script, meson can tell us exactly where the
-> top level build and source directories are, so we don't need
-> to guess. Just read MESON_BUILD_ROOT and MESON_SOURCE_ROOT
-> env variables if present.
+> Set a default array initializer so unlisted algorithms are
+> always set to -1 instead of 0.
 > 
-> If not using the 'run' script, we can do a bit better at
-> guessing the path from the 'check' filename. Always resolve
-> from sys.argv[0], even when it is not a symlink, instead of
-> falling back to 'cwd()' which doesn't work since we stopped
-> having in-tree builds. If invoked directly from the source
-> tree, guess that the build root is the default 'build' name
-> which often works.
+> Fixes: https://gitlab.com/qemu-project/qemu/-/work_items/4786
+> Signed-off-by: Daniel P. Berrangé <berrange@redhat.com>
+> ---
+>  crypto/hash-glib.c | 3 +--
+>  crypto/hmac-glib.c | 4 +---
+>  2 files changed, 2 insertions(+), 5 deletions(-)
+> 
+> diff --git a/crypto/hash-glib.c b/crypto/hash-glib.c
+> index 809cef98aee..d915430f459 100644
+> --- a/crypto/hash-glib.c
+> +++ b/crypto/hash-glib.c
+> @@ -26,13 +26,12 @@
+>  
+>  
+>  static int qcrypto_hash_alg_map[QCRYPTO_HASH_ALGO__MAX] = {
+> +    [0 ... QCRYPTO_HASH_ALGO__MAX - 1] = -1,
+
+Thank goodness gcc and clang make this so much easier than C23 ;)
 
 Reviewed-by: Eric Blake <eblake@redhat.com>
 
