@@ -1,148 +1,131 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D78E606A6A6
-	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 11:28:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A724606A32D
+	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 11:34:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Sv6FMnRM;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Eax7gcb4
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cgouMpvO;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=LfaT5M/3
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZRS3-0006wA-2t; Fri, 04 Dec 2026 06:27:43 -0500
+	id 1xZRYU-00085O-SC; Fri, 04 Dec 2026 06:34:22 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xZRS0-0006vj-V1
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 06:27:40 -0500
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+ (Exim 4.90_1) (envelope-from <mlureau@redhat.com>)
+ id 1xZRYT-000856-Tf
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 06:34:21 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xZRRz-0005tD-7z
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 06:27:40 -0500
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B4BIjZN241944
- for <qemu-devel@nongnu.org>; Fri, 4 Dec 2026 11:27:37 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- 8y+AKa1EQpjcEAOIF8940nFmm8i8azJ/ajtlX4jWHG0=; b=Sv6FMnRMo2s7hetF
- B3tR10Y6Qq8NIlbtis6hDJ5p3l+BZCAl49NTjmHog7UW4hcNzLOXOefkoNuTrxz0
- 3Dk5zYBQGb+WU4W4gV3o4a4NSWPtVGK4PnuXKitBRcT/d1XLWK7tZBEzH7ELAe+a
- o93eLF7UBglYzqJRVPSniHSvGTLEOmdGkpRf9AHLs49TMcZH+0jrUJpMN7clztsA
- N0FlbSUOk6CaWlnMn+rOsVRdBbkwBeqYB9HFq7sW4DGROcjWhyudT0SCqASNgM0G
- dNm8SJvc+5Sufjla7iHt0RWdY9uhBbOX6EkhloZ/9+mObtY6u+pJILHPFXzC2a7Y
- 65Ir7w==
-Received: from mail-vs1-f70.google.com (mail-vs1-f70.google.com
- [209.85.217.70])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq7w93vs-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Fri, 04 Dec 2026 11:27:36 +0000 (GMT)
-Received: by mail-vs1-f70.google.com with SMTP id
- ada2fe7eead31-7cc01d48a1bso1483882137.1
- for <qemu-devel@nongnu.org>; Fri, 04 Dec 2026 03:27:36 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <mlureau@redhat.com>)
+ id 1xZRYR-0002D6-Q9
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 06:34:21 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1796384057;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=zPWHf2zSxwWrv6nGcMPpGT2y+dX23Rw209wfUwJpuao=;
+ b=cgouMpvOjiLS+KC2GaqFm1muV3TImqmHg7VqQL6ZDYGFTKZd8DbxOih49Ie1ZV4V2gyO1X
+ vGYyfF0Y+Il2eqJWnjsLjhADQShb3CSYeMnECeqdT+UrQ8w5H+/RHC716tpkb7ry6Mq80O
+ RW39yBxpP9EIAmPRCQs4U7ycvUw73b4=
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com
+ [209.85.214.197]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-597-rhEMmXrBMb6h7RDwp0dhbA-1; Fri, 4 Dec 2026 11:34:15 +0000
+X-MC-Unique: rhEMmXrBMb6h7RDwp0dhbA-1
+X-Mimecast-MFC-AGG-ID: rhEMmXrBMb6h7RDwp0dhbA_1796384054
+Received: by mail-pl1-f197.google.com with SMTP id
+ d9443c01a7336-2f05c68629cso8248255ad.1
+ for <qemu-devel@nongnu.org>; Fri, 04 Dec 2026 03:34:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796384054; cv=none;
+ d=google.com; s=arc-20260327;
+ b=ERJt+uRcYVzV+ISBhyCitCp1HbI61PBdD4HgyqHoMhYRTlZHKcOlahhf8kG6zDZ61O
+ KplDuiULHKc65WuTaHG+wEFa/KoxgDoIckN4Gz0FJ+bObjzzBNWmBPDF25G+mR8Y9hSo
+ SW7hzEAYbKxokDl50aeRaq3iqfgNqyjXNSZqGYuxzj0Plkmae2QeqLJ5VHuDBweB4VTd
+ lnIGnqQvpoSx+8azBeGW3AEXf0mduoARNoMi/qQ+b1vriIbxHRhP9aasYFY8pslLjrQz
+ 5Dcy1izkyNj8TkhH2At1R0gjmuqUllMKfhWXmuLHZGlVGyKa6weIHQB3OIyw/5nynRHX
+ 9W1A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=zPWHf2zSxwWrv6nGcMPpGT2y+dX23Rw209wfUwJpuao=;
+ fh=kxBOQf79OU60jTnEw9uPJh7lgS2EAGYlIhJuzGdC/io=;
+ b=K7zcc+sr2F9ZZ9AMLOjorUD8UpStSs2HI8ufWL711cCGBVkUlXY98tdYSCOWHAwHeb
+ FamHaWNytWAdr6r4E6LgXPUTI9KkK80lfB+fkeujstYOBcXfRd+DKOvtAgAcv9yqduaj
+ AXQW2zjMYn/PUAVb+5KHJwIf8mKwx30ZsxonjhI2peumz4E6cwEGk1QZNzDH1cE7Qn5h
+ q+VSvLjwjUAON85vo0xhtI5IWtZpNvw0bkYJnaP+y4wP5BMaWTXL29ChWQfExtJLrxYM
+ w8BEcMOdL8gBXJYqjlV+73BmEkmE4W5I+vs0qBD32b0A+oHoyIuv89tTtYpiGZY3Hfje
+ O6iw==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796383656; x=1796988456; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:from:references
- :cc:to:content-language:subject:user-agent:mime-version:date
- :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=8y+AKa1EQpjcEAOIF8940nFmm8i8azJ/ajtlX4jWHG0=;
- b=Eax7gcb4LMJxE+sX4DjuqxfFCC0afimR2FWdAiVXqnzDphOe2g79uX478tk+6zwbwe
- SFZQPVCqg86iCq48ztj4nDY8i7/ksD5bdoIWOocSCmMNuSQSb5fHa4/g+gGaFrLMyBzu
- TTK/C6UGVa8be9UVEnLWg/aFnFeWKYeYD+htb2MYa4ySr74PQZT+LkYvt0BFyFe+iNAH
- HFHGvNQVNTiy0OxZw3v/PiJR/lkNrWxXjoYt7L4jopZzAfD/VKSwgvuLhAy80pGc634P
- z+YJuY1kEA9bt1cNbmg6SfVj4jGUZSMExrj6IeIbRbNSPW2K80KhHKKFhHzwIQjiUUCQ
- ZdIQ==
+ d=redhat.com; s=google; t=1796384054; x=1796988854; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=zPWHf2zSxwWrv6nGcMPpGT2y+dX23Rw209wfUwJpuao=;
+ b=LfaT5M/3vStkeL1pPMnPufdLVI27g7ThZkXlOa8a9GgFgXdzzHwmk0y4XldAJhAfbs
+ EBrbdQpFm2l4+RbAU6O5LylPYs66zbIQyTk8l8G1uEaG41yxX9J8X3KCmN3bBVSpZmM/
+ chyvGSE6BcE+T2rZEud522mQrbp0VaPg7e1+GLnCXnu3OLQJsCqLeUFYjuF28V+WP7h3
+ QzxbTj1C9vi6m7VdvxuRNlxDE0jKf0nubbFuHP0xxnj5M4snRGnxGNOY+ZwAozOJRdU/
+ arHuKroIzHKS/nZNggBDi5EfFO2x4Nf8QI4V5y/O6T7MJHmhVqM5I5cc7jqVedk58k9D
+ +aAA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796383656; x=1796988456;
- h=content-transfer-encoding:content-type:in-reply-to:from:references
- :cc:to:content-language:subject:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=8y+AKa1EQpjcEAOIF8940nFmm8i8azJ/ajtlX4jWHG0=;
- b=upFau8LJptudOjuujD4DQfS4XKoSGHEhoPn8O7VPMyUT0gASB+0iJQW4HJVtIcm/07
- XH1MiXiAVht9PMGbmMhyEobLFmrd3yC4TQIAFBmseumOIR25lhtH/eX7rJvwnoMcnXHL
- zPG6VpBAPa1nMP5BvfyCUSTU8m1rOCynTWhHeEGgKvx5hloEwV/IrAslfP0epaLsqtNF
- f1mV1qX29PauF/XDUiTruKsq/bAosouZpm4w7Ku+sw35QyWymtiUZ/kSNT9KY6MzX3h4
- Z21cEm17JU+ekVjpjEDs7djePti4N5uhOdqkH2xQ/j1NpODYenkp+XYrHyZgPNW6+ksL
- FK6g==
-X-Forwarded-Encrypted: i=1;
- AL+hErGJx1o6FkHQl+y08ZHdearj2sd2WMA96qoOXx7RuPpQE7WzK1v4gnxRK/y0eFhwwgTIacJpDi7NbgfL@nongnu.org
-X-Gm-Message-State: APuU4Z/ESm1gK0oakFF+ELi8ffMnaGq48Dg9HnLseV/nbM5PsZwDh/gL
- 7qP2anliQjyAdg2mH6WGdhZGOL94uzGvSy1o2oRjdsTLgyYS0DBPdTFS5tfCL6w4dV8mU8nI4io
- 5N7z6e+ijbWGKJJ2SwI2BKYY6dQjTrE9k8Q/x1QK0JsB2fiTMAX9UFbDS+Q==
-X-Gm-Gg: AZFdTZe288iwkzwZF6XwT9BegqsDeSayAYVK/+9OElc3EO7LzzOyOx0gSc0ZB5BPvpo
- vpZ+yAcY+i62/iu3sN/QIEcBTaGeaQGlkmIV089PJEkXYuw+UUg1llaJFPN6+cv7qDuudzEOFmD
- AVUTkK2Yrt4pFZDCjw1rw5LQVXqJAC9r6aK5UU225cNpXpJhQZ3XUocWNLAKnaWTR0+KEqQuydS
- ogS6ItqRfruYp22ZBYhsFNQ3FZOOi7lcInXyqtT/0YQ4a7+OhHPHFAFTpGu6unqIl8XcIJ75C4A
- GVRS8s04V6f0cmrHkgATgsPQB/KiLNTSF7YJgCCSTDYurBFk+0uh3Evn5ksj9FN5ksODoBvg3c2
- hf9JYLM0YjLhxAwzUO2bf377uXSGR4SuzK3t/jthq4bgyv3eUPSQtRlojJynX8aNMZsYYHrYqDQ
- 8Z/fpKC3jn/53QK3r0AQ==
-X-Received: by 2002:a05:6102:580d:b0:7cc:8e7:bde3 with SMTP id
- ada2fe7eead31-7dad664d28bmr3805954137.2.1796383656026; 
- Fri, 04 Dec 2026 03:27:36 -0800 (PST)
-X-Received: by 2002:a05:6102:580d:b0:7cc:8e7:bde3 with SMTP id
- ada2fe7eead31-7dad664d28bmr3805937137.2.1796383655594; 
- Fri, 04 Dec 2026 03:27:35 -0800 (PST)
-Received: from [10.60.206.224] (196.153.128.77.rev.sfr.net. [77.128.153.196])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d17445284esm5083914f8f.44.2026.12.04.03.27.34
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Fri, 04 Dec 2026 03:27:34 -0800 (PST)
-Message-ID: <6b5a5afd-2ffc-4adf-8604-7ec47c95742b@oss.qualcomm.com>
-Date: Fri, 4 Dec 2026 12:27:33 +0100
+ d=1e100.net; s=20260707; t=1796384054; x=1796988854;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=zPWHf2zSxwWrv6nGcMPpGT2y+dX23Rw209wfUwJpuao=;
+ b=NgFFqCuwnKmIIjMpAFkeMZUr5DsUB1BpIsMyAXrPXRztmAGRF8MGf9QbSqEU+s8VSt
+ LzY+fsHoxqL3DTVT0AoKNtBW+J62KXdchFn6jW0TovKPkgmOsW6vxeb4DPRea1uBS4pA
+ uZI46uS6E1xqnwNeA1sdGVaVUA5NkLnXMaP+fjKPH7TS58jfHNp79Jl9Vs3QY0NJAC/U
+ i7iA45PXC9qOv1N9374XQFG2sI4Lhtm6Hf9vTzx0WvMJGuLDu/iry8qAX9j8ZddZk1rZ
+ JTWF2tZNsyuMrYJJJsN1KiRdwDNDNyTcYYtP3SX6unXnHCzyxxTfPu3HtDQKf2LMY9J2
+ rCCg==
+X-Gm-Message-State: AB4q+uFJG2KaKsiH4nKfdBaifu1JorvVaHETrbHT+MA/eyn5W+QsXQGm
+ 9omOXFNFrqvXf0OL+F/A4hOdPFNYjZitB2ZWQWAWM2rh93LLip9pjpzmJ3lU2VKdgFqjP6kwhFS
+ 9GbFWXc3fcB783MCBv3zwTN2sTaqzGP1Kw58pjvK0NRjFwyV9ou+h2okamu9xn2AxPYu2a60c1E
+ 1TW+ds+EQVbqImvBVaU9EDfc9epqTc6+k=
+X-Gm-Gg: AZFdTZfMwTtgla8Z9d1q9fX+eEDcNSNP9iMozsudkQfT30T287UzooLqfQYPZBrF9uS
+ 4ER5Hf7Jy2mhj/azWMBqoNieSVB+FVYPxCugKbc+DfhmcIzKWYTu9lpAfEq8/BUxAiNogOcwLtI
+ 9gJAR8hM++QcHcujsPfHitnvyAQjidc4Hp9lO6xwBb+c9mUov2AyEOHqPnJdN0ix5gkrSEUSriS
+ ipcLgJD+ZlE0MyZVABur5pbbP7uOrvxrUMR61Bqmug5cnYaGN5JaJaeFjA2FmXQPm2KUyTvWmYQ
+ vQ==
+X-Received: by 2002:a17:903:1105:b0:2f1:767:6f76 with SMTP id
+ d9443c01a7336-2f1ba173453mr14581395ad.28.1796384053842; 
+ Fri, 04 Dec 2026 03:34:13 -0800 (PST)
+X-Received: by 2002:a17:903:1105:b0:2f1:767:6f76 with SMTP id
+ d9443c01a7336-2f1ba173453mr14581205ad.28.1796384053310; Fri, 04 Dec 2026
+ 03:34:13 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH for-11.2] hw/virtio: don't mark virtio-crypto as secure
-Content-Language: en-US
-To: =?UTF-8?Q?Daniel_P=2E_Berrang=C3=A9?= <berrange@redhat.com>,
- qemu-devel@nongnu.org
-Cc: Peter Maydell <peter.maydell@linaro.org>,
- "Michael S. Tsirkin" <mst@redhat.com>,
- "Gonglei (Arei)" <arei.gonglei@huawei.com>
-References: <20261204111126.798503-1-berrange@redhat.com>
-From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-In-Reply-To: <20261204111126.798503-1-berrange@redhat.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA0NCBTYWx0ZWRfX72GELS8CIgry
- TdkCFNgtul4tdP21Q4emFKa/Iq5vS1MEWC5m6+NluN2Z34wAQbaclQnLnVsdN/x74zTlZukh2XK
- zgGbPn7/Hny6RzRyoOmgyeYArQE2Xxe0M6ewttlByx+/zR2iCaAyWDbJeNGT+AsTexysLD5Gfvd
- UEM9n16/JPAu9pNh6x56sLVE0FeRaCV8YyD4t3XtdYa1onEcNdGN294uLEJGKQmIy1/tofNI2bJ
- nKL3RAGP35IdEm+XSRZLBfW/buSQ8d8IQg5jljku3n8ztRK4xTQX3RRKmFKRO8i4VuJSLqwIGqT
- OaYET8rdrNIBRSOHwB2GIzgzr+i9pFT27dqvA+zbSNaGlqoPSyYmS1CLnsL1CiARfOPYJCYnRq5
- Pykg0HHvTfrQG4Gvq59fDn6wua/Y93G+zDS2HrG6bcYqiMlyoIbgRe8QErK99QjVqtd+neL9g5e
- j9sb6FdUGh5X4eCKlSg==
-X-Authority-Analysis: v=2.4 cv=S55MU4sP c=1 sm=1 tr=0 ts=6b12a3a8 cx=c_pps
- a=N1BjEkVkxJi3uNfLdpvX3g==:117 a=IQ6KZ/e+kiAnNLEYD3dqHg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=20KFwNOVAAAA:8 a=EUspDBNiAAAA:8 a=XGkRev2bguVOdB3ZcJwA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=ZXulRonScM0A:10 a=crWF4MFLhNY0qMRaF8an:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA0NCBTYWx0ZWRfX7JViPHkXXKqq
- E5iKr0rpUuyPRh4gAKIsEPgxBs/bTKWp7feOGAna7SZ19Yn9TOEvNDkpUkewlPrqznwWKCtKdm8
- qE34ecaC4BB2Q8HzOOmgfKHiUfxeHpQ=
-X-Proofpoint-GUID: rXs5JsXEHYOpFI5T9-h66oQdjjItanVi
-X-Proofpoint-ORIG-GUID: rXs5JsXEHYOpFI5T9-h66oQdjjItanVi
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_02,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 phishscore=0 malwarescore=0 adultscore=0 priorityscore=1501
- impostorscore=0 bulkscore=0 lowpriorityscore=0 suspectscore=0 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040044
-Received-SPF: pass client-ip=205.220.180.131;
- envelope-from=philmd@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+References: <20261202-issue-4848-v6-0-c08563fa3dba@redhat.com>
+ <20261202-issue-4848-v6-5-c08563fa3dba@redhat.com>
+ <9b73a3e6-81fa-463b-8ff9-b73ede966d3c@rsg.ci.i.u-tokyo.ac.jp>
+In-Reply-To: <9b73a3e6-81fa-463b-8ff9-b73ede966d3c@rsg.ci.i.u-tokyo.ac.jp>
+From: =?UTF-8?B?TWFyYy1BbmRyw6kgTHVyZWF1?= <marcandre.lureau@redhat.com>
+Date: Fri, 4 Dec 2026 15:34:00 +0400
+X-Gm-Features: Aa3M54qG85f8Pjt5J8UP5M4cwGta1j8VrU4OTdQtNCTbrhfAZhlwbpDXvxBThtk
+Message-ID: <CAMxuvayMjXw4d5+DTnhvugWEh6GcoQ=beLqO2CvpiAAVVYMi_g@mail.gmail.com>
+Subject: Re: [PATCH v6 05/17] contrib/vhost-user-gpu: report frontend send
+ failures to the guest
+To: Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>
+Cc: qemu-devel@nongnu.org, Dmitry R <rdmitry@taktcycles.com>, 
+ "Michael S. Tsirkin" <mst@redhat.com>, Stefano Garzarella <sgarzare@redhat.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=mlureau@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -29
+X-Spam_score: -3.0
+X-Spam_bar: ---
+X-Spam_report: (-3.0 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.24,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -154,24 +137,253 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-16.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 4/12/26 12:11, Daniel P. BerrangÃ© wrote:
-> This device was deprecated in aaf25b4ccc, and given the messaging
-> in that deprecation, it is inappropriate to claim it is intended
-> to provide a security boundary going forward.
-> 
-> Signed-off-by: Daniel P. Berrangé <berrange@redhat.com>
-> ---
->   hw/virtio/virtio-crypto-pci.c | 2 +-
->   hw/virtio/virtio-crypto.c     | 1 -
->   2 files changed, 1 insertion(+), 2 deletions(-)
+On Fri, Dec 4, 2026 at 2:35=E2=80=AFPM Akihiko Odaki
+<odaki@rsg.ci.i.u-tokyo.ac.jp> wrote:
+>
+> On 2026/12/02 21:49, Marc-Andr=C3=A9 Lureau wrote:
+> > vg_send_msg() closes the GPU socket when a write fails, but returns
+> > nothing, so commands that depend on the frontend complete with
+> > VIRTIO_GPU_RESP_OK_NODATA even though nothing reached it.
+> >
+> > Worse, GET_DISPLAY_INFO, GET_EDID, RESOURCE_FLUSH and the protocol
+> > feature negotiation then register a reply source on the closed socket.
+> > The reply never comes, so wait_in stays set and the control queue is
+> > blocked for good.
+> >
+> > Return whether the message was sent, complete the command with
+> > VIRTIO_GPU_RESP_ERR_UNSPEC when it was not, and do not wait for a reply
+> > in that case. Resource unref and scanout disable are done on the backen=
+d
+> > side regardless, so they still complete successfully.
+> >
+> > Signed-off-by: Marc-Andr=C3=A9 Lureau <marcandre.lureau@redhat.com>
+> > ---
+> >   contrib/vhost-user-gpu/vhost-user-gpu.c | 50 ++++++++++++++++++++++++=
+++-------
+> >   contrib/vhost-user-gpu/virgl.c          | 12 ++++++--
+> >   contrib/vhost-user-gpu/vugpu.h          |  4 +--
+> >   3 files changed, 51 insertions(+), 15 deletions(-)
+> >
+> > diff --git a/contrib/vhost-user-gpu/vhost-user-gpu.c b/contrib/vhost-us=
+er-gpu/vhost-user-gpu.c
+> > index bdaa21721b42..e1778b8e1eb3 100644
+> > --- a/contrib/vhost-user-gpu/vhost-user-gpu.c
+> > +++ b/contrib/vhost-user-gpu/vhost-user-gpu.c
+> > @@ -142,12 +142,18 @@ source_wait_cb(gint fd, GIOCondition condition, g=
+pointer user_data)
+> >       return G_SOURCE_REMOVE;
+> >   }
+> >
+> > -void
+> > +bool
+> >   vg_wait_ok(VuGpu *g)
+> >   {
+> >       assert(g->wait_in =3D=3D 0);
+> > +
+> > +    if (g->sock_fd < 0) {
+> > +        return false;
+> > +    }
+> > +
+> >       g->wait_in =3D g_unix_fd_add(g->sock_fd, G_IO_IN | G_IO_HUP,
+> >                                  source_wait_cb, g);
+> > +    return true;
+> >   }
+> >
+> >   static ssize_t
+> > @@ -210,13 +216,16 @@ vg_sock_fd_write(int sock, const void *buf, ssize=
+_t buflen, int fd)
+> >       return total;
+> >   }
+> >
+> > -void
+> > +bool
+> >   vg_send_msg(VuGpu *vg, const VhostUserGpuMsg *msg, int fd)
+> >   {
+> >       if (vg_sock_fd_write(vg->sock_fd, msg,
+> >                            VHOST_USER_GPU_HDR_SIZE + msg->size, fd) < 0=
+) {
+> >           vg_sock_fd_close(vg);
+> > +        return false;
+> >       }
+> > +
+> > +    return true;
+> >   }
+> >
+> >   bool
+> > @@ -330,7 +339,10 @@ vg_get_display_info(VuGpu *vg, struct virtio_gpu_c=
+trl_command *cmd)
+> >
+> >       assert(vg->wait_in =3D=3D 0);
+> >
+> > -    vg_send_msg(vg, &msg, -1);
+> > +    if (!vg_send_msg(vg, &msg, -1)) {
+> > +        cmd->error =3D VIRTIO_GPU_RESP_ERR_UNSPEC;
+> > +        return;
+> > +    }
+> >       vg->pending_cmd =3D cmd;
+> >       vg->wait_in =3D g_unix_fd_add(vg->sock_fd, G_IO_IN | G_IO_HUP,
+> >                                  get_display_info_cb, vg);
+> > @@ -379,7 +391,10 @@ vg_get_edid(VuGpu *vg, struct virtio_gpu_ctrl_comm=
+and *cmd)
+> >
+> >       assert(vg->wait_in =3D=3D 0);
+> >
+> > -    vg_send_msg(vg, &msg, -1);
+> > +    if (!vg_send_msg(vg, &msg, -1)) {
+> > +        cmd->error =3D VIRTIO_GPU_RESP_ERR_UNSPEC;
+> > +        return;
+> > +    }
+> >       vg->pending_cmd =3D cmd;
+> >       vg->wait_in =3D g_unix_fd_add(vg->sock_fd, G_IO_IN | G_IO_HUP,
+> >                                  get_edid_cb, vg);
+> > @@ -762,7 +777,9 @@ vg_set_scanout(VuGpu *g,
+> >           };
+> >
+> >           if (vugbm_buffer_get_dmabuf_fd(buffer, &fd)) {
+> > -            vg_send_msg(g, &msg, fd);
+> > +            if (!vg_send_msg(g, &msg, fd)) {
+> > +                cmd->error =3D VIRTIO_GPU_RESP_ERR_UNSPEC;
+> > +            }
+>
+> The resource and rectangle are changed before returning an error here.
 
-Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+ack, will fix
+
+>
+> Regards,
+> Akihiko Odaki
+>
+> >               close(fd);
+> >           }
+> >       } else {
+> > @@ -775,7 +792,9 @@ vg_set_scanout(VuGpu *g,
+> >                   .height =3D scanout->height
+> >               }
+> >           };
+> > -        vg_send_msg(g, &msg, -1);
+> > +        if (!vg_send_msg(g, &msg, -1)) {
+> > +            cmd->error =3D VIRTIO_GPU_RESP_ERR_UNSPEC;
+> > +        }
+> >       }
+> >   }
+> >
+> > @@ -847,8 +866,12 @@ vg_resource_flush(VuGpu *g,
+> >                       .height =3D height,
+> >                   }
+> >               };
+> > -            vg_send_msg(g, &vmsg, -1);
+> > -            vg_wait_ok(g);
+> > +            if (!vg_send_msg(g, &vmsg, -1) || !vg_wait_ok(g)) {
+> > +                pixman_region_fini(&region);
+> > +                pixman_region_fini(&finalregion);
+> > +                cmd->error =3D VIRTIO_GPU_RESP_ERR_UNSPEC;
+> > +                break;
+> > +            }
+> >           } else {
+> >               size_t bpp =3D
+> >                   PIXMAN_FORMAT_BPP(pixman_image_get_format(res->image)=
+) / 8;
+> > @@ -885,11 +908,16 @@ vg_resource_flush(VuGpu *g,
+> >                                      0, 0, 0, 0,
+> >                                      width, height);
+> >               pixman_image_unref(img);
+> > -            vg_send_msg(g, msg, -1);
+> > +            if (!vg_send_msg(g, msg, -1)) {
+> > +                cmd->error =3D VIRTIO_GPU_RESP_ERR_UNSPEC;
+> > +            }
+> >               g_free(msg);
+> >           }
+> >           pixman_region_fini(&region);
+> >           pixman_region_fini(&finalregion);
+> > +        if (cmd->error) {
+> > +            break;
+> > +        }
+> >       }
+> >       pixman_region_fini(&flush_region);
+> >   }
+> > @@ -1159,7 +1187,9 @@ set_gpu_protocol_features(VuGpu *g)
+> >           .request =3D VHOST_USER_GPU_GET_PROTOCOL_FEATURES,
+> >       };
+> >
+> > -    vg_send_msg(g, &msg, -1);
+> > +    if (!vg_send_msg(g, &msg, -1)) {
+> > +        return;
+> > +    }
+> >       assert(g->wait_in =3D=3D 0);
+> >       g->wait_in =3D g_unix_fd_add(g->sock_fd, G_IO_IN | G_IO_HUP,
+> >                                  protocol_features_cb, g);
+> > diff --git a/contrib/vhost-user-gpu/virgl.c b/contrib/vhost-user-gpu/vi=
+rgl.c
+> > index 3242bf13586d..45ba60c489a6 100644
+> > --- a/contrib/vhost-user-gpu/virgl.c
+> > +++ b/contrib/vhost-user-gpu/virgl.c
+> > @@ -120,6 +120,7 @@ virgl_cmd_resource_unref(VuGpu *g,
+> >                   .size =3D sizeof(VhostUserGpuDMABUFScanout),
+> >                   .payload.dmabuf_scanout.scanout_id =3D i,
+> >               };
+> > +            /* ignore potential error */
+> >               vg_send_msg(g, &msg, -1);
+> >               g->scanout[i].resource_id =3D 0;
+> >           }
+> > @@ -439,7 +440,9 @@ virgl_cmd_set_scanout(VuGpu *g,
+> >               msg.size =3D sizeof(VhostUserGpuDMABUFScanout);
+> >           }
+> >
+> > -        vg_send_msg(g, &msg, fd);
+> > +        if (!vg_send_msg(g, &msg, fd)) {
+> > +            cmd->error =3D VIRTIO_GPU_RESP_ERR_UNSPEC;
+> > +        }
+> >           close(fd);
+> >       } else {
+> >           VhostUserGpuMsg msg =3D {
+> > @@ -448,6 +451,7 @@ virgl_cmd_set_scanout(VuGpu *g,
+> >               .payload.dmabuf_scanout.scanout_id =3D ss.scanout_id,
+> >           };
+> >           g_debug("disable scanout");
+> > +        /* ignore potential error */
+> >           vg_send_msg(g, &msg, -1);
+> >       }
+> >       g->scanout[ss.scanout_id].resource_id =3D ss.resource_id;
+> > @@ -480,8 +484,10 @@ virgl_cmd_resource_flush(VuGpu *g,
+> >               .payload.update.width =3D rf.r.width,
+> >               .payload.update.height =3D rf.r.height
+> >           };
+> > -        vg_send_msg(g, &msg, -1);
+> > -        vg_wait_ok(g);
+> > +        if (!vg_send_msg(g, &msg, -1) || !vg_wait_ok(g)) {
+> > +            cmd->error =3D VIRTIO_GPU_RESP_ERR_UNSPEC;
+> > +            return;
+> > +        }
+> >       }
+> >   }
+> >
+> > diff --git a/contrib/vhost-user-gpu/vugpu.h b/contrib/vhost-user-gpu/vu=
+gpu.h
+> > index 1c2b0ed4fbe8..bfca1e0484ca 100644
+> > --- a/contrib/vhost-user-gpu/vugpu.h
+> > +++ b/contrib/vhost-user-gpu/vugpu.h
+> > @@ -205,9 +205,9 @@ void    vg_cleanup_mapping_iov(VuGpu *g, struct iov=
+ec *iov, uint32_t count);
+> >   void    vg_get_display_info(VuGpu *vg, struct virtio_gpu_ctrl_command=
+ *cmd);
+> >   void    vg_get_edid(VuGpu *vg, struct virtio_gpu_ctrl_command *cmd);
+> >
+> > -void    vg_wait_ok(VuGpu *g);
+> > +bool    vg_wait_ok(VuGpu *g);
+> >
+> > -void    vg_send_msg(VuGpu *g, const VhostUserGpuMsg *msg, int fd);
+> > +bool    vg_send_msg(VuGpu *g, const VhostUserGpuMsg *msg, int fd);
+> >
+> >   bool    vg_recv_msg(VuGpu *g, uint32_t expect_req, uint32_t expect_si=
+ze,
+> >                       gpointer payload);
+> >
+>
 
