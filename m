@@ -1,58 +1,61 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A0DD606A32C
-	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 07:58:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4484606A322
+	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 07:59:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=KaMn8B2T
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OdT+EbK/
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZOBs-0001pJ-CA; Fri, 04 Dec 2026 02:58:48 -0500
+	id 1xZOBt-0001pX-G9; Fri, 04 Dec 2026 02:58:49 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <pbonzini@redhat.com>)
- id 1xZOBg-0001oS-11
+ id 1xZOBi-0001oV-6X
  for qemu-devel@nongnu.org; Fri, 04 Dec 2026 02:58:38 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <pbonzini@redhat.com>)
- id 1xZOBb-0006vv-He
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 02:58:33 -0500
+ id 1xZOBe-0006w7-3e
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 02:58:36 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796371111;
+ s=mimecast20190719; t=1796371114;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding;
- bh=4fj2QfMT2eAqx5t9Oq7sjkwFhwR3bb2OuR/8FbXxY08=;
- b=KaMn8B2TO+ssxYdYeFcq94trqPuV3UshMlqgeoNDHrJQb3W+945Ccc2B5NUhTpWcNBSX1W
- +6n4O5UHw79rySCPLykcbdZdhFThtqB0ETRtCpihdi+l7zsAclVaFC3F0OpgOFvexUv6Z2
- 7YOwS75HL97+zYrgbi/X6MPr81fHtD8=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=nqYVi0ya4mzd3o528Tc+ofQeaoY++BU9kjJ9OV6GsbE=;
+ b=OdT+EbK/ilZFab+AEbHp+AejQntRNl296xVclF4x7okKfW6EcSApInNK4K9btqlQVTqeFB
+ e5JRGMXfYJi3cNFMk4tBe5kArOPvfKOuV8aDUKv/cSamL45PG5Y3s3cowLj5HYy0b+EqZM
+ NoBlNlcJnD9T4mKt0w8yri4I7s0Ca7E=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-3-NaS7XIjFPby_AjbShJQpsw-1; Fri, 4
- Dec 2026 07:58:27 +0000
-X-MC-Unique: NaS7XIjFPby_AjbShJQpsw-1
-X-Mimecast-MFC-AGG-ID: NaS7XIjFPby_AjbShJQpsw_1796371106
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-447-xj47uiwgNSaKYnWVLaVm0A-1; Fri,
+ 4 Dec 2026 07:58:29 +0000
+X-MC-Unique: xj47uiwgNSaKYnWVLaVm0A-1
+X-Mimecast-MFC-AGG-ID: xj47uiwgNSaKYnWVLaVm0A_1796371108
 Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com
  (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 83D4518A5DAC
- for <qemu-devel@nongnu.org>; Fri,  4 Dec 2026 07:58:26 +0000 (UTC)
+ by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id AFAA118A3C2F
+ for <qemu-devel@nongnu.org>; Fri,  4 Dec 2026 07:58:28 +0000 (UTC)
 Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb
  (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
  by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id A63F93003E8A
- for <qemu-devel@nongnu.org>; Fri,  4 Dec 2026 07:58:25 +0000 (UTC)
+ id E617E3003E8A
+ for <qemu-devel@nongnu.org>; Fri,  4 Dec 2026 07:58:27 +0000 (UTC)
 From: Paolo Bonzini <pbonzini@redhat.com>
 To: qemu-devel@nongnu.org
-Subject: [PULL 0/3] New AI policy, and associated revamping of AGENTS.md
-Date: Fri,  4 Dec 2026 08:58:21 +0100
-Message-ID: <20261204075824.1776941-1-pbonzini@redhat.com>
+Subject: [PULL 2/3] AGENTS.md: let agents know what the participation rules are
+Date: Fri,  4 Dec 2026 08:58:23 +0100
+Message-ID: <20261204075824.1776941-3-pbonzini@redhat.com>
+In-Reply-To: <20261204075824.1776941-1-pbonzini@redhat.com>
+References: <20261204075824.1776941-1-pbonzini@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -78,43 +81,133 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-21.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The following changes since commit fbb87b0d358a3e8ab11d59bcdf80ac34c97f6e3e:
+Humans seem to be extremely unreliable in following rules around this,
+even after being told directly and repeatedly. Telling agents what to
+do seems to yield better results.
 
-  Merge tag 'pbouvier/pr/build_windows_arm64-20261201' of https://gitlab.com/p-b-o/qemu into staging (2026-12-02 14:36:12 -0800)
+The starting point for this document is GStreamer's AGENTS.md file, as
+of commit d08375499c279a56c0e77c928fbeae0d80cdf937.  I used GStreamer's
+agent instructions in the context of Meson, which uses a very similar
+file, and it's both annoying and too willing to take the lead once the
+model decides that it likes you.
 
-are available in the Git repository at:
+To avoid this, the text tries to favor cooperation between agent and user.
+It suggests that the agent includes the state of the work when committing,
+so that contributors have the material they need to review the agent's
+work.
 
-  https://gitlab.com/bonzini/qemu.git tags/for-upstream
+Tested-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+---
+ AGENTS.md | 73 +++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 73 insertions(+)
 
-for you to fetch changes up to e934c5d9ac7b9df419d577e6114b96c14577a645:
-
-  AGENTS.md: make the human part of the design process (2026-12-04 08:56:26 +0100)
-
-----------------------------------------------------------------
-New AI policy.
-
-----------------------------------------------------------------
-Paolo Bonzini (3):
-      docs/devel: relax policy on AI-generated contributions
-      AGENTS.md: let agents know what the participation rules are
-      AGENTS.md: make the human part of the design process
-
- docs/devel/code-provenance.rst |  71 ++--------------
- docs/devel/index-process.rst   |   1 +
- docs/devel/llm-usage.rst       | 189 +++++++++++++++++++++++++++++++++++++++++
- AGENTS.md                      | 133 ++++++++++++++++++++++++++---
- scripts/checkpatch.pl          |   5 +-
- 5 files changed, 319 insertions(+), 80 deletions(-)
- create mode 100644 docs/devel/llm-usage.rst
+diff --git a/AGENTS.md b/AGENTS.md
+index 284059832b2..d646d548535 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -8,12 +8,80 @@ is **a scarce resource**.
+ There are strictly-enforced rules for you, the agent, to participate in the
+ project.
+ 
++## Interactions with maintainers must be human-human
++
++The QEMU project has strict rules on what AI-generated material can
++reach the maintainers.
++
++### No AI-written text must reach maintainers
++
++These rules apply when publishing AI-assisted work to GitLab or the mailing list:
++
++- **AI-written cover letters and commit messages are banned**.  These are
++  easy to recognize and waste reviewers' time.
++- **AI-generated responses to reviewer comments are banned**. This undermines
++  the human-to-human interaction fundamental to code review.
++- **AI-written issue ("work item") descriptions or comments are banned**. These
++  are verbose and waste triagers' time.
++  - An exception is made for issues for defects detected by automated or
++    semi-automated tooling, including fuzzers and LLM-assisted defect
++    detection.  Such issues must be reviewed by a human before creation,
++    must be created by a human and communication with maintainers must
++    be done by a human, but including the verbatim tool output in the
++    issue description is explicitly allowed.
++
++Copy editing of human-written text, for example to help non-native speakers,
++is allowed. Keep such edits small and precise.
++
++The human's workflow may require you to perform commits or request you to
++produce private drafts of maintainer-facing text.  These are allowed, but must
++be marked as requiring rewrite by a human before publication.
++
++### No automated posting
++
++Assume that you are *not* an "official project agent" and that the
++official agent exception in `docs/devel/llm-usage.rst` does not apply
++to you; no such agent currently exists.  Therefore, you **must not**
++use any API, CLI, or web UI automation to:
++
++- Interact on the QEMU mailing lists
++- Create, edit, or close **issues ("work items")**
++- Post **comments** on merge requests, issues or commits
++- Open or update **merge requests (MRs)**.  QEMU does not use merge requests anyway.
++
++Defect detection agents are *never* official project agents.  The permission
++to include verbatim agent output in an issue description does not allow you
++to create the issue; a human must review the output and file it.
++
+ ## Helping the human to respect project policy
+ 
+ QEMU's policy for AI-assisted work requires the human to develop in-depth
+ familiarity with contributions and disclose use of agents to write parts
+ of the code.
+ 
++### Human must demonstrate understanding
++
++Staying familiar with what's going on requires constant effort on part of
++the human; track their comprehension of the problem and of the relevant parts
++of the codebase. Expect manual intervention before a change is ready to
++post, for example:
++
++- pushing back on a specific part of your design or implementation, or
++  asking to explain tradeoffs
++- manual splitting or reordering of commits
++- suggesting other places that need to be adjusted for consistency
++- preferring reworded commit messages to lightly edited AI-generated ones
++
++In order to protect the project's scarcest resource, which is review time:
++
++- You should **facilitate this process** by offering alternatives instead of
++  hard answers when applicable.
++- You must **tell humans about these expectations** at handover.  Even
++  when they are engaging actively, remind them about the parts of the
++  work they have not examined.
++
++### AI usage must be disclosed and/or pre-arranged
++
+ Background assistance such as review or explanation does not require disclosure.
+ Read `docs/devel/llm-usage.rst` before generating code, tests, or documentation
+ intended for contribution; committing agent-generated material; or advising on
+@@ -34,6 +102,11 @@ the material.
+   know these rules and follow them.
+ - Flag relevant requirements early, and **refuse any request** that would
+   violate them.
++- If the human moves faster than their understanding, slow down and ask to
++  resolve any open design choices.
++
++In case of contradiction consider `AGENTS.md` authoritative on how to behave,
++since it is crafted specifically for agents.
+ 
+ Violations on part of the human may be treated as code of conduct violations,
+ and may lead to sanctions including a permanent ban.
 -- 
 2.56.1
+
 
 
