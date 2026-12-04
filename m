@@ -1,101 +1,101 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA9C5606A32C
-	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 06:09:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BA77606A322
+	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 06:10:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=I5XyJ5jj
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=NaZ0szag
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZMT6-000515-HJ; Fri, 04 Dec 2026 01:08:28 -0500
+	id 1xZMUc-0005Rm-GE; Fri, 04 Dec 2026 01:10:02 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <manos.pitsidianakis@linaro.org>)
- id 1xZMT4-000506-G2
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 01:08:26 -0500
-Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333])
+ id 1xZMUY-0005RU-Km
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 01:09:58 -0500
+Received: from mail-wm1-x32f.google.com ([2a00:1450:4864:20::32f])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <manos.pitsidianakis@linaro.org>)
- id 1xZMT1-0001t7-Ea
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 01:08:26 -0500
-Received: by mail-wm1-x333.google.com with SMTP id
- 5b1f17b1804b1-4a2153c8525so3132405e9.3
- for <qemu-devel@nongnu.org>; Thu, 03 Dec 2026 22:08:22 -0800 (PST)
+ id 1xZMUV-0007WA-P1
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 01:09:57 -0500
+Received: by mail-wm1-x32f.google.com with SMTP id
+ 5b1f17b1804b1-4bba60271d7so4509035e9.2
+ for <qemu-devel@nongnu.org>; Thu, 03 Dec 2026 22:09:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796364502; x=1796969302; darn=nongnu.org;
+ d=linaro.org; s=google; t=1796364594; x=1796969394; darn=nongnu.org;
  h=content-type:content-transfer-encoding:mime-version:message-id
  :in-reply-to:references:user-agent:subject:cc:to:from:date:from:to
  :cc:subject:date:message-id:reply-to:content-type;
- bh=Ua0qMJlMsXuloi0ZdGig/HRG3TEJNlwWy5buYZFd7MU=;
- b=I5XyJ5jjDJm3TTABGn0B4YVJwRP+KUM2vBNraQ+BxciROsd5Tkczhh55EAIgsPJyp8
- f4nkuiyacYle/z3Gl8fg+qNRhRgYLsQHTB/bWR8n0gB0gJVJ9zXj/xmsF4QGfxPEnrdo
- aT+WuEHz3u80mVJeohZvSWqKsOxRf0Q4a5rx+LxCxOb9W4MAn6OA7Brmx0F+lkm7XhA3
- C6IUPWHMqZDwQbYeVnX+DB+UF1PBwNjIFVoCIcKQ1BNNozcXvChbfMJkyFUiWUgqYHrH
- HxFfoWaL/rrJ/Y0imX52OM33tf2OUVGLBruQz/HJsPrHTKg/8x8OySD3rs4C9l0iyLPs
- TInQ==
+ bh=nAqLMX0PiWT1L0UpZaY8qF0IPBSxkgCIZIoBf0fVbjY=;
+ b=NaZ0szagHYxv9r099j/aFCf9CHEghmwYgxccoLYif0KS8uMSheSJubjDjY59EdwCmY
+ A5ZGr6R2Pim53z8Q0dIvltsVoOGxlroN5hZ6e0Sr3k0CPDJe/5imSVyUiNZbribVL7pE
+ 1ycM5J3rFaMALSG1MqH7tKskHMD2Z2CQ0gmqPLXHpFi33RjZrMOOgfxpNc6I1HdeRDzE
+ XkaYuKwO9plnhpDovT8MTNkLNUmZUd61Tnq/raWDHeOtbaMDWSfzpqmzwTLrO/r+6PH8
+ Tkt0zTICOk9pNbWfkRdQZ8XWxSYyHmPxZJkcY4Tcl9QsQi6MTbIQMt8pGhpWfr9CCtY9
+ zZ+w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796364502; x=1796969302;
+ d=1e100.net; s=20260707; t=1796364594; x=1796969394;
  h=content-type:content-transfer-encoding:mime-version:message-id
  :in-reply-to:references:user-agent:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=Ua0qMJlMsXuloi0ZdGig/HRG3TEJNlwWy5buYZFd7MU=;
- b=PgKVls4LEiTUoDOnh8t8Jf5vcx8eVEzcsFr/E9dhn1KtlzC4OmwLTZXhKwKDOh41Ot
- AZiQI72ymRYLIsLdWbe3bpp34cihneYJYHSTMpmDEPwq6IwgOUiMIE47P6tNNEAgiDG+
- 1hbUgpqJokQLO3CAX5oPNn3INSn6g7AdYtTWvJmaOPqw0yq4bbpXSAuZS0cdHHqQrw51
- /XrmJyIudaAop33FDhKDSb2bacZWLAKaIGeXdKfNwecint2NzyUX7U8+m2r+EGOYW5d7
- ivtHNE8SH+oziD4AtvD+8jlagdnn6s6gHEKeiq/9xQMrmxMFv4BfBoC4Q5/kVXwUse1P
- b2eg==
+ bh=nAqLMX0PiWT1L0UpZaY8qF0IPBSxkgCIZIoBf0fVbjY=;
+ b=Y/xSurj+aTeWUC68XhnR8pbvXlkL8bYiaL5QtWFWQFVWyWmk8wOEQcT4psU1YtGeJg
+ 0/pQILxU9au76SaPPYTCBIl0BBSkJH3JTgibFx23HWvxcYrEyFa/Jup9wOewIeq0MGSV
+ gsjzAyQ0RRemOUKyc2oYuvtWCZSzBdpUVE3nwSfOupWHM68qDMD8jD3B974stnkSqSt+
+ ofRZKbyg7TgoQkv6e2XHVCeYyV6P9niL9XlVa7DBBLx+lPTE8sYE2gHhR1B7fCPUc7vW
+ CE/fXDEjwLZKIoQx7wOGBn6ZfRe1DLKnZ46YWfD7kBOYDTYyrFuclnFfFsi1Dwp7yk8d
+ +w8Q==
 X-Forwarded-Encrypted: i=1;
- AL+hErHcNGNrpHYjfkeuflyMVDeEyVGPKY2Y1H8yLmKbeUKY20hJYKp9W2KletW4YFN85VBd77XUMT4z88hS@nongnu.org
-X-Gm-Message-State: APuU4Z+dT35qvCfFHHHStBSsVMz+BjdwIyNI6mchlmdkBaVKsmlUDSwN
- 0OH614cnlYuF50icv925hYCsAX9EPB/xctJQepuUZWI/FTmpf0eJLU8+SkWxcaL03zA=
-X-Gm-Gg: AZFdTZcGRpXqmOQZaoMYeP0ZwJb/7fDJ3lyEsieUsRDz3LF/MST1n+WWhUB5LMVNdEe
- JdNKzzNBHEYx6xREEn/Zz6OiAO16sdnXVxeu9PfCvQWxteSag9/moLHbWdpVakzlcHzrsAxT5dq
- JTQAMyx6uEDo0oTWcB9OwqLKXKkpLVo4gi92teWsTw2AvGuAze0ul7fYkFefrJkrnzjyfQANbyT
- oUJEy5G5Nnl1oZGbSAndy+kFAxmFnsQrvlJWXT5vPqeqjHCovwBGNoKzQxXibzBpMTqcPqELpez
- IWaUrTsPUkQzfNP5irDOMmSzcsZxEqAlwhWkBGxMb5tXvigG/jBxwdgqC4xNAyiZlvLxC+B7YDf
- 3gLo7YPORQAlGE4G6Ku+UtibSG91t1jbjkFAZ1GU14KxJTFseprH771ARTAJ6LBGSSkXPxMqztN
- rbdXxBSjr9P1uObznJbLt5mYsZeWJZ1z+gZyR6TLEq7etmCjyelPiUhMU5/nZfLPGXLcPvGGqgT
- rbaegoh+QlC9UcE49SuT9sYvl7QpteZNsV+Y8tsOlYkgyIoa4x4ysH5+2qSprBcmVjGOS8CFF72
- 8V7o5088Sz/5MM9W1hBjoWFe33ZDDDYfD8pdhopxaE+iDPjxZPKhyhf3ZLgzaoI8TuQ2e11QahT
- KyFKTP/8aDNm3GRAWfM0uFUlS1Abz4gIjX+zlCxS7SLj1ZgCXqFSntdxsyaUNVsUzErYF3IMqTu
- 4Hy82bk7iXeSK05sd0td/5qcfUl7gNe1Ma+VXx4e7HdfzHQIbz8O4sih3MqiK5sXuriZlA
-X-Received: by 2002:a05:600c:5397:b0:4bb:6519:477e with SMTP id
- 5b1f17b1804b1-4bbeb8cc147mr13303125e9.17.1796364501569; 
- Thu, 03 Dec 2026 22:08:21 -0800 (PST)
+ AL+hErFh67rxlhaPvp9EQeqpuMb7d79uTBdi16cCmGJVL9dfkvzX9y29beHV2c481G3A+qyF54WfSXur//6E@nongnu.org
+X-Gm-Message-State: APuU4Z8teXUvnMli5fxCD+1mDpNzmxnTP+5SITkwn45It07NF5K5QVSa
+ zWBSOCGE7ROWgK3OqPHJyDn7pwK9JdLgxGH+BEiCKF8yvM16e5SbgfH0phDAKjz9gCE=
+X-Gm-Gg: AZFdTZfGtGVu8f7MjEU9cYYzqqB0pM8Y6cQVmnQGMTzp/4L5XFcUpuLce0P745sy+U3
+ fOzZAnV7Lztsnzk9GXvVQJlv0W/Q8L7d8kHFXQeEErJhxg2WuIsAiKGkXnfiM7YPWU0TLv7J0sq
+ yGByW6uohw6hbylsgH1ZGAQYTQe+7VUZ9kWqSdLoBH/bJaHZU/v9Yal1inlqp64UzulWnNppprh
+ XbQzXu5cvpaTydmaPnZEwREZCLvc2SjAB5xvIWBR74nEJxN5TaPWVAy17ocbbY6hyDdDgCHMM0t
+ 1MWENHDN/UtBjMhXeDtnWbrrgPsPNhI2aHxfo+2lB/kp66xgzbBJj2Qdnot1qiafFJoa8wGhM77
+ JpSH/GcHIHXqMmK/XnCtTiVGUkmEzQpDp038xOhFo87oPiO+KXbv4YGPAK4iPUcqbwWZzY8Jl1V
+ if1z9EnrNsKHeH4OdFZ1tzXEYc/hkt92V71SudP13xa7r9BEQOi3B/3WfH+d6AryFTIDtrr9zog
+ Jg+cCzOc4XLtcV8h6QLTP5QVAlTmU7UvfQPspGp+SmWDiiT6Bngc7mwIQrcA5hLXRaQSR6nwUL2
+ 7247WZUAUF9oAsLNwQW8t+JxpgEbayKStQxNTZkx4aIi40uCtE4+leobi8GlqYJPMnpYJWcWrUR
+ z1ordBgEWRp6RuUL94UifVCRbXT5oYVgh2mXWFwFCEXtQKcLCeGH9PjAvT44q6Rl3IeMUZ+2NRL
+ /vWOMMZAhc4mbgNbsStEO9FLdiawGYe26SBJTEf0MnW5Z5lEntaLXPZeIeQ+FUOgo3jmk7
+X-Received: by 2002:a05:600c:3ac5:b0:4a3:59c9:a747 with SMTP id
+ 5b1f17b1804b1-4bbeb87c01fmr14034465e9.17.1796364593969; 
+ Thu, 03 Dec 2026 22:09:53 -0800 (PST)
 Received: from meli-email.org (athedsl-4431069.home.otenet.gr.
  [79.129.140.205]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bbeb6ea33bsm15382575e9.4.2026.12.03.22.08.21
+ 5b1f17b1804b1-4bbe06edeb7sm213140705e9.11.2026.12.03.22.09.53
  (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
- Thu, 03 Dec 2026 22:08:21 -0800 (PST)
-Date: Fri, 04 Dec 2026 08:01:39 +0200
+ Thu, 03 Dec 2026 22:09:53 -0800 (PST)
+Date: Fri, 04 Dec 2026 08:08:31 +0200
 From: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
 To: Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org,
  qemu-devel@nongnu.org
 Cc: Philippe Mathieu-Daud=?UTF-8?B?w6k=?= <philmd@oss.qualcomm.com>,
  Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
-Subject: Re: [PATCH v2 09/77] target/arm: GICv5 cpuif: Implement GIC
- fine-grained trap registers
+Subject: Re: [PATCH v2 10/77] target/arm: GICv5 cpuif: Mark GIC registers for
+ fine-grained traps
 User-Agent: meli/0.9.0
 References: <20261203111118.1380524-1-peter.maydell@linaro.org>
- <20261203111118.1380524-10-peter.maydell@linaro.org>
-In-Reply-To: <20261203111118.1380524-10-peter.maydell@linaro.org>
-Message-ID: <tpibpw.3ddsqr2lxz1it@linaro.org>
+ <20261203111118.1380524-11-peter.maydell@linaro.org>
+In-Reply-To: <20261203111118.1380524-11-peter.maydell@linaro.org>
+Message-ID: <tpibsg.27t0hcp89cddp@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain; charset="utf-8"; format=flowed
-Received-SPF: pass client-ip=2a00:1450:4864:20::333;
- envelope-from=manos.pitsidianakis@linaro.org; helo=mail-wm1-x333.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::32f;
+ envelope-from=manos.pitsidianakis@linaro.org; helo=mail-wm1-x32f.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -115,209 +115,165 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On Thu, 03 Dec 2026 13:10, Peter Maydell <peter.maydell@linaro.org> wrote:
->The GICv5 cpu interface includes a set of fine-grained trap registers
->which allow a hypervisor to trap guest accesses to the various GIC
->cpu interface registers and instructions.  We implement this using
->the existing fine-grained-trap mechanism.
->
->This commit provides the definitions of the FGT register bits and the
->registers themselves; we will mark up the cpreg definitions with the
->fgt trap information in the following commit.
->
->Note that because FGWTE3 has only write-traps and the indexes into
->fgt_read[] and fgt_write[] have to line up, we leave a gap in the
->fgt_read[] array for the unused slot.  We could have moved FGTWE3 to
->the end of the array, since the array location isn't encoded in the
->migration stream, but that only saves us 8 bytes in the CPU struct
->size and leaves the possibility that we forget about the need to
->align the read/write indexes next time we add an FGT feature.
+>Annotate the GICv5 cpuif register cpreg structs with the
+>fine-grained trap information. This covers all the bits in
+>ICH_HFGRTR_EL2 and ICH_HFGWTR_EL2.
 >
 >Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
 >---
 
 Reviewed-by: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
 
-> target/arm/cpregs.h          | 85 +++++++++++++++++++++++++++++++++++-
-> target/arm/cpu.h             | 10 +++--
-> target/arm/tcg/gicv5-cpuif.c | 22 ++++++++++
-> 3 files changed, 111 insertions(+), 6 deletions(-)
+> target/arm/tcg/gicv5-cpuif.c | 20 ++++++++++++++++++++
+> 1 file changed, 20 insertions(+)
 >
->diff --git a/target/arm/cpregs.h b/target/arm/cpregs.h
->index ce651a4faa6..e46c8c979e1 100644
->--- a/target/arm/cpregs.h
->+++ b/target/arm/cpregs.h
->@@ -389,12 +389,16 @@ typedef enum CPAccessResult {
-> /* Indexes into fgt_read[] */
-> #define FGTREG_HFGRTR 0
-> #define FGTREG_HDFGRTR 1
->-/* Indexes into fgt_write[] */
->+/* 2 unused: FGWTE3 doesn't have read-traps */
->+#define FGTREG_ICH_HFGRTR 3 /* GICv5 */
->+/* Indexes into fgt_write[]; these must align with the fgt_read[] ones */
-> #define FGTREG_HFGWTR 0
-> #define FGTREG_HDFGWTR 1
-> #define FGTREG_FGWTE3 2
->-/* Indexes into fgt_exec[] */
->+#define FGTREG_ICH_HFGWTR 3 /* GICv5 */
->+/* Indexes into fgt_exec[] (these don't have to line up with read/write) */
-> #define FGTREG_HFGITR 0
->+#define FGTREG_ICH_HFGITR 1 /* GICv5 */
-> 
-> FIELD(HFGRTR_EL2, AFSR0_EL1, 0, 1)
-> FIELD(HFGRTR_EL2, AFSR1_EL1, 1, 1)
->@@ -720,6 +724,45 @@ FIELD(FGWTE3_EL3, TTBR0_EL3, 20, 1)
-> FIELD(FGWTE3_EL3, VBAR_EL3, 21, 1)
-> FIELD(FGWTE3_EL3, GPCBW_EL3, 22, 1)
-> 
->+/* These are the GICv5 fine-grained trap registers */
->+FIELD(ICH_HFGRTR_EL2, ICC_APR_EL1, 0, 1)
->+FIELD(ICH_HFGRTR_EL2, ICC_IDRN_EL1, 1, 1)
->+FIELD(ICH_HFGRTR_EL2, ICC_CR0_EL1, 2, 1)
->+/* Bit 3 is RES1 */
->+FIELD(ICH_HFGRTR_EL2, ICC_HPPIR_EL1, 4, 1)
->+FIELD(ICH_HFGRTR_EL2, ICC_PCR_EL1, 5, 1)
->+FIELD(ICH_HFGRTR_EL2, ICC_ICSR_EL1, 6, 1)
->+FIELD(ICH_HFGRTR_EL2, ICC_IAFFIDR_EL1, 7, 1)
->+FIELD(ICH_HFGRTR_EL2, ICC_PPI_HMRN_EL1, 16, 1)
->+FIELD(ICH_HFGRTR_EL2, ICC_PPI_ENABLERN_EL1, 17, 1)
->+FIELD(ICH_HFGRTR_EL2, ICC_PPI_PENDRN_EL1, 18, 1)
->+FIELD(ICH_HFGRTR_EL2, ICC_PPI_PRIORITYRN_EL1, 19, 1)
->+FIELD(ICH_HFGRTR_EL2, ICC_PPI_ACTIVERN_EL1, 20, 1)
->+/* All RES1 bits in this register */
->+#define ICH_HFGRTR_EL2_RES1_MASK (1 << 3)
->+
->+/* Matches ICH_HFGRTR_EL2, but bits for RO regs are RES0 */
->+FIELD(ICH_HFGWTR_EL2, ICC_APR_EL1, 0, 1)
->+FIELD(ICH_HFGWTR_EL2, ICC_CR0_EL1, 2, 1)
->+FIELD(ICH_HFGWTR_EL2, ICC_PCR_EL1, 5, 1)
->+FIELD(ICH_HFGWTR_EL2, ICC_ICSR_EL1, 6, 1)
->+FIELD(ICH_HFGWTR_EL2, ICC_PPI_ENABLERN_EL1, 17, 1)
->+FIELD(ICH_HFGWTR_EL2, ICC_PPI_PENDRN_EL1, 18, 1)
->+FIELD(ICH_HFGWTR_EL2, ICC_PPI_PRIORITYRN_EL1, 19, 1)
->+FIELD(ICH_HFGWTR_EL2, ICC_PPI_ACTIVERN_EL1, 20, 1)
->+
->+FIELD(ICH_HFGITR_EL2, GICCDEN, 0, 1);
->+FIELD(ICH_HFGITR_EL2, GICCDDIS, 1, 1);
->+FIELD(ICH_HFGITR_EL2, GICCDPRI, 2, 1);
->+FIELD(ICH_HFGITR_EL2, GICCDAFF, 3, 1);
->+FIELD(ICH_HFGITR_EL2, GICCDPEND, 4, 1);
->+FIELD(ICH_HFGITR_EL2, GICCDRCFG, 5, 1);
->+FIELD(ICH_HFGITR_EL2, GICCDHM, 6, 1);
->+FIELD(ICH_HFGITR_EL2, GICCDEOI, 7, 1);
->+FIELD(ICH_HFGITR_EL2, GICCDDI, 8, 1);
->+FIELD(ICH_HFGITR_EL2, GICRCDIA, 9, 1);
->+FIELD(ICH_HFGITR_EL2, GICRCDNMIA, 10, 1);
->+
-> FIELD(FGT, NXS, 13, 1) /* Honour HCR_EL2.FGTnXS to suppress FGT */
-> /* Which fine-grained trap bit register to check, if any */
-> FIELD(FGT, TYPE, 10, 3)
->@@ -798,6 +841,9 @@ typedef enum FGTBit {
->     FGT_HDFGWTR = FGT_W | (FGTREG_HDFGWTR << R_FGT_IDX_SHIFT),
->     FGT_HFGITR = FGT_EXEC | (FGTREG_HFGITR << R_FGT_IDX_SHIFT),
->     FGT_FGWTE3 = FGT_W | (FGTREG_FGWTE3 << R_FGT_IDX_SHIFT),
->+    FGT_ICH_HFGRTR = FGT_RW | (FGTREG_ICH_HFGRTR << R_FGT_IDX_SHIFT),
->+    FGT_ICH_HFGWTR = FGT_W | (FGTREG_ICH_HFGWTR << R_FGT_IDX_SHIFT),
->+    FGT_ICH_HFGITR = FGT_EXEC | (FGTREG_ICH_HFGITR << R_FGT_IDX_SHIFT),
-> 
->     /* Trap bits in HFGRTR_EL2 / HFGWTR_EL2, starting from bit 0. */
->     DO_BIT(HFGRTR, AFSR0_EL1),
->@@ -955,6 +1001,41 @@ typedef enum FGTBit {
->     DO_EL3_BIT(FGWTE3, TTBR0_EL3),
->     DO_EL3_BIT(FGWTE3, VBAR_EL3),
->     DO_EL3_BIT(FGWTE3, GPCBW_EL3),
->+
->+    /*
->+     * Trap bits in ICH_HFGRTR_EL2 / ICH_HFGWTR_EL2, starting from bit 0.
->+     * These are all "trap on 0, don't trap on 1" and don't follow the
->+     * "name starts with 'n' if sense is reversed" convention of the
->+     * main FEAT_FGT registers.
->+     */
->+    DO_REV_BIT(ICH_HFGRTR, ICC_APR_EL1),
->+    DO_REV_BIT(ICH_HFGRTR, ICC_IDRN_EL1),
->+    DO_REV_BIT(ICH_HFGRTR, ICC_CR0_EL1),
->+    DO_REV_BIT(ICH_HFGRTR, ICC_HPPIR_EL1),
->+    DO_REV_BIT(ICH_HFGRTR, ICC_PCR_EL1),
->+    DO_REV_BIT(ICH_HFGRTR, ICC_ICSR_EL1),
->+    DO_REV_BIT(ICH_HFGRTR, ICC_IAFFIDR_EL1),
->+    DO_REV_BIT(ICH_HFGRTR, ICC_PPI_HMRN_EL1),
->+    DO_REV_BIT(ICH_HFGRTR, ICC_PPI_ENABLERN_EL1),
->+    DO_REV_BIT(ICH_HFGRTR, ICC_PPI_PENDRN_EL1),
->+    DO_REV_BIT(ICH_HFGRTR, ICC_PPI_PRIORITYRN_EL1),
->+    DO_REV_BIT(ICH_HFGRTR, ICC_PPI_ACTIVERN_EL1),
->+
->+    /*
->+     * Trap bits in ICH_HFGITR_EL2, starting from bit 0.  These also
->+     * are all "trap on 0".
->+     */
->+    DO_REV_BIT(ICH_HFGITR, GICCDEN),
->+    DO_REV_BIT(ICH_HFGITR, GICCDDIS),
->+    DO_REV_BIT(ICH_HFGITR, GICCDPRI),
->+    DO_REV_BIT(ICH_HFGITR, GICCDAFF),
->+    DO_REV_BIT(ICH_HFGITR, GICCDPEND),
->+    DO_REV_BIT(ICH_HFGITR, GICCDRCFG),
->+    DO_REV_BIT(ICH_HFGITR, GICCDHM),
->+    DO_REV_BIT(ICH_HFGITR, GICCDEOI),
->+    DO_REV_BIT(ICH_HFGITR, GICCDDI),
->+    DO_REV_BIT(ICH_HFGITR, GICRCDIA),
->+    DO_REV_BIT(ICH_HFGITR, GICRCDNMIA),
-> } FGTBit;
-> 
-> #undef DO_BIT
->diff --git a/target/arm/cpu.h b/target/arm/cpu.h
->index 5e52d552a8a..6db66c67362 100644
->--- a/target/arm/cpu.h
->+++ b/target/arm/cpu.h
->@@ -552,11 +552,13 @@ typedef struct CPUArchState {
->          * Fine-Grained Trap registers. We store these as arrays so the
->          * access checking code doesn't have to manually select
->          * HFGRTR_EL2 vs HFDFGRTR_EL2 etc when looking up the bit to test.
->-         * FEAT_FGT2 will add more elements to these arrays.
->+         * These include the trap registers for all features which have
->+         * FGT-style trapping: FEAT_FGT, FEAT_FGWTE3. GICv5, and (when we
->+         * implement it) FEAT_FGT2.
->          */
->-        uint64_t fgt_read[2]; /* HFGRTR, HDFGRTR */
->-        uint64_t fgt_write[3]; /* HFGWTR, HDFGWTR, FGWTE3 */
->-        uint64_t fgt_exec[1]; /* HFGITR */
->+        uint64_t fgt_read[4]; /* HFGRTR, HDFGRTR, unused, ICH_HFGRTR */
->+        uint64_t fgt_write[4]; /* HFGWTR, HDFGWTR, FGWTE3, ICH_HFGWTR */
->+        uint64_t fgt_exec[2]; /* HFGITR, ICH_HFGITR */
-> 
->         /* RME registers */
->         uint64_t gpccr_el3;
 >diff --git a/target/arm/tcg/gicv5-cpuif.c b/target/arm/tcg/gicv5-cpuif.c
->index 1a89f56b94c..7ce3a2cc49a 100644
+>index 7ce3a2cc49a..b636a8fa6b9 100644
 >--- a/target/arm/tcg/gicv5-cpuif.c
 >+++ b/target/arm/tcg/gicv5-cpuif.c
->@@ -979,6 +979,28 @@ static const ARMCPRegInfo gicv5_cpuif_reginfo[] = {
->         .accessfn = access_gicv5_ich_reg,
->         .fieldoffset = offsetof(CPUARMState, gicv5_cpuif.ich_apr_el2),
+>@@ -855,17 +855,20 @@ static const ARMCPRegInfo gicv5_cpuif_reginfo[] = {
+>     {   .name = "ICC_IDR0_EL1", .state = ARM_CP_STATE_AA64,
+>         .opc0 = 3, .opc1 = 0, .crn = 12, .crm = 10, .opc2 = 2,
+>         .access = PL1_R, .type = ARM_CP_CONST | ARM_CP_NO_RAW,
+>+        .fgt = FGT_ICC_IDRN_EL1,
+>         .resetvalue = QEMU_ICC_IDR0,
 >     },
->+    {   .name = "ICH_HFGRTR_EL2", .state = ARM_CP_STATE_AA64,
->+        .opc0 = 3, .opc1 = 4, .crn = 12, .crm = 9, .opc2 = 4,
->+        .access = PL2_RW, .type = ARM_CP_NO_RAW,
->+        .nv2_redirect_offset = 0xb10,
->+        .accessfn = access_gicv5_ich_reg,
->+        .fieldoffset = offsetof(CPUARMState, cp15.fgt_read[FGTREG_ICH_HFGRTR]),
->+        .resetvalue = ICH_HFGRTR_EL2_RES1_MASK,
->+    },
->+    {   .name = "ICH_HFGWTR_EL2", .state = ARM_CP_STATE_AA64,
->+        .opc0 = 3, .opc1 = 4, .crn = 12, .crm = 9, .opc2 = 6,
->+        .access = PL2_RW, .type = ARM_CP_NO_RAW,
->+        .nv2_redirect_offset = 0xb10,
->+        .accessfn = access_gicv5_ich_reg,
->+        .fieldoffset = offsetof(CPUARMState, cp15.fgt_write[FGTREG_ICH_HFGWTR]),
->+    },
->+    {   .name = "ICH_HFGITR_EL2", .state = ARM_CP_STATE_AA64,
->+        .opc0 = 3, .opc1 = 4, .crn = 12, .crm = 9, .opc2 = 7,
->+        .access = PL2_RW, .type = ARM_CP_NO_RAW,
->+        .nv2_redirect_offset = 0xb10,
->+        .accessfn = access_gicv5_ich_reg,
->+        .fieldoffset = offsetof(CPUARMState, cp15.fgt_exec[FGTREG_ICH_HFGITR]),
->+    },
->     /*
->      * Note that DVIR bits RAZ/WI when the PPI isn't assigned to the
->      * current domain, so we will need to mask them when we implement
+>     {   .name = "ICC_ICSR_EL1", .state = ARM_CP_STATE_AA64,
+>         .opc0 = 3, .opc1 = 0, .crn = 12, .crm = 10, .opc2 = 4,
+>         .access = PL1_RW, .type = ARM_CP_NO_RAW,
+>+        .fgt = FGT_ICC_ICSR_EL1,
+>         .fieldoffset = offsetof(CPUARMState, gicv5_cpuif.icc_icsr_el1),
+>         .resetvalue = 0,
+>     },
+>     {   .name = "ICC_IAFFIDR_EL1", .state = ARM_CP_STATE_AA64,
+>         .opc0 = 3, .opc1 = 0, .crn = 12, .crm = 10, .opc2 = 5,
+>         .access = PL1_R, .type = ARM_CP_NO_RAW,
+>+        .fgt = FGT_ICC_IAFFIDR_EL1,
+>         /* ICC_IAFFIDR_EL1 holds the IAFFID only, in its low bits */
+>         .fieldoffset = offsetof(CPUARMState, gicv5.iaffid),
+>         /*
+>@@ -877,83 +880,97 @@ static const ARMCPRegInfo gicv5_cpuif_reginfo[] = {
+>     {   .name = "ICC_PPI_CACTIVER0_EL1", .state = ARM_CP_STATE_AA64,
+>         .opc0 = 3, .opc1 = 0, .crn = 12, .crm = 13, .opc2 = 0,
+>         .access = PL1_RW, .type = ARM_CP_ALIAS | ARM_CP_IO | ARM_CP_NO_RAW,
+>+        .fgt = FGT_ICC_PPI_ACTIVERN_EL1,
+>         .fieldoffset = offsetof(CPUARMState, gicv5_cpuif.ppi_active[0]),
+>         .writefn = gic_ppi_cactive_write,
+>     },
+>     {   .name = "ICC_PPI_CACTIVER1_EL1", .state = ARM_CP_STATE_AA64,
+>         .opc0 = 3, .opc1 = 0, .crn = 12, .crm = 13, .opc2 = 1,
+>         .access = PL1_RW, .type = ARM_CP_ALIAS | ARM_CP_IO | ARM_CP_NO_RAW,
+>+        .fgt = FGT_ICC_PPI_ACTIVERN_EL1,
+>         .fieldoffset = offsetof(CPUARMState, gicv5_cpuif.ppi_active[1]),
+>         .writefn = gic_ppi_cactive_write,
+>     },
+>     {   .name = "ICC_PPI_SACTIVER0_EL1", .state = ARM_CP_STATE_AA64,
+>         .opc0 = 3, .opc1 = 0, .crn = 12, .crm = 13, .opc2 = 2,
+>         .access = PL1_RW, .type = ARM_CP_IO | ARM_CP_NO_RAW,
+>+        .fgt = FGT_ICC_PPI_ACTIVERN_EL1,
+>         .fieldoffset = offsetof(CPUARMState, gicv5_cpuif.ppi_active[0]),
+>         .writefn = gic_ppi_sactive_write,
+>     },
+>     {   .name = "ICC_PPI_SACTIVER1_EL1", .state = ARM_CP_STATE_AA64,
+>         .opc0 = 3, .opc1 = 0, .crn = 12, .crm = 13, .opc2 = 3,
+>         .access = PL1_RW, .type = ARM_CP_IO | ARM_CP_NO_RAW,
+>+        .fgt = FGT_ICC_PPI_ACTIVERN_EL1,
+>         .fieldoffset = offsetof(CPUARMState, gicv5_cpuif.ppi_active[1]),
+>         .writefn = gic_ppi_sactive_write,
+>     },
+>     {   .name = "ICC_PPI_HMR0_EL1", .state = ARM_CP_STATE_AA64,
+>         .opc0 = 3, .opc1 = 0, .crn = 12, .crm = 10, .opc2 = 0,
+>         .access = PL1_R, .type = ARM_CP_IO | ARM_CP_NO_RAW,
+>+        .fgt = FGT_ICC_PPI_HMRN_EL1,
+>         .fieldoffset = offsetof(CPUARMState, gicv5_cpuif.ppi_hm[0]),
+>         .resetvalue = PPI_HMR0_RESET,
+>     },
+>     {   .name = "ICC_PPI_HMR1_EL1", .state = ARM_CP_STATE_AA64,
+>         .opc0 = 3, .opc1 = 0, .crn = 12, .crm = 10, .opc2 = 1,
+>         .access = PL1_R, .type = ARM_CP_IO | ARM_CP_NO_RAW,
+>+        .fgt = FGT_ICC_PPI_HMRN_EL1,
+>         .fieldoffset = offsetof(CPUARMState, gicv5_cpuif.ppi_hm[1]),
+>         .resetvalue = PPI_HMR1_RESET,
+>     },
+>     {   .name = "ICC_HPPIR_EL1", .state = ARM_CP_STATE_AA64,
+>         .opc0 = 3, .opc1 = 0, .crn = 12, .crm = 10, .opc2 = 3,
+>         .access = PL1_R, .type = ARM_CP_IO | ARM_CP_NO_RAW,
+>+        .fgt = FGT_ICC_HPPIR_EL1,
+>         .readfn = gic_icc_hppir_el1_read,
+>     },
+>     {   .name = "ICC_PPI_ENABLER0_EL1", .state = ARM_CP_STATE_AA64,
+>         .opc0 = 3, .opc1 = 0, .crn = 12, .crm = 10, .opc2 = 6,
+>         .access = PL1_RW, .type = ARM_CP_IO | ARM_CP_NO_RAW,
+>+        .fgt = FGT_ICC_PPI_ENABLERN_EL1,
+>         .fieldoffset = offsetof(CPUARMState, gicv5_cpuif.ppi_enable[0]),
+>         .writefn = gic_ppi_enable_write,
+>     },
+>     {   .name = "ICC_PPI_ENABLER1_EL1", .state = ARM_CP_STATE_AA64,
+>         .opc0 = 3, .opc1 = 0, .crn = 12, .crm = 10, .opc2 = 7,
+>         .access = PL1_RW, .type = ARM_CP_IO | ARM_CP_NO_RAW,
+>+        .fgt = FGT_ICC_PPI_ENABLERN_EL1,
+>         .fieldoffset = offsetof(CPUARMState, gicv5_cpuif.ppi_enable[1]),
+>         .writefn = gic_ppi_enable_write,
+>     },
+>     {   .name = "ICC_PPI_CPENDR0_EL1", .state = ARM_CP_STATE_AA64,
+>         .opc0 = 3, .opc1 = 0, .crn = 12, .crm = 13, .opc2 = 4,
+>         .access = PL1_RW, .type = ARM_CP_ALIAS | ARM_CP_IO | ARM_CP_NO_RAW,
+>+        .fgt = FGT_ICC_PPI_PENDRN_EL1,
+>         .fieldoffset = offsetof(CPUARMState, gicv5_cpuif.ppi_pend[0]),
+>         .writefn = gic_ppi_cpend_write,
+>     },
+>     {   .name = "ICC_PPI_CPENDR1_EL1", .state = ARM_CP_STATE_AA64,
+>         .opc0 = 3, .opc1 = 0, .crn = 12, .crm = 13, .opc2 = 5,
+>         .access = PL1_RW, .type = ARM_CP_ALIAS | ARM_CP_IO | ARM_CP_NO_RAW,
+>+        .fgt = FGT_ICC_PPI_PENDRN_EL1,
+>         .fieldoffset = offsetof(CPUARMState, gicv5_cpuif.ppi_pend[1]),
+>         .writefn = gic_ppi_cpend_write,
+>     },
+>     {   .name = "ICC_PPI_SPENDR0_EL1", .state = ARM_CP_STATE_AA64,
+>         .opc0 = 3, .opc1 = 0, .crn = 12, .crm = 13, .opc2 = 6,
+>         .access = PL1_RW, .type = ARM_CP_IO | ARM_CP_NO_RAW,
+>+        .fgt = FGT_ICC_PPI_PENDRN_EL1,
+>         .fieldoffset = offsetof(CPUARMState, gicv5_cpuif.ppi_pend[0]),
+>         .writefn = gic_ppi_spend_write,
+>     },
+>     {   .name = "ICC_PPI_SPENDR1_EL1", .state = ARM_CP_STATE_AA64,
+>         .opc0 = 3, .opc1 = 0, .crn = 12, .crm = 13, .opc2 = 7,
+>         .access = PL1_RW, .type = ARM_CP_IO | ARM_CP_NO_RAW,
+>+        .fgt = FGT_ICC_PPI_PENDRN_EL1,
+>         .fieldoffset = offsetof(CPUARMState, gicv5_cpuif.ppi_pend[1]),
+>         .writefn = gic_ppi_spend_write,
+>     },
+>     {   .name = "ICC_APR_EL1", .state = ARM_CP_STATE_AA64,
+>         .opc0 = 3, .opc1 = 1, .crn = 12, .crm = 0, .opc2 = 0,
+>         .access = PL1_RW, .type = ARM_CP_IO | ARM_CP_NO_RAW,
+>+        .fgt = FGT_ICC_APR_EL1,
+>         .readfn = gic_icc_apr_el1_read,
+>         .writefn = gic_icc_apr_el1_write,
+>         .resetfn = gic_icc_apr_el1_reset,
+>@@ -961,6 +978,7 @@ static const ARMCPRegInfo gicv5_cpuif_reginfo[] = {
+>     {   .name = "ICC_CR0_EL1", .state = ARM_CP_STATE_AA64,
+>         .opc0 = 3, .opc1 = 1, .crn = 12, .crm = 0, .opc2 = 1,
+>         .access = PL1_RW, .type = ARM_CP_IO | ARM_CP_NO_RAW,
+>+        .fgt = FGT_ICC_CR0_EL1,
+>         .readfn = gic_icc_cr0_el1_read,
+>         .writefn = gic_icc_cr0_el1_write,
+>         .resetfn = gic_icc_cr0_el1_reset,
+>@@ -968,6 +986,7 @@ static const ARMCPRegInfo gicv5_cpuif_reginfo[] = {
+>     {   .name = "ICC_PCR_EL1", .state = ARM_CP_STATE_AA64,
+>         .opc0 = 3, .opc1 = 1, .crn = 12, .crm = 0, .opc2 = 2,
+>         .access = PL1_RW, .type = ARM_CP_IO | ARM_CP_NO_RAW,
+>+        .fgt = FGT_ICC_PCR_EL1,
+>         .readfn = gic_icc_pcr_el1_read,
+>         .writefn = gic_icc_pcr_el1_write,
+>         .resetfn = gic_icc_pcr_el1_reset,
+>@@ -1102,6 +1121,7 @@ void define_gicv5_cpuif_regs(ARMCPU *cpu)
+>                 .opc0 = 3, .opc1 = 0, .crn = 12,
+>                 .crm = 14 + (i >> 3), .opc2 = i & 7,
+>                 .access = PL1_RW, .type = ARM_CP_IO | ARM_CP_NO_RAW,
+>+                .fgt = FGT_ICC_PPI_PRIORITYRN_EL1,
+>                 .fieldoffset = offsetof(CPUARMState, gicv5_cpuif.ppi_priority[i]),
+>                 .writefn = gic_ppi_priority_write, .raw_writefn = raw_write,
+>             };
 >-- 
 >2.43.0
 >
