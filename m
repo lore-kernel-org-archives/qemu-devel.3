@@ -1,101 +1,57 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24C29606A32D
-	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 12:52:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0D99606A32D
+	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 12:54:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=pCNT0Go/
+	dkim=pass (2048-bit key, unprotected) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=d1P0IroD
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZSlW-0007Fv-RN; Fri, 04 Dec 2026 07:51:55 -0500
+	id 1xZSo2-0008LI-Em; Fri, 04 Dec 2026 07:54:31 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xZSlV-0007FR-Lg
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 07:51:53 -0500
-Received: from mail-wm1-x335.google.com ([2a00:1450:4864:20::335])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xZSlT-0000jk-Oy
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 07:51:53 -0500
-Received: by mail-wm1-x335.google.com with SMTP id
- 5b1f17b1804b1-4a207b02a2cso7030875e9.1
- for <qemu-devel@nongnu.org>; Fri, 04 Dec 2026 04:51:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796388710; x=1796993510; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :user-agent:references:in-reply-to:subject:cc:to:from:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=w9lPXSe1tTtKXxiqXqYUOvLsxN7Q98vYuuxuiEu48R8=;
- b=pCNT0Go/XKFC7wld1n4VKiwNzf9EzdgWeLDc1VEoTM0beZ4oB1MdGGbBZBvv5iyQ3t
- BxQqUEDAujWuLBQ++XmP2Qy1q6YLjxi8qbpBsdTdd/elvLvUpsEsNoQoX+zmuYqQKfFP
- 1r2P43Z9+PSjeCeSgs6HbrrkHwebOUH+HZmjw2goWKKKQjGhVr4Cy2+qQcCS8tHnxSTc
- tcxSVB8KCM4a8kNOLHND87+cSYuNr6wcGAes4EQuIl/AiY+eZueon2LLkPwHGzMMmU4B
- derv1+IWPQFWedJdxKdEnwSySDAXP3StcPSPGBbHBEdAZRWw8gD4MNdsaG1Yb3ASkIxb
- LO6w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796388710; x=1796993510;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :user-agent:references:in-reply-to:subject:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=w9lPXSe1tTtKXxiqXqYUOvLsxN7Q98vYuuxuiEu48R8=;
- b=HOgDMEof7I8gHdF7Tba12NS1AuK4jXEoOVP5Z59MMjs06FbZ43nNmysB2nOOFdUoFh
- 1M2xHW431frkzjugCX6SlRcWkL6cuEK5+WiB3GZjcCDZNevBNYaPSFASHUPf0Kb9RKF8
- 96KuSAXF5mxC74AuVuJm8rmBeipP+EuaNQRddthh50JGQTvQrAQ9l1DyGEyJGmfjno8b
- D/LD3sgxSWtvr/OVYO7+BqpqrU14bLICbuX585t8yr42uNBUdEu2DNyMqdrk7Ol2Rmfc
- qr+3eodw1PHXvJXgiPMKk6OWLNg9TLmIoYA0XpvcwNgBwhQECqBMqZXWd2h+6QLObpSz
- SFRg==
-X-Forwarded-Encrypted: i=1;
- AL+hErEdOZ1ljzLUvfT2CP07E0GIXWGvZVh7YhFCAvz6o66N/CIcF0Y3R9uMHjRk4jy4v7ipiHPyezVtcOLa@nongnu.org
-X-Gm-Message-State: APuU4Z/aM3xy7k8zKraQxXwa0l/pb6kuKpQDyuNv2YNx88uJesla1/oD
- wIlalZgEgKcNiOjCT5bh1djjay109qxYGDrwtm8M77aSaukJBPhEDdbD38hsvGhkr2E=
-X-Gm-Gg: AZFdTZcbClqBL8u+60ygfKrgUycE7Nr8AKXg99WA79N0wfgWYyoEOC7jwz4a3+WnFwS
- bwS4493lkfvYp4qoa1ELaAxpLz4hJbcrtcxJF5IXr6MuV9GInvMX8uwWGacUMNvBrzR3jCwhHYa
- Bo5drylCB8CmPc8jdtBAjVNxjmSVkLaL96ioXZESRV0Z6u0KDSAL7zNRbRfWb5ayFGCk+GSoJhq
- JyKG9GvT2/bYSD5w84c3b3ADv0n2F5m8dxBy+7GbzFaECu+OXguWb6fq3+pgqsoxdtcrSS4itWC
- 5Ip0Ajfka+SV7gLma7hgvoiqwiG2oj+hHzLqiYD9chiaHkCp31z3lg9yPScEeOl/KinGo5lRSMg
- 3kHccdx2yU7wk+lT7mwvKTfD3tiVNGB/Ny9ylPW7S2l9VkEKc1+BVZEjZ/+lUTK55YZhySsVHv9
- dAXJJ8KsvrtEtg9m3XNEWLHo67IHIXok/pxtp2G1T6noVMTo2WeBiBiwe+IS1BT2iMN6+QvxPcF
- rgNPbn1MRJqCUIUscHbjtFsvZpEF3hL/R/hWREoHQOM/yaTCyAO9kXMUhJJeW1meLy2ipZ7S+c5
- l346aJ/dFJM1/vxM150Fu2ot7YHI
-X-Received: by 2002:a05:600c:4e42:b0:4bb:875b:f23f with SMTP id
- 5b1f17b1804b1-4bbeb90f3c6mr39843585e9.33.1796388710192; 
- Fri, 04 Dec 2026 04:51:50 -0800 (PST)
-Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bbdff53b41sm175818025e9.0.2026.12.04.04.51.48
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 04:51:49 -0800 (PST)
-Received: from draig (localhost [IPv6:::1])
- by draig.lan (Postfix) with ESMTP id 289FD5F8D7;
- Fri, 04 Dec 2026 12:51:48 +0000 (GMT)
-From: =?utf-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
-To: Honglei Huang <honghuan@amd.com>
-Cc: <dmitry.osipenko@collabora.com>,  <odaki@rsg.ci.i.u-tokyo.ac.jp>,
- <Ray.Huang@amd.com>,  <mst@redhat.com>,  <cohuck@redhat.com>,
- <pbonzini@redhat.com>,  <qemu-devel@nongnu.org>
-Subject: Re: [RFC PATCH v8 4/5] linux-headers: Update to
- v7.4-rc2-userptr-v11 for readonly blob (!UPSTREAM)
-In-Reply-To: <20261203014352.1792475-5-honghuan@amd.com> (Honglei Huang's
- message of "Thu, 3 Dec 2026 09:43:51 +0800")
-References: <20261203014352.1792475-1-honghuan@amd.com>
- <20261203014352.1792475-5-honghuan@amd.com>
-User-Agent: mu4e 1.14.5-pre2; emacs 30.1
-Date: Fri, 04 Dec 2026 12:51:48 +0000
-Message-ID: <87ik19xl7f.fsf@draig.linaro.org>
+ (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>) id 1xZSnv-0008Jc-G2
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 07:54:24 -0500
+Received: from isrv.corpit.ru ([212.248.84.144])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>) id 1xZSnt-0000rI-BQ
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 07:54:23 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
+ t=1796388857; bh=ABRnC0mEKlqlJn1YFAuReocAPZtehuB+M8dKh0mPzE8=;
+ h=Date:Subject:To:References:From:In-Reply-To;
+ b=d1P0IroDJMeallG4jHJ7DDAgR34hWazigJpztAs+H6z6YWLiOYYU9k9XhcYbzjVbf
+ BXw6c6XtTZvtOgZ2ndrZmPX/mZUW23WDx7emEB+ISm0F4OMEKI9sSy3P3oSrlo4zjE
+ sqmN/LizMXQDQ83WmPM9fp2epcdLG7t3M7RVmwHdmgZBhcKuYYCbWqbI8QLVmyGRsc
+ Sx82i1c/b7GtqAZZMVn5HVAETni/F70n2lTPekz2GqLaEcTM5YirOMF4acbY6Nwl9b
+ mVLdLDjqqUYYsX9sv4OMGeB6DugmLa6N3RV+lSK4ezsU1b2E9rcqY55fKBEhisvh90
+ RyZIgvAzps9ZQ==
+Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
+ by isrv.corpit.ru (Postfix) with ESMTP id 1CBD11ECA41;
+ Fri, 04 Dec 2026 15:54:17 +0300 (MSK)
+Received: from [192.168.177.130] (mjt.wg.tls.msk.ru [192.168.177.130])
+ by tsrv.corpit.ru (Postfix) with ESMTP id E4FB74708E4;
+ Fri, 04 Dec 2026 15:54:16 +0300 (MSK)
+Message-ID: <1c6795d7-646b-474f-b1be-89013d8567ab@tls.msk.ru>
+Date: Fri, 4 Dec 2026 15:54:16 +0300
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2a00:1450:4864:20::335;
- envelope-from=alex.bennee@linaro.org; helo=mail-wm1-x335.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+User-Agent: Mozilla Thunderbird
+Subject: Re: Security support scope of WHPX in QEMU 11.1.4
+To: Badie Triki <trikibadie@gmail.com>, qemu-devel@nongnu.org
+References: <CAAy6j2jPxJxVSak9U0AzaDC075zzvnwz7W=voOaf9hTpGfWpSA@mail.gmail.com>
+Content-Language: en-US, ru-RU
+From: Michael Tokarev <mjt@tls.msk.ru>
+In-Reply-To: <CAAy6j2jPxJxVSak9U0AzaDC075zzvnwz7W=voOaf9hTpGfWpSA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=212.248.84.144; envelope-from=mjt@tls.msk.ru;
+ helo=isrv.corpit.ru
+X-Spam_score_int: -19
+X-Spam_score: -2.0
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -108,55 +64,32 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Honglei Huang <honghuan@amd.com> writes:
+On 12/4/26 00:08, Badie Triki wrote:
+> Hello QEMU maintainers,
+> 
+> We are evaluating QEMU 11.1.4 with WHPX on Windows 11 x64 for an
+> isolated, offline Linux guest.
+> 
+> Could you please clarify:
+> 
+> - Is WHPX covered by the QEMU virtualization security support policy
+> in version 11.1.4?
 
-> Add VIRTIO_GPU_F_BLOB_READONLY and VIRTIO_GPU_BLOB_FLAG_USE_READONLY
-> to the imported virtio-gpu header.
->
-> The kernel series adding them is not merged yet:
-> https://lore.kernel.org/all/20261202101658.1209083-1-honghuan@amd.com/
+As one of the people who makes qemu stable releases possible, I can
+say I omit all WHPX changes when doing stable updates.  It's been
+decided this subsystem isn't only ready for security support, but
+for any support in the stable series, yet.  In particular, in 11.1.x,
+there's no single change related to this subsystem, while there were
+multiple bug fixes posted and applied.
 
-This should be merged with 1/5 I think.
+Thanks,
 
->
-> Signed-off-by: Honglei Huang <honghuan@amd.com>
-> ---
->  include/standard-headers/linux/virtio_gpu.h | 5 +++++
->  1 file changed, 5 insertions(+)
->
-> diff --git a/include/standard-headers/linux/virtio_gpu.h b/include/standa=
-rd-headers/linux/virtio_gpu.h
-> index 976bd225875..95819d4a24c 100644
-> --- a/include/standard-headers/linux/virtio_gpu.h
-> +++ b/include/standard-headers/linux/virtio_gpu.h
-> @@ -72,6 +72,10 @@
->   * must be aligned to that value.
->   */
->  #define VIRTIO_GPU_F_BLOB_ALIGNMENT      5
-> +/*
-> + * VIRTIO_GPU_BLOB_FLAG_USE_READONLY
-> + */
-> +#define VIRTIO_GPU_F_BLOB_READONLY       6
->=20=20
->  enum virtio_gpu_ctrl_type {
->  	VIRTIO_GPU_UNDEFINED =3D 0,
-> @@ -415,6 +419,7 @@ struct virtio_gpu_resource_create_blob {
->  #define VIRTIO_GPU_BLOB_FLAG_USE_MAPPABLE     0x0001
->  #define VIRTIO_GPU_BLOB_FLAG_USE_SHAREABLE    0x0002
->  #define VIRTIO_GPU_BLOB_FLAG_USE_CROSS_DEVICE 0x0004
-> +#define VIRTIO_GPU_BLOB_FLAG_USE_READONLY     0x0008
->  	/* zero is invalid blob mem */
->  	uint32_t blob_mem;
->  	uint32_t blob_flags;
-
---=20
-Alex Benn=C3=A9e
-Virtualisation Tech Lead @ Linaro
+/mjt
 
