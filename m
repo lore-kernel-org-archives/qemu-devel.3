@@ -1,96 +1,118 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 597BF606A322
-	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 21:27:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F440606A322
+	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 22:13:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tN9VcyHs
+	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=KtPXd392
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZaoG-00020s-DX; Fri, 04 Dec 2026 16:27:16 -0500
+	id 1xZbW1-0002P4-Vo; Fri, 04 Dec 2026 17:12:30 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <nicksampanis@gmail.com>)
- id 1xZant-0001yY-RX
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 16:27:00 -0500
-Received: from mail-wr1-x429.google.com ([2a00:1450:4864:20::429])
+ (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
+ id 1xZbW0-0002Nr-5H
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 17:12:28 -0500
+Received: from mail-yx1-xb132.google.com ([2607:f8b0:4864:20::b132])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <nicksampanis@gmail.com>)
- id 1xZanr-0006Qa-6w
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 16:26:52 -0500
-Received: by mail-wr1-x429.google.com with SMTP id
- ffacd0b85a97d-4a358881793so746246f8f.0
- for <qemu-devel@nongnu.org>; Fri, 04 Dec 2026 13:26:50 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
+ id 1xZbVw-0001e7-AI
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 17:12:27 -0500
+Received: by mail-yx1-xb132.google.com with SMTP id
+ 956f58d0204a3-67be4f2f4d4so1573210d50.2
+ for <qemu-devel@nongnu.org>; Fri, 04 Dec 2026 14:12:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796422342; cv=none;
+ d=google.com; s=arc-20260327;
+ b=ZeteRhw6YdGCd/iEDJmKJZN/7GCaDW99vEn7hqPelL+ibnKcwlxaR/85m63WGiu9SG
+ arUXGJEXnvujP6VZkVHO9bqK2JhEHQZtCrrS2hkforqDCwq6UTRWiWPIoCnRCVB7/5TT
+ Qd/5VQ5XtunIg5OG5T8gigijHJbER8zSC6nq3aAtmx8hvHEogKNXephP1lAt6kHj8iSI
+ ibHTcyq84IBDNS1kJwT1al1aFahGh8mgv4FTCMdaXy8VewW05TMmQb7c9nDG33mc6Knh
+ Z7uI1hjUgZH31yDVMWezsI5z2x2spRlmMXP9Quo7hJhAvxVCLVvjiU/ZMpuWPh5vWFYM
+ OV3A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=y4pqATvFCOdTLqBHZfguLEvbp0NJwafydE2P4xoR2as=;
+ fh=xAkmIg3Sya70LqO+NaDlKqzNxc0+JTuomvjmrUessQQ=;
+ b=VpqPFERu92izamBI5Orcxl3zTC4NuSsCQFfrqApHyYoyHvapkgrJDKJnNZmozjvKvm
+ /gMaRfxBlOo2NSAw4IwNxUIPVo4q6oidnyxgdUu7ZOFqak5bzXbTeO+0sd6pPERubWwi
+ wH+Hp8hIJCagXXjSrrBM/lRuyAeh4OL+/Oh1aKx1OZwg6DJ0F2KIe7ciZM6bHkaQ6MNA
+ OrO0Yp7S9c/v91n5imwNH/iN5DyDgvKOpYeoLkzcQC98CMwio4JsZIoDI/b8Dyqmkq6i
+ 02nOK+SNnxO8LTB7NLUVA0qBpKhfGrYI83M25LswlETV9TuuzL12+RrxSYQmT6G4h19x
+ mLvA==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796419609; x=1797024409; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=E3HaSAVXllIZvkgNqUfDCLygNbkDoFkfIOI9cjClxhM=;
- b=tN9VcyHs4u4WSUUWuroF/BG2yz4QS3BQ1RJ6LGdW1IepKxJHwRkinT5eGjdOrRqJv9
- hq55PBLapYCKRA9U7UsO6Rd5PF87JRlwCOKA7zSOJV1gFGlRbmRJnSu/khQvn0CPRXxT
- sz8jCLtPD63klyqTKiGRf+2PftxagXxQVzBeVUzokq9PrNn51CqeBxGmlSACNPfcsbZZ
- Dk20edCuMKJY7BAVKzDbhYJ+9jV46f+HzAvyE7eHfcR1ttwITbp1PruSuHX67mam8nNv
- Sgfk4y++feoZGur56hnOzBEuSXo3x4BrvFaOn1znqFgysB8KQ+f7hyM14UVjdFVGQtS7
- Oz2Q==
+ d=tenstorrent.com; s=google; t=1796422342; x=1797027142; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=y4pqATvFCOdTLqBHZfguLEvbp0NJwafydE2P4xoR2as=;
+ b=KtPXd392acnXVG032eVJbvuiySccw/4Amq1nZkq1Igyyu/jcih72rOEYPSVu+aWvq9
+ aNF+axNPzV56YxS5mhZJjg7h1a7Hy+AhM2KDMxRS7Zkj6w4GCKKmMGtQ603QUnmbin3m
+ 3DQZxWx444eUKOKWQygSf3qDP5x1X/C+lVQ2pFevuEpSW/hQueXbjcrEu5ZT/MAHvCse
+ rl2r0LXUX2A28dkiGjUnAuRjM6gCMNCDHQQzAO++ToIsjHIq5D8RPUVmUfGoR3U/meFA
+ fj13u3kbX/2/BwZtItlzRHuHRVOHUiQAEp/s/sAkGH3C4wTZKn267w1ore2YF0wfZ816
+ FS8Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796419609; x=1797024409;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=E3HaSAVXllIZvkgNqUfDCLygNbkDoFkfIOI9cjClxhM=;
- b=v29Vq3xgMlRzdPb8CXdg9qQV8qIMZk8JEuoa2xAmlKTiwX+6enTx8QTcxZFT3QnhIh
- LnH26FyLxPLNI2PiSoUZjqG4uzomZayposuTuTqFzfIWv5bPE9AB/+ARRmeMGCtz7zeV
- db2XBQ/KkLpT5jPaKrzR9T4VgOOVbCiuHf8fwqZC4NONCjxUDek7SN0zdr+30zSeVrZo
- 9xBkxVbJ55cxKVNfiJS1g+4WjrAUPtcoVdC17Xgr+vs7VCtuc2HBSJ36FrDAgD7HYSzp
- xBxuvBWlKbAfhSiReMb4JbI5tWdlURg0xqzdaJA778DQaKkvNMp5PSw8iCGvSZJcLjiX
- Eh2w==
-X-Gm-Message-State: AB4q+uEP3oBsN7Y1HeOExIgWw0ISywH606IUEAoR5TVYTaexgQQQrs1p
- MMVKU7pl8O8dy6Wz6/j66yDPs/mDr45zk+prp09e9OSQWqwS7zmi7Veb1/OWFHhLKbw=
-X-Gm-Gg: AZFdTZeNIzI910SF1j3nZBSnB6WG+rIeR+0oDsOxJ+B0Jv1gYLP3TIm4FUqdPly1fME
- ShomK1ATa9wg5ysc+UMqbqOi5TRZyvBlvlOgETVRCwVTTksAQFL3dv+PAOsJ0hm3hDnbHAmoj3I
- 1fBJqL9ik8/Hsq6kxSBldLFOHqVNpGGIeXE2i5DHECKnvvxnfhsSFiuDJUcU4dArVO0SDcwsO/f
- QB2Bo7RlZ61fWUZSQYmM5ZP+NN1uxHF1yQOQdGf+IxafDjBXS3ZdMTXU/25bhl3uAH0OKxerl+/
- ZUut3X4CWAsunrpR/4UIAMaI6luG1zZwdv2iKdQ3dRgkQtuICLviZUSoCshAnTc+L1cqTE+Eb2X
- +y5xusrOOM0/kq8QM/aHps0nUHwIl0eEqJuxbHIYx8nHziCbKxzDwYt5wrWeozr2Tw6+6ExfIMT
- sexxbwt+k7MtS9fTA1wy80OzrICbYFhar0HlhjQZnBoV+7s2fdHRC5BBtcH/TH4ooAnqSt6Sb5/
- HJ4HVW/eDgDw9Nqxx837gqWJQOundDdD7Xybhs5LrJcw8O9xRX4hHH87ic9QrcUHneVw3F4Hl4K
- WS+oLYlhonN/EI77aLVD4j6DMDU7wi1F/gT7d4VPObxJ3j7RzrvcRW/ucsuWSShQfhLd3ghR+rs
- a8Cre/YInrgpR/HhEG1q5rUtoXg==
-X-Received: by 2002:a5d:5888:0:b0:4cf:4a06:5d26 with SMTP id
- ffacd0b85a97d-4d1ec91ac6fmr6320564f8f.51.1796419608525; 
- Fri, 04 Dec 2026 13:26:48 -0800 (PST)
-Received: from DESKTOP-ECOGLG7 (ppp079166142084.access.hol.gr. [79.166.142.84])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d1723b8ab8sm7469726f8f.20.2026.12.04.13.26.47
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 13:26:48 -0800 (PST)
-From: Nick Sampanis <nicksampanis@gmail.com>
-X-Google-Original-From: Nick Sampanis <Nicksampanis@gmail.com>
-To: qemu-devel@nongnu.org
-Cc: Paolo Bonzini <pbonzini@redhat.com>,
- Richard Henderson <richard.henderson@linaro.org>,
- Nick Sampanis <Nicksampanis@gmail.com>
-Subject: [PATCH 1/3] target/i386/tcg: Set accessed bit on CS,
- SS and TSS segment loads
-Date: Fri,  4 Dec 2026 23:26:38 +0200
-Message-ID: <20261204212641.2770-2-Nicksampanis@gmail.com>
-X-Mailer: git-send-email 2.51.2
-In-Reply-To: <20261204212641.2770-1-Nicksampanis@gmail.com>
-References: <20261204212641.2770-1-Nicksampanis@gmail.com>
+ d=1e100.net; s=20260707; t=1796422342; x=1797027142;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=y4pqATvFCOdTLqBHZfguLEvbp0NJwafydE2P4xoR2as=;
+ b=T1S7LAAuVZWFIHjCAJhaG01OZFMntSlhiv/hbGKDrGZDgxclTHF4hoLdJkN699iRmi
+ KtU1M4p8ocwZRtgBYa1uRH5S8aDrzHgOC5tqAyBvfHGLxDNWX/mXdodNW4HmEBxPj/KO
+ 1ik0e4S6PClt8BxmhpjTNIJmWxKtGUgRz+AGAgDyAQtE7TNEEihddXTXxIcrI6bU/NNg
+ vHIfvyv3WZPD0oPeVsZWEXWXigY6SKB8bkpRIsNy7D3gdGzyFs1rDM+OpTbkJwGd+dKm
+ gOVjxIJcnYzKceIAfimE8h75n5iXYyg8XGxngLx/Nq3LJqpD/p8Zru3Ufv3DxjQOjImI
+ NPmQ==
+X-Gm-Message-State: AB4q+uGQyiwEehqle01ABHfnCaAcC/+lbUjwq2Ltp4iHmPasa8rr6nO+
+ MHyA30cIZbwhn2gld4+3XzgX5r7kd/su2PUjDcZmzVle1JAnQO/wha+0B40hHcqYDCNIcef0FCq
+ wn+CI8p0mbEBFpWAYySEenWQpbsKqpnxSJ2haSQv+2g==
+X-Gm-Gg: AZFdTZf8fxDDRVyCR7mr0647VdOP0nrtZXT4tiCWN7YXnHtRRSaMNbzpNrDtl7zVwbR
+ oxzrGeyx4S0fbC1yTrwkDSopoY/RqqEgpLjaOv14O8LDIdA93sKsmhW1lsMC2qbgJhLy55/CZKF
+ WYLzlGkoKAcosTM59xTV8MOhdqAfkaWj/HSB7WSsQeEpx7jHshnTBhnPTSLmpMXtFt+i0ItswQU
+ mFfKRRdWawRc1XUbYayPg1aU2ub4ITzw2d0xqww89OL1m9ZliFBRDZ0pwQwO3kH/XkHZnXcOEUD
+ lpYy9v/fgrJBgF98kIGdv7TRwRNCqiinc8msbSCZoVIhahnlxs6yCbsEYdOmdXS6AjHcbRds29l
+ ushLVCY3C9TNX41WCknZLiGTCIU4NmpqXsZ3XUK7Y11OH7thBZC0xzW1RW1ozurgatP35yR5jFU
+ MeL1+gBVgHXGk2jnMTqNg0bUZphA==
+X-Received: by 2002:a05:690e:1388:b0:67d:b34c:9f07 with SMTP id
+ 956f58d0204a3-67f72435003mr1777374d50.78.1796422342087; Fri, 04 Dec 2026
+ 14:12:22 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::429;
- envelope-from=nicksampanis@gmail.com; helo=mail-wr1-x429.google.com
-X-Spam_score_int: -10
-X-Spam_score: -1.1
-X-Spam_bar: -
-X-Spam_report: (-1.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FORGED_GMAIL_RCVD=1,
- FREEMAIL_FROM=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+References: <20261129-spacemit_k3-v2-0-462c078463e9@oss.tenstorrent.com>
+ <20261129-spacemit_k3-v2-1-462c078463e9@oss.tenstorrent.com>
+ <DNBUBRQPFITP.A72LJV6DRZ92@pigmoral.tech>
+In-Reply-To: <DNBUBRQPFITP.A72LJV6DRZ92@pigmoral.tech>
+From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+Date: Fri, 4 Dec 2026 16:12:11 -0600
+X-Gm-Features: Aa3M54rR7XWxBmrVAUeTHgCCYMkEboPxblsur0tZevX78gHjF_TaZiQOIYrBUS0
+Message-ID: <CAEev2e9GfhTqAo48qf2YwUAjJPtEcuuPgpAWERKUBuADnfnAzw@mail.gmail.com>
+Subject: Re: [PATCH v2 1/9] target/riscv: Add Spacemit X100 CPU type
+To: Junhui Liu <junhui.liu@pigmoral.tech>
+Cc: qemu-devel@nongnu.org, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Alistair Francis <alistair.francis@wdc.com>, Weiwei Li <liwei1518@gmail.com>, 
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ Liu Zhiwei <zhiwei_liu@linux.alibaba.com>, 
+ Chao Liu <chao.liu@processmission.com>, qemu-riscv@nongnu.org, 
+ Jeuk Kim <jeuk20.kim@samsung.com>, Alistair Francis <alistair@alistair23.me>, 
+ Paolo Bonzini <pbonzini@redhat.com>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, mps@arvanta.net, 
+ tgamblin@baylibre.com, w1355457260@gmail.com, 
+ qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2607:f8b0:4864:20::b132;
+ envelope-from=asrinivasan@tenstorrent.com; helo=mail-yx1-xb132.google.com
+X-Spam_score_int: -19
+X-Spam_score: -2.0
+X-Spam_bar: --
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_NONE=-0.0001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -102,174 +124,127 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The accessed bit isn't set for the CS, SS, TSS segments in LDT/GDT entry
-and in the segments cache (env) when loading a segment, like it's set
-for data segments in helper_load_seg().
+Hi Junhui,
 
-According to SDM (Vol. 3A 3.4.5.1), the accessed bit indicates whether
-a segment has been accessed since the last time the OS cleared the bit.
-I found this bug while I was trying to add VMX support in QEMU and
-one of the checks of vmlaunch is to check guest segment registers
-(SDM Vol. 3C 29.3.1.2), where in non virtual-8086 mode, the CS type
-must have the accessed bit set. Otherwise VM entry fails.
+On Fri, Dec 4, 2026 at 3:28=E2=80=AFAM Junhui Liu <junhui.liu@pigmoral.tech=
+> wrote:
+>
+> Hi Anirudh,
+>
+> Thanks for your work.
+>
+> On Mon Nov 30, 2026 at 1:09 AM CST, Anirudh Srinivasan wrote:
+> > Adds a CPU definition for the X100 cores present in the Spacemit K3 SoC=
+.
+> > The CPU definition is based on information from datasheet[1] and Linux
+> > device tree. The custom CSRs are based on what the Spacemit K3 bootrom,
+> > U-Boot SPL and OpenSBI write to during the boot process.
+> >
+> > [1] https://github.com/spacemit-com/docs-chip/tree/main/en/key_stone/k3
+> >
+> > Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+>
+> [...]
+>
+> > +
+> > +        /* ISA extensions */
+> > +        .cfg.mmu =3D true,
+> > +        .cfg.vlenb =3D 256 >> 3,
+> > +        .cfg.elen =3D 64,
+> > +        .cfg.pmp =3D true,
+> > +        .cfg.pmp_regions =3D 16,
+> > +        .cfg.cbom_blocksize =3D 64,
+> > +        .cfg.cbop_blocksize =3D 64,
+> > +        .cfg.cboz_blocksize =3D 64,
+> > +        .cfg.ext_zic64b =3D true,
+> > +        .cfg.ext_zicbom =3D true,
+> > +        .cfg.ext_zicbop =3D true,
+> > +        .cfg.ext_zicboz =3D true,
+> > +        .cfg.ext_zicntr =3D true,
+> > +        .cfg.ext_zicond =3D true,
+> > +        .cfg.ext_zicsr =3D true,
+> > +        .cfg.ext_zifencei =3D true,
+> > +        .cfg.ext_zihintntl =3D true,
+> > +        .cfg.ext_zihintpause =3D true,
+> > +        .cfg.ext_zihpm =3D true,
+> > +        .cfg.ext_zimop =3D true,
+> > +        .cfg.ext_zawrs =3D true,
+> > +        .cfg.ext_zfa =3D true,
+> > +        .cfg.ext_zfbfmin =3D true,
+> > +        .cfg.ext_zfh =3D true,
+> > +        .cfg.ext_zfhmin =3D true,
+> > +        .cfg.ext_zcb =3D true,
+> > +        .cfg.ext_zcmop =3D true,
+> > +        .cfg.ext_zba =3D true,
+> > +        .cfg.ext_zbb =3D true,
+> > +        .cfg.ext_zbc =3D true,
+> > +        .cfg.ext_zbs =3D true,
+> > +        .cfg.ext_zkt =3D true,
+> > +        .cfg.ext_zvbb =3D true,
+> > +        .cfg.ext_zvbc =3D true,
+> > +        .cfg.ext_zvfbfmin =3D true,
+> > +        .cfg.ext_zvfbfwma =3D true,
+> > +        .cfg.ext_zvfh =3D true,
+> > +        .cfg.ext_zvfhmin =3D true,
+> > +        .cfg.ext_zvkb =3D true,
+> > +        .cfg.ext_zvkg =3D true,
+> > +        .cfg.ext_zvkn =3D true,
+> > +        .cfg.ext_zvknc =3D true,
+> > +        .cfg.ext_zvkned =3D true,
+> > +        .cfg.ext_zvkng =3D true,
+> > +        .cfg.ext_zvknha =3D true,
+> > +        .cfg.ext_zvknhb =3D true,
+> > +        .cfg.ext_zvks =3D true,
+> > +        .cfg.ext_zvksc =3D true,
+> > +        .cfg.ext_zvksed =3D true,
+> > +        .cfg.ext_zvksg =3D true,
+> > +        .cfg.ext_zvksh =3D true,
+> > +        .cfg.ext_zvkt =3D true,
+> > +        .cfg.ext_smaia =3D true,
+> > +        .cfg.ext_smcntrpmf =3D true,
+> > +        .cfg.ext_smstateen =3D true,
+> > +        .cfg.ext_ssaia =3D true,
+> > +        .cfg.ext_sscofpmf =3D true,
+> > +        .cfg.ext_sstc =3D true,
+> > +        .cfg.ext_svinval =3D true,
+> > +        .cfg.ext_svnapot =3D true,
+> > +        .cfg.ext_svpbmt =3D true,
+>
+> While testing U-Boot SPL with this series, I encountered a Load address
+> misaligned exception when reading the DDR PHY firmware with lhu. The
+> same binary runs successfully on K3 hardware. Enabling ext_zicclsm
+> resolves the issue in QEMU. I think Zicclsm should be enabled here.
+>
+> Comparing this list with the K3 DTS in upstream kernel, ssnpm and svade
+> also appear to be missing.
 
-Add a set_seg_accessed() helper that sets the accessed bit in both the
-segment cache and the linear address of the GDT/LDT descriptor, and call
-it across the remaining segment load paths: far JMP/CALL, call gates,
-RETF/IRET, interrupt and exception delivery, and task-switch segment
-loads. Set the bit after descriptor validation and before committing any
-architectural register state, since writing to guest descriptor memory
-can fault with #PF. helper_load_seg() also calls set_seg_accessed() now
-to avoid duplicates.
+I had tested an older version of your SPL/DDR training and didn't run
+into this issue. Thanks for catching this. I will add zicclsm, ssnpm
+and svade.
 
-Signed-off-by: Nick Sampanis <Nicksampanis@gmail.com>
----
- target/i386/tcg/seg_helper.c | 32 +++++++++++++++++++++++++-------
- 1 file changed, 25 insertions(+), 7 deletions(-)
+After adding these 3, I dumped a dtb in qemu for the virt machine with
+-cpu spacemit-x100, and extracted the riscv, isa-extensions node from
+that (this is unused by the k3 machine). Comparing it to k3.dtsi from
+linux
 
-diff --git a/target/i386/tcg/seg_helper.c b/target/i386/tcg/seg_helper.c
-index f11b55d136..e960ec0fa8 100644
---- a/target/i386/tcg/seg_helper.c
-+++ b/target/i386/tcg/seg_helper.c
-@@ -176,6 +176,18 @@ static inline int load_segment(CPUX86State *env, uint32_t *e1_ptr,
-     return load_segment_ra(env, e1_ptr, e2_ptr, selector, 0);
- }
- 
-+/* Set the accessed bit of a descriptor loaded into a segment register. */
-+static void set_seg_accessed(CPUX86State *env, int selector, uint32_t *e2,
-+                             uintptr_t retaddr)
-+{
-+    SegmentCache *dt = selector & 0x4 ? &env->ldt : &env->gdt;
-+
-+    if (!(*e2 & DESC_A_MASK)) {
-+        *e2 |= DESC_A_MASK;
-+        cpu_stl_kernel_ra(env, dt->base + (selector & ~7) + 4, *e2, retaddr);
-+    }
-+}
-+
- static inline unsigned int get_seg_limit(uint32_t e1, uint32_t e2)
- {
-     unsigned int limit;
-@@ -297,6 +309,7 @@ static void tss_load_seg(CPUX86State *env, X86Seg seg_reg, int selector,
-         if (!(e2 & DESC_P_MASK)) {
-             raise_exception_err_ra(env, EXCP0B_NOSEG, selector & 0xfffc, retaddr);
-         }
-+        set_seg_accessed(env, selector, &e2, retaddr);
-         cpu_x86_load_seg_cache(env, seg_reg, selector,
-                                get_seg_base(e1, e2),
-                                get_seg_limit(e1, e2),
-@@ -774,6 +787,7 @@ static void do_interrupt_protected(CPUX86State *env, int intno, int is_int,
-     if (!(e2 & DESC_P_MASK)) {
-         raise_exception_err(env, EXCP0B_NOSEG, selector & 0xfffc);
-     }
-+    set_seg_accessed(env, selector, &e2, 0);
-     if (e2 & DESC_C_MASK) {
-         dpl = cpl;
-     }
-@@ -803,6 +817,7 @@ static void do_interrupt_protected(CPUX86State *env, int intno, int is_int,
-         if (!(ss_e2 & DESC_P_MASK)) {
-             raise_exception_err(env, EXCP0A_TSS, ss & 0xfffc);
-         }
-+        set_seg_accessed(env, ss, &ss_e2, 0);
-         new_stack = 1;
-         sa.sp = esp;
-         sa.sp_mask = get_sp_mask(ss_e2);
-@@ -1023,6 +1038,7 @@ static void do_interrupt64(CPUX86State *env, int intno, int is_int,
-     if (!(e2 & DESC_L_MASK) || (e2 & DESC_B_MASK)) {
-         raise_exception_err(env, EXCP0D_GPF, selector & 0xfffc);
-     }
-+    set_seg_accessed(env, selector, &e2, 0);
-     if (e2 & DESC_C_MASK) {
-         dpl = cpl;
-     }
-@@ -1475,13 +1491,7 @@ void HELPER(load_seg)(CPUX86State *env, int seg_reg, int selector)
-                 raise_exception_err_ra(env, EXCP0B_NOSEG, selector & 0xfffc, GETPC());
-             }
-         }
--
--        /* set the access bit if not already set */
--        if (!(e2 & DESC_A_MASK)) {
--            e2 |= DESC_A_MASK;
--            cpu_stl_kernel_ra(env, ptr + 4, e2, GETPC());
--        }
--
-+        set_seg_accessed(env, selector, &e2, GETPC());
-         cpu_x86_load_seg_cache(env, seg_reg, selector,
-                        get_seg_base(e1, e2),
-                        get_seg_limit(e1, e2),
-@@ -1535,6 +1545,7 @@ void HELPER(ljmp_protected)(CPUX86State *env, int new_cs, target_ulong new_eip,
-             (!(env->hflags & HF_LMA_MASK) || !(e2 & DESC_L_MASK))) {
-             raise_exception_err_ra(env, EXCP0D_GPF, 0, GETPC());
-         }
-+        set_seg_accessed(env, new_cs, &e2, GETPC());
-         cpu_x86_load_seg_cache(env, R_CS, (new_cs & 0xfffc) | cpl,
-                        get_seg_base(e1, e2), limit, e2);
-         env->eip = new_eip;
-@@ -1623,6 +1634,7 @@ void HELPER(ljmp_protected)(CPUX86State *env, int new_cs, target_ulong new_eip,
-                 (!(env->hflags & HF_LMA_MASK) || !(e2 & DESC_L_MASK))) {
-                 raise_exception_err_ra(env, EXCP0D_GPF, 0, GETPC());
-             }
-+            set_seg_accessed(env, gate_cs, &e2, GETPC());
-             cpu_x86_load_seg_cache(env, R_CS, (gate_cs & 0xfffc) | cpl,
-                                    get_seg_base(e1, e2), limit, e2);
-             env->eip = new_eip;
-@@ -1721,6 +1733,7 @@ void HELPER(lcall_protected)(CPUX86State *env, int new_cs, target_ulong new_eip,
-             sa.ss_base = 0;
-             pushq(&sa, env->segs[R_CS].selector);
-             pushq(&sa, next_eip);
-+            set_seg_accessed(env, new_cs, &e2, GETPC());
-             /* from this point, not restartable */
-             env->regs[R_ESP] = sa.sp;
-             cpu_x86_load_seg_cache(env, R_CS, (new_cs & 0xfffc) | cpl,
-@@ -1749,6 +1762,7 @@ void HELPER(lcall_protected)(CPUX86State *env, int new_cs, target_ulong new_eip,
-             if (new_eip > limit) {
-                 raise_exception_err_ra(env, EXCP0D_GPF, new_cs & 0xfffc, GETPC());
-             }
-+            set_seg_accessed(env, new_cs, &e2, GETPC());
-             /* from this point, not restartable */
-             SET_ESP(sa.sp, sa.sp_mask);
-             cpu_x86_load_seg_cache(env, R_CS, (new_cs & 0xfffc) | cpl,
-@@ -1841,6 +1855,7 @@ void HELPER(lcall_protected)(CPUX86State *env, int new_cs, target_ulong new_eip,
-         if (!(e2 & DESC_P_MASK)) {
-             raise_exception_err_ra(env, EXCP0B_NOSEG, selector & 0xfffc, GETPC());
-         }
-+        set_seg_accessed(env, selector, &e2, GETPC());
- 
-         if (!(e2 & DESC_C_MASK) && dpl < cpl) {
-             /* to inner privilege */
-@@ -1883,6 +1898,7 @@ void HELPER(lcall_protected)(CPUX86State *env, int new_cs, target_ulong new_eip,
-                 if (!(ss_e2 & DESC_P_MASK)) {
-                     raise_exception_err_ra(env, EXCP0A_TSS, ss & 0xfffc, GETPC());
-                 }
-+                set_seg_accessed(env, ss, &ss_e2, GETPC());
- 
-                 sa.sp = sp32;
-                 sa.sp_mask = get_sp_mask(ss_e2);
-@@ -2135,6 +2151,7 @@ static inline void helper_ret_protected(CPUX86State *env, int shift,
-     if (!(e2 & DESC_P_MASK)) {
-         raise_exception_err_ra(env, EXCP0B_NOSEG, new_cs & 0xfffc, retaddr);
-     }
-+    set_seg_accessed(env, new_cs, &e2, retaddr);
- 
-     sa.sp += addend;
-     if (rpl == cpl && (!(env->hflags & HF_CS64_MASK) ||
-@@ -2200,6 +2217,7 @@ static inline void helper_ret_protected(CPUX86State *env, int shift,
-             if (!(ss_e2 & DESC_P_MASK)) {
-                 raise_exception_err_ra(env, EXCP0B_NOSEG, new_ss & 0xfffc, retaddr);
-             }
-+            set_seg_accessed(env, new_ss, &ss_e2, retaddr);
-             cpu_x86_load_seg_cache(env, R_SS, new_ss,
-                                    get_seg_base(ss_e1, ss_e2),
-                                    get_seg_limit(ss_e1, ss_e2),
--- 
-2.51.0.windows.2
+>>> set(qemu)-set(linux)
+{'sdtrig', 'zve64d', 'zve32x', 'zaamo', 'zve64x', 'ssstrict',
+'zve32f', 'zmmul', 'zve64f', 'zalrsc', 'smcntrpmf', 'zic64b'}
+>>> set(linux)-set(qemu)
+{'zcd'}
 
+So I will add zcd too.
+
+I also tested the SPL patch series that tries to boot from SPI (after
+working around the EEPROM issue). I think there is a limitation in the
+way that the SPI controller is modelled. AHB reads aren't using the
+correct base address, so we're unable to read the FIT from NOR. I will
+look into fixing this for v3.
 
