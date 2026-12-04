@@ -1,75 +1,84 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29EA3606A322
-	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 08:58:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B701606A322
+	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 09:23:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hXt+e48f
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ANuoVwIu
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZP6r-00065d-4x; Fri, 04 Dec 2026 03:57:41 -0500
+	id 1xZPVS-0001wt-7G; Fri, 04 Dec 2026 04:23:06 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xZP6p-00065S-RJ
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 03:57:39 -0500
+ id 1xZPVR-0001wj-08
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 04:23:05 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xZP6o-00033a-0B
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 03:57:39 -0500
+ id 1xZPVO-0007yl-Ft
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 04:23:04 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796374656;
+ s=mimecast20190719; t=1796376182;
  h=from:from:reply-to:reply-to:subject:subject:date:date:
  message-id:message-id:to:to:cc:cc:mime-version:mime-version:
- content-type:content-type:in-reply-to:in-reply-to:  references:references;
- bh=qJc3gRK3GIKSkV44csnTXF7p04oV/dtoPx2m6md6fvc=;
- b=hXt+e48fz254fXyUGCE3foZnZbg37pRmmoOcjkV0sGvvgNBnBMIEV2FYbrRKabDA6gWFvN
- 5x6Ev3vdtrqxkgvdHhT9Xn58NYSzNC/85mglLSxIuI6cSZ74t3jdH+FknI32QfLD0X4dBk
- wCo0zgbCQ9jnw635Kp5Ooedrdkr5740=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=A7IyvvnM9yLgKKFH2UBT09D4ma1LQrM6/Kdon8nzGew=;
+ b=ANuoVwIuryooo5se7PyKeVfWln+zllXMs5C4eDM+NFYf5Za/tuXQGrttaiv05i+ywUm9Gn
+ yUnG0EX7jiOB4rPsPP/PQ+W07nABb1FVXy1CAmFPcE4iDYSLSZ8rObDe0HjZcQ5vblNVzV
+ +hojpEzkgU/BIHS5l94Dol0yFB6IY7A=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-241-Qmh4RuD-Nu6tAYi6yQU5Ww-1; Fri,
- 4 Dec 2026 08:57:34 +0000
-X-MC-Unique: Qmh4RuD-Nu6tAYi6yQU5Ww-1
-X-Mimecast-MFC-AGG-ID: Qmh4RuD-Nu6tAYi6yQU5Ww_1796374653
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-39-U9_b8kgXNJOuR8nRpwHYrA-1; Fri,
+ 4 Dec 2026 09:22:57 +0000
+X-MC-Unique: U9_b8kgXNJOuR8nRpwHYrA-1
+X-Mimecast-MFC-AGG-ID: U9_b8kgXNJOuR8nRpwHYrA_1796376176
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id F2792195BDDA; Fri,  4 Dec 2026 08:57:32 +0000 (UTC)
+ by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id ED289188EEE0; Fri,  4 Dec 2026 09:22:55 +0000 (UTC)
 Received: from redhat.com (headnet04.pony-001.prod.iad2.dc.redhat.com
  [10.2.32.116])
- by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 1B3A518019C4; Fri,  4 Dec 2026 08:57:31 +0000 (UTC)
-Date: Fri, 4 Dec 2026 08:57:29 +0000
+ by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 8F3A4B9A; Fri,  4 Dec 2026 09:22:53 +0000 (UTC)
+Date: Fri, 4 Dec 2026 09:22:50 +0000
 From: Daniel =?utf-8?B?UC4gQmVycmFuZ8Op?= <berrange@redhat.com>
-To: Badie Triki <trikibadie@gmail.com>
-Cc: qemu-devel@nongnu.org
-Subject: Re: Security support scope of WHPX in QEMU 11.1.4
-Message-ID: <axKAeQ9nMQEWtAmQ@redhat.com>
-References: <CAAy6j2jPxJxVSak9U0AzaDC075zzvnwz7W=voOaf9hTpGfWpSA@mail.gmail.com>
+To: Eric Blake <eblake@redhat.com>
+Cc: qemu-devel@nongnu.org, Markus Armbruster <armbru@redhat.com>,
+ "Dr. David Alan Gilbert" <dave@treblig.org>,
+ =?utf-8?Q?Marc-Andr=C3=A9?= Lureau <marcandre.lureau@redhat.com>,
+ Paolo Bonzini <pbonzini@redhat.com>,
+ Peter Maydell <peter.maydell@linaro.org>,
+ Richard Henderson <richard.henderson@linaro.org>
+Subject: Re: [PATCH 3/6] util: introduce a configurable message format template
+Message-ID: <axKGaldpZpxOXIgv@redhat.com>
+References: <20261203172543.676434-1-berrange@redhat.com>
+ <20261203172543.676434-4-berrange@redhat.com>
+ <axHWdEu4fnbvJqsu@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <CAAy6j2jPxJxVSak9U0AzaDC075zzvnwz7W=voOaf9hTpGfWpSA@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <axHWdEu4fnbvJqsu@redhat.com>
 User-Agent: Mutt/2.4.3 (2026-10-09)
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 Received-SPF: pass client-ip=170.10.129.124; envelope-from=berrange@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: 3
-X-Spam_score: 0.3
-X-Spam_bar: /
-X-Spam_report: (0.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.24,
+X-Spam_score_int: -29
+X-Spam_score: -3.0
+X-Spam_bar: ---
+X-Spam_report: (-3.0 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.24,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -89,37 +98,216 @@ X-Spam-Status: No, score=-7.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 04:08:58PM -0500, Badie Triki wrote:
-> Hello QEMU maintainers,
+On Thu, Dec 03, 2026 at 03:44:08PM -0600, Eric Blake wrote:
+> On Thu, Dec 03, 2026 at 05:25:40PM +0000, Daniel P. Berrangé wrote:
+> > Currently error messages, generic log messages and chardev logs
+> > can all have a timestamp prepended, by using the '-msg' argument's
+> > 'timestamp' flag.
+> > 
+> > There are various extra bits of information that are interesting
+> > to emit in various scenarios. Rather than adding many more flags
+> > to '-msg' and hardcoding the order they are emitted in, this
+> > introcuces a configuraable message format template.
 > 
-> We are evaluating QEMU 11.1.4 with WHPX on Windows 11 x64 for an
-> isolated, offline Linux guest.
+> introduces, configurable
 > 
-> Could you please clarify:
+> > 
+> > A format string template is a concatenation of the following
+> > components
+> > 
+> >   * literal string:
+> > 
+> >       text
+> > 
+> >     In the literal text, a '\' must be used to escape any '{',
+> >     '}' or '\' characters.
+> > 
+> >   * a variable substition:
+> > 
+> >       {variablename}
+> > 
+> >     where variable name is one of:
+> > 
+> >      - 'timestamp': the ISO 8601 formatted current time
+> >      - 'progname': the current program name
+> >      - 'thread': the current thread name
+> >      - 'tid': the thread ID
+> >      - 'pid': the process ID
+> >      - 'location': the current input location
 > 
-> - Is WHPX covered by the QEMU virtualization security support policy
-> in version 11.1.4?
+> Missing mention of 'guestname', 'level', and 'levelalt' from the
+> implementation [1]. Maybe it is sufficient to have the commit message
+> point to the .h file and maybe just summarize things with a subset,
+> rather than trying to duplicate the list in two places then ending up
+> inconsistent.
 
-No, only  KVM, Xen and Nitro accelerators are declared to provide
-a security boundary. The "secure" flag will be listed in '-accel help'
-output if an accelerator is secure.
+It is triplicated actually, as I added it to qemu-options.hx too
+in the final patch 6 :-)
 
-> - Is guest-to-host isolation with WHPX considered a supported security boundary?
-> - Are there any specific security restrictions or unsupported
-> configurations relevant to WHPX when using the q35 machine type and
-> the default separate security domain?
+Yes, it is overkill to have it in the commit message.
 
-Check  '-machine help' and '-device help' for "secure" annotations
-to see what is considerd secure.
 
-Alternatively with your desired QEMU configuration, use
-'-compat insecure-input=warn' to get a list of warnings
-on startup, though not this check only covers modern syntax
-like -device, not legacy convenience options like -drive
-or -cdrom, etc
 
-It is at the discretion of the WHPX maintainer to decide if WHPX
-is mature enough to justify being marked as secure.
+> > +/*
+> > + * functions we "mock" override to give predictable
+> > + * output for testing
+> > + */
+> > +GDateTime *g_date_time_new_now_utc(void)
+> > +{
+> > +    return g_date_time_new_from_unix_utc(872835240);
+> 
+> Anything special about that date in 1997? :)
+
+Lets just say the magic numbers in this commit all share
+a common theme :-)
+
+> > +static void test_util_message_format_escapes(void)
+> > +{
+> > +    g_autoptr(GString) str = g_string_new(NULL);
+> > +    g_autoptr(QMessageFormat) format =
+> > +        qmessage_format_new_from_string(
+> > +            "Test: {progname}{?{progname}\\\\\\}\\\\}!", &error_abort);
+> 
+> Leaning toothpicks! But literal \ in error strings is rare enough that
+> I don't mind this choice of escape.
+
+And this only looks so awful because we're doing it in C
+code.
+
+In the shell, one would just use single quotes to avoid the
+need to escape the escapes, so real usage would be
+
+   -msg format='Test: {progname}{?{progname}\\\}\\}!'
+
+which would result in output
+
+    Test: qemu\}\
+
+
+> > +static void test_util_message_format_everything(void)
+> > +{
+> > +    g_autoptr(GString) str = g_string_new(NULL);
+> > +    g_autoptr(QMessageFormat) format =
+> > +        qmessage_format_new_from_string(
+> > +            "{timestamp}: [{level}] {progname}:"
+> > +            "{location}({pid}:[{thread}:{tid}]): {guestname}: OK",
+> > +            &error_abort);
+> 
+> Misses {levelalt}. But I'm liking the flexibility.
+
+Ah yes.
+
+> 
+> test_util_message_format_bad() covers incomplete strings, like
+> "{timestamp" (no terminating "}"); but should it also cover the case of
+> an unrecognized variable, such as "{bogus}"?
+
+Sure, I can add such example
+
+
+> > +static char *qmessage_format_unescape_text(const char *text,
+> > +                                           size_t textlen)
+> > +{
+> > +    size_t i, n;
+> > +    bool escape = false;
+> > +    char *rawtext = g_new0(char, textlen + 1);
+> > +    for (i = 0, n = 0; i < textlen; i++) {
+> > +        if (escape || text[i] != '\\') {
+> > +            rawtext[n++] = text[i];
+> > +            escape = false;
+> > +        } else {
+> > +            escape = true;
+> > +        }
+> > +    }
+> 
+> Technically, this means \ escapes any character, not just \,{,} as
+> documented. If we want to add other escape sequences later (unlikely?)
+> then being noisy on unknown escape sequences now would make later
+> additions less likely to change behavior if they are accidentally
+> used; but costs more validation effort.  I'm inclined to leave it the
+> way you have it.
+
+We don't need  to validate in this method, because it should
+only be reachable after a prior call to the next method below
+which does fuller validation. I'll add a comment to explain this
+less obvious dependency
+
+> 
+> > +static const char *
+> > +qmessage_format_end_of_literal(const char *formatstr,
+> > +                               const char *tmp,
+> > +                               char terminator,
+> > +                               Error **errp)
+> > +{
+> > +    bool escape = false;
+> > +    while (1) {
+> > +        if (escape) {
+> > +            if (*tmp == '\0') {
+> > +                error_setg(errp,
+> > +                           "Unterminated escape at and of format string '%s'",
+> 
+> s/and/end/
+> 
+> > +                           formatstr);
+> > +                return NULL;
+> > +            } else if (*tmp != '\\' && *tmp != '{' && *tmp != '}') {
+> > +                error_setg(errp,
+> > +                           "Unrecognised escape char '\\%c' in string '%s'",
+> > +                           *tmp, formatstr);
+> > +                return NULL;
+> > +            }
+> > +            escape = false;
+> 
+> While here, you are checking for known escapes.
+
+Yep, this is what avoids the need for the other method to validate
+
+> 
+> > +        } else {
+> > +            switch (*tmp) {
+> > +            case '\\':
+> > +                escape = true;
+> > +                break;
+> > +            case '{':
+> > +            case '}':
+> > +            case '\0':
+> > +                return tmp;
+> > +            }
+> > +        }
+> > +        tmp++;
+> > +    }
+> > +    g_assert_not_reached();
+> > +}
+> > +
+
+> > +void qmessage_format_emit(QMessageFormat *format,
+> > +                          QMessageLevel level,
+> > +                          QMessageWriteFunc writefn,
+> > +                          void *opaque)
+> > +{
+> > +    size_t i;
+> > +
+> > +#define WRITE(str) \
+> > +    writefn(opaque, str, strlen(str))
+> 
+> Looks funny to define this...
+> 
+> > +
+> > +    for (i = 0; i < format->nfields; i++) {
+> > +        QMessageFormatField *field = &(format->fields[i]);
+> > +        bool empty = false;
+> > +
+> > +        switch (field->type) {
+> > +        case QMESSAGE_FORMAT_TYPE_LITERAL:
+> > +            writefn(opaque, field->data.literal,
+> > +                    strlen(field->data.literal));
+> 
+> ...and then not use it as WRITE(field->data.literal);
+
+WRITE() is obsolete cruft. In an earlier draft the code was more
+complicated, justifying the macro but it doesn't add benefit in
+the final posting. I'll delete the unused macro.
+
 
 With regards,
 Daniel
