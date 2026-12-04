@@ -1,47 +1,47 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 045ED606A32D
-	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 09:30:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BE71606A322
+	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 09:30:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kaod.org header.i=@kaod.org header.a=rsa-sha256 header.s=ovhmo393970-selector1 header.b=KFl2B9nh
+	dkim=pass (2048-bit key, unprotected) header.d=kaod.org header.i=@kaod.org header.a=rsa-sha256 header.s=ovhmo393970-selector1 header.b=L36qBUZq
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZPcC-0003Ty-I2; Fri, 04 Dec 2026 04:30:04 -0500
+	id 1xZPcL-0003VS-KI; Fri, 04 Dec 2026 04:30:13 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@kaod.org>) id 1xZPcB-0003TZ-As
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 04:30:03 -0500
-Received: from smtpout8.mo536.mail-out.ovh.net ([51.210.91.17])
+ (Exim 4.90_1) (envelope-from <clg@kaod.org>)
+ id 1xZPcG-0003Ui-T7; Fri, 04 Dec 2026 04:30:09 -0500
+Received: from smtpout1.mo2.mail-out.ovh.net ([79.137.123.219])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@kaod.org>) id 1xZPc7-0004pn-Uc
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 04:30:03 -0500
-Received: from director5.derp.mail-out.ovh.net
- (director5.derp.mail-out.ovh.net [79.137.60.225])
- by mo536.mail-out.ovh.net (Postfix) with ESMTPS id 4jgmRc6W0Mz88J0;
- Fri,  4 Dec 2026 09:29:48 +0000 (UTC)
-Received: from director5.derp.mail-out.ovh.net
- (director5.derp.mail-out.ovh.net. [127.0.0.1])
- by director5.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
- for <jamin_lin@aspeedtech.com>; Fri,  4 Dec 2026 09:29:48 +0000 (UTC)
-Received: from mta2.priv.ovhmail-u2.ea.mail.ovh.net (unknown [10.110.96.99])
- by director5.derp.mail-out.ovh.net (Postfix) with ESMTPS id 4jgmRc3dRLz6Lxx;
- Fri,  4 Dec 2026 09:29:48 +0000 (UTC)
-Received: from kaod.org (unknown [10.1.6.1])
+ (Exim 4.90_1) (envelope-from <clg@kaod.org>)
+ id 1xZPcE-0004sP-VK; Fri, 04 Dec 2026 04:30:08 -0500
+Received: from director6.derp.mail-out.ovh.net
+ (director6.derp.mail-out.ovh.net [79.137.60.226])
+ by mo2.mail-out.ovh.net (Postfix) with ESMTPS id 4jgmRt1vgmz4227;
+ Fri,  4 Dec 2026 09:30:01 +0000 (UTC)
+Received: from director6.derp.mail-out.ovh.net
+ (director6.derp.mail-out.ovh.net. [127.0.0.1])
+ by director6.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
+ for <jamin_lin@aspeedtech.com>; Fri,  4 Dec 2026 09:30:01 +0000 (UTC)
+Received: from mta10.priv.ovhmail-u2.ea.mail.ovh.net (unknown [10.110.113.247])
+ by director6.derp.mail-out.ovh.net (Postfix) with ESMTPS id 4jgmRs0RTnz45x7;
+ Fri,  4 Dec 2026 09:30:01 +0000 (UTC)
+Received: from kaod.org (unknown [10.1.6.6])
  (Authenticated sender: clg@kaod.org)
- by mta2.priv.ovhmail-u2.ea.mail.ovh.net (Postfix) with ESMTPSA id 1E2EE9417E3; 
- Fri,  4 Dec 2026 09:29:48 +0000 (UTC)
+ by mta10.priv.ovhmail-u2.ea.mail.ovh.net (Postfix) with ESMTPSA id
+ 816E21922BB7; Fri,  4 Dec 2026 09:30:00 +0000 (UTC)
 Authentication-Results: garm.ovh; auth=pass
- (GARM-103G0052b83c983-4cd2-42c2-b086-49bcc0310fad,
+ (GARM-95G0013a4f3a1d-0d1c-4d94-9ce5-62ec936e922b,
  B28C945B33D13C9AABB67E0E1C477D3EE4429F37) smtp.auth=clg@kaod.org
 X-OVh-ClientIp: 82.64.250.170
-Message-ID: <9792d311-0aec-40d5-ac1a-7646262afc46@kaod.org>
-Date: Fri, 4 Dec 2026 10:29:47 +0100
+Message-ID: <d3847ff1-6a13-4067-9e2f-7628da06097f@kaod.org>
+Date: Fri, 4 Dec 2026 10:29:59 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 1/3] hw/pci-host/aspeed_pcie: Fix lost INTx interrupts
+Subject: Re: [PATCH v1 2/3] hw/usb/hcd-ehci-pci: Use DEFINE_TYPES
 To: Jamin Lin <jamin_lin@aspeedtech.com>,
  Peter Maydell <peter.maydell@linaro.org>,
  Kane Chen <kane_chen@aspeedtech.com>,
@@ -49,7 +49,7 @@ To: Jamin Lin <jamin_lin@aspeedtech.com>,
  "open list:All patches CC here" <qemu-devel@nongnu.org>
 Cc: Troy Lee <troy_lee@aspeedtech.com>
 References: <20261125031225.3810653-1-jamin_lin@aspeedtech.com>
- <20261125031225.3810653-2-jamin_lin@aspeedtech.com>
+ <20261125031225.3810653-3-jamin_lin@aspeedtech.com>
 From: =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@kaod.org>
 Content-Language: en-US, fr
 Autocrypt: addr=clg@kaod.org; keydata=
@@ -94,30 +94,30 @@ Autocrypt: addr=clg@kaod.org; keydata=
  3GlqivBNkmYsHYSlFsbxc37E1HpTEaSWsGfAHQoPn9qrDJgsgcbBVc1gkUT6hnxShKPp4Pls
  ZVMNjvPAnr5TEBgHkk54HQRhhwcYv1T2QumQizDiU6iOrUzBThaMhZO3i927SG2DwWDVzZlt
  KrCMD1aMPvb3NU8FOYRhNmIFR3fcalYr+9gDuVKe8BVz4atMOoktmt0GWTOC8P4=
-In-Reply-To: <20261125031225.3810653-2-jamin_lin@aspeedtech.com>
+In-Reply-To: <20261125031225.3810653-3-jamin_lin@aspeedtech.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-x-ovh-tracer-id: 9803210491489659915
+Content-Transfer-Encoding: 8bit
+x-ovh-tracer-id: 9806869665589210123
 X-VR-SPAMSTATE: OK
 X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTFKvwF9ZOKAQ389opFUelF//0wmnGKtAVp0mZjLJjyz41zdCuqTd+0E7IbLxZaHqwlrlnZGDF06vxDXAR+KxwB58XH65/iRYySLVZhFIahtLu3ZftmfhXlOgeAwLy+JUKac2y679KCZ+i5rckEtVgb7RxDYedBX92JB5WeCMemd1V7/a6Ix3tBFOM1KOHoS246vq26ZHYMjBzzhK+cyJ4O3Ra9ENVy99fxdWjFm93qLblNYZiQajWqAdTycgweoStMfYblZDBidz7Vrbih8YXkUC1CLqX/1YrkaeqDnwVfbD1nOgK07/42098OimwpMSQTujgs8SqJQcdmJ8SslQ6/ZSTGcnYWSf1dxFiIRpSAURps05ql69M/R31jY/8baUXvCc92e2YUnswwH05BHNYbOvT8caCvam2R/KLPIH2DTa4/clt0E/aA+uSb+kcPi6yPkPcGnBIj2/NyW8TBozo8zZnnEIAAPgp6bUjwDfEmC9lSkLFJ1kZWWoEoiqPL/CEXSbiZ5GU+wfXusI7DmapcxUeQ5eukfgKaOqMRWODOqV1yoYbNl0Z5QnfLaRPp45foOMp2HcJ5BnOO6+ygHlBpLATaqkq9TyCdQDR5+n4fex6lWrW6qApHgkMbMyhZwkcDqKwhv0vpTIjcTyIYi/r/OFrko6SGlrFOMiPpFsV+jIw
-DKIM-Signature: a=rsa-sha256; bh=PYWrK0UmVjbpgRydPXHL8YNx3WBSZMWRqMb5IU8VQ44=; 
+X-VR-SPAMCAUSE: dmFkZTEZ5WsEP9UA+Jo7HvLZt0HgrquPtTM0f1t8BBXwr6rnedH7f1cO46SFHEk0EWHUql3wiAraAzxJt7XjmevKFanM9ot2nlg67pKwBZjKTfy2frAJTSwDsDOEwpTUTReDz4uAXbmZdg9ZrDqByubyS9I2BXSk5Eho5YY+aQBOThngd65kDpFbX7WkFKGHJ4Ax5Z+LZG/1UOK23PcYB1eGiMQbIc2zjF1KJ4pRhRMbI0w9bLfrKOUp1g8FZAQ6M2LLLnWvgkaKHjPN7Wd5usqo/TZE7GWdKsu8+AbH5/Z1ShvWkKFLcJCZeEJHhKhoBWQp3I3Iiq5F0J/SBNILNOaU12/9YqKS2tepmG5H8AKZI95nsYVuEAkKAtsD/iCjp+q1izT9hMBKKvlWyfPjXZR2Hu0vEuSa7lvFP/UzBOEwwvczIN3CRHjttbToLLbR2mvXeVe0vUitt3DgLlbnecwYmOuI+h6cIT09ciFNdHezUZ9ZCPbF4Vu+PAgxKjKUoemf6NWzSSo7Rdn3kuvgHhDQknQJAHUhAzczqnz3fTU6wHAZhhdTg5pTi2EAfONQR2EvU7EwPlkLPV07HFfVfacbvnlc638P8BNX65Ik0IA368TU2uF09faMuB8XRKZaiGCKQiS0DLJfOVXGa6n59piJLq3hvXnVtbx0+GImXiU7ZcmhxQ
+DKIM-Signature: a=rsa-sha256; bh=uhB/4qDXK5+WNKknupZYZYuxHGPiewVogkgBMydHkRI=; 
  c=relaxed/relaxed; d=kaod.org; h=From; s=ovhmo393970-selector1;
- t=1796376589; v=1;
- b=KFl2B9nh91ohEQO+eXQ5ZwP6cGriqNCBb7G9nEwKMXB3cYCYPHnpetXwhCatn4uHqWT0a9kv
- VkmyMjNm+aUbUYt+TOzq9VWW2qDcwv/Ziolt2MLWEoF+2tTSyiaXh91cuVDVu78Iij7ngwN4Uhc
- w+VIsAJthrTMaz54xvQJSTr1iOylslw3qA4uqn60RALrXFqwbRWotQJTJ6bpI6zFPaZaD9pHq9w
- lhMMU3C3IijndPNYg/J06hp8JFGaYoW73SSkalLCBx0TgXTMm8MQb54rTUZrcqAapKXJ2zHq5Y1
- IM46S9VQSTzPq+3tfjUdLfBWVVtoBUdRH2yvkgbKVoI8g==
-Received-SPF: pass client-ip=51.210.91.17; envelope-from=clg@kaod.org;
- helo=smtpout8.mo536.mail-out.ovh.net
+ t=1796376603; v=1;
+ b=L36qBUZq+hLhCBphDfFm3Y8qFiWU3pfte0Eo0m3tpOOykZ+TXm/O2WJHqkQ/IdSgzAX1YsH+
+ HljXpYxrpZ8K32cJ2T9ALwqR+Qu4hUPR9fZIBbPzRSK6bJjN65qu7V8/WUGnVW3yHbrw8WTnSQl
+ KpJOoDhVJ7oTp6aSWaT3jPtE8v+0R2wboBTXPbyzR1j2wHamXR+s1mXcPpTB/rDtZtPHC+KDZyO
+ 1Da+nPNP0IueBlAHE6rV3PgSYwiOQJVJ47/o55RJtfuxmiqf1IVZI345Bj3+3k4d0UyxJHiHTlz
+ o4eIDqvxqZrD6PxrcHCQfja8BnZhj0rsd3z/JaYp75kSQ==
+Received-SPF: pass client-ip=79.137.123.219; envelope-from=clg@kaod.org;
+ helo=smtpout1.mo2.mail-out.ovh.net
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -137,175 +137,148 @@ X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello,
-
 On 11/25/26 04:12, Jamin Lin wrote:
-> The RC has one interrupt line for both INTx and MSI. It should be high
-> when (INT_STS & INT_EN) != 0 or an MSI is pending.
+> Register the EHCI PCI types with one TypeInfo array and DEFINE_TYPES().
+> This is the current QEMU style for registering types.
 > 
-> The model only updates the line when a device raises or lowers its
-> INTx. A write to INT_EN does not update it. The guest firmware masks an
-> INTx while the handler runs, so an INTx that comes in during the
-> handler is lost.
+> No functional change.
 > 
-> For example, with INTD (bit 3, 0x8):
-> 
->    1. The device raises INTD.
->    2. The guest firmware masks INTD.
->    3. The device lowers INTD.
->    4. The device raises INTD again.
->    5. The guest firmware unmasks INTD.
-> 
->    step  INT_EN  INT_STS  line
->    1     0x8     0x8      1
->    2     0x0     0x8      1
->    3     0x0     0x0      0
->    4     0x0     0x8      0
->    5     0x8     0x8      0    (should be 1)
-> 
-> The guest never sees the interrupt from step 4.
-> 
-> INTx and MSI also overwrite each other on the line. If an MSI is
-> pending (MSI_STS0 = 0x1) and a device lowers INTD, the line drops to 0.
-> If INTD is pending (INT_STS = 0x8) and the guest clears the last MSI,
-> the line drops to 0 as well.
-> 
-> Compute the line in one place, aspeed_pcie_rc_update_irq(), and call
-> it on INTx changes, MSI changes and INT_EN writes.
-> 
-> Fixes: f002aa35f320 ("hw/pci-host/aspeed: Add AST2600 PCIe config space and host bridge")
 > Signed-off-by: Jamin Lin <jamin_lin@aspeedtech.com>
 > ---
->   hw/pci-host/aspeed_pcie.c | 41 +++++++++++++++++++++++++++++----------
->   hw/pci-host/trace-events  |  6 +++---
->   2 files changed, 34 insertions(+), 13 deletions(-)
+>   hw/usb/hcd-ehci-pci.c | 99 ++++++++++++++++++++++---------------------
+>   1 file changed, 50 insertions(+), 49 deletions(-)
 > 
-> diff --git a/hw/pci-host/aspeed_pcie.c b/hw/pci-host/aspeed_pcie.c
-> index ceb010f213..2362409ab7 100644
-> --- a/hw/pci-host/aspeed_pcie.c
-> +++ b/hw/pci-host/aspeed_pcie.c
-> @@ -89,12 +89,29 @@ static void aspeed_pcie_root_port_class_init(ObjectClass *klass,
+> diff --git a/hw/usb/hcd-ehci-pci.c b/hw/usb/hcd-ehci-pci.c
+> index fd35d25340..c35529eece 100644
+> --- a/hw/usb/hcd-ehci-pci.c
+> +++ b/hw/usb/hcd-ehci-pci.c
+> @@ -23,7 +23,6 @@
+>   #include "qemu/range.h"
 >   
->   #define ASPEED_PCIE_CFG_RC_MAX_MSI 64
+>   typedef struct EHCIPCIInfo {
+> -    const char *name;
+>       uint16_t vendor_id;
+>       uint16_t device_id;
+>       uint8_t  revision;
+> @@ -164,20 +163,6 @@ static void ehci_class_init(ObjectClass *klass, const void *data)
+>       device_class_set_legacy_reset(dc, usb_ehci_pci_reset);
+>   }
 >   
-> +/*
-> + * INTx and MSI share one RC interrupt line. Compute it from both, so one
-> + * does not lower the line while the other is still pending.
-> + */
-> +static void aspeed_pcie_rc_update_irq(AspeedPCIECfgState *cfg)
-> +{
-> +    uint32_t msi_sts0 = cfg->regs[cfg->rc_regs->msi_sts0_reg];
-> +    uint32_t msi_sts1 = cfg->regs[cfg->rc_regs->msi_sts1_reg];
-> +    uint32_t int_sts = cfg->regs[cfg->rc_regs->int_sts_reg];
-> +    uint32_t int_en = cfg->regs[cfg->rc_regs->int_en_reg];
+> -static const TypeInfo ehci_pci_type_info = {
+> -    .name = TYPE_PCI_EHCI,
+> -    .parent = TYPE_PCI_DEVICE,
+> -    .instance_size = sizeof(EHCIPCIState),
+> -    .instance_init = usb_ehci_pci_init,
+> -    .instance_finalize = usb_ehci_pci_finalize,
+> -    .abstract = true,
+> -    .class_init = ehci_class_init,
+> -    .interfaces = (const InterfaceInfo[]) {
+> -        { INTERFACE_CONVENTIONAL_PCI_DEVICE },
+> -        { },
+> -    },
+> -};
+> -
+>   static void ehci_data_class_init(ObjectClass *klass, const void *data)
+>   {
+>       PCIDeviceClass *k = PCI_DEVICE_CLASS(klass);
+> @@ -193,42 +178,58 @@ static void ehci_data_class_init(ObjectClass *klass, const void *data)
+>       }
+>   }
+>   
+> -static struct EHCIPCIInfo ehci_pci_info[] = {
+> -    {
+> -        .name      = "usb-ehci",
+> -        .vendor_id = PCI_VENDOR_ID_INTEL,
+> -        .device_id = PCI_DEVICE_ID_INTEL_82801D, /* ich4 */
+> -        .revision  = 0x10,
+> -    },{
+> -        .name      = "ich9-usb-ehci1", /* 00:1d.7 */
+> -        .vendor_id = PCI_VENDOR_ID_INTEL,
+> -        .device_id = PCI_DEVICE_ID_INTEL_82801I_EHCI1,
+> -        .revision  = 0x03,
+> -        .companion = true,
+> -    },{
+> -        .name      = "ich9-usb-ehci2", /* 00:1a.7 */
+> -        .vendor_id = PCI_VENDOR_ID_INTEL,
+> -        .device_id = PCI_DEVICE_ID_INTEL_82801I_EHCI2,
+> -        .revision  = 0x03,
+> -        .companion = true,
+> -    }
+> +static const EHCIPCIInfo usb_ehci_info = {
+> +    .vendor_id = PCI_VENDOR_ID_INTEL,
+> +    .device_id = PCI_DEVICE_ID_INTEL_82801D, /* ich4 */
+> +    .revision  = 0x10,
+>   };
+>   
+> -static void ehci_pci_register_types(void)
+> -{
+> -    TypeInfo ehci_type_info = {
+> -        .parent        = TYPE_PCI_EHCI,
+> -        .class_init    = ehci_data_class_init,
+> -    };
+> -    int i;
+> +static const EHCIPCIInfo ich9_usb_ehci1_info = {
+> +    .vendor_id = PCI_VENDOR_ID_INTEL,
+> +    .device_id = PCI_DEVICE_ID_INTEL_82801I_EHCI1,
+> +    .revision  = 0x03,
+> +    .companion = true,
+> +};
+>   
+> -    type_register_static(&ehci_pci_type_info);
+> +static const EHCIPCIInfo ich9_usb_ehci2_info = {
+> +    .vendor_id = PCI_VENDOR_ID_INTEL,
+> +    .device_id = PCI_DEVICE_ID_INTEL_82801I_EHCI2,
+> +    .revision  = 0x03,
+> +    .companion = true,
+> +};
+>   
+> -    for (i = 0; i < ARRAY_SIZE(ehci_pci_info); i++) {
+> -        ehci_type_info.name = ehci_pci_info[i].name;
+> -        ehci_type_info.class_data = ehci_pci_info + i;
+> -        type_register_static(&ehci_type_info);
+> -    }
+> -}
+> +static const TypeInfo ehci_pci_types[] = {
+> +    {
+> +        .name          = TYPE_PCI_EHCI,
+> +        .parent        = TYPE_PCI_DEVICE,
+> +        .instance_size = sizeof(EHCIPCIState),
+> +        .instance_init = usb_ehci_pci_init,
+> +        .instance_finalize = usb_ehci_pci_finalize,
+> +        .abstract      = true,
+> +        .class_init    = ehci_class_init,
+> +        .interfaces    = (const InterfaceInfo[]) {
+> +            { INTERFACE_CONVENTIONAL_PCI_DEVICE },
+> +            { },
+> +        },
+> +    },
+> +    {
+> +        .name          = "usb-ehci",
+> +        .parent        = TYPE_PCI_EHCI,
+> +        .class_init    = ehci_data_class_init,
+> +        .class_data    = &usb_ehci_info,
+> +    },
+> +    {
+> +        .name          = "ich9-usb-ehci1", /* 00:1d.7 */
+> +        .parent        = TYPE_PCI_EHCI,
+> +        .class_init    = ehci_data_class_init,
+> +        .class_data    = &ich9_usb_ehci1_info,
+> +    },
+> +    {
+> +        .name          = "ich9-usb-ehci2", /* 00:1a.7 */
+> +        .parent        = TYPE_PCI_EHCI,
+> +        .class_init    = ehci_data_class_init,
+> +        .class_data    = &ich9_usb_ehci2_info,
+> +    },
+> +};
+>   
+> -type_init(ehci_pci_register_types)
+> +DEFINE_TYPES(ehci_pci_types)
 
-shouldn't we mask with H2X_RC_INT_INTX_MASK ? Same for the MSIs.
-
-> +    bool level;
-> +
-> +    level = (int_sts & int_en) || msi_sts0 || msi_sts1;
-
-Why don't we check msi_en[01] too ?
+Reviewed-by: Cédric Le Goater <clg@kaod.org>
 
 Thanks,
 
 C.
-
-> +    trace_aspeed_pcie_rc_update_irq(cfg->id, int_sts, int_en, msi_sts0,
-> +                                    msi_sts1, level);
-> +    qemu_set_irq(cfg->rc.irq, level);
-> +}
-> +
->   static void aspeed_pcie_rc_set_irq(void *opaque, int irq, int level)
->   {
->       AspeedPCIERcState *rc = (AspeedPCIERcState *) opaque;
->       AspeedPCIECfgState *cfg =
->           container_of(rc, AspeedPCIECfgState, rc);
-> -    bool intx;
->   
->       assert(irq < PCI_NUM_PINS);
->   
-> @@ -104,10 +121,8 @@ static void aspeed_pcie_rc_set_irq(void *opaque, int irq, int level)
->           cfg->regs[cfg->rc_regs->int_sts_reg] &= ~BIT(irq);
->       }
->   
-> -    intx = !!(cfg->regs[cfg->rc_regs->int_sts_reg] &
-> -              cfg->regs[cfg->rc_regs->int_en_reg]);
-> -    trace_aspeed_pcie_rc_intx_set_irq(cfg->id, irq, intx);
-> -    qemu_set_irq(rc->irq, intx);
-> +    trace_aspeed_pcie_rc_intx_set_irq(cfg->id, irq, level);
-> +    aspeed_pcie_rc_update_irq(cfg);
->   }
->   
->   static int aspeed_pcie_rc_map_irq(PCIDevice *pci_dev, int irq_num)
-> @@ -129,7 +144,7 @@ static void aspeed_pcie_rc_msi_notify(AspeedPCIERcState *rc, uint64_t data)
->       cfg->regs[reg] |= BIT(data % 32);
->   
->       trace_aspeed_pcie_rc_msi_set_irq(cfg->id, data, 1);
-> -    qemu_set_irq(rc->irq, 1);
-> +    aspeed_pcie_rc_update_irq(cfg);
->   }
->   
->   static void aspeed_pcie_rc_msi_write(void *opaque, hwaddr addr, uint64_t data,
-> @@ -541,6 +556,10 @@ static void aspeed_pcie_cfg_write(void *opaque, hwaddr addr, uint64_t data,
->               s->regs[R_H2X_TX_STS] |= R_H2X_TX_STS_IDLE_MASK;
->           }
->           break;
-> +    case R_H2X_RC_H_INT_EN:
-> +        s->regs[reg] = data;
-> +        aspeed_pcie_rc_update_irq(s);
-> +        break;
->       /* preserve INTx status */
->       case R_H2X_RC_H_INT_STS:
->           if (data & H2X_RC_INT_INTDONE_MASK) {
-> @@ -567,8 +586,7 @@ static void aspeed_pcie_cfg_write(void *opaque, hwaddr addr, uint64_t data,
->   
->           if (!s->regs[R_H2X_RC_H_MSI_STS0] &&
->               !s->regs[R_H2X_RC_H_MSI_STS1]) {
-> -            trace_aspeed_pcie_rc_msi_clear_irq(s->id, 0);
-> -            qemu_set_irq(s->rc.irq, 0);
-> +            aspeed_pcie_rc_update_irq(s);
->           }
->           break;
->       default:
-> @@ -718,6 +736,10 @@ static void aspeed_2700_pcie_cfg_write(void *opaque, hwaddr addr,
->           }
->           break;
->   
-> +    case R_H2X_INT_EN:
-> +        s->regs[reg] = data;
-> +        aspeed_pcie_rc_update_irq(s);
-> +        break;
->       case R_H2X_INT_STS:
->           s->regs[reg] &= ~data | R_H2X_INT_STS_INTX_MASK;
->           break;
-> @@ -740,8 +762,7 @@ static void aspeed_2700_pcie_cfg_write(void *opaque, hwaddr addr,
->   
->           if (!s->regs[R_H2X_MSI_STS0] &&
->               !s->regs[R_H2X_MSI_STS1]) {
-> -            trace_aspeed_pcie_rc_msi_clear_irq(s->id, 0);
-> -            qemu_set_irq(s->rc.irq, 0);
-> +            aspeed_pcie_rc_update_irq(s);
->           }
->           break;
->       default:
-> diff --git a/hw/pci-host/trace-events b/hw/pci-host/trace-events
-> index a6fd88c2c4..26730beafc 100644
-> --- a/hw/pci-host/trace-events
-> +++ b/hw/pci-host/trace-events
-> @@ -1,10 +1,10 @@
->   # See docs/devel/tracing.rst for syntax documentation.
->   
->   # aspeed_pcie.c
-> -aspeed_pcie_rc_intx_set_irq(uint32_t id, int num, int level) "%d: num %d set IRQ leve %d"
-> +aspeed_pcie_rc_update_irq(uint32_t id, uint32_t int_sts, uint32_t int_en, uint32_t msi_sts0, uint32_t msi_sts1, int level) "%d: INT_STS 0x%x INT_EN 0x%x MSI_STS0 0x%x MSI_STS1 0x%x level %d"
-> +aspeed_pcie_rc_intx_set_irq(uint32_t id, int num, int level) "%d: INTx %d level %d"
->   aspeed_pcie_rc_msi_notify(uint32_t id, uint64_t addr, uint64_t data) "%d: 0x%" PRIx64 " data 0x%" PRIx64
-> -aspeed_pcie_rc_msi_set_irq(uint32_t id, uint64_t unm, int level) "%d: num 0x%" PRIx64 " set IRQ level %d"
-> -aspeed_pcie_rc_msi_clear_irq(uint32_t id, int level) "%d: clear IRQ level %d"
-> +aspeed_pcie_rc_msi_set_irq(uint32_t id, uint64_t num, int level) "%d: num 0x%" PRIx64 " set IRQ level %d"
->   aspeed_pcie_cfg_read(uint32_t id, uint64_t addr, uint32_t value) "%d: addr 0x%" PRIx64 " value 0x%" PRIx32
->   aspeed_pcie_cfg_write(uint32_t id, uint64_t addr, uint32_t value) "%d: addr 0x%" PRIx64 " value 0x%" PRIx32
->   aspeed_pcie_cfg_rw(uint32_t id, const char *dir, uint8_t bus, uint8_t devfn, uint64_t addr, uint64_t data) "%d: %s bus:0x%x devfn:0x%x addr 0x%" PRIx64 " data 0x%" PRIx64
 
 
