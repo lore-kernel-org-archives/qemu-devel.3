@@ -1,68 +1,67 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08951606A322
-	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 19:52:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D5CD606A322
+	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 19:52:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UL4RHXsV
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=BtQh7+7I
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZZJt-0006lQ-NH; Fri, 04 Dec 2026 14:51:49 -0500
+	id 1xZZKa-0006rN-Jc; Fri, 04 Dec 2026 14:52:32 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xZZJp-0006kv-Rm
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 14:51:46 -0500
+ (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xZZKW-0006qI-47
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 14:52:28 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xZZJn-0006kT-Us
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 14:51:45 -0500
+ (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xZZKU-0006le-1G
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 14:52:27 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796413903;
+ s=mimecast20190719; t=1796413946;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=HFdiVFP3OP2L64G2FWoeV1nRMs31adQSyF0e1Hld+Y0=;
- b=UL4RHXsV8EBNsAIYh4GTPspJEJqkJvYIIlT5pSBDVuIUpxh4gNSJOYQcYGiMRdWA3vNdfT
- zWrKmj0HeRB692kV8KF3j8rrDqCuDTI662wygPD29+TCKyE5PhZ3YPW3Wopx+M/KocW+K5
- QmxXH+1nZ4DutV0/scbuTN8J0+tNCkc=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ bh=ELXKyJFBXr4NPzkWyZwamZFXnLHqfd9fvc7bgbRHWIU=;
+ b=BtQh7+7IM7Eh2umeVvBlxTAej6TVgogAQzx9QU49aAycH1MNVFrgHeT6duapPnURiooZHz
+ 5GKtLi8novMC5eRwOr0y3GgFnwSlDx8mqJ1SH9Kq/hKEcmxqo33a+78c+42nup3CYFMMy6
+ KLMzYMjJE4onu+kzGpEmpjUonlVZOVw=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-589-v1ERc01PNKKqnZntbse2lw-1; Fri,
- 4 Dec 2026 19:51:38 +0000
-X-MC-Unique: v1ERc01PNKKqnZntbse2lw-1
-X-Mimecast-MFC-AGG-ID: v1ERc01PNKKqnZntbse2lw_1796413897
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-477-C2ZBwu9HOM6mtmGnYinCfA-1; Fri,
+ 4 Dec 2026 19:52:23 +0000
+X-MC-Unique: C2ZBwu9HOM6mtmGnYinCfA-1
+X-Mimecast-MFC-AGG-ID: C2ZBwu9HOM6mtmGnYinCfA_1796413942
+Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id BC7AD18F6541; Fri,  4 Dec 2026 19:51:36 +0000 (UTC)
+ by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 3858A18AC3AA; Fri,  4 Dec 2026 19:52:22 +0000 (UTC)
 Received: from redhat.com (headnet04.pony-001.prod.iad2.dc.redhat.com
  [10.2.32.116])
- by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 8D0E6180A7C6; Fri,  4 Dec 2026 19:51:35 +0000 (UTC)
-Date: Fri, 4 Dec 2026 13:51:33 -0600
+ by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 4515A1955E83; Fri,  4 Dec 2026 19:52:21 +0000 (UTC)
+Date: Fri, 4 Dec 2026 13:52:18 -0600
 From: Eric Blake <eblake@redhat.com>
 To: Daniel =?utf-8?B?UC4gQmVycmFuZ8Op?= <berrange@redhat.com>
 Cc: qemu-devel@nongnu.org, 
  Philippe =?utf-8?Q?Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-Subject: Re: [PATCH v2 1/4] crypto: set default initializer hmac/hash arrays
- to -1
-Message-ID: <axMZbTl9b5StqbYH@redhat.com>
+Subject: Re: [PATCH v2 2/4] crypto: unconditionally report SM3 hash length
+Message-ID: <axMZzUtcrore8SMa@redhat.com>
 References: <20261102122343.3348956-1-berrange@redhat.com>
- <20261102122343.3348956-2-berrange@redhat.com>
+ <20261102122343.3348956-3-berrange@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261102122343.3348956-2-berrange@redhat.com>
+In-Reply-To: <20261102122343.3348956-3-berrange@redhat.com>
 User-Agent: NeoMutt/20260616
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
 Received-SPF: pass client-ip=170.10.129.124; envelope-from=eblake@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: 4
@@ -92,37 +91,19 @@ X-Spam-Status: No, score=-22.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 02, 2026 at 12:23:40PM +0000, Daniel P. Berrangé wrote:
-> The default static array initializer of 0 is not suitable for
-> the glib hash/hmac backends, as G_CHECKSUM_MD5 has a value of
-> 0. Instead elements must be initialized to -1, but remembering
-> todo that as new algorithms are defined is errorprone. The
-> SM3 algorithm initializer is missing, leading to it being
-> mapped to MD5. This could potentially be a security flaw through
-> use of the wrong (much weaker) hashing algorithm, if a further
-> bug elsewhere didn't mask the issue.
+On Mon, Nov 02, 2026 at 12:23:41PM +0000, Daniel P. Berrangé wrote:
+> Callers may query the hash digest length before getting to the
+> code path that performs hashing, which is where the lack of
+> support for SM3 in the backend will be reported.
 > 
-> Set a default array initializer so unlisted algorithms are
-> always set to -1 instead of 0.
+> Reporting a hash length of 0 is liable to cause divide by zero
+> errors in callers.
 > 
 > Fixes: https://gitlab.com/qemu-project/qemu/-/work_items/4786
 > Signed-off-by: Daniel P. Berrangé <berrange@redhat.com>
 > ---
->  crypto/hash-glib.c | 3 +--
->  crypto/hmac-glib.c | 4 +---
->  2 files changed, 2 insertions(+), 5 deletions(-)
-> 
-> diff --git a/crypto/hash-glib.c b/crypto/hash-glib.c
-> index 809cef98aee..d915430f459 100644
-> --- a/crypto/hash-glib.c
-> +++ b/crypto/hash-glib.c
-> @@ -26,13 +26,12 @@
->  
->  
->  static int qcrypto_hash_alg_map[QCRYPTO_HASH_ALGO__MAX] = {
-> +    [0 ... QCRYPTO_HASH_ALGO__MAX - 1] = -1,
-
-Thank goodness gcc and clang make this so much easier than C23 ;)
+>  crypto/hash.c | 4 +---
+>  1 file changed, 1 insertion(+), 3 deletions(-)
 
 Reviewed-by: Eric Blake <eblake@redhat.com>
 
