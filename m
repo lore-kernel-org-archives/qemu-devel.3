@@ -1,92 +1,91 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44F87606A33A
-	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 05:33:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A40F5606A32D
+	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 05:33:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XfbNDl2s
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z6rTF2eR
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZLtx-00061c-Sk; Fri, 04 Dec 2026 00:32:09 -0500
+	id 1xZLu5-00063A-GI; Fri, 04 Dec 2026 00:32:17 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xZLte-0005uT-08
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 00:31:52 -0500
-Received: from mail-pg1-x52e.google.com ([2607:f8b0:4864:20::52e])
+ id 1xZLtk-0005x0-CB
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 00:31:57 -0500
+Received: from mail-pl1-x62d.google.com ([2607:f8b0:4864:20::62d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xZLtY-0002Kn-5s
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 00:31:46 -0500
-Received: by mail-pg1-x52e.google.com with SMTP id
- 41be03b00d2f7-cde5a7d7849so320504a12.0
- for <qemu-devel@nongnu.org>; Thu, 03 Dec 2026 21:31:43 -0800 (PST)
+ id 1xZLth-0002p8-4q
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 00:31:56 -0500
+Received: by mail-pl1-x62d.google.com with SMTP id
+ d9443c01a7336-2f0634667aaso9916105ad.0
+ for <qemu-devel@nongnu.org>; Thu, 03 Dec 2026 21:31:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796362302; x=1796967102; darn=nongnu.org;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=iAsrAXD8FBv/uK/t3YL3r7tcb+r9R5yAH7J88v5FK1s=;
- b=XfbNDl2seVERNE/m0EWXrn04/qQjEMWfnbLTgefrV4HRfFPVH2dtz0dAwzAhs8w6nq
- A3lgW+XvQdzMnzMW9zDIgJKWBMAOPNvP8a2UE4QHpO2Xj7AYwVJqrBad30l8tpe/YSWS
- LI5gu9VRv/TuU9SxMgXg2f66ahFvbvKlMCLTlCD7feOTHtRk8hmS0yxI5P1dXFrXZZMg
- iR4ND/svpMqPGT+lcNROV7fnzDO/jHbLVel3p+f9CeMXaHaiPPXjez7GlEIf40tKCM8x
- iSB5DjLuI5KueOA1cban0JKPnq8ccVpyLwk0SMUmWtGSVwPnLHPl7Pd+e7N0rx9AlAXh
- pYgg==
+ d=gmail.com; s=20260707; t=1796362308; x=1796967108; darn=nongnu.org;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=e5UYo/kPHEDzq3HuJplxtCXLNtigB170tlJYIUx9By0=;
+ b=z6rTF2eRG7SblFb5WXfqjxrMxWtZ/NFC7oQEYnMTQMEZnwe70UImDovuYZHQxehpKh
+ E/t4S99jCG0Wu+mfaDZQ8ArXQAmX/UX2oDYuaDDd27Han5yiH69v9Usa5lPHOvxRyYZC
+ b8wzA+GokTuSzlLAh49dFq8d3pdwce2BQt/xtabJQYId/ehh8WwCd3SYStX0XGPgfRjH
+ s/CZ/UDm1T1rAdZnGnezqeqFqQYJ5uwOLlCH7Eni5gF+pW7Miyzkbbkrcidjqw8m7pxn
+ 5ABvi8a1q79UJ0j0OUpmTII1Scw23gLHjdatEL0DWB1iubKBBmxHmYfNezOqOFPFGeF/
+ E7SA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796362302; x=1796967102;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=iAsrAXD8FBv/uK/t3YL3r7tcb+r9R5yAH7J88v5FK1s=;
- b=HqjSY4jMmH7N1o4qWWTGoKgHpotoUV4k/UFc8MlqE58Sx2m4NjIFdJvs+CCmW4QC77
- uyNhEHh+DLlGBf38Em5kf7prYYY7Nj6Dbn9ruPxei+6P38q5XOZsXbu71UhRkNV5d+6q
- toB4LnD1xGnrIwHej8cxco3aJBnHI4wt2Fv79psWVohUKFdKSYI3KHH1U6W37WGq1a3N
- ssxZmO8X3pnASe4CWVpPGeI81MwSUOhJkSAwzAmGie6sFXnXqHJH3pWgkfaYlgR4J6Za
- MdDrFIEmIzVsBsi2L48yNOKv20IZ77KtQp30hKoVdpE37RyPHiq+9Jco5i6Qozzcp9xg
- SfIg==
-X-Gm-Message-State: APuU4Z9kXpGWXRSvoluuvSpWiaTrc73tLkj54eL9g4xxKIJOgTzntx2r
- fRwksXoS/TSdalh4l0YjJ+eUTtaWwZcdW5AYU7/d/vJapHw/SOC01eXt
-X-Gm-Gg: AZFdTZf/t0/F8lKv/Rxl6b78PNXpK0pSJZs+IQa/5WJD6nugiwmdwg6nbt/sXNKYLkc
- giI0Y99GwjngGbt4KaZoUXw2gCXpC7Ifoi4ATeXMQJcH2Smiwy0GdOlkt/rV80WkiZtVqD2eSLj
- B3F5JSMID8dB8TXW7C6vgMJjSmjofJSYydzcu65bxJmFWATY3iU4cS5l9Ds5EgwCB1PL73k5rQ+
- Z2cPJTRKp5DX5mSKQd0SCclsYVBZXMgdrYPDRZUyeRVRr0D6i8OwB+jqWIMDC3AtfCQQslShs0M
- 9DkuEqDMgj+pt84MYa2inTqFktqC5Kitk0MDpTWW1dHORB+zagSg/MIrLypQiVvzEcI6uwwfpGc
- HDeicHVUNvOtuT8CszSOl9LTLwr+ja2hFPVd+yVqLp3nrZKQU9+qUsVHr9488Ihz7tqUrD10Y+t
- 1FULsjfTnOk1pXBMeF5dfUO5mmBmLYHQAU9B/yZKGrTJl1zCCPSZCNAoufvOD3V0/D0FQZf6hNo
- O2AqNylJEoRy9R5G15sOp37iogl4GehTANPJxvUquCAtX4kfDqVvTjps2p1A8Jk+B63DD6e0K+l
- VGrVrYgVUN4kdpr893Sio7YUqHbDcO8Y5E3JKFOPRzMXvjEumSHNtYOCQiIcKfbwgAjO1eXQ9uL
- hfRm7vUBdQL1+hCpegswh+QR4JRtr1I4=
-X-Received: by 2002:a17:90a:d607:b0:3b4:1220:36fa with SMTP id
- 98e67ed59e1d1-3b5e0567aa6mr768860a91.5.1796362302444; 
- Thu, 03 Dec 2026 21:31:42 -0800 (PST)
+ d=1e100.net; s=20260707; t=1796362308; x=1796967108;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=e5UYo/kPHEDzq3HuJplxtCXLNtigB170tlJYIUx9By0=;
+ b=E7XVl1x7DcVp6CP5l3U/RONSCkVBCaV8hIoMOcybpaOC13B9vOrNk6Rmg/JjbrygrX
+ SYrwVDB7OAjFp28aOuR8jlz8p3zWbXdm5LGtYG2/nGnamzDOoz4HWF5sGNCmOtxbnAvb
+ 0d4s6U1uMH8X45m4gapNCDaHMoWfTCNj5AK1equejSTdvtDjDl9Lw/gYg6y8D6kJ7lU5
+ FGcGEgZnpggwRj5DPgK5vW12AOkblK3i0A0qhpmrnOTPz/HkRi0PwbdcpXLvqlma8n1o
+ pim34AuBGgeOoXaeXpCofDPAqmqudTf+8L5p7SkNCxU6WXj5+hJP5rUxcQRCoxdtp/i1
+ RgyA==
+X-Gm-Message-State: APuU4Z+xspAIFKrVyye8Msc4uDvgqgFQwyX1gUxTBZ1F2Uf33m5vM9K3
+ wswofa3pRYENc9yxZafExMc1GdyoMvsmti8koY7A/mEU6NjYYYUIc5vS
+X-Gm-Gg: AZFdTZczrkK8D1YZbvKq9WSMyhNNII09CspBw6UGuWLZ8z3CIYD0wEL3kI9Gg0/ZrTM
+ C3IIbd5COFzgkh9y4NuK4xlDwM0MEpIbG/85jH76jHVM1C42RU4QNaoSgaPQGy3C5+6uiruTfMj
+ L7mucNu6NQ+h0vVUV4cCQ9rn4NmNsqSB5I23t5FP6y9s1G9eVzfrAdvDbVBL0MKzXeXeuWbG7TV
+ 56g28CckhHmU6B629QhHTwtPsO0m/7Rhdjus04Jn8XQNTcnk9nS/6BH32dBE5IaYmCtXZVRwXTu
+ LmDKQLcCqpg3Jf3JtqEQWvs+2I/V2zQeSoFkaRGizLxLOVqvUfHoWIo/sjXKYD3YHMBFUVU3Nnp
+ t6Im2fmfti1WpkoNEXDLMsdOgaN7dSEc3SybfcQRUO5K5RdzdZ9SiW8sjcIyTVwoPZdExjAZ/j0
+ u4xf0sVeNJEC/qztdrxpU7maEEHeZ7jOwMahi3gkzAd1g5+ljmriMfjAAaeBSjiZ4wMRwCbImps
+ eI3Cc0+Y2ODqG1TwWxdDOAsxogJoQ/MOFRvZglLqts5v8aVYgoty4neGkJRkV63x4kREqfA7ofE
+ ao+jjw2GicT6o6u9uP1e+16usG5TWjjfVK8+Hvwh3YJU2b3sZxjt1jVvBkn/WZR/umYNs5RVCAX
+ aqZI2MNViBAeUUfRepYuA7jiK8p+MYg0NKBBDcvPw3demPPnnr2Bt
+X-Received: by 2002:a17:90b:1c12:b0:3b4:a6ab:b846 with SMTP id
+ 98e67ed59e1d1-3b5e06309a1mr525041a91.17.1796362308087; 
+ Thu, 03 Dec 2026 21:31:48 -0800 (PST)
 Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
  [2605:bc80:3010:104:21e:67ff:fefd:7034])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b5ddc35aecsm1947942a91.9.2026.12.03.21.31.41
+ 98e67ed59e1d1-3b5ddc35aecsm1947942a91.9.2026.12.03.21.31.47
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 21:31:42 -0800 (PST)
+ Thu, 03 Dec 2026 21:31:47 -0800 (PST)
 From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Subject: [PATCH 0/7] hw/misc: Convert STM32 and Exynos devices to
- Resettable interface
-Date: Fri, 04 Dec 2026 05:31:39 +0000
-Message-Id: <20261204-misc-resettable-stm32-exynos-v1-0-adf22a6aea13@gmail.com>
+Date: Fri, 04 Dec 2026 05:31:46 +0000
+Subject: [PATCH 7/7] hw/misc/exynos4210_rng: Convert to Resettable
+ interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBAF0KuQWTtJWwlBr2Jc0PLRMVJMpxgI4
- e5WXb7N20iRBErnaqOEt6hMscAeKgr3Lt7A0heTM66xztQ8igZOUOTc+SdY83h0jGWNk3J7Ghr
- vW2N7OCrFK2GQ5ddfrn/r7B8I+XvSvn8Af/qBOoAAAAA=
-X-Change-ID: 20261204-misc-resettable-stm32-exynos-89f6bb801de2
+Message-Id: <20261204-misc-resettable-stm32-exynos-v1-7-adf22a6aea13@gmail.com>
+References: <20261204-misc-resettable-stm32-exynos-v1-0-adf22a6aea13@gmail.com>
+In-Reply-To: <20261204-misc-resettable-stm32-exynos-v1-0-adf22a6aea13@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: Alistair Francis <alistair@alistair23.me>, 
  Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org, 
  =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
 X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::52e;
- envelope-from=aleszlucero@gmail.com; helo=mail-pg1-x52e.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::62d;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pl1-x62d.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -113,36 +112,44 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Convert STMicroelectronics STM32 and Samsung Exynos4210 peripheral
-devices in hw/misc/ from the deprecated device_class_set_legacy_reset()
-API to the three-phase Resettable interface by implementing the hold
-phase.
+Convert hw/misc/exynos4210_rng.c from the deprecated
+device_class_set_legacy_reset() interface to the three-phase Resettable
+interface, implementing the hold phase.
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 ---
-Oscar Alejandro Sánchez Lucero (7):
-      hw/misc/stm32_rcc: Convert to Resettable interface
-      hw/misc/stm32f2xx_syscfg: Convert to Resettable interface
-      hw/misc/stm32f4xx_exti: Convert to Resettable interface
-      hw/misc/stm32f4xx_syscfg: Convert to Resettable interface
-      hw/misc/exynos4210_clk: Convert to Resettable interface
-      hw/misc/exynos4210_pmu: Convert to Resettable interface
-      hw/misc/exynos4210_rng: Convert to Resettable interface
+ hw/misc/exynos4210_rng.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
- hw/misc/exynos4210_clk.c   | 7 ++++---
- hw/misc/exynos4210_pmu.c   | 7 ++++---
- hw/misc/exynos4210_rng.c   | 7 ++++---
- hw/misc/stm32_rcc.c        | 7 ++++---
- hw/misc/stm32f2xx_syscfg.c | 8 ++++----
- hw/misc/stm32f4xx_exti.c   | 7 ++++---
- hw/misc/stm32f4xx_syscfg.c | 7 ++++---
- 7 files changed, 28 insertions(+), 22 deletions(-)
----
-base-commit: f210851c088e477e9b79fa906b60c4f15a8bb011
-change-id: 20261204-misc-resettable-stm32-exynos-89f6bb801de2
+diff --git a/hw/misc/exynos4210_rng.c b/hw/misc/exynos4210_rng.c
+index 3f743b4750..0f10d29325 100644
+--- a/hw/misc/exynos4210_rng.c
++++ b/hw/misc/exynos4210_rng.c
+@@ -221,9 +221,9 @@ static const MemoryRegionOps exynos4210_rng_ops = {
+     .valid.max_access_size = 4,
+ };
+ 
+-static void exynos4210_rng_reset(DeviceState *dev)
++static void exynos4210_rng_hold_reset(Object *obj, ResetType type)
+ {
+-    Exynos4210RngState *s = EXYNOS4210_RNG(dev);
++    Exynos4210RngState *s = EXYNOS4210_RNG(obj);
+ 
+     s->reg_control = 0;
+     s->reg_status = EXYNOS4210_RNG_STATUS_BUFFER_READY;
+@@ -258,8 +258,9 @@ static const VMStateDescription exynos4210_rng_vmstate = {
+ static void exynos4210_rng_class_init(ObjectClass *klass, const void *data)
+ {
+     DeviceClass *dc = DEVICE_CLASS(klass);
++    ResettableClass *rc = RESETTABLE_CLASS(klass);
+ 
+-    device_class_set_legacy_reset(dc, exynos4210_rng_reset);
++    rc->phases.hold = exynos4210_rng_hold_reset;
+     dc->vmsd = &exynos4210_rng_vmstate;
+ }
+ 
 
-Best regards,
---  
-Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+-- 
+2.53.0
 
 
