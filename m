@@ -1,85 +1,84 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C70B606A33B
-	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 10:33:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3D6C606A332
+	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 10:33:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=spacecubics-com.20260707.gappssmtp.com header.i=@spacecubics-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=H5vIXP6N
+	dkim=pass (2048-bit key) header.d=spacecubics-com.20260707.gappssmtp.com header.i=@spacecubics-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=bpdlMvnr
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZQao-00038x-9h; Fri, 04 Dec 2026 05:32:42 -0500
+	id 1xZQap-00039L-G0; Fri, 04 Dec 2026 05:32:43 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <maxz@spacecubics.com>)
- id 1xZQam-000388-R5
+ id 1xZQam-00038B-UT
  for qemu-devel@nongnu.org; Fri, 04 Dec 2026 05:32:40 -0500
-Received: from mail-dl1-x122f.google.com ([2607:f8b0:4864:20::122f])
+Received: from mail-dl1-x1234.google.com ([2607:f8b0:4864:20::1234])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <maxz@spacecubics.com>)
- id 1xZQah-0008Jf-BQ
+ id 1xZQak-000055-88
  for qemu-devel@nongnu.org; Fri, 04 Dec 2026 05:32:40 -0500
-Received: by mail-dl1-x122f.google.com with SMTP id
- a92af1059eb24-1a3c08d6928so1126145c88.0
- for <qemu-devel@nongnu.org>; Fri, 04 Dec 2026 02:32:34 -0800 (PST)
+Received: by mail-dl1-x1234.google.com with SMTP id
+ a92af1059eb24-1b5adf7eacdso1276379c88.1
+ for <qemu-devel@nongnu.org>; Fri, 04 Dec 2026 02:32:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=spacecubics-com.20260707.gappssmtp.com; s=20260707; t=1796380353;
- x=1796985153; darn=nongnu.org; 
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=LJNaa2SzI6sCFOv4E0Lr07Dm8pNgeV0+PtbafP7wuNI=;
- b=H5vIXP6NYsKl73hpIrFFUa13yqZJbIUr7V72vKK/pYp+Wvm+yvEsct03Puuc+/lAvP
- Qww4phUPcHVGyNT+DROzEUsWtUlNKO5auwqh51LOCU1lFGccmtWIiOfWmJv2JvMVNXYU
- sd68pxpDW99vfiU136wg/GjJb0qVFBXMcd1kNVSus6eb0/n6gqEutdfL1IK7VISWBKs2
- Zf2M68D4YSH6U8fx0nTEpNgEa0uPBm1N1nvHQmpUG38IvTxFPCrqQLXJyVGoK8b7Paf3
- 52RNNgU/G6hEEJE3VEnIpb/cAXcIj2o155xuEx7F3WO1n19hr7qQZ4JaeHJuWlSVwv2o
- GSDg==
+ d=spacecubics-com.20260707.gappssmtp.com; s=20260707; t=1796380357;
+ x=1796985157; darn=nongnu.org; 
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=8TdnDqtVgWY3jdwmrAGtJPZkn0FEkgDhqXhkltx6Vc8=;
+ b=bpdlMvnriRPFvSzMEM3trCDIPhYfpRIVDDcl33Yh4qr5JtOKq59JcSC6cQ4xi4ZE3z
+ fQWegEH1VNzVLFV0jlUYDaK3WKoNy4/ZfkX5xN4BI+7re37TwVipWUeqQ419exwCKNEb
+ sb7puIdFFsg1vl2NNNb+fbSI/v95d/0eWOQoY/ak6IR8NMZS2WVB312p+07Tmx846ISz
+ DMPvFgGiSKwUBlnYsEH0wNfbQljt0WL9dnaVDDt5eVjp+OOxVDv2DVKbgWp1gokRnYUe
+ 4AlEUcEPae3/j2kiQbLdh6ii7lC614xexvAcYjmnf+k0YIC80knqvgl5ZB37AwHubB43
+ mz/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796380353; x=1796985153;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=LJNaa2SzI6sCFOv4E0Lr07Dm8pNgeV0+PtbafP7wuNI=;
- b=eZBIKR9Pl/L8K3RuJRuoM21/2qL9spjPdgZvnoH00f6zxHuabeebIOLqKvJghjjYkK
- vrtW9XcDpQlmFjqax+r0exN5wll8u/xApfFzgae7D2rpiPOaqIdvM1wlhfIQikZP4grZ
- Hld/Ed55IhUzJOgLxZu6U7cexmmS4vuxvUKIsj1+HPGoQSuSaQC/A0MK4kC976h8oQfp
- UC/l5yCThFjr90NQlN6AL8Mr1ptr9WgDZ03IpqSipe74zVxZrT+Ofl8n6oIXnRIyQtlh
- vTfWqhlAsWjvQu/JY5sa4C/Na3dg7GJn8sK/8SUL/Ej79G+31ZzVCQnAjFcuPuBMK5X7
- 80pQ==
-X-Gm-Message-State: APuU4Z8Du0xKmTDyLvmYL4OMVgm76TkzUYMiDtKC199AnOrY1xqdEDRP
- sm+1D3I2pBZ6Z5P6Yy4BYVywfv+VMpcKn+jfvakpEqjCM7c4hlyIYPqKh7Zo3jsM5Z4=
-X-Gm-Gg: AZFdTZfgqSwatvkMIaXet4Z0dhLf/iiJ61z2jKSKL53Qg2zqoCg8j76ryMkRfapqugL
- hqnnEpJ8wBD9Lj/4RmAzXz5bAQBBXTVqCEbAzeluzGU6DfNWmXdBjjUzC3Tu758SSrSD6ce0Cb1
- OyR9jsdHos5M/vFwyXpNnpqm6JAlbiQ2IFXnTMFBY48dSEut69raIZvNW8HA3AMioBmCIH6eEKu
- sdIRPI+H72hYOrCyNpHLksnbM/mU0rpKyB0wSpnUww5sZgeTuiOoS9A/gCNc/Wb7s2bd5o8ENua
- rCRGQQB4yl4Q4HE85x4Svj8MCnpUpUmoEpDwlrsdx1bZAJ14cfjjKexG+74i8Gh7pk+sESL7pz0
- WCFMvGEv+G/zPGpNfbaQc+QP+dQp8B0gDjuoV8syM/GaEPpFj/iz9L5xx2TNreRt1XUvTdvHN8k
- dnkacPCFkvu68tjw91sA+qfOByIldGZpc2hlIFZigP7TXMYhlyZ2kw0PG9GW1GQlBcOQzomd6Sv
- H302mWeSlCEGoJMa4iUf+U/itp6V6yura7kPQ2TxXIYoiLuk4MV3hWvaROApVI7S3cvN5KLL3mt
- 1OZR2jKno7eM3MsK5rBfZg5azJzeTFLGGy3BMeadY3tGHAm6of7YLILSsn+6ct2qi2lK9wlL6uh
- oJX8pN98LXqSjy39hPFQG
-X-Received: by 2002:a05:701a:c9dd:10b0:1af:16c4:d06b with SMTP id
- a92af1059eb24-1b5d71035b9mr1494443c88.10.1796380353039; 
- Fri, 04 Dec 2026 02:32:33 -0800 (PST)
+ d=1e100.net; s=20260707; t=1796380357; x=1796985157;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=8TdnDqtVgWY3jdwmrAGtJPZkn0FEkgDhqXhkltx6Vc8=;
+ b=JJguQgAFgI2cxogQ6EEJBR6xwuJKJPPzDlRIievsXlACZvQy4O/eNtrEOou5GhsJh5
+ Ruhki/XnVSHBGz5/t+vaS1d1rFdUt9p7SlB8jYZyjFolZ1JSlvZfaPBv7fO8eZtb68Mx
+ jHL6hz+9LyqCe50eG5buPX8jD5xDKGxRR7Kjfw8e4LMicf6oxpMwarqqz+nEBnt3MyD6
+ SHeniVT+5PJSGvBlNQYPFlFQ8Jdj4lDmL7PsLcDa+L5S+7cPevAlwc4vtowxtUM/gsnY
+ xfoixPlL4UDPx9HYxgTAmWjCxNiAgX6aMwftbr0tGpykZiX9o7aTi1lt9hojUBiYuqw8
+ V2MQ==
+X-Gm-Message-State: APuU4Z/Lg1GDxJzx7fkgweqaoZaxt/Fv5tqSQwDuLDOhLu8fRWRzqGLM
+ qiWrYt3frNdESqsxkkM1PQQ7EdAwgQKXguJhK7OFYjwDcqLK6VgETXnFj0Hcc0Th2l1t85DYKak
+ CrecA
+X-Gm-Gg: AZFdTZeGqlmyzM2EBa5/FVQyin+2TJu3P4pQ60eAcWRF5NY+e0WrVe1V1UEEBsZsmP6
+ bH4U9b9b2jzyVCwCtykcYG6kEu56nz9fGHZ3TuGO+lwC24fk1mvTdbLoGD2iAeZTqL9G5MgDgQ/
+ 13YNjn3n/oO7b0EtBHJAVLhCocUHFGmsvBasIV3TiQThTKmyjF1jg7S2ShYaYvRpk4YMHeR9Ycg
+ 44Vsf20x+3vRcxywQcgRxI8QwdIGn/kXbEvnRbs/Zb25WCHpO5jWe9zD7NkxsVE+ZDB5Z55+Lcu
+ f4fUi9AsnGHI/N+6Ciqe/18/UH07/xfjSDkhqDztndBKhPZavmw4tR0SSnIsv6f8yAkqzKsFzV6
+ 6pXuBezlpbfnUrtDUU8Ed+BK+IVj/c7n/c9VOKS8vbF+KXbIlS4STH9ApBlz/qTzVRTiOpQlTvj
+ Q2is6WWjYx5oK4NdNTGIq6d2QdvxL4rQ30NE2z5/RYp8aD4UzWR+fpWkLPdHwdWg+F5qVOJAovv
+ KWUPrNjJw1Qe1UbMjmZmiTnnkpC/hDu0+OBcSVwEPsAAUHEHncQaurFIT9jw6tdGM75xEi9c1o8
+ 6y9Gq9cw43VUaSuPs6tJpCmxFG4ahw7c6o1pKBIqZ8bxl9VxAmA8pb1paopqjO5NZphSdta1H/3
+ SvfdqAUEWzP71W5mVsA+u
+X-Received: by 2002:a05:701b:4282:10b0:1b2:6a01:f55e with SMTP id
+ a92af1059eb24-1b5d712d32bmr1756897c88.34.1796380356916; 
+ Fri, 04 Dec 2026 02:32:36 -0800 (PST)
 Received: from 184.0.42.10.in-addr.arpa (58-189-220-39f1.hyg1.eonet.ne.jp.
  [58.189.220.39]) by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1b5d644171bsm6195699c88.7.2026.12.04.02.32.31
+ a92af1059eb24-1b5d644171bsm6195699c88.7.2026.12.04.02.32.35
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 02:32:32 -0800 (PST)
+ Fri, 04 Dec 2026 02:32:36 -0800 (PST)
 From: Maximilian Zimmermann <maxz@spacecubics.com>
-Subject: [PATCH v2 0/3] hw/arm: Add Space Cubics SC-OBC Module A1 board support
-Date: Fri, 04 Dec 2026 19:30:35 +0900
-Message-Id: <20261204-add-scobc-a1-board-v2-0-99f33808e2cb@spacecubics.com>
+Date: Fri, 04 Dec 2026 19:30:37 +0900
+Subject: [PATCH v2 2/3] hw/arm/scobc_a1: Add mission bus UARTs
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NQQ6CMBBFr0K6dkynKBBX3sOwaKeD1ERKOkA0h
- LsLGHcuX/L/e7MSToFFXbJZJZ6ChNitYA6ZotZ2d4bgV1ZGmwLRFGC9B6HoCCyCizZ5sE2eI+s
- G6VSp9dgnbsJrl97qL8voHkzDZtoWbZAhpvdenXDb/QLlv8CEoMGdS2Mq7ckzXqW3xDS6QHKk+
- FT1siwfX226pMwAAAA=
-X-Change-ID: 20261126-add-scobc-a1-board-af331e0f1c48
+Message-Id: <20261204-add-scobc-a1-board-v2-2-99f33808e2cb@spacecubics.com>
+References: <20261204-add-scobc-a1-board-v2-0-99f33808e2cb@spacecubics.com>
+In-Reply-To: <20261204-add-scobc-a1-board-v2-0-99f33808e2cb@spacecubics.com>
 To: qemu-devel@nongnu.org
 Cc: Maximilian Zimmermann <maxz@spacecubics.com>, 
  =?utf-8?q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>, 
@@ -87,14 +86,14 @@ Cc: Maximilian Zimmermann <maxz@spacecubics.com>,
  Peter Maydell <peter.maydell@linaro.org>, 
  Paolo Bonzini <pbonzini@redhat.com>, qemu-arm@nongnu.org
 X-Mailer: b4 0.15.2
-Received-SPF: none client-ip=2607:f8b0:4864:20::122f;
- envelope-from=maxz@spacecubics.com; helo=mail-dl1-x122f.google.com
+Received-SPF: none client-ip=2607:f8b0:4864:20::1234;
+ envelope-from=maxz@spacecubics.com; helo=mail-dl1-x1234.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
 X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_NONE=0.001 autolearn=unavailable autolearn_force=no
+ SPF_NONE=0.001, WEIRD_QUOTING=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -109,88 +108,130 @@ Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	USER_AGENT_GIT,WEIRD_QUOTING autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The SC-OBC Module A1 is an on-board computer module for CubeSats made by
-Space Cubics. Its processing system is implemented in an Artix-7 FPGA,
-which hosts a Cortex-M3, 4 MiB of main memory (HRMEM) and a set of
-peripherals. The module must be mounted on a base I/O board. This machine
-only models Rev. 2 of the module and not the base I/O board.
+The default FPGA image provides six Xilinx UART Lite instances on the
+mission bus, which firmware uses to talk to devices on the base I/O
+board and the rest of the spacecraft.
 
-The default FPGA image provided by Space Cubics contains so-called
-mission bus peripherals, which are user definable via an FPGA image and
-live in the range 0x5000_0000 to 0x6000_0000. This is the only image this
-machine models.
+Replace the unimplemented devices with UART Lite models at 0x5000_0000
+to 0x5005_0000, connected to IRQ 16 to 21. Factor out the UART creation
+into a helper shared with the console UART. The mission UARTs are
+connected to serial1 to serial6, after the console UART on serial0.
 
-The board is already commercially available and in upstream Zephyr
-as scobc_a1. To make development and CI easier we want to add it to
-upstream QEMU as well.
-
-Currently only a small subset of hardware is modelled, mainly the CPU,
-memory map + mirror, console UART and 6 mission bus UARTs. They are
-register compatible with Xilinx UART Lite, hence the existing device
-implementation is reused. Other devices are mapped as unimplemented
-devices and are planned to be implemented in further patches.
-
-The hardware is publicly documented and can be accessed via the
-following links. The memory map and interrupt page are partly
-in Japanese only at the moment, but should be understandable to English
-speakers as well:
-- https://docs.zephyrproject.org/4.5.0/boards/sc/scobc_a1/doc/index.html
-- https://docs.spacecubics.com/scobc-a1/latest/key-specs
-- https://docs.spacecubics.com/scobc-a1-ja/latest/fpga/memory_map
-- https://docs.spacecubics.com/scobc-a1-ja/latest/fpga/interrupt
-- https://spacecubics.com/en/products/scobc_a1/
-
-I added a small functional test, checking that the provided Zephyr ELF
-boots and "hello world" is printed. The ELF is an unmodified
-samples/hello_world from Zephyr v4.5.0 and hosted on
-downloads.spacecubics.com.
-
-The board and possible future additions will be maintained by me.
-
+Reviewed-by: Alex Bennée <alex.bennee@linaro.org>
 Signed-off-by: Maximilian Zimmermann <maxz@spacecubics.com>
 ---
-Changes in v2:
-- Patch 1: added Zephyr board documentation link to
-  docs/system/arm/scobc-a1.rst
-- Patch 1: Added small annotation to the docs, that this models
-  Rev. 2 only
-- Patch 3: added build config/manifest and Zephyr commit hash alongside
-  binary
-- Link to v1: https://lore.kernel.org/qemu-devel/20261127-add-scobc-a1-board-v1-0-b572280dcde1@spacecubics.com
+ docs/system/arm/scobc-a1.rst | 12 +++++++++++-
+ hw/arm/scobc_a1.c            | 42 ++++++++++++++++++++++++++++--------------
+ 2 files changed, 39 insertions(+), 15 deletions(-)
 
-To: qemu-devel@nongnu.org
-Cc: Maximilian Zimmermann <maxz@spacecubics.com>
-Cc: Alex Bennée <alex.bennee@linaro.org>
-Cc: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-Cc: Peter Maydell <peter.maydell@linaro.org>
-Cc: Paolo Bonzini <pbonzini@redhat.com>
-Cc: qemu-arm@nongnu.org
+diff --git a/docs/system/arm/scobc-a1.rst b/docs/system/arm/scobc-a1.rst
+index 36413b2be9..86fc3707db 100644
+--- a/docs/system/arm/scobc-a1.rst
++++ b/docs/system/arm/scobc-a1.rst
+@@ -24,6 +24,7 @@ Supported devices
+ - 4 MiB HRMEM main memory
+ - HRMEM mirror (``0x6000_0000``)
+ - Xilinx UART Lite console UART (``0x4f01_0000``)
++- 6 Xilinx UART Lite mission bus UARTs (``0x5000_0000`` - ``0x5005_0000``)
+ 
+ Missing devices
+ """""""""""""""
+@@ -38,7 +39,16 @@ The following devices are present in the memory map but not implemented:
+ - System monitor (FPGA watchdog, SEM controller, XADC and board health
+   monitor)
+ - General purpose timer
+-- Mission bus UARTs, I2C, SPI and GPIO controllers
++- Mission bus I2C, SPI and GPIO controllers
++
++Serial ports
++""""""""""""
++
++The UARTs are connected to the ``-serial`` options in the following order:
++
++- ``serial0``: console UART (``0x4f01_0000``)
++- ``serial1`` - ``serial6``: mission bus UART 1 - 6 (``0x5000_0000`` -
++  ``0x5005_0000``)
+ 
+ Boot options
+ """"""""""""
+diff --git a/hw/arm/scobc_a1.c b/hw/arm/scobc_a1.c
+index 877bc2e41f..e7bec640a4 100644
+--- a/hw/arm/scobc_a1.c
++++ b/hw/arm/scobc_a1.c
+@@ -43,11 +43,29 @@ OBJECT_DECLARE_SIMPLE_TYPE(SCOBCA1MachineState, SCOBC_A1_MACHINE)
+ #define SCOBC_A1_UART_BASE    0x4f010000
+ #define SCOBC_A1_UART_IRQ     0
+ 
++/* Mission bus UARTs of the default FPGA image */
++#define SCOBC_A1_NUM_MISSION_UARTS 6
++#define SCOBC_A1_MISSION_UART_BASE 0x50000000
++#define SCOBC_A1_MISSION_UART_IRQ  16
++
++static void scobc_a1_create_uart(DeviceState *armv7m, hwaddr base, int irq,
++                                 Chardev *chr)
++{
++    DeviceState *uart;
++
++    uart = qdev_new(TYPE_XILINX_UARTLITE);
++    qdev_prop_set_enum(uart, "endianness", ENDIAN_MODE_LITTLE);
++    qdev_prop_set_chr(uart, "chardev", chr);
++    sysbus_realize_and_unref(SYS_BUS_DEVICE(uart), &error_fatal);
++    sysbus_mmio_map(SYS_BUS_DEVICE(uart), 0, base);
++    sysbus_connect_irq(SYS_BUS_DEVICE(uart), 0,
++                       qdev_get_gpio_in(armv7m, irq));
++}
++
+ static void scobc_a1_init(MachineState *machine)
+ {
+     MachineClass *mc = MACHINE_GET_CLASS(machine);
+     SCOBCA1MachineState *s = SCOBC_A1_MACHINE(machine);
+-    DeviceState *uart;
+ 
+     /* Check the amount of memory is compatible with the board */
+     if (machine->ram_size != mc->default_ram_size) {
+@@ -79,13 +97,9 @@ static void scobc_a1_init(MachineState *machine)
+                              OBJECT(get_system_memory()), &error_abort);
+     sysbus_realize(SYS_BUS_DEVICE(&s->armv7m), &error_fatal);
+ 
+-    uart = qdev_new(TYPE_XILINX_UARTLITE);
+-    qdev_prop_set_enum(uart, "endianness", ENDIAN_MODE_LITTLE);
+-    qdev_prop_set_chr(uart, "chardev", serial_hd(0));
+-    sysbus_realize_and_unref(SYS_BUS_DEVICE(uart), &error_fatal);
+-    sysbus_mmio_map(SYS_BUS_DEVICE(uart), 0, SCOBC_A1_UART_BASE);
+-    sysbus_connect_irq(SYS_BUS_DEVICE(uart), 0,
+-                       qdev_get_gpio_in(DEVICE(&s->armv7m), SCOBC_A1_UART_IRQ));
++    /* Console UART */
++    scobc_a1_create_uart(DEVICE(&s->armv7m), SCOBC_A1_UART_BASE,
++                         SCOBC_A1_UART_IRQ, serial_hd(0));
+ 
+     /* System peripherals */
+     create_unimplemented_device("scobc-a1.qspi-config", 0x40000000, 0x10000);
+@@ -99,12 +113,12 @@ static void scobc_a1_init(MachineState *machine)
+     create_unimplemented_device("scobc-a1.timer", 0x4f050000, 0x10000);
+ 
+     /* Mission AXI bus peripherals (as defined in standard FPGA image) */
+-    create_unimplemented_device("scobc-a1.uartlite1", 0x50000000, 0x10000);
+-    create_unimplemented_device("scobc-a1.uartlite2", 0x50010000, 0x10000);
+-    create_unimplemented_device("scobc-a1.uartlite3", 0x50020000, 0x10000);
+-    create_unimplemented_device("scobc-a1.uartlite4", 0x50030000, 0x10000);
+-    create_unimplemented_device("scobc-a1.uartlite5", 0x50040000, 0x10000);
+-    create_unimplemented_device("scobc-a1.uartlite6", 0x50050000, 0x10000);
++    for (int i = 0; i < SCOBC_A1_NUM_MISSION_UARTS; i++) {
++        scobc_a1_create_uart(DEVICE(&s->armv7m),
++                             SCOBC_A1_MISSION_UART_BASE + i * 0x10000,
++                             SCOBC_A1_MISSION_UART_IRQ + i,
++                             serial_hd(1 + i));
++    }
+     create_unimplemented_device("scobc-a1.i2c1", 0x50060000, 0x10000);
+     create_unimplemented_device("scobc-a1.i2c2", 0x50070000, 0x10000);
+     create_unimplemented_device("scobc-a1.qspi", 0x50080000, 0x10000);
 
----
-Maximilian Zimmermann (3):
-      hw/arm: Add Space Cubics SC-OBC Module A1 board
-      hw/arm/scobc_a1: Add mission bus UARTs
-      tests/functional/arm: Add SC-OBC Module A1 test
-
- MAINTAINERS                           |   8 ++
- docs/system/arm/scobc-a1.rst          |  62 ++++++++++++++
- docs/system/target-arm.rst            |   1 +
- hw/arm/Kconfig                        |   8 ++
- hw/arm/meson.build                    |   1 +
- hw/arm/scobc_a1.c                     | 151 ++++++++++++++++++++++++++++++++++
- tests/functional/arm/meson.build      |   1 +
- tests/functional/arm/test_scobc_a1.py |  30 +++++++
- 8 files changed, 262 insertions(+)
----
-base-commit: 6bf90d4fc5027567cb704d7888f5ec792b4ed75a
-change-id: 20261126-add-scobc-a1-board-af331e0f1c48
-
-Best regards,
---  
-Maximilian Zimmermann <maxz@spacecubics.com>
+-- 
+2.55.0
 
 
