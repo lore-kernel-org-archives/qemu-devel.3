@@ -1,63 +1,120 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A2C5606A322
-	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 09:50:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B376606A32C
+	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 10:10:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=pond.sub.org header.i=@pond.sub.org header.a=rsa-sha256 header.s=mail header.b=BzwYTdv/
+	dkim=pass (2048-bit key, unprotected) header.d=kaod.org header.i=@kaod.org header.a=rsa-sha256 header.s=ovhmo393970-selector1 header.b=kkcDdyNz
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZPuz-0000tw-Al; Fri, 04 Dec 2026 04:49:29 -0500
+	id 1xZQEN-00065K-Rj; Fri, 04 Dec 2026 05:09:33 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <armbru@pond.sub.org>)
- id 1xZPuw-0000tO-7K
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 04:49:26 -0500
-Received: from oxygen.pond.sub.org ([2a01:4f8:13b:3ad0:1::3])
+ (Exim 4.90_1) (envelope-from <clg@kaod.org>) id 1xZQEJ-00064m-8u
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 05:09:27 -0500
+Received: from smtpout8.mo536.mail-out.ovh.net ([51.210.91.17])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <armbru@pond.sub.org>)
- id 1xZPuu-0003rG-Az
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 04:49:25 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=pond.sub.org; s=mail;
- t=1796377748; bh=N6wAPD1Gt9k+PGCoTe6qC1DKGTTMJQcl44jYay00lxE=;
- h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
- b=BzwYTdv/bXmPTTphEKJO8X8JQt+2Uhf3ROn6a15B1fOGwVO+U/oaQ78XXKl0rEnkT
- PHamyjg80c5mt8y3P2Py4jEuWDo7HbVF3zaQONprp5p1ceWGzEcbl5uATAQWIqNdnu
- 36Q2x67PG8BA6Rt5suU5nWxotvzG4k/EFLRkNTuA=
-Received: from blackfin.pond.sub.org
- (p200300d36f05b900e5f885c0cd39d8e9.dip0.t-ipconnect.de
- [IPv6:2003:d3:6f05:b900:e5f8:85c0:cd39:d8e9])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (Client did not present a certificate)
- by oxygen.pond.sub.org (Postfix) with ESMTPSA id 9A8EA211FD
- for <qemu-devel@nongnu.org>; Fri, 04 Dec 2026 10:49:08 +0100 (CET)
-Received: by blackfin.pond.sub.org (Postfix, from userid 1000)
- id 95FA321E6A04; Fri, 04 Dec 2026 10:49:20 +0100 (CET)
-From: Markus Armbruster <armbru@pond.sub.org>
-To: Eric Blake <eblake@redhat.com>
-Cc: qemu-devel@nongnu.org,  Kevin Wolf <kwolf@redhat.com>,  Hanna Czenczek
- <hreitz@redhat.com>
-Subject: Re: How to replace deprecated nbd-server-add by block-export-add
-In-Reply-To: <87ik198k92.fsf@pond.sub.org> (Markus Armbruster's message of
- "Fri, 04 Dec 2026 10:31:37 +0100")
-References: <87ik1ably8.fsf@pond.sub.org> <axGc9JNQ27ey9Ddq@redhat.com>
- <87ik198k92.fsf@pond.sub.org>
-Date: Fri, 04 Dec 2026 10:49:20 +0100
-Message-ID: <874ict8jfj.fsf@pond.sub.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+ (Exim 4.90_1) (envelope-from <clg@kaod.org>) id 1xZQEF-00006x-4O
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 05:09:27 -0500
+Received: from director4.derp.mail-out.ovh.net
+ (director4.derp.mail-out.ovh.net [79.137.60.37])
+ by mo536.mail-out.ovh.net (Postfix) with ESMTPS id 4jgnKC4FXDz88nL;
+ Fri,  4 Dec 2026 10:09:19 +0000 (UTC)
+Received: from director4.derp.mail-out.ovh.net
+ (director4.derp.mail-out.ovh.net. [127.0.0.1])
+ by director4.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
+ for <jamin_lin@aspeedtech.com>; Fri,  4 Dec 2026 10:09:19 +0000 (UTC)
+Received: from mta11.priv.ovhmail-u2.ea.mail.ovh.net (unknown [10.110.43.95])
+ by director4.derp.mail-out.ovh.net (Postfix) with ESMTPS id
+ 4jgnKC3MMTz1xvQ; Fri,  4 Dec 2026 10:09:19 +0000 (UTC)
+Received: from kaod.org (unknown [10.1.6.7])
+ (Authenticated sender: clg@kaod.org)
+ by mta11.priv.ovhmail-u2.ea.mail.ovh.net (Postfix) with ESMTPSA id
+ 795742403E23; Fri,  4 Dec 2026 10:09:10 +0000 (UTC)
+Authentication-Results: garm.ovh; auth=pass
+ (GARM-104R00567f80a8f-933a-4013-af2c-3dcadbbcf4f6,
+ B28C945B33D13C9AABB67E0E1C477D3EE4429F37) smtp.auth=clg@kaod.org
+X-OVh-ClientIp: 82.64.250.170
+Message-ID: <b2edf2dd-18a7-46d7-8e1e-a73f8a9f7e0e@kaod.org>
+Date: Fri, 4 Dec 2026 11:09:09 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
-Received-SPF: pass client-ip=2a01:4f8:13b:3ad0:1::3;
- envelope-from=armbru@pond.sub.org; helo=oxygen.pond.sub.org
-X-Spam_score_int: -19
-X-Spam_score: -2.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] hw/misc/i2c-echo: Fix quick smbus transfer
+To: Chaitanya Dhere <dherechaitanya@gmail.com>, qemu-devel@nongnu.org
+Cc: Peter Maydell <peter.maydell@linaro.org>,
+ Jamin Lin <jamin_lin@aspeedtech.com>, Kane Chen <kane_chen@aspeedtech.com>,
+ qemu-arm@nongnu.org
+References: <20261203-fix-i2c-echo-bug-v1-1-32dde8137769@gmail.com>
+From: =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@kaod.org>
+Content-Language: en-US, fr
+Autocrypt: addr=clg@kaod.org; keydata=
+ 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
+In-Reply-To: <20261203-fix-i2c-echo-bug-v1-1-32dde8137769@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+x-ovh-tracer-id: 10470587660809317387
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: -100
+X-VR-SPAMCAUSE: dmFkZTFtuAm9EYf2SQpGUWWdWyzS9eXjdEdsEqoxdRfwTOZD+/yNhjUXN2Vfl3bI/w7kyw3PUkHGNA7EWV2o5VVJiSOBJvsmoHPcB/HZRjN5Dv9foLpV7bl+1sW9oV5f/KCNbqrxbYtiOl7YkHpcpDCdcOtxh6mTwKFWTRWPPcwcUjDLnYkMcdTKFH0x+lBXH3Aj8Bwev6gamQy6Qd8SVi+znZueYTOuyI1IxRklRKoZ9xSMxMR7ANfdrnVJCcvPY7jkJSLXGrVkhpq6t/xNTApncyrO+TDJ1DTFkK9QVVgxRKA/4kVCvvH8qF8tDTcdSgeKEqI2c2xjASKU3PFWB4qLgJxkdDoYlosT3taTM4NYv3xIk8hIJR+2N6CaizPTJyuqqJ0+iVCFFaD1nthv7alAXSHyX16Mt0nM5Mf9GXeXMZbvwWuYwdEt/5wMNEL5ZJvH9Lx9VW2KYkthUbIeRMOXNIV3bP558KRNSOSGw/UH/+DqA9UHDbOUC2SK/ORzG3zFYtpYMx1SAup/P/nF5F9hwfPWd5tfZdyNQFr3BoaUCuOpyTqQ+yEKAHAnFxkAGaBBEuBIjflyK9mB2MdPH3vV2Adp4F3ytcVYBWu7OBAFrTPiSu+gT/wYQUGo7xpOVn7jzLwJHXxCMuOUnm7ehNFifDWYfVJkkKBXbzegOyqaVU5KjA
+DKIM-Signature: a=rsa-sha256; bh=9YNroLDetRpc5YSCGgCju6CW+ovxX/yyEvi59rlt7Is=; 
+ c=relaxed/relaxed; d=kaod.org; h=From; s=ovhmo393970-selector1;
+ t=1796378959; v=1;
+ b=kkcDdyNzO65RdawJHEGBVvU8I3+QtPH9K65njxxnahHV0b4d1r5BkZcoUCvphltxhOkqgHXw
+ ifAgXmRoLBisdfTUyBygbA6PA5SmC9grSNmfYf1vu0Pz2R609TVa9O6pUyRdJa/gkaIDdyJWeLP
+ 2GDOEPh9XSYMi+BTlnLu2BXCaYmIOBSGE2RHE419XpgsCRPN0B5p6niXeDF6vnNS6YWuHaDkzBa
+ Jt5SFvYVfxqeCHz+dQ8XqJIfiNKDddQycWquo7H0SP0BUmyE4aOQ17mpQSbry/zWs6W3DpM/+OJ
+ IjhskDLJB1ZqzEJWm4l+8uh4JLDTugUVuycWobrJjkvZg==
+Received-SPF: pass client-ip=51.210.91.17; envelope-from=clg@kaod.org;
+ helo=smtpout8.mo536.mail-out.ovh.net
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -69,47 +126,77 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Markus Armbruster <armbru@pond.sub.org> writes:
+On 12/3/26 05:16, Chaitanya Dhere wrote:
+> Avoid initiating a echo transfer when I2C_FINISH
+> is received with zero payload bytes. This is
+> observed during an quick transfer leading to a
+> interrupt mismatch.
+> 
+> Fix the i2c-echo code to handle both the cases
+> when payload is zero and otherwise. Add a check
+> in functional test to validate the change.
+> 
+> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4457
+> 
+> Signed-off-by: Chaitanya Dhere <dherechaitanya@gmail.com>
+> ---
+>   hw/misc/i2c-echo.c                                    | 10 +++++++---
+>   tests/functional/arm/test_aspeed_ast2600_buildroot.py |  6 ++++++
+>   2 files changed, 13 insertions(+), 3 deletions(-)
+> 
+> diff --git a/hw/misc/i2c-echo.c b/hw/misc/i2c-echo.c
+> index 54d07db6fa..936a4cc05b 100644
+> --- a/hw/misc/i2c-echo.c
+> +++ b/hw/misc/i2c-echo.c
+> @@ -90,9 +90,13 @@ static int i2c_echo_event(I2CSlave *s, enum i2c_event event)
+>           break;
+>   
+>       case I2C_FINISH:
+> -        state->pos = 0;
+> -        state->state = I2C_ECHO_STATE_START_SEND;
+> -        i2c_bus_master(state->bus, state->bh);
+> +        if (state->pos == 0) {
+> +            state->state = I2C_ECHO_STATE_IDLE;
+> +        } else {
+> +            state->pos = 0;
+> +            state->state = I2C_ECHO_STATE_START_SEND;
+> +            i2c_bus_master(state->bus, state->bh);
+> +        }
+>   
+>           trace_i2c_echo_event(DEVICE(s)->canonical_path, "I2C_FINISH");
+>           break;
+> diff --git a/tests/functional/arm/test_aspeed_ast2600_buildroot.py b/tests/functional/arm/test_aspeed_ast2600_buildroot.py
+> index cc5ab9796a..5d7ff56738 100755
+> --- a/tests/functional/arm/test_aspeed_ast2600_buildroot.py
+> +++ b/tests/functional/arm/test_aspeed_ast2600_buildroot.py
+> @@ -51,6 +51,12 @@ def test_arm_ast2600_evb_buildroot(self):
+>           year = time.strftime("%Y")
+>           exec_command_and_wait_for_pattern(self, 'hwclock -f /dev/rtc1', year)
+>   
+> +        exec_command_and_wait_for_pattern(self,
+> +            "i2cdetect -y 3 0x42 0x42 | grep -q '42' && "
+> +            "printf 'I2C_ECHO_QUICK_%s\\n' OK",
+> +            "I2C_ECHO_QUICK_OK",
+> +            "irq handled != irq")
+> +
+>           exec_command_and_wait_for_pattern(self,
+>                'echo slave-24c02 0x1064 > /sys/bus/i2c/devices/i2c-3/new_device',
+>                'i2c i2c-3: new_device: Instantiated device slave-24c02 at 0x64')
+> 
+> ---
 
-[...]
+Reviewed-by: Cédric Le Goater <clg@kaod.org>
 
-> This enables several kinds of interfaces:
->
-> * Accept both a device and a node name.  This is problematic.  What if
->   you give both, and they resolve to different nodes?  The device name
->   would take precedence.  Can't find examples in the schema, but see the
->   next item.
->
-> * Accept either a device or a node name, but not both.  Example:
->   block_resize, blockdev-snapshot-sync.  As far as I can tell, these do
->   not enforce "not both".  Instead, the device name takes precedence.
->   So this is actually the previous item's problematic interface.
->
-> * Accept a single name with overloaded meaning, i.e. device or else node
->   name.  The parameter is commonly called @node-name, which could
->   perhaps be confusing.  Example: drive-backup, blockdev-backup,
->   change-backing-file, block-commit, drive-mirror, blockdev-mirror,
->   block-stream, blockdev-snapshot-internal-sync,
->   blockdev-snapshot-delete-internal-sync, nbd-server-add.
+Thanks,
 
-This is of course also problematic, because the name spaces aren't
-separate.  If you have a block backend named "fred" *and* a node named
-"fred", you get the block backend's node, not the node.  Even though the
-parameter is called @node-name.  Trap for the unwary.
+C.
 
-> * Accept only node name.  Example: blockdev-del, blockdev-set-active,
->   block-set-write-threshold, blockdev-insert-medium, block-export-add.
->
-> * Accept only device name.  Can't find examples offhand.
->
-> Having three kinds is unfortunate.  But it is what it is.
-
-[...]
 
