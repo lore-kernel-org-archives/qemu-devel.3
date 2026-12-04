@@ -1,55 +1,56 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DA78606A333
-	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 10:38:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26EFB606A32C
+	for <qemu-devel@archiver.kernel.org>; Fri,  4 Dec 2026 10:39:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rsg.ci.i.u-tokyo.ac.jp header.i=@rsg.ci.i.u-tokyo.ac.jp header.a=rsa-sha256 header.s=rs20250326 header.b=AsrbiQqy
+	dkim=pass (2048-bit key) header.d=rsg.ci.i.u-tokyo.ac.jp header.i=@rsg.ci.i.u-tokyo.ac.jp header.a=rsa-sha256 header.s=rs20250326 header.b=HRZ3iCgj
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZQfo-0005pZ-OZ; Fri, 04 Dec 2026 05:37:54 -0500
+	id 1xZQhF-0006DC-OU; Fri, 04 Dec 2026 05:39:21 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <odaki@rsg.ci.i.u-tokyo.ac.jp>)
- id 1xZQfi-0005p0-4O
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 05:37:48 -0500
+ id 1xZQhE-0006Cu-1b
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 05:39:20 -0500
 Received: from www3579.sakura.ne.jp ([49.212.243.89])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <odaki@rsg.ci.i.u-tokyo.ac.jp>)
- id 1xZQff-0001QP-28
- for qemu-devel@nongnu.org; Fri, 04 Dec 2026 05:37:45 -0500
+ id 1xZQhB-0002Wb-Vo
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 05:39:19 -0500
 Received: from [133.11.54.183] (h183.csg.ci.i.u-tokyo.ac.jp [133.11.54.183])
  (authenticated bits=0)
- by www3579.sakura.ne.jp (8.16.1/8.16.1) with ESMTPSA id 6B4AbetJ046164
+ by www3579.sakura.ne.jp (8.16.1/8.16.1) with ESMTPSA id 6B4AdFuC047165
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NO);
- Fri, 4 Dec 2026 19:37:40 +0900 (JST)
+ Fri, 4 Dec 2026 19:39:16 +0900 (JST)
  (envelope-from odaki@rsg.ci.i.u-tokyo.ac.jp)
-DKIM-Signature: a=rsa-sha256; bh=KSPzO9eIdrFgeh3/q5jQu8ZHOxyrqC3C3gKSC/MKY+M=; 
+DKIM-Signature: a=rsa-sha256; bh=cFQCV4r6IQu8TCpjrjAjvhsk61ZKoMEDc+ySdJ9c30g=; 
  c=relaxed/relaxed; d=rsg.ci.i.u-tokyo.ac.jp;
  h=From:Message-ID:To:Subject:Date;
- s=rs20250326; t=1796380660; v=1;
- b=AsrbiQqy/8YomAHL2YvAr8T97xmQHQOz3Oarsf5/mm+JBnMak5NaTGxCjn5fGw4C
- FkkWNeAyesiyCxFnHHBhx/OyAxmGwnUk0jQpZlnLYIZc+E6NNdei6D6ZvFEa9UZI
- gAnL4BPzmqrUU7Sn3YizdKEkeQls7TvnK0r8nddTeeU2Rv0sVkvmQlR00OidutCm
- S1M0XPcc+mWMIIwgcS4OdveShI4Hno7rmWGbbizsHrHshv9v/SfwJUzvMQKp0vQK
- JCjNGYJecwL5zVNoo2CIStnen8zjfDF7G4zwsSxMW854ZxhgZVxcvUoW1f9D38b6
- KhRGUA/cuhz16XYcZLpkVw==
-Message-ID: <7ad9e956-7528-4d01-b1ee-8d4f405baad0@rsg.ci.i.u-tokyo.ac.jp>
-Date: Fri, 4 Dec 2026 19:37:40 +0900
+ s=rs20250326; t=1796380756; v=1;
+ b=HRZ3iCgjy3+n55mcjAz40rNQC0f3FJZqFnHr73SUPfcy+Oj1oZ2EF7R/ZlIdzPGy
+ nVHCClNwLGVuFGu3epnbxmS/PL0Y02hTuIyMeHhq2I/lBL/Y1xilQZy50wcJKj71
+ o9hqWRCzizpCgwhxO++XFysoBqHAKlZ2ak3gkFT+ysRTykozZHyVdroQCRlOYhUs
+ hquBt7Whi5+9JEwROZU3wbWbZkOi4THBOfP39IAeF9DmxA5Z8dLoCcHo/VAxFmA6
+ /w+xwfewn9edA1+4LS7VfEJfJmDZsZOF5eSyBtXfVV4JwIZp+A7hMDdxhSG8D6xR
+ VjN+EQF6M1g0DswWAgnfAA==
+Message-ID: <afca956f-b3e8-4fd7-9451-9012290da577@rsg.ci.i.u-tokyo.ac.jp>
+Date: Fri, 4 Dec 2026 19:39:15 +0900
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 10/17] hw/display/vhost-user-gpu: check the scanout size
+Subject: Re: [PATCH v6 11/17] contrib/vhost-user-gpu: validate scanout bounds
+ and format
 To: =?UTF-8?Q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>,
  qemu-devel@nongnu.org
 Cc: Dmitry R <rdmitry@taktcycles.com>, "Michael S. Tsirkin" <mst@redhat.com>, 
  Stefano Garzarella <sgarzare@redhat.com>
 References: <20261202-issue-4848-v6-0-c08563fa3dba@redhat.com>
- <20261202-issue-4848-v6-10-c08563fa3dba@redhat.com>
+ <20261202-issue-4848-v6-11-c08563fa3dba@redhat.com>
 Content-Language: en-US
 From: Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>
-In-Reply-To: <20261202-issue-4848-v6-10-c08563fa3dba@redhat.com>
+In-Reply-To: <20261202-issue-4848-v6-11-c08563fa3dba@redhat.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 Received-SPF: pass client-ip=49.212.243.89;
@@ -80,114 +81,108 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 2026/12/02 21:49, Marc-André Lureau wrote:
-> Apply the same 16x16 minimum of virtio_gpu_check_scanout_bounds(), and
-> bound the size to 16384, which keeps a surface within reasonable memory
-> limits. For a dmabuf scanout, also check that the rectangle fits in the
-> buffer and that the stride covers a row (width * bpp).
+> The frontend validates the dmabuf scanout bounds and stride, but it can
+> only log an invalid message. Validate the scanout in the backend too, so
+> the guest command fails with VIRTIO_GPU_RESP_ERR_INVALID_PARAMETER
+> instead of silently losing the scanout.
 > 
-> Signed-off-by: Marc-André Lureau <marcandre.lureau@redhat.com>
-> ---
->   hw/display/vhost-user-gpu.c | 37 +++++++++++++++++++++++++++++++++++++
->   1 file changed, 37 insertions(+)
-> 
-> diff --git a/hw/display/vhost-user-gpu.c b/hw/display/vhost-user-gpu.c
-> index 40523e161a0b..b9296503ae2f 100644
-> --- a/hw/display/vhost-user-gpu.c
-> +++ b/hw/display/vhost-user-gpu.c
-> @@ -12,6 +12,7 @@
->   
->   #include "qemu/osdep.h"
->   #include "qemu/error-report.h"
-> +#include "qemu/log.h"
->   #include "qemu/sockets.h"
->   #include "hw/core/qdev-properties.h"
->   #include "hw/virtio/virtio-gpu.h"
-> @@ -114,6 +115,9 @@ static VhostUserGpuMsg m __attribute__ ((unused));
->   
->   #define VHOST_USER_GPU_MSG_FLAG_REPLY 0x4
->   
-> +/* bound the console surface allocated for a scanout */
-> +#define VHOST_USER_GPU_MAX_DIM 16384
-> +
->   #define VHOST_USER_GPU_PROTOCOL_F_EDID 0
->   #define VHOST_USER_GPU_PROTOCOL_F_DMABUF2 1
->   
-> @@ -192,6 +196,14 @@ vhost_user_gpu_unblock(VhostUserGPU *g)
->       vhost_user_gpu_send_msg(g, &msg);
->   }
->   
-> +static bool
-> +vhost_user_gpu_scanout_size_valid(uint32_t width, uint32_t height)
-> +{
-> +    return width >= 16 && height >= 16 &&
-> +           width <= VHOST_USER_GPU_MAX_DIM &&
-> +           height <= VHOST_USER_GPU_MAX_DIM;
-> +}
-> +
->   static void
->   vhost_user_gpu_handle_display(VhostUserGPU *g, VhostUserGpuMsg *msg)
->   {
-> @@ -264,6 +276,10 @@ vhost_user_gpu_handle_display(VhostUserGPU *g, VhostUserGpuMsg *msg)
->   
->           if (m->width == 0) {
->               qemu_console_set_surface(con, NULL);
-> +        } else if (!vhost_user_gpu_scanout_size_valid(m->width, m->height)) {
-> +            qemu_log_mask(LOG_GUEST_ERROR,
-> +                          "vhost-user-gpu: invalid scanout %u size: %ux%u\n",
-> +                          m->scanout_id, m->width, m->height);
->           } else {
->               s->ds = qemu_create_displaysurface(m->width, m->height);
->               /* replace surface on next update */
-> @@ -278,6 +294,10 @@ vhost_user_gpu_handle_display(VhostUserGPU *g, VhostUserGpuMsg *msg)
->           uint32_t offset = 0;
->           uint32_t stride = m->fd_stride;
->           uint64_t modifier = DRM_FORMAT_MOD_INVALID;
-> +        pixman_format_code_t pformat =
-> +            qemu_drm_format_to_pixman(m->fd_drm_fourcc);
-> +        uint32_t bpp = pformat ?
-> +            DIV_ROUND_UP(PIXMAN_FORMAT_BPP(pformat), 8) : 0;
->           QemuDmaBuf *dmabuf;
->   
->           if (m->scanout_id >= g->parent_obj.conf.max_outputs) {
-> @@ -288,6 +308,23 @@ vhost_user_gpu_handle_display(VhostUserGPU *g, VhostUserGpuMsg *msg)
->               break;
->           }
->   
-> +        if (fd != -1 &&
-> +            (!vhost_user_gpu_scanout_size_valid(m->width, m->height) ||
-> +             m->fd_width > VHOST_USER_GPU_MAX_DIM ||
-> +             m->fd_height > VHOST_USER_GPU_MAX_DIM ||
-> +             (bpp && (uint64_t)m->fd_stride < (uint64_t)m->fd_width * bpp) ||
+> Linux scanouts are only 4*8-bits formats, let's limit support to those.
 
-This check has inconsistent behavior for unknown modifiers and fourccs.
+This is inconsistent with the frontend, which fails open for unknown 
+formats. Perhaps we can treat DMA-BUFs as opaque and ignore the format 
+instead, as I suggested for patch 10.
 
-On one hand, a modifier may indicate that the image is compressed, but 
-this check ignores it and can reject a valid image, leading to 
-fail-closed behavior.
+There are a few other inconsistencies as well:
 
-On the other hand, for an unknown fourcc, this check is skipped, leading 
-to fail-open behavior.
+- The software renderer accepts an 8x16 rectangle inside a 64x64
+   resource and reports success, even though the frontend drops it.
+- Virgl checks the 16-pixel minimum, but omits the frontend's 16384
+   maximum (including on the backing image).
 
-Perhaps we can simply treat the DMA-BUF as opaque and drop this check.
+Sharing the validation logic (similar to virtio_gpu_get_pixman_format()) 
+would be a straightforward way to keep everything consistent.
 
 Regards,
 Akihiko Odaki
 
-> +             m->fd_stride > INT_MAX ||
-> +             (uint64_t)m->x + m->width > m->fd_width ||
-> +             (uint64_t)m->y + m->height > m->fd_height)) {
-> +            qemu_log_mask(LOG_GUEST_ERROR,
-> +                          "vhost-user-gpu: invalid dmabuf scanout %u:"
-> +                          " %ux%u+%u+%u, stride %u for %ux%u buffer\n",
-> +                          m->scanout_id, m->width, m->height, m->x, m->y,
-> +                          m->fd_stride, m->fd_width, m->fd_height);
-> +            close(fd);
-> +            break;
+> 
+> Suggested-by: Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>
+> Signed-off-by: Marc-André Lureau <marcandre.lureau@redhat.com>
+> ---
+>   contrib/vhost-user-gpu/virgl.c | 46 ++++++++++++++++++++++++++++++++++++++++++
+>   1 file changed, 46 insertions(+)
+> 
+> diff --git a/contrib/vhost-user-gpu/virgl.c b/contrib/vhost-user-gpu/virgl.c
+> index 45ba60c489a6..f621a0ec0ef1 100644
+> --- a/contrib/vhost-user-gpu/virgl.c
+> +++ b/contrib/vhost-user-gpu/virgl.c
+> @@ -377,6 +377,28 @@ virgl_get_resource_info_modifiers(uint32_t resource_id,
+>       return 0;
+>   }
+>   
+> +static bool
+> +virgl_scanout_bounds_valid(const struct virtio_gpu_set_scanout *ss,
+> +                           const struct virgl_renderer_resource_info *info)
+> +{
+> +    return ss->r.width >= 16 && ss->r.height >= 16 &&
+> +           (uint64_t)ss->r.x + ss->r.width <= info->width &&
+> +           (uint64_t)ss->r.y + ss->r.height <= info->height;
+> +}
+> +
+> +static bool
+> +drm_format_is_4bpp(int drm_fourcc)
+> +{
+> +    switch (drm_fourcc) {
+> +    case GBM_FORMAT_ARGB8888:
+> +    case GBM_FORMAT_ABGR8888:
+> +    case GBM_FORMAT_XRGB8888:
+> +    case GBM_FORMAT_XBGR8888:
+> +        return true;
+> +    }
+> +    return false;
+> +}
+> +
+>   static void
+>   virgl_cmd_set_scanout(VuGpu *g,
+>                         struct virtio_gpu_ctrl_command *cmd)
+> @@ -407,6 +429,29 @@ virgl_cmd_set_scanout(VuGpu *g,
+>               return;
+>           }
+>   
+> +        if (!virgl_scanout_bounds_valid(&ss, &info)) {
+> +            g_critical("%s: illegal scanout %d bounds for resource %d,"
+> +                       " rect (%d,%d)+%d,%d vs %d %d\n",
+> +                       __func__, ss.scanout_id, ss.resource_id,
+> +                       ss.r.x, ss.r.y, ss.r.width, ss.r.height,
+> +                       info.width, info.height);
+> +            cmd->error = VIRTIO_GPU_RESP_ERR_INVALID_PARAMETER;
+> +            return;
+> +        }
+> +        if (!drm_format_is_4bpp(info.drm_fourcc)) {
+> +            g_critical("%s: unsupported DRM format %.4s",
+> +                       __func__, (const char *)&info.drm_fourcc);
+> +            cmd->error = VIRTIO_GPU_RESP_ERR_INVALID_PARAMETER;
+> +            return;
+> +        }
+> +        if (info.stride <= 0 ||
+> +            (uint64_t)info.stride < (uint64_t)info.width * 4) {
+> +            g_critical("%s: illegal stride %d for %u wide scanout\n",
+> +                       __func__, info.stride, info.width);
+> +            cmd->error = VIRTIO_GPU_RESP_ERR_INVALID_PARAMETER;
+> +            return;
 > +        }
 > +
->           g->parent_obj.enable = 1;
->           con = g->parent_obj.scanout[m->scanout_id].con;
->           dmabuf = g->dmabuf[m->scanout_id];
+>           int fd = -1;
+>           if (virgl_renderer_get_fd_for_texture(info.tex_id, &fd) < 0) {
+>               g_critical("%s: failed to get fd for texture\n", __func__);
+> @@ -414,6 +459,7 @@ virgl_cmd_set_scanout(VuGpu *g,
+>               return;
+>           }
+>           assert(fd >= 0);
+> +
+>           VhostUserGpuMsg msg = {
+>               .payload.dmabuf_scanout.scanout_id = ss.scanout_id,
+>               .payload.dmabuf_scanout.x =  ss.r.x,
 > 
 
 
