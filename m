@@ -1,57 +1,96 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1159606A32D
-	for <qemu-devel@archiver.kernel.org>; Sat,  5 Dec 2026 00:41:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21893606A322
+	for <qemu-devel@archiver.kernel.org>; Sat,  5 Dec 2026 01:17:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=qMmAIB3b;
-	dkim=pass (2048-bit key, unprotected) header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=C4ILd5ng
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=gnu.org;
-	s=lists1p-gnu-org; h=In-Reply-To:MIME-Version:References:Subject:To:From:Date
-	; bh=kw+l4OZKfyGLq6AYSyIe2vunOPg9OxDwkUGQikiEcmo=; b=qMmAIB3bNP3rvt8Oqp71DKE8
-	lxSvpDbJjvI57jgk9657Wg3PNlRII/nd0HGd3n+SWieq22FXST6lYH34ctvCAZfGdRQmyjGmK0fqM
-	gpY68/SZNUzX7Wfoig2HBWR4A/075QNr+2tVdQW+IUI4KK4q4Hb40GlJNsIqzZ5ssBKK/GaMdGJyh
-	htkGUbe6zicA5FkiNKIUSIdy1alLUcqqjVFe6LYj8DDSQF3DG0gd2vI0lvdqiZCh1KiEfCl1Jqz0B
-	bdSY0C3hG1y31HMLW5tAQinCMWfpsp4sLKwC7MDZN1vE5oCCCuP31V/KIJjU0C+iAzigFeenNVqcU
-	v3lG6eD1rw==;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=hNoq2e8I
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZdpM-0000AU-PR; Fri, 04 Dec 2026 19:40:36 -0500
+	id 1xZeO5-0005fp-Be; Fri, 04 Dec 2026 20:16:29 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <samuel.thibault@gnu.org>)
- id 1xZdpK-0000A9-Fg; Fri, 04 Dec 2026 19:40:34 -0500
-Received: from fencepost.gnu.org ([2001:470:142:3::e])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <samuel.thibault@gnu.org>)
- id 1xZdpI-0005SU-LJ; Fri, 04 Dec 2026 19:40:32 -0500
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=gnu.org;
- s=fencepost-gnu-org; h=In-Reply-To:MIME-Version:References:Subject:To:From:
- Date; bh=kw+l4OZKfyGLq6AYSyIe2vunOPg9OxDwkUGQikiEcmo=; b=C4ILd5ngdQz7j6JYb+g7
- 09gFvF2IdEZLz6lF8S9rGR6UHOIDyUEQYBheRNpIcZcQBoMqD3HcQH4noBRJaywPcXNDGjk10MKKx
- A98UKgCIqPshX/exHnBpwraTmHfuMFqKsdwiO37ZnDQcbKhbW59qBoM1cimu+nP04k/CXy/pCq8X0
- yvZJYUZrtYgkFXUA0jIE9nQ4YKwAqJAs76ubFQAFYs6bqv2PAAixiDyjRdrdtuBA0zZDQgJG0SYXe
- 08nNKjzEWFdCsDUzJIBBtCxKtH3BKohHlSDl4BHJ+rAi6tQ1vG/IbYJtberB+5WXiSGR2g6HFefVT
- EmD6D57LoPinFw==;
-Date: Sat, 5 Dec 2026 01:40:30 +0100
-From: Samuel Thibault <samuel.thibault@gnu.org>
-To: David Woodhouse <dwmw2@infradead.org>
-Cc: qemu-devel@nongnu.org, Jason Wang <jasowangio@gmail.com>,
- "Michael S . Tsirkin" <mst@redhat.com>,
- Stefano Garzarella <sgarzare@redhat.com>, qemu-stable@nongnu.org,
- David Woodhouse <dwmw@amazon.co.uk>
-Subject: Re: [PATCH 1/5] net: Make slirp cleanup idempotent
-Message-ID: <axNdetY9jfJzEoBj@end>
-References: <20261204104345.3422972-1-dwmw2@infradead.org>
- <20261204104345.3422972-2-dwmw2@infradead.org>
+ (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
+ id 1xZeO3-0005f7-No
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 20:16:27 -0500
+Received: from mail-pf1-x42a.google.com ([2607:f8b0:4864:20::42a])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
+ id 1xZeO2-0000gP-3n
+ for qemu-devel@nongnu.org; Fri, 04 Dec 2026 20:16:27 -0500
+Received: by mail-pf1-x42a.google.com with SMTP id
+ d2e1a72fcca58-8c6c06b3321so904051b3a.3
+ for <qemu-devel@nongnu.org>; Fri, 04 Dec 2026 17:16:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1796433384; x=1797038184; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:subject:cc:to
+ :content-language:from:user-agent:mime-version:date:message-id:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=tMiW148xNsP3CBK4Gvzwu1wgXG0sb1eikbxoktN0ljo=;
+ b=hNoq2e8IKQDFcZl+0Mmr6KkuvxhTGzb677spcH6EJv+/2EhTBubL4em0f4kABje97z
+ qtehWm7/FQSi8q3N2R33KN7NceK+S7tLNfECvDW8WjzXNu514Q2uQ6427dnRv/QKr12A
+ 2yO9PG0yQjztbsXN9lYiTs+7VJg8vwj5d9zw+N4Ov9yU2wd7Iq3FdqBqS2qr04OSMd7Y
+ DDEs7Vc//UyBCdKjsA3buy/D2fbh29gDckgKsU1AN28GtafDZALLjki/W+zuzfvUAbfB
+ o66VOj/SkPYjG0GzfcsCjK8OYf8Ws1q6f+RHynKGbJKSXeFohsOdCTJGSxHyI0NeZXwF
+ 2T5A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796433384; x=1797038184;
+ h=content-transfer-encoding:content-type:subject:cc:to
+ :content-language:from:user-agent:mime-version:date:message-id
+ :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=tMiW148xNsP3CBK4Gvzwu1wgXG0sb1eikbxoktN0ljo=;
+ b=TK1AQTA9a9EU2l3VSk6Pl2p0bj5DdAmmYP43Fxg+VCwoTRWsnLOyX6SHliwSWAO25I
+ Boy0CkhqsgtqI6pruIyCeK0V1yXpdOnj1YJ2xVTLSkjM0eq3e2jdvwnuDDmjPFJNn7EW
+ cU+wiSuYfK4EaffVH9uRbOwMOq6yTyVQhty/DT7VALufA4lKPzmu6+siBQMYuVgTJW7l
+ X13CdBiW717pq/oJYJIJn7ia08Q/LuDPyCspIA3KUJ7q2wwvO12EgQiS+60jskb8/J88
+ 2B/fEaSbOvwgOEu64CsT7dfM6vnRFhJ32XoLNh8H4Jh18PLGDBKt0forIiwf6I7MWXcq
+ CEQA==
+X-Gm-Message-State: AB4q+uHAvCdb1t3mI51jLeB+NAJXtVP6YuxuL1vlbjRP0Iv/SkXgNmax
+ F2TIEh6W9/cKn1n8+JEQ235hr4qng3WwEA34X/frQREascubAccSDINqljyt/yl5+BvP/kg6Tua
+ RaAlA
+X-Gm-Gg: AZFdTZdpxxBNr0rU1amlZsw3D4osS+Rj5pfJUV0VpFmXhxurmxCi7LdxmcfKzR5DqGM
+ PoNEfEOs7lYCX2NnuWBklE4TvWTGwwDtHPktU+5wB2LMwqZ3zNmTOhOYFHg8LKRyRJxa4rOZkLd
+ BIyufx1SXANVyfZImXGI92Tru+nY+4U/QlzRfH7lXgqvdujUN1f28VvwNY0uATT8A83QotefVC/
+ GOO7hrrUXWaGI4LobGs/u5j1e02L5yjTcMVD+wBZRo+RK4cTaxmM5bBSiRjLwjRBYLCgB3WTXzN
+ 8jpFHg6rntRMDzQyVxxvRlyF0waiWlU0YqXBOnrf1n8YYZdNEhKt9Fm5vhrLHL+pkqdKeDR6PPL
+ 6E6+NpctZee/kRHFyTVtEWP7b+6KeLtpnR5BSYsiMxD7JJVCAPHm8dxdZ8oF1XvBFL7ZzMMMu/G
+ ktu+iVloBplz9Pzl9OFh9R15NzxJaXkTpQlCmhsD3hwQmAFXU6lgDt9LPiwWkkHLy8YGJtMPZ9w
+ 0MOCHN7ghoitbiXJmsj+dBLebE1lLxSl23IjBAG3p67g0Vvg/90wiAvjLJ6GXosiKegbZSDJv5G
+ wMolb2N9byxngm8aAPbrO1VckVejOZ3zPH9tkl3viw+0ULks1WQJr1WQ4GYeqJS4WkqsBw==
+X-Received: by 2002:a17:90b:4f8b:b0:3b3:bd07:665b with SMTP id
+ 98e67ed59e1d1-3b5e06844c7mr3483361a91.40.1796433383982; 
+ Fri, 04 Dec 2026 17:16:23 -0800 (PST)
+Received: from [192.168.0.4] (174-21-68-150.tukw.qwest.net. [174.21.68.150])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b6164c81a7sm812165a91.0.2026.12.04.17.16.23
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Fri, 04 Dec 2026 17:16:23 -0800 (PST)
+Message-ID: <1840da85-ef99-41b7-9b9e-7bb95339596e@linaro.org>
+Date: Fri, 4 Dec 2026 17:16:21 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="ta7qxtpN8ktEodVK"
-Content-Disposition: inline
-In-Reply-To: <20261204104345.3422972-2-dwmw2@infradead.org>
-Organization: I am not organized
+User-Agent: Mozilla Thunderbird
+From: Richard Henderson <richard.henderson@linaro.org>
+Content-Language: en-US
+To: QEMU <qemu-devel@nongnu.org>
+Cc: "open list:RISC-V TCG target" <qemu-riscv@nongnu.org>,
+ Alistair Francis <alistair.francis@wdc.com>,
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Subject: tests/tcg/riscv local failures
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::42a;
+ envelope-from=richard.henderson@linaro.org; helo=mail-pf1-x42a.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,162 +101,27 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---ta7qxtpN8ktEodVK
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+These are
 
-David Woodhouse, le ven. 04 d=C3=A9c. 2026 10:43:41 +0000, a ecrit:
-> From: David Woodhouse <dwmw@amazon.co.uk>
->=20
-> Since commit e7891c575fb2 ("net: move backend cleanup to NIC cleanup"),
-> a backend whose peer NIC has taken ownership of it (nic->peer_deleted)
-> has its cleanup callback invoked from both net_cleanup() and
-> qemu_del_nic(). Normally only one of those runs, but the xen-net-device
-> NIC is deleted from the XenDevice exit notifier, after net_cleanup():
-> the backend is cleaned up twice.
->=20
-> For slirp the second invocation frees the Slirp state again, and glibc
-> aborts with "double free or corruption (!prev)". Trivially reproducible
-> with:
->=20
->   qemu-system-x86_64 -accel kvm,xen-version=3D0x4000a,kernel-irqchip=3Dsp=
-lit \
->       -netdev user,id=3Dn0 -device xen-net-device,netdev=3Dn0
->=20
-> and quitting.
->=20
-> Most cleanup callbacks are already idempotent. Document that NetCleanup,
-> like a GObject dispose method, must cope with being invoked more than
-> once, and make slirp bail out if s->slirp is already NULL. Also guard
-> net_slirp_receive(): the NIC owns the client beyond cleanup, and a
-> packet delivered in that window was a use-after-free. (Slirp's timers
-> all fire from the main loop and slirp_cleanup() deletes them, so none
-> can fire after the first cleanup.)
->=20
-> The remaining non-idempotent backends will be fixed in subsequent
-> patches, in roughly decreasing order of reachability.
->=20
-> Verified with valgrind that runtime deletion (device_del and netdev_del,
-> in both orders, for e1000 and xen-net-device) still cleans up exactly
-> once, and that the reproducer now exits cleanly.
->=20
-> Fixes: e7891c575fb2 ("net: move backend cleanup to NIC cleanup")
-> Cc: qemu-stable@nongnu.org
-> Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
+https://gitlab.com/qemu-project/qemu/-/work_items/4473
+https://gitlab.com/qemu-project/qemu/-/work_items/4474
 
-Reviewed-by: Samuel Thibault <samuel.thibault@ens-lyon.org>
+which have not been failing in CI but do fail locally using the host 
+cross-compiler: gcc version 15.2.0 (Ubuntu 15.2.0-16ubuntu1)
 
-Thanks!
+> 2465/2918 tcg+tcg-riscv64-linux-user - qemu:riscv64-linux-user-test-aes                                               FAIL             0.27s   killed by signal 4 SIGILL
+> 2467/2918 tcg+tcg-riscv64-linux-user - qemu:riscv64-linux-user-test-fcvtmod                                           FAIL             0.25s   killed by signal 4 SIGILL
 
-Samuel
+Any chance we can fix or disable these before release?
 
-> ---
->  include/net/net.h |  8 ++++++++
->  net/slirp.c       | 20 +++++++++++++++++++-
->  2 files changed, 27 insertions(+), 1 deletion(-)
->=20
-> diff --git a/include/net/net.h b/include/net/net.h
-> index c2fd451f17..6394df827f 100644
-> --- a/include/net/net.h
-> +++ b/include/net/net.h
-> @@ -62,6 +62,14 @@ typedef int (NetLoad)(NetClientState *);
->  typedef void (NetStop)(NetClientState *);
->  typedef ssize_t (NetReceive)(NetClientState *, const uint8_t *, size_t);
->  typedef ssize_t (NetReceiveIOV)(NetClientState *, const struct iovec *, =
-int);
-> +/*
-> + * NetCleanup may be invoked more than once on the same client; like a
-> + * GObject dispose method it must be idempotent. In particular, a NIC
-> + * which has taken ownership of its deleted peer (nic->peer_deleted)
-> + * cleans the peer up from both net_cleanup() and qemu_del_nic(), and
-> + * for the xen-net-device NIC the latter runs from an exit notifier
-> + * after net_cleanup() has already done so.
-> + */
->  typedef void (NetCleanup) (NetClientState *);
->  typedef void (LinkStatusChanged)(NetClientState *);
->  typedef void (NetClientDestructor)(NetClientState *);
-> diff --git a/net/slirp.c b/net/slirp.c
-> index eea12e7981..bf59639120 100644
-> --- a/net/slirp.c
-> +++ b/net/slirp.c
-> @@ -128,7 +128,10 @@ static ssize_t net_slirp_receive(NetClientState *nc,=
- const uint8_t *buf, size_t
->  {
->      SlirpState *s =3D DO_UPCAST(SlirpState, nc, nc);
-> =20
-> -    slirp_input(s->slirp, buf, size);
-> +    /* The client may live on after cleanup, owned by its peer NIC. */
-> +    if (s->slirp) {
-> +        slirp_input(s->slirp, buf, size);
-> +    }
-> =20
->      return size;
->  }
-> @@ -151,12 +154,27 @@ static void net_slirp_cleanup(NetClientState *nc)
->  {
->      SlirpState *s =3D DO_UPCAST(SlirpState, nc, nc);
-> =20
-> +    /*
-> +     * A NIC which has taken ownership of its deleted peer
-> +     * (nic->peer_deleted) cleans the peer up both from net_cleanup()
-> +     * and from qemu_del_nic(); for the xen-net-device NIC the latter
-> +     * happens in an exit notifier after net_cleanup() has already run.
-> +     * Like a GObject dispose method, cleanup must therefore cope with
-> +     * being invoked more than once.
-> +     */
-> +    if (!s->slirp) {
-> +        return;
-> +    }
-> +
->      g_slist_free_full(s->fwd, slirp_free_fwd);
-> +    s->fwd =3D NULL;
->      main_loop_poll_remove_notifier(&s->poll_notifier);
->      unregister_savevm(NULL, "slirp", s->slirp);
->      slirp_cleanup(s->slirp);
-> +    s->slirp =3D NULL;
->      if (s->exit_notifier.notify) {
->          qemu_remove_exit_notifier(&s->exit_notifier);
-> +        s->exit_notifier.notify =3D NULL;
->      }
->      slirp_smb_cleanup(s);
->      QTAILQ_REMOVE(&slirp_stacks, s, entry);
-> --=20
-> 2.43.0
->=20
 
---=20
-Samuel
-<c> xlnt comme sujet de stage je peux essayer de donner une description for=
-melle de automake
- -+- #ens-mim -+-
-
---ta7qxtpN8ktEodVK
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAEBCgAdFiEEDHkkXhaQVdLZstA3O2TU75284AwFAmsTXXoACgkQO2TU7528
-4Ay8uxAAglcgw8SFDSEG+eWbRXfiNf5pZOJjHTCKkCEeW5HS2juQt9ufffvejBxL
-ODQdfUmnWACOI6K0hunitM4IxoiFVgpqnGa/130mkU4Myl7oOvbJFIUcoCdS8txW
-7uPwKy+yaR6+BmRpC/kJpJlzPrIbEI29lj1q0yx/Z7rWe12mc+40LpDXKgY//ozt
-Yt1JWcJeHumolRn8wV8KR5ZcLT0pXZ/wqc+k2TjNZDRpGvvwdKdOTmWddkvVRTgC
-kQYgF/otKY4/3DByEEAgAOiJoc6egYN95jCjMfzRVhj7UtWIt2JYepl5HHDhMHYf
-Znx2NQSmU1pgfUL1D1Pu8YbLR+l8zL55RQ4OXLf/PhbmH+rk7YwncGAdMfXNDQsx
-E0s7trUqPKTOeT6++KkwV5Fg86rjTrf+wrkOexm/RBvzKYPZgi+doxGYm9iID9/X
-C1gzsdelD4/qw/vLsYJOHir1uHDvAApLPhmElsX/L5wKSlhZXWsCrhjBNCKbdA5A
-x6awmP+AtgqUZcP4PU54/FO6Hqkg018nWmEHdLenCbpf7u/qDilTXxvrLajd6I/C
-HgYu6EcwfZ/U0O/2Qr4RWJpLB6BkJJe8BPUnxr0xIT2m1F+++9l2agl92a9M1h1D
-iboYe7e2dPipiWGVds92yXpdwXir6W7esr832EdFtCVbaeGZ4fo=
-=NFxX
------END PGP SIGNATURE-----
-
---ta7qxtpN8ktEodVK--
+r~
 
