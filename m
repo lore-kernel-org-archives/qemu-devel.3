@@ -1,103 +1,145 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A119B606A32F
-	for <qemu-devel@archiver.kernel.org>; Sat,  5 Dec 2026 09:54:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BC35606A322
+	for <qemu-devel@archiver.kernel.org>; Sat,  5 Dec 2026 10:30:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=zdxwto7T
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CGITXPRJ;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bZpYuYIq
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZmTQ-0003J1-Uk; Sat, 05 Dec 2026 04:54:33 -0500
+	id 1xZn1W-0001ey-KU; Sat, 05 Dec 2026 05:29:46 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <manos.pitsidianakis@linaro.org>)
- id 1xZmTP-0003Ic-Ci
- for qemu-devel@nongnu.org; Sat, 05 Dec 2026 04:54:31 -0500
-Received: from mail-wm1-x32f.google.com ([2a00:1450:4864:20::32f])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <manos.pitsidianakis@linaro.org>)
- id 1xZmTN-00006k-7A
- for qemu-devel@nongnu.org; Sat, 05 Dec 2026 04:54:30 -0500
-Received: by mail-wm1-x32f.google.com with SMTP id
- 5b1f17b1804b1-4bb55cda775so10399295e9.0
- for <qemu-devel@nongnu.org>; Sat, 05 Dec 2026 01:54:28 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
+ id 1xZn1U-0001eF-T9
+ for qemu-devel@nongnu.org; Sat, 05 Dec 2026 05:29:44 -0500
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
+ id 1xZn1S-00072I-Qi
+ for qemu-devel@nongnu.org; Sat, 05 Dec 2026 05:29:44 -0500
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6B5967f93762478
+ for <qemu-devel@nongnu.org>; Sat, 5 Dec 2026 10:29:40 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ FCVOfrnG/eF4rSATZMNuU3rF8VzEZcD2JUvTvQeGr/I=; b=CGITXPRJ5UoMzhrw
+ ihE5/y0oUbZVRgX/MeShnyNKoRYm7EuG9FZ/H1cFyZP1GOAOisOcV2nCNlpVhkZS
+ Z8UuqAV8PAUYKvErFkAgIN4TqrPNE8B7hV6WFHZgmszEGh80bTvdDpPM4N4Y2G7J
+ YEFLzopsDOINTiOmTvn1rs7QzxnqptVjJZmrviaWvi4c1TS6HMsjS/HuAYOx1poR
+ /lYCgXvrwfETM7xQDwmopbL+GC9bPToZydAMjP88EDEgDP+CAo0q7OwV4zhDCH+u
+ AOEkiYYeo6SuqpBQpNqyAr2I8j+JU+sB/6ybKG4iLxfzLT7Ff72fNtT4ck8uk0Aa
+ vENd8g==
+Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbshgmb8-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <qemu-devel@nongnu.org>; Sat, 05 Dec 2026 10:29:39 +0000 (GMT)
+Received: by mail-dl1-f69.google.com with SMTP id
+ a92af1059eb24-139b62317d0so5773123c88.0
+ for <qemu-devel@nongnu.org>; Sat, 05 Dec 2026 02:29:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796464467; x=1797069267; darn=nongnu.org;
- h=content-type:content-transfer-encoding:mime-version:message-id
- :in-reply-to:references:user-agent:subject:cc:to:from:date:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=5/Hg5LYn3U7ejzWrGhVEvs3mLQXqrlA+YaPN6/ffMgY=;
- b=zdxwto7Tlnkp7ZOT+DkUhEDVVr8gM7BPve98vE1gC9WdtNXm9lB6TobvVvAuY0jl2v
- 9fG91ZfvFtuRCmvax9cnwJ29ibOFgvTWAVnL4oeNlhFjRYUHQxxugdtQDzJWjk8m938N
- 5oXu1y539AbFsn/NYNL5Lr9vAha300VJXjOcg6vxzA6avGlPfFPRWV3pZfOZMPIeX2zV
- iT0+9/Jl2/X5XpoIUTlC2O6WNNpRKymv22AMMWDvtDkwH+LBUFax5WMTepDFCUVEfq+L
- fUuk9H7ja9AUSnNoD/HbBMBC8UJXKOnldc5xLD48AEKpQb6mxcB+SeRXHv5Mcpxkr8Sd
- PwdQ==
+ d=oss.qualcomm.com; s=google; t=1796466579; x=1797071379; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=FCVOfrnG/eF4rSATZMNuU3rF8VzEZcD2JUvTvQeGr/I=;
+ b=bZpYuYIqrv8SfubW4volTFgjHt/p8F4XyTBlxDHMkBJBa+wYVYoqmMHcvhUX/4K6Z/
+ JdQUrn+9ohi7Epeq1xNVhjWAOfs3dOV/J+/Wb+fNecSVfFZAMU/HUr41HHabDJJjpqUp
+ ZWsbWEc+2+2DWpX72SexepKXXzNjjeeIUTGjPrQnYEnkerA02GnCT/5NqGygyHqlEPWJ
+ 9bYH+RD3V9ICVwP85PefFolidTVv3sKcXukPgbhJuul0eAA3Th7CoaOo6GWnuoG6wVzY
+ OarqaYHXg9H9SuisBgjIstZ90c4zb2tozMD2GH/NzR1aUrd5x4ZQjmoBpXNBFSe2uOCC
+ zrDA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796464467; x=1797069267;
- h=content-type:content-transfer-encoding:mime-version:message-id
- :in-reply-to:references:user-agent:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=5/Hg5LYn3U7ejzWrGhVEvs3mLQXqrlA+YaPN6/ffMgY=;
- b=wd/UCEzyzcUg8a2WMmuCJKi7UaYZUbbzngZBEIDy5LCLTYKEFLcJbNl7nOJxAtxayQ
- d77rMq41pujyxaXBh3jX0VijUtAQTBxOz/JYcid4ImYWAU0OR0wFPKB6svJVazVyRqc7
- 22Ro/LpaloqgutmMJt1VGFFLxXKbpiXBO+PX4Jd/vyDsuJFsk49r7v1Ix9mXroUGU5DM
- fpyyWcl8kynap+xeUAy0nV6YASSp5qTtD1rPADrQYdBwAnUAYIuUGv9cFoy6/pWN33lD
- 9Kbr716HYo2Fd4VLEB5NqZgj+sALQL9LFoDZJ/MEbQL6zM11ilV5oKJDCdgfKmBNs2F9
- wAJQ==
+ d=1e100.net; s=20260707; t=1796466579; x=1797071379;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=FCVOfrnG/eF4rSATZMNuU3rF8VzEZcD2JUvTvQeGr/I=;
+ b=VKUlO10efvjPGKJ1xaaB39e9rjQLNjnYYlWZ2wGO28mka2LNRbwi6hfwGHTSpXefDR
+ UGz1P76uB7vTmEeuBVUS+2Ey3AEYAiwmZxw6EYqnScEN2qFQtNJw6GH925CItFP2YFOg
+ keGy504WuKPOljxiQQazITH11Rloz9FA0to52ie+ZAWcB3by7vTdSxwlJ9WxMBIcd1zU
+ goiFDaq/Y8mDqq79uwp3CHA/C/179dCvET3GF4/CG3zELoWdaXtFJAKRAHymvS6VwHwe
+ fHOV9IL+GYGwgGvbshTQ55qNv22V3ibdsjkIDpX/xejnWP8F1fPD3ITKqZ3c6pI19Jcz
+ 5M2g==
 X-Forwarded-Encrypted: i=1;
- AL+hErGnjIWGD6R2JSBgLBJbVBMj70yYdwTocmyDFsBoZP68fz+2EpDlZNvcWN9FlkU/vxFEMfKNrlQEtUqL@nongnu.org
-X-Gm-Message-State: APuU4Z/2eFZHrSWLYNkFlNY9t69Qfwz8b7TdS6iom/yU0Oe/RExO4ZGy
- i40gTEZtkXXpGPnr41ti1M5j9+kAz/7j14jBICy1LFBQq7QrwF96MWw5vBq+faET078=
-X-Gm-Gg: AZFdTZfGh0pHRxjIXei4QOTPrzR9XuW8Xuy9mR9GGyM5o1KFscU9Mvo0wwtgrHqi8BX
- gmGX3I7of2V0kVWlnmVxKCHiq3EywngyXbJRZUFamfmyi0hl7wpQrHPgqnCyd40dCnEuMFeX7lQ
- ZnNX1fLkwjUK8ERCkVAKxA2Ejq+qIilxphbVa7wtbltDtqkDYHy3rZwln86D4VRI9AN6Nm8z83o
- lNSYwowvxRxK8+Sd+y9HrVcl0RhBKbZ86UmXRJpGyNdPV7i9dsalhkIjKrB7B/OTy07oZQxgmy4
- 7IF/8NEg4lIu+c2y0KfzD879binE7zy3BASLKM0xj/F9Gg6MW8MFbUH+AAKmsKZSG2NjL3prjyD
- mH/BdK+SWOL7M4PweYQTD2LiLGduS6lD1Dx5k+U5ia8n7uudwAf24ijWs9kuz12p5mPSc/czgzE
- 2+8AdVIjFHW5vRtNpxrhkVOTzrU1TGijR2jS0v+BJvbvT0hFLylCONoA9XEIQMGofvN3AUynGoH
- 6thco2dWrP2QXzHiK2gnEe7rWN20DoCkzw26cIUpuPPJ32loELvJppmk7a8OEop5g480HR5mBdd
- j+mr1p5WEO2dTq/BVruVXTcipMPSIrmJ/aNOTfBtzB05fOlWiTJQ5PNgi+qMagCpfXDdFXKq3cY
- NdwFML/ZXC0AF4Pqd3PkP83byKot6LujB36PJfqHQMCNXB6tEkJSlGmjZe8y7aLkGL+CdRXJjIV
- GKF19FsqA2RjUamCSc2puxgKxVuDZAABP+3Mc3DyUIr/P48A7YhyWIlvLZqzxaNC9nlWlc
-X-Received: by 2002:a7b:cd14:0:b0:4a2:10d:5e0d with SMTP id
- 5b1f17b1804b1-4bbe19f3dbamr122560035e9.14.1796464466864; 
- Sat, 05 Dec 2026 01:54:26 -0800 (PST)
-Received: from meli-email.org (athedsl-4431069.home.otenet.gr.
- [79.129.140.205]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d17435dbccsm10839395f8f.47.2026.12.05.01.54.26
- (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
- Sat, 05 Dec 2026 01:54:26 -0800 (PST)
-Date: Sat, 05 Dec 2026 11:53:58 +0200
-From: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
-To: Peter Maydell <peter.maydell@linaro.org>, qemu-devel@nongnu.org
-Cc: Jason Wang <jasowangio@gmail.com>, Stefan Hajnoczi <stefanha@redhat.com>,
- Fam Zheng <fam@euphon.net>,
- Manos Pitsidianakis <manos.pitsidianakis@linaro.org>,
- Marc-Andr=?UTF-8?B?w6k=?= Lureau <marcandre.lureau@redhat.com>,
- Samuel Thibault <samuel.thibault@ens-lyon.org>,
- Paolo Bonzini <pbonzini@redhat.com>, Thomas Huth <thuth@redhat.com>,
- qemu-rust@nongnu.org
-Subject: Re: [PATCH 6/6] hw/net/pcnet: Use timer_new_ns_guarded()
-User-Agent: meli/0.9.0
-References: <20261204131946.2175006-1-peter.maydell@linaro.org>
- <20261204131946.2175006-7-peter.maydell@linaro.org>
-In-Reply-To: <20261204131946.2175006-7-peter.maydell@linaro.org>
-Message-ID: <tpkgup.1ftj8jmj3vyiz@linaro.org>
+ AL+hErGlcZtpL0gRtMyS/IYmvM3UecDc8g1jhjrj/ytpJNrIgLCI5VRkXGe0fjpmZGRLejPsvsE3m9Yf6xGT@nongnu.org
+X-Gm-Message-State: APuU4Z/sWWS67Iejj02ihlS/KUgq7FXTRNOgK2lcsIgn+hlbIX+b556R
+ n6rvAiM/tPjnqdeGopr0IzD6ZwzhvZwIEdVgW4Hvr7XCd1qZmyNXMQWNcDuOHPGhYpi//X+kcGj
+ spaJaLmMFwn+nkDh2IN2HsmSk9idqIVCW9aT22EYl2gp81/qLKz9c3dUtbw==
+X-Gm-Gg: AZFdTZe0EHDj5sacZox/Q5zLTWue2Xb/EZWC2QYE/UxhmCajT9ielctBJCVxto39CXw
+ 6sT29oZrRbWJ03FWk2F46kXJcpZNew7hduPqJtcUwkrkMAOLOGKB0EghN5UpcF+gPJu+y6w8qW5
+ 9Or8R2nKDAdVBgJExOCAjn5jKnNpFZAMggG4SpOcYLNc5MmBW/hpkTr18NAWNwwnBO7cXdNLAuD
+ kugGPpQkisA9oOqRAHksR4JFCAW9XAdGmn3Wxklhajy5mrUepoErDa8IQpKD8D51aWic0m3jW1x
+ yEm4z6/QDFXECqpE+5CdD/EA5IPPU+TvykULj4lzeAmXmRlExGZiDBg6jhEmQxNZuAEA+pX+83M
+ VZLJxdvwOMvoYDaTygmXy7aFDEH6wwl7ToulRe6YzXFw/h7Ck3xpIF4Shp2F4yuzSaCEG9/Rxbx
+ 7bKeX1eUI=
+X-Received: by 2002:a05:701a:cc95:20b0:1b5:b713:5863 with SMTP id
+ a92af1059eb24-1b5d70f9515mr4372766c88.20.1796466579236; 
+ Sat, 05 Dec 2026 02:29:39 -0800 (PST)
+X-Received: by 2002:a05:701a:cc95:20b0:1b5:b713:5863 with SMTP id
+ a92af1059eb24-1b5d70f9515mr4372754c88.20.1796466578725; 
+ Sat, 05 Dec 2026 02:29:38 -0800 (PST)
+Received: from [192.168.68.101] ([179.133.98.224])
+ by smtp.gmail.com with ESMTPSA id
+ a92af1059eb24-1b5d6455949sm15641004c88.9.2026.12.05.02.29.37
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Sat, 05 Dec 2026 02:29:38 -0800 (PST)
+Message-ID: <aae34534-1070-44ad-a42d-1e9436cd4320@oss.qualcomm.com>
+Date: Sat, 5 Dec 2026 07:29:35 -0300
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: tests/tcg/riscv local failures
+To: Richard Henderson <richard.henderson@linaro.org>,
+ QEMU <qemu-devel@nongnu.org>
+Cc: "open list:RISC-V TCG target" <qemu-riscv@nongnu.org>,
+ Alistair Francis <alistair.francis@wdc.com>
+References: <1840da85-ef99-41b7-9b9e-7bb95339596e@linaro.org>
+From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Content-Language: en-US
+In-Reply-To: <1840da85-ef99-41b7-9b9e-7bb95339596e@linaro.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain; charset="utf-8"; format=flowed
-Received-SPF: pass client-ip=2a00:1450:4864:20::32f;
- envelope-from=manos.pitsidianakis@linaro.org; helo=mail-wm1-x32f.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA1MDA0MSBTYWx0ZWRfX1Gs/Z6RunpMt
+ 8mEtHFiZFNDAv1sMp9sna246WVzg4YHyxLCC7xgeFQPRxPMDk2tNYZGLmfZ3ATJCfRL2OJHcQ+i
+ ePlFa0i6TNvxw0277cb2ad39zml/QcA=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA1MDA0MSBTYWx0ZWRfX9/n+WeqejAkq
+ DCPMTKKiF9FAAiQ+FqY78joghjgMceW8f1JK4lGEQSwXSKe0kmNZ4+qEyL1IW/Ks4JbDxzPP62k
+ xWAPhl+OpK3XWQm3DqoTh5rilLIv07tGLhWD0bnxC+LHsYukCsRce7DKjg/Vu0heVhxV1LoEIa/
+ sUa0gUN3mU7gHaJsyWMZpJ+M1U7Lr1HvjprJoCix8NR+Ju6d3L8jWPRAwZaxOzygUhui/vYLNAI
+ 8j0NJ/IOMoqOeo/f4FzkdWtmPmqD6TF214fyVyM1p/gnF74aUUnwrMZAo5vay37aOTT/xFl8Tqg
+ IeIWIs3LJ4Z30iJw8ZJSP5cemBW2ZFJxGTV8pZBmurkdRsNiPfAtC4J8quJKbyIaVO4SC8oUT7k
+ pdlWAeUZIHuOEI9DqxG+dGrlh+v4jPK+FXiwN8Ei+xsBHljjyr794wd1VhFtET6Ypt/+I0rwhI4
+ Qck8CuQrbpHMB66sDIg==
+X-Authority-Analysis: v=2.4 cv=ONiyTiaB c=1 sm=1 tr=0 ts=6b13e793 cx=c_pps
+ a=kVLUcbK0zfr7ocalXnG1qA==:117 a=MQ8T2A7RkUMw5vfm3Gk7XQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=p0WdMEafAAAA:8 a=3B0B8Kx22IU9yV9tNikA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=vr4QvYf-bLy2KjpDp97w:22
+X-Proofpoint-ORIG-GUID: iIuzNDKjBsp_yj9vaTTbTnZpGOc9-gMS
+X-Proofpoint-GUID: iIuzNDKjBsp_yj9vaTTbTnZpGOc9-gMS
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-05_03,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 spamscore=0 suspectscore=0 lowpriorityscore=0 phishscore=0
+ impostorscore=0 adultscore=0 clxscore=1015 bulkscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612050041
+Received-SPF: pass client-ip=205.220.168.131;
+ envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -110,47 +152,58 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 04 Dec 2026 15:19, Peter Maydell <peter.maydell@linaro.org> wrote:
->The pcnet device performs DMA from a QEMU timer callback.  To avoid
->the possibility of re-entrancy to the device if the guest arranges
->for this DMA to hit the device's own memory-mapped registers, use
->timer_new_ns_guarded() to enable the reentrancy guard while the timer
->callback is executing.
->
->Cc: qemu-stable@nongnu.org
->Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4748
->Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
->---
+Hi Richard!
 
-Reviewed-by: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
+On 12/4/2026 10:16 PM, Richard Henderson wrote:
+> These are
+> 
+> https://gitlab.com/qemu-project/qemu/-/work_items/4473
+> https://gitlab.com/qemu-project/qemu/-/work_items/4474
+> 
+> which have not been failing in CI but do fail locally using the host cross-compiler: gcc version 15.2.0 (Ubuntu 15.2.0-16ubuntu1)
+> 
+>> 2465/2918 tcg+tcg-riscv64-linux-user - qemu:riscv64-linux-user-test-aes                                               FAIL             0.27s   killed by signal 4 SIGILL
+>> 2467/2918 tcg+tcg-riscv64-linux-user - qemu:riscv64-linux-user-test-fcvtmod                                           FAIL             0.25s   killed by signal 4 SIGILL
 
-> hw/net/pcnet.c | 4 +++-
-> 1 file changed, 3 insertions(+), 1 deletion(-)
->
->diff --git a/hw/net/pcnet.c b/hw/net/pcnet.c
->index 0bd7d4314e7..cdbd5372d87 100644
->--- a/hw/net/pcnet.c
->+++ b/hw/net/pcnet.c
->@@ -1706,7 +1706,9 @@ void pcnet_common_init(DeviceState *dev, PCNetState *s, NetClientInfo *info)
->     int i;
->     uint16_t checksum;
+I don't see them happening in my env.  Both work with the following cross-gcc:
+
+$ riscv64-linux-gnu-gcc --version
+riscv64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+
+I checked the files and nothing jumps out as wrong (i.e. opcode changes) that might
+justify the SIGILL.
+
+My hypothesis here is that the version difference might explain the behavior.  In a
+quick internet search I read that glibc is now targeting RVA23 and the linker might
+be enabling stuff by default (e.g. RVV).  If the binary ends up including vector
+instructions and the test CPU does not include RVV that explains the SIGILL.  RVV
+here is just an example - can be any other RVA23 extension that -cpu rv64 doesn't
+have.
+
+Can you try changing the tests cpus to 'max' and see if it solves the problem?  If
+that fixes it then if you could change that to '-cpu max' in upstream that would be
+great - it's a matter of time until other host CCs will start failing this way.
+
+If that doesn't fix the tests then I'm wrong :) and at that point I suggest disabling
+the tests for now.
+
+
+Cheers,
+Daniel
+
+
 > 
->-    s->poll_timer = timer_new_ns(QEMU_CLOCK_VIRTUAL, pcnet_poll_timer, s);
->+    s->poll_timer = timer_new_ns_guarded(QEMU_CLOCK_VIRTUAL,
->+                                         pcnet_poll_timer, s,
->+                                         &dev->mem_reentrancy_guard);
+> Any chance we can fix or disable these before release?
 > 
->     qemu_macaddr_default_if_unset(&s->conf.macaddr);
->     s->nic = qemu_new_nic(info, &s->conf, object_get_typename(OBJECT(dev)),
->-- 
->2.43.0
->
+> 
+> r~
+
 
