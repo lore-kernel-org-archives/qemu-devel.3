@@ -1,146 +1,170 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BC35606A322
-	for <qemu-devel@archiver.kernel.org>; Sat,  5 Dec 2026 10:30:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C7B4606A322
+	for <qemu-devel@archiver.kernel.org>; Sat,  5 Dec 2026 11:50:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CGITXPRJ;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bZpYuYIq
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=CwU1foGT;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=G5mUn9jQ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZn1W-0001ey-KU; Sat, 05 Dec 2026 05:29:46 -0500
+	id 1xZoGt-0007JA-KR; Sat, 05 Dec 2026 06:49:43 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xZn1U-0001eF-T9
- for qemu-devel@nongnu.org; Sat, 05 Dec 2026 05:29:44 -0500
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xZoGr-0007Iq-8R
+ for qemu-devel@nongnu.org; Sat, 05 Dec 2026 06:49:41 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xZn1S-00072I-Qi
- for qemu-devel@nongnu.org; Sat, 05 Dec 2026 05:29:44 -0500
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B5967f93762478
- for <qemu-devel@nongnu.org>; Sat, 5 Dec 2026 10:29:40 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- FCVOfrnG/eF4rSATZMNuU3rF8VzEZcD2JUvTvQeGr/I=; b=CGITXPRJ5UoMzhrw
- ihE5/y0oUbZVRgX/MeShnyNKoRYm7EuG9FZ/H1cFyZP1GOAOisOcV2nCNlpVhkZS
- Z8UuqAV8PAUYKvErFkAgIN4TqrPNE8B7hV6WFHZgmszEGh80bTvdDpPM4N4Y2G7J
- YEFLzopsDOINTiOmTvn1rs7QzxnqptVjJZmrviaWvi4c1TS6HMsjS/HuAYOx1poR
- /lYCgXvrwfETM7xQDwmopbL+GC9bPToZydAMjP88EDEgDP+CAo0q7OwV4zhDCH+u
- AOEkiYYeo6SuqpBQpNqyAr2I8j+JU+sB/6ybKG4iLxfzLT7Ff72fNtT4ck8uk0Aa
- vENd8g==
-Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbshgmb8-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Sat, 05 Dec 2026 10:29:39 +0000 (GMT)
-Received: by mail-dl1-f69.google.com with SMTP id
- a92af1059eb24-139b62317d0so5773123c88.0
- for <qemu-devel@nongnu.org>; Sat, 05 Dec 2026 02:29:39 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xZoGo-0004uC-QU
+ for qemu-devel@nongnu.org; Sat, 05 Dec 2026 06:49:40 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1796471378;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+ bh=HwyiUYLL6UIz1X7G4AACLBRUtUqiOrr9DpS+/4WBGPU=;
+ b=CwU1foGTIJBaUMUFlzwCRGicdNn8rzTKV9nR7ImUJdwLyYdwuyPpkBgJNbHyGGIT2pZUEb
+ XZNVo6NWOnMr3XIUunZbDtA1WsB/rtrqnVHui8RJ3XguHB2mw11gAEmqc29VhI2Bwlls9l
+ TbaIsQtbqemAZU7XOoZ7itRT2f/1c44=
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
+ [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-608-MtRjEjWFOEq3L9EE8sNZDA-1; Sat, 5 Dec 2026 11:49:35 +0000
+X-MC-Unique: MtRjEjWFOEq3L9EE8sNZDA-1
+X-Mimecast-MFC-AGG-ID: MtRjEjWFOEq3L9EE8sNZDA_1796471374
+Received: by mail-wr1-f69.google.com with SMTP id
+ ffacd0b85a97d-4903fc8537aso1185686f8f.0
+ for <qemu-devel@nongnu.org>; Sat, 05 Dec 2026 03:49:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796466579; x=1797071379; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=FCVOfrnG/eF4rSATZMNuU3rF8VzEZcD2JUvTvQeGr/I=;
- b=bZpYuYIqrv8SfubW4volTFgjHt/p8F4XyTBlxDHMkBJBa+wYVYoqmMHcvhUX/4K6Z/
- JdQUrn+9ohi7Epeq1xNVhjWAOfs3dOV/J+/Wb+fNecSVfFZAMU/HUr41HHabDJJjpqUp
- ZWsbWEc+2+2DWpX72SexepKXXzNjjeeIUTGjPrQnYEnkerA02GnCT/5NqGygyHqlEPWJ
- 9bYH+RD3V9ICVwP85PefFolidTVv3sKcXukPgbhJuul0eAA3Th7CoaOo6GWnuoG6wVzY
- OarqaYHXg9H9SuisBgjIstZ90c4zb2tozMD2GH/NzR1aUrd5x4ZQjmoBpXNBFSe2uOCC
- zrDA==
+ d=redhat.com; s=google; t=1796471374; x=1797076174; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:autocrypt
+ :content-language:from:references:cc:to:subject:user-agent
+ :mime-version:date:message-id:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=HwyiUYLL6UIz1X7G4AACLBRUtUqiOrr9DpS+/4WBGPU=;
+ b=G5mUn9jQUD9jVRDBe1FW+aRm8tnqFb7Cxd00FPcPJWLI3vXRErJ8hB7bI+arShrMGA
+ 3NO4KeCNW0wOZSvPK/tvvf8nTtFHSdY5MQ2vZWFhxKnTPU4s4lCLEcSC1FCpx3Wy8Gvk
+ DSPNeTEQufeSCDZ+rgfYWiJYrpsEQdc5g9TYoz2OzaVxbO9oeBPff9Ac/QHBb3qxbSvy
+ roJC99fhLnUGC50JXn2h32iEbNUqmHWbtoRucjDKBDW8I/2ugrkVCfwKaaTZmtfdioul
+ JWnVhisD8Kv1yKJq+Stz3fFlUoTUtDwJC24HpUgdEnTGBsEOPTT++R+Uz2zu56D+szUD
+ OYAQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796466579; x=1797071379;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=FCVOfrnG/eF4rSATZMNuU3rF8VzEZcD2JUvTvQeGr/I=;
- b=VKUlO10efvjPGKJ1xaaB39e9rjQLNjnYYlWZ2wGO28mka2LNRbwi6hfwGHTSpXefDR
- UGz1P76uB7vTmEeuBVUS+2Ey3AEYAiwmZxw6EYqnScEN2qFQtNJw6GH925CItFP2YFOg
- keGy504WuKPOljxiQQazITH11Rloz9FA0to52ie+ZAWcB3by7vTdSxwlJ9WxMBIcd1zU
- goiFDaq/Y8mDqq79uwp3CHA/C/179dCvET3GF4/CG3zELoWdaXtFJAKRAHymvS6VwHwe
- fHOV9IL+GYGwgGvbshTQ55qNv22V3ibdsjkIDpX/xejnWP8F1fPD3ITKqZ3c6pI19Jcz
- 5M2g==
-X-Forwarded-Encrypted: i=1;
- AL+hErGlcZtpL0gRtMyS/IYmvM3UecDc8g1jhjrj/ytpJNrIgLCI5VRkXGe0fjpmZGRLejPsvsE3m9Yf6xGT@nongnu.org
-X-Gm-Message-State: APuU4Z/sWWS67Iejj02ihlS/KUgq7FXTRNOgK2lcsIgn+hlbIX+b556R
- n6rvAiM/tPjnqdeGopr0IzD6ZwzhvZwIEdVgW4Hvr7XCd1qZmyNXMQWNcDuOHPGhYpi//X+kcGj
- spaJaLmMFwn+nkDh2IN2HsmSk9idqIVCW9aT22EYl2gp81/qLKz9c3dUtbw==
-X-Gm-Gg: AZFdTZe0EHDj5sacZox/Q5zLTWue2Xb/EZWC2QYE/UxhmCajT9ielctBJCVxto39CXw
- 6sT29oZrRbWJ03FWk2F46kXJcpZNew7hduPqJtcUwkrkMAOLOGKB0EghN5UpcF+gPJu+y6w8qW5
- 9Or8R2nKDAdVBgJExOCAjn5jKnNpFZAMggG4SpOcYLNc5MmBW/hpkTr18NAWNwwnBO7cXdNLAuD
- kugGPpQkisA9oOqRAHksR4JFCAW9XAdGmn3Wxklhajy5mrUepoErDa8IQpKD8D51aWic0m3jW1x
- yEm4z6/QDFXECqpE+5CdD/EA5IPPU+TvykULj4lzeAmXmRlExGZiDBg6jhEmQxNZuAEA+pX+83M
- VZLJxdvwOMvoYDaTygmXy7aFDEH6wwl7ToulRe6YzXFw/h7Ck3xpIF4Shp2F4yuzSaCEG9/Rxbx
- 7bKeX1eUI=
-X-Received: by 2002:a05:701a:cc95:20b0:1b5:b713:5863 with SMTP id
- a92af1059eb24-1b5d70f9515mr4372766c88.20.1796466579236; 
- Sat, 05 Dec 2026 02:29:39 -0800 (PST)
-X-Received: by 2002:a05:701a:cc95:20b0:1b5:b713:5863 with SMTP id
- a92af1059eb24-1b5d70f9515mr4372754c88.20.1796466578725; 
- Sat, 05 Dec 2026 02:29:38 -0800 (PST)
-Received: from [192.168.68.101] ([179.133.98.224])
+ d=1e100.net; s=20260707; t=1796471374; x=1797076174;
+ h=content-transfer-encoding:content-type:in-reply-to:autocrypt
+ :content-language:from:references:cc:to:subject:user-agent
+ :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=HwyiUYLL6UIz1X7G4AACLBRUtUqiOrr9DpS+/4WBGPU=;
+ b=jd3vQHov0Gu0GiOXz4fvSBN6s8rTxn13D+GlKCrMkPwgfdisVcC6CJSI/nhdbhHrBj
+ axMsnwMuvJcmJFB3Qxh9r4yG4xwu1yMIjOITxigTwowZIx6BEIAZ50zLnlC7RqXJ0mrC
+ 2GpMN56lARzz+SxJeOpeblWQPfadteImRICQc19ey4XxGkqSEYV45se44AEg1dI3UxYG
+ 5N0iwMZaEFnXgIhYTQbRNo/V8CS2GnxFBNn5Kqq7AexA7FKPbEq+VGAzVvRt3EqOM1Nq
+ 2m5/AhX3EwutOVPwrU+WWgvPh3of/OKTJKRL9lsQysetlRT8jf5eFns8pM0ovk2PfdSg
+ Qrmg==
+X-Gm-Message-State: AB4q+uGSkm7kEk6ukmCOJEyW+tmI5aNIVt+rCiIxiruvsj9UtMKqjx4B
+ H1DFH5RLcCSL9y6n2LMIQGM5E4JMWsNNERzjWICpsANNPwK/dY3n3QmU8ICKVUKJA0FgJcb9Je+
+ 2X/ehxKZCPC1azQOAo0KaIlAjkkTxSyr9Etffksp9beZ8wYLRdrdft7mI
+X-Gm-Gg: AZFdTZeRVaYoHuNOifeBoCoyx7w5ee4ukc7hj2+qighZKQri1ZMuxm5zoWh8VY5f1av
+ cYgefZzCDgBApBlr33JuNYMCO4rMuPWUfbe6GNR2YVwY8BAJSsLFJKkvIc/LM1ogjTSlHaSo8h8
+ /3lT4Wi4uHuHSm3vFjhCD3Qjao48kM1nQvDUC1k4HdjPXGaS4kN5bX0MCajiH4H1cJLOA0TFKqY
+ iPtMySybxMfQlBRLQV/ZlDHGkK6z5rjX1269Dxd/DjF38HU5V8qtd6dJBNG/ezpNyOK0o+0HTaU
+ ElZW6p/1w889iSW25exVNvZYdvhpI6TkyBWMGpriQrBTXZdt58hTP0ygf/rHpN7su/chXQ/8+HN
+ t1MOdLd2Afvb9RIH0ZKlyc1xbFh54VhpE7KUOf+y+nNjg3/mET61SKKfeDsoHdRm0s1XBjVWmYv
+ DKvYBc57lrawiP
+X-Received: by 2002:a05:6000:2286:b0:4a6:4862:28f5 with SMTP id
+ ffacd0b85a97d-4d1e2827e68mr8664688f8f.3.1796471373652; 
+ Sat, 05 Dec 2026 03:49:33 -0800 (PST)
+X-Received: by 2002:a05:6000:2286:b0:4a6:4862:28f5 with SMTP id
+ ffacd0b85a97d-4d1e2827e68mr8664656f8f.3.1796471373134; 
+ Sat, 05 Dec 2026 03:49:33 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:1292:d530:adab:2c08:97de:c619?
+ ([2a01:e0a:1292:d530:adab:2c08:97de:c619])
  by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1b5d6455949sm15641004c88.9.2026.12.05.02.29.37
+ ffacd0b85a97d-4d174fe6fc7sm12070654f8f.57.2026.12.05.03.49.31
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Sat, 05 Dec 2026 02:29:38 -0800 (PST)
-Message-ID: <aae34534-1070-44ad-a42d-1e9436cd4320@oss.qualcomm.com>
-Date: Sat, 5 Dec 2026 07:29:35 -0300
+ Sat, 05 Dec 2026 03:49:31 -0800 (PST)
+Message-ID: <50142ba2-3f04-439a-8af5-712751222b9e@redhat.com>
+Date: Sat, 5 Dec 2026 12:49:30 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: tests/tcg/riscv local failures
-To: Richard Henderson <richard.henderson@linaro.org>,
- QEMU <qemu-devel@nongnu.org>
-Cc: "open list:RISC-V TCG target" <qemu-riscv@nongnu.org>,
- Alistair Francis <alistair.francis@wdc.com>
-References: <1840da85-ef99-41b7-9b9e-7bb95339596e@linaro.org>
-From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <1840da85-ef99-41b7-9b9e-7bb95339596e@linaro.org>
+Subject: Re: [PATCH v13 6/9] vfio/device: Add support for creating dmabuf from
+ multiple ranges
+To: "Kasireddy, Vivek" <vivek.kasireddy@intel.com>,
+ Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>,
+ Markus Armbruster <armbru@redhat.com>
+Cc: "qemu-devel@nongnu.org" <qemu-devel@nongnu.org>,
+ Alex Williamson <alex@shazbot.org>
+References: <20261007201222.648687-1-vivek.kasireddy@intel.com>
+ <20261007201222.648687-7-vivek.kasireddy@intel.com>
+ <306e36da-31eb-4e54-8b47-afb5ae55a6c9@redhat.com>
+ <IA0PR11MB7185A1C516474E6EA317F8E9F89F2@IA0PR11MB7185.namprd11.prod.outlook.com>
+ <98667ef2-8931-497a-bb76-04097a2aa43b@rsg.ci.i.u-tokyo.ac.jp>
+ <CH3PR11MB71774290FE2CE0532AD32FADF89E2@CH3PR11MB7177.namprd11.prod.outlook.com>
+ <c18f2fde-5dae-45c5-a61a-8cade3ae5286@redhat.com>
+ <87h5ioepb9.fsf@pond.sub.org>
+ <3f38296f-012f-40af-807d-5979e4759015@rsg.ci.i.u-tokyo.ac.jp>
+ <8fabff75-f7d7-40a0-bd8d-acef46b76530@redhat.com>
+ <IA0PR11MB7185FCC607537ACCF4376814F84A2@IA0PR11MB7185.namprd11.prod.outlook.com>
+From: =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@redhat.com>
+Content-Language: en-US, fr
+Autocrypt: addr=clg@redhat.com; keydata=
+ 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
+ uVKe8BVz4atMOoktmt0GWTOC8P4=
+In-Reply-To: <IA0PR11MB7185FCC607537ACCF4376814F84A2@IA0PR11MB7185.namprd11.prod.outlook.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA1MDA0MSBTYWx0ZWRfX1Gs/Z6RunpMt
- 8mEtHFiZFNDAv1sMp9sna246WVzg4YHyxLCC7xgeFQPRxPMDk2tNYZGLmfZ3ATJCfRL2OJHcQ+i
- ePlFa0i6TNvxw0277cb2ad39zml/QcA=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA1MDA0MSBTYWx0ZWRfX9/n+WeqejAkq
- DCPMTKKiF9FAAiQ+FqY78joghjgMceW8f1JK4lGEQSwXSKe0kmNZ4+qEyL1IW/Ks4JbDxzPP62k
- xWAPhl+OpK3XWQm3DqoTh5rilLIv07tGLhWD0bnxC+LHsYukCsRce7DKjg/Vu0heVhxV1LoEIa/
- sUa0gUN3mU7gHaJsyWMZpJ+M1U7Lr1HvjprJoCix8NR+Ju6d3L8jWPRAwZaxOzygUhui/vYLNAI
- 8j0NJ/IOMoqOeo/f4FzkdWtmPmqD6TF214fyVyM1p/gnF74aUUnwrMZAo5vay37aOTT/xFl8Tqg
- IeIWIs3LJ4Z30iJw8ZJSP5cemBW2ZFJxGTV8pZBmurkdRsNiPfAtC4J8quJKbyIaVO4SC8oUT7k
- pdlWAeUZIHuOEI9DqxG+dGrlh+v4jPK+FXiwN8Ei+xsBHljjyr794wd1VhFtET6Ypt/+I0rwhI4
- Qck8CuQrbpHMB66sDIg==
-X-Authority-Analysis: v=2.4 cv=ONiyTiaB c=1 sm=1 tr=0 ts=6b13e793 cx=c_pps
- a=kVLUcbK0zfr7ocalXnG1qA==:117 a=MQ8T2A7RkUMw5vfm3Gk7XQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=p0WdMEafAAAA:8 a=3B0B8Kx22IU9yV9tNikA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=vr4QvYf-bLy2KjpDp97w:22
-X-Proofpoint-ORIG-GUID: iIuzNDKjBsp_yj9vaTTbTnZpGOc9-gMS
-X-Proofpoint-GUID: iIuzNDKjBsp_yj9vaTTbTnZpGOc9-gMS
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-05_03,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 spamscore=0 suspectscore=0 lowpriorityscore=0 phishscore=0
- impostorscore=0 adultscore=0 clxscore=1015 bulkscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612050041
-Received-SPF: pass client-ip=205.220.168.131;
- envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=clg@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -28
+X-Spam_score: -2.9
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.142,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -152,58 +176,311 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Richard!
-
-On 12/4/2026 10:16 PM, Richard Henderson wrote:
-> These are
+On 12/5/26 00:06, Kasireddy, Vivek wrote:
+> Hi Akihiko,
 > 
-> https://gitlab.com/qemu-project/qemu/-/work_items/4473
-> https://gitlab.com/qemu-project/qemu/-/work_items/4474
-> 
-> which have not been failing in CI but do fail locally using the host cross-compiler: gcc version 15.2.0 (Ubuntu 15.2.0-16ubuntu1)
-> 
->> 2465/2918 tcg+tcg-riscv64-linux-user - qemu:riscv64-linux-user-test-aes                                               FAIL             0.27s   killed by signal 4 SIGILL
->> 2467/2918 tcg+tcg-riscv64-linux-user - qemu:riscv64-linux-user-test-fcvtmod                                           FAIL             0.25s   killed by signal 4 SIGILL
-
-I don't see them happening in my env.  Both work with the following cross-gcc:
-
-$ riscv64-linux-gnu-gcc --version
-riscv64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
-
-I checked the files and nothing jumps out as wrong (i.e. opcode changes) that might
-justify the SIGILL.
-
-My hypothesis here is that the version difference might explain the behavior.  In a
-quick internet search I read that glibc is now targeting RVA23 and the linker might
-be enabling stuff by default (e.g. RVV).  If the binary ends up including vector
-instructions and the test CPU does not include RVV that explains the SIGILL.  RVV
-here is just an example - can be any other RVA23 extension that -cpu rv64 doesn't
-have.
-
-Can you try changing the tests cpus to 'max' and see if it solves the problem?  If
-that fixes it then if you could change that to '-cpu max' in upstream that would be
-great - it's a matter of time until other host CCs will start failing this way.
-
-If that doesn't fix the tests then I'm wrong :) and at that point I suggest disabling
-the tests for now.
+>>> Thank you for the guidance. Rephrasing your points:
+>>>
+>>> - Negative errno is often convenient, but an alternative set of error
+>>>     codes are used when it's a bad fit.
+>>>
+>>> - KISS: encode specific error conditions to be distinguished instead
+>> encoding all.
+>>>
+>>> This brings us to a common architectural intersection: How should a
+>> function handle and propagate errors when its callees return
+>> overlapping -errno values that require different treatment by the caller?
+> Not sure whether you got a chance to look into the latest response from
+> Cedric (on 10/14) but I am still wondering how to break through this gridlock.
+> Please let us know your thoughts and a provide a path forward for fixing
+> this issue.
 
 
-Cheers,
-Daniel
+One extra issue, adding complexity, is deciding whether a buffer can
+be exported through the VFIO backend and creating the dmabuf. These
+are two distinct questions. I introduced a new helper for it :
+vfio_device_iov_resolve().
+
+vfio_device_create_dmabuf_fd() and vfio_device_mmap_dmabuf() can now
+take a VFIODevice, which is consistent with the interface. Reworked
+routine virtio_gpu_init_dmabuf() with it and added some aborts.
+
+Please look at this tree and its last commit  :
+
+   https://github.com/legoater/qemu/tree/virtio-gpu-dmabuf
+  
+The VFIO code is below.
+
+Thanks,
+
+C.
 
 
-> 
-> Any chance we can fix or disable these before release?
-> 
-> 
-> r~
 
+
+diff --git a/include/hw/vfio/vfio-device.h b/include/hw/vfio/vfio-device.h
+index 8472420d3fac..4a13585e36b6 100644
+--- a/include/hw/vfio/vfio-device.h
++++ b/include/hw/vfio/vfio-device.h
+@@ -323,8 +323,58 @@ bool vfio_device_has_region_cap(VFIODevice *vbasedev, int region, uint16_t cap_t
+  
+  int vfio_device_get_irq_info(VFIODevice *vbasedev, int index,
+                                  struct vfio_irq_info *info);
++
+  #endif
+  
++/**
++ * Check if the addresses stored in the iovec array are mappings
++ * of regions of a VFIO device.
++ *
++ * @iov: array of iovec entries associated with a buffer
++ * @iov_cnt: number of entries in the iovec array
++ * @errp: pointer to Error*, to store an error if it happens.
++ *
++ * Returns the VFIODevice owning the buffer if so, NULL
++ * otherwise.
++ */
++VFIODevice *vfio_device_iov_resolve(struct iovec *iov,
++                                    unsigned int iov_cnt, Error **errp);
++
++/**
++ * Create a dmabuf fd for a buffer checked with
++ * vfio_device_iov_resolve(), translating each iovec entry into a
++ * VFIO region offset for the VFIO_DEVICE_FEATURE_DMA_BUF
++ * feature. Aborts QEMU if the buffer was not checked first.
++ *
++ * @vbasedev: #VFIODevice associated with the buffer
++ * @iov: array of iovec entries associated with a buffer
++ * @iov_cnt: number of entries in the iovec array
++ * @errp: pointer to Error*, to store an error if it happens.
++ *
++ * Returns the dmabuf fd (>= 0) on success, or a negative errno:
++ *  - -ENOTSUP: VFIO not compiled in
++ *  - other negative errno from the kernel VFIO ioctl
++ */
++int vfio_device_create_dmabuf_fd(VFIODevice *vbasedev, struct iovec *iov,
++                                 unsigned int iov_cnt, Error **errp);
++
++/**
++ * Map the dmabuf of a buffer checked with
++ * vfio_device_iov_resolve() into a single contiguous mapping,
++ * one segment per iovec entry, at consecutive offsets.
++ *
++ * @vbasedev: #VFIODevice associated with the buffer
++ * @iov: array of iovec entries associated with the dmabuf
++ * @iov_cnt: number of entries in the iovec array
++ * @errp: pointer to Error*, to store an error if it happens.
++ *
++ * Returns the mapped pointer on success and NULL on error. The
++ * caller must munmap() it with the total size of the buffer.
++ */
++void *vfio_device_mmap_dmabuf(VFIODevice *vbasedev, struct iovec *iov,
++                              unsigned int iov_cnt, Error **errp);
++
++
+  /* Returns 0 on success, or a negative errno. */
+  bool vfio_device_get_name(VFIODevice *vbasedev, Error **errp);
+  void vfio_device_free_name(VFIODevice *vbasedev);
+diff --git a/hw/vfio/device.c b/hw/vfio/device.c
+index 4f119596336f..60914bdcadbe 100644
+--- a/hw/vfio/device.c
++++ b/hw/vfio/device.c
+@@ -667,3 +669,189 @@ static VFIODeviceIOOps vfio_device_io_ops_ioctl = {
+      .region_read = vfio_device_io_region_read,
+      .region_write = vfio_device_io_region_write,
+  };
++
++/*
++ * This helper looks up the VFIODevice corresponding to the given iov. It
++ * can be useful to determine if a buffer (represented by the iov) belongs
++ * to a VFIO device or not. This is mainly invoked when external components
++ * such as virtio-gpu request creation of dmabuf fds for buffers that may
++ * belong to a VFIO device.
++ */
++static bool vfio_device_lookup(struct iovec *iov, VFIODevice **vbasedevp,
++                               RAMBlock **first_rbp, Error **errp)
++{
++    RAMBlock *first_rb;
++    VFIORegion *region;
++    ram_addr_t offset;
++
++    first_rb = qemu_ram_block_from_host(iov[0].iov_base, false, &offset);
++    if (!first_rb) {
++        error_setg(errp, "Could not find first ramblock");
++        return false;
++    }
++
++    region = vfio_get_region_from_mr(first_rb->mr);
++    if (!region) {
++        error_setg(errp, "Memory does not belong to a VFIO device");
++        return false;
++    }
++
++    *first_rbp = first_rb;
++    *vbasedevp = region->vbasedev;
++    return true;
++}
++
++/*
++ * This helper looks up the VFIORegion corresponding to the given address.
++ * It also verifies that the RAMBlock associated with the address is the
++ * same as the first_rb passed in. This is to ensure that all addresses
++ * in the iov belong to the same region.
++ */
++static bool vfio_region_lookup(void *addr, VFIODevice *vbasedev,
++                               VFIORegion **regionp, RAMBlock *first_rb,
++                               ram_addr_t *offsetp, Error **errp)
++{
++    VFIORegion *region;
++    RAMBlock *rb;
++
++    rb = qemu_ram_block_from_host(addr, false, offsetp);
++    if (!rb || rb != first_rb) {
++        error_setg(errp, "Dmabuf segments must belong to the same region");
++        return false;
++    }
++
++    region = vfio_get_region_from_mr(rb->mr);
++    if (region && region->vbasedev == vbasedev) {
++        *regionp = region;
++        return true;
++    }
++    error_setg(errp, "Could not find valid region for dmabuf segment");
++    return false;
++}
++
++VFIODevice *vfio_device_iov_resolve(struct iovec *iov, unsigned int iov_cnt,
++                                    Error **errp)
++{
++    VFIODevice *vbasedev;
++    RAMBlock *first_rb;
++    int i;
++
++    if (!vfio_device_lookup(iov, &vbasedev, &first_rb, errp)) {
++        return NULL;
++    }
++
++    for (i = 0; i < iov_cnt; i++) {
++        VFIORegion *region;
++        ram_addr_t offset;
++
++        if (!vfio_region_lookup(iov[i].iov_base, vbasedev, &region,
++                                first_rb, &offset, errp)) {
++            return NULL;
++        }
++    }
++
++    return vbasedev;
++}
++
++int vfio_device_create_dmabuf_fd(VFIODevice *vbasedev, struct iovec *iov,
++                                 unsigned int iov_cnt, Error **errp)
++{
++    g_autofree struct vfio_device_feature *feature = NULL;
++    struct vfio_device_feature_dma_buf *dma_buf;
++    RAMBlock *first_rb;
++    VFIORegion *region;
++    ram_addr_t offset;
++    size_t argsz;
++    int i, ret;
++
++    /*
++     * The buffer is expected to have been resolved with by the caller
++     * vfio_device_iov_resolve(). The lookups below cannot fail, so
++     * use &error_abort.
++     */
++    first_rb = qemu_ram_block_from_host(iov[0].iov_base, false, &offset);
++    g_assert(first_rb);
++
++    argsz = sizeof(*feature) + sizeof (*dma_buf) +
++            sizeof(struct vfio_region_dma_range) * iov_cnt;
++    feature = g_malloc0(argsz);
++    *feature = (struct vfio_device_feature) {
++        .argsz = argsz,
++        .flags = VFIO_DEVICE_FEATURE_GET | VFIO_DEVICE_FEATURE_DMA_BUF,
++    };
++    dma_buf = (struct vfio_device_feature_dma_buf *)feature->data;
++
++    for (i = 0; i < iov_cnt; i++) {
++        vfio_region_lookup(iov[i].iov_base, vbasedev, &region,
++                           first_rb, &offset, &error_abort);
++
++        dma_buf->region_index = region->nr;
++        dma_buf->dma_ranges[i].offset = offset;
++        dma_buf->dma_ranges[i].length = iov[i].iov_len;
++    }
++
++    dma_buf->nr_ranges = iov_cnt;
++    dma_buf->open_flags = O_RDONLY | O_CLOEXEC;
++
++    ret = vfio_device_get_feature(vbasedev, feature);
++    if (ret < 0) {
++        error_setg_errno(errp, -ret,
++                         "Could not create dmabuf fd via VFIO device");
++        return ret;
++    }
++    return ret;
++}
++
++void *vfio_device_mmap_dmabuf(VFIODevice *vbasedev, struct iovec *iov,
++                              unsigned int iov_cnt, Error **errp)
++{
++    size_t total_size = iov_size(iov, iov_cnt);
++    struct vfio_region_info *info = NULL;
++    ram_addr_t offset, len = 0;
++    VFIORegion *region;
++    RAMBlock *first_rb;
++    void *map, *submap;
++    int i;
++
++    /*
++     * The buffer was resolved by vfio_device_iov_resolve(), see
++     * vfio_device_create_dmabuf_fd().
++     */
++    first_rb = qemu_ram_block_from_host(iov[0].iov_base, false, &offset);
++    g_assert(first_rb);
++
++    /*
++     * We first reserve a contiguous chunk of address space for the entire
++     * dmabuf, then replace it with smaller mappings that correspond to the
++     * individual segments of the dmabuf.
++     */
++    map = mmap(NULL, total_size, PROT_NONE, MAP_SHARED | MAP_ANONYMOUS, -1, 0);
++    if (map == MAP_FAILED) {
++        error_setg_errno(errp, errno, "Could not reserve placeholder mapping");
++        return NULL;
++    }
++
++    for (i = 0; i < iov_cnt; i++) {
++        vfio_region_lookup(iov[i].iov_base, vbasedev, &region,
++                           first_rb, &offset, &error_abort);
++
++        if (vfio_device_get_region_info(vbasedev, region->nr, &info)) {
++            error_setg(errp, "Cannot find region info for dmabuf segment");
++            goto err;
++        }
++
++        submap = mmap(map + len, iov[i].iov_len, PROT_READ,
++                      MAP_SHARED | MAP_FIXED, vbasedev->fd,
++                      info->offset + offset);
++        if (submap == MAP_FAILED) {
++            error_setg_errno(errp, errno, "Could not mmap dmabuf segment");
++            goto err;
++        }
++        len += iov[i].iov_len;
++    }
++    return map;
++err:
++    munmap(map, total_size);
++    error_prepend(errp, "VFIO dmabuf mmap failed: ");
++    return NULL;
++}
 
