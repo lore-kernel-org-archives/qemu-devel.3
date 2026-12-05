@@ -1,112 +1,111 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F3AF606A322
-	for <qemu-devel@archiver.kernel.org>; Sat,  5 Dec 2026 05:28:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B03A6606A322
+	for <qemu-devel@archiver.kernel.org>; Sat,  5 Dec 2026 06:24:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rbAYYqTH
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TPmKVSFZ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xZiJX-0000vl-0l; Sat, 05 Dec 2026 00:28:03 -0500
+	id 1xZjBF-0007DD-JK; Sat, 05 Dec 2026 01:23:33 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <wxchen0913@gmail.com>)
- id 1xZiJV-0000vE-0Z
- for qemu-devel@nongnu.org; Sat, 05 Dec 2026 00:28:01 -0500
-Received: from mail-pf1-x42e.google.com ([2607:f8b0:4864:20::42e])
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xZjB7-0007Cr-1N
+ for qemu-devel@nongnu.org; Sat, 05 Dec 2026 01:23:27 -0500
+Received: from mail-ej1-x62d.google.com ([2a00:1450:4864:20::62d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <wxchen0913@gmail.com>)
- id 1xZiJT-0003pk-7B
- for qemu-devel@nongnu.org; Sat, 05 Dec 2026 00:28:00 -0500
-Received: by mail-pf1-x42e.google.com with SMTP id
- d2e1a72fcca58-8ca6a12efd9so952640b3a.1
- for <qemu-devel@nongnu.org>; Fri, 04 Dec 2026 21:27:58 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xZjB4-0007Os-Uy
+ for qemu-devel@nongnu.org; Sat, 05 Dec 2026 01:23:24 -0500
+Received: by mail-ej1-x62d.google.com with SMTP id
+ a640c23a62f3a-c525b413cceso276787966b.1
+ for <qemu-devel@nongnu.org>; Fri, 04 Dec 2026 22:23:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796451798; cv=none;
+ d=google.com; s=arc-20260327;
+ b=lgQzSfZ32Ns7eGHRWBHjUh5gzUrsDyKKPPVmbDEmzC4nP8zQgTCKEb17iB3E0mVHVo
+ MEGwVFUbCadv2wLKHC55ygk9iecXbqgm9ja2a80DiEvMvIrsj+Hy2re9FOdG9Tw8AGjH
+ fjIJvHzl27mjTvhYdNY4vSqpYqLnMbhCnaaEhhTsDThCShJru/0h+i5LtYIXnMxh+eLF
+ 5M8xUk93kmEXWWpOcBAJOxNIVWuhC5098NDNCUnMwyHNh8CGpOcycroVpPl8nwCib6To
+ FVDkg3qAq5H31hf0Kk1rzNVe5kL5rTqOWNihmgVAM91WiGMDpbFlDAR5z/qmQzlPQ9q3
+ vq+w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=1I9Oa0X1U1l3q4dQR2n2NP9wGg52p9/m1GyhwSWm58c=;
+ fh=7ScI2FzK2VAi9/xyNJVyBZ9kDzKO3BnKABu8suXklNQ=;
+ b=fGCJCztyrwCIU1dQdt5Fr2yv1qbj96eDLNYDkq8mV9rOP2g3bthVJ06GkdEWuzIXbb
+ xZBw8AmgQ3hG0ERgKUHIl5B0UBvZJBluYUzqMQnQipNwFbTT4C2rh7AeNcT2WNoM6ltV
+ nZQ6CCowVIzKn75JK3HmI41baJY8BTySTgmqT69cwr5mR+0lpQJqQCA623zpfAzoFLUz
+ +ZU3ImMIm9Mdg+r/Z3zWrheP+fMhFwtIqGQhDJcCYY9mQZDW3jQ8tBiRbUqmynAQDX4a
+ mt+BbDilvYfZ/4/h4r4XuIHixz009Z2uVMUmKTG2nUDjCkmRjSed4b3nmQKICNKyytWL
+ ENbA==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796448478; x=1797053278; darn=nongnu.org;
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=nkNhX4Rfzjst87afnaMI7AemDJFy9zr+zL9jb5KJX+Y=;
- b=rbAYYqTH+iQMkmwQ1WRRp3z0+JHM2ZC7pZJNNQ/f25EoYQVHfLxzeLDtZzBPVQ6AtO
- re45QlWbmBch3+ufute9+pBZlXHmfbBGMfXkZTZ4zV3Wbc56xCm0EKOqrfEr2bCJawY2
- ZjwfOrROOG5m6eOBkKXPmtJi7ff6w5pr6A8DF9LjiwBSsdTw50bPJy8UyoY0n+dtUNar
- f6QwrabEV/S/NsNKyu9bdHsUXhAgzPrD6kaRIm2tECaVZ0YlTQshh93GbCfhQmYikr/r
- noFSrbXbvWLLmdSFXjB8j0gW2F/FZwSPnzch0OTm8D83t+f053K1D76qAwApYC2VWBM2
- lz9w==
+ d=gmail.com; s=20260707; t=1796451798; x=1797056598; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=1I9Oa0X1U1l3q4dQR2n2NP9wGg52p9/m1GyhwSWm58c=;
+ b=TPmKVSFZ/+zHNs5qPlcfYrC9xgqUfLpLNvsDZpX/SiOWUC/RjDQ+lUfPg4mq+KKNS1
+ qD4n+G1VjW+dONgnr+leVuCG3GIrwEeuJkz+0prHAtiVAev9ff7priWZZEiOKfLYPrMx
+ LXjNGtg06TrtmCGoaLIw5JBTgdCR/2DZi0K64eKwL+ZwGU2mW7nydQz3bkwKEgKSX+CU
+ qyOw9L9YSSBXtp0aT49EAVlou/C08iLb8tMDMijGaYpjUSTS1oSNe8CI+Ol6af9DLcTB
+ mUoX6HBBWPWUbWuv936zhavBaoVIcOQiq55ug7ViSBL8YaQAJd+zel/oVPY0VAJY5AbL
+ K5OQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796448478; x=1797053278;
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=nkNhX4Rfzjst87afnaMI7AemDJFy9zr+zL9jb5KJX+Y=;
- b=FyA97etcyNQeJluLkGvs/hWYb7yNgg2LDoUq2jcYv37qtVnCKvNrLIJunX0/WBNLDo
- KuYvZv8reN1nTgL9vmPYXQth+zNkysIxe9CypYZ2uhThd1zjS8NytTCdNTHxevtPXw40
- MLFkWyvLU/XQeYdpm7Dnf79sU8iswCbF7z24vkYt1ip0xvxr2jFPPJGDlfyAQy/kf5ak
- oodDt0UZ0K+yVIgwAme8AdYK02yN+n3HYtpL60dHsBL40em2OxxQguD/6Jva8DQYsehQ
- IqbGqYPoXpZVxsbY+ILnseFNFmd857EhuKRiRd3lZfsab5eHZHk5ee2Xn8yFhZ69//aw
- HNtQ==
-X-Gm-Message-State: APuU4Z93XeH7YHL+NuL3B1DR5188RUwchd24A6i1uTYQJkuGrJJ0R3Tp
- Ihp+mmwK5lIroeG/XOy53nEdUVwRIoL8xKPOl4EidQSCWq+mCRJya161
-X-Gm-Gg: AZFdTZfkkRe1cXGZWgLftkouOjllzP5RJh5wRTLuJNh+PZI1Aw/wulJocFYjQqD7DJP
- drjCmrX1p+H+XZc8VvMnyvCKsEdggZP85KXFl5ZDRryWxTlBXlcnTstYbE1i0J0qaKzjz3mrXsQ
- YU+yTaqm38Sa9/X9cLB4c9V5W2oLGsDMkfp1p3ijtpPB9cym2GDqEU4ytY7UUo4Jh+fAHEc34OU
- isQq2azX6q0qp9AhWX6Rkg0/RMgZ+5umvPERhJjJ8hGR2pLgfUGnBEslssuMhlK79xFXhpwyy5R
- 2tW6M2oxX/Xez2rkXaRmXagVyy8DR86oP/JhyiBLOHejkDv9oM+OrXyiFG+XnGIxHRfR9RHBNDF
- Q5/v/vmZAKdLddUuIh/SqSTHoiLwYLbSOWN1PjcTfvByDte9uj8PHbI6/qwm+Bca3iPOCQTqkEg
- qan8yQWCYASL1cktDexzfK5NE/Y+KMo81Tc23kmJGrAHLDkqaTg7FoXmPtbZV55oEqQ52v82Zj6
- 2QzDqSmArkkiHO1O224rwzHLKnaEHh86ck+vCF8yFZtRZWhGHzIUdySGB/3sapEDEkuhNjZVezH
- veqjnStOmt/aApqdnbIuztoV0tjj6BSpJWmEKPlYKEpt1ajGC+zFEzfXV4WLyh6WVEfFHfqyrZH
- 2F+xurHDIUYm1HNHqQQ==
-X-Received: by 2002:a05:6a00:bc83:b0:8e0:b9e:e280 with SMTP id
- d2e1a72fcca58-8e00b9ee8afmr145303b3a.55.1796448477573; 
- Fri, 04 Dec 2026 21:27:57 -0800 (PST)
-Received: from [127.0.1.1]
- (ec2-18-140-115-243.ap-southeast-1.compute.amazonaws.com. [18.140.115.243])
- by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8de127cae46sm2776811b3a.24.2026.12.04.21.27.51
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 21:27:57 -0800 (PST)
-From: WX Chen <wxchen0913@gmail.com>
-Date: Sat, 05 Dec 2026 13:27:43 +0800
-Subject: [PATCH] target/riscv: add RVTSO memory ordering for floating-point
- memory accesses
+ d=1e100.net; s=20260707; t=1796451798; x=1797056598;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=1I9Oa0X1U1l3q4dQR2n2NP9wGg52p9/m1GyhwSWm58c=;
+ b=ZaNZ2GBjVd8Wc++6k63SzRqS6Q8fWEqqsjc5AJU3rOSZ/xXxBNXqdj5QZaadz45Ibr
+ PM2jzRqnra7EdfehyUkF0zsk4WkWSStoQJBLx0kVt+QU4z2JPETRa1RVRGDqmaju3NHq
+ rN8bWH95U3u+wHzvAHYqJuksGdgKFm/bXtCvImDYPygFhwY4MnlQqpk/O2nr8izA9486
+ qCXpXxRzYe+zQ/z8TolxERRbcJDx8NPL5E9vS+M1pQzCRi8lTZBU0iHEylM/cO/jGyzC
+ W/Q/nbldViiBdelbtFqgyn7Fg4twlfCsd37Ea5GZq7pj54H5he/TxayJDk3i+i1XsdyZ
+ jFOA==
+X-Gm-Message-State: APuU4Z/N6ekuMKIYfkaZDkDiVTh5sEwf41mnvum5DJK1NDggCkFsH5KH
+ 2j4/aM7CsKkJ7lFSXqEHVBClQV6DniLI/KoY87XRTelquBlUoBjCFzgBeXYETG+I9LlC8vQaep7
+ fYcRfzxNHyJnstUhLYKTx0WGw7hlY3TE=
+X-Gm-Gg: AZFdTZclwAcwv43DvP+du5gPaREUSG/fTyNLtH7v/+QHIIVO9rBEti32w1q20CcVDhR
+ 0gqtsmNSAo3Dm4hGekFIKI6YmhmVme2VIA4ARtk+oFvUSLcx0Drvhsc3u8EjP2dniqWgzT0zpcL
+ b6zAGfIkPFZlkIiT/h2mggkpkUj/gjGgaTLcLaWg+LJs+AU31pnThal1YA6UYjZbgEsLH42rmsB
+ nbDGDtvJi0hIQnGEpaOTmmmTKnKBNIUI9gBNO0A/W3+T/4v7xWD/3/XPBhRJcgyyWTUlT0aa8Lb
+ VqBEe5NL9LAxFn0F9aKhtiyspg9ZWqLI1G8Hz2kiIazjT2ayRn5VxTnF5lssreDT4PJvz248bVB
+ z6vSQ2T65OyDq+VydoJsUAmJVqORlBFNjgIIjhG04d2Wwp/zXzrui/fpVt8WUeqygTzyrH1X/qs
+ SMcDyKMQ9wFw==
+X-Received: by 2002:a17:907:9611:b0:c2e:2252:6ddb with SMTP id
+ a640c23a62f3a-c52624e2ec0mr271752366b.10.1796451797710; Fri, 04 Dec 2026
+ 22:23:17 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261205-fix-rvtso-float-ldst-v1-1-732e67e99e9b@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAM6gE2sC/x3MywrDIBCF4VcJs+6Al6hjX6V0YXRshJAUDaEQ8
- u61XX5wzn9C41q4wX04ofJRWtnWDnkbIM5hfTGW1A1KKCuVMJjLB+uxtw3zsoUdl9R2TORJKxq
- tZw/9+q7cd//s49k9hcY41bDG+RcTxMm7qHXUJImzkcFFMkqPLihin60l4SYD1/UFyyYoLqEAA
- AA=
-X-Change-ID: 20261205-fix-rvtso-float-ldst-d898328469e9
-To: qemu-devel@nongnu.org
-Cc: Palmer Dabbelt <palmer@dabbelt.com>, 
- Alistair Francis <alistair.francis@wdc.com>, 
- Weiwei Li <liwei1518@gmail.com>, 
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>, 
- Liu Zhiwei <zhiwei_liu@linux.alibaba.com>, 
- Chao Liu <chao.liu@processmission.com>, qemu-riscv@nongnu.org, 
- WX Chen <wxchen0913@gmail.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796448471; l=3762;
- i=wxchen0913@gmail.com; s=20260725; h=from:subject:message-id;
- bh=D943vvpHlLWDgmxvoeyMTnSXcDwiy89+QeX9/8Wg9WA=;
- b=TsuEEsSwwJGrbZ9IzUA4whsW0bBfYhxTh26Bydrr5wa+iUmXD6N0qPTyZrhtiWjCqYGoidIMp
- WOHHmwyz33IDNF77VD+q1eDaHv3yH9kT+p/5zgwQm0TlCvcnNJs5DxD
-X-Developer-Key: i=wxchen0913@gmail.com; a=ed25519;
- pk=FX63IRxmtz1BCNzHxOOWDPTo8L/D0YUxlIKc1WKi7wo=
-Received-SPF: pass client-ip=2607:f8b0:4864:20::42e;
- envelope-from=wxchen0913@gmail.com; helo=mail-pf1-x42e.google.com
-X-Spam_score_int: -17
-X-Spam_score: -1.8
+References: <20261204-misc-resettable-allwinner-v1-0-1810f5380311@gmail.com>
+ <CAPan3WrDLm1YdkP5zMyHC1=k928t3S-hZwK8w64otR_hmj=Mtg@mail.gmail.com>
+In-Reply-To: <CAPan3WrDLm1YdkP5zMyHC1=k928t3S-hZwK8w64otR_hmj=Mtg@mail.gmail.com>
+From: Alejandro Lucero <aleszlucero@gmail.com>
+Date: Sat, 5 Dec 2026 00:23:05 -0600
+X-Gm-Features: Aa3M54r1MCYXDHDUXsv7Hlcna6aaGuFKpminfN6uoNCbB6pTnHG_k74mHYlfAbU
+Message-ID: <CAHDi9tp0JfbeQ64uiP_W26211ByW++oHDzOPC8vx9MbWJ_Y+NA@mail.gmail.com>
+Subject: Re: [PATCH 0/8] hw/misc: Convert Allwinner devices to Resettable
+ interface
+To: Niek Linnenbank <nieklinnenbank@gmail.com>
+Cc: qemu-devel@nongnu.org, Peter Maydell <peter.maydell@linaro.org>, 
+ Strahinja Jankovic <strahinja.p.jankovic@gmail.com>, qemu-arm@nongnu.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2a00:1450:4864:20::62d;
+ envelope-from=aleszlucero@gmail.com; helo=mail-ej1-x62d.google.com
+X-Spam_score_int: -10
+X-Spam_score: -1.1
 X-Spam_bar: -
-X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-1.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ FREEMAIL_REPLY=1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -118,116 +117,121 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The RISC-V Ztso extension provides default memory ordering of:
-    R -> R,  R -> W,  W -> W,  without W -> R,
-but trans_flw, trans_fsw, trans_fld, trans_fsd, trans_flh and trans_fsh
-currently lack the ordering listed above. This may not satisfy the guest
-requirements on hosts with weak memory ordering.
-This patch adds the above ordering in these functions.
+Hi Niek,
 
-Signed-off-by: WX Chen <wxchen0913@gmail.com>
----
- target/riscv/tcg/insn_trans/trans_rvd.c.inc   |  9 +++++++++
- target/riscv/tcg/insn_trans/trans_rvf.c.inc   | 10 ++++++++++
- target/riscv/tcg/insn_trans/trans_rvzfh.c.inc |  8 ++++++++
- 3 files changed, 27 insertions(+)
-
-diff --git a/target/riscv/tcg/insn_trans/trans_rvd.c.inc b/target/riscv/tcg/insn_trans/trans_rvd.c.inc
-index 1be2bee9465d9d0cdc5195bf0ca37d7c542d09ed..462169002d29e4f3614772f479c6500ec0b78748 100644
---- a/target/riscv/tcg/insn_trans/trans_rvd.c.inc
-+++ b/target/riscv/tcg/insn_trans/trans_rvd.c.inc
-@@ -69,6 +69,10 @@ static bool trans_fld(DisasContext *ctx, arg_fld *a)
-     addr = get_address(ctx, a->rs1, a->imm);
-     tcg_gen_qemu_ld_i64(cpu_fpr[a->rd], addr, ctx->mem_idx, memop);
- 
-+    if (ctx->ztso) {
-+        tcg_gen_mb(TCG_MO_LD_LD | TCG_MO_LD_ST | TCG_BAR_LDAQ);
-+    }
-+
-     mark_fs_dirty(ctx);
-     return true;
- }
-@@ -95,6 +99,11 @@ static bool trans_fsd(DisasContext *ctx, arg_fsd *a)
- 
-     decode_save_opc(ctx, 0);
-     addr = get_address(ctx, a->rs1, a->imm);
-+
-+    if (ctx->ztso) {
-+        tcg_gen_mb(TCG_MO_LD_ST | TCG_MO_ST_ST | TCG_BAR_STRL);
-+    }
-+
-     tcg_gen_qemu_st_i64(cpu_fpr[a->rs2], addr, ctx->mem_idx, memop);
-     return true;
- }
-diff --git a/target/riscv/tcg/insn_trans/trans_rvf.c.inc b/target/riscv/tcg/insn_trans/trans_rvf.c.inc
-index 636dec1664dea9a80d88d9c1c78f55339c517eb8..45563c624b4a14308687207947596f96233e7738 100644
---- a/target/riscv/tcg/insn_trans/trans_rvf.c.inc
-+++ b/target/riscv/tcg/insn_trans/trans_rvf.c.inc
-@@ -60,6 +60,11 @@ static bool trans_flw(DisasContext *ctx, arg_flw *a)
-     addr = get_address(ctx, a->rs1, a->imm);
-     dest = cpu_fpr[a->rd];
-     tcg_gen_qemu_ld_i64(dest, addr, ctx->mem_idx, memop);
-+
-+    if (ctx->ztso) {
-+        tcg_gen_mb(TCG_MO_LD_LD | TCG_MO_LD_ST | TCG_BAR_LDAQ);
-+    }
-+
-     gen_nanbox_s(dest, dest);
- 
-     mark_fs_dirty(ctx);
-@@ -84,6 +89,11 @@ static bool trans_fsw(DisasContext *ctx, arg_fsw *a)
- 
-     decode_save_opc(ctx, 0);
-     addr = get_address(ctx, a->rs1, a->imm);
-+
-+    if (ctx->ztso) {
-+        tcg_gen_mb(TCG_MO_LD_ST | TCG_MO_ST_ST | TCG_BAR_STRL);
-+    }
-+
-     tcg_gen_qemu_st_i64(cpu_fpr[a->rs2], addr, ctx->mem_idx, memop);
-     return true;
- }
-diff --git a/target/riscv/tcg/insn_trans/trans_rvzfh.c.inc b/target/riscv/tcg/insn_trans/trans_rvzfh.c.inc
-index 4af717ce54caefa1c0fe4e148d781f2990b74d85..88a94d74c970c898dab910c7edc4e21bdad09564 100644
---- a/target/riscv/tcg/insn_trans/trans_rvzfh.c.inc
-+++ b/target/riscv/tcg/insn_trans/trans_rvzfh.c.inc
-@@ -65,6 +65,10 @@ static bool trans_flh(DisasContext *ctx, arg_flh *a)
-     tcg_gen_qemu_ld_i64(dest, t0, ctx->mem_idx, memop);
-     gen_nanbox_h(dest, dest);
- 
-+    if (ctx->ztso) {
-+        tcg_gen_mb(TCG_MO_LD_LD | TCG_MO_LD_ST | TCG_BAR_LDAQ);
-+    }
-+
-     mark_fs_dirty(ctx);
-     return true;
- }
-@@ -89,6 +93,10 @@ static bool trans_fsh(DisasContext *ctx, arg_fsh *a)
-         t0 = temp;
-     }
- 
-+    if (ctx->ztso) {
-+        tcg_gen_mb(TCG_MO_LD_ST | TCG_MO_ST_ST | TCG_BAR_STRL);
-+    }
-+
-     tcg_gen_qemu_st_i64(cpu_fpr[a->rs2], t0, ctx->mem_idx, memop);
- 
-     return true;
-
----
-base-commit: 08ed97c33c3818ef51a7c852347a28e9f66807b5
-change-id: 20261205-fix-rvtso-float-ldst-d898328469e9
+Thank you very much for testing this and for the review!
 
 Best regards,
--- 
-WX Chen <wxchen0913@gmail.com>
+Alejandro
 
+El vie, 4 dic 2026 a la(s) 1:20=E2=80=AFp.m., Niek Linnenbank
+(nieklinnenbank@gmail.com) escribi=C3=B3:
+>
+> Hello Oscar,
+>
+> I don't know the details of the new three-phase Resettable interface, but=
+ I tried out your change on latest master
+> using an older OrangePi PC image and the system was able to boot with a w=
+orking network interface:
+>
+> ./build/qemu-system-arm -M orangepi-pc -sd ~/Downloads/qemu-images/Orange=
+pipc_2.0.8_debian_buster_server_linux5.4.65.img -global allwinner-rtc.base-=
+year=3D2000 -nographic
+> WARNING: Image format was not specified for '/home/fox/Downloads/qemu-ima=
+ges/Orangepipc_2.0.8_debian_buster_server_linux5.4.65.img' and probing gues=
+sed raw.
+>          Automatically detecting the format is dangerous for raw images, =
+write operations on block 0 will be restricted.
+>          Specify the 'raw' format explicitly to remove the restrictions.
+>
+> U-Boot SPL 2020.04-orangepi (Oct 26 2020 - 16:27:23 +0800)
+> DRAM: 1024 MiB
+> Failed to set core voltage! Can't set CPU frequency
+> Trying to boot from MMC1
+>
+>
+> U-Boot 2020.04-orangepi (Oct 26 2020 - 16:27:23 +0800) Allwinner Technolo=
+gy
+>
+> CPU:   Allwinner H3 (SUN8I 0000)
+> Model: Xunlong Orange Pi PC
+> ...
+> Orange Pi 2.0.8 Buster ttyS0
+>
+> orangepipc login: root
+> Password:
+>   ___  ____  _   ____   ____
+>  / _ \|  _ \(_) |  _ \ / ___|
+> | | | | |_) | | | |_) | |
+> | |_| |  __/| | |  __/| |___
+>  \___/|_|   |_| |_|    \____|
+>
+> Welcome to Orange Pi Orange Pi 2.0.8 Buster with Linux 5.4.65-sunxi
+>
+> System load:   5.79 4.91 3.34   Up time:       16 min
+> Memory usage:  6 % of 999MB   IP:            10.0.2.15
+> Usage of /:    6% of 20G
+>
+>
+> New to Orange Pi? Support: http://www.orangepi.org
+>
+> root@orangepipc:~#
+>
+> So looks good to me:
+>
+> Reviewed-by: Niek Linnenbank <nieklinnenbank@gmail.com>
+>
+> Regards
+> Niek
+>
+> On Fri, Dec 4, 2026 at 6:19=E2=80=AFAM Oscar Alejandro S=C3=A1nchez Lucer=
+o <aleszlucero@gmail.com> wrote:
+>>
+>> Convert Allwinner SoC peripheral devices in hw/misc/ from the deprecated
+>> device_class_set_legacy_reset() API to the three-phase Resettable
+>> interface by implementing the hold phase.
+>>
+>> Signed-off-by: Oscar Alejandro S=C3=A1nchez Lucero <aleszlucero@gmail.co=
+m>
+>> ---
+>> Oscar Alejandro S=C3=A1nchez Lucero (8):
+>>       hw/misc/allwinner-cpucfg: Convert to Resettable interface
+>>       hw/misc/allwinner-h3-ccu: Convert to Resettable interface
+>>       hw/misc/allwinner-h3-dramc: Convert to Resettable interface
+>>       hw/misc/allwinner-h3-sysctrl: Convert to Resettable interface
+>>       hw/misc/allwinner-r40-ccu: Convert to Resettable interface
+>>       hw/misc/allwinner-r40-dramc: Convert to Resettable interface
+>>       hw/misc/allwinner-sid: Convert to Resettable interface
+>>       hw/misc/allwinner-sramc: Convert to Resettable interface
+>>
+>>  hw/misc/allwinner-cpucfg.c     | 7 ++++---
+>>  hw/misc/allwinner-h3-ccu.c     | 7 ++++---
+>>  hw/misc/allwinner-h3-dramc.c   | 7 ++++---
+>>  hw/misc/allwinner-h3-sysctrl.c | 7 ++++---
+>>  hw/misc/allwinner-r40-ccu.c    | 7 ++++---
+>>  hw/misc/allwinner-r40-dramc.c  | 7 ++++---
+>>  hw/misc/allwinner-sid.c        | 7 ++++---
+>>  hw/misc/allwinner-sramc.c      | 7 ++++---
+>>  8 files changed, 32 insertions(+), 24 deletions(-)
+>> ---
+>> base-commit: f210851c088e477e9b79fa906b60c4f15a8bb011
+>> change-id: 20261204-misc-resettable-allwinner-0fbfec7a6e20
+>>
+>> Best regards,
+>> --
+>> Oscar Alejandro S=C3=A1nchez Lucero <aleszlucero@gmail.com>
+>>
+>
+>
+> --
+> Niek Linnenbank
+>
 
