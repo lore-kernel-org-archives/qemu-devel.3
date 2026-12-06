@@ -1,109 +1,95 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E16FB606A31F
-	for <qemu-devel@archiver.kernel.org>; Sun,  6 Dec 2026 15:35:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42616606A31F
+	for <qemu-devel@archiver.kernel.org>; Sun,  6 Dec 2026 15:45:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yo0iOKW+
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=korins.ky header.i=@korins.ky header.a=rsa-sha256 header.s=20240125rsa header.b=THp5ANqh;
+	dkim=fail reason="signature verification failed" header.d=korins.ky header.i=@korins.ky header.a=ed25519-sha256 header.s=20240125ed25519 header.b=k5zgJaFD
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xaEG1-0007De-Gk; Sun, 06 Dec 2026 10:34:33 -0500
+	id 1xaEQP-0000Em-D1; Sun, 06 Dec 2026 10:45:17 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <zhangckid@gmail.com>)
- id 1xaEFx-0007DF-CB
- for qemu-devel@nongnu.org; Sun, 06 Dec 2026 10:34:29 -0500
-Received: from mail-ej1-x630.google.com ([2a00:1450:4864:20::630])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <zhangckid@gmail.com>)
- id 1xaEFv-0002Tm-3N
- for qemu-devel@nongnu.org; Sun, 06 Dec 2026 10:34:28 -0500
-Received: by mail-ej1-x630.google.com with SMTP id
- a640c23a62f3a-c516a574bffso396382066b.3
- for <qemu-devel@nongnu.org>; Sun, 06 Dec 2026 07:34:24 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796571264; cv=none;
- d=google.com; s=arc-20260327;
- b=sSfuaIezrTY25nCaJPbiEDIwa7rnLWCEXlaN2CBzix604kOwY+6SY5oznqpiz+BCXy
- LwUR55hkjTCP8SfcvRiAJVgeKkHUAH6fWkF84rcPwSXX2Vbv6FC5VAjuBMn6LE6Gs2tH
- KoP9O9rFg95Uu1w0n4siBFi33AMuoHNKHwCZxLHoKZ+8KthZA6TnFV9HOc1GK3HWClWL
- /re3iM/Ek08ib7dcjHJ7MiaSPLJV2vBSaFWgL2JW6gHx3W6CiuWc6Ttdx8e5deVbLccG
- kwjZ88tv2RiWvMVUfjmlq3QauPgZS0GxKKGKjgtXwQeOJnmzAq4SabTTOttWIOk2QKzl
- fKdw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=9RuBRz3vUAuEKHt3mmiw03kaAp4EyRDQNVAZWJ3ezDw=;
- fh=1GXbhL/zkMl92NZUkjiIP0IH7EDQWd4fTwfWS7FCgzA=;
- b=ipCXgfoyF9tTrgqB2S5Y27ydrx64jsZcelMSCuVAquynERM9dW3RVnXA9OXikLYcyx
- K99qa3295dXYdbs77R6HVRc4ESLHcBfOxtKpNfZsfWNcys+43WcpBeTuCwh75bEelFh+
- 46vhrcALXbG5IQlBOkxTyaLHvI2MM1Hh2vj9C/zoUBTJMEU5O574z8Bz1S8nvwDSZUfZ
- V0T5BFwZb98taBY9jVRpMf247MJhYNUbbUthCrvxuOi/IoDxYGExrL0XxxFZ8M5cToWf
- IHJzpZyrzPrat5uEHw3veSwZMGsfjpm5atfw8wNJVeIr64k+3P2kYIsdAJRiRjByEfNx
- 2vMg==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796571264; x=1797176064; darn=nongnu.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=9RuBRz3vUAuEKHt3mmiw03kaAp4EyRDQNVAZWJ3ezDw=;
- b=Yo0iOKW+kT6xq8Di3lSirF3IkPuaZbgsiJ3b58UTHcoQ725EBUrhxSQZwVQR9xOB/s
- r/wvbp8sXOy6Y2a3qGDSwyYy3a07cPwMnhSHWcIWkXe/My2ZTp9CIQSusWUnqpnI606m
- 9+Io2U7I+ryfyfiBBf8vbTTX3bWHVCw7yUIR+RCngvKVQYiquvHqw/wuWGBdnZJSZq+P
- dzYW5Y2kKhm4jdjzc2AMZbNHpmGhNSVhu0vy/+fOKFsClFCoVbLsiT1rKcIP6Y7twvGS
- SK7bXxog1H+vqbwU2Rl8JkvQUMQmm5D/1a/MZ+4qA80dCpopm0Ly6805PAihj5IIl9bf
- wWMw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796571264; x=1797176064;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=9RuBRz3vUAuEKHt3mmiw03kaAp4EyRDQNVAZWJ3ezDw=;
- b=rbS9xZXTEWxzwzbx4dikwzeoCf5grhW4o2G8IAy1gmhIwZPfxhu3RuNSWdhSbIgaig
- 4jDyLQsj5v9TZ6/2Pt//2way6dcnQffXkCXTEyIUdWD+xiEV/kauDu3zlVWwwuv6LFIc
- OPxIEFGwYtsYPohu3vN+7EslZnKQhgR0RMA1huPvfLx7gBcSgL7yDjW2d9qDWiiUQJR+
- vvsvRv0os5u4X1zGpFqdlm7oeKdvUvUnw+EUj52T1yRr3Ertogx555RJjP3vrJ/Of8mW
- nQrMms7ppS5hSnS4wSGhiebcVSxNxNPnVC6upqd17Ed46c9wlUD74Okzm1om8JGgwXwS
- xMvA==
-X-Gm-Message-State: APuU4Z9IVez7/5YFo6vZlmIkVx8A8LGOwspplW1FCU7kTKqEAR3tCqv9
- Hu6bvirc4t+9dmaGGM4dLm5rA9Wr/4CjcwluNPJqC2LhZleBrWTXrqHKTNkigEZtMSnB99gEz6m
- Z0LZCNIlZ8HK/KMyLWJq7qWUtYalbTC8=
-X-Gm-Gg: AZFdTZfAJwhdg/im+Qqw7GVbDte0tyGd8Izg06II7svnhil8x5LDjgfjrIPlSi0n/pt
- lK4XR666Epn3uUxDuB84ta0GNLSbyPeYWY6tHLoi8I/M0lwIrVtE+BmUwrxjJ3Y7/44yyj4eWgn
- tk0ngDM9vVDkxCZPewmmbxXN4VdMx/zevPKk182f4noCZ8YbgS4g5HeG5LwS4p4ppSVQYIXgbU3
- D8R3tCvdOHDLDNRwl63Z7yugVZL6XQgztI7ODtxu2ouKJm2dAtIi0e2ndGMI6TzFEaPSXco9lAs
- aVJLknp9OkmLP8HmvkrB36kwrelBI1K3rYiXCetPtuKx6DOqoQLXb4w9cAkjSlOOr8OlG2Yv08X
- g9SwybLjpb5yLcvYFWzOy2C3GOdXafJAQQQ45useoJOYp71eA4VL2qkPxDGxdot38/8Jven7jWP
- UXZhH+g1KbOen6pOK7jIQ=
-X-Received: by 2002:a17:907:dac:b0:c55:4633:c206 with SMTP id
- a640c23a62f3a-c554633c362mr155598366b.31.1796571263441; Sun, 06 Dec 2026
- 07:34:23 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <kirill@korins.ky>) id 1xaEQN-0000EE-GQ
+ for qemu-devel@nongnu.org; Sun, 06 Dec 2026 10:45:15 -0500
+Received: from mx2.catap.net ([65.21.79.163])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <kirill@korins.ky>) id 1xaEQL-00066s-27
+ for qemu-devel@nongnu.org; Sun, 06 Dec 2026 10:45:15 -0500
+ARC-Seal: i=1; a=rsa-sha256; s=20240125rsa; cv=none; d=mx.catap.net; b=lxbATko
+ tbxmgeiNEz4XkbOmjCoS9WUY2VZsQ4zyu1ZTgmusjLdgExSrAsspCC55Re4aD0OqiVBRgi
+ WUx2R9Hc4AvVfhK9q1TSr/0fntzPvvCVK+HLisp/Zqt4dwA7Rs563TXif4vxNTW+XZ6wXJ
+ jxNYOcxes76bB/BWefCl+WvN+jW8mzlgs90bX6cst8H1kfKPaqCI2yhyf6pUn68hWfnDSb
+ cQrTnhALcfTm2MH1cAMmE1//msfs5GDPwSiKx9NKBcjZbv1WMys7iA9rKxRkbwWaxM3j3q
+ v9fXg8prZGao2gJ8JJsIwjrF/1SFlkCEmqM+Wnx859fAR/3UJ24wqQw==
+ARC-Message-Signature: i=1; a=rsa-sha256; s=20240125rsa; c=simple/simple; bh=C
+ BAzV5sItx/OMWQ35YaFvF7guML6S97dv5xRC+YTi7s=;
+ h=references:in-reply-to:
+ subject:cc:to:from:date:dkim-signature:dkim-signature; d=mx.catap.net;
+ b=Eb47fPTZkDRAwcRE6CAe3/p7ePEiiPvaRsJ4BChgKrVECD9gOFhi3vuVZaWp5hSSTkSh
+ 98knGwuaBdDEmK7ayNJ/RZY8jIVBEM+ffggPfY4+P6stXe7UqUm3VjYQoweBQA3jnEuidR
+ HqMtEz+kA1fIl77hnOGs0vp2WHYgDcNzUvNF7uBhF5NQpYMzBGHF+Ii6uxy5UIwwIR3bB6
+ DdetCc9jeW8r1ibFGk1eFfIQANeV+XF9FxWVM6ovkJ7qMmwCx3etC/XtWiqgiSrZw/z2Vc
+ mxRYnlSk5oG91NpVGPiyP195A95oYAb6Wu0+wTrzN5fDrEQK/QdcIxDAUeXpyAdg==
+ARC-Authentication-Results: i=1; mx.catap.net; dkim=pass
+ header.s=20240125rsa header.d=korins.ky header.a=rsa-sha256 
+ header.b=THp5ANqh; dkim=pass header.s=20240125ed25519 
+ header.d=korins.ky header.a=ed25519-sha256 header.b=k5zgJaFD;
+ arc=none; iprev=pass; spf=none
+ smtp.helo=postmaster@matebook.home.arpa; spf=softfail
+ smtp.mailfrom=kirill@korins.ky
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; s=20240125rsa; bh=CBAzV5sI
+ tx/OMWQ35YaFvF7guML6S97dv5xRC+YTi7s=; h=references:in-reply-to:
+ subject:cc:to:from:date; d=korins.ky;
+ b=THp5ANqherCZj7SB2O2DnnZUfhb3uU
+ o2PULhh30CBTDAi+zRl4v/yHpVlUYJQBGuSwbPXQO+MSr/qXvwShOyzKl+G4HFOVZOduM+
+ dJDZbWe1dZw4eD0vDr5LKBLzNFD/6cOdmE3hmZv8zpFsNEKQvQ2S3boRFwTrXyrbXKkzht
+ 419iS91xbqhQEKYrmY3v0YLhLVKCEs/shfOC+bqJcAdsrFKr65zcv2vyYxP7JtlVVDimb6
+ A6qwMdrrmA+pJYJR84vkbj+oi+unusSY4yA7/g3sZ4dM12NLFuUR/dcrX9eaD2hPWD3KoD
+ 2G/QEwipTp6i7DHKdo42230OpeIN/19Q==
+DKIM-Signature: v=1; a=ed25519-sha256; c=simple/simple; s=20240125ed25519;
+ bh=CBAzV5sItx/OMWQ35YaFvF7guML6S97dv5xRC+YTi7s=; h=references:
+ in-reply-to:subject:cc:to:from:date; d=korins.ky; b=k5zgJaFD06aYEI5fy8
+ TaNZ/+X0RuKDuCZmHaInuZE2pwkYJm7DQgMbqFtChZi93ZMLYCTB/cW1WGavQjPXQWCQ==
+Received: by mx2.catap.net (OpenSMTPD) id 696fc851;
+ Sun, 6 Dec 2026 16:45:08 +0100 (CET)
+Received: by matebook.home.arpa (OpenSMTPD) id d62cb1c2;
+ Sun, 6 Dec 2026 16:45:06 +0100 (CET)
+Date: Sun, 06 Dec 2026 16:45:06 +0100
+Message-ID: <875wx6v2f1.wl-kirill@korins.ky>
+From: Kirill A. Korinsky <kirill@korins.ky>
+To: Philippe =?UTF-8?B?TWF0aGlldS1EYXVkw6k=?= <philmd@oss.qualcomm.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>,	Philippe =?UTF-8?B?TWF0aGlldS1E?=
+ =?UTF-8?B?YXVkw6k=?= <philmd@mailo.com>,	"Michael S. Tsirkin"
+ <mst@redhat.com>,	Aurelien Jarno <aurelien@aurel32.net>,	Jiaxun Yang
+ <jiaxun.yang@flygoat.com>,	Aleksandar Rikalo <arikalo@gmail.com>,
+ qemu-devel@nongnu.org,	Richard Henderson <richard.henderson@linaro.org>,
+ Peter Maydell <peter.maydell@linaro.org>
+Subject: Re: [PATCH v8 00/26] hw/mips: add Octeon III EBB7304 support
+In-Reply-To: <da3e7b28-1ac8-4263-ac36-6e97d760082a@oss.qualcomm.com>
+References: <20261113214926.98536-1-kirill@korins.ky>
+ <da3e7b28-1ac8-4263-ac36-6e97d760082a@oss.qualcomm.com>
+User-Agent: Wanderlust
+Mail-Followup-To: philmd@oss.qualcomm.com, pbonzini@redhat.com,
+ philmd@mailo.com, mst@redhat.com, aurelien@aurel32.net,
+ jiaxun.yang@flygoat.com, arikalo@gmail.com,
+ qemu-devel@nongnu.org, richard.henderson@linaro.org,
+ peter.maydell@linaro.org,
+ Kirill A. Korinsky <kirill@korins.ky>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261204-colo-compare-class-props-v1-1-e4c44a07c318@gmail.com>
-In-Reply-To: <20261204-colo-compare-class-props-v1-1-e4c44a07c318@gmail.com>
-From: Zhang Chen <zhangckid@gmail.com>
-Date: Sun, 6 Dec 2026 23:34:18 +0800
-X-Gm-Features: Aa3M54oACaVMw-Xg2_OWBVUp7PmViq4AUYO4Ft6b0oqG-6wNOd7QI6so7ZTRsdQ
-Message-ID: <CAK3tnvJf1ykBiKNzE1zaR4fJkOk_JdZRCxnQGgnWT1L_rWrFNw@mail.gmail.com>
-Subject: Re: [PATCH] net/colo-compare: Convert object properties to class
- properties
-To: =?UTF-8?Q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Cc: qemu-devel@nongnu.org, Li Zhijian <lizhijian@fujitsu.com>, 
- Jason Wang <jasowangio@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2a00:1450:4864:20::630;
- envelope-from=zhangckid@gmail.com; helo=mail-ej1-x630.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=65.21.79.163; envelope-from=kirill@korins.ky;
+ helo=mx2.catap.net
+X-Spam_score_int: -43
+X-Spam_score: -4.4
+X-Spam_bar: ----
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -116,141 +102,101 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Oscar,
+Dear Philippe,
 
-The conversion looks good to me. One small cleanup: you can drop
-colo_compare_init() and its .instance_init entry. QOM zeroes each
-instance before initialization, so vnet_hdr already defaults to false.
+thanks for review and sory for a very long reply.
 
-I also checked this with the initializer removed. An object created
-without vnet_hdr_support forwarded ordinary frames correctly while a
-second object with the option enabled forwarded frames with a vnet
-header.
+It was longer that I thought.
 
-Thanks
-Chen
-
-On Fri, Dec 4, 2026 at 7:00=E2=80=AFPM Oscar Alejandro S=C3=A1nchez Lucero
-<aleszlucero@gmail.com> wrote:
->
-> Convert net/colo-compare.c from deprecated instance-level
-> object_property_add*() calls to class-level
-> object_class_property_add*() in colo_compare_class_init().
->
-> Signed-off-by: Oscar Alejandro S=C3=A1nchez Lucero <aleszlucero@gmail.com=
->
+On Mon, 16 Nov 2026 10:10:58 +0100,
+Philippe Mathieu-Daudé <philmd@oss.qualcomm.com> wrote:
+> 
+> Hi Kirill,
+> 
+> On 13/11/26 22:45, Kirill A. Korinsky wrote:
+> > Greetings,
+> > 
+> > This is rebased to 29760efaf96bbe5928f8111881eddbf5ac06439e
+> > (v11.2.0-rc0) and addressed a few remarks from Philippe Mathieu-Daudé,
+> > and additional fix of two typos.
+> 
+> Thanks, I was reviewing v7 last week and you respan faster than I
+> can process. So far my first comments were:
+> 
+> -- >8 --
+> diff --git a/target/mips/tcg/tcg-internal.h b/target/mips/tcg/tcg-internal.h
+> index 5e4341003ae4..c86e0d6ecbea 100644
+> --- a/target/mips/tcg/tcg-internal.h
+> +++ b/target/mips/tcg/tcg-internal.h
+> @@ -47,3 +47,3 @@ void mmu_init(CPUMIPSState *env, const mips_def_t *def);
+> 
+> -uint32_t compute_pagemask(CPUMIPSState *env, uint32_t val);
+> +uint32_t compute_pagemask(const CPUMIPSState *env, uint32_t val);
+> 
+> diff --git a/target/mips/system/physaddr.c b/target/mips/system/physaddr.c
+> index e9e233d3b366..ecf9109a4576 100644
+> --- a/target/mips/system/physaddr.c
+> +++ b/target/mips/system/physaddr.c
+> @@ -144,3 +144,3 @@ int get_physical_address(const CPUMIPSState *env,
+> hwaddr *physical,
+>          address <= 0xffffffffffffbfffULL) {
+> -        MIPSCPU *cpu = env_archcpu(env);
+> +        const MIPSCPU *cpu = env_archcpu(env);
+> 
 > ---
->  net/colo-compare.c | 62 ++++++++++++++++++++++++++++++------------------=
-------
->  1 file changed, 34 insertions(+), 28 deletions(-)
+> 
+> And rdhwr_cvmcount() breaks all non-Octeon CPU models.
+> 
+> Please list the change between versions in your cover letter.
 >
-> diff --git a/net/colo-compare.c b/net/colo-compare.c
-> index 9b04b28484..0987e356c6 100644
-> --- a/net/colo-compare.c
-> +++ b/net/colo-compare.c
-> @@ -1354,41 +1354,47 @@ static void colo_compare_class_init(ObjectClass *=
-oc, const void *data)
->      UserCreatableClass *ucc =3D USER_CREATABLE_CLASS(oc);
+
+This one locally fixed, and I'll sent the update with "changelog" after we
+clearify this.
+
+> 
+> I ended adding the CN71xx instead which is the one I could test,
+> why start with the CN73xx, do you really need this one?
 >
->      ucc->complete =3D colo_compare_complete;
-> +
-> +    object_class_property_add_str(oc, "primary_in",
-> +                                  compare_get_pri_indev, compare_set_pri=
-_indev);
-> +    object_class_property_add_str(oc, "secondary_in",
-> +                                  compare_get_sec_indev, compare_set_sec=
-_indev);
-> +    object_class_property_add_str(oc, "outdev",
-> +                                  compare_get_outdev, compare_set_outdev=
-);
-> +    object_class_property_add_link(oc, "iothread", TYPE_IOTHREAD,
-> +                                   offsetof(CompareState, iothread),
-> +                                   object_property_allow_set_link,
-> +                                   OBJ_PROP_LINK_STRONG);
-> +    /* This parameter just for Xen COLO */
-> +    object_class_property_add_str(oc, "notify_dev",
-> +                                  compare_get_notify_dev,
-> +                                  compare_set_notify_dev);
-> +
-> +    object_class_property_add(oc, "compare_timeout", "uint64",
-> +                              &uint64_type_info,
-> +                              compare_get_timeout,
-> +                              compare_set_timeout, NULL, NULL);
-> +
-> +    object_class_property_add(oc, "expired_scan_cycle", "uint32",
-> +                              &uint32_type_info,
-> +                              compare_get_expired_scan_cycle,
-> +                              compare_set_expired_scan_cycle, NULL, NULL=
-);
-> +
-> +    object_class_property_add(oc, "max_queue_size", "uint32",
-> +                              &uint32_type_info,
-> +                              get_max_queue_size,
-> +                              set_max_queue_size, NULL, NULL);
-> +
-> +    object_class_property_add_bool(oc, "vnet_hdr_support",
-> +                                   compare_get_vnet_hdr,
-> +                                   compare_set_vnet_hdr);
->  }
->
->  static void colo_compare_init(Object *obj)
->  {
->      CompareState *s =3D COLO_COMPARE(obj);
->
-> -    object_property_add_str(obj, "primary_in",
-> -                            compare_get_pri_indev, compare_set_pri_indev=
-);
-> -    object_property_add_str(obj, "secondary_in",
-> -                            compare_get_sec_indev, compare_set_sec_indev=
-);
-> -    object_property_add_str(obj, "outdev",
-> -                            compare_get_outdev, compare_set_outdev);
-> -    object_property_add_link(obj, "iothread", TYPE_IOTHREAD,
-> -                            (Object **)&s->iothread,
-> -                            object_property_allow_set_link,
-> -                            OBJ_PROP_LINK_STRONG);
-> -    /* This parameter just for Xen COLO */
-> -    object_property_add_str(obj, "notify_dev",
-> -                            compare_get_notify_dev, compare_set_notify_d=
-ev);
-> -
-> -    object_property_add(obj, "compare_timeout", "uint64", &uint64_type_i=
-nfo,
-> -                        compare_get_timeout,
-> -                        compare_set_timeout, NULL, NULL);
-> -
-> -    object_property_add(obj, "expired_scan_cycle", "uint32", &uint32_typ=
-e_info,
-> -                        compare_get_expired_scan_cycle,
-> -                        compare_set_expired_scan_cycle, NULL, NULL);
-> -
-> -    object_property_add(obj, "max_queue_size", "uint32", &uint32_type_in=
-fo,
-> -                        get_max_queue_size,
-> -                        set_max_queue_size, NULL, NULL);
-> -
->      s->vnet_hdr =3D false;
-> -    object_property_add_bool(obj, "vnet_hdr_support", compare_get_vnet_h=
-dr,
-> -                             compare_set_vnet_hdr);
->  }
->
->  void colo_compare_cleanup(void)
->
-> ---
-> base-commit: f210851c088e477e9b79fa906b60c4f15a8bb011
-> change-id: 20261204-colo-compare-class-props-3bfa37d9c32d
->
-> Best regards,
-> --
-> Oscar Alejandro S=C3=A1nchez Lucero <aleszlucero@gmail.com>
->
+
+I've used CN73xx and not CN71xx to which device I do have access because I
+don't see any version of uboot which has one. Official uboot from
+https://github.com/u-boot/u-boot have board only for cavium,ebb7304, inside
+tests I've used uboot that uboot:
+https://kirill.korins.ky/pub/qemu-mips64-openbsd/u-boot.bin
+
+I've tried, at begining, modeling a device which I do have access, but it
+ends that u-boot simple doesn't work.
+
+I don't recall exactly reason, but I tried your patch and u-boot doesn't
+boot with attached PCI e1000 NIC with error liek that:
+
+__cvmx_pcie_rc_initialize_gen2: Invalid reference clock for qlm 1 No ethernet found.
+
+and after that I do dump which ends as:
+
+Cause : 5000802c (ExcCode 0b)
+PrId  : 000d9602
+### ERROR ### Please RESET the board ###
+
+Because getting u-boot from real device is not that easy, I decided to model
+CN73xx, and at some point I had remote access to a device which allows to
+get bits.
+
+So, I have moved with that I can do to boot it with available u-boot.
+
+I can include your CPU as well into series, or we need to find some uboot
+somewhere which can be used, better with e1000 nic because modeling octeon
+NIC is separate and large work.
+
+Not sure that to do.
+
+-- 
+wbr, Kirill
 
