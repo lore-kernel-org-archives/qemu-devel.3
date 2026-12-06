@@ -1,62 +1,131 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99BB5606A31F
-	for <qemu-devel@archiver.kernel.org>; Sun,  6 Dec 2026 17:09:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF013606A31F
+	for <qemu-devel@archiver.kernel.org>; Sun,  6 Dec 2026 17:59:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fzx08ZUL
+	dkim=pass (2048-bit key, unprotected) header.d=bzwrd.co.uk header.i=@bzwrd.co.uk header.a=rsa-sha256 header.s=selector1 header.b=PiqqbwJ/
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xaFis-00022j-E6; Sun, 06 Dec 2026 12:08:26 -0500
+	id 1xaGVW-0001FK-6w; Sun, 06 Dec 2026 12:58:42 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <cassel@kernel.org>)
- id 1xaFib-0001u2-Uc; Sun, 06 Dec 2026 12:08:11 -0500
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+ (Exim 4.90_1) (envelope-from <neil@bzwrd.co.uk>)
+ id 1xaGNR-0006rl-NI; Sun, 06 Dec 2026 12:50:21 -0500
+Received: from mail-norwayeastazon11023093.outbound.protection.outlook.com
+ ([40.107.159.93] helo=OSPPR02CU001.outbound.protection.outlook.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <cassel@kernel.org>)
- id 1xaFiY-0001DF-It; Sun, 06 Dec 2026 12:08:09 -0500
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 58B16422B7;
- Sun,  6 Dec 2026 17:08:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63DE71F00A07;
- Sun,  6 Dec 2026 17:08:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796576885;
- bh=uAzQruejcq6YvnWDjbHWvMrDolXAc1TrBV7K/IhQick=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=Fzx08ZULKs6iZDdiM7pLP9ZHn0HCsT6GUwbopKpuKwN6VyGrPvhrsDIHc2AsiOgEh
- HqG/wYOxqcLntrSXmDt4ONl3ILLIMoPzZf9FeAjiGS3IriVgFZAr+yivFykcCf8cyV
- FaTEDlDQ44cwJdpwzzs6ylIdGcHWH9S9gJogjEKwyRZduffOukl+mnsTME3fpvCu59
- DIgPxcB1YggO1Fyi9D+vSUt/wr3oQByJsEGs36WxRTzZhw5fxY1rMUUojowIfbtKto
- igcd7IdvMeAgwlkSze3wCxzDHzYJCpjLjoSwitd/QEGeDbC26UBKBR0GFgayuRcH0m
- y37e70Q8jQDCw==
-From: Niklas Cassel <cassel@kernel.org>
-To: John Snow <jsnow@redhat.com>, "Denis V. Lunev" <den@openvz.org>,
- Fabiano Rosas <farosas@suse.de>, Laurent Vivier <lvivier@redhat.com>,
- Paolo Bonzini <pbonzini@redhat.com>
-Cc: Damien Le Moal <dlemoal@kernel.org>, Niklas Cassel <cassel@kernel.org>,
- qemu-block@nongnu.org, qemu-devel@nongnu.org
-Subject: [PATCH v2 08/13] hw/ide: add Sense Data Reporting feature set support
-Date: Sun,  6 Dec 2026 18:07:34 +0100
-Message-ID: <20261206170741.2686220-9-cassel@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261206170741.2686220-1-cassel@kernel.org>
-References: <20261206170741.2686220-1-cassel@kernel.org>
+ (Exim 4.90_1) (envelope-from <neil@bzwrd.co.uk>)
+ id 1xaGNQ-0000bW-0f; Sun, 06 Dec 2026 12:50:21 -0500
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=KOqBybtNkZBdUnPQnTaqaujj3PjH4CZ8bkQGbuE1kst/qXnQJg9O+Nhi+V+N3HPkkXj3qCw/imuqWgQipTovKH8OPAB/f2/Cq0tMXyAaz3BucpQUGsMcTBYCc2KndKFbCkVMb4eSHFc+Xc3+NFgEvC/KitatnEFlg9KdOB2JRg/j2uLikXXbdAwnQ5LILaTPG575+HOi8O5CfroO8vbfOXFMDuy8k7F18bp//CMz9lmWH9HSzXVpOYN2inQsR9h8/AibejRzWz8LwgH63g3LB0YbYONCMoy+SXnrBLSJ8L4JOKtYRMJGktyVQld4hc5wnSCi0uRvBAMNtqjNksX1VA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=/xaSiAsDjS4uw9cWMjtZsfc46HRfkaeGJcb9UWhTX7E=;
+ b=EUhfT2GaQ4AMffeiyZSvNwlq08YWkKqx0WB2/egxuBm6WyCYNP+h0wGMcP719g3sTSIp6AX6M9awPMl+5JYgvppTjdZvamf8r373WFFhfHWpJyqvfTHDCbq6DRZE5QQF50lXHthtNoxa5A7qp3BvE418I+Iax2cB6IyRySfIjGYg4A0Nan0u7BkpQDonkN7PkRjZosgI5aTMiN85zWJLfKKL/GrEdZiQHuM8JlgSYC9/oZelA5nRekIPU3hyfqapuPjmwFSHfQf9kWlrWxnOhRT4ZRXnTtcvQ8adKKReBIxLh36YB/5WLxrgzNdGwL3sAZGfIEpmyuq8yjDgwWSB4Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=bzwrd.co.uk; dmarc=pass action=none header.from=bzwrd.co.uk;
+ dkim=pass header.d=bzwrd.co.uk; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bzwrd.co.uk;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=/xaSiAsDjS4uw9cWMjtZsfc46HRfkaeGJcb9UWhTX7E=;
+ b=PiqqbwJ/Boitq9W53cj8/SuD8v3Ld1tTDhtsm8hQ6tgA+Fq2Fid8iyWcT1VkM2GT3v0I34zbwH6k92gtJKKSTPPGHftsCAeU+mXP10bof23A7+QNo92zEE37Tvg8RmhPinVFqPVJ5bA3OJHhGc8lfbObJE2zQgvwH+v2KI+9SB9fnxuPvyGx4nb/vUQCpY38bA6b6W4V9T+JK8SgieJ0m8B7lUbqfCODH07lKCuecslcga9H1nvaxYAOyy4OPCmZ6NJmUTlG0/4rGJtD9AJvCIMStmugMNNRlv2UrpFXFz3MNw63cClRlRR0w6izumbd0gvYwt4xjUdQro+abUFyaQ==
+Received: from DU4PR01MB12630.eurprd01.prod.exchangelabs.com
+ (2603:10a6:10:63b::14) by BESPR01MB297242.eurprd01.prod.exchangelabs.com with
+ HTTP via P2P; Sun, 6 Dec 2026 17:45:12 +0000
+Received: from DU4PR01MB12630.eurprd01.prod.exchangelabs.com
+ ([fe80::2885:dab3:a47d:3beb]) by
+ DU4PR01MB12630.eurprd01.prod.exchangelabs.com ([fe80::2885:dab3:a47d:3beb%7])
+ with mapi id 15.21.0688.013; Sun, 6 Dec 2026 17:45:12 +0000
+From: Neil Johnson <neil@bzwrd.co.uk>
+To: "qemu-devel@nongnu.org" <qemu-devel@nongnu.org>
+CC: "qemu-stable@nongnu.org" <qemu-stable@nongnu.org>
+Subject: [PATCH] hw/usb/hcd-xhci: Schedule isochronous TDs in the nearest
+ MFINDEX wrap
+Thread-Topic: [PATCH] hw/usb/hcd-xhci: Schedule isochronous TDs in the nearest
+ MFINDEX wrap
+Thread-Index: AQHdhamLLcgiMKXYqUWmdbo/JhmrHw==
+Date: Sun, 6 Dec 2026 17:45:12 +0000
+Message-ID: <DU4PR01MB12630A83E78C042EDE8F67E869F482@DU4PR01MB12630.eurprd01.prod.exchangelabs.com>
+Accept-Language: en-GB, en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-ai-generated: mcp-office365
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=bzwrd.co.uk;
+x-ms-traffictypediagnostic: DU4PR01MB12630:EE_|BESPR01MB297242:EE_
+x-ms-publictraffictype: Email
+client-request-id: 434b8008-8eb4-46e1-96e3-45a321439b1b
+request-id: 6f58065f-a54b-46f5-8f2a-08df53c0ada3
+x-ms-office365-filtering-correlation-id: 6f58065f-a54b-46f5-8f2a-08df53c0ada3
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|19092799006|376014|786006|366016|41320700013|23010399003|1800799024|38070700021|18002099003|261028144727099003|10067099003|56012099006|261026140227099003|261102123227099003|261021121427099003|261021123027099003|261026121527099003|261022075727099003|261022105027099003;
+x-microsoft-antispam-message-info: 0AUTfq8p3o+KkuYFmwFNsCZEstcukkvJrjeXo3zso9DB+MpxuGi4f/0JGIO/d3PbgGQHTx89OPHkFlwv9DQ8j2tbva3C8CxeOZRe0kvR3FgQYWzrzA6sqJSqdmTlhSbgSfpDwJpo8TmbW8jQXv9tKYOQbG9zyXJm58EcOTMYqWQ911hQhA9J4anc7ed3UHGSSwJV5ZIYHPnPA44qqeJOotUNY0UnGxgSh/sv9FlGKZvMYGH0WPILTyeXXZKxI9H8huxfg8hJXYKCDSAwVGpaXmfShxCGsxILLWQ15hke03TCxG1m8S3AmscGuOTRpC83poZcs1cfJ/4nfWxVDnRdx3ovJ2jNG6jJqYMB8RE0kZJXLmR/UcOyIjIVL2V1mV6oOasQVPcJIUJv6qol1Q2Vt22pTJu8pCeSg1dxV74VeMYeGmIEmMJGH7Kxm5mlw4ALC9CiVcd/agAn/eGvVrXW5HcgBAkmls6qf76Q6pwNxwKrJLMCh1KKCkoWJtVvK/edCp19KoV/4PPicy2e0+rNFjJnhr4pfVwiTgev1cmb+ecW5yLRwWT0SfPGWBZHo4zvRZnSUnnIcKAwpPEnYr0m0FazEJUqxMhJrjseHvGRvcc3d3Y6WUMUPhNnFZas79BeNAiUkGdUDAmk09vr0EwroadBA3TKe45iCQclhEbnxAvqAeo3ozdWnQjUvJX7RANktS8aB1058dFKQTcbvoeSTdGXnq3DkBq6T+meGKhpwiI=
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
+ SFS:(13230040)(19092799006)(376014)(786006)(366016)(41320700013)(23010399003)(1800799024)(38070700021)(18002099003)(261028144727099003)(10067099003)(56012099006)(261026140227099003)(261102123227099003)(261021121427099003)(261021123027099003)(261026121527099003)(261022075727099003)(261022105027099003);
+ DIR:OUT; SFP:1102; 
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?8YvBMzbBYEWwlsRoRsKDKZrv5hr/1vJ1+48ISWm3qgcb+wrNjU4fpMKbNdR4?=
+ =?us-ascii?Q?RXNOHxOnupu7XKT8QXGrnqIDEAi/RrOZr98qrQY/9YTvKNH2fORiCcA32dNi?=
+ =?us-ascii?Q?1B9sjQaBjp4gwlq386HSPeW/UwAsOtf53CpNoqylmtcoHEFLxH4xj/bECchd?=
+ =?us-ascii?Q?byjiz5bfzOk7N/uxv0LdJ75HIbhFDggUXMzRHMlsV8uZOEKIX9YIJiSyZLIg?=
+ =?us-ascii?Q?5hkxpeCqWHArdxtCnggIfFclR8tCKR4nNnEL7/299q3DO5Rl1JkdZvYRb52l?=
+ =?us-ascii?Q?XkntzURRamgsdFy/0mcJCF6vGT2OQbHGmicIWXkMX4X/hWhXNnAsKrCFgA37?=
+ =?us-ascii?Q?waV94oos6dtJWGkOuyQNOZ7wXDzSqiBDCRAK+Fw7oPyldS1YVwXp/VaTmo8N?=
+ =?us-ascii?Q?g00gKtgx8siFVm1jUzmp3PvK4KbvgU7SoTThNzpDYej92yTWiBjPOKq/ZimF?=
+ =?us-ascii?Q?4U0RNjaw4+nBYBks28iFbVS9gLY7wI11h8AAalwvbpmw8PvknYAuV4+md1mP?=
+ =?us-ascii?Q?c++7vQNY1SdtTnY6A1VU+u/JzNp4sZyt6YrnqoyMg2eU2eSfGde1klowdfdX?=
+ =?us-ascii?Q?zM1Eul7qKQYvrAm1ORVkG+kNC6MswKFctmhFEdFfbPnjdWJi7KxieWYKYDv/?=
+ =?us-ascii?Q?aYHKaEJzY6/hT5M5ItaHSPacRCXRIEhUwm0yAfxYuwwxMHB4OG4J1GNm+Qzu?=
+ =?us-ascii?Q?OM4yjwtyDujrycy1oNG8x9KMfpv5yv/jUhh1Y3y7fOtmTp9FAjzL075LE/L3?=
+ =?us-ascii?Q?rp71/9bYBK4NNDxhgQurTB5Q8mHaAU7HyWnZh/wg5i0vE/cEFBCm6RvzJSXN?=
+ =?us-ascii?Q?MyhfJXhbsFxQwfw7ei6xQB9S+9VJTEym+YzkEzCwH0qs8bK0m7vaw9Ym/lDA?=
+ =?us-ascii?Q?zUFjUVTGNqAYrSP/D99RtSuqKLH0FKVHacu8XttEUx+NsrmaKxmQCL2ByRIP?=
+ =?us-ascii?Q?QsW6P6OpchQOVIo/vZTuBu62C9uk9SMN5JYuqR039849VET/8BlzyQKYPnLi?=
+ =?us-ascii?Q?oFH21ZboDjUExgcLYW2+MXYMOUlYYWoer8IlLVCRUV1BY/c5uiqtyiSxhu7J?=
+ =?us-ascii?Q?kI6jiYYR/Elzp+bD30lMTGq2jvOjdmA18xVEFjJf4ZKDA11bM3Iciz37Yanj?=
+ =?us-ascii?Q?S2XwjuLfCP6nrRqpg3GEjQ5et0Sn8p12Y3S0YvXOMrYtAAd8Lokf4vvc9X+I?=
+ =?us-ascii?Q?woYe7q8Z8H2Jx9tfX52+V4Nkrm6TuvARlp43f/3l8xi3aMRtcAqtkA30WNZf?=
+ =?us-ascii?Q?ZOOQDREW/g4V1Pk0E13K/aogfthukWrnNJNnGn/qo26ExOVX7GTNWMDQ40un?=
+ =?us-ascii?Q?HIEpfjNAOzQpGcRFpfaTp3JX6D2MPGY2WmOPxyLF4r6MS7NAxszZV31ZDNbd?=
+ =?us-ascii?Q?g3VDLn+QWY7FvTAvleSBNYy2B6p5UC8G5JwGsw2pdWi0MK1Q4Q0Kb3OYwn2i?=
+ =?us-ascii?Q?kWsgsidwNTrzTvO4JCPLokfnf/1jeBD9nasFZWYAr1eiXz+TgEgpoj181nSI?=
+ =?us-ascii?Q?HIvlGDfImfgNXu32UBN6pt4wPaxgGcL9JVxM8AHWOTqW3+ns6ZzNMTfsmj4p?=
+ =?us-ascii?Q?QEPa9bpG+IEOn5UlQSK+Lec6HPH1x6ru/YQrLBPZaf8xeRx65+Y3XU6Cc0CN?=
+ =?us-ascii?Q?e2GxWjJYTTeeMztAVceUb3tLPx7v7Kn55mjhbCVaMGKFEbhZ/oUJFeTJc0zq?=
+ =?us-ascii?Q?fLKds0BDvBYRhJwPGSVoHDKEefNXMsXZwgNPn43NnuUIVfO0?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2600:3c0a:e001:78e:0:1991:8:25;
- envelope-from=cassel@kernel.org; helo=sea.source.kernel.org
-X-Spam_score_int: -51
-X-Spam_score: -5.2
-X-Spam_bar: -----
-X-Spam_report: (-5.2 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.838,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
+X-OriginatorOrg: bzwrd.co.uk
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DU4PR01MB12630.eurprd01.prod.exchangelabs.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6f58065f-a54b-46f5-8f2a-08df53c0ada3
+X-MS-Exchange-CrossTenant-originalarrivaltime: 06 Dec 2026 17:45:12.1268 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: e0ba7aa0-5212-41f3-9fc7-e518ae46bb0d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: ztpYzwQVR49sgaJ+t4gZEqFst+ht+oVxI+/+Y4vgDVWt9GQuJp5WtcQPFGqXq804NLZQPdRJOpEAklImX2Elow==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BESPR01MB297242
+Received-SPF: pass client-ip=40.107.159.93; envelope-from=neil@bzwrd.co.uk;
+ helo=OSPPR02CU001.outbound.protection.outlook.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=-0.01, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Sun, 06 Dec 2026 12:58:39 -0500
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -67,500 +136,77 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Implement the Sense Data Reporting feature set (ACS-6 4.25).
-
-When it is enabled, a failed command sets SENSE DATA AVAILABLE, and
-REQUEST SENSE DATA EXT (0Bh) returns the sense key, ASC and ASCQ.
-The sense data is discarded on a reset, when another command is
-accepted, and on completion of REQUEST SENSE DATA EXT.
-
-An unsupported command reports INVALID COMMAND OPERATION CODE (ACS-6
-6.8.18), and an invalid input field reports INVALID FIELD IN CDB (6.8.19),
-both with ILLEGAL REQUEST. Other errors make no sense data available.
-
-As with NCQ and GPL, only a disk behind AHCI offers the feature set.
-This feature will be used to populate the NCQ Command Error log and to
-implement NCQ Autosense. Add a qtest that checks the sense data of an
-aborted SET FEATURES.
-
-Signed-off-by: Niklas Cassel <cassel@kernel.org>
----
- hw/ide/ahci.c             |   3 +
- hw/ide/core.c             | 146 +++++++++++++++++++++++++++++++++++---
- hw/ide/ide-internal.h     |   3 +-
- include/hw/ide/ide-dev.h  |   4 ++
- tests/qtest/ahci-test.c   |  70 ++++++++++++++++++
- tests/qtest/libqos/ahci.c |  10 +++
- tests/qtest/libqos/ahci.h |   5 +-
- 7 files changed, 231 insertions(+), 10 deletions(-)
-
-diff --git a/hw/ide/ahci.c b/hw/ide/ahci.c
-index 21938703da..d74d185607 100644
---- a/hw/ide/ahci.c
-+++ b/hw/ide/ahci.c
-@@ -1225,6 +1225,9 @@ static void process_ncq_command(AHCIState *s, int port, const uint8_t *cmd_fis,
-                    ((uint64_t)ncq_fis->lba2 << 16) |
-                    ((uint64_t)ncq_fis->lba1 << 8) |
-                    (uint64_t)ncq_fis->lba0;
-+
-+    /* Accepting an NCQ command makes the sense data unavailable (ACS-6 4.25) */
-+    ad->port.ifs[0].sense_data_avail = false;
-     ncq_tfs->tag = tag;
- 
-     /* Sanity-check the NCQ packet */
-diff --git a/hw/ide/core.c b/hw/ide/core.c
-index 9e708ddb0e..10783b3183 100644
---- a/hw/ide/core.c
-+++ b/hw/ide/core.c
-@@ -37,6 +37,8 @@
- #include "system/dma.h"
- #include "hw/block/block.h"
- #include "system/block-backend.h"
-+#include "scsi/constants.h"
-+#include "scsi/utils.h"
- #include "qapi/error.h"
- #include "qemu/cutils.h"
- #include "system/replay.h"
-@@ -257,12 +259,13 @@ static void ide_identify(IDEState *s)
-     }
-     if (s->ncq_queues) {
-         /*
--         * 14=set to 1,
-+         * 14=set to 1, 6=Sense Data Reporting supported,
-          * 3=READ LOG DMA EXT/WRITE LOG DMA EXT (GPL DMA) supported
-          */
--        put_le16(p + 119, (1 << 14) | (1 << 3));
--        /* 14=set to 1, 3=GPL DMA enabled */
--        put_le16(p + 120, (1 << 14) | (1 << 3));
-+        put_le16(p + 119, (1 << 14) | (1 << 6) | (1 << 3));
-+        /* 14=set to 1, 6=Sense Data Reporting enabled, 3=GPL DMA enabled */
-+        put_le16(p + 120, (1 << 14) | (1 << 3) |
-+                 (s->sense_data_enabled ? (1 << 6) : 0));
-     }
-     if (dev && dev->conf.discard_granularity) {
-         put_le16(p + 169, 1); /* TRIM support */
-@@ -568,11 +571,41 @@ BlockAIOCB *ide_issue_trim(
-     return &iocb->common;
- }
- 
--void ide_abort_command(IDEState *s)
-+/*
-+ * Record sense data for the Sense Data Reporting feature set (ACS-6 4.25).
-+ * When the feature is enabled the SENSE DATA AVAILABLE bit is reported in the
-+ * STATUS field so the host can retrieve the sense with REQUEST SENSE DATA EXT.
-+ * When it is disabled this is a no-op, so the ATAPI sense_key/asc are left
-+ * untouched for packet devices.
-+ */
-+static void ide_set_sense(IDEState *s, SCSISense sense)
-+{
-+    /*
-+     * NO SENSE means that there is no sense data to report (ACS-6 6.8.31):
-+     * none is made available, and the host relies on the ERROR field.
-+     */
-+    if (!s->sense_data_enabled || sense.key == NO_SENSE) {
-+        return;
-+    }
-+    s->sense_key = sense.key;
-+    s->asc = sense.asc;
-+    s->ascq = sense.ascq;
-+    s->sense_data_avail = true;
-+    s->status |= SENSE_DATA_STAT;
-+}
-+
-+/* Abort the command, and record @sense for Sense Data Reporting */
-+static void ide_abort_command_with_sense(IDEState *s, SCSISense sense)
- {
-     s->status = READY_STAT | ERR_STAT;
-     s->error = ABRT_ERR;
-     ide_transfer_stop(s);
-+    ide_set_sense(s, sense);
-+}
-+
-+void ide_abort_command(IDEState *s)
-+{
-+    ide_abort_command_with_sense(s, SENSE_CODE(NO_SENSE));
- }
- 
- static void ide_set_retry(IDEState *s)
-@@ -1445,6 +1478,14 @@ static void ide_reset(IDEState *s, IDEResetKind kind)
-     s->select = (ATA_DEV_ALWAYS_ON);
-     s->status = READY_STAT | SEEK_STAT;
- 
-+    /*
-+     * Sense data does not survive a reset (ACS-6 4.25), but the enabled
-+     * state of the Sense Data Reporting feature set does: a power-on reset
-+     * should disable it (ACS-6 9.11.5.2.46), but IDE_RESET_HARDWARE also
-+     * covers COMRESET, which must not change it.
-+     */
-+    s->sense_data_avail = false;
-+
-     s->lba48 = 0;
- 
-     /* ATAPI specific */
-@@ -1725,6 +1766,7 @@ static const IDEIdentifyBit ide_sata_capabilities[] = {
- /* The Current Settings QWord of page 04h, terminated by a zero word */
- static const IDEIdentifyBit ide_current_settings[] = {
-     { 85, 5, 13 },      /* VOLATILE WRITE CACHE ENABLED */
-+    { 120, 6, 10 },     /* SENSE DATA ENABLED */
-     { 85, 0, 6 },       /* SMART ENABLED */
-     { 0 }
- };
-@@ -1945,7 +1987,7 @@ static bool cmd_read_log(IDEState *s, uint8_t cmd)
-     size = ide_read_log(s, s->sector, s->lcyl | ((uint16_t)s->hob_lcyl << 8),
-                         s->nsector);
-     if (size < 0) {
--        ide_abort_command(s);
-+        ide_abort_command_with_sense(s, SENSE_CODE(INVALID_FIELD));
-         return true;
-     }
- 
-@@ -2033,6 +2075,38 @@ static bool cmd_specify(IDEState *s, uint8_t cmd)
-     return true;
- }
- 
-+/*
-+ * REQUEST SENSE DATA EXT (0Bh), Sense Data Reporting feature set (ACS-6 7.35)
-+ */
-+static bool cmd_request_sense_data_ext(IDEState *s, uint8_t cmd)
-+{
-+    /*
-+     * Return the most recent sense data in the LBA field (ACS-6 table 371):
-+     * LBA 7:0 = ASCQ, LBA 15:8 = ASC, LBA 19:16 = SENSE KEY. The COUNT and
-+     * upper LBA fields (progress indication / vendor specific) are zeroed.
-+     */
-+    s->nsector = 0;
-+    s->hob_nsector = 0;
-+    s->hob_sector = 0;
-+    s->hob_lcyl = 0;
-+    s->hob_hcyl = 0;
-+
-+    if (s->sense_data_avail) {
-+        s->sector = s->ascq;
-+        s->lcyl = s->asc;
-+        s->hcyl = s->sense_key & 0x0f;
-+        s->status |= SENSE_DATA_STAT;
-+        /* The sense data is consumed by reading it (ACS-6 4.25). */
-+        s->sense_data_avail = false;
-+    } else {
-+        s->sector = 0;
-+        s->lcyl = 0;
-+        s->hcyl = 0;
-+    }
-+
-+    return true;
-+}
-+
- static bool cmd_set_features(IDEState *s, uint8_t cmd)
- {
-     uint16_t *identify_data;
-@@ -2062,6 +2136,20 @@ static bool cmd_set_features(IDEState *s, uint8_t cmd)
-         put_le16(identify_data + 85, ide_identify_word85(s));
-         ide_flush_cache(s);
-         return false;
-+    case 0xc3: /* enable/disable the Sense Data Reporting feature set */
-+        if (!s->ncq_queues) {
-+            goto abort_cmd;
-+        }
-+        s->sense_data_enabled = s->nsector & 0x01;
-+        identify_data = (uint16_t *)s->identify_data;
-+        if (s->sense_data_enabled) {
-+            put_le16(identify_data + 120,
-+                     le16_to_cpu(identify_data[120]) | (1 << 6));
-+        } else {
-+            put_le16(identify_data + 120,
-+                     le16_to_cpu(identify_data[120]) & ~(1 << 6));
-+        }
-+        return true;
-     case 0xcc: /* reverting to power-on defaults enable */
-         s->reset_reverts = true;
-         return true;
-@@ -2114,7 +2202,7 @@ static bool cmd_set_features(IDEState *s, uint8_t cmd)
-     }
- 
- abort_cmd:
--    ide_abort_command(s);
-+    ide_abort_command_with_sense(s, SENSE_CODE(INVALID_FIELD));
-     return true;
- }
- 
-@@ -2456,6 +2544,8 @@ static const struct {
-     [CFA_REQ_EXT_ERROR_CODE]      = { cmd_cfa_req_ext_error_code, CFA_OK },
-     [WIN_DSM]                     = { cmd_data_set_management, HD_CFA_OK },
-     [WIN_DEVICE_RESET]            = { cmd_device_reset, CD_OK },
-+    [WIN_REQUEST_SENSE_DATA_EXT]  = { cmd_request_sense_data_ext,
-+                                      HD_OK | AHCI_ONLY },
-     [WIN_RECAL]                   = { cmd_nop, HD_CFA_OK | SET_DSC},
-     [WIN_READ]                    = { cmd_read_pio, ALL_OK },
-     [WIN_READ_ONCE]               = { cmd_read_pio, HD_CFA_OK },
-@@ -2520,6 +2610,15 @@ static bool ide_cmd_permitted(IDEState *s, uint32_t cmd)
-         && (s->ncq_queues || !(ide_cmd_table[cmd].flags & AHCI_ONLY));
- }
- 
-+/*
-+ * Whether the sense data stays available once this command is accepted
-+ * (ACS-6 4.25): REQUEST SENSE DATA EXT returns it.
-+ */
-+static bool ide_cmd_keeps_sense_data(IDEState *s, uint8_t cmd)
-+{
-+    return cmd == WIN_REQUEST_SENSE_DATA_EXT;
-+}
-+
- void ide_bus_exec_cmd(IDEBus *bus, uint32_t val)
- {
-     IDEState *s;
-@@ -2542,7 +2641,7 @@ void ide_bus_exec_cmd(IDEBus *bus, uint32_t val)
-     }
- 
-     if (!ide_cmd_permitted(s, val)) {
--        ide_abort_command(s);
-+        ide_abort_command_with_sense(s, SENSE_CODE(INVALID_OPCODE));
-         ide_bus_set_irq(s->bus);
-         return;
-     }
-@@ -2551,6 +2650,15 @@ void ide_bus_exec_cmd(IDEBus *bus, uint32_t val)
-     s->error = 0;
-     s->io_buffer_offset = 0;
- 
-+    /*
-+     * Accepting a command makes the sense data unavailable, unless the command
-+     * reads it (ACS-6 4.25); a failing command records fresh sense of its own
-+     * below.
-+     */
-+    if (!ide_cmd_keeps_sense_data(s, val)) {
-+        s->sense_data_avail = false;
-+    }
-+
-     complete = ide_cmd_table[val].handler(s, val);
-     if (complete) {
-         s->status &= ~BUSY_STAT;
-@@ -3381,6 +3489,27 @@ static const VMStateDescription vmstate_ide_tray_state = {
-     }
- };
- 
-+static bool ide_sense_data_needed(void *opaque)
-+{
-+    IDEState *s = opaque;
-+
-+    return s->sense_data_enabled || s->sense_data_avail;
-+}
-+
-+/* sense_key and asc travel with the main structure (ATAPI shares them) */
-+static const VMStateDescription vmstate_ide_sense_data = {
-+    .name = "ide_drive/sense_data",
-+    .version_id = 1,
-+    .minimum_version_id = 1,
-+    .needed = ide_sense_data_needed,
-+    .fields = (const VMStateField[]) {
-+        VMSTATE_BOOL(sense_data_enabled, IDEState),
-+        VMSTATE_BOOL(sense_data_avail, IDEState),
-+        VMSTATE_UINT8(ascq, IDEState),
-+        VMSTATE_END_OF_LIST()
-+    }
-+};
-+
- static const VMStateDescription vmstate_ide_drive_pio_state = {
-     .name = "ide_drive/pio_state",
-     .version_id = 1,
-@@ -3436,6 +3565,7 @@ const VMStateDescription vmstate_ide_drive = {
-         &vmstate_ide_drive_reset_reverts,
-         &vmstate_ide_tray_state,
-         &vmstate_ide_atapi_gesn_state,
-+        &vmstate_ide_sense_data,
-         NULL
-     }
- };
-diff --git a/hw/ide/ide-internal.h b/hw/ide/ide-internal.h
-index 382e2a4915..0fb4776356 100644
---- a/hw/ide/ide-internal.h
-+++ b/hw/ide/ide-internal.h
-@@ -26,6 +26,7 @@
- /* Bits of HD_STATUS */
- #define ERR_STAT                0x01
- #define INDEX_STAT              0x02
-+#define SENSE_DATA_STAT         0x02    /* SENSE DATA AVAILABLE (ACS-6 6.2.9) */
- #define ECC_STAT                0x04    /* Corrected error */
- #define DRQ_STAT                0x08
- #define SEEK_STAT               0x10
-@@ -65,7 +66,7 @@
- /* reserved                             0x07 */
- #define WIN_DEVICE_RESET                0x08
- /* reserved                             0x09..0x0a */
--/* REQUEST SENSE DATA EXT               0x0B */
-+#define WIN_REQUEST_SENSE_DATA_EXT      0x0B /* 48-Bit */
- /* reserved                             0x0C..0x0F */
- #define WIN_RECAL                       0x10 /* obsolete since ATA4 */
- /* obsolete since ATA3, retired in ATA4 0x11..0x1F */
-diff --git a/include/hw/ide/ide-dev.h b/include/hw/ide/ide-dev.h
-index 067679489f..a26f20c429 100644
---- a/include/hw/ide/ide-dev.h
-+++ b/include/hw/ide/ide-dev.h
-@@ -96,6 +96,10 @@ struct IDEState {
-     struct unreported_events events;
-     uint8_t sense_key;
-     uint8_t asc;
-+    /* Sense Data Reporting feature set (ATA HD) */
-+    uint8_t ascq;
-+    bool sense_data_enabled;
-+    bool sense_data_avail;
-     bool tray_open;
-     bool tray_locked;
-     uint8_t cdrom_changed;
-diff --git a/tests/qtest/ahci-test.c b/tests/qtest/ahci-test.c
-index 8887effb35..e6049adef8 100644
---- a/tests/qtest/ahci-test.c
-+++ b/tests/qtest/ahci-test.c
-@@ -1174,6 +1174,63 @@ static void test_read_log_pio(void)
-     ahci_shutdown(ahci);
- }
- 
-+/* Restart command list processing after a task file error (AHCI 6.2.2) */
-+static void ahci_port_restart(AHCIQState *ahci, unsigned px)
-+{
-+    ahci_px_clr(ahci, px, AHCI_PX_CMD, AHCI_PX_CMD_ST);
-+    ahci_port_clear(ahci, px);
-+    ahci_px_set(ahci, px, AHCI_PX_CMD, AHCI_PX_CMD_ST);
-+}
-+
-+/* Issue a non-data command; return the D2H Register FIS it completes with */
-+static RegD2HFIS ahci_nodata_cmd(AHCIQState *ahci, unsigned px, uint8_t op,
-+                                 uint16_t feature, uint16_t count, uint8_t err)
-+{
-+    AHCICommand *cmd = ahci_command_create(op);
-+    RegD2HFIS d2h;
-+
-+    ahci_command_set_feature(cmd, feature);
-+    ahci_command_set_count(cmd, count);
-+    if (err) {
-+        ahci_command_expect_error(cmd, err);
-+    }
-+    ahci_command_commit(ahci, cmd, px);
-+    ahci_command_issue(ahci, cmd);
-+    ahci_command_verify(ahci, cmd);
-+    ahci_command_free(cmd);
-+    qtest_memread(ahci->parent->qts, ahci->port[px].fb + 0x40, &d2h,
-+                  sizeof(d2h));
-+    return d2h;
-+}
-+
-+/*
-+ * Boot with the Sense Data Reporting feature set enabled, and make sense data
-+ * available: SET FEATURES with an unsupported subcommand is aborted, which
-+ * records ILLEGAL REQUEST / INVALID FIELD IN CDB.
-+ */
-+static AHCIQState *ahci_boot_with_sense_data(unsigned *px)
-+{
-+    AHCIQState *ahci;
-+
-+    ahci = ahci_boot_and_enable("-drive if=none,id=drive0,file=%s,format=%s "
-+                                "-M q35 -device ide-hd,drive=drive0",
-+                                tmp_path, imgfmt);
-+    *px = ahci_port_select(ahci);
-+    ahci_port_clear(ahci, *px);
-+    ahci_nodata_cmd(ahci, *px, CMD_SET_FEATURES, 0xc3, 1, 0);
-+    ahci_nodata_cmd(ahci, *px, CMD_SET_FEATURES, 0x47, 0, ATA_ERR_ABRT);
-+    ahci_port_restart(ahci, *px);
-+    return ahci;
-+}
-+
-+/* REQUEST SENSE DATA EXT: the sense key, ASC and ASCQ as KKAAQQh */
-+static uint32_t ahci_sense(AHCIQState *ahci, unsigned px)
-+{
-+    RegD2HFIS fis = ahci_nodata_cmd(ahci, px, CMD_REQ_SENSE_DATA, 0, 0, 0);
-+
-+    return (fis.lba_lo[2] & 0x0f) << 16 | fis.lba_lo[1] << 8 | fis.lba_lo[0];
-+}
-+
- /**
-  * Fragmented DMA test: Perform a standard 4K DMA read/write
-  * test, but make sure the physical regions are fragmented to
-@@ -2651,6 +2708,17 @@ static void create_ahci_io_test(enum IOMode type, enum AddrMode addr,
- 
- /******************************************************************************/
- 
-+static void test_sense_data_set_features(void)
-+{
-+    unsigned px;
-+    AHCIQState *ahci = ahci_boot_with_sense_data(&px);
-+
-+    ahci_nodata_cmd(ahci, px, CMD_SET_FEATURES, 0x47, 0, ATA_ERR_ABRT);
-+    g_assert_cmphex(ahci_sense(ahci, px), ==, 0x052400);
-+    g_assert_cmphex(ahci_sense(ahci, px), ==, 0);
-+    ahci_shutdown(ahci);
-+}
-+
- int main(int argc, char **argv)
- {
-     const char *arch, *base;
-@@ -2742,6 +2810,8 @@ int main(int argc, char **argv)
-     qtest_add_func("/ahci/identify",   test_identify);
-     qtest_add_func("/ahci/io/dma/read_log", test_read_log_dma);
-     qtest_add_func("/ahci/io/pio/read_log", test_read_log_pio);
-+    qtest_add_func("/ahci/io/sense_data/set_features",
-+                   test_sense_data_set_features);
- 
-     for (i = MODE_BEGIN; i < NUM_MODES; i++) {
-         for (j = ADDR_MODE_BEGIN; j < NUM_ADDR_MODES; j++) {
-diff --git a/tests/qtest/libqos/ahci.c b/tests/qtest/libqos/ahci.c
-index d50ff4767b..a4790c2f0c 100644
---- a/tests/qtest/libqos/ahci.c
-+++ b/tests/qtest/libqos/ahci.c
-@@ -71,6 +71,8 @@ AHCICommandProp ahci_command_properties[] = {
-                                  .lba48 = true, .read = true },
-     { .cmd = CMD_READ_LOG_DMA_EXT, .data = true, .dma = true,
-                                  .lba48 = true, .read = true },
-+    { .cmd = CMD_SET_FEATURES,   .data = false },
-+    { .cmd = CMD_REQ_SENSE_DATA, .lba48 = true },
-     { .cmd = READ_FPDMA_QUEUED,  .data = true,  .dma = true,
-                                  .lba48 = true, .read = true, .ncq = true },
-     { .cmd = WRITE_FPDMA_QUEUED, .data = true,  .dma = true,
-@@ -1219,6 +1221,14 @@ void ahci_command_set_ncq_subcmd(AHCICommand *cmd, uint8_t subcmd)
-     nfis->prio = (nfis->prio & ~0x1f) | (subcmd & 0x1f);
- }
- 
-+/* Set the 16-bit FEATURE field of a (non-NCQ) command. */
-+void ahci_command_set_feature(AHCICommand *cmd, uint16_t feature)
-+{
-+    g_assert(!cmd->props->ncq);
-+    cmd->fis.feature_low = feature & 0xff;
-+    cmd->fis.feature_high = (feature >> 8) & 0xff;
-+}
-+
- void ahci_command_expect_error(AHCICommand *cmd, uint8_t err)
- {
-     cmd->interrupts |= AHCI_PX_IS_TFES;
-diff --git a/tests/qtest/libqos/ahci.h b/tests/qtest/libqos/ahci.h
-index 9b40eabe35..a23ea8b2f0 100644
---- a/tests/qtest/libqos/ahci.h
-+++ b/tests/qtest/libqos/ahci.h
-@@ -282,6 +282,8 @@ enum {
-     CMD_IDENTIFY       = 0xEC,
-     CMD_READ_LOG_EXT     = 0x2F,
-     CMD_READ_LOG_DMA_EXT = 0x47,
-+    CMD_SET_FEATURES     = 0xEF,
-+    CMD_REQ_SENSE_DATA   = 0x0B,
-     CMD_PACKET         = 0xA0,
-     CMD_PACKET_ID      = 0xA1,
-     /* NCQ */
-@@ -654,9 +656,10 @@ void ahci_command_set_sizes(AHCICommand *cmd, uint64_t xbytes,
-                             unsigned prd_size);
- void ahci_command_set_count(AHCICommand *cmd, uint16_t count);
- void ahci_command_set_ncq_subcmd(AHCICommand *cmd, uint8_t subcmd);
--void ahci_command_expect_error(AHCICommand *cmd, uint8_t err);
- void ahci_command_set_acmd(AHCICommand *cmd, void *acmd);
- void ahci_command_enable_atapi_dma(AHCICommand *cmd);
-+void ahci_command_set_feature(AHCICommand *cmd, uint16_t feature);
-+void ahci_command_expect_error(AHCICommand *cmd, uint8_t err);
- void ahci_command_adjust(AHCICommand *cmd, uint64_t lba_sect, uint64_t gbuffer,
-                          uint64_t xbytes, unsigned prd_size);
- 
--- 
-2.56.1
-
+From: Neil Johnson <jonno@madcat.co.uk>=0A=
+=0A=
+An isochronous TD's Frame ID gives the microframe index it is for modulo=0A=
+0x4000 (2048 frames). xhci_calc_iso_kick() puts that index in the current=
+=0A=
+wrap of MFINDEX, or in the next one when that would make it more than=0A=
+0x100 microframes late. A TD for one of the last frames before MFINDEX=0A=
+wraps that the guest is late with is therefore scheduled a whole wrap in=0A=
+the future, and the endpoint stops for 2047 ms.=0A=
+=0A=
+Windows' USB Audio 2.0 driver schedules its TDs by Frame ID and is often=0A=
+a little late. With a USB DAC redirected to a Windows 11 guest through=0A=
+usb-redir on qemu-xhci, playback stopped for 2047 ms every 4-70 seconds:=0A=
+the stall happens whenever a late TD falls just after a wrap.=0A=
+=0A=
+Take the index nearest the current one instead, in the past or the=0A=
+future. Late TDs still run straight away as they did before, and a TD=0A=
+can't be scheduled more than half a wrap ahead (the specification only=0A=
+allows 895 frames). With this change, the same device has played=0A=
+without stopping.=0A=
+=0A=
+Signed-off-by: Neil Johnson <jonno@madcat.co.uk>=0A=
+---=0A=
+ hw/usb/hcd-xhci.c | 22 +++++++++++++++++-----=0A=
+ 1 file changed, 17 insertions(+), 5 deletions(-)=0A=
+=0A=
+diff --git a/hw/usb/hcd-xhci.c b/hw/usb/hcd-xhci.c=0A=
+index aac7f67..1d09317 100644=0A=
+--- a/hw/usb/hcd-xhci.c=0A=
++++ b/hw/usb/hcd-xhci.c=0A=
+@@ -1792,11 +1792,23 @@ static void xhci_calc_iso_kick(XHCIState *xhci, XHC=
+ITransfer *xfer,=0A=
+             xfer->mfindex_kick =3D asap;=0A=
+         }=0A=
+     } else {=0A=
+-        xfer->mfindex_kick =3D ((xfer->trbs[0].control >> TRB_TR_FRAMEID_S=
+HIFT)=0A=
+-                              & TRB_TR_FRAMEID_MASK) << 3;=0A=
+-        xfer->mfindex_kick |=3D mfindex & ~0x3fff;=0A=
+-        if (xfer->mfindex_kick + 0x100 < mfindex) {=0A=
+-            xfer->mfindex_kick +=3D 0x4000;=0A=
++        /*=0A=
++         * The Frame ID only gives the microframe index modulo 0x4000, so=
+=0A=
++         * take the index nearest the current one. A TD that the guest is=
+=0A=
++         * late with just after MFINDEX wraps then runs straight away,=0A=
++         * rather than a whole wrap later.=0A=
++         */=0A=
++        uint64_t frame =3D ((xfer->trbs[0].control >> TRB_TR_FRAMEID_SHIFT=
+)=0A=
++                          & TRB_TR_FRAMEID_MASK) << 3;=0A=
++        int64_t delta =3D (int64_t)((frame - mfindex) & 0x3fff);=0A=
++=0A=
++        if (delta >=3D 0x2000) {=0A=
++            delta -=3D 0x4000;=0A=
++        }=0A=
++        if (delta < 0 && (uint64_t)-delta > mfindex) {=0A=
++            xfer->mfindex_kick =3D 0;=0A=
++        } else {=0A=
++            xfer->mfindex_kick =3D mfindex + delta;=0A=
+         }=0A=
+     }=0A=
+ }=0A=
+-- =0A=
+2.54.0=0A=
 
