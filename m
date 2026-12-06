@@ -1,86 +1,97 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E28ED606A32F
-	for <qemu-devel@archiver.kernel.org>; Sun,  6 Dec 2026 11:06:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5982D606A31F
+	for <qemu-devel@archiver.kernel.org>; Sun,  6 Dec 2026 11:16:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=kgejYdWe
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=MzPYjmHu
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xaA3v-0002cA-Nc; Sun, 06 Dec 2026 06:05:47 -0500
+	id 1xaADu-0003ds-7q; Sun, 06 Dec 2026 06:16:06 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xaA3t-0002bs-SW
- for qemu-devel@nongnu.org; Sun, 06 Dec 2026 06:05:45 -0500
-Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333])
+ id 1xaADt-0003dZ-0e
+ for qemu-devel@nongnu.org; Sun, 06 Dec 2026 06:16:05 -0500
+Received: from mail-wr1-x433.google.com ([2a00:1450:4864:20::433])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xaA3r-0001MQ-2R
- for qemu-devel@nongnu.org; Sun, 06 Dec 2026 06:05:44 -0500
-Received: by mail-wm1-x333.google.com with SMTP id
- 5b1f17b1804b1-4bb6886d30aso22699785e9.3
- for <qemu-devel@nongnu.org>; Sun, 06 Dec 2026 03:05:39 -0800 (PST)
+ id 1xaADr-0001rO-5B
+ for qemu-devel@nongnu.org; Sun, 06 Dec 2026 06:16:04 -0500
+Received: by mail-wr1-x433.google.com with SMTP id
+ ffacd0b85a97d-4a42b34e930so2075589f8f.2
+ for <qemu-devel@nongnu.org>; Sun, 06 Dec 2026 03:16:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796555138; x=1797159938; darn=nongnu.org;
+ d=linaro.org; s=google; t=1796555761; x=1797160561; darn=nongnu.org;
  h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=0nmbVboKTUF4a3yamQ86MxKQALD8j+Fa0KQ9EAxDBp0=;
- b=kgejYdWeyfmPi/7H0Y/itjbJAU9LRZ7Aw1TcsnvFMmfSgc8L2AnXSt4i9fJZNdv4Ir
- tvE7+tDGlPlxDPYsRjE6Bi5+IGV/2MwoD8P5DDIi2sZzXkgsFj7jQe1Afbd14jkuTncV
- sZ22I6kD3NOMirkkAwudrkICKAC6WaP6Xhu9mdhr3oDnNTgV7EFvlfi4fOgL31TX/T/h
- xkzS9EK15sW+y5sEA0KUv5Wx7uKG6LZZ1lHoEjx8SPWzHFIhuiMSb8GLvRf5TDfCR/p3
- K5C7kQSEfrmda5aAF7Tgw3i0FXTlvD7y4wiijFnBjLng5QTI5/sYFjEMhJIJZcjPRAef
- QB0g==
+ :user-agent:references:in-reply-to:subject:cc:to:from:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=P1d50TkXwvPl//0bvZN4KChzrKSYmUI1uZ+7dpwzb6E=;
+ b=MzPYjmHudcA+mK9/g6dkF1y0wQL+tbwQ8aDV8zumk+RL/x8r0yxpzcS9WFeRW77ZKg
+ ajdUwD6oC3HdsmfDWyuZX/YON3+AA+Eo1VxQ21eGKzM5TyTu0bi7V0mDgXDZCiVb/PYu
+ jsk+zTj3Lfxx+YhHLcM0u90BdQbxC2fXsK2qQjP7j1DpP0Zm6fhy+dkXlRnLca5d09wO
+ vk/bEjOMLhOs+PkRulEYSe/qtD3GkSGXtJ+p5KTngwESiaQgykPICoD7dPjgo2UrjfYf
+ WyQFKkmm2IgDx75X8p47O3pCMEaVdLK5ZEC/s1uN4wcAKj8cCEmYY44QgT5vX/Oawmin
+ wqIg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796555138; x=1797159938;
+ d=1e100.net; s=20260707; t=1796555761; x=1797160561;
  h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=0nmbVboKTUF4a3yamQ86MxKQALD8j+Fa0KQ9EAxDBp0=;
- b=2pYAYIflLwmz14lng6jFM4vVuFW2IAMdnj+TamfJFQlKy91MT4/0CxTzcNisSBRgwU
- 717Gs8w3eV+yKIyvRKl5VasFFN7rS7GL24GRq2Hd5R6YurjwH1Z4UnHyYxL6b5H16iXR
- nhxAeg8ps2JNfBTbDGphlM7zlgPrvqsn2nHcfGR62CCnz2SvzptUTYq4F14u3WinVq5R
- eO/gd0WVkgK91PFCx9iuBBEWMHQt4a/kIljnaRH2Aa+PFVtg33DZQQ85GmStUzu7ny2E
- 1/+L5UDU7x3S0i23VFRuD5FTNZF0kde7MmzClJ/RzxVO01s2amBUSnyzz1xy7ptgJr16
- TvKg==
-X-Gm-Message-State: APuU4Z9gmM2SCFq+/rsFvIOG6mQp2EC7JgLNSlgMFkPPUW1lEcqTDNZH
- CC+4+4JWi6KdE/ZBZoOH/wd6+UfkNZi8VbW107iJiLI4F24rPZ8ETeO6DjRPM218yus=
-X-Gm-Gg: AZFdTZc2H779avnYb1V3eegQJUJxCC8W0lv97ha+itu4CvSB1Ok9URc0ZQbF4SEx/X7
- PG0DY2biKKj8Orm+WjaDc/h3QgiC1q5Uexu3XBFXHJoLighCMVSKxKj2+5sAQy6AHdVc4cbsR/R
- GNwU1Do9U6GKCZs5ryuThK6rYyZaaE9l/Sc3uo9amzgp1D2YAJCar9+FC5LpBxBd6u4rOHc8k5N
- MAecgCXBsfdl6K4qfWBfTg5U4GWwnRwzLJyvATiwxyz5Cf3WTDZihCEcYacsIdEQOKc55yu5bNB
- OGbmvfCYCUU7lTWqhM5LZeTZVw0XR1BXW8tHQ7I6yjZRBqMvEqKVQrm7Ads+61UuEm+p4m/QDG9
- oPfjswiy3EdDbvK/YbgB8FQ32FNPfp8zFozZ20UFDZ1/sNfePCpoU9Ba0hLocZUaEdEorjyFc0E
- 5AxcBX9wPqZdTKaqqGWHJLYEuGvIcpy5ci53RcoHQZt1q3rZCKgrjcgLk+BTmRhGGPt1IzmTn9X
- 2N08N+BwrqNHvFtQNR49lFDBxX2rJF6yB9vDu5w4r+JOWujoUdaLptGClHhovCFwj+haOeuQ64L
- T37BFsoaoe81kFG14rLxWYa1sQ6+kCDxnzjf+jw1tzUDiAAcKw==
-X-Received: by 2002:a05:600c:8b34:b0:4bb:8143:e182 with SMTP id
- 5b1f17b1804b1-4bbeb8512c9mr142825215e9.5.1796555138481; 
- Sun, 06 Dec 2026 03:05:38 -0800 (PST)
+ :user-agent:references:in-reply-to:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=P1d50TkXwvPl//0bvZN4KChzrKSYmUI1uZ+7dpwzb6E=;
+ b=BHwZSSqNYGBAbegApD9H+Z61BSkcWVkXpMgn6gtMUD6QGi/v8Wic6GIj93v95J6dS/
+ AbDrIWJ66W0Cg/DkiTeUCSA/eLFX7upEXqodCklygGKVA5xhwSuRvIScJ7pF5vMWNTwv
+ fqRlXQg/xiHFqqQvaaQPFsB5S4MQPrCetal/z8hT9NaU89HxAuYF/l5fccTkHvODAHpG
+ 9OSakvmAvaFkp5vUy9/zLWM4GaBda664ESrzQE4bwt0M84b2hqBipigYVxqZa+eWs/i0
+ k5sSpToS4pLRUFnRwEoWy7jhOAYKnEUNG+bOo9J5lVWoVJ0fpnzqcrc3mR1NlsA4Aake
+ H2xg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErG8mNZaFeTygEz/Kq/IkfDOH4O5nEjyJLcQyA87Zinh3npdZrsBYWY2hBKenz2qC7UIECpoj/TEiKQt@nongnu.org
+X-Gm-Message-State: AB4q+uGl2yGzeKfGNI56HCQJzBljas6TPTrZy++jA2PXoNBfSr0r6qSZ
+ HuypNyJ8Hg/bac9OAJHGvQHPC0XePeceU5B+Z9Ta4dub+vewMSxG7s/jOjCNEW7Qock=
+X-Gm-Gg: AZFdTZfXVVGo5a5L7H1CHbVMWlDyFucFmPGVCoNdVBVqAsqcESTqSLbOCDxFLUgpMiN
+ qmvRKhRI+elm7+eXxu2i8coyfyhLcO+Zm6gdxI1WUVmGrxUI93TRgDk2XjR+AI38mGCqEqRqg50
+ whwpphS/ayzlH/wFpQGQN+Pw+KyR1foi4/YdCXwLdAIbB33PgIhrTzNy76yCPQ+2t6Eb1qgkHHw
+ tVoFq72TZ/QWVSFDCbZgb9gPtry9C9EbaNHWhFsiIV7IPyLRwcVRpSZ+x18B01Or2jQya5Cb4DQ
+ yqUy6T50I1w5w1r/gFLaGXualRmTRHTxIjZ8UlbVqdIL365J9+RvWv6qHeKofO5rBdDLdF/nzsp
+ srWhyiXQrS9dIybsEgWufgc66woWcYxR4/MSqRK3cPiWaaxEAiR2hF1st+Rjr9JRLEYUwScLhAR
+ KWT7AiQDzBdoNdaZdu9S8K0dwbr1xgixkS1EsIrORB4O+OhJDExNzHVkO1IupDH/u0CwxiKFSFv
+ d5jGxaxDMYJLvMJUyZVTdQzNbP+zxmHrRstj81cPGl4GqS9WLU5upxl3WW/l3OnmT3zFFJ18j3L
+ G6/Wiy06lyQijlNedC4fSiI3NJhv
+X-Received: by 2002:a05:6000:2c13:b0:4aa:812f:4cc6 with SMTP id
+ ffacd0b85a97d-4d1e92857b6mr13656035f8f.22.1796555760564; 
+ Sun, 06 Dec 2026 03:16:00 -0800 (PST)
 Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bbea2ac245sm176242735e9.13.2026.12.06.03.05.36
+ ffacd0b85a97d-4d173ab8d7csm17979742f8f.41.2026.12.06.03.15.58
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 06 Dec 2026 03:05:36 -0800 (PST)
-Received: from draig.lan (localhost [IPv6:::1])
- by draig.lan (Postfix) with ESMTP id 6C8805F834;
- Sun, 06 Dec 2026 11:05:35 +0000 (GMT)
-From: =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>
-To: qemu-devel@nongnu.org
-Cc: pbonzini@redhat.com,
- =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-Subject: [PATCH] docs/devel: fix the escaping in the llm-usage docs
-Date: Sun,  6 Dec 2026 11:05:32 +0000
-Message-ID: <20261206110532.3769429-1-alex.bennee@linaro.org>
-X-Mailer: git-send-email 2.47.3
+ Sun, 06 Dec 2026 03:15:58 -0800 (PST)
+Received: from draig (localhost [IPv6:::1])
+ by draig.lan (Postfix) with ESMTP id ADCB15F834;
+ Sun, 06 Dec 2026 11:15:57 +0000 (GMT)
+From: =?utf-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
+To: "Huang, Honglei" <honghuan@amd.com>
+Cc: dmitry.osipenko@collabora.com,  odaki@rsg.ci.i.u-tokyo.ac.jp,
+ Ray.Huang@amd.com,  mst@redhat.com,  cohuck@redhat.com,
+ pbonzini@redhat.com,  qemu-devel@nongnu.org
+Subject: Re: [RFC PATCH v8 3/5] virtio-gpu: remove the artificial IOV
+ mapping limit
+In-Reply-To: <84c11e09-3926-4b93-9533-cb83439374d7@amd.com> (Honglei Huang's
+ message of "Sun, 6 Dec 2026 16:38:00 +0800")
+References: <20261203014352.1792475-1-honghuan@amd.com>
+ <20261203014352.1792475-4-honghuan@amd.com>
+ <87o6b1xl8i.fsf@draig.linaro.org>
+ <84c11e09-3926-4b93-9533-cb83439374d7@amd.com>
+User-Agent: mu4e 1.14.5-pre2; emacs 30.1
+Date: Sun, 06 Dec 2026 11:15:57 +0000
+Message-ID: <8733sar76a.fsf@draig.linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::333;
- envelope-from=alex.bennee@linaro.org; helo=mail-wm1-x333.google.com
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2a00:1450:4864:20::433;
+ envelope-from=alex.bennee@linaro.org; helo=mail-wr1-x433.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -99,50 +110,101 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The bold sections don't properly escape :ref: and ``italic`` sections
-so the rendering comes out weird. Fix this by terminating the bold
-section before we need the other markup and then re-instating bold
-afterwards.
+"Huang, Honglei" <honghuan@amd.com> writes:
 
-Signed-off-by: Alex Bennée <alex.bennee@linaro.org>
----
- docs/devel/llm-usage.rst | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> On 12/4/2026 8:51 PM, Alex Benn=C3=A9e wrote:
+>> Honglei Huang <honghuan@amd.com> writes:
+>>=20
+>>> Userptr-backed blobs can require a very large number of
+>>> virtio_gpu_mem_entry elements when their pages are not contiguous. The
+>>> guest virtio-gpu frontend forwards that entry count and does not impose
+>>> the 16384-entry cap previously enforced by
+>>> virtio_gpu_create_mapping_iov().
+>>>
+>>> Replace that QEMU-only limit with a check that the entry array size
+>>> does not overflow size_t, which can happen on 32-bit hosts. Make the
+>>> entry loop counter unsigned like nr_entries so it cannot overflow
+>>> either. Keep the existing allocation, copy-size, and DMA mapping checks.
+>>>
+>>> Signed-off-by: Honglei Huang <honghuan@amd.com>
+>>> ---
+>>>   hw/display/virtio-gpu.c | 12 +++++-------
+>>>   1 file changed, 5 insertions(+), 7 deletions(-)
+>>>
+>>> diff --git a/hw/display/virtio-gpu.c b/hw/display/virtio-gpu.c
+>>> index d248e50abcb..79968dcf12f 100644
+>>> --- a/hw/display/virtio-gpu.c
+>>> +++ b/hw/display/virtio-gpu.c
+>>> @@ -988,16 +988,14 @@ int virtio_gpu_create_mapping_iov(VirtIOGPU *g,
+>>>   {
+>>>       struct virtio_gpu_mem_entry *ents;
+>>>       size_t esize, s;
+>>> -    int e, v;
+>>> +    uint32_t e;
+>>> +    int v;
+>>>   -    if (nr_entries > 16384) {
+>>> -        qemu_log_mask(LOG_GUEST_ERROR,
+>>> -                      "%s: nr_entries is too big (%d > 16384)\n",
+>>> +    if (__builtin_mul_overflow(sizeof(*ents), nr_entries, &esize)) {
+>>> +        qemu_log_mask(LOG_GUEST_ERROR, "%s: entry count is too large (=
+%u)\n",
+>>>                         __func__, nr_entries);
+>> I guess we don't have a size_t equivalent of the
+>> [su]mul[32|64]_overflow
+>> in host_utils?
+>> I wonder if it's worth adding? The only other place that uses the
+>> __builtin directly is the pixman code but usually __builtin use is
+>> hidden in compiler.h to deal with potential differences amongst the
+>> compilers we support.
+>
+> Got it, can we use g_size_checked_mul instead?
 
-diff --git a/docs/devel/llm-usage.rst b/docs/devel/llm-usage.rst
-index 06ff9958e4a..29a9cc52115 100644
---- a/docs/devel/llm-usage.rst
-+++ b/docs/devel/llm-usage.rst
-@@ -36,8 +36,8 @@ tools are as follows:
- - LLMs are allowed as a tool to write *better*, not *faster*.
- 
- **For any kind of LLM usage, the expectation is that the human contributor
--shall be able to :ref:`understand and explain the changes <write_a_meaningful_commit_message>`,
--the design choices, and the rationale behind them.**
-+shall be able to** :ref:`understand and explain the changes <write_a_meaningful_commit_message>`,
-+**the design choices, and the rationale behind them.**
- 
- .. note:: **Use of AI does not remove the need for authors to comply
-           with all other requirements for contribution.**  In particular,
-@@ -115,8 +115,8 @@ Commit messages for AI-assisted changes
- Whenever this policy requires disclosure of AI usage, contributing
- AI-assisted changes to QEMU requires you to certify that you followed
- the instructions in this document and in QEMU's ``AGENTS.md``.
--**To do so, include an ``AI-used-for:`` line before the
--:ref:`Signed-off-by <code-provenance>` line whenever the policy
-+**To do so, include an** ``AI-used-for:`` **line before the**
-+:ref:`Signed-off-by: <code-provenance>` **line whenever the policy
- requires disclosure.**
- 
- By using ``AI-used-for``, a contributor identifies areas of the patch that
--- 
-2.47.3
+I think so, its used by nvme, although I note:
 
+  https://gitlab.gnome.org/GNOME/glib/-/work_items/2493
+
+so I wonder if we need a separate fix to osdep or compiler.h to assert
+gsize and size_t are always equivalent. It seems like less of a problem
+now we don't support 32 bit hosts.
+
+>
+>
+>>=20
+>>>           return -1;
+>>>       }
+>>> -
+>>> -    esize =3D sizeof(*ents) * nr_entries;
+>>>       ents =3D g_try_malloc(esize);
+>>>       if (!ents && esize) {
+>>>           return -1;
+>>> @@ -1030,7 +1028,7 @@ int virtio_gpu_create_mapping_iov(VirtIOGPU *g,
+>>>                                    MEMTXATTRS_UNSPECIFIED);
+>>>               if (!map) {
+>>>                   qemu_log_mask(LOG_GUEST_ERROR, "%s: failed to map MMI=
+O memory for"
+>>> -                              " element %d\n", __func__, e);
+>>> +                              " element %u\n", __func__, e);
+>> If e is uint32_t we should use "%"PRIu32"\n" instead for cleanliness
+>> even though we don't have to deal with 32 bit hosts anymore.
+>
+> Got it, will change to "%"PRIu32"\n" in next version.
+>
+> Regards,
+> Honglei
+>
+>>=20
+>>>                   goto err;
+>>>               }
+>>=20
+
+--=20
+Alex Benn=C3=A9e
+Virtualisation Tech Lead @ Linaro
 
