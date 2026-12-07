@@ -1,86 +1,86 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C1A7606A32D
-	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 19:22:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E33B8606A31D
+	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 19:21:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Cralwbc5;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=OC2N1bgS
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=KTzm+3iD;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=pyDi0NiA
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xaeDL-0001fx-06; Mon, 07 Dec 2026 14:17:31 -0500
+	id 1xaeDa-00028g-1d; Mon, 07 Dec 2026 14:17:46 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xaeD0-0001W9-NK
- for qemu-devel@nongnu.org; Mon, 07 Dec 2026 14:17:12 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xaeDD-0001Zv-Ki
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 14:17:24 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xaeCx-0006RC-9g
- for qemu-devel@nongnu.org; Mon, 07 Dec 2026 14:17:08 -0500
+ (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xaeDA-0007Gf-R6
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 14:17:23 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796671027;
+ s=mimecast20190719; t=1796671040;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=28an5GUxX3zusjS9uB6mELRHp/Aj8if8Z9iu8KCvg70=;
- b=Cralwbc5aC6a/0bhvgkgPwWjn2h/TY+niz4a/Jhbm97YvCrVh2VJ9Ll+1eNyNeLNtsO9/3
- S19gdIg41qDoo0z6ghL0JgS+WVlwIkPXoE2xGKdSYm8qhfq4pJLS/wWf7MDbBhbia1YKIt
- d9rsDz4kmyc33YgLHgdGfpF/wF4wV5k=
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com
- [209.85.222.200]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=u14rjYVZtRhCLvb3cM2f0r7pKgpJFdcNUD2elFh/FCI=;
+ b=KTzm+3iDPKOJTDcEOVfJlzXckMTObfyY3vExnRrwLb7VtGM6SiXtG+oTRYIHvm8MzSzV6l
+ i7VwXD6YB7Xtp58DO3PaaGmIXJ8J8Yc6Yf670cKmckoQPNy2dnSqlCqMLs+Bt7cxaKDCWs
+ FnH8lW7sJvUCNdJEg/8GSFW1t37cHtA=
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
+ [209.85.222.199]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-28-rqllSWUxPPquXdM91AV_3g-1; Mon, 7 Dec 2026 19:17:04 +0000
-X-MC-Unique: rqllSWUxPPquXdM91AV_3g-1
-X-Mimecast-MFC-AGG-ID: rqllSWUxPPquXdM91AV_3g_1796671024
-Received: by mail-qk1-f200.google.com with SMTP id
- af79cd13be357-94960131b4eso705971885a.3
- for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 11:17:04 -0800 (PST)
+ us-mta-195-5ivpVIHJM16Pp49IY4GMSQ-1; Mon, 7 Dec 2026 19:17:18 +0000
+X-MC-Unique: 5ivpVIHJM16Pp49IY4GMSQ-1
+X-Mimecast-MFC-AGG-ID: 5ivpVIHJM16Pp49IY4GMSQ_1796671038
+Received: by mail-qk1-f199.google.com with SMTP id
+ af79cd13be357-94a75bc3ba8so583978685a.0
+ for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 11:17:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1796671023; x=1797275823; darn=nongnu.org;
+ d=redhat.com; s=google; t=1796671038; x=1797275838; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=28an5GUxX3zusjS9uB6mELRHp/Aj8if8Z9iu8KCvg70=;
- b=OC2N1bgSQBQQQI+5Rlig4NwvlXcqMzpE/CzX3tOOG03bgiR6CCQYBDHnpR80i7d7iy
- LNhY9LG4nvYoLZkOdmP3CzbDxS6ktLHXZ4+XHk1aLIP8DQNRvoXcfI3pHHXUw8gVlIeK
- JjfkX7x9tSbv/+Cuh64HBtO3qHanbYxz65q8ugN/0oN3qYjqbQkltfbL8BuG3k0MVYq7
- eBNtSzyJ3gfe2PqAz78znl6nwbS2alOOwdkXpQtLJTQZ0JbsdmP2U04TUSs8Pu8nJ1zf
- R3uwtiWtAdW5Ukrh230kC2nKOBjJnU+ZV1geXjqG15XF4N/jBif1MDSfImFhcPZn8JmE
- 7ScA==
+ bh=u14rjYVZtRhCLvb3cM2f0r7pKgpJFdcNUD2elFh/FCI=;
+ b=pyDi0NiApW103z5IH4YDkw6wmqwVjo5qyArQCTTNtpcjWBm+/RNo8fUtigAkQROMpQ
+ kXHC+BCo95pSGaw4wozvEZPRO930GzQtz4paxffdjYiehMddY66rUlyUa6l+/HVuZBqV
+ I5l8+gU/v9A/2sHLL8X9I2rnr2T4A6OBKruxilz5cs3ZxPyvxIyQa+2BkKUx3vz2mqkd
+ M4WS1janZpsulL/SJqUHGqidPM/8v+SkpuwZq7inOInBLASDq7OkwrbmCEzH8Khn4rKB
+ Sz4NCA58zkPR8j1dvJT9wFHLh6nyPpOQElulmyjvuRch8jx9YjZStcvAfo9uR08hJZFh
+ EXhA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796671023; x=1797275823;
+ d=1e100.net; s=20260707; t=1796671038; x=1797275838;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=28an5GUxX3zusjS9uB6mELRHp/Aj8if8Z9iu8KCvg70=;
- b=LtF7vGXl+TRcMc3b04QIaL99bVj+CW6L7Ys6QOijDn9pV50Z4eCq71eSaiP4vh5KIV
- hKh+JIq45bBJ4GlPOvm0sAop4zK0K+P4tJTXINb6zrDASXkaV1O7xewxy4b6cIK9zMy+
- IXPT1fqMT6cDFpvtIvB0QJNYx3GwFE4doZnBV2LOkNxC7+8IVYtjNCblj6ZE7tTfbPS5
- LJNMBjW33Db6MUuFjpycsyuBa9b0ZLAk2LpU8XpOe0bdo2hm/Fwvp29jT3KnA+qlBVq9
- RACw29fDFk1xgazPuS28OUgaGo8alFDlpyE6ausEBJpUGpNKk175AmxM31kHhtwwyWqw
- t12g==
-X-Gm-Message-State: APuU4Z9jk0y5RClAti0eMB60BxFXv13bWWTVeiydLVj6H/JL3QqIFuxc
- k7n0g1OwDRSx91pxxFKN5IxvVks5x6XgEGc27dYmewzLS2ZB8ljXlKqSbQ2DG9CX2cp+1yfBM+Y
- zqB0hz3VvriMiysGBJjRwUadmMsPw9RLa6oUnBRB3Lce7IGkP6uZHAo8wg+pebbcYuzgaj1eH4I
- f/wMhIKt5njjm4knhvZwXjohIVSVvGfCElxVrjQg==
-X-Gm-Gg: AZFdTZdqdzAYpngXkEJfeTja6GG/ppulou8JP5xiIwFWrxi6YrPxXoBPFrzyf/R3G9E
- RUSPoNP9bHBgveVXwufKL6BpLWdVyrVJyDa8vxt9H885BGwZ9RqytWiit2GbHtif+vI7lGdGNWM
- mG0rJS0CRqbN9l8g62nw7v+C47e7mce2e3eXWYn7FTK5Ng10MXi9ynN0EVbfqSfYxQDwEzi3eXQ
- agdmRk4oYHidb9jqBLafGY1uF4h9HaqlGcN1QoWF+QnsXFoerbxynjV5afmyoOv6f9HRREMUMIG
- cw746LFs0nbrbjo3NOb7E6qaLiezGsyRJzNQehtgykVt1DxdOAACdiILpdzIGrEKfKFUojz720g
- pbFWuGn27j0YL3+D8u1gcoTSWgrI78vUlYRQqErW/VdLi
-X-Received: by 2002:a05:620a:4625:b0:949:a71d:82e0 with SMTP id
- af79cd13be357-94a8279b772mr1629870385a.13.1796671023534; 
- Mon, 07 Dec 2026 11:17:03 -0800 (PST)
-X-Received: by 2002:a05:620a:4625:b0:949:a71d:82e0 with SMTP id
- af79cd13be357-94a8279b772mr1629865285a.13.1796671023002; 
- Mon, 07 Dec 2026 11:17:03 -0800 (PST)
+ bh=u14rjYVZtRhCLvb3cM2f0r7pKgpJFdcNUD2elFh/FCI=;
+ b=Bh5R6rzgl5mtHqlZ3/I6Qo0uBE5gB8zy0INO/B4xaxy9f8/F3NlnDuFLPKCg0nLBcG
+ 64v0ZWRpbQ7cmF4bpbwiDGa4k480Qma9rmtYyA/wNMEoClabt0guHUZV1vKGfyK1aqRF
+ ks04++Cjkui4kt58WrNycpCkA5uWWoxStcLLi+DeFRPeoU55yfUvTX6QrH0LPkd9PkrX
+ Hn9eu+gH2tgFIPDFCMK6eXFivxVHnhJoNu+woOUMM3AUVJXrvj1ll+nUQG/lmZUC6To1
+ ruTysMp0jmFUMvxNZ0sE3wXvm6DFuREcX6ZUExZBsvARsuMTX05ypplfLg3fUVj026qt
+ JErA==
+X-Gm-Message-State: APuU4Z/irAtIkh935e4awySWUk97DygSkpW/Zey3JUNaKbkZx/CH7p1w
+ C9gQ4CGXN0jKpn0ME6UbKfJE8ossNTYTj0ERtZnWonswrxuDSCJyuau5h6bEjPIw8WaGAq//QB7
+ Gl67I1wOeXuYjivokka3QAaBVOOvd5EW/bF5WcY4e/8WFQiTLUwwCNI+v+o6XZVU8PVn6LXlCNk
+ b28VRH7qtSb/9Mf+KpRG9BLwcShD1GPAvQKb30Kw==
+X-Gm-Gg: AZFdTZfAcZ8KX1IbAhu+mMt7nj6YhERVrUPnvkTyc7q3NPewXUKI+rAS6uhLtgopvYE
+ GTdvNjdTYczs47kdmogZJXteWrDsRi+qrVuDmyHRwI6P6hR0+4XslgkK40o048+cdsFGqaKtzFX
+ 7G4aycuO/UMfXp1nwo5Zo55NIl6aHgCcTBluRDESNykJzZvclYyrLIOYfIgzyePRmaYdL0n2a04
+ L2z00e8hlsGoZpiI9gplrlYbh1Y51unQcTjZf0sIX4nEZzlFv0k9V7FNjMbS1GhUZpJgYVTUz2q
+ aaafsDBDJ6pvL+YMQo6aWeLRIS+akTUDLsi1vXhsVmVq92gIlM9ENX/FPLj4a6QxEHx2WqCgvgN
+ u+Avq0Gs96SiFdrG5XsCeZ5GpKOGoknlBEeGcjHN1Jwmr
+X-Received: by 2002:a05:620a:3710:b0:949:6bee:1b4a with SMTP id
+ af79cd13be357-94a82de66e7mr1751819885a.64.1796671037543; 
+ Mon, 07 Dec 2026 11:17:17 -0800 (PST)
+X-Received: by 2002:a05:620a:3710:b0:949:6bee:1b4a with SMTP id
+ af79cd13be357-94a82de66e7mr1751813685a.64.1796671036888; 
+ Mon, 07 Dec 2026 11:17:16 -0800 (PST)
 Received: from localhost ([142.188.212.246]) by smtp.gmail.com with ESMTPSA id
- 6a1803df08f44-921e05971f6sm98165896d6.31.2026.12.07.11.17.02
+ af79cd13be357-94a7f38c388sm995420285a.3.2026.12.07.11.17.16
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 07 Dec 2026 11:17:02 -0800 (PST)
+ Mon, 07 Dec 2026 11:17:16 -0800 (PST)
 From: Peter Xu <peterx@redhat.com>
 To: qemu-devel@nongnu.org
 Cc: Jiri Denemark <jdenemar@redhat.com>, Serge Hallyn <sergeh@kernel.org>,
@@ -89,24 +89,23 @@ Cc: Jiri Denemark <jdenemar@redhat.com>, Serge Hallyn <sergeh@kernel.org>,
  Vladimir Sementsov-Ogievskiy <vsementsov@yandex-team.ru>,
  =?UTF-8?q?Daniel=20P=20=2E=20Berrang=C3=A9?= <berrange@redhat.com>,
  Haresh Khandelwal <hakhande@redhat.com>
-Subject: [PATCH RFC 09/21] migration/bg-snapshot: Make fail path allow SETUP
- phase
-Date: Mon,  7 Dec 2026 14:16:32 -0500
-Message-ID: <20261207191644.1521268-10-peterx@redhat.com>
+Subject: [PATCH RFC 17/21] migration/handshake: core
+Date: Mon,  7 Dec 2026 14:16:40 -0500
+Message-ID: <20261207191644.1521268-18-peterx@redhat.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261207191644.1521268-1-peterx@redhat.com>
 References: <20261207191644.1521268-1-peterx@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=peterx@redhat.com;
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=peterx@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -30
 X-Spam_score: -3.1
 X-Spam_bar: ---
 X-Spam_report: (-3.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.257,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
  SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -126,30 +125,562 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Use migration_state_fail_unless_cancelling() for bg-snapshot thread too,
-allowing it to both detect CANCELLING, meanwhile make it ready for SETUP
-phase too.
+Introduce the handshake process, which happens before the normal SETUP
+process on vmstate handlers, but it's still part of SETUP.
+
+This patch introduces the message format to be used, and the initial
+version negotiation on top of it.  It means, if we want, we can completely
+re-define the handshake protocol again.
+
+Message Format
+==============
+
+We will need to stick with the message format forever, which is hopefully
+generic enough; the basic message format used in the handshake process
+looks like this:
+
+  +------------+--------------+------------------------------+
+  | MAGIC (4B) | MSG_LEN (4B) |       Message Body (JSON)    |
+  +------------+--------------+------------------------------+
+
+MAGIC is used to validate the stream (think about playing similar role as
+what a VMSD footer does when the migration stream goes wrong), so we know
+what this stream is about.
+
+MSG_LEN is used to make JSON receive side easier, by knowing the upcoming
+size and read in one shot, feed that to parser.  We have 4GB space for each
+JSON message.  Let me bet: it's enough.
+
+Here, the JSON messages are defined as:
+
+  {"type": TYPE, "contents": { CONTENTS } }
+
+Where here the TYPE is a name of the message, and CONTENTS can literally be
+anything (in form of a dict).
+
+Since all things in handshake should be JSON based, pure binary stream (if
+ever needed, or will we?) needs base64 conversions.
+
+It should look very close to QMP where we don't have "execute" because
+we're sending round-trip messages instead of execution of commands.
+Meanwhile, it doesn't yet affect the real migration stream, which may be
+performance sensitive and still in binary form after handshake done,
+exactly like before.
+
+CONTENTS can be *any* qdict, or when CONTENTS is null we can also omit the
+"contents" field.
+
+Initial Handshake
+=================
+
+Along with the JSON based message format, this patch also implemented the
+init handshake that allows both sides of QEMU to agree on the handshake
+version to be used in case a boost needed.
+
+Example:
+
+- Src -> Dst: {"type": "handshake-init", "contents": { "version": 1 } }
+
+  Source QEMU tells destination on the latest version it supports.
+
+- Dst -> Src: {"type": "handshake-init", "contents": { "version": 1 } }
+
+  After dest QEMU receives the source handshake version, it'll find the
+  older one between that and its own version, tells source on the version
+  it wants to use.  Here there're three cases:
+
+  - When both src & dst have the same version, they match.
+
+  - When src is older, dest should notice and send back source's version,
+    knowing that this is a stream from an older QEMU.
+
+  - When dst is older, dest should send back its (smaller) version, so that
+    src knows it's an older version.
+
+- Src -> Dst: {"type": "handshake-init", "contents": { "version": 1 } }
+
+  Finally src sends a second handshake-init settling the version.  From now
+  on, both sides should be using the version specified here for the
+  handshake process.
+
+- Dst -> Src: {"type": "ok" }
+
+  Dest acknowledges it.
+
+Note that the feature still can't be enabled after this patch.  The
+destination identifies the main channel by peeking at the stream, and it
+will see the handshake magic rather than the migration one.  That is sorted
+out by the channel-sync sub-feature later.  The patches are still split for
+review purpose only.
 
 Signed-off-by: Peter Xu <peterx@redhat.com>
 ---
- migration/migration.c | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ migration/handshake.h  |   6 +
+ migration/handshake.c  | 377 +++++++++++++++++++++++++++++++++++++++++
+ migration/migration.c  |  13 ++
+ migration/trace-events |   4 +
+ 4 files changed, 400 insertions(+)
 
+diff --git a/migration/handshake.h b/migration/handshake.h
+index 5cfbae71a4..d6181e3191 100644
+--- a/migration/handshake.h
++++ b/migration/handshake.h
+@@ -8,6 +8,12 @@
+ #ifndef MIGRATION_HANDSHAKE_H
+ #define MIGRATION_HANDSHAKE_H
+ 
++/* Source QEMU entrance of handshake code, who drives the handshake */
++bool migration_handshake_outgoing(MigrationState *s, Error **errp);
++
++/* Dest QEMU entrance of handshake code, who waits for the handshake */
++bool migration_handshake_incoming(MigrationIncomingState *s, Error **errp);
++
+ /* Enable handshake for socket migrations (if machine supports) */
+ void migration_handshake_enable(void);
+ 
+diff --git a/migration/handshake.c b/migration/handshake.c
+index eceafe3da4..fefffca798 100644
+--- a/migration/handshake.c
++++ b/migration/handshake.c
+@@ -9,7 +9,354 @@
+ #include "qemu/osdep.h"
+ 
+ #include "handshake.h"
++#include "io/channel.h"
+ #include "migration.h"
++#include "options.h"
++#include "qapi/error.h"
++#include "qemu-file.h"
++#include "qemu/error-report.h"
++#include "qobject/json-parser.h"
++#include "qobject/qjson.h"
++#include "qobject/qdict.h"
++#include "qobject/qobject.h"
++#include "trace.h"
++
++/* Magic for all messages to "eXchange MIGration" information, aka, handshake */
++#define  MIG_HANDSHAKE_MAGIC             "XMIG"
++#define  MIG_HANDSHAKE_VERSION_CURRENT   (1)
++
++/* Provide a high limit of size of JSON messages, 1MB should be far enough */
++#define  MIG_HANDSHAKE_MESSAGE_LEN_MAX   (1UL << 20)
++
++/* Used as header in every handshake message, @len makes sure */
++typedef struct {
++    uint32_t magic;
++    uint32_t len;
++} QEMU_PACKED MigHandshakeMsgHeader;
++
++/*
++ * Send one handshake message ({"type": TYPE, "contents": CONTENTS }).
++ * When @contents==NULL, will skip the field.
++ */
++static bool handshake_msg_send(QIOChannel *ioc, const char *type,
++                               QDict *contents, Error **errp)
++{
++    g_autoptr(QDict) top = qdict_new();
++    g_autoptr(GString) gstr = NULL;
++    MigHandshakeMsgHeader header;
++
++    assert(type);
++    qdict_put_str(top, "type", type);
++    if (contents) {
++        qdict_put_obj(top, "contents", qobject_ref(QOBJECT(contents)));
++    }
++    /* Always use pretty form in handshake to make reading a trace easy */
++    gstr = qobject_to_json_pretty(QOBJECT(top), true);
++    trace_mig_handshake_msg_send(gstr->str);
++
++    if (gstr->len > MIG_HANDSHAKE_MESSAGE_LEN_MAX) {
++        error_setg(errp, "Handshake message too big (%zu > %lu)",
++                   gstr->len, MIG_HANDSHAKE_MESSAGE_LEN_MAX);
++        return false;
++    }
++
++    /* Write header first, then the JSON message */
++    memcpy(&header.magic, MIG_HANDSHAKE_MAGIC, sizeof(header.magic));
++    header.len = cpu_to_be32(gstr->len);
++
++    if (qio_channel_write_all(ioc, &header, sizeof(header), errp)) {
++        /* Failed, with error set */
++        assert(*errp);
++        return false;
++    }
++
++    return !qio_channel_write_all(ioc, gstr->str, gstr->len, errp);
++}
++
++typedef struct {
++    /* Set @msg to imply success */
++    QDict *msg;
++    /* Set @error to imply error */
++    Error *error;
++} MigHandshakeRecvState;
++
++static void handshake_msg_recv_on_json(void *opaque, QObject *json, Error *err)
++{
++    MigHandshakeRecvState *s = opaque;
++
++    if (err) {
++        error_propagate(&s->error, err);
++        return;
++    }
++
++    if (s->msg) {
++        /* Should not happen unless malicious */
++        error_report("%s: Detected more than one JSON blob in one read! "
++                     "Dropping the old one.", __func__);
++        qobject_unref(s->msg);
++    }
++
++    s->msg = qobject_to(QDict, json);
++    if (s->msg) {
++        /* Take an extra reference for the response object */
++        qobject_ref(s->msg);
++    } else {
++        error_setg(&s->error, "Corrupted JSON object in migration handshake");
++    }
++
++    qobject_unref(json);
++}
++
++/*
++ * Receive one handshake message.
++ *
++ * When succeeded, put the results into @type and @contents, in which case
++ * the owner must free both of them after use (g_free() for type,
++ * qobject_unref() for contents), and returns true.
++ *
++ * When failed, returns false with both @type and @contents untouched.
++ */
++static bool handshake_msg_recv(QIOChannel *ioc, const char **typep,
++                               QDict **contentsp, Error **errp)
++{
++    MigHandshakeRecvState state = { 0 };
++    MigHandshakeMsgHeader header;
++    g_autofree char *buf = NULL;
++    JSONMessageParser parser;
++    QObject *contents;
++    const char *type;
++    QDict *dict;
++    ssize_t n;
++
++    ERRP_GUARD();
++
++    n = qio_channel_read_all(ioc, &header, sizeof(header), errp);
++    if (n) {
++        error_prepend(errp, "Channel read error: ");
++        return false;
++    }
++
++    if (memcmp(&header.magic, MIG_HANDSHAKE_MAGIC, sizeof(header.magic))) {
++        error_setg(errp, "Unknown handshake magic: 0x%"PRIx32, header.magic);
++        return false;
++    }
++
++    header.len = be32_to_cpu(header.len);
++    if (header.len > MIG_HANDSHAKE_MESSAGE_LEN_MAX) {
++        error_setg(errp, "Handshake message too big (%"PRId32" > %lu)",
++                   header.len, MIG_HANDSHAKE_MESSAGE_LEN_MAX);
++        return false;
++    }
++
++    json_message_parser_init(&parser, handshake_msg_recv_on_json, &state, NULL);
++    /*
++     * Read the JSON blob, leave at least 1 byte for ending '\0', only to
++     * make trace easier.
++     */
++    buf = g_malloc0(header.len + 1);
++
++    if (qio_channel_read_all(ioc, buf, header.len, errp)) {
++        error_prepend(errp, "Channel read error: ");
++    } else {
++        /* Read success */
++        trace_mig_handshake_msg_recv(buf);
++        json_message_parser_feed(&parser, buf, header.len);
++        if (state.error) {
++            error_propagate(errp, state.error);
++        } else if (!state.msg) {
++            /* No error, but no complete JSON either? */
++            error_setg(errp, "Incomplete JSON message");
++        }
++    }
++
++    json_message_parser_destroy(&parser);
++
++    if (*errp) {
++        return false;
++    }
++
++    /* We must have got a complete JSON object */
++    assert(state.msg);
++    type = qdict_get_try_str(state.msg, "type");
++    if (!type) {
++        error_setg(errp, "Missing 'type' field in handshake message");
++        qobject_unref(QOBJECT(state.msg));
++        return false;
++    }
++
++    contents = qdict_get(state.msg, "contents");
++    if (contents) {
++        dict = qobject_to(QDict, contents);
++        if (!dict) {
++            error_setg(errp, "Field 'contents' must be a QDict");
++            qobject_unref(QOBJECT(state.msg));
++            return false;
++        }
++    } else {
++        dict = NULL;
++    }
++
++    if (typep) {
++        *typep = g_strdup(type);
++    }
++    if (contentsp) {
++        *contentsp = qobject_ref(dict);
++    }
++    qobject_unref(QOBJECT(state.msg));
++
++    return true;
++}
++
++static bool handshake_ok_send(QIOChannel *ioc, Error **errp)
++{
++    return handshake_msg_send(ioc, "ok", NULL, errp);
++}
++
++static bool handshake_ok_recv(QIOChannel *ioc, Error **errp)
++{
++    g_autofree const char *type = NULL;
++
++    if (!handshake_msg_recv(ioc, &type, NULL, errp)) {
++        return false;
++    }
++
++    if (strcmp(type, "ok")) {
++        error_setg(errp, "Expected 'ok' response, get '%s'", type);
++        return false;
++    }
++
++    return true;
++}
++
++static bool handshake_version_send(QIOChannel *ioc, int version, Error **errp)
++{
++    g_autoptr(QDict) dict = qdict_new();
++    qdict_put_int(dict, "version", version);
++
++    if (!handshake_msg_send(ioc, "handshake-init", dict, errp)) {
++        return false;
++    }
++
++    return true;
++}
++
++static bool handshake_version_recv(QIOChannel *ioc, int64_t *versionp,
++                              Error **errp)
++{
++    g_autofree const char *type = NULL;
++    g_autoptr(QDict) dict = NULL;
++    int64_t version;
++
++    if (!handshake_msg_recv(ioc, &type, &dict, errp)) {
++        return false;
++    }
++
++    if (strcmp(type, "handshake-init")) {
++        error_setg(errp, "Expecting 'handshake-init' message, got '%s' instead",
++                   type);
++        return false;
++    }
++
++    if (!dict) {
++        error_setg(errp, "Expecting 'version' in 'handshake-init' message");
++        return false;
++    }
++
++    version = qdict_get_try_int(dict, "version", -1);
++    if (version < 0) {
++        error_setg(errp, "Illegal handshake version: %"PRId64, version);
++        return false;
++    }
++
++    *versionp = version;
++    return true;
++}
++
++/*
++ * Deciding protocol version of handshake.
++ *
++ * # Source sends its handshake version
++ * Send: { "type": "handshake-init", "contents": { "version": v_src } }
++ *
++ * # Dest sends back its handshake version
++ * Recv: { "type": "handshake-init", "contents": { "version": v_dst } }
++ *
++ * # Source sends the final version to use
++ * Send: { "type": "handshake-init", "contents": { "version": v_final } }
++ *
++ * # Dest acknowledge
++ * Recv: { "type": "ok" }
++ */
++static bool migration_handshake_init(QIOChannel *ioc, Error **errp)
++{
++    int64_t version;
++
++    /* Tell the other side our version */
++    if (!handshake_version_send(ioc, MIG_HANDSHAKE_VERSION_CURRENT, errp)) {
++        return false;
++    }
++
++    /* Get the version from other side */
++    if (!handshake_version_recv(ioc, &version, errp)) {
++        return false;
++    }
++
++    /* Since we're source, it won't work if the other version is bigger */
++    if (version != MIG_HANDSHAKE_VERSION_CURRENT) {
++        error_setg(errp, "Unsupported version: %"PRId64, version);
++        return false;
++    }
++
++    /*
++     * Send again the version we'll use.  We only have one version for now,
++     * so it's simple.
++     */
++    if (!handshake_version_send(ioc, version, errp)) {
++        return false;
++    }
++
++    if (!handshake_ok_recv(ioc, errp)) {
++        return false;
++    }
++
++    return true;
++}
++
++static bool migration_handshake_init_incoming(QIOChannel *ioc, Error **errp)
++{
++    g_autofree const char *type = NULL;
++    g_autoptr(QDict) dict = NULL;
++    int64_t version, final;
++
++    /* Get to know the latest version source supports */
++    if (!handshake_version_recv(ioc, &version, errp)) {
++        return false;
++    }
++
++    /* We're dest, take smaller version and send back */
++    version = MIN(version, MIG_HANDSHAKE_VERSION_CURRENT);
++
++    if (!handshake_version_send(ioc, version, errp)) {
++        return false;
++    }
++
++    if (!handshake_version_recv(ioc, &final, errp)) {
++        return false;
++    }
++
++    /* Making sure source agreed on our proposal */
++    if (version != final) {
++        error_setg(errp, "Migration handshake version negociation issue "
++                   "(min: %"PRId64", final: %"PRId64")", version, final);
++        return false;
++    }
++
++    if (!handshake_ok_send(ioc, errp)) {
++        return false;
++    }
++
++    return true;
++}
+ 
+ void migration_handshake_enable(void)
+ {
+@@ -20,3 +367,33 @@ void migration_handshake_enable(void)
+         s->handshake_enabled = true;
+     }
+ }
++
++bool migration_handshake_outgoing(MigrationState *s, Error **errp)
++{
++    QIOChannel *ioc;
++
++    ioc = qemu_file_get_ioc(s->to_dst_file);
++    /* We must exclusively own the iochannel now */
++    assert(s->rp_state.from_dst_file == NULL);
++
++    if (!migration_handshake_init(ioc, errp)) {
++        return false;
++    }
++
++    return true;
++}
++
++bool migration_handshake_incoming(MigrationIncomingState *mis, Error **errp)
++{
++    QIOChannel *ioc;
++
++    ioc = qemu_file_get_ioc(mis->from_src_file);
++    /* We must exclusively own the iochannel now */
++    assert(mis->to_src_file == NULL);
++
++    if (!migration_handshake_init_incoming(ioc, errp)) {
++        return false;
++    }
++
++    return true;
++}
 diff --git a/migration/migration.c b/migration/migration.c
-index cf3091ec51..2319090fe9 100644
+index 355fe027b0..5796d8813c 100644
 --- a/migration/migration.c
 +++ b/migration/migration.c
-@@ -4034,9 +4034,7 @@ fail_with_bql:
- fail:
-     /* local_err is guaranteed to be set when reaching here */
-     migrate_error_propagate(s, local_err);
--    migrate_set_state(&s->state, MIGRATION_STATUS_ACTIVE,
--                      MIGRATION_STATUS_FAILING);
--
-+    migration_state_fail_unless_cancelling(s);
- done:
-     bg_migration_iteration_finish(s);
-     qemu_fclose(fb);
+@@ -64,6 +64,7 @@
+ #include "qemu/sockets.h"
+ #include "system/kvm.h"
+ #include "math.h"
++#include "handshake.h"
+ 
+ #define NOTIFIER_ELEM_INIT(array, elem)    \
+     [elem] = NOTIFIER_WITH_RETURN_LIST_INITIALIZER((array)[elem])
+@@ -769,6 +770,12 @@ process_incoming_migration_co(void *opaque)
+ 
+     assert(mis->from_src_file);
+ 
++    if (migrate_handshake()) {
++        if (!migration_handshake_incoming(mis, &local_err)) {
++            goto fail;
++        }
++    }
++
+     if (migrate_colo()) {
+         if (ram_block_discard_disable(true)) {
+             error_setg(&local_err, "COLO: cannot disable RAM discard");
+@@ -3779,6 +3786,12 @@ static void *migration_thread(void *opaque)
+ 
+     update_iteration_initial_status(s);
+ 
++    if (migrate_handshake()) {
++        if (!migration_handshake_outgoing(s, &local_err)) {
++            goto fail;
++        }
++    }
++
+     if (!multifd_send_setup(&local_err)) {
+         goto fail;
+     }
+diff --git a/migration/trace-events b/migration/trace-events
+index bf85f880da..d7b933a1bd 100644
+--- a/migration/trace-events
++++ b/migration/trace-events
+@@ -403,3 +403,7 @@ cpu_throttle_dirty_sync(void) ""
+ 
+ # block-active.c
+ migration_block_activation(const char *name) "%s"
++
++# handshake.c
++mig_handshake_msg_send(const char *msg) "%s"
++mig_handshake_msg_recv(const char *msg) "%s"
 -- 
 2.56.0
 
