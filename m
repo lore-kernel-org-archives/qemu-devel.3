@@ -1,145 +1,133 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEC98606A334
-	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 22:18:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 287E9606A31D
+	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 22:45:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EZW4GAIf;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AtkVp613
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Kx4+OfSs;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AmTCQxbO
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xah2J-000640-Q1; Mon, 07 Dec 2026 17:18:19 -0500
+	id 1xahRh-0002K3-5K; Mon, 07 Dec 2026 17:44:33 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xah2H-00063g-V9
- for qemu-devel@nongnu.org; Mon, 07 Dec 2026 17:18:17 -0500
+ (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
+ id 1xahRe-0002Ju-JP
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 17:44:30 -0500
 Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xah2F-0004fF-UU
- for qemu-devel@nongnu.org; Mon, 07 Dec 2026 17:18:17 -0500
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+ (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
+ id 1xahRc-0002dM-4a
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 17:44:30 -0500
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B7LDuKI1515660
- for <qemu-devel@nongnu.org>; Mon, 7 Dec 2026 22:18:13 GMT
+ 6B7M2f3V3946962
+ for <qemu-devel@nongnu.org>; Mon, 7 Dec 2026 22:44:25 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- p3ckjue1+/I9E6qk41n7Fam2gSL2IdCleNiRJo1dvVs=; b=EZW4GAIfX0sdyKUZ
- d+LqS/4o9LNad+p3SUsHffMQDXqlGG+rf8E/kJloNHLlKV6al52qqwRSroHRJyoL
- 6meec9Q0Dx0GsuD9jfrjUmm2Rc6fQOdSIQDvfyiHDc9Ik0bB0zwjutY8RuFWXOqs
- /mYDyOGeed6jUng3neXEp1rDN2eicN1ZAKDEx8Hw+a67pjEl+jiMPQFpUZpCv/wX
- QAGMH0mOOoL1XiPDk5AKyGAZsLp+DWnXZg4OtULI3EF0K9tbzocm9snZr/zFPwHY
- uUvbs8/vGWEQtbrMsGR6FatJc2cC79lNkGqLNca7UfVaaipbgk20xc2eTjiVmpIm
- faVZGA==
-Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4je4hm86pv-1
+ cc:content-transfer-encoding:content-type:date:from:message-id
+ :mime-version:subject:to; s=qcppdkim1; bh=U8k+sQHF25Hbf6woHw8LGa
+ 3RouqnmqQO0nnskhdc1uQ=; b=Kx4+OfSs0baFu/zeqFyTqy/zvGz++Fe2Aq/WoL
+ 0Xi8F7ua7M8DD2P06aROV9H4wiMztrOlOFDPssMT7J45slHrVBfpguJkQg4dpSBI
+ F5SukEc4WGFXvysDEYGqx1u35Ppeqi1TC1c9KHvwXjrYpSEk0GM8llKj31wZtKWl
+ ZzY11fuDrTENbdzVblmBPUqbVeNpX6Ah5ztLi7ZLtMqqzkmnyP9WcKzPd0WovyKl
+ fV5/Oy1mK/Hyl1eK5Yqil2vdDf1ZLgade74DxYZUSTu99XWNuuxc8g0TqBvXTj9m
+ mtfTy8sj1UZZSf8X7o68EW3mKT7zVaTZZOlsk9DG3ApRHfeQ==
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com
+ [209.85.222.200])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4je58fg3ww-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 22:18:12 +0000 (GMT)
-Received: by mail-dl1-f70.google.com with SMTP id
- a92af1059eb24-1b5d5f48795so13408823c88.0
- for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 14:18:12 -0800 (PST)
+ for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 22:44:25 +0000 (GMT)
+Received: by mail-qk1-f200.google.com with SMTP id
+ af79cd13be357-93f32050e72so1110125685a.1
+ for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 14:44:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796681892; x=1797286692; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=p3ckjue1+/I9E6qk41n7Fam2gSL2IdCleNiRJo1dvVs=;
- b=AtkVp613QBNFwp34S8p0Saj9bgW4VXymaRBnrfcD1TOBbnC7bUww9VU3uBsLNu+b1Y
- w5T5b1ixqqEgLR77+wfqt2tD9v83qrNi1fft7eHsq7hxfDUSMykeD5PlPW23LT7DgIw1
- iBjSNbAoMqj1P0eqy00O8NrYHJx/Q8V8fQmdPA+cuCh9Qb1F5tasofYfPxZEMMZ6mCX5
- M/px6RV7nrDSlVpRMatBX87rNaqexJjfUXeeDtgG02SFuzR/eaHSJ2zSU60liXEiLunF
- 4zfBQkyHYIILp1zylhMd/evi6ApqF1TopOxmKsld9PtszePcEGJs1TvLpx94eyRtZ3oj
- G7IA==
+ d=oss.qualcomm.com; s=google; t=1796683465; x=1797288265; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=U8k+sQHF25Hbf6woHw8LGa3RouqnmqQO0nnskhdc1uQ=;
+ b=AmTCQxbOQrUy/VEkvFvsTWdZj85OaOwujOnl+1TmPksVGPGkkPdHGFlmpWDa5U/vEe
+ OsE5bMOjHIJ38dfrO4M2zniXB+qf+WSZWx5ChEQiiGR8kVuZz7MtBZBUGjLaCNsp72L6
+ iCycFUnUPEY4bCULSWNLRwnNS+5A5vcppdq+k+Yd0AjtygO65LlBsk6bNqUjl2E269yF
+ BHkSH/nuNkV3ouBXg6m70TbCKPaxBpCr8ez3ZvR3bJkotG05l3mvQnXK8kU6IxHltolz
+ CvQ3pyeDpbfJeh7OKIKKQ6AswZsj99Dvb4iCTQMsIJqm875rASsPsQlC5Mh7UuqaJ3YH
+ 0ObQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796681892; x=1797286692;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=p3ckjue1+/I9E6qk41n7Fam2gSL2IdCleNiRJo1dvVs=;
- b=V+um6kFlTj//ldkDgNcHWnP4iUlR9uV92arYI/bBHFHe7h2LtO+6duHI6LbmOVmJIr
- ASKAxp5uI9v71XdYSsoRZ+RDxYoo9jOPriFXNaPKjRG40dOirsY2pzD8HQAxIipkI1sb
- bDMKyrybHXEffoy9i1pTyXdrLjOpvZF40ivzsY+lRbMovKvhoYJ8i2Z7E5UxTVHHkauu
- ezFIgF6U5eHSGmSNZb0dAPGwEsUw+mYvBzYdalvWttQmJOxcbTEmu18/juoR4ID8COZ9
- aAAo7a/z1HTTGO2t9cI+74bKs5RlQJ0p9Ix1F+1/AtvLOyDHx/EWsonbhFuNSBBxZ+zc
- HFPg==
-X-Forwarded-Encrypted: i=1;
- AL+hErHlwtliJycIWQ87JdIzaLP3/SA41jEB+0P0EefP/r+45nJRBrVCtNAcyd+ZAla/StVyiAwBxHbyyrf1@nongnu.org
-X-Gm-Message-State: APuU4Z/fC1Z/qU6X5/4/BWcuN+BQbnvhY3GXOCHaU5TDUO03E3/afKHP
- gSI4twS/hOTYVzBVibw8bnX4t5F41lfTPeqBV08kYbYdFWudBcXCkyUH55/+GlhJl3NpUqyiXLh
- euJyDZjvvEBnFpi0f+sd1fuKeiL24GQ1SWQ87xiXz22tj+gdYzVjTPKfMAA==
-X-Gm-Gg: AZFdTZdHLOt3niqFVGf41Bk4lpKLk/rJ9peETCyKrH8MMcm03bNnLHysHwfRI41RidR
- IKelbpBekoYlWAF14h+1zKXiR4Y8ErozogTMYUYZQb016un7rReokZzTB+/xJ/llwNWLHhsvlg+
- dkynJlXfQDJloBUgb4LNPOFwABUzuuv52iFgVDatEFiKS0Ham+Na/LzNIKM7HB6VbDlUwGAmskx
- zHv+ljhO7pFQPlRZJbhDU3NKhAqcYBTPJcga2n1kZ3fCQIAErjzu2I9EKTgRtOklZgs13YSS5rU
- NrNsohpbiCBH0TVMGmvSfURLYjEkGkMaE+9iwMz+ENy11qXJWyec3G4nh7ZvcJTtOgMbjonwGrZ
- VHaxmtS/mzzljcQfQ139y84eGdQHLmrgW4XB7R7SfYW/wVDqCt78pFWMRfMnMhzAsxlt62YdCMp
- z1ToatBsFp
-X-Received: by 2002:a05:701b:4253:20b0:181:73fc:e53 with SMTP id
- a92af1059eb24-1b5d71254dbmr11802349c88.29.1796681891920; 
- Mon, 07 Dec 2026 14:18:11 -0800 (PST)
-X-Received: by 2002:a05:701b:4253:20b0:181:73fc:e53 with SMTP id
- a92af1059eb24-1b5d71254dbmr11802322c88.29.1796681891219; 
- Mon, 07 Dec 2026 14:18:11 -0800 (PST)
-Received: from [192.168.68.101] ([152.250.131.216])
+ d=1e100.net; s=20260707; t=1796683465; x=1797288265;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=U8k+sQHF25Hbf6woHw8LGa3RouqnmqQO0nnskhdc1uQ=;
+ b=AdfeeTjDn/dEu715RaNdUmaNBny2Zbf7xDaJkrYPp63o24ordRWPBG/XFd+h62QayA
+ XqHXHZwNUtVVEUkQ4YStB+CRs12Uad49dA4R75JUvEDJdsXiQkNBqwbmZLq4ceTlBbL9
+ 57iYbMWLYdS8L/sd77F98tpqOfWF/KmTyXwiR8ZIZSg2t+P05xUVsCJpXResqCfckzQz
+ GTScq2lL1ONeRuZx/bnEe1Q10C4AXjKOteuIa6DiivToCyeZpHnEAEdb1qbPX2rsAOWJ
+ jE65Kn+R/Vk7x/RqyMam65vzqWQN/SOqszKLQUTE+cGhp3ckOT4dJzBnMaQbivka3ahx
+ t7Yg==
+X-Gm-Message-State: APuU4Z+9ouTsGnCqZqVULZk7BzKgFBaKBnJoD5bbBK7sU+db+uCF6dRL
+ uKnnU/inqUVp5zX/a0ibOi+h00MiTw+Bmn3FrQMkshDKc7YJXPqbGW4k7UqtKZc5jhfMcpP5sYa
+ oTdpS9VUFpvJ1z8vQ2Wofm2FaYMLyEVphMfcsOzot7uVjIjkQIEIH1xqsbYs3V30TfwNv
+X-Gm-Gg: AZFdTZdX0B1M9zeJFbHgg+o5vXuqcazNOfOttMLbZQmysCqfBgUm5No0L4nk0HTjRgQ
+ SYn6ikYfH5a9ZPsaEDHscPvWAQcPC87fUPrJP55Kqvkg+TozBfwFod7wvFzIhGZcebWnv4S/Xhi
+ 8oMP9OUiI5X1Rsbq8kiIrx+qcc/jk0ZddrWkOLxZVvowWINIZpFz2XEZgtyZ+Y7gjMA/I4hLD87
+ 3LgSfUDB+YPFNWTlG7EYW1yZQrZG5IHNADsBO4bZyvfKTXCmSy9j1vw7fLchZ+8ct1A7TlHCUl3
+ PKDDgvIRgW0tH0I53i9rEfo3WmHMkENxc8VkEj0TbXMDWI5MhG9wH1WiNnmxlGndRfPa01saKI1
+ 6tBz5Svx2AElx6CGz81CAlKchsAq3Cf6SrgVkxjkB+/+u6EoFwGvKWvjey4WRK/YkF2VVBO5dcN
+ V2R9jFcL9chz9Z1g==
+X-Received: by 2002:a05:620a:6491:b0:93e:dc30:6acc with SMTP id
+ af79cd13be357-94a826b7011mr1680407685a.11.1796683464625; 
+ Mon, 07 Dec 2026 14:44:24 -0800 (PST)
+X-Received: by 2002:a05:620a:6491:b0:93e:dc30:6acc with SMTP id
+ af79cd13be357-94a826b7011mr1680405185a.11.1796683463904; 
+ Mon, 07 Dec 2026 14:44:23 -0800 (PST)
+Received: from localhost.localdomain (pmd666.hd.free.fr. [82.67.153.177])
  by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1b5d63d04e7sm38828346c88.1.2026.12.07.14.18.08
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 07 Dec 2026 14:18:10 -0800 (PST)
-Message-ID: <8e1a3c2a-e604-4ccf-b220-b13419751648@oss.qualcomm.com>
-Date: Mon, 7 Dec 2026 19:18:07 -0300
+ 5b1f17b1804b1-4bc06c5206bsm19129855e9.13.2026.12.07.14.44.22
+ (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+ Mon, 07 Dec 2026 14:44:23 -0800 (PST)
+From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
+To: qemu-devel@nongnu.org
+Cc: Wei Liu <wei.liu@kernel.org>,
+ Magnus Kulke <magnuskulke@linux.microsoft.com>,
+ =?UTF-8?q?Doru=20Bl=C3=A2nzeanu?= <dblanzeanu@linux.microsoft.com>,
+ =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
+Subject: [PATCH] accel/mshv: Return -errno when vCPU creation fails
+Date: Mon,  7 Dec 2026 23:44:21 +0100
+Message-ID: <20261207224421.35493-1-philmd@oss.qualcomm.com>
+X-Mailer: git-send-email 2.55.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PULL 34/61] target/riscv/cpu.c: remove cpu->cfg.vlen
-To: Alistair Francis <Alistair.Francis@wdc.com>,
- "peter.maydell@linaro.org" <peter.maydell@linaro.org>,
- "alistair23@gmail.com" <alistair23@gmail.com>
-Cc: "richard.henderson@linaro.org" <richard.henderson@linaro.org>,
- "qemu-devel@nongnu.org" <qemu-devel@nongnu.org>
-References: <20240209105813.3590056-1-alistair.francis@wdc.com>
- <20240209105813.3590056-35-alistair.francis@wdc.com>
- <CAFEAcA8RFU+1DE80+QfaTUS+AYN9R1SPDEGF2EnkJZ_6hK9FOw@mail.gmail.com>
- <8dab9b449fa17b4fb89015a7f0c39dfe1459b746.camel@wdc.com>
-From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <8dab9b449fa17b4fb89015a7f0c39dfe1459b746.camel@wdc.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=GdSCDgXL c=1 sm=1 tr=0 ts=6b1730a4 cx=c_pps
- a=SvEPeNj+VMjHSW//kvnxuw==:117 a=wX2dV7Am6Ph+F2OxIKrMVQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=pGLkceISAAAA:8 a=bDdBU3oEAAAA:8 a=KKAkSRfTAAAA:8 a=JF9118EUAAAA:8
- a=97LVXn32xy8LqZ1M8FwA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=Kq8ClHjjuc5pcCNDwlU0:22 a=DN7SgORnOiO7RqxRx1GC:22 a=cvBusfyB2V15izCimMoJ:22
- a=xVlTc564ipvMDusKsbsT:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA3OCBTYWx0ZWRfXzTZR3XoAKZpl
- KpxugIMNiKsN/oG+XjN+UTX+IGDZwaPtVQMsRvvIJRQnXqIVo4UWuK5bZnjNvADwjAk5pTlOZuy
- A+SXb4n/+HAagnCOErQy20pOPEC0DNM=
-X-Proofpoint-GUID: vYiT9dN3gzUfvYLZqUqFsweYD-HHFljQ
-X-Proofpoint-ORIG-GUID: vYiT9dN3gzUfvYLZqUqFsweYD-HHFljQ
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA3OCBTYWx0ZWRfXwMc+Dx/aE0EG
- ZSKBrX83Klt/IzF/JVpv+ZF1+No7CMHtOYxcO45+fTo5zF3RbpR0gkP11UW3QfrBe+qOIXy9SRT
- FT3oQbcl9fppIzc2hIY7HYfntB33O3JVpCH5Md5augTXCeSa1Wmm287MhqhmYzLUdOdV54TIaI1
- MDHMtPSuFjiqtnakq8f6tMU7aOsiqsb2CoxdGAQ58enf+sg6u/ecjFAZ/xrE7VY5yVAotoyyv+g
- 1YhJQvzSaEo3NlOOrXGxvTwdNHVp3L1pJLKcgR0+vD58FwIVNW/BgbJZT5E04A1HnVjI/AgX6fv
- lLJHKwKCGW6xEDMjXLFtjatfY7Yqqtq6Gax9YhWoD7eIh0w+yT+xD1fVkKNNzxBC+V2faCjwbQk
- z0iXKbxuviAr/T+xhSs0fYrILEvOJyFpBfXn4zmhMe1SXYSg8s+dyae2CRcZqO4GyJfFbemd5Ad
- OCNPAJVpaPwUR5QENxw==
+X-Proofpoint-GUID: PCY3oLgzr4uFBAegS7QOzgXR8VRzRbmn
+X-Authority-Analysis: v=2.4 cv=bKyDs/+Z c=1 sm=1 tr=0 ts=6b1736c9 cx=c_pps
+ a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=EUspDBNiAAAA:8 a=Qo1f-W-duQGI9mpReIoA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=PEH46H7Ffwr30OY-TuGO:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA4MCBTYWx0ZWRfX0t/Q6cKOMZtB
+ q2oC3OpQE03y+6YtvdMDtjXku0ALqOwfFcnC73kwwqkMNfu1mNS5gbYnmJjrw9oUMr7wLagiJrM
+ sS40M8XlVBDyKm9UEA24oV97yzbAUuA=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA4MCBTYWx0ZWRfXxvVs3W77s4+E
+ mZXQEFyYEzT+UuV+X0WiiIhVHfeIUWhmK2io+qnnwm8imlDFK8Sf20in/+HrqOE1183evs13Q7a
+ dgrHvxrT2iM9gTYwwla3yeZjc6tc1yl64jc9jkM0GhiHAvZiD6jxIlXiG+qHB/6x3OgktmbGHl8
+ gggvaIQkGbpvN0fU89r2zODlh6G98hWQ953Isg9EiHAEjYpXPitHYbmzZdwWARbC5IjEzjWeoa6
+ Dd8lRjlLHdk3KPwYxla8SmfJAgYUOP4Ck6uebwOpXWUTb7ihUH3XQKqtMSippuLjX8d1/Fd1HDH
+ LUwOYhCmrz//4umzBCmFY+/IpUNs8s4060CIcIswyf0QBdlXrunr5xWRu9tbQepY8AXTJWKW6tb
+ iA9NcDdsSUY9fNqKusAoZ0fVGcV0ppOnfespLM17b70xisQItT1SPDEqME08tWdIhHd0jFH11vz
+ YTjG9Peq2W6esbHlfsQ==
+X-Proofpoint-ORIG-GUID: PCY3oLgzr4uFBAegS7QOzgXR8VRzRbmn
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 adultscore=0 priorityscore=1501 lowpriorityscore=0 clxscore=1015
- suspectscore=0 impostorscore=0 spamscore=0 malwarescore=0 bulkscore=0
+ impostorscore=0 bulkscore=0 phishscore=0 priorityscore=1501 adultscore=0
+ malwarescore=0 clxscore=1015 suspectscore=0 spamscore=0 lowpriorityscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070078
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070080
 Received-SPF: pass client-ip=205.220.168.131;
- envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
+ envelope-from=philmd@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
@@ -158,112 +146,52 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+Propagate the MSHV_CREATE_VP ioctl error from mshv_create_vcpu()
+through mshv_init_vcpu() instead of returning -1.
 
-On 12/1/2026 1:47 AM, Alistair Francis wrote:
-> On Tue, 2026-11-10 at 12:08 +0000, Peter Maydell wrote:
->> On Fri, 9 Feb 2024 at 11:14, Alistair Francis <alistair23@gmail.com>
->> wrote:
->>>
->>> From: Daniel Henrique Barboza <dbarboza@ventanamicro.com>
->>>
->>> There is no need to keep both 'vlen' and 'vlenb'. All existing code
->>> that requires 'vlen' is retrieving it via 'vlenb << 3'.
->>>
->>> Signed-off-by: Daniel Henrique Barboza <dbarboza@ventanamicro.com>
->>> Reviewed-by: Richard Henderson <richard.henderson@linaro.org>
->>> Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
->>> Message-ID: <20240122161107.26737-14-dbarboza@ventanamicro.com>
->>> Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
->>
->> Hi; I was looking at this code while investigating a Coverity
->> issue (CID 1467672) and noticed something a little odd:
-> 
-> Can you look at this Daniel?
+Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+---
+ accel/mshv/mshv-all.c       | 2 +-
+ target/i386/mshv/mshv-cpu.c | 5 +++--
+ 2 files changed, 4 insertions(+), 3 deletions(-)
 
-Sorry for the delay (msg was sent to the ventanamicro email that I don't
-follow that often anymore).
-
-
-I'll see what I can do.  Thanks,
-Daniel
-
-> 
-> Alistair
-> 
->>
->>> @@ -1816,22 +1815,21 @@ static void prop_vlen_set(Object *obj,
->>> Visitor *v, const char *name,
->>>           return;
->>>       }
->>
->> This property setter forbids values that aren't a power of 2:
->>      if (!is_power_of_2(value)) {
->>          error_setg(errp, "Vector extension VLEN must be power of 2");
->>          return;
->>      }
->> and that implicitly includes ruling out 0. But...
->>
->>> -    if (value != cpu->cfg.vlen && riscv_cpu_is_vendor(obj)) {
->>> +    if (value != cpu->cfg.vlenb && riscv_cpu_is_vendor(obj)) {
->>>           cpu_set_prop_err(cpu, name, errp);
->>>           error_append_hint(errp, "Current '%s' val: %u\n",
->>> -                          name, cpu->cfg.vlen);
->>> +                          name, cpu->cfg.vlenb << 3);
->>>           return;
->>>       }
->>>
->>>       cpu_option_add_user_setting(name, value);
->>> -    cpu->cfg.vlen = value;
->>>       cpu->cfg.vlenb = value >> 3;
->>
->> ...here we shift the user-provided value right by 3 without checking
->> that it's still non-zero. So the user can pass '2', for example, and
->> get past the validity check and set cfg.vlenb to 0 anyway.
->>
->>> diff --git a/target/riscv/tcg/tcg-cpu.c b/target/riscv/tcg/tcg-
->>> cpu.c
->>> index b580b83f9a..5618769a00 100644
->>> --- a/target/riscv/tcg/tcg-cpu.c
->>> +++ b/target/riscv/tcg/tcg-cpu.c
->>> @@ -298,7 +298,9 @@ static void
->>> riscv_cpu_validate_misa_mxl(RISCVCPU *cpu, Error **errp)
->>>   static void riscv_cpu_validate_v(CPURISCVState *env,
->>> RISCVCPUConfig *cfg,
->>>                                    Error **errp)
->>>   {
->>> -    if (cfg->vlen > RV_VLEN_MAX || cfg->vlen < 128) {
->>> +    uint32_t vlen = cfg->vlenb << 3;
->>> +
->>> +    if (vlen > RV_VLEN_MAX || vlen < 128) {
->>>           error_setg(errp,
->>>                      "Vector extension implementation only supports
->>> VLEN "
->>>                      "in the range [128, %d]", RV_VLEN_MAX);
->>
->> Here it looks like we will catch the 0 later, but it seems
->> inconsistent
->> to do half the property validity check in the setter function and
->> then half of it later on in realize. Plus the property and its setter
->> are present in the base class, but we only do the realize-time
->> validity
->> checks for TCG.
->>
->> (The Coverity issue is in code that implicitly is relying on
->> cfg->vlenb being non-zero, because it passes it to ctzl() to get
->> a shift count, so vlenb == 0 would be UB. I'm going to mark it
->> a false positive because we do still sanitize vlenb in the
->> TCG realize function.)
->>
->> thanks
->> -- PMM
+diff --git a/accel/mshv/mshv-all.c b/accel/mshv/mshv-all.c
+index cd5b5d186313..0aab071457b4 100644
+--- a/accel/mshv/mshv-all.c
++++ b/accel/mshv/mshv-all.c
+@@ -513,7 +513,7 @@ static int mshv_init_vcpu(CPUState *cpu)
+ 
+     ret = mshv_create_vcpu(vm_fd, vp_index, &cpu->accel->cpufd);
+     if (ret < 0) {
+-        return -1;
++        return ret;
+     }
+ 
+     mshv_arch_init_vcpu(cpu);
+diff --git a/target/i386/mshv/mshv-cpu.c b/target/i386/mshv/mshv-cpu.c
+index c145bbc447b3..9f1b9a053ee3 100644
+--- a/target/i386/mshv/mshv-cpu.c
++++ b/target/i386/mshv/mshv-cpu.c
+@@ -2239,8 +2239,9 @@ int mshv_create_vcpu(int vm_fd, uint8_t vp_index, int *cpu_fd)
+     };
+     ret = ioctl(vm_fd, MSHV_CREATE_VP, &vp_arg);
+     if (ret < 0) {
+-        error_report("failed to create mshv vcpu: %s", strerror(errno));
+-        return -1;
++        ret = -errno;
++        error_report("failed to create mshv vcpu: %s", strerror(-ret));
++        return ret;
+     }
+ 
+     *cpu_fd = ret;
+-- 
+2.55.0
 
 
