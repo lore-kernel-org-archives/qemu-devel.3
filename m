@@ -1,86 +1,86 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB658606A31D
-	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 19:17:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E823606A31D
+	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 19:17:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EwDG8Ah/;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=C/916Ybj
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dv5JvM7P;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=l/lIYulS
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xaeDM-0001iY-Ou; Mon, 07 Dec 2026 14:17:33 -0500
+	id 1xaeD9-0001Xa-1h; Mon, 07 Dec 2026 14:17:21 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xaeCo-0001Uw-Ui
- for qemu-devel@nongnu.org; Mon, 07 Dec 2026 14:17:00 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xaeCq-0001V3-AL
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 14:17:04 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xaeCn-0005ka-8f
- for qemu-devel@nongnu.org; Mon, 07 Dec 2026 14:16:58 -0500
+ (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xaeCo-0005t2-Ov
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 14:17:00 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796671017;
+ s=mimecast20190719; t=1796671018;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=QqpsWN+usb8CsnHvxuxsSgteWRqwt6DTZIbo94Ob8so=;
- b=EwDG8Ah/cniG4y9R/mjCJNbyM2jCR1QznDdr48+p/Daddswmxc384RDeUcvMTKRgmh/SWj
- UTGSoS9bZduiMAyDRp103XuVlVfXnsONSqbQMs3sad27Qj7EqTLJdfgNT8Cm57p9jTM9Ao
- SSMp0g116Lae/vAM0Bt4rNW1EHNIuuw=
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
- [209.85.222.198]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=U0s+bJZLWlIFM3ctmTsgbPWN4ISp63XcktvXhmW1kSw=;
+ b=dv5JvM7PRvdmHFbinUf3y+WphAzc1pO3sVnMUxlgJfm0mgRQ+eiA3jsNUerEmKGGcHuD30
+ u4GD/uzl3rGCE3v1TLzxsjdgVqWmo+iPQWO1jSNAHZ1yjlhquRKwDtoGL+Caj4ZnJKLrr1
+ yHNFMjLFMyWtMlxMi1/NkxMbWzy9Qt0=
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
+ [209.85.222.199]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-570-5q5edTpJMnugUlwahx4CYA-1; Mon, 7 Dec 2026 19:16:54 +0000
-X-MC-Unique: 5q5edTpJMnugUlwahx4CYA-1
-X-Mimecast-MFC-AGG-ID: 5q5edTpJMnugUlwahx4CYA_1796671014
-Received: by mail-qk1-f198.google.com with SMTP id
- af79cd13be357-93f33438950so689479285a.1
- for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 11:16:54 -0800 (PST)
+ us-mta-247-NT6aekH4OauNmzxOH2rDXQ-1; Mon, 7 Dec 2026 19:16:56 +0000
+X-MC-Unique: NT6aekH4OauNmzxOH2rDXQ-1
+X-Mimecast-MFC-AGG-ID: NT6aekH4OauNmzxOH2rDXQ_1796671015
+Received: by mail-qk1-f199.google.com with SMTP id
+ af79cd13be357-949b0d3232fso530184185a.1
+ for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 11:16:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1796671014; x=1797275814; darn=nongnu.org;
+ d=redhat.com; s=google; t=1796671015; x=1797275815; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=QqpsWN+usb8CsnHvxuxsSgteWRqwt6DTZIbo94Ob8so=;
- b=C/916YbjnEH3ajn5yPYcqCz4OwQjKHejMt8jM2m3xWjZ9SWc0T2RLGXq5hb7oymnoY
- RTDozyLdNoWGKYBCKwNlp0C37MKX62lX95CpsISwFFkawmmlBjTboNw1SSQeTYJKK+Mx
- Hr3Y4kPOOzWpExF1Qcnswr0lzEHnbclWfUzpC6k/UtN5T7flY0gpyqd4SpMGp2aeB3yE
- 9/WeUOqPApPVSgI2Qw2L0eigAq2GdaTktcNJnBYuKO9I4vBK3SfW7BOFxhFoJ13e/sLI
- ym9NWWhWW8b7SE7hnzQClbzniYhCGiXiPIi/D4YmIlitNHij4vvJU5hY9flrHTxTvpix
- CaMA==
+ bh=U0s+bJZLWlIFM3ctmTsgbPWN4ISp63XcktvXhmW1kSw=;
+ b=l/lIYulSOHiKtZGDBsXKE9vkcRCzPmWKX4/rtl6JRWpxGpy34PHIK23/kEiV7GFneK
+ sBH0DnUlnwWZ1UtRmLNKMJCfcBOY8Qx7cEOkL1ONhGvgc/S8P+9xW9Oypbs5KEE2m7T6
+ 1wznVz1JO7p1ixjGayQdHVIOcj2qGYwf21iZXboFlv2evik1RlzsOTgEPi/LHRUFViZJ
+ tcVzzaYfkISYylgn+J3TqnEwAIiK0is4+CAW55x5NR9fkDGV+N8t1SmpPKRGVfwK82dg
+ nDoxtuI8a07sC1Voav9te6YCkaFglET7XgKCh6VU67HmLIDG+uDfSanJzTLTLs9eL5tQ
+ is8A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796671014; x=1797275814;
+ d=1e100.net; s=20260707; t=1796671015; x=1797275815;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=QqpsWN+usb8CsnHvxuxsSgteWRqwt6DTZIbo94Ob8so=;
- b=Y3CXMtS0ks1hfTkg9RhcXI/MpHDBlfPiaKjHawJXyXGK5viK1HvHtNq/dop+30xsz+
- 3XW19VDxW4DQ2jd3QEAZ01Z2hDyhNBccGjsQAJ3qNheQQX9G72kCot9fXHYuhQupWatw
- eZhyOqqtqtLpoxsne/MzVIbsGR4+HfUCAvjZf3hq1JNNYnPq/7fjSEubNt1PBqeCUEyi
- BPlnlpnyq3AvCviQMScN7nc1q5wj0xw6ruDmUXTNlcB/NHJG5kRBrNjfnaZU+r50WGfa
- nU6YL8sYK/XHN9cdhZ/peizC/v+UhjxxdCMtM2KzfwNrtEAgGQ+sm5lC0ZbILyleT0Uj
- UzjA==
-X-Gm-Message-State: APuU4Z/r4qySfRzFP4y4mqzFbSSp0pl5gD7u09TWKFBex8FAQFYeNuiP
- bTpZe/tBPfJnfcBsFe2TwFLxJ0F1DzBMFdYZXCleUvsr73Ejm6ewt6Iu75t1+tmYC0oBbeKlD4k
- lfrNSVE4Zq4DthdLOr2oeYYfHE3tGheD2jwzMoOiul8hizkQVxWieNaaZk3sUmajhI8WbM50a3E
- vGPKthEonmdpoG5DfNGJ+ZEnw1GN+3YsDjo2ua3Q==
-X-Gm-Gg: AZFdTZdzHwxq3QpNN+COzPsH4kvGil48NNdfnDe33CB6uPV5IVDOW73NAZKnfgXRqUS
- TJfOFHU8vDqsD3140qXHquBcmTb5vnVq29mdGdcGbQLpLdheMiVqU/Z489m/Vi7qC71rplPfvo2
- 9tTqq6PLdr2UdKNfQirRQv/+yWtqMBIPF6AKPNpkIeWQF2hzvcYmrzsgVseMy6frQZsQN15ATIA
- 56B0fPtzCg3BQGI/JrDieCB2TkjNDxdR0BfOjBhacOnEn59ffZaLbZoqEyI6NJe6YjulJMXyN6E
- bNKW4sjfBSBvscZgsqdIwdfSTjMW3P1WGgqcbO1JPbKMFncm1wYL0OgKdHtryjYj703+8SdGqui
- J5sRDM9fw3VcJI0GQvO+va/xP8v7meskVUakMzXEkx7fS
-X-Received: by 2002:a05:620a:461f:b0:93e:cd74:33b with SMTP id
- af79cd13be357-94a827e28c6mr1739931585a.27.1796671013768; 
- Mon, 07 Dec 2026 11:16:53 -0800 (PST)
-X-Received: by 2002:a05:620a:461f:b0:93e:cd74:33b with SMTP id
- af79cd13be357-94a827e28c6mr1739925785a.27.1796671013125; 
- Mon, 07 Dec 2026 11:16:53 -0800 (PST)
+ bh=U0s+bJZLWlIFM3ctmTsgbPWN4ISp63XcktvXhmW1kSw=;
+ b=YB/6lTQieonot/bVUWcVYF3eXXFXNacMSGc91WRr4EAO6ssnEjLAj9QSX3niRcyu0N
+ sCO4ocnvdhPddhMdiiu50rHmiWM3n2kkUOog7kH6TGHsagPrf0m2+z0pVNVcCGyluf9c
+ /m0SFq9H6H+qtsLNIZL0pBdKs5kB7epV8X5Em5uaInGJMDrVzd0WCv3wFdd70GY4rSc/
+ YifBWNysLosrCP71pml9uU1aC0jBXok3I+gnqnlEUR66acQzRMKeOaOFQ3UZYX33U24B
+ /EZAbSNmhc/A/ISbT6husAH7ms7LbSN+ealiUTZzanzugTX8DKWbEiD9oA8S8M2SuTlX
+ +Fqw==
+X-Gm-Message-State: APuU4Z9Ty/rzZPe8UQ4rlTekq8QUn2x+TByNP+wzedPxuNaVi7Hwm56w
+ 2upvkGDa8muMV6a10aegwZvnpyhdhCeEeuY4sXEMgsy/yqmKRf58a53BmP2nh2OkwZInbqpozUV
+ EUjIKAfUZD2HnO6gTxV+WBV/D4xZjT35Ps+O6jaIHVPAl6bvlra5E0pXUHcQYtl09g+SfyPLHoR
+ xJUyqChWpBU+HPhmsPm4YXZVHX8/yKtpibVm+VxQ==
+X-Gm-Gg: AZFdTZcIyDSA72hjaXLAr8ZJpLR+h1WnMDB0E8yJKSypg7VZl11vap6/4XTbGlSO3wq
+ 8wVI3o8lgCYYayVvA+lycftBj/vz4WtT+R6VujnGwMuTICQr62RlCORKuQ+dgoPhF9ptbe3BZ6H
+ iw+jygdPrTTxM76v46Y1ImeZR+/yWUVbVcRjZtYc5ENI6SluM5m/WtILmhgN5GxwVJSBzUn7W4Z
+ TzzAK2vbwPyXu3MgnJ4BQW0H6Wlk6jEKgyd27u729osr8p90MSH9ukMhJCzR+J8f9aSlALMZeCa
+ 1rwuovOrNe8Xn/1DexpZE0HmwKAKAboypWYdYz/B6z9vpidivkTaKQyBX+iUI5EP5pxYYpEJ/nn
+ xQ/+Hcz9PTkzjQfEDLdaA2B8xbjHUiwljEdO8tK2A4KuI
+X-Received: by 2002:a05:620a:6604:b0:94a:7baf:a2c6 with SMTP id
+ af79cd13be357-94a82f55ccamr1568771585a.80.1796671015268; 
+ Mon, 07 Dec 2026 11:16:55 -0800 (PST)
+X-Received: by 2002:a05:620a:6604:b0:94a:7baf:a2c6 with SMTP id
+ af79cd13be357-94a82f55ccamr1568766385a.80.1796671014618; 
+ Mon, 07 Dec 2026 11:16:54 -0800 (PST)
 Received: from localhost ([142.188.212.246]) by smtp.gmail.com with ESMTPSA id
- af79cd13be357-94a7f52638csm1000632985a.43.2026.12.07.11.16.49
+ af79cd13be357-94a7f389ccasm999760585a.2.2026.12.07.11.16.53
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 07 Dec 2026 11:16:49 -0800 (PST)
+ Mon, 07 Dec 2026 11:16:54 -0800 (PST)
 From: Peter Xu <peterx@redhat.com>
 To: qemu-devel@nongnu.org
 Cc: Jiri Denemark <jdenemar@redhat.com>, Serge Hallyn <sergeh@kernel.org>,
@@ -89,24 +89,24 @@ Cc: Jiri Denemark <jdenemar@redhat.com>, Serge Hallyn <sergeh@kernel.org>,
  Vladimir Sementsov-Ogievskiy <vsementsov@yandex-team.ru>,
  =?UTF-8?q?Daniel=20P=20=2E=20Berrang=C3=A9?= <berrange@redhat.com>,
  Haresh Khandelwal <hakhande@redhat.com>
-Subject: [PATCH RFC 03/21] migration/postcopy: Convert postcopy_do_resume() to
- take errp
-Date: Mon,  7 Dec 2026 14:16:26 -0500
-Message-ID: <20261207191644.1521268-4-peterx@redhat.com>
+Subject: [PATCH RFC 04/21] migration/postcopy: Move resume path main channel
+ setup to thread
+Date: Mon,  7 Dec 2026 14:16:27 -0500
+Message-ID: <20261207191644.1521268-5-peterx@redhat.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261207191644.1521268-1-peterx@redhat.com>
 References: <20261207191644.1521268-1-peterx@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=peterx@redhat.com;
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=peterx@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -30
 X-Spam_score: -3.1
 X-Spam_bar: ---
 X-Spam_report: (-3.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.257,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
  SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -126,87 +126,84 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Simple refactor to make it take an Error**.  No functional change intended.
+Postpone the main channel operations (including return path re-init) into
+the migration thread, paving way for handshake to happen for resume.
+
+Now migration_outgoing_resume() can't fail, remove Error** and retval.
 
 Signed-off-by: Peter Xu <peterx@redhat.com>
 ---
- migration/migration.c | 23 ++++++++++++-----------
- 1 file changed, 12 insertions(+), 11 deletions(-)
+ migration/migration.c | 26 +++++++++-----------------
+ 1 file changed, 9 insertions(+), 17 deletions(-)
 
 diff --git a/migration/migration.c b/migration/migration.c
-index 2b420c2140..28a3eeb330 100644
+index 28a3eeb330..6457d8025a 100644
 --- a/migration/migration.c
 +++ b/migration/migration.c
-@@ -3107,7 +3107,7 @@ static bool migration_outgoing_resume(MigrationState *s, Error **errp)
+@@ -3075,19 +3075,10 @@ static int postcopy_resume_handshake(MigrationState *s)
+     return -1;
+ }
+ 
+-static bool migration_outgoing_resume(MigrationState *s, Error **errp)
++static void migration_outgoing_resume(MigrationState *s)
+ {
+-    ERRP_GUARD();
+-
+     /* Resume only happens with postcopy */
+-    migration_rate_set(migrate_max_postcopy_bandwidth());
+-
+-    if (!qemu_file_set_blocking(s->to_dst_file, true, errp)) {
+-        return false;
+-    }
+-
+     assert(migrate_postcopy_ram());
+-    open_return_path_on_source(s);
+ 
+     /*
+      * This needs to be done before resuming a postcopy.  Note: for newer
+@@ -3102,8 +3093,6 @@ static bool migration_outgoing_resume(MigrationState *s, Error **errp)
+     migrate_set_state(&s->state, MIGRATION_STATUS_POSTCOPY_RECOVER_SETUP,
+                       MIGRATION_STATUS_POSTCOPY_RECOVER);
+     qemu_sem_post(&s->postcopy_pause_sem);
+-
+-    return true;
  }
  
  /* Return zero if success, or <0 for error */
--static int postcopy_do_resume(MigrationState *s)
-+static bool postcopy_do_resume(MigrationState *s, Error **errp)
+@@ -3111,6 +3100,13 @@ static bool postcopy_do_resume(MigrationState *s, Error **errp)
  {
      int ret;
  
-@@ -3117,9 +3117,8 @@ static int postcopy_do_resume(MigrationState *s)
-      */
-     ret = qemu_savevm_state_resume_prepare(s);
-     if (ret) {
--        error_report("%s: resume_prepare() failure detected: %d",
--                     __func__, ret);
--        return ret;
-+        error_setg(errp, "resume_prepare() failure detected: %d", ret);
++    if (!qemu_file_set_blocking(s->to_dst_file, true, errp)) {
 +        return false;
-     }
- 
++    }
++
++    migration_rate_set(migrate_max_postcopy_bandwidth());
++    open_return_path_on_source(s);
++
      /*
-@@ -3131,9 +3130,9 @@ static int postcopy_do_resume(MigrationState *s)
-      */
-     ret = postcopy_preempt_establish_channel(s);
-     if (ret) {
--        error_report("%s: postcopy_preempt_establish_channel(): %d",
--                     __func__, ret);
--        return ret;
-+        error_setg(errp, "postcopy_preempt_establish_channel() fail: %d",
-+                   ret);
-+        return false;
+      * Call all the resume_prepare() hooks, so that modules can be
+      * ready for the migration resume.
+@@ -4098,10 +4094,7 @@ void migration_start_outgoing(MigrationState *s)
+     Error *local_err = NULL;
+ 
+     if (s->state == MIGRATION_STATUS_POSTCOPY_RECOVER_SETUP) {
+-        if (!migration_outgoing_resume(s, &local_err)) {
+-            goto fail;
+-        }
+-        /* If resume succeeded, we're done */
++        migration_outgoing_resume(s);
+         return;
      }
  
-     /*
-@@ -3142,11 +3141,11 @@ static int postcopy_do_resume(MigrationState *s)
-      */
-     ret = postcopy_resume_handshake(s);
-     if (ret) {
--        error_report("%s: handshake failed: %d", __func__, ret);
--        return ret;
-+        error_setg(errp, "handshake failed: %d", ret);
-+        return false;
+@@ -4114,7 +4107,6 @@ void migration_start_outgoing(MigrationState *s)
+         return;
      }
  
--    return 0;
-+    return true;
- }
- 
- /*
-@@ -3203,10 +3202,11 @@ static MigThrError postcopy_pause(MigrationState *s)
-         } while (postcopy_is_paused(s->state));
- 
-         if (s->state == MIGRATION_STATUS_POSTCOPY_RECOVER) {
-+            Error *local_err = NULL;
-             /* Woken up by a recover procedure. Give it a shot */
- 
-             /* Do the resume logic */
--            if (postcopy_do_resume(s) == 0) {
-+            if (postcopy_do_resume(s, &local_err)) {
-                 /* Let's continue! */
-                 trace_postcopy_pause_continued();
-                 return MIG_THR_ERR_RECOVERED;
-@@ -3216,6 +3216,7 @@ static MigThrError postcopy_pause(MigrationState *s)
-                  * pause again. Pause is always better than throwing
-                  * data away.
-                  */
-+                error_report_err(local_err);
-                 continue;
-             }
-         } else {
+-fail:
+     migration_connect_error_propagate(s, local_err);
+     if (s->error) {
+         error_report_err(error_copy(s->error));
 -- 
 2.56.0
 
