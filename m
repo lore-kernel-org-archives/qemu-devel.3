@@ -1,86 +1,86 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01CDC606A31D
-	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 19:18:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB135606A31D
+	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 19:18:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=O/CobCtU;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=BRaMBtr5
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=J8lngPTP;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=gQolh8FZ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xaeDI-0001dV-Ha; Mon, 07 Dec 2026 14:17:28 -0500
+	id 1xaeDU-0001rk-4X; Mon, 07 Dec 2026 14:17:40 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xaeD2-0001X0-Pn
- for qemu-devel@nongnu.org; Mon, 07 Dec 2026 14:17:16 -0500
+ (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xaeDH-0001dQ-GK
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 14:17:28 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xaeD0-0006RO-Fh
- for qemu-devel@nongnu.org; Mon, 07 Dec 2026 14:17:12 -0500
+ (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xaeDE-0007aH-OU
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 14:17:27 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796671030;
+ s=mimecast20190719; t=1796671044;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=sgpbFBElGhyyHgV5aT5G2yRZgTPv5cZwGWYOm+ytk8c=;
- b=O/CobCtURfgmNGSgAUS8IVqrzfjAYwK+73apHuVUF+gG9eiiB8LdQxO16P+AhZA9aqnFTL
- 3bVZO1a1qClOEP5MuGwHjzFMZ8kwu9YkHE8grt+c26TOEjhMzGuJlmENefUWOiv4QlD6JT
- qMqc4dxwTNm2KJWjRZaxFguMPibm2q0=
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com
- [209.85.160.200]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=moStSN8qloSM1R9nZPGWi7yze64CZSZNYX7xrjHDcuw=;
+ b=J8lngPTPA5MQZ+hoUIh1Fl+/zVz0xQ+KnGCF67hfvFiieeijmw3nun/dbfAZhrAJoBRsdi
+ 5ic1DnYBPpt4A+0bho1rXdyecT1MwKOVyN8F7TLyq4soxCitI8JQdSM5pVQCFBVFuc2p0g
+ +fPE0MXyLooBVYLplA2zXxng83D41KI=
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
+ [209.85.222.198]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-152-tcNZzyptNoygJ75w6AR9Nw-1; Mon, 7 Dec 2026 19:17:06 +0000
-X-MC-Unique: tcNZzyptNoygJ75w6AR9Nw-1
-X-Mimecast-MFC-AGG-ID: tcNZzyptNoygJ75w6AR9Nw_1796671026
-Received: by mail-qt1-f200.google.com with SMTP id
- d75a77b69052e-55ca6405c20so2750871cf.1
- for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 11:17:06 -0800 (PST)
+ us-mta-20-UzGNfH8nMOCFl6-jPglxjA-1; Mon, 7 Dec 2026 19:17:20 +0000
+X-MC-Unique: UzGNfH8nMOCFl6-jPglxjA-1
+X-Mimecast-MFC-AGG-ID: UzGNfH8nMOCFl6-jPglxjA_1796671039
+Received: by mail-qk1-f198.google.com with SMTP id
+ af79cd13be357-94a7d3639f5so588967185a.0
+ for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 11:17:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1796671026; x=1797275826; darn=nongnu.org;
+ d=redhat.com; s=google; t=1796671039; x=1797275839; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=sgpbFBElGhyyHgV5aT5G2yRZgTPv5cZwGWYOm+ytk8c=;
- b=BRaMBtr5Z7dsvZ3wnQWXB7cxlrN5KSdjJ6PRqwM8BF0pCD0ZpawIfSgMrxSH9Fp7A7
- o5XEJo04cWZaAat9MNXWxt2MwHkmu6zEW+NeUHBSOlZNlmQH7N7mTbQYO0VQFfhmkTjC
- 59XMuFPQ1+1zEXsF+ij6eJGyWPiKGKxq+Px25Gyj8cmSWXPKgz8ocGk1MMt8l+lulwJ6
- EOJFc72hqxcnEeaegx2MaJdX2wTTUkHrD7zd6AuvC8z0lgfQATl9mgT56liA11BKybBE
- EPLF+lthgO8Y+uQ6Dj4x0ZXUsoMk+b3EcnToH1/Y77J3+ZtuJtaxy9dS/XT+v/OEGu3w
- LoRA==
+ bh=moStSN8qloSM1R9nZPGWi7yze64CZSZNYX7xrjHDcuw=;
+ b=gQolh8FZw7z2UxsTj0RepnQF9nGWNwSuEnBbqG9a3VfO/nUofs4f9cXr6GNkKpPt+f
+ /nZHYm6v9oqJu7sJKYlavjp9/vuxkTXFdb3T51xwRI8kT1xDk4g1Fg5xHu29b5ZK92UQ
+ MTTKGqWfsw2BdrOCL/x5vQbewsEmykP4ALfFa/nyqPPxQ0WCkvh0ZWF0QE+Vn6GDNRnO
+ DKGZNp+W0oTVb1tzF5qC9T/YvxJom42+68ILSgDX7OEopCBAcfSzW391CAikIAX6Gx/i
+ EOO4BYI2/gGSmXjpyysxAJnCN6NAgQnzVxOztLAQRqq/SOCAK/QAFY2ONjW6fVRlZ3DG
+ yh2A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796671026; x=1797275826;
+ d=1e100.net; s=20260707; t=1796671039; x=1797275839;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=sgpbFBElGhyyHgV5aT5G2yRZgTPv5cZwGWYOm+ytk8c=;
- b=PMY0BniqCKTWgqW5Fp9KsGRJlAm3VL5fzqk0e3zkMX1WtNWb80dX4UAjcUPub+uwG2
- 7GBIQVRtd4yzmA61ebgERh+rOpekN0uhtW24rGYtugk3fn1JEwxK7WWCqK9dfFUqrzTq
- 0s7SrVn945A59TlFkg9RKfw5lbtox/TxTkp++XX6sogaqImS0HIxSn/0aheDZIxAFQ7v
- R8D8MxbXl0jL1nd8htjXWaUxflrRmb/BepTDLPIJCHl0ohOeHG1xnTATKBdOGE1iJZUd
- zq2uTLglWP0APsA2p249QjZKT0ni//sBLyG+jxkBfiVR2anFn+edpHtJ6EZpayQCEmx7
- F1Fw==
-X-Gm-Message-State: APuU4Z+KMAt4MLGGU99kAyui5OaFP3IgrRqG5whn0/HC2w1sVGC7oz5/
- JUMLbf+4a0pvt0DUUrosIzOVgv8IrGlpbMhG2fK6EWJga/qT+RZWDQqygW9+dlvTVW1tHrgL+h0
- e3VHc+vblr+oKqzNegCo2PQAdWsWL6WZDi32b0kVgOz0rmk4F+SPmAD7WCrZ1Q6BAshwzePl0EN
- GqrqzuWokQexayJdCrSq5qFra+rAjKH2cMEXC6dA==
-X-Gm-Gg: AZFdTZdP150ScoHudbpCmd1opaLhjefObOnFNAt72ahVcnYEQ7elcNuBCNDFOFz6abk
- ie6QonZinzr1FHicNTa12rE/alhOY9TBlD3OTrIMUwrWDHLtvvpnpoXSLZgW6DfXyd97iVskgfK
- U+jLKBPoCwGzXKcwqauakjBF8muqKkBOJ1y1wY4Sf0bfs7L93d81+mTzsmSf+Sq8y+LAdO1RsAD
- Uagg/LIrHuXbzDRLM9lvjaZBdk9Il07xoY5XQ0s/HlvmI8egnRuKZCKNi0l2koL6cM1gV13bYte
- rTBsiaC5n7ymhxdYncbA2x3Qxoi54k7QQbgc4eeEARhk8Luy1Jejdy7oXlngJetcbfmTs/K5vXc
- 8zxfHZ9DEzuzwdfHJ5roPvyBXAIKxlH4Uq7Glyy2Vb8hl
-X-Received: by 2002:a05:622a:5289:b0:55c:aee9:4f69 with SMTP id
- d75a77b69052e-55e67a222c3mr7557461cf.5.1796671025493; 
- Mon, 07 Dec 2026 11:17:05 -0800 (PST)
-X-Received: by 2002:a05:622a:5289:b0:55c:aee9:4f69 with SMTP id
- d75a77b69052e-55e67a222c3mr7556811cf.5.1796671024806; 
- Mon, 07 Dec 2026 11:17:04 -0800 (PST)
+ bh=moStSN8qloSM1R9nZPGWi7yze64CZSZNYX7xrjHDcuw=;
+ b=N/F5yahEvo9cUlSCeYebZV/kp5F3v6TEIMxd0RgKFAVL1f5QBwfWXlNwdWm0XIXVSN
+ LSF3DHH1HuLn7wR9eE4DpBb0Q9GSku+CCuJRsj5ukMmba5GlsAw2/NxN+Ym3AjIcBcaQ
+ BryHTERiTwpe87vZJxK2JRFtsUSam9xVHOGd89bC7XtF016wr2TqXIcSP25p4bwALIVd
+ pcGVuJb8sVpQ72JjCK/KuKU3EripaTndlvWHVYpDpc0pUALHLOcBJCMXE/0r+OrZXv6f
+ Hrat97cHEFlXyqiCARkxXz5B3OlHAcSsCHt5S0Fn3OLJq6/rkg6M8jCZ+LFWMFlnjjoV
+ /pog==
+X-Gm-Message-State: APuU4Z/5YL5/t60yNF6I+yZp7p4GeHG7dSSH1RTKLOPdRSHxcqhSGjKN
+ EbqGlsJ5eo6j/XZl0jKPZ6YymYGoave/vkzwwqn1FSteiomBUKS5LoTHLruq+0Kn5sjBXHbuPuS
+ 10VnYzzWfWfuegvrPOH3imS6+FA3vARVeVADeF3zOKUqzrKAq9AER2mOLuetco46CkKewW02S5W
+ WGnEShCzCJb/iVtwVGzWptMbbbVuXg2oxVYkuFAQ==
+X-Gm-Gg: AZFdTZeGG2deXrqBp9ufZERKfWk3IJYDSkraUMNImL1X/vdMBxELGmhsqOn2Dnym08S
+ qiw5yGHyK4Dwt5/HTS3PThZxzzTiwQB1s93MUq80cATQU+D8L0ixfyVN5Sj/if/wJy7l/1HBG7W
+ qmg2toNbsVhLqVSmx3thPsDMpxfmlX5pUdQ9uBccOcaDW2Wjbs0/0eoT3z5UwzFpWdyuybqTeOw
+ IRSmMQMzrxLjeQzL38eQFTdF9LeYidpQws+Xus+t0sxRb+2ZaZ+Gg14MDN5U59RS3c6iR35nfVG
+ 6IRwcRInAojuLw4GxJw4g3odJYvhlSZIV9/MXR/C/Wi3htKPB0TN9M+nLp6/L3I8HGc93TMkHRK
+ TxyBDHmcGzuJiyKh7txH+6mE49ga0SuxtIn83pqaVgrzt
+X-Received: by 2002:a05:620a:4725:b0:940:e34a:aead with SMTP id
+ af79cd13be357-94a826908e9mr1768502985a.5.1796671039299; 
+ Mon, 07 Dec 2026 11:17:19 -0800 (PST)
+X-Received: by 2002:a05:620a:4725:b0:940:e34a:aead with SMTP id
+ af79cd13be357-94a826908e9mr1768495185a.5.1796671038478; 
+ Mon, 07 Dec 2026 11:17:18 -0800 (PST)
 Received: from localhost ([142.188.212.246]) by smtp.gmail.com with ESMTPSA id
- d75a77b69052e-55e36687d84sm99656191cf.24.2026.12.07.11.17.03
+ af79cd13be357-94a7f52638csm1000719285a.43.2026.12.07.11.17.17
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 07 Dec 2026 11:17:04 -0800 (PST)
+ Mon, 07 Dec 2026 11:17:17 -0800 (PST)
 From: Peter Xu <peterx@redhat.com>
 To: qemu-devel@nongnu.org
 Cc: Jiri Denemark <jdenemar@redhat.com>, Serge Hallyn <sergeh@kernel.org>,
@@ -89,10 +89,9 @@ Cc: Jiri Denemark <jdenemar@redhat.com>, Serge Hallyn <sergeh@kernel.org>,
  Vladimir Sementsov-Ogievskiy <vsementsov@yandex-team.ru>,
  =?UTF-8?q?Daniel=20P=20=2E=20Berrang=C3=A9?= <berrange@redhat.com>,
  Haresh Khandelwal <hakhande@redhat.com>
-Subject: [PATCH RFC 10/21] migration/multifd: Refactor multifd_send_setup()
- failure path
-Date: Mon,  7 Dec 2026 14:16:33 -0500
-Message-ID: <20261207191644.1521268-11-peterx@redhat.com>
+Subject: [PATCH RFC 18/21] migration/handshake: Introduce v1 protocol
+Date: Mon,  7 Dec 2026 14:16:41 -0500
+Message-ID: <20261207191644.1521268-19-peterx@redhat.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261207191644.1521268-1-peterx@redhat.com>
 References: <20261207191644.1521268-1-peterx@redhat.com>
@@ -126,144 +125,625 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Firstly, let it take an Error** to report error.
+Implement handshake v1 on top of the message format: both sides exchange
+the list of sub-features they support, settle on the subset, then run each
+of them in turn.  Either side can remove some feature, or decide to fail
+the migration if some feature is required instead.
 
-We used to have it do either setting FAILING or error propagate.  The
-caller can do it now and it should only report the Error** instead.
+ # Source sends its own list of features
+ Send: { "type": "features-list",
+         "contents": { "features": [ "feat1", "feat2", "feat3", ... ] } }
 
-One channel_created variable is needed to keep our old behavior on failure
-case, but note that we used to try to always create N channels even if
-something failed, now we stop at the 1st failure and keep the Error** to be
-reported upwards.  Hence, we need the new variable to remember how many
-channels we have created with no error and wait for them.
+ # Dest responds with its preferred list of features
+ Recv: { "type": "features-list",
+         "contents": { "features": [ "feat1", "feat2", "feat4", ... ] } }
+   (note: normally dest may not send feat4 at all if it notices src
+    missing it.. but trying to give an example to demostrate the subset
+    calculation..)
+
+ # Source sends final list of features to use
+ Send: { "type": "features-list",
+         "contents": { "features": [ "feat1", "feat2" ] } }
+
+ # Dest ack
+ Recv: { "type": "ok" }
+
+ (for each feature... do below)
+
+ # Source starts handshake feature "feat1"
+ Send: { "type": "feature-start", "contents": { "name": "feat1" } }
+
+ # Dest ack
+ Recv: { "type": "ok" }
+
+ # (feature protocol happens... offered in feature handlers)
+
+ # Source ends the handshake process of "feat1"
+ Send: { "type": "feature-end", "contents": { "name": "feat1" } }
+
+ # Dest ack
+ Recv: { "type": "ok" }
+
+ (after running all features...)
+
+ # Source says, handshake all complete
+ Send: { "type": "handshake-complete" }
+
+ # Dest ack
+ Recv: { "type": "ok" }
+
+No sub-feature exists yet, so the list is always empty here.  The next
+patch will implement the 1st (and required) feature, "channel-sync".  It's
+required due to the fact that the handshake feature will change the channel
+mgmt API, so it will not be compatible with the old.  Also, since the old
+logic relies on both main+multifd channels ready to kickoff migration, it
+means it won't work for handshake with only this patch applied: the channel
+setup needs adjustment first.
+
+One thing to mention is, we introduce concept of postcopy_recovery_enabled
+for each feature.  When a feature selects it, it means the feature will
+also be used during a postcopy resume.  Normal features should not need to
+be done again during a resume but there're special cases (channel-sync).
+
+To do a subset calculation of feature list, two new qlist helpers are
+introduced.  Since they're not common enough (only operate on strings of a
+qlist, ignoring the rest), maintain them in this file only rather than
+qlist.c.
 
 Signed-off-by: Peter Xu <peterx@redhat.com>
 ---
- migration/multifd.h   |  2 +-
- migration/migration.c |  4 ++--
- migration/multifd.c   | 44 +++++++++++++++++++++++--------------------
- 3 files changed, 27 insertions(+), 23 deletions(-)
+ migration/handshake.h |   7 +
+ migration/handshake.c | 477 ++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 484 insertions(+)
 
-diff --git a/migration/multifd.h b/migration/multifd.h
-index fbc35702b0..49a2e25d2d 100644
---- a/migration/multifd.h
-+++ b/migration/multifd.h
-@@ -35,7 +35,7 @@ typedef enum {
-     MULTIFD_SYNC_ALL,
- } MultiFDSyncReq;
+diff --git a/migration/handshake.h b/migration/handshake.h
+index d6181e3191..d27b4ca1b6 100644
+--- a/migration/handshake.h
++++ b/migration/handshake.h
+@@ -8,6 +8,13 @@
+ #ifndef MIGRATION_HANDSHAKE_H
+ #define MIGRATION_HANDSHAKE_H
  
--bool multifd_send_setup(void);
-+bool multifd_send_setup(Error **errp);
- void multifd_send_shutdown(void);
- void multifd_send_channel_created(void);
- int multifd_recv_setup(Error **errp);
-diff --git a/migration/migration.c b/migration/migration.c
-index 2319090fe9..9b9735aa69 100644
---- a/migration/migration.c
-+++ b/migration/migration.c
-@@ -3778,8 +3778,8 @@ static void *migration_thread(void *opaque)
++#include "channel.h"
++
++typedef bool (*outgoing_handler)(MigrationState *s, QIOChannel *ioc,
++                                 Error **errp);
++typedef bool (*incoming_handler)(MigrationIncomingState *mis, QIOChannel *ioc,
++                                 Error **errp);
++
+ /* Source QEMU entrance of handshake code, who drives the handshake */
+ bool migration_handshake_outgoing(MigrationState *s, Error **errp);
  
-     update_iteration_initial_status(s);
+diff --git a/migration/handshake.c b/migration/handshake.c
+index fefffca798..adc5473e83 100644
+--- a/migration/handshake.c
++++ b/migration/handshake.c
+@@ -18,7 +18,9 @@
+ #include "qobject/json-parser.h"
+ #include "qobject/qjson.h"
+ #include "qobject/qdict.h"
++#include "qobject/qlist.h"
+ #include "qobject/qobject.h"
++#include "qobject/qstring.h"
+ #include "trace.h"
  
--    if (!multifd_send_setup()) {
--        goto out;
-+    if (!multifd_send_setup(&local_err)) {
-+        goto fail;
-     }
+ /* Magic for all messages to "eXchange MIGration" information, aka, handshake */
+@@ -34,6 +36,26 @@ typedef struct {
+     uint32_t len;
+ } QEMU_PACKED MigHandshakeMsgHeader;
  
-     /*
-diff --git a/migration/multifd.c b/migration/multifd.c
-index 503014f76b..7789e4f3a4 100644
---- a/migration/multifd.c
-+++ b/migration/multifd.c
-@@ -915,10 +915,11 @@ static bool multifd_new_send_channel_create(gpointer opaque, Error **errp)
++typedef struct {
++    const char *name;
++    outgoing_handler outgoing_handler;
++    incoming_handler incoming_handler;
++    /*
++     * If this feature needs to happen during a postcopy recovery?
++     * In most cases, this should be no..
++     */
++    bool postcopy_recovery_enabled;
++    /* Internally used only, feature provider can ignore this */
++    bool incoming_enabled;
++} MigHandshakeFeature;
++
++static MigHandshakeFeature handshake_features[] = {
++    { 0 },
++};
++
++#define  HANDSHAKE_FEATURES_FOREACH(feature)  \
++    for (feature = handshake_features; feature->name; feature++)
++
+ /*
+  * Send one handshake message ({"type": TYPE, "contents": CONTENTS }).
+  * When @contents==NULL, will skip the field.
+@@ -207,6 +229,66 @@ static bool handshake_msg_recv(QIOChannel *ioc, const char **typep,
      return true;
  }
  
--bool multifd_send_setup(void)
-+bool multifd_send_setup(Error **errp)
- {
--    MigrationState *s = migrate_get_current();
--    int thread_count, ret = 0;
-+    ERRP_GUARD();
++/**
++ * qlist_str_contains(): Whether @qlist contains the string @str
++ *
++ * Entries that are not QString are ignored.  A NULL @qlist or @str
++ * contains nothing.  It doesn't care how many times a string entry will
++ * appear (once or multiple times).
++ */
++static bool qlist_str_contains(const QList *qlist, const char *str)
++{
++    QListEntry *entry;
 +
-+    int thread_count, channel_created = 0, ret = 0;
-     uint32_t page_count = multifd_ram_page_count();
-     bool use_packets = multifd_use_packets();
-     uint8_t i;
-@@ -938,7 +939,6 @@ bool multifd_send_setup(void)
- 
-     for (i = 0; i < thread_count; i++) {
-         MultiFDSendParams *p = &multifd_send_state->params[i];
--        Error *local_err = NULL;
- 
-         qemu_sem_init(&p->sem, 0);
-         qemu_sem_init(&p->sem_sync, 0);
-@@ -956,9 +956,14 @@ bool multifd_send_setup(void)
-         p->name = g_strdup_printf(MIGRATION_THREAD_SRC_MULTIFD, i);
-         p->write_flags = 0;
- 
--        if (!multifd_new_send_channel_create(p, &local_err)) {
--            migrate_error_propagate(s, local_err);
--            ret = -1;
-+        if (!*errp) {
-+            /*
-+             * Only try to create new channels if no error before; count so
-+             * we know how much to wait.  Capture the 1st error.
-+             */
-+            if (multifd_new_send_channel_create(p, errp)) {
-+                channel_created++;
-+            }
-         }
-     }
- 
-@@ -967,34 +972,33 @@ bool multifd_send_setup(void)
-      * creation can still fail, but no more channels will be created
-      * past this point.
-      */
--    for (i = 0; i < thread_count; i++) {
-+    for (i = 0; i < channel_created; i++) {
-         qemu_sem_wait(&multifd_send_state->channels_created);
-     }
- 
--    if (ret) {
--        goto err;
-+    if (channel_created < thread_count) {
-+        /* Error must have happened once and only once */
-+        assert(*errp);
++    if (!qlist || !str) {
 +        return false;
-     }
- 
-+    /* Then we have created all the threads successfully, no error */
-+    assert(thread_count == channel_created);
-+    assert(*errp == NULL);
++    }
 +
-     for (i = 0; i < thread_count; i++) {
-         MultiFDSendParams *p = &multifd_send_state->params[i];
--        Error *local_err = NULL;
- 
--        ret = multifd_send_state->ops->send_setup(p, &local_err);
-+        /* TODO: switch send_setup() to use bool retval */
-+        ret = multifd_send_state->ops->send_setup(p, errp);
-         if (ret) {
--            migrate_error_propagate(s, local_err);
--            goto err;
-+            return false;
-         }
-         assert(p->iov);
-     }
- 
-     multifd_device_state_send_setup();
--
++    QLIST_FOREACH_ENTRY(qlist, entry) {
++        QString *qstr = qobject_to(QString, qlist_entry_obj(entry));
++
++        if (qstr && strcmp(qstring_get_str(qstr), str) == 0) {
++            return true;
++        }
++    }
++
++    return false;
++}
++
++/**
++ * qlist_str_subset(): Intersection of the strings in @qlist1 and @qlist2
++ *
++ * Returns a new QList containing the strings found in both lists, with no
++ * duplications.  Entries that are not QString are ignored.
++ */
++static QList *qlist_str_subset(const QList *qlist1, const QList *qlist2)
++{
++    QList *result = qlist_new();
++    QListEntry *entry;
++
++    if (!qlist1 || !qlist2) {
++        return result;
++    }
++
++    QLIST_FOREACH_ENTRY(qlist1, entry) {
++        QString *qstr = qobject_to(QString, qlist_entry_obj(entry));
++        const char *val;
++
++        if (!qstr) {
++            continue;
++        }
++        val = qstring_get_str(qstr);
++
++        /* Check qlist2 and guard against duplicates in result */
++        if (qlist_str_contains(qlist2, val) &&
++            !qlist_str_contains(result, val)) {
++            qlist_append_str(result, val);
++        }
++    }
++
++    return result;
++}
++
+ static bool handshake_ok_send(QIOChannel *ioc, Error **errp)
+ {
+     return handshake_msg_send(ioc, "ok", NULL, errp);
+@@ -358,6 +440,218 @@ static bool migration_handshake_init_incoming(QIOChannel *ioc, Error **errp)
      return true;
--
--err:
--    migrate_set_state(&s->state, MIGRATION_STATUS_SETUP,
--                      MIGRATION_STATUS_FAILING);
--    return false;
  }
  
- bool multifd_recv(void)
++static bool handshake_features_list_send(QIOChannel *ioc, QList *list,
++                                         Error **errp)
++{
++    g_autoptr(QDict) dict = qdict_new();
++
++    qdict_put_obj(dict, "features", qobject_ref(QOBJECT(list)));
++
++    if (!handshake_msg_send(ioc, "features-list", dict, errp)) {
++        return false;
++    }
++
++    return true;
++}
++
++static bool handshake_features_list_recv(QIOChannel *ioc, QList **listp,
++                                         Error **errp)
++{
++    g_autofree const char *type = NULL;
++    g_autoptr(QDict) dict = NULL;
++    QList *list;
++
++    if (!handshake_msg_recv(ioc, &type, &dict, errp)) {
++        return false;
++    }
++
++    if (strcmp(type, "features-list")) {
++        error_setg(errp, "Expected message 'features-list' (rather than '%s')",
++                   type);
++        return false;
++    }
++
++    if (!dict) {
++        error_setg(errp, "Expected 'features' for 'features-list' message");
++        return false;
++    }
++
++    list = qobject_to(QList, qdict_get(dict, "features"));
++    if (!list) {
++        error_setg(errp, "Missing 'features' in 'features-list' message");
++        return false;
++    }
++
++    if (listp) {
++        *listp = qobject_ref(list);
++    }
++
++    return true;
++}
++
++static MigHandshakeFeature *handshake_feature_get(const char *name)
++{
++    MigHandshakeFeature *feature;
++
++    HANDSHAKE_FEATURES_FOREACH(feature) {
++        if (!strcmp(feature->name, name)) {
++            return feature;
++        }
++    }
++
++    return NULL;
++}
++
++static bool
++handshake_feature_msg_send(QIOChannel *ioc, const char *type,
++                           const char *feat, Error **errp)
++{
++    g_autoptr(QDict) dict = qdict_new();
++
++    qdict_put_obj(dict, "name", QOBJECT(qstring_from_str(feat)));
++
++    if (!handshake_msg_send(ioc, type, dict, errp)) {
++        return false;
++    }
++
++    if (!handshake_ok_recv(ioc, errp)) {
++        return false;
++    }
++
++    return true;
++}
++
++/* Caller needs to g_free() the string when returned */
++static const char *
++handshake_feature_msg_recv(QIOChannel *ioc, const char *expected, Error **errp)
++{
++    g_autoptr(QDict) dict = NULL;
++    g_autofree const char *type = NULL;
++    const char *name;
++
++    if (!handshake_msg_recv(ioc, &type, &dict, errp)) {
++        return NULL;
++    }
++
++    if (strcmp(type, expected)) {
++        error_setg(errp, "Expected message '%s', got '%s' instead",
++                   expected, type);
++        return NULL;
++    }
++
++    if (!dict) {
++        error_setg(errp, "Expected 'name' for '%s' message", expected);
++        return NULL;
++    }
++
++    name = qdict_get_try_str(dict, "name");
++    if (!name) {
++        error_setg(errp, "No feature name found");
++        return NULL;
++    }
++
++    if (!handshake_feature_get(name)) {
++        error_setg(errp, "Feature '%s' unsupported", name);
++        return NULL;
++    }
++
++    if (!handshake_ok_send(ioc, errp)) {
++        return NULL;
++    }
++
++    return g_strdup(name);
++}
++
++static bool
++handshake_feature_outgoing(MigrationState *s, QIOChannel *ioc,
++                           const char *name, Error **errp)
++{
++    MigHandshakeFeature *feature = handshake_feature_get(name);
++
++    /*
++     * Since we're initiating the handshake, when reaching here, we must
++     * have verified the feature exists
++     */
++    assert(feature);
++
++    if (!handshake_feature_msg_send(ioc, "feature-start", name, errp)) {
++        return false;
++    }
++
++    if (!feature->outgoing_handler(s, ioc, errp)) {
++        return false;
++    }
++
++    if (!handshake_feature_msg_send(ioc, "feature-end", name, errp)) {
++        return false;
++    }
++
++    return true;
++}
++
++static bool
++handshake_feature_incoming(MigrationIncomingState *mis, QIOChannel *ioc,
++                           Error **errp)
++{
++    g_autofree const char *name = NULL;
++    g_autofree const char *name2 = NULL;
++    MigHandshakeFeature *feature;
++
++    name = handshake_feature_msg_recv(ioc, "feature-start", errp);
++    if (!name) {
++        return false;
++    }
++
++    feature = handshake_feature_get(name);
++    if (!feature) {
++        /*
++         * This shouldn't happen, but still be careful on incoming side
++         * because logically anything can happen
++         */
++        error_setg(errp, "Feature '%s' unsupported", name);
++        return false;
++    }
++
++    if (!feature->incoming_handler(mis, ioc, errp)) {
++        return false;
++    }
++
++    name2 = handshake_feature_msg_recv(ioc, "feature-end", errp);
++    if (!name2) {
++        return false;
++    }
++
++    if (strcmp(name, name2)) {
++        error_setg(errp, "Getting unpaired 'feature-end' (%s != %s)",
++                   name, name2);
++        return false;
++    }
++
++    return true;
++}
++
++/* Owner needs to free the QList* returned */
++static QList *handshake_features_list_get(void)
++{
++    MigHandshakeFeature *feature;
++    QList *qlist = qlist_new();
++
++    HANDSHAKE_FEATURES_FOREACH(feature) {
++        if (migration_in_postcopy()) {
++            /*
++             * Handshake only happens during postcopy recovery, only
++             * select the ones that are enabled for it.
++             */
++            if (!feature->postcopy_recovery_enabled) {
++                continue;
++            }
++        }
++        qlist_append_str(qlist, feature->name);
++    }
++
++    return qlist;
++}
++
+ void migration_handshake_enable(void)
+ {
+     MigrationState *s = migrate_get_current();
+@@ -368,6 +662,181 @@ void migration_handshake_enable(void)
+     }
+ }
+ 
++/*
++ * Implementation of handshake v1: exchange list of sub-features, and run
++ * each of them.  After both sides know features supported on each other,
++ * they can find the subset of features and enable them.  Either side can
++ * remove some feature, or decide to fail the migration if some feature is
++ * required instead.
++ *
++ * # Source sends its own list of features
++ * Send: { "type": "features-list",
++ *         "contents": { "features": [ "feat1", "feat2", "feat3", ... ] } }
++ *
++ * # Dest responds with its preferred list of features
++ * Recv: { "type": "features-list",
++ *         "contents": { "features": [ "feat1", "feat2", "feat4", ... ] } }
++ *
++ * # Source sends final list of features to use
++ * Send: { "type": "features-list",
++ *         "contents": { "features": [ "feat1", "feat2" ] } }
++ *
++ * # Dest ack
++ * Recv: { "type": "ok" }
++ *
++ * (for each feature... do below)
++ *
++ * # Source starts handshake feature "feat1"
++ * Send: { "type": "feature-start", "contents": { "name": "feat1" } }
++ *
++ * # Dest ack
++ * Recv: { "type": "ok" }
++ *
++ * # (feature protocol happens...)
++ *
++ * # Source ends the handshake process of "feat1"
++ * Send: { "type": "feature-end", "contents": { "name": "feat1" } }
++ *
++ * # Dest ack
++ * Recv: { "type": "ok" }
++ *
++ * (after running all features...)
++ *
++ * # Source says, handshake all complete
++ * Send: { "type": "handshake-complete" }
++ *
++ * # Dest ack
++ * Recv: { "type": "ok" }
++ */
++static bool migration_handshake_v1(MigrationState *s, QIOChannel *ioc,
++                                   Error **errp)
++{
++    g_autoptr(QList) src_list = handshake_features_list_get();
++    g_autoptr(QList) dst_list = NULL;
++    g_autoptr(QList) min_list = NULL;
++    QListEntry *entry;
++
++    if (!handshake_features_list_send(ioc, src_list, errp)) {
++        return false;
++    }
++
++    if (!handshake_features_list_recv(ioc, &dst_list, errp)) {
++        return false;
++    }
++
++    /*
++     * Normally, dest QEMU should have already removed unsupported
++     * features, but still.. do not trust it to happen.
++     */
++    min_list = qlist_str_subset(src_list, dst_list);
++    if (!handshake_features_list_send(ioc, min_list, errp)) {
++        return false;
++    }
++
++    if (!handshake_ok_recv(ioc, errp)) {
++        return false;
++    }
++
++    QLIST_FOREACH_ENTRY(min_list, entry) {
++        QString *qstr = qobject_to(QString, qlist_entry_obj(entry));
++
++        if (!handshake_feature_outgoing(s, ioc, qstring_get_str(qstr), errp)) {
++            return false;
++        }
++    }
++
++    if (!handshake_msg_send(ioc, "handshake-complete", NULL, errp)) {
++        return false;
++    }
++
++    if (!handshake_ok_recv(ioc, errp)) {
++        return false;
++    }
++
++    return true;
++}
++
++static bool migration_handshake_v1_incoming(MigrationIncomingState *mis,
++                                            QIOChannel *ioc, Error **errp)
++{
++    g_autoptr(QList) src_list = NULL;
++    g_autoptr(QList) dst_list = handshake_features_list_get();
++    g_autoptr(QList) min_list = NULL;
++    g_autoptr(QList) final_list = NULL;
++    g_autofree const char *type = NULL;
++    MigHandshakeFeature *feature;
++    uint32_t features = 0;
++    QListEntry *entry;
++
++    if (!handshake_features_list_recv(ioc, &src_list, errp)) {
++        return false;
++    }
++
++    /* Currently use the simplest protocol: enable subset of features */
++    min_list = qlist_str_subset(src_list, dst_list);
++    if (!handshake_features_list_send(ioc, min_list, errp)) {
++        return false;
++    }
++
++    if (!handshake_features_list_recv(ioc, &final_list, errp)) {
++        return false;
++    }
++
++    /* Disable all and enable one by one */
++    HANDSHAKE_FEATURES_FOREACH(feature) {
++        feature->incoming_enabled = false;
++    }
++
++    /* Verify we support all features in the final list */
++    QLIST_FOREACH_ENTRY(final_list, entry) {
++        QString *qstr = qobject_to(QString, qlist_entry_obj(entry));
++        const char *name = qstring_get_str(qstr);
++
++        feature = handshake_feature_get(name);
++        if (!feature) {
++            error_setg(errp, "Feature '%s' in final list isn't supported",
++                       name);
++            return false;
++        }
++
++        if (feature->incoming_enabled) {
++            error_setg(errp, "Duplicated feature '%s' in the list",
++                       feature->name);
++            return false;
++        }
++
++        feature->incoming_enabled = true;
++        features++;
++    }
++
++    /* Verified all features, ACK */
++    if (!handshake_ok_send(ioc, errp)) {
++        return false;
++    }
++
++    /* Source QEMU can drive the handshake features in any order */
++    while (features--) {
++        if (!handshake_feature_incoming(mis, ioc, errp)) {
++            return false;
++        }
++    }
++
++    if (!handshake_msg_recv(ioc, &type, NULL, errp)) {
++        return false;
++    }
++
++    if (strcmp(type, "handshake-complete")) {
++        error_setg(errp, "Expected 'handshake-complete', got '%s'", type);
++        return false;
++    }
++
++    if (!handshake_ok_send(ioc, errp)) {
++        return false;
++    }
++
++    return true;
++}
++
+ bool migration_handshake_outgoing(MigrationState *s, Error **errp)
+ {
+     QIOChannel *ioc;
+@@ -380,6 +849,10 @@ bool migration_handshake_outgoing(MigrationState *s, Error **errp)
+         return false;
+     }
+ 
++    if (!migration_handshake_v1(s, ioc, errp)) {
++        return false;
++    }
++
+     return true;
+ }
+ 
+@@ -395,5 +868,9 @@ bool migration_handshake_incoming(MigrationIncomingState *mis, Error **errp)
+         return false;
+     }
+ 
++    if (!migration_handshake_v1_incoming(mis, ioc, errp)) {
++        return false;
++    }
++
+     return true;
+ }
 -- 
 2.56.0
 
