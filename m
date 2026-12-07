@@ -1,100 +1,87 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FBEB606A31D
-	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 15:42:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4EFC606A322
+	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 15:46:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=NQaqSIjV
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=y8Uk278E
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xaaqc-00089S-1r; Mon, 07 Dec 2026 10:41:50 -0500
+	id 1xaauz-0000ga-Il; Mon, 07 Dec 2026 10:46:21 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xaaqa-00089D-Fv
- for qemu-devel@nongnu.org; Mon, 07 Dec 2026 10:41:48 -0500
-Received: from mail-yw1-x1129.google.com ([2607:f8b0:4864:20::1129])
+ (Exim 4.90_1) (envelope-from <mohamed.mediouni@linaro.org>)
+ id 1xaauu-0000ef-AJ
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 10:46:16 -0500
+Received: from mail-ej1-x632.google.com ([2a00:1450:4864:20::632])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xaaqY-0002at-JO
- for qemu-devel@nongnu.org; Mon, 07 Dec 2026 10:41:48 -0500
-Received: by mail-yw1-x1129.google.com with SMTP id
- 00721157ae682-8b4e2ec4b42so17713387b3.0
- for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 07:41:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796658105; cv=none;
- d=google.com; s=arc-20260327;
- b=Ijs/HOXTxWk55rtnr0BSGWdDBe7u3+d4/yHmWKMjYgsMUBeLBNvO+TRpfB4tb3CRH/
- /TRMnzbZo/Z56ieRE3k3NvYiCjhHaiIxk431zmpH92BwwA4ESrxZuQrBcbny+47BuqDm
- DLIEDsIkIOtTD4750OtyIyCOMGkqNrJ5WXzC+C22Wo9nGLgHmiKh8y2hlYNyyKZjhclm
- 0p8iMtMQrimqxEoEnvmLRpsIpWRz7f1+J8+jOwpIl/3hVJR2GJ2+Sq1LYZh9dWwinufu
- RmbU6A19QuzVpa6LHTrbGf5BZi1h44kPihgu9so3yqAxRZihkzYzBiXxQl99jH9Vjejc
- cQjw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=gY9WOm9fa6Qno26gaxaSpmCMDRdBVmlAHrs3jPk6M/Y=;
- fh=/ZXD4isjfrHGRb2cszBnkljl/nBuYe5HHHB9okHzSW0=;
- b=Gvl50ioICWwLe39tXUc1e8DEP5IKoNLAP4YUMFKOrg2B/1q2tpUnnq+t6C8zjHZ27m
- oYrWPQYzwbzXGu3kkh5b66X1RvpDgTqrkNwf0WLvmjkru1JorMrTE8yXbnFoWplFmxbM
- +JjXKEKOxhDbvWYbldYXpGS7W05oR7cl0dMCkVhDN/F7ePToC/8Pt/LP5pG1KGe/q2Yk
- 0zRlrTnftR//tm24mGOj9pTFg//smBUqUmhzU5+7t/mSy6K4iGOMwA0bdsTGSr3gu3Cj
- mdBuKVvuHjlNsFJG1lzCiq9rKdcQmvatRmnaDbuRjwVrgB+der1k+BL/9bTtGGysVeaW
- lS7Q==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ (Exim 4.90_1) (envelope-from <mohamed.mediouni@linaro.org>)
+ id 1xaauq-0008TA-6S
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 10:46:15 -0500
+Received: by mail-ej1-x632.google.com with SMTP id
+ a640c23a62f3a-c55410acdb0so275967866b.1
+ for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 07:46:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796658105; x=1797262905; darn=nongnu.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=gY9WOm9fa6Qno26gaxaSpmCMDRdBVmlAHrs3jPk6M/Y=;
- b=NQaqSIjVWsUjPURrhABlUZjrfqd5IdAH8oh1s5NgAaYYmI4Jz03DFZC3zyy7p7sNyC
- Kvdw3VqcBEtv2gTpYS5TmRUOBEj/eea1XQKqZRIHK9AiYwIcyT0Mt8c4tMdyTw2HMX9w
- gtpQyzHgh3GL013Bsx2Y2/oO2vka9KUDjqSOYkJWmnYFYY7NF4IWlEZDA0RZtq4VGPqU
- /gtU49ZTVn5x8GL0tFA3rd7lMZ/MqGiea6il9atk3KSgzxmAY2KBEMDwEG6F0SgTzBa7
- Dy+8jqrenDYiJp5in9zBaXxqyQUnxgp7TxAEpECLPw+bPGoytQZcn1i32H9pG6QLDhYe
- eTfQ==
+ d=linaro.org; s=google; t=1796658370; x=1797263170; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:content-type:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=JpTX543hZ98dIWk1/CtagjBhc1N6kSrNoNONKoa6cD0=;
+ b=y8Uk278Ehx+J9N6zbwyNCFxq6Ew2VmiMDEDEn2z7ZIpTr6REUjTWQ2FbY2mfnT3CBO
+ V67hiP4T5tKX0k0278yP173pzyYJXOAxuDv6f25PCfZJT8cByrYztbxVGq3+4RKu5nY0
+ hTCIBxtKqCDd8YRq5+/e08gsQi2TmATZQJsnq/Y6/1c8Rwl1x/WGX17dcaNwxspLskue
+ C7vPQ7JesWPij+9oOojlgE1KUN43UdBGMyTVMMUrpVj3eomBzAOxQwZ0x3c70GmVUrz6
+ 6YkjAWusAAOJagJ9tHCJYR3ELdUHoOclhms1vK/A9EfeSIdqSp/uxXueaG5y0nYfl/4Z
+ S/rA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796658105; x=1797262905;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=gY9WOm9fa6Qno26gaxaSpmCMDRdBVmlAHrs3jPk6M/Y=;
- b=CcOkiS5shJ8TnKipRwEn1E6jYT3ruVQGnXZGtJE7NqqV+2vjt/gMSnuECPZrFCkdlZ
- QV8YcCUzzi48NewyCDH3ZZ/y0L6Q9VmvMC/1X9LsLKktFKg3B8BcW40O8F1b3nUvJtHO
- svr5K/YhAIYRAwD56gzOKh0YiP4E0Ej1vP5ByCQlqobUjHhies/qWfeYLvj/dgTLzk/A
- VtqEzK3Je5NUt3goT5o2/GJ+OXgPBOUXQ2jrIWwZk8TxTELgvDbRRy4I8IEGgegId/hB
- qO0Y8lIeoS7P/I2699THon/Il/7WuITCXx4dfq8iqWpKZRmiBIVQV2j4C5gqnzRH/T3u
- DnXQ==
-X-Gm-Message-State: AB4q+uF4lIiUXzsxYJAwqSv8PAaGjKuJVszOSU/pC6YVQA+a7dgDlBDy
- oxLkTavOijC6ukK9/xbnubK3J5Vu8RaVgpbRQ1wQAkx3rWO1W1oN/+4/d5SsPf8lhD+8k2sYvoh
- Hs5jziM6VO2z2LQCr0mR1VTXWIRDJSotSZVGyDMPdfuFbigy8EbLT
-X-Gm-Gg: AZFdTZdDmN6hm4t6IxBaN85SZs3glpBWZSoNe2cdoXfR3HsqWKfOhF9PEfWm40z7G8y
- bmFd3yswTNHIrasBTGNaI1sjG/LYzdrDjS5f4RWxWkZZPV80P/WreuR1ffMV7YdC5FXME+cHHQM
- 1jcSbCXRv6t+rkkEghe/5cKMt7G1OKhH2wLVqQmk67hMsZIeOMaMJNtzEsph0f5vyP3zLzEXxOz
- 3/txgkwFsppRekHIZCUyeQ4wG2f7B8RRFBRBapLQ/VrgDP33wgHUvt5eQKU4wvvgA2g+sNmbrQy
- H9oQeCXjxJsUNBf8crwnhDhTDDkKrK+Hetnkn0XDx/7/fXSXNZ3NmoEno6slsuRLHP+td8kwXm7
- K5RgsLAH5/QFpXylvNQUnqL+cJev/4FXvNNRZr3D50zRHj+WLCg4fiQy8PHEPcBrLPWSzdC2PNL
- v81RiM5qx6FlfWygmQ/lJa
-X-Received: by 2002:a05:690c:9688:b0:8b0:a4c4:1b16 with SMTP id
- 00721157ae682-8b659dad96dmr49898787b3.1.1796658105035; Mon, 07 Dec 2026
- 07:41:45 -0800 (PST)
+ d=1e100.net; s=20260707; t=1796658370; x=1797263170;
+ h=content-transfer-encoding:mime-version:content-type:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=JpTX543hZ98dIWk1/CtagjBhc1N6kSrNoNONKoa6cD0=;
+ b=nQbts/qmUAoCbVF8kLLs1ZJb4SABhelbOnm/QwWeEje7VdBC7W1QTCQePYumJEqTPi
+ 2yQDZA0tx9Kdofq+C4GuxG6dw9recvJcNwEd00r31GeU6wtftAErls7qczbfr7Cgv5Q8
+ lm9Koz3eF5GA4Rp+NKHu0uplD+h6qfxNiwbSOlMMi45P/og9Xa0781gVpByEAps85pb1
+ /Cc2Y6sd0Cdd2m30j0rAPUH79cJBysD/nc0z7uM5geWRfMcNME7btf+QEf7XIR4LOxh/
+ pkIACn+qX9cz7Kg9KBmr6qhuWlwB1OoZjERiY+FMgysZwWUQvAN2WZppIPT1yevO98ob
+ mNmQ==
+X-Gm-Message-State: APuU4Z+UOqKpEFYVSnrflt13Lkn5Zy4xRb82FhBuv17AOYboZb9HyOF9
+ dHHgxriRx3h9Mz8IYPtBrPzt1x5ulMSD/PkKJeQ8P7ZbBVJ2jg4eE1N79xL8Rg1a0UAS/gThncW
+ 7REn5cz8=
+X-Gm-Gg: AZFdTZeQymBewhJHjFSkxcG4iC9ulXOOFc+0RU8dFQJr5W//kJrVtyMxtOnTE2uece/
+ DD2no3oTEOqSqhA5x+ytoD8XSYUWZEiv36PFn3ZBkI6bciAATNReu7UqgWeVFMKw8fWuSrPjZIC
+ K6CZiv+GUVNFEvAT6Q3+GvkfRIptQaPLMA3NtGHWqsSZfKCBXWhLiNJGqiOcNn4bDgwv0LVtz3Y
+ WVoy8hVN/mqvj4AuwXtTJJ+FcgEJoGqfE1z2yE6QiI1kyEND2Eokx4d+n0e8EaY6YheQVfaADgl
+ uhcrjoSGvWLLoUyky7PTylkkr9BcMmSdlk/MLHcKeMKVjVeyp/iqdMYfQbo8/mIO0Ap3+51fWR+
+ U1DrwoR4dSIKi6E+TK+CRsUyRbfy6gti/4OOMidTYIhWcwAYUjyzliF0K1EljD0XNFmbpuWHXBW
+ 2o5uHVjPO3X77bbHtv6T56i//eyxxem0Ppjz412U6NbRwmXcBBadJy3Mbr8yg/a0YIX/billkj6
+ Xj1wQ8j7TKYIkHA+YJo7ysNOscKE5SffevFrkeYn9/nCPGDGeaW6DN8KwJ0HaTgMQZ9hKWHz++0
+ px0W0Gi5GhTpzxSAYMGOtI889xAmWHavtsqL526OEfRfGkzcVPcDEKmOD5UgMkxdyg+/+RA4EEY
+ sskCMLV812YOtjQlGY81dKW9U0bEIsI/tMzo3XAtIHoyrueZRzf1wrcr4jFhWDlcmaw==
+X-Received: by 2002:a17:907:728f:b0:c55:678c:5cf0 with SMTP id
+ a640c23a62f3a-c55678c5ea5mr146001666b.13.1796658369792; 
+ Mon, 07 Dec 2026 07:46:09 -0800 (PST)
+Received: from localhost.localdomain ([46.189.47.18])
+ by smtp.gmail.com with ESMTPSA id
+ a640c23a62f3a-c5573342b0dsm2352066b.47.2026.12.07.07.46.08
+ (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+ Mon, 07 Dec 2026 07:46:09 -0800 (PST)
+From: Mohamed Mediouni <mohamed.mediouni@linaro.org>
+To: qemu-devel@nongnu.org
+Cc: Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org,
+ Zhao Liu <zhao1.liu@intel.com>,
+ =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ Mohamed Mediouni <mohamed.mediouni@linaro.org>
+Subject: [PATCH v3 00/10] Implementing FEAT_BTIE
+Date: Mon,  7 Dec 2026 16:45:57 +0100
+Message-ID: <20261207154607.18329-1-mohamed.mediouni@linaro.org>
+X-Mailer: git-send-email 2.54.0
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261119183939.3421111-1-peter.maydell@linaro.org>
-In-Reply-To: <20261119183939.3421111-1-peter.maydell@linaro.org>
-From: Peter Maydell <peter.maydell@linaro.org>
-Date: Mon, 7 Dec 2026 15:41:33 +0000
-X-Gm-Features: Aa3M54ozdK9bFaDyHj-gXIvtpcp1yvtUMskbyuLht4iufEVO0E28uqHom8fzYEs
-Message-ID: <CAFEAcA_-PXtaZ5nP1nKs-Xqxg_AHD57LhogZ_J222O4J3wFWdg@mail.gmail.com>
-Subject: Re: [PATCH for-11.2] net: Don't assert when net_socket_send() hits
- EWOULDBLOCK
-To: qemu-devel@nongnu.org
-Cc: Jason Wang <jasowangio@gmail.com>,
- Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>
-Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1129;
- envelope-from=peter.maydell@linaro.org; helo=mail-yw1-x1129.google.com
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2a00:1450:4864:20::632;
+ envelope-from=mohamed.mediouni@linaro.org; helo=mail-ej1-x632.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -113,90 +100,57 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Ping for code review?
+Based-on: <20261030194318.319310-1-richard.henderson@linaro.org>
 
-thanks
--- PMM
+FEAT_BTIE is an Arm extension part of Future Architecture Technologies.
 
-On Thu, 19 Nov 2026 at 18:39, Peter Maydell <peter.maydell@linaro.org> wrote:
->
-> In net_socket_send(), if the recv() call returns with an EWOULDBLOCK
-> error, we continue in the function to call net_fill_rstate() with a
-> negative size.  Before commit e9e0a5854b6dc, this was harmless, as
-> the loop in net_fill_rstate() would not execute, so it did nothing
-> and returned.  However, in that commit we added an assertion that
-> when the loop has finished it has completed handling of all the data
-> and the size is now zero.  That assert will fire if we get
-> EWOULDBLOCK and pass a negative size into net_fill_rstate().
->
-> The code as it stands today has this flow of execution because
-> originally net_fill_rstate() was inline inside net_socket_send(), and
-> so it was perhaps a bit more obvious that it would do nothing for a
-> negative size value.  However, now it's out-of-line it's definitely
-> confusing to call it in the error case.  Return early instead.
->
-> This fixes a bug where using -netdev socket for real world workloads
-> tends to cause QEMU to hit this assertion. This bug has been present
-> in the code for a decade, but recent changes to io_uring code in QEMU
-> in the 10.2 timeframe seem to have made it more likely to occur.
->
-> The same problem also exists in net_stream_data_send(), though this
-> one hasn't been observed to cause problems in the wild.
->
-> Thanks to Alistair Bayley for tracking down the cause of this bug and
-> suggesting the fix, and to Travis Frisinger for providing a
-> standalone test that triggers the assertion.
->
-> Cc: qemu-stable@nongnu.org
-> Fixes: e9e0a5854b6dc ("net/net: properly handle multiple packets in net_fill_rstate()")
-> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/3285
-> Suggested-by: Alistair Bayley <https://gitlab.com/abayley>
-> Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
-> ---
-> These functions could usefully be simplified to remove the gotos,
-> but for this bugfix for stable and for 11.2 let's just do the
-> simple direct change.
-> ---
->  net/socket.c      | 4 +++-
->  net/stream_data.c | 1 +
->  2 files changed, 4 insertions(+), 1 deletion(-)
->
-> diff --git a/net/socket.c b/net/socket.c
-> index 1ad03fc9d45..eb0fc4e404b 100644
-> --- a/net/socket.c
-> +++ b/net/socket.c
-> @@ -162,8 +162,10 @@ static void net_socket_send(void *opaque)
->
->      size = recv(s->fd, buf1, sizeof(buf1), 0);
->      if (size < 0) {
-> -        if (errno != EWOULDBLOCK)
-> +        if (errno != EWOULDBLOCK) {
->              goto eoc;
-> +        }
-> +        return;
->      } else if (size == 0) {
->          /* end of connection */
->      eoc:
-> diff --git a/net/stream_data.c b/net/stream_data.c
-> index 73b45da9fe3..5dd766cb8cb 100644
-> --- a/net/stream_data.c
-> +++ b/net/stream_data.c
-> @@ -101,6 +101,7 @@ gboolean net_stream_data_send(QIOChannel *ioc, GIOCondition condition,
->          if (errno != EWOULDBLOCK) {
->              goto eoc;
->          }
-> +        return G_SOURCE_CONTINUE;
->      } else if (size == 0) {
->          /* end of connection */
->      eoc:
-> --
-> 2.43.0
+It has a high level overview documentation at:
+https://support.arm.com/documentation/109697/2026_09/Feature-descriptions/Future-Architecture-Technologies?lang=en
+
+And is documented more in detail in the Arm FAT system register and instruction documentation,
+together with the pseudocode in the XML provided as part of the Exploration Tools.
+
+FEAT_BTIE is a prerequisite for FEAT_S1POE2.
+
+v2 -> v3:
+
+- Rewrite with always fetching the state of BTI(E) at runtime.
+
+Git repo: https://github.com/mediouni-m/qemu btie-v3
+
+Mohamed Mediouni (10):
+  target/arm: ptw: implement enhanced guarded page bit
+  target/arm: cpu: handle 3-bit BTYPE
+  target/arm: translate-a64: implementing btype_destination_ok for BTIE
+  target/arm: helper, translate-a64: BTYPE check for BTIE
+  target/arm: translate-a64: set btype on returns
+  target/arm: translate-a64: set BTYPE for b/bl
+  target/arm: translate-a64: set BTYPE on conditional branches
+  target/arm: translate-a64: set BTYPE for an always taken B.cond
+  target/arm: translate-a64: don't use goto tb when tbflags_invalid
+  target/arm: cpu64: add FAT architecture
+
+ hw/arm/virt.c                    |   1 +
+ include/hw/core/cpu.h            |   4 +
+ target/arm/cpu-features.h        |   5 +
+ target/arm/cpu.h                 |  12 ++-
+ target/arm/internals.h           |   1 +
+ target/arm/ptw.c                 |  35 +++++--
+ target/arm/syndrome.h            |   2 +-
+ target/arm/tcg/cpu64.c           |  21 ++++
+ target/arm/tcg/helper-a64-defs.h |   5 +-
+ target/arm/tcg/helper-a64.c      |  77 +++++++++++++-
+ target/arm/tcg/translate-a64.c   | 172 +++++++++++++++++++++++++++++--
+ 11 files changed, 306 insertions(+), 29 deletions(-)
+
+-- 
+2.54.0 (Apple Git-157)
+
 
