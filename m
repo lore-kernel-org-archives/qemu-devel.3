@@ -1,122 +1,67 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 021E4606A321
-	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 12:22:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57936606A31D
+	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 12:39:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kaod.org header.i=@kaod.org header.a=rsa-sha256 header.s=ovhmo393970-selector1 header.b=tnX3Q6HV
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=08TDO9j5
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xaXis-0006oB-2x; Mon, 07 Dec 2026 07:21:39 -0500
+	id 1xaXz3-0000eH-9v; Mon, 07 Dec 2026 07:38:21 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@kaod.org>) id 1xaXij-0006nh-F2
- for qemu-devel@nongnu.org; Mon, 07 Dec 2026 07:21:30 -0500
-Received: from smtpout3.mo538.mail-out.ovh.net ([51.210.91.32])
+ (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
+ id 1xaXyu-0000de-Vq; Mon, 07 Dec 2026 07:38:13 -0500
+Received: from canpmsgout01.his.huawei.com ([113.46.200.216])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@kaod.org>) id 1xaXig-0002Ev-R4
- for qemu-devel@nongnu.org; Mon, 07 Dec 2026 07:21:28 -0500
-Received: from director3.derp.mail-out.ovh.net
- (director3.derp.mail-out.ovh.net [79.137.60.223])
- by mo538.mail-out.ovh.net (Postfix) with ESMTPS id 4jjh684fMWz5ybg;
- Mon,  7 Dec 2026 12:21:20 +0000 (UTC)
-Received: from director3.derp.mail-out.ovh.net
- (director3.derp.mail-out.ovh.net. [127.0.0.1])
- by director3.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
- for <alistair@alistair23.me>; Mon,  7 Dec 2026 12:21:20 +0000 (UTC)
-Received: from mta2.priv.ovhmail-u2.ea.mail.ovh.net (unknown [10.110.101.169])
- by director3.derp.mail-out.ovh.net (Postfix) with ESMTPS id
- 4jjh683ZxDz1xqq; Mon,  7 Dec 2026 12:21:20 +0000 (UTC)
-Received: from kaod.org (unknown [10.1.6.0])
- (Authenticated sender: clg@kaod.org)
- by mta2.priv.ovhmail-u2.ea.mail.ovh.net (Postfix) with ESMTPSA id 6886A942238; 
- Mon,  7 Dec 2026 12:21:19 +0000 (UTC)
-Authentication-Results: garm.ovh; auth=pass
- (GARM-101G0049aac116a-b1c1-478c-9335-ea9f5ec21f8a,
- 1A752642DE65443E0F43A06E821E1853070CCC1D) smtp.auth=clg@kaod.org
-X-OVh-ClientIp: 82.64.250.170
-Message-ID: <97fa5245-50f0-4160-82f5-a2d0e40c3de4@kaod.org>
-Date: Mon, 7 Dec 2026 13:21:18 +0100
+ (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
+ id 1xaXyr-00055Z-Vb; Mon, 07 Dec 2026 07:38:12 -0500
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+ c=relaxed/relaxed; q=dns/txt; h=From;
+ bh=PzyV4pkR4xmJzNkBh243v3HD41g+R5c+BI0nlhFrC/U=;
+ b=08TDO9j5x1BrIamw7Mq5YfAGGFv4sk98XNs32z6htB2uyPQdpLdZZe4EmqQOhWi6c/LVYmDmX
+ bPpxz80JsYZwl6hw8ilpZHwo1nxw5UwfYXFt+SXsM6oOHki8Gbdy/Z9hxVL7UOZ7tsUFZemxTkX
+ SddScZXlUJDzr0dDIjroucM=
+Received: from mail.maildlp.com (unknown [172.19.163.104])
+ by canpmsgout01.his.huawei.com (SkyGuard) with ESMTPS id 4jjhRz6s54z1T4Gd;
+ Mon,  7 Dec 2026 20:36:47 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+ by mail.maildlp.com (Postfix) with ESMTPS id 194AC4057F;
+ Mon,  7 Dec 2026 20:37:55 +0800 (CST)
+Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 7 Dec
+ 2026 20:37:54 +0800
+Message-ID: <25c1fb9f-56c6-4621-839f-a443d5002cfc@huawei.com>
+Date: Mon, 7 Dec 2026 20:37:53 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/10] hw/block: m25p80: Fix program and erase boundaries
-To: Bin Meng <bin.meng@processmission.com>, QEMU <qemu-devel@nongnu.org>
-Cc: Alistair Francis <alistair@alistair23.me>, Fabiano Rosas
- <farosas@suse.de>, Hanna Reitz <hreitz@redhat.com>,
- Jamin Lin <jamin_lin@aspeedtech.com>, Kane Chen <kane_chen@aspeedtech.com>,
- Kevin Wolf <kwolf@redhat.com>, Laurent Vivier <lvivier@redhat.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Peter Maydell
- <peter.maydell@linaro.org>, qemu-arm@nongnu.org, qemu-block@nongnu.org
-References: <20261205163305.1623319-1-bin.meng@processmission.com>
-From: =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@kaod.org>
-Content-Language: en-US, fr
-Autocrypt: addr=clg@kaod.org; keydata=
- xsFNBFu8o3UBEADP+oJVJaWm5vzZa/iLgpBAuzxSmNYhURZH+guITvSySk30YWfLYGBWQgeo
- 8NzNXBY3cH7JX3/a0jzmhDc0U61qFxVgrPqs1PQOjp7yRSFuDAnjtRqNvWkvlnRWLFq4+U5t
- yzYe4SFMjFb6Oc0xkQmaK2flmiJNnnxPttYwKBPd98WfXMmjwAv7QfwW+OL3VlTPADgzkcqj
- 53bfZ4VblAQrq6Ctbtu7JuUGAxSIL3XqeQlAwwLTfFGrmpY7MroE7n9Rl+hy/kuIrb/TO8n0
- ZxYXvvhT7OmRKvbYuc5Jze6o7op/bJHlufY+AquYQ4dPxjPPVUT/DLiUYJ3oVBWFYNbzfOrV
- RxEwNuRbycttMiZWxgflsQoHF06q/2l4ttS3zsV4TDZudMq0TbCH/uJFPFsbHUN91qwwaN/+
- gy1j7o6aWMz+Ib3O9dK2M/j/O/Ube95mdCqN4N/uSnDlca3YDEWrV9jO1mUS/ndOkjxa34ia
- 70FjwiSQAsyIwqbRO3CGmiOJqDa9qNvd2TJgAaS2WCw/TlBALjVQ7AyoPEoBPj31K74Wc4GS
- Rm+FSch32ei61yFu6ACdZ12i5Edt+To+hkElzjt6db/UgRUeKfzlMB7PodK7o8NBD8outJGS
- tsL2GRX24QvvBuusJdMiLGpNz3uqyqwzC5w0Fd34E6G94806fwARAQABzSBDw6lkcmljIExl
- IEdvYXRlciA8Y2xnQGthb2Qub3JnPsLBeAQTAQIAIgUCW7yjdQIbAwYLCQgHAwIGFQgCCQoL
- BBYCAwECHgECF4AACgkQUaNDx8/77KGRSxAAuMJJMhJdj7acTcFtwof7CDSfoVX0owE2FJdd
- M43hNeTwPWlV5oLCj1BOQo0MVilIpSd9Qu5wqRD8KnN2Bv/rllKPqK2+i8CXymi9hsuzF56m
- 76wiPwbsX54jhv/VYY9Al7NBknh6iLYJiC/pgacRCHtSj/wofemSCM48s61s1OleSPSSvJE/
- jYRa0jMXP98N5IEn8rEbkPua/yrm9ynHqi4dKEBCq/F7WDQ+FfUaFQb4ey47A/aSHstzpgsl
- TSDTJDD+Ms8y9x2X5EPKXnI3GRLaCKXVNNtrvbUd9LsKymK3WSbADaX7i0gvMFq7j51P/8yj
- neaUSKSkktHauJAtBNXHMghWm/xJXIVAW8xX5aEiSK7DNp5AM478rDXn9NZFUdLTAScVf7LZ
- VzMFKR0jAVG786b/O5vbxklsww+YXJGvCUvHuysEsz5EEzThTJ6AC5JM2iBn9/63PKiS3ptJ
- QAqzasT6KkZ9fKLdK3qtc6yPaSm22C5ROM3GS+yLy6iWBkJ/nEYh/L/du+TLw7YNbKejBr/J
- ml+V3qZLfuhDjW0GbeJVPzsENuxiNiBbyzlSnAvKlzda/sBDvxmvWhC+nMRQCf47mFr8Xx3w
- WtDSQavnz3zTa0XuEucpwfBuVdk4RlPzNPri6p2KTBhPEvRBdC9wNOdRBtsP9rAPjd52d73O
- wU0EW7yjdQEQALyDNNMw/08/fsyWEWjfqVhWpOOrX2h+z4q0lOHkjxi/FRIRLfXeZjFfNQNL
- SoL8j1y2rQOs1j1g+NV3K5hrZYYcMs0xhmrZKXAHjjDx7FW3sG3jcGjFW5Xk4olTrZwFsZVU
- cP8XZlArLmkAX3UyrrXEWPSBJCXxDIW1hzwpbV/nVbo/K9XBptT/wPd+RPiOTIIRptjypGY+
- S23HYBDND3mtfTz/uY0Jytaio9GETj+fFis6TxFjjbZNUxKpwftu/4RimZ7qL+uM1rG1lLWc
- 9SPtFxRQ8uLvLOUFB1AqHixBcx7LIXSKZEFUCSLB2AE4wXQkJbApye48qnZ09zc929df5gU6
- hjgqV9Gk1rIfHxvTsYltA1jWalySEScmr0iSYBZjw8Nbd7SxeomAxzBv2l1Fk8fPzR7M616d
- tb3Z3HLjyvwAwxtfGD7VnvINPbzyibbe9c6gLxYCr23c2Ry0UfFXh6UKD83d5ybqnXrEJ5n/
- t1+TLGCYGzF2erVYGkQrReJe8Mld3iGVldB7JhuAU1+d88NS3aBpNF6TbGXqlXGF6Yua6n1c
- OY2Yb4lO/mDKgjXd3aviqlwVlodC8AwI0SdujWryzL5/AGEU2sIDQCHuv1QgzmKwhE58d475
- KdVX/3Vt5I9kTXpvEpfW18TjlFkdHGESM/JxIqVsqvhAJkalABEBAAHCwV8EGAECAAkFAlu8
- o3UCGwwACgkQUaNDx8/77KEhwg//WqVopd5k8hQb9VVdk6RQOCTfo6wHhEqgjbXQGlaxKHoX
- ywEQBi8eULbeMQf5l4+tHJWBxswQ93IHBQjKyKyNr4FXseUI5O20XVNYDJZUrhA4yn0e/Af0
- IX25d94HXQ5sMTWr1qlSK6Zu79lbH3R57w9jhQm9emQEp785ui3A5U2Lqp6nWYWXz0eUZ0Ta
- d2zC71Gg9VazU9MXyWn749s0nXbVLcLS0yops302Gf3ZmtgfXTX/W+M25hiVRRKCH88yr6it
- +OMJBUndQVAA/fE9hYom6t/zqA248j0QAV/pLHH3hSirE1mv+7jpQnhMvatrwUpeXrOiEw1n
- HzWCqOJUZ4SY+HmGFW0YirWV2mYKoaGO2YBUwYF7O9TI3GEEgRMBIRT98fHa0NPwtlTktVIS
- l73LpgVscdW8yg9Gc82oe8FzU1uHjU8b10lUXOMHpqDDEV9//r4ZhkKZ9C4O+YZcTFu+mvAY
- 3GlqivBNkmYsHYSlFsbxc37E1HpTEaSWsGfAHQoPn9qrDJgsgcbBVc1gkUT6hnxShKPp4Pls
- ZVMNjvPAnr5TEBgHkk54HQRhhwcYv1T2QumQizDiU6iOrUzBThaMhZO3i927SG2DwWDVzZlt
- KrCMD1aMPvb3NU8FOYRhNmIFR3fcalYr+9gDuVKe8BVz4atMOoktmt0GWTOC8P4=
-In-Reply-To: <20261205163305.1623319-1-bin.meng@processmission.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Subject: Re: [PATCH 35/37] hw/arm/virt: Default to implicit node 0 for MPAM
+ without -numa
+To: Jonathan Cameron <jic23@kernel.org>, Jinjie Ruan <2118537295@qq.com>
+CC: <anisinha@redhat.com>, <armbru@redhat.com>, <eblake@redhat.com>,
+ <imammedo@redhat.com>, <michael.roth@amd.com>, <mst@redhat.com>,
+ <pbonzini@redhat.com>, <peter.maydell@linaro.org>, <qemu-devel@nongnu.org>,
+ <qemu-arm@nongnu.org>
+References: <20261016101058.1900808-1-2118537295@qq.com>
+ <tencent_EA6765326D6BC209B1EEF6434A6E46E93805@qq.com>
+ <20261103033240.39b521e1@jic23-hlaptop>
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+In-Reply-To: <20261103033240.39b521e1@jic23-hlaptop>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-x-ovh-tracer-id: 11871488619395329069
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTEtLNiRJ8EuRUc7eo2MpkqQzDGKI7040E6BHpWGP1IklN9kTG4+8QqENbJKGScOsvTcxbcu6W2DfIut/QSrHRf5m9HG+HqanwH6wuI91bEqX9Nx3N9GkqPd75SsWaFva97ouo/n7+fqOc+gEOenMKzWEgatTHQYDmdxlgnao5zOTnrIVaLRq6bAloFTNSr9Vn3vSZtmLt5Y2X8L3dYmq6aKKGl3srYuTIG3uKvLm2ZstarZqW4UYzXtwk47RZwe7wg/OjE6Rqu58ABO+46MVPUaOhyRdKQCsQ+GYrossmxqUtxj2onQNp2Q02K99sRYg2whsN1wvV5hGNYLibToLdBGRdken4b3x2XUVtwSKuPPvtalEKAr/Q7Stm4UM6M2wK+piRhbdLo6opcz1SmTBmTF3H6Jr/XWdDAz9lYUr3GgOgA1mdP0TO7Nq9z7Wp/29OqyiWALmUj69W+l54a4aNB3sv3J8xSHClIUUHXYi5sLcT7mRQVBMnpldBGbStCDm9L9AhLZcmk4Q2U4/4yppkCLvdEzgDpBjGdlPgTXhwLoxDAD7FCHRIhJbmqoCK+UqbIwswULuf32As3I13rShjxDa3NqhE6MFV/qdcUAktQZEv9j/xNT8YMlyAHL8VSi7QCX1dWTZm/gdqGoIdEXmGP9bt2nQu/ax/NYpxTKqGvinQ
-DKIM-Signature: a=rsa-sha256; bh=CYcskDa3DgbrSGHt+ucbfwozoXW1FI0Mbdy8IsY8/YM=; 
- c=relaxed/relaxed; d=kaod.org; h=From; s=ovhmo393970-selector1;
- t=1796646081; v=1;
- b=tnX3Q6HV5Q6e4WpQHdwReB4awau/pT+diqBX3mFq/Hu7iBMw1qVV1nZ6zOy2uM+TKYT1ihvf
- 0Q+Y3aPygnNG6S3p2S2u6UWyHTNmSFpueoTzi+5nXtjXozMvlXgo5K7w39aL7JE22WVyvTT93nh
- pPLMVByMG8bK7RgIlP8l2XN/Jv/BxUmQDu3i4XbaiH5XnODAMNW21RVkZ+NEgrdAy+WKfuwy45B
- DpEgKHKcHuYhGa+B+ybzfD1GXr8MAoTl4mfLZDs5bLPhY5TRlOFQVcMFGYvVmT+MNJnDIUZSwVU
- uim7RpTvAxKvRFmtJ/9HqGsbc/B6/qCus6KoAfANmNCFA==
-Received-SPF: pass client-ip=51.210.91.32; envelope-from=clg@kaod.org;
- helo=smtpout3.mo538.mail-out.ovh.net
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
+Received-SPF: pass client-ip=113.46.200.216;
+ envelope-from=ruanjinjie@huawei.com; helo=canpmsgout01.his.huawei.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -137,43 +82,80 @@ X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/5/26 17:32, Bin Meng wrote:
-> 
-> This series corrects fixed and configurable programming page sizes.
-> It also wraps page-program writes within the selected page and aligns
-> erase addresses to the containing erase unit.
-> 
-> Qtests cover programming geometries, page wrapping, SST AAI, four-byte
-> addressing, and unaligned erases.
-> 
-> 
-> Bin Meng (10):
->    hw/block: m25p80: Use 512-byte pages for fixed-page Spansion parts
->    hw/block: m25p80: Correct AT25 EEPROM page sizes
->    hw/block: m25p80: Limit Byte Program commands to one byte
->    hw/block: m25p80: Derive FS-S page sizes from reset configuration
->    tests/qtest: Cover m25p80 programming geometries
->    tests/qtest: Cover SST AAI word programming
->    hw/block: m25p80: Wrap page program writes within the page
->    tests/qtest: Exercise flash page-program wrapping
->    hw/block: m25p80: Align erase addresses to the erase unit
->    tests/qtest: Check unaligned flash sector erases
-> 
->   tests/qtest/aspeed-smc-utils.h |   4 ++
->   hw/block/m25p80.c              |  76 ++++++++++++++------
->   tests/qtest/aspeed-smc-utils.c | 123 +++++++++++++++++++++++++++++++--
->   tests/qtest/aspeed_smc-test.c  |  59 ++++++++++++++++
->   4 files changed, 238 insertions(+), 24 deletions(-)
-> 
-> ---
-> base-commit: 1774f2209b91274da1b83294a08ae1ab08995cd6
-> branch: m25p80
-> 
 
-Tested-by: Cédric Le Goater <clg@kaod.org>
 
-Thanks,
+在 2026/11/3 11:32, Jonathan Cameron 写道:
+> On Fri, 16 Oct 2026 18:10:55 +0800
+> Jinjie Ruan <2118537295@qq.com> wrote:
+> 
+>> From: Jinjie Ruan <ruanjinjie@huawei.com>
+>>
+>> Instead of failing with 'MPAM support requires NUMA nodes to be
+>> specified', -M virt,mpam=on with no -numa now treats all RAM as one
+>> implicit node 0 and creates a single memory MSC for it (node 0, one
+>> RIS, same partitioning configuration as a per-node instance).  The
+>> ACPI MPAM locator keeps proximity domain 0, which the mainline
+>> arm_mpam driver resolves to node 0 via its pxm_to_node()
+>> NUMA_NO_NODE fallback; no SRAT is fabricated and the guest stays
+>> non-NUMA-aware.  Cache MSC creation is unaffected, and explicit
+>> -numa / mpam-min-msc paths are unchanged.
+> 
+> I'd push this back to where that check was introduced in the earlier
+> patch.
+> 
+>>
+>> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+>> ---
+>>  hw/arm/virt.c | 30 +++++++++++++++++++++++++-----
+>>  1 file changed, 25 insertions(+), 5 deletions(-)
+>>
+>> diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+>> index 4ef7aed..ee4308e 100644
+>> --- a/hw/arm/virt.c
+>> +++ b/hw/arm/virt.c
+>> @@ -2244,11 +2244,31 @@ static void create_mpam_msc(VirtMachineState *vms, Error **errp)
+>>      hwaddr base = vms->memmap[VIRT_MPAM_MSC].base;
+>>  
+>>      if (ms->numa_state->num_nodes == 0) {
+>> -        error_setg(errp,
+>> -                   "MPAM support requires NUMA nodes to be specified");
+>> -        return;
+>> -    }
+>> -    if (!vms->mpam_min_msc) {
+>> +        /*
+>> +         * No -numa: treat all RAM as one implicit node 0 -- a single
+>> +         * memory MSC with one RIS.  The ACPI locator keeps proximity
+>> +         * domain 0, which the arm_mpam driver resolves to node 0 via its
+>> +         * pxm_to_node() NUMA_NO_NODE fallback; no SRAT is fabricated and
+>> +         * the guest stays non-NUMA-aware.
+>> +         */
+> I lost track, but doesn't this just correspond to 1 node 1 ris?  Why can't
+> we use either of the existing paths below having tweaked the number of nodes?
 
-C.
+Agree, we can reuse the following code.
+
+> 
+>> +        int err_spi, oflow_spi;
+>> +
+>> +        dev = qdev_new(TYPE_MPAM_MSC_MEM);
+>> +        object_property_set_uint(OBJECT(dev), "node", 0, &error_fatal);
+>> +        object_property_set_uint(OBJECT(dev), "num-ris", 1, &error_fatal);
+>> +        object_property_set_uint(OBJECT(dev), "num-partid",
+>> +                                 MPAM_VIRT_NUM_PARTID, &error_fatal);
+>> +        object_property_set_uint(OBJECT(dev), "num-int-partid",
+>> +                                 MPAM_VIRT_NUM_INTPARTID, &error_fatal);
+>> +        mpam_msc_assign_irqs(dev, &err_spi, &oflow_spi, &next_spi);
+>> +        sysbus_realize_and_unref(SYS_BUS_DEVICE(dev), &error_fatal);
+>> +        sysbus_mmio_map(SYS_BUS_DEVICE(dev), 0, base);
+>> +        sysbus_connect_irq(SYS_BUS_DEVICE(dev), 0,
+>> +                           qdev_get_gpio_in(vms->gic, err_spi));
+>> +        sysbus_connect_irq(SYS_BUS_DEVICE(dev), 1,
+>> +                           qdev_get_gpio_in(vms->gic, oflow_spi));
+>> +        base += MPAM_SIZE;
+>> +    } else if (!vms->mpam_min_msc) {
+>>          for (i = 0; i < ms->numa_state->num_nodes; i++) {
+>>              /* at most 16 mem MSCs (4-bit selector space, SPI budget) */
+>>              if (ms->numa_state->nodes[i].node_mem > 0 && count < 16) {
+> 
 
 
