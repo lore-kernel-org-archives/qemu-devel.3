@@ -1,104 +1,72 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A367606A31F
-	for <qemu-devel@archiver.kernel.org>; Sun,  6 Dec 2026 22:33:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4551606A31F
+	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 00:44:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RU7MrGMZ
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=Qa5SXNFZ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xaKmZ-0007mt-51; Sun, 06 Dec 2026 17:32:35 -0500
+	id 1xaMpq-0003kn-3i; Sun, 06 Dec 2026 19:44:06 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <shraavastib@gmail.com>)
- id 1xaKmV-0007m5-MY
- for qemu-devel@nongnu.org; Sun, 06 Dec 2026 17:32:32 -0500
-Received: from mail-ej1-x62f.google.com ([2a00:1450:4864:20::62f])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <shraavastib@gmail.com>)
- id 1xaKmP-0006F0-JS
- for qemu-devel@nongnu.org; Sun, 06 Dec 2026 17:32:30 -0500
-Received: by mail-ej1-x62f.google.com with SMTP id
- a640c23a62f3a-c5255770bf8so476627466b.0
- for <qemu-devel@nongnu.org>; Sun, 06 Dec 2026 14:32:24 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796596342; cv=none;
- d=google.com; s=arc-20260327;
- b=fZaUUSbbVSQPK19XWAJNO27O1OcGyXsC1uQNh3Xjggy5mR+t152o+TgEJtCAz7Z62+
- +B9Kqa2nFt5f4+ViGoJJmNcAvz/LOmlwgjeTKDB2kV11xzktyZe/v09bftWX+YCp4yrP
- AsTEyjNxp78/tEhJlAlPfZQDeZCXOBQsH/Df049HadRq9RNKtj0vTW4sOK04xRq6/4qe
- L/GMwz8BCP5bUWfWWjNMjZGdlyVbm6FG/NWZp5lMnc1Z3FWpub++NLndrHP23Xoh31fW
- 355rbS9JSZzLRYyS58/teq6yf0j8hIA7ztK6gJVwXeOQfh4Uc+ZPTdHTNoExfztA4RCb
- bb5A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=SpClP3Cv7mBMS6IfRk8sc3xRw9/S/TFoMM6+vPGhuN8=;
- fh=ECYj48rbTcLob8ETMuLE5da0k7+bDw/PG2yM2b0Tdf4=;
- b=hiT7TQKaXUjw8cz/a+rHuVhYMQ01BQNkWkNjamMQAvMfkwBqSib0DDFn9GyXlnLOjl
- 5l9dwA1M+oWFX0Dp4Klb8U9U5RWGBjFSbprd+PdZcnS4BPz4SYBzFoten6G7D+oAmYzH
- 36vMRBEJ3vGuryGiMFI2I95TN1MU8+8K4mWqsrWQy9ZfWB1RBclXLJBtuQVqDmbRrZoM
- EEofU7B/glo6fzg7z3i9BALE/jS5W4DbTaJj3Oj2SiOatQoQ4xE8GRlXO7d1zMXjGnn5
- 2amKMZ/B4b+E0xw1S07Eg9FISciBWbt0U42yPubcJorOhGY99XftGr55c3Rb7ZYQDvUs
- ZRVQ==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796596342; x=1797201142; darn=nongnu.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=SpClP3Cv7mBMS6IfRk8sc3xRw9/S/TFoMM6+vPGhuN8=;
- b=RU7MrGMZ/kgCf3aOdfiOR+cDkkQJIZIKLztXc2uFfrQhnDDlm8cldp5+oKXqApnXDA
- BSuAx76W0G0pEV6uVHWDuSNNyHVKgp2ozfUdn+gTbDajpyYXNWxXjuh7pVmC4PkpM4jd
- Ht7elDpzI8YvUUiCBAhOD6dsNXG9OIbuRWsNIrlakjVF+fHxUFuARPgm+dsV6YsWBPeQ
- dTar6xVGr1PTQ0wKW1B8o/WTkc5xdlNyimHX+p8AmaCpeM+zi74KCUkP4DK04vxDUIaY
- y3nIfohvScpCAUzP7Qd3sEOfQK74KxkzvcvLu9l6kifzUyuQdxomr+bccDDHoVWbJ+8j
- 0zOw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796596342; x=1797201142;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=SpClP3Cv7mBMS6IfRk8sc3xRw9/S/TFoMM6+vPGhuN8=;
- b=k47/n+j1pKwYXE/Iyop3/tMvM2Tyi+g7Xt4BPR13Qbp+jSnG4qbCl9ZCvV9izUprAV
- 3wysfoQKqLot3wzig5Ju26C16ZDckFY+cv2u33ftFxcu0FRnMOExL7+OX/77Kr65JXeu
- YJWlVmaKQPwJCBJcsfRJrmXD3KdGGv8aPHWvoIcOwlOMN711krYlNqXxirfH13S6c+V8
- WNBBb4SGy1sT72AkB3fjo74suDRnZU2cqu5j3Q79Q+WWoRIlf0QptXdJ+t3uBKpcrgnz
- tXn/rp9Tdp5S07nU3PFJZvOZYRLK4JbhHUpafbZWDx9FATynr9+2/+zOtJXm+JZSsAt+
- xG7g==
-X-Gm-Message-State: APuU4Z9MahJagO98qQf4igIkkbmOWH+Qd6arG6f2xdWKKpTIlsRSgzwk
- DiYK32Re9s5vFoTkxuKNyRkYTsVUazA1flDsuHAuZXJoYTPRqrN3lE5tUbetaVzwGHIeKHE5YL3
- yc1Yl2uX4Qsd+ncK2/+zLbwCF9tCRfVJEjSxa
-X-Gm-Gg: AZFdTZdLvLpIAeuiUVUwhGE99nD1Go0OoHFRy5ghvYNN9394FQ44KBwrl+I4V8CKZrH
- Da42cwRU2JaC7wN/o6Qrqv0QodOxIdTpnAwgIr+Z6Znz1M9ZiNUOyuxNG7Hdqzr0Y9cBIB1BfSs
- HKxiSDa4x8iHWah0QflJ7H/aKTkuT0aLIAUCyOBJI+Duu9EwNRTSaY88jyq3AU6wXy8M+seSBy+
- H1xhT9VpvVku0o5Tt4WXiMVKT/7UfM1X0LliJkMTDVxyD5ZaQ7yGEH9c63VTgU0sdqNayzg0IK8
- sE+6cnVokSBaU7X535fOolrghLWDH3Drzjtv686AYO7Gl9RXN87TgziuGA/lmTcpHjCdRH4sgSp
- Vt4DNSj/D97ZgtClZ/altD3epaFYnNHO/06pG16ECPkv/LC/ngZFQ8cDhtLUkIVD1dusRAzsmPd
- IVgEnntimIWm7Gb/yYUZWy16xA
-X-Received: by 2002:a17:906:4fd4:b0:c42:4557:4532 with SMTP id
- a640c23a62f3a-c524906286bmr868866266b.5.1796596342435; Sun, 06 Dec 2026
- 14:32:22 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <quintin.kong@foxmail.com>)
+ id 1xaMpj-0003kV-NL
+ for qemu-devel@nongnu.org; Sun, 06 Dec 2026 19:44:00 -0500
+Received: from out203-205-221-153.mail.qq.com ([203.205.221.153])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <quintin.kong@foxmail.com>)
+ id 1xaMpe-00031L-Tz
+ for qemu-devel@nongnu.org; Sun, 06 Dec 2026 19:43:59 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+ s=s201512; t=1796604224;
+ bh=NrHc776N0Z8HrY3bAbiauqleyYglp03SnoxO1BwQNsM=;
+ h=From:To:Cc:Subject:Date;
+ b=Qa5SXNFZBmK9CIxL6QaYjiso9Mfl9NFi7tJwBc82IuftPIxe2VtWvKpQJ5wO+r3ZM
+ Y/tXM3JkavbeE7oOn7Y+MxUisQ8olpU1CuO1MUcM/qouCYBh4G7lD5e/HuDaxXHK3x
+ OE0yK/8PmU+SZgQMvk7TdiDXyfyuobmnKz8QBDxo=
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+X-QQ-XMAILINFO: MkwWjvK530yKo6kZ/leClQPRPmuaBtEqzxfMNrzSZYrJangStHBVDRBcLVLVq9
+ K0+TPft+FU9X5lRhzmutkJk9BcxoaruWZ0pUEV+AP5zRFiP9DGBY6amdlpxgEG+wDpHbw8RGscWpV
+ XsdZzOmrkTOeYbITbgTQZhtDTv1zZcTC+fy75WG1hvSXd1Dj1uhpBGmU8saE/IgHDriegOE5dIiOi
+ 8yqeT1wnFkjhpLQf8hMQhjIxzSDUYuAeDDWdF1Gk3iEgZybCs6a9U8hHeF+yA4uLCDSF8G3mZDo0c
+ CcDkrmHAXRtAiSDOE9WTtNMyzLrxHZI7qlWW2xnujaRYd4KBqLktrjDwYvPOCGCXhRq4ZDQq63GkH
+ u6+StdNKpxQ+1NgB+yuPtMpzj4TNu60aAxTnE6dxw+6mqGpr4pzuBccLyirW4N7b83fh7072qFWkZ
+ 6oTg3uwlU6N+gIcsDeIxDs2SDxahrUyFx0LmmM1lfFpLKDFwHKR0fgsgiJjyeIjcJ4yCeT6qYZ5kx
+ JAQOZlEn9y0PF2J1pOAG801paECCn2NA4Zqo0YlFLZyopw4HA8F2D2qjRwnXROtyQtudtXkJsU+Hp
+ olHaArQjWBYwW+76wNEKYuw45e8kkKSpBGXWb+/72cD8m79SHMpozQ8UpzxmSpGSpDWqrEHF090Nc
+ sPKiMG186QMxSwltULIBduG7aPl8RiIjcokGsC85e/iUHAUnzvNv6G2s6DCsJY1Jk6Z4621q8iYnq
+ jjOHPNv9SkHSwdSZ6HG3rcwcglgMW3r1ySuY1yWDwXkKcNOyOceuHjdYT96/bYaoERxutJ0T3MxOB
+ k8hlEeTFdP+VSXbC4IHgjQGDFvexkR/XfQX31f1OO5/6/Wb0QIHliSgrfnlBLKqm63RRGfjqVgxbz
+ N6nEPMT0EnBPSVc+3epJ8ueRurzMFi/IJKwN/TPb2IVZwua9Cya9JulO4xWUJe+llaeSwFiJIPEXE
+ Ro8AVDwvKYZPRfXhomEn6iPc6WtW7ySL4hrGcxAil9Vip7Y0kaSgdEJYa6MyITmox/RYXmoJTEmFm
+ 1i+nszmxHs1+KLFN/m8/Vuk69vrGShQVIoKsv
+From: "=?utf-8?B?cXVpbnRpbi5rb25n?=" <quintin.kong@foxmail.com>
+To: "=?utf-8?B?cWVtdS1kZXZlbA==?=" <qemu-devel@nongnu.org>
+Cc: "=?utf-8?B?cWVtdS1wcGM=?=" <qemu-ppc@nongnu.org>
+Subject: [PATCH] linux-user/ppc: Report SEGV_ACCERR for permission faults
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <CAGq_MYmGFn1pRfsMC4p1h4_ek1NnOrBCvPxbE4bex-6YOYwftg@mail.gmail.com>
-In-Reply-To: <CAGq_MYmGFn1pRfsMC4p1h4_ek1NnOrBCvPxbE4bex-6YOYwftg@mail.gmail.com>
-From: Shraavasti Bhat <shraavastib@gmail.com>
-Date: Sun, 6 Dec 2026 14:32:11 -0800
-X-Gm-Features: Aa3M54ooPV5SbWI1lHA5SHtOHBtliEvKk23US1stcaXUN8Qk_Qp8wBV9BuKNw6M
-Message-ID: <CAGq_MYkGLFRfnm_ip47TmXj+yg=HexxK+HQK8HneEapWTwXK_A@mail.gmail.com>
-Subject: Re: hw/pci/pcie_host: making pcie_host_mmcfg_map/unmap() static
-To: qemu-devel@nongnu.org
-Cc: mst@redhat.com, jsnow@redhat.com
-Content-Type: multipart/alternative; boundary="000000000000cbb3d50661feaec7"
-Received-SPF: pass client-ip=2a00:1450:4864:20::62f;
- envelope-from=shraavastib@gmail.com; helo=mail-ej1-x62f.google.com
+Mime-Version: 1.0
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: base64
+Date: Sun, 6 Dec 2026 19:43:42 -0500
+X-Priority: 3
+Message-ID: <tencent_892A8E2649C7B3F39D60CE390D8D63EFD106@qq.com>
+X-QQ-MIME: TCMime 1.0 by Tencent
+X-Mailer: QQMail 2.x
+X-QQ-Mailer: QQMail 2.x
+X-QQ-mid: xmseza59-0t1796604222tijvxk7ad
+Received-SPF: pass client-ip=203.205.221.153;
+ envelope-from=quintin.kong@foxmail.com; helo=out203-205-221-153.mail.qq.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ FROM_EXCESS_BASE64=0.001, HELO_STATIC_HOST=-0.001, NO_FM_NAME_IP_HOSTN=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -111,84 +79,100 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=0.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	FROM_EXCESS_BASE64,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---000000000000cbb3d50661feaec7
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+T24gUFBDNjRMRSwgYSB3cml0ZSB0byBhIHJlYWQtb25seSBwYWdlIHJlcG9ydHMgU0VHVl9N
+QVBFUlIgaW5zdGVhZCBvZiBTRUdWX0FDQ0VSUi4KCk15IGZpeDogVXNpbmcgdGhlIG1hcGVy
+ciBmbGFnIGluIHBwY19jcHVfcmVjb3JkX3NpZ3NlZ3YoKSB0byByZWNvcmQgRFNJU1JfTk9Q
+VEUgb3IgRFNJU1JfUFJPVEZBVUxUIGFuZCBjaGVja2luZyB0aGUgcHJvdGVjdGlvbiBiaXQg
+aW4gdGhlIExpbnV4LXVzZXIgc2lnbmFsIGhhbmRsZXIgc28gcGVybWlzc2lvbiBmYXVsdHMg
+cmVwb3J0IFNFR1ZfQUNDRVJSIGFuZCB1bm1hcHBlZCBhY2Nlc3NlcyBzdGlsbCByZXBvcnQg
+U0VHVl9NQVBFUlIuCgpJIGFkZGVkIGEgcmVncmVzc2lvbiB0ZXN0IHRoYXQgd3JpdGVzIHRv
+IHdyaXRhYmxlLCByZWFkLW9ubHksIFBST1RfTk9ORSwgYW5kIHVubWFwcGVkIG1lbW9yeS4g
+SXQgZmFpbHMgb24gdW5wYXRjaGVkIFFFTVUgYW5kIHBhc3NlcyB3aXRoIHRoZSBmaXggb24g
+UFBDNjRMRSBhbmQgMzItYml0IFBvd2VyUEMuCgpSZXNvbHZlczogaHR0cHM6Ly9naXRsYWIu
+Y29tL3FlbXUtcHJvamVjdC9xZW11Ly0vaXNzdWVzLzUxMjcKQUktdXNlZC1mb3I6IHBhcnRp
+YWwgY29kZSBhbmQgdGVzdHMuClNpZ25lZC1vZmYtYnk6IFF1aW50aW4gPHF1aW50aW4ua29u
+Z0Bmb3htYWlsLmNvbT4KCgotLS0KCmRpZmYgLS1naXQgYS9saW51eC11c2VyL3BwYy9jcHVf
+bG9vcC5jIGIvbGludXgtdXNlci9wcGMvY3B1X2xvb3AuYwppbmRleCA3YzUzZTI1YS4uY2E3
+ZmEwNGQgMTAwNjQ0Ci0tLSBhL2xpbnV4LXVzZXIvcHBjL2NwdV9sb29wLmMKKysrIGIvbGlu
+dXgtdXNlci9wcGMvY3B1X2xvb3AuYwpAQCAtOTQsOSArOTQsOSBAQCB2b2lkIGNwdV9sb29w
+KENQVVBQQ1N0YXRlICplbnYpCiAgICAgICAgICAgICBicmVhazsKICAgICAgICAgY2FzZSBQ
+T1dFUlBDX0VYQ1BfRFNJOiAgICAgIC8qIERhdGEgc3RvcmFnZSBleGNlcHRpb24gICAgICAg
+ICAgICAgICAgKi8KICAgICAgICAgY2FzZSBQT1dFUlBDX0VYQ1BfSVNJOiAgICAgIC8qIElu
+c3RydWN0aW9uIHN0b3JhZ2UgZXhjZXB0aW9uICAgICAgICAgKi8KLSAgICAgICAgICAgIC8q
+IEZJWE1FOiBoYW5kbGUgbWFwZXJyIGluIHBwY19jcHVfcmVjb3JkX3NpZ3NlZ3YuICovCi0g
+ICAgICAgICAgICBmb3JjZV9zaWdfZmF1bHQoVEFSR0VUX1NJR1NFR1YsIFRBUkdFVF9TRUdW
+X01BUEVSUiwKLSAgICAgICAgICAgICAgICAgICAgICAgICAgICBlbnYtPnNwcltTUFJfREFS
+XSk7CisgICAgICAgICAgICBzaV9jb2RlID0gKGVudi0+ZXJyb3JfY29kZSAmIERTSVNSX1BS
+T1RGQVVMVCkKKyAgICAgICAgICAgICAgICAgICAgICA/IFRBUkdFVF9TRUdWX0FDQ0VSUiA6
+IFRBUkdFVF9TRUdWX01BUEVSUjsKKyAgICAgICAgICAgIGZvcmNlX3NpZ19mYXVsdChUQVJH
+RVRfU0lHU0VHViwgc2lfY29kZSwgZW52LT5zcHJbU1BSX0RBUl0pOwogICAgICAgICAgICAg
+YnJlYWs7CiAgICAgICAgIGNhc2UgUE9XRVJQQ19FWENQX0VYVEVSTkFMOiAvKiBFeHRlcm5h
+bCBpbnB1dCAgICAgICAgICAgICAgICAgICAgICAgICovCiAgICAgICAgICAgICBjcHVfYWJv
+cnQoY3MsICJFeHRlcm5hbCBpbnRlcnJ1cHQgd2hpbGUgaW4gdXNlciBtb2RlLiAiCmRpZmYg
+LS1naXQgYS90YXJnZXQvcHBjL3VzZXJfb25seV9oZWxwZXIuYyBiL3RhcmdldC9wcGMvdXNl
+cl9vbmx5X2hlbHBlci5jCmluZGV4IGNjNmQ3ZWU4Li5mMDY5ODUyOSAxMDA2NDQKLS0tIGEv
+dGFyZ2V0L3BwYy91c2VyX29ubHlfaGVscGVyLmMKKysrIGIvdGFyZ2V0L3BwYy91c2VyX29u
+bHlfaGVscGVyLmMKQEAgLTI4LDcgKzI4LDggQEAgdm9pZCBwcGNfY3B1X3JlY29yZF9zaWdz
+ZWd2KENQVVN0YXRlICpjcywgdmFkZHIgYWRkcmVzcywKICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICBib29sIG1hcGVyciwgdWludHB0cl90IHJldGFkZHIpCiB7CiAgICAgQ1BVUFBD
+U3RhdGUgKmVudiA9IGNwdV9lbnYoY3MpOwotICAgIGludCBleGNlcHRpb24sIGVycm9yX2Nv
+ZGU7CisgICAgaW50IGV4Y2VwdGlvbjsKKyAgICBpbnQgZXJyb3JfY29kZSA9IG1hcGVyciA/
+IERTSVNSX05PUFRFIDogRFNJU1JfUFJPVEZBVUxUOwogCiAgICAgLyoKICAgICAgKiBCb3Ro
+IERTSVNSIGFuZCB0aGUgInRyYXAgbnVtYmVyIiAoZXhjZXB0aW9uIHZlY3RvciBvZmZzZXQs
+CkBAIC0zOSwxMiArNDAsMTAgQEAgdm9pZCBwcGNfY3B1X3JlY29yZF9zaWdzZWd2KENQVVN0
+YXRlICpjcywgdmFkZHIgYWRkcmVzcywKICAgICAgKi8KICAgICBpZiAoYWNjZXNzX3R5cGUg
+PT0gTU1VX0lOU1RfRkVUQ0gpIHsKICAgICAgICAgZXhjZXB0aW9uID0gUE9XRVJQQ19FWENQ
+X0lTSTsKLSAgICAgICAgZXJyb3JfY29kZSA9IDB4NDAwMDAwMDA7CiAgICAgfSBlbHNlIHsK
+ICAgICAgICAgZXhjZXB0aW9uID0gUE9XRVJQQ19FWENQX0RTSTsKLSAgICAgICAgZXJyb3Jf
+Y29kZSA9IDB4NDAwMDAwMDA7CiAgICAgICAgIGlmIChhY2Nlc3NfdHlwZSA9PSBNTVVfREFU
+QV9TVE9SRSkgewotICAgICAgICAgICAgZXJyb3JfY29kZSB8PSAweDAyMDAwMDAwOworICAg
+ICAgICAgICAgZXJyb3JfY29kZSB8PSBEU0lTUl9JU1NUT1JFOwogICAgICAgICB9CiAgICAg
+ICAgIGVudi0+c3ByW1NQUl9EQVJdID0gYWRkcmVzczsKICAgICAgICAgZW52LT5zcHJbU1BS
+X0RTSVNSXSA9IGVycm9yX2NvZGU7CmRpZmYgLS1naXQgYS90ZXN0cy90Y2cvcHBjNjQvbWVz
+b24uYnVpbGQgYi90ZXN0cy90Y2cvcHBjNjQvbWVzb24uYnVpbGQKaW5kZXggZmIwYmI3ZmEu
+LjcxYmY4OGVkIDEwMDY0NAotLS0gYS90ZXN0cy90Y2cvcHBjNjQvbWVzb24uYnVpbGQKKysr
+IGIvdGVzdHMvdGNnL3BwYzY0L21lc29uLmJ1aWxkCkBAIC0yNCw2ICsyNCw3IEBAIHRlc3Rz
+ICs9IHsKICAgJy4uL3BwYzY0L21mZnNjZS5jJzoge30sCiAgICcuLi9wcGM2NC9tdGZzZi5j
+Jzoge30sCiAgICcuLi9wcGM2NC9ub25fc2lnbmFsbGluZ194c2N2LmMnOiB7J2NjX2ZlYXQn
+OiAncG93ZXI4J30sCisgICcuLi9wcGM2NC9zZWd2LWNvZGUuYyc6IHt9LAogICAnLi4vcHBj
+NjQvc2lnbmFsX3NhdmVfcmVzdG9yZV94ZXIuYyc6IHt9LAogICAnLi4vcHBjNjQvdGVzdC1h
+ZXMuYyc6IHt9LAogICAnLi4vcHBjNjQvdmVjdG9yLmMnOiB7J2NjX2ZlYXQnOiAncG93ZXIx
+MCcsICdxZW11X2FyZ3MnOiBbJy1jcHUnLCAnUE9XRVIxMCddfSwKZGlmZiAtLWdpdCBhL3Rl
+c3RzL3RjZy9wcGM2NC9zZWd2LWNvZGUuYyBiL3Rlc3RzL3RjZy9wcGM2NC9zZWd2LWNvZGUu
+YwpuZXcgZmlsZSBtb2RlIDEwMDY0NAppbmRleCAwMDAwMDAwMC4uMjAzMjdlNzgKLS0tIC9k
+ZXYvbnVsbAorKysgYi90ZXN0cy90Y2cvcHBjNjQvc2Vndi1jb2RlLmMKQEAgLTAsMCArMSw0
+NyBAQAorLyogU1BEWC1MaWNlbnNlLUlkZW50aWZpZXI6IEdQTC0yLjAtb3ItbGF0ZXIgKi8K
+Ky8qIENoZWNrIHRoZSBTSUdTRUdWIHJlYXNvbiBmb3Igd3JpdGVzIHRvIHByb3RlY3RlZCBh
+bmQgdW5tYXBwZWQgcGFnZXMuICovCisjaW5jbHVkZSA8YXNzZXJ0Lmg+CisjaW5jbHVkZSA8
+c2V0am1wLmg+CisjaW5jbHVkZSA8c2lnbmFsLmg+CisjaW5jbHVkZSA8c3lzL21tYW4uaD4K
+Kworc3RhdGljIHNpZ2ptcF9idWYgcmVzdW1lOworc3RhdGljIHZvbGF0aWxlIHNpZ19hdG9t
+aWNfdCBjb2RlOworCitzdGF0aWMgdm9pZCBoYW5kbGVfc2VndihpbnQgc2lnLCBzaWdpbmZv
+X3QgKmluZm8sIHZvaWQgKmNvbnRleHQpCit7CisgICAgY29kZSA9IGluZm8tPnNpX2NvZGU7
+CisgICAgc2lnbG9uZ2ptcChyZXN1bWUsIDEpOworfQorCisvKiBUaGUgYnl0ZSBzdG9yZSBt
+dXN0IGV4ZWN1dGUgZXZlbiB0aG91Z2ggaXRzIHZhbHVlIGlzIG5ldmVyIHJlYWQuICovCitz
+dGF0aWMgdm9pZCBjaGVja19zdG9yZSh2b2xhdGlsZSBjaGFyICphZGRyLCBpbnQgZXhwZWN0
+ZWQpCit7CisgICAgY29kZSA9IDA7CisgICAgaWYgKHNpZ3NldGptcChyZXN1bWUsIDEpID09
+IDApIHsKKyAgICAgICAgKmFkZHIgPSAxOworICAgIH0KKyAgICBhc3NlcnQoY29kZSA9PSBl
+eHBlY3RlZCk7Cit9CisKK2ludCBtYWluKHZvaWQpCit7CisgICAgc3RydWN0IHNpZ2FjdGlv
+biBzYSA9IHsKKyAgICAgICAgLnNhX3NpZ2FjdGlvbiA9IGhhbmRsZV9zZWd2LAorICAgICAg
+ICAuc2FfZmxhZ3MgPSBTQV9TSUdJTkZPLAorICAgIH07CisgICAgY2hhciAqcGFnZSA9IG1t
+YXAoTlVMTCwgMSwgUFJPVF9SRUFEIHwgUFJPVF9XUklURSwKKyAgICAgICAgICAgICAgICAg
+ICAgICBNQVBfUFJJVkFURSB8IE1BUF9BTk9OWU1PVVMsIC0xLCAwKTsKKworICAgIGFzc2Vy
+dChwYWdlICE9IE1BUF9GQUlMRUQpOworICAgIHNpZ2VtcHR5c2V0KCZzYS5zYV9tYXNrKTsK
+KyAgICBhc3NlcnQoc2lnYWN0aW9uKFNJR1NFR1YsICZzYSwgTlVMTCkgPT0gMCk7CisgICAg
+Y2hlY2tfc3RvcmUocGFnZSwgMCk7CisgICAgYXNzZXJ0KG1wcm90ZWN0KHBhZ2UsIDEsIFBS
+T1RfUkVBRCkgPT0gMCk7CisgICAgY2hlY2tfc3RvcmUocGFnZSwgU0VHVl9BQ0NFUlIpOwor
+ICAgIGFzc2VydChtcHJvdGVjdChwYWdlLCAxLCBQUk9UX05PTkUpID09IDApOworICAgIGNo
+ZWNrX3N0b3JlKHBhZ2UsIFNFR1ZfQUNDRVJSKTsKKyAgICBhc3NlcnQobXVubWFwKHBhZ2Us
+IDEpID09IDApOworICAgIGNoZWNrX3N0b3JlKHBhZ2UsIFNFR1ZfTUFQRVJSKTsKKyAgICBy
+ZXR1cm4gMDsKK30K
 
-Hi Michael and John,
-
-I wanted to bump up my previous email and see if I could get started on
-this.
-
-Thank you
-
-Shraav
-
-On Sun, Nov 29, 2026 at 8:48=E2=80=AFPM Shraavasti Bhat <shraavastib@gmail.=
-com>
-wrote:
-
-> Hi Michael, John, and other qemu maintainers
->
-> I'm a new contributor, and want to take one of the "Functions that should
-> be static" items from the BiteSizedTasks wiki as my first patch.
->
->    - pcie_host_mmcfg_map() and pcie_host_mmcfg_unmap() are listed in the
->    wiki and are still exported in include/hw/pci/pcie_host.h.
->    - As far as I can tell, their only caller is pcie_host_mmcfg_update()
->    in hw/pci/pcie_host.c. q35 and ppc440 go through that wrapper. Git his=
-tory
->    shows no external caller since they were added in 2009.
->    - The patch would add "static" to the two definitions and drop their
->    prototypes from the header, with no functional change.
->    - I will test the patch with a build of all targets, the x86_64
->    qtests, and an "info mtree" comparison on q35. Since 11.2 is in freeze=
-,
->    this would be for 12.0.
->
-> Could you confirm this is okay to work on and the gitlab issue assignment=
-?
->
-> Best,
->
-> Shraav
->
-
---000000000000cbb3d50661feaec7
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr">Hi Michael and John,<div><br></div><div>I wanted to bump u=
-p my previous email and see if I could get=C2=A0started on this.</div><div>=
-<br></div><div>Thank you</div><div><br></div><div>Shraav</div></div><br><di=
-v class=3D"gmail_quote gmail_quote_container"><div dir=3D"ltr" class=3D"gma=
-il_attr">On Sun, Nov 29, 2026 at 8:48=E2=80=AFPM Shraavasti Bhat &lt;<a hre=
-f=3D"mailto:shraavastib@gmail.com">shraavastib@gmail.com</a>&gt; wrote:<br>=
-</div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;b=
-order-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir=3D"ltr">Hi=
- Michael, John, and other qemu maintainers<div><br></div><div>I&#39;m a new=
- contributor, and want to take one of the &quot;Functions that should be st=
-atic&quot; items from the BiteSizedTasks wiki as my first patch.=C2=A0</div=
-><div><ul><li>pcie_host_mmcfg_map() and pcie_host_mmcfg_unmap() are listed =
-in the wiki and are still exported in include/hw/pci/pcie_host.h.=C2=A0</li=
-><li>As far as I can tell, their only caller is pcie_host_mmcfg_update() in=
- hw/pci/pcie_host.c. q35 and ppc440 go through that wrapper. Git history sh=
-ows no external caller since they were added in 2009.=C2=A0</li><li>The pat=
-ch would add &quot;static&quot; to the two definitions and drop their proto=
-types from the header, with no functional change.=C2=A0</li><li>I will test=
- the patch with a build of all targets, the x86_64 qtests, and an &quot;inf=
-o mtree&quot; comparison on q35. Since 11.2 is in freeze, this would be for=
- 12.0.=C2=A0</li></ul>Could you confirm this is okay to work on and the git=
-lab issue assignment?<br></div><div><br></div><div>Best,</div><div><br></di=
-v><div>Shraav</div></div>
-</blockquote></div>
-
---000000000000cbb3d50661feaec7--
 
