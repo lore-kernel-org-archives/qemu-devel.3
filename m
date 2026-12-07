@@ -1,91 +1,104 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09415606A31D
-	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 18:43:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCEC8606A68E
+	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 18:46:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=utexas.edu header.i=@utexas.edu header.a=rsa-sha256 header.s=google header.b=duVsipuV
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=YweysBu+
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xadfk-0003XY-NK; Mon, 07 Dec 2026 13:42:48 -0500
+	id 1xadil-0004S8-0e; Mon, 07 Dec 2026 13:45:55 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <samarthsarda@utexas.edu>)
- id 1xadfj-0003XG-3I
- for qemu-devel@nongnu.org; Mon, 07 Dec 2026 13:42:47 -0500
-Received: from mail-ot1-x32a.google.com ([2607:f8b0:4864:20::32a])
+ (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
+ id 1xadih-0004Rr-Uo
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 13:45:53 -0500
+Received: from mail-yw1-x112c.google.com ([2607:f8b0:4864:20::112c])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <samarthsarda@utexas.edu>)
- id 1xadfh-00014j-43
- for qemu-devel@nongnu.org; Mon, 07 Dec 2026 13:42:46 -0500
-Received: by mail-ot1-x32a.google.com with SMTP id
- 46e09a7af769-8629ef48703so2016813a34.3
- for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 10:42:43 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
+ id 1xadif-00066Z-8k
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 13:45:51 -0500
+Received: by mail-yw1-x112c.google.com with SMTP id
+ 00721157ae682-8b30cbfa628so20925597b3.0
+ for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 10:45:48 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796669148; cv=none;
+ d=google.com; s=arc-20260327;
+ b=iMC5ncy6XNRtdutWPK263ZD5fKmRHa9qPuDCxmWW8Cr4anIEUJOjW9P3HUk93uGWNd
+ tkghQ9jIOirugKLLNYjpi5u1YfiycvJ9vjPvWINhghmu0wm6br2SjRxPF8gws7B77tSE
+ 2+mAoXusw4COTZmBPOOeG8D62zrqvVGKjeV/y8h7Vk5ZSkijeA3YWHU647oTTh4djjSz
+ LNp7Ir59/Lyrsqqsp/MBH7wpH6xX3L2okNG2xb8jZig8dYRUllO4Pll9c2cuh1+BeTU4
+ /n/TUhocPBDVcqYRcFdh2mzCmPzkYs5fGDJZ3itfVgXMgvVwAwz5U9Jq4EMonf2UB+jJ
+ IbOg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=v0IKaaxh1waIRAvSsruF6GuzywG4tOxKnxz04CydQIw=;
+ fh=8BmcqHX91TyQwyxFalnN4AaKBgASa3mcDtOXn7g6MnY=;
+ b=LPHc2ljPC4cRXHKW3THbNf3dMJycUe5N9W4hYSk9P1+kF3SwsiM2AHkvUP51kfQZuQ
+ mBz0Bw9VuLCOy2+4Ox3IoJOMpLrvd5zH04VnTlS9kcqbRSa/lPJl5s+SvKYEVeI7TWhd
+ c/YaU82ipljdECCdqVA8uSl8F59gIsc2ZgiWLzqnNwVCoy25ScLw1gN8zZ7pdbrEQz1i
+ 3jPyCRN6P2XKbOcCTtvf7wDHo98km/NKHFQBNCc+YQLGmwMd0whykydo3qL4YOX0juqE
+ GKipwEaijf5YCHQWBYtwXwCTbcI+qiIqOAFfPHLLgCFbXmb7++QjPmzt/koic0DSoFTR
+ cnOQ==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=utexas.edu; s=google; t=1796668962; x=1797273762; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=WroKyS6ulgXDKN89UD3tYzMblryf1qZDZ/u/ST7uPnA=;
- b=duVsipuVsDtdh1kGS2hoG/fruu9QK1ex7NI726HKjpcrQpVrrA6mOKZPirzpkuUAXS
- 8cisrBlu7jAiRmm6NIoC3tLw4X8gGnyhssagNho6Gz5JjaWpvMfLhPC4sPnrjJAzEMem
- jcZvHm+XR8kfZegae7dsnKdl2aoyYqYIJmEXW3bpPa+yptQPQ2rbiHaFF6Op3VENxV0/
- FVa5QjGssLJNqxtHw4qO/9Xy61UuwJBNN/GUlBX/DWzjR8Aou5kb4TnvHM/FI/9Fetdp
- bDBBI4BdjSEXRjxSxN8hyPKztj8DLm4+gxe/pfo1VGE7rPXcrPZ0eckBrfdeastangQR
- dScA==
+ d=linaro.org; s=google; t=1796669148; x=1797273948; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=v0IKaaxh1waIRAvSsruF6GuzywG4tOxKnxz04CydQIw=;
+ b=YweysBu+wGP5nUqzXPIr5GRZBSgbFjonfcLltckbvgXoCUhjTmvBiGMT2JAAZYE0sK
+ /CTAg9SIaTKIzBpcyHPQ67ck4rsuE9ZIv7hn8/jD/HG/x+5BQMgL9TwIfChXyWifDTEd
+ bLkAYkcWtgQlX3i7Wh2o1XXT0J6vFMKtUdrwptNcnVx1W/K0Vt3jUyWI5B32YwCXwhtU
+ NQTnX0WWnrWbgfraR27tTyymJPBOvBix7HpiezsAS4kRHY51GoWjum90ENqHyfc6b7NR
+ wWBJSMb+H21Yw1lwSxAcma42bygQk3oSdm+c1TsteZnsJERhTq36z6CX3dYgiu2I6xKU
+ l/yA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796668962; x=1797273762;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=WroKyS6ulgXDKN89UD3tYzMblryf1qZDZ/u/ST7uPnA=;
- b=Sv0JfpfhcZSOjI0naagrKffCufg8bGY/f92JdV59dIxRwYqrWUBHGPOJg09WGoEqpz
- auuJuw19RXsy5PRpYux1VTilalJixyxulH40GruKRSIPA0NmbmtvkmgvAT/sgNmwbZOM
- /lCo68ZOBrBQonmHLKC9mAo/NRwgSnpQLuu3opsjgVMHWpBqE+h9N6upIWnGhBDc4X2L
- 1DlNGzyE9f5nL9caxLoslxPKUepVo2em0qmV7x9K7mWhJ2N1dFXkYzmOjfcBvARZO9xV
- P/H7K8gMORdgKkq1Pulf9e9Uw3OUm4jjNQDJ3Hr7Eas1XVCmYUo8EeLT7YBveALA2YAl
- oUig==
-X-Gm-Message-State: APuU4Z+RIFdyBXQ1wDgnqj3iUFyshFc4d2wGCAyzhpDsrJ+5/GLtzM7y
- 86Bh59dXKsA6Dq1p8dw6ykvHJ4PDs2X7JEuwccv/i0BKld3ChhlK2UOklTZPxgkYGIYV9uXioFa
- IflveYk+o4in27rW1cHut5VM6Jl0dMhr/3ShKufaq6SqnVQVoe0y6QRPdR0QuUJ56evlFrpl6Ym
- N72XCyl0Z3Rtl7iw41H0Mqf1oh3K7LZHReOnQdXuDSJPvkyQ==
-X-Gm-Gg: AZFdTZdUm2LZpjc2ZRZxCZvVlLJktJwA2PVBsUVVTqoYUHcr3FG899TCeeSGVMXYDdd
- NZ7y28tkI5v4oDI4+SRORYcKAbfRNIxyHDCQdA4dSZY99Z29I6qRH23UVewQulXtINPQS2FmrTA
- 55Z4wC/OEKW82ZS0wD1CrMKL6O0qEXlr5Qn1eeIvGh4OZqYltibnh0mIEoykYL45p1eBBVUgefN
- jNeYPUhHKVryi1y/uCx43fl9S9Q/3UAPH8+KPL8GobWXkVN625latjfVKw3GCsn+yb2MiEYEcOr
- LD7DHVwQbEFycEBJWOmVBxrihDF8PeBV4vBHNcTYDQD8J/6SocHz9rQk8tRr70EIKBpa7KmSzkk
- Fz3BuXYKTvxLSDAIwxv/7CvDenkWh5dMxc5wh9tRziknU/MG5RJ9/a71vlpKd8fX0fELQv6Uxp4
- 7HjictBdloQchrnJrqD2th8+tqIKPSoK1zZZg7atEFaug5RIgogv7/kSMewkzD996eF1Xu2J0Ab
- 00/7VELuRNXJxdeF5OCcdO6ZaQ4M4G3n5AoqPcKqqtztWaFsRA0rhvYrX7MS+qeD5YAv6htlFLg
- 9stpbUj5pkOP6nCN20rnwZJYzynUrzjHgmDwQP9cWsry0v1/0vlixAXNhgDfHn8RjBpQ5jsJNve
- nwwyliFP7N2xrrrEyRUNaAg==
-X-Received: by 2002:a05:6808:c123:b0:4d6:9153:2966 with SMTP id
- 5614622812f47-57f208b345dmr10152775b6e.55.1796668962319; 
- Mon, 07 Dec 2026 10:42:42 -0800 (PST)
-Received: from ubuntu.. (nat-128-62-18-79.public.utexas.edu. [128.62.18.79])
- by smtp.gmail.com with ESMTPSA id
- 5614622812f47-57f1f750f13sm7681668b6e.16.2026.12.07.10.42.41
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 07 Dec 2026 10:42:41 -0800 (PST)
-From: Samarth Sarda <samarthsarda@utexas.edu>
-To: qemu-devel@nongnu.org
-Cc: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
- Weiwei Li <liwei1518@gmail.com>, Liu Zhiwei <zhiwei_liu@linux.alibaba.com>,
- Chao Liu <chao.liu@processmission.com>,
- Palmer Dabbelt <palmer@dabbelt.com>,
- Alistair Francis <alistair.francis@wdc.com>, qemu-riscv@nongnu.org,
- Samarth Sarda <samarthsarda@utexas.edu>,
- Dana Coates <elladana.coates@gmail.com>,
- Juliet Mathis <julietmathis2004@gmail.com>
-Subject: [PATCH v3] target/riscv: Fix mnepc alignment for Smrnmi
-Date: Mon,  7 Dec 2026 18:42:25 +0000
-Message-ID: <20261207184225.8701-1-samarthsarda@utexas.edu>
-X-Mailer: git-send-email 2.43.0
+ d=1e100.net; s=20260707; t=1796669148; x=1797273948;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=v0IKaaxh1waIRAvSsruF6GuzywG4tOxKnxz04CydQIw=;
+ b=zcuEYV0PXKS8OHC3c4ofw748atwJZV7waIJUbnWbjXMACoxvv9zCsE+aH3Cg1qjfbD
+ 9cEmIc3atqECsr7v5qkGOTg9GpddMaV0e1ycpxb7rNLgiUPnI2IUA64Kufkq3/Yinl87
+ Gq/+UFlfzcKJi3mrDQbpk1zV3C9GUQQPARfOT+6fk3xUvmzIxPJVES7MXtC/1tEPEiYb
+ aHxusxBWZEeMENc7sERgz2Z0VqX3wkKcF4VCGP3slbswTrV47q/P3n17rAbPMswmN0Mf
+ 62gwGubQNtT4pFwxwjs+ooiwkZdFAg0aIvjvVKTTgiDd08ERdDd70fO4lrRZeJAd/Uj4
+ fCbQ==
+X-Gm-Message-State: AB4q+uHddcEGu5l0s8Uzf99vEn7Dp1WJ/ou2RX0Y6bfM1LQ9UNWazCNc
+ 2X5jYN5fX7FzNG2SiqVeSnaa2j4Gl+CVYQkKXUnX9cVZeB9qehoG+SMcZKbEY1gW92JzY2b8NTz
+ us7kHe9qn8CgdIH1NgOZV0MtCfQS7lA//LGwjIYepVLJL9y2wEt4XaZQ=
+X-Gm-Gg: AZFdTZfaV/oKJmdyCSvbOAvR5JOXYqi6bWoUXaLajaz0Zu0m/8jyVmBl8Zz2Plz6zuD
+ P2w4TsmzcCyT1RlV4JjUw71L60DqncDWLc+V9pdNo0uD5WtxwS9M0yFIdhwGEgmxZZ83k5brx8m
+ gqWB8dQLYyPxrWVYuz/5daxW+sp3MXr9gnwYLHEHsNQeBn3KzWUL3pFGFBgytsaRhY3E7GYFIRE
+ 51DiaXnFVWEe4+yn5T16O2L78vNU/CelXytEj5eTDAmafOPGD7JRbZcvdQxjG9+NavOzAY0zYPq
+ ojNT+BNdBF49+WT7yIBd/DS3L5Q3lSrxDf7b2UR1NVl5CRi775p0G60uiYn9d/H6bGB9ZRgO/D5
+ FGh7FknPEIFiDgUMdZvEwQLzjKfcKMAFqNDZWt5TQgp92HFVqqNCykTCZdOtzAdLU6n6+nmeTLS
+ Exsy+0y008OnPQK8xFUMYZ
+X-Received: by 2002:a05:690c:6c8d:b0:8b3:3d53:9104 with SMTP id
+ 00721157ae682-8b6606594b3mr52805947b3.16.1796669147466; Mon, 07 Dec 2026
+ 10:45:47 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::32a;
- envelope-from=samarthsarda@utexas.edu; helo=mail-ot1-x32a.google.com
+References: <20261119183939.3421111-1-peter.maydell@linaro.org>
+ <8128c827-92c9-4da0-8dd1-dd51e509bc4e@oss.qualcomm.com>
+In-Reply-To: <8128c827-92c9-4da0-8dd1-dd51e509bc4e@oss.qualcomm.com>
+From: Peter Maydell <peter.maydell@linaro.org>
+Date: Mon, 7 Dec 2026 18:45:35 +0000
+X-Gm-Features: Aa3M54pWJuVyij9nyV_kDU9X3RG0NsQOS5Cp7HPoiyvxiVUBT-wBb7-e_fYeD4U
+Message-ID: <CAFEAcA8wqNQfOMuTPRCQ3JBtKE4BHB=o6RTQFwO2b2i7Dw9b_A@mail.gmail.com>
+Subject: Re: [PATCH for-11.2] net: Don't assert when net_socket_send() hits
+ EWOULDBLOCK
+To: =?UTF-8?Q?Philippe_Mathieu=2DDaud=C3=A9?= <philmd@oss.qualcomm.com>
+Cc: qemu-devel@nongnu.org, Jason Wang <jasowangio@gmail.com>, 
+ Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2607:f8b0:4864:20::112c;
+ envelope-from=peter.maydell@linaro.org; helo=mail-yw1-x112c.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -104,82 +117,112 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When the RISC-V C extension is enabled, instructions may only need
-to be 16-bit aligned. Some RISC-V implementations allow software to
-dynamically enable/disable the extension through misa.C. That means
-IALIGN can change while the CPU is running. When switching between
-IALIGN=16 and IALIGN=32, bit 1 must be preserved when written, even
-when IALIGN=32. However, bit 1 must appear as zero when read under
-IALIGN=32. The same masking applies to the implicit read performed
-by MNRET.
+On Mon, 7 Dec 2026 at 17:41, Philippe Mathieu-Daud=C3=A9
+<philmd@oss.qualcomm.com> wrote:
+>
+> On 19/11/26 19:39, Peter Maydell wrote:
+> > In net_socket_send(), if the recv() call returns with an EWOULDBLOCK
+> > error, we continue in the function to call net_fill_rstate() with a
+> > negative size.  Before commit e9e0a5854b6dc, this was harmless, as
+> > the loop in net_fill_rstate() would not execute, so it did nothing
+> > and returned.  However, in that commit we added an assertion that
+> > when the loop has finished it has completed handling of all the data
+> > and the size is now zero.  That assert will fire if we get
+> > EWOULDBLOCK and pass a negative size into net_fill_rstate().
+> >
+> > The code as it stands today has this flow of execution because
+> > originally net_fill_rstate() was inline inside net_socket_send(), and
+> > so it was perhaps a bit more obvious that it would do nothing for a
+> > negative size value.  However, now it's out-of-line it's definitely
+> > confusing to call it in the error case.  Return early instead.
+> >
+> > This fixes a bug where using -netdev socket for real world workloads
+> > tends to cause QEMU to hit this assertion. This bug has been present
+> > in the code for a decade, but recent changes to io_uring code in QEMU
+> > in the 10.2 timeframe seem to have made it more likely to occur.
+> >
+> > The same problem also exists in net_stream_data_send(), though this
+> > one hasn't been observed to cause problems in the wild.
+> >
+> > Thanks to Alistair Bayley for tracking down the cause of this bug and
+> > suggesting the fix, and to Travis Frisinger for providing a
+> > standalone test that triggers the assertion.
+> >
+> > Cc: qemu-stable@nongnu.org
+> > Fixes: e9e0a5854b6dc ("net/net: properly handle multiple packets in net=
+_fill_rstate()")
+> > Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/3285
+> > Suggested-by: Alistair Bayley <https://gitlab.com/abayley>
+> > Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
+> > ---
+> > These functions could usefully be simplified to remove the gotos,
+> > but for this bugfix for stable and for 11.2 let's just do the
+> > simple direct change.
+> > ---
+> >   net/socket.c      | 4 +++-
+> >   net/stream_data.c | 1 +
+> >   2 files changed, 4 insertions(+), 1 deletion(-)
+> >
+> > diff --git a/net/socket.c b/net/socket.c
+> > index 1ad03fc9d45..eb0fc4e404b 100644
+> > --- a/net/socket.c
+> > +++ b/net/socket.c
+> > @@ -162,8 +162,10 @@ static void net_socket_send(void *opaque)
+> >
+> >       size =3D recv(s->fd, buf1, sizeof(buf1), 0);
+> >       if (size < 0) {
+> > -        if (errno !=3D EWOULDBLOCK)
+> > +        if (errno !=3D EWOULDBLOCK) {
+> >               goto eoc;
+> > +        }
+> > +        return;
+> >       } else if (size =3D=3D 0) {
+> >           /* end of connection */
+> >       eoc:
+> > diff --git a/net/stream_data.c b/net/stream_data.c
+> > index 73b45da9fe3..5dd766cb8cb 100644
+> > --- a/net/stream_data.c
+> > +++ b/net/stream_data.c
+> > @@ -101,6 +101,7 @@ gboolean net_stream_data_send(QIOChannel *ioc, GIOC=
+ondition condition,
+>
+> Expanding context:
+>
+>  >       size =3D qio_channel_read(d->ioc, buf1, sizeof(buf1), NULL);
+>  >       if (size < 0) {
+> >           if (errno !=3D EWOULDBLOCK) {
+>
+> qio_channel_read() docstring:
+>
+>   * Returns: the number of bytes read, or -1 on error,
+>   * or QIO_CHANNEL_ERR_BLOCK if no data is available
+>   * and the channel is non-blocking
+>
+> Shouldn't we check the QIOChannel result rather than errno?
+>
+>          if (size =3D=3D QIO_CHANNEL_ERR_BLOCK) {
+>              return G_SOURCE_CONTINUE;
+>          }
+>          if (size < 0) {
+>              goto eoc;
+>          } else if (size =3D=3D 0) {
+>              /* end of connection */
+>          eoc:
 
-Bit 1 of mnepc is being cleared permanently when IALIGN=32.
+Looks like it -- mistake introduced in commit 1f9c890fa3b6a
+("net: stream: move to QIO to enable additional parameters")
+which changed a recv() call to a qio_channel_read() call without
+updating the error handling path. I think that's a separate bug
+to this one, technically.
 
-Our fix preserves bit 1 of mnepc if IALIGN is switchable
-regardless of the current IALIGN value.
-
-Fixes: 5db557f82bff ("target/riscv: Add Smrnmi CSRs")
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4825
-Signed-off-by: Samarth Sarda <samarthsarda@utexas.edu>
-Signed-off-by: Dana Coates <elladana.coates@gmail.com>
-Signed-off-by: Juliet Mathis <julietmathis2004@gmail.com>
----
-v3: Replaced target_ulong with uint64_t for alignment mask and set bit 1 directly with 0b10. Changes made according to review.
-
- target/riscv/tcg/csr.c       | 11 +++++++++--
- target/riscv/tcg/op_helper.c |  2 +-
- 2 files changed, 10 insertions(+), 3 deletions(-)
-
-diff --git a/target/riscv/tcg/csr.c b/target/riscv/tcg/csr.c
-index af444e3e6f..aa417f9e15 100644
---- a/target/riscv/tcg/csr.c
-+++ b/target/riscv/tcg/csr.c
-@@ -5752,14 +5752,21 @@ static RISCVException write_mnscratch(CPURISCVState *env, int csrno,
- static RISCVException read_mnepc(CPURISCVState *env, int csrno,
-                                  target_ulong *val)
- {
--    *val = env->mnepc;
-+    *val = env->mnepc & get_xepc_mask(env);
-     return RISCV_EXCP_NONE;
- }
- 
- static RISCVException write_mnepc(CPURISCVState *env, int csrno,
-                                   target_ulong val, uintptr_t ra)
- {
--    env->mnepc = val;
-+    uint64_t mask = get_xepc_mask(env);
-+
-+    /* Preserve bit 1 when IALIGN can change from 32 to 16. */
-+    if (riscv_cpu_cfg(env)->misa_w && (env->misa_ext_mask & RVC)) {
-+        mask |= 0b10;
-+    }
-+
-+    env->mnepc = val & mask;
-     return RISCV_EXCP_NONE;
- }
- 
-diff --git a/target/riscv/tcg/op_helper.c b/target/riscv/tcg/op_helper.c
-index f9c79fe6b9..001241cea1 100644
---- a/target/riscv/tcg/op_helper.c
-+++ b/target/riscv/tcg/op_helper.c
-@@ -543,7 +543,7 @@ void HELPER(sdext_ebreak)(CPURISCVState *env, target_ulong pc)
- 
- target_ulong HELPER(mnret)(CPURISCVState *env)
- {
--    target_ulong retpc = env->mnepc;
-+    target_ulong retpc = env->mnepc & get_xepc_mask(env);
-     privilege_mode_t prev_priv = get_field(env->mnstatus, MNSTATUS_MNPP);
-     bool prev_virt;
-     uintptr_t ra = GETPC();
--- 
-2.43.0
-
+thanks
+-- PMM
 
