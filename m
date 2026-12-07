@@ -1,86 +1,86 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF384606A31D
-	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 19:19:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C42D9606A32D
+	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 19:19:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=jKSDs4k4;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=BwFg9BTt
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Xpdmsq4m;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=aQ8u2488
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xaeDN-0001iw-Bl; Mon, 07 Dec 2026 14:17:33 -0500
+	id 1xaeDV-0001yp-M9; Mon, 07 Dec 2026 14:17:41 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xaeD4-0001X2-6f
- for qemu-devel@nongnu.org; Mon, 07 Dec 2026 14:17:16 -0500
+ (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xaeDC-0001YA-PX
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 14:17:22 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xaeD2-0006WU-0s
- for qemu-devel@nongnu.org; Mon, 07 Dec 2026 14:17:13 -0500
+ (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xaeD9-0007C4-Tp
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 14:17:21 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796671032;
+ s=mimecast20190719; t=1796671039;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=2VB6aa9CgwWvF6tQGJ+m/d7qNosHiSSqvssdOW2mveY=;
- b=jKSDs4k4VSeE7hbCo8mMc76xoxXX5yKqIsqtyau/KCEZr9lMd34q96QBulOxYxURx2WT1h
- QvRLKIOUYXxfyucQSYFJ+ZkWPR65QUVXmaMBXKdqY12EPqIcj2986+3CMCnpUSiIXAntiY
- muAI4vImdEZLH5qmvHaTJ0tkjnUYoik=
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com
- [209.85.160.197]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=g1ZJp6Eh1KuVsxxqa13t+pdVhnWOgkCi79Rl0Xzqv6I=;
+ b=Xpdmsq4mmZm+F8GBCcX1lx5kdzE+GHMT1Uv4sS1RmugCdden/BDvkypbPQdttWTcIy/68C
+ RUGrPJX+Skrm6TKWCRwWfHu0Geu6LBYZ5fDDPgOHm9ikkb1DhaCzIzahrpWPGzW1I99sKb
+ 42AngzytGdJH6bGeBNpQETEv8YcJGQs=
+Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com
+ [209.85.219.72]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-390-TklO94naOQCkBdlt8jYWtg-1; Mon, 7 Dec 2026 19:17:09 +0000
-X-MC-Unique: TklO94naOQCkBdlt8jYWtg-1
-X-Mimecast-MFC-AGG-ID: TklO94naOQCkBdlt8jYWtg_1796671029
-Received: by mail-qt1-f197.google.com with SMTP id
- d75a77b69052e-55daa76673aso88439341cf.3
- for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 11:17:09 -0800 (PST)
+ us-mta-352-5Wo1oK2QOFi1UYsF3YYL8A-1; Mon, 7 Dec 2026 19:17:17 +0000
+X-MC-Unique: 5Wo1oK2QOFi1UYsF3YYL8A-1
+X-Mimecast-MFC-AGG-ID: 5Wo1oK2QOFi1UYsF3YYL8A_1796671036
+Received: by mail-qv1-f72.google.com with SMTP id
+ 6a1803df08f44-92135a58c91so244956d6.1
+ for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 11:17:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1796671029; x=1797275829; darn=nongnu.org;
+ d=redhat.com; s=google; t=1796671036; x=1797275836; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=2VB6aa9CgwWvF6tQGJ+m/d7qNosHiSSqvssdOW2mveY=;
- b=BwFg9BTtxLKF8JTxn8uZsrD60RagMzYH/ZeFDzcUB1Sp5JPHzCcAuYdW1UxP6Xa2iL
- YsvC8iQLsaL4UuPaGEu43YNGckYu2kH3OY62TrmxCStRnppO/EtwuSLDG37xTanbh4m2
- Azht3lV73zO0Ax2IwkwO1tu3nmOi35/n3kCvkyxWBmzLBmkkwT2vEcmT38U08R/hiT2h
- pnMhijvx+0SodDfc3s/+15zL6sUKYvLxVVxx+NPIiE2a/BT5IsW2DPwixbdey5so4Ffo
- nc7tRMHGvIBHpsa/B+S+UW1S1NI3+OKW7i9dZLGHylL3tle7XDSV/qMmwwu4Tg0EReiX
- JAUA==
+ bh=g1ZJp6Eh1KuVsxxqa13t+pdVhnWOgkCi79Rl0Xzqv6I=;
+ b=aQ8u2488h/GzR3+6V7EN4nTNEhNCAxFSM8mNytb3gIejY+04ftgjNy3w3ei1V7GnI0
+ VOvHkEwrRlkh/c8ssjEbwkf7YJk7I2t5AXWqudCg8kdTNmsalOLMlcw3PJ/T3R2NvgvF
+ LcahqVc1xQTLdFgjOrk//6sXAVFl7DDxwV7YMLf6E9NeDTZ/rznU3dSqRocF86+IuOFI
+ a9gfcpCsnLPqcLmmOZlTMLi5MUepW19nszBnTJniWGcYQS3JFcPFY4KEJQgwvNltMw/j
+ hYb8UUn/ajKoehLDka7MWRA8GSL5OCUygt6ot2OAIoJey5b6H8+Bfbh8WP0rB34i0Tf1
+ tMqg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796671029; x=1797275829;
+ d=1e100.net; s=20260707; t=1796671036; x=1797275836;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=2VB6aa9CgwWvF6tQGJ+m/d7qNosHiSSqvssdOW2mveY=;
- b=Sdy3rI+h63dsMn/EcJBtcpP8lpFExzHnDQHk32ztwwacAa1k1KND/2IaXXJR3zhBMF
- UpXbtCbbkXFOQk9PbRSBeMvqZuxz9j7q1VTa0eXtet++ShOZWMQcJ2BVGTFs2yKYdLTR
- 5KDbfzDhO1sueboQPoGsKcUnZdZgKVT+NgJrPF3c+xZfRbi4dRYQT8ymyGiF9B0RllrP
- 4Ii7XNrZP0KlbPHGLA0pmj6Qov/0MnyAB3ClNe3M36ao5juDXc8mSoyoYmd9bnlmCt5K
- a1bE6ZrgnreLZcjw6vTxClwLI3UXGcdam3xmjWH62NIKK36llFSzO7FuNVqD1ImmBvIw
- xzUw==
-X-Gm-Message-State: APuU4Z+J46YH64gqTorSOHRXXPpRjX2BPxaucs3Rm1B/lKByuoHdxIqy
- u0AqG6rBhvJ/ACC3wL34labv3MOymKTiXk7bd0F92V2+5fNwNe9O/Qk9OD/dxnPlkHmpObS/Agv
- h8cFwUyl/lQE88tJqM8jKGC18ps8o4rsvOOhNwULb7dneg4BwZn9oA52S1hJftHotweHtqcnl8C
- Nj7l+sf5uBD9wIoooZXAEFk0+m8UWc6PJbVaA8Lg==
-X-Gm-Gg: AZFdTZcgBlt8we7dPoABbQdTVZuDH/spcTdNXg/8tgVLHqz8NaG92RGEYItNDSJX2i4
- TucHl7r7DckJGUhuADAz1lQkzVVb7pze7pWCQsL/GYOF0XR1cqfZ+p6W4XOe+3zAJCfTb4E3CrX
- ex8kC7KOkE1VIFflob3Cnw6S+/7X3E707Rrn1KXU8yThZkVn5v5shSC5fa8DcDN/8Xzn+o5huG7
- 7Vou1Je9TmqgrlFt61Mv9FXpFv3//Ei1m//W6xq1QpL7aUvUGxlDEIb2vp8aqiCHXxa3R04nN4w
- n95NXmFoABEkflF5lddneovNETszqqiSfTdCL0UZNKFWaiK2dWcP8bT4an7XIjbJ/OGnO0hk9be
- wWI1bHqBOcq3hlFfzc9Z5OqYB4Y6qgDwMaO5zW2CE106d
-X-Received: by 2002:a05:622a:2609:b0:537:f05d:6ae9 with SMTP id
- d75a77b69052e-55e38957a42mr158529691cf.13.1796671029188; 
- Mon, 07 Dec 2026 11:17:09 -0800 (PST)
-X-Received: by 2002:a05:622a:2609:b0:537:f05d:6ae9 with SMTP id
- d75a77b69052e-55e38957a42mr158529181cf.13.1796671028546; 
- Mon, 07 Dec 2026 11:17:08 -0800 (PST)
+ bh=g1ZJp6Eh1KuVsxxqa13t+pdVhnWOgkCi79Rl0Xzqv6I=;
+ b=TChOy4cHXH6BsGyCah+yFmgD9n7o4VsIIrId7X80SuWl2AylXebUs3FnDMyc9YsokA
+ JsVQIMFOGK8aLVBwakFxXbILJxd2cxx9+t64agCHdNShxIqr+CKf9zXM2eNT6l41wTLw
+ pOMeSxp28OE9GPSIRMHGCBSZMmKY9GppsrJg60pMQWzuK+hIlxNd9H/4p/ZA8nWajTt8
+ oVRuTPO2VthoxhgE3wxt3BAUsTTYmrbOxmjbyBwM+tijJF4YYDdD2yPhcBSQTsrSItxR
+ FW9DMsI1qAgo0r/tXnRfkZlF9XWqplw5cKK/XkXcQDHBUfgs1YSq9Ci55PL07bLcZQNN
+ fo8A==
+X-Gm-Message-State: AB4q+uGo4LwhNnBYfYPzDQdQjOVQFybIIiFKdi4QKxE+Z34jFBghBW/u
+ DnjCWJrNITjcuIVOcd9J/n7TlnRqrWuT+ZujQ5cUP59P0sw2flFS3BPGnXSiQ3SQmhcPjqDadOI
+ FEX7GEFJVE86icU9p8pfJl9o2KrQA+E21PSa+xiHALR+T/EGcMjyiqrgcFI3kr9+NUD9WUAhjQo
+ 8c6OsNoYk9emK35jSwurjI7FO/P1EFu4mGq8gwJQ==
+X-Gm-Gg: AZFdTZc5Nk4g1cPEGCFduArX753BhK8bWxvhm1TGKiub6KbURP0UWSKeF/fsamYBNlu
+ a23K3DbNZlXSG5pLlskpfpokmgmmzh+RAUo0nCCok5hP5WWBmikmrwg4x23RaraJV2Fh7e4x/zW
+ iu0uitYFBlBnBsirfLqjOBRPxvUyjPoro7Lq10Em/kYvRohhms31rAcgHLn/s6zQGfTyP0/pRHD
+ np6mL8NWgyruTipU81a0X4nnMshOoTtFey+9YpX0ULtaZI6c+r7IosHnw9L4wUpZDDLR5Sf+xNV
+ q/r67B5kqOWOav3qdYj9UCT90fo1O24lMuMcOAaonB8wUY+Tc8zLjeLH34G747KDh3DiEiR/94n
+ 1oj/GR53gcHCdygTMmEnuJXAG1XdGe57Zc1hdpOKWLXse
+X-Received: by 2002:ad4:5ece:0:b0:921:d5e3:9c29 with SMTP id
+ 6a1803df08f44-921e245b2b5mr171656976d6.23.1796671036208; 
+ Mon, 07 Dec 2026 11:17:16 -0800 (PST)
+X-Received: by 2002:ad4:5ece:0:b0:921:d5e3:9c29 with SMTP id
+ 6a1803df08f44-921e245b2b5mr171656316d6.23.1796671035468; 
+ Mon, 07 Dec 2026 11:17:15 -0800 (PST)
 Received: from localhost ([142.188.212.246]) by smtp.gmail.com with ESMTPSA id
- d75a77b69052e-55e366aaa8csm97558001cf.28.2026.12.07.11.17.07
+ 6a1803df08f44-921e056386fsm97222496d6.12.2026.12.07.11.17.14
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 07 Dec 2026 11:17:07 -0800 (PST)
+ Mon, 07 Dec 2026 11:17:15 -0800 (PST)
 From: Peter Xu <peterx@redhat.com>
 To: qemu-devel@nongnu.org
 Cc: Jiri Denemark <jdenemar@redhat.com>, Serge Hallyn <sergeh@kernel.org>,
@@ -89,10 +89,9 @@ Cc: Jiri Denemark <jdenemar@redhat.com>, Serge Hallyn <sergeh@kernel.org>,
  Vladimir Sementsov-Ogievskiy <vsementsov@yandex-team.ru>,
  =?UTF-8?q?Daniel=20P=20=2E=20Berrang=C3=A9?= <berrange@redhat.com>,
  Haresh Khandelwal <hakhande@redhat.com>
-Subject: [PATCH RFC 12/21] migration/postcopy: Introduce
- postcopy_preempt_channel_wait()
-Date: Mon,  7 Dec 2026 14:16:35 -0500
-Message-ID: <20261207191644.1521268-13-peterx@redhat.com>
+Subject: [PATCH RFC 16/21] migration: Add "handshake" migration parameter
+Date: Mon,  7 Dec 2026 14:16:39 -0500
+Message-ID: <20261207191644.1521268-17-peterx@redhat.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261207191644.1521268-1-peterx@redhat.com>
 References: <20261207191644.1521268-1-peterx@redhat.com>
@@ -126,59 +125,260 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Move the preempt channel wait (sem_wait() + qemufile check) to be a smaller
-helper, to be used in handshake code.
+Add a new migration parameter "handshake", which will allow source and
+destination QEMUs to talk to each other and settle the rest protocols to
+be used for the migration afterwards.
+
+Since we have ongoing work to make all capabilities to parameters, I used
+a parameter directly for the feature, rather than a new capability that we
+used to do.  This should hopefully make the concurrent work slightly
+easier.
+
+This patch only adds the parameter and the rule to enable it: the feature
+is enabled only when (1) the user selected it (e.g. old machine types
+should never enable it), and (2) the migration is socket based.  Nothing
+consumes it yet.
 
 Signed-off-by: Peter Xu <peterx@redhat.com>
 ---
- migration/postcopy-ram.h |  1 +
- migration/postcopy-ram.c | 14 +++++++-------
- 2 files changed, 8 insertions(+), 7 deletions(-)
+ qapi/migration.json            |  8 ++++++++
+ migration/handshake.h          | 14 ++++++++++++++
+ migration/migration.h          |  8 ++++++++
+ migration/options.h            |  1 +
+ migration/handshake.c          | 22 ++++++++++++++++++++++
+ migration/migration-hmp-cmds.c |  4 ++++
+ migration/migration.c          |  2 ++
+ migration/options.c            | 10 ++++++++++
+ migration/socket.c             |  5 +++++
+ migration/meson.build          |  1 +
+ 10 files changed, 75 insertions(+)
+ create mode 100644 migration/handshake.h
+ create mode 100644 migration/handshake.c
 
-diff --git a/migration/postcopy-ram.h b/migration/postcopy-ram.h
-index edba7b0240..9731cc2663 100644
---- a/migration/postcopy-ram.h
-+++ b/migration/postcopy-ram.h
-@@ -196,6 +196,7 @@ enum PostcopyChannels {
- void postcopy_preempt_new_channel(MigrationIncomingState *mis, QEMUFile *file);
- void postcopy_preempt_setup(MigrationState *s);
- int postcopy_preempt_establish_channel(MigrationState *s);
-+int postcopy_preempt_channel_wait(MigrationState *s);
- bool postcopy_is_paused(MigrationStatus status);
- bool try_mark_postcopy_blocktime_begin(MigrationIncomingState *mis,
-                                        RAMBlock *rb, ram_addr_t start,
-diff --git a/migration/postcopy-ram.c b/migration/postcopy-ram.c
-index 5509cbdcb8..daa1daa4d8 100644
---- a/migration/postcopy-ram.c
-+++ b/migration/postcopy-ram.c
-@@ -2252,6 +2252,12 @@ out:
-     postcopy_preempt_send_channel_done(s, ioc, local_err);
- }
+diff --git a/qapi/migration.json b/qapi/migration.json
+index 889a9b89c2..be03161a1b 100644
+--- a/qapi/migration.json
++++ b/qapi/migration.json
+@@ -820,6 +820,7 @@
+            'direct-io',
+            { 'name': 'x-rdma-chunk-size', 'features': [ 'unstable' ] },
+            'cpr-exec-command',
++           'handshake',
+            { 'name': 'local', 'features': [ 'unstable' ] } ] }
  
-+int postcopy_preempt_channel_wait(MigrationState *s)
-+{
-+    qemu_sem_wait(&s->postcopy_qemufile_src_sem);
-+    return s->postcopy_qemufile_src ? 0 : -1;
-+}
+ ##
+@@ -1011,6 +1012,12 @@
+ #     local migration optimizations.  This will be documented against
+ #     the device backends where it applies.  (Since 11.2)
+ #
++# @handshake: Enable the handshake process at setup phase.  Only
++#     used in socket based migrations and ignored otherwise.  During
++#     the handshake phase, both source and destination QEMUs will
++#     communicate and define the protocols to be used in the follow
++#     up migration procedure.  (Since 12.0)
++#
+ # Features:
+ #
+ # @unstable: Members @local, @x-checkpoint-delay, @x-rdma-chunk-size,
+@@ -1053,6 +1060,7 @@
+             '*x-rdma-chunk-size': { 'type': 'uint64',
+                                     'features': [ 'unstable' ] },
+             '*cpr-exec-command': [ 'str' ],
++            '*handshake': 'bool',
+             '*local': { 'type': 'bool',
+                         'features': [ 'unstable' ] } } }
+ 
+diff --git a/migration/handshake.h b/migration/handshake.h
+new file mode 100644
+index 0000000000..5cfbae71a4
+--- /dev/null
++++ b/migration/handshake.h
+@@ -0,0 +1,14 @@
++/*
++ * Migration handshake logic.
++ *
++ * Copyright (c) 2026 Red Hat Inc
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++#ifndef MIGRATION_HANDSHAKE_H
++#define MIGRATION_HANDSHAKE_H
 +
- /*
-  * This function will kick off an async task to establish the preempt
-  * channel, and wait until the connection setup completed.  Returns 0 if
-@@ -2273,13 +2279,7 @@ int postcopy_preempt_establish_channel(MigrationState *s)
-         postcopy_preempt_setup(s);
++/* Enable handshake for socket migrations (if machine supports) */
++void migration_handshake_enable(void);
++
++#endif /* MIGRATION_HANDSHAKE_H */
+diff --git a/migration/migration.h b/migration/migration.h
+index 2cd2d5beae..2693cba077 100644
+--- a/migration/migration.h
++++ b/migration/migration.h
+@@ -584,6 +584,14 @@ struct MigrationState {
+      * anything as input.
+      */
+     bool has_block_bitmap_mapping;
++
++    /*
++     * NOTE: the @handshake parameter in migration parameters controls
++     * general enablement of the feature.  Here, @handshake_enabled is set
++     * only if finally enabled in this migration (e.g. only set on socket
++     * migrations).
++     */
++    bool handshake_enabled;
+ };
+ 
+ void migrate_set_state(MigrationStatus *state, MigrationStatus old_state,
+diff --git a/migration/options.h b/migration/options.h
+index c7da2d0b5b..8069b844c1 100644
+--- a/migration/options.h
++++ b/migration/options.h
+@@ -88,6 +88,7 @@ const char *migrate_tls_hostname(void);
+ uint64_t migrate_xbzrle_cache_size(void);
+ ZeroPageDetection migrate_zero_page_detection(void);
+ uint64_t migrate_rdma_chunk_size(void);
++bool migrate_handshake(void);
+ 
+ /* parameters helpers */
+ 
+diff --git a/migration/handshake.c b/migration/handshake.c
+new file mode 100644
+index 0000000000..eceafe3da4
+--- /dev/null
++++ b/migration/handshake.c
+@@ -0,0 +1,22 @@
++/*
++ * Migration handshake logic.
++ *
++ * Copyright (c) 2026 Red Hat Inc
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++
++#include "qemu/osdep.h"
++
++#include "handshake.h"
++#include "migration.h"
++
++void migration_handshake_enable(void)
++{
++    MigrationState *s = migrate_get_current();
++
++    /* Only enable if the user selected */
++    if (s->parameters.handshake) {
++        s->handshake_enabled = true;
++    }
++}
+diff --git a/migration/migration-hmp-cmds.c b/migration/migration-hmp-cmds.c
+index 27b38d0e5f..fccdff1791 100644
+--- a/migration/migration-hmp-cmds.c
++++ b/migration/migration-hmp-cmds.c
+@@ -754,6 +754,10 @@ void hmp_migrate_set_parameter(MonitorHMP *hmp, const QDict *qdict)
+         p->has_x_rdma_chunk_size = true;
+         visit_type_size(v, param, &p->x_rdma_chunk_size, &err);
+         break;
++    case MIGRATION_PARAMETER_HANDSHAKE:
++        p->has_handshake = true;
++        visit_type_bool(v, param, &p->handshake, &err);
++        break;
+     case MIGRATION_PARAMETER_CPR_EXEC_COMMAND: {
+         /*
+          * NOTE: g_autofree will only auto g_free() the strv array when
+diff --git a/migration/migration.c b/migration/migration.c
+index f87d987b86..355fe027b0 100644
+--- a/migration/migration.c
++++ b/migration/migration.c
+@@ -669,6 +669,7 @@ migration_incoming_state_setup(MigrationIncomingState *mis, Error **errp)
+         return false;
      }
  
--    /*
--     * We need the postcopy preempt channel to be established before
--     * starting doing anything.
--     */
--    qemu_sem_wait(&s->postcopy_qemufile_src_sem);
--
--    return s->postcopy_qemufile_src ? 0 : -1;
-+    return postcopy_preempt_channel_wait(s);
++    migrate_get_current()->handshake_enabled = false;
+     migrate_set_state(&mis->state, current, MIGRATION_STATUS_SETUP);
+     return true;
+ }
+@@ -1784,6 +1785,7 @@ int migrate_init(MigrationState *s, Error **errp)
+     migration_reset_vfio_bytes_transferred();
+ 
+     s->postcopy_package_loaded = false;
++    s->handshake_enabled = false;
+ 
+     return 0;
+ }
+diff --git a/migration/options.c b/migration/options.c
+index bd40394aa7..1483e51499 100644
+--- a/migration/options.c
++++ b/migration/options.c
+@@ -134,6 +134,8 @@ const Property migration_properties[] = {
+                       DEFAULT_MIGRATE_CPU_THROTTLE_INCREMENT),
+     DEFINE_PROP_BOOL("x-cpu-throttle-tailslow", MigrationState,
+                       parameters.cpu_throttle_tailslow, false),
++    DEFINE_PROP_BOOL("handshake", MigrationState,
++                     parameters.handshake, false),
+     DEFINE_PROP_SIZE("x-max-bandwidth", MigrationState,
+                       parameters.max_bandwidth, MAX_THROTTLE),
+     DEFINE_PROP_SIZE("avail-switchover-bandwidth", MigrationState,
+@@ -974,6 +976,13 @@ int migrate_multifd_zlib_level(void)
+     return s->parameters.multifd_zlib_level;
  }
  
- void postcopy_preempt_setup(MigrationState *s)
++bool migrate_handshake(void)
++{
++    MigrationState *s = migrate_get_current();
++
++    return s->handshake_enabled;
++}
++
+ int migrate_multifd_qatzip_level(void)
+ {
+     MigrationState *s = migrate_get_current();
+@@ -1163,6 +1172,7 @@ static void migrate_mark_all_params_present(MigrationParameters *p)
+         &p->has_x_vcpu_dirty_limit_period, &p->has_vcpu_dirty_limit,
+         &p->has_mode, &p->has_zero_page_detection, &p->has_direct_io,
+         &p->has_x_rdma_chunk_size, &p->has_cpr_exec_command, &p->has_local,
++        &p->has_handshake,
+     };
+ 
+     len = ARRAY_SIZE(has_fields);
+diff --git a/migration/socket.c b/migration/socket.c
+index 31bfa1eeeb..7ccd2edc6b 100644
+--- a/migration/socket.c
++++ b/migration/socket.c
+@@ -30,6 +30,7 @@
+ #include "options.h"
+ #include "qapi/clone-visitor.h"
+ #include "qapi/qapi-visit-sockets.h"
++#include "handshake.h"
+ 
+ struct SocketOutgoingArgs {
+     SocketAddress *saddr;
+@@ -87,6 +88,8 @@ void socket_connect_outgoing(MigrationState *s, SocketAddress *saddr,
+     struct SocketConnectData *data = g_new0(struct SocketConnectData, 1);
+     SocketAddress *addr = QAPI_CLONE(SocketAddress, saddr);
+ 
++    migration_handshake_enable();
++
+     data->s = s;
+ 
+     /* in case previous migration leaked it */
+@@ -163,6 +166,8 @@ void socket_connect_incoming(SocketAddress *saddr, Error **errp)
+     size_t i;
+     int num = socket_get_max_channels();
+ 
++    migration_handshake_enable();
++
+     qio_net_listener_set_name(listener, "migration-socket-listener");
+ 
+     if (qio_net_listener_open_sync(listener, saddr, num, errp) < 0) {
+diff --git a/migration/meson.build b/migration/meson.build
+index 4ab9d99cea..6c0cc61d29 100644
+--- a/migration/meson.build
++++ b/migration/meson.build
+@@ -23,6 +23,7 @@ system_ss.add(files(
+   'fd.c',
+   'file.c',
+   'global_state.c',
++  'handshake.c',
+   'migration.c',
+   'multifd.c',
+   'multifd-device-state.c',
 -- 
 2.56.0
 
