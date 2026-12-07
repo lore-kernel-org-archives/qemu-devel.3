@@ -1,56 +1,57 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58684606A681
-	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 12:06:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48D51606A31D
+	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 12:08:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=pond.sub.org header.i=@pond.sub.org header.a=rsa-sha256 header.s=mail header.b=SjqQ2ifo
+	dkim=pass (2048-bit key, unprotected) header.d=eik.bme.hu header.i=@eik.bme.hu header.a=rsa-sha256 header.s=eik.bme.hu header.b=lcLgsmSo
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xaXTp-0003Jj-99; Mon, 07 Dec 2026 07:06:05 -0500
+	id 1xaXWG-00045e-QY; Mon, 07 Dec 2026 07:08:36 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <armbru@pond.sub.org>)
- id 1xaXTl-0003G8-5X
- for qemu-devel@nongnu.org; Mon, 07 Dec 2026 07:06:01 -0500
-Received: from oxygen.pond.sub.org ([94.130.129.15])
+ (Exim 4.90_1) (envelope-from <balaton@eik.bme.hu>)
+ id 1xaXWC-00045J-QU; Mon, 07 Dec 2026 07:08:32 -0500
+Received: from zero.eik.bme.hu ([152.66.115.2])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <armbru@pond.sub.org>)
- id 1xaXTi-000390-0M
- for qemu-devel@nongnu.org; Mon, 07 Dec 2026 07:06:00 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=pond.sub.org; s=mail;
- t=1796645133; bh=KhYF3oTtI7LNuanDp55uOlkzk4KOsV1+MtlQuQVtsvQ=;
- h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
- b=SjqQ2ifouDuyaROUl3llmLA5sGnbXojTxtUbctNQy+6MCQbo4Ce201GTB8eit1LBn
- CI0CkO+DXRkkAtlEJbDKgeQsO0283cC+3PJEsi8kbQh5T2E8dZge/Q7WmeynYmhXDz
- KtzMmwBIRE3vrj4fBO2BIDXmQZShQH4u4ue6xMpQ=
-Received: from blackfin.pond.sub.org (p4fd045cf.dip0.t-ipconnect.de
- [79.208.69.207])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (Client did not present a certificate)
- by oxygen.pond.sub.org (Postfix) with ESMTPSA id 5F26720F70
- for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 13:05:33 +0100 (CET)
-Received: by blackfin.pond.sub.org (Postfix, from userid 1000)
- id 741A921E6A04; Mon, 07 Dec 2026 13:05:46 +0100 (CET)
-From: Markus Armbruster <armbru@pond.sub.org>
-To: Kevin Wolf <kwolf@redhat.com>
-Cc: qemu-devel@nongnu.org,  Eric Blake <eblake@redhat.com>,  Hanna Czenczek
- <hreitz@redhat.com>
-Subject: Re: How to replace deprecated nbd-server-add by block-export-add
-In-Reply-To: <axaWc-pIRf1zar10@redhat.com> (Kevin Wolf's message of "Mon, 7
- Dec 2026 12:20:19 +0100")
-References: <87ik1ably8.fsf@pond.sub.org> <axLDfTthRZrY2QxG@redhat.com>
- <87a4mhxvzb.fsf@pond.sub.org> <axaWc-pIRf1zar10@redhat.com>
-Date: Mon, 07 Dec 2026 13:05:46 +0100
-Message-ID: <87v755wb1h.fsf@pond.sub.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+ (Exim 4.90_1) (envelope-from <balaton@eik.bme.hu>)
+ id 1xaXW7-0001ju-4v; Mon, 07 Dec 2026 07:08:30 -0500
+Received: from localhost (localhost [127.0.0.1])
+ by zero.eik.bme.hu (Postfix) with ESMTP id B7FA460C16B;
+ Mon, 07 Dec 2026 13:08:22 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=eik.bme.hu;
+ s=eik.bme.hu; t=1796645302;
+ bh=gkC0Ic21zQ9yGtoMouL66g0QLwYN51YmyRwvkrugXR4=;
+ h=Date:From:To:cc:Subject:In-Reply-To:References;
+ b=lcLgsmSop7fDub+d/rGJ195O95CUlP/M6rIHz0eZZjvSj5y3hljt6SdolwNi72vd0
+ 5QkW6bmbPPsAN94yFJeLDCBdwZo1Y5lm7wO2whECynfeTDm1+xRrhCACK8hPTVENkn
+ qfNFAFHqdcC17ijep6kY5pxZ3QzSzbqpyUQPgPd8RzblwQScuYhZTmuaI78UaymGBA
+ eS783IaO+T96Pr8rPq1e/StiQHETXVdAWYx0aCY2yG6Z5pBnkgWUef12seDDBuPvYp
+ oA06vjjahvMNQyrUA4wCl1JEqYxw2YboR+oQ+PYyCu8VSu6gPZTxZkcIdXAksg6fFF
+ rKeWhe3++hmkw==
+X-Virus-Scanned: amavis at eik.bme.hu
+Received: from zero.eik.bme.hu ([127.0.0.1])
+ by localhost (zero.eik.bme.hu [127.0.0.1]) (amavis, port 10028) with ESMTP
+ id QF2WBVPXVjz0; Mon,  7 Dec 2026 13:08:20 +0100 (CET)
+Received: by zero.eik.bme.hu (Postfix, from userid 432)
+ id 2FE3560C167; Mon, 07 Dec 2026 13:08:20 +0100 (CET)
+Received: from localhost (localhost [127.0.0.1])
+ by zero.eik.bme.hu (Postfix) with ESMTP id 2E54D13993B;
+ Mon, 07 Dec 2026 13:08:20 +0100 (CET)
+Date: Mon, 7 Dec 2026 13:08:20 +0100 (CET)
+From: BALATON Zoltan <balaton@eik.bme.hu>
+To: "quintin.kong" <quintin.kong@foxmail.com>
+cc: qemu-devel <qemu-devel@nongnu.org>, qemu-ppc <qemu-ppc@nongnu.org>
+Subject: Re: [PATCH] linux-user/ppc: Report SEGV_ACCERR for permission faults
+In-Reply-To: <tencent_892A8E2649C7B3F39D60CE390D8D63EFD106@qq.com>
+Message-ID: <e790ab21-b66f-4bb5-e9f4-abe1f4e4b154@eik.bme.hu>
+References: <tencent_892A8E2649C7B3F39D60CE390D8D63EFD106@qq.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
-Received-SPF: pass client-ip=94.130.129.15; envelope-from=armbru@pond.sub.org;
- helo=oxygen.pond.sub.org
+Content-Type: text/plain; charset=US-ASCII; format=flowed
+Received-SPF: pass client-ip=152.66.115.2; envelope-from=balaton@eik.bme.hu;
+ helo=zero.eik.bme.hu
 X-Spam_score_int: -19
 X-Spam_score: -2.0
 X-Spam_bar: --
@@ -68,38 +69,44 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Kevin Wolf <kwolf@redhat.com> writes:
-
-> Am 07.12.2026 um 10:48 hat Markus Armbruster geschrieben:
->> Kevin Wolf <kwolf@redhat.com> writes:
-
-[...]
-
->> > If you insist on using BlockBackend names only when creating the VM,
->> > it's a bit more involved, but 'query-block' can tell you the node name
->> > of a given BlockBackend even if it's automatically generated, and then
->> > you can use that.
->> 
->> This is reasonable advice for someone who got himself into a situation
->> where nodes lack stable node names.
->> 
->> It's not reasonable advice for someone who needs to use -drive to
->> configure onboard devices.  They'd gladly specify node names if they
->> knew why and how.  You already explained why to me.  Can you also tell
->> me how?
+On Sun, 6 Dec 2026, quintin.kong wrote:
+> On PPC64LE, a write to a read-only page reports SEGV_MAPERR instead of SEGV_ACCERR.
 >
-> I haven't heard of people exporting on-board device images via NBD, but
-> it's easy enough to add a node name:
+> My fix: Using the maperr flag in ppc_cpu_record_sigsegv() to record DSISR_NOPTE or DSISR_PROTFAULT and checking the protection bit in the Linux-user signal handler so permission faults report SEGV_ACCERR and unmapped accesses still report SEGV_MAPERR.
 >
-> -drive if=pflash,file=test.img,node-name=my_flash_img
+> I added a regression test that writes to writable, read-only, PROT_NONE, and unmapped memory. It fails on unpatched QEMU and passes with the fix on PPC64LE and 32-bit PowerPC.
+>
+> Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5127
+> AI-used-for: partial code and tests.
+> Signed-off-by: Quintin <quintin.kong@foxmail.com>
+>
+>
+> ---
+>
+> diff --git a/linux-user/ppc/cpu_loop.c b/linux-user/ppc/cpu_loop.c
+> index 7c53e25a..ca7fa04d 100644
+> --- a/linux-user/ppc/cpu_loop.c
+> +++ b/linux-user/ppc/cpu_loop.c
+> @@ -94,9 +94,9 @@ void cpu_loop(CPUPPCState *env)
+>             break;
+>         case POWERPC_EXCP_DSI:      /* Data storage exception                */
+>         case POWERPC_EXCP_ISI:      /* Instruction storage exception         */
+> -            /* FIXME: handle maperr in ppc_cpu_record_sigsegv. */
 
-Parameter node-name is not documented in qemu-options.hx.  I didn't know
-it exists.
+This patch only seems to fix user mode. Does it already work properly for 
+system emulation (in which case the commit message should be clarified 
+that the problem is only in user mode) or if system emulation still has 
+the same issue should this comment be left here saying that? I guess I 
+could try the test case in system emulation but it's easier to ask.
+
+Regards,
+BALATON Zoltan
 
