@@ -1,58 +1,119 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F085E606A31F
-	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 03:20:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA1B6606A31D
+	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 03:35:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=yfgp6+jI
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CU8yPGmd
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xaPGL-0000kQ-89; Sun, 06 Dec 2026 22:19:37 -0500
+	id 1xaPUn-0003MZ-19; Sun, 06 Dec 2026 22:34:33 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <tnuha@proton.me>) id 1xaPGB-0000iE-ML
- for qemu-devel@nongnu.org; Sun, 06 Dec 2026 22:19:28 -0500
-Received: from mail-05.mail-europe.com ([85.9.206.169])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <tnuha@proton.me>) id 1xaPGA-0006G9-0H
- for qemu-devel@nongnu.org; Sun, 06 Dec 2026 22:19:27 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
- s=protonmail2; t=1796613553; x=1796872753;
- bh=zfH7i5EADt9TxXhXa9kq6nNmgmCcRPiqgyILZepxLv0=;
- h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
- Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
- Message-ID:BIMI-Selector;
- b=yfgp6+jIk5C0hzLpuXwG0ltG9mU36UkT1WoIViiovkeNguwmnAk/d43vLbYTN+7vn
- ysvQXQKoRNTMhRFFaWx2ILxB8zM8k4EzxhmuKOvDCcQeDkPAhpfa5tyFScihZ0Htub
- yXJaz0UDGApTYHHI9F67AZllpXLHV1Z10kmhc/+diBMSEFWdqL804r7DfpT9wrhQod
- KaagAOC8TemTKhxT3Wx0YHueymCqWUEDMWYLaM36dLAM6Z+0vswFMiMkVoPlEbWP5K
- b5m8u7CwTH5tIC8mwqqN1qJ9wZljugPOJZ5gnqnFUDoQKxWtiX73jnb114J9xRlzP8
- TGA22XKvOdFyQ==
-Date: Mon, 07 Dec 2026 03:19:10 +0000
-To: qemu-devel@nongnu.org
-From: ash <tnuha@proton.me>
-Cc: Richard Henderson <richard.henderson@linaro.org>, ash <tnuha@proton.me>
-Subject: [PATCH 2/2] tcg/optimize: Add transfer functions for SIMD add and sub
-Message-ID: <20261206-simd_arith_transfer_functions-v1-2-2d603dfa8678@proton.me>
-In-Reply-To: <20261206-simd_arith_transfer_functions-v1-0-2d603dfa8678@proton.me>
-References: <20261206-simd_arith_transfer_functions-v1-0-2d603dfa8678@proton.me>
-Feedback-ID: 201379673:user:proton
-X-Pm-Message-ID: 86294937eae5cf931872d177e35aa2709186d510
+ (Exim 4.90_1) (envelope-from <nayeonii.kim@gmail.com>)
+ id 1xaOU2-0004zp-Ig
+ for qemu-devel@nongnu.org; Sun, 06 Dec 2026 21:29:42 -0500
+Received: from mail-yx1-xb12e.google.com ([2607:f8b0:4864:20::b12e])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <nayeonii.kim@gmail.com>)
+ id 1xaOU1-0007dr-4p
+ for qemu-devel@nongnu.org; Sun, 06 Dec 2026 21:29:42 -0500
+Received: by mail-yx1-xb12e.google.com with SMTP id
+ 956f58d0204a3-67da3d03263so2527286d50.1
+ for <qemu-devel@nongnu.org>; Sun, 06 Dec 2026 18:29:37 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796610576; cv=none;
+ d=google.com; s=arc-20260327;
+ b=GLlTWLsQlQaP/hWgSjTdVcCYW5viqpi0bdwgaswrJ7bz2vM4Ep+nDDZylQyjaWAAXg
+ t//qj6qhGK/DgEY4KxjEIQJlNTjnc3iEZfIFalOjwgANu+3s6SGS1O0Avq9/yJzAUA28
+ uzwc/g0JDcJgiDAaC5fIh8q81vZuXIwSTzIzN1/dMWJyfU1saa4iL3II6v1Rakmcd+tm
+ U9G6i65Q7JWGyntUtNLsTM4uZaRinStgRmPJoMkmvrBalKURkDo9qqDbv3MWE+C8s2IZ
+ MlBqe9KDO6xXO846X1Ijwbx/sAqyfpRelv/9aXxWq3BfpkVbm39WZb8rqsLoS2p3tInx
+ v6fw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
+ :from:dkim-signature;
+ bh=KR03Mi48DIS5Sk228HS0XpVwb6dWlc+xiK8AZzfsIp4=;
+ fh=wEOn3sPVf5vjXBpByHtzKDuXhWiH1IMe30DViYG+lNI=;
+ b=Kw5skTyj/ve62vZZZoKp4zor3t1DVlrTbXWxLBfYvAUf1S03fZM4+XW24yv+kK75z+
+ lMonDzc/Q2pgcr34OU32gfJx3L0Gt4pkobJnsh7gQGEGbCn1yklaewD2kwz/1OC4NtVL
+ fk7A3LRNdUqrhpvxKThL362Y5VEHgvc1MU4yNXQ/+NhaCCTOjamLX8A/0IadvjTsu3gU
+ yKKhV8kh1T2IexsjOoE5DgH4GqWt410DPZaBn7dU0aywwoXYMGMCpDauYHIjJmEh00w4
+ jAxspy6ZxnMUREqA136G+WaWfLKxQjuO9k3zP9jtmxRL2XFC6HidLaYWtN1g4MFoX1i5
+ fPDA==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796610576; x=1797215376; darn=nongnu.org;
+ h=content-type:cc:to:subject:message-id:date:mime-version:references
+ :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=KR03Mi48DIS5Sk228HS0XpVwb6dWlc+xiK8AZzfsIp4=;
+ b=CU8yPGmd+bdfwybV97m8Jkn2KVTIoIGFfihiCWBcY5HBePFFhztP2NJWjk8tY/Tpid
+ cWvwcp/MkbGghYUFl0stG7j5cx+SkgBmU9xuf4Rw95gwJQA7KgR6qNUYDMNs0VU86l2v
+ ImH3yYWyEUeBPTax4nPNyPB3cygaDqSFc7D/HBQL4KpDe67qHHtq3Wq2UAgLkYb6umwQ
+ Q/joN+8S6M7MJbmdvZ75+mgeuVDZkYDRuUFkeJ1g2IreDx1pDPMHR97ddSXS2ixkPSQZ
+ xw3eFWqz3JpCOonU15xmKDNEEypVs4LyZ1v2+H44hZ4PRQfpVB8jkKpLstp8PvP/qAAC
+ tiEw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796610576; x=1797215376;
+ h=content-type:cc:to:subject:message-id:date:mime-version:references
+ :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=KR03Mi48DIS5Sk228HS0XpVwb6dWlc+xiK8AZzfsIp4=;
+ b=1tNc82++Mu81tEZFBH8fGZPZqGH+Kc16IAkBCMBbuZXeiQ3CkK20OddaHxDpfBi4hI
+ NBrEsonc3pshrmHs36F07Nz3UhbfLj6iTkPAo+/eSk0ZXlKLXjvNniTsGJx9biRs8zT3
+ WpX2bsYhEx4GlydCOGahsBcQcHForC8yZ25DK+wG4vZDWuk1iDKuyWqJslh9ZZWQcKMn
+ EcBfl2VFed8cSxovThCXTN3Eo4oXdDyt/CM2xYOuFwQcXNa9PnUqShrN1gwiNBdDreAY
+ FaBm20DJfpqXvmAjaLk13nlEHTWEqpHCebiDQ/DsaEg93+W2lF+0bYx7kOUe2n8qTwfE
+ 4oVg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHXnf/fUA2nCByD5iAn+Jx9zu0WAgx7UH39q8iO+G8me/LIS4D4gLnsgS00EEpfWtR4ein2JT5XEHkS@nongnu.org
+X-Gm-Message-State: AB4q+uG4gmRnmDZ/bmZjWzI27WpwDCrp8ZPYznrY7+OlOzF4k8GKC4/8
+ kPGfFK4Xk3Ae8F/bQR8eje7WmF5eIRl4MNl2MIh/GzVFHXzonrKsfm4P/8cd1ZPBVX2ZGQDpLQm
+ o5fscM3UVNO2VBUvuTcuS6wUajUWSfaY=
+X-Gm-Gg: AZFdTZeZBC8NNAmclu3x6tGZHJ560fia2MO+1LTLjWGMOCj9o2aJOf295xMnO9B/VUD
+ yujfO9L+QC4D4xSh/SAxkfxH9BO7A7YqUBdoLeqxQI1zTTi1Ravs9nvSXXZyOBYSEhn6tycz3r5
+ yL1gA89jiCalm9KsAfOZTaI5PDI2ywlVpVmefHcKAZ1JN3P964D+8q/xToGk3qsKN2V/3+hQDc1
+ WdMjhwx5VetOkWydFAFAWVWbdf5qK0lN9Cxq9rsaW6jfM2uyzMFqbVPo9/m+9HqFFUMF7p7QDoo
+ mblfIxqp6SmPR4eE3DXiALdAAi0EhdDlobeEL50HTOVybmoBTWxmUd6kanV6xjtjV4oEJZy5oEM
+ m/33Pj9JYnmK3QFXLDLLTy2KN31i2/OmOyOx0YfUTqQ2h0w95yEBsi9tzAw==
+X-Received: by 2002:a05:690e:450c:10b0:67d:bc4d:450c with SMTP id
+ 956f58d0204a3-67f7249da66mr2250685d50.161.1796610576212; Sun, 06 Dec 2026
+ 18:29:36 -0800 (PST)
+Received: from 688775199797 named unknown by gmailapi.google.com with
+ HTTPREST; Sun, 6 Dec 2026 18:29:35 -0800
+From: Nayeon Kim <nayeonii.kim@gmail.com>
+In-Reply-To: <20261027060153.1842910-1-stanleyjhu@google.com>
+References: <20261027060153.1842910-1-stanleyjhu@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=85.9.206.169; envelope-from=tnuha@proton.me;
- helo=mail-05.mail-europe.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+Date: Sun, 6 Dec 2026 18:29:35 -0800
+X-Gm-Features: Aa3M54rNiS6N1YsYVSG8fvnWuuaOD8cyslJmMgEcfENIMFpg8BcsqMP9MwQ4_yE
+Message-ID: <CAMFh-jxKP_UPrRyYMY=Uq2CDTT49=FpdPWBvm2LJNg_qa4HyfQ@mail.gmail.com>
+Subject: Re: [PATCH 0/7] hw/ufs: Add RPMB well-known logical unit emulation
+To: Stanley Jhu <stanleyjhu@google.com>
+Cc: Jeuk Kim <jeuk20.kim@samsung.com>, Jeuk Kim <jeuk20.kim@gmail.com>,
+ qemu-devel@nongnu.org, 
+ qemu-block@nongnu.org, Paolo Bonzini <pbonzini@redhat.com>,
+ Fam Zheng <fam@euphon.net>, 
+ Kevin Wolf <kwolf@redhat.com>, Hanna Reitz <hreitz@redhat.com>,
+ Fabiano Rosas <farosas@suse.de>, Laurent Vivier <lvivier@redhat.com>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, 
+ Jinyoung Choi <j-young.choi@samsung.com>, Stefan Hajnoczi <stefanha@redhat.com>,
+ Richard Henderson <richard.henderson@linaro.org>,
+ Nayeon Kim <nayeoni.kim@samsung.com>
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=2607:f8b0:4864:20::b12e;
+ envelope-from=nayeonii.kim@gmail.com; helo=mail-yx1-xb12e.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Sun, 06 Dec 2026 22:34:29 -0500
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -63,181 +124,32 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Signed-off-by: Ashton Hunt <tnuha@proton.me>
----
- tcg/optimize.c | 77 +++++++++++++++++++++++++++++++++++++++++++++++-------=
-----
- 1 file changed, 63 insertions(+), 14 deletions(-)
+Hi Stanley,
 
-diff --git a/tcg/optimize.c b/tcg/optimize.c
-index d9621583de..2ed4d7b3e4 100644
---- a/tcg/optimize.c
-+++ b/tcg/optimize.c
-@@ -29,6 +29,7 @@
- #include "tcg/tcg-op-common.h"
- #include "tcg-internal.h"
- #include "tcg-has.h"
-+#include "tcg/tcg.h"
-=20
-=20
- typedef struct MemCopyInfo {
-@@ -426,12 +427,60 @@ static bool tcg_opt_gen_movi(OptContext *ctx, TCGOp *=
-op,
-     return tcg_opt_gen_mov(ctx, op, dst, arg_new_constant(ctx, val));
- }
-=20
--static BitInfo do_constant_folding_2(TCGOpcode op, TCGType type,
-+static inline BitInfo lane_math(BitInfo lane_mask, unsigned shift_factor,
-+                                TCGOp *op)
-+{
-+    bool is_add;
-+    BitInfo lhs, rhs;
-+
-+    is_add =3D op->opc =3D=3D INDEX_op_add_vec;
-+
-+    lhs =3D (arg_info(op->args[1])->z_mask & lane_mask) >> shift_factor;
-+    rhs =3D (arg_info(op->args[2])->z_mask & lane_mask) >> shift_factor;
-+
-+    return is_add ? rhs + lhs : rhs - lhs;
-+}
-+
-+static BitInfo fold_arith_vec(OptContext *ctx, TCGOp *op)
-+{
-+    unsigned lane_width, vec_width;
-+    BitInfo lane_mask, lane_res, t;
-+
-+    lane_width =3D 8 << TCGOP_VECE(op);
-+    lane_mask =3D (1 << lane_width) - 1;
-+    switch (ctx->type) {
-+    case TCG_TYPE_V64:
-+        vec_width =3D 64;
-+        break;
-+    case TCG_TYPE_V128:
-+        vec_width =3D 128;
-+        break;
-+    case TCG_TYPE_V256:
-+        vec_width =3D 256;
-+        break;
-+    default:
-+        g_assert_not_reached();
-+    }
-+
-+    t =3D 0;
-+    for (unsigned lane_no =3D 0; lane_no < vec_width / lane_width; lane_no=
-++) {
-+        lane_res =3D lane_math(lane_mask, lane_no * lane_width, op);
-+        t &=3D ~(lane_mask << (lane_no * lane_width));
-+        t |=3D (lane_res) << (lane_no * lane_width);
-+    }
-+    return t;
-+}
-+
-+static BitInfo do_constant_folding_2(TCGOp *op, OptContext *ctx,
-                                      BitInfo x, BitInfo y)
- {
-     uint64_t l64, h64;
-+    TCGType type =3D ctx->type;
-=20
--    switch (op) {
-+    switch (op->opc) {
-+    case INDEX_op_sub_vec:
-+    case INDEX_op_add_vec:
-+        return fold_arith_vec(ctx, op);
-     case INDEX_op_add:
-         return x + y;
-=20
-@@ -628,11 +677,11 @@ static BitInfo do_constant_folding_2(TCGOpcode op, TC=
-GType type,
-     }
- }
-=20
--static BitInfo do_constant_folding(TCGOpcode op, TCGType type,
-+static BitInfo do_constant_folding(TCGOp *op, OptContext *ctx,
-                                    BitInfo x, BitInfo y)
- {
--    BitInfo res =3D do_constant_folding_2(op, type, x, y);
--    switch (type) {
-+    BitInfo res =3D do_constant_folding_2(op, ctx, x, y);
-+    switch (ctx->type) {
-     case TCG_TYPE_I32:
-         res =3D (unsigned _BitInt(32))res;
-         break;
-@@ -943,7 +992,7 @@ static bool fold_const1(OptContext *ctx, TCGOp *op)
-     if (arg_is_const(op->args[1])) {
-         BitInfo t =3D arg_const_val(op->args[1]);
-=20
--        t =3D do_constant_folding(op->opc, ctx->type, t, 0);
-+        t =3D do_constant_folding(op, ctx, t, 0);
-         return tcg_opt_gen_movi(ctx, op, op->args[0], t);
-     }
-     return false;
-@@ -955,7 +1004,7 @@ static bool fold_const2(OptContext *ctx, TCGOp *op)
-         BitInfo t1 =3D arg_const_val(op->args[1]);
-         BitInfo t2 =3D arg_const_val(op->args[2]);
-=20
--        t1 =3D do_constant_folding(op->opc, ctx->type, t1, t2);
-+        t1 =3D do_constant_folding(op, ctx, t1, t2);
-         return tcg_opt_gen_movi(ctx, op, op->args[0], t1);
-     }
-     return false;
-@@ -1559,12 +1608,12 @@ static bool fold_bswap(OptContext *ctx, TCGOp *op)
-=20
-     if (ti_is_const(t1)) {
-         return tcg_opt_gen_movi(ctx, op, op->args[0],
--                                do_constant_folding(op->opc, ctx->type,
-+                                do_constant_folding(op, ctx,
-                                                     ti_const_val(t1), flag=
-s));
-     }
-=20
--    z_mask =3D do_constant_folding(op->opc, ctx->type, t1->z_mask, flags);
--    o_mask =3D do_constant_folding(op->opc, ctx->type, t1->o_mask, flags);
-+    z_mask =3D do_constant_folding(op, ctx, t1->z_mask, flags);
-+    o_mask =3D do_constant_folding(op, ctx, t1->o_mask, flags);
-=20
-     if (flags & TCG_BSWAP_OS) {
-         /* s_mask set */
-@@ -1655,7 +1704,7 @@ static bool fold_count_zeros(OptContext *ctx, TCGOp *=
-op)
-         uint64_t t =3D ti_const_val(t1);
-=20
-         if (t !=3D 0) {
--            t =3D do_constant_folding(op->opc, ctx->type, t, 0);
-+            t =3D do_constant_folding(op, ctx, t, 0);
-             return tcg_opt_gen_movi(ctx, op, op->args[0], t);
-         }
-         return tcg_opt_gen_mov(ctx, op, op->args[0], op->args[2]);
-@@ -2776,8 +2825,8 @@ static bool fold_shift(OptContext *ctx, TCGOp *op)
-     if (ti_is_const(t2)) {
-         int sh =3D ti_const_val(t2);
-=20
--        z_mask =3D do_constant_folding(op->opc, ctx->type, z_mask, sh);
--        o_mask =3D do_constant_folding(op->opc, ctx->type, o_mask, sh);
-+        z_mask =3D do_constant_folding(op, ctx, z_mask, sh);
-+        o_mask =3D do_constant_folding(op, ctx, o_mask, sh);
-=20
-         switch (op->opc) {
-         case INDEX_op_shr:
-@@ -2793,7 +2842,7 @@ static bool fold_shift(OptContext *ctx, TCGOp *op)
-=20
-         case INDEX_op_sar:
-         case INDEX_op_shl:
--            s_mask =3D do_constant_folding(op->opc, ctx->type, s_mask, sh)=
-;
-+            s_mask =3D do_constant_folding(op, ctx, s_mask, sh);
-             return fold_masks_zos(ctx, op, z_mask, o_mask, s_mask);
-=20
-         default:
+I tested this series on top of master (2bfbe39d0fff). I had to adjust
+the patch context locally, but all UFS qtests passed after that.
 
---=20
-2.56.1
+Since patches 2/7, 3/7, 5/7, and 7/7 do not seem to have a functional
+dependency on "Support for Zoned UFS" v3, which is not in master, could
+you rebase this series directly onto master for v2?
 
+For RPMB test coverage, it would be good to cover the write counter
+expiration case (result 0x0085).
 
+One option would be to add an x- property to initialize the write
+counter near its maximum value. This could be addressed in a follow-up
+patch.
+
+Reviewed-by: Nayeon Kim <nayeoni.kim@samsung.com>
+Tested-by: Nayeon Kim <nayeoni.kim@samsung.com>
+
+Thanks,
+Nayeon
 
