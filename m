@@ -1,71 +1,93 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4551606A31F
-	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 00:44:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFE1C606A321
+	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 00:57:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=Qa5SXNFZ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N0Hyng0d
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xaMpq-0003kn-3i; Sun, 06 Dec 2026 19:44:06 -0500
+	id 1xaN1v-0005b0-AA; Sun, 06 Dec 2026 19:56:35 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <quintin.kong@foxmail.com>)
- id 1xaMpj-0003kV-NL
- for qemu-devel@nongnu.org; Sun, 06 Dec 2026 19:44:00 -0500
-Received: from out203-205-221-153.mail.qq.com ([203.205.221.153])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <quintin.kong@foxmail.com>)
- id 1xaMpe-00031L-Tz
- for qemu-devel@nongnu.org; Sun, 06 Dec 2026 19:43:59 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
- s=s201512; t=1796604224;
- bh=NrHc776N0Z8HrY3bAbiauqleyYglp03SnoxO1BwQNsM=;
- h=From:To:Cc:Subject:Date;
- b=Qa5SXNFZBmK9CIxL6QaYjiso9Mfl9NFi7tJwBc82IuftPIxe2VtWvKpQJ5wO+r3ZM
- Y/tXM3JkavbeE7oOn7Y+MxUisQ8olpU1CuO1MUcM/qouCYBh4G7lD5e/HuDaxXHK3x
- OE0yK/8PmU+SZgQMvk7TdiDXyfyuobmnKz8QBDxo=
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
-X-QQ-XMAILINFO: MkwWjvK530yKo6kZ/leClQPRPmuaBtEqzxfMNrzSZYrJangStHBVDRBcLVLVq9
- K0+TPft+FU9X5lRhzmutkJk9BcxoaruWZ0pUEV+AP5zRFiP9DGBY6amdlpxgEG+wDpHbw8RGscWpV
- XsdZzOmrkTOeYbITbgTQZhtDTv1zZcTC+fy75WG1hvSXd1Dj1uhpBGmU8saE/IgHDriegOE5dIiOi
- 8yqeT1wnFkjhpLQf8hMQhjIxzSDUYuAeDDWdF1Gk3iEgZybCs6a9U8hHeF+yA4uLCDSF8G3mZDo0c
- CcDkrmHAXRtAiSDOE9WTtNMyzLrxHZI7qlWW2xnujaRYd4KBqLktrjDwYvPOCGCXhRq4ZDQq63GkH
- u6+StdNKpxQ+1NgB+yuPtMpzj4TNu60aAxTnE6dxw+6mqGpr4pzuBccLyirW4N7b83fh7072qFWkZ
- 6oTg3uwlU6N+gIcsDeIxDs2SDxahrUyFx0LmmM1lfFpLKDFwHKR0fgsgiJjyeIjcJ4yCeT6qYZ5kx
- JAQOZlEn9y0PF2J1pOAG801paECCn2NA4Zqo0YlFLZyopw4HA8F2D2qjRwnXROtyQtudtXkJsU+Hp
- olHaArQjWBYwW+76wNEKYuw45e8kkKSpBGXWb+/72cD8m79SHMpozQ8UpzxmSpGSpDWqrEHF090Nc
- sPKiMG186QMxSwltULIBduG7aPl8RiIjcokGsC85e/iUHAUnzvNv6G2s6DCsJY1Jk6Z4621q8iYnq
- jjOHPNv9SkHSwdSZ6HG3rcwcglgMW3r1ySuY1yWDwXkKcNOyOceuHjdYT96/bYaoERxutJ0T3MxOB
- k8hlEeTFdP+VSXbC4IHgjQGDFvexkR/XfQX31f1OO5/6/Wb0QIHliSgrfnlBLKqm63RRGfjqVgxbz
- N6nEPMT0EnBPSVc+3epJ8ueRurzMFi/IJKwN/TPb2IVZwua9Cya9JulO4xWUJe+llaeSwFiJIPEXE
- Ro8AVDwvKYZPRfXhomEn6iPc6WtW7ySL4hrGcxAil9Vip7Y0kaSgdEJYa6MyITmox/RYXmoJTEmFm
- 1i+nszmxHs1+KLFN/m8/Vuk69vrGShQVIoKsv
-From: "=?utf-8?B?cXVpbnRpbi5rb25n?=" <quintin.kong@foxmail.com>
-To: "=?utf-8?B?cWVtdS1kZXZlbA==?=" <qemu-devel@nongnu.org>
-Cc: "=?utf-8?B?cWVtdS1wcGM=?=" <qemu-ppc@nongnu.org>
-Subject: [PATCH] linux-user/ppc: Report SEGV_ACCERR for permission faults
+ (Exim 4.90_1) (envelope-from <gustavogyn@gmail.com>)
+ id 1xaN1t-0005aW-9L
+ for qemu-devel@nongnu.org; Sun, 06 Dec 2026 19:56:33 -0500
+Received: from mail-dy1-x132f.google.com ([2607:f8b0:4864:20::132f])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <gustavogyn@gmail.com>)
+ id 1xaN1r-0004gL-72
+ for qemu-devel@nongnu.org; Sun, 06 Dec 2026 19:56:33 -0500
+Received: by mail-dy1-x132f.google.com with SMTP id
+ 5a478bee46e88-385c497bf94so1126650eec.1
+ for <qemu-devel@nongnu.org>; Sun, 06 Dec 2026 16:56:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796604989; x=1797209789; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=SM8kGwY000qvuyWWdsFHGgVRgFXQt2g55E8dGxLFaJU=;
+ b=N0Hyng0djgcMv7mWtW837vwXdp2ZvUlrFd10Ty+E2xN34Wr+TZjvQwzZdk3XE0b2Nj
+ Qty8ERvLA0l320DOrWRvsHwJlnu9qbHdSYz7lL+ELrt/GVww/w38dD8XhUjbtTgtd6Zr
+ M08OtAdms7+Fknk7n1F0AlKBrmfQoRYDntk79OUWapDF8spODiGvAqnpoeegZ+PABnEO
+ QyNLgSPAN4XDb/z8qaqcKwPWHf1lOW7stIzxrexKH7sfnJg6pB0TEQce5jwmcAc6wQG1
+ vEL/KO12RpBu8gX51Kw7iivY6gfZWyS4BC4hb5naj59cn4m2eKYW8Sx7Y/ilJbPrtce8
+ 6SuQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796604989; x=1797209789;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=SM8kGwY000qvuyWWdsFHGgVRgFXQt2g55E8dGxLFaJU=;
+ b=0ue8S+FimmvTtx8IAiCByeuePcrr5SStzucoPTNCOFG84hGeNNlH3cluBc7yt5xGAO
+ U93FyoSqP4Q9AOmfoflAMPxITnpjHjgFXuWN4stUPnVl7EACWzmby/tXo15DgVYrRJbT
+ xpEZq9EiLcj5OePuMGIwf0WACAPbmg009qpcSvfDJM/1EkWtQr4Xl4JAP3Gkx33vVEUb
+ UsL9tXrIN8LqTN41bWlJC3uIgPRLHGnbIrWEJKfKAjKi9VBlaG9696llPZbKy5QOJrlx
+ GMnuduLd17N80MGg9ku2V6+kn9PjdCAMMNWEddM3PCVgfuP0UnKQHGdghgD/lW2HOlUh
+ IRNg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHz1mawAGNDcy+RaqTw2PsJHrV4fuGhdCubnIKfTovckCHpXeKx1Ttf56mca+0VX/0XvO5ayOIraZvM@nongnu.org
+X-Gm-Message-State: AB4q+uG2LoK3k6RveAjuu6mOLrUXVBRnFpy5fJ7OEAKA+1LevjuF5Ddg
+ wxNCm2m2KQ1UzIikvrhtZ8XG8KSva4G5TrLlfXaAGasOTLhj1cXLDy28
+X-Gm-Gg: AZFdTZewpp7caj/TdYkH3kxX7HFjh802E0Hxn0+VpFq93EZAdzq7AnE2iamiw2fKeF0
+ 9O+b3ElyLAtahDB6aJPRkQ61hWjaq/d7Nr2LZwKu+xZn+eBSge7bp9GaSS2s3yOHcGFSwYA6+hO
+ ZqiPO7ylNJ8BDFFzxMDCbAESHpW5jlrreO+2kRMLrXFraS0i4lNxcrIh4gKW9qLNhS5LonkrZNk
+ qsneAahdklwXqTx3ZaSu+A1M/HgEuZWwcZy1n/SgGyrM4XTL+BrhWBhtg886KN7h52jmymCnNjn
+ G9ZjDBknXRaH/xM+l5tQ5ximG6RiNtrHJWwhDWxKifl038vAKUYzfOVSmACeccvBPamQ9fwcylm
+ sPaPJEehYYbOdWbALo2eYTNiMDZW8tvxR2QpZ5efUICXn53ggtH9LOuGblTCrPhcCbp9bg/2wmK
+ RUWgx1qmo8yb7uDMHBaXlz0ixl7CBrWuAs6qhj6PT8frwWLP8zIcLEGcmUIL78pyl7ys3oaKLPB
+ LEKxC3X6s6x/ACX/yCiwQ6FI6ijsrqdjUf7mt1S2iZAp1nTQUzmF/Ubt3y0IyMnfjMoo0NkJrcb
+ Id0IvjVHlbTPhy9p21ly+aQtv5ydNbXjMm5byapao59Nmec0/rDSLZHIg8o=
+X-Received: by 2002:a05:7301:9e48:b0:386:98bf:c6c1 with SMTP id
+ 5a478bee46e88-387521d242dmr13323949eec.26.1796604989099; 
+ Sun, 06 Dec 2026 16:56:29 -0800 (PST)
+Received: from [127.0.1.1] ([200.9.19.104]) by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-387521e5626sm32319687eec.17.2026.12.06.16.56.27
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 06 Dec 2026 16:56:28 -0800 (PST)
+From: "Gustavo A." <gustavogyn@gmail.com>
+To: =?utf-8?q?C=C3=A9dric_Le_Goater?= <clg@redhat.com>, qemu-devel@nongnu.org
+Cc: Alex Williamson <alex@shazbot.org>
+Subject: Re: [RFC PATCH v3] vfio/pci: Wait for RTX 5090 firmware after reset
+Date: Sun, 06 Dec 2026 21:53:01 -0300
+Message-ID: <179660478174.2270691.15199265260379370067@gmail.com>
+In-Reply-To: <10e9a5c0-383c-451b-88d1-bd71aac9ece6@redhat.com>
+References: <179633817067.680876.16902876821555166101@gmail.com>
+ <10e9a5c0-383c-451b-88d1-bd71aac9ece6@redhat.com>
+ <7c80b9a2-5a6d-432e-82d6-a6517bcfacca@redhat.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: text/plain;
-	charset="utf-8"
-Content-Transfer-Encoding: base64
-Date: Sun, 6 Dec 2026 19:43:42 -0500
-X-Priority: 3
-Message-ID: <tencent_892A8E2649C7B3F39D60CE390D8D63EFD106@qq.com>
-X-QQ-MIME: TCMime 1.0 by Tencent
-X-Mailer: QQMail 2.x
-X-QQ-Mailer: QQMail 2.x
-X-QQ-mid: xmseza59-0t1796604222tijvxk7ad
-Received-SPF: pass client-ip=203.205.221.153;
- envelope-from=quintin.kong@foxmail.com; helo=out203-205-221-153.mail.qq.com
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::132f;
+ envelope-from=gustavogyn@gmail.com; helo=mail-dy1-x132f.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- FROM_EXCESS_BASE64=0.001, HELO_STATIC_HOST=-0.001, NO_FM_NAME_IP_HOSTN=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
@@ -79,100 +101,63 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	FROM_EXCESS_BASE64,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gUFBDNjRMRSwgYSB3cml0ZSB0byBhIHJlYWQtb25seSBwYWdlIHJlcG9ydHMgU0VHVl9N
-QVBFUlIgaW5zdGVhZCBvZiBTRUdWX0FDQ0VSUi4KCk15IGZpeDogVXNpbmcgdGhlIG1hcGVy
-ciBmbGFnIGluIHBwY19jcHVfcmVjb3JkX3NpZ3NlZ3YoKSB0byByZWNvcmQgRFNJU1JfTk9Q
-VEUgb3IgRFNJU1JfUFJPVEZBVUxUIGFuZCBjaGVja2luZyB0aGUgcHJvdGVjdGlvbiBiaXQg
-aW4gdGhlIExpbnV4LXVzZXIgc2lnbmFsIGhhbmRsZXIgc28gcGVybWlzc2lvbiBmYXVsdHMg
-cmVwb3J0IFNFR1ZfQUNDRVJSIGFuZCB1bm1hcHBlZCBhY2Nlc3NlcyBzdGlsbCByZXBvcnQg
-U0VHVl9NQVBFUlIuCgpJIGFkZGVkIGEgcmVncmVzc2lvbiB0ZXN0IHRoYXQgd3JpdGVzIHRv
-IHdyaXRhYmxlLCByZWFkLW9ubHksIFBST1RfTk9ORSwgYW5kIHVubWFwcGVkIG1lbW9yeS4g
-SXQgZmFpbHMgb24gdW5wYXRjaGVkIFFFTVUgYW5kIHBhc3NlcyB3aXRoIHRoZSBmaXggb24g
-UFBDNjRMRSBhbmQgMzItYml0IFBvd2VyUEMuCgpSZXNvbHZlczogaHR0cHM6Ly9naXRsYWIu
-Y29tL3FlbXUtcHJvamVjdC9xZW11Ly0vaXNzdWVzLzUxMjcKQUktdXNlZC1mb3I6IHBhcnRp
-YWwgY29kZSBhbmQgdGVzdHMuClNpZ25lZC1vZmYtYnk6IFF1aW50aW4gPHF1aW50aW4ua29u
-Z0Bmb3htYWlsLmNvbT4KCgotLS0KCmRpZmYgLS1naXQgYS9saW51eC11c2VyL3BwYy9jcHVf
-bG9vcC5jIGIvbGludXgtdXNlci9wcGMvY3B1X2xvb3AuYwppbmRleCA3YzUzZTI1YS4uY2E3
-ZmEwNGQgMTAwNjQ0Ci0tLSBhL2xpbnV4LXVzZXIvcHBjL2NwdV9sb29wLmMKKysrIGIvbGlu
-dXgtdXNlci9wcGMvY3B1X2xvb3AuYwpAQCAtOTQsOSArOTQsOSBAQCB2b2lkIGNwdV9sb29w
-KENQVVBQQ1N0YXRlICplbnYpCiAgICAgICAgICAgICBicmVhazsKICAgICAgICAgY2FzZSBQ
-T1dFUlBDX0VYQ1BfRFNJOiAgICAgIC8qIERhdGEgc3RvcmFnZSBleGNlcHRpb24gICAgICAg
-ICAgICAgICAgKi8KICAgICAgICAgY2FzZSBQT1dFUlBDX0VYQ1BfSVNJOiAgICAgIC8qIElu
-c3RydWN0aW9uIHN0b3JhZ2UgZXhjZXB0aW9uICAgICAgICAgKi8KLSAgICAgICAgICAgIC8q
-IEZJWE1FOiBoYW5kbGUgbWFwZXJyIGluIHBwY19jcHVfcmVjb3JkX3NpZ3NlZ3YuICovCi0g
-ICAgICAgICAgICBmb3JjZV9zaWdfZmF1bHQoVEFSR0VUX1NJR1NFR1YsIFRBUkdFVF9TRUdW
-X01BUEVSUiwKLSAgICAgICAgICAgICAgICAgICAgICAgICAgICBlbnYtPnNwcltTUFJfREFS
-XSk7CisgICAgICAgICAgICBzaV9jb2RlID0gKGVudi0+ZXJyb3JfY29kZSAmIERTSVNSX1BS
-T1RGQVVMVCkKKyAgICAgICAgICAgICAgICAgICAgICA/IFRBUkdFVF9TRUdWX0FDQ0VSUiA6
-IFRBUkdFVF9TRUdWX01BUEVSUjsKKyAgICAgICAgICAgIGZvcmNlX3NpZ19mYXVsdChUQVJH
-RVRfU0lHU0VHViwgc2lfY29kZSwgZW52LT5zcHJbU1BSX0RBUl0pOwogICAgICAgICAgICAg
-YnJlYWs7CiAgICAgICAgIGNhc2UgUE9XRVJQQ19FWENQX0VYVEVSTkFMOiAvKiBFeHRlcm5h
-bCBpbnB1dCAgICAgICAgICAgICAgICAgICAgICAgICovCiAgICAgICAgICAgICBjcHVfYWJv
-cnQoY3MsICJFeHRlcm5hbCBpbnRlcnJ1cHQgd2hpbGUgaW4gdXNlciBtb2RlLiAiCmRpZmYg
-LS1naXQgYS90YXJnZXQvcHBjL3VzZXJfb25seV9oZWxwZXIuYyBiL3RhcmdldC9wcGMvdXNl
-cl9vbmx5X2hlbHBlci5jCmluZGV4IGNjNmQ3ZWU4Li5mMDY5ODUyOSAxMDA2NDQKLS0tIGEv
-dGFyZ2V0L3BwYy91c2VyX29ubHlfaGVscGVyLmMKKysrIGIvdGFyZ2V0L3BwYy91c2VyX29u
-bHlfaGVscGVyLmMKQEAgLTI4LDcgKzI4LDggQEAgdm9pZCBwcGNfY3B1X3JlY29yZF9zaWdz
-ZWd2KENQVVN0YXRlICpjcywgdmFkZHIgYWRkcmVzcywKICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICBib29sIG1hcGVyciwgdWludHB0cl90IHJldGFkZHIpCiB7CiAgICAgQ1BVUFBD
-U3RhdGUgKmVudiA9IGNwdV9lbnYoY3MpOwotICAgIGludCBleGNlcHRpb24sIGVycm9yX2Nv
-ZGU7CisgICAgaW50IGV4Y2VwdGlvbjsKKyAgICBpbnQgZXJyb3JfY29kZSA9IG1hcGVyciA/
-IERTSVNSX05PUFRFIDogRFNJU1JfUFJPVEZBVUxUOwogCiAgICAgLyoKICAgICAgKiBCb3Ro
-IERTSVNSIGFuZCB0aGUgInRyYXAgbnVtYmVyIiAoZXhjZXB0aW9uIHZlY3RvciBvZmZzZXQs
-CkBAIC0zOSwxMiArNDAsMTAgQEAgdm9pZCBwcGNfY3B1X3JlY29yZF9zaWdzZWd2KENQVVN0
-YXRlICpjcywgdmFkZHIgYWRkcmVzcywKICAgICAgKi8KICAgICBpZiAoYWNjZXNzX3R5cGUg
-PT0gTU1VX0lOU1RfRkVUQ0gpIHsKICAgICAgICAgZXhjZXB0aW9uID0gUE9XRVJQQ19FWENQ
-X0lTSTsKLSAgICAgICAgZXJyb3JfY29kZSA9IDB4NDAwMDAwMDA7CiAgICAgfSBlbHNlIHsK
-ICAgICAgICAgZXhjZXB0aW9uID0gUE9XRVJQQ19FWENQX0RTSTsKLSAgICAgICAgZXJyb3Jf
-Y29kZSA9IDB4NDAwMDAwMDA7CiAgICAgICAgIGlmIChhY2Nlc3NfdHlwZSA9PSBNTVVfREFU
-QV9TVE9SRSkgewotICAgICAgICAgICAgZXJyb3JfY29kZSB8PSAweDAyMDAwMDAwOworICAg
-ICAgICAgICAgZXJyb3JfY29kZSB8PSBEU0lTUl9JU1NUT1JFOwogICAgICAgICB9CiAgICAg
-ICAgIGVudi0+c3ByW1NQUl9EQVJdID0gYWRkcmVzczsKICAgICAgICAgZW52LT5zcHJbU1BS
-X0RTSVNSXSA9IGVycm9yX2NvZGU7CmRpZmYgLS1naXQgYS90ZXN0cy90Y2cvcHBjNjQvbWVz
-b24uYnVpbGQgYi90ZXN0cy90Y2cvcHBjNjQvbWVzb24uYnVpbGQKaW5kZXggZmIwYmI3ZmEu
-LjcxYmY4OGVkIDEwMDY0NAotLS0gYS90ZXN0cy90Y2cvcHBjNjQvbWVzb24uYnVpbGQKKysr
-IGIvdGVzdHMvdGNnL3BwYzY0L21lc29uLmJ1aWxkCkBAIC0yNCw2ICsyNCw3IEBAIHRlc3Rz
-ICs9IHsKICAgJy4uL3BwYzY0L21mZnNjZS5jJzoge30sCiAgICcuLi9wcGM2NC9tdGZzZi5j
-Jzoge30sCiAgICcuLi9wcGM2NC9ub25fc2lnbmFsbGluZ194c2N2LmMnOiB7J2NjX2ZlYXQn
-OiAncG93ZXI4J30sCisgICcuLi9wcGM2NC9zZWd2LWNvZGUuYyc6IHt9LAogICAnLi4vcHBj
-NjQvc2lnbmFsX3NhdmVfcmVzdG9yZV94ZXIuYyc6IHt9LAogICAnLi4vcHBjNjQvdGVzdC1h
-ZXMuYyc6IHt9LAogICAnLi4vcHBjNjQvdmVjdG9yLmMnOiB7J2NjX2ZlYXQnOiAncG93ZXIx
-MCcsICdxZW11X2FyZ3MnOiBbJy1jcHUnLCAnUE9XRVIxMCddfSwKZGlmZiAtLWdpdCBhL3Rl
-c3RzL3RjZy9wcGM2NC9zZWd2LWNvZGUuYyBiL3Rlc3RzL3RjZy9wcGM2NC9zZWd2LWNvZGUu
-YwpuZXcgZmlsZSBtb2RlIDEwMDY0NAppbmRleCAwMDAwMDAwMC4uMjAzMjdlNzgKLS0tIC9k
-ZXYvbnVsbAorKysgYi90ZXN0cy90Y2cvcHBjNjQvc2Vndi1jb2RlLmMKQEAgLTAsMCArMSw0
-NyBAQAorLyogU1BEWC1MaWNlbnNlLUlkZW50aWZpZXI6IEdQTC0yLjAtb3ItbGF0ZXIgKi8K
-Ky8qIENoZWNrIHRoZSBTSUdTRUdWIHJlYXNvbiBmb3Igd3JpdGVzIHRvIHByb3RlY3RlZCBh
-bmQgdW5tYXBwZWQgcGFnZXMuICovCisjaW5jbHVkZSA8YXNzZXJ0Lmg+CisjaW5jbHVkZSA8
-c2V0am1wLmg+CisjaW5jbHVkZSA8c2lnbmFsLmg+CisjaW5jbHVkZSA8c3lzL21tYW4uaD4K
-Kworc3RhdGljIHNpZ2ptcF9idWYgcmVzdW1lOworc3RhdGljIHZvbGF0aWxlIHNpZ19hdG9t
-aWNfdCBjb2RlOworCitzdGF0aWMgdm9pZCBoYW5kbGVfc2VndihpbnQgc2lnLCBzaWdpbmZv
-X3QgKmluZm8sIHZvaWQgKmNvbnRleHQpCit7CisgICAgY29kZSA9IGluZm8tPnNpX2NvZGU7
-CisgICAgc2lnbG9uZ2ptcChyZXN1bWUsIDEpOworfQorCisvKiBUaGUgYnl0ZSBzdG9yZSBt
-dXN0IGV4ZWN1dGUgZXZlbiB0aG91Z2ggaXRzIHZhbHVlIGlzIG5ldmVyIHJlYWQuICovCitz
-dGF0aWMgdm9pZCBjaGVja19zdG9yZSh2b2xhdGlsZSBjaGFyICphZGRyLCBpbnQgZXhwZWN0
-ZWQpCit7CisgICAgY29kZSA9IDA7CisgICAgaWYgKHNpZ3NldGptcChyZXN1bWUsIDEpID09
-IDApIHsKKyAgICAgICAgKmFkZHIgPSAxOworICAgIH0KKyAgICBhc3NlcnQoY29kZSA9PSBl
-eHBlY3RlZCk7Cit9CisKK2ludCBtYWluKHZvaWQpCit7CisgICAgc3RydWN0IHNpZ2FjdGlv
-biBzYSA9IHsKKyAgICAgICAgLnNhX3NpZ2FjdGlvbiA9IGhhbmRsZV9zZWd2LAorICAgICAg
-ICAuc2FfZmxhZ3MgPSBTQV9TSUdJTkZPLAorICAgIH07CisgICAgY2hhciAqcGFnZSA9IG1t
-YXAoTlVMTCwgMSwgUFJPVF9SRUFEIHwgUFJPVF9XUklURSwKKyAgICAgICAgICAgICAgICAg
-ICAgICBNQVBfUFJJVkFURSB8IE1BUF9BTk9OWU1PVVMsIC0xLCAwKTsKKworICAgIGFzc2Vy
-dChwYWdlICE9IE1BUF9GQUlMRUQpOworICAgIHNpZ2VtcHR5c2V0KCZzYS5zYV9tYXNrKTsK
-KyAgICBhc3NlcnQoc2lnYWN0aW9uKFNJR1NFR1YsICZzYSwgTlVMTCkgPT0gMCk7CisgICAg
-Y2hlY2tfc3RvcmUocGFnZSwgMCk7CisgICAgYXNzZXJ0KG1wcm90ZWN0KHBhZ2UsIDEsIFBS
-T1RfUkVBRCkgPT0gMCk7CisgICAgY2hlY2tfc3RvcmUocGFnZSwgU0VHVl9BQ0NFUlIpOwor
-ICAgIGFzc2VydChtcHJvdGVjdChwYWdlLCAxLCBQUk9UX05PTkUpID09IDApOworICAgIGNo
-ZWNrX3N0b3JlKHBhZ2UsIFNFR1ZfQUNDRVJSKTsKKyAgICBhc3NlcnQobXVubWFwKHBhZ2Us
-IDEpID09IDApOworICAgIGNoZWNrX3N0b3JlKHBhZ2UsIFNFR1ZfTUFQRVJSKTsKKyAgICBy
-ZXR1cm4gMDsKK30K
+Hi Cédric,
 
+Thanks very much for the reply! I'm new to these formal emails to 
+kernel/qemu upstream, this is why I used the help of AI (I didn't want to
+look stupid). I'll write below with my own words with the data I gathered.
+
+On 12/4/26 16:11, Cédric Le Goater wrote:
+> Did you try bisecting the kernel to identify the root cause ?
+>
+
+Yes, I tried to find the root cause in the kernel but no luck.
+
+> So it seems related to huge pfnmap changes in the kernel ?
+>
+> could it be commit e384abeb559d "mm/huge_memory: bypass THP tuneables for
+> huge pfnmap mappings" ?
+
+That commit is already present in working CachyOS 7.2.10, the host
+THP is set to always, and working 7.2.10 already used 1G BAR1 and 2M
+MMIO mappings.
+
+
+> With 4K mappings, the fault overhead slows the guest firmware display setup
+> enough for the FSP to finish its init. The issue becomes "visible" with
+> huge page faults.
+
+With 1G host BAR1, first guest KVM BAR1 fault lands at ~2.52-2.57s after mmap
+while FSP is still at 0x15 (0.71-0.86s short of 0xff).
+With 4K host BAR1, first BAR1 fault shifts to 6.99s (+4.46s), clearing FSP init.
+It is host VFIO 4K BAR1 faulting/pinning overhead (4K KVM NPT with 1G host
+BAR1 still hit at 2.52s and went grey; 2M host BAR1 also went grey).
+
+> > Run the wait in the reset exit phase rather than a device resetfn.
+>
+> Should be done separately. There is a series converting VFIO devices
+> to Resettable.
+
+I have v4 patch ready as 3 standalone patches on top of master, where patch 1
+matches Oscar's Resettable conversion, and it's ok to drop it and base
+patches 2+3 on his series if you prefer.
+
+> There are no exception to the policy. But it evolves with time. Let's
+> work on cleaning up this proposal, without AI please.
+>
+> For the next version, please read:
+> https://lore.kernel.org/qemu-devel/20261204075824.1776941-2-pbonzini@redhat.com/
+
+I've read the new policy and I rewrote the simplified v4 version myself addressing the
+review comments and tested on my RTX 5090 (cold boot + reboot).
+
+Thanks,
+Gustavo
 
