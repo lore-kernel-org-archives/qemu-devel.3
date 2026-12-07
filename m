@@ -1,117 +1,101 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D813606A31C
-	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 19:50:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 590EB606A31C
+	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 20:46:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=q3R0vaJc
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VqE2LAen
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xaeit-00043o-Mt; Mon, 07 Dec 2026 14:50:07 -0500
+	id 1xafaO-0007PW-RS; Mon, 07 Dec 2026 15:45:25 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jrossi@linux.ibm.com>)
- id 1xaeis-00043Z-4z; Mon, 07 Dec 2026 14:50:06 -0500
-Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jrossi@linux.ibm.com>)
- id 1xaeip-0006dm-LH; Mon, 07 Dec 2026 14:50:05 -0500
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B7JVD3N3033646; Mon, 7 Dec 2026 19:50:01 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
- :content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=pp1; bh=ARYx75
- m1dOuvjSP+TIz2EgPMi4Flk8WWyQUAcW0DJ/c=; b=q3R0vaJcKpuTAhMXWvWi1q
- ArwooPSFleuGrDqMdbTM+7ZRhUtLdsInheTVhJPNL31yp08YSRe/dtf75QFMmhVb
- ZPgwozq4y6zuJaw+/WXwRnmOveIuyNekOKhkRhoNiTWFn3LN690iInC9LbtV9KiY
- MZ2IQOdG8wWiMyWBpvBqd6TVljzCh5pBee9npQRYfPkVdBWsq/iOsVRyrO2wGU7f
- IVMCk+P/NZgYTgy99PMHRNi1UrB1OOIW9Nj2BY5jpGXTr+WqXwzdOkwfVoeD+uTn
- LbnP5XUwALIVEp//tfHfA+Hf/ciplKxNnpj0fgm7Qotk3vuwjcojcdTbyonXPgsA
- ==
-Received: from ppma21.wdc07v.mail.ibm.com
- (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca8s2c5n-1
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Mon, 07 Dec 2026 19:50:01 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
- by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B7JYKqj234630; Mon, 7 Dec 2026 19:50:01 GMT
-Received: from smtprelay02.wdc07v.mail.ibm.com ([172.16.1.69])
- by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcwxk73n7-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Mon, 07 Dec 2026 19:50:01 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com
- [10.241.53.100])
- by smtprelay02.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 6B7Jnxkk13894344
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Mon, 7 Dec 2026 19:50:00 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 91AF558057;
- Mon,  7 Dec 2026 19:49:59 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 28C305806E;
- Mon,  7 Dec 2026 19:49:59 +0000 (GMT)
-Received: from [9.61.87.126] (unknown [9.61.87.126])
- by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTPS;
- Mon,  7 Dec 2026 19:49:59 +0000 (GMT)
-Message-ID: <50ccfe83-70a3-4178-beab-acec557e4c02@linux.ibm.com>
-Date: Mon, 7 Dec 2026 14:49:58 -0500
+ (Exim 4.90_1) (envelope-from <seminariokevin4@gmail.com>)
+ id 1xad9v-0003FU-FM
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 13:09:56 -0500
+Received: from mail-oa1-x2a.google.com ([2001:4860:4864:20::2a])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <seminariokevin4@gmail.com>)
+ id 1xad9t-0004nf-0J
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 13:09:54 -0500
+Received: by mail-oa1-x2a.google.com with SMTP id
+ 586e51a60fabf-4b8587b395aso2195589fac.3
+ for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 10:09:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796666989; x=1797271789; darn=nongnu.org;
+ h=cc:to:message-id:content-transfer-encoding:content-type
+ :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=r89MfV1qp3lfQPG/1COL/O/zM472QOhYAIMgk4ghEAo=;
+ b=VqE2LAenAVfLA2aBHMQaHdkT267c8OvIekpV14ZXtF09m89Qa7DUGm10r15q1vAL/C
+ iyuG2qeZlyGb5T+3uXq8AVcZ8k9B9pnNCUX898merWIrSvoZBpgG+mzOGetZ8ouP/MR7
+ aSjF7o3106TdKPFbY4dKiS5MqDB+Jpo9jq28+jd6F0OZq9mMAIQODxiPRLCnNdt11MCG
+ UTfAXlY2aJC2/j5D+pdgHhrqPG3UvoS06SvBlyQpYdQOj42RgUeboLblgnEnnKx18IvK
+ hB4f+ozdhHrue1GuCS27zdOWobX/p/1oFN79cFgRXeDvCDLwEEITkkBCcjz3rxz34osM
+ NMmA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796666989; x=1797271789;
+ h=cc:to:message-id:content-transfer-encoding:content-type
+ :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+ :cc:subject:date:message-id:reply-to:content-type;
+ bh=r89MfV1qp3lfQPG/1COL/O/zM472QOhYAIMgk4ghEAo=;
+ b=uEEAnl3Y9PdivCtQdH04teMtZwW+LP0InJlwaIy9eEPTW24bDs0G1rGsgoHvkHzFEF
+ QK2mXZwK5QnpAM9n7ahqFDjcTbRxU2SOSZv8D6QCXZLbrmfPH1uBSAnkAZkQWYFDaFfX
+ Ey6pHXAVMr8pIQww+YtHJs2LDu9q1FJ1QccvxlnkVp76hpvFZl6IKMgE4gAhd19h5MDz
+ rGm1fJ2hnZ0HWqB+Bf3l8va/PpK8jX0w2/pJSq639LsD2O19y4ULmG2qpJ5UlcUiHiMk
+ Z5JzJLwiSb6jMFdNMtvNLJCPDq9uWv9RjPe5bzKtlXSDJS8kbkSvCxUbNbeVJysyJYTC
+ leWA==
+X-Gm-Message-State: APuU4Z88P93GJETsi8yyRHjFYkzRF4d53hKAmVj5Cl2F9PLwGAgQbBMa
+ 4OHLOeUg9h7AnZh1fFcA7eR1UC2gDf8A5xZ9XL6OGATE/CnqP+6/GTlp
+X-Gm-Gg: AZFdTZd1Edyx9R0PD529iJJB965dhhfdSVxxReIuABujulT6Iry4uxDcBS64RdIcB6C
+ YoBe0DyDo10EEon8qX/FEPBLuaRyAqohz5jAt/Ln9e9fBIVbZAl5HJstCuqDbXSKglZr/73q1tS
+ /8n6ASlUMe3gFB3uaqqOoe6Vzv0Vr0WPYP30/3xwg7ztZHeBRYdNBkz57eUZWqiV14pxctyRrjt
+ 3o3iFmpxXNnmn3FE9Otl0MOg3zdi5LbCjkkONuFjaaTbx2V5fCrgnP2GoUeykbecPX3rPnlZ2no
+ PQ1shVrnZZ7ShSJHPhkK+fe3sMTpqMFGxP9wpr5W2eXa2fIswaHf93OGIe2j44UU4EuCiDvNbb1
+ omt49XbjkB0RhSQ9DJQ13aM0Zx6/NS21SM+ZMN5vmp67BAx37soc05ytSS1EQVu5CVFSKPvgEym
+ xlYwt2VJ4yYGZw79sfu1Dcg7y9WtzDjTYwj3IEhE+Srvg3jfJ65miZ1ZKIBIj793lIFCO6sIzPg
+ A1vxNzR4HGwZ3MXbuCC5skjRZJbknh3PMsGRVE8n6YTSs4vasbGgve0zPZCpPmAc846UH4QBWld
+ 5n2aPa+cx4YHaqcbUwWOzQM3ZD07vpEgMOZ89wVreMWyR5YUdFYGpo2etOSXtSeuiA==
+X-Received: by 2002:a05:6808:6710:b0:572:75e6:1cf3 with SMTP id
+ 5614622812f47-57f2071c154mr10088635b6e.35.1796666989238; 
+ Mon, 07 Dec 2026 10:09:49 -0800 (PST)
+Received: from [127.0.1.1] (ip-198-214-81-55.utguest.org. [198.214.81.55])
+ by smtp.gmail.com with ESMTPSA id
+ 5614622812f47-57f1f6fe2ecsm7624219b6e.14.2026.12.07.10.09.48
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 07 Dec 2026 10:09:48 -0800 (PST)
+From: Kevin Seminario <seminariokevin4@gmail.com>
+Date: Mon, 07 Dec 2026 12:09:40 -0600
+Subject: [PATCH] hw/virtio/vhost-user: fix notifier remapping before RCU
+ unmaps address
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/1] pc-bios/s390-ccw: Print message if maximum boot
- attempts reached but devices remain
-To: Matthew Rosato <mjrosato@linux.ibm.com>, qemu-devel@nongnu.org,
- qemu-s390x@nongnu.org, cohuck@redhat.com
-Cc: farman@linux.ibm.com, zycai@linux.ibm.com, jdaley@linux.ibm.com
-References: <20261207141840.3112671-1-jrossi@linux.ibm.com>
- <11a62e89-b4a0-4fa3-a635-cdcdf39edb46@linux.ibm.com>
-Content-Language: en-US
-From: Jared Rossi <jrossi@linux.ibm.com>
-In-Reply-To: <11a62e89-b4a0-4fa3-a635-cdcdf39edb46@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Authority-Analysis: v=2.4 cv=KqjYSmWN c=1 sm=1 tr=0 ts=6b170de9 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=H3o1ArOSyzzfzmhLsncA:9
- a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: yzDyaC5IRMUaunIbH87CEzC1ZsmUU9GW
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA2NyBTYWx0ZWRfX/pHCbzDQAOGE
- KCA2ZsZ1F3m5fI3n/QMcJhOA16eIlxETFVY4DCapA5pn9MPHRMqeFGonwvytQodKRXJMbErpdXi
- Cytu/MgZDsqiK/x3PE57sxoCpJNMphFMMXvt3VlovBhDHBrT3XPcO/m4A3MxHm0d9Jy1PYEYBzQ
- 1foKexTxc9dlC+rcs/oyOYNlpWJRgiBVL+/F46uTST+Wea7vw7na5bjOpKS5QsNiK8exng5HkCC
- VS0CkOjLGnsS91zpBVZ5C5SJeQAXSN+TizQbyZn8LQBY6X74tWB9lMv36pKqsdNFLUR6ZYviEQw
- nqU0pigAkoaCIrtxsq51oyZzk0TFpPfxqg1Xa03jVvqFqgLfVNgge9uzVxN7DrOwZXTKIO4yhrS
- 00/TUOpEfNzIPXg9wruc+NwA/Sku2s1SphbswB0zXQa901qtxiDnaoqoSaQPmFO4DtXVDmhgPDt
- cDxBJ5VpRGCHHre0stw==
-X-Proofpoint-ORIG-GUID: yzDyaC5IRMUaunIbH87CEzC1ZsmUU9GW
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA2NyBTYWx0ZWRfX4l1QRXPn7Jg7
- 9BUym+lIueKTjpsiBKQ23Hl43si1P1Cf6hQ8NHndJO+gQ3zh2Hkh7W+QZULW9FiA2vCIi3bNlIv
- Y3EStUnO9poQjhzeujnm4b0ynJBvGZw=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 suspectscore=0 clxscore=1015 spamscore=0 malwarescore=0
- bulkscore=0 lowpriorityscore=0 phishscore=0 priorityscore=1501
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612070067
-Received-SPF: pass client-ip=148.163.158.5; envelope-from=jrossi@linux.ibm.com;
- helo=mx0b-001b2d01.pphosted.com
-X-Spam_score_int: -26
-X-Spam_score: -2.7
-X-Spam_bar: --
-X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
- RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261207-vhost-user-notifier-fix-v1-1-5c9eaa7c7076@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x2MQQqAMAwEv1JyNqCtCPoV8aA11VxaaaoI4t8N3
+ nYWZh4QykwCg3kg08XCKSo0lQG/z3Ej5FUZbG27xtYdXnuSgqdqGFPhwDoC3+hp6Z2n2bk2gNp
+ HJr3/8ji97we+J0rHaQAAAA==
+X-Change-ID: 20261206-vhost-user-notifier-fix-ceb93cea334f
+To: qemu-devel@nongnu.org
+Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
+ Stefano Garzarella <sgarzare@redhat.com>, vhost-user@lists.linux.dev, 
+ Xueming Li <xuemingl@nvidia.com>, 
+ Kevin Seminario <seminariokevin4@gmail.com>
+X-Mailer: b4 0.14.3
+Received-SPF: pass client-ip=2001:4860:4864:20::2a;
+ envelope-from=seminariokevin4@gmail.com; helo=mail-oa1-x2a.google.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
+X-Spam_bar: -
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Mon, 07 Dec 2026 15:45:22 -0500
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -122,36 +106,194 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-10.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/7/26 2:19 PM, Matthew Rosato wrote:
->> --- a/pc-bios/s390-ccw/main.c
->> +++ b/pc-bios/s390-ccw/main.c
->> @@ -439,6 +439,11 @@ void main(void)
->>           have_iplb = load_next_iplb();
->>       }
->>   
->> +    if (qipl.qipl_flags & QIPL_FLAG_WARN_TRUNC) {
->> +        printf("\nMaximum %d boot attempts failed, aborting without trying "
->> +               "remaining devices\n", MAX_BOOT_DEVS);
->> +    }
->> +
-> I wonder if this should be its own panic message instead of printing
-> both this + the panic below?
+Replacing a notifier before the RCU callback unmaps the previous
+address causes QEMU to abort upon hitting assert(!n->unmap_addr) in
+vhost_user_host_notifier_remove(). This is due to a notifier having
+one rcu_head for unmapping its address using the RCU callback. The
+callback is then run after a grace period. In replacing the notifier
+during this period, the rcu_head is already queued to unmap the
+pending address in unmap_addr. The code then hits the assertion since
+the address in unmap_addr is still pending.
 
-Yes, that would probably make more sense.  I'll change it.
+vhost_user_host_notifier_remove() allocates a VhostUserRemoveAddr
+record and appends the record's RCU head to the RCU queue so that the
+RCU callback unmaps the record's address and frees the record. The
+RCU head of the notifier is enqueued only when the destroy parameter
+is true in vhost_user_host_notifier_remove(). unmap_addr and destroy
+in VhostUserHostNotifier are removed.
 
-Thanks,
-Jared Rossi
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4858
+Fixes: 0b0af4d62f70 ("vhost-user: fix VirtQ notifier cleanup")
+Signed-off-by: Kevin Seminario <seminariokevin4@gmail.com>
+---
+Testing:
+- Before the fix, the baseline had an assertion hit in 3 of 3 runs.
+- The patch passed back-to-back runs, and with a 500 ms delay
+between the messages the backend sent. Both tests had four success
+replies (three mappings, one removal) followed by "ok 1".
+- LeakSanitizer reported no leaks.
+- The vhost-user-blk qtests (both basic and indirect) pass.
+- Passed a stress test with 45 runs and a varying number of
+notifier messages sent by the backend (3, 10, and 50) and delay
+between them (0, 1, 5, 20, and 100 ms). Every run passed,
+acknowledged all messages and the removal, and no assertion/abort
+appeared.
+- checkpatch --strict on patch reported no style issues.
 
->
->>       panic("No suitable device for IPL. Halting...");
->>   
->>   }
+Reviewed by reading:
+Each object is freed once and each mapping is unmapped once. Since
+ram-device regions are RAM_PREALLOC, QEMU's own teardown never
+unmaps the page, so the record callback is the only unmapper.
+Neither callback touches the other's object, and n->rcu is queued
+only once.
+
+Not covered:
+- Only vhost-user-blk, under an ASan build, was tested.
+- Destroying with a live mapping wasn't tested as the qtest ends
+by killing QEMU, so vhost_user_cleanup() doesn't run for the
+real notifier.
+
+The notifier keeps no additional pending unmap-state, and a record
+tracks the address that will be unmapped after the RCU grace
+period. Changes are restricted to two files. I'd be happy to
+adjust this design or implement a different approach given your
+feedback.
+---
+ hw/virtio/vhost-user.c         | 45 ++++++++++++++++++++++++++----------------
+ include/hw/virtio/vhost-user.h | 15 ++++++--------
+ 2 files changed, 34 insertions(+), 26 deletions(-)
+
+diff --git a/hw/virtio/vhost-user.c b/hw/virtio/vhost-user.c
+index 402d9603c0..aa9f59c77d 100644
+--- a/hw/virtio/vhost-user.c
++++ b/hw/virtio/vhost-user.c
+@@ -314,6 +314,11 @@ typedef struct VhostUserMsg {
+     VhostUserPayload payload;
+ } QEMU_PACKED VhostUserMsg;
+ 
++typedef struct VhostUserRemoveAddr {
++    struct rcu_head rcu;
++    void *addr;
++} VhostUserRemoveAddr;
++
+ static VhostUserMsg m __attribute__ ((unused));
+ #define VHOST_USER_HDR_SIZE (sizeof(VhostUserHeader))
+ 
+@@ -1298,23 +1303,26 @@ static int vhost_user_set_vring_num(struct vhost_dev *dev,
+     return vhost_set_vring(dev, VHOST_USER_SET_VRING_NUM, ring, false);
+ }
+ 
+-static void vhost_user_host_notifier_free(VhostUserHostNotifier *n)
++static void vhost_user_remove_addr_free(VhostUserRemoveAddr *nra)
+ {
+-    if (n->unmap_addr) {
+-        munmap(n->unmap_addr, qemu_real_host_page_size());
+-        n->unmap_addr = NULL;
+-    }
+-    if (n->destroy) {
+-        memory_region_transaction_begin();
+-        object_unparent(OBJECT(&n->mr));
+-        memory_region_transaction_commit();
+-        g_free(n);
+-    }
++    munmap(nra->addr, qemu_real_host_page_size());
++    g_free(nra);
++}
++
++static void vhost_user_host_notifier_destroy(VhostUserHostNotifier *n)
++{
++    memory_region_transaction_begin();
++    object_unparent(OBJECT(&n->mr));
++    memory_region_transaction_commit();
++    g_free(n);
+ }
+ 
+ /*
+- * clean-up function for notifier, will finally free the structure
+- * under rcu.
++ * Clean-up function for a notifier. A live mapping is removed and
++ * the address is stored in a record to be unmapped by RCU. An RCU
++ * callback destroys and frees the notifier struct and its memory
++ * region after the RCU grace period and when the destroy parameter
++ * is true.
+  */
+ static void vhost_user_host_notifier_remove(VhostUserHostNotifier *n,
+                                             VirtIODevice *vdev, bool destroy)
+@@ -1328,17 +1336,20 @@ static void vhost_user_host_notifier_remove(VhostUserHostNotifier *n,
+     }
+ 
+     if (n->addr) {
++        VhostUserRemoveAddr *n_rem_addr = g_new0(VhostUserRemoveAddr, 1);
+         if (vdev) {
+             memory_region_transaction_begin();
+             virtio_queue_set_host_notifier_mr(vdev, n->idx, &n->mr, false);
+             memory_region_transaction_commit();
+         }
+-        assert(!n->unmap_addr);
+-        n->unmap_addr = n->addr;
++        n_rem_addr->addr = n->addr;
+         n->addr = NULL;
++        call_rcu(n_rem_addr, vhost_user_remove_addr_free, rcu);
++    }
++
++    if (destroy) {
++        call_rcu(n, vhost_user_host_notifier_destroy, rcu);
+     }
+-    n->destroy = destroy;
+-    call_rcu(n, vhost_user_host_notifier_free, rcu);
+ }
+ 
+ static int vhost_user_set_vring_base(struct vhost_dev *dev,
+diff --git a/include/hw/virtio/vhost-user.h b/include/hw/virtio/vhost-user.h
+index 78b4fba27f..b202e60544 100644
+--- a/include/hw/virtio/vhost-user.h
++++ b/include/hw/virtio/vhost-user.h
+@@ -42,24 +42,21 @@ enum VhostUserProtocolFeature {
+ 
+ /**
+  * VhostUserHostNotifier - notifier information for one queue
+- * @rcu: rcu_head for cleanup
++ * @rcu: rcu_head for freeing the notifier only on destroy
+  * @mr: memory region of notifier
+  * @addr: current mapped address
+- * @unmap_addr: address to be un-mapped
+- * @idx: virtioqueue index
++ * @idx: virtqueue index
+  *
+- * The VhostUserHostNotifier entries are re-used. When an old mapping
+- * is to be released it is moved to @unmap_addr and @addr is replaced.
+- * Once the RCU process has completed the unmap @unmap_addr is
+- * cleared.
++ * VhostUserHostNotifier entries are reused when a notifier's
++ * mapping is retired without waiting for the RCU grace period.
++ * A record is created to store the old address that is waiting
++ * for the RCU callback to run after the RCU grace period.
+  */
+ typedef struct VhostUserHostNotifier {
+     struct rcu_head rcu;
+     MemoryRegion mr;
+     void *addr;
+-    void *unmap_addr;
+     int idx;
+-    bool destroy;
+ } VhostUserHostNotifier;
+ 
+ /**
+
+---
+base-commit: 1774f2209b91274da1b83294a08ae1ab08995cd6
+change-id: 20261206-vhost-user-notifier-fix-ceb93cea334f
+
+Best regards,
+-- 
+Kevin Seminario <seminariokevin4@gmail.com>
 
 
