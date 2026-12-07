@@ -1,109 +1,109 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3C73606A31D
-	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 14:19:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20189606A699
+	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 14:55:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=EdE/zoiH
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Y81wCSAe;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=eDjtTjj1
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xaZYR-0003pp-Iz; Mon, 07 Dec 2026 09:18:59 -0500
+	id 1xaa7S-0007io-Rz; Mon, 07 Dec 2026 09:55:10 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jrossi@linux.ibm.com>)
- id 1xaZYN-0003pL-7q; Mon, 07 Dec 2026 09:18:55 -0500
-Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
+ (Exim 4.90_1) (envelope-from <anisinha@redhat.com>)
+ id 1xaa7R-0007hb-T5
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 09:55:09 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jrossi@linux.ibm.com>)
- id 1xaZYL-0006Go-7e; Mon, 07 Dec 2026 09:18:54 -0500
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B7AUOBB266352; Mon, 7 Dec 2026 14:18:45 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
- :content-transfer-encoding:date:from:message-id:mime-version
- :subject:to; s=pp1; bh=7ydU5eh/acsWGGnRgonhetdU4f+dvXQgdskFzFjxX
- lo=; b=EdE/zoiHmOfduSg4IonedboUQeZHqmAIdpoW4R2OSq/Qqd67uXzIx0cJx
- P/dQz38wEH+vloVjieykklyWjyVE3G1tFmeVO0AIkYUFbAnedEyypKD0VNjkEstK
- 7J0lnx2DT5Y/DgQ9KFdMAOpwpSRULEbfqQq63MzQgkr0ik4MlzFRRxZODcjUnuwN
- J2zl6GH3/VhLhNJIZoO8Xkb79t1RQ5O5mF9J69wpLnCOIEVhrf7Y+7xctagJvMHj
- 8IGUt0MPo1PMhH8GJ2Awm0HOo7rZtJSh3J2cSIVH+u9ZcKGl5wIbNc0s+Q60AlCY
- DWXCM75JKD0Fo6eojpdjkXH0ReyGA==
-Received: from ppma23.wdc07v.mail.ibm.com
- (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca9qh8av-1
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Mon, 07 Dec 2026 14:18:45 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
- by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B7AYImX3471722; Mon, 7 Dec 2026 14:18:44 GMT
-Received: from smtprelay02.dal12v.mail.ibm.com ([172.16.1.4])
- by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcxeh5g81-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Mon, 07 Dec 2026 14:18:44 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com
- [10.241.53.100])
- by smtprelay02.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 6B7EIhA013894282
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Mon, 7 Dec 2026 14:18:43 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 371715805D;
- Mon,  7 Dec 2026 14:18:43 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id A219858058;
- Mon,  7 Dec 2026 14:18:42 +0000 (GMT)
-Received: from t15.damusercontent.com (unknown [9.61.87.126])
- by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
- Mon,  7 Dec 2026 14:18:42 +0000 (GMT)
-From: jrossi@linux.ibm.com
-To: qemu-devel@nongnu.org, qemu-s390x@nongnu.org, cohuck@redhat.com,
- mjrosato@linux.ibm.com
-Cc: farman@linux.ibm.com, jrossi@linux.ibm.com, zycai@linux.ibm.com,
- jdaley@linux.ibm.com
-Subject: [PATCH 1/1] pc-bios/s390-ccw: Print message if maximum boot attempts
- reached but devices remain
-Date: Mon,  7 Dec 2026 09:18:40 -0500
-Message-ID: <20261207141840.3112671-1-jrossi@linux.ibm.com>
-X-Mailer: git-send-email 2.43.5
+ (Exim 4.90_1) (envelope-from <anisinha@redhat.com>)
+ id 1xaa7Q-0004Xu-D2
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 09:55:09 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1796655308;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:
+ content-transfer-encoding:content-transfer-encoding;
+ bh=3GLzV13dhenFmW3lahu6bgtnz1mW0277gDKd4vgPDpc=;
+ b=Y81wCSAej5fx0Cn2fy7Njr3zWccB00LK509fLMgCc4LjD9usTkw7/RfD3siWiBxpczwsu/
+ AX34fv/r9TBNnUhYFzpcWWKY0GJ58roSPGC8Cj9W0+vDqGZ3Lfv1wKv6VhxDANMcKDr6AY
+ Kjb29GrcxDN4SJeRbmOL5xN+0S6BnrE=
+Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com
+ [74.125.82.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-201-QRe-u2b0OXCYnYVJ_-6jDw-1; Mon, 7 Dec 2026 14:55:02 +0000
+X-MC-Unique: QRe-u2b0OXCYnYVJ_-6jDw-1
+X-Mimecast-MFC-AGG-ID: QRe-u2b0OXCYnYVJ_-6jDw_1796655301
+Received: by mail-dl1-f70.google.com with SMTP id
+ a92af1059eb24-1b5d5ebd4f4so6523104c88.0
+ for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 06:55:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=redhat.com; s=google; t=1796655301; x=1797260101; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=3GLzV13dhenFmW3lahu6bgtnz1mW0277gDKd4vgPDpc=;
+ b=eDjtTjj15O3Jih3VBRY+JRApN8usVh4yWA6KuoomH1wRfjoZWd8znyeFcS7SYVPbe7
+ dCrTfJISyWtx8J6oB3/ptcR8m59+h499dbHxs2kwbrP4vCMrBtyqpKk+YvvnI6wtyM40
+ 3m4QoKgjkwj5Cg+9pFPwIpAv1rXJOwcYxsDI5bT8VQZqvovmoYvXLrOz9aPMpNqxC5bB
+ 88lmAvTBra7f7dJ9i1DS8akoI8eAnIRWafeCcYVyMzkKcq5Q3Pb59z3zr9t31t7JyN2y
+ o5x5ZdUImJNkVW31HZ2y907iUBer1yYmYyyv7nf7sEeU7Oz2gSYZPXLQnqhxCiam+vW3
+ ImPA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796655301; x=1797260101;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=3GLzV13dhenFmW3lahu6bgtnz1mW0277gDKd4vgPDpc=;
+ b=whpZ9hVLGz149OXEr2czKFkIv6yZXxQfQO6MVEHz2cR6dG1AQgEN5Mg9htXUbBGfIi
+ 40QyIXp34Y49vHEjClldD2AP9uyteGfYZpUF1z92h3EB/BDTSCL69ckTyykSuDvemd+x
+ 9IWybxMvYqyKJUj78QXAh5mq/hBOXjwBaDYx6Xq+MjlQfxVNEuMedmEq8pBfBywjW7o+
+ E+ZDcaPutKE4rsZmZOjiQpzJyPIapMFGOw4pW0nUrydCIqFQtdxtWhAklO3bM4ADpV1+
+ asuAvCW8hLMZDm++VY/tQhwmcGtn6I2X2u+xJoymevTz1gJGZYjJkiuYJ1GH6hgD/DDo
+ EqmA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHWKQisfyJsysOWJgIinYg29nCqTUgnTZn/rHEJ5fZx2Sfww5Ze/KjSz2N5XJ4Q3kG0OCqp/AehBms7@nongnu.org
+X-Gm-Message-State: APuU4Z/vLbH2v0IB/n3yNZCWBhqQE/k5PZK+t/HilDZSw8vWuS3UKS8w
+ QE9JIbWekqMgFCOIR+1NP3JlbwjmJFd1h8uqaOiVPUNGv1Ybj1cFy3mDQ0YBI+KBjh8DJ4fhO1H
+ xZfGeGalAI18IIm0Q5CGp9HCNjg8OnCVto1KxvNi2uvC6NDwE3V2/Rus4
+X-Gm-Gg: AZFdTZe8gRIxKacjeRrA3YzKfYEP01TyeTwOrFxAsmIxY1wOSkM8Oi3Kq3wG+scSIJg
+ p0uVnqJPSEfryxnUZPlvljn6Ww/BFCMKy3b/PxoeQhwupa0nJTpSkFz69JQsIzupl5Z4Qa9UN4D
+ +W0Ok2QL5Z3wkwjll4sNq46EEQGtL54HTe03iz1A3Bp739xz7pOuvTJgG8LbRhQseeODiU0ewhZ
+ guNEq0FwNm2On41H2M1PDu31OD59ECBiH2jmCfDtCRlYbQPgMtAiFPrx23hB6TehYrE1GpF5Jdg
+ HF1ExjRSdRICOmYxe83Fu+FQXvIINMkpEK/plofvtlmQp1SYZcqWEkYanlixQYH84Nbqw8gfh54
+ RX42vLEILZxii548w5ZsMSKBibdAE+niKeZxfH0SdFJusDXElt8L3XmYmoC5TLNBcp70gtywtZB
+ rqmbvqSeZA8A==
+X-Received: by 2002:a05:701a:845d:10b0:15e:6541:3099 with SMTP id
+ a92af1059eb24-1b5d70c485fmr12145180c88.7.1796655301195; 
+ Mon, 07 Dec 2026 06:55:01 -0800 (PST)
+X-Received: by 2002:a05:701a:845d:10b0:15e:6541:3099 with SMTP id
+ a92af1059eb24-1b5d70c485fmr12145136c88.7.1796655300332; 
+ Mon, 07 Dec 2026 06:55:00 -0800 (PST)
+Received: from ani-lenovo.lan ([106.219.132.228])
+ by smtp.googlemail.com with ESMTPSA id
+ a92af1059eb24-1b5d642e254sm36750505c88.4.2026.12.07.06.54.57
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 07 Dec 2026 06:54:59 -0800 (PST)
+From: Ani Sinha <anisinha@redhat.com>
+To: 
+Cc: Ani Sinha <anisinha@redhat.com>, kraxel@redhat.com, bonzini@redhat.com,
+ qemu-devel@nongnu.org
+Subject: [PATCH 0/3] Fixes for changing cpu state across resets in coco guests
+Date: Mon,  7 Dec 2026 20:24:24 +0530
+Message-ID: <20261207145431.51847-1-anisinha@redhat.com>
+X-Mailer: git-send-email 2.56.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: DcYy9Si91P1avbLOAcNmD1b5t8B80vsS
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA0NSBTYWx0ZWRfX9WKeMLJCMOC7
- G755Bwt8yV5rInVsBHJIn++ju+6okSGVpUco8NRGSR8KFbwCAONfYKH8yJzGYvA3ac/Zos9Sa2v
- lr5BchcjdPIlG7dq7j4Ca+Y1WUeyPUocROjX+pCDCiktm0F3VcdMdMaXU/FIc6adr0v5Dc8UUrl
- 7x4ekzKsvR838NdF5UTVA+0HPuEeArJP7nECp4aCZCqSOt2DF3esvRIVLuCASoTk/Rt/r8NaN+6
- jtE++HM30DQuf8nOaduL0E8Vmnar7qDtsT6Pry+6W14rbxsXu1xjipEYYNdiFeAUNlT8yMlH3O9
- jWkgO2xR88rfgmIyF9iKRBqjVvwLLUh+aKnfoMs6Pphin54TkH67br+qpntG3JS0YeOgXHjvYOA
- jIGkmtUbWr1Z5q0LzE1uCQ1VY9RRTFGsfu+xHDnNS6BSlQJ/1AlynjdqvYhI9syLeyp/OcmoOsN
- 6iXeJLLa1hKXtmtUSAg==
-X-Proofpoint-ORIG-GUID: DcYy9Si91P1avbLOAcNmD1b5t8B80vsS
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA0NSBTYWx0ZWRfX6quw1Lzw1+dh
- AaB4r7OLO8igQWHdRyfkby8HH109I4LvYD/m7pWakcd8wzaBowXR1ndluBX8GhgcL+6jUkwVNp4
- Sj4bwc1WoGAJp+mOnGFjFXfn12c+k4s=
-X-Authority-Analysis: v=2.4 cv=a5elZkSF c=1 sm=1 tr=0 ts=6b16c045 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8 a=RcZcV9mye2sjddrSwlsA:9
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
- clxscore=1015 impostorscore=0 priorityscore=1501 adultscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070045
-Received-SPF: pass client-ip=148.163.156.1; envelope-from=jrossi@linux.ibm.com;
- helo=mx0a-001b2d01.pphosted.com
-X-Spam_score_int: -26
-X-Spam_score: -2.7
-X-Spam_bar: --
-X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
- RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=anisinha@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -30
+X-Spam_score: -3.1
+X-Spam_bar: ---
+X-Spam_report: (-3.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.257,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -115,79 +115,39 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jared Rossi <jrossi@linux.ibm.com>
+One of the patches in this series is cosmetic - it adds a comment to explain a
+condition check for sev guests.
 
-On s390x, a maximum of 8 boot devices are tried before unconditionally
-aborting the IPL, but there is no indication that this is the expected
-behavior at error time.
+The other two patches fixes an issue where the cpu state as was initialized from
+the passed IGVM file was not getting pushed into KVM before coco guest reset.
 
-Add a message clarifying that any device with boot order greater than 8 is
-ignored if all previous devices failed to IPL.
+The issue was discovered by Gerd and the fix was also tested by him. I have done
+basic testing for both coco and non-coco resets (for non-coco by forcing vmfd change).
+Seems no regression was introduced. Please feel free to test further.
 
-Signed-off-by: Jared Rossi <jrossi@linux.ibm.com>
----
- hw/s390x/ipl.c              | 2 ++
- include/hw/s390x/ipl/qipl.h | 3 +++
- pc-bios/s390-ccw/main.c     | 5 +++++
- 3 files changed, 10 insertions(+)
+CC: kraxel@redhat.com
+CC: bonzini@redhat.com
+CC: qemu-devel@nongnu.org
 
-diff --git a/hw/s390x/ipl.c b/hw/s390x/ipl.c
-index fe107af84d..33f4be1b7b 100644
---- a/hw/s390x/ipl.c
-+++ b/hw/s390x/ipl.c
-@@ -709,6 +709,7 @@ static bool s390_init_all_iplbs(S390IPLState *ipl)
-     }
- 
-     if (iplb_num > MAX_BOOT_DEVS) {
-+        ipl->qipl.qipl_flags |= QIPL_FLAG_WARN_TRUNC;
-         warn_report("Excess boot devices defined! %d boot devices found, "
-                     "but only the first %d will be considered.",
-                     iplb_num, MAX_BOOT_DEVS);
-@@ -932,6 +933,7 @@ void s390_ipl_prepare_cpu(S390CPU *cpu)
-             }
-         } else {
-             ipl->qipl.chain_len = 0;
-+            ipl->qipl.qipl_flags &= ~QIPL_FLAG_WARN_TRUNC;
-         }
-     }
-     s390_ipl_set_boot_menu(ipl);
-diff --git a/include/hw/s390x/ipl/qipl.h b/include/hw/s390x/ipl/qipl.h
-index e733c6ce31..c77609f69b 100644
---- a/include/hw/s390x/ipl/qipl.h
-+++ b/include/hw/s390x/ipl/qipl.h
-@@ -18,6 +18,9 @@
- #define QIPL_FLAG_BM_OPTS_CMD   0x80
- #define QIPL_FLAG_BM_OPTS_ZIPL  0x40
- 
-+/* Info flags */
-+#define QIPL_FLAG_WARN_TRUNC    0x20 /* set if boot target list truncated */
-+
- #define QIPL_ADDRESS  0xcc
- #define LOADPARM_LEN    8
- #define NO_LOADPARM "\0\0\0\0\0\0\0\0"
-diff --git a/pc-bios/s390-ccw/main.c b/pc-bios/s390-ccw/main.c
-index b06d67c563..a469a81088 100644
---- a/pc-bios/s390-ccw/main.c
-+++ b/pc-bios/s390-ccw/main.c
-@@ -439,6 +439,11 @@ void main(void)
-         have_iplb = load_next_iplb();
-     }
- 
-+    if (qipl.qipl_flags & QIPL_FLAG_WARN_TRUNC) {
-+        printf("\nMaximum %d boot attempts failed, aborting without trying "
-+               "remaining devices\n", MAX_BOOT_DEVS);
-+    }
-+
-     panic("No suitable device for IPL. Halting...");
- 
- }
+Ani Sinha (3):
+  sev: cosmetic - add a comment explaining inspection of vm state
+  runstate: export guest_state_rebuilt through a function
+  igvm: push the new cpu states into kvm after igvm processing for coco
+    reset
+
+ backends/igvm-cfg.c       | 33 +++++++++++++++++++++++++++++++++
+ include/system/runstate.h |  1 +
+ system/runstate.c         |  8 +++++++-
+ target/i386/sev.c         | 16 ++++++++++++++++
+ 4 files changed, 57 insertions(+), 1 deletion(-)
+
 -- 
 2.56.0
 
