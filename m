@@ -1,148 +1,122 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1917606A32D
-	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 17:42:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49811606A31D
+	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 17:43:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DUGEjOzn;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ceuDVbM7
+	dkim=pass (2048-bit key, unprotected) header.d=kaod.org header.i=@kaod.org header.a=rsa-sha256 header.s=ovhmo393970-selector1 header.b=G2FkorYI
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xacj6-0005df-65; Mon, 07 Dec 2026 12:42:12 -0500
+	id 1xacjZ-0005jx-Qb; Mon, 07 Dec 2026 12:42:43 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xacis-0005d9-Ma
- for qemu-devel@nongnu.org; Mon, 07 Dec 2026 12:41:59 -0500
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+ (Exim 4.90_1) (envelope-from <clg@kaod.org>) id 1xacjT-0005hZ-I9
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 12:42:36 -0500
+Received: from smtpout8.mo536.mail-out.ovh.net ([51.210.91.17])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xacim-000284-7h
- for qemu-devel@nongnu.org; Mon, 07 Dec 2026 12:41:55 -0500
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B7GV8Rs2226262
- for <qemu-devel@nongnu.org>; Mon, 7 Dec 2026 17:41:50 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- RscF2xI9ao7mQfHP5klwprOcsHhWjUHhvKFoiprU/gc=; b=DUGEjOzneUsJNtkx
- PCFhSQjeqCK8rN/LO1ggd+/e3mfKb6SXNyniRnEzykBkqBqQhn3ExZ/8z6NqWNwr
- SJpqYhM+biWXdzS6MLlqIBnPpAotokcNpQRDajKgGEEiYmnVrE8ZNpFlIIl7WC8d
- kpu2FYiaP7Ab3l1TLaBUe2YZ59ucGhwuVsWGy1tiZN8+ySfs5bpfQpFLRwosfnhJ
- 5P12usBAjc9k+tXgCVkIJEhIZEymkJODT61RVqYmFGhTJWU3vIbAhGZktwpT/ep5
- GIv095D/rLsK5DQHNXrKYEDkho1G5T46xwVaA2+WJsG+hokNcGAuKZDLZ+uVzWKF
- cFfteA==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com
- [209.85.222.197])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdw9vs9te-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 17:41:50 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id
- af79cd13be357-93f3969a2a7so510626085a.2
- for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 09:41:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796665310; x=1797270110; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:from:references
- :cc:to:content-language:subject:user-agent:mime-version:date
- :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=RscF2xI9ao7mQfHP5klwprOcsHhWjUHhvKFoiprU/gc=;
- b=ceuDVbM7cQLsrZ9oSof27vNuUrlaTrPyCg2/W8Gib3+I4ndjNZjdphKhFz7u0aSStN
- 3Zm6P+5tOy0dsiI67jLMvIJqL+xBVSIfms4qmkLmyoka/GFCkJnHwNNZ46bKjQYJJOrW
- XEIx/+t6IFxAE1pOzghCQnZlkwUrFhUDJCadOcMvPguLh0HZ8SyvZ+KT1X4/oiPwSta1
- LQS5uFrv+y3dcrD2JzhIz65sFil9IRg8xBy56cPVREaV5SQcuNjf5iY5fmJiQpmi1AKf
- 7cw6OxkhLaB6J3m0adibSqX0AaYwI5oDDcOKzu3eU44lUnsHNo6FqEVWWs9y4qu301w4
- uomA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796665310; x=1797270110;
- h=content-transfer-encoding:content-type:in-reply-to:from:references
- :cc:to:content-language:subject:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=RscF2xI9ao7mQfHP5klwprOcsHhWjUHhvKFoiprU/gc=;
- b=ZAd0TpVdVQZ1WbyIFCDb3d848vTZdWR3TvhGC6i44opZZkUIaezVtBDz+B4og6WS3A
- gUb1Wcno1JDLjZtw5qmUkny9/33YALZCGFcbJFY8mwj/eXE31/jxmQbhww/mpDZqVHyB
- L0QtDbNpVFs1+rTtc/FZDFPmuprRfkp2JIt/Hx/OML+DLoJR8+gf4fFt7B1omEmYNiL4
- GthjPz1tVi8lfDkUcOavxMKck8Bbgp0Ip+Ldy0NFoaElFneCgfN6VQAFkVEQ26UtDAVM
- Igj/smpZ2v/ZlVbQQ2StNcjLMIfLZwwDWtLUHb3cQ9sdpuODDaxAZdnzN4NUTbC+oA2M
- ZRHA==
-X-Forwarded-Encrypted: i=1;
- AL+hErGuj+GfL/sco7uXpTolFG8YjazsTHqUfl7xbisyV+5YVR1dD3qmf5AyBBfvrcTBN99AspqBlleuhvee@nongnu.org
-X-Gm-Message-State: APuU4Z8VAs1jc1OSdMLsVR0dOs+zRjJjToI3qv6LClzLnuU2Da6DjkDT
- Yqi5LC1uUrqgmtugZPAt3K/iRtdacrtkElB0TOq3e90+9p1lbAH9EIXHqQp20OJOpkYyYr1OOrn
- vMmyCkniHzy3W2v6IKycKIMnkBRgqaeGkR7b+Nv3Z8xnEZT5BWnkNIm6uiw==
-X-Gm-Gg: AZFdTZfDgjVSdVfDeM6RZnzW5gq49kqyCTWa5G9Q4K/3hQkXRF6fvE+HReNjye/LbXN
- fI7AOPXmhW/TpZyiMIZanEorzcsIm2+Yl3eP+thRPg6/IyGiEmlWsD8tp1PykDBHDYd/5h2kEie
- X9hL+IAqrvF8HxG8jUbzh/ZV2NEG+NOILC/wAgReYXGb13S2s+uhofATlGmmQf6NNlj1pmXFiHC
- tVWel7O9yLdUakUCGat/ULudFAieZFZzVVh3dUTyaTz+nscDdad0mLzPi8e2V/d3m2zNlRQVm1F
- M/s0tFMeb9eWKjOaTIIfG0LcfEPkrq9z6v/dOZqMPH4bg3pLXeqAgm/qJR3trYBQ1SQ4KxWaU5n
- FgLw+Pyt+cH7OTD2l4EgDyO8srKJClULPFTryJlgrRAPZiafJWI7Cv6t3Ru6L9tVkTguMqmvAd6
- SgUXehCA==
-X-Received: by 2002:a05:620a:459e:b0:949:5c62:e77e with SMTP id
- af79cd13be357-94a827e24b0mr1654944685a.14.1796665309687; 
- Mon, 07 Dec 2026 09:41:49 -0800 (PST)
-X-Received: by 2002:a05:620a:459e:b0:949:5c62:e77e with SMTP id
- af79cd13be357-94a827e24b0mr1654939485a.14.1796665309075; 
- Mon, 07 Dec 2026 09:41:49 -0800 (PST)
-Received: from [192.168.69.201] (pmd666.hd.free.fr. [82.67.153.177])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc06baf5fdsm4457475e9.2.2026.12.07.09.41.47
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 07 Dec 2026 09:41:48 -0800 (PST)
-Message-ID: <8128c827-92c9-4da0-8dd1-dd51e509bc4e@oss.qualcomm.com>
-Date: Mon, 7 Dec 2026 18:41:47 +0100
+ (Exim 4.90_1) (envelope-from <clg@kaod.org>) id 1xacjR-0002BM-Ib
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 12:42:35 -0500
+Received: from director4.derp.mail-out.ovh.net
+ (director4.derp.mail-out.ovh.net [79.137.60.37])
+ by mo536.mail-out.ovh.net (Postfix) with ESMTPS id 4jjqDl2Hyqz88C2;
+ Mon,  7 Dec 2026 17:42:31 +0000 (UTC)
+Received: from director4.derp.mail-out.ovh.net
+ (director4.derp.mail-out.ovh.net. [127.0.0.1])
+ by director4.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
+ for <alistair@alistair23.me>; Mon,  7 Dec 2026 17:42:31 +0000 (UTC)
+Received: from mta6.priv.ovhmail-u2.ea.mail.ovh.net (unknown [10.110.96.26])
+ by director4.derp.mail-out.ovh.net (Postfix) with ESMTPS id 4jjqDl1GPQz1xtd;
+ Mon,  7 Dec 2026 17:42:31 +0000 (UTC)
+Received: from kaod.org (unknown [10.1.6.4])
+ (Authenticated sender: clg@kaod.org)
+ by mta6.priv.ovhmail-u2.ea.mail.ovh.net (Postfix) with ESMTPSA id 457FA1B4440C;
+ Mon,  7 Dec 2026 17:42:30 +0000 (UTC)
+Authentication-Results: garm.ovh; auth=pass
+ (GARM-97G00261e9a605-8a5b-4ae8-90b5-30af86404a8b,
+ 1A752642DE65443E0F43A06E821E1853070CCC1D) smtp.auth=clg@kaod.org
+X-OVh-ClientIp: 82.64.250.170
+Message-ID: <25122148-a604-4601-a3b2-d021a136e667@kaod.org>
+Date: Mon, 7 Dec 2026 18:42:29 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH for-11.2] net: Don't assert when net_socket_send() hits
- EWOULDBLOCK
-Content-Language: en-US
-To: Peter Maydell <peter.maydell@linaro.org>, qemu-devel@nongnu.org
-Cc: Jason Wang <jasowangio@gmail.com>,
- Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>
-References: <20261119183939.3421111-1-peter.maydell@linaro.org>
-From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-In-Reply-To: <20261119183939.3421111-1-peter.maydell@linaro.org>
+Subject: Re: [PATCH 06/10] tests/qtest: Cover SST AAI word programming
+To: Bin Meng <bin.meng@processmission.com>, QEMU <qemu-devel@nongnu.org>
+Cc: Alistair Francis <alistair@alistair23.me>, Fabiano Rosas
+ <farosas@suse.de>, Jamin Lin <jamin_lin@aspeedtech.com>,
+ Kane Chen <kane_chen@aspeedtech.com>, Laurent Vivier <lvivier@redhat.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Peter Maydell
+ <peter.maydell@linaro.org>, qemu-arm@nongnu.org
+References: <20261205163305.1623319-1-bin.meng@processmission.com>
+ <20261205163305.1623319-7-bin.meng@processmission.com>
+From: =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@kaod.org>
+Content-Language: en-US, fr
+Autocrypt: addr=clg@kaod.org; keydata=
+ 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
+In-Reply-To: <20261205163305.1623319-7-bin.meng@processmission.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=bd7+w+PB c=1 sm=1 tr=0 ts=6b16efde cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=p0WdMEafAAAA:8 a=69wJf7TsAAAA:8 a=KKAkSRfTAAAA:8 a=Cuq4ydBa8VmQMqUig1gA:9
- a=QEXdDO2ut3YA:10 a=IoWCM6iH3mJn3m4BftBB:22 a=Fg1AiH1G6rFz08G2ETeA:22
- a=cvBusfyB2V15izCimMoJ:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA2MCBTYWx0ZWRfXyTLPmyvFp5fl
- UyeKhNDxkCfOPwvy2rJvdKQ3ENfS5vN1kZCMcCgyFV3LCe6kbZRaUskQVA6hI96ybWHiobqf+fS
- WcGdB7JFnZzi9Fp6Us11uUGmwmECAMHRcmt/dnQ3DqIzbqWsmH+eaoUY7zlbmgV8mmCwM1yQIDq
- F5DsPt3mB959e3V8zqbidKQau//+L8QQ6Z2ujqeRhyGz1+a+aQFs3F9utCyHitYJyJtUme8geb/
- zkCQi1c65aSquyKMbdX2/AqjeGi5nFie/1ykcRT5BYGpB9JiLpldl7gpIzrg4TNmUAWDATEiKLH
- GqGeXNFvItbrIlkv3hbGgt9BQs9bt0MgfdZMGzxcrFBEd2a2ZeLGqk5U6nAy4Yd+8SMR7JCpVO6
- oNw/4oV9nyCO2aZ7Qlal+/XirPbIFZmLgEmqTq8a01QBz2VlAC/ZHqIkcHJi+SRq4s2lsFtRIYJ
- A31kcS6QcwU2dZTZfbA==
-X-Proofpoint-GUID: IATedx77GiospEqjfiNxnVkAdmJpwXfg
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA2MCBTYWx0ZWRfX9ZgEAbzWAabR
- gs2tJhdHVeaeBxmAqdbE9teogZGlWo8Jl+ar2AN6188+Vjyl5MMUMqOtUMCe2scusce8J0HM/Rh
- mCFCq73Dw6oY1D9pEvjSOy9c2M3TlFQ=
-X-Proofpoint-ORIG-GUID: IATedx77GiospEqjfiNxnVkAdmJpwXfg
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_03,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 adultscore=0 phishscore=0 lowpriorityscore=0
- impostorscore=0 bulkscore=0 spamscore=0 clxscore=1015 malwarescore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612070060
-Received-SPF: pass client-ip=205.220.180.131;
- envelope-from=philmd@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+Content-Transfer-Encoding: 8bit
+x-ovh-tracer-id: 17295792898144316461
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: -100
+X-VR-SPAMCAUSE: dmFkZTFWSjq+lw48aIGVOW2EixLMjb1yfcVsMSusqmCNUVWp1Yp/ZuKdhbJiG65MWas/sKr1eIermFvJQNGT8xDhgSXCK4dHT0wrzETz+TVRwzWvxPX+Jx1AswB2q2KFazZZN3Do+ZHnMzYJ7aT+SqdYS3yzuMPbbzUQOeo6fVupJaCBrDTN2d/MgaX1HjuGigpz6PBepgOq8S4TipbH880dA6wT7kCASc+DoA2FEun50EMNak8miJCyDvmXXod5FAjQ+eTUAdiwDa8SF1oMFUaOQmPEsBNlqoEEpZd6aV0vIXja1MNc3smIg5MULZcEkxcGmIJSBBgLVwwFQ4dlr1/wVF0cf0EHxt7hPqqBId3+Q5yxx8gY1M+yK+ndWJyYWBFiOdUrWtwt4MwupssTsd5MW4w7dsJIeeCsAYCQrqRzqbcZ1rIg/CDgbNcgBL0K7ltB+Fa3FaaqPrHVdcyFC0yYBitikPTfJHRKWBpSn7GIln8dbSRzyNC5Q/g7tgmMBPM+oLXRC2nws7qyWKZLVuO+S4OVe/VBQYuKYTOV5jDAj426Ohl7aKzgNQ9kcAApmZtHeCYjHVpQXmWpEFeRTlg3ze7zSWoXDgpCxaGfy30kaJBgFdKiCQ2HYGrWjJm2CoJBC8gPOzbWNL4nwl7i5Wjfx6nYTtBP7h+XxVLs2p8ednwO0A
+DKIM-Signature: a=rsa-sha256; bh=OGv8UyWtsk1DkaVJJ1eXPIYbKoSGW3oOj1i1Oa5eVQc=; 
+ c=relaxed/relaxed; d=kaod.org; h=From; s=ovhmo393970-selector1;
+ t=1796665351; v=1;
+ b=G2FkorYINjzUDZK4Z5kxwz+BI5pQzxwvXNeYr0uLT9JxA05Xl6/Ry4agVVd/baCep9LFoHG2
+ NWcplo/3pfwKEy5Pu6HzqrqTjt8oX3lsbSxz3VedNsKFgUnJU+YukvjnL9ToXtKCoawgP/yDSfD
+ FyV4telSM1ETUhAahnYqhuvW0X9bMZL9sZj7VnGZEooTI5yDH3dHukkHpABVTIWrAMM4C7dL59I
+ M1oVlcayKkxjFrg2/MPXad7y3g9SHOXNZ+DaN+lAXZN8LJFolsIbQQ5a3iXLpGE8xBjR1m7qIik
+ Tf2cG42QGAXJREiW1/qTXTMx0XVlTv+n7egyJHkS24nig==
+Received-SPF: pass client-ip=51.210.91.17; envelope-from=clg@kaod.org;
+ helo=smtpout8.mo536.mail-out.ovh.net
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -155,106 +129,130 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 19/11/26 19:39, Peter Maydell wrote:
-> In net_socket_send(), if the recv() call returns with an EWOULDBLOCK
-> error, we continue in the function to call net_fill_rstate() with a
-> negative size.  Before commit e9e0a5854b6dc, this was harmless, as
-> the loop in net_fill_rstate() would not execute, so it did nothing
-> and returned.  However, in that commit we added an assertion that
-> when the loop has finished it has completed handling of all the data
-> and the size is now zero.  That assert will fire if we get
-> EWOULDBLOCK and pass a negative size into net_fill_rstate().
+On 12/5/26 17:32, Bin Meng wrote:
+> AAI programs a word at a time and retains the next address between
+> transactions. Changes to ordinary page or byte programming must not
+> alter this sequential behaviour.
 > 
-> The code as it stands today has this flow of execution because
-> originally net_fill_rstate() was inline inside net_socket_send(), and
-> so it was perhaps a bit more obvious that it would do nothing for a
-> negative size value.  However, now it's out-of-line it's definitely
-> confusing to call it in the error case.  Return early instead.
+> Add a standalone case for sst25vf040b. Program two consecutive words
+> across a 256-byte boundary, exit AAI mode, and verify the data and
+> adjacent bytes.
 > 
-> This fixes a bug where using -netdev socket for real world workloads
-> tends to cause QEMU to hit this assertion. This bug has been present
-> in the code for a decade, but recent changes to io_uring code in QEMU
-> in the 10.2 timeframe seem to have made it more likely to occur.
-> 
-> The same problem also exists in net_stream_data_send(), though this
-> one hasn't been observed to cause problems in the wild.
-> 
-> Thanks to Alistair Bayley for tracking down the cause of this bug and
-> suggesting the fix, and to Travis Frisinger for providing a
-> standalone test that triggers the assertion.
-> 
-> Cc: qemu-stable@nongnu.org
-> Fixes: e9e0a5854b6dc ("net/net: properly handle multiple packets in net_fill_rstate()")
-> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/3285
-> Suggested-by: Alistair Bayley <https://gitlab.com/abayley>
-> Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
+> Signed-off-by: Bin Meng <bin.meng@processmission.com>
 > ---
-> These functions could usefully be simplified to remove the gotos,
-> but for this bugfix for stable and for 11.2 let's just do the
-> simple direct change.
-> ---
->   net/socket.c      | 4 +++-
->   net/stream_data.c | 1 +
->   2 files changed, 4 insertions(+), 1 deletion(-)
 > 
-> diff --git a/net/socket.c b/net/socket.c
-> index 1ad03fc9d45..eb0fc4e404b 100644
-> --- a/net/socket.c
-> +++ b/net/socket.c
-> @@ -162,8 +162,10 @@ static void net_socket_send(void *opaque)
+>   tests/qtest/aspeed-smc-utils.h |  2 ++
+>   tests/qtest/aspeed-smc-utils.c | 35 ++++++++++++++++++++++++++++++++++
+>   tests/qtest/aspeed_smc-test.c  | 10 ++++++++++
+>   3 files changed, 47 insertions(+)
+> 
+> diff --git a/tests/qtest/aspeed-smc-utils.h b/tests/qtest/aspeed-smc-utils.h
+> index b61cf8ec56e..4897aa0aa39 100644
+> --- a/tests/qtest/aspeed-smc-utils.h
+> +++ b/tests/qtest/aspeed-smc-utils.h
+> @@ -49,6 +49,7 @@ enum {
+>       DOR = 0x3b,
+>       QOR = 0x6b,
+>       PP = 0x02,
+> +    AAI_WP = 0xad,
+>       WRSR = 0x1,
+>       WREN = 0x6,
+>       SRWD = 0x80,
+> @@ -78,6 +79,7 @@ void aspeed_smc_test_erase_all(const void *data);
+>   void aspeed_smc_test_write_page(const void *data);
+>   void aspeed_smc_test_page_program(const AspeedSMCTestData *data,
+>                                    uint32_t page_size, unsigned int addr_len);
+> +void aspeed_smc_test_aai_program(const AspeedSMCTestData *data);
+>   void aspeed_smc_test_read_page_mem(const void *data);
+>   void aspeed_smc_test_write_page_mem(const void *data);
+>   void aspeed_smc_test_read_status_reg(const void *data);
+> diff --git a/tests/qtest/aspeed-smc-utils.c b/tests/qtest/aspeed-smc-utils.c
+> index b71b1843f92..a8600884a48 100644
+> --- a/tests/qtest/aspeed-smc-utils.c
+> +++ b/tests/qtest/aspeed-smc-utils.c
+> @@ -467,6 +467,41 @@ void aspeed_smc_test_page_program(const AspeedSMCTestData *data,
+>       }
+>   }
 >   
->       size = recv(s->fd, buf1, sizeof(buf1), 0);
->       if (size < 0) {
-> -        if (errno != EWOULDBLOCK)
-> +        if (errno != EWOULDBLOCK) {
->               goto eoc;
+> +void aspeed_smc_test_aai_program(const AspeedSMCTestData *data)
+> +{
+> +    const uint8_t expected[] = { 0xff, 0x12, 0x34, 0x56, 0x78, 0xff };
+> +    uint32_t addr = data->page_addr + 0xfe;
+> +
+> +    spi_conf(data, 1 << (CONF_ENABLE_W0 + data->cs));
+> +
+> +    spi_ctrl_start_user(data);
+> +    flash_writeb(data, 0, WREN);
+> +    spi_ctrl_stop_user(data);
+> +
+> +    for (int word = 0; word < 2; word++) {
+> +        spi_ctrl_start_user(data);
+> +        flash_writeb(data, 0, AAI_WP);
+> +        if (word == 0) {
+> +            flash_write_addr(data, addr, 3);
 > +        }
-> +        return;
->       } else if (size == 0) {
->           /* end of connection */
->       eoc:
-> diff --git a/net/stream_data.c b/net/stream_data.c
-> index 73b45da9fe3..5dd766cb8cb 100644
-> --- a/net/stream_data.c
-> +++ b/net/stream_data.c
-> @@ -101,6 +101,7 @@ gboolean net_stream_data_send(QIOChannel *ioc, GIOCondition condition,
+> +        flash_writeb(data, 0, expected[1 + word * 2]);
+> +        flash_writeb(data, 0, expected[2 + word * 2]);
+> +        spi_ctrl_stop_user(data);
+> +    }
+> +
+> +    spi_ctrl_start_user(data);
+> +    flash_writeb(data, 0, WRDI);
+> +    spi_ctrl_stop_user(data);
+> +
+> +    spi_ctrl_start_user(data);
+> +    flash_writeb(data, 0, READ);
+> +    flash_write_addr(data, addr - 1, 3);
+> +    for (int i = 0; i < ARRAY_SIZE(expected); i++) {
+> +        g_assert_cmphex(flash_readb(data, 0), ==, expected[i]);
+> +    }
+> +    spi_ctrl_stop_user(data);
+> +}
+> +
+>   static void test_read_page_mem(const AspeedSMCTestData *test_data,
+>                                  read_page_mem_fn reader)
+>   {
+> diff --git a/tests/qtest/aspeed_smc-test.c b/tests/qtest/aspeed_smc-test.c
+> index b5ba981440a..22ae7128b28 100644
+> --- a/tests/qtest/aspeed_smc-test.c
+> +++ b/tests/qtest/aspeed_smc-test.c
+> @@ -308,6 +308,15 @@ static void init_flash(AspeedSMCTestData *data, const char *model,
+>                            options ?: "");
+>   }
+>   
+> +static void test_flash_aai(void)
+> +{
+> +    AspeedSMCTestData data;
+> +
+> +    init_flash(&data, "sst25vf040b", 0x1000, NULL);
+> +    aspeed_smc_test_aai_program(&data);
+> +    qtest_quit(data.s);
+> +}
+> +
+>   typedef struct FlashPageTestData {
+>       const char *model;
+>       uint32_t page_size;
+> @@ -354,6 +363,7 @@ int main(int argc, char **argv)
+>       test_ast1030_evb(&ast1030_evb_data);
+>       test_ast1040_evb(&ast1040_evb_data);
+>   
+> +    qtest_add_func("/m25p80/sst25vf040b/aai", test_flash_aai);
+>       for (int i = 0; i < ARRAY_SIZE(page_program_models); i++) {
+>           const FlashPageTestData *test = &page_program_models[i];
+>           g_autofree char *path = g_strdup_printf("/m25p80/%s/page-program-%u",
 
-Expanding context:
+Reviewed-by: Cédric Le Goater <clg@kaod.org>
 
- >       size = qio_channel_read(d->ioc, buf1, sizeof(buf1), NULL);
- >       if (size < 0) {
->           if (errno != EWOULDBLOCK) {
+Thanks,
 
-qio_channel_read() docstring:
-
-  * Returns: the number of bytes read, or -1 on error,
-  * or QIO_CHANNEL_ERR_BLOCK if no data is available
-  * and the channel is non-blocking
-
-Shouldn't we check the QIOChannel result rather than errno?
-
-         if (size == QIO_CHANNEL_ERR_BLOCK) {
-             return G_SOURCE_CONTINUE;
-         }
-         if (size < 0) {
-             goto eoc;
-         } else if (size == 0) {
-             /* end of connection */
-         eoc:
-
->               goto eoc;
->           }
-> +        return G_SOURCE_CONTINUE;
->       } else if (size == 0) {
->           /* end of connection */
->       eoc:
+C.
 
 
