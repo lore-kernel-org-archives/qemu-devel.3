@@ -1,113 +1,142 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3573606A31D
-	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 21:20:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D9AA606A6A4
+	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 21:37:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eUCvwDNA;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=YyGgpVnH
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Wuh5L4BV;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HMu/1XfR
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xag7g-0004PJ-L1; Mon, 07 Dec 2026 16:19:48 -0500
+	id 1xagNs-00064c-VD; Mon, 07 Dec 2026 16:36:32 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xag7e-0004Or-IB
- for qemu-devel@nongnu.org; Mon, 07 Dec 2026 16:19:46 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
+ id 1xagNq-00064G-B4
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 16:36:30 -0500
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xag7d-00062F-42
- for qemu-devel@nongnu.org; Mon, 07 Dec 2026 16:19:46 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796678384;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=cFs8BMsqYeEcpbOKEwNMDc+9Ei9d0OzgeDqqNRVcnFQ=;
- b=eUCvwDNAu0kFulbBTvBj2LbYX6nXChcA7kA7dqvSRRT0J5fvv4fnH9Wr6mZizQWIk70v2l
- CLAgqRBVZfJDtnqR/RazwinEMNKlfmamQFRqXnWOpbsvc4pWLgBdyGfybF4u118Lf3HG70
- k7YMuK9DoExbqNwzKWRiukGoZy/tPuU=
+ (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
+ id 1xagNn-0002CE-7E
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 16:36:28 -0500
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6B7L3DAc2942651
+ for <qemu-devel@nongnu.org>; Mon, 7 Dec 2026 21:36:23 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:message-id
+ :mime-version:subject:to; s=qcppdkim1; bh=2TkM1ysj9eGoUHkc9Z0lyI
+ K7qVEp7UcMmu/iesxst6M=; b=Wuh5L4BVx7u99zKIVxbiwo++6yjaNV+wyJ+zx8
+ /x+N9eNCdbi3GJB3Gi/wUfsgMJajNVs6+P3qstgxX6DzF2EJMWYZrqXJ6botqgMy
+ h61W4y2bIVr6JFKq2c1XOT8NPgZ+ZH+SrwKAyUzRxJeE0mMQ3TvukpcL7vECOisz
+ TNpAoZfYte5hDS20ObkDLwQlU0eWLOqP4ZLUKPtTaH5A1twVciILYpK5pbAffUO5
+ YPsfZ/5foq9mNfTDbgLeN4oafQ84BrbPCWd0HwWtmIH7Q6+u7yKWHicv5a9xxMJo
+ mDxTaExK3H/I2bRhkfWrRlmU0VUUXjEsKgnIItufUFrayMNQ==
 Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
- [209.85.222.198]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-637-0fqxwpzYM0yOIVNRhw4I7w-1; Mon, 7 Dec 2026 21:19:42 +0000
-X-MC-Unique: 0fqxwpzYM0yOIVNRhw4I7w-1
-X-Mimecast-MFC-AGG-ID: 0fqxwpzYM0yOIVNRhw4I7w_1796678382
+ [209.85.222.198])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdtqsjv27-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 21:36:22 +0000 (GMT)
 Received: by mail-qk1-f198.google.com with SMTP id
- af79cd13be357-949dc497896so413132585a.0
- for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 13:19:42 -0800 (PST)
+ af79cd13be357-94a75bc3ba8so603884685a.0
+ for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 13:36:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1796678382; x=1797283182; darn=nongnu.org;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=cFs8BMsqYeEcpbOKEwNMDc+9Ei9d0OzgeDqqNRVcnFQ=;
- b=YyGgpVnHtSYjB5/kHdxFmqSD8GWxVvNynTiDoA1uXPpZZxp+Xrsp7hLGsPp+wgLRSy
- OduoUbYELCT1y09kDgFKenUX56c40vjDdlnRGMMovp4gMFfP1CEiV+8WmRr9BQyWIo3Z
- 1ulbsrkxpoXKm7KcI9sSFmrLcwP4/l5prdxoPpGLiPwsbNg0smMnLE65bUp5LyYuP/oF
- SZr46LaSAWV9IuX5hLvYmfKAYmG5R1orVgJMS6DR/zAHs7ClhZHcCVexWR44d30p6Ai9
- JBuiHdkbwOqOcceiSImbphbhroo2bW2bDxLAbd2KHpzpk8HB9nwWhU/dwWk5kW3CnnnM
- 329w==
+ d=oss.qualcomm.com; s=google; t=1796679382; x=1797284182; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=2TkM1ysj9eGoUHkc9Z0lyIK7qVEp7UcMmu/iesxst6M=;
+ b=HMu/1XfRoTNdA+4m9QeuYyaXilOGbMmmKii8Xew1Fu/MfKtwmfbedpKLMsJsqldlTl
+ eW+hMW03TRHJZrb7BbDY3yGHzvk2lbonY7a+xhdYzq4r9SPv3t0Fb8F4/dLyZnoKu+8m
+ GxdYozri3gpe7+mV5YsTSAG16g8ussQgz/MLxJufg/azeBEdehineS1nCwgPXpKYnQ0F
+ 1QvfnfOcdkcp51/Hp8SNMPFLzoc9zeFxRNQDhZcvgWUXjwt3vdIC76+0Neqpgz/N4Ulg
+ TxC0R2Nq+V62FHeDZTAeYv9oT+IhiDU0A2FMwougT18EzMMb9vglmEkEkAxsPpAnZGKP
+ LTVw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796678382; x=1797283182;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=cFs8BMsqYeEcpbOKEwNMDc+9Ei9d0OzgeDqqNRVcnFQ=;
- b=FIORYG/ElMsTfYSoGeEpYz9HKSvlCgd+jCnPkxuzPqwYtBOetDsXBKtvJM66sPNmc+
- pd8RBZXtlLAf6A9lbYnWE8D3CtGq/WNxxwFh5WsbdG2k2HDmDoF5w90svu+kW+jHbapU
- /gKBEyCbKorgE4bRUNc2Z8JSo/So2vTmL5dGI4QYZWzZYhM1SM7RTNbtyKEsacjLr9o8
- Utiq1ASF78qvTw7KxwYJr1gHgZwe/RgMB+rUR79JIwp66zfRlTbaN4aXXmJq3520LfGV
- +tw3KO4HZjWniHDJ+DRxX3cchB1CcHiLxAaRuHw9Uz+nqYL0idbRRuYXQVYZhKHCOm3t
- 9Wlg==
-X-Forwarded-Encrypted: i=1;
- AL+hErFtMUjsHNx+RoibDQ6+FMpVK0pngdCgTUHuVsG3zwnQK6+o3kvcEyio9kHvEtOU4yP8xquXgEJ22Wd8@nongnu.org
-X-Gm-Message-State: APuU4Z9tESXgYSKisujqKYRrTaRWpL1IPHacKHAZoqYPE/7TNncU/NAb
- tE0SJV++KxEJN8hAzP4kzw+WWPPWDmzKZF5+XEoPiXkMUxIwPbAuDZ/ObqyYtd30/05JrRpGq6Y
- Wa1x0DnYQH4zESNG7aT8s4xZi70iaiDwXz2m/+HyUlQiumJpAG79zEtez
-X-Gm-Gg: AZFdTZfAa3qf9gdUHVTFS2kFFUbnaWEstW+s6RZDwGH/NELbVXmy5JjbyLYfTW0RElz
- B77+29oi1Nk+tfsWQTVRa6InFLaDfx5uDYe5ZtybVfLXlz6H2ujU/sQnycKA5qU1qGUVEeexs26
- yxVAYh1wmQ0SdDlSguxy+vv8M8tGBO3gbhYb0BENNCHRPpPLS8mXXnjg1KqRQnAqPQIiQfKobNr
- rfWeb2lD+LMyypln4SNNKA8BH0fM/Dyj5dC9ZA9LXguZe89UsD87OCQ/OIKPMx4+2xxtZIa/IlJ
- tIVajpde9JjRWu578qx/CpXYNY3SHayI+L6OvyqpWLIXS7Wx+3gWq6wF5YccZnIFKHXFjQTgpuG
- lWM/DVkZUmnBnTBdcti/qrw3DLXtmtAh4X2l+DdE0LMI=
-X-Received: by 2002:a05:620a:3956:b0:949:6cc5:7641 with SMTP id
- af79cd13be357-94a82792760mr1664244185a.22.1796678381652; 
- Mon, 07 Dec 2026 13:19:41 -0800 (PST)
-X-Received: by 2002:a05:620a:3956:b0:949:6cc5:7641 with SMTP id
- af79cd13be357-94a82792760mr1664239985a.22.1796678381073; 
- Mon, 07 Dec 2026 13:19:41 -0800 (PST)
-Received: from localhost ([142.188.212.246]) by smtp.gmail.com with ESMTPSA id
- 6a1803df08f44-921e05b6264sm98889186d6.43.2026.12.07.13.19.40
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 07 Dec 2026 13:19:40 -0800 (PST)
-Date: Mon, 7 Dec 2026 16:19:39 -0500
-From: Peter Xu <peterx@redhat.com>
-To: "Maciej S. Szmigiero" <mail@maciej.szmigiero.name>
-Cc: Alex Williamson <alex@shazbot.org>,
- =?utf-8?Q?C=C3=A9dric?= Le Goater <clg@redhat.com>,
- Fabiano Rosas <farosas@suse.de>, Paolo Bonzini <pbonzini@redhat.com>,
- Avihai Horon <avihaih@nvidia.com>, qemu-devel@nongnu.org
-Subject: Re: [PATCH v2 03/13] runstate: Add an intermediate VM change state
- handlers SYNC priority
-Message-ID: <axci67xGzujs7Pjx@zhexu-thinkpadt14gen5.rmtcaon.csb>
-References: <cover.1792758435.git.maciej.szmigiero@oracle.com>
- <2f8d2c6eccb373a2a6d19245386889b2ebaf5cba.1792758435.git.maciej.szmigiero@oracle.com>
+ d=1e100.net; s=20260707; t=1796679382; x=1797284182;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=2TkM1ysj9eGoUHkc9Z0lyIK7qVEp7UcMmu/iesxst6M=;
+ b=lypdYDbgEE3deR4PzP3SAfxpyiENmfGkvA2ZMOZS/YKdzecq5OTeyDWff/glDCFOB0
+ Qybzunt13AKGQjnmOLAz29XgrYM8sVavEJNsjYP18067/+UZrP7vzX/yo+qpkucR0fNx
+ B7vUOTEzoPQbF2FbybQwfje0NTQ4yBsS5FYnYQSKTEcaZuZPQh/SxB6BBhcKQ6bPI4zt
+ WW8D5v89/RoAhO/Wm1Dlpr604e6v/54C5OVJZGbHMQSizdNfGRueWRsclIeL3+UcCEYl
+ Q06FmjHnK6xQ/TqBGdvTo4hyzxTrNjBvG6xG6x13c64/UfvY4xgKlexvgfr7mG70VW+O
+ 9RLw==
+X-Gm-Message-State: APuU4Z+sirou3EmCMdbkfE/m+eR2fWA2Mbwg22HRgmlgVite6NLTCKCd
+ ukZboUfjsvIm4D22LidVpHRMRSPop3ROLlxyqVFWTOEj0lHPuQ5yIApCd6pkKGOtLg0HitU16R4
+ g01COTyN83PsVfPNgu1snDaBshHo+FBqMSzLVmsxzlIe8GnOryMiAfDAj19mfULhpHisw
+X-Gm-Gg: AZFdTZeWgrheH3IOyjP7Znim1BPM6C7ixE09nD2TB/ffv3VIjHsUffLQ+4my3/2xeRm
+ KJYWUYpyQW5SWj2p4nHE+ZD3S4vUTAex7TmO7pkfhZBsTT6IFyoKJJS7NYtqoj7PeCsnSNlEbOU
+ NMxeCt2HLOQbcuBiEOl12kY5aU0qSQQmcpZOF7R/2/Q0QQF4Gq0cxkH6eZsqjASEndhnPjXhltt
+ AAA+jMIO3pXsde5ZOdvJyBQLmiDY6a6L7dtq30O36i2f4+BGP5qj8cuFlgQGTLTPj2x2Py4BGAk
+ U7FtYW4EhGlNxNCAcbgZ+FeaxwelnqXM6mhjDQfRJjpQ7CCCrmx8k/H4O7+NR3MSb7MswokdYt1
+ pjNHRdBSdEQXgnBhh1wkOIxJe1tNTwOU+EQ0IUsWKvgPVBU1TZex4gcWM3iey+fhKGHucQ+IgNz
+ suj2WY4tEqIllpgQ==
+X-Received: by 2002:a05:620a:4451:b0:949:7572:e76f with SMTP id
+ af79cd13be357-94a827dd6admr1715041285a.46.1796679381989; 
+ Mon, 07 Dec 2026 13:36:21 -0800 (PST)
+X-Received: by 2002:a05:620a:4451:b0:949:7572:e76f with SMTP id
+ af79cd13be357-94a827dd6admr1715038385a.46.1796679381625; 
+ Mon, 07 Dec 2026 13:36:21 -0800 (PST)
+Received: from localhost.localdomain (pmd666.hd.free.fr. [82.67.153.177])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bc07c52957sm4449875e9.2.2026.12.07.13.36.20
+ (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+ Mon, 07 Dec 2026 13:36:20 -0800 (PST)
+From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
+To: qemu-devel@nongnu.org
+Cc: Jason Wang <jasowangio@gmail.com>,
+ Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>,
+ Peter Maydell <peter.maydell@linaro.org>,
+ =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
+Subject: [PATCH for-11.2 v2 0/2] net: Don't assert when net_socket_send() hits
+ EWOULDBLOCK
+Date: Mon,  7 Dec 2026 22:36:11 +0100
+Message-ID: <20261207213619.22553-1-philmd@oss.qualcomm.com>
+X-Mailer: git-send-email 2.55.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <2f8d2c6eccb373a2a6d19245386889b2ebaf5cba.1792758435.git.maciej.szmigiero@oracle.com>
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=peterx@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -30
-X-Spam_score: -3.1
-X-Spam_bar: ---
-X-Spam_report: (-3.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.257,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA3NiBTYWx0ZWRfX8Y92tzp/NlAO
+ CO77OniD5IxNv/niX6Uoz2N75ESxVLdhn9pNDFHfxo+vSRZIkQFLEnfDg6jP9cMLQE9FOEHgHLj
+ +eZeDhEErABVP6iWtyENgf3Hff9oDaw=
+X-Authority-Analysis: v=2.4 cv=SJfXx+vH c=1 sm=1 tr=0 ts=6b1726d6 cx=c_pps
+ a=qKBjSQ1v91RyAK45QCPf5w==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=VwQbUJbxAAAA:8 a=KKAkSRfTAAAA:8 a=S87f6xaWJwKkEOxv6soA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=NFOGd7dJGGMPyQGDc5-O:22 a=cvBusfyB2V15izCimMoJ:22
+X-Proofpoint-ORIG-GUID: TY92pl7Bz8kg6YVQMMP0vZM-Q4xbktXy
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA3NiBTYWx0ZWRfXxyo21SGpe7D0
+ OJPySK14w7XK6g6SihuJUIuIiBdbUsZFwY0GAhLBXGuPZ5/oSmh3TpLWCpe3kXmu4BBe3Vsz4iF
+ qe2MgrqcpsXz9G3S3mxw+Ig4D3w5LKysgjSp9N4eC7t4t7ZrLjZ17idvpbGAdMH0jh87+YP9hUW
+ DywNb3fKnidVyYOedo5D+HTZfFdoD0AenzwJV20dtQbCrgFB6JPJaGdzA1csgl4y63uswR1dRz9
+ BFKFNcyKf/z4xldhwUDfFbe143rrxlueJTuXy3RT2BdRjbB48aGo9DWkJ2mmt309est9VEd4a+Y
+ PCrK4YJtw1/kRs9do+k5VGFF3UCjNithLCSFtSxkSEFllbgpKvtZVRIwcX1YbH6MM8PtNwEHlkh
+ 0E17AUYMh22WQCDX9/XYDAlcy7jZYEoOo276FVW7fu0mWnQu16lqN+wKfgifh48qLk8Ef8hvfHh
+ BB+oki0M0HKFK/dwJ6A==
+X-Proofpoint-GUID: TY92pl7Bz8kg6YVQMMP0vZM-Q4xbktXy
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 spamscore=0 bulkscore=0 impostorscore=0 suspectscore=0
+ adultscore=0 malwarescore=0 lowpriorityscore=0 phishscore=0
+ priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612070076
+Received-SPF: pass client-ip=205.220.168.131;
+ envelope-from=philmd@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -119,66 +148,29 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Oct 23, 2026 at 09:16:14PM +0200, Maciej S. Szmigiero wrote:
-> From: "Maciej S. Szmigiero" <maciej.szmigiero@oracle.com>
-> 
-> VFIO code needs to register a VM change state handler between NORMAL and
-> HIGH priorities as a synchronization point/barrier between the first state
-> transition of its devices and their second state transition.
-> 
-> Add an intermediate SYNC priority of VM change state handlers for that.
+Respin of Peter's fix [*] with net_stream_data_send() fixed
+in a preliminary patch.
 
-Maybe HIGH/MEDIUM/LOW is still better?  SYNC is leaking one use case of
-upper layer into a generic API, IMHO; the MEDIUM can be used to serialize
-things but can also be used for other things.
+[*] https://lore.kernel.org/qemu-devel/20261119183939.3421111-1-peter.maydell@linaro.org/
 
-> 
-> Signed-off-by: Maciej S. Szmigiero <maciej.szmigiero@oracle.com>
-> ---
->  include/system/runstate.h | 2 +-
->  system/runstate.c         | 3 +++
->  2 files changed, 4 insertions(+), 1 deletion(-)
-> 
-> diff --git a/include/system/runstate.h b/include/system/runstate.h
-> index e28261ec4a20..c10d9dc8b751 100644
-> --- a/include/system/runstate.h
-> +++ b/include/system/runstate.h
-> @@ -16,6 +16,7 @@ typedef int VMChangeStateHandlerWithRet(void *opaque, bool running, RunState sta
->  
->  typedef enum VMChangeStateHandlerPri {
->      VM_CHANGE_STATE_PRI_HIGH,
-> +    VM_CHANGE_STATE_PRI_SYNC,
->      VM_CHANGE_STATE_PRI_NORMAL,
->      VM_CHANGE_STATE_PRI_MAX,
->  } VMChangeStateHandlerPri;
-> @@ -163,4 +164,3 @@ void qemu_system_guest_pvshutdown(void);
->  bool qemu_system_dump_in_progress(void);
->  
->  #endif
-> -
-> diff --git a/system/runstate.c b/system/runstate.c
-> index 5f16f09507ed..6039bb81ecfd 100644
-> --- a/system/runstate.c
-> +++ b/system/runstate.c
-> @@ -313,6 +313,9 @@ static VMChangeStateHead vm_change_state_head[VM_CHANGE_STATE_PRI_MAX] = {
->      [VM_CHANGE_STATE_PRI_HIGH] =
->          QTAILQ_HEAD_INITIALIZER(
->              vm_change_state_head[VM_CHANGE_STATE_PRI_HIGH]),
-> +    [VM_CHANGE_STATE_PRI_SYNC] =
-> +        QTAILQ_HEAD_INITIALIZER(
-> +            vm_change_state_head[VM_CHANGE_STATE_PRI_SYNC]),
->      [VM_CHANGE_STATE_PRI_NORMAL] =
->          QTAILQ_HEAD_INITIALIZER(
->              vm_change_state_head[VM_CHANGE_STATE_PRI_NORMAL]),
-> 
+Peter Maydell (1):
+  net: Don't assert when net_socket_send() hits EWOULDBLOCK
+
+Philippe Mathieu-Daudé (1):
+  net: Handle QIO_CHANNEL_ERR_BLOCK in net_stream_data_send()
+
+ net/socket.c      | 4 +++-
+ net/stream_data.c | 7 ++++---
+ 2 files changed, 7 insertions(+), 4 deletions(-)
 
 -- 
-Peter Xu
+2.55.0
+
 
