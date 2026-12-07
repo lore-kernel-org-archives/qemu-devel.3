@@ -1,85 +1,82 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E717B606A31F
-	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 00:58:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6194C606A31F
+	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 00:58:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0D1+gE03
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a1ppTdkh
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xaN3F-0005p4-GS; Sun, 06 Dec 2026 19:58:03 -0500
+	id 1xaN3J-0005pw-J4; Sun, 06 Dec 2026 19:58:03 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <gustavogyn@gmail.com>)
- id 1xaN2y-0005mP-LD
+ id 1xaN2t-0005jw-V8
  for qemu-devel@nongnu.org; Sun, 06 Dec 2026 19:57:40 -0500
-Received: from mail-dy1-x1332.google.com ([2607:f8b0:4864:20::1332])
+Received: from mail-dy1-x1330.google.com ([2607:f8b0:4864:20::1330])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <gustavogyn@gmail.com>)
- id 1xaN2u-0004lo-FY
- for qemu-devel@nongnu.org; Sun, 06 Dec 2026 19:57:38 -0500
-Received: by mail-dy1-x1332.google.com with SMTP id
- 5a478bee46e88-386d1859e1cso2714381eec.0
- for <qemu-devel@nongnu.org>; Sun, 06 Dec 2026 16:57:36 -0800 (PST)
+ id 1xaN2s-0004lS-Gv
+ for qemu-devel@nongnu.org; Sun, 06 Dec 2026 19:57:35 -0500
+Received: by mail-dy1-x1330.google.com with SMTP id
+ 5a478bee46e88-3874cf7625cso3487247eec.0
+ for <qemu-devel@nongnu.org>; Sun, 06 Dec 2026 16:57:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796605055; x=1797209855; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=QZ0V31u5WmkXd/o5ckQjfLwBobhgmBnxQeTyvOaXxiA=;
- b=0D1+gE03lICWbrulsZBBYodfFn2mcVmkgY9McC9teZ8qqhtNifQX8y6GGSAmBxgWsX
- 9KBufApCPUgfZzWMDfnQZNYh/QQzpt/xRzMpmU5FCX+hWq8SQXwnWG6ViMzsZerVDMnf
- HWdvMPRkv3Emoj6iphgCw1AHd4rzmHVro3Bh0aqlnit+BNJ3AiK156vXXU/D4gM+5P2a
- 6lA6eJ75odknONTpRVcjT4gZy7tS8AKWL/hpeu1XslXr0ZN950Q8DOrEzYsLxg5gvQ+y
- pQRQ+MmBBW4nLTGpCOg83r0hJAtNfizPHmliWR2rUXA993Bc6zpdNInBup6Cr1bQ/PE7
- N15g==
+ d=gmail.com; s=20260707; t=1796605053; x=1797209853; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=tdPhHeBXj6xSDFEDqseyhABGFGF1z0BQBfWJsTE3rQc=;
+ b=a1ppTdkhmjmDWiqpLpCwudT75Q3WcNgYDU/Qo83zeExLx9Ir+NERr5WfOxg1zztCOv
+ esN3Z1FGdhkCsv3ZZQhRPPllIUlMoKT+pcAtWgCRpWuUEM5YPwMlnOTTDCber6oHZAeG
+ HXXwhZA5B1jhff+wCmq2hUhgt0eaTMG3F5vAZalogqyQKyyva9v0JbtVHA+oJja3tjaU
+ 3yylwV1ZtW435dZ2cG/qkOoUK0QNocJ0ikx/0nyXhkl8O4VjCVjig3cjojiewehJRTgs
+ zNehnVCG+fxtmwkKeOajwXeCMUK7m8OSwAASs4ibOVjgPv2+9Lssex66975ivLZjXPTG
+ BsCA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796605055; x=1797209855;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=QZ0V31u5WmkXd/o5ckQjfLwBobhgmBnxQeTyvOaXxiA=;
- b=l27fZZEzA0AuHAhDfDJs4VqunxcclUT1/tDqfC4ZOW3vvZRwtOC4t9Src6UGP1RiiY
- 0p9S6YhxxAy7JDb9pe7Y4jvFTkIkit1iqKPpUSHG9znpF7UhWQjDHsrpqJPfE8S74Vbr
- y+D/MBLg1Yi7yKpJtV61jHtIQABfWcv9B5CIQe4GVhiHtuq89/RyVrxjNojQZHL6MPXq
- CJrjA0hLyuFRfdx0SgpDY81zaj9agh/Xm5OMZu0y+ff72Km7/FqCO3SSWeQ4NP0dZaN5
- PAi99usXYNpFZr+9s8pYLx9U4OjsOiwJAJAiI7mALDZLZqxD5G1fLlyr4s+9DBI1TKhK
- uS8A==
-X-Gm-Message-State: AB4q+uHITNrew66lpOwLLUyfRuWBrH7ZmIW2pJVVtySx+IE7zUBHJjz+
- EAOiAtYbPQPIsYVrdhgLjQcccVsPW2mt8IC+B3DmadUNUfvkv8OSM7BAkCzWlw==
-X-Gm-Gg: AZFdTZdDGGQINeA6IbulMyFP3Tao/c0vYB8W3d2lK++R5wGfQoGLGGIMKd08jqAHnSS
- T9v4PSX1Rd7feBC5mVbT5izKEHOyCsgVxOnGKumfuGXZpjzgTiTJ6aCZ3exxJAAgSwzEpCS2V5o
- frZHggss5gR3/R4Xa/xEVnxNtmgNrD8B0ioCiccFbFo8h+eK3XgZpewtC5ZB/xkEnjIinLJ2Iir
- yhQTFSjPuFxskU/BS9y30RQrbCZI6tRGQ6bjQGeY+VmBjfJNQrKGgD8DvW7Vch7MHOaJqlDgV1p
- woBJE978RfZfq6tPEVwkClKbmk094xovV4GBvfPGoMC81lHjhNgDxw1YV5uUIMxLqdYIKv+T16x
- TgeKf36FzhxL22fTZwTLetRetkwj2oTw0vVba6w/jZ7dMcBEWmkg2598+YxHyW4olPf79g+RJfd
- rA3BRTotVZDjaK1yGdbzHp6gPUJnqvmeKI9vokh/VEeb3nQJzN0o7BBFJtaeSGxD8j62V8G84Px
- X6qoobaD88lKcOBFsC3j7+jkgsaIF8f9VQ3F3bQ23pUO4v9aZMTME94nUarnYlFMWGI7gq4QCmj
- PpuR6YOcRkI29A0WkyWjnfXFUHu5MNKkmvqNQyFejz+1R9Nw+eBgnf+sCns=
-X-Received: by 2002:a05:7300:8812:b0:385:5ea7:73f with SMTP id
- 5a478bee46e88-387520dc6demr9695838eec.7.1796605054705; 
- Sun, 06 Dec 2026 16:57:34 -0800 (PST)
+ d=1e100.net; s=20260707; t=1796605053; x=1797209853;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=tdPhHeBXj6xSDFEDqseyhABGFGF1z0BQBfWJsTE3rQc=;
+ b=muoLHNUYX0u5JFqwfAqsj6g7ljrEY/34ewzlLqj2fx4nSpjjUAZzqhXHXmhwL0K9Z4
+ WLHVyzyQpCFhTEdIypj0I0/3yhtb9PFwlpr3/12yeXo71ykUJebgAJmyYHGwNJ9AAxGv
+ 2JpISNb0WsGkc67jUqi+8cMZRlNSXodE7n336of4HtII5hpSDiYGB9QrjpYLt8Fvrnzv
+ SkYzRQGtDrvfdI9jkqrMGDrsBxdYFnH9NTdY9b+YNgbdQbXV3u5zLIcFKT6vLbybafaj
+ pQpQ6qoSTIVpC9vm+gwrdYtSWETW0Seo3k65CNpP5AS8B9wKGSxJzY6AAnHpkTdLJduh
+ 1JEQ==
+X-Gm-Message-State: AB4q+uHz5D6piN0wTV+UEKkfSsaY2084jZU9UgEeBERvfZQOkbPJOsp6
+ 8r9pWYqgUMPu2b7ojfHNqjZjgcoJ3Bx8wb/VP+ZTo/ev1X/LgFfEGEjiYV+5kg==
+X-Gm-Gg: AZFdTZfO7ezGdOpkte4gGERcvXYe8naQj60UyOLEn62W+swMtbcurFTdQuLzgCs6hH/
+ VBFtnCpQvXsC0vsnDr8JT6c8l/yWaScAySh+BUkGN7hHov0/x4E7dO/+MUsRfRJtcwDepwLFp4o
+ HScCma+jE6D4LSaBhXwENrOcoGAYIWstwWdp6vhbrIUq+X3/dX1N+65bick6d7mKuDWQNayxReN
+ eHiiDjD1mVrtXf4jknl4NXK+r8i56xPA3dsfct9f97AqSOQ97s3uZIli7Z5rUP3AzEMco2MPqsU
+ 0n4jJMN0X49AorcQQ3Uk+N3+5owF9isATGnh61UnU1DZnAEjVbsZV1/uDjt4zxwgd94wMsRPA3N
+ aBT4dC1epGkc6jN66fhDQqC3x0rTiqLRgoSlerS+nvzwZArQXTBCiW4mmSHxUjN7Yj6WJ3C6cu1
+ SUrIPo7OXcSIsM6tD2eEtlMLLsFaUd+x0v7Uapg481jNOLev9wx5ohVHK/32zZa8Jdk0aXt50bI
+ Xcc93/I8IKMtDX06yHLAM82QW3CHlf+PlGx9ynaiLtuKz/nhW4mhvxzfQxk1n3onVxKeUF+DGOM
+ UyI10xaZl0kPVon/Xno5L/NuqurXEEdsO6vnc/dd9e7Pzm59eVFxILWCA40=
+X-Received: by 2002:a05:7301:f23:b0:386:d310:4c1c with SMTP id
+ 5a478bee46e88-3875216e25dmr9624227eec.21.1796605052869; 
+ Sun, 06 Dec 2026 16:57:32 -0800 (PST)
 Received: from [127.0.1.1] ([200.9.19.104]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-3875224312fsm36410634eec.26.2026.12.06.16.57.33
+ 5a478bee46e88-3875224312fsm36410634eec.26.2026.12.06.16.57.31
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 06 Dec 2026 16:57:34 -0800 (PST)
+ Sun, 06 Dec 2026 16:57:32 -0800 (PST)
 From: "Gustavo A." <gustavogyn@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: Alex Williamson <alex@shazbot.org>,
  =?utf-8?q?C=C3=A9dric_Le_Goater?= <clg@redhat.com>
-Subject: [RFC PATCH v4 1/3] vfio/pci: Convert to Resettable interface
+Subject: [RFC PATCH v4 0/3] vfio/pci: Wait for NVIDIA GB202 FSP readiness
+ after reset
 Date: Sun, 06 Dec 2026 21:57:23 -0300
-Message-ID: <179660504317.2273589.32242299346586391@gmail.com>
-In-Reply-To: <179660504317.2273589.15106838060069064594@gmail.com>
-References: <179660504317.2273589.15106838060069064594@gmail.com>
+Message-ID: <179660504317.2273589.15106838060069064594@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1332;
- envelope-from=gustavogyn@gmail.com; helo=mail-dy1-x1332.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1330;
+ envelope-from=gustavogyn@gmail.com; helo=mail-dy1-x1330.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -98,63 +95,45 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: "Gustavo A." <gustavogyn@gmail.com>
+Fixes RTX 5090 / GB202 grey or blank screen on passthrough boot by waiting in
+vfio_pci_reset_exit() for the BAR firewall and FSP readiness. I've included
+patch 1 so this RFC applies standalone on master, and you are good to drop it
+and rebase patch 2+3 onto Oscar's Resettable series if preferred.
 
-Replaced the deprecated device_class_set_legacy_reset() on vfio-pci
-with ResettableClass's phases.hold.
+I've split the changes into 3 patches (Resettable conversion, raw config-space
+accessors and GB202 wait). While doing this, I've re-written and simplified it
+manually following LLM usage guideline. As requested, I've also made the
+following:
+- dropped -EINTR, is_rtx_5090, Radeon guard and PCI_COMMAND retry loop
+- switched to qemu_clock_get_ms(QEMU_CLOCK_REALTIME) and split preconditions
+  into early returns
+- added x-no-nvidia-fsp-wait instead of reusing x-no-geforce-quirks
 
-TYPE_VFIO_PCI_DEVICE and TYPE_PCI_DEVICE don't have parent reset
-handlers to chain to, and switching to ResettableClass lets a
-following patch add a phases.exit hook.
+Testing was done on an RTX 5090 passthrough to guest on Linux 7.3.7-2-cachyos.
+Both cold boot and warm reboot showed normal display output.
+Passed checkpatch.pl and builds cleanly per commit on master.
 
-Signed-off-by: Gustavo A. <gustavogyn@gmail.com>
----
- hw/vfio/pci.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Thanks,
+Gustavo
 
-diff --git a/hw/vfio/pci.c b/hw/vfio/pci.c
-index cb7cc01..a4c0b77 100644
---- a/hw/vfio/pci.c
-+++ b/hw/vfio/pci.c
-@@ -29,6 +29,7 @@
- #include "hw/pci/pci_bridge.h"
- #include "hw/core/qdev-properties.h"
- #include "hw/core/qdev-properties-system.h"
-+#include "hw/core/resettable.h"
- #include "hw/vfio/vfio-cpr.h"
- #include "migration/vmstate.h"
- #include "migration/cpr.h"
-@@ -3769,9 +3770,9 @@ static void vfio_exitfn(PCIDevice *pdev)
-     }
- }
- 
--static void vfio_pci_reset(DeviceState *dev)
-+static void vfio_pci_reset_hold(Object *obj, ResetType type)
- {
--    VFIOPCIDevice *vdev = VFIO_PCI_DEVICE(dev);
-+    VFIOPCIDevice *vdev = VFIO_PCI_DEVICE(obj);
- 
-     /* Do not reset the device during qemu_system_reset prior to cpr load */
-     if (cpr_is_incoming()) {
-@@ -3954,8 +3955,9 @@ static void vfio_pci_class_init(ObjectClass *klass, const void *data)
- {
-     DeviceClass *dc = DEVICE_CLASS(klass);
-     PCIDeviceClass *pdc = PCI_DEVICE_CLASS(klass);
-+    ResettableClass *rc = RESETTABLE_CLASS(klass);
- 
--    device_class_set_legacy_reset(dc, vfio_pci_reset);
-+    rc->phases.hold = vfio_pci_reset_hold;
-     device_class_set_props(dc, vfio_pci_properties);
-     object_class_property_add_str(klass, "fd", NULL, vfio_pci_set_fd);
-     dc->vmsd = &vfio_cpr_pci_vmstate;
+Gustavo A. (3):
+  vfio/pci: Convert to Resettable interface
+  vfio/pci: Export raw config-space accessors
+  vfio/pci: Wait for NVIDIA GB202 FSP readiness after reset
+
+ hw/vfio/pci-quirks.c | 118 +++++++++++++++++++++++++++++++++++++++++++
+ hw/vfio/pci.c        |  32 +++++++++---
+ hw/vfio/pci.h        |   6 +++
+ hw/vfio/trace-events |   1 +
+ 4 files changed, 150 insertions(+), 7 deletions(-)
+
 -- 
 2.56.1
 
