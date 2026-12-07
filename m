@@ -1,150 +1,120 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 650DA606A333
-	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 18:13:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BFBB606A31D
+	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 18:22:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DVVeHB0x;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RbW0VE1P
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QDDpuPkl
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xadCo-0003m8-C9; Mon, 07 Dec 2026 13:12:54 -0500
+	id 1xadKx-0006Zy-ET; Mon, 07 Dec 2026 13:21:19 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xadCh-0003l2-HD
- for qemu-devel@nongnu.org; Mon, 07 Dec 2026 13:12:47 -0500
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xadCd-0004g2-Qv
- for qemu-devel@nongnu.org; Mon, 07 Dec 2026 13:12:46 -0500
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B7GVAsa3864636
- for <qemu-devel@nongnu.org>; Mon, 7 Dec 2026 18:12:40 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- Ppcn8AqvWQtEd/9InpZ3ZyTwSlpRNQHxiOLQuT2uX+k=; b=DVVeHB0xAQ4KaCc3
- n8is1HwtSruRMvkOU1d4TGcgnOLsMjcH2UUe6vu84V/gw/0suOEJm3AdkLt8TorT
- ccqkcIqwBz2kfZxErV+O7U19hcGMw/IocfYUjleE8p7gh78giWD2ms3g1fkHUCh2
- v5w+UqsPdzs0jVXbko1H5k+0you9EByEcoqdyPvW94HbeUQlG3gepDVME4YObDRR
- /DkYDrTZLksvTw1DpihMYh4A3B9tbEK+mlrOv7QElXFgRJC4nofanRx3KuU4x/uA
- 5HeWlQ2eyPbFdzU10F0Tx7ys8KqrstnraPS4euUB3jRK99XQWce/ud3fj35A43FR
- 8XID3Q==
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com
- [209.85.214.200])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jduayhymk-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 18:12:39 +0000 (GMT)
-Received: by mail-pl1-f200.google.com with SMTP id
- d9443c01a7336-2edd25534afso34419895ad.2
- for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 10:12:39 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <stefanha@gmail.com>)
+ id 1xadKj-0006ZF-8c
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 13:21:07 -0500
+Received: from mail-ed1-x531.google.com ([2a00:1450:4864:20::531])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <stefanha@gmail.com>)
+ id 1xadKe-00046N-VZ
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 13:21:02 -0500
+Received: by mail-ed1-x531.google.com with SMTP id
+ 4fb4d7f45d1cf-6a642495d81so4997982a12.2
+ for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 10:20:59 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796667658; cv=none;
+ d=google.com; s=arc-20260327;
+ b=hmFzdq59rpDnXZ67OjvbBqiIJTD8qpUrNgEnOrDk5zhz25ht8semV7xsfC8cMkcck4
+ BtytfAsE3sbZsqi7CtGxn69oFFgjiVW898XzUJrqHXuVWnH+LqLGTXJ93Sv3eJFu51v5
+ PtLtHS0PkyZXx8WFCMZE8Tln9pROdH5yWK8odSvgJ5fBsAUuNackir5ILr/76lJa337h
+ vzpUMMvgLCRF3ZSFkjOk/yVqxeHXBYVwwlnM9O4IfgKvsQEdnHhHdHpPLtH8NeaTE+RP
+ E+A/1OxzkWjtNmGjhvdFcFp5AU2RY762N0EWvuuVT8BI2s24+YY3Z2qSz8UPC32jO6WM
+ +rug==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=1bm5H4YCCPtZxx+d7FdRA99kuBK5/fd8uvYWkMfIJeE=;
+ fh=ok1fE5bW7+00LuVxSBu3YRgv8wAi/PbrdC996XKBA7k=;
+ b=SvEiZoHT1bAb2otojyzZZgeS2aFMl4uTSYNhB4elxPuDqT4cXHUflQDRn0Ta7vviF9
+ D9Qjmu91cAbO5rWTqIkwsqLZ7ka46mghAaGiNB5GhzI5NKNEboyex9f/u751a9THWgW8
+ NPL5HeyIB4Qi+JPlPhMXEyQG9KFHyhvq71Ovsrh/g1bovw3NLestqTwlsb6g5bJNp10y
+ l0CSMHoIyvvhLkIMjb3GKLrikeiaHD7uZ0WFd5Zn5nduAchMDpzBrd6z+5AVN3o/vU8U
+ UxgpXnZZl82+T/37fmwRMB4ZI8nICSiMUZrvyKSR9XmQLXM6B3iEu3Eeu6UAZlGEbgL8
+ IIeA==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796667159; x=1797271959; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=Ppcn8AqvWQtEd/9InpZ3ZyTwSlpRNQHxiOLQuT2uX+k=;
- b=RbW0VE1PE//vdiDVhkA0Q0kSm7q1np+kCEHw1AdNvwtKDUECs70fzTX/Lmaap4cf4P
- IJyTbHt1aHQsRlPurWT9s8dezwEgNWfDdVHOS2ctjzrCac0cQ99RVBod9w7YJKBcNgK5
- CtScvTwj0tq2eG3Z6fXYBqDnoQPnAA4PGy3ggrVx2942bbbisEqahCgZmroUH1NynTaQ
- qwH9vt30znB4mSI5XP+NubQfW0EXf4L1MXETUbSxnBNk4RDh0YHSawkJUeRVY8Q0xFeo
- YfcMCm8Y9lNsWJryoAmiMXzYG+MS+qtOqC856547eMXbDlqQWvbKsjUi7Xz256XE8aD9
- 9Jzw==
+ d=gmail.com; s=20260707; t=1796667658; x=1797272458; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=1bm5H4YCCPtZxx+d7FdRA99kuBK5/fd8uvYWkMfIJeE=;
+ b=QDDpuPklri0IrFeDUjeKI8TCcBhsxGdk6FwPrTPd3pqwK7IL1qWhb14i8ZSlmbt0k2
+ +wl4viR0LkBvjqXBVmJTGli+pKDYkbyi/N3+trW6AvztTArm5swbB1u5rOO8PXhY+xW6
+ RWbl+JgzFXzJPhuNA5+hX5FCjQWeG43bIQ9b8Bkgt9i/Lyx9Xx4mzRbrJl4unbi8Mldm
+ 7vV1+NTEZVfab+yyjt1XQsA8ZvXuil7ImfCOGIhoRvu66sEziZ7th5n/q7kHvPmk692w
+ 4E+2xOGJ+1T06qvwsM/d1Qy37Bd+FcXdYAgGXBitdD0fRnSMMj2wucMBpInarCSSIpyW
+ zU9w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796667159; x=1797271959;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=Ppcn8AqvWQtEd/9InpZ3ZyTwSlpRNQHxiOLQuT2uX+k=;
- b=FSF+QAkLj/3j0DNzKi3NR+F8scU/vM0k6OMd0mUKsc1Zv0zazWjd/99Zeie+6z/bUq
- emcHUwBCkDNQ6xyXHw4eKY2/NzW0+baLSyBXdzXxRB7BDx8r5Az6I/ZzkW+zM7XPoNvv
- ad3i//oC3qXlGN92OLNKPs9Nz6WygZu6MD2msFKr4iZKXKIo8F888Y6v/QhgpCkzAoRZ
- zhU97mhU9dkzn23fSx2cj5vzf5/GQAJHKHWMoN27XSHSJXSG20f1x/Dro29Hr1BS5/KA
- dFyxzWEY17UUi/AkRYcqbkI4Bt6td0vf0EWDuc3QUK9+NB3YPq+eX9uM/sLY3oKpPuma
- /giQ==
+ d=1e100.net; s=20260707; t=1796667658; x=1797272458;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=1bm5H4YCCPtZxx+d7FdRA99kuBK5/fd8uvYWkMfIJeE=;
+ b=qm4R0I3a6G395RcW64ATG5dYpAknwk+pcNKYIHnA5lF5fb1RZOVRlEov1u38kL4siC
+ +r1+GqfZmuhXY1uwF0UmKma4LnIbIIU3FH7CY6jEFeoQ4Oaiw2YnySwXhTjkWnD5E3KP
+ 2w8qgHE2ZPO3EhkF0Ypb1L+v0OT8BGQ8UJhPRoLxN39R3u9uj6GThNQWAnSV9EblnEDT
+ PsPS5151aSMNItqviffKg/T/3OUw5m31NnnQULI4RoopXNeotm4UbuiLMCkXthGeM3sB
+ aCTohLiICOXb+BrGC9/b2NSgzppfys9t1zTwaH6BJ8/dcJe1tYHbEJ1fPr0wpj3IMt6k
+ YdSA==
 X-Forwarded-Encrypted: i=1;
- AL+hErF6lUwMiNi9EVJiRzxCIPmNYYTfsONe3yv/QimuQr6Dahc4ToCOlPShlal4pb+jQeCAkefqbWWcOWwy@nongnu.org
-X-Gm-Message-State: AB4q+uGwce2Aq72XnZEByCpaUvxj8naMC3O1Ck73ztdooIl6nPNHGSHe
- iGOzYEW0NXf7GlG4UbbN/ZrUWSX2/rZxXp2wtZ78ixyGEBqz2dzqzJDgERsHdv/4l2wabY+2dZA
- sOR/VWN+hbtS4bO9GRw9zGvziuocI0JRmYmmGkGFspXYDqbCA7/ZErzRMdQ==
-X-Gm-Gg: AZFdTZdXab0Lok3YpU6/ylbRY1leQrg8LxdR01z2wz70cAwu7BTHQIw/tn6iKcFEgta
- NKOkvf7HbggbLrev5iUTdLTl5Gvd62olKtB7W1D+krZJ8qnzwEUsqpETShyu2Qpm9iIdcT0kioO
- hnq0wYosA9ckbpBtLOCgYC9D14E+2tHjxhiuxmVXT13O7V1zTyyO9esLqTeF7aV19aytcNsBw07
- jDxj1w2lVrYimD0IgXau9y5rrLWk0JDDxt3WxsviJ/cecTF4/8yx/EwXU0aOk8UsDqSdbwhehSj
- VF5e7a/LJbTiKJZ8lfgJsVcHe4ghge3fDhQr255S19bty/4X4Mmi2ES5fKpQXw96jL9KcXxkqyo
- VoRK2u9H7FcuSxkzK6LWGbAGlysMid2vJsluCd9+FofewA8CezDteZI5QLe+yTef1zaoUd1N2lO
- gCZKlq3DaR
-X-Received: by 2002:a17:902:f54e:b0:2df:90d4:7847 with SMTP id
- d9443c01a7336-2f1ba195feemr105057865ad.35.1796667158937; 
- Mon, 07 Dec 2026 10:12:38 -0800 (PST)
-X-Received: by 2002:a17:902:f54e:b0:2df:90d4:7847 with SMTP id
- d9443c01a7336-2f1ba195feemr105057625ad.35.1796667158482; 
- Mon, 07 Dec 2026 10:12:38 -0800 (PST)
-Received: from [192.168.68.101] ([152.250.131.216])
- by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f1b791c186sm53882665ad.31.2026.12.07.10.12.35
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 07 Dec 2026 10:12:38 -0800 (PST)
-Message-ID: <60b4e917-a466-4cb7-8b27-bc4011aada93@oss.qualcomm.com>
-Date: Mon, 7 Dec 2026 15:12:33 -0300
+ AL+hErF+spRFtpxpdd3ThJc7V7dwfm94H2gbNIijRFu1Gbp8bWxAQbfgAAEv23vhKeQFDJM6qfIphcfx9EqZ@nongnu.org
+X-Gm-Message-State: AB4q+uG5XcKC5LAHXI+GwyVuXLSLRbqgNYfDTEup0ktFcsezjblczyQI
+ URhME8M6V9zczSItxqfwaCbNoHqAM+jZ7/+8hSIU+DsxbZrBeAjp6Tztv91XHUV4y3tWLjgQGPr
+ /IJZQO/p72VzmK33YgTt0BQXrXzWeqco=
+X-Gm-Gg: AZFdTZfdIPTZa3uBLndjnfIrNu54RIFaQicj77kJq7bWVNnUqXtB/TYgWdsWD3J1vj1
+ 59aDPxWqUve1ohF6mRwPQev/gv/5JLqPx1ihbggNF2qdFt2kAdGK8GnXwOcH8vHE8M3RuSYZKCF
+ k3JDPuBwun4JHlkbtKms3AnwOt8VsVgElbxm4G0oSk3xuNaajmTiQZ1kiH0hHlkYLcmf0+wL7h/
+ 2BEoDTpDzkbzMgq13ET60pNWCArZbNJVGe2+CgwkeV/tkKjUpYA0lQsqE9Nk+8s31A1xerd2fq9
+ n6iwW5zTrUu+wwXxvspi4NrznYhsn3/LCWFEOA8taVtScy8JSInHuvS5/Ka8VAH93sAYr/w7gBl
+ A9eq5535lwB15E+4AjVDz71Fam6NSozDquunoQbrqw1NgbfiT8Ni/C45nHTXa/WzSRBaIHKF+tc
+ EZd5dJfVKd6Kg+AXk=
+X-Received: by 2002:aa7:d7ca:0:b0:6bc:ab23:6fb7 with SMTP id
+ 4fb4d7f45d1cf-6bd38e51328mr1458895a12.0.1796667657779; Mon, 07 Dec 2026
+ 10:20:57 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] tests/tcg/riscv64: use rva23u64 cpu for some tests
-To: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, qemu-devel@nongnu.org
-Cc: Alistair Francis <alistair.francis@wdc.com>,
- Palmer Dabbelt <palmer@dabbelt.com>,
- Chao Liu <chao.liu@processmission.com>, qemu-riscv@nongnu.org,
- LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
- Richard Henderson <richard.henderson@linaro.org>,
- Weiwei Li <liwei1518@gmail.com>
-References: <20261207163459.2142275-1-pierrick.bouvier@oss.qualcomm.com>
-From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <20261207163459.2142275-1-pierrick.bouvier@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA2MiBTYWx0ZWRfXxkNf8OHs/gTi
- KmUzvAND8kAb2Yqg51+rXx3LKRLKDcINvoiPMRu5XwkNwuuonVR0vZRXtUxYTLlu7p7ZUR1C6UN
- 0J3cYhlgykfctrtvLQtrotMeFOV30WjWYBl5esJ9gv4A2sUo+UGU1rZsF1K38oAckb8KestkujZ
- j866EXs6knVaBDgbStNGZqxGlkgiCP6I3vyFc9OMAfi7nBoIl/jj3pkwH5fA87PsD4uOTyiWv8A
- w6cDEB3rmxKI1dfviK+V3VUhyVWY7P9Gp2ChJIqFbzsGkkG35wMfwXKVpOhzoQx3l8js4XyWtCx
- 6iBZcq0fNV9599/OsHVJh4Bs9Xsqu15Kgp7j4impY2mOBCDsGXQRmzJlsKsBXBfpKZJwoXZw7ZV
- 2sGEhwxdpp+neHZq+aA9GYolIWzmZB2G7p1oKmSVKlblxg+YjLfuW67Cf/eLc86qxBksYE9FoYt
- G8/9y8px0+YMh1RZ/Dg==
-X-Proofpoint-GUID: l_0qaik1cU-9gs1XAImNa5xuxJfkHvLy
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA2MiBTYWx0ZWRfX3dpwego0PtHH
- v9W3nrJ+13Io/lMjL4eN0tL5YFCyxnaegORo8uMjjwhD98Ud70zT8xOHobBoZzAqT3mTNA+41w2
- 8n9Ii9Owdxhz5cT5AZWQorEJVTfrKWo=
-X-Proofpoint-ORIG-GUID: l_0qaik1cU-9gs1XAImNa5xuxJfkHvLy
-X-Authority-Analysis: v=2.4 cv=HtbjiETS c=1 sm=1 tr=0 ts=6b16f717 cx=c_pps
- a=IZJwPbhc+fLeJZngyXXI0A==:117 a=wX2dV7Am6Ph+F2OxIKrMVQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=p0WdMEafAAAA:8 a=EUspDBNiAAAA:8 a=WrrqZC9mzpdGQol1hsYA:9 a=QEXdDO2ut3YA:10
- a=uG9DUKGECoFWVXl0Dc02:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_03,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 bulkscore=0 lowpriorityscore=0 adultscore=0 clxscore=1015
- phishscore=0 malwarescore=0 suspectscore=0 priorityscore=1501 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070062
-Received-SPF: pass client-ip=205.220.180.131;
- envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+References: <20261204131946.2175006-1-peter.maydell@linaro.org>
+ <aee58a6e-1dbc-4265-9697-8248f062a598@redhat.com>
+ <20261207161124.GA26765@shajnocz.csb>
+ <CAFEAcA91A9mSUaty0KHoKySNE2guhw=71u_od_ADtpJYKC75Kg@mail.gmail.com>
+In-Reply-To: <CAFEAcA91A9mSUaty0KHoKySNE2guhw=71u_od_ADtpJYKC75Kg@mail.gmail.com>
+From: Stefan Hajnoczi <stefanha@gmail.com>
+Date: Mon, 7 Dec 2026 13:20:46 -0500
+X-Gm-Features: Aa3M54qhvk2toU52ZLM_wSPCudQ-7BgzkEUJSNDBgTo6i-wjI4dcD8wF3Pfq5jI
+Message-ID: <CAJSP0QWk63Rnmsxbi_f-xskxyB_1tXvEOjgUS-O+28jFTtmcrA@mail.gmail.com>
+Subject: Re: [PATCH 0/6] util/qemu-timer: Support reentrancy guard and use in
+ pcnet, hcd-xhci
+To: Peter Maydell <peter.maydell@linaro.org>
+Cc: Stefan Hajnoczi <stefanha@redhat.com>, Thomas Huth <thuth@redhat.com>,
+ qemu-devel@nongnu.org, 
+ Jason Wang <jasowangio@gmail.com>, Fam Zheng <fam@euphon.net>, 
+ Manos Pitsidianakis <manos.pitsidianakis@linaro.org>, 
+ =?UTF-8?B?TWFyYy1BbmRyw6kgTHVyZWF1?= <marcandre.lureau@redhat.com>, 
+ Samuel Thibault <samuel.thibault@ens-lyon.org>,
+ Paolo Bonzini <pbonzini@redhat.com>, qemu-rust@nongnu.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2a00:1450:4864:20::531;
+ envelope-from=stefanha@gmail.com; helo=mail-ed1-x531.google.com
+X-Spam_score_int: -10
+X-Spam_score: -1.1
+X-Spam_bar: -
+X-Spam_report: (-1.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FORGED_GMAIL_RCVD=1,
+ FREEMAIL_FROM=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -156,51 +126,89 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Mon, Dec 7, 2026 at 11:25=E2=80=AFAM Peter Maydell <peter.maydell@linaro=
+.org> wrote:
+>
+> On Mon, 7 Dec 2026 at 16:11, Stefan Hajnoczi <stefanha@redhat.com> wrote:
+> >
+> > On Fri, Dec 04, 2026 at 04:32:56PM +0100, Thomas Huth wrote:
+> > > Am 04.12.26 um 14:19 schrieb Peter Maydell:
+> > > > Side question that I thought of while doing this: should the code t=
+hat
+> > > > enables a reentrancy guard take a QOM reference on the device while=
+ it
+> > > > holds the guard? This timer code, like the AIO code, imposes an
+> > > > implicit requirement that the AIO BH or timer callback doesn't
+> > > > actually free the device (since it holds a pointer to the
+> > > > MemReentrancyGuard across the callback call).  That seems reasonabl=
+e,
+> > > > but maybe holding a ref would be more bulletproof?
+> > > I'd say, let's start small, just with what is done in this patch seri=
+es. If
+> > > we later get bug reports that we can fix with additional QOM referenc=
+es, we
+> > > still can add it easily on top since we now have everything properly =
+wrapper
+> > > in the timer API.
+> >
+> > Merging this patch potentially introduces a new use-after-free when the
+> > MemReentrancyGuard is written after the callback has already deleted th=
+e
+> > DeviceState. It is not safe to merge this until that issue is solved.
+>
+> Doing that would be a breach of the API by the callback. I thought
+> I had documented this in the API doc comments, but it looks like I
+> only put it in the commit message:
+>
+>     Note that it is OK to write to reentrancy_guard->engaged_in_io even
+>     after the callback has returned and potentially might have e.g.
+>     deleted a timer, because we are going to require that the guard
+>     structure itself remains valid.  The expected guard is the one in the
+>     DeviceState struct, and devices shouldn't be deleting themselves in
+>     timer callbacks, so this should be OK.  (It's also an implicit
+>     requirement for other uses of the reentrancy guard mechanism.)
+>
+> > One scenario is that a malicious guest arranges for the timer callback
+> > to DMA to shpc_write() or PCIe ECAM rp_write_config(). Those functions
+> > can call object_unparent() with our DeviceState. When the
+> > MemReentrancyGuard is assigned after the callback, that's a
+> > use-after-free. I don't have a proof-of-concept but I think this patch
+> > series should be designed in a way to rule out this class of bugs.
+>
+> This entire class of bugs (where a device is persuaded to
+> write to the PCI config for itself so that it ejects or resets
+> itself) is one that:
+>  (a) we don't handle correctly right now, in multiple ways
+>  (b) we should fix by having the PCI config writes check the
+>      reentrancy-guard and reject the attempted write, rather
+>      than trying to individually fix the dozens of problems which
+>      you run into if you manage to hot-eject a device from itself
+>  (c) we wouldn't have at all if we modelled PCIe correctly, because
+>      in real hardware memory transactions from PCI devices can't
+>      hit the controller/root port registers AIUI
+>
+> You can find a patch of mine that has a go at this in
+> https://gitlab.com/qemu-project/qemu/-/work_items/4895
 
+I wasn't aware of that bug report. Addressing the issue there makes sense.
 
-On 12/7/2026 1:34 PM, Pierrick Bouvier wrote:
-> Recent riscv64 toolchains, like gcc 15.2 from Ubuntu 26.04 or Debian
-> testing, ship a libc targeting RVA23. Tests statically linked against
-> it are killed by SIGILL when they run on a plain rv64 cpu, which lacks
-> some of the RVA23 extensions.
-> 
-> Use the rva23u64 cpu instead.
-> 
-> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4473
-> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4474
-> Signed-off-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-> ---
+> > (By the way, aio_bh_call() needs to be protected too.)
+>
+> That's the "implicit requirement for other uses of the reentrancy
+> guard mechanism" I had in mind. I think AIO BHs also should not
+> be deleting the devices that own them (or their reentrancy guards).
 
-Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+They normally don't delete the device, but if we can implement a check
+that refuses then that would be a nice layer of defense against
+indirect approaches like DMAing to hot unplug registers.
 
->   tests/tcg/riscv64/meson.build | 4 ++--
->   1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/tests/tcg/riscv64/meson.build b/tests/tcg/riscv64/meson.build
-> index 0766f4e3ff0..68157aceec5 100644
-> --- a/tests/tcg/riscv64/meson.build
-> +++ b/tests/tcg/riscv64/meson.build
-> @@ -7,11 +7,11 @@ tests += tcg_tests['multiarch-linux-user']['tests']
->   
->   tests += {
->     'noexec.c': {},
-> -  'test-aes.c': {'qemu_args': ['-cpu', 'rv64,zk=on']},
-> +  'test-aes.c': {'qemu_args': ['-cpu', 'rva23u64,zk=on']},
->     'test-div.c': {},
->     'test-fcvtmod.c': {
->       'cflags': ['-march=rv64imafdc'],
-> -    'qemu_args': ['-cpu', 'rv64,d=true,zfa=true'],
-> +    'qemu_args': ['-cpu', 'rva23u64'],
->     },
->     'test-noc.S': {
->       'cflags': ['-nostdlib'],
-
+Stefan
 
