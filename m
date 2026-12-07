@@ -1,62 +1,103 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64E60606A321
-	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 15:50:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72BBC606E490
+	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 16:11:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ovhcloud.com header.i=@ovhcloud.com header.a=rsa-sha256 header.s=mailout header.b=Ilgrdrib
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=oCzcj6sM
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xaay8-0003hT-0l; Mon, 07 Dec 2026 10:49:40 -0500
+	id 1xabJB-0000Ta-Qd; Mon, 07 Dec 2026 11:11:22 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <guillaume.vincke@ovhcloud.com>)
- id 1xaaxO-00029u-JK; Mon, 07 Dec 2026 10:48:57 -0500
-Received: from 2.mo15.mail-out.ovh.net ([5.135.90.179])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <guillaume.vincke@ovhcloud.com>)
- id 1xaaxM-00049k-51; Mon, 07 Dec 2026 10:48:50 -0500
-Received: from DAGFR11EX3.OVH.local (unknown [10.110.58.168])
- by mo15.mail-out.ovh.net (Postfix) with ESMTPS id 4jjmjH3dDXz3xl9;
- Mon,  7 Dec 2026 15:48:35 +0000 (UTC)
-Received: from ovhcloud.com (109.190.254.61) by DAGFR11EX3.OVH.local
- (172.16.2.113) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
- 2026 16:48:34 +0100
-From: Guillaume Vincke <guillaume.vincke@ovhcloud.com>
-To: <qemu-devel@nongnu.org>
-CC: <qemu-block@nongnu.org>, Eric Blake <eblake@redhat.com>, Vladimir
- Sementsov-Ogievskiy <vsementsov@yandex-team.ru>, Kevin Wolf
- <kwolf@redhat.com>, Hanna Reitz <hreitz@redhat.com>,
- =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>, Guillaume
- Vincke <guillaume.vincke@ovhcloud.com>
-Subject: [PATCH v5 2/3] nbd/client-connection: Fix client returning a closed
- channel
-Date: Mon, 7 Dec 2026 16:47:48 +0100
-Message-ID: <20261207154749.2403703-3-guillaume.vincke@ovhcloud.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261207154749.2403703-1-guillaume.vincke@ovhcloud.com>
-References: <20261207154749.2403703-1-guillaume.vincke@ovhcloud.com>
+ (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
+ id 1xabJA-0000Sx-7B
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 11:11:20 -0500
+Received: from mail-yw1-x112c.google.com ([2607:f8b0:4864:20::112c])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
+ id 1xabJ7-0005Np-96
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 11:11:19 -0500
+Received: by mail-yw1-x112c.google.com with SMTP id
+ 00721157ae682-8b4ea3c5afaso23551017b3.1
+ for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 08:11:16 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796659876; cv=none;
+ d=google.com; s=arc-20260327;
+ b=Qdll+kCeu6qFelmvHJPfZmtslkW+AVrf1quigWCaewOrDVKJ7EaMm+PGPRXsBLudph
+ d97wcS68LlnfNNxNz2bGjWOvEt9x/GPgTzRCrWN6IMCtMiPyiRFNBYqdVljlJTu79gd5
+ xYQAkmWN6d2csHRSyRw9sKedaiy+lXOsMfO9qEfsj+jCZqhVDideKCmQ+AI/D7LfHeTy
+ x4wL9ZP2MifyTWo2tgvYOwokb8kOWEuCazzFtwJOWPUsAnmXr6rHKO2Fo781vfrXcPm5
+ Xsw6ByCKKZrqxy0+Y6e7N72kJmMIAFcPnzxQEV4fX2V12Z1XopKJ6qnDSjG1UfzU7TCC
+ +Nag==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=S3XJlm9fuxQ4pJv12u9dVYzAjIiJvf/LR4FZLMq1SGw=;
+ fh=OiRziWIJHeKy65XAWnCY/nFFZjC3jC51mT/U7prh0tI=;
+ b=eTO07rA2pBSb5dIvTLcMan8Z9AxnqitkKBzrJ4GvGV0/0rdOdi8t2FjoEEnrZHfaG4
+ zIe30ihudPMxO/Nr6TWe9xHxXc30+hDJTHJ+YCoZmXQmR4sNXefMQpRhyYxoGwqyKIco
+ 47JmcUXp44nRG2MN1Y59YUHfNxkEjL+D/N+NpF56H4WMMumf1RAm69F3t3qHxQli9/1F
+ EBCJoK0eKg/kZy8LN6IEcPtWYUWOL9Hj3ctxSatA8ohev/woxRHJTTtFWDLhPnnMOpQx
+ Of3KWe3+yLpEYjTIHifjP8cBLNiTXiuJTwG3XRuSnHvsH4+ArAFtrYrluK7E9IpWRMCq
+ h4vQ==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1796659876; x=1797264676; darn=nongnu.org;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=S3XJlm9fuxQ4pJv12u9dVYzAjIiJvf/LR4FZLMq1SGw=;
+ b=oCzcj6sMfpD6oLLWpQOaY1Bce7KZa1x9qeVxQWTi8As6N5tiDaBeyo/ue+afYl7Hok
+ 4VFsHuJWL0n7Qi0fUp1+Xo7LBogfdSVRBWGdYDP0YxARTDF3SDsec+lDbDGQ+vCWsSnw
+ q3mxwFgumzfREEmw+HxaQJD9bil+H2ck+L5YUpfXNemKuTosw5UzoEVJmz5ojw5pCI6C
+ tO79bTSHytlgdIpOiNdAH6WmvrickQIAZ8jh/Wb29lt9DBQZ/tswaQbO/sT7y+OZEDMi
+ 8z9WKKatBTs+UGdEeQHb1iRlxbORWRB+Ta5g0WvgYNqex97yLQonQZo7CeMwR2YhcCxt
+ 5GUQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796659876; x=1797264676;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=S3XJlm9fuxQ4pJv12u9dVYzAjIiJvf/LR4FZLMq1SGw=;
+ b=eVYtyY+M2xtKim8SsyZdxrSf9Az53tSZWB4umUrvPphQuXSnRG/+8gb8DDFeXRUhdf
+ PkQGFEjY80FriLX2YMcFOdO1A3VC5IDYoF2Ob3hSkLK3F3HZBZI4vkMk77h7P7OxjISM
+ y7WRmLVYUyhrMYXYCImSA0J/hJjm20Hd1Ik8N43nR7IEjx4R9h7x67Nta28LUgvHQKQX
+ PAVMkNcWaW8hJpf0oU19NhOLw4GCfot+xxhnNk3D1LHHaHqbPCLxduLmXCZsJTyui5Zj
+ 0GTpdPU0qm7geiWtNMbhemfh12D35lz7oNCHNsQs55CSxtTdCF9pMvHcvZEXdAZBY0/a
+ 7K9w==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEoBE5dv3dySrIm9D6PYe3nqJ6GSPvWoG2voct3NAQ2YxaEJ/uPYRX8SVthyBS/rYBDUYQe22+wrYwQ@nongnu.org
+X-Gm-Message-State: AB4q+uHkYdYpbnePZm+C+7JV9Ryx+qdI/EPA+Rz+oIj3H/sUsc3dAJ0g
+ ktjF9jfdhbfZa87Ou5dfqAlw3jynFMtrP0qnVoN82QeShMUnj0MB1tt2ukPVvY47GbmvMtixuf8
+ UXO48Z13/dUg32W3amR8xmKmNTZatYNx4Ymz4W/EhAQ==
+X-Gm-Gg: AZFdTZf/dLByrkhEZht+Mqt96x2xkefdFx2ZDKPnq0y6S/8EI2lf/dBQDhcpQmZ6LKl
+ 3YIJM8celJPPnGLrvLPze1+eSNT/hO9uWG6EhAIs1cBnaywUHtcr/mx3DkmH1KfL+aOCg4bqdWh
+ sbT8alX68V+wlo+PPaBczaM1KrrJRWpfZaY5H525yuAXEHU7CQUrkQNlm9OvDNVGG7X2dLrbZh/
+ cGIDn4OfQ1sge944ErRtS5IQ7Ibuhqe4nt0c3J8rd8igJNH9DcMa4PxckdsVWspLm1xvPQ7ncjW
+ bcRO1vgQK2s/EY9oPFvOsPLTgbtyX/yg+3s59pzPuW3cajkAodyLI1I3r5Nd5Sa7rQ63J4Y/PbT
+ MSaaJ7UUg0FMcFn/kXOW2HVMD5rt9vXnKX//08Vk4UB/iaWoHxuhdCbjuslhj7/zpv9QKY6hyyi
+ ko8Hf8b5uBTh1A1JaCIV/v
+X-Received: by 2002:a05:690c:9b0b:b0:8b5:341:a109 with SMTP id
+ 00721157ae682-8b660d5dc2fmr42552307b3.52.1796659875737; Mon, 07 Dec 2026
+ 08:11:15 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: CAS4.OVH.local (172.16.1.4) To DAGFR11EX3.OVH.local
- (172.16.2.113)
-X-OVH-CORPLIMIT-SKIP: true
-x-ovh-tracer-id: 15371629955216916924
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTFW4IVb3g0z4FcClPmxb4TJIYh/VQLv/hsmwN33uxR/onZxp1VdSVfsk8I2to1puZMAxLfhkdX3trO+CYJVwQylXM4o3HOakQII3F6nt7i+7MozThwR5SKw7Yngg3Ot+7reDtOh7xlUiUkhsNcjl03qXFhaFAO7BOhkfrLfMD8BLDQr6+PTxqwnBn5YQdgR+fdfo2DEh9kJwq7gxZNidUfC3fW1y41+t2Go0w8NcTFE+t/tPvMU3+NlvRPzlGivb8GBu+VhfEmJYPRmcW2y61Oqea9pdhNtz4ftGJQTFjV36bi1NzJY6aqYuMprxPzHQREPjgTh0Sr//KtTvjhbZGjDFtIwxyzd7nF5PQIqnUEpRwr8RBp5dK+7mxz6idx+7DMHaMXgW/+h5MyT0fXc8m5vVuPxYOiT2KQBFGxYKYK1DNqxWMNTsxMEKfkX9+swyPBHMusgkKruWNQaLUgMbacjlOMIT0ImP666fQc1gtluWRutj02sCbwWQ97ZFDDavnn5WleNJh6aP0yvKyp9gL0PirccOh2pBVXRcIxrgy6AElwEt1Ziz62k8z+/eGFg9pJJecI3EQntgKOLQLOCDYKAmf//bVvclrICpli7z7fbfUzLzSjEW6BPaY+DCI4WVsBDjLvf+35pgKWaYSfyEv2rp+Y3u7JOjwqdqIFCGqYCKg
-DKIM-Signature: a=rsa-sha256; bh=orU4J/mx4m/MEfnTchGJvki2thT6Jde5qmgAEY13Un4=; 
- c=relaxed/relaxed; d=ovhcloud.com; h=From; s=mailout;
- t=1796658515; v=1; 
- b=IlgrdribjQDLv+8cW30zekTXP6gnpUuO22JPkx7aWuTOKkXR2zFO2GAiR3OSus0p/bSTPEEJ
- 0McVllWIa+GGg8SC2kFuiW494SaRNgmJjQ2PZOlU4hjKqxXgKnunOeIv6UyTjrIwJ91EJsejzt2
- 7hbDayIC8ftjXNIEma8RLPzo=
-Received-SPF: pass client-ip=5.135.90.179;
- envelope-from=guillaume.vincke@ovhcloud.com; helo=2.mo15.mail-out.ovh.net
+References: <20261115074607.456045-1-tangtao1634@phytium.com.cn>
+In-Reply-To: <20261115074607.456045-1-tangtao1634@phytium.com.cn>
+From: Peter Maydell <peter.maydell@linaro.org>
+Date: Mon, 7 Dec 2026 16:11:04 +0000
+X-Gm-Features: Aa3M54r4bPDVBbxFNcFp7G4KX_yDP7COG0Y0bEs4BYxlc0i_629q2-KMp79vBUg
+Message-ID: <CAFEAcA_v-1iv5kydPToPf=T_LSGfWSa+Bpfb3qPPNiUQFeTL=w@mail.gmail.com>
+Subject: Re: [PATCH v6 0/5] tests/qtest: Add memory-access attributes
+ (secure/space)
+To: Tao Tang <tangtao1634@phytium.com.cn>
+Cc: Fabiano Rosas <farosas@suse.de>, Laurent Vivier <lvivier@redhat.com>, 
+ Paolo Bonzini <pbonzini@redhat.com>, qemu-devel@nongnu.org, qemu-arm@nongnu.org,
+ Chen Baozi <chenbaozi@phytium.com.cn>, Chao Liu <chao.liu@processmission.com>
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=2607:f8b0:4864:20::112c;
+ envelope-from=peter.maydell@linaro.org; helo=mail-yw1-x112c.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -74,186 +115,37 @@ List-Post: <mailto:qemu-devel@nongnu.org>
 List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
-Reply-To: guillaume.vincke@ovhcloud.com
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When a server closes the connection after a successful handshake but
-before running any operations, the channel returned by
-nbd_co_establish_connection() is the closed one and the connect thread
-is not started.
+On Sun, 15 Nov 2026 at 07:46, Tao Tang <tangtao1634@phytium.com.cn> wrote:
+>
+> This is v6 of the qtest memory-access attributes series. Many thanks to whom
+> reviewed previous versions and provided feedback.
+>
+>
+> Changes since v5
+> ----------------
+>
+> - Move the raw command response helper before the attrs helpers patch.
+> - Move the generic response assertions and typed failure helpers from the test
+>   patch into the libqtest attrs helpers patch.
+> - Check for TCG availability before running either attrs test program,
+>   and return early when TCG is unavailable.
+>
+> This series is also available in a branch below:
+> https://gitlab.com/TaoTang/qemu/-/tree/series/qtest-secure-v6
+>
+> The CI passed with warnings from two jobs, which also occured in upstream CI.
+> https://gitlab.com/TaoTang/qemu/-/pipelines/3065518609
+>
 
-When configured with reconnect-delay=0 (the default), this situation
-generates at least two IO errors. The first one happens when trying to
-issue an operation to the closed socket. The connect thread will be
-started on the next request, which may happen long after, and will
-create the second error as nbd_co_establish_connection() returns a NULL
-channel.
+Applied patches 1-4 to target-arm.next for 12.0; thanks.
 
-Use qio_channel_add_watch() to watch the parked channel and drop it
-when its peer closes it.
-
-G_IO_HUP is raised when the server disconnects using UNIX sockets but
-on TCP it is only raised once both directions are shut down so a peer
-FIN does not raise it. To cope with that limitation, G_IO_IN is also
-watched. A parked channel is not expected to receive anything, so any
-read that does not result in a "would block" means that the channel can
-be dropped.
-
-With TLS, G_IO_IN also fires for non-data records. Reading through the
-TLS channel consumes them, and the channel is only kept when the read
-would block.
-
-Signed-off-by: Guillaume Vincke <guillaume.vincke@ovhcloud.com>
----
- nbd/client-connection.c | 90 ++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 88 insertions(+), 2 deletions(-)
-
-diff --git a/nbd/client-connection.c b/nbd/client-connection.c
-index af92f607b8..25d89b4659 100644
---- a/nbd/client-connection.c
-+++ b/nbd/client-connection.c
-@@ -65,6 +65,7 @@ struct NBDClientConnection {
-     /* All further fields are accessed only under mutex */
-     bool running; /* thread is running now */
-     bool detached; /* thread is detached and should cleanup the state */
-+    guint channel_tag; /* parked channel watched tag, 0 if not watched */
- 
-     /*
-      * wait_co: if non-NULL, which coroutine to wake in
-@@ -128,11 +129,42 @@ NBDClientConnection *nbd_client_connection_new(const SocketAddress *saddr,
-     return conn;
- }
- 
-+/* Called with conn->mutex held. */
-+static void nbd_client_connection_unwatch_close(NBDClientConnection *conn)
-+{
-+    if (conn->channel_tag == 0) {
-+        return;
-+    }
-+
-+    g_source_remove(conn->channel_tag);
-+    conn->channel_tag = 0;
-+}
-+
-+/*
-+ * Called with conn->mutex held, or by the connect thread while it owns the
-+ * channels.
-+ */
-+static void nbd_client_connection_drop_channel(NBDClientConnection *conn)
-+{
-+    QIOChannel *ioc;
-+
-+    assert(conn->sioc);
-+    ioc = conn->ioc ?: QIO_CHANNEL(conn->sioc);
-+
-+    nbd_client_connection_unwatch_close(conn);
-+
-+    qio_channel_close(ioc, NULL);
-+    object_unref(OBJECT(conn->ioc));
-+    object_unref(OBJECT(conn->sioc));
-+
-+    conn->ioc = NULL;
-+    conn->sioc = NULL;
-+}
-+
- static void nbd_client_connection_do_free(NBDClientConnection *conn)
- {
-     if (conn->sioc) {
--        qio_channel_close(QIO_CHANNEL(conn->sioc), NULL);
--        object_unref(OBJECT(conn->sioc));
-+        nbd_client_connection_drop_channel(conn);
-     }
-     error_free(conn->err);
-     qapi_free_SocketAddress(conn->saddr);
-@@ -143,6 +175,50 @@ static void nbd_client_connection_do_free(NBDClientConnection *conn)
-     g_free(conn);
- }
- 
-+static gboolean nbd_client_connection_watch_close_cb(QIOChannel *ioc,
-+                                                     GIOCondition cond,
-+                                                     gpointer opaque)
-+{
-+    NBDClientConnection *conn = opaque;
-+    char c;
-+    ssize_t len;
-+    QIOChannel *conn_ioc;
-+
-+    WITH_QEMU_LOCK_GUARD(&conn->mutex) {
-+        if (g_source_is_destroyed(g_main_current_source())) {
-+            return G_SOURCE_REMOVE;   /* stale: don't touch conn */
-+        }
-+        assert(!conn->running && conn->sioc);
-+
-+        if (cond & G_IO_IN) {
-+            conn_ioc = conn->ioc ?: QIO_CHANNEL(conn->sioc);
-+            len = qio_channel_read(conn_ioc, &c, 1, NULL);
-+            if (len == QIO_CHANNEL_ERR_BLOCK) {
-+                return G_SOURCE_CONTINUE;
-+            }
-+        }
-+
-+        nbd_client_connection_drop_channel(conn);
-+    }
-+    return G_SOURCE_REMOVE;
-+}
-+
-+/* Called with conn->mutex held. */
-+static void nbd_client_connection_watch_close(NBDClientConnection *conn)
-+{
-+    QIOChannel *ioc;
-+
-+    if (!conn->sioc || !conn->do_negotiation) {
-+        return;
-+    }
-+
-+    ioc = conn->ioc ?: QIO_CHANNEL(conn->sioc);
-+    assert(!conn->channel_tag);
-+    conn->channel_tag = qio_channel_add_watch(
-+        ioc, G_IO_HUP | G_IO_IN,
-+        nbd_client_connection_watch_close_cb, conn, NULL);
-+}
-+
- /*
-  * Connect to @addr and do NBD negotiation if @info is not null. If @tlscreds
-  * are given @outioc is returned. @outioc is provided only on success.  The call
-@@ -217,6 +293,13 @@ static void *connect_thread_func(void *opaque)
-                           conn->tlscreds, conn->tlshostname,
-                           &conn->ioc, &local_err);
- 
-+        if (ret == 0 &&
-+            !qio_channel_set_blocking(
-+                conn->ioc ?: QIO_CHANNEL(conn->sioc), false, &local_err)) {
-+            nbd_client_connection_drop_channel(conn);
-+            ret = -1;
-+        }
-+
-         /*
-          * conn->updated_info will finally be returned to the user. Clear the
-          * pointers to our internally allocated strings, which are IN parameters
-@@ -248,6 +331,7 @@ static void *connect_thread_func(void *opaque)
-             }
-         }
- 
-+        nbd_client_connection_watch_close(conn);
-         break;
-     }
- 
-@@ -301,6 +385,8 @@ static QIOChannel *
- nbd_client_connection_take_channel(NBDClientConnection *conn,
-                                    NBDExportInfo *info)
- {
-+    nbd_client_connection_unwatch_close(conn);
-+
-     if (conn->do_negotiation) {
-         memcpy(info, &conn->updated_info, sizeof(*info));
-         if (conn->ioc) {
--- 
-2.43.0
-
+-- PMM
 
