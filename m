@@ -1,125 +1,122 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04B62606A334
-	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 08:55:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D04CD606A31D
+	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 09:17:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=TV1hDcKw
+	dkim=pass (2048-bit key, unprotected) header.d=kaod.org header.i=@kaod.org header.a=rsa-sha256 header.s=ovhmo393970-selector1 header.b=G4MWMEFx
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xaUUU-0004fX-UI; Mon, 07 Dec 2026 03:54:35 -0500
+	id 1xaUpw-0006gL-RK; Mon, 07 Dec 2026 04:16:44 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rathc@linux.ibm.com>)
- id 1xaUUA-0004eb-16; Mon, 07 Dec 2026 03:54:17 -0500
-Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
+ (Exim 4.90_1) (envelope-from <clg@kaod.org>) id 1xaUpq-0006fe-T9
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 04:16:39 -0500
+Received: from smtpout6.mo539.mail-out.ovh.net ([51.210.91.45])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rathc@linux.ibm.com>)
- id 1xaUU8-0005vA-2g; Mon, 07 Dec 2026 03:54:13 -0500
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B770F2b1501037; Mon, 7 Dec 2026 08:54:05 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
- :content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=pp1; bh=cSCNyR
- 9sYT1RX5FADeL6MIGPnJOqfSElj4JaBD5C+24=; b=TV1hDcKwzbvOEBkIuj0WW1
- oybBmwrsOqtxa9FdDOK3VWe84AoxcKa1hTRCCWA3BGXKO8iv1gGUY0SBbuMsbAys
- RYG8pm92LIPocRPkJbiBt+ObbUzLxrGFVkKxLGB42/agF7nvXbUjmP0Tc5d0RKI+
- VmcB+iWmJt9kwgjvj99VyU1cr6iXONjd+u8tGUT8szOlWmNWhElscSvo45Y6Y8TJ
- 7zJMX7nS+yQq9Rmc+TlYxGoGVgpjNO4F0JSuJ3P9wmRpArFy7yaxdr6/S0qvk/zq
- ZHRG/Ht4bxmaFZHpYjRsT95/akIHcgQZxMJRhqonmp/k5BLy4IoG96M5umTEJxEA
- ==
-Received: from ppma23.wdc07v.mail.ibm.com
- (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab3qvjt-1
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Mon, 07 Dec 2026 08:54:05 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
- by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B76nRqb3226426; Mon, 7 Dec 2026 08:54:04 GMT
-Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
- by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcxeh4aks-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Mon, 07 Dec 2026 08:54:04 +0000 (GMT)
-Received: from smtpav04.wdc07v.mail.ibm.com (smtpav04.wdc07v.mail.ibm.com
- [10.39.53.231])
- by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 6B78s34E62652922
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Mon, 7 Dec 2026 08:54:03 GMT
-Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 1ED5F58045;
- Mon,  7 Dec 2026 08:54:03 +0000 (GMT)
-Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 1E39858050;
- Mon,  7 Dec 2026 08:54:00 +0000 (GMT)
-Received: from [9.87.154.152] (unknown [9.87.154.152])
- by smtpav04.wdc07v.mail.ibm.com (Postfix) with ESMTP;
- Mon,  7 Dec 2026 08:53:59 +0000 (GMT)
-Message-ID: <be457a34-693a-49cb-9267-b8752fdb40b4@linux.ibm.com>
-Date: Mon, 7 Dec 2026 14:23:58 +0530
+ (Exim 4.90_1) (envelope-from <clg@kaod.org>) id 1xaUpo-0001h2-9l
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 04:16:38 -0500
+Received: from director1.derp.mail-out.ovh.net
+ (director1.derp.mail-out.ovh.net [79.137.60.221])
+ by mo539.mail-out.ovh.net (Postfix) with ESMTPS id 4jjc0n13K9z447K;
+ Mon,  7 Dec 2026 09:16:24 +0000 (UTC)
+Received: from director1.derp.mail-out.ovh.net
+ (director1.derp.mail-out.ovh.net. [127.0.0.1])
+ by director1.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
+ for <jamin_lin@aspeedtech.com>; Mon,  7 Dec 2026 09:16:24 +0000 (UTC)
+Received: from mta10.priv.ovhmail-u2.ea.mail.ovh.net (unknown [10.110.96.1])
+ by director1.derp.mail-out.ovh.net (Postfix) with ESMTPS id 4jjc0m4PgNz5vcD;
+ Mon,  7 Dec 2026 09:16:24 +0000 (UTC)
+Received: from kaod.org (unknown [10.1.6.5])
+ (Authenticated sender: clg@kaod.org)
+ by mta10.priv.ovhmail-u2.ea.mail.ovh.net (Postfix) with ESMTPSA id
+ E62D919243DD; Mon,  7 Dec 2026 09:16:23 +0000 (UTC)
+Authentication-Results: garm.ovh; auth=pass
+ (GARM-109S00360af47ab-8748-4f12-a04b-0e51cedca84b,
+ 1A752642DE65443E0F43A06E821E1853070CCC1D) smtp.auth=clg@kaod.org
+X-OVh-ClientIp: 82.64.250.170
+Message-ID: <92f23041-df64-484b-8418-90a4d48353a0@kaod.org>
+Date: Mon, 7 Dec 2026 10:16:23 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PULL 6/6] spapr-vscsi: clamp adapter info DMA write length to
- struct size
-To: Guthrie McAfee Armstrong <git@gmarmstrong.dev>
-Cc: qemu-stable@nongnu.org, qemu-devel@nongnu.org,
- Gautam Menghani <gautam@linux.ibm.com>,
- =?UTF-8?Q?Daniel_P=2E_Berrang=C3=A9?= <berrange@redhat.com>,
- Harsh Prateek Bora <harshpb@linux.ibm.com>,
- Peter Maydell <peter.maydell@linaro.org>
-References: <20261028052024.38377-1-harshpb@linux.ibm.com>
- <20261028052024.38377-7-harshpb@linux.ibm.com>
- <CAFEAcA-CML7CFxn7WC0d2uuE6cHJbM2-p2Lv-wcAXWU9kpsRWw@mail.gmail.com>
- <e2e9c608-f139-447f-887f-8fb4909470a3@linux.ibm.com>
- <CAFEAcA8M6PhCQV6EtKSp9VtqroA2Ah82y1--q_8Argg686_YwA@mail.gmail.com>
- <639f0cf2-f637-4fd4-bfb8-645c584a9377@linux.ibm.com>
- <eb25be0f-6743-4050-89d8-cafdaa53b2f4@linux.ibm.com>
- <479329a3-3879-43d3-9507-2d19e9ca5ace@app.fastmail.com>
-Content-Language: en-US
-From: Chinmay Rath <rathc@linux.ibm.com>
-In-Reply-To: <479329a3-3879-43d3-9507-2d19e9ca5ace@app.fastmail.com>
+Subject: Re: [PATCH v2 0/3] Add the AST2700 PCIe EHCI
+To: Jamin Lin <jamin_lin@aspeedtech.com>, Paolo Bonzini
+ <pbonzini@redhat.com>, Peter Maydell <peter.maydell@linaro.org>,
+ Kane Chen <kane_chen@aspeedtech.com>,
+ "open list:ARM TCG CPUs" <qemu-arm@nongnu.org>,
+ "open list:All patches CC here" <qemu-devel@nongnu.org>
+Cc: Troy Lee <troy_lee@aspeedtech.com>
+References: <20261207035648.3758449-1-jamin_lin@aspeedtech.com>
+From: =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@kaod.org>
+Content-Language: en-US, fr
+Autocrypt: addr=clg@kaod.org; keydata=
+ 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
+In-Reply-To: <20261207035648.3758449-1-jamin_lin@aspeedtech.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyMyBTYWx0ZWRfX1IaUSHt2NVSr
- wwltYTNbYEfDatLa5Zot4xGLubYafVEAznWyQnj8qph/cMP8SOrf2Rqqiy0l8urKexvFjvlLlJE
- dOimxuBuEuURW9dl1d6tLRm/Ec8nIzbseQSeGoI/0eNtkAqITb8/6DUfpTmmTxmDwUU3MXKvJpL
- KjO7qVzPSvpWCWmDp/4rqjfqzk67728LY+dvtOTYikyKjgFoWqq7XUo5ploGwgov0cb1ugpYkDz
- n4M4LMG9EctBJjy+kyhKzP9GSH9ucE8KlhzgMM5nuA5KUySZKX4SVqZuHChONhum/ka3/2wBKgZ
- 1z+XcWlj4+gPWvoG19RS+wuiCZ5z6ulEBUaesfnUD+mvaAtFGx+nr6q2+hFxbrNq+Ok6j0xfYvc
- Ns7bKNg/NIDoKOb5bzEgZbHB7KP3k6/XZKlOy5p/to1n0hYJLFEqYig7Rk8KpBqcsUmBH6bQ4Yh
- MG5nPX70E3LGbj/IJXg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyMyBTYWx0ZWRfX5NwWZVByjbMy
- PkHeZz/mAYs2jZJLpkJkPojS6pjTgMobzxuCQ7FSinRy4+btWHX2gf8qNdgulJkgt2IVrZf3SqD
- Kg/h34XZO0VTAcAK0i+EHq7aYItaAAk=
-X-Proofpoint-GUID: 2o86rJlIPuYYxBYmP8w5cc_LB6k9q4jQ
-X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b16742d cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=p0WdMEafAAAA:8
- a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8 a=69wJf7TsAAAA:8 a=OoPqrUqdwdK8H-BdH8UA:9
- a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=Fg1AiH1G6rFz08G2ETeA:22
-X-Proofpoint-ORIG-GUID: 2o86rJlIPuYYxBYmP8w5cc_LB6k9q4jQ
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 clxscore=1015 malwarescore=0 lowpriorityscore=0
- adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070023
-Received-SPF: pass client-ip=148.163.156.1; envelope-from=rathc@linux.ibm.com;
- helo=mx0a-001b2d01.pphosted.com
-X-Spam_score_int: -26
-X-Spam_score: -2.7
+x-ovh-tracer-id: 8748242279783902447
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: -100
+X-VR-SPAMCAUSE: dmFkZTGYKoGhjQB7hHRhMlEnXrG+As2ZBGKCrFWSyI/5ic+nBvHcGSxoSriOGojkloLdKasKxGGXB02SP66CT9lVct5Mms+qZVXQTj1DgAbQ2Fm6KChYOLnto/ZEAl18pKWWiXKSgp4HJ8iA37IwEH/Er54o1HIudC86y33RQeqOoeIrbclwQkhap/N+YpFANGBgVWl8Q5+Sqwkjlc5/bByMLPg+eaxKz4GtOTKDHJl8Nblf5paO7sHnumAzo+PdCt5wfsoKQ6EWULtS39DSv4oA69z+8KcrdYZkHLtRjjNuMPydnR/PkY5aJbzEq5IbIbmaKYHgJTtUWQYXJDEvL7L4l+8MeqdoQHRhFyJZNuVDeegr97XBtMbtYrW4J0BQvkqQRWu/Mfo+A5qL9fj/DX2j/qaqPOLdDcuRH+fOQ+/MtTHUMtLraFSgtHuNuGT5NtA+lfydqh8cYNBxAH5YW0Srao8X2zXEUUKVtCDVV62PmFYX5vcDhJISfeHNRO0w7SZ6nMCkTOs0s26DaTUD32sO0bWJw8792rqURCZgwC4Yvj0w7aNHP51ilz9eA5qwrAEEWHI1W/0HiYCwa0o6zhxM3V7G62WUy82TFL2w0TYKSBvgfNgk9ta/m8TNoLz4C13YKXixdL3g7+fbVtwogl+xfoZ0nQv0A+LAHVV1snQh9hAN/w
+DKIM-Signature: a=rsa-sha256; bh=6k5UxmOf/EjJSVeySWAi7MR+nj1hFdebu6+/PsV84Mg=; 
+ c=relaxed/relaxed; d=kaod.org; h=From; s=ovhmo393970-selector1;
+ t=1796634985; v=1;
+ b=G4MWMEFxqtRwe3/l60ELQcOtR9/46/uxUmlmRtkpS8xPrRzuitw+HuFnvPEc12lKUkSeUm7l
+ MaZM8leViXmM4253Yu2oWI3VowibgWNIf/E3mI+QgBfD15dudgKAvDTuC2RuWqNEBDvzTUd+t41
+ rCAEvdZ9vpeUERoNt7sT8QW14yj4gGn96oh2wWdwUlsLcNRsw/t7S+HFnwQHUpjj1f8/ILw6RaG
+ QEITzRd4T5fPDPfCqyrUcNP1UcRfoFaiQR2iKSKsWBaRLQJuSWpSgpEtzZZCJBAxtZ9S22HI3J+
+ VPG9bOtJXXzdTlludnAaWN/0voOheCnhtRwH9bYMm+a9g==
+Received-SPF: pass client-ip=51.210.91.45; envelope-from=clg@kaod.org;
+ helo=smtpout6.mo539.mail-out.ovh.net
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
- RCVD_IN_MSPIKE_H4=-0.01, RCVD_IN_MSPIKE_WL=-0.01, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -131,82 +128,45 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On 12/7/26 04:56, Jamin Lin wrote:
+> v1
+>   1. fixes lost INTx interrupts in the ASPEED PCIe RC
+>   2. converts hcd-ehci-pci.c to DEFINE_TYPES.
+>   3. adds the AST2700 PCIe EHCI.
+> 
+> v2
+>   1. Add a new USB_EHCI_PCI_ASPEED config
+>   2. mask the INTx bits and check MSI_EN when computing the RC interrupt line.
+>   
+> Jamin Lin (3):
+>    hw/pci-host/aspeed_pcie: Fix lost INTx interrupts
+>    hw/usb/hcd-ehci-pci: Use DEFINE_TYPES
+>    hw/usb/hcd-ehci-pci-aspeed: Add the AST2700 PCIe EHCI
+> 
+>   include/hw/pci-host/aspeed_pcie.h |   3 +
+>   hw/pci-host/aspeed_pcie.c         |  63 +++++++++++-----
+>   hw/usb/hcd-ehci-pci-aspeed.c      | 118 ++++++++++++++++++++++++++++++
+>   hw/usb/hcd-ehci-pci.c             |  99 ++++++++++++-------------
+>   hw/arm/Kconfig                    |   1 +
+>   hw/pci-host/trace-events          |   6 +-
+>   hw/usb/Kconfig                    |   4 +
+>   hw/usb/meson.build                |   1 +
+>   8 files changed, 225 insertions(+), 70 deletions(-)
+>   create mode 100644 hw/usb/hcd-ehci-pci-aspeed.c
+> 
 
-On 12/4/26 23:02, Guthrie McAfee Armstrong wrote:
-> On Wed, Nov 18, 2026, at 3:54 AM, Harsh Prateek Bora wrote:
->> + Danpb
->>
->> Hi Peter,
->>
->> On 18/11/26 1:57 pm, Chinmay Rath wrote:
->>> On 11/17/26 20:47, Peter Maydell wrote:
->>>> On Tue, 10 Nov 2026 at 06:54, Harsh Prateek Bora
->>>> <harshpb@linux.ibm.com> wrote:
->>>>> + qemu-stable
->>>>>
->>>>> Hi Peter,
->>>>>
->>>>> On 05/11/26 8:57 pm, Peter Maydell wrote:
->>>>>> On Wed, 28 Oct 2026 at 05:21, Harsh Prateek Bora
->>>>>> <harshpb@linux.ibm.com> wrote:
->>>>>>> From: Chinmay Rath <rathc@linux.ibm.com>
->>>>>>>
->>>>>>> vscsi_send_adapter_info() used the guest-supplied common.length
->>>>>>> field directly as the size argument to spapr_vio_dma_write().
->>>>>>> Since common.length is controlled by the guest, a value larger
->>>>>>> than sizeof(struct mad_adapter_info_data) (148 bytes) caused
->>>>>>> dma_memory_write() to read past the end of the stack-allocated info
->>>>>>> struct, leaking arbitrary host stack contents into guest memory.
->>>>>>>
->>>>>>> Fix this by clamping the write length to sizeof(info), then using
->>>>>>> spapr_vio_dma_set() to zero-fill any remaining bytes the guest
->>>>>>> requested beyond that size. This mirrors the existing pattern in
->>>>>>> vscsi_send_capabilities().
->>>>>>>
->>>>>>> Closes: https://gitlab.com/qemu-project/qemu/-/work_items/4626
->>>>>>> Reported-by: Guthrie McAfee Armstrong <git@gmarmstrong.dev>
->>>>>>> Signed-off-by: Chinmay Rath <rathc@linux.ibm.com>
->>>>>>> Reviewed-by: Gautam Menghani <gautam@linux.ibm.com>
->>>>>>> Tested-by: Gautam Menghani <gautam@linux.ibm.com>
->>>>>>> Link: https://lore.kernel.org/qemu-devel/20261007144434.374749-1-
->>>>>>> rathc@linux.ibm.com
->>>>>>> Signed-off-by: Harsh Prateek Bora <harshpb@linux.ibm.com>
->>>>>> Shouldn't this be Cc: qemu-stable@nongnu.org ?
->>>>> Yes, should have been marked for stable. I have CCed it now though.>
->>>>>> Given that spapr-vscsi is supposed to be covered by the "virtualization
->>>>>> use case", have we deliberately decided we didn't want to give this
->>>>>> a CVE, or did that step in the process get missed ?
->>>>> I think it got missed, can we still request for a CVE to be assigned on
->>>>> the gitlab issue?
->>>> I asked Dan on IRC, and he said:
->>>>
->>>> "depends how far in the past it is - if we've not released the fix
->>>>    in a major release, I'd jsut temporarily re-open the bug and add the
->>>>    CVE::Required tag, and close it again once assigned
->>>>    that way we at least get a record of the CVE in the issue tracker, even
->>>>    though its missnig from the merged commit message
->>>>    if it was already fixed in a previous major release, I'd just accept
->>>>    that we dropped the ball and move on without a CVE"
->>>>
->>>> which sounds like a good idea to me.
->> Sounds good to me too, thanks!
-> Hi all,
->
-> Just curious whether a CVE has been or will be requested for this.
-Hi Guthrie,
-Following the above discussion, the following CVE was assigned to the 
-issue : CVE-2026-145721.
+Reviewed-by: Cédric Le Goater <clg@kaod.org>
 
-Regards,
-Chinmay
->
-> Thanks,
-> Guthrie
+Thanks,
+
+C.
+
 
