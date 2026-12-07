@@ -1,112 +1,98 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A934E606A32F
-	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 10:21:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EA8F606A31D
+	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 10:26:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kaod.org header.i=@kaod.org header.a=rsa-sha256 header.s=ovhmo393970-selector1 header.b=mKGBpLSQ
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=B1TqxAbq
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xaVq9-000718-Ir; Mon, 07 Dec 2026 05:21:01 -0500
+	id 1xaVvE-0007ip-A3; Mon, 07 Dec 2026 05:26:16 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@kaod.org>) id 1xaVq4-00070s-OF
- for qemu-devel@nongnu.org; Mon, 07 Dec 2026 05:20:57 -0500
-Received: from smtpout5.mo538.mail-out.ovh.net ([51.210.91.34])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@kaod.org>) id 1xaVq0-0000XW-UF
- for qemu-devel@nongnu.org; Mon, 07 Dec 2026 05:20:56 -0500
-Received: from director5.derp.mail-out.ovh.net
- (director5.derp.mail-out.ovh.net [79.137.60.225])
- by mo538.mail-out.ovh.net (Postfix) with ESMTPS id 4jjdR40G3gz5yYF;
- Mon,  7 Dec 2026 10:20:48 +0000 (UTC)
-Received: from director5.derp.mail-out.ovh.net
- (director5.derp.mail-out.ovh.net. [127.0.0.1])
- by director5.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
- for <aleszlucero@gmail.com>; Mon,  7 Dec 2026 10:20:47 +0000 (UTC)
-Received: from mta6.priv.ovhmail-u2.ea.mail.ovh.net (unknown [10.110.164.115])
- by director5.derp.mail-out.ovh.net (Postfix) with ESMTPS id
- 4jjdR36kHmz6M1X; Mon,  7 Dec 2026 10:20:47 +0000 (UTC)
-Received: from kaod.org (unknown [10.1.6.6])
- (Authenticated sender: clg@kaod.org)
- by mta6.priv.ovhmail-u2.ea.mail.ovh.net (Postfix) with ESMTPSA id A4DA51B4440C;
- Mon,  7 Dec 2026 10:20:47 +0000 (UTC)
-Authentication-Results: garm.ovh; auth=pass
- (GARM-102R004ebdedac9-b5f9-47fe-b19e-d26a27c2724f,
- 1A752642DE65443E0F43A06E821E1853070CCC1D) smtp.auth=clg@kaod.org
-X-OVh-ClientIp: 82.64.250.170
-Message-ID: <6437a37d-af6e-49d3-b584-3437b05364ca@kaod.org>
-Date: Mon, 7 Dec 2026 11:20:47 +0100
+ (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
+ id 1xaVv9-0007iS-Ud
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 05:26:12 -0500
+Received: from mail-yw1-x112d.google.com ([2607:f8b0:4864:20::112d])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
+ id 1xaVv6-00035J-U0
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 05:26:10 -0500
+Received: by mail-yw1-x112d.google.com with SMTP id
+ 00721157ae682-8b4f4095a7aso23156927b3.0
+ for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 02:26:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796639167; cv=none;
+ d=google.com; s=arc-20260327;
+ b=d8rM+RVaNtm/fiqeSzO+E+gJbs+Tn7q+R96k4glMBOn8FS/AVjG8e9zz3X+2zyJwii
+ nz3hXB67fBZNG6otjSFC583jjgCBfYi2SldGUtpoqqGP+e3DYvLtfqa0K0tAtuJs1Tuq
+ Oi9kn4iVtfS9Y7XA/lLhjHrqGv+y94GZdRQe4m3vgz6hh9gYU20bALQgrQEH4A3v/bhd
+ XnmY0TS1pbpwUQOV/A97shcoVToLBVsoiA9mtjlZZFUnNhqZL3/irrHorfQWj3eb/veI
+ noJkcZnFUs15FY7AWoWIpu6c175WPYF8L+ibs+g8RYBoYnv3pr1tovsTZDY8fzyBj9RL
+ SGbg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=x+awmqFo3RSMApIAEGKuDFQokC2D0y1STg2CiXSFwUQ=;
+ fh=gtJqCcTUF/h5PYfR3p0XkJJJRiVyhYsz4YRNTsVIZhU=;
+ b=iuZu7Wbwq9b0R2FVN1aWcrjZQrBJB94+qdzRz7jHkdLc/N3PuGgx3tFiLFjPQA9KHx
+ 0PUgGLeYhC+3oqO9EuqfY2DvWefGJZ2zl1elsS/xXOak42KHjGJJdrkxQ+J2dlchQdtL
+ EIR6jk5yE9ti4YKB1cth2hyebKGm3XZq8tC6YrDiY9Hb2pDLnVomG8+0SpfN+4EeTGWi
+ 1P9+NmxXFKAXvtEgHyz54XecEtQb258dhtzQVSwXEhpP0OV/PGQeR4p+sw2a36FJiG2X
+ nViSSyIq83L69k8U92xTGW859o2iIeQI+x/Gp5LgxddCcxEtpsXKoJe3JpzH8W3VtUzq
+ 0WIw==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1796639167; x=1797243967; darn=nongnu.org;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=x+awmqFo3RSMApIAEGKuDFQokC2D0y1STg2CiXSFwUQ=;
+ b=B1TqxAbqeeaLD7yJMXa1D62DkXm/lnAxuRK56qiqwcqopO35KQ+Cu6e/Thlwz+cuNy
+ cWVFYCYPrmzYy3KxUAAB2oLRvPdzOd6DZwwTXXCKqEqby4j5eXV9wdDgGBmz5/J0fUoG
+ BP7JQ0bK0FBGLD5kDxfE/pH6iDYJuxvpNL3Mn6A8OQOWaZ84px4fMjHZDO2CgvjRxist
+ YsEqVDjqZjQ95hZRPW6wzaXZIKFnyhI585Zw2IaVgaE8dG5OcdRqv6FpZ6Hqhd+FROYm
+ g+EOJhjMaBiFKQOqZgnIxx7X2M9SmqRF52JXYwif93nE+dud0okcxUXWBE/x7nmxYacD
+ ozHA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796639167; x=1797243967;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=x+awmqFo3RSMApIAEGKuDFQokC2D0y1STg2CiXSFwUQ=;
+ b=ZLH26ndw7TEGPjwVPDM/DJ2UO3IaLemJhw7iCdoa1KdOlkxMAd4gb4ggbVl5iIBgDC
+ 4F1rVAqtQF46eA+Y/onMkrB6JOd0/FEcpwYfwFQDgK5yWfpnnIcLjhHq/lZPhH3TZ+BQ
+ /kiBGncW7EseLWOHSpA1vDgDm1rBOu4E43UTExW2k4HRwwbYEbCA5ppZ6VdvLn48qKtX
+ 27QB3pJUDTVXgjH1TCIivGvaMXcRo+38xX4HllE4waG1YoS+T8zmSMMrWtJFDEl5u9tO
+ SApl7vokmzoR6TN+2GC2JuQaLraVFjXtNiyCMUZ+4QdUM7fLvfhutyl5QZPLiRKrz4Xs
+ BFsw==
+X-Gm-Message-State: AB4q+uH0S5MTPO5rapT18tp3c1Wv2tXpfpNnzBM2qui+gmtBBxVYjrWO
+ phoUISxxmVjdegk0ljdHVCE1bLHp0XUBi4FOb4zNMvlan/ZHjFTHAfdzx194lGma3aW/k95PYEG
+ aw8a4MhfiSmoSh9DzP9dK+gYD+4lRWqAzz8G/H7TJyA==
+X-Gm-Gg: AZFdTZcCYh0cJbNaUfwoFLbCG2VEOsHvX2wQdUNQSD6ix0Ys6vBA34OTa6oZ8PKVNQu
+ WmSDNUbaSycQBiLWdpCCsjcrYu8XnlFya8GS37360dmw2XHhdAg0NwUqF7F+nYPPtFQ/t12Zn4T
+ WXufkxIryELzIyBIktr18OamtRaZgddX0S3y2klk5Y6sjrVKt/aNxmLxo3BGKdwF4wxrHZSvw8z
+ xUj1c/XKVDQmW663UyUfWty9+ahxybO0j5zAourPuKfYZwc1BwDbiUr1KI7nU3IaapMsqqZW+o+
+ pkCtE0eGCQhqqutaplTb13eZUaROpwJdCVYxw6oi/BBKzAxK/V3fw+QjtsaJ7bZDlmb3w7ONH00
+ QUbLxBzShtJXFwDrrEDOok3IYn55wQsxZ6mkjKNSNfF9hiKRfmJ5sKtUaQC4Lgv7W0m1C1cDef6
+ m3Ma1/BmQwUXnoFCJteAkY
+X-Received: by 2002:a05:690c:c502:b0:8b5:942b:199a with SMTP id
+ 00721157ae682-8b660d4bb5dmr50378877b3.19.1796639167307; Mon, 07 Dec 2026
+ 02:26:07 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/3] hw/fsi: Convert FSI devices to Resettable interface
-To: =?UTF-8?Q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>,
- qemu-devel@nongnu.org
-Cc: Ninad Palsule <ninad@linux.ibm.com>
-References: <20261130-fsi-resettable-v1-0-199ff0ffb3d9@gmail.com>
-From: =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@kaod.org>
-Content-Language: en-US, fr
-Autocrypt: addr=clg@kaod.org; keydata=
- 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
-In-Reply-To: <20261130-fsi-resettable-v1-0-199ff0ffb3d9@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-x-ovh-tracer-id: 9835580114112916491
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTGA5vOOaBtT+7syzGgvmmGiIH0SHdfJMw1CYEHkt1mLimucxwk+QI7FdmOXGi7rNlPx+fTvId5gAc9MOJR24qr/up0jeotNrHQVTGmOdPedynw5gj4gGBuxR+4M6chEu6aJqSF47vXIKXDCa6SHAG/iDKBtmZcVAeXRgRYskXHP5ebUpngBWQUEUZFpAGPjCutqsZK1yY/SpKwLKI839qJBzeL92XToHFYaYuZIl7GASMWYqHzkJoeBtZ/nIcjoOF3pzD5HHvpUZyqxMIhVUzAEIvWv/6w7M2N02dz9po9qG5C83cMrHoPLWq461ay5c1ZXD/jiWF6p7Hvmeg1MouBmhGlfgTnX3AEkzuNQOwPWkJTzxwuKbQA/mCT9b9mgAV2618TI0wvQ3X0PPtbQEKJv1yTmdU6pCCmHfIb0qPJ94KkpGpPYx9hu/8ZPadUOVUIAbpIiJw6npHsJDvSaic8kJEjmI3UOhG6qUqTNTfAzWBQsJ1MSUG3iy+6z0dQ1IUOHnFkZXXsACT27VKa3/7rd95QL//ojsKmWxmJEE8Bz8WAQyMoGehbirY7N3yKxSgHtsaOCnlxn58gSF8biWiMVWksP+zOtkdCE5N5FmFcsIew0YojvmbmLxRDb2iWXlagmtniaZK/lZEhpFdps0c1hvJtXF0pfIeW8heT25NX6lQ
-DKIM-Signature: a=rsa-sha256; bh=86p/xXmV9SYy3XtgCTDOmtd4byB8EOpAMetMW2RZDlw=; 
- c=relaxed/relaxed; d=kaod.org; h=From; s=ovhmo393970-selector1;
- t=1796638848; v=1;
- b=mKGBpLSQ8gY59zbxHKnmdFh8YCzTiUsdXNwJYMJdglzXITaWqlDhi6q6QichU3tLHmnEOPF7
- cxTYKkuRMe+WmduZBoX3Q2Wc3l7WYo8DtyaySJpz76+0EsZE3mCym9mbVOZf/mzu9SP3xCCgSFW
- JHZ2mtRfgXyZUSsN6XEfpGRMfe6WZKstTIlm9aq5GQxF66uMyjFZuVCqM6p6ypOXMWsCojPpSFA
- cnRUZ7JQvXcTW2iLrPHXNDjsheT7bmwPiRzYXaDfVpDhfYLRsCBtd23eIUXJGHXEpicEf9tYRS9
- bmxNmHsnMjwq4e3fa7X5KlPIHhL+V/Tp3c0vUzqurlJ5A==
-Received-SPF: pass client-ip=51.210.91.34; envelope-from=clg@kaod.org;
- helo=smtpout5.mo538.mail-out.ovh.net
+References: <20261207100641.88850-1-sergeev0xef@gmail.com>
+In-Reply-To: <20261207100641.88850-1-sergeev0xef@gmail.com>
+From: Peter Maydell <peter.maydell@linaro.org>
+Date: Mon, 7 Dec 2026 10:25:55 +0000
+X-Gm-Features: Aa3M54oyWyQcDY3goBvN7dOOsU0OMSyAZd9cQhuk8lWP--HaDk8QlQjbA-9taAs
+Message-ID: <CAFEAcA81tARxa-dJ7SAvb7uUsoDtFHtEM2vep2XFYt+yQST2Sw@mail.gmail.com>
+Subject: Re: [PATCH] accel/tcg/cpu-exec.c: Wake up gdb client after WFI
+To: Aleksandr Sergeev <sergeev0xef@gmail.com>
+Cc: qemu-devel@nongnu.org, richard.henderson@linaro.org, pbonzini@redhat.com
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=2607:f8b0:4864:20::112d;
+ envelope-from=peter.maydell@linaro.org; helo=mail-yw1-x112d.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -125,49 +111,26 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Ninad,
+On Mon, 7 Dec 2026 at 10:07, Aleksandr Sergeev <sergeev0xef@gmail.com> wrote:
+>
+> In TCG there is a logic to wake up gdb client
+> after each TB executed if single-step mode enabled.
+> But when executing wfi we won't reach that logic,
+> cz long jump is performed. So after executing wfi
+> gdb client is not woken up, and the next instruction is missed.
+>
+> Furthermore, wfi sets `cpu->exception_index = EXCP_HLT`,
+> so we cannot set `cpu->exception_index = EXCP_DEBUG` as we usually do.
 
-Quick question about FSI: What's the status ? Is FSI still an active
-area for IBM ?
+Why is riscv "wfi" halting when we're doing a gdb singlestep, rather
+than saying "make this a no-op if singlestepping", like arm does ?
 
-MAINTAINERS should match reality.
-
-Thanks,
-
-C.
-
-
-
-On 11/30/26 12:29, Oscar Alejandro Sánchez Lucero wrote:
-> Convert the FSI devices in hw/fsi/ from the deprecated
-> device_class_set_legacy_reset() interface to the Resettable interface
-> by implementing the hold phase.
-> 
-> Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
-> ---
-> Oscar Alejandro Sánchez Lucero (3):
->        hw/fsi/fsi-master: Convert to Resettable interface
->        hw/fsi/fsi: Convert to Resettable interface
->        hw/fsi/lbus: Convert to Resettable interface
-> 
->   hw/fsi/fsi-master.c | 7 ++++---
->   hw/fsi/fsi.c        | 7 ++++---
->   hw/fsi/lbus.c       | 7 ++++---
->   3 files changed, 12 insertions(+), 9 deletions(-)
-> ---
-> base-commit: 9751c62358073580cbf330a4df22077a7c6a407c
-> change-id: 20261130-fsi-resettable-9d68bdc17bcf
-> 
-> Best regards,
-> --
-> Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
-
+-- PMM
 
