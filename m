@@ -1,103 +1,102 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40919606A31D
-	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 16:58:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2317606A31D
+	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 16:58:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Rk3YxZ6j;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=A+3wv/rL
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SAUybIMC;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ChBz7hDN
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xac2B-0003CM-Sk; Mon, 07 Dec 2026 11:57:51 -0500
+	id 1xac2V-0003FG-EX; Mon, 07 Dec 2026 11:58:11 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xac2A-0003Bo-4l
- for qemu-devel@nongnu.org; Mon, 07 Dec 2026 11:57:50 -0500
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xac2P-0003D1-N4
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 11:58:05 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xac27-0003WU-TJ
- for qemu-devel@nongnu.org; Mon, 07 Dec 2026 11:57:49 -0500
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xac2N-0003Wv-8s
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 11:58:05 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796662667;
+ s=mimecast20190719; t=1796662683;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
- bh=ZSR98eQ+ANiZOeS/h35TIzZtoVyBAkfHlPjUhGc5jyk=;
- b=Rk3YxZ6j3r0fOY7rFqJhARdoYfFGzpxoJDBAuDDDFWt9xdyPVVM+IPU1dfIetkYNNbx7Wn
- lJDkYkPvrnycW5s/vN3VU+Th5uARkICC0i/BYI1VZ1Wlw3wuwB48HXVaSJosTBBq/OkeGi
- 66TyUxN46syfGV933xJ25ANA669qsz0=
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
- [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=RouGw8+9UT8tJTjSKNcklVE1KXmQf16ZjqOWJilGDSw=;
+ b=SAUybIMCiDJNbTJOH3Utvp81sBC7MOm2bO7CxMgrmZhcHMkq1mrM36uwOBIP/jYw3flSmj
+ V+ry3iOaJ2JU2kjf/FqQExpI77BlCFZF40EjVEZRxyIEU1HPr6glR7pBvlR15bAxdKbbzY
+ rURrJAl8riieXZqn29BOvTA0fDHFxxw=
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-681-QBwmn3G5OEGAPQmEgfjMXQ-1; Mon, 7 Dec 2026 16:57:44 +0000
-X-MC-Unique: QBwmn3G5OEGAPQmEgfjMXQ-1
-X-Mimecast-MFC-AGG-ID: QBwmn3G5OEGAPQmEgfjMXQ_1796662663
-Received: by mail-wr1-f71.google.com with SMTP id
- ffacd0b85a97d-4beee84c431so25842f8f.0
- for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 08:57:44 -0800 (PST)
+ us-mta-651-N0CADDYvMuKyeDlUrTcMaQ-1; Mon, 7 Dec 2026 16:57:59 +0000
+X-MC-Unique: N0CADDYvMuKyeDlUrTcMaQ-1
+X-Mimecast-MFC-AGG-ID: N0CADDYvMuKyeDlUrTcMaQ_1796662678
+Received: by mail-wm1-f70.google.com with SMTP id
+ 5b1f17b1804b1-4a35db2d6b3so26586225e9.3
+ for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 08:57:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1796662663; x=1797267463; darn=nongnu.org;
+ d=redhat.com; s=google; t=1796662678; x=1797267478; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:autocrypt
  :content-language:from:references:cc:to:subject:user-agent
  :mime-version:date:message-id:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=ZSR98eQ+ANiZOeS/h35TIzZtoVyBAkfHlPjUhGc5jyk=;
- b=A+3wv/rLAsslSNgBqKAzauHelPqO+0hEQoQycgswJOfTNVGUTL1yj83C/myy+Wo8UC
- Mzmm6uvmVIMzYQcpaialjz1hq2kaCxxtLhZA5zwGSrbQBi2SSG+FsJlp3VNd42eA8fhk
- DXgvHsR6FoOaL3nzC1e7cXPL1v7Pw5eXK0xCUf6pJb81ee6T3y1Vt69zwmzeCH1WVVW6
- ocLiy9+NdeV0calyFF7YwAG6oVsekbSOiAu+V9dXaVKS+cjAAN7dJ2z1Bjgp2yd/ZvqO
- 6yT383Uohrp2gi27xh4yHhYKTkiNKpKATAirDxG4YNZpyIOmwE3TYL/Ud0K8l7nuLdg3
- Wx/A==
+ bh=RouGw8+9UT8tJTjSKNcklVE1KXmQf16ZjqOWJilGDSw=;
+ b=ChBz7hDN7MUBNBg/9erxDXpZK9qsEorrcOutT/TzwR3K1d0DI4Ajxy0j6e8rlbfj9R
+ /biynKRQjuHy+j0jQLuL3FrysZTvqgm61wz5mVDOf7zTqqcHPBTvEPBmjcZX7RvfiF4p
+ yZSw7/sAMcpvUWhyS3b1LQK1VsalwN3xX6vny9ECEQoPzZOagYxxh+xkp89uu/379hd6
+ UFhtHvyNq+1E9c1iWSlZp97qLl3hbCM0jRCkvwMPyW0W2aoX2GwsPAIYhCv/hDGUUicw
+ XvezfHCLRqoY+4tRpYjiWeLtxjj3e0Jk8XCFnF4iibNzOWDwLPg5oXXwVUYQyqDw3+tx
+ 4M3A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796662663; x=1797267463;
+ d=1e100.net; s=20260707; t=1796662678; x=1797267478;
  h=content-transfer-encoding:content-type:in-reply-to:autocrypt
  :content-language:from:references:cc:to:subject:user-agent
  :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=ZSR98eQ+ANiZOeS/h35TIzZtoVyBAkfHlPjUhGc5jyk=;
- b=DYPTnnN2JhnAPHZFupD74+5Cjcd4QxwuCDCbb/IhCR7+n/URjevTjmcraSldjpWUeh
- UhxOt25Di+03WhEU5f25HUod2NhlaPenJkOa3vF8P2RAwwFRSUzXJndOaAF1O7zeyqWL
- 1jk/THEw7695T3quJP9ClcP06coY15UWth7sr77/ev2VUj2D7Sr45cJ18+epr9LVzVsZ
- ZdxFyJh7PHim6ZEBw1dzTNAG1DyEq6QnGwM2NZ3jdc/S8dcdYLNj4TlBimV2gDFRrAmj
- CAOavZHp/j5J0NHhBHZrs5j/XRUsLZN3nwaS7tpfWj9D5usSIk3g/uBwTegTspPvxkL8
- 1dcw==
+ bh=RouGw8+9UT8tJTjSKNcklVE1KXmQf16ZjqOWJilGDSw=;
+ b=qRzrVW+AwPRzTBVcQVKhvGgu7q33IgtP19TQbaleD0hEqZErgVVNvKiqJjkzAotO92
+ 8uHA8y36T8qOwe8aKomDslNauTY/QDkasHcba/ChEriDubUE+iOnQohX9T5VmeHCyxBI
+ 3EWMPlLEUl5bL6Qop4yIjz4bt5PAEAlIVS5mlVgGpRd8Cuw27F/pbZanQij7MvmQGRw1
+ 7vRu/qqaSbk3qLftFtmwjDdxHebBTdveKL9Eg13WaMPcEJ0xbrCeZSpWNQ3fIasP1R2Y
+ wRqXclNFvXz8ijp+3jtD6DcC6XUGxN2DcKPHWVcjLmCp9Pj6q2Qn5f70D71C6F7KzW7h
+ 8yaw==
 X-Forwarded-Encrypted: i=1;
- AL+hErGLOKPYNHkV8MVIBs5rP3xm8R4Y4l1cR3vCTf9ccFuXzZ6o91CrX209Nz/K7lyR4YycM2NTDqwQ0Nlx@nongnu.org
-X-Gm-Message-State: AB4q+uELUpMARHVX0uXJ7flULCzNBjvh193+Sp7/6st2r/WafrgtvMzp
- SekOORAewNrNVw7x3+JY4UcAeMkgWjBZWd3SPQMnY/5cxQ3F0NG63SjcMIUb46fLvRWuqfj/uVl
- VCHNLs8M69XVgvxnWONZ3HDmJVzmbiSJ99mhIyzbEDCxrDFOFP5y/1yDvn6/WNaaQ
-X-Gm-Gg: AZFdTZc0+Fqx/uNf6jvvfPeG3tza3rn3m8KSifeWLBqOqZXpNHsjVjqXaef2cjMleLt
- BhYhgmWmXLQD0nh6TwziSTAk8/46lYnVIfYXFOAmOM75UnL2jGMzu8yrGcOKziVNvEM0DG44UId
- 7UdNfwjCFWrBqWateZdb+54E2Ww18Zn6K80GSfgVaoTlZQdOImf/Rx607dHZbqg5Zwo7X0UGlhT
- maCY3qjBHwPffOWpbvwO//Di4NUaI+L+4mKuWtYw75LEtjMd15PlEhXBV7OaL/HmQNtmBlQNqeK
- jcNaKo6Y5EIMnPtZgWaJoT3zWIloiiWKRHGuTHpwgphTVFPikoy/TvmV1jPd23wPWW/TP4nMV4/
- 7z2P/79j6BP+kFi5WtAGsU7h6ey0IwHGr7fCswE8OKzgE7eo6XYpbMMWXB69QNTJhKZJqivGVZn
- vDWlfOBQalqjDl
-X-Received: by 2002:a05:6000:1789:b0:4d1:3fc4:c6cc with SMTP id
- ffacd0b85a97d-4dd7bf1e6b9mr181866f8f.15.1796662662834; 
- Mon, 07 Dec 2026 08:57:42 -0800 (PST)
-X-Received: by 2002:a05:6000:1789:b0:4d1:3fc4:c6cc with SMTP id
- ffacd0b85a97d-4dd7bf1e6b9mr181814f8f.15.1796662662277; 
- Mon, 07 Dec 2026 08:57:42 -0800 (PST)
+ AL+hErE1eBx5gY4KxJg6ijv4UYoq5ayLq7c36B0KGqw7JE0a7/yC5FruPCJicGXLWeSlGTZBIFjGMTAJpet4@nongnu.org
+X-Gm-Message-State: APuU4Z+Anew291EFea6I1dDPL0vXigJpI9M30rWzHwqIY21mjlFA32JD
+ 0LWVanalPad9PQeVspxPSndbogFjsefWDQ6GxvzKpLYnVKEx59sjPoWJB23VUeDmQa+9HmA+eZV
+ SdgSTxnH8KIOd/+ytZUAZqTEL5XHFMjjCv66pY/vomvV+9sRtalhYF59C
+X-Gm-Gg: AZFdTZdUmEiL8lnS9QtMEc6X+JeD/Vwwz/gr04ofP2etJxp4cpgpF3p3bw03/vrzZFK
+ t/QNMoIHmoCTdgOK9T1dHM19HUYz15qMu3Eo+YWdo+eLTxlGkuqb9WRsUGptI2y6vXNw0SyhQzm
+ 5lppHRTZ2sJ/aAdPPr7Xl61m+qTqeGR/Bx+N9BFOIJZd+wytUeu8JSOFO+YuMj7UKA3YtAVAj69
+ jga4pLHm1ZG1DMErogQPK6iQS4l7hpKIdq4uHLRvw+jDBxCnGnxnUIcZ+XQs+0nhJUd5NaMFv1E
+ bXPgkoRjD/yn+G7MR6p7zNzgOgkqPQgaMgcKs+d/ZVDQ+iaNGxdXeoJMDV1PDHV3EP3TOja7qww
+ x3ejXdXRiSllZiIaBEsLmjOIisM+rQvYKHck8hezUtI4yi2WBIJgoDhwKyaIh1mcAeFkGot9Ol/
+ VAcpXD+qadiGKM
+X-Received: by 2002:a05:600c:4712:b0:4a2:1a:a120 with SMTP id
+ 5b1f17b1804b1-4bbeb8bd512mr222826805e9.6.1796662678469; 
+ Mon, 07 Dec 2026 08:57:58 -0800 (PST)
+X-Received: by 2002:a05:600c:4712:b0:4a2:1a:a120 with SMTP id
+ 5b1f17b1804b1-4bbeb8bd512mr222826445e9.6.1796662678046; 
+ Mon, 07 Dec 2026 08:57:58 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:1292:d530:adab:2c08:97de:c619?
  ([2a01:e0a:1292:d530:adab:2c08:97de:c619])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d17302b0d4sm26012058f8f.29.2026.12.07.08.57.41
+ 5b1f17b1804b1-4bc06bec7cesm1661315e9.10.2026.12.07.08.57.57
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 07 Dec 2026 08:57:41 -0800 (PST)
-Message-ID: <0b5ee59a-b227-4ac4-b6fb-2efe3245c084@redhat.com>
-Date: Mon, 7 Dec 2026 17:57:40 +0100
+ Mon, 07 Dec 2026 08:57:57 -0800 (PST)
+Message-ID: <dc135db9-d9b1-43f5-bf4f-629762b3a15a@redhat.com>
+Date: Mon, 7 Dec 2026 17:57:56 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v4 3/3] vfio/pci: Wait for NVIDIA GB202 FSP readiness
- after reset
+Subject: Re: [RFC PATCH v4 1/3] vfio/pci: Convert to Resettable interface
 To: "Gustavo A." <gustavogyn@gmail.com>, qemu-devel@nongnu.org
 Cc: Alex Williamson <alex@shazbot.org>
 References: <179660504317.2273589.15106838060069064594@gmail.com>
- <179660504317.2273589.17190306817725839115@gmail.com>
+ <179660504317.2273589.32242299346586391@gmail.com>
 From: =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@redhat.com>
 Content-Language: en-US, fr
 Autocrypt: addr=clg@redhat.com; keydata=
@@ -143,9 +142,9 @@ Autocrypt: addr=clg@redhat.com; keydata=
  HQoPn9qrDJgsgcbBVc1gkUT6hnxShKPp4PlsZVMNjvPAnr5TEBgHkk54HQRhhwcYv1T2QumQ
  izDiU6iOrUzBThaMhZO3i927SG2DwWDVzZltKrCMD1aMPvb3NU8FOYRhNmIFR3fcalYr+9gD
  uVKe8BVz4atMOoktmt0GWTOC8P4=
-In-Reply-To: <179660504317.2273589.17190306817725839115@gmail.com>
+In-Reply-To: <179660504317.2273589.32242299346586391@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 Received-SPF: pass client-ip=170.10.129.124; envelope-from=clg@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -30
@@ -166,292 +165,69 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-23.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 12/7/26 01:57, Gustavo A. wrote:
 > From: "Gustavo A." <gustavogyn@gmail.com>
 > 
-> RTX 5090 can show a grey/blank screen on boot in passthrough setup
-> because GB202's Firmware Security Processor (FSP) can still be
-> initializing when PCI reset finishes, before guest firmware/drivers
-> touch the card.
+> Replaced the deprecated device_class_set_legacy_reset() on vfio-pci
+> with ResettableClass's phases.hold.
 > 
-> What was changed:
-> - Hooked into vfio_pci_reset_exit() (after phases.hold, once shared bus
-> resets finish), skipping when x-no-nvidia-fsp-wait is set, during
-> incoming CPR, or on non-display / non-RTX 5090 / mdev devices.
-> - Added a shared 5s QEMU_CLOCK_REALTIME deadline: polls config BAR
-> firewall 0x2b8 bit 24 to clear, enables PCI_COMMAND_MEMORY if needed via
-> a 1-byte raw config write (keeping the high byte's kernel-owned
-> INTx-disable bit intact), polls BAR0 FSP status 0xad00bc == 0xff, and
-> restores PCI_COMMAND.
-> - Logs failures via error_report() instead of aborting QEMU, and records
-> outcomes with the vfio_quirk_nvidia_gb202_reset tracepoint.
-> - Included x-no-nvidia-fsp-wait to disable the wait for debugging.
+> TYPE_VFIO_PCI_DEVICE and TYPE_PCI_DEVICE don't have parent reset
+> handlers to chain to, and switching to ResettableClass lets a
+> following patch add a phases.exit hook.
 > 
-> Link: https://github.com/NVIDIA/open-gpu-kernel-modules/blob/e6a2e01579fbbd1ca2ed43fef2ee2589e9bd8bd9/src/nvidia/src/kernel/gpu/fsp/arch/blackwell/kern_fsp_gb202.c
-> Link: https://github.com/NVIDIA/open-gpu-kernel-modules/blob/e6a2e01579fbbd1ca2ed43fef2ee2589e9bd8bd9/src/nvidia/src/kernel/gpu/bif/arch/blackwell/kernel_bif_gb202.c
-> AI-used-for: code (prototype)
 > Signed-off-by: Gustavo A. <gustavogyn@gmail.com>
+> ---
+>   hw/vfio/pci.c | 8 +++++---
+>   1 file changed, 5 insertions(+), 3 deletions(-)
+> 
+> diff --git a/hw/vfio/pci.c b/hw/vfio/pci.c
+> index cb7cc01..a4c0b77 100644
+> --- a/hw/vfio/pci.c
+> +++ b/hw/vfio/pci.c
+> @@ -29,6 +29,7 @@
+>   #include "hw/pci/pci_bridge.h"
+>   #include "hw/core/qdev-properties.h"
+>   #include "hw/core/qdev-properties-system.h"
+> +#include "hw/core/resettable.h"
+>   #include "hw/vfio/vfio-cpr.h"
+>   #include "migration/vmstate.h"
+>   #include "migration/cpr.h"
+> @@ -3769,9 +3770,9 @@ static void vfio_exitfn(PCIDevice *pdev)
+>       }
+>   }
+>   
+> -static void vfio_pci_reset(DeviceState *dev)
+> +static void vfio_pci_reset_hold(Object *obj, ResetType type)
+>   {
+> -    VFIOPCIDevice *vdev = VFIO_PCI_DEVICE(dev);
+> +    VFIOPCIDevice *vdev = VFIO_PCI_DEVICE(obj);
+>   
+>       /* Do not reset the device during qemu_system_reset prior to cpr load */
+>       if (cpr_is_incoming()) {
+> @@ -3954,8 +3955,9 @@ static void vfio_pci_class_init(ObjectClass *klass, const void *data)
+>   {
+>       DeviceClass *dc = DEVICE_CLASS(klass);
+>       PCIDeviceClass *pdc = PCI_DEVICE_CLASS(klass);
+> +    ResettableClass *rc = RESETTABLE_CLASS(klass);
+>   
+> -    device_class_set_legacy_reset(dc, vfio_pci_reset);
+> +    rc->phases.hold = vfio_pci_reset_hold;
+>       device_class_set_props(dc, vfio_pci_properties);
+>       object_class_property_add_str(klass, "fd", NULL, vfio_pci_set_fd);
+>       dc->vmsd = &vfio_cpr_pci_vmstate;
 
-
-The code looks fine now. The commit log doesn't and needs to be
-reworked/rephrased. Something like:
-
-
-     vfio/pci: Wait for NVIDIA GB202 FSP readiness after reset
-
-     A GB202 card (RTX 5090, 10de:2b85) assigned to a guest can come up
-     with a blank console. [TODO: describe environment a bit ]
-
-     According to NVIDIA's open-gpu-kernel-modules driver [1], on
-     Blackwell the boot FSM runs the Firmware Security Processor (FSP)
-     out of chip reset, and until the FSP has completed boot it keeps
-     the card's BARs firewalled. A guest that reaches the card in this
-     window gets blocked accesses.
-
-     [ TODO : describe what QEMU does, Wait in the reset exit phase,
-       etc. ]
-	
-     The wait is bounded at 5s, matching the timeout NVIDIA's driver.
-     It can be disabled by a new "x-no-nvidia-fsp-wait" property.
-
-     [1] https://github.com/NVIDIA/open-gpu-kernel-modules/
-
+Reviewed-by: Cédric Le Goater <clg@redhat.com>
 
 Thanks,
 
 C.
-
-
-> ---
->   hw/vfio/pci-quirks.c | 118 +++++++++++++++++++++++++++++++++++++++++++
->   hw/vfio/pci.c        |  16 ++++++
->   hw/vfio/pci.h        |   2 +
->   hw/vfio/trace-events |   1 +
->   4 files changed, 137 insertions(+)
-> 
-> diff --git a/hw/vfio/pci-quirks.c b/hw/vfio/pci-quirks.c
-> index a38a0e7..d146658 100644
-> --- a/hw/vfio/pci-quirks.c
-> +++ b/hw/vfio/pci-quirks.c
-> @@ -18,6 +18,7 @@
->   #include "qemu/main-loop.h"
->   #include "qemu/module.h"
->   #include "qemu/range.h"
-> +#include "qemu/timer.h"
->   #include "qapi/error.h"
->   #include "qapi/visitor.h"
->   #include <sys/ioctl.h>
-> @@ -1354,6 +1355,123 @@ out:
->       return ret;
->   }
->   
-> +#define NVIDIA_GB202_BAR_FIREWALL 0x2b8
-> +#define NVIDIA_GB202_BAR_BLOCKED BIT(24)
-> +#define NVIDIA_GB202_FSP_STATUS 0xad00bc
-> +#define NVIDIA_GB202_FSP_READY 0xff
-> +
-> +static int vfio_gb202_poll(VFIODevice *vbasedev, uint8_t region, off_t offset,
-> +                           uint32_t mask, uint32_t expected, int64_t deadline)
-> +{
-> +    for (;;) {
-> +        int64_t remaining;
-> +        uint32_t value;
-> +        int ret;
-> +
-> +        ret = vbasedev->io_ops->region_read(vbasedev, region, offset,
-> +                                            sizeof(value), &value);
-> +
-> +        if (ret != sizeof(value)) {
-> +            return ret < 0 ? ret : -EIO;
-> +        }
-> +
-> +        if ((le32_to_cpu(value) & mask) == expected) {
-> +            return 0;
-> +        }
-> +
-> +        remaining = deadline - qemu_clock_get_ms(QEMU_CLOCK_REALTIME);
-> +
-> +        if (remaining <= 0) {
-> +            return -ETIMEDOUT;
-> +        }
-> +
-> +        g_usleep(MIN(remaining, 10) * 1000);
-> +    }
-> +}
-> +
-> +void vfio_pci_gb202_wait_ready(VFIOPCIDevice *vdev)
-> +{
-> +    VFIODevice *vbasedev = &vdev->vbasedev;
-> +    VFIORegion *bar0 = &vdev->bars[0].region;
-> +    int64_t deadline;
-> +    uint8_t orig_cmd, cmd;
-> +    bool restore_decode = false;
-> +    int ret;
-> +
-> +    if (!vfio_pci_is(vdev, PCI_VENDOR_ID_NVIDIA, 0x2b85) || vbasedev->mdev) {
-> +        return;
-> +    }
-> +
-> +    if (vdev->config_size < NVIDIA_GB202_BAR_FIREWALL + sizeof(uint32_t)) {
-> +        error_report("vfio %s: config space too small", vbasedev->name);
-> +        return;
-> +    }
-> +
-> +    if (vdev->bars[0].ioport || !(bar0->flags & VFIO_REGION_INFO_FLAG_READ)) {
-> +        error_report("vfio %s: BAR0 not readable MMIO", vbasedev->name);
-> +        return;
-> +    }
-> +
-> +    if (bar0->size < NVIDIA_GB202_FSP_STATUS + sizeof(uint32_t)) {
-> +        error_report("vfio %s: BAR0 too small", vbasedev->name);
-> +        return;
-> +    }
-> +
-> +    deadline = qemu_clock_get_ms(QEMU_CLOCK_REALTIME) + 5000;
-> +    ret = vfio_gb202_poll(vbasedev, VFIO_PCI_CONFIG_REGION_INDEX,
-> +                          NVIDIA_GB202_BAR_FIREWALL, NVIDIA_GB202_BAR_BLOCKED,
-> +                          0, deadline);
-> +
-> +    if (ret) {
-> +        goto out;
-> +    }
-> +
-> +    ret = vfio_pci_config_space_read(vdev, PCI_COMMAND, sizeof(orig_cmd),
-> +                                     &orig_cmd);
-> +
-> +    if (ret != sizeof(orig_cmd)) {
-> +        ret = ret < 0 ? ret : -EIO;
-> +        goto out;
-> +    }
-> +
-> +    if (!(orig_cmd & PCI_COMMAND_MEMORY)) {
-> +        cmd = orig_cmd | PCI_COMMAND_MEMORY;
-> +        ret = vfio_pci_config_space_write(vdev, PCI_COMMAND, sizeof(cmd), &cmd);
-> +
-> +        if (ret != sizeof(cmd)) {
-> +            ret = ret < 0 ? ret : -EIO;
-> +            goto out;
-> +        }
-> +
-> +        restore_decode = true;
-> +    }
-> +
-> +    ret = vfio_gb202_poll(vbasedev, VFIO_PCI_BAR0_REGION_INDEX,
-> +                          NVIDIA_GB202_FSP_STATUS, UINT32_MAX,
-> +                          NVIDIA_GB202_FSP_READY, deadline);
-> +
-> +out:
-> +    if (restore_decode) {
-> +        int restore_ret;
-> +
-> +        restore_ret = vfio_pci_config_space_write(vdev, PCI_COMMAND,
-> +                                                  sizeof(orig_cmd), &orig_cmd);
-> +
-> +        if (restore_ret != sizeof(orig_cmd)) {
-> +            restore_ret = restore_ret < 0 ? restore_ret : -EIO;
-> +            error_report("vfio %s: failed to restore PCI memory decode: %s",
-> +                         vbasedev->name, strerror(-restore_ret));
-> +        }
-> +    }
-> +
-> +    if (ret) {
-> +        error_report("vfio %s: GB202 FSP readiness wait failed: %s",
-> +                     vbasedev->name, strerror(-ret));
-> +    }
-> +
-> +    trace_vfio_quirk_nvidia_gb202_reset(vbasedev->name, ret);
-> +}
-> +
->   void vfio_setup_resetfn_quirk(VFIOPCIDevice *vdev)
->   {
->       switch (vdev->vendor_id) {
-> diff --git a/hw/vfio/pci.c b/hw/vfio/pci.c
-> index 2aa6615..8919139 100644
-> --- a/hw/vfio/pci.c
-> +++ b/hw/vfio/pci.c
-> @@ -3814,6 +3814,16 @@ post_reset:
->       vfio_pci_post_reset(vdev);
->   }
->   
-> +static void vfio_pci_reset_exit(Object *obj, ResetType type)
-> +{
-> +    VFIOPCIDevice *vdev = VFIO_PCI_DEVICE(obj);
-> +
-> +    if (!vdev->no_nvidia_fsp_wait && !cpr_is_incoming() &&
-> +        vfio_is_base_display(vdev)) {
-> +        vfio_pci_gb202_wait_ready(vdev);
-> +    }
-> +}
-> +
->   static void vfio_pci_init(Object *obj)
->   {
->       PCIDevice *pci_dev = PCI_DEVICE(obj);
-> @@ -3912,6 +3922,8 @@ static const Property vfio_pci_properties[] = {
->       DEFINE_PROP_BOOL("migration-events", VFIOPCIDevice,
->                        vbasedev.migration_events, false),
->       DEFINE_PROP_BOOL("x-no-mmap", VFIOPCIDevice, vbasedev.no_mmap, false),
-> +    DEFINE_PROP_BOOL("x-no-nvidia-fsp-wait", VFIOPCIDevice,
-> +                     no_nvidia_fsp_wait, false),
->       DEFINE_PROP_BOOL("x-balloon-allowed", VFIOPCIDevice,
->                        vbasedev.ram_block_discard_allowed, false),
->       DEFINE_PROP_BOOL("x-no-kvm-intx", VFIOPCIDevice, no_kvm_intx, false),
-> @@ -3958,6 +3970,7 @@ static void vfio_pci_class_init(ObjectClass *klass, const void *data)
->       ResettableClass *rc = RESETTABLE_CLASS(klass);
->   
->       rc->phases.hold = vfio_pci_reset_hold;
-> +    rc->phases.exit = vfio_pci_reset_exit;
->       device_class_set_props(dc, vfio_pci_properties);
->       object_class_property_add_str(klass, "fd", NULL, vfio_pci_set_fd);
->       dc->vmsd = &vfio_cpr_pci_vmstate;
-> @@ -4111,6 +4124,9 @@ static void vfio_pci_class_init(ObjectClass *klass, const void *data)
->                                             "host kernel reports ATS as unavailable for this device. "
->                                             "'auto' masks ATS only when the host kernel reports "
->                                             "ATS as unavailable");
-> +    object_class_property_set_description(klass, /* 12.0 */
-> +                                          "x-no-nvidia-fsp-wait",
-> +                                          "Disable waiting for NVIDIA GB202 FSP firmware readiness after reset");
->   }
->   
->   static const TypeInfo vfio_pci_info = {
-> diff --git a/hw/vfio/pci.h b/hw/vfio/pci.h
-> index a863696..473e1ac 100644
-> --- a/hw/vfio/pci.h
-> +++ b/hw/vfio/pci.h
-> @@ -179,6 +179,7 @@ struct VFIOPCIDevice {
->       bool no_kvm_msi;
->       bool no_kvm_msix;
->       bool no_geforce_quirks;
-> +    bool no_nvidia_fsp_wait;
->       bool no_kvm_ioeventfd;
->       bool no_vfio_ioeventfd;
->       bool enable_ramfb;
-> @@ -260,6 +261,7 @@ void vfio_bar_quirk_setup(VFIOPCIDevice *vdev, int nr);
->   void vfio_bar_quirk_exit(VFIOPCIDevice *vdev, int nr);
->   void vfio_bar_quirk_finalize(VFIOPCIDevice *vdev, int nr);
->   void vfio_setup_resetfn_quirk(VFIOPCIDevice *vdev);
-> +void vfio_pci_gb202_wait_ready(VFIOPCIDevice *vdev);
->   bool vfio_add_virt_caps(VFIOPCIDevice *vdev, Error **errp);
->   void vfio_rom_quirk_setup(VFIOPCIDevice *vdev);
->   void vfio_quirk_reset(VFIOPCIDevice *vdev);
-> diff --git a/hw/vfio/trace-events b/hw/vfio/trace-events
-> index bfdaf22..7c64373 100644
-> --- a/hw/vfio/trace-events
-> +++ b/hw/vfio/trace-events
-> @@ -80,6 +80,7 @@ vfio_quirk_ati_bonaire_reset_no_smc(const char *name) "%s"
->   vfio_quirk_ati_bonaire_reset_timeout(const char *name) "%s"
->   vfio_quirk_ati_bonaire_reset_done(const char *name) "%s"
->   vfio_quirk_ati_bonaire_reset(const char *name) "%s"
-> +vfio_quirk_nvidia_gb202_reset(const char *name, int ret) "%s ret %d"
->   vfio_ioeventfd_exit(const char *name, uint64_t addr, unsigned size, uint64_t data) "%s+0x%"PRIx64"[%d]:0x%"PRIx64
->   vfio_ioeventfd_handler(const char *name, uint64_t addr, unsigned size, uint64_t data) "%s+0x%"PRIx64"[%d] -> 0x%"PRIx64
->   vfio_ioeventfd_init(const char *name, uint64_t addr, unsigned size, uint64_t data, bool vfio) "%s+0x%"PRIx64"[%d]:0x%"PRIx64" vfio:%d"
 
 
