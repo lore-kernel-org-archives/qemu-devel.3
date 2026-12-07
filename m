@@ -1,96 +1,98 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C017F606A68D
-	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 15:29:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FCD7606A33D
+	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 15:33:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=oVqd3xdd
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=y6Yv+747
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xaae0-0005ND-Gl; Mon, 07 Dec 2026 10:28:48 -0500
+	id 1xaaiB-0006Au-81; Mon, 07 Dec 2026 10:33:07 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xaadx-0005Mr-DW
- for qemu-devel@nongnu.org; Mon, 07 Dec 2026 10:28:46 -0500
+ id 1xaai8-0006Ac-DA
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 10:33:04 -0500
 Received: from mail-yw1-x1136.google.com ([2607:f8b0:4864:20::1136])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xaads-0006mH-Ts
- for qemu-devel@nongnu.org; Mon, 07 Dec 2026 10:28:43 -0500
+ id 1xaai5-0001VV-3m
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 10:33:02 -0500
 Received: by mail-yw1-x1136.google.com with SMTP id
- 00721157ae682-8b4d07494b0so45551687b3.0
- for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 07:28:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796657319; cv=none;
+ 00721157ae682-8b32daac9d7so22874207b3.0
+ for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 07:33:00 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796657580; cv=none;
  d=google.com; s=arc-20260327;
- b=fyr0bdt3J/Ni94udlYlPMa2PDq4jo8q3uxefZAhDt8H+SWXOOGr+JZ3uusi3ta1vVZ
- /vQ7YLR7jqRG2td9eVfndIsMOSGrzIhDPyvwg4lZxEcN8wZVqci+3cmm69ro1R3hcI2X
- TcshFkENXoPx9Uy86wflaS3DnLSV3QuabtG8UJMGAG/22oqgSzvVTtQsLTaDVtqedrSz
- NW5Lq8loxajgv9OMLlDaSJdRA8EVgkI3+zJp3+RkNZtJ9WpREyiNU3wCTTNjmEC0VB+B
- 5XfhipEq74n/w51BvZVWD0Y+jBnAE5WVPFvHu3pn5zdN0xLRF0YvQXNhvEMkA2LFCYdr
- tn6A==
+ b=s4+GnWKlN9dnT0BwKOw8wyHcvoBjFypSlTrk2zd+PKD1uj1zq0v6GJ5Mn25gfHMhR6
+ 9BTlgiJ6bWo9iHiG34Ag9nrKevQ+cy3HTO4oxaEwmg3QpeoRcdS9J1GB9e5YOe+WB1JI
+ A/uf6oMJETBln73cEAf0MAW7cmFOh+lk6m5ygD2J83ewATr+HXaOBjG1AjdtYhRMCM+s
+ 8hber4sgPS93WDdq0g7zDfrH3PcOUr177nUniekgzzuRFmJMo2U4G/KM3ZH5cjbPxidr
+ +vuusWD7MmBvakmy7Zv9JCX1jXbTrSgyCY+mSYV1lErLu9Ahs+Cp4ZpyrljBjyjNFLQa
+ 64Ow==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=cc:to:subject:message-id:date:from:in-reply-to:references
  :mime-version:dkim-signature;
- bh=9lK/xPkpScenuJIp0IHGzevxH1sgs3MSvhGo/Nx6+AM=;
- fh=ba+O/SXZIY3618CdFzaDddeJoVfuoOVrnHQ79Ck3x6o=;
- b=WLKh9MRjCmRccYLhTUZbiCrHyc1Fn97oZCYp5GnPElFrZw9K8HG9eYtmkUCls8G1YQ
- uO8r9ctRQyXpRgxIx75ST8CVUhHAu98digNBrx8cdWcpVeju9gTrqvck5wbsVkOlcgeG
- n/Qz1IOFiOfrHNZrVzXIWJXDE7g0KNKGUJWbtv0uy6jpvvxjdFWWHlYWSmjjvqzJOYDL
- 6KjRsQhnkR3oW8MOidjZDnN1+Eml6vkEsiXdptxCgefsCWHKRnUHt4+cKtALZte9xuSK
- VRJ45/7q7pNxQ77quhCw/P44b/wyid7bt8s+Mv1I/NfHwvL5oFZMyxMy56gQ7NEVMXlf
- eFlA==; darn=nongnu.org
+ bh=KG5iU6vPoiFk956He6GgJHS10j2Yl19WjzM5qsQs9ek=;
+ fh=zze0eabEBVLvNEF16EGLeRfjrqzkjC5e2nYUBcki3g0=;
+ b=pMRtIgih4RyTRhDOkWUv1+NC58SuIN9Z6bkcThyL1ejuLy2zV34TuFl/Bd4P3uSerD
+ NyYWeq/uD08Uj4miy6tSCqQ8m8gJSRXYgchqazDXdgJTOl8PCiwHrWiNapUCZ1vxZehi
+ w0PFm2eL2xwDE9wfBBj4qsDhSeDDIsldfaRintq1lETdnup7vL/oc4NiVdX6HCXza5VV
+ NUKrVM1xY23DFRwacNJIV6ffUoBaoKU9/gqCQzCCuDNau5HD7B2FDlCUTZgbfwzYsb02
+ L7COFhg25lh6BMrUDURoVdVDvjoRwig4YSewgnFtYoN/Kq8M3OcdcDs3KXeL1WiGbHYc
+ wrrw==; darn=nongnu.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796657319; x=1797262119; darn=nongnu.org;
+ d=linaro.org; s=google; t=1796657580; x=1797262380; darn=nongnu.org;
  h=content-type:cc:to:subject:message-id:date:from:in-reply-to
  :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=9lK/xPkpScenuJIp0IHGzevxH1sgs3MSvhGo/Nx6+AM=;
- b=oVqd3xddn8MWunu7v5rTFwCSl7OqmK2vkX+jEXqY9LX/+XkWevuoHVK3541IdShuYV
- uaFtMCGmLC9ZYryNKKO1Z0h/dV0tSmHfQUtein2fMBM27eHLdYPoooJiUPXSjkkF6Q75
- vDLUK2p5a//741VV36c79cRyPMA9hOAQIQTyV3EtKawX6xjP4pbeccQVFRzikVA9qFqL
- E3XAjjS2QbpiytFhKq5luRql2lCoDYDYPViNWJH+EUYUpahZQvyj90OzrQfCdoyrVaJO
- UZddCMQ1/QG4s9jhsh/69M9BYFE9owszSOn1uX4GMUChq93nqh0a49C8M2v9Fl4xsJZQ
- K5fw==
+ :content-type; bh=KG5iU6vPoiFk956He6GgJHS10j2Yl19WjzM5qsQs9ek=;
+ b=y6Yv+747f5bih98Gb5q80RqXpolwEpLwDbuD5zdcqQaXHPPB1OCJb8l+HLbO6w1oW2
+ yutn4bbMFnHCfibtp1J7PF8rCg8K9fi9fFJA6igh+HFXR3RxeKf9GNvXUWaTVxPC4EtY
+ StFAeYuGb1klS4Ue6uobUnbPHx9q/dEBIQViwzhFRBq/0+Y9sUDshgLCPN8h0N7X+cLT
+ 33dhP3QkY7lbBYvTuzpO/xw9L2tB3KotZ2YmUtJkQdv1HBMv+5/AZBa2Lg636JcId6Mh
+ 0HedCjeaOzuIMg7ZRC1ze7+OxRHm6lSNSX6tlYH5FAgkstELWB5OtbJZ8CEcS+MfMdQV
+ KOWg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796657319; x=1797262119;
+ d=1e100.net; s=20260707; t=1796657580; x=1797262380;
  h=content-type:cc:to:subject:message-id:date:from:in-reply-to
  :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=9lK/xPkpScenuJIp0IHGzevxH1sgs3MSvhGo/Nx6+AM=;
- b=oX4jBgLu9fi3koDbSktRrQ9nDaxLRoq6cKv0T42iaX/0J44eeJzUzN7m/+kuVpNp3n
- sSHhhx9nT7XemPdgzlZ+2nJuQQnDJCcuPkETgdXXAuQWnPJD1Foh7xzsVwEw0RssE8mv
- jgCMsbUUApJu9h4ZztTya23ex9KiqTq56bn+Itxd0MNDMzvdMbsDe3DTDyINgEEkNU2K
- 4V7dpKiepi5cMLSqlRiW7wX/3okzSue8HmJoPxWWhlp6lOsWOetWlMbpvsRNkqdLBFSj
- KdeQqnviqaqGX7X3XnwFhaHZWnfvTCpikz8IxlfucLaI+/jXeRC6a9O8geGRXSfzZDf/
- MyqQ==
-X-Gm-Message-State: AB4q+uF/T5VIrCt9mkRKGbXHkebTt+E32Ic7NnOtZLob07Cl2F/15+RK
- FaqMNE+amorB+r5U7IAUg6aiBVJIjpITS/QcsvxWN8jVTm04I/5RET42tYbkTqOdruJ7y3sTHsM
- y9jzX+YGtyzVY3MzaxuW60oc9FfhOBE9KcoSji/BN1w==
-X-Gm-Gg: AZFdTZe1Hvgq0iao0sXpZhqxWuHhyfa6baTPwxhMhSm/1t09BRfugGp8AK/RXNq8Pro
- st9K/1ajuOuVKthrXE+c+jgnrMtuB6ZFzby449SCKQPNzkWKp+h+A+83X9VWDeStjWq0AORYz+N
- B0yGYcJW7EWEhOnbKYXjsc5rBkd9nTlHXlzyfDd0XsYQz+GcxXCCyERJgfi4fGQqLHHoF3n++wU
- Kb8z5O8RkNC2eNPMi8ZzQDHOGXyyqHmrKeTtpLlBbkZFnD6XQcgQ6Y/FZeNdriKJQxSwFzcFD4e
- 888qaVv6Dn+qwD2wTYGt15q8AEuUqi5qfNcQjgVa83JeY1MmQLIOR2Pt+bL6kDu4XeYdOh6i8Ph
- uR6M7QFzAhsWzFJyDlDhiWzvG8roS66UuhryLgR3on6wxbVhjoxHUi1xAPxq1JuHnUBwsfJf5el
- jAxVl1NyNU9Ps5g/44zZB4kcXovIWVazAum2gEfauG6w==
-X-Received: by 2002:a05:690c:698c:b0:895:8474:3c6f with SMTP id
- 00721157ae682-8b658c04ec9mr50002397b3.0.1796657319425; Mon, 07 Dec 2026
- 07:28:39 -0800 (PST)
+ bh=KG5iU6vPoiFk956He6GgJHS10j2Yl19WjzM5qsQs9ek=;
+ b=LXdEjfpvFvdu67qoZ5gOV872XgAd/9ARi5KIKVrWJx/Q7YGa3PPxW6NQv7gjSVQAVF
+ iaUC/QIYKINhhgHrlfBDgOQjykrJA9hY8Z7C7Fy95usHXF8ta1XS1ovaq6WldmX1AOdy
+ Zi9dakSeWDhQlpaNsU4Rfmyvct5pEr1dlGxzUUYrY1drvFuylT0qEwWdqRslqfrKW5c2
+ ZLhED0PZ5zRxnclynoVuxU9ZOmfmaFEfcFVkIQYv9gHnr0jfqG/pD4dyyfGJs4dy/g9o
+ 8mgYvlOSvut/pkllqbo2R8gT1l7YcWZBpDI6MKSvfehgkHfpXVLRWJ0Wf/kO+0/6X93C
+ rX6Q==
+X-Gm-Message-State: AB4q+uGdJBMX9toGKaydctH8FhIH90Dc5BzMWR0ocwkx9MyoIiZAXGVL
+ E1e2DgI8ibggdg2Mrj+QtRkJKclup33S7Auz0NvUD5NYJOfjj2xNOMI9bw8gIpeEcv7Pvc2S21T
+ JmmByxClUKrQk8wkfXRhk/Xnr5pU4bPdE1AUI5HAINfclazjPo5oz
+X-Gm-Gg: AZFdTZfPPM6xnIoXDmcZJMVs8Aq3B/IXaSca2qulYGvdhityLFrLzOaDrtAeB86WL4m
+ VlUxTKQ0RT7jfdAk1+8AL+kJ/NcVFU62mY314exVn0vQTg0SSUp1ONa1As0mOkbeHiZ84yVLMns
+ nwmX40/BYc7exZU6n8s0pbtcB57NVUDe+I6t/KcL52IEum8/12410+9fJ2ytWQrvl+0VOtEhNxb
+ oX+lcbpb4DCvccafL6KIBhi3tikuZC9LUBCAlxO8P6WZw+Q2UjhnDjWPJoLCKtUo9xl/5xTl4U1
+ v3FDYx1pz28l/OfuGlVwohRO5v2itk9oWe1N0sfCmf9f3uKiKOa1BkTwBRWQ/f4hWjfFoQ/Xn/q
+ n4OLe+Xmj3hJEC0vgZIaQi6E403RlxE5vdJDYi/9DDM2pP/yIR1PU0vjB0SxH3AsB7KHdco410v
+ skZPjj05cJXpj5bnqulClgUg==
+X-Received: by 2002:a05:690c:4806:b0:87e:645c:182b with SMTP id
+ 00721157ae682-8b660d973c6mr41531127b3.26.1796657579854; Mon, 07 Dec 2026
+ 07:32:59 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261203-feat_haft-v2-1-dca67710a28e@linaro.org>
-In-Reply-To: <20261203-feat_haft-v2-1-dca67710a28e@linaro.org>
+References: <20261106170158.3858169-1-peter.maydell@linaro.org>
+In-Reply-To: <20261106170158.3858169-1-peter.maydell@linaro.org>
 From: Peter Maydell <peter.maydell@linaro.org>
-Date: Mon, 7 Dec 2026 15:28:27 +0000
-X-Gm-Features: Aa3M54rMNj680AhKW5CCztd5MArcMA5F_VtT3WbnX2F0Z1GET9aoL0tFWTZNgBE
-Message-ID: <CAFEAcA_JFdPqCt2bXUtSGu1ke_JnNK2gR2JTZSeYnZYQefXHFw@mail.gmail.com>
-Subject: Re: [PATCH v2] target/arm: Implement FEAT_HAFT
-To: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
-Cc: qemu-devel@nongnu.org, Richard Henderson <richard.henderson@linaro.org>, 
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, qemu-arm@nongnu.org
+Date: Mon, 7 Dec 2026 15:32:48 +0000
+X-Gm-Features: Aa3M54rFckI0sNyAvVPQ0UXU-rqhpbbO6EjyD-WJnGBSs_W3e2P4566zIjSg0po
+Message-ID: <CAFEAcA_D4g=GOWq6cRp_0PtK2WS0+Mkee6X1LDGJFq0N0fKpYQ@mail.gmail.com>
+Subject: Re: [PATCH v2 for-11.2] docs/devel/testing: iotests check script
+ should be run via 'run'
+To: qemu-devel@nongnu.org
+Cc: =?UTF-8?B?QWxleCBCZW5uw6ll?= <alex.bennee@linaro.org>, 
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, 
+ =?UTF-8?Q?Daniel_P=2E_Berrang=C3=A9?= <berrange@redhat.com>
 Content-Type: text/plain; charset="UTF-8"
 Received-SPF: pass client-ip=2607:f8b0:4864:20::1136;
  envelope-from=peter.maydell@linaro.org; helo=mail-yw1-x1136.google.com
@@ -115,30 +117,33 @@ Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 3 Dec 2026 at 09:15, Manos Pitsidianakis
-<manos.pitsidianakis@linaro.org> wrote:
+On Fri, 6 Nov 2026 at 17:02, Peter Maydell <peter.maydell@linaro.org> wrote:
 >
-> We already have hardware access flag management[0] so it's just a matter of
-> get_phys_addr_lpae() setting the access flag bit in the table descriptor
-> if necessary.
+> The iotests section of the testing documentation suggests directly
+> running the "./check" script.  However if you do this then the
+> script complains:
 >
-> [0]: added with FEAT_HAFDBS support in
->   <20221024051851.3074715-1-richard.henderson@linaro.org>
+> WARNING: iotests is being run from outside of the configure-time python virtual environment
+> [...]
+> Please use the meson run script:
+>         /home/pm215/qemu/build/x86-tgt-san-dbg/run ./check
 >
-> Signed-off-by: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
-> ---
-> Changes in v2:
-> - Correct TCR2_EL2 case (thanks rth for pointing it out)
-> - Link to v1: https://lore.kernel.org/qemu-devel/20261202-feat_haft-v1-1-eda8a1a90816@linaro.org
+> Update the documentation to match this.  While we are here,
+> standardize on "run from the root of the build tree", which is how we
+> generally document running things under "run" (e.g.  the functional
+> tests), since the iotests don't have a dependency on their current
+> working directory.
 >
+> Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
 
+This didn't make it into 11.2, but as it was reviewed I have
+queued it into target-arm.next for 12.0 (with the typo that
+Eric pointed out fixed).
 
-
-Applied to target-arm.next for 12.0, thanks.
-
+thanks
 -- PMM
 
