@@ -1,91 +1,144 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F080C606A31F
-	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 00:58:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4799606A31F
+	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 01:52:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lja1mJIH
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=3n6Se6K/
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xaN3S-000600-2T; Sun, 06 Dec 2026 19:58:10 -0500
+	id 1xaNts-0007nR-5L; Sun, 06 Dec 2026 20:52:20 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <gustavogyn@gmail.com>)
- id 1xaN32-0005oO-QU
- for qemu-devel@nongnu.org; Sun, 06 Dec 2026 19:57:48 -0500
-Received: from mail-dy1-x1331.google.com ([2607:f8b0:4864:20::1331])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <gustavogyn@gmail.com>)
- id 1xaN2y-0004m6-E4
- for qemu-devel@nongnu.org; Sun, 06 Dec 2026 19:57:41 -0500
-Received: by mail-dy1-x1331.google.com with SMTP id
- 5a478bee46e88-38747f42472so4536365eec.0
- for <qemu-devel@nongnu.org>; Sun, 06 Dec 2026 16:57:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796605057; x=1797209857; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=2fath2f8eCCbUBU84EBM0Jha/k2kpxiDOjk0ZKU6IL0=;
- b=Lja1mJIHfWy8C86sNGDgl/VwVILc1IPHQQmknq3kCtLGQVZwxJdU5GvWDiwTzF8eGr
- vm3kqcOEFV8Pho3g1lmXIJ1kaVR2uhhWo5p6jORfqlKRbeWKIQ/QztX8T2tYeMsemNUX
- 3PQ07nbItP9nTV7Mc4tJCzQEluGCbO2hyFxh4XjWHS2xp/52dwZOrSS8g5YRSgyryMl4
- if7yGR0lkXskNkqTyMZFBZRq5W8VOa8+z9K9/2iGw9KILudOa3jQa8HfPtyu4U1n6RHu
- hvb5tWpRr545+C4pR2jvq+SCfYKBlZEehEmaPPxIPbixEGkFs6USkTDF++ZFL4phCSHy
- jseQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796605057; x=1797209857;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=2fath2f8eCCbUBU84EBM0Jha/k2kpxiDOjk0ZKU6IL0=;
- b=k4R7KouN8W47iDzwyqBHjzB9reR2DNzCoocV0a7uBhnDkbS4P0Jr7mIpNo1a88p3uW
- N4OWTMjuXOprO89PzFllo21d5wesFBGvzwO29I/SUxoPNY1Y0VMkwvNSZAoJ5QGtK1R2
- Ftkx7S+0rBLJeO4EpDKZ15euIPZbTQh6KEuwjHyyrXuW6f5yOTFWkiWhvorsqYZq6yhf
- dEs09qkSOmQlTy63Y9ehd4ojpXXPxtsteDy+YFp9mQTk6quTeH8tuqrkYVdEtMFj0VuA
- tMop70hOKSCGpLjOWxdiLBgu7WkIjpILICdTRUmLLwZtyuo6E3AMDAoPqWiHvDG5oMxH
- ltxw==
-X-Gm-Message-State: AB4q+uFIkXOpCu6q/fQBgjklK5JPAXP73bMI3TuxkmBHA2mFgC1MK031
- 8zC8siPlCqlZNmkjjdDb28ugcNgY9JLP/g33qpY2R8NMCi5fcmsZrLUM2eUZQA==
-X-Gm-Gg: AZFdTZdGTyz+L98VaTQhR+Ik9A+rqGSg8DMerH6eTC2e8Vr2OOfUWjQJc5Z8/ozzLAt
- Yuqg6SBBmBUQUAG/pfQvpISlaG7jPNujdL/I03pOnhRGYsD3i1DGXV5WLPNQRDsbqEHFbJhjICQ
- CStWR/zSgGHCMYk8eZhVr3MfYd2GOC0PgEgQzRkLOo7Y7EW+IlFDitub5z8RdHiMq1+wn8GjLw5
- qWLPfY9tVGFk3f6br2bnMy6vkLs8yE0tg0Q/XlYDVD4cWEQJBEC0+cOVKG76Si2p79kLs+H30Q5
- zpbYrLsoAoGC+30VMcpIqRc1hSB9hXYXb0s00/VaUoruuH1o4qJvbiP5AM4RRAHvnd3Ul3XToZ2
- 1/S8mRuK5K1hVfYw3mBpG9MaoQLXeu/iSdv+FsBGNk/AbmSsNiIqivMFy+ScGFGvllFGcPwmJVT
- Q8oFd6PAEUHtXGXl8Pm+b4v2wm0b8ig5E2GGyNNkmNhd1V6b6plv3XVS4fbQPU1dbQIqFd0FeM0
- 3sxAKycm1Arjy0M2le/9j4oyevUK7kSVZK7U4lD4OdbIUONp3qQQe1A4D5jMj2HN975P+AsninU
- qq1p4g1RU13mAxdldfpO6OxNBgPbInd+z4M+AY7RHW6h/8T91JetiaBLMHMC
-X-Received: by 2002:a05:7300:cd9a:b0:386:b526:24d1 with SMTP id
- 5a478bee46e88-38752139bf8mr11438807eec.9.1796605056588; 
- Sun, 06 Dec 2026 16:57:36 -0800 (PST)
-Received: from [127.0.1.1] ([200.9.19.104]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-3875224312fsm36410634eec.26.2026.12.06.16.57.35
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 06 Dec 2026 16:57:36 -0800 (PST)
-From: "Gustavo A." <gustavogyn@gmail.com>
-To: qemu-devel@nongnu.org
-Cc: Alex Williamson <alex@shazbot.org>,
- =?utf-8?q?C=C3=A9dric_Le_Goater?= <clg@redhat.com>
-Subject: [RFC PATCH v4 2/3] vfio/pci: Export raw config-space accessors
-Date: Sun, 06 Dec 2026 21:57:23 -0300
-Message-ID: <179660504317.2273589.14858104366397668159@gmail.com>
-In-Reply-To: <179660504317.2273589.15106838060069064594@gmail.com>
-References: <179660504317.2273589.15106838060069064594@gmail.com>
+ (Exim 4.90_1) (envelope-from <Honglei1.Huang@amd.com>)
+ id 1xaNtk-0007kA-FX
+ for qemu-devel@nongnu.org; Sun, 06 Dec 2026 20:52:14 -0500
+Received: from mail-northcentralusazlp170100001.outbound.protection.outlook.com
+ ([2a01:111:f403:c105::1] helo=CH1PR05CU001.outbound.protection.outlook.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <Honglei1.Huang@amd.com>)
+ id 1xaNth-0004Cl-1u
+ for qemu-devel@nongnu.org; Sun, 06 Dec 2026 20:52:11 -0500
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=mzNrXI9fAeXIYzSMkFlMy/FRLbouulalVvN5WBqD5hsGn3wvT5dKT6zw0F86WrJXoCNkReSJ7ju75LiKMt1oqtGI988DCQjeiajXLR6Qcws3MRIynnkvPanjAhiULL05f52OglwCscBuRFeKQX1x3F68cGXq8nGjpj+zll3OTU7SX0kOhV0WEmy9c74PcDrBIefp7i317gWwV9+djnIlhI+eAVj7PSNUDjYNqILZZvoWuqFOE9ARrYv6CI6BUQd90r8xaMyI+0x6RzhbjZKVril/LgzJIQnnGPvKggg+EQ3glPcTwQUL/JZGTlIxH1YkltEAy+2Um5bb2utytrusZA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Lg1MElXYO9ziCiAeg6rXMgaSPOHllZW66WCbV7Je5wc=;
+ b=ABn2pczXx4TNzb4wGkuLsu5DmVU8c653Fw6SG9vZ2aP9LnCA8Kw3/n5zux+aWoF7y98xWyuIxpsmndSbzpPV4aSKYwr/1xvbEanhsSuXOxwGnRr9zYV6mGBEi1bS21RU5AAcmK7A9x+s6RR18lh8gQMUcR2erbtOMxw8ySNqDKe/es3uAl2OJQx37bGctt6kF1A6zPcfwqC53O5ZxbNHYC1FRl1xH16jaDS75HMz0iHOQo8H6xVtL9qdhZLI0YmIut5cAJRb3A8I7t6aVBxGG5tFJZa9cTAuT9HKSLB1uBvyFHRlvyQDEdkW6XdTaiw4hbEDwbfy8CJu7XJgYRuaOw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Lg1MElXYO9ziCiAeg6rXMgaSPOHllZW66WCbV7Je5wc=;
+ b=3n6Se6K/HNAex5z3LZdL4oRVwUwP6YOHeSpIFyPiW8/n1hxaszSRZdKIuQAO14GVyKycduQdrB09aM+pfdtE4xbQJIFPWgZYw3coDKc/44i8CLBXTYEJOTGXSlW9mYf9hgV3UU33P5DVHO2EJCvahxviP86uZTUn8uhRjNS71Ho=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from CY8PR12MB7170.namprd12.prod.outlook.com (2603:10b6:930:5a::18)
+ by BY5PR12MB4260.namprd12.prod.outlook.com (2603:10b6:a03:206::22)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 01:51:57 +0000
+Received: from CY8PR12MB7170.namprd12.prod.outlook.com
+ ([fe80::7565:bdd3:383a:de5f]) by CY8PR12MB7170.namprd12.prod.outlook.com
+ ([fe80::7565:bdd3:383a:de5f%3]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 01:51:57 +0000
+Message-ID: <8434de27-4058-4c2f-b84c-3e1ad7598444@amd.com>
+Date: Mon, 7 Dec 2026 09:51:50 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v8 3/5] virtio-gpu: remove the artificial IOV mapping
+ limit
+To: =?UTF-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
+Cc: dmitry.osipenko@collabora.com, odaki@rsg.ci.i.u-tokyo.ac.jp,
+ Ray.Huang@amd.com, mst@redhat.com, cohuck@redhat.com, pbonzini@redhat.com,
+ qemu-devel@nongnu.org
+References: <20261203014352.1792475-1-honghuan@amd.com>
+ <20261203014352.1792475-4-honghuan@amd.com> <87o6b1xl8i.fsf@draig.linaro.org>
+ <84c11e09-3926-4b93-9533-cb83439374d7@amd.com>
+ <8733sar76a.fsf@draig.linaro.org>
+Content-Language: en-US
+From: "Huang, Honglei" <honghuan@amd.com>
+In-Reply-To: <8733sar76a.fsf@draig.linaro.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: TP0P295CA0052.TWNP295.PROD.OUTLOOK.COM
+ (2603:1096:910:3::14) To CY8PR12MB7170.namprd12.prod.outlook.com
+ (2603:10b6:930:5a::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1331;
- envelope-from=gustavogyn@gmail.com; helo=mail-dy1-x1331.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY8PR12MB7170:EE_|BY5PR12MB4260:EE_
+X-MS-Office365-Filtering-Correlation-Id: 933b57f8-c856-4b76-78ac-08df5404ad24
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|366016|23010399003|376014|1800799024|22082099003|18002099003|56012099006|261028144727099003|261022105027099003|261026121527099003|261026140227099003|261021123027099003|261021121427099003|261102123227099003|10067099003|261009223027099003|11063799006|4143699003|5023799004;
+X-Microsoft-Antispam-Message-Info: nXRgbrKIXt5CKu6cc+NctdRkV0GBPlLLGDMDpC2b3O00GKX+6027toWkRHLze3e/u8nLX5BWmOa7O1A6PzXrwv0mpS/hSO+YP1xC3iU6H5ZJtNkzJCAZANpn4wsjJDMNdltJmR33lUuwVBoB4usf6eLQh3bsiAQkpmMSANbgnaPC16NjVQNOy8dl0Rp96GKsFZeTDe7OZrDOk0mAb33VUe8vf50yk3L3hvD+C8YPI4YiQejy78trszVGyRuCmxJJ/8WGreJ5hDh9jcJXtmnSAB9G4TSFrHaBz6K0a6yEvmrzti29V9GgNPv0MidfOXzM8QUCMSas/2QdYiAsXSOKy1tpsComRYWpUnAdUj4m8ZzSGOUX7eospkR9ohNoIg+WbUlSFz69U+HLxBhHgbalvSth1r7kbqu/JsD3MUArRqvJ3ZWewdKznLlttkG8c++AlPfZBsam/S428UZxruynfMp6eLcKWhrhJAXZcKQ5Vy8nZr75GLGmC6O5gS6y8xgGFI1Ua0dib3lhZm8eok7KacClNUJiQUL0uKsYQ1e2zhu7vEkYWYYpqfgiS7lv37lnSgYWaUr9zy9X1P2IjcUem0+0hgTxOP+j4iHnArhSKlsTNfnF27HeoFaYpUizKXYy
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:CY8PR12MB7170.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(22082099003)(18002099003)(56012099006)(261028144727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261021123027099003)(261021121427099003)(261102123227099003)(10067099003)(261009223027099003)(11063799006)(4143699003)(5023799004);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?NDNHYmVsTjJpTVdoWmoxdC9WTzZFeUxNRmZWMXZMQlVGRFVRMTR5OEZHdExh?=
+ =?utf-8?B?SlA3YStWbXBIRW1QRUY2TUZMTm5GUmg5TkFYNDk1RFhyUmhUQmVFTUVYamV3?=
+ =?utf-8?B?bmViTzhnOTdmTkVBUkgwN3lFRXdzQjNadW51dXAwK0E4N0R0NzRrMmUvOExD?=
+ =?utf-8?B?NGp5emZNV0wwQzNyRm1SODl3ZWt5RGhiODBGdGQ1eE9XNEhqMks3NDRaV1hV?=
+ =?utf-8?B?R0ZCTVYzR0xlWloyOXlpOWRKQjRaUTFkQW91VXM5SzgydEpsN016MXFBcEJp?=
+ =?utf-8?B?Y2tLZjhpSjZBMDVRL1g4RGdTZDZaZjdqODBydE9GNjYvaGJ0ZlN6THo2SHM4?=
+ =?utf-8?B?UTJKV0lGd1JNQ3B2KzVHakF5Zzd3ZXNOaGg1b3dyTWJXZFIvWnR0Nlg2Nkt6?=
+ =?utf-8?B?amdwemwyMFFsWlRaUnNWNFd5bjBVNnU3MjUxNWtQajh4M0dtUzh1V2pXQzFt?=
+ =?utf-8?B?OUx6S0pVQ2ZFd08zV29aKzNyNEs3KzlvU2hySEJNRmhoRGMxRFhUdzB4SlVy?=
+ =?utf-8?B?R296ajVJM3luUTEySWtoSWpzR2hBWUdEdWJFM3ZXakk0c25oNFBzNUZMWXpy?=
+ =?utf-8?B?ZHZmb1pzTXhuWXpQVDJRWDV0TDJMKzRpdmQyNk9pL3NqdnQwczdlNUJxM1JJ?=
+ =?utf-8?B?SnFFZFVvbmdmUTJmUVZtdmMrdGRQSXNKdE04YWNLT0cxWXJ5ekVMNWQycG1O?=
+ =?utf-8?B?Z2d4clZxU1FFWVo2b1lBbWxFcG5yRHVHOFFKQ1ZYdC9icENIMFAvcGhtdjJw?=
+ =?utf-8?B?U1ZiN01NRFRGb2FEeDZ0QlVBK2dpdDYzZDFHd0N5YS9JUjlzWGhkT0dXc0Vk?=
+ =?utf-8?B?UFhMYUJldFU4SFhjMHhMMjZtdFU0a2x3b0lUbUw5Und0czlGYmFRbmhvOEY3?=
+ =?utf-8?B?RmRsMzBiMmNoVUFCR1hZaTdhcmthL3VoRlJWaWFGVmpqd250YzNYclNmYXRP?=
+ =?utf-8?B?dXoyQnZXL0RyWS9uWUJrTGtyOGwyNFBXaE1UUzVkYjN0blNrNW5DMzBkUzEr?=
+ =?utf-8?B?elBvRG9sMkFRY2pta3pFcmEvK3E3WTRkdStkQTBNd2tqSDJqQ2hrWVNrbEVP?=
+ =?utf-8?B?WFNkR1FGNmg1ckZPZlRkYU1zc2NDblNJV3d2eUZ2eUdVUndxdG9CQWFMeTNt?=
+ =?utf-8?B?dzlXcnF4cm5oMS9ETG1RVEJGNFd4ZWFySnBtdzZ3MEFIcUlkcmtVdXBUY1lX?=
+ =?utf-8?B?VzZ4VkJzN3dnVjhrU2xVWllWY1N0QWRhcCswZWpkaWZ0MHBXWWFLR0pSOTht?=
+ =?utf-8?B?bFlmYWNjMzlVUGNrSlhGUCtMaTdJNDNOdmtGMVBXdDRmY3BxVHpLdG4zYmhz?=
+ =?utf-8?B?c2pWbmNzYzNtNCtpdHVDa25LZ3hIbVBOWmNPQTAyT2V2OGUya1BKTzFDR2ZF?=
+ =?utf-8?B?c05tR2FVSHlacW5MVGxWaGwrdlRQb3hmTFdKRmtSejRvZFhvNktHRUtHU1pW?=
+ =?utf-8?B?b0FqWlcxWEFqUlp6bVJ6UXVZTFFhT01PV3JrS20vRGRZRjlHVTZ1R0FvY3Qx?=
+ =?utf-8?B?NmlzTVNvT295NldCaTk2MDlIdmxZRHErZjIrM2xzVTVISndmaUxoYmxucDMw?=
+ =?utf-8?B?MWQ4a2J1TkxJNUVQUElDV3FRWEhick9XOVhNcytOOCsvZ1pYL2RranZIUHNa?=
+ =?utf-8?B?cHpxcUJjcVhFWFFXd25hU25zUkMrNVg4dit4UkFNbXZnRjE2U3FLM1psc2sr?=
+ =?utf-8?B?TzFGRURGTTJGWUVWaTU0dVY4VXMxMXk2ajVWd00vRFhFYTdyYWdDLzZKWXhL?=
+ =?utf-8?B?eENodmVoUFNCVEhlci9Ya2ZocUI0Y2E0V3Y4TGtVQlJhVXVLRTEzVXZaclhV?=
+ =?utf-8?B?R2huSWNwSG1va3k5OHNWTXNYSXhiRzFCSW12bkNISmVBaTc2MC9mMXZHQWhZ?=
+ =?utf-8?B?eFI3MXExbEpaZGE2Vjl0MjVyRnYra1RKNmppOHRraHY4WE9vU3hGdUNvSzhH?=
+ =?utf-8?B?eTBEQUlGVXZsRGhxNXg2V1ByaVJmTVM5YnhuUWxNejBjYkNFdGNJT3BKMmJO?=
+ =?utf-8?B?Y0dSR3l2YUZhcWJlRUxvZXBjZXZRd3VORG1DK2pnMFM0QmoxbW43NHd1Umdo?=
+ =?utf-8?B?d1VuTlFrcnV6N0UxV1ZvMmVLQy96aXlab2d5YVdKdFR3UnVFblR1aUlGeFQ0?=
+ =?utf-8?B?TGtYMmRqY1JFaXBtQ0ovODZFNEpKUWVWNWtOZ3FjRVpNK0swc2ttMG9iZkM1?=
+ =?utf-8?B?TUZId3M4SHdnb2Q1b2s4OTQrTVFPUExYZml4SHdNeTVpWElkcjlPeHBTN2c4?=
+ =?utf-8?B?THZ0eU50ZElIS1NLc0xlcDJoZDZmOG9RYVRHdDBXUGZIQmlyOERrUk9Oc3FH?=
+ =?utf-8?B?RGVjY2ZxZnJLU1R2cjR4NSsvUXVVWVBMSklZMEFGdnZVeFFIZE9sUT09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 933b57f8-c856-4b76-78ac-08df5404ad24
+X-MS-Exchange-CrossTenant-AuthSource: CY8PR12MB7170.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 01:51:57.4001 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: q55GZ8Pqzsb0i3mQxSmtCW59yKl4RlPouRPB4XKv8pM0m4gdDdrnoizk6ZgLu4Ew7FaDQvu1kP6Mvzq1zURe1g==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR12MB4260
+Received-SPF: pass client-ip=2a01:111:f403:c105::1;
+ envelope-from=Honglei1.Huang@amd.com;
+ helo=CH1PR05CU001.outbound.protection.outlook.com
+X-Spam_score_int: -28
+X-Spam_score: -2.9
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.838,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -98,68 +151,109 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: "Gustavo A." <gustavogyn@gmail.com>
 
-Export vfio_pci_config_space_read() and vfio_pci_config_space_write()
-so hw/vfio/pci-quirks.c can do raw config-space accesses without
-going through guest config emulation.
 
-Signed-off-by: Gustavo A. <gustavogyn@gmail.com>
----
- hw/vfio/pci.c | 8 ++++----
- hw/vfio/pci.h | 4 ++++
- 2 files changed, 8 insertions(+), 4 deletions(-)
+On 12/6/2026 7:15 PM, Alex Bennée wrote:
+> "Huang, Honglei" <honghuan@amd.com> writes:
+> 
+>> On 12/4/2026 8:51 PM, Alex Bennée wrote:
+>>> Honglei Huang <honghuan@amd.com> writes:
+>>>
+>>>> Userptr-backed blobs can require a very large number of
+>>>> virtio_gpu_mem_entry elements when their pages are not contiguous. The
+>>>> guest virtio-gpu frontend forwards that entry count and does not impose
+>>>> the 16384-entry cap previously enforced by
+>>>> virtio_gpu_create_mapping_iov().
+>>>>
+>>>> Replace that QEMU-only limit with a check that the entry array size
+>>>> does not overflow size_t, which can happen on 32-bit hosts. Make the
+>>>> entry loop counter unsigned like nr_entries so it cannot overflow
+>>>> either. Keep the existing allocation, copy-size, and DMA mapping checks.
+>>>>
+>>>> Signed-off-by: Honglei Huang <honghuan@amd.com>
+>>>> ---
+>>>>    hw/display/virtio-gpu.c | 12 +++++-------
+>>>>    1 file changed, 5 insertions(+), 7 deletions(-)
+>>>>
+>>>> diff --git a/hw/display/virtio-gpu.c b/hw/display/virtio-gpu.c
+>>>> index d248e50abcb..79968dcf12f 100644
+>>>> --- a/hw/display/virtio-gpu.c
+>>>> +++ b/hw/display/virtio-gpu.c
+>>>> @@ -988,16 +988,14 @@ int virtio_gpu_create_mapping_iov(VirtIOGPU *g,
+>>>>    {
+>>>>        struct virtio_gpu_mem_entry *ents;
+>>>>        size_t esize, s;
+>>>> -    int e, v;
+>>>> +    uint32_t e;
+>>>> +    int v;
+>>>>    -    if (nr_entries > 16384) {
+>>>> -        qemu_log_mask(LOG_GUEST_ERROR,
+>>>> -                      "%s: nr_entries is too big (%d > 16384)\n",
+>>>> +    if (__builtin_mul_overflow(sizeof(*ents), nr_entries, &esize)) {
+>>>> +        qemu_log_mask(LOG_GUEST_ERROR, "%s: entry count is too large (%u)\n",
+>>>>                          __func__, nr_entries);
+>>> I guess we don't have a size_t equivalent of the
+>>> [su]mul[32|64]_overflow
+>>> in host_utils?
+>>> I wonder if it's worth adding? The only other place that uses the
+>>> __builtin directly is the pixman code but usually __builtin use is
+>>> hidden in compiler.h to deal with potential differences amongst the
+>>> compilers we support.
+>>
+>> Got it, can we use g_size_checked_mul instead?
+> 
+> I think so, its used by nvme, although I note:
+> 
+>    https://gitlab.gnome.org/GNOME/glib/-/work_items/2493
+> 
+> so I wonder if we need a separate fix to osdep or compiler.h to assert
+> gsize and size_t are always equivalent. It seems like less of a problem
+> now we don't support 32 bit hosts.
 
-diff --git a/hw/vfio/pci.c b/hw/vfio/pci.c
-index a4c0b77..2aa6615 100644
---- a/hw/vfio/pci.c
-+++ b/hw/vfio/pci.c
-@@ -1142,8 +1142,8 @@ static bool vfio_pci_load_rom(VFIOPCIDevice *vdev, Error **errp)
- }
- 
- /* "Raw" read of underlying config space. */
--static int vfio_pci_config_space_read(VFIOPCIDevice *vdev, off_t offset,
--                                      uint32_t size, void *data)
-+int vfio_pci_config_space_read(VFIOPCIDevice *vdev, off_t offset,
-+                               uint32_t size, void *data)
- {
-     return vdev->vbasedev.io_ops->region_read(&vdev->vbasedev,
-                                               VFIO_PCI_CONFIG_REGION_INDEX,
-@@ -1151,8 +1151,8 @@ static int vfio_pci_config_space_read(VFIOPCIDevice *vdev, off_t offset,
- }
- 
- /* "Raw" write of underlying config space. */
--static int vfio_pci_config_space_write(VFIOPCIDevice *vdev, off_t offset,
--                                       uint32_t size, void *data)
-+int vfio_pci_config_space_write(VFIOPCIDevice *vdev, off_t offset,
-+                                uint32_t size, void *data)
- {
-     return vdev->vbasedev.io_ops->region_write(&vdev->vbasedev,
-                                                VFIO_PCI_CONFIG_REGION_INDEX,
-diff --git a/hw/vfio/pci.h b/hw/vfio/pci.h
-index 7ff52e9..a863696 100644
---- a/hw/vfio/pci.h
-+++ b/hw/vfio/pci.h
-@@ -230,6 +230,10 @@ uint32_t vfio_pci_read_config(PCIDevice *pdev, uint32_t addr, int len);
- void vfio_pci_write_config(PCIDevice *pdev,
-                            uint32_t addr, uint32_t val, int len);
- bool vfio_pci_config_setup(VFIOPCIDevice *vdev, Error **errp);
-+int vfio_pci_config_space_read(VFIOPCIDevice *vdev, off_t offset,
-+                               uint32_t size, void *data);
-+int vfio_pci_config_space_write(VFIOPCIDevice *vdev, off_t offset,
-+                                uint32_t size, void *data);
- void vfio_pci_config_register_vga(VFIOPCIDevice *vdev);
- 
- /* ROM */
--- 
-2.56.1
+OK got it, so I will use g_size_checked_mul in next version.
+I will help to fix the osdep or compiler.h to assert
+gsize and size_t are always equivalent in other thread.
+
+Regards,
+Honglei
+
+> 
+>>
+>>
+>>>
+>>>>            return -1;
+>>>>        }
+>>>> -
+>>>> -    esize = sizeof(*ents) * nr_entries;
+>>>>        ents = g_try_malloc(esize);
+>>>>        if (!ents && esize) {
+>>>>            return -1;
+>>>> @@ -1030,7 +1028,7 @@ int virtio_gpu_create_mapping_iov(VirtIOGPU *g,
+>>>>                                     MEMTXATTRS_UNSPECIFIED);
+>>>>                if (!map) {
+>>>>                    qemu_log_mask(LOG_GUEST_ERROR, "%s: failed to map MMIO memory for"
+>>>> -                              " element %d\n", __func__, e);
+>>>> +                              " element %u\n", __func__, e);
+>>> If e is uint32_t we should use "%"PRIu32"\n" instead for cleanliness
+>>> even though we don't have to deal with 32 bit hosts anymore.
+>>
+>> Got it, will change to "%"PRIu32"\n" in next version.
+>>
+>> Regards,
+>> Honglei
+>>
+>>>
+>>>>                    goto err;
+>>>>                }
+>>>
+> 
 
 
