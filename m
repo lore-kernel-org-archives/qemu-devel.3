@@ -1,102 +1,102 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2317606A31D
-	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 16:58:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E70B606A31D
+	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 16:58:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SAUybIMC;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ChBz7hDN
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hXxZoofC;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=bayfxuEL
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xac2V-0003FG-EX; Mon, 07 Dec 2026 11:58:11 -0500
+	id 1xac2q-0003ZC-MT; Mon, 07 Dec 2026 11:58:34 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xac2P-0003D1-N4
- for qemu-devel@nongnu.org; Mon, 07 Dec 2026 11:58:05 -0500
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xac2d-0003Tf-6r
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 11:58:19 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xac2N-0003Wv-8s
- for qemu-devel@nongnu.org; Mon, 07 Dec 2026 11:58:05 -0500
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xac2a-0003XL-Mz
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 11:58:18 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796662683;
+ s=mimecast20190719; t=1796662696;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
- bh=RouGw8+9UT8tJTjSKNcklVE1KXmQf16ZjqOWJilGDSw=;
- b=SAUybIMCiDJNbTJOH3Utvp81sBC7MOm2bO7CxMgrmZhcHMkq1mrM36uwOBIP/jYw3flSmj
- V+ry3iOaJ2JU2kjf/FqQExpI77BlCFZF40EjVEZRxyIEU1HPr6glR7pBvlR15bAxdKbbzY
- rURrJAl8riieXZqn29BOvTA0fDHFxxw=
+ bh=HEZCBa4ZubP2Q2qmUu0hly46XBY36BdwiuX0fs4zJSc=;
+ b=hXxZoofC4xaKoc/Qc63/Kph1KEPE8hkiMu5ISjRRABQRrWmsvbw4E3ztUdZ5dwsIwGFjd4
+ /PNrfbmRIqCHKhNEdrJdoanOp2aWwIzE4pyVd/X2f5TCTQyARwuEuudcKF8ttWYLU3y1/c
+ t/DqikuQcrkXXPswHNtejvPwc6gT300=
 Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
  [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-651-N0CADDYvMuKyeDlUrTcMaQ-1; Mon, 7 Dec 2026 16:57:59 +0000
-X-MC-Unique: N0CADDYvMuKyeDlUrTcMaQ-1
-X-Mimecast-MFC-AGG-ID: N0CADDYvMuKyeDlUrTcMaQ_1796662678
+ us-mta-187-bPeHN4esN7mu1NKQvH8j9A-1; Mon, 7 Dec 2026 16:58:14 +0000
+X-MC-Unique: bPeHN4esN7mu1NKQvH8j9A-1
+X-Mimecast-MFC-AGG-ID: bPeHN4esN7mu1NKQvH8j9A_1796662693
 Received: by mail-wm1-f70.google.com with SMTP id
- 5b1f17b1804b1-4a35db2d6b3so26586225e9.3
- for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 08:57:59 -0800 (PST)
+ 5b1f17b1804b1-4bb6bbc025aso34225035e9.3
+ for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 08:58:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1796662678; x=1797267478; darn=nongnu.org;
+ d=redhat.com; s=google; t=1796662693; x=1797267493; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:autocrypt
  :content-language:from:references:cc:to:subject:user-agent
  :mime-version:date:message-id:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=RouGw8+9UT8tJTjSKNcklVE1KXmQf16ZjqOWJilGDSw=;
- b=ChBz7hDN7MUBNBg/9erxDXpZK9qsEorrcOutT/TzwR3K1d0DI4Ajxy0j6e8rlbfj9R
- /biynKRQjuHy+j0jQLuL3FrysZTvqgm61wz5mVDOf7zTqqcHPBTvEPBmjcZX7RvfiF4p
- yZSw7/sAMcpvUWhyS3b1LQK1VsalwN3xX6vny9ECEQoPzZOagYxxh+xkp89uu/379hd6
- UFhtHvyNq+1E9c1iWSlZp97qLl3hbCM0jRCkvwMPyW0W2aoX2GwsPAIYhCv/hDGUUicw
- XvezfHCLRqoY+4tRpYjiWeLtxjj3e0Jk8XCFnF4iibNzOWDwLPg5oXXwVUYQyqDw3+tx
- 4M3A==
+ bh=HEZCBa4ZubP2Q2qmUu0hly46XBY36BdwiuX0fs4zJSc=;
+ b=bayfxuELfZbWk/F5unOFZgYAmwlcJBxBOueE5z6IahFfg5YQqeYmYi3xvvnMw8a1lf
+ WIdGpNRGbmsvrDHhdSyq2FAFjzerXa5cF4oAyXRgpuNKIWA9Lq9boIh51Ozk9HeNags3
+ cW8wM2d44bjv7Qet8DHk2lcH52ntUSk3FCi5w8uxVI0R8/tdOUbNgdZLjD8ZcY4LxBXW
+ Clci4+3hrMYt7Uoy5l0vBhCcjZ6lRbjzqnw7sDUO4eFE2qVzEoJcR7bKGnPmGKJgjjrI
+ P2fy8zZs2iJzwd6mPQf0owsDRpczODqqrQHg4iHoFjwphgm3iV5FsxAPoqo0aQCkL8pG
+ +1vw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796662678; x=1797267478;
+ d=1e100.net; s=20260707; t=1796662693; x=1797267493;
  h=content-transfer-encoding:content-type:in-reply-to:autocrypt
  :content-language:from:references:cc:to:subject:user-agent
  :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=RouGw8+9UT8tJTjSKNcklVE1KXmQf16ZjqOWJilGDSw=;
- b=qRzrVW+AwPRzTBVcQVKhvGgu7q33IgtP19TQbaleD0hEqZErgVVNvKiqJjkzAotO92
- 8uHA8y36T8qOwe8aKomDslNauTY/QDkasHcba/ChEriDubUE+iOnQohX9T5VmeHCyxBI
- 3EWMPlLEUl5bL6Qop4yIjz4bt5PAEAlIVS5mlVgGpRd8Cuw27F/pbZanQij7MvmQGRw1
- 7vRu/qqaSbk3qLftFtmwjDdxHebBTdveKL9Eg13WaMPcEJ0xbrCeZSpWNQ3fIasP1R2Y
- wRqXclNFvXz8ijp+3jtD6DcC6XUGxN2DcKPHWVcjLmCp9Pj6q2Qn5f70D71C6F7KzW7h
- 8yaw==
+ bh=HEZCBa4ZubP2Q2qmUu0hly46XBY36BdwiuX0fs4zJSc=;
+ b=TIUbdiR6q8B4YzREPNazZGTCdo21JQ2mWJbEnzLY2xQG6ohL79wZOcE9Cfq/OWdJuX
+ VfDrLVbP6c5m27MRBsZ6lvIPSq0y2gM3nqlKzzefHjzG6K3w4ZREaQAwayKu6bKuNC0T
+ 0bfSnCNBRwmepHwIuhDaKLqoZy3ou3wrBmfTruzczuAcKIJOpqbkHU3w7gQ+VckZIHOF
+ KPx65MZ5zYjPq0JIuOW97e1+t95wUUjYJZuEQDN9kwFgTxl97a8u5Ewc93bm3/5ShbM8
+ 7KB4Oj3DWkjZwWAOY7UM5S8mFAIB/VdNsHMbM0/UYER6ltfY1VNZzoUNPqtqNh6qfh6V
+ PRdA==
 X-Forwarded-Encrypted: i=1;
- AL+hErE1eBx5gY4KxJg6ijv4UYoq5ayLq7c36B0KGqw7JE0a7/yC5FruPCJicGXLWeSlGTZBIFjGMTAJpet4@nongnu.org
-X-Gm-Message-State: APuU4Z+Anew291EFea6I1dDPL0vXigJpI9M30rWzHwqIY21mjlFA32JD
- 0LWVanalPad9PQeVspxPSndbogFjsefWDQ6GxvzKpLYnVKEx59sjPoWJB23VUeDmQa+9HmA+eZV
- SdgSTxnH8KIOd/+ytZUAZqTEL5XHFMjjCv66pY/vomvV+9sRtalhYF59C
-X-Gm-Gg: AZFdTZdUmEiL8lnS9QtMEc6X+JeD/Vwwz/gr04ofP2etJxp4cpgpF3p3bw03/vrzZFK
- t/QNMoIHmoCTdgOK9T1dHM19HUYz15qMu3Eo+YWdo+eLTxlGkuqb9WRsUGptI2y6vXNw0SyhQzm
- 5lppHRTZ2sJ/aAdPPr7Xl61m+qTqeGR/Bx+N9BFOIJZd+wytUeu8JSOFO+YuMj7UKA3YtAVAj69
- jga4pLHm1ZG1DMErogQPK6iQS4l7hpKIdq4uHLRvw+jDBxCnGnxnUIcZ+XQs+0nhJUd5NaMFv1E
- bXPgkoRjD/yn+G7MR6p7zNzgOgkqPQgaMgcKs+d/ZVDQ+iaNGxdXeoJMDV1PDHV3EP3TOja7qww
- x3ejXdXRiSllZiIaBEsLmjOIisM+rQvYKHck8hezUtI4yi2WBIJgoDhwKyaIh1mcAeFkGot9Ol/
- VAcpXD+qadiGKM
-X-Received: by 2002:a05:600c:4712:b0:4a2:1a:a120 with SMTP id
- 5b1f17b1804b1-4bbeb8bd512mr222826805e9.6.1796662678469; 
- Mon, 07 Dec 2026 08:57:58 -0800 (PST)
-X-Received: by 2002:a05:600c:4712:b0:4a2:1a:a120 with SMTP id
- 5b1f17b1804b1-4bbeb8bd512mr222826445e9.6.1796662678046; 
- Mon, 07 Dec 2026 08:57:58 -0800 (PST)
+ AL+hErGsRVJrlY70Cm/KFxrKXHoZInJoqDF75dAewQa+ZBthhHXRqxH/BxEvUJVKKq0L9gjgmgbvnC37Zd/G@nongnu.org
+X-Gm-Message-State: APuU4Z8bSb4ZzovGkUhu1PsWFIweJ4GGa3lNKVi/HB6i/4JEqMGYHmHA
+ xR3tgPpX4aqCOcoPlWaYx+f8xEFKQ1/hmUZdQOry5fZOaDJsWHSMug8/mqLAo6W+Dt+kc1WJZO7
+ ghUmBKZLkwsJRL3lIPA/p0XEDMu9uM9KVNZAfqQcpmERUTi75HBB7yDx4
+X-Gm-Gg: AZFdTZcQZF/Pjd2Q+ws+OeDIIpsKQvWUvKJUwNpMIFla7RGCj0X+esxxlp5SULkvXf5
+ NcUPaxYYCCjcnZEgi1dPKPThS/AYSDyFg+ieNNjt42VSEEYRmp22aUzBLWiJsGSWL7XCiyxbC3G
+ uJBOvt5qoytE9MfTkPSh0cYFKtQFlvCUibtCGDHU1G3E+Fd2qUOjuUyT+saa4oLGaoveLRwxgVc
+ Z1ZU9PJIvntnsKfNP8+xeZ5sP1Ca/kh2pq25w5qGV4Rudwe3NuXgRXTJEeiwYSGuKLi59vcLQqx
+ LSFIpLK63oYeDvpiv01QK/et0zNJ+vpf6VF7FqW3QxdUV7ypMwzf9vLKO9u2D4MSt6G3XL8R2tg
+ sy4UfCs5q0To56EetPChV/wr9JmqEJ8r870RXfJCyioAlXh84X/3XWzqFJmrJlpTseRikPzUl9L
+ UcMbiGAVoQkvMp
+X-Received: by 2002:a05:600c:3544:b0:4bb:5c5c:8130 with SMTP id
+ 5b1f17b1804b1-4bbeb8bf416mr226854785e9.5.1796662692834; 
+ Mon, 07 Dec 2026 08:58:12 -0800 (PST)
+X-Received: by 2002:a05:600c:3544:b0:4bb:5c5c:8130 with SMTP id
+ 5b1f17b1804b1-4bbeb8bf416mr226854245e9.5.1796662692309; 
+ Mon, 07 Dec 2026 08:58:12 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:1292:d530:adab:2c08:97de:c619?
  ([2a01:e0a:1292:d530:adab:2c08:97de:c619])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc06bec7cesm1661315e9.10.2026.12.07.08.57.57
+ 5b1f17b1804b1-4bc06b687aesm2361585e9.3.2026.12.07.08.58.11
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 07 Dec 2026 08:57:57 -0800 (PST)
-Message-ID: <dc135db9-d9b1-43f5-bf4f-629762b3a15a@redhat.com>
-Date: Mon, 7 Dec 2026 17:57:56 +0100
+ Mon, 07 Dec 2026 08:58:11 -0800 (PST)
+Message-ID: <dd223f97-77bf-47f7-918b-663ca1f4fa94@redhat.com>
+Date: Mon, 7 Dec 2026 17:58:11 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v4 1/3] vfio/pci: Convert to Resettable interface
+Subject: Re: [RFC PATCH v4 2/3] vfio/pci: Export raw config-space accessors
 To: "Gustavo A." <gustavogyn@gmail.com>, qemu-devel@nongnu.org
 Cc: Alex Williamson <alex@shazbot.org>
 References: <179660504317.2273589.15106838060069064594@gmail.com>
- <179660504317.2273589.32242299346586391@gmail.com>
+ <179660504317.2273589.14858104366397668159@gmail.com>
 From: =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@redhat.com>
 Content-Language: en-US, fr
 Autocrypt: addr=clg@redhat.com; keydata=
@@ -142,7 +142,7 @@ Autocrypt: addr=clg@redhat.com; keydata=
  HQoPn9qrDJgsgcbBVc1gkUT6hnxShKPp4PlsZVMNjvPAnr5TEBgHkk54HQRhhwcYv1T2QumQ
  izDiU6iOrUzBThaMhZO3i927SG2DwWDVzZltKrCMD1aMPvb3NU8FOYRhNmIFR3fcalYr+9gD
  uVKe8BVz4atMOoktmt0GWTOC8P4=
-In-Reply-To: <179660504317.2273589.32242299346586391@gmail.com>
+In-Reply-To: <179660504317.2273589.14858104366397668159@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 Received-SPF: pass client-ip=170.10.129.124; envelope-from=clg@redhat.com;
@@ -176,53 +176,57 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 On 12/7/26 01:57, Gustavo A. wrote:
 > From: "Gustavo A." <gustavogyn@gmail.com>
 > 
-> Replaced the deprecated device_class_set_legacy_reset() on vfio-pci
-> with ResettableClass's phases.hold.
-> 
-> TYPE_VFIO_PCI_DEVICE and TYPE_PCI_DEVICE don't have parent reset
-> handlers to chain to, and switching to ResettableClass lets a
-> following patch add a phases.exit hook.
+> Export vfio_pci_config_space_read() and vfio_pci_config_space_write()
+> so hw/vfio/pci-quirks.c can do raw config-space accesses without
+> going through guest config emulation.
 > 
 > Signed-off-by: Gustavo A. <gustavogyn@gmail.com>
 > ---
->   hw/vfio/pci.c | 8 +++++---
->   1 file changed, 5 insertions(+), 3 deletions(-)
+>   hw/vfio/pci.c | 8 ++++----
+>   hw/vfio/pci.h | 4 ++++
+>   2 files changed, 8 insertions(+), 4 deletions(-)
 > 
 > diff --git a/hw/vfio/pci.c b/hw/vfio/pci.c
-> index cb7cc01..a4c0b77 100644
+> index a4c0b77..2aa6615 100644
 > --- a/hw/vfio/pci.c
 > +++ b/hw/vfio/pci.c
-> @@ -29,6 +29,7 @@
->   #include "hw/pci/pci_bridge.h"
->   #include "hw/core/qdev-properties.h"
->   #include "hw/core/qdev-properties-system.h"
-> +#include "hw/core/resettable.h"
->   #include "hw/vfio/vfio-cpr.h"
->   #include "migration/vmstate.h"
->   #include "migration/cpr.h"
-> @@ -3769,9 +3770,9 @@ static void vfio_exitfn(PCIDevice *pdev)
->       }
+> @@ -1142,8 +1142,8 @@ static bool vfio_pci_load_rom(VFIOPCIDevice *vdev, Error **errp)
 >   }
 >   
-> -static void vfio_pci_reset(DeviceState *dev)
-> +static void vfio_pci_reset_hold(Object *obj, ResetType type)
+>   /* "Raw" read of underlying config space. */
+> -static int vfio_pci_config_space_read(VFIOPCIDevice *vdev, off_t offset,
+> -                                      uint32_t size, void *data)
+> +int vfio_pci_config_space_read(VFIOPCIDevice *vdev, off_t offset,
+> +                               uint32_t size, void *data)
 >   {
-> -    VFIOPCIDevice *vdev = VFIO_PCI_DEVICE(dev);
-> +    VFIOPCIDevice *vdev = VFIO_PCI_DEVICE(obj);
+>       return vdev->vbasedev.io_ops->region_read(&vdev->vbasedev,
+>                                                 VFIO_PCI_CONFIG_REGION_INDEX,
+> @@ -1151,8 +1151,8 @@ static int vfio_pci_config_space_read(VFIOPCIDevice *vdev, off_t offset,
+>   }
 >   
->       /* Do not reset the device during qemu_system_reset prior to cpr load */
->       if (cpr_is_incoming()) {
-> @@ -3954,8 +3955,9 @@ static void vfio_pci_class_init(ObjectClass *klass, const void *data)
+>   /* "Raw" write of underlying config space. */
+> -static int vfio_pci_config_space_write(VFIOPCIDevice *vdev, off_t offset,
+> -                                       uint32_t size, void *data)
+> +int vfio_pci_config_space_write(VFIOPCIDevice *vdev, off_t offset,
+> +                                uint32_t size, void *data)
 >   {
->       DeviceClass *dc = DEVICE_CLASS(klass);
->       PCIDeviceClass *pdc = PCI_DEVICE_CLASS(klass);
-> +    ResettableClass *rc = RESETTABLE_CLASS(klass);
+>       return vdev->vbasedev.io_ops->region_write(&vdev->vbasedev,
+>                                                  VFIO_PCI_CONFIG_REGION_INDEX,
+> diff --git a/hw/vfio/pci.h b/hw/vfio/pci.h
+> index 7ff52e9..a863696 100644
+> --- a/hw/vfio/pci.h
+> +++ b/hw/vfio/pci.h
+> @@ -230,6 +230,10 @@ uint32_t vfio_pci_read_config(PCIDevice *pdev, uint32_t addr, int len);
+>   void vfio_pci_write_config(PCIDevice *pdev,
+>                              uint32_t addr, uint32_t val, int len);
+>   bool vfio_pci_config_setup(VFIOPCIDevice *vdev, Error **errp);
+> +int vfio_pci_config_space_read(VFIOPCIDevice *vdev, off_t offset,
+> +                               uint32_t size, void *data);
+> +int vfio_pci_config_space_write(VFIOPCIDevice *vdev, off_t offset,
+> +                                uint32_t size, void *data);
+>   void vfio_pci_config_register_vga(VFIOPCIDevice *vdev);
 >   
-> -    device_class_set_legacy_reset(dc, vfio_pci_reset);
-> +    rc->phases.hold = vfio_pci_reset_hold;
->       device_class_set_props(dc, vfio_pci_properties);
->       object_class_property_add_str(klass, "fd", NULL, vfio_pci_set_fd);
->       dc->vmsd = &vfio_cpr_pci_vmstate;
+>   /* ROM */
 
 Reviewed-by: Cédric Le Goater <clg@redhat.com>
 
