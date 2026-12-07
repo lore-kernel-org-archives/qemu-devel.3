@@ -1,62 +1,67 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48D51606A31D
-	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 12:08:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02218606A31D
+	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 12:10:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=eik.bme.hu header.i=@eik.bme.hu header.a=rsa-sha256 header.s=eik.bme.hu header.b=lcLgsmSo
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=vDb3rhKP
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xaXWG-00045e-QY; Mon, 07 Dec 2026 07:08:36 -0500
+	id 1xaXYS-0004f7-5m; Mon, 07 Dec 2026 07:10:52 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <balaton@eik.bme.hu>)
- id 1xaXWC-00045J-QU; Mon, 07 Dec 2026 07:08:32 -0500
-Received: from zero.eik.bme.hu ([152.66.115.2])
+ (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
+ id 1xaXYO-0004eI-3P; Mon, 07 Dec 2026 07:10:48 -0500
+Received: from canpmsgout11.his.huawei.com ([113.46.200.226])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <balaton@eik.bme.hu>)
- id 1xaXW7-0001ju-4v; Mon, 07 Dec 2026 07:08:30 -0500
-Received: from localhost (localhost [127.0.0.1])
- by zero.eik.bme.hu (Postfix) with ESMTP id B7FA460C16B;
- Mon, 07 Dec 2026 13:08:22 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=eik.bme.hu;
- s=eik.bme.hu; t=1796645302;
- bh=gkC0Ic21zQ9yGtoMouL66g0QLwYN51YmyRwvkrugXR4=;
- h=Date:From:To:cc:Subject:In-Reply-To:References;
- b=lcLgsmSop7fDub+d/rGJ195O95CUlP/M6rIHz0eZZjvSj5y3hljt6SdolwNi72vd0
- 5QkW6bmbPPsAN94yFJeLDCBdwZo1Y5lm7wO2whECynfeTDm1+xRrhCACK8hPTVENkn
- qfNFAFHqdcC17ijep6kY5pxZ3QzSzbqpyUQPgPd8RzblwQScuYhZTmuaI78UaymGBA
- eS783IaO+T96Pr8rPq1e/StiQHETXVdAWYx0aCY2yG6Z5pBnkgWUef12seDDBuPvYp
- oA06vjjahvMNQyrUA4wCl1JEqYxw2YboR+oQ+PYyCu8VSu6gPZTxZkcIdXAksg6fFF
- rKeWhe3++hmkw==
-X-Virus-Scanned: amavis at eik.bme.hu
-Received: from zero.eik.bme.hu ([127.0.0.1])
- by localhost (zero.eik.bme.hu [127.0.0.1]) (amavis, port 10028) with ESMTP
- id QF2WBVPXVjz0; Mon,  7 Dec 2026 13:08:20 +0100 (CET)
-Received: by zero.eik.bme.hu (Postfix, from userid 432)
- id 2FE3560C167; Mon, 07 Dec 2026 13:08:20 +0100 (CET)
-Received: from localhost (localhost [127.0.0.1])
- by zero.eik.bme.hu (Postfix) with ESMTP id 2E54D13993B;
- Mon, 07 Dec 2026 13:08:20 +0100 (CET)
-Date: Mon, 7 Dec 2026 13:08:20 +0100 (CET)
-From: BALATON Zoltan <balaton@eik.bme.hu>
-To: "quintin.kong" <quintin.kong@foxmail.com>
-cc: qemu-devel <qemu-devel@nongnu.org>, qemu-ppc <qemu-ppc@nongnu.org>
-Subject: Re: [PATCH] linux-user/ppc: Report SEGV_ACCERR for permission faults
-In-Reply-To: <tencent_892A8E2649C7B3F39D60CE390D8D63EFD106@qq.com>
-Message-ID: <e790ab21-b66f-4bb5-e9f4-abe1f4e4b154@eik.bme.hu>
-References: <tencent_892A8E2649C7B3F39D60CE390D8D63EFD106@qq.com>
+ (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
+ id 1xaXYH-0006hr-TC; Mon, 07 Dec 2026 07:10:46 -0500
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+ c=relaxed/relaxed; q=dns/txt; h=From;
+ bh=zRods3Juv9JF2tXEBRy7+ciq0SlArvuS5zPXftLTt3I=;
+ b=vDb3rhKPMqXqMVol3AOHoXB1tbKSlmVJrPSuALmDvyHgxIpCSpdIPx9W/LPtUW/mxL/lniAeq
+ LrGzK+uHyy5dCaAoq9hOJYjdU8Z426Zu/4F2QB4H0HXf/qqwADSoPWRGGzU8ydSOpdUfYYR7sIh
+ rPJsyHemvicgupxplhiIeek=
+Received: from mail.maildlp.com (unknown [172.19.163.214])
+ by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jjgr12sSjzKm4y;
+ Mon,  7 Dec 2026 20:09:05 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+ by mail.maildlp.com (Postfix) with ESMTPS id 96E274057C;
+ Mon,  7 Dec 2026 20:10:33 +0800 (CST)
+Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 7 Dec
+ 2026 20:10:32 +0800
+Message-ID: <9e62c00e-9e45-43bb-9e9c-b8934c3cb72a@huawei.com>
+Date: Mon, 7 Dec 2026 20:10:31 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII; format=flowed
-Received-SPF: pass client-ip=152.66.115.2; envelope-from=balaton@eik.bme.hu;
- helo=zero.eik.bme.hu
-X-Spam_score_int: -19
-X-Spam_score: -2.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 34/37] hw/arm/virt: Wire MSC error and overflow interrupts
+ to the GIC
+To: Jonathan Cameron <jic23@kernel.org>, Jinjie Ruan <2118537295@qq.com>
+CC: <anisinha@redhat.com>, <armbru@redhat.com>, <eblake@redhat.com>,
+ <imammedo@redhat.com>, <michael.roth@amd.com>, <mst@redhat.com>,
+ <pbonzini@redhat.com>, <peter.maydell@linaro.org>, <qemu-devel@nongnu.org>,
+ <qemu-arm@nongnu.org>
+References: <20261016101058.1900808-1-2118537295@qq.com>
+ <tencent_E3765EAA6D66F47871052AAD65C21FD1F905@qq.com>
+ <20261103033032.1a097d66@jic23-hlaptop>
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+In-Reply-To: <20261103033032.1a097d66@jic23-hlaptop>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
+Received-SPF: pass client-ip=113.46.200.226;
+ envelope-from=ruanjinjie@huawei.com; helo=canpmsgout11.his.huawei.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -69,44 +74,143 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, 6 Dec 2026, quintin.kong wrote:
-> On PPC64LE, a write to a read-only page reports SEGV_MAPERR instead of SEGV_ACCERR.
->
-> My fix: Using the maperr flag in ppc_cpu_record_sigsegv() to record DSISR_NOPTE or DSISR_PROTFAULT and checking the protection bit in the Linux-user signal handler so permission faults report SEGV_ACCERR and unmapped accesses still report SEGV_MAPERR.
->
-> I added a regression test that writes to writable, read-only, PROT_NONE, and unmapped memory. It fails on unpatched QEMU and passes with the fix on PPC64LE and 32-bit PowerPC.
->
-> Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5127
-> AI-used-for: partial code and tests.
-> Signed-off-by: Quintin <quintin.kong@foxmail.com>
->
->
-> ---
->
-> diff --git a/linux-user/ppc/cpu_loop.c b/linux-user/ppc/cpu_loop.c
-> index 7c53e25a..ca7fa04d 100644
-> --- a/linux-user/ppc/cpu_loop.c
-> +++ b/linux-user/ppc/cpu_loop.c
-> @@ -94,9 +94,9 @@ void cpu_loop(CPUPPCState *env)
->             break;
->         case POWERPC_EXCP_DSI:      /* Data storage exception                */
->         case POWERPC_EXCP_ISI:      /* Instruction storage exception         */
-> -            /* FIXME: handle maperr in ppc_cpu_record_sigsegv. */
 
-This patch only seems to fix user mode. Does it already work properly for 
-system emulation (in which case the commit message should be clarified 
-that the problem is only in user mode) or if system emulation still has 
-the same issue should this comment be left here saying that? I guess I 
-could try the test case in system emulation but it's easier to ask.
 
-Regards,
-BALATON Zoltan
+在 2026/11/3 11:30, Jonathan Cameron 写道:
+> On Fri, 16 Oct 2026 18:10:54 +0800
+> Jinjie Ruan <2118537295@qq.com> wrote:
+> 
+>> From: Jinjie Ruan <ruanjinjie@huawei.com>
+>>
+>> Each board-created MSC gets two free SPIs above the platform bus range
+>> (MPAM_SPI_BASE = 112 + PLATFORM_BUS_NUM_IRQS), connected to the GIC
+>> (sysbus irq outputs [0] error, [1] overflow, both level).  The
+>> assigned GSIVs (SPI + 32) are recorded as err-gsiv/oflow-gsiv qdev
+>> properties, which the ACPI MPAM table already reports.
+>>
+>> Guest-verified on virt,mpam=on gic-v3 with linux 7.3.0-rc6:
+>> /proc/interrupts lists mpam:msc:error on hwirq 208/210/212 Level, no
+>> error storms, full resctrl regression suite passes.
+>>
+>> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+>> ---
+>>  hw/arm/virt.c | 59 +++++++++++++++++++++++++++++++++++++++++++++------
+>>  1 file changed, 53 insertions(+), 6 deletions(-)
+>>
+>> diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+>> index 1bcdd20..4ef7aed 100644
+>> --- a/hw/arm/virt.c
+>> +++ b/hw/arm/virt.c
+>> @@ -2144,8 +2144,35 @@ static void create_virtio_iommu_dt_bindings(VirtMachineState *vms)
+>>  #define MPAM_VIRT_NUM_PARTID     256
+>>  #define MPAM_VIRT_NUM_INTPARTID  32
+>>  
+>> +/*
+>> + * MPAM MSC wired interrupts start above the platform bus SPI range
+>> + * (112 .. 112 + PLATFORM_BUS_NUM_IRQS - 1).  Two lines per MSC.
+>> + */
+>> +#define MPAM_SPI_BASE   (112 + PLATFORM_BUS_NUM_IRQS)
+>> +
+>> +/*
+>> + * Hand a not-yet-realized MSC its two wired interrupt SPIs (error first,
+>> + * overflow second — the sysbus_init_irq() order in hw/arm/mpam.c), and
+>> + * record the GSIVs (INTID = SPI + 32) the ACPI MPAM table must report.
+>> + */
+>> +static void mpam_msc_assign_irqs(DeviceState *dev,
+>> +                                 int *err_spi, int *oflow_spi, int *next_spi)
+>> +{
+>> +    if (*next_spi + 1 >= NUM_IRQS) {
+> 
+> + 2 ?  Seems more logical as you are going to use 2 of them.
+
+Agree.
+
+> 
+>> +        error_report("virt: out of SPIs for MPAM MSC interrupts");
+>> +        exit(1);
+>> +    }
+>> +    *err_spi = (*next_spi)++;
+>> +    *oflow_spi = (*next_spi)++;
+>> +
+>> +    object_property_set_int(OBJECT(dev), "err-gsiv", *err_spi + 32,
+>> +                            &error_fatal);
+>> +    object_property_set_int(OBJECT(dev), "oflow-gsiv", *oflow_spi + 32,
+>> +                            &error_fatal);
+>> +}
+>> +
+>>  static void create_mpam_msc_cache(VirtMachineState *vms, int level,
+>> -                                  hwaddr *base)
+>> +                                  hwaddr *base, int *next_spi)
+>>  {
+>>      MachineState *ms = MACHINE(vms);
+>>      const CPUArchIdList *cpu_list = ms->possible_cpus;
+>> @@ -2180,13 +2207,14 @@ static void create_mpam_msc_cache(VirtMachineState *vms, int level,
+>>      }
+>>  
+>>      for (i = 0; i < cpu_list->len; i += step) {
+>> +        int err_spi, oflow_spi;
+>> +
+>>          dev = qdev_new(TYPE_MPAM_MSC_CACHE);
+>>          object_property_set_uint(OBJECT(dev), "num-ris", 1, &error_fatal);
+>>          object_property_set_uint(OBJECT(dev), "num-partid",
+>>                                   MPAM_VIRT_NUM_PARTID, &error_fatal);
+>>          object_property_set_uint(OBJECT(dev), "num-int-partid",
+>> -                                 MPAM_VIRT_NUM_INTPARTID,
+>> -                                 &error_fatal);
+>> +                                 MPAM_VIRT_NUM_INTPARTID, &error_fatal);
+> Push that back to where it was introduced, not here.
+
+Agree.
+
+> 
+>>          object_property_set_uint(OBJECT(dev), "cache-level", level,
+>>                                   &error_fatal);
+>>          object_property_set_uint(OBJECT(dev), "cache-type", UNIFIED_CACHE,
+>> @@ -2196,8 +2224,13 @@ static void create_mpam_msc_cache(VirtMachineState *vms, int level,
+> ...
+> 
+>>      } else {
+>>          int count_with_mem = 0;
+>> +        int err_spi, oflow_spi;
+>>  
+>>          for (i = 0; i < ms->numa_state->num_nodes; i++) {
+>>              if (ms->numa_state->nodes[i].node_mem) {
+>> @@ -2252,14 +2295,18 @@ static void create_mpam_msc(VirtMachineState *vms, Error **errp)
+>>          object_property_set_uint(OBJECT(dev), "num-int-partid",
+>>                                   2, /* extreme narrowing */
+>>                                   &error_fatal);
+>> -
+> If you don't want this white space, figure out where it came from in earlier
+> patch and never introduce it.  Let's keep these patches tidy!
+
+Yes, this is not necessary
+
+> 
+>> +        mpam_msc_assign_irqs(dev, &err_spi, &oflow_spi, &next_spi);
+>>          sysbus_realize_and_unref(SYS_BUS_DEVICE(dev), &error_fatal);
+>>          sysbus_mmio_map(SYS_BUS_DEVICE(dev), 0, base);
+>> +        sysbus_connect_irq(SYS_BUS_DEVICE(dev), 0,
+>> +                           qdev_get_gpio_in(vms->gic, err_spi));
+>> +        sysbus_connect_irq(SYS_BUS_DEVICE(dev), 1,
+>> +                           qdev_get_gpio_in(vms->gic, oflow_spi));
+>>          base += MPAM_SIZE;
+>>      }
+>>  
+>> -    create_mpam_msc_cache(vms, 3, &base);
+>> -    create_mpam_msc_cache(vms, 2, &base);
+>> +    create_mpam_msc_cache(vms, 3, &base, &next_spi);
+>> +    create_mpam_msc_cache(vms, 2, &base, &next_spi);
+>>  }
+>>  
+>>  static void create_pcie(VirtMachineState *vms)
+> 
+
 
