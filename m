@@ -1,94 +1,88 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEBE6606A31D
-	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 17:08:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37746606A321
+	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 17:36:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uWH/pdzM
+	dkim=pass (2048-bit key, unprotected) header.d=wjsota.com header.i=@wjsota.com header.a=rsa-sha256 header.s=sig1 header.b=en8Ec5QH
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xacBx-0006Xq-HP; Mon, 07 Dec 2026 12:07:57 -0500
+	id 1xaccq-0003oe-0j; Mon, 07 Dec 2026 12:35:44 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <akshatrawat095@gmail.com>)
- id 1xacBr-0006XJ-7N
- for qemu-devel@nongnu.org; Mon, 07 Dec 2026 12:07:51 -0500
-Received: from mail-dy1-x1335.google.com ([2607:f8b0:4864:20::1335])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <akshatrawat095@gmail.com>)
- id 1xacBp-0003L4-Lm
- for qemu-devel@nongnu.org; Mon, 07 Dec 2026 12:07:50 -0500
-Received: by mail-dy1-x1335.google.com with SMTP id
- 5a478bee46e88-386d1859e1cso46352eec.0
- for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 09:07:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796663268; x=1797268068; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=gRhI4YjrxBbmPlD249emPXj9AR4OBiuJDQ0iSVVT+Bw=;
- b=uWH/pdzM3BkRN1SJ0SvFCJUP6IadU/+SpCaf6fL9I7fzZ/pH31ipVjus47amB2i2jE
- 5+9zlunQmnzpiby9mtJljMMsUg+Fn9J9tbbRy3NLEFK9LI4si2tgOo68dnuCwtUTm40M
- MeymWICYgukP3tT2mUGBeDMuaoqQbEMIJOpTk6i6xmJRlqFOzx3ybnHsdyHPFLTtcVAg
- 9baUh1UupKmC1buHQa/rYNR8a64CB/3YvnErl83PVBa/UsKq2GzfP1pEChMZCFHQP4N/
- pdxEehinQzFJFHDpFOjaDKHSK9+PKbBHRCAEHMTOC57TCC/YXDwJIr+aA2PBlZ7F+Us6
- 6ATg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796663268; x=1797268068;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=gRhI4YjrxBbmPlD249emPXj9AR4OBiuJDQ0iSVVT+Bw=;
- b=d0VPxmpkI9sTFAW/51w5V4JZl3tMQn8WZRpFms3whnYMQIfBQaD+34v7RnMsI7hAmC
- 9cY+4isryufNypGXuMroibQMvyYK/5YscuIG9uJgWAt+mMMY0cKwKIKZSQJ21zoQutAh
- sTQUvp3WH8DSEoq5CQcA6PNoFt4cUvhut/QJexz2oxOtVC5d8/AUE1auJ6VCXVaETeKc
- G8Bpangt18zg6wVXD9aHIZT/N8tB5zTYVoDX3bYWp6wsx46vTHAENzaJw8abzA+c+duS
- FKHgV2e4eIcVB4AC5rG90h7DmSX75WXv9D/MOybwqHh6o1LknF5gTJ8aPzHFMPKeU61n
- YDng==
-X-Gm-Message-State: AB4q+uHycXgbPnHOsmKFpIq3V55J6WfxKTMooic88PtfA68STVnOSeh3
- RkQJj56ccAUFxaFDURp/8J6c6G2uVLruCF0fzp/obsP2KsQlZeDqFX8x
-X-Gm-Gg: AZFdTZd8bv8XQQt7OuvwmQAdpxd0rUYBJznumfBs7TBy9ydpwHsP2eWOGlYL0ehHZQN
- c+HMc+F18BNkW3YvE5/XcuDuREL+W7q/E9OLYjNq1HDwDjaTz7lG80l9QR5GdqQdzSt2UYUWG0z
- dmZY2fPh/04gDGS0EVFMdLoQKQgi4tr2C1sJI5fa0jtoCfwBJSvxnmO0S3Nh+AjEOR4D8G2ruWr
- /EwieqqIao9qEvtYeIMrbBcryGq1z776g1X/Z4tUEosQY8tfRpucSCfiDSBpVnum9haux31KPXy
- VqfGN+HIJsP6gU/IpHkEsuNop6NAs2E9dioVGAx/KR/qYwDQTLdqed+MpWQHzDpLuXCprrGftbF
- tUy0BzSGFayxkf3DsVip2hhlv2PiK9QIu8q+NeuZlOr+tibZoanLD2IAFFIbdRWLdZNHuaSbXCM
- yGDoK9ljeSPOQ/ZXHaRSai/F9Xw/NJ3eozwZwmQ4w4jZ/8H1507M2KweLm/VknanXf4jtDZ4JFV
- 5SC0/Wpj3N2eopGl7G3VR4MfHW7rssRf6Xc3i+3UOnKHk2BKVB+IueGNsUrC1kocHermAs54n0E
- VSAFZVOb3fjCLRGxxQA0BHzPhwqE4WX5//3f/P17i3tqc/UioEiNQeK2fAED
-X-Received: by 2002:a05:7300:f3cd:b0:389:9ebd:5538 with SMTP id
- 5a478bee46e88-389abb37be9mr152094eec.0.1796663266443; 
- Mon, 07 Dec 2026 09:07:46 -0800 (PST)
-Received: from LAPTOP-LJ15R92N.localdomain ([152.58.56.113])
- by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-3875226fa94sm40983011eec.29.2026.12.07.09.07.42
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 07 Dec 2026 09:07:45 -0800 (PST)
-From: Akshat Rawat <akshatrawat095@gmail.com>
-To: Eric Blake <eblake@redhat.com>
-Cc: qemu-devel@nongnu.org, qemu-block@nongnu.org, kwolf@redhat.com,
- hreitz@redhat.com, stefanha@redhat.com, fam@euphon.net,
- qemu-stable@nongnu.org
-Subject: Re: [PATCH for-11.2? 0/3] block: fix FUA flush ordering with write_gen
-Date: Mon,  7 Dec 2026 17:09:30 +0000
-Message-ID: <20261207170930.439-1-akshatrawat095@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <axbJ7nX3QA6Q4wz7@redhat.com>
-References: <20261205092514.404-1-akshatrawat095@gmail.com>
- <axbJ7nX3QA6Q4wz7@redhat.com>
+ (Exim 4.90_1) (envelope-from <root@wjsota.com>) id 1xaccn-0003nH-H9
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 12:35:41 -0500
+Received: from qs-2005j-snip6-1.eps.apple.com ([2a01:b747:3006:205::5e]
+ helo=outbound.qs.icloud.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <root@wjsota.com>) id 1xaccl-00032W-Of
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 12:35:41 -0500
+Received: from outbound.qs.icloud.com (unknown [127.0.0.2])
+ by p00-icloudmta-asmtp-us-east-2d-60-percent-9 (Postfix) with ESMTPS id
+ B219B300113F; Mon, 07 Dec 2026 17:35:35 +0000 (UTC)
+X-ICL-RepId: 01a25193-44f3-7124-80ef-52e5ef80760f
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wjsota.com; s=sig1;
+ t=1796664936; x=1828200936; bh=v9SN5dX6I0As8xhlylCGH9H/sU72xXu9zIwkN7WC5fI=;
+ h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme;
+ b=en8Ec5QHEMCg9GNXfgBsEkxgrwuFeyCHfczulHcu6jdK7h5e4ADEAmntIEdJtVRa7KRpTG8Ll5+tV3BYsDhcuxl9h1wacxSpKbb+sFBf2DstUY853/jzKAPMqjFT1gQIPHUyF2IjyoUGwpNm5fI+S22NDGbuQBOm6FpVp4Kr6CSDTBDmoNt2QGt73NYXHrb9rk633TFysD5dXecKd2//BbJLDLl8egR005seIBVILopd9liM5dqu0NpZ7zZh8mWgAfIyzf1z7xaUeo8D3xE9TLAYAHThuaYotro8foXWUx2DKpH24Sb11ewW1kUkvKD4hRZltFtIcas1zsWrqiVlcg==
+mail-alias-created-date: 1720232268917
+Received: from localhost.localdomain (unknown [17.57.155.37])
+ by p00-icloudmta-asmtp-us-east-2d-60-percent-9 (Postfix) with ESMTPSA id
+ AE88B30000C9; Mon, 07 Dec 2026 17:35:33 +0000 (UTC)
+From: Solomon Tan <root@wjsota.com>
+To: qemu-devel@nongnu.org
+Cc: qemu-arm@nongnu.org,
+	peter.maydell@linaro.org
+Subject: [PATCH] target/arm: Make FMAXP,
+ FMINP UNDEF when SVE2 is not implemented
+Date: Tue,  8 Dec 2026 01:35:29 +0800
+Message-ID: <20261207173529.4422-1-root@wjsota.com>
+X-Mailer: git-send-email 2.54.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1335;
- envelope-from=akshatrawat095@gmail.com; helo=mail-dy1-x1335.google.com
-X-Spam_score_int: -17
-X-Spam_score: -1.8
-X-Spam_bar: -
-X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA2MCBTYWx0ZWRfX8Qu4Vuw+YnVz
+ PLpc1trMVjSYaixHhkl5+kaByrkNRcO4+H0wV19QIzcWodGpRYBupeUHFBQzu3VeLER+qdwog4I
+ cmtIg6fcC+rz0s7qr+J1yz16An/4T5U=
+X-Authority-Info-Out: v=2.4 cv=OKuyTiaB c=1 sm=1 tr=0 ts=6b16ee67
+ cx=c_apl:c_pps:t_out a=bsP7O+dXZ5uKcj+dsLqiMw==:117
+ a=bsP7O+dXZ5uKcj+dsLqiMw==:17 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=51JdnUhQRHFq8RItG6ly:22 a=H7SFQoNpLJNAuO5utOd4:22 a=XI2LJoe-AAAA:8
+ a=zpMApljxkCLWFBVQexsA:9 a=IgFQe91_eF0xoVkNZwME:22
+X-Proofpoint-ORIG-GUID: IU3gzjMLhpRNC1cB_lMZfpUbBWCCKDMZ
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA2MCBTYWx0ZWRfXw3aXjL08QtnZ
+ IVSNXd7vrdo3vCvGyIdZFBFb0V6CLC+jqKG95oa+ubFtKkGZlD20MGMnzZ5DQ0R0iHlIuHRu2kA
+ +UWpG9mJqOJIRJhECHmxjDesRJ1af2XkXJ91xBEbE5n28y39UUA05UMj6QTvC0ylNg7WJFWvMfg
+ l4/7oEyUPPDsy39dCnYqTe8jIiOH5+qVskNAr+h/y74geufGqfO12iacSeZlRbiOrAnE19J+M9f
+ r0J/B7YCMeO4ZvXNl8jvq5gKAAcqHdeP2kpLvVm2LnROhjTj7eyNa6VP7cpqprZ0tJNoWeTIGQW
+ 3x7BEyI51xDhN7zlLxWkGgFQVvI9W5NvIN3xHIObva9Np+kwVspE/93ZwfwDSw=
+X-Proofpoint-GUID: IU3gzjMLhpRNC1cB_lMZfpUbBWCCKDMZ
+X-JNJ: AAAAAAABFCh4ro1o2aLcwmLVQfNEF953VLkWjzdzk5xM9R1b3DGV44tYXn4TNoUMWRFHMz
+ G84Q/l+pTVYDKDQsjKrVpB4gnWN7q2I3STS/QCbiL5NKjiCLLK6EHl1ivPXGlKIfRlhX4x
+ VflhRj57AOzHgK5I3MpIpPal35tvQzkT1ErK8Zw+XI11PYxrtjyAtcfFiuS0NXuMQvM8zw
+ 7Rd+hGgAMXUJMCx7SmErgqYCz/pX1ECD1kpFEXFD4C+GeSAfl6x+zQRCZEUpZyQLWTtl2J
+ tur2Ngg4PcEnU0xQYgG1zEfdlrgSGwQTwYvgrj9baOAT3eefqT6fTLRDooDNq7rpa17xCx
+ uPnF5MHz5kgO5IsxR7H8E8e3vT6fB9flxdKZ670avFbxK5CiA2NPFx2TvPtB80+T5kzVkb
+ mvu50Mploalml0MnZQAAF6kpmdOrLzW7vaBVdA/9DLI9Cai6Cukb9VkgEYf2y253xoV3EX
+ QZa7staG/dexVUoHbd293x5QOcK8R12k65pB1UcKCeqDH24QQk+5Oppvhl+EjMKghegX+k
+ LURtGdlevv33/QjfX/NPn1Z08o8K6EU02uxvUdikIejgRPKFIJAx2EaI77Dkxucm+a3hMB
+ 1RXNh7V1kGIvyo8KYztbM75zOiWXzcjYaiBzEYMzhqRZVZ8saBNcfwD2g5hrW+6rcjRPPn
+ jArEs7tQtSDPZy2c2tnBKvolbHX1T5TRXA2DkuYD7BWD6UWeCrV02TwlGNpmlyfTa12fGy
+ S2CtZBTAbSAzHJRuqZwPZsexLTDq1Ql1MnObgRpoikmRRtgveM7ACf1VrID673KOhLbFAO
+ Ei4xmI/S9A1G5nV1vux1QF5y8H+IWBluokvo0YOZK9RhksDB6rm/9XNHwspfEykAzogQQp
+ fNI7IKxR5koz0cmrvMhqOjTSNFYQp1yZy9oNUet/drTkR8X9z+U4MNgPRsdxOKy5UFQXer
+ Egiqa1tjwTbZm1RVChVi7Zjz4iAR7DQBP0eP/HE/4HPgpXyoM4KEhdgJ/G/EP3AqmVHsAo
+ 8bV+VAahsZN+2vDEQys6suwXmth56VzHG3xe9CdvXC47qxvR95AJaGlDGl6ZvAagIMp3KA
+ UXgUZkZowKdzCCb2vcg0yjd4jTOreVJCdJzjo2Q99E4tyH42Lxq/Gna7s6PwVu+H7GWf/Y
+ zyp8ahfXHVYjgiXGB+FOriuweIUNyutrM5wZZL+/aH5VmJ
+Received-SPF: pass client-ip=2a01:b747:3006:205::5e;
+ envelope-from=root@wjsota.com; helo=outbound.qs.icloud.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -101,30 +95,53 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 07, 2026 at 10:54:53AM -0600, Eric Blake wrote:
-> How long has this been broken? We are really late in the 11.2 release
-> cycle; is fixing this something important enough to hold up the
-> release, or is this series better used as an early 12.0 patch plus
-> later backporting to 11.2.1 stable? Adding qemu-stable in cc.
+According to the Arm A-profile A64 Instruction Set Architecture,
+the SVE2 FMAXP and FMINP instructions should be decoded as UNDEF if
+neither FEAT_SVE2 nor FEAT_SME is implemented.
 
-Hi Eric,
+The feature test for these two became aa64_sme_or_sve when
+DO_ZPZZ_AH_FP was removed. FADDP, FMAXNMP and FMINNMP next to them
+still use aa64_sme_or_sve2.
 
-For file-posix with aio=threads, this goes back to commit d402da1360c2
-("file-posix: Fix aio=threads performance regression after enablign
-FUA") in 10.1, which switched raw_co_prw() back to bdrv_co_flush()
-before write_gen gets bumped. And the generic block/io.c FUA emulation
-ordering issue is even older than that.
+Fixes: cc80ed3524824 ("target/arm: Remove DO_ZPZZ_AH_FP from translate-sme.c")
+Signed-off-by: Solomon Tan <root@wjsota.com>
+---
+ target/arm/tcg/translate-sve.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-So it's definitely not a new 11.2 regression. Better to land it early
-in 12.0 and backport to 11.2.1 rather than holding up 11.2 this late.
+diff --git a/target/arm/tcg/translate-sve.c b/target/arm/tcg/translate-sve.c
+index 10375577b1..4dc2bbed0a 100644
+--- a/target/arm/tcg/translate-sve.c
++++ b/target/arm/tcg/translate-sve.c
+@@ -8158,7 +8158,7 @@ static gen_helper_gvec_4_ptr * const sve_fmaxp_zpzz_fns[4][2] = {
+     { gen_helper_sve2_fmaxp_zpzz_s, gen_helper_sve2_ah_fmaxp_zpzz_s },
+     { gen_helper_sve2_fmaxp_zpzz_d, gen_helper_sve2_ah_fmaxp_zpzz_d },
+ };
+-TRANS_FEAT(FMAXP, aa64_sme_or_sve, gen_gvec_fpst_arg_zpzz,
++TRANS_FEAT(FMAXP, aa64_sme_or_sve2, gen_gvec_fpst_arg_zpzz,
+            sve_fmaxp_zpzz_fns[a->esz][s->fpcr_ah], a)
+ 
+ static gen_helper_gvec_4_ptr * const sve_fminp_zpzz_fns[4][2] = {
+@@ -8167,7 +8167,7 @@ static gen_helper_gvec_4_ptr * const sve_fminp_zpzz_fns[4][2] = {
+     { gen_helper_sve2_fminp_zpzz_s, gen_helper_sve2_ah_fminp_zpzz_s },
+     { gen_helper_sve2_fminp_zpzz_d, gen_helper_sve2_ah_fminp_zpzz_d },
+ };
+-TRANS_FEAT(FMINP, aa64_sme_or_sve, gen_gvec_fpst_arg_zpzz,
++TRANS_FEAT(FMINP, aa64_sme_or_sve2, gen_gvec_fpst_arg_zpzz,
+            sve_fminp_zpzz_fns[a->esz][s->fpcr_ah], a)
+ 
+ static bool do_fmmla(DisasContext *s, arg_rrrr_esz *a,
 
-Thanks,
-Akshat
+base-commit: 1774f2209b91274da1b83294a08ae1ab08995cd6
+-- 
+2.54.0 (Apple Git-157)
+
 
