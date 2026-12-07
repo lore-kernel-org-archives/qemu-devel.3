@@ -1,73 +1,109 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF7F9606A31D
-	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 19:13:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DCF7606A31D
+	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 19:17:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=ABgNvPdM
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hheOG3yy;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=peNHWGr3
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xae8f-0000Bf-Kx; Mon, 07 Dec 2026 14:12:41 -0500
+	id 1xaeCn-0001Up-EX; Mon, 07 Dec 2026 14:16:57 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dmitry.osipenko@collabora.com>)
- id 1xae8d-0000BV-T8
- for qemu-devel@nongnu.org; Mon, 07 Dec 2026 14:12:40 -0500
-Received: from sender5-op-o11.zoho.com ([165.173.182.11])
+ (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xaeCl-0001UA-3P
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 14:16:55 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dmitry.osipenko@collabora.com>)
- id 1xae8b-0001YJ-Tk
- for qemu-devel@nongnu.org; Mon, 07 Dec 2026 14:12:39 -0500
-ARC-Seal: i=1; a=rsa-sha256; t=1796670742; cv=none; 
- d=zohomail.com; s=zohoarc; 
- b=EmtbH928gtQa3OmxCQC4H4hTJ5GHYGfX+PKC++aShA3vGXOi2G9qzzyj6skm2GBusW5TFBzwGvI6LJt29MNAvkhS2/j7ps4RF3y2GSbaeUQSzgJVBR0LEoAQZy/+z1t+STMDB3kgXPDg4mCN8gU4Ot61pQ4iRIGcS+aYOIxNLlU=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com;
- s=zohoarc; t=1796670742;
- h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To;
- bh=yvluETAq8T3O0PIS/kup7EwptMshtaTzWyIeCrxrYJE=; 
- b=RjPKT1Ct7+d54AC1Y1pyfN2eSSwAQ/KdVfTs5cE4W6fJfM62XndO/FKahEmyHV/UFj/qXfF5xDSdoEexyiY10JLhiwg01vdWmkkpy36grrcSKm22pdv+p1rECPGfK8XBV7J1irUuR1I5eVemDAiRYbgrR0p9lh2Xp2CNrbe5V7Q=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
- dkim=pass  header.i=collabora.com;
- spf=pass  smtp.mailfrom=dmitry.osipenko@collabora.com;
- dmarc=pass header.from=<dmitry.osipenko@collabora.com>
-DKIM-Signature: a=rsa-sha256;
- b=ABgNvPdM3FBBbmscJMC1AU0NtKUeSRhYc+7rECKSnBp/9wsBxaaOJfhBt2xO4+/oxjJFwtZsmlbYoXvfqRpZxBT+AFmjiUQlNDV5LIduPVnY7BoiA8wLtXrd7D1d+qzgomlZt1YRnPZ+GLgiDeB8D66S8nqI/W52Vn1dAk9y3Ek=;
- c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1;
- bh=yvluETAq8T3O0PIS/kup7EwptMshtaTzWyIeCrxrYJE=;
- h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796670738001704.8923514761567;
- Mon, 7 Dec 2026 11:12:18 -0800 (PST)
-Message-ID: <b46e00e5-5ae2-4848-9aa3-fd89df0fc646@collabora.com>
-Date: Mon, 7 Dec 2026 22:12:10 +0300
+ (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xaeCi-0005Ix-BX
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 14:16:54 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1796671012;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding;
+ bh=HqfTgCphTDidZNNbP9mQl6Kl+i3rVhgpmxyH4N45ja4=;
+ b=hheOG3yyYpc1tP7giZ27SLJGcAP4Zvtdu/OOBZ7Cog1LwL+X2BOs7zoDlMndcoEGri3dbo
+ Zh8UOB7j+F948kecQ9Yl9GflZKLCjOBNxBNTN6iBP2wYoHhCY72T8YzJEuXpx5ud2LUng/
+ iV6LZfVFjkNFG9mTJ7n0vLG4T6X7POE=
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com
+ [209.85.222.200]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-612-ZPk4qcl7PnuGrydOLx_O8A-1; Mon, 7 Dec 2026 19:16:48 +0000
+X-MC-Unique: ZPk4qcl7PnuGrydOLx_O8A-1
+X-Mimecast-MFC-AGG-ID: ZPk4qcl7PnuGrydOLx_O8A_1796671008
+Received: by mail-qk1-f200.google.com with SMTP id
+ af79cd13be357-93f3969a2a7so526135185a.2
+ for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 11:16:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=redhat.com; s=google; t=1796671008; x=1797275808; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:content-type:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=HqfTgCphTDidZNNbP9mQl6Kl+i3rVhgpmxyH4N45ja4=;
+ b=peNHWGr3kkB8GnWWmrDVfCoSZfkgjoJebExa0EvgIcj+gGXrX1io//vV2lvNydK3Wz
+ 4qNkei302W6M1i1jfPZCi6ooCgrE5ZmOPV8hKFPfZ2MxHKGzRnw0zSxPreeEbLlew9DT
+ isOHbHAcFC65vO1qHgyEK2MXfwNu/ptLYrSAHFumXE/VSB7s04vF/SSaO2MUJ9lcuiS2
+ +yt+hUijAsUxCUNOMmoGjCIr0JTfu+j0nqRW+piqvkqBUhFOeTHLVOHHyCgm8H00TQ6N
+ Sac3CgVqL4vVblYAPLs9rN5+ByHy0lRkHohBKCXgMziPezxblk/UvBkRj1bh/LNesTPE
+ ynTA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796671008; x=1797275808;
+ h=content-transfer-encoding:mime-version:content-type:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=HqfTgCphTDidZNNbP9mQl6Kl+i3rVhgpmxyH4N45ja4=;
+ b=H9LBO9Me9L3BYKP6dwKPme/6npo2ft50idC357DdN6k4bhwITNx2RlrMq+PkyKCh84
+ Lfa50IQorhnetFQMJpqZ4zAnOzs3lH3UM7Dw/eR6+AcMBZOihGaCJ7lYwr52AVmOU6xE
+ 3lRQ5R5adUvESijpP/qsrpVmXpLrLMYZBN9dUZS38pq5j1cZhUuRw9pcEm5PyMbixctQ
+ 1tlpA/eRiUe4PXYyyO/cRRHIDubobjNEOpU6if0E9pV0OmqUkZfJhXT5HSwjzzkDTgiR
+ mNz/Sd1l1UGbydN8EqNMjzkZ9wt4ZreRiZLqI2GpOeNJjGL3tMfmbp3bO8fsHa1MOV/n
+ mUQQ==
+X-Gm-Message-State: APuU4Z+ycbDDKqja7mJEcN6dMMcuDyVlMdcYd3rXsBbbl/H1cf24jnst
+ vFqHEtVDEbEkbZItBNwHo7iAGEF405QFrQ6C7mPZRwHOxDcn0p+dJmRYEbdL4jaLDNmOdbGhDRP
+ oKWP9bZ4VDslphRWKNjn2lKQOMWJ0GzlT30jf+CTjrvMaFxY/COCJBOOPVs0x+d8zXWVo4/jNiT
+ T9wY1NKl2ntA52menLGjeuCOmQ6lDgGq6Gs0maiA==
+X-Gm-Gg: AZFdTZef5I2u94JQ1ucldTLSyDDcRCMoCwD5snIPZmxla8NtnDlr9/QqvrC5LEQrb9K
+ //HaAEYLLLIcvRVAyI9OiXw2Gei2iU+21INcEGHEZjexmjPAdtMXNPHkUICpv1KuGv0HiNdzRgZ
+ rlSy88pm1axv5KRJVQO7vgPUZp3QUc8htbSzNYBdYCyvzGSJgjrxp3lUBqo+awifQOyIkg5DTJK
+ IL+5FviCad0GJAjJxisyLl6I9EH7lW/xU2uz9RCfQfU1o8zahUNlAYJN0tiPtX8/y3bHbNzihrr
+ H+0xExES3gyezXx4ol0qprm3+pf6Tce1cA9CmFOCqYdLp4ZIi/ETJT4qutp2wi1ustQVdHC65K3
+ 7IPSGO5DuFji4o5dqxzu2vnaBu7hokvZPchdtRWMqQ7Ei
+X-Received: by 2002:a05:620a:26a4:b0:949:a623:515b with SMTP id
+ af79cd13be357-94a827e28d1mr1746870085a.22.1796671007152; 
+ Mon, 07 Dec 2026 11:16:47 -0800 (PST)
+X-Received: by 2002:a05:620a:26a4:b0:949:a623:515b with SMTP id
+ af79cd13be357-94a827e28d1mr1746860985a.22.1796671006098; 
+ Mon, 07 Dec 2026 11:16:46 -0800 (PST)
+Received: from localhost ([142.188.212.246]) by smtp.gmail.com with ESMTPSA id
+ af79cd13be357-94a7f4a379asm1006708985a.19.2026.12.07.11.16.45
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 07 Dec 2026 11:16:45 -0800 (PST)
+From: Peter Xu <peterx@redhat.com>
+To: qemu-devel@nongnu.org
+Cc: Jiri Denemark <jdenemar@redhat.com>, Serge Hallyn <sergeh@kernel.org>,
+ Fabiano Rosas <farosas@suse.de>, Juraj Marcin <jmarcin@redhat.com>,
+ peterx@redhat.com,
+ Vladimir Sementsov-Ogievskiy <vsementsov@yandex-team.ru>,
+ =?UTF-8?q?Daniel=20P=20=2E=20Berrang=C3=A9?= <berrange@redhat.com>,
+ Haresh Khandelwal <hakhande@redhat.com>
+Subject: [PATCH RFC 00/21] migration: Handshake feature
+Date: Mon,  7 Dec 2026 14:16:23 -0500
+Message-ID: <20261207191644.1521268-1-peterx@redhat.com>
+X-Mailer: git-send-email 2.56.0
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v8 3/5] virtio-gpu: remove the artificial IOV mapping
- limit
-To: =?UTF-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>,
- "Huang, Honglei" <honghuan@amd.com>
-Cc: odaki@rsg.ci.i.u-tokyo.ac.jp, Ray.Huang@amd.com, mst@redhat.com,
- cohuck@redhat.com, pbonzini@redhat.com, qemu-devel@nongnu.org
-References: <20261203014352.1792475-1-honghuan@amd.com>
- <20261203014352.1792475-4-honghuan@amd.com> <87o6b1xl8i.fsf@draig.linaro.org>
- <84c11e09-3926-4b93-9533-cb83439374d7@amd.com>
- <8733sar76a.fsf@draig.linaro.org>
-Content-Language: en-US
-From: Dmitry Osipenko <dmitry.osipenko@collabora.com>
-In-Reply-To: <8733sar76a.fsf@draig.linaro.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
-Received-SPF: pass client-ip=165.173.182.11;
- envelope-from=dmitry.osipenko@collabora.com; helo=sender5-op-o11.zoho.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=peterx@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -30
+X-Spam_score: -3.1
+X-Spam_bar: ---
+X-Spam_report: (-3.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.257,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -79,72 +115,386 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/6/26 14:15, Alex Bennée wrote:
-> "Huang, Honglei" <honghuan@amd.com> writes:
-> 
->> On 12/4/2026 8:51 PM, Alex Bennée wrote:
->>> Honglei Huang <honghuan@amd.com> writes:
->>>
->>>> Userptr-backed blobs can require a very large number of
->>>> virtio_gpu_mem_entry elements when their pages are not contiguous. The
->>>> guest virtio-gpu frontend forwards that entry count and does not impose
->>>> the 16384-entry cap previously enforced by
->>>> virtio_gpu_create_mapping_iov().
->>>>
->>>> Replace that QEMU-only limit with a check that the entry array size
->>>> does not overflow size_t, which can happen on 32-bit hosts. Make the
->>>> entry loop counter unsigned like nr_entries so it cannot overflow
->>>> either. Keep the existing allocation, copy-size, and DMA mapping checks.
->>>>
->>>> Signed-off-by: Honglei Huang <honghuan@amd.com>
->>>> ---
->>>>    hw/display/virtio-gpu.c | 12 +++++-------
->>>>    1 file changed, 5 insertions(+), 7 deletions(-)
->>>>
->>>> diff --git a/hw/display/virtio-gpu.c b/hw/display/virtio-gpu.c
->>>> index d248e50abcb..79968dcf12f 100644
->>>> --- a/hw/display/virtio-gpu.c
->>>> +++ b/hw/display/virtio-gpu.c
->>>> @@ -988,16 +988,14 @@ int virtio_gpu_create_mapping_iov(VirtIOGPU *g,
->>>>    {
->>>>        struct virtio_gpu_mem_entry *ents;
->>>>        size_t esize, s;
->>>> -    int e, v;
->>>> +    uint32_t e;
->>>> +    int v;
->>>>    -    if (nr_entries > 16384) {
->>>> -        qemu_log_mask(LOG_GUEST_ERROR,
->>>> -                      "%s: nr_entries is too big (%d > 16384)\n",
->>>> +    if (__builtin_mul_overflow(sizeof(*ents), nr_entries, &esize)) {
->>>> +        qemu_log_mask(LOG_GUEST_ERROR, "%s: entry count is too large (%u)\n",
->>>>                          __func__, nr_entries);
->>> I guess we don't have a size_t equivalent of the
->>> [su]mul[32|64]_overflow
->>> in host_utils?
->>> I wonder if it's worth adding? The only other place that uses the
->>> __builtin directly is the pixman code but usually __builtin use is
->>> hidden in compiler.h to deal with potential differences amongst the
->>> compilers we support.
->>
->> Got it, can we use g_size_checked_mul instead?
-> 
-> I think so, its used by nvme, although I note:
-> 
->    https://gitlab.gnome.org/GNOME/glib/-/work_items/2493
-> 
-> so I wonder if we need a separate fix to osdep or compiler.h to assert
-> gsize and size_t are always equivalent. It seems like less of a problem
-> now we don't support 32 bit hosts.
-Good point about 32bit, forgot it was deprecated.
+CI: https://gitlab.com/peterx/qemu/-/pipelines/3164522321
+
+This is my first attempt to introduce the handshake feature, slightly
+bigger than I thought, so let me still tag it RFCv1.
+
+In case unclear, this is definitely not for 11.2..
+
+One quick mention is, I have already fed this to LLM for a full round of
+review, and I should have addressed most of the issues I think matter.  I
+actually wonder if Rust is as helpful now when with AI review covering
+likely all possible memory leaks..  Well, another question, let's leave it
+for later.
+
+Background
+==========
+
+QEMU migration used to be almost single-way traffic: the source runs in a
+loop dumping device states, destination QEMU receives things and apply.
+
+There're return path enabled when selected (should be almost always happen
+in modern Libvirt), however it doesn't really happen much except some
+trivial messages like MIG_CMD_PING, or MIG_CMD_OPEN_RETURN_PATH... which
+seems to be not very helpful, yet.
+
+The last message was important, though, called MIG_RP_MSG_SHUT, which dest
+QEMU sends back to safely close off the migration stream and acknowledge
+the switchover transition.  But that's all about it.
+
+What is migration handshake?
+============================
+
+Migration handshake is a new phase added into the beginning of the QEMU
+live migration routine, so that both sides of QEMUs can have a talk over
+things before the migration process really kicks off.
+
+It will also be part of the old SETUP state on both sides.  It means no new
+migration states are added, however there will be something more done
+during the SETUP phase now comparing to before this series.
+
+To properly define this process, it has quite a few attributes that are
+different from the generic migration routine:
+
+- Not performance critical
+
+  At least yet, by design. I assumed it makes sense to not worry about fast
+  or slow this process happens, because during SETUP nothing is really sent
+  (esepcially, RAM), so it should have zero impact on the performance of
+  migration later on.
+
+- Bi-directional
+
+  It should be a conversation, not a single-direction dump anymore.  It
+  should happen on the main thread before anything else starts happening.
+
+  During this process, the source and destination QEMUs can talk to each
+  other freely, following some protocol we define, exchanging information
+  either for context setup (similar to vmstate handler SETUP, in terms of
+  what save_setup() hook does, but now there will be round-trips), or help
+  decide / figure out what could happen later in the real migration
+  process.
+
+  For this, QEMUFile isn't proper anymore because it's single-directioned,
+  we need to operate on iochannels.
+
+- Flexible
+
+  It should be extremely flexible, so it should be trivial to exchange any
+  form of data.  OTOH, the current migration stream is actually not as
+  flexible: the VMSD is still flexible, but the rest are almost binary
+  dumps and they're dead rules we need to follow.
+
+- Easy to maintain compatibility
+
+  Here, it is not about being compatible with old binaries without
+  handshake, but it's about easy to keep compatibility with binaries with
+  an _older_ handshake after we merge a first version.
+
+  One goal of the procotol design is, it should be easy to either add new
+  sub-features into it, or even change the whole protocol.
+
+  The former (add new elements) are almost certain to happen, the latter
+  (completely change of protocol) should be doable but not planned.  The
+  hope is after proper review we make the latter less likely to happen by
+  making it right since the start.  It's like QEMU_VM_FILE_VERSION now is 3
+  and at least I was not around when it was 1 or 2 and it hasn't changed
+  for a very long time.
+
+Problems
+========
+
+We shouldn't introduce new code with no good reason.  I'll list a few
+problems that may further be built on top of a basic handshake feature
+described above.
+
+We may or may not fix all the problems ultimately, but handshake should be
+a dependency if we do.  Also, this also may not be the complete list of
+things handshake can do, but just to start brainstorming such.
+
+Channel Establishment
+---------------------
+
+This used to be chaos, and one major reason why I worked on this: I want to
+get rid of this code after 6 years.
+
+I was part to blame when I was working on the postcopy preempt feature,
+which was concurrently happening with Juan's work on multifd. None of us
+noticed migration introduced quite a few types of channels on its own, and
+none noticed the importance of managing the channels properly.
+
+At that time, it was hard to notice, because nobody planned to enable
+multifd and postcopy together at all yet.  However, now when we start to
+allow people enable both.  Even with current master branch, when a postcopy
+got interrupted with multifd=on, we will not re-initiate the multifd
+channels, ignoring them completely.  It was working only by accident that
+when we check "if main and multifd channels are all setup" we took the dead
+multifd channels into account, and it's also an accident we can clean up
+the multifd channels after postcopy finally completed.
+
+Even before that, we have channel race conditions even between the main
+channel and e.g. multifd channels.  One can refer to Manish's work in
+6720c2b3272.
+
+With handshake, we can synchronously create each type of channel, then
+since the handshake happens on the main thread, the main thread cannot race
+with anything else either.
+
+This sub-feature is already implemented in this series, and it is the only
+sub-feature implemented so far.
+
+Sync capabilities / parameters
+------------------------------
+
+Migration requires both sides of QEMUs to setup exactly the same migration
+parameters and capabilities.  If some of them not set right, then things
+can explode in weird ways.
+
+That is the kind of thing that when we do with Libvirt we don't need to
+worry at all, but whenever we do migration with QEMU it feels slightly odd.
+
+Ideally, we can synchronize all these in the handshake routine.
+
+This series didn't yet do it, even if it seems cheap and trivial.  One
+reason is I haven't settled how to do it for all capabilities / parameters,
+
+One being the handshake parameter itself, which is less of a concern,
+because we can enable handshake on new machine types unconditionally, then
+people can forget this parameter forever (old machines types should not use
+it at all).
+
+The other one is TLS where it is used even before handshake happens: if we
+say the handshake should happen on a TLS encrypted channel, then we may
+need to have a whitelist not syncing because TLS will need to be specified
+correctly on both sides (even if we can sync most of the rest).
+
+CoCo SETUP phase
+----------------
+
+CoCo setup phase may require multiple handshakes between the source and
+destination VM instances, please refer to Artem's document here:
+
+https://lore.kernel.org/r/f4f34bc3dd22c0e47b5ee764b1a4db8940cbbbec.camel@gmail.com
+https://github.com/dedekind/dedekind-share/blob/master/2026/tdx-live-migration.md#setup-session-1
+
+Guest ABI verification
+----------------------
+
+Currently, if we try to migrate a source QEMU to a destination QEMU but
+some of the guest ABI doesn't match, the migration will normally happily
+start, until converge happen and all data dumped to destination, seeing an
+error somewhere and boom migration failed.
+
+It could happen in many forms.
+
+When source somehow contains some extra devices that dest doesn't have,
+then dest may fail at end stage finding some extra device state nowhere to
+apply.
+
+When it's the dest having extra devices, it could try to load those device
+states finding that the incoming stream isn't the device state it wants.
+
+Or what is more commonly happening is, both sides have exactly the same
+device setup and QEMU cmdlines, but then maybe the dest host had an older
+kernel that miss some feature the VM needs, so it can only detects it after
+trying to enable it, again, only at the very last stage of migration.
+
+We could do better if with a handshake mechanism: we can try to figure it
+out during the handshake.  The worst case is we can dump all device states
+in advance while VM stopped for a short while, but that's still tricky to
+be done right if the post_load() on dest QEMU may access guest memory,
+which is common.  We need to work it out, but all these if ever working
+will rely on something like handshake to start with.
+
+Design
+======
+
+Main channel isolation
+----------------------
+
+The first thing this series does (roughly what the initial 15 patches do)
+is to paving way for a handshake to happen either in the migration thread
+(source QEMU) or the loadvm coroutine (dest QEMU).  It's still a shame that
+we haven't landed threadify loadvm work or I don't need to make some code
+work for both, but it's still not a lot of code, so it's less of a concern,
+almost about a `QemuEvent' variance that works for both cases (`MigEvent').
+
+The isolation work is to postpone QEMUFile creation and setup until after
+one point, so that it'll be easy for me to start injecting the handshake
+logic to be before it but after the main channel is ready (in form of
+QIOChannel, not QEMUFile).
+
+Handshake core
+--------------
+
+Due to the attributes I listed for a handshake process, this proposal is
+based on a full JSON scheme to do handshake.  It means, source and dest
+QEMUs will talk in JSON blobs.  It might be slow, which hopefully isn't a
+major issue.  OTOH, it's extremely flexible and extensible.
+
+And it definitely looks very like QMP, but a simpler version.  We have the
+json parser already around to use, reliable and well tested.  Those are
+major reasons I didn't go further to explore something like Protobuf from
+discussion with Fabiano offlist, but still happy to change if there're good
+reasons I didn't find.
+
+I still introduced a very small header to make recv() of JSON easier (to
+include a length, also this actually trivially work for binary blob too,
+but maybe not necessarily needed).  Message Format:
+
+  +------------+--------------+------------------------------+
+  | MAGIC (4B) | MSG_LEN (4B) |       Message Body (JSON)    |
+  +------------+--------------+------------------------------+
+
+I introduced another 32bit magic for it ("XMIG", represents "eXchange
+MIGration") dumped into the main channel to say handshake enabled.
+Following it, there will be a trivial version handshake and that's it.
+
+For each JSON, it can be anything in form of (TYPE required, CONTENTS
+optional):
+
+  {"type": TYPE, "*contents": { CONTENTS } }
+
+Currently it looks like this:
+
+  # Source sends its handshake version
+  Send: { "type": "handshake-init", "contents": { "version": v_src } }
+
+  # Dest sends back its handshake version
+  Recv: { "type": "handshake-init", "contents": { "version": v_dst } }
+
+  # Source sends the final version to use
+  Send: { "type": "handshake-init", "contents": { "version": v_final } }
+
+  # Dest acknowledge
+  Recv: { "type": "ok" }
+
+Note that even if it's a conversation, it's still the source QEMU that is
+driving the talk.
+
+All of it is implemented in patch "migration/handshake: core".
+
+Handshake v1 protocol
+---------------------
+
+Based on the simple scheme defined, I further defined the v1 of the
+handshake protocol.
+
+The idea is we can have a list of sub-features to use, both sides of QEMU
+will synchronize on the list of features to enable first, then walk over
+all the features.  It looks like this:
+
+  # Source sends its own list of features
+  Send: { "type": "features-list",
+          "contents": { "features": [ "feat1", "feat2", "feat3", ... ] } }
+
+  # Dest responds with its preferred list of features
+  Recv: { "type": "features-list",
+          "contents": { "features": [ "feat1", "feat2", "feat4", ... ] } }
+
+    (note: normally dest may not send feat4 at all if it notices src
+     missing it.. but trying to give an example to demostrate the subset
+     calculation below..)
+
+  # Source sends final list of features to use
+  Send: { "type": "features-list",
+          "contents": { "features": [ "feat1", "feat2" ] } }
+
+  # Dest ack
+  Recv: { "type": "ok" }
+
+  (for each feature... do below...)
+
+  # Source starts handshake feature "feat1"
+  Send: { "type": "feature-start", "contents": { "name": "feat1" } }
+
+  # Dest ack
+  Recv: { "type": "ok" }
+
+  # (feature protocol happens... offered in feature handlers)
+
+  # Source ends the handshake process of "feat1"
+  Send: { "type": "feature-end", "contents": { "name": "feat1" } }
+
+  # Dest ack
+  Recv: { "type": "ok" }
+
+  (after running all features...)
+
+  # Source says, handshake all complete
+  Send: { "type": "handshake-complete" }
+
+  # Dest ack
+  Recv: { "type": "ok" }
+
+The patch "migration/handshake: Introduce v1 protocol" implemented this v1
+protocol, with no sub-feature introduced.
+
+Then, right after that patch, it's the patch that introduced the first and
+only sub-feature this series introduced, which is the "channel-sync"
+sub-feature.
+
+For each of the patch, there're rich commit logs to read, hopefully
+addressing anything that worth mentioning.  If not, please shoot.
+
+Comments welcomed, thanks.
+
+Peter Xu (21):
+  migration: Introduce migration_outgoing_resume()
+  migration: Split migration_start_outgoing() logic into two parts
+  migration/postcopy: Convert postcopy_do_resume() to take errp
+  migration/postcopy: Move resume path main channel setup to thread
+  migration/postcopy: Postpone dest resume path main channel process
+  migration/postcopy: postcopy_pause_incoming() works without rp
+  migration: Introduce migration_state_fail_unless_cancelling()
+  migration: Provide a fail label for failure with Error
+  migration/bg-snapshot: Make fail path allow SETUP phase
+  migration/multifd: Refactor multifd_send_setup() failure path
+  migration/multifd: Add tracepoints for setup and state cleanup
+  migration/postcopy: Introduce postcopy_preempt_channel_wait()
+  migration: Delay qemufiles and return path into migration thread
+  migration: Introduce migration_channel_process_incoming_one()
+  migration: Allow incoming failure path to work for SETUP phase
+  migration: Add "handshake" migration parameter
+  migration/handshake: core
+  migration/handshake: Introduce v1 protocol
+  migration/handshake: Introduce sub-feature "channel-sync"
+  tests/migration-test: Rename the double-failure postcopy test
+  tests/migration-test: Handshake test cases
+
+ qapi/migration.json                    |    8 +
+ migration/handshake.h                  |   69 ++
+ migration/migration.h                  |   14 +
+ migration/multifd.h                    |    2 +-
+ migration/options.h                    |    1 +
+ migration/postcopy-ram.h               |    1 +
+ migration/channel.c                    |  119 ++-
+ migration/handshake.c                  | 1236 ++++++++++++++++++++++++
+ migration/migration-hmp-cmds.c         |    4 +
+ migration/migration.c                  |  279 ++++--
+ migration/multifd.c                    |   50 +-
+ migration/options.c                    |   10 +
+ migration/postcopy-ram.c               |   18 +-
+ migration/savevm.c                     |   37 +-
+ migration/socket.c                     |   10 +
+ tests/qtest/migration/postcopy-tests.c |   33 +-
+ tests/qtest/migration/precopy-tests.c  |   24 +
+ tests/qtest/migration/tls-tests.c      |   38 +
+ migration/meson.build                  |    1 +
+ migration/trace-events                 |    9 +
+ 20 files changed, 1782 insertions(+), 181 deletions(-)
+ create mode 100644 migration/handshake.h
+ create mode 100644 migration/handshake.c
 
 -- 
-Best regards,
-Dmitry
+2.56.0
+
 
