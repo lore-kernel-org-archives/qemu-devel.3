@@ -1,93 +1,93 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C3BB606A31D
-	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 12:41:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03533606A31D
+	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 12:42:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IaRw4tgM;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XqjjfJ+S
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BhJkm4Ss;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=e4qs2HG+
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xaY24-0001bW-Vx; Mon, 07 Dec 2026 07:41:34 -0500
+	id 1xaY2Z-0001z6-2H; Mon, 07 Dec 2026 07:42:01 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xaY1m-0001Y7-H5
- for qemu-devel@nongnu.org; Mon, 07 Dec 2026 07:41:10 -0500
+ id 1xaY22-0001jk-Lh
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 07:41:30 -0500
 Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xaY1k-0006zO-Ob
- for qemu-devel@nongnu.org; Mon, 07 Dec 2026 07:41:10 -0500
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+ id 1xaY20-000701-9o
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 07:41:26 -0500
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B7APrVA069415
- for <qemu-devel@nongnu.org>; Mon, 7 Dec 2026 12:41:07 GMT
+ 6B7CdPrD3642118
+ for <qemu-devel@nongnu.org>; Mon, 7 Dec 2026 12:41:22 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- v85fbufpaLAhXeLH13ewKZOEa2+55H10t12paEWyPhg=; b=IaRw4tgM4quAQ2h3
- UTr/yuCzsNR3kS/YB94euQZNUe7pG+4UC2teddPR51bnyReWy26N84SDiwQuESRC
- fhDMchNOk7oqHGKvzCxesjutgNLmjKysJLfu/2FDmnfy8BPj+VjACQUre9e2Ev1w
- V/NcTamUHLjxf0syKdBk0JLNhb8vBrZBzOYup3wGZbyogeroElaL6RhclgsmLgxD
- lDsqw2dRYhGoR6C56oep0op3K/9woc4UhGMqia5rIab4Hc7oYAme9j1sHAHKnQTv
- 9FHnfUexbNq1K9kJEp/asNjIDc7eLIM/B1bsCZxF6mvHR3DodG1g+rUNEbYTDJZz
- M/lA3w==
-Received: from mail-vs1-f72.google.com (mail-vs1-f72.google.com
- [209.85.217.72])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdst8gu6b-1
+ vm07UtxVsbIu3Pl0GcBP8QPkGAK3Avx8+oQU5oK9wPo=; b=BhJkm4Ss405dN1ml
+ RKW6ueezqE+YB0wA57j717veqdQCwOr7+c7T01LGUd6SH8r84IkNYw2auzH/foCS
+ hB6AGbfoF47dQmrUstzpe1iAXu61u04MriR8hPO+gnMgPp4I/wT3dfW0nEwZy7YW
+ 84lnNcF4d6AeagPJ678lLAS0y6HqXB4rr4rHs1wUrCuuYunrIXLYj0oDL1vaaC5O
+ Gzr4uxlJtU5kM6NFToSJgRCqPUHXmfm3LPmNZmW3OY8C2AUBxPRyuKnXxGQP1tkV
+ Hfe9qbHmAjKeEszNm+RwjliwWxVGShQDwhZDx/XPyOcsT+GvcnL0SooBswenYlfd
+ 8RVP2w==
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
+ [209.85.222.198])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdw0e8065-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 12:41:07 +0000 (GMT)
-Received: by mail-vs1-f72.google.com with SMTP id
- ada2fe7eead31-7d8f1605f88so494222137.0
- for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 04:41:07 -0800 (PST)
+ for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 12:41:21 +0000 (GMT)
+Received: by mail-qk1-f198.google.com with SMTP id
+ af79cd13be357-949dc497896so340836385a.0
+ for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 04:41:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796647266; x=1797252066; darn=nongnu.org;
+ d=oss.qualcomm.com; s=google; t=1796647281; x=1797252081; darn=nongnu.org;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=v85fbufpaLAhXeLH13ewKZOEa2+55H10t12paEWyPhg=;
- b=XqjjfJ+S1jejoArAGi/eHy6Q397QpUZ2J9CJm9/AaabtWLefJg0xm4oH3vtiEv2LRe
- yAD9408Ie9IEWcOmC5PmFhFrz9Vp2H/8bEFtDLKGikl/NTcx+o+7Lk0uEKNAr075aj2K
- YDGya2dgqPI3hrdULnuXHXg9/XnLabgeRf92sRxxRF4bCXHrOrbo0sFWH/l+P7Yk+NBh
- 65cWfaC4Hv8pSrLWF4vsWW+8CVVbEY4ke0KJcqzk/nFHP4uTRc3rLO9TCNIe5wrXe2nw
- aya9R0+zdv5AvsOIvReWvZ/3HPRuji9c00LA7rP63krCfpvYhTgDIfpLg3Du8/evtzA/
- 3ySg==
+ bh=vm07UtxVsbIu3Pl0GcBP8QPkGAK3Avx8+oQU5oK9wPo=;
+ b=e4qs2HG+qPKNL+fPxAJ5263fKe3qLLBDGEUcBPxUYPSBPc4vnp7lUmcq/T+RQQiNJJ
+ sJabzLHiMiK+6sxRPJ1irtXoFIogDh55r4kH5q6Bm9ARedoIo6OC1aSMtmBesPIqJkvX
+ Z7/OJkOWWU/6BhHhcBkwJiweI4B5StFaDUSZPdGLIzUa06gmLBsOK0tXXrfAJhucFRrB
+ UJ6XC8oUWGxq8XRYfpjv70SUhLUax210G4CJGwcCEi9FphCl4vWasAVj/1Q39b7Lxbti
+ KjgrgefcpUVd3GjXmEJOUJ/3CT9RVx6vagTfpz/IQJQO8215HKbrG27eJRj6VjMhGI9j
+ eT4w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796647266; x=1797252066;
+ d=1e100.net; s=20260707; t=1796647281; x=1797252081;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=v85fbufpaLAhXeLH13ewKZOEa2+55H10t12paEWyPhg=;
- b=ILwwVyN4jWbtvuOOd3d8ut3rVn2RoLwJ7r4s/BSYdajPU5eSfdJbPMi1qg/zPwPn04
- hdpbh757XH3OMEWq3RsLP1rl0wzJvfmJzb7EhmGPwxg2u8lnDZtN4FjFgyXhyBxOlfvT
- hAD1AAKcUjPV22vriVRzUEBkgxJmbYhYlUue2CSznglgbL9aY97v4JBPb7AEmZuOwLa/
- luK5zptsxGunE8OFNmVWCil7096y5XQ202CJ+f/WPRN4P3fSoZ37seEjtsafz/huOOZs
- X/fSKI0t5LAtFpqClQwhS1ZbklZpVYfkNvEgV41Dt8ckAViE6qe3eaS7AVHXWb0fhA2Z
- /20w==
-X-Gm-Message-State: AB4q+uEK6Q30SOKdW1vsBtWnOe9KUssiBVFAuK3+Z2WtzOGBwO2E4ILI
- k1DejIa0+9qMmbBR04C+I834s5ZJgTeg3SPvbCMO1ulnOv7dGQ71aGGxHFzGmGxOEVZOlmezTup
- gmXTYKmFNMbz1lExf0esZHzEIBTQ5heoKx9FGzQWjZn/dhPawoOwlsoTdMvoTNU8cBQ==
-X-Gm-Gg: AZFdTZehEd3VyjZ53B4InhTHucXkzfpindwQyK2DBMSwca4/KACXkQiGa53SIzv1eMP
- nkxxH+JaDBgpisn7ilpewCD9fzm9OLaIMPjQtfwm516P6O2Iu9W18JqdA50dCStRnNdxQ+mmQYQ
- 01FyUEtKuNXet62jl63G24dlYyilkMYYRuy3Qs52cpBfP1v+W0zCgiRFlaNUkulBk2SzR/CbayL
- +m9pNkquUZcYWR8L1wN9F7fin/lGqvri9t+ag6dFiTzwy+9WEVWv7l5+2r4dW3u1ZIqHRo3kDab
- s5RF1Y4bgepKm+dzF6uXrZxZwQ5OVu5hAuQrsk8vnGI9ZAiZB1uhcBI8LW6+Mt8UJjUn8/+L0Cw
- jAgUmr7a2PHvBfVdZdtT7oSpUWQ1BZ1hl0tpB5yVKhKoip+BBSyyGA4MdTD5Ds8xOjo+SKD80+K
- DvXRj7KLq6xv6WSg==
-X-Received: by 2002:a05:6102:3749:b0:7db:19e5:ca04 with SMTP id
- ada2fe7eead31-7db19e5d228mr2653472137.1.1796647266285; 
- Mon, 07 Dec 2026 04:41:06 -0800 (PST)
-X-Received: by 2002:a05:6102:3749:b0:7db:19e5:ca04 with SMTP id
- ada2fe7eead31-7db19e5d228mr2653446137.1.1796647265782; 
- Mon, 07 Dec 2026 04:41:05 -0800 (PST)
+ bh=vm07UtxVsbIu3Pl0GcBP8QPkGAK3Avx8+oQU5oK9wPo=;
+ b=pvAflTuSwYaRi4I9oMDr3qNdC0fYVz4mIlzF0bjjG2MTrpR3kY53G1fhexhH0PAg+y
+ 9CBs3EUa0IX1E1uWVuAiqvMeDVTRav8szrKi98ZvlOK02OgsvUiKTerHTUwy1BefVSUy
+ eqEL6+P82/uKFjtc6EZlMaYfExzuEVmqZuLHrWSo6L4hbCB7f2tT8BzMN7pd3ksemMX/
+ OZPKN+bwFu26ynN7RhPbpOS9cmf22yDSb9R9z/hRgBakUh97xvc6ZG7USwEs2eCP4rBr
+ glQL1KMu44pKzfnr79U66y1NhAkHooFQ2BY1lGD0W0tchTBwIObD1UktDQ6W3XAm4fCy
+ kOuw==
+X-Gm-Message-State: APuU4Z+LuyzXdMps3vrcY9oqG6hLZkbouWihpUnj5zUOOhYaA8aoHQPa
+ 4nmXEzBNdwHMkb9SmOiF0bsR5Xk9boCd/udpgod5atDQFVfw3vW0aWdnkMl9Cm/YCW6DZsMTFk/
+ 5rpVQtiUH6p0d30uljewAWXipLEb5r8j560WItMqitmY5ClHwWPGtWpkfthksdzuGuA==
+X-Gm-Gg: AZFdTZdHgOqKDpjsUtqIiWeNUVk4+FVMT+2aC2lJcjbX/tv79HdCgI3kIMNOCgC65I2
+ XwkTaoCBB3VnHFQIeYDTJkfoZDQQqw+sxKfHtCtbbCzFc1VFJjgGMZgIF1zGgBzSZeOfo4wyghg
+ dKXZRvy5WZrYMCe+qtbLAhvtzCNvi85Kz9oW/ryk2WhhjSOtbSX3nP2jXrNxs8DYs/hoqGINYlc
+ gGk0zwlbrWpEy2sArXxmChldvqK6Cfdwq0roO45uBzmaz9sy49e6RZzqIxGZwLrVjd6hUQ2HMLn
+ CdPUZllQ4zLlG65OKV3/LSdgKMV5A8tlrc3Cx1Bn0Em8BA3qEnU70bramRKWd3V5d/b0zSYxEzn
+ wiBY6is3KKYoIYJbNiyXwNSMYjU9/yGKGiGQQwYFsEgubww/qwPsW0D0pc6OCZMvpvFYWric4YU
+ 6XjePVC2PjdKzWzg==
+X-Received: by 2002:a05:620a:1b8d:b0:93e:48fc:aa88 with SMTP id
+ af79cd13be357-94a827da882mr1497063385a.44.1796647280622; 
+ Mon, 07 Dec 2026 04:41:20 -0800 (PST)
+X-Received: by 2002:a05:620a:1b8d:b0:93e:48fc:aa88 with SMTP id
+ af79cd13be357-94a827da882mr1497057585a.44.1796647279898; 
+ Mon, 07 Dec 2026 04:41:19 -0800 (PST)
 Received: from localhost.localdomain (pmd666.hd.free.fr. [82.67.153.177])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d1737db151sm23784473f8f.34.2026.12.07.04.41.04
+ 5b1f17b1804b1-4bbea25cdc0sm303189815e9.4.2026.12.07.04.41.18
  (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Mon, 07 Dec 2026 04:41:05 -0800 (PST)
+ Mon, 07 Dec 2026 04:41:19 -0800 (PST)
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
 To: qemu-devel@nongnu.org
 Cc: Richard Henderson <richard.henderson@linaro.org>,
@@ -95,10 +95,9 @@ Cc: Richard Henderson <richard.henderson@linaro.org>,
  Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
  Paolo Bonzini <pbonzini@redhat.com>,
  =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-Subject: [PATCH 3/7] accel/tcg: Rename tb_hash_func() cf_mask parameter to
- cflags
-Date: Mon,  7 Dec 2026 13:40:37 +0100
-Message-ID: <20261207124042.12364-4-philmd@oss.qualcomm.com>
+Subject: [PATCH 5/7] tests/bench: Add tb-hash-bench
+Date: Mon,  7 Dec 2026 13:40:39 +0100
+Message-ID: <20261207124042.12364-6-philmd@oss.qualcomm.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261207124042.12364-1-philmd@oss.qualcomm.com>
 References: <20261207124042.12364-1-philmd@oss.qualcomm.com>
@@ -106,33 +105,34 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA0MCBTYWx0ZWRfX3wAOa3NupPKd
- X9Y0uu8Q6S38aS5sJ9PPPfHw2x9YqK/2SQd4gar7FhomASruD05QitrWrJ6l7NV5xIyUhBigncv
- K4ba0guk4zQCm3gH9KWSGuXIOHP+9So=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA0MCBTYWx0ZWRfX7eEM4CeQLrGo
- G3PViljWh5W8JeYhtUrWnpOUT9MFbatxQXp2ZgEK+3GQeK2Gir+DeWlS2aDof/V7bzBGyT3NLYc
- L3A34CaO8cqE6jW+WzNTBXleJv135By+odpqWw//8zgFVwMv+u4PPnEsxGn2xdff7zc3fNNdhCQ
- ey3Gn5rtyRGeeDkJSB3E7SuVeiAk+qkYtgy+0WYJy220iT68pY2MbDGZB2LEtMZYokQlCJJBe1o
- MCpwA5H/CMXk1XYuZvmw0ZNrg7jyX4jlwr59ZqXjgSfur+GP4JM2JloIo1L2+UDqAW+j/AmNYEn
- z2PGIWQMxyvBLi8FJedpY1dIrV/c9qIzDhdIP3IPlbx6fjLGUGW7BTMC6r2B8KwplOgtyz+ckZs
- gQt5joZDduzUFI8rPnOLMVa5H/rwkVPDr8vfmaTWu6/09UkVSwFqVfkWzw5RtQMbyTXxA9iDH8a
- zpo4LjHgrXSuU7XDl+g==
-X-Proofpoint-GUID: EE4KYK-0hTFKAv0587ttecZ8NL4tcjt2
-X-Authority-Analysis: v=2.4 cv=Mt/HeGae c=1 sm=1 tr=0 ts=6b16a963 cx=c_pps
- a=DUEm7b3gzWu7BqY5nP7+9g==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
+X-Proofpoint-ORIG-GUID: Aa9vlGtlxPvXs6TFVk4oK0sjyHo1ifLq
+X-Authority-Analysis: v=2.4 cv=GOSdgeNK c=1 sm=1 tr=0 ts=6b16a971 cx=c_pps
+ a=qKBjSQ1v91RyAK45QCPf5w==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=EUspDBNiAAAA:8 a=JwGwFo6gDhCy2BxELkUA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=-aSRE8QhW-JAV6biHavz:22
-X-Proofpoint-ORIG-GUID: EE4KYK-0hTFKAv0587ttecZ8NL4tcjt2
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=EUspDBNiAAAA:8 a=hXZgYZo4AAAA:8 a=z5iavo4mUK1Ay3zrn9IA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=NFOGd7dJGGMPyQGDc5-O:22 a=37BJPeUnzxYkbV1yBC-1:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA0MCBTYWx0ZWRfX/tmZzVvV+lz6
+ L26mamd/feKcG+D9H7RXv1qhmP4oTliA68LzevlRipbMXVz0BzWAhcBZNQoDm5DOZ/fMiFcyiTC
+ OMEPne+c4ei+p3FpA0EQdZCkNstDytdjNzesKQsccnl+7IxzFlwM16ZQ63swTSqQ68EnGp/A/GI
+ XQ5gUCgWWphUjNaJMk+DQYcbOjm2vhryx2vVcVJcdeTmPzYddqoIAm0Drvy32WQASSCE50l30NZ
+ PEte9EiHvN3ad55eWcBaXOaBX7u7Nbs81BmVVguVqzXLgrIDONS/lPv4xSidvm6AzbZ8jzBIRPP
+ djB1uNimTMilnDnUvQAPfNKVJj4ePhCr0igp9+07qPZ/MMe6PHvAtwk0QpwpvnpfYCBAharhvlf
+ EbMpO7bFLqgjT0uDXCkUnLvDYJNrSrHQNu7Lq/2gwEDFD2vf48SiIDUehjWaegJazawtDtFohiM
+ YevlwdlkrC0XLdyUW2w==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA0MCBTYWx0ZWRfX+okz0sRGq1PF
+ MYr6tN28EvVbmjKEjxEI//tV+RHqW0q6UM5nFiP2KChQrT8mA4eTvuELoklplDmRkgX3rBtOoQg
+ hdvHUL5+Z/UA8S4u+OQFm2HRhlnEknA=
+X-Proofpoint-GUID: Aa9vlGtlxPvXs6TFVk4oK0sjyHo1ifLq
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 malwarescore=0 impostorscore=0 adultscore=0 suspectscore=0
- bulkscore=0 lowpriorityscore=0 clxscore=1015 priorityscore=1501 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070040
+ priorityscore=1501 impostorscore=0 spamscore=0 clxscore=1015
+ lowpriorityscore=0 bulkscore=0 suspectscore=0 adultscore=0 phishscore=0
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612070040
 Received-SPF: pass client-ip=205.220.168.131;
  envelope-from=philmd@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
 X-Spam_score_int: -27
@@ -160,32 +160,238 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Since bf253ac606de ("accel/tcg: drop the use of CF_HASH_MASK and
-rename params") callers pass the full cflags, not a mask.
+Measure latency, throughput, bucket distribution and avalanche
+effect of the tb_hash_func() variants.
 
+Baseline on an Apple M1 Pro (median):
+
+  latency 12.3 ns,
+  throughput 2.9 ns,
+  worst input bit flips 15.94 of 32 output bits.
+
+AI-used-for: tests
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- accel/tcg/tb-hash.h | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ MAINTAINERS                 |   1 +
+ tests/bench/tb-hash-bench.c | 180 ++++++++++++++++++++++++++++++++++++
+ tests/bench/meson.build     |   5 +
+ 3 files changed, 186 insertions(+)
+ create mode 100644 tests/bench/tb-hash-bench.c
 
-diff --git a/accel/tcg/tb-hash.h b/accel/tcg/tb-hash.h
-index 819b594618aa..61bd5ef90bfe 100644
---- a/accel/tcg/tb-hash.h
-+++ b/accel/tcg/tb-hash.h
-@@ -63,10 +63,10 @@ static inline unsigned int tb_jmp_cache_hash_func(vaddr pc)
+diff --git a/MAINTAINERS b/MAINTAINERS
+index ad9dfc438988..007e9f39c092 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -190,6 +190,7 @@ F: host/include/*/host/cpuinfo.h
+ F: util/cpuinfo-*.c
+ F: include/tcg/
+ F: tests/decode/
++F: tests/bench/tb-hash-bench.c
  
- static inline
- uint32_t tb_hash_func(tb_page_addr_t phys_pc, vaddr pc,
--                      uint64_t flags, uint64_t flags2, uint32_t cf_mask)
-+                      uint64_t flags, uint64_t flags2, uint32_t cflags)
- {
--    /* Fold the upper flag bits into the cf_mask slot. */
--    return qemu_xxhash8(phys_pc, pc, flags2, flags, cf_mask ^ (flags >> 32));
-+    /* Fold the upper flag bits into the cflags slot. */
-+    return qemu_xxhash8(phys_pc, pc, flags2, flags, cflags ^ (flags >> 32));
- }
+ FPU emulation
+ M: Aurelien Jarno <aurelien@aurel32.net>
+diff --git a/tests/bench/tb-hash-bench.c b/tests/bench/tb-hash-bench.c
+new file mode 100644
+index 000000000000..5084604baa13
+--- /dev/null
++++ b/tests/bench/tb-hash-bench.c
+@@ -0,0 +1,180 @@
++/*
++ * Compare the variants of tb_hash_func().
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++#include "qemu/osdep.h"
++#include "qemu/atomic.h"
++#include "qemu/host-utils.h"
++#include "qemu/timer.h"
++#include "../../accel/tcg/tb-hash-func.h"
++
++#define N      30000000ull
++#define ROUNDS 9
++#define SAMPLES 20000
++#define BITS   15
++#define MASK   ((1u << BITS) - 1)
++
++typedef uint32_t (*hash_fn)(uint64_t, uint64_t, uint64_t, uint64_t, uint32_t);
++
++static uint32_t sink;
++
++/*
++ * Not static, and read atomically, so that the compiler cannot compute
++ * parts of the hash outside the loops.
++ */
++uint64_t bench_flags = 0x12345678abcdull;
++uint64_t bench_flags2 = 7;
++
++static QEMU_ALWAYS_INLINE void measure(hash_fn fn, double *lat, double *thr)
++{
++    uint32_t h = 0, x = 0;
++    int64_t t = get_clock();
++
++    /* each result feeds the next input: latency bound */
++    for (uint64_t i = 0; i < N; i++) {
++        h = fn(i << 12, 0x80000000 + h, qatomic_read(&bench_flags),
++               qatomic_read(&bench_flags2), i & 3);
++    }
++    *lat = (get_clock() - t) / (double)N;
++
++    /* independent inputs: throughput bound */
++    t = get_clock();
++    for (uint64_t i = 0; i < N; i++) {
++        x ^= fn(i << 12, 0x80000000 + i * 4, qatomic_read(&bench_flags),
++               qatomic_read(&bench_flags2), i & 3);
++    }
++    *thr = (get_clock() - t) / (double)N;
++    sink += h + x;
++}
++
++/*
++ * Each variant gets its own wrapper, so that measure() is inlined with
++ * a constant hash function, like the real callers of tb_hash_func().
++ */
++#define VARIANT(n, f) \
++    static void measure_##n(double *lat, double *thr) \
++    { \
++        measure(f, lat, thr); \
++    }
++VARIANT(xxhash, tb_hash_func_xxhash)
++
++static const struct {
++    const char *name;
++    hash_fn fn;
++    void (*measure)(double *lat, double *thr);
++} variants[] = {
++    { "xxhash", tb_hash_func_xxhash, measure_xxhash },
++};
++
++static int cmp_double(const void *a, const void *b)
++{
++    double x = *(const double *)a, y = *(const double *)b;
++
++    return (x > y) - (x < y);
++}
++
++/*
++ * Run the variants interleaved, so that clock drift hits all of them
++ * alike, and report the min and median of each.
++ */
++static void bench_all(void)
++{
++    double lat[ARRAY_SIZE(variants)][ROUNDS];
++    double thr[ARRAY_SIZE(variants)][ROUNDS];
++
++    for (int r = -1; r < ROUNDS; r++) { /* round -1 is a warm-up */
++        for (int v = 0; v < ARRAY_SIZE(variants); v++) {
++            double l, t;
++
++            variants[v].measure(&l, &t);
++            if (r >= 0) {
++                lat[v][r] = l;
++                thr[v][r] = t;
++            }
++        }
++    }
++    for (int v = 0; v < ARRAY_SIZE(variants); v++) {
++        qsort(lat[v], ROUNDS, sizeof(double), cmp_double);
++        qsort(thr[v], ROUNDS, sizeof(double), cmp_double);
++        printf("%-8s latency min %.2f med %.2f ns, "
++               "throughput min %.2f med %.2f ns\n", variants[v].name,
++               lat[v][0], lat[v][ROUNDS / 2], thr[v][0], thr[v][ROUNDS / 2]);
++    }
++}
++
++static void distribution(const char *name, hash_fn fn)
++{
++    uint32_t *cnt = g_new0(uint32_t, MASK + 1);
++    unsigned n = 0, max = 0;
++    double chi = 0, e;
++
++    for (uint64_t pg = 0; pg < 2048; pg++) {
++        for (uint64_t o = 0; o < 4096; o += 64) {
++            for (int cf = 0; cf < 2; cf++) {
++                uint64_t fl = (pg & 1) ? 0x8000000000000000ull : 0x1234;
++
++                cnt[fn(0x40000000 + pg * 4096 + o,
++                       0xffffffff80000000ull + pg * 4096 + o,
++                       fl, pg & 3, cf) & MASK]++;
++                n++;
++            }
++        }
++    }
++    e = (double)n / (MASK + 1);
++    for (unsigned i = 0; i <= MASK; i++) {
++        chi += (cnt[i] - e) * (cnt[i] - e) / e;
++        max = MAX(max, cnt[i]);
++    }
++    printf("%-8s %u inputs, %u buckets: chi2/dof %.3f, max chain %u\n",
++           name, n, MASK + 1, chi / MASK, max);
++    g_free(cnt);
++}
++
++/*
++ * Flip each of the 288 input bits and count the output bits that change,
++ * 16 being ideal.  A worst case near 0 means an input bit is ignored.
++ */
++static void avalanche(const char *name, hash_fn fn)
++{
++    GRand *rand = g_rand_new_with_seed(1);
++    double sum = 0, worst = 32;
++    int worst_bit = 0;
++
++    for (int bit = 0; bit < 288; bit++) {
++        uint64_t flips = 0;
++        double mean;
++
++        for (int i = 0; i < SAMPLES; i++) {
++            uint64_t in[5];
++            uint32_t h;
++
++            for (int j = 0; j < ARRAY_SIZE(in); j++) {
++                in[j] = (uint64_t)g_rand_int(rand) << 32 | g_rand_int(rand);
++            }
++            h = fn(in[0], in[1], in[2], in[3], in[4]);
++            in[bit / 64] ^= 1ull << (bit % 64);
++            h ^= fn(in[0], in[1], in[2], in[3], in[4]);
++            flips += ctpop32(h);
++        }
++        mean = (double)flips / SAMPLES;
++        sum += mean;
++        if (mean < worst) {
++            worst = mean;
++            worst_bit = bit;
++        }
++    }
++    printf("%-8s avalanche mean %.2f, worst %.2f (input bit %d)\n",
++           name, sum / 288, worst, worst_bit);
++    g_rand_free(rand);
++}
++
++int main(void)
++{
++    bench_all();
++    for (int i = 0; i < ARRAY_SIZE(variants); i++) {
++        distribution(variants[i].name, variants[i].fn);
++        avalanche(variants[i].name, variants[i].fn);
++    }
++    return sink == 1;
++}
+diff --git a/tests/bench/meson.build b/tests/bench/meson.build
+index 4cd7a2f6b526..10810d46e46a 100644
+--- a/tests/bench/meson.build
++++ b/tests/bench/meson.build
+@@ -17,6 +17,11 @@ executable('atomic64-bench',
+            dependencies: [qemuutil],
+            build_by_default: false)
  
- #endif
++executable('tb-hash-bench',
++           sources: files('tb-hash-bench.c'),
++           dependencies: [qemuutil],
++           build_by_default: false)
++
+ benchs = {}
+ 
+ if have_block
 -- 
 2.55.0
 
