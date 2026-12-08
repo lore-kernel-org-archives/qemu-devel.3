@@ -1,116 +1,132 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02D6C606A32F
-	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 10:25:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A72D4606A31D
+	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 10:34:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=XiXTx+86
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b=kugIQCmz;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=UIWZWYob
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xasNN-0008Tz-HL; Tue, 08 Dec 2026 05:24:49 -0500
+	id 1xasW1-0001WH-TR; Tue, 08 Dec 2026 05:33:45 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <harshpb@linux.ibm.com>)
- id 1xasNL-0008TB-2p
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 05:24:47 -0500
-Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
+ (Exim 4.90_1) (envelope-from <francesco@valla.it>)
+ id 1xasW0-0001Vv-1Y
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 05:33:44 -0500
+Received: from delivery.antispam.mailspamprotection.com ([185.56.87.3])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <harshpb@linux.ibm.com>)
- id 1xasNJ-00038E-Cb
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 05:24:46 -0500
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B7JUsuj1381938; Tue, 8 Dec 2026 10:24:43 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
- :content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=pp1; bh=uH5Qq6
- 8xQXXVHCNpzXAWQYoDDTHuHxzVQLIBt0L29TQ=; b=XiXTx+86w23YMtWVYgoUCZ
- glVUDn2ZMBgEdz1AB92X+qUNB+MqrmfhrAhxPJn6BWwb/F6uMQGTJABk/BvLsX+M
- nSOZHuuwIbBieBHjm5jEthksGYkcHjFcLMnrY/ljXeRBxWYEZnPmFt/YSTZcPDt/
- PwQEQYtdQ/4ChyqQng55i5kvTMpobe0KsfMLwo5J/pJ9HpSGmVNxB9CE6IItgmsT
- oS3i+PYcrGrmQMhIxklCiExsKrl6+hTBLala0/V+8xEYmqjK5tPtWsYIpA1BR+QW
- aGbW7uwHhKMDcXbyBMjTlIzstBqQ+MW+fCo/t3sP+6roHB4jrkTrgw5W++mSa+fg
- ==
-Received: from ppma11.dal12v.mail.ibm.com
- (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca9qnmxe-1
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Tue, 08 Dec 2026 10:24:43 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
- by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B88f3M03029639; Tue, 8 Dec 2026 10:24:42 GMT
-Received: from smtprelay03.dal12v.mail.ibm.com ([172.16.1.5])
- by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcymxsq67-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Tue, 08 Dec 2026 10:24:42 +0000 (GMT)
-Received: from smtpav01.wdc07v.mail.ibm.com (smtpav01.wdc07v.mail.ibm.com
- [10.39.53.228])
- by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 6B8AOfkJ5440040
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Tue, 8 Dec 2026 10:24:42 GMT
-Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 87D0458059;
- Tue,  8 Dec 2026 10:24:41 +0000 (GMT)
-Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id F301F58068;
- Tue,  8 Dec 2026 10:24:39 +0000 (GMT)
-Received: from localhost.localdomain (unknown [9.36.14.223])
- by smtpav01.wdc07v.mail.ibm.com (Postfix) with ESMTP;
- Tue,  8 Dec 2026 10:24:39 +0000 (GMT)
-From: Harsh Prateek Bora <harshpb@linux.ibm.com>
-To: qemu-devel@nongnu.org
-Cc: Chinmay Rath <rathc@linux.ibm.com>,
- =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- Gautam Menghani <gautam@linux.ibm.com>
-Subject: [PULL 1/1] hw/scsi: send error response when descriptor validation
- fails
-Date: Tue,  8 Dec 2026 15:54:25 +0530
-Message-ID: <20261208102423.35153-4-harshpb@linux.ibm.com>
-X-Mailer: git-send-email 2.52.0
-In-Reply-To: <20261208102423.35153-3-harshpb@linux.ibm.com>
-References: <20261208102423.35153-3-harshpb@linux.ibm.com>
+ (Exim 4.90_1) (envelope-from <francesco@valla.it>)
+ id 1xasVx-0005Un-Re
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 05:33:43 -0500
+ARC-Seal: i=1; cv=none; a=rsa-sha256;
+ d=outgoing.instance-europe-west4-h034.prod.antispam.mailspamprotection.com;
+ s=arckey; t=1796726016; 
+ b=AggBFNpgzzACNWbJnPsUZSPmW1c8WSq4jZkcSsq8LnoAP4aTYNPv9RFbdRIFRaKEoLHtKLcDvK
+ 85QfGNCPElJW3Dw1Td9dzJArmcnszdeHMi5wYwSYnPPdOS74SQcTBePNniXsNDsPTrPjVR9i45
+ iJokVddposzKKg6/MsXNWp8vluqNijGHneVOUuSwGRknT4OAkNKyhCAA7hsuC/9uKftdKX8P7+
+ MAPIqSeQU6KBaVdCjLfeGLhg0nILJ52txYKWKVUqPVuP0BrwsWYXf+eLRr5naK8pd9eRu5oFmU
+ c2a8fT4olRrLoubXsczJpWWscKR/mpeWRu6Zag/x3uAINQ==;
+ARC-Authentication-Results: i=1;
+ outgoing.instance-europe-west4-h034.prod.antispam.mailspamprotection.com;
+ smtp.remote-ip=35.214.173.214; 
+ iprev=pass (214.173.214.35.bc.googleusercontent.com)
+ smtp.remote-ip=35.214.173.214; 
+ auth=pass (LOGIN) smtp.auth=esm19.siteground.biz;
+ dkim=pass header.d=valla.it header.s=default header.a=rsa-sha256;
+ arc=none
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed;
+ d=outgoing.instance-europe-west4-h034.prod.antispam.mailspamprotection.com;
+ s=arckey; t=1796726016; 
+ bh=eqb7YdfpkylEl74zgIDPEarkT1b0YAKmbusTU24PGBk=;
+ h=Cc:To:Message-ID:Content-Transfer-Encoding:Content-Type:MIME-Version:
+ Subject:Date:From:DKIM-Signature:DKIM-Signature;
+ b=NLA+IElN+Zcl21GswcLULmv1j+k2WtuWtLNXMzMvHqTvQvTJRVvFqp1NDBb2GdUdxyzsGs/jpi
+ 1ni6VLgTSd0/tQ+ZFnzvxW/6p5Pa/FpuS7kT/MyrmLrGpv2/KgN9ho/VpR1Ld5JOJLFfjHZLP8
+ VU7j/SObeVerOoTOumyWgFSRyCn1PsA4XRMwPgq11FEY10W3YkCW2+E03k4HLFj8MZQhXdn4Nz
+ zOI5E/X7eNQ3OqG4beMCt01lvL3fFK7fBgJ1R11yI3u6Hm16gaBidtEPW0xuGLnZu3XbFRsUX1
+ J4+H6ln3Vef4XlRgMbIzRWn8fBsQdlB6uf2dohcVNJZlSg==;
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ d=antispam.mailspamprotection.com; s=default; h=CFBL-Feedback-ID:CFBL-Address
+ :Cc:To:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject
+ :Date:From:Reply-To:List-Unsubscribe;
+ bh=Pd4dqumEZRYD/Cpjd56/Gp8AA0Yqa0wom5zJ7wAPiAU=; b=kugIQCmz/HUb5cm/MjV7mfQ+l0
+ SiQBTfoLlHA0aS/8CQ/71hRTgRz850K+bryFJLQsQqW/pDQBLVMd77ObEfxhqa+rXA44KGXBdicjG
+ bD14GCzhj4muu5KABFLfGtxZUQ61XKkXrky9TsqoiUfGNp+L+lc79xzTyxd6/PwjhAvM=;
+Received: from 214.173.214.35.bc.googleusercontent.com ([35.214.173.214]
+ helo=esm19.siteground.biz)
+ by instance-europe-west4-h034.prod.antispam.mailspamprotection.com with
+ esmtpsa (TLS1.3) tls TLS_AES_256_GCM_SHA384 (Exim 4.100.3)
+ (envelope-from <francesco@valla.it>) id 1xasVq-0000000ERuA-07R4
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 10:33:34 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=valla.it;
+ s=default; h=Cc:To:Subject:Date:From:list-help:list-unsubscribe:
+ list-subscribe:list-post:list-owner:list-archive;
+ bh=Pd4dqumEZRYD/Cpjd56/Gp8AA0Yqa0wom5zJ7wAPiAU=; b=UIWZWYobGkw5CamsV3vx9AYpYt
+ KPCffCKsmt2gRi4XM4AvCvMinsCZsqS3oWOKCXhHd1BnlQn3Xn3hNZCmTCYl3EoBSKBVWNWKwvokz
+ 0oBV5n1E+vTa0Q/FJMWzxjI3N7iIU3aHUZcoi+CuHw/Wottf3UgwhDoYyeY3v4Lbp6Wc=;
+Received: from [79.28.115.6] (port=60067 helo=[192.168.178.175])
+ by esm19.siteground.biz with essmtpa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+ (Exim 4.100.3) (envelope-from <francesco@valla.it>)
+ id 1xasVl-00000000B8H-2UQA; Tue, 08 Dec 2026 10:33:29 +0000
+From: Francesco Valla <francesco@valla.it>
+Date: Tue, 08 Dec 2026 11:33:29 +0100
+Subject: [PATCH v2] update-linux-headers: strip endianness-aware __counted_by
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: rU6m_Q9BwOiqfmSwk2JHD4sSfWNo3qfn
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzMiBTYWx0ZWRfX/fnbaE42lFFt
- w+AN7ZptJQ09ODqKCxQLwkgIE9hSOLzBKNJwYAvyiA+n+zecP3KQBYw67Msy4J3cXxMnn91/Lpd
- 216T/5FOJ7/BzuZOcYywnMkXSrg4YUNkkjNbuXsOIhD2rFS5oIf+Xs7y7jdSNuTFce4YwS4hupA
- +8G8fSTdB/E/Jmj/2Ptqc1UsfHu0lf/eyzvpiARD6fEI1ZURSPIp81GYABz9TPYKdnuD/vDWi1t
- 1g4MJLXz6EXW8Z4KhG5kmkt6gQgN2DdhftSgDmTOheoluW7COsNwQSLlEGhLpV10k/v5m2gLVyV
- 4pETpfECFWpPLno/23lzYbCNIoEoWn0gMTJLeei+tcUCuUw3R2eNDpGE3EadTt5NqFhLL+Xo/jG
- qgrL8ml78DYBD3+uKdELBRbS5cPkr7Y3KSZC7Adikon1VW7G8R9ejRtZR6En+d4LUf+WxoKcrKR
- 4f0jlPAi4+e7+7arALQ==
-X-Proofpoint-ORIG-GUID: rU6m_Q9BwOiqfmSwk2JHD4sSfWNo3qfn
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzMiBTYWx0ZWRfX7kdsL9m73zf7
- k//iW7Oc2At0xysS1GAIg5CFQjV8Ut+t2zZg1unVS6l2Gr54h9Na02HbYM5NgC25Q/MgWoCAyIP
- oZEDDgMwUDFXIVIs9kkZmvRpx8f3kns=
-X-Authority-Analysis: v=2.4 cv=a5elZkSF c=1 sm=1 tr=0 ts=6b17daeb cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=f7IdgyKtn90A:10
- a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22
- a=VnNF1IyMAAAA:8 a=EUspDBNiAAAA:8 a=_4ijFCZXMxIMTcu4jv0A:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
- clxscore=1015 impostorscore=0 priorityscore=1501 adultscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080032
-Received-SPF: pass client-ip=148.163.156.1; envelope-from=harshpb@linux.ibm.com;
- helo=mx0a-001b2d01.pphosted.com
-X-Spam_score_int: -26
-X-Spam_score: -2.7
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261208-counted-by-xe-v2-1-2b39428258ac@valla.it>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWNyw6DIBBFf8Ww7hgGn3TV/2hcII6VxkADaDTGf
+ 6+P5UnOPXdjgbyhwJ7JxjzNJhhnDxCPhOlB2Q+B6Q5mgosSBS9Au8lG6qBdYSHIsC6Ro5SyJnZ
+ sfp56s1y9d3NzmNov6XhGTmMwITq/Xocznt7dRl5hVeR5lgrJUQBC75XVFLR7zWocVWoia/Z9/
+ wNmoJ0gswAAAA==
+X-Change-ID: 20261205-counted-by-xe-31861019998e
+To: qemu-devel@nongnu.org
+Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
+ Cornelia Huck <cohuck@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+ Francesco Valla <francesco@valla.it>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1317; i=francesco@valla.it;
+ h=from:subject:message-id; bh=eqb7YdfpkylEl74zgIDPEarkT1b0YAKmbusTU24PGBk=;
+ b=owGbwMvMwCX2aH1OUIzHTgbG02pJDNnid376LrhU8pFvZpOCV2dAp5d8/5Z7f2JqrIK2WoomT
+ HK5sUC8o5SFQYyLQVZMkSVk3Y17e+aaf0vbwPgIZg4rE8gQBi5OAZjIzNuMDL/3TzoXvfJ2kfwT
+ zeAQr82mIV6vOX6of2zZP0mK52uWzypGhpt3apbu7WZey1T1S6Bn+tnVmUuyTOZZtx/ZwNk+e9+
+ 6S6wA
+X-Developer-Key: i=francesco@valla.it; a=openpgp;
+ fpr=CC70CBC9AA13257C6CCED8669601767CA07CA0EA
+X-AntiAbuse: This header was added to track abuse,
+ please include it with any abuse report
+X-AntiAbuse: Primary Hostname - esm19.siteground.biz
+X-AntiAbuse: Original Domain - nongnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - valla.it
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-SGantispam-id: dfe718e50ab84b3e45909623b182a702
+X-AntiAbuse: ID - dfe718e50ab84b3e45909623b182a702
+AntiSpam-DLS: false
+AntiSpam-DLSP: 
+AntiSpam-DLSRS: 
+AntiSpam-TS: 1.0
+CFBL-Address: feedback@antispam.mailspamprotection.com; report=arf
+CFBL-Feedback-ID: 1xasVq-0000000ERuA-07R4-feedback@antispam.mailspamprotection.com
+Authentication-Results: outgoing.instance-europe-west4-h034.prod.antispam.mailspamprotection.com; 
+ iprev=pass (214.173.214.35.bc.googleusercontent.com)
+ smtp.remote-ip=35.214.173.214; 
+ auth=pass (LOGIN) smtp.auth=esm19.siteground.biz;
+ dkim=pass header.d=valla.it header.s=default header.a=rsa-sha256;
+ arc=none
+Received-SPF: pass client-ip=185.56.87.3; envelope-from=francesco@valla.it;
+ helo=delivery.antispam.mailspamprotection.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
- RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_MSPIKE_H2=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -123,47 +139,51 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chinmay Rath <rathc@linux.ibm.com>
+Deal with the endianness-aware __counted_by_be() and __counted_by_le()
+annotations in Linux headers just like with __counted_by(): stripping
+them.
 
-Commit 8a91c8327c (hw/scsi: validate IU buffer bounds in vscsi_preprocess_desc())
-made vscsi_queue_cmd() cancel the request when vscsi_preprocess_desc()
-fails. However, scsi_req_cancel() does not send an SRP response by
-itself. That is to be sent from vscsi_request_cancelled(), only when
-req->dma_error is set, which was missed in the above mentioned commit.
+This is required to properly use the virtio_can.h header on non-Linux
+platforms.
 
-Fixing that in this commit, preventing the guest from hanging until
-timeout.
-
-Fixes: 8a91c8327cc8 ("hw/scsi: validate IU buffer bounds in vscsi_preprocess_desc()")
-Suggested-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
-Signed-off-by: Chinmay Rath <rathc@linux.ibm.com>
-Reviewed-by: Gautam Menghani <gautam@linux.ibm.com>
-Message-ID: <20261126075213.364201-1-rathc@linux.ibm.com>
-Signed-off-by: Harsh Prateek Bora <harshpb@linux.ibm.com>
+Acked-by: Cornelia Huck <cohuck@redhat.com>
+Signed-off-by: Francesco Valla <francesco@valla.it>
 ---
- hw/scsi/spapr_vscsi.c | 1 +
- 1 file changed, 1 insertion(+)
+Changes in v2:
+- Rebased against master
+- Gather Acked-by (Cornelia)
+- Link to v1: https://lore.kernel.org/qemu-devel/20261107175443.29012-1-francesco@valla.it
+---
+ scripts/update-linux-headers.sh | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/hw/scsi/spapr_vscsi.c b/hw/scsi/spapr_vscsi.c
-index 1283590844..466f6d99e6 100644
---- a/hw/scsi/spapr_vscsi.c
-+++ b/hw/scsi/spapr_vscsi.c
-@@ -854,6 +854,7 @@ static int vscsi_queue_cmd(VSCSIState *s, vscsi_req *req)
- 
-         /* Preprocess RDMA descriptors */
-         if (vscsi_preprocess_desc(req) < 0) {
-+            req->dma_error = true;
-             scsi_req_cancel(req->sreq);
-             return 1;
-         }
--- 
-2.52.0
+diff --git a/scripts/update-linux-headers.sh b/scripts/update-linux-headers.sh
+index 3c3a0e9394d2..d3f843356507 100755
+--- a/scripts/update-linux-headers.sh
++++ b/scripts/update-linux-headers.sh
+@@ -92,6 +92,8 @@ cp_portable() {
+         -e "$arch_cmd" \
+         -e 's/__bitwise//' \
+         -e 's/__counted_by(\w*)//' \
++        -e 's/__counted_by_be(\w*)//' \
++        -e 's/__counted_by_le(\w*)//' \
+         -e 's/__attribute__((packed))/QEMU_PACKED/' \
+         -e 's/__inline__/inline/' \
+         -e 's/__BITS_PER_LONG/HOST_LONG_BITS/' \
+
+---
+base-commit: 1774f2209b91274da1b83294a08ae1ab08995cd6
+change-id: 20261205-counted-by-xe-31861019998e
+
+Best regards,
+--  
+Francesco Valla <francesco@valla.it>
 
 
