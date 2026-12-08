@@ -1,33 +1,33 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93872606A334
-	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:00:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 161C1606A338
+	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:00:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b=gJ0mm9JJ;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=SJPgsJgT
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b=ZApDCvPI;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=B9hDSK8T
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xawfM-00033X-Ry; Tue, 08 Dec 2026 09:59:41 -0500
+	id 1xawfY-00034r-CE; Tue, 08 Dec 2026 09:59:53 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <francesco@valla.it>)
- id 1xawfI-000330-F3
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 09:59:37 -0500
-Received: from delivery.antispam.mailspamprotection.com ([185.56.87.1])
+ id 1xawfL-00033b-Fv
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 09:59:40 -0500
+Received: from delivery.antispam.mailspamprotection.com ([185.56.87.10])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <francesco@valla.it>)
- id 1xawfF-0006xO-DN
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 09:59:36 -0500
+ id 1xawfF-00076h-Sv
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 09:59:37 -0500
 ARC-Seal: i=1; cv=none; a=rsa-sha256;
  d=outgoing.instance-europe-west4-dx93.prod.antispam.mailspamprotection.com;
- s=arckey; t=1796741972; 
- b=a+sWRDRXZWcvS5M2Nqu+pzgAkE082IIs/yJQb7mMtv7oGk8S3AeFjP+VyjPOrVaOS7X6eLwDMQ
- ytevdNiVyJQPHC2aR/36HKspjx6pQS9F75jT3O0hs4QdTy8w3mPNdVfykyLH7R2Z+HQy975xax
- zjEZkv5Ia8bHiHpRpcGXnaGgMwTZx27Bf7nY/q9jesVYWHgAh8Geh6qOHjevoYxbrNXk2dRr7E
- /tkv4/AH96WGx6TAzHC1mBZPWI6p5ufrT2RDLMN85/yeaw6TTWNtl1l6lTYLFAxx06cgIOeNjw
- 69nX0TPeizxfVt9h7N3LA4lAB1LF569NW9voy2no+Y+MdQ==;
+ s=arckey; t=1796741973; 
+ b=0n6AzG7xXmQbai4Sfz711pU0qET3P2zFzHS27SEM9OIz0m09MlHZcovoj4whZ+ktFLnBDI6uZN
+ mDEVuheYFjcFvSyZv7Z0ypQHTWm/ZejyAPQW7InRiCEEPOjeHh4OtFvAUFr4AavDDQw8RmHbRz
+ iKt4BgVyHxddPsRONMH1TNaf/nJ9Jyg1B5+kXo9YjoQmPMdAuueMayi8rrcOmWPslfmUJwgnKA
+ 9mE/16bpnvxGnpjRi1/DYa/pcOsw8PWhkMeVjU6Zyx5GUc7KfnI0kgVvmF8WKFCFVUcVegxxlU
+ YFnwFocn4TwhGEzedLHVoFlktcU4WLuZsDLJ4L4TRsPCNA==;
 ARC-Authentication-Results: i=1;
  outgoing.instance-europe-west4-dx93.prod.antispam.mailspamprotection.com;
  smtp.remote-ip=35.214.173.214; 
@@ -38,46 +38,46 @@ ARC-Authentication-Results: i=1;
  arc=none
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed;
  d=outgoing.instance-europe-west4-dx93.prod.antispam.mailspamprotection.com;
- s=arckey; t=1796741972; 
- bh=faJxdWGBsXlIrl84b8KBdc7xHzTg+gQbA0gKRVLOHRI=;
+ s=arckey; t=1796741973; 
+ bh=zdQT6HFQtByTOCaL0hExs+fQ29c6PkES4NXDqRV3tSY=;
  h=Cc:To:In-Reply-To:References:Message-ID:Content-Transfer-Encoding:
  Content-Type:MIME-Version:Subject:Date:From:DKIM-Signature:DKIM-Signature;
- b=WKkmjH4i6Ktf5p0bI5t4FtgTyAW/q+ZbAZnWezsEDeLVBiKlzB1j8eTf4/vqogg/qphEZ+poSS
- +4JE9Nv30w+7Go1HiYyBlj+ZkEOiRAcsI9jotm/pCNnxzrEaPaIX4BemOtMkeEgVq89LULLkWS
- EeVGRRVgegzqcRJTDxWkE61U386pdmO1/fVo7GgWv648NSRF3xtrKV0EcoQvzq0X19D04/LtfJ
- pFBp5iD9jTK6EVXWTa5vCGswuTlxmHZBo/YGigJRGKYTGLR4C5EZFB1XaxM0QWh4XmqUXU06hf
- poHNoCUpVVyx53KNaDivVY7N+T61sWyve7jZ5OBYvPYMDg==;
+ b=mn8jnsgsOAc+MHdRQBCzvFY+FbnH+bRPZIpnR0+f3Ub9+X0Gf30U1jjnKYuBMvSmnwcbvnIc+e
+ g22qiPcotS0tot+5I1oAvmCea4kLAn8qfqCvkANe9rO+VGWrxscKMMKA7qfozqE13a+I1FiJM0
+ 0UBNjsh+l+/2kLKHjfJDPXNOJ1n11szaDyshzixo1lHWo+p4DYGeGSRPJzsYY0lw9nB5JSrNnY
+ gnj4bFV6LlyOG3plcmXuoC6qDHOj1RApJti5wsPyWfdyDImCaLt46f0KJUfffPQ32RBMfFenko
+ 0a1/mxxyMZ4gIel+D7PyeU7z1IQXucCCAtgI3qUEYQdTdQ==;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=antispam.mailspamprotection.com; s=default; h=CFBL-Feedback-ID:CFBL-Address
  :Cc:To:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject
  :Date:From:Reply-To:List-Unsubscribe;
- bh=5DXuhARYYlznM/LAHFpcJrhnBGlg3C/2TWZUPT1Ghkw=; b=gJ0mm9JJqtOpiaruRSrmh/ungx
- UueoSGBtvQOxnN0oJcCJJIfYnlW4iImWyND8dY8ZGCUG9I77RxHGiVWDKSTZArHJhU7A8sl8WQPnG
- oXyOh52jLg8g+XcPSy1voh6/6AcLjZQcX40hJ2yjRne5QqcJViUWv4+VzyZtsSGTQOH4=;
+ bh=+RReMdi4XcXVd/q/CV4CiipZ/5lLGD9UEUJggq/Px+4=; b=ZApDCvPISLjcfK9g9DWYRIr6IB
+ YSkz+xxedKlfse99c/XqtEHoWAqPbsvHz8mj4xy9J/rf/AK4PyncesYXHxBGBi4AdLn3JLXyk1elt
+ RzLWnLZ1SD/yzp+iBPsHBWh0SyhEkzAxbmhFlLaHJcbrg4RqIf0PKrl9nbcuQdbdcdP8=;
 Received: from 214.173.214.35.bc.googleusercontent.com ([35.214.173.214]
  helo=esm19.siteground.biz)
  by instance-europe-west4-dx93.prod.antispam.mailspamprotection.com with
  esmtpsa (TLS1.3) tls TLS_AES_256_GCM_SHA384 (Exim 4.100.3)
- (envelope-from <francesco@valla.it>) id 1xawfB-00000009ktg-47Yu
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 14:59:30 +0000
+ (envelope-from <francesco@valla.it>) id 1xawfD-00000009kvV-3B5B
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 14:59:32 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=valla.it;
  s=default; h=Cc:To:Subject:Date:From:list-help:list-unsubscribe:
  list-subscribe:list-post:list-owner:list-archive;
- bh=5DXuhARYYlznM/LAHFpcJrhnBGlg3C/2TWZUPT1Ghkw=; b=SJPgsJgTPvIlotIwJiUY8+5jEg
- BOfWTB1VAFWUmoA7kF5o3bpbBDuz5yfCefTMH0ANFZt6F12zyKQ/67G8vYc2eEaGVID2Pvclusent
- TUR9SR2ook/VKfmH466Dl1M/bviTepGRdoH8vZwSM4piD4Lyn21Ma2dPpVJGhjtmpRhY=;
+ bh=+RReMdi4XcXVd/q/CV4CiipZ/5lLGD9UEUJggq/Px+4=; b=B9hDSK8TqLPbF7IJqTD5zuzraZ
+ ZumuunHnv0SQiV3ZtCXtrvVGXZt6awyZmh27IGTtxGXShIE1yM74iPxwURuhdNHTFk5yPy/JJfEn1
+ 0XeZZ7DsppX99tT4f/WwuoAjhlstFxmcXKRfWPNJ5tKhTy0Ni0qbwc2QGYclFtOVxVn4=;
 Received: from [79.28.115.6] (port=61843 helo=[192.168.178.175])
  by esm19.siteground.biz with essmtpa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
  (Exim 4.100.3) (envelope-from <francesco@valla.it>)
- id 1xawf2-000000001sy-3odZ; Tue, 08 Dec 2026 14:59:20 +0000
+ id 1xawf5-000000001sy-0W0G; Tue, 08 Dec 2026 14:59:23 +0000
 From: Francesco Valla <francesco@valla.it>
-Date: Tue, 08 Dec 2026 15:58:57 +0100
-Subject: [PATCH 1/4] tests/qtest: track virtqueues instead of queue pairs
+Date: Tue, 08 Dec 2026 15:59:00 +0100
+Subject: [PATCH 4/4] tests/qtest: add tests for virtio-can
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-vhost-user-can-v1-1-d9c0399c4cd4@valla.it>
+Message-Id: <20261208-vhost-user-can-v1-4-d9c0399c4cd4@valla.it>
 References: <20261208-vhost-user-can-v1-0-d9c0399c4cd4@valla.it>
 In-Reply-To: <20261208-vhost-user-can-v1-0-d9c0399c4cd4@valla.it>
 To: qemu-devel@nongnu.org
@@ -91,12 +91,12 @@ Cc: Fabiano Rosas <farosas@suse.de>, Laurent Vivier <lvivier@redhat.com>,
  Francisco Iglesias <francisco.iglesias@amd.com>, 
  Vikram Garhwal <vgarhw@gmail.com>, Francesco Valla <francesco@valla.it>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6258; i=francesco@valla.it;
- h=from:subject:message-id; bh=faJxdWGBsXlIrl84b8KBdc7xHzTg+gQbA0gKRVLOHRI=;
- b=owGbwMvMwCX2aH1OUIzHTgbG02pJDNkS0i4yC48e+H9IQ3/2iWSu3bdz8/azlwR7tHamzUiwW
- 5vQmlTRUcrCIMbFICumyBKy7sa9PXPNv6VtYHwEM4eVCWQIAxenAEyku5eRodtivoqw1bblTbof
- 6zYe3eJz/+QHmb4Vdft5Nt48N9v/owMjw958mdtHWV3ZlNxdbdb+Py1/8O/Gbdyu2ieT0krfZmw
- /yAsA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=10266; i=francesco@valla.it;
+ h=from:subject:message-id; bh=zdQT6HFQtByTOCaL0hExs+fQ29c6PkES4NXDqRV3tSY=;
+ b=owGbwMvMwCX2aH1OUIzHTgbG02pJDNkS0m73bJr7m8yjnTJ2b9wiv/311aSKsi352TFysZURl
+ 2/nlCV1lLIwiHExyIopsoSsu3Fvz1zzb2kbGB/BzGFlAhnCwMUpABPxPM/IcPjXr32iGc02QVXt
+ MuyPQyVdTx72b6/YLDTJVWXNH0HNvYwM/5fcn9d0daHlrK15K45dV6ySUtzVb7O+K3dLLfe/pe0
+ L+AA=
 X-Developer-Key: i=francesco@valla.it; a=openpgp;
  fpr=CC70CBC9AA13257C6CCED8669601767CA07CA0EA
 X-AntiAbuse: This header was added to track abuse,
@@ -108,28 +108,28 @@ X-AntiAbuse: Sender Address Domain - valla.it
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-SGantispam-id: a9c806e09db735e5a11f4414c9493f46
-X-AntiAbuse: ID - a9c806e09db735e5a11f4414c9493f46
+X-SGantispam-id: 645fb0ad25be66b9784c1afb93a359fb
+X-AntiAbuse: ID - 645fb0ad25be66b9784c1afb93a359fb
 AntiSpam-DLS: false
 AntiSpam-DLSP: 
 AntiSpam-DLSRS: 
 AntiSpam-TS: 1.0
 CFBL-Address: feedback@antispam.mailspamprotection.com; report=arf
-CFBL-Feedback-ID: 1xawfB-00000009ktg-47Yu-feedback@antispam.mailspamprotection.com
+CFBL-Feedback-ID: 1xawfD-00000009kvV-3B5B-feedback@antispam.mailspamprotection.com
 Authentication-Results: outgoing.instance-europe-west4-dx93.prod.antispam.mailspamprotection.com; 
  iprev=pass (214.173.214.35.bc.googleusercontent.com)
  smtp.remote-ip=35.214.173.214; 
  auth=pass (LOGIN) smtp.auth=esm19.siteground.biz;
  dkim=pass header.d=valla.it header.s=default header.a=rsa-sha256;
  arc=none
-Received-SPF: pass client-ip=185.56.87.1; envelope-from=francesco@valla.it;
+Received-SPF: pass client-ip=185.56.87.10; envelope-from=francesco@valla.it;
  helo=delivery.antispam.mailspamprotection.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=0.001, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -149,172 +149,336 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The current test server counts the number of queue pairs and asserts on
-it; this is fine for virtio-net, that always uses symmetric pairs of
-virtqueues, but other virtio devices employ asymmetric setup, with
-an even (e.g.: gpio, scmi), odd (e.g.: can, spi, entropy) or configurable
-(e.g.: block) number of queues.
-
-Track the exact number of virtqueues instead of pairs and define it
-per-device. Modify the tests accordingly.
-
-An exception is made in VHOST_USER_GET_QUEUE_NUM for virtio-net, to align
-to previous behavior: here the number of queue pairs is returned instead
-of the number of virtqueues. This is also what DPDK does.
+The virtio-can support in QEMU is a simple bridge towards vhost-user, so
+just add some basic tests that pass vhost-user messages over the control
+socket. This follows what was already done for virtio-scmi and
+virtio-gpio.
 
 Signed-off-by: Francesco Valla <francesco@valla.it>
 ---
- tests/qtest/vhost-user-test.c | 37 +++++++++++++++++++++++++------------
- 1 file changed, 25 insertions(+), 12 deletions(-)
+ MAINTAINERS                     |   1 +
+ tests/qtest/libqos/meson.build  |   1 +
+ tests/qtest/libqos/virtio-can.c | 174 ++++++++++++++++++++++++++++++++++++++++
+ tests/qtest/libqos/virtio-can.h |  35 ++++++++
+ tests/qtest/vhost-user-test.c   |  49 +++++++++++
+ 5 files changed, 260 insertions(+)
 
+diff --git a/MAINTAINERS b/MAINTAINERS
+index b9901ec3332f..2a53a41d2e2b 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -2755,6 +2755,7 @@ M: Francesco Valla <francesco@valla.it>
+ S: Maintained
+ F: include/hw/virtio/vhost-user-can.h
+ F: hw/virtio/vhost-user-can*
++F: tests/qtest/libqos/virtio-can.*
+ 
+ virtio-crypto
+ M: Gonglei <arei.gonglei@huawei.com>
+diff --git a/tests/qtest/libqos/meson.build b/tests/qtest/libqos/meson.build
+index 96f2fc48b4e9..302796495f00 100644
+--- a/tests/qtest/libqos/meson.build
++++ b/tests/qtest/libqos/meson.build
+@@ -46,6 +46,7 @@ libqos_srcs = files(
+         'virtio-iommu.c',
+         'virtio-gpio.c',
+         'virtio-scmi.c',
++        'virtio-can.c',
+         'generic-pcihost.c',
+ 
+         # qgraph machines:
+diff --git a/tests/qtest/libqos/virtio-can.c b/tests/qtest/libqos/virtio-can.c
+new file mode 100644
+index 000000000000..4166fd5e4e9e
+--- /dev/null
++++ b/tests/qtest/libqos/virtio-can.c
+@@ -0,0 +1,174 @@
++/*
++ * virtio-can nodes for testing
++ *
++ * Copyright (c) Linaro Ltd
++ * Copyright (c) 2026 Francesco Valla <francesco@valla.it>
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ *
++ * Based on virtio-gpio.c, doing basically the same thing.
++ */
++
++#include "qemu/osdep.h"
++#include "standard-headers/linux/virtio_config.h"
++#include "../libqtest.h"
++#include "qemu/module.h"
++#include "qgraph.h"
++#include "virtio-can.h"
++
++static QGuestAllocator *alloc;
++
++static void virtio_can_cleanup(QVhostUserCAN *can)
++{
++    QVirtioDevice *vdev = can->vdev;
++    int i;
++
++    for (i = 0; i < 3; i++) {
++        qvirtqueue_cleanup(vdev->bus, can->queues[i], alloc);
++    }
++    g_free(can->queues);
++}
++
++/*
++ * This handles the VirtIO setup from the point of view of the driver
++ * frontend and therefore doesn't present any vhost specific features
++ * and in fact masks off the re-used bit.
++ */
++static void virtio_can_setup(QVhostUserCAN *can)
++{
++    QVirtioDevice *vdev = can->vdev;
++    uint64_t features;
++    int i;
++
++    features = qvirtio_get_features(vdev);
++    features &= ~QVIRTIO_F_BAD_FEATURE;
++    qvirtio_set_features(vdev, features);
++
++    can->queues = g_new(QVirtQueue *, 3);
++    for (i = 0; i < 3; i++) {
++        can->queues[i] = qvirtqueue_setup(vdev, alloc, i);
++    }
++    qvirtio_set_driver_ok(vdev);
++}
++
++static void *qvirtio_can_get_driver(QVhostUserCAN *v_can,
++                                     const char *interface)
++{
++    if (!g_strcmp0(interface, "vhost-user-can")) {
++        return v_can;
++    }
++    if (!g_strcmp0(interface, "virtio")) {
++        return v_can->vdev;
++    }
++
++    g_assert_not_reached();
++}
++
++static void *qvirtio_can_device_get_driver(void *object,
++                                            const char *interface)
++{
++    QVhostUserCANDevice *v_can = object;
++    return qvirtio_can_get_driver(&v_can->can, interface);
++}
++
++static void qvirtio_can_device_destructor(QOSGraphObject *obj)
++{
++    QVhostUserCANDevice *can_dev = (QVhostUserCANDevice *) obj;
++    virtio_can_cleanup(&can_dev->can);
++}
++
++static void qvirtio_can_device_start_hw(QOSGraphObject *obj)
++{
++    QVhostUserCANDevice *can_dev = (QVhostUserCANDevice *) obj;
++    virtio_can_setup(&can_dev->can);
++}
++
++static void *virtio_can_device_create(void *virtio_dev,
++                                       QGuestAllocator *t_alloc,
++                                       void *addr)
++{
++    QVhostUserCANDevice *virtio_device = g_new0(QVhostUserCANDevice, 1);
++    QVhostUserCAN *interface = &virtio_device->can;
++
++    interface->vdev = virtio_dev;
++    alloc = t_alloc;
++
++    virtio_device->obj.get_driver = qvirtio_can_device_get_driver;
++    virtio_device->obj.start_hw = qvirtio_can_device_start_hw;
++    virtio_device->obj.destructor = qvirtio_can_device_destructor;
++
++    return &virtio_device->obj;
++}
++
++static void qvirtio_can_pci_destructor(QOSGraphObject *obj)
++{
++    QVhostUserCANPCI *can_pci = (QVhostUserCANPCI *) obj;
++    QOSGraphObject *pci_vobj =  &can_pci->pci_vdev.obj;
++
++    virtio_can_cleanup(&can_pci->can);
++    qvirtio_pci_destructor(pci_vobj);
++}
++
++static void qvirtio_can_pci_start_hw(QOSGraphObject *obj)
++{
++    QVhostUserCANPCI *can_pci = (QVhostUserCANPCI *) obj;
++    QOSGraphObject *pci_vobj =  &can_pci->pci_vdev.obj;
++
++    qvirtio_pci_start_hw(pci_vobj);
++    virtio_can_setup(&can_pci->can);
++}
++
++static void *qvirtio_can_pci_get_driver(void *object, const char *interface)
++{
++    QVhostUserCANPCI *v_can = object;
++
++    if (!g_strcmp0(interface, "pci-device")) {
++        return v_can->pci_vdev.pdev;
++    }
++    return qvirtio_can_get_driver(&v_can->can, interface);
++}
++
++static void *virtio_can_pci_create(void *pci_bus, QGuestAllocator *t_alloc,
++                                    void *addr)
++{
++    QVhostUserCANPCI *virtio_pci = g_new0(QVhostUserCANPCI, 1);
++    QVhostUserCAN *interface = &virtio_pci->can;
++    QOSGraphObject *obj = &virtio_pci->pci_vdev.obj;
++
++    virtio_pci_init(&virtio_pci->pci_vdev, pci_bus, addr);
++    interface->vdev = &virtio_pci->pci_vdev.vdev;
++    alloc = t_alloc;
++
++    obj->get_driver = qvirtio_can_pci_get_driver;
++    obj->start_hw = qvirtio_can_pci_start_hw;
++    obj->destructor = qvirtio_can_pci_destructor;
++
++    return obj;
++}
++
++static void virtio_can_register_nodes(void)
++{
++    QPCIAddress addr = {
++        .devfn = QPCI_DEVFN(4, 0),
++    };
++
++    QOSGraphEdgeOptions edge_opts = { };
++
++    /* vhost-user-can-device */
++    edge_opts.extra_device_opts = "id=can0,chardev=chr-vhost-user-test "
++        "-global virtio-mmio.force-legacy=false";
++    qos_node_create_driver_named("vhost-user-can-device", "vhost-user-can",
++                                 virtio_can_device_create);
++    qos_node_consumes("vhost-user-can-device", "virtio-bus", &edge_opts);
++    qos_node_produces("vhost-user-can-device", "vhost-user-can");
++
++    /* vhost-user-can-pci */
++    edge_opts.extra_device_opts =
++        "id=can0,addr=04.0,chardev=chr-vhost-user-test";
++    add_qpci_address(&edge_opts, &addr);
++    qos_node_create_driver("vhost-user-can-pci", virtio_can_pci_create);
++    qos_node_consumes("vhost-user-can-pci", "pci-bus", &edge_opts);
++    qos_node_produces("vhost-user-can-pci", "vhost-user-can");
++}
++
++libqos_init(virtio_can_register_nodes);
+diff --git a/tests/qtest/libqos/virtio-can.h b/tests/qtest/libqos/virtio-can.h
+new file mode 100644
+index 000000000000..4b2e4c5848f1
+--- /dev/null
++++ b/tests/qtest/libqos/virtio-can.h
+@@ -0,0 +1,35 @@
++/*
++ * libqos virtio-can structures
++ *
++ * Copyright (c) 2026 Francesco Valla <francesco@valla.it>
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++
++#ifndef TESTS_LIBQOS_VIRTIO_CAN_H
++#define TESTS_LIBQOS_VIRTIO_CAN_H
++
++#include "qgraph.h"
++#include "virtio.h"
++#include "virtio-pci.h"
++
++typedef struct QVhostUserCAN QVhostUserCAN;
++typedef struct QVhostUserCANPCI QVhostUserCANPCI;
++typedef struct QVhostUserCANDevice QVhostUserCANDevice;
++
++struct QVhostUserCAN {
++    QVirtioDevice *vdev;
++    QVirtQueue **queues;
++};
++
++struct QVhostUserCANPCI {
++    QVirtioPCIDevice pci_vdev;
++    QVhostUserCAN can;
++};
++
++struct QVhostUserCANDevice {
++    QOSGraphObject obj;
++    QVhostUserCAN can;
++};
++
++#endif
 diff --git a/tests/qtest/vhost-user-test.c b/tests/qtest/vhost-user-test.c
-index c8b5f8ff714a..b8575d986019 100644
+index b8575d986019..15a0a2862b4f 100644
 --- a/tests/qtest/vhost-user-test.c
 +++ b/tests/qtest/vhost-user-test.c
-@@ -175,6 +175,8 @@ typedef struct TestServer {
- struct vhost_user_ops {
-     /* Device types. */
-     int type;
-+    /* Number of virtqueues exposed by the device. */
-+    int queues;
-     void (*append_opts)(TestServer *s, GString *cmd_line,
-             const char *chr_opts);
+@@ -33,6 +33,7 @@
+ #include "standard-headers/linux/virtio_net.h"
+ #include "standard-headers/linux/virtio_gpio.h"
+ #include "standard-headers/linux/virtio_scmi.h"
++#include "standard-headers/linux/virtio_can.h"
  
-@@ -443,7 +445,7 @@ static void chr_read(void *opaque, const uint8_t *buf, int size)
-         p = (uint8_t *) &msg;
-         qemu_chr_fe_write_all(chr, p, VHOST_USER_HDR_SIZE + msg.size);
+ #ifdef CONFIG_LINUX
+ #include <sys/vfs.h>
+@@ -148,6 +149,7 @@ enum {
+     VHOST_USER_NET,
+     VHOST_USER_GPIO,
+     VHOST_USER_SCMI,
++    VHOST_USER_CAN,
+ };
  
--        assert(msg.payload.state.index < s->queues * 2);
-+        assert(msg.payload.state.index < s->queues);
-         s->rings &= ~(0x1ULL << msg.payload.state.index);
-         g_cond_broadcast(&s->data_cond);
-         break;
-@@ -488,7 +490,7 @@ static void chr_read(void *opaque, const uint8_t *buf, int size)
-         break;
- 
-     case VHOST_USER_SET_VRING_BASE:
--        assert(msg.payload.state.index < s->queues * 2);
-+        assert(msg.payload.state.index < s->queues);
-         s->rings |= 0x1ULL << msg.payload.state.index;
-         g_cond_broadcast(&s->data_cond);
-         break;
-@@ -496,7 +498,15 @@ static void chr_read(void *opaque, const uint8_t *buf, int size)
-     case VHOST_USER_GET_QUEUE_NUM:
-         msg.flags |= VHOST_USER_REPLY_MASK;
-         msg.size = sizeof(m.payload.u64);
--        msg.payload.u64 = s->queues;
-+        /*
-+         * virtio-net reports queue pairs, the other devices report
-+         * virtqueues; s->queues always counts virtqueues.
-+         */
-+        if (s->vu_ops->type == VHOST_USER_NET) {
-+            msg.payload.u64 = s->queues / 2;
-+        } else {
-+            msg.payload.u64 = s->queues;
-+        }
-         p = (uint8_t *) &msg;
-         qemu_chr_fe_write_all(chr, p, VHOST_USER_HDR_SIZE + msg.size);
-         break;
-@@ -594,7 +604,7 @@ static TestServer *test_server_new(const gchar *name,
-     g_cond_init(&server->data_cond);
- 
-     server->log_fd = -1;
--    server->queues = 1;
-+    server->queues = ops->queues;
-     server->vu_ops = ops;
- 
-     return server;
-@@ -980,7 +990,7 @@ static void test_reconnect(void *obj, void *arg, QGuestAllocator *alloc)
-         return;
-     }
- 
--    wait_for_rings_started(s, 2);
-+    wait_for_rings_started(s, s->queues);
- 
-     /* reconnect */
-     s->fds_num = 0;
-@@ -990,7 +1000,7 @@ static void test_reconnect(void *obj, void *arg, QGuestAllocator *alloc)
-     g_source_attach(src, s->context);
-     g_source_unref(src);
-     g_assert(wait_for_fds(s));
--    wait_for_rings_started(s, 2);
-+    wait_for_rings_started(s, s->queues);
+ typedef struct TestServer {
+@@ -1256,3 +1258,50 @@ static void register_vhost_scmi_test(void)
+                  "vhost-user-scmi", test_read_guest_mem, &opts);
  }
- 
- static void *vhost_user_test_setup_connect_fail(GString *cmd_line, void *arg)
-@@ -1032,18 +1042,18 @@ static void test_vhost_user_started(void *obj, void *arg, QGuestAllocator *alloc
-     if (!wait_for_fds(s)) {
-         return;
-     }
--    wait_for_rings_started(s, 2);
-+    wait_for_rings_started(s, s->queues);
- }
- 
- static void *vhost_user_test_setup_multiqueue(GString *cmd_line, void *arg)
- {
-     TestServer *s = vhost_user_test_setup(cmd_line, arg);
- 
--    s->queues = 2;
-+    s->queues = 4;
-     g_string_append_printf(cmd_line,
-                            " -set netdev.hs0.queues=%d"
-                            " -global virtio-net-pci.vectors=%d",
--                           s->queues, s->queues * 2 + 2);
-+                           s->queues / 2, s->queues + 2);
- 
-     return s;
- }
-@@ -1052,7 +1062,7 @@ static void test_multiqueue(void *obj, void *arg, QGuestAllocator *alloc)
- {
-     TestServer *s = arg;
- 
--    wait_for_rings_started(s, s->queues * 2);
-+    wait_for_rings_started(s, s->queues);
- }
- 
- 
-@@ -1062,7 +1072,7 @@ static uint64_t vu_net_get_features(TestServer *s)
-         0x1ULL << VHOST_F_LOG_ALL |
-         0x1ULL << VHOST_USER_F_PROTOCOL_FEATURES;
- 
--    if (s->queues > 1) {
-+    if (s->queues > 2) {
-         features |= 0x1ULL << VIRTIO_NET_F_MQ;
-     }
- 
-@@ -1087,7 +1097,7 @@ static void vu_net_get_protocol_features(TestServer *s, CharFrontend *chr,
-     msg->size = sizeof(m.payload.u64);
-     msg->payload.u64 = 1 << VHOST_USER_PROTOCOL_F_LOG_SHMFD;
-     msg->payload.u64 |= 1 << VHOST_USER_PROTOCOL_F_CROSS_ENDIAN;
--    if (s->queues > 1) {
-+    if (s->queues > 2) {
-         msg->payload.u64 |= 1 << VHOST_USER_PROTOCOL_F_MQ;
-     }
-     qemu_chr_fe_write_all(chr, (uint8_t *)msg, VHOST_USER_HDR_SIZE + msg->size);
-@@ -1096,6 +1106,7 @@ static void vu_net_get_protocol_features(TestServer *s, CharFrontend *chr,
- /* Each VHOST-USER device should have its ops structure defined. */
- static struct vhost_user_ops g_vu_net_ops = {
-     .type = VHOST_USER_NET,
-+    .queues = 2,
- 
-     .append_opts = append_vhost_net_opts,
- 
-@@ -1179,6 +1190,7 @@ static void vu_gpio_get_protocol_features(TestServer *s, CharFrontend *chr,
- 
- static struct vhost_user_ops g_vu_gpio_ops = {
-     .type = VHOST_USER_GPIO,
-+    .queues = 2,
- 
-     .append_opts = append_vhost_gpio_opts,
- 
-@@ -1221,6 +1233,7 @@ static void vu_scmi_get_protocol_features(TestServer *s, CharFrontend *chr,
- 
- static struct vhost_user_ops g_vu_scmi_ops = {
-     .type = VHOST_USER_SCMI,
-+    .queues = 2,
- 
-     .append_opts = append_vhost_gpio_opts,
- 
+ libqos_init(register_vhost_scmi_test);
++
++static uint64_t vu_can_get_features(TestServer *s)
++{
++    return 0x1ULL << VIRTIO_F_VERSION_1 |
++        0x1ULL << VIRTIO_CAN_F_CAN_CLASSIC |
++        0x1ULL << VIRTIO_CAN_F_CAN_FD |
++        0x1ULL << VIRTIO_CAN_F_RTR_FRAMES |
++        0x1ULL << VIRTIO_CAN_F_LATE_TX_ACK |
++        0x1ULL << VHOST_USER_F_PROTOCOL_FEATURES;
++}
++
++static void vu_can_get_protocol_features(TestServer *s, CharFrontend *chr,
++                                         VhostUserMsg *msg)
++{
++    /* send back features to qemu */
++    msg->flags |= VHOST_USER_REPLY_MASK;
++    msg->size = sizeof(m.payload.u64);
++    msg->payload.u64 = 1ULL << VHOST_USER_PROTOCOL_F_CONFIG;
++
++    qemu_chr_fe_write_all(chr, (uint8_t *)msg, VHOST_USER_HDR_SIZE + msg->size);
++}
++
++static struct vhost_user_ops g_vu_can_ops = {
++    .type = VHOST_USER_CAN,
++    .queues = 3,
++
++    .append_opts = append_vhost_gpio_opts,
++
++    .get_features = vu_can_get_features,
++    .set_features = vu_net_set_features,
++    .get_protocol_features = vu_can_get_protocol_features,
++};
++
++static void register_vhost_can_test(void)
++{
++    QOSGraphTestOptions opts = {
++        .before = vhost_user_test_setup,
++        .subprocess = true,
++        .arg = &g_vu_can_ops,
++    };
++
++    qemu_add_opts(&qemu_chardev_opts);
++
++    qos_add_test("can/read-guest-mem/memfile",
++                 "vhost-user-can", test_read_guest_mem, &opts);
++}
++libqos_init(register_vhost_can_test);
 
 -- 
 2.56.1
