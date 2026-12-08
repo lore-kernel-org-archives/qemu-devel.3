@@ -1,95 +1,101 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1E8A606A31D
-	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 22:32:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BC5A606A31D
+	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 22:32:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=MW3G0MHI;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Q7GwFwdj
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UwOuSFsF;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Kh+QfcoG
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xb3jg-0005VJ-Q5; Tue, 08 Dec 2026 17:32:41 -0500
+	id 1xb3ja-0005UO-8s; Tue, 08 Dec 2026 17:32:34 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mst@redhat.com>) id 1xb3j4-0005SC-Vk
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 17:32:00 -0500
+ (Exim 4.90_1) (envelope-from <mst@redhat.com>) id 1xb3j7-0005Sc-5e
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 17:32:02 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mst@redhat.com>) id 1xb3iy-0001xq-W2
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 17:31:56 -0500
+ (Exim 4.90_1) (envelope-from <mst@redhat.com>) id 1xb3j2-0003Df-MU
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 17:32:00 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796769109;
+ s=mimecast20190719; t=1796769114;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type;
- bh=PsVKa7BYDlbhXFncPK+OD5rQt0hlfkJSM3GTBh/H+5c=;
- b=MW3G0MHISne+H9IpIrPSQ1w9R1RDjVDMVUnLYOvZBjA4sM5/ENrdwjwJMAXBVZxWrApba8
- nzm0psHqtki0C3vHqO9RAOldBOqX+HZa7fCp+T1FF9PH9PO4fPiUnyWnFjgU2MmnjBEqsK
- kyWAKYVobMW/KYKr0Mr3xmJ1Pr/oqng=
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
- [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=Jid5W2z2l1WB0z20tTSd8auXNjNRnBrNq3DjR2Ss74M=;
+ b=UwOuSFsF6v2KLXTPz17hV4PkBMyAKqvABqeIxzB13f5HJEzl5FZBoh3mBvxlhXFS25ymzT
+ u+6Qsn37sK479zEvPcp5W46jbyAOOYBX82UiZoIxw6HVKA1E1vO73UWk+geln9nEhoZVdj
+ iiailYJywUcyBVsTxeGq6iRi87Wd/ew=
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-308-7gg_vtYPNqekEizV7ivHIA-1; Tue, 8 Dec 2026 22:31:47 +0000
-X-MC-Unique: 7gg_vtYPNqekEizV7ivHIA-1
-X-Mimecast-MFC-AGG-ID: 7gg_vtYPNqekEizV7ivHIA_1796769106
-Received: by mail-wr1-f69.google.com with SMTP id
- ffacd0b85a97d-4c42d1a8d38so203054f8f.3
- for <qemu-devel@nongnu.org>; Tue, 08 Dec 2026 14:31:46 -0800 (PST)
+ us-mta-608-bNQmhptOPrW_Iv4fj96Htg-1; Tue, 8 Dec 2026 22:31:53 +0000
+X-MC-Unique: bNQmhptOPrW_Iv4fj96Htg-1
+X-Mimecast-MFC-AGG-ID: bNQmhptOPrW_Iv4fj96Htg_1796769112
+Received: by mail-wm1-f70.google.com with SMTP id
+ 5b1f17b1804b1-4bbe929886dso1283305e9.2
+ for <qemu-devel@nongnu.org>; Tue, 08 Dec 2026 14:31:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1796769106; x=1797373906; darn=nongnu.org;
- h=content-disposition:content-type:mime-version:message-id:subject:cc
- :to:from:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=PsVKa7BYDlbhXFncPK+OD5rQt0hlfkJSM3GTBh/H+5c=;
- b=Q7GwFwdjO4xdvZHqLEUvx1IeRapadkMSXcKfgTl7kJuD7rs3k1AgDZyl0WzlxZK8ey
- 3JXYDoQdxqPohDscpHbWuzg7sb0wfQyBKxk9GPX0T2b9haggjQT2/gTTBGHZgykM6B/+
- 2VOgh8AN8T2kZ3PNpwA8iiGK1whrlkjg4paahkjA+LNmWtE02bCXFZr2AshNEjURwOmP
- SBUe+/QiADe6IGwD1nycpwFR6RgRjtHO+Z7/jBsGDOouwy5XFH0RrGPWqyFyfVQ7cOry
- 5YXTduf4b6yXJfWUsWfp3V+DqG/73tAAqp3kzf2rwYfWJcphPA03M3EM0fM51C1i6A9R
- QvJw==
+ d=redhat.com; s=google; t=1796769111; x=1797373911; darn=nongnu.org;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=Jid5W2z2l1WB0z20tTSd8auXNjNRnBrNq3DjR2Ss74M=;
+ b=Kh+QfcoGPvyLWmD3VrNwlj3QonEiJp4KxZ9j/PYdazQvVNe4AQDKvMj2cavgHLQp2s
+ lNP8J/XrMBO6I40/wr6BFLmZV2KVzvCSmLergWJhGb/V0DWN+5QKAH1BV3bbBHMuXnbt
+ yY0Z3P0IZCnr+JVI70bLGYZh5LkK0isOnpaiXmCKFBx3KvjQrJzRAHOmH17U9ZzpYlZH
+ R7UNB1IM2An5arA7cVNHTyWG/lU1ahHG3dwXQ+CceI9igCc4rLCXhr1NJt3Dh7jONNrI
+ VdCHiP+DwP6V1Ke4IDwU1XTOPwpJio/zWp9H5Ac9QkpKEYa2MKmnoD/10T0c78HUTyM0
+ xfoQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796769106; x=1797373906;
- h=content-disposition:content-type:mime-version:message-id:subject:cc
- :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=PsVKa7BYDlbhXFncPK+OD5rQt0hlfkJSM3GTBh/H+5c=;
- b=2C7Y6lWZTQ1ayh9nHrd8LltUrIQD27tMG5Np2qlBvbfspGgyexlCm9bXOTDSa3fbSK
- U9JiRg0X7UrYWL6m9OT9ubr+huHw3udkFmnqiNAyEHWaIyziUpG/iwLjvCWMWl/XZiHE
- uzF41FCvaEgfkXTIOYq1kliRAAPBp/wFOOlxtedn1JTqfbnk8/4NQEhvtIG3PCC1ITuV
- uoE3bRADl5b/vf4tLZuxy8PpLEhf9oPRCxTeRzdQlifhQgUnjwR7Pu+nnKtP+kmi5WbV
- Ptzwd/jYcizVnWHauaoV3qx2aHtJcy5Vyxnl1/ZUBVLcoXgmiOcfTgyqCP6mvLhmaXRz
- j73w==
-X-Gm-Message-State: AB4q+uHQo3LjuP/37uXENSeahUfupzDpEYOviKirF2Oq4WqLVenRmN6G
- ujq7cvOdxtGQyhB+s6LVB+EeIz5oAstXdU8aL6NNoMMhjKr0Td7h0DNHYZ+ilrIrCY61iExeWbD
- 6yezGL8/suCIo/tiYPysH1OT/E2OWg61ruR1RRPGTlNc/ClsJ+FbPnq+tgtZ7ArtP7zawWsmIKf
- FN2L+KxZltb2V2zvK88xuQozKxbndC6s6ZKQ==
-X-Gm-Gg: AZFdTZcZSOZwAsWJadgt8hZN0902GRq9Njtsjpwk+00/O0+fodoi7bJZ9lp+kuDEfBT
- yJaN2UUYJ2EiWwRgY3ORfrnFuB9SYuXzvpARDhTKE/yYSVTWfBDns07eUUUxXhux6wMY/kHDR3T
- j0A/DWlh2lcjdSj8csDZ0rOUJaBZ3GMLE75WenAMSxO584VzjFjXgezLYI7ts7IxZb/EtyrXNsI
- CFN4k3FF9axqO9wNhPsjcn1nLSX76qlygD65y7vmuppVB7nVG6Wq/3TF/ZGB1d79gLJtVypvC9t
- ceqDC/JuI97NoMPYNIAXEqGnuugQJxO72336DBudVV+fvMt8xAPKuTBcTZI+NcQY7woaNkDp+fI
- YXY4C8iJxG2dQwd3wSfiQZpKERHkUT2IQbyZ9yMPn
-X-Received: by 2002:a05:6000:4552:b0:491:fd47:5df3 with SMTP id
- ffacd0b85a97d-4e040bf7489mr960012f8f.7.1796769105721; 
- Tue, 08 Dec 2026 14:31:45 -0800 (PST)
-X-Received: by 2002:a05:6000:4552:b0:491:fd47:5df3 with SMTP id
- ffacd0b85a97d-4e040bf7489mr959977f8f.7.1796769105146; 
- Tue, 08 Dec 2026 14:31:45 -0800 (PST)
+ d=1e100.net; s=20260707; t=1796769111; x=1797373911;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=Jid5W2z2l1WB0z20tTSd8auXNjNRnBrNq3DjR2Ss74M=;
+ b=Uz2UpyFyapqZ4kynHDXkPfoszDrolM2VqMRBH2K06W4f2W0bIovZzWGwHmPrUT/4Zr
+ sJrP+dVPwaddB6iOl+V6WWSlyXck/Iz91HANq+cbrzZl7g2ZARu52uSprPgbjCGJDIDx
+ 7eWksInwB0YYrBnWmyMYI4xggpyxzll/sDOjLGIrSZVU0137x8aR74HUg4/0tQWGF6bE
+ LcgtrMhcFsghgOAnwAncLaAo3SRF2+vSRx7qaeN9iln6oX6fIlJTs7CmbP8pX90Zxvgi
+ OkJLOnhlucV5ueD0aNESsR4yNJ245U/Ug4A//KVO45gdJU6BqsAm0dpIhS+juv7IgkxR
+ 97EQ==
+X-Gm-Message-State: APuU4Z8Txz74EApzUHJklQ33Nx+CMZOY/w9c3zj7+J++6/recJYnT2Ry
+ NJuda5AVkJwu1CVwQLbYE+KuyN1KdDgKMb8TJaga3tNznkGWeQwkTLvSqbNAQvFAefL5ShSWgo7
+ o11rojlhKoxD0UYnwaGDpT1ST5y1suYaGvaZW2Qw+ZJZAVKWCTmTNFLoEhOjqFyujeO3AtOZgDA
+ +2FxCO6Iqw6yhuXttCYHAN06XE+s7eA0TjJQ==
+X-Gm-Gg: AZFdTZcZ3Q9IgIe3kWWBrpOEcQ+FNsD0M3+EOZQv8lpyhBLa2deHZZG9b0khUZZJ+e8
+ dMaEGIH8YYL/JXJI15AjcreS3jR7AI2XoPjAaSLjaYHz0HrDnOJf0Y6OiXFRsI/bPUq+VmB8VZs
+ AuxhqYtHo4i+7duLNJy5GIjsLnoFL7QU12IQ9VJmRjVwn2ugOx9HStB5H6jNlDgax6U6qT/sMPt
+ kodNG+A9Bg1tc56xKhxkFwHj9qAVuoPAHXpzQIC4K53XraeQaF9w/iAu9HmrK0DDpS4rRxhXnz/
+ E6ycHEW138pw6HdFyuf9LCJyc/IC5Zze1pEJUiYHZqe1/n4UOmDGHkaBPJrBuYB3MEwgs/ULs0m
+ b/DIF/558BRKmPnHivJqE4hP19t7huDeWKsLs042K
+X-Received: by 2002:a05:600c:4504:b0:4bb:6814:738c with SMTP id
+ 5b1f17b1804b1-4bc0ed529f1mr14925875e9.22.1796769111516; 
+ Tue, 08 Dec 2026 14:31:51 -0800 (PST)
+X-Received: by 2002:a05:600c:4504:b0:4bb:6814:738c with SMTP id
+ 5b1f17b1804b1-4bc0ed529f1mr14925525e9.22.1796769111012; 
+ Tue, 08 Dec 2026 14:31:51 -0800 (PST)
 Received: from redhat.com ([2a0d:6fc0:150f:6100:c23f:506:dd23:b586])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e028671715sm1624385f8f.27.2026.12.08.14.31.43
+ 5b1f17b1804b1-4bc0f23d5b5sm6368555e9.4.2026.12.08.14.31.48
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Dec 2026 14:31:43 -0800 (PST)
-Date: Tue, 8 Dec 2026 17:31:42 -0500
+ Tue, 08 Dec 2026 14:31:48 -0800 (PST)
+Date: Tue, 8 Dec 2026 17:31:47 -0500
 From: "Michael S. Tsirkin" <mst@redhat.com>
 To: qemu-devel@nongnu.org
 Cc: Jason Wang <jasowangio@gmail.com>,
- Kangjie Xu <kangjie.xu@linux.alibaba.com>
-Subject: [PATCH 0/2] vhost-net: synchronize vq started state with guest
-Message-ID: <cover.1796767683.git.mst@redhat.com>
+ Kangjie Xu <kangjie.xu@linux.alibaba.com>,
+ Stefano Garzarella <sgarzare@redhat.com>
+Subject: [PATCH 2/2] vhost-net: fix vhost net start failure handling
+Message-ID: <c79beb35916c16512b39d5044f0bd912e251e628.1796769040.git.mst@redhat.com>
+References: <59df57ad6ea3e374b194007c6030f62f12634457.1796769040.git.mst@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <59df57ad6ea3e374b194007c6030f62f12634457.1796769040.git.mst@redhat.com>
 X-Mailer: git-send-email 2.51.2.2891.g4157995a80.dirty
 X-Mutt-Fcc: =sent
 Received-SPF: pass client-ip=170.10.133.124; envelope-from=mst@redhat.com;
@@ -112,39 +118,69 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-24.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This fixes two ways that vhost vq processing can get out of sync with vq
-enable state:
-
-- vq address is 0, vhost considers address 0 special
-  (it's actually only special for legacy) and fails to
-  start/stop vhost
-- starting vhost on one vq fails, we exit on error stopping
-  all vqs
+When starting vhost on one vq fails, we exit on error stopping
+all vqs. This can cause vhost to poke at stale memory
+it was not supposed to access, or fail to start vqs that should
+be started.
 
 The result can range from vqs not processing as they should to
 vhost poking at stale memory it was not supposed to access.
 
-To fix:
-- only handle 0 specially for legacy
-- only stop the failed vq
-    
+Only stop the failed vq.
+
+Fixes: 10f8a115a8 ("vhost-net: vhost-kernel: introduce vhost_net_virtqueue_restart()")
 Fixes: CVE-2026-137688
-
-Michael S. Tsirkin (2):
-  vhost: only consider address 0 special for legacy
-  vhost-net: fix vhost net start failure handling
-
+Fixes: https://gitlab.com/qemu-project/qemu/-/issues/4940
+Cc: Kangjie Xu <kangjie.xu@linux.alibaba.com>
+AI-used-for: code
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+---
  hw/net/vhost_net.c | 17 +++++++----------
- hw/virtio/vhost.c  |  6 ++++--
- 2 files changed, 11 insertions(+), 12 deletions(-)
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
+diff --git a/hw/net/vhost_net.c b/hw/net/vhost_net.c
+index 6e05c995f1a..b194285def7 100644
+--- a/hw/net/vhost_net.c
++++ b/hw/net/vhost_net.c
+@@ -671,23 +671,20 @@ int vhost_net_virtqueue_restart(VirtIODevice *vdev, NetClientState *nc,
+         r = vhost_net_set_backend(&net->dev, &file);
+         if (r < 0) {
+             r = -errno;
+-            goto err_start;
++            goto err_backend;
+         }
+     }
+ 
+     return 0;
+ 
++err_backend:
++    vhost_virtqueue_stop(&net->dev,
++                         vdev,
++                         net->dev.vqs + idx,
++                         net->dev.vq_index + idx,
++                         false);
+ err_start:
+     error_report("Error when restarting the queue.");
+ 
+-    if (net->nc->info->type == NET_CLIENT_DRIVER_TAP) {
+-        file.fd = VHOST_FILE_UNBIND;
+-        file.index = idx;
+-        int ret = vhost_net_set_backend(&net->dev, &file);
+-        assert(ret >= 0);
+-    }
+-
+-    vhost_dev_stop(&net->dev, vdev, false, false);
+-
+     return r;
+ }
 -- 
 MST
 
