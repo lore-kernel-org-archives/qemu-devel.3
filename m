@@ -1,64 +1,96 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28EA8606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AB1C606A330
 	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 18:12:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=pond.sub.org header.i=@pond.sub.org header.a=rsa-sha256 header.s=mail header.b=BhH/fB2G
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=mWmF03Nn
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xazey-0001Cr-Bm; Tue, 08 Dec 2026 13:11:31 -0500
+	id 1xazfl-0001jT-S2; Tue, 08 Dec 2026 13:12:17 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <armbru@pond.sub.org>)
- id 1xazej-0001A9-G3; Tue, 08 Dec 2026 13:11:17 -0500
-Received: from oxygen.pond.sub.org ([94.130.129.15])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <armbru@pond.sub.org>)
- id 1xazee-0007mz-GE; Tue, 08 Dec 2026 13:11:10 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=pond.sub.org; s=mail;
- t=1796753449; bh=4Jhw6hZhvb25FU4fjqQu3lFUgwAm3UhFXCdiprwJi6E=;
- h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
- b=BhH/fB2GUl8XszukkBFhfZaTnCvm1zxDSnzMusITRIx8mkgIiT5vR7RJdu4l21YmE
- TtQfRz37bk9KMcBoAAyqGnrltFNPzmpH4Idyx1GplNqa5Q1U/nrGvGI+OQSQzqtZQK
- fxqYGACC467GFG7a19Z9Ywzco9Gta5eccZvsjjBQ=
-Received: from blackfin.pond.sub.org (p4fd045cf.dip0.t-ipconnect.de
- [79.208.69.207])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (Client did not present a certificate)
- by oxygen.pond.sub.org (Postfix) with ESMTPSA id 36D622158F;
- Tue, 08 Dec 2026 19:10:49 +0100 (CET)
-Received: by blackfin.pond.sub.org (Postfix, from userid 1000)
- id CB35321E6A04; Tue, 08 Dec 2026 19:11:02 +0100 (CET)
-From: Markus Armbruster <armbru@pond.sub.org>
-To: Jinjie Ruan <ruanjinjie@huawei.com>
-Cc: <peter.maydell@linaro.org>,  <pierrick.bouvier@oss.qualcomm.com>,
- <mst@redhat.com>,  <imammedo@redhat.com>,  <anisinha@redhat.com>,
- <pbonzini@redhat.com>,  <jonathan.cameron@oss.qualcomm.com>,
- <michael.roth@amd.com>,  <eblake@redhat.com>,  <farosas@suse.de>,
- <lvivier@redhat.com>,  <qemu-arm@nongnu.org>,  <qemu-devel@nongnu.org>,
- <fustini@kernel.org>,  <jic23@kernel.org>
-Subject: Re: [PATCH v2 29/29] qapi: Add MPAM cache introspection schema and
- stub
-In-Reply-To: <20261208035813.3983305-30-ruanjinjie@huawei.com> (Jinjie Ruan's
- message of "Tue, 8 Dec 2026 11:58:13 +0800")
-References: <20261208035813.3983305-1-ruanjinjie@huawei.com>
- <20261208035813.3983305-30-ruanjinjie@huawei.com>
-Date: Tue, 08 Dec 2026 19:11:02 +0100
-Message-ID: <87wlpjr6bt.fsf@pond.sub.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+ (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
+ id 1xazfj-0001j5-QB
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 13:12:15 -0500
+Received: from mail-qt1-x82d.google.com ([2607:f8b0:4864:20::82d])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
+ id 1xazfi-0001YB-3f
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 13:12:15 -0500
+Received: by mail-qt1-x82d.google.com with SMTP id
+ d75a77b69052e-55e6cf94434so399651cf.3
+ for <qemu-devel@nongnu.org>; Tue, 08 Dec 2026 10:12:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1796753532; x=1797358332; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=6Zrz1MxqR58j7uOnmfNM9TB2zNB9IDT2zVsSjfFS2Gc=;
+ b=mWmF03Nne43JExOn4CGeBDcO86GH7RN8GDpCXPyUubOfLt7AiFBDrc5hKVxFGovMo2
+ mii2ad+W4Z9/wnVMoMGZRUr9pyyP6KeNYu5euxoH2uIPm1rTw+oxPbxyrwTnoTAWV81O
+ zM0H1aoGIOjSs86kxUJQ0EEuc6bN94kpugm226Gtb1ssgkUnDvi+9cOFqti30xVq78CB
+ aOURf6YV150TmonWGhK71GFrGG8EpZEogkVcxrd5pf+G/SbUFUorAz57A/+S0f/AoOa4
+ +y61Zdr6croM/6x95QUnMAKf/xuXd7UvAkWSz6p4MCT5zyp8uNEcLYtcZ7kLb9ZW+tfo
+ D/3w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796753532; x=1797358332;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=6Zrz1MxqR58j7uOnmfNM9TB2zNB9IDT2zVsSjfFS2Gc=;
+ b=eSCI65/9G0SRpV9DgNC4ZP1qDeJeVi/ERJxeSXR4goQHtPXUvDM+4zCXAiDAGFk28+
+ e+2juHGkfXHORylOwM55K1DWM9bQx7C33hII9CuS9KQaa6J5Bll3nlS2ALowY8jDN3/0
+ HYkqd78+ejihm94O8vArlmjLZJx8YmJZhErvvdU08YVwnIyBVTZfajPQ4oTx8rBHSCiO
+ wZYRiRkaFB2uo/rDkLxIoFpdTc3UqaA5lq50FZRUJF5WMPwW2JckYMsJ2XaeweKF5tb+
+ PQKpSEwtP2tM+PZM+tPs9WT4fHayrrL+qGXkGnFv9yKPKpSc8FW8jz2a3+C5ZUXv70RX
+ aFgg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEnQMir8C9BpCjyx6n1nGTIccVr40CRyVcwoeEtqWyoAeIvkp+VMCOS3jvQ9H6HJ/eokVny90jrci90@nongnu.org
+X-Gm-Message-State: APuU4Z84s05+uE3NjsCj7MOygIhS5lj+8sUS9ejfrg2DmqeP+HwMAjoM
+ cY63hrvbAJ6MQioqkQSP9uHcr4cH15gJbkCshO5lJDIZcDuf9y69uTfP2jiDnf/KbYM=
+X-Gm-Gg: AZFdTZfslAGKEcdXo6CRwmWXufSawwp8ZygabtC5BP6zpsa6MNEc/aSmMMuaE501k66
+ VrK6Pie/9gbBgfQsk64kBqp6yfj4Yt9sKlzp/ZFJCF5LsYOonP1pDu9lATrAIt+Agn01meamIN+
+ a3Irw7bm8O3sVbYKeJSBAQAuGYdpm6CG8ihk6VxO9py3BvNnstFd3t/3Y2AH2vJKNPbr5T+LqS8
+ K6SYwm7UBmgrRSNrESMj21/NkoFPJwtlT4BDxox46wq4wl8ZzyPhfJha3MjkiqB3FrFFbNB5pF+
+ EAR6vwiDvKzP5j0DUgVVqDOU/xgMfebaMoCMT6zoMFP/xWsyCEpFsDNzBds7FMnfFA8iuYpsEJS
+ oiJXxiw8bXOjPqDhARZpuNqrvo4eFXNDKwqVEjbIY9YMCjFxCmOIgT5BWhwJ+r+r8wv9rmtZhuf
+ 6koYVJW7SWQ0LvuaTaKlfiDq3j53s2/l+BDQSHLX1f4Gc/au5oEKkWzqxsAM+q7AxsSh0gIgj5m
+ orReHpSeBaQPEutIR2YGsXy4JK9v+enR4pVrp3kxk/QIQF7auMbe7Q5uwVJuDJ1kvfPqvFGdr9f
+ DVj/xPoJh4gi9CtXjq+q4Jy0IgrXL28TDxZiNzBun5U=
+X-Received: by 2002:a05:622a:c06:b0:537:a19d:41e5 with SMTP id
+ d75a77b69052e-55e38d68251mr191416631cf.50.1796753532305; 
+ Tue, 08 Dec 2026 10:12:12 -0800 (PST)
+Received: from [10.11.95.247] ([168.148.246.34])
+ by smtp.gmail.com with ESMTPSA id
+ d75a77b69052e-55e7c4cb7e4sm2064341cf.29.2026.12.08.10.12.10
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Tue, 08 Dec 2026 10:12:11 -0800 (PST)
+Message-ID: <3d5a1d20-b259-44d9-95f5-ac07378665c2@linaro.org>
+Date: Tue, 8 Dec 2026 10:12:08 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
-Received-SPF: pass client-ip=94.130.129.15; envelope-from=armbru@pond.sub.org;
- helo=oxygen.pond.sub.org
-X-Spam_score_int: -19
-X-Spam_score: -2.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PULL 0/3] WHPX for QEMU 11.2
+To: Mohamed Mediouni <mohamed.mediouni@linaro.org>, qemu-devel@nongnu.org
+Cc: Pedro Barbuda <pbarbuda@microsoft.com>,
+ Mohamed Mediouni <mohamed@unpredictable.fr>
+References: <20261208145945.56852-1-mohamed.mediouni@linaro.org>
+From: Richard Henderson <richard.henderson@linaro.org>
+Content-Language: en-US
+In-Reply-To: <20261208145945.56852-1-mohamed.mediouni@linaro.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::82d;
+ envelope-from=richard.henderson@linaro.org; helo=mail-qt1-x82d.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -73,190 +105,33 @@ List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Jinjie Ruan <ruanjinjie@huawei.com> writes:
+On 12/8/26 06:59, Mohamed Mediouni wrote:
+> The following changes since commit 9cda597a1a3903d090e8e55e23f5b8a859da88ab:
+> 
+>    Merge tag 'pbouvier/pr/fixes_11.2-20261127' ofhttps://gitlab.com/p-b-o/qemu into staging (2026-11-29 13:42:36 -0800)
+> 
+> are available in the Git repository at:
+> 
+>    https://github.com/mediouni-m/qemu tags/whpx-pull-request
+> 
+> for you to fetch changes up to 632b0c71d358b64139af06676a2d279a6ad0cbdd:
+> 
+>    whpx: i386: do not override CET/IBT CPUID values (2026-12-08 15:57:41 +0100)
+> 
+> ----------------------------------------------------------------
+> whpx: x86 pull request for 11.2
+> 
+> Hi,
+> 
+> Some last-minute WHPX patches for QEMU 11.2.
 
-> From: Jonathan Cameron <Jonathan.Cameron@huawei.com>
->
-> Add the query-mpam-cache QMP command: the MpamBm bitmap type, the
-> per-RIS MpamRegs register state and the MpamCacheInfo summary of a
-> cache MSC.  The stub keeps non-system targets linking; the
-> implementation walks the QOM tree for the board-created cache MSCs.
->
-> Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
-> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-> ---
-> v2:
-> - Drop the dedicated section heading and include the schema after
->   misc-arm.json and misc-i386.json, so the definitions stay in the
->   Miscellanea section.
-> - Drop the blank line between @Name: and the introduction, and move the
->   MpamBm member detail from the introduction to @words.
-> - Use uint32 for the bitmap words and register fields, uint64 for
->   MPAMF_IDR and MPAMF_ESR.
-> - Bump Since: to 11.2.
-> - Drop the stray "#lazy" comment and the redundant Returns: text, and
->   remove the optional @level filter.
-> - Put the QMP stub in stubs/ so non-ARM targets link.
-> - Restore Jonathan Cameron as the author, as in v1: the QMP
->   schema and implementation are derived from his RFC.
+Applied, thanks.
 
-[...]
-
-> diff --git a/qapi/meson.build b/qapi/meson.build
-> index 7477953492..57508217ff 100644
-> --- a/qapi/meson.build
-> +++ b/qapi/meson.build
-> @@ -42,6 +42,7 @@ qapi_all_modules = [
->    'machine-s390x',
->    'migration',
->    'misc',
-> +  'mpam',
->    'net',
->    'pragma',
->    'qom',
-> diff --git a/qapi/mpam.json b/qapi/mpam.json
-> new file mode 100644
-> index 0000000000..ac9b68a940
-> --- /dev/null
-> +++ b/qapi/mpam.json
-> @@ -0,0 +1,107 @@
-> +# -*- Mode: Python -*-
-> +# vim: filetype=python
-> +# SPDX-License-Identifier: GPL-2.0-or-later
-> +
-> +##
-> +# @MpamBm:
-> +#     A bitmap control value, as used by MPAM cache-portion (CPBM) and
-> +#     memory-bandwidth-portion (MBW_PBM) controls.
-> +#
-> +# @words: The bitmap, one 32-bit word per element, least significant
-> +#     first.
-> +#
-> +# Since: 11.2
-> +##
-> +{ 'struct': 'MpamBm',
-> +  'data' : { 'words' : [ 'uint32' ]
-> +           }
-> +}
-> +
-> +##
-> +# @MpamRegs:
-> +#     Per RIS register state of an emulated MPAM Memory System
-> +#     Component.
-> +#
-> +# @idr: MPAMF_IDR, the MPAM features identification register
-> +#
-> +# @iidr: MPAMF_IIDR, the MPAM implementer identification register
-> +#
-> +# @aidr: MPAMF_AIDR, the MPAM architecture identification register
-> +#
-> +# @cpor-idr: MPAMF_CPOR_IDR, cache-portion feature register
-> +#
-> +# @ccap-idr: MPAMF_CCAP_IDR, cache-capacity feature register
-> +#
-> +# @mbw-idr: MPAMF_MBW_IDR, memory-bandwidth feature register
-> +#
-> +# @pri-idr: MPAMF_PRI_IDR, priority feature register
-> +#
-> +# @partid-nrw-idr: MPAMF_PARTID_NRW_IDR, PARTID narrowing register
-> +#
-> +# @msmon-idr: MPAMF_MSMON_IDR, monitor feature register
-> +#
-> +# @csumon-idr: MPAMF_CSUMON_IDR, cache-usage monitor register
-> +#
-> +# @mbwumon-idr: MPAMF_MBWUMON_IDR, memory-bandwidth monitor register
-> +#
-> +# @ecr: MPAMF_ECR, the error control register
-> +#
-> +# @esr: MPAMF_ESR, the error status register
-> +#
-> +# @cfg-part-sel: MPAMCFG_PART_SEL, the partition-selection register
-> +#
-> +# @cfg-cpbm: The configured cache-portion bitmaps, one per
-> +#     internal PARTID
-> +#
-> +# Since: 11.2
-
-12.0 now.  Same elsewhere, not noting it again.
-
-> +##
-> +{ 'struct' : 'MpamRegs',
-> +  'data' : { 'idr' : 'uint64',
-> +             'iidr' : 'uint32',
-> +             'aidr' : 'uint32',
-> +             'cpor-idr': 'uint32',
-> +             'ccap-idr': 'uint32',
-> +             'mbw-idr': 'uint32',
-> +             'pri-idr': 'uint32',
-> +             'partid-nrw-idr': 'uint32',
-> +             'msmon-idr': 'uint32',
-> +             'csumon-idr': 'uint32',
-> +             'mbwumon-idr': 'uint32',
-> +             'ecr': 'uint32',
-> +             'esr': 'uint64',
-> +             'cfg-part-sel': 'uint32',
-> +             'cfg-cpbm': ['MpamBm']
-> +          }
-> +}
-> +
-> +##
-> +# @MpamCacheInfo:
-> +#     Information about an MPAM cache Memory System Component.
-> +#
-> +# @cpu: First CPU of the set associated with the cache
-> +#
-> +# @level: Level of cache
-> +#
-> +# @type: Type of cache
-> +#
-> +# @regs: The per RIS register state
-> +#
-> +# Since: 11.2
-> +##
-> +{ 'struct': 'MpamCacheInfo',
-> +  'data' : { 'cpu' : 'uint16',
-> +             'level' : 'uint8',
-> +             'type' : 'uint8',
-> +             'regs' : ['MpamRegs']
-> +           }
-> +}
-> +
-> +##
-> +# @query-mpam-cache:
-> +#     Get a list of MpamCacheInfo for all cache-related MSCs
-
-Most query- commands have a description starting with 'Return'.  Perhaps
-
-   #     Return MpamCacheInfo for all cache-related MSCs
-
-> +#
-> +# Since: 11.2
-> +##
-> +{ 'command': 'query-mpam-cache',
-> +  'returns' : ['MpamCacheInfo'],
-> +  'allow-preconfig': true }
-> diff --git a/qapi/qapi-schema.json b/qapi/qapi-schema.json
-> index b93dd68d94..9acc13640e 100644
-> --- a/qapi/qapi-schema.json
-> +++ b/qapi/qapi-schema.json
-> @@ -66,6 +66,7 @@
->  { 'include': 'misc.json' }
->  { 'include': 'misc-arm.json' }
->  { 'include': 'misc-i386.json' }
-> +{ 'include': 'mpam.json' }
-
-Isn't MPAM an ARM thing?  If yes, should it be rendered after
-misc-arm.json?
-
->  { 'include': 'audio.json' }
->  { 'include': 'acpi.json' }
->  { 'include': 'acpi-hest.json' }
-
-[...]
+r~
 
