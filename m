@@ -1,137 +1,119 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF9F5606A32D
-	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 21:19:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2832606A31D
+	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 21:26:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dlMyvL1S;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SRI/rc13
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=QVDeq/Ec;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ZyErUqp/
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xb2aV-0000Uk-M7; Tue, 08 Dec 2026 16:19:03 -0500
+	id 1xb2h7-00037x-SZ; Tue, 08 Dec 2026 16:25:53 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xb2aT-0000UF-PO
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 16:19:01 -0500
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+ (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xb2h6-000376-3G
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 16:25:52 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xb2aS-0008H9-1W
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 16:19:01 -0500
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B8Kl8RQ1263914
- for <qemu-devel@nongnu.org>; Tue, 8 Dec 2026 21:18:58 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- content-transfer-encoding:content-type:date:from:message-id
- :mime-version:subject:to; s=qcppdkim1; bh=Uk0w67IEqRZokXklX20x3g
- kW2wsS5bdik0YyuT3Nbz8=; b=dlMyvL1S8XpbWc91jlOTFEoP1GUwLPl8XXz+zS
- jUkb32txHJNLhaKju10ClUXjJ2UHJ36XlL5Erg5yoTj5ZfyraNY8ptVUU80YbJjm
- 66EuzleMdjBdM9Qx9ElIHVswx9mauRWj90+ICDmxR1eIy3qyokk8u/C6YIMOfotF
- 5Q7kLsJ79oYTJfGCXWoSfNUPd4KqYy5uu25XiTXDloIJl8EO2nufqJzfv/M0FpZq
- 6bQDxJ27fa/BurIki2hmr0wU08oHyALiFM+TMPiligU3cI5OmPw5/0T9bQ/iVvvy
- c642vFXFxS8MGto8Q6jK0U36M37RkNO0T162LUSuwMmNVmZg==
-Received: from mail-vs1-f71.google.com (mail-vs1-f71.google.com
- [209.85.217.71])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jekav9uww-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Tue, 08 Dec 2026 21:18:58 +0000 (GMT)
-Received: by mail-vs1-f71.google.com with SMTP id
- ada2fe7eead31-7db179783f3so147005137.1
- for <qemu-devel@nongnu.org>; Tue, 08 Dec 2026 13:18:58 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xb2h2-000313-Cd
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 16:25:51 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1796765146;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=dbFC2oXliHUTn1zjTll+FJj1J1aFKE8PoPk1sHTZxp4=;
+ b=QVDeq/Ec6eRkC8ZtX8ssY9NAJ+gSq3f+VKTeNFaBMcP/kJZRKqTsVpy8c3uCEEsUu35LVb
+ zL8R/PIjPbk1rDaaNJybuLdjnP6aT/ZSAeUTIICJoemzBc6vGGAVpt/cf0S4Ni0RKG6Bp2
+ cWobFODT8UCdjIOOd9GlpcZKvTzjKrs=
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com
+ [209.85.160.198]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-281-uBeNXIbKNtucrN4xjWgd1Q-1; Tue, 8 Dec 2026 21:25:45 +0000
+X-MC-Unique: uBeNXIbKNtucrN4xjWgd1Q-1
+X-Mimecast-MFC-AGG-ID: uBeNXIbKNtucrN4xjWgd1Q_1796765144
+Received: by mail-qt1-f198.google.com with SMTP id
+ d75a77b69052e-55d2c5f10ddso1043031cf.0
+ for <qemu-devel@nongnu.org>; Tue, 08 Dec 2026 13:25:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796764738; x=1797369538; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:to:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=Uk0w67IEqRZokXklX20x3gkW2wsS5bdik0YyuT3Nbz8=;
- b=SRI/rc13aQnSUoGXOxW/7/JusDLnUlPhUdq0X4BTQ3a6sns7LPHprUIQhlE8DymD63
- 0fBCLwNIYHhNXdU6Bh3htztTGe31ei75AgdtPDnOvRqxQI3MNdlUPRsllemjExofbABw
- tvRSdgYYe50MGljtkfvv5JubXSfMz+Phl20AovcUuQBjXpa6giVdudRhykyznf9Vl/KQ
- dryX1mPJZq8QLKzIg24hjG1GLwSKWgIgu3Wjjzp9f84KbddY+RlVeVIQUbOC7vp+OAIu
- L+fyMDld78TRIQXviavurfrJdZXNt615SvkR+0LuBndjhH6rjnf0BTJ59qJgm8BHpaTG
- AIrw==
+ d=redhat.com; s=google; t=1796765144; x=1797369944; darn=nongnu.org;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=dbFC2oXliHUTn1zjTll+FJj1J1aFKE8PoPk1sHTZxp4=;
+ b=ZyErUqp/qXNb9DwEcG//T6sxfdNcceSTmsIJJV4MFEAQKCFSuMFYp74kXLf2Lj+k3R
+ UMe5TJgoEbAN6XnAHpJUxxgJuehnrzM0wc5EJL9oSkj0fZ9TawkqDe3C4JtX1sRSF+ey
+ fIHHjJkpzOxqvrHH+XSYAxWd4zWHTOeaEUXNcX8o5t2tpCkw+nyzNegspnOuxAMWPR/q
+ gBhkXMioChWDZfPCJ0h4XXgovm4QZ1GxSI6Ns7NIgeCq3GZfy+wgd6uc494qhmfIDLqx
+ 9q8Hzda+iWqjl6ZQAd9H9i988grsleBtqOoOH48BAqGMP+HwdWUSJZ7nnaecjNuB2MbO
+ FEqQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796764738; x=1797369538;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=Uk0w67IEqRZokXklX20x3gkW2wsS5bdik0YyuT3Nbz8=;
- b=XekaQd4RVdbR8SOYVMFsF53x2EqtTUuDeazOG2aKXwsoq+kmhugQVfz1IrpfecD1g5
- Rsax5NIusjhBE6CnhZItKkLDz+u9GyxHyivNJIGOjLm888tYpIzvmAz1J6SQGp1hhtr5
- 47CIzCyqlCot6lOFbVjP44ZbTcxPFlHUeKdtMFXNDOcIrN2TOpvWRF6HxtYGYwHQ6k3A
- leRBreohubGzvFN2gg6Qmb7uNDeMlZrtVvxqDr31HOtKO8CyXiMghPyUzB0cVCh2OyW3
- Pnyob4hZPvA8JANqN4Iugiq/NqJ03eNDQFuXltgjCi93IupTQq+X/2+tOD4SmdhMJBAm
- YtbQ==
-X-Gm-Message-State: AB4q+uGnDHq1RJ/K6Kn/CqQbk+E6mAbKopK+1MwIh24pgmXl7UkVQK6R
- VI7p71J6mjqRfVLUzb/6DW/oS+dZ5vxY6BJkDMV9T6RbJcqQ4ylGJEE0moQTJWcaO5Hftm2JzGA
- l7DzZft90QyglXCbFzTi6SGAyJeWlGJ/18vaIgo44tb7fPPRFT3i3SxA53bp45i0ipxE9
-X-Gm-Gg: AZFdTZcy4VU3CMqfrbEvMNQnjS+p/Xxew5cFaaUaO1mIhdKhMaAre9axYpqt6SRcjlz
- DT6m/DFbAeIPJjUdvqK+69hI/zCsSQW2Z9FdAlx/kiZ4QvQQoOiQGkp8mYTzdHsusVjp9Gk9ejr
- OguUlRknaFb4kkVLeX82/hMWLfm6SRnkQH6XscU0iV1C8SHsR1XO2W27Ogv7S4IdwYPn47DyfwR
- 8MH+CuKQVrQ/saHuuo8XvXcnmgWQP6EaWKWvbj81DgHI6C5T0l7etL6zo1F5G5snUXTl6vjcjw6
- 0xLZRyMkkptMygQ9RC1SxDHYmfte2cj1C5Xns0v2bbbo9VO8GcXzmJ8ZtH8maAL4ukhvj9G3/T+
- QROI8w8hftjtU7vVlgT4NSowhhl73ppIoRDc+H12bcIRs9scirGAuosjd+gvKXCUGY8iG8X/dqr
- VwK6+fKA5NewodgQ==
-X-Received: by 2002:a05:6102:2ac4:b0:7db:56a:eb0e with SMTP id
- ada2fe7eead31-7db48fc5c83mr350271137.33.1796764737732; 
- Tue, 08 Dec 2026 13:18:57 -0800 (PST)
-X-Received: by 2002:a05:6102:2ac4:b0:7db:56a:eb0e with SMTP id
- ada2fe7eead31-7db48fc5c83mr350266137.33.1796764737136; 
- Tue, 08 Dec 2026 13:18:57 -0800 (PST)
-Received: from localhost.localdomain (pmd666.hd.free.fr. [82.67.153.177])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e027be58f7sm1489105f8f.12.2026.12.08.13.18.56
- for <qemu-devel@nongnu.org>
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Tue, 08 Dec 2026 13:18:56 -0800 (PST)
-From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-To: qemu-devel@nongnu.org
-Subject: [PULL v2 00/10] Misc HW patches for 2026-12-08
-Date: Tue,  8 Dec 2026 22:18:54 +0100
-Message-ID: <20261208211855.95377-1-philmd@oss.qualcomm.com>
-X-Mailer: git-send-email 2.55.0
+ d=1e100.net; s=20260707; t=1796765144; x=1797369944;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=dbFC2oXliHUTn1zjTll+FJj1J1aFKE8PoPk1sHTZxp4=;
+ b=hAlgtlN0X7IULBRJZ59FIKoEQzPVMPBEmAqav936ZSH5AsQVZEe14yXp7+2/imnHtF
+ fk2KwNHVhzT0YRr+Ebh+ZcDAgMQTjTj4sy40sXXqyv2JD9eBdJiJRM0IUDXIAK5JSSgo
+ ByN/P9U3T2BG1wYPMAtbNCdDj/Kk+OjHD1YTCHk2F4YeIyldrmeSBQqXw9H4PPIThEjW
+ +pz1IquthLcuQReERpmJ2oqGUT+Yvugepqd8PYpXBFhrAqmmIIQZ35NOgGmkBV4U4AxY
+ tziL/ZJiB8t+A4qSyR+7xSAqPt5+MtWsBbNl9tkexWfcxIJw2opSBX2AnK4Azk5P3tqO
+ cyKw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErE5MigUCpY93J6pBJKct7nErLsyFelMtOFRzVY6eV7PeWNDSifjnAo3GL1PGmbQ+pNaLwjecgr/WqnM@nongnu.org
+X-Gm-Message-State: APuU4Z+H3CQGxy9+q3laz81Q6AmGrEdY69XTmJ2sYIAq6WLu19vUHk8s
+ pEs0t+ak/Ig/fbDO9cpMQQ9IbOoTPcYAXPKU4anWqVe2VeAPhQGIezC2D4Dx+7ZokapQkb24dOb
+ 47Pw2g5QDK1XaOSq51bxFBFJyMtJYncCHW04GhXgQCt5cAgVlgWuWijdI
+X-Gm-Gg: AZFdTZfK82UcfmwVqYWCYTsnNe1IwhOuN825MsCnPSIs2YrwwMhZuTCxGc1ZigNtp0l
+ TALqiz5X52cfXimi9wi/Hft+9jE8djTe9o6fShpPR9eWe/5nHflXwFL8JPu6RNrkXn9gjBw78Ch
+ A1oVRtgABWt5RjA6T8E2kphUceTtdwXlDRJcavluvRdxWm3P29Dip7IVECFeO9S3TGfxtB/olye
+ QePKqKSSvWUzC8KCKGA1757VLAaAi2TiFKiHuWb8xHnFbiVQ6bmajNxgCZh2u9Zvkj0INfctzly
+ dvV9KpGcWdYHdUhGyqmTM+ODeWiriBi8CQKAbKp+iJtqIHOi4aCjeOWRHNSfCMd6PSUwEFVQQmo
+ mU4TrFOTIG2q7uiw00TDtYlSmmk/tp+w5WBFleU+SNng=
+X-Received: by 2002:a05:622a:4c0d:b0:55e:29cf:65b8 with SMTP id
+ d75a77b69052e-55e7da5b642mr4965341cf.58.1796765144188; 
+ Tue, 08 Dec 2026 13:25:44 -0800 (PST)
+X-Received: by 2002:a05:622a:4c0d:b0:55e:29cf:65b8 with SMTP id
+ d75a77b69052e-55e7da5b642mr4964961cf.58.1796765143653; 
+ Tue, 08 Dec 2026 13:25:43 -0800 (PST)
+Received: from localhost ([142.188.212.246]) by smtp.gmail.com with ESMTPSA id
+ d75a77b69052e-55e7c4b6f74sm5573801cf.28.2026.12.08.13.25.42
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 08 Dec 2026 13:25:42 -0800 (PST)
+Date: Tue, 8 Dec 2026 16:25:40 -0500
+From: Peter Xu <peterx@redhat.com>
+To: "Maciej S. Szmigiero" <mail@maciej.szmigiero.name>
+Cc: Alex Williamson <alex@shazbot.org>,
+ =?utf-8?Q?C=C3=A9dric?= Le Goater <clg@redhat.com>,
+ Fabiano Rosas <farosas@suse.de>, Paolo Bonzini <pbonzini@redhat.com>,
+ Avihai Horon <avihaih@nvidia.com>,
+ Peter Maydell <peter.maydell@linaro.org>,
+ Glenn Miles <milesg@linux.ibm.com>, Gautam Menghani <gautam@linux.ibm.com>,
+ Nicholas Piggin <npiggin@gmail.com>,
+ Harsh Prateek Bora <harshpb@linux.ibm.com>,
+ Amit Machhiwal <amachhiw@linux.ibm.com>, qemu-arm@nongnu.org,
+ qemu-ppc@nongnu.org, qemu-devel@nongnu.org
+Subject: Re: [PATCH v2 07/13] runstate: Start/stop interrupt controllers
+ before/after ordinary devices
+Message-ID: <axh11OnR5RiLjPky@zhexu-thinkpadt14gen5.rmtcaon.csb>
+References: <cover.1792758435.git.maciej.szmigiero@oracle.com>
+ <eeedb2ec3c595fb060884d24733a0a4379322178.1792758436.git.maciej.szmigiero@oracle.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA3NyBTYWx0ZWRfX7LdPNP5C4Zhy
- bLNQVzp+ff/9iTeGOqgmhy8GGcfRfP7DYG0XBxrlhzCEP6hCqyzU/KHQM9nBW2ptQ53UN/joIkn
- dm9PYcXQhviofN4G2Ox3SPxovoXc/4kDcXcf6njaexbeJQvlr3/p1/MLwXf92TD/BjSGVulCiHH
- LPsS+vX+JAnQXViq7eqPHfBhze05uTpAOxzNsgODXivjc0Op96YbbADk+8xXYTjg5hXGhILt9H4
- knDvhC948S7UQ9NFDFLC7/h+gEi5eeI4iRJujAY2IKQY4M3eZiGy0CixuRaGrFiDwzeIc+el2xG
- P8f6QTdzyrTBlByMfenznBy1fvIpPNDZu7C16p0J4bFJDJUoa8OfI0Vm0JuzaJoZPY8U5XAfrYo
- ZF5QgZXv7N0b2RQj/Bx3oCekthBkmKGOOxhRYu7ZVbZ7+QsmZaXJvzyIJBwbRHCKaTS7W+UBY2z
- aAL+rfUK2Tt24vVxoXQ==
-X-Authority-Analysis: v=2.4 cv=YIMKWhGx c=1 sm=1 tr=0 ts=6b187442 cx=c_pps
- a=P2rfLEam3zuxRRdjJWA2cw==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=p0WdMEafAAAA:8 a=NEAV23lmAAAA:8 a=szaLvrJQSLmIPtfmTvUA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=ODZdjJIeia2B_SHc_B0f:22
-X-Proofpoint-GUID: S_-2zFfcoE11tl4LX1g1zhLS1wRnucYV
-X-Proofpoint-ORIG-GUID: S_-2zFfcoE11tl4LX1g1zhLS1wRnucYV
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA3NyBTYWx0ZWRfX2TtXmDh7enuV
- 1cTc5NvXN0iv/2YzPbfn+zJdlkgoipX3XGHZuKpudukvSI40ztRyt0zJf85jSfGoCeoIKHBJCIN
- aJWrZXuJSLN3r0mieGW/WGX12j4iHbA=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 lowpriorityscore=0 impostorscore=0 phishscore=0 suspectscore=0
- bulkscore=0 adultscore=0 priorityscore=1501 spamscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080077
-Received-SPF: pass client-ip=205.220.180.131;
- envelope-from=philmd@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <eeedb2ec3c595fb060884d24733a0a4379322178.1792758436.git.maciej.szmigiero@oracle.com>
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=peterx@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -35
+X-Spam_score: -3.6
+X-Spam_bar: ---
+X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.838,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -143,77 +125,94 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-v2: usb-host: reset device state before updating endpoints
+On Fri, Oct 23, 2026 at 09:16:18PM +0200, Maciej S. Szmigiero wrote:
+> @@ -813,8 +803,12 @@ int kvmppc_xive_connect(SpaprInterruptController *intc, uint32_t nr_servers,
+>      memory_region_add_subregion_overlap(&xive->tm_mmio, 0,
+>                                          &xive->tm_mmio_kvm, 1);
+>  
+> -    xive->change = qemu_add_vm_change_state_handler(
+> -        kvmppc_xive_change_state_handler, xive);
+> +    xive->change_start = qemu_add_vm_change_state_handler_prio_full(
+> +        kvmppc_xive_change_state_start, NULL, xive,
+> +        VM_CHANGE_STATE_PRI_HIGH, VM_CHANGE_STATE_DEPTH_XIVE);
+> +    xive->change_stop = qemu_add_vm_change_state_handler_prio_full(
+> +        kvmppc_xive_change_state_stop, NULL, xive,
+> +        VM_CHANGE_STATE_PRI_NORMAL, VM_CHANGE_STATE_DEPTH_XIVE);
 
-The following changes since commit 7223ad1c9ba358d5ead37c5b536061dfe2b3257c:
+So this is one example I start to question myself, on why we needed this if
+we have the depth info.  I meant, why we still need to specify two
+different priorities for a same type of device.  We shouldn't.
 
-  Merge tag 'pull-ppc-for-11.2-rc4-20261208' of https://gitlab.com/harshpb/qemu into staging (2026-12-08 07:28:48 -0800)
+The depth is exactly the info needed to solve this ordering problem.
 
-are available in the Git repository at:
+I believe it is because we do priority-first approach, which makes sense
+when we only think about VFIO and its trick on threadify the state
+transition.  But then it stops making a lot of sense here.. and then it
+also makes these changes very weird, requiring different PRIORITY passed
+into vmstate handlers, and split start/stop.
 
-  https://github.com/philmd/qemu.git tags/hw-misc-20261208
+So I'm exploring if we can still make it depth-first, then such issue
+should go away.  At least, avoid specifying different priorities.
 
-for you to fetch changes up to fb0331402b13d07b877ffa0585fbd093913bd7dc:
+If we go back and think about the VFIO problem, it's fundamentally not
+about priority, it's about asynchronous.
 
-  usb-host: Reset device state before updating endpoints (2026-12-08 22:15:58 +0100)
+So I have another thought.  I apologize if I'm asking different things
+during review, but essentailly I'm thinking with you together to figure out
+the right approach, and it looks like the problem isn't that trivial to
+notice what is right upfront..
 
-----------------------------------------------------------------
-Misc fixes for 11.2
-----------------------------------------------------------------
+So... How about we don't introduce priority at all, but instead this?
 
-Andrew Nguyen (1):
-  hw/net: at least one TX queue and RX queue
+  (1) Provide async support for vmstate notifiers
 
-Chaitanya Dhere (1):
-  hw/misc/i2c-echo: Fix quick smbus transfer
+  It means, when an notifier->async is set, vm_state_notify() will create a
+  thread, let it run, and move on running all the rest notifiers with the
+  same depth, then before moving to the next depth, join() all the async
+  notifier threads.  We should likely declare that no BQL is allowed or it
+  doesn't make sense doing async at all (and vm_state_notify holds it).
 
-Connor Kite (1):
-  hw/virtio/vhost-shadow-virtqueue: clear ndescs after use
+  (2) Merge VFIO's prepare_cb() and cb() into one async notifier
 
-Dongwon Kim (1):
-  usb-host: Reset device state before updating endpoints
+  In the notifier, it needs to do the trick I mentioned while discussing
+  with you on v1, roughly:
 
-Manos Pitsidianakis (1):
-  virtio-console: skip NUL terminator in port name
+  [1] https://lore.kernel.org/qemu-devel/ah86Z0r5sMnxwgo-@x1.local/
 
-Marc-André Lureau (1):
-  target/i386: report hyper-v crash info for KVM guests
+  There, sem can't work because we don't have the main thread doing SYNC,
+  so we need N vfio threads sync itself, start with moving to P2P, all wait
+  on vfio_p2p_done_event, then moving to PRECOPY_STOP together.
 
-Nayeon Kim (1):
-  hw/ufs: Complete rejected query requests with OCS SUCCESS
+  With this, we can also drop the prepare_cb() completely from the notifier
+  core when doing this, similarly like what this series do, but without
+  introducing a new priority concept: just do it in the same notifier with
+  the sync trick above [1].
 
-Peter Maydell (1):
-  net: Don't assert when net_socket_send() hits EWOULDBLOCK
+  (3) We need to enable special depth variables similarly as what you
+  proposed
 
-Philippe Mathieu-Daudé (1):
-  net: Handle QIO_CHANNEL_ERR_BLOCK in net_stream_data_send()
+  Perhaps starting with throttling qdev_get_dev_tree_depth() to only allow
+  returning 1<=depth<1000, then we can reuse anything <=0 and >=1000.  Then
+  we should define:
 
-Shubham Antil (1):
-  hw/usb: reject a transfer whose direction contradicts its endpoint
+  - IRQ chips, etc. to use -1/-2/... as you suggested
 
- hw/char/virtio-serial-bus.c                   |  3 +-
- hw/misc/i2c-echo.c                            | 10 +++++--
- hw/net/vmxnet3.c                              | 29 +++++++++++++------
- hw/ufs/ufs.c                                  |  3 --
- hw/usb/core.c                                 | 15 ++++++++++
- hw/usb/host-libusb.c                          | 18 ++++++++----
- hw/virtio/vhost-shadow-virtqueue.c            |  4 ++-
- net/socket.c                                  |  4 ++-
- net/stream_data.c                             |  8 ++---
- target/i386/cpu-system.c                      |  4 +--
- tests/qtest/ufs-test.c                        | 26 ++++++++---------
- .../arm/test_aspeed_ast2600_buildroot.py      |  6 ++++
- 12 files changed, 86 insertions(+), 44 deletions(-)
+  - VFIO may need to stick with some constant depth to make sure when
+    different vfio devices exist at different pci depth they got properly
+    ordered, say, all with depth 0 enforced (or -1,-2,... but needs to be
+    lower than irq chips)
+
+  - backends (net, audio, etc.) to be 1000
+
+Thanks,
 
 -- 
-2.55.0
-
+Peter Xu
 
