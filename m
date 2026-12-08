@@ -1,109 +1,102 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7BC1606A6A5
-	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 11:45:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4F20606A31D
+	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 11:46:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=fRlLi6DQ;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=m7rJCg4h
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OYTVyXkE
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xatd2-0003L1-MA; Tue, 08 Dec 2026 06:45:04 -0500
+	id 1xateK-0003o2-VH; Tue, 08 Dec 2026 06:46:25 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mst@redhat.com>) id 1xatd1-0003Km-PI
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 06:45:03 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mst@redhat.com>) id 1xatd0-000303-1p
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 06:45:03 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796730300;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=wwboMsnRyTiMEgbO9hXkrQVugSBNXtwQ+85SEk2lBLY=;
- b=fRlLi6DQCrEZ1dJiXf18oaUJusDRNoJHLBBQwcIlyLrQC+qDBf9r6SrQ8P7wubG36rm3nY
- sU3VutBfe1uisUMxOph1nuTXHXoWp5R4TYLWWiDhWmeMkBha9++qA9+sXLwi4ZJKto7NO/
- IBB/gXGFBUVn2TyxjPDu7eRgd9cvWhw=
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
- [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-160-tryCbRdhPE6t8rA5MdZvbQ-1; Tue, 8 Dec 2026 11:44:58 +0000
-X-MC-Unique: tryCbRdhPE6t8rA5MdZvbQ-1
-X-Mimecast-MFC-AGG-ID: tryCbRdhPE6t8rA5MdZvbQ_1796730297
-Received: by mail-wm1-f69.google.com with SMTP id
- 5b1f17b1804b1-4b9fde3044dso34133255e9.0
- for <qemu-devel@nongnu.org>; Tue, 08 Dec 2026 03:44:58 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <sun4qemu@gmail.com>)
+ id 1xateJ-0003kc-Dl
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 06:46:23 -0500
+Received: from mail-ej1-x634.google.com ([2a00:1450:4864:20::634])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <sun4qemu@gmail.com>)
+ id 1xate6-0007EY-IX
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 06:46:13 -0500
+Received: by mail-ej1-x634.google.com with SMTP id
+ a640c23a62f3a-c52640e8b95so597310666b.1
+ for <qemu-devel@nongnu.org>; Tue, 08 Dec 2026 03:46:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1796730297; x=1797335097; darn=nongnu.org;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=wwboMsnRyTiMEgbO9hXkrQVugSBNXtwQ+85SEk2lBLY=;
- b=m7rJCg4hhgv+A3m6H7jV/tLy8B4vOO8Vwg4OPrsVEodfGDyEixIoefagB90OK6sLMA
- Mz31xJ0wqFKftaRQ4fn/iEsNdFJ5omDMr1todzhOpVI+FkU2mhPhGwTaQzb3MVKkkOP0
- Mfy047j1X10nqHiEQhaKEunjpwH3bdzf61EBY0vZ0TiXwVARAE0U1BYTzSDMoBKTIpNh
- GR+8CKaB8kKBNOX4ws6PIoacUB+T6xtlWvxbXQzuGTM5b6x3b+Ll8k1+Eptr7HggzcT4
- xkqeTcHUtOHUhipftvP5sT1sY26H834sh8JXwbbmeIruZVsMl/BrXDUd4vJuuuJ0KVMD
- chXQ==
+ d=gmail.com; s=20260707; t=1796730367; x=1797335167; darn=nongnu.org;
+ h=to:references:message-id:content-transfer-encoding:cc:date
+ :in-reply-to:from:subject:mime-version:content-type:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=D5aLayiJE103KIaY91+L3d3+dzEFQQkpyxuhm/0sH8M=;
+ b=OYTVyXkE6OBSlrMMPIn8IfM4V+gqyIhA5sWr+/rXqE+KvaH99c+Gys8hbh+KVldDxU
+ +NJkT9IT6qYMoEIQ/ZKmXTg9fSeqlwue4nxbvvNDI4pq3jDvlfa3sVm6s5UaqBHbMbAU
+ dHx5Cgll4Kak3P6KXa21qJVBqPe6AGSCWDZ8Yc3c1FSAfsfCl0vj7y3VXMmozlyZE8Ug
+ FAt085g4Ccp+gv5wZCI5H8bH0tD/3qhXL0mUt9c0hF6O93C0+cIiir20V85laTKbQJOj
+ GIR0k2oCXoHRIyv1U6wOhOK0mFs7HmDOb1Rw/GNWWvVsQCfj4mpTb8awqGkReLk5oR3A
+ nGXw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796730297; x=1797335097;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:x-gm-gg
+ d=1e100.net; s=20260707; t=1796730367; x=1797335167;
+ h=to:references:message-id:content-transfer-encoding:cc:date
+ :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=wwboMsnRyTiMEgbO9hXkrQVugSBNXtwQ+85SEk2lBLY=;
- b=GJjJ0/wFGq/4id9h0rHPiHZwTXN/AJTV53MHHpAYfKM575jHgvIb/G2Eg7dB3W2o3i
- K2SXZrgw4CxCUg+AxtujN9sYbzl9ef5w3AAKNGtTvuFYLiyFYIVxggP0Gfeoe9g1r6Jq
- nz1TENqREWMdC6RBtEZIyczUqR5FtPxHmLs3g22N2vZXAfU6JK2pv0aoDzOFyM4wJ38P
- KvdIsWLrx5xsUyuTxSqA3MbRoxvpxT+cwdrJMML9AjRvdHg7T8e3WTCJ9BY/hhS4QgPy
- SQsBlmihtM92BtvSwQ329yeC1cKrtqKpyBiV57IL/DO2IP3m7MJmb3yKHTX8Q2zYwVaD
- aWXw==
-X-Gm-Message-State: APuU4Z+jbaU8tUfQ5+HdB7bzJ6pj4nIk/gZB/p7f09kVrZHBsBsIA8il
- SlvFhzSauVSGzhitk2qcsC6+1lgbUCGB3In0vEyUhGzTHyN10IkS1n+HyPTmdXI4AvMPjtBXbSs
- PR/n2zlrFHccryvnXhsMB838Gtmn1fCWHaQC0JxpXEjXb1I4PtI+uGVNy
-X-Gm-Gg: AZFdTZfHyWREyehxVeWF3q4XFJYXBckQu3XvJZGRJrB4LGyKaI4U4h3FhiMntDEZ3Yn
- at3n7XZPnc+K/oh3/Rxjr4nVvhShkNRjx26w9XzQ1UD6fCcFFVBssnnmt2d0ZCMlLq1SkXJHYyb
- W9lNf8h7uOKA4SEmPL5t6S1jF4QqKqxQ+UXT1237mi6tn2dD03w5ln6SznPn1L81GxJzR41kc0N
- +N7DlAo6y1GC2qHq/u/aOY/4fH+R4TxGlxkDlplPN2jWWLE3PU+BdO7dYP2BLpnMBUbnzHy5G8X
- 1naWgXhFsHdV55Az2rnPSEKP0iVhTn74vMI+W5CuqidlDS5vsvD4IOUKJtyc9Cdoo769q+vzBTo
- HjcPzctJvsiJMdqQ5AAWkx+RdXJgxGtuuMc40OnpQ
-X-Received: by 2002:a05:600c:b93:b0:4a6:30c3:1114 with SMTP id
- 5b1f17b1804b1-4bbeb8d75b3mr294336295e9.12.1796730297101; 
- Tue, 08 Dec 2026 03:44:57 -0800 (PST)
-X-Received: by 2002:a05:600c:b93:b0:4a6:30c3:1114 with SMTP id
- 5b1f17b1804b1-4bbeb8d75b3mr294335565e9.12.1796730296519; 
- Tue, 08 Dec 2026 03:44:56 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:150f:6100:c23f:506:dd23:b586])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d16e1a59a3sm31382683f8f.7.2026.12.08.03.44.55
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Dec 2026 03:44:55 -0800 (PST)
-Date: Tue, 8 Dec 2026 06:44:53 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Francesco Valla <francesco@valla.it>
-Cc: qemu-devel@nongnu.org, Cornelia Huck <cohuck@redhat.com>,
- Paolo Bonzini <pbonzini@redhat.com>
-Subject: Re: [PATCH v2] update-linux-headers: strip endianness-aware
- __counted_by
-Message-ID: <20261208064447-mutt-send-email-mst@kernel.org>
-References: <20261208-counted-by-xe-v2-1-2b39428258ac@valla.it>
+ bh=D5aLayiJE103KIaY91+L3d3+dzEFQQkpyxuhm/0sH8M=;
+ b=e1qrlDen/JmXqfiShh8ho/A5/OYMgSeft694P4ebZJjEwkDkRPn9sKEB9SxHZAD3if
+ 6EjXFSD76wzU9m0Q3uEChU7YQEqSZmN4VPLWMS6Ow8Un+abLgzljDbXbOFSM/wHw3vZH
+ QtPi4uiG4+aemxZUYswny+A/YuZepqd+rMUjw8qftfHHfJiLVirifVM8rY7YtJXwANIj
+ bhcUjZDrqnxstYLn3ifYogeEv9u00qIrw2YGfkQyJbEWF+aFZ1t/uxNVo4jGDZ7EoFOb
+ d+z4VJ1mYVVSg6MmMkJ5EculJ2MuO1qFUHmZEj0+Ivxc+wqkofrIKh9rFXXQgh9en4WO
+ ngvQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErECj8jw/dEN+i7wUJ7TJ5f6mf17DdNOkWWqByFwgzxnkDxaLEFiiGgUD0Bltid/FACjNs1om23YRFXI@nongnu.org
+X-Gm-Message-State: AB4q+uER96RcWaNSCxfDe63H0skq3W2Z+QKihq66Aw6db2deKwLYL1UI
+ D/qaeU7HbnSHf3HxgH5qU46u89Dy6X0q7XxMDfhssP/iSZsDmANuge4F6cfjeQ==
+X-Gm-Gg: AZFdTZc1kYS/qtJYlh6A6d7tZQhbsHdoC9UBtgMc6M3biZE3njJbEzsw8n46rAcvo7B
+ 2mQXnaaHf95hOtT5TRbBgqnO1apvoAbwJNBNcYdCoWXnlcplHgdEJNLye8mXdZZcenRUQ05EppF
+ xbzc4IVQQnpJB1M8K1QnXkqeXApVXXKSeTSbm9UH8FGmwTv9pJoo8Dw/2LKMbScA4fvrPG3GoZ+
+ PKPE6e1ryDgOccRGrK9/WA7BqYovm5fBKE/dEsmwLaCabe5eAGGVHb1cVc6AM0GlDvHrUEqlKEo
+ F+cTSxSPmV4EXhzVSG/Ldg6/dAC2t1prk00a/1SNnNTpTMUi011+VwTBUtn09TX/zkEN3+iMcm2
+ 9MGSMLt/2p01AfVSOawoYkvYgG6asMYyYpangs/URyiUJnzjLzhYxzCrIiMEvkcqcKDQb1F+2PW
+ n2AF8z9oyvabtMqJ/FeYdMwivJ1cdKADh9Lk7Ecxu94gbNT2cVrbKJpOFKK8h1K38asz54JBp75
+ e38C3qe9be0kWcdCRX05d7hTz3kCzqTU/Bs2C2ueqGkmbv6fhsheg9t6MvO8e0qdwiV5KwY8KoR
+ VoiapxFDqxMrXXdFOs+cIs/JqdfmTlPyR3VVeR+GQ+60oRxCtmDHsmryTnT22PCWhs2E9ZGp7o8
+ 3eHuH+adOiOPorYaL0XOXKo5J3poVg5j69/fOmRUP
+X-Received: by 2002:a17:907:7b89:b0:c52:1f8a:6597 with SMTP id
+ a640c23a62f3a-c52619f69demr890139366b.4.1796730367144; 
+ Tue, 08 Dec 2026 03:46:07 -0800 (PST)
+Received: from smtpclient.apple (088156177242.warszawa.vectranet.pl.
+ [88.156.177.242]) by smtp.gmail.com with ESMTPSA id
+ a640c23a62f3a-c525b37fbc0sm519868466b.21.2026.12.08.03.46.06
+ (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+ Tue, 08 Dec 2026 03:46:06 -0800 (PST)
+Content-Type: text/plain;
+	charset=utf-8
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208-counted-by-xe-v2-1-2b39428258ac@valla.it>
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=mst@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -35
-X-Spam_score: -3.6
-X-Spam_bar: ---
-X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.838,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v2] target/sparc: implement TTE page-size for 32M/256M
+ pages
+From: Dmitry Pimenov <sun4qemu@gmail.com>
+In-Reply-To: <139ef7d4-6e28-44db-8ab7-92e62cde80f5@ilande.co.uk>
+Date: Tue, 8 Dec 2026 12:45:55 +0100
+Cc: Artyom Tarasenko <atar4qemu@gmail.com>,
+ qemu-devel@nongnu.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <8C08D109-2F70-4D59-AB10-ABD61D7510B4@gmail.com>
+References: <20260918105705.433093-1-sun4qemu@gmail.com>
+ <ebea4a0e-3a70-4f6a-bd4e-0ab80f810e31@ilande.co.uk>
+ <CAAM0arPaue5A331c7MSd_Z-C+tTZbNQes-9T-dX0Vmu8vmQyDQ@mail.gmail.com>
+ <139ef7d4-6e28-44db-8ab7-92e62cde80f5@ilande.co.uk>
+To: Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+Received-SPF: pass client-ip=2a00:1450:4864:20::634;
+ envelope-from=sun4qemu@gmail.com; helo=mail-ej1-x634.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -115,55 +108,345 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 08, 2026 at 11:33:29AM +0100, Francesco Valla wrote:
-> Deal with the endianness-aware __counted_by_be() and __counted_by_le()
-> annotations in Linux headers just like with __counted_by(): stripping
-> them.
-> 
-> This is required to properly use the virtio_can.h header on non-Linux
-> platforms.
-> 
-> Acked-by: Cornelia Huck <cohuck@redhat.com>
-> Signed-off-by: Francesco Valla <francesco@valla.it>
+Hi Mark, is v2 ready to be queued or do we need it to be reposted with =
+the new=20
+"AI-used-for: code" per the merge 58dc458073 ?=20
 
-Acked-by: Michael S. Tsirkin <mst@redhat.com>
+=
+https://gitlab.com/qemu-project/qemu/-/commit/58dc458073212c91df22d294a3c8=
+46b7f10818d5
+https://www.qemu.org/docs/master/devel/llm-usage.html#llm-usage
 
-> ---
-> Changes in v2:
-> - Rebased against master
-> - Gather Acked-by (Cornelia)
-> - Link to v1: https://lore.kernel.org/qemu-devel/20261107175443.29012-1-francesco@valla.it
-> ---
->  scripts/update-linux-headers.sh | 2 ++
->  1 file changed, 2 insertions(+)
-> 
-> diff --git a/scripts/update-linux-headers.sh b/scripts/update-linux-headers.sh
-> index 3c3a0e9394d2..d3f843356507 100755
-> --- a/scripts/update-linux-headers.sh
-> +++ b/scripts/update-linux-headers.sh
-> @@ -92,6 +92,8 @@ cp_portable() {
->          -e "$arch_cmd" \
->          -e 's/__bitwise//' \
->          -e 's/__counted_by(\w*)//' \
-> +        -e 's/__counted_by_be(\w*)//' \
-> +        -e 's/__counted_by_le(\w*)//' \
->          -e 's/__attribute__((packed))/QEMU_PACKED/' \
->          -e 's/__inline__/inline/' \
->          -e 's/__BITS_PER_LONG/HOST_LONG_BITS/' \
-> 
-> ---
-> base-commit: 1774f2209b91274da1b83294a08ae1ab08995cd6
-> change-id: 20261205-counted-by-xe-31861019998e
-> 
-> Best regards,
-> --  
-> Francesco Valla <francesco@valla.it>
-> 
+Regards, Dmitry.
+
+> On 22 Oct 2026, at 22:23, Mark Cave-Ayland =
+<mark.cave-ayland@ilande.co.uk> wrote:
+>=20
+> On 18/10/2026 12:03, Artyom Tarasenko wrote:
+>=20
+>> Hi Mark,
+>> =D0=B2=D1=81, 18 =D0=BE=D0=BA=D1=82. 2026 =D0=B3., 11:23 Mark =
+Cave-Ayland <mark.cave-ayland@ilande.co.uk =
+<mailto:mark.cave-ayland@ilande.co.uk>>:
+>>    On 18/09/2026 11:57, dpim wrote:
+>>     > Currently, the TTE's page-size field, Size, is 2 bits wide:
+>>     >
+>>     >      #define TTE_PGSIZE(tte)     (((tte) >> 61) & 3ULL)
+>>     >
+>>     > That is the TTE of every UltraSPARC before UltraSPARC IV+.
+>>     > The JPS1 implementation supplements for UltraSPARC III and IV+
+>>     > describe the TTE word in tables F-1 and F-1-4 respectively, and =
+differ
+>>     > in one bit:
+>>     > Before IV+ bit 48 is reserved and reads as 0, Size is 2 bits at =
+62:61;
+>>     > On IV+ bit 48 is Size<2>, which "is the most significant bit of =
+the
+>>     > page size and is concatenated with bits <62:61>"
+>>     > On T1 the same split exists, szl at 62:61 and szh at 48 (T1 =
+Supplement,
+>>     > sec. 13.1.2).
+>>     >
+>>     > QEMU models parts on both sides of that change (UltraSPARC =
+III/IIIi/IV,
+>>     > IV+, T1, T2) with the III layout: Size<2> was never =
+implemented.
+>>     > Bit 48 gets lost in more than one place:
+>>     >
+>>     > On sun4u the raw TTE word is stored as the guest wrote it, bit =
+48
+>>     > included, but TTE_PGSIZE() only reads bits 62:61: the bit =
+survives in
+>>     > the TLB, it is just never decoded.
+>>     >
+>>     > On sun4v, sun4v_tte_to_sun4u() converts the incoming three-bit =
+code
+>>     > (cpu.h defines TTE_PGSIZE_UA2005() for it, unused until now) =
+but masked
+>>     > it to two:
+>>     >
+>>     >      sun4u_tte |=3D (sun4v_tte & 3ULL) << 61; /* TTE_PGSIZE */
+>>     >
+>>     > so the third bit was dropped before it was stored.
+>>     >
+>>     > demap_tlb() duplicates the same 2-bit math instead of calling
+>>     > TTE_PGSIZE(), so it misses bit 48 too, for a TTE from either =
+origin.
+>>     >
+>>     > Either way 256M decodes as 64K and 32M as 8K; the guest faults =
+on the
+>>     > first access past the truncated entry.
+>>     >
+>>     > This patch implements Size<2> at bit 48, where the hardware =
+keeps it.
+>>     >
+>>     > TTE_PGSIZE() now reads bit 48 as the high bit; on parts that =
+keep bit
+>>     > 48 reserved it reads as zero, so they decode as before.
+>>     > sun4v_tte_to_sun4u() stores the full three-bit code, and =
+demap_tlb()
+>>     > now calls TTE_PGSIZE() instead of its own copy. dump_mmu() =
+gains 32M
+>>     > and 256M labels.
+>>     >
+>>     > Link: =
+https://lore.kernel.org/qemu-devel/20260727233646.332875-1-
+>>    sun4qemu@gmail.com/ =
+<https://lore.kernel.org/qemu-devel/20260727233646.332875-1-
+>>    sun4qemu@gmail.com/>
+>>     > AI-used-for: code, analysis
+>>     > Signed-off-by: Dmitry Pimenov <sun4qemu@gmail.com =
+<mailto:sun4qemu@gmail.com>>
+>>     > ---
+>>     > v2: described behaviour across sun4u/sun4v instead of the sun4v
+>>     > conversion; no functional change. QEMU_BUILD_BUG_ON and =
+comments in
+>>     > cpu.h/ldst_helper.c are dropped.
+>>     >
+>>     > This email's text -- beyond the code and analysis the trailer =
+above
+>>     > covers -- also had AI involvement: current policy (AGENTS.md)
+>>     > declines AI-derived content outright, and even the =
+not-yet-merged
+>>     > llm-usage.rst RFC would require it to be human-written =
+regardless of
+>>     > any trailer. Sending as-is rather than silently -- happy to =
+hear if
+>>     > that's not acceptable here.
+>>     >
+>>     > Happy to run more tests or provide more evidence if this isn't =
+enough.
+>>     >
+>>     > Guest is OpenSolaris snv_134 (osol-dev-134-ai-sparc.iso). =
+Firmware is
+>>     > the S10image/ set from OpenSPARCT1_Arch.1.5.tar.bz2, which
+>>     > docs/system/target-sparc64.rst names for this machine, except =
+the
+>>     > MD/hv-config pair (1up-md.bin, 1up-hv.bin), from the repo =
+below. The
+>>     > archive's own config only boots disk.s10hw2, capped at 4M =
+pages.
+>>     >
+>>     > Observed on upstream 5f664cd37a, with and without this patch -- =
+same
+>>     > guest, firmware and RAM, plain `boot` at the `ok` prompt =
+(occasionally
+>>     > hits an unrelated, pre-existing trap in OBP's loader phase =
+before the
+>>     > kernel runs):
+>>     >
+>>     >    pristine: hangs after "Loading: =
+/platform/sun4v/kernel/sparcv9/unix";
+>>     >              "info tlb" shows no 32M or 256M entry.
+>>     >    patched:  boots to "Enter user name for system maintenance";
+>>     >              "info tlb" shows 256M entries, e.g.
+>>     >              [17] VA: 600108b8000, PA: 140000000, 256M, priv, =
+RW, ...
+>>     >    Full info tlb dumps:
+>>     > =
+https://github.com/unix0cc/qemu-experimental-patches/blob/967a037/
+>>    verification/0002-tte-size2/logs/pristine-plain-boot-tlb.txt =
+<https://github.com/
+>>    =
+unix0cc/qemu-experimental-patches/blob/967a037/verification/0002-tte-size2=
+/logs/
+>>    pristine-plain-boot-tlb.txt>
+>>     > =
+https://github.com/unix0cc/qemu-experimental-patches/blob/967a037/
+>>    verification/0002-tte-size2/logs/patched-plain-boot-tlb.txt =
+<https://github.com/
+>>    =
+unix0cc/qemu-experimental-patches/blob/967a037/verification/0002-tte-size2=
+/logs/
+>>    patched-plain-boot-tlb.txt>
+>>     >
+>>     > The reproduction as a script, verify.sh (fetches firmware, MD =
+and
+>>     > ISO, checks their hashes, boots):
+>>     > =
+https://github.com/unix0cc/qemu-experimental-patches/blob/967a037/
+>>    verification/0002-tte-size2/verify.sh =
+<https://github.com/unix0cc/qemu-
+>>    =
+experimental-patches/blob/967a037/verification/0002-tte-size2/verify.sh>
+>>     >
+>>     > On sun4u the pre-extension page sizes are verified by
+>>     > make check-qtest-sparc64 and make check-functional-sparc64 =
+(sun4u,
+>>     > tuxrun, migration), which pass on the patched build with logs:
+>>     > =
+https://github.com/unix0cc/qemu-experimental-patches/blob/967a037/
+>>    verification/0002-tte-size2/check-qtest-sparc64.log =
+<https://github.com/unix0cc/
+>>    =
+qemu-experimental-patches/blob/967a037/verification/0002-tte-size2/check-q=
+test-
+>>    sparc64.log>
+>>     > =
+https://github.com/unix0cc/qemu-experimental-patches/blob/967a037/
+>>    verification/0002-tte-size2/check-functional-sparc64.log =
+<https://github.com/
+>>    =
+unix0cc/qemu-experimental-patches/blob/967a037/verification/0002-tte-size2=
+/check-
+>>    functional-sparc64.log>
+>>     > To check whether
+>>     > Size<2> is exercised at all, I added a temporary log in
+>>     > replace_tlb_entry() and ran both suites again: zero hits, as =
+expected
+>>     > -- IIi predates IV+ and doesn't implement Size<2>, so the guest
+>>     > running under it never sets bit 48. Result:
+>>     > =
+https://github.com/unix0cc/qemu-experimental-patches/blob/967a037/
+>>    verification/0002-tte-size2/sun4u-bit48-probe/RESULT =
+<https://github.com/unix0cc/
+>>    =
+qemu-experimental-patches/blob/967a037/verification/0002-tte-size2/sun4u-b=
+it48-
+>>    probe/RESULT>
+>>     > Probe and logs:
+>>     > =
+https://github.com/unix0cc/qemu-experimental-patches/tree/967a037/
+>>    verification/0002-tte-size2/sun4u-bit48-probe/ =
+<https://github.com/unix0cc/qemu-
+>>    =
+experimental-patches/tree/967a037/verification/0002-tte-size2/sun4u-bit48-=
+probe/>
+>>     > 32M/256M on sun4u stays untested by this suite; that would need =
+a guest
+>>     > running under Sun-UltraSparc-IV-plus.
+>>     >
+>>     > Overview of everything above (scripts, logs, README):
+>>     > =
+https://github.com/unix0cc/qemu-experimental-patches/blob/967a037/
+>>    verification/0002-tte-size2/README =
+<https://github.com/unix0cc/qemu-experimental-
+>>    patches/blob/967a037/verification/0002-tte-size2/README>
+>>     >
+>>     >   target/sparc/cpu.h         |  4 +++-
+>>     >   target/sparc/ldst_helper.c |  9 +++++++--
+>>     >   target/sparc/mmu_helper.c  | 12 ++++++++++++
+>>     >   3 files changed, 22 insertions(+), 3 deletions(-)
+>>     >
+>>     > diff --git a/target/sparc/cpu.h b/target/sparc/cpu.h
+>>     > index 31a16c2af0..1ab420d831 100644
+>>     > --- a/target/sparc/cpu.h
+>>     > +++ b/target/sparc/cpu.h
+>>     > @@ -307,7 +307,9 @@ enum {
+>>     >   #define TTE_SET_USED(tte)   ((tte) |=3D TTE_USED_BIT)
+>>     >   #define TTE_SET_UNUSED(tte) ((tte) &=3D ~TTE_USED_BIT)
+>>     >
+>>     > -#define TTE_PGSIZE(tte)     (((tte) >> 61) & 3ULL)
+>>     > +#define TTE_PGSIZE_HI_BIT   (1ULL << 48)
+>>     > +#define TTE_PGSIZE(tte)     ((((tte) >> 61) & 3ULL) | \
+>>     > +                             (((tte) & TTE_PGSIZE_HI_BIT) >> =
+46))
+>>     >   #define TTE_PGSIZE_UA2005(tte)     ((tte) & 7ULL)
+>>     >   #define TTE_PA(tte)         ((tte) & 0x1ffffffe000ULL)
+>>     >
+>>     > diff --git a/target/sparc/ldst_helper.c =
+b/target/sparc/ldst_helper.c
+>>     > index 4ec8799d1f..142c1c24de 100644
+>>     > --- a/target/sparc/ldst_helper.c
+>>     > +++ b/target/sparc/ldst_helper.c
+>>     > @@ -186,7 +186,7 @@ static void demap_tlb(SparcTLBEntry *tlb, =
+target_ulong
+>>    demap_addr,
+>>     >                   /* demap page
+>>     >                      will remove any entry matching VA */
+>>     >                   mask =3D 0xffffffffffffe000ULL;
+>>     > -                mask <<=3D 3 * ((tlb[i].tte >> 61) & 3);
+>>     > +                mask <<=3D 3 * TTE_PGSIZE(tlb[i].tte);
+>>     >
+>>     >                   if (!compare_masked(demap_addr, tlb[i].tag, =
+mask)) {
+>>     >                       continue;
+>>     > @@ -217,7 +217,12 @@ static uint64_t =
+sun4v_tte_to_sun4u(CPUSPARCState *env,
+>>    uint64_t tag,
+>>     >           return sun4v_tte;
+>>     >       }
+>>     >       sun4u_tte =3D TTE_PA(sun4v_tte) | (sun4v_tte & =
+TTE_VALID_BIT);
+>>     > -    sun4u_tte |=3D (sun4v_tte & 3ULL) << 61; /* TTE_PGSIZE */
+>>     > +    {
+>>     > +        uint64_t pgsz =3D TTE_PGSIZE_UA2005(sun4v_tte);
+>>     > +        sun4u_tte |=3D (pgsz & 3ULL) << 61; /* TTE_PGSIZE bits =
+61-62 */
+>>     > +        sun4u_tte |=3D (pgsz & 4ULL) ?
+>>     > +            TTE_PGSIZE_HI_BIT : 0; /* TTE_PGSIZE bit 48 */
+>>     > +    }
+>>     >       sun4u_tte |=3D CONVERT_BIT(sun4v_tte, TTE_NFO_BIT_UA2005, =
+TTE_NFO_BIT);
+>>     >       sun4u_tte |=3D CONVERT_BIT(sun4v_tte, =
+TTE_USED_BIT_UA2005, TTE_USED_BIT);
+>>     >       sun4u_tte |=3D CONVERT_BIT(sun4v_tte, =
+TTE_W_OK_BIT_UA2005, TTE_W_OK_BIT);
+>>     > diff --git a/target/sparc/mmu_helper.c =
+b/target/sparc/mmu_helper.c
+>>     > index 07ba25dfce..8544de097d 100644
+>>     > --- a/target/sparc/mmu_helper.c
+>>     > +++ b/target/sparc/mmu_helper.c
+>>     > @@ -830,6 +830,12 @@ void dump_mmu(CPUSPARCState *env)
+>>     >               case 0x3:
+>>     >                   mask =3D "  4M";
+>>     >                   break;
+>>     > +            case 0x4:
+>>     > +                mask =3D " 32M";
+>>     > +                break;
+>>     > +            case 0x5:
+>>     > +                mask =3D "256M";
+>>     > +                break;
+>>     >               }
+>>     >               if (TTE_IS_VALID(env->dtlb[i].tte)) {
+>>     >                   qemu_printf("[%02u] VA: %" PRIx64 ", PA: =
+%llx"
+>>     > @@ -869,6 +875,12 @@ void dump_mmu(CPUSPARCState *env)
+>>     >               case 0x3:
+>>     >                   mask =3D "  4M";
+>>     >                   break;
+>>     > +            case 0x4:
+>>     > +                mask =3D " 32M";
+>>     > +                break;
+>>     > +            case 0x5:
+>>     > +                mask =3D "256M";
+>>     > +                break;
+>>     >               }
+>>     >               if (TTE_IS_VALID(env->itlb[i].tte)) {
+>>     >                   qemu_printf("[%02u] VA: %" PRIx64 ", PA: =
+%llx"
+>>    Hi,
+>>    I've run this over a few sun4u test images and it doesn't seem to =
+introduce any
+>>    regressions. I just need to make sure there is no conflict with =
+our AI policy here,
+>>    otherwise I'll queue it.
+>> I don't think the AI policy might be relevant for such patches. =
+Probably any human would have done it precisely the same way. At least =
+I'm sure I would.
+>=20
+> Yes I believe it would be difficult to implement in another way, =
+however the AI-user-for tag indicates it contains AI generated code and =
+our current policy is not to accept such contributions: =
+https://www.qemu.org/docs/master/devel/code-provenance.html#use-of-ai-gene=
+rated-content.
+>=20
+> There is work underway to update the policy to bring it more in line =
+with Rust and the kernel, however this won't be completed in time for =
+the 11.2 release cycle.
+>=20
+>=20
+> ATB,
+>=20
+> Mark.
+>=20
+
 
