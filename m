@@ -1,111 +1,134 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68319606A33F
-	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 14:55:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84886606A32D
+	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:00:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=GC4P9o3d
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b=UTd1deCk;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=gNx3pQGD
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xawbF-0001hY-4G; Tue, 08 Dec 2026 09:55:25 -0500
+	id 1xawfM-00033S-SG; Tue, 08 Dec 2026 09:59:41 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xawbC-0001h5-ER
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 09:55:22 -0500
-Received: from mail-yw1-x112f.google.com ([2607:f8b0:4864:20::112f])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xawbA-0005N4-LC
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 09:55:22 -0500
-Received: by mail-yw1-x112f.google.com with SMTP id
- 00721157ae682-8b4d6981c67so5912087b3.1
- for <qemu-devel@nongnu.org>; Tue, 08 Dec 2026 06:55:19 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796741719; cv=none;
- d=google.com; s=arc-20260327;
- b=PZqvD0iJvOlCBH35d4UChrTLV2aL/j9HL/3ivz7NM8jApWJiaH8K1fNqmw32d06L73
- kIMwwMdwlcOATDFxVWhCC2Z2cfgmOmbOCLbGp+sV43gdLRpD54rFJp5D1N+rvNhgGBJs
- yigXUQhQKiH3neKlaLGvxgvxG8woauwPdAP9JYUIyAyMwNpiFVGU0oR/RLfSNrSfmeGf
- Dgy2xLA1qTapm7Wjk0ruBz2T21WqSbW+tcvmUOk6LwqPMdmY1qPvHf2Bsvnx5c2BqcqO
- 1ldat5br3tm6EN7ds4u+JoGwKPsMwtChLJNqkCZZgEh1QvmhFqZzUkR0KPZh7uKjOUj+
- Om1Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=wwW30jnYgTIoc2l/iBHsRs5lgRvMbnWapAl36p6PUFA=;
- fh=+hrPjvPyLDpsRHaEa+5zsFEuYBbcRUymEP2yCEfM6Rc=;
- b=dVvnltUDudZH/WfZPyjNbiBC9paNjcgKfW3fwF8rTep+2UlIlUqdYE7omqteNjIeej
- vg846LIkJLNNFZujWWh/iVnqADoX0uKCsNThqkbcqtm/Gd90mgiRnzCJTWYH3hZN49oM
- Mb6xuLPiOoHI7CjdmpUTnYtYNO3gy+APCKd1pTwEEz01TTfF8DscvCeUN3nHQLitBrpJ
- WHGQdsebT1EWSx5gpC6pfonQkNq0WzU6rMAUoUVn328uWpvJV91I3Nd/izJTmhDZf7LO
- dFNa1tjbHJcqFJe6j/47vpG/6r/icvu1fnNV7dOCyTLoBKXYl9vuqsRAUHrh2Og9VU8x
- sQbQ==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796741719; x=1797346519; darn=nongnu.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=wwW30jnYgTIoc2l/iBHsRs5lgRvMbnWapAl36p6PUFA=;
- b=GC4P9o3dW684nUvrQwffh+J9MdNsLK26evD/Uor92ZSObjq/vpnhgSyRJWUYt5hsXY
- XuuccJl0/jWzxQuh8e/UCFtPywFKdKvZ+8GSml5wbPIteD4jBUHEfTAniKkvgTQqMQdu
- WIUwIFo4AOTpEJMyPrZMRLN7iPTpDiBFxc7Ri7DJ+BrXiuYUGPSa7S2lmutg2T/qjoSI
- y/F6jNOlgL81o6iOp4wzivaE81uu5avy/dLnia4TssER4278znnq5BXhHpB8pLfJPata
- AnTKKoGbBZ74MgCD+VvZE9xZyEiYHq1g1gBuKm9LR6jwQryydqK9Y5SM/Wa3INiSw9Ou
- ZUqw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796741719; x=1797346519;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=wwW30jnYgTIoc2l/iBHsRs5lgRvMbnWapAl36p6PUFA=;
- b=vxXhp+QbhoG9C+JRIaOmKAuKtRAZs1dM2TnxnBnpKu7pKFv8B5y82aP/OAOpznoHhI
- g0TGLbLu5Q277DcruSwYWBW5WePZKnX5p1zwSlsri74KQvfePq2BFNnuHSiCur9K14wu
- /U18SULRbGsx9QqNE6lDn7DG56mheJJ+SUyhOnEJbmFIaTOGJ24Nv4LhIpVYc68lgjJG
- fuaMi/C8QM8wZql/R/28iX6DDweaoGJyZtU6G1xD70esH90RzFv1us20mHs9tG5UO1Uw
- vFq6qNabhjIPV1ryioqsO2G+ocAotatofCEZZLACPU9cc6opK7tTqqD4p28dkZW3EiRS
- fx5g==
-X-Gm-Message-State: AB4q+uHcL3MpCGUhBeohd5P/t5Dj5L0D5Xakezd7UCcVpVFcnKlkMK5o
- GZeuVLjo+OGFJJwKj6T/SAKBKa8NAlUFZFZNizRLY3965fFvy6y6kJP3mGfqiK5vssq7eUbV6BR
- HfnkDQZplnUe2JUASfMriwMFoiWpirS4pSBul0ssTyg==
-X-Gm-Gg: AZFdTZdIv9LBXGVG9+m3m7gtzU/XnC0H5F63LuHap0YPJbPB6QupooNRf3xISrb6wAr
- 2CHc9fw19cgcEdOdz2JK30HtbccRM1VmiZwJljcqltJFloTUVF/lQQACnMSeIX2rahN98jNqtmx
- lAOb1qYnZVwAIA4qHwP8P7hGAQnQpgtgs8LP5BU+gn+erXGp3vin/lbv8myT1OGJmiXrPKz5eo9
- n+Sdr+LEvDvOEOR5jABbpNUVgFLd4Qn/IiwoibfCD1ssNk27Z+aGZsON14GuJ+lsU27QK/bKtI/
- AcQ3rhCILeBpc7+fAR5rjujcFT2/At0SgYkan/KKb9bNU/p2k26dzc+5/aqgGYmZ0LZqiTC3oww
- pd+V/1V2USjhZIAq68FVao23XgeK1iP4c8VXaooSbGG/5gLbC7BMPM2Ht+PBl+lcEqs4S4zmd2D
- VXHNg1stjaoOn+nzKJNh2wQIE+yBiwbbnrHitfYF4HaA==
-X-Received: by 2002:a05:690c:78c:b0:8b4:dc54:1d1a with SMTP id
- 00721157ae682-8b660d63f01mr65956207b3.31.1796741719050; Tue, 08 Dec 2026
- 06:55:19 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <francesco@valla.it>)
+ id 1xawfI-00032o-7I
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 09:59:36 -0500
+Received: from delivery.antispam.mailspamprotection.com ([185.56.87.4])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <francesco@valla.it>)
+ id 1xawfF-0006yx-EC
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 09:59:35 -0500
+ARC-Seal: i=1; cv=none; a=rsa-sha256;
+ d=outgoing.instance-europe-west4-h034.prod.antispam.mailspamprotection.com;
+ s=arckey; t=1796741972; 
+ b=EngvqRTrjYIQa/8qH5UrpX8efVrsSYzebd4rHemRUUTxmXtewDjWXOhnLvCnqmZ48pAp6RJpxi
+ 7XjDAMU2ZfM2xMMhC65sFM0tC3hBom01msGnsOGThnKAob4VUtTsMzEcgp9Hu/v13ZvnbG9yky
+ BRIoSeW9NFIiv0IMnWsW45NRdPJkWnRpYCfLgxQVITl6LlW9AJxcOLQd+y16PZXc1EZ47tXylq
+ 6IV2m4P7352DFag8mZvw6Fyo9/i7Rpi37PzAvtkgk9SWl7Q7+T8LfAy8C/D1Bti3V72afYfk1D
+ 6Fepn5R9uWFN6Menpg/cSljr4Jb3e6dAcYvrBqZpOXrnOg==;
+ARC-Authentication-Results: i=1;
+ outgoing.instance-europe-west4-h034.prod.antispam.mailspamprotection.com;
+ smtp.remote-ip=35.214.173.214; 
+ iprev=pass (214.173.214.35.bc.googleusercontent.com)
+ smtp.remote-ip=35.214.173.214; 
+ auth=pass (LOGIN) smtp.auth=esm19.siteground.biz;
+ dkim=pass header.d=valla.it header.s=default header.a=rsa-sha256;
+ arc=none
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed;
+ d=outgoing.instance-europe-west4-h034.prod.antispam.mailspamprotection.com;
+ s=arckey; t=1796741972; 
+ bh=hIhX0BlCkNQ6lWl7P8WTVGppHfxDY8/ggcTWb6RFRS4=;
+ h=Cc:To:In-Reply-To:References:Message-ID:Content-Transfer-Encoding:
+ Content-Type:MIME-Version:Subject:Date:From:DKIM-Signature:DKIM-Signature;
+ b=ePn40kLlJZfv+zSCkmgPbsHHziqWNDiUy/JIUSKVpg23zsCUFO+XFUf6Wxiav5bxHSSrhBSM2T
+ A0QEZA9LSb+PK7cz5kZ4P04VKNGmzuc+RsFGSp6S67uqS0C4he4oWaDKrelQlof6aQHavMt6+X
+ sEkc61xPXsfXD4EQ9ygZWIicKpBZLes0XaE92Aa4BcpIc36d+lTAVlTEbuc1xxdI2Dn8R2xB78
+ fQmEJA5A1XmiIU6kDlnRwC30P/+DS6picLjP53sQSoX9H9jrNNtvO+zVg63dMHe0PBK8rWWglr
+ m3fWAq08Nux9kHbN4E6J4ge1clnLZkfJg+HzrbGQMUZhCw==;
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ d=antispam.mailspamprotection.com; s=default; h=CFBL-Feedback-ID:CFBL-Address
+ :Cc:To:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject
+ :Date:From:Reply-To:List-Unsubscribe;
+ bh=nvtuYStYzNkqgEmS5WlPytOb5wh9u+HBAl9NoRRnNnU=; b=UTd1deCkST7J3fNTMlO9kx+XpO
+ SSuhkZpfBpRTziX9axSn8kIl6U6MQ5WjwOS9B2Ml79QLp108cDwE7eYifDvf5ZqA3UWpu3gIdAeZO
+ VC8jegQIlWL0j9tGW37lmaMr2wjc8oyTdDw7yJDEU6OXXH1qkmmdyfxyU46TZjHteEeE=;
+Received: from 214.173.214.35.bc.googleusercontent.com ([35.214.173.214]
+ helo=esm19.siteground.biz)
+ by instance-europe-west4-h034.prod.antispam.mailspamprotection.com with
+ esmtpsa (TLS1.3) tls TLS_AES_256_GCM_SHA384 (Exim 4.100.3)
+ (envelope-from <francesco@valla.it>) id 1xawfC-00000000vlo-1JrH
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 14:59:30 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=valla.it;
+ s=default; h=Cc:To:Subject:Date:From:list-help:list-unsubscribe:
+ list-subscribe:list-post:list-owner:list-archive;
+ bh=nvtuYStYzNkqgEmS5WlPytOb5wh9u+HBAl9NoRRnNnU=; b=gNx3pQGDLVs5u6z0BIM/uTVujO
+ LZc3IDPx/iREejfZXMHK0isS/lCX+3cFf0g65VKuuZGcz8B7PnnVKlke+ENb3jL57Tf+ImnPR4gNh
+ sWwLo7eFrsNodbCfykO1BeXrRoEVZ4nrskBI3zWFNJca+O9xiq2Qx+kv1gGndSyvAUqQ=;
+Received: from [79.28.115.6] (port=61843 helo=[192.168.178.175])
+ by esm19.siteground.biz with essmtpa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+ (Exim 4.100.3) (envelope-from <francesco@valla.it>)
+ id 1xawf3-000000001sy-2hjp; Tue, 08 Dec 2026 14:59:21 +0000
+From: Francesco Valla <francesco@valla.it>
+Date: Tue, 08 Dec 2026 15:58:58 +0100
+Subject: [PATCH 2/4] virtio-qmp: add virtio-can features mapping
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261204131946.2175006-1-peter.maydell@linaro.org>
- <20261204131946.2175006-5-peter.maydell@linaro.org>
- <caf4505f-e9fd-426e-bc2d-112b0bc4807b@redhat.com>
-In-Reply-To: <caf4505f-e9fd-426e-bc2d-112b0bc4807b@redhat.com>
-From: Peter Maydell <peter.maydell@linaro.org>
-Date: Tue, 8 Dec 2026 14:55:07 +0000
-X-Gm-Features: Aa3M54pzA7CgfJhLiF5OsBPjVTJ4qQQjriz11agywPHs14Wt4zPqmCx6uTklHjA
-Message-ID: <CAFEAcA-ZX1h9VaqwLhnDcp=Cozu9CM4YBetLayQ8kzEo4OfGmA@mail.gmail.com>
-Subject: Re: [PATCH 4/6] util/qemu_timer: Add timer_new_ns_guarded()
-To: Thomas Huth <thuth@redhat.com>
-Cc: qemu-devel@nongnu.org, Jason Wang <jasowangio@gmail.com>, 
- Stefan Hajnoczi <stefanha@redhat.com>, Fam Zheng <fam@euphon.net>, 
- Manos Pitsidianakis <manos.pitsidianakis@linaro.org>, 
- =?UTF-8?B?TWFyYy1BbmRyw6kgTHVyZWF1?= <marcandre.lureau@redhat.com>, 
- Samuel Thibault <samuel.thibault@ens-lyon.org>,
- Paolo Bonzini <pbonzini@redhat.com>, qemu-rust@nongnu.org
-Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::112f;
- envelope-from=peter.maydell@linaro.org; helo=mail-yw1-x112f.google.com
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261208-vhost-user-can-v1-2-d9c0399c4cd4@valla.it>
+References: <20261208-vhost-user-can-v1-0-d9c0399c4cd4@valla.it>
+In-Reply-To: <20261208-vhost-user-can-v1-0-d9c0399c4cd4@valla.it>
+To: qemu-devel@nongnu.org
+Cc: Fabiano Rosas <farosas@suse.de>, Laurent Vivier <lvivier@redhat.com>, 
+ Paolo Bonzini <pbonzini@redhat.com>, "Michael S. Tsirkin" <mst@redhat.com>, 
+ Stefano Garzarella <sgarzare@redhat.com>, 
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, 
+ Timos Ampelikiotis <t.ampelikiotis@virtualopensystems.com>, 
+ Matias Ezequiel Vara Larsen <mvaralar@redhat.com>, 
+ Cornelia Huck <cohuck@redhat.com>, Pavel Pisa <pisa@cmp.felk.cvut.cz>, 
+ Francisco Iglesias <francisco.iglesias@amd.com>, 
+ Vikram Garhwal <vgarhw@gmail.com>, Francesco Valla <francesco@valla.it>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2660; i=francesco@valla.it;
+ h=from:subject:message-id; bh=hIhX0BlCkNQ6lWl7P8WTVGppHfxDY8/ggcTWb6RFRS4=;
+ b=owGbwMvMwCX2aH1OUIzHTgbG02pJDNkS0q6uYowXW12tGKQqVq6qzovyqqzb2na4qizu6XGZv
+ rTmjuUdpSwMYlwMsmKKLCHrbtzbM9f8W9oGxkcwc1iZQIYwcHEKwESePGZkuLy3R/H1P+VrF4J+
+ dXDzNYa+yg980Hel90jkTa2jgm+E3Bn+6YQuOBb8/dHMw7wXZQN/icR1zkm/rLzlfna3WtLJNQd
+ z+AE=
+X-Developer-Key: i=francesco@valla.it; a=openpgp;
+ fpr=CC70CBC9AA13257C6CCED8669601767CA07CA0EA
+X-AntiAbuse: This header was added to track abuse,
+ please include it with any abuse report
+X-AntiAbuse: Primary Hostname - esm19.siteground.biz
+X-AntiAbuse: Original Domain - nongnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - valla.it
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-SGantispam-id: c2da0ce030567daf86420ce435e99aca
+X-AntiAbuse: ID - c2da0ce030567daf86420ce435e99aca
+AntiSpam-DLS: false
+AntiSpam-DLSP: 
+AntiSpam-DLSRS: 
+AntiSpam-TS: 1.0
+CFBL-Address: feedback@antispam.mailspamprotection.com; report=arf
+CFBL-Feedback-ID: 1xawfC-00000000vlo-1JrH-feedback@antispam.mailspamprotection.com
+Authentication-Results: outgoing.instance-europe-west4-h034.prod.antispam.mailspamprotection.com; 
+ iprev=pass (214.173.214.35.bc.googleusercontent.com)
+ smtp.remote-ip=35.214.173.214; 
+ auth=pass (LOGIN) smtp.auth=esm19.siteground.biz;
+ dkim=pass header.d=valla.it header.s=default header.a=rsa-sha256;
+ arc=none
+Received-SPF: pass client-ip=185.56.87.4; envelope-from=francesco@valla.it;
+ helo=delivery.antispam.mailspamprotection.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -118,34 +141,78 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 4 Dec 2026 at 15:26, Thomas Huth <thuth@redhat.com> wrote:
->
-> Am 04.12.26 um 14:19 schrieb Peter Maydell:
-> > Add a timer_new_ns_guarded() function which is the same as
-> > timer_new_ns() but takes a MemReentrancyGuard.
+Add virtio-can features mapping using definitions from Virtio
+specification 1.4.
 
-> > +/**
-> > + * timer_new_ns_guarded:
-> > + * @type: the clock type to associate with the timer
-> > + * @cb: the callback to call when the timer expires
-> > + * @opaque: the opaque pointer to pass to the callback
-> > + * @reentrancy_guard: A guard set when entering @cb to prevent
->
-> Should be only "guard" instead of "reentrancy_guard" to match the parameter
-> list below.
+Signed-off-by: Francesco Valla <francesco@valla.it>
+---
+ hw/virtio/virtio-qmp.c | 23 ++++++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
 
-I opted to change the prototype to reentrancy_guard; this
-makes it match the other timer APIs that take a guard.
-(It does make the prototype have one slightly overlong line,
-but that's better than making this one function use an
-inconsistent argument name, I think.)
+diff --git a/hw/virtio/virtio-qmp.c b/hw/virtio/virtio-qmp.c
+index af2f4b73dcec..2283bd405b2c 100644
+--- a/hw/virtio/virtio-qmp.c
++++ b/hw/virtio/virtio-qmp.c
+@@ -32,6 +32,7 @@
+ #include "standard-headers/linux/virtio_mem.h"
+ #include "standard-headers/linux/virtio_vsock.h"
+ #include "standard-headers/linux/virtio_gpio.h"
++#include "standard-headers/linux/virtio_can.h"
+ 
+ /* TODO Remove once the Linux headers have caught up */
+ #ifndef VIRTIO_BLK_F_REQ_FLAGS_OUT_FUA
+@@ -474,6 +475,23 @@ static const qmp_virtio_feature_map_t virtio_gpio_feature_map[] = {
+     { -1, "" }
+ };
+ 
++/* virtio/vhost-can features mapping */
++static const qmp_virtio_feature_map_t virtio_can_feature_map[] = {
++    FEATURE_ENTRY(VIRTIO_CAN_F_CAN_CLASSIC, \
++            "VIRTIO_CAN_F_CAN_CLASSIC: Device supports CAN classic frames"),
++    FEATURE_ENTRY(VIRTIO_CAN_F_CAN_FD, \
++            "VIRTIO_CAN_F_CAN_FD: Device supports CAN FD frames"),
++    FEATURE_ENTRY(VIRTIO_CAN_F_RTR_FRAMES, \
++            "VIRTIO_CAN_F_RTR_FRAMES: Device supports RTR frames"),
++    FEATURE_ENTRY(VIRTIO_CAN_F_LATE_TX_ACK, \
++            "VIRTIO_CAN_F_LATE_TX_ACK: Device marks transmission requests "
++            "as used after the CAN frame has been transmitted on the CAN bus"),
++    FEATURE_ENTRY(VHOST_USER_F_PROTOCOL_FEATURES, \
++            "VHOST_USER_F_PROTOCOL_FEATURES: Vhost-user protocol features "
++            "negotiation supported"),
++    { -1, "" }
++};
++
+ #define CONVERT_FEATURES(type, map, is_status, bitmap)   \
+     ({                                                   \
+         type *list = NULL;                               \
+@@ -628,6 +646,10 @@ VirtioDeviceFeatures *qmp_decode_features(uint16_t device_id,
+         features->dev_features =
+             CONVERT_FEATURES_EX(strList, virtio_gpio_feature_map, bitmap);
+         break;
++    case VIRTIO_ID_CAN:
++        features->dev_features =
++            CONVERT_FEATURES_EX(strList, virtio_can_feature_map, bitmap);
++        break;
+     /* No features */
+     case VIRTIO_ID_9P:
+     case VIRTIO_ID_PMEM:
+@@ -649,7 +671,6 @@ VirtioDeviceFeatures *qmp_decode_features(uint16_t device_id,
+     case VIRTIO_ID_SCMI:
+     case VIRTIO_ID_NITRO_SEC_MOD:
+     case VIRTIO_ID_WATCHDOG:
+-    case VIRTIO_ID_CAN:
+     case VIRTIO_ID_DMABUF:
+     case VIRTIO_ID_PARAM_SERV:
+     case VIRTIO_ID_AUDIO_POLICY:
 
--- PMM
+-- 
+2.56.1
+
 
