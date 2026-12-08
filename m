@@ -1,79 +1,83 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC7D8606A334
-	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 20:09:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB7BF606A32D
+	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 20:11:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=urUzIYa4
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WuNTsJcI
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xb1Ug-0005Bj-Ne; Tue, 08 Dec 2026 15:08:58 -0500
+	id 1xb1XD-0005qK-4s; Tue, 08 Dec 2026 15:11:36 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <lanbinfeng2026@qq.com>)
- id 1xaypO-0004Vp-K9
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 12:18:17 -0500
-Received: from xmbghk7.mail.qq.com ([43.163.128.44])
+ (Exim 4.90_1) (envelope-from <stefanha@redhat.com>)
+ id 1xb1XA-0005q0-5J
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 15:11:33 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <lanbinfeng2026@qq.com>)
- id 1xaypK-00068P-HE
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 12:18:10 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
- t=1796750279; bh=7igHXw5aBlBjRqEvccy0TsnJfx0j6nHn7W0mt7/mqwo=;
- h=From:To:Subject:Date;
- b=urUzIYa4N6HVv/7XQvawlJNUGTmcT/fqsPNipA9lvcdKp0Far+vguqLpqWq1kqzvO
- WQ4g3AhINnDJU8ZoBihbcFIWQlyQroaBYNlQ1SAZIi2qPxjU7W220BFIVtBFOVRcxu
- YoNro3bwuVrX8RXo7FlvUEitEAhndx/BCJVm3aCQ=
-X-QQ-FEAT: 3C1WcPM5lQ6h+LnY7hJWb5Md+mCyKR+P
-X-QQ-SSF: 0000000000000010000000000000
-X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
-X-QQ-XMAILINFO: McF9JvsryK5JEt8BZFKqC1y8YFKB64cArr96//PVqSC+jDarbnKiOZI0DtU6S2
- L/r12/N2A0RUOD0Qu/dOKQ8M3ZqKU/liyQJ6mHqjHZ7CexbkvQTBaUvJZtDMyYfa53k5UvPkc4sQy
- cjwY7+uBxN44rsnd1/AdyFfxDWLXoKFcEip6+UHdFHpHtfmk627NnzKJqAorejT0kRtFGbWLi1gkQ
- 8ucLSWndER7kYoOqmhu8uxzVKJTZ4GwkMLTwfxNSprQ/FZliTt5AxEqs7hEphCLnXawIXezMhQsga
- xDxKgyc5VnUJG25MLN47SZgOVcSv0AZ09KOP4DbCfJLQm0+rA8T0RMxKeKxp83yDhOK413OUe7Pj1
- iUFfLn8h0CYUAURnd7r2eUR3T/cnFOW9CTK5m+eETD2pKmqDWwRgOR95hG583nVS9JmUE5xTo6EaK
- sHv9Il4hxMcZeVxAOuf/e2reN7/FyU6xB9mFLc96JkqOceERG5JlCftrCrFA/gRGDyQQ6UKh0sV0W
- 41zFEyaZhe31d8BWdQuJ53x3G75zxvhUH9zYSSpOmVgxd1pIR89F5ryD9v7+nKpIZu46ciYQ7hr/V
- KgJyMTt1GDNPueHusASUcFif7uMkL6OnAiPqFQR93B/aTgmZ6CAXtklyQP1kbBdShmkeSxcj8MDQk
- SAAZtLMsYh2PxfpF0fyZfLp33vnPIn8rPR+ZzULvK3bmzwjBOar5KqcyBUKwdb7hHrNUDfKJLhzmC
- 2gwgXj8rjeus4fkAKwHcg8/ExZ6NXvY4DUfofDUB2mHzXiKtbcoCMDEhweOSWTKBd/kG9cl2c3OZc
- JqLIe48EEr/ggiGKtlZrgtLzmIeM81P0plHDMT2sQ/7HIrWaBzVOXtpqFa5R0cpkogIFceIeoJD5p
- dmcxXXP2U79TW/bFqLkVELaQphIwpp2CcI8erbmg5ZiXP2Vt06iBPI5Ez49VqrszrZHilLGNrNUxg
- 5h9eSvHaevt8XhVc+hAxFwGYUY8+wJQ11mDHg9Y0i7eXhgayqdeAo3nKOmlYm4Z1FLLlzvr1BQmxw
- 9XAGFBluM025V+8NXxDYx0YVaerel/4KAV+YouiybvB2S6Ht/8Y/JWrTqVA==
-X-HAS-ATTACH: no
-X-QQ-BUSINESS-ORIGIN: 2
-X-QQ-STYLE: 
-X-QQ-mid: webmail648t1796750211t1637278
-From: "=?ISO-8859-1?B?bGFuYmluZmVuZzIwMjY=?=" <lanbinfeng2026@qq.com>
-To: "=?ISO-8859-1?B?cWVtdS1kZXZlbA==?=" <qemu-devel@nongnu.org>
-Subject: Question About Kernel Configuration Requirements for libvirt/virsh
- Networking
+ (Exim 4.90_1) (envelope-from <stefanha@redhat.com>)
+ id 1xb1X8-0003x9-JV
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 15:11:31 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1796760689;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=uJItNEoA4QX+UHMkrQniTDzyD15fE8VIGUyXy+ihzAc=;
+ b=WuNTsJcICDeknASxfAv/wOlcBes6N1ubyKOJFZGWnevn3KS2NQo5gRnqsLVXqBFCgdrnBC
+ BR+/OOJ1+IjW4ErnN35Fw+4jcFQ4U7WrcqLTcOlyQYAnz+7Mi7MZQQkWluIVweQucnLNUA
+ 75o3Hj47GDQIMLFFJP/gz81ad9UtVgU=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-408-2L4a-8YEPdmtzIfMtLWdwA-1; Tue,
+ 8 Dec 2026 20:11:23 +0000
+X-MC-Unique: 2L4a-8YEPdmtzIfMtLWdwA-1
+X-Mimecast-MFC-AGG-ID: 2L4a-8YEPdmtzIfMtLWdwA_1796760682
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 6FE1F1936057; Tue,  8 Dec 2026 20:11:21 +0000 (UTC)
+Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com
+ [10.4.224.30])
+ by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
+ id 5A3E367A; Tue,  8 Dec 2026 20:11:20 +0000 (UTC)
+Date: Tue, 8 Dec 2026 15:11:19 -0500
+From: Stefan Hajnoczi <stefanha@redhat.com>
+To: Niklas Cassel <cassel@kernel.org>
+Cc: qemu-devel@nongnu.org, Damien Le Moal <dlemoal@kernel.org>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ "Michael S. Tsirkin" <mst@redhat.com>, Hanna Reitz <hreitz@redhat.com>,
+ Markus Armbruster <armbru@redhat.com>,
+ Kevin Wolf <kwolf@redhat.com>, Eric Blake <eblake@redhat.com>,
+ qemu-block@nongnu.org, Sam Li <faithilikerun@gmail.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Fam Zheng <fam@euphon.net>,
+ Jeuk Kim <jeuk20.kim@samsung.com>, Daejun Park <daejun7.park@samsung.com>
+Subject: Re: [PATCH v19 06/11] qcow2: add zoned emulation capability
+Message-ID: <20261208201119.GC302895@shajnocz.csb>
+References: <20261127171108.3256778-1-cassel@kernel.org>
+ <20261127171108.3256778-7-cassel@kernel.org>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: multipart/alternative;
- boundary="----=_NextPart_6B183B82_114D4EB8_21F14D1E"
-Content-Transfer-Encoding: 8Bit
-Date: Wed, 9 Dec 2026 01:16:50 +0800
-X-Priority: 3
-Message-ID: <tencent_91D48C836361FD73052B2073035804359309@qq.com>
-X-QQ-MIME: TCMime 1.0 by Tencent
-X-Mailer: QQMail 2.x
-X-QQ-Mailer: QQMail 2.x
-Received-SPF: pass client-ip=43.163.128.44; envelope-from=lanbinfeng2026@qq.com;
- helo=xmbghk7.mail.qq.com
-X-Spam_score_int: -17
-X-Spam_score: -1.8
-X-Spam_bar: -
-X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001, FROM_EXCESS_BASE64=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127171108.3256778-7-cassel@kernel.org>
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=stefanha@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -2
+X-Spam_score: -0.3
+X-Spam_bar: /
+X-Spam_report: (-0.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.838,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Tue, 08 Dec 2026 15:08:56 -0500
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -84,58 +88,101 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=0.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	FROM_EXCESS_BASE64,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This is a multi-part message in MIME format.
+On Fri, Nov 27, 2026 at 06:11:03PM +0100, Niklas Cassel wrote:
+> diff --git a/block/qcow2-refcount.c b/block/qcow2-refcount.c
+> index df7f6d2f23..0f20fa353e 100644
+> --- a/block/qcow2-refcount.c
+> +++ b/block/qcow2-refcount.c
+> @@ -1239,6 +1239,13 @@ int qcow2_write_caches(BlockDriverState *bs)
+>          }
+>      }
+>  
+> +    if (s->wp_cache) {
+> +        ret = qcow2_cache_write(bs, s->wp_cache);
 
-------=_NextPart_6B183B82_114D4EB8_21F14D1E
-Content-Type: text/plain;
-	charset="ISO-8859-1"
-Content-Transfer-Encoding: base64
+qcow2_cache_entry_flush() has special cases for the block and l2_table
+caches. It probably also needs special cases for the wp_cache.
 
-SGksDQoNCg0KSSdtIHJ1bm5pbmcgTGludXggb24gYSBrZXJuZWwgdGhhdCBJIGNvbmZpZ3Vy
-ZWQgbXlzZWxmIHdpdGggYSBmYWlybHkgbWluaW1hbCBzZXR1cC4gV2hlbiBJIHJ1biB2aXJz
-aCBuZXQtc3RhcnQgZGVmYXVsdCBvbiB0aGlzIGtlcm5lbCwgSSBnZXQgdGhlIGZvbGxvd2lu
-ZyBlcnJvcjoNCg0KDQplcnJvcjogRmFpbGVkIHRvIHN0YXJ0IG5ldHdvcmsgZGVmYXVsdA0K
-ZXJyb3I6IGludGVybmFsIGVycm9yOiBDaGlsZCBwcm9jZXNzICh0YyBxZGlzYyBhZGQgZGV2
-IHZpcmJyMCByb290IGhhbmRsZSAxOiBodGIgZGVmYXVsdCAyKSB1bmV4cGVjdGVkIGV4aXQg
-c3RhdHVzIDI6IEVycm9yOiBTcGVjaWZpZWQgcWRpc2Mga2luZCBpcyB1bmtub3duLg0KDQoN
-ClRoaXMgbG9va3MgbGlrZSBhIGtlcm5lbCBjb25maWd1cmF0aW9uIGlzc3VlIHRvIG1lLiBI
-b3dldmVyLCB3aGVuIEkgdHJpZWQgdG8gbG9vayB0aHJvdWdoIHRoZSBRRU1VIG9yIGxpYnZp
-cnQgZG9jdW1lbnRhdGlvbiwgSSBjb3VsZG4ndCBmaW5kIGFueSBkZXRhaWxlZCBkZXNjcmlw
-dGlvbiBvZiB0aGUgcmVxdWlyZWQga2VybmVsIGNvbmZpZ3VyYXRpb24gb3B0aW9ucy4gQ291
-bGQgeW91IHRlbGwgbWUgd2hlcmUgSSBjYW4gZmluZCB0aGlzIGluZm9ybWF0aW9uPw0KDQoN
-ClRoYW5rcyBpbiBhZHZhbmNlIGZvciB5b3VyIGhlbHAuDQoNCg0KQmVzdCByZWdhcmRz
+The special cases over qcow2's overlap check mechanism and blkdebug
+support. Both probably need to be extended to handle wp metadata.
 
-------=_NextPart_6B183B82_114D4EB8_21F14D1E
-Content-Type: text/html;
-	charset="ISO-8859-1"
-Content-Transfer-Encoding: base64
+> +/*
+> + * Read/Write the new wp value for zone `index` through write pointer
+> + * cache. Reads return the value currently held in the cache, which may
+> + * be ahead of the on-disk value if the cache hasn't been flushed yet.
+> + * Writes update the cache and mark the entry dirty.
+> + */
+> +static int coroutine_fn GRAPH_RDLOCK
+> +qcow2_rw_wp_at(BlockDriverState *bs, uint64_t *wp,
+> +                  int32_t index, bool is_write)
 
-PG1ldGEgaHR0cC1lcXVpdj0iQ29udGVudC1UeXBlIiBjb250ZW50PSJ0ZXh0L2h0bWw7IGNo
-YXJzZXQ9R0IxODAzMCI+PGRpdj48ZGl2PkhpLDwvZGl2PjxkaXY+PGJyPjwvZGl2PjxkaXY+
-SSdtIHJ1bm5pbmcgTGludXggb24gYSBrZXJuZWwgdGhhdCBJIGNvbmZpZ3VyZWQgbXlzZWxm
-IHdpdGggYSBmYWlybHkgbWluaW1hbCBzZXR1cC4gV2hlbiBJIHJ1biB2aXJzaCBuZXQtc3Rh
-cnQgZGVmYXVsdCBvbiB0aGlzIGtlcm5lbCwgSSBnZXQgdGhlIGZvbGxvd2luZyBlcnJvcjo8
-L2Rpdj48ZGl2Pjxicj48L2Rpdj48ZGl2PmVycm9yOiBGYWlsZWQgdG8gc3RhcnQgbmV0d29y
-ayBkZWZhdWx0PC9kaXY+PGRpdj5lcnJvcjogaW50ZXJuYWwgZXJyb3I6IENoaWxkIHByb2Nl
-c3MgKHRjIHFkaXNjIGFkZCBkZXYgdmlyYnIwIHJvb3QgaGFuZGxlIDE6IGh0YiBkZWZhdWx0
-IDIpIHVuZXhwZWN0ZWQgZXhpdCBzdGF0dXMgMjogRXJyb3I6IFNwZWNpZmllZCBxZGlzYyBr
-aW5kIGlzIHVua25vd24uPC9kaXY+PGRpdj48YnI+PC9kaXY+PGRpdj5UaGlzIGxvb2tzIGxp
-a2UgYSBrZXJuZWwgY29uZmlndXJhdGlvbiBpc3N1ZSB0byBtZS4gSG93ZXZlciwgd2hlbiBJ
-IHRyaWVkIHRvIGxvb2sgdGhyb3VnaCB0aGUgUUVNVSBvciBsaWJ2aXJ0IGRvY3VtZW50YXRp
-b24sIEkgY291bGRuJ3QgZmluZCBhbnkgZGV0YWlsZWQgZGVzY3JpcHRpb24gb2YgdGhlIHJl
-cXVpcmVkIGtlcm5lbCBjb25maWd1cmF0aW9uIG9wdGlvbnMuIENvdWxkIHlvdSB0ZWxsIG1l
-IHdoZXJlIEkgY2FuIGZpbmQgdGhpcyBpbmZvcm1hdGlvbj88L2Rpdj48ZGl2Pjxicj48L2Rp
-dj48ZGl2PlRoYW5rcyBpbiBhZHZhbmNlIGZvciB5b3VyIGhlbHAuPC9kaXY+PGRpdj48YnI+
-PC9kaXY+PGRpdj5CZXN0IHJlZ2FyZHM8L2Rpdj48L2Rpdj4=
+Why is index int32_t? Existing zoned storage code uses unsigned int or
+uint32_t for write pointer indices and nr_zones. The callers in this
+patch are also unsigned.
 
-------=_NextPart_6B183B82_114D4EB8_21F14D1E--
+I would prefer an unsigned type so we don't have to worry about negative
+values.
+
+> +{
+> +    BDRVQcow2State *s = bs->opaque;
+> +    uint64_t wp_byte_off = sizeof(uint64_t) * index;
+> +    uint64_t cluster_file_off =
+> +        s->zoned_header.zonedmeta_offset +
+> +        (wp_byte_off & ~((uint64_t)s->cluster_size - 1));
+> +    size_t off_in_cluster = wp_byte_off & (s->cluster_size - 1);
+> +    void *cluster_buf;
+> +    uint64_t *slot;
+> +    int ret;
+> +
+> +    assert(s->wp_cache != NULL);
+> +
+> +    qemu_co_mutex_lock(&s->lock);
+> +    ret = qcow2_cache_get(bs, s->wp_cache, cluster_file_off, &cluster_buf);
+> +    if (ret < 0) {
+> +        qemu_co_mutex_unlock(&s->lock);
+> +        error_report("Failed to %s WP slot (zone %d): %s",
+> +                     is_write ? "write" : "read", index, strerror(-ret));
+> +        return ret;
+> +    }
+> +
+> +    slot = (uint64_t *)((char *)cluster_buf + off_in_cluster);
+> +    if (is_write) {
+> +        *slot = cpu_to_be64(*wp);
+> +        qcow2_cache_entry_mark_dirty(s->wp_cache, cluster_buf);
+> +    } else {
+> +        *wp = be64_to_cpu(*slot);
+> +    }
+> +    qcow2_cache_put(s->wp_cache, &cluster_buf);
+> +    qemu_co_mutex_unlock(&s->lock);
+
+Other parts of this patch call
+qcow2_cache_set_dependency(bs, s->wp_cache, s->l2_table_cache) or
+qcow2_cache_depends_on_flush(s->wp_cache).
+
+If I understand correctly, the caller is responsible for setting the
+cache dependency correctly (this should be covered by the doc comments).
+
+The options are:
+
+1. The caller forgets to set a cache dependency. This is unsafe and can
+result in write pointers exposing blocks that have not been persisted to
+disk yet (bad in the event of power failure).
+
+2. l2_table_cache ensures that L2 table metadata is written to disk
+before the write pointers that would expose that data.
+
+3. qcow2_cache_depends_on_flush() is an option if you are 100% sure that
+the written data was located in already allocated clusters.
+
+Maybe simplify this by always calling qcow2_cache_set_dependency(bs,
+s->wp_cache, s->l2_table_cache) inside qcow2_rw_wp_at() when is_write is
+true?
 
 
