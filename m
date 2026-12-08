@@ -1,103 +1,103 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B7F4606A33C
-	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:36:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C086C606A31D
+	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:37:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VXdk3lfK;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Am+XWfAg
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Thp6bDTs;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LLYSLIp7
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xaxFG-0000QK-Dg; Tue, 08 Dec 2026 10:36:46 -0500
+	id 1xaxFP-0000Uu-5s; Tue, 08 Dec 2026 10:36:55 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xaxFD-0000P9-7W
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 10:36:43 -0500
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+ id 1xaxFK-0000Ru-J1
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 10:36:52 -0500
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xaxFB-00058J-El
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 10:36:42 -0500
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+ id 1xaxFI-0005mr-J4
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 10:36:49 -0500
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B8Ek3WU1006030
- for <qemu-devel@nongnu.org>; Tue, 8 Dec 2026 15:36:40 GMT
+ 6B8EjudZ3386279
+ for <qemu-devel@nongnu.org>; Tue, 8 Dec 2026 15:36:47 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- 7357eTOvZxcPI5m2zCJPzWtlpQTcNe+7Q28CK+kGbyg=; b=VXdk3lfKadm8jM7a
- A8xuW7XJcVhwjNwi39UjO/d+LkQ+vYG3RdvbzRa6E41yPjqI2PyN7DMw3G1k9wOD
- YuE4F59cPrkLFic5G5GaZBoPubJwZoisW5vai1USfYak0pR4lDNTYi8zGMB6ScDx
- v85Yq+6xD0AKDMRvPaoUQ6MAZ2LD8ZGVAqp48WIaBJBHRPUXvHE+AEPQcRF0YYW4
- oQYLnxsuIZypdUI4ANM9sPkBSFIwfNcueVDfsSLbpTUQQL7Nj02irptVerg5iuga
- Y1ANWcKZ0+PE9pbMFdYVIdnBeZQ+AHAq+KH4/8nbOFsl6SeU1p4+pseAAKwuNV88
- 4M3GiQ==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com
- [209.85.222.197])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jee891hhm-1
+ nt2X7kWGPoMLQ7JYauZZ13FlmHkRhQNOdi1KQi0PoJg=; b=Thp6bDTswnn5rDtz
+ NSqweqFIQ6HeXG0zlSZbJ66pFTCKfFgr9p+f8HqsFWde4whsIbtAvIY7cpQOG8nR
+ BYoT2/QiTQdfiGnuPCFznThaNFleYmEbMcm284WKLKmoCUk7BGakLQE1d1fmx/2M
+ A9UKWl1r4WiRO1lc+yMCTt0T929mpiwadoKoUVEQVr1w0kQ+S+9ozRxJJHKrSDNW
+ 0WLJEXxIrwhNsmQX45ccroVwcx/lHOMvw1FE26UCW5nnCbGS6AYZGEzZWHhR4HcG
+ 1MjvHN0M4RZ0t+7/hTJtHEiyuDJmhViIfO8YVbopIEE30UxUa3Q+Q5B5mezrA0G8
+ eFIeAg==
+Received: from mail-vs1-f71.google.com (mail-vs1-f71.google.com
+ [209.85.217.71])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jedv69mk6-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Tue, 08 Dec 2026 15:36:40 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id
- af79cd13be357-94a759abf35so854441985a.0
- for <qemu-devel@nongnu.org>; Tue, 08 Dec 2026 07:36:39 -0800 (PST)
+ for <qemu-devel@nongnu.org>; Tue, 08 Dec 2026 15:36:47 +0000 (GMT)
+Received: by mail-vs1-f71.google.com with SMTP id
+ ada2fe7eead31-7db153cacb6so1181462137.0
+ for <qemu-devel@nongnu.org>; Tue, 08 Dec 2026 07:36:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796744199; x=1797348999; darn=nongnu.org;
+ d=oss.qualcomm.com; s=google; t=1796744206; x=1797349006; darn=nongnu.org;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=7357eTOvZxcPI5m2zCJPzWtlpQTcNe+7Q28CK+kGbyg=;
- b=Am+XWfAgA2DK6vidpDd9EuV839TWqkRpBDFXdXtlUMfU7U4qHt4CSZ7uT2B9EEEjE9
- BUxFwsV51M7zxZrvPMsxH9T4p4ISm8ag8C7MEIdykFsY9IR5zRX1b2EGSGgdHn29gKHK
- w/oGUhkwIsgbpqlCrMxQ5hb5goUzJX+UdDsUp1Vzusz8Cd9MDai8ZKrVPLTxwD6NUEFd
- 3km5chL2v6YmkTTi6ugaIGbXpQc67GT+4UM+V/m27LbYqFXJOQL3pFDkLywOHvnLyhKT
- N7DidlSM4cPVrzI/ZH5OA/ixbKbTrNflDKccgyPbZsxW57KiwsLaCyVH1/jL//bi5PmX
- n/hg==
+ bh=nt2X7kWGPoMLQ7JYauZZ13FlmHkRhQNOdi1KQi0PoJg=;
+ b=LLYSLIp76NkxKuwQRRXRYjLV1Rww0mQx0VMev+7n+J5WSlQuwQ7Md1js7QlAPr58A9
+ CwCEnrYh/gUbgFS0jD2suRboQehHMPqgz6CMzkUdBsx2HN5dBbkm66drRShgxP8DDBIZ
+ /4PFnc342t6GqCsEIjQiwfg0WRSa/lq9PtOMDIW92l5yiuBhQ0cLYFpUq0Wa1yniDqNv
+ NImjRmcJVjE1rMBRQGmJAQDeqIPOAm+MtrgrO1sMyAfxiRXGhrw80aKN9QkUrXK8fTLp
+ mC628fRMmNCKYEKyemcOWGVi0vRAxdUAdzCJ9UG7SDASH4TZs/Y/v6mUnCNRXgN7O/L3
+ /2cQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796744199; x=1797348999;
+ d=1e100.net; s=20260707; t=1796744206; x=1797349006;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=7357eTOvZxcPI5m2zCJPzWtlpQTcNe+7Q28CK+kGbyg=;
- b=KRiFJZfzPR5EaNSWbcPG7wDDQIcLbUkjuEvD/PEip4AYQjlcdh6Hsapga19ymvU/Ci
- NXVwD97iUDJ/7JkhIGygJdd9YkopXjwsiDa0JbBl480oPzwCVLAtzFDC8ViKJJW8/SRD
- 7dRfgFRKxQ8TcFOpB63LyUrah7atMElKvfQqG6rZBDRiGSXfiHstSFkAJ0ECR+bLoXDf
- XQj6ngvrTvYp/UzBQsB8FCo+b9f1tUjpkfNaIBBLf/WJw5KWWHo4YraBmTs7M0f1IW+H
- WNmghHZ8MEAnP5yLkmJUJTi0leRv2eRf6AVoKjqaSvTIwRXGqQ7raZl3shcvj3ZHEYME
- pITg==
-X-Gm-Message-State: APuU4Z85Q8iwa435gD1FyHlTsiJTiJpf1jTVWUYTePdyq70Rv3fIPORE
- sX50QelKWmcYfR0EUm35opvcO3tDTs3yRiMOm60UskofNlshWl4HBrj7TiiJ2S69QyCLZ1revIY
- rezcqLkbQQu1hz8d9IH4iVn9VZKI05r4bfqCQ9+A1+/4xb6eAIWQs4PRQoENexc0UPouH
-X-Gm-Gg: AZFdTZcvoLMN/an2kNWelEP4u9o0E9u5TcwyFOu2vvE2VyHUB/sC82npRxf7bAwSien
- rRvZp3DN9arWbxMRuetqKYNuVxKnMK49suCj85ErR2SmjcG9grqaDiEVS7zd/w31SaEYRXmB3VU
- 7rVkvzNLnMV5qwtxh7EaAidOibCfm7jx+njR7sNxcljUPg9h69uec7gWHFOXHov3GWPd5ZUi/jD
- 5554Vvt+dmRuXMUn93RnLFKWEObEDBRGDV2+9VGnqMNdXsty6ggLq/6jQ9rEg15Wv08rYxL8AOj
- IljA/S2ujpUHhlAgTgmulutqX9az4NnPsrWdkWxkip53T+VSSi0Xgd0l9YdSYvCvHDo2IKzAF/O
- HhiISSmzGxRpXjmNysdPVKPFm1m+P0Vu1V0cK2eAsy7Tut1FWmbGj7BlOU9ekQo/c2ZL9siAA9m
- fR6wZ86UWbMiClJw==
-X-Received: by 2002:a05:620a:3190:b0:93c:2c15:e510 with SMTP id
- af79cd13be357-94a82dec593mr2129767985a.37.1796744199245; 
- Tue, 08 Dec 2026 07:36:39 -0800 (PST)
-X-Received: by 2002:a05:620a:3190:b0:93c:2c15:e510 with SMTP id
- af79cd13be357-94a82dec593mr2129763785a.37.1796744198736; 
- Tue, 08 Dec 2026 07:36:38 -0800 (PST)
+ bh=nt2X7kWGPoMLQ7JYauZZ13FlmHkRhQNOdi1KQi0PoJg=;
+ b=tmGgn1xr6LWMA1MFL+JjybjSuoCxa/qNFmTB17Yc15dktG+VHgxWpbcsgY22UQCFMe
+ OKHFtqWvFxYYIIPJcbeLWPUEU8C+vweUr96xEECPxvke61Hvpat0hVZtXNK1FfVt6gMp
+ Rzr/t6DF2QttRGSWtjMLrCgomVI6lG1bYjkuN0JXf3Tijbi9mOUGmD59uGEovYLhHI1v
+ ZM7utq96wVg54wUNkvWo3lKQ3+nh35L0V8hn+v9qy20NGybuSsMwyyWAWLTUr50AGl/c
+ me9dRtejjpiiNWWEqF/x5fco3Pw6UrLgU42Pphi/dvib/iQ18Jb8C5S1N8Ab3K9agwyo
+ jGGg==
+X-Gm-Message-State: AB4q+uHQbUGmxEJ79V/vb3/yFg7HhuXjvTTKGCmobwqhUqZW2uzdF9l1
+ QrPPi6sB8ae0in3lp7cmuR3XmaX4W2q0Mq06smQpFXIP6Rn24W4bNLfNI0kNKMIt1U57ZDmmpV5
+ BbUJfXL26FUiKg6x+7+rwY4rqqbf1qHsKJdxG2MmhFAuzz+7CarByo3XELufoYo7csx1w
+X-Gm-Gg: AZFdTZefRXgYSobP9qt7Mno8/8DJbngtxEbPkPPzdfKl+1ERJfMYWCyJwNs1oyJ3MoC
+ U4UxuWOfN/JlQ7UwFlkZeSNYNaRPBvcUcMF7lF7o/HhgBBQ5GetRFVEYTAyqSg1WShb1LdqcceK
+ ejPWN9SzinQBuL3Hs7h/jpbwm6yW4xx0ZnKQhTzCCvzY2PxxHmnIni+5EVNUgqxgLDnv950N64C
+ W/ChhWVqou2h7Xzq4uv9fDYpG9FAifjVpwTHs7WFWg9QIWh+8SrCN4FLBKEtFyDW0Oy247ys5hU
+ YjTXbUR22DNZ1XgUTcck0pzQDsnRDGNKsa+9y/eFg4x49Jj7RJBm8VUeFrRjsNIK70sE+CX2ggz
+ eI4eMbnVbqjM1boOFghTtIUBAJYd0ja4wjayXFGkvhE0jkA1JhvKYd1FMU1ciYam4Uwab8G1dmM
+ 2McNPqQ0j8kUksbw==
+X-Received: by 2002:a05:6102:510d:b0:7db:1584:498b with SMTP id
+ ada2fe7eead31-7db15844db4mr7166779137.34.1796744206220; 
+ Tue, 08 Dec 2026 07:36:46 -0800 (PST)
+X-Received: by 2002:a05:6102:510d:b0:7db:1584:498b with SMTP id
+ ada2fe7eead31-7db15844db4mr7166763137.34.1796744205779; 
+ Tue, 08 Dec 2026 07:36:45 -0800 (PST)
 Received: from localhost.localdomain (pmd666.hd.free.fr. [82.67.153.177])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc06bc9b05sm91786155e9.7.2026.12.08.07.36.37
+ ffacd0b85a97d-4d2e8886eb1sm25657285f8f.1.2026.12.08.07.36.44
  (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Tue, 08 Dec 2026 07:36:38 -0800 (PST)
+ Tue, 08 Dec 2026 07:36:45 -0800 (PST)
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
 To: qemu-devel@nongnu.org
 Cc: Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>,
  Jason Wang <jasowangio@gmail.com>,
- Peter Maydell <peter.maydell@linaro.org>, qemu-stable@nongnu.org,
+ Peter Maydell <peter.maydell@linaro.org>,
  =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-Subject: [PATCH for-11.2 v3 2/3] net: Don't assert when net_socket_send() hits
- EWOULDBLOCK
-Date: Tue,  8 Dec 2026 16:35:38 +0100
-Message-ID: <20261208153541.89661-3-philmd@oss.qualcomm.com>
+Subject: [PATCH v3 3/3] net: Check EAGAIN instead of EWOULDBLOCK in
+ net_socket_send()
+Date: Tue,  8 Dec 2026 16:35:39 +0100
+Message-ID: <20261208153541.89661-4-philmd@oss.qualcomm.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261208153541.89661-1-philmd@oss.qualcomm.com>
 References: <20261208153541.89661-1-philmd@oss.qualcomm.com>
@@ -105,37 +105,36 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: LzSN-mN-Xus201-yPKsHp3kWxhZIQife
-X-Proofpoint-ORIG-GUID: LzSN-mN-Xus201-yPKsHp3kWxhZIQife
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA1NSBTYWx0ZWRfXyGmTqjpgqvYc
- 0XwZyC+GDSDdSmiPPh3bZbpKX7hKrv4Ym7E4j4P5lGWvw2sQqCHHF0j7aCnBo1ozQoVwZYdbdsC
- 1KgiPDVmGSgWsDWba4epJUxIPHJaohIVa4pSASrJt//kP+Vw9PY94GizjpolueMdepqLV/06LNx
- FJqnDdcfwpeI4KY/tnllJkpvNRfuQsGtzbbhQHCHvcdwxyJaNLuOV0181SDKAZGEFR7RT5NPQ0e
- AVVSde6acJpHyeXmVSOaEkl1rRmWwXWy/H2eYUsOHRKEqX2twHa0C6c64iqDHWMPrCzr7CE3f+u
- 3RdurwEJ4xunSfvSzg6hfb4lhvILwtP/j1UFK2QAhT2xS2NtwipDbl+HUUk1+Exyz9INeLsOB/g
- OBtxcTWvBmrCbvPILE2YV9nwswVXFEHpl+UBrtEOc9MrlombCQyVPDekMhdJuNClV2UELnZaEIu
- swsaYzOjIREZJfLHTww==
-X-Authority-Analysis: v=2.4 cv=KIvPn1Fo c=1 sm=1 tr=0 ts=6b182408 cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
+X-Proofpoint-ORIG-GUID: P8w1fES0JI0kJcs6aP0A9dn9euVXFBxT
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA1NSBTYWx0ZWRfXxNKMfewdgtm9
+ fD8+tg6oMtBP64lL2nyIXncPe4BFHWGGOfQ6bHYLdqOfMyij7f/Ffkbu7UgW2CxM9I81VOA8AYF
+ R4fwDhMbYfzbkyCiJ5Jv5MqmXHrCGAU=
+X-Authority-Analysis: v=2.4 cv=afP0Dhot c=1 sm=1 tr=0 ts=6b18240f cx=c_pps
+ a=P2rfLEam3zuxRRdjJWA2cw==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=p0WdMEafAAAA:8 a=KKAkSRfTAAAA:8 a=69wJf7TsAAAA:8 a=EUspDBNiAAAA:8
- a=NDoJRqu3gjU1YLAsrAgA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=IoWCM6iH3mJn3m4BftBB:22 a=cvBusfyB2V15izCimMoJ:22 a=Fg1AiH1G6rFz08G2ETeA:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA1NSBTYWx0ZWRfXy0yH6i7lCE+X
- /vByC7eRfdhEriM3qzKSv1fO9zGKSgxnnz9C9JgUhWy1vfvmy9WiYI5jwlMDpI0COwwhTpUuD6r
- w6dehHE6uBukVzBWkfE0shrDen4IO0I=
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=EUspDBNiAAAA:8 a=2I2n0EpBhABFGTY0Fz8A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=ODZdjJIeia2B_SHc_B0f:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA1NSBTYWx0ZWRfXxi2naomcv/KY
+ ZcliHOECHzf3OMco6VeDuFB3XrEoOwqqGN/oXdi5J0dicX4cSmP3tPc1fTrg3Xni+etf6oKDgit
+ V1Og3yLHJEubsqWtWNSsG1BTh/OoXdPTUolw8pRbhyi0GFKboawPRCZKW/UEn0+2NpC0dXNMJKu
+ 5hBzCwAMwfexcYBnLqdI6j5Aia5xDuntDKUjDpIOBrUDHgw8NPqWpbE0XMbusKsGdgrhlP3HTJi
+ 06OmHgh0wfUZwCfpPpXiTww1IJ1Jv+45cZLb8hTDgvkfyDyvPTohb6ADlJuF9avJ9cwLxyuTKTC
+ yotvoNRACeo2oNL+zE6maTMoDtfp19/oozh8agCDPO2VbKlesixAy6qEh9h3WhsVjNms2GOCxZ/
+ XzKrnT4h2L1clhsAfP97civVu5W1Zrx7YCtI7mAOf9ALCaQ3Kle87C46w7CELIpbG5iZXR8wBDQ
+ iSAr+T2VcyY45v1N3Xg==
+X-Proofpoint-GUID: P8w1fES0JI0kJcs6aP0A9dn9euVXFBxT
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-08_01,2026-12-08_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 adultscore=0 bulkscore=0 suspectscore=0 spamscore=0
- lowpriorityscore=0 malwarescore=0 phishscore=0 clxscore=1015
- priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
+ priorityscore=1501 malwarescore=0 suspectscore=0 adultscore=0
+ lowpriorityscore=0 impostorscore=0 spamscore=0 clxscore=1015 bulkscore=0
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
  definitions=main-2612080055
-Received-SPF: pass client-ip=205.220.180.131;
- envelope-from=philmd@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
+Received-SPF: pass client-ip=205.220.168.131;
+ envelope-from=philmd@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
@@ -154,67 +153,36 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Peter Maydell <peter.maydell@linaro.org>
+On Win32, WSAEWOULDBLOCK is mapped to EAGAIN, so the EWOULDBLOCK
+test fails on a would-block recv() and the connection is closed.
+Check EAGAIN instead. POSIX is unchanged, as the two values are equal.
 
-In net_socket_send(), if the recv() call returns with an EWOULDBLOCK
-error, we continue in the function to call net_fill_rstate() with a
-negative size.  Before commit e9e0a5854b6dc, this was harmless, as
-the loop in net_fill_rstate() would not execute, so it did nothing
-and returned.  However, in that commit we added an assertion that
-when the loop has finished it has completed handling of all the data
-and the size is now zero.  That assert will fire if we get
-EWOULDBLOCK and pass a negative size into net_fill_rstate().
-
-The code as it stands today has this flow of execution because
-originally net_fill_rstate() was inline inside net_socket_send(), and
-so it was perhaps a bit more obvious that it would do nothing for a
-negative size value.  However, now it's out-of-line it's definitely
-confusing to call it in the error case.  Return early instead.
-
-This fixes a bug where using -netdev socket for real world workloads
-tends to cause QEMU to hit this assertion. This bug has been present
-in the code for a decade, but recent changes to io_uring code in QEMU
-in the 10.2 timeframe seem to have made it more likely to occur.
-
-Thanks to Alistair Bayley for tracking down the cause of this bug and
-suggesting the fix, and to Travis Frisinger for providing a
-standalone test that triggers the assertion.
-
-Cc: qemu-stable@nongnu.org
-Fixes: e9e0a5854b6dc ("net/net: properly handle multiple packets in net_fill_rstate()")
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/3285
-Suggested-by: Alistair Bayley <https://gitlab.com/abayley>
-Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
-Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+Suggested-by: Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- net/socket.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ net/socket.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/net/socket.c b/net/socket.c
-index 1ad03fc9d455..eb0fc4e404b1 100644
+index eb0fc4e404b1..fb449eca5338 100644
 --- a/net/socket.c
 +++ b/net/socket.c
-@@ -162,8 +162,10 @@ static void net_socket_send(void *opaque)
+@@ -162,7 +162,7 @@ static void net_socket_send(void *opaque)
  
      size = recv(s->fd, buf1, sizeof(buf1), 0);
      if (size < 0) {
--        if (errno != EWOULDBLOCK)
-+        if (errno != EWOULDBLOCK) {
+-        if (errno != EWOULDBLOCK) {
++        if (errno != EAGAIN) {
              goto eoc;
-+        }
-+        return;
-     } else if (size == 0) {
-         /* end of connection */
-     eoc:
+         }
+         return;
 -- 
 2.55.0
 
