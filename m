@@ -1,57 +1,79 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EDEB606A31D
-	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 20:05:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC7D8606A334
+	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 20:09:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=OmGfzcT4
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=urUzIYa4
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xb1R1-0004bG-LX; Tue, 08 Dec 2026 15:05:11 -0500
+	id 1xb1Ug-0005Bj-Ne; Tue, 08 Dec 2026 15:08:58 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <magnuskulke@linux.microsoft.com>)
- id 1xb1R0-0004aB-AJ
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 15:05:10 -0500
-Received: from linux.microsoft.com ([13.77.154.182])
- by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <magnuskulke@linux.microsoft.com>) id 1xb1Qy-0006Ln-NI
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 15:05:09 -0500
-Received: from example.com (p3e9c0298.dip0.t-ipconnect.de [62.156.2.152])
- by linux.microsoft.com (Postfix) with ESMTPSA id A9EB420B717A;
- Tue,  8 Dec 2026 12:05:03 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com A9EB420B717A
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
- s=default; t=1796760304;
- bh=FzBMmpfQVmg4IL3POrqlb84cdc89R19ftpImVoCltoE=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
- b=OmGfzcT4WFMfSXeOzfrwiq2LZVNjW3Qahkpbaiv+UTTb0uqLIOgGL5dmbLLQrGc4q
- HjcOR2taWGVsyoxU584x6Cm8fSnG4/7D+IHPJo0u9bAYFLS1MMWq6/MUNJX6pWAtzM
- tVlGF/VfzIMPvrYSN3RJnCxIjK6Vd9nKCfrnAgZA=
-Date: Tue, 8 Dec 2026 21:05:02 +0100
-From: Magnus Kulke <magnuskulke@linux.microsoft.com>
-To: Philippe =?iso-8859-1?Q?Mathieu-Daud=E9?= <philmd@oss.qualcomm.com>
-Cc: qemu-devel@nongnu.org, Wei Liu <wei.liu@kernel.org>,
- Doru =?iso-8859-1?Q?Bl=E2nzeanu?= <dblanzeanu@linux.microsoft.com>
-Subject: Re: [PATCH] accel/mshv: Return -errno when vCPU creation fails
-Message-ID: <axhi7r4oymLUqgh2@example.com>
-References: <20261207224421.35493-1-philmd@oss.qualcomm.com>
+ (Exim 4.90_1) (envelope-from <lanbinfeng2026@qq.com>)
+ id 1xaypO-0004Vp-K9
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 12:18:17 -0500
+Received: from xmbghk7.mail.qq.com ([43.163.128.44])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <lanbinfeng2026@qq.com>)
+ id 1xaypK-00068P-HE
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 12:18:10 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+ t=1796750279; bh=7igHXw5aBlBjRqEvccy0TsnJfx0j6nHn7W0mt7/mqwo=;
+ h=From:To:Subject:Date;
+ b=urUzIYa4N6HVv/7XQvawlJNUGTmcT/fqsPNipA9lvcdKp0Far+vguqLpqWq1kqzvO
+ WQ4g3AhINnDJU8ZoBihbcFIWQlyQroaBYNlQ1SAZIi2qPxjU7W220BFIVtBFOVRcxu
+ YoNro3bwuVrX8RXo7FlvUEitEAhndx/BCJVm3aCQ=
+X-QQ-FEAT: 3C1WcPM5lQ6h+LnY7hJWb5Md+mCyKR+P
+X-QQ-SSF: 0000000000000010000000000000
+X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
+X-QQ-XMAILINFO: McF9JvsryK5JEt8BZFKqC1y8YFKB64cArr96//PVqSC+jDarbnKiOZI0DtU6S2
+ L/r12/N2A0RUOD0Qu/dOKQ8M3ZqKU/liyQJ6mHqjHZ7CexbkvQTBaUvJZtDMyYfa53k5UvPkc4sQy
+ cjwY7+uBxN44rsnd1/AdyFfxDWLXoKFcEip6+UHdFHpHtfmk627NnzKJqAorejT0kRtFGbWLi1gkQ
+ 8ucLSWndER7kYoOqmhu8uxzVKJTZ4GwkMLTwfxNSprQ/FZliTt5AxEqs7hEphCLnXawIXezMhQsga
+ xDxKgyc5VnUJG25MLN47SZgOVcSv0AZ09KOP4DbCfJLQm0+rA8T0RMxKeKxp83yDhOK413OUe7Pj1
+ iUFfLn8h0CYUAURnd7r2eUR3T/cnFOW9CTK5m+eETD2pKmqDWwRgOR95hG583nVS9JmUE5xTo6EaK
+ sHv9Il4hxMcZeVxAOuf/e2reN7/FyU6xB9mFLc96JkqOceERG5JlCftrCrFA/gRGDyQQ6UKh0sV0W
+ 41zFEyaZhe31d8BWdQuJ53x3G75zxvhUH9zYSSpOmVgxd1pIR89F5ryD9v7+nKpIZu46ciYQ7hr/V
+ KgJyMTt1GDNPueHusASUcFif7uMkL6OnAiPqFQR93B/aTgmZ6CAXtklyQP1kbBdShmkeSxcj8MDQk
+ SAAZtLMsYh2PxfpF0fyZfLp33vnPIn8rPR+ZzULvK3bmzwjBOar5KqcyBUKwdb7hHrNUDfKJLhzmC
+ 2gwgXj8rjeus4fkAKwHcg8/ExZ6NXvY4DUfofDUB2mHzXiKtbcoCMDEhweOSWTKBd/kG9cl2c3OZc
+ JqLIe48EEr/ggiGKtlZrgtLzmIeM81P0plHDMT2sQ/7HIrWaBzVOXtpqFa5R0cpkogIFceIeoJD5p
+ dmcxXXP2U79TW/bFqLkVELaQphIwpp2CcI8erbmg5ZiXP2Vt06iBPI5Ez49VqrszrZHilLGNrNUxg
+ 5h9eSvHaevt8XhVc+hAxFwGYUY8+wJQ11mDHg9Y0i7eXhgayqdeAo3nKOmlYm4Z1FLLlzvr1BQmxw
+ 9XAGFBluM025V+8NXxDYx0YVaerel/4KAV+YouiybvB2S6Ht/8Y/JWrTqVA==
+X-HAS-ATTACH: no
+X-QQ-BUSINESS-ORIGIN: 2
+X-QQ-STYLE: 
+X-QQ-mid: webmail648t1796750211t1637278
+From: "=?ISO-8859-1?B?bGFuYmluZmVuZzIwMjY=?=" <lanbinfeng2026@qq.com>
+To: "=?ISO-8859-1?B?cWVtdS1kZXZlbA==?=" <qemu-devel@nongnu.org>
+Subject: Question About Kernel Configuration Requirements for libvirt/virsh
+ Networking
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261207224421.35493-1-philmd@oss.qualcomm.com>
-Received-SPF: pass client-ip=13.77.154.182;
- envelope-from=magnuskulke@linux.microsoft.com; helo=linux.microsoft.com
-X-Spam_score_int: -42
-X-Spam_score: -4.3
-X-Spam_bar: ----
-X-Spam_report: (-4.3 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, RCVD_IN_DNSWL_MED=-2.3,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Mime-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="----=_NextPart_6B183B82_114D4EB8_21F14D1E"
+Content-Transfer-Encoding: 8Bit
+Date: Wed, 9 Dec 2026 01:16:50 +0800
+X-Priority: 3
+Message-ID: <tencent_91D48C836361FD73052B2073035804359309@qq.com>
+X-QQ-MIME: TCMime 1.0 by Tencent
+X-Mailer: QQMail 2.x
+X-QQ-Mailer: QQMail 2.x
+Received-SPF: pass client-ip=43.163.128.44; envelope-from=lanbinfeng2026@qq.com;
+ helo=xmbghk7.mail.qq.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
+X-Spam_bar: -
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001, FROM_EXCESS_BASE64=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Tue, 08 Dec 2026 15:08:56 -0500
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,57 +84,58 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=0.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	FROM_EXCESS_BASE64,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 07, 2026 at 11:44:21PM +0100, Philippe Mathieu-Daudé wrote:
-> Propagate the MSHV_CREATE_VP ioctl error from mshv_create_vcpu()
-> through mshv_init_vcpu() instead of returning -1.
-> 
-> Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
-> ---
->  accel/mshv/mshv-all.c       | 2 +-
->  target/i386/mshv/mshv-cpu.c | 5 +++--
->  2 files changed, 4 insertions(+), 3 deletions(-)
-> 
-> diff --git a/accel/mshv/mshv-all.c b/accel/mshv/mshv-all.c
-> index cd5b5d186313..0aab071457b4 100644
-> --- a/accel/mshv/mshv-all.c
-> +++ b/accel/mshv/mshv-all.c
-> @@ -513,7 +513,7 @@ static int mshv_init_vcpu(CPUState *cpu)
->  
->      ret = mshv_create_vcpu(vm_fd, vp_index, &cpu->accel->cpufd);
->      if (ret < 0) {
-> -        return -1;
-> +        return ret;
->      }
->  
->      mshv_arch_init_vcpu(cpu);
-> diff --git a/target/i386/mshv/mshv-cpu.c b/target/i386/mshv/mshv-cpu.c
-> index c145bbc447b3..9f1b9a053ee3 100644
-> --- a/target/i386/mshv/mshv-cpu.c
-> +++ b/target/i386/mshv/mshv-cpu.c
-> @@ -2239,8 +2239,9 @@ int mshv_create_vcpu(int vm_fd, uint8_t vp_index, int *cpu_fd)
->      };
->      ret = ioctl(vm_fd, MSHV_CREATE_VP, &vp_arg);
->      if (ret < 0) {
-> -        error_report("failed to create mshv vcpu: %s", strerror(errno));
-> -        return -1;
-> +        ret = -errno;
-> +        error_report("failed to create mshv vcpu: %s", strerror(-ret));
-> +        return ret;
->      }
->  
->      *cpu_fd = ret;
-> -- 
-> 2.55.0
+This is a multi-part message in MIME format.
 
-Thanks. We probably want to do this consistently for all ioctl
-invocations in the accelerator, I'll take a note.
+------=_NextPart_6B183B82_114D4EB8_21F14D1E
+Content-Type: text/plain;
+	charset="ISO-8859-1"
+Content-Transfer-Encoding: base64
 
-Reviewed-by: Magnus Kulke <magnuskulke@linux.microsoft.com>
+SGksDQoNCg0KSSdtIHJ1bm5pbmcgTGludXggb24gYSBrZXJuZWwgdGhhdCBJIGNvbmZpZ3Vy
+ZWQgbXlzZWxmIHdpdGggYSBmYWlybHkgbWluaW1hbCBzZXR1cC4gV2hlbiBJIHJ1biB2aXJz
+aCBuZXQtc3RhcnQgZGVmYXVsdCBvbiB0aGlzIGtlcm5lbCwgSSBnZXQgdGhlIGZvbGxvd2lu
+ZyBlcnJvcjoNCg0KDQplcnJvcjogRmFpbGVkIHRvIHN0YXJ0IG5ldHdvcmsgZGVmYXVsdA0K
+ZXJyb3I6IGludGVybmFsIGVycm9yOiBDaGlsZCBwcm9jZXNzICh0YyBxZGlzYyBhZGQgZGV2
+IHZpcmJyMCByb290IGhhbmRsZSAxOiBodGIgZGVmYXVsdCAyKSB1bmV4cGVjdGVkIGV4aXQg
+c3RhdHVzIDI6IEVycm9yOiBTcGVjaWZpZWQgcWRpc2Mga2luZCBpcyB1bmtub3duLg0KDQoN
+ClRoaXMgbG9va3MgbGlrZSBhIGtlcm5lbCBjb25maWd1cmF0aW9uIGlzc3VlIHRvIG1lLiBI
+b3dldmVyLCB3aGVuIEkgdHJpZWQgdG8gbG9vayB0aHJvdWdoIHRoZSBRRU1VIG9yIGxpYnZp
+cnQgZG9jdW1lbnRhdGlvbiwgSSBjb3VsZG4ndCBmaW5kIGFueSBkZXRhaWxlZCBkZXNjcmlw
+dGlvbiBvZiB0aGUgcmVxdWlyZWQga2VybmVsIGNvbmZpZ3VyYXRpb24gb3B0aW9ucy4gQ291
+bGQgeW91IHRlbGwgbWUgd2hlcmUgSSBjYW4gZmluZCB0aGlzIGluZm9ybWF0aW9uPw0KDQoN
+ClRoYW5rcyBpbiBhZHZhbmNlIGZvciB5b3VyIGhlbHAuDQoNCg0KQmVzdCByZWdhcmRz
+
+------=_NextPart_6B183B82_114D4EB8_21F14D1E
+Content-Type: text/html;
+	charset="ISO-8859-1"
+Content-Transfer-Encoding: base64
+
+PG1ldGEgaHR0cC1lcXVpdj0iQ29udGVudC1UeXBlIiBjb250ZW50PSJ0ZXh0L2h0bWw7IGNo
+YXJzZXQ9R0IxODAzMCI+PGRpdj48ZGl2PkhpLDwvZGl2PjxkaXY+PGJyPjwvZGl2PjxkaXY+
+SSdtIHJ1bm5pbmcgTGludXggb24gYSBrZXJuZWwgdGhhdCBJIGNvbmZpZ3VyZWQgbXlzZWxm
+IHdpdGggYSBmYWlybHkgbWluaW1hbCBzZXR1cC4gV2hlbiBJIHJ1biB2aXJzaCBuZXQtc3Rh
+cnQgZGVmYXVsdCBvbiB0aGlzIGtlcm5lbCwgSSBnZXQgdGhlIGZvbGxvd2luZyBlcnJvcjo8
+L2Rpdj48ZGl2Pjxicj48L2Rpdj48ZGl2PmVycm9yOiBGYWlsZWQgdG8gc3RhcnQgbmV0d29y
+ayBkZWZhdWx0PC9kaXY+PGRpdj5lcnJvcjogaW50ZXJuYWwgZXJyb3I6IENoaWxkIHByb2Nl
+c3MgKHRjIHFkaXNjIGFkZCBkZXYgdmlyYnIwIHJvb3QgaGFuZGxlIDE6IGh0YiBkZWZhdWx0
+IDIpIHVuZXhwZWN0ZWQgZXhpdCBzdGF0dXMgMjogRXJyb3I6IFNwZWNpZmllZCBxZGlzYyBr
+aW5kIGlzIHVua25vd24uPC9kaXY+PGRpdj48YnI+PC9kaXY+PGRpdj5UaGlzIGxvb2tzIGxp
+a2UgYSBrZXJuZWwgY29uZmlndXJhdGlvbiBpc3N1ZSB0byBtZS4gSG93ZXZlciwgd2hlbiBJ
+IHRyaWVkIHRvIGxvb2sgdGhyb3VnaCB0aGUgUUVNVSBvciBsaWJ2aXJ0IGRvY3VtZW50YXRp
+b24sIEkgY291bGRuJ3QgZmluZCBhbnkgZGV0YWlsZWQgZGVzY3JpcHRpb24gb2YgdGhlIHJl
+cXVpcmVkIGtlcm5lbCBjb25maWd1cmF0aW9uIG9wdGlvbnMuIENvdWxkIHlvdSB0ZWxsIG1l
+IHdoZXJlIEkgY2FuIGZpbmQgdGhpcyBpbmZvcm1hdGlvbj88L2Rpdj48ZGl2Pjxicj48L2Rp
+dj48ZGl2PlRoYW5rcyBpbiBhZHZhbmNlIGZvciB5b3VyIGhlbHAuPC9kaXY+PGRpdj48YnI+
+PC9kaXY+PGRpdj5CZXN0IHJlZ2FyZHM8L2Rpdj48L2Rpdj4=
+
+------=_NextPart_6B183B82_114D4EB8_21F14D1E--
+
 
