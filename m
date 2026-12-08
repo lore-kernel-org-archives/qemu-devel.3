@@ -1,118 +1,118 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D777606A31D
-	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:11:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44658606A33B
+	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:11:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=XQcZYsft
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=cZmTioZS
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xawq4-0002Q3-Cb; Tue, 08 Dec 2026 10:10:45 -0500
+	id 1xawql-0002Ym-KX; Tue, 08 Dec 2026 10:11:27 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <harshpb@linux.ibm.com>)
- id 1xawq1-0002Pn-VI
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 10:10:42 -0500
-Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
+ (Exim 4.90_1) (envelope-from <zycai@linux.ibm.com>)
+ id 1xawqi-0002X6-OW; Tue, 08 Dec 2026 10:11:25 -0500
+Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <harshpb@linux.ibm.com>)
- id 1xawq0-0007bw-C6
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 10:10:41 -0500
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+ (Exim 4.90_1) (envelope-from <zycai@linux.ibm.com>)
+ id 1xawqg-0005Q2-Eb; Tue, 08 Dec 2026 10:11:24 -0500
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
  by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B8F0G5m4066458; Tue, 8 Dec 2026 15:10:38 GMT
+ 6B8F07Mb1166928; Tue, 8 Dec 2026 15:11:16 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
  :content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=pp1; bh=fVT/vx
- t5KBZ3qmj2UMZc8paH1c89FgDlgSZwjFhA8nM=; b=XQcZYsftRI/UjKs5oKgJdr
- LQVSfhWmD4KR+tLYmUOP7E71REomHkUGoBKgHG08mHeW9EysEN8AVkfDueXq4XRo
- lKUOMfq9zBS1ysWAcpXEh1HdQYOwCbDrneXP1YvT5O/Wp2m0438ZFnUe62k/h4OH
- McHTyFGUTli2LG8ehRDDOwzL2DCIwISU4+zU6NThdp+PQ0ZydsvZvpkUnrK4Wb4o
- lcpgcIb3uf+yH1AX02YstIV8FTnPH8hEOnf0kARnuzRRn1fRlhvshWzKoUu55GlT
- 8TLMORIvre8ibxLPjC2UsatKsF5h/AKMI8RAGbhCgsXslpoiXLgMWGWwI/y2ucYw
+ :message-id:mime-version:references:subject:to; s=pp1; bh=khINEO
+ Gh3LiQvddk1GJNp1nVEMudRanJXMMMJRVciJk=; b=cZmTioZSNQ4JsO85oJkRSj
+ YLQwMDRF2hmfFEmU7U8ElLYN3y/t/83bxr9YjsdwsA10xQ2QWLV/uVWpdwJauZFK
+ W5VOifFd+0c6q4WFh5i8dziBE3BigXL5a4fEvEYUH7aaxNDYSTNkV3zGc7/HTrio
+ f7V5BeV4BwjTtCGPQFJcsZdcmIcBWDTdnXdHwYmsmh4z/6iMRyueEUzw4FdRINMt
+ oW/0BaBklTa7L53H5CDMWwNf/HTvUSMNoEeOvIc9nbLqqSFmgc9ON2jFcUEqxrcJ
+ SuIVsonan/t/qbpV4jQ6dAOFIoBDRUDYEr90C/PfNB7tm4ACm5LflxwuMW5B9vDw
  ==
-Received: from ppma11.dal12v.mail.ibm.com
- (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7ksb3-1
+Received: from ppma21.wdc07v.mail.ibm.com
+ (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab3xnws-1
  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Tue, 08 Dec 2026 15:10:38 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
- by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B8EnSrt113469; Tue, 8 Dec 2026 15:10:37 GMT
-Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
- by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jegf6gssv-1
+ Tue, 08 Dec 2026 15:11:16 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+ by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6B8EnIBP1512317; Tue, 8 Dec 2026 15:11:15 GMT
+Received: from smtprelay02.dal12v.mail.ibm.com ([172.16.1.4])
+ by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jee2819qh-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Tue, 08 Dec 2026 15:10:37 +0000 (GMT)
+ Tue, 08 Dec 2026 15:11:15 +0000 (GMT)
 Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com
  [10.241.53.102])
- by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 6B8F9h4o18416348
+ by smtprelay02.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 6B8FBEBk30081612
  (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Tue, 8 Dec 2026 15:09:43 GMT
+ Tue, 8 Dec 2026 15:11:14 GMT
 Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 1FCE35806A;
- Tue,  8 Dec 2026 15:10:36 +0000 (GMT)
+ by IMSVA (Postfix) with ESMTP id 672425803F;
+ Tue,  8 Dec 2026 15:11:14 +0000 (GMT)
 Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 7116E58056;
- Tue,  8 Dec 2026 15:10:34 +0000 (GMT)
-Received: from [9.43.81.11] (unknown [9.43.81.11])
+ by IMSVA (Postfix) with ESMTP id 827E958064;
+ Tue,  8 Dec 2026 15:11:13 +0000 (GMT)
+Received: from [9.61.94.82] (unknown [9.61.94.82])
  by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
- Tue,  8 Dec 2026 15:10:34 +0000 (GMT)
-Message-ID: <a110a178-80dc-4a2c-8bab-0f1315513fe5@linux.ibm.com>
-Date: Tue, 8 Dec 2026 20:40:32 +0530
+ Tue,  8 Dec 2026 15:11:13 +0000 (GMT)
+Message-ID: <658bc00b-8e50-404e-8b39-59401d21331e@linux.ibm.com>
+Date: Tue, 8 Dec 2026 10:11:13 -0500
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PULL 1/1] hw/scsi: send error response when descriptor
- validation fails
-To: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+Subject: Re: [PATCH v1 3/4] s390/ipl: Validate boot certificates during
+ migration
+To: Jared Rossi <jrossi@linux.ibm.com>, qemu-s390x@nongnu.org,
  qemu-devel@nongnu.org
-Cc: Chinmay Rath <rathc@linux.ibm.com>, Gautam Menghani <gautam@linux.ibm.com>
-References: <20261208102423.35153-3-harshpb@linux.ibm.com>
- <20261208102423.35153-4-harshpb@linux.ibm.com>
- <ef766f06-5efc-4c70-bf98-bda4353e8c92@oss.qualcomm.com>
-Content-Language: en-GB
-From: Harsh Prateek Bora <harshpb@linux.ibm.com>
-In-Reply-To: <ef766f06-5efc-4c70-bf98-bda4353e8c92@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Cc: borntraeger@linux.ibm.com, jdaley@linux.ibm.com, pasic@linux.ibm.com,
+ farman@linux.ibm.com, mjrosato@linux.ibm.com,
+ richard.henderson@linaro.org, iii@linux.ibm.com, david@kernel.org,
+ cohuck@redhat.com, walling@linux.ibm.com, jjherne@linux.ibm.com
+References: <20261202200028.81527-1-zycai@linux.ibm.com>
+ <20261202200028.81527-4-zycai@linux.ibm.com>
+ <ce9769d1-6161-40e1-88bb-c623907f765c@linux.ibm.com>
+Content-Language: en-US
+From: Zhuoying Cai <zycai@linux.ibm.com>
+In-Reply-To: <ce9769d1-6161-40e1-88bb-c623907f765c@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA1MiBTYWx0ZWRfX8eOkrypi9EfW
- oSWSoqqqRpMoEpDzPc0iA1hBE1Rjm3p5u0cf6fmc8rvUjSdLf7NgLC4OEQK0BP91QL+Po7E85SW
- nYfg/H5JbFYmw8zd5rTjfhCwF/IX9/3Vqucz2yLE6sqQCY5Gb7XRaWSqqI8DEP+S2maJpDRNITY
- Lkocnmqa/J28YdUxVoQzXakiMaEFZrjFZ3jNdZjwmVPoiTMZzAjGJWRz+BQtlB2CNFURCpy77XH
- lZH7ZY5RP3fgxkQX5YwxlnRTZvuC5HfKFMGccLh/iAk+iw/m6//QeB85dsf2Rogh2CcH4rsBPO2
- hgJo0Xf388l8iBaaD5M/Z0MO1oFmVsS0kWadUF6pd0Ihm01fIwZCFzNgMF7qhOpEd+uogcFk+Ks
- DFBmREt9JgrBFiQ+oXs5EdnunI++8NO6f1Pidr1dfPNkroSSknOFiTBjikJCUYKWtnINgOPwhUl
- EwOLvIndRoLY2d61WZw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA1MiBTYWx0ZWRfX1RVfRmHymIhM
- 4u3lzMe10QrFKjDRZYDGWExZjfl/CdIzUzrkgkHr4i+YzL8X+A0IYwqC9xNskL6YEK1OFUCcKJp
- Jt3Gjw+T7nN8EV+TrZ5ldDQYnFQIGmE=
-X-Proofpoint-GUID: ODu6l7hBREBaj_X2aoQexE3W2874zVKq
-X-Proofpoint-ORIG-GUID: ODu6l7hBREBaj_X2aoQexE3W2874zVKq
-X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b181dee cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=f7IdgyKtn90A:10
- a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22
- a=VnNF1IyMAAAA:8 a=EUspDBNiAAAA:8 a=bXW32qGd7q6PGAYhEVUA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA1MiBTYWx0ZWRfXxuhyl4/zH6ek
+ OwLqeKO5n4CHwEedFSinQ6uUTK4x7kFUGSu/hYA5zBf96QHma0k8touHW+EmxA7XfuYs4ge8UOj
+ 3YUgUIlB7GgYbeAR6T2IXm/sbtkJqvD82uXlAxbsLbg8XKJQ0cgIzJ9r+xqAgtwQt1plpksVAXu
+ Mng122JJ+siCjUu5+nMsB3ZVwghAryui10ajbh6uic69Y7EeASj0FB1yB0GUcBRB/tYj7IS8voB
+ bIy4pySawlYZMNm34HFlmJFsDE9XfD7VAUdgiR6Zccxq6LC5a+Bc0SnI+IzwxltpioUUwVLiV42
+ ZB6WlfFcqxed+ku7ZA5NqLresXQIizXWFcXv/Q1pRsag1Tq5zAqGWD5ePJmN5pxNCN0ItuwC/yB
+ E/xTPfDOYA1pDXJTMgP2EYLfJVC7NSo9CJvpeq4mLNAxT9PxMKAhEn3C/vfE3gPjoig/lFM/5TA
+ 7wA/34WMr6Jm5tywpYw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA1MiBTYWx0ZWRfX25dB82GAxkqA
+ wAaKXQwHE+hZwt2MFLEOHDlKjjueo0UwOhoPkeY4xyYarW6pGS2PbQMmEAWRm2aZ9ef53pOUpKT
+ VerSkmbR5yrBDz2ypFfhD8mZdZuu5GU=
+X-Proofpoint-GUID: n6kXPjsJdvdmubg2Nh8-mXqd9S7pexG4
+X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b181e14 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8
+ a=bceMZqgaEKbgXoyPewMA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: n6kXPjsJdvdmubg2Nh8-mXqd9S7pexG4
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-08_01,2026-12-08_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
- priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
+ impostorscore=0 spamscore=0 clxscore=1015 malwarescore=0 lowpriorityscore=0
+ adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080052
-Received-SPF: pass client-ip=148.163.158.5; envelope-from=harshpb@linux.ibm.com;
- helo=mx0b-001b2d01.pphosted.com
+Received-SPF: pass client-ip=148.163.156.1; envelope-from=zycai@linux.ibm.com;
+ helo=mx0a-001b2d01.pphosted.com
 X-Spam_score_int: -26
 X-Spam_score: -2.7
 X-Spam_bar: --
 X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
- RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+ RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -132,53 +132,279 @@ X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-
-On 08/12/26 8:34 pm, Philippe Mathieu-Daudé wrote:
-> On 8/12/26 11:24, Harsh Prateek Bora wrote:
->> From: Chinmay Rath <rathc@linux.ibm.com>
->>
->> Commit 8a91c8327c (hw/scsi: validate IU buffer bounds in 
->> vscsi_preprocess_desc())
->> made vscsi_queue_cmd() cancel the request when vscsi_preprocess_desc()
->> fails. However, scsi_req_cancel() does not send an SRP response by
->> itself. That is to be sent from vscsi_request_cancelled(), only when
->> req->dma_error is set, which was missed in the above mentioned commit.
->>
->> Fixing that in this commit, preventing the guest from hanging until
->> timeout.
->>
->> Fixes: 8a91c8327cc8 ("hw/scsi: validate IU buffer bounds in 
->> vscsi_preprocess_desc()")
->> Suggested-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+On 12/7/26 2:44 PM, Jared Rossi wrote:
 > 
-> This suggestion was 2 weeks ago.
 > 
-> Does this really justify delaying the release by 1 extra week?
-
-Not necessarily, it can be included in the final release if there's no -rc4.
-
-> 
->> Signed-off-by: Chinmay Rath <rathc@linux.ibm.com>
->> Reviewed-by: Gautam Menghani <gautam@linux.ibm.com>
->> Message-ID: <20261126075213.364201-1-rathc@linux.ibm.com>
->> Signed-off-by: Harsh Prateek Bora <harshpb@linux.ibm.com>
+> On 12/2/26 3:00 PM, Zhuoying Cai wrote:
+>> Add a VMState subsection that serializes the name and SHA-256
+>> fingerprint of each certificate used during verification on source.
+>> The destination validates them against its local certificate store.
+>>
+>> In secure boot mode migration is aborted if any certificate is missing;
+>> in audit mode a warning is issued and migration continues.
+>>
+>> Move certificate store initialization to s390_ipl_realize() so it is
+>> available before migration state is loaded.
+>>
+>> Signed-off-by: Zhuoying Cai <zycai@linux.ibm.com>
 >> ---
->>   hw/scsi/spapr_vscsi.c | 1 +
->>   1 file changed, 1 insertion(+)
+>>   hw/s390x/cert-store.c |  34 ++++++++++++++
+>>   hw/s390x/cert-store.h |   3 ++
+>>   hw/s390x/ipl.c        | 107 ++++++++++++++++++++++++++++++++++++++++--
+>>   3 files changed, 141 insertions(+), 3 deletions(-)
 >>
->> diff --git a/hw/scsi/spapr_vscsi.c b/hw/scsi/spapr_vscsi.c
->> index 1283590844..466f6d99e6 100644
->> --- a/hw/scsi/spapr_vscsi.c
->> +++ b/hw/scsi/spapr_vscsi.c
->> @@ -854,6 +854,7 @@ static int vscsi_queue_cmd(VSCSIState *s, 
->> vscsi_req *req)
->>           /* Preprocess RDMA descriptors */
->>           if (vscsi_preprocess_desc(req) < 0) {
->> +            req->dma_error = true;
->>               scsi_req_cancel(req->sreq);
->>               return 1;
->>           }
+>> diff --git a/hw/s390x/cert-store.c b/hw/s390x/cert-store.c
+>> index d07405b1dd..9b3cd29bd8 100644
+>> --- a/hw/s390x/cert-store.c
+>> +++ b/hw/s390x/cert-store.c
+>> @@ -267,3 +267,37 @@ void s390_ipl_cert_store_reset(S390IPLCertificateStore *cert_store)
+>>           cert_store->certs[i].used = false;
+>>       }
+>>   }
+>> +
+>> +uint16_t s390_ipl_cert_store_used_count(const S390IPLCertificateStore *cert_store)
+>> +{
+>> +    uint16_t count = 0;
+>> +
+>> +    if (!cert_store) {
+>> +        return 0;
+>> +    }
+>> +
+>> +    for (int i = 0; i < cert_store->count; i++) {
+>> +        if (cert_store->certs[i].used) {
+>> +            count++;
+>> +        }
+>> +    }
+>> +
+>> +    return count;
+>> +}
+>> +
+>> +int s390_ipl_cert_store_find_fingerprint(const S390IPLCertificateStore *cert_store,
+>> +                                         const uint8_t *fingerprint)
+>> +{
+>> +    if (!cert_store) {
+>> +        return -1;
+>> +    }
+>> +
+>> +    for (int i = 0; i < cert_store->count; i++) {
+>> +        if (memcmp(cert_store->certs[i].fingerprint, fingerprint,
+>> +                   QCRYPTO_HASH_DIGEST_LEN_SHA256) == 0) {
+>> +            return i;
+>> +        }
+>> +    }
+>> +
+>> +    return -1;
+>> +}
+>> diff --git a/hw/s390x/cert-store.h b/hw/s390x/cert-store.h
+>> index 658bae8a5f..17b637b47e 100644
+>> --- a/hw/s390x/cert-store.h
+>> +++ b/hw/s390x/cert-store.h
+>> @@ -37,5 +37,8 @@ typedef struct S390IPLCertificateStore S390IPLCertificateStore;
+>>   
+>>   void s390_ipl_create_cert_store(S390IPLCertificateStore *cert_store);
+>>   void s390_ipl_cert_store_reset(S390IPLCertificateStore *cert_store);
+>> +uint16_t s390_ipl_cert_store_used_count(const S390IPLCertificateStore *cert_store);
+>> +int s390_ipl_cert_store_find_fingerprint(const S390IPLCertificateStore *cert_store,
+>> +                                         const uint8_t *fingerprint);
+>>   
+>>   #endif
+>> diff --git a/hw/s390x/ipl.c b/hw/s390x/ipl.c
+>> index 5dce0f1270..a6c272755d 100644
+>> --- a/hw/s390x/ipl.c
+>> +++ b/hw/s390x/ipl.c
+>> @@ -39,6 +39,8 @@
+>>   #include "qemu/ctype.h"
+>>   #include "standard-headers/linux/virtio_ids.h"
+>>   #include "cert-store.h"
+>> +#include "migration/qemu-file-types.h"
+>> +#include "migration/vmstate.h"
+>>   
+>>   #define KERN_IMAGE_START                0x010000UL
+>>   #define LINUX_MAGIC_ADDR                0x010008UL
+>> @@ -85,6 +87,101 @@ static const VMStateDescription vmstate_iplb = {
+>>       }
+>>   };
+>>   
+>> +static bool s390_secure_boot_enabled(void);
+>> +
+>> +static bool load_ipl_cert_store(QEMUFile *f, void *pv, size_t size,
+>> +                                const VMStateField *field, Error **errp)
+>> +{
+>> +    S390IPLState *ipl = pv;
+>> +    uint16_t count;
+>> +    uint8_t ebcdic_name[CERT_NAME_MAX_LEN];
+>> +    uint8_t fp[QCRYPTO_HASH_DIGEST_LEN_SHA256];
+>> +    char ascii_name[CERT_NAME_MAX_LEN + 1];
+>> +    int idx;
+>> +
+>> +    count = qemu_get_be16(f);
+> 
+> Perhaps also check that ipl->cert_store.count != 0?
+> 
+> Because certificates are not strictly required in audit mode, it is
+> possible to migrate from a source with certificates to a destination with
+> an empty cert directory.  This will produce the appropriate audit warning
+> about the missing certificates, but it will cause an error during reboot
+> due to the cert-store having previously initialized but now showing an
+> empty VCSSB.
+> 
+> This could be resolved either by blocking the migration when the source has
+> populated the cert-store and are no certificates at all on the destination,
+> or by making the empty VCSSB non-fatal in audit mode.
+> 
+
+Thanks for the feedback.
+
+I checked this scenario and the reboot actually succeeds.
+
+During reboot, QEMU uses the destination host configuration. Since the
+destination has secure-boot=off and an empty cert directory, it runs in
+normal mode:
+
+qemu-system-s390x ... \
+-machine
+s390-ccw-virtio,accel=kvm,usb=off,dump-guest-core=off,secure-boot=off \
+...  \
+-monitor unix:/tmp/qemu-dst.sock,server,nowait \
+-incoming tcp:...:4444 -S
+qemu-system-s390x: warning: Secure IPL migration: destination host lacks
+boot certificate for 'test-cert.pem' in Audit Mode
+qemu-system-s390x: warning: Secure IPL migration: destination host lacks
+boot certificate for 'cert.pem' in Audit Mode
+
+[root@localhost ~]# reboot
+[root@localhost ~]#
+...
+[  376.030407] systemd-shutdown[1]: Rebooting.
+LOADPARM=[        ]
+
+Using virtio-blk.
+Using SCSI scheme.
+........
+
+However, this reveals a different issue: the boot modes between the
+source (audit mode) and destination (normal mode) are different, which
+is something we should prevent.
+
+Checking ipl->cert_store.count != 0 would prevent the boot mode
+difference. I’ll update this in the next version.
+
+>> +
+>> +    for (uint16_t i = 0; i < count; i++) {
+>> +        qemu_get_buffer(f, ebcdic_name, CERT_NAME_MAX_LEN);
+>> +        qemu_get_buffer(f, fp, QCRYPTO_HASH_DIGEST_LEN_SHA256);
+>> +
+>> +        idx = s390_ipl_cert_store_find_fingerprint(&ipl->cert_store, fp);
+>> +        if (idx >= 0) {
+>> +            ipl->cert_store.certs[idx].used = true;
+>> +            continue;
+>> +        }
+>> +
+>> +        /* convert EBCDIC name back to ASCII and null-terminate */
+>> +        ascii_put((uint8_t *)ascii_name, (char *)ebcdic_name, CERT_NAME_MAX_LEN);
+>> +        ascii_name[CERT_NAME_MAX_LEN] = '\0';
+>> +
+>> +        /* strip right-padded spaces */
+>> +        g_strstrip(ascii_name);
+>> +
+>> +        if (s390_secure_boot_enabled()) {
+>> +            error_setg(errp,
+>> +                       "Secure IPL migration blocked: destination host lacks an "
+>> +                       "identical boot certificate for '%s'", ascii_name);
+>> +            return false;
+>> +        }
+>> +
+>> +        warn_report("Secure IPL migration: destination host lacks boot "
+>> +                    "certificate for '%s' in Audit Mode", ascii_name);
+>> +    }
+>> +
+>> +    return true;
+>> +}
+>> +
+>> +static bool save_ipl_cert_store(QEMUFile *f, void *pv, size_t size,
+>> +                                const VMStateField *field, JSONWriter *vmdesc,
+>> +                                Error **errp)
+>> +{
+>> +    S390IPLState *ipl = pv;
+>> +    uint16_t used_count;
+>> +
+>> +    used_count = s390_ipl_cert_store_used_count(&ipl->cert_store);
+>> +
+>> +    qemu_put_be16(f, used_count);
+>> +    for (int i = 0; i < ipl->cert_store.count; i++) {
+>> +        if (ipl->cert_store.certs[i].used) {
+>> +            /* write the certificate name and SHA256 fingerprint */
+>> +            qemu_put_buffer(f, ipl->cert_store.certs[i].name, CERT_NAME_MAX_LEN);
+>> +            qemu_put_buffer(f, ipl->cert_store.certs[i].fingerprint,
+>> +                            QCRYPTO_HASH_DIGEST_LEN_SHA256);
+>> +        }
+>> +    }
+>> +
+>> +    return true;
+>> +}
+>> +
+>> +static const VMStateInfo vmstate_info_ipl_cert_store = {
+>> +    .name = "ipl_cert_store",
+>> +    .load  = load_ipl_cert_store,
+>> +    .save  = save_ipl_cert_store,
+>> +};
+>> +
+>> +static bool ipl_cert_store_needed(void *opaque)
+>> +{
+>> +    S390IPLState *ipl = opaque;
+>> +
+>> +    return s390_ipl_cert_store_used_count(&ipl->cert_store) > 0;
+>> +}
+>> +
+>> +static const VMStateDescription vmstate_ipl_cert_store = {
+>> +    .name = "ipl/cert_store",
+>> +    .version_id = 1,
+>> +    .minimum_version_id = 1,
+>> +    .needed = ipl_cert_store_needed,
+>> +    .fields = (const VMStateField[]) {
+>> +        {
+>> +            .name  = "cert_fingerprints",
+>> +            .info  = &vmstate_info_ipl_cert_store,
+>> +            .flags = VMS_SINGLE | VMS_NO_STATE,
+>> +        },
+>> +        VMSTATE_END_OF_LIST()
+>> +    }
+>> +};
+>> +
+>>   static const VMStateDescription vmstate_ipl = {
+>>       .name = "ipl",
+>>       .version_id = 0,
+>> @@ -98,7 +195,11 @@ static const VMStateDescription vmstate_ipl = {
+>>           VMSTATE_UINT8(ssid, S390IPLState),
+>>           VMSTATE_UINT16(devno, S390IPLState),
+>>           VMSTATE_END_OF_LIST()
+>> -     }
+>> +     },
+>> +    .subsections = (const VMStateDescription * const []) {
+>> +        &vmstate_ipl_cert_store,
+>> +        NULL
+>> +    }
+>>   };
+>>   
+>>   static S390IPLState *get_ipl_device(void)
+>> @@ -286,6 +387,8 @@ static void s390_ipl_realize(DeviceState *dev, Error **errp)
+>>        * TODO: there should be a better way to do this.
+>>        */
+>>       qemu_register_reset(resettable_cold_reset_fn, dev);
+>> +
+>> +    s390_ipl_create_cert_store(&ipl->cert_store);
+>>   }
+>>   
+>>   static const Property s390_ipl_properties[] = {
+>> @@ -914,8 +1017,6 @@ void s390_ipl_prepare_cpu(S390CPU *cpu)
+>>       cpu->env.psw.addr = ipl->start_addr;
+>>       cpu->env.psw.mask = IPL_PSW_MASK;
+>>   
+>> -    s390_ipl_create_cert_store(&ipl->cert_store);
+>> -
+>>       if (!ipl->kernel || ipl->iplb_valid) {
+>>           cpu->env.psw.addr = ipl->bios_start_addr;
+>>           if (!ipl->iplb_valid) {
 > 
 
 
