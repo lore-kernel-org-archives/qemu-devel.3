@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AC1D606A31D
-	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 04:03:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE2A4606A31D
+	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 04:03:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=kGAIB+hI
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=kD3AWF6G
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xamQA-0004iP-OR; Mon, 07 Dec 2026 23:03:19 -0500
+	id 1xamMX-0008OB-CO; Mon, 07 Dec 2026 22:59:33 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xamLT-00082Z-U3; Mon, 07 Dec 2026 22:58:29 -0500
-Received: from canpmsgout01.his.huawei.com ([113.46.200.216])
+ id 1xamLP-00080h-1D; Mon, 07 Dec 2026 22:58:23 -0500
+Received: from canpmsgout09.his.huawei.com ([113.46.200.224])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xamLO-0002Bk-KW; Mon, 07 Dec 2026 22:58:27 -0500
+ id 1xamLK-0002AV-KA; Mon, 07 Dec 2026 22:58:22 -0500
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
  c=relaxed/relaxed; q=dns/txt; h=From;
- bh=lqdk7hTRbCiQFbLFqfh/5FmlUWhzUNj8txNWCSf4hjw=;
- b=kGAIB+hIYbDk2N2iyWRT/LM+HOvNErZT5e0GEe4Gl1xK9/+wEBny7fp/Y9fWqsdu6Rd9Btzxz
- 7780PveiIxek8EqmR5ZS92shAgdvBoOy30hGfdfc6TTO+jj9ylmyMppMvWNW8wRvDvGIr1by40G
- 8xPjlCpYo9gAGE6xZAWiwMc=
-Received: from mail.maildlp.com (unknown [172.19.163.104])
- by canpmsgout01.his.huawei.com (SkyGuard) with ESMTPS id 4jk4sz0sCjz1T4HF;
- Tue,  8 Dec 2026 11:57:11 +0800 (CST)
+ bh=Na3NxvI8Ijjd3OV3VUobczm62Uj1iF8WuxQ4YRbUDL0=;
+ b=kD3AWF6G4vXzugXc2tqgiy6Bx+abiRFVauX902jEFkjnFDqxzfpGwL+Oy7jPjVZ6RSm7HJLGW
+ giERORYumo0XJtXD15DaozQwWBkeWg2mu9dPmQFUTNfIfa4mb7x5QI776YMH5oUEkpM9oViVP45
+ +iCfSA3U1EuYItR/q8HeXlw=
+Received: from mail.maildlp.com (unknown [172.19.162.92])
+ by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jk4sQ1LR4z1cyQm;
+ Tue,  8 Dec 2026 11:56:42 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
- by mail.maildlp.com (Postfix) with ESMTPS id 28B374057F;
- Tue,  8 Dec 2026 11:58:19 +0800 (CST)
+ by mail.maildlp.com (Postfix) with ESMTPS id CB4C740565;
+ Tue,  8 Dec 2026 11:58:15 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 8 Dec
- 2026 11:58:18 +0800
+ 2026 11:58:15 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <mst@redhat.com>, <imammedo@redhat.com>, <anisinha@redhat.com>,
@@ -41,9 +41,10 @@ To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <michael.roth@amd.com>, <eblake@redhat.com>, <farosas@suse.de>,
  <lvivier@redhat.com>, <qemu-arm@nongnu.org>, <qemu-devel@nongnu.org>,
  <fustini@kernel.org>, <jic23@kernel.org>
-Subject: [PATCH v2 20/29] hw/arm/virt: Create memory-side MPAM MSCs
-Date: Tue, 8 Dec 2026 11:58:04 +0800
-Message-ID: <20261208035813.3983305-21-ruanjinjie@huawei.com>
+Subject: [PATCH v2 13/29] hw/arm/mpam: Implement CPOR cache portion
+ partitioning
+Date: Tue, 8 Dec 2026 11:57:57 +0800
+Message-ID: <20261208035813.3983305-14-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261208035813.3983305-1-ruanjinjie@huawei.com>
 References: <20261208035813.3983305-1-ruanjinjie@huawei.com>
@@ -53,8 +54,8 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
  kwepemk200008.china.huawei.com (7.202.194.74)
-Received-SPF: pass client-ip=113.46.200.216;
- envelope-from=ruanjinjie@huawei.com; helo=canpmsgout01.his.huawei.com
+Received-SPF: pass client-ip=113.46.200.224;
+ envelope-from=ruanjinjie@huawei.com; helo=canpmsgout09.his.huawei.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
@@ -81,186 +82,161 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With mpam=on, create one mpam-msc-mem per NUMA node with memory
-using 256 request PARTIDs narrowed to 32 internal PARTIDs.  Without
--numa, treat all RAM as one implicit node 0 and create a single
-memory MSC for it.
+From: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 
-Each MSC gets its two interrupt output lines at realize, and the
-board wires them to SPIs above the platform-bus range.  The MSC
-device's node and wired-interrupt GSIV properties arrive here: the
-board uses them to place each instance in the topology and to record
-the interrupts for the ACPI MPAM table.  Cache MSC creation arrives
-with the next patch.
+Implement the cache-portion partitioning control: MPAMF_CPOR_IDR
+reports the CPBM width and the cache subtype advertises HAS_CPOR_PART,
+so software can program the portion bitmap per internal PARTID.  CPBM
+writes are masked to the implemented width, CPBM reads beyond that
+width are rejected, and an MSC without CPOR support ignores the
+accesses.
 
+Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 ---
- hw/arm/mpam.c | 22 ++++++++++++
- hw/arm/virt.c | 96 +++++++++++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 118 insertions(+)
+v2:
+- Set the author to Jonathan Cameron, as the patch is split and
+  reworked from his RFC.
+---
+ hw/arm/mpam.c | 83 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 83 insertions(+)
 
 diff --git a/hw/arm/mpam.c b/hw/arm/mpam.c
-index de8ac07c8c..0026f85db2 100644
+index ffb8d0a828..68ccf7ed67 100644
 --- a/hw/arm/mpam.c
 +++ b/hw/arm/mpam.c
-@@ -264,6 +264,23 @@ typedef struct MPAMMSCState {
-     uint32_t num_partid;
-     uint32_t num_int_partid;
+@@ -266,6 +266,27 @@ typedef struct MPAMMSCState {
      uint8_t num_ris;
-+
-+    /*
-+     * Wired-interrupt GSIVs the board assigned (INTID = SPI + 32).  Zero
-+     * means "no wired interrupt"; the ACPI MPAM table reports them as-is.
-+     */
-+    uint32_t err_gsiv;
-+    uint32_t oflow_gsiv;
-+
-+    /*
-+     * Memory-MSC locator: the NUMA node this instance serves.  UINT16_MAX
-+     * means unset (single-MSC mode covers every memory node instead).
-+     */
-+    uint16_t node;
-+
-+    /* Wired interrupt outputs: [0] error, [1] overflow (level) */
-+    qemu_irq err_irq;
-+    qemu_irq oflow_irq;
  } MPAMMSCState;
  
- /*
-@@ -883,6 +900,8 @@ static void mpam_msc_realize(DeviceState *dev, Error **errp)
-     memory_region_init_io(&s->mr, OBJECT(s), &mpam_msc_ops, s, "mpam_msc",
-                           MPAM_SIZE);
-     sysbus_init_mmio(SYS_BUS_DEVICE(dev), &s->mr);
-+    sysbus_init_irq(SYS_BUS_DEVICE(dev), &s->err_irq);
-+    sysbus_init_irq(SYS_BUS_DEVICE(dev), &s->oflow_irq);
- }
- 
- /*
-@@ -1011,6 +1030,9 @@ static const Property mpam_msc_props[] = {
-     DEFINE_PROP_UINT8("num-ris", MPAMMSCState, num_ris, 1),
-     DEFINE_PROP_UINT32("num-partid", MPAMMSCState, num_partid, 1),
-     DEFINE_PROP_UINT32("num-int-partid", MPAMMSCState, num_int_partid, 0),
-+    DEFINE_PROP_UINT32("err-gsiv", MPAMMSCState, err_gsiv, 0),
-+    DEFINE_PROP_UINT32("oflow-gsiv", MPAMMSCState, oflow_gsiv, 0),
-+    DEFINE_PROP_UINT16("node", MPAMMSCState, node, UINT16_MAX),
- };
- 
- static const Property mpam_msc_cache_props[] = {
-diff --git a/hw/arm/virt.c b/hw/arm/virt.c
-index b6b85bbb50..ee62baaf6d 100644
---- a/hw/arm/virt.c
-+++ b/hw/arm/virt.c
-@@ -2150,6 +2150,98 @@ static void create_virtio_iommu_dt_bindings(VirtMachineState *vms)
-     }
- }
- 
 +/*
-+ * Partitioning geometry for board-created MSCs: 256 request PARTIDs
-+ * narrowed to 32 internal PARTIDs (enables HAS_PARTID_NRW, so resctrl
-+ * reports num_closids=32).
++ * ID narrowing may be in effect.  If it is there is an indirection
++ * table per RIS mapping from part_sel to the internal ID. To make things
++ * more complex, the Partition selection register can directly address
++ * internal IDs. That works for everything other than the ID map itself.
++ * This function pulls the right internal ID out of this complexity
++ * for use in accessing the per_nrw_id structures.
 + */
-+#define MPAM_VIRT_NUM_PARTID     256
-+#define MPAM_VIRT_NUM_INTPARTID  32
-+
-+/*
-+ * Hand a not-yet-realized MSC its two wired interrupt SPIs (error first,
-+ * overflow second -- the sysbus_init_irq() order in hw/arm/mpam.c), and
-+ * record the GSIVs (INTID = SPI + 32) the ACPI MPAM table must report.
-+ */
-+static void mpam_msc_assign_irqs(DeviceState *dev,
-+                                 int *err_spi, int *oflow_spi, int *next_spi)
++static uint32_t mpam_get_nrw_id(MPAMMSCState *s)
 +{
-+    if (*next_spi + 2 > NUM_IRQS) {
-+        error_report("virt: out of SPIs for MPAM MSC interrupts");
-+        exit(1);
++    Mpamf *mpamf = &s->mpamf[s->ris];
++
++    if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_PARTID_NRW)) {
++        return s->part_sel;
 +    }
-+    *err_spi = (*next_spi)++;
-+    *oflow_spi = (*next_spi)++;
-+
-+    object_property_set_int(OBJECT(dev), "err-gsiv", *err_spi + 32,
-+                            &error_fatal);
-+    object_property_set_int(OBJECT(dev), "oflow-gsiv", *oflow_spi + 32,
-+                            &error_fatal);
-+}
-+
-+/* Realize an MSC and wire its MMIO window and interrupt lines. */
-+static void mpam_msc_realize_and_wire(VirtMachineState *vms, DeviceState *dev,
-+                                      int err_spi, int oflow_spi, hwaddr *base)
-+{
-+    sysbus_realize_and_unref(SYS_BUS_DEVICE(dev), &error_fatal);
-+    sysbus_mmio_map(SYS_BUS_DEVICE(dev), 0, *base);
-+    sysbus_connect_irq(SYS_BUS_DEVICE(dev), 0,
-+                       qdev_get_gpio_in(vms->gic, err_spi));
-+    sysbus_connect_irq(SYS_BUS_DEVICE(dev), 1,
-+                       qdev_get_gpio_in(vms->gic, oflow_spi));
-+    *base += MPAM_SIZE;
-+}
-+
-+/* Create one mpam-msc-mem for the given NUMA node and wire it up. */
-+static void create_mpam_msc_mem(VirtMachineState *vms, int node,
-+                                hwaddr *base, int *next_spi)
-+{
-+    DeviceState *dev = qdev_new(TYPE_MPAM_MSC_MEM);
-+    int err_spi, oflow_spi;
-+
-+    object_property_set_uint(OBJECT(dev), "node", node, &error_fatal);
-+    object_property_set_uint(OBJECT(dev), "num-ris", 1, &error_fatal);
-+    object_property_set_uint(OBJECT(dev), "num-partid",
-+                             MPAM_VIRT_NUM_PARTID, &error_fatal);
-+    object_property_set_uint(OBJECT(dev), "num-int-partid",
-+                             MPAM_VIRT_NUM_INTPARTID, &error_fatal);
-+    mpam_msc_assign_irqs(dev, &err_spi, &oflow_spi, next_spi);
-+    mpam_msc_realize_and_wire(vms, dev, err_spi, oflow_spi, base);
-+}
-+
-+static void create_mpam_msc(VirtMachineState *vms)
-+{
-+    /*
-+     * MSC wired interrupts start above the platform bus SPI range:
-+     * two lines per MSC (error + overflow).
-+     */
-+    int next_spi = vms->irqmap[VIRT_PLATFORM_BUS] + PLATFORM_BUS_NUM_IRQS;
-+    hwaddr base = vms->memmap[VIRT_MPAM_MSC].base;
-+    MachineState *ms = MACHINE(vms);
-+
-+    /*
-+     * With no -numa, all RAM is one implicit node 0: a single memory
-+     * MSC with one RIS.  The ACPI locator keeps proximity domain 0 and
-+     * no SRAT is fabricated, so the machine remains non-NUMA-aware.
-+     */
-+    int num_nodes = ms->numa_state->num_nodes ?: 1;
-+
-+    for (int i = 0, count = 0; i < num_nodes; i++) {
-+        /* At most 16 mem MSCs (4-bit selector space, SPI budget) */
-+        if (count >= MPAM_MSC_MAX_NUM_RIS) {
-+            break;
-+        }
-+        /* Without -numa the implicit node owns all RAM. */
-+        if (ms->numa_state->num_nodes &&
-+            ms->numa_state->nodes[i].node_mem <= 0) {
-+            continue;
-+        }
-+
-+        create_mpam_msc_mem(vms, i, &base, &next_spi);
-+        count++;
++    if (s->internal_part_sel) {
++        return s->part_sel;
 +    }
++    return mpamf->cfg_intpartid[s->part_sel];
 +}
 +
- static void create_pcie(VirtMachineState *vms)
+ typedef struct MPAMMSCMemState {
+     MPAMMSCState parent;
+ } MPAMMSCMemState;
+@@ -302,6 +323,7 @@ static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset,
  {
-     hwaddr base_mmio = vms->memmap[VIRT_PCIE_MMIO].base;
-@@ -3278,6 +3370,10 @@ static void machvirt_init(MachineState *machine)
-     create_pcie(vms);
-     create_cxl_host_reg_region(vms);
+     MPAMMSCState *s = MPAM_MSC_DEVICE(opaque);
+     Mpamf *mpamf = &s->mpamf[s->ris];
++    uint32_t nrw_part_sel = mpam_get_nrw_id(s);
  
-+    if (vms->mpam) {
-+        create_mpam_msc(vms);
-+    }
+     switch (offset) {
+     case A_MPAMF_IDR:
+@@ -316,6 +338,13 @@ static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset,
+         return mpamf->iidr;
+     case A_MPAMF_AIDR:
+         return mpamf->aidr;
++    case A_MPAMF_CPOR_IDR:
++        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_CPOR_PART)) {
++            qemu_log_mask(LOG_UNIMP,
++                "MPAM: Unexpected read of CPOR_IDR with no CPOR support\n");
++            return 0;
++        }
++        return mpamf->cpor_idr;
+     case A_MPAMF_PARTID_NRW_IDR: {
+         return mpamf->partid_nrw_idr;
+     }
+@@ -340,6 +369,26 @@ static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset,
+         return mpamf->mbwumon_idr;
+     case A_MPAMCFG_PART_SEL:
+         return mpamf->cfg_part_sel;
++    case A_MPAMCFG_CPBM0...
++        (A_MPAMCFG_CPBM0 + (MPAM_CPBM_WORDS - 1) * 4):
++    {
++        uint32_t cpbm_wd = FIELD_EX32(mpamf->cpor_idr, MPAMF_CPOR_IDR, CPBM_WD);
++        uint32_t array_offset = (offset - A_MPAMCFG_CPBM0) / sizeof(uint32_t);
 +
-     if (aarch64 && firmware_loaded && virt_is_acpi_enabled(vms)) {
-         vms->acpi_dev = create_acpi_ged(vms);
-         vms->generic_error_notifier.notify = virt_generic_error_req;
++        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_CPOR_PART)) {
++            qemu_log_mask(LOG_UNIMP,
++                "MPAM: Unexpected read of CPBM with no CPOR support\n");
++            return 0;
++        }
++
++        if (array_offset * MPAM_PBM_WORD_BITS >= cpbm_wd) {
++            qemu_log_mask(LOG_GUEST_ERROR,
++                          "MPAM: CPBM%d out of range (CPBM_WD %u)\n",
++                          array_offset, cpbm_wd);
++            return 0;
++        }
++        return mpamf->per_nrw_id[nrw_part_sel].cfg_cpbm[array_offset];
++    }
+     default:
+         qemu_log_mask(LOG_UNIMP, "MPAM: Unexpected read of %lx\n", offset);
+         return 0x0;
+@@ -351,6 +400,7 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
+ {
+     MPAMMSCState *s = MPAM_MSC_DEVICE(opaque);
+     Mpamf *mpamf = &s->mpamf[s->ris];
++    uint32_t nrw_part_sel = mpam_get_nrw_id(s);
+ 
+     switch (offset) {
+     case A_MPAMCFG_PART_SEL: {
+@@ -383,6 +433,30 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
+         mpamf->cfg_part_sel = value & MPAMCFG_PART_SEL_WRITE_MASK;
+         return;
+     }
++    case A_MPAMCFG_CPBM0...
++        (A_MPAMCFG_CPBM0 + (MPAM_CPBM_WORDS - 1) * 4):
++    {
++        uint32_t cpbm_wd = FIELD_EX32(mpamf->cpor_idr, MPAMF_CPOR_IDR, CPBM_WD);
++        uint32_t array_offset = (offset - A_MPAMCFG_CPBM0) / sizeof(uint32_t);
++        uint32_t bit = array_offset * MPAM_PBM_WORD_BITS;
++        uint32_t mask;
++
++        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_CPOR_PART)) {
++            qemu_log_mask(LOG_UNIMP,
++                          "MPAM: Unexpected write to CPBM when !HAS_CPOR_PART\n");
++            return;
++        }
++
++        if (bit >= cpbm_wd) {
++            qemu_log_mask(LOG_GUEST_ERROR,
++                          "MPAM: CPBM%d out of range (CPBM_WD %u)\n",
++                          array_offset, cpbm_wd);
++            return;
++        }
++        mask = (uint32_t)MAKE_64BIT_MASK(0, cpbm_wd - bit);
++        mpamf->per_nrw_id[nrw_part_sel].cfg_cpbm[array_offset] = value & mask;
++        return;
++    }
+     default:
+         qemu_log_mask(LOG_UNIMP,
+                       "MPAM: Write to unexpected register Addr %lx Value=%lx\n",
+@@ -538,6 +612,15 @@ static void mpam_msc_cache_realize(DeviceState *dev, Error **errp)
+     }
+ 
+     mpamf_init_common(s, s->num_ris > 1);
++
++    for (int i = 0; i < s->num_ris; i++) {
++        Mpamf *mpamf = &s->mpamf[i];
++
++        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_CPOR_PART, 1);
++
++        mpamf->cpor_idr = FIELD_DP32(mpamf->cpor_idr, MPAMF_CPOR_IDR, CPBM_WD,
++                                     MPAM_CACHE_PART);
++    }
+ }
+ 
+ static const Property mpam_msc_props[] = {
 -- 
 2.34.1
 
