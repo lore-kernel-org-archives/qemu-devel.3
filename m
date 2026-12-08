@@ -1,73 +1,68 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FDBA606A31D
-	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 09:35:43 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fel.cvut.cz header.i=@fel.cvut.cz header.a=rsa-sha256 header.s=felmail header.b=FPEhDMMv
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 957F3606A31D
+	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 09:49:51 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xarbJ-0008Ay-5a; Tue, 08 Dec 2026 04:35:09 -0500
+	id 1xaroc-00028y-Py; Tue, 08 Dec 2026 04:48:54 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pisa@fel.cvut.cz>) id 1xarbH-0008An-C0
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 04:35:07 -0500
-Received: from smtpx.feld.cvut.cz ([147.32.210.153] helo=smtpx.fel.cvut.cz)
- by eggs.gnu.org with esmtps (TLS1.2:DHE_RSA_CHACHA20_POLY1305:256)
- (Exim 4.90_1) (envelope-from <pisa@fel.cvut.cz>) id 1xarbF-0005jx-4w
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 04:35:07 -0500
-Received: from localhost (unknown [192.168.200.27])
- by smtpx.fel.cvut.cz (Postfix) with ESMTP id 9E2D0D755;
- Tue, 08 Dec 2026 10:35:02 +0100 (CET)
-X-Virus-Scanned: IMAP STYX AMAVIS
-Received: from smtpx.fel.cvut.cz ([192.168.200.2])
- by localhost (cerokez-250.feld.cvut.cz [192.168.200.27]) (amavis, port 10060)
- with ESMTP id BBVnT9qIwJX2; Tue,  8 Dec 2026 10:35:01 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fel.cvut.cz;
- s=felmail; t=1796722288;
- bh=qgem+d5J4nDjXHCrdDICyGc2VvDO337GOgHrWm/oy90=;
- h=From:To:Subject:Date:Cc:References:In-Reply-To:From;
- b=FPEhDMMvKYP5GWQMw68qdU8A6RRydeBJReBCg7DGSWdasDqsakqlKvtBlj+D77K8B
- Ac20ic9Oj4qum0mYvhyqnpVdSNDWRqpwd5igkL2f6zFJPgQ9V48dzv3Wkages8QmSZ
- khUXNfAVq5Wsa9DCc+kQduk3SjvLYA5J8/dsAGQruWFShBj4uqVkOd1SgOAiHuEqnW
- DpMM9HrStJ/4x7fEcsiBYI2lxWq2ztnAqV1m0FUY0H9Wk+Hko9aAH1BUgt3tyitpH4
- GghaFngfnw/G8xwn1T7j20sAi4cIlXBjKZlEz2SQEjkaDS3dnpxawpHxzJl8FIpg5p
- E5FsX/4XWGi0A==
-Received: from baree.pikron.com (static-84-242-78-234.bb.vodafone.cz
- [84.242.78.234])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested) (Authenticated sender: pisa)
- by smtpx.fel.cvut.cz (Postfix) with ESMTPSA id 94AE4D92E;
- Tue, 08 Dec 2026 10:31:28 +0100 (CET)
-From: Pavel Pisa <pisa@fel.cvut.cz>
-To: Oscar Alejandro =?utf-8?q?S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Subject: Re: [PATCH 4/5] hw/net/can/ctucan_pci: Convert to Resettable interface
-Date: Tue, 8 Dec 2026 10:31:28 +0100
-User-Agent: KMail/1.9.10
-Cc: qemu-devel@nongnu.org, Francisco Iglesias <francisco.iglesias@amd.com>,
- Vikram Garhwal <vgarhw@gmail.com>, Jason Wang <jasowangio@gmail.com>,
- "Philippe =?utf-8?q?Mathieu-Daud=C3=A9?=" <philmd@oss.qualcomm.com>,
- Peter Maydell <peter.maydell@linaro.org>
-References: <20261202-can-resettable-v1-0-dbfd4515c57f@gmail.com>
- <20261202-can-resettable-v1-4-dbfd4515c57f@gmail.com>
-In-Reply-To: <20261202-can-resettable-v1-4-dbfd4515c57f@gmail.com>
-X-KMail-QuotePrefix: > 
+ (Exim 4.90_1) (envelope-from <maobibo@loongson.cn>)
+ id 1xaroV-00028O-KW
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 04:48:48 -0500
+Received: from mail.loongson.cn ([114.242.206.163])
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <maobibo@loongson.cn>) id 1xaroT-0003m6-O5
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 04:48:47 -0500
+Received: from loongson.cn (unknown [10.40.46.54])
+ by gateway (Coremail) with SMTP id _____8CxvtB40hdrPLMmAA--.1547S3;
+ Tue, 08 Dec 2026 17:48:40 +0800 (CST)
+Received: from fedora.loongson.cn (unknown [127.0.0.1])
+ by front1 (Coremail) with SMTP id qMiowJDxRs1w0hdrxoQ6AA--.36149S4;
+ Tue, 08 Dec 2026 17:48:34 +0800 (CST)
+From: Bibo Mao <maobibo@loongson.cn>
+To: Song Gao <17746591750@163.com>
+Cc: Xianglai Li <lixianglai@loongson.cn>,
+ Jiaxun Yang <jiaxun.yang@flygoat.com>,
+ "Michael S . Tsirkin" <mst@redhat.com>,
+ Igor Mammedov <imammedo@redhat.com>, Ani Sinha <anisinha@redhat.com>,
+ qemu-devel@nongnu.org
+Subject: [PATCH 2/3] hw/loongarch/virt-acpi-build: Enable PCIE native hotplug
+ if ACPI PCI Hotplug is disabled
+Date: Tue,  8 Dec 2026 17:50:09 +0800
+Message-ID: <20261208095010.418913-3-maobibo@loongson.cn>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261208095010.418913-1-maobibo@loongson.cn>
+References: <20261208095010.418913-1-maobibo@loongson.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: Text/Plain;
-  charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
-Message-Id: <202612081031.28257.pisa@fel.cvut.cz>
-Received-SPF: pass client-ip=147.32.210.153; envelope-from=pisa@fel.cvut.cz;
- helo=smtpx.fel.cvut.cz
-X-Spam_score_int: -52
-X-Spam_score: -5.3
-X-Spam_bar: -----
-X-Spam_report: (-5.3 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, NICE_REPLY_A=-1, RCVD_IN_DNSWL_MED=-2.3,
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: qMiowJDxRs1w0hdrxoQ6AA--.36149S4
+X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
+X-Coremail-Antispam: 1Uk129KBj9xXoWrtFW8Ar4UWrW7WF15XF45CFX_yoWfXFc_W3
+ s3Kw1DJw1rZa9F9w1vq34rAry7W3WIvFnakanrXFWkJas5Zr1UGFZrWwnxZFy2k3y5Cw4f
+ Jayqvr15ur13CosvyTuYvTs0mTUanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUj1kv1TuYvT
+ s0mT0YCTnIWjqI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUI
+ cSsGvfJTRUUUb28YFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20x
+ vaj40_Wr0E3s1l1IIY67AEw4v_Jrv_JF1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
+ w2x7M28EF7xvwVC0I7IYx2IY67AKxVW8JVW5JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
+ W8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
+ 6r4UJVWxJr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27w
+ Aqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jw0_WrylYx0Ex4A2jsIE
+ 14v26r4j6F4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCF04k20xvY0x
+ 0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E
+ 7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcV
+ C0I7IYx2IY67AKxVWUCVW8JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF
+ 04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7
+ CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07josjUUUUUU=
+Received-SPF: pass client-ip=114.242.206.163; envelope-from=maobibo@loongson.cn;
+ helo=mail.loongson.cn
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_NONE=-0.0001,
  SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -80,92 +75,38 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,NICE_REPLY_A,
-	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Dear Oscar,
+Here check whether ACPI PCI Hot-plug is supported or not, and enable
+PCIE native hotplug if it is disabled.
 
-thanks for the contribution and I am confirming plea
-to Philippe or Peter to push change into mainline
+Signed-off-by: Bibo Mao <maobibo@loongson.cn>
+---
+ hw/loongarch/virt-acpi-build.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-On Wednesday 02 of December 2026 21:06:38 Oscar Alejandro S=C3=A1nchez Luce=
-ro=20
-wrote:
-> Replace the deprecated device_class_set_legacy_reset() with the
-> Resettable interface by implementing the hold phase in
-> ctucan_pci_reset_hold().
->
-> Signed-off-by: Oscar Alejandro S=C3=A1nchez Lucero <aleszlucero@gmail.com>
+diff --git a/hw/loongarch/virt-acpi-build.c b/hw/loongarch/virt-acpi-build.c
+index c560f25c0b..e8a939b2d2 100644
+--- a/hw/loongarch/virt-acpi-build.c
++++ b/hw/loongarch/virt-acpi-build.c
+@@ -371,6 +371,11 @@ build_la_ged_aml(Aml *dsdt, MachineState *machine)
+ 
+ static void build_pci_device_aml(Aml *scope, LoongArchVirtMachineState *lvms)
+ {
++    bool acpi_pcihp;
++
++    acpi_pcihp = object_property_get_bool(OBJECT(lvms->acpi_ged),
++                                          ACPI_PM_PROP_ACPI_PCIHP_BRIDGE, NULL);
++    lvms->gpex.pci_native_hotplug = !acpi_pcihp;
+     acpi_dsdt_add_gpex(scope, &lvms->gpex);
+ }
+ 
+-- 
+2.54.0
 
-Tested-by: Pavel Pisa <pisa@fel.cvut.cz>
-
-I am not expert for the QEMU core changes
-and plans but the building PCI_DEVICE_CLASS above
-RESETTABLE_CLASS seems logical to me and if
-it is agreed on by core developers you have
-my
-
-Acked-by: Pavel Pisa <pisa@fel.cvut.cz>
-
-Best wishes,
-
-Pavel
-
-> ---
->  hw/net/can/ctucan_pci.c | 7 ++++---
->  1 file changed, 4 insertions(+), 3 deletions(-)
->
-> diff --git a/hw/net/can/ctucan_pci.c b/hw/net/can/ctucan_pci.c
-> index 4065477..0363827 100644
-> --- a/hw/net/can/ctucan_pci.c
-> +++ b/hw/net/can/ctucan_pci.c
-> @@ -77,9 +77,9 @@ struct CtuCanPCIState {
->      CanBusState     *canbus[CTUCAN_PCI_CORE_COUNT];
->  };
->
-> -static void ctucan_pci_reset(DeviceState *dev)
-> +static void ctucan_pci_reset_hold(Object *obj, ResetType type)
->  {
-> -    CtuCanPCIState *d =3D CTUCAN_PCI_DEV(dev);
-> +    CtuCanPCIState *d =3D CTUCAN_PCI_DEV(obj);
->      int i;
->
->      for (i =3D 0 ; i < CTUCAN_PCI_CORE_COUNT; i++) {
-> @@ -240,6 +240,7 @@ static void ctucan_pci_instance_init(Object *obj)
->  static void ctucan_pci_class_init(ObjectClass *klass, const void *data)
->  {
->      DeviceClass *dc =3D DEVICE_CLASS(klass);
-> +    ResettableClass *rc =3D RESETTABLE_CLASS(klass);
->      PCIDeviceClass *k =3D PCI_DEVICE_CLASS(klass);
->
->      k->realize =3D ctucan_pci_realize;
-> @@ -253,7 +254,7 @@ static void ctucan_pci_class_init(ObjectClass *klass,
-> const void *data) dc->desc =3D "CTU CAN PCI";
->      dc->vmsd =3D &vmstate_ctucan_pci;
->      set_bit(DEVICE_CATEGORY_MISC, dc->categories);
-> -    device_class_set_legacy_reset(dc, ctucan_pci_reset);
-> +    rc->phases.hold =3D ctucan_pci_reset_hold;
->  }
->
->  static const TypeInfo ctucan_pci_info =3D {
-
-
-=2D-=20
-                Pavel Pisa
-    phone:      +420 603531357
-    e-mail:     pisa@cmp.felk.cvut.cz
-    Department of Control Engineering FEE CVUT
-    Karlovo namesti 13, 121 35, Prague 2
-    university: http://control.fel.cvut.cz/
-    personal:   http://cmp.felk.cvut.cz/~pisa
-    social:     https://social.kernel.org/ppisa
-    projects:   https://www.openhub.net/accounts/ppisa
-    CAN related:http://canbus.pages.fel.cvut.cz/
-    RISC-V education: https://comparch.edu.cvut.cz/
-    Open Technologies Research Education and Exchange Services
-    https://gitlab.fel.cvut.cz/otrees/org/-/wikis/home
 
