@@ -1,91 +1,91 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33F84606A31D
-	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 22:59:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D3C9606A334
+	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 22:59:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mRCMuZnN;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jnbWVrlt
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QXOGgGHe;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VyNZZfWx
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xb48l-0002hN-KF; Tue, 08 Dec 2026 17:58:31 -0500
+	id 1xb48t-0002o4-UA; Tue, 08 Dec 2026 17:58:39 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
- id 1xb48g-0002eh-Lo
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 17:58:27 -0500
+ id 1xb48f-0002ed-IH
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 17:58:25 -0500
 Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
- id 1xb48e-0000rF-TH
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 17:58:26 -0500
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+ id 1xb48d-0000qs-LK
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 17:58:25 -0500
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B8KkD6x3255927
- for <qemu-devel@nongnu.org>; Tue, 8 Dec 2026 22:58:23 GMT
+ 6B8KkCEh3770066
+ for <qemu-devel@nongnu.org>; Tue, 8 Dec 2026 22:58:21 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:date:from:in-reply-to:message-id
- :mime-version:references:subject:to; s=qcppdkim1; bh=YIiRpGGVIOL
- sKemfI2acR/7YgANRs0qKEOdTtZS+vBw=; b=mRCMuZnNrPB56F2hacVIY9QWtoe
- P+YMbVEorMgzWfWFBa/XJonRQXGn202GsPoTjJgxtz1P0xqWoptlo3gmUkZEVna8
- SpudFCrCy+MxmD53IPtZbDDn/WKnp7PIWETRO+pqyRWYtqz94Py14K8kg+hR5zXu
- 93mSqgfH3WcNnM6JpCWCXFut80JbHzo2KVxiJVrhen2ypkzyojw7cHj5tABKALb2
- qE6XvUkLInwULzxBMZYayeo054ursM61W3z/GB5N7gJJupI6vkp8qnqg/WQ9Qaat
- 5HIqp8cplM1Htw+fh5PeLqTWFnlcUndU/xlmvo2yOO2EQJ/WyhUy6niGvTg==
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com
- [74.125.82.200])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jedfpbey9-1
+ :mime-version:references:subject:to; s=qcppdkim1; bh=fECiVAmXWZd
+ H9eLw1FeB9k7hLwnraJYLcD57pcTX3F4=; b=QXOGgGHeBibBU94PQiUtjQtqzwX
+ TP7yu/obEQObDBh1DgEzFNkALyaiEt7FWTyZrdz2IXAFVE6zC1tA4OUjg3SQvQkV
+ u/vrE9N77Vls28SFB6B0AtuiGu6T8P4rJBU1LUEEokXfCUhAqX14Mn/GGoqQsh+s
+ 5wExLSmXk/TGS9SFQI4nGgYEmjwymP4QusK6nqNQ+NHIuKYqSc3YiOrdg/PJMN0S
+ ISY4ei0ZUGkCfkA+Uacgaks+4ajWMise24Ur4fWNEaIEAdGRDNK/TthU3c47MpBs
+ XxO9Vlj/qqL07xASyeB0zemau8VO57h4rb3jZmzEkkIsrCvYDvU4W2Nh7kg==
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com
+ [74.125.82.198])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jeres8kg4-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Tue, 08 Dec 2026 22:58:23 +0000 (GMT)
-Received: by mail-dy1-f200.google.com with SMTP id
- 5a478bee46e88-387568f8f14so386020eec.1
- for <qemu-devel@nongnu.org>; Tue, 08 Dec 2026 14:58:23 -0800 (PST)
+ for <qemu-devel@nongnu.org>; Tue, 08 Dec 2026 22:58:21 +0000 (GMT)
+Received: by mail-dy1-f198.google.com with SMTP id
+ 5a478bee46e88-386a0f79047so444817eec.1
+ for <qemu-devel@nongnu.org>; Tue, 08 Dec 2026 14:58:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796770703; x=1797375503; darn=nongnu.org;
+ d=oss.qualcomm.com; s=google; t=1796770700; x=1797375500; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=YIiRpGGVIOLsKemfI2acR/7YgANRs0qKEOdTtZS+vBw=;
- b=jnbWVrlt9u/VHH+phP6tIu8wFWWiuG5QPOfY+g0yaNkkUAIEz/erDgLl4nNZFjBGKV
- i6o1Sn5Hw2Q11jOAHcsM6uxK7iGDVb8yVHuFe0tBbMNmVqCRcLq4ymJKtMGO0r1hvBIC
- o2WVy2VN9oCoXXv/HCXjjDSNJR+iFlmRzT0ppCGAV4ysJvQ+N6+M+xomeoo9lyJzA7my
- U/gdib5YmIp8OBWSFJYezFPgWCjv/EQWwHdNC+15rcuvU/jGPIIT2yRLmOYnMOgVBrjl
- WAS3wsqRXGmOXLhjIJBPsr1FdfhKbAJpzR6iOMjdE4HpcMKreaKIzOS6+kQq4+TqPxof
- Slrw==
+ bh=fECiVAmXWZdH9eLw1FeB9k7hLwnraJYLcD57pcTX3F4=;
+ b=VyNZZfWxUa01WdpC1t8RvQ657kUOhBCgdcV305ashPI4biqSnDWV/V6EOjc/iTJ9jZ
+ MB5GHxY3Slko5/LYL3SYlFYQL+awJQoqzz05NSNbb73qBmWjkNsq7s4s3gPHxKZM8zd6
+ F0sPTKmdnrrNCliTlOA/1d6HGCDOt+HMONManixdL2jBr4EPwe1dYgOHDqzF3foGnFR7
+ /bXsCtFgWl5v+3aKq+1cBFidygLArg1WwlAYG/Iuj8KYR5y0NKzHjytQtqmFMB/WT5zG
+ aYx+9KPgecd0mBifpb9TYi40UrskaBit7yOnmA63YkxR0ikjc4huTt0/fLO2snPqLeIY
+ GSxQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796770703; x=1797375503;
+ d=1e100.net; s=20260707; t=1796770700; x=1797375500;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=YIiRpGGVIOLsKemfI2acR/7YgANRs0qKEOdTtZS+vBw=;
- b=IYEWWUyrag0Bg4RmE9NS8DAh8L5Jp0+Km+4S6FH6ZugsUxOED3WmFREHdBfjHqyQIy
- sxF6Hf5j5wH8Xrp5GlV4zZEI7RQ/VI4pHR2kEYnt07vO0Y1jPU1hoZ+JqQVzPBB4osWu
- LeZJo9eCIZ0GSqb+wFsqI/cjZsjazSLH06wFTBrwtf9EVI8i7sChiSKPy7ZlYnZPR2VM
- 1w1ZH/0ELllLDx5mLrk5/OEJPkDC1fzcik42tkRQBjWhSIefDtbNCI5zUzfC2q+9RlMD
- zY484YY041nHj/VMz7hzMqLnjFZcHeZb+nFjnpgu8/EemyQeyPGY5h+AoOs7a/RGuR5i
- x9JA==
-X-Gm-Message-State: AB4q+uFy6XbfW6Xz3u2Gluyvlg0Rhqm2QSQnjSW4V5EZ9Oyo94/ZTpkw
- WAtGW3Z+BUfeN3gCEaN1Zibdf3/sWzYVpd/FvcV4mUok3tIw2wVWJwZaoW+8sgdgmn8TQMHtu8l
- JalNkTrxDUoCuVg5MLGOhdNvcHg6/f0nZTF/8M9CgleLihYdRGIUohEt2A9KpTtM+aw==
-X-Gm-Gg: AZFdTZd9AqR5CPW2mYFboMqSA8kjm62UucDlfenDEydIpnXlLquQinLIFSv4yS0Ihz5
- ibOAnpCqC4lCYmNEd3QbPhRVo2D+fzliJNhYQf60Kx8M6nSfuX3TMoOaJo4wKCYjscg9rupTGu2
- AzXJ6icJ018rzHGaXaqqgnHfYxhK66rbmmQPPTShM4Fx8oDfQDvkTseW5FdwEGf3Shoto1HC38q
- 9BKfxQMCF0RQjCe/gk8hbJ6g1kIzzywBg0CPJJ1fgcWpja5+o1U036Eoc2Mr8feziV5w4GAZqo6
- YvO8NbViMQ1JU1eB1Z9cSXXN0VI3A8qXmMXsnj11pT9WeYmS/yZBRg3UNATcijDDa43VTobplpS
- iaqXM1GSVPTbTFlLo+WfQpmTTY1vStjNRRE7RZfx5CbGeefBqjPnq+o+zrmz12pCbvT0V9fTX3/
- ZIFvhjHSS42J8U4wpVvXQsKv9Cdl1cNOnvHg==
-X-Received: by 2002:a05:7300:b905:b0:384:3123:a0cb with SMTP id
- 5a478bee46e88-389bc3af106mr1196815eec.27.1796770702634; 
- Tue, 08 Dec 2026 14:58:22 -0800 (PST)
-X-Received: by 2002:a05:7300:b905:b0:384:3123:a0cb with SMTP id
- 5a478bee46e88-389bc3af106mr1196781eec.27.1796770702090; 
- Tue, 08 Dec 2026 14:58:22 -0800 (PST)
+ bh=fECiVAmXWZdH9eLw1FeB9k7hLwnraJYLcD57pcTX3F4=;
+ b=HdzTYou1E7bF/F1V0WAfPuGeDX7kE6RLWLPSxS2YMmAEOIEOAKSb7NU+CzxguhYvD1
+ LwzaeKj01ZG1SM9OxFzZ6xKCV9DzVT4pI9uTgl30YdjxQAbAIabeodu4Zx08NqdLGBgg
+ QlbZ6LmqOcrFpv+R2fvjwpVuFQuZYhlv2x5hDAB/JrU0BBqcJb0R7Gb/RNRCNqVh9q/M
+ RO+jLrVN8k2j0VRZM6jC6yXqG/f22YImEAaSzKiVH0CGhTKpJc2LldeHlcRcyBxevKKM
+ BDq2EQnqGvybuaTLWu6Ow3wtPGOlP7aILzi3M0YP4KhvusDUTceTaAFxqshw/nU49c/7
+ wmjw==
+X-Gm-Message-State: AB4q+uE/yxQYb9Q2qVR3IsDuTgb+76lPpPt3baxlHYtQ3L73foNN6/xj
+ RN7NlnPH5Xw2CPWMg17NWmYA/MIzlYqyzVGhsJOtoKcuqRkOk8V9TZQsFICHm6vg5Wo3map4aGM
+ +tE/6Uv6Vd6qn25fz/j219IOXWlsrxNydFGZT4lmtC5F7Lv6vkUZ6V5g0nGNyCLUUxA==
+X-Gm-Gg: AZFdTZcjMSC5Wz90SQbYssl9ySIXGndyUTk4DssK3h7/HVTlSzl8aH0JEcQwLqlL6Dq
+ 8+UWL+ZQGqVXDCSmxwXEOCrzSxUoGIxnN1xKENSmE4XuiZ9FRWCLUV6Qd68GuL5QW18VR2kj2/f
+ fKa1Qtv/QYTj/9BP94T9lqlZfgT1oIs+Qv9t0fjkI4H+v/sMqLZJTeJ7FZHp/kiQBMbj1zlWQO2
+ Qa1yKHwX74bn4jbTmEn/exJ2bO1ZTQDt1YKqfYBAcjo+P2wHMOdPJxSGiE+2piVFBDEnDyJj3pn
+ kfAco/rWELClcrHJt6RkA/IqEfXdL75t2LPm+zxLLJQRY4Djfz7FiDLJCkR2mA1dwxhZLJL43LQ
+ FRTTUEOhzdqf71ux/iPaAfpyewR5VQLlDmiRmVdJ+Ac8SnkOGZdRi2Li03ujgs1QQX/FpbfLhi6
+ 26G/DR/YfRfNOmMcvD8tqYaQEiwD++luMCNA==
+X-Received: by 2002:a05:693c:23ca:b0:385:5b47:8aad with SMTP id
+ 5a478bee46e88-389bc5d3195mr742952eec.19.1796770700521; 
+ Tue, 08 Dec 2026 14:58:20 -0800 (PST)
+X-Received: by 2002:a05:693c:23ca:b0:385:5b47:8aad with SMTP id
+ 5a478bee46e88-389bc5d3195mr742932eec.19.1796770699835; 
+ Tue, 08 Dec 2026 14:58:19 -0800 (PST)
 Received: from debian.qualcomm.com (192-80-163-190.dyn.novuscom.net.
  [192.80.163.190]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-389bef23cdbsm1148312eec.4.2026.12.08.14.58.21
+ 5a478bee46e88-389bef23cdbsm1148312eec.4.2026.12.08.14.58.18
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Dec 2026 14:58:21 -0800 (PST)
+ Tue, 08 Dec 2026 14:58:19 -0800 (PST)
 From: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
 To: qemu-devel@nongnu.org
 Cc: Peter Maydell <peter.maydell@linaro.org>,
@@ -96,42 +96,42 @@ Cc: Peter Maydell <peter.maydell@linaro.org>,
  Paolo Bonzini <pbonzini@redhat.com>,
  "Edgar E. Iglesias" <edgar.iglesias@gmail.com>,
  Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-Subject: [PATCH 12/15] hw/dma/rc4030: use own AddressSpace as DMA translation
- target
-Date: Tue,  8 Dec 2026 15:57:58 -0700
-Message-ID: <20261208225801.1458801-13-pierrick.bouvier@oss.qualcomm.com>
+Subject: [PATCH 10/15] hw/dma/sifive_pdma: use own AddressSpace for DMA
+Date: Tue,  8 Dec 2026 15:57:56 -0700
+Message-ID: <20261208225801.1458801-11-pierrick.bouvier@oss.qualcomm.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261208225801.1458801-1-pierrick.bouvier@oss.qualcomm.com>
 References: <20261208225801.1458801-1-pierrick.bouvier@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA4NCBTYWx0ZWRfX66ZlLh8u8GZS
- WfS3zAKcxD5hptrFWrrj8ZeNk7RRMlCZsUcYnMC2yiRs6xeNcQjqOah1pcR/zUsrgUVc0Jq6yUR
- mqzppRLBE8a11RxxTovPxq+SmdZwc64=
-X-Proofpoint-GUID: 9TQNfjbPZM7JyX7mDiw_I6WQYnRsPcqd
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA4NCBTYWx0ZWRfXxXI/FyHkbbpD
- tdhuLTvZMfRDQ/uvsl9HjJCUjR/T7h8kMxsRUouBgmphmQQSaRmjb+uCFmJ43FdXzf+sCDx14+E
- TBg6B/UWjL4LpmVmNOo9YekQbjS7L+u9AbaMU5k3CWVkb3ArDnIHopEzTQuKLBLbemzwUE5KLev
- Hsi7XKpCJGB4LWfv2hnPM9ON600owln0giaUXFMPhufFsCaa1tzgeP/mxOzlVZCuBN0zYUL9qk4
- Kyagjxgw74832lZEAY4tx+LFB3/59wBHP+/MPAXvHVkP1GCNdbsQ9FTrqaABG72I4e3/5DYt6EC
- FZ+ZIXCli3K1iefs7KhgWeakqxP1622PWJBWV1XZTLO1TXYjPpyMvDZv+A/nW7d8cG6xXHwRI5Z
- aDxKPtAq1/9Whm1G8gdnKpQpcgCCrZVujrv50t3S4d9j0+7OZWnq0urfWBKNmMVqtJZUGjqHViU
- peNAV1L14aLeIYRQfwQ==
-X-Proofpoint-ORIG-GUID: 9TQNfjbPZM7JyX7mDiw_I6WQYnRsPcqd
-X-Authority-Analysis: v=2.4 cv=CLG/zhrD c=1 sm=1 tr=0 ts=6b188b8f cx=c_pps
- a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=9852oil1ID9t5xBSyQ/BEA==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA4NCBTYWx0ZWRfXyU4XeJ+iiSs2
+ OSmdIgthBL+gE4azJvTQHd2ud3E/UaMUixq9B41WZsgNdBDz3S0/gaUqlpyjuHRX3JWOd3oDYDI
+ 0Yjcbl9Ty3i7lwV9FBHf9eeVxhfe6ag=
+X-Proofpoint-ORIG-GUID: GkF6MUfue6Q73oxfFbXdsoSZZDQMlaJl
+X-Authority-Analysis: v=2.4 cv=brvZl0ai c=1 sm=1 tr=0 ts=6b188b8d cx=c_pps
+ a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=9852oil1ID9t5xBSyQ/BEA==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=EUspDBNiAAAA:8
- a=Rs9AqVQTKjPkQ6QMOGQA:9 a=6Ab_bkdmUrQuMsNx7PHu:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=EUspDBNiAAAA:8
+ a=42LYHhnv774eiK6v0egA:9 a=bBxd6f-gb0O0v-kibOvt:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA4NCBTYWx0ZWRfXwpF6tSwedGc+
+ ZqrQhL6IJvMtNDP26g5kxqFQkM5Z4uBch3IjN5I6PtNDaBOvqZAlGGYSyOG9JAP7phG5Lb9R/Ep
+ vGNl0BxGYnU6QI5v36MngbCE3VVFKZjrLxw5wvJQvbdiSzZN4dvb+i3hoQTTPp2pxkoUDG2/BMI
+ sd2zIXZ8WawdAznxozVfK5kGzqpvkfipK2GDiXZBQ3vQM003ywZgVv+Y7hlcFm1FeQzPRssndD/
+ TDBZsiaxNbatNgRCvYmESNq/i2FXXG73zc/Z1DeBhb4TxH+7gd8TpReq+s11sj8UJnVQGP5vG7w
+ eFkw2F+xMuQ3yLD+vSsVeQqveDi6H75s06XndTZbdGqH0cTmFhwULKDlY0phSMgY5A9HYcrQtK3
+ CCiQ1qmRx5X9eM8V7uKYrpUGlS0c85i/yx0/gl9C135yfkwlhSbyXVXVuYA8mJ1AWDT1WitqLFd
+ rO5JlhGgQuEfYWxBUzg==
+X-Proofpoint-GUID: GkF6MUfue6Q73oxfFbXdsoSZZDQMlaJl
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 lowpriorityscore=0 bulkscore=0 adultscore=0 suspectscore=0
- impostorscore=0 spamscore=0 malwarescore=0 priorityscore=1501 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080084
+ clxscore=1015 suspectscore=0 phishscore=0 priorityscore=1501
+ lowpriorityscore=0 bulkscore=0 impostorscore=0 adultscore=0 spamscore=0
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612080084
 Received-SPF: pass client-ip=205.220.168.131;
  envelope-from=pierrick.bouvier@oss.qualcomm.com;
  helo=mx0a-0031df01.pphosted.com
@@ -160,70 +160,89 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-rc4030 translates DMA into the global address_space_memory, and writes to
-memory through physical_memory_write. Create a private AddressSpace for
-that, from system memory.
+Replace global address_space_memory with a private address space,
+created from system memory.
 
 Signed-off-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
 ---
- hw/dma/rc4030.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ hw/dma/sifive_pdma.c         | 24 +++++++++++++++++++-----
+ include/hw/dma/sifive_pdma.h |  1 +
+ 2 files changed, 20 insertions(+), 5 deletions(-)
 
-diff --git a/hw/dma/rc4030.c b/hw/dma/rc4030.c
-index 546ff67908a..f535bb6c2c8 100644
---- a/hw/dma/rc4030.c
-+++ b/hw/dma/rc4030.c
-@@ -34,7 +34,6 @@
- #include "qemu/log.h"
- #include "qemu/module.h"
- #include "system/address-spaces.h"
+diff --git a/hw/dma/sifive_pdma.c b/hw/dma/sifive_pdma.c
+index c4d2c77beac..7c98af45956 100644
+--- a/hw/dma/sifive_pdma.c
++++ b/hw/dma/sifive_pdma.c
+@@ -30,7 +30,7 @@
+ #include "exec/cpu-common.h"
+ #include "migration/vmstate.h"
+ #include "system/dma.h"
 -#include "system/physmem.h"
- #include "trace.h"
- #include "qom/object.h"
++#include "system/address-spaces.h"
+ #include "hw/dma/sifive_pdma.h"
  
-@@ -100,6 +99,7 @@ struct rc4030State {
-     /* whole DMA memory region, root of DMA address space */
-     IOMMUMemoryRegion dma_mr;
-     AddressSpace dma_as;
-+    AddressSpace sysmem_as;
+ #define DMA_CONTROL         0x000
+@@ -122,16 +122,20 @@ static void sifive_pdma_run(SiFivePDMAState *s, int ch)
+     s->chan[ch].exec_src = src;
  
-     MemoryRegion iomem_chipset;
-     MemoryRegion iomem_jazzio;
-@@ -304,7 +304,8 @@ static void rc4030_write(void *opaque, hwaddr addr, uint64_t data,
-         if (s->cache_ltag == 0x80000001 && s->cache_bmask == 0xf0f0f0f) {
-             hwaddr dest = s->cache_ptag & ~0x1;
-             dest += (s->cache_maint & 0x3) << 3;
--            physical_memory_write(dest, &val, 4);
-+            address_space_write(&s->sysmem_as, dest, MEMTXATTRS_UNSPECIFIED,
-+                                &val, 4);
-         }
-         break;
-     /* Remote Speed Registers */
-@@ -503,7 +504,7 @@ static IOMMUTLBEntry rc4030_dma_translate(IOMMUMemoryRegion *iommu, hwaddr addr,
- {
-     rc4030State *s = container_of(iommu, rc4030State, dma_mr);
-     IOMMUTLBEntry ret = {
--        .target_as = &address_space_memory,
-+        .target_as = &s->sysmem_as,
-         .iova = addr & ~(DMA_PAGESIZE - 1),
-         .translated_addr = 0,
-         .addr_mask = DMA_PAGESIZE - 1,
-@@ -691,6 +692,7 @@ static void rc4030_realize(DeviceState *dev, Error **errp)
-                              TYPE_RC4030_IOMMU_MEMORY_REGION,
-                              o, "rc4030.dma", 4 * GiB);
-     address_space_init(&s->dma_as, MEMORY_REGION(&s->dma_mr), "rc4030-dma");
-+    address_space_init(&s->sysmem_as, get_system_memory(), "rc4030-sysmem");
+     for (n = 0; n < bytes / size; n++) {
+-        physical_memory_read(s->chan[ch].exec_src, buf, size);
+-        physical_memory_write(s->chan[ch].exec_dst, buf, size);
++        address_space_read(&s->dma_as, s->chan[ch].exec_src,
++                           MEMTXATTRS_UNSPECIFIED, buf, size);
++        address_space_write(&s->dma_as, s->chan[ch].exec_dst,
++                            MEMTXATTRS_UNSPECIFIED, buf, size);
+         s->chan[ch].exec_src += size;
+         s->chan[ch].exec_dst += size;
+         s->chan[ch].exec_bytes -= size;
+     }
+ 
+     if (remainder) {
+-        physical_memory_read(s->chan[ch].exec_src, buf, remainder);
+-        physical_memory_write(s->chan[ch].exec_dst, buf, remainder);
++        address_space_read(&s->dma_as, s->chan[ch].exec_src,
++                           MEMTXATTRS_UNSPECIFIED, buf, remainder);
++        address_space_write(&s->dma_as, s->chan[ch].exec_dst,
++                            MEMTXATTRS_UNSPECIFIED, buf, remainder);
+         s->chan[ch].exec_src += remainder;
+         s->chan[ch].exec_dst += remainder;
+         s->chan[ch].exec_bytes -= remainder;
+@@ -465,6 +469,15 @@ static void sifive_pdma_realize(DeviceState *dev, Error **errp)
+     for (i = 0; i < SIFIVE_PDMA_IRQS; i++) {
+         sysbus_init_irq(SYS_BUS_DEVICE(dev), &s->irq[i]);
+     }
++
++    address_space_init(&s->dma_as, get_system_memory(), "sifive-pdma");
++}
++
++static void sifive_pdma_unrealize(DeviceState *dev)
++{
++    SiFivePDMAState *s = SIFIVE_PDMA(dev);
++
++    address_space_destroy(&s->dma_as);
  }
  
- static void rc4030_unrealize(DeviceState *dev)
-@@ -700,6 +702,7 @@ static void rc4030_unrealize(DeviceState *dev)
-     timer_free(s->periodic_timer);
+ static void sifive_pdma_class_init(ObjectClass *klass, const void *data)
+@@ -473,6 +486,7 @@ static void sifive_pdma_class_init(ObjectClass *klass, const void *data)
  
-     address_space_destroy(&s->dma_as);
-+    address_space_destroy(&s->sysmem_as);
-     object_unparent(OBJECT(&s->dma_mr));
+     dc->desc = "SiFive Platform DMA controller";
+     dc->realize = sifive_pdma_realize;
++    dc->unrealize = sifive_pdma_unrealize;
  }
  
+ static const TypeInfo sifive_pdma_info = {
+diff --git a/include/hw/dma/sifive_pdma.h b/include/hw/dma/sifive_pdma.h
+index 34494ec6014..763f6bfcbcc 100644
+--- a/include/hw/dma/sifive_pdma.h
++++ b/include/hw/dma/sifive_pdma.h
+@@ -46,6 +46,7 @@ struct sifive_pdma_chan {
+ typedef struct SiFivePDMAState {
+     SysBusDevice parent;
+     MemoryRegion iomem;
++    AddressSpace dma_as;
+     qemu_irq irq[SIFIVE_PDMA_IRQS];
+ 
+     struct sifive_pdma_chan chan[SIFIVE_PDMA_CHANS];
 -- 
 2.47.3
 
