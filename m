@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ED0B606A32D
-	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 03:59:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18649606A31D
+	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 04:00:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=zNuvwDFJ
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=GRrtfvr1
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xamMF-0008En-OC; Mon, 07 Dec 2026 22:59:15 -0500
+	id 1xamMa-00004z-9p; Mon, 07 Dec 2026 22:59:36 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xamLN-00080M-Eh; Mon, 07 Dec 2026 22:58:21 -0500
-Received: from canpmsgout12.his.huawei.com ([113.46.200.227])
+ id 1xamLV-00083C-Ln; Mon, 07 Dec 2026 22:58:29 -0500
+Received: from canpmsgout08.his.huawei.com ([113.46.200.223])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xamLJ-0002AB-Sf; Mon, 07 Dec 2026 22:58:21 -0500
+ id 1xamLQ-0002BQ-QV; Mon, 07 Dec 2026 22:58:29 -0500
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
  c=relaxed/relaxed; q=dns/txt; h=From;
- bh=XAkXelA9AJbv1Zqt4VjRAfGf+vnnf7fD4wKa5QyJHRk=;
- b=zNuvwDFJHmwlPxhXcAbR/+v86/nYYgIA5b31meoJtKVML90RnxCHEdoyACtBxxzGAkbwxzprj
- bgBFFeJkfBjnBR6wh0SVceYU3lPI1QoHxygkrhsZH8erhLeLtMIFpukGauF+r84ovc3mwN7/m8F
- sQptmFwKjUvI9pqfj83S0to=
-Received: from mail.maildlp.com (unknown [172.19.163.15])
- by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jk4tM2hBYznTw2;
- Tue,  8 Dec 2026 11:57:31 +0800 (CST)
+ bh=VGko5mAumU8ZQgHRb5bemHakd5Hxe6yFpfUR0i/OwUo=;
+ b=GRrtfvr194X0QhNNhB++C4ozFrc/094Dlc65xotOr2ZCfcZFJmyND+cVtF7nDfnrBwLITqz0y
+ aBClHL8myungIzNcWVvZSpVMttjXSYcmyC7H7a2U7c6dm7TCbncXcnnOY4WAEMwyLkWBu7rHzSg
+ W/ZVsk9zrf8ymZUGCF0Z1TU=
+Received: from mail.maildlp.com (unknown [172.19.163.200])
+ by canpmsgout08.his.huawei.com (SkyGuard) with ESMTPS id 4jk4sS43FGzmV7g;
+ Tue,  8 Dec 2026 11:56:44 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
- by mail.maildlp.com (Postfix) with ESMTPS id F1AF0405A0;
- Tue,  8 Dec 2026 11:58:12 +0800 (CST)
+ by mail.maildlp.com (Postfix) with ESMTPS id AED964055B;
+ Tue,  8 Dec 2026 11:58:18 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 8 Dec
- 2026 11:58:12 +0800
+ 2026 11:58:17 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <mst@redhat.com>, <imammedo@redhat.com>, <anisinha@redhat.com>,
@@ -41,9 +41,9 @@ To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <michael.roth@amd.com>, <eblake@redhat.com>, <farosas@suse.de>,
  <lvivier@redhat.com>, <qemu-arm@nongnu.org>, <qemu-devel@nongnu.org>,
  <fustini@kernel.org>, <jic23@kernel.org>
-Subject: [PATCH v2 07/29] hw/arm/mpam: Add MPAM MSC register map
-Date: Tue, 8 Dec 2026 11:57:51 +0800
-Message-ID: <20261208035813.3983305-8-ruanjinjie@huawei.com>
+Subject: [PATCH v2 19/29] hw/arm/virt: Add the mpam machine property
+Date: Tue, 8 Dec 2026 11:58:03 +0800
+Message-ID: <20261208035813.3983305-20-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261208035813.3983305-1-ruanjinjie@huawei.com>
 References: <20261208035813.3983305-1-ruanjinjie@huawei.com>
@@ -53,15 +53,15 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
  kwepemk200008.china.huawei.com (7.202.194.74)
-Received-SPF: pass client-ip=113.46.200.227;
- envelope-from=ruanjinjie@huawei.com; helo=canpmsgout12.his.huawei.com
+Received-SPF: pass client-ip=113.46.200.223;
+ envelope-from=ruanjinjie@huawei.com; helo=canpmsgout08.his.huawei.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
 X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- UPPERCASE_50_75=0.008 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -76,317 +76,203 @@ Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UPPERCASE_50_75,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+Add the mpam=on machine property, which enables MSC emulation for the
+virt board.  Alongside the property itself this reserves the MSC MMIO
+window (16 KiB per MSC, 256 slots at 0x0b006000).  MSC creation
+arrives with the later patches.
 
-Declare the register layout of an MPAM 1.1 Memory System Component
-(IHI 0099 sections 4-6) with registerfields macros: the offsets, the
-field positions and the write masks for the fields software may
-program.  These are declarations only; the behaviour arrives with the
-patches that implement each register group.
+The MPAM ACPI table cross-references PPTT cache nodes by Cache ID, so
+with mpam=on and no -smp-cache topology given, the board picks a
+default cache topology (per-core L1/L2, L2 at cluster level when the
+machine has more than one cluster, per-socket L3) that the PPTT and
+the cache MSCs agree on.  The property is documented in
+docs/system/arm/virt.rst.
 
-Link: https://patchew.org/QEMU/20230808115713.2613-1-Jonathan.Cameron@huawei.com/
-Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 ---
 v2:
-- Match the IHI 0099 register names, field names and addresses.
+- A default cache topology is picked when the user did not describe
+  one, so the MPAM table's cache references match the PPTT.
 ---
- hw/arm/Kconfig        |   4 +
- hw/arm/meson.build    |   1 +
- hw/arm/mpam.c         | 214 ++++++++++++++++++++++++++++++++++++++++++
- include/hw/arm/mpam.h |  23 +++++
- 4 files changed, 242 insertions(+)
- create mode 100644 hw/arm/mpam.c
- create mode 100644 include/hw/arm/mpam.h
+ docs/system/arm/virt.rst | 10 ++++++
+ hw/arm/virt.c            | 75 ++++++++++++++++++++++++++++++++++++++++
+ include/hw/arm/virt.h    |  2 ++
+ 3 files changed, 87 insertions(+)
 
-diff --git a/hw/arm/Kconfig b/hw/arm/Kconfig
-index e9f796f718..b97cdde4f3 100644
---- a/hw/arm/Kconfig
-+++ b/hw/arm/Kconfig
-@@ -37,6 +37,7 @@ config ARM_VIRT
-     select ACPI_CXL
-     select ACPI_HMAT
-     select WDT_SBSA
-+    select MPAM
+diff --git a/docs/system/arm/virt.rst b/docs/system/arm/virt.rst
+index 5f6dd17978..d6cd701c0c 100644
+--- a/docs/system/arm/virt.rst
++++ b/docs/system/arm/virt.rst
+@@ -120,6 +120,16 @@ mte
+   Set ``on``/``off`` to enable/disable emulating a guest CPU which implements the
+   Arm Memory Tagging Extensions. The default is ``off``.
  
- config CUBIEBOARD
-     bool
-@@ -685,6 +686,9 @@ config ARM_SMMUV3
-     select ARM_SMMUV3_ACCEL if IOMMUFD
-     imply TEGRA241_CMDQV
- 
-+config MPAM
-+    bool
++mpam
++  Set ``on``/``off`` to enable/disable the Arm Memory System Resource
++  Partitioning and Monitoring (MPAM) emulation. The default is ``off``.
++  Enabling MPAM adds a set of memory-system components (MSCs) to the machine
++  and describes them in the ACPI MPAM table, so it is only usable with ACPI
++  firmware; a device-tree boot does not describe them. If no ``-smp-cache``
++  topology is given, a default cache topology of per-core L1 and L2 (L2 at
++  cluster level when the machine has more than one cluster) and per-socket L3
++  is assumed so that the MPAM table's cache identifiers match the PPTT.
 +
- config FSL_IMX6UL
-     bool
-     default y
-diff --git a/hw/arm/meson.build b/hw/arm/meson.build
-index f3c1b0e00f..816786b916 100644
---- a/hw/arm/meson.build
-+++ b/hw/arm/meson.build
-@@ -108,6 +108,7 @@ arm_common_ss.add(when: 'CONFIG_RASPI', if_true: files(
-     'bcm2838_peripherals.c',
-     'bcm2838_pcie.c'))
- arm_common_ss.add(when: 'CONFIG_STRONGARM', if_true: files('strongarm.c'))
-+arm_common_ss.add(when: 'CONFIG_MPAM', if_true: files('mpam.c'))
- arm_common_ss.add(when: 'CONFIG_SX1', if_true: files('omap_sx1.c'))
- arm_common_ss.add(when: 'CONFIG_VERSATILE', if_true: files('versatilepb.c'))
- arm_common_ss.add(when: 'CONFIG_VEXPRESS', if_true: files('vexpress.c'))
-diff --git a/hw/arm/mpam.c b/hw/arm/mpam.c
-new file mode 100644
-index 0000000000..6899f7f9c4
---- /dev/null
-+++ b/hw/arm/mpam.c
-@@ -0,0 +1,214 @@
-+/*
-+ * MPAM emulation
-+ *
-+ * Copyright (c) 2023 Huawei
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+#include "qemu/osdep.h"
-+#include "qapi/error.h"
-+#include "qemu/log.h"
-+#include "hw/core/irq.h"
-+#include "hw/core/qdev-properties.h"
-+#include "hw/core/registerfields.h"
-+#include "hw/core/sysbus.h"
-+#include "qom/object.h"
+ highmem
+   Set ``on``/``off`` to enable/disable placing devices and RAM in physical
+   address space above 32 bits. The default is ``on`` for machine types
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index 0b11f7e328..b6b85bbb50 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -89,6 +89,7 @@
+ #include "hw/virtio/virtio-md-pci.h"
+ #include "hw/virtio/virtio-iommu.h"
+ #include "hw/char/pl011.h"
 +#include "hw/arm/mpam.h"
-+
-+REG64(MPAMF_IDR, 0)
-+    FIELD(MPAMF_IDR, PARTID_MAX, 0, 16)
-+    FIELD(MPAMF_IDR, PMG_MAX, 16, 8)
-+    FIELD(MPAMF_IDR, HAS_CCAP_PART, 24, 1)
-+    FIELD(MPAMF_IDR, HAS_CPOR_PART, 25, 1)
-+    FIELD(MPAMF_IDR, HAS_MBW_PART, 26, 1)
-+    FIELD(MPAMF_IDR, HAS_PRI_PART, 27, 1)
-+    FIELD(MPAMF_IDR, EXT, 28, 1)
-+    FIELD(MPAMF_IDR, HAS_IMPL_IDR, 29, 1)
-+    FIELD(MPAMF_IDR, HAS_MSMON, 30, 1)
-+    FIELD(MPAMF_IDR, HAS_PARTID_NRW, 31, 1)
-+    FIELD(MPAMF_IDR, HAS_RIS, 32, 1)
-+    FIELD(MPAMF_IDR, NO_IMPL_PART, 36, 1)
-+    FIELD(MPAMF_IDR, NO_IMPL_MSMON, 37, 1)
-+    FIELD(MPAMF_IDR, HAS_EXTD_ESR, 38, 1)
-+    FIELD(MPAMF_IDR, HAS_ESR, 39, 1)
-+    FIELD(MPAMF_IDR, HAS_ERR_MSI, 40, 1)
-+    FIELD(MPAMF_IDR, SP4, 41, 1)
-+    FIELD(MPAMF_IDR, HAS_ENDIS, 42, 1)
-+    FIELD(MPAMF_IDR, HAS_NFU, 43, 1)
-+    FIELD(MPAMF_IDR, RIS_MAX, 56, 4)
-+
-+REG32(MPAMF_IIDR, 0x0018)
-+    FIELD(MPAMF_IIDR, IMPLEMENTER, 0, 12)
-+    FIELD(MPAMF_IIDR, REVISION, 12, 4)
-+    FIELD(MPAMF_IIDR, VARIANT, 16, 4)
-+    FIELD(MPAMF_IIDR, PRODUCT_ID, 20, 12)
-+
-+REG32(MPAMF_AIDR, 0x0020)
-+    FIELD(MPAMF_AIDR, ARCH_MINOR_REV, 0, 4)
-+    FIELD(MPAMF_AIDR, ARCH_MAJOR_REV, 4, 4)
-+
-+REG32(MPAMF_CPOR_IDR, 0x0030)
-+    FIELD(MPAMF_CPOR_IDR, CPBM_WD, 0, 16)
-+
-+REG32(MPAMF_CCAP_IDR, 0x0038)
-+    FIELD(MPAMF_CCAP_IDR, CMAX_WD, 0, 6)
-+    FIELD(MPAMF_CCAP_IDR, CASSOC_WD, 8, 5)
-+    FIELD(MPAMF_CCAP_IDR, HAS_CASSOC, 28, 1)
-+    FIELD(MPAMF_CCAP_IDR, HAS_CMIN, 29, 1)
-+    FIELD(MPAMF_CCAP_IDR, NO_CMAX, 30, 1)
-+    FIELD(MPAMF_CCAP_IDR, HAS_CMAX_SOFTLIM, 31, 1)
-+
-+REG32(MPAMF_MBW_IDR, 0x0040)
-+    FIELD(MPAMF_MBW_IDR, BWA_WD, 0, 6)
-+    FIELD(MPAMF_MBW_IDR, HAS_MIN, 10, 1)
-+    FIELD(MPAMF_MBW_IDR, HAS_MAX, 11, 1)
-+    FIELD(MPAMF_MBW_IDR, HAS_PBM, 12, 1)
-+    FIELD(MPAMF_MBW_IDR, HAS_PROP, 13, 1)
-+    FIELD(MPAMF_MBW_IDR, WINDWR, 14, 1)
-+    FIELD(MPAMF_MBW_IDR, BWPBM_WD, 16, 13)
-+
-+REG32(MPAMF_PRI_IDR, 0x0048)
-+    FIELD(MPAMF_PRI_IDR, HAS_INTPRI, 0, 1)
-+    FIELD(MPAMF_PRI_IDR, INTPRI_0_IS_LOW, 1, 1)
-+    FIELD(MPAMF_PRI_IDR, INTPRI_WD, 4, 6)
-+    FIELD(MPAMF_PRI_IDR, HAS_DSPRI, 16, 1)
-+    FIELD(MPAMF_PRI_IDR, DSPRI_0_IS_LOW, 17, 1)
-+    FIELD(MPAMF_PRI_IDR, DSPRI_WD, 20, 6)
-+
-+REG32(MPAMF_PARTID_NRW_IDR, 0x0050)
-+    FIELD(MPAMF_PARTID_NRW_IDR, INTPARTID_MAX, 0, 16)
-+
-+REG32(MPAMF_MSMON_IDR, 0x0080)
-+    FIELD(MPAMF_MSMON_IDR, MSMON_CSU, 16, 1)
-+    FIELD(MPAMF_MSMON_IDR, MSMON_MBWU, 17, 1)
-+    FIELD(MPAMF_MSMON_IDR, HAS_OFLOW_SR, 28, 1)
-+    FIELD(MPAMF_MSMON_IDR, HAS_OFLW_MSI, 29, 1)
-+    FIELD(MPAMF_MSMON_IDR, NO_HW_OFLW_INTR, 30, 1)
-+    FIELD(MPAMF_MSMON_IDR, HAS_LOCAL_CAPT_EVNT, 31, 1)
-+
-+REG32(MPAMF_CSUMON_IDR, 0x0088)
-+    FIELD(MPAMF_CSUMON_IDR, NUM_MON, 0, 16)
-+    FIELD(MPAMF_CSUMON_IDR, HAS_OFLOW_CAPT, 24, 1)
-+    FIELD(MPAMF_CSUMON_IDR, HAS_CEVNT_OFLW, 25, 1)
-+    FIELD(MPAMF_CSUMON_IDR, HAS_OFSR, 26, 1)
-+    FIELD(MPAMF_CSUMON_IDR, HAS_OFLOW_LNKG, 27, 1)
-+    FIELD(MPAMF_CSUMON_IDR, HAS_XCL, 29, 1)
-+    FIELD(MPAMF_CSUMON_IDR, CSU_RO, 30, 1)
-+    FIELD(MPAMF_CSUMON_IDR, HAS_CAPTURE, 31, 1)
-+
-+REG32(MPAMF_MBWUMON_IDR, 0x0090)
-+    FIELD(MPAMF_MBWUMON_IDR, NUM_MON, 0, 16)
-+    FIELD(MPAMF_MBWUMON_IDR, SCALE, 16, 5)
-+    FIELD(MPAMF_MBWUMON_IDR, HAS_OFLOW_CAPT, 24, 1)
-+    FIELD(MPAMF_MBWUMON_IDR, HAS_CEVNT_OFLW, 25, 1)
-+    FIELD(MPAMF_MBWUMON_IDR, HAS_OFSR, 26, 1)
-+    FIELD(MPAMF_MBWUMON_IDR, HAS_OFLOW_LNKG, 27, 1)
-+    FIELD(MPAMF_MBWUMON_IDR, HAS_RWBW, 28, 1)
-+    FIELD(MPAMF_MBWUMON_IDR, LWD, 29, 1)
-+    FIELD(MPAMF_MBWUMON_IDR, HAS_LONG, 30, 1)
-+    FIELD(MPAMF_MBWUMON_IDR, HAS_CAPTURE, 31, 1)
-+
-+REG32(MPAMF_ERR_MSI_MPAM, 0x00dc)
-+REG32(MPAMF_ERR_MSI_ADDR_L, 0x00e0)
-+REG32(MPAMF_ERR_MSI_ADDR_H, 0x00e4)
-+REG32(MPAMF_ERR_MSI_DATA, 0x00e8)
-+REG32(MPAMF_ERR_MSI_ATTR, 0x00ec)
-+
-+REG32(MPAMF_ECR, 0x00f0)
-+    FIELD(MPAMF_ECR, INTEN, 0, 1)
-+#define MPAMF_ECR_WRITE_MASK ( \
-+    R_MPAMF_ECR_INTEN_MASK)
-+
-+REG64(MPAMF_ESR, 0x00f8)
-+    FIELD(MPAMF_ESR, PARTID_MON, 0, 16)
-+    FIELD(MPAMF_ESR, PMG, 16, 8)
-+    FIELD(MPAMF_ESR, ERRCODE, 24, 4)
-+    FIELD(MPAMF_ESR, OVRWR, 31, 1)
-+    FIELD(MPAMF_ESR, RIS, 32, 4)
-+
-+REG32(MPAMCFG_PART_SEL, 0x0100)
-+    FIELD(MPAMCFG_PART_SEL, PARTID_SEL, 0, 16)
-+    FIELD(MPAMCFG_PART_SEL, INTERNAL, 16, 1)
-+    FIELD(MPAMCFG_PART_SEL, RIS, 24, 4)
-+#define MPAMCFG_PART_SEL_WRITE_MASK ( \
-+    R_MPAMCFG_PART_SEL_PARTID_SEL_MASK | \
-+    R_MPAMCFG_PART_SEL_INTERNAL_MASK | \
-+    R_MPAMCFG_PART_SEL_RIS_MASK)
-+
-+REG32(MPAMCFG_CMAX, 0x0108)
-+    FIELD(MPAMCFG_CMAX, CMAX, 0, 16)
-+    FIELD(MPAMCFG_CMAX, SOFTLIM, 31, 1)
-+#define MPAMCFG_CMAX_WRITE_MASK ( \
-+    R_MPAMCFG_CMAX_CMAX_MASK | \
-+    R_MPAMCFG_CMAX_SOFTLIM_MASK)
-+
-+REG32(MPAMCFG_CMIN, 0x0110)
-+    FIELD(MPAMCFG_CMIN, CMIN, 0, 16)
-+#define MPAMCFG_CMIN_WRITE_MASK ( \
-+    R_MPAMCFG_CMIN_CMIN_MASK)
-+
-+REG32(MPAMCFG_CASSOC, 0x0118)
-+    FIELD(MPAMCFG_CASSOC, CASSOC, 0, 16)
-+#define MPAMCFG_CASSOC_WRITE_MASK ( \
-+    R_MPAMCFG_CASSOC_CASSOC_MASK)
-+
-+REG32(MPAMCFG_MBW_MIN, 0x0200)
-+    FIELD(MPAMCFG_MBW_MIN, MIN, 0, 16)
-+#define MPAMCFG_MBW_MIN_WRITE_MASK ( \
-+    R_MPAMCFG_MBW_MIN_MIN_MASK)
-+
-+REG32(MPAMCFG_MBW_MAX, 0x0208)
-+    FIELD(MPAMCFG_MBW_MAX, MAX, 0, 16)
-+    FIELD(MPAMCFG_MBW_MAX, HARDLIM, 31, 1)
-+#define MPAMCFG_MBW_MAX_WRITE_MASK ( \
-+    R_MPAMCFG_MBW_MAX_MAX_MASK | \
-+    R_MPAMCFG_MBW_MAX_HARDLIM_MASK)
-+
-+REG32(MPAMCFG_MBW_WINWD, 0x0220)
-+    FIELD(MPAMCFG_MBW_WINWD, US_FRAC, 0, 8)
-+    FIELD(MPAMCFG_MBW_WINWD, US_INT, 8, 16)
-+#define MPAMCFG_MBW_WINWD_WRITE_MASK ( \
-+    R_MPAMCFG_MBW_WINWD_US_FRAC_MASK | \
-+    R_MPAMCFG_MBW_WINWD_US_INT_MASK)
+ #include "hw/core/cpu.h"
+ #include "hw/cxl/cxl.h"
+ #include "hw/cxl/cxl_host.h"
+@@ -211,6 +212,7 @@ static const MemMapEntry base_memmap[] = {
+     [VIRT_SECURE_GPIO] =        { 0x090b0000, 0x00001000 },
+     [VIRT_ACPI_PCIHP] =         { 0x090c0000, ACPI_PCIHP_SIZE },
+     [VIRT_MMIO] =               { 0x0a000000, 0x00000200 },
++    [VIRT_MPAM_MSC] =           { 0x0b006000, MPAM_SIZE * MPAM_MSC_SLOTS },
+     /* ...repeating for a total of NUM_VIRTIO_TRANSPORTS, each of that size */
+     [VIRT_PLATFORM_BUS] =       { 0x0c000000, 0x02000000 },
+     [VIRT_SECURE_MEM] =         { 0x0e000000, 0x01000000 },
+@@ -2888,6 +2890,45 @@ static void virt_post_cpus_gic_realized(VirtMachineState *vms,
+     }
+ }
+ 
++static bool is_default_topo_level(MachineState *ms, CacheLevelAndType c)
++{
++    return machine_get_cache_topo_level(ms, c) == CPU_TOPOLOGY_LEVEL_DEFAULT;
++}
 +
 +/*
-+ * MPAMCFG_EN / MPAMCFG_DIS / MPAMCFG_EN_FLAGS (0x300-0x320) are not
-+ * implemented: MPAMF_IDR.HAS_ENDIS is never advertised (IHI 0099 9.5),
-+ * so accesses fall through to the default RAZ/WI handler.
++ * The MPAM ACPI table cross-references PPTT cache nodes by Cache ID.  If the
++ * user did not describe the cache topology, PPTT is built without cache
++ * nodes, so the cache MSCs created below would point at IDs that do not
++ * exist and the guest would fail to probe the whole MPAM device.  Pick a
++ * topology that matches the MSCs the board creates.
 + */
++static void virt_mpam_default_cache_topo(VirtMachineState *vms)
++{
++    MachineState *ms = MACHINE(vms);
 +
-+REG32(MPAMCFG_PRI, 0x0400)
-+    FIELD(MPAMCFG_PRI, INTPRI, 0, 16)
-+    FIELD(MPAMCFG_PRI, DSPRI, 16, 16)
-+#define MPAMCFG_PRI_WRITE_MASK ( \
-+    R_MPAMCFG_PRI_INTPRI_MASK | \
-+    R_MPAMCFG_PRI_DSPRI_MASK)
++    if (!vms->mpam) {
++        return;
++    }
 +
-+REG32(MPAMCFG_MBW_PROP, 0x0500)
-+    FIELD(MPAMCFG_MBW_PROP, STRIDEM1, 0, 16)
-+    FIELD(MPAMCFG_MBW_PROP, EN, 31, 1)
-+#define MPAMCFG_MBW_PROP_WRITE_MASK ( \
-+    R_MPAMCFG_MBW_PROP_STRIDEM1_MASK | \
-+    R_MPAMCFG_MBW_PROP_EN_MASK)
++    if (!is_default_topo_level(ms, CACHE_LEVEL_AND_TYPE_L1D) ||
++        !is_default_topo_level(ms, CACHE_LEVEL_AND_TYPE_L1I) ||
++        !is_default_topo_level(ms, CACHE_LEVEL_AND_TYPE_L2) ||
++        !is_default_topo_level(ms, CACHE_LEVEL_AND_TYPE_L3)) {
++        return;
++    }
 +
-+REG32(MPAMCFG_INTPARTID, 0x0600)
-+    FIELD(MPAMCFG_INTPARTID, INTPARTID, 0, 16)
-+    FIELD(MPAMCFG_INTPARTID, INTERNAL, 16, 1)
-+#define MPAMCFG_INTPARTID_WRITE_MASK ( \
-+    R_MPAMCFG_INTPARTID_INTPARTID_MASK | \
-+    R_MPAMCFG_INTPARTID_INTERNAL_MASK)
++    machine_set_cache_topo_level(ms, CACHE_LEVEL_AND_TYPE_L1D,
++                                 CPU_TOPOLOGY_LEVEL_CORE);
++    machine_set_cache_topo_level(ms, CACHE_LEVEL_AND_TYPE_L1I,
++                                 CPU_TOPOLOGY_LEVEL_CORE);
++    machine_set_cache_topo_level(ms, CACHE_LEVEL_AND_TYPE_L2,
++                                 ms->smp.clusters > 1 ?
++                                 CPU_TOPOLOGY_LEVEL_CLUSTER :
++                                 CPU_TOPOLOGY_LEVEL_CORE);
++    machine_set_cache_topo_level(ms, CACHE_LEVEL_AND_TYPE_L3,
++                                 CPU_TOPOLOGY_LEVEL_SOCKET);
++}
 +
-+REG32(MPAMCFG_CPBM0, 0x1000)
+ static void machvirt_init(MachineState *machine)
+ {
+     VirtMachineState *vms = VIRT_MACHINE(machine);
+@@ -2906,6 +2947,13 @@ static void machvirt_init(MachineState *machine)
+ 
+     possible_cpus = mc->possible_cpu_arch_ids(machine);
+ 
++    /*
++     * Must happen before create_fdt() and the ACPI/PPTT build: the MPAM
++     * table points at PPTT Cache IDs, so a default topology is needed
++     * whenever MPAM is enabled but the user did not describe the caches.
++     */
++    virt_mpam_default_cache_topo(vms);
 +
-+REG32(MPAMCFG_MBW_PBM0, 0x2000)
+     /*
+      * In accelerated mode, the memory map is computed earlier in kvm_type()
+      * for Linux, or hvf_get_physical_address_range() for macOS to create a
+@@ -3069,6 +3117,14 @@ static void machvirt_init(MachineState *machine)
+             object_property_set_bool(cpuobj, "has_el2", false, NULL);
+         }
+ 
++        /*
++         * Advertise FEAT_MPAM only when the machine also exposes the
++         * memory-system components it describes.
++         */
++        if (vms->mpam && object_property_find(cpuobj, "has_mpam")) {
++            object_property_set_bool(cpuobj, "has_mpam", true, NULL);
++        }
 +
-+#define TYPE_MPAM_MSC "mpam-msc"
-+/*
-+ * Max number of portions this model exposes for the cache-portion (CPOR)
-+ * bitmap and the memory-bandwidth-portion (MBW_PBM) bitmap.  IHI 0099
-+ * dimensions CPBM_WD/BWPBM_WD by these widths (see MPAMF_CPOR/MBW_IDR).
-+ */
-+#define MPAM_MBW_PART 4
-+#define MPAM_CACHE_PART 32
-+/* Implementer 0 is reserved for software; product ID 'Q'. */
-+#define MPAM_IIDR_IMPLEMENTER 0
-diff --git a/include/hw/arm/mpam.h b/include/hw/arm/mpam.h
-new file mode 100644
-index 0000000000..815c038674
---- /dev/null
-+++ b/include/hw/arm/mpam.h
-@@ -0,0 +1,23 @@
-+/*
-+ * MPAM emulation
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+#ifndef _MPAM_H_
-+#define _MPAM_H_
+         if (vmc->no_kvm_steal_time &&
+             object_property_find(cpuobj, "kvm-steal-time")) {
+             object_property_set_bool(cpuobj, "kvm-steal-time", false, NULL);
+@@ -3515,6 +3571,20 @@ static void virt_set_virtio_transports(Object *obj, Visitor *v,
+     vms->virtio_transports = transports;
+ }
+ 
++static bool virt_get_mpam(Object *obj, Error **errp)
++{
++    VirtMachineState *vms = VIRT_MACHINE(obj);
 +
-+#include "qom/object.h"
++    return vms->mpam;
++}
 +
-+#define TYPE_MPAM_MSC_MEM "mpam-msc-mem"
-+#define TYPE_MPAM_MSC_CACHE "mpam-msc-cache"
++static void virt_set_mpam(Object *obj, bool value, Error **errp)
++{
++    VirtMachineState *vms = VIRT_MACHINE(obj);
 +
-+/*
-+ * MMIO window of one MSC: IHI 0099 places the register block in a 16 KiB
-+ * region (0x4000).
-+ */
-+#define MPAM_SIZE 0x4000
-+#define MPAM_MSC_SLOTS 256
-+/* IHI 0099: MPAMCFG_PART_SEL.RIS is 4 bits. */
-+#define MPAM_MSC_MAX_NUM_RIS 16
++    vms->mpam = value;
++}
 +
-+#endif /* _MPAM_H_ */
+ static bool virt_get_dtb_randomness(Object *obj, Error **errp)
+ {
+     VirtMachineState *vms = VIRT_MACHINE(obj);
+@@ -4317,6 +4387,11 @@ static void virt_machine_class_init(ObjectClass *oc, const void *data)
+                                           "guest CPU which implements the ARM "
+                                           "Memory Tagging Extension");
+ 
++    object_class_property_add_bool(oc, "mpam", virt_get_mpam, virt_set_mpam);
++    object_class_property_set_description(oc, "mpam",
++                                          "Set on/off to enable/disable "
++                                          "emulation of MPAM MSCs");
++
+     object_class_property_add_bool(oc, "its", virt_get_its,
+                                    virt_set_its);
+     object_class_property_set_description(oc, "its",
+diff --git a/include/hw/arm/virt.h b/include/hw/arm/virt.h
+index 22e66d1a11..35374c8bfb 100644
+--- a/include/hw/arm/virt.h
++++ b/include/hw/arm/virt.h
+@@ -81,6 +81,7 @@ enum {
+     VIRT_SMMU,
+     VIRT_UART0,
+     VIRT_MMIO,
++    VIRT_MPAM_MSC,
+     VIRT_RTC,
+     VIRT_FW_CFG,
+     VIRT_PCIE,
+@@ -177,6 +178,7 @@ struct VirtMachineState {
+     bool ras;
+     bool mte;
+     bool dtb_randomness;
++    bool mpam;
+     bool second_ns_uart_present;
+     OnOffAuto acpi;
+     VirtGICType gic_version;
 -- 
 2.34.1
 
