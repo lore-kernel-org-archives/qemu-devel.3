@@ -1,104 +1,64 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EE0B606A32D
-	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 17:57:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28EA8606A32D
+	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 18:12:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=nDmkJ7TJ
+	dkim=pass (1024-bit key) header.d=pond.sub.org header.i=@pond.sub.org header.a=rsa-sha256 header.s=mail header.b=BhH/fB2G
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xazQw-00069s-Hj; Tue, 08 Dec 2026 12:56:58 -0500
+	id 1xazey-0001Cr-Bm; Tue, 08 Dec 2026 13:11:31 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xazQu-00069U-Qu
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 12:56:56 -0500
-Received: from mail-yw1-x112a.google.com ([2607:f8b0:4864:20::112a])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xazQt-0001Et-6N
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 12:56:56 -0500
-Received: by mail-yw1-x112a.google.com with SMTP id
- 00721157ae682-8b4efdc8c20so995627b3.1
- for <qemu-devel@nongnu.org>; Tue, 08 Dec 2026 09:56:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796752613; cv=none;
- d=google.com; s=arc-20260327;
- b=AZhgQreXSyVc3wtOOyNIgZJkGqqilhjc8vjW4X4/q7v6vBHGSxBDAWMrxmo9dVViJL
- WykozOj7A3nQpY19H1jrYX/HSBDXWlhRTC87IJKcH8Y7Jz2RgqEWNbey683hGwF/J3MU
- a7iBcQROysOjpNiIHxvVCS73FVf/gSOnF/g8l8LrjQSUa/D+/FjT4ZxfjfMW7hiBHAa/
- pu/aW3y2GI2BsHIg3EAgHow58e/W8dfeTnZU05esLFJgmZXFXaUvMeRJwNhctD6vHfrj
- WU+mvkUOnVJMlKOgiT4YRoxPgnpxDboMdhpQEcP55AJAQ4yowIX/wgWyuvWporynJCkh
- K6xQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=FXrVmgKdhsHJKk7LA6+xD/sRj/bvgp8ixe3/vn6fMKQ=;
- fh=gMjfbdOkdsdyugoyuRb6DYWE7E1DjTHLX9jbWQ8ybu8=;
- b=rP9XnHSJcs8gqstECLh+IU1PFt6tcDiqV43tOInXGFPKPOKi1qyQkJuCWH1tZyGp2F
- vQZRPpwjhAnsnQbEkhs8zJ06sOidLCodYRGQwQBJdj/Rxf65D+5tYcW4+DZBp2LsBvim
- IdpDKkwYFfP2nC7lNKulu/3dyQg2z3NmFvYVqZIyqgWP1xDXklZfRNig8KnEnofGxExi
- PCipSmogTFG50p2jqYGNZeYhAq72vYfgz/KoIQy/MiOtlSIT55C/PHUhWqXIXZQ951xd
- LSnMN5jTfO1kvp1+fxuc6G51Sl1vHnM1qi2CpKlOveEdyqDjmbPo0GyLDttaTyyorlGf
- dIiw==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796752613; x=1797357413; darn=nongnu.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=FXrVmgKdhsHJKk7LA6+xD/sRj/bvgp8ixe3/vn6fMKQ=;
- b=nDmkJ7TJO0bNa6J7AYrFwgF5uYmtIU3ct5kqAgkW7aiZsAHPsAIiUyCD6mNGnVH/f9
- FcohzjsGEJHiowVvbVRGsDC5ESDZlnpZ4AA2gF0PUFm71h0vftxc/Np1UD+45W5S+HLR
- XoyV3cQ3wNaOb10M5hzZClK81OwXUAJKmON+g6mYrFYVczx8gUlJKEdk0nK853Ce09wy
- 8Tdkwu3YKXlPTBIkJP4eqLU1lSD0V3R+KkE5ayerOsrjXZFJ82l0dTm7yY8jSVuk8S3B
- ijSHsSfN361AzS7jOfeq6FrolO2rxlWZN7ZDpjAKz99TwUwCiWJjlK9APqG80w4fVYyi
- hJrA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796752613; x=1797357413;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=FXrVmgKdhsHJKk7LA6+xD/sRj/bvgp8ixe3/vn6fMKQ=;
- b=pB38ud1RhdxwblhXl4EijL4/Xw4OK2DoCH/v/K8ZeivFHDmVkOC4uDyyYO1e1YmsNx
- J8n7DMBhHf3hbm/KpzGCkCawrGhY2cV4MLsrVatcFdgKcPND/B20f7VY8P2YLeQUDT8I
- MEhE1qGmx8/kQ7QNo40zJ6d3vBxrw+59zQZ28UiROpFfzhRpmN54f5Fn/sOx20LbKUzu
- GvE9/VqfOFjCKvr+1tD5ahpjsJPPEQkYShOSvsPOt1Nxvd4jBxf+cf0dq8DXejmGoRY1
- /hdA8Zn87uOs/0k7hAYaZkqfZjhxqiShC5Gpq0nRTqje++W3H+0iWeM43JMGmye2rdFL
- gnwQ==
-X-Gm-Message-State: AB4q+uGyarXwtzexHgmOxP0w8Dynfzy9HjAy5one5+2mC0/09zXtrtFe
- RR5gTnushRMhqNmWwqqPhRvBySACDhB7IvgEkrIWAuaer+WvntRTSUunojpQBxa6bSFyVQIf3I7
- BjcOZVBFLyxpXgMkvYr5mpyKMzccZJK7R6YNTm6rkNA==
-X-Gm-Gg: AZFdTZfECmLsb58H3dzYfg9Z1qrF6KhXLwEKYsQdGcuFGXchG3BLYUC5BkLY8qB9dsK
- JZZUuiE2N3Da/mqKnN6hy18hv4XkuWG4be1jZ8eO28hvsAJt6USXmgWYub9eLBeK2lZXZssbQx4
- 92wZI4uf9yvXaQKTw3bDDYkCW6LRkHEF5Yks0qLgtoPy9mmybfYqLbDFncOUSGvkvCysLu0aMFV
- 53BkEXYuAjDYZQc2JIFv2hI7aNNT+CPKQ426MYMYUC539ADcM64NMxQt0vz8LhT6F4rVnGd1Ozq
- +0948OZCn4QHDS8x8NoaLy2/v/QH+oGMfRgWCPEqV083p2gTdd0v3BCMXcEGSR/Cxn6n1ifdWEV
- RcDcynX6Svv0ZIIQIvZV4vs8v73L9WvWONtixmqWmy7BfNU6SCUk4tbvHe5HisDDaB6V0lt7PK9
- 9GNqr492fjWn1dbeezqUMn
-X-Received: by 2002:a05:690c:112:b0:8b5:bc99:8603 with SMTP id
- 00721157ae682-8b735b6497cmr9577b3.53.1796752613372; Tue, 08 Dec 2026 09:56:53
- -0800 (PST)
+ (Exim 4.90_1) (envelope-from <armbru@pond.sub.org>)
+ id 1xazej-0001A9-G3; Tue, 08 Dec 2026 13:11:17 -0500
+Received: from oxygen.pond.sub.org ([94.130.129.15])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <armbru@pond.sub.org>)
+ id 1xazee-0007mz-GE; Tue, 08 Dec 2026 13:11:10 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=pond.sub.org; s=mail;
+ t=1796753449; bh=4Jhw6hZhvb25FU4fjqQu3lFUgwAm3UhFXCdiprwJi6E=;
+ h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+ b=BhH/fB2GUl8XszukkBFhfZaTnCvm1zxDSnzMusITRIx8mkgIiT5vR7RJdu4l21YmE
+ TtQfRz37bk9KMcBoAAyqGnrltFNPzmpH4Idyx1GplNqa5Q1U/nrGvGI+OQSQzqtZQK
+ fxqYGACC467GFG7a19Z9Ywzco9Gta5eccZvsjjBQ=
+Received: from blackfin.pond.sub.org (p4fd045cf.dip0.t-ipconnect.de
+ [79.208.69.207])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (Client did not present a certificate)
+ by oxygen.pond.sub.org (Postfix) with ESMTPSA id 36D622158F;
+ Tue, 08 Dec 2026 19:10:49 +0100 (CET)
+Received: by blackfin.pond.sub.org (Postfix, from userid 1000)
+ id CB35321E6A04; Tue, 08 Dec 2026 19:11:02 +0100 (CET)
+From: Markus Armbruster <armbru@pond.sub.org>
+To: Jinjie Ruan <ruanjinjie@huawei.com>
+Cc: <peter.maydell@linaro.org>,  <pierrick.bouvier@oss.qualcomm.com>,
+ <mst@redhat.com>,  <imammedo@redhat.com>,  <anisinha@redhat.com>,
+ <pbonzini@redhat.com>,  <jonathan.cameron@oss.qualcomm.com>,
+ <michael.roth@amd.com>,  <eblake@redhat.com>,  <farosas@suse.de>,
+ <lvivier@redhat.com>,  <qemu-arm@nongnu.org>,  <qemu-devel@nongnu.org>,
+ <fustini@kernel.org>,  <jic23@kernel.org>
+Subject: Re: [PATCH v2 29/29] qapi: Add MPAM cache introspection schema and
+ stub
+In-Reply-To: <20261208035813.3983305-30-ruanjinjie@huawei.com> (Jinjie Ruan's
+ message of "Tue, 8 Dec 2026 11:58:13 +0800")
+References: <20261208035813.3983305-1-ruanjinjie@huawei.com>
+ <20261208035813.3983305-30-ruanjinjie@huawei.com>
+Date: Tue, 08 Dec 2026 19:11:02 +0100
+Message-ID: <87wlpjr6bt.fsf@pond.sub.org>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <f43e22af81d1f9d88df0a5172df08ac51e6f8d5d.1796751647.git.mst@redhat.com>
-In-Reply-To: <f43e22af81d1f9d88df0a5172df08ac51e6f8d5d.1796751647.git.mst@redhat.com>
-From: Peter Maydell <peter.maydell@linaro.org>
-Date: Tue, 8 Dec 2026 17:56:41 +0000
-X-Gm-Features: Aa3M54pMa--0F3Y_yahD0IYXZvtuxDzGxIWdeDxn0xeOl2TkFc03jnnRncIzZEc
-Message-ID: <CAFEAcA8JqP9KtvchHCLxOO1O7Z4yo5ZjsiJvCKRLvDNqBCK_wg@mail.gmail.com>
-Subject: Re: [PATCH] pcie: block DMA access to ECAM
-To: "Michael S. Tsirkin" <mst@redhat.com>
-Cc: qemu-devel@nongnu.org
-Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::112a;
- envelope-from=peter.maydell@linaro.org; helo=mail-yw1-x112a.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+Content-Type: text/plain
+Received-SPF: pass client-ip=94.130.129.15; envelope-from=armbru@pond.sub.org;
+ helo=oxygen.pond.sub.org
+X-Spam_score_int: -19
+X-Spam_score: -2.0
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -111,64 +71,192 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 8 Dec 2026 at 17:42, Michael S. Tsirkin <mst@redhat.com> wrote:
+Jinjie Ruan <ruanjinjie@huawei.com> writes:
+
+> From: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 >
-> PCIe devices normally should not be able to target the ECAM with DMA:
-> the PCI express spec says things like (emphasis mine):
->     For those systems that implement the ECAM, the PCI Express Host
->     Bridge is required to translate the memory-mapped PCI Express
->     Configuration Space *accesses from the host processor* to PCI Express
->     configuration transactions.
+> Add the query-mpam-cache QMP command: the MpamBm bitmap type, the
+> per-RIS MpamRegs register state and the MpamCacheInfo summary of a
+> cache MSC.  The stub keeps non-system targets linking; the
+> implementation walks the QOM tree for the board-created cache MSCs.
 >
-> But in QEMU, the ECAM is just MMIO, and QEMU is using same access rules
-> for devices as for the CPU (esp when no IOMMU).  Thus, any device that
-> can issue a memory access can corrupt PCI config, triggering things like
-> reset,hotplug etc which we never envisioned to be device-triggerable.
->
-> To fix, add is_dma flag to MemTxAttrs, make DMA helpers set it, and
-> make ECAM reject it.  This way, device accesses to ECAM fail like they
-> do on real hardware.
->
-> Fixes: a9f49946113 ("pcie_host: pcie_host: introduce pcie_host to handle MMIO for pcie extended config space")
-> Fixes: https://gitlab.com/qemu-project/qemu/-/work_items/4895
-> Fixes: https://gitlab.com/qemu-project/qemu/-/work_items/5140
-> CVE: CVE-2026-144214
-> AI-used-for: code
-> Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+> Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+> ---
+> v2:
+> - Drop the dedicated section heading and include the schema after
+>   misc-arm.json and misc-i386.json, so the definitions stay in the
+>   Miscellanea section.
+> - Drop the blank line between @Name: and the introduction, and move the
+>   MpamBm member detail from the introduction to @words.
+> - Use uint32 for the bitmap words and register fields, uint64 for
+>   MPAMF_IDR and MPAMF_ESR.
+> - Bump Since: to 11.2.
+> - Drop the stray "#lazy" comment and the redundant Returns: text, and
+>   remove the optional @level filter.
+> - Put the QMP stub in stubs/ so non-ARM targets link.
+> - Restore Jonathan Cameron as the author, as in v1: the QMP
+>   schema and implementation are derived from his RFC.
 
-> diff --git a/include/system/dma.h b/include/system/dma.h
-> index 82e7ad54374..e35136ce475 100644
-> --- a/include/system/dma.h
-> +++ b/include/system/dma.h
-> @@ -84,6 +84,7 @@ static inline MemTxResult dma_memory_rw_relaxed(AddressSpace *as,
->                                                  DMADirection dir,
->                                                  MemTxAttrs attrs)
->  {
-> +    attrs.is_dma = 1;
->      return address_space_rw(as, addr, attrs,
->                              buf, len, dir == DMA_DIRECTION_FROM_DEVICE);
->  }
+[...]
 
-Lots of device DMA doesn't go through this function, so this
-won't catch all the cases that have been reported.
+> diff --git a/qapi/meson.build b/qapi/meson.build
+> index 7477953492..57508217ff 100644
+> --- a/qapi/meson.build
+> +++ b/qapi/meson.build
+> @@ -42,6 +42,7 @@ qapi_all_modules = [
+>    'machine-s390x',
+>    'migration',
+>    'misc',
+> +  'mpam',
+>    'net',
+>    'pragma',
+>    'qom',
+> diff --git a/qapi/mpam.json b/qapi/mpam.json
+> new file mode 100644
+> index 0000000000..ac9b68a940
+> --- /dev/null
+> +++ b/qapi/mpam.json
+> @@ -0,0 +1,107 @@
+> +# -*- Mode: Python -*-
+> +# vim: filetype=python
+> +# SPDX-License-Identifier: GPL-2.0-or-later
+> +
+> +##
+> +# @MpamBm:
+> +#     A bitmap control value, as used by MPAM cache-portion (CPBM) and
+> +#     memory-bandwidth-portion (MBW_PBM) controls.
+> +#
+> +# @words: The bitmap, one 32-bit word per element, least significant
+> +#     first.
+> +#
+> +# Since: 11.2
+> +##
+> +{ 'struct': 'MpamBm',
+> +  'data' : { 'words' : [ 'uint32' ]
+> +           }
+> +}
+> +
+> +##
+> +# @MpamRegs:
+> +#     Per RIS register state of an emulated MPAM Memory System
+> +#     Component.
+> +#
+> +# @idr: MPAMF_IDR, the MPAM features identification register
+> +#
+> +# @iidr: MPAMF_IIDR, the MPAM implementer identification register
+> +#
+> +# @aidr: MPAMF_AIDR, the MPAM architecture identification register
+> +#
+> +# @cpor-idr: MPAMF_CPOR_IDR, cache-portion feature register
+> +#
+> +# @ccap-idr: MPAMF_CCAP_IDR, cache-capacity feature register
+> +#
+> +# @mbw-idr: MPAMF_MBW_IDR, memory-bandwidth feature register
+> +#
+> +# @pri-idr: MPAMF_PRI_IDR, priority feature register
+> +#
+> +# @partid-nrw-idr: MPAMF_PARTID_NRW_IDR, PARTID narrowing register
+> +#
+> +# @msmon-idr: MPAMF_MSMON_IDR, monitor feature register
+> +#
+> +# @csumon-idr: MPAMF_CSUMON_IDR, cache-usage monitor register
+> +#
+> +# @mbwumon-idr: MPAMF_MBWUMON_IDR, memory-bandwidth monitor register
+> +#
+> +# @ecr: MPAMF_ECR, the error control register
+> +#
+> +# @esr: MPAMF_ESR, the error status register
+> +#
+> +# @cfg-part-sel: MPAMCFG_PART_SEL, the partition-selection register
+> +#
+> +# @cfg-cpbm: The configured cache-portion bitmaps, one per
+> +#     internal PARTID
+> +#
+> +# Since: 11.2
 
-For concrete examples, try bug #4889, where a virtio device does
-writeback in address_space_unmap(), or #5108, where the write is
-an MSI-X interrupt via pci_msi_trigger(), which uses
-address_space_stl_le().
+12.0 now.  Same elsewhere, not noting it again.
 
-I've been playing around with something today that tries to
-extend the use of the MemReentrancyGuard to catch these. I
-might have something postable later this week.
+> +##
+> +{ 'struct' : 'MpamRegs',
+> +  'data' : { 'idr' : 'uint64',
+> +             'iidr' : 'uint32',
+> +             'aidr' : 'uint32',
+> +             'cpor-idr': 'uint32',
+> +             'ccap-idr': 'uint32',
+> +             'mbw-idr': 'uint32',
+> +             'pri-idr': 'uint32',
+> +             'partid-nrw-idr': 'uint32',
+> +             'msmon-idr': 'uint32',
+> +             'csumon-idr': 'uint32',
+> +             'mbwumon-idr': 'uint32',
+> +             'ecr': 'uint32',
+> +             'esr': 'uint64',
+> +             'cfg-part-sel': 'uint32',
+> +             'cfg-cpbm': ['MpamBm']
+> +          }
+> +}
+> +
+> +##
+> +# @MpamCacheInfo:
+> +#     Information about an MPAM cache Memory System Component.
+> +#
+> +# @cpu: First CPU of the set associated with the cache
+> +#
+> +# @level: Level of cache
+> +#
+> +# @type: Type of cache
+> +#
+> +# @regs: The per RIS register state
+> +#
+> +# Since: 11.2
+> +##
+> +{ 'struct': 'MpamCacheInfo',
+> +  'data' : { 'cpu' : 'uint16',
+> +             'level' : 'uint8',
+> +             'type' : 'uint8',
+> +             'regs' : ['MpamRegs']
+> +           }
+> +}
+> +
+> +##
+> +# @query-mpam-cache:
+> +#     Get a list of MpamCacheInfo for all cache-related MSCs
 
-thanks
--- PMM
+Most query- commands have a description starting with 'Return'.  Perhaps
+
+   #     Return MpamCacheInfo for all cache-related MSCs
+
+> +#
+> +# Since: 11.2
+> +##
+> +{ 'command': 'query-mpam-cache',
+> +  'returns' : ['MpamCacheInfo'],
+> +  'allow-preconfig': true }
+> diff --git a/qapi/qapi-schema.json b/qapi/qapi-schema.json
+> index b93dd68d94..9acc13640e 100644
+> --- a/qapi/qapi-schema.json
+> +++ b/qapi/qapi-schema.json
+> @@ -66,6 +66,7 @@
+>  { 'include': 'misc.json' }
+>  { 'include': 'misc-arm.json' }
+>  { 'include': 'misc-i386.json' }
+> +{ 'include': 'mpam.json' }
+
+Isn't MPAM an ARM thing?  If yes, should it be rendered after
+misc-arm.json?
+
+>  { 'include': 'audio.json' }
+>  { 'include': 'acpi.json' }
+>  { 'include': 'acpi-hest.json' }
+
+[...]
 
