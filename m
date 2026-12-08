@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95103606A31D
-	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 03:59:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EB02606A31D
+	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 03:59:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Tsg+H0D7
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=GTOJQdym
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xamLY-00084u-7V; Mon, 07 Dec 2026 22:58:35 -0500
+	id 1xamLq-00088i-0Q; Mon, 07 Dec 2026 22:58:50 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xamLO-00080a-PL; Mon, 07 Dec 2026 22:58:23 -0500
-Received: from canpmsgout03.his.huawei.com ([113.46.200.218])
+ id 1xamLO-00080g-Vz; Mon, 07 Dec 2026 22:58:23 -0500
+Received: from canpmsgout11.his.huawei.com ([113.46.200.226])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xamLJ-0002A3-Sr; Mon, 07 Dec 2026 22:58:22 -0500
+ id 1xamLK-0002A8-4O; Mon, 07 Dec 2026 22:58:22 -0500
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
  c=relaxed/relaxed; q=dns/txt; h=From;
- bh=XLaLSHMxIhxkfvMvgNDTuvRtRXs6DwJJLUdGmZoo1JM=;
- b=Tsg+H0D7cFkITyLOACu5dq1YjkQO6Zb3X+oMDK51kmBLuYJS+d2DROzeBvN5jvCUr8wYemRxH
- S8CzzhQjYz6Csk6ybdaKSjnTDcz9ii/697IFE+s74w3hW6ZXh6O3487EbJW1dUxlnnk3EFauTfq
- yeXGqghJBigqjBKZLKdcFt8=
-Received: from mail.maildlp.com (unknown [172.19.162.223])
- by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jk4sT0K52zpSx1;
- Tue,  8 Dec 2026 11:56:45 +0800 (CST)
+ bh=oV9KVY+XO7OlDEj0N48X6bPjJXEVUcmjCSOiVyb2Eko=;
+ b=GTOJQdymNTiSCvd8lMgGFkKFtA4o5kv444lQwlFf1YoCW2qE6rKaXuL6rIu+J11ttDKR6cYnS
+ cdKq54JQ2weucCJ51HrYwriSKBtsu+Eu4uEU3BFl54jCnmq3hLI7pwBabJd/2IIlV5OJx2orD2E
+ 1o4nNSmnAJHekT2hSwh4YR0=
+Received: from mail.maildlp.com (unknown [172.19.163.163])
+ by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jk4sR6BTMzKm4h;
+ Tue,  8 Dec 2026 11:56:43 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
- by mail.maildlp.com (Postfix) with ESMTPS id 22C0740561;
- Tue,  8 Dec 2026 11:58:10 +0800 (CST)
+ by mail.maildlp.com (Postfix) with ESMTPS id 7A87F40563;
+ Tue,  8 Dec 2026 11:58:12 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 8 Dec
- 2026 11:58:09 +0800
+ 2026 11:58:11 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <mst@redhat.com>, <imammedo@redhat.com>, <anisinha@redhat.com>,
@@ -41,9 +41,10 @@ To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <michael.roth@amd.com>, <eblake@redhat.com>, <farosas@suse.de>,
  <lvivier@redhat.com>, <qemu-arm@nongnu.org>, <qemu-devel@nongnu.org>,
  <fustini@kernel.org>, <jic23@kernel.org>
-Subject: [PATCH v2 01/29] target/arm: Add the MPAM2_EL2 register
-Date: Tue, 8 Dec 2026 11:57:45 +0800
-Message-ID: <20261208035813.3983305-2-ruanjinjie@huawei.com>
+Subject: [PATCH v2 06/29] tests/data/acpi: Update PPTT expected tables for
+ revision 3
+Date: Tue, 8 Dec 2026 11:57:50 +0800
+Message-ID: <20261208035813.3983305-7-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261208035813.3983305-1-ruanjinjie@huawei.com>
 References: <20261208035813.3983305-1-ruanjinjie@huawei.com>
@@ -53,14 +54,14 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
  kwepemk200008.china.huawei.com (7.202.194.74)
-Received-SPF: pass client-ip=113.46.200.218;
- envelope-from=ruanjinjie@huawei.com; helo=canpmsgout03.his.huawei.com
+Received-SPF: pass client-ip=113.46.200.226;
+ envelope-from=ruanjinjie@huawei.com; helo=canpmsgout11.his.huawei.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
 X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -76,120 +77,120 @@ Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-FEAT_MPAM's EL2 register is missing.  The MPAM enable path
-unconditionally clears MPAM2_EL2, so an EL2 owner that enables MPAM takes
-an UNDEFINED exception.
+Regenerate the expected PPTT tables after the PPTT revision 3 and
+Cache ID changes.
 
-Register it as a normal EL2 read/write register backed by CPU state.
+The aarch64 virt PPTT.topology table moves to revision 3 and each
+cache structure grows by the 4-byte Cache ID field, so the table
+grows by 24 bytes.  The disassembled diff (abridged):
 
-The model implements MPAM v1.1 without the MPAM virtualization
-option, so:
-- MPAMIDR_EL1.HAS_HCR reads 0, MPAMHCR_EL2 and the MPAMVPM<n>_EL2
-  registers therefore do not exist, and a direct access to MPAMHCR_EL2
-  is UNDEFINED.
-- HAS_ALTSP is 0 because the alternative PARTID spaces are not
-  modelled, so the ALTSP_* fields are RES0.
+ [000h 0000   4]                    Signature : "PPTT"
+-[004h 0004   4]                 Table Length : 00000204
+-[008h 0008   1]                     Revision : 02
+-[009h 0009   1]                     Checksum : B8
++[004h 0004   4]                 Table Length : 0000021C
++[008h 0008   1]                     Revision : 03
++[009h 0009   1]                     Checksum : 4D
 
-MPAMEN resets to 1 because the modelled firmware has enabled MPAM:
-no firmware in the virt machine programs it, and the enable path only
-probes for MPAM after it finds MPAMEN set.
+ [04Ch 0076   1]                Subtable Type : 01 [Cache Type]
+-[04Dh 0077   1]                       Length : 18
++[04Dh 0077   1]                       Length : 1C
+ [04Eh 0078   2]                     Reserved : 0000
+-[050h 0080   4]        Flags (decoded below) : 0000007F
++[050h 0080   4]        Flags (decoded below) : 000000FF
+                                   Size valid : 1
+                         Number of Sets valid : 1
+                          Associativity valid : 1
+                        Allocation Type valid : 1
+                             Cache Type valid : 1
+                           Write Policy valid : 1
+                              Line Size valid : 1
+ ...
+ [062h 0098   2]                    Line Size : 0040
+
+The other four tables (aarch64 virt PPTT and PPTT.acpihmatvirt,
+loongarch64 virt PPTT and PPTT.topology) describe no caches, so only
+the revision field and the resulting checksum change.
 
 Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
 ---
-v2:
-- Drop ARM_CP_ALIAS and give the registers explicit reset values.
-- Do not add MPAMHCR_EL2, the model does not implement MPAM
-  virtualization, so HAS_HCR is 0 and the register must be UNDEFINED.
-- ALTSP_* is RES0 (HAS_ALTSP is 0, MPAM v1.1).
-- Reset MPAMEN to 1 to model firmware that has enabled MPAM.
----
- target/arm/cpu-features.h | 10 ++++++++++
- target/arm/cpu.h          |  2 ++
- target/arm/helper.c       | 26 ++++++++++++++++++++++++++
- 3 files changed, 38 insertions(+)
+ tests/data/acpi/aarch64/virt/PPTT              | Bin 96 -> 96 bytes
+ tests/data/acpi/aarch64/virt/PPTT.acpihmatvirt | Bin 176 -> 176 bytes
+ tests/data/acpi/aarch64/virt/PPTT.topology     | Bin 516 -> 540 bytes
+ tests/data/acpi/loongarch64/virt/PPTT          | Bin 96 -> 96 bytes
+ tests/data/acpi/loongarch64/virt/PPTT.topology | Bin 196 -> 196 bytes
+ tests/qtest/bios-tables-test-allowed-diff.h    |   5 -----
+ 6 files changed, 5 deletions(-)
 
-diff --git a/target/arm/cpu-features.h b/target/arm/cpu-features.h
-index b0edec2837..05780c2dcf 100644
---- a/target/arm/cpu-features.h
-+++ b/target/arm/cpu-features.h
-@@ -459,6 +459,16 @@ FIELD(DBGDEVID, DOUBLELOCK, 20, 4)
- FIELD(DBGDEVID, AUXREGS, 24, 4)
- FIELD(DBGDEVID, CIDMASK, 28, 4)
- 
-+FIELD(MPAM2_EL2, MPAMEN, 63, 1)
-+FIELD(MPAM2_EL2, TIDR, 58, 1)
-+FIELD(MPAM2_EL2, EnMPAMSM, 50, 1)
-+FIELD(MPAM2_EL2, TRAPMPAM0EL1, 49, 1)
-+FIELD(MPAM2_EL2, TRAPMPAM1EL1, 48, 1)
-+FIELD(MPAM2_EL2, PMG_D, 40, 8)
-+FIELD(MPAM2_EL2, PMG_I, 32, 8)
-+FIELD(MPAM2_EL2, PARTID_D, 16, 16)
-+FIELD(MPAM2_EL2, PARTID_I, 0, 16)
-+
- FIELD(DBGDEVID1, PCSROFFSET, 0, 4)
- 
- FIELD(MVFR0, SIMDREG, 0, 4)
-diff --git a/target/arm/cpu.h b/target/arm/cpu.h
-index b2f393f501..b485ae5150 100644
---- a/target/arm/cpu.h
-+++ b/target/arm/cpu.h
-@@ -759,6 +759,8 @@ typedef struct CPUArchState {
-     struct CPUBreakpoint *cpu_breakpoint[16];
-     struct CPUWatchpoint *cpu_watchpoint[16];
- 
-+    uint64_t mpam2_el2;
-+
-     /* Optional fault info across tlb lookup. */
-     ARMMMUFaultInfo *tlb_fi;
- 
-diff --git a/target/arm/helper.c b/target/arm/helper.c
-index f413b15eb7..259637b552 100644
---- a/target/arm/helper.c
-+++ b/target/arm/helper.c
-@@ -6552,6 +6552,26 @@ static const ARMCPRegInfo fgwte3_reginfo[] = {
-     },
- };
- 
-+/*
-+ * The emulated PE implements MPAM v1.1 (ID_AA64PFR0_EL1.MPAM == 1 and
-+ * ID_AA64PFR1_EL1.MPAM_FRAC == 1).  The alternative PARTID spaces and
-+ * MPAM3_EL3 are not implemented (no RME, no EL3 in this model), so
-+ * MPAMIDR_EL1 reports HAS_ALTSP and HAS_FORCE_NS as zero and those
-+ * fields are RES0.
-+ */
-+#define MPAM2_EL2_VALID_MASK \
-+    (R_MPAM2_EL2_MPAMEN_MASK | \
-+     R_MPAM2_EL2_EnMPAMSM_MASK | \
-+     R_MPAM2_EL2_TRAPMPAM0EL1_MASK | R_MPAM2_EL2_TRAPMPAM1EL1_MASK | \
-+     R_MPAM2_EL2_PMG_D_MASK | R_MPAM2_EL2_PMG_I_MASK | \
-+     R_MPAM2_EL2_PARTID_D_MASK | R_MPAM2_EL2_PARTID_I_MASK)
-+
-+static void mpam2_el2_write(CPUARMState *env, const ARMCPRegInfo *ri,
-+                            uint64_t value)
-+{
-+    raw_write(env, ri, value & MPAM2_EL2_VALID_MASK);
-+}
-+
- void register_cp_regs_for_features(ARMCPU *cpu)
- {
-     /* Register all the coprocessor registers based on feature bits */
-@@ -6925,6 +6945,12 @@ void register_cp_regs_for_features(ARMCPU *cpu)
-               .access = PL1_R, .type = ARM_CP_CONST,
-               .accessfn = access_tid3,
-               .resetvalue = cpu->isar.mvfr0 },
-+            { .name = "MPAM2_EL2", .state = ARM_CP_STATE_AA64,
-+              .opc0 = 3, .opc1 = 4, .crn = 0xa, .crm = 5, .opc2 = 0,
-+              .access = PL2_RW,
-+              .fieldoffset = offsetof(CPUARMState, mpam2_el2),
-+              .resetvalue = R_MPAM2_EL2_MPAMEN_MASK,
-+              .writefn = mpam2_el2_write, .raw_writefn = raw_write },
-             { .name = "MVFR1_EL1", .state = ARM_CP_STATE_AA64,
-               .opc0 = 3, .opc1 = 0, .crn = 0, .crm = 3, .opc2 = 1,
-               .access = PL1_R, .type = ARM_CP_CONST,
+diff --git a/tests/data/acpi/aarch64/virt/PPTT b/tests/data/acpi/aarch64/virt/PPTT
+index 15598a9b8a3cc0cdd50bc1f77c73ae0ba728a272..cafd4ee23cb4579234b36bc1b06d1380ac8fafea 100644
+GIT binary patch
+delta 16
+XcmYdD;0g!`2}xjJU|?38$Q1?vAru3R
+
+delta 16
+XcmYdD;0g!`2}xjJU|>?8$Q1?vArk|Q
+
+diff --git a/tests/data/acpi/aarch64/virt/PPTT.acpihmatvirt b/tests/data/acpi/aarch64/virt/PPTT.acpihmatvirt
+index 7b613ddaf4b8cfa13821aa2e835d290077221897..8d560405bc7c557867efa32fef5b579f5709d729 100644
+GIT binary patch
+delta 18
+ZcmdnMxPg%?ARr`U0|NsCGtWe>WdJX(1hoJF
+
+delta 18
+ZcmdnMxPg%?ARr`U0|NsC6YoT>WdJX&1hoJF
+
+diff --git a/tests/data/acpi/aarch64/virt/PPTT.topology b/tests/data/acpi/aarch64/virt/PPTT.topology
+index 4f9472c5f728f3068d1054d5042b85190bdb88da..f5f07b87c3777106e74f380de7941e1c01fc3447 100644
+GIT binary patch
+literal 540
+zcmZvXI}XAy5JV>*2o(g0GDQlGKtUNL4F!luq~Hh?93lk;$DrUC6gdjVpo1A>2S;LM
+z%e!y9_D)?lO%?*tuH09fLtY;1DrW=$l<UL-nCtYzvZcp@40!i-4orY_R*;0D)3(xE
+zvk*rGivR<yGYC;)v;cfFC0cVUI4UmOCl#DQ+D*9&vMKY2t95$J__56O`b@nqZvA7z
+z_KHOoxp}{3-usL_pDR7u{(Q!sPos6zc}G5}4ScFq|DT!EDy+||au;^4J6ZgPjXWlw
+S>h0TY?~`Ec-II5*#Ig@|86g1x
+
+literal 516
+zcmZvXy$!-Z4255QAXNNF6ciL!P%r{zlr$7bL?T57U;qX{A_Gt|2qk4ohG7Wa3wP0p
+z#END6^S#(Ein5GDAbe%Ve19@oRpf>i08p-oC9qKR&9aThf)#M<Y6DDw`7DLw2leXq
+zLmd6_hCL38k`!1|$8txPaXnn=XBC{Q-b1-FvMKYYs}()g-e8&2`b^pnU2|HqTCvC?
+zcf+qVz1z0>Vcoy2<qdlSw@IRz6_Zp2=W4%;a%XmzJ6SxyMjmt8PHwetg0c5b_lhN!
+FeE|+Z9RUCU
+
+diff --git a/tests/data/acpi/loongarch64/virt/PPTT b/tests/data/acpi/loongarch64/virt/PPTT
+index 15598a9b8a3cc0cdd50bc1f77c73ae0ba728a272..cafd4ee23cb4579234b36bc1b06d1380ac8fafea 100644
+GIT binary patch
+delta 16
+XcmYdD;0g!`2}xjJU|?38$Q1?vAru3R
+
+delta 16
+XcmYdD;0g!`2}xjJU|>?8$Q1?vArk|Q
+
+diff --git a/tests/data/acpi/loongarch64/virt/PPTT.topology b/tests/data/acpi/loongarch64/virt/PPTT.topology
+index 7fc92984694d2cac7bf867c7fea696e135f8c758..ad5351d62b19df4a84a6a73ace9a6de4238baf3a 100644
+GIT binary patch
+delta 18
+ZcmX@Yc!ZHFARr{<2m=EHv*tvuT>vwZ1tI_d
+
+delta 18
+ZcmX@Yc!ZHFARr{<2m=EHlh#D8T>vwY1tI_d
+
+diff --git a/tests/qtest/bios-tables-test-allowed-diff.h b/tests/qtest/bios-tables-test-allowed-diff.h
+index 5c3ff47748..dfb8523c8b 100644
+--- a/tests/qtest/bios-tables-test-allowed-diff.h
++++ b/tests/qtest/bios-tables-test-allowed-diff.h
+@@ -1,6 +1 @@
+ /* List of comma-separated changed AML files to ignore */
+-"tests/data/acpi/aarch64/virt/PPTT",
+-"tests/data/acpi/aarch64/virt/PPTT.acpihmatvirt",
+-"tests/data/acpi/aarch64/virt/PPTT.topology",
+-"tests/data/acpi/loongarch64/virt/PPTT",
+-"tests/data/acpi/loongarch64/virt/PPTT.topology",
 -- 
 2.34.1
 
