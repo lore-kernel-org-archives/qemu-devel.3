@@ -1,188 +1,174 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95187606A31D
-	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 09:59:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD8EF606A31D
+	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 10:14:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=proofpoint20171006 header.b=Hkiq9piQ;
-	dkim=pass (2048-bit key, unprotected) header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=selector1 header.b=NTV1EWyX
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=POeULDVs;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=OijVqWm5
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xaryX-0004aQ-EA; Tue, 08 Dec 2026 04:59:11 -0500
+	id 1xasCH-0006i2-4j; Tue, 08 Dec 2026 05:13:21 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mark.caveayland@nutanix.com>)
- id 1xaryS-0004a3-HF
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 04:59:04 -0500
-Received: from mx0b-002c1b01.pphosted.com ([148.163.155.12])
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xasCG-0006hr-3M
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 05:13:20 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mark.caveayland@nutanix.com>)
- id 1xaryO-00026E-Ey
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 04:59:02 -0500
-Received: from pps.filterd (m0127842.ppops.net [127.0.0.1])
- by mx0b-002c1b01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B85ZAiV3591916; Tue, 8 Dec 2026 01:58:55 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nutanix.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=
- proofpoint20171006; bh=S6BOeQg/1jFywuiceMfV2/1kBsOBOpLoQbqFdTyg/
- s4=; b=Hkiq9piQm0RLRu0OcDNv8ISGjLQjfXSCaGZSNNHR3PuuRp/caXNMQM9ds
- 8iIMKJVVzSvBmFmkXNO1YTQMzvFBWdm76I3+m9NRKnTKWi/0l9/ShXdz2ZK56c1W
- /XN//vZ58Fdf9R3pAy3s5aS9sgllZKc00JTAB/9F4CXsmY0SurvA4KBSw094auuk
- 2tMmu7RgQv/Lm4lxxqS+we4fz9+19uehnZOv5kwbisrQJBNYMO6y6b/cBYQWC+DT
- 4/kLu285sRiZMzcyEvN/ECbLmikoZSlPnh0NNiltc3y/+AH7acUB55j6uuD2AqI2
- zXwPJqophKzCUhiE1VAA4kcIUSnGQ==
-Received: from sj2pr03cu001.outbound.protection.outlook.com
- (mail-westusazon11022112.outbound.protection.outlook.com [52.101.43.112])
- by mx0b-002c1b01.pphosted.com (PPS) with ESMTPS id 4jcjtg666b-1
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Tue, 08 Dec 2026 01:58:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=S9bDw9p0l6HGzsJ7dUjZM/oXec2gSg4R9bdZeJ0EMLgIVW9WL6XKwlgza3DviXejkKgTI4/wCBRVHupu/KWMZl9YqMNDXraYltR9AwJwNfXzwG8prJYQl3bC+duoGCZoLLp13u1THQWEQdSSDkbVgUTqfDOGqJk3ZTnmpAtZWP7VBfOGQsMITNERK7ZNwHlBdu7aIaAthwrjpJ19xXo3Dbuvd3ybC8VhrcuPUlA/USmETmFOIZtGu8g7PxgkDo2x1wKaaVJfAhm/Reng3mJpVxs+mTq3438ZQOt3+DEaVE822W0/y0i5kuw4O06KkdRLv145fkyWRWfLCQwrNc0jgw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=S6BOeQg/1jFywuiceMfV2/1kBsOBOpLoQbqFdTyg/s4=;
- b=fBbgCHoUtYG18UvaGMe6sSjl9KRLfV99L51ESWXvsshp5UFcm7urdI5JrHIu0O5FKLC5e5ESZnk5QpE0YkJQ1z4C90jZxDMzKpq5lRPQ6j40eiESq/mPJ8wOd2NDZoUGef/zByLmgqRR503Kbok5NndcXk0i/G2S6/nqlXeAwqBYITN62pRRMy/In9scES06t9yqmK1UiZH9VNnbHbuXXIEmOfzwzBBXX+jqW1wFA/3uKjT0W6aWgNy3JBRgwnt3zckUdcG2JHgcnQAmoNl8C34o+X2SWm3uw3f0ePLZkGxjfGAJCRwVs0xDzPHlI8W7pJwP4d0UzkPeCvaEksEqTg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nutanix.com; dmarc=pass action=none header.from=nutanix.com;
- dkim=pass header.d=nutanix.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nutanix.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=S6BOeQg/1jFywuiceMfV2/1kBsOBOpLoQbqFdTyg/s4=;
- b=NTV1EWyX+BQ/n1otBLBYaFDeJZ6qckQwDpXIApYrXjMko9mpyHN0FYxr0ymloZQYMvwmTptuHXF+hfqh1Oz2MCoSpUv5+S6UEcFPYwuE+1KfWh0zOX/ouMp9OpzaWq0HOiFIsDU0GpwXwehYJfdFkUP940M3LERF9WMRoGg/l40whc+scdsyW+wjR/Kq9TbBGH7xc+O3hKbXEiFI6xNfoNcmOMRmj50KAEpxpa5WtlJliC66jc4+3iRY4hibRoWXrSQ+o7Nu6gY/WUjo5kjVDH6yeOhDuwwFiK3kZWnSBazvRhQqi8HUrUTFLB4AQ9oSfmcevP8srSM1ftB5i8zJGg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nutanix.com;
-Received: from PH0PR02MB7159.namprd02.prod.outlook.com (2603:10b6:510:16::8)
- by LV1PR02MB11998.namprd02.prod.outlook.com (2603:10b6:408:3f8::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 09:58:52 +0000
-Received: from PH0PR02MB7159.namprd02.prod.outlook.com
- ([fe80::8e97:bc32:822c:b250]) by PH0PR02MB7159.namprd02.prod.outlook.com
- ([fe80::8e97:bc32:822c:b250%5]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 09:58:52 +0000
-Message-ID: <3fe0ed54-e1b7-4121-ab75-9ff7181851e3@nutanix.com>
-Date: Tue, 8 Dec 2026 09:58:47 +0000
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] system/memory: Convert MemoryRegion properties to class
- properties
-To: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- =?UTF-8?Q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>,
- qemu-devel@nongnu.org
-Cc: Paolo Bonzini <pbonzini@redhat.com>, Peter Xu <peterx@redhat.com>,
- Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>
-References: <20261204-memory-class-props-v1-1-a58840aa9cd6@gmail.com>
- <c23eabfd-6884-4690-90c6-e55357ae8c20@oss.qualcomm.com>
-Content-Language: en-US
-From: Mark Cave-Ayland <mark.caveayland@nutanix.com>
-In-Reply-To: <c23eabfd-6884-4690-90c6-e55357ae8c20@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: DUZP195CA0027.EURP195.PROD.OUTLOOK.COM
- (2603:10a6:10:5bb::38) To PH0PR02MB7159.namprd02.prod.outlook.com
- (2603:10b6:510:16::8)
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xasCC-0000Ep-Rp
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 05:13:19 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1796724796;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+ bh=n+NGQkjYeQH6BmcFaxaqKbyKPcvHonKACG7Md2gVn2U=;
+ b=POeULDVs1p95RhlLj/+f81Ln8ePZ7qFNLCCb9kymgiKR4I4ggWvDi/wiLPlCEfNXnIVuHA
+ YlOySTV1+pQVI+smkXoGeBUrsk1RegNmch3KryEm276EbQilQKFKjIt0VYjjK5p5r2Azon
+ rvdAdubVpEpXlrL+LpRmKIQm7VjV0wc=
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
+ [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-592-H78yirbIMxKqjzaj86_C1g-1; Tue, 8 Dec 2026 10:13:12 +0000
+X-MC-Unique: H78yirbIMxKqjzaj86_C1g-1
+X-Mimecast-MFC-AGG-ID: H78yirbIMxKqjzaj86_C1g_1796724791
+Received: by mail-wr1-f70.google.com with SMTP id
+ ffacd0b85a97d-48e0ef019a4so3157104f8f.3
+ for <qemu-devel@nongnu.org>; Tue, 08 Dec 2026 02:13:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=redhat.com; s=google; t=1796724791; x=1797329591; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:autocrypt
+ :content-language:from:references:cc:to:subject:user-agent
+ :mime-version:date:message-id:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=n+NGQkjYeQH6BmcFaxaqKbyKPcvHonKACG7Md2gVn2U=;
+ b=OijVqWm5881uAShtK5PhjXp82TAxtHtEKXZRwAPNpuemrl7qOLLBq3DqGX/XwA8Ki9
+ z3t969wn4Z9ZUyVrjNGcDwtv7Gpz3lzlU6una2LLH0dEig58RXO5iLTl/aVb+PeT213e
+ acgR8at6yW/TQ6Nc2cmOTQwbLbVOVLEW9GTPSf+Mv2SThUpLY0pCLRV9ARRpvguXKUDj
+ SP22mSYsaljdUCuO1uhM83HP5De2zfXF9zZiaKrnkwRv7GN282pkm+bMgpZIUQcHm+Hr
+ bkasNzqOBSEzfWQAmz0ee4tMjODcQ3VgWpOzY08C4u5/LtE5NZzr8u7MG1Q81hL9CaYy
+ UJfg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796724791; x=1797329591;
+ h=content-transfer-encoding:content-type:in-reply-to:autocrypt
+ :content-language:from:references:cc:to:subject:user-agent
+ :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=n+NGQkjYeQH6BmcFaxaqKbyKPcvHonKACG7Md2gVn2U=;
+ b=hsSjTSqWEEVksfHeIjvfcJVDm5086MBmvgVppxN0HNl6563pjO6bFQA0TPbZ0ypdbe
+ V9rUImU+ZejMCF1UqBCYXt7GSO38lLYUfDsR/WcRHlAuiiLGTeaxcRviMkL+PsBJ5R3c
+ vU0Ll5qDKJBkRK5s+vSd07WLkmAz93giClHLTSGQLC84JcVZOlyFScQssKniQxorrlYH
+ vg89OfO9bFdg+vTgTPJMv7fVxBsmq/LWtT25fcBr8cm6CnQMk+o9npV4uypJoPmJMXPh
+ yqjuTV8yQTKS7akFxYkfJpyvPZwU3TbiN36LSSh8NMEaWB2Ltv1mkmfh+O1rWIWpQ1aH
+ wZMw==
+X-Gm-Message-State: AB4q+uHeIEAC8j6xkz3b7EeYoKoV4Wp+BFE/sDxQrrHReP5ligecpZjO
+ f8gcksd8fjSWNQZSRZZxBssvcWMHiMguHwxe7u430pOysONe5OOTD5k0Q1LJBqmV944JR1+rRwQ
+ HLNj8xFwzZSWjFtk26L3czdn9mZpVTs65lREhvvby71ULrK6VO8+Zsh8J
+X-Gm-Gg: AZFdTZf96J+k0k+koeQKXku8sXOc0YnFqZNLFqnFfya+CXQu/ZMC5sECWxfzVth5a+r
+ jln0UglzVdr7oTEPmT1DAEoKC69S+lKbMguoHnESYHFPsuNAif0oyA2A4QtGupguyttM0LgCcY7
+ CFFAA5X2Q3WNyD+dopIbQjWGI/iFItCqetzOmMy+YbGVMBtw3UZFeoxxnVXINzAcPLxXqrTXA+n
+ OwrvxJcSblT0Mse7aXxVwB3xxj8V0CynAsdZ3cQYoPVvZxhDZoRl0c2c4MJdx0Q4WgAhjz+R2v1
+ CF66Gf45pg1gz+rPrm9CrcI+Ea8165WF0DWsBrBoseW8IRR2b4yCodQDoGPjxvncjcij2lvsk7p
+ tfwuK53LuNY8R/lMdPwBCRGzlVBlNgcGZs7LbvMxzh8VsO9zux+RhWWnvCkQe72imBOG4xGlqcx
+ HYnEefqfBKY8Ze
+X-Received: by 2002:a05:6000:4b1e:b0:492:dddc:64df with SMTP id
+ ffacd0b85a97d-4d1e8cc3643mr24920505f8f.16.1796724790962; 
+ Tue, 08 Dec 2026 02:13:10 -0800 (PST)
+X-Received: by 2002:a05:6000:4b1e:b0:492:dddc:64df with SMTP id
+ ffacd0b85a97d-4d1e8cc3643mr24920464f8f.16.1796724790515; 
+ Tue, 08 Dec 2026 02:13:10 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:1292:d530:adab:2c08:97de:c619?
+ ([2a01:e0a:1292:d530:adab:2c08:97de:c619])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4d173ab8d22sm32291620f8f.39.2026.12.08.02.13.09
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Tue, 08 Dec 2026 02:13:09 -0800 (PST)
+Message-ID: <693180bc-3173-49fa-a001-2a956334dd4a@redhat.com>
+Date: Tue, 8 Dec 2026 11:13:08 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH0PR02MB7159:EE_|LV1PR02MB11998:EE_
-X-MS-Office365-Filtering-Correlation-Id: 66234c43-d325-438e-495f-08df5511dd04
-x-proofpoint-crosstenant: true
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|1800799024|366016|376014|18002099003|22082099003|261028144727099003|56012099006|261026121527099003|261026140227099003|261021123027099003|261021121427099003|261021130227099003|261026130827099003|261102123227099003|261021135927099003|261022115727099003|261022113327099003|261022075727099003|261022105027099003|10067099003|261009223027099003|4143699003|6133799003;
-X-Microsoft-Antispam-Message-Info: TsU6LTVnmqFhH5rjO6d5MzwGQuSmHdG1OPY3z8i98NJGhHiBx1y/7+phUFsZrqch4so09LOpj50NDYOUPuuz7qMuSaQovs9lrhaROeaoG9EXmFjWlkO6tPVv60A0sPZ/MFCfYIUNu4jOQE2MK/z2NdT2dHThQMBSMvIkUMCthZqC6fn/tcKX2/vNs2ptZsuUr3qkZBPu/oAFAvayR1X1nwNJ9O+brL1iennCbs+mQxFwXv+cUOW3/fF1iiImpFH/pjwoScWMaeYVm0f+BpR+aGLt4uY7S8jpupH0OsQwRapF7qOr4DcAsek8rw3NZW7eroGIwa3F/X6DPGgyyYxPj173Jsu/mqqQ6SlKry/FL0JdW89suCvPNTy3QerlPjMLAqHJtGA5YpDyN/KX+69iGfMAw7svoU6sfpSE+1OxJT7jcThEJFNiFjiDPAJ66Sps+3YM9/+kOCNyN7rPd3ae5r9Z+iA75x5U6IqvMNqX8v2SYziSWawJ5pixwExJ9uztoCZomUpayKZlSu9onQrByAb9kp3efUzRItCPUSe6cffnBMBZfO8HssGZ6ROA/l9WnMBN1ayJkLzkd8lTCfqhDaZqrfxr1vbuJPQbuKHWG9JmlEAJrfFQ1ukmSDGdDYPBOGKCps00pdJlBtaSSK2bx8vWA+RGDEB9AkNNrq0DJNo=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:PH0PR02MB7159.namprd02.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(18002099003)(22082099003)(261028144727099003)(56012099006)(261026121527099003)(261026140227099003)(261021123027099003)(261021121427099003)(261021130227099003)(261026130827099003)(261102123227099003)(261021135927099003)(261022115727099003)(261022113327099003)(261022075727099003)(261022105027099003)(10067099003)(261009223027099003)(4143699003)(6133799003);
- DIR:OUT; SFP:1102; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Nzd3MkxkRFVPQUtiK0kyek1ISWQ4REVmZUk5NEQ1bWZLVHBtOWxuVUpwNExY?=
- =?utf-8?B?aWVDM3gyS090VHlrekpKWExBRVdvSkVIcTUrWitqeFhBT3lJbmw2NkJqUUJQ?=
- =?utf-8?B?NDRxNnV1UFdqU3MxdGx5b0ZNZFE3YTR2WEhOanJBM0V3RFlaTlZMVStIWEJx?=
- =?utf-8?B?bjhjWGZNdEYvOVZwSlU5TVhPQXJXcElTdkxYYkYzSlQvOUR3UmRSZEcrNFNR?=
- =?utf-8?B?MXJTRnBLTkRQdHRZRzBwM25ETkhwbTZCZ3V1NkVJOS9qRloxblV1R20wNHRz?=
- =?utf-8?B?NkdaalkrS1VORmEwbVBRSDBmQTlTR2JCMlA3dG5RZG4xZTRCRjdNcFVHUkhu?=
- =?utf-8?B?Q3p2aWxOVTJvZUR3Ym0yS09veUsyNUtRSWZ6azZES09CZFZsUWYvUzlXMEpl?=
- =?utf-8?B?RlBLOG1XWEhJVUpGd1BzS2JOdklleWdUV0tDdDFiRHNhNE9pVlZXU05ncGlU?=
- =?utf-8?B?aUMvM1FZb2tpY3VldEovUnBCeEF1ZEJNVENsNHM5RmVreE95TllXa1NKNVlP?=
- =?utf-8?B?cHl2WGo5RnIyNDJoc3E1SlhhaWN6T1dWQjlBaVdLQ0N1ODU3UUJCWm9adUtO?=
- =?utf-8?B?dWl4R2w5ZklPa2RGYks2ODhnNkVxZFVpOWZIQ0hRWTFRVmlGRXFLL0I0SFVQ?=
- =?utf-8?B?dk8rVVpibFdXTEs5Q21qemNRZnp5UDljcXZJZmcxejJvYlcralBRdk1raEVP?=
- =?utf-8?B?ZWNFbWJXWUFRNmd5U3RHOWRsM0orUzhkTWtmbnpSVWhIZERZZk1qU1VUTXZj?=
- =?utf-8?B?UmJOYS9LRUdUUysreTNhcVdTWmVpb1EwMFd5U2FxYlVXODNjM1ZTMmYyVWEv?=
- =?utf-8?B?RVFpTzlrdDNCOXJnd0cvRHI1dmZLOWxUWWZDSU5EcEdMRUhPTUc2cHpjNHQ2?=
- =?utf-8?B?eElXZzVsQlFrNDFDRlViL2ZLUTBGU2hjRVhFRXJCd2V1NmduUXpKNkUwMnFB?=
- =?utf-8?B?ZkZJZ1gvK3Z6Y09SSTB4d2JFdVhibis5OWppNUxnSm1sZ210ZEpCNU13dzdt?=
- =?utf-8?B?NmtBbk00cTA2SUk3UzhQbFpJWllnOVF1QVZxZldialg2aURzWnJjYUYzRzRn?=
- =?utf-8?B?clpvYWV5R0tDd1YxWnZLVHM4bzUyZlBiTWowb0F3YU82M3VNbnQ4Njhwa0Ez?=
- =?utf-8?B?UENhRW16dUlCRnpuT25zRTAxbzFOQnUrS1RZYTFSc2pXWURlQUF2aGJaOFBn?=
- =?utf-8?B?MTFmWFN1VnZhNVZVclRKQW9PQnFYMzZXMGhHTWNScHRJWlVpRkdHbFBOSE5y?=
- =?utf-8?B?VjVHbzhUR21DT1ZiSHVyMXVvckhrbGszWkRFUzNVM2JtTkMxZ0EwTEZrSkZJ?=
- =?utf-8?B?cStVcjdYaWRkc2RsUStReG84TnVnTmxxLzdIMHd5cVFqcHVETDJVYmxxQTU2?=
- =?utf-8?B?S1VGMjJLZlNCb3RWSGljdFpZVXkwUlpFTU1jOXNzTmtGOWVrd1Q5eE4wcnh6?=
- =?utf-8?B?cHZ2ZTJLUHZERVdVM0NTRDZud2pmYnptNXBMQnc1K0RCdWM4cUhvWWdlMUcy?=
- =?utf-8?B?aE9ZVkpBTURLUWl5SzZuZ3gya01MMGdiRlpoMSttcFFXTmV1NThCUEcyUmZl?=
- =?utf-8?B?VkpJanBVVTZQK1U2NTJmMHZ6OElFNVZXd0M4UGdiV2lHNnhFa1JWVjcxODFQ?=
- =?utf-8?B?MVNleGhMMFlCZTNrWDFNREdFVUFsZGdLNHpoSitBcXZySmdEeVlheDJKczNJ?=
- =?utf-8?B?MUN1bUN6QmxOMjhBaXlmcStlU2xoVTB4UUNjTGEyU1BjRmx6YkhaMXFlTmJz?=
- =?utf-8?B?YW56Snd0MUxvaHV4YVFJWE02MXZHSEkzK1ZNV2tQQ21GNDRzamlJQ29HSVdQ?=
- =?utf-8?B?Uis5dGJTTjJTSkdZV1Y5SVVyMjJjZS9CVnc4STNhOTUySENZMFhDenEyVGVN?=
- =?utf-8?B?OXV6Vm5UUG03YXhRNHB1MERUMHpaekZLYllaa1h6aC95MGZjWHFPM3Y4UTJV?=
- =?utf-8?B?Y3BqeDdiKy9HTm0wREt1TmxuSTFpZDZYSEFFU2tTM1REQklCZk9pOFZuTjlk?=
- =?utf-8?B?MEhpaEEvOVpqdEZwMWdCTzU4cVUzekRtTjZiTXlDNGJEa21TLzZlZ1dYWjhH?=
- =?utf-8?B?a0EvM21kbWhHUXp3cCtEcnRSZDhIZmRwVjdzZklOUDBvZDhnMllRb0x1LzQ4?=
- =?utf-8?B?bEN2Nm5NNjQ2YnFPQk5SaGF4YVp0OXM5eTNlbHFkKzVocUpkZGlDMEhXRXBw?=
- =?utf-8?B?R29OekJsenlOZFc1eEVsMnNQR2hJRXJpSlVLbTJFYjArRFE3dmNDNlFxQUZL?=
- =?utf-8?B?d21CcHJiZmJrMGRNVkR4Mjd2MnZVNGFUMm84clZrZzFnbG41dnlaUFdIVXFX?=
- =?utf-8?B?eUVtd2hpWTREaGF4ZHRaZmNGdzVOOUY4NXBpdmFob1lpRjlQVDhiYytkVU5l?=
- =?utf-8?Q?GnKzXsXQwhIS8p9k=3D?=
-X-Exchange-RoutingPolicyChecked: aap040W24zxznDRimDaVK9ikf4WbFTpaBEzjPuHKNYptWhgV9Kty1mXMc8xaILv8Gyc8fEXzxGXuAhQFQwonPFSdtLem29eDXqzPSD++SGWSgfO/IZX0JMwxs7gzGnG6WnLZHTHC6jDR1O8ZJdAL7CTjIzqCVL4PvpuUcR375hX1u77e5iB8XKvlnoJMHpU37z4MTqL+k28GV9LDp3JtnDoQMHmhFLtz9vH+W3WGZwA3L98tvBZuGOxWO6VDRDrSXdso31O4+8gTefo8ZtB6E38CXq166ski0+JblQukPEEuOotk4khP0q/51k+Y71i1o+7d3T6uFmRw52d2gGibtw==
-X-OriginatorOrg: nutanix.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 66234c43-d325-438e-495f-08df5511dd04
-X-MS-Exchange-CrossTenant-AuthSource: PH0PR02MB7159.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 09:58:52.1922 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bb047546-786f-4de1-bd75-24e5b6f79043
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: /CehhUVf/jpxaNQm6BLfWKlt+OFxTNQd99dWQrjQx4/A/0A00QpKILQm1q5rmmRa2P6gqkenL3iS3UHEjVMIM+LSsKk6Zbr5RYAiIrguu0o=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV1PR02MB11998
-X-Proofpoint-ORIG-GUID: JdBODPHzOBoVoRJ_p6ik02tKaTetXXYW
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzMiBTYWx0ZWRfX1S3RJ2OnP8iP
- NzvKsrmOhr9SXMEaA0Jsr3AK2fFwDOS3aJUI8fbH6hFnppujpPvMe7EcxD4zBDnE7qnPI40zFVU
- r8znnHU3D371QbAHj3B4N8z+stKjWvc=
-X-Proofpoint-GUID: JdBODPHzOBoVoRJ_p6ik02tKaTetXXYW
-X-Authority-Analysis: v=2.4 cv=C/h8WgP+ c=1 sm=1 tr=0 ts=6b17d4de cx=c_pps
- a=p4c3Up3QyKVVMVBhHExQxQ==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
- a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
- a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=0kUYKlekyDsA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=VofLwUrZ8Iiv6rRUPXIb:22 a=VUi8bpU7OL1Oj2-RSIOF:22
- a=pGLkceISAAAA:8 a=mu93HNI8l96jvgzR2p4A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzMiBTYWx0ZWRfX5VEy4tq+qFXa
- OyTe0dk2XMG61brGfUFK9otwbNcsW0LE0f2j5dWzhvtsT+f6ZtusYfjYB3LOR7iZcSHk451FFss
- 944f2xXqrA4lWnbRWYz0wgj0nj6Tw3D9CWrvMuEygIHy529TQgEwVnuUbqKJHCHlWNyc1xX21cz
- f+HXRH0giY+6gd74CPRBbVWkegOMJDNDUhvOMbc+oGTAy8H+RN3d6QyLMsG/hEW6FAKilutUy/X
- NUiAbmsTMDS+GUeGiySFDD7gzQGYLZXaLsS9B8ywPBQlwbXy3PyD5GjD/FSrAAhJ6ogFP8z0k3m
- sdZtXsFCtzUbhCCAbdDrO4e/FuI9afRMHWSbPWz/9+cT9yYqmBMohzHCwJENUKyfKkFpepGo+cl
- TSR5jpuglg1fdrky5DDRZ4/vPtxc7KWKnmSWkb90areYhQpPhhhtAoTTjkUQmsedH+91/NANDgi
- NviZRyvAypMwP6trBEA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Reason: safe
-Received-SPF: pass client-ip=148.163.155.12;
- envelope-from=mark.caveayland@nutanix.com; helo=mx0b-002c1b01.pphosted.com
+User-Agent: Mozilla Thunderbird
+Subject: [RFC] virtio-gpu + VFIO buffer sharing: dmabuf provider interface
+ (was Re: [PATCH v13 6/9] vfio/device: Add support for creating dmabuf from
+ multiple ranges)
+To: Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>,
+ "Kasireddy, Vivek" <vivek.kasireddy@intel.com>,
+ Markus Armbruster <armbru@redhat.com>
+Cc: "qemu-devel@nongnu.org" <qemu-devel@nongnu.org>,
+ Alex Williamson <alex@shazbot.org>,
+ =?UTF-8?Q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>
+References: <20261007201222.648687-1-vivek.kasireddy@intel.com>
+ <20261007201222.648687-7-vivek.kasireddy@intel.com>
+ <306e36da-31eb-4e54-8b47-afb5ae55a6c9@redhat.com>
+ <IA0PR11MB7185A1C516474E6EA317F8E9F89F2@IA0PR11MB7185.namprd11.prod.outlook.com>
+ <98667ef2-8931-497a-bb76-04097a2aa43b@rsg.ci.i.u-tokyo.ac.jp>
+ <CH3PR11MB71774290FE2CE0532AD32FADF89E2@CH3PR11MB7177.namprd11.prod.outlook.com>
+ <c18f2fde-5dae-45c5-a61a-8cade3ae5286@redhat.com>
+ <87h5ioepb9.fsf@pond.sub.org>
+ <3f38296f-012f-40af-807d-5979e4759015@rsg.ci.i.u-tokyo.ac.jp>
+ <8fabff75-f7d7-40a0-bd8d-acef46b76530@redhat.com>
+ <IA0PR11MB7185FCC607537ACCF4376814F84A2@IA0PR11MB7185.namprd11.prod.outlook.com>
+ <50142ba2-3f04-439a-8af5-712751222b9e@redhat.com>
+ <6d561853-afaa-42b6-a753-397ffc16fee5@rsg.ci.i.u-tokyo.ac.jp>
+From: =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@redhat.com>
+Content-Language: en-US, fr
+Autocrypt: addr=clg@redhat.com; keydata=
+ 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
+ uVKe8BVz4atMOoktmt0GWTOC8P4=
+In-Reply-To: <6d561853-afaa-42b6-a753-397ffc16fee5@rsg.ci.i.u-tokyo.ac.jp>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=clg@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -30
 X-Spam_score: -3.1
 X-Spam_bar: ---
 X-Spam_report: (-3.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.257,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -194,137 +180,173 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 04/12/2026 11:44, Philippe Mathieu-Daudé wrote:
++ Marc-André
 
-> Hi Oscar,
+On 12/7/26 09:27, Akihiko Odaki wrote:
+> On 2026/12/05 20:49, Cédric Le Goater wrote:
+>> On 12/5/26 00:06, Kasireddy, Vivek wrote:
+>>> Hi Akihiko,
+>>>
+>>>>> Thank you for the guidance. Rephrasing your points:
+>>>>>
+>>>>> - Negative errno is often convenient, but an alternative set of error
+>>>>>     codes are used when it's a bad fit.
+>>>>>
+>>>>> - KISS: encode specific error conditions to be distinguished instead
+>>>> encoding all.
+>>>>>
+>>>>> This brings us to a common architectural intersection: How should a
+>>>> function handle and propagate errors when its callees return
+>>>> overlapping -errno values that require different treatment by the caller?
+>>> Not sure whether you got a chance to look into the latest response from
+>>> Cedric (on 10/14) but I am still wondering how to break through this gridlock.
+>>> Please let us know your thoughts and a provide a path forward for fixing
+>>> this issue.
+>>
+>>
+>> One extra issue, adding complexity, is deciding whether a buffer can
+>> be exported through the VFIO backend and creating the dmabuf. These
+>> are two distinct questions. I introduced a new helper for it :
+>> vfio_device_iov_resolve().
+>>
+>> vfio_device_create_dmabuf_fd() and vfio_device_mmap_dmabuf() can now
+>> take a VFIODevice, which is consistent with the interface. Reworked
+>> routine virtio_gpu_init_dmabuf() with it and added some aborts.
+>>
+>> Please look at this tree and its last commit  :
+>>
+>>    https://github.com/legoater/qemu/tree/virtio-gpu-dmabuf
+>>
+>> The VFIO code is below.
 > 
-> On 4/12/26 11:47, Oscar Alejandro SÃ¡nchez Lucero wrote:
->> Instance-level property registration via object_property_add*() is
->> deprecated in favor of class-level registration in class_init (see
->> include/qom/object.h).
->>
->> Move the "container", "addr" (guarded with QEMU_BUILD_BUG_ON to
->> ensure hwaddr remains 64-bit), "priority", and "size" properties from
->> memory_region_initfn() to a new memory_region_class_init() callback.
->> Because MemoryRegion objects are instantiated dozens or hundreds of
->> times per machine (for example, 74 instances even on a minimal arm
->> 'virt' board), registering these properties on the class eliminates
->> redundant per-instance heap allocations and hash table insertions while
->> allowing class-level QOM property introspection.
->>
->> Verified with tests/unit/check-qom-proplist, recursive QMP qom-list
->> across all 74 MemoryRegion instances on arm 'virt', and live QMP
->> qom-get queries on both root and mapped MMIO regions.
-
-I'm mildly interested to know if there was any measurable impact on 
-memory usage, given that there are generally a lot of MemoryRegions 
-around...
-
-> Just curious, is it done with LLM?
+> On 2026/12/05 20:49, Cédric Le Goater wrote:
+>  > One extra issue, adding complexity, is deciding whether a buffer can
+>  > be exported through the VFIO backend and creating the dmabuf. These
+>  > are two distinct questions. I introduced a new helper for it :
+>  > vfio_device_iov_resolve().
 > 
->>
->> Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
->> ---
->>   system/memory.c | 40 +++++++++++++++++++++++-----------------
->>   1 file changed, 23 insertions(+), 17 deletions(-)
->>
->> diff --git a/system/memory.c b/system/memory.c
->> index 56c5dd6c8a..3880e0ee27 100644
->> --- a/system/memory.c
->> +++ b/system/memory.c
->> @@ -1285,23 +1285,6 @@ static void memory_region_initfn(Object *obj)
->>       mr->destructor = memory_region_destructor_none;
->>       QTAILQ_INIT(&mr->subregions);
->>       QTAILQ_INIT(&mr->coalesced);
->> -
->> -    object_property_add_link(obj, "container",
->> -                             TYPE_MEMORY_REGION,
->> -                             (Object **)&mr->container,
->> -                             NULL, /* read-only: no check means no 
->> setter */
->> -                             0);
->> -
->> -    object_property_add_uint64_ptr(OBJECT(mr), "addr",
->> -                                   &mr->addr, OBJ_PROP_FLAG_READ);
->> -    object_property_add(OBJECT(mr), "priority", "int32", 
->> &int32_type_info,
->> -                        memory_region_get_priority,
->> -                        NULL, /* memory_region_set_priority */
->> -                        NULL, NULL);
->> -    object_property_add(OBJECT(mr), "size", "uint64", &uint64_type_info,
->> -                        memory_region_get_size,
->> -                        NULL, /* memory_region_set_size, */
->> -                        NULL, NULL);
->>   }
->>   static void iommu_memory_region_initfn(Object *obj)
->> @@ -3650,11 +3633,34 @@ void __attribute__((weak)) 
->> fuzz_dma_read_cb(size_t addr,
->>   }
->>   #endif
->> +static void memory_region_class_init(ObjectClass *oc, const void *data)
->> +{
->> +    object_class_property_add_link(oc, "container",
->> +                                   TYPE_MEMORY_REGION,
->> +                                   offsetof(MemoryRegion, container),
->> +                                   NULL, /* read-only: no setter */
->> +                                   0);
->> +
->> +    QEMU_BUILD_BUG_ON(sizeof_field(MemoryRegion, addr) != 
->> sizeof(uint64_t));
+> Thanks for the proposal, and sorry for the delayed response.
 > 
-> The assert out of nowhere is surprising when reading the code.
-> Maybe move the commit comment in the code instead? But I doubt
-> we need to check. Cc'ing Mark who did previous conversions of
-> this API. LGTM otherwise.
+> Separating the two operations indeed addresses my concern about overlapping errno values. I'm fine with using negative errno for vfio_device_create_dmabuf_fd() with this interface.
+> 
+> However, as discussed in April [1], one of the reasons we ended up with the current interface was to avoid exposing VFIO internals to virtio-gpu. Your proposal keeps the actual lookup implementation in VFIO, which addresses that concern to some extent, but now the caller needs to orchestrate the lookups and subsequent operations.
+> 
+> In particular, we perform essentially the same lookups three times and rely on the assumption that the subsequent lookups cannot fail.
+> 
+>  >     /*
+>  >      * The buffer is expected to have been resolved with by the caller
+>  >      * vfio_device_iov_resolve(). The lookups below cannot fail, so
+>  >      * use &error_abort.
+>  >      */
+> 
+> What guarantees that the subsequent lookups cannot fail? If we rely on particular synchronization or lifetime guarantees, we should document them as part of the API contract.
 
-Agreed. I'm not sure why we're adding this assert() here? If hwaddr 
-changes from a uint64_t then I suspect we'd have many other issues :) 
-The new class property APIs are designed to be as close to a drop in 
-replacement of the object property APIs as possible to aid conversion.
-
->> +    object_class_property_add_uint64_ptr(oc, "addr",
->> +                                         offsetof(MemoryRegion, addr),
->> +                                         OBJ_PROP_FLAG_READ);
->> +    object_class_property_add(oc, "priority", "int32", &int32_type_info,
->> +                              memory_region_get_priority,
->> +                              NULL, /* memory_region_set_priority */
->> +                              NULL, NULL);
->> +    object_class_property_add(oc, "size", "uint64", &uint64_type_info,
->> +                              memory_region_get_size,
->> +                              NULL, /* memory_region_set_size, */
->> +                              NULL, NULL);
->> +}
->> +
->>   static const TypeInfo memory_region_info = {
->>       .parent             = TYPE_OBJECT,
->>       .name               = TYPE_MEMORY_REGION,
->>       .class_size         = sizeof(MemoryRegionClass),
->>       .instance_size      = sizeof(MemoryRegion),
->> +    .class_init         = memory_region_class_init,
->>       .instance_init      = memory_region_initfn,
->>       .instance_finalize  = memory_region_finalize,
->>   };
->>
->> ---
->> base-commit: f210851c088e477e9b79fa906b60c4f15a8bb011
->> change-id: 20261204-memory-class-props-6469c2a680c1
->>
->> Best regards,
->> -- 
->> Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
-Otherwise LGTM too.
+The three calls run together in one command handler, same thread,
+BQL held, same iov. Nothing can change in between. If a lookup
+fails, the code is broken. Yes, we can document this.
 
 
-ATB,
+> If we separate resolution from creation, perhaps it makes more sense to retain the resolution results in an opaque object and have the creation and mmap helpers consume it. This would also avoid exposing VFIODevice to the caller and repeating the lookups.
 
-Mark.
+Yes, the same work is done three times. That is because each call
+has to find the VFIO device again by itself. An opaque handle
+fixes that.
+  
+> That said, I'm not sure introducing another object and its lifetime management is justified just to distinguish two error conditions.
+  
+I think the repeated lookup messiness is a symptom of something larger.
+
+Backing virtio-gpu blob resources with VFIO device memory connects a
+virtio-gpu device to a host VFIO device, but nothing in QEMU
+represents that relation: no object for "this virtio-gpu instance may
+share buffers with that VFIO device".
+
+The association is instead inferred from the host address space:
+
+   iov_base -> qemu_ram_block_from_host()
+            -> rb->mr
+	   -> mr->container
+            -> mr->ops == &vfio_region_ops ?
+	   -> mr->opaque
+	   -> VFIODevice
+
+The backend is selected by a udmabuf -EINVAL failure, and the VFIO
+device by address matching rather than configuration.
+
+The gap shows on the command line:
+
+   qemu-system-x86_64 \
+     -machine q35,accel=kvm -m 4G -smp 4 \
+     -object iommufd,id=iommufd0 \
+     -device vfio-pci,host=0000:01:00.0,iommufd=iommufd0,id=gpu0 \
+     -device virtio-gpu-pci,blob=on \
+     -display gtk
+
+id=gpu0 is referenced by nothing, and management has nothing to model,
+validate or restrict. Worse: the guest decides what gets exported,
+guest RAM, or the device's real memory. With two assigned devices,
+QEMU can export the wrong one. This is a weak design and we can do
+better.
+
+
+Here is a proposal to validate the provided buffer :
+
+   -device vfio-pci,host=0000:01:00.0,iommufd=iommufd0,id=gpu0 \
+   -device virtio-gpu-pci,blob=on,dmabuf-provider=gpu0
+
+Similar to iommufd=iommufd0. QOM manages lifetime, multi-device is not
+ambiguous. This would require a new TYPE_DMABUF_PROVIDER QOM interface
+and its implementation in the vfio-pci model.
+
+The "dmabuf-provider=" link is the part I'd like comments on
+first. (true buffer provenance would require a virtio protocol
+extension; the device-level link is what QEMU can do today).
+
+virtio_gpu_init_dmabuf() would look something like :
+
+     /* device attribute, set by the dmabuf-provider= link property */
+     DmabufProvider *provider = g->dmabuf_provider;
+
+     if (provider) {
+         DmabufProviderClass *dpc = DMABUF_PROVIDER_GET_CLASS(provider);
+
+         if (!dpc->owns(provider, res->iov, res->iov_cnt)) {
+             qemu_log_mask(LOG_GUEST_ERROR,
+                           "Cannot create dmabuf: incompatible memory\n");
+             return false;
+         }
+
+         res->dmabuf_fd = dpc->export(provider, res->iov, res->iov_cnt,
+                                      &local_err);
+         if (res->dmabuf_fd >= 0) {
+             pdata = pc->map(provider, res->iov, res->iov_cnt, &local_err);
+             if (!pdata) {
+                 virtio_gpu_fini_dmabuf(res);
+             }
+         }
+     } else {
+         res->dmabuf_fd = virtio_gpu_create_udmabuf(res, &local_err);
+         if (res->dmabuf_fd >= 0) {
+             pdata = virtio_gpu_remap_dmabuf(res, &local_err);
+             if (!pdata) {
+                 virtio_gpu_fini_dmabuf(res);
+             }
+         }
+     }
+
+With a link, blob resources come from the provider: buffers it does
+not own are rejected.
+
+Thanks,
+
+C.
+
 
 
