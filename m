@@ -1,139 +1,90 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E330606A330
-	for <qemu-devel@archiver.kernel.org>; Mon,  7 Dec 2026 22:48:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D606606A31D
+	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 00:03:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TeINiKUh;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=T1DizX8H
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AyXf9ucu
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xahVD-0003Gm-P6; Mon, 07 Dec 2026 17:48:11 -0500
+	id 1xaifo-00082R-SW; Mon, 07 Dec 2026 19:03:12 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xahVB-0003GU-Vp
- for qemu-devel@nongnu.org; Mon, 07 Dec 2026 17:48:10 -0500
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xahVA-00048s-8z
- for qemu-devel@nongnu.org; Mon, 07 Dec 2026 17:48:09 -0500
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B7LE1Ad1515847
- for <qemu-devel@nongnu.org>; Mon, 7 Dec 2026 22:48:06 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:message-id
- :mime-version:subject:to; s=qcppdkim1; bh=HXEWk5tqxoOUGdFYV21+Th
- 1IcV7G6TveZ0nZ6PezPjI=; b=TeINiKUhXTWR9nmmiKspcSaasYzambJq9TTMp+
- xDlGV3lwSYLyC+2WdyWB/VvmOF+K62G4dxjvUt99UtMa9p3D5vNs/FHhvo/tib8J
- Ztu3ym0R9O4NREJxvt/cUabnVtwhmtR1pjOi0GoALkWu0V93tFqnxKbo3zL0+i4s
- Xbhob8zA4nIYGbXr3LGLlq6q1IlLveB9lNgVxQJVbo9a+4G9FSDjGK3nD4xI/1CJ
- c6n/7WYbH9tCwUM13d90RD55MrErIETYWjOPmZGXtBDro/dLNzidbd8exOoNyDkg
- nfQOzGa+FwMUHE/0SWL7/OXca70BCt36i+Tsl+EagJj4YQ5w==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com
- [209.85.222.197])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4je4hm89a3-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 22:48:06 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id
- af79cd13be357-94961511b61so646367685a.3
- for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 14:48:06 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <gustavogyn@gmail.com>)
+ id 1xaifn-00081c-8V
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 19:03:11 -0500
+Received: from mail-dl1-x122a.google.com ([2607:f8b0:4864:20::122a])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <gustavogyn@gmail.com>)
+ id 1xaifl-0005pc-Kn
+ for qemu-devel@nongnu.org; Mon, 07 Dec 2026 19:03:11 -0500
+Received: by mail-dl1-x122a.google.com with SMTP id
+ a92af1059eb24-1b5d5fdefe2so4407266c88.1
+ for <qemu-devel@nongnu.org>; Mon, 07 Dec 2026 16:03:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796683685; x=1797288485; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=HXEWk5tqxoOUGdFYV21+Th1IcV7G6TveZ0nZ6PezPjI=;
- b=T1DizX8HGrXSrpPIIkRwz0o2g2SOXI0kympW1vV/mISAbnhldysdun2/j7HFFLNdsx
- 5uXXNIZHiPa55fvIcY5J0WMR9BVQtZDSPwe3rVlfYApeZ4a8klIhnDZN8JwQetXLszta
- bIktscQXtW+vw+v7ZRS1JmNgA0qOWPDIwZowDECZNU2UBT2Z+M/h4xoaCCMY2q4FEP+R
- fVB7CriNjYlVwLiVZSioaVIBl6uwBZtivFBk9vpE99BVLB7JwbrDHQNQPfqjhZrWeeqb
- Q9QeE42sRJa3O41Eu8AMAahWCW9fgspXH72blcmd45z4PaJhsgmlfAnXL4AoG5qG5fpY
- 0MLQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796683685; x=1797288485;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ d=gmail.com; s=20260707; t=1796688188; x=1797292988; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=HXEWk5tqxoOUGdFYV21+Th1IcV7G6TveZ0nZ6PezPjI=;
- b=xVwScgSbzWXprNHgrFnfQ+VoWO7qkEe68t0jjtnq1p8eXDkGzWjPmojg6NF3j8mlW+
- Eo+1i81tCqqTZOhnJ+B41f1zmUIMM6cuq+I9Rs4cjbUsn0/WIIj+AyjT8W5EHj9zF/xU
- cZSZzL4EsOAGwb0XO4fX2CyzAT7c1GL8W7p/kRL755oP3eT9t7hT7VcjyvWp1G28qcZj
- UfnfKtbxa0MtMSGYtGo3v69FEzECGsxRTmPEEtchQMa2bjFMyOx2ZeTNFYpRfdj6yxyG
- hNcb6aUVFFzbq+p/m/q3iPDFoHAtwdEnoc43s1Pe3foALk7Hta7zyIO1obV8sLw+R7Z7
- whcA==
-X-Gm-Message-State: APuU4Z+8IdpYdVxsPBtUsvnPz8JkpMzJ1buBCTwyYwPowbJ8IY+34Ttq
- ii86nr3ZQNpYvmFu4edG8Rud1R1pGReHMi+LBcYq9+OpsuDONJK+XuYMVauV3dhIuOOMus0Uutw
- jqJ6xVtwrtjIpk777QmTpT6WR7BkGq7gB4Jr0HOUFG68EDa9ISmakTVWD0ZWklSKI1rFV
-X-Gm-Gg: AZFdTZeu82K7SVNF0WPs1G9MLfgvZlrUQV1xUeJO2IOkOB/aVt7iLTGK9Ltl3Dfkyx3
- 31NIgolf2MtsdGgZkYqxLlPyqKRhyPaBKWJYBZDMKjWY3TnZLX/B6VQKfr/VsFwjvOl+2UWrtFR
- kWJVwLXHwp/CP94WXTayBMCvo1Xi5saNOQTThsZVHvG9vhdT979hRT/BxYWydMP6ocqVxDCCWmE
- EGzXC9AW9z3ZohrRPxDhFNyZ9dKI800PFcg4e8QzLoKEmCXM0HsYsyDf4yDw9zkLHuusot6adT/
- HnpmbPwS19mkjJzKIMv5mhuBVDmO3CxR58oS9dsgtj8VLGUw81s2mTOj2HGd5aMsR4tL8QHdrYc
- nv2z5E0AxycBeehpPNKuYOeD9wrAB1VraF2G7yugjmvDZyJK/XdV0z8o1h7U79v9U+3Kt58rheg
- 6YZ7qfXYLcaSfSVg==
-X-Received: by 2002:a05:620a:45a4:b0:949:6c9f:1a29 with SMTP id
- af79cd13be357-94a8268e77fmr1864734085a.6.1796683685471; 
- Mon, 07 Dec 2026 14:48:05 -0800 (PST)
-X-Received: by 2002:a05:620a:45a4:b0:949:6c9f:1a29 with SMTP id
- af79cd13be357-94a8268e77fmr1864731785a.6.1796683685038; 
- Mon, 07 Dec 2026 14:48:05 -0800 (PST)
-Received: from localhost.localdomain (pmd666.hd.free.fr. [82.67.153.177])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc06ba1b1bsm21325155e9.1.2026.12.07.14.48.03
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Mon, 07 Dec 2026 14:48:03 -0800 (PST)
-From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
+ bh=On8FCToAN611ZwsYDnsT3WtydHnkQUKjzZk8eQRQG+8=;
+ b=AyXf9ucu6mke0WS+bKvCTxkizJb3jD8ckWXBJtL+4ly3xeJUkk6coSymsYWDgecjP5
+ R6nzF5yGpmDcgYnki6wrQaVpKkD5olW6y1K5D+C/8rW1vwDIdWFAdhrd2EYCdwFrArvN
+ rEvUkOrMA9MMdqtgEdHzYlOISqAFvMerFcbmn5A5chaK+wpPRuQiH6ivu5VFKfTXQ64C
+ d7/mL2SK3DX2aHuVh/Cp87Y31XKbO6I609osgC7fYD9ThlNermHiMXB8CEKNk6ASDQ4r
+ pVB8qK7/e+9Ywl+/RaGcNFa/NMZmOdY0O9WgiKEtSMtsXAq/gENfACQSewoJ+2XJMeAB
+ Xu2A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796688188; x=1797292988;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=On8FCToAN611ZwsYDnsT3WtydHnkQUKjzZk8eQRQG+8=;
+ b=SAQABGHNAJXtjifyAt8C41aehtOyRE9BdGlMWZEL9exErnvCS1vN36g3gLsuPty/QJ
+ CEsfiCSV5c1djMfH9H64Ww3HZAnoriped4SQbAR0N+x8pfGYRz50/E+UVxuOyCaOadlf
+ rAkFs+amrQznzgv135jft+ZdU9TcPdwBIb0D1yAg/yCT16H2p9PBGBlvEzXenmyL/5+/
+ a8LZH+lAqUjf/aHos6yAtnZePFYdj+BV5XrijPUZOROL60+ImmnxmsQlKsP4SlmLyt5e
+ 1IZFDgRC+Hy+s1HKF2FCBDEfJo9m+uqf1cPaxfRLkAFC9J5iQ5tSIe4QF3LgYshbYVeg
+ XvHg==
+X-Gm-Message-State: APuU4Z8Gk/m8pEglfWa+t3MJVmOnkVdaAAjmS/tXyn1cUrQnyfGaKRrI
+ HX0c9JsNtCck4Ct+MAIq9QreRho4HeUajTszgyUhPx2o1KFWaAkSOnG7
+X-Gm-Gg: AZFdTZdv6pwOFNAeIav/Ak30Pqj1x2GDBMtyKa+LSBxqTW8B7GabUqIi7NHLcZAQi7J
+ YCtOFGvT2P0aDNUZOhDIG48K3fpnx4bNtYsQmMWZzvlcBbd1JKEO5YoKaBowWbbN+5MR5xqkq1a
+ IZz0GZRSrs5URIxbu1lZGKokv2gA1jQ8u5NRhTh2iWeeZz5O0jR/wOu8a3L2F02ZDBGAwIU6ATS
+ F+uA+WSNKZJEzhk56RX+sKAh1xR9WCFaw2SadyU2Tc+USznnrHQ5ZO0NrY97rfzsCHPGRLx21z/
+ H7+G+WcIvwY77aI9IQRzbl1YCj4kvSwX0Q+sVY2KU4bsIrqmNSvryG8DFUlLKQawiPKMOGn4cTi
+ XV1cKsgc3oiCSHKeISEsQ3VFOcntEpW10C1tWvfDAWEi/j1lgWB6XTJyASTs0do4flr8xc5GOnP
+ uCw0YFVu6asAy8cAsXzJzSDGWYAGQyCpW5jzu7jdWmOpBakSrtFv0yd/i++2iqNuWPwQvm/UFyH
+ KZi3eDP7qm0YzuJTWPoY3oLR1wWbZTp7GxDpVp7SSVM1pKZZw==
+X-Received: by 2002:a05:701b:4589:b0:1b5:9075:232d with SMTP id
+ a92af1059eb24-1b5d7114b45mr11392275c88.29.1796688186937; 
+ Mon, 07 Dec 2026 16:03:06 -0800 (PST)
+Received: from [127.0.1.1] ([200.9.19.104]) by smtp.gmail.com with ESMTPSA id
+ a92af1059eb24-1b5d6487115sm37244485c88.15.2026.12.07.16.03.05
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 07 Dec 2026 16:03:06 -0800 (PST)
+From: "Gustavo A." <gustavogyn@gmail.com>
 To: qemu-devel@nongnu.org
-Cc: Wei Liu <wei.liu@kernel.org>,
- Magnus Kulke <magnuskulke@linux.microsoft.com>,
- =?UTF-8?q?Doru=20Bl=C3=A2nzeanu?= <dblanzeanu@linux.microsoft.com>,
- =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-Subject: [PATCH] accel/mshv: Remove duplicated cpu_thread_is_idle assignment
-Date: Mon,  7 Dec 2026 23:48:02 +0100
-Message-ID: <20261207224802.35731-1-philmd@oss.qualcomm.com>
-X-Mailer: git-send-email 2.55.0
+Cc: Alex Williamson <alex@shazbot.org>,
+ =?utf-8?q?C=C3=A9dric_Le_Goater?= <clg@redhat.com>
+Subject: [PATCH v5 2/3] vfio/pci: Export raw config-space accessors
+Date: Mon, 07 Dec 2026 21:02:32 -0300
+Message-ID: <179668815252.363858.14308394144833402068@gmail.com>
+In-Reply-To: <179668815252.363858.34927632608875240@gmail.com>
+References: <179668815252.363858.34927632608875240@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=GdSCDgXL c=1 sm=1 tr=0 ts=6b1737a6 cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=EUspDBNiAAAA:8 a=wOB3p-mG_DkL1TuuA2kA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=IoWCM6iH3mJn3m4BftBB:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA4MCBTYWx0ZWRfX86fgAgwxxNLs
- GLiMfdvib7ufg5lWQqS3WPj5eGI0TatH4GoOJx6PKb2uU+w0Sy1j8g7uFePXgZuupRanj9N0mFA
- Si/bTD6ZxN3EThT/WuCt+vc1E6QeFS8=
-X-Proofpoint-GUID: A44L_5rZvabVJ0OdXObl5WKTHUvITM1m
-X-Proofpoint-ORIG-GUID: A44L_5rZvabVJ0OdXObl5WKTHUvITM1m
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA4MCBTYWx0ZWRfXwmJSHvbnRxB2
- /EnDue86tkjknR2O7uoUYnCA6ve5ImPDPxRCN2k8fDiviUJyI9c268x0Dd5tQvgdFZK1maqn1X/
- N7LHYoNRi40YITQ0H82ypllDvg1tVXwwS35gzewcvPn7qWhJz20twMZDpycx37lwFjGbm+r7SLn
- ojtv3tbSjXamtrjO0M8z1uE2RUobXoX1coOLWfGZy6DMEWnhE2iYEmW9Y63XFQSeb1zaY0o0/TE
- dLc5ztFpDL6N+2ULSeiKY4+dmwFyE95mFD+1rTkJPdGaLYjJtJQKJ4ubg2g7Fyf2lil4xc2dzMg
- 8nN7+IqxbFyIjcpGRyvADsPIZ/c3+PANLWjJr2oLGfyO6F81WgXZ3S3gjTpDbhJ13LgUpm3PFXs
- 7LPMsZ3ETHNJ4p27JGQrvWHXusZatj1Zu3kWVmhijFPUdV95GeZO0VnSEoN514xtxRjh5O8gcY3
- BlGU7lXCJGsrsMSFxIw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 adultscore=0 priorityscore=1501 lowpriorityscore=0 clxscore=1015
- suspectscore=0 impostorscore=0 spamscore=0 malwarescore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070080
-Received-SPF: pass client-ip=205.220.168.131;
- envelope-from=philmd@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+Received-SPF: pass client-ip=2607:f8b0:4864:20::122a;
+ envelope-from=gustavogyn@gmail.com; helo=mail-dl1-x122a.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -146,34 +97,69 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Commit 662b6c053ec2 ("target/i386/mshv: migrate LAPIC state")
-re-assigned cpu_thread_is_idle probably due to rebase mistake.
+From: "Gustavo A." <gustavogyn@gmail.com>
 
-Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+Export vfio_pci_config_space_read() and vfio_pci_config_space_write()
+so hw/vfio/pci-quirks.c can do raw config-space accesses without
+going through guest config emulation.
+
+Signed-off-by: Gustavo A. <gustavogyn@gmail.com>
+Reviewed-by: Cédric Le Goater <clg@redhat.com>
 ---
- accel/mshv/mshv-all.c | 1 -
- 1 file changed, 1 deletion(-)
+ hw/vfio/pci.c | 8 ++++----
+ hw/vfio/pci.h | 4 ++++
+ 2 files changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/accel/mshv/mshv-all.c b/accel/mshv/mshv-all.c
-index 0aab071457b4..8aae36c13a5d 100644
---- a/accel/mshv/mshv-all.c
-+++ b/accel/mshv/mshv-all.c
-@@ -1033,7 +1033,6 @@ static void mshv_accel_ops_class_init(ObjectClass *oc, const void *data)
-     ops->synchronize_state = mshv_cpu_synchronize;
-     ops->synchronize_pre_loadvm = mshv_cpu_synchronize_pre_loadvm;
-     ops->cpus_are_resettable = mshv_cpus_are_resettable;
--    ops->cpu_thread_is_idle = mshv_vcpu_thread_is_idle;
-     ops->handle_interrupt = generic_handle_interrupt;
+diff --git a/hw/vfio/pci.c b/hw/vfio/pci.c
+index a4c0b77..2aa6615 100644
+--- a/hw/vfio/pci.c
++++ b/hw/vfio/pci.c
+@@ -1142,8 +1142,8 @@ static bool vfio_pci_load_rom(VFIOPCIDevice *vdev, Error **errp)
+ }
  
-     ops->update_guest_debug = mshv_update_guest_debug;
+ /* "Raw" read of underlying config space. */
+-static int vfio_pci_config_space_read(VFIOPCIDevice *vdev, off_t offset,
+-                                      uint32_t size, void *data)
++int vfio_pci_config_space_read(VFIOPCIDevice *vdev, off_t offset,
++                               uint32_t size, void *data)
+ {
+     return vdev->vbasedev.io_ops->region_read(&vdev->vbasedev,
+                                               VFIO_PCI_CONFIG_REGION_INDEX,
+@@ -1151,8 +1151,8 @@ static int vfio_pci_config_space_read(VFIOPCIDevice *vdev, off_t offset,
+ }
+ 
+ /* "Raw" write of underlying config space. */
+-static int vfio_pci_config_space_write(VFIOPCIDevice *vdev, off_t offset,
+-                                       uint32_t size, void *data)
++int vfio_pci_config_space_write(VFIOPCIDevice *vdev, off_t offset,
++                                uint32_t size, void *data)
+ {
+     return vdev->vbasedev.io_ops->region_write(&vdev->vbasedev,
+                                                VFIO_PCI_CONFIG_REGION_INDEX,
+diff --git a/hw/vfio/pci.h b/hw/vfio/pci.h
+index 7ff52e9..a863696 100644
+--- a/hw/vfio/pci.h
++++ b/hw/vfio/pci.h
+@@ -230,6 +230,10 @@ uint32_t vfio_pci_read_config(PCIDevice *pdev, uint32_t addr, int len);
+ void vfio_pci_write_config(PCIDevice *pdev,
+                            uint32_t addr, uint32_t val, int len);
+ bool vfio_pci_config_setup(VFIOPCIDevice *vdev, Error **errp);
++int vfio_pci_config_space_read(VFIOPCIDevice *vdev, off_t offset,
++                               uint32_t size, void *data);
++int vfio_pci_config_space_write(VFIOPCIDevice *vdev, off_t offset,
++                                uint32_t size, void *data);
+ void vfio_pci_config_register_vga(VFIOPCIDevice *vdev);
+ 
+ /* ROM */
 -- 
-2.55.0
+2.56.1
 
 
