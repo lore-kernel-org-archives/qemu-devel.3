@@ -1,99 +1,99 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F678606A33B
-	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 18:36:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 302A5606A32D
+	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 18:36:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nNDArKl8;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RdPuNZOk
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jO6ile97;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GIqMc6XZ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xb037-0000G4-G2; Tue, 08 Dec 2026 13:36:25 -0500
+	id 1xb03M-0000SO-FS; Tue, 08 Dec 2026 13:36:40 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xb036-0000Fc-E7
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 13:36:24 -0500
+ id 1xb03K-0000Nx-DP
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 13:36:38 -0500
 Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xb034-0004Jp-Rh
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 13:36:24 -0500
+ id 1xb03I-0005Wv-Mz
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 13:36:38 -0500
 Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B8I8QGk3500949
- for <qemu-devel@nongnu.org>; Tue, 8 Dec 2026 18:36:21 GMT
+ 6B8I7GmP3497987
+ for <qemu-devel@nongnu.org>; Tue, 8 Dec 2026 18:36:35 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- SmInId9f78XYsE3+MXFlOxVZi7Swvpee/Ds/XU12NxI=; b=nNDArKl8mBx//lkp
- Gl18gc1C0se9P2akdf/HcIalnU7tIhjT5tCG09oyvaO8wxMvynf5URUB5SzxeKPx
- gCakH0xRLWS4nxAiaDAslVhsFi0wDeRZI1LnUqUiz3j56FfpmH63HdXiKWVvj4lW
- h9fAIgDK9y0Ilb1vjm4pNB3qFv69IJYNeRik9OnD23ZKjDrQFTNDiiKpAt/elEzb
- cE8xBfy7LybtOlbmBJ/b62gIvNA17OqsKkjCGdYuivkWAqZWDD7aN2075Ly4CurM
- OfmXfEtX5pYV3JXlPg9Mh/tuavfqVmQ9YoRdr92ywl+xYUOr8+wUNTqIdfspNMzg
- 2B8DRg==
-Received: from mail-vs1-f70.google.com (mail-vs1-f70.google.com
- [209.85.217.70])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4je4hcvpyd-1
+ yen3Ms9piO4ca5wTDKWg0lRHbYmFIpMgvP264rqFZIk=; b=jO6ile97TV9joara
+ 8dYE1yoJ1hpqPFc+ObY9qjKkpc/8FfvJqikIauLuRLYoKAPQexTxLD2d6+NycP+b
+ 66e3Rm+H1zJ5EuiKCduyEBfgeWtgIOqMCM2pAaOah+ohgmJPkVcu/ctu92ySsVjp
+ mjNimm9f3sw7LDrW8OghKubiWZDd/QXxDiUegPGP4TvRDNFtIT1KDfSTI9fx8APC
+ hxmCDEFw4mYx2xF1pQh2mERYMn5UF63XTIv6RY7P37D1ki6BGp/gp9nzEdVxXk/r
+ yqtKttVvzy1kzvc1H4xdfrFAlV9TiRmoyDDe4rsRVsBe/Uh1CJJW++YGI5lw9OPt
+ bO2bWg==
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com
+ [209.85.222.197])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4je4hcvq0a-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Tue, 08 Dec 2026 18:36:21 +0000 (GMT)
-Received: by mail-vs1-f70.google.com with SMTP id
- ada2fe7eead31-7b206156cc6so52142137.1
- for <qemu-devel@nongnu.org>; Tue, 08 Dec 2026 10:36:21 -0800 (PST)
+ for <qemu-devel@nongnu.org>; Tue, 08 Dec 2026 18:36:35 +0000 (GMT)
+Received: by mail-qk1-f197.google.com with SMTP id
+ af79cd13be357-949b0d322fbso25503585a.3
+ for <qemu-devel@nongnu.org>; Tue, 08 Dec 2026 10:36:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796754980; x=1797359780; darn=nongnu.org;
+ d=oss.qualcomm.com; s=google; t=1796754994; x=1797359794; darn=nongnu.org;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=SmInId9f78XYsE3+MXFlOxVZi7Swvpee/Ds/XU12NxI=;
- b=RdPuNZOktosShdqD3DeaQniH/sHjxkB6/IG33XvTPQ1bCHxnSZm5P9IVZkScG/u0W1
- XL+suXPec9hpgVAhD0J+m8UC1ZbH6zMen/+SjrokhpnOOHUaDPwX/KweFbaNyp70m1HD
- orrktbStc5YD8NsAmEzkAVy4Bogz7gCUmkciZQxNQXRg3YOfbJRuVdHEhW98mH26IPcc
- Nl0WLoflt7vhY4XOwPZekZbU3F+k18BuST0DgfiAL3wApCplqRQFITcISgofcnn4OZL/
- FZSOnU62eSum75DliGB62AwUDd6HamzAljagDGbYdJij1Wt8KHXEWqpZ86ThXmklwR91
- RB3w==
+ bh=yen3Ms9piO4ca5wTDKWg0lRHbYmFIpMgvP264rqFZIk=;
+ b=GIqMc6XZ3POd5Sy+n7kO9Es4oFku90LY0lZZ2BkvLZOFRL1OCJVJtd/6mdBXAF92j1
+ SfK8H972WU3HGpWWdUnN03YqTB28OncxJ8q3Q92ud0dV99HlInrfzwmiRxIqvFCFKgdt
+ PcKvn8HxebAGhZFzdCZ3HzOB7eFCI9LJs2WULJajqGYoldKQfCGcni5WjT0AL/7iAK1M
+ 7MQR9wVM93vakofVkvaYQATGbq4Ucyu9bQIFOYvQqwrPMUzWzflFWjyCLqN7RVU+V8Yf
+ 4iu2vFlb2xN3TVHBVisFhsuGxTVv7RQJLDQSVmVZ9rIu6Wv6nFVLcn6NQj1gxGoYL/xY
+ hryA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796754980; x=1797359780;
+ d=1e100.net; s=20260707; t=1796754994; x=1797359794;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=SmInId9f78XYsE3+MXFlOxVZi7Swvpee/Ds/XU12NxI=;
- b=z0NQeqVJCEEFjKmfV+v18txxN1VgQrnHPp3wMlZBIhRdLNlu8cyvjfGyoH+lThyvJD
- D2SaILp/bXXaz0MzlcREm/1G5+Nv+u0qO7nF5S2WnZiSUV0xOPe0ozMs1ZE0n98OXLiO
- tAGsG/0BJxUSGxGDun5lS5dNWsLv8MNonl7ncZKxZOnGhIBL8vvDlxJMJOIjOYCvXPAz
- jT7ModMD/W13BMMPxB7goGtS0ffrbc5O8Ntzky2BpcmGGo9nnNvsJy6wgvOrGA9yFOWm
- sPy5d5H3knOoQGdXbPefdvm2CB2y2zOoMvYQ4DACjH+FBmspZnL+pzL88ffqUaho2OvM
- IDhA==
-X-Gm-Message-State: AB4q+uE8QOd/bQ6FK3QKAxkqWM4bK+ijflrAlnRz9mqXUJRP2LuVWrhx
- of0nJjlGF7ld56LZj5sLI/SkUYIEi2px2OcvLUcq0nEHcqjtvQD5PKRAZXi8TOOzd0PpJMG//y7
- 3sUV8mHM9fhBlixybhW1TkRWMcPB6AN9+ihUK5GJcgGC5g1hmY+9+HvMi5Itz4LJgmBZI
-X-Gm-Gg: AZFdTZejR7RVpt2zx/erVzYR8wiNmvx0h9N/BeWcI1ynMhY9Q98ZPkO8SKeACUoCRMh
- n/eiYbUkaqMWXZ6g4XhrRcaIFXHCSwWfF8tatNGkOKoZOM7lnQ19Dc0m+5xoJGoWcqre9hwQFxy
- UEZIsu07/EDbqa8jLBXhWtWoVI4t8QSrU3HYIglI3XGLPPEooSvmNA6TwG5ql2/XLxGch8fi9jy
- M0m6gACNJYHPbLWQZ6TI/iAHW4wQThWoOjzIXDzh1sO0Eqja1jf6y/MRWK/ZiPygJqcHnLD9sCc
- zujxxqYfzvA60XpWmoDYalhbTZBvS53SNtV5+SJbWXW+BNykhXnp53oSFQIorBtlRmdUYvO7oUx
- j2CoU5oQFjHzRDwAOjoDQ46sLcso/cTcMZ9xYzGyO1XLjsFtcoBsWN3dFIiEiInEXnGGJURgonN
- O3/d11ESFM9tgLDA==
-X-Received: by 2002:a05:6102:5488:b0:7db:2cf2:cf0b with SMTP id
- ada2fe7eead31-7db48fbe9f2mr13267137.29.1796754980359; 
- Tue, 08 Dec 2026 10:36:20 -0800 (PST)
-X-Received: by 2002:a05:6102:5488:b0:7db:2cf2:cf0b with SMTP id
- ada2fe7eead31-7db48fbe9f2mr13232137.29.1796754979803; 
- Tue, 08 Dec 2026 10:36:19 -0800 (PST)
+ bh=yen3Ms9piO4ca5wTDKWg0lRHbYmFIpMgvP264rqFZIk=;
+ b=wip9L3NdiAaT3XqLV4zgEnSr6AzkFUvIeoa733ilsS/X9FioVBtt3WP7ry47v32qvi
+ auzXoxOdiwY32nGJo5C4TnRr65HjEREeDSJMvzBTmWkhT4ygSnwSm44Kx29YrBpjS1kd
+ 2p/LEh9uMwYMV6wS4hapajQ1VqIhAsVLWffS4QEq7VZP2Xz/MFsKXdNDJPWV5yDFYl99
+ 5m/CzjjjLuhJWHy+r3jwOEKKNM5XwYeJsLX1rwTZ1cPT2wFIVhN5234q+EBGX63Feb4V
+ MQ4GYdGn1AUJUNapcXh0RQN/K12zCaF/d6XLVU+/nZvInyatL76rrlqFidwM/3+ej31K
+ R1cA==
+X-Gm-Message-State: APuU4Z8LW2rqmvEj+l/mA7aOPilNannmfcP9FafgpM+3+eLhpksSdbM7
+ E1DH4lPi/AR5RlHKaMXf8Iqun88bVu1Wyhf9FNol8Ug34mmcqvlkQy2XpJWdMZ/GRcywMfmWII6
+ Ks5X5zyMGvO0RBrP+WGO2K1HINQRdEBRasoOcLbkYynZ7R2ZQyjXmI1Lnsur+IaKgy9bT
+X-Gm-Gg: AZFdTZfAt4xiy7I/dYSG+ii+Lyk1en0f5ggOrJx+S2BvIk3zE9es6arpAfCroS76L7E
+ sS8EOgV0PxgzwdA2TMn/j+5OSLL84adhCTdP9P9v7JfMi6/7/JphEbWzBz4dAk/g9etgJI3VC9d
+ dbzEMWuAmlQOS+/YYVgWK5UjvD33zClq2/5mxEUP2yQhXkhoiA8S3c8mUJZqkBEAKml9dTYUovo
+ ET4rRzdJyeDk2pdWexGhJKS0u7oDkRa+TSChb4uJh2/0gBTfeI2wUQcLMUOVEc8+oSTfH8YHGkB
+ Z+LaktVkmOxTrgyY8WcSjg3rOq0M2w7bDzwxQVGMHtb1o7wvek/eif9xiLDdk7mJc890kqkOy2t
+ NVuJq2ncjdVuXLebY0fMg54RlVBGkAr5gg2LoiD+Znwi93+WyZ682SwHbMdQzc6t3woqMEKi0fc
+ q/PuT99CTJZhuDkQ==
+X-Received: by 2002:a05:620a:2b4d:b0:94a:8bf:19b3 with SMTP id
+ af79cd13be357-94ac2ccbdf3mr78122985a.10.1796754994238; 
+ Tue, 08 Dec 2026 10:36:34 -0800 (PST)
+X-Received: by 2002:a05:620a:2b4d:b0:94a:8bf:19b3 with SMTP id
+ af79cd13be357-94ac2ccbdf3mr78117385a.10.1796754993549; 
+ Tue, 08 Dec 2026 10:36:33 -0800 (PST)
 Received: from localhost.localdomain (pmd666.hd.free.fr. [82.67.153.177])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e023ca713dsm740085f8f.3.2026.12.08.10.36.17
+ 5b1f17b1804b1-4bc0ed116e1sm2294815e9.1.2026.12.08.10.36.32
  for <qemu-devel@nongnu.org>
  (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Tue, 08 Dec 2026 10:36:17 -0800 (PST)
+ Tue, 08 Dec 2026 10:36:32 -0800 (PST)
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
 To: qemu-devel@nongnu.org
-Subject: [PULL 2/9] virtio-console: skip NUL terminator in port name
-Date: Tue,  8 Dec 2026 19:35:56 +0100
-Message-ID: <20261208183603.93556-3-philmd@oss.qualcomm.com>
+Subject: [PULL 4/9] hw/net: at least one TX queue and RX queue
+Date: Tue,  8 Dec 2026 19:35:58 +0100
+Message-ID: <20261208183603.93556-5-philmd@oss.qualcomm.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261208183603.93556-1-philmd@oss.qualcomm.com>
 References: <20261208183603.93556-1-philmd@oss.qualcomm.com>
@@ -101,25 +101,26 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=VeFir1p9 c=1 sm=1 tr=0 ts=6b184e25 cx=c_pps
- a=N1BjEkVkxJi3uNfLdpvX3g==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
+X-Authority-Analysis: v=2.4 cv=VeFir1p9 c=1 sm=1 tr=0 ts=6b184e33 cx=c_pps
+ a=50t2pK5VMbmlHzFWWp8p/g==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
  a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=KKAkSRfTAAAA:8 a=EUspDBNiAAAA:8 a=zoibMnYgRUaAB2l8q0QA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=crWF4MFLhNY0qMRaF8an:22 a=cvBusfyB2V15izCimMoJ:22
-X-Proofpoint-ORIG-GUID: VzWzrtYTzqfMf8VX6geHf7wVMdvKb9KR
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA2NyBTYWx0ZWRfX0pk7DbR+tTbl
- paRrCX+Ijo6fuUfbiBSEPJtmo7BkdUK0evzhlsQ1YtCgMqySVTv/mfvm2H54MP2h9nhIrjxuNF6
- lPvWsRBZo9mpUWGdAVenWCZMHqmWlmp81uQNuBCD/FS17X1N8zT2KZcVS1+2vU0Y8kmZmK3nj9t
- BmJy1VaFrxTvRfxCUTlMAJHSCSIg0Nm2aRtC+eQ6BP8lyFp1E9ar2o1aVoX2hElKG5SDQ7k9qRK
- HK/ckkGWitipDbLxgko4C4MoSXkAi4L93lFTz8NaBzLTwY24oL0yjDwGUsWNMp+pwbvZcrj1oeI
- zqSsNqOjErTpqLZxzT+qYfh7+kRIi1SAbuNr3m6Mow8rhkj4lHbC7CGkx3J700E9rKUB2iNZEgo
- e290K+oC+49BXFjts63kZ+1gg+ixpSA8Cz72HUz2BFrvofRvDwZ1uJzO5QpCbj5HTnO7cHe8pJG
- YuGbtFIe5N4Wrpmfm2g==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA2NyBTYWx0ZWRfX5Whh+070GgHb
- B0sORJ5YXVGq0rbQSiYv8TAyi4Q1NDcXVdGQa4kJl4ziOmGAh23uv04UYiMqiQg0Kzhike8lhrN
- iIcoEagBHeOM4qzC+spP6/8gmoLNM7w=
-X-Proofpoint-GUID: VzWzrtYTzqfMf8VX6geHf7wVMdvKb9KR
+ a=p0WdMEafAAAA:8 a=pGLkceISAAAA:8 a=KKAkSRfTAAAA:8 a=EUspDBNiAAAA:8
+ a=wXzd8IVcz6938bh3cgAA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=IoWCM6iH3mJn3m4BftBB:22 a=cvBusfyB2V15izCimMoJ:22
+X-Proofpoint-ORIG-GUID: yxKA0-UgMsz3Q7u7wU8FR8jIu5jIRhIM
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA2NyBTYWx0ZWRfXwJXTpNhZ3gpJ
+ g0QOF35RPMLoDVnyhcBmZ1MWO34o/1feGBak6WAZIQD2OAxOG7f4vCKNvzhE8Ng8QxUSzY5+NLY
+ Tgqr4mp1QNFgnWhaxtXRE81/4GwenWpI8EQkFQvNnV/kCZggn9JKvpP/T3yYUOxsuNbqBAaSZ64
+ i5Ah4ERl0HtbM11ZU7XwhZOlT7RroDX6XjQ/GWhKi51caDl6X905MuT7W/gUHucfAHsxlboGcux
+ 2AhhAAV4ImbUMFxZV2Iis7xdfC7SuGQdVdMHlfL4FejNdUFIWH2lkrBRxTXbcKB1e0BjifNsFDm
+ hLTsMpjmqnlBwsD7JEEe58pUGb5mpCIsNwhYVquFP4d5puPx18l+IPy0vc6bF7K7RD0kEOQMpG+
+ 1XUBvfJd4tBnjoI2AtnaCdFGVNSxajSgL7b2/NLrmKR/HzPCKqfjwRIvUYqWa99ucZKV589XL63
+ KSmRTEityEfRSVfnChg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA2NyBTYWx0ZWRfX/+l26JIYUXYJ
+ yw+YMfsUzglf1BhFjFMd3t2A8JU9SL3xingVvDIddVxcjSnPcg1IItv1CEJk1ZRIAxPWnIhNUDe
+ 15Ixew+E5YjLkCMFVesXhQG/4tH3OE4=
+X-Proofpoint-GUID: yxKA0-UgMsz3Q7u7wU8FR8jIu5jIRhIM
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-08_03,2026-12-08_03,2025-10-01_01
@@ -148,52 +149,91 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
+From: Andrew Nguyen <xmphyr@gmail.com>
 
-VIRTIO 1.4 spec says:
+Previously, there was no check for a minimum number of queues when
+validating a VMXNET3 configuration. Therefore, a migration state with
+zero RX queues and zero TX queues would be valid, meaning there are no
+interrupt indices to validate.
 
-   VIRTIO_CONSOLE_PORT_NAME (7)
+This change will require at least one RX queue and one TX queue. Although
+there's no public specification for the minimum, zero queues just doesn't
+make sense. Guest software doesn't tend to program zero queues and other
+parts of vmxnet3.c implicitly assume a non-zero number of queues (e.g.,
+vmxnet3_indicate_packet():1052).
 
-      Sent by the device to give a tag to the port. This control command
-      is immediately followed by the UTF-8 name of the port for
-      identification within the guest (without a NUL terminator).
-
-  -  Section 5.3.6.2 Multiport Device Operation
-
-Fixes: 160600fd137a ("virtio-serial-bus: Add a port 'name' property for port discovery in guests")
-Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
-Signed-off-by: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
-Message-ID: <20261201-fix-virtio-console-port-name-v2-1-22315d496483@linaro.org>
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4729
+Reported-by: Karl Mehltretter <kmehltretter@gmail.com>
+Signed-off-by: Andrew Nguyen <xmphyr@gmail.com>
+Reviewed-by: Peter Maydell <peter.maydell@linaro.org>
+Message-ID: <20261203-4729-out-of-bounds-rx-interrupt-idx-v6-1-6a0a4066fcce@gmail.com>
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- hw/char/virtio-serial-bus.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ hw/net/vmxnet3.c | 29 ++++++++++++++++++++---------
+ 1 file changed, 20 insertions(+), 9 deletions(-)
 
-diff --git a/hw/char/virtio-serial-bus.c b/hw/char/virtio-serial-bus.c
-index 7fe90571249f..cfc48fc1d4ab 100644
---- a/hw/char/virtio-serial-bus.c
-+++ b/hw/char/virtio-serial-bus.c
-@@ -473,12 +473,11 @@ static void handle_control_message(VirtIOSerial *vser,
-             virtio_stw_p(vdev, &cpkt.event, VIRTIO_CONSOLE_PORT_NAME);
-             virtio_stw_p(vdev, &cpkt.value, 1);
+diff --git a/hw/net/vmxnet3.c b/hw/net/vmxnet3.c
+index 24c551a0547b..c5c0fdd84795 100644
+--- a/hw/net/vmxnet3.c
++++ b/hw/net/vmxnet3.c
+@@ -1382,17 +1382,18 @@ static bool vmxnet3_validate_queues(VMXNET3State *s)
+ {
+     /*
+     * txq_num and rxq_num are total number of queues
+-    * configured by guest. These numbers must not
+-    * exceed corresponding maximal values.
++    * configured by guest. These numbers must be at
++    * least one and not exceed corresponding maximal
++    * values.
+     */
  
--            buffer_len = sizeof(cpkt) + strlen(port->name) + 1;
-+            buffer_len = sizeof(cpkt) + strlen(port->name);
-             buffer = g_malloc(buffer_len);
+-    if (s->txq_num > VMXNET3_DEVICE_MAX_TX_QUEUES) {
++    if (!s->txq_num || s->txq_num > VMXNET3_DEVICE_MAX_TX_QUEUES) {
+         qemu_log_mask(LOG_GUEST_ERROR, "vmxnet3: Bad TX queues number: %d\n",
+                       s->txq_num);
+         return false;
+     }
  
-             memcpy(buffer, &cpkt, sizeof(cpkt));
-             memcpy(buffer + sizeof(cpkt), port->name, strlen(port->name));
--            buffer[buffer_len - 1] = 0;
+-    if (s->rxq_num > VMXNET3_DEVICE_MAX_RX_QUEUES) {
++    if (!s->rxq_num || s->rxq_num > VMXNET3_DEVICE_MAX_RX_QUEUES) {
+         qemu_log_mask(LOG_GUEST_ERROR, "vmxnet3: Bad RX queues number: %d\n",
+                       s->rxq_num);
+         return false;
+@@ -2405,11 +2406,21 @@ static int vmxnet3_post_load(void *opaque, int version_id)
+         vmxnet3_use_msix_vectors(s, VMXNET3_MAX_INTRS);
+     }
  
-             send_control_msg(vser, buffer, buffer_len);
-             g_free(buffer);
+-    if (!vmxnet3_validate_queues(s)) {
+-        return -1;
+-    }
+-    if (!vmxnet3_validate_interrupts(s)) {
+-        return -1;
++    if (s->device_active) {
++        if (!vmxnet3_validate_queues(s)) {
++            return -1;
++        }
++        if (!vmxnet3_validate_interrupts(s)) {
++            return -1;
++        }
++    } else {
++        /*
++         * Device inactive: ignore incoming state. If the guest decides to
++         * later make the device active, vmxnet3_activate_device will overwrite
++         */
++        s->txq_num = 0;
++        s->rxq_num = 0;
++        s->event_int_idx = 0;
+     }
+ 
+     return 0;
 -- 
 2.55.0
 
