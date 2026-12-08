@@ -1,60 +1,61 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDB8C606A31D
-	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 14:29:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8367D606A31D
+	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 14:29:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eyB92MTd
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TygtLPCw
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xaw9p-0007Mp-RG; Tue, 08 Dec 2026 09:27:05 -0500
+	id 1xawA9-0007XB-18; Tue, 08 Dec 2026 09:27:25 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xaw9o-0007Me-Rp
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 09:27:04 -0500
+ id 1xaw9z-0007Sc-35
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 09:27:21 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xaw9m-0007MO-VA
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 09:27:04 -0500
+ id 1xaw9v-0007zT-Ij
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 09:27:13 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796740022;
+ s=mimecast20190719; t=1796740031;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=ka/3i+pulV263GG/eLumUUBVQTJG3edkGR1+Cvp8FSI=;
- b=eyB92MTdGSCupzJWwtB5VgGYl2ziikrcm8yn1HUHKOp3Ta9xed4fxjdmY0yIGTGDY4fZ+y
- GF94pUBRMFYXHi6wZJhQn9QKXNzOSDUrFgiflIuodvVnpKOFfe/EmDH0q3U1+gLm/mbAWM
- 7EX5WEwpdaBDFUnsJEEEB5Naq9J+uWY=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ bh=Bd/4dIOn+LABHhpoSAh53fPTyrg3g/TA2jpjr06KvPU=;
+ b=TygtLPCwflr369eFvLpq/3/YWv1T3RU4eSjXS83zBKjoWvjM1ly/JyJhSTKlBuzS1zS/I7
+ 09PLYZ15CZv2NZNmiXeoe7l0U5vF4F49vESjSC5kmRGyFGy9ZGiW0qoX714L0N18JCDSNa
+ 8nQMUM1HyWahsTOU3iDdWWdkpxU5rvE=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-393-qG6IfNmbPoqtiG1ztVLBcA-1; Tue,
- 8 Dec 2026 14:26:59 +0000
-X-MC-Unique: qG6IfNmbPoqtiG1ztVLBcA-1
-X-Mimecast-MFC-AGG-ID: qG6IfNmbPoqtiG1ztVLBcA_1796740018
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-475-u39jRGIwMzWSaFxqDwyMHw-1; Tue,
+ 8 Dec 2026 14:27:06 +0000
+X-MC-Unique: u39jRGIwMzWSaFxqDwyMHw-1
+X-Mimecast-MFC-AGG-ID: u39jRGIwMzWSaFxqDwyMHw_1796740025
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 7418B18DA5FF; Tue,  8 Dec 2026 14:26:58 +0000 (UTC)
+ by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 8C47F1873434; Tue,  8 Dec 2026 14:27:05 +0000 (UTC)
 Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com
  [10.4.224.30])
- by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 0F5D31805B32; Tue,  8 Dec 2026 14:26:56 +0000 (UTC)
+ by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
+ id 79BA13000223; Tue,  8 Dec 2026 14:27:04 +0000 (UTC)
 From: =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>
-Date: Tue, 08 Dec 2026 18:26:17 +0400
-Subject: [PATCH v7 11/17] contrib/vhost-user-gpu: validate the scanout bounds
+Date: Tue, 08 Dec 2026 18:26:19 +0400
+Subject: [PATCH v7 13/17] hw/display/vhost-user-gpu: release the dmabuf on
+ a 2D scanout
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261208-issue-4848-v7-11-9b49b13a721b@redhat.com>
+Message-Id: <20261208-issue-4848-v7-13-9b49b13a721b@redhat.com>
 References: <20261208-issue-4848-v7-0-9b49b13a721b@redhat.com>
 In-Reply-To: <20261208-issue-4848-v7-0-9b49b13a721b@redhat.com>
 To: qemu-devel@nongnu.org
@@ -63,35 +64,34 @@ Cc: Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>,
  =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>, 
  "Michael S. Tsirkin" <mst@redhat.com>, 
  Stefano Garzarella <sgarzare@redhat.com>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3539;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1194;
  i=marcandre.lureau@redhat.com; h=from:subject:message-id;
- bh=3o19QIdw+Nv+MgTrf6ENZt+RgMRODYLQTsiYno7bVb8=;
- b=owEBbQKS/ZANAwAKAdro4Ql1lpzlAcsmYgBrGBOKJOEwj0PzXLqNq6DqakZ5QdPtpcY04weo3
- cxZb3YAAxSJAjMEAAEKAB0WIQSHqb2TP4fGBtJ29i3a6OEJdZac5QUCaxgTigAKCRDa6OEJdZac
- 5YD1D/0a6Vuefy0dSrFahDV290rXtMKw0J/el5PkypJy0JgWq32tl3RclPUQN6tWxkimQBK3fqJ
- g0ZNOaNwjc3voPvCihzHMJwp+QFAS1uGWchSXlwv0SLSzJd0/l/yNXPDUbJ8MLSkn7oAexKNWDz
- iknyHLKhflwJaSDhIZxu7i3TAMeQ9bfAgNXftRUpi7bk5lB+1A1ZxvKtsyRqL15L/Ul57yIAl4q
- PzoYAnDDXE4LYnJkC62JngL6L2E6gQ95isOEFn49IjiEZ8FB+eatUPFZ1OBE5Oa1xQV7wwm+lLx
- nyrmo2PXbH+0Cjrd+QigFdQ7bwcR8KUg3kbEVkUIuQHy8L40WL4XgMnBqzJ1FVQzAeclxQpBP0T
- j5LmMYJ4AV84BkzJu3qs44iBepAx8X7PJZnSYcoEsLyonnC2D/KsEqytIJLda/F1hu8hrBcLz3N
- Lte/Pd+unkv7KYMcjerKxBYmxymheyHaFcY3HXx+QuGLN0HlW48V8OFRh1oqou34cEvWl4OzCTN
- ltJVWn5hTrHT/s3kGnKIKxTfGHqFeFQYri4A+suVRfwzQ8aGitpBkNCTPKYXbrm5oG5VbID4Af5
- f95UWtreD9mK/Xu5bKnk2rxD0jLu89yCLwKGcwk6z6I68eS/xJMexPU7rbV1j/llBax13pzwtg6
- sl+tbTXiC/QJCGA==
+ bh=ylFcV7wtcLUYkbcY4C9KM6kFP7yE0+jC0o64JELhmik=;
+ b=owEBbQKS/ZANAwAKAdro4Ql1lpzlAcsmYgBrGBOKcZ2AsFX3ybHGXy0hiITmi5Ox8qMX3xtG5
+ PbcaqxH34+JAjMEAAEKAB0WIQSHqb2TP4fGBtJ29i3a6OEJdZac5QUCaxgTigAKCRDa6OEJdZac
+ 5dN8D/90dupWqoPUXwqxD6iNYoBIxA7y8a/GlfgwyacwHASVhdU7WDGphTAEQFZUvMCAeewKc5K
+ aS6vEvS7iIf/Ql5FCmjJLqFUB6iw4ozZBB2fV7JiFlO4rq/w+02P/7z/qcy3lh5I7jnxUjy3duy
+ ha0Rwd/998t8BktpNcQbjB/4LjRKDns/cB5/5D9F7e7en/1VaCQMmRmG23OyooOhVNcdieG46P6
+ rWHgYenAquN0OtHsGiuL5etS5dzNw9W4lzEQlL2lfLbqW9paWcZZQI2qD9EoBLI3dzP5QPeO//O
+ 5+glAeE1Z1pMIzOVgVFasjkfjhQgp4DN1j1Ekk/hkyDRTrvqdZ5azD/Ouf2sNziGhMdUFgZ3aVD
+ +V2AZPktHaJ3YhfteIMd9Bje/BBd3v8q0NHpNIXnAShokv+vL+0fWogbwT/r0UKIN5xUUpUBllh
+ 3ufXIOeRx4z3VYfAf2KuqL9fx3rFKMg3ZWGc4uKZuVDN7MEpV05hGS4yal3f8XgeadSdXPTnJzT
+ pWB0fAIHftYW2gtc71RNta6OSssB7/rJ+DUapp8Eph1vZUw7DkOsVSQ8iXOwjKLNn8SlF5iOKVw
+ 9ACwFwqoImQlQbsI4nBsSDZB0e+z0Ft9gOHuv4yLwbZGGo7IMhTsepR4HwRIkx9s+apavk+kfTp
+ ZdqrHfb82WU/rKA==
 X-Developer-Key: i=marcandre.lureau@redhat.com; a=openpgp;
  fpr=87A9BD933F87C606D276F62DDAE8E10975969CE5
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 Received-SPF: pass client-ip=170.10.129.124;
  envelope-from=marcandre.lureau@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -2
-X-Spam_score: -0.3
-X-Spam_bar: /
-X-Spam_report: (-0.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.838,
+X-Spam_score_int: -35
+X-Spam_score: -3.6
+X-Spam_bar: ---
+X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.838,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -110,90 +110,35 @@ X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The frontend validates the dmabuf scanout bounds and stride, but it can
-only log an invalid message. Validate the scanout in the backend too, so
-the guest command fails with VIRTIO_GPU_RESP_ERR_INVALID_PARAMETER
-instead of silently losing the scanout.
+The dmabuf of a scanout is only released by the next
+VHOST_USER_GPU_DMABUF_SCANOUT. When the scanout switches to 2D with
+VHOST_USER_GPU_SCANOUT, the previous dmabuf stays in g->dmabuf[], still
+installed on the console, until a later dmabuf scanout, if any.
 
-Use the same helper as the frontend, so both apply the 16x16 minimum and
-the 16384 maximum, including to the backing buffer. The software
-renderer gets the check as well.
+Release it when the 2D scanout is set.
 
-The dmabuf stays opaque: don't check the format, and don't derive the
-stride from it.
-
-Suggested-by: Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>
+Fixes: 267f664658fe ("hw/display: add vhost-user-vga & gpu-pci")
 Signed-off-by: Marc-André Lureau <marcandre.lureau@redhat.com>
 ---
- contrib/vhost-user-gpu/vhost-user-gpu.c | 10 ++++------
- contrib/vhost-user-gpu/virgl.c          | 19 +++++++++++++++++++
- 2 files changed, 23 insertions(+), 6 deletions(-)
+ hw/display/vhost-user-gpu.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/contrib/vhost-user-gpu/vhost-user-gpu.c b/contrib/vhost-user-gpu/vhost-user-gpu.c
-index e8a2ebbc4e26..9aac093be254 100644
---- a/contrib/vhost-user-gpu/vhost-user-gpu.c
-+++ b/contrib/vhost-user-gpu/vhost-user-gpu.c
-@@ -22,6 +22,7 @@
- #include "vugpu.h"
- #include "hw/virtio/virtio-gpu-bswap.h"
- #include "hw/virtio/virtio-gpu-pixman.h"
-+#include "hw/virtio/virtio-gpu-scanout.h"
- #include "virgl.h"
- #include "vugbm.h"
+diff --git a/hw/display/vhost-user-gpu.c b/hw/display/vhost-user-gpu.c
+index a1c15dae63d4..b392a49060cc 100644
+--- a/hw/display/vhost-user-gpu.c
++++ b/hw/display/vhost-user-gpu.c
+@@ -284,6 +284,11 @@ vhost_user_gpu_handle_display(VhostUserGPU *g, VhostUserGpuMsg *msg)
+         s = &g->parent_obj.scanout[m->scanout_id];
+         con = s->con;
  
-@@ -826,12 +827,9 @@ vg_set_scanout(VuGpu *g,
-         return;
-     }
- 
--    if (ss.r.x > res->width ||
--        ss.r.y > res->height ||
--        ss.r.width > res->width ||
--        ss.r.height > res->height ||
--        ss.r.x + ss.r.width > res->width ||
--        ss.r.y + ss.r.height > res->height) {
-+    if (!virtio_gpu_scanout_bounds_valid(ss.r.x, ss.r.y,
-+                                         ss.r.width, ss.r.height,
-+                                         res->width, res->height)) {
-         g_critical("%s: illegal scanout %d bounds for"
-                    " resource %d, (%d,%d)+%d,%d vs %d %d",
-                    __func__, ss.scanout_id, ss.resource_id, ss.r.x, ss.r.y,
-diff --git a/contrib/vhost-user-gpu/virgl.c b/contrib/vhost-user-gpu/virgl.c
-index a9a07773a30c..7119995d0470 100644
---- a/contrib/vhost-user-gpu/virgl.c
-+++ b/contrib/vhost-user-gpu/virgl.c
-@@ -15,6 +15,7 @@
- #include "qemu/osdep.h"
- #include <virglrenderer.h>
- #include "virgl.h"
-+#include "hw/virtio/virtio-gpu-scanout.h"
- 
- #include <epoxy/gl.h>
- 
-@@ -407,6 +408,24 @@ virgl_cmd_set_scanout(VuGpu *g,
-             return;
-         }
- 
-+        if (!virtio_gpu_scanout_bounds_valid(ss.r.x, ss.r.y,
-+                                             ss.r.width, ss.r.height,
-+                                             info.width, info.height)) {
-+            g_critical("%s: illegal scanout %d bounds for resource %d,"
-+                       " rect (%d,%d)+%d,%d vs %d %d\n",
-+                       __func__, ss.scanout_id, ss.resource_id,
-+                       ss.r.x, ss.r.y, ss.r.width, ss.r.height,
-+                       info.width, info.height);
-+            cmd->error = VIRTIO_GPU_RESP_ERR_INVALID_PARAMETER;
-+            return;
-+        }
-+        if (info.stride <= 0) {
-+            g_critical("%s: illegal stride %d for resource %d\n",
-+                       __func__, info.stride, ss.resource_id);
-+            cmd->error = VIRTIO_GPU_RESP_ERR_INVALID_PARAMETER;
-+            return;
++        if (g->dmabuf[m->scanout_id]) {
++            qemu_console_gl_release_dmabuf(con, g->dmabuf[m->scanout_id]);
++            g_clear_pointer(&g->dmabuf[m->scanout_id], qemu_dmabuf_free);
 +        }
 +
-         int fd = -1;
-         if (virgl_renderer_get_fd_for_texture(info.tex_id, &fd) < 0) {
-             g_critical("%s: failed to get fd for texture\n", __func__);
+         vhost_user_gpu_clear_scanout_ds(s);
+ 
+         if (m->width == 0) {
 
 -- 
 2.56.1.663.g77904e546de3
