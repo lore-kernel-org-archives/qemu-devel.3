@@ -1,114 +1,97 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F8EA606A338
-	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 17:19:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87157606A32F
+	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 17:42:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LA4Tk4YS;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=E42cy8d6
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=jWgcX0xT;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=I4r7mZgM
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xaypm-0004X6-4N; Tue, 08 Dec 2026 12:18:35 -0500
+	id 1xazBz-0001Tb-Lr; Tue, 08 Dec 2026 12:41:31 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xaypa-0004WR-1W
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 12:18:24 -0500
+ (Exim 4.90_1) (envelope-from <mst@redhat.com>) id 1xazBe-0001S0-2R
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 12:41:13 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xaypW-0008KD-Nd
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 12:18:20 -0500
+ (Exim 4.90_1) (envelope-from <mst@redhat.com>) id 1xazBb-0002NQ-EM
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 12:41:09 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796750297;
+ s=mimecast20190719; t=1796751665;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=T0hzILD87+vRq/FYWJ/0RTV8RnsN3NeDnx3UgcVDlzI=;
- b=LA4Tk4YSGXbg4BfylrCAXH2bm6IYIqYZv0upQ435D6Bzma0H7T1W4A0TjMtTzEX+hyX0Bq
- eEtBUCbzhGi0LHmu6QNfs4XvhqficKw5zvDkG9wWX7gVYncTeIhjG5QRpgjr9N+3JoYDQY
- YxOoGhZH1Zch8oSfe3bEJAGE175In3E=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ to:to:cc:mime-version:mime-version:content-type:content-type;
+ bh=27PqAbHO8uZuFuZyYCNuyRFXd1SincD1L2P7w+L46Dk=;
+ b=jWgcX0xTEgeDGs9XbUDSE1J71c7ZBw5pQy7lqNOvfmO7MIHLlYsr5t+iASAhVp0jG9idyF
+ nXY39OGd51mWtBxeH9lNgv629aEfalq7F9/EZQk/U6kD31wEUMe/do23DbPZwiddAOcGsb
+ t74OmZi9CVorqrycb4beNBe6VFb4yOA=
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-497-QnRxsHmxNLGVRukCmBkjuw-1; Tue, 8 Dec 2026 17:18:15 +0000
-X-MC-Unique: QnRxsHmxNLGVRukCmBkjuw-1
-X-Mimecast-MFC-AGG-ID: QnRxsHmxNLGVRukCmBkjuw_1796750294
-Received: by mail-wr1-f70.google.com with SMTP id
- ffacd0b85a97d-49d70f45b22so47541f8f.2
- for <qemu-devel@nongnu.org>; Tue, 08 Dec 2026 09:18:15 -0800 (PST)
+ us-mta-335-s5ufySRnN2-6ZE4hbDNXgg-1; Tue, 8 Dec 2026 17:41:03 +0000
+X-MC-Unique: s5ufySRnN2-6ZE4hbDNXgg-1
+X-Mimecast-MFC-AGG-ID: s5ufySRnN2-6ZE4hbDNXgg_1796751662
+Received: by mail-wm1-f71.google.com with SMTP id
+ 5b1f17b1804b1-4bc070a980bso6066435e9.1
+ for <qemu-devel@nongnu.org>; Tue, 08 Dec 2026 09:41:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1796750294; x=1797355094; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=T0hzILD87+vRq/FYWJ/0RTV8RnsN3NeDnx3UgcVDlzI=;
- b=E42cy8d6L0iyXAuBqzMCcfG4t1Hw/TCWU1Z+3xWCPQGG/iDwX2sE9XhRFBXVYOXibZ
- 3lHoRbKo48lsFCIMtnzQwzI7p1H9cVCgbpcAfd1e28LFWsr91yC/R/XRK3gYyLEyJS+1
- PQ+COZeVIJsgv7CNTI/tMMp7ww7pfkafBHk7GPQxbsov4r5L0geJvpVsFkLYh51prouJ
- H6tNwZFf2jEsfQJuZFmdktsqP3aoV3eVC21OH56jjGYdwOYcgEFk/FuV9B2FB0O/RCBl
- EUKyiRSBJQUAn71cqCKkPJIkmPgfcoYVvnJL7R8z6TM8mPkC9tVN3jaRxYpQBcf6CcdE
- /MvQ==
+ d=redhat.com; s=google; t=1796751662; x=1797356462; darn=nongnu.org;
+ h=content-disposition:content-type:mime-version:message-id:subject:to
+ :from:date:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=27PqAbHO8uZuFuZyYCNuyRFXd1SincD1L2P7w+L46Dk=;
+ b=I4r7mZgM8kOwxU7qaU/LW6EzxgVMNJ3PtL7GcheFbTMAfW+2UR9Jw8QQHD5+h5h65c
+ 5qwVq5w4l1gw2VToBWeNerQsbdAAOJzGHA4dEPvqtzY9SBOPT2ReEq1RteGbWdruW0hb
+ 7a7jKoYeUmarZngJwWKRChZtowoEGJqoduDjkp5NPhkBNm2QeNWI5SorEJ2Hr3jTpj6c
+ ZAaXLwdYgKb7VUe+TJ5VM06tkrUWlpfKM0Jq/drfqCHmNeIki8RRIQB1cxfvolnhcic7
+ cPm7/GfBN/wLeCdeVB5u5RH47Bws/DsU1SqWkBHSfni2KinhqNZ0omQFxVmSOdLByhgS
+ X3Hw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796750294; x=1797355094;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=1e100.net; s=20260707; t=1796751662; x=1797356462;
+ h=content-disposition:content-type:mime-version:message-id:subject:to
+ :from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=T0hzILD87+vRq/FYWJ/0RTV8RnsN3NeDnx3UgcVDlzI=;
- b=2Ji52OTK2n5BcyyoOrI1NYJPMjOr1UL8AaitSHPQBzcakVgtN1Pv3vvmVX/IgsgO82
- AKWx1pSAarij56r72aVTiCbspLzIfMplVI6jbvVhU55VCmrYrYV0vZ1E0GzjGXOAfo+L
- sqUMZ/ysRcfm6E2JLtjS19sMDqrGX8HWbkRj67zopomR2sg9hwcfZx6cKxm0UbtKff9h
- 2lUFvH4FfHWoWdZ4NzEm3ICirDXXeyKyfxqzP1q3kZPYLDSGKu3/bC24BgvH0mhxpfE1
- l+Z8uPEo+rFxHqO/NODzVCSP5Z3jGhYDIr+n4MPSNhQZMjBjpqFp4rJEaWSwLDwOnGjp
- fR1g==
-X-Forwarded-Encrypted: i=1;
- AL+hErEfxkIpoeV6KkAnCJW3CxRtNkvkeIUqubK11S5h7dOuJXoFlQLqhJ54KQXfQ5IrtvH2rBrf1R8JITFE@nongnu.org
-X-Gm-Message-State: APuU4Z/Joe13suAUdd8MfoYsAwWMssqpawIMyMN4hKo5FaSubbj/XTbd
- 2dFkkFqpzId/it+YCvGNRoAChXYSzK8XS/nDs6tMAEUQABZJPf/2Ho61sA7vUsp37280wWNFtdr
- DwKcLyDxQxc8dD83a/l/X87BnIYljQf8uU8AYia31Xj7q6XBIueN1bZCn
-X-Gm-Gg: AZFdTZe5H3Aq6xA4JOPFI2kcRh3yeOYiFoWbhEYC27igz1yi+4Zz0acwps3aWadvF52
- fv9Pv9wvEd23W2UV/SEthqk0A8VAp87ei1XmKiiI7hCt6Xpa9whQ/SolBiBAz8FH2ka79IuA1eU
- 2ywM8MYbQlzqV5QdLvuUHNINIiCEW/B2H3AcJHSGb8F0NvLlyurqETE0qYUqFe8JzPAWqEu17Ao
- BjxgWoQptsEV6bWnLbEp8z2RlfMftxQxqWf0JVU9z0fjoTqvMbYvUcCUkdUHrki/yQ17L+HSbPb
- Hox8CYrLCOs3lmPYMTnr1R83sMsxZL0eU31UdWwTw3W2FdsmRy98Q115YQlvQl4uRqerDsgrU2w
- H77VEDvSTEVQlMBfd0QCenToJVO3E/E1jkUhuivoVKksL4094XpfGjYwQ9OnNuPJEhArvLPC1bY
- N7M3XJfxz3vuF/8Mk=
-X-Received: by 2002:a05:600c:630a:b0:4a2:133:45e1 with SMTP id
- 5b1f17b1804b1-4bbeb8b91d1mr294225415e9.24.1796750294017; 
- Tue, 08 Dec 2026 09:18:14 -0800 (PST)
-X-Received: by 2002:a05:600c:630a:b0:4a2:133:45e1 with SMTP id
- 5b1f17b1804b1-4bbeb8b91d1mr294224865e9.24.1796750293622; 
- Tue, 08 Dec 2026 09:18:13 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9?
- ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
+ bh=27PqAbHO8uZuFuZyYCNuyRFXd1SincD1L2P7w+L46Dk=;
+ b=GHX3xQcqIerToYjAqXCrhgzWVi0pw6ZntuYW4xvGMO61myZXDo72hcChSaUGql3bh6
+ KGiaobYn1XLwz4T/s5wx3voViMI1JgXZFjtsezdyVATUac0H1YmV89/bl+N38pbLnlAL
+ QfWLLupoyDcbNrzI9iQD2aLNlxIaNaOA0RV5Ny8QU4Cay/wZyHzz+uwzE0ai75gCSFw9
+ 0x0GhN9WjQqc0+kzGYHNwmshrDM9s2W27o9eAFLpz6P8bzKUpHL/HxY3RgI7eNthaqfI
+ ukILh2e3N6rJOodwBBkcKeTJDf2Y9+576fA8gcXbUp3xjexgjPYk2fUrTWsJyGq6LM+V
+ kmoA==
+X-Gm-Message-State: APuU4Z8cNDW17QsmXq58XbSZJRvl+b8kUhdNUH9twcOlaune7An58d6N
+ SkcQNndjCtzMdb3bCGpk6nX0saQizQ+TcxvSBhxpikmXGd08MCCJvnHDZqIRcRnmiA0jjmUYVCW
+ o+b4+LR40wWWopi2pLRIxZgXGnhC+QwoYQPKOD/KmM3vOkXr+5r/UwfvU2/62Qr3SYqEpl9OhZt
+ e+l6z2snfByGbG7ZbwZIHBEDUkyou4gtvdOA==
+X-Gm-Gg: AZFdTZd0sZLuYeMxxAmpZp5B6fpESzTW713azpAUW1kdtk9zTK9rx4zPxpV7d4WiuTQ
+ cyqquseIC895FP56OggzKWXQvVanN8TY0mUwF7x2NtiLAIIMYc6Z518t8Ba3Wmw3l64mVR6ulOd
+ hx5zyNN/cqRY0nM/rbqaFOhL2dZUXbP3CMKTN0ZN9vYEmC656sDztEjXaMZQGeX0+fBjvJO8UT7
+ qctCK58F31Jl3NJRL9F1Afg34bIYPujK0nCeeE5cNL9rNmQpjLZYxcNwE0M5+fHUUPLXZr7WvwH
+ 1JdIAbQ3y4/OJ80CZFS1nzkhTKxbyuBql0dPNDPuTjajB6gs0g7ziMBynVZuMAtHYhMFzm+HTaD
+ sRt+gNUV7bqfr8v/2CgqUkMqukdvkEaIaigILulmw
+X-Received: by 2002:a05:600c:a116:b0:4a2:392:9de2 with SMTP id
+ 5b1f17b1804b1-4bc0ed59f0emr325485e9.28.1796751661607; 
+ Tue, 08 Dec 2026 09:41:01 -0800 (PST)
+X-Received: by 2002:a05:600c:a116:b0:4a2:392:9de2 with SMTP id
+ 5b1f17b1804b1-4bc0ed59f0emr324975e9.28.1796751660836; 
+ Tue, 08 Dec 2026 09:41:00 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:150f:6100:c23f:506:dd23:b586])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc06c3b1easm95130925e9.10.2026.12.08.09.18.12
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 08 Dec 2026 09:18:13 -0800 (PST)
-Message-ID: <a34bd8b6-d8c0-46e6-a39a-3dcfb5b5c0d1@redhat.com>
-Date: Tue, 8 Dec 2026 18:18:12 +0100
+ ffacd0b85a97d-4e0298adfc2sm413607f8f.48.2026.12.08.09.40.59
+ for <qemu-devel@nongnu.org>
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 08 Dec 2026 09:40:59 -0800 (PST)
+Date: Tue, 8 Dec 2026 12:40:58 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: qemu-devel@nongnu.org
+Subject: [PATCH] pcie: block DMA access to ECAM
+Message-ID: <f43e22af81d1f9d88df0a5172df08ac51e6f8d5d.1796751647.git.mst@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 23/35] hw/arm/smmuv3: Guard stream table register writes
-To: Mostafa Saleh <smostafa@google.com>, Tao Tang <tangtao1634@phytium.com.cn>
-Cc: Peter Maydell <peter.maydell@linaro.org>,
- Eric Auger <eric.auger@redhat.com>,
- =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- qemu-devel@nongnu.org, qemu-arm@nongnu.org,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- Chao Liu <chao.liu@processmission.com>, Chen Baozi
- <chenbaozi@phytium.com.cn>, Jim MacArthur <jim.macarthur@linaro.org>
-References: <20261114154623.3599750-1-tangtao1634@phytium.com.cn>
- <20261114161930.3647973-1-tangtao1634@phytium.com.cn>
- <axHMiqD3cE-bAFf7@google.com>
-Content-Language: en-US
-From: Eric Auger <eauger@redhat.com>
-In-Reply-To: <axHMiqD3cE-bAFf7@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=eauger@redhat.com;
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+X-Mailer: git-send-email 2.51.2.2891.g4157995a80.dirty
+X-Mutt-Fcc: =sent
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=mst@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -35
 X-Spam_score: -3.6
@@ -128,132 +111,90 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-24.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+PCIe devices normally should not be able to target the ECAM with DMA:
+the PCI express spec says things like (emphasis mine):
+    For those systems that implement the ECAM, the PCI Express Host
+    Bridge is required to translate the memory-mapped PCI Express
+    Configuration Space *accesses from the host processor* to PCI Express
+    configuration transactions.
 
+But in QEMU, the ECAM is just MMIO, and QEMU is using same access rules
+for devices as for the CPU (esp when no IOMMU).  Thus, any device that
+can issue a memory access can corrupt PCI config, triggering things like
+reset,hotplug etc which we never envisioned to be device-triggerable.
 
-On 12/3/26 9:09 PM, Mostafa Saleh wrote:
-> On Sun, Nov 15, 2026 at 12:19:30AM +0800, Tao Tang wrote:
->> STRTAB_BASE and STRTAB_BASE_CFG can currently be modified while the SMMU
->> is enabled. Ignore their writes until SMMUEN is clear. The model updates
->> CR0ACK synchronously with CR0, so no separate transition check is needed.
-> 
-> According to the spec,
-> In SMMUv3.1 and earlier, a write while SMMU_CR0.SMMUEN == 1 is CONSTRAINED UNPREDICTABLE and
-> has one of the following behaviors:
-> - The register takes on any value, which might cause STEs to be fetched from an UNPREDICTABLE address.
-> - The write is ignored.
-> - A read following such a write will return an UNKNOWN value.
-> 
-> So the current behaviour is OK also.
-> 
-> I am fine with that change but I think it should be sent separately as
-> this series is already too large, and same for the next 2 patches, so
-> it may be sent a long the previous ones also a fixes.
-+1
-Also highlight you implement SMMUv3.2 onwards mandated behavior which is not strictly mandated in currently advertised 3.1 version.
-> 
->>
->> Mask reserved bits in STRTAB_BASE for both 64-bit writes and writes to
->> its 32-bit halves. Shift the mask when handling the high half.
->>
->> Fixes: fae4be38b35d ("hw/arm/smmuv3: Implement MMIO write operations")
-so this is not strictly needed>> Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
->> Reviewed-by: Pierrick Bouvier <pierrick.bouvier@linaro.org>
->> ---
->>  hw/arm/smmuv3.c | 35 ++++++++++++++++++++++++++++++++++-
->>  1 file changed, 34 insertions(+), 1 deletion(-)
->>
->> diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
->> index bd680375b1b..127be4ac8e9 100644
->> --- a/hw/arm/smmuv3.c
->> +++ b/hw/arm/smmuv3.c
->> @@ -1421,6 +1421,12 @@ smmu_cmdq_stage2_supported(SMMUv3State *s, SMMUSecSID sec_sid)
->>      return true;
->>  }
->>  
->> +/* Check if STRTAB_BASE register is writable */
->> +static bool smmu_strtab_base_writable(SMMUv3State *s, SMMUSecSID sec_sid)
->> +{
->> +    return !smmu_enabled(s, sec_sid);
->> +}
-> 
-> 
-> This condition never changes, you can just inline it.
-I would rather directly use !smmu_enabled() directly in the MMIO handlers.
-> 
-> Thanks,
-> Mostafa
-> 
->> +
->>  static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
->>  {
->>      SMMUState *bs = ARM_SMMU(s);
->> @@ -1746,7 +1752,14 @@ static MemTxResult smmu_writell(SMMUv3State *s, hwaddr offset,
->>      case A_GERROR_IRQ_CFG0:
->>          return MEMTX_OK;
->>      case A_STRTAB_BASE:
->> -        bank->strtab_base = data;
->> +        if (!smmu_strtab_base_writable(s, reg_sec_sid)) {
->> +            qemu_log_mask(LOG_GUEST_ERROR,
->> +                          "STRTAB_BASE write ignored: register is RO\n");
->> +            return MEMTX_OK;
->> +        }
->> +
->> +        /* Clear reserved bits according to spec */
->> +        bank->strtab_base = data & SMMU_STRTAB_BASE_RESERVED;
->>          return MEMTX_OK;
->>      case A_CMDQ_BASE:
->>          bank->cmdq.base = data;
->> @@ -1830,12 +1843,32 @@ static MemTxResult smmu_writel(SMMUv3State *s, hwaddr offset,
->>          }
->>          break;
->>      case A_STRTAB_BASE: /* 64b */
->> +        if (!smmu_strtab_base_writable(s, reg_sec_sid)) {
->> +            qemu_log_mask(LOG_GUEST_ERROR,
->> +                          "STRTAB_BASE write ignored: register is RO\n");
->> +            return MEMTX_OK;
->> +        }
->> +
->> +        data &= SMMU_STRTAB_BASE_RESERVED;
->>          bank->strtab_base = deposit64(bank->strtab_base, 0, 32, data);
->>          break;
->>      case A_STRTAB_BASE + 4:
->> +        if (!smmu_strtab_base_writable(s, reg_sec_sid)) {
->> +            qemu_log_mask(LOG_GUEST_ERROR,
->> +                          "STRTAB_BASE + 4 write ignored: register is RO\n");
->> +            return MEMTX_OK;
->> +        }
->> +
->> +        data &= SMMU_STRTAB_BASE_RESERVED >> 32;
->>          bank->strtab_base = deposit64(bank->strtab_base, 32, 32, data);
->>          break;
->>      case A_STRTAB_BASE_CFG:
->> +        if (!smmu_strtab_base_writable(s, reg_sec_sid)) {
->> +            qemu_log_mask(LOG_GUEST_ERROR,
->> +                          "STRTAB_BASE_CFG write ignored: register is RO\n");
->> +            return MEMTX_OK;
->> +        }
->> +
->>          bank->strtab_base_cfg = data;
->>          if (FIELD_EX32(data, STRTAB_BASE_CFG, FMT) == 1) {
->>              bank->sid_split = FIELD_EX32(data, STRTAB_BASE_CFG, SPLIT);
->> -- 
->> 2.34.1
->>
-> 
-with this taken into account
+To fix, add is_dma flag to MemTxAttrs, make DMA helpers set it, and
+make ECAM reject it.  This way, device accesses to ECAM fail like they
+do on real hardware.
 
-Reviewed-by: Eric Auger <eric.auger@redhat.com>
+Fixes: a9f49946113 ("pcie_host: pcie_host: introduce pcie_host to handle MMIO for pcie extended config space")
+Fixes: https://gitlab.com/qemu-project/qemu/-/work_items/4895
+Fixes: https://gitlab.com/qemu-project/qemu/-/work_items/5140
+CVE: CVE-2026-144214
+AI-used-for: code
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+---
+ include/exec/memattrs.h | 2 ++
+ include/system/dma.h    | 1 +
+ hw/pci/pcie_host.c      | 8 ++++++++
+ 3 files changed, 11 insertions(+)
 
-Eric
-
-
-
+diff --git a/include/exec/memattrs.h b/include/exec/memattrs.h
+index 52ee9552491..7692986924d 100644
+--- a/include/exec/memattrs.h
++++ b/include/exec/memattrs.h
+@@ -48,6 +48,8 @@ typedef struct MemTxAttrs {
+     unsigned int debug:1;
+     /* Requester ID (for MSI for example) */
+     unsigned int requester_id:16;
++    /* Access by device DMA (as opposed to by a CPU) */
++    unsigned int is_dma:1;
+ 
+     /*
+      * PID (PCI PASID) support: Limited to 8 bits process identifier.
+diff --git a/include/system/dma.h b/include/system/dma.h
+index 82e7ad54374..e35136ce475 100644
+--- a/include/system/dma.h
++++ b/include/system/dma.h
+@@ -84,6 +84,7 @@ static inline MemTxResult dma_memory_rw_relaxed(AddressSpace *as,
+                                                 DMADirection dir,
+                                                 MemTxAttrs attrs)
+ {
++    attrs.is_dma = 1;
+     return address_space_rw(as, addr, attrs,
+                             buf, len, dir == DMA_DIRECTION_FROM_DEVICE);
+ }
+diff --git a/hw/pci/pcie_host.c b/hw/pci/pcie_host.c
+index 3717e1a0861..035833f57c3 100644
+--- a/hw/pci/pcie_host.c
++++ b/hw/pci/pcie_host.c
+@@ -67,10 +67,18 @@ static uint64_t pcie_mmcfg_data_read(void *opaque,
+     return pci_host_config_read_common(pci_dev, addr, limit, len);
+ }
+ 
++static bool pcie_mmcfg_accepts(void *opaque, hwaddr addr,
++                                     unsigned size, bool is_write,
++                                     MemTxAttrs attrs)
++{
++    return !attrs.is_dma;
++}
++
+ static const MemoryRegionOps pcie_mmcfg_ops = {
+     .read = pcie_mmcfg_data_read,
+     .write = pcie_mmcfg_data_write,
+     .endianness = DEVICE_LITTLE_ENDIAN,
++    .valid.accepts = pcie_mmcfg_accepts,
+ };
+ 
+ static void pcie_host_init(Object *obj)
+-- 
+MST
 
