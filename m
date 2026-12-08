@@ -1,99 +1,140 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03B2E606A31D
-	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 14:37:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A180F606A68A
+	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 14:45:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YcJDMIih
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=eD3WwN+d
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xawJH-000613-6g; Tue, 08 Dec 2026 09:36:51 -0500
+	id 1xawRi-0007V3-2x; Tue, 08 Dec 2026 09:45:34 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <sun4qemu@gmail.com>)
- id 1xawJF-00060l-05
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 09:36:49 -0500
-Received: from mail-ej1-x632.google.com ([2a00:1450:4864:20::632])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <sun4qemu@gmail.com>)
- id 1xawJD-0008WI-9p
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 09:36:48 -0500
-Received: by mail-ej1-x632.google.com with SMTP id
- a640c23a62f3a-c505b2e1cb9so656009866b.2
- for <qemu-devel@nongnu.org>; Tue, 08 Dec 2026 06:36:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796740605; x=1797345405; darn=nongnu.org;
- h=to:references:message-id:content-transfer-encoding:cc:date
- :in-reply-to:from:subject:mime-version:content-type:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=Z4MH7uZKrz1tZkt83itdngwzMw+Zglj3cEnzVbXr8ic=;
- b=YcJDMIih88VdbmPu0qHALzirijPOiSLnHTzdcHamul2JiTlgNFwYn/hm1EQN3ouR+J
- wAwNPeLAaj0AL/S1Xp25maD3upu6xKxmLKK8enGE6rb1uCIG/4AActon5oPBurMKeAEM
- 3+LwSWtJO2cFJIHH0nJd1jlQdgwb9kv6irqKnxcRRK3EOiKYBnZPZCpQdoFkMUPn+FI4
- pplPdqJUBiGyumdxaulNJcAQsQ5lRLerp0JshU9Fa2uJW3ESiF14h74lnO8gCY8y1kY6
- CM9pR9z8UzqAUHmTWfF2HoKioJUxNXJw5ubJSZRBu6ZjrOjIY/yBu1LY6I2OoOwV1Y64
- 70Pw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796740605; x=1797345405;
- h=to:references:message-id:content-transfer-encoding:cc:date
- :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=Z4MH7uZKrz1tZkt83itdngwzMw+Zglj3cEnzVbXr8ic=;
- b=ektyvTxCRIVxO0GcTPeenXzX9zYA86tfdQP3KeFfffNNMI5MQt/KHed3j5Y0lq42Fc
- tKQR6+06+52WZvPErnOcZCgneEMp8SLULHQnb7+APJfHi3hsEHbKZGDccX+kb+HvPHaT
- ueyqHlJnT2TnVl6g3IJpu/OJ+lOb9sCaSsaQuC5MWjUuRzD42IWN49Aw1yw7yrEoWwl9
- MPIcnAUZN+GlAMnxjSk/dPlfE71D/hR4bWp311iXWj08gKqG3wQr9u6LnRCF9jhVbA/R
- fUIsYyNiqcKBy8cKbRpwEOnuemN//7WI8jnzVm1YL+bGZ8W3rCeY8/ZHjFUGI1umfnVr
- j3Lg==
-X-Gm-Message-State: APuU4Z+sEk4aOzt1x9Y6LSWBQz55JjZ7zbvHX7v3UASSAzAcIwQ+NHEy
- QMLJWqc938pu2/PDfPQaahRINL2t0kHLnhdgsCD+OCr3q7Nl3s7MFEu6
-X-Gm-Gg: AZFdTZenI3NmwLZ+4t2TvqfN1vSXAmKcozomM+2wKXUjP0z5zihkKha57FNlA+xlzkG
- 5SzbasDWhZNiLxnaw4hqz6m0FbN8aikMiMHNB/PKIfUkfFR9xE1sUtGt/hM9oxxO77s++WY+D8g
- TmlKd5FT3tn60jsd7CbfIV3GoIzgB6xygEvXxG6G8Lj6I8GUeAg0BUE6EY5MLIRBI/M43AWX0X8
- ToI1IitPyc8Yjk8I2fMHneFGeFn82NaQVdza6ZH9jpWtywfG4peurgmfWBXU5t8z1rdK89fsgoA
- Ij+IsDSlxFkcp936+zyYCn4riQpjEZegzxZo6t4D/HA7MbUPOXevO++aMXQQ8E1Ojb4zW6KFJxV
- I2ROCoiWXSpBZgAVmOVCOFq6Ccbz8PlN3MNgXw7VxNWJGWUK2/0+XCobZfVvKNQTYvNYou1Tcv7
- GmWxyEoi4cN1mGKSBCso9n2m+8CefOLrEvxTFWGWFWxj0/sZx+AUK5gstAkmKSMu3MhoLIOwLZi
- S6Y5Cu3uGpeO4qUl9sqfkWHAQRtyAy8kdYVwbvGTYOWopjpW8kUR7yxeyOdImGWQ0hXDp/JZbRW
- wr4FjYSTRV3qyxbOoq3MDsipPhPY/oLa4nTkyGx4claDvekZWrB2uqSCRMNHf1s6xG/A/lA7ZBx
- 6/UFyFBS0pAvzhxiYZoQnb4ICt3r1POsdHcvz4xDAHv0IX3ml5awx+qRKmqt70g==
-X-Received: by 2002:a17:907:6620:b0:c55:4b8a:c50f with SMTP id
- a640c23a62f3a-c554b8ace38mr513110066b.13.1796740604901; 
- Tue, 08 Dec 2026 06:36:44 -0800 (PST)
-Received: from smtpclient.apple (088156177242.warszawa.vectranet.pl.
- [88.156.177.242]) by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c55887686e1sm42350066b.43.2026.12.08.06.36.44
- (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
- Tue, 08 Dec 2026 06:36:44 -0800 (PST)
-Content-Type: text/plain;
-	charset=utf-8
+ (Exim 4.90_1) (envelope-from <tdave@nvidia.com>)
+ id 1xawRg-0007SN-Kd; Tue, 08 Dec 2026 09:45:32 -0500
+Received: from mail-eastusazon11012049.outbound.protection.outlook.com
+ ([52.101.53.49] helo=BL0PR03CU003.outbound.protection.outlook.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <tdave@nvidia.com>)
+ id 1xawRe-0005jn-Uk; Tue, 08 Dec 2026 09:45:32 -0500
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=xqt6GAe81JT43vZVeJ30ykHMvockqth+aTR2YiSRFR7TYfXT9cV5pEfGxExt/CZy/TjI/PgKn4iRZNeJOLfQ4jsaM7tKVt+phIZSK4lj533mjznDv4mfWe65gornPNj7LlnvGS/TVGuxDv+mtNFROX2/anIvvOMsPmX13uCoYMZkqk1JM2JBx0DIp2PfpNZ9S8D/Hy5u9TLZ0eM06yyxMVhzD8wAvvYkzjVwF5EKBmspdn1ZM7hi0G2gaNzBYUA7ifWHM/RRMJXqW+RCvjEPHjcUIO1xFqhe1PwHABQgqP9aXVRd9xWaWue+xEzxQqQRkEdNwGP7BUmd9dPZ2L/KBw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4gcaOVKjA2Eh19V+3PrqZiPQlxYs6KmNjO7Av2/ILzE=;
+ b=DWYQ8QO6JoERWVgVQolzjt+YarngfwlHVPsDc/9ijvlmBkAB9oFgGbupbOMgjKtBPj7y3fPh+srA6YZarX2ZnQAPbLtZ1Z0EUFF1faXrM2QAo7FqPKx4gK5JMb4o5IO7GJQYMEfZfnlgou+w18Agxnrn8Xj+DFDV0nhuVIFcbBefI2BKVT9bKEvyeego86r6ekjbR//fYv9wYI2f2w28307vPCYU6bcXLtnoBQ/6MZ8YzSVY5hEEe0svVq/2EvVbU+8dP30Xmhw1rhYFDGtq82JtXhc22siLZHN/s5d+9b7pfmQUS5KBdrb5cOXQClTGNu7LkilqgCScmcQZYTr33w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=4gcaOVKjA2Eh19V+3PrqZiPQlxYs6KmNjO7Av2/ILzE=;
+ b=eD3WwN+dTYPq7OydSPvMbgVCJvXL8EklRt1dE8zOaOW/F42154DjtaT6GuyRAv/8+XT/V7fHUM2SAO0mBDyVXLJtKGhM0Fwgp/MxFWAY1lZbVrHTA6xh3gyda3T06m/jOqipVLdxiRf2Tsfv1N9AQD9wvkVDwM1n4D1puK/sBp/XdJZPqNWWRxwT3FXe4Ob6Lmr9WlPYyeLSzy7tJ61NmsTL54Ck13Kj+dqLIzZ0FL7WIArQ1zcHTis5ApQoI2nTJNrh976RBhUtqu9Mj/HagL45NNUAt4fFE4xDjcUSoXd0Fjowhu+T0O97v1hMMMUCCQAjN1WGJqXd/Uxy4EZTxg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from IA3PR12MB923065.namprd12.prod.outlook.com
+ (2603:10b6:208:627::17) by SJ0PR12MB7067.namprd12.prod.outlook.com
+ (2603:10b6:a03:4ae::9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
+ 2026 14:40:14 +0000
+Received: from IA3PR12MB923065.namprd12.prod.outlook.com
+ ([fe80::1c83:bf47:4202:50b1]) by IA3PR12MB923065.namprd12.prod.outlook.com
+ ([fe80::1c83:bf47:4202:50b1%5]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 14:40:12 +0000
+Message-ID: <001f2abe-0f47-4631-bd6e-ba9c5e652cdc@nvidia.com>
+Date: Tue, 8 Dec 2026 08:40:08 -0600
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 0/5] hw/pci, hw/arm/virt: fixed PCI BAR placement
+To: qemu-devel@nongnu.org
+Cc: qemu-arm@nongnu.org, peter.maydell@linaro.org, mst@redhat.com,
+ marcel@redhat.com, devel@edk2.groups.io, alwilliamson@nvidia.com,
+ jgg@nvidia.com, skolothumtho@nvidia.com, ardb@kernel.org, kraxel@redhat.com,
+ clg@redhat.com
+References: <20261123221105.37029-1-tdave@nvidia.com>
+From: Tushar Dave <tdave@nvidia.com>
+Content-Language: en-US
+In-Reply-To: <20261123221105.37029-1-tdave@nvidia.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SJ0PR03CA0284.namprd03.prod.outlook.com
+ (2603:10b6:a03:39e::19) To IA3PR12MB923065.namprd12.prod.outlook.com
+ (2603:10b6:208:627::17)
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH] docs/system/target-sparc64: mention sun4v-qemu-kit
-From: Dmitry Pimenov <sun4qemu@gmail.com>
-In-Reply-To: <B2788CCD-4F6C-4D7D-867D-02E654E0DB15@gmail.com>
-Date: Tue, 8 Dec 2026 15:36:33 +0100
-Cc: qemu-devel@nongnu.org, qemu-trivial@nongnu.org,
- Artyom Tarasenko <atar4qemu@gmail.com>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <E8EF7DEC-99B2-4FD8-BFEB-352A4CA34307@gmail.com>
-References: <20261114162002.1995864-3-sun4qemu@gmail.com>
- <CAAM0arP89Yr1fU5r5KPxLqAGnUt6QAy3uta7Ztoj_jm5CBZaPg@mail.gmail.com>
- <B2788CCD-4F6C-4D7D-867D-02E654E0DB15@gmail.com>
-To: pierrick.bouvier@oss.qualcomm.com,
- Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-Received-SPF: pass client-ip=2a00:1450:4864:20::632;
- envelope-from=sun4qemu@gmail.com; helo=mail-ej1-x632.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA3PR12MB923065:EE_|SJ0PR12MB7067:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4f62b41f-39e2-4f87-28b8-08df55392a8c
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|1800799024|23010399003|366016|376014|11063799006|22082099003|18002099003|56012099006|10067099003|261022075727099003;
+X-Microsoft-Antispam-Message-Info: OvGYWO2W74/n0EeAg7gsQLcmf4PeLT27HLP6vLXRzjl7W3w97ix5tcq3CuOVhuRGDsnQg6mUw+o/3dsmQPDCwhKrFuD2bfWz71Aem3s96ippLJSEut45OtpCbRPo3ejkVFLpf9uyzRvoDfQ7c7f8lSFVlea4tM8VfOxReEOUNP53/O/ki8OX3+9buKP1S/c2P43TZ30Nb6cp9s/SAS5OrcRP2aIv2UU6JML4sAeR9xt/wPor/GFKnuLlLIzmP42Z2s0aeA347Sz3Od8KNhTzXPoThzrNqaudRVewIpX9vAazlHsXzQLqWOFO+928OSYmC09QAea0q8ojuUdGRu8HHu1A0DJNBBseqCb65/WFSF8MerxKK+M+YJlSycAVSP2WSw9XKYchUDkg2YOVydy6NDcGLO1mfA8PNF9TIr/dFGhHGAEuxwqeQB41VCYmF4+gAwWqH291B2ijVOsZzBVbuTgiraNKkMhFrNTGHY3VKieG3BroIlFSdD4mnP6UgfvlLclApLU+jlw4wPDZnjv0v973ZaHXgnL2qI000bc/V2Ym82UBbwGnnZd17m7wGe0z/lF2XHXpbvB1DS9UPouxzNeIhZiefe9nAL0wONAV2q2l5Sbx4uirSoFyuiMOQL3xDEXpP4y+JnBu+/RMEAEcGOCGymlsmKIRxHpAC/rU4iM=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:IA3PR12MB923065.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(11063799006)(22082099003)(18002099003)(56012099006)(10067099003)(261022075727099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?S25hbzNXRXJza1g2YVhXRXdFcTU2ZlpLUFY2Rmw1d2NsN3NnQlpSbUpUci8w?=
+ =?utf-8?B?cW84QW9QcGp4VS90V2c5VWM5WWRpZEpkbk51ZlBJSGpCeWUvVWcvaGxtMDVn?=
+ =?utf-8?B?bEN6c2RPT005V25yODlZSUdlLzZzeFd4YVI1d2F4UUZNTzZ2ZWNrMHdLYkdZ?=
+ =?utf-8?B?NHNUOVlHRDREUnNNNVNzK3lnT05PNmU0Y2g1WC9ONHlJWFVBYXc2eS9FaEZj?=
+ =?utf-8?B?WW0zdm5LbGVEV0hSNWNUSkJjUTdlVC9URmVBMGM1UFU1VVBPckd2aWd0UGVi?=
+ =?utf-8?B?bjc2WkVqUTdzMTRHY3BqcnBncFYraWdsMlhKd2NRZE51NlRXVDZvelpDVlg2?=
+ =?utf-8?B?YU04RGxiY01rcXZYYmdRU0JybEdDaUhRZ0VISHNaTExMU0x2TTdYVGJURFZq?=
+ =?utf-8?B?NDhiVDRjN05vWVQ2Qm9qd09pMnRqbFArOHVuS1BKUWgyaklJb1BWR0xwNk4v?=
+ =?utf-8?B?Ly82cW94TEM1aXdLV2Mxak9qSWlzc1pQTmh3OGM1ZUJIQ1NZSDRyVFpOYnlK?=
+ =?utf-8?B?MzRVdjBkQ2ptc3F0QXViUzZ6dlByUmdnaTl6WlF2MlpGUlRqNUxUYkJFRjBW?=
+ =?utf-8?B?b01kUGlKNDRxSnNHbWtUaTM0dUtIdGI2TVE0K2hYT0ZjY3lIREU4ZjlrWkhR?=
+ =?utf-8?B?Vmw1K09DWWpoTVc5ekN5NTlmWWIxbUxjbW5GRVYxWFh3NVNTUlI2TXpQU3pH?=
+ =?utf-8?B?UWY0OFpRVzdWTVRza2thZU51Q0cyRmxyTkp6UnNmeEp4RitITEdjNlZBSjNB?=
+ =?utf-8?B?UlhwSUhKeWIyWW1YNGZFMiswTDNwSWVGRXJOM3QyaTl4QU9lR3F0ejMwd3Ev?=
+ =?utf-8?B?Z0pLaWlXbWtzL3FmTmx0MEJFQ2lWeUk5eVlBcEFPd1RjelFuc1ZjWUh2Y1gx?=
+ =?utf-8?B?NXVhOE9kYTBuME1LVTVjdm5mTHcyNklNMGZ3VUxxVFZiWjlOVEVRRlNDbTJj?=
+ =?utf-8?B?aHlPT3UrZVZLSWZIbk9vQ1BzNExCRnQrSkI1SldIQ1NOVStVVEdsN05ReXN4?=
+ =?utf-8?B?VDk0YjVHeDc4aFd6dE1VcnJubmJjVnNpM01JeEwxM2Y3RkdlY016WHZtU3FV?=
+ =?utf-8?B?Nlh1Q2gyaWYrU3NBSHBHa3FYaVovOFpubGJDSC9TTklHaDBna0ViWFNKR0pU?=
+ =?utf-8?B?RWNOM0xITlpFdnVnamQwSXlUbGFobzB0d3QrV2hZdEtMeHRYcXFCWnZ6elJP?=
+ =?utf-8?B?SFhKdVpualh0SmMwZVpyQ1lSb244eVRoUDdrZFVPcys2ZTdsMVB6Z0VFOUFy?=
+ =?utf-8?B?OWlra2ZDUWtvV0pJM3lJZ1FwTTdCMkRLeSthbVRJMTdEeHdyNUZVYlFiY0da?=
+ =?utf-8?B?NU5nM3FDcUNIZEhLcGgyN1VEY2E2WGhiQTJGWkRFYnJ2T1JhRnROMnZyRStQ?=
+ =?utf-8?B?Y2hFbFlnemhOZldGTUd6U3ZEQm8ycWYzUnNFMnJBdzNHS3FTeE5RdGp5ZkRz?=
+ =?utf-8?B?cFVoWjVaMERTLzJIMjNMOVF0NWFaSzdNa1F2YkVGOWxhenI2bkVUcjZFbXdn?=
+ =?utf-8?B?ZXdESnFvandRTHdiRS9zc2dPenpHc0JnWUJSS2gvWndrYURCWE5WTGh1Zzds?=
+ =?utf-8?B?Q3luOGhHeWY5LytCVjFDSjRreERuclBXOUJCbWhJOUgwY3g1dkl4QWJWZjMv?=
+ =?utf-8?B?TXZKTklTQzFMRkZIYVB4UDJoSG4yVTZyWExucG9mSUlONk9CZnArVGt1UG9u?=
+ =?utf-8?B?UTROMDVxcnV1VVlqUzZXVUkxQzdvT2FReXZHNjhJMDF6LzBiTTh6dG9tRWZL?=
+ =?utf-8?B?RjNIYTk3dlVQVzNnS0dSMDVLM2tSVVl5RytpYTBFQVE5UmdZSVN4MFM5UEh3?=
+ =?utf-8?B?ZGs1cStOK3VTMkZnOXY5Uy8zekJEZ3hXR3puVWxWaTZscEJTZ1JlSS8vZXN3?=
+ =?utf-8?B?V0lUd0tFUCtQQ3RPdVNXS1l1OVpHZ2UzOUc0dUtYQTdwaGozT1FTYjdkRTMy?=
+ =?utf-8?B?dmhGc3ZPWVhZdUpEeWFhanJ3WDhqM3ltUDRHMWhMUmZFaVp6R1FqY1Jib2h4?=
+ =?utf-8?B?WDRpUENSeDJ4MXlSOHNvbVBPOUJseTdaajZ1SU5JUlduY2wxUHFzQTAvdkxQ?=
+ =?utf-8?B?MVBDamlVZm0veUpHSGF2N2s1VlAvdlQxVGhJNVVjNm1TSEZPM3dNSllYdWU4?=
+ =?utf-8?B?VFJEakdhLzY4ZW1UMWdjeG5qem5kVGVUQUl3SkZFSXJkZnZnU3R4NDcybThK?=
+ =?utf-8?B?QW0vUjJUVEhGS1VScFJoL0dYQWc4ZWlYSW43U1pRcXRvc0NSNXcvMzJZVFNN?=
+ =?utf-8?B?RXVKZkFmSE1pdHVmOUpLblVWWnFLaHVFR1pwSE5WbXVSaDgzY0hwRWVVYzRV?=
+ =?utf-8?B?VGFZdWVUd1NlY0pXdHQ2S2NNUElMLzFzb2xNK2dBcDlCMEhwcTBTZz09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4f62b41f-39e2-4f87-28b8-08df55392a8c
+X-MS-Exchange-CrossTenant-AuthSource: IA3PR12MB923065.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 14:40:12.7215 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 2XXj25Z4q1FKD7khOKLirgGyuhFHCGoRY5TGeX1jOwHys777lCy/EZtBXLD69xgMXrl7rMWTUnRfpGS5i5fQNA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB7067
+Received-SPF: permerror client-ip=52.101.53.49; envelope-from=tdave@nvidia.com;
+ helo=BL0PR03CU003.outbound.protection.outlook.com
+X-Spam_score_int: -28
+X-Spam_score: -2.9
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.838,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=0.001, SPF_HELO_NONE=0.001,
+ SPF_NONE=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -105,87 +146,21 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Pierrick, Mark, who should pick up patches for =
-docs/system/target-sparc64.rst ?
-
-If anything is missing, wrong or needs more explanation, please let me =
-know.
-(Also added qemu-trivial to cc. )
-
-This patch is Acked-by Artyom Tarasenko, Sun4v/niagara maintainer
-
-Regards,
-Dmitry.
 
 
-> On 23 Nov 2026, at 10:23, Dmitry Pimenov <sun4qemu@gmail.com> wrote:
->=20
-> Pierrick, Mark, a gentle ping,
->=20
-> Artyom: thx for your support, I hope the project will be useful for =
-the QEMU community.
->=20
-> Regards,
-> Dmitry
->=20
->> On 14 Nov 2026, at 17:31, Artyom Tarasenko <atar4qemu@gmail.com> =
-wrote:
->>=20
->>=20
->>=20
->> =D1=81=D0=B1, 14 =D0=BD=D0=BE=D1=8F=D0=B1. 2026 =D0=B3., 17:21 Dmitry =
-Pimenov <sun4qemu@gmail.com>:
->> This patch adds the reference to sun4v-qemu-kit; it builds the set
->> of firmware (hypervisor, OpenBoot and binary set of machine =
-descriptions)
->> for the Niagara machine based on the OpenSPARC source code archive
->> with some changes and build tests. The kit can be used instead of
->> S10image/ firmware.
->>=20
->> Signed-off-by: Dmitry Pimenov <sun4qemu@gmail.com>
->>=20
->> Great work, Dmitry! This is really important step towards making =
-OpenBoot really open.
->>=20
->> Acked-by: Artyom Tarasenko <atar4qemu@gmail.com>
->>=20
->> ---
->>=20
->> Artyom, Mark, please look at this project.
->>=20
->> docs/system/target-sparc64.rst | 4 ++++
->> 1 file changed, 4 insertions(+)
->>=20
->> diff --git a/docs/system/target-sparc64.rst =
-b/docs/system/target-sparc64.rst
->> index 97e334b930..24d5883cf5 100644
->> --- a/docs/system/target-sparc64.rst
->> +++ b/docs/system/target-sparc64.rst
->> @@ -20,6 +20,10 @@ and is able to boot the disk.s10hw2 Solaris image.
->>                        -nographic -m 256 \
->>                        -drive =
-if=3Dpflash,readonly=3Don,file=3D/S10image/disk.s10hw2
->>=20
->> +Alternatively, sun4v-qemu-kit =
-https://github.com/unix0cc/sun4v-qemu-kit contains
->> +a set of components (hypervisor, OpenBoot and machine descriptions) =
-for building
->> +the Niagara firmware based on the OpenSPARC code.
->> +
->> QEMU emulates the following peripherals:
->>=20
->> -  UltraSparc IIi APB PCI Bridge
->> --=20
->> 2.43.0
->>=20
->=20
+On 11/23/2026 4:11 PM, Tushar Dave wrote:
+> This patch series introduces a mechanism to specify Guest Physical Addresses
+> (GPAs) for PCI BARs, allowing explicit placement of guest MMIO BAR addresses
+> to match host physical addresses for assigned devices.
 
+Gentle ping on v3. I would appreciate your review. Thank you.
+
+-Tushar
 
