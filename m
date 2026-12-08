@@ -1,66 +1,66 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BCFC606A31D
-	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 04:09:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14EA0606A31D
+	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 05:27:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=UjYwLw2Y
+	dkim=pass (2048-bit key) header.d=rsg.ci.i.u-tokyo.ac.jp header.i=@rsg.ci.i.u-tokyo.ac.jp header.a=rsa-sha256 header.s=rs20250326 header.b=QoDQ4cb6
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xamQB-0004ik-32; Mon, 07 Dec 2026 23:03:20 -0500
+	id 1xaniv-0002Zf-1b; Tue, 08 Dec 2026 00:26:45 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xamLX-00084W-4Z; Mon, 07 Dec 2026 22:58:31 -0500
-Received: from canpmsgout11.his.huawei.com ([113.46.200.226])
+ (Exim 4.90_1) (envelope-from <odaki@rsg.ci.i.u-tokyo.ac.jp>)
+ id 1xaniq-0002ZV-Nw
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 00:26:41 -0500
+Received: from www3579.sakura.ne.jp ([49.212.243.89])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xamLR-0002CX-5F; Mon, 07 Dec 2026 22:58:30 -0500
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
- c=relaxed/relaxed; q=dns/txt; h=From;
- bh=nCWMKWqUNo2p0onaq3i+H+NNpgeEUOFTOo9H9jVCvTM=;
- b=UjYwLw2YByqxkZvllBzl1mUUsMZ7y+U18b9PrQVLVVvO9/rVxmIFA3addzMKes3yxj7vU2FJN
- 19t7p4qzsc3yYnQpkpuDbJZmA3nDdn/pET0LKemKsyo+DcqhG30SVaHeDCF/Ge6xyB7eaqXszah
- wpbmrY0ETHOlH7n2VOy5w6w=
-Received: from mail.maildlp.com (unknown [172.19.163.15])
- by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jk4sc5xL9zKm9M;
- Tue,  8 Dec 2026 11:56:52 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
- by mail.maildlp.com (Postfix) with ESMTPS id 72D7C405A0;
- Tue,  8 Dec 2026 11:58:21 +0800 (CST)
-Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 8 Dec
- 2026 11:58:20 +0800
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
- <mst@redhat.com>, <imammedo@redhat.com>, <anisinha@redhat.com>,
- <pbonzini@redhat.com>, <ruanjinjie@huawei.com>,
- <jonathan.cameron@oss.qualcomm.com>, <armbru@redhat.com>,
- <michael.roth@amd.com>, <eblake@redhat.com>, <farosas@suse.de>,
- <lvivier@redhat.com>, <qemu-arm@nongnu.org>, <qemu-devel@nongnu.org>,
- <fustini@kernel.org>, <jic23@kernel.org>
-Subject: [PATCH v2 25/29] hw/arm/mpam: Emulate CSU cache-usage monitoring
-Date: Tue, 8 Dec 2026 11:58:09 +0800
-Message-ID: <20261208035813.3983305-26-ruanjinjie@huawei.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261208035813.3983305-1-ruanjinjie@huawei.com>
-References: <20261208035813.3983305-1-ruanjinjie@huawei.com>
+ (Exim 4.90_1) (envelope-from <odaki@rsg.ci.i.u-tokyo.ac.jp>)
+ id 1xanin-0003Cu-WD
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 00:26:40 -0500
+Received: from [133.11.54.183] (h183.csg.ci.i.u-tokyo.ac.jp [133.11.54.183])
+ (authenticated bits=0)
+ by www3579.sakura.ne.jp (8.16.1/8.16.1) with ESMTPSA id 6B85QRGt047647
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NO);
+ Tue, 8 Dec 2026 14:26:27 +0900 (JST)
+ (envelope-from odaki@rsg.ci.i.u-tokyo.ac.jp)
+DKIM-Signature: a=rsa-sha256; bh=mmByy6FeM8xAP/h3AIFskKHrSBQ1QSAhflbixfOWEyY=; 
+ c=relaxed/relaxed; d=rsg.ci.i.u-tokyo.ac.jp;
+ h=From:Message-ID:To:Subject:Date;
+ s=rs20250326; t=1796707587; v=1;
+ b=QoDQ4cb606yjIP761BDmFwhMf4bPwuUvQfNblFQkMrDI2u8CQwVaAi7KqaB6IdWU
+ Cfhbu18GsVfok326E1ckpqLdLzwk0Zusw8gJFQC38NpU3IHL6I7UOKVobdx3RmhE
+ mGjPsRGcVsPZhI03aLfgJKdhv38DSuZyirVfRkTvNZx7lprwZ3jH7bq6B0w8/KCA
+ ZQd2ir12lUehHwsNsZYaP7obmH4zHYV64FzarbbyVulnBw7ttiP4fpscjRpQizMy
+ Adl5hRu9zvDWKVmQ1U1INALHQ/N+F0tqiqAG/s8aR82y75mDlG9lIzUinJ19ySdW
+ AWlZfdDa4D7/iyXwzM1lWg==
+Message-ID: <278e4510-4720-4c74-89f6-13b14e44293d@rsg.ci.i.u-tokyo.ac.jp>
+Date: Tue, 8 Dec 2026 14:26:26 +0900
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH for-11.2] net: Don't assert when net_socket_send() hits
+ EWOULDBLOCK
+To: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ Peter Maydell <peter.maydell@linaro.org>
+Cc: qemu-devel@nongnu.org, Jason Wang <jasowangio@gmail.com>
+References: <20261119183939.3421111-1-peter.maydell@linaro.org>
+ <8128c827-92c9-4da0-8dd1-dd51e509bc4e@oss.qualcomm.com>
+ <CAFEAcA8wqNQfOMuTPRCQ3JBtKE4BHB=o6RTQFwO2b2i7Dw9b_A@mail.gmail.com>
+ <1fc95e07-bbe6-4e3f-8c9b-1e6c7550f59b@oss.qualcomm.com>
+Content-Language: en-US
+From: Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>
+In-Reply-To: <1fc95e07-bbe6-4e3f-8c9b-1e6c7550f59b@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
- kwepemk200008.china.huawei.com (7.202.194.74)
-Received-SPF: pass client-ip=113.46.200.226;
- envelope-from=ruanjinjie@huawei.com; helo=canpmsgout11.his.huawei.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+Received-SPF: pass client-ip=49.212.243.89;
+ envelope-from=odaki@rsg.ci.i.u-tokyo.ac.jp; helo=www3579.sakura.ne.jp
+X-Spam_score_int: -19
+X-Spam_score: -2.0
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=0.001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -73,313 +73,129 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Model cache storage usage as a snapshot: the cache MSC's capacity
-(sized per cache level from the board topology) scaled by the CPBM
-portion fraction of the filtered PARTID, so occupancy readings track
-the configured CBM.  MSMON_CSU is reported read-only (CSU_RO) with
-VALUE in bits [30:0]; the capture registers and CTL capture bits are
-not implemented (HAS_CAPTURE == 0).
+On 2026/12/08 6:36, Philippe Mathieu-Daudé wrote:
+> On 7/12/26 19:45, Peter Maydell wrote:
+>> On Mon, 7 Dec 2026 at 17:41, Philippe Mathieu-Daudé
+>> <philmd@oss.qualcomm.com> wrote:
+>>>
+>>> On 19/11/26 19:39, Peter Maydell wrote:
+>>>> In net_socket_send(), if the recv() call returns with an EWOULDBLOCK
+>>>> error, we continue in the function to call net_fill_rstate() with a
+>>>> negative size.  Before commit e9e0a5854b6dc, this was harmless, as
+>>>> the loop in net_fill_rstate() would not execute, so it did nothing
+>>>> and returned.  However, in that commit we added an assertion that
+>>>> when the loop has finished it has completed handling of all the data
+>>>> and the size is now zero.  That assert will fire if we get
+>>>> EWOULDBLOCK and pass a negative size into net_fill_rstate().
+>>>>
+>>>> The code as it stands today has this flow of execution because
+>>>> originally net_fill_rstate() was inline inside net_socket_send(), and
+>>>> so it was perhaps a bit more obvious that it would do nothing for a
+>>>> negative size value.  However, now it's out-of-line it's definitely
+>>>> confusing to call it in the error case.  Return early instead.
+>>>>
+>>>> This fixes a bug where using -netdev socket for real world workloads
+>>>> tends to cause QEMU to hit this assertion. This bug has been present
+>>>> in the code for a decade, but recent changes to io_uring code in QEMU
+>>>> in the 10.2 timeframe seem to have made it more likely to occur.
+>>>>
+>>>> The same problem also exists in net_stream_data_send(), though this
+>>>> one hasn't been observed to cause problems in the wild.
+>>>>
+>>>> Thanks to Alistair Bayley for tracking down the cause of this bug and
+>>>> suggesting the fix, and to Travis Frisinger for providing a
+>>>> standalone test that triggers the assertion.
+>>>>
+>>>> Cc: qemu-stable@nongnu.org
+>>>> Fixes: e9e0a5854b6dc ("net/net: properly handle multiple packets in 
+>>>> net_fill_rstate()")
+>>>> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/3285
+>>>> Suggested-by: Alistair Bayley <https://gitlab.com/abayley>
+>>>> Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
+>>>> ---
+>>>> These functions could usefully be simplified to remove the gotos,
+>>>> but for this bugfix for stable and for 11.2 let's just do the
+>>>> simple direct change.
+>>>> ---
+>>>>    net/socket.c      | 4 +++-
+>>>>    net/stream_data.c | 1 +
+>>>>    2 files changed, 4 insertions(+), 1 deletion(-)
+>>>>
+>>>> diff --git a/net/socket.c b/net/socket.c
+>>>> index 1ad03fc9d45..eb0fc4e404b 100644
+>>>> --- a/net/socket.c
+>>>> +++ b/net/socket.c
+>>>> @@ -162,8 +162,10 @@ static void net_socket_send(void *opaque)
+>>>>
+>>>>        size = recv(s->fd, buf1, sizeof(buf1), 0);
+>>>>        if (size < 0) {
+>>>> -        if (errno != EWOULDBLOCK)
+>>>> +        if (errno != EWOULDBLOCK) {
+>>>>                goto eoc;
+>>>> +        }
+>>>> +        return;
+>>>>        } else if (size == 0) {
+>>>>            /* end of connection */
+>>>>        eoc:
+>>>> diff --git a/net/stream_data.c b/net/stream_data.c
+>>>> index 73b45da9fe3..5dd766cb8cb 100644
+>>>> --- a/net/stream_data.c
+>>>> +++ b/net/stream_data.c
+>>>> @@ -101,6 +101,7 @@ gboolean net_stream_data_send(QIOChannel *ioc, 
+>>>> GIOCondition condition,
+>>>
+>>> Expanding context:
+>>>
+>>>   >       size = qio_channel_read(d->ioc, buf1, sizeof(buf1), NULL);
+>>>   >       if (size < 0) {
+>>>>            if (errno != EWOULDBLOCK) {
+>>>
+>>> qio_channel_read() docstring:
+>>>
+>>>    * Returns: the number of bytes read, or -1 on error,
+>>>    * or QIO_CHANNEL_ERR_BLOCK if no data is available
+>>>    * and the channel is non-blocking
+>>>
+>>> Shouldn't we check the QIOChannel result rather than errno?
+>>>
+>>>           if (size == QIO_CHANNEL_ERR_BLOCK) {
+>>>               return G_SOURCE_CONTINUE;
+>>>           }
+>>>           if (size < 0) {
+>>>               goto eoc;
+>>>           } else if (size == 0) {
+>>>               /* end of connection */
+>>>           eoc:
+>>
+>> Looks like it -- mistake introduced in commit 1f9c890fa3b6a
+>> ("net: stream: move to QIO to enable additional parameters")
+>> which changed a recv() call to a qio_channel_read() call without
+>> updating the error handling path. I think that's a separate bug
+>> to this one, technically.
+> 
+> Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+> 
+> But I rather post a v2 with the separate change.
 
-Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
----
- hw/arm/mpam.c | 155 +++++++++++++++++++++++++++++++++++++++++++++++++-
- hw/arm/virt.c |  15 +++++
- 2 files changed, 167 insertions(+), 3 deletions(-)
+Checking only errno != EWOULDBLOCK is also problematic on Windows.
 
-diff --git a/hw/arm/mpam.c b/hw/arm/mpam.c
-index 15475bea7b..22733fe22d 100644
---- a/hw/arm/mpam.c
-+++ b/hw/arm/mpam.c
-@@ -11,6 +11,7 @@
- #include "qemu/timer.h"
- #include "qemu/host-utils.h"
- #include "qemu/bitops.h"
-+#include "qemu/units.h"
- #include "hw/core/irq.h"
- #include "hw/core/qdev-properties.h"
- #include "hw/core/registerfields.h"
-@@ -167,7 +168,34 @@ REG32(MSMON_OFLOW_SR, 0x08f0)
-     FIELD(MSMON_OFLOW_SR, CSU_OFLOW_PND, 31, 1)
- 
- REG32(MSMON_CFG_CSU_FLT, 0x0810)
-+    FIELD(MSMON_CFG_CSU_FLT, PARTID, 0, 16)
-+    FIELD(MSMON_CFG_CSU_FLT, PMG, 16, 8)
-+    FIELD(MSMON_CFG_CSU_FLT, XCL, 31, 1)
-+
- REG32(MSMON_CFG_CSU_CTL, 0x0818)
-+    FIELD(MSMON_CFG_CSU_CTL, TYPE, 0, 8)
-+    FIELD(MSMON_CFG_CSU_CTL, MATCH_PARTID, 16, 1)
-+    FIELD(MSMON_CFG_CSU_CTL, MATCH_PMG, 17, 1)
-+    FIELD(MSMON_CFG_CSU_CTL, EN, 31, 1)
-+
-+/* MSMON_CFG_CSU_CTL.TYPE: read-only monitor type code. */
-+#define MSMON_CSU_TYPE 0x43
-+
-+/*
-+ * MSMON_CFG_CSU_FLT.XCL (bit[31]) is RES0 because HAS_XCL is not
-+ * advertised (IHI 0099 9.7.3); only PARTID and PMG are writable.
-+ */
-+#define MSMON_CFG_CSU_FLT_WRITE_MASK ( \
-+    R_MSMON_CFG_CSU_FLT_PARTID_MASK | \
-+    R_MSMON_CFG_CSU_FLT_PMG_MASK)
-+
-+#define MSMON_CFG_CSU_CTL_WRITE_MASK ( \
-+    R_MSMON_CFG_CSU_CTL_MATCH_PARTID_MASK | \
-+    R_MSMON_CFG_CSU_CTL_MATCH_PMG_MASK | \
-+    R_MSMON_CFG_CSU_CTL_EN_MASK)
-+
-+REG32(MSMON_CSU, 0x0840)             /* 31-bit value, bit31 NRDY */
-+REG32(MSMON_CSU_CAPTURE, 0x0848)
- 
- REG32(MPAMF_ERR_MSI_MPAM, 0x00dc)
- REG32(MPAMF_ERR_MSI_ADDR_L, 0x00e0)
-@@ -310,6 +338,16 @@ typedef struct MpamMbwuMon {
-     bool frozen;
- } MpamMbwuMon;
- 
-+/*
-+ * One CSU monitor instance.  Occupancy is modelled as a snapshot of
-+ * the cache capacity scaled by the CPBM fraction of the filtered
-+ * PARTID, so readings track the configured CBM.
-+ */
-+typedef struct MpamCsuMon {
-+    uint32_t flt;
-+    uint32_t ctl;
-+} MpamCsuMon;
-+
- typedef struct Mpamf {
-     uint64_t idr;
-     uint32_t iidr;
-@@ -333,6 +371,7 @@ typedef struct Mpamf {
-     MpamfPerNrwId *per_nrw_id;
- 
-     MpamMbwuMon *mbwu_mons;
-+    MpamCsuMon *csu_mons;
- } Mpamf;
- 
- typedef struct MPAMMSCState {
-@@ -350,6 +389,8 @@ typedef struct MPAMMSCState {
-     uint8_t num_ris;
-     uint32_t num_mbwu_mon;
-     uint64_t bw_nominal_bps;
-+    uint32_t num_csu_mon;
-+    uint64_t csu_capacity;
- 
-     /*
-      * Wired-interrupt GSIVs the board assigned (INTID = SPI + 32).  Zero
-@@ -552,6 +593,36 @@ static uint64_t mpam_mbwu_value(MPAMMSCState *s, Mpamf *mf, MpamMbwuMon *m)
-     return v;
- }
- 
-+static MpamCsuMon *mpam_csu_mon(MPAMMSCState *s, Mpamf *mf)
-+{
-+    unsigned mon = FIELD_EX32(s->mon_sel, MSMON_CFG_MON_SEL, MON_SEL);
-+
-+    if (mon >= s->num_csu_mon) {
-+        qemu_log_mask(LOG_GUEST_ERROR,
-+                      "MPAM: MON_SEL %d out of range (num-csu-mon %d)\n",
-+                      mon, s->num_csu_mon);
-+        mon = 0;
-+    }
-+    return &mf->csu_mons[mon];
-+}
-+
-+/*
-+ * Snapshot occupancy: the cache capacity scaled by the fraction of CPBM
-+ * portions the filtered PARTID is allowed to occupy.
-+ */
-+static uint32_t mpam_csu_value(MPAMMSCState *s, Mpamf *mf, MpamCsuMon *m)
-+{
-+    if (FIELD_EX32(m->ctl, MSMON_CFG_CSU_CTL, EN) &&
-+        FIELD_EX32(m->ctl, MSMON_CFG_CSU_CTL, MATCH_PARTID)) {
-+        uint32_t partid = FIELD_EX32(m->flt, MSMON_CFG_CSU_FLT, PARTID);
-+        uint32_t nrw = mpam_partid_to_intpartid(s, mf, partid);
-+        uint32_t cpbm = mf->per_nrw_id[nrw].cfg_cpbm[0];
-+
-+        return muldiv64(s->csu_capacity, ctpop32(cpbm), MPAM_CACHE_PART);
-+    }
-+    return 0;
-+}
-+
- typedef struct MPAMMSCMemState {
-     MPAMMSCState parent;
- } MPAMMSCMemState;
-@@ -677,6 +748,32 @@ static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset,
-             return 0;
-         }
-         return s->mon_sel;
-+    case A_MSMON_CFG_CSU_FLT:
-+        if (!mpam_has_csu_mon(mpamf)) {
-+            qemu_log_mask(LOG_UNIMP,
-+                "MPAM: Unexpected read of CSU_FLT with no CSU monitor\n");
-+            return 0;
-+        }
-+        return mpam_csu_mon(s, mpam_mon_ris(s))->flt;
-+    case A_MSMON_CFG_CSU_CTL:
-+        if (!mpam_has_csu_mon(mpamf)) {
-+            qemu_log_mask(LOG_UNIMP,
-+                "MPAM: Unexpected read of CSU_CTL with no CSU monitor\n");
-+            return 0;
-+        }
-+        return mpam_csu_mon(s, mpam_mon_ris(s))->ctl;
-+    case A_MSMON_CSU ... (A_MSMON_CSU + 3):
-+    {
-+        if (!mpam_has_csu_mon(mpamf)) {
-+            return 0;
-+        }
-+        uint32_t v = mpam_csu_value(s, mpam_mon_ris(s),
-+                                    mpam_csu_mon(s, mpam_mon_ris(s)));
-+
-+        /* VALUE is bits [30:0]; NRDY (bit 31) is never set. */
-+        return extract32(v, (offset - A_MSMON_CSU) * 8,
-+                         31 - (offset - A_MSMON_CSU) * 8);
-+    }
-     case A_MSMON_CFG_MBWU_FLT:
-         if (!mpam_has_mbwu_mon(mpamf)) {
-             qemu_log_mask(LOG_UNIMP,
-@@ -1234,12 +1331,35 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
-         return;
-     }
-     case A_MSMON_CAPT_EVNT:
--    case A_MSMON_CFG_CSU_FLT:
--    case A_MSMON_CFG_CSU_CTL:
-         qemu_log_mask(LOG_UNIMP,
--                      "MPAM: cache-usage monitoring not implemented (write %lx)\n",
-+                      "MPAM: Capture events not implemented (write %lx)\n",
-                       offset);
-         return;
-+    case A_MSMON_CFG_CSU_FLT:
-+    {
-+        /*
-+         * Only PARTID and a PMG up to PMG_MAX are writable;
-+         * HAS_XCL is not advertised.
-+         */
-+        mpam_csu_mon(s, mpam_mon_ris(s))->flt = value & MSMON_CFG_CSU_FLT_WRITE_MASK;
-+        return;
-+    }
-+    case A_MSMON_CFG_CSU_CTL:
-+        if (!mpam_has_csu_mon(mpamf)) {
-+            qemu_log_mask(LOG_UNIMP,
-+                          "MPAM: Unexpected write to CSU_CTL with no CSU monitor\n");
-+            return;
-+        }
-+        mpam_csu_mon(s, mpam_mon_ris(s))->ctl =
-+            FIELD_DP32(value & MSMON_CFG_CSU_CTL_WRITE_MASK,
-+                       MSMON_CFG_CSU_CTL, TYPE, MSMON_CSU_TYPE);
-+        return;
-+    case A_MSMON_CSU:
-+        /*
-+         * MSMON_CSU is read-only (MPAMF_CSUMON_IDR.CSU_RO): writes are
-+         * ignored and the snapshot stays permanently ready (NRDY == 0).
-+         */
-+        return;
-     default:
-         qemu_log_mask(LOG_UNIMP,
-                       "MPAM: Write to unexpected register Addr %lx Value=%lx\n",
-@@ -1284,6 +1404,12 @@ static void mpam_msc_state_init(MPAMMSCState *s)
-         memset(mpamf->per_nrw_id, 0, sizeof(MpamfPerNrwId) * s->num_int_partid);
-         memset(mpamf->cfg_intpartid, 0, sizeof(uint32_t) * s->num_partid);
-         memset(mpamf->mbwu_mons, 0, sizeof(MpamMbwuMon) * s->num_mbwu_mon);
-+        memset(mpamf->csu_mons, 0, sizeof(MpamCsuMon) * s->num_csu_mon);
-+        for (int m = 0; m < s->num_csu_mon; m++) {
-+            /* TYPE is read-only and reports 0x43 for CSU monitors. */
-+            mpamf->csu_mons[m].ctl =
-+                FIELD_DP32(0, MSMON_CFG_CSU_CTL, TYPE, MSMON_CSU_TYPE);
-+        }
-         /*
-          * t0 is a virtual-clock timestamp; zero is a valid value (the
-          * clock starts at zero), so initialise it explicitly rather than
-@@ -1379,11 +1505,20 @@ static void mpam_msc_realize(DeviceState *dev, Error **errp)
-                    UINT16_MAX);
-         return;
-     }
-+    /*
-+     * NUM_MON (MPAMF_CSUMON_IDR) is a 16-bit count of monitor
-+     * instances, so UINT16_MAX is the largest value it can encode.
-+     */
-+    if (s->num_csu_mon > UINT16_MAX) {
-+        error_setg(errp, "num-csu-mon must be <= %d", UINT16_MAX);
-+        return;
-+    }
-     s->mpamf = g_new0(Mpamf, s->num_ris);
-     for (int i = 0; i < s->num_ris; i++) {
-         s->mpamf[i].per_nrw_id = g_new0(MpamfPerNrwId, s->num_int_partid);
-         s->mpamf[i].cfg_intpartid = g_new0(uint32_t, s->num_partid);
-         s->mpamf[i].mbwu_mons = g_new0(MpamMbwuMon, s->num_mbwu_mon);
-+        s->mpamf[i].csu_mons = g_new0(MpamCsuMon, s->num_csu_mon);
-     }
- 
-     mpam_msc_state_init(s);
-@@ -1505,6 +1640,17 @@ static void mpam_msc_cache_realize(DeviceState *dev, Error **errp)
-     for (int i = 0; i < s->num_ris; i++) {
-         Mpamf *mpamf = &s->mpamf[i];
- 
-+        if (s->num_csu_mon) {
-+            mpamf->msmon_idr = FIELD_DP32(mpamf->msmon_idr,
-+                                          MPAMF_MSMON_IDR, MSMON_CSU, 1);
-+            mpamf->csumon_idr = FIELD_DP32(mpamf->csumon_idr,
-+                                           MPAMF_CSUMON_IDR, NUM_MON,
-+                                           s->num_csu_mon);
-+            /* The snapshot is never writable: report it read-only. */
-+            mpamf->csumon_idr = FIELD_DP32(mpamf->csumon_idr,
-+                                           MPAMF_CSUMON_IDR, CSU_RO, 1);
-+        }
-+
-         mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_CPOR_PART, 1);
-         mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_CCAP_PART, 1);
-         mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_PRI_PART, 1);
-@@ -1541,6 +1687,9 @@ static const Property mpam_msc_props[] = {
-     DEFINE_PROP_UINT32("num-mbwu-mon", MPAMMSCState, num_mbwu_mon, 8),
-     DEFINE_PROP_UINT64("bw-nominal-bps", MPAMMSCState, bw_nominal_bps,
-                        10000000000ULL),  /* 10 GB/s default bandwidth */
-+    DEFINE_PROP_UINT32("num-csu-mon", MPAMMSCState, num_csu_mon, 4),
-+    DEFINE_PROP_UINT64("csu-capacity-bytes", MPAMMSCState, csu_capacity,
-+                       32 * MiB),
-     DEFINE_PROP_UINT32("err-gsiv", MPAMMSCState, err_gsiv, 0),
-     DEFINE_PROP_UINT32("oflow-gsiv", MPAMMSCState, oflow_gsiv, 0),
-     DEFINE_PROP_UINT16("node", MPAMMSCState, node, UINT16_MAX),
-diff --git a/hw/arm/virt.c b/hw/arm/virt.c
-index b0944612ab..a2d0429b4e 100644
---- a/hw/arm/virt.c
-+++ b/hw/arm/virt.c
-@@ -2231,6 +2231,18 @@ static void create_mpam_msc_cache(VirtMachineState *vms,
-     int err_spi, oflow_spi;
-     DeviceState *dev;
- 
-+    CPUCoreCaches caches[CPU_MAX_CACHES];
-+    unsigned int num_caches;
-+    uint32_t csu_capacity = 0;
-+
-+    num_caches = virt_get_caches(vms, caches);
-+    for (unsigned int c = 0; c < num_caches; c++) {
-+        if (caches[c].level == level && caches[c].type == UNIFIED_CACHE) {
-+            csu_capacity = caches[c].size;
-+            break;
-+        }
-+    }
-+
-     /*
-      * One MSC per level, one RIS instance per cache: a single MSC
-      * covering several instances of a resource is the shape of
-@@ -2248,6 +2260,9 @@ static void create_mpam_msc_cache(VirtMachineState *vms,
-                              &error_fatal);
-     object_property_set_uint(OBJECT(dev), "cpu", 0, &error_fatal);
-     mpam_msc_assign_irqs(dev, &err_spi, &oflow_spi, next_spi);
-+    /* Occupancy model: usage = capacity scaled by the CPBM fraction */
-+    object_property_set_uint(OBJECT(dev), "csu-capacity-bytes",
-+                             csu_capacity, &error_fatal);
-     mpam_msc_realize_and_wire(vms, dev, err_spi, oflow_spi, base);
- }
- 
--- 
-2.34.1
+util/oslib-win32.c maps WSAEWOULDBLOCK to EAGAIN with a comment saying 
+"not using EWOULDBLOCK as we don't want code to have to check both 
+EWOULDBLOCK and EAGAIN".
 
+Here and in net_socket_send(), however, we only check EWOULDBLOCK and 
+ignore EAGAIN instead. That's not a regression from this patch either.
+
+Reviewed-by: Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>
+
+Regards,
+Akihiko Odaki
 
