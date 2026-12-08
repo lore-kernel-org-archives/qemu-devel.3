@@ -1,114 +1,121 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1812606A31D
-	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 16:06:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 414B6606A330
+	for <qemu-devel@archiver.kernel.org>; Tue,  8 Dec 2026 16:10:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=I+vM+zgw
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DSGiw7PT;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=dEGp5LNR
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xaxgz-0004Dj-Q4; Tue, 08 Dec 2026 11:05:25 -0500
+	id 1xaxlL-00053Y-9O; Tue, 08 Dec 2026 11:09:55 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <zycai@linux.ibm.com>)
- id 1xaxgy-0004DQ-1U; Tue, 08 Dec 2026 11:05:24 -0500
-Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
+ (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xaxlD-00051g-Bc
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 11:09:48 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <zycai@linux.ibm.com>)
- id 1xaxgw-0005Nt-75; Tue, 08 Dec 2026 11:05:23 -0500
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B8F08SY3700690; Tue, 8 Dec 2026 16:05:20 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
- :content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=pp1; bh=Tuyxib
- uG0c5xp5hm33llExx0jFKr+4PCd6x0S1u3CzI=; b=I+vM+zgws6GVENT7rLwv0y
- FVblb0uzK31wzkCLVtqHYdcyN7RPgWtiAWD19quD0R0jM7lx1EzMzYRGoESPDI02
- LUOu2t1ErnWG75G15vDzJ73c+xNlTpP0jQCQtOzNL7jW2EciLAoyMq079//EvWCM
- td4iHpnuUqgPaf9HOW/6vzFPaFvZv7cmwD/S6aWjluZU2oLDuTFW3LVc8v6KbVWY
- +yNd3dm8U4etmPp+3EGSY4tBEKJkACNlkqpKyhUbCHfS5lrD2aXXTS8kTQSfQ3jg
- VEYMVNoW1AdTMYoEEMk4KPz6bbi9Y5oYQUwJkAd1/lzG4MI3jO3eDsxw4OQ3bb1Q
- ==
-Received: from ppma11.dal12v.mail.ibm.com
- (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca9qpwry-1
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Tue, 08 Dec 2026 16:05:19 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
- by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B8EnFTB113276; Tue, 8 Dec 2026 16:05:19 GMT
-Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
- by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jegf6gy3q-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Tue, 08 Dec 2026 16:05:19 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com
- [10.241.53.101])
- by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 6B8G5H7i11273042
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Tue, 8 Dec 2026 16:05:17 GMT
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 38E6B5805A;
- Tue,  8 Dec 2026 16:05:17 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id B755C58051;
- Tue,  8 Dec 2026 16:05:16 +0000 (GMT)
-Received: from [9.61.94.82] (unknown [9.61.94.82])
- by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
- Tue,  8 Dec 2026 16:05:16 +0000 (GMT)
-Message-ID: <a1eeb4b8-300e-439a-8f5d-9c4208b2384c@linux.ibm.com>
-Date: Tue, 8 Dec 2026 11:05:16 -0500
+ (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xaxlA-0008UN-Oh
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 11:09:47 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1796746183;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=Eb4Z3pVPJXmztlPzwrL2Kx7bRA0JwB72oS+KDPTK7L0=;
+ b=DSGiw7PTUmTjINoCf5dh70t7LiKrWcZD6pdDHKbUsB4zYklQU/DlqnMgMjfpZa2B+qfo1o
+ bMy69fmT3Wk/MJ5NGbpsMaecm6KsMA+AAtwjcAcG6AQyRZFbF1D9dO3a5wOiHtv8x/lJ2W
+ gFGScwnQLYScIbpbnW6yL9J502sdn30=
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-683-k5UqhnxuP-G247UelVc4EA-1; Tue, 8 Dec 2026 16:09:40 +0000
+X-MC-Unique: k5UqhnxuP-G247UelVc4EA-1
+X-Mimecast-MFC-AGG-ID: k5UqhnxuP-G247UelVc4EA_1796746179
+Received: by mail-wm1-f72.google.com with SMTP id
+ 5b1f17b1804b1-49953abe51fso36982465e9.1
+ for <qemu-devel@nongnu.org>; Tue, 08 Dec 2026 08:09:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=redhat.com; s=google; t=1796746179; x=1797350979; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=Eb4Z3pVPJXmztlPzwrL2Kx7bRA0JwB72oS+KDPTK7L0=;
+ b=dEGp5LNR2SU73/iLeVHZq/VYqWtq55lnEvi6aS/9jJ70N2SCPD4B10k2a7MQTOrHFB
+ YiaEgRbJhzDc15uxXhdMBvrtCRPxTVkltTW7KIN+Wp6wnbhe2zBsQR/W8YZGZUZbqNab
+ aBiZTkYegtV9G1P1y7YZOuuy5SKmldOomS2a7VfHHsvKEy10KDDjXzxA0IeDPwOApUld
+ SzxrptTSedfidPAYCFxUh+8F1u1mInaTS9M38B/k9TENxz3JqRoYNCySx35fIjMXny12
+ 9Jenb8ylNI44MeUeOOWvlCmUBev6nm2FhuQviHMGuZrPPbbphr8ih0W4UrrlaLCtBLAI
+ AceA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796746179; x=1797350979;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=Eb4Z3pVPJXmztlPzwrL2Kx7bRA0JwB72oS+KDPTK7L0=;
+ b=ebmeoJGkwgt/Ztt2y9ScsBbeXxuURtYA/3cvyo10IrkOPUZHiyzValSZpCchELWoe+
+ 4Mo8/t9086665u3ea1nABSRpTchUXJHdME/JsUcaIriAGy+qINNJdfKRn+mGnaYL1gD8
+ 3RoXLFKJIvS8NOyyzUcbpxiNOw9M9VQr0n8VIDf8CPAV5wzVfbqLt4FJTehJQufV9JNM
+ 5p1rhgtjNwayuLh26k4Vt8sSubg+tHjOwkdAVwse9BaQGcI8EKTKHZ0ff6u1p+wnXwux
+ 4JvZdY/WWQGbxZ0EJF6K/fKLbkmmMVKif8QMBlWPjjto4d1Ec5uHqDIMK91cc1BJFxaa
+ tRgg==
+X-Gm-Message-State: APuU4Z+SPLTjNeCycqI9Qts1Qoim0AXpOMJ7Sr1eti6hkDS5jZQhM1YZ
+ MhRMObmefHDnJIgqvqUfgkJXGit5BGy6ajKY2d8CSLHZoCpVD018qgPZowDLpAZ0f0idwVcOk8O
+ 8Bve6g8nRB3WtCDAgrqED/gbLzUgJEBT15SFZ7AcvXxapfjIDmbAh8UHq
+X-Gm-Gg: AZFdTZfaNkFTw7JmY4PPbBOiQ6RVp1PWygLGY3mBVnjTvnb5VXvxtm+oLBWXaDBgdpZ
+ a07MDTr6zmZlqyc9P64aae0RJYEFdJnl/KeeCS6RHKnjjJuzN6hrpawu9GiwpIYsqwmlqy9QFaO
+ hRLGjc+0Dgq8mkdPIv7SbzVSAraH4dUsFJOhH8a54x2gS8VAIsN4xOL5iqVt1NijNcQxGUXdFtZ
+ y6MMWqbLnTqjiZNUljHWCh7gwDV3EeSiPbux5M7s7CANv66CB6mkqWuUqP8jpAfIbtlmXa4LWRh
+ qGTwB0wFVIprNlaCoQ60k3Cr9lrpLjyLP7ygKgBiE/QPEPDTpo7uM1BPfu0YIUoH7qAN/Kogh/t
+ kv+MtcxNAdwLJg2A5W5PzXZl8AwMgo1zHGx3YTenyIywIoSJ7kCOBLVzaOlNaOEretDrz+boEF+
+ vqtJ0sM38VRh8M5PE=
+X-Received: by 2002:a05:600c:638f:b0:4bb:a5e1:7497 with SMTP id
+ 5b1f17b1804b1-4bbeb9119c0mr297180365e9.32.1796746179358; 
+ Tue, 08 Dec 2026 08:09:39 -0800 (PST)
+X-Received: by 2002:a05:600c:638f:b0:4bb:a5e1:7497 with SMTP id
+ 5b1f17b1804b1-4bbeb9119c0mr297179825e9.32.1796746178940; 
+ Tue, 08 Dec 2026 08:09:38 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9?
+ ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bc06c5ba8bsm104575705e9.14.2026.12.08.08.09.37
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Tue, 08 Dec 2026 08:09:38 -0800 (PST)
+Message-ID: <d0d8b342-4cd2-4dec-8f59-6a4decb6e93c@redhat.com>
+Date: Tue, 8 Dec 2026 17:09:37 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] pc-bios/s390-ccw: Print message if maximum boot
- attempts reached but devices remain
-To: jrossi@linux.ibm.com, qemu-devel@nongnu.org, qemu-s390x@nongnu.org,
- cohuck@redhat.com, mjrosato@linux.ibm.com
-Cc: farman@linux.ibm.com, jdaley@linux.ibm.com
-References: <20261208010915.3406940-1-jrossi@linux.ibm.com>
+Subject: Re: [PATCH v6 18/35] hw/arm/smmuv3: Fix VMID tagging for Secure stage
+ 1
+To: Tao Tang <tangtao1634@phytium.com.cn>,
+ Peter Maydell <peter.maydell@linaro.org>, Eric Auger
+ <eric.auger@redhat.com>, =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?=
+ <philmd@oss.qualcomm.com>
+Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ Mostafa Saleh <smostafa@google.com>, Chao Liu <chao.liu@processmission.com>,
+ Chen Baozi <chenbaozi@phytium.com.cn>,
+ Jim MacArthur <jim.macarthur@linaro.org>
+References: <20261114154623.3599750-1-tangtao1634@phytium.com.cn>
+ <20261114161753.3645568-9-tangtao1634@phytium.com.cn>
 Content-Language: en-US
-From: Zhuoying Cai <zycai@linux.ibm.com>
-In-Reply-To: <20261208010915.3406940-1-jrossi@linux.ibm.com>
+From: Eric Auger <eauger@redhat.com>
+In-Reply-To: <20261114161753.3645568-9-tangtao1634@phytium.com.cn>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: vZ7Un5REaM-GbR4Nuw1OCWERq9bWJNOx
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA1NiBTYWx0ZWRfXwj0XN85V6Nuy
- GOd7RqvYB+S1A4L43HYAYVwJP3uKoD+g2SNq5BIWrhDhTrhQQJjvZ+Kke5RQXp8EafX2zorSsez
- U+Y+Rg0i1revJocHWAfh/fjddbS1hJg3UVYLN8d+ajq3BCvihJE2VLi/LJqXB+lNRUYElIK7tJ8
- 4Kq7fw2TvV3XrR1gmOwTOa68qXxqFt0YmokibE7rxkV4oa3mzGdqRFbiiDCnkjZG/M9hzavDn7x
- YR6mhNivsNqfAq+ThbB/B4Kv/KtFlE2BoUzZuLUXvswvfaSE1wi8fQ2/5QFCY+GegG9IdCUc1QO
- T9Duujp29zax4n5FHqLxA2tQQr9bTxg0aPibz4OULCrEHBeEwC0W7Fu60hsD7ejCT1NrLmSTXIc
- 6TpV9JVidOtJRPjZaS570OHKD46LUNbuzH+702CWOb6h0gKi/+gJZMqOqFYKugZItihyrIUpC7X
- r9at2hSYz2letRpTDzQ==
-X-Proofpoint-ORIG-GUID: vZ7Un5REaM-GbR4Nuw1OCWERq9bWJNOx
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA1NiBTYWx0ZWRfX5eqtwpI1vZgd
- YGpI+y3kjWI3No6QhH72+/xBHGQIgX/8Ibt0Cp8CAM3LWHlIwb00pv+AS8tb1rt/KiL7GDzB9au
- TFtG9XwTiqSau3vEaDRuFaGtHMzC+PQ=
-X-Authority-Analysis: v=2.4 cv=a5elZkSF c=1 sm=1 tr=0 ts=6b182abf cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8
- a=fw7wRsoIf99GxEsksA4A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_01,2026-12-08_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
- clxscore=1015 impostorscore=0 priorityscore=1501 adultscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080056
-Received-SPF: pass client-ip=148.163.156.1; envelope-from=zycai@linux.ibm.com;
- helo=mx0a-001b2d01.pphosted.com
-X-Spam_score_int: -26
-X-Spam_score: -2.7
-X-Spam_bar: --
-X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
- RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=eauger@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -35
+X-Spam_score: -3.6
+X-Spam_bar: ---
+X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.838,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -120,103 +127,50 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/7/26 8:09 PM, jrossi@linux.ibm.com wrote:
-> From: Jared Rossi <jrossi@linux.ibm.com>
+
+
+On 11/14/26 5:17 PM, Tao Tang wrote:
+> With Non-secure S2P set and Secure SEL2 clear, decode_ste() tags Secure
+> stage-1 entries with STE.S2VMID, while CMD_TLBI_NH_ASID matches -1.
+You never test SEL2 in that patch so this is based on the fact that with secure ssid for now SEL2 is unset. The commit descr is somehow misleading. > The mismatch can leave stale translations cached in the IOTLB.
 > 
-> On s390x, a maximum of 8 boot devices are tried before unconditionally
-> aborting the IPL, but there is no indication that this is the expected
-> behavior at error time.
-> 
-> Add a message clarifying that any device with boot order greater than 8 is
-> ignored if all previous devices failed to IPL.
-> 
-> Signed-off-by: Jared Rossi <jrossi@linux.ibm.com>
+> Use the internal no-VMID value -1 for Secure stage-1 entries, keeping
+> Non-secure VMID handling unchanged.
+If you update the STAGE2_SUPPORTED macro as I suggested previously, I think you do not need that patch anymore.
+
+
+Eric> 
+> Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
 > ---
-> v1 -> v2
->     Do not print "no device" error if boot target list was truncated
+>  hw/arm/smmuv3.c | 6 +++---
+>  1 file changed, 3 insertions(+), 3 deletions(-)
 > 
->  hw/s390x/ipl.c              | 2 ++
->  include/hw/s390x/ipl/qipl.h | 3 +++
->  pc-bios/s390-ccw/main.c     | 5 +++++
->  3 files changed, 10 insertions(+)
-> 
-> diff --git a/hw/s390x/ipl.c b/hw/s390x/ipl.c
-> index fe107af84d..33f4be1b7b 100644
-> --- a/hw/s390x/ipl.c
-> +++ b/hw/s390x/ipl.c
-> @@ -709,6 +709,7 @@ static bool s390_init_all_iplbs(S390IPLState *ipl)
+> diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
+> index fc5cd46d1a8..93d5b900806 100644
+> --- a/hw/arm/smmuv3.c
+> +++ b/hw/arm/smmuv3.c
+> @@ -643,11 +643,11 @@ static int decode_ste(SMMUv3State *s, SMMUTransCfg *cfg,
+>          goto bad_ste;
 >      }
 >  
->      if (iplb_num > MAX_BOOT_DEVS) {
-> +        ipl->qipl.qipl_flags |= QIPL_FLAG_WARN_TRUNC;
->          warn_report("Excess boot devices defined! %d boot devices found, "
->                      "but only the first %d will be considered.",
->                      iplb_num, MAX_BOOT_DEVS);
-> @@ -932,6 +933,7 @@ void s390_ipl_prepare_cpu(S390CPU *cpu)
->              }
->          } else {
->              ipl->qipl.chain_len = 0;
-> +            ipl->qipl.qipl_flags &= ~QIPL_FLAG_WARN_TRUNC;
->          }
->      }
->      s390_ipl_set_boot_menu(ipl);
-> diff --git a/include/hw/s390x/ipl/qipl.h b/include/hw/s390x/ipl/qipl.h
-> index e733c6ce31..c77609f69b 100644
-> --- a/include/hw/s390x/ipl/qipl.h
-> +++ b/include/hw/s390x/ipl/qipl.h
-> @@ -18,6 +18,9 @@
->  #define QIPL_FLAG_BM_OPTS_CMD   0x80
->  #define QIPL_FLAG_BM_OPTS_ZIPL  0x40
->  
-> +/* Info flags */
-> +#define QIPL_FLAG_WARN_TRUNC    0x20 /* set if boot target list truncated */
-> +
->  #define QIPL_ADDRESS  0xcc
->  #define LOADPARM_LEN    8
->  #define NO_LOADPARM "\0\0\0\0\0\0\0\0"
-> diff --git a/pc-bios/s390-ccw/main.c b/pc-bios/s390-ccw/main.c
-> index b06d67c563..8207f17501 100644
-> --- a/pc-bios/s390-ccw/main.c
-> +++ b/pc-bios/s390-ccw/main.c
-> @@ -439,6 +439,11 @@ void main(void)
->          have_iplb = load_next_iplb();
+> -    if (STAGE2_SUPPORTED(s)) {
+> -        /* VMID is considered even if s2 is disabled. */
+> +    if (STAGE2_SUPPORTED(s) && !smmu_sec_sid_is_secure(sec_sid)) {
+> +        /* VMID is considered even if Non-secure stage 2 is disabled. */
+>          cfg->s2cfg.vmid = STE_S2VMID(ste);
+>      } else {
+> -        /* Default to -1 */
+> +        /* No VMID tagging without stage 2 in this Security state. */
+>          cfg->s2cfg.vmid = -1;
 >      }
 >  
-> +    if (qipl.qipl_flags & QIPL_FLAG_WARN_TRUNC) {
-> +        printf("\nMaximum %d boot attempts failed\n", MAX_BOOT_DEVS);
-> +        panic("Aborting IPL without trying remaining devices\n");
-
-Small nit: remove the trailing \n from the panic().
-
-> +    }
-> +
-
-This is an edge case and may never happen in practice, but I just wanted
-to mention it.
-
-If 9 boot devices are configured, QIPL_FLAG_WARN_TRUNC is set. If the
-first device fails to jump in jump_to_IPL_code(), it sets qipl.chain_len
-= 0, and the new code prints the above error messages even though only
-one device was actually attempted.
-
-Should we also check that all MAX_BOOT_DEVS devices were tried before
-printing this message? For example:
-
-if ((qipl.qipl_flags & QIPL_FLAG_WARN_TRUNC) &&
-    qipl.index == MAX_BOOT_DEVS - 1) {
-    printf("\nMaximum %d boot attempts failed\n", MAX_BOOT_DEVS);
-    panic("Aborting IPL without trying remaining devices");
-}
-
->      panic("No suitable device for IPL. Halting...");
->  
->  }
 
 
