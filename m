@@ -1,100 +1,101 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60223606A32E
-	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 20:47:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E5A0606A327
+	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 20:47:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D5iFuSjt
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jfviXLQq
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbOYv-0004EU-4m; Wed, 09 Dec 2026 15:46:53 -0500
+	id 1xbOYw-0004FL-UK; Wed, 09 Dec 2026 15:46:54 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mattst88@gmail.com>)
- id 1xbOYk-0004Dc-9W
+ id 1xbOYe-0004DR-Ki
  for qemu-devel@nongnu.org; Wed, 09 Dec 2026 15:46:49 -0500
-Received: from mail-yw1-x1133.google.com ([2607:f8b0:4864:20::1133])
+Received: from mail-yw1-x1132.google.com ([2607:f8b0:4864:20::1132])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <mattst88@gmail.com>)
- id 1xbOYe-0006RG-Av
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 15:46:37 -0500
-Received: by mail-yw1-x1133.google.com with SMTP id
- 00721157ae682-8b4c2da74c0so8763847b3.1
- for <qemu-devel@nongnu.org>; Wed, 09 Dec 2026 12:46:33 -0800 (PST)
+ id 1xbOYZ-0006KP-IN
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 15:46:34 -0500
+Received: by mail-yw1-x1132.google.com with SMTP id
+ 00721157ae682-8b5981c4834so12223927b3.2
+ for <qemu-devel@nongnu.org>; Wed, 09 Dec 2026 12:46:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796849192; x=1797453992; darn=nongnu.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=cs3tXkEMKhVLInarcYYPb5Lhg+Y17Fb/nx4cQZzpIdc=;
- b=D5iFuSjtZYCdxakYzDcV3U4/r4A+5GIIApaG/97c/7HOAaGOUXpw4attYS/jB/Z+md
- rhZDng0gSPd6bavXxsM+6BaaVgSLeUmfDL5T8rZJw6YXqzISvEVdMk6pgxaB88ozxSiJ
- 8q49agcOsLBfuZnCKsSnT+0LVA8suxCRLPQuFAvfF0g/Wa8YL6urai33CDcbLurB4Pkc
- bVZx426RFvXgW7iGr+7+gRZSYO7Mr7wGvPHbJv6CaA3bppRDuHl8LAQf5GajE9BpQT/R
- VGnem7Ua24Pmg2BZF0DUuiR02HOxGzpfNC5dlleQQihW8jLgJQKM71yd5gvC8ZepP47O
- w4fg==
+ d=gmail.com; s=20260707; t=1796849190; x=1797453990; darn=nongnu.org;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=1LvpRBo+p50ObSDFTCTQ9Hgb2aP/6u9zEUeDxVsF+O0=;
+ b=jfviXLQqkR1By8vsmEgBznG7Bwhs7nywouk3W9Iwx0uZI6IZhNM6Wp9frKCrR4DnDa
+ pls77zlioERMm/sfYX6K2yO+f1AukdVz7p15D400EzY2JMosw8w7iLeOCgadE8Ly/kX5
+ ozXszYYLV6rtBmNeqHklX3Gs6byh89TYZvUf2gYr7j3MyptL2J66+dzAvwUp/mHUzg0k
+ EqKsCVfTai6fDNiKA/YXC+DFTgWWbyhu7j9BZJcDPul5lGCkhHnzl5Rev+genQguBjvg
+ xU9iXi1oG1LoWfch8/qq/gtF6o/o2yXeA3+ni1+XTNuBjOIMeVJiMb4EBLRAlB0VLyro
+ 8fIQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796849192; x=1797453992;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=cs3tXkEMKhVLInarcYYPb5Lhg+Y17Fb/nx4cQZzpIdc=;
- b=rrW5xBcH8AhecM2ImiGCaQqDsRtb+VmonLWrmM21+4SLhx5+Y9LihSsGsGfHReYkHp
- BUso1uyJZyXPMrjlpd3FWe/ZrWxEPot1xLo8bLvfePbke9bgVUUVupDJNkibXIiyuZCD
- i7CGY0igCjZN0no02lL68GQcbmwhmbyODtw/Z3V8FJsPHHZtJlSL9dRJoyl3SD7bVNh3
- 0KJpgxwi5J2S02UU4PNxsiR/FBc3GY6Zs2GCtQn+Qy34LdWWESVeT1AuP3xsqvToZKFZ
- PALazklCZdHtiWUNpJul3pojVeFMsqduzSMRTE3tWNcqQWfTWk5cBp6vzk4ppKKlg/tP
- q2Sw==
-X-Gm-Message-State: APuU4Z9iSPhZGZkOvjMzSEMw5E2YaLhiU3DF9mOLj6gRMGtg2JRLvkY7
- bpS8lOK6/27g7xDnBbmP5oB4PK5myEVEkGvkgvJ2VFVxWLNPKQmKHFo8
-X-Gm-Gg: AZFdTZeHDhB/AsqVuXFXOMiig27v8vZz5vhQxqC6VWJhHYZ2CpAIVGqUao9GUpjrjSn
- q2DZcQr5oKfK+wpou93NCYmLgP91lzplqH+jGlB+ZTjQtVhExGD1Tg/qVvZtgKUhpmvXHGM8AkX
- SGfSXsXrMp8d/t5kO+JJZO5ebWai3C8Q4e6+SR9PVmOpcZvpOnYIgH6hHWEnUvucjEzXVgok2rx
- wTOYZHQEAzLQlD+UQI+1TAgfeIizdtGsoxr3iMKPZOcqQN4IxozSpNhgxk9SufuJ6XIetbp6tnv
- QqJS7N1ag2xpKNsMi5l21PjKw0/aW7e+iWX8Mlvypq3v44fy02/+cUxrYhrrgQhqHUG2nimLFV1
- RETNG1GqjyhVfTD/LqelM7pTnonqV/RU9ljfY6McR858CxmjIORR7Gbz4Cn0q/Rg/kKAdlWaX/f
- 5W6IgbGkWsaWQQ0V/TSys0Crp9ZaAy1zml1vrPDZNaLFiPnctKIXGWWIjNJSx+k7+nzhTZGOMT6
- 3G8Zt3um3jvAfTud1yn1Q7PzyJzu0GM0paOd6DKI5Fhy7+AvzByjZwz5hFCQzwj0ycou57T4iW0
- yRHvL9meaYxa5+tgFeGtfcmAiHcHKrPw5pfUj1yuBt58LnzzaS0vvTwrAWBI6SqUCJJlDEvVeLG
- qtZjvoCmvzNNXYtYzpr9/+I3ZxUjvbIt2HL40lw8weA==
-X-Received: by 2002:a05:690c:e3ef:b0:8b3:3854:c28b with SMTP id
- 00721157ae682-8b735a48654mr14566607b3.22.1796849192375; 
- Wed, 09 Dec 2026 12:46:32 -0800 (PST)
+ d=1e100.net; s=20260707; t=1796849190; x=1797453990;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=1LvpRBo+p50ObSDFTCTQ9Hgb2aP/6u9zEUeDxVsF+O0=;
+ b=GnnVykeRg8+uYvitdYiVpn4XKLLFqGWYh9710OXd7RhDhrFz0FVKXMYU7XSkJnYfu8
+ u0cHX81qlbOus5mwIMCSiDe0EkKIU482v43bf8xCnKkb12J0SEG88cjwdiPxbmTHT+/p
+ urstrwMndvb6N3Y6MxTRK2vUAu7VWPiXxIqfC1uGE2xEFhvb7yh9yuJSFnFPVg7pzm8L
+ vETEIdYTbD22AWc0vxV2IrBDwtHaGcgJpXNnOPZABADxcKdE+OOR3Yleu/QQ/Tz+ZD9P
+ nM6g9MgqR94R3FymgspWL/QK+vLGDT2Up2Bg6zYMtIXZ+G4i6s89akh2o60t3IXevdwb
+ 2tdw==
+X-Gm-Message-State: APuU4Z/ROneKj/L0n9dvW4sQXocAIW5lwHmHax5PFo2DG4h0S8eWlzLE
+ kP7nq+NPMhSynAo2WF/qelgjvNZEJixdDYQrRNgkrT3mnr/VvdmpRXxjXtkuoakz
+X-Gm-Gg: AZFdTZe67L7S6rZDEognebkg+QxJAn7MU6Sj8jjkn5g6PO48BRGdNtB7n6PEv6M2/W1
+ Zd+cHGHfczIHYc1o/QyXRDCcz6711a+p4Ipb4iN8pZDtBu0YG7MPQ8bNYqMbRnKvdE9zbmkGr43
+ 9r955jTNGlxdKUcC5ZTOcGzuBW5vWHAmKOMxy+KDfYLBFN+me6IzMYeKn/D9sPiMTVE12vFOQBz
+ pbOl6qTjTDnEkx5SJA1erwmxs7wc3Is3ArUEikqRUkEh4gJbrrKfpoy6Px6ydWeDhAkRkQT5Ep9
+ u0ulO8wy0ptVNhmqLDWFUeMwFwq2x0k4Y+b3rxbcnqge/DFHw8FTIZE9IuUkjsnXEyQDmcVxkDU
+ hi148h3gZSLJk1OjkEjSsHqlxh4DwuMXq2t7bp64B8NQhqwucXWCxGlYW1SNIbNN8OE8BP5fYlB
+ jEpd7RpHKhJHPT7koxwSQfGLY2LYG3fIlUqz0vyLyJibQx97uYR5wi0mHcuWfKWXMvSUPl984Wp
+ BkGAsm/KUw5vsxbsClcXvsx7URDGyCEAnfvA+6hawAgfWjDlPcTvCWyfabFMZo02rhvRVtjMjyC
+ CTIZKoNjSakNvJQBPTutE8Kq+D/RaVC21EbyaczaiVOiXZohn789/WcpuWrYgqt6+/7XD+gTpBQ
+ sP4pmFbTn81ksUnGVSlgHpsCR7BB4DRZT2YSsdprOqg==
+X-Received: by 2002:a05:690c:e689:b0:8b4:c191:195 with SMTP id
+ 00721157ae682-8b735b2f0dcmr14055557b3.61.1796849190296; 
+ Wed, 09 Dec 2026 12:46:30 -0800 (PST)
 Received: from localhost ([2600:1702:7a90:6f9f:66f3:d5d6:2d12:d460])
  by smtp.gmail.com with ESMTPSA id
- 00721157ae682-8b736690bdfsm14947507b3.23.2026.12.09.12.46.30
+ 00721157ae682-8b73666793esm15061787b3.14.2026.12.09.12.46.29
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 09 Dec 2026 12:46:31 -0800 (PST)
+ Wed, 09 Dec 2026 12:46:29 -0800 (PST)
 From: Matt Turner <mattst88@gmail.com>
-Date: Wed, 09 Dec 2026 15:46:29 -0500
-Subject: [PATCH 1/2] target/hppa: Fix base modification of PA 2.0
+Subject: [PATCH 0/2] target/hppa: Fix base modification of PA 2.0
  prefetches
+Date: Wed, 09 Dec 2026 15:46:28 -0500
+Message-Id: <20261209-hppa-prefetch-base-v1-0-9e93e3e10926@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-hppa-prefetch-base-v1-1-9e93e3e10926@gmail.com>
-References: <20261209-hppa-prefetch-base-v1-0-9e93e3e10926@gmail.com>
-In-Reply-To: <20261209-hppa-prefetch-base-v1-0-9e93e3e10926@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x2MMQqAMAwAv1IyG2gjOPgVcUg1tVlqaUUE8e9Wx
+ +O4u6FKUakwmhuKnFp1Tw1cZ2CJnDZBXRsDWRqc6y3GnBlzkSDHEtFzFSTxNpAny+yhhZ/V659
+ O8/O8+OiPVmQAAAA=
+X-Change-ID: 20261130-hppa-prefetch-base-2eb0f2b20aab
 To: qemu-devel@nongnu.org
 Cc: Richard Henderson <richard.henderson@linaro.org>, 
  Helge Deller <deller@gmx.de>, Matt Turner <mattst88@gmail.com>, 
  qemu-stable@nongnu.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1630; i=mattst88@gmail.com;
- h=from:subject:message-id; bh=1NTmwMot1QPQjr9H1Z1rSVcyxX+fV9vu3rEiLQmFzMo=;
- b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLIl96nYX+i9b9X1sdYxcgcvlyJH49cXZwRrLWu7dv7j3
- rvxpd2njo8sDGJcDDPFFFni1iuyzGrbsdTntPQvmDmsTCBDpEUaGICAhYEvNzGv1EjHSM9U21DP
- EMjQMYqHyOkxaGQWF5emFummFRQ55OWXJJZk5ucV6+UXpOYVpBfopWWmlWRk5BcVpwKN0MtLLTF
- 1dXQzMjQwsXS0MHOycDQ1cXZ2MnRyc3R0dnUysjQ3MXC2dDRxtTRn4OIUgLlmJhvD/8ytZZN2c+
- xvMD522yafu/jKNovdPn+WWDJePr/1qfqByXsZ/oe93vXD3+mCSt2Ehh1H7ROO/MjS+X7AVW2Tq
- f6RCZNZ5nACAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=737; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=lTPNoUPwZ99BxF3gUxq91hVnCYUgGi2ZQFWkMKjiHII=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLIl96msfMMg/3nNk4oLR6aqZbe+KGguLm3f1nooQU36d
+ vWRg//MOj6yMIhxMcwUU2SJW6/IMqttx1Kf09K/YOawMoEMkRZpYAACFga+3MS8UiMdIz1TbUM9
+ QyBDxygeIqfHoJFZXFyaWqSbVlDkkJdfkliSmZ9XrJdfkJpXkF6gl5aZVpKRkV9UnAo0Qi8vtcT
+ U1dHNyNDAxNLRwszJwtHUxNnZydDJzdHR2dXJyNLcxMDZ0tHE1dKcgYtTAOaabQ4M/0Onrg3ZJn
+ mv4v8fcW6ziKOMTGXe+u/vhRSuurMiNKEnZgXD/+BdCsx9Ds1rozZ6RTxMd9JSS6rR9NcV+CcQF
+ Nuu87CaBQA=
 X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
  fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1133;
- envelope-from=mattst88@gmail.com; helo=mail-yw1-x1133.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1132;
+ envelope-from=mattst88@gmail.com; helo=mail-yw1-x1132.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -102,7 +103,7 @@ X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -122,45 +123,27 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A PA 2.0 load to %r0 is a prefetch, but its base modification still
-occurs.  trans_nop_addrx adds the unscaled index register to the base,
-which is right only for the unscaled indexed form: ldw,mb 8(%r3),%r0
-left %r3 alone, and ldwx,s,m with an index of 3 added 3 rather than 12.
-Form the offset in trans_nop_addrx as a load does.  Its other users,
-fdc, fic and pdc, have neither a displacement nor a scale, so they are
-unchanged.
+I found this while making a cache-model plugin see hppa prefetches.
 
-Fixes: b5caa17cdaf1 ("target/hppa: Implement pa2.0 data prefetch instructions")
-Cc: qemu-stable@nongnu.org
+The new test passes on a C8000 (PA8900) and, with this fix, under
+qemu-hppa -cpu pa-8700.
+
 Signed-off-by: Matt Turner <mattst88@gmail.com>
 ---
- target/hppa/translate.c | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+Matt Turner (2):
+      target/hppa: Fix base modification of PA 2.0 prefetches
+      tests/tcg/hppa: Test base modification of prefetches
 
-diff --git a/target/hppa/translate.c b/target/hppa/translate.c
-index 70bc7deabd..905eda68ea 100644
---- a/target/hppa/translate.c
-+++ b/target/hppa/translate.c
-@@ -2573,13 +2573,12 @@ static bool trans_getshadowregs(DisasContext *ctx, arg_getshadowregs *a)
- static bool trans_nop_addrx(DisasContext *ctx, arg_ldst *a)
- {
-     if (a->m) {
--        TCGv_i64 dest = dest_gpr(ctx, a->b);
--        TCGv_i64 src1 = load_gpr(ctx, a->b);
--        TCGv_i64 src2 = load_gpr(ctx, a->x);
-+        TCGv_i64 addr, ofs;
- 
-         /* The only thing we need to do is the base register modification.  */
--        tcg_gen_add_i64(dest, src1, src2);
--        save_gpr(ctx, a->b, dest);
-+        form_gva(ctx, &addr, &ofs, a->b, a->x, a->scale ? a->size : 0,
-+                 a->disp, a->sp, a->m, MMU_DISABLED(ctx));
-+        save_gpr(ctx, a->b, ofs);
-     }
-     ctx->null_cond = cond_make_f(ctx);
-     return true;
+ target/hppa/translate.c    |  9 ++++-----
+ tests/tcg/hppa/meson.build |  1 +
+ tests/tcg/hppa/prefetch.c  | 38 ++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 43 insertions(+), 5 deletions(-)
+---
+base-commit: 7223ad1c9ba358d5ead37c5b536061dfe2b3257c
+change-id: 20261130-hppa-prefetch-base-2eb0f2b20aab
 
--- 
-2.56.1
+Best regards,
+--  
+Matt Turner <mattst88@gmail.com>
 
 
