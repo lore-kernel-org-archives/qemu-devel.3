@@ -1,30 +1,30 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3201E606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 682DB606A336
 	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 00:59:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=processmission.com header.i=@processmission.com header.a=rsa-sha256 header.s=selector1 header.b=jOXus98x
+	dkim=pass (2048-bit key, unprotected) header.d=processmission.com header.i=@processmission.com header.a=rsa-sha256 header.s=selector1 header.b=jyFUWqv3
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xb614-0001kW-JX; Tue, 08 Dec 2026 19:58:42 -0500
+	id 1xb60Z-0001UL-Vv; Tue, 08 Dec 2026 19:58:12 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <bin.meng@processmission.com>)
- id 1xb5zy-0001MB-I8; Tue, 08 Dec 2026 19:57:34 -0500
+ id 1xb600-0001MZ-T2; Tue, 08 Dec 2026 19:57:38 -0500
 Received: from mail-japanwestazlp170120003.outbound.protection.outlook.com
  ([2a01:111:f403:c406::3] helo=OS8PR02CU002.outbound.protection.outlook.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <bin.meng@processmission.com>)
- id 1xb5zk-0007NI-F8; Tue, 08 Dec 2026 19:57:27 -0500
+ id 1xb5zm-0007Ln-0f; Tue, 08 Dec 2026 19:57:29 -0500
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=IxSXJ9BgzWKW055WkaUR5UnpPNLLfFle6Q9SmTAsc9kH6RcHV3dYILKNQSDid06H3foeSiFoMNFK/WHizbaCLLN8dd77BqH+GmhMM5YDJzAw0w0+zMHVA7eGnCiFFQe1lfjm2zCUIOdBlkni2bCR+0LOFpqBi01KqngYIYxFbiznCQS34nf9GNmMbmdHjWDpeolHdyLtwppxpUJm1QSTi6roJb+sBD30XCo6czVe/ESUVIRHIOXmrN0MCj9mh2o1+4VGSvXF2toH10iwsGMcdpFE9r7te2gJ0umrfx7efXQ+++IBHKtzFf10WEFveuW/OeI2uD/i2cFe3bI4oqaiNg==
+ b=TOnhZa2EX6SJNPu2N3q9B/x4kCFthjyYTDOCqR99SBSO/tthMJcrdfqIvwOE6PddXKyu1hjIICpGYDg0x28Bk50gqn6qFmtEnxHxYpfOv41alLa8CJMn3V6m6MDqWe0p9M9/sv9IaGWzkTY1yALmqvovakADiWjeAJtGIL2M+a1KWZ7uHtd1oJkLOf696NMl+XvOhpm9vLjHiNufdqKSM/XqPjOVTypemP3ISshvMtocmKHCDVEJ+YMgI17ATWUmm4A7AzWGtTRLeY0cL1SbdZDJOUuo+iPb8W0V4vuVS1A4RpFTSeEKIHLV7DwxCNmpBxxkT8qyq1w/SgykadTluQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=pVFukUAupX1xpR7inbseYQdIIHvz7LsHciKii57bLcA=;
- b=MGZP9SLnEZV1kLJIviDR+qlij//sKF1M9vsO+ophX8wS2wT0khzyFvNcYioLgJsiNwWS1G3wltj1kSCp93XGe/2Z1k7K2MogTSHpwdFqxftZZMYJvo3unR+ad+weUPNVej7Yt+dFDl8hAXYzF0EAw1gPe1OaKKqh/hDVOoKUFVO0LBq9Oe+fP1YRMdtrSNQISVi2JhGkh1HEONh2pwb1IrfMUOMGOt4T5yBg8puEa//8S3UW5hhCuIsipCr9IPcsrMahUJi41qz2r/YAQtOfvtjVBFzzmq56N9nOUF8oGI6jcpTAsoEVJ0f6uCJGxHEmrsXiarRPRUyJYSwvTwr2gA==
+ bh=SCyhFFpm0I9jQI3TlU/xXEk4KeaLcSOQx7piVf/RyJY=;
+ b=UqT+o9M0Olmdp5bBB7E0jQROlOTnjohO2lWu+/qyyMt66fZHUoyZhuvbdcUBls99rLjmxjH9RAt9kmVjEicVOm2R+8RLhC8nL5mXfSBfKg+e8GY6AAQRcDp6/jjjPzKynA9iPLb8U9zfKrqHzk5kP8M88qjoUab0KAXF8HlPtujzn3BrtmkIYEn7Logqhh1ywXpCds3MUWaVD4YI50hBBFovVUnYVtpP1TDZXFn+V+aQLGdh/gq29KcQRuJVQKwuJMEsgZu8s4iWqpxaTCr/nSD+/QXLPF77QtXQ/cOInJ75Kq51K0qAKYtW5zifpcyViBUDFz7IIHwIE9btoRHVgw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=processmission.com; dmarc=pass action=none
  header.from=processmission.com; dkim=pass header.d=processmission.com;
@@ -32,92 +32,103 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=processmission.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=pVFukUAupX1xpR7inbseYQdIIHvz7LsHciKii57bLcA=;
- b=jOXus98x4RoyDtfgBsjy7vm7uJRtQQ2bSA/GUQ7RynDmgv8PJ9zXkRvv7kuem38bF014adn50snBtEiLkLG2KHzzz/GMwHaQaruGJV49Anv7pSs4QWF8fk2Qg9D5yZS8/4pSVLnY4tQiNfHPk9dAOQsSDxUUk5HQQWXKiKjvSd5ssR1j5daBf5iPtloxXSaHysy4FhGqgfgJBgAd8MAMTK5bWmfZJXIiheFe4NAHwD+J1pxvxqZtW49dXMZQi/na9VOXMLeTJf8BInjoDyufWLuTDIXSxXlzkB2ImNPoMekE8pliXvm6yN2vyBYfIeU3wsCcZDuZKW+XjeQprLcl8Q==
+ bh=SCyhFFpm0I9jQI3TlU/xXEk4KeaLcSOQx7piVf/RyJY=;
+ b=jyFUWqv3EA4Iamxqmsl2Ko+Q0Yyh/LbwOrsf+RC/tQiEr7Wo7qWicQyccmPV2/A+WfQG/mkvTVbTei9isX4PBGVt+wHxyxhrQ4IdVKObXiG33z8r/u/Y7A+UjqA8hixALkYWc5xsDA/OuXC3hGgDSwzHv4lk28hpyjHe3+bPky9uU/9zGWfyunHWLb4HmWySy9x/UaXt8FL6xUHBFcA6YLZE5hq2CenvcaG52fY0ZAnA5ziQxe6bjc86fdXoA2xIzyyIhzDdcOqvkyOyiiYgTeLhMIzsrg/DVNr0qNjfj2t0xUm2ZDIlEhn7z4CLJdTCPTNEUBU5b+j/9GOZP+2VZg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=processmission.com;
 Received: from TYZPR02MB7121.apcprd02.prod.outlook.com (2603:1096:405:2c::12)
- by TYZPR02MB7505.apcprd02.prod.outlook.com with HTTP via P2P;
- Wed, 9 Dec 2026 00:57:00 +0000
+ by JH0PR02MB6780.apcprd02.prod.outlook.com with HTTP via P2P;
+ Wed, 9 Dec 2026 00:56:57 +0000
 Received: from TYZPR02MB7121.apcprd02.prod.outlook.com
  ([fe80::5d81:393:2e5b:6e10]) by TYZPR02MB7121.apcprd02.prod.outlook.com
  ([fe80::5d81:393:2e5b:6e10%6]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
- 00:57:00 +0000
+ 00:56:56 +0000
 From: Bin Meng <bin.meng@processmission.com>
 To: QEMU <qemu-devel@nongnu.org>
-Cc: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>,
- qemu-stable@nongnu.org, Alistair Francis <alistair.francis@wdc.com>,
- Alistair Francis <alistair@alistair23.me>, Hanna Reitz <hreitz@redhat.com>,
- Kevin Wolf <kwolf@redhat.com>, qemu-block@nongnu.org
-Subject: [PATCH v2 02/12] m25p80: Clear write_enable after page program and
- flash erase operation
-Date: Wed,  9 Dec 2026 08:56:22 +0800
-Message-ID: <20261209005639.2765223-3-bin.meng@processmission.com>
+Cc: Alistair Francis <alistair@alistair23.me>,
+ =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@kaod.org>,
+ Fabiano Rosas <farosas@suse.de>, Hanna Reitz <hreitz@redhat.com>,
+ Jamin Lin <jamin_lin@aspeedtech.com>, Kane Chen <kane_chen@aspeedtech.com>,
+ Kevin Wolf <kwolf@redhat.com>, Laurent Vivier <lvivier@redhat.com>,
+ Paolo Bonzini <pbonzini@redhat.com>,
+ Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org,
+ qemu-block@nongnu.org
+Subject: [PATCH v2 00/12] hw/block: m25p80: Fix program and erase boundaries
+Date: Wed,  9 Dec 2026 08:56:20 +0800
+Message-ID: <20261209005639.2765223-1-bin.meng@processmission.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261209005639.2765223-1-bin.meng@processmission.com>
-References: <20261209005639.2765223-1-bin.meng@processmission.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
 X-ClientProxiedBy: TY6P301CA0023.JPNP301.PROD.OUTLOOK.COM
  (2603:1096:405:3bf::15) To TYZPR02MB7121.apcprd02.prod.outlook.com
  (2603:1096:405:2c::12)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: TYZPR02MB7121:EE_|TYZPR02MB7505:EE_
+X-MS-TrafficTypeDiagnostic: TYZPR02MB7121:EE_|JH0PR02MB6780:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 8f3e4d3d-f4eb-47bc-abe8-70c9bcabd53a
-request-id: a744c577-92c9-45da-c208-08df558f54e9
-X-MS-Office365-Filtering-Correlation-Id: a744c577-92c9-45da-c208-08df558f54e9
+client-request-id: fb7634ec-5de1-4682-a9b8-54ec5433c35c
+request-id: 34a8e2fb-9162-4fa1-ddaf-08df558f5258
+X-MS-Office365-Filtering-Correlation-Id: 34a8e2fb-9162-4fa1-ddaf-08df558f5258
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|376014|56012099006|6133799003|18002099003|22082099003|261022105027099003|10067099003|261021123027099003|261026121527099003|261021121427099003|261026140227099003|261028144727099003|261022075727099003|261102123227099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info: SeZ2C8cDB0ioiXm5nqec0d6I/AH8cEu4mp7ygg//3+O52gSH89uV0pD2DCMl2owhCM5sxWqrRRmWZuQ4PHzQnyjWSUq6T9dIZAPJhyrqcc79xpywQTzFt7fl0xXpeJfWuyCNlJ4pBQdXijCOgSEmQEd9EAZunrJd7nCzsQYaWsNv7zC6IlcjIelThmQ684X6S/tbXRtTM+Co0eF/WWrW4hA5M8Wa1sWI0DeeCRINldKPO3XFFtfPkwPiSuAGJBkRzYynkXjFIakp/rttkDaOIhrf5w+FEaqwUBRs+1GaBaDZ5KJ7xaWnYFfR6idE+GipWo52ApyTszvX/gpgvtUvsqgR+byxw1S2gdmDU5MgEWQW5B+KWjEaINqKHU4OV4YBFJ3uKiU+PL88uCTKvnXSxfrnbFV1S66UQDB2nWbBAhkyFEsu4EsoOWfT6lRAikvrchJj81sleJNnvtFq9dFwZHo60iml7j1nCM3Jdp4hVu6GehXLC8nJ0zlJteyvEGavU+c1ljj+uW37v+qs0XYDxXeoKX16UXcrvXJybfyDxy9X5ssJ+fVyfumbNdX5OEbWejW67aoUYhhk3URTSQefN8OaudY1pTK5S6q/CWo7pUc=
+ ARA:13230040|7416014|376014|1800799024|366016|23010399003|6133799003|18002099003|3023799007|10067099003|56012099006|261022105027099003|261021123027099003|261026121527099003|261026140227099003|261021121427099003|261022075727099003|261009223027099003|261102123227099003|261028144727099003;
+X-Microsoft-Antispam-Message-Info: 1x9iOjmobRzoPxc0BO5hy/rQqWfjp+KJUYchZbRISa+F00x7no7VxWhBXaGI9IWuwMEKn3ZE3s5rO9tXd7RqNRcz1LWtNFn713P1HuPN34Wl7u3tXyXbInNLOy+PAPKxoQSM2inAwo74wVSi2P6HMLM72c9UFSlt+sEZyMYW+HJcHMLRMdJ76CUefBmsY9TU+0KoPQBLDrFmxEHKolfbCdhizbiwlIW99hLINWmmNXosxv3gEXpkf6j8avdNiae9RiwIcNnbdc6Xk94XznLdD8oRsasnN2VI240X0uIwj1DaBCaXyEr2spKKQpSMEK2r0nXRx+r4UNcVgVieatnslb3QAU04+s3E4SeGBt1mRRW/50d7dfzASAO9ZpSbc0Or1x09u1yinLZ7SbcrMJj2iOe8IhQLOIX5X8g+ZPv2xJ4CU+tDgNN80K50/nwlZq3A09Nu3mBZbnXRrdAAMsTtSuWkn0iqm73TJN4qmLZrw1/iv4xzEC4+PAWAXjEZpdXLKzx8T9eQkuycMh0t7lotaUTGHWe9CS6X+DHas5eED3g4gRHyHkFlR3Grs75UlFhO9gw09qanj/708CtJ8WankAd2u2JW2PWKVEcPA4dLygUMBbdetdi8JoQnLMb3Ig68olwnZT3tYiTWXogLYEV/oFVOUSk6y0jSDZJi+w2RvII=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(56012099006)(6133799003)(18002099003)(22082099003)(261022105027099003)(10067099003)(261021123027099003)(261026121527099003)(261021121427099003)(261026140227099003)(261028144727099003)(261022075727099003)(261102123227099003)(261009223027099003);
+ SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(6133799003)(18002099003)(3023799007)(10067099003)(56012099006)(261022105027099003)(261021123027099003)(261026121527099003)(261026140227099003)(261021121427099003)(261022075727099003)(261009223027099003)(261102123227099003)(261028144727099003);
  DIR:OUT; SFP:1102; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?ImxrRQn0gP9fnT9wANPQbdPmvKZRppi49wv8Fr1CoKoIp6f4yTy0sXyRgzAq?=
- =?us-ascii?Q?LT15S+xWfkN84anTmf42rqLf3+qoJvW1xVVikJM5ADChFo8Ngdmyx6r9fOId?=
- =?us-ascii?Q?xMrKfggucuKjCNSRqk+BuYSthgR7MGDrMO1A+DS3glxPlDYjxRe7YJ8S6KOK?=
- =?us-ascii?Q?X0uwZ12V1RHsN2/obsRieugdcwFUQtN5o5w24HOC2RtBMVOEY1lXhiSZCPZj?=
- =?us-ascii?Q?bZflnt7SdbD0Cw0mWobnZgwVnW/Z3gZns5shEX1D42MIytOeP9yrlGGGRpr7?=
- =?us-ascii?Q?5Hh138Ydpj0lqy5Nczoc8I5pXkMoL4Neg7RXryht46MyfCEQyelLEUhfjRB2?=
- =?us-ascii?Q?8caCZ4GfkFAUhGo2s4ghsrigCaUDPJNcQhKf8b/0MdhCbis78/zuwuLF7+lD?=
- =?us-ascii?Q?bzj7tkvQiUmFdSRKXaLzQ/Bqt2+EHJZFsROS1HO6Wrdo+5GurBl6mciq2f+3?=
- =?us-ascii?Q?0IUR9wWcqzWPoDRfB5nWMca04zyIGXPHclXr9oWSsErL6NumyQaNPDBVZ6Jd?=
- =?us-ascii?Q?IOUu1rXnbSmPjAJohZOse3GADVJ2r1TxyzudeYm2rI4eF8JDvuGjOddR2Ogh?=
- =?us-ascii?Q?pXUZnudllNsOznpYI6rlW88FccdOVlG99wtfUMBM2cVAAII3HHxqFq4z1F6P?=
- =?us-ascii?Q?Td0VYnlHh8Qk8k7k9Kf3xlog5yMFAPvIkMCO8f+f6aIliymSung8oWpsquIJ?=
- =?us-ascii?Q?50K4KYdmaj3r6s5FBs+tFO106bFeIAk9HGvOMFR0ekR6N1lw/I2sv7xAo1sG?=
- =?us-ascii?Q?I9SYHGNflcYs2OoLQ7WQm3QmJwRAvewpYhm5O2d5Ym6iPkJgjR472DIa1JoL?=
- =?us-ascii?Q?PJ2ea2Y8PZDZy1RigCa0sP5WqZF2FE4HhtLQqF0fWS5BNHCoFXH129bvI4Fy?=
- =?us-ascii?Q?ZDxjYEEjxMLaUdQKekXulUOhIy8mJSPgfKJoLStPj6nMMdVD8qP6iBWfbPJK?=
- =?us-ascii?Q?rJGQ/SjQVCKSVUwsqkAztX5WfsXZP2AaamaQMCQetEut5uWitGAKOOlrbjKp?=
- =?us-ascii?Q?dTnFegqRdSeC0ScBXtLtvz0mZ3HEy1993M3jZpSAS3HKp5tT5gjq6EOjzRKP?=
- =?us-ascii?Q?+Jqr8zIzjwM6EvkRMMJF0Cu0vQvPx/lV2huQHovwijsMB3WVilxKWoBtgeJr?=
- =?us-ascii?Q?TC8RzFG4YFA0Q4WgcgNnD/IF8l8C2RVQmlXxjkEmrATI0hqjSPUBa2694x2i?=
- =?us-ascii?Q?sgT537ZyTJS25RSZRlNzNaCkidgMsqmgyoPUtoKZHqOeO1MDEEBCV1d8Khl4?=
- =?us-ascii?Q?zfLv7BXNTJV+zoy1QwAQaubV/WKQxry14cC4sTTynjnKAHcTM+tZf/S3j4pm?=
- =?us-ascii?Q?hnFAdJnpkckC+NQ0bp/AHsZAcUgO6GUun1CzkBdKZxWd5vACZdSvH3Jj12R+?=
- =?us-ascii?Q?R9L2wPz9Y4x0VRJ5dldDFNHyMt0qrYzJKivCoWFQoI8tjUm+64k4lbMV/TYm?=
- =?us-ascii?Q?ZhDrtK2Qbdxc0pTC5xRIZspB/V8LRcEwxZRvYoPS+16L2lreyi5htUopCTry?=
- =?us-ascii?Q?ecvjwgEneo2QTUW5ZAlEr3HKjjs52unGDH/40vb7FLT9Wn1qfwlSmIAtANSY?=
- =?us-ascii?Q?qGBVJCaE+m45g7nP3uS1qBmU41c6WEQ7efErLxj/tQqZJOn2IT4fKpCkSvnI?=
- =?us-ascii?Q?FMcNDErdXDjy4j8PUZ5HbC8nsBGR1Jd5KxPibj4BeyZt8F0hq9RUIe5nFVgS?=
- =?us-ascii?Q?v9LRRfmhPiTzQwBITRa9Na4JT1TceQFv2X7QIwQdPq0FXOslN4fID5Mz7ymY?=
- =?us-ascii?Q?0Of7iY7yVuLWKDzaj8AL+u4kKylcUjQ=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?bUVQWVd4Rm82b0NKZXpFc1RFcTZXMUNndFZDNEdzOUd6QmtLRTB4VEU4bEQ2?=
+ =?utf-8?B?MVB3TDRZYnBjOTFhakYrMFpyVlVBQW4xV0xJWjVIMmlQdnFpaFhnQjVNYVdq?=
+ =?utf-8?B?dGM2R00rTlpKVjdnT3FncktPamVNQlVPeFl5N0d2MlRHYjU2aTd5UEFTN2lw?=
+ =?utf-8?B?bVVZbEc3SmRzVzE5bWQweEhQa0lNZGJBZ1BZbmh0K1Nkei9sTkxMcWFGbEgy?=
+ =?utf-8?B?d1UzUXdMTzFEMVRlK3NBemZsZCtJSU1FUnVaaTg3LzNhNG5vckJGUUJFWjhJ?=
+ =?utf-8?B?OE10OWlsSDNJVzhDMGs1VENRelN0RDlpam5UbnprS3hkR3lnYnIwZ3NaeFUx?=
+ =?utf-8?B?Ujg3MkRickxBcFozRHM1TEVKdFA5b0NKVnZqQ3pyQUtqM1MrMmdhbkhVN3Ax?=
+ =?utf-8?B?Mlh1bjZUWWpkbU41WHZvYStjS2tWa0tmL3ZmeGxqeHQ2UkxTczJIelRzaEFw?=
+ =?utf-8?B?blNEandsVXlmNXVma1U0dXZlWUw2dUJRcXNBMzNsV296UldJLzRtcjVUV0JV?=
+ =?utf-8?B?TU9scEpZL1gwWXA5cU5UdzJiZnprb2ozRU5Wc2FJWGxCWHF2N1VkaWR2M2JF?=
+ =?utf-8?B?RjlDcm5SaCt0Z1ZUZTk2N0IyOWpVMUhvUktodVJ4cXpSUlUxMjVBNm9rWDlP?=
+ =?utf-8?B?MUt0L1R2ZFgvbklGQVlYUnJGL2dpekRwUU10eHlaQnhrTVBTdTMyMTA1SnNy?=
+ =?utf-8?B?YnI2MmNyUmxhTmh5WXkrTENvT0NsOTdlWmlZM3hOT1d6ZXZnMXdTTUlac0Rp?=
+ =?utf-8?B?RVFRcjZJOWYrQ3Njc2p6Y0xBUVU5Lys2eHVMZzlkZVpWanp5djZQcmlNeGlm?=
+ =?utf-8?B?SUZabnc2RTZGVDBUMlhBbHYzWWxHeE9uanlrZ2hxaENiQVVLMTRwQWlMUXVI?=
+ =?utf-8?B?bVBVZXA1c0pwV3VWcGRiYXUzNGkrdFphR0hyeFc1WTBQbVFTUnBFTnlCZGpR?=
+ =?utf-8?B?R3JHV1BudTFTTmtIVmFXWkk0NWNLNHZhUU9ZaERVQ3BaNVJvZkpoMzdPRUY0?=
+ =?utf-8?B?V0hDeTJFLzF5L3hwSVA3Nkh5QW40MHZnNFp1YU5iS3pieXJKMHliQ3Rycmhy?=
+ =?utf-8?B?MWVuNHZMcDB3bFA1ZDZ1Mk1qeE5YTzRLUmdDamdEVGhFbklCZXYzaXhRNUxu?=
+ =?utf-8?B?QWFkRFczZE9Xa2o3OFBrWWw5Y205R0R4d2VMS3grcVhqSTZKVTdnckpxVjF4?=
+ =?utf-8?B?Wm9qcG9JKzI4dWRQQkxQeDFtR2pXYkFuNkdNeWJNNDNrU3VvRUlLUFVIMXBz?=
+ =?utf-8?B?LzNoUGY3M1JXSXZ5cnJBUTdZNzBBMENVZ3BoSDJPRk9kZkRuVTk1STRQeU9o?=
+ =?utf-8?B?TmZoRC8xUjEvaHJ1VHlqNzNKVGVvTSswZXkrZXFqMFJ6RCtOcXhPaDQ4RVRI?=
+ =?utf-8?B?eXVXb2Z0eFYvOUt6VHQwUVB1blBUN0NCR25CcDJTcDMzYVJSZU5GNnBvaldt?=
+ =?utf-8?B?dWM0cjVPQ09YcERQZFZoTk5HR29vcXJ3bXpmY1hxcy9lcFI1Y3oxOXdwRFY5?=
+ =?utf-8?B?RHNCSlh3bW9RUzZJSnpBMnVYR1dqaDNUaDJvZGxVOEdKeWp4b3EwWHZyeHdO?=
+ =?utf-8?B?cTRhM280SGxqR2xadllMWmk4bU1rZm80aUhoRS9wMU5hUytZSFgvcDhLMXFn?=
+ =?utf-8?B?YkJzVWY3a2pkOFE3V29qN2RoOVdRRTFwd3VxOWhWeGUwVDRkNnhESTg1QnhB?=
+ =?utf-8?B?aG1sQlVXU0hMNFg5S2RIdjhtMWx6UUlnM0FlZzl5SVNua2trOG9vaVhsTEVB?=
+ =?utf-8?B?WExMZUVVaXdUamtnN1BmOWtOenhlRUpKWWtKUUlQNVVieEM2dGxxU3BhNTdR?=
+ =?utf-8?B?Y1dLZFcrRDR6UmFXQVdtMEhQamFzZU80Z09OcmJWRHMzdVdCamhyWmFubk4y?=
+ =?utf-8?B?UWFPTG4yNE5wVm9jZEdwbUQ0dXV2WHZtYk1meDBxdzQ0eWVzUnNCeDZrRmQ2?=
+ =?utf-8?B?VVZmRllIcGppNUFmVjlrc2NLUy8wbzAvWk5lNmJsSml4M2RmZlZOK2lnUkFP?=
+ =?utf-8?B?ODZqTS95MnpkaEV1YUMzL3M1bGJybTBmZmg0THJqSjFZKzQzdE9MTXhzSEx1?=
+ =?utf-8?B?TFhRa1QrUHExYlNoK0U1T0E4WVJFY1RxbUhrZlQwT0RrM3c2ZEZIWmp6UklH?=
+ =?utf-8?B?Q3hpdXlCM1ZRNVJIQUVGUEFvUUIwUG1KcHgzM283cjl6ODRUL2FkR1JzRnYz?=
+ =?utf-8?B?R2o3VEpzeXlVdmtjRkRFRkVKbHhjUkpmWjJMNm5GcnFnVlMzOG9GeDdSSEpr?=
+ =?utf-8?B?NnlMUDF5MStxbHNRV0tTVkl6a2VQeXhIWXFYYjVOaWxhUnM5cXh0Y0pQYkw1?=
+ =?utf-8?B?UWV5cXJydmpEamtVbHAwSmhKME03ME5zbFh1N00wK0hleXhJekIyeEpaeGR1?=
+ =?utf-8?Q?HAyn9dH413hqg8wk=3D?=
 X-OriginatorOrg: processmission.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a744c577-92c9-45da-c208-08df558f54e9
+X-MS-Exchange-CrossTenant-Network-Message-Id: 34a8e2fb-9162-4fa1-ddaf-08df558f5258
 X-MS-Exchange-CrossTenant-AuthSource: TYZPR02MB7121.apcprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 00:57:00.4309 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 00:56:56.2498 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: e0544bf7-9765-4630-ab69-0b266dc2169c
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: J1WK9FMItaLuoGrggrAEiSPWQxC4aad4x00eReNwpAtux8DCOE808autGeDSJ7TDZB7+VvvrD2Fb/d1dZjzwRm9Hzt3ktilMkM9yfldFNqE=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYZPR02MB7505
+X-MS-Exchange-CrossTenant-UserPrincipalName: Id1Jxmd3D4/jPTuXB6nmMpWVfrUNw4TkKBbD2NMWi20b9auYUWFzrQTGW3B7lx+MsFhDhMTq0/xvqXen/G9nXOvx/5AVMxwmmlSBV9N5FO0=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: JH0PR02MB6780
 Received-SPF: pass client-ip=2a01:111:f403:c406::3;
  envelope-from=bin.meng@processmission.com;
  helo=OS8PR02CU002.outbound.protection.outlook.com
@@ -138,67 +149,58 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
 
-NOR flash drivers in EDK2[1] and its forks[2] poll for write enable
-(WEL) to be deasserted at the end of a SPI operation to indicate that
-the operation has been completed. The m25p80 spec[3] indicates that real
-hardware would desassert WEL at the end of page program and erase
-operations.
+This series clears WEL after programming and erasing, corrects fixed
+and configurable programming sizes, wraps page-program writes within
+the selected page, and aligns erase addresses to the containing unit.
 
-The m25p80 model does not deassert WEL at the end of these operations.
-Update the model to do so to match hardware behaviour.
+The first two patches are Anirudh Srinivasan's WEL fixes. The byte
+programming change also clears WEL after ignoring additional input,
+while preserving sequential SST AAI programming.
 
-[1] https://github.com/tianocore/edk2/tree/3c890c11dfdb
-    MdeModulePkg/Bus/Spi/SpiNorFlashJedecSfdp/SpiNorFlash.c:987
-[2] https://github.com/spacemit-com/edk2-platforms/tree/0b8b7182d8a2
-    Silicon/Spacemit/Drivers/SpiNorFlashDxe/SpiNorFlash.c:532
-[3] https://www.silentsystem.jp/download/M25P80.pdf
+Qtests cover programming geometries, page wrapping, SST AAI,
+four-byte addressing, and unaligned erases.
 
-Fixes: 82a2499011a7 ("m25p80: Initial implementation of SPI flash device")
-Cc: qemu-stable@nongnu.org
-Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
-Acked-by: Alistair Francis <alistair.francis@wdc.com>
-Signed-off-by: Bin Meng <bin.meng@processmission.com>
+Changes in v2:
+- Include Anirudh's two WEL prerequisite patches
+  <20261128-m25p80_write_enable_fix-v3-0-3868feabf9a8@oss.tenstorrent.com>
+- Clear WEL after byte programming
+- Assert the erase size and use QEMU_ALIGN_DOWN()
+
+Anirudh Srinivasan (2):
+  tests/qtest/aspeed_smc: Send WREN before each page program
+  m25p80: Clear write_enable after page program and flash erase
+    operation
+
+Bin Meng (10):
+  hw/block: m25p80: Use 512-byte pages for fixed-page Spansion parts
+  hw/block: m25p80: Correct AT25 EEPROM page sizes
+  hw/block: m25p80: Limit Byte Program commands to one byte
+  hw/block: m25p80: Derive FS-S page sizes from reset configuration
+  tests/qtest: Cover m25p80 programming geometries
+  tests/qtest: Cover SST AAI word programming
+  hw/block: m25p80: Wrap page program writes within the page
+  tests/qtest: Exercise flash page-program wrapping
+  hw/block: m25p80: Align erase addresses to the erase unit
+  tests/qtest: Check unaligned flash sector erases
+
+ tests/qtest/aspeed-smc-utils.h |   4 +
+ hw/block/m25p80.c              |  84 ++++++++++++++-----
+ tests/qtest/aspeed-smc-utils.c | 147 ++++++++++++++++++++++++++++++---
+ tests/qtest/aspeed_smc-test.c  |  59 +++++++++++++
+ 4 files changed, 264 insertions(+), 30 deletions(-)
+
 ---
+base-commit: 1774f2209b91274da1b83294a08ae1ab08995cd6
+branch: m25p80
 
-(no changes since v1)
-
- hw/block/m25p80.c | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/hw/block/m25p80.c b/hw/block/m25p80.c
-index 92e67fdc5e0..962c5b35e7d 100644
---- a/hw/block/m25p80.c
-+++ b/hw/block/m25p80.c
-@@ -652,6 +652,8 @@ static void flash_erase(Flash *s, int offset, FlashCMD cmd)
-     }
-     memset(s->storage + offset, 0xff, len);
-     flash_sync_area(s, offset, len);
-+
-+    s->write_enable = false;
- }
- 
- static inline void flash_sync_dirty(Flash *s, int64_t newpage)
-@@ -1602,6 +1604,10 @@ static int m25p80_cs(SSIPeripheral *ss, bool select)
-         if (s->state == STATE_COLLECTING_VAR_LEN_DATA) {
-             complete_collecting_data(s);
-         }
-+        /* Deassert WEL at the end of a non-AAI page program */
-+        if (s->state == STATE_PAGE_PROGRAM && !s->aai_enable) {
-+            s->write_enable = false;
-+        }
-         s->len = 0;
-         s->pos = 0;
-         s->state = STATE_IDLE;
 -- 
 2.53.0
 
