@@ -1,78 +1,110 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97C0F606A31D
-	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 20:41:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29BC6606A31A
+	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 20:44:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZaK5cspk
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KnVeWLmF
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbOTN-0001yC-Qz; Wed, 09 Dec 2026 15:41:09 -0500
+	id 1xbOWi-0002lZ-Lc; Wed, 09 Dec 2026 15:44:36 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xbOTK-0001xf-7V
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 15:41:06 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xbOTG-0002XQ-TF
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 15:41:05 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796848861;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=dF9Qs9tAl6K6EJgMPLEapj17QNgn42HldN9ivBxaaLA=;
- b=ZaK5cspk732LSXzDZeF0CQnYClKFiX/uRMBwjlRjOuhLLLmRoQMpwuZPGyDQgvOVN7g3Vi
- EHDKt5RKWvD3XNhyRE0CN5WhigZsrgarJmka6Y7EJuo3DIwgpxrEln4ovVYRBpLiZjzObu
- eUzIvqZ41UFCvF+/z3VSBj2dc47l0ZM=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-569-o687KiNKPNWAX_Dip9YUzQ-1; Wed,
- 9 Dec 2026 20:40:58 +0000
-X-MC-Unique: o687KiNKPNWAX_Dip9YUzQ-1
-X-Mimecast-MFC-AGG-ID: o687KiNKPNWAX_Dip9YUzQ_1796848857
-Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 88C0518FFAFD; Wed,  9 Dec 2026 20:40:56 +0000 (UTC)
-Received: from redhat.com (headnet03.pony-001.prod.rdu2.dc.redhat.com
- [10.4.224.30])
- by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id D09863000DA1; Wed,  9 Dec 2026 20:40:53 +0000 (UTC)
-Date: Wed, 9 Dec 2026 14:40:51 -0600
-From: Eric Blake <eblake@redhat.com>
-To: Guillaume Vincke <guillaume.vincke@ovhcloud.com>
-Cc: qemu-devel@nongnu.org, qemu-block@nongnu.org, 
- Vladimir Sementsov-Ogievskiy <vsementsov@yandex-team.ru>,
- Kevin Wolf <kwolf@redhat.com>, Hanna Reitz <hreitz@redhat.com>, 
- Daniel =?utf-8?B?UC4gQmVycmFuZ8Op?= <berrange@redhat.com>
-Subject: Re: [PATCH v5 2/3] nbd/client-connection: Fix client returning a
- closed channel
-Message-ID: <axmtth2F5aUP3UML@redhat.com>
-References: <20261207154749.2403703-1-guillaume.vincke@ovhcloud.com>
- <20261207154749.2403703-3-guillaume.vincke@ovhcloud.com>
+ (Exim 4.90_1) (envelope-from <mattst88@gmail.com>)
+ id 1xbOWe-0002lC-C1
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 15:44:32 -0500
+Received: from mail-yw1-x112f.google.com ([2607:f8b0:4864:20::112f])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <mattst88@gmail.com>)
+ id 1xbOWc-00088O-PN
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 15:44:32 -0500
+Received: by mail-yw1-x112f.google.com with SMTP id
+ 00721157ae682-8b4fb5d96b3so3890037b3.1
+ for <qemu-devel@nongnu.org>; Wed, 09 Dec 2026 12:44:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796849069; x=1797453869; darn=nongnu.org;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=W0AjlmZlOAvoNwwnFI7sK0aNi4iUzpWSruoVIiNlgJQ=;
+ b=KnVeWLmFQ6Fl9/eXoOsCKMtOQwrEqAjsq8erjWoqDePyiezC9N6FjlfCPszqcZkAGS
+ 5lDinUyA/cOmcbdvuzRTiqUpyonQA1noXcgsLTGyumMR0iBGoiemnC4yHg6R1jOrYCwe
+ MO56KR8AuJ2x7ylfFJBVpKi/NbW+aO4YmULkT9R0FWUsk2tnbZOS6h5cwqtTraoEZNT2
+ ML9NtojyXpjEf6bYeGZhoTcXy1C71fsW3PWZwNc9KesWLK9zz4ln9snJZTCUhB4WHR9B
+ z2CAfa9v4wQ8C8+l1IxU4NslWsk0RWjX0ywbK7nI0YU5ZQNelGKd7LhGaRWcETT4ny0G
+ 5B+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796849069; x=1797453869;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=W0AjlmZlOAvoNwwnFI7sK0aNi4iUzpWSruoVIiNlgJQ=;
+ b=SsvRv2IcW3bf+40oZ1V/ZYUgDj9eMEtTB1rIif4rHJuylZjX5LfUG5ATX88/yWQX22
+ 9CS2MC7FniA25I6XO8Ng5xgoJaT4gKeqltrvmtMBzgfSF6qTmBkrNFk3Cv4IMNcXYpha
+ e/Xm/ggvIhHX/VwUHE+XXhE4BRhvnlg26vwSaVMUaHED0mu7We3B1ca6+wZwrWgku70B
+ i1Yj6H3AVhV2CJKO23bkVfKJ9gLiNCIf+76Rsbk1OE4Z7wDMqrGlFr/XujdN4gJcNsdb
+ AsYycxx+3kOkDPC7Ln/ASn08IEb32Q0lwWCe3v78jQDzin9JbXe0fWQ3kCUrNm5apShT
+ +kyA==
+X-Gm-Message-State: APuU4Z/KG95lfarfoj7iojG3EG+NrbKfYiUwyeb+Q/ay7AVID+tK0i7D
+ aVv9xfhJ5yJe0JzC76Pehsz17Cz4XZfYBfKHLU0k16zqnJS2ySZrSUH4
+X-Gm-Gg: AZFdTZdB4lbVgmQ+tgp6qnHd3WVWc5QNddrrShOojUMv91iO5s47E8DzlhHtjOD5j4W
+ FFT8xDFjzhOyMwIf36sT+SsdQvvXWh26ILeCKYT3tWEuXDcNcDBoqyU1yJd95BosRqLHfKrbxaX
+ NsCnHqVrHsqTPr79Fc1xoE8bH4KORxREDCF3puTQJu2/Gqh5CpiBUpZ93JM4vwP4xQtt9RohyGD
+ 5TdYK5DpACRQ2VF/kq6Au4GSMztWdeFkEj8tWBH1xl/n8hYTU2yQ/3B5CA3g5+PRh7Q5M05loVl
+ rQMXQBSMqslpz2WgfvNipBmXHhzOHvJ4/OPqR2RM2uHIpevCZccAp8cjXfQYaLbnmFWMVewFZoU
+ T3n7lUQwQxKqJJjggRj7JHPIyvOrNQAZhKtTNLWr50cWekImRl8rVeMDLCt9WZQse/jRxJViqOU
+ 0Cy3MdDH1J7SQR/SR/TbM27Vvaz5kVLy60/Sfe7SmeMle5U/+xJbKELK9LvsvW2VY5umLW88vOL
+ FVVAtXHTWNJKD4xdd8VKDiT1K4ZHKPxTMfcpIhpAVKQJaPHf1BYGO1Hy1UxAzOCkUGS7ZaDR4Ov
+ +DT0TKtg62F9QUzvI2T/fkXYojc0IHL6ikG06naimK/p/mFqlTNmxPrsprF6LfSF5GFWDxW7bzM
+ vtgZiklQFre9SVzjg5vLrQm0ggrNi7ddp6K7gGP/fLg==
+X-Received: by 2002:a05:690c:93:b0:8b4:c9f5:523d with SMTP id
+ 00721157ae682-8b7485f2b16mr3909277b3.19.1796849068894; 
+ Wed, 09 Dec 2026 12:44:28 -0800 (PST)
+Received: from localhost ([2600:1702:7a90:6f9f:66f3:d5d6:2d12:d460])
+ by smtp.gmail.com with ESMTPSA id
+ 00721157ae682-8b7366dec83sm14958057b3.36.2026.12.09.12.44.28
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 09 Dec 2026 12:44:28 -0800 (PST)
+From: Matt Turner <mattst88@gmail.com>
+Subject: [PATCH 0/3] linux-user/hppa: lay out the stack and mmaps as the
+ kernel does
+Date: Wed, 09 Dec 2026 15:44:27 -0500
+Message-Id: <20261209-hppa-user-stack-v1-0-63dc65238620@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207154749.2403703-3-guillaume.vincke@ovhcloud.com>
-User-Agent: NeoMutt/20260616
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=eblake@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -2
-X-Spam_score: -0.3
-X-Spam_bar: /
-X-Spam_report: (-0.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.839,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MQQqAIBBA0avIrBtIi6CuEi0mHWsISrQiCO+et
+ PyL919IHIUTDOqFyLckOfYSulJgV9oXRnGlwdSm07qpcQ2B8CoK00l2w16bmbxtrXcMRYXIXp7
+ /OE45f/+KU8BhAAAA
+X-Change-ID: 20261130-hppa-user-stack-912bafc4cfde
+To: qemu-devel@nongnu.org
+Cc: Laurent Vivier <laurent@vivier.eu>, Helge Deller <deller@gmx.de>, 
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, 
+ Richard Henderson <richard.henderson@linaro.org>, 
+ Paolo Bonzini <pbonzini@redhat.com>, Matt Turner <mattst88@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2428; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=pIcs/ontrSsUAHyWuiTv46b/tXUqk1LUqTVqFwU3zsc=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLIl964WKPTYl2O6/9HakEm3RGY6V5asrJK5Uqn18VGw/
+ HZJCz3Hjo8sDGJcDDPFFFni1iuyzGrbsdTntPQvmDmsTCBDpEUaGICAhYEvNzGv1EjHSM9U21DP
+ EMjQMYqHyOkxaGQWF5emFummFRQ55OWXJJZk5ucV6+UXpOYVpBfopWWmlWRk5BcVpwKN0MtLLTF
+ 1dXQzMjQwsXS0MHOycDQ1cXZ2MnRyc3R0dnUysjQ3MXC2dDRxtTRn4OIUgLlmhi3D/7z+6Y7frs
+ /boCPE8y2i+LT17FiJdTH8+/6sDOy9z/jj2h6G/2652fMaY/7YfXj2VfjxLxu/TSyqxx8ZfMw5N
+ vfE+wOvpLkA
+X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
+ fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
+Received-SPF: pass client-ip=2607:f8b0:4864:20::112f;
+ envelope-from=mattst88@gmail.com; helo=mail-yw1-x112f.google.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
+X-Spam_bar: -
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -84,247 +116,65 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 07, 2026 at 04:47:48PM +0100, Guillaume Vincke wrote:
-> When a server closes the connection after a successful handshake but
-> before running any operations, the channel returned by
-> nbd_co_establish_connection() is the closed one and the connect thread
-> is not started.
-> 
-> When configured with reconnect-delay=0 (the default), this situation
-> generates at least two IO errors. The first one happens when trying to
-> issue an operation to the closed socket. The connect thread will be
-> started on the next request, which may happen long after, and will
-> create the second error as nbd_co_establish_connection() returns a NULL
-> channel.
-> 
-> Use qio_channel_add_watch() to watch the parked channel and drop it
-> when its peer closes it.
-> 
-> G_IO_HUP is raised when the server disconnects using UNIX sockets but
-> on TCP it is only raised once both directions are shut down so a peer
-> FIN does not raise it. To cope with that limitation, G_IO_IN is also
-> watched. A parked channel is not expected to receive anything, so any
-> read that does not result in a "would block" means that the channel can
-> be dropped.
-> 
-> With TLS, G_IO_IN also fires for non-data records. Reading through the
-> TLS channel consumes them, and the channel is only kept when the read
-> would block.
-> 
-> Signed-off-by: Guillaume Vincke <guillaume.vincke@ovhcloud.com>
-> ---
->  nbd/client-connection.c | 90 ++++++++++++++++++++++++++++++++++++++++-
->  1 file changed, 88 insertions(+), 2 deletions(-)
+I compare qemu-hppa runs against a c8000 (PA-8900, Linux 7.4-rc4) using
+a plugin that models the machine's caches. The L1 caches are virtually
+indexed, so the model can only match the machine if the guest's virtual
+addresses do. Today they don't.
 
-I'm worried that we have a potential use-after-free scenario in the callback:
+Patch 1 exports __vdso_gettimeofday, __vdso_clock_gettime and
+__vdso_clock_gettime64 from the hppa vdso, as the kernel's has since
+6.11.  glibc maps a page for function descriptors when it finds
+__vdso_clock_gettime64, so with these exports a guest gets the same
+mappings as on the machine.
 
-> 
-> diff --git a/nbd/client-connection.c b/nbd/client-connection.c
-> index af92f607b8..25d89b4659 100644
-> --- a/nbd/client-connection.c
-> +++ b/nbd/client-connection.c
-> @@ -65,6 +65,7 @@ struct NBDClientConnection {
->      /* All further fields are accessed only under mutex */
->      bool running; /* thread is running now */
->      bool detached; /* thread is detached and should cleanup the state */
-> +    guint channel_tag; /* parked channel watched tag, 0 if not watched */
->  
->      /*
->       * wait_co: if non-NULL, which coroutine to wake in
-> @@ -128,11 +129,42 @@ NBDClientConnection *nbd_client_connection_new(const SocketAddress *saddr,
->      return conn;
->  }
->  
-> +/* Called with conn->mutex held. */
-> +static void nbd_client_connection_unwatch_close(NBDClientConnection *conn)
-> +{
-> +    if (conn->channel_tag == 0) {
-> +        return;
-> +    }
-> +
-> +    g_source_remove(conn->channel_tag);
-> +    conn->channel_tag = 0;
-> +}
-> +
-> +/*
-> + * Called with conn->mutex held, or by the connect thread while it owns the
-> + * channels.
-> + */
-> +static void nbd_client_connection_drop_channel(NBDClientConnection *conn)
-> +{
-> +    QIOChannel *ioc;
-> +
-> +    assert(conn->sioc);
-> +    ioc = conn->ioc ?: QIO_CHANNEL(conn->sioc);
-> +
-> +    nbd_client_connection_unwatch_close(conn);
-> +
-> +    qio_channel_close(ioc, NULL);
-> +    object_unref(OBJECT(conn->ioc));
-> +    object_unref(OBJECT(conn->sioc));
+Patch 2 makes the initial stack match the kernel's. QEMU padded the
+strings, the platform string and the AT_RANDOM bytes differently from
+the kernel, and left a 64-byte linkage area above sp that the kernel
+does not.  hppa is the only target whose stack grows up, so no other
+target is affected.
 
-Notice how we are using reference counting on the ioc/sioc objects;
-they are guaranteed to live for as long as glib is preparing to do
-callbacks related to them.
+Patch 3 adds QEMU_MMAP_TOP=address (-mmap-top). An mmap without a hint
+then takes the highest free range below the address, as the kernel
+places them, and an upward-growing stack is mapped at the address.
+With QEMU_MMAP_TOP=0xf9b00000, a static glibc program gets the stack,
+vdso and malloc addresses it gets on the c8000 under setarch -R.
 
-> +
-> +    conn->ioc = NULL;
-> +    conn->sioc = NULL;
-> +}
-> +
->  static void nbd_client_connection_do_free(NBDClientConnection *conn)
->  {
->      if (conn->sioc) {
-> -        qio_channel_close(QIO_CHANNEL(conn->sioc), NULL);
-> -        object_unref(OBJECT(conn->sioc));
-> +        nbd_client_connection_drop_channel(conn);
->      }
->      error_free(conn->err);
->      qapi_free_SocketAddress(conn->saddr);
-> @@ -143,6 +175,50 @@ static void nbd_client_connection_do_free(NBDClientConnection *conn)
->      g_free(conn);
->  }
->  
-> +static gboolean nbd_client_connection_watch_close_cb(QIOChannel *ioc,
-> +                                                     GIOCondition cond,
-> +                                                     gpointer opaque)
-> +{
-> +    NBDClientConnection *conn = opaque;
-> +    char c;
-> +    ssize_t len;
-> +    QIOChannel *conn_ioc;
-> +
-> +    WITH_QEMU_LOCK_GUARD(&conn->mutex) {
-> +        if (g_source_is_destroyed(g_main_current_source())) {
-> +            return G_SOURCE_REMOVE;   /* stale: don't touch conn */
-> +        }
+The option is generic, but only the stack placement is hppa-specific.
+I'm happy to restrict it to hppa if that's preferred.
 
-But here, inside the callback function, you are dependent on
-dereferencing conn->mutex before you can learn whether the GSource has
-been destroyed.  Yet, it appears that the callback can be reached at
-any point after glib finally detects that we are tearing down the
-sockets; I'm not seeing anything that prevents us from having first
-freed conn prior to the point that the callback is finally invoked, at
-which point conn->mutex is a UAF.
+Signed-off-by: Matt Turner <mattst88@gmail.com>
+---
+Matt Turner (3):
+      linux-user/hppa: export the vdso's clock functions
+      linux-user/hppa: lay out the initial stack as the kernel does
+      linux-user: add QEMU_MMAP_TOP for a kernel-like top-down layout
 
-I'm currently playing with an LLM to see if I can provoke a UAF with
-an artificially larger window with a (temporary) well-placed sleep
-when compiled under ASAN; if I can prove a race, I'll follow up with
-the demo patch I used for that purpose.
+ accel/tcg/user-exec.c          |  29 ++++++++++++++++++++++++
+ docs/user/main.rst             |  11 +++++++++
+ include/user/mmap.h            |   6 +++++
+ include/user/page-protection.h |   8 +++++++
+ linux-user/elfload.c           |  49 ++++++++++++++++++++++++++++++++---------
+ linux-user/hppa/cpu_loop.c     |   4 ++--
+ linux-user/hppa/vdso.S         |  20 +++++++++++++++++
+ linux-user/hppa/vdso.ld        |  17 +++++++-------
+ linux-user/hppa/vdso.so        | Bin 2224 -> 2592 bytes
+ linux-user/main.c              |  20 +++++++++++++++++
+ linux-user/mmap.c              |  11 +++++++++
+ 11 files changed, 154 insertions(+), 21 deletions(-)
+---
+base-commit: 7223ad1c9ba358d5ead37c5b536061dfe2b3257c
+change-id: 20261130-hppa-user-stack-912bafc4cfde
 
-> +        assert(!conn->running && conn->sioc);
-
-The rest of your callback was relying on the GSource not yet being
-destroyed as evidence that the conn is still alive; and that makes
-sense for the normal case, but is more evidence for why we need to be
-careful that the conn lifetime is guaranteed even on the early-exit
-case.
-
-> +
-> +        if (cond & G_IO_IN) {
-> +            conn_ioc = conn->ioc ?: QIO_CHANNEL(conn->sioc);
-> +            len = qio_channel_read(conn_ioc, &c, 1, NULL);
-> +            if (len == QIO_CHANNEL_ERR_BLOCK) {
-> +                return G_SOURCE_CONTINUE;
-> +            }
-> +        }
-> +
-> +        nbd_client_connection_drop_channel(conn);
-> +    }
-> +    return G_SOURCE_REMOVE;
-> +}
-> +
-> +/* Called with conn->mutex held. */
-> +static void nbd_client_connection_watch_close(NBDClientConnection *conn)
-> +{
-> +    QIOChannel *ioc;
-> +
-> +    if (!conn->sioc || !conn->do_negotiation) {
-> +        return;
-> +    }
-> +
-> +    ioc = conn->ioc ?: QIO_CHANNEL(conn->sioc);
-> +    assert(!conn->channel_tag);
-> +    conn->channel_tag = qio_channel_add_watch(
-> +        ioc, G_IO_HUP | G_IO_IN,
-> +        nbd_client_connection_watch_close_cb, conn, NULL);
-
-What I'm wondering, then, is whether conn should have its own
-ref-count semantics, where calling qio_channel_add_watch() is only
-done after increasing the refcount on conn, and then where we register
-a cleanup function that glib runs only after the callback is torn down
-that finally drops the refcount. Therefore, no matter whether normal
-shutdown or glib's watch point triggering on a detected client exit
-happens first, the refcount on conn does not drop to zero until
-EVERYTHING using conn is guaranteed to have run to completion.
-
-> +}
-> +
->  /*
->   * Connect to @addr and do NBD negotiation if @info is not null. If @tlscreds
->   * are given @outioc is returned. @outioc is provided only on success.  The call
-> @@ -217,6 +293,13 @@ static void *connect_thread_func(void *opaque)
->                            conn->tlscreds, conn->tlshostname,
->                            &conn->ioc, &local_err);
->  
-> +        if (ret == 0 &&
-> +            !qio_channel_set_blocking(
-> +                conn->ioc ?: QIO_CHANNEL(conn->sioc), false, &local_err)) {
-> +            nbd_client_connection_drop_channel(conn);
-> +            ret = -1;
-
-One other thing to check - are we positive that there are no cases
-where the channel is now left nonblocking where it used to remain
-blocking, and where that could interrupt behavior? I know we want
-non-blocking during transmission phase (when we successfully grab a
-parked connection and start it running); and that during negotation,
-nbd_co_establish_connection() already has a blocking parameter that it
-honors to decide whether to wait for handshake to complete on a given
-connection attempt. And on failure, we don't plan to read the socket
-again, so changing its state doesn't matter.  But if I'm overlooking
-any code that assumes that the socket will be blocking for continued
-negotiation efforts, and now encounters the socket changed to
-nonblocking behind its back, it may break things.  Also, I don't know
-if we need to be careful about the TLS case where conn->ioc has a
-different blocking status than conn->sioc.
-
-> +        }
-> +
->          /*
->           * conn->updated_info will finally be returned to the user. Clear the
->           * pointers to our internally allocated strings, which are IN parameters
-> @@ -248,6 +331,7 @@ static void *connect_thread_func(void *opaque)
->              }
->          }
->  
-> +        nbd_client_connection_watch_close(conn);
->          break;
->      }
->  
-> @@ -301,6 +385,8 @@ static QIOChannel *
->  nbd_client_connection_take_channel(NBDClientConnection *conn,
->                                     NBDExportInfo *info)
->  {
-> +    nbd_client_connection_unwatch_close(conn);
-> +
->      if (conn->do_negotiation) {
->          memcpy(info, &conn->updated_info, sizeof(*info));
->          if (conn->ioc) {
-> -- 
-> 2.43.0
-> 
-
--- 
-Eric Blake, Principal Software Engineer
-Red Hat, Inc.
-Virtualization:  qemu.org | libguestfs.org
+Best regards,
+--  
+Matt Turner <mattst88@gmail.com>
 
 
