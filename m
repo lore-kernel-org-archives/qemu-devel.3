@@ -1,108 +1,186 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD05C606A338
-	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 11:51:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 968D5606A31D
+	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 12:00:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lI0fb0ig
+	dkim=pass (2048-bit key) header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=proofpoint20171006 header.b=Jyz4kuc4;
+	dkim=pass (2048-bit key, unprotected) header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=selector1 header.b=fBvy3xT9
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbGBt-0006Ts-7o; Wed, 09 Dec 2026 06:50:33 -0500
+	id 1xbGL7-0000wj-Vm; Wed, 09 Dec 2026 07:00:07 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <smostafa@google.com>)
- id 1xbGBr-0006TS-E7
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 06:50:31 -0500
-Received: from mail-wm1-x331.google.com ([2a00:1450:4864:20::331])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <smostafa@google.com>)
- id 1xbGBh-0007Jq-A7
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 06:50:22 -0500
-Received: by mail-wm1-x331.google.com with SMTP id
- 5b1f17b1804b1-4bb845433b8so41535e9.0
- for <qemu-devel@nongnu.org>; Wed, 09 Dec 2026 03:50:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796817019; x=1797421819; darn=nongnu.org;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=ArYjN2lKIt5oDBFkFQvJ5zhhIg0Vm6T7aoJCRjp6XI4=;
- b=lI0fb0igcyWOu59Zqlm3N4VqO60JAD1ipP8EXR8cz65ymhvoZh+oyBk5XkcDCGiJXd
- CdLvs5tkIDgIe581EVWfqu8ypLYqDpOkdxIlqNgpC5W7CBUswAUDomfWTkopDYujqjgt
- euRNc40Tc0hcxWh8mKJjM+unXe5asQBAIviwePPjC6uvIID64sFQvfMw+SqIcikMMMTu
- BcvWypTdp+u+ftxWkHHEFZWkBVi6Cyatrs7p34Iz31uRT4jsuJt81tQO5L8rkFvBm6FH
- xK+HEzajyrwUIy9+C1NBHV21EpVLbEyASit0azADdPsegphcPzm7hpivAzZGYbsHSAN0
- FUfw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796817019; x=1797421819;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=ArYjN2lKIt5oDBFkFQvJ5zhhIg0Vm6T7aoJCRjp6XI4=;
- b=2XK+hHNpkzZla4gBOssRVZ9iRL73gR8IEsDFfOfVpPzY/ocP8o+JHPjCdRoC1ramiW
- FJNru4X8dC3ugYJTcZKoM2s90h9NOjKVgb5Jx/aG8AQNMnjqGxpHNXLTxzQEA8wUoLrQ
- QMnzHyYeSRzqR8mhpn0xbevDsP5bPYMlxb1qoZiR7UXInwDTKIdtYN2LSXc91qDCy6uT
- yP42A3GsNDzj9IIa+IY6kSSCiUL2kmOULnJPvPargEma92o5kAMYxKIIyUxGVbyxnyaF
- c92ANUQ87YXyLaY86GD+3ieYjAECWiP5Asg17JylUQNE9wlaqGbTv7yGHVqx3XWMT1t6
- fiCg==
-X-Forwarded-Encrypted: i=1;
- AL+hErG9B7IFPhGOysVhgzy4cOafqc3g6iy6HMfAUDy1Rg9ds3eykNT5TDxk9ec/TFP8/wY4qPzUDQha0mZJ@nongnu.org
-X-Gm-Message-State: APuU4Z9yw9CqWGTBMlwSUAV6lOCQRBsQqSlkshgzuBkVNVXuwcQCthH+
- lrvRuNMvwSxfdikjKurJEwNe0YMl99bH5yZZgCRGmxSSPpzYl+QGfGdpPcpt70F8DA==
-X-Gm-Gg: AZFdTZeJ2q+K/ZQF/e07sPgGAn9nuBeMl59OeSplAVzbinPzihwuEDPQO64NLGZGN1+
- qFRFLDL6qhGgKZl+oEEqc8RUswYymn12QWn2hRx6OwICVFkQE2ZsxBUpBHlzgx0dgLeqa3iTS+Y
- AYwlStSioritJeOzIfFovKMnxv+TeG0NA/40k4eSjbMB5erjSWQfdVElumN28+5/w92Ael4iGGQ
- i75C1drY8iTWeA+GVN6enOr0l4hEjKK9laEK/xEd27bPPQuhPuc3FaD0KeNjiqJrYY2r22mJIUW
- aU+4S3cE/HzQfCGlM68GcibzhO7nmuo9mQOyYP03wJ6cpVYbqLFiEmjV2BHzrltWs7c6mXWHeYM
- lrCh6w7g0E01BOcOXTvwxm9LV2IRIuq9fCoAQUevH406JEwUqdTeI71tm6nuYXmRHxKT8jsx6Cy
- a/ViuMQBWJK3XVAf2uHRpxd6kMRsGxMxGXoMF/I+MH2ksC2yvg2bvbA6zCCi8remFm7P2CI81Ob
- wxcHCYs3oOLYX6d8l/9CydUwkcp1VP7YKtq1wYLRlf6rDT3UjpL5UPJShdg/9vYiBWj3qfjwjj2
- XVoMfSgOS7U7u5b5pFC9M7sS8F1pXfePcvmhGc22QEt7R1vzeaoEcoTC67pi5obFdC99c412il0
- mKD+fEfiI/SgaW+Mr7pDLddsMCyUpSlSbSnRv
-X-Received: by 2002:a05:600c:178a:b0:4b6:c939:3bfe with SMTP id
- 5b1f17b1804b1-4bc0f770e55mr233665e9.8.1796817019024; 
- Wed, 09 Dec 2026 03:50:19 -0800 (PST)
-Received: from google.com (250.192.189.35.bc.googleusercontent.com.
- [35.189.192.250]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc0f47ee30sm20344125e9.4.2026.12.09.03.50.18
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 09 Dec 2026 03:50:18 -0800 (PST)
-Date: Wed, 9 Dec 2026 11:50:11 +0000
-From: Mostafa Saleh <smostafa@google.com>
-To: Eric Auger <eauger@redhat.com>
-Cc: Tao Tang <tangtao1634@phytium.com.cn>,
- Peter Maydell <peter.maydell@linaro.org>,
- Eric Auger <eric.auger@redhat.com>,
- Philippe =?iso-8859-1?Q?Mathieu-Daud=E9?= <philmd@oss.qualcomm.com>,
- qemu-devel@nongnu.org, qemu-arm@nongnu.org,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- Chao Liu <chao.liu@processmission.com>,
- Chen Baozi <chenbaozi@phytium.com.cn>,
- Jim MacArthur <jim.macarthur@linaro.org>
-Subject: Re: [PATCH v6 28/35] hw/arm/smmuv3: Implement SMMU_S_INIT register
-Message-ID: <axlAc3_uMOV4WfSh@google.com>
-References: <20261114154623.3599750-1-tangtao1634@phytium.com.cn>
- <20261114161944.3648321-1-tangtao1634@phytium.com.cn>
- <axHaBrROQp16-43y@google.com>
- <aec48a85-315f-4d61-9993-f8e3af214cb8@redhat.com>
- <aabbacea-80eb-4dd5-a333-2d90445360d9@redhat.com>
+ (Exim 4.90_1) (envelope-from <mark.caveayland@nutanix.com>)
+ id 1xbGKw-0000uX-DQ; Wed, 09 Dec 2026 06:59:54 -0500
+Received: from mx0b-002c1b01.pphosted.com ([148.163.155.12])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <mark.caveayland@nutanix.com>)
+ id 1xbGKt-0005BM-Ht; Wed, 09 Dec 2026 06:59:53 -0500
+Received: from pps.filterd (m0127843.ppops.net [127.0.0.1])
+ by mx0b-002c1b01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6B9ASIOZ284658; Wed, 9 Dec 2026 03:59:29 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nutanix.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=
+ proofpoint20171006; bh=4RutFcOzuCMtBeawUR0uOMUEisE8Jm7+gUZa9m+8h
+ FQ=; b=Jyz4kuc4LJzuv9JXX1jYX6CJqxYQa35owi4QkR3vNGZWsZUBo/AuXa2aF
+ XfSUncEeXrrmliOhkqD2jIlHtkzIIe4yKcxtzUTy91Y77uNOwuT2Socmp7z1GFS3
+ 3MN/qOa2DiWYCyshKoIxkmzMwuyt0iLfw7IZ20HDOMaf22eDirCxAEvUkUSzRW5V
+ KrS2JF6WkyULiQyIM8df7Xjl4PT+4htVKKlMKmPE8nGdY4h6yp0/pr43oDMVylnG
+ z03wRS1mdjlwp090F+Abz+lG8Pg/vOaJfT2LmowK3saB91GibWgwkiWEkbX1Sotj
+ nVMXaZz06Vb3k5Suxy6Ap31Gk6n7w==
+Received: from ch5pr02cu005.outbound.protection.outlook.com
+ (mail-northcentralusazon11022141.outbound.protection.outlook.com
+ [40.107.200.141])
+ by mx0b-002c1b01.pphosted.com (PPS) with ESMTPS id 4je3s3cydj-1
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+ Wed, 09 Dec 2026 03:59:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=aX49IzT4lsL6j3IKoGZdIIRejkR2Ot6k8Z/8QmWEjsqatNUmb3wTxGDjiAkDoNvx3Ogf1jdmsN8wN+9a16Wx4MCal0NzYNr2QRWTHHLSgsgUbkDFWSxRMa39GzXYkUaBYgQxDr1sBNKkDnNdl2CrghcSn5s17/67Fwoi77LG2EFILQfmZ6zQU6G7Zrq3a5KXiFZqq1kPZb01GYb4FDpBYRLLK6dyrrrNrFlFaUmeJbqu1GqamYDRhBnG1QFVBc/9AWDuzmcvtj7jSAY7z71raUWbNqXoEbpjT37RT17zOj5avLn1HeaBnjk78LB4Z9wzwur7wtIg/eDnHjRjQbxP/A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4RutFcOzuCMtBeawUR0uOMUEisE8Jm7+gUZa9m+8hFQ=;
+ b=oUiARtmxUB8RsFeZ9MvUes8YmFr/9YkSHepKt0t9U4Omcj9xDKj0JDzE5GACVPU5h7+Ua7dAWXlpKSKkVgk8lLEXqqcbR16mWtv6C5Spn53lD4SL1InYxAt53lgmWwgqjOc6XuiXS4g1RcpiZllzEhQQ7c1EJqBG//Xgfq0PDRrKdCSPa1yoWZnqCKOceUEH7xGzs2eiI/iN3RUoYWAKcr/+g5yVmBBdLXvkyMxM2FWCyl8a0J4/8syM8hvf+AcDdauqMvoOgk7mCfEosUKTjj74DhOac90BvcXUAic5LZhr/gL6LZolwYuNAAt+ouDB/wLpszcGtcRosSyyBu+DhA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nutanix.com; dmarc=pass action=none header.from=nutanix.com;
+ dkim=pass header.d=nutanix.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nutanix.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=4RutFcOzuCMtBeawUR0uOMUEisE8Jm7+gUZa9m+8hFQ=;
+ b=fBvy3xT9D0gYi1LEGEKT+71DfyXJCJDEVrxhXDzQnJms6hyEXsxYC9lrkOYdfNr+FlHp/tlR6QHA8Qo8DuETBk/J1+SSS3FLk7TaAZMQFyORSm6FglNgNCXHPAVFYXxjQf7dc6PEyb4BK6N5dKKWU9cXGKHrU0SW8YAmrvm0s4nPuACa6rcmvxZ8LLt+JFh7KPlpQrH2MmkOYSWhk4Y6+Rlz/fOjGy2VMVCO53o3sUbx0SftbPsVvDo8U6exw+PRWUU+02vfxlgUHBQviQosJMvg8p1INCLKkDpebuGmxPPQ9coPzHGLmyby5WluBggW8iwXNVyrv0nFmt/Gk2M0SA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nutanix.com;
+Received: from PH0PR02MB7159.namprd02.prod.outlook.com (2603:10b6:510:16::8)
+ by SAEPR02MB434908.namprd02.prod.outlook.com (2603:10b6:802:202::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
+ 2026 11:59:27 +0000
+Received: from PH0PR02MB7159.namprd02.prod.outlook.com
+ ([fe80::8e97:bc32:822c:b250]) by PH0PR02MB7159.namprd02.prod.outlook.com
+ ([fe80::8e97:bc32:822c:b250%5]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
+ 11:59:27 +0000
+Message-ID: <7ae93f1c-3232-4ca3-9cba-637753c09f08@nutanix.com>
+Date: Wed, 9 Dec 2026 11:59:21 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 00/27] pca95xx: merge PCA9554/PCA9536 devices
+To: Emmanuel Blot <emmanuel.blot@free.fr>
+Cc: armbru@redhat.com, clg@kaod.org, jamin_lin@aspeedtech.com,
+ kane_chen@aspeedtech.com, milesg@linux.ibm.com, npiggin@gmail.com,
+ adityag@linux.ibm.com, harshpb@linux.ibm.com, qemu-devel@nongnu.org,
+ qemu-arm@nongnu.org, qemu-ppc@nongnu.org
+References: <20261208170322.2021845-1-mark.caveayland@nutanix.com>
+ <E9EC9F38-3D74-455B-8B1F-91707AB2D2F4@free.fr>
+Content-Language: en-US
+From: Mark Cave-Ayland <mark.caveayland@nutanix.com>
+In-Reply-To: <E9EC9F38-3D74-455B-8B1F-91707AB2D2F4@free.fr>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: PR1P264CA0190.FRAP264.PROD.OUTLOOK.COM
+ (2603:10a6:102:34d::19) To PH0PR02MB7159.namprd02.prod.outlook.com
+ (2603:10b6:510:16::8)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aabbacea-80eb-4dd5-a333-2d90445360d9@redhat.com>
-Received-SPF: pass client-ip=2a00:1450:4864:20::331;
- envelope-from=smostafa@google.com; helo=mail-wm1-x331.google.com
-X-Spam_score_int: -144
-X-Spam_score: -14.5
-X-Spam_bar: --------------
-X-Spam_report: (-14.5 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_MED=-0.178,
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH0PR02MB7159:EE_|SAEPR02MB434908:EE_
+X-MS-Office365-Filtering-Correlation-Id: 20e32e87-4e69-4ff5-425e-08df55ebdfa4
+x-proofpoint-crosstenant: true
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|23010399003|366016|376014|1800799024|7416014|4143699003|22082099003|18002099003|261026140227099003|56012099006|10067099003|261026121527099003|261022105027099003|261028144727099003|41080700001;
+X-Microsoft-Antispam-Message-Info: JWmK/96odanRbmoyfW4L0s+UDQ8zwetvhe0ALjGj3qZbfjWN5CpCOk+fc5OvwIk8ge+7tXGz6rJb8Fm0b+g8bG47XtYATcDGfw1/33PUm+/qo1vWP+mit77NZiOLeRqGjpl7obhIAqu0DraIiAMn4+X/9eYWLfqnMFk/BKzYY0pxKovYTQNuaq2TKFJJ9H1G4Zd4HyBSVaGkMgOo4fy8OoLtuTF/Lb5QW+AJhVEW5yiTOVjPPZla1xvnj6qItlJF813eLa8VUVMHyz9pxNqFXGWI8zN103VG3y/421qu8UwyHy+UM0sk6nRPimcROGVq85Mx8tDKqoD/pqwtJZ1FrADF1LRaHjUf+/vVrQId6l8k1HD+H8ax25ZAT3dNu9f6YlF/e3WHNbasov8ISGTj+dDyjJG58rMuM5rEJAjpGjxvlxqhIVNtWZsbCDSY/Ls+hm2xvHnM+NHpY9nfeHck0o2jQUnopHQ8K6sUmeEMm7iKYzuOXxOLKgEq5vAkfiskcCIPu1WlYImNygom7WyslTRpWqeFF2y08XxKTncE3oHSVh+vjgUG6KB2EmBfudsHTo+Pf19VnPORTNAWlnoRtboUx8vu0pxX479keepK0GEofJOUv8Ir5vtek6QpURXH0P1PmcR/X1maLV2pXEhqNP10/zl4D8wsfY7IHM3UvvvShlgQCtyYKToKZX6OBukut9xjw63F7MImvMXcln5bCPwVRZfU79wiW/OK4St4/m0=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:PH0PR02MB7159.namprd02.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(7416014)(4143699003)(22082099003)(18002099003)(261026140227099003)(56012099006)(10067099003)(261026121527099003)(261022105027099003)(261028144727099003)(41080700001);
+ DIR:OUT; SFP:1102; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?bk9KQnlNUGVxTjhZckVYT3A0cXFiUTRlOXNUanZjbDNQZGh1blNMRENoSUlL?=
+ =?utf-8?B?OVVMaG1XMWNSZTQrZis4RDdnZE5HaHVsWXRkbFVxY09DRnF6Rkh1dzVHYUtQ?=
+ =?utf-8?B?enJzMThrZWhzRlVTRmRiN25SK2lIV21jZWUrSWN3R3dLem5vc3FhL2VySEpC?=
+ =?utf-8?B?b0tWKzRkQTNXaVNHM0YyR0ptVWxxQnh3SzdmbHphZ0k4Yk16UkQweTNqRlY0?=
+ =?utf-8?B?MVZGYUt5MmVtQ1M3Q2wxTHBQbkV4NlhOcmtRRG1zdmgraDNOZWMwYXVPdEdO?=
+ =?utf-8?B?NmhxQ3VJNXN0MHNscDRoVGlHL2JYTmpVUjR2NEhFa3Y0V2hkRklJcjRXaVc2?=
+ =?utf-8?B?cFhnMkhPeWkyejBVYXlWNld0enRISEZSNU90OS81YmFvUVRqRHA4aTZVeUF1?=
+ =?utf-8?B?dFpFMjh1Qjd0bFZsS1dHY2RRZ3JjdWxtS2tHZHZYL2s0b0drQTlVTllaM2Vt?=
+ =?utf-8?B?MnB0NFU5Q0NCYXlHVW5JUjBxbXZVdmxBSm9DcG9UMXpwUlJyQ1JObWVLaWhh?=
+ =?utf-8?B?UHAxejhWakJzbVczaUYwV1RxaWRLQlU1NnNnNlZnc0UwWSt3VE1odGRuMkRI?=
+ =?utf-8?B?Sk90RUx0QjlvZERWcFc2N2YzcDZPTzk2TkZ4YW5QTmpORWhWS0c5TVVnUERk?=
+ =?utf-8?B?aW5aSHBYY2c0aHRXUktQbmQ1VmhPMXZHQ1FzcFRKVU1xM2NJVDlJTTFySHlX?=
+ =?utf-8?B?dThKb29Id00xalNXYW1WT1JUeS9BSnlBL29sTytSZ2pQVU43M0g3M2V6VDVo?=
+ =?utf-8?B?Z0JWY1VOZVMyTFVPSE4xQ2RQMnU0V2hVcjlsdTZHTzNhY3Z5YkVnMFBDTzcw?=
+ =?utf-8?B?d1ZQejlrajVvNTdMaFhoV054QjY3dEQ0YURBclp3NWFRWnlCQ01pdzVnWnpV?=
+ =?utf-8?B?RGtzWW5zKzB6S0JTVHJMNEMrR2Z5TlNCWmZQNXREZjdUOE1UWG10b2dFQTNV?=
+ =?utf-8?B?alBDU2p6a2dzODVqVys4WGZnVFhNdjNHWXdyNEhZZmxoWDFZUERXUlhWbFZO?=
+ =?utf-8?B?UWNhSHpPb0Z3SExpWWVlU0psUGlidkpwOXhTdC9hQzRLODVCYytuakx6SjR1?=
+ =?utf-8?B?dzhXWURjc1VOUEZkZFh3YXdsaXZrLzMvSzUxZW82aS8xbnpmU0dUTnBQQ2JZ?=
+ =?utf-8?B?RVVsMVNDd0FUWUlUcVJ5RHhWdGRrV2kzV2k5WW1ybGxEQVR4Q2pCM1FwWWdS?=
+ =?utf-8?B?MlZPR1FteDk2T2t1Q3ZkMmYvemJIMHl5NCtlck1wMGpVcUhvUGZFR2hmRUtQ?=
+ =?utf-8?B?RWhKbXFQemhmeWdWdDdNaFpvSnhHVEhIK09FUEN2aHlvZExRLzR2UFdCNlM0?=
+ =?utf-8?B?MVhVenJ2ZzJJck5NbzFwMmtkem0xZGR5MExNbzVUdENWU3V1N0pIZllTOG9I?=
+ =?utf-8?B?Q1NnMjF5SlZqRHdXU3Z4R2VXWlJrcm05eWN2VzZOMG42N2dKYWNNY1FTTStq?=
+ =?utf-8?B?end0NXZLZVRPUng2bjNPNmJwc1NoZGsxWk4xdkJtUnRHb2NxSnZvd29hU2J2?=
+ =?utf-8?B?N3R1UVpWcHFnbk1PQk1mWjZHeXgwS0VmR2FVSE1lVHRFZExPSjV2Smx6SHhX?=
+ =?utf-8?B?VDdYT2hYd0gwOG81N3oxUVQzcUlpM0JGUVRyd04yM1UvQytZTTNmWFJMdk5G?=
+ =?utf-8?B?eWpHaWNiNlhYaXRscjdRdFJidnUwSmUzVzl2MzlEU3pIS2VjMFkyZERROTQ3?=
+ =?utf-8?B?YldTV1BCUE95T2d0cXhST3VxTklGNGNlMWZ4RU1MdWd1WU5rd09seVZ5Z2d3?=
+ =?utf-8?B?Um5NSVFVUElkU05LWDJWYjA5VG9EeFFyL2JUREE2R1ovdGgrLzJ3bFZkYTVW?=
+ =?utf-8?B?MjlHVlNrOEkyK0w2bGpBWUprZlVWdXF4S1NoK2V6WE9mWHhTcnp6OElZODE1?=
+ =?utf-8?B?VjRMZURtSTNQei9YKzdmWEk4Y1FRdGx1QzRmRWtYaGhFRmwxTzVnZlJWeU5q?=
+ =?utf-8?B?cndZZVVHQVBVT0FlVVNKN3pBdllsVlozTVlwOXhiWUJtdGU2RHRRSjNqKy8y?=
+ =?utf-8?B?NEdyVXVFQ2MyYnVPRHZlVkptOGQxVkQ0ZXdUL0JnYjNqMDdmZ2Znd1hrdGxE?=
+ =?utf-8?B?YUkzY0hTcmpBL2R2THUwcU9RMzBTMGJJNnBuMzgwY05IUzliNmVOU2RPUVpx?=
+ =?utf-8?B?Y1NqWTIyQ0RYZ25vSWQ2Z0VQN0ViRGNkQ3Nyb2JJNlE4U0hwLzVhWDkrVEtR?=
+ =?utf-8?B?b216ZmFpaUZpZ1M5OHZzU05Kb3lOOWFpb2lvdTR4eGVFSmp6QkpjVSttRFdw?=
+ =?utf-8?B?OGNqYUhZcEpKMTMyTmtVMlBkcWRmY1M4QURqMmJKdHRnanh4aVZSSExZc05M?=
+ =?utf-8?B?ZUV0SFIzYW1CUEtyRmc1VTlzTFduYzBuaEtyQXVpT1NzRXN1dlNhaFRrN2E4?=
+ =?utf-8?Q?bRuHAMVbBnJP1LaE=3D?=
+X-Exchange-RoutingPolicyChecked: iLtpLfIqFNVOZrwec2WR2NcT8RS6LKUm0tb/vRGTZfvtXoJ4GqxI6esrZzV9tJJieIlMlAhpgbt9g/noLf07bAqQJuY6QxvarM2FdED3vTJR8bo9EtDfZJvStJ8UdY4XuxSOOfIM5FrjgBZRzyx/LllYogP3USyDAZ88jcKLi1+FREMZZUt6CguFoBq1XTJn/YWqMf845j23s2VIatfiqhzTHlOlc5UzrmDKjTq+sdNyyF4Do0BsqZeXxQJI6CgQjYcJVkcNXMJ19cMGJjhzoR4+K3T4Py/AIGhr/Vta5jmRI+ePF5rW9bNUTiDsvnP/pr8aCRxzUBPOVUXhYsyjbg==
+X-OriginatorOrg: nutanix.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 20e32e87-4e69-4ff5-425e-08df55ebdfa4
+X-MS-Exchange-CrossTenant-AuthSource: PH0PR02MB7159.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 11:59:26.9141 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: bb047546-786f-4de1-bd75-24e5b6f79043
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: JmLXdZpCN2+f33qlO5Z41pSaej/bWJtH/y/vdnIMMna0H0cSeI+dzwPoSY12V2UDDA8m1pfuhxnO60RDDVXAx0V8N07mV4fPzcgewUeJfE0=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SAEPR02MB434908
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA0NCBTYWx0ZWRfXwrECvRwH3KSj
+ tJiURx/6wxIXiEuaJWXZGtT6KrFAOUJ9IpYAtwaDh0wXnurwiGNuvybjoBQY0gPpcVmpJcnOJuY
+ 8QNvQwy7U95+ST+8gO/RHOfJuLm2X5C7GRIUuwyt7LdVj6KnkMmHdlblIcGqaflfpHT7e/sftDI
+ sTG0gJU9yBe6EreKG/N91l3JWMoQgav7YIJZ84jckgThccXN/iVnvmCrgp+IXnQo1fb6xmRpPRt
+ VVc5WUxFO6gYR5uybaG2r3CWRKlGohYnAtaVVBKGt6FYmMOohnQTkrKo0i5iYydsuf2cIlGuSOU
+ q0AD9m7uy2v/XyaI44kxaPzy8u1h7BnLbXLJdZRajI+j0wH4518Hc2XDMbdXgnNzFtDL8VeQTpC
+ Uy3mDcS7fRZaZ6iIVdZuCj2mmDP/z+rXM1XVGczaXWh0Qd4Hd1eIUtz1FrduAI+BXQ6vtrxDjqh
+ DkVLF1gKn2HP7Lx9oqA==
+X-Proofpoint-ORIG-GUID: PSH9ywiJQfWKoUfxcRrO6HwCfKEpuyIv
+X-Proofpoint-GUID: PSH9ywiJQfWKoUfxcRrO6HwCfKEpuyIv
+X-Authority-Analysis: v=2.4 cv=N5W8hG9B c=1 sm=1 tr=0 ts=6b1942a1 cx=c_pps
+ a=vBdzEPurzP6004a/ctmFDg==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
+ a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
+ a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=0kUYKlekyDsA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=VofLwUrZ8Iiv6rRUPXIb:22 a=dEe9Ve2bX-KnNSUMM2s9:22
+ a=OyJEXCwnzGUupi74v6QA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA0NCBTYWx0ZWRfX5kUezVDDA3Y2
+ QRAU+T+KFoHFbieLPmouEdnpmTQ6A9ZmBZHwptTMd6hfuBipSPKQTcxwJEWpKUO5If0mhflqgqU
+ Jq87D11KYvYyBLSRueLeezE0C5rK4Lg=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Reason: safe
+Received-SPF: pass client-ip=148.163.155.12;
+ envelope-from=mark.caveayland@nutanix.com; helo=mx0b-002c1b01.pphosted.com
+X-Spam_score_int: -35
+X-Spam_score: -3.6
+X-Spam_bar: ---
+X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.839,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- ENV_AND_HDR_SPF_MATCH=-0.5, FSL_HELO_FAKE=3.299, RCVD_IN_DNSWL_NONE=-0.0001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001, USER_IN_DEF_DKIM_WL=-7.5,
- USER_IN_DEF_SPF_WL=-7.5 autolearn=no autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -114,157 +192,44 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,FSL_HELO_FAKE,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_IN_DEF_DKIM_WL
+X-Spam-Status: No, score=-8.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
 	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 09, 2026 at 10:40:09AM +0100, Eric Auger wrote:
-> 
-> 
-> On 12/9/26 10:35 AM, Eric Auger wrote:
-> > 
-> > 
-> > On 12/3/26 10:07 PM, Mostafa Saleh wrote:
-> >> On Sun, Nov 15, 2026 at 12:19:44AM +0800, Tao Tang wrote:
-> >>> Implement read/write handlers for the SMMU_S_INIT Secure-only register.
-> >>>
-> >>> Writing INV_ALL provides a mechanism for software to perform a global
-> >>> invalidation of ALL caches within the SMMU, including IOTLBs and
-> >>> configuration caches across all security states.
-> >>>
-> >>> The MMIO dispatcher decodes the target register bank from the offset and
-> >>> normalizes Secure-window offsets by subtracting SMMU_SECURE_REG_START
-> >>> before switching on the bank-local offset. S_INIT is a Secure-only
-> >>> register and its A_S_INIT constant is an absolute Secure-window offset,
-> >>> so the handler matches it using A_S_INIT - SMMU_SECURE_REG_START and
-> >>> rejects accesses through Non-secure banks.
-> >>>
-> >>> Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
-> >>> Reviewed-by: Pierrick Bouvier <pierrick.bouvier@linaro.org>
-> >>> Reviewed-by: Jim MacArthur <jim.macarthur@linaro.org>
-> >>> ---
-> >>>  hw/arm/smmuv3.c     | 37 +++++++++++++++++++++++++++++++++++++
-> >>>  hw/arm/trace-events |  1 +
-> >>>  2 files changed, 38 insertions(+)
-> >>>
-> >>> diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
-> >>> index 97a8663349e..5c3d8b4bd98 100644
-> >>> --- a/hw/arm/smmuv3.c
-> >>> +++ b/hw/arm/smmuv3.c
-> >>> @@ -402,6 +402,23 @@ static int smmu_get_ste(SMMUv3State *s, dma_addr_t addr, STE *buf,
-> >>>  
-> >>>  }
-> >>>  
-> >>> +static void smmuv3_invalidate_all_caches(SMMUv3State *s)
-> >>> +{
-> >>> +    SMMUState *bs = &s->smmu_state;
-> >>> +    QEMU_LOCK_GUARD(&s->mutex);
-> >>> +
-> >>> +    trace_smmuv3_invalidate_all_caches();
-> >>> +
-> >>> +    /* Clear all cached configs including STE and CD */
-> >>> +    if (bs->configs) {
-> >>> +        g_hash_table_remove_all(bs->configs);
-> >>> +    }
-> >>> +
-> >>> +    /* Invalidate all SMMU IOTLB entries */
-> >>> +    smmu_inv_notifiers_all(&s->smmu_state);
-> >>> +    smmu_iotlb_inv_all(bs);
-> >>> +}
-> >>> +
-> >>>  static SMMUTranslationStatus smmuv3_do_translate(SMMUv3State *s, hwaddr addr,
-> >>>                                                   SMMUTransCfg *cfg,
-> >>>                                                   SMMUEventInfo *event,
-> >>> @@ -2005,7 +2022,21 @@ static MemTxResult smmu_writel(SMMUv3State *s, hwaddr offset,
-> >>>      case A_EVENTQ_IRQ_CFG1:
-> >>>      case A_EVENTQ_IRQ_CFG2:
-> >>>          return MEMTX_OK;
-> >>> +    case A_S_INIT - SMMU_SECURE_REG_START:
-> >>> +        if (reg_sec_sid != SMMU_SEC_SID_S) {
-> >>> +            goto unhandled;
-> >>> +        }
-> >>
-> >> Do we need these checks? Can't that be handled in smmuv3_reg_is_raz_wi()
-> > 
-> > Spec says: "This register is present only when SMMU_S_IDR1.SECURE_IMPL == 1. Otherwise, direct accesses to
-> > SMMU_S_INIT are RES0."
-> 
-> 
-> sorry I meant on the read path. On the write path, some check is needed
+On 09/12/2026 09:47, Emmanuel Blot wrote:
 
-Sorry, my reply was poorly written, we need the checks, but these should
-be consolidated in one place, which was smmuv3_reg_is_raz_wi() before
-this patch which open codes another version in smmu_writel() so my
-suggestion is to add a case in smmuv3_reg_is_raz_wi() and remove this.
+> On 8 Dec 2026, at 17:59, Mark Cave-Ayland wrote:
+> 
+>> This series updates the implementation in hw/gpio/pca9552.c to allow support
+>> for PCA9554/PCA9536 devices with lower pin counts, and then trivially merges
+>> these devices into hw/gpio/pca95xx.c. Finally the state, class and filenames
+>> are updated to use a pca95xx prefix indicating wider device support within
+>> the file.
+> 
+> I think there is an issue to rename as pca95xx as it is stepping on pca954x devices which are I2C bus muxes, not GPIO extenders of any sort.
 
-Thanks,
-Mostafa
+I didn't worry about this too much, since the existing naming convention 
+is already wrong in that we already have PCA953x devices in pca9552.c 
+and pca9554.c. From what I can see the majority of the PCA95xx devices 
+are GPIO/LED drivers so I went with that.
 
+It was fairly clear to me that the i2c bus muxes were separate and it 
+was easy to grep separately for them, so I didn't really see that as an 
+issue.
+
+> I’m not sure what could be the alternate naming though. The pca954x emulation uses a special i2c_mux_ prefix that the other I2C devices do not have, which is a bit weird (historical?).
 > 
-> Eric
-> 
-> > 
-> > so I don't think we need it at all
-> > 
-> > Besides
-> > Reviewed-by: Eric Auger <eric.auger@redhat.com>
-> > 
-> > Eric
-> > 
-> > 
-> >> instead. Otherwise:
-> >> Reviewed-by: Mostafa Saleh <smostafa@google.com>
-> >>
-> >> Thanks,
-> >> Mostafa
-> >>
-> >>> +        if (data & R_S_INIT_INV_ALL_MASK) {
-> >>> +            /*
-> >>> +             * Complete synchronously, including when SMMUEN is set. Root
-> >>> +             * and GPC are not implemented; GPCEN must gate this operation
-> >>> +             * when that support is added.
-> >>> +             */
-> >>> +            smmuv3_invalidate_all_caches(s);
-> >>> +        }
-> >>> +        break;
-> >>>      default:
-> >>> +    unhandled:
-> >>>          qemu_log_mask(LOG_UNIMP,
-> >>>                        "%s Unexpected 32-bit access to 0x%"PRIx64" (WI)\n",
-> >>>                        __func__, offset);
-> >>> @@ -2186,6 +2217,12 @@ static MemTxResult smmu_readl(SMMUv3State *s, hwaddr offset,
-> >>>      case A_EVENTQ_IRQ_CFG2:
-> >>>          *data = 0;
-> >>>          return MEMTX_OK;
-> >>> +    case A_S_INIT - SMMU_SECURE_REG_START:
-> >>> +        if (reg_sec_sid != SMMU_SEC_SID_S) {
-> >>> +            goto unhandled;
-> >>> +        }
-> >>> +        *data = 0;
-> >>> +        return MEMTX_OK;
-> >>>      default:
-> >>>      unhandled:
-> >>>          *data = 0;
-> >>> diff --git a/hw/arm/trace-events b/hw/arm/trace-events
-> >>> index 4130d16fad5..143f91a03e2 100644
-> >>> --- a/hw/arm/trace-events
-> >>> +++ b/hw/arm/trace-events
-> >>> @@ -67,6 +67,7 @@ smmuv3_cmdq_tlbi_s12_vmid(int vmid) "vmid=%d"
-> >>>  smmuv3_notify_flag_add(const char *iommu) "ADD SMMUNotifier node for iommu mr=%s"
-> >>>  smmuv3_notify_flag_del(const char *iommu) "DEL SMMUNotifier node for iommu mr=%s"
-> >>>  smmuv3_inv_notifiers_iova(const char *name, int asid, int vmid, uint64_t iova, uint8_t tg, uint64_t num_pages, int stage) "iommu mr=%s asid=%d vmid=%d iova=0x%"PRIx64" tg=%d num_pages=0x%"PRIx64" stage=%d"
-> >>> +smmuv3_invalidate_all_caches(void) "Invalidate all SMMU caches and TLBs"
-> >>>  smmu_reset_exit(void) ""
-> >>>  
-> >>>  #smmuv3-accel.c
-> >>> -- 
-> >>> 2.34.1
-> >>>
-> >>
-> > 
-> 
+> pca95xx_gpio.c / pca954x_mux.c ?
+
+This naming still doesn't distinguish between PCA95XX GPIO and LED parts 
+which should probably be in the same file. I think we just have to 
+accept that no naming scheme is going to capture everything correctly.
+
+
+ATB,
+
+Mark.
 
