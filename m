@@ -1,75 +1,74 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CD40606A335
-	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 02:11:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2275606A31D
+	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 02:11:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=exig1BX/
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pxH0usDf
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xb78p-00009g-NQ; Tue, 08 Dec 2026 21:10:47 -0500
+	id 1xb78x-0000AW-7H; Tue, 08 Dec 2026 21:10:55 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <joel.stan@gmail.com>)
- id 1xb78m-00009I-9r
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 21:10:44 -0500
-Received: from mail-pf1-x431.google.com ([2607:f8b0:4864:20::431])
+ id 1xb78p-00009z-UG
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 21:10:48 -0500
+Received: from mail-pl1-x629.google.com ([2607:f8b0:4864:20::629])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <joel.stan@gmail.com>)
- id 1xb78k-0004AJ-Iq
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 21:10:44 -0500
-Received: by mail-pf1-x431.google.com with SMTP id
- d2e1a72fcca58-8d9a1df134eso242201b3a.2
- for <qemu-devel@nongnu.org>; Tue, 08 Dec 2026 18:10:42 -0800 (PST)
+ id 1xb78o-0004An-1r
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 21:10:47 -0500
+Received: by mail-pl1-x629.google.com with SMTP id
+ d9443c01a7336-2f03920c477so2070405ad.2
+ for <qemu-devel@nongnu.org>; Tue, 08 Dec 2026 18:10:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796782241; x=1797387041; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1796782244; x=1797387044; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:sender:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=1dbPd6yBKTw0ubi0weoTNpI3aGZ13zLH8sC7c10Is0w=;
- b=exig1BX/fUPq7ekUQtZsQgKa4T62ouvemh9rBqI0fOtNoYJeU7YvMLmhtBvaunO02t
- OfV0JwVnLbGMTfRHJSDJN99YScVuK4y2vnhsJYd6cS6OAMx/h5oJcAQgKvOyMPnjrACB
- fkg9uzkb/4imdIMSc7Dvpog0GqGPSyvizHGTBUT+ahnP+FeYPzrkeKKU7Ycj1Q7m5oZK
- B6LP8cgiet3B631XTNTg+L7JSMyrHdHs0hN3e4yKR63PHQBpfuFaTexBCB1nb90TG0Yz
- mKGnb7rPh7/dKmzr48KLZOVaUDbxWdhs7RGXvnQP+K354PugasmMiYAcCULZWinQg8tx
- I/0A==
+ bh=EbIwzGmk6dIQn2bt/pl+mcbuk/w6rjZJliZNDyNKfJg=;
+ b=pxH0usDffbtWJ3lM5YOLDBMZ8I4YeuE7XsaszOPq07xBz4luRwBKFn2l2hCOwT87lM
+ KidYy6ghXfy1OZ8ZYWBWAHlzvJ2BcJwQJdFOCqcB/DCDiYuisroFEv4rPr4L/bxMbN9T
+ t7wTIXsR2yLrvCHdLgtg4gt4NFlrghbPvt9qlR9d4IQTzJtvYPEP+FG66AGUPMuMkh37
+ Frn0HeIP5xZDtYi4fg5s76Vvj0n+hXfsFsQJXSBJ0I+V+jBwBrAPtzUCqWr46CUJGBGv
+ RrpOPmjPnghyjVZ32R1xMr6vezqia1o2oy/gqPfJ2ylCSPKJFTXw4PbnSv+AQkWBGsXM
+ sm4g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796782241; x=1797387041;
+ d=1e100.net; s=20260707; t=1796782244; x=1797387044;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:sender:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=1dbPd6yBKTw0ubi0weoTNpI3aGZ13zLH8sC7c10Is0w=;
- b=Scph5mXqJd7QZ9ifJd2JCPQbfJ3ZKV+T02lnxWLyMBUwu/2N28cuRr+FMWjHXBUwOb
- URqvhY873MWUGcWqbdKEnLajF+lcq/iaK4AB7RFKhGoOZjOpgrUE8c+cMK6uCJd4lNg+
- DkLzYNRVq32EuCUgb2lar7u9edfjPQpsGZMsQ5C97zGLc9luUnynInnG2ysmu0OWUKfh
- riYO3Lzjte7PgFY5jEqYjlcBbxZ4qXhtL+m7roEAONkXoLTsR14lL0nk0yFD4WWtOs7E
- 4v0jmpvfoSPrLJXIQVzsItWKJkr5MFyQlkaUywReM1w7RIMuSwneL7NMmmenTBvl5HQi
- CBHA==
+ bh=EbIwzGmk6dIQn2bt/pl+mcbuk/w6rjZJliZNDyNKfJg=;
+ b=Q0ydEaf8wshK9NWv9a/DnmrYBWJW8gfQjVikKvKSVMOwXatZLqdAHOuCZuG5T/oLpY
+ Wj9FAFmvZoc2Chd2PIJJVMcwtylylK5mI97117y9d5nYdaoLXonAtiahrVxUpDPVZFrM
+ 2Wj6oz7QWK1hkN+/LX1/X7J3kGA8puMWDE6MlIiUvraFI/FWddnUIlvFq2Z3bJTmoGNO
+ 9PifGKmSiCv3MkUyA8P9XDcoAOZRVyfhpssvWv7SZoV6FSh8k+MGINGmWQtJczLiwMRR
+ psF6q8waNXGfJA+wb2ABHRHzrBKYYDM+0lVJmNBBLzu/Zu57pcRYp6ExUKVsxTIO3Ajz
+ c8WA==
 X-Forwarded-Encrypted: i=1;
- AL+hErHvBaLt8ZGKhUwDxMAKWeRT+lHm2XLJGwwTWhG7Pj6BOuUalS4/5uHFOWB9VZ/kSGTqfEYxGmdD3/Bm@nongnu.org
-X-Gm-Message-State: AB4q+uGzHRg9pcRVki16Z97+A4Uh6D2eZ9fkqAMcOmmSAvza8ekwkXVc
- W3lRvL2gATbYOk6AOx5ieLBIiWhkyYOf3d8AkmKJdAj1uFniK0uJ8gw3
-X-Gm-Gg: AZFdTZffrzzgw8DnwB8Bs/eBVFm/RMTGgdpF2JDxTn64JKouL0IPNg9r/MrUZI1DANc
- ide3jGsI1Uvq8hV/dZU1RTcqOUdJYZkPUfNWvFgZwmIehZajm4SbTYC1l6NdET8P0WdUn1sW7fb
- 2GfFQt/o3WDcaXmzVFucQB5e2RU0/ze9IBrZFNSXcenYv7SBKw+AzauqoKVDmxtuwUG5wM3NehV
- s7hnunqe/+u2DASuS+5co42EZqm79H13hRlN7fctzPd27ewuzfAvoun/NNl04tYNot6vkaZl1RF
- qPJ7Qm+rwXldiZAqVwziuWX1a/MWxdFHReNmDxAQkLgjArFX0pj+xpLZSqFgDrdqNvAr7dss04n
- Lzx1oB275zkTxECzc5P+kdBezbMCK8uykzjPqjBsGVwiSHmYy6nTfWg48zNht1q2/szbydZ5PnY
- NZ/HqAlUWaW38gX0770mGEHv0Hwz1MJdXFgj+3KV9yzyUk6DEOhzqW/o+EOKBFjEmbbmCtbYtT1
- mFx/MlTvnu5MbCtUsV+wsikmy83JcBe/ssRWSBgqzQc2mKm6JjHx0lC4LGgDobk0jCnePzB/bLU
- VWENta3sVGL2pelUGCGP0lImW0Z1v/img5skE/RdnCs1hyvsXeuy91yRd+o2omGwPFzaMKetCJB
- oSUdPtJHj32Sdes00Ijj+Y6JhDDOvywmXXQ3oVowTI+VuErywEyyF/W+osQen+MGw6H43jnVHet
- Z+fltmJK+DMQ==
-X-Received: by 2002:a17:90b:1dc1:b0:3b3:fd13:683d with SMTP id
- 98e67ed59e1d1-3b86f71173bmr1407675a91.55.1796782240881; 
- Tue, 08 Dec 2026 18:10:40 -0800 (PST)
+ AL+hErHArCyomchNhT+l+5OV012QwfhDd86IKxnC+kbx2i/icd8s5eA1n+FSFukZ8X/ppTlT/jkcmZEGYP/K@nongnu.org
+X-Gm-Message-State: AB4q+uHslfSM6OskeAiYy/MDkpHaGw2D16S4ut/jx3/FgEYQ16qTrVHF
+ o5bXQW1vmdMWIEt4ylUBbRhOmXferOHglXzn4c2NUWkTP3B5dKGepo87
+X-Gm-Gg: AZFdTZc/wuIuYz1r1kMYEowbmPm6bRZyT/XhVx3v/1Wqliqhy6WES6EgzqpzDP8JYZy
+ 9ilQXzyiKadoqzKIlm1VgJa2+bUp98a80NFCqI2YGY+IpjWE6sk8Z4pa3uq48LUMOP71TQes3AZ
+ +cFmYidPFqBasKHwiTWk+ui80vMFLJMRQ8pPNi5Ruw3UHLm1/aEqRTj5tfXGptM8lsFC1P4EYBE
+ ct1BwgST4zc3IkKkC1cunG722RP884/haH/sL+VuSxgjblPzzI1xc+Bqy1DqUrTtuP9FBMOByE1
+ bGQt9pdVX5xJGPdUv3Slrb3Neqv5LCpBsfXtx7DBkP6vGPwGAnYFSGFeK1rW3E4fzui2C70L5HL
+ kdoFERYaTh+RhYWiVw0T7cKklgJ8knItfyxJ5N8tnnwgyqU5b/boiYUG8oZ3SCvYY4M7gbdNW0j
+ XvaFVbkphVtctIW9mJPc9Cbyhq8TSqZahZCpk4VCLvASQ/8T0mQ72PCXVNzvyzXniOMeKaC7qOa
+ JLoxwPr+FM8TEPZk8+9lxGWSjFxIoSX/E4b2oLpcHFJ8Qd7shr55nMxoi3qnZzfPegt69tdHF03
+ vG8g3CTkriW2MQ9ob4IeEm7dpWuZfNf5X/gBG7G8W88tPe5m9hpVHOO8ZwguZVnhFP85L0J4BVD
+ ABfuMY0yREB3u1VPq2YfY/JRKKmxHTAW7pWwUow7eexOoGAM8bHwcBSe2pngpDmSJ
+X-Received: by 2002:a17:90b:4f86:b0:3ac:3588:b548 with SMTP id
+ 98e67ed59e1d1-3b86f35a6femr1665062a91.13.1796782244299; 
+ Tue, 08 Dec 2026 18:10:44 -0800 (PST)
 Received: from donnager-debian.. ([101.185.117.142])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b870b0e5a0sm1425618a91.17.2026.12.08.18.10.38
+ 98e67ed59e1d1-3b870b0e5a0sm1425618a91.17.2026.12.08.18.10.41
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Dec 2026 18:10:40 -0800 (PST)
+ Tue, 08 Dec 2026 18:10:43 -0800 (PST)
 From: Joel Stanley <joel@jms.id.au>
 To: Chris Rauer <crauer@google.com>,
 	Alano Song <alanosong@163.com>
@@ -77,17 +76,17 @@ Cc: Alistair Francis <alistair.francis@wdc.com>, qemu-devel@nongnu.org,
  Corey Minyard <cminyard@mvista.com>,
  =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@kaod.org>,
  Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
-Subject: [PATCH 1/2] hw/i2c/designware: Let qbus name i2c buses
-Date: Wed,  9 Dec 2026 12:40:24 +1030
-Message-ID: <20261209021026.11731-2-joel@jms.id.au>
+Subject: [PATCH 2/2] hw/i2c/designware: Implement Rx FIFO Not-Empty
+Date: Wed,  9 Dec 2026 12:40:25 +1030
+Message-ID: <20261209021026.11731-3-joel@jms.id.au>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261209021026.11731-1-joel@jms.id.au>
 References: <20261209021026.11731-1-joel@jms.id.au>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::431;
- envelope-from=joel.stan@gmail.com; helo=mail-pf1-x431.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::629;
+ envelope-from=joel.stan@gmail.com; helo=mail-pl1-x629.google.com
 X-Spam_score_int: -19
 X-Spam_score: -2.0
 X-Spam_bar: --
@@ -114,31 +113,55 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Currently all buses are given the name "i2c-bus". On the command line
-the last bus added wins, making it impossible to refer to other buses.
+The IC_STATUS register has a RFNE bit that was not implemented.
 
-Instead pass NULL and qbus will give them a unique name, numbered in the
-order they are registered.
+U-Boot's driver for this hardware polls the bit to know when a byte has
+been received. Without it the driver fails to read the incoming byte
+from the FIFO and times out.
+
+The bit is cleared if the FIFO is empty after popping, and set after a
+byte is pushed. Both of these only happen once in the driver.
 
 Fixes: 8dd2e138bec7 ("hw/i2c: Add DesignWare I2C Controller")
 Signed-off-by: Joel Stanley <joel@jms.id.au>
 ---
- hw/i2c/designware_i2c.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ hw/i2c/designware_i2c.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/hw/i2c/designware_i2c.c b/hw/i2c/designware_i2c.c
-index daa9714cb7..4aa4e01d32 100644
+index 4aa4e01d32..efca0bf59f 100644
 --- a/hw/i2c/designware_i2c.c
 +++ b/hw/i2c/designware_i2c.c
-@@ -697,7 +697,7 @@ static void designware_i2c_instance_init(Object *obj)
+@@ -192,7 +192,12 @@ static uint64_t dw_ic_data_cmd_reg_post_read(RegisterInfo *reg, uint64_t value)
+         dw_i2c_update_irq(s);
+     }
  
-     fifo8_create(&s->rx_fifo, DESIGNWARE_I2C_RX_FIFO_SIZE);
+-    return fifo8_pop(&s->rx_fifo);
++    value = fifo8_pop(&s->rx_fifo);
++    if (fifo8_is_empty(&s->rx_fifo)) {
++        s->regs[R_DW_IC_STATUS] &= ~R_DW_IC_STATUS_RFNE_MASK;
++    }
++
++    return value;
+ }
  
--    s->bus = i2c_init_bus(DEVICE(s), "i2c-bus");
-+    s->bus = i2c_init_bus(DEVICE(s), NULL);
- 
-     memory_region_init(&s->iomem, obj, TYPE_DESIGNWARE_I2C, 4 * KiB);
-     reg_array = register_init_block32(DEVICE(obj), designware_i2c_regs_info,
+ static uint64_t dw_ic_clr_intr_reg_post_read(RegisterInfo *reg, uint64_t value)
+@@ -299,6 +304,7 @@ static void dw_i2c_reset_to_idle(DesignWareI2CState *s)
+     s->regs[R_DW_IC_RAW_INTR_STAT] &= ~DW_IC_INTR_RX_OVER_MASK;
+     s->regs[R_DW_IC_RXFLR] = 0;
+     fifo8_reset(&s->rx_fifo);
++    s->regs[R_DW_IC_STATUS] &= ~R_DW_IC_STATUS_RFNE_MASK;
+     s->regs[R_DW_IC_STATUS] &= ~R_DW_IC_STATUS_ACTIVITY_MASK;
+     s->status = DW_I2C_STATUS_IDLE;
+     dw_i2c_update_irq(s);
+@@ -383,6 +389,7 @@ static void dw_ic_data_cmd_reg_post_write(RegisterInfo *reg, uint64_t value)
+         if (!fifo8_is_full(&s->rx_fifo)) {
+             fifo8_push(&s->rx_fifo, i2c_recv(s->bus));
+             s->regs[R_DW_IC_RXFLR]++;
++            s->regs[R_DW_IC_STATUS] |= R_DW_IC_STATUS_RFNE_MASK;
+         } else {
+             s->regs[R_DW_IC_RAW_INTR_STAT] |= DW_IC_INTR_RX_OVER_MASK;
+             dw_i2c_update_irq(s);
 -- 
 2.56.1
 
