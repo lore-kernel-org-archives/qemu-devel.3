@@ -1,105 +1,135 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4986606A31D
-	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 08:48:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49976606A31D
+	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 09:02:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I1mvidE9
+	dkim=pass (2048-bit key, unprotected) header.d=processmission.com header.i=@processmission.com header.a=rsa-sha256 header.s=selector1 header.b=pjNUM1XI
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbDLM-0006pO-1h; Wed, 09 Dec 2026 03:48:08 -0500
+	id 1xbDYr-0000Ti-KM; Wed, 09 Dec 2026 04:02:05 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mirzaalqassim1@gmail.com>)
- id 1xb7fd-0007rb-Qp
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 21:44:46 -0500
-Received: from mail-ed2-x07.google.com ([2a00:1450:4864:33::7])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <mirzaalqassim1@gmail.com>)
- id 1xb7fa-0008Hi-3Q
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 21:44:41 -0500
-Received: by mail-ed2-x07.google.com with SMTP id
- 4fb4d7f45d1cf-6b71d7b8fbaso168833a12.0
- for <qemu-devel@nongnu.org>; Tue, 08 Dec 2026 18:44:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796784275; cv=none;
- d=google.com; s=arc-20260327;
- b=h2EPN27p1MQWWG71qZq6VszGTB3mlZWWlIgbkL4q1XFyU7WynBs1/9nrpPfPrrPC0e
- 7YlP6cPGDz9eeyzAiq0AfocXVTaZxYraiEWDXoBDTdHYt1QsRNCxfVZlU/ufn3BSjKw0
- uh+bNngbTNWT5DHqloMlscf51XYOewwTuOkGmPsTSJYk96oUzWsMakqzmFh1s/AT1gdB
- hEwBXEGbGL9j5VW/faXZdm+hPAEmfkTvkPq0KbJPc9d06g43QpdXPDQ52KZPuvACERbc
- qU3P77Q0LSiMxG/RP9MIx4hCQWHfUvN6Aa8xtSrk5Vj3n/pQeHsBZpkEoafrvLSA1PwA
- uMow==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
- bh=WnyGX/AQwNIJYzYGGbgnSe0i8Rtf1rk3aVTToF3x+2s=;
- fh=MmLbUYMFRk+lJjthCIVqr42l66o0jnBuoFM0CcrBzlo=;
- b=BP71y6pIlez2cBRHEJykZdzHBEBPL/rgYNRX3deCavckC4iDrUzdDojGcYfeUhSs/1
- Qq+0KezM6iI6LTO8bFIXlGzG1x9kshr480D0oLYhLSWlrqItVQIhivgVoyUcGtCtk2B7
- j8JI8xicAS1sxZuKVd/TCKyHTTfh1KCV+Al6ROBQu+mcusAVe28HyLHsdFMnvKA6CfaR
- MSp7cDkUxxRRQt1pStvCKatw5a7fB79Dg9+w3fOB78OTlBkTJwG5HuGUe6ccys0GtLuM
- G9WiTp4VmKcGIa74EERRc1DmPU8CPe1QWf29g86B6EJ8o916K/AMD8zrJqqgjJXXDXgC
- S+uA==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796784275; x=1797389075; darn=nongnu.org;
- h=content-type:cc:to:subject:message-id:date:from:mime-version:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=WnyGX/AQwNIJYzYGGbgnSe0i8Rtf1rk3aVTToF3x+2s=;
- b=I1mvidE9j5uwL6e7RLNiyeNetwALXQ7F2nJ0k1Pn6YhTcpjlzG53u4y6GxgJd/hV1H
- O8JILfnqvZPNP2AILsg7ekgHU0CLLNPvqFZcEfTq0ErtSKmgujfAT6599MBbNRPhSx9R
- VWSMTzZT4wTcQiDM2Bn3IjCUkmjUWs85HmAw3g/+4tsiTfW3dc0QtXFoIPSu4DNj3mc7
- t3CM84KOV2HWhb1Q4L8zLJonmzJuUTiSqA9TRVgC7pS50dnddqu4ejSMOJFDV+OWIY6x
- E5X53mz4zmAswG92lDUudHB5unrlZ6CK1AMJ0sNoicBSm2X4AgwNjV/1rOseL/g0XOMg
- I9nw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796784275; x=1797389075;
- h=content-type:cc:to:subject:message-id:date:from:mime-version
- :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=WnyGX/AQwNIJYzYGGbgnSe0i8Rtf1rk3aVTToF3x+2s=;
- b=H+ZqiOKaQJeTa1S9wiz46j6fgsmc4ezIBzoeNC4nrV5Zpgsx9Bp6mwNlPQU482/V1s
- tyYRZvm7RHj9PPQAGqyYSbScUSLLaVWxUAaswHCy1TafrckpB8nleDENVrnvLH/MpM9N
- 3Jup8BpbbHTA0uYHjM96Dwd7tZN4JIg+ADXXsob7+sFCRB//PPdEvAnUNIyfWbTYRJ8/
- P0u+ISRaZEHuT8MKUG/zxeI01r5dXjX7aU0S8CI2HrLbNowomBvJEVNtRDb8P/9OvtIy
- S/BXqh8t61oGs4A524Oq/mhBuWTbXDdRXyWo8mHnAd7lJluYzSvKV4DWU4bEIq7kO+AQ
- CC6A==
-X-Gm-Message-State: AB4q+uHzgVQTAwszmoD7/iM7kQGkHimK+NuiXRgcy8JdP0FkG8hKiUEu
- 0s2YbmLlXqhRWsDdeTSx0yUuO5EEHsmOi0ISDLehIbbn5yDiNDzDyWlI8WS7FsbNUAe5uDz/2tI
- /xQm4W6QlCYTwBHdJB/EyOJd4RlznFDTh7jjCUvq5Zw==
-X-Gm-Gg: AZFdTZct8O1ZMADNFZ9pkFOMzsfmH1wpGPF74Hmsrb7Z2w0v1C9Qlh64VVH1BVklMRz
- hLYMxlUhY+auOk03a+6OqNiisEPK8+rwRY4QErkGTcO+R2gQlscjou0XBb3+4nbGpAG6v3XuZ4o
- PZWIWogCSuj1NnhXoshE8sUzF/0fWEM7QCNHeDaLTIxPYEcWPd1voT6dgdbzgOo3OJGe8+TDTWf
- ld0NbiOHM+xo8Is9TjBwMuqWCHFPsEMce27227C75VexBOhdpvkVK9PXK4g835pFFZxYNpY87TB
- Xq+/dT49uu5dgmi58SLj0vtaGWir0Di3E8rNGnUCtOygH+as4BS36bs+OIIlAJWnmaQSlaDI3PV
- qn/BoRsAYqPxJ9judHlEHfX28Lx5jnwI3Qol2JWwstkK0HT3bFuE+C02pFYU6d1lrsatKkzK/kL
- f7NZyIsas9Wr0IWPsaZAW8bIaKnifCA9FwA8YH4Ts8Zuk0DOFRR5XK5nA=
-X-Received: by 2002:a05:6402:5106:b0:6b7:b872:27c0 with SMTP id
- 4fb4d7f45d1cf-6be65fd7921mr574662a12.44.1796784274895; Tue, 08 Dec 2026
- 18:44:34 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <chao.liu@processmission.com>)
+ id 1xbDYf-0000Ml-QJ; Wed, 09 Dec 2026 04:01:54 -0500
+Received: from mail-japanwestazlp170120003.outbound.protection.outlook.com
+ ([2a01:111:f403:c406::3] helo=OS8PR02CU002.outbound.protection.outlook.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <chao.liu@processmission.com>)
+ id 1xbDYc-0005WG-Vw; Wed, 09 Dec 2026 04:01:53 -0500
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=k9XyWhYmj/tl8KcL3DFR5bzg5T26duuu2i9hwycCz/0VRsMWLpf3/OETtoIEbLPB782DlySgGH/AGb7imQ8Y6AkVcOfT7IDdiM4uOJMCvCK8pWe0RV12AGTsWay6rISvOodQyQoTfeNKsMl8iiMEK5yd1thZOjjPZhI1KktxKyU3GdA0v+Ayxq7CT9O4SNGBWbgQ9MPhHpjfrU9SNecvWBkpL1am1l8pube9Pt7MRLLQWJIKcIMeVsYI0HVnpx37bf+bNrS3RaACesBOFwLovxNIiaQt/9SCFrP7EJyXymzMgPrV7MuE8/wq42rV7X3k/T9jasKA+81A/wFCwr/1lw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ytWFibWoU6TCxe/4OPU9AHDURgjjU451l0d5xPAIiZM=;
+ b=k2FPKjAxHIEiWN2tzWS+cli+J+JvZ5lPPYT9Omoa2RPw+dkzS+GvwehBz1b2vTHUJtQRnxNIGKrzqlh1TPAv2/pCjl6oAVp12NL6rsNgEHw3qCXw2h8B3h121WjzmJryzRQ4L7zw6aPjkIawpgWi+bRf7FH20J0ZkUuXobT7XZEl4lZv5bilZlDQroSHEN6dCIstf/eqH8M9xKadoxOEVaXkYBUEVitxffRxZGXzsavJquM/qquDY8XhgywWqS6dW2wRv0ZiWwdJiRgU7u7j8jE4rvFm4vJdlkW164wjRFCJoQtoKWwF2A7m2q9o5iTxXyIpv5ZKSKPRrI4iBp71Zw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=processmission.com; dmarc=pass action=none
+ header.from=processmission.com; dkim=pass header.d=processmission.com;
+ arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=processmission.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ytWFibWoU6TCxe/4OPU9AHDURgjjU451l0d5xPAIiZM=;
+ b=pjNUM1XIEcg9zV04cHHFEJfZ+Ab+hb1TkwEzJpkDkOLhFUIfzYDdBzXje/pkHc9CVa1ZvGbgqVEV1zh1RTxtIV3Jr4TqUM+sS92QaC50O9rr9jh7FG9VXXQlOTHJbIZ9HR4kSu8svytQUC9u1dYKEwAkBA7rlJ1MqMMc2MVa1lPosCTiY0jbdmfSLdrb3KhfEe3wKaZTwqA8iiOo4AO+AwLoX32M8JjSrD0ZpHvSsbYmyvrLKHayzOI753vRwLOLdwWW+J6ilxxpn3M3syNznjU9ngAtwiib+4zv9MV+bfOupaUaa1BcvmBGprD59KgATaN6gZmkm6TFlnBUoEgMxQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=processmission.com;
+Received: from TYNPR02MB9351.apcprd02.prod.outlook.com (2603:1096:405:3d0::15)
+ by TY0PR02MB6714.apcprd02.prod.outlook.com with HTTP via P2P;
+ Wed, 9 Dec 2026 09:01:41 +0000
+Received: from TYNPR02MB9351.apcprd02.prod.outlook.com
+ ([fe80::e5f3:5fb7:3d29:5934]) by TYNPR02MB9351.apcprd02.prod.outlook.com
+ ([fe80::e5f3:5fb7:3d29:5934%3]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
+ 09:01:41 +0000
+From: Chao Liu <chao.liu@processmission.com>
+To: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+Cc: Chao Liu <chao.liu@processmission.com>, qemu-devel@nongnu.org,
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ Alistair Francis <alistair.francis@wdc.com>,
+ Palmer Dabbelt <palmer@dabbelt.com>, qemu-riscv@nongnu.org,
+ LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
+ Richard Henderson <richard.henderson@linaro.org>,
+ Weiwei Li <liwei1518@gmail.com>
+Subject: Re: [PATCH] tests/tcg/riscv64: use rva23u64 cpu for some tests
+Date: Wed,  9 Dec 2026 17:01:24 +0800
+Message-ID: <20261209090125.93475-1-chao.liu@processmission.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261207163459.2142275-1-pierrick.bouvier@oss.qualcomm.com>
+References: 
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: PH5P222CA0005.NAMP222.PROD.OUTLOOK.COM
+ (2603:10b6:510:34b::16) To TYNPR02MB9351.apcprd02.prod.outlook.com
+ (2603:1096:405:3d0::15)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: Mirza Al Qassim <mirzaalqassim1@gmail.com>
-Date: Wed, 9 Dec 2026 05:44:23 +0300
-X-Gm-Features: Aa3M54pbYlDoHdPhzVv2Tq11vtQXmXrQwifOmCb-f08iTSwkrhXLmL2-HAo2RSQ
-Message-ID: <CAKv92hoF0wXUP86+XEg_wb3P2JXuLpjJtuQ8rxSd6PecY0agqA@mail.gmail.com>
-Subject: [RFC] tcg/x86_64: AMD host guarantee for scalar MO_ATOM_WITHIN16
-To: qemu-devel@nongnu.org
-Cc: richard.henderson@linaro.org
-Content-Type: multipart/alternative; boundary="00000000000071784c06622a704c"
-Received-SPF: pass client-ip=2a00:1450:4864:33::7;
- envelope-from=mirzaalqassim1@gmail.com; helo=mail-ed2-x07.google.com
-X-Spam_score_int: -17
-X-Spam_score: -1.8
-X-Spam_bar: -
-X-Spam_report: (-1.8 / 5.0 requ) AC_DIV_BONANZA=0.001, BAYES_00=-1.9,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001, HTML_MESSAGE=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_KAM_HTML_FONT_INVALID=0.01 autolearn=ham autolearn_force=no
+X-MS-TrafficTypeDiagnostic: TYNPR02MB9351:EE_|TY0PR02MB6714:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: ad7f7c21-3bad-4bdd-b200-d803f8e1781c
+request-id: d0e23333-1885-44ae-6194-08df55d30a9d
+X-MS-Office365-Filtering-Correlation-Id: d0e23333-1885-44ae-6194-08df55d30a9d
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|366016|23010399003|1800799024|376014|18002099003|22082099003|261022105027099003|261021121427099003|261022075727099003|261028144727099003|261026140227099003|261021123027099003|261102124527099003|261102123227099003|10067099003|261009223027099003|56012099006;
+X-Microsoft-Antispam-Message-Info: NgE66aDYFg7BhEApzO+aPH8tpy/njfFtsNzNM5+kecPMYPHLm+qoJUzxwj7skQVcxfBZKTHLOemieiXnlGYhU+dCo6cr59RN5w2FjR6RYYivXa+ag9UFKoXZTAIgIX1ebHbEllanNJxROsFW9btuycsgmLsVDF70bj8XH9ag53e43ABmHEStAmqAM4vsolOBNGOHh8QzjyHYFq2msVp6CQMsMK79jGEIRzvT2DdaixCBIp5Zg4m0qpozco8ZpwkpWomXm7jUD2TGpq7wrIVxJctNu5zbKC45xffU1gtbtKhCt5txvaVYljIZJ3398yaWd7pqTiZO4hK1FxsnCfrLZvN8AdeEdDhk25v8WT8cTxcA4Z73POB1WgDIOZclRBgRZ5A6gFojMoIgZ+ENKibGcNi3FuCXvGIXiX2urB69iUq2lZ90meVf8wDVKYGNoQEZm9sjgTqOHy8LrWlKRvUCGgDtvjXQLLewDwVOu01GzisazRDLBLXHkvEFT7cctQWGz+zINXfx6pT/YH50DnHxV98ce/Y3gmyuckk+juex8JMM6L7l0EHVIF2Y8Wc6dVqZXyGo6Tjt+J8ut+wRx93igVJVRckNDcQpf7yCILLcssRNXTIM74StNHKJtDClQ6YJnLu1cWhj6jEQt3QIV0nlR5QpUy7qe23c5p0TOaP/Yug=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(18002099003)(22082099003)(261022105027099003)(261021121427099003)(261022075727099003)(261028144727099003)(261026140227099003)(261021123027099003)(261102124527099003)(261102123227099003)(10067099003)(261009223027099003)(56012099006);
+ DIR:OUT; SFP:1102; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?LbGgpaocJT6ju9K7U8GM4Pqo1wFSHxR4KYtW9C8A/xgbL1e0AiAebnJWK/MH?=
+ =?us-ascii?Q?FhRGrvVN6u3NTT4O84FehzzIp96LqyBXhctWuCedGYYD571GSSqfK77PfSNY?=
+ =?us-ascii?Q?aB3nUcq+LPRdWjfhWGbCDhllISWWCLROVGilcceDLIJGHOeJth4pO7HHhIQT?=
+ =?us-ascii?Q?+aumfOlcm7l6t0dPhf0HSgECxfPZLwOsf33S3x6LESGiCBQHs5X3zRP28HhJ?=
+ =?us-ascii?Q?Jb55vPCWtGOiRQH3LNOKuZyCEMF34bSFz+sdOJYCxkM/E2UYEQntEj5AQLsC?=
+ =?us-ascii?Q?d/LTpZMkIaHrRQkRhpZ0ntrjo3LuG7H0ZvP/inSHOE2q20R63lAX3H8H0hSR?=
+ =?us-ascii?Q?jF3P7zp5bENMCDmPxMaP3x5nozzJAOziGBzKyKt791Tyf1b0FBCoXxzR/EBQ?=
+ =?us-ascii?Q?F/HV5hjmbRII/p7r4ow+hRYE3zfXIrlL09SLlkryh5uygsORcyKDQaBMXMrm?=
+ =?us-ascii?Q?/Vq1npp8mcVQDiSPNzoeMDFGQOGQZQLTscttWrKtb720to81Y4K5uymwAu5C?=
+ =?us-ascii?Q?jfgRPskgmT3QyujfY81PddjvpBm77dQjxwISRm7uDdDBJRdO9GKIHV3xbw0q?=
+ =?us-ascii?Q?5sar6R9xs/JidAnapey66UHAp8M4r0Zhynjdyejsn6AZKjNdU0++VXrCFdSL?=
+ =?us-ascii?Q?dhHpWqFpo3MpElm0JV+Di8KzfHTW9SOpuH7DA0hRQdJBeNu5uBkjA5SN5KPQ?=
+ =?us-ascii?Q?43eUVGIYhMQ5F5uf/eg1h+dx1mF4Agoz97HOwSsjDXfxGuDNWCL/5FTR4aa9?=
+ =?us-ascii?Q?Srptthw+6AsA/68ph0w9b8Hq14kLufoTuEppw8dPSAuejxf2a/jieFwykMBw?=
+ =?us-ascii?Q?hTSI29pxqaHVu9xC9IOaO7+lxWqky/21ctLm8/3PyQcaXzFy5+bWofwZcV35?=
+ =?us-ascii?Q?VnLhqOIUFSfM/S48wzCT93xL4KNdOdGIBeTpnGIlOk5LNUz5IIM8EBJPFNfR?=
+ =?us-ascii?Q?ApvfyT8VMj+sIdjfXyQPeJP1P24SpMgDLmqpHs15IrQGBzemFQWXZlNZexPY?=
+ =?us-ascii?Q?K3UNscxp1s8AR3a9LegSKiyXISkXcJXJlPhpnq/u0DpAs1p5qykLqj3cwu2q?=
+ =?us-ascii?Q?+wSucmuEFBKxphZ4Rq0vhb6+j5K0oY7CuJy5J1svLsniwjWLtzzDH/LGKI4P?=
+ =?us-ascii?Q?uTQ7XZN3u+tAAR7UW54GGL2shLBzTo8dxhQHTARw13NfVQFcHCeA8vMKft+j?=
+ =?us-ascii?Q?oe1QaCc5uP+6MQaZRzKirywmrxaosyyR28EeUuBwYr0C62iaCNpkx6tSZs6N?=
+ =?us-ascii?Q?+NWolf69MmmdWJVPLDejStOgvcz6dtcc9BfTC4N8xuOYOfiLXD/kr3aQ4mvG?=
+ =?us-ascii?Q?hLtQnh5vIRtyKlTh/LBVvpHQz8r1U1HhaHw31iQ4ITJ3O9ZSv+OdRyAoAVDr?=
+ =?us-ascii?Q?BmL1rgNlgYTqYdpsmY5FI+zn91FlZh6h+7ptjXQNns8pc7Xj6LyehZaMPBRa?=
+ =?us-ascii?Q?8rgRXnafXOMsjEVFyrYO5YBuB4+VSSoB10EhZAs9GMlJifU7I+ZixTAS+exw?=
+ =?us-ascii?Q?1xIsHyllVZ7gMxCQ2Sipqi93kFm70lSox+Hn00cQ5uM/iWUqjXnYGxcU23h/?=
+ =?us-ascii?Q?eEeEq/o8X1JXMQ78DmYsDKtTbFn1mzlwpkGmEubmmqHUnb7TCBwYFDlsMywj?=
+ =?us-ascii?Q?GeNQGOH9EmvRa+dH15WcP5xGN7+PEqt92QYbTWfrugGAO7jkr0YbS8SpjfY0?=
+ =?us-ascii?Q?fqpS2sctaMI0bBkEcmKH4nEb9g4U3F4r5RplmttAxjUvquQn7u8PfBN0Iz7C?=
+ =?us-ascii?Q?fS1tO5lD7xkbGlc/JBTkjzKFUKKlfi0=3D?=
+X-OriginatorOrg: processmission.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d0e23333-1885-44ae-6194-08df55d30a9d
+X-MS-Exchange-CrossTenant-AuthSource: TYNPR02MB9351.apcprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 09:01:41.6335 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: e0544bf7-9765-4630-ab69-0b266dc2169c
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Oe7vUsJA/TRUNPcbHbqSxiZuzypw31IcqgDcxlVR9JZe4tp8Pt1cjxnqT4EouEpx4w1S0u65gwj4paITK8mXcKEzFnVcei89oZ2zlE7M4Fs=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY0PR02MB6714
+Received-SPF: pass client-ip=2a01:111:f403:c406::3;
+ envelope-from=chao.liu@processmission.com;
+ helo=OS8PR02CU002.outbound.protection.outlook.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Wed, 09 Dec 2026 03:48:07 -0500
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -110,143 +140,57 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-5.0 required=3.0 tests=AC_DIV_BONANZA,BAYES_00,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---00000000000071784c06622a704c
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+On Mon,  7 Dec 2026 09:34:59 -0700 Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com> wrote:
 
-https://github.com/qemu/qemu/commit/c7093e3704ab5d0bef4fa44fb6fa76ff5565c89=
-f
+> Recent riscv64 toolchains, like gcc 15.2 from Ubuntu 26.04 or Debian
+> testing, ship a libc targeting RVA23. Tests statically linked against
+> it are killed by SIGILL when they run on a plain rv64 cpu, which lacks
+> some of the RVA23 extensions.
+> 
+> Use the rva23u64 cpu instead.
+> 
+> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4473
+> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4474
+> Signed-off-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+Reviewed-by: Chao Liu <chao.liu@processmission.com>
 
-Commit c7093e37 enables MO_ATOM_WITHIN16 for the x86-64 TCG host backend
-and cites Intel SDM Vol. 3A =C2=A711.1.1. What architectural guarantee are =
-we
-relying on for AMD hosts?
+Thanks,
+Chao
+> ---
+>  tests/tcg/riscv64/meson.build | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/tests/tcg/riscv64/meson.build b/tests/tcg/riscv64/meson.build
+> index 0766f4e3ff0..68157aceec5 100644
+> --- a/tests/tcg/riscv64/meson.build
+> +++ b/tests/tcg/riscv64/meson.build
+> @@ -7,11 +7,11 @@ tests += tcg_tests['multiarch-linux-user']['tests']
+>  
+>  tests += {
+>    'noexec.c': {},
+> -  'test-aes.c': {'qemu_args': ['-cpu', 'rv64,zk=on']},
+> +  'test-aes.c': {'qemu_args': ['-cpu', 'rva23u64,zk=on']},
+>    'test-div.c': {},
+>    'test-fcvtmod.c': {
+>      'cflags': ['-march=rv64imafdc'],
+> -    'qemu_args': ['-cpu', 'rv64,d=true,zfa=true'],
+> +    'qemu_args': ['-cpu', 'rva23u64'],
+>    },
+>    'test-noc.S': {
+>      'cflags': ['-nostdlib'],
+> -- 
+> 2.53.0
+> 
+> 
+> 
 
-Consider mov rax, [rdi+4] and mov [rdi+4], rax with rdi aligned to 16 bytes
-and pointing to ordinary WB RAM. The 8-byte operand crosses an aligned
-8-byte boundary and fits wholly inside one aligned 16-byte block. Intel=E2=
-=80=99s
-scalar cache-line guarantee covers this.
-
-but AMD=E2=80=99s APM describes a different guarantee in Vol. 2, =C2=A77.3.=
-2
-(publication 24593, rev. 3.46):
-
-Cacheable, naturally-aligned single loads or stores of up to a quadword are
-atomic on any processor model, as are misaligned loads or stores of less
-than a quadword that are contained entirely within a naturally-aligned
-quadword. Misaligned load or store accesses typically incur a small latency
-penalty. Model-specific relaxations of this quadword atomicity boundary,
-with respect to this latency penalty, may be found in a given processor's
-Software Optimization Guide.
-
-Misaligned accesses can be subject to interleaved accesses from other
-processors or cache-coherent devices which can result in unintended
-behavior. Atomicity for misaligned accesses can be achieved where necessary
-by using the XCHG instruction or any suitable LOCK-prefixed instruction.
-
-Processors that report CPUID Fn0000_0001_ECX[AVX](bit 28) =3D 1 extend the
-atomicity for cacheable, naturally-aligned single loads or stores from a
-quadword to a double quadword.
-
-
-Section 7.3.2 limits the AVX extension to naturally aligned accesses. Its
-baseline guarantee for misaligned accesses requires the operand to fit
-inside one naturally aligned 8-byte block. The 8-byte MOV at offset 4 falls
-outside both guarantees in that section, even on an AVX-capable AMD
-processor.
-
-Is there a published AMD guarantee for single-copy atomicity of ordinary
-2-, 4-, and 8-byte MOV loads and stores whose operands fit in one aligned
-16-byte block of WB memory? If the guarantee is family-specific, which
-families are covered and how should a JIT identify them? If someone on the
-list has an AMD architecture contact, could you route this question to them=
-?
-
-A published guarantee would give QEMU and other emulators a basis for using
-a single scalar MOV for these accesses. If existing CPUs can only be
-covered by family-specific documentation, a CPUID-enumerated guarantee on
-future CPUs would let JITs select the same lowering directly.
-
---00000000000071784c06622a704c
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><a href=3D"https://github.com/qemu/qemu/commit/c7093e3704a=
-b5d0bef4fa44fb6fa76ff5565c89f">https://github.com/qemu/qemu/commit/c7093e37=
-04ab5d0bef4fa44fb6fa76ff5565c89f</a><br><span style=3D"background-color:tra=
-nsparent"><br>Commit </span><code dir=3D"ltr" style=3D"background-color:tra=
-nsparent">c7093e37</code><span style=3D"background-color:transparent"> enab=
-les </span><code dir=3D"ltr" style=3D"background-color:transparent">MO_ATOM=
-_WITHIN16</code><span style=3D"background-color:transparent"> for the x86-6=
-4 TCG host backend and cites Intel SDM Vol. 3A =C2=A711.1.1. What architect=
-ural guarantee are we relying on for AMD hosts?<br></span><span style=3D"ba=
-ckground-color:transparent"><br>Consider </span><code dir=3D"ltr" style=3D"=
-background-color:transparent">mov rax, [rdi+4]</code><span style=3D"backgro=
-und-color:transparent"> and </span><code dir=3D"ltr" style=3D"background-co=
-lor:transparent">mov [rdi+4], rax</code><span style=3D"background-color:tra=
-nsparent"> with </span><code dir=3D"ltr" style=3D"background-color:transpar=
-ent">rdi</code><span style=3D"background-color:transparent"> aligned to 16 =
-bytes and pointing to ordinary WB RAM. The 8-byte operand crosses an aligne=
-d 8-byte boundary and fits wholly inside one aligned 16-byte block. Intel=
-=E2=80=99s scalar cache-line guarantee covers this.<br></span><span style=
-=3D"background-color:transparent"><p>but AMD=E2=80=99s APM describes a diff=
-erent guarantee in Vol. 2, =C2=A77.3.2 (publication 24593, rev. 3.46)<span =
-style=3D"background-color:transparent">:</span></p></span><blockquote style=
-=3D"margin:0 0 0 40px;border:none;padding:0px"><span style=3D"background-co=
-lor:transparent"><div style=3D"text-align:left"><span style=3D"background-c=
-olor:transparent">Cacheable, naturally-aligned single loads or stores of up=
- to a quadword are atomic on any processor=C2=A0</span><span style=3D"backg=
-round-color:transparent">model, as are misaligned loads or stores of less t=
-han a quadword that are contained entirely within a=C2=A0</span><span style=
-=3D"background-color:transparent">naturally-aligned quadword. Misaligned lo=
-ad or store accesses typically incur a small latency penalty.=C2=A0<span st=
-yle=3D"background-color:transparent">Model-specific relaxations of this qua=
-dword atomicity boundary, with respect to this latency penalty,=C2=A0</span=
-><span style=3D"background-color:transparent">may be found in a given proce=
-ssor&#39;s Software Optimization Guide.<br><br></span></span></div></span><=
-span style=3D"background-color:transparent"><div style=3D"text-align:left">=
-<span style=3D"background-color:transparent">Misaligned accesses can be sub=
-ject to interleaved accesses from other processors or cache-coherent=C2=A0<=
-/span><span style=3D"background-color:transparent">devices which can result=
- in unintended behavior. Atomicity for misaligned accesses can be achieved=
-=C2=A0</span><span style=3D"background-color:transparent">where necessary b=
-y using the XCHG instruction or any suitable LOCK-prefixed instruction.</sp=
-an></div></span><span style=3D"background-color:transparent"><div style=3D"=
-text-align:left"><span style=3D"background-color:transparent"><br>Processor=
-s that report CPUID Fn0000_0001_ECX[AVX](bit 28) =3D 1 extend the atomicity=
- for=C2=A0</span><span style=3D"background-color:transparent">cacheable, na=
-turally-aligned single loads or stores from a quadword to a double quadword=
-.</span></div></span></blockquote><span style=3D"background-color:transpare=
-nt"><br><div><div><div><div><div><div><div><div><div><div><div><div><div><d=
-iv><div><div><div><p>Section 7.3.2 limits the AVX extension to naturally al=
-igned accesses. Its baseline guarantee for misaligned accesses requires the=
- operand to fit inside one naturally aligned 8-byte block. The 8-byte <code=
- dir=3D"ltr">MOV</code> at offset 4 falls outside both guarantees in that s=
-ection, even on an AVX-capable AMD processor.</p><p><span style=3D"backgrou=
-nd-color:transparent">Is there a published AMD guarantee for single-copy at=
-omicity of ordinary 2-, 4-, and 8-byte </span><code dir=3D"ltr" style=3D"ba=
-ckground-color:transparent">MOV</code><span style=3D"background-color:trans=
-parent"> loads and stores whose operands fit in one aligned 16-byte block o=
-f WB memory? If the guarantee is family-specific, which families are covere=
-d and how should a JIT identify them? If someone on the list has an AMD arc=
-hitecture contact, could you route this question to them?</span></p></div><=
-/div></div></div></div></div></div></div></div></div></div></div></div></di=
-v></div></div></div></span><span style=3D"background-color:transparent"><br=
->A published guarantee would give QEMU and other emulators a basis for usin=
-g a single scalar </span><code dir=3D"ltr" style=3D"background-color:transp=
-arent">MOV</code><span style=3D"background-color:transparent"> for these ac=
-cesses. If existing CPUs can only be covered by family-specific documentati=
-on, a CPUID-enumerated guarantee on future CPUs would let JITs select the s=
-ame lowering directly.</span><h3></h3></div>
-
---00000000000071784c06622a704c--
+Sent using hkml (https://github.com/sjp38/hackermail)
 
