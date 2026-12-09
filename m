@@ -1,88 +1,88 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FF25606A31A
-	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 18:22:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A37FA606A31D
+	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 18:22:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=k/vETUrF
+	dkim=pass (2048-bit key) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=YapXsE+D
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nongnu.org;
 	 s=lists1p-gnu-org; h=From:MIME-Version:References:In-Reply-To:Date:Subject:
-	To; bh=p1ZzyPisYhz8g9i5EqcThbYrNf8dnOlRUiXnptrMSJI=; b=k/vETUrFYplM3OK94FBP7a
-	Jb4J4Y+HuFqbX2opMfsTGi7iNSQRNUivzpjnKGWHAguhQlN9lmpkpQQlLGf2irJIYki4SaYRuU29W
-	XUMlE6ceEM/JFzZz1Y2N8byGxZib3q4f8HjqLK+XZcgJPz9r1rceLlAGnHJi1hkmpnyUNFOn7zb0l
-	P9ZQuRxIs/lqB6lOdw4rlQBv7zARwuryGufA3qyEZm4RsthCHxZIiEUAQ0NgrSaTUddmmWMONXyEb
-	QAt69QpQPeDAPF4kWxUoV7GScAeggtyM0vL1NyzglgZ3hyjyG2vJJCXPN81NlXZQch0fofUSGZ5Yg
-	/OFSVLoDabQQ==;
+	To; bh=4j//4DujZ8oJJnJESwNTq7e+ArvhHT0j3833mXIMHL0=; b=YapXsE+DCY/g1kC+Qbv2rE
+	NwXiU6SxPbzlmp/5lUD29g+7cmWojf0EqBv9ST77+y37lkpZvDeoKgRNS5QS398+Jhp5gdHifEn5d
+	JeKzY1TQnr7/A+EYp2dx4MCbV06FTnp2RQxcFfEM8MpLelpQzizSuuPh77mBnaSCYriO9zvBj5S6l
+	mG/QNbStqUbwSvWcZ6+Shr1wb9z7Fn8Cjf5mTuSK2XVDv3c10AVEdVmZZkayOU4LSibcrOmZuM+Ha
+	RfXn6NiGfqUuV/PSxrv2l/1kG5VTeeUvdotrWM3MUszCtBzJUlLx+49xM69mrG614E2WLv0ZpEATV
+	32YMp3b9XiiA==;
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbMIi-00043h-PO; Wed, 09 Dec 2026 13:22:03 -0500
+	id 1xbMHu-0003e4-Fk; Wed, 09 Dec 2026 13:21:10 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <eblot.ml@gmail.com>)
- id 1xbMI1-0003l9-Bf
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 13:21:17 -0500
-Received: from mail-wr1-f52.google.com ([209.85.221.52])
+ id 1xbMHs-0003bw-I1
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 13:21:08 -0500
+Received: from mail-wm1-f42.google.com ([209.85.128.42])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <eblot.ml@gmail.com>)
- id 1xbMHy-0003xc-R2
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 13:21:17 -0500
-Received: by mail-wr1-f52.google.com with SMTP id
- ffacd0b85a97d-4c84abcb549so1076318f8f.1
- for <qemu-devel@nongnu.org>; Wed, 09 Dec 2026 10:21:14 -0800 (PST)
+ id 1xbMHp-0003Jt-TN
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 13:21:08 -0500
+Received: by mail-wm1-f42.google.com with SMTP id
+ 5b1f17b1804b1-4bba5e17cbeso10401215e9.1
+ for <qemu-devel@nongnu.org>; Wed, 09 Dec 2026 10:21:05 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796840473; x=1797445273;
+ d=1e100.net; s=20260707; t=1796840464; x=1797445264;
  h=user-agent:content-transfer-encoding:content-type:mime-version
  :references:in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=p1ZzyPisYhz8g9i5EqcThbYrNf8dnOlRUiXnptrMSJI=;
- b=n/z3e70MTamsPxujBQxb08gtApTumKAz8cwVP4fHTey0rtzHO7/CJ7Rwhg1HuiITcB
- O/c5BYBOyMDB+4cBbdzgO02Pc1zVI/6tDAFoB9L+c4K294ZCf/9F4mLgMrPK7tFe/bmF
- sKg3Iv5vZuiskWGRQdwq+omx4Xe0qzN8i+r6ndo07j/NNMtv//6pvsYpsdqhvQcUZtJn
- gKX2tqYcIoeVaAOlBroByZskwpamtQFRXA7xPz26kCKpE3hTwbTJHrO9wKMH6IXtQr9/
- qXqbCb/7lSf4YQGyllvvCAHQNBv89AmBzTJE2VeCjJKvXwyEsAretaA6H2CX+/R0Y3ex
- 1u4w==
+ bh=4j//4DujZ8oJJnJESwNTq7e+ArvhHT0j3833mXIMHL0=;
+ b=pbaDjK7keZL9fHQnTDEAjSz3qfis0ugPSarFsCcm6Y8L/4N/MYi1Kub2UHnfw6TpxF
+ gGky/4L7pPWbbxVZ0vtPkas1q3x3cGqk2fH+LEnIk+SeiKsH3by+ZOui3gvX7UIOPijq
+ qJu4lfglTXAWa+jnlmR3d4qxnhvDLMSKvI88isFClXCj06Kn2A6S8mr2tECHEOIdvvsz
+ UJrQ4fcbe57tv0UszjyoTht8TLKuHBfGTFYAldg8CLMaZyUlADBp8iw4xDfvU5ibtt0v
+ eEI65gDG404s8C4UlwUnPINX9VeOyw0IQh0qR7BP/9kYRtApyUiVTHAuMbqrN57FD8w0
+ eL/A==
 X-Forwarded-Encrypted: i=1;
- AL+hErFIYvZ/U0wu/Q2yS+S0ZnA8R02+8nJ9CaSWLJkMmE4JNXEABLS4LJzEvoY5jU0gkQ9HhfeSFpb7G3OG@nongnu.org
-X-Gm-Message-State: AB4q+uF+NSjh8MeSwoFkmI6NkNrVBgeCQ4ckXN/5X09G56fRzErSufB5
- URedDuK04OS7tBPG/GpGSSOk98ezmo4LjmkDqyPu2Qz+nDzwLNRuHj32
-X-Gm-Gg: AZFdTZfF4ibhrbc0ZUIrRKr/irKOjFcyEVK9HXsMVXIyPbMDA9brfPUZou7SeDrfgm2
- A6XHIbl39techNom8QPGzPmi7Sj+FQ+2q0+1Ng0AMHTifTzB4c2S99BOisDbwFvZT6OQMtABrrt
- Ty7Q1qEMW9NaGwVfILzr/+6/8rGtl+Dd8IMr0Xz5zIebuK9vysceeDCityuKQFoG6YWi6um6C7H
- 3iztnTVl0I6lxetWrb0rc3cN725fN+LviPJPrQ/icqXm5fpCfdAd7OKM3LqIrI0tCZTY1/XCtZr
- D7mwqj1DYzC7KR8UBRDqiBxkexWhpFWHtriTJJ+87Y6RPTJFKKu1ltNi+vjNHtDH+sbppcSM+B5
- QkDCREAK5MT2HbxyWkA2KnePKH8HnJPsyTFMcPuTCrwHaKNTy8LUOXnwbFEWMRLGRFBsoKsi1bu
- nE9WRaYYemqgGCBlr4GwXXJgtKF941j941Je0k3weZb9llGWX3u1eFf7l5Q4EW7KZWxoo6acvMi
- Ra8VuloioEGUdExYdHQ4nzhVUqxlXQ5rHvgtvc7HVDjum6Us0L6EbuVRjNYcdaeisUX4rSIskFg
- 4lVvnoiL5zEpCtrx8VI24dSyEsPpuJiL9F4v+KOEbW6gmPaEzTj7BP/lTLP4a+a6
-X-Received: by 2002:a05:6000:1cf:b0:4a6:d298:8328 with SMTP id
- ffacd0b85a97d-4e04d345afcmr4943940f8f.54.1796840473146; 
- Wed, 09 Dec 2026 10:21:13 -0800 (PST)
+ AL+hErHsz3MU3llwFkvp8GjM/xjyc76UZnqcjKPqucAiLsfRz/0UOJs8bPu5QPPkGMBj/cY1ngY6TdQG/y5F@nongnu.org
+X-Gm-Message-State: APuU4Z8YvNaGx2fTHM3t90H1kkr3qZb4sn+yyQfwJsGbnRUvQhtOOX84
+ U6Mc84lvEsHL+7ye+oj1vFS6IKtj8zNatZWoCxmi6H2usV+/m0rB72tU
+X-Gm-Gg: AZFdTZeHkU1Dvt0kY4MvtNtxFCdPyHNZHmsT3Ew15nLeqi4rd0bp7szC920xEb48t83
+ l2GJDRUAPedBfDAe/fBv8mpbkQ1PrfJojSKr8hhYzB5CDuDVJ0qTSlPHe5jYAMpQdMElPO6HBOM
+ TrJEqnTEmv3XpXA69iHsnSGC2kM9Nstmd9J447dFpPBVDmfyMRqeanHYz2N4FBqfIEIlqdDDctY
+ Iob/nbQw2QAdRIeuOOWgx9O9kuIMUuQCOMcGSd1IpRZ1XmNTt9lGMy+sdiL/2ifZkWKCYQxKUds
+ s6mxi2p/TmSTIuwApPIMG7+GlQm6+TryrezQCVegGoKJev3wUJqpnPEtcVDh53zZ/cMqB08mnOK
+ 7+LDd31gvGd8g4mmzFxERJaLe3lPrbMFBus1RLLJ/br7fVxlZPMpt0mG4DIMaOY6qnPgyHmdnB5
+ r850eD1JdEkxDgs/VOm8pBj0vJk/s/obxqAJk15lD0SQyaWAbqy5770GPJPwr5mnkghRSG3rw74
+ CtGRugM6/Wff8qk7wKd9MzaFKC3MdyvdYqoJwI1jX67XwNY99HMwLpEEJfpR9t5aBE+klt/hjN2
+ 58bQOk38CblWjEemPHwGdil7P2IZZd/y5q3XIClHKeAVNEKRlPaXS75D/s2Shuw=
+X-Received: by 2002:a05:600c:3114:b0:4a3:59c9:a756 with SMTP id
+ 5b1f17b1804b1-4bc0ed14be8mr72188255e9.6.1796840464253; 
+ Wed, 09 Dec 2026 10:21:04 -0800 (PST)
 Received: from localhost (31-38-191-99.abo.bbox.fr. [31.38.191.99])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e027be5a66sm8047824f8f.10.2026.12.09.10.21.12
+ 5b1f17b1804b1-4bc0f1cca7esm50676285e9.2.2026.12.09.10.21.03
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 09 Dec 2026 10:21:12 -0800 (PST)
+ Wed, 09 Dec 2026 10:21:03 -0800 (PST)
 To: Mark Cave-Ayland <mark.caveayland@nutanix.com>
 Cc: armbru@redhat.com, clg@kaod.org, jamin_lin@aspeedtech.com,
  kane_chen@aspeedtech.com, milesg@linux.ibm.com, npiggin@gmail.com,
  adityag@linux.ibm.com, harshpb@linux.ibm.com, qemu-devel@nongnu.org,
  qemu-arm@nongnu.org, qemu-ppc@nongnu.org
-Subject: Re: [PATCH 19/27] hw/gpio/pca9552.c: prepare pca95xx_{gpio,
- led}_update_pin_input() to accept lower pin counts
+Subject: Re: [PATCH 04/27] hw/gpio/pca9552.c: move LED chip autoincrement
+ warning to pca955x_autoinc()
 Date: Wed, 9 Dec 2026 18:17:35 +0000
-Message-ID: <reevu.1796840255.535206000.40792.24@free.fr>
-In-Reply-To: <20261208170322.2021845-20-mark.caveayland@nutanix.com>
+Message-ID: <reevu.1796840255.533986000.40792.17@free.fr>
+In-Reply-To: <20261208170322.2021845-5-mark.caveayland@nutanix.com>
 References: <20261208170322.2021845-1-mark.caveayland@nutanix.com>
- <20261208170322.2021845-20-mark.caveayland@nutanix.com>
+ <20261208170322.2021845-5-mark.caveayland@nutanix.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 User-Agent: reevu/0.1.0
-Received-SPF: pass client-ip=209.85.221.52; envelope-from=eblot.ml@gmail.com;
- helo=mail-wr1-f52.google.com
+Received-SPF: pass client-ip=209.85.128.42; envelope-from=eblot.ml@gmail.com;
+ helo=mail-wm1-f42.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -90,7 +90,7 @@ X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9,
  FREEMAIL_FORGED_FROMDOMAIN=0.001, FREEMAIL_FROM=0.001,
  HEADER_FROM_DIFFERENT_DOMAINS=0.001, RCVD_IN_DNSWL_NONE=-0.0001,
  RCVD_IN_MSPIKE_H2=0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -106,33 +106,53 @@ From:  Emmanuel Blot via qemu development <qemu-devel@nongnu.org>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 8 Dec 2026 17:00:16 +0000, Mark Cave-Ayland wrote:
-> The functions are currently hardcoded to assume 16 GPIO input pins across 2 8-bit
-> registers, but this will change in future.
->
+On Tue, 8 Dec 2026 17:00:01 +0000, Mark Cave-Ayland wrote:
 > Signed-off-by: Mark Cave-Ayland <mark.caveayland@nutanix.com>
+
+Please explain why the warning is moved:
+presumably so a later patch can turn autoinc into a per-class hook and
+drop has_led_support?
+
 > diff --git a/hw/gpio/pca9552.c b/hw/gpio/pca9552.c
-> index f1dc7ac9a1..d6183d5f83 100644
+> index bde9b80ec6..3808de3995 100644
 > --- a/hw/gpio/pca9552.c
 > +++ b/hw/gpio/pca9552.c
-> @@ -206,14 +207,17 @@ static void pca95xx_gpio_update_pin_input(PCA95xxState *s)
->      int i;
+> @@ -281,6 +281,22 @@ static void pca955x_autoinc(PCA95xxState *s)
+>          return;
+>      }
 >  
->      for (i = 0; i < k->pin_count; i++) {
-> -        uint8_t input_reg = PCA9535_INPUT0 + (i / 8);
-> +        uint8_t input_reg = pca95xx_get_regs_offset(s, PCA95XX_INPUT0) +
+> +    /*
+> +     * From the Specs:
+> +     *
+> +     *     Important Note: When a Read sequence is initiated and the
+> +     *     AI bit is set to Logic Level 1, the Read Sequence MUST
+> +     *     start by a register different from 0.
+> +     *
+> +     * I don't know what should be done in this case, so throw an
+> +     * error.
+> +     */
+> +    if (s->pointer == PCA9552_AUTOINC) {
 
-nit: pca95xx_get_regs_offset(), which itself relies on
-PCA95XX_GET_CLASS, is now called up to three times for every pin. Maybe
-use local variable(s) and just add i/8. The same applies to
-pca95xx_led_update_pin_input().
+pca955x_autoinc() is called from pca955x_send() as well as
+pca955x_recv(). The datasheet note quoted above only applies to read
+sequences. A normal write sequence that starts at register 0 with AI set
+(command 0x10) will now log a spurious LOG_GUEST_ERROR.
 
-nit: The line breaks are placed inconsistently with the '+'.
+> +        qemu_log_mask(LOG_GUEST_ERROR,
+> +                      "%s: Autoincrement read starting with register 0\n",
+
+nit: After the move, __func__ reports pca955x_autoinc instead of
+pca955x_recv, which is less helpful to anyone reading the guest-error
+log.
+
+This patch changes behaviour. pca955x_autoinc() is called from
+pca955x_send(), so the "read starting with register 0" warning also
+applies to writes.
 
 Emmanuel.
 
