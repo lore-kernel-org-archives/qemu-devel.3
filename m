@@ -1,53 +1,54 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 297D9606A31D
-	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 08:35:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C138606A32D
+	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 08:42:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kaod.org header.i=@kaod.org header.a=rsa-sha256 header.s=ovhmo393970-selector1 header.b=atR0eGvX
+	dkim=pass (2048-bit key, unprotected) header.d=kaod.org header.i=@kaod.org header.a=rsa-sha256 header.s=ovhmo393970-selector1 header.b=f9tofoY/
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbD8u-00040E-0E; Wed, 09 Dec 2026 03:35:16 -0500
+	id 1xbDFk-0005ca-Fr; Wed, 09 Dec 2026 03:42:20 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@kaod.org>) id 1xbD8r-0003yQ-UQ
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 03:35:14 -0500
-Received: from smtpout5.mo537.mail-out.ovh.net ([51.210.91.24])
+ (Exim 4.90_1) (envelope-from <clg@kaod.org>) id 1xbDFf-0005cD-8v
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 03:42:16 -0500
+Received: from smtpout7.mo540.mail-out.ovh.net ([51.210.91.56])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@kaod.org>) id 1xbD8o-0002n5-4L
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 03:35:13 -0500
-Received: from director4.derp.mail-out.ovh.net
- (director4.derp.mail-out.ovh.net [79.137.60.37])
- by mo537.mail-out.ovh.net (Postfix) with ESMTPS id 4jkq025B3Bz489d;
- Wed,  9 Dec 2026 08:34:58 +0000 (UTC)
-Received: from director4.derp.mail-out.ovh.net
- (director4.derp.mail-out.ovh.net. [127.0.0.1])
- by director4.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
- for <alistair@alistair23.me>; Wed,  9 Dec 2026 08:34:58 +0000 (UTC)
-Received: from mta11.priv.ovhmail-u2.ea.mail.ovh.net (unknown [10.110.37.169])
- by director4.derp.mail-out.ovh.net (Postfix) with ESMTPS id
- 4jkq023zd7z1xsk; Wed,  9 Dec 2026 08:34:58 +0000 (UTC)
-Received: from kaod.org (unknown [10.1.6.7])
+ (Exim 4.90_1) (envelope-from <clg@kaod.org>) id 1xbDFd-00066a-5f
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 03:42:14 -0500
+Received: from director1.derp.mail-out.ovh.net
+ (director1.derp.mail-out.ovh.net [79.137.60.221])
+ by mo540.mail-out.ovh.net (Postfix) with ESMTPS id 4jkq8K2fzmz461g;
+ Wed,  9 Dec 2026 08:42:09 +0000 (UTC)
+Received: from director1.derp.mail-out.ovh.net
+ (director1.derp.mail-out.ovh.net. [127.0.0.1])
+ by director1.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
+ for <alanosong@163.com>; Wed,  9 Dec 2026 08:42:09 +0000 (UTC)
+Received: from mta2.priv.ovhmail-u2.ea.mail.ovh.net (unknown [10.110.168.57])
+ by director1.derp.mail-out.ovh.net (Postfix) with ESMTPS id
+ 4jkq8K1YLwz6NFj; Wed,  9 Dec 2026 08:42:09 +0000 (UTC)
+Received: from kaod.org (unknown [10.1.6.5])
  (Authenticated sender: clg@kaod.org)
- by mta11.priv.ovhmail-u2.ea.mail.ovh.net (Postfix) with ESMTPSA id
- 1576A2404415; Wed,  9 Dec 2026 08:34:58 +0000 (UTC)
+ by mta2.priv.ovhmail-u2.ea.mail.ovh.net (Postfix) with ESMTPSA id ABF18942253; 
+ Wed,  9 Dec 2026 08:42:08 +0000 (UTC)
 Authentication-Results: garm.ovh; auth=pass
- (GARM-105G0062c648067-0f36-4a34-8f78-f95aa5d903b6,
+ (GARM-102R0047d22e500-3b35-4519-961a-7e18a9753e09,
  F94B52937F78B90EDFFA2762F005D174D72B1E37) smtp.auth=clg@kaod.org
 X-OVh-ClientIp: 82.64.250.170
-Message-ID: <016d79f4-767c-4930-9a3d-9fb0a30f54a1@kaod.org>
-Date: Wed, 9 Dec 2026 09:34:57 +0100
+Message-ID: <651bc916-ebf0-4b05-8c21-b14e3fe8a0d0@kaod.org>
+Date: Wed, 9 Dec 2026 09:42:08 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 05/12] hw/block: m25p80: Limit Byte Program commands to
- one byte
-To: Bin Meng <bin.meng@processmission.com>, QEMU <qemu-devel@nongnu.org>
-Cc: Alistair Francis <alistair@alistair23.me>, Hanna Reitz
- <hreitz@redhat.com>, Kevin Wolf <kwolf@redhat.com>, qemu-block@nongnu.org
-References: <20261209005639.2765223-1-bin.meng@processmission.com>
- <20261209005639.2765223-6-bin.meng@processmission.com>
+Subject: Re: [PATCH 1/2] hw/i2c/designware: Let qbus name i2c buses
+To: Joel Stanley <joel@jms.id.au>, Chris Rauer <crauer@google.com>,
+ Alano Song <alanosong@163.com>
+Cc: Alistair Francis <alistair.francis@wdc.com>, qemu-devel@nongnu.org,
+ Corey Minyard <cminyard@mvista.com>,
+ Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+References: <20261209021026.11731-1-joel@jms.id.au>
+ <20261209021026.11731-2-joel@jms.id.au>
 From: =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@kaod.org>
 Content-Language: en-US, fr
 Autocrypt: addr=clg@kaod.org; keydata=
@@ -92,30 +93,30 @@ Autocrypt: addr=clg@kaod.org; keydata=
  3GlqivBNkmYsHYSlFsbxc37E1HpTEaSWsGfAHQoPn9qrDJgsgcbBVc1gkUT6hnxShKPp4Pls
  ZVMNjvPAnr5TEBgHkk54HQRhhwcYv1T2QumQizDiU6iOrUzBThaMhZO3i927SG2DwWDVzZlt
  KrCMD1aMPvb3NU8FOYRhNmIFR3fcalYr+9gDuVKe8BVz4atMOoktmt0GWTOC8P4=
-In-Reply-To: <20261209005639.2765223-6-bin.meng@processmission.com>
+In-Reply-To: <20261209021026.11731-2-joel@jms.id.au>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-x-ovh-tracer-id: 1347139240855579787
+Content-Transfer-Encoding: 7bit
+x-ovh-tracer-id: 1468454954782731273
 X-VR-SPAMSTATE: OK
 X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTFJxw7VVxHYWjj6cecAssGVJyHZ+4PYT6S6kj8v7LwUvPJbXeEGNxySOzZDutgsSiN2wuwnBBb/SNiHK5YPqWnmhOFPCwmm2nkcKJN9GnlVcO+2Nwrg2wILOLxRmbBbMJWzk8oNPT1PESpzNtIWOwnY3VmgUkINMQjxAb/XLWuja31H2qy4vtt4/+Jjzpy5AsMeuwxzuwY419UzxrNL52a3MfHLAabBHMPejFaQsXPYDPib77DnwHNyjUUspyrzN5kuDGcsrEwfRD3tn5TCpBIj0s0LZXbckRUALVlogHzn2cTObfDr47QQhSF7WHpCwe98ykGsN7eXTDh2kDEzMFebQKxmTwax79JAPGtf/DtgGKe+iYSgqaIl3c7zXmFKlcLj72QYbRa/sm1YvOLPssP1/DODH79IKvwK1VoPpK52TMyokXEuRkZVA/Rq1Ul4CQn+HdaWOnsA1hzixfYOGoqC4oMS3LluID82rv2tYJ6YMWqaMia6KWxlM4tilM94Jdbd5eOy1erSP3fbcz7zq8bSmZc4gia7+AVPGBI1aL1d4yVwX8IJ2p7OgGMlLqo7p1WeVKoBJgOYZlRU5CCjbPdbtBguv5lt1d8vf2LluxcBhbsiYoi2tYV4nCrSPdDI4dfFSssyylz/7rwnTXcdHke8j6pXAphpo7MiYNQLCDE3qQ
-DKIM-Signature: a=rsa-sha256; bh=KjfR0Abo/pPo4J6Djz08PdN0Hlnhxj8Zj1l+D5N0FXI=; 
+X-VR-SPAMCAUSE: dmFkZTGcCVI7I8E6hN6hdNIlN/ZXb1YT+4Z2UmMLWD2MJ4cXOuIliwvq1GLgNIjrfivsn5bTFHetsqYCY8G/5Ahq/Y97B2aMzwh01xwqGS6Y3nZ+P1E5Bl5vr8SZO26OnJTZ2KCzy53X4NK4r+GMZ1jCuTLeWNW2OmoB0ESSIV2PtRehEG/UVkRXi8F8qEv+ct0Z+eQ4gNFO5RNoovi9FQ0G+7VcDGAZ4BTsXBOrGFKmarcvv9UvV44v8DlpAOtZe3wTHQudmyhEBDs0u+ql6mvh9vUfP862LHUU5X2u4hB5Ft/Xkr1KbA1uVbbyVFoo92ehCu/QIKGsPZ2WT2C9IZZsy6N7Gx9iFumkwR0nAn/H2mWrrVYGx9AUjWIroFTO3gBRUnwoxeszAE3pgRjjaNRuukouDtZa5WHEyd9lveF0c72mErqszF4BaNk5ZAj3MSSOOGmwQzCofYWWQ2MdK3a90ZwraOaV9DvwI5ELv5iXhsMnfQqocfCC3nRHDyML6AlWGU6cUSlHt76sctTuj/SDlFRl3CDZsIPbWIopcn0itFbZjiuDgSepCDuGFWI3Rb4pUKP4hve//h2jkaFHS5yoboWLUXuKvwzmncUP3DhQkJ2vynvDdPr7Br2+TFt2io6IXLXITqbWL3RhRe8BBq4hSZDl09iazB06OSfeiw1EJ16sJA
+DKIM-Signature: a=rsa-sha256; bh=frQob4nD8TNTFUJjBESaPCtI1gFZCcbnq7PPxXrKcSc=; 
  c=relaxed/relaxed; d=kaod.org; h=From; s=ovhmo393970-selector1;
- t=1796805298; v=1;
- b=atR0eGvXaS707MYncXnsB1uCpH2rbMU0SCbL1B1piJDJyVFUvDjdqr/mWcbCyf/vlNg4m2Ev
- SrCcyTXEe+/taI0wWK0gApGzBgE0wLWT5mkpem0qmsMljbRy31BLYV6x7EuYMfJbwdDISj97zRi
- 87G6yfFUw7PcyMIoTaYjRdtSfBzpFHteO1NSqgkaFXfY4DnBShRocoWS3gSDZzGhfI7whjiioty
- i3Kr8HajkRFHoc1DxaXnteFFeD49PCFqedn6ZgsIR7DCqme3Zn4FpScGSCHVQWdi8Asdl28XquM
- JvR4HOv9m+lkhPGfrSGGvDCdr9UktFAft/k4R/syPbYBA==
-Received-SPF: pass client-ip=51.210.91.24; envelope-from=clg@kaod.org;
- helo=smtpout5.mo537.mail-out.ovh.net
+ t=1796805730; v=1;
+ b=f9tofoY/ge6/eYHrf36qzn+4AQ8frYK09ErZ5m4fEL1xXtB/LOSHOYIBAssxNGWJuzNZenCB
+ Z/q30X5GNtBQZTqKCuPi7ImVwK9I7kyK+OhCiun/TgVJsC7vZRympNCfifBJV5Wd7sREVQObzZ+
+ Y/B5bPrwixg+YANXoV8ELjhcx8eCIonwPGMuWQiy6thlLJOUigl1kgyUFMpcSBglYgNwxWbPpgU
+ s8UP97vXUnYcfd5BrlsQbT1iAmLdBd0qokL92OGm1GAKpCT07MwxC1KXy6UPITpE1PHwfaibLTX
+ G3HP7C5GYDBa+smfQjsXaU8kecJF0ECI9IYCrF7GaqS8g==
+Received-SPF: pass client-ip=51.210.91.56; envelope-from=clg@kaod.org;
+ helo=smtpout7.mo540.mail-out.ovh.net
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -135,120 +136,44 @@ X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/9/26 01:56, Bin Meng wrote:
-> AT26F004 and the supported SST25 devices program one byte with opcode
-> 0x02. Treating them as 256-byte page devices writes additional payload
-> into neighbouring bytes.
+On 12/9/26 03:10, Joel Stanley wrote:
+> Currently all buses are given the name "i2c-bus". On the command line
+> the last bus added wins, making it impossible to refer to other buses.
 > 
-> Set their program unit to one byte and ignore remaining payload until
-> chip select is released. This follows AT26F004's specified behaviour.
-> 
-> Fixes: 82a2499011a7 ("m25p80: Initial implementation of SPI flash device")
-> Signed-off-by: Bin Meng <bin.meng@processmission.com>
-> Tested-by: Cédric Le Goater <clg@kaod.org>
-> 
-> ---
-> 
-> Changes in v2:
-> - Clear WEL after byte programming enters STATE_IGNORING_DATA
-> 
->   hw/block/m25p80.c | 43 +++++++++++++++++++++++++++++++------------
->   1 file changed, 31 insertions(+), 12 deletions(-)
-> 
-> diff --git a/hw/block/m25p80.c b/hw/block/m25p80.c
-> index f534c13da9c..ba8923ffbb0 100644
-> --- a/hw/block/m25p80.c
-> +++ b/hw/block/m25p80.c
-> @@ -183,7 +183,8 @@ static const FlashPartInfo known_devices[] = {
->       { INFO("at25df321a",  0x1f4701,      0,  64 << 10,  64, ER_4K) },
->       { INFO("at25df641",   0x1f4800,      0,  64 << 10, 128, ER_4K) },
->   
-> -    { INFO("at26f004",    0x1f0400,      0,  64 << 10,   8, ER_4K) },
-> +    { INFO("at26f004",    0x1f0400,      0,  64 << 10,   8, ER_4K),
-> +      .page_size = 1 },
->       { INFO("at26df081a",  0x1f4501,      0,  64 << 10,  16, ER_4K) },
->       { INFO("at26df161a",  0x1f4601,      0,  64 << 10,  32, ER_4K) },
->       { INFO("at26df321",   0x1f4700,      0,  64 << 10,  64, ER_4K) },
-> @@ -315,15 +316,24 @@ static const FlashPartInfo known_devices[] = {
->       { INFO6("s70fs01gs",    0x010221, 0x4d0081, 256 << 10, 512, 0) },
->   
->       /* SST -- large erase sizes are "overlays", "sectors" are 4<< 10 */
-> -    { INFO("sst25vf040b", 0xbf258d,      0,  64 << 10,   8, ER_4K) },
-> -    { INFO("sst25vf080b", 0xbf258e,      0,  64 << 10,  16, ER_4K) },
-> -    { INFO("sst25vf016b", 0xbf2541,      0,  64 << 10,  32, ER_4K) },
-> -    { INFO("sst25vf032b", 0xbf254a,      0,  64 << 10,  64, ER_4K) },
-> -    { INFO("sst25wf512",  0xbf2501,      0,  64 << 10,   1, ER_4K) },
-> -    { INFO("sst25wf010",  0xbf2502,      0,  64 << 10,   2, ER_4K) },
-> -    { INFO("sst25wf020",  0xbf2503,      0,  64 << 10,   4, ER_4K) },
-> -    { INFO("sst25wf040",  0xbf2504,      0,  64 << 10,   8, ER_4K) },
-> -    { INFO("sst25wf080",  0xbf2505,      0,  64 << 10,  16, ER_4K) },
-> +    { INFO("sst25vf040b", 0xbf258d,      0,  64 << 10,   8, ER_4K),
-> +      .page_size = 1 },
-> +    { INFO("sst25vf080b", 0xbf258e,      0,  64 << 10,  16, ER_4K),
-> +      .page_size = 1 },
-> +    { INFO("sst25vf016b", 0xbf2541,      0,  64 << 10,  32, ER_4K),
-> +      .page_size = 1 },
-> +    { INFO("sst25vf032b", 0xbf254a,      0,  64 << 10,  64, ER_4K),
-> +      .page_size = 1 },
-> +    { INFO("sst25wf512",  0xbf2501,      0,  64 << 10,   1, ER_4K),
-> +      .page_size = 1 },
-> +    { INFO("sst25wf010",  0xbf2502,      0,  64 << 10,   2, ER_4K),
-> +      .page_size = 1 },
-> +    { INFO("sst25wf020",  0xbf2503,      0,  64 << 10,   4, ER_4K),
-> +      .page_size = 1 },
-> +    { INFO("sst25wf040",  0xbf2504,      0,  64 << 10,   8, ER_4K),
-> +      .page_size = 1 },
-> +    { INFO("sst25wf080",  0xbf2505,      0,  64 << 10,  16, ER_4K),
-> +      .page_size = 1 },
->   
->       /* ST Microelectronics -- newer production may have feature updates */
->       { INFO("m25p05",      0x202010,      0,  32 << 10,   2, 0) },
-> @@ -466,6 +476,7 @@ typedef enum {
->       STATE_COLLECTING_VAR_LEN_DATA,
->       STATE_READING_DATA,
->       STATE_READING_SFDP,
-> +    STATE_IGNORING_DATA,
->   } CMDState;
->   
->   typedef enum {
-> @@ -1610,7 +1621,8 @@ static int m25p80_cs(SSIPeripheral *ss, bool select)
->               complete_collecting_data(s);
->           }
->           /* Deassert WEL at the end of a non-AAI page program */
-> -        if (s->state == STATE_PAGE_PROGRAM && !s->aai_enable) {
-> +        if ((s->state == STATE_PAGE_PROGRAM ||
-> +             s->state == STATE_IGNORING_DATA) && !s->aai_enable) {
->               s->write_enable = false;
->           }
->           s->len = 0;
-> @@ -1638,7 +1650,11 @@ static uint32_t m25p80_transfer8(SSIPeripheral *ss, uint32_t tx)
->       case STATE_PAGE_PROGRAM:
->           trace_m25p80_page_program(s, s->cur_addr, (uint8_t)tx);
->           flash_write8(s, s->cur_addr, (uint8_t)tx);
-> -        s->cur_addr = (s->cur_addr + 1) & (s->size - 1);
-> +        if (s->cmd_in_progress != AAI_WP && s->pi->page_size == 1) {
-> +            s->state = STATE_IGNORING_DATA;
-> +        } else {
-> +            s->cur_addr = (s->cur_addr + 1) & (s->size - 1);
-> +        }
->   
->           if (get_man(s) == MAN_SST && s->aai_enable && s->cur_addr == 0) {
->               /*
-> @@ -1708,6 +1724,9 @@ static uint32_t m25p80_transfer8(SSIPeripheral *ss, uint32_t tx)
->           s->cur_addr = (s->cur_addr + 1) & (M25P80_SFDP_MAX_SIZE - 1);
->           break;
->   
-> +    case STATE_IGNORING_DATA:
-> +        break;
-> +
->       default:
->       case STATE_IDLE:
->           decode_new_cmd(s, (uint8_t)tx);
+> Instead pass NULL and qbus will give them a unique name, numbered in the
+> order they are registered.
 
-Reviewed-by: Cédric Le Goater <clg@kaod.org>
+The bus name appears on the QEMU CLI:
 
-Thanks,
+   -device ...,bus=<path>,
+   device_add bus=...
+
+So, today, it's a user visible change for the machine tt-atlantis.
+Are there functional tests using such controllers ? It not, I guess
+it's OK.
 
 C.
+
+
+> 
+> Fixes: 8dd2e138bec7 ("hw/i2c: Add DesignWare I2C Controller")
+> Signed-off-by: Joel Stanley <joel@jms.id.au>
+> ---
+>   hw/i2c/designware_i2c.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/hw/i2c/designware_i2c.c b/hw/i2c/designware_i2c.c
+> index daa9714cb7..4aa4e01d32 100644
+> --- a/hw/i2c/designware_i2c.c
+> +++ b/hw/i2c/designware_i2c.c
+> @@ -697,7 +697,7 @@ static void designware_i2c_instance_init(Object *obj)
+>   
+>       fifo8_create(&s->rx_fifo, DESIGNWARE_I2C_RX_FIFO_SIZE);
+>   
+> -    s->bus = i2c_init_bus(DEVICE(s), "i2c-bus");
+> +    s->bus = i2c_init_bus(DEVICE(s), NULL);
+>   
+>       memory_region_init(&s->iomem, obj, TYPE_DESIGNWARE_I2C, 4 * KiB);
+>       reg_array = register_init_block32(DEVICE(obj), designware_i2c_regs_info,
 
 
