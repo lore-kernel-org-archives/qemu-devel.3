@@ -1,72 +1,72 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78A87606A31A
-	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 20:19:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 878B8606A31A
+	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 20:19:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=BiTEISGO
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=PN+7Wn6C
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbO6b-0005hd-CH; Wed, 09 Dec 2026 15:17:37 -0500
+	id 1xbO6p-0006Jm-9N; Wed, 09 Dec 2026 15:17:51 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
- id 1xbO5u-0005KG-GN
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 15:16:54 -0500
-Received: from mail-pl1-x629.google.com ([2607:f8b0:4864:20::629])
+ id 1xbO5z-0005O3-Cn
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 15:17:00 -0500
+Received: from mail-pl1-x633.google.com ([2607:f8b0:4864:20::633])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
- id 1xbO5r-0001jZ-Qx
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 15:16:54 -0500
-Received: by mail-pl1-x629.google.com with SMTP id
- d9443c01a7336-2f0481b35c9so9932535ad.0
- for <qemu-devel@nongnu.org>; Wed, 09 Dec 2026 12:16:51 -0800 (PST)
+ id 1xbO5x-0001lU-EM
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 15:16:59 -0500
+Received: by mail-pl1-x633.google.com with SMTP id
+ d9443c01a7336-2f0414c1062so9325985ad.2
+ for <qemu-devel@nongnu.org>; Wed, 09 Dec 2026 12:16:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796847410; x=1797452210; darn=nongnu.org;
+ d=linaro.org; s=google; t=1796847416; x=1797452216; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=UlcZohw+mOCF48OuQpLKGjUrUqfIofsmYZvgLPiU6cw=;
- b=BiTEISGOyqgTfRlh0aLfe+TZxgLMuqu4slgIktYwmJ4jo67s5SNyyVCybuYrX+A+ui
- qVuCoaemfIykt+QtBl3y3FANUhE2/MTCi0TfOcfSDn6wUqRLJT0qa1R1NlhRuO6+zWpH
- btTIsYw72Lh5AzSr9KzNR/kb0hY2ZWBLcUaz2inCiLGQV+8noOjLDqBvf92LZg+X2FfX
- x5cSlMN0TEEgSglBvN9dNeSbloGPK0nquoP096Gt+QbnARKM7oIGzDdAtY/pcmWdRzVO
- ES8R9W32QGlyjK8CDZip9odPilGVNnbJbb27vzlSgBTZU6P8xRMP69flEFahTQ5f9IAO
- DueA==
+ bh=2v6GFCmmyVopOT4+6X7oJautrva+0tDipmVQjAHAiYU=;
+ b=PN+7Wn6CF+dpi/rIP4Fj+xB0WgThwlYY722+L5QEYLK6mRyyGkT7ASy+tkjSpeC3uu
+ UrKgcPHO/GvoIZXetX2ammsXFPEj2lcMvI+eYunc2qmPAz97nvXZr4cZiRsesdNTtZ/5
+ Pu5DhiRSTv3vPTtjkMBVsj2zAP9RBtZOeQTW0wHvyO0/MgYYCMLi8EmSy+/X6ptw+0jA
+ UXDANlNXv9ef2Eg8Tfyfhvm9oauYrXzW/MzJNSeVH6SwnvtD2VIU+f3EHX5fmBwIM6KN
+ o9VMlS5E28UmtNDtaHUd8IpaMPWg0ztYgsyWNBBS+lBeofRI6zLwcgGUQBRzR6TT8n3S
+ N9JQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796847410; x=1797452210;
+ d=1e100.net; s=20260707; t=1796847416; x=1797452216;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=UlcZohw+mOCF48OuQpLKGjUrUqfIofsmYZvgLPiU6cw=;
- b=FWVoIR0P9Isagrh5CGwbi5ajLAKIuy+IyncFF+i3Jut2nT4S1aUKcrWnDkm0CGqz6B
- IYTlAjIQIa6dLoeNt8sQC9Aw7GXkzHN8QPtIdxWq4//xFB8ogb3tZwxRFCXDDtD+/rk1
- V9x90cXtC7cFPGesxi36T6b5DPB/jHsATZM7mkOnOLwhog+uHb7Id01FEt0X2h7Hn/fP
- uKt4m/lQ6InfFd6susbjHq3ZHTVOGMgzVofNacxJK+FKfdJdi2HhRIcyzeCngdJYLzoH
- yVuuNO/MH8cmB+pCbKQrLH4hET23mDu5aKZr1fjfWkk8LfkR0xnH/RKeCXA4tVqsmS2u
- wLRg==
-X-Gm-Message-State: AB4q+uF6hd7UwDo9KxKYb6j4THpvhUm3rjaApmlyvCaNndsFEYt7T1Ra
- /gG3kNBkW3CfIg4o06Q3PMCk2mGY/yE6P8n7miGvbshJBqqUx+DUx2soy15NRPqaRZE=
-X-Gm-Gg: AZFdTZcVJabRbStac02kBsg+RQ7jOwTm5fGLhP85p/PCwUF6ofj7JrzyXIfYP6OnOrK
- fq9LqoRQ9Ebpx1KZJmCvjkt0VHIJKNA+n0vSLunVW+DPz9mfWD1vToz5CJoXE//JP5sgt50AkCF
- jqNqbKizsjqVfm/h2Us/cyNJB0zXdnLFdbjxDJL2CMPA+Ua1SawJKjWq3G83CS+HdpbhGmf+EtL
- r6SQMFw80dsKVT9lXpGVZ7jHJuZXCchY3JzXbY+0mLiPOUoYKPGLsAzFkSDao4vke879dArO/YK
- T7YLBuiaNT8BSAwLiUDCaTj7PXdohg+DcAnNJtef6gj67yg0GjHTME77+F9U3XqqiTLNBHL9xjZ
- Z36mjyhmranLtkx5UQyTZKJEWPfrWcgKnsuTDliYAOrQJvF7j+dMFp9xkpCq7KfQ2moQI7KcHPM
- CV/gqeat8nibm8fvbssRcZxwaQv4hi3/cY9RlhBDGBIjL5mlkNjmq2OLrw1afFrJF/pM6guST/W
- xQ3RZoaJcAU+vVjYxlcGhwkkpD3OHbrv58OW+aHqQqOHyYTd+xgeUJjJYN5ixnNU2GzfWANjcBR
- ZAUbWd5ZOcigjR8YZqXRAXpmpulURBHp8jyHkETHCIcOQY5FcqgTSwg4k0I/cXBA7Xnb7Ez4n+d
- 0
-X-Received: by 2002:a17:902:d48f:b0:2f3:fd5a:8d3 with SMTP id
- d9443c01a7336-2f42c576c49mr37235445ad.67.1796847410096; 
- Wed, 09 Dec 2026 12:16:50 -0800 (PST)
+ bh=2v6GFCmmyVopOT4+6X7oJautrva+0tDipmVQjAHAiYU=;
+ b=yjWykG6hNbg6ZCQOOGxTeCgJcRHff1AEIh1eOmffmBmv/OJ2wvLCaqYH8xovjFdNsd
+ Z29DzDzZsdAH2f1ON5yNuQgRW5ZOkkDqACBSfVL2p0MowgzoYPWRFqs8hl4Evd5cKfXi
+ ASN3ZN74Q8KFI6cq4cASmTh2huYgM6/OM0gBP2e81PlfX2Ri3SHz2TlVD7vHAfCi9uB1
+ nl/aJcXE8OZOFCVZuWV9WyjgEoEF7Bx8LBGcAaFqKUaJJ5n8DSSyAdAfqRgV3NgH6ktJ
+ nD7QGqJXOoSDSmmlCl4QHmMxIcAy9uubYVeTVjIfnWniu08z+uV+r+lPfDKgbY3xuA7q
+ 6/BQ==
+X-Gm-Message-State: AB4q+uHIz7vz0D3Eu/ULbwnjE6eIq4RHa35H3iGvELOkXFW0fsEYeTyz
+ +/DvwsijGHT2NskbYGaia1A6y63vKlL4ZGDrJ9B5006rB5RCe+QIAME8cGGhiKoTvN8=
+X-Gm-Gg: AZFdTZdN4xC42tJ2YHXP9yUaM3RkvADtvZ2Y0Nnxizqtfxv6BP3B02iIYZEYtzcY1Pa
+ M3RPXBXVumUYAI4QCiImF79HFShvEkKUJEzuwj2t21yfEkgq2C+a8c3/ksECUyqd2tI6iGzH+8n
+ /V6Lq2kAwL97LxYpk+FiBbtztV2/6SH/mWd+f6ucktpVpW371w0M4QH/4YlVgKvdgNDrM9aj8QM
+ ER/k8Oqfnii+GvgXtb6Ix58UweyP3CfF0V00b07y0e90oKAw426yHyAff7HZkAgyaY+2EFqBh5u
+ 1FyBriKEWdjTIiuAZ4bAlZ6KOPBq5D5j4xKeTlc8oW/9gijtMILe8sWcOf/hTpDwQd4htpEz9f8
+ P6iia++W3xWD/yJgCbbmRZPY3RLWRxVk33GJOO2bd1T2AWEoeXlRqU+++jIjZwtq0hu9cKRalBl
+ f4bogEP5VVZvDno7JSIA2H7S/qHOI+KUZNvmVosqBmIGJTvZgtJPBVZHnw0OlzFIHRkwdOKjY0D
+ /ZvTxwV12MgedyvtrE6lSObI3Npx4Ut1orIoMc2zrwO4wbDh8r0+G/Go1wJytwhGmolCCXg5NSZ
+ TJbqPbLvf6ioAtY7UU9hpx1ZOEGYlaq0ZFEyyMlXGiXT/DKgEzNQw4ykiGk0BxDwiYbdVjw2qM3
+ s
+X-Received: by 2002:a17:903:8cc:b0:2f3:ca00:8b22 with SMTP id
+ d9443c01a7336-2f42c5586a1mr35435935ad.65.1796847415964; 
+ Wed, 09 Dec 2026 12:16:55 -0800 (PST)
 Received: from p14s.cg.shawcable.net
  ([2604:3d09:148c:c800:e9f1:78b2:5f84:ec43])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f42c331a4dsm23896295ad.6.2026.12.09.12.16.48
+ d9443c01a7336-2f42c331a4dsm23896295ad.6.2026.12.09.12.16.54
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 09 Dec 2026 12:16:49 -0800 (PST)
+ Wed, 09 Dec 2026 12:16:55 -0800 (PST)
 From: Mathieu Poirier <mathieu.poirier@linaro.org>
 To: berrange@redhat.com, kchamart@redhat.com,
  pierrick.bouvier@oss.qualcomm.com, peter.maydell@linaro.org,
@@ -76,25 +76,25 @@ To: berrange@redhat.com, kchamart@redhat.com,
 Cc: qemu-devel@nongnu.org,
 	qemu-arm@nongnu.org,
 	kvm@vger.kernel.org
-Subject: [PATCH v7 14/24] target/arm/cpu: Don't adjust virtual counter for
- Realms
-Date: Wed,  9 Dec 2026 14:16:17 -0600
-Message-ID: <20261209201627.358877-15-mathieu.poirier@linaro.org>
+Subject: [PATCH v7 18/24] hw/arm/virt: Disable DTB randomness for confidential
+ VMs
+Date: Wed,  9 Dec 2026 14:16:21 -0600
+Message-ID: <20261209201627.358877-19-mathieu.poirier@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261209201627.358877-1-mathieu.poirier@linaro.org>
 References: <20261209201627.358877-1-mathieu.poirier@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::629;
- envelope-from=mathieu.poirier@linaro.org; helo=mail-pl1-x629.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::633;
+ envelope-from=mathieu.poirier@linaro.org; helo=mail-pl1-x633.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -114,66 +114,165 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When working with Realms, setting the virtual counter register
-(KVM_REG_ARM_TIMER_CNT) is not allowed by the kernel, someting that
-results in the Realm aborting as prescribed by function
-kvm_arm_put_virtual_time().
+From: Jean-Philippe Brucker <jean-philippe@linaro.org>
 
-As such, automatically set cpu->kvm_adjvtime to false when working
-with a Realm and prevent command line argument "kvm-no-adjvtime" from
-modifying the configuration.
+The dtb-randomness feature, which adds random seeds to the DTB, isn't
+really compatible with confidential VMs since it randomizes the Realm
+Initial Measurement. Enabling it is not an error, but it prevents
+attestation. It also isn't useful to a Realm, which doesn't trust host
+input.
 
+Currently the feature is automatically enabled, unless the user disables
+it on the command-line. Change it to OnOffAuto, and automatically
+disable it for confidential VMs, unless the user explicitly enables it.
+
+Signed-off-by: Jean-Philippe Brucker <jean-philippe@linaro.org>
 Signed-off-by: Mathieu Poirier <mathieu.poirier@linaro.org>
 ---
- target/arm/kvm.c | 24 ++++++++++++++++++++++--
- 1 file changed, 22 insertions(+), 2 deletions(-)
+ docs/system/arm/virt.rst |  9 +++++----
+ hw/arm/virt.c            | 43 ++++++++++++++++++++++++++--------------
+ include/hw/arm/virt.h    |  2 +-
+ 3 files changed, 34 insertions(+), 20 deletions(-)
 
-diff --git a/target/arm/kvm.c b/target/arm/kvm.c
-index 572d0e294b1c..a292e6e96f87 100644
---- a/target/arm/kvm.c
-+++ b/target/arm/kvm.c
-@@ -584,7 +584,22 @@ static bool kvm_no_adjvtime_get(Object *obj, Error **errp)
+diff --git a/docs/system/arm/virt.rst b/docs/system/arm/virt.rst
+index 5f6dd1797862..9882b842ddd5 100644
+--- a/docs/system/arm/virt.rst
++++ b/docs/system/arm/virt.rst
+@@ -238,10 +238,11 @@ dtb-randomness
+   rng-seed and kaslr-seed nodes (in both "/chosen" and
+   "/secure-chosen") to use for features like the random number
+   generator and address space randomisation. The default is
+-  ``on``. You will want to disable it if your trusted boot chain
+-  will verify the DTB it is passed, since this option causes the
+-  DTB to be non-deterministic. It would be the responsibility of
+-  the firmware to come up with a seed and pass it on if it wants to.
++  ``off`` for confidential VMs, and ``on`` otherwise. You will want
++  to disable it if your trusted boot chain will verify the DTB it is
++  passed, since this option causes the DTB to be non-deterministic.
++  It would be the responsibility of the firmware to come up with a
++  seed and pass it on if it wants to.
  
- static void kvm_no_adjvtime_set(Object *obj, bool value, Error **errp)
+ dtb-kaslr-seed
+   A deprecated synonym for dtb-randomness.
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index 9dd89f39a044..9d53ed4d51ca 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -410,6 +410,7 @@ static int gic_fdt_irq_type_spi(const VirtMachineState *vms)
+ 
+ static void create_fdt(VirtMachineState *vms)
  {
--    ARM_CPU(obj)->kvm_adjvtime = !value;
-+    MachineState *ms = MACHINE(qdev_get_machine());
-+
-+    if (!ms->cgs) {
-+        ARM_CPU(obj)->kvm_adjvtime = !value;
-+    }
-+
++    bool dtb_randomness = true;
+     MachineState *ms = MACHINE(vms);
+     int nb_numa_nodes = ms->numa_state->num_nodes;
+     void *fdt = create_device_tree(&vms->fdt_size);
+@@ -419,6 +420,16 @@ static void create_fdt(VirtMachineState *vms)
+         exit(1);
+     }
+ 
 +    /*
-+     * Management of KVM_REG_ARM_TIMER_CNT is done by the RMM, no need
-+     * to take care of it.
++     * Including random data in the DTB causes random intial measurement on CCA,
++     * so disable it for confidential VMs.
 +     */
-+    if (!value) {
-+        error_report("Adjustement of the virtual counter is "
-+                     "incompatible with '--object rme-guest', disabling.");
++    if (vms->dtb_randomness == ON_OFF_AUTO_OFF ||
++        (vms->dtb_randomness == ON_OFF_AUTO_AUTO &&
++         virt_machine_is_confidential(vms))) {
++        dtb_randomness = false;
 +    }
 +
-+    return;
+     ms->fdt = fdt;
+ 
+     /* Header */
+@@ -440,13 +451,13 @@ static void create_fdt(VirtMachineState *vms)
+ 
+     /* /chosen must exist for load_dtb to fill in necessary properties later */
+     qemu_fdt_add_subnode(fdt, "/chosen");
+-    if (vms->dtb_randomness) {
++    if (dtb_randomness) {
+         create_randomness(ms, "/chosen");
+     }
+ 
+     if (vms->secure) {
+         qemu_fdt_add_subnode(fdt, "/secure-chosen");
+-        if (vms->dtb_randomness) {
++        if (dtb_randomness) {
+             create_randomness(ms, "/secure-chosen");
+         }
+     }
+@@ -3523,18 +3534,21 @@ static void virt_set_virtio_transports(Object *obj, Visitor *v,
+     vms->virtio_transports = transports;
  }
  
- static bool kvm_steal_time_get(Object *obj, Error **errp)
-@@ -622,11 +637,16 @@ static void kvm_set_psci_version(Object *obj, const char *value, Error **errp)
- /* KVM VCPU properties should be prefixed with "kvm-". */
- void kvm_arm_add_vcpu_properties(ARMCPU *cpu)
+-static bool virt_get_dtb_randomness(Object *obj, Error **errp)
++static void virt_get_dtb_randomness(Object *obj, Visitor *v, const char *name,
++                                    void *opaque, Error **errp)
  {
-+    MachineState *ms = MACHINE(qdev_get_machine());
-     CPUARMState *env = &cpu->env;
-     Object *obj = OBJECT(cpu);
+     VirtMachineState *vms = VIRT_MACHINE(obj);
++    OnOffAuto dtb_randomness = vms->dtb_randomness;
  
-     if (arm_feature(env, ARM_FEATURE_GENERIC_TIMER)) {
--        cpu->kvm_adjvtime = true;
-+        /*
-+         * Management of KVM_REG_ARM_TIMER_CNT is done by the RMM when
-+         * a Realm is instantiated, no need to take care of it.
-+         */
-+        cpu->kvm_adjvtime = ms->cgs ? false : true;
-         object_property_add_bool(obj, "kvm-no-adjvtime", kvm_no_adjvtime_get,
-                                  kvm_no_adjvtime_set);
-         object_property_set_description(obj, "kvm-no-adjvtime",
+-    return vms->dtb_randomness;
++    visit_type_OnOffAuto(v, name, &dtb_randomness, errp);
+ }
+ 
+-static void virt_set_dtb_randomness(Object *obj, bool value, Error **errp)
++static void virt_set_dtb_randomness(Object *obj, Visitor *v, const char *name,
++                                    void *opaque, Error **errp)
+ {
+     VirtMachineState *vms = VIRT_MACHINE(obj);
+ 
+-    vms->dtb_randomness = value;
++    visit_type_OnOffAuto(v, name, &vms->dtb_randomness, errp);
+ }
+ 
+ static char *virt_get_oem_id(Object *obj, Error **errp)
+@@ -4352,16 +4366,18 @@ static void virt_machine_class_init(ObjectClass *oc, const void *data)
+                                           "Set MSI settings. "
+                                           "Valid values are auto, gicv2m, its and off");
+ 
+-    object_class_property_add_bool(oc, "dtb-randomness",
+-                                   virt_get_dtb_randomness,
+-                                   virt_set_dtb_randomness);
++    object_class_property_add(oc, "dtb-randomness", "OnOffAuto",
++                              &OnOffAuto_type_info,
++                              virt_get_dtb_randomness, virt_set_dtb_randomness,
++                              NULL, NULL);
+     object_class_property_set_description(oc, "dtb-randomness",
+                                           "Set off to disable passing random or "
+                                           "non-deterministic dtb nodes to guest");
+ 
+-    object_class_property_add_bool(oc, "dtb-kaslr-seed",
+-                                   virt_get_dtb_randomness,
+-                                   virt_set_dtb_randomness);
++    object_class_property_add(oc, "dtb-kaslr-seed", "OnOffAuto",
++                              &OnOffAuto_type_info,
++                              virt_get_dtb_randomness, virt_set_dtb_randomness,
++                              NULL, NULL);
+     object_class_property_set_description(oc, "dtb-kaslr-seed",
+                                           "Deprecated synonym of dtb-randomness");
+ 
+@@ -4424,9 +4440,6 @@ static void virt_instance_init(Object *obj)
+     /* MTE is disabled by default.  */
+     vms->mte = false;
+ 
+-    /* Supply kaslr-seed and rng-seed by default */
+-    vms->dtb_randomness = true;
+-
+     vms->irqmap = a15irqmap;
+ 
+     vms->virtio_transports = NUM_VIRTIO_TRANSPORTS;
+diff --git a/include/hw/arm/virt.h b/include/hw/arm/virt.h
+index 22e66d1a113c..d4c1aa04f664 100644
+--- a/include/hw/arm/virt.h
++++ b/include/hw/arm/virt.h
+@@ -176,7 +176,7 @@ struct VirtMachineState {
+     bool virt;
+     bool ras;
+     bool mte;
+-    bool dtb_randomness;
++    OnOffAuto dtb_randomness;
+     bool second_ns_uart_present;
+     OnOffAuto acpi;
+     VirtGICType gic_version;
 -- 
 2.53.0
 
