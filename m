@@ -1,68 +1,101 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55344606A31D
-	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 03:03:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC2C6606A32F
+	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 04:18:27 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z+nEHMDW
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xb7wv-00032O-2r; Tue, 08 Dec 2026 22:02:33 -0500
+	id 1xb97c-0006Mc-EQ; Tue, 08 Dec 2026 23:17:40 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <maobibo@loongson.cn>)
- id 1xb7ws-00031w-Sp
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 22:02:30 -0500
-Received: from mail.loongson.cn ([114.242.206.163])
- by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <maobibo@loongson.cn>) id 1xb7wp-0004ot-T9
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 22:02:30 -0500
-Received: from loongson.cn (unknown [10.40.46.54])
- by gateway (Coremail) with SMTP id _____8DxTtPAxBhrXfEmAA--.3134S3;
- Wed, 09 Dec 2026 11:02:24 +0800 (CST)
-Received: from fedora.loongson.cn (unknown [127.0.0.1])
- by front1 (Coremail) with SMTP id qMiowJDxxMyxxBhrTLw6AA--.22683S3;
- Wed, 09 Dec 2026 11:02:20 +0800 (CST)
-From: Bibo Mao <maobibo@loongson.cn>
-To: Song Gao <17746591750@163.com>
-Cc: Xianglai Li <lixianglai@loongson.cn>,
- Jiaxun Yang <jiaxun.yang@flygoat.com>,
- "Michael S . Tsirkin" <mst@redhat.com>,
- Igor Mammedov <imammedo@redhat.com>, Ani Sinha <anisinha@redhat.com>,
- qemu-devel@nongnu.org
-Subject: [PATCH v2 5/5] target/loongarch: Add ACPI PCI hotplug support
-Date: Wed,  9 Dec 2026 11:03:34 +0800
-Message-ID: <20261209030334.760670-6-maobibo@loongson.cn>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261209030334.760670-1-maobibo@loongson.cn>
-References: <20261209030334.760670-1-maobibo@loongson.cn>
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xb97a-0006MT-Tt
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 23:17:38 -0500
+Received: from mail-pg1-x532.google.com ([2607:f8b0:4864:20::532])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xb97Z-0000fo-9y
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 23:17:38 -0500
+Received: by mail-pg1-x532.google.com with SMTP id
+ 41be03b00d2f7-ce14e15a4b4so206467a12.1
+ for <qemu-devel@nongnu.org>; Tue, 08 Dec 2026 20:17:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796789855; x=1797394655; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=7Vnz/bVleDz8uJjOb+spu37YQH8IbLgKPjGpHQMHGoc=;
+ b=Z+nEHMDWbzBUt9T490N6TXFbn2+TFmntrzh+iQ7CkuCY5bJInAzLzlGVeE2LU+SyOH
+ kyWQgofckFeUi9XSMJIfpdFKRzvTNBizTrpqmOnawp5mtakc/TqbSjzOdabYslFlYD+5
+ xyPCFLNd4pKdkrPvFMfSbPhp6wCnQSDRrXpwSyMY6UT6g3qWrdOUPaTUDuYbIZ1zb7ZM
+ bYBxY2523wJbhQFnrdANp8uc0EhBMn0GLvohFbm08mecEGcYcLxigau3JAXCoDne+H5H
+ +UUXXp7eFXxFjw+4yJxBJK91MwQWVhzHfBXzh7LCes28vQ8+vowNqIwrR9fzwiK8xW4O
+ z8cg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796789855; x=1797394655;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=7Vnz/bVleDz8uJjOb+spu37YQH8IbLgKPjGpHQMHGoc=;
+ b=a6kcPeVhmEHyo0Bcj3uxEetLnIPfRcTQOXSuYLyewmdkUgMlEq9v2O6yvqicLzOUnq
+ RjGyMTIEkqOOT+qz567J1snBakaYcIInQuy5oKXjGNgRKxG+Pgh/6yC7Utsv5YyR/MEH
+ 8hFbxpB0uK+K2S421gb1i8Sp2iJdTeBR0mL12lCyoD4GxV5bbqV11YusVC3ak8i5Cd+S
+ aYSL3uYU9IgPq0c2QMifWLUF5Zf5Pqy70nPHettK3xCyeO/hO24E38RWmtohfnK1yyvD
+ 8oD+t6ovtCsbxrcguCramD0HVc3nUMEbHEUwOkL9UzlX3YyZgT32Pi2E8hT2KvKqzQsI
+ SDSA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFVmbPIv76ZM8/YlH7qxvOeOMABPdsCDJUYyRkf5AJDxHnoH4kbmh2QoRYmaryxRaprH4cx0xZDKufs@nongnu.org
+X-Gm-Message-State: AB4q+uHOsbWnt2V4ayvgUe7cn6FvBhizrbSY13IKGRH9T6i7VtznGqhi
+ GIy9edOo3WOhbKPOm+SodtMn0njdmo0RZSdMlOhHvPKtT/mRiKvCvla6
+X-Gm-Gg: AZFdTZcPv5JUiQE8gfWiSvUyAkMSW+UcrWSujWovgznLZhyHZmXe5MXwmFXMbq8MEw5
+ 8/XBWQ7BM8SF4ikJxSDLwM/T4zeTbqG4G45nH3hIfyYfeNJBEu+F/XoqHczoBzVTu1Im/Xxi5KJ
+ KVMDr+nD5UF0KVTexWmYVrvUzFcGrnZzlrpJAoVWbnEOV7It2ULjZ6LvL6G1cJb5X7MlRaVJH/M
+ HNhWPvHUVIgP3uGdQjMvCAbL4nCLpiHOcGoAwp85lRvkf6J7yqh1puQcOB0rlhL0uAY4V7i8AJG
+ NB2b18kR4sCO5Q2gZcPCyRPN2Z+oQstHwxbqyEs+dNuA34ZTIsl8vbKZ5thPBPCboIgTtMR1cVT
+ VS+bbCmG5CjPJptzwOXorQ6WvhD+I2xodPrvQG0mETZ+NJukG3cCcd8OS+HkGixyYyJwDkZyUdY
+ wNAEFj1QIQiraJy/t3BeOiMtlC9ER/OxpkMjGQbnRtGir5RUdt9E0EXtotlKOTU+lFzjdqvjWcs
+ +9yd2aQyIsjiGvWGRFEn2oxpCmaarqqQ2Bpuv35TvT4Leg8p3kau8dwLd/aEXYt1PlOZu/jPZ2s
+ GyI4fw7K4WqHiF+uVtPU/RhieXoNRVrsDUdZzjtpdP4X8mrMTLxRpdLZ3PZFGB2JVIk0CQPYqvH
+ MXapON439ACzrbqzdj6Fr1KOqyQLxYJ8=
+X-Received: by 2002:a17:90a:d88c:b0:3b1:3e7a:6d8e with SMTP id
+ 98e67ed59e1d1-3b86f370f77mr1868082a91.10.1796789855300; 
+ Tue, 08 Dec 2026 20:17:35 -0800 (PST)
+Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
+ [2605:bc80:3010:104:21e:67ff:fefd:7034])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b884b0c97asm132569a91.3.2026.12.08.20.17.34
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 08 Dec 2026 20:17:34 -0800 (PST)
+From: =?UTF-8?q?Oscar=20Alejandro=20S=C3=A1nchez=20Lucero?=
+ <aleszlucero@gmail.com>
+To: joel@jms.id.au
+Cc: alanosong@163.com, alistair.francis@wdc.com,
+ asrinivasan@oss.tenstorrent.com, clg@kaod.org, cminyard@mvista.com,
+ crauer@google.com, qemu-devel@nongnu.org,
+ =?UTF-8?q?Oscar=20Alejandro=20S=C3=A1nchez=20Lucero?= <aleszlucero@gmail.com>
+Subject: Re: [PATCH 0/2] hw/i2c/designware: Bus name and FIFO status fixes
+Date: Wed,  9 Dec 2026 04:16:07 +0000
+Message-ID: <20261209041655.3799226-1-aleszlucero@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261209021026.11731-1-joel@jms.id.au>
+References: <20261209021026.11731-1-joel@jms.id.au>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: qMiowJDxxMyxxBhrTLw6AA--.22683S3
-X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
-X-Coremail-Antispam: 1Uk129KBj93XoWxZry8Cr4fXw47AF47AF1fGrX_yoWrAF1rpF
- WkZFs2vr1UWF1xJ393tr98WF15Jrn2ka429F42yr1FkrnrGr18ZF10y3yDuFyYy397Xayq
- 93Z8Gayj9a1kJwcCm3ZEXasCq-sJn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7KY7ZEXa
- sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
- 0xBIdaVrnRJUUUkFb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
- IYs7xG6rWj6s0DM7CIcVAFz4kK6r126r13M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
- e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
- 0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
- 6r4UJVWxJr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27w
- Aqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jw0_WrylYx0Ex4A2jsIE
- 14v26r4j6F4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCF04k20xvY0x
- 0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E
- 7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcV
- C0I7IYx2IY67AKxVW8JVW5JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF
- 04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7
- CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07j5l1kUUUUU=
-Received-SPF: pass client-ip=114.242.206.163; envelope-from=maobibo@loongson.cn;
- helo=mail.loongson.cn
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_NONE=-0.0001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Received-SPF: pass client-ip=2607:f8b0:4864:20::532;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pg1-x532.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -74,123 +107,19 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-PCI hotplug can be based on PCIe hotplug or ACPI hotplug. This patch
-adds ACPI-based PCI hotplug support. By default, PCIe hotplug is used
-for compatibility reasons.
+Hi Joel,
 
-Signed-off-by: Bibo Mao <maobibo@loongson.cn>
----
- hw/loongarch/Kconfig           |  2 ++
- hw/loongarch/virt-acpi-build.c | 20 ++++++++++++++++++++
- hw/loongarch/virt.c            |  9 +++++++++
- include/hw/loongarch/virt.h    |  1 +
- 4 files changed, 32 insertions(+)
+It cleanly builds for riscv64 and arm :). Verified connecting two tmp105 sensors
+simultaneously on different DesignWare I2C buses (i2c-bus.0 and i2c-bus.1)
+of tt-atlantis via QMP, and all 40 tests in npcm7xx_smbus-test pass.
 
-diff --git a/hw/loongarch/Kconfig b/hw/loongarch/Kconfig
-index 8024ddf1f3..74f5666cf6 100644
---- a/hw/loongarch/Kconfig
-+++ b/hw/loongarch/Kconfig
-@@ -20,6 +20,8 @@ config LOONGARCH_VIRT
-     select SMBIOS
-     select ACPI_CPU_HOTPLUG
-     select ACPI_PCI
-+    select ACPI_PCIHP
-+    select ACPI_PCI_BRIDGE
-     select ACPI_HW_REDUCED
-     select FW_CFG_DMA
-     select DIMM
-diff --git a/hw/loongarch/virt-acpi-build.c b/hw/loongarch/virt-acpi-build.c
-index f8911b38fa..be094153d2 100644
---- a/hw/loongarch/virt-acpi-build.c
-+++ b/hw/loongarch/virt-acpi-build.c
-@@ -343,6 +343,8 @@ build_la_ged_aml(Aml *dsdt, MachineState *machine)
-     uint32_t event;
-     LoongArchVirtMachineState *lvms = LOONGARCH_VIRT_MACHINE(machine);
-     CPUHotplugFeatures opts;
-+    Aml *scope;
-+    uint32_t bsel;
- 
-     build_ged_aml(dsdt, "\\_SB."GED_DEVICE,
-                   HOTPLUG_HANDLER(lvms->acpi_ged),
-@@ -366,6 +368,24 @@ build_la_ged_aml(Aml *dsdt, MachineState *machine)
-                        AML_GED_EVT_CPU_SCAN_METHOD, AML_SYSTEM_MEMORY);
-     }
- 
-+    if (event & ACPI_GED_PCI_HOTPLUG_EVT) {
-+        build_acpi_pci_hotplug(dsdt, AML_SYSTEM_MEMORY, VIRT_GED_PCIHP_ADDR);
-+
-+        scope = aml_scope("\\_SB.PCI0");
-+        aml_append(scope, build_pci_bridge_edsm());
-+        build_append_pci_bus_devices(scope, lvms->gpex.bus);
-+        bsel = object_property_get_uint(OBJECT(lvms->gpex.bus),
-+                                        ACPI_PCIHP_PROP_BSEL, &error_abort);
-+        if (bsel != UINT32_MAX) {
-+            build_append_pcihp_slots(scope, lvms->gpex.bus);
-+        }
-+
-+        build_append_pcihp_resources(scope, VIRT_GED_PCIHP_ADDR,
-+                                                 ACPI_PCIHP_SIZE);
-+        build_append_notification_callback(scope, lvms->gpex.bus);
-+        aml_append(dsdt, scope);
-+    }
-+
-     acpi_dsdt_add_power_button(dsdt);
- }
- 
-diff --git a/hw/loongarch/virt.c b/hw/loongarch/virt.c
-index c67dad095a..ec32a284f0 100644
---- a/hw/loongarch/virt.c
-+++ b/hw/loongarch/virt.c
-@@ -277,6 +277,7 @@ static DeviceState *create_acpi_ged(DeviceState *pch_pic,
-     MachineState *ms = MACHINE(lvms);
-     MachineClass *mc = MACHINE_GET_CLASS(lvms);
-     uint32_t event = ACPI_GED_PWR_DOWN_EVT;
-+    bool acpi_pcihp;
- 
-     if (ms->ram_slots) {
-         event |= ACPI_GED_MEM_HOTPLUG_EVT;
-@@ -288,6 +289,8 @@ static DeviceState *create_acpi_ged(DeviceState *pch_pic,
- 
-     dev = qdev_new(TYPE_ACPI_GED);
-     qdev_prop_set_uint32(dev, "ged-event", event);
-+    object_property_set_link(OBJECT(dev), "bus", OBJECT(lvms->gpex.bus),
-+                             &error_fatal);
-     sysbus_realize_and_unref(SYS_BUS_DEVICE(dev), &error_fatal);
- 
-     /* ged event */
-@@ -301,6 +304,12 @@ static DeviceState *create_acpi_ged(DeviceState *pch_pic,
-         sysbus_mmio_map(SYS_BUS_DEVICE(dev), 3, VIRT_GED_CPUHP_ADDR);
-     }
- 
-+    acpi_pcihp = object_property_get_bool(OBJECT(dev),
-+                                          ACPI_PM_PROP_ACPI_PCIHP_BRIDGE, NULL);
-+    if (acpi_pcihp) {
-+        sysbus_mmio_map(SYS_BUS_DEVICE(dev), 4, VIRT_GED_PCIHP_ADDR);
-+    }
-+
-     sysbus_connect_irq(SYS_BUS_DEVICE(dev), 0,
-                        qdev_get_gpio_in(pch_pic, VIRT_SCI_IRQ - VIRT_GSI_BASE));
-     return dev;
-diff --git a/include/hw/loongarch/virt.h b/include/hw/loongarch/virt.h
-index d39a9bbf5d..441bca8bf4 100644
---- a/include/hw/loongarch/virt.h
-+++ b/include/hw/loongarch/virt.h
-@@ -74,6 +74,7 @@
- #define VIRT_GED_MEM_ADDR       QEMU_ALIGN_UP(VIRT_GED_EVT_ADDR + ACPI_GED_EVT_SEL_LEN, 4)
- #define VIRT_GED_REG_ADDR       QEMU_ALIGN_UP(VIRT_GED_MEM_ADDR + MEMORY_HOTPLUG_IO_LEN, 4)
- #define VIRT_GED_CPUHP_ADDR     QEMU_ALIGN_UP(VIRT_GED_REG_ADDR + ACPI_GED_REG_COUNT, 4)
-+#define VIRT_GED_PCIHP_ADDR     QEMU_ALIGN_UP(VIRT_GED_CPUHP_ADDR + ACPI_CPU_HOTPLUG_REG_LEN, 4)
- 
- /*
-  * GSI_BASE is hard-coded with 64 in linux kernel, else kernel fails to boot
--- 
-2.54.0
-
+Tested-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
