@@ -1,27 +1,27 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2790C606A320
-	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 03:03:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55344606A31D
+	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 03:03:36 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xb7xN-0003aG-II; Tue, 08 Dec 2026 22:03:01 -0500
+	id 1xb7wv-00032O-2r; Tue, 08 Dec 2026 22:02:33 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <maobibo@loongson.cn>)
- id 1xb7xL-0003Tq-LZ
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 22:02:59 -0500
+ id 1xb7ws-00031w-Sp
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 22:02:30 -0500
 Received: from mail.loongson.cn ([114.242.206.163])
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <maobibo@loongson.cn>) id 1xb7xJ-00058h-Fu
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 22:02:59 -0500
+ (envelope-from <maobibo@loongson.cn>) id 1xb7wp-0004ot-T9
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 22:02:30 -0500
 Received: from loongson.cn (unknown [10.40.46.54])
- by gateway (Coremail) with SMTP id _____8Bxn9HVxBhrZPEmAA--.42135S3;
- Wed, 09 Dec 2026 11:02:45 +0800 (CST)
+ by gateway (Coremail) with SMTP id _____8DxTtPAxBhrXfEmAA--.3134S3;
+ Wed, 09 Dec 2026 11:02:24 +0800 (CST)
 Received: from fedora.loongson.cn (unknown [127.0.0.1])
- by front1 (Coremail) with SMTP id qMiowJCxPs+kxBhrSLw6AA--.48906S5;
- Wed, 09 Dec 2026 11:02:06 +0800 (CST)
+ by front1 (Coremail) with SMTP id qMiowJDxxMyxxBhrTLw6AA--.22683S3;
+ Wed, 09 Dec 2026 11:02:20 +0800 (CST)
 From: Bibo Mao <maobibo@loongson.cn>
 To: Song Gao <17746591750@163.com>
 Cc: Xianglai Li <lixianglai@loongson.cn>,
@@ -29,35 +29,33 @@ Cc: Xianglai Li <lixianglai@loongson.cn>,
  "Michael S . Tsirkin" <mst@redhat.com>,
  Igor Mammedov <imammedo@redhat.com>, Ani Sinha <anisinha@redhat.com>,
  qemu-devel@nongnu.org
-Subject: [PATCH v2 3/5] target/loongarch: Move PCI device definition to system
- bus scope
-Date: Wed,  9 Dec 2026 11:03:32 +0800
-Message-ID: <20261209030334.760670-4-maobibo@loongson.cn>
+Subject: [PATCH v2 5/5] target/loongarch: Add ACPI PCI hotplug support
+Date: Wed,  9 Dec 2026 11:03:34 +0800
+Message-ID: <20261209030334.760670-6-maobibo@loongson.cn>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261209030334.760670-1-maobibo@loongson.cn>
 References: <20261209030334.760670-1-maobibo@loongson.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: qMiowJCxPs+kxBhrSLw6AA--.48906S5
+X-CM-TRANSID: qMiowJDxxMyxxBhrTLw6AA--.22683S3
 X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
-X-Coremail-Antispam: 1Uk129KBj93XoW7KrW7ur1Uuw17tw15JF18WFX_yoW8Gryxpr
- W3uFWDtr98WFn3A3srKF98WFn8AFn2ka4j9w42yr45KrnrKr1UGFWIy3y7tF1ayas5XF4D
- urn5ta18XF48JFXCm3ZEXasCq-sJn29KB7ZKAUJUUUUr529EdanIXcx71UUUUU7KY7ZEXa
+X-Coremail-Antispam: 1Uk129KBj93XoWxZry8Cr4fXw47AF47AF1fGrX_yoWrAF1rpF
+ WkZFs2vr1UWF1xJ393tr98WF15Jrn2ka429F42yr1FkrnrGr18ZF10y3yDuFyYy397Xayq
+ 93Z8Gayj9a1kJwcCm3ZEXasCq-sJn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7KY7ZEXa
  sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
- 0xBIdaVrnRJUUUB2b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
- IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+ 0xBIdaVrnRJUUUkFb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+ IYs7xG6rWj6s0DM7CIcVAFz4kK6r126r13M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
  e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
  0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
- 6r4UJVWxJr1ln4kS14v26r1Y6r17M2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12
- xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1q
- 6rW5McIj6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64
- vIr41lc7CjxVAaw2AFwI0_JF0_Jw1l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_
- Jr0_Gr1l4IxYO2xFxVAFwI0_Jrv_JF1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8Gjc
- xK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0
- cI8IcVAFwI0_Xr0_Ar1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8V
- AvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E
- 14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUcZXoDUUUU
+ 6r4UJVWxJr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27w
+ Aqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jw0_WrylYx0Ex4A2jsIE
+ 14v26r4j6F4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCF04k20xvY0x
+ 0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E
+ 7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcV
+ C0I7IYx2IY67AKxVW8JVW5JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF
+ 04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7
+ CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07j5l1kUUUUU=
 Received-SPF: pass client-ip=114.242.206.163; envelope-from=maobibo@loongson.cn;
  helo=mail.loongson.cn
 X-Spam_score_int: -18
@@ -83,42 +81,115 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The ACPI PCI hotplug event calls _SB.PCI0.PCNT, which is defined in the
-PCI root bridge acpi device table. Move the PCI root bridge ACPI table
-to the system bus scope.
+PCI hotplug can be based on PCIe hotplug or ACPI hotplug. This patch
+adds ACPI-based PCI hotplug support. By default, PCIe hotplug is used
+for compatibility reasons.
 
 Signed-off-by: Bibo Mao <maobibo@loongson.cn>
 ---
- hw/loongarch/virt-acpi-build.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ hw/loongarch/Kconfig           |  2 ++
+ hw/loongarch/virt-acpi-build.c | 20 ++++++++++++++++++++
+ hw/loongarch/virt.c            |  9 +++++++++
+ include/hw/loongarch/virt.h    |  1 +
+ 4 files changed, 32 insertions(+)
 
+diff --git a/hw/loongarch/Kconfig b/hw/loongarch/Kconfig
+index 8024ddf1f3..74f5666cf6 100644
+--- a/hw/loongarch/Kconfig
++++ b/hw/loongarch/Kconfig
+@@ -20,6 +20,8 @@ config LOONGARCH_VIRT
+     select SMBIOS
+     select ACPI_CPU_HOTPLUG
+     select ACPI_PCI
++    select ACPI_PCIHP
++    select ACPI_PCI_BRIDGE
+     select ACPI_HW_REDUCED
+     select FW_CFG_DMA
+     select DIMM
 diff --git a/hw/loongarch/virt-acpi-build.c b/hw/loongarch/virt-acpi-build.c
-index e8a939b2d2..f8911b38fa 100644
+index f8911b38fa..be094153d2 100644
 --- a/hw/loongarch/virt-acpi-build.c
 +++ b/hw/loongarch/virt-acpi-build.c
-@@ -369,14 +369,21 @@ build_la_ged_aml(Aml *dsdt, MachineState *machine)
+@@ -343,6 +343,8 @@ build_la_ged_aml(Aml *dsdt, MachineState *machine)
+     uint32_t event;
+     LoongArchVirtMachineState *lvms = LOONGARCH_VIRT_MACHINE(machine);
+     CPUHotplugFeatures opts;
++    Aml *scope;
++    uint32_t bsel;
+ 
+     build_ged_aml(dsdt, "\\_SB."GED_DEVICE,
+                   HOTPLUG_HANDLER(lvms->acpi_ged),
+@@ -366,6 +368,24 @@ build_la_ged_aml(Aml *dsdt, MachineState *machine)
+                        AML_GED_EVT_CPU_SCAN_METHOD, AML_SYSTEM_MEMORY);
+     }
+ 
++    if (event & ACPI_GED_PCI_HOTPLUG_EVT) {
++        build_acpi_pci_hotplug(dsdt, AML_SYSTEM_MEMORY, VIRT_GED_PCIHP_ADDR);
++
++        scope = aml_scope("\\_SB.PCI0");
++        aml_append(scope, build_pci_bridge_edsm());
++        build_append_pci_bus_devices(scope, lvms->gpex.bus);
++        bsel = object_property_get_uint(OBJECT(lvms->gpex.bus),
++                                        ACPI_PCIHP_PROP_BSEL, &error_abort);
++        if (bsel != UINT32_MAX) {
++            build_append_pcihp_slots(scope, lvms->gpex.bus);
++        }
++
++        build_append_pcihp_resources(scope, VIRT_GED_PCIHP_ADDR,
++                                                 ACPI_PCIHP_SIZE);
++        build_append_notification_callback(scope, lvms->gpex.bus);
++        aml_append(dsdt, scope);
++    }
++
      acpi_dsdt_add_power_button(dsdt);
  }
  
--static void build_pci_device_aml(Aml *scope, LoongArchVirtMachineState *lvms)
-+static void build_pci_device_aml(Aml *table, LoongArchVirtMachineState *lvms)
- {
-     bool acpi_pcihp;
-+    Aml *scope;
+diff --git a/hw/loongarch/virt.c b/hw/loongarch/virt.c
+index c67dad095a..ec32a284f0 100644
+--- a/hw/loongarch/virt.c
++++ b/hw/loongarch/virt.c
+@@ -277,6 +277,7 @@ static DeviceState *create_acpi_ged(DeviceState *pch_pic,
+     MachineState *ms = MACHINE(lvms);
+     MachineClass *mc = MACHINE_GET_CLASS(lvms);
+     uint32_t event = ACPI_GED_PWR_DOWN_EVT;
++    bool acpi_pcihp;
  
-+    /*
-+     * Move PCI device to system bus scope since ACPI PCI hot plug event
-+     * call _SB.PCI0.PCNT defined in PCI device table
-+     */
-+    scope = aml_scope("_SB");
-     acpi_pcihp = object_property_get_bool(OBJECT(lvms->acpi_ged),
-                                           ACPI_PM_PROP_ACPI_PCIHP_BRIDGE, NULL);
-     lvms->gpex.pci_native_hotplug = !acpi_pcihp;
-     acpi_dsdt_add_gpex(scope, &lvms->gpex);
-+    aml_append(table, scope);
- }
+     if (ms->ram_slots) {
+         event |= ACPI_GED_MEM_HOTPLUG_EVT;
+@@ -288,6 +289,8 @@ static DeviceState *create_acpi_ged(DeviceState *pch_pic,
  
- static void build_flash_aml(Aml *scope, LoongArchVirtMachineState *lvms)
+     dev = qdev_new(TYPE_ACPI_GED);
+     qdev_prop_set_uint32(dev, "ged-event", event);
++    object_property_set_link(OBJECT(dev), "bus", OBJECT(lvms->gpex.bus),
++                             &error_fatal);
+     sysbus_realize_and_unref(SYS_BUS_DEVICE(dev), &error_fatal);
+ 
+     /* ged event */
+@@ -301,6 +304,12 @@ static DeviceState *create_acpi_ged(DeviceState *pch_pic,
+         sysbus_mmio_map(SYS_BUS_DEVICE(dev), 3, VIRT_GED_CPUHP_ADDR);
+     }
+ 
++    acpi_pcihp = object_property_get_bool(OBJECT(dev),
++                                          ACPI_PM_PROP_ACPI_PCIHP_BRIDGE, NULL);
++    if (acpi_pcihp) {
++        sysbus_mmio_map(SYS_BUS_DEVICE(dev), 4, VIRT_GED_PCIHP_ADDR);
++    }
++
+     sysbus_connect_irq(SYS_BUS_DEVICE(dev), 0,
+                        qdev_get_gpio_in(pch_pic, VIRT_SCI_IRQ - VIRT_GSI_BASE));
+     return dev;
+diff --git a/include/hw/loongarch/virt.h b/include/hw/loongarch/virt.h
+index d39a9bbf5d..441bca8bf4 100644
+--- a/include/hw/loongarch/virt.h
++++ b/include/hw/loongarch/virt.h
+@@ -74,6 +74,7 @@
+ #define VIRT_GED_MEM_ADDR       QEMU_ALIGN_UP(VIRT_GED_EVT_ADDR + ACPI_GED_EVT_SEL_LEN, 4)
+ #define VIRT_GED_REG_ADDR       QEMU_ALIGN_UP(VIRT_GED_MEM_ADDR + MEMORY_HOTPLUG_IO_LEN, 4)
+ #define VIRT_GED_CPUHP_ADDR     QEMU_ALIGN_UP(VIRT_GED_REG_ADDR + ACPI_GED_REG_COUNT, 4)
++#define VIRT_GED_PCIHP_ADDR     QEMU_ALIGN_UP(VIRT_GED_CPUHP_ADDR + ACPI_CPU_HOTPLUG_REG_LEN, 4)
+ 
+ /*
+  * GSI_BASE is hard-coded with 64 in linux kernel, else kernel fails to boot
 -- 
 2.54.0
 
