@@ -1,152 +1,124 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31319606A32D
-	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 17:14:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48898606A32D
+	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 17:21:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BTI1+0ZT;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OouGVJjz
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=e0ESd+qS;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=OVTNeM9X
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbLFJ-0002R9-B5; Wed, 09 Dec 2026 12:14:25 -0500
+	id 1xbLM6-00045V-LJ; Wed, 09 Dec 2026 12:21:27 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jonathan.cameron@oss.qualcomm.com>)
- id 1xbLFE-0002Q8-Kt
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 12:14:20 -0500
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+ (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xbLM0-00044V-1C
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 12:21:20 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jonathan.cameron@oss.qualcomm.com>)
- id 1xbLFC-0007UQ-PB
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 12:14:20 -0500
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B9H5s8Y2749118
- for <qemu-devel@nongnu.org>; Wed, 9 Dec 2026 17:14:17 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- YFOBPXPd5QvbmeMKeKxJVBTmrpxoxLAtvnxR0DG/+Y4=; b=BTI1+0ZTv4UF/JLN
- dDGDhwQH22w3te5xQ0cQIgCeW9G4zjCLDmZfVADWgv2smCE5uz1Zvna8hXWWskhP
- VJ+iOvfXXWs247cNPbjhfpc4lbxrWPyy9drCVKwGR9ZYClsx34ea4CnOvWOoHNpE
- RtyUIVwXeRjEaSCKMKponR6g58igkHfU/r8Y9efplW0fra4uDm9KGco75SUl1Ona
- V5L+yB+jjJCmr1bPgbNmVTpSV8TDhBwlqeFWO9tLcxUho0vTiTT2RpBrVolTbbFW
- WH9AJ99FR2i+r38a+eZKnaUk6XpHacF4C4s4HATrYY9hFiDZk/yU094k9rvZHwoY
- cbsrOA==
-Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com
- [209.85.215.198])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfb3b8169-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Wed, 09 Dec 2026 17:14:16 +0000 (GMT)
-Received: by mail-pg1-f198.google.com with SMTP id
- 41be03b00d2f7-cdb86c39250so632910a12.2
- for <qemu-devel@nongnu.org>; Wed, 09 Dec 2026 09:14:16 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xbLLx-0007R1-Oi
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 12:21:19 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1796836876;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=oWysXtPfexmA93XDakHqNXuH3LhkJivhMCHdJAfrHlU=;
+ b=e0ESd+qSj7aU3Tg038FDYfWTx1fvq6QKsd40alFBhDaWYp+0+Sypz3w3Jryg4fEpECW7sw
+ 4aVco6nRX/ln/eeF5L9GteOiKPROlDBO5sts1Sp60EZokr5MgT0UkaqQt5Oq5keI1gZtqM
+ U9C67YzxYz9lL4I0b6H/s/cRWU1itQ0=
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-648-IAxBDVPjNBeQMq1wbq0C-w-1; Wed, 9 Dec 2026 17:21:14 +0000
+X-MC-Unique: IAxBDVPjNBeQMq1wbq0C-w-1
+X-Mimecast-MFC-AGG-ID: IAxBDVPjNBeQMq1wbq0C-w_1796836873
+Received: by mail-wm1-f72.google.com with SMTP id
+ 5b1f17b1804b1-4bb6bac1e84so9511215e9.0
+ for <qemu-devel@nongnu.org>; Wed, 09 Dec 2026 09:21:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796836456; x=1797441256; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:organization
- :references:in-reply-to:message-id:subject:cc:to:from:date:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=YFOBPXPd5QvbmeMKeKxJVBTmrpxoxLAtvnxR0DG/+Y4=;
- b=OouGVJjzXghUBrggYjgTNvuc67kgSe96sa9ppaFqpJ0fSD5KT7YRkz/E6lyuNkAfZ/
- o1toGF7skZf0i0wpHw/FBPByK5xue1mApxl/+Mg8lvFqNLB0nQIUM1Z6CwCG2qibxV8J
- iwBoQnaB4tiiUR7U447NwQF0ld/MEF4W3F9O0YaAQ85nck/BAOAfJfZm0Qesfm1hu8UX
- 2hjNt9kZ1GiLQm1cRys6qwCRrZlBA9aJ/gVrvoRQYcywk/o2cnRam101FYu6uKdUwOna
- ImlwsObWna3w0ypjTMoiEs1AgW0nGhJ7qLOrKz3Q3DqwYse8/J6H+O8VbSg2mEbXbt4X
- H5VQ==
+ d=redhat.com; s=google; t=1796836873; x=1797441673; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=oWysXtPfexmA93XDakHqNXuH3LhkJivhMCHdJAfrHlU=;
+ b=OVTNeM9XQtpTBzWH3nfXDa95NL7QeAnIhSHrD+BgZi85PufRFfsX7GkVnYLp6DpE3o
+ KuGhl+62/0t7Pm0dMENImWU+hU64zyYAP1wWFAZ4UzXFWjN4twt2g4l49EvchfvC77xE
+ Db/wYpUBRk/GD03RwgNa9GLX/WRS0UJLWZeVFERGZXki4sgh9mTB+pD0E0DcFGl6cz/Z
+ xjXC5G8WGO9rh0+hqiKWfcPTAyXrnNXhdeNtMPJv9rLYHKNeVZ7LE/ZkgAgw4xuM6lty
+ /8R8b1oIw3zhxR94gHy7ca5sT3lon/P7R3Macu0ut5wrTK1MbiXNyrgpoVAG0bHNmrwW
+ wD8w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796836456; x=1797441256;
- h=content-transfer-encoding:content-type:mime-version:organization
- :references:in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=YFOBPXPd5QvbmeMKeKxJVBTmrpxoxLAtvnxR0DG/+Y4=;
- b=o5fJo+DOqjKS/LPsg+lPwYj1APORGmk8g+nstZ65yJTM9xQWvjOAdCEb492ZOdL5A2
- FFKacsa7HlGOkec7HJ8Z4M3Ra3OCEwjnf3gZV7fJ6C2O4T2fULNJEn8tws3Dbn5NtsNy
- P8NivDjgfZVWyUDLXgMH3/SrNlA/+eWORXGoTcQk38Y3NxwI1msKnuPIyFSY49F1EUlN
- QoLGS1yw13yqS1EdGQsnGCe/Duj0XPA3E2OQPT00bDBriwbmzN5MZo8camLVmzY7JOWU
- PV8Fmpwn305orP78cy1LyQSoLNnWBoQFyDnUfUwLYv3f9iU0vZNiRMwzWhAFIIQW7BhP
- aEQg==
+ d=1e100.net; s=20260707; t=1796836873; x=1797441673;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=oWysXtPfexmA93XDakHqNXuH3LhkJivhMCHdJAfrHlU=;
+ b=SnmeJ1cU4iLzUfz0LrRdrGcOoLLaImt5kVrBAbalWgKkAGbsi9JTGbbc67A66hGI9M
+ t2C4FL7emhxtikm8oQjCJxHrUWiSXzN5p+IvwyDb9e7hsJusP92nZBc2ByP5Yrvshkg5
+ SoH48ptXOFBPLzjDyqHeDdAnI3l3cjDG/Pr6QD0KUPA/jjifXw4ycZg1uhWyZU7NijEf
+ R9SPjrN7PybOVJbi+VsH+P+ipHWXuetu++QtbMwLknLeHSzzTKnAN/28ZEqpyZzcEMBP
+ XDFocNrU9YBthRcuoLlC7MhqdpNu9IsZJ8ChBuDKBFpOh9An5t1f5suh6Du4prQuqOWW
+ Qx8A==
 X-Forwarded-Encrypted: i=1;
- AL+hErEbfyLxBN5J9xfhaeYOoktn1VwoAXWiETptwPmHHe/ltW1ylp5FB6TC6w6KspqvYU2qG5SpXAAT0xRI@nongnu.org
-X-Gm-Message-State: APuU4Z9sjrz7qSAqJ6oGIaNYPLnnQbgKPhR9Msc6Ldb1Dzme0Nq73OYx
- 7LGrk7ju8UA2BHFDqc0IDYopvFO4af5DYfIl1NY1lAt3KZjRxcyhyRtbO3RJZfC1qzj63TO5PCv
- hTpmLyaPmWb76l7XPCYICs8fBW6q6qtjPk8t12J+82vHVCwrAyCvq/MMyhA==
-X-Gm-Gg: AZFdTZdWA8nLa9p6VdhFU8neAQBpPnMHOYzZ3GU0np66FZW3rLTpvlPhKAsaNVunIpb
- V4JwtwKCcg0gdizKDSutzxZrEyRBIK1XLakxA5Hu4gSIl7OgXiMp3vytX1rCwSaBe+0AaslKjLu
- iQlqWcEFHJiR/mCek2sAaejyS7Mg4iOluhYeXisf7IeX0y8A9hGJPZ3AbS1SRwNDjEahPw6TFl2
- tSaRtNqfXTTUyUKckEWuyVooIapCjJ7963l15Z7y1TI/cafpdhnQMyPJJclR9Lc1yRPoFD7IFsD
- CrbvcRxnlM6xJG2ZFgqM2+uIzUwfVs2QFFw+8OgutEA4zSuPbOxOzjgtbHmHqcWpoGfK3p9EX4n
- 5OtO1FwcOeeJST13UpuYrzvaxwnwTMvZF8mW9LfWXKkhQjzAoF5ICqSzhOSm4oRcnkq5rG9I9
-X-Received: by 2002:a05:6a21:348a:b0:41b:e7cb:c300 with SMTP id
- adf61e73a8af0-41c5bbd5783mr3620566637.68.1796836456294; 
- Wed, 09 Dec 2026 09:14:16 -0800 (PST)
-X-Received: by 2002:a05:6a21:348a:b0:41b:e7cb:c300 with SMTP id
- adf61e73a8af0-41c5bbd5783mr3620540637.68.1796836455837; 
- Wed, 09 Dec 2026 09:14:15 -0800 (PST)
-Received: from localhost ([50.35.35.18]) by smtp.gmail.com with ESMTPSA id
- 41be03b00d2f7-ce17474f4casm1847595a12.25.2026.12.09.09.14.13
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 09 Dec 2026 09:14:15 -0800 (PST)
-Date: Wed, 9 Dec 2026 09:14:11 -0800
-From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-To: Jinjie Ruan <ruanjinjie@huawei.com>
-Cc: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
- <mst@redhat.com>, <imammedo@redhat.com>, <anisinha@redhat.com>,
- <pbonzini@redhat.com>, <armbru@redhat.com>, <michael.roth@amd.com>,
- <eblake@redhat.com>, <farosas@suse.de>, <lvivier@redhat.com>,
- <qemu-arm@nongnu.org>, <qemu-devel@nongnu.org>, <fustini@kernel.org>,
- <jic23@kernel.org>
-Subject: Re: [PATCH v2 06/29] tests/data/acpi: Update PPTT expected tables
- for revision 3
-Message-ID: <20261209091411.000043c0@oss.qualcomm.com>
-In-Reply-To: <20261208035813.3983305-7-ruanjinjie@huawei.com>
-References: <20261208035813.3983305-1-ruanjinjie@huawei.com>
- <20261208035813.3983305-7-ruanjinjie@huawei.com>
-Organization: Qualcomm
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
+ AL+hErGWA06YTL96ylLJ3U/Jduld/C0fYHvEtz6ghiP0fFxuA0CcmMx2up3MxWGtMARC4Ozw8TGNqQjVgSuQ@nongnu.org
+X-Gm-Message-State: APuU4Z/zU416VrLDPyjuFRi8VX/wIL+dkt9dDw7s6D9L/Uvb19RN77/s
+ ZakC8GtKfpSdmerZ7mM6xFdQemzfWw0QKf/B2G4mdoQUEPlrhoAUttcBo0Xvh8MYIVb/3uo5uKF
+ f/evqth24rG175mTdrE2vARUpZNH5c86rNhlxvPkUuCvxoxB6ga86PZtW
+X-Gm-Gg: AZFdTZfg+X53siEwORjfezUCsEhqhwtV4MPckYL9Mt6ekYvDokceLVnY6hh7SQaN/Kf
+ 4HSRDVepx44sljzCG1mti+SQfFaRUjhZw7o+J3QiXrajPDl8eXHj5w7w44YF7B6Apa3kU5Ju44t
+ Bgk8T8AbUJYih0kzE6uju0E6J3vCtSh0gRdKLcmKTKWJdKEosjBYWl+dIamQJzs/S+LbKR4qyLR
+ Q7PB4Br4LuL0wzAchkhT7Y3Ahj6W2WXmw4WdItxcCI285hCtZJPuARbowqZ/mQJvkWIulucPQQ2
+ D0fjI/fC6BVXKazqmDyb6sUSKDUxWgmbhMeHM7zRhh1RNuUe9smE9iqRiyES2vnSFHgbgZ2jmAb
+ tsLSD+oZa3jz759EPi+NaRKQVIPAXKUgrTBocarI1KCuqhdP5RyyRMNjJ5LhDKgSyL19L5GrJaC
+ 36GPPY9Vp3blQg/Zo=
+X-Received: by 2002:a05:600c:1d03:b0:4a1:7e77:c382 with SMTP id
+ 5b1f17b1804b1-4bc0ed0539emr62208175e9.5.1796836872971; 
+ Wed, 09 Dec 2026 09:21:12 -0800 (PST)
+X-Received: by 2002:a05:600c:1d03:b0:4a1:7e77:c382 with SMTP id
+ 5b1f17b1804b1-4bc0ed0539emr62207495e9.5.1796836872210; 
+ Wed, 09 Dec 2026 09:21:12 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9?
+ ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bc1a02e58esm1392935e9.14.2026.12.09.09.21.10
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Wed, 09 Dec 2026 09:21:11 -0800 (PST)
+Message-ID: <079ac72f-8a2e-4174-9ffe-47b8bdde12ad@redhat.com>
+Date: Wed, 9 Dec 2026 18:21:10 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 00/35] hw/arm/smmuv3: Support Secure state for SMMUv3
+To: Tao Tang <tangtao1634@phytium.com.cn>,
+ Peter Maydell <peter.maydell@linaro.org>,
+ Leif Lindholm <leif.lindholm@oss.qualcomm.com>,
+ Eric Auger <eric.auger@redhat.com>, "Michael S . Tsirkin" <mst@redhat.com>,
+ Igor Mammedov <imammedo@redhat.com>, Ani Sinha <anisinha@redhat.com>,
+ =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ Zhao Liu <zhao1.liu@intel.com>
+Cc: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ qemu-devel@nongnu.org, qemu-arm@nongnu.org,
+ Mostafa Saleh <smostafa@google.com>, Chao Liu <chao.liu@processmission.com>,
+ Chen Baozi <chenbaozi@phytium.com.cn>,
+ Jim MacArthur <jim.macarthur@linaro.org>
+References: <20261114154623.3599750-1-tangtao1634@phytium.com.cn>
+Content-Language: en-US
+From: Eric Auger <eauger@redhat.com>
+In-Reply-To: <20261114154623.3599750-1-tangtao1634@phytium.com.cn>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA2NCBTYWx0ZWRfX4yWmSVbB3yry
- nq4rk9UKmVCurkPc8QVUth/mbGbzgUpAzJCWyurSFnvBE/pewStELQ0K1C25J1FEvGBZz/S+7GG
- w+OmtbUTfVcxbUDHBKus4a26WtP2FxY=
-X-Authority-Analysis: v=2.4 cv=WYSZ+EhX c=1 sm=1 tr=0 ts=6b198c68 cx=c_pps
- a=Qgeoaf8Lrialg5Z894R3/Q==:117 a=ucCbU8Wrat84Z2cCMeoi0g==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=i0EeH86SAAAA:8 a=EUspDBNiAAAA:8 a=QWoy-JGmzGxWAY5VKw4A:9 a=CjuIK1q_8ugA:10
- a=x9snwWr2DeNwDh03kgHS:22
-X-Proofpoint-GUID: 1ev3az0G79Rvebu-xJQsZwOpfdS3PRMU
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA2NCBTYWx0ZWRfX7v3k119VU8Gw
- +t+MsLHqQL+vrXZKMM0VCrUPhj9ObIEnP25G9z+HDGRy8RIS3gZb7xuB28jNzbvEYtdWNr6jtBi
- iM2lqfEozNctiqjSvEzWnOCrh/9xhcg1uoq/xYCLhPwZaQbqCmK5XrgfsSJlKlxWVE0QDysBVmM
- 4OljWtmWTK8/0u42AgYQg1bWOqlmVix2cs3sX0kwJlsvarw62CvO8juNqnlb8vRTuTDZ0hrp+Hg
- 5lhxejqt0Ae/1TYE7Ry+z6ZQQYIXnDUh2u7boMruME1NrAfAhxo7z6cJaVlATcuomUPE8JjJXO3
- A2E5Q/SKDMuJZ18SdmhZTO/9jbI7yJZCbYZuJH4/ToQgigla35xSh0+X4R83K7xo95htBGXmBc7
- 0D+mdpBIu4u6mo6KWRD4srq4eeSCBfKgHE9Ijg22QFAvHdT48O3b/dyOrTk7+CkhsbQJKw+bagp
- iUj6545t9sNGuLhVeQw==
-X-Proofpoint-ORIG-GUID: 1ev3az0G79Rvebu-xJQsZwOpfdS3PRMU
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 malwarescore=0 suspectscore=0 lowpriorityscore=0
- impostorscore=0 adultscore=0 phishscore=0 priorityscore=1501 bulkscore=0
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612090064
-Received-SPF: pass client-ip=205.220.168.131;
- envelope-from=jonathan.cameron@oss.qualcomm.com;
- helo=mx0a-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=eauger@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -35
+X-Spam_score: -3.6
+X-Spam_bar: ---
+X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.839,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -158,61 +130,169 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_2 autolearn=unavailable autolearn_force=no
+X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 8 Dec 2026 11:57:50 +0800
-Jinjie Ruan <ruanjinjie@huawei.com> wrote:
+Hi Tao,
 
-> Regenerate the expected PPTT tables after the PPTT revision 3 and
-> Cache ID changes.
+On 11/14/26 4:46 PM, Tao Tang wrote:
+> Hi all,
 > 
-> The aarch64 virt PPTT.topology table moves to revision 3 and each
-> cache structure grows by the 4-byte Cache ID field, so the table
-> grows by 24 bytes.  The disassembled diff (abridged):
+> This is v6 of the Secure SMMUv3 series.
 > 
->  [000h 0000   4]                    Signature : "PPTT"
-> -[004h 0004   4]                 Table Length : 00000204
-> -[008h 0008   1]                     Revision : 02
-> -[009h 0009   1]                     Checksum : B8
-> +[004h 0004   4]                 Table Length : 0000021C
-> +[008h 0008   1]                     Revision : 03
-> +[009h 0009   1]                     Checksum : 4D
+> Many thanks to everyone who reviewed the earlier versions. This version contains
+> 35 commits in total. Most of them are confined to the Arm SMMU model. But a few
+> commits also touch the PCI device model, and the virt machine model.
 > 
->  [04Ch 0076   1]                Subtable Type : 01 [Cache Type]
-> -[04Dh 0077   1]                       Length : 18
-> +[04Dh 0077   1]                       Length : 1C
->  [04Eh 0078   2]                     Reserved : 0000
-> -[050h 0080   4]        Flags (decoded below) : 0000007F
-> +[050h 0080   4]        Flags (decoded below) : 000000FF
->                                    Size valid : 1
->                          Number of Sets valid : 1
->                           Associativity valid : 1
->                         Allocation Type valid : 1
->                              Cache Type valid : 1
->                            Write Policy valid : 1
->                               Line Size valid : 1
->  ...
->  [062h 0098   2]                    Line Size : 0040
+> Secure Stage 2 is not implemented. Secure STEs which enable Stage 2 are
+> rejected with C_BAD_STE. Realm and Root programming interfaces are outside the
+> scope of this series.
 > 
-> The other four tables (aarch64 virt PPTT and PPTT.acpihmatvirt,
-> loongarch64 virt PPTT and PPTT.topology) describe no caches, so only
-> the revision field and the resulting checksum change.
+> 
+> Commits layout:
+> ---------------
+> The commits are roughly grouped as follows:
+> 
+> 1. (#30, hw/pci only) Add a PCIDevice "sec-sid" property so boards can mark a
+>    device's SEC_SID (system integration knob).
+> 2. (#1-2, #31-35) Core data-structure and plumbing refactors.
+> 3. (#3-8) Introduce SEC_SID through caches, notifiers, and helpers.
+> 4. (#9-12) Page table walk related updates (e.g. NSCFG/PTE helpers).
+> 5. (#13-20) EVTQ/CMDQ handling and invalidation paths.
+> 6. (#21-29) MMIO/register access checks and architectural corner cases.
 
-This looks like a dump from an old version of iasl.  We should be seeing
+For the follow-up, Mostafa and I strongly suggest you to send a separate series for fixes of existing code:
+I think this matches those 21 - 29. Or if you prefer put those at the beginning of the series so that can be pulled first by Peter.
 
-Cache ID : XXXXXX at the end from latest acpica-tools version
+Most of the comments are non controversial I think and this looks already in a pretty good shape. Though I have some questions/comments on "[PATCH v6 31/35] hw/arm/smmuv3: Select sec-sid from PCI property and validate SECURE_IMPL" and you need to get approval from Michael on "[PATCH v6 30/35] hw/pci: Add sec-sid property to PCIDevice"
 
-A colleague hit this same issue yesterday so I know it's there!
+Please try to respin quickly so that we keep the momentum and we don't forget everything about the series between 2 respins ;-)
 
-Other than that I'll assume these are right given the code that generates
-them is fine. So with that in mind
+Thanks
 
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Eric
+
+
+> 
+> 
+> Changes since v5:
+> ----------------
+> - Split the invalidation and register-check patches, separate secure-impl
+>   from migration, and move S2 walker changes into the page-table walk patch.
+> - Add fixes for Secure S1 VMID tagging (#18) and ATC_INV checks (#20).
+> - Validate sec-sid in the PCI setter, reject incompatible devices through
+>   the PCI IOMMU check, and refresh SEC_SID on device reuse.
+> - Wire Secure IRQs on virt and sbsa-ref, and update CMDQV IRQ indexing.
+> - Document secure-impl and preserve the previous default for older
+>   machine types.
+> - Drop the temporary [NOT-MERGE] Hafnium bring-up patch.
+> 
+> 
+> Testing notes:
+> --------------
+> - Testing MMIO accesses
+> I also tested Secure-bank register reads and writes using Hafnium
+> firmware as described in [1].
+> 
+> - Testing DMA translation
+> I integrated this series with the latest RFCing QTest memory-attribute
+> extensions from [2]. The test integration also includes the iommu-testdev DMA
+> readback fix and the SMMUv3 security-space tests. It is available in [3].
+> 
+> All five SMMUv3 test cases passed:
+> -- Non-secure Stage 1.
+> -- Non-secure Stage 2.
+> -- Non-secure nested translation.
+> -- Secure Stage 1.
+> -- Secure Stage 2 rejection with C_BAD_STE.
+> 
+> The first three cases has upstreamed. For the last two cases:
+> 
+>     QTEST_QEMU_BINARY=./build/qemu-system-aarch64 \
+>       ./build/tests/qtest/iommu-smmuv3-test --tap -k \
+>       -p /aarch64/iommu-testdev/translation/secure-s1-only
+> 
+>     QTEST_QEMU_BINARY=./build/qemu-system-aarch64 \
+>       ./build/tests/qtest/iommu-smmuv3-test --tap -k \
+>       -p /aarch64/iommu-testdev/translation/secure-s2-only-bad-ste
+> 
+> 
+> The patches also available at [4]. The CI [5] passed with warnings from two jobs,
+> which also occured in upstream CI.
+> 
+> Best regards,
+> Tao
+> 
+> [1] https://hnusdr.github.io/2025/08/09/Test-Secure-SMMU-with-Hafnium-ENG/
+> [2] https://gitlab.com/TaoTang/qemu/-/tree/series/qtest-secure-v6
+> [3] https://gitlab.com/TaoTang/qemu/-/tree/integration/secure-smmu-v6-qtest
+> [4] https://gitlab.com/TaoTang/qemu/-/tree/series/secure-smmu-v6
+> [5] https://gitlab.com/TaoTang/qemu/-/pipelines/3065596056
+> 
+> Tao Tang (35):
+>   hw/arm/smmuv3: Introduce Secure registers
+>   hw/arm/smmuv3: Introduce banked registers for SMMUv3 state
+>   hw/arm/smmuv3: Thread SEC_SID through helper APIs
+>   hw/arm/smmuv3: Track SEC_SID in configs and events
+>   hw/arm/smmu-common: Add security-aware address space selector
+>   hw/arm/smmuv3: Plumb transaction attributes into config helpers
+>   hw/arm/smmuv3: Reject Secure STEs with stage-2 enabled
+>   hw/arm/smmu-common: Key configuration cache on SMMUDevice and SEC_SID
+>   hw/arm/smmu: Add PTE NS/NSTable helpers
+>   hw/arm/smmuv3: Store CD NSCFG in TT info
+>   hw/arm/smmu-common: Implement Secure state handling in ptw
+>   hw/arm/smmuv3: Tag IOTLB cache keys with SEC_SID
+>   hw/arm/smmuv3: Pass sec_sid into cmdq consume path
+>   hw/arm/smmuv3: Make evtq producer use SEC_SID
+>   hw/arm/smmuv3: Limit IOMMU notifications to Non-secure targets
+>   hw/arm/smmuv3: Scope configuration invalidation by SEC_SID
+>   hw/arm/smmuv3: Scope IOTLB invalidation by SEC_SID
+>   hw/arm/smmuv3: Fix VMID tagging for Secure stage 1
+>   hw/arm/smmuv3: Keep accelerated invalidation Non-secure-only
+>   hw/arm/smmuv3: Fix ATC invalidation command checks
+>   hw/arm/smmuv3: Make GERROR_IRQ_CFG registers RES0 without MSI
+>   hw/arm/smmuv3: Ignore CR2 writes while the SMMU is enabled
+>   hw/arm/smmuv3: Guard stream table register writes
+>   hw/arm/smmuv3: Guard command queue register writes
+>   hw/arm/smmuv3: Guard event queue register writes
+>   hw/arm/smmuv3: Determine register bank from MMIO offset
+>   hw/arm/smmuv3: Route IRQ and GERROR handling by SEC_SID
+>   hw/arm/smmuv3: Implement SMMU_S_INIT register
+>   hw/arm/smmuv3: Harden security checks in MMIO handlers
+>   hw/pci: Add sec-sid property to PCIDevice
+>   hw/arm/smmuv3: Select sec-sid from PCI property and validate
+>     SECURE_IMPL
+>   hw/arm/smmuv3: Reject IOMMU notifiers for non-NS devices
+>   hw/arm/smmuv3: Initialize the Secure register bank
+>   hw/arm/smmuv3: Add the secure-impl property
+>   hw/arm/smmuv3: Migrate the Secure register bank
+> 
+>  docs/system/arm/virt.rst       |   11 +
+>  hw/arm/smmu-internal.h         |   13 +
+>  hw/arm/smmuv3-internal.h       |   39 +-
+>  include/hw/arm/smmu-common.h   |   80 ++-
+>  include/hw/arm/smmuv3-common.h |   71 +-
+>  include/hw/arm/smmuv3.h        |   44 +-
+>  include/hw/arm/virt.h          |    1 +
+>  include/hw/pci/pci_device.h    |    3 +
+>  hw/arm/sbsa-ref.c              |    8 +
+>  hw/arm/smmu-common.c           |  426 ++++++++++--
+>  hw/arm/smmuv3-accel.c          |   77 ++-
+>  hw/arm/smmuv3.c                | 1184 +++++++++++++++++++++++---------
+>  hw/arm/tegra241-cmdqv.c        |    6 +-
+>  hw/arm/virt-acpi-build.c       |    3 +-
+>  hw/arm/virt.c                  |    7 +
+>  hw/core/machine.c              |    1 +
+>  hw/pci/pci.c                   |   48 ++
+>  hw/arm/trace-events            |   37 +-
+>  18 files changed, 1597 insertions(+), 462 deletions(-)
+> 
+> --
+> 2.34.1
 
 
