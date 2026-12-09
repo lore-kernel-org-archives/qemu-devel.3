@@ -1,126 +1,65 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7D4F60A260F
-	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 12:49:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99EEC606A687
+	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 12:52:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hOh4ssDv;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=UOws0sny
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=oVWBMkZy
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbH6D-0002s1-89; Wed, 09 Dec 2026 07:48:45 -0500
+	id 1xbH9Y-0004XJ-5h; Wed, 09 Dec 2026 07:52:12 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mlureau@redhat.com>)
- id 1xbH6B-0002rt-1y
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 07:48:43 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mlureau@redhat.com>)
- id 1xbH69-0007Wb-H3
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 07:48:42 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796820519;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=riWcgEBX8Q6JS+joEVDg+Q/qaHG619ntgvNC+NBM6co=;
- b=hOh4ssDvpth2iVIg2eJ4/tNWXU2Ap+fqWYbqYV645Osc6naSyWVbVJOnG/i73osiUGCCen
- MCZQMBTarQmQqlIPbsEWY1Al4WWkTxGtYNuGjIMuDfi++miJpWLooT32rU+Aa6T0IZxFn8
- onZm3OcXI0S/I0LyX+OUqh+FMkjKVdM=
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com
- [209.85.216.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-127-KsiaVKWnPxyJIdv8nKo9aQ-1; Wed, 9 Dec 2026 12:48:37 +0000
-X-MC-Unique: KsiaVKWnPxyJIdv8nKo9aQ-1
-X-Mimecast-MFC-AGG-ID: KsiaVKWnPxyJIdv8nKo9aQ_1796820516
-Received: by mail-pj1-f71.google.com with SMTP id
- 98e67ed59e1d1-3b60de2726bso149502a91.3
- for <qemu-devel@nongnu.org>; Wed, 09 Dec 2026 04:48:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796820516; cv=none;
- d=google.com; s=arc-20260327;
- b=kZZ7Yp3G69yDpxwT90UzAWFjeR/nX4nQaeDkqQI6IV4z2liLCdr5voZGsZDcD0JhQJ
- AD8fdLKU7KGCeBDNOmJlOn/if2ALxqt8PhW81xwaHp5Dr39ZaO9+950Cc8r8B0Tc0kxg
- kt5XG4yyKc8O7dzGnCSrrWw1vwVg2FFXOG3owyqBgvJvNUZ3CyajVsvmtAUeMIjbX+0x
- /Ua0kDKf4gakbDob79YUFUVJdAaXoN9GselUpDvLSwh5eGwPYEwZHGTqtv3jgj6LDR4r
- ZR8c9uiSTs/YbVuR9cRPrXQ9mVk15mfMoxSdrn1MPzy5L5WpAn1Ndd+kIVfwsLRnFMvz
- nraw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=riWcgEBX8Q6JS+joEVDg+Q/qaHG619ntgvNC+NBM6co=;
- fh=3Y4bGktH5ggMwpYRtZ21kBqAtp+bB/pZT/K2496c9g4=;
- b=PoGGsNQA3RQ+z8mNwH59h+pAH4hRHIsoBx+LNOiAez8KihpOf+B01opakADNVAiMMY
- jQjWMb2qM5WvjjGCAiIkqii1VPV/5re5WwBUwCbY0cdMnEIYC1gbCEPslGbn99d5S7/P
- vfcmU9iWVU1vNYR/mFB+zuLk6tjze9+xwezF1WFtMhn/VQEr3Ev1w8fSxD6K+frD2+4B
- nYuholO/pVVtKZMsR+X5l9NmBgfajdWpqHXjLK/ra9rICvcF2R/HGx6uGkQ/aYjoI7r9
- CzAKhzGEwd2prE47oZWVD0PdK4qZcE/nAtCO9Dq/vFV7HxIbmBpz8cakZ4wtkSvDWHCv
- e7OA==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1796820516; x=1797425316; darn=nongnu.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=riWcgEBX8Q6JS+joEVDg+Q/qaHG619ntgvNC+NBM6co=;
- b=UOws0sny7QZXyt3ENFUUfDjFoLmscyJV1nZQ6ejW6DD1hnYFSmfSXD4WvhG2+bCzth
- G8QM2PSIe5XFX5WrMrEDStDUKhSoMdEm8oDfVpdH0J1Zb1HlzGpHjZuN9VuNqYrlumwW
- +O526G01uKZRFS3XT0yoUEeWKk2MgqkHoBldWNMvzyk39b0Oitsr9dG8YG8kDqiMNXAD
- e0JvzndijxD0b6BSmJqZdXWKq1fARvDQrO2qXHJC81Dxmg/CSBnkoq8wwkOh+WraEX6J
- uKQeYOIKm8QLa/+QQGDegCwt9jr7uEv6CBm4FI7FdCdmLc22hGTwS9TlNbsCTbFsfBhH
- YpZA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796820516; x=1797425316;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=riWcgEBX8Q6JS+joEVDg+Q/qaHG619ntgvNC+NBM6co=;
- b=qCJ4o/bf9tf5rlzQ3nyQb1PWU5ZidjDKzxD3lJ8IEgH+mMGDX+0iCFn9bDdh7diQta
- P4yaBKVx3hXSS9kW4n2vJFKm+GR4AbF8e5JGPCwuuhFW9V4GMYWrogL8deU5Kv1Fu+O+
- b76cVKtnrvJOCVE+1o7eJ7PySSMs0g0IOQ+W+u+sCPMGitmTr8MMUDLWoNzlL1CXL+2Q
- yHx6BOOD2gUmUFO/UOlf53x53dHlijkWzCzQ9mSn70g8yccB3nrK/0xOwfOYRujgC/pi
- oGQYTClupYHcz6DGfNOIlYHnOIS1X6JQjG+11eLmv5WxRCPVIOHMMmm/H0ASGzA8i5u4
- p0cQ==
-X-Gm-Message-State: AB4q+uExDBsiz6lR61w4ySqnXOtyYp7KMT7siff21786gfKRnnMqP8ei
- coUj87Qu1MbbJ0k7LBmmjo6JJTLehf5nblUyPgAnGSeJgIjcf7WVzEMN7YAQBqjdTejtrAvLMES
- yGrnOKqE3SqxjYs/Uy9JxHl/iHuZee36GEdZxTNmjUTraOHKdQ7Onuj88a5eFJeqMKKOO4RJLmF
- KScHiKm7UJiMKFK6653/NLAaCvnICHklY=
-X-Gm-Gg: AZFdTZcy/QpLLuWdxMaSy0hcUjRYUG0/1LqAisUVu1+Qx1ola0ZlQWsUxIxfTRLPjko
- sOt78v8VIPZEIRPaFS7JJjuZ9G8toFwrlyYhka5osoH1Z0m0kMZNDWd5l6/1+wA+jNinhUYVmIU
- NP9VEbVF4WH43oosjjk2DBicx1Vrw3x8aUspcY+vZOtp/wfCT/TfQ9Rm3DkvRaBq66hVz8aZxwm
- UMCgYpIt7EdP6cuTuRtZY9ywRz0eYVmIaiBBinvWtPRj78Swr2pAU3mfGS90hQLnGtcGDEyM8O7
- TQ==
-X-Received: by 2002:a17:90a:dfcf:b0:3b4:bef:9bc7 with SMTP id
- 98e67ed59e1d1-3b86f0fcdd4mr3062303a91.7.1796820515733; 
- Wed, 09 Dec 2026 04:48:35 -0800 (PST)
-X-Received: by 2002:a17:90a:dfcf:b0:3b4:bef:9bc7 with SMTP id
- 98e67ed59e1d1-3b86f0fcdd4mr3062281a91.7.1796820515236; Wed, 09 Dec 2026
- 04:48:35 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <magnuskulke@linux.microsoft.com>)
+ id 1xbH9W-0004Vy-FM
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 07:52:10 -0500
+Received: from linux.microsoft.com ([13.77.154.182])
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <magnuskulke@linux.microsoft.com>) id 1xbH9T-0003Nn-VB
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 07:52:10 -0500
+Received: from DESKTOP-TUU1E5L.localdomain (p3e9c0298.dip0.t-ipconnect.de
+ [62.156.2.152])
+ by linux.microsoft.com (Postfix) with ESMTPSA id C391E20B7166;
+ Wed,  9 Dec 2026 04:52:00 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com C391E20B7166
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+ s=default; t=1796820723;
+ bh=4g7FdMuJ1R52XU4WWOM9+xeDxt0ay4PvSxoFmkHaoEI=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+ b=oVWBMkZyn+0RyiFyxfIxwolWtKRJz6vDWYdQt3XD9Lv2j3x9q2GYcsG1DIZk+WcCu
+ q16DXzQbGgdLrYdoe0seGABdcmZQwJJgzGvrvjiwJYn8IOl85uiCCyqTYoLeQ1x1Vs
+ 2nsvBdn3X8/+J19Mz6SEjrZOzyI+pkjpAj12y2UQ=
+From: Magnus Kulke <magnuskulke@linux.microsoft.com>
+To: qemu-devel@nongnu.org
+Cc: Paolo Bonzini <pbonzini@redhat.com>,
+ =?UTF-8?q?Doru=20Bl=C3=A2nzeanu?= <doru.blanzeanu@microsoft.com>,
+ Wei Liu <liuwe@microsoft.com>,
+ Magnus Kulke <magnuskulke@linux.microsoft.com>,
+ =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>,
+ Wei Liu <wei.liu@kernel.org>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ =?UTF-8?q?Doru=20Bl=C3=A2nzeanu?= <dblanzeanu@linux.microsoft.com>,
+ Richard Henderson <richard.henderson@linaro.org>,
+ "Michael S. Tsirkin" <mst@redhat.com>,
+ =?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>,
+ Magnus Kulke <magnuskulke@microsoft.com>
+Subject: [PATCH v2 2/3] target/i386/mshv: deliver legacy PIC interrupts
+Date: Wed,  9 Dec 2026 13:51:51 +0100
+Message-Id: <20261209125152.257077-3-magnuskulke@linux.microsoft.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261209125152.257077-1-magnuskulke@linux.microsoft.com>
+References: <20261209125152.257077-1-magnuskulke@linux.microsoft.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261102123959.11361-1-lucas.kornicki@nutanix.com>
-In-Reply-To: <20261102123959.11361-1-lucas.kornicki@nutanix.com>
-From: =?UTF-8?B?TWFyYy1BbmRyw6kgTHVyZWF1?= <marcandre.lureau@redhat.com>
-Date: Wed, 9 Dec 2026 16:48:23 +0400
-X-Gm-Features: Aa3M54oWs_42CJKzM7jYd9lUbWQo3sezt0mOfZlyll-gdZxS-RMOLKmI-TpnGvg
-Message-ID: <CAMxuvaz-oCdDCXx5L9Efp5Jv+i3BTTNK6Gog7h_h7iD39QT3Ng@mail.gmail.com>
-Subject: Re: [PATCH] ui/clipboard: replace guest_peer_count with list walk
-To: Lukasz Kornicki <lucas.kornicki@nutanix.com>
-Cc: qemu-devel@nongnu.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=mlureau@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -35
-X-Spam_score: -3.6
-X-Spam_bar: ---
-X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.839,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=13.77.154.182;
+ envelope-from=magnuskulke@linux.microsoft.com; helo=linux.microsoft.com
+X-Spam_score_int: -42
+X-Spam_score: -4.3
+X-Spam_bar: ----
+X-Spam_report: (-4.3 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, RCVD_IN_DNSWL_MED=-2.3,
  SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -133,90 +72,392 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 2, 2026 at 4:40=E2=80=AFPM Lukasz Kornicki
-<lucas.kornicki@nutanix.com> wrote:
->
-> It's unnecessary to keep guest_peer_count since that can be recomputed
-> reasonably quickly by walking the notifier list.
->
-> Signed-off-by: Lukasz Kornicki <lucas.kornicki@nutanix.com>
+To inject legacy interrupts in the MSHV accelerator, we have to request
+a "deliverability notification" once the PIC asserts an interrupt. Once
+we receive a INTERRUPTION_DELIVERABLE exit from the hypervisor we can
+proceed to acknowledge the interrupt and write to the PENDING_EVENT0
+register with EXT_INT event type and the respective vector.
 
-Reviewed-by: Marc-Andr=C3=A9 Lureau <marcandre.lureau@redhat.com>
+Since an interrupt is supposed to wake a vCPU stopped by HLT, we do
+clear the halt_suspend field of the INTERNAL_ACTIVITY_STATE register.
 
-> ---
->  ui/clipboard.c | 24 +++++++++++-------------
->  1 file changed, 11 insertions(+), 13 deletions(-)
->
-> diff --git a/ui/clipboard.c b/ui/clipboard.c
-> index f750b494eb..3f6c259124 100644
-> --- a/ui/clipboard.c
-> +++ b/ui/clipboard.c
-> @@ -12,8 +12,6 @@ static VMChangeStateEntry *cb_change_state_entry =3D NU=
-LL;
->
->  static bool cb_reset_serial_on_resume =3D false;
->
-> -static int guest_peer_count;
-> -
->  static const VMStateDescription vmstate_cbcontent =3D {
->      .name =3D "clipboard/content",
->      .version_id =3D 0,
-> @@ -82,10 +80,6 @@ void qemu_clipboard_peer_register(QemuClipboardPeer *p=
-eer)
->          cb_change_state_entry =3D qemu_add_vm_change_state_handler(qemu_=
-clipboard_change_state, NULL);
->      }
->
-> -    if (peer->guest) {
-> -        guest_peer_count++;
-> -    }
-> -
->      notifier_list_add(&clipboard_notifiers, &peer->notifier);
->      qemu_clipboard_notify_peer_update(peer, true);
->  }
-> @@ -98,12 +92,6 @@ void qemu_clipboard_peer_unregister(QemuClipboardPeer =
-*peer)
->          qemu_clipboard_peer_release(peer, i);
->      }
->      notifier_remove(&peer->notifier);
-> -
-> -    if (peer->guest) {
-> -        assert(guest_peer_count > 0);
-> -        guest_peer_count--;
-> -    }
-> -
->      qemu_clipboard_notify_peer_update(peer, false);
->
->      if (QLIST_EMPTY(&clipboard_notifiers.notifiers)) {
-> @@ -114,7 +102,17 @@ void qemu_clipboard_peer_unregister(QemuClipboardPee=
-r *peer)
->
->  bool qemu_clipboard_guest_peer_present(void)
->  {
-> -    return guest_peer_count > 0;
-> +    Notifier *n;
-> +
-> +    QLIST_FOREACH(n, &clipboard_notifiers.notifiers, node) {
-> +        QemuClipboardPeer *peer =3D container_of(n, QemuClipboardPeer, n=
-otifier);
-> +
-> +        if (peer->guest) {
-> +            return true;
-> +        }
-> +    }
-> +
-> +    return false;
->  }
->
->  bool qemu_clipboard_peer_owns(QemuClipboardPeer *peer,
-> --
-> 2.43.0
->
+We also need to consider pending EXT_INT events in migration,
+splitting the mapping of pending_exc into two discrete EXCEPTION and
+EXT_INT event types.
+
+Signed-off-by: Magnus Kulke <magnuskulke@linux.microsoft.com>
+Reviewed-by: Mohamed Mediouni <mohamed@unpredictable.fr>
+---
+ hw/i386/x86-cpu.c              |   9 +-
+ include/hw/hyperv/hvgdk_mini.h |  42 ++++++++-
+ include/system/mshv_int.h      |   1 +
+ meson.build                    |   1 +
+ target/i386/mshv/mshv-cpu.c    | 150 +++++++++++++++++++++++++++++++--
+ target/i386/mshv/trace-events  |   7 ++
+ target/i386/mshv/trace.h       |   2 +
+ 7 files changed, 195 insertions(+), 17 deletions(-)
+ create mode 100644 target/i386/mshv/trace-events
+ create mode 100644 target/i386/mshv/trace.h
+
+diff --git a/hw/i386/x86-cpu.c b/hw/i386/x86-cpu.c
+index fba313376c..7b9299272a 100644
+--- a/hw/i386/x86-cpu.c
++++ b/hw/i386/x86-cpu.c
+@@ -46,12 +46,8 @@ static void pic_irq_request(void *opaque, int irq, int level)
+ 
+     trace_x86_pic_interrupt(irq, level);
+ 
+-    if (mshv_irqchip_in_kernel()) {
+-        return;
+-    }
+-
+     if (cpu_is_apic_enabled(cpu->apic_state) && !kvm_irqchip_in_kernel() &&
+-        !whpx_irqchip_in_kernel()) {
++        !mshv_irqchip_in_kernel() && !whpx_irqchip_in_kernel()) {
+         CPU_FOREACH(cs) {
+             cpu = X86_CPU(cs);
+             if (apic_accept_pic_intr(cpu->apic_state)) {
+@@ -77,7 +73,8 @@ int cpu_get_pic_interrupt(CPUX86State *env)
+     X86CPU *cpu = env_archcpu(env);
+     int intno;
+ 
+-    if (!kvm_irqchip_in_kernel() && !whpx_irqchip_in_kernel()) {
++    if (!kvm_irqchip_in_kernel() && !mshv_irqchip_in_kernel() &&
++        !whpx_irqchip_in_kernel()) {
+         intno = apic_get_interrupt(cpu->apic_state);
+         if (intno >= 0) {
+             return intno;
+diff --git a/include/hw/hyperv/hvgdk_mini.h b/include/hw/hyperv/hvgdk_mini.h
+index 0983e3a58d..e585661b2c 100644
+--- a/include/hw/hyperv/hvgdk_mini.h
++++ b/include/hw/hyperv/hvgdk_mini.h
+@@ -30,10 +30,11 @@ typedef enum hv_register_name {
+     HV_REGISTER_INTERNAL_ACTIVITY_STATE = 0x00000004,
+ 
+     /* Pending Interruption Register */
+-    HV_REGISTER_PENDING_INTERRUPTION = 0x00010002,
+-    HV_REGISTER_INTERRUPT_STATE      = 0x00010003,
+-    HV_REGISTER_PENDING_EVENT0       = 0x00010004,
+-    HV_REGISTER_PENDING_EVENT1       = 0x00010005,
++    HV_REGISTER_PENDING_INTERRUPTION         = 0x00010002,
++    HV_REGISTER_INTERRUPT_STATE              = 0x00010003,
++    HV_REGISTER_PENDING_EVENT0               = 0x00010004,
++    HV_REGISTER_PENDING_EVENT1               = 0x00010005,
++    HV_REGISTER_DELIVERABILITY_NOTIFICATIONS = 0x00010006,
+ 
+     /* X64 User-Mode Registers */
+     HV_X64_REGISTER_RAX     = 0x00020000,
+@@ -313,6 +314,21 @@ union hv_x64_pending_exception_event {
+     };
+ };
+ 
++#define HV_X64_PENDING_EVENT_EXCEPTION 0
++#define HV_X64_PENDING_EVENT_EXT_INT   5
++
++union hv_x64_pending_ext_int_event {
++    uint64_t as_uint64[2];
++    struct {
++        uint64_t event_pending:1;
++        uint64_t event_type:3;
++        uint64_t reserved0:4;
++        uint64_t vector:8;
++        uint64_t reserved1:48;
++        uint64_t reserved2;
++    };
++};
++
+ union hv_x64_pending_virtualization_fault_event {
+     uint64_t as_uint64[2];
+     struct {
+@@ -443,6 +459,17 @@ union hv_x64_interrupt_state_register {
+     };
+ };
+ 
++union hv_x64_deliverability_notifications_register {
++    uint64_t as_uint64;
++    struct {
++        uint64_t nmi_notification:1;
++        uint64_t interrupt_notification:1;
++        uint64_t interrupt_priority:4;
++        uint64_t reserved:42;
++        uint64_t sints:16;
++    };
++};
++
+ union hv_intercept_suspend_register {
+     uint64_t as_uint64;
+     struct {
+@@ -469,6 +496,7 @@ typedef union hv_register_value {
+     union hv_x64_pending_interruption_register pending_interruption;
+     union hv_x64_msr_npiep_config_contents npiep_config;
+     union hv_x64_pending_exception_event pending_exception_event;
++    union hv_x64_pending_ext_int_event pending_ext_int_event;
+     union hv_x64_pending_virtualization_fault_event
+         pending_virtualization_fault_event;
+     union hv_x64_register_sev_control sev_control;
+@@ -715,6 +743,12 @@ struct hv_x64_intercept_message_header {
+     uint64_t rflags;
+ } QEMU_PACKED;
+ 
++struct hv_x64_interruption_deliverable_message {
++    struct hv_x64_intercept_message_header header;
++    uint32_t deliverable_type;
++    uint32_t reserved;
++} QEMU_PACKED;
++
+ union hv_x64_io_port_access_info {
+     uint8_t as_uint8;
+     struct {
+diff --git a/include/system/mshv_int.h b/include/system/mshv_int.h
+index 01da21affe..667edbc402 100644
+--- a/include/system/mshv_int.h
++++ b/include/system/mshv_int.h
+@@ -45,6 +45,7 @@ typedef struct MshvHvCallArgs {
+ struct AccelCPUState {
+     int cpufd;
+     MshvHvCallArgs hvcall_args;
++    bool pic_interrupt_window;
+ };
+ 
+ typedef struct MshvMemoryListener {
+diff --git a/meson.build b/meson.build
+index 35e10d8cf1..749d91710b 100644
+--- a/meson.build
++++ b/meson.build
+@@ -3709,6 +3709,7 @@ if have_system or have_user
+     'target/hppa',
+     'target/i386',
+     'target/i386/kvm',
++    'target/i386/mshv',
+     'target/i386/whpx',
+     'target/loongarch',
+     'target/mips/tcg',
+diff --git a/target/i386/mshv/mshv-cpu.c b/target/i386/mshv/mshv-cpu.c
+index c145bbc447..30d87f6762 100644
+--- a/target/i386/mshv/mshv-cpu.c
++++ b/target/i386/mshv/mshv-cpu.c
+@@ -771,6 +771,7 @@ static int get_vcpu_events(CPUState *cpu)
+     union hv_x64_pending_interruption_register pending_int;
+     union hv_x64_interrupt_state_register int_state;
+     union hv_x64_pending_exception_event pending_exc;
++    union hv_x64_pending_ext_int_event pending_ext_int;
+     int ret;
+ 
+     ret = mshv_get_generic_regs(cpu, assocs, ARRAY_SIZE(assocs));
+@@ -782,6 +783,7 @@ static int get_vcpu_events(CPUState *cpu)
+     pending_int.as_uint64 = assocs[0].value.reg64;
+     int_state.as_uint64 = assocs[1].value.reg64;
+     pending_exc = assocs[2].value.pending_exception_event;
++    pending_ext_int = assocs[2].value.pending_ext_int_event;
+ 
+     /* Clear previous state. injected ints/excs are blanked w/ -1 */
+     env->interrupt_injected    = -1;
+@@ -841,14 +843,25 @@ static int get_vcpu_events(CPUState *cpu)
+         env->hflags2 &= ~HF2_NMI_MASK;
+     }
+ 
+-    /* HV_REGISTER_PENDING_EVENT0: pending exception not yet injected */
++    /* HV_REGISTER_PENDING_EVENT0: event not yet injected */
+     if (pending_exc.event_pending) {
+-        env->exception_pending     = 1;
+-        env->exception_nr          = pending_exc.vector;
+-        env->has_error_code        = pending_exc.deliver_error_code;
+-        env->error_code            = pending_exc.error_code;
+-        env->exception_has_payload = (pending_exc.exception_parameter != 0);
+-        env->exception_payload     = pending_exc.exception_parameter;
++        switch (pending_exc.event_type) {
++        case HV_X64_PENDING_EVENT_EXCEPTION:
++            env->exception_pending     = 1;
++            env->exception_nr          = pending_exc.vector;
++            env->has_error_code        = pending_exc.deliver_error_code;
++            env->error_code            = pending_exc.error_code;
++            env->exception_has_payload = pending_exc.exception_parameter != 0;
++            env->exception_payload     = pending_exc.exception_parameter;
++            break;
++        case HV_X64_PENDING_EVENT_EXT_INT:
++            env->interrupt_injected = pending_ext_int.vector;
++            break;
++        default:
++            error_report("unknown pending event type %u",
++                         pending_exc.event_type);
++            return -EINVAL;
++        }
+     }
+ 
+     /*
+@@ -2097,6 +2110,114 @@ static int handle_exception_interrupt(CPUState *cpu,
+     return 0;
+ }
+ 
++static int set_pic_interrupt_window(CPUState *cpu, bool enabled)
++{
++    union hv_x64_deliverability_notifications_register notifications = { 0 };
++    struct hv_register_assoc assoc = { 0 };
++    AccelCPUState *cpu_state = cpu->accel;
++    int ret;
++
++    notifications.interrupt_notification = enabled;
++
++    assoc.name        = HV_REGISTER_DELIVERABILITY_NOTIFICATIONS;
++    assoc.value.reg64 = notifications.as_uint64;
++
++    /* we are already waiting for a PIC interrupt window */
++    if (cpu_state->pic_interrupt_window == enabled) {
++        return 0;
++    }
++
++    trace_mshv_set_pic_interrupt_window(cpu->cpu_index, enabled);
++
++    ret = mshv_set_generic_regs(cpu, &assoc, 1);
++    if (ret < 0) {
++        error_report("failed to set deliverability notifications register");
++        return ret;
++    }
++
++    cpu_state->pic_interrupt_window = enabled;
++    return 0;
++}
++
++static inline int request_pic_interrupt_window(CPUState *cpu)
++{
++    return set_pic_interrupt_window(cpu, true);
++}
++
++static inline int clear_pic_interrupt_window(CPUState *cpu)
++{
++    return set_pic_interrupt_window(cpu, false);
++}
++
++static int handle_interrupt_deliverable(CPUState *cpu,
++                                        const struct hyperv_message *msg)
++{
++    CPUX86State *env = &X86_CPU(cpu)->env;
++    struct hv_x64_interruption_deliverable_message info;
++    union hv_x64_pending_ext_int_event event = { 0 };
++    struct hv_register_assoc assocs[2] = { 0 };
++    struct hv_register_assoc *event_assoc = &assocs[0],
++                             *activity_assoc = &assocs[1];
++    union hv_internal_activity_register activity;
++    bool is_suspended;
++    int ret, vector;
++
++    memcpy(&info, msg->payload, sizeof(info));
++    if (info.deliverable_type != MSHV_HV_INTERRUPTION_TYPE_EXT_INT) {
++        error_report("unexpected deliverable interruption type %u",
++                     info.deliverable_type);
++        return -1;
++    }
++
++    ret = clear_pic_interrupt_window(cpu);
++    if (ret < 0) {
++        error_report("failed to clear PIC interrupt window");
++        return -1;
++    }
++
++    bql_lock();
++    cpu_reset_interrupt(cpu, CPU_INTERRUPT_HARD);
++    vector = cpu_get_pic_interrupt(env);
++    bql_unlock();
++
++    trace_mshv_pic_interrupt(cpu->cpu_index, vector);
++
++    /* we check whether the vcpu is halted first */
++    activity_assoc->name = HV_REGISTER_INTERNAL_ACTIVITY_STATE;
++    ret = mshv_get_generic_regs(cpu, activity_assoc, 1);
++    if (ret < 0) {
++        error_report("failed to read activity state before PIC delivery");
++        return -1;
++    }
++
++    event.event_pending = 1;
++    event.event_type    = HV_X64_PENDING_EVENT_EXT_INT;
++    event.vector        = vector;
++
++    event_assoc->name                        = HV_REGISTER_PENDING_EVENT0;
++    event_assoc->value.pending_ext_int_event = event;
++
++    /*
++     * If the vcpu was hlt suspended we clear the suspend bit, otherwise we
++     * only set the pending event.
++     */
++    activity = activity_assoc->value.internal_activity;
++    is_suspended = activity.halt_suspend;
++    if (is_suspended) {
++        activity.halt_suspend = 0;
++        activity_assoc->value.internal_activity = activity;
++    }
++
++    ret = mshv_set_generic_regs(cpu, assocs, is_suspended ? 2 : 1);
++    if (ret < 0) {
++        error_report("failed to set pending event%s",
++                     is_suspended ? " and activity state" : "");
++        return ret;
++    }
++
++    return 0;
++}
++
+ /*
+  * Flip RFLAGS.TF like WHPX. Set it only on the live register, not env->eflags,
+  * so a later store won't put it back.
+@@ -2145,6 +2266,14 @@ int mshv_run_vcpu(int vm_fd, CPUState *cpu, hv_message *msg, MshvVmExit *exit)
+         }
+     }
+ 
++    if (cpu_test_interrupt(cpu, CPU_INTERRUPT_HARD)) {
++        ret = request_pic_interrupt_window(cpu);
++        if (ret < 0) {
++            error_report("failed to request PIC interrupt window");
++            return -1;
++        }
++    }
++
+     ret = ioctl(cpu_fd, MSHV_RUN_VP, msg);
+     if (ret < 0) {
+         if (errno == EINTR) {
+@@ -2191,6 +2320,13 @@ int mshv_run_vcpu(int vm_fd, CPUState *cpu, hv_message *msg, MshvVmExit *exit)
+             return -1;
+         }
+         return 0;
++    case HVMSG_X64_INTERRUPTION_DELIVERABLE:
++        ret = handle_interrupt_deliverable(cpu, msg);
++        if (ret < 0) {
++            return ret;
++        }
++        *exit = MshvVmExitIgnore;
++        return 0;
+     default:
+         break;
+     }
+diff --git a/target/i386/mshv/trace-events b/target/i386/mshv/trace-events
+new file mode 100644
+index 0000000000..347ce040ab
+--- /dev/null
++++ b/target/i386/mshv/trace-events
+@@ -0,0 +1,7 @@
++# Authors: Magnus Kulke <magnuskulke@microsoft.com>
++#
++# SPDX-License-Identifier: GPL-2.0-or-later
++
++mshv_run_vcpu_eintr(uint32_t cpu) "cpu_index=%d"
++mshv_set_pic_interrupt_window(uint32_t cpu, bool enabled) "cpu_index=%d enabled=%d"
++mshv_pic_interrupt(uint32_t cpu, uint8_t vector) "cpu_index=%d vector=0x%x"
+diff --git a/target/i386/mshv/trace.h b/target/i386/mshv/trace.h
+new file mode 100644
+index 0000000000..81b6b655c7
+--- /dev/null
++++ b/target/i386/mshv/trace.h
+@@ -0,0 +1,2 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
++#include "trace/trace-target_i386_mshv.h"
+-- 
+2.34.1
+
 
