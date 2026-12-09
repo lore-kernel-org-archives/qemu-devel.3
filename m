@@ -1,35 +1,35 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99EEC606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B52AB606A688
 	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 12:52:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=oVWBMkZy
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=WE2nZB7X
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbH9Y-0004XJ-5h; Wed, 09 Dec 2026 07:52:12 -0500
+	id 1xbH9S-0004VQ-0U; Wed, 09 Dec 2026 07:52:06 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <magnuskulke@linux.microsoft.com>)
- id 1xbH9W-0004Vy-FM
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 07:52:10 -0500
+ id 1xbH9P-0004Uv-Kn
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 07:52:03 -0500
 Received: from linux.microsoft.com ([13.77.154.182])
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <magnuskulke@linux.microsoft.com>) id 1xbH9T-0003Nn-VB
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 07:52:10 -0500
+ (envelope-from <magnuskulke@linux.microsoft.com>) id 1xbH9N-00033w-Uu
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 07:52:03 -0500
 Received: from DESKTOP-TUU1E5L.localdomain (p3e9c0298.dip0.t-ipconnect.de
  [62.156.2.152])
- by linux.microsoft.com (Postfix) with ESMTPSA id C391E20B7166;
- Wed,  9 Dec 2026 04:52:00 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com C391E20B7166
+ by linux.microsoft.com (Postfix) with ESMTPSA id 1CCE020B7166;
+ Wed,  9 Dec 2026 04:51:53 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 1CCE020B7166
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
- s=default; t=1796820723;
- bh=4g7FdMuJ1R52XU4WWOM9+xeDxt0ay4PvSxoFmkHaoEI=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
- b=oVWBMkZyn+0RyiFyxfIxwolWtKRJz6vDWYdQt3XD9Lv2j3x9q2GYcsG1DIZk+WcCu
- q16DXzQbGgdLrYdoe0seGABdcmZQwJJgzGvrvjiwJYn8IOl85uiCCyqTYoLeQ1x1Vs
- 2nsvBdn3X8/+J19Mz6SEjrZOzyI+pkjpAj12y2UQ=
+ s=default; t=1796820716;
+ bh=XOkIw6TspA0vnxThzKU6i09gFpnzXI2zd2ixZmAyP6c=;
+ h=From:To:Cc:Subject:Date:From;
+ b=WE2nZB7XfK2UCxjLr0zticDT8meP+heu0Pt/LnzSNA/W/J9nUPXSXCe5Z2frQfA7W
+ tgu9ihX4cSrrLjaELx6mpUvKYuz6YCLGES/uYTF0A7pBZohdyRN2URQaTIFf+Ms5bq
+ nAXhFMgfrr2LL4BKQ5MLyKVgUjQCj2FHOhx80P+I=
 From: Magnus Kulke <magnuskulke@linux.microsoft.com>
 To: qemu-devel@nongnu.org
 Cc: Paolo Bonzini <pbonzini@redhat.com>,
@@ -44,14 +44,13 @@ Cc: Paolo Bonzini <pbonzini@redhat.com>,
  "Michael S. Tsirkin" <mst@redhat.com>,
  =?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>,
  Magnus Kulke <magnuskulke@microsoft.com>
-Subject: [PATCH v2 2/3] target/i386/mshv: deliver legacy PIC interrupts
-Date: Wed,  9 Dec 2026 13:51:51 +0100
-Message-Id: <20261209125152.257077-3-magnuskulke@linux.microsoft.com>
+Subject: [PATCH v2 0/3] accel/mshv: add support for PIC interrupt injection
+Date: Wed,  9 Dec 2026 13:51:49 +0100
+Message-Id: <20261209125152.257077-1-magnuskulke@linux.microsoft.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261209125152.257077-1-magnuskulke@linux.microsoft.com>
-References: <20261209125152.257077-1-magnuskulke@linux.microsoft.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 Received-SPF: pass client-ip=13.77.154.182;
  envelope-from=magnuskulke@linux.microsoft.com; helo=linux.microsoft.com
@@ -72,29 +71,38 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-To inject legacy interrupts in the MSHV accelerator, we have to request
-a "deliverability notification" once the PIC asserts an interrupt. Once
-we receive a INTERRUPTION_DELIVERABLE exit from the hypervisor we can
-proceed to acknowledge the interrupt and write to the PENDING_EVENT0
-register with EXT_INT event type and the respective vector.
+This change adds support for injecting legacy PIC interrupts for
+mshv-accelerated x86 guests. This is relevant e.g. for guest that rely on
+a PIT in early boot (e.g. ISOLINUX, Windows boot media).
 
-Since an interrupt is supposed to wake a vCPU stopped by HLT, we do
-clear the halt_suspend field of the INTERNAL_ACTIVITY_STATE register.
+The series carries a provisional patch for the feature to work:
 
-We also need to consider pending EXT_INT events in migration,
-splitting the mapping of pending_exc into two discrete EXCEPTION and
-EXT_INT event types.
+- accel/mshv: do not coalesce vCPU kicks
 
-Signed-off-by: Magnus Kulke <magnuskulke@linux.microsoft.com>
-Reviewed-by: Mohamed Mediouni <mohamed@unpredictable.fr>
----
+  this is a workaround for a race condition that currently exists in the
+  upstream mshv driver, which can lead to interruption requests being lost.
+  A new CANCEL_VP ioctl is being tested. It will address this issue, so we
+  can drop this workaround once it the new ioctl is available upstream.
+
+Changes since v1:
+
+- Dropped "target/i386/mshv: fix vCPU run result contract", since it has
+  been merged already.
+- Removed unreachable defensive vector check
+
+Magnus Kulke (3):
+  accel/mshv: stop VM on vCPU execution errors
+  target/i386/mshv: deliver legacy PIC interrupts
+  accel/mshv: do not coalesce vCPU kicks
+
+ accel/mshv/mshv-all.c          |  26 +++++-
  hw/i386/x86-cpu.c              |   9 +-
  include/hw/hyperv/hvgdk_mini.h |  42 ++++++++-
  include/system/mshv_int.h      |   1 +
@@ -102,361 +110,10 @@ Reviewed-by: Mohamed Mediouni <mohamed@unpredictable.fr>
  target/i386/mshv/mshv-cpu.c    | 150 +++++++++++++++++++++++++++++++--
  target/i386/mshv/trace-events  |   7 ++
  target/i386/mshv/trace.h       |   2 +
- 7 files changed, 195 insertions(+), 17 deletions(-)
+ 8 files changed, 218 insertions(+), 20 deletions(-)
  create mode 100644 target/i386/mshv/trace-events
  create mode 100644 target/i386/mshv/trace.h
 
-diff --git a/hw/i386/x86-cpu.c b/hw/i386/x86-cpu.c
-index fba313376c..7b9299272a 100644
---- a/hw/i386/x86-cpu.c
-+++ b/hw/i386/x86-cpu.c
-@@ -46,12 +46,8 @@ static void pic_irq_request(void *opaque, int irq, int level)
- 
-     trace_x86_pic_interrupt(irq, level);
- 
--    if (mshv_irqchip_in_kernel()) {
--        return;
--    }
--
-     if (cpu_is_apic_enabled(cpu->apic_state) && !kvm_irqchip_in_kernel() &&
--        !whpx_irqchip_in_kernel()) {
-+        !mshv_irqchip_in_kernel() && !whpx_irqchip_in_kernel()) {
-         CPU_FOREACH(cs) {
-             cpu = X86_CPU(cs);
-             if (apic_accept_pic_intr(cpu->apic_state)) {
-@@ -77,7 +73,8 @@ int cpu_get_pic_interrupt(CPUX86State *env)
-     X86CPU *cpu = env_archcpu(env);
-     int intno;
- 
--    if (!kvm_irqchip_in_kernel() && !whpx_irqchip_in_kernel()) {
-+    if (!kvm_irqchip_in_kernel() && !mshv_irqchip_in_kernel() &&
-+        !whpx_irqchip_in_kernel()) {
-         intno = apic_get_interrupt(cpu->apic_state);
-         if (intno >= 0) {
-             return intno;
-diff --git a/include/hw/hyperv/hvgdk_mini.h b/include/hw/hyperv/hvgdk_mini.h
-index 0983e3a58d..e585661b2c 100644
---- a/include/hw/hyperv/hvgdk_mini.h
-+++ b/include/hw/hyperv/hvgdk_mini.h
-@@ -30,10 +30,11 @@ typedef enum hv_register_name {
-     HV_REGISTER_INTERNAL_ACTIVITY_STATE = 0x00000004,
- 
-     /* Pending Interruption Register */
--    HV_REGISTER_PENDING_INTERRUPTION = 0x00010002,
--    HV_REGISTER_INTERRUPT_STATE      = 0x00010003,
--    HV_REGISTER_PENDING_EVENT0       = 0x00010004,
--    HV_REGISTER_PENDING_EVENT1       = 0x00010005,
-+    HV_REGISTER_PENDING_INTERRUPTION         = 0x00010002,
-+    HV_REGISTER_INTERRUPT_STATE              = 0x00010003,
-+    HV_REGISTER_PENDING_EVENT0               = 0x00010004,
-+    HV_REGISTER_PENDING_EVENT1               = 0x00010005,
-+    HV_REGISTER_DELIVERABILITY_NOTIFICATIONS = 0x00010006,
- 
-     /* X64 User-Mode Registers */
-     HV_X64_REGISTER_RAX     = 0x00020000,
-@@ -313,6 +314,21 @@ union hv_x64_pending_exception_event {
-     };
- };
- 
-+#define HV_X64_PENDING_EVENT_EXCEPTION 0
-+#define HV_X64_PENDING_EVENT_EXT_INT   5
-+
-+union hv_x64_pending_ext_int_event {
-+    uint64_t as_uint64[2];
-+    struct {
-+        uint64_t event_pending:1;
-+        uint64_t event_type:3;
-+        uint64_t reserved0:4;
-+        uint64_t vector:8;
-+        uint64_t reserved1:48;
-+        uint64_t reserved2;
-+    };
-+};
-+
- union hv_x64_pending_virtualization_fault_event {
-     uint64_t as_uint64[2];
-     struct {
-@@ -443,6 +459,17 @@ union hv_x64_interrupt_state_register {
-     };
- };
- 
-+union hv_x64_deliverability_notifications_register {
-+    uint64_t as_uint64;
-+    struct {
-+        uint64_t nmi_notification:1;
-+        uint64_t interrupt_notification:1;
-+        uint64_t interrupt_priority:4;
-+        uint64_t reserved:42;
-+        uint64_t sints:16;
-+    };
-+};
-+
- union hv_intercept_suspend_register {
-     uint64_t as_uint64;
-     struct {
-@@ -469,6 +496,7 @@ typedef union hv_register_value {
-     union hv_x64_pending_interruption_register pending_interruption;
-     union hv_x64_msr_npiep_config_contents npiep_config;
-     union hv_x64_pending_exception_event pending_exception_event;
-+    union hv_x64_pending_ext_int_event pending_ext_int_event;
-     union hv_x64_pending_virtualization_fault_event
-         pending_virtualization_fault_event;
-     union hv_x64_register_sev_control sev_control;
-@@ -715,6 +743,12 @@ struct hv_x64_intercept_message_header {
-     uint64_t rflags;
- } QEMU_PACKED;
- 
-+struct hv_x64_interruption_deliverable_message {
-+    struct hv_x64_intercept_message_header header;
-+    uint32_t deliverable_type;
-+    uint32_t reserved;
-+} QEMU_PACKED;
-+
- union hv_x64_io_port_access_info {
-     uint8_t as_uint8;
-     struct {
-diff --git a/include/system/mshv_int.h b/include/system/mshv_int.h
-index 01da21affe..667edbc402 100644
---- a/include/system/mshv_int.h
-+++ b/include/system/mshv_int.h
-@@ -45,6 +45,7 @@ typedef struct MshvHvCallArgs {
- struct AccelCPUState {
-     int cpufd;
-     MshvHvCallArgs hvcall_args;
-+    bool pic_interrupt_window;
- };
- 
- typedef struct MshvMemoryListener {
-diff --git a/meson.build b/meson.build
-index 35e10d8cf1..749d91710b 100644
---- a/meson.build
-+++ b/meson.build
-@@ -3709,6 +3709,7 @@ if have_system or have_user
-     'target/hppa',
-     'target/i386',
-     'target/i386/kvm',
-+    'target/i386/mshv',
-     'target/i386/whpx',
-     'target/loongarch',
-     'target/mips/tcg',
-diff --git a/target/i386/mshv/mshv-cpu.c b/target/i386/mshv/mshv-cpu.c
-index c145bbc447..30d87f6762 100644
---- a/target/i386/mshv/mshv-cpu.c
-+++ b/target/i386/mshv/mshv-cpu.c
-@@ -771,6 +771,7 @@ static int get_vcpu_events(CPUState *cpu)
-     union hv_x64_pending_interruption_register pending_int;
-     union hv_x64_interrupt_state_register int_state;
-     union hv_x64_pending_exception_event pending_exc;
-+    union hv_x64_pending_ext_int_event pending_ext_int;
-     int ret;
- 
-     ret = mshv_get_generic_regs(cpu, assocs, ARRAY_SIZE(assocs));
-@@ -782,6 +783,7 @@ static int get_vcpu_events(CPUState *cpu)
-     pending_int.as_uint64 = assocs[0].value.reg64;
-     int_state.as_uint64 = assocs[1].value.reg64;
-     pending_exc = assocs[2].value.pending_exception_event;
-+    pending_ext_int = assocs[2].value.pending_ext_int_event;
- 
-     /* Clear previous state. injected ints/excs are blanked w/ -1 */
-     env->interrupt_injected    = -1;
-@@ -841,14 +843,25 @@ static int get_vcpu_events(CPUState *cpu)
-         env->hflags2 &= ~HF2_NMI_MASK;
-     }
- 
--    /* HV_REGISTER_PENDING_EVENT0: pending exception not yet injected */
-+    /* HV_REGISTER_PENDING_EVENT0: event not yet injected */
-     if (pending_exc.event_pending) {
--        env->exception_pending     = 1;
--        env->exception_nr          = pending_exc.vector;
--        env->has_error_code        = pending_exc.deliver_error_code;
--        env->error_code            = pending_exc.error_code;
--        env->exception_has_payload = (pending_exc.exception_parameter != 0);
--        env->exception_payload     = pending_exc.exception_parameter;
-+        switch (pending_exc.event_type) {
-+        case HV_X64_PENDING_EVENT_EXCEPTION:
-+            env->exception_pending     = 1;
-+            env->exception_nr          = pending_exc.vector;
-+            env->has_error_code        = pending_exc.deliver_error_code;
-+            env->error_code            = pending_exc.error_code;
-+            env->exception_has_payload = pending_exc.exception_parameter != 0;
-+            env->exception_payload     = pending_exc.exception_parameter;
-+            break;
-+        case HV_X64_PENDING_EVENT_EXT_INT:
-+            env->interrupt_injected = pending_ext_int.vector;
-+            break;
-+        default:
-+            error_report("unknown pending event type %u",
-+                         pending_exc.event_type);
-+            return -EINVAL;
-+        }
-     }
- 
-     /*
-@@ -2097,6 +2110,114 @@ static int handle_exception_interrupt(CPUState *cpu,
-     return 0;
- }
- 
-+static int set_pic_interrupt_window(CPUState *cpu, bool enabled)
-+{
-+    union hv_x64_deliverability_notifications_register notifications = { 0 };
-+    struct hv_register_assoc assoc = { 0 };
-+    AccelCPUState *cpu_state = cpu->accel;
-+    int ret;
-+
-+    notifications.interrupt_notification = enabled;
-+
-+    assoc.name        = HV_REGISTER_DELIVERABILITY_NOTIFICATIONS;
-+    assoc.value.reg64 = notifications.as_uint64;
-+
-+    /* we are already waiting for a PIC interrupt window */
-+    if (cpu_state->pic_interrupt_window == enabled) {
-+        return 0;
-+    }
-+
-+    trace_mshv_set_pic_interrupt_window(cpu->cpu_index, enabled);
-+
-+    ret = mshv_set_generic_regs(cpu, &assoc, 1);
-+    if (ret < 0) {
-+        error_report("failed to set deliverability notifications register");
-+        return ret;
-+    }
-+
-+    cpu_state->pic_interrupt_window = enabled;
-+    return 0;
-+}
-+
-+static inline int request_pic_interrupt_window(CPUState *cpu)
-+{
-+    return set_pic_interrupt_window(cpu, true);
-+}
-+
-+static inline int clear_pic_interrupt_window(CPUState *cpu)
-+{
-+    return set_pic_interrupt_window(cpu, false);
-+}
-+
-+static int handle_interrupt_deliverable(CPUState *cpu,
-+                                        const struct hyperv_message *msg)
-+{
-+    CPUX86State *env = &X86_CPU(cpu)->env;
-+    struct hv_x64_interruption_deliverable_message info;
-+    union hv_x64_pending_ext_int_event event = { 0 };
-+    struct hv_register_assoc assocs[2] = { 0 };
-+    struct hv_register_assoc *event_assoc = &assocs[0],
-+                             *activity_assoc = &assocs[1];
-+    union hv_internal_activity_register activity;
-+    bool is_suspended;
-+    int ret, vector;
-+
-+    memcpy(&info, msg->payload, sizeof(info));
-+    if (info.deliverable_type != MSHV_HV_INTERRUPTION_TYPE_EXT_INT) {
-+        error_report("unexpected deliverable interruption type %u",
-+                     info.deliverable_type);
-+        return -1;
-+    }
-+
-+    ret = clear_pic_interrupt_window(cpu);
-+    if (ret < 0) {
-+        error_report("failed to clear PIC interrupt window");
-+        return -1;
-+    }
-+
-+    bql_lock();
-+    cpu_reset_interrupt(cpu, CPU_INTERRUPT_HARD);
-+    vector = cpu_get_pic_interrupt(env);
-+    bql_unlock();
-+
-+    trace_mshv_pic_interrupt(cpu->cpu_index, vector);
-+
-+    /* we check whether the vcpu is halted first */
-+    activity_assoc->name = HV_REGISTER_INTERNAL_ACTIVITY_STATE;
-+    ret = mshv_get_generic_regs(cpu, activity_assoc, 1);
-+    if (ret < 0) {
-+        error_report("failed to read activity state before PIC delivery");
-+        return -1;
-+    }
-+
-+    event.event_pending = 1;
-+    event.event_type    = HV_X64_PENDING_EVENT_EXT_INT;
-+    event.vector        = vector;
-+
-+    event_assoc->name                        = HV_REGISTER_PENDING_EVENT0;
-+    event_assoc->value.pending_ext_int_event = event;
-+
-+    /*
-+     * If the vcpu was hlt suspended we clear the suspend bit, otherwise we
-+     * only set the pending event.
-+     */
-+    activity = activity_assoc->value.internal_activity;
-+    is_suspended = activity.halt_suspend;
-+    if (is_suspended) {
-+        activity.halt_suspend = 0;
-+        activity_assoc->value.internal_activity = activity;
-+    }
-+
-+    ret = mshv_set_generic_regs(cpu, assocs, is_suspended ? 2 : 1);
-+    if (ret < 0) {
-+        error_report("failed to set pending event%s",
-+                     is_suspended ? " and activity state" : "");
-+        return ret;
-+    }
-+
-+    return 0;
-+}
-+
- /*
-  * Flip RFLAGS.TF like WHPX. Set it only on the live register, not env->eflags,
-  * so a later store won't put it back.
-@@ -2145,6 +2266,14 @@ int mshv_run_vcpu(int vm_fd, CPUState *cpu, hv_message *msg, MshvVmExit *exit)
-         }
-     }
- 
-+    if (cpu_test_interrupt(cpu, CPU_INTERRUPT_HARD)) {
-+        ret = request_pic_interrupt_window(cpu);
-+        if (ret < 0) {
-+            error_report("failed to request PIC interrupt window");
-+            return -1;
-+        }
-+    }
-+
-     ret = ioctl(cpu_fd, MSHV_RUN_VP, msg);
-     if (ret < 0) {
-         if (errno == EINTR) {
-@@ -2191,6 +2320,13 @@ int mshv_run_vcpu(int vm_fd, CPUState *cpu, hv_message *msg, MshvVmExit *exit)
-             return -1;
-         }
-         return 0;
-+    case HVMSG_X64_INTERRUPTION_DELIVERABLE:
-+        ret = handle_interrupt_deliverable(cpu, msg);
-+        if (ret < 0) {
-+            return ret;
-+        }
-+        *exit = MshvVmExitIgnore;
-+        return 0;
-     default:
-         break;
-     }
-diff --git a/target/i386/mshv/trace-events b/target/i386/mshv/trace-events
-new file mode 100644
-index 0000000000..347ce040ab
---- /dev/null
-+++ b/target/i386/mshv/trace-events
-@@ -0,0 +1,7 @@
-+# Authors: Magnus Kulke <magnuskulke@microsoft.com>
-+#
-+# SPDX-License-Identifier: GPL-2.0-or-later
-+
-+mshv_run_vcpu_eintr(uint32_t cpu) "cpu_index=%d"
-+mshv_set_pic_interrupt_window(uint32_t cpu, bool enabled) "cpu_index=%d enabled=%d"
-+mshv_pic_interrupt(uint32_t cpu, uint8_t vector) "cpu_index=%d vector=0x%x"
-diff --git a/target/i386/mshv/trace.h b/target/i386/mshv/trace.h
-new file mode 100644
-index 0000000000..81b6b655c7
---- /dev/null
-+++ b/target/i386/mshv/trace.h
-@@ -0,0 +1,2 @@
-+/* SPDX-License-Identifier: GPL-2.0-or-later */
-+#include "trace/trace-target_i386_mshv.h"
 -- 
 2.34.1
 
