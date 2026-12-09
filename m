@@ -1,71 +1,72 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC461606A335
-	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 20:19:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 629A8606A31A
+	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 20:19:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=dXBEK0d1
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=lUSRXao0
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbO5z-0005NR-3A; Wed, 09 Dec 2026 15:16:59 -0500
+	id 1xbO73-0006aT-Le; Wed, 09 Dec 2026 15:18:05 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
- id 1xbO5i-0005G6-I0
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 15:16:46 -0500
-Received: from mail-pl1-x62b.google.com ([2607:f8b0:4864:20::62b])
+ id 1xbO5u-0005KI-R3
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 15:16:54 -0500
+Received: from mail-pl1-x630.google.com ([2607:f8b0:4864:20::630])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
- id 1xbO5f-0001fo-Mv
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 15:16:41 -0500
-Received: by mail-pl1-x62b.google.com with SMTP id
- d9443c01a7336-2f04e3bf46dso11969445ad.2
- for <qemu-devel@nongnu.org>; Wed, 09 Dec 2026 12:16:38 -0800 (PST)
+ id 1xbO5t-0001jv-5F
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 15:16:54 -0500
+Received: by mail-pl1-x630.google.com with SMTP id
+ d9443c01a7336-2efddf749e5so985025ad.1
+ for <qemu-devel@nongnu.org>; Wed, 09 Dec 2026 12:16:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796847397; x=1797452197; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=QabwaZ3QztE12fUnRQUDmJLjH3Q7qN4pzyHF5b0I4hg=;
- b=dXBEK0d1GqnBBwc0PVTC2LNd2KD1F2H7ZyjAu+8VjPOTMRrDqO2PM0Co4h/qiK6w0h
- r6Amwx+6YBABhL0rFnJygBWDcXDRSDSGTBjl+RRi6z3Jd4whkDd9ErOEslwcwvIrnU0T
- qVOELAU9aLhhsJFZzuohCe61XwCoao8Cs1RS5ZFXAvt0rT2ZLH77P828nHhtek7xqMQB
- gkZGetltsiCXpGOo0Kmeq71x2Zf4Hm/Cy03CU8i8z4o0L4khp1dScuUvypRGgK6IhTGo
- KoSQ3ze459jK979rHFCkoyRFPPXGYiEG0V5gUkH8CpO7o1wEAjel01Pg8thpCUdj5OoA
- 2G0Q==
+ d=linaro.org; s=google; t=1796847412; x=1797452212; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=i9nhvaLoCHlCTOlMzemv0u9BHztHblZnwWmHlsR6Hmc=;
+ b=lUSRXao0WG0ZDkuU+e++3tgVWYc32EC2xa3Z2VtuCng8kPD7EvMVsNLe3Rf32pWXxS
+ BFNDjRsGaVD5JhKuAxei4FuPYUohr0H2ajNCfNrIa233AVv0ocu5CBP1j+K/JSfRtFua
+ 6CdYsjWU8OHbczoa+Rkc6g1s3umuVca3nBV3/GH7WqJ7+BOoyiPQDd3PDXuEbLkNamEq
+ /m8e4WZ5Axw50VgeFxZ8VNqrA5mKhRYIROuUNogCTt0KeIHJZSKgtaxoEeA3S3pfT2aZ
+ OfGpRKOpaMRhynJajrhiSBk1ky3kOsg+1avGmCLWnKUtBcSKwCy/DKSrmcRZKGhGus1Z
+ OPow==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796847397; x=1797452197;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=QabwaZ3QztE12fUnRQUDmJLjH3Q7qN4pzyHF5b0I4hg=;
- b=2p+oVnCv4lG9NvBz+fkf6jOJT9Y8k7NGZ9FZMpPkNHa7TUGUU88L+22WZQtobgxFvd
- oVQp7bsOKFgzByaot0sG5N7BARxqRruoTQvsUbGdhlA+xK7YLMboNqpxXKR+qsoE8vOb
- 5HpuHzPSItenoTpviRMWQyGy1Go1+hX+w3sB4rHfDfteHOGFxTsqWDcrBIr/waXh/eoV
- RcJpX6vJFxIDkFmXVHiuxhXIfwvQ+Uq5pNjl1yDiQrFDVS/V9jTyGmynfrmH5cHNTVFh
- f/RhuJdcalHTOIttuA8wPydphZFl9FKf7G3gSrNsk2ZWKVQeI+AXbW1YV0Rt3ZW3gR0U
- mS8Q==
-X-Gm-Message-State: AB4q+uGNOlrKUAvYIoz96dthlifCN5hbQ2xCbK9zWTClmpS+luzqR4Gd
- U62XT4N2wYQCp32Jy4xQy01GFhOuDh0DBWraIechAM8zPebuD2t7Krgfe7kM3e9wodI=
-X-Gm-Gg: AZFdTZdTe1HcYo37lTEghE64EIjPrNm1kH93ZU0ksGzsLXx1P5Nh8b2S9LgvsPSei7l
- FpYQWz2KNbHZz8CCKq6FaixRaUffE4zo95Q+NlJEI3hwYtT1Pg1AtdooenYV68jILEFWysDaJFw
- mHAwWZVpVVPbf7uw3QGb8s74l5Vklmo3sXNUHeAALI7XvTdb/y1a8ctuqUfwd1C+iRVayMvZi0I
- du9V2rZOlnNg8E4Bzp64jjt9fZh3eyqchzp+PLQbypg/QJe4GfS2b6Ijq0HjRXJhA0ON1tQcC5I
- ubwDLQgXiwKcb87H+PzcXhfd08W19Zfd01RFx0bUtdoCMpXySp+EdcySRosEagj6dy/VHmAvQXo
- dH39VQLhsKWSwwHp1wfRhPNl2h+WHX8ObDZYsEM0SzhDnnO85vXQwMHkG0J+ecaqRqc8se2Zgtd
- wyFsjAwe+Z/67dhRDBl7W999tFoQp3cDiSluhbEQwYjRASFXegdy7GjSnsLvw6cZ6ofIpmh8y6n
- Vlr2VyH3bnokzjod6DZGdiU+DfU9+ZLoVIKB4CPEJkvdRTIjYJKRJL7cY//+L0inq6rJlorrYKj
- j7vRHsjHi0AYujZIA943SRl/QY3CYQN6VM6S+Ebip7kFg/pM23x22Zz/
-X-Received: by 2002:a17:902:f550:b0:2dd:ad74:ac1d with SMTP id
- d9443c01a7336-2f42c41a878mr41256525ad.24.1796847397191; 
- Wed, 09 Dec 2026 12:16:37 -0800 (PST)
+ d=1e100.net; s=20260707; t=1796847412; x=1797452212;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=i9nhvaLoCHlCTOlMzemv0u9BHztHblZnwWmHlsR6Hmc=;
+ b=nr76qa+qJLvBUke7yjBhfQkcDakhjOYQH6Yp2iB3m7uLcILh0WW+zgBMaQiMDC78Nh
+ F7B0bVd9QrjoPCwwE/1mIG4+PiP+Nl+DtHHpQmVNg8e72jUNiKuafIdFF6e2F8PdZsND
+ 4rMJ+l1W3LHo7MEaI9aNvcziAoKhGdExngt/A4ebG55HEb7874Se7N/jsFZscaVGwTgl
+ FA5qlAwjKc+x/uBjUw8PtCVdP+bA/sU3wCLt2xPu3euOVz2ZGguHhnql9pDYMGayNEb1
+ 2ZvrOOPYd5Nlqmv2A7S8X6FZ+Wlzg9FDEzL0FzJEB39j46wIvivjzR8yOEUX3jqj79t1
+ RwiQ==
+X-Gm-Message-State: AB4q+uEftS2QyhyNi+/sOTwEH50bGm9TbRXB/+VVFWa6fUqLZCxmm2Y8
+ DVVaCs8PGc37TpIi4XvFdRBJ4Q4gxE4ODYbwF9KIF8lr1TgxTF2R1+krflSNqEuoNG8=
+X-Gm-Gg: AZFdTZc7kvQfwYg5/Hz71npD/vPs4t5e7Rztp4nZLZYEV3Eaybuo15dARs3eov+qyfE
+ PsN3ZXtLClsr9fATWjcGcn0ZhLr7M3krdNVmyQ6L9EdvobrJlWUKFI8nbVBckIcC0AzyP4p/+X/
+ vfwUcyWEFpXBWccMPWx0oITtBV7jydZh7vcLEIo673sJGGN7wtz+VelfOoKCVgdRxikvQ+LiFEu
+ PBOLt8KEfhXlWFXwc/CMJyKoF3gqH+kXmmH20KyMA3ZEbQt+poue6mtFl1cgbdP+rGE4aL1dJC1
+ chSnDmBCMl6qXtZ2bPaQkm8NNhVjuGv9uVUvqqSY4q7MXAnjxL7x8B8lQzRlxwvH06IQKjdjd6q
+ n5VdkdJ9cVye96Jp+69Qyq/OISRn4LAB0H/Mi/tUeTNAA19iVVHm+rv08eB4D737XbTopQDs75K
+ 0/TlpS+5HQ2yKxCMWE+AeaiIAJW/f9vvmrwc4zdjc95IYuUJj1vtM8kLOKXOqNUbo5YsHGTHiXY
+ wF0+g50ZqunoKT85gw6kruNqIy3UGKxQICvQE8XvpBJ3KdYEf5FN7vN5+1Y1T9HS9Z3SENj5m61
+ 6Nk5H6iCUT8yyBkiOLJFlXWeqlwRmnPZfJ9oPKHua3JRwmfPEZ5GeBc=
+X-Received: by 2002:a17:903:3905:b0:2f0:446a:dd3 with SMTP id
+ d9443c01a7336-2f4573795c0mr3765795ad.37.1796847411591; 
+ Wed, 09 Dec 2026 12:16:51 -0800 (PST)
 Received: from p14s.cg.shawcable.net
  ([2604:3d09:148c:c800:e9f1:78b2:5f84:ec43])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f42c331a4dsm23896295ad.6.2026.12.09.12.16.36
+ d9443c01a7336-2f42c331a4dsm23896295ad.6.2026.12.09.12.16.50
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 09 Dec 2026 12:16:36 -0800 (PST)
+ Wed, 09 Dec 2026 12:16:51 -0800 (PST)
 From: Mathieu Poirier <mathieu.poirier@linaro.org>
 To: berrange@redhat.com, kchamart@redhat.com,
  pierrick.bouvier@oss.qualcomm.com, peter.maydell@linaro.org,
@@ -75,17 +76,18 @@ To: berrange@redhat.com, kchamart@redhat.com,
 Cc: qemu-devel@nongnu.org,
 	qemu-arm@nongnu.org,
 	kvm@vger.kernel.org
-Subject: [PATCH v7 05/24] target/arm/kvm-rme: Initialize vCPU
-Date: Wed,  9 Dec 2026 14:16:08 -0600
-Message-ID: <20261209201627.358877-6-mathieu.poirier@linaro.org>
+Subject: [PATCH v7 15/24] hw/arm/virt: Set proper conduit method for Realms
+Date: Wed,  9 Dec 2026 14:16:18 -0600
+Message-ID: <20261209201627.358877-16-mathieu.poirier@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261209201627.358877-1-mathieu.poirier@linaro.org>
 References: <20261209201627.358877-1-mathieu.poirier@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::62b;
- envelope-from=mathieu.poirier@linaro.org; helo=mail-pl1-x62b.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::630;
+ envelope-from=mathieu.poirier@linaro.org; helo=mail-pl1-x630.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -113,102 +115,45 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Jean-Philippe Brucker <jean-philippe@linaro.org>
 
-The target code calls kvm_arm_vcpu_init() to mark the vCPU as part of a
-Realm. For a Realm vCPU, only x0-x7 can be set at runtime. Before boot,
-the PC can also be set, and is ignored at runtime. KVM also accepts a
-few system register changes during initial configuration, as returned by
-KVM_GET_REG_LIST.
+The HVC conduit for PSCI is not supported for Realms, so default
+to SMC.
 
 Signed-off-by: Jean-Philippe Brucker <jean-philippe@linaro.org>
+Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 Signed-off-by: Mathieu Poirier <mathieu.poirier@linaro.org>
 ---
- target/arm/kvm.c | 52 ++++++++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 50 insertions(+), 2 deletions(-)
+ hw/arm/virt.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/target/arm/kvm.c b/target/arm/kvm.c
-index 5f40b665cb7d..941951a9bc05 100644
---- a/target/arm/kvm.c
-+++ b/target/arm/kvm.c
-@@ -2257,6 +2257,29 @@ static int kvm_arch_put_sve(CPUState *cs, uint32_t vq, bool have_ffr)
-     return 0;
- }
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index 0b11f7e328cd..0ed6df4b9b9e 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -273,6 +273,11 @@ static const int a15irqmap[] = {
+     [VIRT_PLATFORM_BUS] = 112, /* ...to 112 + PLATFORM_BUS_NUM_IRQS -1 */
+ };
  
-+static int kvm_arm_rme_put_core_regs(CPUState *cs, Error **errp)
++static bool virt_machine_is_confidential(VirtMachineState *vms)
 +{
-+    int i, ret;
-+    ARMCPU *cpu = ARM_CPU(cs);
-+    CPUARMState *env = &cpu->env;
-+
-+    /* The RME ABI only allows us to set 8 GPRs and the PC */
-+    for (i = 0; i < 8; i++) {
-+        ret = kvm_set_one_reg(cs, AARCH64_CORE_REG(regs.regs[i]),
-+                              &env->xregs[i]);
-+        if (ret) {
-+            return ret;
-+        }
-+    }
-+
-+    ret = kvm_set_one_reg(cs, AARCH64_CORE_REG(regs.pc), &env->pc);
-+    if (ret) {
-+        return ret;
-+    }
-+
-+    return 0;
++    return MACHINE(vms)->cgs;
 +}
 +
- static int kvm_arm_put_core_regs(CPUState *cs, Error **errp)
+ static void create_randomness(MachineState *ms, const char *node)
  {
-     uint64_t val;
-@@ -2368,7 +2391,11 @@ int kvm_arch_put_registers(CPUState *cs, KvmPutState level, Error **errp)
-     int ret;
-     ARMCPU *cpu = ARM_CPU(cs);
- 
--    ret = kvm_arm_put_core_regs(cs, errp);
-+    if (MACHINE(qdev_get_machine())->cgs) {
-+        ret = kvm_arm_rme_put_core_regs(cs, errp);
-+    } else {
-+        ret = kvm_arm_put_core_regs(cs, errp);
-+    }
-     if (ret) {
-         return ret;
-     }
-@@ -2455,6 +2482,23 @@ static int kvm_arch_get_sve(CPUState *cs, uint32_t vq, bool have_ffr)
-     return 0;
- }
- 
-+static int kvm_arm_rme_get_core_regs(CPUState *cs, Error **errp)
-+{
-+    int i, ret;
-+    ARMCPU *cpu = ARM_CPU(cs);
-+    CPUARMState *env = &cpu->env;
-+
-+    for (i = 0; i < 8; i++) {
-+        ret = kvm_get_one_reg(cs, AARCH64_CORE_REG(regs.regs[i]),
-+                              &env->xregs[i]);
-+        if (ret) {
-+            return ret;
-+        }
-+    }
-+
-+    return 0;
-+}
-+
- static int kvm_arm_get_core_regs(CPUState *cs, Error **errp)
- {
-     uint64_t val;
-@@ -2566,7 +2610,11 @@ int kvm_arch_get_registers(CPUState *cs, Error **errp)
-     int ret;
-     ARMCPU *cpu = ARM_CPU(cs);
- 
--    ret = kvm_arm_get_core_regs(cs, errp);
-+    if (MACHINE(qdev_get_machine())->cgs) {
-+        ret = kvm_arm_rme_get_core_regs(cs, errp);
-+    } else {
-+        ret = kvm_arm_get_core_regs(cs, errp);
-+    }
-     if (ret) {
-         return ret;
-     }
+     struct {
+@@ -2963,10 +2968,11 @@ static void machvirt_init(MachineState *machine)
+      * if the guest has EL2 then we will use SMC as the conduit,
+      * and otherwise we will use HVC (for backwards compatibility and
+      * because if we're using KVM then we must use HVC).
++     * Realm guests must also use SMC.
+      */
+     if (vms->secure && firmware_loaded) {
+         vms->psci_conduit = QEMU_PSCI_CONDUIT_DISABLED;
+-    } else if (vms->virt) {
++    } else if (vms->virt || virt_machine_is_confidential(vms)) {
+         vms->psci_conduit = QEMU_PSCI_CONDUIT_SMC;
+     } else {
+         vms->psci_conduit = QEMU_PSCI_CONDUIT_HVC;
 -- 
 2.53.0
 
