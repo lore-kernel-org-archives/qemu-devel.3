@@ -1,50 +1,46 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E867F606A335
-	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 14:03:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08C64606A31D
+	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 14:05:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=crudebyte.com header.i=@crudebyte.com header.a=rsa-sha256 header.s=kylie header.b=HfLUGkAl
+	dkim=pass (4096-bit key) header.d=crudebyte.com header.i=@crudebyte.com header.a=rsa-sha256 header.s=kylie header.b=o9rs+fWm
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbIGN-0001mE-O0; Wed, 09 Dec 2026 09:03:19 -0500
+	id 1xbIHw-0002FA-GU; Wed, 09 Dec 2026 09:04:56 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <qemu_oss@crudebyte.com>)
- id 1xbIGL-0001lU-Cv
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 09:03:18 -0500
+ id 1xbIHo-0002E9-Ox
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 09:04:52 -0500
 Received: from kylie.crudebyte.com ([5.189.157.229])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <qemu_oss@crudebyte.com>)
- id 1xbIGJ-0002kd-OA
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 09:03:17 -0500
+ id 1xbIHn-0004lQ-19
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 09:04:48 -0500
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=crudebyte.com; s=kylie; h=Content-Type:Content-Transfer-Encoding:
  MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
  Content-ID:Content-Description;
- bh=aI/kdCvQYitMA2Vp+Pt3H8l5Cuf9sVq4tmDTijpN9Ic=; b=HfLUGkAl+jIiNRwNJ8lZ3tNi8Y
- miYxMSW7WB5ILUMd0zFmqQi7lLYJKfuzIpfshaGv0COuyi+mcPKn4BMQFWoyDY1TVGHntYuHDDqac
- /Z/Msbo3eExCO8iEyj3j1EgNUJBpXUTcJkY3aGDVeSyszFvnCRQBR51hsJhQxEk3xSZUZpIQLWmgK
- dF6PlbEJUBKEt8z2XKGDMfWyh0qYemDfy5jgCkPCQvB6ldoJdS3pWPu9VnefymqP7GIqIwoS3rNCJ
- KaB6ZshjbRwsqHDPNtt5EFrVChHdqGmLwBxx6zJTKg7MfwYdVveawUALDoQE/elSP1UMuSAI1zf4y
- lA1lrGrnpB+zGes7Oh8wLO6QU/4hvLUQuJjDAvjXWQj7tyym/F/dSgIl6R+iG6oI+0/IDcd2Et/32
- BsrCyk4ceSV4tvjMpUEEIFRaKXsVE6lAXxG/fE4CFRQP32q6MuuE9CQ0igqIWtG+bPHk/WgO4Dubk
- hiwHvbtehNsyAFrs3JM6jfk6ClalCtQwrP9iS3+USFVo195BuFYvK/jnIjif27M82rMCS9IXpNqWo
- 1mi/W5Dlqb50Vv+SXrDvONBC4huybx1sSE2UpkQEWO06+SrejVUfeEBWhCGEd8DHFn7srBOH+GFu4
- XBtlbnn8HVOFxWgwI23HckiJYrjODMLMguWHpJqbQ=;
+ bh=U/cFWnI6eaAzz1CYvM+xciajHUxD1Ui4ftJ+LH097eY=; b=o9rs+fWmv4M6bW9ZgDP/wzvJBg
+ BOaImMejj9pqWHYaChanLjfbvNhjnx5fiuZ2e3sGKuZF+hj2iv5tIkUtNencLAW2WWVN/MsCGf6+M
+ wZiTRuvmACUrzQCaoxOCm8npq7/+Z/lwCw8MTYBUwQyOjFyYIjLPn28JaNzghLSJZYdJ8hQE0pJSl
+ aoAC0A/nc0ie4iOXGpmwtED7hXDq/UXOHCfPKNW0pRmgAX1u0plwGF9S6Cir8T++y0uzv0nBZ2sza
+ esz++F4OjUEDOqWFunLzf0N+IXhpMRtOLx2ozR0xaBxFcGqdjT93is9vH/p0bitir8TnZGf/eckpl
+ o1mFpJ5XcQSaVyrRFVUi9G6jbhnrA1eW6l0eHS8fusgoCj6TJ3NEqKFBaR8A8qkiKz5lUvO0JhRAu
+ 1qcFJdEi73yGcPfBR6jEoRvGThlixeVor82erOKmVPB5OxdWjyFoLW9ehyrogJEWhx81r3Xv6q0dM
+ FhVWdxNRnVNl0YBauR+Xx9hduvwghTrtHjWjLU0F3NTRuSJs2uufhxZdiQo//CnxuRJczDPeL9vyn
+ Sq0aZ/1XbLzJGUflgD912BkTZT4bAcepmLjceJNqsa3ap4/IMSmzIZWUqKxnOFPS0ql5RMzzHG8Jc
+ Bu+dbbYQcXHxAoqN7LvAmAConGXHCEWDb06zvzrB0=;
 From: Christian Schoenebeck <qemu_oss@crudebyte.com>
 To: qemu-devel@nongnu.org
-Cc: Greg Kurz <groug@kaod.org>, Paolo Bonzini <pbonzini@redhat.com>,
- =?UTF-8?B?TWFyYy1BbmRyw4PCqQ==?= Lureau <marcandre.lureau@redhat.com>,
- Daniel =?UTF-8?B?UC4gQmVycmFuZ8ODwqk=?= <berrange@redhat.com>,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-Subject: Re: [PATCH 0/7] 9pfs: hardening against export root escape
- (CVE-2026-93834)
-Date: Wed, 09 Dec 2026 15:03:12 +0100
-Message-ID: <119791476.nniJfEyVGO@weasel>
-In-Reply-To: <cover.1795447869.git.qemu_oss@crudebyte.com>
-References: <cover.1795447869.git.qemu_oss@crudebyte.com>
+Cc: Greg Kurz <groug@kaod.org>
+Subject: Re: [PATCH] hw/9pfs: reduce contention in v9fs_co_open2()
+Date: Wed, 09 Dec 2026 15:04:44 +0100
+Message-ID: <2502205.NG923GbCHz@weasel>
+In-Reply-To: <E1xVn7M-00000000CTc-1YBF@kylie.crudebyte.com>
+References: <E1xVn7M-00000000CTc-1YBF@kylie.crudebyte.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7Bit
@@ -68,39 +64,37 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Monday, 23 November 2026 16:31:09 CET Christian Schoenebeck wrote:
-> CVE-2026-93834 (fixed by fe9e30899ff) allowed guests to escape from
-> 9p server's export root. Due to that severe impact, it is therefore
-> worth hardening the 9p server at relevant, affected code locations.
+On Tuesday, 24 November 2026 10:43:40 CET Christian Schoenebeck wrote:
+> Optimize CVE-2026-93834 fix fe9e30899ff, which used a conservative
+> approach by holding an exclusive write-lock throughout the entire
+> execution time of the dispatched background worker thread, which
+> has the negative consequence though that it stalls every other
+> path-based fs operation as long as the background worker thread is
+> still running.
 > 
-> Core patches of this series are the following 2 patches:
+> The worker block only needs to read the FID path. Exclusive write
+> access is required for path mutation only. The CVE fix however already
+> moved the path mutation out of the worker block. So a read-lock is
+> actually sufficient for the worker block.
 > 
->  - Patch 1 hardens local_open_nofollow(), the most vulnerable place in 9p
->    server for this, as this function does the actual element-wise path walk
->    and openat() calls. Key change of this patch is to longer trust the
-> passed path. The path is instead copied right at the beginning of the
-> function to retain an immutable string so that nobody could pull the rug
-> under our feet while we are then validating the path string upon that
-> immutable path string, and the function would now abort QEMU process on any
-> illegal path, not expected at this point, as it means server state is
-> already corrupted.
+> The reason why the original fix still used a single, atomic
+> write-lock though, was to rule out a small lock-free window when
+> unlocking and relocking.
 > 
->  - Patch 6 adds a sanity check exactly at those locations in the 9p local
->    backend, where a manipulated path would manifest into real filesystem
->    action. This new sanity check verifies the V9fsPath object, and again
-> aborts the QEMU process loudly in this case, for the same reason described
-> above.
+> This patch circumvents this potential unlocked window problem by
+> upgrading the read-lock via qemu_co_rwlock_upgrade() directly to
+> a write lock, i.e. without a re-acquire lock gap. So still no other
+> concurrent request could mutate the path in between.
 > 
-> Furthermore this series adds a new 9p test suite
-> tests/unit/test-9p-internals.c, which checks expected behaviour of specific
-> 9p server internal functions.
+> Signed-off-by: Christian Schoenebeck <qemu_oss@crudebyte.com>
+> ---
 
 Queued on 9p.next:
 https://github.com/cschoenebeck/qemu/commits/9p.next
