@@ -1,130 +1,68 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4597606A31D
-	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 03:01:17 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=fph+4QxN
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B93A606A31D
+	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 03:02:44 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xb7vL-0002al-3L; Tue, 08 Dec 2026 22:00:56 -0500
+	id 1xb7wx-00032S-0h; Tue, 08 Dec 2026 22:02:35 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <kevinhuan@nvidia.com>)
- id 1xb7vC-0002aL-6S; Tue, 08 Dec 2026 22:00:46 -0500
-Received: from mail-eastus2azlp170110003.outbound.protection.outlook.com
- ([2a01:111:f403:c110::3] helo=BN8PR05CU002.outbound.protection.outlook.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <kevinhuan@nvidia.com>)
- id 1xb7v9-0002sD-Jl; Tue, 08 Dec 2026 22:00:45 -0500
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=oJdpSgyVcOo6IqYslWHrSwawi0xGP6918jADG+uFIZp4ktNNtBmASpSySOyEyCABseBuYFmr2vzhQMX0JKISgv6yJwYDsczMlmHbZuGJTm+rC+r1i7KR40kJ3TNosPo6WSpZ4YO3B/egK9bUv5Xgn2sroJ0lhchDEI+486Ual2zVNBZPZxg8/2GWAwwlQP42AJF2qSLXpgJp7hmknIaKXEWYCg5X7PNsOLuTKwLjrDHEjyIKNYpgPCFhk9u5YUai9QmpzarWY44JvfttrtwSTkWaS215ApSYvM9iXL25WtDmH1U1fJq1qRyFDlBbIS9Adu5A1svSmuxHwR3Lgsepkg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=aQincZnmQU5WjapbfbMNot/DHhRFVw5UywwlpO7W4Ag=;
- b=oC1S8xPheLBPdDAlrHmH1AKPjFkY1+Q/Aktnf0uK+2mCwHV38NmTp82aVTZ7EW0h7U/2LlvnVPCBcHgixwv1pnjdirFFG+uTTAV4ChIaHmblB7DZ6q7+Kc4Wnoc04JjD/M9cNjbsEOayRaV2mYJqsKw+SKsWH+bXqcmSAEajVSpgLTDNgf4p5JRm27XemU/j1NW+zghNH6PqdmduY+x2TSqB3/JDxLNtRCWRmLS53DXKhYAOoB49kq8SZfEpAzWbQjtrr5AZj1xadoBv+HO6kpV3e4fq3F6Q5Pr9gBYcSj3q1toPUHzqTR511vxhdnyCFo1pKpyEhE0Wj0Jb8oaH9A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=aQincZnmQU5WjapbfbMNot/DHhRFVw5UywwlpO7W4Ag=;
- b=fph+4QxNPkMtxYBY+cF3NtSfhk0gcbizIyLuWSNy7EJOESph4kZXNmSlXC0GjgTefRXAnGCA/qBW3kSqpW2xzqVaDVlcmP/UsrV07SoLWbip0gi52dN5yO3yS4XdbGMzXlm9mc/HqjqZ/UFFRqN68VYCr4VTYW6FqQK+H2McB/zXnZ9iJNb1Hq9R23Nsw/et1aDPXi8Eqnxxeua9/S4zLo05wqB5u8fSZafpCkcADSefsCSyCT7MFl5R1nz1BjnX52mtHcJSi1hzH9Nh7RRk3/xlYsgDjyC9NzTk0fDf1EJufy3E57DAvJpWWuCHA+K5fdC+1N/zrvztkI2A1X5nCg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from LV8PR12MB9358.namprd12.prod.outlook.com (2603:10b6:408:201::12)
- by SN7PR12MB7022.namprd12.prod.outlook.com (2603:10b6:806:261::7)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 9 Dec
- 2026 03:00:32 +0000
-Received: from LV8PR12MB9358.namprd12.prod.outlook.com
- ([fe80::64c:99ae:83fe:13bc]) by LV8PR12MB9358.namprd12.prod.outlook.com
- ([fe80::64c:99ae:83fe:13bc%4]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
- 03:00:32 +0000
-From: Kevin Huang <kevinhuan@nvidia.com>
-To: junjie.cao@intel.com
-Cc: qemu-devel@nongnu.org, jic23@kernel.org, linux-cxl@vger.kernel.org,
- qemu-stable@nongnu.org, mochs@nvidia.com
-Subject: Re: [PATCH] hw/cxl: Fix heap buffer overflow in Set Feature cleanup
- path
-Date: Wed,  9 Dec 2026 10:57:25 +0800
-Message-ID: <20261209025725.71290-1-kevinhuan@nvidia.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20260822080508.300921-1-junjie.cao@intel.com>
-References: <20260822080508.300921-1-junjie.cao@intel.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SG2PR02CA0146.apcprd02.prod.outlook.com
- (2603:1096:4:c9::16) To LV8PR12MB9358.namprd12.prod.outlook.com
- (2603:10b6:408:201::12)
+ (Exim 4.90_1) (envelope-from <maobibo@loongson.cn>)
+ id 1xb7ws-00031v-RA
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 22:02:30 -0500
+Received: from mail.loongson.cn ([114.242.206.163])
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <maobibo@loongson.cn>) id 1xb7wp-0004or-Eu
+ for qemu-devel@nongnu.org; Tue, 08 Dec 2026 22:02:30 -0500
+Received: from loongson.cn (unknown [10.40.46.54])
+ by gateway (Coremail) with SMTP id _____8BxLNK8xBhrWPEmAA--.42687S3;
+ Wed, 09 Dec 2026 11:02:20 +0800 (CST)
+Received: from fedora.loongson.cn (unknown [127.0.0.1])
+ by front1 (Coremail) with SMTP id qMiowJDxxMyxxBhrTLw6AA--.22683S2;
+ Wed, 09 Dec 2026 11:02:09 +0800 (CST)
+From: Bibo Mao <maobibo@loongson.cn>
+To: Song Gao <17746591750@163.com>
+Cc: Xianglai Li <lixianglai@loongson.cn>,
+ Jiaxun Yang <jiaxun.yang@flygoat.com>,
+ "Michael S . Tsirkin" <mst@redhat.com>,
+ Igor Mammedov <imammedo@redhat.com>, Ani Sinha <anisinha@redhat.com>,
+ qemu-devel@nongnu.org
+Subject: [PATCH v2 4/5] tests/data/acpi/loongarch64: Update expected DSDT.*
+Date: Wed,  9 Dec 2026 11:03:33 +0800
+Message-ID: <20261209030334.760670-5-maobibo@loongson.cn>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261209030334.760670-1-maobibo@loongson.cn>
+References: <20261209030334.760670-1-maobibo@loongson.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PR12MB9358:EE_|SN7PR12MB7022:EE_
-X-MS-Office365-Filtering-Correlation-Id: 852e9f03-3384-4075-22a6-08df55a096c3
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|1800799024|376014|366016|10067099003|56012099006|22082099003|18002099003|11063799006;
-X-Microsoft-Antispam-Message-Info: BHCu+DZ+Tdr+VQoapBN6PNog/gvhLvv7YAvXKPmQNTSjbSLFDgC+FjwQghphfOzU/5S2sZ5mo6zaCc6nHhEMaLX9LU3EjxXGE/EhK4eofV8r197p6abZB8WlS4YR0y+lG51snkQ6ZFxhquWLgiI1b2LvLk4o7hnBsdN2nrzveWqJsaFzqHvWeovdmnrbJLfeXloPJtsYsfTeA+pqIboT47v3WM4J0E/TfOGtNM89JY9lb1GEGJO/vcMP1qt71Zbq2aPH6TBqYn4GlWER++uoa0L10Pbxu00NBV+ORD0HDiDzla/Lj9IGNw5L8T5T0CkYtaMmzEPXEmFyt3zsIPITHhAoxKAjl3stlcIY3MAznWrRmCVenGlxP1Yy/3DrM3+X+qpns7f44FI8T2e62kSh3abhEYtUaobSHaL4lo8zbRGOvN5y2lMCox1/mektNhVkX1UIXQiGmZU3xLVSlMwFrJKk1UZ3pXT2DbT9qA65xzgPRXOjJc7si6iMp+/eQkQlN6he+2yL23xZlUZ0hekUUeXBHhLovkMnK6qSTiWdCyddsDK8X7qLgGvOJb+BflSHQ98yih2K/S4wVpTtkVnC8aTQmGcxv7KQTTPxWPuqp+GLrTZP/LMRUC043ykcFWvQh5ZlmDoLKkne6Y4/Nq02nzgJW44sBMx/sQbkTuc8DUE=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:LV8PR12MB9358.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(1800799024)(376014)(366016)(10067099003)(56012099006)(22082099003)(18002099003)(11063799006);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?+c8jkGOFbsdMye0FZSxJNyY/CLKoteCcH51FiLRyxRzLnTr/YPoNfUMyklXM?=
- =?us-ascii?Q?NSgoZRFVEexRCsb3mSMfKh2g61Xq1HDRPMH06SI1ok/e4/T7WJ4Bx07TMOuW?=
- =?us-ascii?Q?U9orrEDpIIgw6Eb7Rm1VMtj9GRCP4d5NjFTWpngrHDRUKOw2+qFrq1cV94VW?=
- =?us-ascii?Q?pcnzBJh4TrCCswgZD8ypBKx8pucWhqYpmSAWQ6PgTNHoyxlLfDFH0kE1LgsV?=
- =?us-ascii?Q?snybc4lHBv7VxsarYwpsqqkMBXOJHtziBW8dridMdzlxhzRWMkAx3HEEUytG?=
- =?us-ascii?Q?PJe/XO2VgLFLAzYFvX2lZOCOGbu+Y5Ty4lFrPV0x6PJiyfwQVS9v6i8YOfoy?=
- =?us-ascii?Q?pP47KltdYKXdNBqSws+9WwczGWEgU18MfmaEjandfrfiJBpYl5phU1V/3Tky?=
- =?us-ascii?Q?He5hWLFNgRal/45wfqEWABVloT0fK6sF0pro6yiUKa0IK+IxDRhgNqE4Jw5G?=
- =?us-ascii?Q?M59akYomLfu8t/bTNKg/xO73S0bIZrLWrYXaleUikX0tNDgVzlH8ZJ1svVUe?=
- =?us-ascii?Q?XFAC1t5/ym2fS1GdYYApAQsgfpWdWLXFuObATbW5XdVk9LmjzI6+LB//ZDsF?=
- =?us-ascii?Q?DdBqT16188UnSITWFVXNwu7r/QAtkFtr6JyHFItZK883Ps9yCSZrhZDjnzPz?=
- =?us-ascii?Q?Bi9QIxy1jrnWbLS7w+BtajJ399YJFe8huAyAbiD79rMm5v+iIAzAXcESNB06?=
- =?us-ascii?Q?noBnGgThHvki1XT7dF3frVCTdGSz0vdKLmn+7g5tfYXVZkaik/ijvX8xDvYH?=
- =?us-ascii?Q?hH/VNBhzSFP7h6QzjEY6HcCthi+kbP4R/M5FI/jM36TOZ9V//2/RMZapmOHN?=
- =?us-ascii?Q?HlxHLkWEKoChAszs8LPTl8WYGGgpJ8yB+umCk54QphxT2B5memxItABTObnu?=
- =?us-ascii?Q?xEkAAH2Nz+88OQeRDz7gLQeDW3QU5Z4eRkcl4M3ig/al1oi32op2ww16vaX5?=
- =?us-ascii?Q?HEoZ/2o+qlfxEr98iXBwLqgrjKoHD+WVMw/KjtW/Ig+NocB09ijLAe23XWZV?=
- =?us-ascii?Q?ScUSQ/cT0RUo56dzDevLPXGpRDP/d+RNVbyMm+Af8EKAsZ8n04XetUkSFBVh?=
- =?us-ascii?Q?dyCTGnj4dRQhUxY+zl6ZJoL11ltx5oEdxE3jYA+SIpaSZ1bfdUVzU9dhYkfd?=
- =?us-ascii?Q?uuN2sx1Puh+/xuxiQdtAE5Kr4JFF5hhe+IinQPFKLhJGcGJgpp39Azyut+4T?=
- =?us-ascii?Q?hE5e98B1S3pu73/pFax6t+TVm5GtvzBZXegnwIz4LHogZOWUMdqR0A+zKr42?=
- =?us-ascii?Q?FZWqdoDQlPY+VUSsTuuY1DFOAuhv31nmvF/ZEHiE0jspbggAjUPl4ZM2yCjH?=
- =?us-ascii?Q?kMCG/XJMjMFLj0Ob0NofdoZD9XK0vqsyFJ4m4ViMlpPHTl1k39HZSXNdc2Qq?=
- =?us-ascii?Q?LqIaDzmxOPwUK6H8sDZmTUZr89PYUNTsKb+z9mLZS1p2sQglpVV6gE4RFJkr?=
- =?us-ascii?Q?+LetcHzotzqe+L66ak483yxYhkaPpsc+uM7jo8mxbs+AbM6nAIssIXBZavxW?=
- =?us-ascii?Q?+kqiYnxsVHOQRWAFpqvHIHklALf93/tsGNuzrjElVt8TxVuWs3blGZVe3oxO?=
- =?us-ascii?Q?O9JGEYGS4ho/1XatxxjIMEjToVCZpc2GIbqlBFcgq3SS+Gs59BjrjKdF2MsF?=
- =?us-ascii?Q?hi7CDpaZUbyfUoyEa5k2BRpf0GkbtPzRtLKsow3TDcipEhzeRYnsJL0T8byq?=
- =?us-ascii?Q?AsoTf4U+E+0aBFF5Y7sXiJbCo229uwdGDe9cYe1USv0oknAqP18h5526hhGG?=
- =?us-ascii?Q?qoQmVoiXIQ=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 852e9f03-3384-4075-22a6-08df55a096c3
-X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9358.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 03:00:32.3917 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: WOi8nOTmUMdpKE0ZZrNt2VQpibwoZkHULiWdk7xcVpOffUO/7U7cwsa4oFL824z+x2TKOPLuRTRWmpvXfmwsQw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB7022
-Received-SPF: pass client-ip=2a01:111:f403:c110::3;
- envelope-from=kevinhuan@nvidia.com;
- helo=BN8PR05CU002.outbound.protection.outlook.com
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: qMiowJDxxMyxxBhrTLw6AA--.22683S2
+X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
+X-Coremail-Antispam: 1Uk129KBj93XoWxWw4fXr47Jw1fuF4xtw47trc_yoWrGrWUp3
+ 43A3sakr4IyFn7Ga4DGr1DXFn7JFZF9FsxWFyFq3yfCFZIkr98Xw1Sqr97Ka4jy345Xay8
+ ZFykWr1rJF95WFcCm3ZEXasCq-sJn29KB7ZKAUJUUUU5529EdanIXcx71UUUUU7KY7ZEXa
+ sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+ 0xBIdaVrnRJUUUkFb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+ IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+ e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+ 0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
+ 6r4UJVWxJr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27w
+ Aqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jw0_WrylYx0Ex4A2jsIE
+ 14v26r4j6F4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCF04k20xvY0x
+ 0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E
+ 7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcV
+ C0I7IYx2IY67AKxVW8JVW5JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF
+ 04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7
+ CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07josjUUUUUU=
+Received-SPF: pass client-ip=114.242.206.163; envelope-from=maobibo@loongson.cn;
+ helo=mail.loongson.cn
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.838,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FORGED_SPF_HELO=1, SPF_HELO_PASS=-0.001,
- SPF_NONE=0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_NONE=-0.0001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -136,20 +74,106 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-I tested this patch on top of QEMU master (commit 7223ad1c9ba3) with
-KVM on an AArch64 host. The Linux guest used 64 KiB pages.
+Update DSDT table with pci native and acpi hotplug feature enabled.
 
-On the unpatched build, retransmitting an in-bounds soft-PPR Continue
-fragment caused Finish to change the first byte of the hard-PPR
-readback from 0x05 to 0x00. With this patch applied, all 20 bytes were
-preserved. Normal multipart transfers also passed on both builds.
+The disassembled differences with tests/data/acpi/loongarch64/virt/DSDT*
+like this:
+-    Device (L000)
++    Scope (_SB)
+     {
+-        Name (_HID, "PNP0C0F" /* PCI Interrupt Link Device */)  // _HID: Hardware ID
+-        Name (_UID, Zero)  // _UID: Unique ID
+-        Name (_PRS, ResourceTemplate ()  // _PRS: Possible Resource Settings
++        Device (L000)
+         {
+-            Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive, ,, )
++            Name (_HID, "PNP0C0F" /* PCI Interrupt Link Device */)  // _HID: Hardware ID
++            Name (_UID, Zero)  // _UID: Unique ID
++            Name (_PRS, ResourceTemplate ()  // _PRS: Possible Resource Settings
+             {
+-                0x00000050,
+-            }
+-        })
+-        Name (_CRS, ResourceTemplate ()  // _CRS: Current Resource Settings
+-        {
+-            Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive, ,, )
++                Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive, ,, )
++                {
++                    0x00000050,
++                }
++            })
++            Name (_CRS, ResourceTemplate ()  // _CRS: Current Resource Settings
++            {
++                Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive, ,, )
++                {
++                    0x00000050,
++                }
++            })
++            Method (_SRS, 1, NotSerialized)  // _SRS: Set Resource Settings
 
-Tested-by: Kevin Huang <kevinhuan@nvidia.com>
+Signed-off-by: Bibo Mao <maobibo@loongson.cn>
+---
+ tests/data/acpi/loongarch64/virt/DSDT         | Bin 4351 -> 4358 bytes
+ tests/data/acpi/loongarch64/virt/DSDT.memhp   | Bin 5572 -> 5579 bytes
+ tests/data/acpi/loongarch64/virt/DSDT.numamem | Bin 4357 -> 4364 bytes
+ .../data/acpi/loongarch64/virt/DSDT.topology  | Bin 4653 -> 4660 bytes
+ tests/qtest/bios-tables-test-allowed-diff.h   |   4 ----
+ 5 files changed, 4 deletions(-)
+
+diff --git a/tests/data/acpi/loongarch64/virt/DSDT b/tests/data/acpi/loongarch64/virt/DSDT
+index 9850873cfe67a9397149967c66690933f2b69d94..322ad747cb09d94f898bddef21fd8c7e4a6f7b7e 100644
+GIT binary patch
+delta 39
+vcmeyb*rvqg66_MfCdk0RxPBwo21a%PrzP>hPVt*}F*b8D%5S#gKFA6H;ROp}
+
+delta 31
+ncmZou`mf0466_N4Ux0yuk#Qr}2FA??8Jjs7<u<!=A7ljpoD&IX
+
+diff --git a/tests/data/acpi/loongarch64/virt/DSDT.memhp b/tests/data/acpi/loongarch64/virt/DSDT.memhp
+index 5a6a3bc29e75ff5a20b7aa1d87dfff0cf8595668..6bd3306467cbf20d8336647aad479311263091fe 100644
+GIT binary patch
+delta 39
+vcmX@2eOjB#CD<k8v?v1u<JOH_8yMLIoR-7~JH>C_#n{ZrD8Jc`yNwF~{BR5x
+
+delta 31
+ncmX@DeMFnfCD<k8h$sUCBilx<4UC%)GB$HE%58S#ZsP&~n;;1u
+
+diff --git a/tests/data/acpi/loongarch64/virt/DSDT.numamem b/tests/data/acpi/loongarch64/virt/DSDT.numamem
+index 3a6580b4ee93f9d2a44faffd6ffe9d3ae9ecd4d2..7efed75dd8ae0761eade875f1f9e729182210550 100644
+GIT binary patch
+delta 39
+vcmZow>QUly33dtL5oBOswBE?IfstLnX-RyrQ~c&#jLn>k@|*3rkFx>*#NP^r
+
+delta 31
+mcmeBCYE|NL33dr#6=Yyw?Age*fpPOe#%4}Nxy`QJ$5{b__Xv#u
+
+diff --git a/tests/data/acpi/loongarch64/virt/DSDT.topology b/tests/data/acpi/loongarch64/virt/DSDT.topology
+index 7901fd9e07225a9d726f94e83e11724d9daae013..b4701a4054bbfba3d0b4261c86575799798adbb1 100644
+GIT binary patch
+delta 39
+vcmZ3hvPFf<CD<jzM2LZbQF$ZR21a%PrzP>hPVt*}F*b8D%5S#ge$NH~)ENsD
+
+delta 31
+ncmdm@vQ~x5CD<iISBQauv1B9H2FA??8Jjs7<u<!=zh?sgj|mAI
+
+diff --git a/tests/qtest/bios-tables-test-allowed-diff.h b/tests/qtest/bios-tables-test-allowed-diff.h
+index 2ed837faee..dfb8523c8b 100644
+--- a/tests/qtest/bios-tables-test-allowed-diff.h
++++ b/tests/qtest/bios-tables-test-allowed-diff.h
+@@ -1,5 +1 @@
+ /* List of comma-separated changed AML files to ignore */
+-"tests/data/acpi/loongarch64/virt/DSDT",
+-"tests/data/acpi/loongarch64/virt/DSDT.memhp",
+-"tests/data/acpi/loongarch64/virt/DSDT.numamem",
+-"tests/data/acpi/loongarch64/virt/DSDT.topology",
+-- 
+2.54.0
+
 
