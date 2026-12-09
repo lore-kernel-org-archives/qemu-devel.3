@@ -1,98 +1,114 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24463606A323
-	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 20:20:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4330606A31A
+	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 20:22:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=i2qFXGYn
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Fnb0AeYB
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbO66-0005PR-3L; Wed, 09 Dec 2026 15:17:06 -0500
+	id 1xbOAf-0006Lz-K4; Wed, 09 Dec 2026 15:21:51 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
- id 1xbO5l-0005GI-UT
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 15:16:46 -0500
-Received: from mail-pl1-x62e.google.com ([2607:f8b0:4864:20::62e])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
- id 1xbO5k-0001hY-2d
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 15:16:45 -0500
-Received: by mail-pl1-x62e.google.com with SMTP id
- d9443c01a7336-2f11330e550so9097175ad.0
- for <qemu-devel@nongnu.org>; Wed, 09 Dec 2026 12:16:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796847403; x=1797452203; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=l7cfw0TdjsR+3R0sW/rw9uWVrC9z73bNOgT/MeSJe90=;
- b=i2qFXGYnPkp1sxP+YKwVFElH2/qtYfNI7strzwRBhsX5sLQSF1Jqlzd+cQHHSq1jHv
- vcRsVFgni2sXWDmdJtPQFSde2Dz94RtQAG7L6YGKgI6qTzdAx92+2OZjV2pT5+1IDPDz
- e8gQni4WqDIigzawyXQVWvCOLqEwTf81WW4VwEneGSJBhVKU5WcSQRihP0ZpGYNx4XBp
- V7r+EQWnvyvYA/TM1IJF4L2Bad8eycX43foPvaMXEwZK6eLBSMGnzt19gByYtPO0eO/o
- 45Wg15ZR93BE+OHddYMexfLgZnsewO+NIt+GODx4rcXiNa2u/l23Miwi2HRwV4Vb7T9d
- Okvw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796847403; x=1797452203;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=l7cfw0TdjsR+3R0sW/rw9uWVrC9z73bNOgT/MeSJe90=;
- b=qttx2z0hlAix49KJSRw8ghb+6VaX/X7Lyl0KrQ545ByRV/CSO6o+Em/egMKjw6yXLy
- bdpf8oGoIfKKcVDu9kJGCCPUYZQCDz0pS/wuczgu3qEhHekzaF8bXh2QssxEw2K+/hFr
- uuptUAEn5AUNxatmaJQVq2GqX/IqBz9Xc5fWhIqp3urGlG4r+0I1p/XR6YGKsGMLvxeU
- BtEmvNb5SpE95xI4t0GDflNNocFflLmLh+8kErw7CE6pGizfRv4d0zrngvRZanCJC3/b
- ooQYq5uo0wTK7uO8pXrQ4z1K9umvDyn6tjkKOC07tssyRZpJ+a3aeb7t97wQAmx6/RRx
- FfLQ==
-X-Gm-Message-State: AB4q+uENdC8j+SMzfzRP/VfpPe7PlSuzSmBYfmQXE2yUlXePwE+Tgi3P
- gCQulWqq6LEylT722GlhSE8a6Loji38Ocqzmu3FwPsC5V3k1EqfA4XXsJt8Q0upxrSU=
-X-Gm-Gg: AZFdTZcPNFOLXLD3gFLwVJhaw2WGqRfvSGJJZxvVqDX4wgCuFxWuzUqTbSvssZxJeCD
- +YFBoSEOWSxfDCzSb5Xs3m8OBZpfWg3c3MdrQC0eoaAIDojHKJ/CYqN+G79Gcuo1iXQfcYqVP6E
- UIunEHfV5yhbXmXiEWWnCibScr70JZa7CgA75y3m97E5ReWJeonc9T7LZ8tyddKez0uc8H70fEx
- bulFuIIuPOgDL4SInUUbwbbntSp54CwXWhENY+MejXj88WNOCJ26uHExg9xZ43zxGslwwWdq7Ex
- G/Zn4hJjNdkYcDLwwnhGDsm3vTPvBZ2mAHmoh0u4LnpNnDl4vRO1FDqC5sGPiyLF36mA4EwRlku
- GgnN+I4qBOAboAURJHgNX7g7U/S+Z6UdK1hTslkapDCYNUF6X8rMhP+1J/9/5J3i7M6P7b8SHpE
- CahIXRLj2o/to4jgvPG4zt8ZJxz6qEY/8LxMmpkT5GAs8u/PHEmixJE3nD4ZDdnxDNmNwEU+nQG
- 0E+qZDReIjNkPf/pEpn+uH9qUD0eOQXvX+Ah4ebvvW6Pi/fhjzIQ8Se6R6DZLsdjPUFvZVyasnb
- 7IAwgeSSses1zcrQEn5uCArtxLxR7HEwORSkyo4AKi7DsXaz5U7EPaI=
-X-Received: by 2002:a17:902:d2c7:b0:2f0:25ea:8fc6 with SMTP id
- d9443c01a7336-2f42c43e163mr41639255ad.28.1796847402819; 
- Wed, 09 Dec 2026 12:16:42 -0800 (PST)
-Received: from p14s.cg.shawcable.net
- ([2604:3d09:148c:c800:e9f1:78b2:5f84:ec43])
- by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f42c331a4dsm23896295ad.6.2026.12.09.12.16.41
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 09 Dec 2026 12:16:42 -0800 (PST)
-From: Mathieu Poirier <mathieu.poirier@linaro.org>
-To: berrange@redhat.com, kchamart@redhat.com,
- pierrick.bouvier@oss.qualcomm.com, peter.maydell@linaro.org,
- mst@redhat.com, cohuck@redhat.com, pbonzini@redhat.com, eblake@redhat.com,
- armbru@redhat.com, enju.kohei@fujitsu.com, lorenzo.pieralisi@linaro.org,
- gshan@redhat.com, michael.roth@amd.com
-Cc: qemu-devel@nongnu.org,
-	qemu-arm@nongnu.org,
-	kvm@vger.kernel.org
-Subject: [PATCH v7 09/24] target/arm/kvm-rme: Keep track of images loaded in
- Realm memory
-Date: Wed,  9 Dec 2026 14:16:12 -0600
-Message-ID: <20261209201627.358877-10-mathieu.poirier@linaro.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261209201627.358877-1-mathieu.poirier@linaro.org>
-References: <20261209201627.358877-1-mathieu.poirier@linaro.org>
+ (Exim 4.90_1) (envelope-from <jdaley@linux.ibm.com>)
+ id 1xbOAR-0006Eu-U3; Wed, 09 Dec 2026 15:21:40 -0500
+Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <jdaley@linux.ibm.com>)
+ id 1xbOAQ-0007eU-04; Wed, 09 Dec 2026 15:21:35 -0500
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6B9AUXWs3495326; Wed, 9 Dec 2026 20:21:28 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+ :content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=pp1; bh=FjxGtc
+ SRJvilKaeuIr2zDnCewvJ2a0/X+KmM/glYPEc=; b=Fnb0AeYBOcEygnEQN1NLf1
+ DZU23PREdKlJCcp6ClC94P3TYQwjI+S7r07XTt3sN06a/+2tyIsSRQDlB03gcVGR
+ VczNrq6arG0QZIhjUa7DnjTmnhCmpQzzBY34EXSWpqMqdIj3Wet+X16zOdTpxLfx
+ /F0S0ONqGucYSlYJ5Px0Map7ccG/CSscF82lifvTvn4Ej8IBRE5SSdEzJhXBHFWA
+ N0M/hb8BYjnRU2hnXnlFuJb2f/vtYTyol0EIeMvDN8DVtSmQwj0uGIfbScj7W50f
+ Wh1uPsSsKTJDkEBi4j+55zxxLOPAW2NsRR/KeyKeuCfVQnea8Jcc42lZScHGB/8w
+ ==
+Received: from ppma11.dal12v.mail.ibm.com
+ (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je71qj5jh-1
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+ Wed, 09 Dec 2026 20:21:28 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+ by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6B9GUvfO1803894; Wed, 9 Dec 2026 20:21:27 GMT
+Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
+ by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jegf6pdvh-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Wed, 09 Dec 2026 20:21:27 +0000 (GMT)
+Received: from smtpav05.wdc07v.mail.ibm.com (smtpav05.wdc07v.mail.ibm.com
+ [10.39.53.232])
+ by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 6B9KLQAU47710690
+ (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Wed, 9 Dec 2026 20:21:26 GMT
+Received: from smtpav05.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 428EE5805D;
+ Wed,  9 Dec 2026 20:21:26 +0000 (GMT)
+Received: from smtpav05.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 9BB1458043;
+ Wed,  9 Dec 2026 20:21:25 +0000 (GMT)
+Received: from [9.57.44.76] (unknown [9.57.44.76])
+ by smtpav05.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+ Wed,  9 Dec 2026 20:21:25 +0000 (GMT)
+Message-ID: <7390ff9e-bf12-4b0c-ae40-4d428d177cc7@linux.ibm.com>
+Date: Wed, 9 Dec 2026 15:21:24 -0500
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::62e;
- envelope-from=mathieu.poirier@linaro.org; helo=mail-pl1-x62e.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] pc-bios/s390-ccw: Print message if maximum boot
+ attempts reached but devices remain
+To: jrossi@linux.ibm.com, qemu-devel@nongnu.org, qemu-s390x@nongnu.org,
+ cohuck@redhat.com, mjrosato@linux.ibm.com
+Cc: farman@linux.ibm.com, zycai@linux.ibm.com
+References: <20261208010915.3406940-1-jrossi@linux.ibm.com>
+Content-Language: en-US
+From: Joshua Daley <jdaley@linux.ibm.com>
+In-Reply-To: <20261208010915.3406940-1-jrossi@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-ORIG-GUID: Nm6Z1zq0mji6mWhQVAD97VfZfKOd3ee3
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA3NSBTYWx0ZWRfX+a1NlkynBahA
+ N/+GrhYizi21qm26t9nXF+GjiwG7ME7f7F53MbbZN5aZFAXvkSCV6mwolvxmYr/V8keZP6xwUvt
+ +p8sPi7O9LwYP7SQJc3E5Nws6d2c0yYBaynyIM9uGFFmEvQY2jDiRay/tdp9XoOS2vBolmgwbbx
+ sYEYBAmM2xxzdhBq7sE9Gv05xreV2Qo2DYo5gZoZQ1b6N3Ow95vFWrFevdv8Chsa+quMrz2viu1
+ ztbFZ98LO/mwBtpK4LrUbGRMUV7sF3fIL2PMDYO+jldUdckW6/63cQmHLQo54a4GmP0ocr+wxHw
+ p1vMWdGSu8co6Zc+lLrzbyOOCAHfVUZEW+NEw3CXlsgHnDTb2+UxRv4BR1WM2mrQC4L0MDv9798
+ 9A9PxlqFbAKcTSl1v1ZRMxP/CFzhNIqLLyEMFsrFFQaxUvU1z2VO79y0UnqVZIjbipX1731Q6WC
+ yxFdXzKAGF/5/Fen21g==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA3NSBTYWx0ZWRfX+19uIvmcOuHC
+ Wlz19ZiyRvpYLoOT4GgzA1ZAoc3k0U1hbB4hZP7Jm+dxOqU04tg476KBgoTT7FW9Ka4jTASCL2z
+ VlQ3jxCvRe1H9DmD3AjnbuLnY5fNUCc=
+X-Proofpoint-GUID: Nm6Z1zq0mji6mWhQVAD97VfZfKOd3ee3
+X-Authority-Analysis: v=2.4 cv=EotHPicA c=1 sm=1 tr=0 ts=6b19b848 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VnNF1IyMAAAA:8
+ a=2-5M3cLtALWqS0ajtD0A:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 phishscore=0 clxscore=1011 suspectscore=0 spamscore=0
+ impostorscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612090075
+Received-SPF: pass client-ip=148.163.158.5; envelope-from=jdaley@linux.ibm.com;
+ helo=mx0b-001b2d01.pphosted.com
+X-Spam_score_int: -26
+X-Spam_score: -2.7
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
+ RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -105,172 +121,137 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jean-Philippe Brucker <jean-philippe@linaro.org>
+On 12/7/2026 8:09 PM, jrossi@linux.ibm.com wrote:
+> From: Jared Rossi <jrossi@linux.ibm.com>
+> 
+> On s390x, a maximum of 8 boot devices are tried before unconditionally
+> aborting the IPL, but there is no indication that this is the expected
+> behavior at error time.
+> 
+> Add a message clarifying that any device with boot order greater than 8 is
+> ignored if all previous devices failed to IPL.
+> 
+> Signed-off-by: Jared Rossi <jrossi@linux.ibm.com>
+> ---
+> v1 -> v2
+>      Do not print "no device" error if boot target list was truncated
+> 
+>   hw/s390x/ipl.c              | 2 ++
+>   include/hw/s390x/ipl/qipl.h | 3 +++
+>   pc-bios/s390-ccw/main.c     | 5 +++++
+>   3 files changed, 10 insertions(+)
+> 
+> diff --git a/hw/s390x/ipl.c b/hw/s390x/ipl.c
+> index fe107af84d..33f4be1b7b 100644
+> --- a/hw/s390x/ipl.c
+> +++ b/hw/s390x/ipl.c
+> @@ -709,6 +709,7 @@ static bool s390_init_all_iplbs(S390IPLState *ipl)
+>       }
+>   
+>       if (iplb_num > MAX_BOOT_DEVS) {
+> +        ipl->qipl.qipl_flags |= QIPL_FLAG_WARN_TRUNC;
+>           warn_report("Excess boot devices defined! %d boot devices found, "
+>                       "but only the first %d will be considered.",
+>                       iplb_num, MAX_BOOT_DEVS);
+> @@ -932,6 +933,7 @@ void s390_ipl_prepare_cpu(S390CPU *cpu)
+>               }
+>           } else {
+>               ipl->qipl.chain_len = 0;
+> +            ipl->qipl.qipl_flags &= ~QIPL_FLAG_WARN_TRUNC;
+>           }
+>       }
+>       s390_ipl_set_boot_menu(ipl);
+> diff --git a/include/hw/s390x/ipl/qipl.h b/include/hw/s390x/ipl/qipl.h
+> index e733c6ce31..c77609f69b 100644
+> --- a/include/hw/s390x/ipl/qipl.h
+> +++ b/include/hw/s390x/ipl/qipl.h
+> @@ -18,6 +18,9 @@
+>   #define QIPL_FLAG_BM_OPTS_CMD   0x80
+>   #define QIPL_FLAG_BM_OPTS_ZIPL  0x40
+>   
+> +/* Info flags */
+> +#define QIPL_FLAG_WARN_TRUNC    0x20 /* set if boot target list truncated */
+> +
+>   #define QIPL_ADDRESS  0xcc
+>   #define LOADPARM_LEN    8
+>   #define NO_LOADPARM "\0\0\0\0\0\0\0\0"
+> diff --git a/pc-bios/s390-ccw/main.c b/pc-bios/s390-ccw/main.c
+> index b06d67c563..8207f17501 100644
+> --- a/pc-bios/s390-ccw/main.c
+> +++ b/pc-bios/s390-ccw/main.c
+> @@ -439,6 +439,11 @@ void main(void)
+>           have_iplb = load_next_iplb();
+>       }
+>   
+> +    if (qipl.qipl_flags & QIPL_FLAG_WARN_TRUNC) {
+> +        printf("\nMaximum %d boot attempts failed\n", MAX_BOOT_DEVS);
+> +        panic("Aborting IPL without trying remaining devices\n");
+> +    }
+> +
+>       panic("No suitable device for IPL. Halting...");
+>   
+>   }
 
-Add a Rom notifier to keep track of binary blobs loaded in Realm memory.
-That way we can deterministically calculate the Realm Initial Measurement (RIM).
+I'm not sure how common this scenario is, but:
 
-Signed-off-by: Jean-Philippe Brucker <jean-philippe@linaro.org>
-Signed-off-by: Lorenzo Pieralisi <lorenzo.pieralisi@linaro.org>
-Signed-off-by: Mathieu Poirier <mathieu.poirier@linaro.org>
+The QIPL_FLAG_WARN_TRUNC flag is not cleared on a system_reset. If:
+
+1. the flag is set
+2. the boot device list shrinks
+3. a system_reset is issued
+4. boot fails
+
+then the panic message will be inaccurate because the flag remained set.
+
 ---
- hw/core/loader.c         | 24 ++++++++++++++++++++++++
- include/hw/core/loader.h | 14 ++++++++++++++
- target/arm/kvm-rme.c     | 30 ++++++++++++++++++++++++++++++
- 3 files changed, 68 insertions(+)
 
-diff --git a/hw/core/loader.c b/hw/core/loader.c
-index 5cbfba0a86d2..644d55c9e0ed 100644
---- a/hw/core/loader.c
-+++ b/hw/core/loader.c
-@@ -74,6 +74,8 @@
- #endif
- 
- static int roms_loaded;
-+static NotifierList rom_loader_notifier =
-+    NOTIFIER_LIST_INITIALIZER(rom_loader_notifier);
- 
- /* return the size or -1 if error */
- int64_t get_image_size(const char *filename, Error **errp)
-@@ -1201,6 +1203,11 @@ MemoryRegion *rom_add_blob(const char *name, const void *blob, size_t len,
-     return mr;
- }
- 
-+void rom_add_load_notifier(Notifier *notifier)
-+{
-+    notifier_list_add(&rom_loader_notifier, notifier);
-+}
-+
- /* This function is specific for elf program because we don't need to allocate
-  * all the rom. We just allocate the first part and the rest is just zeros. This
-  * is why romsize and datasize are different. Also, this function takes its own
-@@ -1242,6 +1249,7 @@ ssize_t rom_add_option(const char *file, int32_t bootindex)
- static void rom_reset(void *unused)
- {
-     Rom *rom;
-+    RomLoaderNotifyData notify;
- 
-     QTAILQ_FOREACH(rom, &roms, next) {
-         if (rom->fw_file) {
-@@ -1290,6 +1298,22 @@ static void rom_reset(void *unused)
-         address_space_flush_icache_range(rom->as, rom->addr, rom->datasize);
- 
-         trace_loader_write_rom(rom->name, rom->addr, rom->datasize, rom->isrom);
-+
-+        if (rom->addr == -1) {
-+            /*
-+             * These blobs (ACPI tables) are not loaded into guest RAM at reset.
-+             * Instead the firmware will load them via fw_cfg and measure them
-+             * itself.
-+             */
-+            continue;
-+        }
-+
-+        notify = (RomLoaderNotifyData) {
-+            .addr = rom->addr,
-+            .len = rom->datasize,
-+            .data = rom->data,
-+        };
-+        notifier_list_notify(&rom_loader_notifier, &notify);
-     }
- }
- 
-diff --git a/include/hw/core/loader.h b/include/hw/core/loader.h
-index d9431e8a8d12..e22f587627f5 100644
---- a/include/hw/core/loader.h
-+++ b/include/hw/core/loader.h
-@@ -342,6 +342,20 @@ void *rom_ptr_for_as(AddressSpace *as, hwaddr addr, size_t size);
- ssize_t rom_add_vga(const char *file);
- ssize_t rom_add_option(const char *file, int32_t bootindex);
- 
-+typedef struct RomLoaderNotifyData {
-+    hwaddr  addr;   /* Address of the blob in guest memory */
-+    size_t  len;    /* Length of the blob */
-+    uint8_t *data;  /* Blob data */
-+} RomLoaderNotifyData;
-+
-+/**
-+ * rom_add_load_notifier - Add a notifier for loaded images
-+ *
-+ * Add a notifier that will be invoked with a RomLoaderNotifyData structure for
-+ * each blob loaded into guest memory, after the blob is loaded.
-+ */
-+void rom_add_load_notifier(Notifier *notifier);
-+
- /* This is the usual maximum in uboot, so if a uImage overflows this, it would
-  * overflow on real hardware too. */
- #define UBOOT_MAX_DECOMPRESSED_BYTES (64 << 20)
-diff --git a/target/arm/kvm-rme.c b/target/arm/kvm-rme.c
-index b3edfa8e0a95..ca90bf5af890 100644
---- a/target/arm/kvm-rme.c
-+++ b/target/arm/kvm-rme.c
-@@ -10,6 +10,7 @@
- 
- #include "hw/core/boards.h"
- #include "hw/core/cpu.h"
-+#include "hw/core/loader.h"
- #include "kvm_arm.h"
- #include "migration/blocker.h"
- #include "qapi/error.h"
-@@ -24,6 +25,8 @@ OBJECT_DECLARE_SIMPLE_TYPE(RmeGuest, RME_GUEST)
- 
- struct RmeGuest {
-     ConfidentialGuestSupport parent_obj;
-+    Notifier rom_load_notifier;
-+    GSList *ram_regions;
- };
- 
- OBJECT_DEFINE_SIMPLE_TYPE_WITH_INTERFACES(RmeGuest, rme_guest, RME_GUEST,
-@@ -41,6 +44,30 @@ static void rme_vm_state_change(void *opaque, bool running, RunState state)
-     kvm_mark_guest_state_protected();
- }
- 
-+static gint rme_compare_ram_regions(gconstpointer a, gconstpointer b)
-+{
-+    const RomLoaderNotifyData *ra = a;
-+    const RomLoaderNotifyData *rb = b;
-+
-+    g_assert(ra->addr != rb->addr);
-+    return ra->addr < rb->addr ? -1 : 1;
-+}
-+
-+static void rme_rom_load_notify(Notifier *notifier, void *data)
-+{
-+    RomLoaderNotifyData *region = g_memdup2(data,
-+                                            sizeof(struct RomLoaderNotifyData));
-+
-+    /*
-+     * The Realm Initial Measurement (RIM) depends on the order in which we
-+     * initialize and populate the RAM regions. To help a verifier
-+     * independently calculate the RIM, sort regions by GPA.
-+     */
-+    rme_guest->ram_regions = g_slist_insert_sorted(rme_guest->ram_regions,
-+                                                   region,
-+                                                   rme_compare_ram_regions);
-+}
-+
- static int kvm_arm_rme_init(ConfidentialGuestSupport *cgs, Error **errp)
- {
-     KVMState *s = KVM_STATE(current_accel());
-@@ -58,6 +85,9 @@ static int kvm_arm_rme_init(ConfidentialGuestSupport *cgs, Error **errp)
-     error_setg(&rme_mig_blocker, "RME: migration is not implemented");
-     migrate_add_blocker(&rme_mig_blocker, &error_fatal);
- 
-+    rme_guest->rom_load_notifier.notify = rme_rom_load_notify;
-+    rom_add_load_notifier(&rme_guest->rom_load_notifier);
-+
-     /*
-      * The realm activation is done last, when the VM starts, after all images
-      * have been loaded and all vcpus finalized.
--- 
-2.53.0
+To reproduce:
 
+1. Start QEMU with a bunch of dummy disk images:
+
+qemu.sh:
+     mkdir -p /tmp/stale && cd /tmp/stale
+     for i in 1 2 3 4 5 6 7 8 9; do truncate -s 1M d$i.img; done
+
+     Q=<QEMU build dir>
+
+     $Q/qemu-system-s390x -L $Q/pc-bios -bios $Q/pc-bios/s390-ccw/s390-ccw.img \
+         -machine s390-ccw-virtio -accel kvm -m 256 -display none -no-shutdown \
+         -serial stdio -monitor unix:/tmp/stale/mon,server,nowait \
+         $(for i in 1 2 3 4 5 6 7 8 9; do
+             echo -drive file=d$i.img,format=raw,if=none,id=d$i \
+                 -device virtio-blk-ccw,drive=d$i,id=v$i,bootindex=$i
+         done)
+
+(you'll see 8 failures then the descriptive panic message)
+
+2. Connect to the monitor, delete some disks, and issue system_reset:
+
+mon.sh:
+     socat -,echo=0,icanon=0 UNIX-CONNECT:/tmp/stale/mon
+
+(qemu) device_del v9
+(qemu) device_del v8
+(qemu) device_del v7
+(qemu) device_del v6
+(qemu) device_del v5
+(qemu) system_reset
+(qemu) cont
+
+You should see the same panic message, now inaccurate.
+
+---
+
+LLM suggests clearing the flag at the beginning of s390_init_all_iplbs():
+
+   ipl->qipl.qipl_flags &= ~QIPL_FLAG_WARN_TRUNC;
+
+which LGTM.
 
