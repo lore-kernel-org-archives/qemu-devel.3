@@ -1,115 +1,78 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4330606A31A
-	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 20:22:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97C0F606A31D
+	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 20:41:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Fnb0AeYB
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZaK5cspk
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbOAf-0006Lz-K4; Wed, 09 Dec 2026 15:21:51 -0500
+	id 1xbOTN-0001yC-Qz; Wed, 09 Dec 2026 15:41:09 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jdaley@linux.ibm.com>)
- id 1xbOAR-0006Eu-U3; Wed, 09 Dec 2026 15:21:40 -0500
-Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
+ (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xbOTK-0001xf-7V
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 15:41:06 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jdaley@linux.ibm.com>)
- id 1xbOAQ-0007eU-04; Wed, 09 Dec 2026 15:21:35 -0500
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B9AUXWs3495326; Wed, 9 Dec 2026 20:21:28 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
- :content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=pp1; bh=FjxGtc
- SRJvilKaeuIr2zDnCewvJ2a0/X+KmM/glYPEc=; b=Fnb0AeYBOcEygnEQN1NLf1
- DZU23PREdKlJCcp6ClC94P3TYQwjI+S7r07XTt3sN06a/+2tyIsSRQDlB03gcVGR
- VczNrq6arG0QZIhjUa7DnjTmnhCmpQzzBY34EXSWpqMqdIj3Wet+X16zOdTpxLfx
- /F0S0ONqGucYSlYJ5Px0Map7ccG/CSscF82lifvTvn4Ej8IBRE5SSdEzJhXBHFWA
- N0M/hb8BYjnRU2hnXnlFuJb2f/vtYTyol0EIeMvDN8DVtSmQwj0uGIfbScj7W50f
- Wh1uPsSsKTJDkEBi4j+55zxxLOPAW2NsRR/KeyKeuCfVQnea8Jcc42lZScHGB/8w
- ==
-Received: from ppma11.dal12v.mail.ibm.com
- (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je71qj5jh-1
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Wed, 09 Dec 2026 20:21:28 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
- by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B9GUvfO1803894; Wed, 9 Dec 2026 20:21:27 GMT
-Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
- by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jegf6pdvh-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Wed, 09 Dec 2026 20:21:27 +0000 (GMT)
-Received: from smtpav05.wdc07v.mail.ibm.com (smtpav05.wdc07v.mail.ibm.com
- [10.39.53.232])
- by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 6B9KLQAU47710690
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Wed, 9 Dec 2026 20:21:26 GMT
-Received: from smtpav05.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 428EE5805D;
- Wed,  9 Dec 2026 20:21:26 +0000 (GMT)
-Received: from smtpav05.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 9BB1458043;
- Wed,  9 Dec 2026 20:21:25 +0000 (GMT)
-Received: from [9.57.44.76] (unknown [9.57.44.76])
- by smtpav05.wdc07v.mail.ibm.com (Postfix) with ESMTP;
- Wed,  9 Dec 2026 20:21:25 +0000 (GMT)
-Message-ID: <7390ff9e-bf12-4b0c-ae40-4d428d177cc7@linux.ibm.com>
-Date: Wed, 9 Dec 2026 15:21:24 -0500
+ (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xbOTG-0002XQ-TF
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 15:41:05 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1796848861;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=dF9Qs9tAl6K6EJgMPLEapj17QNgn42HldN9ivBxaaLA=;
+ b=ZaK5cspk732LSXzDZeF0CQnYClKFiX/uRMBwjlRjOuhLLLmRoQMpwuZPGyDQgvOVN7g3Vi
+ EHDKt5RKWvD3XNhyRE0CN5WhigZsrgarJmka6Y7EJuo3DIwgpxrEln4ovVYRBpLiZjzObu
+ eUzIvqZ41UFCvF+/z3VSBj2dc47l0ZM=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-569-o687KiNKPNWAX_Dip9YUzQ-1; Wed,
+ 9 Dec 2026 20:40:58 +0000
+X-MC-Unique: o687KiNKPNWAX_Dip9YUzQ-1
+X-Mimecast-MFC-AGG-ID: o687KiNKPNWAX_Dip9YUzQ_1796848857
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 88C0518FFAFD; Wed,  9 Dec 2026 20:40:56 +0000 (UTC)
+Received: from redhat.com (headnet03.pony-001.prod.rdu2.dc.redhat.com
+ [10.4.224.30])
+ by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id D09863000DA1; Wed,  9 Dec 2026 20:40:53 +0000 (UTC)
+Date: Wed, 9 Dec 2026 14:40:51 -0600
+From: Eric Blake <eblake@redhat.com>
+To: Guillaume Vincke <guillaume.vincke@ovhcloud.com>
+Cc: qemu-devel@nongnu.org, qemu-block@nongnu.org, 
+ Vladimir Sementsov-Ogievskiy <vsementsov@yandex-team.ru>,
+ Kevin Wolf <kwolf@redhat.com>, Hanna Reitz <hreitz@redhat.com>, 
+ Daniel =?utf-8?B?UC4gQmVycmFuZ8Op?= <berrange@redhat.com>
+Subject: Re: [PATCH v5 2/3] nbd/client-connection: Fix client returning a
+ closed channel
+Message-ID: <axmtth2F5aUP3UML@redhat.com>
+References: <20261207154749.2403703-1-guillaume.vincke@ovhcloud.com>
+ <20261207154749.2403703-3-guillaume.vincke@ovhcloud.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] pc-bios/s390-ccw: Print message if maximum boot
- attempts reached but devices remain
-To: jrossi@linux.ibm.com, qemu-devel@nongnu.org, qemu-s390x@nongnu.org,
- cohuck@redhat.com, mjrosato@linux.ibm.com
-Cc: farman@linux.ibm.com, zycai@linux.ibm.com
-References: <20261208010915.3406940-1-jrossi@linux.ibm.com>
-Content-Language: en-US
-From: Joshua Daley <jdaley@linux.ibm.com>
-In-Reply-To: <20261208010915.3406940-1-jrossi@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: Nm6Z1zq0mji6mWhQVAD97VfZfKOd3ee3
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA3NSBTYWx0ZWRfX+a1NlkynBahA
- N/+GrhYizi21qm26t9nXF+GjiwG7ME7f7F53MbbZN5aZFAXvkSCV6mwolvxmYr/V8keZP6xwUvt
- +p8sPi7O9LwYP7SQJc3E5Nws6d2c0yYBaynyIM9uGFFmEvQY2jDiRay/tdp9XoOS2vBolmgwbbx
- sYEYBAmM2xxzdhBq7sE9Gv05xreV2Qo2DYo5gZoZQ1b6N3Ow95vFWrFevdv8Chsa+quMrz2viu1
- ztbFZ98LO/mwBtpK4LrUbGRMUV7sF3fIL2PMDYO+jldUdckW6/63cQmHLQo54a4GmP0ocr+wxHw
- p1vMWdGSu8co6Zc+lLrzbyOOCAHfVUZEW+NEw3CXlsgHnDTb2+UxRv4BR1WM2mrQC4L0MDv9798
- 9A9PxlqFbAKcTSl1v1ZRMxP/CFzhNIqLLyEMFsrFFQaxUvU1z2VO79y0UnqVZIjbipX1731Q6WC
- yxFdXzKAGF/5/Fen21g==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA3NSBTYWx0ZWRfX+19uIvmcOuHC
- Wlz19ZiyRvpYLoOT4GgzA1ZAoc3k0U1hbB4hZP7Jm+dxOqU04tg476KBgoTT7FW9Ka4jTASCL2z
- VlQ3jxCvRe1H9DmD3AjnbuLnY5fNUCc=
-X-Proofpoint-GUID: Nm6Z1zq0mji6mWhQVAD97VfZfKOd3ee3
-X-Authority-Analysis: v=2.4 cv=EotHPicA c=1 sm=1 tr=0 ts=6b19b848 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VnNF1IyMAAAA:8
- a=2-5M3cLtALWqS0ajtD0A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 phishscore=0 clxscore=1011 suspectscore=0 spamscore=0
- impostorscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612090075
-Received-SPF: pass client-ip=148.163.158.5; envelope-from=jdaley@linux.ibm.com;
- helo=mx0b-001b2d01.pphosted.com
-X-Spam_score_int: -26
-X-Spam_score: -2.7
-X-Spam_bar: --
-X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
- RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207154749.2403703-3-guillaume.vincke@ovhcloud.com>
+User-Agent: NeoMutt/20260616
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=eblake@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -2
+X-Spam_score: -0.3
+X-Spam_bar: /
+X-Spam_report: (-0.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.839,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -121,137 +84,247 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/7/2026 8:09 PM, jrossi@linux.ibm.com wrote:
-> From: Jared Rossi <jrossi@linux.ibm.com>
+On Mon, Dec 07, 2026 at 04:47:48PM +0100, Guillaume Vincke wrote:
+> When a server closes the connection after a successful handshake but
+> before running any operations, the channel returned by
+> nbd_co_establish_connection() is the closed one and the connect thread
+> is not started.
 > 
-> On s390x, a maximum of 8 boot devices are tried before unconditionally
-> aborting the IPL, but there is no indication that this is the expected
-> behavior at error time.
+> When configured with reconnect-delay=0 (the default), this situation
+> generates at least two IO errors. The first one happens when trying to
+> issue an operation to the closed socket. The connect thread will be
+> started on the next request, which may happen long after, and will
+> create the second error as nbd_co_establish_connection() returns a NULL
+> channel.
 > 
-> Add a message clarifying that any device with boot order greater than 8 is
-> ignored if all previous devices failed to IPL.
+> Use qio_channel_add_watch() to watch the parked channel and drop it
+> when its peer closes it.
 > 
-> Signed-off-by: Jared Rossi <jrossi@linux.ibm.com>
+> G_IO_HUP is raised when the server disconnects using UNIX sockets but
+> on TCP it is only raised once both directions are shut down so a peer
+> FIN does not raise it. To cope with that limitation, G_IO_IN is also
+> watched. A parked channel is not expected to receive anything, so any
+> read that does not result in a "would block" means that the channel can
+> be dropped.
+> 
+> With TLS, G_IO_IN also fires for non-data records. Reading through the
+> TLS channel consumes them, and the channel is only kept when the read
+> would block.
+> 
+> Signed-off-by: Guillaume Vincke <guillaume.vincke@ovhcloud.com>
 > ---
-> v1 -> v2
->      Do not print "no device" error if boot target list was truncated
+>  nbd/client-connection.c | 90 ++++++++++++++++++++++++++++++++++++++++-
+>  1 file changed, 88 insertions(+), 2 deletions(-)
+
+I'm worried that we have a potential use-after-free scenario in the callback:
+
 > 
->   hw/s390x/ipl.c              | 2 ++
->   include/hw/s390x/ipl/qipl.h | 3 +++
->   pc-bios/s390-ccw/main.c     | 5 +++++
->   3 files changed, 10 insertions(+)
-> 
-> diff --git a/hw/s390x/ipl.c b/hw/s390x/ipl.c
-> index fe107af84d..33f4be1b7b 100644
-> --- a/hw/s390x/ipl.c
-> +++ b/hw/s390x/ipl.c
-> @@ -709,6 +709,7 @@ static bool s390_init_all_iplbs(S390IPLState *ipl)
->       }
->   
->       if (iplb_num > MAX_BOOT_DEVS) {
-> +        ipl->qipl.qipl_flags |= QIPL_FLAG_WARN_TRUNC;
->           warn_report("Excess boot devices defined! %d boot devices found, "
->                       "but only the first %d will be considered.",
->                       iplb_num, MAX_BOOT_DEVS);
-> @@ -932,6 +933,7 @@ void s390_ipl_prepare_cpu(S390CPU *cpu)
->               }
->           } else {
->               ipl->qipl.chain_len = 0;
-> +            ipl->qipl.qipl_flags &= ~QIPL_FLAG_WARN_TRUNC;
->           }
->       }
->       s390_ipl_set_boot_menu(ipl);
-> diff --git a/include/hw/s390x/ipl/qipl.h b/include/hw/s390x/ipl/qipl.h
-> index e733c6ce31..c77609f69b 100644
-> --- a/include/hw/s390x/ipl/qipl.h
-> +++ b/include/hw/s390x/ipl/qipl.h
-> @@ -18,6 +18,9 @@
->   #define QIPL_FLAG_BM_OPTS_CMD   0x80
->   #define QIPL_FLAG_BM_OPTS_ZIPL  0x40
->   
-> +/* Info flags */
-> +#define QIPL_FLAG_WARN_TRUNC    0x20 /* set if boot target list truncated */
-> +
->   #define QIPL_ADDRESS  0xcc
->   #define LOADPARM_LEN    8
->   #define NO_LOADPARM "\0\0\0\0\0\0\0\0"
-> diff --git a/pc-bios/s390-ccw/main.c b/pc-bios/s390-ccw/main.c
-> index b06d67c563..8207f17501 100644
-> --- a/pc-bios/s390-ccw/main.c
-> +++ b/pc-bios/s390-ccw/main.c
-> @@ -439,6 +439,11 @@ void main(void)
->           have_iplb = load_next_iplb();
->       }
->   
-> +    if (qipl.qipl_flags & QIPL_FLAG_WARN_TRUNC) {
-> +        printf("\nMaximum %d boot attempts failed\n", MAX_BOOT_DEVS);
-> +        panic("Aborting IPL without trying remaining devices\n");
+> diff --git a/nbd/client-connection.c b/nbd/client-connection.c
+> index af92f607b8..25d89b4659 100644
+> --- a/nbd/client-connection.c
+> +++ b/nbd/client-connection.c
+> @@ -65,6 +65,7 @@ struct NBDClientConnection {
+>      /* All further fields are accessed only under mutex */
+>      bool running; /* thread is running now */
+>      bool detached; /* thread is detached and should cleanup the state */
+> +    guint channel_tag; /* parked channel watched tag, 0 if not watched */
+>  
+>      /*
+>       * wait_co: if non-NULL, which coroutine to wake in
+> @@ -128,11 +129,42 @@ NBDClientConnection *nbd_client_connection_new(const SocketAddress *saddr,
+>      return conn;
+>  }
+>  
+> +/* Called with conn->mutex held. */
+> +static void nbd_client_connection_unwatch_close(NBDClientConnection *conn)
+> +{
+> +    if (conn->channel_tag == 0) {
+> +        return;
 > +    }
 > +
->       panic("No suitable device for IPL. Halting...");
->   
->   }
+> +    g_source_remove(conn->channel_tag);
+> +    conn->channel_tag = 0;
+> +}
+> +
+> +/*
+> + * Called with conn->mutex held, or by the connect thread while it owns the
+> + * channels.
+> + */
+> +static void nbd_client_connection_drop_channel(NBDClientConnection *conn)
+> +{
+> +    QIOChannel *ioc;
+> +
+> +    assert(conn->sioc);
+> +    ioc = conn->ioc ?: QIO_CHANNEL(conn->sioc);
+> +
+> +    nbd_client_connection_unwatch_close(conn);
+> +
+> +    qio_channel_close(ioc, NULL);
+> +    object_unref(OBJECT(conn->ioc));
+> +    object_unref(OBJECT(conn->sioc));
 
-I'm not sure how common this scenario is, but:
+Notice how we are using reference counting on the ioc/sioc objects;
+they are guaranteed to live for as long as glib is preparing to do
+callbacks related to them.
 
-The QIPL_FLAG_WARN_TRUNC flag is not cleared on a system_reset. If:
+> +
+> +    conn->ioc = NULL;
+> +    conn->sioc = NULL;
+> +}
+> +
+>  static void nbd_client_connection_do_free(NBDClientConnection *conn)
+>  {
+>      if (conn->sioc) {
+> -        qio_channel_close(QIO_CHANNEL(conn->sioc), NULL);
+> -        object_unref(OBJECT(conn->sioc));
+> +        nbd_client_connection_drop_channel(conn);
+>      }
+>      error_free(conn->err);
+>      qapi_free_SocketAddress(conn->saddr);
+> @@ -143,6 +175,50 @@ static void nbd_client_connection_do_free(NBDClientConnection *conn)
+>      g_free(conn);
+>  }
+>  
+> +static gboolean nbd_client_connection_watch_close_cb(QIOChannel *ioc,
+> +                                                     GIOCondition cond,
+> +                                                     gpointer opaque)
+> +{
+> +    NBDClientConnection *conn = opaque;
+> +    char c;
+> +    ssize_t len;
+> +    QIOChannel *conn_ioc;
+> +
+> +    WITH_QEMU_LOCK_GUARD(&conn->mutex) {
+> +        if (g_source_is_destroyed(g_main_current_source())) {
+> +            return G_SOURCE_REMOVE;   /* stale: don't touch conn */
+> +        }
 
-1. the flag is set
-2. the boot device list shrinks
-3. a system_reset is issued
-4. boot fails
+But here, inside the callback function, you are dependent on
+dereferencing conn->mutex before you can learn whether the GSource has
+been destroyed.  Yet, it appears that the callback can be reached at
+any point after glib finally detects that we are tearing down the
+sockets; I'm not seeing anything that prevents us from having first
+freed conn prior to the point that the callback is finally invoked, at
+which point conn->mutex is a UAF.
 
-then the panic message will be inaccurate because the flag remained set.
+I'm currently playing with an LLM to see if I can provoke a UAF with
+an artificially larger window with a (temporary) well-placed sleep
+when compiled under ASAN; if I can prove a race, I'll follow up with
+the demo patch I used for that purpose.
 
----
+> +        assert(!conn->running && conn->sioc);
 
-To reproduce:
+The rest of your callback was relying on the GSource not yet being
+destroyed as evidence that the conn is still alive; and that makes
+sense for the normal case, but is more evidence for why we need to be
+careful that the conn lifetime is guaranteed even on the early-exit
+case.
 
-1. Start QEMU with a bunch of dummy disk images:
+> +
+> +        if (cond & G_IO_IN) {
+> +            conn_ioc = conn->ioc ?: QIO_CHANNEL(conn->sioc);
+> +            len = qio_channel_read(conn_ioc, &c, 1, NULL);
+> +            if (len == QIO_CHANNEL_ERR_BLOCK) {
+> +                return G_SOURCE_CONTINUE;
+> +            }
+> +        }
+> +
+> +        nbd_client_connection_drop_channel(conn);
+> +    }
+> +    return G_SOURCE_REMOVE;
+> +}
+> +
+> +/* Called with conn->mutex held. */
+> +static void nbd_client_connection_watch_close(NBDClientConnection *conn)
+> +{
+> +    QIOChannel *ioc;
+> +
+> +    if (!conn->sioc || !conn->do_negotiation) {
+> +        return;
+> +    }
+> +
+> +    ioc = conn->ioc ?: QIO_CHANNEL(conn->sioc);
+> +    assert(!conn->channel_tag);
+> +    conn->channel_tag = qio_channel_add_watch(
+> +        ioc, G_IO_HUP | G_IO_IN,
+> +        nbd_client_connection_watch_close_cb, conn, NULL);
 
-qemu.sh:
-     mkdir -p /tmp/stale && cd /tmp/stale
-     for i in 1 2 3 4 5 6 7 8 9; do truncate -s 1M d$i.img; done
+What I'm wondering, then, is whether conn should have its own
+ref-count semantics, where calling qio_channel_add_watch() is only
+done after increasing the refcount on conn, and then where we register
+a cleanup function that glib runs only after the callback is torn down
+that finally drops the refcount. Therefore, no matter whether normal
+shutdown or glib's watch point triggering on a detected client exit
+happens first, the refcount on conn does not drop to zero until
+EVERYTHING using conn is guaranteed to have run to completion.
 
-     Q=<QEMU build dir>
+> +}
+> +
+>  /*
+>   * Connect to @addr and do NBD negotiation if @info is not null. If @tlscreds
+>   * are given @outioc is returned. @outioc is provided only on success.  The call
+> @@ -217,6 +293,13 @@ static void *connect_thread_func(void *opaque)
+>                            conn->tlscreds, conn->tlshostname,
+>                            &conn->ioc, &local_err);
+>  
+> +        if (ret == 0 &&
+> +            !qio_channel_set_blocking(
+> +                conn->ioc ?: QIO_CHANNEL(conn->sioc), false, &local_err)) {
+> +            nbd_client_connection_drop_channel(conn);
+> +            ret = -1;
 
-     $Q/qemu-system-s390x -L $Q/pc-bios -bios $Q/pc-bios/s390-ccw/s390-ccw.img \
-         -machine s390-ccw-virtio -accel kvm -m 256 -display none -no-shutdown \
-         -serial stdio -monitor unix:/tmp/stale/mon,server,nowait \
-         $(for i in 1 2 3 4 5 6 7 8 9; do
-             echo -drive file=d$i.img,format=raw,if=none,id=d$i \
-                 -device virtio-blk-ccw,drive=d$i,id=v$i,bootindex=$i
-         done)
+One other thing to check - are we positive that there are no cases
+where the channel is now left nonblocking where it used to remain
+blocking, and where that could interrupt behavior? I know we want
+non-blocking during transmission phase (when we successfully grab a
+parked connection and start it running); and that during negotation,
+nbd_co_establish_connection() already has a blocking parameter that it
+honors to decide whether to wait for handshake to complete on a given
+connection attempt. And on failure, we don't plan to read the socket
+again, so changing its state doesn't matter.  But if I'm overlooking
+any code that assumes that the socket will be blocking for continued
+negotiation efforts, and now encounters the socket changed to
+nonblocking behind its back, it may break things.  Also, I don't know
+if we need to be careful about the TLS case where conn->ioc has a
+different blocking status than conn->sioc.
 
-(you'll see 8 failures then the descriptive panic message)
+> +        }
+> +
+>          /*
+>           * conn->updated_info will finally be returned to the user. Clear the
+>           * pointers to our internally allocated strings, which are IN parameters
+> @@ -248,6 +331,7 @@ static void *connect_thread_func(void *opaque)
+>              }
+>          }
+>  
+> +        nbd_client_connection_watch_close(conn);
+>          break;
+>      }
+>  
+> @@ -301,6 +385,8 @@ static QIOChannel *
+>  nbd_client_connection_take_channel(NBDClientConnection *conn,
+>                                     NBDExportInfo *info)
+>  {
+> +    nbd_client_connection_unwatch_close(conn);
+> +
+>      if (conn->do_negotiation) {
+>          memcpy(info, &conn->updated_info, sizeof(*info));
+>          if (conn->ioc) {
+> -- 
+> 2.43.0
+> 
 
-2. Connect to the monitor, delete some disks, and issue system_reset:
+-- 
+Eric Blake, Principal Software Engineer
+Red Hat, Inc.
+Virtualization:  qemu.org | libguestfs.org
 
-mon.sh:
-     socat -,echo=0,icanon=0 UNIX-CONNECT:/tmp/stale/mon
-
-(qemu) device_del v9
-(qemu) device_del v8
-(qemu) device_del v7
-(qemu) device_del v6
-(qemu) device_del v5
-(qemu) system_reset
-(qemu) cont
-
-You should see the same panic message, now inaccurate.
-
----
-
-LLM suggests clearing the flag at the beginning of s390_init_all_iplbs():
-
-   ipl->qipl.qipl_flags &= ~QIPL_FLAG_WARN_TRUNC;
-
-which LGTM.
 
