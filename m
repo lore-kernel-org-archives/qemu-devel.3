@@ -1,57 +1,58 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B06B2606A31D
-	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 07:27:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1101B606A31D
+	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 07:27:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dI5t2hof
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=S0/OltGC
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbC3c-0005t4-Nn; Wed, 09 Dec 2026 02:25:44 -0500
+	id 1xbC4Q-0006TB-3h; Wed, 09 Dec 2026 02:26:34 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xbC3b-0005sU-4Z
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 02:25:43 -0500
+ id 1xbC3k-00060l-16
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 02:25:52 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xbC3Z-0003zn-I8
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 02:25:42 -0500
+ id 1xbC3g-00040J-NL
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 02:25:50 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796801141;
+ s=mimecast20190719; t=1796801148;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=aBiMY5x1iNz0sDDXjWiOmJJpL34iDYA8oJVQL+1iZgQ=;
- b=dI5t2hofIg0lrgZSBumy5NNJqmXHJ+dU7BEwgasxRlsrsq90T+DbgUz7IVxSqKqAzpeXkT
- F/ULwhkxaqc/aRwlTrKZbsRVA02qPY+hv0R+vSXgAlflGt8aHbweYALzDEFsnr0QBjcHwj
- qUyLue6OPONATx7zGsT0ctLNZJm2P1k=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ bh=Ahtmh70ZSfgdfnsMspGbf8sjSM+oXAS07SvgvhiCs8U=;
+ b=S0/OltGCgBJxHkU/vIT/9JQRgHFyz7QLV8T/sOmYjhQ0/v8kdbOf+lv23WtP8ncMDhuB0e
+ Ahvb41v5F5Sxb1GslSytKx6D+AYsaWbK6NUD/MHOPEQ1WReS19lmD/Hqq93cA22X2ZVMrz
+ o20HVR3jmpR/9OKYCkKsVJVBBKhUCqA=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-513-9eckAboEMwuL9uAn1S6C7g-1; Wed,
- 9 Dec 2026 07:25:36 +0000
-X-MC-Unique: 9eckAboEMwuL9uAn1S6C7g-1
-X-Mimecast-MFC-AGG-ID: 9eckAboEMwuL9uAn1S6C7g_1796801135
-Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-589-PQN6iYovNPeQB5Zl8V37pw-1; Wed,
+ 9 Dec 2026 07:25:43 +0000
+X-MC-Unique: PQN6iYovNPeQB5Zl8V37pw-1
+X-Mimecast-MFC-AGG-ID: PQN6iYovNPeQB5Zl8V37pw_1796801141
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 4A388195DB9F; Wed,  9 Dec 2026 07:25:35 +0000 (UTC)
+ by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 6EF0B1913F2A; Wed,  9 Dec 2026 07:25:41 +0000 (UTC)
 Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com
  [10.4.224.30])
- by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 8BC383000B56; Wed,  9 Dec 2026 07:25:34 +0000 (UTC)
+ by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
+ id B7996BA2; Wed,  9 Dec 2026 07:25:40 +0000 (UTC)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH 13/16] net/slirp: add netdev-user-hostfwd-add QMP command
+Subject: Re: [PATCH 15/16] net/slirp: let hostfwd_remove remove Unix domain
+ socket rules
 From: marcandre.lureau@redhat.com
 To: Adrian Freihofer <adrian.freihofer@siemens.com>
 Cc: qemu-devel@nongnu.org, Samuel Thibault <samuel.thibault@ens-lyon.org>, 
@@ -62,29 +63,29 @@ Cc: qemu-devel@nongnu.org, Samuel Thibault <samuel.thibault@ens-lyon.org>,
  =?utf-8?q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>, 
  =?utf-8?q?Daniel_P=2E_Berrang=C3=A9?= <berrange@redhat.com>, 
  marcandre.lureau@redhat.com
-In-Reply-To: <20261204-adrianf-netdev-user-hostfwd-v1-13-4b4c3b50290f@siemens.com>
+In-Reply-To: <20261204-adrianf-netdev-user-hostfwd-v1-15-4b4c3b50290f@siemens.com>
 References: <20261204-adrianf-netdev-user-hostfwd-v1-0-4b4c3b50290f@siemens.com>
- <20261204-adrianf-netdev-user-hostfwd-v1-13-4b4c3b50290f@siemens.com>
+ <20261204-adrianf-netdev-user-hostfwd-v1-15-4b4c3b50290f@siemens.com>
 Date: Wed, 09 Dec 2026 11:24:46 +0400
-Message-Id: <179680108677.1222164.13102752401719595540.b4-review@b4>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3337;
+Message-Id: <179680108679.1222164.14195576207924492581.b4-review@b4>
+X-Developer-Signature: v=1; a=openpgp-sha256; l=790;
  i=marcandre.lureau@redhat.com; h=from:subject:message-id;
- bh=mzuUJsYlrBWzuC1hugReUp0NDB/2A6OqkhxFF1pUPHM=;
- b=owEBbQKS/ZANAwAKAdro4Ql1lpzlAcsmYgBrGQJCn/Y/4Uh6obYoCfsbnqJ/gw7Am2lDgRnvy
- 0+XM6bDFm2JAjMEAAEKAB0WIQSHqb2TP4fGBtJ29i3a6OEJdZac5QUCaxkCQgAKCRDa6OEJdZac
- 5Ru6D/9g8UzoKz3MuyhEGTnSakzdwZ3mcWk4veGu6EE9kX4LerriFWpJwGCXwimqC3YF8Qvtys2
- htO055twuYY3QHpWfBrnNUyJi+Uqo4kI5rs/BpoRSgOK2OuYXJVYmwM6J+0MVlNNydnki17Ha/t
- H8mvRRRIbotWs+ILvfXMsfxd4Ov852EnnZlHKnRtUKu9VlhSoMecSdFliNKZoepcoCmaS+/wunF
- EH/lZhuXb8hPxFwpObXIzfbjLSZRmPh/D7Qk2KAO0vjHMQuGlyVnZfxhwIJSC427UKZJ+j4KQOu
- ijo5zpBGaB9laazuieusgo2uEFN+bhk700IqQG47AUfCML1xZjuWEzLr+z6mFLWMr2j2FhloONE
- vr5uMZBvGRuu1sKqa7SdOw1whvKaqIZ+XQbLG3fuWCxw19K4XzEykjwbTPvE9osL2DQUZPRm22k
- R96ZWVa4US57D7NAG8i/xdceENVhcgPrwU/jWcdJeVZVCh818wOiphyD/qtHsnjocNNuV5lO/DD
- fVUsGL8Uh23YPhEHmO7DMhKfek5FwR8YnWcCvHZ9GfjrooVUNGAO+hKtou92BPVgm3hhByb33Su
- IKIv5HAzgCPmF1CplLwK88EOvIUIVe3nsD47cftg42SCR2Bj4dt5AwUadkTeX/p+haXJhzrWM2F
- 0q5typK41CwLzXw==
+ bh=8+psNadMzjzJBt6wdgyO3UEO9HXAPhd5+M6UyC5Vf/I=;
+ b=owEBbQKS/ZANAwAKAdro4Ql1lpzlAcsmYgBrGQJCKrg9iaskXl/7mhnsZWI15y99cGduAZi8x
+ u1n7wNbCoKJAjMEAAEKAB0WIQSHqb2TP4fGBtJ29i3a6OEJdZac5QUCaxkCQgAKCRDa6OEJdZac
+ 5aRjD/9kUVMPG1VGs5TPerBa/2ilgGI6CCOciEEpKpZFC3u5N7AiZX/T40teeTjDHKzLFtuZvbR
+ 7MEWmmwX0ScX8Db9bNylbvt0/i6+mHT0msfNN7dqnOo7OFVnm2iGnRuTh8TnLgEEr5OxFC7DC5V
+ AZTHFp5+RsJUj0Bhxdo+2GixakKmTU86NqgaLSJUPGP4hrcj2kZINA24s9vLJQrh4KuP1HB3Wzr
+ ylC2H1CdjAUQzZRVtmCD4wqtKGipKfMtfsOPIeqm3P3a2S0eq/46rBmEiuGvyFOGudfuo4n1exZ
+ AtZOVeK3/YctUXP9zPpLeCG1B01duzEjHyYc1fkqk1II0jWAfv+jhxgyr+0KJMEPmsFkPs0p4ED
+ 1SrYNnuIDsN4cmn6l58pxhuii0WXcX8GvHGpHVDmKDgAqFAXMqXhBSg/aKcXpIyzthKqeOwpf4X
+ V05PNTkDjMF7ybE/cfpoDiuqxlOI2d62hXYpF4HXVJ+NY8FS8x6DNtdLNQ5vSJ4JrGUmmMiMkQV
+ TJVFGS/ArlbCzEJ6DO4jDByeJtjUpVSpGWrSncgvKH1IGB2lT0BwcHOfYnlVLm4a4XIKlOu8EiZ
+ 5k+k3YAf3EEUoWjTYDjS7MiMxWZqOJv0216UiC+CEl1keBjrQHowHiXJmDh9gDEc4ZiJ+qEPC52
+ hc+SoW8Kwnf3aUA==
 X-Developer-Key: i=marcandre.lureau@redhat.com; a=openpgp;
  fpr=87A9BD933F87C606D276F62DDAE8E10975969CE5
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 Received-SPF: pass client-ip=170.10.129.124;
  envelope-from=marcandre.lureau@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
@@ -107,101 +108,27 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> Host forwarding rules of a user mode network backend can only be added
-> at run time with the "hostfwd_add" HMP command. It takes the rule as
-> a string, implicitly picks the first backend when no netdev id is given
-> and reports errors as free form text that does not even distinguish
-> success from failure.
+On Fri, 04 Dec 2026 11:45:07 +0100, Adrian Freihofer via qemu development <qemu-devel@nongnu.org> wrote:
+> hostfwd_add already accepts "unix:hostpath-[guestaddr]:guestport", and
+> netdev-user-hostfwd-remove can remove such rules, but hostfwd_remove
+> only parses TCP and UDP rules, so a Unix domain socket rule set up from
+> the monitor or the command line can not be removed from HMP.
 > 
-> Add netdev-user-hostfwd-add as a stable, structured QMP equivalent. It
-> requires the netdev id, takes the rule as NetdevUserHostFwd, as also
-> returned by query-netdev-user-hostfwd, and reports failures as QMP
-> errors.
+> Accept "unix:hostpath" in hostfwd_remove, under the same conditions as
+> for adding (not on Windows, libslirp >= 4.7). The path has to be
+> absolute, as when adding; a relative or empty path is reported as an
+> invalid format rather than as "not found".
 > 
-> This enables management applications to let QEMU bind the host ports
-> itself and fall back to another port if the preferred one is in use,
-> instead of probing for free ports before starting QEMU, which is racy.
-> 
-> Signed-off-by: Adrian Freihofer <adrian.freihofer@siemens.com>
-> Message-ID: <20261204-adrianf-netdev-user-hostfwd-v1-13-4b4c3b50290f@siemens.com>
-> ---
->  net/slirp.c   | 10 ++++++++++
->  qapi/net.json | 33 +++++++++++++++++++++++++++++++++
->  2 files changed, 43 insertions(+)
->
-> diff --git a/net/slirp.c b/net/slirp.c
-> index 53300aa5eed4..348c3176bbf8 100644
-> --- a/net/slirp.c
-> +++ b/net/slirp.c
-> @@ -1160,6 +1160,16 @@ NetdevUserHostFwdInfoList *qmp_query_netdev_user_hostfwd(const char *id,
->      return head;
->  }
->  
-> +void qmp_netdev_user_hostfwd_add(const char *id, NetdevUserHostFwd *hostfwd,
-> +                                 Error **errp)
-> +{
-> +    SlirpState *s = slirp_find(id, errp);
-> +
-> +    if (s) {
-> +        slirp_add_hostfwd_rule(s, hostfwd, errp);
-> +    }
-> +}
-> +
->  #ifdef CONFIG_HMP
->  static SlirpState *slirp_lookup(MonitorHMP *hmp, const char *id)
->  {
-> diff --git a/qapi/net.json b/qapi/net.json
-> index ce6de166ff9b..151fe8631207 100644
-> --- a/qapi/net.json
-> +++ b/qapi/net.json
-> @@ -1566,3 +1566,36 @@
->    'data': { '*id': 'str' },
->    'returns': ['NetdevUserHostFwdInfo'],
->    'if': 'CONFIG_SLIRP' }
-> +
-> +##
-> +# @netdev-user-hostfwd-add:
-> +#
-> +# Add a host forwarding rule to a user mode network backend.  This is
-> +# the structured equivalent of the "hostfwd_add" HMP command.
-> +#
-> +# @id: the netdev id of the backend
-> +#
-> +# @hostfwd: the rule to add
-> +#
-> +# Errors:
-> +#     - If @id is not the netdev id of a user mode network backend
-> +#     - If the rule is invalid
-> +#     - If the host endpoint cannot be set up, e.g. because the host
-> +#       port is already in use
-> +#
-> +# Since: 12.0
-> +#
-> +# .. qmp-example::
-> +#
-> +#     -> { "execute": "netdev-user-hostfwd-add",
-> +#          "arguments": { "id": "net0",
-> +#                         "hostfwd": {
-> +#                           "host": { "protocol": "tcp",
-> +#                                     "addr": "127.0.0.1",
-> +#                                     "port": 2222 },
-> +#                           "guest-port": 22 } } }
-> +#     <- { "return": {} }
-> +##
-> +{ 'command': 'netdev-user-hostfwd-add',
-> +  'data': { 'id': 'str', 'hostfwd': 'NetdevUserHostFwd' },
-> +  'if': 'CONFIG_SLIRP' }
+> [...]
 
-Since slirp_add_hostfwd_rule() already knows the effective host endpoint after
-a successful add, returning the installed rule from this command (returns:
-'NetdevUserHostFwd') would be useful.
+Reviewed-by: Marc-André Lureau <marcandre.lureau@redhat.com>
 
 -- 
 Marc-André Lureau <marcandre.lureau@redhat.com>
