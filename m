@@ -1,71 +1,72 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 429DD606A31A
-	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 20:18:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E8C8606A31A
+	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 20:18:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=JqpUwMJc
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Ay+UPixI
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbO6Y-0005g6-HT; Wed, 09 Dec 2026 15:17:35 -0500
+	id 1xbO6n-00069h-Ea; Wed, 09 Dec 2026 15:17:50 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
- id 1xbO5x-0005MT-Hp
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 15:16:58 -0500
-Received: from mail-pl1-x629.google.com ([2607:f8b0:4864:20::629])
+ id 1xbO60-0005OH-J0
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 15:17:02 -0500
+Received: from mail-pl1-x635.google.com ([2607:f8b0:4864:20::635])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
- id 1xbO5v-0001l7-Ss
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 15:16:57 -0500
-Received: by mail-pl1-x629.google.com with SMTP id
- d9443c01a7336-2f04bea9a93so12828985ad.3
- for <qemu-devel@nongnu.org>; Wed, 09 Dec 2026 12:16:55 -0800 (PST)
+ id 1xbO5z-0001lt-1T
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 15:17:00 -0500
+Received: by mail-pl1-x635.google.com with SMTP id
+ d9443c01a7336-2f04b676219so9499375ad.0
+ for <qemu-devel@nongnu.org>; Wed, 09 Dec 2026 12:16:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796847415; x=1797452215; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=kH8pQhkREIU74SHtQ57ILotvinGHdRLLkwynIXqi/JI=;
- b=JqpUwMJcqeBOrOqAz85MxbBwV4eAHs80QVXVgeJrXcm1vNhXMAkrSaDbRgzgB0vb+i
- rWOYiLqYtajRvcJD9n5dPWUpKFhFyCuLf8CyaUo8BCWEyWqw+dhGuNlcyYbQVhKdEBvi
- QCG01I0n76x8SlaLgGdxu3sdNkUMrukdHF8QC7KOqumeuO8aWNjjdSnXvAeFB2bjtpBs
- 9FWXuRZyKh75z+S1KRnRZes2TiU7C5Z70cmMXaGhu1mUFVEACbyMZ9yCUWZinbjJgGby
- 8RtUj6guLrTbsKvXP50fcQ0m30mx0Oj5cpx0iMyOJ60ON1eyJ+5P0YRmowiPVyfqfO1P
- nYKg==
+ d=linaro.org; s=google; t=1796847418; x=1797452218; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=/mw9MRLyLESc8KIvtqveP6obTMbEMi6oIn8oBDFbEyA=;
+ b=Ay+UPixILtGZETJvfOma+tajBjQ5QSDxPgpBumQ8Sd68DV9kKt50J1vFJODBiywInd
+ ecTl2S8xdMiBTOYFPfLJPHqBZuF4wNp9+xAj580sDy0fKLg97W5BTkJpZyZgAAYsnRta
+ 64dKMxnzMj++oCZIq69CFmt0lFcAWP07A4t2kh44CE+F+f68uTESu69awZU2xeV/Yn6n
+ n4Csy1AKtLQSBrANWN6yKiNT+baLFU35SBm5Pc0NTrz98sLLDMSMQ+sb4LKg3zUMdLYk
+ A7ofLwAhgOB7IOlt6cUyMnSPXyCQRNDnKx2w7lWPZM7RcwLnpcwtEoEo7krpJ2y83XfX
+ 2Qwg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796847415; x=1797452215;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=kH8pQhkREIU74SHtQ57ILotvinGHdRLLkwynIXqi/JI=;
- b=yT9SsK/PLpqIwICxMAeXgAVnMgLrDuFD9njvL1ZEPIQc1GXeSzrK0q8j42adCw8m4Z
- Q5zCOoKyqMPuHa8X1h6xrKiwAFsdipJoazJ8uk6CGh/zcE7Xt7K7+1xMlk5GcZ/IbXtm
- 8TaqLg+yQrAneFsQtgOoTvr7kO06CZnwrhl3+Es2meWsq0GSF1sY1X9BtlekWVTHZ8bC
- 5ypHS91bWKHBfFHdGz5p62XpGb08S0r1SyiWiAc2UbeDk8vY/bwHiA4squXofyATUzjB
- JlYFd8dqceIcUuWvgdRTLPWUGHXIwuiQVP2kfyviN7XSDGDs/PljRQ1TWHWYqMlgIw80
- b5Ew==
-X-Gm-Message-State: AB4q+uG1c9Ue5T9A2thFa+rRMeiKP5if99XTVp5y8jhEFNMjjdIOdqct
- zEDESYOplqoxARsR/AwiFfE0nxl2DHu1qb8QOdCVPZIUsZG8AGZf+fQwmoLzxPlnIjo=
-X-Gm-Gg: AZFdTZcLf5JUE2rYJwJPxEQqVe1TBgyeHnUkOXnTxS1xJc6JGrMuAWm4V7hyuHExp03
- JQMQ1B6Q5QQYYvd6PiPGx69YXChlTi0JXBqrvALt5wVmoSwiqfmyY1uRUT7paURJGLu1XMKchmB
- 7ea8qvdsYppBa9T64vw7QLih7uETLY3vdGyrMG3ceidCPoraDVLtc0ZzJbQc0rIejmcGTq1+SBf
- 2ZQFYFYehxBarG5arYbEdcwUe2wYwXdrF/Hk6dBWtSCqDS20zdjtDDZBzS/XvjHg7ReP8VOrg1v
- UGJdv9MOrUE17mccCfx+h0/Mg+wjJ3KHO/tHB/d7q4ltWnLJVyCicin9xX61hkb8Dx0HHLu4Sm3
- 1qJUXgjrSi5+ipSrop/pAYl7RvDaAZ9V4XlznJlpyD2kmNEUf9+DsfRToW7jGhCIEd1O5kyBwd+
- AC+2coKmJTJCtvsK22icm2mUh4ghwDCGzgwt3UqVhMCyY5G1CFOVJ9FBDNBVBT6H7ZDrrPDaFKu
- +d7bu+4sMd+t0ozBTtuKlN1Ij8D1OW9L5K/W9OvycW04jzba4GM3vAfrFLF8bZCRwF2QCJqioNF
- tRRvJIcVKWlcwW6CZiqn2YnC9YtWil9NlPIJ8A/m/veRGrOqN2hmlIQ=
-X-Received: by 2002:a17:902:f64d:b0:2e9:4175:3079 with SMTP id
- d9443c01a7336-2f42c3f95a8mr39718135ad.21.1796847414622; 
- Wed, 09 Dec 2026 12:16:54 -0800 (PST)
+ d=1e100.net; s=20260707; t=1796847418; x=1797452218;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=/mw9MRLyLESc8KIvtqveP6obTMbEMi6oIn8oBDFbEyA=;
+ b=11izCoT5lc9oBFYydzJr7MHZmob+UZCavzlgbU7GZeXemsHPNUmun7duFIBhmJtOpO
+ M2SwPyAuwnfqCPEf9BsQ99h0z/Vl3UlHegX04ksXxhQBYA60psScesOLW+/Hq1UOyAOl
+ ULwCBWYsE7Y9qS/jCg9vqAnbjuDonQ0YMHvAAJSdge3qChfDCjt4af+9h4ApbYf9Hvti
+ 2Cwfu5wklY3d19/MNv1dkCQzR8nt4+cD852ypq8xWSeVHqA/UpK0h5cfne2EvbOQ00nE
+ lX0nVvFMEE8+ndznCQmd+/M7Wnfet3RnMLjghEpXxpKnsEIm3decFzLPNQYYBIhFntjz
+ R+BQ==
+X-Gm-Message-State: AB4q+uEnXvSbmF+xwzXxnVDRBfQCmuDLTbegVuQ+lBk0MFQfXpw92gjb
+ BhytuBurqgbMU4IQzrcBH7K4yEYx4JbLOlx9csoxVMcZc6/E0vugYRTGR8M09Ij36oE=
+X-Gm-Gg: AZFdTZcvGGPSSD/945KLe/TmZa2ATg6XifLEM610lyCpJeN8ki3T4G9dizsSmaoFQXv
+ 43SpDmJiZsQ+CqIorj6s50ECchCHx3NOlKxRRpb9o6JZSyS6o2nxWArF18dMnW1bF9/xOZT+bqJ
+ a/haln5OG86aKv9lOPYhvNLiQgJm4SpeaLULG9GjBHC/VomH9pyNBF3ePXjPEpxRINYSrHxk7yd
+ e0oJ8rPPTfRWBqF9C59GNe10/UtJPMjw9YQ4SP9xGWAuEpB2jDKbiILdz1MTHcDWTxA7Hj/rnVD
+ sLOLXm60wS+TRUUvNw0MBsn46/dO6qvvIgluWVODQc3LBk5f/4r0At3KNNOawyVRo+LqQ2Mk/Ib
+ 2Nw+Hnq/M5xoyG1VGUjaV20DFWaTcbLlNIBlxxgeJJ4vGELq2fD/JV1at5C/lH2B9LcxQv4LoN4
+ cYgg9pe8QACQWcv+ThwxIvuO1kDoIqf4XArnQezV5kZwHtFA75OUzrmxh8bQDKIfxCPH5HX1DYu
+ Vj0In5fqxEXfpTUrYmjhMbj26lqmJTmwIrr/xqyqid4WPzikUbukcmSwoXYOy4T9v3pJ0j7G2qc
+ Bkp0M9DEWFlUU2IUEaPWEO9jOlx8hQ3I5CgjxmOzpMTTpWovCja9gMo=
+X-Received: by 2002:a17:903:22c3:b0:2e8:18ca:5f46 with SMTP id
+ d9443c01a7336-2f42c559480mr38796725ad.14.1796847417386; 
+ Wed, 09 Dec 2026 12:16:57 -0800 (PST)
 Received: from p14s.cg.shawcable.net
  ([2604:3d09:148c:c800:e9f1:78b2:5f84:ec43])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f42c331a4dsm23896295ad.6.2026.12.09.12.16.53
+ d9443c01a7336-2f42c331a4dsm23896295ad.6.2026.12.09.12.16.56
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 09 Dec 2026 12:16:54 -0800 (PST)
+ Wed, 09 Dec 2026 12:16:57 -0800 (PST)
 From: Mathieu Poirier <mathieu.poirier@linaro.org>
 To: berrange@redhat.com, kchamart@redhat.com,
  pierrick.bouvier@oss.qualcomm.com, peter.maydell@linaro.org,
@@ -75,25 +76,26 @@ To: berrange@redhat.com, kchamart@redhat.com,
 Cc: qemu-devel@nongnu.org,
 	qemu-arm@nongnu.org,
 	kvm@vger.kernel.org
-Subject: [PATCH v7 17/24] hw/arm/virt: Reserve one bit of guest physical
- address for RME
-Date: Wed,  9 Dec 2026 14:16:20 -0600
-Message-ID: <20261209201627.358877-18-mathieu.poirier@linaro.org>
+Subject: [PATCH v7 19/24] hw/arm/virt: Move virt_flash_create() to
+ machvirt_init()
+Date: Wed,  9 Dec 2026 14:16:22 -0600
+Message-ID: <20261209201627.358877-20-mathieu.poirier@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261209201627.358877-1-mathieu.poirier@linaro.org>
 References: <20261209201627.358877-1-mathieu.poirier@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::629;
- envelope-from=mathieu.poirier@linaro.org; helo=mail-pl1-x629.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::635;
+ envelope-from=mathieu.poirier@linaro.org; helo=mail-pl1-x635.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -114,61 +116,41 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Jean-Philippe Brucker <jean-philippe@linaro.org>
 
-When RME is enabled, the upper GPA bit is used to distinguish protected
-from unprotected addresses. Reserve it when setting up the guest memory
-map.
+For confidential VMs we'll want to skip flash device creation.
+Unfortunately, in virt_instance_init() the machine->cgs member has not
+yet been initialized, so we cannot check whether confidential guest is
+enabled. Move virt_flash_create() to machvirt_init(), where we can
+access the machine->cgs member.
 
 Signed-off-by: Jean-Philippe Brucker <jean-philippe@linaro.org>
+Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 Signed-off-by: Mathieu Poirier <mathieu.poirier@linaro.org>
 ---
- hw/arm/virt.c | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+ hw/arm/virt.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/hw/arm/virt.c b/hw/arm/virt.c
-index 349257f53f2d..9dd89f39a044 100644
+index 9d53ed4d51ca..f1ca233a1566 100644
 --- a/hw/arm/virt.c
 +++ b/hw/arm/virt.c
-@@ -4062,14 +4062,24 @@ static int virt_kvm_type(MachineState *ms, const char *type_str)
-     VirtMachineState *vms = VIRT_MACHINE(ms);
-     int vm_type = ms->cgs ? KVM_VM_TYPE_ARM_REALM : KVM_VM_TYPE_ARM_NORMAL;
-     int max_vm_pa_size, requested_pa_size;
-+    int rme_reserve_bit = 0;
-     bool fixed_ipa;
+@@ -2922,6 +2922,8 @@ static void machvirt_init(MachineState *machine)
+     unsigned int smp_cpus = machine->smp.cpus;
+     unsigned int max_cpus = machine->smp.max_cpus;
  
--    max_vm_pa_size = kvm_arm_get_max_vm_ipa_size(ms, &fixed_ipa);
-+    if (vm_type == KVM_VM_TYPE_ARM_REALM) {
-+        /*
-+         * With RME, the upper GPA bit differentiates Realm from NS memory.
-+         * Reserve the upper bit to ensure that highmem devices will fit.
-+         */
-+        rme_reserve_bit = 1;
-+    }
++    virt_flash_create(vms);
 +
-+    max_vm_pa_size = kvm_arm_get_max_vm_ipa_size(ms, &fixed_ipa) -
-+                     rme_reserve_bit;
- 
-     /* we freeze the memory map to compute the highest gpa */
-     virt_set_memmap(vms, max_vm_pa_size);
- 
--    requested_pa_size = 64 - clz64(vms->highest_gpa);
-+    requested_pa_size = 64 - clz64(vms->highest_gpa) + rme_reserve_bit;
+     possible_cpus = mc->possible_cpu_arch_ids(machine);
  
      /*
-      * KVM requires the IPA size to be at least 32 bits.
-@@ -4078,11 +4088,11 @@ static int virt_kvm_type(MachineState *ms, const char *type_str)
-         requested_pa_size = 32;
-     }
+@@ -4444,8 +4446,6 @@ static void virt_instance_init(Object *obj)
  
--    if (requested_pa_size > max_vm_pa_size) {
-+    if (requested_pa_size > max_vm_pa_size + rme_reserve_bit) {
-         error_report("-m and ,maxmem option values "
-                      "require an IPA range (%d bits) larger than "
-                      "the one supported by the host (%d bits)",
--                     requested_pa_size, max_vm_pa_size);
-+                     requested_pa_size, max_vm_pa_size + rme_reserve_bit);
-         return -1;
-     }
-     /*
+     vms->virtio_transports = NUM_VIRTIO_TRANSPORTS;
+ 
+-    virt_flash_create(vms);
+-
+     vms->oem_id = g_strndup(ACPI_BUILD_APPNAME6, 6);
+     vms->oem_table_id = g_strndup(ACPI_BUILD_APPNAME8, 8);
+     cxl_machine_init(obj, &vms->cxl_devices_state);
 -- 
 2.53.0
 
