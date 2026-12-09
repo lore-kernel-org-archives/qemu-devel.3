@@ -1,114 +1,68 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1782606A31D
-	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 02:24:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1D17606A31D
+	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 02:57:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=IycIrW6I
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=xir5HIhw
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xb7MH-0005IG-Ni; Tue, 08 Dec 2026 21:24:41 -0500
+	id 1xb7r4-0001SE-N2; Tue, 08 Dec 2026 21:56:30 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <Honglei1.Huang@amd.com>)
- id 1xb7M6-0005HD-Om
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 21:24:32 -0500
-Received: from mail-eastus2azon11010019.outbound.protection.outlook.com
- ([52.101.56.19] helo=BN1PR04CU002.outbound.protection.outlook.com)
+ (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
+ id 1xb7qr-0001Qe-UD; Tue, 08 Dec 2026 21:56:20 -0500
+Received: from canpmsgout12.his.huawei.com ([113.46.200.227])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <Honglei1.Huang@amd.com>)
- id 1xb7M2-0005ri-Qz
- for qemu-devel@nongnu.org; Tue, 08 Dec 2026 21:24:30 -0500
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=qUlxKq25KlpRSmBIoohePqMiu1el7jUX6DO2IxdqJxWn8Nzy/GdyTGBKfHYMB391UsI6QwlMdTZHJint4dK6wX2qkko6H1VwHRqt5XTizhFYcVP8Zo3Y1bHt1rfXIL2qefqarIqbnbtdTdX/nN4igif0322p0lot7OEDMDchdEfSA5awTWEIjGDn8psEeP8xk5JeJKrgA7TPmsZa6vFDpUDX7kvaiVhmd5X7hbZ1nuN1rHBIARr8sXQRmNYOrfQxCteCzVuhu30ZmldXSxXG+eTuS68SdPE81KxAM9hYSpF9bjnXDVuvGnjMCh6YGXxNggiGpCAZH3scV8qqTSB+mA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=+l5vre35Ty1WsXG9ctSUzkxIoyFGzeqiYcBVH/ViOOM=;
- b=u0ES6YpivOLBDDSAvnfFnZUwUZBiXwZawZ19QyThVKyNfQhUQZkAUD+jlKIKMV6z+LO2XS2BWZJ72gC64DPUDgxSIxDkz13DwxgEph27WxP+/cGntwTs4UU+JedxwZ+YeQfMI7wML3o7W2s8e8uQQn450JFRsTmXXAZ/FQXr3+23KeY0/K5MCO26Fgjev/ph3UQ5+GTaEuBWfAWJT4j7yeBr2dMRbWx20p68/bhtxxPSMnh+YZd1y8gvylp2ZUvu98Bpr/HIeOXw+5d7yXjPZvQzltAt9jXO3uUGYjeE47TeItPFLtsRvcTAHOhbGLnuthi1NlTN7aq+eXwf+2VHmQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=linaro.org smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=+l5vre35Ty1WsXG9ctSUzkxIoyFGzeqiYcBVH/ViOOM=;
- b=IycIrW6IwoUCLrSlxzSyrw2msLuCR3CCt5PCaGy3xnQ2M+vXApUcpDYJDvLhOjFN4BIgEh7DaLaMmAGZ/eYkM7VTXphIA/INN1u81jGYTsEAnYjB7M0iE8KdKnqJqajHE08FJCKgZeZ6BddZojS62uzAykgM8+9Is8W5E23Tqgo=
-Received: from CY5PR19CA0109.namprd19.prod.outlook.com (2603:10b6:930:64::6)
- by CY8PR12MB7265.namprd12.prod.outlook.com (2603:10b6:930:57::5) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 02:19:18 +0000
-Received: from CY5PEPF00000E86.namprd05.prod.outlook.com
- (2603:10b6:930:64:cafe::59) by CY5PR19CA0109.outlook.office365.com
- (2603:10b6:930:64::6) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Wed, 9
- Dec 2026 02:19:18 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- CY5PEPF00000E86.mail.protection.outlook.com (10.167.247.186) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 02:19:17 +0000
-Received: from honglei-remote.amd.com (10.180.168.240) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 8 Dec
- 2026 20:19:14 -0600
-From: Honglei Huang <honghuan@amd.com>
-To: <alex.bennee@linaro.org>, <dmitry.osipenko@collabora.com>,
- <odaki@rsg.ci.i.u-tokyo.ac.jp>, <Ray.Huang@amd.com>
-CC: <mst@redhat.com>, <cohuck@redhat.com>, <pbonzini@redhat.com>,
- <qemu-devel@nongnu.org>, <honghuan@amd.com>
-Subject: [RFC PATCH v9 0/5] virtio-gpu: Add userptr support and ROCm capability
-Date: Wed, 9 Dec 2026 10:18:56 +0800
-Message-ID: <20261209021901.2040375-1-honghuan@amd.com>
-X-Mailer: git-send-email 2.34.1
+ (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
+ id 1xb7qo-0007ub-OK; Tue, 08 Dec 2026 21:56:17 -0500
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+ c=relaxed/relaxed; q=dns/txt; h=From;
+ bh=9Kmyz7/jj2k9Yyrf2tG5eKN+4lvjz+GJms9/oEGH+9Q=;
+ b=xir5HIhwkUpDeog93UCoL0ohshCvzHsGWWl+hcWPPSmUqe5TZ4xrSqrpLPXC28tuTpRCyvLEP
+ ukeuceaMhE6U3RtYVnSpqmR1PrNBRyqn7bRyfFTa3ohTmUyTajeKZ8x5IwV8aeJn3pBsPCKH0mX
+ LSXjPffaxscgF71Jyj+lA5U=
+Received: from mail.maildlp.com (unknown [172.19.163.127])
+ by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jkgSC1cpyznTY9;
+ Wed,  9 Dec 2026 10:55:23 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+ by mail.maildlp.com (Postfix) with ESMTPS id 439BD40572;
+ Wed,  9 Dec 2026 10:56:04 +0800 (CST)
+Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 9 Dec
+ 2026 10:56:03 +0800
+Message-ID: <ca7a48f8-3dff-46e7-8770-1da0f4c6d4f9@huawei.com>
+Date: Wed, 9 Dec 2026 10:56:02 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 01/29] target/arm: Add the MPAM2_EL2 register
+To: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+CC: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
+ <mst@redhat.com>, <imammedo@redhat.com>, <anisinha@redhat.com>,
+ <pbonzini@redhat.com>, <armbru@redhat.com>, <michael.roth@amd.com>,
+ <eblake@redhat.com>, <farosas@suse.de>, <lvivier@redhat.com>,
+ <qemu-arm@nongnu.org>, <qemu-devel@nongnu.org>, <fustini@kernel.org>,
+ <jic23@kernel.org>
+References: <20261208035813.3983305-1-ruanjinjie@huawei.com>
+ <20261208035813.3983305-2-ruanjinjie@huawei.com>
+ <20261208135718.00007068@oss.qualcomm.com>
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+In-Reply-To: <20261208135718.00007068@oss.qualcomm.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
- (10.181.42.216)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY5PEPF00000E86:EE_|CY8PR12MB7265:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8fea99f8-87d1-4ff2-519b-08df559ad3f5
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|23010399003|82310400026|1800799024|36860700016|11063799006|6133799003|261009223027099003|13003099007|18002099003|261026140227099003|56012099006|261102123227099003|261026121527099003|261028144727099003|261022075727099003|10067099003|261022113327099003|261021121427099003|261021123027099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info: uDOxmr90vsJf0ujt6NhxJ/SeDxNCp7t7ao8E9v7rjbPN63lBxOweQEW86ufXC9ZnecHDOudMLolCTqPlU1axbSJHFoCVH/TdJilHCaShwgZdvYerXD9V/UDQIfY3owLgrjUuNEd7RWdlfLuYs1xLnDq5C0CMdBmw02IiRiTmN1Xn/Kl+tx8+NnwVNc9OAB7hzgmq9L/kLQ3/SW6aOfUaxpj4gCjj0GBIHz3c+pqaBKPfcgDpr3dx8BMvzT1beNm4Iajom19wVVJrxo/QC66jT21MwMGjnLAfPn/o4Uvoa+x46ppXgTezGTh0kpKtWry1zzJN/chPLyZoDfW9ae0TdulBycWgqQwyXT7xT+RiqHN2DXkBj4Q6ACP3kZdc8rxX7t8EJ8t8DppSrHwAg0dEu/kw3L4UITpd6bTyZzKuk77X8IdT/Hsft/8rx70uVkIAQ4BHqWS56VdX/EW3WEByesAgH+01ru8+0bn4HJgfqdU0xsAfoDGaGd+18jFWB0HQc6W6L/sSCnHr24p16HcvN+Ed+nAnLOHy3bNCQPW+mA4igascIjgK//8khnfrcgHC68QRIaA0td6yxLf+svi8PpKPKQmV/aReSNkXxBlCgpj1rafNj0xl1nOwZiuy7vnj/SJubnqiFHcnpBk1BcAcYw==
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(376014)(23010399003)(82310400026)(1800799024)(36860700016)(11063799006)(6133799003)(261009223027099003)(13003099007)(18002099003)(261026140227099003)(56012099006)(261102123227099003)(261026121527099003)(261028144727099003)(261022075727099003)(10067099003)(261022113327099003)(261021121427099003)(261021123027099003)(261022105027099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: H7ruZIWlylbSjVx0hJkPNTpgIf+tXDEsVlBZRFV5ohShgSzOeJX1Ar6+A81Lxl5GeJo4BJ6+qMNrFORRhVmbaCSyFduiWS+45zDpav8md4+47W/31UbWcVwJIf9mVc2uVaFPhet7b5MCc/g0FsTYcDtHtxy/HGqtZVaqHctHClHHr4dyrf6FBIRuKGFIH0cfPjyAuOXfCEO/3QVoR6zOnWeKdWvP5l2M/TTUEhX2oPNGDwYroiAN7uE9aFJD85T001L5F9tANZdPMQ7bKMz8Fy2xg3T0CJHowQpxtK90F5Fkm3QmeNtjaRpCNSIZKmwz5piF0Ren/Q8OBj48fhlYM94A9idQIrk1hmSvfm2eUvhOU5MULqOFXu+Dchyz+n5ijXThdd2fpKp9k3AXg0JPo+ugRfHI9H1vQcfIrRjps8MtiGD86LrwgUCgUY1C5Vsj
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 02:19:17.8408 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8fea99f8-87d1-4ff2-519b-08df559ad3f5
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: CY5PEPF00000E86.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB7265
-Received-SPF: permerror client-ip=52.101.56.19;
- envelope-from=Honglei1.Huang@amd.com;
- helo=BN1PR04CU002.outbound.protection.outlook.com
-X-Spam_score_int: -28
-X-Spam_score: -2.9
+X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
+Received-SPF: pass client-ip=113.46.200.227;
+ envelope-from=ruanjinjie@huawei.com; helo=canpmsgout12.his.huawei.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.838,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=0.001, SPF_HELO_PASS=-0.001,
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -121,132 +75,142 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This patch series introduces enhancements to virtio-gpu to improve
-memory management and GPU virtualization capabilities for ROCm (Radeon Open Compute)
-workloads.
-
-Usage example:
-  -device virtio-gpu-gl,hostmem=32G,blob=on,rocm=on
-
-The series includes:
-
-1. Add ROCm capset ID 10, VIRTIO_GPU_F_BLOB_READONLY and
-  VIRTIO_GPU_BLOB_FLAG_USE_READONLY to the imported Linux headers.
-2. Enable ROCm native contexts through the "rocm=on" device property.
-3. Replace the qemu side 16384 entry limit with an overflow check.
-4. Advertise readonly blob support on virtio-gpu-gl when virglrenderer
-  supports it.
-5. Document ROCm native context in virtio-gpu.rst.
-
-See overall detail in virglrenderer pr [1].
-kernel header change patch: [2].
-Virtio spec change request: [3].
-
-Changes in v9:
-- Patch 1: merge the two linux-headers updates of v8 (Alex).
-- Patch 3: use g_size_checked_mul() and PRIu32 (Alex).
-- Patch 4: each context type handles the readonly flag in virglrenderer;
-  offer VIRTIO_GPU_F_BLOB_READONLY only on virtio-gpu-gl with a
-  virglrenderer that supports the flag(Akihiko).
-- Patch 5: document ROCm native context in virtio-gpu.rst (Alex).
-
-Changes in v8:
-- Rebase onto current master.
-- Patches 1, 4: generate with update-linux-headers.sh from [2] (Alex).
-- Patch 2: add Dmitry's Reviewed-by.
-- Patch 3: check entry array size overflow, not a fixed limit (Dmitry).
-- Patch 5: advertise readonly blobs generically (Dmitry).
-
-Changes in v7:
-- Replace the obsolete USE_USERPTR=0x8 / USERPTR_RDONLY=0x10 header
-  definitions with negotiated BLOB_READONLY feature bit 6 and
-  USE_READONLY=0x8.
-- Use ROCm capset ID 10 rather than 8.
-- Add readonly advertisement for the paired ROCm blob backend.
-
-Changes in v6:
-- Changed to RFC status
-- Removed VIRTIO_GPU_F_RESOURCE_USERPTR feature flag from patch 1
-- Added VIRTIO_GPU_BLOB_FLAG_USERPTR_RDONLY flag to patch 1
-
-Changes in v5:
-- Split userptr header updates into dedicated patch (patch 1/4)
-- Extracted nr_entries limit removal into standalone commit (patch 2/4)
-- Split ROCm header updates into dedicated patch (patch 3/4)
-- Removed VIRTIO_GPU_F_RESOURCE_USERPTR feature detection
-- Keep ROCm capability support with "rocm=on" device property (patch 4/4)
-- Change corresponding commit messages, change corresponding cover letter content
-- Remove RFC label
-
-Changes in v4:
-- Change this series to RFC
-- Renamed HSAKMT-related functionality to ROCm for better clarity and
-  alignment with the ROCm ecosystem terminology
-- Changed device property from "hsakmt=on" to "rocm=on"
-- Changed flag from VIRTIO_GPU_FLAG_HSAKMT_ENABLED to
-  VIRTIO_GPU_FLAG_ROCM_ENABLED
-- Changed renderer flag from VIRGL_RENDER_USE_HSAKMT to
-  VIRGL_RENDERER_USE_ROCM
-- Updated capset handling to use VIRTIO_GPU_CAPSET_ROCM (8) instead of
-  VIRTIO_GPU_CAPSET_HSAKMT (8)
-- Removed the error handling fix from patch 1 (virtio-gpu-virgl.c) into
-  another thread
-
-Changes in v3:
-- Renamed HSAKMT-related functionality to ROCm for better clarity and
-  alignment with the ROCm ecosystem terminology
-- Changed device property from "hsakmt=on" to "rocm=on"
-- Changed flag from VIRTIO_GPU_FLAG_HSAKMT_ENABLED to
-  VIRTIO_GPU_FLAG_ROCM_ENABLED
-- Changed renderer flag from VIRGL_RENDER_USE_HSAKMT to
-  VIRGL_RENDERER_USE_ROCM
-- Updated capset handling to use VIRTIO_GPU_CAPSET_ROCM (8) instead of
-  VIRTIO_GPU_CAPSET_HSAKMT (8)
-- Removed the error handling fix from patch 1 (virtio-gpu-virgl.c) into
-  another thread
-
-Changes in v2:
-- Fixed error handling bug in virtio-gpu-virgl.c where the return
-  value check was inverted (changed from "if (!ret)" to "if (ret != 0)")
-- Added VIRGL_RENDER_USE_HSAKMT flag initialization in virtio_gpu_virgl_init()
-  when HSAKMT support is enabled
-- Simplified blob resource creation logic by removing complex conditional
-  branching for userptr vs regular blob handling
-- Updated commit messages to reflect bug fixes and improvements
-- Added references to related patches in Linux kernel, virglrenderer, and
-  ROCm Runtime components for complete feature implementation tracking
-
-[1]: https://gitlab.freedesktop.org/virgl/virglrenderer/-/merge_requests/1708
-[2]: https://lore.kernel.org/all/20261202101658.1209083-1-honghuan@amd.com/
-[3]: https://lore.kernel.org/virtio-comment/20261209020535.1963721-1-honghuan@amd.com/
-
-Honglei Huang (5):
-  linux-headers: Update to v7.4-rc2-userptr-v11 (!UPSTREAM)
-  virtio-gpu: Add ROCm capability support
-  virtio-gpu: remove the artificial IOV mapping limit
-  virtio-gpu: advertise readonly blobs
-  docs/system: document ROCm native context for virtio-gpu
-
- docs/system/devices/virtio/virtio-gpu.rst   | 18 ++++++++++++++++
- hw/display/virtio-gpu-base.c                |  3 +++
- hw/display/virtio-gpu-gl.c                  |  6 ++++++
- hw/display/virtio-gpu-rutabaga.c            |  7 ++++++
- hw/display/virtio-gpu-virgl.c               | 24 +++++++++++++++++++++
- hw/display/virtio-gpu.c                     | 18 ++++++++++------
- include/hw/virtio/virtio-gpu.h              |  6 ++++++
- include/standard-headers/linux/virtio_gpu.h |  6 ++++++
- 8 files changed, 82 insertions(+), 6 deletions(-)
 
 
-base-commit: 9cda597a1a3903d090e8e55e23f5b8a859da88ab
--- 
-2.34.1
+在 2026/12/9 5:57, Jonathan Cameron 写道:
+> On Tue, 8 Dec 2026 11:57:45 +0800
+> Jinjie Ruan <ruanjinjie@huawei.com> wrote:
+> 
+>> FEAT_MPAM's EL2 register is missing.  The MPAM enable path
+>> unconditionally clears MPAM2_EL2, so an EL2 owner that enables MPAM takes
+>> an UNDEFINED exception.
+>>
+>> Register it as a normal EL2 read/write register backed by CPU state.
+>>
+>> The model implements MPAM v1.1 without the MPAM virtualization
+>> option, so:
+>> - MPAMIDR_EL1.HAS_HCR reads 0, MPAMHCR_EL2 and the MPAMVPM<n>_EL2
+>>   registers therefore do not exist, and a direct access to MPAMHCR_EL2
+>>   is UNDEFINED.
+>> - HAS_ALTSP is 0 because the alternative PARTID spaces are not
+>>   modelled, so the ALTSP_* fields are RES0.
+>>
+>> MPAMEN resets to 1 because the modelled firmware has enabled MPAM:
+>> no firmware in the virt machine programs it, and the enable path only
+>> probes for MPAM after it finds MPAMEN set.
+>>
+>> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+> Looks good to me.  Only question I'd have is where pople prefer
+> the callbacks to be in the file.  No idea if there is some ordering
+> I'm missing or it is fine where you have them.
+
+
+I think the second and third patches also need some adjustments and put
+them into a MPAM registers block and present only when FEAT_MPAM is
+implemented.
+
+> 
+> Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+> 
+>> ---
+>> v2:
+>> - Drop ARM_CP_ALIAS and give the registers explicit reset values.
+>> - Do not add MPAMHCR_EL2, the model does not implement MPAM
+>>   virtualization, so HAS_HCR is 0 and the register must be UNDEFINED.
+>> - ALTSP_* is RES0 (HAS_ALTSP is 0, MPAM v1.1).
+>> - Reset MPAMEN to 1 to model firmware that has enabled MPAM.
+>> ---
+>>  target/arm/cpu-features.h | 10 ++++++++++
+>>  target/arm/cpu.h          |  2 ++
+>>  target/arm/helper.c       | 26 ++++++++++++++++++++++++++
+>>  3 files changed, 38 insertions(+)
+>>
+>> diff --git a/target/arm/cpu-features.h b/target/arm/cpu-features.h
+>> index b0edec2837..05780c2dcf 100644
+>> --- a/target/arm/cpu-features.h
+>> +++ b/target/arm/cpu-features.h
+>> @@ -459,6 +459,16 @@ FIELD(DBGDEVID, DOUBLELOCK, 20, 4)
+>>  FIELD(DBGDEVID, AUXREGS, 24, 4)
+>>  FIELD(DBGDEVID, CIDMASK, 28, 4)
+>>  
+>> +FIELD(MPAM2_EL2, MPAMEN, 63, 1)
+>> +FIELD(MPAM2_EL2, TIDR, 58, 1)
+>> +FIELD(MPAM2_EL2, EnMPAMSM, 50, 1)
+>> +FIELD(MPAM2_EL2, TRAPMPAM0EL1, 49, 1)
+>> +FIELD(MPAM2_EL2, TRAPMPAM1EL1, 48, 1)
+>> +FIELD(MPAM2_EL2, PMG_D, 40, 8)
+>> +FIELD(MPAM2_EL2, PMG_I, 32, 8)
+>> +FIELD(MPAM2_EL2, PARTID_D, 16, 16)
+>> +FIELD(MPAM2_EL2, PARTID_I, 0, 16)
+>> +
+>>  FIELD(DBGDEVID1, PCSROFFSET, 0, 4)
+>>  
+>>  FIELD(MVFR0, SIMDREG, 0, 4)
+>> diff --git a/target/arm/cpu.h b/target/arm/cpu.h
+>> index b2f393f501..b485ae5150 100644
+>> --- a/target/arm/cpu.h
+>> +++ b/target/arm/cpu.h
+>> @@ -759,6 +759,8 @@ typedef struct CPUArchState {
+>>      struct CPUBreakpoint *cpu_breakpoint[16];
+>>      struct CPUWatchpoint *cpu_watchpoint[16];
+>>  
+>> +    uint64_t mpam2_el2;
+>> +
+>>      /* Optional fault info across tlb lookup. */
+>>      ARMMMUFaultInfo *tlb_fi;
+>>  
+>> diff --git a/target/arm/helper.c b/target/arm/helper.c
+>> index f413b15eb7..259637b552 100644
+>> --- a/target/arm/helper.c
+>> +++ b/target/arm/helper.c
+>> @@ -6552,6 +6552,26 @@ static const ARMCPRegInfo fgwte3_reginfo[] = {
+>>      },
+>>  };
+>>  
+>> +/*
+>> + * The emulated PE implements MPAM v1.1 (ID_AA64PFR0_EL1.MPAM == 1 and
+>> + * ID_AA64PFR1_EL1.MPAM_FRAC == 1).  The alternative PARTID spaces and
+>> + * MPAM3_EL3 are not implemented (no RME, no EL3 in this model), so
+>> + * MPAMIDR_EL1 reports HAS_ALTSP and HAS_FORCE_NS as zero and those
+>> + * fields are RES0.
+>> + */
+>> +#define MPAM2_EL2_VALID_MASK \
+>> +    (R_MPAM2_EL2_MPAMEN_MASK | \
+>> +     R_MPAM2_EL2_EnMPAMSM_MASK | \
+>> +     R_MPAM2_EL2_TRAPMPAM0EL1_MASK | R_MPAM2_EL2_TRAPMPAM1EL1_MASK | \
+>> +     R_MPAM2_EL2_PMG_D_MASK | R_MPAM2_EL2_PMG_I_MASK | \
+>> +     R_MPAM2_EL2_PARTID_D_MASK | R_MPAM2_EL2_PARTID_I_MASK)
+>> +
+>> +static void mpam2_el2_write(CPUARMState *env, const ARMCPRegInfo *ri,
+>> +                            uint64_t value)
+>> +{
+>> +    raw_write(env, ri, value & MPAM2_EL2_VALID_MASK);
+>> +}
+>> +
+>>  void register_cp_regs_for_features(ARMCPU *cpu)
+>>  {
+>>      /* Register all the coprocessor registers based on feature bits */
+>> @@ -6925,6 +6945,12 @@ void register_cp_regs_for_features(ARMCPU *cpu)
+>>                .access = PL1_R, .type = ARM_CP_CONST,
+>>                .accessfn = access_tid3,
+>>                .resetvalue = cpu->isar.mvfr0 },
+>> +            { .name = "MPAM2_EL2", .state = ARM_CP_STATE_AA64,
+>> +              .opc0 = 3, .opc1 = 4, .crn = 0xa, .crm = 5, .opc2 = 0,
+>> +              .access = PL2_RW,
+>> +              .fieldoffset = offsetof(CPUARMState, mpam2_el2),
+>> +              .resetvalue = R_MPAM2_EL2_MPAMEN_MASK,
+>> +              .writefn = mpam2_el2_write, .raw_writefn = raw_write },
+>>              { .name = "MVFR1_EL1", .state = ARM_CP_STATE_AA64,
+>>                .opc0 = 3, .opc1 = 0, .crn = 0, .crm = 3, .opc2 = 1,
+>>                .access = PL1_R, .type = ARM_CP_CONST,
+> 
 
 
