@@ -1,102 +1,101 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29BC6606A31A
-	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 20:44:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09B7A606A323
+	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 20:45:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KnVeWLmF
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dvyApR2n
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbOWi-0002lZ-Lc; Wed, 09 Dec 2026 15:44:36 -0500
+	id 1xbOWs-0002og-7S; Wed, 09 Dec 2026 15:44:46 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mattst88@gmail.com>)
- id 1xbOWe-0002lC-C1
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 15:44:32 -0500
-Received: from mail-yw1-x112f.google.com ([2607:f8b0:4864:20::112f])
+ id 1xbOWh-0002lV-64
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 15:44:36 -0500
+Received: from mail-yw1-x112d.google.com ([2607:f8b0:4864:20::112d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <mattst88@gmail.com>)
- id 1xbOWc-00088O-PN
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 15:44:32 -0500
-Received: by mail-yw1-x112f.google.com with SMTP id
- 00721157ae682-8b4fb5d96b3so3890037b3.1
- for <qemu-devel@nongnu.org>; Wed, 09 Dec 2026 12:44:29 -0800 (PST)
+ id 1xbOWf-0008OA-3v
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 15:44:34 -0500
+Received: by mail-yw1-x112d.google.com with SMTP id
+ 00721157ae682-8b2d14968c9so10777807b3.0
+ for <qemu-devel@nongnu.org>; Wed, 09 Dec 2026 12:44:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796849069; x=1797453869; darn=nongnu.org;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=W0AjlmZlOAvoNwwnFI7sK0aNi4iUzpWSruoVIiNlgJQ=;
- b=KnVeWLmFQ6Fl9/eXoOsCKMtOQwrEqAjsq8erjWoqDePyiezC9N6FjlfCPszqcZkAGS
- 5lDinUyA/cOmcbdvuzRTiqUpyonQA1noXcgsLTGyumMR0iBGoiemnC4yHg6R1jOrYCwe
- MO56KR8AuJ2x7ylfFJBVpKi/NbW+aO4YmULkT9R0FWUsk2tnbZOS6h5cwqtTraoEZNT2
- ML9NtojyXpjEf6bYeGZhoTcXy1C71fsW3PWZwNc9KesWLK9zz4ln9snJZTCUhB4WHR9B
- z2CAfa9v4wQ8C8+l1IxU4NslWsk0RWjX0ywbK7nI0YU5ZQNelGKd7LhGaRWcETT4ny0G
- 5B+A==
+ d=gmail.com; s=20260707; t=1796849072; x=1797453872; darn=nongnu.org;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=jdcoKCI/n8bYsIKHemyLI6zxBqaSRWjNvkpjKmDJbGE=;
+ b=dvyApR2n5XYjA4lUPT6fFbD0HSuGQyofZ0Fe1W+2xl53yJXz71g8vuft39NCBXIxVK
+ 9bxSKG/1i+PQSC7zu7x4BPhTiKIK+2K9zJtqteWcWOGPI0QYX8BLs3ykk3DrvRq/YzsE
+ WFb4BJ2YPSYYqJEQlc2KltFpy6W21rzkxXvvj//diWu7jqF5YJfVYqlck829YdlKdbgv
+ h7DfGOV9sb0pW0NvQQZvXgB23zFsi/unS1RlZMGci2twMaiVagklXPZWd7c4BQZcanUp
+ Lq1Yf/GoFlGXrl2es2n18mvx+Cmx58ueQP9E+6q/yJ3Wmv1pqTOtTrL4xCVkDX2VQjcX
+ vuDA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796849069; x=1797453869;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=W0AjlmZlOAvoNwwnFI7sK0aNi4iUzpWSruoVIiNlgJQ=;
- b=SsvRv2IcW3bf+40oZ1V/ZYUgDj9eMEtTB1rIif4rHJuylZjX5LfUG5ATX88/yWQX22
- 9CS2MC7FniA25I6XO8Ng5xgoJaT4gKeqltrvmtMBzgfSF6qTmBkrNFk3Cv4IMNcXYpha
- e/Xm/ggvIhHX/VwUHE+XXhE4BRhvnlg26vwSaVMUaHED0mu7We3B1ca6+wZwrWgku70B
- i1Yj6H3AVhV2CJKO23bkVfKJ9gLiNCIf+76Rsbk1OE4Z7wDMqrGlFr/XujdN4gJcNsdb
- AsYycxx+3kOkDPC7Ln/ASn08IEb32Q0lwWCe3v78jQDzin9JbXe0fWQ3kCUrNm5apShT
- +kyA==
-X-Gm-Message-State: APuU4Z/KG95lfarfoj7iojG3EG+NrbKfYiUwyeb+Q/ay7AVID+tK0i7D
- aVv9xfhJ5yJe0JzC76Pehsz17Cz4XZfYBfKHLU0k16zqnJS2ySZrSUH4
-X-Gm-Gg: AZFdTZdB4lbVgmQ+tgp6qnHd3WVWc5QNddrrShOojUMv91iO5s47E8DzlhHtjOD5j4W
- FFT8xDFjzhOyMwIf36sT+SsdQvvXWh26ILeCKYT3tWEuXDcNcDBoqyU1yJd95BosRqLHfKrbxaX
- NsCnHqVrHsqTPr79Fc1xoE8bH4KORxREDCF3puTQJu2/Gqh5CpiBUpZ93JM4vwP4xQtt9RohyGD
- 5TdYK5DpACRQ2VF/kq6Au4GSMztWdeFkEj8tWBH1xl/n8hYTU2yQ/3B5CA3g5+PRh7Q5M05loVl
- rQMXQBSMqslpz2WgfvNipBmXHhzOHvJ4/OPqR2RM2uHIpevCZccAp8cjXfQYaLbnmFWMVewFZoU
- T3n7lUQwQxKqJJjggRj7JHPIyvOrNQAZhKtTNLWr50cWekImRl8rVeMDLCt9WZQse/jRxJViqOU
- 0Cy3MdDH1J7SQR/SR/TbM27Vvaz5kVLy60/Sfe7SmeMle5U/+xJbKELK9LvsvW2VY5umLW88vOL
- FVVAtXHTWNJKD4xdd8VKDiT1K4ZHKPxTMfcpIhpAVKQJaPHf1BYGO1Hy1UxAzOCkUGS7ZaDR4Ov
- +DT0TKtg62F9QUzvI2T/fkXYojc0IHL6ikG06naimK/p/mFqlTNmxPrsprF6LfSF5GFWDxW7bzM
- vtgZiklQFre9SVzjg5vLrQm0ggrNi7ddp6K7gGP/fLg==
-X-Received: by 2002:a05:690c:93:b0:8b4:c9f5:523d with SMTP id
- 00721157ae682-8b7485f2b16mr3909277b3.19.1796849068894; 
- Wed, 09 Dec 2026 12:44:28 -0800 (PST)
+ d=1e100.net; s=20260707; t=1796849072; x=1797453872;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=jdcoKCI/n8bYsIKHemyLI6zxBqaSRWjNvkpjKmDJbGE=;
+ b=12ZSPBD/ZCWPNUHDj/HyqU2qUVPvvNbMno/OWF7us9ZzQqWYguxbLizN5IwRMaT88o
+ NiK1QrSfM6kEpesU8xxp/yjc1r3N1uFPjnAN/wJp631jZDuqr8UvaoxEooRuJf/ybiBn
+ xo3u9yx1nFLtoYb1qVwdi3iaU0DktKJezbbB+VlHSoi17jPG18QYFMCrJn3fNMcmfjhR
+ qz012XqLsS8AMD/XclurT725dTSLMNJII66Ctg11/Nmufs72Rdkl061xOtQpoKhMuANI
+ L9ALyUdCHl7TTX5Wh+uKQ1w8vkc2j3MGV8cZudoU9Viw9uo9G1Kr/wLnEY0lzRUAUvWD
+ rKgw==
+X-Gm-Message-State: APuU4Z8a09YRxokmz2VT9X7q/3ddMRxpXHuPLUppbORMRLnR7WCJVfbC
+ +V8Xtq5L+Tp3ErqEIZCGS0imtWjexUUsYUkDvsveKA9wYg5J24VWQJdQQCzhEtTN
+X-Gm-Gg: AZFdTZdOYuJFP5poS8C7CmRA5eDeCD4vKjOz/ludfw+mRNWALvN2kjYWWxw2V2WiAnS
+ liUm6lgtIEZBCV+BfovQTxz/rrtDV1BY9zx0hHEbXwNjhebtJm4/DAGvpwvynap1zzdAdFdF4JZ
+ 9zDIjTIXF3YyvWgET+jcXRlqkO0JKRna4CLXXODUAggZuLx1cYQ8TLGDwC4u4orVf5wnHx0Ez7v
+ TLI5/5WAvNsXgvu24flrksd49Ek1QX+q+Yz5BF8y3LAYW8GEHX8997SP3Op9RZeVm1JkSn9TgZG
+ JRIPq78/NYOlYx3ULPcqZHjanwkPgH70EE58tHo2Fb96aZLUjbRrMB/r2tbS2yva3KSUDgZi9EY
+ 9NURQpRMovhaNUww+DUS3E8kgumwkz5dI/q1shkrI8y+4DEqgNzGQgIkUlpIqzS7i14so2KuGSz
+ 1hcUjT10vieFoOWApr8tQ6dwKX+OrfsSrJ+3I+xYe/CvTTiCEsjz+QPODPVY5vVp+XAPFQciiNp
+ fPM3QgXXzSLkMRnHcyV02gAo9JWi8LCzaLJ2nTdk2rzKhyg+c9oYNAsJDwdsG+6z8r5TFT3qRi3
+ nWYe13WTv/81Ii6zN5Dije2vtHdp4qWil/I6fmHBf4aQBZ6iGSNlrU/oSKDLq+gcbXy9atJGolv
+ /h7usHIi7b/TynPgT0bCff+aWwqFDaqjogGj9DZXA7w==
+X-Received: by 2002:a05:690e:1244:b0:67c:295b:a0a2 with SMTP id
+ 956f58d0204a3-6802db65b67mr1262644d50.127.1796849071932; 
+ Wed, 09 Dec 2026 12:44:31 -0800 (PST)
 Received: from localhost ([2600:1702:7a90:6f9f:66f3:d5d6:2d12:d460])
  by smtp.gmail.com with ESMTPSA id
- 00721157ae682-8b7366dec83sm14958057b3.36.2026.12.09.12.44.28
+ 00721157ae682-8b736690c36sm15108037b3.22.2026.12.09.12.44.30
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 09 Dec 2026 12:44:28 -0800 (PST)
+ Wed, 09 Dec 2026 12:44:31 -0800 (PST)
 From: Matt Turner <mattst88@gmail.com>
-Subject: [PATCH 0/3] linux-user/hppa: lay out the stack and mmaps as the
+Date: Wed, 09 Dec 2026 15:44:29 -0500
+Subject: [PATCH 2/3] linux-user/hppa: lay out the initial stack as the
  kernel does
-Date: Wed, 09 Dec 2026 15:44:27 -0500
-Message-Id: <20261209-hppa-user-stack-v1-0-63dc65238620@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MQQqAIBBA0avIrBtIi6CuEi0mHWsISrQiCO+et
- PyL919IHIUTDOqFyLckOfYSulJgV9oXRnGlwdSm07qpcQ2B8CoK00l2w16bmbxtrXcMRYXIXp7
- /OE45f/+KU8BhAAAA
-X-Change-ID: 20261130-hppa-user-stack-912bafc4cfde
+Message-Id: <20261209-hppa-user-stack-v1-2-63dc65238620@gmail.com>
+References: <20261209-hppa-user-stack-v1-0-63dc65238620@gmail.com>
+In-Reply-To: <20261209-hppa-user-stack-v1-0-63dc65238620@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: Laurent Vivier <laurent@vivier.eu>, Helge Deller <deller@gmx.de>, 
  Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, 
  Richard Henderson <richard.henderson@linaro.org>, 
  Paolo Bonzini <pbonzini@redhat.com>, Matt Turner <mattst88@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2428; i=mattst88@gmail.com;
- h=from:subject:message-id; bh=pIcs/ontrSsUAHyWuiTv46b/tXUqk1LUqTVqFwU3zsc=;
- b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLIl964WKPTYl2O6/9HakEm3RGY6V5asrJK5Uqn18VGw/
- HZJCz3Hjo8sDGJcDDPFFFni1iuyzGrbsdTntPQvmDmsTCBDpEUaGICAhYEvNzGv1EjHSM9U21DP
- EMjQMYqHyOkxaGQWF5emFummFRQ55OWXJJZk5ucV6+UXpOYVpBfopWWmlWRk5BcVpwKN0MtLLTF
- 1dXQzMjQwsXS0MHOycDQ1cXZ2MnRyc3R0dnUysjQ3MXC2dDRxtTRn4OIUgLlmhi3D/7z+6Y7frs
- /boCPE8y2i+LT17FiJdTH8+/6sDOy9z/jj2h6G/2652fMaY/7YfXj2VfjxLxu/TSyqxx8ZfMw5N
- vfE+wOvpLkA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4153; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=/6uHDSd2a1P64EplgzueUBLJ+/OEcq9HdDGCbcIbP5M=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLIl965ef36zbUXrwrw5HRdsd//8uPHs0WenokNe6dt9q
+ BRXk2l43vGRhUGMi2GmmCJL3HpFllltO5b6nJb+BTOHlQlkiLRIAwMQsDDw5SbmlRrpGOmZahvq
+ GQIZOkbxEDk9Bo3M4uLS1CLdtIIih7z8ksSSzPy8Yr38gtS8gvQCvbTMtJKMjPyi4lSgEXp5qSW
+ mro5uRoYGJpaOFmZOFo6mJs7OToZObo6Ozq5ORpbmJgbOlo4mrpbmDFycAjDXHFZjZFjuW/D4XM
+ pFLg99jclhNetakmatd269WigY9jpb9qrq5keMDI9dniUe2LZ+549n9vmOm8OUvcK3unydymrg+
+ Fyh1d6skAMA
 X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
  fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
-Received-SPF: pass client-ip=2607:f8b0:4864:20::112f;
- envelope-from=mattst88@gmail.com; helo=mail-yw1-x112f.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::112d;
+ envelope-from=mattst88@gmail.com; helo=mail-yw1-x112d.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -124,57 +123,109 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-I compare qemu-hppa runs against a c8000 (PA-8900, Linux 7.4-rc4) using
-a plugin that models the machine's caches. The L1 caches are virtually
-indexed, so the model can only match the machine if the guest's virtual
-addresses do. Today they don't.
+The parisc kernel ends the argument and environment strings a pointer
+below a page boundary and starts the tables at that boundary. It packs
+the platform string and AT_RANDOM bytes without padding, ends the tables
+16-byte aligned (STACK_ROUND), and starts sp at the next 64-byte boundary,
+with no linkage area above it.
 
-Patch 1 exports __vdso_gettimeofday, __vdso_clock_gettime and
-__vdso_clock_gettime64 from the hppa vdso, as the kernel's has since
-6.11.  glibc maps a page for function descriptors when it finds
-__vdso_clock_gettime64, so with these exports a guest gets the same
-mappings as on the machine.
-
-Patch 2 makes the initial stack match the kernel's. QEMU padded the
-strings, the platform string and the AT_RANDOM bytes differently from
-the kernel, and left a 64-byte linkage area above sp that the kernel
-does not.  hppa is the only target whose stack grows up, so no other
-target is affected.
-
-Patch 3 adds QEMU_MMAP_TOP=address (-mmap-top). An mmap without a hint
-then takes the highest free range below the address, as the kernel
-places them, and an upward-growing stack is mapped at the address.
-With QEMU_MMAP_TOP=0xf9b00000, a static glibc program gets the stack,
-vdso and malloc addresses it gets on the c8000 under setarch -R.
-
-The option is generic, but only the stack placement is hppa-specific.
-I'm happy to restrict it to hppa if that's preferred.
+QEMU padded each of these differently, so a guest's stack addresses did
+not match a real machine's. The 8-byte gap below the page boundary is
+what a 64-bit kernel leaves.  hppa is the only target whose stack grows
+up, so the upward branches in elfload.c are hppa's alone.
 
 Signed-off-by: Matt Turner <mattst88@gmail.com>
 ---
-Matt Turner (3):
-      linux-user/hppa: export the vdso's clock functions
-      linux-user/hppa: lay out the initial stack as the kernel does
-      linux-user: add QEMU_MMAP_TOP for a kernel-like top-down layout
+ linux-user/elfload.c       | 32 +++++++++++++++++++++++++-------
+ linux-user/hppa/cpu_loop.c |  4 ++--
+ 2 files changed, 27 insertions(+), 9 deletions(-)
 
- accel/tcg/user-exec.c          |  29 ++++++++++++++++++++++++
- docs/user/main.rst             |  11 +++++++++
- include/user/mmap.h            |   6 +++++
- include/user/page-protection.h |   8 +++++++
- linux-user/elfload.c           |  49 ++++++++++++++++++++++++++++++++---------
- linux-user/hppa/cpu_loop.c     |   4 ++--
- linux-user/hppa/vdso.S         |  20 +++++++++++++++++
- linux-user/hppa/vdso.ld        |  17 +++++++-------
- linux-user/hppa/vdso.so        | Bin 2224 -> 2592 bytes
- linux-user/main.c              |  20 +++++++++++++++++
- linux-user/mmap.c              |  11 +++++++++
- 11 files changed, 154 insertions(+), 21 deletions(-)
----
-base-commit: 7223ad1c9ba358d5ead37c5b536061dfe2b3257c
-change-id: 20261130-hppa-user-stack-912bafc4cfde
+diff --git a/linux-user/elfload.c b/linux-user/elfload.c
+index c188fa03c3..477c0c4a5c 100644
+--- a/linux-user/elfload.c
++++ b/linux-user/elfload.c
+@@ -614,17 +614,17 @@ static abi_ulong create_elf_tables(abi_ulong p, int argc, int envc,
+         } else {
+             memcpy_to_target(sp, k_platform, len);
+             u_platform = sp;
+-            sp += len + 1;
++            sp += len;
+         }
+     }
+ 
+-    /* Provide 16 byte alignment for the PRNG, and basic alignment for
+-     * the argv and envp pointers.
++    /*
++     * Provide 16 byte alignment for the PRNG, and basic alignment for
++     * the argv and envp pointers.  The kernel packs an upward stack's
++     * strings and PRNG bytes.
+      */
+     if (STACK_GROWS_DOWN) {
+         sp = QEMU_ALIGN_DOWN(sp, 16);
+-    } else {
+-        sp = QEMU_ALIGN_UP(sp, 16);
+     }
+ 
+     /*
+@@ -669,8 +669,9 @@ static abi_ulong create_elf_tables(abi_ulong p, int argc, int envc,
+         u_argc = QEMU_ALIGN_DOWN(sp - size, STACK_ALIGNMENT);
+         sp = u_argc;
+     } else {
+-        u_argc = sp;
+-        sp = QEMU_ALIGN_UP(sp + size, STACK_ALIGNMENT);
++        /* As the kernel's STACK_ROUND: the tables end 16-byte aligned.  */
++        u_argc = QEMU_ALIGN_UP(sp + size, 16) - size;
++        sp = QEMU_ALIGN_UP(u_argc + size, STACK_ALIGNMENT);
+     }
+ 
+     u_argv = u_argc + n;
+@@ -1585,6 +1586,20 @@ int load_elf_binary(struct linux_binprm *bprm, struct image_info *info)
+                                    bprm->p, info->stack_limit);
+         info->arg_strings = bprm->p;
+     } else {
++        /*
++         * The kernel copies the strings to the top of a page, below a
++         * pointer-sized gap, and the tables start at the next page.
++         */
++        const abi_ulong kgap = 8;   /* sizeof(void *) on a 64-bit kernel */
++        abi_ulong len = strlen(bprm->filename) + 1 + kgap;
++
++        for (int i = 0; i < bprm->argc; ++i) {
++            len += strlen(bprm->argv[i]) + 1;
++        }
++        for (int i = 0; i < bprm->envc; ++i) {
++            len += strlen(bprm->envp[i]) + 1;
++        }
++        bprm->p += -len & (TARGET_PAGE_SIZE - 1);
+         info->arg_strings = bprm->p;
+         bprm->p = copy_elf_strings(bprm->argc, bprm->argv, scratch,
+                                    bprm->p, info->stack_limit);
+@@ -1594,6 +1609,9 @@ int load_elf_binary(struct linux_binprm *bprm, struct image_info *info)
+         info->file_string = bprm->p;
+         bprm->p = copy_elf_strings(1, &bprm->filename, scratch,
+                                    bprm->p, info->stack_limit);
++        if (bprm->p) {
++            bprm->p += kgap;
++        }
+     }
+ 
+     g_free(scratch);
+diff --git a/linux-user/hppa/cpu_loop.c b/linux-user/hppa/cpu_loop.c
+index 4b4b663052..57fce8a3b2 100644
+--- a/linux-user/hppa/cpu_loop.c
++++ b/linux-user/hppa/cpu_loop.c
+@@ -194,7 +194,7 @@ void init_main_thread(CPUState *cs, struct image_info *info)
+     env->gr[23] = 0;
+     env->gr[24] = info->argv;
+     env->gr[25] = info->argc;
+-    /* The top-of-stack contains a linkage buffer.  */
+-    env->gr[30] = info->start_stack + 64;
++    /* As the kernel's start_thread: no linkage area above the tables.  */
++    env->gr[30] = info->start_stack;
+     env->gr[31] = info->entry;
+ }
 
-Best regards,
---  
-Matt Turner <mattst88@gmail.com>
+-- 
+2.56.1
 
 
