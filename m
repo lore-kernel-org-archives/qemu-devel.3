@@ -1,106 +1,112 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91DAA606A31D
-	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 12:09:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B58B606A31D
+	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 12:14:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=F6MfJ1SV
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=RnWOlwft
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbGUQ-0002eq-PW; Wed, 09 Dec 2026 07:09:43 -0500
+	id 1xbGYC-0003UX-FY; Wed, 09 Dec 2026 07:13:36 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xbGUL-0002e9-3k
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 07:09:37 -0500
-Received: from mail-yw1-x112c.google.com ([2607:f8b0:4864:20::112c])
+ id 1xbGYA-0003U1-HW
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 07:13:34 -0500
+Received: from mail-yw1-x1136.google.com ([2607:f8b0:4864:20::1136])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xbGUJ-0003Ap-IO
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 07:09:36 -0500
-Received: by mail-yw1-x112c.google.com with SMTP id
- 00721157ae682-8b4fb5d96b3so10772857b3.1
- for <qemu-devel@nongnu.org>; Wed, 09 Dec 2026 04:09:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796818174; cv=none;
+ id 1xbGY8-0002op-OF
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 07:13:34 -0500
+Received: by mail-yw1-x1136.google.com with SMTP id
+ 00721157ae682-8b5f67966adso8360687b3.3
+ for <qemu-devel@nongnu.org>; Wed, 09 Dec 2026 04:13:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796818411; cv=none;
  d=google.com; s=arc-20260327;
- b=hhd9o3KqCseV7vtDGZBhsXC3ey6foMdXsyhrnm8iZ/Ql14SEmyVNR7wjQJS/GV6Rdn
- HOVkBF4p0pIdt+eLw42RjTNnp4xqB4vHY1LRtkZE/0PWmFBPiSzyEc5WIIXlomCHbZYz
- Pk2epHfSmFssxrTYnySA90g5rleHrm0iQOmawtY8O0DsVqsTqHuj+1cEuTZMu/Hx9L7Y
- wb8YEwsXP66Ik8dEY9oIj4XrkGbdMfhRWIDnts5EYAoRKsC/LAQ010c2Y3CCEpsg99mA
- K3utg5xuc98VvJt0arco0QhwGS70+9HwAkRABV3BN6PYqsOLWnOy9Hg1phll1wsd9vtz
- bWoQ==
+ b=lXz01WTVBJBvGmBfNt3aFpuWaTGOhOWdlcOgNUVcwNV7Pu+Y29FaTgxuaV/FWLZlF9
+ wQHzCJwcRpuhBIIhfdABbxg+OTTuG50CRvsyuxbJEdNWXzHkiwaEoNx2hVlOKB6OXV37
+ SSl1Fyv+STqihif6NuUVvsPirX1KG47ffsvlNplo3ETw/2tQMqGjlNJHFPJ2/9k1oDhr
+ LnI7ZLaNYgsQtZg2tUyeb/O5tP9SLerDXexXjwuAQ+xKvmRb2zrXKAdMep13owo28CEZ
+ DXFXzPCQbxBoAvpN18HU8xSrRaQz4gQN4d7v0rYD60WE+mFJEL4MWR3ULl2wK6P+qGte
+ 01Ew==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=rHacSGHOeUlm0EjA6cHPdN2W0KvTmKGQ0VeA9eIlWJE=;
- fh=x7Bcv+m8k5ns1PGimLTVCmBe6MbtQLvTw6a6SOgSXCs=;
- b=lpLrMa8U81p+ogH4pxxIiiV4JIarkl6tYmOPdo0AbMWV3U1EUD7bci51IJ0JCgwxca
- rls73BXjhjUW0CpU18ylfADPjhKCH0vcxDnPgECP11gvQFBxNv+kMHpAith3cCpx0RUW
- YNdo5kW4ms8FZP/O8eQIb1aIm3FRCm5Ch8NDD4q5ay/lRjvFCD61o3zxVgum5JhP4vak
- V1b96CENnH2n+XkRxczxO8grpkmS6XIQuZnUOOqPuVsm9EiwsjQDUGvCMXWyxwnmWnfn
- Ac5NcRI8WKAglmPhTqiMOZHJO1vTBHyvrfk/27OZOFEOjwFaWgaX0gKUs7RRlsh3iJ90
- k18Q==; darn=nongnu.org
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=U198nWgdySUp80S7lHmsVlTVEpuvUuxSXRXTfnZwy2I=;
+ fh=b6Q5cbKUwBY6UZQ91mXWm3MPH+af63TYF+79Ca28x/w=;
+ b=D3THEj1D1QAFnj5Cz4vgToy0FjxZ+XZqXPdFHRBx22tFMfnMeavr8+8QIBY+UJCjtY
+ DeZbK/w6YKo9gsA42nPeGF9kRfttHumdKBiPra5jUWEnnYFNdjVnPGnjZXP6CiAM06KO
+ oTwkAbyRlxmc2El1LtpYfwVCOvsnK+soJA9S1U4V1w7PmbHxdErDktvrLyM+uvexbpAW
+ ul1Jf7Bl6QMwrRZPmGCAFRBifo0uIK1cp+EAUFRcsqsedMI+cixc0iwNihXTJmYllh5U
+ a1uALd7iVUu/ZRkqePOLhk/Mv/H23JRAh1wGbrJ7RH92Vtk1MrZqNcRiuLVm8CvWqWH8
+ yd4w==; darn=nongnu.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796818174; x=1797422974; darn=nongnu.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=rHacSGHOeUlm0EjA6cHPdN2W0KvTmKGQ0VeA9eIlWJE=;
- b=F6MfJ1SVQlR9BQqT+e1xN5NoDiQUh9U27tcsmRfCclVUEr00TVx+JMK/8tQYn93yTr
- iTcJQ4cem5s5jWG6fdtetAYHH9Uo1+4ALCbz1jomvDKbKGRQ+L3+hbSqyqhZRj98eZcR
- Q9+zb51PJgTte5D0P0ksDiSjm3swOTa8jS4I2XGy4Qt524/R2xd0mmWYKaRimlgG4OGL
- NgpJy0E1ejePegr4eG4JSHh7ZK2Q0v9eYUuulik3/C8nziPgMDazN0BycuzrhRZIm4Hy
- TAge2KkOqgiRV3U/ZdUxXSBrZDD2fj+sBPeUTLhG4NzNlfC+Rp/SzJZWUjYWOq33h53G
- jLOw==
+ d=linaro.org; s=google; t=1796818411; x=1797423211; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=U198nWgdySUp80S7lHmsVlTVEpuvUuxSXRXTfnZwy2I=;
+ b=RnWOlwftVk5zjXeb39s1I4qfKDSV3phMS+RE2wxI4KqWZXxKNtGBgWiz0YfLteYyq+
+ EdCClkF32cvSruIcaAeSJ6nq00VuoY7rYaHAdXHjSIP6OWD/h0V9KfFYZ6QlAypEl+tG
+ 5W87CJtkl5dMTK4wvdFkoRiSIpBrbjY3Xfi7+n2puweVbRg2M2c2UaQYfuSRu7DGqyw2
+ 3pUmnsZUNi+DaMd3vNeFm4B8HTvE3gSHFv+9p05um+lfI5QrMYuWzb0ySni6snSy0JL0
+ YfnSAkwcZkpp54qXPXYQ/zyD0S1ub4XHr40GMFlvRD9Fnn+78/6A6+WaiE+hH6AtUCI5
+ sMNg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796818174; x=1797422974;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=rHacSGHOeUlm0EjA6cHPdN2W0KvTmKGQ0VeA9eIlWJE=;
- b=ZXAiZWJB2hiN5ZG9DXZ3Q7IvTC56zgjohk3LPlCBz5gUlFvR7maMZYraD9yiKfBwM8
- E55eU0Q/h2F6W0AZ66ty6SZKnC6D/rn0n2WxN1Esu82Hvx9H3nno+UWei/RuCxrSQYrx
- FgzrpLrrVJu41FE3VIIBZ0ZhqRgMy45neVn8YRclq7JBDqNV/XfRVO3ucFEebgw8AbKN
- YhVoqTUVPcBuOEqytbh2ysCjm/lDiON1Vrx/hcNP/8LgFHl1B0hZ1EJjjUDjl0iOq8e7
- YU2PYchOvcnEFmrjXeOo7XmfsugjTJ78kz21H/QijgRqiKHxIJsPWIFKWgGjt+tTKpT3
- RHUQ==
-X-Gm-Message-State: APuU4Z+JkrDAXTPhl5R5YIw8CqTTiskXfzTy8M2QpZQh9mYjVllRLAvb
- p/N/ipzIuXR1BRVdxVIOmuIVE1z1dKte5RPt3iVGNkphuOriiMTBssR4RnwHqlDE3l2/kEBhpMN
- 3Vkz+fL8epldNCqev70uUhNgAFWvboUIg4rIWMyia2A==
-X-Gm-Gg: AZFdTZfD8zp3mjhJT55EKP8GYD3KhcWQFTWh5njc6HbDTgENyqUnpBqAzipZyJUKQuP
- YcokbDSvYaU3ncb+/M6OdLNMGjufE1xpyEw592fF2ZgGEU3+E7pSrEYtnZbnCC03FKVRQA34WwL
- WHrEBTDDdqT2hGzGfV9HQDVCIybNxKR8M8NfzeOaL9OymU0S040XH4olFM2PH0N2wOm0YhDVDG5
- rZEMH96Zx4v/37RrkoiyWE8Rj2OYQH3Mc5S0yzrQcjKb+NEKnjSYXF3z1/c6qf4skz5rMyAnM0U
- M8JbSQCBEpCMsEeG7ESZQBFz1Ru/7Zb7QsguE3/hDqNN4yjFA2DUKNNAs496NRMgz2aM4h4IqZz
- yAUZeMWJKGCBobzHxOLaIUKVYRAlGqgfxHxZa4JvOF040GD/GjthIzFROus/3mmhy1y/t2h1Q0Y
- NZ4U9222M5lRJUdoXRzBI/
-X-Received: by 2002:a05:690c:e181:20b0:8b3:150b:43e1 with SMTP id
- 00721157ae682-8b735a65059mr7187987b3.21.1796818174076; Wed, 09 Dec 2026
- 04:09:34 -0800 (PST)
+ d=1e100.net; s=20260707; t=1796818411; x=1797423211;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=U198nWgdySUp80S7lHmsVlTVEpuvUuxSXRXTfnZwy2I=;
+ b=vBmJKEVpBAb2UXtIJ+nfS/g6w7gi6GwzyItg9QHVHtHqUAgG9UERQFYbg8EN+gvnkU
+ TvujhsFAJSdHMG8frfjnN//kNEwjTmRyRSwleL1F6DxccYq/hMfDnZeyhhYV1jxRuS57
+ PDRjRtz1vLFgGgfjoBTd0qwGGbnyFrHqmFnwu96xQMAvBlEtTdti+VDF2uEf9Jweg2Sr
+ H0WL6F23tPez6qZ1zyiRI3kC2B7WXL7Gr4nuNl+UDuZzZvj2ipHQ1E72tKyUK9oR0MEz
+ oWgL7i3S8gVbzZsQcTsU9x4KHDIyfBXfFK5HxA4m1zn0Z2bJYUVA874qhmw+UHC2FWFx
+ AG6g==
+X-Gm-Message-State: APuU4Z8JxTVctGojhKOP9anqfQWhuLjk0wqq+nkJePw3NUSStUpKejvK
+ XqIU1N+1aO0tsq1ePG/Yl4MeaxT6QEK42KzwP2PZrtv24z79LsUx7Fcw8abxJTkDtY3YrG9xITd
+ 6jS0Nvg/clKjO9ikGf4MpaakUsp3kfervnq5S7qbFDQ==
+X-Gm-Gg: AZFdTZcCnIBnldvyUj94T+OMVemcqqRCVEbKtgaizM+Uv33JJIE/IZc9yiyyGinStSb
+ WdQMLafOWoR4WmLabaUw8Ko22ETf+fnxWQdQHN979mRIMFMKNYM7E31tCp0wvfUg5lH1IZFVP+J
+ 9sBDYE8vZv9WXWyOnWmd98tWaVbwVaHmaI250d04l6xXFvOTn4Aq2uHcmN/IyF9Zp6r3w4LQX2N
+ DvQG5ERn8nta9A+tE1HTl1wG+cQbzcq0cIDXhRQ7i8bzflaICJxMvUAYJRX5f6mF9a+mGaZe3uA
+ 2dVTJLhbk/C/g28fVZq0sG/iD+2HJ0Nb8SSZgXiFjAO81VB8DODwgMk6dBIvaZJ7PHW0SRx5EvW
+ ARYC6FoCgBevu+oYKoie7zwOo7iSf1ZuzndW0hjZm+NXPzrT2GzFx9LIWgnzFoVtyvM71h62kPJ
+ M5sEQNZk6YwRtmczsB1m7v
+X-Received: by 2002:a05:690c:30c:b0:8b3:1390:fc1a with SMTP id
+ 00721157ae682-8b7358e6fefmr13871137b3.2.1796818411253; Wed, 09 Dec 2026
+ 04:13:31 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261209020122.2241871-1-weizhang12138@126.com>
-In-Reply-To: <20261209020122.2241871-1-weizhang12138@126.com>
+References: <1465915112-29272-1-git-send-email-peter.maydell@linaro.org>
+ <1465915112-29272-7-git-send-email-peter.maydell@linaro.org>
+ <4c4e8180-0709-4709-a3ed-843d00ea8c92@oss.qualcomm.com>
+In-Reply-To: <4c4e8180-0709-4709-a3ed-843d00ea8c92@oss.qualcomm.com>
 From: Peter Maydell <peter.maydell@linaro.org>
-Date: Wed, 9 Dec 2026 12:09:22 +0000
-X-Gm-Features: Aa3M54pPyGQJtPVbbCgKJQ88iMerUBAuLI88BXoL2M-v6G-jvSqTSPA_6jSBit0
-Message-ID: <CAFEAcA-BHTKQ=ROcUELiPue=pXk0S77e56u9hvcFZX=1XOQsow@mail.gmail.com>
-Subject: Re: [PATCH] target/arm: Cancel PMU timer and deassert pmu_interrupt
- on CPU reset
-To: Wei Zhang <weizhang12138@126.com>
-Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org
+Date: Wed, 9 Dec 2026 12:13:18 +0000
+X-Gm-Features: Aa3M54qoNXsqxqUiKGx9_RMAhDKfSaCmq9e0oxdK4i_hP7JwJL208_cgj0loMtU
+Message-ID: <CAFEAcA9LjjRpDCj7o-px1X3rw0DwB_tcZMn6ShH1dUvfk4hHWg@mail.gmail.com>
+Subject: Re: [Qemu-devel] [PATCH v3 06/20] hw/intc/arm_gicv3: Add state
+ information
+To: =?UTF-8?Q?Philippe_Mathieu=2DDaud=C3=A9?= <philmd@oss.qualcomm.com>
+Cc: qemu-devel@nongnu.org, qemu-arm <qemu-arm@nongnu.org>, 
+ Markus Armbruster <armbru@redhat.com>
 Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::112c;
- envelope-from=peter.maydell@linaro.org; helo=mail-yw1-x112c.google.com
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1136;
+ envelope-from=peter.maydell@linaro.org; helo=mail-yw1-x1136.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -119,24 +125,61 @@ X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 9 Dec 2026 at 02:01, Wei Zhang <weizhang12138@126.com> wrote:
+On Wed, 9 Dec 2026 at 07:35, Philippe Mathieu-Daud=C3=A9
+<philmd@oss.qualcomm.com> wrote:
 >
-> During a per-CPU warm reset (such as PSCI CPU_OFF followed by CPU_ON),
-> arm_cpu_reset_hold() zeroes c9_pmcr, c9_pminten, and c9_pmovsr, but
-> leaves cpu->pmu_timer armed and cpu->pmu_interrupt asserted if a PMU
-> counter overflow was active prior to reset. Because the GIC
-> Redistributor is not reset across a single-PE warm reset, the
-> level-sensitive PMU PPI (INTID 23) stays pending after reset with
-> PMCR_EL0.E == 0 and PMOVSSET_EL0 == 0.
+> (commit 07e2034d0817b8006ae4eff07d9d67169d52855a, old)
 >
-> Introduce arm_pmu_reset() to delete cpu->pmu_timer and update the PMU
-> IRQ output under tcg_enabled(), and invoke it from arm_cpu_reset_hold().
+> On 14/6/16 16:38, Peter Maydell wrote:
+> > From: Pavel Fedin <p.fedin@samsung.com>
+> >
+> > Add state information to GICv3 object structure and implement
+> > arm_gicv3_common_reset().
 
-You already posted a bunch of patches for these bugs a week ago.
-Why repost them? If there's differences, these should be tagged
-as "v2" patches with a summary of the differences.
+> > +    s->cpu =3D g_new0(GICv3CPUState, s->num_cpu);
+> > +
+> > +    for (i =3D 0; i < s->num_cpu; i++) {
+> > +        CPUState *cpu =3D qemu_get_cpu(i);
+> > +        uint64_t cpu_affid;
+> > +        int last;
+> > +
+> > +        s->cpu[i].cpu =3D cpu;
+> > +        s->cpu[i].gic =3D s;
+> > +
+> > +        /* Pre-construct the GICR_TYPER:
+> > +         * For our implementation:
+> > +         *  Top 32 bits are the affinity value of the associated CPU
+> > +         *  CommonLPIAff =3D=3D 01 (redistributors with same Aff3 shar=
+e LPI table)
+> > +         *  Processor_Number =3D=3D CPU index starting from 0
+> > +         *  DPGS =3D=3D 0 (GICR_CTLR.DPG* not supported)
+> > +         *  Last =3D=3D 1 if this is the last redistributor in a serie=
+s of
+> > +         *            contiguous redistributor pages
+> > +         *  DirectLPI =3D=3D 0 (direct injection of LPIs not supported=
+)
+> > +         *  VLPIS =3D=3D 0 (virtual LPIs not supported)
+> > +         *  PLPIS =3D=3D 0 (physical LPIs not supported)
+> > +         */
+> > +        cpu_affid =3D object_property_get_int(OBJECT(cpu), "mp-affinit=
+y", NULL);
+>
+> Design question, do we really need to access this field with QOM
+> getter? It is initialized as ARM64_AFFINITY_MASK =3D 0xFF00FFFFFF or
+> set externally. What do we gain in parsing it (besides discarding
+> error with errp=3DNULL)?
+> Is it not safe to directly access the field instead?:
+>
+>             cpu_affid =3D ARM_CPU(cs)->mp_affinity;
 
-Please read our docs on submitting patches.
+My general rule of thumb is that one device shouldn't be
+peeking into the internal fields of another device if there's
+a more public API for getting the information. The GICv3 is
+more tightly tied to the CPU than most, so there are definitely
+places where they are more closely coupled, though.
+
+I suspect in this particular case I was also trying to avoid
+having the GIC source file have to include the arm cpu.h header.
 
 -- PMM
 
