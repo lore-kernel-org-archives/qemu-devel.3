@@ -1,60 +1,60 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F02D606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED7C3606A31D
 	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 14:45:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HGdI2Oeu
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=R1jo7/mV
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbIsO-0001Lr-88; Wed, 09 Dec 2026 09:42:36 -0500
+	id 1xbIto-0003FO-I9; Wed, 09 Dec 2026 09:44:06 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xbIrm-000141-5Q
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 09:41:58 -0500
+ id 1xbIsX-0001b8-Ea
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 09:42:46 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xbIrk-00089j-6o
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 09:41:57 -0500
+ id 1xbIsV-0003SX-K4
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 09:42:45 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796827316;
+ s=mimecast20190719; t=1796827363;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=CJ+zaepcrv+MEigywkAVLjcGlTx0m4ahPPs6Dflo+fo=;
- b=HGdI2Oeuot3ixtBtA0h5j7fCu6PNXQC5Id4h4TpBpQghftkEg6suGg/YV1ZCo52dW4C20u
- tZNxiZgqhibqEADQwqqBghdpT6lQhJHUZGP+kH3vA8WpOH/kD6E5+Nb81y9nmYnbHQ2HFG
- j12Z4YA285JaM5vddNM0hICNnlYhJuc=
+ bh=I++mxjAIrtlK+meF384yHIe+mKtfXyxdrK94893yrA0=;
+ b=R1jo7/mV+CZZU7c3aVX4N61siHC1avhvj9zIr1NIbg4tyeyoQ6s61iGl/rYcZSw5xw6XCZ
+ hwJJDzsG/XZaswdQBLr0jnuPNw9dotOmfZGmJX03nayqeJgCidxbESFTl6iuSDSgbARICy
+ Y7Zj7hwP4XvU65RCCXlqMj/eri9/3tY=
 Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-693-7wACbzBnMPSxsPUNHOe1OA-1; Wed,
- 9 Dec 2026 14:41:49 +0000
-X-MC-Unique: 7wACbzBnMPSxsPUNHOe1OA-1
-X-Mimecast-MFC-AGG-ID: 7wACbzBnMPSxsPUNHOe1OA_1796827302
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-381-N9sFg4UZO-Wv-f30M7Dhlw-1; Wed,
+ 9 Dec 2026 14:42:38 +0000
+X-MC-Unique: N9sFg4UZO-Wv-f30M7Dhlw-1
+X-Mimecast-MFC-AGG-ID: N9sFg4UZO-Wv-f30M7Dhlw_1796827351
+Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
  by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id F340618FE83B; Wed,  9 Dec 2026 14:41:41 +0000 (UTC)
+ id 9FA5A191387F; Wed,  9 Dec 2026 14:42:31 +0000 (UTC)
 Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com
  [10.4.224.30])
- by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 67B1B195606D; Wed,  9 Dec 2026 14:41:40 +0000 (UTC)
+ by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
+ id A30951800240; Wed,  9 Dec 2026 14:42:30 +0000 (UTC)
 From: =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>
-Date: Wed, 09 Dec 2026 17:57:55 +0400
-Subject: [PATCH v4 02/17] gdbstub: fix next register base after register gaps
+Date: Wed, 09 Dec 2026 17:58:10 +0400
+Subject: [PATCH v4 17/17] tests/qtest/test-hmp: check HMP register expressions
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261209-query-reg-v4-2-ede1d5c5856c@redhat.com>
+Message-Id: <20261209-query-reg-v4-17-ede1d5c5856c@redhat.com>
 References: <20261209-query-reg-v4-0-ede1d5c5856c@redhat.com>
 In-Reply-To: <20261209-query-reg-v4-0-ede1d5c5856c@redhat.com>
 To: qemu-devel@nongnu.org
@@ -77,25 +77,26 @@ Cc: "Dr. David Alan Gilbert" <dave@treblig.org>,
  Artyom Tarasenko <atar4qemu@gmail.com>, Helge Deller <deller@gmx.de>, 
  Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, 
  Warner Losh <imp@bsdimp.com>, Kyle Evans <kevans@freebsd.org>, 
- =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9051;
+ =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>, 
+ Fabiano Rosas <farosas@suse.de>, Laurent Vivier <lvivier@redhat.com>
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7109;
  i=marcandre.lureau@redhat.com; h=from:subject:message-id;
- bh=AcoKtESs9ub3CY6GwbX8fklHCjE3SNxc+KuXR6atSb0=;
- b=owEBbQKS/ZANAwAKAdro4Ql1lpzlAcsmYgBrGWiYErFLqgmCKbwVP+yHmwdyibSpJ+dwByfKR
- cR2i15AQ3OJAjMEAAEKAB0WIQSHqb2TP4fGBtJ29i3a6OEJdZac5QUCaxlomAAKCRDa6OEJdZac
- 5V7bEACbndEch9ftzwhD7ruKyIXq8Lo8AYXXW1PIsX2ZGXNsTHbDh4QPI82So7PuMT4T0NMLpmS
- 2aASvmjzhL2/J6k4J6M1KxYbQZxPyIv5yfGx70ioy9wsdbojD9crKxasX+bC6O1ONHqnxdUpAVQ
- aHkhksNSaVfnk4myitApT9cVq1O38GIZ5PtoGwSX1sSzRLNuF7lbFreYE+m2myedZw0zGD5sZ9J
- wZwRQJklt6kcaG91Ml2Abftovu9vcZ/cVeQ6iqwqJ4wHHpdk2a4gpfHPoPEKZoyCVEH4rHqqHu8
- 2kb/hF6UIjjb2Nx6F+MWMK1Xyx/xXTI1GN9FKIx40YiLhKXK8JmlytLEBZHpP7F3oRRGRWya9QZ
- qQZOeIvS32YytZUg8iRkvh4+07wQDEuILNkBMYrdx/1RtrNve7q3AysnZfSUM4MLm+f4lq2BhFS
- w06qSY0ZpunNnCvVFPjm+qNBPYdEHT14yfB04dc0B4uLRtl0zCTa2kCX79dgmwJmKzIzWTsnUUy
- OZb/fUbPyugMgjMzY5AO+lp4nWmWtGrtc22HGoF9eKUX+Q6RsH8YKRDyL81EEhIRao71dMeIxnv
- 3d7qkltrOw2IRjN/bSZdSSYdvVICuWaclutRw2QlJXvsOEUmbVfdY6q+FKx1sowZE9nrhD4FS9G
- 76vT1FltvSag6qg==
+ bh=6T67pBR6m1P+Sw29W2lLIlEKQNU6dvVsxdSntkcIDxo=;
+ b=owEBbQKS/ZANAwAKAdro4Ql1lpzlAcsmYgBrGWiZfAnyHpfuiwuwt4+KBv4YDvWORFvfulDP7
+ 86vuWdQhZOJAjMEAAEKAB0WIQSHqb2TP4fGBtJ29i3a6OEJdZac5QUCaxlomQAKCRDa6OEJdZac
+ 5QdFD/9hVCM/lIBkp5fb/Rf3jhY978w/xCwtk78W4OFU5Ub61FkqqAmA4sakRMmoDiXKnP2sWET
+ twlb7LvRCBQi8IlzUsdt8tj5mEZFZthx+2BASpEUob4UhDgXInYlE/ieLyx1yTf+uhKDkI92vMi
+ Fz9A09yXL26VJOhV/e66CDeLgCA5jJu3DUFt7zzyu92ZZkfSRyXNvFpM/4H2cmA567mXbzh9NXK
+ 1KRjsiNXFlibGfgSDUj0UcbtMe4HvxyETkNQLNYHnmh8E3zU5144z3K25hBiyGFc4OHjyuXs+K/
+ sCUqeNhijh7MZaUGfIBFO5am/VUc1794o1WO0fjLEn6yv+X0SKW3jNmiQS3CGCtfVU8VEIkL3Ny
+ 2/dPhyBnXWNA6SBR3kKMgvH54OWKeHuskwgWncGLV1t8W9hMrHKDo+nJVpSkXKiKA65H9QT8zU4
+ CZCHdyAGoIJxoIIng7W9qTynty2YJBth7Alk8JwNHmNjQ4nqTSM5GbA7KxYkIyCCJFzzpUpFC4P
+ 4AcATiWioiros2vEKL3G2IgdJ4hiW3hLwbpk85j3hYj/YI/DjzZ89zunv0dTnsJbjkxMANAwadR
+ xEPzCQP6sYeyDpD+AuH5lUbJnMe4waqpXz/9M8pDL2xezdeehLqM/ogTFtpV8zauOJS2GbHehXM
+ E3EHthW+mwiGfiA==
 X-Developer-Key: i=marcandre.lureau@redhat.com; a=openpgp;
  fpr=87A9BD933F87C606D276F62DDAE8E10975969CE5
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 Received-SPF: pass client-ip=170.10.129.124;
  envelope-from=marcandre.lureau@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
@@ -125,218 +126,215 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Commit b3e88abb200c ("gdbstub: Consider GDBFeature::base_reg in
-gdb_register_coprocessor()") identified that register numbers may
-have gaps. We also need to adjust the next base_reg correctly
-to avoid overlapping registers. Rename the field to be more
-explicit about its usage.
+HMP "p $reg" now resolves registers through the gdbstub, but the test
+only checked that a few "p $pc + 8" variants did not crash, never that
+the register was actually found.
 
-Acked-by: Alex Bennée <alex.bennee@linaro.org>
+Add a per-target table of registers that must resolve on every machine
+of the target: the program counter, a general purpose register, and the
+registers exposed through gdbstub internal features (x86 segment and
+system registers, m68k and sparc64 system registers, RISC-V aliases).
+Targets without named gdbstub registers (hppa, mips, sh4, tricore,
+xtensa) get an empty entry and are expected to reject "p $pc", so the
+table gets updated when they gain names. Also check that an unknown
+register is rejected. Machines without a CPU, such as "none" or
+"x-remote", are skipped.
+
+Also check that expression arithmetic works, both on constants and on
+registers.
+
+The ad-hoc "p $eip/$pc/$pswa/$rip + 8" commands are dropped, as they
+are covered by the new checks.
+
 Signed-off-by: Marc-André Lureau <marcandre.lureau@redhat.com>
 ---
- gdbstub/gdbstub.c      | 13 ++++++-------
- include/hw/core/cpu.h  |  5 +++--
- target/arm/gdbstub.c   |  8 +++++---
- target/arm/gdbstub64.c | 10 ++++++----
- target/ppc/gdbstub.c   |  2 +-
- target/riscv/gdbstub.c |  9 ++++++---
- target/xtensa/cpu.c    |  2 +-
- 7 files changed, 28 insertions(+), 21 deletions(-)
+ tests/qtest/test-hmp.c | 145 +++++++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 140 insertions(+), 5 deletions(-)
 
-diff --git a/gdbstub/gdbstub.c b/gdbstub/gdbstub.c
-index 38fe56a5d360..ce8466857328 100644
---- a/gdbstub/gdbstub.c
-+++ b/gdbstub/gdbstub.c
-@@ -605,13 +605,13 @@ void gdb_init_cpu(CPUState *cpu)
-         gdb_register_feature(cpu, 0,
-                              cc->gdb_read_register, cc->gdb_write_register,
-                              feature);
--        cpu->gdb_num_regs = cpu->gdb_num_g_regs = feature->num_regs;
-+        cpu->gdb_next_base_reg = cpu->gdb_num_g_regs = feature->num_regs;
-     } else {
--        cpu->gdb_num_regs = cpu->gdb_num_g_regs = cc->gdb_num_core_regs;
-+        cpu->gdb_next_base_reg = cpu->gdb_num_g_regs = cc->gdb_num_core_regs;
-     }
+diff --git a/tests/qtest/test-hmp.c b/tests/qtest/test-hmp.c
+index c87230735087..30b6a422a49a 100644
+--- a/tests/qtest/test-hmp.c
++++ b/tests/qtest/test-hmp.c
+@@ -16,6 +16,8 @@
  
-     trace_gdbxml_init_cpu(object_get_typename(OBJECT(cpu)), cpu->cpu_index,
--                          cpu->gdb_num_regs, cpu->gdb_num_g_regs,
-+                          cpu->gdb_next_base_reg, cpu->gdb_num_g_regs,
-                           cc->gdb_num_core_regs);
- }
+ #include "qemu/osdep.h"
+ #include "libqtest.h"
++#include "qobject/qdict.h"
++#include "qobject/qlist.h"
  
-@@ -621,7 +621,7 @@ void gdb_register_coprocessor(CPUState *cpu,
+ static int verbose;
+ 
+@@ -58,11 +60,6 @@ static const char *hmp_cmds[] = {
+     "object_del mem1",
+     "one-insn-per-tb on",
+     "pmemsave 0 4096 \"/dev/null\"",
+-    /* Targets name the program counter differently. */
+-    "p $eip + 8",
+-    "p $pc + 8",
+-    "p $pswa + 8",
+-    "p $rip + 8",
+     "qom-list /",
+     "qom-set /machine initrd test",
+     "qom-get /machine initrd",
+@@ -76,6 +73,57 @@ static const char *hmp_cmds[] = {
+     NULL
+ };
+ 
++typedef struct HmpArchRegs {
++    const char *arch;
++    const char *regs[6];
++} HmpArchRegs;
++
++/*
++ * Registers that "p $reg" must resolve on every machine of the target.
++ * An empty list means the target has no named gdbstub registers.
++ */
++static const HmpArchRegs hmp_arch_regs[] = {
++    { "aarch64",     { "pc", "sp" } },
++    { "alpha",       { "pc", "sp" } },
++    { "arm",         { "pc", "sp", "r1" } },
++    { "avr",         { "pc", "sp", "r1" } },
++    { "hexagon",     { "pc", "r01" } },
++    { "hppa",        { } },
++    { "i386",        { "eip", "cs.limit", "gdt.base", "ftw" } },
++    { "loongarch64", { "pc", "r1" } },
++    { "m68k",        { "pc", "d1", "ssp", "srp" } },
++    { "microblaze",  { "rpc", "r1" } },
++    { "mips",        { } },
++    { "mipsel",      { } },
++    { "mips64",      { } },
++    { "mips64el",    { } },
++    { "or1k",        { "npc", "r1" } },
++    { "ppc",         { "pc", "r1" } },
++    { "ppc64",       { "pc", "r1" } },
++    { "riscv32",     { "pc", "x1", "s0", "x0h" } },
++    { "riscv64",     { "pc", "x1", "s0", "x0h" } },
++    { "rx",          { "pc", "r1" } },
++    { "s390x",       { "pswa", "r1" } },
++    { "sh4",         { } },
++    { "sh4eb",       { } },
++    { "sparc",       { "pc", "npc", "sp" } },
++    { "sparc64",     { "pc", "sp", "pstate", "asi" } },
++    { "tricore",     { } },
++    { "x86_64",      { "rip", "cs.limit", "gdt.base", "ftw" } },
++    { "xtensa",      { } },
++    { "xtensaeb",    { } },
++};
++
++static const HmpArchRegs *hmp_test_registers(const char *arch)
++{
++    for (int i = 0; i < ARRAY_SIZE(hmp_arch_regs); i++) {
++        if (!strcmp(arch, hmp_arch_regs[i].arch)) {
++            return &hmp_arch_regs[i];
++        }
++    }
++    return NULL;
++}
++
+ /* Run through the list of pre-defined commands */
+ static void test_commands(QTestState *qts)
  {
-     GDBRegisterState *s;
-     guint i;
--    int base_reg = cpu->gdb_num_regs;
-+    int base_reg = cpu->gdb_next_base_reg;
- 
-     for (i = 0; i < cpu->gdb_regs->len; i++) {
-         /* Check for duplicates.  */
-@@ -639,7 +639,7 @@ void gdb_register_coprocessor(CPUState *cpu,
-     gdb_register_feature(cpu, base_reg, get_reg, set_reg, feature);
- 
-     /* Add to end of list.  */
--    cpu->gdb_num_regs += feature->num_regs;
-+    cpu->gdb_next_base_reg = base_reg + feature->num_regs;
+@@ -125,6 +173,91 @@ static void test_info_commands(QTestState *qts)
+     g_free(info_buf);
  }
  
- void gdb_unregister_coprocessor_all(CPUState *cpu)
-@@ -651,7 +651,7 @@ void gdb_unregister_coprocessor_all(CPUState *cpu)
-     g_array_free(cpu->gdb_regs, true);
++static uint64_t hmp_print(QTestState *qts, const char *expr)
++{
++    g_autofree char *response = qtest_hmp(qts, "p /x %s", expr);
++    char *end;
++    uint64_t val;
++
++    if (verbose) {
++        fprintf(stderr,
++                "\tprint HMP expression: %s\n"
++                "\tresult              : %s\n",
++                expr, response);
++    }
++
++    g_strstrip(response);
++    g_assert_null(strstr(response, "unknown register"));
++    g_assert_true(g_str_has_prefix(response, "0x"));
++    val = g_ascii_strtoull(response, &end, 16);
++    g_assert_cmpstr(end, ==, "");
++
++    return val;
++}
++
++static void check_hmp_register(QTestState *qts, const char *name)
++{
++    g_autofree char *reg = g_strdup_printf("$%s", name);
++    g_autofree char *add = g_strdup_printf("$%s + 8", name);
++    g_autofree char *sub = g_strdup_printf("$%s - $%s", name, name);
++    uint64_t val = hmp_print(qts, reg);
++
++    g_assert_cmphex(hmp_print(qts, add), ==, val + 8);
++    g_assert_cmphex(hmp_print(qts, sub), ==, 0);
++}
++
++static void test_hmp_expressions(QTestState *qts)
++{
++    g_autofree char *response = NULL;
++
++    g_assert_cmphex(hmp_print(qts, "1 + 2 * 3"), ==, 7);
++    g_assert_cmphex(hmp_print(qts, "(1 + 2) * 3"), ==, 9);
++    g_assert_cmphex(hmp_print(qts, "0x100 - 1"), ==, 0xff);
++    g_assert_cmphex(hmp_print(qts, "7 % 4"), ==, 3);
++    g_assert_cmphex(hmp_print(qts, "0xff & ~0xf"), ==, 0xf0);
++    g_assert_cmphex(hmp_print(qts, "-1"), ==, UINT64_MAX);
++    /* Unlike C, & | ^ bind tighter than + - */
++    g_assert_cmphex(hmp_print(qts, "2 + 3 | 4"), ==, 9);
++
++    response = qtest_hmp(qts, "p 1 / 0");
++    g_assert_nonnull(strstr(response, "division by zero"));
++}
++
++static bool machine_has_cpu(QTestState *qts)
++{
++    QDict *resp = qtest_qmp(qts, "{ 'execute': 'query-cpus-fast' }");
++    bool ret = !qlist_empty(qdict_get_qlist(resp, "return"));
++
++    qobject_unref(resp);
++    return ret;
++}
++
++static void test_hmp_registers(QTestState *qts)
++{
++    const HmpArchRegs *ar = hmp_test_registers(qtest_get_arch());
++    g_autofree char *response = NULL;
++    g_autofree char *pc_response = NULL;
++
++    g_assert_nonnull(ar);
++    if (!machine_has_cpu(qts)) {
++        return;
++    }
++
++    for (int i = 0; i < ARRAY_SIZE(ar->regs) && ar->regs[i]; i++) {
++        check_hmp_register(qts, ar->regs[i]);
++    }
++
++    /* An unknown name must be rejected without crashing QEMU. */
++    response = qtest_hmp(qts, "p $unknown_register");
++    g_assert_nonnull(strstr(response, "unknown register"));
++
++    /* Catch targets that gain named registers, so the table gets updated. */
++    if (!ar->regs[0]) {
++        pc_response = qtest_hmp(qts, "p $pc");
++        g_assert_nonnull(strstr(pc_response, "unknown register"));
++    }
++}
++
+ static void test_machine(gconstpointer data)
+ {
+     const char *machine = data;
+@@ -136,6 +269,8 @@ static void test_machine(gconstpointer data)
  
-     cpu->gdb_regs = NULL;
--    cpu->gdb_num_regs = 0;
-+    cpu->gdb_next_base_reg = 0;
-     cpu->gdb_num_g_regs = 0;
- }
+     test_info_commands(qts);
+     test_commands(qts);
++    test_hmp_expressions(qts);
++    test_hmp_registers(qts);
  
-@@ -2521,4 +2521,3 @@ void gdb_create_default_process(GDBState *s)
-     process->attached = false;
-     process->target_xml = NULL;
- }
--
-diff --git a/include/hw/core/cpu.h b/include/hw/core/cpu.h
-index 5b7c330047dc..78ed78c3c35a 100644
---- a/include/hw/core/cpu.h
-+++ b/include/hw/core/cpu.h
-@@ -457,7 +457,8 @@ struct qemu_work_item;
-  * @as: Pointer to the first AddressSpace, for the convenience of targets which
-  *      only have a single AddressSpace
-  * @gdb_regs: Additional GDB registers.
-- * @gdb_num_regs: Number of total registers accessible to GDB.
-+ * @gdb_next_base_reg: Next register number after registered GDB features,
-+ *                     including numbering gaps and internal registers.
-  * @gdb_num_g_regs: Number of registers in GDB 'g' packets.
-  * @node: QTAILQ of CPUs sharing TB cache.
-  * @opaque: User data.
-@@ -531,7 +532,7 @@ struct CPUState {
-     struct CPUJumpCache *tb_jmp_cache;
- 
-     GArray *gdb_regs;
--    int gdb_num_regs;
-+    int gdb_next_base_reg;
-     int gdb_num_g_regs;
-     QTAILQ_ENTRY(CPUState) node;
- 
-diff --git a/target/arm/gdbstub.c b/target/arm/gdbstub.c
-index d6e29c4cf467..e5cbe4d951ef 100644
---- a/target/arm/gdbstub.c
-+++ b/target/arm/gdbstub.c
-@@ -555,19 +555,21 @@ void arm_cpu_register_gdb_regs_for_features(ARMCPU *cpu)
-         gdb_register_coprocessor(cs, mve_gdb_get_reg, mve_gdb_set_reg,
-                                  gdb_find_static_feature("arm-m-profile-mve.xml"));
-     }
-+    GDBFeature *feature =
-+        arm_gen_dynamic_sysreg_feature(cs, cs->gdb_next_base_reg);
-     gdb_register_coprocessor(cs, arm_gdb_get_sysreg, arm_gdb_set_sysreg,
--                             arm_gen_dynamic_sysreg_feature(cs, cs->gdb_num_regs));
-+                             feature);
- 
- #ifdef CONFIG_TCG
-     if (arm_feature(env, ARM_FEATURE_M) && tcg_enabled()) {
-         gdb_register_coprocessor(cs,
-             arm_gdb_get_m_systemreg, arm_gdb_set_m_systemreg,
--            arm_gen_dynamic_m_systemreg_feature(cs, cs->gdb_num_regs));
-+            arm_gen_dynamic_m_systemreg_feature(cs, cs->gdb_next_base_reg));
- #ifndef CONFIG_USER_ONLY
-         if (arm_feature(env, ARM_FEATURE_M_SECURITY)) {
-             gdb_register_coprocessor(cs,
-                 arm_gdb_get_m_secextreg, arm_gdb_set_m_secextreg,
--                arm_gen_dynamic_m_secextreg_feature(cs, cs->gdb_num_regs));
-+                arm_gen_dynamic_m_secextreg_feature(cs, cs->gdb_next_base_reg));
-         }
- #endif
-     }
-diff --git a/target/arm/gdbstub64.c b/target/arm/gdbstub64.c
-index 0c3e5b30bd6a..cf5b95b54641 100644
---- a/target/arm/gdbstub64.c
-+++ b/target/arm/gdbstub64.c
-@@ -885,7 +885,8 @@ void aarch64_cpu_register_gdb_regs_for_features(ARMCPU *cpu)
-     CPUState *cs = CPU(cpu);
-     if (isar_feature_aa64_sve(&cpu->isar) ||
-         isar_feature_aa64_sme(&cpu->isar)) {
--        GDBFeature *feature = arm_gen_dynamic_svereg_feature(cs, cs->gdb_num_regs);
-+        GDBFeature *feature =
-+            arm_gen_dynamic_svereg_feature(cs, cs->gdb_next_base_reg);
-         gdb_register_coprocessor(cs, aarch64_gdb_get_sve_reg,
-                                  aarch64_gdb_set_sve_reg, feature);
-     } else {
-@@ -896,7 +897,7 @@ void aarch64_cpu_register_gdb_regs_for_features(ARMCPU *cpu)
- 
-     if (isar_feature_aa64_sme(&cpu->isar)) {
-         GDBFeature *sme_feature =
--            arm_gen_dynamic_smereg_feature(cs, cs->gdb_num_regs);
-+            arm_gen_dynamic_smereg_feature(cs, cs->gdb_next_base_reg);
-         gdb_register_coprocessor(cs, aarch64_gdb_get_sme_reg,
-                                  aarch64_gdb_set_sme_reg, sme_feature);
-         if (isar_feature_aa64_sme2(&cpu->isar)) {
-@@ -927,7 +928,8 @@ void aarch64_cpu_register_gdb_regs_for_features(ARMCPU *cpu)
- #endif
- 
-     /* All AArch64 CPUs have at least TPIDR */
-+    GDBFeature *tls_feature =
-+        arm_gen_dynamic_tls_feature(cs, cs->gdb_next_base_reg);
-     gdb_register_coprocessor(cs, aarch64_gdb_get_tls_reg,
--                             aarch64_gdb_set_tls_reg,
--                             arm_gen_dynamic_tls_feature(cs, cs->gdb_num_regs));
-+                             aarch64_gdb_set_tls_reg, tls_feature);
- }
-diff --git a/target/ppc/gdbstub.c b/target/ppc/gdbstub.c
-index 0071c2b3bab5..9ba881b601ea 100644
---- a/target/ppc/gdbstub.c
-+++ b/target/ppc/gdbstub.c
-@@ -218,7 +218,7 @@ static void gdb_gen_spr_feature(CPUState *cs)
- 
-     gdb_feature_builder_init(&builder, &pcc->gdb_spr,
-                              "org.qemu.power.spr", "power-spr.xml",
--                             cs->gdb_num_regs);
-+                             cs->gdb_next_base_reg);
- 
-     for (i = 0; i < ARRAY_SIZE(env->spr_cb); i++) {
-         ppc_spr_t *spr = &env->spr_cb[i];
-diff --git a/target/riscv/gdbstub.c b/target/riscv/gdbstub.c
-index 50e834e367c1..dc165a0cf125 100644
---- a/target/riscv/gdbstub.c
-+++ b/target/riscv/gdbstub.c
-@@ -355,9 +355,10 @@ void riscv_cpu_register_gdb_regs_for_features(CPUState *cs)
-                                  gdb_find_static_feature("riscv-32bit-fpu.xml"));
-     }
-     if (cpu->cfg.ext_zve32x) {
-+        GDBFeature *feature =
-+            ricsv_gen_dynamic_vector_feature(cs, cs->gdb_next_base_reg);
-         gdb_register_coprocessor(cs, riscv_gdb_get_vector,
--                                 riscv_gdb_set_vector,
--                                 ricsv_gen_dynamic_vector_feature(cs, cs->gdb_num_regs));
-+                                 riscv_gdb_set_vector, feature);
-     }
- 
- #ifdef CONFIG_TCG
-@@ -380,8 +381,10 @@ void riscv_cpu_register_gdb_regs_for_features(CPUState *cs)
-     }
- 
-     if (cpu->cfg.ext_zicsr) {
-+        GDBFeature *feature =
-+            riscv_gen_dynamic_csr_feature(cs, cs->gdb_next_base_reg);
-         gdb_register_coprocessor(cs, riscv_gdb_get_csr, riscv_gdb_set_csr,
--                                 riscv_gen_dynamic_csr_feature(cs, cs->gdb_num_regs));
-+                                 feature);
-     }
- #endif
- }
-diff --git a/target/xtensa/cpu.c b/target/xtensa/cpu.c
-index c193396928f9..6c08e39e7f1d 100644
---- a/target/xtensa/cpu.c
-+++ b/target/xtensa/cpu.c
-@@ -286,7 +286,7 @@ static void xtensa_cpu_realizefn(DeviceState *dev, Error **errp)
-         return;
-     }
- 
--    cs->gdb_num_regs = xcc->config->gdb_regmap.num_regs;
-+    cs->gdb_next_base_reg = xcc->config->gdb_regmap.num_regs;
- 
-     qemu_init_vcpu(cs);
- 
+     qtest_quit(qts);
+     g_free(args);
 
 -- 
 2.56.1.663.g77904e546de3
