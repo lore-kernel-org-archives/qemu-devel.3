@@ -1,71 +1,71 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10A3E606A31A
-	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 20:18:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46669606A31A
+	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 20:18:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=xit5Gtdv
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=wsR8TeB7
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbO6Z-0005gn-Dl; Wed, 09 Dec 2026 15:17:35 -0500
+	id 1xbO6V-0005XA-Qx; Wed, 09 Dec 2026 15:17:33 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
- id 1xbO5w-0005Lb-7M
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 15:16:56 -0500
-Received: from mail-pl1-x633.google.com ([2607:f8b0:4864:20::633])
+ id 1xbO5t-0005JG-F0
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 15:16:53 -0500
+Received: from mail-pl1-x62f.google.com ([2607:f8b0:4864:20::62f])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
- id 1xbO5u-0001kR-Ju
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 15:16:55 -0500
-Received: by mail-pl1-x633.google.com with SMTP id
- d9443c01a7336-2f0458cc9easo15472525ad.3
- for <qemu-devel@nongnu.org>; Wed, 09 Dec 2026 12:16:54 -0800 (PST)
+ id 1xbO5q-0001jD-43
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 15:16:52 -0500
+Received: by mail-pl1-x62f.google.com with SMTP id
+ d9443c01a7336-2f0481b35c9so9932335ad.0
+ for <qemu-devel@nongnu.org>; Wed, 09 Dec 2026 12:16:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796847413; x=1797452213; darn=nongnu.org;
+ d=linaro.org; s=google; t=1796847409; x=1797452209; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=Gfp51PLlf67b5A5in6MUJzCYhyc5cgtldNZyxdvH6Ec=;
- b=xit5GtdvapxML1qUeDsd+saIJ3lZyAgszyfVLZwpuzkQ0h1LDwKObqehyn8tYvrKKP
- P5EMxvYr0OaTEFbhUjEuHbhguviQFoSW7U1qM8UyBzSpo/ErUFMzpoqqaf4BeiF9rsg7
- T9tiAKz+qBd1nJYvqKGIfO+02nADoDY3rjXKxzEo0TshB3W5o2MpNYclyo0HvcU1J+zt
- aP4ldl5u/pYn2b366zjZCvtNB6/dernLYLycavLjt0mI0CWxU2pmgh7tC/G73YRjFk95
- HjPb3qtkLiZPsCjNBgM2bUL7E5EfcLFM/K19mlPyecojBD+A8Lm2x04r7hywmW9X4D4t
- DPpw==
+ bh=0b6HKx3khhheivO0aRWRtEEFkl+KdmVojGQdS/EcMmA=;
+ b=wsR8TeB7zelHW5y2jeWQggujTlRJ2FFUwsC0qzVLU43yz3R6BPpO8tc9sCiheJwfBn
+ zRsF6FfUcWgxUXrRmaNPcyz8uodgtvjS69DmqsJOi4RIX8/7TwsRaXOoYbT3yNThlOwg
+ od38dooe4GyM4oPSfEUS77v88apm4C2j912Sngd7WkLvQIcc/O7cysa1M0ZiGrMTuslp
+ Gm7ii5cVr+ew8UlOIAp6KA7M/WXs2I9o8r4ZpjE2qHjv9HB5ZmFN2IUkOH53gmkBGU/I
+ FVZMxFQnPIpExCQFmri8BQqKc4gVSHJLeIrinYW70ep+dU7ckh69B1Y7+W1u+qsTdCeR
+ exfw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796847413; x=1797452213;
+ d=1e100.net; s=20260707; t=1796847409; x=1797452209;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=Gfp51PLlf67b5A5in6MUJzCYhyc5cgtldNZyxdvH6Ec=;
- b=ADr7Ovjs3GEjOV3pAoAFtS7/c/dwTYEfS++4cO1401kr++w05Gprt+SlnZ1oTu3orP
- NwOVcud0JaSpCSdSVgDVUtbCZIJApPeHTs0eJ+HgWXhfA6rFc7hVnVJ/ACodMsKvLNH5
- VVZffyylbSJf8gmH1mKdTeEHpnc3i27ci6fLi4l9XKFFyadg0AhdJ3FFtJ52GeY1z9od
- Lq+e20KsAPPbwo5S0cCRQT4ErPc6TZW59kNVgPI6y4eg7u+NeTDd96f5Asg+1XQh7Nzu
- dtMiPFaG3DPP+u+yJywYSiovdjOR76LwOKBhvQDRK+jiRwqHJJWRjTtKR/Fo9+rBnIYD
- BeTw==
-X-Gm-Message-State: AB4q+uEsF9SOuievStFWonNP4/DiTp7MO9rkleL5FNVzTM+SW1FgmI4h
- UiB3uC0KB26NQklchXn8IaVo/BLyH94LE+9admm85n3A942ih6l16d/y5kytsPzMRv8=
-X-Gm-Gg: AZFdTZftnbGgim7iUjWYl1LCKd5auE7AZpKP8eHZbhnB5iNX5AIC32gFBv5CDsLDSzj
- LFAH3ov9CUiGjJtZJU1S1etefmLAQIlrNRb9ZWGSzOvn4hojI4AmnRXFW1/WabBQ+C35c5OZgDq
- S1SdFbVrIuBVHfeoNpSZeWEgf6O6o5D+6w6/bv6qM78/6p5rAGXpSnqMAcFTJrTJI+SbTz5jRYk
- fanP3DDJem8z5otdHcdsAN8iIq9qUN/I5mq/yVemiAsNXF9bBJhw2tGffeghPfizzsktlD8J4uJ
- yv+34z2RE7Z+JoNM3/mX0nV5IAD9J9cLZmOP1LEVQcQsm80lePtCMVyFEgyzVutxeZW9CtMmp9V
- OFB6JtnY14szMvE1JNLV1Fa2qDvRjWmnTeT2Hz7Omkj6XTP2BvVyqFKbkKQN6ffn9IXF1N2LGud
- X5BfX4tl6IG2caVbdUhxH+8JPTwpZ1KzZmYdifySxglxDxWFVQDk3Wo+vSuMri9AJma6NMoPriQ
- 9BqyS0mP8eia1EGOE3d18aeXo2leH0yyTa5GMnfq3QxDfiew51lVL5RjsgjYbFgb8Nkghs4qi59
- LT9TPklUv/NPEVAfIwRgrX0uEglWvkajrmWpt+RsFrxNW2mhVQY8Z58S
-X-Received: by 2002:a17:903:1b04:b0:2e8:7686:4d46 with SMTP id
- d9443c01a7336-2f42c53535emr40932125ad.34.1796847413339; 
- Wed, 09 Dec 2026 12:16:53 -0800 (PST)
+ bh=0b6HKx3khhheivO0aRWRtEEFkl+KdmVojGQdS/EcMmA=;
+ b=uAcVvX1gLivP4fEWkwbcTp3qSBDvFRfUQ5ZgI4QtWrCXVLCoHPFL0/u9/UeTFbSA6p
+ tyJGIsKfDamfF5eRnnBdnHU0CZwsCyhsNfY1laBJQbs92CcIKnh2CO0MP2X6y/sYIYYS
+ JbIs6eQu+w224zMqGNmhmcLeGkiLLCCvfFjWwJ9bI11fp1/n0ZbUMWvyJMlOmMCYCIz+
+ fmH1cpqepyWmiOO5YPgO6uKBg7llrUhDDj/E5VvNTA+AchvBft92xco3pn9zXk/cX5O8
+ eqKI2inm57CGKhqxNCK572T7oB17ybOpBcSbvEBBGdaC7XT2/6Zi+k0h1zv3xTPSno65
+ +Lsw==
+X-Gm-Message-State: AB4q+uFXb6gApKR4cBdgyen427ORtV1olhm3RtA3Sw/K8Xhi7v/R24rJ
+ RHn5onFHslc7Cr4EcryVVTirQq/oNlGUeCbm544XuM2oP1hx5HeQazt1C7g3u6DkZQ8=
+X-Gm-Gg: AZFdTZftLlxYc7SVzVy0aLtu7ik2pkrAevpAuWXmTVYlomhV3KRuY1rlxub9eCnbb1l
+ OQQR20PUY7DJVbXOun1HLOQ2A3rhQUU76kdDmMnVC4oy1I3PL4M8bhtmtVkj7u21b4XI2wa3zzy
+ kE2q29A230rI/CnQqZ2DZTh/e09EP5FQMDXdGeuWhvp3HVwQu+Fa4yIgaCxdzKdmNBKjP3QQ57I
+ YSLZvSf44dRgvLiLYJCmlsJexThJt89H5PrDYF9+PShMlVx+5ARksRD//+5liB84lspX+wJVzI7
+ 0b1rglzmhhrwXvoqz51+O2jUDgAVmX4ixZh8Jd4oY6NpXDJoXzQaF3zgburO4cnIKp9oQLbuNf7
+ 8s5dLhtNQx/IDRu8GmR+6x3+QHj5Kc4jvQxEXwXp9hxjYkPVSvZ5TqY/7Tcg1RSdizBFbFeXS9g
+ 59H+fZyKfrFtUWdSrYhbHEdj7F9bUjm61aEsB1sB6FolmWpNY/iOOgkUqC71xnqK63LetyJ+o2j
+ Klj3bYdAx8hvliqfioxVSC+DS8iPaChvheIhbHah52q5I9YR0LoKh2Ot0TR8xNPAV20YarJPKca
+ NNaiN2xusBkVwuqOYKUkGHpLnk+TOWdhOkO8ikUVIkk6Z2OPz8kMSb0=
+X-Received: by 2002:a17:902:ec85:b0:2f0:4dea:d2b9 with SMTP id
+ d9443c01a7336-2f42c53835amr39146925ad.28.1796847408824; 
+ Wed, 09 Dec 2026 12:16:48 -0800 (PST)
 Received: from p14s.cg.shawcable.net
  ([2604:3d09:148c:c800:e9f1:78b2:5f84:ec43])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f42c331a4dsm23896295ad.6.2026.12.09.12.16.52
+ d9443c01a7336-2f42c331a4dsm23896295ad.6.2026.12.09.12.16.47
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 09 Dec 2026 12:16:52 -0800 (PST)
+ Wed, 09 Dec 2026 12:16:48 -0800 (PST)
 From: Mathieu Poirier <mathieu.poirier@linaro.org>
 To: berrange@redhat.com, kchamart@redhat.com,
  pierrick.bouvier@oss.qualcomm.com, peter.maydell@linaro.org,
@@ -75,18 +75,17 @@ To: berrange@redhat.com, kchamart@redhat.com,
 Cc: qemu-devel@nongnu.org,
 	qemu-arm@nongnu.org,
 	kvm@vger.kernel.org
-Subject: [PATCH v7 16/24] hw/arm/virt: Embed Realm VM type with IPA address
- space
-Date: Wed,  9 Dec 2026 14:16:19 -0600
-Message-ID: <20261209201627.358877-17-mathieu.poirier@linaro.org>
+Subject: [PATCH v7 13/24] target/arm/cpu: Don't read Realm registers
+Date: Wed,  9 Dec 2026 14:16:16 -0600
+Message-ID: <20261209201627.358877-14-mathieu.poirier@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261209201627.358877-1-mathieu.poirier@linaro.org>
 References: <20261209201627.358877-1-mathieu.poirier@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::633;
- envelope-from=mathieu.poirier@linaro.org; helo=mail-pl1-x633.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::62f;
+ envelope-from=mathieu.poirier@linaro.org; helo=mail-pl1-x62f.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -108,54 +107,39 @@ Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Jean-Philippe Brucker <jean-philippe@linaro.org>
 
-Set the Ream VM bit in the IPA address space size when needed.
+The host cannot access registers of a Realm. Instead of showing all
+registers as zero in "info registers", display a message about this
+restriction.
 
 Signed-off-by: Jean-Philippe Brucker <jean-philippe@linaro.org>
 Signed-off-by: Mathieu Poirier <mathieu.poirier@linaro.org>
 ---
- hw/arm/virt.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ target/arm/cpu.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/hw/arm/virt.c b/hw/arm/virt.c
-index 0ed6df4b9b9e..349257f53f2d 100644
---- a/hw/arm/virt.c
-+++ b/hw/arm/virt.c
-@@ -95,6 +95,8 @@
- #include "qemu/guest-random.h"
- #include "hw/watchdog/sbsa_gwdt.h"
+diff --git a/target/arm/cpu.c b/target/arm/cpu.c
+index dde03ffdd6fd..9d0bd8421e69 100644
+--- a/target/arm/cpu.c
++++ b/target/arm/cpu.c
+@@ -975,6 +975,11 @@ static void aarch64_cpu_dump_state(CPUState *cs, FILE *f, int flags)
+     const char *ns_status;
+     bool sve;
  
-+#include <linux/kvm.h>
-+
- static GlobalProperty arm_virt_compat_defaults[] = {
-     { TYPE_VIRTIO_IOMMU_PCI, "aw-bits", "48" },
- };
-@@ -4058,6 +4060,7 @@ virt_machine_get_hotplug_handler(MachineState *machine, DeviceState *dev)
- static int virt_kvm_type(MachineState *ms, const char *type_str)
- {
-     VirtMachineState *vms = VIRT_MACHINE(ms);
-+    int vm_type = ms->cgs ? KVM_VM_TYPE_ARM_REALM : KVM_VM_TYPE_ARM_NORMAL;
-     int max_vm_pa_size, requested_pa_size;
-     bool fixed_ipa;
- 
-@@ -4087,7 +4090,11 @@ static int virt_kvm_type(MachineState *ms, const char *type_str)
-      * the implicit legacy 40b IPA setting, in which case the kvm_type
-      * must be 0.
-      */
--    return fixed_ipa ? 0 : requested_pa_size;
-+    if (fixed_ipa) {
-+        return 0;
++    if (MACHINE(qdev_get_machine())->cgs) {
++        qemu_fprintf(f, "the CPU registers are confidential to the realm\n");
++        return;
 +    }
 +
-+    return requested_pa_size | vm_type;
- }
- 
- static int virt_get_physical_address_range(MachineState *ms,
+     qemu_fprintf(f, " PC=%016" PRIx64 " ", env->pc);
+     for (i = 0; i < 32; i++) {
+         if (i == 31) {
 -- 
 2.53.0
 
