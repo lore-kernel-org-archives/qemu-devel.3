@@ -1,122 +1,108 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19E70606A31D
-	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 10:58:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19386606A31D
+	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 11:10:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=XvI44zHj;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=CyP6wPz/
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MSkGzKI7
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbFNf-0003zz-LS; Wed, 09 Dec 2026 05:58:39 -0500
+	id 1xbFZ1-0005vc-Sm; Wed, 09 Dec 2026 06:10:23 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xbFNe-0003z8-0G
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 05:58:38 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xbFNb-00066a-T0
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 05:58:37 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796813915;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=unkZ0A9rzlgfqqNit2YSq5tVDPXJFaGS2dORbG7eQ8k=;
- b=XvI44zHjhvgc360oXvCjyd31QF6FPa5G6XJCbwGXwgaCSGyiAnn7vpOpglM2ra9lAqlXeQ
- YLdSnFJymduoSQ8rCm0A7oW+NVgYDMYfCzkWtB8wo/KuNOYNVhq15SmsGPtv9Tl2c4K0q+
- J1ML6gB1tuyVa0WFsOZAjoVXjBQWdio=
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
- [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-280-M4ShzUOmPHCLVwz3MBze-A-1; Wed, 9 Dec 2026 10:58:32 +0000
-X-MC-Unique: M4ShzUOmPHCLVwz3MBze-A-1
-X-Mimecast-MFC-AGG-ID: M4ShzUOmPHCLVwz3MBze-A_1796813912
-Received: by mail-wr1-f71.google.com with SMTP id
- ffacd0b85a97d-4903fc8537aso510527f8f.0
- for <qemu-devel@nongnu.org>; Wed, 09 Dec 2026 02:58:32 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <smostafa@google.com>)
+ id 1xbFYt-0005um-8r
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 06:10:16 -0500
+Received: from mail-wm1-x32a.google.com ([2a00:1450:4864:20::32a])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <smostafa@google.com>)
+ id 1xbFYq-0004RZ-B5
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 06:10:14 -0500
+Received: by mail-wm1-x32a.google.com with SMTP id
+ 5b1f17b1804b1-4bb5b33e2ffso27385e9.1
+ for <qemu-devel@nongnu.org>; Wed, 09 Dec 2026 03:10:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1796813911; x=1797418711; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=unkZ0A9rzlgfqqNit2YSq5tVDPXJFaGS2dORbG7eQ8k=;
- b=CyP6wPz/UgKvs2Ag6TQzFOua22rMcboWybs7ZEcr07rrNdGWOYQDmbNSrgM44dFhaD
- 6QOzOil/YSFJUfNCEZ+RqUAGlXtovixetNY/O78ptVbSVlOO36WS2wLaLSY9ACpAqWAh
- vLIM2zjR/MU+XW0GeeQpPt0/ero9C548kKSp/3QwQvV+RBZIqS8itA4+L5mP/JlC8eII
- I/Jaci2bdRXf/75ys9qyHSxxe+PUeUGYZAjATk89vKv1rUKbvoefJIq8JlnoVb/Z5R+r
- S3tN+108MvWsaRRs9OPBvuo/uKT7OYT1n79RwgjmUbTOZXR2B5tU2axK1seuluVosFNm
- q79Q==
+ d=google.com; s=20260707; t=1796814610; x=1797419410; darn=nongnu.org;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=NOf+vhhzTYnrPcA24k9H5Zk17XIkWfyhH1Ue909S3XM=;
+ b=MSkGzKI729ZxU9CREZhh04CQqycNS8rxDvzaN0HiiCPHjb9WEB+NftMbm0nYLWAL7c
+ sp+SLkI6ihHQnwQMAleF0fmoQspCuEBxVnZhynLNOoJeStaj3v8YaqYOsANBWvPpPexU
+ Pn8e/U27TwPiG5TT3VbvtbqqWZ7z+uwoIDopNv8F9cOvbsjRzsWMU9QvQCy7FcbcKcbR
+ 8paggbWyqmNHYnLtZW5E4iuDk3AHOVOMGtGj+WbgbcqULHNMHVNk11KV1MRLXZxuv5qY
+ g845fvxMY/c2Kc7DBGgfFYdt88ghaixy7+KHjI+V7ZqMEWiBDEF0eN69RIg4YNLmwDEx
+ U5Dg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796813911; x=1797418711;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=unkZ0A9rzlgfqqNit2YSq5tVDPXJFaGS2dORbG7eQ8k=;
- b=WpWIGnce+G/T8L+ArnkGmiXJ0JdzXEcQWsj8eC3Y/2zGO6Qepswg4R4/wRMvLuTv+D
- /F2doKQPNOTD9qv99dRHPKnWOyK1mjzfV5QRAemjcbiw3teStBlJ2wUPez9NTWiIU/7Q
- XdGBbrIceKmgPUFvnocQhvfF5low2lDdJgP1E4ZwITVSzLxRJ1GtDKvbmmx+nxfXLQ15
- cSrll3LnsXTmE11scsHh+A9gcr/15d8PGR1s6OiOXgkYvYo2wuM5W0Ygs/UZoDBB665b
- 60KUlLgCNNI0w2EnxErJVWHF3B8ff+3XiV7Sf46sou7qU3EbslMjp4VzA6LpbOJbZkKs
- zGaw==
+ d=1e100.net; s=20260707; t=1796814610; x=1797419410;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=NOf+vhhzTYnrPcA24k9H5Zk17XIkWfyhH1Ue909S3XM=;
+ b=ASkhytm+Ot3PjDImnmFGSmTXfn6QB5jhReyd2/OIX5JZatPh/+HdrsY70/BgeKqWg5
+ +jsDzBqWQOvf38jEcng2oKRt42Pqyn2J3athtUgEdN5M/ui1F9yuTFgIUwXQPOr8y7Ey
+ 6r6K3+v/c3YugJWaXuNcPJQypkIsqcMouF9zAQjux9/90IlTNGdpveHWvxomIJpLa+r9
+ 5j+lFNO/9K2yJaOZc5hPTJirMPdSEBbwrdDbJRJd3X5RBHqA76Mv/ZuGDVPY+lGrP7Ye
+ x99M0TxJI2+pdTt93wKaK6Nm7xAY5LnIqtr9S1tdYqA9GUlSMXgeZgVVtcOdBe7FtXgl
+ N5Sw==
 X-Forwarded-Encrypted: i=1;
- AL+hErFOd6x6noOgRcihL8B/84xmtRHvUx/s9BP/hE6SzBjD4TdcSHADq9jFmN/c41EVYg2AhIDP1tJgCBNx@nongnu.org
-X-Gm-Message-State: AB4q+uEgBg41fM7ahas0ztdgKdC0Jg7LrTrCh2PDHoDFMVROAwouMXLm
- w5t0Yn16ewHi6Fj8rQNwb9+HZoV+Z7O4KXGrD5dV9C71STR0LMexMr84eqBDhtz06XZUe70RsZ2
- 2kDDxhpLXQ1Z8hyhEUCwBXaUfxescwFtbdv0Ph4SXsfKB1aOHy0UAS0Kd
-X-Gm-Gg: AZFdTZeBBayVCskSRq5dovNWls4JWb4VJxOk/oXZsJsaopFrtyHPVaSAFzSz3f6L8Qi
- gqRh5ZW5Amd+E9HKphLP61N1LhOA1fWK/OQWxBNjYEWYsmMKtgZa4pFWSZTSpuOoJtpzEYEy/D4
- RtWpyQk98flo9Wd1NGcEBE3VxdFb7FcqtShX1kyACzC8rnHvRulxh0TSKtD4zsc6mGbWKpI8YvR
- MmFt2WLYB9f+NIh0SL+6P619/gAR43WCGHIYFEXSjK8ZK681RuvNQg3UU8e2X0f7XZZcT2llvyo
- 1hsaKd2U526bcsw5KWjZHWcr7Oz0vaeYkeeG73INJR8vpKmhNzkCm4z5HY+FVHfLE0L/MRzbB13
- s8k4W1avvaFDvVeMmkfwB+nX4W/nUN5YOiVpcvCx8segtqXrmXFA1eBNfu0+gAENf7d+zOUWm8i
- 8+1YYwy4ri4Xo4oFE=
-X-Received: by 2002:a05:6000:420d:b0:4ac:7595:6f67 with SMTP id
- ffacd0b85a97d-4e04737c0cdmr4369331f8f.40.1796813911642; 
- Wed, 09 Dec 2026 02:58:31 -0800 (PST)
-X-Received: by 2002:a05:6000:420d:b0:4ac:7595:6f67 with SMTP id
- ffacd0b85a97d-4e04737c0cdmr4369299f8f.40.1796813911180; 
- Wed, 09 Dec 2026 02:58:31 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9?
- ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e028671560sm5593565f8f.23.2026.12.09.02.58.30
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 09 Dec 2026 02:58:30 -0800 (PST)
-Message-ID: <b24a17aa-a4f9-4f63-baac-2cbc2cfc7a7b@redhat.com>
-Date: Wed, 9 Dec 2026 11:58:28 +0100
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 34/35] hw/arm/smmuv3: Add the secure-impl property
-To: Tao Tang <tangtao1634@phytium.com.cn>,
- Peter Maydell <peter.maydell@linaro.org>, Zhao Liu <zhao1.liu@intel.com>,
+ AL+hErGuNwEl9VSBHQhPLSpIPqMnwwEiONS5wjZBzj2Lx+525YgE/KxJMQ7ZDx5x4B6qJUr08DOWYXr8xAC8@nongnu.org
+X-Gm-Message-State: APuU4Z98t4rcJmr4HAKyo81o3IVpe6stCnOzGKx3THYDFJzjN74NVJAs
+ 5FQcyguHPNti2XfLbTTFgNat6jJq8m841RhkQA3XNjEfmxrzGlM8l545SIDTGFxw0A==
+X-Gm-Gg: AZFdTZfHLlMJJ1BOa3bs4laVyQQW/AQJ7C6jcJUa+vfWs8FEcsa3coWfzB6xJ9HCsIA
+ pPt+JMkrhI8Wcw94DImRp37iNjMPNH4lRVGOjYo6nEnrehNm9G5VCPd/wDLQLqL0+B3MxnD9Gp4
+ 2eUyjsdeRVT7R68L1UqZOgdWrAyyH0D00LDPQnZY3Qy+w91dYpFOXE4+YxpzHPG2XDPCMKCGpK5
+ vbBPujjPCX1Pbf77NvTdZHGxBsiUkvNloCh/to3FcbgUewnGmi8oExkEN8RT1wcuvRFjGs4uzPp
+ 74BclBEtT9xIHX7nW7r97Mo4tfVkoO+N+NvmhmTzfi5OKuaN92XeiKkiZc8i/rYAjvJE6yX5zcu
+ yXPTzuFpE/946yxuwZkORPFYS1JOtoE3TQtncMrIrXk9WAvxUjXVk1ijHViyA5YyPkG87Euo2So
+ 7i920QbF//DEmbTn26tbWmksywxn7EW/Ui8a5PUUHEFgH8Zt9RW5ktvCpmSHEeVxjoyeP7X9zSF
+ F+TzUiaQT45A7M2KnfgcMzIcW4w2JtxpV3lDBB+NR7WlMHAsvnJdHXSdN1AiuvidC6F1bcko5v5
+ QR3vw4zeDPVQBYpg97s+z9JjD/RD0VlJMpwftulTqmj4Klk9odCDAE57/OvfLn5Dej8vnyiXRkx
+ OIjTj1FOcAcrfVIA=
+X-Received: by 2002:a05:600c:5354:b0:4a2:a8c:22ae with SMTP id
+ 5b1f17b1804b1-4bc0fa5bf26mr264435e9.12.1796814608959; 
+ Wed, 09 Dec 2026 03:10:08 -0800 (PST)
+Received: from google.com (160.193.189.35.bc.googleusercontent.com.
+ [35.189.193.160]) by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4e029e6baf4sm5409024f8f.53.2026.12.09.03.10.08
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 09 Dec 2026 03:10:08 -0800 (PST)
+Date: Wed, 9 Dec 2026 11:10:04 +0000
+From: Mostafa Saleh <smostafa@google.com>
+To: Eric Auger <eauger@redhat.com>
+Cc: Tao Tang <tangtao1634@phytium.com.cn>,
+ Peter Maydell <peter.maydell@linaro.org>,
  Eric Auger <eric.auger@redhat.com>,
- =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-Cc: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ Philippe =?iso-8859-1?Q?Mathieu-Daud=E9?= <philmd@oss.qualcomm.com>,
  qemu-devel@nongnu.org, qemu-arm@nongnu.org,
- Mostafa Saleh <smostafa@google.com>, Chao Liu <chao.liu@processmission.com>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ Chao Liu <chao.liu@processmission.com>,
  Chen Baozi <chenbaozi@phytium.com.cn>,
  Jim MacArthur <jim.macarthur@linaro.org>
+Subject: Re: [PATCH v6 29/35] hw/arm/smmuv3: Harden security checks in MMIO
+ handlers
+Message-ID: <axk3DBuy8LyKy107@google.com>
 References: <20261114154623.3599750-1-tangtao1634@phytium.com.cn>
- <20261114160731.3629605-1-tangtao1634@phytium.com.cn>
-Content-Language: en-US
-From: Eric Auger <eauger@redhat.com>
-In-Reply-To: <20261114160731.3629605-1-tangtao1634@phytium.com.cn>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=eauger@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -35
-X-Spam_score: -3.6
-X-Spam_bar: ---
-X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.838,
+ <20261114161949.3648535-1-tangtao1634@phytium.com.cn>
+ <axHaVAPfh_Mo94ol@google.com>
+ <7a769585-8e03-4272-8806-a9f6eb1a875c@redhat.com>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <7a769585-8e03-4272-8806-a9f6eb1a875c@redhat.com>
+Received-SPF: pass client-ip=2a00:1450:4864:20::32a;
+ envelope-from=smostafa@google.com; helo=mail-wm1-x32a.google.com
+X-Spam_score_int: -144
+X-Spam_score: -14.5
+X-Spam_bar: --------------
+X-Spam_report: (-14.5 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_MED=-0.178,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ ENV_AND_HDR_SPF_MATCH=-0.5, FSL_HELO_FAKE=3.299, RCVD_IN_DNSWL_NONE=-0.0001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001, USER_IN_DEF_DKIM_WL=-7.5,
+ USER_IN_DEF_SPF_WL=-7.5 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -128,161 +114,159 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,FSL_HELO_FAKE,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_IN_DEF_DKIM_WL
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-
-On 11/14/26 5:07 PM, Tao Tang wrote:
-> Add the secure-impl property and advertise the resolved value through
-> S_IDR1.SECURE_IMPL. The default auto mode follows the availability of
-> the Secure memory address space, allowing the SMMU to follow the
-> machine's Secure configuration without a separate global override.
+On Wed, Dec 09, 2026 at 11:19:48AM +0100, Eric Auger wrote:
 > 
-> Resolve auto and validate the result in smmu_validate_property(). Reject
-> secure-impl=on without Secure memory or stage-1 translation support.
-> Select the available IRQ outputs after resolving the property.
 > 
-> Document the relationship to virt Secure configuration and explicit
-> arm-smmuv3 device creation.
+> On 12/3/26 10:08 PM, Mostafa Saleh wrote:
+> > On Sun, Nov 15, 2026 at 12:19:49AM +0800, Tao Tang wrote:
+> >> This patch hardens the security validation within the main MMIO
+> >> dispatcher functions (smmu_read_mmio and smmu_write_mmio).
+> >>
+> >> First, accesses to the Secure register space are gated by whether
+> >> SECURE_IMPL is enabled. When it is disabled, all SMMU_S_* registers are
+> >> read-as-zero and write-ignored.
+> >>
+> >> Second, the check for the input stream's security is made more robust.
+> >> It now validates not only the legacy MemTxAttrs.secure bit, but also
+> >> the .space field. This improves compatibility with Arm security space
+> >> handling.
+> >>
+> > 
+> > I feel like this should be squashed with patch 26, but no strong
+> > opinion.
+> > 
+> >> Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
+> >> Reviewed-by: Pierrick Bouvier <pierrick.bouvier@linaro.org>
+> >> Reviewed-by: Jim MacArthur <jim.macarthur@linaro.org>
+> >> ---
+> >>  hw/arm/smmuv3.c | 48 ++++++++++++++++++++++++++++++++++++++++++++++++
+> >>  1 file changed, 48 insertions(+)
+> >>
+> >> diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
+> >> index 5c3d8b4bd98..0c367dc5221 100644
+> >> --- a/hw/arm/smmuv3.c
+> >> +++ b/hw/arm/smmuv3.c
+> >> @@ -1455,6 +1455,12 @@ static bool smmu_strtab_base_writable(SMMUv3State *s, SMMUSecSID sec_sid)
+> >>      return !smmu_enabled(s, sec_sid);
+> >>  }
+> >>  
+> >> +/* Check if the SMMU hardware itself implements Secure state features */
+> >> +static inline bool smmu_hw_secure_implemented(SMMUv3State *s)
+> >> +{
+> >> +    return FIELD_EX32(s->bank[SMMU_SEC_SID_S].idr[1], S_IDR1, SECURE_IMPL);
+> >> +}
+> >> +
+> >>  static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
+> >>  {
+> >>      SMMUState *bs = ARM_SMMU(s);
+> >> @@ -1771,6 +1777,37 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
+> >>      return 0;
+> >>  }
+> >>  
+> >> +/*
+> >> + * Helper function for Secure register access validation.
+> >> + *
+> >> + * Follow S_IDR1.SECURE_IMPL accessibility rules for SMMU_S_*:
+> >> + *  - SECURE_IMPL == 0: Secure state is not implemented; SMMU_S_* are RAZ/WI to
+> >> + *    all accesses.
+> >> + *  - SECURE_IMPL == 1: Non-secure accesses to SMMU_S_* are RAZ/WI.
+> >> + */
+> >> +static bool smmu_check_secure_access(SMMUv3State *s, MemTxAttrs attrs,
+> >> +  
+>                                    hwaddr offset, bool is_read)
 > 
-> Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
-> Reviewed-by: Pierrick Bouvier <pierrick.bouvier@linaro.org>
-> Reviewed-by: Jim MacArthur <jim.macarthur@linaro.org>
-> ---
->  docs/system/arm/virt.rst | 11 +++++++++++
->  include/hw/arm/smmuv3.h  |  2 ++
->  hw/arm/smmuv3.c          | 37 ++++++++++++++++++++++++++++++++++++-
->  hw/core/machine.c        |  1 +
->  4 files changed, 50 insertions(+), 1 deletion(-)
+> I would renamed to something is smmu_is_secure_reg_res0()
 > 
-> diff --git a/docs/system/arm/virt.rst b/docs/system/arm/virt.rst
-> index 5f6dd179786..1876fb02e88 100644
-> --- a/docs/system/arm/virt.rst
-> +++ b/docs/system/arm/virt.rst
-> @@ -289,6 +289,17 @@ User-creatable SMMUv3 devices
->        -device pxb-pcie,id=pcie.1,numa_node=1
->        -device arm-smmuv3,primary-bus=pcie.1,id=smmuv3.1
->  
-> +  ``secure-impl`` accepts ``on``, ``off``, or the default ``auto``. In
-> +  ``auto`` mode, the ``secure-memory`` link determines whether the Secure
-> +  programming interface is enabled. On virt, this link is controlled by the
-> +  machine's ``secure`` option. Secure support requires Secure memory and
-> +  Stage 1 support. Secure Stage 2 is not supported.
-> +
-> +  This property also applies to user-created devices, for example::
-> +
-> +      -M virt,secure=on
-> +      -device arm-smmuv3,primary-bus=pcie.0,secure-impl=on
-> +
->    *Accelerated SMMUv3 (nested translation)*
->  
->    The ``accel=on`` option enables hardware-accelerated nested translation
-> diff --git a/include/hw/arm/smmuv3.h b/include/hw/arm/smmuv3.h
-> index cb05cb19e32..b7574107038 100644
-> --- a/include/hw/arm/smmuv3.h
-> +++ b/include/hw/arm/smmuv3.h
-> @@ -89,6 +89,8 @@ struct SMMUv3State {
->      OnOffAuto ats;
->      OasMode oas;
->      SsidSizeMode ssidsize;
-> +    OnOffAuto secure_impl;
-> +
->      /* SMMU CMDQV extension */
->      OnOffAuto cmdqv;
->  
-> diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
-> index b37b388c75e..6a00f6b99fa 100644
-> --- a/hw/arm/smmuv3.c
-> +++ b/hw/arm/smmuv3.c
-> @@ -354,6 +354,8 @@ static void smmuv3_init_id_regs(SMMUv3State *s)
->  
->      sbank->idr[1] = FIELD_DP32(sbank->idr[1], S_IDR1, S_SIDSIZE,
->                                 SMMU_IDR1_SIDSIZE);
-> +    sbank->idr[1] = FIELD_DP32(sbank->idr[1], S_IDR1, SECURE_IMPL,
-> +                               s->secure_impl == ON_OFF_AUTO_ON);
->      smmuv3_accel_idr_override(s);
->  }
->  
-> @@ -2409,7 +2411,7 @@ static const MemoryRegionOps smmu_mem_ops = {
->  
->  int smmuv3_get_num_irqs(SMMUv3State *s)
->  {
-> -    return SMMU_IRQ_NUM;
-> +    return s->secure_impl == ON_OFF_AUTO_ON ? SMMU_IRQ_NUM : SMMU_IRQ_NUM_NS;
->  }
->  
->  static void smmu_init_irq(SMMUv3State *s, SysBusDevice *dev)
-> @@ -2442,6 +2444,32 @@ static void smmu_reset_exit(Object *obj, ResetType type)
->  
->  static bool smmu_validate_property(SMMUv3State *s, Error **errp)
->  {
-> +    SMMUState *bs = ARM_SMMU(s);
-> +    bool secure_as_available = bs->secure_memory != NULL;
-> +
-> +    if (s->secure_impl == ON_OFF_AUTO_AUTO) {
-> +        s->secure_impl = secure_as_available ? ON_OFF_AUTO_ON
-> +                                             : ON_OFF_AUTO_OFF;
-> +    }
-> +
-else if to avoid redoing the check?> +    if (s->secure_impl == ON_OFF_AUTO_ON && !secure_as_available) {
-> +        error_setg(errp,
-> +                   "secure-impl=on requires a secure-memory address space");
-> +        return false;
-> +    }
-> +
-> +    /*
-> +     * When SECURE_IMPL == 1, stage 1 must be supported according to
-> +     * (IHI 0070G.b) 6.3.53 SMMU_S_IDR1, Page 442.
-> +     */
-> +    if (s->secure_impl == ON_OFF_AUTO_ON &&
-> +        s->stage && !strcmp(s->stage, "2")) {
-> +        error_setg(errp,
-> +                    "secure-impl=on requires stage=1 or stage=nested");
-> +        return false;
-> +    }
-> +
-> +
->      if (s->oas != OAS_MODE_44 && s->oas != OAS_MODE_48 &&
->          s->oas != OAS_MODE_AUTO) {
->          error_setg(errp, "QEMU SMMUv3 model only implements auto, "
-> @@ -2626,6 +2654,13 @@ static const Property smmuv3_properties[] = {
->      DEFINE_PROP_SSIDSIZE_MODE("ssidsize", SMMUv3State, ssidsize,
->                                SSID_SIZE_MODE_AUTO),
->      DEFINE_PROP_ON_OFF_AUTO("cmdqv", SMMUv3State, cmdqv, ON_OFF_AUTO_AUTO),
-> +    /*
-> +     * SECURE_IMPL field in S_IDR1 register.
-> +     * Indicates whether Secure state is implemented.
-> +     * Defaults to auto.
-> +     */
-> +    DEFINE_PROP_ON_OFF_AUTO("secure-impl", SMMUv3State, secure_impl,
-> +                            ON_OFF_AUTO_AUTO),
->  };
->  
->  static void smmuv3_instance_init(Object *obj)
-> diff --git a/hw/core/machine.c b/hw/core/machine.c
-> index ed9bf8f5008..cd69f1d9159 100644
-> --- a/hw/core/machine.c
-> +++ b/hw/core/machine.c
-> @@ -46,6 +46,7 @@ GlobalProperty hw_compat_11_1[] = {
->      { "pci-ehci-usb", "x-migrate-fetch-addr-64bit", "off" },
->      { "pcie-root-port", "speed", "16" },
->      { "virtio-blk-device", "fua", "off" },
-> +    { TYPE_ARM_SMMUV3, "secure-impl", "off" },
->  };
->  const size_t hw_compat_11_1_len = G_N_ELEMENTS(hw_compat_11_1);
->  
+> >> +{
+> >> +    /* Check if the access is Secure */
+> >> +    if (!(attrs.space == ARMSS_Secure ||
+> > ARMSS_Secure is 0 and MEMTXATTRS_UNSPECIFIED has all fields zero except
+> > "unspecified", can we check for "unspecified" also or drop the
+> > ARMSS_Secure check?
+> 
+> isn't it weird to have MEMTXATTRS_UNSPECIFIED with space ==  ARMSS_Secure by the way?
 
+By grepping, I see:
+#define MEMTXATTRS_UNSPECIFIED ((MemTxAttrs) { .unspecified = true })
 
-Besides looks goot to me
+Which would imply: unsigned int space:1 = 0
 
-Reviewed-by: Eric Auger <eric.auger@redhat.com>
+While:
+typedef enum ARMSecuritySpace {
+    ARMSS_Secure     = 0,
+    [..]
 
-Eric
+So, MEMTXATTRS_UNSPECIFIED (for ex pci_dma_read/write()) would pass
+this check unless I am missing something.
 
+Thanks,
+Mostafa
+
+> 
+> > 
+> > Thanks,
+> > Mostafa
+> > 
+> >> +          attrs.secure == 1)) {
+> >> +        qemu_log_mask(LOG_GUEST_ERROR,
+> >> +            "%s: Non-secure %s at offset 0x%" PRIx64 "\n",
+> >> +            __func__, is_read ? "read" : "write", offset);
+> >> +        return false;
+> >> +    }
+> >> +
+> >> +    /* Check if the Secure state is implemented. */
+> >> +    if (!smmu_hw_secure_implemented(s)) {
+> >> +        qemu_log_mask(LOG_GUEST_ERROR,
+> >> +            "%s: Secure %s at offset 0x%" PRIx64
+> >> +            ": Secure state is not implemented\n",
+> >> +            __func__, is_read ? "read" : "write", offset);
+> >> +        return false;
+> >> +    }
+> >> +    return true;
+> >> +}
+> >> +
+> >>  static bool smmuv3_reg_is_raz_wi(hwaddr offset, SMMUSecSID reg_sec_sid)
+> >>  {
+> >>      switch (offset) {
+> >> @@ -2065,6 +2102,11 @@ static MemTxResult smmu_write_mmio(void *opaque, hwaddr offset, uint64_t data,
+> >>       * translate the Secure window to its bank-local register offsets.
+> >>       */
+> >>      if (offset >= SMMU_SECURE_REG_START) {
+> >> +        if (!smmu_check_secure_access(s, attrs, offset, false)) {
+> >> +            trace_smmuv3_write_mmio(offset, data, size, MEMTX_OK);
+> >> +            /* WI */
+> >> +            return MEMTX_OK;
+> >> +        }
+> >>          reg_sec_sid = SMMU_SEC_SID_S;
+> >>          offset -= SMMU_SECURE_REG_START;
+> >>      }
+> >> @@ -2244,6 +2286,12 @@ static MemTxResult smmu_read_mmio(void *opaque, hwaddr offset, uint64_t *data,
+> >>      /* CONSTRAINED UNPREDICTABLE choice to have page0/1 be exact aliases */
+> >>      offset &= ~0x10000;
+> >>      if (offset >= SMMU_SECURE_REG_START) {
+> >> +        if (!smmu_check_secure_access(s, attrs, offset, true)) {
+> >> +            /* RAZ */
+> >> +            *data = 0;
+> >> +            trace_smmuv3_read_mmio(offset, *data, size, MEMTX_OK);
+> >> +            return MEMTX_OK;
+> >> +        }
+> >>          reg_sec_sid = SMMU_SEC_SID_S;
+> >>          offset -= SMMU_SECURE_REG_START;
+> >>      }
+> >> -- 
+> >> 2.34.1
+> >>
+> > 
+> 
+> Thanks
+> 
+> Eric
 
