@@ -1,129 +1,121 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D68EB606A31D
-	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 08:35:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 297D9606A31D
+	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 08:35:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=G6+xhFgf
+	dkim=pass (2048-bit key, unprotected) header.d=kaod.org header.i=@kaod.org header.a=rsa-sha256 header.s=ovhmo393970-selector1 header.b=atR0eGvX
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbD8K-0003XT-SG; Wed, 09 Dec 2026 03:34:40 -0500
+	id 1xbD8u-00040E-0E; Wed, 09 Dec 2026 03:35:16 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <kevinhuan@nvidia.com>)
- id 1xbD8J-0003Wy-4U
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 03:34:39 -0500
-Received: from mail-westusazlp170120002.outbound.protection.outlook.com
- ([2a01:111:f403:c001::2] helo=SJ2PR03CU001.outbound.protection.outlook.com)
+ (Exim 4.90_1) (envelope-from <clg@kaod.org>) id 1xbD8r-0003yQ-UQ
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 03:35:14 -0500
+Received: from smtpout5.mo537.mail-out.ovh.net ([51.210.91.24])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <kevinhuan@nvidia.com>)
- id 1xbD8G-0002lg-UR
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 03:34:38 -0500
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=WjeLZfG1F3h2ZCHNWLCHYbtQ/rGt7Q1kMwbAa5yxYh+XeLlhRUDU2KWiYfsQ1Pldikrfw9epjCPUePLR2hrTa0SMyGg9TTASVBIcYN5WcxdHVGzbPUQARF8KT1rZoakLYyk0blPRvchy47OgTRrsa5NzpAuHnzIhKLOi5FuyyvD3ir2vlY0fpd25RFGq5aj/XqlYBWYbpQbbBADeTibgJCxzyPj4wDAnQgrHuZ27A8sHS1O7ciJxhAdlpGmFv+xjNsiGdfr+e9Den1Vt47F98/UExaR1TJ7Yg1F6KsH4rQr3DFzo1Qdl8AXck0ZYY9oziY79yTYi+Uq1uDcRkG5nJg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=uZoCfhLncY3p5hH7Gtya8tZ4+Q2k2ljAsooSv31FzF4=;
- b=ZJQPL3rYkjnl095DnVt89THP/pgUyvJxgqM6XPr+b6VWZaRZJBMU2yVpxp+27kiYKyL544Y9lwp2wg3Pf9BUsu1FnDPEMGz68FSdI/SrB3Y7osnFdMElBjWikcdy4I353I6TCdJjyKv1QMtgQBmMiyB9qJ5N3i4ikL+wJ2X4RzlODcpRkFfY7m/Nz8OhMdLX0KDVc7ShFvxa7Qg6iLiC5ii+wu2bz7Dx0NEpctS1pJh7F9VOgC/QR5EoZkreHdMID4C2LonawyuoWegviT3BpIOa6FdAon48fstTXGeLdtzDAFCAQ0yY+UM2DMWPvKGLWiDdQr859uoVnYB9yuzT+A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=uZoCfhLncY3p5hH7Gtya8tZ4+Q2k2ljAsooSv31FzF4=;
- b=G6+xhFgfJC/itTMAcZwPMJT5rn4WSRMLzv5+n17X+sX0LN6YVyESpPfGe5hTJlPGvfM0oXiIh0stjrn4N+qv0FnBqm+B1lG3682CvxF3wBmrNYDnvge/1toXYXNWha4JE8K7iuvox7W0xmdC7j2yuNZbile3VpOwx+t3my4e0vn1pdMxJRsxhpRXatkH3zBu3TdzaQVdgqkiLmYoMvflJHVvEARrY1M3zgWW/xD+KPEURaN7vdx5didQnjoIX+3idovik1hjQKiqTc8zb7KyipDHiKmLqurhQweSvIwio7tc4sO1p6LQj6x+RCJdIdhT5jnFLAe7raPIy/h0/NPVdw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from LV8PR12MB9358.namprd12.prod.outlook.com (2603:10b6:408:201::12)
- by DS0PR12MB7850.namprd12.prod.outlook.com (2603:10b6:8:146::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 08:34:28 +0000
-Received: from LV8PR12MB9358.namprd12.prod.outlook.com
- ([fe80::64c:99ae:83fe:13bc]) by LV8PR12MB9358.namprd12.prod.outlook.com
- ([fe80::64c:99ae:83fe:13bc%4]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
- 08:34:28 +0000
-From: Kevin Huang <kevinhuan@nvidia.com>
-To: qemu-devel@nongnu.org
-Cc: jic23@kernel.org, junjie.cao@linux.dev, anisa.su@samsung.com,
- linux-cxl@vger.kernel.org, mochs@nvidia.com
-Subject: [PATCH] hw/cxl: Decode Set Feature flags and offset as little-endian
-Date: Wed,  9 Dec 2026 16:34:11 +0800
-Message-ID: <20261209083411.9113-1-kevinhuan@nvidia.com>
-X-Mailer: git-send-email 2.50.1
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SI2P153CA0027.APCP153.PROD.OUTLOOK.COM
- (2603:1096:4:190::22) To LV8PR12MB9358.namprd12.prod.outlook.com
- (2603:10b6:408:201::12)
+ (Exim 4.90_1) (envelope-from <clg@kaod.org>) id 1xbD8o-0002n5-4L
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 03:35:13 -0500
+Received: from director4.derp.mail-out.ovh.net
+ (director4.derp.mail-out.ovh.net [79.137.60.37])
+ by mo537.mail-out.ovh.net (Postfix) with ESMTPS id 4jkq025B3Bz489d;
+ Wed,  9 Dec 2026 08:34:58 +0000 (UTC)
+Received: from director4.derp.mail-out.ovh.net
+ (director4.derp.mail-out.ovh.net. [127.0.0.1])
+ by director4.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
+ for <alistair@alistair23.me>; Wed,  9 Dec 2026 08:34:58 +0000 (UTC)
+Received: from mta11.priv.ovhmail-u2.ea.mail.ovh.net (unknown [10.110.37.169])
+ by director4.derp.mail-out.ovh.net (Postfix) with ESMTPS id
+ 4jkq023zd7z1xsk; Wed,  9 Dec 2026 08:34:58 +0000 (UTC)
+Received: from kaod.org (unknown [10.1.6.7])
+ (Authenticated sender: clg@kaod.org)
+ by mta11.priv.ovhmail-u2.ea.mail.ovh.net (Postfix) with ESMTPSA id
+ 1576A2404415; Wed,  9 Dec 2026 08:34:58 +0000 (UTC)
+Authentication-Results: garm.ovh; auth=pass
+ (GARM-105G0062c648067-0f36-4a34-8f78-f95aa5d903b6,
+ F94B52937F78B90EDFFA2762F005D174D72B1E37) smtp.auth=clg@kaod.org
+X-OVh-ClientIp: 82.64.250.170
+Message-ID: <016d79f4-767c-4930-9a3d-9fb0a30f54a1@kaod.org>
+Date: Wed, 9 Dec 2026 09:34:57 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PR12MB9358:EE_|DS0PR12MB7850:EE_
-X-MS-Office365-Filtering-Correlation-Id: f32664a9-e5e2-46be-0d29-08df55cf3d39
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|376014|1800799024|23010399003|56012099006|261022115727099003|261026135527099003|10067099003|261009223027099003|261102123227099003|261021123027099003|261022075727099003|261026130827099003|261022113327099003|261021135927099003|261026121527099003|261028144727099003|261026140227099003|261022105027099003|261021121427099003|261021133027099003|261021130227099003|18002099003|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info: O/0jHpExjuOstlxERvML9N0/YFSTg2S5YfN4Z0Ni5oHH6pcor/SOcHkTsW26HzdhV6uynHuijDVxVezsVcoaM/o9QkfhMQOEN2I2Z6cCGW4VRLjVmtEkQg0M5uKLeoX+K5HmixXdG6KKt9OkATeVh+/12/TqYnNdyUOMAKUAKI7mHfPP6A7T4+I275QDMZDT7JhnSq8ntnSQrQkZtnBTZI6SMM9yLZNmNpXRpHADcKbifz1GoqYZTszKo2Mo/6e5boyDd2iuasVMHuDcH7/ja/xlG3kPYMRm5DBOBXKmrD/PeUTgN8vKRdeu+nJ+xSeIPO5tF1ePmdoyRbcONgxPvxbq6GQrDnnm7G+ZN3wpeOTRYl4XoZFXl13SaltCxaIqJKnJ0KbAMxOa+9E3YUuQQe0NXg2EQ0iVuPLI+zkiF3G2zs43pw7oigIFS4j/VeDsFpNPjXQnzycTZoM19RbVU9rXgVMTfjAUb3DU5kUWFg/iypmeF4ZcPlpiq0xqLW0ZF/PY7GCMuSKFLZ6QxlxsTcssLK/Z47OCNT3gfbz+CLKg2ad7io9J2/9Ufb6K/xu01209NLMyHi9uOj89tIGa09Jl1BDZ28AI7PjIfksBhtMel82IkMWa1G4NAadbdPMzQUQpihQUYuFWngDVZbquWZXc0G9YtofIRXHOwLzdtYA=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:LV8PR12MB9358.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(376014)(1800799024)(23010399003)(56012099006)(261022115727099003)(261026135527099003)(10067099003)(261009223027099003)(261102123227099003)(261021123027099003)(261022075727099003)(261026130827099003)(261022113327099003)(261021135927099003)(261026121527099003)(261028144727099003)(261026140227099003)(261022105027099003)(261021121427099003)(261021133027099003)(261021130227099003)(18002099003)(11063799006)(3023799007);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?dt03BAfDGflZpyBA8dqU1C7nGiLWCl+0w1TpUSuUNgqPCQQhzkfJMhjGOiNE?=
- =?us-ascii?Q?G38qV0mCQDPpNXN+0Fsre+EimGlFxhHhdHE2XihsDUM4W6uIH7WCxrlV87Pv?=
- =?us-ascii?Q?4Kw+w1C9xk6FnrOsZAd0IP+/zRiV6lLCyIo8sBHyaUlf1p4u/uK3UTf3z+l8?=
- =?us-ascii?Q?MyUBPxGbIu0ooBd89Z41iAprttAE/kuFVcGFrddCVNQmHTMtcT4zk4HyKnhM?=
- =?us-ascii?Q?I9Rv9w+S/LCgNsjI1lxNLWSR7+0u7+XeQWw8+1L5Uve/7QBdQc4ggorXmrmz?=
- =?us-ascii?Q?KvOD6yRGT3iQBB0pfCzrhhyOz9LHIY2/cY/IRm/P+yr9Sc4WJ/BUeKkHKgNw?=
- =?us-ascii?Q?MqKWtusKDn+0NKlUXQCvVimW0k/3E66MuLEc7rmnNyZogGXdkYoV5mKRmItf?=
- =?us-ascii?Q?IWZIYhbY6n+3ykGt1Eow5cppBCDRODRd91MRYHlH19y+gVBU3S9Oj1eawhzN?=
- =?us-ascii?Q?WuzDVM7F5lPfAhXZfGzL/VQZP0X4s1A+B0HxI2rY6lPlXEL2oxziEbVGwIjl?=
- =?us-ascii?Q?h6zNag87D1K3iM4lfKvar9Jn0l/FkDz12xA9ZFY86wPUkGobE7X8xJt2ks2t?=
- =?us-ascii?Q?SvPmnpHIRmhPPCRRKV6wLFZt5xmblt3pvo4qg1IYW4nS+n6F41e6Htdi7yfO?=
- =?us-ascii?Q?6QjRbByp7VhkHTHuoJJgqlpCws4CEP0M0nJ4XDvZfNtrPeMZAODPQZTYoZDM?=
- =?us-ascii?Q?f8bt06gP/ENxKbFbmOeI7nG3AZsjrYVGkOPSZlYL2jM/9bPGXhAh2xNuR0Us?=
- =?us-ascii?Q?Z0j672oce6MB8lglsckOY6u9F6LDXGKQph+MUO/TZTl04Cx84HSNY+/9J0au?=
- =?us-ascii?Q?iiBZI5ctw6XDHmOnB64HYXD/ra11K+K7JniWFrAxp+nVrZyS8wCLS4E6XNGD?=
- =?us-ascii?Q?AqvAsOJn4vdkyYi0KJd0Q9DL7rHiGmvNHAWBiox6BiNGNRu+nUt2vvHZmUNC?=
- =?us-ascii?Q?Pm/yobBRJShxo1acdSshy84HhUSgYvEb5hBBk5g/3UvNl82XC436kb89xZ/p?=
- =?us-ascii?Q?91tluGB+UtLzb/SWkJaE01IB1MaOMbnkzFEcCHl6+ZJt3lWsXZXIh1VYDeCh?=
- =?us-ascii?Q?I1hZccC7lC0t2/8AiFa5TmCebY6Qvy6pS/2rOAX9/KZxbJr4MYjZ5KQA3RHW?=
- =?us-ascii?Q?6Gh1ncdzuIa6xtvoa3UsnP2bftTjETyoHMToXkXQibzdQhjM2eCdJwqUQj9G?=
- =?us-ascii?Q?MVk6jth2X/ao0V0GUnYF6KSzH8sinbrVWPEcxdFYi5q7uTn9z13qM5t8PR5l?=
- =?us-ascii?Q?8NfysyZyJtfdg9EvbIglgei77Xb/cnjjF3Zo9jZeUNQozrBS6u3CNLexb9Q0?=
- =?us-ascii?Q?m8rrk3ZtN4svhgkP7QB2/dwTQrHvHgApXQMwmMqAKbGoxrRWQun3gT7qEDh4?=
- =?us-ascii?Q?wIIdKlQin6OZVtJmhg7demTxi450gSdaEvryoKk6S4SD1QhZrF/oLIPSnsJD?=
- =?us-ascii?Q?seoQWQ6Ot0juAjiCaPv1PqA4NO6RFE5N4Js+3kIsbwQWSKXGhuUL5jfHNgee?=
- =?us-ascii?Q?4+oS5G3HTw08f9frO1rUZQ698ToGaB0gNyEIe6xxhMjjmczNiI3HvMwKiP39?=
- =?us-ascii?Q?LyD5TM4EPIqOjHdeySTMJv7Yxc3NlKpx/c3OfcMcUH8fMinCTmnRd5vt1Tyr?=
- =?us-ascii?Q?xSP4i/CGBTc9h7+KxAoCduQGZvBDdpTRhUEORa7BAkmbBX7kSaBgQPH9XcCM?=
- =?us-ascii?Q?Gp65xnHs5KTZgAPzHYzEYqxmaXsbyoX/f500tcnyfQ6fXE2Ik8+rE+acbhpY?=
- =?us-ascii?Q?lYrOk/1bzw=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f32664a9-e5e2-46be-0d29-08df55cf3d39
-X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9358.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 08:34:28.6924 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: FFfgoIImdS2/FQasEalO8y86cFeWO7E3pXK9knm/UzIngCsVCOMJq+i9Xa9dvsKtE8hI0d3hEZBy/To0PqRufQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB7850
-Received-SPF: pass client-ip=2a01:111:f403:c001::2;
- envelope-from=kevinhuan@nvidia.com;
- helo=SJ2PR03CU001.outbound.protection.outlook.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.838,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FORGED_SPF_HELO=1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
- SPF_NONE=0.001 autolearn=ham autolearn_force=no
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 05/12] hw/block: m25p80: Limit Byte Program commands to
+ one byte
+To: Bin Meng <bin.meng@processmission.com>, QEMU <qemu-devel@nongnu.org>
+Cc: Alistair Francis <alistair@alistair23.me>, Hanna Reitz
+ <hreitz@redhat.com>, Kevin Wolf <kwolf@redhat.com>, qemu-block@nongnu.org
+References: <20261209005639.2765223-1-bin.meng@processmission.com>
+ <20261209005639.2765223-6-bin.meng@processmission.com>
+From: =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@kaod.org>
+Content-Language: en-US, fr
+Autocrypt: addr=clg@kaod.org; keydata=
+ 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
+In-Reply-To: <20261209005639.2765223-6-bin.meng@processmission.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+x-ovh-tracer-id: 1347139240855579787
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: -100
+X-VR-SPAMCAUSE: dmFkZTFJxw7VVxHYWjj6cecAssGVJyHZ+4PYT6S6kj8v7LwUvPJbXeEGNxySOzZDutgsSiN2wuwnBBb/SNiHK5YPqWnmhOFPCwmm2nkcKJN9GnlVcO+2Nwrg2wILOLxRmbBbMJWzk8oNPT1PESpzNtIWOwnY3VmgUkINMQjxAb/XLWuja31H2qy4vtt4/+Jjzpy5AsMeuwxzuwY419UzxrNL52a3MfHLAabBHMPejFaQsXPYDPib77DnwHNyjUUspyrzN5kuDGcsrEwfRD3tn5TCpBIj0s0LZXbckRUALVlogHzn2cTObfDr47QQhSF7WHpCwe98ykGsN7eXTDh2kDEzMFebQKxmTwax79JAPGtf/DtgGKe+iYSgqaIl3c7zXmFKlcLj72QYbRa/sm1YvOLPssP1/DODH79IKvwK1VoPpK52TMyokXEuRkZVA/Rq1Ul4CQn+HdaWOnsA1hzixfYOGoqC4oMS3LluID82rv2tYJ6YMWqaMia6KWxlM4tilM94Jdbd5eOy1erSP3fbcz7zq8bSmZc4gia7+AVPGBI1aL1d4yVwX8IJ2p7OgGMlLqo7p1WeVKoBJgOYZlRU5CCjbPdbtBguv5lt1d8vf2LluxcBhbsiYoi2tYV4nCrSPdDI4dfFSssyylz/7rwnTXcdHke8j6pXAphpo7MiYNQLCDE3qQ
+DKIM-Signature: a=rsa-sha256; bh=KjfR0Abo/pPo4J6Djz08PdN0Hlnhxj8Zj1l+D5N0FXI=; 
+ c=relaxed/relaxed; d=kaod.org; h=From; s=ovhmo393970-selector1;
+ t=1796805298; v=1;
+ b=atR0eGvXaS707MYncXnsB1uCpH2rbMU0SCbL1B1piJDJyVFUvDjdqr/mWcbCyf/vlNg4m2Ev
+ SrCcyTXEe+/taI0wWK0gApGzBgE0wLWT5mkpem0qmsMljbRy31BLYV6x7EuYMfJbwdDISj97zRi
+ 87G6yfFUw7PcyMIoTaYjRdtSfBzpFHteO1NSqgkaFXfY4DnBShRocoWS3gSDZzGhfI7whjiioty
+ i3Kr8HajkRFHoc1DxaXnteFFeD49PCFqedn6ZgsIR7DCqme3Zn4FpScGSCHVQWdi8Asdl28XquM
+ JvR4HOv9m+lkhPGfrSGGvDCdr9UktFAft/k4R/syPbYBA==
+Received-SPF: pass client-ip=51.210.91.24; envelope-from=clg@kaod.org;
+ helo=smtpout5.mo537.mail-out.ovh.net
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -135,187 +127,128 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Set Feature header encodes Flags and Offset in little-endian
-byte order. On big-endian hosts, native-endian reads misinterpret
-multipart transfer actions as Full Data Transfer and produce a
-byte-swapped offset for bounds checks and copies.
+On 12/9/26 01:56, Bin Meng wrote:
+> AT26F004 and the supported SST25 devices program one byte with opcode
+> 0x02. Treating them as 256-byte page devices writes additional payload
+> into neighbouring bytes.
+> 
+> Set their program unit to one byte and ignore remaining payload until
+> chip select is released. This follows AT26F004's specified behaviour.
+> 
+> Fixes: 82a2499011a7 ("m25p80: Initial implementation of SPI flash device")
+> Signed-off-by: Bin Meng <bin.meng@processmission.com>
+> Tested-by: Cédric Le Goater <clg@kaod.org>
+> 
+> ---
+> 
+> Changes in v2:
+> - Clear WEL after byte programming enters STATE_IGNORING_DATA
+> 
+>   hw/block/m25p80.c | 43 +++++++++++++++++++++++++++++++------------
+>   1 file changed, 31 insertions(+), 12 deletions(-)
+> 
+> diff --git a/hw/block/m25p80.c b/hw/block/m25p80.c
+> index f534c13da9c..ba8923ffbb0 100644
+> --- a/hw/block/m25p80.c
+> +++ b/hw/block/m25p80.c
+> @@ -183,7 +183,8 @@ static const FlashPartInfo known_devices[] = {
+>       { INFO("at25df321a",  0x1f4701,      0,  64 << 10,  64, ER_4K) },
+>       { INFO("at25df641",   0x1f4800,      0,  64 << 10, 128, ER_4K) },
+>   
+> -    { INFO("at26f004",    0x1f0400,      0,  64 << 10,   8, ER_4K) },
+> +    { INFO("at26f004",    0x1f0400,      0,  64 << 10,   8, ER_4K),
+> +      .page_size = 1 },
+>       { INFO("at26df081a",  0x1f4501,      0,  64 << 10,  16, ER_4K) },
+>       { INFO("at26df161a",  0x1f4601,      0,  64 << 10,  32, ER_4K) },
+>       { INFO("at26df321",   0x1f4700,      0,  64 << 10,  64, ER_4K) },
+> @@ -315,15 +316,24 @@ static const FlashPartInfo known_devices[] = {
+>       { INFO6("s70fs01gs",    0x010221, 0x4d0081, 256 << 10, 512, 0) },
+>   
+>       /* SST -- large erase sizes are "overlays", "sectors" are 4<< 10 */
+> -    { INFO("sst25vf040b", 0xbf258d,      0,  64 << 10,   8, ER_4K) },
+> -    { INFO("sst25vf080b", 0xbf258e,      0,  64 << 10,  16, ER_4K) },
+> -    { INFO("sst25vf016b", 0xbf2541,      0,  64 << 10,  32, ER_4K) },
+> -    { INFO("sst25vf032b", 0xbf254a,      0,  64 << 10,  64, ER_4K) },
+> -    { INFO("sst25wf512",  0xbf2501,      0,  64 << 10,   1, ER_4K) },
+> -    { INFO("sst25wf010",  0xbf2502,      0,  64 << 10,   2, ER_4K) },
+> -    { INFO("sst25wf020",  0xbf2503,      0,  64 << 10,   4, ER_4K) },
+> -    { INFO("sst25wf040",  0xbf2504,      0,  64 << 10,   8, ER_4K) },
+> -    { INFO("sst25wf080",  0xbf2505,      0,  64 << 10,  16, ER_4K) },
+> +    { INFO("sst25vf040b", 0xbf258d,      0,  64 << 10,   8, ER_4K),
+> +      .page_size = 1 },
+> +    { INFO("sst25vf080b", 0xbf258e,      0,  64 << 10,  16, ER_4K),
+> +      .page_size = 1 },
+> +    { INFO("sst25vf016b", 0xbf2541,      0,  64 << 10,  32, ER_4K),
+> +      .page_size = 1 },
+> +    { INFO("sst25vf032b", 0xbf254a,      0,  64 << 10,  64, ER_4K),
+> +      .page_size = 1 },
+> +    { INFO("sst25wf512",  0xbf2501,      0,  64 << 10,   1, ER_4K),
+> +      .page_size = 1 },
+> +    { INFO("sst25wf010",  0xbf2502,      0,  64 << 10,   2, ER_4K),
+> +      .page_size = 1 },
+> +    { INFO("sst25wf020",  0xbf2503,      0,  64 << 10,   4, ER_4K),
+> +      .page_size = 1 },
+> +    { INFO("sst25wf040",  0xbf2504,      0,  64 << 10,   8, ER_4K),
+> +      .page_size = 1 },
+> +    { INFO("sst25wf080",  0xbf2505,      0,  64 << 10,  16, ER_4K),
+> +      .page_size = 1 },
+>   
+>       /* ST Microelectronics -- newer production may have feature updates */
+>       { INFO("m25p05",      0x202010,      0,  32 << 10,   2, 0) },
+> @@ -466,6 +476,7 @@ typedef enum {
+>       STATE_COLLECTING_VAR_LEN_DATA,
+>       STATE_READING_DATA,
+>       STATE_READING_SFDP,
+> +    STATE_IGNORING_DATA,
+>   } CMDState;
+>   
+>   typedef enum {
+> @@ -1610,7 +1621,8 @@ static int m25p80_cs(SSIPeripheral *ss, bool select)
+>               complete_collecting_data(s);
+>           }
+>           /* Deassert WEL at the end of a non-AAI page program */
+> -        if (s->state == STATE_PAGE_PROGRAM && !s->aai_enable) {
+> +        if ((s->state == STATE_PAGE_PROGRAM ||
+> +             s->state == STATE_IGNORING_DATA) && !s->aai_enable) {
+>               s->write_enable = false;
+>           }
+>           s->len = 0;
+> @@ -1638,7 +1650,11 @@ static uint32_t m25p80_transfer8(SSIPeripheral *ss, uint32_t tx)
+>       case STATE_PAGE_PROGRAM:
+>           trace_m25p80_page_program(s, s->cur_addr, (uint8_t)tx);
+>           flash_write8(s, s->cur_addr, (uint8_t)tx);
+> -        s->cur_addr = (s->cur_addr + 1) & (s->size - 1);
+> +        if (s->cmd_in_progress != AAI_WP && s->pi->page_size == 1) {
+> +            s->state = STATE_IGNORING_DATA;
+> +        } else {
+> +            s->cur_addr = (s->cur_addr + 1) & (s->size - 1);
+> +        }
+>   
+>           if (get_man(s) == MAN_SST && s->aai_enable && s->cur_addr == 0) {
+>               /*
+> @@ -1708,6 +1724,9 @@ static uint32_t m25p80_transfer8(SSIPeripheral *ss, uint32_t tx)
+>           s->cur_addr = (s->cur_addr + 1) & (M25P80_SFDP_MAX_SIZE - 1);
+>           break;
+>   
+> +    case STATE_IGNORING_DATA:
+> +        break;
+> +
+>       default:
+>       case STATE_IDLE:
+>           decode_new_cmd(s, (uint8_t)tx);
 
-Load Flags and Offset once from the packed header with ldl_le_p()
-and lduw_le_p(), respectively. Use the decoded flags for the transfer
-action and the Data Saved Across Reset bit, and the decoded offset
-for transfer state, bounds checks, and copy destinations.
+Reviewed-by: Cédric Le Goater <clg@kaod.org>
 
-Fixes: d80378943a6b ("hw/cxl/cxl-mailbox-utils: Add support for feature commands (8.2.9.6)")
-AI-used-for: code
-Signed-off-by: Kevin Huang <kevinhuan@nvidia.com>
----
- hw/cxl/cxl-mailbox-utils.c | 43 ++++++++++++++++++++------------------
- 1 file changed, 23 insertions(+), 20 deletions(-)
+Thanks,
 
-diff --git a/hw/cxl/cxl-mailbox-utils.c b/hw/cxl/cxl-mailbox-utils.c
-index cbd6ebf9fea..3c69b647a15 100644
---- a/hw/cxl/cxl-mailbox-utils.c
-+++ b/hw/cxl/cxl-mailbox-utils.c
-@@ -1712,6 +1712,8 @@ static CXLRetCode cmd_features_set_feature(const struct cxl_cmd *cmd,
- {
-     CXLSetFeatureInHeader *hdr = (void *)payload_in;
-     CXLSetFeatureInfo *set_feat_info;
-+    uint32_t flags;
-+    uint16_t offset;
-     uint16_t bytes_to_copy = 0;
-     uint8_t data_transfer_flag;
-     CXLType3Dev *ct3d;
-@@ -1726,25 +1728,26 @@ static CXLRetCode cmd_features_set_feature(const struct cxl_cmd *cmd,
-     }
-     ct3d = CXL_TYPE3(cci->d);
-     set_feat_info = &ct3d->set_feat_info;
-+    flags = ldl_le_p(&hdr->flags);
-+    offset = lduw_le_p(&hdr->offset);
- 
-     if (!qemu_uuid_is_null(&set_feat_info->uuid) &&
-         !qemu_uuid_is_equal(&hdr->uuid, &set_feat_info->uuid)) {
-         return CXL_MBOX_FEATURE_TRANSFER_IN_PROGRESS;
-     }
--    if (hdr->flags & CXL_SET_FEAT_DATA_SAVED_ACROSS_RESET) {
-+    if (flags & CXL_SET_FEAT_DATA_SAVED_ACROSS_RESET) {
-         set_feat_info->data_saved_across_reset = true;
-     } else {
-         set_feat_info->data_saved_across_reset = false;
-     }
- 
--    data_transfer_flag =
--              hdr->flags & CXL_SET_FEATURE_FLAG_DATA_TRANSFER_MASK;
-+    data_transfer_flag = flags & CXL_SET_FEATURE_FLAG_DATA_TRANSFER_MASK;
-     if (data_transfer_flag == CXL_SET_FEATURE_FLAG_INITIATE_DATA_TRANSFER) {
-         set_feat_info->uuid = hdr->uuid;
-         set_feat_info->data_size = 0;
-     }
-     set_feat_info->data_transfer_flag = data_transfer_flag;
--    set_feat_info->data_offset = hdr->offset;
-+    set_feat_info->data_offset = offset;
-     bytes_to_copy = len_in - sizeof(CXLSetFeatureInHeader);
- 
-     if (bytes_to_copy == 0) {
-@@ -1760,11 +1763,11 @@ static CXLRetCode cmd_features_set_feature(const struct cxl_cmd *cmd,
-             return CXL_MBOX_UNSUPPORTED;
-         }
- 
--        if ((uint32_t)hdr->offset + bytes_to_copy >
-+        if ((uint32_t)offset + bytes_to_copy >
-             sizeof(ct3d->patrol_scrub_wr_attrs)) {
-             return CXL_MBOX_INVALID_PAYLOAD_LENGTH;
-         }
--        memcpy((uint8_t *)&ct3d->patrol_scrub_wr_attrs + hdr->offset,
-+        memcpy((uint8_t *)&ct3d->patrol_scrub_wr_attrs + offset,
-                ps_write_attrs,
-                bytes_to_copy);
-         set_feat_info->data_size += bytes_to_copy;
-@@ -1787,11 +1790,11 @@ static CXLRetCode cmd_features_set_feature(const struct cxl_cmd *cmd,
-             return CXL_MBOX_UNSUPPORTED;
-         }
- 
--        if ((uint32_t)hdr->offset + bytes_to_copy >
-+        if ((uint32_t)offset + bytes_to_copy >
-             sizeof(ct3d->ecs_wr_attrs)) {
-             return CXL_MBOX_INVALID_PAYLOAD_LENGTH;
-         }
--        memcpy((uint8_t *)&ct3d->ecs_wr_attrs + hdr->offset,
-+        memcpy((uint8_t *)&ct3d->ecs_wr_attrs + offset,
-                ecs_write_attrs,
-                bytes_to_copy);
-         set_feat_info->data_size += bytes_to_copy;
-@@ -1813,11 +1816,11 @@ static CXLRetCode cmd_features_set_feature(const struct cxl_cmd *cmd,
-             return CXL_MBOX_UNSUPPORTED;
-         }
- 
--        if ((uint32_t)hdr->offset + bytes_to_copy >
-+        if ((uint32_t)offset + bytes_to_copy >
-             sizeof(ct3d->soft_ppr_wr_attrs)) {
-             return CXL_MBOX_INVALID_PAYLOAD_LENGTH;
-         }
--        memcpy((uint8_t *)&ct3d->soft_ppr_wr_attrs + hdr->offset,
-+        memcpy((uint8_t *)&ct3d->soft_ppr_wr_attrs + offset,
-                sppr_write_attrs, bytes_to_copy);
-         set_feat_info->data_size += bytes_to_copy;
- 
-@@ -1836,11 +1839,11 @@ static CXLRetCode cmd_features_set_feature(const struct cxl_cmd *cmd,
-             return CXL_MBOX_UNSUPPORTED;
-         }
- 
--        if ((uint32_t)hdr->offset + bytes_to_copy >
-+        if ((uint32_t)offset + bytes_to_copy >
-             sizeof(ct3d->hard_ppr_wr_attrs)) {
-             return CXL_MBOX_INVALID_PAYLOAD_LENGTH;
-         }
--        memcpy((uint8_t *)&ct3d->hard_ppr_wr_attrs + hdr->offset,
-+        memcpy((uint8_t *)&ct3d->hard_ppr_wr_attrs + offset,
-                hppr_write_attrs, bytes_to_copy);
-         set_feat_info->data_size += bytes_to_copy;
- 
-@@ -1859,11 +1862,11 @@ static CXLRetCode cmd_features_set_feature(const struct cxl_cmd *cmd,
-             return CXL_MBOX_UNSUPPORTED;
-         }
- 
--        if ((uint32_t)hdr->offset + bytes_to_copy >
-+        if ((uint32_t)offset + bytes_to_copy >
-             sizeof(ct3d->cacheline_sparing_wr_attrs)) {
-             return CXL_MBOX_INVALID_PAYLOAD_LENGTH;
-         }
--        memcpy((uint8_t *)&ct3d->cacheline_sparing_wr_attrs + hdr->offset,
-+        memcpy((uint8_t *)&ct3d->cacheline_sparing_wr_attrs + offset,
-                mem_sparing_write_attrs, bytes_to_copy);
-         set_feat_info->data_size += bytes_to_copy;
- 
-@@ -1881,11 +1884,11 @@ static CXLRetCode cmd_features_set_feature(const struct cxl_cmd *cmd,
-             return CXL_MBOX_UNSUPPORTED;
-         }
- 
--        if ((uint32_t)hdr->offset + bytes_to_copy >
-+        if ((uint32_t)offset + bytes_to_copy >
-             sizeof(ct3d->row_sparing_wr_attrs)) {
-             return CXL_MBOX_INVALID_PAYLOAD_LENGTH;
-         }
--        memcpy((uint8_t *)&ct3d->row_sparing_wr_attrs + hdr->offset,
-+        memcpy((uint8_t *)&ct3d->row_sparing_wr_attrs + offset,
-                mem_sparing_write_attrs, bytes_to_copy);
-         set_feat_info->data_size += bytes_to_copy;
- 
-@@ -1903,11 +1906,11 @@ static CXLRetCode cmd_features_set_feature(const struct cxl_cmd *cmd,
-             return CXL_MBOX_UNSUPPORTED;
-         }
- 
--        if ((uint32_t)hdr->offset + bytes_to_copy >
-+        if ((uint32_t)offset + bytes_to_copy >
-             sizeof(ct3d->bank_sparing_wr_attrs)) {
-             return CXL_MBOX_INVALID_PAYLOAD_LENGTH;
-         }
--        memcpy((uint8_t *)&ct3d->bank_sparing_wr_attrs + hdr->offset,
-+        memcpy((uint8_t *)&ct3d->bank_sparing_wr_attrs + offset,
-                mem_sparing_write_attrs, bytes_to_copy);
-         set_feat_info->data_size += bytes_to_copy;
- 
-@@ -1925,11 +1928,11 @@ static CXLRetCode cmd_features_set_feature(const struct cxl_cmd *cmd,
-             return CXL_MBOX_UNSUPPORTED;
-         }
- 
--        if ((uint32_t)hdr->offset + bytes_to_copy >
-+        if ((uint32_t)offset + bytes_to_copy >
-             sizeof(ct3d->rank_sparing_wr_attrs)) {
-             return CXL_MBOX_INVALID_PAYLOAD_LENGTH;
-         }
--        memcpy((uint8_t *)&ct3d->rank_sparing_wr_attrs + hdr->offset,
-+        memcpy((uint8_t *)&ct3d->rank_sparing_wr_attrs + offset,
-                mem_sparing_write_attrs, bytes_to_copy);
-         set_feat_info->data_size += bytes_to_copy;
- 
--- 
-2.50.1 (Apple Git-155)
+C.
 
 
