@@ -1,37 +1,32 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AC54606A330
-	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 00:20:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38224606A31D
+	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 00:20:55 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xb5Pj-0001u4-Ve; Tue, 08 Dec 2026 19:20:08 -0500
+	id 1xb5Q4-000254-K2; Tue, 08 Dec 2026 19:20:28 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <zakinko@snowrabbit.org>)
- id 1xb5Pi-0001s0-55; Tue, 08 Dec 2026 19:20:06 -0500
+ id 1xb5Q3-00024U-HA; Tue, 08 Dec 2026 19:20:27 -0500
 Received: from bambi.snowrabbit.org ([182.48.54.220])
  by eggs.gnu.org with esmtp (Exim 4.90_1)
  (envelope-from <zakinko@snowrabbit.org>)
- id 1xb5Pe-0007uH-CL; Tue, 08 Dec 2026 19:20:05 -0500
+ id 1xb5Q1-0000c8-0q; Tue, 08 Dec 2026 19:20:27 -0500
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
- id 4947FC92FC; Wed,  9 Dec 2026 09:19:57 +0900 (JST)
+ id 4E786C92FC; Wed,  9 Dec 2026 09:20:23 +0900 (JST)
 From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: Chinmay Rath <rathc@linux.ibm.com>
-Cc: qemu-devel@nongnu.org, qemu-ppc@nongnu.org,
- Nicholas Piggin <npiggin@gmail.com>,
+To: qemu-devel@nongnu.org
+Cc: qemu-ppc@nongnu.org, Nicholas Piggin <npiggin@gmail.com>,
  Harsh Prateek Bora <harshpb@linux.ibm.com>,
  Amit Machhiwal <amachhiw@linux.ibm.com>,
- Aniket Sahu <asahu1x@linux.ibm.com>, ritesh.list@gmail.com,
- Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: Re: [PATCH] hw/ppc/spapr: Implement H_CLEAR_MOD and H_CLEAR_REF for
- TCG
+ Chinmay Rath <rathc@linux.ibm.com>, Aniket Sahu <asahu1x@linux.ibm.com>,
+ ritesh.list@gmail.com, Showta Ishizaki <zakinko@snowrabbit.org>
+Subject: [PATCH v2] hw/ppc/spapr: Implement H_CLEAR_MOD and H_CLEAR_REF for TCG
 Date: Wed, 09 Dec 2026 09:19:35 +0900
-Message-ID: <1796775575.46937.1.hclear-reply@snowrabbit.org>
-In-Reply-To: <0b48a3e8-adbc-4ea8-8180-d8abd33d2562@linux.ibm.com>
-References: <179506024552.1941.3792670534300160146@snowrabbit.org>
- <0b48a3e8-adbc-4ea8-8180-d8abd33d2562@linux.ibm.com>
+Message-ID: <1796775575.46937.2.hclear-v2@snowrabbit.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
@@ -54,49 +49,172 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Chinmay,
+The pseries machine advertises hcall-pft, and PAPR makes H_CLEAR_MOD
+and H_CLEAR_REF mandatory parts of that function set (14.5.4.1.4 and
+14.5.4.1.5 in PAPR v10.60).  Under KVM they are turned on with
+kvmppc_enable_clear_ref_mod_hcalls(), but the TCG MMU never registered
+them, so a guest gets H_FUNCTION.
 
-Thank you for the review.
+Implement both.  They return the second doubleword of the PTE as it
+was and clear C or R.  C is cleared with the general PTE update
+sequence that h_protect() uses.  R is cleared with the shorter
+"Resetting the Reference Bit" sequence instead (Power ISA 2.07 Book
+III-S 5.10.1.2), which leaves V set and stores only the byte R is in,
+so a C that another vCPU sets meanwhile is kept.
 
-On Wed, 2 Dec 2026 19:25:58 +0530, Chinmay Rath wrote:
-> I might be wrong here, but do we need to use the same
-> invalidate-flush-rewrite sequence here as H_CLEAR_MOD, since rewriting
-> both doublewords from a stale r can overwrite a C bit set concurrently
-> by another vCPU? The ISA sequence stores just the R byte, which avoids
-> that.
+Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
+---
+v2, after Chinmay Rath's review:
+- H_CLEAR_REF stores only the byte R is in, then marks the entry
+  with HPTE64_V_HPTE_DIRTY.  v1 wrote the whole doubleword back and
+  could lose a C set by another vCPU.
+- One routine for each hcall, h_clear_mod() and h_clear_ref().
+- The comment says that ZeroOnTarget is ignored.
+- Against master 3c061218fc.
 
-Thanks for catching this.  spapr_hpte_set_c() stores just the one byte,
-so a C set between my read and my store would have been written back
-clear.  I cited the ISA sequence and then did not follow it.
+v1: https://lore.kernel.org/qemu-devel/179506024552.1941.3792670534300160146@snowrabbit.org/
 
-For v2 I store only the byte R is in, as the ISA sequence does.  That
-looked better to me than invalidating first: the entry stays valid, and
-r is read before the invalidation either way.
+I have not carried Aniket's Tested-by, because the H_CLEAR_REF path he
+tested has changed.
 
-The byte store on its own would not set HPTE64_V_HPTE_DIRTY, so v2 sets
-it afterwards, as the other hcalls in the file do when they change an
-entry.
+Tested with a NetBSD pseries kernel I am working on, under TCG with
+-cpu power9 and power10 and -smp 2.  It boots multi-user from disk and
+runs an xz round trip.  With -m 1024 the kernel never asks to clear an
+R that is set, so I also ran it with -m 256 and a process that uses up
+the memory.  Then I migrated it to a second qemu over a unix socket
+while that process was running; the guest carried on at the
+destination, and xz round trips under the same memory pressure passed
+there.
 
-> I think a comment stating ZeroOnTarget is ignored would be nice.
+On power9 I repeated the migration with a debug build that reads the
+PTE back after the stores.  It saw more than 45000 calls that found R
+set on the source, 18839 of the first 45000 on an entry the migration
+had already marked clean, and more than 25000 on the destination.
+Each cleared R, left the entry marked dirty, and left the rest of both
+doublewords, C included, as it was read.
 
-Added.
+Not tested: the branch for a hash table kept by KVM (no spapr->htab),
+which is the v1 code.
 
-> I'm okay with the hcalls sharing a single routine but I wonder if
-> individual different routines would be cleaner.
-> Opinion, Amit ?
+ hw/ppc/spapr_vhyp_mmu.c | 90 +++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 90 insertions(+)
 
-I have split it into h_clear_mod() and h_clear_ref() in v2.  With the
-change above the two no longer share anything past the checks at the
-top, and the other hcalls in the file have a routine each.
+diff --git a/hw/ppc/spapr_vhyp_mmu.c b/hw/ppc/spapr_vhyp_mmu.c
+index 9cc3aeb2a2..498f105dcd 100644
+--- a/hw/ppc/spapr_vhyp_mmu.c
++++ b/hw/ppc/spapr_vhyp_mmu.c
+@@ -266,6 +266,94 @@ static target_ulong h_protect(PowerPCCPU *cpu, SpaprMachineState *spapr,
+     return H_SUCCESS;
+ }
+ 
++/*
++ * PAPR v10.60 14.5.4.1.4.  ZeroOnTarget, the one flag it takes, asks for
++ * the page to be zeroed on the target of a partition migration; it is
++ * ignored.
++ */
++static target_ulong h_clear_mod(PowerPCCPU *cpu, SpaprMachineState *spapr,
++                                target_ulong opcode, target_ulong *args)
++{
++    CPUPPCState *env = &cpu->env;
++    target_ulong ptex = args[1];
++    const ppc_hash_pte64_t *hptes;
++    target_ulong v, r;
++
++    if (!ppc_hash64_valid_ptex(cpu, ptex)) {
++        return H_PARAMETER;
++    }
++
++    hptes = ppc_hash64_map_hptes(cpu, ptex, 1);
++    v = ppc_hash64_hpte0(cpu, hptes, 0);
++    r = ppc_hash64_hpte1(cpu, hptes, 0);
++    ppc_hash64_unmap_hptes(cpu, hptes, ptex, 1);
++
++    if ((v & HPTE64_V_VALID) == 0) {
++        return H_NOT_FOUND;
++    }
++
++    args[0] = r;
++    if ((r & HPTE64_R_C) == 0) {
++        return H_SUCCESS;
++    }
++
++    spapr_store_hpte(cpu, ptex,
++                     (v & ~HPTE64_V_VALID) | HPTE64_V_HPTE_DIRTY, 0);
++    ppc_hash64_tlb_flush_hpte(cpu, ptex, v, r);
++    check_tlb_flush(env, true);
++    /* Don't need a memory barrier, due to qemu's global lock */
++    spapr_store_hpte(cpu, ptex, v | HPTE64_V_HPTE_DIRTY, r & ~HPTE64_R_C);
++    return H_SUCCESS;
++}
++
++/* PAPR v10.60 14.5.4.1.5.  ZeroOnTarget is ignored, as in h_clear_mod(). */
++static target_ulong h_clear_ref(PowerPCCPU *cpu, SpaprMachineState *spapr,
++                                target_ulong opcode, target_ulong *args)
++{
++    CPUPPCState *env = &cpu->env;
++    target_ulong ptex = args[1];
++    const ppc_hash_pte64_t *hptes;
++    target_ulong v, r;
++
++    if (!ppc_hash64_valid_ptex(cpu, ptex)) {
++        return H_PARAMETER;
++    }
++
++    hptes = ppc_hash64_map_hptes(cpu, ptex, 1);
++    v = ppc_hash64_hpte0(cpu, hptes, 0);
++    r = ppc_hash64_hpte1(cpu, hptes, 0);
++    ppc_hash64_unmap_hptes(cpu, hptes, ptex, 1);
++
++    if ((v & HPTE64_V_VALID) == 0) {
++        return H_NOT_FOUND;
++    }
++
++    args[0] = r;
++    if ((r & HPTE64_R_R) == 0) {
++        return H_SUCCESS;
++    }
++
++    /*
++     * Power ISA 2.07 Book III-S 5.10.1.2, Resetting the Reference Bit:
++     * store only the byte R is in.  Another vCPU can set C in the byte
++     * after it at any time, and writing the doubleword back would lose
++     * that.  Then mark the entry for migration, as spapr_store_hpte()'s
++     * callers do.
++     */
++    if (spapr->htab) {
++        void *hpte = spapr->htab + ptex * HASH_PTE_SIZE_64;
++
++        stb_p(hpte + HPTE64_DW1_R, (r >> 8) & 0xfe);
++        stq_p(hpte, v | HPTE64_V_HPTE_DIRTY);
++    } else {
++        spapr_store_hpte(cpu, ptex, v | HPTE64_V_HPTE_DIRTY,
++                         r & ~HPTE64_R_R);
++    }
++    ppc_hash64_tlb_flush_hpte(cpu, ptex, v, r);
++    check_tlb_flush(env, true);
++    return H_SUCCESS;
++}
++
+ static target_ulong h_read(PowerPCCPU *cpu, SpaprMachineState *spapr,
+                            target_ulong opcode, target_ulong *args)
+ {
+@@ -602,6 +690,8 @@ static void hypercall_register_types(void)
+     spapr_register_hypercall(H_REMOVE, h_remove);
+     spapr_register_hypercall(H_PROTECT, h_protect);
+     spapr_register_hypercall(H_READ, h_read);
++    spapr_register_hypercall(H_CLEAR_MOD, h_clear_mod);
++    spapr_register_hypercall(H_CLEAR_REF, h_clear_ref);
+ 
+     /* hcall-bulk */
+     spapr_register_hypercall(H_BULK_REMOVE, h_bulk_remove);
+-- 
+2.54.0 (Apple Git-157)
 
-I will send v2 as a new thread.
-
-Regards,
-Showta
 
