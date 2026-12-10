@@ -1,85 +1,87 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB523606A31D
-	for <qemu-devel@archiver.kernel.org>; Thu, 10 Dec 2026 12:47:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5B59606A338
+	for <qemu-devel@archiver.kernel.org>; Thu, 10 Dec 2026 12:47:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=B7EXuQjw
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=QHnCHHml
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbdXz-0000c0-6o; Thu, 10 Dec 2026 07:47:01 -0500
+	id 1xbdYF-0000iV-Uq; Thu, 10 Dec 2026 07:47:14 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mohamed.mediouni@linaro.org>)
- id 1xbdX3-0000Tt-SJ
- for qemu-devel@nongnu.org; Thu, 10 Dec 2026 07:46:02 -0500
-Received: from mail-ed1-x530.google.com ([2a00:1450:4864:20::530])
+ id 1xbdXD-0000Wk-5T
+ for qemu-devel@nongnu.org; Thu, 10 Dec 2026 07:46:18 -0500
+Received: from mail-ed1-x535.google.com ([2a00:1450:4864:20::535])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <mohamed.mediouni@linaro.org>)
- id 1xbdWz-0008Ch-On
- for qemu-devel@nongnu.org; Thu, 10 Dec 2026 07:45:56 -0500
-Received: by mail-ed1-x530.google.com with SMTP id
- 4fb4d7f45d1cf-6b88d143160so2204349a12.1
- for <qemu-devel@nongnu.org>; Thu, 10 Dec 2026 04:45:49 -0800 (PST)
+ id 1xbdX5-0001St-Nr
+ for qemu-devel@nongnu.org; Thu, 10 Dec 2026 07:46:04 -0500
+Received: by mail-ed1-x535.google.com with SMTP id
+ 4fb4d7f45d1cf-6bb06dc1fd5so2536412a12.1
+ for <qemu-devel@nongnu.org>; Thu, 10 Dec 2026 04:45:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796906749; x=1797511549; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=gSgZJtzNE/lruqhK1dFvUWaAa/1XOr7ap647dLmFgFs=;
- b=B7EXuQjw6Q6tMPa+GkR71iINrd5zzUFEgDEUA+B/6aFAhuJUZI2dBUt1Y+5VT6JJpP
- uP7uoSM1ZwWNaM6LbXpv6qw4ob679n0Mu5hw3ISnkP3LfdE0khluIkJQBE2Rskr2TobN
- UPtIoAjPfVympLWo6tEfmmg31aHwev908euztbYTADeFDgaHOmioUVGwy6j6pp7wsi2z
- 6pD1eSm4em9vhcNS6FteWH2/oaLqBNOrmIoNwYBPUycpqH/8lw1USsBhInMF+G6R48If
- aM4OvWHYuEfPRtezuEWzKvTHQXLObnF3fYF+dG3N7olUBAbZuX4/y+u/D4xMEDZFUZYs
- 4/Hg==
+ d=linaro.org; s=google; t=1796906758; x=1797511558; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=8YHmdee+qnQE3dRkuCczJz8pkOhCpPHOnsP8Ma+D7sk=;
+ b=QHnCHHmlbbYUpF6zX3Y8G1CwHEOuDcBNPyCCJoCkVOkFsmLgK7YwCr/Wt9H0D0QGle
+ ZLHVt6o6eGmDHqJV8TWCrnASC/rtFmFjWSzAkKDbqTNkAJIfTRQPqLQtVPUSbyQ2v8IZ
+ b5ylSNGi3LDn1q8PZGmoNqVzjHo2aPlfWrHkMOmrdWQnBck3wYYhQ7hlqRUyUMU+UfFC
+ skT5Aij8FeK94VZsuQJUn2IBVRtufbQvnxZHRzpFTc9KOQZHMtQMy8K9NANbDo1beSP9
+ LES+QzXdWXBZWc6baJfJJVhFEd9fIu7NSZ4P6wgPl8dGEX3BsJNVJUpXpnn1OEzRoQkQ
+ xPGQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796906749; x=1797511549;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=gSgZJtzNE/lruqhK1dFvUWaAa/1XOr7ap647dLmFgFs=;
- b=d2HTsJE1ey5UnlZzjvjTqWCgjnGiCc45kVVuhJglGgr+XYrUzJeU4WeM0glYyBHd9q
- lmDVIR9/5orQ+70vGUTvwI/cSN4iuY0brSj418I4HGa9JD/umUjdALDukoBV5L5axzSr
- Hz3pu2wRIuwPOopHtwZ5ECvE8TkI9QSrhRHTeAcazYxWBNjzU+4AX/eH6IOR+27k8ByV
- U/8lplxlZEY/oqfJ8Y9XATqMV2IR6kOs5MzR8577J5H0yKJG26Dy5cVT+g9jqAoBFfTX
- BC64zVum0sW2eAJiTzgEyOrAbUM7XAZwh4Ys4HpPV1A+pI5ElZjFf2Vgiill7HNBG/Ex
- E8fQ==
-X-Gm-Message-State: AB4q+uHtgPAZ8ZXSdi1lVjeYK1ORaQmLEMO8I7QIltlRheLDn6BzcG5Q
- SM7ZQfzVL7DNpVscFt52bQIFd85NZm6wik6bXEowoaQOg9Lvxc+y9Nebx3OM8T1FFcRLhtOUWDJ
- ZJdHxEI0=
-X-Gm-Gg: AZFdTZeEBtea3S3vT9DErgNjgqB2ptrEi0olZINuHcqgJ6VGrlNXV2PlIpRUq9OPUUl
- 1zLROCUlWDklmpvbLpfgTCG4dCG3/t64e0o/EthFdh9F2OStRrE3SRYQrEU4SzaOi2AREv3JtDB
- 8q1VKsS4pJLhJO7Yi2E2VsO/PpTLgcydBp3BeFSC9URWoxVvmQOvZ6IERJ5sfsqlavAvUwf72aH
- T4UdLJBTe4IDLG9xIg/fvvXk0WTmn6m5qPq+WmAj/JGKMUJY4fiNt3GSHKguFyzwqaTlwh8xHcT
- 0EVTQzh9SGrol9EwES4sjPBfTSbrWHPvr1IrIC6n3zoqOtV42bVpq/ZipaoqhFBp/daVYt+Wpep
- msv06oYp3XsNG1rszaDTMjCxslw6GpHHOxQORh3t0EY5AkLrDlAwr+xwXcQq/PlA9SnGEPCyxY2
- X16kFDHMJQr+69ILlqoOGyD+TpCHrsYYU3hgviZr1h61QkcIuDCKQqLZMfLlwZgUO5HcNCY4e8V
- XjNiHjOPdemZMpUL1pgi2+N5hFv2TsHqzZA/mvTOScbKaogPF4SnbElwhwMiSmqZf2gfjDO8KDZ
- rY/o/DTnyDICi0++e4qL82zqNVf44IEUn8cZbS6Rz+KRR/AWQW/pOVt+xJE+pC5NshUPTD8NeWa
- lnW8KJsKmKFH2d4X54cV63mrgdAFJ8CM9BxNd8fR+tHfU
-X-Received: by 2002:a05:6402:440d:b0:6b8:6d0e:42d1 with SMTP id
- 4fb4d7f45d1cf-6be6602891dmr3542380a12.42.1796906748700; 
- Thu, 10 Dec 2026 04:45:48 -0800 (PST)
+ d=1e100.net; s=20260707; t=1796906758; x=1797511558;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=8YHmdee+qnQE3dRkuCczJz8pkOhCpPHOnsP8Ma+D7sk=;
+ b=h3+YaqNW+2QoaiY+64NL/UANgs7yh/9LvLtQ3exYm+UISECv124NKB3k7gJzShvZiQ
+ UrX5iPq6kYOOu9f91V0hrhjMMA3WL3Zq3X7FdUOzQvOmlk8f547WRGvj81AgCn7wIE1y
+ BTmR2h99H8nbAOFnEF2EtH7DcFeSWc7Ro6/aw/abP4wcKknHrji6AHXuoobjh6J/jzaA
+ 9OYphvcypObo+yv/4RTZPDud54TSQ55NV44ltVfreZAE3naxAGwA6ZoOqIL9U7SWE2R7
+ ThCe/sy0CzwDu+QkIR+k+aSdZxo32qxfcF5u4TkLHXdPNIkQMuC8xPPIQAHeiISkHw9c
+ s0hw==
+X-Gm-Message-State: AB4q+uHs3VGu7WdR3Oppc1NNRq64JbpJiCyIGU5VL3Tym2MRWi/iHwwe
+ l71g4pVbs4/JDDflNzLRuN5cqXE9eagzsLXXHngNslbNM6H3q57U7UmJ+L06uapP4ps4kFuwPYu
+ vtK9aqO0=
+X-Gm-Gg: AZFdTZeb9KlzYMAgiCkU0+FhI4ujZhBsVuNsR907x2edaMOF0lcIA0aUXOlhE9C9DFr
+ Y6yQTcQPTCmuxQtgX2gUkvvG7Uc0Jv+IeLb2UFv+MdYCTv51us7alZhnmtXvbPr+Gq96BLRt+vh
+ ZBAPQxbgf4XwMQvVGQVlZNuWD1OpcSm70CFvcOBum4715AJKRDofq62oXzyckF3hZVh1B2/jHGj
+ 5flvVYVXH7Pb/eqgpq6PGoA7Kj+sytUpS6n77vGvTeeioB6NrY8n5d14wO5TCMKEEijVIipia1u
+ qHl2hnu2Bl4NiYoPmcKqe9E0b+JZPEdiSVneZa0UxFcOAadz6tMtb0xUHK+/ffFFQe/6VgW9tyB
+ JBmpVHogWHRWMKe4t/dQnh9L/EU6Epm4jP4+wiXfD5N9Gecw01boyNXMSpS4LquXBP32TYggDse
+ oy1DK+liDTLKY3i20AbYVg2vhv/7j1GQXsFaUSHrq7o6xSDEy/D5wwKu1OyMGBFVouv+rzgflP7
+ q+r2JO2hfCul4iLb1OVm/aTneqM/YlBOX3kkL8h4VH5pscuZ/0uLPLJ9UZZAXYMRmiu7LW7MgQ0
+ G9y5ee703A/1z+mnjjOksd+qs/bykfZZJXAZGOrMicUigZjIC55nPNyv9Vd/VJYc+JDyx1GY1XZ
+ JVTAMESIY66k9cN2y9rVhqR1HiEMb1Jk/LlaKKcwfe8a+
+X-Received: by 2002:aa7:d34c:0:b0:6ba:139c:47b2 with SMTP id
+ 4fb4d7f45d1cf-6be65f717e0mr2687873a12.25.1796906758094; 
+ Thu, 10 Dec 2026 04:45:58 -0800 (PST)
 Received: from localhost.localdomain ([46.189.47.18])
  by smtp.gmail.com with ESMTPSA id
- 4fb4d7f45d1cf-6be666408e2sm1702551a12.15.2026.12.10.04.45.47
+ 4fb4d7f45d1cf-6be666408e2sm1702551a12.15.2026.12.10.04.45.57
  (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Thu, 10 Dec 2026 04:45:48 -0800 (PST)
+ Thu, 10 Dec 2026 04:45:57 -0800 (PST)
 From: Mohamed Mediouni <mohamed.mediouni@linaro.org>
 To: qemu-devel@nongnu.org
 Cc: qemu-arm@nongnu.org, Peter Maydell <peter.maydell@linaro.org>,
  Mohamed Mediouni <mohamed.mediouni@linaro.org>
-Subject: [PATCH 00/10] Armv8.1-M PACBTI support
-Date: Thu, 10 Dec 2026 13:45:35 +0100
-Message-ID: <20261210124545.79727-1-mohamed.mediouni@linaro.org>
+Subject: [PATCH 07/10] target/arm: m_helper: CONTROL and EPSR for BTI
+Date: Thu, 10 Dec 2026 13:45:42 +0100
+Message-ID: <20261210124545.79727-8-mohamed.mediouni@linaro.org>
 X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261210124545.79727-1-mohamed.mediouni@linaro.org>
+References: <20261210124545.79727-1-mohamed.mediouni@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::530;
- envelope-from=mohamed.mediouni@linaro.org; helo=mail-ed1-x530.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::535;
+ envelope-from=mohamed.mediouni@linaro.org; helo=mail-ed1-x535.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -98,59 +100,105 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNWANTED_LANGUAGE_BODY,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Based-on: <20261030194318.319310-1-richard.henderson@linaro.org>
+Signed-off-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
+---
+ target/arm/internals.h    |  2 ++
+ target/arm/tcg/m_helper.c | 22 +++++++++++++++-------
+ 2 files changed, 17 insertions(+), 7 deletions(-)
 
-Add Armv8.1-M PAC and BTI support.
-
-PAC uses the QARMA3 cipher and pauth_helper is also
-now used on Cortex-M.
-
-BTI is also supported, although I'm not quite sure if I have full
-coverage/am handling B properly across transitions...
-
-This was tested with NuttX on its AN547 target, with that
-last do-not-merge patch combined with a NuttX Cortex-M85 configuration.
-
-And on the gdbstub integration: Should the gdbstub get the priv view
-instead of the visible one of CONTROL?
-
-Mohamed Mediouni (8):
-  target-arm: tcg: add PAC key MSR handling
-  target/arm: aarch32: add BTI tracking for tbflags
-  target/arm: aarch32: make arm_v7m_mrs_control aware of priv level
-  target/arm: aarch32: add tbflags_invalid
-  target/arm: m_helper: CONTROL and EPSR for BTI
-  target/arm: translate: BTI implementation
-  target/arm: cpu-v7m: expose PACBTI on Cortex-M85
-  [do not merge]: hack for testing
-
-Torbjörn SVENSSON (2):
-  target/arm/tcg: add PAC related instructions
-  target/arm: implement v8.1-m PAC support
-
- hw/arm/armsse.c               |   2 +-
- hw/arm/mps2-tz.c              |   4 +-
- target/arm/cpu-features.h     |   6 +
- target/arm/cpu.h              |  19 ++-
- target/arm/gdbstub.c          |   3 +-
- target/arm/internals.h        |   6 +-
- target/arm/tcg/cpu-v7m.c      |   9 +-
- target/arm/tcg/helper-defs.h  |   2 +
- target/arm/tcg/hflags.c       |   4 +
- target/arm/tcg/m_helper.c     | 144 +++++++++++++++++++-
- target/arm/tcg/meson.build    |   2 +-
- target/arm/tcg/pauth_helper.c |  27 +++-
- target/arm/tcg/t32.decode     |  21 ++-
- target/arm/tcg/translate.c    | 245 +++++++++++++++++++++++++++++++++-
- 14 files changed, 469 insertions(+), 25 deletions(-)
-
+diff --git a/target/arm/internals.h b/target/arm/internals.h
+index 8bdcae3098..cd0f27ca0d 100644
+--- a/target/arm/internals.h
++++ b/target/arm/internals.h
+@@ -93,6 +93,8 @@ FIELD(V7M_CONTROL, NPRIV, 0, 1)
+ FIELD(V7M_CONTROL, SPSEL, 1, 1)
+ FIELD(V7M_CONTROL, FPCA, 2, 1)
+ FIELD(V7M_CONTROL, SFPA, 3, 1)
++FIELD(V7M_CONTROL, BTI_EN, 4, 1)
++FIELD(V7M_CONTROL, UBTI_EN, 5, 1)
+ FIELD(V7M_CONTROL, PAC_EN, 6, 1)
+ FIELD(V7M_CONTROL, UPAC_EN, 7, 1)
+ 
+diff --git a/target/arm/tcg/m_helper.c b/target/arm/tcg/m_helper.c
+index 3740057204..9eb42398a5 100644
+--- a/target/arm/tcg/m_helper.c
++++ b/target/arm/tcg/m_helper.c
+@@ -67,6 +67,12 @@ uint32_t arm_v7m_mrs_control(CPUARMState *env, uint32_t secure, unsigned el)
+         /* SFPA is RAZ/WI from NS; FPCA is stored in the M_REG_S bank */
+         value |= env->v7m.control[M_REG_S] & R_V7M_CONTROL_FPCA_MASK;
+     }
++
++    if (el) {
++        value &= ~(R_V7M_CONTROL_BTI_EN_MASK | R_V7M_CONTROL_UBTI_EN_MASK);
++        value |= env->v7m.control[secure] & R_V7M_CONTROL_UBTI_EN_MASK;
++    }
++
+     return value;
+ }
+ 
+@@ -96,7 +102,7 @@ uint32_t HELPER(v7m_mrs)(CPUARMState *env, uint32_t reg)
+     case 0 ... 7: /* xPSR sub-fields */
+         return v7m_mrs_xpsr(env, reg, 0);
+     case 20: /* CONTROL */
+-        return arm_v7m_mrs_control(env, 0);
++        return arm_v7m_mrs_control(env, 0, 0);
+     default:
+         /* Unprivileged reads others as zero.  */
+         return 0;
+@@ -2193,7 +2199,7 @@ static bool v7m_handle_execute_nsc(ARMCPU *cpu)
+     env->regs[14] &= ~1;
+     env->v7m.control[M_REG_S] &= ~R_V7M_CONTROL_SFPA_MASK;
+     switch_v7m_security_state(env, true);
+-    xpsr_write(env, 0, XPSR_IT);
++    xpsr_write(env, 0, XPSR_IT | XPSR_B);
+     env->regs[15] += 4;
+     arm_rebuild_hflags(env);
+     return true;
+@@ -2460,7 +2466,7 @@ uint32_t HELPER(v7m_mrs)(CPUARMState *env, uint32_t reg)
+     case 0 ... 7: /* xPSR sub-fields */
+         return v7m_mrs_xpsr(env, reg, el);
+     case 20: /* CONTROL */
+-        return arm_v7m_mrs_control(env, env->v7m.secure);
++        return arm_v7m_mrs_control(env, env->v7m.secure, el);
+     case 0x94: /* CONTROL_NS */
+         /*
+          * We have to handle this here because unprivileged Secure code
+@@ -2671,10 +2677,11 @@ void HELPER(v7m_msr)(CPUARMState *env, uint32_t maskreg, uint32_t val)
+                 env->v7m.control[M_REG_S] |= val & R_V7M_CONTROL_FPCA_MASK;
+             }
+ 
+-            /* Only update PAC_EN / UPAC_EN if PACBTI is implemented. */
++            /* Only update (U)PAC_EN / (U)BTI_EN if PACBTI is implemented. */
+             if (cpu_isar_feature(aa32_m_pacbti, env_archcpu(env))) {
+                 uint32_t enable_mask =
+-                    R_V7M_CONTROL_PAC_EN_MASK | R_V7M_CONTROL_UPAC_EN_MASK;
++                    R_V7M_CONTROL_PAC_EN_MASK | R_V7M_CONTROL_UPAC_EN_MASK
++                    | R_V7M_CONTROL_BTI_EN_MASK | R_V7M_CONTROL_UBTI_EN_MASK;
+                 env->v7m.control[M_REG_NS] &= ~enable_mask;
+                 env->v7m.control[M_REG_NS] |= val & enable_mask;
+             }
+@@ -2851,10 +2858,11 @@ void HELPER(v7m_msr)(CPUARMState *env, uint32_t maskreg, uint32_t val)
+             }
+         }
+ 
+-        /* Only update PAC_EN / UPAC_EN if PACBTI is implemented. */
++        /* Only update (U)PAC_EN / (U)BTI_EN if PACBTI is implemented. */
+         if (cpu_isar_feature(aa32_m_pacbti, env_archcpu(env))) {
+             uint32_t enable_mask =
+-                R_V7M_CONTROL_PAC_EN_MASK | R_V7M_CONTROL_UPAC_EN_MASK;
++                R_V7M_CONTROL_PAC_EN_MASK | R_V7M_CONTROL_UPAC_EN_MASK
++                | R_V7M_CONTROL_BTI_EN_MASK | R_V7M_CONTROL_UBTI_EN_MASK;
+             env->v7m.control[env->v7m.secure] &= ~enable_mask;
+             env->v7m.control[env->v7m.secure] |= val & enable_mask;
+         }
 -- 
 2.54.0 (Apple Git-157)
 
