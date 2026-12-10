@@ -1,110 +1,105 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EC05606A31A
-	for <qemu-devel@archiver.kernel.org>; Thu, 10 Dec 2026 02:16:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AD1C606A325
+	for <qemu-devel@archiver.kernel.org>; Thu, 10 Dec 2026 02:38:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dryad.technology header.i=@dryad.technology header.a=rsa-sha256 header.s=fm1 header.b=t5YpyLYW;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=OUZprSze
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EMCYoUo6
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbThU-0005Y4-Tz; Wed, 09 Dec 2026 21:16:05 -0500
+	id 1xbU2D-0000lH-40; Wed, 09 Dec 2026 21:37:29 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mcc@dryad.technology>)
- id 1xbThH-0005Wy-H5
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 21:15:54 -0500
-Received: from flow-a8-smtp.messagingengine.com ([103.168.172.143])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mcc@dryad.technology>)
- id 1xbThF-0003MC-Hg
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 21:15:51 -0500
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
- by mailflow.phl.internal (Postfix) with ESMTP id DBA611381AC7
- for <qemu-devel@nongnu.org>; Wed,  9 Dec 2026 21:15:43 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
- by ams-compute-02.internal (MEProxy); Wed, 09 Dec 2026 21:15:44 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- dryad.technology; h=cc:content-type:content-type:date:date:from
- :from:in-reply-to:message-id:mime-version:reply-to:subject
- :subject:to:to; s=fm1; t=1796868943; x=1796872543; bh=Y/046j5kOc
- HIBFE5leD+vZyP9LGr3nG8VIxWM5MQqd8=; b=t5YpyLYWQkc2Op4oqwIIE8wccJ
- qokkGewTJ2w6GhNOVHZ+Tty0aRG6bSMQvwy19GCL9rQ6cPwg0bokf/W1LD1nc/wH
- f3jq8Vv8kuabsOI7T5GdDj1MMKNd0OHpUcSSUmdGDJYR01A4gh8P35rte4i2O8UD
- WFDZIB/DvVHyj77mzx+eK5zABeq9x/0N/fIT2iR3W6Di4C4AelNnm9iANA530yFf
- UfD2oRJ4Lyx7u9T0WVatM2S38mx99q7fOoOCE0hTIedu/hgvd822v1KR3Rx5EAfM
- zmq1fUAQkZCejL3oF+DzOh8KojMnDSSTb+O7HwiRuSmMR1XgI2cOhDKKnGgw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:content-type:content-type:date:date
- :feedback-id:feedback-id:from:from:in-reply-to:message-id
- :mime-version:reply-to:subject:subject:to:to:x-me-proxy
- :x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796868943; x=
- 1796872543; bh=Y/046j5kOcHIBFE5leD+vZyP9LGr3nG8VIxWM5MQqd8=; b=O
- UZprSzeD2eEFnz8FOIJby6o+kjaQ54stkWZWZnaBA05Z2kBoo8kSJRCa3HpuPNLP
- zpt73YD90hKn21yi7zJSJytREwSQehnxIAY7iYN7YWjqUGiAsQz3DBe9iR8um+51
- dk49vdKDup3y79vKUPO2sK+757k16no1rwUsbzRC71niacxGG/nWkTzEoQNA0VTs
- lLlcpQysUgno6pM6Gy1PsK6FX2NM/1HWrQjWK6EPS9Ys3C65k/Ajb7cbf3uyip0o
- FD27Xs0+/IjRuDlAXJx7Svw/DAzx6NznitPDwPPjq+eoRdtiSqsRQBLqPOJ4oXn7
- mXGU9d4I/Pu71SizI15iQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
- repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
- action=sign d=dryad.technology a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796868943; d=dryad.technology;
- mf=PG1jY0BkcnlhZC50ZWNobm9sb2d5Pg==;
- rt=PHFlbXUtZGV2ZWxAbm9uZ251Lm9yZz4=;
- s=fm1:rsa-sha256:bRDf4YqFhLBLaxVgmahQptI2I72nO8EH2ipMtNIfvjv5PxI
- 2hhm74GUV4sPmZJXu7JSz8MxR9aSqrGrLTkfZC4cWH7WIJHZL9P0qpImwOFTDMWv
- lEfraTtjD4o5cVQOh7RwhQLsbs1JUw9kHffxaNwhjBofcK2QW7Q0GnCUKH3sNEVq
- Y4XKXggxSLtnm+0MEsclltj3kQBrov9/e9HgkJ4Lgt8ug1K628qMn8n9cAwSfvxP
- Ez1fqFbFR4+xBYqBbZzqZK7bQsHZkkUM9trJAMPw7Fj5IV2RKnyDosJPeDZ1l+Zg
- fjgUXAyQmW6GW3KHmyJY0DAZ279cRdzkBrjHGfA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
- repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
- action=mi-m=1; hc=8;
- hn=content-type,date,feedback-id,from,message-id,mime-version,
- subject,to;
-Message-Instance: m=1;
- h=sha256:Ua/WyIBMzEoPIeQ4gH4djqWWBHISiKJedYOYGW5h1Dw=:Y/046j5kOcHIBFE5leD+vZyP9LGr3nG8VIxWM5MQqd8=;
-X-ME-Sender: <xms:TQsaa5a6lhHroCgGXfJPzcEJ5CcLKI83Ng8kd1byyLBafhtZWUu9og>
- <xme:TQsaa7MJp9prqFu-jAMFL_SbvGjfSDIg8UwGHua688yGPBEBSZ7imfpKD67Q-eIQV
- _59oA1gl6_rvWbbg2O_ngPTdb4mvJ2nNsja0M0CbRLrN7ZiSkhYRFYo>
-X-ME-Proxy-Cause: dmFkZTElp3Yn5/1czNAEvAgGZZUfAoEBF/aAi+TZ5MAUwiI+CCbBJmMI14v+TQMPRYPZLp
- sO6UeYcHhONsHb6m9Ib3JGQ55LybISs4mcOe/i3UNOSXxNSeqy9VI69p3j+SDEf7t7GAU6
- 0c0zLLi8QOiXc6DiuVz+GS7/VfEAOUtwqOwR0Ze21IRx19YOAP75jw7IuukBnJCrUgO2y5
- hWhOLbbcXLNbbmr6xZ1ydxXGD8XxL4QTzIyZMIENGEAtoJi+y00IAYigrQ21dOVXc4HxzH
- FbLABV8bR+w/CwY60LvOzSdyE2Q+Yg3bJ0/fLAsR9S1uEd+hglTagYWIYDhGTX60xvQ0Qq
- D9KHzA6CVAjsRMXXRRWCiIqb8smfJnCd5wcaUE8826UmIiq5BLz5T4Jb+gdRGQ8k61Obaj
- qjoSymb6XGklLIoov0GLqkDovwHSfWai9bp1uQFZVnDR7QAJ3rJD6urVgtig5risEgJI1M
- VG7oM+j/VSeA9Fnx/KbAcLOygxXwBy4Oj1tE9VSKhfvKYwhvAW+5I3OYpH4o1mZiC07IDd
- ZtGBA2C4lPra4wzJnpIShFZ+swKlaX8VcEN6mt+ayIkLmizv9MENnUcWfDFGTpLFrbr6NP
- 7ECqc8Xni+8V6guP2oyDPGRyQHBKH/2l4nKkd0GrlCjs0dqJRR795qdYV7+A
-X-ME-Proxy: <xmx:Tgsaa28CXfBqeb5AUMI4jIRbP3VXD9j0cPZV1L-ifOq6223KftTSkQ>
- <xmx:Tgsaa9rXvQ4I3CT20TBUTBM2hEspaY7jrh824nnCRByWMMn3CcOk8w>
- <xmx:Tgsaaxov3Vv0k1kgZqgAn51Z2LRV4uad--jalC5S3bOlfySBbL5G8A>
- <xmx:Tgsaaznr6zVfPcedN5h_4Ld4K95bJRhlJORBB-yrDoyUkGfUlaRGVA>
- <xmx:Tgsaax0Kz3gyr4dPjdWAhtL9QXpbtyCIfJ8F_RWEN21FqrFMT3rIbeR0>
-Feedback-ID: ic0c04a96:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
- id 99010F8009C; Wed,  9 Dec 2026 21:15:41 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+ (Exim 4.90_1) (envelope-from <mattst88@gmail.com>)
+ id 1xbU2B-0000kz-Lg
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 21:37:27 -0500
+Received: from mail-yw1-x112a.google.com ([2607:f8b0:4864:20::112a])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <mattst88@gmail.com>)
+ id 1xbU29-0007tc-OY
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 21:37:27 -0500
+Received: by mail-yw1-x112a.google.com with SMTP id
+ 00721157ae682-8b51389f58cso1597357b3.3
+ for <qemu-devel@nongnu.org>; Wed, 09 Dec 2026 18:37:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796870244; x=1797475044; darn=nongnu.org;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=4XWQ9/qyim2lx4Wtt/KAEqK7hJzNFBb+pVuycIqvQ3U=;
+ b=EMCYoUo6nD9m4Iljy1LRdvdM9n9N4NhAY2ZXtYgjscPqPMm1yt96gTr74Fvm0GjHLT
+ XPHij8zB12PGvHE9Hr1coB1CPaqbQWqh2rjrPXOV/8NEv4XgFz+UaZyobpA3t1U2sv5E
+ DZ45BUlMZ5sdTHwUedByaWjdnEwFWD6oSCHWZNsvQCXg39dMBzOwMjgZEbvC87zL/HAB
+ oXtTqsXLzO8NXX+DLVLel7v1jQj+UHxzdTPkXCvk3gW+NB4xY6RGKM5mj2th7KMP0GB1
+ CLffvKfL37gbgrar7Ym25XiAaGkeHPrfzo3Kqe15HY5AXLqaFg0lU+xNlXs3WchLVUzC
+ 68Wg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796870244; x=1797475044;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=4XWQ9/qyim2lx4Wtt/KAEqK7hJzNFBb+pVuycIqvQ3U=;
+ b=MRE5o3R6MqD39O+3YMu4DuKUlG6aR3F9jABGQiVG2TiHusudm04PE1e7KqXiAHj8dh
+ OjPn23tJ2qmfBlKLYmnSxPRpTVOyaV8Z8us8JhMc4tVlWFE3fuRDXXrRYli3GzmTgfbe
+ PYu11Yx3edFuunGBs7sZFjwfzvpmVI+bxbo5sSCigna4spByU/i4kzxo+2Cs6kdMRebt
+ WjTl+RVVhJLfJcHWmAe6yLuyOnjX/Xdeb+ZAh7IH1Qm1ZDCT5/5q6M2qS/S/DqXgVe+7
+ BnUaZs+ifzwcq4LHjDhxFTwY0KOjE58OUGxfm24cGJsaCp0Q/OrdKjtSOqiYAcWmdw8k
+ vzVA==
+X-Gm-Message-State: APuU4Z8dkHIU8jkp9larI5OVAVofxSty0CqdKj9w2xTFpa82ZfsqnwQ2
+ KYd3xVd6U68vXPK9mQegFlQRZJSQeCgQxYRXjYXCjfTt5S0v3IFE7fN6tr8iiNZ2
+X-Gm-Gg: AZFdTZfkBgUeKPid3TmA1aPNTIpXzm6QrRaxRTu3TgMeR1ktzMiQIHLWKkNyRCyelB3
+ UCO3Gr65YDhgbYUpVCJX460XqZYjGPHR2dZ3oHqzKVZ6Ozx8ydvazwLlbS0LBcYcvbl/JFsf/Zb
+ z6X+532u7VydbztL04fS6eWwIURbzLtlVlULedZ5N5kIFqd21nuty/mZoBnNE6/EdkOK2tcvzph
+ YWmXwpOG0dZQR5VMaG2aNsIV7VHvHA0deGrMu5DgbSTEGZ1s4XtkznsDfrGAnWGgMg+q0BdcOeH
+ qKaIWE0O3g7tM6lQfgJz1vnhpnKjsc3K8MrW1SF2GM+2Pcc/HLk41K9vor3QNJD9r+PCh1jIzQw
+ rt4hzqaj+jwwZLnS8eNymWpdKJaydvzPO8gSqb7O+SOzRtWkljr9nhqG9usn5+jWIUtcubJRsW1
+ PssJbhaMCxN7Xp6Ji+NaAosHsgohEWebCyVWbPjUW7bTjzbm6zpJKwnXIf0/laTFRgOuSgCdiZi
+ mwoUDHKW2HAwhHj17/U/K88fG1BXyM/nIBSC0Kd6CoteDiHO+ic6kItQvaia6UUMbCL+dK7bndL
+ 93pefxA1GYYuzuFNdvqPeVtiUQmc53JS0UqieHhidhNYJ2ofL2D+ycEGc5XqzqWzIogD2X1qIR4
+ K3RAh42fPKXXOM+W7fiawINnqiT+j9PdfQG/z2Ah5kjEuZDICmq6yQDbr4xL0CRw=
+X-Received: by 2002:a05:690c:ec9:b0:8b3:4b09:f4ef with SMTP id
+ 00721157ae682-8b7358e7f7dmr19440217b3.13.1796870244383; 
+ Wed, 09 Dec 2026 18:37:24 -0800 (PST)
+Received: from localhost ([2600:1702:7a90:6f9f:8bc4:8aec:108d:7a04])
+ by smtp.gmail.com with ESMTPSA id
+ 00721157ae682-8b7366ae766sm18651527b3.24.2026.12.09.18.37.22
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 09 Dec 2026 18:37:22 -0800 (PST)
+From: Matt Turner <mattst88@gmail.com>
+Date: Wed, 09 Dec 2026 21:37:18 -0500
+Subject: [PATCH 2/3] target/alpha: Determine tininess from the delivered result
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 21:15:21 -0500
-From: "Andi McClure" <mcc@dryad.technology>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261209-alpha-fpcr-status-s-v1-2-c5ad1d876ad8@gmail.com>
+References: <20261209-alpha-fpcr-status-s-v1-0-c5ad1d876ad8@gmail.com>
+In-Reply-To: <20261209-alpha-fpcr-status-s-v1-0-c5ad1d876ad8@gmail.com>
 To: qemu-devel@nongnu.org
-Message-Id: <873fe5dd-8b68-4d23-a036-91cf76bcc395@app.fastmail.com>
-Subject: Correct steps for modifying qemu command-line arguments?
-Content-Type: multipart/alternative;
- boundary=fb69ec0fff9d8b328ce9176e5ae4d5f08594e376
-Received-SPF: pass client-ip=103.168.172.143;
- envelope-from=mcc@dryad.technology; helo=flow-a8-smtp.messagingengine.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, HTML_MESSAGE=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
+Cc: Richard Henderson <richard.henderson@linaro.org>, 
+ Helge Deller <deller@gmx.de>, Matt Turner <mattst88@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5593; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=EG5hjZGxp1/dlam6kiE8YxGicdw5KjSQOPXY0rUJ2IE=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLKlBGLMnKR3s11dpFCoEavVL5PrYRK1plXgpfEk6XuvD
+ HcuXmXU8ZGFQYyLYaaYIkvcekWWWW07lvqclv4FM4eVCWSItEgDAxCwMPDlJuaVGukY6ZlqG+oZ
+ Ahk6RvEQOT0Gjczi4tLUIt20giKHvPySxJLM/LxivfyC1LyC9AK9tMy0koyM/KLiVKARenmpJaa
+ ujm5GhgYmlo4WZk4WjqYmzs5Ohk5ujo7Ork5GluYmBs6WjiauluYMXJwCMNdcZ2Zk6LeqOp36wG
+ LrU2c2jbVFHJ8t3mqGN307tP7Uhf4FLu+8kxgZ5h3XPqkhdHHSeS89ZmOnZ/l+B4POJZwKZ8/Ks
+ 16jv+YnCwA=
+X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
+ fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
+Received-SPF: pass client-ip=2607:f8b0:4864:20::112a;
+ envelope-from=mattst88@gmail.com; helo=mail-yw1-x112a.google.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
+X-Spam_bar: -
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -117,66 +112,174 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---fb69ec0fff9d8b328ce9176e5ae4d5f08594e376
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Alpha raises underflow only if the result it delivers is tiny.
+softfloat implements IEEE 754 tininess after rounding, which rounds as
+if the exponent range were unbounded.  The two disagree about a result
+that rounds up to the smallest normal:
 
-I am interested in writing a patch that would involve making a modificat=
-ion to the qemu launch arguments (specifically the "sub-arguments" like =
--display gtk,subarguments=3Dgohere . I am trying to tackle Gitlab work i=
-tem qemu#4824).
+  0x4p-1024 / 0x1.0000000000001p+0 in FE_UPWARD = 0x4p-1024
 
-It appears that a single argument change requires alterations in various=
- places, and I am not sure I have found them all. The fragments I've fou=
-nd so far are:
+The binade below DBL_MIN has a finer spacing than the denormals, so
+with an unbounded exponent the quotient rounds to a value below
+DBL_MIN and softfloat raises underflow.  Alpha does not.  glibc marks
+math/test-float32x-float64-div as XFAIL on Alpha because of this
+(glibc commit a32db99a38), and under qemu that test unexpectedly
+passes.
 
-- `qemu/qemu-options.hx` - sphinx documentation and --help generated fro=
-m this
-- relevant file in `qapi/` (see `docs/devel/qapi-code-gen.md` for format=
-) - generates the options structs and command line parser (plus controls=
- for the qapi control socket)
-- file which interprets the args structure you created/modified in qapi
+Drop underflow when the delivered result is normal.  Only the S and T
+format add, sub, mul, div and cvtts helpers can underflow, so only
+they get the check.
 
-Are there other files that should be modified?
+A denormal operand is different.  Unless DNZ is set it traps for
+software completion, and the kernel's math-emu computes the result.
+Since Linux commit b74843b38da8 ("alpha: determine tininess after
+rounding in the FP emulation") math-emu detects tininess after
+rounding, as softfloat does, so it raises underflow here:
 
-If I can get answers on this I may try to submit a docs/devel/arguments.=
-md because the "qapi" part was not obvious (qapi-code-gen.rst doesn't hi=
-nt the system is related to arguments)
+  0x3.ffffffffffffcp-1024 / 0x1.fffffffffffffp-1 in FE_UPWARD
+    = 0x4p-1024, underflow
 
-Also, one other question=E2=80=94 does this mailing list require you to =
-be subscribed to send email to the list? I subscribed so I could send th=
-is but the volume is extremely heavy. It would be more convenient to jus=
-t read any replies on the web interface.
---fb69ec0fff9d8b328ce9176e5ae4d5f08594e376
-Content-Type: text/html; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+linux-user computes these results in the helper instead of trapping,
+so keep softfloat's underflow when a denormal operand was used.  In
+system mode a denormal operand traps before the helper runs, or is
+flushed to zero if DNZ is set.
 
-<!DOCTYPE html><html><head><title></title></head><body><div>I am interes=
-ted in writing a patch that would involve making a modification to the q=
-emu launch arguments (specifically the "sub-arguments" like -display gtk=
-,subarguments=3Dgohere . I am trying to tackle Gitlab work item qemu#482=
-4).</div><div><br></div><div>It appears that a single argument change re=
-quires alterations in various places, and I am not sure I have found the=
-m all. The fragments I've found so far are:</div><div><br></div><div>- `=
-qemu/qemu-options.hx` - sphinx documentation and --help generated from t=
-his</div><div>- relevant file in `qapi/` (see `docs/devel/qapi-code-gen.=
-md` for format) - generates the options structs and command line parser =
-(plus controls for the qapi control socket)</div><div>- file which inter=
-prets the args structure you created/modified in qapi</div><div><br></di=
-v><div>Are there other files that should be modified?</div><div><br></di=
-v><div>If I can get answers on this I may try to submit a docs/devel/arg=
-uments.md because the "qapi" part was not obvious (qapi-code-gen.rst doe=
-sn't hint the system is related to arguments)</div><div><br></div><div>A=
-lso, one other question=E2=80=94 does this mailing list require you to b=
-e subscribed to send email to the list? I subscribed so I could send thi=
-s but the volume is extremely heavy. It would be more convenient to just=
- read any replies on the web interface.</div></body></html>
---fb69ec0fff9d8b328ce9176e5ae4d5f08594e376--
+Signed-off-by: Matt Turner <mattst88@gmail.com>
+---
+ target/alpha/fpu_helper.c | 47 ++++++++++++++++++++++++++++++++++++++---------
+ 1 file changed, 38 insertions(+), 9 deletions(-)
+
+diff --git a/target/alpha/fpu_helper.c b/target/alpha/fpu_helper.c
+index 7ca3e18a4f..ba46a6e85e 100644
+--- a/target/alpha/fpu_helper.c
++++ b/target/alpha/fpu_helper.c
+@@ -55,6 +55,35 @@ static uint32_t soft_to_fpcr_exc(CPUAlphaState *env)
+     return ret;
+ }
+ 
++/*
++ * Alpha raises underflow only if the delivered result is tiny.  A denormal
++ * operand traps to the kernel's software completion instead, which detects
++ * tininess after rounding as softfloat does.
++ */
++static void fp_result_exc(CPUAlphaState *env, bool normal)
++{
++    bool denorm = get_float_exception_flags(&FP_STATUS)
++                  & float_flag_input_denormal_used;
++    uint32_t ret = soft_to_fpcr_exc(env);
++
++    if (normal && !denorm) {
++        ret &= ~FPCR_UNF;
++    }
++    env->error_code = ret;
++}
++
++static float32 s_result(CPUAlphaState *env, float32 r)
++{
++    fp_result_exc(env, float32_is_normal(r));
++    return r;
++}
++
++static float64 t_result(CPUAlphaState *env, float64 r)
++{
++    fp_result_exc(env, float64_is_normal(r));
++    return r;
++}
++
+ static void fp_exc_raise1(CPUAlphaState *env, uintptr_t retaddr,
+                           uint32_t exc, uint32_t regno, uint32_t hw_exc)
+ {
+@@ -222,7 +251,7 @@ uint64_t HELPER(adds)(CPUAlphaState *env, uint64_t a, uint64_t b)
+     fa = s_to_float32(a);
+     fb = s_to_float32(b);
+     fr = float32_add(fa, fb, &FP_STATUS);
+-    env->error_code = soft_to_fpcr_exc(env);
++    fr = s_result(env, fr);
+ 
+     return float32_to_s(fr);
+ }
+@@ -234,7 +263,7 @@ uint64_t HELPER(subs)(CPUAlphaState *env, uint64_t a, uint64_t b)
+     fa = s_to_float32(a);
+     fb = s_to_float32(b);
+     fr = float32_sub(fa, fb, &FP_STATUS);
+-    env->error_code = soft_to_fpcr_exc(env);
++    fr = s_result(env, fr);
+ 
+     return float32_to_s(fr);
+ }
+@@ -246,7 +275,7 @@ uint64_t HELPER(muls)(CPUAlphaState *env, uint64_t a, uint64_t b)
+     fa = s_to_float32(a);
+     fb = s_to_float32(b);
+     fr = float32_mul(fa, fb, &FP_STATUS);
+-    env->error_code = soft_to_fpcr_exc(env);
++    fr = s_result(env, fr);
+ 
+     return float32_to_s(fr);
+ }
+@@ -258,7 +287,7 @@ uint64_t HELPER(divs)(CPUAlphaState *env, uint64_t a, uint64_t b)
+     fa = s_to_float32(a);
+     fb = s_to_float32(b);
+     fr = float32_div(fa, fb, &FP_STATUS);
+-    env->error_code = soft_to_fpcr_exc(env);
++    fr = s_result(env, fr);
+ 
+     return float32_to_s(fr);
+ }
+@@ -299,7 +328,7 @@ uint64_t HELPER(addt)(CPUAlphaState *env, uint64_t a, uint64_t b)
+     fa = t_to_float64(a);
+     fb = t_to_float64(b);
+     fr = float64_add(fa, fb, &FP_STATUS);
+-    env->error_code = soft_to_fpcr_exc(env);
++    fr = t_result(env, fr);
+ 
+     return float64_to_t(fr);
+ }
+@@ -311,7 +340,7 @@ uint64_t HELPER(subt)(CPUAlphaState *env, uint64_t a, uint64_t b)
+     fa = t_to_float64(a);
+     fb = t_to_float64(b);
+     fr = float64_sub(fa, fb, &FP_STATUS);
+-    env->error_code = soft_to_fpcr_exc(env);
++    fr = t_result(env, fr);
+ 
+     return float64_to_t(fr);
+ }
+@@ -323,7 +352,7 @@ uint64_t HELPER(mult)(CPUAlphaState *env, uint64_t a, uint64_t b)
+     fa = t_to_float64(a);
+     fb = t_to_float64(b);
+     fr = float64_mul(fa, fb, &FP_STATUS);
+-    env->error_code = soft_to_fpcr_exc(env);
++    fr = t_result(env, fr);
+ 
+     return float64_to_t(fr);
+ }
+@@ -335,7 +364,7 @@ uint64_t HELPER(divt)(CPUAlphaState *env, uint64_t a, uint64_t b)
+     fa = t_to_float64(a);
+     fb = t_to_float64(b);
+     fr = float64_div(fa, fb, &FP_STATUS);
+-    env->error_code = soft_to_fpcr_exc(env);
++    fr = t_result(env, fr);
+ 
+     return float64_to_t(fr);
+ }
+@@ -424,7 +453,7 @@ uint64_t HELPER(cvtts)(CPUAlphaState *env, uint64_t a)
+ 
+     fa = t_to_float64(a);
+     fr = float64_to_float32(fa, &FP_STATUS);
+-    env->error_code = soft_to_fpcr_exc(env);
++    fr = s_result(env, fr);
+ 
+     return float32_to_s(fr);
+ }
+
+-- 
+2.56.1
+
 
