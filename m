@@ -1,152 +1,97 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCFA9606A31A
-	for <qemu-devel@archiver.kernel.org>; Thu, 10 Dec 2026 16:24:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75BF4606A31A
+	for <qemu-devel@archiver.kernel.org>; Thu, 10 Dec 2026 16:33:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=INhUC5vv;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Z5i1nzYq
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=XIHh7jPr
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbgwK-0001Ig-GU; Thu, 10 Dec 2026 11:24:16 -0500
+	id 1xbh4y-00046z-H9; Thu, 10 Dec 2026 11:33:12 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
- id 1xbgwI-0001De-9O
- for qemu-devel@nongnu.org; Thu, 10 Dec 2026 11:24:14 -0500
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
- id 1xbgwG-00068G-0S
- for qemu-devel@nongnu.org; Thu, 10 Dec 2026 11:24:13 -0500
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BADKCSU099152
- for <qemu-devel@nongnu.org>; Thu, 10 Dec 2026 16:24:10 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- 8ajEk4CNaUWfRyFCEp0pYk7NfmXeGZKuOsLshtQXmow=; b=INhUC5vvsAwNyKPf
- rnDs+mgCMl8ntXshklVWIGMTLHvY5/SxmneUY4PRtfNyIFNH5h5zzNmMR4oYAQdj
- RzRiNbbtxF1bSgPYnqyeq1bCR7cbq6AtL3kCdOfBW4zE82YpSEGB+hiHQQz0j0oY
- Z2DMCSO5rGuUozzG4IhZ+GSq6xkk5Z/wdIbPLGYVd8J6Yhutm0f3/N7lw4E0NK1g
- u6dABXEj6/oPvRtQrcz81Fy5kLce+J2LCkmnsj1rjIJsns8plmMVJH1tP6DBQd10
- Zp4VR7yR3qmt499Oq21dinMek6hH3KsCzPZcVv1WsBc3Ata268upe6xLsffSHl4u
- 05nZFQ==
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com
- [74.125.82.200])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfqngj9bp-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Thu, 10 Dec 2026 16:24:09 +0000 (GMT)
-Received: by mail-dy1-f200.google.com with SMTP id
- 5a478bee46e88-386c3309469so3759621eec.0
- for <qemu-devel@nongnu.org>; Thu, 10 Dec 2026 08:24:09 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
+ id 1xbh4v-00046Q-0P
+ for qemu-devel@nongnu.org; Thu, 10 Dec 2026 11:33:09 -0500
+Received: from mail-wr1-x42b.google.com ([2a00:1450:4864:20::42b])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
+ id 1xbh4s-0005WF-Qp
+ for qemu-devel@nongnu.org; Thu, 10 Dec 2026 11:33:08 -0500
+Received: by mail-wr1-x42b.google.com with SMTP id
+ ffacd0b85a97d-4a9be758734so1943002f8f.1
+ for <qemu-devel@nongnu.org>; Thu, 10 Dec 2026 08:33:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796919849; x=1797524649; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=8ajEk4CNaUWfRyFCEp0pYk7NfmXeGZKuOsLshtQXmow=;
- b=Z5i1nzYq1nAjSGHLiPOfG+ylype51eKfw7UT+TGGof4iGfYnzlvEQPD507DW8CS/Ta
- tAIfJBLcCRurvIoJuwwWbPhzf9+3IHDhoKZbjRLu1I1KQtsq6O44rO3hQr3cmKcK6x5x
- LlzfFA0GjBpZEclEvrL+4jHjx2eEsy9sg3771yBRsEGZHe4yQaQfVGDbprm+3WofWb/3
- ABfAj2AI5USu4IeVStQXZV4zlp8ytr7y3n5ZLfVGH+EFN5RxbcC/UMQwjD0iKOTKiXC2
- 7H/ktuY45oOyKHxnvE56cH1Y2x4a/x60Cbn3fAFrLs9ON9eyEUp+3RFwOvuXlIvnW197
- yYig==
+ d=linaro.org; s=google; t=1796920381; x=1797525181; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :user-agent:references:in-reply-to:subject:cc:to:from:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=lSLM4oSH2NGedUcq84G6vYPPSXJRHCuTdBDkSVCzg9s=;
+ b=XIHh7jPrK/jLsjyrJ8w76hW0fGJffGteirrPqBmQR66KeyT4uY4ykXvxa0iBU29PjF
+ W9JO3uBiPKkaV+rHpMGxBCcd/TTfHYknAEuw/84uVYtOQk/DpGQkn/+HGZds9qO25ZBL
+ gGj+gi0On6HXz1mpwboxb6YaYWL2HYhmt62SNeVD032sUIvKAEyXoZ5BPR24WNj4pKWt
+ mKI6nxawgCZiThTTVUixL+genks73Sv7mP+IdbFuTzpXXpUtL4vOmISIVNaid7zCtIZA
+ zrzgYS6eXc8gw2MGkdJYvu3Jk4pfIsJ/wFtNadyuALTj/QLOoap+rc7+ZIi4w0Q3pWHk
+ ay/A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796919849; x=1797524649;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=8ajEk4CNaUWfRyFCEp0pYk7NfmXeGZKuOsLshtQXmow=;
- b=zGNP+8EhwEKuwfmOFFE3yHUztBsNCPrdALU/MMhyvoBKgxNVKKpQ24FJfVWVN4tsXf
- VbXGUZunn7Y3P/u83zWHTtz//vvLRm282Bp0JRAJRoi8pjARkyRo74UcoMTxpI84PXKo
- +5WPQApz1hbtMuKCcgWu6inbeaxjWUB91J4BDedp9Lg6/SqPd3KeZq1DIl3qxnyopVLH
- n84sI0CmTzWQY1X4RRIb9/GJyIq2f3qOh5LLDr1DLpSu/04zPAIGahgtSQZyl8lm/28x
- 60vbnSREjrVBJkvVrQP0KFhxB0BeN2WH1Qk9PJTgP5CiaDKRVfrMpA7XESvDHA6v3CxQ
- NQMw==
-X-Gm-Message-State: AB4q+uHquTMwUTY/qv2DsvOYISnExtmjK+VRdevGnKd3J6ej2QfnqW9W
- r/8oxrzBBqKmVZsRTydouxTUmWTu21gZ3WeVlnUPyC95SKy5+xA+tC/Mqx6RKgzpEPOIip6n970
- fYwn3yx1q/SeALZ1NrqVWM7BI7uB+KIhNsLc1yDelPTNxRWO4Fcqmrzoxow==
-X-Gm-Gg: AZFdTZeiKrF+EHzEkGwUBJLNzbKWPEymllh+8JqrQUUBrJuoYmrg2DbhDlVqfGIdJFv
- 1ZOets7MggqwMpICWxGBMNzP33rdsNg3lG3BOLQK08muDPrcVrx4V70d3MA7oC0y64OK5A8b/Ol
- VIt9UMm2V+rBgrpak/QNPF8uqBDdXkLD3IzDKE1d3A8dVcBHKDEVBRJoFYlPZrXQIAE8WvO2//b
- s1e4yZQeFbTmOF4d0cE/mt/SkENpwtgrIVxoo0s50xJKxJhhccS3QlRbbnlBdVbche+fwBuTPK3
- ni9+ofWnCc+m9FkIi9dHD3fDQ5Y51wMP2kAzNf7wk7Aj3mswhX+GoImnSTSi9+8Srn0Ri/X9bsC
- Y68JPLiYCou4CmHPuPB0eXm1NLBp+2amkGraLK1EDs8qWJVHh6yinD1Sryyafgya8SZ38TSCX7f
- xn5bXke8DujRs2p7Zaq8DuCvnarWOjO799/Yu8kHHt0wM=
-X-Received: by 2002:a05:7301:5091:b0:386:ab5a:d3f6 with SMTP id
- 5a478bee46e88-389bc354ed7mr6160702eec.19.1796919848683; 
- Thu, 10 Dec 2026 08:24:08 -0800 (PST)
-X-Received: by 2002:a05:7301:5091:b0:386:ab5a:d3f6 with SMTP id
- 5a478bee46e88-389bc354ed7mr6160682eec.19.1796919848170; 
- Thu, 10 Dec 2026 08:24:08 -0800 (PST)
-Received: from [192.168.1.199] (192-80-163-190.dyn.novuscom.net.
- [192.80.163.190]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-389bef2683fsm22325534eec.9.2026.12.10.08.24.07
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 10 Dec 2026 08:24:07 -0800 (PST)
-Message-ID: <9f80b5f4-e793-4f14-8006-185dd575b05a@oss.qualcomm.com>
-Date: Thu, 10 Dec 2026 08:24:06 -0800
+ d=1e100.net; s=20260707; t=1796920381; x=1797525181;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :user-agent:references:in-reply-to:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=lSLM4oSH2NGedUcq84G6vYPPSXJRHCuTdBDkSVCzg9s=;
+ b=dfdY2UkWsIuJQl96oLn8BFS7Wnwyi4aYXO5BPt7lFZMYtGd6XuqDQbb76kYDJxaZZq
+ xcoqPZjB/3ZpiVgXRanpx/e3+1yNTNXQLQ+caRDZP9ZPL6YzwsRlwaBcVWo4raBKK6wL
+ 5NBEXk3nR/ZIuLUuYRLONwoKavLuNR0yOiXXblYpBrBM7nTxXrucaWLXyhrWC7DhaBUo
+ xlIRpmdrunnWJafcftRSfMObmNgdTclVskYjTuvkiAj6QPNsUu6fBMNDRiuR9FswWw4/
+ pZz0CBqizYXaOEiuF6HjYA6hO7cTGybhAHI2rqpZWHoGjp68nvjuN2y0m3sL4lbDuDxH
+ 2dAg==
+X-Gm-Message-State: APuU4Z/cGKJWNCMjQ4b1SB7aZhSCPdSD+nDASE1N6baDRdsqzjt8SOAD
+ KE0WytuPww6VuEocXCaXicc1JU0hdl8mpPgMJRWzKn3pWEYS+ts9ubP5TJ4s8RjqM7M=
+X-Gm-Gg: AZFdTZeGSCO/dSb9legdAm5ozNDGBLxjgDD5IRfalv2G6rv01V/C7e3hMxm1U/S/6gj
+ SQ3JAdBOZ2oTVub4NMUBwmDwfaFWWlxrhQlpYSgqv3lQACj6DhncXO4MHiomE5wle8KOuG2jtfo
+ f5P6+yEryqqj/SXStj+4o3bFV68ER05CitBGGrCmkbFu4xx6HmE7iSOFGY6NI8vkt3uDMHOxzPc
+ ykuE3biIMfPNdVmAtiWp6gToEPID4wksY1alNj8+LPGU5gBPtai1oxOqiRerHiB3h4eUoD2NSD8
+ /MLm4lt4bIUE5eBx2sBDbHxywAwEr+j69mkE9ZmwhAH22PcV95PiI9jjuaUi4zet6WuphPzAOFQ
+ ZJk1g3hEyb83L0FHSUmc40f5mRrI4mdniDAz0CoiKPTjkX4jApu1rYDXshuR36rSINQ5meQLE39
+ UQ5UmD50nY6Q7IAGq2haqpoAt+1dEmD1KMMWJsF40QfFZdHxoSJ9dXUvc+3cw/a5bvQ63uMZAfw
+ p1MCn+dYMHCWWAYJAQzQrz+2UT3A8FK683u9cvDtybNPaT+g5GO8lf7l4Con7sZPZU2ovktkluH
+ kaR/DQPRheYZpkDaAboYImFu1vnY/S8bn3sawsS40wZgOLW6fA==
+X-Received: by 2002:a05:600c:83c3:b0:4bc:22df:90b4 with SMTP id
+ 5b1f17b1804b1-4bc22df928bmr33746035e9.20.1796920380527; 
+ Thu, 10 Dec 2026 08:33:00 -0800 (PST)
+Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bc26f4a9f9sm941145e9.2.2026.12.10.08.32.58
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 10 Dec 2026 08:32:59 -0800 (PST)
+Received: from draig (localhost [IPv6:::1])
+ by draig.lan (Postfix) with ESMTP id 719E85F87A;
+ Thu, 10 Dec 2026 16:32:57 +0000 (GMT)
+From: =?utf-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
+To: Anthony Roberts <anthony.roberts@linaro.org>
+Cc: qemu-devel@nongnu.org,  Matheus Ferst <matheus.ferst@eldorado.org.br>,
+ Jason Wang <jasowangio@gmail.com>,  Stefan Weil <sw@weilnetz.de>
+Subject: Re: [PATCH] net/tap-win32.c: fix segmentation faults when multiple
+ -netdev tap are used
+In-Reply-To: <20261210132238.1208-1-anthony.roberts@linaro.org> (Anthony
+ Roberts's message of "Thu, 10 Dec 2026 13:21:31 +0000")
+References: <20261210132238.1208-1-anthony.roberts@linaro.org>
+User-Agent: mu4e 1.14.5-pre2; emacs 30.1
+Date: Thu, 10 Dec 2026 16:32:57 +0000
+Message-ID: <87jylhm6yu.fsf@draig.linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/15] heterogeneous: remove address_space_memory from
- hw/dma
-To: Peter Maydell <peter.maydell@linaro.org>,
- Mark Cave-Ayland <mark.caveayland@nutanix.com>
-Cc: qemu-devel@nongnu.org, Chao Liu <chao.liu@processmission.com>,
- Richard Henderson <richard.henderson@linaro.org>,
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
- =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- Paolo Bonzini <pbonzini@redhat.com>,
- "Edgar E. Iglesias" <edgar.iglesias@gmail.com>
-References: <20261208225801.1458801-1-pierrick.bouvier@oss.qualcomm.com>
- <7f076af9-6ec4-4df2-a88d-204a279f77e0@nutanix.com>
- <CAFEAcA-9Gt=a1cas_mi0dbdMDs3Ufis4C1xNWJR7qTVDMo+w9g@mail.gmail.com>
-From: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <CAFEAcA-9Gt=a1cas_mi0dbdMDs3Ufis4C1xNWJR7qTVDMo+w9g@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: Yqks1tb9V3VNNutpPlb8co86i6kvh71S
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2NSBTYWx0ZWRfX6IfUUuIrVhrE
- YPZV1VX1DXRnW1AQiduNphjwhzwbb+ZnGUAnVxmhHh3CMMQtMKuL8gDeAKWA4OiV0hkojSGmwO1
- evI4EfzAdJZgLkMcDRju9CL4LhE2W6Hv5RHDyr+PS+12d49d0M2m7ozNwTL6xfiP8cDdUSKSzP6
- PmL0Bzn6K52wviOLyh+WvnAKHfBIRtOqB+Et5JPVhDVxnMzELmT5Ewugu2HdQkx8LItbRRdr5/F
- Jee2HCWb1GNS6fR+qGIk0+K397Scscan1e2WtrYvAc1YlAwi447StcLFbNiCoWWMxnt6Mpw5XBY
- dPtXZWgWehPgu0e6LEpIOVkKjUTmOHJuiMwLnzsNZKbwbGBw/bU4rjP1qwpFBhKVqtJ0+4Ml2da
- TzO3yqOpy9caCewN/9oy4rrXiz40aitMHVUpPmxhNjhgRrumdDJzPQ6d3fJeysuu61BI6VCAt1d
- 0I9FZrW6RzdcE7NNOYw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2NSBTYWx0ZWRfX6dDofVyIFA1N
- Gz/dFSMSwGqKMZfYpTUQbRTJarNL0GTaRp2xCMKMVU6jg5VeGG6tKoNS5qud3iSw2lwjVodbt9M
- YxJC+X4n5yeEGhG4JD5mHsKzF671irQ=
-X-Proofpoint-GUID: Yqks1tb9V3VNNutpPlb8co86i6kvh71S
-X-Authority-Analysis: v=2.4 cv=S4ZMU4sP c=1 sm=1 tr=0 ts=6b1ad229 cx=c_pps
- a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=9852oil1ID9t5xBSyQ/BEA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=64Cc0HZtAAAA:8 a=n5vXyMS_RtFEujwECKoA:9 a=QEXdDO2ut3YA:10
- a=6Ab_bkdmUrQuMsNx7PHu:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 bulkscore=0 priorityscore=1501 suspectscore=0 malwarescore=0
- lowpriorityscore=0 impostorscore=0 spamscore=0 phishscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100065
-Received-SPF: pass client-ip=205.220.180.131;
- envelope-from=pierrick.bouvier@oss.qualcomm.com;
- helo=mx0b-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2a00:1450:4864:20::42b;
+ envelope-from=alex.bennee@linaro.org; helo=mail-wr1-x42b.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -159,78 +104,231 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/10/2026 2:26 AM, Peter Maydell wrote:
-> On Wed, 9 Dec 2026 at 12:25, Mark Cave-Ayland
-> <mark.caveayland@nutanix.com> wrote:
->>
->> On 08/12/2026 22:57, Pierrick Bouvier wrote:
->>
->>> This series is the first step to remove address_space_memory and
->>> physical_memory_{read,write} from the codebase. Indeed, with heterogeneous,
->>> there is no notion of global memory anymore.
->>> The long term goal is to get rid of get_system_memory also.
->>>
->>> The plan will be the following:
->>> - create a private address space for each device access global memory.
->>> - When device is non user creatable, pass global memory region as a mandatory
->>>    property. When device is user creatable, keep a fallback to create the address
->>>    space from get_system_memory().
->>> - Once all the devices converted, we can add a safeguard in get_system_memory()
->>>    as g_assert(!target_heterogeneous). At the moment, it's a "silent" fail, if
->>>    global memory is not set, you just get an empty address space.
->>
->> FWIW I think that this is moving in the right direction, although I'm
->> interested to debate whether each individual device needs its own
->> AddressSpace.
->>
->> During some of my previous modelling work, I've been thinking about
->> whether a BusState should always have its own AddressSpace which should
->> be inherited by each device (DeviceState) that is connected to it. This
->> was in the context of PCI and ISA buses on x86 but the same principle
->> should apply everywhere.
-> 
-> I think that where the bus we're modelling has a concept of "devices
-> on this bus can issue memory transactions", we should typically handle
-> that with bus-specific code. We already do that for PCI (usually device
-> use pci_dma_write() and friends, which work by getting the AddressSpace
-> for the PCI device using pci_get_address_space(); the AS is set up
-> appropriately so the devices (ideally at least) see what they ought
-> to see.)
-> 
-> Where the device we're modelling is just something that can issue
-> memory transactions and isn't on a particularly well-defined bus,
-> the best way to model that is for it to have its own AddressSpace
-> (initialized by passing it a MemoryRegion* that defines what it
-> can see). This is likely to be the case for anything that today we
-> model as a SysBus device. I think of this as the outgoing-transaction
-> equivalent to the "expose some MemoryRegions" interface that these
-> devices use for their incoming transactions. (The way an SoC or
-> board model can wire the MRs up is very roughly modelling an
-> "interconnect".)
-> 
-> And for a lot of bus types, the idea of an AddressSpace isn't
-> relevant: think of SCSI, or IDE. So baking the AddressSpace into
-> the BusState base class is probably not the way to go.
-> 
-> (For both incoming and outgoing sides, the support code in PCI
-> is working with ASes and MRs under the hood, and providing
-> bus-specific more convenient functions to the device.)
+Anthony Roberts <anthony.roberts@linaro.org> writes:
+
+> From: Matheus Ferst <matheus.ferst@eldorado.org.br>
 >
+> The static declaration of tap_overlapped does not work when multiple
+> "-netdev tap" are used, tap_win32_overlapped_init will be called with
+> the same struct but a different handler, and the already running thread
+> with tap_win32_thread_entry will have the semaphores and free lists
+> changed under its feet.
+>
+> Make tap_win32_overlapped_t a member of TAPState to be allocated with
+> qemu_new_net_client, and move out the tap_win32_overlapped_init and
+> CreateThread calls from tap_win32_open to tap_win32_init.
+>
+> Resolves: qemu-project/qemu#3314
 
-Thanks for the insight Peter.
+use the full link: https://gitlab.com/qemu-project/qemu/-/work_items/3314
 
-Regarding the current series (and its concerned devices), do you have
-suggestions on how to make it better?
-> thanks
-> -- PMM
+> Signed-off-by: Matheus Ferst <matheus.ferst@eldorado.org.br>
+> Reviewed-by: Anthony Roberts <anthony.roberts@linaro.org>
 
-Regards,
-Pierrick
+You should also add your own s-o-b when posting someone else's patch, e.g.:
+
+  [ANH: rebased]
+  Signed-of-by: A. Nother Hacker <another@hacker.org>
+
+> ---
+> This is a rebase of the original patch, which had no response.
+> (20260313194849.859579-1-matheus.ferst@eldorado.org.br)
+>
+> I have now reviewed/tested this as far as there is no longer a crash.
+
+Maybe a Tested-by: would be worth adding.
+
+>
+> I have not verified the virtio-net-device issue as detailed below,
+> but I suspect that it is a different bug to this one.
+>
+> Original message from author:
+>
+> I'm no longer seeing the segfaults with this patch, but I only have
+> connectivity when using the e1000 or virtio-net-pci devices. With
+> virtio-net-device (as shown in the issue with aarch64) I cannot ping
+> anything when two interfaces are used. I'm not sure if it's a problem
+> with this patch or a different problem, since it works with the other
+> devices.
+> ---
+>
+>  net/tap-win32.c | 47 +++++++++++++++++++++--------------------------
+>  1 file changed, 21 insertions(+), 26 deletions(-)
+>
+> diff --git a/net/tap-win32.c b/net/tap-win32.c
+> index 2fccfdbaac..60c334556f 100644
+> --- a/net/tap-win32.c
+> +++ b/net/tap-win32.c
+> @@ -114,8 +114,6 @@ typedef struct tap_win32_overlapped {
+>      tun_buffer_t* output_queue_back;
+>  } tap_win32_overlapped_t;
+>=20=20
+> -static tap_win32_overlapped_t tap_overlapped;
+> -
+>  static tun_buffer_t* get_buffer_from_free_list(tap_win32_overlapped_t* c=
+onst overlapped)
+>  {
+>      tun_buffer_t* buffer =3D NULL;
+> @@ -589,8 +587,7 @@ static void tap_win32_free_buffer(tap_win32_overlappe=
+d_t *overlapped,
+>      put_buffer_on_free_list(overlapped, buffer);
+>  }
+>=20=20
+> -static int tap_win32_open(tap_win32_overlapped_t **phandle,
+> -                          const char *preferred_name)
+> +static HANDLE tap_win32_open(const char *preferred_name)
+>  {
+>      g_autofree char *device_path =3D NULL;
+>      char device_guid[0x100];
+> @@ -604,7 +601,6 @@ static int tap_win32_open(tap_win32_overlapped_t **ph=
+andle,
+>          unsigned long debug;
+>      } version;
+>      DWORD version_len;
+> -    DWORD idThread;
+>=20=20
+>      if (preferred_name !=3D NULL) {
+>          snprintf(name_buffer, sizeof(name_buffer), "%s", preferred_name);
+> @@ -612,7 +608,7 @@ static int tap_win32_open(tap_win32_overlapped_t **ph=
+andle,
+>=20=20
+>      rc =3D get_device_guid(device_guid, sizeof(device_guid), name_buffer=
+, sizeof(name_buffer));
+>      if (rc)
+> -        return -1;
+> +        return INVALID_HANDLE_VALUE;
+
+I might have considered splitting the patch into two, the first to do
+the HANDLE changes and the second to move the structure into dynamically
+allocated memory. It would have kept the individual delta's down.
+
+However if no one else objects LGTM:
+
+Reviewed-by: Alex Benn=C3=A9e <alex.bennee@linaro.org>
+
+
+>=20=20
+>      device_path =3D g_strdup_printf("%s%s%s",
+>                USERMODEDEVICEDIR,
+> @@ -629,7 +625,7 @@ static int tap_win32_open(tap_win32_overlapped_t **ph=
+andle,
+>          0 );
+>=20=20
+>      if (handle =3D=3D INVALID_HANDLE_VALUE) {
+> -        return -1;
+> +        return INVALID_HANDLE_VALUE;
+>      }
+>=20=20
+>      bret =3D DeviceIoControl(handle, TAP_IOCTL_GET_VERSION,
+> @@ -638,34 +634,28 @@ static int tap_win32_open(tap_win32_overlapped_t **=
+phandle,
+>=20=20
+>      if (bret =3D=3D FALSE) {
+>          CloseHandle(handle);
+> -        return -1;
+> +        return INVALID_HANDLE_VALUE;
+>      }
+>=20=20
+>      if (!tap_win32_set_status(handle, TRUE)) {
+> -        return -1;
+> +        return INVALID_HANDLE_VALUE;
+>      }
+>=20=20
+> -    tap_win32_overlapped_init(&tap_overlapped, handle);
+> -
+> -    *phandle =3D &tap_overlapped;
+> -
+> -    CreateThread(NULL, 0, tap_win32_thread_entry,
+> -                 (LPVOID)&tap_overlapped, 0, &idThread);
+> -    return 0;
+> +    return handle;
+>  }
+>=20=20
+>  /********************************************/
+>=20=20
+>   typedef struct TAPState {
+>       NetClientState nc;
+> -     tap_win32_overlapped_t *handle;
+> +     tap_win32_overlapped_t tap_overlapped;
+>   } TAPState;
+>=20=20
+>  static void tap_cleanup(NetClientState *nc)
+>  {
+>      TAPState *s =3D DO_UPCAST(TAPState, nc, nc);
+>=20=20
+> -    qemu_del_wait_object(s->handle->tap_semaphore, NULL, NULL);
+> +    qemu_del_wait_object(s->tap_overlapped.tap_semaphore, NULL, NULL);
+>=20=20
+>      /* FIXME: need to kill thread and close file handle:
+>         tap_win32_close(s);
+> @@ -676,7 +666,7 @@ static ssize_t tap_receive(NetClientState *nc, const =
+uint8_t *buf, size_t size)
+>  {
+>      TAPState *s =3D DO_UPCAST(TAPState, nc, nc);
+>=20=20
+> -    return tap_win32_write(s->handle, buf, size);
+> +    return tap_win32_write(&s->tap_overlapped, buf, size);
+>  }
+>=20=20
+>  static void tap_win32_send(void *opaque)
+> @@ -686,10 +676,10 @@ static void tap_win32_send(void *opaque)
+>      int max_size =3D 4096;
+>      int size;
+>=20=20
+> -    size =3D tap_win32_read(s->handle, &buf, max_size);
+> +    size =3D tap_win32_read(&s->tap_overlapped, &buf, max_size);
+>      if (size > 0) {
+>          qemu_send_packet(&s->nc, buf, size);
+> -        tap_win32_free_buffer(s->handle, buf);
+> +        tap_win32_free_buffer(&s->tap_overlapped, buf);
+>      }
+>  }
+>=20=20
+> @@ -705,9 +695,11 @@ static int tap_win32_init(NetClientState *peer, cons=
+t char *model,
+>  {
+>      NetClientState *nc;
+>      TAPState *s;
+> -    tap_win32_overlapped_t *handle;
+> +    HANDLE handle;
+> +    DWORD idThread;
+>=20=20
+> -    if (tap_win32_open(&handle, ifname) < 0) {
+> +    handle =3D tap_win32_open(ifname);
+> +    if (handle =3D=3D INVALID_HANDLE_VALUE) {
+>          printf("tap: Could not open '%s'\n", ifname);
+>          return -1;
+>      }
+> @@ -716,11 +708,14 @@ static int tap_win32_init(NetClientState *peer, con=
+st char *model,
+>=20=20
+>      s =3D DO_UPCAST(TAPState, nc, nc);
+>=20=20
+> -    qemu_set_info_str(&s->nc, "tap: ifname=3D%s", ifname);
+> +    tap_win32_overlapped_init(&s->tap_overlapped, handle);
+> +
+> +    CreateThread(NULL, 0, tap_win32_thread_entry,
+> +                 (LPVOID)&s->tap_overlapped, 0, &idThread);
+>=20=20
+> -    s->handle =3D handle;
+> +    qemu_set_info_str(&s->nc, "tap: ifname=3D%s", ifname);
+>=20=20
+> -    qemu_add_wait_object(s->handle->tap_semaphore, tap_win32_send, s);
+> +    qemu_add_wait_object(s->tap_overlapped.tap_semaphore, tap_win32_send=
+, s);
+>=20=20
+>      return 0;
+>  }
+
+--=20
+Alex Benn=C3=A9e
+Virtualisation Tech Lead @ Linaro
 
