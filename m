@@ -1,61 +1,60 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FC4D606A31D
-	for <qemu-devel@archiver.kernel.org>; Thu, 10 Dec 2026 13:03:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 613EC606A31A
+	for <qemu-devel@archiver.kernel.org>; Thu, 10 Dec 2026 13:03:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=M/M8+KW2
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JVAxGVjL
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbdnC-000694-0Y; Thu, 10 Dec 2026 08:02:39 -0500
+	id 1xbdks-00040r-4B; Thu, 10 Dec 2026 08:00:14 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xbdl9-0004r6-9e
- for qemu-devel@nongnu.org; Thu, 10 Dec 2026 08:00:37 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ id 1xbdko-0003vL-S2
+ for qemu-devel@nongnu.org; Thu, 10 Dec 2026 08:00:11 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xbdl7-0005ch-0d
- for qemu-devel@nongnu.org; Thu, 10 Dec 2026 08:00:30 -0500
+ id 1xbdkl-0004Y6-K4
+ for qemu-devel@nongnu.org; Thu, 10 Dec 2026 08:00:10 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796907629;
+ s=mimecast20190719; t=1796907607;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=+vUkLSyCIsoWBSyya/T+m+2KEEt70U+FT/apIL+7uNM=;
- b=M/M8+KW2Pu7/1eNxd1Wn4AXdpvB+uu+yIe7a46obT+IUUlWpBQqHHu96HVFkFcYi+5DpyO
- 3vIjTC7tYFU8LY+hVB+cfgr72uO90ZIEglr/qYFkRllX5TraJ9959+PTxBiPNLcy4jaw9S
- oaY1gvH244dTPagrZDyWSe7X6jQ7BqE=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ bh=drVsNUSmOIvmTvx4mi4py/XV7gb/1Vz69rp5Ov0NQVk=;
+ b=JVAxGVjLEZMSPiTBpDBPucir3617RoWlxQVuyPMsF4sLMLrYhjzekO6AIvPNn/d6kbjL7y
+ ErMnScP0xJUq0iXUCxPHRxA4jY/rpyn1j2epml9C5EEswUaf0Ap2VReQ2vImVbz6rFFJYx
+ ittYKVn4Q+Yf5qLny0iF0yEcAyaaKy4=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-435-M4RZjos6Pnun64JLL5zOxA-1; Thu,
- 10 Dec 2026 13:00:24 +0000
-X-MC-Unique: M4RZjos6Pnun64JLL5zOxA-1
-X-Mimecast-MFC-AGG-ID: M4RZjos6Pnun64JLL5zOxA_1796907622
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-94-YahjAdzlO-6oJlQcNyIOlw-1; Thu,
+ 10 Dec 2026 13:00:01 +0000
+X-MC-Unique: YahjAdzlO-6oJlQcNyIOlw-1
+X-Mimecast-MFC-AGG-ID: YahjAdzlO-6oJlQcNyIOlw_1796907600
 Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com
  (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id F221118F5296; Thu, 10 Dec 2026 13:00:21 +0000 (UTC)
+ by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 3DAE0188FD99; Thu, 10 Dec 2026 13:00:00 +0000 (UTC)
 Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com
  [10.4.224.30])
  by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id E47E618009B2; Thu, 10 Dec 2026 13:00:20 +0000 (UTC)
+ id 02C8E180029B; Thu, 10 Dec 2026 12:59:58 +0000 (UTC)
 From: =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>
-Date: Thu, 10 Dec 2026 16:59:15 +0400
-Subject: [PATCH v8 19/22] hw/display/vhost-user-gpu: free the pending
- scanout surface on reset
+Date: Thu, 10 Dec 2026 16:59:08 +0400
+Subject: [PATCH v8 12/22] docs/interop/vhost-user-gpu: document replies
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261210-issue-4848-v8-19-a95201970bb0@redhat.com>
+Message-Id: <20261210-issue-4848-v8-12-a95201970bb0@redhat.com>
 References: <20261210-issue-4848-v8-0-a95201970bb0@redhat.com>
 In-Reply-To: <20261210-issue-4848-v8-0-a95201970bb0@redhat.com>
 To: qemu-devel@nongnu.org
@@ -63,26 +62,28 @@ Cc: Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>,
  Dmitry R <rdmitry@taktcycles.com>, 
  =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>, 
  "Michael S. Tsirkin" <mst@redhat.com>, 
- Stefano Garzarella <sgarzare@redhat.com>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1005;
+ Stefano Garzarella <sgarzare@redhat.com>, 
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, 
+ vhost-user@lists.linux.dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1513;
  i=marcandre.lureau@redhat.com; h=from:subject:message-id;
- bh=C1nj0tgHiHcLI46VhaPI2O78vE3s0FUOPSHkW8uymJE=;
- b=owEBbQKS/ZANAwAKAdro4Ql1lpzlAcsmYgBrGqIkvsR+DyPQLW3DDGh99JhuVFf/FZzrHK2L1
- 3fwlJ9ENpmJAjMEAAEKAB0WIQSHqb2TP4fGBtJ29i3a6OEJdZac5QUCaxqiJAAKCRDa6OEJdZac
- 5eZED/9CwymBECnCQwT0FFCGZ1jljtLPYsn4SDmt64KqaHkPtEBuvPRIa6UvJGJ17mBJ42DnK7P
- twwlLZEyNzA1TgWoYvAWSls0hmPEbsk0Is73kEFQTDIvoYzi/z6qEidKNYCkSjpoMyWIPxQJtCy
- eaRTp++icA8PDgCNmKH5PG81UU73+/RwB8yAmkKVBJbktyxTAVKxl1ugYtEpTs7oHf4Pa6kWBJQ
- HVkaCOPSsFDh/JNGF01fzXoUtuLE9EtuHrhTMWnyrxsslP6050OAuyMWEJVKPGpATlyRek+Xryr
- 9Z7A9f1GKSM8+LBtlQuMdy2+DzQ7SIlDPbO60ov0Rpx1iHruRBIARqKbBwzrf2x+c3GisuFCS2b
- S4Qb95wuI1x5gGa3A1JrjwUfjFlhYRjoFJFo2zrdOsUolBHpkJIyTT9Ul0XjsY309aaOTvGZfYY
- PByIw/MuQLHQLoKC8auOB9rIUxzBUlC1XA2QgNK3wXdvguPvvclnO5uNn4WLrrNydO/G1TIuApK
- u1KAmDTBf4N8Hz9s3GvHojWQA1DU53LFdoE3yn0YeLN5vYV/rQL+P8W+lYIl8CZkJ+DlYzFuCj7
- 4wZXmhqFTn9sKTTo0HAfdpbKLYuJTDIIH2WO20H43QAi8ekRPsIQKKdXiM6jFRu1nxvXYvzKzEm
- 2Ft/p+fOZX0NDlQ==
+ bh=r36FXO2hEG2tYtGxpjg57EATwLWIblJwPtdmKPj11SA=;
+ b=owEBbQKS/ZANAwAKAdro4Ql1lpzlAcsmYgBrGqIkXnDJBP1JoNXh8AxYWdVibKC/1sU/ynUvU
+ GALCUviaACJAjMEAAEKAB0WIQSHqb2TP4fGBtJ29i3a6OEJdZac5QUCaxqiJAAKCRDa6OEJdZac
+ 5Y+cD/9huIOszuK7EJFFqsFWGO1sQn8T4mqPz8zlHvN4+RWoMpC3cj66yLMdqoY2jvxDY4M7uzr
+ YtdNYygYfNyNrt/091B0ZgQdZ8zUK6RlZV5UVSa3uwHvg2y+dxzpcDNlbdrlEGqhTtejEg3EmDR
+ Pulhta98mGKAGFSwc51DjDeudYTjaT2Nb3ER92PTALvJ+JSGFRRGWaM2F3/8nTUYhCdil5Ps74A
+ 54yt1O2ekKYYeBnTgj2f+/LWrZ7BUdnWp9d52Z8KjeedcsV1SOV0Ya5NgmW7GAWNiI9hpLqwwqF
+ TM32mAX302W+OCBg3Iq+BsCS3G6vPu0Vs8iO+N/SYsK6YfSVqIV3Al/dUl5Kjij1+0jWsQMf5er
+ x11SZbvcvTfSg9kAIRVuszbpff0Jr+hNDOo8vfoYaE86Z2+kUbHSmYMaIjnLhkFmg12Ok828OwG
+ 6sj6sm83YkL0GJpfGiD33ayIRDT5c4zvfr2N2en1BEUMDlqJgmxxgkYP2Zfm7hJPtlbQ8xwo20n
+ gKJVLURRqznhSQrGJ6sDYVh3L6McaszFGw4gV4UpkbPxBBDWxNHhYGMIWXtFLVNJklMuTUkEwIa
+ 5OHF4gAmRSfawsbC1pNV8lg6ggR9GheDSLQPnNgBPhoFiFP91BxXhqprGefApgAuP0px8C99EI6
+ FzHpEct6r52h6Fw==
 X-Developer-Key: i=marcandre.lureau@redhat.com; a=openpgp;
  fpr=87A9BD933F87C606D276F62DDAE8E10975969CE5
 X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
-Received-SPF: pass client-ip=170.10.129.124;
+Received-SPF: pass client-ip=170.10.133.124;
  envelope-from=marcandre.lureau@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -2
@@ -90,7 +91,7 @@ X-Spam_score: -0.3
 X-Spam_bar: /
 X-Spam_report: (-0.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.839,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
  RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
@@ -111,32 +112,44 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-virtio_gpu_base_reset() clears virtio_gpu_scanout::ds without freeing
-it. A surface created by VHOST_USER_GPU_SCANOUT and not yet installed on
-the console by an update is leaked on device reset.
+The protocol does not say that a request with a reply payload must
+always get a reply. QEMU did not reply to GET_EDID with an invalid
+scanout id, and the back-end, waiting for it, stalled its control
+queue.
 
-Fixes: 267f664658fe ("hw/display: add vhost-user-vga & gpu-pci")
+Require a reply to every such request, in request order, and report
+errors in the reply payload, using the virtio-gpu response header type
+where there is one.
+
 Signed-off-by: Marc-André Lureau <marcandre.lureau@redhat.com>
 ---
- hw/display/vhost-user-gpu.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ docs/interop/vhost-user-gpu.rst | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/hw/display/vhost-user-gpu.c b/hw/display/vhost-user-gpu.c
-index 6e3eb496278e..723f7147099e 100644
---- a/hw/display/vhost-user-gpu.c
-+++ b/hw/display/vhost-user-gpu.c
-@@ -699,7 +699,11 @@ static void
- vhost_user_gpu_reset(VirtIODevice *vdev)
- {
-     VhostUserGPU *g = VHOST_USER_GPU(vdev);
-+    int i;
+diff --git a/docs/interop/vhost-user-gpu.rst b/docs/interop/vhost-user-gpu.rst
+index 0c9aafb1b46e..ef8d1c004e1e 100644
+--- a/docs/interop/vhost-user-gpu.rst
++++ b/docs/interop/vhost-user-gpu.rst
+@@ -205,6 +205,19 @@ requests sent before the stop may still arrive after it. The back-end
+ must consume and discard them, so they are not taken for the replies to
+ later requests.
  
-+    for (i = 0; i < g->parent_obj.conf.max_outputs; i++) {
-+        vhost_user_gpu_clear_scanout_ds(&g->parent_obj.scanout[i]);
-+    }
-     virtio_gpu_base_reset(VIRTIO_GPU_BASE(vdev));
++Replies
++-------
++
++The front-end must reply to every request that has a reply payload,
++even when the request is invalid, since the back-end may wait for it.
++The reply has the same request type, the reply flag set, and the reply
++payload documented for the request. Replies are sent in the order of
++the requests.
++
++Errors are reported in the reply payload when it allows it. For a
++virtio-gpu response structure, the ``type`` field of its header is set
++to one of the ``VIRTIO_GPU_RESP_ERR_*`` values.
++
+ Message types
+ -------------
  
-     vhost_user_backend_stop(g->vhost);
 
 -- 
 2.56.1.663.g77904e546de3
