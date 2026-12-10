@@ -1,81 +1,81 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 232BC606A31D
-	for <qemu-devel@archiver.kernel.org>; Thu, 10 Dec 2026 03:25:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4183606A31A
+	for <qemu-devel@archiver.kernel.org>; Thu, 10 Dec 2026 03:26:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LWyzrY12
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k/qNbl8q
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbUlr-0006DC-6d; Wed, 09 Dec 2026 22:24:39 -0500
+	id 1xbUlj-0006Bc-SE; Wed, 09 Dec 2026 22:24:31 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mattst88@gmail.com>)
- id 1xbUln-0006Cj-Go
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 22:24:35 -0500
-Received: from mail-yx1-xb130.google.com ([2607:f8b0:4864:20::b130])
+ id 1xbUlg-0006Ab-7i
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 22:24:28 -0500
+Received: from mail-yw1-x1136.google.com ([2607:f8b0:4864:20::1136])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <mattst88@gmail.com>)
- id 1xbUll-0007dk-4u
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 22:24:35 -0500
-Received: by mail-yx1-xb130.google.com with SMTP id
- 956f58d0204a3-67db89857abso1852918d50.0
- for <qemu-devel@nongnu.org>; Wed, 09 Dec 2026 19:24:32 -0800 (PST)
+ id 1xbUlc-0006yV-Gt
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 22:24:27 -0500
+Received: by mail-yw1-x1136.google.com with SMTP id
+ 00721157ae682-8b3402105b9so1632467b3.0
+ for <qemu-devel@nongnu.org>; Wed, 09 Dec 2026 19:24:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796873072; x=1797477872; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1796873063; x=1797477863; darn=nongnu.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=p/QvgM3B0JkPv2M2O7Yn2C7PKaGK0n3HYKzA3tgadUc=;
- b=LWyzrY12QfhO2rxOw/gP1fn5QaxG2i/gKBAWQzsQVdJWgFPNYlrepk+SJAbDPxinvt
- nYR9I3JBZIrCrdB0utnlPPCE5qyVZ+7YXUlNIKGOecDGrwe3s8T5x+U8YYdO3vQb2JuQ
- X1I+w7w1mcf/q6bH/xP2LKQHeTyykBfBJaI31szQQIi9EiN7p2iblFvEQ3zlr38B27Wt
- cNTYn9UWAqymFCM3N49TpPMMqldR6SyVDqfTl6rPBZYWj3PtYWfhOLJspiC6vnaNOwLo
- 1J3+wLJFxWp1Av9YpgW3490TY/cObJWp/zdtauakYsmW422KVDbnvXE0WmKh5Ypgsmb2
- aqBQ==
+ bh=j6ySMoGvOfxHY+Hj97bB2Pl2QdkD7bvMXt55p/LltBQ=;
+ b=k/qNbl8qySZOadT7+AjY580rLZa5N54JIBKbLIaxmDL3QH4wxwRchDSrhAaHD+6CM7
+ bu4Xe17VktQx5caEC9DwBr5eHaLmGhiQ1Jx2Db6h/pvl/PjAzT/K4IAzlx+YM1k9raYw
+ l05ssy28xVVj0JF/J7Ma9lsbtqCgB0NMTdRJB4szWuNc1TFx0FpBW6oDoO+kgvuRg1sy
+ zCicw8Ql3ElDrZdadO15qCk1/+zwCemSgtEZZDDGa3SI46pDqlRy01VkHRvBABUQ8O3O
+ Y+sO3XI/GgJxI85cQ/2N74PwIppLIhc36z9Gy87UMmYnrCYRRN6o5wI4XqCrVV1Ufz0R
+ 4dqA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796873072; x=1797477872;
+ d=1e100.net; s=20260707; t=1796873063; x=1797477863;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=p/QvgM3B0JkPv2M2O7Yn2C7PKaGK0n3HYKzA3tgadUc=;
- b=NB/pgFC0JmEIu4bpc1Dvt6m/QO2Zv4H4UqJ8Omw0ZnPu5SDBdLElzPEb1l0f+VmraW
- fL4eecDX2nuSV75Qi4jh5g9gQjvqEWZad2YnhhER2aqbV6xryyudfM1UDBlGnH64KcBe
- lCxorr1WnjAID7EyaVkxAlN9PuSzlv0hltIQDFeTvtZRC/oKTMDt2rUJb968xTaj+ZIE
- JovqUTZskY39J/yX21/iT8XKiSe6D/zznbZ9j1cqykAtcMntNOdzilE2vC2iRH5UNMH+
- eupq6I09FtectumDJggIB74gWrKrx3jUjYLkKJ2+lt5xLwDOy1kT/GrGYMqCmCkez8A4
- Ru3g==
-X-Gm-Message-State: APuU4Z8b+bTMv53uYdDfILd4hXealxea1uCof/5b+89a5HdzkqEum0wX
- GjEhv6jit+20i5mwX+PDslaJhCu+Hufoh7ZnOPb4x/wiqUYUfJltUIxLg00Lhyo9
-X-Gm-Gg: AZFdTZdi1OUEew8ZDDrwMvAtloKJqlUcu3iLC4vVO+S9Km2S6EaGvw1ZiZCdNbFj9wY
- f6f7jJ8RdC1ac6LQAK0IGApz8FdzBLL8ZyjvXn+bptHzO53hsOq0+ULKhWf4y0COMLaz6MwmpPZ
- NfgZEQZdC1fbiUtlYbGStN9oUEa4yNHbfHTYBgXE0ft9OVGaITO9iNb0MW4zWVCUMiU9zAoNA3Q
- xE80hV2olpJHXAsNh/57crk9laRCKe1EUDiabMUaRQ66SwHxr2+MWI+sEbeRSSPG/yDpJxH6mOr
- 8Jmo+FHXvvdhr7Jjlplz9QCcECxl8BxNOnV18SNAlNSZ1IIrk+EeoJBHVOpM85XYgjB379OUqXm
- dd4akwb168ZdmOe6n3herkvmXfLh7pPJ6JMsc9Y84cJyOWpFGMc709H4w4cOefGPMkmWJ9Tt/Ul
- aikPzzTwk+e/buTjA9RrGMYo92wt6DUfVOZ1y96Z6TUPCA+4hGCL4CcgK4VAQH4q8vY5NhT98UW
- gbaavnGZMdW9T9t8+fpTfSMNDcAZeuw7LDjyO2iMtg/Lthfjt9wtU413lpP86B2lpdV5xYP7kkb
- smQVJrBUTJQX4CnWJVnyNa/UIZZSUjGk6eEYu+2GZoH2CHhs/A2q950+cgx79LsntoZMZ3OTLDb
- FcksP1ctObN218+Eb9IAtTiW/Cx8fCRQB3JDDnQG9LTMdnoT20iX28nYcVZ9vUo0=
-X-Received: by 2002:a05:690e:4088:b0:67d:ea5e:e50a with SMTP id
- 956f58d0204a3-6802da8c76dmr2061934d50.46.1796873071351; 
- Wed, 09 Dec 2026 19:24:31 -0800 (PST)
+ bh=j6ySMoGvOfxHY+Hj97bB2Pl2QdkD7bvMXt55p/LltBQ=;
+ b=vAHMyzBYjXb0qS3Kcdcw4vX3L4VIsKfldZzBKr/evCcDiGyzGCitW+yNsENKXAUkwX
+ /fFiXuOZFPDJd5zSanz+wfvRU9M5qp1oF62ETX2+48FNBOMe27JyKQHN49ietxdPiVF3
+ Wb1/VKIJn1oKlRMuawxdPudNPhG6JjPGAfyerrMrY9rl5gSb+XfnuTDaYnaQPZ/o3gDJ
+ BwNmJ53dqDnCMVEYdMbLlqMkbWHofvwXM5llAbg7vQyR3KUAP1tqLEKBawgLxmxMkkA2
+ 2dt9diY7uU1FcNKGeVsteWRXOICCtaOzRjPLQLT8OAx1ZEoyNCuJtU9INZZh5E8xaygW
+ S6NA==
+X-Gm-Message-State: APuU4Z8jqap7A5RUuqUrY5+kKS4Jyk3h474Mg0EABRPoAfzUt9u0/0YO
+ mbNZ9KBlIoVDAaQxuUie8UAu7L5uyy8rbEZm8h0K0zZvFCwi37/7hWZkDg1nDl/V
+X-Gm-Gg: AZFdTZccACwfcJZ0C01iRzPPYpcZ2Mm8+MA3DMGXn6Ay9IvMtpsbsPoeuLKAZ4mx1vk
+ ZoY1IPp8QDOUTVCLxzTQM3LkQYXFaU5zWy4+g6agaJzg1Dwr+uEeQAyi2AjQJdbW7DGUe7JFQml
+ h9uWt3RtmjLjw92IhsUKsiA8QmAmCvx7EsvdClKV3YTtuTLlyR0QrpwqqG69pTxbetrGX3EEO7v
+ u1PFsFIOhZQ/8qBDGF9Km2nViuw+COgBCPpw8fdLYA6LyAhHJIRq62TgCe5Z5RnQJMZ1LGXR5Dv
+ KKr9pfBynXnoCLGTNHODckmG9Gz0Unufu6R50lMPLw6sIat5zzdP2FHx3sdX+5yVbw7nbAs+oAW
+ 4S0kwcYnKePZ8Q+nx5dKgVVTWnwKy9c0YsoqdiPMdynZHI+Rrf62B/8jOOR4rdGburs3OhWtwwL
+ v7LvbTGF5pdx3i70fBv6ufglEPnyDciOgBT0XE4kQ0DlgHItzIgPJTngZrNxkHMNMKhsus92BDx
+ fzcUoj59Icfto1kyt2P4EuSq+7CqXjxcGORpgvS4KiFhcbrsqoIoNhZODB8NSzfomXD6O6st9zM
+ c2KmaSC06kQmZmJ92ZFozWve3G6hWW6Uhifh8C+D2u6KzYgRywkLKwqrn2rzV2GzKLwKqU0ugRt
+ BTGSZxSdAufYk/RHicPn/pKcdV5b2lT6+EFGHfYJbpQ==
+X-Received: by 2002:a05:690c:5806:b0:8b4:d9b0:d732 with SMTP id
+ 00721157ae682-8b735aa3fcbmr14399327b3.29.1796873063154; 
+ Wed, 09 Dec 2026 19:24:23 -0800 (PST)
 Received: from localhost ([2600:1702:7a90:6f9f:8bc4:8aec:108d:7a04])
  by smtp.gmail.com with ESMTPSA id
- 956f58d0204a3-6802cb14e8csm2305901d50.23.2026.12.09.19.24.30
+ 00721157ae682-8b73664d393sm18792797b3.15.2026.12.09.19.24.21
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 09 Dec 2026 19:24:30 -0800 (PST)
+ Wed, 09 Dec 2026 19:24:21 -0800 (PST)
 From: Matt Turner <mattst88@gmail.com>
-Date: Wed, 09 Dec 2026 22:24:22 -0500
-Subject: [PATCH v5 5/5] target/alpha: Prefer the NaN in Fb when both
- operands are NaNs
+Date: Wed, 09 Dec 2026 22:24:19 -0500
+Subject: [PATCH v5 2/5] target/alpha: Report integer overflow as invalid in
+ linux-user
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-alpha-fpcr-status-s-v5-5-84a97754bfa1@gmail.com>
+Message-Id: <20261209-alpha-fpcr-status-s-v5-2-84a97754bfa1@gmail.com>
 References: <20261209-alpha-fpcr-status-s-v5-0-84a97754bfa1@gmail.com>
 In-Reply-To: <20261209-alpha-fpcr-status-s-v5-0-84a97754bfa1@gmail.com>
 To: qemu-devel@nongnu.org
@@ -84,18 +84,18 @@ Cc: Richard Henderson <richard.henderson@linaro.org>,
  =?utf-8?q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>, 
  Matt Turner <mattst88@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=11464; i=mattst88@gmail.com;
- h=from:subject:message-id; bh=YIzudxxhTBxagzu9MHTfJ13aVOw3w/EKzpuxc6WDXcg=;
- b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLKlpBPNfd8vS7vUlRPdwvNcaP2UjN/feaMMkj5cmcD2g
- 2XJ0jcLOz6yMIhxMcwUU2SJW6/IMqttx1Kf09K/YOawMoEMkRZpYAACFga+3MS8UiMdIz1TbUM9
+X-Developer-Signature: v=1; a=openpgp-sha256; l=26958; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=0nA6TEzO/cmnRn3Dw4n7AeqxAIhhqRkqdiL15nQJMJ4=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLKlpBNb1irkf3g92+cL86OCCWe6fSdfORtS7FK1Mapy/
+ ZX0zYY/Oz6yMIhxMcwUU2SJW6/IMqttx1Kf09K/YOawMoEMkRZpYAACFga+3MS8UiMdIz1TbUM9
  QyBDxygeIqfHoJFZXFyaWqSbVlDkkJdfkliSmZ9XrJdfkJpXkF6gl5aZVpKRkV9UnAo0Qi8vtcT
- U1dHNyNDAxNLRwszJwtHUxNnZydDJzdHR2dXJyNLcxMDZ0tHE1dKcgYtTAOaaOjVGhguS/627E5
- edPpU68a53Y+BL5/4Z/odkD62zWlrBfuqNkgUjQ/eLT/KxH7X6GS7Wdias2NJkN0uELbn+R2BR2
- 8Rm9Zt3GQE=
+ U1dHNyNDAxNLRwszJwtHUxNnZydDJzdHR2dXJyNLcxMDZ0tHE1dKcgYtTAOaahVsZ/ge43lExSH
+ h/dAHvVJbKn9+C7OU+pp1cNudg1ppNn34WTj3GyHDnnp/rpdsyq72ebyy4t3Xy6Z8nZS/f7A+cH
+ vd4wrLXKx9yAwA=
 X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
  fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
-Received-SPF: pass client-ip=2607:f8b0:4864:20::b130;
- envelope-from=mattst88@gmail.com; helo=mail-yx1-xb130.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1136;
+ envelope-from=mattst88@gmail.com; helo=mail-yw1-x1136.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -123,208 +123,691 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Section 4.7.10.4 of the Alpha Architecture Handbook says that when both
-operands are NaNs, the result is the one in Fb, whether it is a QNaN or
-an SNaN. Commit 8403a5015c kept x87 propagation, which picks the larger
-significand, and left a TODO about it.
+A CVTTQ whose result overflows sets IOV and INE in the FPCR. With /V
+the IOV traps, and with /S the kernel completes the instruction in
+software. Its emulation reports the overflow as an invalid operation,
+so on hardware the program sees FE_INVALID. For example, (int64_t)0x1p63
+compiled with gcc -mieee is a CVTTQ/SVC and raises FE_INVALID.
 
-On an AlphaServer ES47 (EV7) running Linux 7.4-rc1, ADDT, SUBT, MULT
-and DIVT with /SU, ADDT/SUI, and ADDS and MULS with /SU all return the
-NaN in Fb, for every pairing of a positive and a negative QNaN and SNaN
-with different payloads. qemu-alpha now matches the hardware in all of
-these cases and with a single NaN operand; 35 of the 140 differed
-before.
+linux-user stands in for the kernel here, but it records the IOV
+unchanged. glibc maps that to no FE_* flag, so the program sees no
+exception.
 
-float_madds.ref was generated from QEMU and encodes the x87 choice in
-the NaN results of glibc's fmaf, which computes in T format. Regenerate
-it. It now matches the output of the same binary on the ES47.
+When an IOV traps for software completion in linux-user, report INV as
+the kernel does. Since Linux v7.3 the kernel also drops the INE that
+the hardware recorded alongside the IOV, because its emulation does not
+raise it (commit bcfe3187412e, "alpha: don't leak hardware-fabricated
+FP exception bits to user space"), so drop it too. The IOV itself stays
+in the FPCR, as it does on hardware. CVTQL/SV takes the same path, and
+the kernel reports its overflow as invalid too; on the ES47 it reads
+back IOV and INV, as it now does under qemu. System mode is unchanged,
+since there the guest kernel does the completion.
+
+Update the float_convd and float_convs reference files, whose
+out-of-range integer conversions now report INVALID. Both files now
+match the output of the same binaries on an AlphaServer ES47 (EV7)
+running Linux 7.4-rc1.
+
+tests/tcg/alpha/test-cvttq expected IOV and INE for an overflowing
+CVTTQ/SVIC, the bits the hardware records before the trap. On the
+ES47 the program reads back IOV and INV, which is what it gets now.
+Update its expectations.
 
 Signed-off-by: Matt Turner <mattst88@gmail.com>
 ---
- target/alpha/cpu.c              |  9 +++----
- tests/tcg/alpha/float_madds.ref | 56 ++++++++++++++++++++---------------------
- 2 files changed, 32 insertions(+), 33 deletions(-)
+ target/alpha/fpu_helper.c       |  11 ++
+ tests/tcg/alpha/float_convd.ref | 256 ++++++++++++++++++++--------------------
+ tests/tcg/alpha/float_convs.ref | 160 ++++++++++++-------------
+ tests/tcg/alpha/test-cvttq.c    |   6 +-
+ 4 files changed, 222 insertions(+), 211 deletions(-)
 
-diff --git a/target/alpha/cpu.c b/target/alpha/cpu.c
-index 25f2687695..18cfeaa59b 100644
---- a/target/alpha/cpu.c
-+++ b/target/alpha/cpu.c
-@@ -212,12 +212,11 @@ static void alpha_cpu_initfn(Object *obj)
-     env->lock_addr = -1;
+diff --git a/target/alpha/fpu_helper.c b/target/alpha/fpu_helper.c
+index a7bff29647..2616a9a569 100644
+--- a/target/alpha/fpu_helper.c
++++ b/target/alpha/fpu_helper.c
+@@ -88,6 +88,17 @@ void HELPER(fp_exc_raise_s)(CPUAlphaState *env, uint32_t ignore, uint32_t regno)
+ {
+     uint32_t exc = env->error_code;
  
-     /*
--     * TODO: this is incorrect. The Alpha Architecture Handbook version 4
--     * describes NaN propagation in section 4.7.10.4. We should prefer
--     * the operand in Fb (whether it is a QNaN or an SNaN), then the
--     * operand in Fa. That is float_2nan_prop_ba.
-+     * The Alpha Architecture Handbook version 4 describes NaN propagation
-+     * in section 4.7.10.4: prefer the operand in Fb, whether it is a QNaN
-+     * or an SNaN, then the operand in Fa.
-      */
--    set_float_2nan_prop_rule(float_2nan_prop_x87, &env->fp_status);
-+    set_float_2nan_prop_rule(float_2nan_prop_ba, &env->fp_status);
-     /* Default NaN: sign bit clear, msb frac bit set */
-     set_float_default_nan_pattern(0b01000000, &env->fp_status);
- #if defined(CONFIG_USER_ONLY)
-diff --git a/tests/tcg/alpha/float_madds.ref b/tests/tcg/alpha/float_madds.ref
-index 76996f432d..79419f003e 100644
---- a/tests/tcg/alpha/float_madds.ref
-+++ b/tests/tcg/alpha/float_madds.ref
-@@ -1,8 +1,8 @@
- ### Rounding to nearest
- op : f32(-nan:0xffa00000) * f32(-nan:0xffc00000) + f32(-inf:0xff800000)
--res: f32(-nan:0xffe00000) flags=INVALID (0/0)
-+res: f32(-nan:0xffc00000) flags=INVALID (0/0)
- op : f32(-nan:0xffc00000) * f32(-inf:0xff800000) + f32(-nan:0xffa00000)
--res: f32(-nan:0xffe00000) flags=INVALID (0/1)
-+res: f32(-nan:0xffc00000) flags=INVALID (0/1)
- op : f32(-inf:0xff800000) * f32(-nan:0xffa00000) + f32(-nan:0xffc00000)
- res: f32(-nan:0xffe00000) flags=INVALID (0/2)
- op : f32(-nan:0xffc00000) * f32(-inf:0xff800000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
-@@ -168,7 +168,7 @@ res: f32(nan:0x7fc00000) flags=OK (27/1)
- op : f32(nan:0x7fc00000) * f32(0x1.fffffe00000000000000p+127:0x7f7fffff) + f32(inf:0x7f800000)
- res: f32(nan:0x7fc00000) flags=OK (27/2)
- op : f32(inf:0x7f800000) * f32(nan:0x7fc00000) + f32(nan:0x7fa00000)
--res: f32(nan:0x7fe00000) flags=INVALID (28/0)
-+res: f32(nan:0x7fc00000) flags=INVALID (28/0)
- op : f32(nan:0x7fc00000) * f32(nan:0x7fa00000) + f32(inf:0x7f800000)
- res: f32(nan:0x7fe00000) flags=INVALID (28/1)
- op : f32(nan:0x7fa00000) * f32(inf:0x7f800000) + f32(nan:0x7fc00000)
-@@ -176,13 +176,13 @@ res: f32(nan:0x7fe00000) flags=INVALID (28/2)
- op : f32(nan:0x7fc00000) * f32(nan:0x7fa00000) + f32(-nan:0xffa00000)
- res: f32(nan:0x7fe00000) flags=INVALID (29/0)
- op : f32(nan:0x7fa00000) * f32(-nan:0xffa00000) + f32(nan:0x7fc00000)
--res: f32(nan:0x7fe00000) flags=INVALID (29/1)
-+res: f32(-nan:0xffe00000) flags=INVALID (29/1)
- op : f32(-nan:0xffa00000) * f32(nan:0x7fc00000) + f32(nan:0x7fa00000)
--res: f32(nan:0x7fe00000) flags=INVALID (29/2)
-+res: f32(nan:0x7fc00000) flags=INVALID (29/2)
- op : f32(nan:0x7fa00000) * f32(-nan:0xffa00000) + f32(-nan:0xffc00000)
--res: f32(nan:0x7fe00000) flags=INVALID (30/0)
-+res: f32(-nan:0xffe00000) flags=INVALID (30/0)
- op : f32(-nan:0xffa00000) * f32(-nan:0xffc00000) + f32(nan:0x7fa00000)
--res: f32(nan:0x7fe00000) flags=INVALID (30/1)
-+res: f32(-nan:0xffc00000) flags=INVALID (30/1)
- op : f32(-nan:0xffc00000) * f32(nan:0x7fa00000) + f32(-nan:0xffa00000)
- res: f32(nan:0x7fe00000) flags=INVALID (30/2)
- # LP184149
-@@ -192,9 +192,9 @@ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.0000000000000000000
- res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
- ### Rounding upwards
- op : f32(-nan:0xffa00000) * f32(-nan:0xffc00000) + f32(-inf:0xff800000)
--res: f32(-nan:0xffe00000) flags=INVALID (0/0)
-+res: f32(-nan:0xffc00000) flags=INVALID (0/0)
- op : f32(-nan:0xffc00000) * f32(-inf:0xff800000) + f32(-nan:0xffa00000)
--res: f32(-nan:0xffe00000) flags=INVALID (0/1)
-+res: f32(-nan:0xffc00000) flags=INVALID (0/1)
- op : f32(-inf:0xff800000) * f32(-nan:0xffa00000) + f32(-nan:0xffc00000)
- res: f32(-nan:0xffe00000) flags=INVALID (0/2)
- op : f32(-nan:0xffc00000) * f32(-inf:0xff800000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
-@@ -360,7 +360,7 @@ res: f32(nan:0x7fc00000) flags=OK (27/1)
- op : f32(nan:0x7fc00000) * f32(0x1.fffffe00000000000000p+127:0x7f7fffff) + f32(inf:0x7f800000)
- res: f32(nan:0x7fc00000) flags=OK (27/2)
- op : f32(inf:0x7f800000) * f32(nan:0x7fc00000) + f32(nan:0x7fa00000)
--res: f32(nan:0x7fe00000) flags=INVALID (28/0)
-+res: f32(nan:0x7fc00000) flags=INVALID (28/0)
- op : f32(nan:0x7fc00000) * f32(nan:0x7fa00000) + f32(inf:0x7f800000)
- res: f32(nan:0x7fe00000) flags=INVALID (28/1)
- op : f32(nan:0x7fa00000) * f32(inf:0x7f800000) + f32(nan:0x7fc00000)
-@@ -368,13 +368,13 @@ res: f32(nan:0x7fe00000) flags=INVALID (28/2)
- op : f32(nan:0x7fc00000) * f32(nan:0x7fa00000) + f32(-nan:0xffa00000)
- res: f32(nan:0x7fe00000) flags=INVALID (29/0)
- op : f32(nan:0x7fa00000) * f32(-nan:0xffa00000) + f32(nan:0x7fc00000)
--res: f32(nan:0x7fe00000) flags=INVALID (29/1)
-+res: f32(-nan:0xffe00000) flags=INVALID (29/1)
- op : f32(-nan:0xffa00000) * f32(nan:0x7fc00000) + f32(nan:0x7fa00000)
--res: f32(nan:0x7fe00000) flags=INVALID (29/2)
-+res: f32(nan:0x7fc00000) flags=INVALID (29/2)
- op : f32(nan:0x7fa00000) * f32(-nan:0xffa00000) + f32(-nan:0xffc00000)
--res: f32(nan:0x7fe00000) flags=INVALID (30/0)
-+res: f32(-nan:0xffe00000) flags=INVALID (30/0)
- op : f32(-nan:0xffa00000) * f32(-nan:0xffc00000) + f32(nan:0x7fa00000)
--res: f32(nan:0x7fe00000) flags=INVALID (30/1)
-+res: f32(-nan:0xffc00000) flags=INVALID (30/1)
- op : f32(-nan:0xffc00000) * f32(nan:0x7fa00000) + f32(-nan:0xffa00000)
- res: f32(nan:0x7fe00000) flags=INVALID (30/2)
- # LP184149
-@@ -384,9 +384,9 @@ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.0000000000000000000
- res: f32(0x1.00000000000000000000p-148:0x00000002) flags=UNDERFLOW INEXACT  (32/0)
- ### Rounding downwards
- op : f32(-nan:0xffa00000) * f32(-nan:0xffc00000) + f32(-inf:0xff800000)
--res: f32(-nan:0xffe00000) flags=INVALID (0/0)
-+res: f32(-nan:0xffc00000) flags=INVALID (0/0)
- op : f32(-nan:0xffc00000) * f32(-inf:0xff800000) + f32(-nan:0xffa00000)
--res: f32(-nan:0xffe00000) flags=INVALID (0/1)
-+res: f32(-nan:0xffc00000) flags=INVALID (0/1)
- op : f32(-inf:0xff800000) * f32(-nan:0xffa00000) + f32(-nan:0xffc00000)
- res: f32(-nan:0xffe00000) flags=INVALID (0/2)
- op : f32(-nan:0xffc00000) * f32(-inf:0xff800000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
-@@ -552,7 +552,7 @@ res: f32(nan:0x7fc00000) flags=OK (27/1)
- op : f32(nan:0x7fc00000) * f32(0x1.fffffe00000000000000p+127:0x7f7fffff) + f32(inf:0x7f800000)
- res: f32(nan:0x7fc00000) flags=OK (27/2)
- op : f32(inf:0x7f800000) * f32(nan:0x7fc00000) + f32(nan:0x7fa00000)
--res: f32(nan:0x7fe00000) flags=INVALID (28/0)
-+res: f32(nan:0x7fc00000) flags=INVALID (28/0)
- op : f32(nan:0x7fc00000) * f32(nan:0x7fa00000) + f32(inf:0x7f800000)
- res: f32(nan:0x7fe00000) flags=INVALID (28/1)
- op : f32(nan:0x7fa00000) * f32(inf:0x7f800000) + f32(nan:0x7fc00000)
-@@ -560,13 +560,13 @@ res: f32(nan:0x7fe00000) flags=INVALID (28/2)
- op : f32(nan:0x7fc00000) * f32(nan:0x7fa00000) + f32(-nan:0xffa00000)
- res: f32(nan:0x7fe00000) flags=INVALID (29/0)
- op : f32(nan:0x7fa00000) * f32(-nan:0xffa00000) + f32(nan:0x7fc00000)
--res: f32(nan:0x7fe00000) flags=INVALID (29/1)
-+res: f32(-nan:0xffe00000) flags=INVALID (29/1)
- op : f32(-nan:0xffa00000) * f32(nan:0x7fc00000) + f32(nan:0x7fa00000)
--res: f32(nan:0x7fe00000) flags=INVALID (29/2)
-+res: f32(nan:0x7fc00000) flags=INVALID (29/2)
- op : f32(nan:0x7fa00000) * f32(-nan:0xffa00000) + f32(-nan:0xffc00000)
--res: f32(nan:0x7fe00000) flags=INVALID (30/0)
-+res: f32(-nan:0xffe00000) flags=INVALID (30/0)
- op : f32(-nan:0xffa00000) * f32(-nan:0xffc00000) + f32(nan:0x7fa00000)
--res: f32(nan:0x7fe00000) flags=INVALID (30/1)
-+res: f32(-nan:0xffc00000) flags=INVALID (30/1)
- op : f32(-nan:0xffc00000) * f32(nan:0x7fa00000) + f32(-nan:0xffa00000)
- res: f32(nan:0x7fe00000) flags=INVALID (30/2)
- # LP184149
-@@ -576,9 +576,9 @@ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.0000000000000000000
- res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
- ### Rounding to zero
- op : f32(-nan:0xffa00000) * f32(-nan:0xffc00000) + f32(-inf:0xff800000)
--res: f32(-nan:0xffe00000) flags=INVALID (0/0)
-+res: f32(-nan:0xffc00000) flags=INVALID (0/0)
- op : f32(-nan:0xffc00000) * f32(-inf:0xff800000) + f32(-nan:0xffa00000)
--res: f32(-nan:0xffe00000) flags=INVALID (0/1)
-+res: f32(-nan:0xffc00000) flags=INVALID (0/1)
- op : f32(-inf:0xff800000) * f32(-nan:0xffa00000) + f32(-nan:0xffc00000)
- res: f32(-nan:0xffe00000) flags=INVALID (0/2)
- op : f32(-nan:0xffc00000) * f32(-inf:0xff800000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
-@@ -744,7 +744,7 @@ res: f32(nan:0x7fc00000) flags=OK (27/1)
- op : f32(nan:0x7fc00000) * f32(0x1.fffffe00000000000000p+127:0x7f7fffff) + f32(inf:0x7f800000)
- res: f32(nan:0x7fc00000) flags=OK (27/2)
- op : f32(inf:0x7f800000) * f32(nan:0x7fc00000) + f32(nan:0x7fa00000)
--res: f32(nan:0x7fe00000) flags=INVALID (28/0)
-+res: f32(nan:0x7fc00000) flags=INVALID (28/0)
- op : f32(nan:0x7fc00000) * f32(nan:0x7fa00000) + f32(inf:0x7f800000)
- res: f32(nan:0x7fe00000) flags=INVALID (28/1)
- op : f32(nan:0x7fa00000) * f32(inf:0x7f800000) + f32(nan:0x7fc00000)
-@@ -752,13 +752,13 @@ res: f32(nan:0x7fe00000) flags=INVALID (28/2)
- op : f32(nan:0x7fc00000) * f32(nan:0x7fa00000) + f32(-nan:0xffa00000)
- res: f32(nan:0x7fe00000) flags=INVALID (29/0)
- op : f32(nan:0x7fa00000) * f32(-nan:0xffa00000) + f32(nan:0x7fc00000)
--res: f32(nan:0x7fe00000) flags=INVALID (29/1)
-+res: f32(-nan:0xffe00000) flags=INVALID (29/1)
- op : f32(-nan:0xffa00000) * f32(nan:0x7fc00000) + f32(nan:0x7fa00000)
--res: f32(nan:0x7fe00000) flags=INVALID (29/2)
-+res: f32(nan:0x7fc00000) flags=INVALID (29/2)
- op : f32(nan:0x7fa00000) * f32(-nan:0xffa00000) + f32(-nan:0xffc00000)
--res: f32(nan:0x7fe00000) flags=INVALID (30/0)
-+res: f32(-nan:0xffe00000) flags=INVALID (30/0)
- op : f32(-nan:0xffa00000) * f32(-nan:0xffc00000) + f32(nan:0x7fa00000)
--res: f32(nan:0x7fe00000) flags=INVALID (30/1)
-+res: f32(-nan:0xffc00000) flags=INVALID (30/1)
- op : f32(-nan:0xffc00000) * f32(nan:0x7fa00000) + f32(-nan:0xffa00000)
- res: f32(nan:0x7fe00000) flags=INVALID (30/2)
- # LP184149
++#ifdef CONFIG_USER_ONLY
++    /*
++     * An integer overflow that is not ignored traps for software
++     * completion. The kernel's emulation reports it as invalid and
++     * drops the inexact that the hardware recorded with it.
++     */
++    if (exc & ~ignore & FPCR_IOV) {
++        exc = (exc & ~FPCR_INE) | FPCR_INV;
++    }
++#endif
++
+     /* The qualifiers suppress traps, not the recording of exceptions. */
+     env->fpcr |= exc;
+     exc &= ~ignore;
+diff --git a/tests/tcg/alpha/float_convd.ref b/tests/tcg/alpha/float_convd.ref
+index 1791d27c6d..f69bbf5971 100644
+--- a/tests/tcg/alpha/float_convd.ref
++++ b/tests/tcg/alpha/float_convd.ref
+@@ -19,34 +19,34 @@ from double: f64(-inf:0x00fff0000000000000)
+   to uint64: 0 (INVALID)
+ from double: f64(-0x1.fffffffffffff0000000p+1023:0x00ffefffffffffffff)
+   to single: f32(-inf:0xff800000) (OVERFLOW INEXACT )
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from double: f64(-0x1.fffffe00000000000000p+127:0x00c7efffffe0000000)
+   to single: f32(-0x1.fffffe00000000000000p+127:0xff7fffff) (OK)
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from double: f64(-0x1.fffffe00000000000000p+127:0x00c7efffffe0000000)
+   to single: f32(-0x1.fffffe00000000000000p+127:0xff7fffff) (OK)
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from double: f64(-0x1.1874b135ff6540000000p+103:0x00c661874b135ff654)
+   to single: f32(-0x1.1874b200000000000000p+103:0xf30c3a59) (INEXACT )
+-   to int32: 0 (INEXACT )
+-   to int64: 5575456338684674048 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 5575456338684674048 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 5575456338684674048 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 5575456338684674048 (INVALID)
+ from double: f64(-0x1.c0bab523323b90000000p+99:0x00c62c0bab523323b9)
+   to single: f32(-0x1.c0bab600000000000000p+99:0xf1605d5b) (INEXACT )
+-   to int32: 0 (INEXACT )
+-   to int64: 7936327705845301248 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 7936327705845301248 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 7936327705845301248 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 7936327705845301248 (INVALID)
+ from double: f64(-0x1.00000000000000000000p+1:0x00c000000000000000)
+   to single: f32(-0x1.00000000000000000000p+1:0xc0000000) (OK)
+    to int32: -2 (OK)
+@@ -205,22 +205,22 @@ from double: f64(0x1.fffffffc000000000000p+30:0x0041dfffffffc00000)
+   to uint64: 2147483647 (OK)
+ from double: f64(0x1.fffffe00000000000000p+127:0x0047efffffe0000000)
+   to single: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) (OK)
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from double: f64(0x1.fffffe00000000000000p+127:0x0047efffffe0000000)
+   to single: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) (OK)
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from double: f64(0x1.fffffffffffff0000000p+1023:0x007fefffffffffffff)
+   to single: f32(inf:0x7f800000) (OVERFLOW INEXACT )
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from double: f64(inf:0x007ff0000000000000)
+   to single: f32(inf:0x7f800000) (OK)
+    to int32: 0 (INVALID)
+@@ -266,34 +266,34 @@ from double: f64(-inf:0x00fff0000000000000)
+   to uint64: 0 (INVALID)
+ from double: f64(-0x1.fffffffffffff0000000p+1023:0x00ffefffffffffffff)
+   to single: f32(-inf:0xff800000) (OVERFLOW INEXACT )
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from double: f64(-0x1.fffffe00000000000000p+127:0x00c7efffffe0000000)
+   to single: f32(-0x1.fffffe00000000000000p+127:0xff7fffff) (OK)
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from double: f64(-0x1.fffffe00000000000000p+127:0x00c7efffffe0000000)
+   to single: f32(-0x1.fffffe00000000000000p+127:0xff7fffff) (OK)
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from double: f64(-0x1.1874b135ff6540000000p+103:0x00c661874b135ff654)
+   to single: f32(-0x1.1874b200000000000000p+103:0xf30c3a59) (INEXACT )
+-   to int32: 0 (INEXACT )
+-   to int64: 5575456338684674048 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 5575456338684674048 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 5575456338684674048 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 5575456338684674048 (INVALID)
+ from double: f64(-0x1.c0bab523323b90000000p+99:0x00c62c0bab523323b9)
+   to single: f32(-0x1.c0bab600000000000000p+99:0xf1605d5b) (INEXACT )
+-   to int32: 0 (INEXACT )
+-   to int64: 7936327705845301248 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 7936327705845301248 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 7936327705845301248 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 7936327705845301248 (INVALID)
+ from double: f64(-0x1.00000000000000000000p+1:0x00c000000000000000)
+   to single: f32(-0x1.00000000000000000000p+1:0xc0000000) (OK)
+    to int32: -2 (OK)
+@@ -452,22 +452,22 @@ from double: f64(0x1.fffffffc000000000000p+30:0x0041dfffffffc00000)
+   to uint64: 2147483647 (OK)
+ from double: f64(0x1.fffffe00000000000000p+127:0x0047efffffe0000000)
+   to single: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) (OK)
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from double: f64(0x1.fffffe00000000000000p+127:0x0047efffffe0000000)
+   to single: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) (OK)
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from double: f64(0x1.fffffffffffff0000000p+1023:0x007fefffffffffffff)
+   to single: f32(inf:0x7f800000) (OVERFLOW INEXACT )
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from double: f64(inf:0x007ff0000000000000)
+   to single: f32(inf:0x7f800000) (OK)
+    to int32: 0 (INVALID)
+@@ -513,34 +513,34 @@ from double: f64(-inf:0x00fff0000000000000)
+   to uint64: 0 (INVALID)
+ from double: f64(-0x1.fffffffffffff0000000p+1023:0x00ffefffffffffffff)
+   to single: f32(-inf:0xff800000) (OVERFLOW INEXACT )
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from double: f64(-0x1.fffffe00000000000000p+127:0x00c7efffffe0000000)
+   to single: f32(-0x1.fffffe00000000000000p+127:0xff7fffff) (OK)
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from double: f64(-0x1.fffffe00000000000000p+127:0x00c7efffffe0000000)
+   to single: f32(-0x1.fffffe00000000000000p+127:0xff7fffff) (OK)
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from double: f64(-0x1.1874b135ff6540000000p+103:0x00c661874b135ff654)
+   to single: f32(-0x1.1874b200000000000000p+103:0xf30c3a59) (INEXACT )
+-   to int32: 0 (INEXACT )
+-   to int64: 5575456338684674048 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 5575456338684674048 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 5575456338684674048 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 5575456338684674048 (INVALID)
+ from double: f64(-0x1.c0bab523323b90000000p+99:0x00c62c0bab523323b9)
+   to single: f32(-0x1.c0bab600000000000000p+99:0xf1605d5b) (INEXACT )
+-   to int32: 0 (INEXACT )
+-   to int64: 7936327705845301248 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 7936327705845301248 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 7936327705845301248 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 7936327705845301248 (INVALID)
+ from double: f64(-0x1.00000000000000000000p+1:0x00c000000000000000)
+   to single: f32(-0x1.00000000000000000000p+1:0xc0000000) (OK)
+    to int32: -2 (OK)
+@@ -699,22 +699,22 @@ from double: f64(0x1.fffffffc000000000000p+30:0x0041dfffffffc00000)
+   to uint64: 2147483647 (OK)
+ from double: f64(0x1.fffffe00000000000000p+127:0x0047efffffe0000000)
+   to single: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) (OK)
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from double: f64(0x1.fffffe00000000000000p+127:0x0047efffffe0000000)
+   to single: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) (OK)
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from double: f64(0x1.fffffffffffff0000000p+1023:0x007fefffffffffffff)
+   to single: f32(inf:0x7f800000) (OVERFLOW INEXACT )
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from double: f64(inf:0x007ff0000000000000)
+   to single: f32(inf:0x7f800000) (OK)
+    to int32: 0 (INVALID)
+@@ -760,34 +760,34 @@ from double: f64(-inf:0x00fff0000000000000)
+   to uint64: 0 (INVALID)
+ from double: f64(-0x1.fffffffffffff0000000p+1023:0x00ffefffffffffffff)
+   to single: f32(-inf:0xff800000) (OVERFLOW INEXACT )
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from double: f64(-0x1.fffffe00000000000000p+127:0x00c7efffffe0000000)
+   to single: f32(-0x1.fffffe00000000000000p+127:0xff7fffff) (OK)
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from double: f64(-0x1.fffffe00000000000000p+127:0x00c7efffffe0000000)
+   to single: f32(-0x1.fffffe00000000000000p+127:0xff7fffff) (OK)
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from double: f64(-0x1.1874b135ff6540000000p+103:0x00c661874b135ff654)
+   to single: f32(-0x1.1874b200000000000000p+103:0xf30c3a59) (INEXACT )
+-   to int32: 0 (INEXACT )
+-   to int64: 5575456338684674048 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 5575456338684674048 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 5575456338684674048 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 5575456338684674048 (INVALID)
+ from double: f64(-0x1.c0bab523323b90000000p+99:0x00c62c0bab523323b9)
+   to single: f32(-0x1.c0bab600000000000000p+99:0xf1605d5b) (INEXACT )
+-   to int32: 0 (INEXACT )
+-   to int64: 7936327705845301248 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 7936327705845301248 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 7936327705845301248 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 7936327705845301248 (INVALID)
+ from double: f64(-0x1.00000000000000000000p+1:0x00c000000000000000)
+   to single: f32(-0x1.00000000000000000000p+1:0xc0000000) (OK)
+    to int32: -2 (OK)
+@@ -946,22 +946,22 @@ from double: f64(0x1.fffffffc000000000000p+30:0x0041dfffffffc00000)
+   to uint64: 2147483647 (OK)
+ from double: f64(0x1.fffffe00000000000000p+127:0x0047efffffe0000000)
+   to single: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) (OK)
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from double: f64(0x1.fffffe00000000000000p+127:0x0047efffffe0000000)
+   to single: f32(0x1.fffffe00000000000000p+127:0x7f7fffff) (OK)
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from double: f64(0x1.fffffffffffff0000000p+1023:0x007fefffffffffffff)
+   to single: f32(inf:0x7f800000) (OVERFLOW INEXACT )
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from double: f64(inf:0x007ff0000000000000)
+   to single: f32(inf:0x7f800000) (OK)
+    to int32: 0 (INVALID)
+diff --git a/tests/tcg/alpha/float_convs.ref b/tests/tcg/alpha/float_convs.ref
+index e988df4f37..b5ae214b69 100644
+--- a/tests/tcg/alpha/float_convs.ref
++++ b/tests/tcg/alpha/float_convs.ref
+@@ -19,22 +19,22 @@ from single: f32(-inf:0xff800000)
+   to uint64: 0 (INVALID)
+ from single: f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
+   to double: f64(-0x1.fffffe00000000000000p+127:0x00c7efffffe0000000) (OK)
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from single: f32(-0x1.1874b200000000000000p+103:0xf30c3a59)
+   to double: f64(-0x1.1874b200000000000000p+103:0x00c661874b20000000) (OK)
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from single: f32(-0x1.c0bab600000000000000p+99:0xf1605d5b)
+   to double: f64(-0x1.c0bab600000000000000p+99:0x00c62c0bab60000000) (OK)
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from single: f32(-0x1.31f75000000000000000p-40:0xab98fba8)
+   to double: f64(-0x1.31f75000000000000000p-40:0x00bd731f7500000000) (OK)
+    to int32: 0 (INEXACT )
+@@ -157,16 +157,16 @@ from single: f32(0x1.ffc10000000000000000p+16:0x47ffe080)
+   to uint64: 131009 (OK)
+ from single: f32(0x1.c0bab600000000000000p+99:0x71605d5b)
+   to double: f64(0x1.c0bab600000000000000p+99:0x00462c0bab60000000) (OK)
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from single: f32(0x1.fffffe00000000000000p+127:0x7f7fffff)
+   to double: f64(0x1.fffffe00000000000000p+127:0x0047efffffe0000000) (OK)
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from single: f32(inf:0x7f800000)
+   to double: f64(inf:0x007ff0000000000000) (OK)
+    to int32: 0 (INVALID)
+@@ -206,22 +206,22 @@ from single: f32(-inf:0xff800000)
+   to uint64: 0 (INVALID)
+ from single: f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
+   to double: f64(-0x1.fffffe00000000000000p+127:0x00c7efffffe0000000) (OK)
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from single: f32(-0x1.1874b200000000000000p+103:0xf30c3a59)
+   to double: f64(-0x1.1874b200000000000000p+103:0x00c661874b20000000) (OK)
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from single: f32(-0x1.c0bab600000000000000p+99:0xf1605d5b)
+   to double: f64(-0x1.c0bab600000000000000p+99:0x00c62c0bab60000000) (OK)
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from single: f32(-0x1.31f75000000000000000p-40:0xab98fba8)
+   to double: f64(-0x1.31f75000000000000000p-40:0x00bd731f7500000000) (OK)
+    to int32: 0 (INEXACT )
+@@ -344,16 +344,16 @@ from single: f32(0x1.ffc10000000000000000p+16:0x47ffe080)
+   to uint64: 131009 (OK)
+ from single: f32(0x1.c0bab600000000000000p+99:0x71605d5b)
+   to double: f64(0x1.c0bab600000000000000p+99:0x00462c0bab60000000) (OK)
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from single: f32(0x1.fffffe00000000000000p+127:0x7f7fffff)
+   to double: f64(0x1.fffffe00000000000000p+127:0x0047efffffe0000000) (OK)
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from single: f32(inf:0x7f800000)
+   to double: f64(inf:0x007ff0000000000000) (OK)
+    to int32: 0 (INVALID)
+@@ -393,22 +393,22 @@ from single: f32(-inf:0xff800000)
+   to uint64: 0 (INVALID)
+ from single: f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
+   to double: f64(-0x1.fffffe00000000000000p+127:0x00c7efffffe0000000) (OK)
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from single: f32(-0x1.1874b200000000000000p+103:0xf30c3a59)
+   to double: f64(-0x1.1874b200000000000000p+103:0x00c661874b20000000) (OK)
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from single: f32(-0x1.c0bab600000000000000p+99:0xf1605d5b)
+   to double: f64(-0x1.c0bab600000000000000p+99:0x00c62c0bab60000000) (OK)
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from single: f32(-0x1.31f75000000000000000p-40:0xab98fba8)
+   to double: f64(-0x1.31f75000000000000000p-40:0x00bd731f7500000000) (OK)
+    to int32: 0 (INEXACT )
+@@ -531,16 +531,16 @@ from single: f32(0x1.ffc10000000000000000p+16:0x47ffe080)
+   to uint64: 131009 (OK)
+ from single: f32(0x1.c0bab600000000000000p+99:0x71605d5b)
+   to double: f64(0x1.c0bab600000000000000p+99:0x00462c0bab60000000) (OK)
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from single: f32(0x1.fffffe00000000000000p+127:0x7f7fffff)
+   to double: f64(0x1.fffffe00000000000000p+127:0x0047efffffe0000000) (OK)
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from single: f32(inf:0x7f800000)
+   to double: f64(inf:0x007ff0000000000000) (OK)
+    to int32: 0 (INVALID)
+@@ -580,22 +580,22 @@ from single: f32(-inf:0xff800000)
+   to uint64: 0 (INVALID)
+ from single: f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
+   to double: f64(-0x1.fffffe00000000000000p+127:0x00c7efffffe0000000) (OK)
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from single: f32(-0x1.1874b200000000000000p+103:0xf30c3a59)
+   to double: f64(-0x1.1874b200000000000000p+103:0x00c661874b20000000) (OK)
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from single: f32(-0x1.c0bab600000000000000p+99:0xf1605d5b)
+   to double: f64(-0x1.c0bab600000000000000p+99:0x00c62c0bab60000000) (OK)
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from single: f32(-0x1.31f75000000000000000p-40:0xab98fba8)
+   to double: f64(-0x1.31f75000000000000000p-40:0x00bd731f7500000000) (OK)
+    to int32: 0 (INEXACT )
+@@ -718,16 +718,16 @@ from single: f32(0x1.ffc10000000000000000p+16:0x47ffe080)
+   to uint64: 131009 (OK)
+ from single: f32(0x1.c0bab600000000000000p+99:0x71605d5b)
+   to double: f64(0x1.c0bab600000000000000p+99:0x00462c0bab60000000) (OK)
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from single: f32(0x1.fffffe00000000000000p+127:0x7f7fffff)
+   to double: f64(0x1.fffffe00000000000000p+127:0x0047efffffe0000000) (OK)
+-   to int32: 0 (INEXACT )
+-   to int64: 0 (INEXACT )
+-  to uint32: 0 (INEXACT )
+-  to uint64: 0 (INEXACT )
++   to int32: 0 (INVALID)
++   to int64: 0 (INVALID)
++  to uint32: 0 (INVALID)
++  to uint64: 0 (INVALID)
+ from single: f32(inf:0x7f800000)
+   to double: f64(inf:0x007ff0000000000000) (OK)
+    to int32: 0 (INVALID)
+diff --git a/tests/tcg/alpha/test-cvttq.c b/tests/tcg/alpha/test-cvttq.c
+index d1ad995312..1a75012205 100644
+--- a/tests/tcg/alpha/test-cvttq.c
++++ b/tests/tcg/alpha/test-cvttq.c
+@@ -56,9 +56,9 @@ int main (void)
+         {  1.5,  1, FPCR_INE },
+         {  0x1.0p32,   0x0000000100000000ul, 0 },
+         { -0x1.0p63,   0x8000000000000000ul, 0 },
+-        {  0x1.0p63,   0x8000000000000000ul, FPCR_IOV | FPCR_INE },
+-        {  0x1.0p64,   0x0000000000000000ul, FPCR_IOV | FPCR_INE },
+-        {  0x1.cccp64, 0xccc0000000000000ul, FPCR_IOV | FPCR_INE },
++        {  0x1.0p63,   0x8000000000000000ul, FPCR_IOV | FPCR_INV },
++        {  0x1.0p64,   0x0000000000000000ul, FPCR_IOV | FPCR_INV },
++        {  0x1.cccp64, 0xccc0000000000000ul, FPCR_IOV | FPCR_INV },
+         { __builtin_inf(), 0, FPCR_INV },
+         { __builtin_nan(""), 0, FPCR_INV },
+     };
 
 -- 
 2.56.1
