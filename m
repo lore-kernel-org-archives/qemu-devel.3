@@ -1,68 +1,99 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9CD0606A31A
-	for <qemu-devel@archiver.kernel.org>; Thu, 10 Dec 2026 12:17:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4834606A33B
+	for <qemu-devel@archiver.kernel.org>; Thu, 10 Dec 2026 12:34:46 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=WEM8InZj
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbd5B-0001pB-1k; Thu, 10 Dec 2026 07:17:09 -0500
+	id 1xbdLf-0005lO-2h; Thu, 10 Dec 2026 07:34:11 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <maobibo@loongson.cn>)
- id 1xbd4v-0001oW-D0; Thu, 10 Dec 2026 07:16:54 -0500
-Received: from mail.loongson.cn ([114.242.206.163])
- by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <maobibo@loongson.cn>)
- id 1xbd4r-0001kx-9g; Thu, 10 Dec 2026 07:16:52 -0500
-Received: from loongson.cn (unknown [10.40.46.54])
- by gateway (Coremail) with SMTP id _____8CxQNEnmBprTWInAA--.4145S3;
- Thu, 10 Dec 2026 20:16:39 +0800 (CST)
-Received: from [127.0.0.1] (unknown [127.0.0.1])
- by front1 (Coremail) with SMTP id qMiowJDxBc0nmBpr5o07AA--.22625S2;
- Thu, 10 Dec 2026 20:16:39 +0800 (CST)
-Message-ID: <32e5fd70-deef-4ce0-ae9d-2d6a4eb32f7f@loongson.cn>
-Date: Thu, 10 Dec 2026 20:18:17 +0800
+ (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
+ id 1xbdL7-0005j4-UK
+ for qemu-devel@nongnu.org; Thu, 10 Dec 2026 07:33:43 -0500
+Received: from mail-wm1-x336.google.com ([2a00:1450:4864:20::336])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
+ id 1xbdL1-0003Rc-Av
+ for qemu-devel@nongnu.org; Thu, 10 Dec 2026 07:33:33 -0500
+Received: by mail-wm1-x336.google.com with SMTP id
+ 5b1f17b1804b1-4bb6adaf0f1so16184755e9.0
+ for <qemu-devel@nongnu.org>; Thu, 10 Dec 2026 04:33:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1796906008; x=1797510808; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :user-agent:references:in-reply-to:subject:cc:to:from:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=tRDJ47RxwwIktxxL3xkpoFmYQ+U0p7Jj3lBsn8S5Rho=;
+ b=WEM8InZjNBe57M52IM1WiIS/JVGxUOfkJlfRSrBMwXhFghBgR4lMWBuniuwkhpG23V
+ JVra6uJ4g+mYqM44uLXq3Q5LCNzkxji5p+s79LNUcvBueKcF6TuxIIiSr/EN6Jd/lppz
+ HtfJ90zITOzoWCRiQ0iv9dixy9us6zNxV+srOpjelL8mZHo0NVOYQkimeWvT6ZnAnVmo
+ xdZ7V4QuF7mtInzKhPb8JaFkukoUo/Ju7hD2yw+QfVtBQQWcJ69IQEotfPvsQ+HWdQ6/
+ 9/j3SXPKnHYUOPliP1k27uKtZTzjY8BfRbZpbD3z5BjiSHv4L1doqS+8FVkzX4Kna4fJ
+ 6HxA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796906008; x=1797510808;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :user-agent:references:in-reply-to:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=tRDJ47RxwwIktxxL3xkpoFmYQ+U0p7Jj3lBsn8S5Rho=;
+ b=1ZBmEnOh055HKQJADU4pXEyjKE2LP1PD3hIwTUVct1PY54GABkB1SJcM6+ju3Y+K/J
+ 1eN96FGNLKVs5Vdkatxg0vn7UPp6ObAh9sxifAXGKcbM9xtEjsD8Yu1xS7GDrMWO1FHh
+ OEk6TDQX94eZxO60TipjP/c+WmJOzS5a4UnEpFl4fGd6iXb6eUkq2UPH4v0yh+uAcOSZ
+ wDb1v2pGvBmDVKIgy74T/N0/WpYKjo++OJV9Hd35V3gQKmoXpZpjZ/SyEQ9SEw/ZEQQo
+ cAE0OGTysJSFEB2efMU6nf0Y0F+fktkm4A2S16CfTyHYz1cO2C5BlG9p9su1VgpttIvv
+ Cp1Q==
+X-Gm-Message-State: APuU4Z8SnR2975c6UhPvzgSvqgzNLUl9AgiQ/2RPlkqjj9vzVfdeZYsG
+ svl+Pyk5LkIiCkDFpB0NPwLWptERt8ON4Sz5BeT937HySEncKzbHbdOP1QYG8MIyvm0=
+X-Gm-Gg: AZFdTZebsR1SDg0vk7CYmvcf3fLjRtRnp77EXfHWPL8NMZRL3XmLsj4tLRnjK51anVK
+ ZI9tGczK0DIokIYTX9FBX1EojXs8IwdDf7C9QtyGMBBMDgo6+GzVB1SfiWtXbyyWd6V2I8bc37W
+ EfrOJNP+b+VHdEYMR3XvrldBbJRbLsJXmERPieIdQQNP2ryhjZxqgsCoLppV/InxXfXrZ+Vsg+0
+ YQNcqNSPOfP7jOIwKl+0eExbYR/Lko+DbJrg1qupLNNMZprigWk491A2/x23FGnO/dKNDl3DG1e
+ RqhWWs6QyweM2r85f1B/0EopKM+0iVaom8jNaguNN9bLHKH/eaQn8qqbeAudIb4AH2evnjIoMCh
+ gWneqZn1Ptz914zBU70Y+8mI5qjGXHl+y59zLn3Ez7OV7TwcgZx7Z9nsXwWdJRihjM6p/+sHlnO
+ mPOXEjaDksLjFdxRPNglW/sA6e4g/NwhkJv6yvaA16p1WL3v9UFNcOeCacdXEf/94QqcbxckY+/
+ whQyCNkf5orjuy0R66o7YuMrHghnPbJVeG3xrMIc3rk9RP2uMSCkqCmiw7Mc27dieG3XDT00zi4
+ iL5IdZBeYTuCcEOdep0kClrEYjfq23HLwcvID4HhXdf2B/wPguE=
+X-Received: by 2002:a05:600d:a:b0:4bb:65ed:b55c with SMTP id
+ 5b1f17b1804b1-4bc0ed5d78amr91873685e9.33.1796906008343; 
+ Thu, 10 Dec 2026 04:33:28 -0800 (PST)
+Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bc1ab0a96bsm46987955e9.5.2026.12.10.04.33.27
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 10 Dec 2026 04:33:27 -0800 (PST)
+Received: from draig (localhost [IPv6:::1])
+ by draig.lan (Postfix) with ESMTP id 608E55F87A;
+ Thu, 10 Dec 2026 12:33:26 +0000 (GMT)
+From: =?utf-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
+To: admin <admin@petrosky.io>
+Cc: qemu-devel@nongnu.org, Stefan Hajnoczi <stefanha@redhat.com>, Pierrick
+ Bouvier <pierrick.bouvier@oss.qualcomm.com>, Thomas Huth
+ <th.huth+qemu@posteo.eu>, Daniel P. =?utf-8?Q?Berrang=C3=A9?=
+ <berrange@redhat.com>, Helge Deller <deller@gmx.de>
+Subject: Re: Offer of x86-64 compute for QEMU infrastructure (PetroSky)
+In-Reply-To: <I0PP1XB11VU4.UKPTMOT4R0K13@mailcore-7985cfc6f6-87nzr>
+ (admin@petrosky.io's message of "Tue, 08 Dec 2026 00:07:44 +0000")
+References: <I0PP1XB11VU4.UKPTMOT4R0K13@mailcore-7985cfc6f6-87nzr>
+User-Agent: mu4e 1.14.5-pre2; emacs 30.1
+Date: Thu, 10 Dec 2026 12:33:26 +0000
+Message-ID: <87v751mi21.fsf@draig.linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/3] hw/loongarch: Restore native PCIe hotplug
-To: Hao Wu <wuhaoce@163.com>, qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org, Song Gao <17746591750@163.com>,
- Xianglai Li <lixianglai@loongson.cn>, Jiaxun Yang <jiaxun.yang@flygoat.com>,
- "Michael S . Tsirkin" <mst@redhat.com>, Igor Mammedov <imammedo@redhat.com>,
- Ani Sinha <anisinha@redhat.com>
-References: <20261210020605.7-1-wuhaoce@163.com>
-Content-Language: en-US
-From: Bibo Mao <maobibo@loongson.cn>
-In-Reply-To: <20261210020605.7-1-wuhaoce@163.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: qMiowJDxBc0nmBpr5o07AA--.22625S2
-X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
-X-Coremail-Antispam: 1Uk129KBj93XoW7WFWrZrW3trWfAw4DXr1xXrc_yoW8Ar4rpr
- WFvrnxtr1xGr1xGa4jga4FqFn7JrsrArZrXF4qy343CFs8CryqvryFqFZ3Ja43A3ZYgFyI
- v3WkG348ZFyrZFcCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
- sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
- 0xBIdaVrnRJUUUkjb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
- IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
- e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
- 0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
- xVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx
- 1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv
- 67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41l42xK82IYc2Ij64
- vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8G
- jcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2I
- x0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK
- 8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I
- 0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07j0FALUUUUU=
-Received-SPF: pass client-ip=114.242.206.163; envelope-from=maobibo@loongson.cn;
- helo=mail.loongson.cn
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_NONE=-0.0001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2a00:1450:4864:20::336;
+ envelope-from=alex.bennee@linaro.org; helo=mail-wm1-x336.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -74,53 +105,79 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-10.5 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Hao,
+admin <admin@petrosky.io> writes:
 
-There is similar patch located at
-https://lore.kernel.org/qemu-devel/20261209030334.760670-1-maobibo@loongson.cn/
+> Hello,
 
-Since the DSDT ACPI table is modified also, I do not know whether it is 
-suitable to port to qemu-stable version.
+(Added a bunch of the testing people to the Cc)
 
-Regards
-Bibo Mao
+> Your sponsors page says to write here. We are PetroSky, a VPS hosting pro=
+vider running KVM on AMD EPYC servers, with data centres
+> in Paris and Montreal. We rely on QEMU/KVM every day and would like to
+> give something back.
 
-在 2026/12/10 10:05, Hao Wu 写道:
-> Restore native PCIe hotplug control for the LoongArch virt machine.
-> Commit 1136309df5e3 made the common GPEX ACPI code use the
-> pci_native_hotplug flag, but LoongArch did not set it. Consequently,
-> _OSC stopped granting PCIe hotplug control to the guest.
-> 
-> The series first allows the expected ACPI differences, sets the flag,
-> and then updates the four affected DSDTs and removes the allowances.
-> The only AML changes are the _OSC control mask (0x1E -> 0x1F) and
-> its corresponding table checksums.
-> 
-> Testing on this master-based series:
-> - LoongArch system emulator and bios-tables-test built successfully.
-> - All five LoongArch ACPI tests passed with no allowed differences.
-> - All three patches passed checkpatch with no errors or warnings.
-> 
-> Hao Wu (3):
->    tests/acpi: Allow LoongArch PCIe hotplug capability changes
->    hw/loongarch: Restore native PCIe hotplug support
->    tests/acpi: Update LoongArch tables for native PCIe hotplug
-> 
->   hw/loongarch/virt.c                           |   1 +
->   tests/data/acpi/loongarch64/virt/DSDT         | Bin 4351 -> 4351 bytes
->   tests/data/acpi/loongarch64/virt/DSDT.memhp   | Bin 5572 -> 5572 bytes
->   tests/data/acpi/loongarch64/virt/DSDT.numamem | Bin 4357 -> 4357 bytes
->   .../data/acpi/loongarch64/virt/DSDT.topology  | Bin 4653 -> 4653 bytes
->   5 files changed, 1 insertion(+)
-> 
-> 
-> base-commit: 7223ad1c9ba358d5ead37c5b536061dfe2b3257c
+It's always nice to hear from people using QEMU in production ;-)
 
+> We can provide x86-64 virtual machines with root access, at no cost, for =
+CI runners or other project infrastructure. Before proposing
+> sizes, we would like to ask what would actually help:
+>
+> Is there a need for more x86-64 capacity, or for something else (build ho=
+sts, test machines)?
+> If so, what sizes (cores, RAM, disk) and how many?
+> Who should we coordinate with?
+
+We broadly have two types of CI runner in our project infrastructure.
+
+The first is a kubernetes cluster of x86 runners that run the GitLab
+container images. Currently the cluster is hosted on AWS although having
+a second provider would be useful to have some diversity and avoid
+cliff-edges when it comes to renewal of the donated credits.
+
+The second is a series of dedicated machines of various architectures
+that are custom runners (see .gitlab-ci.d/custom-runners.yml). These are
+commissioned with ansible and usually make the hypervisor available so
+KVM can be exercised. They also rely on someone volunteering to ensure
+that updates are applied and occasionally un-wedge the runners if they
+get stuck.
+
+Given you supply AMD machines they could be useful because there are
+differences between the Intel and AMD KVM implementations as well as
+features like SEV which are currently not really exercised in the CI
+coverage.
+
+Looking at your hosting you offer VPS setups. Do these expose nested KVM
+to guests or would you offer bare metal machines with access to KVM?
+
+I also note you offer accelerated GPU services. This is probably another
+under tested area in QEMU so having some runners with GPU's to exercise
+virgl, vulkan and rutabaga would also close a gap in our CI.
+
+I don't suppose you offer any other architectures or are you purely an
+x86 hosting service? We have gaps for non-Linux hosts (BSDs, Windows,
+MacOS) as well as the less common architectures. For example the ppc64
+runner is a VM so can exercise virtualisation at all.
+
+Finally one problem we have faced with community hardware donations is
+the human sysadmin overhead. It would be really useful if you could
+provide a volunteer to work with us on getting the ansible scripts
+updated and tested and then keeping up with general system maintenance.
+
+
+>
+> Thank you for QEMU.
+>
+> PetroSky
+> https://petrosky.io
+
+--=20
+Alex Benn=C3=A9e
+Virtualisation Tech Lead @ Linaro
 
