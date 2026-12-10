@@ -1,72 +1,73 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77C7E606A31A
-	for <qemu-devel@archiver.kernel.org>; Thu, 10 Dec 2026 12:55:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9697F606A327
+	for <qemu-devel@archiver.kernel.org>; Thu, 10 Dec 2026 12:56:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f76qSjL+
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lw0uBwb6
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbdfo-0006oz-W9; Thu, 10 Dec 2026 07:55:02 -0500
+	id 1xbdfr-0006qS-GV; Thu, 10 Dec 2026 07:55:03 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <puranikyashaswinsharma@gmail.com>)
- id 1xbdfk-0006jl-5e
- for qemu-devel@nongnu.org; Thu, 10 Dec 2026 07:54:56 -0500
-Received: from mail-dy1-x1329.google.com ([2607:f8b0:4864:20::1329])
+ id 1xbdfo-0006oX-BK
+ for qemu-devel@nongnu.org; Thu, 10 Dec 2026 07:55:00 -0500
+Received: from mail-dy1-x1334.google.com ([2607:f8b0:4864:20::1334])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <puranikyashaswinsharma@gmail.com>)
- id 1xbdfi-0003xr-9F
- for qemu-devel@nongnu.org; Thu, 10 Dec 2026 07:54:55 -0500
-Received: by mail-dy1-x1329.google.com with SMTP id
- 5a478bee46e88-33bf40b0c8bso4458780eec.0
- for <qemu-devel@nongnu.org>; Thu, 10 Dec 2026 04:54:53 -0800 (PST)
+ id 1xbdfm-0004cq-Ko
+ for qemu-devel@nongnu.org; Thu, 10 Dec 2026 07:55:00 -0500
+Received: by mail-dy1-x1334.google.com with SMTP id
+ 5a478bee46e88-387486ad5abso4026078eec.0
+ for <qemu-devel@nongnu.org>; Thu, 10 Dec 2026 04:54:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796907293; x=1797512093; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=irTx0jKjlqDuZKROCzhNF/OI3xN8izDy4CXusStD8rQ=;
- b=f76qSjL+JffAZj2AScBCBwcdoUhSbvlA8fyfTVEgefyIKORTKVg4aNAgRdm1s5amkU
- R0sQK8VDvyqkPVmNtu1Ga7YL5oy2qfVN64+kjNAVGkETNqTsnWsMKrFKOOUypNvTDvaJ
- Y3WN/mGsfDJAtG5tMmGz/FRGElU05MelQrljgb2IRu7BcUPv6esgdp6/p5lnbQhI9U1n
- AOZTHrJFfbgUJubzA+9lt2+Jyta2e8JPxTA4g1ALRTaKl3FEpu24UlacFFdVcAML/Ahg
- KT/X7+MjIYZVU3QuilPk5urjDOQYx4ZRy/jhS4RvkyHm1U0/Qds1pqUYECn5pnXFWiyH
- 6jxQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796907293; x=1797512093;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=gmail.com; s=20260707; t=1796907297; x=1797512097; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=irTx0jKjlqDuZKROCzhNF/OI3xN8izDy4CXusStD8rQ=;
- b=CqM093c65dMl/b/Hh33fCApawXDVoAuC+OR9AcfAKwss+NnWvdjj45qZys5tVGN/Nx
- 8g23Rl06FMPSZA59TUNQ5XuG3cPgfT8XMBBTtTiSqGjnlUI1Mab8Jgu8OMGli71AS5Aa
- AKn10m9hl5GJZJKzEmDx9tOkknhOvYsxMIIQd5Djz/+57uS7O1bv2KD+F1VOvA7suT0J
- GP05Wjk5nnBeScA9sHrzkb8wEzZb1AuMqzrntTkRXr4/iSBZW3azRq3nvIPZoe7Dr7k0
- arkWy2bzhfeIVBWT0lxeIt6EuovL9xxuNhSUadcqKQJWZzmEKgidJGyxc3j9b4ajLGlI
- G69A==
-X-Gm-Message-State: APuU4Z9y+2HnCrDL4AiikotNAwAVezLpmn7lZbDlNuwJrDDPWR+TEfzL
- qVdw4Z2LcrOf/aIAafBrreLhV0lQEp2zdrql1l9NPBcXuNkUmnwzlv0Fk3ZeaSNc
-X-Gm-Gg: AZFdTZfP+iqr2qTIYwGGFbrFW55SL5eMgqeMh1lIhLL0Vhc9q/CHvUsVyTgbz30BXbB
- rwFCM/jbH2L1MgX1zTzymLi/cycu/uSbmpjTgK3A8MwKGAn5yV+/MZy6HZYCH/JMR7ek7oSGFrR
- p47RvPe4B/bCa7byPuQy+NDKjSXPga/2SGtTQwe+xT/ACCV83p/eLYE+zHYRX00UZdbcCYc/LAg
- kFY+RNAaGAo/5pl7+fOfsunFSmpeKjlc6Iq9XdXar7rnHURCEXjmDpspZoE4++EbBkyWo37wWOW
- CflN9GKp87lDlDWTykvFSdbngx8t7glbkecZCtzK/5aLpKX1+fKoWWGaGraQW16wMkOb7FfIUCO
- RBylXNdx9H3DZa62BZ9NB3oaRhz2046Bv9VFEFm03dzJNOvHqLMJdpXix+fXyMI8sKRl3CXPxVL
- AmK6lDczdKj0Lge3fAA3jLDEPORtrGlx6BgHh2k4yCgKleGqOdDE+9QpPyU19nGu6UJlQq4YjEF
- AHkwcd98EVhwsKRsGZD06dnSNspQYHa1kKZjZ2ol7qxvbLDysvaqSc4WIAWP+jM7Br0aXfe8lGC
- mIx0Ivv23v4kZxzgVpCtOyJ4D/FXWG92fN+6UBV+qswsyqdrM2oZph1O/aWP1Q4UHWUbrt6tP15
- YLrYr7ATIKk5K0vlND8ND4e6JVlHRqXtcCdWj4xonS+SyUgCaVnBoMjLPH95KVMtm1ftIQ7GvQG
- +1IZ7oO27KPhifVA6qURWVB8omaHQoyeXcwr6/ha57+I/zak0Lb+dMD5d4gHpeJ+ha/SqCDqs8D
- kk=
-X-Received: by 2002:a05:7300:ff44:b0:387:4332:d3d1 with SMTP id
- 5a478bee46e88-389bc5e852amr5676772eec.41.1796907292544; 
- Thu, 10 Dec 2026 04:54:52 -0800 (PST)
+ bh=YV43DaHetz1ZUIzeFfOsQoN+UiO3L+8vBv5Hfk1wmd4=;
+ b=lw0uBwb66Dnne98VVY4BEQ9YpdUYI12dgJ+QwrgWahzVhd4A+A4aPVW228yLuZOcKS
+ pobaP0Z1jqzyo3m6Zeyqaf31lRtpUYGC4pqijBo35S6M7z5y8ekcUBT6qHpdT+JappRC
+ T7ZNgjXcK4C+kV0a7rSpF7hgj0oYfqd829k0oNT0nsg8SkloB+xnKjJtqwPrdaguMu0g
+ 593D3AFJnOKNmEURNvZgVt8fsTJ+Zd4lGDIHsvbx9HomzGREIqS6CKgNt6UekXJuPRza
+ su2q56oNa7yUa8ERr/48wTZnumLIM8HugPHbvPxR/7hZtbaKRT41qAy1pVWLIbpz3hy3
+ 47Lw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796907297; x=1797512097;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=YV43DaHetz1ZUIzeFfOsQoN+UiO3L+8vBv5Hfk1wmd4=;
+ b=tPV5saebQGrAkn50iiXp+zuGHuBGQ1Z/8oeV5jPnuXZfVhAUSkr49sArzziyGvimI5
+ JPDXd4GlqIVrxjN7rl+Mj6hDuT47J7+Q15XeLQFjVLcawc/amXFiEHk0piLAoO9UjpmD
+ 9pOzSv/n2i/dnO3Uh6XtbdjRZfGdIjfKHirFV0hLxySoDqUZEnEHUhQDCbNQX5a5Ngj6
+ 3HvFf1zIfK00L3SCt9Fhgn0D253k/P+KNlQxnh1STsC/ixV1jyeeVsu4yp2obHx43+p0
+ elDIICktrnT/S57uPA/Ho2ntQPo9y0SBMkZKraDTDL7a8bWfkEcfTdHBDLnX881j+grh
+ inlA==
+X-Gm-Message-State: AB4q+uG/qwS4wL82RteBWKZrmF2nbC0av7qpORFfNEbASfBjdUnOfXMe
+ D+U/Lgw1H2pWh0BBkSOEfhvlNmmSU6ICQXbIEUK9iiVQNhQRvyj5mXSLkjUqdGQ4
+X-Gm-Gg: AZFdTZcDjM5z9AgnHs2sYUPoh4ZAC+VN6j3lT9MyRE/V3SbCXvP925yMjzjyvmXVNiX
+ +ZTTvs9fmRHjQTE2GWmru4H3WffZl8shsDCFHqT4cWutqqpSItUPezY11v3Q2EQzZokG3T7ej4X
+ Ixnvnxuxx10MICjjwcSeo5PO5BpEgRbK5SOGYgwISRslZEJ+6TbR96jIF6C7KHQj+zYFokmLepF
+ zmEv6YXgxW0u1Mn2OrWXzhNcIXONjU2TTZhjOzfQ33+TV4N8PxTHcdLCy2mKfXXRPLD4eE4U61F
+ VGPBDK4KqQjMDjhoGljoxkRWNmEX1Xkoh/w6XNXC5ti9/pMtjD+HphFHTsCK3sbkY6LIlt14J20
+ aS76h/evo6zbw5OU8oGAoTss0Dznn8lF9rZbBuW+0yz0OMmRYb3cEE12oL4SG031W/JMtRaR+Td
+ 046G/llfOSZv7X03ilqG8LIstw9ebN8q6IvJFYI1qHyvk/PGITOcnIupRIoA0GJ2aFe6SslU/nD
+ 65ivZnSLEza5k4Ka5kwJmWPW5Xnic5GmSsNr2sGAgrAM3ccZvTBHEUES3Gwu80+ZNv62ry9jSNH
+ fVglD0UX4yoE8Tp07dZ5VKk1CcNzV2+F6jxYvyE22P7i4CTMzjGH+GaHsX6/XKCf49s21uKAhVh
+ 2NB0G0oRNrQi2Sx2WHZgTAwvokwGkrDwAlwLWwuU3agFh1nv9Etbkzc7shsCMQjiZ7yqHnE24Ul
+ 19EdFkrNqvSpEn9mjICa+nvQoiG7mnpEVhLSApzT29lWX7to+3HhdXHS50bkHy/InDYY3EZRAV8
+ idi9uB95b9xhNaVkwlIIeIG
+X-Received: by 2002:a05:7300:8cac:b0:386:aff0:6109 with SMTP id
+ 5a478bee46e88-389bc42a672mr7843026eec.2.1796907296840; 
+ Thu, 10 Dec 2026 04:54:56 -0800 (PST)
 Received: from localhost.localdomain ([2405:201:c40a:d06d:1455:d45:64e8:2744])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-389befa229dsm20759025eec.17.2026.12.10.04.54.48
+ 5a478bee46e88-389befa229dsm20759025eec.17.2026.12.10.04.54.52
  (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Thu, 10 Dec 2026 04:54:52 -0800 (PST)
+ Thu, 10 Dec 2026 04:54:56 -0800 (PST)
 From: Yashaswin Sharma Puranik <puranikyashaswinsharma@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: Pavel Pisa <pisa@cmp.felk.cvut.cz>,
@@ -77,15 +78,17 @@ Cc: Pavel Pisa <pisa@cmp.felk.cvut.cz>,
  Michal Lenc <michallenc7@gmail.com>, Ondrej Ille <ondrej.ille@gmail.com>,
  Fabiano Rosas <farosas@suse.de>, Laurent Vivier <lvivier@redhat.com>,
  Paolo Bonzini <pbonzini@redhat.com>
-Subject: [PATCH 0/2] hw/net/can/ctucan: OR the interrupt lines of the two cores
-Date: Thu, 10 Dec 2026 18:24:44 +0530
-Message-ID: <20261210125446.9703-1-puranikyashaswinsharma@gmail.com>
+Subject: [PATCH 1/2] hw/net/can/ctucan: OR the interrupt lines of the two cores
+Date: Thu, 10 Dec 2026 18:24:45 +0530
+Message-ID: <20261210125446.9703-2-puranikyashaswinsharma@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210125446.9703-1-puranikyashaswinsharma@gmail.com>
+References: <20261210125446.9703-1-puranikyashaswinsharma@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1329;
- envelope-from=puranikyashaswinsharma@gmail.com; helo=mail-dy1-x1329.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1334;
+ envelope-from=puranikyashaswinsharma@gmail.com; helo=mail-dy1-x1334.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -104,75 +107,101 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello,
+The CTU CAN FD PCI card has two cores and one INTx pin. The card ORs the
+interrupt outputs of the cores, so the pin stays high while any core has
+an enabled bit set in INT_STAT. The Linux driver relies on this. It
+requests the same IRQ for each core with IRQF_SHARED, and the handler of
+a core reads only the INT_STAT of that core.
 
-the two cores of ctucan_pci share one INTx pin. In the model each
-core drives the pin from its own state alone, so a core with nothing
-pending lowers the pin while the other core still has an enabled
-interrupt set. I think this differs from the card, which ORs the two
-cores. Please correct me if I read the card source wrongly.
+The model gave the one qemu_irq of the pin to both cores. After every
+register write and every received frame, a core set the pin from its own
+state alone. A core with nothing pending lowered the pin while the other
+core still had an enabled interrupt bit set. The guest then got no
+interrupt for the other core until that core updated the pin again. A
+frame from core 0 to core 1 shows it at once: core 1 raises the pin
+while it takes the frame, and core 0 lowers it at the end of the
+TX_COMMAND write that sent the frame.
 
-Patch 1 is the fix and applies on master. Patch 2 adds two test cases
-to tests/qtest/ctucan-test.c, so it needs my v5 series.
+Give each core its own qemu_irq. Keep the level of each core in a bit
+mask in the device, and set the pin to the OR of the levels with
+pci_set_irq(). The mask is not saved. ctucan_post_load() of each core
+drives the line of that core again, which rebuilds the mask, so the
+migration stream does not change.
 
-Based-on: <20261210125407.8581-1-puranikyashaswinsharma@gmail.com>
+The next patch adds a qtest. It reads the Interrupt Status bit of the
+PCI STATUS register while one core holds an interrupt and the other core
+updates the pin.
 
-The card: https://gitlab.fel.cvut.cz/canbus/pcie-ctucanfd, master
-bbd016c339, db4cgx15_pcie_ctu_can_fd.vhd:
+Fixes: aa406e8b7ecd ("hw/net/can: CTU CAN FD IP open hardware core emulation.")
+Signed-off-by: Yashaswin Sharma Puranik <puranikyashaswinsharma@gmail.com>
+---
+ hw/net/can/ctucan_pci.c | 24 ++++++++++++++++++------
+ 1 file changed, 18 insertions(+), 6 deletions(-)
 
-  257  int => irq_vec(k),
-  302  irq <= '1' when irq_vec /= irq_vec0 else '0';
-
-Observed on master 1774f2209b91, RBNEI enabled on both cores, one
-frame from core 0 to core 1. INTx is the Interrupt Status bit of PCI
-STATUS.
-
-  step                          core 1 STAT / ENA   INTx
-  frame arrived at core 1       401 / 400           0
-  a write to core 1             401 / 400           1
-  core 0 clears its INT_STAT    401 / 400           0
-
-The other direction and the i386 target give the same result.
-
-The fix gives each core its own qemu_irq. A handler in ctucan_pci.c
-keeps the two levels and sets the pin to their OR, in the way
-can_kvaser_pci.c handles its line. ctucan_core.c is not touched, and
-no vmstate field is added.
-
-Results:
-
-  - v5 + patch 2, no fix: the 12 old tests pass, the first new case
-    fails.
-  - v5 + both patches: 14 of 14 on x86_64 and i386. No build
-    warning. checkpatch 0 errors, 0 warnings. The same on master
-    7223ad1c9b (11.2-rc4) with v5.
-  - One migration to a file and back on the same build, with core 1
-    pending: INTx was 1 after the load and stayed 1 after a clear on
-    core 0. That test is not part of the patches.
-
-Not run: a Linux guest with two channels up, a stream from an older
-QEMU, a big-endian host, the q35 machine, a real card. That a guest
-can miss an interrupt on one channel is my reading of the driver. I
-did not see it in a guest.
-
-Yashaswin
-
-Yashaswin Sharma Puranik (2):
-  hw/net/can/ctucan: OR the interrupt lines of the two cores
-  tests/qtest/ctucan-test: check the INTx pin that the two cores share
-
- hw/net/can/ctucan_pci.c   |  24 ++++++--
- tests/qtest/ctucan-test.c | 116 +++++++++++++++++++++++++++++++++++++-
- 2 files changed, 133 insertions(+), 7 deletions(-)
-
+diff --git a/hw/net/can/ctucan_pci.c b/hw/net/can/ctucan_pci.c
+index 40654778a4..15ee6e778b 100644
+--- a/hw/net/can/ctucan_pci.c
++++ b/hw/net/can/ctucan_pci.c
+@@ -71,12 +71,26 @@ struct CtuCanPCIState {
+     MemoryRegion    ctucan_io[CTUCAN_PCI_BAR_COUNT];
+ 
+     CtuCanCoreState ctucan_state[CTUCAN_PCI_CORE_COUNT];
+-    qemu_irq        irq;
++    qemu_irq        irq[CTUCAN_PCI_CORE_COUNT];
++    uint32_t        irq_levels; /* Bit n is the level of the line of core n. */
+ 
+     char            *model; /* The model that support, only SJA1000 now. */
+     CanBusState     *canbus[CTUCAN_PCI_CORE_COUNT];
+ };
+ 
++/* The INTx pin is high while at least one core has its line high. */
++static void ctucan_pci_irq_handler(void *opaque, int core, int level)
++{
++    CtuCanPCIState *d = opaque;
++
++    if (level) {
++        d->irq_levels |= 1u << core;
++    } else {
++        d->irq_levels &= ~(1u << core);
++    }
++    pci_set_irq(&d->dev, d->irq_levels != 0);
++}
++
+ static void ctucan_pci_reset(DeviceState *dev)
+ {
+     CtuCanPCIState *d = CTUCAN_PCI_DEV(dev);
+@@ -169,10 +183,9 @@ static void ctucan_pci_realize(PCIDevice *pci_dev, Error **errp)
+     pci_conf = pci_dev->config;
+     pci_conf[PCI_INTERRUPT_PIN] = 0x01; /* interrupt pin A */
+ 
+-    d->irq = pci_allocate_irq(&d->dev);
+-
+     for (i = 0 ; i < CTUCAN_PCI_CORE_COUNT; i++) {
+-        ctucan_init(&d->ctucan_state[i], d->irq);
++        d->irq[i] = qemu_allocate_irq(ctucan_pci_irq_handler, d, i);
++        ctucan_init(&d->ctucan_state[i], d->irq[i]);
+     }
+ 
+     for (i = 0 ; i < CTUCAN_PCI_CORE_COUNT; i++) {
+@@ -202,9 +215,8 @@ static void ctucan_pci_exit(PCIDevice *pci_dev)
+ 
+     for (i = 0 ; i < CTUCAN_PCI_CORE_COUNT; i++) {
+         ctucan_disconnect(&d->ctucan_state[i]);
++        qemu_free_irq(d->irq[i]);
+     }
+-
+-    qemu_free_irq(d->irq);
+ }
+ 
+ static const VMStateDescription vmstate_ctucan_pci = {
 -- 
 2.56.1
 
