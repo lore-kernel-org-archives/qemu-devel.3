@@ -1,76 +1,76 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F322606A32F
-	for <qemu-devel@archiver.kernel.org>; Thu, 10 Dec 2026 13:19:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77A45606A33C
+	for <qemu-devel@archiver.kernel.org>; Thu, 10 Dec 2026 13:19:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dya0BgCP
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t/8Nc4Yu
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbe2z-0008I6-Mp; Thu, 10 Dec 2026 08:18:57 -0500
+	id 1xbe2v-0008Ap-W2; Thu, 10 Dec 2026 08:18:54 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <q1969730106@gmail.com>)
- id 1xbak9-0007YZ-AC
- for qemu-devel@nongnu.org; Thu, 10 Dec 2026 04:47:17 -0500
+ id 1xbakR-0007aE-Gz
+ for qemu-devel@nongnu.org; Thu, 10 Dec 2026 04:47:35 -0500
 Received: from mail-dl1-x122d.google.com ([2607:f8b0:4864:20::122d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <q1969730106@gmail.com>)
- id 1xbak7-0007zB-8d
- for qemu-devel@nongnu.org; Thu, 10 Dec 2026 04:47:17 -0500
+ id 1xbakP-0000pd-M4
+ for qemu-devel@nongnu.org; Thu, 10 Dec 2026 04:47:35 -0500
 Received: by mail-dl1-x122d.google.com with SMTP id
- a92af1059eb24-1b5d60183f9so2764443c88.1
- for <qemu-devel@nongnu.org>; Thu, 10 Dec 2026 01:47:14 -0800 (PST)
+ a92af1059eb24-1b589050416so640466c88.0
+ for <qemu-devel@nongnu.org>; Thu, 10 Dec 2026 01:47:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796896034; x=1797500834; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1796896051; x=1797500851; darn=nongnu.org;
  h=mime-version:content-transfer-encoding:content-type:message-id:date
  :subject:cc:to:from:sender:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=FhbNi0dIz9BpfshI3WHTEECN1OpYkRFG53B9B4koV/g=;
- b=dya0BgCPMhfvra7OuaAjKWLMt8NE1NDoMjOwKYgaMkQ3UmasqECCfV95aLjcOgFLp8
- fy3Af5lOoD0qXItMhrCNlhYU+TAa6qJQrvfoSmFWfemZXI73auWuM/e3d0fa9/1WByIp
- /EwXQKtuDAMR6HdPCFZC04D4jOZ143zQxoS+/KcauhMYWYx0bUJnGkeN8YSixPQrH0IG
- XccOXaWiexNv0eFkuUB7Cgbsw9hy//P6Be0pfjHiLKMD/+iqBzozm79lx8AY9Ygb3MCe
- lVV8vowmLrru24/6AnzPy+7OmnoykhyOUCNPsKBdyftBX6/6tnJOVHJj93x6++0rGeHN
- i0kA==
+ bh=d9aPCt1ELwmGQERoxk2P/sc+tbSv0V8SsV7ZBrIvjQk=;
+ b=t/8Nc4YuHoCpuUBdYcyj6BBwPMsSZsTBQUY5GU2y9iZNji8Gdh/cJENwd72ymJ36QS
+ IwX9mWO9fQxh7GavNq+xZ0oGWNHBf3+NmHLhtNEvHFyfX0FJyi4o4hV9fcwAFa/K0eqc
+ HBHjiNykoyYsji2EG0+Dtb4kb3t+zj2j4w3Fw8CEammSiIEI4JQRbkYEkE5LrpKo5cUp
+ ya0LWiYQMx056KKL2bpkjAfm94FymsvLlCvPBf3Jnu/BNbzrt/R7ZpzjA6vDI36m/4fL
+ EiCvfmFhh92GXyuR1E7W5EMG8sforsxOD1t6xxCcFVSz7Wq+/qr/xNFJMB6UhYy/bB+F
+ rR4Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796896034; x=1797500834;
+ d=1e100.net; s=20260707; t=1796896051; x=1797500851;
  h=mime-version:content-transfer-encoding:content-type:message-id:date
  :subject:cc:to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=FhbNi0dIz9BpfshI3WHTEECN1OpYkRFG53B9B4koV/g=;
- b=0Xi/ZxPW3NsBFGV1ECUVNb94D27adqKJ25mzsOuRupkXQcTufrwz0B8PPzXQM1EgSQ
- yoINXoKKc2RZOXmwzU2rrtcpTVEg9SSV6+v0enqYgnB4Glu8oRb+i7cEU8apdR3ntqT8
- ylxVr6aao8yocyuPhVbDeL6F5E9FBHho2tGVAXQKWIg045LFOhVKJXvytduPBVwLybI1
- cnwmhavx2s+KBcqKR0f+8tryNgxw0Rj61/1buMfBgiQLW741KbRqxZPcy7V6FdCGEm+S
- owrpw4zjZ7BdUIxiV8kK3jlLXKwL6TfaaEidPFl+f14/5sXo4fBoCZdQretcGBrdXctr
- a42g==
-X-Gm-Message-State: APuU4Z9C+c1AifqeLnxe8XULba1ChqrNYfhtvIIt0ktkgoPAU7iYJIju
- lnIWUaWm1dO7DsFIxDvjUwmAjQ/tcdwSVsf+RAqVF21DyrMAeZCTAYR5FQebCGej
-X-Gm-Gg: AZFdTZeOAEbSOSWcO62OYpIbh00n8nmQDvMttdDVW/1+5UawPDOtGYYlceKIf718Igd
- iunn/OR5JaAQgySNlIvaIdXTxyjLwWrx/RZ6j9fxEs0g3KyeH9D/UdOJ+5eY+4ui5F0/In3fYfs
- YZdtKAvIrbgVQkWQKcSbUWrXXSbXXgA4RpimSogclKBcJ8iuT09MXlqK4hlPc7fy1YWdGm+jr4E
- BOsfvTLRCaTm9YFc1TF5h1eo+Ahzz0PWpsFmMYPrQfWBe4xcuV6DmBKEICUAFvFY+QJts1mej/X
- nurCyaKMfdTnXC5Cpq27SgaCmSbp2YqRtxjRS37Eh34VY0MIMM+B4+wfNifdbTl0eemhvJI5LIl
- mZabJBhxsooOPR6KqYtyS9LZge9z/I2sbB+BCOLgGv6tzpk6/cyGP8GDUkm/kRSeCkyWqdjqz2+
- wyzOMP6BhGjUZxuZlVjo3fXAxJOAWajEIm9wRO/0ht7yE9oX5dGluIfZQReDil7vbGjXWFjupjU
- WD9aJ+BHtF+4/2up/dBbPaUR7pWhjGPZSNkrKIjasngtwIdYb8NLWEaCKuhiTMN325V8QHef1oZ
- orpAChPUpN4msmsgttpL9WnWEpJZ1UM=
-X-Received: by 2002:a05:7022:b051:10b0:15c:1679:1cc7 with SMTP id
- a92af1059eb24-1b5fe8d0278mr4947516c88.37.1796896033397; 
- Thu, 10 Dec 2026 01:47:13 -0800 (PST)
+ bh=d9aPCt1ELwmGQERoxk2P/sc+tbSv0V8SsV7ZBrIvjQk=;
+ b=Fh5Er0ikTHw8Uq34nwmkoaVRWAIujR1jjv0RvQurk1g8GgX2RUsgnawJNXQ8+56Tep
+ mOVU13xXVFmKSywvxEkUTjoSa6o3TKGqaGzgJdWTLorNx2yC+8xEwsMIprD79f9Iq4sO
+ l4qRgwDdbZVK+8RYaH4AIHB3q28dPkYU0GpVUklXcP09CDJCt1lt2APMJxwo3VUe7+pN
+ dIAdFxz4pHiInLTK3QI9X0U8FKsYXiMMuAVy9HWy1naif0zcw+46xVHe+5IZ2IwZ+D+f
+ jMJ1QpoUSA2kIEJUsLTJTniyyVdRVTf8ZqgYm+OhsJNzu8DFche8vD47/e5aQ+RCk5wS
+ ABIQ==
+X-Gm-Message-State: APuU4Z/mVyn10a7ErXZ6RwiM0xaswHicwWfCoaTSRwSjdy5ZR7eaOfcz
+ lOQM4dCzb7g0jjdwLKmbb+9Cugr2gL3Jd9gPchDdam0u55f7qklx527TlunGBApB
+X-Gm-Gg: AZFdTZd3MVf99dtOD7QQQ5q59juiaET5xNiFNMPBVot4RlAMICn9Y63heBvlWqt9Ai5
+ Oeoc9l3ORyn7Wiy3ac2aEmB8LPsqHJnlrl2OH6CJ9oAkpHpeqMLEt9qNWtHgS1hdgnEHIsfxEZt
+ FrGn99bWRKa5LZAurtsmDYoBJCS/9hPXfrjphs5rQ6jVjfxBrHXpzbOy5vloJzU6DjTYRlbRmvK
+ 4XQTKEa15VzkMuXl92ttaj0DZFBN+faCabNoaxyo9/Mb0qFURV8tNzBYJE2sUa4BpWwWWgKivUT
+ 6pgPsT6/vcXO/iLld2YTaaSD829G4gNLCR4Ae+D7ZdXZHPvh4aBN/kC/6f0KMA2SoyMuJ8jj0ud
+ /GXxJY88xjvN3xmcSHqtQa2qzo5PrYfh+gm+1l8WHxyBeGOEG6c0il6t0xF2TUAPsvlTOQJVYSI
+ PaalgeGcYbg56F4zruHXD+va2YZcYpHhcRjmnJQwh9QELc7X3UVKHPeDWlAwDnFaHw1YxA7ELxE
+ nGhtXY2LM6nQjs0ioURa4N2aYIt7YqbNws3h9ws6tIyBmlEB2meU+q1s1AbuyklLUQ91r9JVyHM
+ jVrPli2cXleRgDALXR3Ubx2378eesZg=
+X-Received: by 2002:a05:7023:e61:10b0:1b5:c353:7efc with SMTP id
+ a92af1059eb24-1b5fe80a9famr4429121c88.12.1796896051006; 
+ Thu, 10 Dec 2026 01:47:31 -0800 (PST)
 Received: from [127.0.1.1] ([144.225.124.35]) by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1b5fe66a2d8sm16667477c88.7.2026.12.10.01.47.12
+ a92af1059eb24-1b5fe65774csm20941330c88.3.2026.12.10.01.47.30
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 10 Dec 2026 01:47:13 -0800 (PST)
+ Thu, 10 Dec 2026 01:47:30 -0800 (PST)
 From: Wei Zhang <q1969730106@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: qemu-arm@nongnu.org
-Subject: [PATCH RESEND] target/arm: Update generic timer IRQ state in
- gt_timer_reset()
-Date: Thu, 10 Dec 2026 09:47:10 +0000
-Message-ID: <20261210094710.5122-1-q1969730106@gmail.com>
+Subject: [PATCH RESEND] target/arm: Cancel PMU timer and deassert
+ pmu_interrupt on CPU reset
+Date: Thu, 10 Dec 2026 09:47:28 +0000
+Message-ID: <20261210094728.5123-1-q1969730106@gmail.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
@@ -106,40 +106,86 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When a CPU is warm-reset via PSCI CPU_OFF followed by CPU_ON while a
-generic timer interrupt output is asserted, arm_cpu_reset_hold() zeroes
-c14_timer[timeridx].ctl and invokes gt_timer_reset(), which cancels the
-QEMU timer without updating the external GIC / GICv5 PPI line. Because
-the GIC Redistributor is not reset on a single-PE warm reset, the
-level-sensitive timer PPI remains asserted and pending with
-CNTP_CTL_EL0.ENABLE == 0.
+During a per-CPU warm reset (such as PSCI CPU_OFF followed by CPU_ON),
+arm_cpu_reset_hold() zeroes c9_pmcr, c9_pminten, and c9_pmovsr, but
+leaves cpu->pmu_timer armed and cpu->pmu_interrupt asserted if a PMU
+counter overflow was active prior to reset. Because the GIC
+Redistributor is not reset across a single-PE warm reset, the
+level-sensitive PMU PPI (INTID 23) stays pending after reset with
+PMCR_EL0.E == 0 and PMOVSSET_EL0 == 0.
 
-Call gt_update_irq() under tcg_enabled() in gt_timer_reset() so the
-timer interrupt line reflects the cleared control register.
+Introduce arm_pmu_reset() to delete cpu->pmu_timer and update the PMU
+IRQ output under tcg_enabled(), and invoke it from arm_cpu_reset_hold().
 
-Fixes: 55d284af8e31 ("target-arm: Implement the generic timer")
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5122
+Fixes: ae2086426d37 ("target/arm: Split out performance monitor regs to cpregs-pmu.c")
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5123
 Signed-off-by: Wei Zhang <q1969730106@gmail.com>
 ---
 Note: Resending from Gmail because earlier attempts from 126.com timed
 out against nongnu.org and never reached qemu-devel/qemu-arm.
 Omitting direct maintainer Cc to avoid duplicate noise.
 
- target/arm/helper.c |    3 +++
- 1 file changed, 3 insertions(+)
+ target/arm/cpregs-pmu.c |   13 +++++++++++++
+ target/arm/cpu.c        |    3 +++
+ target/arm/internals.h  |    4 ++++
+ 3 files changed, 20 insertions(+)
 
-diff --git a/target/arm/helper.c b/target/arm/helper.c
-index 7ac21108..11a413ff 100644
---- a/target/arm/helper.c
-+++ b/target/arm/helper.c
-@@ -1731,6 +1731,9 @@ static void gt_timer_reset(CPUARMState *env, const ARMCPRegInfo *ri,
-     ARMCPU *cpu = env_archcpu(env);
+diff --git a/target/arm/cpregs-pmu.c b/target/arm/cpregs-pmu.c
+index 46df6597..69f41503 100644
+--- a/target/arm/cpregs-pmu.c
++++ b/target/arm/cpregs-pmu.c
+@@ -11,6 +11,7 @@
+ #include "cpu-features.h"
+ #include "cpregs.h"
+ #include "internals.h"
++#include "system/tcg.h"
  
-     timer_del(cpu->gt_timer[timeridx]);
-+    if (tcg_enabled()) {
-+        gt_update_irq(cpu, timeridx);
-+    }
+ 
+ #define ARM_CPU_FREQ 1000000000 /* FIXME: 1 GHz, should be configurable */
+@@ -438,6 +439,18 @@ static void pmu_update_irq(CPUARMState *env)
+ #endif
  }
  
- static uint64_t gt_cnt_read(CPUARMState *env, const ARMCPRegInfo *ri)
++#ifndef CONFIG_USER_ONLY
++void arm_pmu_reset(ARMCPU *cpu)
++{
++    if (cpu->pmu_timer) {
++        timer_del(cpu->pmu_timer);
++    }
++    if (tcg_enabled()) {
++        pmu_update_irq(&cpu->env);
++    }
++}
++#endif
++
+ static bool pmccntr_clockdiv_enabled(CPUARMState *env)
+ {
+     /*
+diff --git a/target/arm/cpu.c b/target/arm/cpu.c
+index 81ec1ce2..bca86149 100644
+--- a/target/arm/cpu.c
++++ b/target/arm/cpu.c
+@@ -670,6 +670,9 @@ static void arm_cpu_reset_hold(Object *obj, ResetType type)
+     arm_set_ah_fp_behaviours(&env->vfp.fp_status[FPST_AH_F16]);
+ 
+ #ifndef CONFIG_USER_ONLY
++    if (arm_feature(env, ARM_FEATURE_PMU)) {
++        arm_pmu_reset(cpu);
++    }
+     arm_set_cpu_power_state(cpu, cs->start_powered_off ? PSCI_OFF : PSCI_ON);
+ 
+     if (kvm_enabled()) {
+diff --git a/target/arm/internals.h b/target/arm/internals.h
+index e849e357..4767a7a1 100644
+--- a/target/arm/internals.h
++++ b/target/arm/internals.h
+@@ -2089,4 +2089,8 @@ bool arm_cpu_match_cpreg_mig_tolerance(ARMCPU *cpu, uint64_t kvmidx,
+  */
+ void arm_set_cpu_power_state(ARMCPU *cpu, ARMPSCIState state);
+ 
++#ifndef CONFIG_USER_ONLY
++void arm_pmu_reset(ARMCPU *cpu);
++#endif
++
+ #endif
 
