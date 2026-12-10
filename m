@@ -1,157 +1,77 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB167606A31A
-	for <qemu-devel@archiver.kernel.org>; Thu, 10 Dec 2026 16:58:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08AD0606A31A
+	for <qemu-devel@archiver.kernel.org>; Thu, 10 Dec 2026 17:13:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=esErnucF;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fla2KNHy
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=V+1WWAIo
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbhTH-0004Go-Kt; Thu, 10 Dec 2026 11:58:19 -0500
+	id 1xbhhO-0007aE-Pi; Thu, 10 Dec 2026 12:12:54 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
- id 1xbhTG-0004Ga-DB
- for qemu-devel@nongnu.org; Thu, 10 Dec 2026 11:58:18 -0500
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+ (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xbhhN-0007Zy-V1
+ for qemu-devel@nongnu.org; Thu, 10 Dec 2026 12:12:53 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
- id 1xbhTE-0005j0-8V
- for qemu-devel@nongnu.org; Thu, 10 Dec 2026 11:58:18 -0500
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BADUDh51282625
- for <qemu-devel@nongnu.org>; Thu, 10 Dec 2026 16:58:13 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- a3S9+wZO+2KypfeDC3IcVWvR5qlo4jHc6+KRRumkwDs=; b=esErnucFpMTogFa6
- Zr+A7Rp13zcUKDI49/Y6L4qehtdrGtjG4zM/HYuhp3aKFUjASP8/G6P0zPsOr3PM
- e1Vq819jlDnUQvnCY4cFteKFoSUmsfP1WIjLKNGlbonGksBLjVGxHD6/fDlRK6HI
- s4ahLvHlvN4wAi+fnn3PIXrznkpKKdYujMvNSi2otxu7XFRIYF/wNKLyFn4caKn+
- tL86f1VzAITPN1e6uED5O5haXvee4OboQcdUe3MPIRLn6HJO4HeWqOsKZ6kN2zKB
- /3n4tG5zAaA2YmQAkLuh23vVPR9REOQTrVTZITR1AkWPjRNvDA9PnTlXQXikB/9Z
- es3Z6g==
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com
- [74.125.82.200])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfw1693ph-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Thu, 10 Dec 2026 16:58:12 +0000 (GMT)
-Received: by mail-dy1-f200.google.com with SMTP id
- 5a478bee46e88-3869accaac2so895817eec.1
- for <qemu-devel@nongnu.org>; Thu, 10 Dec 2026 08:58:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796921892; x=1797526692; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=a3S9+wZO+2KypfeDC3IcVWvR5qlo4jHc6+KRRumkwDs=;
- b=fla2KNHy3vusxhcqJMvjNvqKV1IFTLuOhRf/4w4m6CNvBQRe9pQRnaFxr5hMuaEJLA
- G/ckEewObHYszbUsT0UKXUsEk1CkUhgLgyvyHPNDo+kvXRH49xpNADct+0V7LPXiCfkC
- oxBlq4Ge2h6QhJqI2yqAGzDUX/pI1Dy/+mBoP5tZgRwnSVVCjiGzJYmgn5gf8YYB5var
- OcnWwtHVqloNnaES8HxMPlgT/rw0Z7AzmbrwiCwYAuzNgPQshxV6w3hV4UljPeX4xE+a
- t+S3MmgM57S9EljPqEN7tCGstYzxWbH+2z9g/zpnnbmTabARvfLYN7VrN0ks9TFNLLmD
- UTfA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796921892; x=1797526692;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=a3S9+wZO+2KypfeDC3IcVWvR5qlo4jHc6+KRRumkwDs=;
- b=cMiH/Q4vP8FcfjmCMKJQMKydvzDR/rE1zIw2M1PkwCw5XkwxVg/qa56jJmCRCgIyHd
- 3KlxaF2tBqU37zZLDkTAUOAYi2ppRf6XUstY6YIvqsHTMZocAxu0tZ0i5sYEmOzMyGQ2
- TPKQd3a5q0o4lHnxPti0Tm/deW+3f2KHk4/dk3C6hrntRB8EgqItQ9lq4fnMi/gZ/ORL
- dQepY8tGVUelIJ57uL6cPKd6K6Lz8h5gyj7CE/BeMIeRXX/BuC6JFofYdJRm9683jSUp
- yEP/MSbPrxHpuGH7SvoqaZFKYs+fhgsHMEA+46oJ2kq0RIkWjGgVWdpESfeIywI3VnRB
- +KxA==
-X-Forwarded-Encrypted: i=1;
- AL+hErEnTnWdfrjQ1Mj9tzf55jo8MxZeH732o/9PrlqS4amXjcesg4aOHHc0NCOrXwKMMDg21IJDeKgPlh4X@nongnu.org
-X-Gm-Message-State: AB4q+uHwc5iz9/kj3NWv3cplQme/jBZF2m0V9bxcXgwrQAveiN/l3rLa
- 80adfREORu0Ob2sU/Feaiiz/+QNP5jc6vMWvHyVfHATDK91ikczmsPiSoI91DOFzllVDnSghjd7
- FJnYLK0z43c8hD6Cv62ehn/UkNFcsIGZd+4CiLo9klBfZwMVk/jIj4TGoCw==
-X-Gm-Gg: AZFdTZdgMOkZ15lZjDE3c0AsDwlzRAx/mrqz2rW92GnzfE1rxHJbEnxQyPzLLJ6AodV
- LytLd3PDgwsntJZyCFSV051NZFYY+hdavcOSOkzhVRS43ABQWGeCnsN7qc6eA13wmyTOLVhw+fi
- a5BgivvloMBxw2rZ5XIATh6i0iVR2Gb3o4xlMiYxq9JpLmMRBSiUonva+5nqdV/TYKamtkh6Map
- JWDCi2weHGXHo5edqMoJ3RUcQ3fmsJFqWYECnnO3M+2WpvFDd1h/Al7l1vffFXnDTsPJMYJqG3I
- y5cq/I8KORN7QM32shIl+TowWo438uXPA8FBOeGjREyKYkGzpI2CKev3f4G6gXbEbTezveuHaZn
- TZhQzLztLJn/xPWpWTe2ZBImFF4kCLyLD8oFIXggJTNXKm6cZfK2C3EVPwddVc0e+GN7EHbaI7W
- /gpMczH7cPmGhQU1eoMmX6o6ILkOHgFVczyDZyZId7jZk=
-X-Received: by 2002:a05:7301:2a0d:b0:36d:be15:2dd6 with SMTP id
- 5a478bee46e88-389ccb165b0mr4645739eec.11.1796921891831; 
- Thu, 10 Dec 2026 08:58:11 -0800 (PST)
-X-Received: by 2002:a05:7301:2a0d:b0:36d:be15:2dd6 with SMTP id
- 5a478bee46e88-389ccb165b0mr4645703eec.11.1796921891049; 
- Thu, 10 Dec 2026 08:58:11 -0800 (PST)
-Received: from [192.168.1.199] (192-80-163-190.dyn.novuscom.net.
- [192.80.163.190]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-389befbcd8esm21361828eec.21.2026.12.10.08.58.09
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 10 Dec 2026 08:58:10 -0800 (PST)
-Message-ID: <4255182a-55f1-4b36-a116-cb00352894ae@oss.qualcomm.com>
-Date: Thu, 10 Dec 2026 08:58:09 -0800
+ (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xbhhM-0004NS-21
+ for qemu-devel@nongnu.org; Thu, 10 Dec 2026 12:12:53 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1796922772;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=+ToFuMNnylwGTuq0lxxOnzxlCrLCZcyjybXPUCJCWAI=;
+ b=V+1WWAIoS/LZ2luyh5StEPAnFrI0wqGV94s23drDmYJsyJDqNXxUVWTY1xJa4Qk3vgl4kq
+ m94lENZpqb2iDxWCXO03lNf/lPjN+fDP+RJaNUdh+t8R/x+0wdfJpeFl8+0YPXRjTRSZqE
+ ZpUd65A6Cb7NsQk9879p8X5F3nDqp3c=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-593-ieFE4s4bN-SRTjLvSw8kiA-1; Thu,
+ 10 Dec 2026 17:12:48 +0000
+X-MC-Unique: ieFE4s4bN-SRTjLvSw8kiA-1
+X-Mimecast-MFC-AGG-ID: ieFE4s4bN-SRTjLvSw8kiA_1796922767
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id E43A8188FECB
+ for <qemu-devel@nongnu.org>; Thu, 10 Dec 2026 17:12:42 +0000 (UTC)
+Received: from redhat.com (headnet03.pony-001.prod.rdu2.dc.redhat.com
+ [10.4.224.30])
+ by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 118481805CB3; Thu, 10 Dec 2026 17:12:40 +0000 (UTC)
+Date: Thu, 10 Dec 2026 11:12:38 -0600
+From: Eric Blake <eblake@redhat.com>
+To: Kevin Wolf <kwolf@redhat.com>
+Cc: Markus Armbruster <armbru@redhat.com>, qemu-devel@nongnu.org, 
+ Hanna Czenczek <hreitz@redhat.com>
+Subject: Re: How to replace deprecated nbd-server-add by block-export-add
+Message-ID: <axrKO8oyXX8zx19x@redhat.com>
+References: <87ik1ably8.fsf@pond.sub.org> <axLDfTthRZrY2QxG@redhat.com>
+ <87a4mhxvzb.fsf@pond.sub.org> <axaWc-pIRf1zar10@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/15] heterogeneous: remove address_space_memory from
- hw/dma
-To: Peter Maydell <peter.maydell@linaro.org>
-Cc: Mark Cave-Ayland <mark.caveayland@nutanix.com>, qemu-devel@nongnu.org,
- Chao Liu <chao.liu@processmission.com>,
- Richard Henderson <richard.henderson@linaro.org>,
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
- =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- Paolo Bonzini <pbonzini@redhat.com>,
- "Edgar E. Iglesias" <edgar.iglesias@gmail.com>
-References: <20261208225801.1458801-1-pierrick.bouvier@oss.qualcomm.com>
- <7f076af9-6ec4-4df2-a88d-204a279f77e0@nutanix.com>
- <CAFEAcA-9Gt=a1cas_mi0dbdMDs3Ufis4C1xNWJR7qTVDMo+w9g@mail.gmail.com>
- <9f80b5f4-e793-4f14-8006-185dd575b05a@oss.qualcomm.com>
- <CAFEAcA_7sSKn1uV98mStiHUhRQgKXiJ8AahoZquN0yW+RMzu3w@mail.gmail.com>
-From: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <CAFEAcA_7sSKn1uV98mStiHUhRQgKXiJ8AahoZquN0yW+RMzu3w@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2NyBTYWx0ZWRfX1nrQaE/gtTBw
- VeSMIuBz6h4s1hkFjRF9ZAo5iZwml10w2mKDkAxQkO9bcpiJRWyvOJ0BWrMJFvHM7ks1VKa9ewM
- O6bqwrP3ey4emLh9VfAr3sJVcUz6zX0=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2NyBTYWx0ZWRfX0bgUgZ9HuTPn
- +1gWmrZBEsnUKNwo0hMZaUkOCyqRRbJA3/2VW5eNqgX5bfFZbEAXCd3bzvspExbbbrYHMZTCJ5c
- 06JeJuUT5lzNb54b3Naz91zMutuEUGD3cxQuMwLLZ5FO8AoYB34BN0IiFpYp5oBEOJSyUZkeRio
- jhnaAKEw9+VwyHjqsku95THA/UF3uK/B41/zFVSuhgrQqPKTTKzotDAx41NOHY/Fx1MBw1FYwoS
- Dddc85NFpsi7ysNVBPQcY28JwscEbIfNIVn0SYlYHq3jfOE9zCX7i3rBZhZ/vFYcy8S3a0wusaQ
- zeNeLtPdRSZTnB5w58hHDsgUVUtO5WGCf5pYR/gXXVp0yVO/QCPVZPf6PA8sbpSXtQsY4n/vjoF
- 6RDi0gYqdQl+XMgvZHzYMzKkB4PHtHn98iaUvgTS6GxxLKCGDZTXea5BlQyrDzJkR35b+TTdM2p
- vL9+qADr04/amwwEo/Q==
-X-Authority-Analysis: v=2.4 cv=bNqDs/+Z c=1 sm=1 tr=0 ts=6b1ada24 cx=c_pps
- a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=9852oil1ID9t5xBSyQ/BEA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=EUspDBNiAAAA:8 a=64Cc0HZtAAAA:8 a=j54LiqevjDkGy5Phbe8A:9 a=QEXdDO2ut3YA:10
- a=6Ab_bkdmUrQuMsNx7PHu:22
-X-Proofpoint-GUID: eBXaLBvLfejSAylmABNHI2nPADQ7aV0G
-X-Proofpoint-ORIG-GUID: eBXaLBvLfejSAylmABNHI2nPADQ7aV0G
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 impostorscore=0 malwarescore=0 clxscore=1015
- lowpriorityscore=0 spamscore=0 bulkscore=0 priorityscore=1501 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100067
-Received-SPF: pass client-ip=205.220.168.131;
- envelope-from=pierrick.bouvier@oss.qualcomm.com;
- helo=mx0a-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <axaWc-pIRf1zar10@redhat.com>
+User-Agent: NeoMutt/20260616
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=eblake@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -35
+X-Spam_score: -3.6
+X-Spam_bar: ---
+X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.839,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -163,149 +83,164 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-8.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/10/2026 8:45 AM, Peter Maydell wrote:
-> On Thu, 10 Dec 2026 at 16:24, Pierrick Bouvier
-> <pierrick.bouvier@oss.qualcomm.com> wrote:
->>
->> On 12/10/2026 2:26 AM, Peter Maydell wrote:
->>> On Wed, 9 Dec 2026 at 12:25, Mark Cave-Ayland
->>> <mark.caveayland@nutanix.com> wrote:
->>>>
->>>> On 08/12/2026 22:57, Pierrick Bouvier wrote:
->>>>
->>>>> This series is the first step to remove address_space_memory and
->>>>> physical_memory_{read,write} from the codebase. Indeed, with heterogeneous,
->>>>> there is no notion of global memory anymore.
->>>>> The long term goal is to get rid of get_system_memory also.
->>>>>
->>>>> The plan will be the following:
->>>>> - create a private address space for each device access global memory.
->>>>> - When device is non user creatable, pass global memory region as a mandatory
->>>>>    property. When device is user creatable, keep a fallback to create the address
->>>>>    space from get_system_memory().
->>>>> - Once all the devices converted, we can add a safeguard in get_system_memory()
->>>>>    as g_assert(!target_heterogeneous). At the moment, it's a "silent" fail, if
->>>>>    global memory is not set, you just get an empty address space.
->>>>
->>>> FWIW I think that this is moving in the right direction, although I'm
->>>> interested to debate whether each individual device needs its own
->>>> AddressSpace.
->>>>
->>>> During some of my previous modelling work, I've been thinking about
->>>> whether a BusState should always have its own AddressSpace which should
->>>> be inherited by each device (DeviceState) that is connected to it. This
->>>> was in the context of PCI and ISA buses on x86 but the same principle
->>>> should apply everywhere.
->>>
->>> I think that where the bus we're modelling has a concept of "devices
->>> on this bus can issue memory transactions", we should typically handle
->>> that with bus-specific code. We already do that for PCI (usually device
->>> use pci_dma_write() and friends, which work by getting the AddressSpace
->>> for the PCI device using pci_get_address_space(); the AS is set up
->>> appropriately so the devices (ideally at least) see what they ought
->>> to see.)
->>>
->>> Where the device we're modelling is just something that can issue
->>> memory transactions and isn't on a particularly well-defined bus,
->>> the best way to model that is for it to have its own AddressSpace
->>> (initialized by passing it a MemoryRegion* that defines what it
->>> can see). This is likely to be the case for anything that today we
->>> model as a SysBus device. I think of this as the outgoing-transaction
->>> equivalent to the "expose some MemoryRegions" interface that these
->>> devices use for their incoming transactions. (The way an SoC or
->>> board model can wire the MRs up is very roughly modelling an
->>> "interconnect".)
->>>
->>> And for a lot of bus types, the idea of an AddressSpace isn't
->>> relevant: think of SCSI, or IDE. So baking the AddressSpace into
->>> the BusState base class is probably not the way to go.
->>>
->>> (For both incoming and outgoing sides, the support code in PCI
->>> is working with ASes and MRs under the hood, and providing
->>> bus-specific more convenient functions to the device.)
->>>
->>
->> Thanks for the insight Peter.
->>
->> Regarding the current series (and its concerned devices), do you have
->> suggestions on how to make it better?
+On Mon, Dec 07, 2026 at 12:20:19PM +0100, Kevin Wolf wrote:
+> Am 07.12.2026 um 10:48 hat Markus Armbruster geschrieben:
+> > Kevin Wolf <kwolf@redhat.com> writes:
+> > 
+> > > Am 03.12.2026 um 13:14 hat Markus Armbruster geschrieben:
+> > >> When replacing an nbd-server-add command by a block_export_type_nbd
+> > >> command
+> > >> [...]
+> > >> * "node name of @device" is the spicy one:
+> > >> 
+> > >>   - If @device is a node name, I need to pass that.  Not a problem.
+> > >> 
+> > >>   - If @device is a device name, I need to figure out its node name, and
+> > >>     pass that.
+> > >> 
+> > >>     · If the thing was created with a user-specified node name, I need
+> > >>       to find the command that created it in the test / the doc example.
+> > >>       Not a problem.
+> > >> 
+> > >>     · Else, the node name is something QEMU made up on the spot, such as
+> > >>       "#block158".  Problem: I can't predict that name.
+> > >> 
+> > >>       Is block-export-add missing a way to specify a device name?
+> > >> 
+> > >>       Or is exporting something without a node-name deprecated without
+> > >>       replacement?
+> > >
+> > > Just setting a node-name is the easiest way, I don't think there is ever
+> > > a reason not to do this. (It would also be a nice opportunity to stop
+> > > using -drive, except maybe in test cases explicitly testing -drive, but
+> > > that makes the change a bit bigger.)
+> > 
+> > There are quite a few tests that still use -drive.  I'm happy to
+> > modernize the ones I touch anyway to replace nbd-server-add.
+> > 
+> > Tests using nbd-server-add without a node name:
+> > 
+> > * tests/qemu-iotests/140 "Test case for ejecting a BlockBackend with an
+> >   NBD server attached to it"
+> > 
+> >   Uses -drive.  Need to replace by -blockdev, I guess.
 > 
-> No; I haven't looked in detail at the patches but from the
-> cover letter and a quick glance through it looks to me like
-> it's the right approach.
->
-
-Ok.
-Feel free to review it further when you have some time.
-Since you were the first to express clearly this approach, having your
-approval is important for me here.
-
-I would like to get things in motion on this topic, and start converting
-devices with frequent batches. It's a long task, but I'm confident we
-can see the end of it. The bottleneck is mostly review.
-
-> On this bit:
->> When device is user creatable, keep a fallback to create the address
->>    space from get_system_memory().
+> Sounds like it's testing this part of nbd_server_add():
 > 
-> do you have examples to hand of devices that are user-creatable
-> and doing DMA to the system address space? "Fall back to using
-> get_system_memory()" will work, but maybe in some specific cases
-> we could do something neater.
->
+>     /*
+>      * nbd-server-add removes the export when the named BlockBackend used for
+>      * @device goes away.
+>      */
+>     on_eject_blk = blk_by_name(arg->device);
+>     if (on_eject_blk) {
+>         nbd_export_set_on_eject_blk(export, on_eject_blk);
+>     }
+> 
+> This is functionality that really has no replacement, so the test case
+> probably doesn't make sense without nbd-server-add any more.
 
-At least those ones are concerned:
+I suppose that if we use block-export-add instead, serving the NBD
+export continues on even after a QMP 'eject' affects the device that
+was sharing the same node (ie. an exported node is independent of
+whether a device is using the node). Checking the history of 140, I
+see we did modify the test in commit 1a9f7a80 (Oct 2020) to react to
+our addition of the BLOCK_EXPORT_DELETED event.  Would that mean that
+we can suggest that a management app that still wants to stop serving
+NBD as soon a device is done with the same storage should listen for
+that event as its trigger (as compared to the nbd-server-add way of
+having it happen automatically)?  Or another approach - should the QMP
+eject command have a way to trigger an error on an attempt to eject a
+device whose corresponding block is not under sole control of the
+device, as a way to prevent ejects until the block-export-add is
+undone first?
 
-  hv-syndbg
-  vmbus-bridge
-  vmgenid
-  intel-iommu
-  amd-iommu
-  pc-testdev
-  vm-launch-update
-  uefi-vars-sysbus
-  uefi-vars-x64
-  spapr-tpm-proxy
-  pnv-phb
-  eTSEC
-  ramfb
-  virtio-*-ccw
-  virtio-*-device
-  vfio-ap
-  vfio-ccw
-  vhost-*
-  pvscsi
-  usb-ehci
-  macio-oldworld
-  macio-newworld
-  iommu-testdev
-  virtio-iommu-pci
-  riscv-iommu-pci
-  vfio-pci
-  vfio-user-pci
+I'm not sure if there are many users depending on an NBD export
+disappearing the moment a block device is ejected; if a noisy
+deprecation period doesn't turn up any complaints, I would be in favor
+of removing this functionality; I don't know what we do with iotest
+numbers that no longer have anything useful to test.
 
-There are probably specific cases (virtio, vfio, iommu).
-The point is that as long as at least one device keeps using
-address_space_memory, we can't progress further.
+> 
+> > * tests/qemu-iotests/194 "Non-shared storage migration test using NBD
+> >   server and drive-mirror"
+> > 
+> >   Uses VM.add_drive() from iotests.py.  Need to replace by
+> >   VM.add_blockdev(), I guess.
+> 
+> Either that, or just add a node name:
+> 
+>     dest_vm.add_drive(dest_img_path, opts='node-name=drive0-root')
+> 
+> And then refer to that node name in block-export-add.
+> 
+> > * tests/qemu-iotests/147 "Test case for NBD's blockdev-add interface"
+> > * tests/qemu-iotests/205 "Tests for qmp command block-export-del"
+> > 
+> >   Are these redundant with 307 "Test the block export QAPI interfaces"?
+> >   If yes, we don't convert them.
+> 
+> Unclear to me at first sight. The comment in 147 sounds more like it's
+> focussed on the NBD block driver (the client side), but it seems to do a
+> lot of server-side things, too. Is it about all the different ways you
+> could connect to an NBD server?
+> 
+> Maybe some things could be merged, unclear to me at the first sight.
+> Eric?
 
-That's why I would first focus to replace address_space_memory with a
-private address space from get_system_memory(), and then work further to
-remove this dependency.
+I'm not the original author of any of these three tests (147, 205,
+307), but looking at them now, it looks like 147 still has some
+independent use (checking whether the NBD server can start on various
+interfaces), while 205 does seem to be more or less a duplicate of
+307.  If we declare one or both tests as redundant, we're back at my
+earlier question of what to do when we retire an iotest number.
 
-Unlocking this first step would allow to work on heterogeneous, since
-get_system_memory can trap in this case, which would help to know what
-is going to work or not.
+> 
+> > Tests using nbd-server-add with a node name:
+> > 
+> > * tests/qemu-iotests/041
+> > * tests/qemu-iotests/182
+> > * tests/qemu-iotests/208
+> > * tests/qemu-iotests/223
+> > * tests/qemu-iotests/240
+> > * tests/qemu-iotests/281
+> > * tests/qemu-iotests/299
+> > * tests/qemu-iotests/tests/image-fleecing
+> > * tests/qemu-iotests/tests/nbd-in-qcow2-chain
+> > * tests/qemu-iotests/tests/vvfat
+> > 
+> >   These are all easy enough to convert.
+> > 
+> > > If you insist on using BlockBackend names only when creating the VM,
+> > > it's a bit more involved, but 'query-block' can tell you the node name
+> > > of a given BlockBackend even if it's automatically generated, and then
+> > > you can use that.
+> > 
+> > This is reasonable advice for someone who got himself into a situation
+> > where nodes lack stable node names.
+> > 
+> > It's not reasonable advice for someone who needs to use -drive to
+> > configure onboard devices.  They'd gladly specify node names if they
+> > knew why and how.  You already explained why to me.  Can you also tell
+> > me how?
+> 
+> I haven't heard of people exporting on-board device images via NBD, but
+> it's easy enough to add a node name:
+> 
+> -drive if=pflash,file=test.img,node-name=my_flash_img
+> 
+> Kevin
+> 
 
-> thanks
-> -- PMM
+-- 
+Eric Blake, Principal Software Engineer
+Red Hat, Inc.
+Virtualization:  qemu.org | libguestfs.org
 
-Regards,
-Pierrick
 
