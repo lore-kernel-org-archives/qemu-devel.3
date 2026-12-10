@@ -1,66 +1,66 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15E7A606A31D
-	for <qemu-devel@archiver.kernel.org>; Thu, 10 Dec 2026 03:35:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46447606A31A
+	for <qemu-devel@archiver.kernel.org>; Thu, 10 Dec 2026 03:43:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=alistair23.me header.i=@alistair23.me header.a=rsa-sha256 header.s=fm1 header.b=1nnEF8ox;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=l/WebesP
+	dkim=pass (2048-bit key, unprotected) header.d=alistair23.me header.i=@alistair23.me header.a=rsa-sha256 header.s=fm1 header.b=qjFtQ+J9;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=GVxXdGoj
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbUvz-0000eJ-Lg; Wed, 09 Dec 2026 22:35:07 -0500
+	id 1xbV37-0001dD-Rt; Wed, 09 Dec 2026 22:42:30 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alistair@alistair23.me>)
- id 1xbUvx-0000e0-PF
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 22:35:05 -0500
-Received: from fhigh-a4-smtp.messagingengine.com ([103.168.172.155])
+ id 1xbV36-0001ch-FE
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 22:42:28 -0500
+Received: from fout-a5-smtp.messagingengine.com ([103.168.172.148])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alistair@alistair23.me>)
- id 1xbUvu-0002zA-Tf
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 22:35:05 -0500
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
- by mailfhigh.phl.internal (Postfix) with ESMTP id 088BC140011C
- for <qemu-devel@nongnu.org>; Wed,  9 Dec 2026 22:35:00 -0500 (EST)
+ id 1xbV34-0007j4-I9
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 22:42:28 -0500
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+ by mailfout.phl.internal (Postfix) with ESMTP id D7F71EC00FB
+ for <qemu-devel@nongnu.org>; Wed,  9 Dec 2026 22:42:25 -0500 (EST)
 Received: from phl-frontend-04 ([10.202.2.163])
- by phl-compute-05.internal (MEProxy); Wed, 09 Dec 2026 22:35:00 -0500
+ by phl-compute-06.internal (MEProxy); Wed, 09 Dec 2026 22:42:25 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alistair23.me;
  h=cc:cc:content-transfer-encoding:content-type:content-type
  :date:date:from:from:in-reply-to:in-reply-to:message-id
  :mime-version:references:reply-to:subject:subject:to:to; s=fm1;
- t=1796873700; x=1796960100; bh=E5KHBo9aQWJDWHg8PMqutwEw9TCejeIP
- B5OH/gm34Jg=; b=1nnEF8ox5R6wTaCLYTTy1V686JKNUyV6NpMygAtrH9VU0Y5p
- xlH5hl7VjzYXxTsmfYT+XUdhR90mMXaxHMUfLZ9dWoAY/VEcyNlNR8+C8OgLVQh3
- 8dHhk09NrFOLKSBxjh89lObM+OZGD83vuxTstWyJF9kEc/kQpK3ZcXV5pil7kwuN
- d9sajvZuHFr0SiZBH2NJXI35RVDQto8OpLzGWBx2OO1oKmIVQOHFDD75CA53nlqc
- pxuIDBDeoS2krI7NFCp/k8MqVi+ITAPQkvwhDKZu7WHTgaiaXkuwSE6s4SSz0AJr
- Gv9co+YwA8zq0oX4je/oPEKzCJbr0v8fXWHvgw==
+ t=1796874145; x=1796960545; bh=msASm0+8Qfi548CD4771AjHg8c54eV3T
+ P6KqA3TpZFc=; b=qjFtQ+J9/EkEMM6ZJYj7EMm7NM5PgjgOXPWOFKhdWB/8IKVD
+ pti+wDC3Mv6sqfmgj5KzWovMjn+7YNmCtOCgSceKdfWSCID5BR+XWMymRUuetOSH
+ JUC5SF4GbbgI5LZjRnj+yEsXhI7/TolFFB6Vfl0e2L/y2gqqtM0eA97JqB64BYIH
+ KtCmEsndER9P2Ikhfb2EnzTMJ24Js89Kpaz48p7PljlJCND46VufTzmnG6ue6Rbx
+ WaCSAYj5ZMuAsfKwFwd1nuU/sAb6VclI6Q2g4bHjXG6FurF04UlgDbEq02R6ZKLU
+ kAooCVP4+riK1i3FEjmrFkw0lpBOEvjUVqAIQg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
  messagingengine.com; h=cc:cc:content-transfer-encoding
  :content-type:content-type:date:date:feedback-id:feedback-id
  :from:from:in-reply-to:in-reply-to:message-id:mime-version
  :references:reply-to:subject:subject:to:to:x-me-proxy
- :x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796873700; x=
- 1796960100; bh=E5KHBo9aQWJDWHg8PMqutwEw9TCejeIPB5OH/gm34Jg=; b=l
- /WebesPmthImYbj05l1Wgx/1PFK70TqkENwYY8G5fkAeUImEays03MjDuAqdNIJP
- s0ONGe0sGEJnmjOMTdisxXjV27KZmVTaAUKuBynB/mqtxaovHwpU0kbM2u/ct1A3
- 9R805eIuwQT6/OFORX7FQzGhCzI5bkiNYiyY4J+Y1VNy/Cn8x8ukTZ6qcBxXpHsK
- OluhSTzYj+o6G1qTQZ8rjofL3mllozZVhsoJh26TIaGuY2auaF2Zv/LHS7vhIm/t
- Qu+yg8LM4lPd+BKZ7kWRUlVwey1prMqJhBhRTSwBk0T1zJzxrBay6lz/v/9awcrb
- nNxR2ceWwFNHyRvyt8w8g==
+ :x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796874145; x=
+ 1796960545; bh=msASm0+8Qfi548CD4771AjHg8c54eV3TP6KqA3TpZFc=; b=G
+ VxXdGojwgbfJd669Kb3WWKcuLL4ach4kvvo5IQtSsEo/IXkas3wPIbunFfdRIkKX
+ eERSGa00dtgqZCKKIlcN/WDKDatf6H0efh/kFkQz6l4vGzHxapRwFjHnZilY/jT0
+ g6svOQGJAu9rusXi4kiHTbXQI1PSkMih0xz0AUJV5ELITsnn5CEuRSdoqd+pJViE
+ XxmJuG1FaHDBglIhLEB8tJFW2bAG678El+AL6uPmTBgEvtn1lbIBQg5i1xAap+1l
+ FK4ag6SPXBTkehnIJQ+p1MNsqnoUX6ngiZnIBZG+J4kXp3JpKpdKXByXFouC36n2
+ sr0BhVAcvE3o5fAOcm7tw==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
  repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
  action=sign d=alistair23.me a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796873700; d=alistair23.me;
+DKIM2-Signature: i=1; m=1; t=1796874145; d=alistair23.me;
  mf=PGFsaXN0YWlyQGFsaXN0YWlyMjMubWU+;
  rt=PHFlbXUtZGV2ZWxAbm9uZ251Lm9yZz4=;
- s=fm1:rsa-sha256:4TWktg+DOO9yrNLDrT9OZr+spGxPXYIWGGsccnbE/rYCsPu
- DX2vhtgGsOS78lTIkRXXyogxC0K5YEmOnFQ5XKTAYnTbIFtpIG1Br5DO0mC85Tz7
- Qoe1alzXVYLLhXToMdlVN3c5lWoqEJtdhMemZczn1smXowXULlBeKMM9Siavrr4l
- Szp7WOpJi653dlbk7zVfYnlqB9/MBcyjA9zkKibUqelTNb4uTXDLbaffNGa+khKo
- sWLSXx24XaitCayKxbEwqmw4up53SA0fNJD6VHfFB1yODTZMp7uZO7v9dAe1HUJT
- xpyLiLqWXirgIziJ6qYpBTBX72LMtVeMUY0Vo7A==;
+ s=fm1:rsa-sha256:YR7sDb8O8WlhAuxrCg3oMhuFEKTU0tdmpcOwYIAlEGoj0vJ
+ QqpFbQVQxXwo6Cp+Sd7pOdkyagVxSY9s9fMB8Gx9bzX1+UDyCo2LkVSHuHMTwsy7
+ 0Xvvk0iD2M/r6+ClCmKPbJpiK+ohMhgwQIFmb6Vn4cTYkuXoMsddbTGImwTauxJV
+ t/Yl8kGH2M/qWOEFemaJ/XpY3QQ9Woz/cWwTcpZ9+PsX4m20taoMDhMrmW52LevE
+ I3ZnirASER95mWeZH2To8w3gYnh74QuNXtfkhbMmT0BaQ9UyfJHCvE7uCM79GAnr
+ 54AlCqZE2JmSWWx17yvb0Kx1WKpK02R+1eOAPMQ==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
  repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
  action=mi-m=1; hc=13;
@@ -68,48 +68,50 @@ X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
  from,in-reply-to,message-id,mime-version,references,subject,to,
  user-agent;
 Message-Instance: m=1;
- h=sha256:S8Gta57S4H4A85dVvUWPdyX30PhT/7i8hNXVF2bYbsY=:E5KHBo9aQWJDWHg8PMqutwEw9TCejeIPB5OH/gm34Jg=;
-X-ME-Sender: <xms:4h0aa09nL-yrPntwXkTNTEGOY5HY7tlZP8vgMVWWZ-Pnk43SxiFehg>
- <xme:4h0aa9KsdffjS7xmcPKjtIiy4HrMaj1cuD_ak9NZUxz4Y0EuJrGAHwNjnig4fVIng
- Xd4QswdONrcPytUjnLt0eXf1ZvWF0gjscymdzYm5qwOmzfYig4X5lk>
-X-ME-Received: <xmr:4h0aa6s9_kxo3Uty6tUOydqJ38Xe3QiI0LycxLtsWs4idgA4qetNO1RgUGScf0ZTSZkZ8kKzYMqVlnTypzCpGn-BZbs>
-X-ME-Proxy-Cause: dmFkZTEipbt3WXD5T865TkI6KziFJvDU/CZSxtoW5BiC6UfA/7iOih9DZATU/Ew9K0UMFt
- JQNcj06Iy9DMAHcVAvDzIElX75rFgs7umio6pRCJW++vSqic2xhGc69W2kn3gsambxWjFY
- 8aW13XMUfBsq3OjjTIwf41pIGC0YW6Ny+H+Ah3dwCfaTobNJa5hyz7h+cPCVfahC/wD4PD
- aUdPsDgxvHJ8SayLPWOTqtV+bPLl0crLAFB/DC1A8ai1y9jzZu1uf+g97H6bBOQor/ZyA/
- t9n7uKzQ7e1JvsZfd5dy10hax6ErofT3O10/21NKOZLPS4DHVWx8UAHVuw7iQfAHOYE0q7
- STaRUBVQLyULMPBi/URPkq0tdyeXHIyMSoXhtoq7gW/7nJuJZUhxjwWAHU97osNVve9ru1
- gFzzO6wKNW8r4uBXWAdSgqdNcgrNG1Fr/9l9OkuaA2KhtBQVY2yTcIL3SkrGIYQlsKkjhe
- U3gSL1vLaCyyTPQ3/yfTOAc2uyPAPtpiGGYnCbhmWs2HOdAAm4H8jTWn7v24P+227y+NNh
- RmqT7zOGfxJoFHoO1yEw8VvhPAiNAUy1LiFfJaDOMSnSP9rkn1p2RDEe2vfV9EsB2OMuRx
- h/MKNZD/ha6wXLc7G+cpKoKtasQYnsmO37lk4ajzRdM6xGWUHGResiW5d55A
-X-ME-Proxy: <xmx:4h0aa8DKF8_jYJpsRLy8Rjo8D9uBtwMnoUAagjSBjrWYRlLvpFLvYg>
- <xmx:4h0aa6MM8GlMc5c_lx7kb3yBtDNjDSECOimseax3CU4eZn2UTOb5zw>
- <xmx:4h0aa8DUSPeeyVffXAcmYQ70uWtDOwV1kMDA3CUKorPrcp_kL1gvtw>
- <xmx:4h0aa77tRLZm-Ty27-bF5bqb4t8x_3CgkTMa1ljwzjvDwTgog7sY4Q>
- <xmx:5B0aa3HTHojSGWNMhVHE4BMb15VDSIjC8f9SMhL1M11QpmeTBA7Rj6vP>
+ h=sha256:dYphjbJ2DU6Nx671W4og7wZUgtp3V8UwTt9keeQNrFo=:msASm0+8Qfi548CD4771AjHg8c54eV3TP6KqA3TpZFc=;
+X-ME-Sender: <xms:oR8aayY4HEM4ProS4xCCnUj88lWUoGnvS9F21bjj0R3xzPHTFW6RDQ>
+ <xme:oR8aa6lT_tQgpAh1o4N1omqvPLIAQe07lzBYofumpMTRY5BcuIaynF-ObtgphtKXc
+ aN0lVUIfxbqU8Xi4PHDwcD_CMhtAwG-e-yP1Q-i7RcKnif9QUTAD7Ae>
+X-ME-Received: <xmr:oR8aawX9qfzXsy2HPwskvrP6LmPk4Mi8fTgQkqZlBPBWFMUeRgx9dt1kLp8VJhqzye4HbimNjInBENCR051JmjLU664>
+X-ME-Proxy-Cause: dmFkZTF+PNDJdK89Q8B5vDI1wVGlpwSSzpIAPJYyoJN0+7uPCXw74wI5n4doWS6B9ruaM2
+ Z5UQaSyq6lHBumaB7tuaOOPgkGuIPRUJRgPmCgmqL9PkZwYHfdTzD+RNNaU04lfCkuQxJc
+ Xq4pWw6vkA8mjcjFj896mrvWC1mZAq4Mvy3OrZF8rKhEEiEdbyrAbSsu3BfJAEPkQrePP1
+ BuMWyblMeJdn8lSTkEbS7GcCl0OlBxi5Vo9KvARowq6Quc+gEoRW2qfOGLyNc0sX8879lF
+ 8cTB8AewAJHo+xTrRgr84QpfbW6PhpHDDFes66glhFZFF8v8LbR9bcv+wGeiDnyyCTWLh8
+ /IKVC4S/qU+Bb8y6zwI19g0fGIxrJ1Qifenqa0ZY7Qx20ko70ULfjBwPt0Hf6+M899gidq
+ GbI+5n4AxMzNrOJBnfqPfWslBlte5+dqUIg4CjVwKwNz2FVLiPpfI6ypnViehVe4dLYmOj
+ 8K6Tgs5GJPCVOWJHDCUgUsTuYujAb/zrMvccrTHwc6Blo3RRsM/pT3MpwcO9Y8dSEjM/RF
+ EXjEt95IoZJg4ShX2V77MePcBu5EJevucFdJNipdfL+6WeY8h4pK1XfwhF5/DOpGx/HRcC
+ acHf8zwZgnFMx4qJhvxYMEsSETsYZp3CjcpJM4mMFBSe2HikJAlTUAwvKxqg
+X-ME-Proxy: <xmx:oR8aa0J4bYIUgbCellxuvx2yCCGkoyRyEM8GhY9UH4PatyekX6ARHw>
+ <xmx:oR8aa4sT-93XWHLGXVkv7eBE1mpVCIM_wYaT-iXpMgLFX1HUWmuKgw>
+ <xmx:oR8aax20euYb-HY2emDNXqzJusPtThYPL0BsMq6cdb4AFHdk03SYzQ>
+ <xmx:oR8aa4NPiNOYKSU1ID1xG3Eq61vywFMsoKeYxHuzXTPAnyClebVnAA>
+ <xmx:oR8aa4gYyOae6HUvlk7Gke5G2hmmT1i_CLFpjGggNfqDGrihYfaVRwzo>
 Feedback-ID: ifd214418:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 9 Dec 2026 22:34:55 -0500 (EST)
-Message-ID: <a6a6cc1623fb9f74e4694856301af75ba0294231.camel@alistair23.me>
-Subject: Re: [PATCH] tests/tcg/riscv64: use rva23u64 cpu for some tests
+ 9 Dec 2026 22:42:20 -0500 (EST)
+Message-ID: <ae751facd905203b610202ed5d094126f2a52ec2.camel@alistair23.me>
+Subject: Re: [PATCH v2] target/riscv: add SiFive S7-AD CPU profile
 From: Alistair <alistair@alistair23.me>
 To: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, 
  qemu-devel@nongnu.org
-Cc: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>, Palmer
- Dabbelt	 <palmer@dabbelt.com>, Chao Liu <chao.liu@processmission.com>, 
- qemu-riscv@nongnu.org, LIU Zhiwei <zhiwei_liu@linux.alibaba.com>, Richard
- Henderson <richard.henderson@linaro.org>, Weiwei Li <liwei1518@gmail.com>
-Date: Thu, 10 Dec 2026 13:34:53 +1000
-In-Reply-To: <20261207163459.2142275-1-pierrick.bouvier@oss.qualcomm.com>
-References: <20261207163459.2142275-1-pierrick.bouvier@oss.qualcomm.com>
+Cc: "Fea.Wang" <fea.wang@sifive.com>, qemu-riscv@nongnu.org, Gary Zancanelli
+ <quic_gzancane@quicinc.com>, Jay Chang <jay.chang@sifive.com>, Daniel
+ Henrique Barboza <daniel.barboza@oss.qualcomm.com>, Gary Zancanelli
+ <gzancane@qti.qualcomm.com>, Frank Chang	 <frank.chang@sifive.com>, Jim Shu
+ <jim.shu@sifive.com>, 	brian.cain@oss.qualcomm.com, Mark Burton
+ <mburton@qti.qualcomm.com>, Max Chou	 <max.chou@sifive.com>
+Date: Thu, 10 Dec 2026 13:42:18 +1000
+In-Reply-To: <20261202213357.10067-1-pierrick.bouvier@oss.qualcomm.com>
+References: <20261202213357.10067-1-pierrick.bouvier@oss.qualcomm.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.62.2 (by Flathub.org) 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Received-SPF: pass client-ip=103.168.172.155;
- envelope-from=alistair@alistair23.me; helo=fhigh-a4-smtp.messagingengine.com
+Received-SPF: pass client-ip=103.168.172.148;
+ envelope-from=alistair@alistair23.me; helo=fout-a5-smtp.messagingengine.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -128,52 +130,109 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 2026-12-07 at 09:34 -0700, Pierrick Bouvier wrote:
-> Recent riscv64 toolchains, like gcc 15.2 from Ubuntu 26.04 or Debian
-> testing, ship a libc targeting RVA23. Tests statically linked against
-> it are killed by SIGILL when they run on a plain rv64 cpu, which
-> lacks
-> some of the RVA23 extensions.
+On Wed, 2026-12-02 at 21:33 +0000, Pierrick Bouvier wrote:
+> From: Gary Zancanelli <quic_gzancane@quicinc.com>
 >=20
-> Use the rva23u64 cpu instead.
+> See https://www.sifive.com/cores/automotive-s7-ad=C2=A0for more details.
 >=20
-> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4473
-> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4474
+> We are using this cpu internally at Qualcomm. After a conversation
+> with
+> SiFive folks, we publish this in case it might interest upstream.
+>=20
+> Acked-by: Alistair Francis <alistair.francis@wdc.com>
+> Signed-off-by: Gary Zancanelli <quic_gzancane@quicinc.com>
 > Signed-off-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
 
-Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
+Thanks!
+
+Applied to riscv-to-apply.next
 
 Alistair
 
 > ---
-> =C2=A0tests/tcg/riscv64/meson.build | 4 ++--
-> =C2=A01 file changed, 2 insertions(+), 2 deletions(-)
+> =C2=A0target/riscv/cpu-qom.h |=C2=A0 1 +
+> =C2=A0target/riscv/cpu.c=C2=A0=C2=A0=C2=A0=C2=A0 | 24 +++++++++++++++++++=
++++++
+> =C2=A02 files changed, 25 insertions(+)
 >=20
-> diff --git a/tests/tcg/riscv64/meson.build
-> b/tests/tcg/riscv64/meson.build
-> index 0766f4e3ff0..68157aceec5 100644
-> --- a/tests/tcg/riscv64/meson.build
-> +++ b/tests/tcg/riscv64/meson.build
-> @@ -7,11 +7,11 @@ tests +=3D tcg_tests['multiarch-linux-user']['tests']
+> diff --git a/target/riscv/cpu-qom.h b/target/riscv/cpu-qom.h
+> index 61234842e3c..0aa38544094 100644
+> --- a/target/riscv/cpu-qom.h
+> +++ b/target/riscv/cpu-qom.h
+> @@ -49,6 +49,7 @@
+> =C2=A0#define TYPE_RISCV_CPU_SIFIVE_E31=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0 RISCV_CPU_TYPE_NAME("sifive-
+> e31")
+> =C2=A0#define TYPE_RISCV_CPU_SIFIVE_E34=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0 RISCV_CPU_TYPE_NAME("sifive-
+> e34")
+> =C2=A0#define TYPE_RISCV_CPU_SIFIVE_E51=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0 RISCV_CPU_TYPE_NAME("sifive-
+> e51")
+> +#define TYPE_RISCV_CPU_SIFIVE_S7_AD=C2=A0=C2=A0=C2=A0=C2=A0 RISCV_CPU_TY=
+PE_NAME("sifive-
+> s7-ad")
+> =C2=A0#define TYPE_RISCV_CPU_SIFIVE_U=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0 RISCV_CPU_TYPE_NAME("sifive-
+> u")
+> =C2=A0#define TYPE_RISCV_CPU_SIFIVE_U34=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0 RISCV_CPU_TYPE_NAME("sifive-
+> u34")
+> =C2=A0#define TYPE_RISCV_CPU_SIFIVE_U54=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0 RISCV_CPU_TYPE_NAME("sifive-
+> u54")
+> diff --git a/target/riscv/cpu.c b/target/riscv/cpu.c
+> index 15c27f4ce46..87b15692326 100644
+> --- a/target/riscv/cpu.c
+> +++ b/target/riscv/cpu.c
+> @@ -3608,6 +3608,30 @@ static const TypeInfo riscv_cpu_type_infos[] =3D
+> {
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 .misa_mxl_max =3D MXL_RV=
+64
+> =C2=A0=C2=A0=C2=A0=C2=A0 ),
 > =C2=A0
-> =C2=A0tests +=3D {
-> =C2=A0=C2=A0 'noexec.c': {},
-> -=C2=A0 'test-aes.c': {'qemu_args': ['-cpu', 'rv64,zk=3Don']},
-> +=C2=A0 'test-aes.c': {'qemu_args': ['-cpu', 'rva23u64,zk=3Don']},
-> =C2=A0=C2=A0 'test-div.c': {},
-> =C2=A0=C2=A0 'test-fcvtmod.c': {
-> =C2=A0=C2=A0=C2=A0=C2=A0 'cflags': ['-march=3Drv64imafdc'],
-> -=C2=A0=C2=A0=C2=A0 'qemu_args': ['-cpu', 'rv64,d=3Dtrue,zfa=3Dtrue'],
-> +=C2=A0=C2=A0=C2=A0 'qemu_args': ['-cpu', 'rva23u64'],
-> =C2=A0=C2=A0 },
-> =C2=A0=C2=A0 'test-noc.S': {
-> =C2=A0=C2=A0=C2=A0=C2=A0 'cflags': ['-nostdlib'],
+> +=C2=A0=C2=A0=C2=A0 DEFINE_RISCV_CPU(TYPE_RISCV_CPU_SIFIVE_S7_AD,
+> TYPE_RISCV_VENDOR_CPU,
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 .misa_mxl_max =3D MXL_RV64,
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 .misa_ext =3D RVI | RVM | RVA=
+ | RVC | RVS | RVU,
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 .priv_spec =3D PRIV_VERSION_1=
+_12_0,
+> +
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 .cfg.mmu =3D true,
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 .cfg.ext_zifencei =3D true,
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 .cfg.ext_zicsr =3D true,
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 .cfg.pmp =3D true,
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 .cfg.pmp_regions =3D 8,
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 .cfg.ext_zihintpause =3D true=
+,
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 .cfg.ext_zba =3D true,
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 .cfg.ext_zbb =3D true,
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 .cfg.ext_zkt =3D true,
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 .cfg.ext_sscofpmf =3D true,
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 .cfg.ext_svadu =3D false,
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 .cfg.pmu_mask =3D MAKE_64BIT_=
+MASK(3, 29),
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 .cfg.max_satp_mode =3D VM_1_1=
+0_MBARE,
+> +
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 .cfg.mvendorid =3D 0x489,
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 .cfg.marchid =3D UINT64_C(0x8=
+000000000000d07),
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 .cfg.mimpid =3D UINT64_C(0x0a=
+231123),
+> +=C2=A0=C2=A0=C2=A0 ),
+> +
+> =C2=A0=C2=A0=C2=A0=C2=A0 DEFINE_RISCV_CPU(TYPE_RISCV_CPU_SIFIVE_U54,
+> TYPE_RISCV_CPU_SIFIVE_U,
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 .misa_mxl_max =3D MXL_RV=
+64,
+> =C2=A0=C2=A0=C2=A0=C2=A0 ),
 
