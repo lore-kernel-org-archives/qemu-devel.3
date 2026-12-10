@@ -1,101 +1,101 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5593F606A31A
-	for <qemu-devel@archiver.kernel.org>; Thu, 10 Dec 2026 23:42:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56D2C606A330
+	for <qemu-devel@archiver.kernel.org>; Thu, 10 Dec 2026 23:52:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=LGnQ2JDX
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=xXNXRW8a
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbnlU-000294-Lg; Thu, 10 Dec 2026 18:41:32 -0500
+	id 1xbnv2-0003ef-TC; Thu, 10 Dec 2026 18:51:24 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xbnlS-00028g-P2
- for qemu-devel@nongnu.org; Thu, 10 Dec 2026 18:41:30 -0500
-Received: from mail-pf1-x435.google.com ([2607:f8b0:4864:20::435])
+ id 1xbnv0-0003e5-JL
+ for qemu-devel@nongnu.org; Thu, 10 Dec 2026 18:51:22 -0500
+Received: from mail-pl1-x629.google.com ([2607:f8b0:4864:20::629])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xbnlR-0004Bw-6K
- for qemu-devel@nongnu.org; Thu, 10 Dec 2026 18:41:30 -0500
-Received: by mail-pf1-x435.google.com with SMTP id
- d2e1a72fcca58-8e8253e8cc1so38693b3a.1
- for <qemu-devel@nongnu.org>; Thu, 10 Dec 2026 15:41:28 -0800 (PST)
+ id 1xbnuy-0000ri-KU
+ for qemu-devel@nongnu.org; Thu, 10 Dec 2026 18:51:22 -0500
+Received: by mail-pl1-x629.google.com with SMTP id
+ d9443c01a7336-2f04f61282dso1393915ad.1
+ for <qemu-devel@nongnu.org>; Thu, 10 Dec 2026 15:51:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796946087; x=1797550887; darn=nongnu.org;
+ d=linaro.org; s=google; t=1796946679; x=1797551479; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=kuaShX1iyQZl3OB64mCer+q3AmQHPSFIFqA0R6PD6oI=;
- b=LGnQ2JDXcAK0hRrTyNnB0oY+akHqw6lnscfrSu2hHpp7dJWWm4Fa6oa2d2XyNN+5v2
- wtYQGHvQOjgyBhbz0IXjYCPdAISE1jm0Mpf2/8t0iIXd3j7jL8U67odqHgS0nqAjWN1D
- OsocstCko5cKxPIasT9/dXLNwVzvCHPbOBHXCmM34jEIZR41xrTF6oBLQEd4PolKJrmg
- 308WdV1LcuV93qO3JbvD3m03MqngwiaKQ0YFIzCf1u+DjtWma59rjoBe+TI4Sa8fV6Ct
- hIOhJVjy/r2RYWelougIeopOLi+UDgeU6bDKRI95esIt7sbmdi9n/Qi/X+l3RPbuelyz
- shSw==
+ bh=x5bTrxgXgcIko2DwAN9vM0tuFSXzydX64wNujmI91UI=;
+ b=xXNXRW8axp+boYV1DwGYq3cF08Rzf0vF9cSIhLcUIWu4MbbZg+QyAn5a+FAONBtHjo
+ G3lvG9lvxB/nRgOAS2BJXiAKVToeJVJ4TJa8drL85W5m8rG1VaoADhZZ13jS868S5WX0
+ YrCCn0SQHE4fO0G5xkRjZpcVDiL+Ba5l57wNU1uIilpqX67royM5dhgLRliKhMQ9V3tU
+ Vxd1GNW/bjdaYjY8CTeTRUISozR6XOvshRtHOvcKNzxjuqWKxYme5jjlJd+Uw4FzdkVb
+ lQ42v3/mtXfas48ATtmKPCFwjsG7JaU3E1YOamTcrdhh6eXkE/s6z5Zm+Vhh1Ya7FxyE
+ momA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796946087; x=1797550887;
+ d=1e100.net; s=20260707; t=1796946679; x=1797551479;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=kuaShX1iyQZl3OB64mCer+q3AmQHPSFIFqA0R6PD6oI=;
- b=XfBGgX74dCZ6LCdpZP1UqFLyJWXmlpdIN6c+Owwc4dNqueUvfGqla1VmIzgNcdVHDE
- WPBgJC/DIgGuELOZBTBrrr36b/xXLHouyadSqfwu2dnqUycMchq6bG09E/hYYfNo4xMU
- j/iH1fADy1vrIkj6R35Ul1rUG+50Rq9eM6N5yN3QiV/4rnJOPZLt2fy1WYhz54wLtt9B
- i/1uBqBmmlz11Zqe6LXkeejdtR9073vwJC+MI7CXdPa1q9BZ8d37bUt8Oo7kwhRVWGR9
- Y1As31sLF1yvNDIhrlYMlNbgd/NeCjSKgdvtuYfkDxSdp+2qAbR1ab9FTjUCSjoPhUTY
- qaEQ==
+ bh=x5bTrxgXgcIko2DwAN9vM0tuFSXzydX64wNujmI91UI=;
+ b=KFGjRXFxfGrD2wAH/x5QXlSnKxAy6GixY/zY+hNq30aSvaTG7Ctd7y/aFMJzjeELeb
+ PH/8T+BgxZVbccNiwJhGnPr9kyZnYtAHwVzrGcRxDkfSVcO+XMD/sgSl+U/GEW+a91bV
+ 2MaUQ0gwFNwB7ROOQip1lao6o88FHOVF8FZNQxZPN4nkhmjjfUvanwAwfj8WR4Y9Il6K
+ Rf/HKmuC5gNwelPSLJ1K9EWaUmC0Rcz+fNAXgfyD/o/gJnnERGaKM1OqoCtE6wXPNSxt
+ DYrSII8NfP/K3joO+5cCnijvfzCxduYnxa0h9BTL9ne1Ty/HA46q6I1zYgODiZwjwnwz
+ bDYg==
 X-Forwarded-Encrypted: i=1;
- AL+hErF3icpOLMBSj5Iqn2h2GTlhWLOpe3Yuc9BmpMHBCNbvT4GcgxkOjqDCDTBXK3XDoyPhd9XHAMkW6QJv@nongnu.org
-X-Gm-Message-State: AB4q+uFjjHoJbzHiFkb68o8RxVtyfvMhjYQKvLv9WzoWvrWuZL7qSOE6
- 4OezbqvESMqbuaKWIibtsS4lkP/HsptyufdSwS6jVwZ9PeYY2V5Ixyr8cxngdBiGZow=
-X-Gm-Gg: AZFdTZfiwYYRtw+8iyIzlpAQ+R3pAB2LqToZnmg9mQcXgvW73t3z7IBLrziXjXKGLRO
- 9hzWlNrzEQSKO9nyDRCuDYfE5CozElmlExGUnLSy2+CnVGkZmFRvN1DRq5PfuJKlzTXaF9NFL8Z
- rRzp4mYoPuoJVe9ROBjG8Mckmgrppm5qUdzkF2RQTcaqSzMlQ/2ZDlMPl4vNW5G0VWB0lnCprpf
- Rb8xQYmH6lZQa4+D9CdAb8bUoQWNA3JFsTwMEnBLYU++2Z7U1x/R3jgvc6LFK7aC78B6xJyIUkw
- zXhpi+NfavSrNs8fTVH2Zao9vvkhlYo7adgHVsI5CrtsgDr2Kohke3G8BBuggReKCKOnCbwK8KC
- bj+AIRiZ0K1Im8WGPGY6JWVLZFEDjysgtz4Hrt4E30cMyHAbbSkLQrFnfw+WjqbWcYkUmRkN3rM
- 0dRFLU9Af/LhXPyGb7O0hv9gw7UUreoGaXUWL2aCK4qhj+Q1Fg1fDlbaVPLaGjuC+pVKB7pKkx7
- +/1NLz/GuTwMcMJ9vYFPcWK4rTFP8lek2xrPbf+gsyIk12bGC33qk2pbJhLISLmCy3or18k0r88
- eEyrMmxDskRcRG0h7cBmr6CafSIVWdpQ/b9FYPn41VPwcYPBqfWoqYa8PdqC/HAj4Rqm7ybaqcJ
- +UZnZzM3f
-X-Received: by 2002:a05:6a00:2e93:b0:8e1:a586:27ed with SMTP id
- d2e1a72fcca58-8e7c1836b75mr993445b3a.3.1796946087340; 
- Thu, 10 Dec 2026 15:41:27 -0800 (PST)
+ AL+hErHHYF9t6q4LI9FxSZ0tflXafBLIg4EpyDawO6EiIc75B0AlbbDIAWwxrEquaoXZQfMVeYIk0sbH3YeE@nongnu.org
+X-Gm-Message-State: AB4q+uFaRS1pIcTe6dqnRtRf5GvLWwL6lnIf34jutY+BeNpNEzqgrRfX
+ WLQu4HpKHKslCofaq0a3wM6CMxmv448laMJ8beizzqlhq7NHDQpFRGGNQdTWLL5Mwuc=
+X-Gm-Gg: AZFdTZdaEyIxfW21LOYmBuiDyhA8qepPSjq/2obez7ZgJXaQFxo5Dz5s43sAyaL0J95
+ 52+hLiZVjblRzQk1gXSaVU0ky2Dq2TYI1pjHheZ2UzpDvmvMlAlEmLV7soElDxIzShlI6DJevHZ
+ A77ZWoCIBh3KAzd1DngyJkxMBXDwbk5ZxG6t7eHFxZuGb7BRqeiPeohoOQqfhEPV5f1alx8nHbx
+ zeIM1t2yIwtFXz4p93J3/dkScx/6PLAdPhdnnnUvcATBIXfU1g8kpUV5BJQ3r2dHpiaqIq7V1Xi
+ oY+ZtsfdGiqnUfSZRfDjXenbHdshSeA0lF2CvdDoktBGKBxsYPMLnKw9HJ51EDIFLdbYbTHhk/1
+ h95R8wOB+QJLPTcnLlIMxFwsUnBC5Oz3/WBQixEj8JDCNOiZLs/u3ZmM0U1vtL0LG9YCHckF0Rf
+ xI7UtCA9cSRJdI3TwdflhW3P9Rn+hwZezP2PHqoui/AuBxdm8IVtRvxQ5xaloqJm3+cY8Yh6y3x
+ yCjam8YT0ZMXRLyv68mKJzwyuWn9KdpmIkHVz3sAYHF4OtzMJ5xC0ifxgtI1v3XUDcUFEPPxm3k
+ GLNJxFxYf75jy5MJFEwsFgmVGb0wX7WTmqasw0aHLkcmTIOcd4QhICLjnJS2gr6BI0EtwJ+YESw
+ LVRGRbdIbhW+YIw3BBxurPcNI4b7K/g==
+X-Received: by 2002:a17:902:ecc9:b0:2f0:8965:58e0 with SMTP id
+ d9443c01a7336-2f47b58a4c8mr9276185ad.4.1796946678917; 
+ Thu, 10 Dec 2026 15:51:18 -0800 (PST)
 Received: from [192.168.0.15] (n114-77-82-54.mas2.nsw.optusnet.com.au.
  [114.77.82.54]) by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8e7f2550957sm309412b3a.43.2026.12.10.15.41.23
+ d9443c01a7336-2f47d976410sm3062525ad.17.2026.12.10.15.51.15
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 10 Dec 2026 15:41:26 -0800 (PST)
-Message-ID: <804128f0-ee0a-47b1-ada6-1495516c395e@linaro.org>
-Date: Fri, 11 Dec 2026 10:41:21 +1100
+ Thu, 10 Dec 2026 15:51:18 -0800 (PST)
+Message-ID: <840ef546-ac3e-4447-9af9-0eeeca967e49@linaro.org>
+Date: Fri, 11 Dec 2026 10:51:12 +1100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 03/10] target/arm: translate-a64: implementing
- btype_destination_ok for BTIE
+Subject: Re: [PATCH v3 04/10] target/arm: helper, translate-a64: BTYPE check
+ for BTIE
 To: Mohamed Mediouni <mohamed.mediouni@linaro.org>, qemu-devel@nongnu.org
 Cc: Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org,
  Zhao Liu <zhao1.liu@intel.com>,
  =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
 References: <20261207154607.18329-1-mohamed.mediouni@linaro.org>
- <20261207154607.18329-4-mohamed.mediouni@linaro.org>
+ <20261207154607.18329-5-mohamed.mediouni@linaro.org>
 From: Richard Henderson <richard.henderson@linaro.org>
 Content-Language: en-US
-In-Reply-To: <20261207154607.18329-4-mohamed.mediouni@linaro.org>
+In-Reply-To: <20261207154607.18329-5-mohamed.mediouni@linaro.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::435;
- envelope-from=richard.henderson@linaro.org; helo=mail-pf1-x435.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::629;
+ envelope-from=richard.henderson@linaro.org; helo=mail-pl1-x629.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -116,50 +116,113 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 12/8/26 02:46, Mohamed Mediouni wrote:
+> Implement a runtime check that incorporates
+> enhanced guarded pages.
+> 
 > Signed-off-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
 > ---
->   target/arm/tcg/translate-a64.c | 28 ++++++++++++++++++++++++++++
->   1 file changed, 28 insertions(+)
+>   target/arm/tcg/helper-a64-defs.h |  2 +-
+>   target/arm/tcg/helper-a64.c      | 30 +++++++++++++++++++++++++++---
+>   target/arm/tcg/translate-a64.c   | 13 +++++++++++--
+>   3 files changed, 39 insertions(+), 6 deletions(-)
 > 
-> diff --git a/target/arm/tcg/translate-a64.c b/target/arm/tcg/translate-a64.c
-> index 79e10bec28..851dbb7817 100644
-> --- a/target/arm/tcg/translate-a64.c
-> +++ b/target/arm/tcg/translate-a64.c
-> @@ -10983,6 +10983,34 @@ static bool trans_FAIL(DisasContext *s, arg_OK *a)
->       return true;
+> diff --git a/target/arm/tcg/helper-a64-defs.h b/target/arm/tcg/helper-a64-defs.h
+> index c1e5d86b27..a64bb67d00 100644
+> --- a/target/arm/tcg/helper-a64-defs.h
+> +++ b/target/arm/tcg/helper-a64-defs.h
+> @@ -129,7 +129,7 @@ DEF_HELPER_4(cpyfp, void, env, i32, i32, i32)
+>   DEF_HELPER_4(cpyfm, void, env, i32, i32, i32)
+>   DEF_HELPER_4(cpyfe, void, env, i32, i32, i32)
+>   
+> -DEF_HELPER_FLAGS_1(guarded_page_check, TCG_CALL_NO_WG, void, env)
+> +DEF_HELPER_FLAGS_3(guarded_page_check, TCG_CALL_NO_WG, void, env, i32, i32)
+>   DEF_HELPER_FLAGS_2(guarded_page_br, TCG_CALL_NO_RWG, void, env, vaddr)
+>   
+>   DEF_HELPER_FLAGS_5(gvec_fdiv_h, TCG_CALL_NO_RWG, void, ptr, ptr, ptr, fpst, i32)
+> diff --git a/target/arm/tcg/helper-a64.c b/target/arm/tcg/helper-a64.c
+> index fdfa220574..7e96f25033 100644
+> --- a/target/arm/tcg/helper-a64.c
+> +++ b/target/arm/tcg/helper-a64.c
+> @@ -1750,7 +1750,24 @@ static bool is_guarded_page(CPUARMState *env, vaddr addr, uintptr_t ra)
+>   #endif
 >   }
 >   
-> +/* BTIE variant of btype_destination_ok */
-> +static bool btype_destination_ok_btie(uint32_t insn, int btype)
+> -void HELPER(guarded_page_check)(CPUARMState *env)
+> +static bool is_enhanced_guarded_page(CPUARMState *env, vaddr addr, uintptr_t ra)
 > +{
-> +    if ((insn & 0xfffff01fu) == 0xd503201fu) {
-> +        /* HINT space */
-> +        switch (extract32(insn, 5, 7)) {
-> +        case 0b011001: /* PACIASP */
-> +        case 0b011011: /* PACIBSP */
-> +        case 0b100010: /* BTI c */
-> +            return btype == 0b110 || btype == 0b010;
-> +        case 0b100000: /* BTI r */
-> +            return btype == 0b100;
-> +        case 0b100100: /* BTI j */
-> +            return btype == 0b011 || btype == 0b101 || btype == 0b001;
-> +        case 0b100110: /* BTI jc */
-> +            return btype == 0b101 || btype == 0b110 || btype < 0b100;
-> +        }
-> +    } else {
-> +        switch (insn & 0xffe0001fu) {
-> +        case 0xd4200000u: /* BRK */
-> +        case 0xd4400000u: /* HLT */
-> +            /* Give priority to the breakpoint exception.  */
-> +            return true;
-> +        }
-> +    }
+> +#ifdef CONFIG_USER_ONLY
 > +    return false;
+> +#else
+> +    CPUTLBEntryFull *full;
+> +    void *host;
+> +    int mmu_idx = cpu_mmu_index(env_cpu(env), true);
+> +    int flags = probe_access_full(env, addr, 0, MMU_INST_FETCH, mmu_idx,
+> +                                  false, &host, &full, ra);
+> +
+> +    assert(!(flags & TLB_INVALID_MASK));
+> +    return full->extra.arm.enhanced_guarded;
+> +#endif
 > +}
-Where did you get these?  This is why we usually like to wait until the 
-features land in the Arm ARM properly.
+> +
+> +void HELPER(guarded_page_check)(CPUARMState *env,
+> +    uint32_t btype_ok_bti, uint32_t btype_ok_btie)
+>   {
+>       /*
+>        * We have already verified that bti is enabled, and that the
+> @@ -1758,9 +1775,16 @@ void HELPER(guarded_page_check)(CPUARMState *env)
+>        * the beginning of a block, so PC is always up-to-date and
+>        * no unwind is required.
+>        */
+> -    if (is_guarded_page(env, env->pc, 0)) {
+> -        raise_exception(env, EXCP_UDEF, syn_btitrap(env->btype),
+> +    if (is_enhanced_guarded_page(env, env->pc, 0)) {
+> +        if (!btype_ok_btie) {
+> +            raise_exception(env, EXCP_UDEF, syn_btitrap(env->btype),
+> +                        exception_target_el(env));
+> +        }
+> +    } else if (is_guarded_page(env, env->pc, 0)) {
+> +        if (!btype_ok_bti) {
+> +            raise_exception(env, EXCP_UDEF, syn_btitrap(env->btype),
+>                           exception_target_el(env));
+> +        }
+>       }
+>   }
 
-This patch will not build with clang, because of the unused static function.
+Per comments vs patch 1, guarded_page_check should have exactly one page 
+lookup, not two.	
+
+
+>   
+> diff --git a/target/arm/tcg/translate-a64.c b/target/arm/tcg/translate-a64.c
+> index 851dbb7817..4c222e4128 100644
+> --- a/target/arm/tcg/translate-a64.c
+> +++ b/target/arm/tcg/translate-a64.c
+> @@ -11257,8 +11257,17 @@ static void aarch64_tr_translate_insn(DisasContextBase *dcbase, CPUState *cpu)
+>                * We can check all but the guarded page check here;
+>                * defer the latter to a helper.
+>                */
+> -            if (btype && !btype_destination_ok(insn, s->bt, btype)) {
+> -                gen_helper_guarded_page_check(tcg_env);
+> +            int32_t btype_ok_bti = btype_destination_ok(insn, s->bt, btype);
+> +            int32_t btype_ok_btie = true;
+> +
+> +            if (dc_isar_feature(aa64_btie, s)) {
+> +                btype_ok_btie = btype_destination_ok_btie(insn, btype);
+> +            }
+> +
+> +            if (btype && (!btype_ok_bti || !btype_ok_btie)) {
+> +                gen_helper_guarded_page_check(tcg_env,
+> +                    tcg_constant_i32(btype_ok_bti),
+> +                    tcg_constant_i32(btype_ok_btie));
+This is becoming ugly enough that it might be better to pass the whole 
+insn to the helper for verification.
+
+This might simplify some other things as well, requiring only (btype != 
+0) in tb_flags, instead of all 3 bits.  The pending goto_jc patch set 
+might be helped by this.
+
+I guess we'd still want to filter by the complete set of insns that can 
+accept any non-zero btype, of which there are only a handful.
 
 
 r~
