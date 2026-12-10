@@ -1,131 +1,130 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ADDE606A681
-	for <qemu-devel@archiver.kernel.org>; Thu, 10 Dec 2026 10:55:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E2BF606A329
+	for <qemu-devel@archiver.kernel.org>; Thu, 10 Dec 2026 11:00:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UANVBmRj;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=nQvky7z5
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=b6O5YwVO;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=IWAGpDmq
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbbn5-0002Mt-8T; Thu, 10 Dec 2026 05:54:23 -0500
+	id 1xbbsk-0003kb-SD; Thu, 10 Dec 2026 06:00:16 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mlureau@redhat.com>)
- id 1xbbn3-0002Ml-FL
- for qemu-devel@nongnu.org; Thu, 10 Dec 2026 05:54:21 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ id 1xbbsQ-0003fk-MS
+ for qemu-devel@nongnu.org; Thu, 10 Dec 2026 05:59:57 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mlureau@redhat.com>)
- id 1xbbn1-0001KY-I9
- for qemu-devel@nongnu.org; Thu, 10 Dec 2026 05:54:21 -0500
+ id 1xbbsP-000509-2B
+ for qemu-devel@nongnu.org; Thu, 10 Dec 2026 05:59:54 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796900057;
+ s=mimecast20190719; t=1796900392;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=6ziNxCw4vJDCZydm1NwRu3X6qr6YfmhnxQ5vgNulkzQ=;
- b=UANVBmRjGsqWEPL5kHebM4comcBFpCzdZnOPL5CCKl5KkaWa0po/15XVMmsgdgGSwAmw50
- prQrN5EIhiKT3B2wC/yYTWpmDU47h49G52T6QA3W3vpC6MKW5ryomTYVN6kXesOH0ZAQzx
- pEq4/aIngchR0UKjSOpj+55baKJJOTg=
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com
- [209.85.216.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=Oo+9kN86FY+kQ8G/DIGjNhhcPVdkFMIT8df2R1W0Ibc=;
+ b=b6O5YwVOXZZ/h9MSrlcFj1g5CGVUfusGew1ACjdXYNdHyKCQK7pQH18LrrQYkfoxmaGlxC
+ TnrLmrgGviJ5EFzCWnRfbuAEMvCHORA91eMbSn+PTk9KQW4xglvneW1ez27eC5OE3E67lT
+ 5cScq/m9SZLmJ67XJdBNqwRyvb6r/04=
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com
+ [209.85.216.69]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-486-pYUGoezqNhSfLBcS3D6_-w-1; Thu, 10 Dec 2026 10:54:15 +0000
-X-MC-Unique: pYUGoezqNhSfLBcS3D6_-w-1
-X-Mimecast-MFC-AGG-ID: pYUGoezqNhSfLBcS3D6_-w_1796900054
-Received: by mail-pj1-f71.google.com with SMTP id
- 98e67ed59e1d1-3b63224f15cso2716285a91.0
- for <qemu-devel@nongnu.org>; Thu, 10 Dec 2026 02:54:15 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796900054; cv=none;
+ us-mta-439-iXCQU46MOqiprZYKo6IvGw-1; Thu, 10 Dec 2026 10:59:50 +0000
+X-MC-Unique: iXCQU46MOqiprZYKo6IvGw-1
+X-Mimecast-MFC-AGG-ID: iXCQU46MOqiprZYKo6IvGw_1796900389
+Received: by mail-pj1-f69.google.com with SMTP id
+ 98e67ed59e1d1-3b59530b9beso471357a91.3
+ for <qemu-devel@nongnu.org>; Thu, 10 Dec 2026 02:59:50 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796900389; cv=none;
  d=google.com; s=arc-20260327;
- b=gh0FjWqxRTeZCTH1eZ+R/7YlTb4hrIsLq7X7Si7VOewCeboi/WMyPveDoytjdyoDBj
- DnCy+qfnbnS+hAgJoDSrt9TD8fdZWUtrcC2ooVX7gHE6XxqLK9bfJq6+qnkT0Va1V3+n
- dH6p6dmzuZqxxZmxNcw0VQN+z6XbvQuPB0MpEpMHaXYJMrKbpNdfUAXwJ37c3WPTmB8C
- f0h1FKzsl42U2cSmAhoU+HB0CEOg8vJAVsboYjsLWRuuwKn1I4gFl/4ejN2pwuiyLizm
- 9DoUmALa0gE+vokyGSR48k0ltLxKNOCRWGx2WdwhSECmUd+zGNDTrcgfzzAS6EdYZvjJ
- RbPw==
+ b=kKo3BGElZB8rSzude7Hgxf5LyzUyYuNFfwVCsEiA0Ebgdufu8CFssd6w7SUgV0feyK
+ EiW+vb/RROAvtVlm+Xes1cgSVYX/Yvk+39DPD312X3OXhhrDwx7J5iZ46XQAtxvtd8hb
+ UgcblGxEj4B3TnGsk8kL84ZEf/CH7wLLBmUM2QSAY6Y2jfjwptO53fZlnvt33pfyHnmh
+ I2IuDY2BLOIgd4bM6rjdwO66r7i50yYdB4UgLxf/BPid+956zW/8P7nHzO2n/C73AslW
+ lWkgRyTB2FoIg4cMV5DbSCUgD3tm/MW6KVNBAXqq1oRqa3ssCb4jXJE6riW3+Nry+Idb
+ /Ruw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=content-transfer-encoding:cc:to:subject:message-id:date:from
  :in-reply-to:references:mime-version:dkim-signature;
- bh=6ziNxCw4vJDCZydm1NwRu3X6qr6YfmhnxQ5vgNulkzQ=;
- fh=gZ3dlfh+rX2EgnVIvb4j1QTpzavNZEhrELu3UH6AluI=;
- b=b7pt8CJx5ly50SHargWyBWZqdMrsFbu25NL7LIGyD/CKT7eh7IMdRQ860+U8MFGXfv
- V2OP7Z/ji8+hAbVz+tm77H7H8ApDFZFrhZoc+bucFqZcrmDOgSc0R51X/MeJaI1ZCUib
- VEZlLWzsndaqjRzU5Bh3pYr0WJuYMYDIvTcInUrlt5jnTpuiege8vkiUndslbxDj70oa
- x7xMsqKO6VeeLlhA8kf0u/43buVTMtPoxumC58uRbOuT/hYoYa0cRmkMoztFG2hQn7F9
- 2EEikBAjY2bWZ0kGDthe5Ot8wtPidsEAXVKRD5OyZ2FEp38vyTog1tO5yMk68lvEY6au
- PvXw==; darn=nongnu.org
+ bh=Oo+9kN86FY+kQ8G/DIGjNhhcPVdkFMIT8df2R1W0Ibc=;
+ fh=kxBOQf79OU60jTnEw9uPJh7lgS2EAGYlIhJuzGdC/io=;
+ b=hiPRbqCoAjxQCJn+LisbR1GKBNvpr4u/QsJ9cIOb49rM9d6mV5mh7fZy26w2/CrVAM
+ +1ZYgDhEiZGn3U5nZHeeqtFADarJwfn6cS4z84Rrh642YhDIiDFc0frhkkYKdvYam7Kz
+ FPyma7pUwZQuFanoDKLXOEKk6kL02lN4DUhBPbztwVoqp3AS3ARgrfb5IDG9anVM3tHL
+ ukfnwePT6UzgOHxJAJWT92xcU1zjKst7X988JjuWszI9Ts0CAdWrszdiL7Bk1P4563zB
+ ThnDyvTEd3swukn/pxEF6LmiMGQyqMWfp/3y3Oal47Jj1fwZPAnxcaFJLmw7UM/h/JFx
+ g10Q==; darn=nongnu.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1796900054; x=1797504854; darn=nongnu.org;
+ d=redhat.com; s=google; t=1796900389; x=1797505189; darn=nongnu.org;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=6ziNxCw4vJDCZydm1NwRu3X6qr6YfmhnxQ5vgNulkzQ=;
- b=nQvky7z5Kh7y8fPWn6rQsQauosj3wHXdIfKgfzBdf4G2PK1vNhereHi9KgFYpvyFlA
- E7wC53URniCNN4ye9LCtYE66NghmXYs02M/Ighc8BncVGyOkdJWlYiSTFflraaft6coY
- ZP0pl8myf6moUyRbdRKPVnD3hj/lpZjmgJFoqT5kxJT0NSoyDDZoLgx43WGVONW6vTRc
- 2zf6JHBSCts5L1KN11awE2QgT+F1SlT2aHJR+t/FRHouijFO8YYhE+4K4uSsXxSd0Tho
- vqDDkPG3sCGyWFVD9B7mcF/gRBTvPIxSZijk7ifezVOu3bYVbPekC1v9wT8gWQZo8m1w
- zeLg==
+ bh=Oo+9kN86FY+kQ8G/DIGjNhhcPVdkFMIT8df2R1W0Ibc=;
+ b=IWAGpDmqlsXMBuxcYIpmaWRudBqwz5fLTpwbRd1USAXPQ3fLhVBHHgqNn75RLfCfjR
+ 7z6p8uJ2LpaFZ3fPBUanVOka0P+uxqrzt5tz5on5pk4Z5EVjTDIys2DHLOGzNwMRc4J3
+ WBl/yTbfFWw2x2d7wG0RUKYHj1gj1edqwCXUx0/8NoXfERfJb/4hWk5XbKYCmM5feNSz
+ +q3GiVEyqUGwhlsR0Mu1RKrwbOVgF+cdJU45ztt2iDPb6skOQIHFYaIMCf+O1Wr+Xvb5
+ mtaqoZinyGcDcrMLgVxrlRc9I87thv0QWWuq5UY72YCSAfpvTdGNx8oLeEQzHvemb9AB
+ mlFw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796900054; x=1797504854;
+ d=1e100.net; s=20260707; t=1796900389; x=1797505189;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=6ziNxCw4vJDCZydm1NwRu3X6qr6YfmhnxQ5vgNulkzQ=;
- b=D65x5NEVjyHYTR++fGfWNNXrWbVXQrc1gX+Nabqo/suy9+dhlv1Q5kLkM/9dfvA8Iy
- BZ61pEpYx40wvBRLC6u09jz84YgX48Nj19NNbN2CUN71Kl2ryPqO6++DQswYIsRQbg8g
- ly3iHBlj5VWiIE/mTevrcwYieT77HudSvDMTQqkUXG37tEM9pCDakPcnzRWW3rY/pwDd
- eyYT652Jkhy4O4WlXH6tAaiCJUY9yKiV1iZR74pSGSixA3MpkR6t3QuytETd0xVhcsdp
- kcVp4bCFvHQk+xkjPw9RrxORg6P5VVyT6fR7w0sDsmtMMLQxvdf2PN3cIRizbV51JmUg
- gPFg==
-X-Gm-Message-State: AB4q+uEBcQ6IsNinOZWcDq3JIqlEuzZqSfe0aDdRaHICHEqmDdtmIQxz
- iTwgZ0MHHq0moCuzwK5XjjP83LZPoRJXUqWHSyQisCshiWNeTOfX+bWR9i6ss5idJPrBp8/Uf+5
- 7OrMLcCY83r1db10YMm1Nowpbv1twOpG4mUz2690veQW2EiTYtl6e0nwtJ3MrAA0IZj64TKiF2s
- taMvM5y7XgPtTHGnvAqUWIoZFCZW1Z0DE=
-X-Gm-Gg: AZFdTZcrc3Psb77BkGVUyuOn2EPlEw+YBlARZw7Nr/TNhwCnY7NvjOu0QQ7WwFVk01g
- RqTZ+1HDLTMErTYSnwJf7H5HfANTogqMrKtSTBwYsw0HaUth7NfMP7PUhv9bMnhp2i0U2CqXCPd
- 8jm8fsk8x5SjLH2oIy6m5125mC+gYXyNzilYZMqndL5XasZ2AVURMe9mlnK7SXAjvO6LYfPEg6w
- seweEyJmn7fqAE1IzIdXzHILvgwdjduuRiOq/NcHVNW1LoI3X5MiHKajNeMZmazagxilDAC1K6m
- ig==
-X-Received: by 2002:a17:90a:d88c:b0:3b5:7d1d:8847 with SMTP id
- 98e67ed59e1d1-3b86f5512femr5636243a91.52.1796900054120; 
- Thu, 10 Dec 2026 02:54:14 -0800 (PST)
-X-Received: by 2002:a17:90a:d88c:b0:3b5:7d1d:8847 with SMTP id
- 98e67ed59e1d1-3b86f5512femr5636219a91.52.1796900053613; Thu, 10 Dec 2026
- 02:54:13 -0800 (PST)
+ bh=Oo+9kN86FY+kQ8G/DIGjNhhcPVdkFMIT8df2R1W0Ibc=;
+ b=X4oiANZJ4iSADoGWdu5S14m5JWNpy840UjN7YANIDsOr8HW1Z5CjQstXdr9/VHKk4C
+ gJzcQLXBUIjwp3irkIIgAL764DsvTSibo+ZT3y3pfSd6Pls+dX+BwtvfxDNVM8WF2G1D
+ 9JVURWFKbI+oWBmksQAEVp28Hej0blRrJVCgyAU3fJMlLmzH0rarzML+8bgyZmE0MJMX
+ jCgRGbUKH2B7Q//zT7vdE1cdZyjLNDwPHBrKa7b+xqnLH6DOoLIbvtB2cg/0mMYLog8k
+ +c6e1jt/oaCiT8WCTg/KfHuSMsBnCET6O3c1uGxdcK1Luqmr9bG/gm0rCV3FCKud9Xc4
+ z8IA==
+X-Gm-Message-State: AB4q+uHdctFsQ2b1UWIuh82/l1two9uuTWt+3p2xLgucjYbf9kPXHO86
+ qjuru53LLXreyGMmQK70OQb63clVirA6c8jM0bTAesgIU2Q/juLI5QKcsEP5iHsXDul0+AkKUlm
+ wc0NIEjIRaBsAmnoyssq7E1cQNAQkI/e5eMi0QTf9E4QeMpmqo4s+LFlaIpoJH1T+EmWPRFWzrE
+ 66qCaFkgR3g/xcW27SVAm5MV0BT256jLE=
+X-Gm-Gg: AZFdTZfBdEoxLgXivQizItXjQMPSwoxHjatgh4170S5KdmcUCaJ7ilGwCGaklX/gXGm
+ 5Dr2iXg0c2bz2J/CfNYizxsIigXzbij6hPS6qI+lyyVwQvoJVe1RfrLUAZ2BudIQ8MDgkHmojQ0
+ 7owPyRQd8vD6TAk85RxtdwVgeue8gr0oNpXBpC9enXPUoxsySGAWf3JXVPuWgw2vLl505030tFJ
+ zJ69IBUPJA4WapPchTEUBpedRJp+NZaIfUC7TauVHxeYwssKvxYp1MvbaC6K8g090VTIxxBKSU2
+ Ug==
+X-Received: by 2002:a17:90b:2ec4:b0:3ac:c005:cf07 with SMTP id
+ 98e67ed59e1d1-3b86f35a6afmr5149477a91.42.1796900389324; 
+ Thu, 10 Dec 2026 02:59:49 -0800 (PST)
+X-Received: by 2002:a17:90b:2ec4:b0:3ac:c005:cf07 with SMTP id
+ 98e67ed59e1d1-3b86f35a6afmr5149460a91.42.1796900388801; Thu, 10 Dec 2026
+ 02:59:48 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 References: <20261208-issue-4848-v7-0-9b49b13a721b@redhat.com>
- <20261208-issue-4848-v7-10-9b49b13a721b@redhat.com>
- <4637573b-9e38-4e14-9d2e-4562926d3f0f@rsg.ci.i.u-tokyo.ac.jp>
-In-Reply-To: <4637573b-9e38-4e14-9d2e-4562926d3f0f@rsg.ci.i.u-tokyo.ac.jp>
+ <20261208-issue-4848-v7-11-9b49b13a721b@redhat.com>
+ <ab4201c2-f2b7-436f-8d91-f4ce7d6b6418@rsg.ci.i.u-tokyo.ac.jp>
+In-Reply-To: <ab4201c2-f2b7-436f-8d91-f4ce7d6b6418@rsg.ci.i.u-tokyo.ac.jp>
 From: =?UTF-8?B?TWFyYy1BbmRyw6kgTHVyZWF1?= <marcandre.lureau@redhat.com>
-Date: Thu, 10 Dec 2026 14:54:02 +0400
-X-Gm-Features: Aa3M54pyrwIgbK0ofw5Xmun7-gq0ko6izvl68_wulnDm2iiDQ0dgstht165pzr0
-Message-ID: <CAMxuvay5+Lcr794WRi_gZQg9Q50Nbt29ekUX_ycYhYzQ-6Shuw@mail.gmail.com>
-Subject: Re: [PATCH v7 10/17] hw/display/vhost-user-gpu: check the scanout size
+Date: Thu, 10 Dec 2026 14:59:36 +0400
+X-Gm-Features: Aa3M54pYJUUlWF67QAZmlZSGm7L0B1zG4m1pH7cMS1l1wmRqLcfRoYZ9-WwMT8o
+Message-ID: <CAMxuvaxM+EdeGjiU1Hu=4n=ctBOQUPa+OVe-c=WNX9w=E4bMCQ@mail.gmail.com>
+Subject: Re: [PATCH v7 11/17] contrib/vhost-user-gpu: validate the scanout
+ bounds
 To: Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>
 Cc: qemu-devel@nongnu.org, Dmitry R <rdmitry@taktcycles.com>, 
- "Michael S. Tsirkin" <mst@redhat.com>, Stefano Garzarella <sgarzare@redhat.com>,
- =?UTF-8?B?QWxleCBCZW5uw6ll?= <alex.bennee@linaro.org>, 
- Dmitry Osipenko <dmitry.osipenko@collabora.com>
+ "Michael S. Tsirkin" <mst@redhat.com>, Stefano Garzarella <sgarzare@redhat.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=mlureau@redhat.com;
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=mlureau@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -35
 X-Spam_score: -3.6
 X-Spam_bar: ---
 X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.839,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
  SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -145,155 +144,117 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi
+
 On Thu, Dec 10, 2026 at 12:53=E2=80=AFPM Akihiko Odaki
 <odaki@rsg.ci.i.u-tokyo.ac.jp> wrote:
 >
 > On 2026/12/08 23:26, Marc-Andr=C3=A9 Lureau wrote:
-> > Apply the same 16x16 minimum of virtio_gpu_check_scanout_bounds(), and
-> > bound the size to 16384, which keeps a surface within reasonable memory
-> > limits. For a dmabuf scanout, also check that the rectangle fits in the
-> > buffer, and that the stride fits in an int for the GL and dbus consumer=
-s.
+> > The frontend validates the dmabuf scanout bounds and stride, but it can
+> > only log an invalid message. Validate the scanout in the backend too, s=
+o
+> > the guest command fails with VIRTIO_GPU_RESP_ERR_INVALID_PARAMETER
+> > instead of silently losing the scanout.
 > >
-> > The buffer content stays opaque: with a compression modifier the stride
-> > may be smaller than width * bpp, and for an unknown fourcc it cannot be
-> > derived, so checking it would reject valid buffers or be skipped.
+> > Use the same helper as the frontend, so both apply the 16x16 minimum an=
+d
+> > the 16384 maximum, including to the backing buffer. The software
+> > renderer gets the check as well.
 > >
-> > Put the checks in a shared header, so the vhost-user backend can apply
-> > the same bounds.
+> > The dmabuf stays opaque: don't check the format, and don't derive the
+> > stride from it.
 > >
+> > Suggested-by: Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>
 > > Signed-off-by: Marc-Andr=C3=A9 Lureau <marcandre.lureau@redhat.com>
 > > ---
-> >   MAINTAINERS                            |  1 +
-> >   hw/display/vhost-user-gpu.c            | 20 +++++++++++++++++++
-> >   include/hw/virtio/virtio-gpu-scanout.h | 35 +++++++++++++++++++++++++=
-+++++++++
-> >   3 files changed, 56 insertions(+)
+> >   contrib/vhost-user-gpu/vhost-user-gpu.c | 10 ++++------
+> >   contrib/vhost-user-gpu/virgl.c          | 19 +++++++++++++++++++
+> >   2 files changed, 23 insertions(+), 6 deletions(-)
 > >
-> > diff --git a/MAINTAINERS b/MAINTAINERS
-> > index ad9dfc438988..90a9350b69bc 100644
-> > --- a/MAINTAINERS
-> > +++ b/MAINTAINERS
-> > @@ -3002,6 +3002,7 @@ S: Odd Fixes
-> >   F: hw/display/virtio-gpu*
-> >   F: hw/display/virtio-vga.*
-> >   F: include/hw/virtio/virtio-gpu.h
-> > +F: include/hw/virtio/virtio-gpu-scanout.h
-> >   F: docs/system/devices/virtio/virtio-gpu.rst
-> >   F: tests/functional/aarch64/test_virt_gpu.py
-> >   F: tests/functional/x86_64/test_virtio_gpu.py
-> > diff --git a/hw/display/vhost-user-gpu.c b/hw/display/vhost-user-gpu.c
-> > index 40523e161a0b..6abcfe897cbf 100644
-> > --- a/hw/display/vhost-user-gpu.c
-> > +++ b/hw/display/vhost-user-gpu.c
-> > @@ -12,9 +12,11 @@
-> >
-> >   #include "qemu/osdep.h"
-> >   #include "qemu/error-report.h"
-> > +#include "qemu/log.h"
-> >   #include "qemu/sockets.h"
-> >   #include "hw/core/qdev-properties.h"
-> >   #include "hw/virtio/virtio-gpu.h"
+> > diff --git a/contrib/vhost-user-gpu/vhost-user-gpu.c b/contrib/vhost-us=
+er-gpu/vhost-user-gpu.c
+> > index e8a2ebbc4e26..9aac093be254 100644
+> > --- a/contrib/vhost-user-gpu/vhost-user-gpu.c
+> > +++ b/contrib/vhost-user-gpu/vhost-user-gpu.c
+> > @@ -22,6 +22,7 @@
+> >   #include "vugpu.h"
+> >   #include "hw/virtio/virtio-gpu-bswap.h"
+> >   #include "hw/virtio/virtio-gpu-pixman.h"
 > > +#include "hw/virtio/virtio-gpu-scanout.h"
-> >   #include "chardev/char-fe.h"
-> >   #include "qapi/error.h"
-> >   #include "migration/blocker.h"
-> > @@ -264,6 +266,10 @@ vhost_user_gpu_handle_display(VhostUserGPU *g, Vho=
-stUserGpuMsg *msg)
+> >   #include "virgl.h"
+> >   #include "vugbm.h"
 > >
-> >           if (m->width =3D=3D 0) {
-> >               qemu_console_set_surface(con, NULL);
-> > +        } else if (!virtio_gpu_scanout_size_valid(m->width, m->height)=
-) {
-> > +            qemu_log_mask(LOG_GUEST_ERROR,
-> > +                          "vhost-user-gpu: invalid scanout %u size: %u=
-x%u\n",
-> > +                          m->scanout_id, m->width, m->height);
-> >           } else {
-> >               s->ds =3D qemu_create_displaysurface(m->width, m->height)=
-;
-> >               /* replace surface on next update */
-> > @@ -288,6 +294,20 @@ vhost_user_gpu_handle_display(VhostUserGPU *g, Vho=
-stUserGpuMsg *msg)
-> >               break;
+> > @@ -826,12 +827,9 @@ vg_set_scanout(VuGpu *g,
+> >           return;
+> >       }
+> >
+> > -    if (ss.r.x > res->width ||
+> > -        ss.r.y > res->height ||
+> > -        ss.r.width > res->width ||
+> > -        ss.r.height > res->height ||
+> > -        ss.r.x + ss.r.width > res->width ||
+> > -        ss.r.y + ss.r.height > res->height) {
+> > +    if (!virtio_gpu_scanout_bounds_valid(ss.r.x, ss.r.y,
+> > +                                         ss.r.width, ss.r.height,
+> > +                                         res->width, res->height)) {
+> >           g_critical("%s: illegal scanout %d bounds for"
+> >                      " resource %d, (%d,%d)+%d,%d vs %d %d",
+> >                      __func__, ss.scanout_id, ss.resource_id, ss.r.x, s=
+s.r.y,
+> > diff --git a/contrib/vhost-user-gpu/virgl.c b/contrib/vhost-user-gpu/vi=
+rgl.c
+> > index a9a07773a30c..7119995d0470 100644
+> > --- a/contrib/vhost-user-gpu/virgl.c
+> > +++ b/contrib/vhost-user-gpu/virgl.c
+> > @@ -15,6 +15,7 @@
+> >   #include "qemu/osdep.h"
+> >   #include <virglrenderer.h>
+> >   #include "virgl.h"
+> > +#include "hw/virtio/virtio-gpu-scanout.h"
+> >
+> >   #include <epoxy/gl.h>
+> >
+> > @@ -407,6 +408,24 @@ virgl_cmd_set_scanout(VuGpu *g,
+> >               return;
 > >           }
 > >
-> > +        if (fd !=3D -1 &&
-> > +            (!virtio_gpu_scanout_bounds_valid(m->x, m->y,
-> > +                                              m->width, m->height,
-> > +                                              m->fd_width, m->fd_heigh=
-t) ||
-> > +             m->fd_stride > INT_MAX)) {
-> > +            qemu_log_mask(LOG_GUEST_ERROR,
-> > +                          "vhost-user-gpu: invalid dmabuf scanout %u:"
-> > +                          " %ux%u+%u+%u, stride %u for %ux%u buffer\n"=
-,
-> > +                          m->scanout_id, m->width, m->height, m->x, m-=
->y,
-> > +                          m->fd_stride, m->fd_width, m->fd_height);
-> > +            close(fd);
-> > +            break;
+> > +        if (!virtio_gpu_scanout_bounds_valid(ss.r.x, ss.r.y,
+> > +                                             ss.r.width, ss.r.height,
+> > +                                             info.width, info.height))=
+ {
+> > +            g_critical("%s: illegal scanout %d bounds for resource %d,=
+"
+> > +                       " rect (%d,%d)+%d,%d vs %d %d\n",
+> > +                       __func__, ss.scanout_id, ss.resource_id,
+> > +                       ss.r.x, ss.r.y, ss.r.width, ss.r.height,
+> > +                       info.width, info.height);
+> > +            cmd->error =3D VIRTIO_GPU_RESP_ERR_INVALID_PARAMETER;
+> > +            return;
+> > +        }
+> > +        if (info.stride <=3D 0) {
+> > +            g_critical("%s: illegal stride %d for resource %d\n",
+> > +                       __func__, info.stride, ss.resource_id);
+> > +            cmd->error =3D VIRTIO_GPU_RESP_ERR_INVALID_PARAMETER;
+> > +            return;
 > > +        }
 > > +
-> >           g->parent_obj.enable =3D 1;
-> >           con =3D g->parent_obj.scanout[m->scanout_id].con;
-> >           dmabuf =3D g->dmabuf[m->scanout_id];
-> > diff --git a/include/hw/virtio/virtio-gpu-scanout.h b/include/hw/virtio=
-/virtio-gpu-scanout.h
-> > new file mode 100644
-> > index 000000000000..b2c9c768d532
-> > --- /dev/null
-> > +++ b/include/hw/virtio/virtio-gpu-scanout.h
-> > @@ -0,0 +1,35 @@
-> > +/*
-> > + * SPDX-License-Identifier: GPL-2.0-or-later
-> > + *
-> > + * Copyright Red Hat, Inc. 2026
-> > + */
-> > +
-> > +#ifndef HW_VIRTIO_GPU_SCANOUT_H
-> > +#define HW_VIRTIO_GPU_SCANOUT_H
-> > +
-> > +/* bound the surface allocated for a scanout */
-> > +#define VIRTIO_GPU_SCANOUT_MIN_DIM 16
-> > +#define VIRTIO_GPU_SCANOUT_MAX_DIM 16384
-> > +
-> > +static inline bool
-> > +virtio_gpu_scanout_size_valid(uint32_t width, uint32_t height)
-> > +{
-> > +    return width >=3D VIRTIO_GPU_SCANOUT_MIN_DIM &&
-> > +           height >=3D VIRTIO_GPU_SCANOUT_MIN_DIM &&
-> > +           width <=3D VIRTIO_GPU_SCANOUT_MAX_DIM &&
-> > +           height <=3D VIRTIO_GPU_SCANOUT_MAX_DIM;
-> > +}
-> > +
-> > +static inline bool
-> > +virtio_gpu_scanout_bounds_valid(uint32_t x, uint32_t y,
-> > +                                uint32_t width, uint32_t height,
-> > +                                uint32_t buffer_width,
-> > +                                uint32_t buffer_height)
-> > +{
-> > +    return virtio_gpu_scanout_size_valid(width, height) &&
-> > +           virtio_gpu_scanout_size_valid(buffer_width, buffer_height) =
-&&
 >
-> I think it's better to avoid imposing bounds on the buffer dimensions
-> here. We need bounds on the surface dimensions because surface
-> allocation is assumed to be infallible, whereas buffer allocation can
-> fail. If we need to impose any bounds on the buffer dimensions, we
-> should do so at allocation time, which precedes scanout.
+> Virgl bypasses the new bounds check when either visible dimension is
+> zero. With a nonzero resource ID, it sends a disable message, then
+> records that nonzero ID as bound. The dispatch condition predates this
+> patch, but it defeats its guest-error handling.
 
-ack
+Fixed
 
 >
 > Regards,
 > Akihiko Odaki
 >
-> > +           (uint64_t)x + width <=3D buffer_width &&
-> > +           (uint64_t)y + height <=3D buffer_height;
-> > +}
-> > +
-> > +#endif
+> >           int fd =3D -1;
+> >           if (virgl_renderer_get_fd_for_texture(info.tex_id, &fd) < 0) =
+{
+> >               g_critical("%s: failed to get fd for texture\n", __func__=
+);
 > >
 >
 
