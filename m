@@ -1,96 +1,64 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FA35606A31D
-	for <qemu-devel@archiver.kernel.org>; Thu, 10 Dec 2026 12:49:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36792606A32F
+	for <qemu-devel@archiver.kernel.org>; Thu, 10 Dec 2026 12:49:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=bjtKI5ef
+	dkim=pass (1024-bit key) header.d=pond.sub.org header.i=@pond.sub.org header.a=rsa-sha256 header.s=mail header.b=mVwG7Lea
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbdYn-0001EG-Lr; Thu, 10 Dec 2026 07:47:46 -0500
+	id 1xbdZX-0001ZL-En; Thu, 10 Dec 2026 07:48:35 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mohamed.mediouni@linaro.org>)
- id 1xbdX3-0000Tu-Sw
- for qemu-devel@nongnu.org; Thu, 10 Dec 2026 07:46:02 -0500
-Received: from mail-ed1-x535.google.com ([2a00:1450:4864:20::535])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <mohamed.mediouni@linaro.org>)
- id 1xbdWz-0000AP-Pr
- for qemu-devel@nongnu.org; Thu, 10 Dec 2026 07:45:57 -0500
-Received: by mail-ed1-x535.google.com with SMTP id
- 4fb4d7f45d1cf-6b894a5ce3dso2495576a12.2
- for <qemu-devel@nongnu.org>; Thu, 10 Dec 2026 04:45:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796906750; x=1797511550; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=fHq9E+ESh8mLhWpFBfhhZuLeF1MUaVaTiJEzESFQOdk=;
- b=bjtKI5efpm1maP+UMtMTm/NGJlebTyil5KlkTS/NMiT6YCWYYF8qs8hCuBNpFqLtWP
- Xy2XRlbEEdq1FFvygr6EFQqgDzGEslhu5SuHicff6YdPoGsN8qzNnfLLlFFp0Z0r9xbE
- idRb1UWlJbwxIvpJQLOyyqJZtZ1E05yjwpHZcJWyzcVEldnfHS6P+CqnvPp7m5/RW+Rg
- zKWcoP33Turga6Son8aHyPLniQzZB1klT9v1Lysn2QAyUJ+2c06+9BcCdVbJIzJuvsuw
- Z+CGQAf99WmRWwsWGoZNzZ2ZgC9sW3V5y/QFMODa3VB3V6FlhWWynTPHd62VRwwBWk3d
- 04Dg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796906750; x=1797511550;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=fHq9E+ESh8mLhWpFBfhhZuLeF1MUaVaTiJEzESFQOdk=;
- b=kYFm/v4WKufdAeZIo1cMAK2o+81NRrtQw6/1eHsVurUwW7AMoj+d39vTrFT0B24Ck/
- BdZZAUr5MsfgkkLsTdoZK75htYTNqXgzrg9YpdXOAusgraw06D3p5KhMjsoW1JzUmC4r
- r2hFJh8UkbOOPayUfdR0/zaeYYrUq+FY7PrqcfFZ0DRNwZoGA1dxvzTpAJPU3ZQw3e2S
- BZAVfj5ocbAZfgNHYjDqlnEQF6HPZ6fDNZ6Zg0AUw7tbIvpp+b5ORooNbCVOPnbqNJ8I
- 6RwUJt7gAj44ubzzSoBI8fagYeN0opYrSRYxrNCSRfPZsewI+lR8IVA6DAEPlsCE5W4Y
- cxYg==
-X-Gm-Message-State: AB4q+uG8Z6twVmHFV0wpdL/bytNsdY/N/DXAZHfK7+ounPqiSuh6kO89
- VCX4sPsThBu7HTuFL1Vm33CEpY0npUIMPoaSi/FBYSvaPnZRWuc0if0afDpHLIhT11V2H32YnJl
- ENx8Tg7I=
-X-Gm-Gg: AZFdTZcs0XB03xnSVz/6VsLJXmhN/S3L3IXnwZyV8nqx0i0g6R4Q8WQ3Fosx1d8omvT
- Bsf8K1LLrFDtTz2kRNr0Hd4cn9Tyyiiq30hgn1qxp+S2Jf6Ijd19dQ+6iMRc05uyAzxQzLaqCgg
- LOx5JbFnkQOLjufcT2HGDaSRzOXSVMUtseNdCFOpyhf0PU6airNi+lOmakBTiujWmftveLK6MJr
- Zl4ljjzciAAogf+6Y5d7MERzdQpYG6jtbVXzYH+8D1eBSMcukeaPo7K8M74Tk5UotRuRYPltrbE
- st6iLRt4tEO3Ym0dD/attFldY+xU2+1Qgsq53QRdWsdyQKP5+hO3exHfjq5f4noigMDWPXw+WQ6
- XsDGU1WKfUU26YDqgownidQfrKkU3Cyhvudj/UyeM3wLmgpUUh7G34GDq+NbJ63jLFrEXdcj1ju
- jUWNASghSARwtkRIG7RfruZnL/xDNBiB5b53+PfQTmQ8obMT4ZsTVaXQxcRSoSMFE1uAc6KIIbA
- coscYofhpR9wPMBhtZtGiplOszCjf43LxnC/l6TRfgsVi6pzGrqXVYM7Ws1SLS04fSkUxPCXdwm
- 2qIsg5ho5nYKEAhe106AVrjuMfon8FgYEvi8vw0CuqDPQQyXFsiwluLfGXZrFtNKq/e1az85XI4
- 8qTv8YMdRaFM17J8BNAs5I5/T0lGKPn2bCDcSaxn8quZ1xj6mjPrdAL/vnbTw/Pv61g==
-X-Received: by 2002:a05:6402:1f45:b0:6bb:d63d:e313 with SMTP id
- 4fb4d7f45d1cf-6be65dd878fmr3940183a12.13.1796906750453; 
- Thu, 10 Dec 2026 04:45:50 -0800 (PST)
-Received: from localhost.localdomain ([46.189.47.18])
- by smtp.gmail.com with ESMTPSA id
- 4fb4d7f45d1cf-6be666408e2sm1702551a12.15.2026.12.10.04.45.48
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Thu, 10 Dec 2026 04:45:50 -0800 (PST)
-From: Mohamed Mediouni <mohamed.mediouni@linaro.org>
-To: qemu-devel@nongnu.org
-Cc: qemu-arm@nongnu.org, Peter Maydell <peter.maydell@linaro.org>,
- =?UTF-8?q?Torbj=C3=B6rn=20SVENSSON?= <torbjorn.svensson@foss.st.com>,
- Mohamed Mediouni <mohamed.mediouni@linaro.org>
-Subject: [PATCH 01/10] target/arm/tcg: add PAC related instructions
-Date: Thu, 10 Dec 2026 13:45:36 +0100
-Message-ID: <20261210124545.79727-2-mohamed.mediouni@linaro.org>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261210124545.79727-1-mohamed.mediouni@linaro.org>
-References: <20261210124545.79727-1-mohamed.mediouni@linaro.org>
+ (Exim 4.90_1) (envelope-from <armbru@pond.sub.org>)
+ id 1xbdYb-0000ui-2H; Thu, 10 Dec 2026 07:47:35 -0500
+Received: from oxygen.pond.sub.org ([2a01:4f8:13b:3ad0:1::3])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <armbru@pond.sub.org>)
+ id 1xbdYY-00013g-D1; Thu, 10 Dec 2026 07:47:32 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=pond.sub.org; s=mail;
+ t=1796906830; bh=xuvX+pvUBN1NlU016M0GlBsICvgg5yUWc1oBtCYvX2E=;
+ h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+ b=mVwG7Lea2TrznYzGsHIqK7Im85/waImcLryhovKcajLE/cFkowCcRL4xCcVnNwvrt
+ nw6BLCWweNRtSJ2JtVC/lWf9uLHUK7UtWd4ob2F8IK4Oi0s5es7zvv8rg7FKH9usDU
+ wZaySPnviHKHTdDRrtK216exBTjq3r3SCgbvFJCc=
+Received: from blackfin.pond.sub.org (p4fd045cf.dip0.t-ipconnect.de
+ [79.208.69.207])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (Client did not present a certificate)
+ by oxygen.pond.sub.org (Postfix) with ESMTPSA id 33D3D1FF3A;
+ Thu, 10 Dec 2026 13:47:10 +0100 (CET)
+Received: by blackfin.pond.sub.org (Postfix, from userid 1000)
+ id 8BBC321E6A04; Thu, 10 Dec 2026 13:47:24 +0100 (CET)
+From: Markus Armbruster <armbru@pond.sub.org>
+To: Khushit Shah <khushit.shah@nutanix.com>
+Cc: qemu-devel@nongnu.org,  qemu-arm@nongnu.org,  peter.maydell@linaro.org,
+ eric.auger@redhat.com,  eric.auger.pro@gmail.com,
+ richard.henderson@linaro.org,  pbonzini@redhat.com,
+ philmd@oss.qualcomm.com,  eblake@redhat.com,  zhao1.liu@intel.com,
+ cohuck@redhat.com,  skolothumtho@nvidia.com,  mbawa@redhat.com,
+ shaju.abraham@nutanix.com,  jsnow@redhat.com,  crosa@redhat.com,
+ kvm@vger.kernel.org
+Subject: Re: [RFC PATCH v5 19/21] qmp: add query-cpu-props-info command
+In-Reply-To: <20261208153936.1773531-20-khushit.shah@nutanix.com> (Khushit
+ Shah's message of "Tue, 8 Dec 2026 15:39:34 +0000")
+References: <20261208153936.1773531-1-khushit.shah@nutanix.com>
+ <20261208153936.1773531-20-khushit.shah@nutanix.com>
+Date: Thu, 10 Dec 2026 13:47:24 +0100
+Message-ID: <87o6atfgkj.fsf@pond.sub.org>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::535;
- envelope-from=mohamed.mediouni@linaro.org; helo=mail-ed1-x535.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+Content-Type: text/plain
+Received-SPF: pass client-ip=2a01:4f8:13b:3ad0:1::3;
+ envelope-from=armbru@pond.sub.org; helo=oxygen.pond.sub.org
+X-Spam_score_int: -19
+X-Spam_score: -2.0
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -103,163 +71,98 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Torbjörn SVENSSON <torbjorn.svensson@foss.st.com>
+Khushit Shah <khushit.shah@nutanix.com> writes:
 
-This commit adds the pointer authentication instructions from the Arm
-v8.1-m PACBTI extension.
-While the instructions are properly recognized, they are all NOPs.
+> Introduce the 'query-cpu-props-info' QMP command. For each CPU model
+> property, it reports the type (boolean or number) and the set of values
+> supported under the active accelerator, host and machine state.
 
-Signed-off-by: Torbjörn SVENSSON <torbjorn.svensson@foss.st.com>
-Co-authored-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
+This is an introspection interface.  I'd like to understand how it
+relates to existing introspection interfaces like QAPI/QMP and QOM
+introspection.  Statement, not a question for you.  Questions are
+further down :)
 
-Signed-off-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
----
- target/arm/cpu-features.h  |  6 +++++
- target/arm/tcg/t32.decode  | 21 ++++++++++++---
- target/arm/tcg/translate.c | 52 ++++++++++++++++++++++++++++++++++++++
- 3 files changed, 76 insertions(+), 3 deletions(-)
+> This helps the management stack to discover which values are supported
+> for a given CPU property. This is especially important for non-boolean
+> properties, where knowing that the host has value 'x' does not
+> inherently reveal the full range of valid values supported on the host.
+> For example, an Arm host with CTR_EL0.L1Ip=3 (PIPT) also allows 2
+> (VIPT) but a host with CTR_EL0.L1Ip=2 does not allow CTR_EL0.L1Ip=3
+> for a guest. Note that the returned values are per-property only, not
+> every valid combinations of the property values are supported. For
+> example, on x86, vmx=off and VMX sub-features like vmx-mbec=on is not a
+> valid combination, and on Arm, something like SVE=off and some SVE
+> related ZFR0 fields being non-zero is not valid.
 
-diff --git a/target/arm/cpu-features.h b/target/arm/cpu-features.h
-index b0edec2837..9c534b3e86 100644
---- a/target/arm/cpu-features.h
-+++ b/target/arm/cpu-features.h
-@@ -114,6 +114,7 @@ FIELD(ID_ISAR5, AES, 4, 4)
- FIELD(ID_ISAR5, SHA1, 8, 4)
- FIELD(ID_ISAR5, SHA2, 12, 4)
- FIELD(ID_ISAR5, CRC32, 16, 4)
-+FIELD(ID_ISAR5, PACBTI, 20, 4)
- FIELD(ID_ISAR5, RDM, 24, 4)
- FIELD(ID_ISAR5, VCMA, 28, 4)
- 
-@@ -613,6 +614,11 @@ static inline bool isar_feature_aa32_m_sec_state(const ARMISARegisters *id)
-     return FIELD_EX32_IDREG(id, ID_PFR1, SECURITY) >= 3;
- }
- 
-+static inline bool isar_feature_aa32_m_pacbti(const ARMISARegisters *id)
-+{
-+    return FIELD_EX32_IDREG(id, ID_ISAR5, PACBTI) != 0;
-+}
-+
- static inline bool isar_feature_aa32_fp16_arith(const ARMISARegisters *id)
- {
-     /* Sadly this is encoded differently for A-profile and M-profile */
-diff --git a/target/arm/tcg/t32.decode b/target/arm/tcg/t32.decode
-index 8ae277fe11..3c1dd9b0fd 100644
---- a/target/arm/tcg/t32.decode
-+++ b/target/arm/tcg/t32.decode
-@@ -263,6 +263,7 @@ BFCI             1111 0011 011 0 .... 0 ... .... ..0.....     @bfi
- @s0_rnadm        .... .... .... rn:4 ra:4 rd:4 .... rm:4      &s_rrrr s=0
- @s0_rn0dm        .... .... .... rn:4 .... rd:4 .... rm:4      &s_rrrr ra=0 s=0
- @rnadm           .... .... .... rn:4 ra:4 rd:4 .... rm:4      &rrrr
-+@rna0m           .... .... .... rn:4 ra:4 .... .... rm:4      &rrrr rd=0
- @rn0dm           .... .... .... rn:4 .... rd:4 .... rm:4      &rrrr ra=0
- @rndm            .... .... .... rn:4 .... rd:4 .... rm:4      &rrr
- @rdm             .... .... .... .... .... rd:4 .... rm:4      &rr
-@@ -319,9 +320,18 @@ SMLALDX          1111 1011 1100 .... .... .... 1101 ....      @rnadm
- SMLSLD           1111 1011 1101 .... .... .... 1100 ....      @rnadm
- SMLSLDX          1111 1011 1101 .... .... .... 1101 ....      @rnadm
- 
--SMMLA            1111 1011 0101 .... .... .... 0000 ....      @rnadm
--SMMLAR           1111 1011 0101 .... .... .... 0001 ....      @rnadm
--SMMLS            1111 1011 0110 .... .... .... 0000 ....      @rnadm
-+{
-+  AUTG           1111 1011 0101 .... .... 1111 0000 ....      @rna0m
-+  SMMLA          1111 1011 0101 .... .... .... 0000 ....      @rnadm
-+}
-+{
-+  BXAUT          1111 1011 0101 .... .... 1111 0001 ....      @rna0m
-+  SMMLAR         1111 1011 0101 .... .... .... 0001 ....      @rnadm
-+}
-+{
-+  PACG           1111 1011 0110 .... 1111 .... 0000 ....      @rndm
-+  SMMLS          1111 1011 0110 .... .... .... 0000 ....      @rnadm
-+}
- SMMLSR           1111 1011 0110 .... .... .... 0001 ....      @rnadm
- 
- SDIV             1111 1011 1001 .... 1111 .... 1111 ....      @rndm
-@@ -373,6 +383,11 @@ CLZ              1111 1010 1011 ---- 1111 .... 1000 ....      @rdm
-         SEVL     1111 0011 1010 1111 1000 0000 0000 0101
- 
-         ESB      1111 0011 1010 1111 1000 0000 0001 0000
-+
-+        # v8.1-m PACBTI extention
-+        AUT      1111 0011 1010 1111 1000 0000 0010 1101
-+        PAC      1111 0011 1010 1111 1000 0000 0001 1101
-+        PACBTI   1111 0011 1010 1111 1000 0000 0000 1101
-       ]
- 
-       # The canonical nop ends in 0000 0000, but the whole rest
-diff --git a/target/arm/tcg/translate.c b/target/arm/tcg/translate.c
-index 19a53abede..e495b9c4cb 100644
---- a/target/arm/tcg/translate.c
-+++ b/target/arm/tcg/translate.c
-@@ -5083,6 +5083,58 @@ static bool trans_SMMLSR(DisasContext *s, arg_rrrr *a)
-     return op_smmla(s, a, true, true);
- }
- 
-+static bool trans_PAC(DisasContext *s, arg_empty *a)
-+{
-+    /* Handle as if PACBTI is disabled. */
-+    return true;
-+}
-+
-+static bool trans_PACBTI(DisasContext *s, arg_empty *a)
-+{
-+    /* Handle as if PACBTI is disabled. */
-+    return true;
-+}
-+
-+static bool trans_PACG(DisasContext *s, arg_rrr *a)
-+{
-+    if (dc_isar_feature(aa32_m_pacbti, s)) {
-+        return false;
-+    }
-+
-+    /* Handle as if PACBTI is disabled. */
-+    return true;
-+}
-+
-+static bool trans_BXAUT(DisasContext *s, arg_rrrr *a)
-+{
-+    if (dc_isar_feature(aa32_m_pacbti, s)) {
-+        return false;
-+    }
-+
-+    /* Handle as if PACBTI is disabled. */
-+    return true;
-+}
-+
-+static bool trans_AUT(DisasContext *s, arg_empty *a)
-+{
-+    if (dc_isar_feature(aa32_m_pacbti, s)) {
-+        return false;
-+    }
-+
-+    /* Handle as if PACBTI is disabled. */
-+    return true;
-+}
-+
-+static bool trans_AUTG(DisasContext *s, arg_rrrr *a)
-+{
-+    if (dc_isar_feature(aa32_m_pacbti, s)) {
-+        return false;
-+    }
-+
-+    /* Handle as if PACBTI is disabled. */
-+    return true;
-+}
-+
- static bool op_div(DisasContext *s, arg_rrr *a, bool u)
- {
-     TCGv_i32 t1, t2;
--- 
-2.54.0 (Apple Git-157)
+To make sense of this, I had to refer back to the cover letter, which
+has example output for the new command:
 
+        {
+            "name": "SYSREG_ID_AA64ISAR0_EL1_AES",
+            "supported-values": [
+                { "min": 2, "max": 2 },
+                { "min": 1, "max": 1 },
+                { "min": 0, "max": 0 }
+            ],
+            "type": "number"
+        },
+        {
+            "name": "sve",
+            "supported-values": [ true, false ],
+            "type": "boolean"
+        }
+
+Please consider repeating the example in the commit message or even the
+QAPI schema.
+
+The example doesn't show the exact command invocation.  Peeking ahead, I
+see the command doesn't take arguments.  The commit message says it
+reports "for each CPU model property".  The QAPI schema doc comment is a
+bit more verbose:
+
+    # Return information about the CPU model properties.  For each
+    # property it reports the values supported under the active
+    # accelerator, host and machine state.
+    #
+    # The supported values are relative to current CPU and machine state,
+    # changing CPU options or machine options will affect the supported
+    # values.
+
+What is the "current CPU"?  QMP has no concept of a current CPU.  What
+if the machine has more than one?  What if it has different ones?  How
+would I get information on all of them?
+
+> For numerical properties, the supported values are expressed as a list
+> of inclusive {min, max} ranges. For boolean properties, they are
+> represented as a list of true/false values.
+
+Further up, you justified the command: "This helps the management stack
+to discover which values are supported for a given CPU property", and
+also clarified that supported means "supported under the active
+accelerator, host and machine state."
+
+But then you wrote that "the returned values are per-property only, not
+every valid combinations of the property values are supported".  So, you
+can't actually discover which values *are* supported in the current
+state, but only which values *may be*.  Now, this may still satisfy the
+needs of management applications.  To be reasonably confident it does,
+we need to understand them.  Can you give me *concrete* use cases?
+
+Once I understand the problem this command solves, I will review its
+QAPI schema.
+
+> The command and its return types (CpuPropertyType, CpuPropertyInfo and
+> friends) are defined in qapi/machine.json rather than an Arm-specific
+> schema, since the concept applies to other targets (e.g. x86, RISC-V)
+> too. Targets that do not implement it return an error.
+> (The following commit implements the command for Arm KVM.)
+>
+> Signed-off-by: Khushit Shah <khushit.shah@nutanix.com>
 
