@@ -1,100 +1,100 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0923606A31A
-	for <qemu-devel@archiver.kernel.org>; Thu, 10 Dec 2026 02:38:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1A75606A31A
+	for <qemu-devel@archiver.kernel.org>; Thu, 10 Dec 2026 02:38:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V70+5OY5
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F142iwC6
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbU28-0000k2-Uf; Wed, 09 Dec 2026 21:37:25 -0500
+	id 1xbU2B-0000kV-27; Wed, 09 Dec 2026 21:37:27 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mattst88@gmail.com>)
- id 1xbU26-0000jG-9S
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 21:37:22 -0500
-Received: from mail-yw1-x112a.google.com ([2607:f8b0:4864:20::112a])
+ id 1xbU28-0000jv-Lo
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 21:37:24 -0500
+Received: from mail-yx1-xb136.google.com ([2607:f8b0:4864:20::b136])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <mattst88@gmail.com>)
- id 1xbU24-0007o2-Mh
- for qemu-devel@nongnu.org; Wed, 09 Dec 2026 21:37:22 -0500
-Received: by mail-yw1-x112a.google.com with SMTP id
- 00721157ae682-8b503e2a87bso17342237b3.3
- for <qemu-devel@nongnu.org>; Wed, 09 Dec 2026 18:37:20 -0800 (PST)
+ id 1xbU27-0007oy-5N
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 21:37:24 -0500
+Received: by mail-yx1-xb136.google.com with SMTP id
+ 956f58d0204a3-67dabd38cdfso1681025d50.2
+ for <qemu-devel@nongnu.org>; Wed, 09 Dec 2026 18:37:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796870239; x=1797475039; darn=nongnu.org;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=4LJZD9bCxGtQS/xvlnTQqt1UZzFE8Ce+Rb6nnlDQW6s=;
- b=V70+5OY58HAN/J0qMmyjbi1MtOSMMG25XdS9vgetlXr2QvXbzrKDaJQOfAp8x6Jg4s
- h7hO1p7mOWZp5c5k8nhAOf3Fc8CV4D26U09+sijX4GcD4tyTgsURgWESrAHibZ1JWrG3
- oLdMkq/pcX+srt6YQUxxc2xYOkKj++iFlmCi+cb6sueev7TO8C1F+R7Nayz9x7blW6sJ
- UgCHCU//Zm1gHsibzMtdFPbvNacyhxSAdDgF6u9laXHHky7entmFVsYw58TGYuIRQd/H
- 3cYRV2zQUOsi4/Jx9s7e55byCh9YvFpt8bNFdg8SKhRyR5j94qLMWXTEYgRSjtWCDafo
- 8mIw==
+ d=gmail.com; s=20260707; t=1796870242; x=1797475042; darn=nongnu.org;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=lw6YmhUwuyO4ax6u377LDNJWKpThjtdCVHbUh8SFgCA=;
+ b=F142iwC6RJTDGvHb7nM56kH6o8KdcW+HFOtbNtRhGiWolw9vTr1NOokqwc8RBKUkB+
+ V3lnEM5DeATCw96DHm2kcoNfes48FIMa+T4Ng3Aewgv8qRN3qrRlaahs6UhEkFIhRM5L
+ DK7uy1+D2m1KU0WQmfGV9whi2Yr4I8Zt6Misc3lwGT6I36vMOUvESB96sVEndJXUbPxJ
+ 9ym3W5L1VvSzMlO/fEsyICZa5QnillhHiM33y9hfHm5AiX3D7p5Jta/H2ISCf1SSs2td
+ 1zynzgNDGEzc0MmE9h9a7Y4MbffmPEufdRAK9AfOVaE7tNZAgJnmIkXvriLQKTvUGG7V
+ SCNA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796870239; x=1797475039;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=4LJZD9bCxGtQS/xvlnTQqt1UZzFE8Ce+Rb6nnlDQW6s=;
- b=BpvI0vp2o7AanYLpLhPSxo/7e4JeCUK0JaQvPyuy5Shvp77irQMCa05zh8ao1tP3vW
- 0sYIAjrrP+FAggNsKmYdJUiPhFPAovp4Jqt0rFwFycFIdj7/7gY9ubksflp4aE92rHIy
- I7KU2JWMML4hAe58//Auu8K8jymdc3nFVX6bHKei8u8f0xcK/92lJ5vNTovhkW+0iGJa
- 9vQ/Trf6ITDAi41wbVguhk+R4fYiwQF5hivcVSF6oR3nImKxuTsGSl8K6JU0qasgrlzI
- MreayMqpaEvL/kF82b9NFCboX8QBrPJdsp1bNVYOOaNYoOnZhrdIUPqxoEltDGMPRYVw
- xykw==
-X-Gm-Message-State: APuU4Z/zU1unKDD4y7JznU+1g+nl0yCUAYcdtwaeA5Lu/zL0wIwj7fwX
- kAnjqcbpOWyi5uBnCrIz69P52vuDly8xIghDjTEif6bKy/97gSBESzoA
-X-Gm-Gg: AZFdTZdmaTX55cZEerEtrA78VbhqUP0ZEEHZqJhs8HORSxLMTuXR76TR09btY+WDbnj
- ACkkcW/AK6Fj2eQw3GRDkNCkxZh9jHqZGQKMhVhNpKUJD2A8ha0KwQH70ULq98XwwY0t0O3dMG4
- BpiV+4B8GCdPp+/sYp2QQLAA9qOjftp10Jy4qzR/sJ3gBfU17WpSRa5OlW75HiJhL8/czKnqhIM
- uZQAB9tvwCAPBIeZmYLtfoVRUK/1hmc7KsEMBcf4mp+xyJJ7cZUYAA2/oHUlOS3ji8Q5omz+uIn
- IpqcD4hnjgaj8jKpajlU7KNr14CdkqUjBYow4fwLOAuzLh1VrTNQHAXTSCfl08VwJk6Q8oVSSPE
- h3vBDTVOl1kytWjAfyeHOQE7GiRHUdQBfTPGiVYPs28+shxZZag09kNVV7R4/PIOxT1Q0GQhH8Z
- zruxJJFlq3/34Vowb5u4x1/7MgqvzGKap+lB+wHjNko7jnIqbHYU49+F6eogmtx6/xoYN7P6B7X
- OPSk1aV9aF+ByyCr91PKPJYo17vRPoVVgY/+XjxWYO76EvsyvEOltXo0IBRzTJBDhgz54ta1/eP
- MQV3DXfW581xqMPMEFlXM2xRA4q4FCPg3b2vrpzsUxUfJeLNmaI20XbuvnnVLT/vZhlvbnppyvm
- 1FEqYJvDgXotWvR1TRGEt6SGQQdlNI7FBhM8TZ7nC8A==
-X-Received: by 2002:a05:690c:f15:b0:8b4:cd96:e2ea with SMTP id
- 00721157ae682-8b735afbb08mr22470277b3.23.1796870239281; 
- Wed, 09 Dec 2026 18:37:19 -0800 (PST)
+ d=1e100.net; s=20260707; t=1796870242; x=1797475042;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=lw6YmhUwuyO4ax6u377LDNJWKpThjtdCVHbUh8SFgCA=;
+ b=yQ5Htk6JaPd3iIhE7EYP6SRCTirW057DZeV0PcfovgskfIHtcbm8E1sO0l7uf+NpV/
+ P9lBTGI7153n7UPAXRRNK4OasJTbZUBC+rL5y4fVQquNsuw6CQHE2j7eFAYtia6cAVIN
+ pXy82acah6dnQEZn9dZFinC86wbz1qkvKUO0PwGyXShs+J5tVRp5fKjDOldgVZIVuFwV
+ IKCEaq5B3jqyrfbG1omtox+yObgvtCPwggFUbp/iXsSoUrY21uQMnUueVNJCQb6nvai4
+ X9o+CdVb2RFlp/GfvE7J6oYvz0sEvBzzAyWswIBY36b/A8eq6Jqox0pcwcDxqPZeWdIr
+ akpQ==
+X-Gm-Message-State: APuU4Z9fpIoYCse9hNcaFeB4QltsR66Hh4n5iSbJdYaPczY+FwTHii1S
+ 2oHCbYyx6b04a+RyUtiTbkL6MTCXg4ZCaKPoH2E1ySIoGjqlIpW39z1H
+X-Gm-Gg: AZFdTZfgsLGLnMIz76yaQ3I2GRIlRVlO8DLeV427f/2apgHeRNkIgZ/JMb1r2iMdaeM
+ XpBdsMc0v0RBbsslwVDHCcLeOr//hzxMYuzjsavRSl0oX1LhhhGs4O+sX4ROMpTUZHK4moGoOCr
+ Qy2SYPHSgkt2uOadC9CzpF/lxiuv31HjrgeBI1XND9zW8aDu7PFYzeWTlj+r/iYFpR4TDn8RqLi
+ +rvw6uVO1Y4J/olmmddoMMW35vw5KgulsJA35sVtrcBSBBxw7yvDW1Frs09yRBtDtd4zdk2spCI
+ oV/0FlbMI3ATxEyITQOWngFgmNzrO/Q8hnZVbes6Y95+2pVXlKro+vr6Iw4/eEHqKc13Bphswsl
+ 0ZRtiBS23v7l2MYkMRug6HG5UO7AiKemd5QpFvhzqhD6GXVMom8eo1FgvjxslVoo6gg9aYnH3Z5
+ EYOkT5tXCQSWcXzGdu0TVhr7tMEj0WZFuJOWxoJS7IJnyErQCTPPcGAaUgsVIT3VhNnxlWUlqXI
+ WMt+ZX+bvctIBaKgU4hBrlWQX8Mh23IGdwpbfyCqB/oLt1ykwnAd0E0ucQe6P87NmgWEwmLD4Mx
+ JFS+iZ7nBxG4ddtNfSuK6dHEiVzXrHImMYuSYQjysrX3El7NU0ptmBTmyjSAMVuY7cVGpBk9ice
+ VLOZihz6DvwUn7ED5SBrsQaQODnogYCr1gDsCtFZSew==
+X-Received: by 2002:a05:690e:1309:b0:67d:b673:fe with SMTP id
+ 956f58d0204a3-6802d7683d2mr1973028d50.0.1796870241934; 
+ Wed, 09 Dec 2026 18:37:21 -0800 (PST)
 Received: from localhost ([2600:1702:7a90:6f9f:8bc4:8aec:108d:7a04])
  by smtp.gmail.com with ESMTPSA id
- 00721157ae682-8b7364ea8f5sm18208837b3.5.2026.12.09.18.37.17
+ 956f58d0204a3-6802c369eb4sm2282880d50.1.2026.12.09.18.37.19
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 09 Dec 2026 18:37:18 -0800 (PST)
+ Wed, 09 Dec 2026 18:37:20 -0800 (PST)
 From: Matt Turner <mattst88@gmail.com>
-Subject: [PATCH 0/3] target/alpha: Fix FPCR exception status and underflow
-Date: Wed, 09 Dec 2026 21:37:16 -0500
-Message-Id: <20261209-alpha-fpcr-status-s-v1-0-c5ad1d876ad8@gmail.com>
+Date: Wed, 09 Dec 2026 21:37:17 -0500
+Subject: [PATCH 1/3] target/alpha: Record masked exceptions in FPCR for /S
+ insns
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDA0Mj3cScgoxE3bSC5CLd4pLEktJi3WJd0yTTZBMjcwOj5LRkJaDOgqL
- UtMwKsKnRsbW1AJrA7XhlAAAA
-X-Change-ID: 20261012-alpha-fpcr-status-s-5b5c42702cfc
+Message-Id: <20261209-alpha-fpcr-status-s-v1-1-c5ad1d876ad8@gmail.com>
+References: <20261209-alpha-fpcr-status-s-v1-0-c5ad1d876ad8@gmail.com>
+In-Reply-To: <20261209-alpha-fpcr-status-s-v1-0-c5ad1d876ad8@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: Richard Henderson <richard.henderson@linaro.org>, 
  Helge Deller <deller@gmx.de>, Matt Turner <mattst88@gmail.com>, 
  qemu-stable@nongnu.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2508; i=mattst88@gmail.com;
- h=from:subject:message-id; bh=AaI5U0ZrYmX5a3HJsuTD0Gpmlxry55NdvdMCOlInaug=;
- b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLKlBGJYjXsOeLa6Vr5Y4TbZtt2u2nJ2RbvqV+alrVKXv
- v1bXHCh4yMLgxgXw0wxRZa49Yoss9p2LPU5Lf0LZg4rE8gQaZEGBiBgYeDLTcwrNdIx0jPVNtQz
- BDJ0jOIhcnoMGpnFxaWpRbppBUUOefkliSWZ+XnFevkFqXkF6QV6aZlpJRkZ+UXFqUAj9PJSS0x
- dHd2MDA1MLB0tzJwsHE1NnJ2dDJ3cHB2dXZ2MLM1NDJwtHU1cLc0ZuDgFYK5xW8/w33f58455c8
- UXHVlyK0ms6Uz+jgef3xok8Vd016umPFob9ozhn76C4Ua3jHD79/sXpy4pEHors03+BqMGl7nxp
- l9p2xe08gMA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1966; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=pfUhsqF538ZXSn3e9kIYSS5E+w2cd2RC7BiBKqijWIg=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLKlBGLC21dOP3T/gPzEZYf6etaLTL2bnjNnkcD/iF/Tz
+ 55c651/r+MjC4MYF8NMMUWWuPWKLLPadiz1OS39C2YOKxPIEGmRBgYgYGHgy03MKzXSMdIz1TbU
+ MwQydIziIXJ6DBqZxcWlqUW6aQVFDnn5JYklmfl5xXr5Bal5BekFemmZaSUZGflFxalAI/TyUkt
+ MXR3djAwNTCwdLcycLBxNTZydnQyd3BwdnV2djCzNTQycLR1NXC3NGbg4BWCu2VXNyPDrKed1uw
+ +P18/1vnQ0M9CJy0ZH6OtPvTeRkYs2nru99L0Gw/9Cp773BbbaPPGPc0Q5ex7POfJeo++YpOcjx
+ Y3RJVKRn1gB
 X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
  fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
-Received-SPF: pass client-ip=2607:f8b0:4864:20::112a;
- envelope-from=mattst88@gmail.com; helo=mail-yw1-x112a.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::b136;
+ envelope-from=mattst88@gmail.com; helo=mail-yx1-xb136.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -122,63 +122,51 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Fixes for the FPCR exception status and for results near the smallest
-normal.  Patches 1 and 2 came from running glibc's math tests under
-linux-user.
+The trap qualifiers (/U, /V, /I) control whether an exception traps,
+but the hardware still records every exception in the FPCR status
+bits.  Commit 471d493047 ("target-alpha: Set fpcr_exc_status even for
+disabled exceptions") made helper_fp_exc_raise follow this, but in
+helper_fp_exc_raise_s it only added a second "exc &= ~ignore" and left
+the mask in the initializer, so for insns with software completion the
+masked exceptions still never reached env->fpcr.
 
-Patch 1 makes insns with software completion record masked exceptions
-in the FPCR, as 471d493047 intended.  Without it FE_INEXACT is never
-set for -mieee code.  It applies on its own and is a stable candidate.
+Code built with gcc -mieee uses insns without /I (e.g. ADDT/SU,
+DIVT/SUD), so FE_INEXACT was never set.  Many of glibc's math tests
+fail because of that, and the narrowing functions such as f32addf64
+return results 1ulp off because their round-to-odd step depends on
+inexact.
 
-Patch 2 drops underflow for a result that rounds up to the smallest
-normal: Alpha does not raise it there and softfloat does.  With a
-denormal operand it keeps softfloat's underflow, which matches the
-kernel's software completion since Linux commit b74843b38da8.
+Record all exceptions first and only then apply the ignore mask, as
+helper_fp_exc_raise does.  Which exceptions trap is unchanged.
 
-Patch 3 makes insns without /U, or with FPCR.UNDZ and UNFD set, flush to
-zero after rounding.  The hardware delivers a result that rounds up to
-the smallest normal, and flushes a tiny result to +0 with underflow and
-inexact; qemu flushed both and raised nothing.
-
-Tested with linux-user.  The cases in the commit messages were checked
-against an ES47 (EV7) running Linux 7.4-rc1, and tests of 54 cases near
-DBL_MIN and FLT_MIN, with the FPCR set directly or through IEEE_MAP_UMZ,
-give the same results and FPCR status under qemu as there.
-
-glibc's math tests (make check subdirs=math), run under linux-user:
-
-            PASS  FAIL  XFAIL
-  master    1401   110      1
-  series    1511     0      1
-
-Nearly all of the failures on master are 'Exception "Inexact" not
-set'.  The XFAIL is test-float32x-float64-div.  On master it fails for
-missing inexact; with the series it fails only the four
-div_{upward,downward}_double cases that glibc expects to fail on
-Alpha.  The math tests are built with -mieee, so they do not exercise
-patch 3.
-
-The tcg-alpha-linux-user suite has six failures (float_convs,
-float_convd, float_madds and a plugin variant of each).  They fail the
-same way on master.
-
+Fixes: 471d4930470a ("target-alpha: Set fpcr_exc_status even for disabled exceptions")
+Cc: qemu-stable@nongnu.org
 Signed-off-by: Matt Turner <mattst88@gmail.com>
 ---
-Matt Turner (3):
-      target/alpha: Record masked exceptions in FPCR for /S insns
-      target/alpha: Determine tininess from the delivered result
-      target/alpha: Flush tiny results to zero after rounding
+ target/alpha/fpu_helper.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
- target/alpha/cpu.c        |  7 -----
- target/alpha/cpu.h        |  2 ++
- target/alpha/fpu_helper.c | 73 +++++++++++++++++++++++++++++++++++++++--------
- 3 files changed, 63 insertions(+), 19 deletions(-)
----
-base-commit: 7223ad1c9ba358d5ead37c5b536061dfe2b3257c
-change-id: 20261012-alpha-fpcr-status-s-5b5c42702cfc
+diff --git a/target/alpha/fpu_helper.c b/target/alpha/fpu_helper.c
+index 9eb6405876..7ca3e18a4f 100644
+--- a/target/alpha/fpu_helper.c
++++ b/target/alpha/fpu_helper.c
+@@ -86,9 +86,12 @@ void HELPER(fp_exc_raise)(CPUAlphaState *env, uint32_t ignore, uint32_t regno)
+ /* Raise exceptions for ieee fp insns with software completion.  */
+ void HELPER(fp_exc_raise_s)(CPUAlphaState *env, uint32_t ignore, uint32_t regno)
+ {
+-    uint32_t exc = env->error_code & ~ignore;
++    uint32_t exc = env->error_code;
++
++    /* The qualifiers suppress traps, not the recording of exceptions.  */
++    env->fpcr |= exc;
++    exc &= ~ignore;
+     if (exc) {
+-        env->fpcr |= exc;
+         exc &= env->fpcr_exc_enable;
+         /*
+          * In system mode, the software handler gets invoked
 
-Best regards,
---  
-Matt Turner <mattst88@gmail.com>
+-- 
+2.56.1
 
 
