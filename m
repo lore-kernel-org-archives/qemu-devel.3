@@ -1,116 +1,131 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63A14606A31D
-	for <qemu-devel@archiver.kernel.org>; Thu, 10 Dec 2026 06:00:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2219606A31A
+	for <qemu-devel@archiver.kernel.org>; Thu, 10 Dec 2026 06:01:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=EcoGP4jT
+	dkim=pass (2048-bit key, unprotected) header.d=processmission.com header.i=@processmission.com header.a=rsa-sha256 header.s=selector1 header.b=QUKLDdI5
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbXCH-0007zW-CV; Thu, 10 Dec 2026 01:00:05 -0500
+	id 1xbXDM-00005X-LK; Thu, 10 Dec 2026 01:01:12 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <Michael.Roth@amd.com>)
- id 1xbXCF-0007zF-Hd; Thu, 10 Dec 2026 01:00:03 -0500
-Received: from mail-southcentralusazlp170130001.outbound.protection.outlook.com
- ([2a01:111:f403:c10c::1] helo=SA9PR02CU001.outbound.protection.outlook.com)
+ (Exim 4.90_1) (envelope-from <chao.liu@processmission.com>)
+ id 1xbXDK-0008VP-Vc; Thu, 10 Dec 2026 01:01:11 -0500
+Received: from mail-japanwestazlp170120003.outbound.protection.outlook.com
+ ([2a01:111:f403:c406::3] helo=OS8PR02CU002.outbound.protection.outlook.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <Michael.Roth@amd.com>)
- id 1xbXCC-00028W-IZ; Thu, 10 Dec 2026 01:00:03 -0500
+ (Exim 4.90_1) (envelope-from <chao.liu@processmission.com>)
+ id 1xbXDI-0005PI-Mt; Thu, 10 Dec 2026 01:01:10 -0500
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=cW8OEHsn0PjCNK+ovC8phXp6po8R1Ez3jXA82MUkzmj4zBuHILH3HVmO/P2WaNpSVX613gJ1GZKqfGGyOz3PMBTy3ajDcJ6NgXmOgmQhKDpBuSy9Bvn7QCLMa6gWxDWMigNszRe1lsxLCXCS2yo1dwrKKiBy6CgkjMtEN+rZamSws6XWBF1yrWbfx9RXltMp7utzbhVvBRJ+9FMK3QasaoTgp+I5wS/KnMCgV2yW8ZjuU1mnku3482A5Q5Nxtf/LaRGlKbfcHYS96kH29MbKhr2Tw9Jlcr4I57+K3EVQmhUsnWfxn+8fAwZBgzl4UZ3e3LIkL69P1Rz+iG+qIZPCgQ==
+ b=PRbzg2GUSbtL3d0sDXvqyO4Edpyv6RnH8mJEVjgSc2Xik0QkB+LEcCQE5GtWO98tVgfgMV8iOa8A15FnnrCLfklhNw6Q0pavV1zjM5ukxssf1TOgdt9QffZmi55NCH62IyCZKGY8K3gdOykp7x+kt8wCBkzEJP5MNp6Ws1zcS4loMOTh47xHdGfUToQk78o61/BQtMH8dEpgkG9zY6SIjzzfEXn/k3lJS4Gx+zlKCs6Mp23JezLwgNl2riqcM6CfLWjCN7Jt9H4WbFKma3IrT9OROTcMoGOi6AfreAilypL+kP4zwl+i2BD/Abwr3LuiRGONTG/n3CkUJkb2HAF7bA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=MPVFSfZtjGQv1V20RjUqw9j09V5+Z31/PzrLEFt2KdQ=;
- b=y5JMU2MmhCyvS+iCqH2+DURg5xdGihstTrbkmjTpi9EiInZBMHYdp9EtsE7HdRi73K6p0tbmgFN+OFWYYjhgcs+ZB3+f5PhpNSJwkoUFXb+gphYWk58sdOgWLPr+6r2TzAW3jY/oK1wkyYcYEn1PLi1dBdCGQuAf+K/ncgQEHXYs4homrkZk+YPh1OHRGygj/V1SVZNHmV7C6aLLaOE2PiZGMCFEauoSWuYF8cou7gAib22F+IpoX2vNpnyA+FGreOZEWtTMb9Lb98gb3ZH2PysOVXHUS48QCL9WeVJEMa5lb1llB0GbeZX3VQbLoNZ8uPz14II2yHx13UiybpUpxw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=redhat.com smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ bh=8CekHKo2NR/r3IfXWhlNaE4fRxVdCTnpjQDwK27pNn4=;
+ b=aTt9A61uCTly4FY1J+icjTeV1fiahnb5GRzH9Ad/cy0W9YD7o9qaUEJ3xLS+P0Rpus4ArHe1oOSBOeiXlag+GRmUwSvVrwrCiVPWe/BQ2QjVxWMK9MQxm3ZyJTv4rEzRuT7+5rL8OuSKIczDOdlpLoPRHzElM93fDsJt17tf51spYvwFtI4R/4j40DX7FdlADxZ/CxiM3uNnTkiljUsPWYgw8852GyxKDZbZVRrBS+B/aPoDbO0qiPlqOR/3QjvNZV0fVHa+9w04PzJisw8T7KYuljK9FaMKIbBene0sbHBqDFCAFjbSk8GpLMj5uS1FaIK8+Z/GJRRbIxVoSq98hw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=processmission.com; dmarc=pass action=none
+ header.from=processmission.com; dkim=pass header.d=processmission.com;
+ arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=processmission.com;
+ s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=MPVFSfZtjGQv1V20RjUqw9j09V5+Z31/PzrLEFt2KdQ=;
- b=EcoGP4jTCxIb6Umt1+bNgnfh+09tf0QEqFiYkuic5BVbEsDPjleyGwIv6A+wamczgb23thjcJzUPBdS+dCp7blE+cIKCD3l3oX6qtWp0nE2las0UOJ7zt05n/+Is29DTco8PVlFNbsJO7Mik0JA8mSlFeQ5TCEJvAYYVGWjlyNs=
-Received: from MN0P223CA0011.NAMP223.PROD.OUTLOOK.COM (2603:10b6:208:52b::32)
- by CH4PR12MB088503.namprd12.prod.outlook.com (2603:10b6:610:50a::9)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Thu, 10 Dec
- 2026 05:59:53 +0000
-Received: from IA0PEPF0000003B.namprd03.prod.outlook.com
- (2603:10b6:208:52b:cafe::1a) by MN0P223CA0011.outlook.office365.com
- (2603:10b6:208:52b::32) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Thu,
- 10 Dec 2026 05:59:53 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- IA0PEPF0000003B.mail.protection.outlook.com (10.167.249.72) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 10 Dec 2026 05:59:52 +0000
-Received: from localhost (10.180.168.240) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 9 Dec
- 2026 23:59:52 -0600
-Date: Wed, 9 Dec 2026 23:59:31 -0600
-From: Michael Roth <michael.roth@amd.com>
-To: Ani Sinha <anisinha@redhat.com>
-CC: qemu-devel <qemu-devel@nongnu.org>, <qemu-stable@nongnu.org>, Paolo
- Bonzini <pbonzini@redhat.com>, Marcelo Tosatti <mtosatti@redhat.com>, Zhao
- Liu <zhao1.liu@intel.com>, <kvm@vger.kernel.org>
-Subject: Re: [PATCH v2] i386/sev: Fix AP launch measurement across
- confidential reset
-Message-ID: <3s5i27z5pr2loimoesm4lsujb3wpcezl263gb64lcilg7zey4q@4vlaze3qrqqf>
-References: <20261208184129.24960-2-michael.roth@amd.com>
- <18FD7FAC-AC26-4118-AA2E-AE32B7DA96CA@redhat.com>
+ bh=8CekHKo2NR/r3IfXWhlNaE4fRxVdCTnpjQDwK27pNn4=;
+ b=QUKLDdI5RdZNN0gjC8oHi/RFhSdyXtTqM8QKILnCzfc5e4F/J3JTe0Fo3jZZU5Gh+8MS2q7UR6EJtLaOD4QHlhDwb3PkAGSicSfbTBol9xWE0TyhuBGdAtxSakmTqRGEbpHhEK+qhbX7AE43I6RF+Ty+MScEzHNF0iUjv0t0C4Up4kttnbALuiAPse+74/JgCrXMVMSlLj13XG+TJa8fs5y7UkCnPsESi5AQHbaf44moHfn/iQ3Cs9cFBaA988dhvO1pT54Uq22t1KKLiewYgxAb+aBu+4djVbUQ04lZik/TSmBtLGHmHlbhi7+fVOWcnqNJlxs1RyZlXCAg1HdUsA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=processmission.com;
+Received: from TYNPR02MB9351.apcprd02.prod.outlook.com (2603:1096:405:3d0::15)
+ by SEZPR02MB6255.apcprd02.prod.outlook.com with HTTP via P2P;
+ Thu, 10 Dec 2026 06:00:59 +0000
+Received: from TYNPR02MB9351.apcprd02.prod.outlook.com
+ ([fe80::e5f3:5fb7:3d29:5934]) by TYNPR02MB9351.apcprd02.prod.outlook.com
+ ([fe80::e5f3:5fb7:3d29:5934%3]) with mapi id 15.21.0709.009; Thu, 10 Dec 2026
+ 06:00:59 +0000
+From: Chao Liu <chao.liu@processmission.com>
+To: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Cc: Chao Liu <chao.liu@processmission.com>, qemu-devel@nongnu.org,
+ qemu-riscv@nongnu.org, alistair.francis@wdc.com, liwei1518@gmail.com,
+ zhiwei_liu@linux.alibaba.com, Palmer Dabbelt <palmer@dabbelt.com>
+Subject: Re: [PATCH 05/12] target/riscv: remove fault_pte_addr from
+ get_physical_address()
+Date: Thu, 10 Dec 2026 14:00:42 +0800
+Message-ID: <20261210060043.84455-1-chao.liu@processmission.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261210000118.1212-6-daniel.barboza@oss.qualcomm.com>
+References: 
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SJ0PR05CA0156.namprd05.prod.outlook.com
+ (2603:10b6:a03:339::11) To TYNPR02MB9351.apcprd02.prod.outlook.com
+ (2603:1096:405:3d0::15)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <18FD7FAC-AC26-4118-AA2E-AE32B7DA96CA@redhat.com>
-X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
- (10.181.42.216)
-X-EOPAttributedMessage: 0
+X-MS-TrafficTypeDiagnostic: TYNPR02MB9351:EE_|SEZPR02MB6255:EE_
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PEPF0000003B:EE_|CH4PR12MB088503:EE_
-X-MS-Office365-Filtering-Correlation-Id: df7dd447-bd4d-43ba-a58e-08df5682cf1b
+client-request-id: ee17968c-a5fc-4a9e-b945-ccd06e367e37
+request-id: b85e4c92-2c20-4252-00c0-08df5682f69f
+X-MS-Office365-Filtering-Correlation-Id: b85e4c92-2c20-4252-00c0-08df5682f69f
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|30052699003|36860700016|23010399003|1800799024|376014|82310400026|22082099003|10067099003|261022105027099003|261022075727099003|261021121427099003|261102123227099003|261021123027099003|261009223027099003|261026121527099003|261026140227099003|261028144727099003|18002099003|4143699003|11063799006|56012099006|13003099007;
-X-Microsoft-Antispam-Message-Info: yQr1PQmjjq8/iuGRUB7s5GneDn4hUAFsm80PNH7GrJwlz466agCTBbZPhI8WDcxhLHXttL1/M2M8n/qdcQczpeRtPydJbfAxS7lM/STnJ4bBjMGO3YjDvfiHatwog2VG0E18F6MuoMUEOPnX2UrbVq5ex71s4CsI9a9pHhDhtWSq1UEf94g+VZUqa+RGgodMtF/qcN66H54DIZv1xT7rNiHTALgtkUpx2Ynb/JROKgR8u8280V75+WsEPCFv8UWYPK3OmWpa5UKLk0YJxljJTw0d8nAUoqEDybAV0rgk3TCjm6+NxkKDDyH/5YOARixaBdyc/jPPTLLVM7zOAY1iSu94xb+maqNzRkAiH/Vk3hyP46ehDLuM89+r+Yy5Zn2Bs9ysUBGkBW3DTL1Hg7GKFkaQnF000sbdSMSIwZOrCHV7oQodNp3pXIb0suI0BlyJz5UMYKRhwX1vROxuALQhin/UvCo1l/w7gw3qwzVOPuVc2TSY3JiKbskoeGkCNMYmShmHaopdu5XBzpICiUc0HUIm970LYtt/M8m6We2tH7gNKQowt+RL38sAuceRR3B2JD0oR7p4bdthrWmEx4boEOdbLAlYrU9+9t7Ak/ebJJNQE9EdJ6bxAZ7RIyDuiKdui10AqUS/MjpfAFp0pd/2ekdzkeWyAa86p5Ajlg7nCNs=
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(30052699003)(36860700016)(23010399003)(1800799024)(376014)(82310400026)(22082099003)(10067099003)(261022105027099003)(261022075727099003)(261021121427099003)(261102123227099003)(261021123027099003)(261009223027099003)(261026121527099003)(261026140227099003)(261028144727099003)(18002099003)(4143699003)(11063799006)(56012099006)(13003099007);
- DIR:OUT; SFP:1101; 
+ ARA:13230040|366016|23010399003|1800799024|376014|22082099003|18002099003|10067099003|261022105027099003|261021121427099003|261021123027099003|261009223027099003|261102123227099003|261022075727099003|261028144727099003|261026121527099003|261026140227099003|56012099006|6133799003;
+X-Microsoft-Antispam-Message-Info: 6W2SzYUp4uqY5MyPgTMPyCOuW7+X+0c5xGkXDkQKuSmm6lRU2fqFY38iVc2t9/9D5ZiSW8vhsEKAlWNSRMcun/U8tfJXnuTk9mFtw4QzCd2jaQUdDyO7MgM3BeN7VyjZWcAHLS7s1sxkR8i4DAeftzgU7nPbwvF2UCFEnuPTo3ZQp3dPWFQo4UfjDA0SnJMz/o2/ue49iNMSWgzGr8jAJwFIep/wgcfI3ejPM/ju73E4vJ3Y9DMmVreTk51jhmYIngcB7y0tsJNnnydXGa9NzVrFe1rDUQCP4RGgy4f4voRDI4gDEunhw9YbIOnMmaJ6R/E42tCRLBKeB4likQ/kmGj2dWb/EseW+KVri8TZAYt32S1p1n93kkFnqOeZyNyc78J59t1lRydu4lYUu4uIYEatF0bAm2Qq+0UDJYa+/9uUl/FO4hT53rG9TyRB3uaBsUyXxNp7HlgDEqKV2xu+4cempDFtWjVMFgfb0mUDwG1c1ub6WzQXlhn+ZGPr9eESvncE9WZTFixiQmYoHQrk6a61wlY4+fHX0vIPOFSq4WrR0BhzwKE6Z9b9UQzWiJVkbfzmrmkYF8KvKAztje0GB76/mQ8bE2axz89wR+LNnWg4jzQoX+pe16wY1hrQKPDaJLtHgZ/XiOLznRV5M5+N2Tc4BrNs4diZB17TX6qYla8=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(22082099003)(18002099003)(10067099003)(261022105027099003)(261021121427099003)(261021123027099003)(261009223027099003)(261102123227099003)(261022075727099003)(261028144727099003)(261026121527099003)(261026140227099003)(56012099006)(6133799003);
+ DIR:OUT; SFP:1102; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: JVCnyw4/F+jI3ua7fcK1crDQ/XidPjdRVl9rSovDWit+yMtqSXyZyldOsZ4Q2K+oHiSiIVQWkmXS4PDLkEZMTHK5snj7XXjxK5HnTVSFAdXkFVeb6//urIye8hu7iOM0vJXlW2d6tP79NqQqo79wdzfy01eg+kEO4CuF4cPWgPUwEFm2ENfYRiTbMMzGdQ3hrey51qXZXZKBvUVnDu5K1JzORek5Z0i2pFiM/JyEf75K9S/C0D0QT2D/xwQfQ+Ny3qtXhSbezajTi5jK9ASUq8Y8MYbmBgNk1+9/S37Ktp3JHTR5lYAVAcSv3Y3pRgbhpnE1Nic5WMRw+/1fLudl0kYu8HJScSbcTPh0c2Wid3/ayZvBJU/QIhUPPrT8kAGPXtOBHz+nbRjxlwQEqnVOC5T0VeBjVW+HJh+rrsMem2hqQ73MZZW/I+qPj13wLSs3
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 05:59:52.9839 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: df7dd447-bd4d-43ba-a58e-08df5682cf1b
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: IA0PEPF0000003B.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH4PR12MB088503
-Received-SPF: pass client-ip=2a01:111:f403:c10c::1;
- envelope-from=Michael.Roth@amd.com;
- helo=SA9PR02CU001.outbound.protection.outlook.com
-X-Spam_score_int: -28
-X-Spam_score: -2.9
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?jImf5f7XH5Efn+e6u60eqJRCYDGtVMYZ/vx8sv+rKF9AYo+7YXLdk3XHHvy2?=
+ =?us-ascii?Q?+Ci1funS8ZtKsYIBREbryCjNaaml9/B3NkxdezLUyAvjvWfyumwZbTbQ2j57?=
+ =?us-ascii?Q?XBgCTE95jXOUcKIp7wZWBCD+koCEiVnfRshhHlaNjL1di+c+BLJIs5qDjV7f?=
+ =?us-ascii?Q?59aYqDrh7WCCSmxelqlIxoQ6DMeBYzNzYBcOR/p+vKO9FEXzm8VfBRTs7TIl?=
+ =?us-ascii?Q?2KeIx9VXnuckA/eXdhIgR6x9Ag7r7NGhWJEVI/E0mZsocxOe3dk/aXz7s5Tf?=
+ =?us-ascii?Q?zRT9egHF92hX7W+XgwrG0RFyLxTaiy4n71dEivqqDwUPJpEijXYZo0YNBO6Z?=
+ =?us-ascii?Q?7kIlyw9HPQfGEtxpu4Vwk+x9X8gb/MHglU0aPOftfXP442qVfXPSuSCpYeNz?=
+ =?us-ascii?Q?UEUGLhjiL+WwhzOgVydrsvfrtDd8LByuUqj7Z5BUZAZ35IoDMERn9g+MPFsO?=
+ =?us-ascii?Q?tplofGH0By+KatQmYMDjHriL6Wtrjydl9e0iwfUEP/ittN1f2dgaBadcIRaI?=
+ =?us-ascii?Q?sg9PW1hWuYbYW94SB+5PdXrE7kDA0/Dkc076CG3mvE9kny71QcoK4VkD5lSl?=
+ =?us-ascii?Q?AIE7jY1eX6wXsUk20Zi3sM35tJh+/NLqlJbMhdO897r6edF0LPkc8dv20Tr5?=
+ =?us-ascii?Q?7afLNBCwEIhUROG2ApsL45Dlw3mQo8ES7IRdQWgcsRFp3eD3MTs8D5QgRXFK?=
+ =?us-ascii?Q?sBBGWrWGdrEQUgDvRnKyFAoAdINvu7NgHZTtdVIa2X5Whp+vPScjAl99WZez?=
+ =?us-ascii?Q?IsIY3tv20mYZPmrauXLS+/bFyr/BiOFbCvn8OqHYkMMyxzNlAjhKaXuRag+z?=
+ =?us-ascii?Q?/7uzV9Ujz6wVGGBZW50ZT5jnLfv/7VxfexqzzlO8Ic2W+euimqNFPS9OaiiN?=
+ =?us-ascii?Q?VouVJ9XSagk9RDv80R379AIBks9Be0HDTRSq2pRQlMcGwvQSdyynDE6EiapV?=
+ =?us-ascii?Q?mCJTkQwLByF22Jzij4f7JiWKfKlENO1bQMt+Z8Y3eDHxO5Vxa1xPJIBHiMAc?=
+ =?us-ascii?Q?4g5uOOjj8VRhqB3x3QXoiYWIBxdMi6rFyymOX37bPDRj+dvifEPEfNONt2I6?=
+ =?us-ascii?Q?0nyiFcoIv7iIvXAoHlDvYBu0qWcvGm7do5hX6nj8fykH/pnYcg2Z6FnEwNhZ?=
+ =?us-ascii?Q?KFA93iQA631/pgFZ463fajdceAuhcZWS/WsreHdOZ4tFhOCbXfGjdIiwwHwF?=
+ =?us-ascii?Q?5Cl/38OAHzZi8XIpKc7/2iYM9dZRx8Jc2DWS3Dz/42EQKU8B8xrFjpsCVf73?=
+ =?us-ascii?Q?0lxBO5AYXuMF3t63dmmtz+j853gfWp4yXqexZsNtcHQuRJpIL7WtAHfgFOO3?=
+ =?us-ascii?Q?it/Elx2gD/vJpZf82RB/SDzaTqlytMLVeOVwUVRsQNSz/Z4lYB1VwKF5TkiQ?=
+ =?us-ascii?Q?AbqkRvOWEN2qh1X+fs6hvtiuhc43eEhjwGh8OpcGmPgsbtvESWYe5STvoSKt?=
+ =?us-ascii?Q?LwYLNwWQ0z/6EpHAGsMSNDjW+ANPT0JiDYiCabQE6s/eWHZISxZx4t1QH7Qx?=
+ =?us-ascii?Q?iMm2N3C7wveK/09yCRGIgbbsC9+7mOBQHfQX4HQz0krogDqW3sSLlnG74mac?=
+ =?us-ascii?Q?+5s2PPOJM5RkdHkTj2875gtJR/B2SU1nYZDOl5jufoFKiBQyUiz5h9K+4kWH?=
+ =?us-ascii?Q?gWASZRW9upm7jM/NRpSylJobZdMZQZAehR+lBE7+edMjHtMbXd9AZz1FNYmD?=
+ =?us-ascii?Q?4A6qkTByrWbeVVSm2cdew/fK56K75voIFnzj52DYS0+XWVYGzMpaI7JvYPJ/?=
+ =?us-ascii?Q?XA9JYLx9iococVNlSj4+PqsFJnIm+Xo=3D?=
+X-OriginatorOrg: processmission.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b85e4c92-2c20-4252-00c0-08df5682f69f
+X-MS-Exchange-CrossTenant-AuthSource: TYNPR02MB9351.apcprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 06:00:59.4977 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: e0544bf7-9765-4630-ab69-0b266dc2169c
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: O/uoujwduenjAGcILKnTi1Cl+zzWcO64kCKU2W2FTnhodItOXMsLTu2+ZBOCpZt28HK/FpTFqQc7lkWM02WNXOoJXh+D9c+uEIBckIueRzs=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEZPR02MB6255
+Received-SPF: pass client-ip=2a01:111:f403:c406::3;
+ envelope-from=chao.liu@processmission.com;
+ helo=OS8PR02CU002.outbound.protection.outlook.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.839,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -122,239 +137,136 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 09, 2026 at 04:52:32PM +0530, Ani Sinha wrote:
-> Hi Michael,
+On Wed,  9 Dec 2026 21:01:11 -0300 Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com> wrote:
 
-Hi Ani,
-
+> The fault_pte_addr is a parameter used exclusively to write
+> env->guest_phys_fault_addr, a field that is used to write mtval2/htval
+> during guest pague faults.  There's no other use for it.
 > 
-> > On 9 Dec 2026, at 12:11 AM, Michael Roth <michael.roth@amd.com> wrote:
-> > 
-> > Currently the reset vector for APs (non-boot vCPUs) is scanned for (in
-> > the OVMF firmware binary) in sev_es_save_reset_vector(), which saves the
-> > result in the AP's VMSA structure, along with the vCPU's reset-time
-> > register state. sev_es_set_reset_vector() will then later sync that
-> > VMSA state to the actual vCPU state prior to launching the guest. So the
-> > guest launches with the vCPUs in the expected reset state, and the
-> > measurement of that register state as recorded by the host will match
-> > the expected measurement based on the VMSA values.
-> > 
-> > However, on confidential reset, the firmware will be reloaded and
-> > re-scanned for the reset vector via sev_es_save_reset_vector(), which
-> > will then be sync'd into the VMSA for the vCPU along with all the rest
-> > of the vCPU registers. However, the vCPU will not be in a reset state at
-> > this point, so stale register values from before the reset will be
-> > stored into the VMSA. Then when sev_es_set_reset_vector() is called
-> > later, these stale VMSA values will be synced back to the vCPU register
-> > state prior to re-launching the guest. This causes the measurement to
-> > potentially change after each reset, which is generally a fatal
-> > situation for the guest owner.
-> > 
-> > Fix this by 1) no longer relying on the VMSA to store the reset vector
-> > and instead storing it in the sev-es-guest/sev-snp-guest object common
-> > state, and 2) always doing an explicit reset of the vCPU before
-> > initializing a fresh VMSA structure so that the VMSA will contain the
-> > reset-time vCPU state just like it did for the boot-time launch of the
-> > guest.
-> > 
+> Remove it. get_physical_address() now uses env->guest_phys_fault_addr
+> directly.  This simplification makes it clearer to see when and how
+> guest_phys_fault_addr is set.
 > 
-> I can see what you are trying to do. I am wondering how this works with IGVM with respect to the reset.
-> Recently I sent a patch there to fix cpu state not getting pushed into KVM
-> 
-> https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg01611.html
-> 
-> Do we need to do anything else here?
-
-It sounds like in your case you needed to defer all the way till the end
-of igvm_reset_hold() in order to load in the final VMSA state to the
-vCPU before syncing to KVM (via sev_apply_cpu_context(cpu)).
-
-I saw that IGVM was still calling the sev_apply_cpu_context() via
-sev_es_set_reset_vector(), but from the looks of it that is too soon for
-IGVM (in the reset case at least, not sure if it has any relevance at
-initial boot), and it'll just get re-written later.
-
-So your patch seems sufficient for IGVM, and as far as this patch...
-
-> 
-> > Fixes: 98884e0cc109 ("accel/kvm: add changes required to support KVM VM file descriptor change")
-> > Cc: qemu-stable@nongnu.org
-> > Cc: Paolo Bonzini <pbonzini@redhat.com>
-> > Cc: Marcelo Tosatti <mtosatti@redhat.com>
-> > Cc: Zhao Liu <zhao1.liu@intel.com>
-> > Cc: Ani Sinha <anisinha@redhat.com>
-> > Cc: kvm@vger.kernel.org
-> > Signed-off-by: Michael Roth <michael.roth@amd.com>
-> > ---
-> > v2:
-> >  - Fix uninitialized use of 'sev_common' variable
-> > 
-> > accel/kvm/kvm-all.c | 10 +++++++++
-> > target/i386/sev.c   | 55 ++++++++++++++++++++++++++++-----------------
-> > 2 files changed, 45 insertions(+), 20 deletions(-)
-> > 
-> > diff --git a/accel/kvm/kvm-all.c b/accel/kvm/kvm-all.c
-> > index 411f28dde2..2ccda083eb 100644
-> > --- a/accel/kvm/kvm-all.c
-> > +++ b/accel/kvm/kvm-all.c
-> > @@ -2900,8 +2900,18 @@ static int kvm_reset_vmfd(MachineState *ms)
-> >      * for confidential guest, this is the last possible place where we
-> >      * can call synchronize_all_post_init() to sync all vcpu states to
-> >      * kvm.
-> > +     *
-> > +     * That also means this is the last chance to reset vCPUs prior to
-> > +     * relaunching the guest, so go ahead and do that here too since the
-> > +     * normal reset that happens later will be too late for confidential VMs.
-> >      */
-> >     if (ms->cgs) {
-> > +        CPUState *cpu;
-> > +
-> > +        CPU_FOREACH(cpu) {
-> > +            cpu_reset(cpu);
-> > +        }
-> > +
-> >         cpu_synchronize_all_post_init();
-> 
-> 
-> I think when IGVM is used, we do not need to do either cpu_reset() or cpu_synchronize_all_post_init() here.
-
-Yes, I think they can be gated behind !IGVM, with your patch to igvm_reset_hold
-callback being the actual fix for the IGVM case.
-
-Though I wonder if it makes sense to implement an analogous
-sev_reset_hold to cover the scenario in this patch in a similar manner
-as you did.
-
-I'm not sure who would still be relying on the
-cpu_synchronize_all_post_init() in kvm_reset_vmfd() at that point. TDX
-maybe? I guess it would just become the defacto sync point for anyone
-that doesn't implement a reset_hold callback.
+> Signed-off-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Reviewed-by: Chao Liu <chao.liu@processmission.com>
 
 Thanks,
-
-Mike
-
+Chao
+> ---
+>  target/riscv/tcg/cpu_helper.c | 26 +++++++++-----------------
+>  1 file changed, 9 insertions(+), 17 deletions(-)
 > 
-> >     }
-> >     trace_kvm_reset_vmfd();
-> > diff --git a/target/i386/sev.c b/target/i386/sev.c
-> > index 604c2255ac..852899367c 100644
-> > --- a/target/i386/sev.c
-> > +++ b/target/i386/sev.c
-> > @@ -139,6 +139,8 @@ struct SevCommonState {
-> >     int sev_fd;
-> >     SevState state;
-> >     ResettableState reset_state;
-> > +    uint32_t reset_addr;
-> > +    bool reset_addr_valid;
-> > 
-> >     QTAILQ_HEAD(, SevLaunchVmsa) launch_vmsa;
-> > };
-> > @@ -2333,41 +2335,52 @@ static void initialize_vmsa(const CPUState *cpu, struct sev_es_save_area *vmsa)
-> >     vmsa->rflags = env->eflags;
-> > }
-> > 
-> > -static void sev_es_set_ap_context(uint32_t reset_addr)
-> > +static void sev_es_set_ap_context(CPUState *cpu, uint32_t reset_addr)
-> > {
-> > -    CPUState *cpu;
-> >     struct sev_es_save_area vmsa;
-> >     SegmentCache cs;
-> > 
-> > +    if (cpu->cpu_index == 0) {
-> > +        /* Do not update the BSP reset state */
-> > +        return;
-> > +    }
-> > +
-> >     cs.selector = 0xf000;
-> >     cs.base = reset_addr & 0xffff0000;
-> >     cs.limit = 0xffff;
-> >     cs.flags = DESC_P_MASK | DESC_S_MASK | DESC_CS_MASK | DESC_R_MASK |
-> >                DESC_A_MASK;
-> > 
-> > -    CPU_FOREACH(cpu) {
-> > -        if (cpu->cpu_index == 0) {
-> > -            /* Do not update the BSP reset state */
-> > -            continue;
-> > -        }
-> > -        initialize_vmsa(cpu, &vmsa);
-> > -        seg_to_vmsa(&cs, &vmsa.cs);
-> > -        vmsa.rip = reset_addr & 0x0000ffff;
-> > -        sev_set_cpu_context(cpu->cpu_index, &vmsa,
-> > -                            sizeof(struct sev_es_save_area),
-> > -                            0, &error_fatal);
-> > -    }
-> > +    initialize_vmsa(cpu, &vmsa);
-> > +    seg_to_vmsa(&cs, &vmsa.cs);
-> > +    vmsa.rip = reset_addr & 0x0000ffff;
-> > +    sev_set_cpu_context(cpu->cpu_index, &vmsa,
-> > +                        sizeof(struct sev_es_save_area),
-> > +                        0, &error_fatal);
-> > }
-> > 
-> > void sev_es_set_reset_vector(CPUState *cpu)
-> > {
-> >     if (sev_enabled()) {
-> > -        sev_apply_cpu_context(cpu);
-> > +        SevCommonState *sev_common =
-> > +            SEV_COMMON(MACHINE(qdev_get_machine())->cgs);
-> > +
-> > +        /*
-> > +         * For non-IGVM APs, update the CPUState fields relating to initial
-> > +         * reset vector. For others (IGVM/BSP), the value will come directly
-> > +         * from the VMSA.
-> > +         */
-> > +        if (sev_common->reset_addr_valid && cpu->cpu_index != 0) {
-> > +            sev_es_set_ap_context(cpu, sev_common->reset_addr);
-> > +        } else {
-> > +            sev_apply_cpu_context(cpu);
-> > +        }
-> >     }
-> > }
-> > 
-> > int sev_es_save_reset_vector(void *flash_ptr, uint64_t flash_size)
-> > {
-> > +    SevCommonState *sev_common;
-> >     uint32_t addr;
-> >     int ret;
-> > 
-> > @@ -2375,6 +2388,11 @@ int sev_es_save_reset_vector(void *flash_ptr, uint64_t flash_size)
-> >         return 0;
-> >     }
-> > 
-> > +    sev_common = SEV_COMMON(MACHINE(qdev_get_machine())->cgs);
-> > +    if (sev_common->reset_addr_valid) {
-> > +        return 0;
-> > +    }
-> > +
-> >     addr = 0;
-> >     ret = sev_es_find_reset_vector(flash_ptr, flash_size,
-> >                                    &addr);
-> > @@ -2382,12 +2400,9 @@ int sev_es_save_reset_vector(void *flash_ptr, uint64_t flash_size)
-> >         return ret;
-> >     }
-> > 
-> > -    /*
-> > -     * The reset vector is saved into a CPU context for each AP but not for
-> > -     * the BSP. This is applied during guest startup or when the CPU is reset.
-> > -     */
-> >     if (addr) {
-> > -        sev_es_set_ap_context(addr);
-> > +        sev_common->reset_addr_valid = true;
-> > +        sev_common->reset_addr = addr;
-> >     }
-> > 
-> >     return 0;
-> > -- 
-> > 2.43.0
-> > 
-> > 
+> diff --git a/target/riscv/tcg/cpu_helper.c b/target/riscv/tcg/cpu_helper.c
+> index 33d6b41ceb..0689bb731e 100644
+> --- a/target/riscv/tcg/cpu_helper.c
+> +++ b/target/riscv/tcg/cpu_helper.c
+> @@ -1081,9 +1081,6 @@ static bool check_svukte_addr(CPURISCVState *env, vaddr addr)
+>   * @physical: This will be set to the calculated physical address
+>   * @prot: The returned protection attributes
+>   * @addr: The virtual address or guest physical address to be translated
+> - * @fault_pte_addr: If not NULL, this will be set to fault pte address
+> - *                  when a error occurs on pte address translation.
+> - *                  This will already be shifted to match htval.
+>   * @access_type: The type of MMU access
+>   * @mmu_idx: Indicates current privilege level
+>   * @first_stage: Are we in first stage translation?
+> @@ -1093,7 +1090,6 @@ static bool check_svukte_addr(CPURISCVState *env, vaddr addr)
+>   */
+>  static int get_physical_address(CPURISCVState *env, hwaddr *physical,
+>                                  int *ret_prot, vaddr addr,
+> -                                hwaddr *fault_pte_addr,
+>                                  int access_type, int mmu_idx,
+>                                  bool first_stage, bool two_stage,
+>                                  bool is_debug, bool is_probe)
+> @@ -1252,14 +1248,12 @@ static int get_physical_address(CPURISCVState *env, hwaddr *physical,
+>  
+>              /* Do the second stage translation on the base PTE address. */
+>              int vbase_ret = get_physical_address(env, &vbase, &vbase_prot,
+> -                                                 base, NULL, MMU_DATA_LOAD,
+> +                                                 base, MMU_DATA_LOAD,
+>                                                   MMUIdx_U, false, true,
+>                                                   is_debug, false);
+>  
+>              if (vbase_ret != TRANSLATE_SUCCESS) {
+> -                if (fault_pte_addr) {
+> -                    *fault_pte_addr = (base + idx * ptesize) >> 2;
+> -                }
+> +                env->guest_phys_fault_addr = (base + idx * ptesize) >> 2;
+>                  return TRANSLATE_G_STAGE_FAIL;
+>              }
+>  
+> @@ -1537,13 +1531,11 @@ static int get_physical_address(CPURISCVState *env, hwaddr *physical,
+>              int gpa_prot;
+>              hwaddr gpa_paddr;
+>              int gpa_ret = get_physical_address(env, &gpa_paddr, &gpa_prot,
+> -                                               pte_gpa, NULL, MMU_DATA_STORE,
+> +                                               pte_gpa, MMU_DATA_STORE,
+>                                                 MMUIdx_U, false, true,
+>                                                 is_debug, false);
+>              if (gpa_ret != TRANSLATE_SUCCESS) {
+> -                if (fault_pte_addr) {
+> -                    *fault_pte_addr = pte_gpa >> 2;
+> -                }
+> +                env->guest_phys_fault_addr = pte_gpa >> 2;
+>                  return TRANSLATE_G_STAGE_FAIL;
+>              }
+>          }
+> @@ -1668,13 +1660,13 @@ bool riscv_cpu_translate_for_debug(CPUState *cs, vaddr addr,
+>      int prot;
+>      int mmu_idx = riscv_env_mmu_index(&cpu->env, false);
+>  
+> -    if (get_physical_address(env, &phys_addr, &prot, addr, NULL, 0, mmu_idx,
+> +    if (get_physical_address(env, &phys_addr, &prot, addr, 0, mmu_idx,
+>                               true, env->virt_enabled, true, false)) {
+>          return false;
+>      }
+>  
+>      if (env->virt_enabled) {
+> -        if (get_physical_address(env, &phys_addr, &prot, phys_addr, NULL,
+> +        if (get_physical_address(env, &phys_addr, &prot, phys_addr,
+>                                   0, MMUIdx_U, false, true, true, false)) {
+>              return false;
+>          }
+> @@ -1793,7 +1785,7 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
+>      if (two_stage_lookup) {
+>          /* Two stage lookup */
+>          ret = get_physical_address(env, &pa, &prot, address,
+> -                                   &env->guest_phys_fault_addr, access_type,
+> +                                   access_type,
+>                                     mmu_idx, true, true, false, probe);
+>          /*
+>           * A G-stage exception may be triggered during two state lookup.
+> @@ -1814,7 +1806,7 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
+>              /* Second stage lookup */
+>              im_address = pa;
+>  
+> -            ret = get_physical_address(env, &pa, &prot2, im_address, NULL,
+> +            ret = get_physical_address(env, &pa, &prot2, im_address,
+>                                         access_type, MMUIdx_U, false, true,
+>                                         false, probe);
+>  
+> @@ -1852,7 +1844,7 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
+>          }
+>      } else {
+>          /* Single stage lookup */
+> -        ret = get_physical_address(env, &pa, &prot, address, NULL,
+> +        ret = get_physical_address(env, &pa, &prot, address,
+>                                     access_type, mmu_idx, true, false, false,
+>                                     probe);
+>  
+> -- 
+> 2.43.0
 > 
+> 
+> 
+
+Sent using hkml (https://github.com/sjp38/hackermail)
 
