@@ -1,94 +1,92 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D01CE606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB523606A31D
 	for <qemu-devel@archiver.kernel.org>; Thu, 10 Dec 2026 12:47:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=xicbIUw+
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=B7EXuQjw
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbdYB-0000h9-7r; Thu, 10 Dec 2026 07:47:08 -0500
+	id 1xbdXz-0000c0-6o; Thu, 10 Dec 2026 07:47:01 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mohamed.mediouni@linaro.org>)
- id 1xbdXF-0000Wv-I9
- for qemu-devel@nongnu.org; Thu, 10 Dec 2026 07:46:18 -0500
-Received: from mail-ed1-x52a.google.com ([2a00:1450:4864:20::52a])
+ id 1xbdX3-0000Tt-SJ
+ for qemu-devel@nongnu.org; Thu, 10 Dec 2026 07:46:02 -0500
+Received: from mail-ed1-x530.google.com ([2a00:1450:4864:20::530])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <mohamed.mediouni@linaro.org>)
- id 1xbdXC-0001rK-MX
- for qemu-devel@nongnu.org; Thu, 10 Dec 2026 07:46:08 -0500
-Received: by mail-ed1-x52a.google.com with SMTP id
- 4fb4d7f45d1cf-6b167ffd132so3719398a12.1
- for <qemu-devel@nongnu.org>; Thu, 10 Dec 2026 04:46:01 -0800 (PST)
+ id 1xbdWz-0008Ch-On
+ for qemu-devel@nongnu.org; Thu, 10 Dec 2026 07:45:56 -0500
+Received: by mail-ed1-x530.google.com with SMTP id
+ 4fb4d7f45d1cf-6b88d143160so2204349a12.1
+ for <qemu-devel@nongnu.org>; Thu, 10 Dec 2026 04:45:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796906761; x=1797511561; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=KxnK3hyFa0SOYahf2sp4xxCmHQwi5C1VjtE9oNQ7s0A=;
- b=xicbIUw+veI78PaUyys5XcyeBvAJoCZ3FqLqYPRTpJDuC9koxNyVpkCcV1okwL52NC
- FSFj4hTBnb806iz8RcFExpPkEfRcEEBUS3aAMd6U6y3yNwG9cmeQn/qYZbBI+wTpOkbx
- eLI3Tt6FMv2GBQQkKlEoyZg54y+qTHL9ILxyJGZvlvHLGy2DzLBPTyOMZrciuXIdy9AP
- JekZRZakP3xkG7ARVakqOHbMqo8ikoS5ibzb2zl65irqcesgonJHq0Tf5ou2mDI1dPqw
- 7j5NJAN1KbI4ftjcPlbxeOcKzWlBub3/h6Ygz4TfVoTX/v4qgWoYbCHQ31GR+L0Yil2s
- Oe3Q==
+ d=linaro.org; s=google; t=1796906749; x=1797511549; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=gSgZJtzNE/lruqhK1dFvUWaAa/1XOr7ap647dLmFgFs=;
+ b=B7EXuQjw6Q6tMPa+GkR71iINrd5zzUFEgDEUA+B/6aFAhuJUZI2dBUt1Y+5VT6JJpP
+ uP7uoSM1ZwWNaM6LbXpv6qw4ob679n0Mu5hw3ISnkP3LfdE0khluIkJQBE2Rskr2TobN
+ UPtIoAjPfVympLWo6tEfmmg31aHwev908euztbYTADeFDgaHOmioUVGwy6j6pp7wsi2z
+ 6pD1eSm4em9vhcNS6FteWH2/oaLqBNOrmIoNwYBPUycpqH/8lw1USsBhInMF+G6R48If
+ aM4OvWHYuEfPRtezuEWzKvTHQXLObnF3fYF+dG3N7olUBAbZuX4/y+u/D4xMEDZFUZYs
+ 4/Hg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796906761; x=1797511561;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=KxnK3hyFa0SOYahf2sp4xxCmHQwi5C1VjtE9oNQ7s0A=;
- b=BYI3eRAmQ5K3LOIk5ieMU9wHxB8TtG1fksbLZYJZK9BYogxQn7LnDCrAV0PNngJEoi
- 3QUfQphxRNWigYdnvozuoW4R2X8hsK7DRYfL6nVoB4vd0CLK+sQS/XbGPtkgvSgHlzkG
- YDomsMbAsdl1JgoG1oQ0/52PzlrVDlRdHwqPjinPfkBCrPgAakzSDUJcLvR08Jl3Htos
- dJGgF1KLLVLcDpC6I/8tRTXUkysu89bX8CT7p2JbeGvNj0OsVRzTpOSWms7O1Vao5Fe8
- XFboKwFGZx8WIaMeC12kk3yM8UM4nnlIIFPf7ypj1y8sIPhV+vsLzocEhoQ3dIIjUswN
- VJxg==
-X-Gm-Message-State: AB4q+uHyUKTz9I7UVLATel0LxNJD8wrUPqTo/9QEUoUVzP+b7fjgCxQU
- /trQ8Wzu5n2uzrk1A4iYLmwCoy4DqAFOyANXx4eJLa/TOhh46fYJy06X49yvKaTDMNBzdQb3q0b
- RASr8uQc=
-X-Gm-Gg: AZFdTZe05WO9NA3eS4rbzhGK0Qv3EwfFzOGIW/97bSSMt3D2kh4xUFXn+xAtfpMk1mW
- a32GNip+xBK4NpHpDRssCPwhaNd7jb1NZvEzKdQSHaggKpy/e9o4e150iZ1SK9EGZUe70w/4lAd
- Hrh4tKCJW/HsIwSMegGu01sgQ5NKwuOsD6Y/4U9q5Q0eMj8BEHZ+HIsE+1H8YZHAFV88mFJdq73
- tJ4FZXgyIpWctD6AJAHbwmVWBz9QCkTfP80JVUKkYjHf/ruaDqQMYAiW6qm9eMHvd6/jB5gSOZ/
- me5DhD2dzhiBWu9A90N7igveeIqF6z/dEwOHnYt9wDAOJgN/64TSxLBPx2bJ11JXjBJaz4P5tCN
- VWrUmPJA5D6AZUrW18Ih+RRXkalpG0exXj5D+bWo9cQxPrTRe14RECPzHF3EJdPdOHeUGYWzWvw
- btiXnx0gSWbJI6F7J6xLVs9H6+WS+xobwX4Dq4GtgbugrZf4ZSsqNit0zWzAlE8MBZMAOUMe1Pc
- loue7gKtDkdz5juzOCPAto/gSBR7CwDnFaBVAU0kqQETcttUKE7d3+LgAWc+tQ3dgxsuiXSzdnM
- xtqoinOBQo54BrepZNTwLW2twmkRHOh90sKU2NFQWWHvqA+JCFkpLJ0Pz5LugF9ElnNalUU3/Cn
- d7rDlpR5Nrl12G1vTLJeg2DCAzPzJC3DpGJLJ2yKtyE/vnoWWYL8lypdGutbpIA0dvg==
-X-Received: by 2002:a05:6402:1f0d:b0:6bc:d93f:b587 with SMTP id
- 4fb4d7f45d1cf-6be65e1a464mr3557994a12.26.1796906760533; 
- Thu, 10 Dec 2026 04:46:00 -0800 (PST)
+ d=1e100.net; s=20260707; t=1796906749; x=1797511549;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=gSgZJtzNE/lruqhK1dFvUWaAa/1XOr7ap647dLmFgFs=;
+ b=d2HTsJE1ey5UnlZzjvjTqWCgjnGiCc45kVVuhJglGgr+XYrUzJeU4WeM0glYyBHd9q
+ lmDVIR9/5orQ+70vGUTvwI/cSN4iuY0brSj418I4HGa9JD/umUjdALDukoBV5L5axzSr
+ Hz3pu2wRIuwPOopHtwZ5ECvE8TkI9QSrhRHTeAcazYxWBNjzU+4AX/eH6IOR+27k8ByV
+ U/8lplxlZEY/oqfJ8Y9XATqMV2IR6kOs5MzR8577J5H0yKJG26Dy5cVT+g9jqAoBFfTX
+ BC64zVum0sW2eAJiTzgEyOrAbUM7XAZwh4Ys4HpPV1A+pI5ElZjFf2Vgiill7HNBG/Ex
+ E8fQ==
+X-Gm-Message-State: AB4q+uHtgPAZ8ZXSdi1lVjeYK1ORaQmLEMO8I7QIltlRheLDn6BzcG5Q
+ SM7ZQfzVL7DNpVscFt52bQIFd85NZm6wik6bXEowoaQOg9Lvxc+y9Nebx3OM8T1FFcRLhtOUWDJ
+ ZJdHxEI0=
+X-Gm-Gg: AZFdTZeEBtea3S3vT9DErgNjgqB2ptrEi0olZINuHcqgJ6VGrlNXV2PlIpRUq9OPUUl
+ 1zLROCUlWDklmpvbLpfgTCG4dCG3/t64e0o/EthFdh9F2OStRrE3SRYQrEU4SzaOi2AREv3JtDB
+ 8q1VKsS4pJLhJO7Yi2E2VsO/PpTLgcydBp3BeFSC9URWoxVvmQOvZ6IERJ5sfsqlavAvUwf72aH
+ T4UdLJBTe4IDLG9xIg/fvvXk0WTmn6m5qPq+WmAj/JGKMUJY4fiNt3GSHKguFyzwqaTlwh8xHcT
+ 0EVTQzh9SGrol9EwES4sjPBfTSbrWHPvr1IrIC6n3zoqOtV42bVpq/ZipaoqhFBp/daVYt+Wpep
+ msv06oYp3XsNG1rszaDTMjCxslw6GpHHOxQORh3t0EY5AkLrDlAwr+xwXcQq/PlA9SnGEPCyxY2
+ X16kFDHMJQr+69ILlqoOGyD+TpCHrsYYU3hgviZr1h61QkcIuDCKQqLZMfLlwZgUO5HcNCY4e8V
+ XjNiHjOPdemZMpUL1pgi2+N5hFv2TsHqzZA/mvTOScbKaogPF4SnbElwhwMiSmqZf2gfjDO8KDZ
+ rY/o/DTnyDICi0++e4qL82zqNVf44IEUn8cZbS6Rz+KRR/AWQW/pOVt+xJE+pC5NshUPTD8NeWa
+ lnW8KJsKmKFH2d4X54cV63mrgdAFJ8CM9BxNd8fR+tHfU
+X-Received: by 2002:a05:6402:440d:b0:6b8:6d0e:42d1 with SMTP id
+ 4fb4d7f45d1cf-6be6602891dmr3542380a12.42.1796906748700; 
+ Thu, 10 Dec 2026 04:45:48 -0800 (PST)
 Received: from localhost.localdomain ([46.189.47.18])
  by smtp.gmail.com with ESMTPSA id
- 4fb4d7f45d1cf-6be666408e2sm1702551a12.15.2026.12.10.04.45.59
+ 4fb4d7f45d1cf-6be666408e2sm1702551a12.15.2026.12.10.04.45.47
  (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Thu, 10 Dec 2026 04:46:00 -0800 (PST)
+ Thu, 10 Dec 2026 04:45:48 -0800 (PST)
 From: Mohamed Mediouni <mohamed.mediouni@linaro.org>
 To: qemu-devel@nongnu.org
 Cc: qemu-arm@nongnu.org, Peter Maydell <peter.maydell@linaro.org>,
  Mohamed Mediouni <mohamed.mediouni@linaro.org>
-Subject: [PATCH 10/10] [do not merge]: hack for testing
-Date: Thu, 10 Dec 2026 13:45:45 +0100
-Message-ID: <20261210124545.79727-11-mohamed.mediouni@linaro.org>
+Subject: [PATCH 00/10] Armv8.1-M PACBTI support
+Date: Thu, 10 Dec 2026 13:45:35 +0100
+Message-ID: <20261210124545.79727-1-mohamed.mediouni@linaro.org>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261210124545.79727-1-mohamed.mediouni@linaro.org>
-References: <20261210124545.79727-1-mohamed.mediouni@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::52a;
- envelope-from=mohamed.mediouni@linaro.org; helo=mail-ed1-x52a.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::530;
+ envelope-from=mohamed.mediouni@linaro.org; helo=mail-ed1-x530.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -100,56 +98,59 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-My test environment for BTI so far has been NuttX with the MPS3 AN555 target.
+Based-on: <20261030194318.319310-1-richard.henderson@linaro.org>
 
-Signed-off-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
----
- hw/arm/armsse.c  | 2 +-
- hw/arm/mps2-tz.c | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+Add Armv8.1-M PAC and BTI support.
 
-diff --git a/hw/arm/armsse.c b/hw/arm/armsse.c
-index 8ea4caaef2..8717892bc1 100644
---- a/hw/arm/armsse.c
-+++ b/hw/arm/armsse.c
-@@ -721,7 +721,7 @@ static const ARMSSEInfo armsse_variants[] = {
-     {
-         .name = TYPE_SSE300,
-         .sse_version = ARMSSE_SSE300,
--        .cpu_type = ARM_CPU_TYPE_NAME("cortex-m55"),
-+        .cpu_type = ARM_CPU_TYPE_NAME("cortex-m85"),
-         .sram_banks = 2,
-         .sram_bank_base = 0x21000000,
-         .num_cpus = 1,
-diff --git a/hw/arm/mps2-tz.c b/hw/arm/mps2-tz.c
-index 7f41a74df1..35be9bb9a2 100644
---- a/hw/arm/mps2-tz.c
-+++ b/hw/arm/mps2-tz.c
-@@ -1537,7 +1537,7 @@ static void mps3tz_an547_class_init(ObjectClass *oc, const void *data)
-     MachineClass *mc = MACHINE_CLASS(oc);
-     MPS2TZMachineClass *mmc = MPS2TZ_MACHINE_CLASS(oc);
-     static const char * const valid_cpu_types[] = {
--        ARM_CPU_TYPE_NAME("cortex-m55"),
-+        ARM_CPU_TYPE_NAME("cortex-m85"),
-         NULL
-     };
- 
-@@ -1546,7 +1546,7 @@ static void mps3tz_an547_class_init(ObjectClass *oc, const void *data)
-     mc->min_cpus = mc->default_cpus;
-     mc->max_cpus = mc->default_cpus;
-     mmc->fpga_type = FPGA_AN547;
--    mc->default_cpu_type = ARM_CPU_TYPE_NAME("cortex-m55");
-+    mc->default_cpu_type = ARM_CPU_TYPE_NAME("cortex-m85");
-     mc->valid_cpu_types = valid_cpu_types;
-     mmc->scc_id = 0x41055470;
-     mmc->sysclk_frq = 32 * 1000 * 1000; /* 32MHz */
+PAC uses the QARMA3 cipher and pauth_helper is also
+now used on Cortex-M.
+
+BTI is also supported, although I'm not quite sure if I have full
+coverage/am handling B properly across transitions...
+
+This was tested with NuttX on its AN547 target, with that
+last do-not-merge patch combined with a NuttX Cortex-M85 configuration.
+
+And on the gdbstub integration: Should the gdbstub get the priv view
+instead of the visible one of CONTROL?
+
+Mohamed Mediouni (8):
+  target-arm: tcg: add PAC key MSR handling
+  target/arm: aarch32: add BTI tracking for tbflags
+  target/arm: aarch32: make arm_v7m_mrs_control aware of priv level
+  target/arm: aarch32: add tbflags_invalid
+  target/arm: m_helper: CONTROL and EPSR for BTI
+  target/arm: translate: BTI implementation
+  target/arm: cpu-v7m: expose PACBTI on Cortex-M85
+  [do not merge]: hack for testing
+
+Torbjörn SVENSSON (2):
+  target/arm/tcg: add PAC related instructions
+  target/arm: implement v8.1-m PAC support
+
+ hw/arm/armsse.c               |   2 +-
+ hw/arm/mps2-tz.c              |   4 +-
+ target/arm/cpu-features.h     |   6 +
+ target/arm/cpu.h              |  19 ++-
+ target/arm/gdbstub.c          |   3 +-
+ target/arm/internals.h        |   6 +-
+ target/arm/tcg/cpu-v7m.c      |   9 +-
+ target/arm/tcg/helper-defs.h  |   2 +
+ target/arm/tcg/hflags.c       |   4 +
+ target/arm/tcg/m_helper.c     | 144 +++++++++++++++++++-
+ target/arm/tcg/meson.build    |   2 +-
+ target/arm/tcg/pauth_helper.c |  27 +++-
+ target/arm/tcg/t32.decode     |  21 ++-
+ target/arm/tcg/translate.c    | 245 +++++++++++++++++++++++++++++++++-
+ 14 files changed, 469 insertions(+), 25 deletions(-)
+
 -- 
 2.54.0 (Apple Git-157)
 
