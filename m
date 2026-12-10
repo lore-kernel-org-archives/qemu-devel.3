@@ -1,92 +1,97 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35234606A696
-	for <qemu-devel@archiver.kernel.org>; Thu, 10 Dec 2026 12:50:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C71DD606A31A
+	for <qemu-devel@archiver.kernel.org>; Thu, 10 Dec 2026 12:54:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=WO8QhncS
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QDcWcpyj
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbdYA-0000h2-RY; Thu, 10 Dec 2026 07:47:06 -0500
+	id 1xbdfQ-0006fs-LR; Thu, 10 Dec 2026 07:54:36 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mohamed.mediouni@linaro.org>)
- id 1xbdX7-0000Uk-KM
- for qemu-devel@nongnu.org; Thu, 10 Dec 2026 07:46:13 -0500
-Received: from mail-ed1-x536.google.com ([2a00:1450:4864:20::536])
+ (Exim 4.90_1) (envelope-from <puranikyashaswinsharma@gmail.com>)
+ id 1xbdfB-0006dc-1w
+ for qemu-devel@nongnu.org; Thu, 10 Dec 2026 07:54:26 -0500
+Received: from mail-dy1-x132a.google.com ([2607:f8b0:4864:20::132a])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <mohamed.mediouni@linaro.org>)
- id 1xbdX3-0000wT-Hn
- for qemu-devel@nongnu.org; Thu, 10 Dec 2026 07:46:00 -0500
-Received: by mail-ed1-x536.google.com with SMTP id
- 4fb4d7f45d1cf-6bc91681ccbso727959a12.3
- for <qemu-devel@nongnu.org>; Thu, 10 Dec 2026 04:45:55 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <puranikyashaswinsharma@gmail.com>)
+ id 1xbdf8-0006Mq-S5
+ for qemu-devel@nongnu.org; Thu, 10 Dec 2026 07:54:20 -0500
+Received: by mail-dy1-x132a.google.com with SMTP id
+ 5a478bee46e88-33bf40b0c8bso4457470eec.0
+ for <qemu-devel@nongnu.org>; Thu, 10 Dec 2026 04:54:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796906755; x=1797511555; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=wMp3JAzAzBGBsSLmV9a11JxupBZkBjehjLCEq3DJyiY=;
- b=WO8QhncS4Y295oH33PUx+8dj0aRMv561yYqABa2e/xDiN7TJoqbW71PKxDG6v1N69A
- 4UOurwM/IZso7is14TzeEtu37it0U/O+W5Zc8j78X6ZaFkaF2tUx3Xlb0XjB//1+v7F2
- eDXcSrcnQoy3mGDm+MblBY2yCpwc68NOyKXlzV3ckR38DYXoJm4AvP7gbnTmPvnzksC+
- 85HkR9ZzAb2huy7V0xOi5ql7WFf7mPJrSeRdXYw13+pgOMLLlb6GtZa1KjGulfShcBoB
- 0YHMCrvBts5thTF7Xvy9SKGJf+PgypO6xQyu+ZYE8gvfdRTC2+q+FjlICuIKsMLx90Rx
- Hg4Q==
+ d=gmail.com; s=20260707; t=1796907254; x=1797512054; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=1/JvVwWUyYYFriBGXhddDwoOBQsceuBlLOvPrNQ1STo=;
+ b=QDcWcpyj5+ImbHDYVf0yfHW4b/6Ybpr2d6mu/hKAKmp5ZavOJ+nXN3raShULQKLh3c
+ DR41XqcPE8kUH8raWeDZNnwImTuSE6XLif8zroPi1vq995/wXNXP6yfc6KjgRW8ePg+R
+ U7cpojoMBuSLTUeKguHQUPNM2cCOehSAweiLRDSAvFYnWItFQMsuBJIfu2qxF86hFDzR
+ ICkC5rLMk7YV0L4tHhOOyhGaYz+cptzWgYnPd5OA/ZOBZLs3R2TBCL9pZ/+Yd+fRvNOl
+ R/AZaAxTcMgYos6fDe9SJhrhP8xS4AiPcD/2NXh7xQB0ljLpQJ4l7SEB9GdiT0IkdhDI
+ 9wYw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796906755; x=1797511555;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=wMp3JAzAzBGBsSLmV9a11JxupBZkBjehjLCEq3DJyiY=;
- b=lYjkNKt9h6WM+HoGsHcctRElyrSGSQHFn++eFYq+m7vtPBQ9GTl8onjLxM5uQ1Buf8
- MaRpbRxoCIggy4Ej1OcnICv2QHOioTlHGNV9zaW/6siy8Kc/SiKfkek+6giDs/PkggM7
- d9FX+TrrnfVEhWoF8572xldH/hrvonK5ZrLgtRkWyslgelFU3/idUQgMRYm0HxoLnWGR
- RZn7s0gOX2QSM8bqgOLxb9AqncDFXIgQ8vPMF4ogZELTKxXnMsQWz69c80vYvah8ESRe
- NMv1qPlubXdg7ywx6OjYRGkJhlM50kt/4Y3LXilp7I0uH1E+qrZlxvLIsgN/MA4+3iQv
- zLGQ==
-X-Gm-Message-State: AB4q+uHZ9y/Mp3J7z9XYAF8Sjq/2uSyFL1nm+jF1t8C55M0w0w9AirFr
- AEvXNxJvNQAPCwAzyTp5+28qsOXerDjOimLmPuXjZQJnIMAWon216N2JhKeHLnRXHPgPvJFPtw0
- ciols35U=
-X-Gm-Gg: AZFdTZeNlIH0LlXwaOfyoa5OLC8Y08/xWWY5j2D6m7N9L7d4oEuU1goh8K1Yj6tmeJq
- u9pS6lqpkZ2gHGPxZLFQOAlnAZzCV4SUnyTNpPJB6fbkO2sJpreTvlDcvISR4LGrXqjx/iwGgxL
- mr4YZ9Dvr3fTed/WU+KUDxctGCNVckQ2oeGJsPA1CAJl6pi5/FrBmF13xEnFlCaBO5g+D2WLHDs
- 9/reIGZa7gq8h/30PcDb0gbtgjpDXrxO2i7FXh3sMW8BCJtweFrioQJThug0vNC32eQ74R4MWnQ
- 3NHkZlKx4chpefkmtf6oTy6r7702hIutpDngbqNTytMZ6usT4w+Y+4G9ChhvVYpEQW+rCNtZ01H
- JjY13pquRZELev0DecQT+/CScpS3DJL7Vd0XUSaJy20i3G9o8qPtONuOogV6fxguAlT7dSeRs4b
- RSlbnANy3iDV1g/fFNf32OVVt5SjfRRLkXZCRmOd3w1xDmWfMWsiWA8OXkkWVewiagK16GUeOLF
- ZSeIV6Ce9BerbAKaU5hGgUYthCef7G5Gi6K3EuDHKUljhOeIUp50OIx5c+A3lUGBX/0MU//O+hw
- rSGKKyz7BUCeeGNuDQNkLxiyFnxJBoThUtGaRxCox3jDz2LukomFsZEKk83sIu9FoV6Afju8buI
- REXcrWV98v7dwKPD8s1E7Jkyc7BNKuJ7/2h7lAA3KhWPEBg==
-X-Received: by 2002:a05:6402:234b:b0:6bc:4863:5704 with SMTP id
- 4fb4d7f45d1cf-6be6600f51fmr4128790a12.31.1796906754626; 
- Thu, 10 Dec 2026 04:45:54 -0800 (PST)
-Received: from localhost.localdomain ([46.189.47.18])
+ d=1e100.net; s=20260707; t=1796907254; x=1797512054;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=1/JvVwWUyYYFriBGXhddDwoOBQsceuBlLOvPrNQ1STo=;
+ b=tMQrHzMa0OgMODU0Ciw+epVKOq4VTUQGeJrVIAHRYZL0C40zXlJKAALYCQGd6yeOum
+ JWWmpVT5O7obRMaOLJTmPwSFG760SV/gWUfq132p4EKdRrYZun5ZXvd48X5Nm8T85gCD
+ d9yK0S1LXa1hF6XAmcr6F4pyBlFMPgXkmulLGdFteCuXTzHNOdy8kTF1kcrlFl7nwxos
+ Blwlias6/jqOr6bhFZ1t70VHNUxpLzfhGry+TTcT8c9dPgdiYL07C2KvH2GD9qdGvfZI
+ wHamo1dd77diRDCHuiRROq59pUHaIpnIRE1kmzxP+vtWDaCofRIbCOw8bOgZprCLf5lZ
+ pv5g==
+X-Gm-Message-State: AB4q+uHVNSGPCfWyMGom6xtAsJpNVEIhp4+XThZI4aNl8pcFD4gIog3a
+ zMcHW51CimLJwtATQaV+P6c1krmw+ZyHzr9Ys7SlpUtt2vSMwb2K1Y4gPvsdpIdH31Y=
+X-Gm-Gg: AZFdTZe6ta1waJRZXH6M195uIt3lykAZ9fzp/s9iM46G8eWGin+Q9IRStnhdeRxn5mc
+ qpuvzUqH7loQOjyxxmq3hSKJPN3OHJcD5LxGlr5GEVlskIJZs6ILyHhtdEa+ZeWDvLQNB0ZTWgY
+ hJMCDVSZheIha2PjACEBFz1zskGBCL9bIJcS//xS2+dj1k7oY91T8xZa9nVWQAt+jCNI4hPLGqp
+ iNZjaPdtroNutuLQZdiFfeFgQ7lCvbVF27A+HHTSUwcvyK7e2DgtYPU2Fh6D5V5kbfJEebp+7Hj
+ YoF6kACCbEZjmfcJ82KYt1OuUwqBdbFpuDQ1VHLsWpPTPZDLA9hdWC4266GdQJcYdis+11x77wa
+ GxyjJVLpMZO74PrZPPlOnQFg5+3EmZuGJoDiPKDpz9tpN/EFetDoOrIFxjDCWIxxRvKV7pHlHrF
+ bvmC1asegSQVpdJ1DOPJQZHb6caPf90FnWZW/fUSIZZIjWE9Lk630FqIadD1ZFmmp03MPeg9IVU
+ m1EfeTJnjryN8VuoFUY9DkLwFyh4U2g5uRvWmhsEBT77gzy0Z04XBJ7qvygTrdCo8IMSUfbocZu
+ zWgS4oKkNevF0lGPZwZ9ZXhLDHzXz1sfc813Axmp6/eQenrbvc9Hl+6i+P09tbLs4cvB4Kipww4
+ 7KGsulV2DoPxmYW0M+In3V58SKgnXxHA9qNhc+IX4deFG0q9Ld7XRH1axaoLI6FeTASLytlkMTF
+ lwr1XRO4Uz32IR1EZ92B/QfySt8bRGXqXD68HJPXMgQNG54hy0rAjZWEOD29uZkDOGh4yiZjZWs
+ Js=
+X-Received: by 2002:a05:7301:78a:b0:386:bc42:b5bd with SMTP id
+ 5a478bee46e88-389bc5998bbmr5663680eec.25.1796907254283; 
+ Thu, 10 Dec 2026 04:54:14 -0800 (PST)
+Received: from localhost.localdomain ([2405:201:c40a:d06d:1455:d45:64e8:2744])
  by smtp.gmail.com with ESMTPSA id
- 4fb4d7f45d1cf-6be666408e2sm1702551a12.15.2026.12.10.04.45.53
+ 5a478bee46e88-389bef23c2fsm20404220eec.7.2026.12.10.04.54.10
  (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Thu, 10 Dec 2026 04:45:54 -0800 (PST)
-From: Mohamed Mediouni <mohamed.mediouni@linaro.org>
+ Thu, 10 Dec 2026 04:54:13 -0800 (PST)
+From: Yashaswin Sharma Puranik <puranikyashaswinsharma@gmail.com>
 To: qemu-devel@nongnu.org
-Cc: qemu-arm@nongnu.org, Peter Maydell <peter.maydell@linaro.org>,
- Mohamed Mediouni <mohamed.mediouni@linaro.org>
-Subject: [PATCH 04/10] target/arm: aarch32: add BTI tracking for tbflags
-Date: Thu, 10 Dec 2026 13:45:39 +0100
-Message-ID: <20261210124545.79727-5-mohamed.mediouni@linaro.org>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261210124545.79727-1-mohamed.mediouni@linaro.org>
-References: <20261210124545.79727-1-mohamed.mediouni@linaro.org>
+Cc: Pavel Pisa <pisa@cmp.felk.cvut.cz>,
+ Francisco Iglesias <francisco.iglesias@amd.com>,
+ Vikram Garhwal <vgarhw@gmail.com>, Jason Wang <jasowangio@gmail.com>,
+ Jiri Novak <jnovak@fel.cvut.cz>,
+ Jan Charvat <jancharvat.charvat@gmail.com>,
+ Michal Lenc <michallenc7@gmail.com>, Ondrej Ille <ondrej.ille@gmail.com>,
+ Fabiano Rosas <farosas@suse.de>, Laurent Vivier <lvivier@redhat.com>,
+ Paolo Bonzini <pbonzini@redhat.com>
+Subject: [PATCH v5 0/4] hw/net/can/ctucan: qtest that waits for the result,
+ three RX fixes
+Date: Thu, 10 Dec 2026 18:24:03 +0530
+Message-ID: <20261210125407.8581-1-puranikyashaswinsharma@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::536;
- envelope-from=mohamed.mediouni@linaro.org; helo=mail-ed1-x536.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::132a;
+ envelope-from=puranikyashaswinsharma@gmail.com; helo=mail-dy1-x132a.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
@@ -100,88 +105,125 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Armv8.1-M has BTI, track it using the same
-env->btype as on AArch64.
+Hello,
 
-Signed-off-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
----
- target/arm/cpu.h        | 10 +++++++++-
- target/arm/tcg/hflags.c |  4 ++++
- 2 files changed, 13 insertions(+), 1 deletion(-)
+this is v5 of the qtest for the ctucan_pci device. The priority 0 fix
+of v4 is in master as d639f909a0, so it is no longer part of the
+series. This series is meant for the time after the 11.2 release.
 
-diff --git a/target/arm/cpu.h b/target/arm/cpu.h
-index 439b5f52f9..54e5bde416 100644
---- a/target/arm/cpu.h
-+++ b/target/arm/cpu.h
-@@ -292,7 +292,7 @@ typedef struct CPUArchState {
-     uint32_t QF; /* 0 or 1 */
-     uint32_t GE; /* cpsr[19:16] */
-     uint32_t condexec_bits; /* IT bits.  cpsr[15:10,26:25].  */
--    uint32_t btype;  /* BTI branch type.  spsr[11:10].  */
-+    uint32_t btype;  /* BTI branch type.  spsr[11:10]. M-profile: epsr[21] */
-     uint64_t daif; /* exception masks, in the bits they are in PSTATE */
-     uint64_t svcr; /* PSTATE.{SM,ZA} in the bits they are in SVCR */
- 
-@@ -1593,6 +1593,7 @@ void pmu_init(ARMCPU *cpu);
- #define XPSR_N CPSR_N
- #define XPSR_NZCV CPSR_NZCV
- #define XPSR_IT CPSR_IT
-+#define XPSR_B (1U << 21)
- 
- /* Bit definitions for ARMv8 SPSR (PSTATE) format.
-  * Only these are valid when in AArch64 mode; in
-@@ -1706,6 +1707,7 @@ static inline uint32_t xpsr_read(CPUARMState *env)
-         | (env->CF << 29) | ((env->VF & 0x80000000) >> 3) | (env->QF << 27)
-         | (env->thumb << 24) | ((env->condexec_bits & 3) << 25)
-         | ((env->condexec_bits & 0xfc) << 8)
-+        | (env->btype << 21)
-         | (env->GE << 16)
-         | env->v7m.exception;
- }
-@@ -1741,6 +1743,10 @@ static inline void xpsr_write(CPUARMState *env, uint32_t val, uint32_t mask)
-         /* Note that this only happens on exception exit */
-         write_v7m_exception(env, val & XPSR_EXCP);
-     }
-+
-+    if (mask & XPSR_B) {
-+        env->btype = ((val & XPSR_B) != 0);
-+    }
- #endif
- }
- 
-@@ -2577,6 +2583,8 @@ FIELD(TBFLAG_M32, FPCCR_S_WRONG, 4, 1)          /* Not cached. */
- FIELD(TBFLAG_M32, MVE_NO_PRED, 5, 1)            /* Not cached. */
- /* Set if in secure mode */
- FIELD(TBFLAG_M32, SECURE, 6, 1)
-+/* B: set on BTI-setting instructions. */
-+FIELD(TBFLAG_M32, B, 7, 1)
- 
- /*
-  * Bit usage when in AArch64 state
-diff --git a/target/arm/tcg/hflags.c b/target/arm/tcg/hflags.c
-index c0b47f484e..bfa61ab80c 100644
---- a/target/arm/tcg/hflags.c
-+++ b/target/arm/tcg/hflags.c
-@@ -834,6 +834,10 @@ TCGTBCPUState arm_get_tb_cpu_state(CPUState *cs)
-             if (mve_no_pred(env)) {
-                 DP_TBFLAG_M32(flags, MVE_NO_PRED, 1);
-             }
-+
-+            if (cpu_isar_feature(aa32_m_pacbti, env_archcpu(env))) {
-+                DP_TBFLAG_M32(flags, B, env->btype);
-+            }
-         } else {
-             /* Note that VECLEN+VECSTRIDE are RES0 for M-profile. */
-             DP_TBFLAG_A32(flags, VECLEN, env->vfp.vec_len);
+Pavel Pisa pointed out in his review of v3 2/2 that the test relies
+on a frame that is sent inside the TX_COMMAND write. v4 only added
+comments at those places. v5 waits for the result there. A wait reads
+the state, and while the state is not there it moves the virtual
+clock by 10 us and reads again, up to 100 ms for each frame. The test
+waits for its TXT buffers first and for the receiving core second.
+With the model as it is today, no wait takes a step.
+
+I also added seven tests. Some of the new checks failed on master. I
+compared the model with the hardware sources, and I think that the
+model is wrong in three places of the receive path. I may have
+misread the sources, so each fix is a patch of its own.
+
+  1/4  INT_STAT[RXFI] is never set. Set it while the RX buffer is
+       full.
+  2/4  STATUS[RXNE] stays 1 after COMMAND[RRB]. Clear it.
+  3/4  The qtest, 12 tests.
+  4/4  A frame that is dropped on RX overrun is not counted in
+       RX_FR_CTR and does not set INT_STAT[RXI]. Do both, and add
+       the two checks to the test.
+
+What each fix rests on:
+
+  - 1/4 and 4/4: the RTL of CTU CAN FD at the tags v2.2 (cf6a3c19fd)
+    and v2.7 (b76a8888ec) of
+    https://github.com/Logic-Design-Services/CTU-CAN-FD. The commit
+    messages give the files and lines.
+  - 2/4: the datasheet v2.7.0 only. I did not read the RTL for RXNE.
+
+I am least sure of 4/4. The datasheet does not describe that case, so
+the patch rests on my reading of the RTL alone. It is last, so it can
+be dropped without a change to the test patch.
+
+Results on master 1774f2209b91, the same for x86_64 and i386:
+
+  master + 3/4          10 of 12 pass. The two rx_fifo_full tests
+                        fail: "after frame 512 of 512, RXFI is 0".
+  master + 1/4 + 3/4    11 of 12 pass. rx_fifo_full_overrun fails:
+                        RXNE reads 1 after RRB.
+  master + 1/4 to 3/4   12 of 12 pass.
+  the same + the test
+  part of 4/4           rx_fifo_full_overrun fails: RXI reads 0
+                        after the dropped frame.
+  master + 1/4 to 4/4   12 of 12 pass.
+
+The series applies without change on master 7223ad1c9b (11.2-rc4).
+There 12 of 12 pass on x86_64 and i386 as well.
+
+With the whole series I also ran:
+
+  - the suites qtest-x86_64 (68 ok, 0 failed, 4 skipped) and
+    qtest-i386 (69 ok, 0 failed, 3 skipped), and flexcan-test on arm
+  - a big-endian host: an s390x container under user-mode emulation,
+    x86_64-softmmu target only, 12 of 12
+  - checkpatch: 0 errors, 0 warnings on the four patches
+
+Not run: a big-endian machine that is not emulated, the q35 machine,
+a real CTU CAN FD core. The test reads INT_STAT only and does not
+check the interrupt line. It does not write BTR and BTR_FD, because
+the model drops those writes.
+
+One question. When the bus model takes time one day, will it run on
+QEMU_CLOCK_VIRTUAL? The waits step that clock. As a check I ran both
+versions of the test on a private experiment in which a frame takes
+its bit time on the virtual clock: v4 passes 0 of 5 tests there, v5
+passes 12 of 12. That experiment is no proposal for the bus.
+
+The test code changed, so I did not carry Pavel's Tested-by and
+Acked-by from v4 2/2.
+
+Thank you for the review of the earlier versions.
+
+Yashaswin
+
+v5: Wait for the result at the places that Pavel Pisa marked. Seven
+    new tests. Three fixes that the new tests led to. Drop the
+    priority 0 fix, which is merged. Drop Pavel's tags from the test
+    patch because the test changed.
+v4: Comments in patch 2 about the time on the bus (Pavel Pisa). Add
+    Tested-by and Acked-by from Pavel Pisa to both patches.
+v3: Add the qtest as patch 2. No change to patch 1.
+v2: Use the unset buffer index to recognize the first candidate and
+    leave the priority types unchanged (Pavel Pisa).
+
+v4: https://lore.kernel.org/qemu-devel/20261130143015.98626-1-puranikyashaswinsharma@gmail.com/
+v3: https://lore.kernel.org/qemu-devel/20261130111155.17021-1-puranikyashaswinsharma@gmail.com/
+v2: https://lists.gnu.org/archive/html/qemu-devel/2026-11/msg05510.html
+v1: https://lists.gnu.org/archive/html/qemu-devel/2026-11/msg05509.html
+
+Yashaswin Sharma Puranik (4):
+  hw/net/can/ctucan: set RXFI while the RX buffer is full
+  hw/net/can/ctucan: clear RXNE when the RX buffer is released
+  tests/qtest: add a test for the CTU CAN FD PCI device
+  hw/net/can/ctucan: count a frame dropped on RX overrun and set RXI
+
+ MAINTAINERS               |   1 +
+ hw/net/can/ctucan_core.c  |   9 +-
+ tests/qtest/ctucan-test.c | 948 ++++++++++++++++++++++++++++++++++++++
+ tests/qtest/meson.build   |   1 +
+ 4 files changed, 956 insertions(+), 3 deletions(-)
+ create mode 100644 tests/qtest/ctucan-test.c
+
+
+base-commit: 7223ad1c9ba358d5ead37c5b536061dfe2b3257c
 -- 
-2.54.0 (Apple Git-157)
+2.56.1
 
 
