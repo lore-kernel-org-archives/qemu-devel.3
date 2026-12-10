@@ -1,60 +1,61 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D474606A31A
-	for <qemu-devel@archiver.kernel.org>; Thu, 10 Dec 2026 13:01:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F3D5606A31D
+	for <qemu-devel@archiver.kernel.org>; Thu, 10 Dec 2026 13:01:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=aiD2tmG+
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ADvWWx9X
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbdkn-0003nL-8j; Thu, 10 Dec 2026 08:00:09 -0500
+	id 1xbdke-0003OO-EH; Thu, 10 Dec 2026 08:00:00 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xbdkj-0003hG-Vs
- for qemu-devel@nongnu.org; Thu, 10 Dec 2026 08:00:06 -0500
+ id 1xbdkc-0003Hk-G1
+ for qemu-devel@nongnu.org; Thu, 10 Dec 2026 07:59:58 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xbdkg-0004Gh-Oc
- for qemu-devel@nongnu.org; Thu, 10 Dec 2026 08:00:05 -0500
+ id 1xbdka-0003rD-TS
+ for qemu-devel@nongnu.org; Thu, 10 Dec 2026 07:59:58 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796907602;
+ s=mimecast20190719; t=1796907596;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=xcaL3eR82FrkBjGLFpjEJg/kdwugZQX01518yQIx9hM=;
- b=aiD2tmG+nZqVOmEvwDHzPkbi3DrYgIWPFSOJY+J8g/pnvbXEQ0Fiz+dwViyWVyXdIV4GMq
- s4L/38SXPWZkUr6L/FloKUu2zl81JCywpK+l9+ssIsJhJRBQm2WDHf9Z/LI0e+5zH13xFq
- MRSwEUKlY9jZWFVg+ov/2N2LjoVY+hs=
+ bh=oN1XVadAYNj4269MEFzcE+GxcE4QFbIgFKdFL2tqb00=;
+ b=ADvWWx9XZt3kMip4Ga+wls7uvD8RX0A5vo2ZJSgMhdwTuyObDudka3/r8zX6QKA0xD4QIs
+ hdh/Mq6CDQOLu6v60dLPf8NHCGCQd3NdhiJDxweJoGKMDC6gJ1p+ixogkZvKZblZFoHpn4
+ EuWt26pJb5fiBXXBUIpyK15mQl7YQGM=
 Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-324-75o9hGPDPyyyj1vuDeoyGg-1; Thu,
- 10 Dec 2026 12:59:57 +0000
-X-MC-Unique: 75o9hGPDPyyyj1vuDeoyGg-1
-X-Mimecast-MFC-AGG-ID: 75o9hGPDPyyyj1vuDeoyGg_1796907596
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-412-qjIUekeQOfOY7JsKChZowg-1; Thu,
+ 10 Dec 2026 12:59:51 +0000
+X-MC-Unique: qjIUekeQOfOY7JsKChZowg-1
+X-Mimecast-MFC-AGG-ID: qjIUekeQOfOY7JsKChZowg_1796907590
+Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
  by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id A19B21800540; Thu, 10 Dec 2026 12:59:56 +0000 (UTC)
+ id 1B53F183453B; Thu, 10 Dec 2026 12:59:50 +0000 (UTC)
 Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com
  [10.4.224.30])
- by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 798461956056; Thu, 10 Dec 2026 12:59:55 +0000 (UTC)
+ by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
+ id 5D0E71955F65; Thu, 10 Dec 2026 12:59:48 +0000 (UTC)
 From: =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>
-Date: Thu, 10 Dec 2026 16:59:07 +0400
-Subject: [PATCH v8 11/22] docs/interop/vhost-user-gpu: document socket lifetime
+Date: Thu, 10 Dec 2026 16:59:05 +0400
+Subject: [PATCH v8 09/22] contrib/vhost-user-gpu: validate the GET_EDID
+ scanout id
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261210-issue-4848-v8-11-a95201970bb0@redhat.com>
+Message-Id: <20261210-issue-4848-v8-9-a95201970bb0@redhat.com>
 References: <20261210-issue-4848-v8-0-a95201970bb0@redhat.com>
 In-Reply-To: <20261210-issue-4848-v8-0-a95201970bb0@redhat.com>
 To: qemu-devel@nongnu.org
@@ -62,27 +63,25 @@ Cc: Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>,
  Dmitry R <rdmitry@taktcycles.com>, 
  =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>, 
  "Michael S. Tsirkin" <mst@redhat.com>, 
- Stefano Garzarella <sgarzare@redhat.com>, 
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, 
- vhost-user@lists.linux.dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1739;
+ Stefano Garzarella <sgarzare@redhat.com>
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1227;
  i=marcandre.lureau@redhat.com; h=from:subject:message-id;
- bh=RrJcCVVxxvfFEwvKTtX5Lcsr+JzfC7I72DKxGImBBgg=;
- b=owEBbQKS/ZANAwAKAdro4Ql1lpzlAcsmYgBrGqIku4t+ZlymCEFUavIUu8brdoP+3pQmMP4uk
- iJxjhgPxLSJAjMEAAEKAB0WIQSHqb2TP4fGBtJ29i3a6OEJdZac5QUCaxqiJAAKCRDa6OEJdZac
- 5WfzD/49Vpl/mFyJPBoJsCjlZu0KgnqkE7JEBufjriYRYClTyIAq4Pv+DFtiABWeTtwq/FPwtEk
- FSVq//3sBmglitQlkUgQt/YgPnbTIGMSUwYzF/nmDkpdmAuG2Rssf8YX1gv2GL7apjzECWhtm3J
- hUN7P4OqoenjY7CwJ86COfZKsqA/e9iHOj+J7Ao9NvJG94sbPtSRW37/aPKIIjfVAUY1LMCEotv
- Twn9KsZmfnReZT3UJov3SVRPftRSnWuVtt99fIi7LzkFCynEIfOTDSUBKi/IqlLeNmpxkG595SI
- uwmwHUZJ6Tk00KOFu3MHiaGVdM/72omC9G4Pdhtd5c+ncIBEaK3TbJlmi1awKwB9cz+HpPLneGf
- dONgY/o9YcnOIO5T90ydDiFawxtYD3R0LRRUqhE19iqwi1CV19HU1skHGspiDfr75UfhKOzag7p
- 2dNDr+FQCgg4UxyjsJm4wYr910CjkM9lmdc6qJhpeK+6Y3Soau1WHdFfu+K5DzHclRLuEdNmxNG
- x08beMV56h9thhLdKw5Tznc/N+zOpVIKhT/MJ6JD63WT/3iytK4A7Ehi+lEpCkKDtvR2AV4MYyr
- rQs5UKU2kJrY3d71x72rIUiGUlnzwzmYIWVK+kI5/FSB0WXrQqIoyYQwiiNZwJJYbJT085YoH5g
- k1aS9SB9VKIJ72A==
+ bh=RWMJ5RJoPVn5NApDxfqbZxapZYp+y2Id4yDDyThd/ps=;
+ b=owEBbQKS/ZANAwAKAdro4Ql1lpzlAcsmYgBrGqIj5O8Wfkh6ROelmG+TWhtCuhyqtSWsiSZCN
+ 6nEGuutwquJAjMEAAEKAB0WIQSHqb2TP4fGBtJ29i3a6OEJdZac5QUCaxqiIwAKCRDa6OEJdZac
+ 5XllD/9WjwGbPqNv1LrnxNUzl0ls2VD/3X3ZD8Q2FsTPIxfWcfMX6GWUz7MCiLsrNEf4rcJ1Gdu
+ lcW9HZD04yAdxZ/4HSNAc8qDFMtomC1QuNv5eoY3qUJgw3Pu5B1Tvl6pYf/RhQfm/jehSHjfuqv
+ lOePwC8UI/NtYjsN6s/CmlDJjGZo6vAczoBlsK8F/PiQKJOuTsPf6vX6Ky50KBgnnuuwbq/hhDc
+ cJ/tai2zodFv6DHhXzodegt4h+OKl5U2/jJbWnhCqqgUJ5pdcxyBg/ttGDXp7hBEh/T4uTFacqc
+ 5QSrJxATBeXIKSD/Nto5nu/NMXoQkaVJpqRFwd9x4JFLx+JHn/SAV2A1LyIVXlMbmYJ6+gNxbxR
+ 3Yk2Q9JAVI7KhuGqFhPnh3nn3yoat0sqygHBoVnRsqyGUxIIIaknvULqRbEytxsAJ3Ro0p2Kzu9
+ Pj7PtDkoTdEcNtvlvOE51KHtokk4ni8/kINpRanHKd9Sb8WgWFWONPgpYxHOYeGUZiwlRxjqwHk
+ 50nrmylff7VN0uGF9F79Xz7HohmtiOKH5JrzvO1/RyYxYqaXm7TXjQrTFTfY1O2VGB2v0LObScl
+ RaMDTFMG4b5aybYLWeh0BxJRBkchOB411vsn15o7wu2XV6rigCVwFey8uc/UJ8X4k9daHM1gw/l
+ gmEUcQQuKc9opqg==
 X-Developer-Key: i=marcandre.lureau@redhat.com; a=openpgp;
  fpr=87A9BD933F87C606D276F62DDAE8E10975969CE5
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 Received-SPF: pass client-ip=170.10.133.124;
  envelope-from=marcandre.lureau@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
@@ -111,48 +110,33 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The protocol does not say whether VHOST_USER_GPU_SET_SOCKET may be sent
-more than once, nor what happens to outstanding replies when the device
-stops. QEMU sends a new socket on each device start, and a front-end
-may also keep the socket across a restart, so the back-end has to
-replace the socket and discard stale replies.
+The guest scanout id was forwarded to the front-end unchecked, and a
+front-end that does not reply to an invalid id stalls the control queue.
+Reject it with VIRTIO_GPU_RESP_ERR_INVALID_PARAMETER before sending the
+request, like set_scanout does with VIRTIO_GPU_MAX_SCANOUTS.
 
-Document both cases.
-
+Fixes: c06444261e20 ("contrib/vhost-user-gpu: implement get_edid feature")
 Signed-off-by: Marc-André Lureau <marcandre.lureau@redhat.com>
 ---
- docs/interop/vhost-user-gpu.rst | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ contrib/vhost-user-gpu/vhost-user-gpu.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/docs/interop/vhost-user-gpu.rst b/docs/interop/vhost-user-gpu.rst
-index 6e65a1b78741..0c9aafb1b46e 100644
---- a/docs/interop/vhost-user-gpu.rst
-+++ b/docs/interop/vhost-user-gpu.rst
-@@ -187,6 +187,24 @@ New messages and communication changes are negotiated thanks to the
- Communication
- =============
+diff --git a/contrib/vhost-user-gpu/vhost-user-gpu.c b/contrib/vhost-user-gpu/vhost-user-gpu.c
+index 9052215d206d..f1c98b6a39d5 100644
+--- a/contrib/vhost-user-gpu/vhost-user-gpu.c
++++ b/contrib/vhost-user-gpu/vhost-user-gpu.c
+@@ -481,6 +481,11 @@ vg_get_edid(VuGpu *vg, struct virtio_gpu_ctrl_command *cmd)
+     VUGPU_FILL_CMD(get_edid);
+     virtio_gpu_bswap_32(&get_edid, sizeof(get_edid));
  
-+Socket lifetime
-+---------------
++    if (get_edid.scanout >= VIRTIO_GPU_MAX_SCANOUTS) {
++        cmd->error = VIRTIO_GPU_RESP_ERR_INVALID_PARAMETER;
++        return;
++    }
 +
-+The front-end may send ``VHOST_USER_GPU_SET_SOCKET`` more than once,
-+for example on each device start. The back-end must then stop using the
-+previous socket, including any reply it was waiting for.
-+
-+A new socket resets the protocol state: no protocol feature is
-+enabled, and the scanouts, DMABUFs and cursor set on the previous
-+socket are dropped. The back-end must negotiate the protocol features
-+and set the scanouts again on the new socket before updating them.
-+
-+When the device is stopped, the front-end may close its end of the
-+socket or keep it for the next start. If it keeps it, replies to
-+requests sent before the stop may still arrive after it. The back-end
-+must consume and discard them, so they are not taken for the replies to
-+later requests.
-+
- Message types
- -------------
- 
+     VhostUserGpuMsg msg = {
+         .request = VHOST_USER_GPU_GET_EDID,
+         .size = sizeof(VhostUserGpuEdidRequest),
 
 -- 
 2.56.1.663.g77904e546de3
