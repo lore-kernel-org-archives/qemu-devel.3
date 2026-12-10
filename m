@@ -1,91 +1,129 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95CA9606A329
-	for <qemu-devel@archiver.kernel.org>; Thu, 10 Dec 2026 04:51:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2041606A31A
+	for <qemu-devel@archiver.kernel.org>; Thu, 10 Dec 2026 05:51:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=wnUVxpuq;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=aMWI3sz3
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nongnu.org;
-	 s=lists1p-gnu-org; h=From:In-Reply-To:MIME-Version:References:Subject:To:
-	Date; bh=pIXLPxn5HajxidEOMY1Gt+x3yGTPdjI/po3vPH4Gb5I=; b=wnUVxpuqg4c7qatJqHyf
-	9IVQGrcWAUyLi0K5Lk9F60WFPrEPRlvoS2MtdhpChPDpUg8wJ4Md2HuMcb46CNHo7s5yMIJQsvuX0
-	p/w9obn+M0ibE3YsRfTuIC73oVe2XL5Hv63hZFdjvu5hYSjWD4GSLjClHMqyC4dQU2GgE1IEonOKJ
-	P3kewslFtYfEScqqz5kTBOQi8spM1TdTM1C02nzcxX6LCsgMocOgH5fI3LtX+IKD/ruBu+qH18CdW
-	d51xU8EvynN4lD+TU6XbgSlKubteZ1dpJRm+6cNULJ9v2F+Kye31RqQYoYBLAdaybTofk+/Rtw3oE
-	iHxfZU0VHv6y2w==;
+	dkim=pass (2048-bit key, unprotected) header.d=processmission.com header.i=@processmission.com header.a=rsa-sha256 header.s=selector1 header.b=iW0V+BJD
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbW7Y-0006Xw-5j; Wed, 09 Dec 2026 23:51:08 -0500
+	id 1xbX2w-0005fD-Fa; Thu, 10 Dec 2026 00:50:26 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <enju.kohei@fujitsu.com>)
- id 1xbW7V-0006XM-L1; Wed, 09 Dec 2026 23:51:05 -0500
-Received: from esa4.hc1455-7.c3s2.iphmx.com ([68.232.139.117])
+ (Exim 4.90_1) (envelope-from <chao.liu@processmission.com>)
+ id 1xbX2u-0005eg-JS; Thu, 10 Dec 2026 00:50:24 -0500
+Received: from mail-japanwestazlp170120003.outbound.protection.outlook.com
+ ([2a01:111:f403:c406::3] helo=OS8PR02CU002.outbound.protection.outlook.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <enju.kohei@fujitsu.com>)
- id 1xbW7U-0003WO-3p; Wed, 09 Dec 2026 23:51:05 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
- d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
- t=1796878263; x=1828414263;
- h=date:from:to:cc:subject:message-id:references:
- mime-version:in-reply-to;
- bh=xLmrszLNi+oRCXlAD8TXsAXXyFW/3iLwrUxUXCSx3DQ=;
- b=aMWI3sz3mP2aTSjZRUu8pMbC76y0r1JCyMx8CepBSyEfLyIkC1N6u1xA
- Luw5HhKqaHBvm+hWSkAGZqAbD/eGGgzYFXYtFsRNb88DfsVYEdsZxFzs/
- 49UxXZH7+2XbmkYpPTBPqbvMX5QQ5INt71K6YgCowcXO8i0UFhxVH6Efj
- 006FWUznRyHLWik16mcE0td60g54UTEnYe9aYlRd/vzS6SksNf+q6Fcvm
- iSqNAn/VLdYlSMmuHyW/mNWLPfRpZ3vtoY2SMokyQ+U/18kdGJ5dPfBXO
- CFXqqEQqPBo/NnhcZQb2q9aRJxup67KHdn79G8FIFuYyKV4xfum9GW70C w==;
-X-CSE-ConnectionGUID: c3L12mxpTOSuI6ZRN+jwOA==
-X-CSE-MsgGUID: akzp7sJER/qS391tox24PQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="264434541"
-X-IronPort-AV: E=Sophos;i="6.29,89,1794841200"; d="scan'208";a="264434541"
-Received: from gmgwnl01.global.fujitsu.com ([52.143.17.124])
- by esa4.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 13:50:59 +0900
-Received: from az2nlsmgm4.fujitsu.com (unknown [10.150.26.204])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by gmgwnl01.global.fujitsu.com (Postfix) with ESMTPS id 8830D1000342;
- Thu, 10 Dec 2026 04:50:59 +0000 (UTC)
-Received: from az2uksmom3.o.css.fujitsu.com (unknown [10.151.22.205])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by az2nlsmgm4.fujitsu.com (Postfix) with ESMTPS id 4383F100085F;
- Thu, 10 Dec 2026 04:50:59 +0000 (UTC)
-Received: from FCCLS0092175.localdomain (unknown [10.8.223.187])
- by az2uksmom3.o.css.fujitsu.com (Postfix) with SMTP id 02B4A1001757;
- Thu, 10 Dec 2026 04:50:53 +0000 (UTC)
-Date: Thu, 10 Dec 2026 13:50:51 +0900
-To: Mathieu Poirier <mathieu.poirier@linaro.org>
-Cc: berrange@redhat.com, kchamart@redhat.com, 
- pierrick.bouvier@oss.qualcomm.com, peter.maydell@linaro.org, mst@redhat.com,
- cohuck@redhat.com, 
- pbonzini@redhat.com, eblake@redhat.com, armbru@redhat.com, 
- lorenzo.pieralisi@linaro.org, gshan@redhat.com, michael.roth@amd.com,
- qemu-devel@nongnu.org, qemu-arm@nongnu.org, kvm@vger.kernel.org
-Subject: Re: [PATCH v7 14/24] target/arm/cpu: Don't adjust virtual counter
- for Realms
-Message-ID: <axouo0DNujlCJTQ5@FCCLS0092175.localdomain>
-References: <20261209201627.358877-1-mathieu.poirier@linaro.org>
- <20261209201627.358877-15-mathieu.poirier@linaro.org>
+ (Exim 4.90_1) (envelope-from <chao.liu@processmission.com>)
+ id 1xbX2s-0000XF-L6; Thu, 10 Dec 2026 00:50:24 -0500
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=zS3OGJxIZGGHwjXHwW2lcFprMp6VW+uegUXwYLPypbauwwmpPRB3ERWy04MY72V8nX7CzpPagZd/JCLGTSKan9FQ0lSb6gk1DBujh1wLJQpRvC8ixc9gxij/fsMW/Wtos+zfV+RtDyl5EN/Gai0/T89a7FQ3hDz4uAtPC+sT6vHljuLxaUA9QT7Bacslw/TmgeGlnZ2fLsKWjEmDw6gf5v3Ek79GsOpUun9Tp5yCCsDbZ+pa+x3SOSusLEsSW2mcSZlpoy1eFrXRy8znpRBjUTLXEi0PAaucoJb9C8teqBdOa0oA7qr7RZPzvtuyURtGs438e18P+QAX+D6Dao+gBg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=6Cec+QpOZgONlROOR5/zMDDGzOYXDysYiwnER99D/MY=;
+ b=aMqvk7h0gqd2epjgeo7zvlsmcCI7pAbrKJ9jebViauNpU/gSKsp1T7Ga1YDKkzVc84LBUWPJKVIdH00+ED/NYJ980s+G2NUBkNEuBg++dSfyGYXrCt2tGhMMokYawh7VM7MiQ1iynGCJdyaICknstW0LLSdN6t1O4cZhPmxjwwcJC7gBGELuZlFAdF/0ZRlbm7SEZ2FFd3BlBqnd9YN1YQ8ZvgF0j1mcBuRQ7DG/MCTBLLPMKjp/R9ZK26ISinJu2K15Vv3+rw4CkXvB/y+REjqupsMfGKrKDvQyxxlpHKGfL28k93X/CD3zb0vTdy25qQE33WbSudX1BRaU7giwDQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=processmission.com; dmarc=pass action=none
+ header.from=processmission.com; dkim=pass header.d=processmission.com;
+ arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=processmission.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=6Cec+QpOZgONlROOR5/zMDDGzOYXDysYiwnER99D/MY=;
+ b=iW0V+BJD7V3lCCE1uyMAvTfdN5Es6hQiZMKSF0/DPHLrZZTY68Org3AD+6KOjFT/xXj+pdvqtaH8UdygnthW/6Mgi8H3akkv1KzdQmdHGqmCU2m4uogAAa6esTq7a+JAM6yooBY0h2HNcDFMa80NC0Z2edrLuoSeriayrA1xx0gapkJVnjWjblnRN6ajgPXHlC9Tm2uws3Jpo2FmRnTzUPEBDHUEA/908z3PlrGa5bhBMYQjpoRN9j1+oIAIwWocULm0/4RqYqtgiSwxmdbVDvhEM0DbS81m1wohlZLiQouCVleEXyKwjuwKJ5YUIzHxnN72zTiZTkSubkPGk4qSyA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=processmission.com;
+Received: from TYNPR02MB9351.apcprd02.prod.outlook.com (2603:1096:405:3d0::15)
+ by TY0PR02MB6857.apcprd02.prod.outlook.com with HTTP via P2P;
+ Thu, 10 Dec 2026 05:50:15 +0000
+Received: from TYNPR02MB9351.apcprd02.prod.outlook.com
+ ([fe80::e5f3:5fb7:3d29:5934]) by TYNPR02MB9351.apcprd02.prod.outlook.com
+ ([fe80::e5f3:5fb7:3d29:5934%3]) with mapi id 15.21.0709.009; Thu, 10 Dec 2026
+ 05:50:15 +0000
+From: Chao Liu <chao.liu@processmission.com>
+To: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Cc: Chao Liu <chao.liu@processmission.com>, qemu-devel@nongnu.org,
+ qemu-riscv@nongnu.org, alistair.francis@wdc.com, liwei1518@gmail.com,
+ zhiwei_liu@linux.alibaba.com, Palmer Dabbelt <palmer@dabbelt.com>
+Subject: Re: [PATCH 01/12] target/riscv/csr.c: make htinst writable
+Date: Thu, 10 Dec 2026 13:49:58 +0800
+Message-ID: <20261210055000.68819-1-chao.liu@processmission.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261210000118.1212-2-daniel.barboza@oss.qualcomm.com>
+References: 
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: PH0PR13CA0014.namprd13.prod.outlook.com
+ (2603:10b6:510:343::14) To TYNPR02MB9351.apcprd02.prod.outlook.com
+ (2603:1096:405:3d0::15)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261209201627.358877-15-mathieu.poirier@linaro.org>
-Received-SPF: pass client-ip=68.232.139.117;
- envelope-from=enju.kohei@fujitsu.com; helo=esa4.hc1455-7.c3s2.iphmx.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+X-MS-TrafficTypeDiagnostic: TYNPR02MB9351:EE_|TY0PR02MB6857:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 35a29aa5-af8b-4ec6-8188-e52abfdaf45f
+request-id: e910fe28-9757-425c-1a32-08df56817695
+X-MS-Office365-Filtering-Correlation-Id: e910fe28-9757-425c-1a32-08df56817695
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|376014|1800799024|366016|23010399003|22082099003|260925021911599003|260925021311599003|260925022911599003|261021121427099003|261026140227099003|10067099003|261009223027099003|261102123227099003|261022105027099003|261028144727099003|261026121527099003|18002099003|56012099006;
+X-Microsoft-Antispam-Message-Info: wddUF2Y1ZGlXMjW4AO6gq5/MwclcGBTtge6nrnyR9F92jQr0pegtUBr3o4uufXxC+GJ78wPXS53Hm3oOPsJf4YdxAA6Km/k0WaOzJDRX5IoSaVr2HtA92n8IA7rEighiSj7fGePw4Lh7Ax+xvGLgBxuKXz6E4HmgR7yfwiCZoh54QJRFl+YA5kv8I57F2wfVjjOffmb+JTuxwUSfqOu+IjofqX/4U7aOPNhWA2vANCo7jLIESG+5qf74+FLMSY5f2o3+TjyWvLrX63hrHKv4VLUdsjX8B18MB83WCAzyic2rMiXLKWss/cdIZlFykRmU1aM9sIA23xUV9Jb1mcvPKXmGTB5sNNuH1xRbddAAG+o0vZNate5JJfssU0SXdWr4+zcZSE12qzzCNKcjzDrsk5JndKU5DXDNQGJGOY1QWoR252l4tKfgNn8AI6yF9ScuheEGCn/JAN1pZ9gvz7Dkbyx5BHT/RftShm/x6TEy8BWFZI6hEA5BZ69ql0NDyp+r8WaecQlUNcTjJhgM636BoexOuYQvF25H6svnd4Gv9yW/k1J7bNLu+OqmdP4r9MkqErr9eO4Uwefrp+aVUbzNTA1Y1bIegPh3PiuuADDV5zGgEn5+nkK1vpU2pFfuBubXwEjL5FXgIm9h7a7W+zrTateSX1G2JJtwgDqh9P1ytho=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
+ SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(22082099003)(260925021911599003)(260925021311599003)(260925022911599003)(261021121427099003)(261026140227099003)(10067099003)(261009223027099003)(261102123227099003)(261022105027099003)(261028144727099003)(261026121527099003)(18002099003)(56012099006);
+ DIR:OUT; SFP:1102; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?4oGLbl87xhxXVAfiSLGt5b2Q9c4cxDXsDr3KxPV97yfdw3AicDmt42lMLG//?=
+ =?us-ascii?Q?I18OTHdg04h/jXNBJd0o7ZPIIb0hl0LQTXStdOXY4d6k//YPpZL3JyCme3US?=
+ =?us-ascii?Q?5lV4FEvEqYMVDcgA3rgxp70HzR7Dg84a6fneUnLPS0GFzLPeEWVJjKe7zBnh?=
+ =?us-ascii?Q?B2SHADSbSngtn77N2Pw2jkTdYnkmDV63J3L1b9HdLwRmCfK9yGoZfVjwwtR5?=
+ =?us-ascii?Q?EkOYAZYLT/hbZXstgirMSpWdohSR/Tq89GpQXUQRpdBbPfyGhH8vcq3dCqW3?=
+ =?us-ascii?Q?BpdhsLHT7dA42tvzpbzoWCl1cNl46ukEyvsvUwCjM84zrqFbzjVNKniUFfms?=
+ =?us-ascii?Q?UhknyNPggnAD/0xb5jC8hKry+Umqxhi7K5xv7WbsoSsgDVbzmetUeHezSOyn?=
+ =?us-ascii?Q?5iK6bNJ3zb6Zyf9LqBbVjwa2TjS+YKh5jg/ZGaHbUzLoIa8mVjxVayPzhGkQ?=
+ =?us-ascii?Q?4rfTaFX0JZ9Qb/Ulco3tAtFI2k8s/mF5uOU2fR5m9G2ghJ3FDC+9klv+qqQe?=
+ =?us-ascii?Q?57sxoZb4zR+9I5bI+ViOa14Dmh3C/SecSUznKgcG0n7vAeevj6NgarWEXrG8?=
+ =?us-ascii?Q?pg6Go9kGRWZtwRY6Pg5gibJnyvfptjJg1RZ01j7TCH/oZh7Z6hLYNV89HcAa?=
+ =?us-ascii?Q?VDaivzha39fmroFmHriBzKbcg+i9VAO25Cebk3bClRqDABRjq7WqTBB5qZnD?=
+ =?us-ascii?Q?dG7iRd2pJ3PDKyajRP/UnyOWGZJqhZx38CsV+QxBX0wHtkrGUQVbjqWvIRlP?=
+ =?us-ascii?Q?nHo7ZeTrCZVbyKpSY/2mskhHUyGoaBwxJhoT9w1BJYV2AcphCtveRGsvre3B?=
+ =?us-ascii?Q?cLU7s0f6jPkiP2ddottEa0RyjvwAyyysOl/sEynwQiNqfV26EBy+1NVbuGVE?=
+ =?us-ascii?Q?8KHDi/3+6VbCksZCJFWx3vbB+kTtg2EyHjJaG/KNuv91fFtH28JSOO4AUMr1?=
+ =?us-ascii?Q?3MIM9XSbc9pvmFZiu2f1cT+IiWxZMo5G2UctyyZEpHMDWymP2qIFYB1M6EiO?=
+ =?us-ascii?Q?MZUChC12p72qK0G1JxOjbVaH8yiiq0SzH7/vAiPVaFuSwdnOoVQBSsoRyffL?=
+ =?us-ascii?Q?BhT4cU89GAUQ2tGER3cPLb19qUEQHapB5tOwhkXUDg3ofMKw7ifK4XPUCEnG?=
+ =?us-ascii?Q?vQ/6IYvznNsqDB2jYclovmzKqgsPp4RRF9K4THX+YHTHw0Ht0tuLUvrmNecY?=
+ =?us-ascii?Q?9IA28q+28Cjln+f9JO2OXChwprUV/IBIH0lxz01GISfOQeuqFkx48qO9uDX9?=
+ =?us-ascii?Q?/g/sEzOxbFnaoGn2mXC7uqmQWneJWSVHA21cw9qAm2lIBcDNp6CICMcmreq0?=
+ =?us-ascii?Q?TQmYRhLwVZEvfeuPgfo002JptoRN0FlFfzQLn+AbEYfcEIHH+orB0b5+8pSu?=
+ =?us-ascii?Q?lblWslNJOMpSNMofIXm+6L4ONiqbdOmhbUPg5Zr1TDAn0NZKN/jP01LZfdcc?=
+ =?us-ascii?Q?kyWrydxpUt20pj/s9a+u1icnwdLyqgR9BIUY2soayRVZMlE4OFgW0WzMW3Uo?=
+ =?us-ascii?Q?/mk3vcvV2OBmRnTGMMQKar6aPWbuuPmPeAh2bVQ+OnfykUPFxStt+mCRcWjd?=
+ =?us-ascii?Q?hDg60kyKRihoD3fzskFEO+YOLwVTSnaGayXb1sZoojCNg5TgXe+4A1XDO/2b?=
+ =?us-ascii?Q?F0v0VUYwB/KfZ85ET28ZZCezaAxvMonALy3rWK7ZVZgXBmTNheI/zVgqcSmD?=
+ =?us-ascii?Q?Rb5JZPdwAkoBdcfopcnm/Z6oFPvpL+DMqO7iBTt9Q0xMRcLDd5kLAQH8J3Gp?=
+ =?us-ascii?Q?Gwbjm93C3TKplC0+xnKF3/Hnqn86E2A=3D?=
+X-OriginatorOrg: processmission.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e910fe28-9757-425c-1a32-08df56817695
+X-MS-Exchange-CrossTenant-AuthSource: TYNPR02MB9351.apcprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 05:50:15.1773 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: e0544bf7-9765-4630-ab69-0b266dc2169c
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: ZXygrenrffhYgZGZJdYAMcFtlS76hk3lM497oUmu/Ta+EZtuF/jfevFqmT9bIpsZXos23e3VSeX+8PocMJOOkj9Pf+cKY73qP9tqERg/qKg=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY0PR02MB6857
+Received-SPF: pass client-ip=2a01:111:f403:c406::3;
+ envelope-from=chao.liu@processmission.com;
+ helo=OS8PR02CU002.outbound.protection.outlook.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_PASS=-0.001,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -97,52 +135,130 @@ List-Post: <mailto:qemu-devel@nongnu.org>
 List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
-Reply-to:  Kohei Enju <enju.kohei@fujitsu.com>
-From:  Kohei Enju via qemu development <qemu-devel@nongnu.org>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Mathieu,
+On Wed,  9 Dec 2026 21:01:07 -0300 Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com> wrote:
 
-On 12/09 14:16, Mathieu Poirier wrote:
-> [...]
-> diff --git a/target/arm/kvm.c b/target/arm/kvm.c
-> index 572d0e294b1c..a292e6e96f87 100644
-> --- a/target/arm/kvm.c
-> +++ b/target/arm/kvm.c
-> @@ -584,7 +584,22 @@ static bool kvm_no_adjvtime_get(Object *obj, Error **errp)
->  
->  static void kvm_no_adjvtime_set(Object *obj, bool value, Error **errp)
->  {
-> -    ARM_CPU(obj)->kvm_adjvtime = !value;
-> +    MachineState *ms = MACHINE(qdev_get_machine());
-> +
-> +    if (!ms->cgs) {
-> +        ARM_CPU(obj)->kvm_adjvtime = !value;
-> +    }
-> +
-> +    /*
-> +     * Management of KVM_REG_ARM_TIMER_CNT is done by the RMM, no need
-> +     * to take care of it.
-> +     */
-> +    if (!value) {
-
-Should this be else if (!value)? As written, setting kvm-no-adjvtime=off
-without CGS enables the adjustment but still reports that it is being
-disabled.
+> HTINST is a WARL CSR and we can't just ignore writes to it.  We can
+> either zero it or accept the written val at face value.
+> 
+> htval and others accept the written val as is, thus we're doing the
+> same.
+> 
+> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4953
+> Fixes: e2eb5ca8f66c ("target/riscv: Don't allow guest to write to htinst")
+> Signed-off-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Reviewed-by: Chao Liu <chao.liu@processmission.com>
 
 Thanks,
-Kohei
-
-> +        error_report("Adjustement of the virtual counter is "
-> +                     "incompatible with '--object rme-guest', disabling.");
-> +    }
-> +
-> +    return;
+Chao
+> ---
+>  target/riscv/tcg/csr.c               |  1 +
+>  tests/tcg/riscv64/system/meson.build |  5 +++
+>  tests/tcg/riscv64/test-htinst-w.S    | 54 ++++++++++++++++++++++++++++
+>  3 files changed, 60 insertions(+)
+>  create mode 100644 tests/tcg/riscv64/test-htinst-w.S
+> 
+> diff --git a/target/riscv/tcg/csr.c b/target/riscv/tcg/csr.c
+> index b4288b5576..ea093606a6 100644
+> --- a/target/riscv/tcg/csr.c
+> +++ b/target/riscv/tcg/csr.c
+> @@ -5403,6 +5403,7 @@ static RISCVException read_htinst(CPURISCVState *env, int csrno,
+>  static RISCVException write_htinst(CPURISCVState *env, int csrno,
+>                                     target_ulong val, uintptr_t ra)
+>  {
+> +    env->htinst = val;
+>      return RISCV_EXCP_NONE;
 >  }
+>  
+> diff --git a/tests/tcg/riscv64/system/meson.build b/tests/tcg/riscv64/system/meson.build
+> index c6968dc37a..ad12c770f9 100644
+> --- a/tests/tcg/riscv64/system/meson.build
+> +++ b/tests/tcg/riscv64/system/meson.build
+> @@ -176,6 +176,11 @@ tests += {
+>      'cflags': cflags,
+>      'qemu_args': ['-cpu', 'max', qemu_args],
+>    },
+> +
+> +  'test-htinst-w.S': {
+> +    'cflags': cflags,
+> +    'qemu_args': ['-cpu', 'max', qemu_args],
+> +  },
+>  }
+>  
+>  if 'qemu-system-riscv64' in emulators
+> diff --git a/tests/tcg/riscv64/test-htinst-w.S b/tests/tcg/riscv64/test-htinst-w.S
+> new file mode 100644
+> index 0000000000..c7eb64d0dc
+> --- /dev/null
+> +++ b/tests/tcg/riscv64/test-htinst-w.S
+> @@ -0,0 +1,54 @@
+> +/*
+> + * Test if htinst is writable.
+> + *
+> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+> + * SPDX-License-Identifier: GPL-2.0-or-later
+> + */
+> +
+> +.option norvc
+> +	.text
+> +	.global _start
+> +
+> +_start:
+> +	lla	t0, trap
+> +	csrw	mtvec, t0
+> +
+> +	li	t0, 0x8000
+> +	csrw	htinst, t0
+> +	csrr	t1, htinst
+> +	bne	t0, t1, _fail
+> +
+> +	csrw	htinst, x0
+> +	csrr	t1, htinst
+> +	bnez	t1, _fail
+> +
+> +	li	a0, 0
+> +	j	_exit
+> +
+> +_fail:
+> +	li	a0, 1
+> +	j	_exit
+> +
+> +trap:
+> +	# Any trap is a fail code 1
+> +	li	a0, 1
+> +
+> +# Exit code in a0
+> +_exit:
+> +	lla	a1, semiargs
+> +	li	t0, 0x20026	# ADP_Stopped_ApplicationExit
+> +	sd	t0, 0(a1)
+> +	sd	a0, 8(a1)
+> +	li	a0, 0x20	# TARGET_SYS_EXIT_EXTENDED
+> +
+> +	# Semihosting call sequence
+> +.balign	16
+> +	slli	zero, zero, 0x1f
+> +	ebreak
+> +	srai	zero, zero, 0x7
+> +	j	.
+> +
+> +	.data
+> +	.balign	16
+> +semiargs:
+> +	.space	16
+> -- 
+> 2.43.0
+> 
+> 
+> 
+
+Sent using hkml (https://github.com/sjp38/hackermail)
 
