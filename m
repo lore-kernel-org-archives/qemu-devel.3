@@ -1,131 +1,74 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E2BF606A329
-	for <qemu-devel@archiver.kernel.org>; Thu, 10 Dec 2026 11:00:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABAB4606A31A
+	for <qemu-devel@archiver.kernel.org>; Thu, 10 Dec 2026 11:04:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=b6O5YwVO;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=IWAGpDmq
+	dkim=pass (1024-bit key) header.d=pond.sub.org header.i=@pond.sub.org header.a=rsa-sha256 header.s=mail header.b=kbNo1QPx
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbbsk-0003kb-SD; Thu, 10 Dec 2026 06:00:16 -0500
+	id 1xbbwY-0004UT-F9; Thu, 10 Dec 2026 06:04:15 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mlureau@redhat.com>)
- id 1xbbsQ-0003fk-MS
- for qemu-devel@nongnu.org; Thu, 10 Dec 2026 05:59:57 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ (Exim 4.90_1) (envelope-from <armbru@pond.sub.org>)
+ id 1xbbwF-0004T7-7F; Thu, 10 Dec 2026 06:03:51 -0500
+Received: from oxygen.pond.sub.org ([2a01:4f8:13b:3ad0:1::3])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mlureau@redhat.com>)
- id 1xbbsP-000509-2B
- for qemu-devel@nongnu.org; Thu, 10 Dec 2026 05:59:54 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796900392;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=Oo+9kN86FY+kQ8G/DIGjNhhcPVdkFMIT8df2R1W0Ibc=;
- b=b6O5YwVOXZZ/h9MSrlcFj1g5CGVUfusGew1ACjdXYNdHyKCQK7pQH18LrrQYkfoxmaGlxC
- TnrLmrgGviJ5EFzCWnRfbuAEMvCHORA91eMbSn+PTk9KQW4xglvneW1ez27eC5OE3E67lT
- 5cScq/m9SZLmJ67XJdBNqwRyvb6r/04=
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com
- [209.85.216.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-439-iXCQU46MOqiprZYKo6IvGw-1; Thu, 10 Dec 2026 10:59:50 +0000
-X-MC-Unique: iXCQU46MOqiprZYKo6IvGw-1
-X-Mimecast-MFC-AGG-ID: iXCQU46MOqiprZYKo6IvGw_1796900389
-Received: by mail-pj1-f69.google.com with SMTP id
- 98e67ed59e1d1-3b59530b9beso471357a91.3
- for <qemu-devel@nongnu.org>; Thu, 10 Dec 2026 02:59:50 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796900389; cv=none;
- d=google.com; s=arc-20260327;
- b=kKo3BGElZB8rSzude7Hgxf5LyzUyYuNFfwVCsEiA0Ebgdufu8CFssd6w7SUgV0feyK
- EiW+vb/RROAvtVlm+Xes1cgSVYX/Yvk+39DPD312X3OXhhrDwx7J5iZ46XQAtxvtd8hb
- UgcblGxEj4B3TnGsk8kL84ZEf/CH7wLLBmUM2QSAY6Y2jfjwptO53fZlnvt33pfyHnmh
- I2IuDY2BLOIgd4bM6rjdwO66r7i50yYdB4UgLxf/BPid+956zW/8P7nHzO2n/C73AslW
- lWkgRyTB2FoIg4cMV5DbSCUgD3tm/MW6KVNBAXqq1oRqa3ssCb4jXJE6riW3+Nry+Idb
- /Ruw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=Oo+9kN86FY+kQ8G/DIGjNhhcPVdkFMIT8df2R1W0Ibc=;
- fh=kxBOQf79OU60jTnEw9uPJh7lgS2EAGYlIhJuzGdC/io=;
- b=hiPRbqCoAjxQCJn+LisbR1GKBNvpr4u/QsJ9cIOb49rM9d6mV5mh7fZy26w2/CrVAM
- +1ZYgDhEiZGn3U5nZHeeqtFADarJwfn6cS4z84Rrh642YhDIiDFc0frhkkYKdvYam7Kz
- FPyma7pUwZQuFanoDKLXOEKk6kL02lN4DUhBPbztwVoqp3AS3ARgrfb5IDG9anVM3tHL
- ukfnwePT6UzgOHxJAJWT92xcU1zjKst7X988JjuWszI9Ts0CAdWrszdiL7Bk1P4563zB
- ThnDyvTEd3swukn/pxEF6LmiMGQyqMWfp/3y3Oal47Jj1fwZPAnxcaFJLmw7UM/h/JFx
- g10Q==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1796900389; x=1797505189; darn=nongnu.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=Oo+9kN86FY+kQ8G/DIGjNhhcPVdkFMIT8df2R1W0Ibc=;
- b=IWAGpDmqlsXMBuxcYIpmaWRudBqwz5fLTpwbRd1USAXPQ3fLhVBHHgqNn75RLfCfjR
- 7z6p8uJ2LpaFZ3fPBUanVOka0P+uxqrzt5tz5on5pk4Z5EVjTDIys2DHLOGzNwMRc4J3
- WBl/yTbfFWw2x2d7wG0RUKYHj1gj1edqwCXUx0/8NoXfERfJb/4hWk5XbKYCmM5feNSz
- +q3GiVEyqUGwhlsR0Mu1RKrwbOVgF+cdJU45ztt2iDPb6skOQIHFYaIMCf+O1Wr+Xvb5
- mtaqoZinyGcDcrMLgVxrlRc9I87thv0QWWuq5UY72YCSAfpvTdGNx8oLeEQzHvemb9AB
- mlFw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796900389; x=1797505189;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=Oo+9kN86FY+kQ8G/DIGjNhhcPVdkFMIT8df2R1W0Ibc=;
- b=X4oiANZJ4iSADoGWdu5S14m5JWNpy840UjN7YANIDsOr8HW1Z5CjQstXdr9/VHKk4C
- gJzcQLXBUIjwp3irkIIgAL764DsvTSibo+ZT3y3pfSd6Pls+dX+BwtvfxDNVM8WF2G1D
- 9JVURWFKbI+oWBmksQAEVp28Hej0blRrJVCgyAU3fJMlLmzH0rarzML+8bgyZmE0MJMX
- jCgRGbUKH2B7Q//zT7vdE1cdZyjLNDwPHBrKa7b+xqnLH6DOoLIbvtB2cg/0mMYLog8k
- +c6e1jt/oaCiT8WCTg/KfHuSMsBnCET6O3c1uGxdcK1Luqmr9bG/gm0rCV3FCKud9Xc4
- z8IA==
-X-Gm-Message-State: AB4q+uHdctFsQ2b1UWIuh82/l1two9uuTWt+3p2xLgucjYbf9kPXHO86
- qjuru53LLXreyGMmQK70OQb63clVirA6c8jM0bTAesgIU2Q/juLI5QKcsEP5iHsXDul0+AkKUlm
- wc0NIEjIRaBsAmnoyssq7E1cQNAQkI/e5eMi0QTf9E4QeMpmqo4s+LFlaIpoJH1T+EmWPRFWzrE
- 66qCaFkgR3g/xcW27SVAm5MV0BT256jLE=
-X-Gm-Gg: AZFdTZfBdEoxLgXivQizItXjQMPSwoxHjatgh4170S5KdmcUCaJ7ilGwCGaklX/gXGm
- 5Dr2iXg0c2bz2J/CfNYizxsIigXzbij6hPS6qI+lyyVwQvoJVe1RfrLUAZ2BudIQ8MDgkHmojQ0
- 7owPyRQd8vD6TAk85RxtdwVgeue8gr0oNpXBpC9enXPUoxsySGAWf3JXVPuWgw2vLl505030tFJ
- zJ69IBUPJA4WapPchTEUBpedRJp+NZaIfUC7TauVHxeYwssKvxYp1MvbaC6K8g090VTIxxBKSU2
- Ug==
-X-Received: by 2002:a17:90b:2ec4:b0:3ac:c005:cf07 with SMTP id
- 98e67ed59e1d1-3b86f35a6afmr5149477a91.42.1796900389324; 
- Thu, 10 Dec 2026 02:59:49 -0800 (PST)
-X-Received: by 2002:a17:90b:2ec4:b0:3ac:c005:cf07 with SMTP id
- 98e67ed59e1d1-3b86f35a6afmr5149460a91.42.1796900388801; Thu, 10 Dec 2026
- 02:59:48 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <armbru@pond.sub.org>)
+ id 1xbbwC-0006GI-EA; Thu, 10 Dec 2026 06:03:50 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=pond.sub.org; s=mail;
+ t=1796900609; bh=D3lbF72nJugQm4oT6H7ZXNCHIKwiJ6sosvdGya/JTUI=;
+ h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+ b=kbNo1QPxzsjZI5fcb9cgv5a70/FiP4csOEGUxmJEzzrUz886APT1xtQwt33s8aWbL
+ uT2VijhbEUS4DRISo/g4XnCkYCZ3Ozc6hg7Up65AJ1mgsoZguw7GEnmSUZwQAY3plA
+ Lax7Gn7dInhkQ3q0UzU3E1HMXsI6qMywtlZTPGRg=
+Received: from blackfin.pond.sub.org (p4fd045cf.dip0.t-ipconnect.de
+ [79.208.69.207])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (Client did not present a certificate)
+ by oxygen.pond.sub.org (Postfix) with ESMTPSA id 0865620191;
+ Thu, 10 Dec 2026 12:03:29 +0100 (CET)
+Received: by blackfin.pond.sub.org (Postfix, from userid 1000)
+ id 3773821E6A04; Thu, 10 Dec 2026 12:03:38 +0100 (CET)
+From: Markus Armbruster <armbru@pond.sub.org>
+To: Khushit Shah <khushit.shah@nutanix.com>
+Cc: "qemu-devel@nongnu.org" <qemu-devel@nongnu.org>,  "qemu-arm@nongnu.org"
+ <qemu-arm@nongnu.org>,  "peter.maydell@linaro.org"
+ <peter.maydell@linaro.org>,  "eric.auger@redhat.com"
+ <eric.auger@redhat.com>,  "eric.auger.pro@gmail.com"
+ <eric.auger.pro@gmail.com>,  "richard.henderson@linaro.org"
+ <richard.henderson@linaro.org>,  "pbonzini@redhat.com"
+ <pbonzini@redhat.com>,  "philmd@oss.qualcomm.com"
+ <philmd@oss.qualcomm.com>,  "eblake@redhat.com" <eblake@redhat.com>,
+ "zhao1.liu@intel.com" <zhao1.liu@intel.com>,  "cohuck@redhat.com"
+ <cohuck@redhat.com>,  "skolothumtho@nvidia.com" <skolothumtho@nvidia.com>,
+ "mbawa@redhat.com" <mbawa@redhat.com>,  Shaju Abraham
+ <shaju.abraham@nutanix.com>,  "jsnow@redhat.com" <jsnow@redhat.com>,
+ "crosa@redhat.com" <crosa@redhat.com>,  "kvm@vger.kernel.org"
+ <kvm@vger.kernel.org>
+Subject: Re: [RFC PATCH v5 00/21] named CPU models on Arm64/KVM
+In-Reply-To: <E88C69BC-EC1A-4567-876E-A4E865541FF4@nutanix.com> (Khushit
+ Shah's message of "Thu, 10 Dec 2026 07:47:54 +0000")
+References: <20261208153936.1773531-1-khushit.shah@nutanix.com>
+ <87ld5xh9my.fsf@pond.sub.org>
+ <E88C69BC-EC1A-4567-876E-A4E865541FF4@nutanix.com>
+Date: Thu, 10 Dec 2026 12:03:38 +0100
+Message-ID: <874iclgzxx.fsf@pond.sub.org>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261208-issue-4848-v7-0-9b49b13a721b@redhat.com>
- <20261208-issue-4848-v7-11-9b49b13a721b@redhat.com>
- <ab4201c2-f2b7-436f-8d91-f4ce7d6b6418@rsg.ci.i.u-tokyo.ac.jp>
-In-Reply-To: <ab4201c2-f2b7-436f-8d91-f4ce7d6b6418@rsg.ci.i.u-tokyo.ac.jp>
-From: =?UTF-8?B?TWFyYy1BbmRyw6kgTHVyZWF1?= <marcandre.lureau@redhat.com>
-Date: Thu, 10 Dec 2026 14:59:36 +0400
-X-Gm-Features: Aa3M54pYJUUlWF67QAZmlZSGm7L0B1zG4m1pH7cMS1l1wmRqLcfRoYZ9-WwMT8o
-Message-ID: <CAMxuvaxM+EdeGjiU1Hu=4n=ctBOQUPa+OVe-c=WNX9w=E4bMCQ@mail.gmail.com>
-Subject: Re: [PATCH v7 11/17] contrib/vhost-user-gpu: validate the scanout
- bounds
-To: Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>
-Cc: qemu-devel@nongnu.org, Dmitry R <rdmitry@taktcycles.com>, 
- "Michael S. Tsirkin" <mst@redhat.com>, Stefano Garzarella <sgarzare@redhat.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=mlureau@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -35
-X-Spam_score: -3.6
-X-Spam_bar: ---
-X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.839,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Received-SPF: pass client-ip=2a01:4f8:13b:3ad0:1::3;
+ envelope-from=armbru@pond.sub.org; helo=oxygen.pond.sub.org
+X-Spam_score_int: -19
+X-Spam_score: -2.0
+X-Spam_bar: --
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -137,124 +80,97 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi
+Khushit Shah <khushit.shah@nutanix.com> writes:
 
-On Thu, Dec 10, 2026 at 12:53=E2=80=AFPM Akihiko Odaki
-<odaki@rsg.ci.i.u-tokyo.ac.jp> wrote:
+>> On 10 Dec 2026, at 1:04=E2=80=AFPM, Markus Armbruster <armbru@pond.sub.o=
+rg> wrote:
+>>=20
+>> !-------------------------------------------------------------------|
+>>  CAUTION: External Email
+>>=20
+>> |-------------------------------------------------------------------!
+>>=20
+>> Khushit Shah <khushit.shah@nutanix.com> writes:
+>>=20
+>>> Hi All,
+>>>=20
+>>> Here is v5 of the RFC for named CPU models on Arm64/KVM.
+>>>=20
+>>> Based on Eric Auger's customizable host-model series:
+>>> v11: https://urldefense.proofpoint.com/v2/url?u=3Dhttps-3A__lore.kernel=
+.org_qemu-2Ddevel_20261203171020.2594683-2D1-2Deric.auger-40redhat.com_&d=
+=3DDwIBAg&c=3Ds883GpUCOChKOHiocYtGcg&r=3DPGWMyignA0NiDmTlyP7vOTHozBws_VN86y=
+rVmSMkBp0&m=3D0npE2Ck72J6yMfKV0qh9tHbTkLiz7y-69ETCIdiMr3EYUZvUf7r6Q_k7EOAna=
+P1x&s=3DrKo9XDbWwM9o5n0KZmymSm3L8TpBFGUwTrZDhOYkEUg&e=3D=20
+>>>=20
+>>> Previous v4: https://urldefense.proofpoint.com/v2/url?u=3Dhttps-3A__lor=
+e.kernel.org_qemu-2Ddevel_20260921123249.1708067-2D1-2Dkhushit.shah-40nutan=
+ix.com_&d=3DDwIBAg&c=3Ds883GpUCOChKOHiocYtGcg&r=3DPGWMyignA0NiDmTlyP7vOTHoz=
+Bws_VN86yrVmSMkBp0&m=3D0npE2Ck72J6yMfKV0qh9tHbTkLiz7y-69ETCIdiMr3EYUZvUf7r6=
+Q_k7EOAnaP1x&s=3DXVvueMB3ccL5olW9Sp3R51RVm1g_FJUcI3sKAZ7PUGw&e=3D=20
+>>>=20
+>>> branch: https://urldefense.proofpoint.com/v2/url?u=3Dhttps-3A__github.c=
+om_khushit-2Dshah-2Dnx_qemu_tree_rfc-2Dv5&d=3DDwIBAg&c=3Ds883GpUCOChKOHiocY=
+tGcg&r=3DPGWMyignA0NiDmTlyP7vOTHozBws_VN86yrVmSMkBp0&m=3D0npE2Ck72J6yMfKV0q=
+h9tHbTkLiz7y-69ETCIdiMr3EYUZvUf7r6Q_k7EOAnaP1x&s=3DLYdIN4heKepK6a4nrS2iL53Z=
+s3ervOrJ2wDJb19bqd8&e=3D=20
+>>>=20
+>>> Background:
+>>> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>>> Currently QEMU only supports -cpu host/max for KVM on Arm64. This blocks
+>>> live migration of VMs between hosts that differ in CPU features.
+>>>=20
+>>> This RFC proposes hierarchical named models for Arm64 under KVM. A named
+>>> model is a strict contract of the CPU features exposed to the guest, so
+>>> the same model resolves to the same guest-visible ID registers on any
+>>> capable host. Models can be customized further by overriding individual
+>>> ID-register fields (e.g. SYSREG_ID_AA64ISAR0_EL1_SHA1=3D0).
+>>>=20
+>>> On top of the models, this series adds the QMP introspection support on
+>>> Arm that the management layer already depends on for x86:
+>>> `query-cpu-definitions` lists the models a host can run and reports
+>>> blockers for the ones it cannot, `query-cpu-model-expansion` resolves a
+>>> model to its full set of properties, and the new `query-cpu-props-info`
+>>> reports the values the host supports for each property. The aim is feat=
+ure
+>>> parity with x86 so existing tooling can consume Arm named models with
+>>> little change.
+>>>=20
+>>> TL;DR examples:
+>>> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>>>  # Boot a named model
+>>>  qemu-system-aarch64 -cpu grace-v1 -machine virt,accel=3Dkvm ...
+>>=20
+>> qemu-system-aarch64: unable to find CPU model 'grace-v1'
+>>=20
+>> Do I need an ARM box for this?  Or am I doing something wrong?
+>>=20
+>> [...]
 >
-> On 2026/12/08 23:26, Marc-Andr=C3=A9 Lureau wrote:
-> > The frontend validates the dmabuf scanout bounds and stride, but it can
-> > only log an invalid message. Validate the scanout in the backend too, s=
-o
-> > the guest command fails with VIRTIO_GPU_RESP_ERR_INVALID_PARAMETER
-> > instead of silently losing the scanout.
-> >
-> > Use the same helper as the frontend, so both apply the 16x16 minimum an=
-d
-> > the 16384 maximum, including to the backing buffer. The software
-> > renderer gets the check as well.
-> >
-> > The dmabuf stays opaque: don't check the format, and don't derive the
-> > stride from it.
-> >
-> > Suggested-by: Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>
-> > Signed-off-by: Marc-Andr=C3=A9 Lureau <marcandre.lureau@redhat.com>
-> > ---
-> >   contrib/vhost-user-gpu/vhost-user-gpu.c | 10 ++++------
-> >   contrib/vhost-user-gpu/virgl.c          | 19 +++++++++++++++++++
-> >   2 files changed, 23 insertions(+), 6 deletions(-)
-> >
-> > diff --git a/contrib/vhost-user-gpu/vhost-user-gpu.c b/contrib/vhost-us=
-er-gpu/vhost-user-gpu.c
-> > index e8a2ebbc4e26..9aac093be254 100644
-> > --- a/contrib/vhost-user-gpu/vhost-user-gpu.c
-> > +++ b/contrib/vhost-user-gpu/vhost-user-gpu.c
-> > @@ -22,6 +22,7 @@
-> >   #include "vugpu.h"
-> >   #include "hw/virtio/virtio-gpu-bswap.h"
-> >   #include "hw/virtio/virtio-gpu-pixman.h"
-> > +#include "hw/virtio/virtio-gpu-scanout.h"
-> >   #include "virgl.h"
-> >   #include "vugbm.h"
-> >
-> > @@ -826,12 +827,9 @@ vg_set_scanout(VuGpu *g,
-> >           return;
-> >       }
-> >
-> > -    if (ss.r.x > res->width ||
-> > -        ss.r.y > res->height ||
-> > -        ss.r.width > res->width ||
-> > -        ss.r.height > res->height ||
-> > -        ss.r.x + ss.r.width > res->width ||
-> > -        ss.r.y + ss.r.height > res->height) {
-> > +    if (!virtio_gpu_scanout_bounds_valid(ss.r.x, ss.r.y,
-> > +                                         ss.r.width, ss.r.height,
-> > +                                         res->width, res->height)) {
-> >           g_critical("%s: illegal scanout %d bounds for"
-> >                      " resource %d, (%d,%d)+%d,%d vs %d %d",
-> >                      __func__, ss.scanout_id, ss.resource_id, ss.r.x, s=
-s.r.y,
-> > diff --git a/contrib/vhost-user-gpu/virgl.c b/contrib/vhost-user-gpu/vi=
-rgl.c
-> > index a9a07773a30c..7119995d0470 100644
-> > --- a/contrib/vhost-user-gpu/virgl.c
-> > +++ b/contrib/vhost-user-gpu/virgl.c
-> > @@ -15,6 +15,7 @@
-> >   #include "qemu/osdep.h"
-> >   #include <virglrenderer.h>
-> >   #include "virgl.h"
-> > +#include "hw/virtio/virtio-gpu-scanout.h"
-> >
-> >   #include <epoxy/gl.h>
-> >
-> > @@ -407,6 +408,24 @@ virgl_cmd_set_scanout(VuGpu *g,
-> >               return;
-> >           }
-> >
-> > +        if (!virtio_gpu_scanout_bounds_valid(ss.r.x, ss.r.y,
-> > +                                             ss.r.width, ss.r.height,
-> > +                                             info.width, info.height))=
- {
-> > +            g_critical("%s: illegal scanout %d bounds for resource %d,=
-"
-> > +                       " rect (%d,%d)+%d,%d vs %d %d\n",
-> > +                       __func__, ss.scanout_id, ss.resource_id,
-> > +                       ss.r.x, ss.r.y, ss.r.width, ss.r.height,
-> > +                       info.width, info.height);
-> > +            cmd->error =3D VIRTIO_GPU_RESP_ERR_INVALID_PARAMETER;
-> > +            return;
-> > +        }
-> > +        if (info.stride <=3D 0) {
-> > +            g_critical("%s: illegal stride %d for resource %d\n",
-> > +                       __func__, info.stride, ss.resource_id);
-> > +            cmd->error =3D VIRTIO_GPU_RESP_ERR_INVALID_PARAMETER;
-> > +            return;
-> > +        }
-> > +
+> Hi,
 >
-> Virgl bypasses the new bounds check when either visible dimension is
-> zero. With a nonzero resource ID, it sends a disable message, then
-> records that nonzero ID as bound. The dispatch condition predates this
-> patch, but it defeats its guest-error handling.
+> As named CPU models are KVM only for now, you need an ARM64 + KVM box
+> to test named CPU models/qmp calls. And Neoverse-v2 / v3 (or Arm-v9.0
+> compatible if you are happy playing with some ID regs) hardware to test
+> happy paths.
 
-Fixed
+Please state that clearly in future cover letters.  Thanks!
 
+> I have only been able to test the series on Neoverse-v2/v3 hardware, it
+> will be nice to test it on other hardware.
 >
-> Regards,
-> Akihiko Odaki
->
-> >           int fd =3D -1;
-> >           if (virgl_renderer_get_fd_for_texture(info.tex_id, &fd) < 0) =
-{
-> >               g_critical("%s: failed to get fd for texture\n", __func__=
-);
-> >
->
+> Thanks,
+> Khushit
 
