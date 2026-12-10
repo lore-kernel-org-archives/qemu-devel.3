@@ -1,80 +1,140 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B3C5606A31A
-	for <qemu-devel@archiver.kernel.org>; Wed,  9 Dec 2026 23:55:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F5E1606A31D
+	for <qemu-devel@archiver.kernel.org>; Thu, 10 Dec 2026 00:02:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=treblig.org header.i=@treblig.org header.a=rsa-sha256 header.s=bytemarkmx header.b=XNfy70z4
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=G0h7VvcP;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VorjeX2m
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbRV5-0006kr-0u; Wed, 09 Dec 2026 18:55:07 -0500
+	id 1xbRbS-0007qf-LD; Wed, 09 Dec 2026 19:01:43 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dg@treblig.org>)
- id 1xbRV3-0006jQ-8J; Wed, 09 Dec 2026 18:55:05 -0500
-Received: from mx.treblig.org ([2a00:1098:5b::1])
+ (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
+ id 1xbRbK-0007ph-QK
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 19:01:36 -0500
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dg@treblig.org>)
- id 1xbRV0-0006zU-RG; Wed, 09 Dec 2026 18:55:04 -0500
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=treblig.org
- ; s=bytemarkmx;
- h=Content-Type:MIME-Version:Message-ID:Subject:From:Date:From
- :Subject; bh=l/MGaDZD4nPKijD99sGRAJcHYfdc6FojE+3Gr+biXX0=; b=XNfy70z4/HZDXmBV
- H5/V0cHQaiPdC+OceoYMd0CjmW8vZvAaqlzRc+Q50K4b9zm8bFHTzSxo5xIW8Bn78pwR/xfJthOAa
- 35vdskfZsViKecMxAPXgfPnOGCZFt5uaiv0+fuLrji+qaTOA7dv8rRkis8tRiD5trmXb3GANz+1Aj
- virrH2J3INBXra1wAeYMVOhX6/kYHfxBwh+Tjmc9hItO0X5NrCLibSNjnIKjFr5Maogaj7ktTMMLf
- OYmAcJLFp8sNTV6iN6kn/eKH86eqMw6yO6jdYGveEgylJJiKPVXosNknqW2+7lcwgAF/sAPRgzpyH
- l9MLYtEMRfZ9VkdQxw==;
-Received: from dg by mx.treblig.org with local (Exim 4.98.2)
- (envelope-from <dg@treblig.org>) id 1xbRUg-00000001Awn-0tj7;
- Wed, 09 Dec 2026 23:54:42 +0000
-Date: Wed, 9 Dec 2026 23:54:42 +0000
-From: "Dr. David Alan Gilbert" <dave@treblig.org>
-To: =?iso-8859-1?Q?Marc-Andr=E9?= Lureau <marcandre.lureau@redhat.com>
-Cc: qemu-devel@nongnu.org,
- Alex =?iso-8859-1?Q?Benn=E9e?= <alex.bennee@linaro.org>,
- Philippe =?iso-8859-1?Q?Mathieu-Daud=E9?= <philmd@oss.qualcomm.com>,
- Zhao Liu <zhao1.liu@intel.com>, Peter Maydell <peter.maydell@linaro.org>,
- Chinmay Rath <rathc@linux.ibm.com>, Nicholas Piggin <npiggin@gmail.com>,
- Glenn Miles <milesg@linux.ibm.com>,
- Harsh Prateek Bora <harshpb@linux.ibm.com>,
- Palmer Dabbelt <palmer@dabbelt.com>,
- Alistair Francis <alistair.francis@wdc.com>,
- Weiwei Li <liwei1518@gmail.com>,
+ (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
+ id 1xbRbI-0002ZH-PJ
+ for qemu-devel@nongnu.org; Wed, 09 Dec 2026 19:01:34 -0500
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6B9JKUkI1658501
+ for <qemu-devel@nongnu.org>; Thu, 10 Dec 2026 00:01:28 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:date:from:in-reply-to:message-id
+ :mime-version:references:subject:to; s=qcppdkim1; bh=KLC32xtd5yl
+ P01Zf3+38wptR4N5v6A+6hzRUBSW/5XM=; b=G0h7VvcPtOCNeG3Um06gruOV6qD
+ dbiaLBg9K/XSdRna3pQOh+BfUvGngxmHd1I1SxyhIhF322Ci+ugAxSP99qHfkWd4
+ 75sSP8B0IdH0yFy41tLrRH+8yWeaQgtEng9Ckd6bmqSmMvuZVltdDB0OwaBUaReI
+ 192fTv7xFJ6S/yITjqPKTMti9YYPgYVs8W61oYNxxsiyVP4z+Ub+r0BZw4t8UNMs
+ 6W91235A5vXsucPld4EbnYcgJ0nCh38FRG5xq8LeFq8lJ/BB3GyGqJ9LNVELnLIR
+ 4Tq0LbphcclZVuwxtVjuOhcx+rFyNg9M/aYw/UOj9AIsRcG7ybLH0BgjqCg==
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com
+ [209.85.222.197])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf8xvabc1-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <qemu-devel@nongnu.org>; Thu, 10 Dec 2026 00:01:28 +0000 (GMT)
+Received: by mail-qk1-f197.google.com with SMTP id
+ af79cd13be357-93f32050e72so392513285a.1
+ for <qemu-devel@nongnu.org>; Wed, 09 Dec 2026 16:01:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1796860888; x=1797465688; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=KLC32xtd5ylP01Zf3+38wptR4N5v6A+6hzRUBSW/5XM=;
+ b=VorjeX2m8K7QkJrVnKGXxEuCLF2bt1vMlJhNbxWA+UdrX2U8K0cdTW0fO7efD0ADJa
+ gN6X4lIUqrTP2d3NkZ2pBC7WHxD97EJ4vig36S6AovimZbtv34wiDqOZ4tx/ajKKw4ah
+ l8ylqcGnozE/sAnjBDp86LoRiFdrJjreGwMS9AuABd2goovbvGc9VH937XcDishHNadb
+ v+ZVqqLv4jqKyS8hsRQ9togWPCfNpVDOK6/zfbnvqcOx4RmumHv08sQLipiYKjdTAp+t
+ SBH9n0nxt7ALKorTw77/xYJwftk7KXMvQZbXHA0Vfp76/BF+ZJdLJ4RVJqgf2XTSxRAN
+ G9Kw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796860888; x=1797465688;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=KLC32xtd5ylP01Zf3+38wptR4N5v6A+6hzRUBSW/5XM=;
+ b=W5DraUjQMRaN49WRKB4/LieKpNRISMYD53Q2aevjAsTSSOoJHBO1ofyctnzjurJvi5
+ HWVIIdyoKWhI5Qf2hyCEx30+2zzmkxRv7RllHAiqAQr7WM8CJ6YxRDcM57gJfDa7HH0I
+ eJ06+0Auq2zKjaI+Ji9/8xvlSmJc59BxQKdpto+OsuwDt8VzlcmIzIJEnoj3GCKY0OVs
+ CDOk0lRMbfGh1eS1kyQAfdFiRVRSS4e6eNRKlUaHjSslXcX8AWgNaj+x0BwY6K73P/d4
+ Dl/ll3OxXyvcw+W6xKWkWgm/V97vZLa5XLn61gSGJV3DcTxTWapNKXm5h4mTypaoGtGC
+ i9NA==
+X-Gm-Message-State: APuU4Z9YtMq5d3jgagsLnlvmMmAxqXm2wWx/+Bkl3BVUcIWwZln2zABP
+ SIKPMhgk41nNWrj2pC1SRQVri9VBqh78SKk3VCF5oSD3XPGZwYI5oyAW5I2oqo+a7YON0ndNjus
+ Iv1WfosYY/1i9rKPH5tTOTPZzv/fu+A9Aafrylsg3nPcQt7yoVCKELu7PfK0QtzpBTg==
+X-Gm-Gg: AZFdTZdSMrXPujXhwpKjO5qZDPY1jm8vUGdSgJ36Q+CPgmQ7JcJ1V0g0LzE1ogtGiTF
+ taR44+NHnPi6DRiX5pF3Pf4U0C+q9aFlTHtHkY/4UGa2B4yiAsY0RikHuM9rM0U6A8VvalUwSkf
+ KXckLDi8R7JG3wGn1sHfe1tS9/jdk0STTMEfmk1oRzb/uS0qjzyRbf+w3aIhYUWQyCVn7aQwOf1
+ p55EgnmFVLW0nJ70P3e+oEiSXJ/k+tLBg0QX2Tu8AXPkLnegkdwGTle2pMckR0iOX2GuU+Hd8XX
+ AESdW6dv4hVGFePknoA4zzCaxZadZDJkw9QnnVIMTN8ndRGnwRa2+vGPCessfeztGO1q7Isi00e
+ gVorlAfIVE1po//Qmf2rd8eInML7yxquE83MCzn8yYdTzYgaa4mzJvEi3t/P1sD6x8xep8k0uJI
+ 3dGb5bnNlRQv4=
+X-Received: by 2002:a05:620a:6609:b0:949:9cf0:bae5 with SMTP id
+ af79cd13be357-94ac2e82d42mr823039385a.69.1796860887380; 
+ Wed, 09 Dec 2026 16:01:27 -0800 (PST)
+X-Received: by 2002:a05:620a:6609:b0:949:9cf0:bae5 with SMTP id
+ af79cd13be357-94ac2e82d42mr823031385a.69.1796860886814; 
+ Wed, 09 Dec 2026 16:01:26 -0800 (PST)
+Received: from QCOM-UWl2o8bcGT.qualcomm.com ([152.250.131.216])
+ by smtp.gmail.com with ESMTPSA id
+ 6a1803df08f44-923c3027d55sm29238246d6.5.2026.12.09.16.01.24
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 09 Dec 2026 16:01:25 -0800 (PST)
+From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+To: qemu-devel@nongnu.org
+Cc: qemu-riscv@nongnu.org, alistair.francis@wdc.com, liwei1518@gmail.com,
+ zhiwei_liu@linux.alibaba.com, chao.liu@processmission.com,
  Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
- Liu Zhiwei <zhiwei_liu@linux.alibaba.com>,
- Chao Liu <chao.liu@processmission.com>,
- Max Filippov <jcmvbkbc@gmail.com>, qemu-arm@nongnu.org,
- qemu-ppc@nongnu.org, qemu-riscv@nongnu.org,
- Paolo Bonzini <pbonzini@redhat.com>, Laurent Vivier <laurent@vivier.eu>,
- Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>,
- Artyom Tarasenko <atar4qemu@gmail.com>, Helge Deller <deller@gmx.de>,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- Warner Losh <imp@bsdimp.com>, Kyle Evans <kevans@freebsd.org>,
- Fabiano Rosas <farosas@suse.de>, Laurent Vivier <lvivier@redhat.com>
-Subject: Re: [PATCH v4 17/17] tests/qtest/test-hmp: check HMP register
- expressions
-Message-ID: <axnqQi-qTP6PK6GH@gallifrey>
-References: <20261209-query-reg-v4-0-ede1d5c5856c@redhat.com>
- <20261209-query-reg-v4-17-ede1d5c5856c@redhat.com>
+ Palmer Dabbelt <palmer@dabbelt.com>
+Subject: [PATCH 01/12] target/riscv/csr.c: make htinst writable
+Date: Wed,  9 Dec 2026 21:01:07 -0300
+Message-ID: <20261210000118.1212-2-daniel.barboza@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261210000118.1212-1-daniel.barboza@oss.qualcomm.com>
+References: <20261210000118.1212-1-daniel.barboza@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261209-query-reg-v4-17-ede1d5c5856c@redhat.com>
-X-Chocolate: 70 percent or better cocoa solids preferably
-X-Operating-System: Linux/6.12.121+deb13-amd64 (x86_64)
-X-Uptime: 23:53:56 up 2 days, 11:26, 4 users, load average: 0.21, 0.13, 0.05
-User-Agent: Mutt/2.2.13 (2024-03-09)
-Received-SPF: pass client-ip=2a00:1098:5b::1; envelope-from=dg@treblig.org;
- helo=mx.treblig.org
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA5MSBTYWx0ZWRfX/fZbVknjb8G6
+ pfcJA4VcMgZa+/veRIvOxfTQI/pl08dVsb3ysD+SzDsG5IZmR7CbKpkUxNch+VI0TZSEoOerb+Q
+ Aw0kp3oHIj0Zknj2SLcJ0XCC+F7eKms=
+X-Proofpoint-ORIG-GUID: 0khi91ESpI8N04Moy6-36GvAp4fkDmxc
+X-Authority-Analysis: v=2.4 cv=Is6L47/g c=1 sm=1 tr=0 ts=6b19ebd8 cx=c_pps
+ a=50t2pK5VMbmlHzFWWp8p/g==:117 a=wX2dV7Am6Ph+F2OxIKrMVQ==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=p0WdMEafAAAA:8
+ a=EUspDBNiAAAA:8 a=oGVVvyaRWdn_zYHP0wkA:9 a=IoWCM6iH3mJn3m4BftBB:22
+X-Proofpoint-GUID: 0khi91ESpI8N04Moy6-36GvAp4fkDmxc
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA5MSBTYWx0ZWRfX6WnoIytS4LvV
+ u/JKe//t3XGomqt1ZgAl5x24GT1SX49FVEfZfDMqvTKWbnYGwqIU231DsCjC7ymkMgHib/Lp9LQ
+ YKykOp5XxLo5yqP81tkYwy3sgLClEu6DtOnWKvGdM0yHf7RtlCbtKlXfLvojlzHHbaGWfsLYH0d
+ PYgJXMHPQInOAHSZg60mfmBV3BrZQuJ+3DtdxoJeaK1Bj86cf5gKpHGcQdsUivTRd95hzuvPTD8
+ Y0jNDu6y3V5ZIF05UikRdBiMmi1CX9H4dVUBjUEbrSoOUvFEIzaZ4c4nq0P3n663DIv9nimLGbX
+ Fh/D2QRRencCv7Pzd2OZvlxedx6IqbfD3mNRyl/2WoP3oNg1F/4wyyd38W7XA3WEfg+SwHwVQge
+ YNaXFHpdloPB7JtFclO5/NbfsscI1AgWK74gcBAPQaH/Igiqrzb70hQ8wWIlyylBCtyXtBTh/6G
+ SKvY7Kx4U9sGCmn1VBg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 priorityscore=1501 malwarescore=0 clxscore=1015 impostorscore=0
+ lowpriorityscore=0 spamscore=0 suspectscore=0 phishscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090091
+Received-SPF: pass client-ip=205.220.180.131;
+ envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -87,237 +147,119 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-* Marc-André Lureau (marcandre.lureau@redhat.com) wrote:
-> HMP "p $reg" now resolves registers through the gdbstub, but the test
-> only checked that a few "p $pc + 8" variants did not crash, never that
-> the register was actually found.
-> 
-> Add a per-target table of registers that must resolve on every machine
-> of the target: the program counter, a general purpose register, and the
-> registers exposed through gdbstub internal features (x86 segment and
-> system registers, m68k and sparc64 system registers, RISC-V aliases).
-> Targets without named gdbstub registers (hppa, mips, sh4, tricore,
-> xtensa) get an empty entry and are expected to reject "p $pc", so the
-> table gets updated when they gain names. Also check that an unknown
-> register is rejected. Machines without a CPU, such as "none" or
-> "x-remote", are skipped.
-> 
-> Also check that expression arithmetic works, both on constants and on
-> registers.
-> 
-> The ad-hoc "p $eip/$pc/$pswa/$rip + 8" commands are dropped, as they
-> are covered by the new checks.
-> 
-> Signed-off-by: Marc-André Lureau <marcandre.lureau@redhat.com>
+HTINST is a WARL CSR and we can't just ignore writes to it.  We can
+either zero it or accept the written val at face value.
 
-Oh that seems quite comprehensive (probably more than needed!).
+htval and others accept the written val as is, thus we're doing the
+same.
 
-Reviewed-by: Dr. David Alan Gilbert <dave@treblig.org>
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4953
+Fixes: e2eb5ca8f66c ("target/riscv: Don't allow guest to write to htinst")
+Signed-off-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+---
+ target/riscv/tcg/csr.c               |  1 +
+ tests/tcg/riscv64/system/meson.build |  5 +++
+ tests/tcg/riscv64/test-htinst-w.S    | 54 ++++++++++++++++++++++++++++
+ 3 files changed, 60 insertions(+)
+ create mode 100644 tests/tcg/riscv64/test-htinst-w.S
 
-> ---
->  tests/qtest/test-hmp.c | 145 +++++++++++++++++++++++++++++++++++++++++++++++--
->  1 file changed, 140 insertions(+), 5 deletions(-)
-> 
-> diff --git a/tests/qtest/test-hmp.c b/tests/qtest/test-hmp.c
-> index c87230735087..30b6a422a49a 100644
-> --- a/tests/qtest/test-hmp.c
-> +++ b/tests/qtest/test-hmp.c
-> @@ -16,6 +16,8 @@
->  
->  #include "qemu/osdep.h"
->  #include "libqtest.h"
-> +#include "qobject/qdict.h"
-> +#include "qobject/qlist.h"
->  
->  static int verbose;
->  
-> @@ -58,11 +60,6 @@ static const char *hmp_cmds[] = {
->      "object_del mem1",
->      "one-insn-per-tb on",
->      "pmemsave 0 4096 \"/dev/null\"",
-> -    /* Targets name the program counter differently. */
-> -    "p $eip + 8",
-> -    "p $pc + 8",
-> -    "p $pswa + 8",
-> -    "p $rip + 8",
->      "qom-list /",
->      "qom-set /machine initrd test",
->      "qom-get /machine initrd",
-> @@ -76,6 +73,57 @@ static const char *hmp_cmds[] = {
->      NULL
->  };
->  
-> +typedef struct HmpArchRegs {
-> +    const char *arch;
-> +    const char *regs[6];
-> +} HmpArchRegs;
-> +
-> +/*
-> + * Registers that "p $reg" must resolve on every machine of the target.
-> + * An empty list means the target has no named gdbstub registers.
-> + */
-> +static const HmpArchRegs hmp_arch_regs[] = {
-> +    { "aarch64",     { "pc", "sp" } },
-> +    { "alpha",       { "pc", "sp" } },
-> +    { "arm",         { "pc", "sp", "r1" } },
-> +    { "avr",         { "pc", "sp", "r1" } },
-> +    { "hexagon",     { "pc", "r01" } },
-> +    { "hppa",        { } },
-> +    { "i386",        { "eip", "cs.limit", "gdt.base", "ftw" } },
-> +    { "loongarch64", { "pc", "r1" } },
-> +    { "m68k",        { "pc", "d1", "ssp", "srp" } },
-> +    { "microblaze",  { "rpc", "r1" } },
-> +    { "mips",        { } },
-> +    { "mipsel",      { } },
-> +    { "mips64",      { } },
-> +    { "mips64el",    { } },
-> +    { "or1k",        { "npc", "r1" } },
-> +    { "ppc",         { "pc", "r1" } },
-> +    { "ppc64",       { "pc", "r1" } },
-> +    { "riscv32",     { "pc", "x1", "s0", "x0h" } },
-> +    { "riscv64",     { "pc", "x1", "s0", "x0h" } },
-> +    { "rx",          { "pc", "r1" } },
-> +    { "s390x",       { "pswa", "r1" } },
-> +    { "sh4",         { } },
-> +    { "sh4eb",       { } },
-> +    { "sparc",       { "pc", "npc", "sp" } },
-> +    { "sparc64",     { "pc", "sp", "pstate", "asi" } },
-> +    { "tricore",     { } },
-> +    { "x86_64",      { "rip", "cs.limit", "gdt.base", "ftw" } },
-> +    { "xtensa",      { } },
-> +    { "xtensaeb",    { } },
-> +};
-> +
-> +static const HmpArchRegs *hmp_test_registers(const char *arch)
-> +{
-> +    for (int i = 0; i < ARRAY_SIZE(hmp_arch_regs); i++) {
-> +        if (!strcmp(arch, hmp_arch_regs[i].arch)) {
-> +            return &hmp_arch_regs[i];
-> +        }
-> +    }
-> +    return NULL;
-> +}
-> +
->  /* Run through the list of pre-defined commands */
->  static void test_commands(QTestState *qts)
->  {
-> @@ -125,6 +173,91 @@ static void test_info_commands(QTestState *qts)
->      g_free(info_buf);
->  }
->  
-> +static uint64_t hmp_print(QTestState *qts, const char *expr)
-> +{
-> +    g_autofree char *response = qtest_hmp(qts, "p /x %s", expr);
-> +    char *end;
-> +    uint64_t val;
-> +
-> +    if (verbose) {
-> +        fprintf(stderr,
-> +                "\tprint HMP expression: %s\n"
-> +                "\tresult              : %s\n",
-> +                expr, response);
-> +    }
-> +
-> +    g_strstrip(response);
-> +    g_assert_null(strstr(response, "unknown register"));
-> +    g_assert_true(g_str_has_prefix(response, "0x"));
-> +    val = g_ascii_strtoull(response, &end, 16);
-> +    g_assert_cmpstr(end, ==, "");
-> +
-> +    return val;
-> +}
-> +
-> +static void check_hmp_register(QTestState *qts, const char *name)
-> +{
-> +    g_autofree char *reg = g_strdup_printf("$%s", name);
-> +    g_autofree char *add = g_strdup_printf("$%s + 8", name);
-> +    g_autofree char *sub = g_strdup_printf("$%s - $%s", name, name);
-> +    uint64_t val = hmp_print(qts, reg);
-> +
-> +    g_assert_cmphex(hmp_print(qts, add), ==, val + 8);
-> +    g_assert_cmphex(hmp_print(qts, sub), ==, 0);
-> +}
-> +
-> +static void test_hmp_expressions(QTestState *qts)
-> +{
-> +    g_autofree char *response = NULL;
-> +
-> +    g_assert_cmphex(hmp_print(qts, "1 + 2 * 3"), ==, 7);
-> +    g_assert_cmphex(hmp_print(qts, "(1 + 2) * 3"), ==, 9);
-> +    g_assert_cmphex(hmp_print(qts, "0x100 - 1"), ==, 0xff);
-> +    g_assert_cmphex(hmp_print(qts, "7 % 4"), ==, 3);
-> +    g_assert_cmphex(hmp_print(qts, "0xff & ~0xf"), ==, 0xf0);
-> +    g_assert_cmphex(hmp_print(qts, "-1"), ==, UINT64_MAX);
-> +    /* Unlike C, & | ^ bind tighter than + - */
-> +    g_assert_cmphex(hmp_print(qts, "2 + 3 | 4"), ==, 9);
-> +
-> +    response = qtest_hmp(qts, "p 1 / 0");
-> +    g_assert_nonnull(strstr(response, "division by zero"));
-> +}
-> +
-> +static bool machine_has_cpu(QTestState *qts)
-> +{
-> +    QDict *resp = qtest_qmp(qts, "{ 'execute': 'query-cpus-fast' }");
-> +    bool ret = !qlist_empty(qdict_get_qlist(resp, "return"));
-> +
-> +    qobject_unref(resp);
-> +    return ret;
-> +}
-> +
-> +static void test_hmp_registers(QTestState *qts)
-> +{
-> +    const HmpArchRegs *ar = hmp_test_registers(qtest_get_arch());
-> +    g_autofree char *response = NULL;
-> +    g_autofree char *pc_response = NULL;
-> +
-> +    g_assert_nonnull(ar);
-> +    if (!machine_has_cpu(qts)) {
-> +        return;
-> +    }
-> +
-> +    for (int i = 0; i < ARRAY_SIZE(ar->regs) && ar->regs[i]; i++) {
-> +        check_hmp_register(qts, ar->regs[i]);
-> +    }
-> +
-> +    /* An unknown name must be rejected without crashing QEMU. */
-> +    response = qtest_hmp(qts, "p $unknown_register");
-> +    g_assert_nonnull(strstr(response, "unknown register"));
-> +
-> +    /* Catch targets that gain named registers, so the table gets updated. */
-> +    if (!ar->regs[0]) {
-> +        pc_response = qtest_hmp(qts, "p $pc");
-> +        g_assert_nonnull(strstr(pc_response, "unknown register"));
-> +    }
-> +}
-> +
->  static void test_machine(gconstpointer data)
->  {
->      const char *machine = data;
-> @@ -136,6 +269,8 @@ static void test_machine(gconstpointer data)
->  
->      test_info_commands(qts);
->      test_commands(qts);
-> +    test_hmp_expressions(qts);
-> +    test_hmp_registers(qts);
->  
->      qtest_quit(qts);
->      g_free(args);
-> 
-> -- 
-> 2.56.1.663.g77904e546de3
-> 
-> 
+diff --git a/target/riscv/tcg/csr.c b/target/riscv/tcg/csr.c
+index b4288b5576..ea093606a6 100644
+--- a/target/riscv/tcg/csr.c
++++ b/target/riscv/tcg/csr.c
+@@ -5403,6 +5403,7 @@ static RISCVException read_htinst(CPURISCVState *env, int csrno,
+ static RISCVException write_htinst(CPURISCVState *env, int csrno,
+                                    target_ulong val, uintptr_t ra)
+ {
++    env->htinst = val;
+     return RISCV_EXCP_NONE;
+ }
+ 
+diff --git a/tests/tcg/riscv64/system/meson.build b/tests/tcg/riscv64/system/meson.build
+index c6968dc37a..ad12c770f9 100644
+--- a/tests/tcg/riscv64/system/meson.build
++++ b/tests/tcg/riscv64/system/meson.build
+@@ -176,6 +176,11 @@ tests += {
+     'cflags': cflags,
+     'qemu_args': ['-cpu', 'max', qemu_args],
+   },
++
++  'test-htinst-w.S': {
++    'cflags': cflags,
++    'qemu_args': ['-cpu', 'max', qemu_args],
++  },
+ }
+ 
+ if 'qemu-system-riscv64' in emulators
+diff --git a/tests/tcg/riscv64/test-htinst-w.S b/tests/tcg/riscv64/test-htinst-w.S
+new file mode 100644
+index 0000000000..c7eb64d0dc
+--- /dev/null
++++ b/tests/tcg/riscv64/test-htinst-w.S
+@@ -0,0 +1,54 @@
++/*
++ * Test if htinst is writable.
++ *
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++
++.option norvc
++	.text
++	.global _start
++
++_start:
++	lla	t0, trap
++	csrw	mtvec, t0
++
++	li	t0, 0x8000
++	csrw	htinst, t0
++	csrr	t1, htinst
++	bne	t0, t1, _fail
++
++	csrw	htinst, x0
++	csrr	t1, htinst
++	bnez	t1, _fail
++
++	li	a0, 0
++	j	_exit
++
++_fail:
++	li	a0, 1
++	j	_exit
++
++trap:
++	# Any trap is a fail code 1
++	li	a0, 1
++
++# Exit code in a0
++_exit:
++	lla	a1, semiargs
++	li	t0, 0x20026	# ADP_Stopped_ApplicationExit
++	sd	t0, 0(a1)
++	sd	a0, 8(a1)
++	li	a0, 0x20	# TARGET_SYS_EXIT_EXTENDED
++
++	# Semihosting call sequence
++.balign	16
++	slli	zero, zero, 0x1f
++	ebreak
++	srai	zero, zero, 0x7
++	j	.
++
++	.data
++	.balign	16
++semiargs:
++	.space	16
 -- 
- -----Open up your eyes, open up your mind, open up your code -------   
-/ Dr. David Alan Gilbert    |       Running GNU/Linux       | Happy  \ 
-\        dave @ treblig.org |                               | In Hex /
- \ _________________________|_____ http://www.treblig.org   |_______/
+2.43.0
+
 
