@@ -1,41 +1,149 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07ADE606A31A
-	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 17:47:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED766606A31A
+	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 17:47:30 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OTZFN4HM;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JQfrl9PC
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xc4fD-0003Ml-4S; Fri, 11 Dec 2026 12:44:11 -0500
+	id 1xc4iL-00081A-Ly; Fri, 11 Dec 2026 12:47:27 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <zakinko@snowrabbit.org>)
- id 1xc4ek-0002Yq-FR; Fri, 11 Dec 2026 12:43:42 -0500
-Received: from bambi.snowrabbit.org ([182.48.54.220])
- by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <zakinko@snowrabbit.org>)
- id 1xc4ei-0002HA-3S; Fri, 11 Dec 2026 12:43:42 -0500
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
- id 27B6DC9380; Sat, 12 Dec 2026 02:43:18 +0900 (JST)
-Message-ID: <02a07123edb2376f0981fe7bd669c09c51f3de5e.1797010864.git.zakinko@snowrabbit.org>
-In-Reply-To: <cover.1797010864.git.zakinko@snowrabbit.org>
-References: <cover.1797010864.git.zakinko@snowrabbit.org>
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-Date: Sat, 12 Dec 2026 02:41:16 +0900
-Subject: [PATCH 1/3] target/ppc: Keep mtsr's L bit out of the 64-bit bridge's
- VSID
-To: qemu-ppc@nongnu.org
-Cc: qemu-devel@nongnu.org, Nicholas Piggin <npiggin@gmail.com>,
- Harsh Prateek Bora <harshpb@linux.ibm.com>,
- Chinmay Rath <rathc@linux.ibm.com>, Glenn Miles <milesg@linux.ibm.com>,
- Fabiano Rosas <farosas@suse.de>, Laurent Vivier <lvivier@redhat.com>,
- Paolo Bonzini <pbonzini@redhat.com>, zakinko@snowrabbit.org
-Received-SPF: pass client-ip=182.48.54.220;
- envelope-from=zakinko@snowrabbit.org; helo=bambi.snowrabbit.org
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+ (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
+ id 1xc4hy-0007pY-G2
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 12:47:02 -0500
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
+ id 1xc4hw-0006tC-FF
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 12:47:02 -0500
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BBGuUCp787738
+ for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 17:46:58 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ 0hkRwLiMM8XSMKOYdS21Eh6rEPV1nPTauwgJjdiBio8=; b=OTZFN4HMOR9SxBrE
+ Lnrifzm37rPq2yD00rP5FPeznLT9KGHwrXmT0vX4iblZk7lb4vUQDbruOWvIO/Gf
+ fm/nCJ4lsxouTb4mSl8emeNP+mb3OEBMzIwsASKCQvqVa2aVnfNo/yule23DloDe
+ n/7YTKcyBajt2ZUFBiD7Jvn/OnuPGPZHnqcW3WppoHPw5o95n8AAEe4XIckNKL2e
+ UMlMHvZYGke6kROJbEOc8xBQF7dhF6N3s7RZJfxETgSp8LA2CdZgGjqjLua9Jkwt
+ G9Ss+OcpCVFOFRhibBVlYpBfXpzBhx+sik0bdZqNxJiIRKmZDcRyJ4AKu5Oz5rgE
+ pwvXWg==
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com
+ [74.125.82.198])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbsv2n6c-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 17:46:57 +0000 (GMT)
+Received: by mail-dy1-f198.google.com with SMTP id
+ 5a478bee46e88-341eff9e381so2212214eec.1
+ for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 09:46:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1797011217; x=1797616017; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=0hkRwLiMM8XSMKOYdS21Eh6rEPV1nPTauwgJjdiBio8=;
+ b=JQfrl9PCwDqQDnI+vfBOl2GTPTPx52qy5UptfAndYeIVaYTM/cqWfUs+3oqG5qFFNw
+ ZFunOmIzV2bhS9mc0kyo/5y9YiDSOYErTVdiSxGpipuqK/n1qVXMuzFlAgD83YvosfVD
+ FZYu2WD6aJ7mpOzaWyScwx4bGP+wc5Sd5ldtkV7rFs6BJ61kQpxp5z22qsTJ3Md9Ij2K
+ n/puZJRGyy0MrEiHIaEJUsFCFTDOK62WmbS3lbtTdKfz7sN57eE7xhZDW/QyW+zjUhiT
+ 743RHz4f/4PNO9NNhRX9gJhfBZZx1+TRpUUVV/2v8kuCV4LtY0dgbJ4l1Rx2bLrM0Hj2
+ WN0g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797011217; x=1797616017;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=0hkRwLiMM8XSMKOYdS21Eh6rEPV1nPTauwgJjdiBio8=;
+ b=vNO6uKFMaxiuvLgCseaA5WO3EKXzSiJ4bNo1qMWJK0V3i/2+lFZns62/Z9qblt7TnE
+ TUVqvy9y8BO932v0Gc6QMnpJUGeBU8TYv1crBzw+4Od3lzJ7/FChW4VfaPCk5kehMEk5
+ mZOBZ8j1B3X/a00a7jn6CC3FXoragLCGYiQ4Nc+tHo5UtEaZZ2pqK/ifGy3tj6vxmnHv
+ ikBmhegWQOVsIdMOZaAYcrC0orABinQn+ZSJknjOkHTYEeJqK296BMnN3t3v2G64ddb9
+ 5gteY42V1mOHm1uS07APsepx15/zZa4KBs1pm6Od8oy5Ob+WThwycVk2nBXI/zo7DOfW
+ 5SbA==
+X-Gm-Message-State: AB4q+uGc7Bs9RZWQVTDag7dNdyPY0I+WROrz5s3zgaLfxIBgK+yoSLUe
+ w488q3NkKmqeWWiCusfe5l2FClo8xEK/N/oaYdLEcDwHTn4c3NKuu3Md+agdbfgbtf4xwxTuBjK
+ 6+gHal1n3DDskmuYrvFcYq3iDqtmGhDZKHlX/9Mqr+nZzMjDUgFy4LKHx6Q==
+X-Gm-Gg: AZFdTZcznxRH0gVrwz28LGZF5Pmh+FKdH38ARZgdN97lB9MLsUuFJ/nBFB3Zsr7FhnO
+ lHybjFOZrt2g03o2S7iUl7Pm4ElPLkPLqkXdmnDOC8BBLrYtySryM2pX86IJ74l53dK+n02fVtt
+ OvhjlVYZINJO0kMonT3Bjfji+6ZBHy3HW+tDcdbiunGnWK0rFBmheYVYxnHNfjAyqU37NBGSEdW
+ h/KXi5XhVJNy4qPDBc20v6DGLeQbe7C+6ADrE6elfO+H5OFAzMSy5BWumMP2vGXQqEZ4eoY3PBm
+ fBSn804/ITUj0Cb35VjkIoxEbEdT8TvKO1N1kAHC2m1n01U+Yae2p6WlMVfddJE6DxHqiVtiNVN
+ ++gYa4N5eEIhDhIntUNWzDXW7RHz6xSKQoUvYkaqKIWGBgWMGPicGhrPBANffKay6Jq2y9CI1hV
+ xG/y6qlvl914sdcAZgb+Pkql38niQSAB2a9AXfHDs6zzY=
+X-Received: by 2002:a05:7300:e613:b0:386:b0ea:327d with SMTP id
+ 5a478bee46e88-389e3458099mr3219468eec.5.1797011217174; 
+ Fri, 11 Dec 2026 09:46:57 -0800 (PST)
+X-Received: by 2002:a05:7300:e613:b0:386:b0ea:327d with SMTP id
+ 5a478bee46e88-389e3458099mr3219446eec.5.1797011216631; 
+ Fri, 11 Dec 2026 09:46:56 -0800 (PST)
+Received: from [192.168.1.199] (192-80-163-190.dyn.novuscom.net.
+ [192.80.163.190]) by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-389e77f1be4sm7398810eec.27.2026.12.11.09.46.55
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Fri, 11 Dec 2026 09:46:56 -0800 (PST)
+Message-ID: <c1c59b25-25a9-4272-b243-2f474f03a975@oss.qualcomm.com>
+Date: Fri, 11 Dec 2026 09:46:55 -0800
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 35/48] include/qemu: add QEMU_ARCH(...) macro
+To: =?UTF-8?Q?Daniel_P=2E_Berrang=C3=A9?= <berrange@redhat.com>
+Cc: qemu-devel@nongnu.org, Yonggang Luo <luoyonggang@gmail.com>,
+ Markus Armbruster <armbru@redhat.com>,
+ =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
+References: <20261211124026.1712681-1-berrange@redhat.com>
+ <20261211124026.1712681-36-berrange@redhat.com>
+ <76fb0d05-60e9-4f84-b42e-b7e8ad2f211c@oss.qualcomm.com>
+ <axw2RSGcdU1tJPrt@redhat.com>
+From: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+Content-Language: en-US
+In-Reply-To: <axw2RSGcdU1tJPrt@redhat.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-GUID: TZPnWlGLo4b675kJbHjT4sUeWstpE9Ej
+X-Authority-Analysis: v=2.4 cv=EttHPicA c=1 sm=1 tr=0 ts=6b1c3712 cx=c_pps
+ a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=9852oil1ID9t5xBSyQ/BEA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=20KFwNOVAAAA:8 a=hcvP-CpP12KeY2M1jl8A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=bBxd6f-gb0O0v-kibOvt:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA3MCBTYWx0ZWRfX85z2O9DzzNFm
+ dvsDGYCvEO9qaB+kTQh1cNYjnNjUuEAC1Hdu3U3qPWGnLHaEMt8VHKqBVfj9jPG0MO0DoeTzKc9
+ ISqtKw4sVfHQBemtwK+mDUBNOA65BGa9JlQhBdeQKUiiif06Te5A1Y9QOp+T9SEuYTQG/v3nYE0
+ cmApHV7Wrd8eC0PJ02Z5tQL1y3tJCqrKVLXRIvFnOnoZhQxudfwR7Hl7v+J/TQHrINruTzO3zGE
+ K3kmq6iMiX1U10vO89c1Sji6QZy/F37nJSi6cxqDFtSfOCm1YIRvh/CUeDETRqfA3tzPeH/eT/O
+ A+ENPO5uT3O9YsXRdaGVGBj6NP17yaLPA/Ey+lQxH4R2Mvsry8m4ppEB/KOAJ5qN9d3HRkvKqRr
+ 54arAVXm6yMYcizsiaWeXK92SCLkdMCTWQFcr8ce4Aw3h+uLsY9A34wI8/0c9xLv9lf7Qi2yCga
+ 0swVwyNVKa3HkUE6saw==
+X-Proofpoint-ORIG-GUID: TZPnWlGLo4b675kJbHjT4sUeWstpE9Ej
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA3MCBTYWx0ZWRfX71KSEcXUaklC
+ pyzP62ay/kfR/kk93KLXznZmXSxLbIUkDQ+1YScVQ6LJhFtQkxptI8pNQT5FqpzHUgAG63Wy4fF
+ DAxdXWChXWM6cV57cdMefjXbn4xiT+k=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_04,2026-12-11_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 phishscore=0 adultscore=0 impostorscore=0 suspectscore=0
+ lowpriorityscore=0 malwarescore=0 clxscore=1015 priorityscore=1501
+ spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612110070
+Received-SPF: pass client-ip=205.220.168.131;
+ envelope-from=pierrick.bouvier@oss.qualcomm.com;
+ helo=mx0a-0031df01.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -48,201 +156,102 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Power ISA 2.02 Book III 9.1 (Figure 42 and mtsr) loads VSID25:51 of the
-SLB entry from (RS)37:63, the low 27 bits, and Ks, Kp, N and L from
-(RS)33:36.  On a CPU with an SLB, helper_store_sr() takes the low 28
-bits into the VSID, so the L bit also lands in VSID bit 24.  Software
-must give L as 0, but then the VSID is wrong as well as the page size.
+On 12/11/2026 9:43 AM, Daniel P. Berrangé wrote:
+> On Fri, Dec 11, 2026 at 09:40:24AM -0800, Pierrick Bouvier wrote:
+>> On 12/11/2026 4:40 AM, Daniel P. Berrangé wrote:
+>>> Add a QEMU_ARCH(...) macro that takes a list of arch names and turns
+>>> them into a QEMU arch bit mask. The arch names correspond to the
+>>> suffixes of the SYS_EMU_TARGET_xxx constants.
+>>>
+>>> IOW,
+>>>
+>>>     QEMU_ARCH(ARM, AARCH64)
+>>>
+>>> is equivalent to
+>>>
+>>>     QEMU_ARCH_BIT(SYS_EMU_TARGET_ARM) |
+>>>     QEMU_ARCH_BIT(SYS_EMU_TARGET_AARCH64)
+>>>
+>>> The macro supports selecting upto 8 arches, on the basis that
+>>> the common usage will be either to create a bitmask of a small
+>>> number of arches, or to use QEMU_ARCH_ALL for everything.
+>>>
+>>> Signed-off-by: Daniel P. Berrangé <berrange@redhat.com>
+>>> ---
+>>>  include/qemu/base-arch-defs.h | 20 ++++++++++++++++++++
+>>>  1 file changed, 20 insertions(+)
+>>>
+>>> diff --git a/include/qemu/base-arch-defs.h b/include/qemu/base-arch-defs.h
+>>> index f2e3bc54203..0756230ba66 100644
+>>> --- a/include/qemu/base-arch-defs.h
+>>> +++ b/include/qemu/base-arch-defs.h
+>>> @@ -9,8 +9,28 @@
+>>>  
+>>>  #include "qapi/qapi-types-machine.h"
+>>>  
+>>> +/* Takes an integer value for SYS_EMU_TARGET_xxx constant */
+>>>  #define QEMU_ARCH_BIT(target) (1ULL << (target))
+>>>  
+>>> +#define _QEMU_ARCH_1(a) QEMU_ARCH_BIT(SYS_EMU_TARGET_##a)
+>>> +#define _QEMU_ARCH_2(a, ...) (_QEMU_ARCH_1(a) | _QEMU_ARCH_1(__VA_ARGS__))
+>>> +#define _QEMU_ARCH_3(a, ...) (_QEMU_ARCH_1(a) | _QEMU_ARCH_2(__VA_ARGS__))
+>>> +#define _QEMU_ARCH_4(a, ...) (_QEMU_ARCH_1(a) | _QEMU_ARCH_3(__VA_ARGS__))
+>>> +#define _QEMU_ARCH_5(a, ...) (_QEMU_ARCH_1(a) | _QEMU_ARCH_4(__VA_ARGS__))
+>>> +#define _QEMU_ARCH_6(a, ...) (_QEMU_ARCH_1(a) | _QEMU_ARCH_5(__VA_ARGS__))
+>>> +#define _QEMU_ARCH_7(a, ...) (_QEMU_ARCH_1(a) | _QEMU_ARCH_6(__VA_ARGS__))
+>>> +#define _QEMU_ARCH_8(a, ...) (_QEMU_ARCH_1(a) | _QEMU_ARCH_7(__VA_ARGS__))
+>>> +
+>>> +#define _QEMU_ARCH_SELECT(_1, _2, _3, _4, _5, _6, _7, _8, NAME, ...) NAME
+>>> +
+>>> +/* Takes a list of SYS_EMU_TARGET_ suffixes */
+>>> +#define QEMU_ARCH(...) \
+>>> +    (_QEMU_ARCH_SELECT(__VA_ARGS__, \
+>>> +                       _QEMU_ARCH_8, _QEMU_ARCH_7, \
+>>> +                       _QEMU_ARCH_6, _QEMU_ARCH_5, \
+>>> +                       _QEMU_ARCH_4, _QEMU_ARCH_3, \
+>>> +                       _QEMU_ARCH_2, _QEMU_ARCH_1)(__VA_ARGS__))
+>>> +
+>>>  enum {
+>>>      QEMU_ARCH_ALPHA =       QEMU_ARCH_BIT(SYS_EMU_TARGET_ALPHA),
+>>>      QEMU_ARCH_ARM =         QEMU_ARCH_BIT(SYS_EMU_TARGET_ARM) |
+>>
+>> The name QEMU_ARCH for the macro is confusing, as QEMU_ARCH(ARM)
+>> represents only arm, while QEMU_ARCH_ARM represents arm+aarch64.
+>>
+>> How about we solve two problems at once?
+>>
+>> Let's change semantic of existing QEMU_ARCH_* in base-arch-defs.h to
+>> cover only exact target, and not base architecture. There are not so
+>> many places where this enum is used so the fix is pretty easy:
+>> - hmp-commands*
+>> - qemu-options.hx
+>> - system/qdev-monitor.c
+>>
+>> Then, we can drop the macro here, and simply can use:
+>> .targets = QEMU_ARCH_ARM | QEMU_ARCH_AARCH64.
+>>
+>> This way, we avoid one more complicated macro and make things clearer.
+>> What do you think?
+> 
+> Yes, having QEMU_ARCH be a 1:1 match of SYS_EMU_TARGET would
+> be less surprising for everyone.
+>
 
-Take 27 bits.  The test sets segment 2 with Ks, Kp, N and L and a VSID
-of 27 bits on a 970, and reads the entry back with slbmfev.
+After that, the latest confusing piece left will be #ifdef TARGET_X,
+which are gradually eliminated (at least for system code) through this
+unification effort.
 
-Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
----
- MAINTAINERS                      |   1 +
- target/ppc/mmu_helper.c          |   8 ++-
- tests/qtest/meson.build          |   1 +
- tests/qtest/ppc-bridge-sr-test.c | 119 +++++++++++++++++++++++++++++++
- 4 files changed, 126 insertions(+), 3 deletions(-)
- create mode 100644 tests/qtest/ppc-bridge-sr-test.c
+> With regards,
+> Daniel
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index dbaa39ba1d..1152ada1e5 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -359,6 +359,7 @@ F: docs/system/target-ppc.rst
- F: tests/tcg/ppc*/*
- F: tests/functional/ppc*/meson.build
- F: tests/functional/ppc/test_74xx.py
-+F: tests/qtest/ppc-bridge-sr-test.c
- F: tests/qtest/ppc-hv-test.c
- 
- RISC-V TCG CPUs
-diff --git a/target/ppc/mmu_helper.c b/target/ppc/mmu_helper.c
-index 5a3e3a7bea..b7f7a4ed02 100644
---- a/target/ppc/mmu_helper.c
-+++ b/target/ppc/mmu_helper.c
-@@ -352,9 +352,11 @@ void HELPER(store_sr)(CPUPPCState *env, target_ulong srnum, target_ulong value)
-         /* ESID = srnum */
-         esid = ((uint64_t)(srnum & 0xf) << 28) | SLB_ESID_V;
- 
--        /* VSID = VSID */
--        vsid = (value & 0xfffffff) << 12;
--        /* flags = flags */
-+        /*
-+         * Power ISA 2.02 Book III 9.1: (RS)37:63 is the low 27 bits of
-+         * the VSID, and (RS)33:36 are Ks, Kp, N and L.
-+         */
-+        vsid = (value & 0x7ffffff) << SLB_VSID_SHIFT;
-         vsid |= ((value >> 27) & 0xf) << 8;
- 
-         ppc_store_slb(cpu, srnum, esid, vsid);
-diff --git a/tests/qtest/meson.build b/tests/qtest/meson.build
-index 121cdc51c6..42529850d8 100644
---- a/tests/qtest/meson.build
-+++ b/tests/qtest/meson.build
-@@ -203,6 +203,7 @@ qtests_ppc64 = \
-   (config_all_devices.has_key('CONFIG_PSERIES') ? ['numa-test'] : []) +                      \
-   (config_all_devices.has_key('CONFIG_PSERIES') ? ['rtas-test'] : []) +                      \
-   (slirp.found() ? ['pxe-test'] : []) +              \
-+  (config_all_accel.has_key('CONFIG_TCG') ? ['ppc-bridge-sr-test'] : []) +                   \
-   (config_all_accel.has_key('CONFIG_TCG') ? ['ppc-hv-test'] : []) +                          \
-   (config_all_devices.has_key('CONFIG_USB_UHCI') ? ['usb-hcd-uhci-test'] : []) +             \
-   (config_all_devices.has_key('CONFIG_USB_XHCI_NEC') ? ['usb-hcd-xhci-test'] : []) +         \
-diff --git a/tests/qtest/ppc-bridge-sr-test.c b/tests/qtest/ppc-bridge-sr-test.c
-new file mode 100644
-index 0000000000..7e84a27d98
---- /dev/null
-+++ b/tests/qtest/ppc-bridge-sr-test.c
-@@ -0,0 +1,119 @@
-+/*
-+ * QTest testcase for the 64-bit bridge's segment registers
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ *
-+ * Power ISA 2.02 Book III 9.1 lets a 64-bit CPU running in 32-bit mode
-+ * use mtsr and mfsr on the first 16 SLB entries.  Each program is loaded
-+ * at 0 of a machine with no firmware and started there; 'sc 1' takes it
-+ * to 0xc00 in hypervisor state, where it switches to 32-bit mode, runs
-+ * the test and stores 0x1234 at DONE when it has stored its results.
-+ */
-+
-+#include "qemu/osdep.h"
-+#include "libqtest.h"
-+#include "qemu/bswap.h"
-+
-+#define PROG_SIZE   0x80000
-+#define RESULT      0x1000
-+#define DONE        0x1100
-+#define DONE_MAGIC  0x1234
-+
-+/* Figure 42: (RS)33:35 are Ks, Kp and N, (RS)36 is L */
-+#define SR_KS       (1u << 30)
-+#define SR_KP       (1u << 29)
-+#define SR_N        (1u << 28)
-+#define SR_L        (1u << 27)
-+#define SR_VSID     0x7ffffff
-+
-+/* Figure 33: slbmfev returns the VSID in RT0:51, then Ks Kp N L C */
-+#define SLB_VSID_SHIFT  12
-+#define SLB_KS          (1ull << 11)
-+#define SLB_KP          (1ull << 10)
-+#define SLB_N           (1ull << 9)
-+#define SLB_L           (1ull << 8)
-+
-+static const uint32_t prog_start[] = {
-+    0x44000022,     /* sc 1 */
-+    0x48000000,     /* b . */
-+};
-+
-+static const uint32_t prog_done[] = {
-+    0x38801234,     /* li r4,0x1234 */
-+    0x90801100,     /* stw r4,0x1100(0) */
-+    0x48000000,     /* b . */
-+};
-+
-+/* Segment 2 gets Ks, Kp, N, L and VSID 0x6654321; slbmfev reads it */
-+#define MTSR_VALUE  (SR_KS | SR_KP | SR_N | SR_L | 0x6654321)
-+
-+static const uint32_t prog_mtsr[] = {
-+    0x3d607e65,     /* lis r11,0x7e65 */
-+    0x616b4321,     /* ori r11,r11,0x4321 */
-+    0x38000000,     /* li r0,0 */
-+    0x7c000164,     /* mtmsrd r0 */
-+    0x4c00012c,     /* isync */
-+    0x7d6201a4,     /* mtsr 2,r11 */
-+    0x39a00002,     /* li r13,2 */
-+    0x7d806ea6,     /* slbmfev r12,r13 */
-+    0xf9801000,     /* std r12,0x1000(0) */
-+};
-+
-+static void put_insns(uint8_t *mem, uint32_t addr, const uint32_t *insns,
-+                      size_t n)
-+{
-+    for (size_t i = 0; i < n; i++) {
-+        stl_be_p(mem + addr + i * 4, insns[i]);
-+    }
-+}
-+
-+static QTestState *run_prog(uint8_t *mem, const uint32_t *insns, size_t n)
-+{
-+    g_autofree char *path = NULL;
-+    QTestState *qts;
-+    ssize_t written;
-+    int fd;
-+
-+    put_insns(mem, 0, prog_start, ARRAY_SIZE(prog_start));
-+    put_insns(mem, 0xc00, insns, n);
-+    put_insns(mem, 0xc00 + n * 4, prog_done, ARRAY_SIZE(prog_done));
-+
-+    fd = g_file_open_tmp("qtest-ppc-bridge-XXXXXX", &path, NULL);
-+    g_assert(fd != -1);
-+    written = write(fd, mem, PROG_SIZE);
-+    close(fd);
-+    g_assert_cmpint(written, ==, PROG_SIZE);
-+
-+    qts = qtest_initf("-M none -m 128M -cpu 970 -accel tcg "
-+                      "-device loader,file=%s,addr=0,cpu-num=0", path);
-+    unlink(path);
-+
-+    /* Wait at most 600 seconds, as prom-env-test does */
-+    for (int i = 0; i < 60000 && qtest_readl(qts, DONE) != DONE_MAGIC; i++) {
-+        g_usleep(10000);
-+    }
-+    g_assert_cmphex(qtest_readl(qts, DONE), ==, DONE_MAGIC);
-+    return qts;
-+}
-+
-+static void test_mtsr(void)
-+{
-+    g_autofree uint8_t *mem = g_malloc0(PROG_SIZE);
-+    QTestState *qts = run_prog(mem, prog_mtsr, ARRAY_SIZE(prog_mtsr));
-+
-+    g_assert_cmphex(qtest_readq(qts, RESULT), ==,
-+                    ((uint64_t)(MTSR_VALUE & SR_VSID) << SLB_VSID_SHIFT) |
-+                    SLB_KS | SLB_KP | SLB_N | SLB_L);
-+    qtest_quit(qts);
-+}
-+
-+int main(int argc, char **argv)
-+{
-+    g_test_init(&argc, &argv, NULL);
-+
-+    if (qtest_has_accel("tcg") && qtest_has_cpu_model("970")) {
-+        qtest_add_func("/ppc/bridge/mtsr", test_mtsr);
-+    }
-+
-+    return g_test_run();
-+}
--- 
-2.54.0 (Apple Git-157)
-
+Regards,
+Pierrick
 
