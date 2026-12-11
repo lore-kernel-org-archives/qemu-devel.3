@@ -1,97 +1,114 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4348C606A31D
-	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 17:56:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E349606A31D
+	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 18:01:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ihhZsn5H
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yX0esbSf
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xc4q2-0003Mi-Fq; Fri, 11 Dec 2026 12:55:22 -0500
+	id 1xc4ut-00051f-Pv; Fri, 11 Dec 2026 13:00:23 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daviolimen2007@gmail.com>)
- id 1xc4px-0003M7-0s
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 12:55:17 -0500
-Received: from mail-dy1-x1335.google.com ([2607:f8b0:4864:20::1335])
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xc4uq-00051J-9Z
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 13:00:21 -0500
+Received: from mail-ed1-x531.google.com ([2a00:1450:4864:20::531])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <daviolimen2007@gmail.com>)
- id 1xc4pu-0006EW-FC
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 12:55:16 -0500
-Received: by mail-dy1-x1335.google.com with SMTP id
- 5a478bee46e88-386bd881d39so2242542eec.1
- for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 09:55:13 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xc4un-0006cP-E5
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 13:00:20 -0500
+Received: by mail-ed1-x531.google.com with SMTP id
+ 4fb4d7f45d1cf-6c2a323e1cbso658372a12.1
+ for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 10:00:17 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797012015; cv=none;
+ d=google.com; s=arc-20260327;
+ b=RR7VPEy/EnEObk3xsh/qvT6fJIv9ECYTsR0l1AJwWavOb34/LBD7tf2mZeXKbuVvbH
+ Lvkt95VWiecNdUN3deHDRmHuA1mQmTJOPP9N9bBFO0l0X+GfP+v2ErVwEBdlLU++7LB8
+ hNsICveQf/1uQpMpwQBUA/ZmvC4SMupeR+CA6rP77855JKs1wbcx9CSrVT0Jo56t35Ye
+ C8CytT7CXc0klMC6MqH9y9gEl96N1DukMGsfR7k4VixB+at6gBrezBRrFBGV+RwPZtNZ
+ DROPTBcLKVHMd9wo1swmnc3cWpX9nOLRUIPnkaQx4CpJlX4NeZ8QgG9d6N8guS6E+LJx
+ eVoA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=Ojb89B/+80SvUtsMjfsHL1kWPLCK0JQPz7hY7bYebJI=;
+ fh=y93JZc9BDAfsc+rtvFQiFB3mhxK9KEmiKCobMpQIn2E=;
+ b=PqZtNIGUb4RB8Goy+nlaP+6XLSbTduIMlh9bbXzsfS+KBxXUa2KmpWRI9N0hUwK7iV
+ K+1tB1qzuBCoLv4XRE1RCV9la9tykqukIa9CnnKQsVmBLwl95KoKoXg7d/GPADdH0dQc
+ ituqekxZZaXWvOhSlSXwIqn0/oIr3u6+Tgx83oglnwSFEd4bJVmxeRb8H/6EgkOl2MRg
+ JQQlav/4QUS+0l716sh4PEbNt1aMxzG2WoSlLTesU9gjRbvzQxzHbVBsdiBVyMv96IKE
+ nblCu4QzTZZCUwwNDlankY9twe9XT2wVOOpu5lEFaBb2zT1lHd/8tecDSs6nQG8bcesb
+ R/5g==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797011713; x=1797616513; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=eUuMvW1mGhhllQq1g31DTfHKIqUPv9fXgJTZyrJ9vOI=;
- b=ihhZsn5Hd+QA71VCTW/STXU2Zi8lAC74JSIG1Q5EbIOwXOF1G2Gcmx2yq/Wz6ccFNF
- Hbm6PPgnHkyXcld3El3jo0//ofiXz1Yxsb+ki5Okk9GCudwGTOSgDBBEnm/syxPBNXZK
- MQQ39jsV9TzQDphMQG+q50CwlWkTIkViYCALIy6aGz+Z4YAPIte3AYA0DoDVI1+E40vb
- YgLbWSJGbK6Txp+hITLq8GUO5EoMLj5tZS9FXjAG38Vami/ofYmV586HD+16uI2mKv2I
- VmSFbtsPAMWEJXGbWKtpAKwqVKiLF5f+YybBHJfWHRZPzYfCi6H5x2vLte4lW4JKuHL+
- YP2Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797011713; x=1797616513;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ d=gmail.com; s=20260707; t=1797012015; x=1797616815; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=eUuMvW1mGhhllQq1g31DTfHKIqUPv9fXgJTZyrJ9vOI=;
- b=yS9ntJPGPLKWptPiQwwA1iPgzGlycFthOlAEa1+5xoa3RRtFQHK+oqaF6Ns6BytIPY
- 1+9GOX5YRcS4Rpd1D45gO1qXyyIOE8T5OFbseuvFXl3PJ1xuRj51CRLfBjDkggCsLe9P
- i47fFBGM8m+8OxZzoALUs6PscNeZG01jHP5PlF7n24cLE5iS496j+ize1eQq+rk5NZle
- H4VU5NxaUhD0DAFwa9/DlP+cwQnzuwvokUhOn/ZXdo9qCC6L5+cwbytCdbArVWR5ZZZC
- NKEmfO60I8bw5/5kf/JOU7iSb10tsKPXN6x4+pYv7c2QaTI0PkJC6etuDkCSyRtYOQXb
- /wWg==
-X-Gm-Message-State: AB4q+uGciGR/mmPR5ziWkMoNxumRPtmYse0vmEIFyAbArfT9VcjPzXw0
- 6Fc62qilYqcLR61Y0aixvIdPJTrpgb2bN1zXmDKjjUFpdSHbjK0yS402UMqfcpB9NGFZzg==
-X-Gm-Gg: AZFdTZd1Pxn0m3VVD1WbYEBBNNjV2Z0JQzWnrXHGtmHo9zbTK0F+7uygV9YgW+ec0MY
- xqOCH0+4jHqpxCt9l9GUToEfmvVlmOV8PviiyBlMrBVQpNqmsrWChL9L55A93jthVDcFxCwamER
- pCeDR5HQ2LMVfSt8Q0djP9UWhscyLFOu+NsoGhu+QO+9YD6wK8GhaI4C4K+J1gRiL53rT8QlXpA
- o/QDIwbOJvhlRjBl+KwNyLN+Px+/++dKu8eLyGQp4C6LSuKGQKNE4yTKLVuBa1GML4hSTk+KXM/
- THZdRU5LPh7pI1yUIZ/qL7lYLlB9GXkIMr6/6JQ7IrM+b0YLyHWaQy0/ThpCGyowlkkDeM9LXjb
- w5OQpcbUPV8lyJkPmqDFHfnQgXTdIVSoX16i8XvotlO8xwcI2+yo5X6OBhKlpOAFJ+7xQd24RNI
- bTglYSZvy4GMybHeMA9Zl+tF5M3KwzV5dj/Z16YqPTVZGFX/H6YLbUh0iIqpgIxgbvIoeKSTwIy
- cAofF+j/SXi7ryhw+hK1fJ/doqekmkt7MhcWxDfZ0WnnShSdCd3Emypd6uQVs9gWuj6lhuiP17s
- DbUDh2YS0IpVaxDmfbMW+pVi1QZl/YV5//0/UADBnQ==
-X-Received: by 2002:a05:7300:72d1:b0:36d:3c0f:cc6f with SMTP id
- 5a478bee46e88-389e344f4d2mr3269011eec.3.1797011712397; 
- Fri, 11 Dec 2026 09:55:12 -0800 (PST)
-Received: from laptop.vlan144.poli.usp.br ([143.107.167.144])
- by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-389e77b8d7bsm7456770eec.23.2026.12.11.09.55.09
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 11 Dec 2026 09:55:12 -0800 (PST)
-From: =?UTF-8?q?Davi=20de=20Oliveira=20Mendon=C3=A7a?=
- <daviolimen2007@gmail.com>
-To: qemu-devel@nongnu.org
-Cc: =?UTF-8?q?Davi=20de=20Oliveira=20Mendon=C3=A7a?=
- <daviolimen2007@gmail.com>, Song Gao <17746591750@163.com>,
- Bibo Mao <maobibo@loongson.cn>, Xianglai Li <lixianglai@loongson.cn>,
- Jiaxun Yang <jiaxun.yang@flygoat.com>, Paolo Bonzini <pbonzini@redhat.com>,
- =?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>,
- =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-Subject: [PATCH] hw/loongarch: Convert debug from DPRINTF to trace events
-Date: Fri, 11 Dec 2026 14:55:02 -0300
-Message-ID: <20261211175503.65541-1-daviolimen2007@gmail.com>
-X-Mailer: git-send-email 2.56.0
+ bh=Ojb89B/+80SvUtsMjfsHL1kWPLCK0JQPz7hY7bYebJI=;
+ b=yX0esbSfEPpR0UW//0LsEgvEFCTCz8iG0E4l32MN8zluC0YrhXAbFmuRHGsOQ3oCqU
+ sr9qUQ2y59eMwtQ9ulIVsr0qmuAEMNIGqsv1VE7QtxhFZ0ty/n13CiX56heMmN7RvL8/
+ 6XQCZpmJvbnDT/GKx5MeCEkFW05z+Vbly25/t4rErsmk8F/cSJJ6+LTp8XJfh3xga0V7
+ h8UDJkoJJIFf1mKU0Rswy8xlkYjsuZdDx2gIhIUIFffr7W+fEH3iKBEHYZ7YvNA/2hKo
+ PInTRsy6bqLU7E1JCXnwiBQaUmEhDR90pHgl2BzSZxsShSYZ43GFXcdxbIS4eCdZzPg1
+ r/lw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797012015; x=1797616815;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=Ojb89B/+80SvUtsMjfsHL1kWPLCK0JQPz7hY7bYebJI=;
+ b=ujQlhPmwLvXu4hHNy8fW3Sa/fzLC8K4UgaPx1nDOHNfw/aj6bzVXGoeeuYC+V7knsf
+ t8A/DtHtMaJxmJY0APIbnQh2b+iMkz9rXUSYm9oP+B2rz3/sFX4+AR6EahBRXONvoW/1
+ JNk3TymGIqz835wtIP3iSTahDO+jk/fEP7DyIu2GQ1LQLrPbvtO/MbvSxHIFT1BX3I7x
+ VuGKfGyMsW6b1zaF7NX5cmOdgMDeIEGyRuinBzHGF6TzL5RxDJnRm1lhKEVj56kAMT8K
+ RJ+fVvoYjmzQH8ubNInH2ooWq+WiTFd3R76gsvgCVrSf/zLcmp/pTmQuisKhToeCyOYr
+ i/jA==
+X-Gm-Message-State: AB4q+uG30tPebTMkXmxT3G3JHuwgAoFa6Mr4aUqpHzC1NrtCG9UTs+Hl
+ E3R5LTcbcaPSPKCDiHfaEMdZRMkpzU77CNgrRZoEQpRo4daR8UVOTgC5BAW7XIH3FR6yin8ZDvE
+ 6DBxEmRjiO0eZnK0YHq0SvYFCFvjdr0s=
+X-Gm-Gg: AZFdTZd+DpMfKhx8vQnfcBk04d6iOVSRAdspgTE11fdKH+yIvOuPwIudRWpZqqCcIBA
+ cYwsTiFJwclcp6/p7rR0v9p1aJ7efmKue6tMb8vSlWHKC4zNN0v/+/gXU0gpsAgf6a0BwgqJggK
+ 2wQo5wR4pBS9spXLzWquNUKQwO6lzU6evu0awdW/entYZF8aU4mdFwyuxi3EWhkbqL1HstOyNdg
+ bqNHjZdQv9FL6ODwTrHanMvaeyDiP4KG3MDFvmYZmkoVqN2bjG8O0x/+NS/tOg4I+6Vjbj//hug
+ 1zZitO2C06mIf+3oAC575FjH9Ktcmwh4PL07ZWT2n0d3155YZCNyXzGsKwQlNhR+A+fsSaDYTia
+ 6+tQQ+8+rn49PGLqySgrbpCk/ayoT/hjo0OoXqOi2UT9bogjKvAowI0hl6PIWfLh4VGH/d5ZBFM
+ lx/NazeA9M+PrrtnsxruLJ1GOUIvd7vpn4M7301hH6CuNEYUr9e5VK
+X-Received: by 2002:a17:906:9fcc:b0:c52:75aa:9bc0 with SMTP id
+ a640c23a62f3a-c55e9dbc69dmr4011666b.11.1797012015120; Fri, 11 Dec 2026
+ 10:00:15 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1335;
- envelope-from=daviolimen2007@gmail.com; helo=mail-dy1-x1335.google.com
-X-Spam_score_int: -17
-X-Spam_score: -1.8
-X-Spam_bar: -
-X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
+References: <20261211-ufs_fixes-v2-0-ca94b09a3f76@oss.tenstorrent.com>
+ <20261211-ufs_fixes-v2-1-ca94b09a3f76@oss.tenstorrent.com>
+In-Reply-To: <20261211-ufs_fixes-v2-1-ca94b09a3f76@oss.tenstorrent.com>
+From: Alejandro Lucero <aleszlucero@gmail.com>
+Date: Fri, 11 Dec 2026 12:00:01 -0600
+X-Gm-Features: Aa3M54pJpBSDk40BFZULpMhBfsBQAuiVA7hAsjdeDk2af83x3cssJcoUYtyNfcQ
+Message-ID: <CAHDi9tqiFK+bck6NfWpd9B6JjnGBe9H2_f1vjERJ2iodt_TfkA@mail.gmail.com>
+Subject: Re: [PATCH v2 1/2] hw/ufs: Make num rx/tx lanes reported to the guest
+ configurable
+To: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+Cc: qemu-devel@nongnu.org, Jeuk Kim <jeuk20.kim@samsung.com>, 
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ Kevin Wolf <kwolf@redhat.com>, 
+ Hanna Reitz <hreitz@redhat.com>, qemu-block@nongnu.org, mps@arvanta.net, 
+ tgamblin@baylibre.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2a00:1450:4864:20::531;
+ envelope-from=aleszlucero@gmail.com; helo=mail-ed1-x531.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -103,111 +120,174 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Remove outdated ACPI_BUILD_DPRINTF macro from the virt-acpi-build.c
-file and replace it with the modern QEMU trace events. This avoids
-having to recompile to see debug info and standardizes the codebase,
-instead of relying on macros defined independently in each file. Note
-that, as this creates new trace.h and trace-events files, meson.build
-had to include the hw/loongarch directory as a trace subdir.
+Compile, tested and ran existing ufs qtests (qos-test) on riscv64 with no
+regressions.
 
-Signed-off-by: Davi de Oliveira Mendonça <daviolimen2007@gmail.com>
----
- hw/loongarch/trace-events      |  6 ++++++
- hw/loongarch/trace.h           |  2 ++
- hw/loongarch/virt-acpi-build.c | 15 +++++----------
- meson.build                    |  1 +
- 4 files changed, 14 insertions(+), 10 deletions(-)
- create mode 100644 hw/loongarch/trace-events
- create mode 100644 hw/loongarch/trace.h
+Reviewed-by: Oscar Alejandro S=C3=A1nchez Lucero <aleszlucero@gmail.com>
 
-diff --git a/hw/loongarch/trace-events b/hw/loongarch/trace-events
-new file mode 100644
-index 0000000000..b91251af6a
---- /dev/null
-+++ b/hw/loongarch/trace-events
-@@ -0,0 +1,6 @@
-+# See docs/devel/tracing.rst for syntax documentation.
-+
-+# virt-acpi-build.c
-+virt_acpi_build_init(void) "init ACPI tables"
-+virt_acpi_build_no_fw_cfg(void) "bailing out"
-+virt_acpi_build_disabled_acpi(void) "bailing out"
-diff --git a/hw/loongarch/trace.h b/hw/loongarch/trace.h
-new file mode 100644
-index 0000000000..929e778179
---- /dev/null
-+++ b/hw/loongarch/trace.h
-@@ -0,0 +1,2 @@
-+/* SPDX-License-Identifier: GPL-2.0-or-later */
-+#include "trace/trace-hw_loongarch.h"
-diff --git a/hw/loongarch/virt-acpi-build.c b/hw/loongarch/virt-acpi-build.c
-index c560f25c0b..96c43cd2ef 100644
---- a/hw/loongarch/virt-acpi-build.c
-+++ b/hw/loongarch/virt-acpi-build.c
-@@ -36,16 +36,11 @@
- #include "hw/acpi/aml-build.h"
- #include "hw/acpi/hmat.h"
- 
-+#include "trace.h"
-+
- #define ACPI_BUILD_ALIGN_SIZE             0x1000
- #define ACPI_BUILD_TABLE_SIZE             0x20000
- 
--#ifdef DEBUG_ACPI_BUILD
--#define ACPI_BUILD_DPRINTF(fmt, ...)        \
--    do {printf("ACPI_BUILD: " fmt, ## __VA_ARGS__); } while (0)
--#else
--#define ACPI_BUILD_DPRINTF(fmt, ...)
--#endif
--
- static void virt_madt_cpu_entry(int uid,
-                                 const CPUArchIdList *apic_ids,
-                                 GArray *entry, bool force_enabled)
-@@ -497,7 +492,7 @@ static void acpi_build(AcpiBuildTables *tables, MachineState *machine)
-     init_common_fadt_data(&fadt_data);
- 
-     table_offsets = g_array_new(false, true, sizeof(uint32_t));
--    ACPI_BUILD_DPRINTF("init ACPI tables\n");
-+    trace_virt_acpi_build_init();
- 
-     bios_linker_loader_alloc(tables->linker,
-                              ACPI_BUILD_TABLE_FILE, tables_blob,
-@@ -677,12 +672,12 @@ void virt_acpi_setup(LoongArchVirtMachineState *lvms)
-     AcpiBuildState *build_state;
- 
-     if (!lvms->fw_cfg) {
--        ACPI_BUILD_DPRINTF("No fw cfg. Bailing out.\n");
-+        trace_virt_acpi_build_no_fw_cfg();
-         return;
-     }
- 
-     if (!virt_is_acpi_enabled(lvms)) {
--        ACPI_BUILD_DPRINTF("ACPI disabled. Bailing out.\n");
-+        trace_virt_acpi_build_disabled_acpi();
-         return;
-     }
- 
-diff --git a/meson.build b/meson.build
-index 35e10d8cf1..c90c5f536d 100644
---- a/meson.build
-+++ b/meson.build
-@@ -3655,6 +3655,7 @@ if have_system
-     'hw/input',
-     'hw/intc',
-     'hw/isa',
-+    'hw/loongarch',
-     'hw/mem',
-     'hw/mips',
-     'hw/misc',
--- 
-2.56.0
+(An optional follow-up, adding a qtest case in tests/qtest/ufs-test.c to
+exercise the num-lanes property and its boundary check would be nice.)
 
+El vie, 11 dic 2026 a la(s) 11:10=E2=80=AFa.m., Anirudh Srinivasan
+(asrinivasan@oss.tenstorrent.com) escribi=C3=B3:
+>
+> Some SoCs have UFS controllers that support more than 1 Tx/Rx
+> lane. A property in the DT node for the UFS controller
+> "lanes-per-direction" specifies the value, and Linux checks value
+> against what the controller returns. This check errors out in QEMU
+> because the UFS implementation always returns 1.
+>
+> [    1.644609] scsi host0: ufshcd
+> [    1.656590] ufshcd-spacemit c0e00000.ufshc: Tx lane mismatch [config,r=
+eported] [2,1]
+> [    1.657073] ufshcd-spacemit c0e00000.ufshc: link startup failed -67
+> [    1.660505] ufshcd-spacemit c0e00000.ufshc: error -ENOLINK: Initializa=
+tion failed with error -67
+> [    1.661176] ufshcd-spacemit c0e00000.ufshc: probe with driver ufshcd-s=
+pacemit failed with error -67
+>
+> Add a "num-lanes" qdev property to the ufs controller to make this value
+> configurable.
+>
+> Suggested-by: Trevor Gamblin <tgamblin@baylibre.com>
+> Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+> ---
+>  docs/system/devices/ufs.rst |  3 +++
+>  hw/ufs/ufs-pci.c            |  1 +
+>  hw/ufs/ufs-sysbus.c         |  1 +
+>  hw/ufs/ufs.c                | 18 +++++++++++++-----
+>  hw/ufs/ufs.h                |  1 +
+>  5 files changed, 19 insertions(+), 5 deletions(-)
+>
+> diff --git a/docs/system/devices/ufs.rst b/docs/system/devices/ufs.rst
+> index 7e1fa671ab..c493806d53 100644
+> --- a/docs/system/devices/ufs.rst
+> +++ b/docs/system/devices/ufs.rst
+> @@ -63,6 +63,9 @@ Host Controller Properties
+>    Maximum and minimum WriteBooster buffer size, in allocation units.
+>    ``wb-min-size`` must not exceed ``wb-max-size``.
+>
+> +``num-lanes`` (default 1, maximum 2)
+> +  Number of Rx/Tx lanes supported by the controller advertised to the gu=
+est.
+> +
+>  Logical Unit Properties
+>  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>
+> diff --git a/hw/ufs/ufs-pci.c b/hw/ufs/ufs-pci.c
+> index 8a2268f11f..f582b9baf4 100644
+> --- a/hw/ufs/ufs-pci.c
+> +++ b/hw/ufs/ufs-pci.c
+> @@ -79,6 +79,7 @@ static const Property ufs_pci_props[] =3D {
+>                         ufs.params.fault_inject_mode,
+>                         UFS_FAULT_INJECT_ABORT_SUCCESS,
+>                         ufs_prop_fault_inject_mode, UfsFaultInjectMode),
+> +    DEFINE_PROP_UINT8("num-lanes", UfsPciState, ufs.params.num_lanes, 1)=
+,
+>  };
+>
+>  static const VMStateDescription ufs_pci_vmstate =3D {
+> diff --git a/hw/ufs/ufs-sysbus.c b/hw/ufs/ufs-sysbus.c
+> index 7e85d8fc4c..1554cf1cc6 100644
+> --- a/hw/ufs/ufs-sysbus.c
+> +++ b/hw/ufs/ufs-sysbus.c
+> @@ -52,6 +52,7 @@ static const Property ufs_sysbus_props[] =3D {
+>                         ufs.params.fault_inject_mode,
+>                         UFS_FAULT_INJECT_ABORT_SUCCESS,
+>                         ufs_prop_fault_inject_mode, UfsFaultInjectMode),
+> +    DEFINE_PROP_UINT8("num-lanes", SysbusUfsState, ufs.params.num_lanes,=
+ 1),
+>  };
+>
+>  static const VMStateDescription ufs_sysbus_vmstate =3D {
+> diff --git a/hw/ufs/ufs.c b/hw/ufs/ufs.c
+> index 3de67831ea..357f0d14df 100644
+> --- a/hw/ufs/ufs.c
+> +++ b/hw/ufs/ufs.c
+> @@ -28,6 +28,7 @@
+>  #define UFS_MAX_NUTRS 32
+>  #define UFS_MAX_NUTMRS 8
+>  #define UFS_MCQ_QCFGPTR 2
+> +#define UFS_MAX_NUM_LANES 2
+>
+>  /* Each value represents the temperature in celsius as (value - 80) */
+>  #define UFS_TEMPERATURE 120
+> @@ -393,17 +394,17 @@ static void ufs_process_db(UfsHc *u, uint32_t val)
+>  }
+>
+>  /*
+> - * Return canned PA layer attribute values. The emulated link has no PHY=
+,
+> - * so these are purely declarative: a single lane in HS-Gear 4, FAST_MOD=
+E.
+> + * Return canned PA layer attribute values. The emulated link has no PHY=
+, so
+> + * these are purely declarative: u->params.num_lanes in HS-Gear 4, FAST_=
+MODE.
+>   */
+> -static uint32_t ufs_uic_dme_get_value(uint16_t attr_id)
+> +static uint32_t ufs_uic_dme_get_value(UfsHc *u, uint16_t attr_id)
+>  {
+>      switch (attr_id) {
+>      case UFS_ATTR_PA_AVAILTXDATALANES:
+>      case UFS_ATTR_PA_AVAILRXDATALANES:
+>      case UFS_ATTR_PA_CONNECTEDTXDATALANES:
+>      case UFS_ATTR_PA_CONNECTEDRXDATALANES:
+> -        return 1;
+> +        return u->params.num_lanes;
+>      case UFS_ATTR_PA_MAXRXHSGEAR:
+>      case UFS_ATTR_PA_MAXRXPWMGEAR:
+>          return 4;
+> @@ -434,7 +435,7 @@ static void ufs_process_uiccmd(UfsHc *u, uint32_t val=
+)
+>      case UFS_UIC_CMD_DME_GET:
+>      case UFS_UIC_CMD_DME_PEER_GET:
+>          attr_id =3D (u->reg.ucmdarg1 >> 16) & 0xFFFF;
+> -        u->reg.ucmdarg3 =3D ufs_uic_dme_get_value(attr_id);
+> +        u->reg.ucmdarg3 =3D ufs_uic_dme_get_value(u, attr_id);
+>          u->reg.ucmdarg2 =3D UFS_UIC_CMD_RESULT_SUCCESS;
+>          break;
+>      case UFS_UIC_CMD_DME_SET:
+> @@ -3042,6 +3043,13 @@ static bool ufs_check_constraints(UfsHc *u, Error =
+**errp)
+>          return false;
+>      }
+>
+> +    if (u->params.num_lanes > UFS_MAX_NUM_LANES || u->params.num_lanes =
+=3D=3D 0) {
+> +        error_setg(
+> +          errp, "num-lanes must be less than or equal to %d and not equa=
+l to 0",
+> +          UFS_MAX_NUM_LANES);
+> +      return false;
+> +    }
+> +
+>      return true;
+>  }
+>
+> diff --git a/hw/ufs/ufs.h b/hw/ufs/ufs.h
+> index 0014978322..592a428d7f 100644
+> --- a/hw/ufs/ufs.h
+> +++ b/hw/ufs/ufs.h
+> @@ -122,6 +122,7 @@ typedef struct UfsParams {
+>      uint32_t wb_min_size; /* WB Minimum allocation units */
+>      uint32_t fault_inject_tag;
+>      UfsFaultInjectMode fault_inject_mode;
+> +    uint8_t num_lanes; /* Num Tx/Rx lanes reported to the host */
+>  } UfsParams;
+>
+>  /*
+>
+> --
+> 2.43.0
+>
+>
 
