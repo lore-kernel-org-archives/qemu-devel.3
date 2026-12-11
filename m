@@ -1,152 +1,97 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07AA8606A31A
-	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 17:47:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4348C606A31D
+	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 17:56:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DmNSRlpg;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WNI1ZeoJ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ihhZsn5H
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xc4ih-00007l-HT; Fri, 11 Dec 2026 12:47:49 -0500
+	id 1xc4q2-0003Mi-Fq; Fri, 11 Dec 2026 12:55:22 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xc4iW-0008R0-0J
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 12:47:37 -0500
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xc4iU-0004uf-0d
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 12:47:35 -0500
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BBGuTT4297974
- for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 17:47:32 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- o9ThG8V86zGuJk4fBcdLycpPPrL/grO7m1kFcZ6Hv5I=; b=DmNSRlpgmRyCL9WH
- WXjuWitEtE434Ucsj+9SspQfHiHPZSZmTTWD9s0aXKhxVdmy+pgPa2J5IVIC0nJB
- qUQ2aNZ9SWO+iVmiJQ13PbB7N65LgcoKrcrxo/gIJmCepXSO4KNHQDpzHrGikBvg
- Yo2V2JKzNlZnUDVua85W/Qkvq9zun5E8xeuXQZ268DOgOSCTmoYsl7y2C4dWbw97
- IYYRnkuCVfYxh+wWqWC5VBJL0Ayn5gFM0U31VeBwYAaRvyXA1qGW7iREs5ZWlD1z
- lSzky3Go31mneoP3hZt0HnFDAietz7xic1H3/1LoH20hPMR7oCso5TUXw/RUi9lw
- VsmunQ==
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com
- [209.85.160.198])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg5xbbsc7-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 17:47:32 +0000 (GMT)
-Received: by mail-qt1-f198.google.com with SMTP id
- d75a77b69052e-55d7544d113so23915301cf.1
- for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 09:47:32 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <daviolimen2007@gmail.com>)
+ id 1xc4px-0003M7-0s
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 12:55:17 -0500
+Received: from mail-dy1-x1335.google.com ([2607:f8b0:4864:20::1335])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <daviolimen2007@gmail.com>)
+ id 1xc4pu-0006EW-FC
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 12:55:16 -0500
+Received: by mail-dy1-x1335.google.com with SMTP id
+ 5a478bee46e88-386bd881d39so2242542eec.1
+ for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 09:55:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797011251; x=1797616051; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=o9ThG8V86zGuJk4fBcdLycpPPrL/grO7m1kFcZ6Hv5I=;
- b=WNI1ZeoJ/1ulHAPlj+rZphWvX4vJj92Kimv3dvJAylhg1VJxJauWxqoeMP4KsevYhs
- J/m/0UmeMVqVZ1WteYs8iHpq6z5iLVOxVmfKPfDwyc7fpfnsHwh2Bi30FwGslzi7yshN
- tD7VGz/1l/hu91ZFqNwvxToz6vcNHRTkqakkGymGazoI7mRxYunCwR8u71ZZquaGgcct
- 9kzu0eUggkvmj64Xwv4hhg0VxtbpcQWItb6H6B7ZCdNuHzua3C8zNlGLVFhSY7G4f/eZ
- b75SgJXNehTWGJhOp2bpB9klAKQ3NHvLkdSeQOi4i8uAQk4nQToSAgWQT3/hJJUCOi0A
- jQxQ==
+ d=gmail.com; s=20260707; t=1797011713; x=1797616513; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=eUuMvW1mGhhllQq1g31DTfHKIqUPv9fXgJTZyrJ9vOI=;
+ b=ihhZsn5Hd+QA71VCTW/STXU2Zi8lAC74JSIG1Q5EbIOwXOF1G2Gcmx2yq/Wz6ccFNF
+ Hbm6PPgnHkyXcld3El3jo0//ofiXz1Yxsb+ki5Okk9GCudwGTOSgDBBEnm/syxPBNXZK
+ MQQ39jsV9TzQDphMQG+q50CwlWkTIkViYCALIy6aGz+Z4YAPIte3AYA0DoDVI1+E40vb
+ YgLbWSJGbK6Txp+hITLq8GUO5EoMLj5tZS9FXjAG38Vami/ofYmV586HD+16uI2mKv2I
+ VmSFbtsPAMWEJXGbWKtpAKwqVKiLF5f+YybBHJfWHRZPzYfCi6H5x2vLte4lW4JKuHL+
+ YP2Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797011251; x=1797616051;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=o9ThG8V86zGuJk4fBcdLycpPPrL/grO7m1kFcZ6Hv5I=;
- b=xLOSUU/a5CSL79Eukxx+dnFD64OpT7QR+t/FoFFcDeeY+vtE95dYMa6cdK6Wxtwxmk
- DCEOidr/dxkNVoCVTDys2yxCLL6O3a2q3S5GMDG7rXXmLDnXvhDLT9UHoKbncf2mClxj
- 8lhPIfAy/KuyzpnPZJi3L/1L2REOG4DfvD+NhBRkeoYiNaTRXWfmoYPWOGD+c6zx/R3z
- DOj3R+MNnZzCrqbyr63ODIG7zUa71kJnI+OZ2meUt1Dh+RlYBdhxqisfBd+z7T8wtscf
- O6/HCQClSkoN9t4cC1v2tKCuwQ7Gfty+m6vSGIZVxeGPR5ZaA5qZOWFuSsNuEBxzTMSN
- HpIA==
-X-Forwarded-Encrypted: i=1;
- AL+hErEY7kB/0cTlKOaVfBSj/GxtAoHc7US/hV6i+Md63UUtCmjQ9MIfZ7rExeEtEyLf9zwUxzPH/KEo5VAI@nongnu.org
-X-Gm-Message-State: APuU4Z/XbPkLCqgcShTJXeoiQAVHWdyqbgvQKl61kdU6OkF/LSG1OLYd
- VQJdvTExnHEyTNMNZC9aCfsn6KIqY4uYDz0YJLDVoapzsU0/U6amtdLurvQ94wwzFBFfVaAa8Ap
- 5QibjccMus8Q+9VqmnMdXcnHIMwFxVq6qRQPMPOTkgNT41XOyrA+7i5gHmw==
-X-Gm-Gg: AZFdTZdP3WQaq3ApH0+dvX5qtXlToKmq2y2iTdxRIcX3pr3TY3PQs+Yr6vqDlANniQa
- C0Y6mXjd2UE4DmYF8sufeaIPcfUTU3Rd6OVpL44tGvYe+6oyIbM6qQ7wjx2Dx71zWmQCLtVaH8b
- 58fHzAJeoRxvYSamtAvg6e2QNLrwz+/0srMMznR4L76+CDGRkt8JJ84VgGPG5YFypPL7EOKb9Fp
- nc9jccHYgWp5sxIHfmYWjisDK2pAiSL9j4B+JQtL8237g9sOcAXLHpCBy3oH7s23a8xHisBhhm9
- HCG/bodIfqRvu+8+3z2n1q/3GX6C9WGotznBCcTjZyPx13E7GlZHlYQJM0d1qtT46WF+PqKyeGM
- dxzKmtbL7+pnwPdljZ1gMCV5Sf3FkhffcnR7CvUH+t6NcUKUahSB+MVd5b7DaKpeq7dvramDUHB
- eQTkRktbtong==
-X-Received: by 2002:ac8:59c3:0:b0:533:2ef6:d98a with SMTP id
- d75a77b69052e-55e9909e58bmr62488051cf.29.1797011251222; 
- Fri, 11 Dec 2026 09:47:31 -0800 (PST)
-X-Received: by 2002:ac8:59c3:0:b0:533:2ef6:d98a with SMTP id
- d75a77b69052e-55e9909e58bmr62487661cf.29.1797011250607; 
- Fri, 11 Dec 2026 09:47:30 -0800 (PST)
-Received: from [192.168.68.101] ([152.234.122.120])
+ d=1e100.net; s=20260707; t=1797011713; x=1797616513;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=eUuMvW1mGhhllQq1g31DTfHKIqUPv9fXgJTZyrJ9vOI=;
+ b=yS9ntJPGPLKWptPiQwwA1iPgzGlycFthOlAEa1+5xoa3RRtFQHK+oqaF6Ns6BytIPY
+ 1+9GOX5YRcS4Rpd1D45gO1qXyyIOE8T5OFbseuvFXl3PJ1xuRj51CRLfBjDkggCsLe9P
+ i47fFBGM8m+8OxZzoALUs6PscNeZG01jHP5PlF7n24cLE5iS496j+ize1eQq+rk5NZle
+ H4VU5NxaUhD0DAFwa9/DlP+cwQnzuwvokUhOn/ZXdo9qCC6L5+cwbytCdbArVWR5ZZZC
+ NKEmfO60I8bw5/5kf/JOU7iSb10tsKPXN6x4+pYv7c2QaTI0PkJC6etuDkCSyRtYOQXb
+ /wWg==
+X-Gm-Message-State: AB4q+uGciGR/mmPR5ziWkMoNxumRPtmYse0vmEIFyAbArfT9VcjPzXw0
+ 6Fc62qilYqcLR61Y0aixvIdPJTrpgb2bN1zXmDKjjUFpdSHbjK0yS402UMqfcpB9NGFZzg==
+X-Gm-Gg: AZFdTZd1Pxn0m3VVD1WbYEBBNNjV2Z0JQzWnrXHGtmHo9zbTK0F+7uygV9YgW+ec0MY
+ xqOCH0+4jHqpxCt9l9GUToEfmvVlmOV8PviiyBlMrBVQpNqmsrWChL9L55A93jthVDcFxCwamER
+ pCeDR5HQ2LMVfSt8Q0djP9UWhscyLFOu+NsoGhu+QO+9YD6wK8GhaI4C4K+J1gRiL53rT8QlXpA
+ o/QDIwbOJvhlRjBl+KwNyLN+Px+/++dKu8eLyGQp4C6LSuKGQKNE4yTKLVuBa1GML4hSTk+KXM/
+ THZdRU5LPh7pI1yUIZ/qL7lYLlB9GXkIMr6/6JQ7IrM+b0YLyHWaQy0/ThpCGyowlkkDeM9LXjb
+ w5OQpcbUPV8lyJkPmqDFHfnQgXTdIVSoX16i8XvotlO8xwcI2+yo5X6OBhKlpOAFJ+7xQd24RNI
+ bTglYSZvy4GMybHeMA9Zl+tF5M3KwzV5dj/Z16YqPTVZGFX/H6YLbUh0iIqpgIxgbvIoeKSTwIy
+ cAofF+j/SXi7ryhw+hK1fJ/doqekmkt7MhcWxDfZ0WnnShSdCd3Emypd6uQVs9gWuj6lhuiP17s
+ DbUDh2YS0IpVaxDmfbMW+pVi1QZl/YV5//0/UADBnQ==
+X-Received: by 2002:a05:7300:72d1:b0:36d:3c0f:cc6f with SMTP id
+ 5a478bee46e88-389e344f4d2mr3269011eec.3.1797011712397; 
+ Fri, 11 Dec 2026 09:55:12 -0800 (PST)
+Received: from laptop.vlan144.poli.usp.br ([143.107.167.144])
  by smtp.gmail.com with ESMTPSA id
- d75a77b69052e-55e9a563b2csm21510621cf.7.2026.12.11.09.47.28
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Fri, 11 Dec 2026 09:47:29 -0800 (PST)
-Message-ID: <625a164d-a4dd-463e-b846-5145dc1fd5cc@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 14:47:27 -0300
+ 5a478bee46e88-389e77b8d7bsm7456770eec.23.2026.12.11.09.55.09
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 11 Dec 2026 09:55:12 -0800 (PST)
+From: =?UTF-8?q?Davi=20de=20Oliveira=20Mendon=C3=A7a?=
+ <daviolimen2007@gmail.com>
+To: qemu-devel@nongnu.org
+Cc: =?UTF-8?q?Davi=20de=20Oliveira=20Mendon=C3=A7a?=
+ <daviolimen2007@gmail.com>, Song Gao <17746591750@163.com>,
+ Bibo Mao <maobibo@loongson.cn>, Xianglai Li <lixianglai@loongson.cn>,
+ Jiaxun Yang <jiaxun.yang@flygoat.com>, Paolo Bonzini <pbonzini@redhat.com>,
+ =?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>,
+ =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+Subject: [PATCH] hw/loongarch: Convert debug from DPRINTF to trace events
+Date: Fri, 11 Dec 2026 14:55:02 -0300
+Message-ID: <20261211175503.65541-1-daviolimen2007@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] target/riscv: Keep delegated STIP visible in sip under
- Sstc
-To: Mingjie Zhu <zhumingjie.123@picoheart.com>, qemu-devel@nongnu.org
-Cc: qemu-riscv@nongnu.org, Palmer Dabbelt <palmer@dabbelt.com>,
- Alistair Francis <alistair.francis@wdc.com>, Weiwei Li
- <liwei1518@gmail.com>, LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
- Chao Liu <chao.liu@processmission.com>,
- Yang Shen <shenyang.young@picoheart.com>,
- Ziang Wang <wangziang.ok@picoheart.com>
-References: <20261125035601.51127-1-zhumingjie.123@picoheart.com>
- <20261204033515.60286-1-zhumingjie.123@picoheart.com>
-From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <20261204033515.60286-1-zhumingjie.123@picoheart.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: EmTqHfdu1WFHRLSU_oB354FPPRBm9VVG
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA3MCBTYWx0ZWRfXzgIi2bD2KOcR
- MprfJ4M4zGQ+8CJM2AOJPaRlRGF0MP1BrVyi516rW54mGs39ywTEvyWPFy9jxAfw/faU+AV4aEO
- rrutv8dZ5ch4qZ0DlUufpdBRrJbs3GugLrFCIxPVX2MS46rT+4sJqS5qoGS3F+1vXBb46JYNSBG
- x6YD8fvi/JAKuTnr7dziXCsHFFYsCW6B2pY7mZRryo++aYdiIi1XCGNdWvCr4V64LNfH3SipjH+
- jOSJ89Tx22Gxm11lwRIjo5qsmWQ7yt/L2L7nTBv1zJE0roeCogERj30imTf7v8vwWYnSlwPD8e9
- SiL3GRN7GuzglUW+DFAiNSOqonc+v/iZFwooInEhJMUNPJcRD8kuUD0lTpEzuZ+bbZ6NuEWBps8
- 9AznJyjpRpB9DAAgopA++EikI0fmCepL3OolTiVKuzJsaw2zS5pqLpWudj0V5NS+T3DYLPjQp9z
- htt5vRbEafdM4hgNFgg==
-X-Proofpoint-GUID: EmTqHfdu1WFHRLSU_oB354FPPRBm9VVG
-X-Authority-Analysis: v=2.4 cv=LLPz05W9 c=1 sm=1 tr=0 ts=6b1c3734 cx=c_pps
- a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=swK/HRN2wW4+tyxzpb2Cew==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=TxhyHGSeAAAA:8 a=EUspDBNiAAAA:8 a=lo8EsU9NFGEovOhPBUIA:9 a=QEXdDO2ut3YA:10
- a=dawVfQjAaf238kedN5IG:22 a=VRTRSrWG77IPp_BSX07q:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA3MCBTYWx0ZWRfXxg1lj8nlwfA/
- CVu14Y+3tH8d3WorLJ2+f68WISCvMcr9YwSgaPz4CPE8U5btiXULMOlmQnm1b+Bze5dDg7sO/Ev
- g1PLptwXaY46/P9mhUgREGa3UzwiVSQ=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_04,2026-12-11_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 lowpriorityscore=0 adultscore=0 malwarescore=0 suspectscore=0
- priorityscore=1501 phishscore=0 impostorscore=0 spamscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110070
-Received-SPF: pass client-ip=205.220.168.131;
- envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1335;
+ envelope-from=daviolimen2007@gmail.com; helo=mail-dy1-x1335.google.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
+X-Spam_bar: -
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -158,69 +103,111 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Remove outdated ACPI_BUILD_DPRINTF macro from the virt-acpi-build.c
+file and replace it with the modern QEMU trace events. This avoids
+having to recompile to see debug info and standardizes the codebase,
+instead of relying on macros defined independently in each file. Note
+that, as this creates new trace.h and trace-events files, meson.build
+had to include the hw/loongarch directory as a trace subdir.
 
+Signed-off-by: Davi de Oliveira Mendonça <daviolimen2007@gmail.com>
+---
+ hw/loongarch/trace-events      |  6 ++++++
+ hw/loongarch/trace.h           |  2 ++
+ hw/loongarch/virt-acpi-build.c | 15 +++++----------
+ meson.build                    |  1 +
+ 4 files changed, 14 insertions(+), 10 deletions(-)
+ create mode 100644 hw/loongarch/trace-events
+ create mode 100644 hw/loongarch/trace.h
 
-On 12/4/2026 12:35 AM, Mingjie Zhu wrote:
-> From: Yang Shen <shenyang.young@picoheart.com>
-> 
-> With Sstc enabled and STIP delegated to S-mode, an M-mode read of
-> sip can incorrectly report STIP as zero even though the interrupt
-> is pending in mip. With menvcfg.STCE=1, stimecmp=0 and
-> mideleg[5]=1, the unpatched build returns mip=0xa0 but sip=0x0.
-> Delegated STIP should be visible in sip (privileged specification
-> Section 3.1.9), and with Sstc it reflects the stimecmp timer
-> signal (Section 12.1.3), so sip should also report bit 5.
-> 
-> rmw_mvip64() is shared by sip and mvip accesses. Its alias_mask
-> controls which bits are taken from mip when assembling the value
-> for the current CSR view. The STIP exception is appropriate for
-> mvip/mviph, but the env->priv == PRV_M condition also applies it
-> to an M-mode read of sip. The timer remains pending in mip; only
-> the value assembled for sip is wrong. Check csrno instead and
-> apply this exception only to CSR_MVIP and CSR_MVIPH.
-> 
-> Signed-off-by: Yang Shen <shenyang.young@picoheart.com>
-> Signed-off-by: Ziang Wang <wangziang.ok@picoheart.com>
-> Signed-off-by: Mingjie Zhu <zhumingjie.123@picoheart.com>
-> ---
-
-Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-
-> Changes in v2:
-> - Rebase onto Alistair Francis' riscv-to-apply.next branch. The
->    rmw_mip64() VSTIP/hvip change from v1 is already covered by the
->    queued changes there, so this version only keeps the rmw_mvip64()
->    fix that keeps a delegated STIP visible in the sip view.
-> 
->   target/riscv/tcg/csr.c | 7 +++++--
->   1 file changed, 5 insertions(+), 2 deletions(-)
-> 
-> diff --git a/target/riscv/tcg/csr.c b/target/riscv/tcg/csr.c
-> index b4288b5576..cb514c8f47 100644
-> --- a/target/riscv/tcg/csr.c
-> +++ b/target/riscv/tcg/csr.c
-> @@ -4232,9 +4232,12 @@ static RISCVException rmw_mvip64(CPURISCVState *env, int csrno,
->   
->       /*
->        * If sstc is present, mvip.STIP is not an alias of mip.STIP so clear
-> -     * that our in mip returned value.
-> +     * that our in mip returned value. This only applies to accesses to
-> +     * mvip itself (an M-mode-only CSR, so no privilege check is needed);
-> +     * for the sip view an interrupt delegated via mideleg must keep the
-> +     * (read-only, stimecmp-driven) mip.STIP state visible to S-mode.
->        */
-> -    if (cpu->cfg.ext_sstc && (env->priv == PRV_M) &&
-> +    if (cpu->cfg.ext_sstc && (csrno == CSR_MVIP || csrno == CSR_MVIPH) &&
->           get_field(env->menvcfg, MENVCFG_STCE)) {
->           alias_mask &= ~MIP_STIP;
->       }
+diff --git a/hw/loongarch/trace-events b/hw/loongarch/trace-events
+new file mode 100644
+index 0000000000..b91251af6a
+--- /dev/null
++++ b/hw/loongarch/trace-events
+@@ -0,0 +1,6 @@
++# See docs/devel/tracing.rst for syntax documentation.
++
++# virt-acpi-build.c
++virt_acpi_build_init(void) "init ACPI tables"
++virt_acpi_build_no_fw_cfg(void) "bailing out"
++virt_acpi_build_disabled_acpi(void) "bailing out"
+diff --git a/hw/loongarch/trace.h b/hw/loongarch/trace.h
+new file mode 100644
+index 0000000000..929e778179
+--- /dev/null
++++ b/hw/loongarch/trace.h
+@@ -0,0 +1,2 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
++#include "trace/trace-hw_loongarch.h"
+diff --git a/hw/loongarch/virt-acpi-build.c b/hw/loongarch/virt-acpi-build.c
+index c560f25c0b..96c43cd2ef 100644
+--- a/hw/loongarch/virt-acpi-build.c
++++ b/hw/loongarch/virt-acpi-build.c
+@@ -36,16 +36,11 @@
+ #include "hw/acpi/aml-build.h"
+ #include "hw/acpi/hmat.h"
+ 
++#include "trace.h"
++
+ #define ACPI_BUILD_ALIGN_SIZE             0x1000
+ #define ACPI_BUILD_TABLE_SIZE             0x20000
+ 
+-#ifdef DEBUG_ACPI_BUILD
+-#define ACPI_BUILD_DPRINTF(fmt, ...)        \
+-    do {printf("ACPI_BUILD: " fmt, ## __VA_ARGS__); } while (0)
+-#else
+-#define ACPI_BUILD_DPRINTF(fmt, ...)
+-#endif
+-
+ static void virt_madt_cpu_entry(int uid,
+                                 const CPUArchIdList *apic_ids,
+                                 GArray *entry, bool force_enabled)
+@@ -497,7 +492,7 @@ static void acpi_build(AcpiBuildTables *tables, MachineState *machine)
+     init_common_fadt_data(&fadt_data);
+ 
+     table_offsets = g_array_new(false, true, sizeof(uint32_t));
+-    ACPI_BUILD_DPRINTF("init ACPI tables\n");
++    trace_virt_acpi_build_init();
+ 
+     bios_linker_loader_alloc(tables->linker,
+                              ACPI_BUILD_TABLE_FILE, tables_blob,
+@@ -677,12 +672,12 @@ void virt_acpi_setup(LoongArchVirtMachineState *lvms)
+     AcpiBuildState *build_state;
+ 
+     if (!lvms->fw_cfg) {
+-        ACPI_BUILD_DPRINTF("No fw cfg. Bailing out.\n");
++        trace_virt_acpi_build_no_fw_cfg();
+         return;
+     }
+ 
+     if (!virt_is_acpi_enabled(lvms)) {
+-        ACPI_BUILD_DPRINTF("ACPI disabled. Bailing out.\n");
++        trace_virt_acpi_build_disabled_acpi();
+         return;
+     }
+ 
+diff --git a/meson.build b/meson.build
+index 35e10d8cf1..c90c5f536d 100644
+--- a/meson.build
++++ b/meson.build
+@@ -3655,6 +3655,7 @@ if have_system
+     'hw/input',
+     'hw/intc',
+     'hw/isa',
++    'hw/loongarch',
+     'hw/mem',
+     'hw/mips',
+     'hw/misc',
+-- 
+2.56.0
 
 
