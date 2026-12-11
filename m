@@ -1,121 +1,70 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BC10606A33A
-	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 10:32:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B7B0606A31A
+	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 10:34:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ThzQXXoI;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=TFKn4pv3
+	dkim=pass (1024-bit key) header.d=pond.sub.org header.i=@pond.sub.org header.a=rsa-sha256 header.s=mail header.b=Ykb6qIoo
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbxuR-0006iH-4J; Fri, 11 Dec 2026 05:31:27 -0500
+	id 1xbxxY-0007FH-US; Fri, 11 Dec 2026 05:34:40 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xbxuK-0006hJ-Tw
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 05:31:23 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ (Exim 4.90_1) (envelope-from <armbru@pond.sub.org>)
+ id 1xbxxW-0007Ew-EZ
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 05:34:38 -0500
+Received: from oxygen.pond.sub.org ([2a01:4f8:13b:3ad0:1::3])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xbxuJ-0006vd-04
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 05:31:20 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796985077;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=rYtjrsy/1AuVNdc0XK8NBvoX8wJPlRA0R1/RTJTZRBo=;
- b=ThzQXXoI2eSTFMEOC5phzHWMIA7VMO97E+jlIG0MD3DRcdCumnC51L9Qn35HU3RZ3RErCb
- LVJBwSeejIwAr2k8iHbd57s4EMyCQsWWy6RCf+a5qtX5hNC2q4b77QzdvuA64VhMNr6ODf
- cbbVoD+YiRSaD3PLofbZduTU6zBmabM=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-65-OQmTVe1OOCKi4qU2TRUhBQ-1; Fri, 11 Dec 2026 10:31:15 +0000
-X-MC-Unique: OQmTVe1OOCKi4qU2TRUhBQ-1
-X-Mimecast-MFC-AGG-ID: OQmTVe1OOCKi4qU2TRUhBQ_1796985075
-Received: by mail-wr1-f70.google.com with SMTP id
- ffacd0b85a97d-4e3359d4d4eso507959f8f.2
- for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 02:31:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1796985074; x=1797589874; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=rYtjrsy/1AuVNdc0XK8NBvoX8wJPlRA0R1/RTJTZRBo=;
- b=TFKn4pv3r+O2zIbUrtaRIsN1nLcC9lE7pSpDHKc+J0sM6xOm/5g2y2gjmuz6dE/Tpm
- W/+cbvKWkyejc76VUhfa4+Qjgmvie581c2KSx7vmqVetQr0v1BCa4I55/Y0C2dglz0LT
- BCGHpF6b6P74M9ZABHnpnQh2ApYbkkbXlHLNSlUs7/t6dEVnU4RCbz6/Jfa5ejLsObl+
- bg2UjKbfF+jBf0xKFLntUlOPcWJonJD88hGlRqliv61U0kD8bsYLPVez0jjEji049Nca
- SSjoYA7Nx8aqMxUka2AXh1K3+MKxwtthHmJn+xTj+vy5D+OM2EcLHpgAl6N9+YDZfsRs
- 6Y4w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796985074; x=1797589874;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=rYtjrsy/1AuVNdc0XK8NBvoX8wJPlRA0R1/RTJTZRBo=;
- b=oWQii+kjcDmkYvlcqbyhUXkz8QRurL7VYSHq3nnOUQ6Hs5svUgBi+p+4gDqCNJ+LT0
- QfVZr0v+oS1b5oSOddNQSxXasyoaUXWiVJ1vwrO7qe+6zNtfJ7FYsyPfm/risyjWcA2N
- lAS7ibf11ZQU80qcS08nrmBtbXKirUes6RE/H6ZTMcEYNaNk1rwnwNRjCXes4jopmXjG
- Mzmf1dUwe/tBW71cpWaJTbMikGSjxHrOgQnnfPeUjQgPRtYrcf8RINvJtar1aabw2+jR
- 3U5Po1KVmkdTm4WocxASV6Szz8uNq/+78B6jebH5SwiBSawX+ZhWx+X/cg5AsQyCjTpi
- 4LCg==
-X-Forwarded-Encrypted: i=1;
- AL+hErGogEc8kT3zJkbxD+W01C1zkyES6f9hwuy4nY8EIagSKDq5kdHYYg6LGcmDo215ieB6AQFVsj+Z+0Sd@nongnu.org
-X-Gm-Message-State: AB4q+uHvrYOhXz/CvJDG+kZBdK4UUCGG6CSduDArLkE5Xy9r3f0gJQUS
- c+uemLXkTHlAI+kcW6cvzGAGxSuei9OBGwN2tbjf+vLMqlE5LQwb2ec6hT/t6Cm34mKqm6Aae9K
- PzEqkomu34b9J4cFJrxtX8uEIL9qo9XQGfKBZAq7VRdU51XU1CA5NNG6s
-X-Gm-Gg: AZFdTZfmqEQnNoBdmuTb0yQuY8aAO2V3o4VE7oIGooTruXCtYZ6I7yg0oe7dOg4nbRK
- 2fYJwQ5B256lI3o/fcncC0+HfQbCTv4WiME5IZq9JcLzUrHqtnV5eTZQEutzc3D5TcEdqxdk/in
- /He6WgZ224InVyFqxZtExQo7rvNhYm7NDh9KtAtwcJJYD2nGdXH0/QoLntu9/md/dfvZIo7lnxc
- dEyv7XbXuAXc2RSCPJ1Wj/x9OK50fl6kFOvkQ9Ip57B4ES/N7cVZbWnVIwQmILjVffhW1vjdSOk
- C5SRvizgzXzY/hOlEzrudp8ORYGH5uG4U/xKAd90yhxN7tw/jASBrc1RcLHJkEtl0w/EH5QB3UL
- ToWYQoSNzQFqy4yOEB9wbJu/YSDfFighegLh5i05kCKVhM1roY8FGrj7dWKfjnvcVbHk9lULPEp
- xIzv9kc0bm09B7eusm
-X-Received: by 2002:a5d:54d1:0:b0:4a6:b87:d7a1 with SMTP id
- ffacd0b85a97d-4e33f9d2c7fmr2589564f8f.49.1796985074588; 
- Fri, 11 Dec 2026 02:31:14 -0800 (PST)
-X-Received: by 2002:a5d:54d1:0:b0:4a6:b87:d7a1 with SMTP id
- ffacd0b85a97d-4e33f9d2c7fmr2589521f8f.49.1796985074080; 
- Fri, 11 Dec 2026 02:31:14 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9?
- ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e3430b7315sm4445005f8f.52.2026.12.11.02.31.12
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Fri, 11 Dec 2026 02:31:13 -0800 (PST)
-Message-ID: <5fc34683-8557-45bc-b006-7ae679e091f2@redhat.com>
-Date: Fri, 11 Dec 2026 11:31:11 +0100
+ (Exim 4.90_1) (envelope-from <armbru@pond.sub.org>)
+ id 1xbxxT-0000sf-RQ
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 05:34:37 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=pond.sub.org; s=mail;
+ t=1796985256; bh=UotjcjZyZNohRdA3HdP3lcYXpxaek75a45HD4zabd1k=;
+ h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+ b=Ykb6qIoosEg9UEqVlMA3EOsYzTNAhVSUUqkbyqr6HizbWZKwvkUoge7TEmW4bzuGo
+ PE9xu0xITf6CQFYHXVIdTKunQH8VG/YYgPiLrKJzqF1CTemLLQBJ8/JZPSSeylsl4/
+ 5LOTbKYb6inQbokZ8rBdtTYTrdC0buriTsjOK7h4=
+Received: from blackfin.pond.sub.org
+ (p200300d36f05b900e5f885c0cd39d8e9.dip0.t-ipconnect.de
+ [IPv6:2003:d3:6f05:b900:e5f8:85c0:cd39:d8e9])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (Client did not present a certificate)
+ by oxygen.pond.sub.org (Postfix) with ESMTPSA id AF035212CA;
+ Fri, 11 Dec 2026 11:34:16 +0100 (CET)
+Received: by blackfin.pond.sub.org (Postfix, from userid 1000)
+ id 5E6F421E6A04; Fri, 11 Dec 2026 11:34:31 +0100 (CET)
+From: Markus Armbruster <armbru@pond.sub.org>
+To: Daniel P. =?utf-8?Q?Berrang=C3=A9?= <berrange@redhat.com>
+Cc: qemu-devel@nongnu.org,  "Dr. David Alan Gilbert" <dave@treblig.org>,
+ =?utf-8?Q?Marc-Andr=C3=A9?= Lureau <marcandre.lureau@redhat.com>,  Paolo
+ Bonzini
+ <pbonzini@redhat.com>,  Peter Maydell <peter.maydell@linaro.org>,  Richard
+ Henderson <richard.henderson@linaro.org>
+Subject: Re: [PATCH 1/6] util: pull Location struct and APIs into
+ location.{c,h}
+In-Reply-To: <axvEIbTOIXjeUlhR@redhat.com> ("Daniel P. =?utf-8?Q?Berrang?=
+ =?utf-8?Q?=C3=A9=22's?= message of
+ "Fri, 11 Dec 2026 09:36:33 +0000")
+References: <20261203172543.676434-1-berrange@redhat.com>
+ <20261203172543.676434-2-berrange@redhat.com>
+ <87h5gkcj0a.fsf@pond.sub.org> <axvEIbTOIXjeUlhR@redhat.com>
+Date: Fri, 11 Dec 2026 11:34:31 +0100
+Message-ID: <87se04ayx4.fsf@pond.sub.org>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v5 03/21] target/arm/kvm: read all ID registers from
- KVM
-To: Khushit Shah <khushit.shah@nutanix.com>, qemu-devel@nongnu.org,
- qemu-arm@nongnu.org, peter.maydell@linaro.org, eric.auger@redhat.com
-Cc: eric.auger.pro@gmail.com, richard.henderson@linaro.org,
- pbonzini@redhat.com, philmd@oss.qualcomm.com, armbru@redhat.com,
- eblake@redhat.com, zhao1.liu@intel.com, cohuck@redhat.com,
- skolothumtho@nvidia.com, mbawa@redhat.com, shaju.abraham@nutanix.com,
- jsnow@redhat.com, crosa@redhat.com, kvm@vger.kernel.org
-References: <20261208153936.1773531-1-khushit.shah@nutanix.com>
- <20261208153936.1773531-4-khushit.shah@nutanix.com>
-Content-Language: en-US
-From: Eric Auger <eauger@redhat.com>
-In-Reply-To: <20261208153936.1773531-4-khushit.shah@nutanix.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=eauger@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -35
-X-Spam_score: -3.6
-X-Spam_bar: ---
-X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.839,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2a01:4f8:13b:3ad0:1::3;
+ envelope-from=armbru@pond.sub.org; helo=oxygen.pond.sub.org
+X-Spam_score_int: -19
+X-Spam_score: -2.0
+X-Spam_bar: --
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -127,128 +76,77 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Khushit,
+Daniel P. Berrang=C3=A9 <berrange@redhat.com> writes:
 
-On 12/8/26 4:39 PM, Khushit Shah wrote:
-> Try to read all ID registers from KVM.
-> 
-> This exposes a more complete host feature view to named CPU models
-> and the management stack. For migration, both writable and non-writable
-> ID registers must match.
-> 
-> Around 5 registers in arm_id_regs[] need special case handling while
-> reading as they are not part of KVM's sys_reg_desc[], these are:
-> 
-> - DCZID_EL0: No fine-grained trap exists, hence not tracked by KVM.
->   It is EL0-readable, so read it directly with MRS.
-> 
-> - SMIDR_EL1: KVM does not currently support SME, so skip it.
-> 
-> - GMID_EL1: not in KVM's sys_reg_descs[] and, being an EL1 register,
->   cannot be read from userspace either. The guest reads the raw host
->   value; this is a genuine miss when MTE is enabled.
-> 
-> - CCSIDRx_EL1: DEMUX registers and should not be read by GET_ONE_REG
->   ioctl.
-> 
-> Signed-off-by: Khushit Shah <khushit.shah@nutanix.com>
-> -----------
-> Note: Maybe DCZID_EL0/GMID_EL1/SMIDR_EL1 should just properly
-> be exposed by KVM through GET_ONE_REG.
-> ---
->  target/arm/kvm.c | 54 +++++++++++++++++++++++++++++++++++++++---------
->  1 file changed, 44 insertions(+), 10 deletions(-)
-> 
-> diff --git a/target/arm/kvm.c b/target/arm/kvm.c
-> index bcabf31bb3..2253e7cc09 100644
-> --- a/target/arm/kvm.c
-> +++ b/target/arm/kvm.c
-> @@ -340,11 +340,9 @@ static int kvm_feature_idx_to_idregs_idx(int kidx)
->  }
->  
->  /*
-> - * sync_vcpu_idregs_from_kvm: Read all writable ID register values
-> + * sync_vcpu_idregs_from_kvm: Read all ID register values
->   * from KVM vcpu and populate @vcpu->isar.idregs[] with those values
->   *
-> - * Need to be called once the writable mask has been populated
-> - *
->   * @cpu: vcpu
->   */
->  static int sync_vcpu_idregs_from_kvm(ARMCPU *cpu)
-> @@ -357,17 +355,53 @@ static int sync_vcpu_idregs_from_kvm(ARMCPU *cpu)
->          uint64_t *reg;
->          int ret;
->  
-> -        if (!sysregdesc->writable_mask) {
-> +        reg = &cpu->isar.idregs[i];
-> +
-> +        /* Skip DEMUX regs indices */
-> +        if (sysregdesc->name == NULL) {
->              continue;
->          }
-> +        /*
-> +         * Very few registers are not actually readable through KVM with
-[1]> +         * this GET_ONE_REG ioctl.
-nit: no \n> +         * We need to special case them for now.
-> +         */
-> +        if (sysregdesc->index == DCZID_EL0_IDX) {
-> +            /*
-> +             * host-passthrough but not exposed with KVM_GET_ONE_REG
-you may avoid repeating here and below "not exposed with KVM_GET_ONE_REG" because you already
-explained that in [1]> +             * read it directly from hardware.
-would suggest "read it directly from EL0 bypassing KVM?"> +             */
-> +            asm volatile("mrs %0, DCZID_EL0" : "=r" (*reg));
-> +            continue;
-> +        } else if (sysregdesc->index == GMID_EL1_IDX) {
-> +            /*
-> +             * host-passthrough, but not exposed with KVM_GET_ONE_REG
-> +             * only matters when MTE is enabled, but this is a clear miss
-> +             * as QEMU cannot read this directly.
-add a TODO at kernel level
-BS[3:0] ie GM/MTE granule block size cannot be checked against named vcpu model
-shall you prevent named vcpu model from running with MTE?> +             */
-> +            continue;
-> +        } else if (sysregdesc->index == SMIDR_EL1_IDX) {
-> +            /*
-> +             * RES0 for the guest as KVM does not support SME;
-> +             */
-> +            continue;
-> +        } else if (sysregdesc->index == CCSIDR_EL1_IDX ||
-> +                   sysregdesc->index == CCSIDR2_EL1_IDX) {
-> +            /* DEMUX regs; cannot read through KVM_GET_ONE_REG */
-but why can't you do use the same implementation as get_host_cpu_reg_demux()?> +            continue;
-> +        } else {
-> +            ret = read_sys_reg64(fd, reg, idregs_sysreg_to_kvm_reg(sysreg));
-> +            if (ret) {
-> +                if (errno == ENOENT) {
-> +                    warn_report("%s register not readable through KVM", sysregdesc->name);
-> +                    continue;
-> +                }
->  
-> -        reg = &cpu->isar.idregs[i];
-> -        ret = read_sys_reg64(fd, reg, idregs_sysreg_to_kvm_reg(sysreg));
-> -        if (ret) {
-> -            error_report("%s error reading value of host %s register (%m)",
-> -                         __func__, sysregdesc->name);
-> +                error_report("%s error reading value of host %s register (%m)",
-> +                            __func__, sysregdesc->name);
->  
-> -            return ret;
-> +                return ret;
-> +            }
->          }
->          trace_get_host_cpu_idregs(sysregdesc->name, *reg);
->      }
-Thanks
+> On Fri, Dec 11, 2026 at 09:35:17AM +0100, Markus Armbruster wrote:
+>> Daniel P. Berrang=C3=A9 <berrange@redhat.com> writes:
+>>=20
+>> > The Location struct and APIs are currently alongside the
+>> > error report code, since the primary use of Location was
+>> > as error reporting.
+>> >
+>> > We need to reference the location APIs from the new
+>> > message output APIs, but the latter is in turn going to
+>> > be referenced from the error report APIs which sets up
+>> > a circular loop. Splitting off the location APIs keeps
+>> > the code loop-free.
+>> >
+>> > The new files are put under the existing MAINTAINERS
+>> > file entry for error reporting.
+>> >
+>> > Signed-off-by: Daniel P. Berrang=C3=A9 <berrange@redhat.com>
+>>=20
+>> $ tests/unit/test-error-report
+>> TAP version 14
+>> # random seed: R02S50350ce7bc8876247167a334ad29d965
+>> 1..5
+>> # Start of error-report tests
+>> ok 1 /error-report/simple
+>> # child process (/error-report/loc [3973803]) exit status: 0 (success)
+>> # child process (/error-report/loc [3973803]) stdout: ""
+>> # child process (/error-report/loc [3973803]) stderr: "test-error-report=
+: some-file.c:7717: test error1\ntest-error-report: test error2\n"
+>> # stderr was:
+>> # test-error-report: some-file.c:7717: test error1
+>> # test-error-report: test error2
+>> #=20
+>> **
+>> ERROR:../tests/unit/test-error-report.c:48:test_error_report_loc: stderr=
+ of child process (/error-report/loc [3973803]) failed to match: test-error=
+-report:some-file.c:7717: test error1*test-error-report: test error2*
+>> not ok /error-report/loc - ERROR:../tests/unit/test-error-report.c:48:te=
+st_error_report_loc: stderr of child process (/error-report/loc [3973803]) =
+failed to match: test-error-report:some-file.c:7717: test error1*test-error=
+-report: test error2*
+>> Bail out!
+>>=20
+>> Looks like a space crept in right before the location.
+>
+> Urgh, I fixed a different bug in another test just before posting
+> where we needed a space before location. Now I look more closely,
+> we seem to have a space if the location is an cmd line arg and
+> don't have a space if it is a source file. Is that inconsistency
+> something we really need to preserve ? The new code would be simpler
+> to deal with if we always had a space.
 
-Eric
+I picked the format for LOC_FILE to match what other programs I use do:
+
+    program:sourcefile:lineno: message
+
+    program:sourcefile: message
+
+    program: message
+
+For LOC_CMDLINE, I went with
+
+    program: arg(s): message
+
+I'd prefer to keep this as is.
 
