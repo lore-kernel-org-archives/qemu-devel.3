@@ -1,56 +1,56 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89690606A31A
-	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 01:56:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCD34606A31A
+	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 01:56:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=PLd/LPfN
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=ayTfLt9g
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbprw-0003oi-MR; Thu, 10 Dec 2026 20:56:20 -0500
+	id 1xbpsD-0003ql-13; Thu, 10 Dec 2026 20:56:37 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <zhiwei_liu@linux.alibaba.com>)
- id 1xbprs-0003nq-Dn; Thu, 10 Dec 2026 20:56:16 -0500
-Received: from [115.124.30.113] (helo=out30-113.freemail.mail.aliyun.com)
+ id 1xbps8-0003qJ-JQ; Thu, 10 Dec 2026 20:56:32 -0500
+Received: from [115.124.30.131] (helo=out30-131.freemail.mail.aliyun.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <zhiwei_liu@linux.alibaba.com>)
- id 1xbprl-0007aT-P9; Thu, 10 Dec 2026 20:56:16 -0500
+ id 1xbps2-0003tB-TF; Thu, 10 Dec 2026 20:56:31 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=linux.alibaba.com; s=default;
- t=1796954140; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
- bh=tHmnDaO7lhTf6ONEdZfqu2ZyiAUQ+F1FUhDqd9JsCxc=;
- b=PLd/LPfN7M/Z8MLYMAP8W6tpkaGY6dQB2XEIhzRG1EeVmCJ7vJmwDZgKYz++duUQy8JMEdeKoQMaE+uz4C9bNzuM17aaTRwPyDFwag5efZDt+hdcFu0dpluFxhRMI6Qtfbjp01RbkOy9LNt8CdUMfTNS06jfQLdmi72HMMrVrWQ=
-X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R181e4; CH=green; DM=||false|;
- DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=maildocker-contentspam033071064103;
+ t=1796954173; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+ bh=+aoOHlUxBzg95FvUYfebtN+LbgDaqVBzimFgR52TBX0=;
+ b=ayTfLt9gag0q9UiUQ39osIVaiJgviDJtf8vDyefWiRblA/dbLDpnY2edp0KfWNjREPizECWMq+lzj0trPfStIycgTSTleDvu/TzBsx33x5m46q6VjztXoex8BoNb469/ZEUsk4dCUp8oKdOhIIlzRMmEhCYushnS+mRfTCNYhYg=
+X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R171e4; CH=green; DM=||false|;
+ DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=maildocker-contentspam033037026112;
  MF=zhiwei_liu@linux.alibaba.com; NM=1; PH=DS; RN=7; SR=0;
- TI=SMTPD_---0XGxwkgK_1796954132; 
+ TI=SMTPD_---0XGy0hej_1796954172; 
 Received: from 30.251.240.7(mailfrom:zhiwei_liu@linux.alibaba.com
- fp:SMTPD_---0XGxwkgK_1796954132 cluster:ay36) by smtp.aliyun-inc.com;
- Fri, 11 Dec 2026 09:55:38 +0800
-Message-ID: <7e1dc027-55d3-4ae8-a7eb-d073bfb2adb4@linux.alibaba.com>
-Date: Fri, 11 Dec 2026 09:55:32 +0800
+ fp:SMTPD_---0XGy0hej_1796954172 cluster:ay36) by smtp.aliyun-inc.com;
+ Fri, 11 Dec 2026 09:56:12 +0800
+Message-ID: <021be7bc-2856-45b8-8d87-5b345c5f9701@linux.alibaba.com>
+Date: Fri, 11 Dec 2026 09:56:12 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 05/12] target/riscv: remove fault_pte_addr from
- get_physical_address()
+Subject: Re: [PATCH 06/12] target/riscv: do not set guest_phys_addr_fault
+ outside of get_physical_address()
 To: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
  qemu-devel@nongnu.org
 Cc: qemu-riscv@nongnu.org, alistair.francis@wdc.com, liwei1518@gmail.com,
  chao.liu@processmission.com, Palmer Dabbelt <palmer@dabbelt.com>
 References: <20261210000118.1212-1-daniel.barboza@oss.qualcomm.com>
- <20261210000118.1212-6-daniel.barboza@oss.qualcomm.com>
+ <20261210000118.1212-7-daniel.barboza@oss.qualcomm.com>
 Content-Language: en-US
 From: LIU Zhiwei <zhiwei_liu@linux.alibaba.com>
-In-Reply-To: <20261210000118.1212-6-daniel.barboza@oss.qualcomm.com>
+In-Reply-To: <20261210000118.1212-7-daniel.barboza@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 115.124.30.113 (deferred)
-Received-SPF: pass client-ip=115.124.30.113;
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 115.124.30.131 (deferred)
+Received-SPF: pass client-ip=115.124.30.131;
  envelope-from=zhiwei_liu@linux.alibaba.com;
- helo=out30-113.freemail.mail.aliyun.com
+ helo=out30-131.freemail.mail.aliyun.com
 X-Spam_score_int: -166
 X-Spam_score: -16.7
 X-Spam_bar: ----------------
@@ -70,130 +70,202 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-25.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-30.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
 On 12/10/26 8:01 AM, Daniel Henrique Barboza wrote:
-> The fault_pte_addr is a parameter used exclusively to write
-> env->guest_phys_fault_addr, a field that is used to write mtval2/htval
-> during guest pague faults.  There's no other use for it.
+> riscv_cpu_tlb_fill() is setting env->guest_phys_addr_fault in the second
+> stage error path.  The issue is that the function does not have enough
+> info to do so.  get_physical_address() sets guest_phys_addr_fault only
+> when we have a TRANSLATE_G_STAGE_FAIL, leaving it as zero for all other
+> cases.
 >
-> Remove it. get_physical_address() now uses env->guest_phys_fault_addr
-> directly.  This simplification makes it clearer to see when and how
-> guest_phys_fault_addr is set.
+> What we're doing in riscv_cpu_tlb_fill() is setting it again for almost
+> all second stage errors.  Commit  6c9a34424713 ("target/riscv: do not
+> set mtval2 for non guest-page faults") attempted to fix it but it fixed
+> only for PMP errors.  All other errors being thrown by
+> get_physical_address() are being interpreted as G_STAGE_FAIL errors that
+> would set mtval2/htval.
 >
+> Even if we change the existing PMP check for a G_STAGE_FAIL check the
+> code is still moot: guest_phys_addr_fault is already being set by
+> get_physical_address() for G_STAGE_FAIL errors, meaning we're just doing
+> the same thing twice.
+>
+> Let get_physical_address() be the only place where guest_phys_addr_fault
+> is set.
+>
+> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4955
+> Fixes: 36a18664bafc ("target/riscv: Implement second stage MMU")
 > Signed-off-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-
 Reviewed-by: LIU Zhiwei <zhiwei_liu@linux.alibaba.com>
 
 Zhiwei
 
 > ---
->   target/riscv/tcg/cpu_helper.c | 26 +++++++++-----------------
->   1 file changed, 9 insertions(+), 17 deletions(-)
+>   target/riscv/tcg/cpu_helper.c        |   5 --
+>   tests/tcg/riscv64/system/meson.build |   5 ++
+>   tests/tcg/riscv64/test-htval-zero.S  | 114 +++++++++++++++++++++++++++
+>   3 files changed, 119 insertions(+), 5 deletions(-)
+>   create mode 100644 tests/tcg/riscv64/test-htval-zero.S
 >
 > diff --git a/target/riscv/tcg/cpu_helper.c b/target/riscv/tcg/cpu_helper.c
-> index 33d6b41ceb..0689bb731e 100644
+> index 0689bb731e..7676132ddc 100644
 > --- a/target/riscv/tcg/cpu_helper.c
 > +++ b/target/riscv/tcg/cpu_helper.c
-> @@ -1081,9 +1081,6 @@ static bool check_svukte_addr(CPURISCVState *env, vaddr addr)
->    * @physical: This will be set to the calculated physical address
->    * @prot: The returned protection attributes
->    * @addr: The virtual address or guest physical address to be translated
-> - * @fault_pte_addr: If not NULL, this will be set to fault pte address
-> - *                  when a error occurs on pte address translation.
-> - *                  This will already be shifted to match htval.
->    * @access_type: The type of MMU access
->    * @mmu_idx: Indicates current privilege level
->    * @first_stage: Are we in first stage translation?
-> @@ -1093,7 +1090,6 @@ static bool check_svukte_addr(CPURISCVState *env, vaddr addr)
->    */
->   static int get_physical_address(CPURISCVState *env, hwaddr *physical,
->                                   int *ret_prot, vaddr addr,
-> -                                hwaddr *fault_pte_addr,
->                                   int access_type, int mmu_idx,
->                                   bool first_stage, bool two_stage,
->                                   bool is_debug, bool is_probe)
-> @@ -1252,14 +1248,12 @@ static int get_physical_address(CPURISCVState *env, hwaddr *physical,
->   
->               /* Do the second stage translation on the base PTE address. */
->               int vbase_ret = get_physical_address(env, &vbase, &vbase_prot,
-> -                                                 base, NULL, MMU_DATA_LOAD,
-> +                                                 base, MMU_DATA_LOAD,
->                                                    MMUIdx_U, false, true,
->                                                    is_debug, false);
->   
->               if (vbase_ret != TRANSLATE_SUCCESS) {
-> -                if (fault_pte_addr) {
-> -                    *fault_pte_addr = (base + idx * ptesize) >> 2;
+> @@ -1835,11 +1835,6 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
+>                    * level exception
+>                    */
+>                   first_stage_error = false;
+> -                if (ret != TRANSLATE_PMP_FAIL) {
+> -                    env->guest_phys_fault_addr = (im_address |
+> -                                                  (address &
+> -                                                   (TARGET_PAGE_SIZE - 1))) >> 2;
 > -                }
-> +                env->guest_phys_fault_addr = (base + idx * ptesize) >> 2;
->                   return TRANSLATE_G_STAGE_FAIL;
 >               }
->   
-> @@ -1537,13 +1531,11 @@ static int get_physical_address(CPURISCVState *env, hwaddr *physical,
->               int gpa_prot;
->               hwaddr gpa_paddr;
->               int gpa_ret = get_physical_address(env, &gpa_paddr, &gpa_prot,
-> -                                               pte_gpa, NULL, MMU_DATA_STORE,
-> +                                               pte_gpa, MMU_DATA_STORE,
->                                                  MMUIdx_U, false, true,
->                                                  is_debug, false);
->               if (gpa_ret != TRANSLATE_SUCCESS) {
-> -                if (fault_pte_addr) {
-> -                    *fault_pte_addr = pte_gpa >> 2;
-> -                }
-> +                env->guest_phys_fault_addr = pte_gpa >> 2;
->                   return TRANSLATE_G_STAGE_FAIL;
->               }
->           }
-> @@ -1668,13 +1660,13 @@ bool riscv_cpu_translate_for_debug(CPUState *cs, vaddr addr,
->       int prot;
->       int mmu_idx = riscv_env_mmu_index(&cpu->env, false);
->   
-> -    if (get_physical_address(env, &phys_addr, &prot, addr, NULL, 0, mmu_idx,
-> +    if (get_physical_address(env, &phys_addr, &prot, addr, 0, mmu_idx,
->                                true, env->virt_enabled, true, false)) {
->           return false;
->       }
->   
->       if (env->virt_enabled) {
-> -        if (get_physical_address(env, &phys_addr, &prot, phys_addr, NULL,
-> +        if (get_physical_address(env, &phys_addr, &prot, phys_addr,
->                                    0, MMUIdx_U, false, true, true, false)) {
->               return false;
->           }
-> @@ -1793,7 +1785,7 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
->       if (two_stage_lookup) {
->           /* Two stage lookup */
->           ret = get_physical_address(env, &pa, &prot, address,
-> -                                   &env->guest_phys_fault_addr, access_type,
-> +                                   access_type,
->                                      mmu_idx, true, true, false, probe);
->           /*
->            * A G-stage exception may be triggered during two state lookup.
-> @@ -1814,7 +1806,7 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
->               /* Second stage lookup */
->               im_address = pa;
->   
-> -            ret = get_physical_address(env, &pa, &prot2, im_address, NULL,
-> +            ret = get_physical_address(env, &pa, &prot2, im_address,
->                                          access_type, MMUIdx_U, false, true,
->                                          false, probe);
->   
-> @@ -1852,7 +1844,7 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
 >           }
 >       } else {
->           /* Single stage lookup */
-> -        ret = get_physical_address(env, &pa, &prot, address, NULL,
-> +        ret = get_physical_address(env, &pa, &prot, address,
->                                      access_type, mmu_idx, true, false, false,
->                                      probe);
+> diff --git a/tests/tcg/riscv64/system/meson.build b/tests/tcg/riscv64/system/meson.build
+> index 3eec2cc6d0..8f6fcb3fb8 100644
+> --- a/tests/tcg/riscv64/system/meson.build
+> +++ b/tests/tcg/riscv64/system/meson.build
+> @@ -191,6 +191,11 @@ tests += {
+>       'cflags': cflags,
+>       'qemu_args': ['-cpu', 'max', qemu_args],
+>     },
+> +
+> +  'test-htval-zero.S': {
+> +    'cflags': cflags + ['-march=rv64gcvh'],
+> +    'qemu_args': ['-cpu', 'max', qemu_args],
+> +  },
+>   }
 >   
+>   if 'qemu-system-riscv64' in emulators
+> diff --git a/tests/tcg/riscv64/test-htval-zero.S b/tests/tcg/riscv64/test-htval-zero.S
+> new file mode 100644
+> index 0000000000..fd1f71e87d
+> --- /dev/null
+> +++ b/tests/tcg/riscv64/test-htval-zero.S
+> @@ -0,0 +1,114 @@
+> +/*
+> + * Test that we're *not* setting htval/mtval2 on G-stage
+> + * guest page faults.
+> + *
+> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+> + * SPDX-License-Identifier: GPL-2.0-or-later
+> + */
+> +
+> +#define INST_GUEST_PAGE_FAULT	20
+> +
+> +#define hstatus_SPV	(1 << 7)
+> +#define hstatus_SPP	(1 << 8)
+> +
+> +.option norvc
+> +	.text
+> +	.global _start
+> +
+> +_start:
+> +	lla	t0, hs_trap
+> +	csrw	stvec, t0
+> +
+> +	/* Allow S-mode access through PMP.  */
+> +	li	t0, -1
+> +	csrw	pmpaddr0, t0
+> +	/* NAPOT, RWX.  */
+> +	li	t0, 0x1f
+> +	csrw	pmpcfg0, t0
+> +
+> +	/* Delegate faults to medeleg.  */
+> +	li      t0, (1 << INST_GUEST_PAGE_FAULT)
+> +	csrs    medeleg, t0
+> +
+> +	/*
+> +	 * Set a mock G-stage translation to an empty root page
+> +	 * table.  We want it to fault.
+> +	 */
+> +	la	t0, gstage_root_pt
+> +	/* PPN */
+> +	srli	t0, t0, 12
+> +	/* Sv39x4 (8) */
+> +	li	t1, (8 << 60)
+> +	or	t0, t0, t1
+> +	csrw	hgatp, t0
+> +	hfence.gvma
+> +
+> +	/* GVA == GPA.  */
+> +	csrw    vsatp, zero
+> +
+> +	/*
+> +	 * hstatus_SPV so sret enters virt mode V=1
+> +	 * hstatus_SPP so sret enters VS-mode
+> +	 */
+> +	li      t0, hstatus_SPV | hstatus_SPP
+> +	csrs    hstatus, t0
+> +
+> +	lla      t0, vs_payload
+> +	csrw    sepc, t0
+> +
+> +	sret
+> +
+> +vs_payload:
+> +	/* This should trigger a guest-page fault.  */
+> +	li      t0, 0x0
+> +	ld      t1, 0(t0)
+> +
+> +hs_trap:
+> +	csrr    s2, htval
+> +	bnez	s2, _fail
+> +
+> +	li	a0, 0
+> +	j	_exit
+> +
+> +_fail:
+> +	li	a0, 1
+> +	j	_exit
+> +
+> +trap:
+> +	# Any trap is a fail code 1
+> +	li	a0, 1
+> +
+> +# Exit code in a0
+> +_exit:
+> +	lla	a1, semiargs
+> +	li	t0, 0x20026	# ADP_Stopped_ApplicationExit
+> +	sd	t0, 0(a1)
+> +	sd	a0, 8(a1)
+> +	li	a0, 0x20	# TARGET_SYS_EXIT_EXTENDED
+> +
+> +	# Semihosting call sequence
+> +	.balign	16
+> +	slli	zero, zero, 0x1f
+> +	ebreak
+> +	srai	zero, zero, 0x7
+> +	j	.
+> +
+> +	.data
+> +
+> +	.balign	64
+> +cbo_step:
+> +	.word 0
+> +buffer:
+> +	.fill 64, 1, 0xa5
+> +
+> +	.balign	16
+> +semiargs:
+> +	.space	16
+> +
+> +
+> +# Root G-stage page table (16 KiB aligned for Sv39x4, zero-initialized)
+> +.section .bss
+> +	.align 14
+> +gstage_root_pt:
+> +	.space 16384
+> +
 
