@@ -1,115 +1,106 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB53C606A31A
-	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 10:25:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFA0D606A327
+	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 10:30:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JEVcnKHl;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=aQ2pmv0n
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=xdOEOecW
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbxoa-00059j-Jy; Fri, 11 Dec 2026 05:25:24 -0500
+	id 1xbxsq-0006Cj-Oa; Fri, 11 Dec 2026 05:29:48 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <anisinha@redhat.com>)
- id 1xbxoY-000579-1E
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 05:25:22 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <anisinha@redhat.com>)
- id 1xbxoW-0003ae-EK
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 05:25:21 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796984718;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=HNdOAcoCmZxMBKei74XLPyLHNggMQaAHsE+9EgVZIEo=;
- b=JEVcnKHlQCRxm6lrHOxH4cTmeOKRpnHQ/fPYObIbNlfMTEpGFL+0Zf89Epm99+we7IcPCO
- ckYcU3R6sJNbxHQ90lRRt9ybn+7u+DUf9JMba4uK1ItqCgM9Kb59jHJozuzmKwTrHiial/
- RiA39fSq4vo6hyuTJmFgbjIb8swlc0U=
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com
- [209.85.216.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-134-Veh6LZG7MLaoksUIQNN2aQ-1; Fri, 11 Dec 2026 10:25:16 +0000
-X-MC-Unique: Veh6LZG7MLaoksUIQNN2aQ-1
-X-Mimecast-MFC-AGG-ID: Veh6LZG7MLaoksUIQNN2aQ_1796984715
-Received: by mail-pj1-f69.google.com with SMTP id
- 98e67ed59e1d1-3b49dd1e77cso772041a91.0
- for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 02:25:16 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
+ id 1xbxsp-0006Ca-3u
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 05:29:47 -0500
+Received: from mail-wm1-x336.google.com ([2a00:1450:4864:20::336])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
+ id 1xbxsn-00035z-82
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 05:29:46 -0500
+Received: by mail-wm1-x336.google.com with SMTP id
+ 5b1f17b1804b1-4a1fbd52ab6so5645095e9.0
+ for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 02:29:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1796984715; x=1797589515; darn=nongnu.org;
- h=to:references:message-id:content-transfer-encoding:cc:date
- :in-reply-to:from:subject:mime-version:content-type:from:to:cc
+ d=linaro.org; s=google; t=1796984983; x=1797589783; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :user-agent:references:in-reply-to:subject:cc:to:from:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=HNdOAcoCmZxMBKei74XLPyLHNggMQaAHsE+9EgVZIEo=;
- b=aQ2pmv0nnfdbyOATtIfjJVrYCoCGCGabgJFzUv5SZObz6c7JvnJNM65X1UawetxYnM
- 6m0Kh5ePK9CS49zIhcsIMTH/3hmMLscgki/s4ckb+RW79RY4Sl/O3jdsMP0dwkQEBJNm
- A1rNvkY9lMoL0cso++2ccJA7Dta7Yv1Nfx+Pq7lsxVJU4spnQDhmGib2UCr3WdtO1WiL
- buRHu1wmvZPovaDEiS0tFyq2Lb4yWBkSWJwQjAPQeE7UuBwKjf46dXuN2ieDuYBgKGKN
- Fhb6xo3IhAHvWMuIZUPmqk3MsUfVMmoFflffeYHe5R0b2MYMu2sVTIOSwXfo++ucwcjK
- 0jfA==
+ bh=Q8lOvn8auWVEb7yP44IcniIv9qJXmVs4RUXhrv1zraQ=;
+ b=xdOEOecWKFYAmwMfuxqIXyLMA7WybtEjK5sP+p+ZwqvlwUK/gHsDLuTGiYwb/4pQ0/
+ UNPRobbDyYMvutaJrbWwx3hlo9o/OEaVY1cQ2aE3ZcMZsCGR+9aEC2O217igQ/EGquXD
+ zxucM3ms0ginmuWH5heDICrRg5nmlkKwcUYTn77eUP7eIzmbs0GG5PxaZqOWr4sI+VV/
+ 5Xx5dCr5mBBdGxBHA8+YmzBno+1y++QPugZ0lVcGpH9ZNfFMtbnpKK33MsbLVz5p9eyy
+ eTfPUFr3sWhW0x5T6inS6LCGx4SYx4PF6A71cOqfnckj4/tlQVPAvamKkMXg7p2+swDq
+ v4hw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796984715; x=1797589515;
- h=to:references:message-id:content-transfer-encoding:cc:date
- :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
+ d=1e100.net; s=20260707; t=1796984983; x=1797589783;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :user-agent:references:in-reply-to:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=HNdOAcoCmZxMBKei74XLPyLHNggMQaAHsE+9EgVZIEo=;
- b=kHHDBHeOpt4lIlz1MTA9uIHua+ECJ0J42ysoF5rZFv+uip7YVuhXhtbHv7gC/cp9Cb
- Dkr74ny3LFkEkGH/upJkSIZw2OmOqrvV8G6M22UfTcnsG+FpBKm1a70Bcf661jPpGA9m
- zacL4zGe/QPTK2GObfNH0HOzClH+k19o2SwpxLcr+ZO1pHaEsqOck2wRivug75dfMiF/
- WFm70HXlYq6iT8zrzA6QF7UUjeZCzGexkoXTHPzWQ8L5rFVGUjTYU4K9Un2o/0d93M07
- hAr1wue0sS2Yi/ofi1oS3fGPjU2/IDSOGeK7fGJcr2YAwtKi5YhzDZD09WkHiaIz67+C
- PkpQ==
-X-Gm-Message-State: AB4q+uGTStsmR+EoTRMiN9DOGtU5mkK/oKG077j97vPfNkI/kktLorMM
- x+BMWY+9KDECKV1zCXImEamIPGM3uxRWC+Fepi/2OwDDh0SpiAT+sVgCXBVOQddlocbUeul+FhN
- q+skfw2diL7Z5Rk44PPQFLD3jqTKpPzl5uc5I2wdscuqRw1L6e7jlxQnJ
-X-Gm-Gg: AZFdTZc46fUrZSz0eIiRTV4+tIKUArMorgHRhrv/kUESdRVdYpHmGXHTyM4Wf7qoE+6
- N5imIlIeSZDQHajWcUIbgxt0ANJubAncUm70ctAPhGZq/PiL/ml4qvaGEzK4JdI9t+xPazstup6
- qBrZtb/+LKnPUvncNSpNqA/TaHw3/V5cvr3K6b+cctBsKIjGLtz4xjv43J7jdApAnRDUd45ODh0
- M3WaNeGWhoxscvOHYjbPLAD10GLXHu9dyep8laHcVrxBJK9f4cy3PiKZBR/6zmVF/3SLqJUm+ce
- BZ7oqw2Ol0sn9+IOZFtWy+dDJlyfaWRzxekWDFMEra5dlat1VV+k8M0YkUuqnA8hctYSKEokAd8
- JaTi+j1fegZqwNIwNSxJRFLqYC2NSslxohqAC593Hv0jCwRzfczV/M6bgdQ360Pckonc+n0ve7m
- D36aY/srjKfM+A3Y17Lfmrn9cKSw==
-X-Received: by 2002:a17:90a:1009:b0:3b4:a7b8:7d97 with SMTP id
- 98e67ed59e1d1-3b8ba1c7290mr1280924a91.9.1796984715164; 
- Fri, 11 Dec 2026 02:25:15 -0800 (PST)
-X-Received: by 2002:a17:90a:1009:b0:3b4:a7b8:7d97 with SMTP id
- 98e67ed59e1d1-3b8ba1c7290mr1280915a91.9.1796984714621; 
- Fri, 11 Dec 2026 02:25:14 -0800 (PST)
-Received: from smtpclient.apple ([106.219.133.34])
- by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b8bf4897a2sm2861479a91.7.2026.12.11.02.25.12
- (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
- Fri, 11 Dec 2026 02:25:14 -0800 (PST)
-Content-Type: text/plain;
-	charset=utf-8
+ bh=Q8lOvn8auWVEb7yP44IcniIv9qJXmVs4RUXhrv1zraQ=;
+ b=IA3gNLWMPI40rBI2pXTEP6fZ7MfaXx+hyWSMTR5COwEGzw0+EBCTZS/S7P6yGZVNhz
+ VRWXI0HnMtHhu+ddcMi7obzK0/b+aQzjJ8FkKMAN2uPcWjo6IUTgxrccVizk3dZ7Ufv4
+ CSalx5E77ZPcU0xw+jWp8xQK1IQpLaHjanxbqHEUZp/N1vgSggWeYce/U8MROlbwP9oV
+ 5nwyIjaqwPTyjkzMzkOuPj2pOmoZShvhWmVkVAUIzJ31AQ+5NHZNcAwMoIpPIT0kxKSX
+ Z0tWqfmPgAeVKvq0OUwN4Hd1qUV8zao9AtufIVPuXkbbXQgUCZ65RDxIdimV+fUuEihA
+ IlRQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFMlfY5q5N/SQRlrWV2T1e9kCLJysdlUkh6u1kKV+59xY2aSDsTmHYVTWwsZL7VB2k4+SPCwh69ftB6@nongnu.org
+X-Gm-Message-State: APuU4Z8MIbaF1TsmYd0ptTLnvMwa9JKamQyH6Yu321TXqTvj5nauXGMU
+ vTWIxSej3O1CyOKQ7Nzve9C+F5FnK+ndff38OgJlS4Jhi0zC2cjzGS/i3OIafZAA9Xg=
+X-Gm-Gg: AZFdTZfSJviIAFzzcjBw2S5vlTS5Epwb/ZHyIytPICbHrr+1CckdrNGbFWs0qI7r7xQ
+ y3wrQGaTQaVhJrBqM0vKtI6YghbGkbJIbmpEj/oHUeopMPUApVFIteUwLC6/W4GZoCreLb3DTVQ
+ FQKMEKEMNjXRjrt9ERfZN3Zn1u3lctxCw6DC0EA5YVUH/q5tZywuocudSLaDiG+IrKsjsPHMT70
+ BtNLvWuluVuBfGMaL3nBx8hYPQD3fQUWD2sYeuR+wkIdUlZgO3xZHPRfiRIOGB+3xamPmrApYId
+ /WdPUxn71PS1l3sgvYhjimmQ2ImeLdAQoTcxRpxISh2BrK1DsBCN6M/QqW68sCc1T1n3MLW5LO3
+ F458ZESCnUIjPd6qx2NC8lCCfSjzWYK4e5sa1s6pTnB2I1yhQWEvIMDCM9rWMbfGhIi1f2f/ra6
+ 2sM7uPOP9mRpUkB2tP8lY/23vUtZlF/6l65eP5SZ6BI7L9bJrH06i753SQVSpG+fBUtb6U8Wf31
+ JHdUdbqJFB/eZUO7TYEKjvBlsNTetMCjMU7Aab0HV9RF5dmNrv3Or0E8ACeDIlPo8M5t1WOKxg3
+ ZCw1nI5SYcc09WvfFj6xXegE1j+w
+X-Received: by 2002:a05:600c:c4a6:b0:4a1:f720:74cd with SMTP id
+ 5b1f17b1804b1-4bc27a471d7mr42809695e9.24.1796984982647; 
+ Fri, 11 Dec 2026 02:29:42 -0800 (PST)
+Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4e34243cad9sm4278093f8f.38.2026.12.11.02.29.41
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 11 Dec 2026 02:29:42 -0800 (PST)
+Received: from draig (localhost [IPv6:::1])
+ by draig.lan (Postfix) with ESMTP id 0203D5F87C;
+ Fri, 11 Dec 2026 10:29:41 +0000 (GMT)
+From: =?utf-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
+To: Daniel P. =?utf-8?Q?Berrang=C3=A9?= <berrange@redhat.com>
+Cc: Philippe =?utf-8?Q?Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ qemu-devel@nongnu.org,  Paolo Bonzini <pbonzini@redhat.com>,  Bernhard
+ Beschow <shentey@gmail.com>,  Sven Schnelle <svens@stackframe.org>,  Mark
+ Cave-Ayland <mark.cave-ayland@ilande.co.uk>,  Thomas Huth
+ <th.huth+qemu@posteo.eu>,  Zhao Liu <zhao1.liu@intel.com>,  John Snow
+ <jsnow@redhat.com>,  "Michael S. Tsirkin" <mst@redhat.com>
+Subject: Re: [PATCH 0/6] tests/functional/i386: Test QBasic BLOAD into VGA
+ memory
+In-Reply-To: <axvIxrgO9QqMQtz9@redhat.com> ("Daniel P. =?utf-8?Q?Berrang?=
+ =?utf-8?Q?=C3=A9=22's?= message of
+ "Fri, 11 Dec 2026 09:56:22 +0000")
+References: <20261211000829.3396-1-philmd@oss.qualcomm.com>
+ <axvIxrgO9QqMQtz9@redhat.com>
+User-Agent: mu4e 1.14.5-pre2; emacs 30.1
+Date: Fri, 11 Dec 2026 10:29:40 +0000
+Message-ID: <878q1wm7or.fsf@draig.linaro.org>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.700.51.1.4\))
-Subject: Re: [PATCH] hw/i386/acpi-build: Replace DPRINTF with trace events
-From: Ani Sinha <anisinha@redhat.com>
-In-Reply-To: <20261211050625.73376-1-daviolimen2007@gmail.com>
-Date: Fri, 11 Dec 2026 15:54:59 +0530
-Cc: qemu-devel <qemu-devel@nongnu.org>, "Michael S . Tsirkin" <mst@redhat.com>,
- Igor Mammedov <imammedo@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
- Richard Henderson <richard.henderson@linaro.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Message-Id: <2AAC46B7-A389-4445-9EB8-B6351B88B71D@redhat.com>
-References: <20261211050625.73376-1-daviolimen2007@gmail.com>
-To: =?utf-8?Q?Davi_de_Oliveira_Mendon=C3=A7a?= <daviolimen2007@gmail.com>
-X-Mailer: Apple Mail (2.3864.700.51.1.4)
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=anisinha@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -35
-X-Spam_score: -3.6
-X-Spam_bar: ---
-X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.839,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Received-SPF: pass client-ip=2a00:1450:4864:20::336;
+ envelope-from=alex.bennee@linaro.org; helo=mail-wm1-x336.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -121,110 +112,84 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Daniel P. Berrang=C3=A9 <berrange@redhat.com> writes:
 
+> On Fri, Dec 11, 2026 at 01:08:23AM +0100, Philippe Mathieu-Daud=C3=A9 wro=
+te:
+>> In 2020, I proposed to forbid device DMA writes to MMIO regions [1].
+>> Paolo was concerned that this would break legitimate cases, niche
+>> but working on real hardware, the "famous" one being loading a
+>> picture straight into video memory from BASIC [2]:
+>>=20
+>>   DEF SEG=3D&HB800
+>>   BLOAD "picture.pic", 0
+>>=20
+>> Unfortunately there was no functional test for it. I did it using
+>> a pair of scripts to build a floppy image and test with Avocado
+>> but I didn't like it much.
+>>=20
+>> The question is relevant again: a fix for CVE-2026-144214 proposes
+>> rejecting device DMA to the PCIe ECAM [3], and in that thread Peter
+>> suggested extending MemReentrancyGuard instead, to cover more DMA
+>> paths. A test for legitimate DMA into MMIO helps check that such
+>> restrictions don't go too far.
+>>=20
+>> LLM agents cleverness motivated me to revisit the old Avocado test
+>> branch (refactor, prototype, test).
+>>=20
+>> This series adds Paolo's example as a test, using QBasic on MS-DOS
+>> 6.22 on the isapc machine. Tracing confirms that the floppy DMA writes
+>> directly to video memory. (FreeDOS is not suitable: it reads into a
+>> bounce buffer for such addresses.)
+>>=20
+>> MS-DOS is downloaded from an abandonware archive, so the test is
+>> skipped unless QEMU_TEST_ALLOW_UNTRUSTED_CODE=3D1 is set. It also needs
+>> mtools and a 7z tool.
+>
+> mtools and 7z ought to be added to our container images, however,
+> before that there's a more fundamental question about the use os
+> MS-DOS at all.
 
-> On 11 Dec 2026, at 10:36=E2=80=AFAM, Davi de Oliveira Mendon=C3=A7a =
-<daviolimen2007@gmail.com> wrote:
->=20
-> Clean the codebase by removing the outdated ACPI_BUILD_DPRINTF macro
-> from the acpi-build.c file and replacing it with modern QEMU trace
-> events. This avoids having to recompile to see debug info and
-> standardizes the codebase even more, instead of relying on macros
-> defined independently in each file.
->=20
-> Signed-off-by: Davi de Oliveira Mendon=C3=A7a =
-<daviolimen2007@gmail.com>
+Yeah, I've already used mtools for some of the vbsa tests.
 
-Reviewed-by: Ani Sinha <anisinha@redhat.com>
+> I'm pretty uncomfortable with the idea of downloading and executing
+> anything from the winworldpc.com website.
+>
+> This site is in rather legally murky waters by redistributing
+> proprietary software without permission. It is even more
+> questionable for QEMU to be downloading and running it without
+> a license.
+>
+> We expect users & companies to honour QEMU's stated licenses.
+> We must do the same in return for anything we use/consume.
+>
+> So I don't think we can use MS-DOS 6 in our tests, even when
+> the tests are disabled by default.
+>
+> Do we actually need a original MS-DOS install for the tests ?
 
-> ---
-> hw/i386/acpi-build.c | 18 ++++++------------
-> hw/i386/trace-events |  6 ++++++
-> 2 files changed, 12 insertions(+), 12 deletions(-)
->=20
-> diff --git a/hw/i386/acpi-build.c b/hw/i386/acpi-build.c
-> index 9855154349..8a7835bce9 100644
-> --- a/hw/i386/acpi-build.c
-> +++ b/hw/i386/acpi-build.c
-> @@ -57,6 +57,8 @@
-> #include "system/reset.h"
-> #include "hw/hyperv/vmbus-bridge.h"
->=20
-> +#include "trace.h"
-> +
-> /* Supported chipsets: */
-> #include "hw/southbridge/ich9.h"
-> #include "hw/acpi/pcihp.h"
-> @@ -92,14 +94,6 @@
->=20
-> #define ACPI_BUILD_TABLE_SIZE             0x20000
->=20
-> -/* #define DEBUG_ACPI_BUILD */
-> -#ifdef DEBUG_ACPI_BUILD
-> -#define ACPI_BUILD_DPRINTF(fmt, ...)        \
-> -    do {printf("ACPI_BUILD: " fmt, ## __VA_ARGS__); } while (0)
-> -#else
-> -#define ACPI_BUILD_DPRINTF(fmt, ...)
-> -#endif
-> -
-> typedef struct AcpiPmInfo {
->     bool s3_disabled;
->     bool s4_disabled;
-> @@ -2081,7 +2075,7 @@ void acpi_build(AcpiBuildTables *tables, =
-MachineState *machine)
->=20
->     table_offsets =3D g_array_new(false, true /* clear */,
->                                         sizeof(uint32_t));
-> -    ACPI_BUILD_DPRINTF("init ACPI tables\n");
-> +    trace_acpi_build_init();
->=20
->     bios_linker_loader_alloc(tables->linker,
->                              ACPI_BUILD_TABLE_FILE, tables_blob,
-> @@ -2316,17 +2310,17 @@ void acpi_setup(void)
-> #endif
->=20
->     if (!x86ms->fw_cfg) {
-> -        ACPI_BUILD_DPRINTF("No fw cfg. Bailing out.\n");
-> +        trace_acpi_build_no_fw_cfg();
->         return;
->     }
->=20
->     if (!pcms->acpi_build_enabled) {
-> -        ACPI_BUILD_DPRINTF("ACPI build disabled. Bailing out.\n");
-> +        trace_acpi_build_disabled_build();
->         return;
->     }
->=20
->     if (!x86_machine_is_acpi_enabled(X86_MACHINE(pcms))) {
-> -        ACPI_BUILD_DPRINTF("ACPI disabled. Bailing out.\n");
-> +        trace_acpi_build_disabled_acpi();
->         return;
->     }
->=20
-> diff --git a/hw/i386/trace-events b/hw/i386/trace-events
-> index 3337a7e19c..a2ddb981a8 100644
-> --- a/hw/i386/trace-events
-> +++ b/hw/i386/trace-events
-> @@ -142,3 +142,9 @@ vmmouse_request_relative(void) ""
-> vmmouse_request_absolute(void) ""
-> vmmouse_disable(void) ""
-> vmmouse_data(uint32_t size) "data: size=3D%" PRIu32
-> +
-> +# acpi-build.c
-> +acpi_build_init(void) "init ACPI tables"
-> +acpi_build_no_fw_cfg(void) "bailing out"
-> +acpi_build_disabled_build(void) "bailing out"
-> +acpi_build_disabled_acpi(void) "bailing out"
-> --=20
-> 2.56.0
->=20
->=20
+Would FreeDOS be use-able?
 
+  https://github.com/FDOS
+
+>
+> Can't we write a simple C/ASM program that exercises the code
+> path in an equivalent way, either running under Linux or even
+> just write a tiny boot sector we can execute directly without
+> an OS ?
+>
+>
+> With regards,
+> Daniel
+
+--=20
+Alex Benn=C3=A9e
+Virtualisation Tech Lead @ Linaro
 
