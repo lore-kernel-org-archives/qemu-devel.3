@@ -1,50 +1,59 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37046606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE6E1606A327
 	for <qemu-devel@archiver.kernel.org>; Sun, 13 Dec 2026 13:10:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=WIzJn0jm
+	dkim=pass (2048-bit key, unprotected) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=JJK5E5cT;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=HHbglJoI
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nongnu.org;
+	 s=lists1p-gnu-org; h=From:MIME-Version:Subject:To:Date:in-reply-to:
+	references; bh=wdx3X3MulDFH1xIWHvsb+RtTCbdWvzGPjkvsZbIf1Y4=; b=JJK5E5cT/UMIIi
+	gxwpem6i681Azro382EHlhYHQsqYBCxmM7MotqpQuUj7DgTIUZSILhzuBGnNcfwPjWlqyBThjpauX
+	z79SQaZvvNQUjfQgYzrdoad8pUZGloaqM8/BMK4o+qbiiUUkK49TiTSHU3Dj9wNHuPQBVc1iIIV8M
+	DPbADiN1pB15WCbGURYE/oMb13AUbBUkSS3di/ghAje3uU/eaBPopNcDlWOrHuRcF1ahFy2rmRL+X
+	FI0OPNF8ZEJ9KZ6JV6DojBOqjBDu7IwGHJx6Ou3r+BO9HE/Qn9DZAyJ8R4hm99HTZqN4CGpEbzK9r
+	vohtPgkqN231H9xVeomg==;
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xcjLD-0007W3-BH; Sun, 13 Dec 2026 08:10:16 -0500
+	id 1xcjLP-0007Zd-Dq; Sun, 13 Dec 2026 08:10:29 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <Michael.Roth@amd.com>)
- id 1xcjL4-0007OZ-SX
- for qemu-devel@nongnu.org; Sun, 13 Dec 2026 08:10:07 -0500
-Received: from mail-eastus2azlp170110003.outbound.protection.outlook.com
- ([2a01:111:f403:c110::3] helo=BN8PR05CU002.outbound.protection.outlook.com)
+ id 1xcjLB-0007Wt-Nc
+ for qemu-devel@nongnu.org; Sun, 13 Dec 2026 08:10:15 -0500
+Received: from mail-eastus2azlp170100001.outbound.protection.outlook.com
+ ([2a01:111:f403:c110::1] helo=BN1PR04CU002.outbound.protection.outlook.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <Michael.Roth@amd.com>)
- id 1xcjL1-0002L5-Sd
- for qemu-devel@nongnu.org; Sun, 13 Dec 2026 08:10:05 -0500
+ id 1xcjL8-0002XT-FR
+ for qemu-devel@nongnu.org; Sun, 13 Dec 2026 08:10:13 -0500
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=gLyNjO7XGn97TDhevA5Fnt3CFXKsfGlKcgFUwaVBAmWmqSjeyIKlfEPq8TXEi9lICS3mvjFWwKcK9RGrzVDga99QomVj1KY6L62+GiLKvfEz7IM22sTIGLX/CohYdDyDtPA0iXJvX7ZY0pO+qAjcgZWf8O7gCa2Q+rkJ94mhw5910n8pA/tC0kmCZ2xX5PUYwwXvbLlsi9NltR7d/uBYVjn+w5QHiwM3gIcDwLd99cglf286s2uruYf92szcK800tH3J5SMuO/zpSw7B8WAWtJaO+rueYlKVIXenXc/NZf1QnuAZF+RyKS3LbfNHQMxni5tsQvkobNo6ZahFe++otA==
+ b=MvCyX4xJZkfp9teUHTLjgDQuOkffGgdRm1zZXSpuyZvPArQrz7FgtBVJ1jqASioVffQY+nOeJi2a97MdaltZPcXG5LNqUQmdoDPYYAiwVpVviC4AdGk380qrg+O+EPNn6IwNNU0NxbAssmtMY0tBvYMlg3etD/ANiR8hyneQ5vbV9VtOApAjKinK0hyjrgMXR/KfyHF+v30xmgNOYfy9t2Nsrod5iPCUwXulDhwKFN4oxTdfYtRhJo5Un8MifVDSHZR9GPCW6XyHIW4E6KehSDAvfoRTqE/+rrSarlrLsHBCDLaPacMWpETiOhkrU9Ex0TmfCj6iQTv7Y6K8DN85ng==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=bQLxbWi/UA/7jqmQLJtZiI/e/n6T7jAt2nEUErRmGkk=;
- b=m1M03JJrA0jz6Q0PYhBPYtOTDCOIApIcF9yVH7kGiwSLU8jA4NmDZoZytdz0siGHnrtzao8qqIdDjELSKfqgli2g5kN6uwhMvCn5UVx/g1lx+TCUOw+mT61o4+ORMsfrLG4WraqDNAmDxbL5xjGRqXk95ul97T9xkXfNEE/rfXhANcXU3rjfAbp475ZpISRqPlYtPC33DryNkOTscCgjwemyqJkbFUHmvcX5koRYbxFrPWdWuPJS2WzM7byqxjiBhfd9aAi7diPSSsp2t5x8LBbt52jxHOYNKePghIhM9jOv+4jGFC3XXdR7xlPloHyzqO6XUd/IU6VO9sx4Rz4bIQ==
+ bh=sdlWHOreLpo2H1ynx3mbjsX2QuPm8d72jZxwrVqEGMs=;
+ b=pzLsIM9yPg+3voienARoS/oRngKrxNGoIZ8lyVVutXn492JP8TGBs6Ue7Kd+qHtvMoCKrlLQLOVnpPLQUp7G5D7N1MOBSTZCWiV5g1sz6kazxS/U0hFYjdU2wvyhAEAIrXRqHcLkBbSPpon+qVj8t82W4iKfwi0Umy/PE3ZJIh/T3aj0kxBVXsDmbja+xZuskzkvM8dIpCv2+vJfK0hSEyhvXPuqm1SHKV7hVccBJ9SHSt6bFSrz7643iDY0Fmwc5JRtL6KQpS8c7EMJGcsO/SQQ2wvc3iLBfsZuRP1jvtItDpj7ckqe7QCDi1H8oZbzAaXC+IX5LlJPNYWXdNXjzA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=redhat.com smtp.mailfrom=amd.com; dmarc=pass
+ 165.204.84.17) smtp.rcpttodomain=nongnu.org smtp.mailfrom=amd.com; dmarc=pass
  (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=bQLxbWi/UA/7jqmQLJtZiI/e/n6T7jAt2nEUErRmGkk=;
- b=WIzJn0jmg0Fqjnh8JDXBVcIfwWWvN8W2zImUpz5TYUbZRfVwEblsN7/nPhJ6ARWoJKnd1EC6cI+0sDSdeCWsSFrGBVFGckd4SqSaZVTPf97tVINZXgLB1tN+NUsSP1JhVz/bElpzeLwwF2mJZjHKoQAqlWDN+w5G+Fw5+FhKbWU=
-Received: from CH0PR03CA0273.namprd03.prod.outlook.com (2603:10b6:610:e6::8)
- by LV2PR12MB812143.namprd12.prod.outlook.com (2603:10b6:404:300::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.18; Sun, 13 Dec
- 2026 13:09:58 +0000
-Received: from CH2PEPF00016D47.namprd02.prod.outlook.com
- (2603:10b6:610:e6:cafe::73) by CH0PR03CA0273.outlook.office365.com
- (2603:10b6:610:e6::8) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Sun, 13
- Dec 2026 13:09:58 +0000
+ bh=sdlWHOreLpo2H1ynx3mbjsX2QuPm8d72jZxwrVqEGMs=;
+ b=HHbglJoITzmkp4Ey+M9mzEWU4tfa/P/Ko76/2n7AqciEU0g2wrN9BhOTRCKqbpGzyT12V59mpOUml53vzCzi1ocY72EV2RL520xASY+BKpU3Guwcq9nsrnkjhGHXV+stEU+K2QRb5FD+1a2CvYFUSMFongxjXQ7Qu5xjXLRAP3Y=
+Received: from CH2PR10CA0028.namprd10.prod.outlook.com (2603:10b6:610:4c::38)
+ by PH7PR12MB7162.namprd12.prod.outlook.com (2603:10b6:510:201::22)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Sun, 13 Dec
+ 2026 13:10:04 +0000
+Received: from CH2PEPF00016D49.namprd02.prod.outlook.com
+ (2603:10b6:610:4c:cafe::3d) by CH2PR10CA0028.outlook.office365.com
+ (2603:10b6:610:4c::38) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Sun,
+ 13 Dec 2026 13:10:03 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -53,61 +62,59 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
 Received: from satlexmb09.amd.com (165.204.84.17) by
- CH2PEPF00016D47.mail.protection.outlook.com (10.167.244.116) with Microsoft
+ CH2PEPF00016D49.mail.protection.outlook.com (10.167.244.118) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Sun, 13 Dec 2026 13:09:58 +0000
+ 15.21.731.6 via Frontend Transport; Sun, 13 Dec 2026 13:10:03 +0000
 Received: from localhost (10.180.168.240) by satlexmb09.amd.com
  (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 11 Dec
- 2026 15:42:44 -0600
-Date: Fri, 11 Dec 2026 15:41:36 -0600
-From: Michael Roth <michael.roth@amd.com>
-To: Ani Sinha <anisinha@redhat.com>
-CC: <qemu-devel@nongnu.org>, <kraxel@redhat.com>, <bonzini@redhat.com>
-Subject: Re: [PATCH 0/3] Fixes for changing cpu state across resets in coco
- guests
-Message-ID: <jq6v477lvyb4kjdhbutuvev4czzu4zd5hchpuwbsto7fpxdmv7@tzg2r5cwv4e2>
-In-Reply-To: <20261207145431.51847-1-anisinha@redhat.com>
+ 2026 12:48:23 -0600
+Date: Fri, 11 Dec 2026 12:48:03 -0600
+To: <qemu-devel@nongnu.org>
+CC: <richard.henderson@linaro.org>
+Subject: [ANNOUNCE] QEMU 11.2.0-rc4 is now available
+Message-ID: <ijd7iybbans7esffo6tolqosp4sexjpd3fk7kkuidglkon3qkc@ydted4eqjudf>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
+Content-Type: text/plain; charset="iso-8859-1"
 Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
  (10.181.42.218)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH2PEPF00016D47:EE_|LV2PR12MB812143:EE_
-X-MS-Office365-Filtering-Correlation-Id: f935ae18-3527-448c-72e9-08df591a63d2
+X-MS-TrafficTypeDiagnostic: CH2PEPF00016D49:EE_|PH7PR12MB7162:EE_
+X-MS-Office365-Filtering-Correlation-Id: d2b68a78-5abb-49a7-2a4a-08df591a6685
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|36860700016|23010399003|82310400026|376014|18002099003|22082099003|10067099003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info: FpynSkOhcz3H9Y/I1NLTJRUAa5WCf/3YoGIm02YAUdzN+D/nVqQqWit6lN52ZsF+iassbh+zWAW6cgtA64mT3eCL+mFIl/IJU1C4Vdf1hfEK+qxeOiDhTML17dzjPCwf3nkwI++Y6VokUEbg+bFlAIr5g38dh3Ux/yqARwryAIGUsw1yDzqZSkvx7v2vwYTX8enT0TUTxS5JPeEq8kpIBiB6Pb1Mvj86UoFrEb1gCrP+L8ka7/AD2DW3bEdrFzxTpqEozHqBngTgQT6jjfCj1nVafolj8/tpCcqu+ut+Y2TL8SRXWpm+8PlNphBE6DJc9SOsETxIzrTWMym4Skpbt8M5gqX7jLwmhy+v/brT3guqUMYHsc1Dml7yVY53KRGdbANO90W3ftA/Ixg4BU6MEbNa3d7pQasTaExoqtWmD5erjt3YKaU10VLjqqmOQnsusbKl97ii5LSsOCC5kFxLmWMRFM0YYMcxP/p+5p6e6/fNfQVRqJIuwBZ5x3Z2YfmdLzjqToEkm/4prS1BGFsf52LsvfxyqewrZQasUQxR8kLFKGbczRiChzMjlX7BKASUxC8UvH7BPhePAUV0+fMKJ8wJ7U2Ce/cj6rzOZeGHoXDWxTKBrpEieZS77zU22hJmbyGEkMtYZHMCi531oQvWu0r08JG8OZl4QPic+b+mMaCPXiuw3siBEVQSXJBNwir2LEQ1aApagtBKzFMZV9ClOg==
+ ARA:13230040|23010399003|36860700016|1800799024|376014|82310400026|18002099003|10067099003|56012099006|261102123227099003|261022105027099003|261022075727099003|261026130827099003|261022113327099003|261022115727099003|261026121527099003|261026135527099003|261026140227099003|261028144727099003|261021123027099003|261021135927099003|261021130227099003|261021121427099003|261021133027099003|6133799003|261009223027099003|11063799006|13003099007|3023799007;
+X-Microsoft-Antispam-Message-Info: zR0j3s1U2Pl2h1BFAdQb4X8XYvwEnBivmk2ASw+Khp6FbOoDuSU3l+I3kv5bxSzKhkFKcA9SFRJzsl/glQ9KAEb6qacCBEINPNUsbNHjl7VtXgpQFecwhYN6e/iDDFLNenf3ees7kf9agsGKVhwlOPKJYOgqVqdD4DucCL/GAeuMLOqFlZB3ObkNHdgjoJg3brVcNyiNB1XqABilVH6yn9WLHbCPjHMFUX1nF0PbZw0Pp4HEXakX5o5Pw4HbzfTGjWQY0wXkUhCwsC/fPdhuvAs/iq+sdRxQpaNhBXYm6yhAEsJKf73xfNWNWMiFiiDI16wiNLR8zrcPerbjoQUAqav0oN5t+xlwzzk0xVqQVJirbpUdCe+XckE9WaVEEWF8/nxRnPzZM7zVOthrJOepJSc1CzbTKB6Ef/cZQId1AezywkkNeRzohxbAsSWq8anqJ8jE+G5GnNJ8O65qL0VI13lk+218aAbw3nfIMwKp4fR3LkWzBFPWrhJOE2HKB4IGI1Cw3QQmWCzYMOLduoSd5c3Eh143qIMnIVTsLbh5+a0hhohgN7SV2O3WI+hPGIH96fB6qwqWOoZRQeandHEG+CAAu0U37eTAuM12ss6vkwEUOsbbtZ7emEKS8gb0vM7uaGev5u79PKCUlQGNT+Vx4g==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb09.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(1800799024)(36860700016)(23010399003)(82310400026)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(11063799006);
+ SFS:(13230040)(23010399003)(36860700016)(1800799024)(376014)(82310400026)(18002099003)(10067099003)(56012099006)(261102123227099003)(261022105027099003)(261022075727099003)(261026130827099003)(261022113327099003)(261022115727099003)(261026121527099003)(261026135527099003)(261026140227099003)(261028144727099003)(261021123027099003)(261021135927099003)(261021130227099003)(261021121427099003)(261021133027099003)(6133799003)(261009223027099003)(11063799006)(13003099007)(3023799007);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: scfUD1OLsNvFl9j99l5nek6rJaaBeh3BYdN5svW6VyKxpfQLLCIhRxsYA2/zIFKPHvlhvj9CokTyFbNiQzyFiLttta0MAiL/3LXUKZ+Hsyp2pEzSrMqNE1lT7HQ0rjvStdQYIqlwNuoroa6ttWEUv6CtexLt7h1W61+rZyujy2D7Tl/T+RvPyXVaRjTu/3z4HoL9Mw1D9W1Rp1Epz40/+0F6meNOK54Tcn0fsVnoszyCkYS1xeV4NXNtcJF5TSI06dtk6iEhCPIqfb/uuWuPugqEVHnuhwxEFaduGOXiBFS3qj2ZEBdNv4ds5XeAFkhNpA8/nkO1xxXVkrZdp0jMdfz+4K3E9yyzkhHQAoplM7hifmwFNQ1e59Rc79pbTn1HeDRVu77WRxiPPm35Gd26H+RgnJIJ3Xvv8dZzlex43lvziQ0IlGiEcdE7AA0OuIVu
+X-MS-Exchange-AntiSpam-MessageData-0: Vjm1sojp9VR53TMU3XKKSxbgKqfdZDIbLspmYxdY9cnEerX+aSUaCEuY6xcQRS4E76TEKywtk63izkcNkGtnPNmqa1GDqgzTiYMsky369VFyszUklNmpP/2GxOXLoxzGfgiItiPHeMngVT2kZscT9bDpzGHveKCYLE57asQNS/mvCVL9WJ7enOnxz2RWoeOHkeyGRA8MYsCpN6TDSp+Br14JZ5LvLojF73+wxw25IAOpbCjzPBwg1PWogy36Qp38WVXQ9koSNWaJd+INTirrcHsZgnogd+EaCDbGLiZuOnWvsPO+/RGly0gc6EaiaJ0Zb4djZ4GTxhzBu9nXcdzh6yFk9XsdD1DalPFGZqP43WBMIHAxwOFazh8iwJvem13UB458NiUwBKNuBD34I4zSRE4njTxbl0auCmZfA46veaq6xRbT5CytisYhh3NcBO6r
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 13 Dec 2026 13:09:58.7419 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: f935ae18-3527-448c-72e9-08df591a63d2
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 13 Dec 2026 13:10:03.3377 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: d2b68a78-5abb-49a7-2a4a-08df591a6685
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb09.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: CH2PEPF00016D47.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: CH2PEPF00016D49.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV2PR12MB812143
-Received-SPF: pass client-ip=2a01:111:f403:c110::3;
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB7162
+Received-SPF: pass client-ip=2a01:111:f403:c110::1;
  envelope-from=Michael.Roth@amd.com;
- helo=BN8PR05CU002.outbound.protection.outlook.com
-X-Spam_score_int: -33
-X-Spam_score: -3.4
-X-Spam_bar: ---
-X-Spam_report: (-3.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.264,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ helo=BN1PR04CU002.outbound.protection.outlook.com
+X-Spam_score_int: -16
+X-Spam_score: -1.7
+X-Spam_bar: -
+X-Spam_report: (-1.7 / 5.0 requ) BAYES_00=-1.9, DKIM_INVALID=0.1,
+ DKIM_SIGNED=0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -118,16 +125,72 @@ List-Post: <mailto:qemu-devel@nongnu.org>
 List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
+Reply-to:  Michael Roth <michael.roth@amd.com>
+From:  Michael Roth via qemu development <qemu-devel@nongnu.org>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Series:
+Hello,
 
-Reviewed-by: Michael Roth <michael.roth@amd.com>
-Tested-by: Michael Roth <michael.roth@amd.com>
+On behalf of the QEMU Team, I'd like to announce the availability of the
+fifth release candidate for the QEMU 11.2 release. This release is meant
+for testing purposes and should not be used in a production environment.
+
+  http://download.qemu.org/qemu-11.2.0-rc4.tar.xz
+  http://download.qemu.org/qemu-11.2.0-rc4.tar.xz.sig
+
+You can help improve the quality of the QEMU 11.2 release by testing this
+release and reporting bugs using our GitLab issue tracker:
+
+  https://gitlab.com/qemu-project/qemu/-/milestones/20
+
+The release plan, as well a documented known issues for release
+candidates, are available at:
+
+  http://wiki.qemu.org/Planning/11.2
+
+Please add entries to the ChangeLog for the 11.2 release below:
+
+  http://wiki.qemu.org/ChangeLog/11.2
+
+Thank you to everyone involved!
+
+Changes since rc3:
+
+20c0565dea: Update version for v11.2.0-rc4 release (Richard Henderson)
+ac332a3c25: hw/uefi: Fix double-free in build_trust_list_authvar() (CVE-2026-149289) (Thomas Huth)
+49d5541cb0: hw/display/artist: fix off-by-one in VRAM read bounds check (Tristan Madani)
+4001fd18de: hw/display/tcx: validate blit source address against VRAM size (Tristan Madani)
+a09e5b8b9d: hw/display/sm501: validate framebuffer and cursor addresses against VRAM size (Tristan Madani)
+3792ba5544: hw/display/g364fb: validate display window against VRAM size (Tristan Madani)
+b9231366aa: tests/functional: update URL to rs6000 firmware (Daniel P. Berrangé)
+fe9c7fa0f1: disas/sparc: Use unsigned long for shift operation (Ankush)
+5bf8abee3f: tests/tcg/riscv64: use rva23u64 cpu for some tests (Pierrick Bouvier)
+fb0331402b: usb-host: Reset device state before updating endpoints (Dongwon Kim)
+2f19344d03: net: Don't assert when net_socket_send() hits EWOULDBLOCK (Peter Maydell)
+5b88a02799: net: Handle QIO_CHANNEL_ERR_BLOCK in net_stream_data_send() (Philippe Mathieu-Daudé)
+e5eb1cd333: target/i386: report hyper-v crash info for KVM guests (Marc-André Lureau)
+e4724157f0: hw/ufs: Complete rejected query requests with OCS SUCCESS (Nayeon Kim)
+1ec51a500b: hw/usb: reject a transfer whose direction contradicts its endpoint (Shubham Antil)
+96ac69c9e9: hw/net: at least one TX queue and RX queue (Andrew Nguyen)
+572151bd63: hw/misc/i2c-echo: Fix quick smbus transfer (Chaitanya Dhere)
+427cee693e: virtio-console: skip NUL terminator in port name (Manos Pitsidianakis)
+952c0f483b: hw/virtio/vhost-shadow-virtqueue: clear ndescs after use (Connor Kite)
+632b0c71d3: whpx: i386: do not override CET/IBT CPUID values (Mohamed Mediouni)
+1ef95675a4: whpx: i386: make nested virtualisation init failure non-fatal (Mohamed Mediouni)
+8717d3a18d: whpx: i386: only do partition reset when exposed (Mohamed Mediouni)
+348c92bd44: hw/scsi: send error response when descriptor validation fails (Chinmay Rath)
+696f0d7743: hw/virtio: don't mark virtio-crypto as secure (Daniel P. Berrangé)
+e934c5d9ac: AGENTS.md: make the human part of the design process (Paolo Bonzini)
+be19a63b44: AGENTS.md: let agents know what the participation rules are (Paolo Bonzini)
+d16faf691c: docs/devel: relax policy on AI-generated contributions (Paolo Bonzini)
+92ef6a9572: tests/functional: update to newer sunxi kernels again (Daniel P. Berrangé)
+74581bbcea: io: fix EOF check in websocket decoding code (Daniel P. Berrangé)
+87d784f6b4: io: fix busy-wait when uncorking (Daniel P. Berrangé)
+
 
