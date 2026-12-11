@@ -1,128 +1,129 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A8B5606A681
-	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 07:47:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C2B3606A31A
+	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 07:47:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=mXDY62Ko
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=Fm3FKtjy
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbvKk-0004uk-3G; Fri, 11 Dec 2026 02:46:26 -0500
+	id 1xbvKv-00052b-Fi; Fri, 11 Dec 2026 02:46:37 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <radu.pascale@nxp.com>)
- id 1xbvKO-0004qA-IL; Fri, 11 Dec 2026 02:46:05 -0500
-Received: from mail-swedencentralazlp170130007.outbound.protection.outlook.com
- ([2a01:111:f403:c202::7] helo=GVXPR05CU001.outbound.protection.outlook.com)
+ id 1xbvKi-0004ux-D9; Fri, 11 Dec 2026 02:46:25 -0500
+Received: from mail-northeuropeazlp170100001.outbound.protection.outlook.com
+ ([2a01:111:f403:c200::1] helo=DB3PR0202CU003.outbound.protection.outlook.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <radu.pascale@nxp.com>)
- id 1xbvKL-0007IW-9N; Fri, 11 Dec 2026 02:46:04 -0500
+ id 1xbvKg-0001YP-1r; Fri, 11 Dec 2026 02:46:23 -0500
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=YRtUjiZoAjVZ/lMAtZz/mj5SDojBpxpFG9Chm4pRQr7PGDI9bKjmAQPMq5R2SIczKWGTYjuIOQIr+QbJasjcPV9eTU6z8AwCZ2mUmv1VtzToahwpZ1Qd0KJKymtIi8B95k3SBaCpsEVVgWkQEpHQvmIg6rBHxG7ipW7YzRoB3pUKRn7avo7CkNliEFTm/yHFhjenc4uTXzRSwt4Y6co8ADQYCRyIAaY9DAa74gYnoTcnchfOMKIBuFWRtWpTfV1cvmgHZoUMDONHTh+htmylbdkLXIbXStjXMM8/sFMkTlA5G4nOVtoSHGTakosUWdLlV2hAaajwkSBd8dhZ7b1YhQ==
+ b=DkJ3mgsln/YlrxpUMWcdvGGjxc6MYv83O9UmqGUsNYrYHjgtjgmtFK752JReQgBZCgHmNK6U8CHaShqoXyQoYgzGiN4LmYGxQsgp9LA3u/MX8GhTjf7UvzjpMHp5xD7gbHjOSApFuIL1ZsGRrUhKl5uG7d2CHSbjL8wQqD4WHLoqrb+ETleVSCTDNbqPmLgmY/DXo0RCqEf1wE4e6KX1wMHDXE2HwQ4jmBe4Mz7vl5lKPA1IZeysh6KF9cVTpYQK3OOAL4b7TLArfVEIdWfenpewOl4B1T8vhJOnIZ2PQy/jNn/EH2fx3luTfmEWOedjCDCTTdhy6izzSVjQ/Uo97Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=jlT2Voi0kwhZogCii3ZJdPx9g9Yj1R8fsWaQnq1RfDM=;
- b=H8MaxvbtwUOPMPe2Y42vOhsmQJ2apgTNmEDtgkOLNETjBlU+1jskBrgCvRr/5Q6tXYUQkTS93cCeBqDy13kso7tK4tBNSWRIFis4GBFWkPYxVI5u+cvfCWAjiQBlrSLJHF0zhnXnFsFQMm/UpC6dIObRCjn6MTiCc69SrspKB+28Tes/BmHMa8bidRny8d0u9bolDtuKn546ae701OFynqjXIkG/tlvAqS1r/kb4wUtBLtZe/a8CQ54Cvozhw3hdfkByk2LBzcCfe+fgFyzGlxuR/df+AruXzrOBxCV5gFKLucJXPXUfTquq3dlzRcSBhIkofLBM7/9uooc+AMV3/g==
+ bh=sVISz/7OnAVETrdx+lACIsolMoM5LjK1yKWF0FtjJkI=;
+ b=oxcx/ooWkMFNtxGHdewNWgvcrgewSDsCtB14O70sGAChFo67nLwC2uAXidpU1Rhib8zNQdLT3h/V1O7TTyfk41kMLpzd78pmV85pTo/JoG/SldFHhUPy3vzaVW+A+v/+xV2f83b1Rp7hqHURKU1+MhHt9KIOe5/sccupSvA8Sc1fE0gZn1ICu8kWQKhdiNLlov4upBgt6GkzfMebyRpqJeWk8rNncaSMnBTVcEUIeYkloeLazb9vY3Kx4XqYs0W4J0tOa5r62VYkfjGOitIsednRQtc845Cwkms3am2Qizq2efmkbiQgbzJDSnPVAi+dBvkFv4e7mARNjqbA8mMQZQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
  header.d=nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=jlT2Voi0kwhZogCii3ZJdPx9g9Yj1R8fsWaQnq1RfDM=;
- b=mXDY62KoJF2BAmXGeFdXcYR+VrMHGmSq6aKQ7dsmPogzbdqnq3W1nJCsZ8gBM7cdCNRIlkmxvcT5JYNltoy7iu0NVUQLJV4n1vinVdh49se9spGLlC2cR4e53Gtb3IRi/ne+jkCuzDNOKVKHoEIF45dnHyXmH9C4/kkcdb5K4rFOTwphuzzB9sjPnPgdGy840GFQfaWwGpqlAMewXBp6B9Sx0V4kozVnJZv5RauBRaA6iEnSQjG8LK2d+7Pl3xTzv18TbhjjOmam83rZQZK37HnKovweQKxb29ID35KBZeljU7OMCks6uEPOLCBC7xHusbbi2Lkskp02jXLc6ZFWUQ==
+ bh=sVISz/7OnAVETrdx+lACIsolMoM5LjK1yKWF0FtjJkI=;
+ b=Fm3FKtjyMwOAkC8z++rRg/5h74ugqugZ0aw474fnaxTPvxsAF5iIGBFPbFQ8hEsuzJuEMA4IAMcTr7ALqHhqH0xNIv6tqM1icHc2LHBttgtkrhhvJ6J4Y865WIM3b3b5dE/oMIHDvKGnlh6/Hm4H4odoqoLbP5Tnj3JZw5xcuc5dRCVv4KI6yXU3vfxMNsk++Ez6VbDJhD4rd75FLdMJla4Cf+hq2i5cDdr+EqeOxZ7+/bMl48bUK26F25G4fEjXL/7HV9l8NJR3HyXBEgyjFZxLNZOd0xxnB81T+oT6KLf0Li3c9ClYYwrWKuCn84fA/LHKYq/CMY7dnk9jW6TmUA==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nxp.com;
 Received: from AS8PR04MB8484.eurprd04.prod.outlook.com (2603:10a6:20b:34c::12)
- by AS8PR04MB8435.eurprd04.prod.outlook.com with HTTP via P2P;
- Fri, 11 Dec 2026 07:45:56 +0000
+ by AMBPR04MB759424.eurprd04.prod.outlook.com with HTTP via P2P;
+ Fri, 11 Dec 2026 07:46:19 +0000
 Received: from AS8PR04MB8484.eurprd04.prod.outlook.com
  ([fe80::1ee2:acde:3104:5a35]) by AS8PR04MB8484.eurprd04.prod.outlook.com
  ([fe80::1ee2:acde:3104:5a35%4]) with mapi id 15.21.0709.009; Fri, 11 Dec 2026
- 07:45:56 +0000
+ 07:46:19 +0000
 From: Radu Pascale <radu.pascale@nxp.com>
 To: qemu-devel@nongnu.org
 Cc: Simona Toaca <simona.toaca@nxp.com>, Radu Pascale <radu.pascale@nxp.com>,
- Paolo Bonzini <pbonzini@redhat.com>, qemu-arm@nongnu.org
-Subject: [PATCH 3/9] hw/misc: Add i.MX95 SRC implementation
-Date: Fri, 11 Dec 2026 09:46:31 +0200
-Message-ID: <20261211074640.1458998-4-radu.pascale@nxp.com>
+ =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ Bin Meng <bmeng.cn@gmail.com>, qemu-block@nongnu.org
+Subject: [PATCH 8/9] hw/sd/sdhci: Remove FSL uSDHC from page align case
+Date: Fri, 11 Dec 2026 09:46:36 +0200
+Message-ID: <20261211074640.1458998-9-radu.pascale@nxp.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261211074640.1458998-1-radu.pascale@nxp.com>
 References: <20261211074640.1458998-1-radu.pascale@nxp.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: AS9PR06CA0345.eurprd06.prod.outlook.com
- (2603:10a6:20b:466::7) To AS8PR04MB8484.eurprd04.prod.outlook.com
+X-ClientProxiedBy: AS4P192CA0045.EURP192.PROD.OUTLOOK.COM
+ (2603:10a6:20b:658::25) To AS8PR04MB8484.eurprd04.prod.outlook.com
  (2603:10a6:20b:34c::12)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AS8PR04MB8484:EE_|AS8PR04MB8435:EE_
+X-MS-TrafficTypeDiagnostic: AS8PR04MB8484:EE_|AMBPR04MB759424:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: b74105ad-0727-487e-8cff-652dbfe88cf4
-request-id: 0ca5c22c-f760-416a-f31e-08df575aca67
-X-MS-Office365-Filtering-Correlation-Id: 0ca5c22c-f760-416a-f31e-08df575aca67
+client-request-id: 0ad02e28-8137-40dc-998c-c280edd36222
+request-id: a09cee82-6892-4ef1-1946-08df575ad01d
+X-MS-Office365-Filtering-Correlation-Id: a09cee82-6892-4ef1-1946-08df575ad01d
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|19092799006|376014|366016|23010399003|11063799006|56012099006|6133799003|18002099003|22082099003|10067099003|260925022911599003|260925021311599003|261028144727099003|261026121527099003|261009223027099003|261021121427099003|261022075727099003|261026140227099003|261022105027099003|261102123227099003|260925021911599003;
-X-Microsoft-Antispam-Message-Info: ZN2dTtE7b8Cxzg1wHLWRGAorr1M6PzOWz3lWZ7uMCOT59K+3u/HyeZxSF+aDlnHgzOxUOKCdssAflicu9W3eclo5pGZU1lfE/78fUYUD8z1Kr2PrmDvIv19+PCyAkoFAIXa1rS0w/HoB90ywAa52s6awjHjG3b9kk6vIe5J+Dlt650ywU43Tj/zU1VRNvB/NXd0PHao3LEe4ta2rUrN/rW70yjj3B7YbdCEdjiy6zdy7CpIfFH63oecNXC2q5PqAMW7Sq+nZnF4k3w7HC6tNrFOe5C4vGurzGq27jMpSEBFGbPcF8fwCLkvoWilMTtqIxVfRhihlOaBdCMPmhkF3KAy2Dk0a14kxzfrcswEatYsdnL3yOR4bNUEdiu0KRxCfVoNbKoq6zkIar23QqEZ2g0fbRhyxlcMd77fSmJtfNZJGeS5v2CeH1BT4xwpBQ4hWI1zaik4Mk5jYldPmMrz3BG8mrIdfFsyuOVaMRSU4E0x6+Aeyay41bd7BbMldcnGAY9zTwxzX19/HfLpueyAxO6L3NvQyO20cwqMzXVu64uUsx8K0Wo3J/8ohtxx+OtueZLWscjh52v0COgRvR47uIndmG2iJ/ioHT78O6oZ43AjLrKJbaFCC2OHjR7ai6Hw+tdTb3pJ0DIJSIbnylKHz90JgRNRN29wyY1P4/hCZU5M=
+ ARA:13230040|1800799024|376014|23010399003|366016|19092799006|22082099003|18002099003|10067099003|261021123027099003|261021121427099003|261022105027099003|261009223027099003|261022075727099003|261028144727099003|261026140227099003|261026121527099003|261102123227099003|6133799003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info: yLTIBldHEokqQ1ZwE0SFeCIhZWQtwLqWZT3avf2v1qIOC8IeMjCTs3uqXQAZlBlk0HPHm4A3YUCRfUE7AmSrxJNSd8N/6mtq//7qkECpRAsZN/O4d353ls9BzzCpC1t6zyGC5Hw7bx3dz1ch7a28f1NDeFFg65XWW6VfkFpo1z4SFde7VmWpWtF+WaVqYKLrBdyEYbQqnqXxw7RPZTKzhFVegVl34GjwZfgZmVMfSErGTIoKbkMcc+icP8jKBYOJwEKzW9BU7fVIN8dzbx5zx6W96ZUGLj6lBd735g+PGNMaUffbY3nvt9tk5sni0bet0Un28oT2yuPanrCoRxWZH6SyX2v5mxgQKhEA+Opr4nN46sr2rgoAUY+E7xNnuxO+rE0uYjfOyXNV6XpOLKS4f1YN7KAezBCkcvEoycX9T06T9cHtKxGB0zpvgVnhz3eF7XSQfftoar7RwbZgKlUumvM3LisNGEzKnJrGkq7N69mFjF2XjDxshIyvhP+MqS7p6iv8U2/3RyyRwFnCOf1AMsBlSbxib3ANsAHYrLdKEUiXtKocmPkipMmnAgFS219ORupYAowDaWkRR8pcfa+6mrCjkE8XRotsW6p6kSXiTKBungIlDrT2CFX4HW3lcGdP
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(19092799006)(376014)(366016)(23010399003)(11063799006)(56012099006)(6133799003)(18002099003)(22082099003)(10067099003)(260925022911599003)(260925021311599003)(261028144727099003)(261026121527099003)(261009223027099003)(261021121427099003)(261022075727099003)(261026140227099003)(261022105027099003)(261102123227099003)(260925021911599003);
+ SFS:(13230040)(1800799024)(376014)(23010399003)(366016)(19092799006)(22082099003)(18002099003)(10067099003)(261021123027099003)(261021121427099003)(261022105027099003)(261009223027099003)(261022075727099003)(261028144727099003)(261026140227099003)(261026121527099003)(261102123227099003)(6133799003)(11063799006)(56012099006);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?5GKv0szGIEXGMwjlv+WvtUNRKwYauIDurgSNe+rd1NPB2OL2XcCwxjnAokyM?=
- =?us-ascii?Q?LA2E4KiO1FrPLjSzS07q3mlQ2e7ZHSm/D4QSAvVlP/4yKDdpmNcCwc8Xf1rc?=
- =?us-ascii?Q?2YoTe5GngKY6TsKYGMpSUJbrKdPbmUMHJL7WkAPa2LdzXUiGdNiV2sz5zYkU?=
- =?us-ascii?Q?h+8DqOEIgPYe7rJ1ZV5TdN1U9UJK0wJeAe98MavTYV9avj4RpiJb9IObAcYn?=
- =?us-ascii?Q?MYmh4AXtmQKqGmMl5cZwJArEyrO9QfJcqT7A4UZ7jX1h7ZfvRYYj9Dhnhl8f?=
- =?us-ascii?Q?1aFZYTnHJat5gX1rSnRaZ81Z/KUkaPIXhscZrmMD/fK/Loees3CQD47Gh/Zb?=
- =?us-ascii?Q?fQtTSXQtYzK0aiOC2TnUfFYRR+JY76BqoO58wvQxzfmsTiKM3GVlmj8RxLji?=
- =?us-ascii?Q?XCCjTbO0HRvCTGq/rrHz4J7ciwQmGLgCKrlF1kJL7vQFPwP1PYOX3a7JBUaG?=
- =?us-ascii?Q?oQxRbZTptJsb+5m9TxXPE73ZGGGi/K9+yxGbf8rW4XairF62SibM32fRw459?=
- =?us-ascii?Q?0nEg+NDAmyh31zPATBDAbijjJJBb0WAkxyEJ+gwfqa+BG/b3F1BgsTgnz9FC?=
- =?us-ascii?Q?XRkWlbmcSHzYdMViqS8xbt2lD/f7ejblZ1ICMbjKHOX2ZIoB9HrIGsLF6ER1?=
- =?us-ascii?Q?1IUD7WtsZXdVYc/gHcxbuB3k9gT5OQXyQ2Qg473B+ift2yG1xGscTrULwRRV?=
- =?us-ascii?Q?f9/pzxU1oNkXpZdB1BbDBFvQY/jtRjdrYFtqMiezhMiUGsFKH1h6OA2T3a2N?=
- =?us-ascii?Q?yWTAB99JV6pcWjDNod2DmF6wsCKWH0jpYHce9aM2hlLsTwBnnxdNknXrfHKf?=
- =?us-ascii?Q?NJ9gLQ9pmm712NepRga8zTu0Gm804GMgwU2FAaetGx/pee4cr4euCKrYuyL+?=
- =?us-ascii?Q?OoKPZxqTe0IFnEDnxQ7zkNMeAlS3T3HVzehj0X9iIoyxtdv2kVbfXkqNLIWj?=
- =?us-ascii?Q?6+TExwExK19VqpPv+cWWPw6t27IBvfl5MvjDrCDLbqGU6XnP9VeVL2YT3nx1?=
- =?us-ascii?Q?5+bxYkewLQHT/hGoSFUK++1hpMStvkg77HIvNMLdKJFgYdei6K8JJNwr9IjA?=
- =?us-ascii?Q?HO4oCfzubgjehE4ATufKmb6RAtUDhLN1crMZ/sU2kDdyK4zUKKv3R2F5CK3J?=
- =?us-ascii?Q?iNtUbxpYkTZEjoeQTCYj80zOTOpyAkfAoVT06UJzIHlx2tIZf3ZbuZmpSthv?=
- =?us-ascii?Q?xK4hIvPqQFaBnZPSMXvq3zzOZaJkYxvaRoXQtChB8VNHHTmAO4tNuO3HHns5?=
- =?us-ascii?Q?92i9j47vtOjTlTnDakMGadkFxCsaR2CfEkbwFikEgqBt9b59N/EpsOwectu7?=
- =?us-ascii?Q?V1/4jkEwDXRDSXDcWe+H6l7mSofRIKBHZg8blDP4ADy4oAC4KfE5GDfLiFQq?=
- =?us-ascii?Q?a03hujYRAJpOBo7c28U6sR1oHF5Ce+kCZkQBYknB+oyVkvB2Y6J/gW7Zugb6?=
- =?us-ascii?Q?jOx5sOwYh97ybe/6pMw8jdVbPKyYJSL99WgLn4QfWzVx4pBJ2L3ZnmZSXw4I?=
- =?us-ascii?Q?4l/JE9aqfH2oUPb5xdyJNRW85J7Zkn8Pxb3mgVim1k+I2prVmdFNR2U6s5Fh?=
- =?us-ascii?Q?feRW/4930eOjzscYLW6IcIVHEX5ZGPjiz7NaL2fQFIAlgy5Kx0c+w7nALRKQ?=
- =?us-ascii?Q?+dtNViC1cWbkOyHDaT28wXCFR7ZRAfQ4OKtR4G8PJyq5hijnNvm889k1dsJE?=
- =?us-ascii?Q?6JOwvm5wc2NKds83Mp9SnfJoZO3XGmg1rjEuheNjD9z8bDPJbiiEyo2BQE7q?=
- =?us-ascii?Q?iUssK9g/ig=3D=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?rUorIiEptmmWCMUnkkiajswK0VRzMI7xrhiiQLLXLTMRGHmf2YIFm8zaorjh?=
+ =?us-ascii?Q?nwp7ejt29wgwbOxplFfw8ypqwEgRYUvxkv9bO3/n42hXNlAzviOhYcoBqSuT?=
+ =?us-ascii?Q?YVohtqF5+pEF5IkQN87C59pArcsZuVYilspJkDRcaWBWui4j7/J05bWxrRuL?=
+ =?us-ascii?Q?y/UyBiv1QPgG9ZHNqWLtzeT4NRqMgQhxJGTFRr9lDDKJm8k6i8VoOCi7wZdV?=
+ =?us-ascii?Q?e3m5FfA/oEu/g6Pi74HOc3sJ2PhbNC4sR/e+nqJ3ubgpAPn9o8CZ7eyTnYkY?=
+ =?us-ascii?Q?Hg9YvSY3Rye01XWy5qQQov8xj8WPaQUWWm2wmDUPoKLkXM5h/sRuQxTiTpC4?=
+ =?us-ascii?Q?QzlQPNngjAOH+XYRKEFh/kpZ4RCOrsSZgaVw3vIq2BumCUxfva9MTfD5vz7K?=
+ =?us-ascii?Q?OJSHmUVAkcJo61+aLBOHBbQHiWSsCJApLTeY4g1VH66gOsYFc/9i++mgxTf6?=
+ =?us-ascii?Q?H4V1PijXD8Npbh4EsRJvtnY74ZpNVpDqcTf33iCbjEAiT30ULolD2+F7KnoI?=
+ =?us-ascii?Q?pWgyKBIOfRb6kgwpgY/n1bbLr2krKyBC1JusRUgU8uYMu4NO5x/uCaEg+/8j?=
+ =?us-ascii?Q?9cBv5ECJ9WBUC2LncITE5m2HiUuL1v+WRkl0qbcwI/3oLlcIk699mPbYvWkk?=
+ =?us-ascii?Q?yZz49BQYzWUSmHPtcFGUMBau8SF86xyQ6bwC5TNciQUk/GdB+kT0aLPeykpf?=
+ =?us-ascii?Q?rTGzS8txT9MnySkMkqA+Pb9xsTdI2YSC9/BJpbNMYeoEfKHupitK5P5nbjda?=
+ =?us-ascii?Q?tfSqPxwgkTP3VI9TIfroT2gATmoNIB6ghAePpHWTELSNhosSe3y2cr7ynd+5?=
+ =?us-ascii?Q?0481g2AV4UkqLOxdYg0g1XW5siZK4LztC0KOEmZk9WZyMUja+sR6YCritaM7?=
+ =?us-ascii?Q?MX3WxvK+PYpzRxA+H37UY+17YH62aFcB+zjNoKp+v1AP6m5sZIXhju8DsAwx?=
+ =?us-ascii?Q?NMorrmfHHxN3KMzRtRUvl/rOXkfgn0Pl9xgcfsIvfEBU/Likg4MIsa3AaYtA?=
+ =?us-ascii?Q?VCUqyQV6mWqgJK0uVoZ2n2utP7ZrnEQglp3VmN8QY+NL0/35/tGe4X/cbqO5?=
+ =?us-ascii?Q?qlpf30n18QZNNBzF0LeiutPDkJkQbREzq3076UvGedciOk50hoLCkhWgNFAt?=
+ =?us-ascii?Q?wWeiCWIE1rqPoYky4GTwYND/zcyQjysoIL8olqI7bBcinOvNqMwHn+Fjs0fF?=
+ =?us-ascii?Q?SsZm02eeiJZhknU09IYARgvhRZfQ2z3UPG4vgbGbvwaZb7Y+Q2mI6eA9zgK4?=
+ =?us-ascii?Q?jVTjJfH/W4THZsGKtr9a/cPmnx0SvBukAWBfAz1qvqs/MvtiHakTVV3PXObU?=
+ =?us-ascii?Q?ZRpR3ZJS5Tmu5Q5eWkgZDfUk/WMmrHKsTs9a808slgfDnx/Ve0KwglksCB+l?=
+ =?us-ascii?Q?S04CmwMCUi63hE2lKRXNXnLlZ/ym8XydEtGSH6YJZzM3uWmYQI/KsQE+83FG?=
+ =?us-ascii?Q?9pnNa0msYXRg0b3fMlruSka0LEzDWuWSUAg3Bhs/Vfa4w7iaYCayhp0o+TmK?=
+ =?us-ascii?Q?vSHk+pKctgbw2Z5RVsg3GVF9N4m5YL7p/IxYA9Z4xZig7It8/PRDmu1at9Df?=
+ =?us-ascii?Q?anU3oKvVO9yo9bpMnnFjol54/IDMuDn1bnFzdvAvIEcnjRauPCWYjgnuy9ze?=
+ =?us-ascii?Q?dnmZgyRBySK1dYy4WYl1gnCbV6mjLqqrLvJtGUWzHVSt42dkA44Lrt4dOxYS?=
+ =?us-ascii?Q?jE7rSa5o4CQhp8NG5T8E+zVA4n4Mp5ikc7D+gs17kQMLHvhlPOTgzNNOs8Y1?=
+ =?us-ascii?Q?qKQ5xyqD6w=3D=3D?=
 X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0ca5c22c-f760-416a-f31e-08df575aca67
+X-MS-Exchange-CrossTenant-Network-Message-Id: a09cee82-6892-4ef1-1946-08df575ad01d
 X-MS-Exchange-CrossTenant-AuthSource: AS8PR04MB8484.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 07:45:56.5870 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 07:46:06.0832 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: K3krBRHpI2ExGpsHgdu/RQzXBoJ8ysmpHwtGR/Pt7ATyhLoOH/UmLY9B5LIg7CmPH9w6DmLRFfYrS7gSmyyUTg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR04MB8435
-Received-SPF: permerror client-ip=2a01:111:f403:c202::7;
+X-MS-Exchange-CrossTenant-UserPrincipalName: oeoO2nk79X6coaL0HP1snqIhYA/FDltLDJOGB0pogNOEGw8IRXt1jP4qLmeoG9hRTiOoXMQBabjGtDHUuiHerg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMBPR04MB759424
+Received-SPF: permerror client-ip=2a01:111:f403:c200::1;
  envelope-from=radu.pascale@nxp.com;
- helo=GVXPR05CU001.outbound.protection.outlook.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- T_SPF_PERMERROR=0.01 autolearn=ham autolearn_force=no
+ helo=DB3PR0202CU003.outbound.protection.outlook.com
+X-Spam_score_int: -10
+X-Spam_score: -1.1
+X-Spam_bar: -
+X-Spam_report: (-1.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FORGED_SPF_HELO=1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
+ T_SPF_PERMERROR=0.01 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -143,707 +144,42 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Simona Toaca <simona.toaca@nxp.com>
 
-The System Reset Controller is in charge of powering up/down the
-different power domains of the i.MX95 platform, including the CPUs.
-It usually works alongside the CCM and GPC, but this implementation
-is a straightforward approach that exposes the needed functionalities
-to boot/power down an i.MX95 SoC.
+Trying to boot from an SD card using U-Boot for i.MX platforms
+fails, because the transferred size can be bigger than the
+boundary_chk. This means that the transfer would end prematurely,
+with no way to signal this to the driver. The U-Boot i.MX eSDHC
+implementation does not receive interrupts and does not do any
+splitting into chunks of the data to be transferred.
 
-To work properly, the addresses of the reset vectors have to be
-set from the SoC init logic. Also, the A55 platform determines
-the reset of other modules, passed from the init logic as well.
+To mitigate this, this patch disables page alignment on FSL uSDHCs.
+
+This issue has been signaled before:
+https://lists.gnu.org/archive/html/qemu-block/2025-01/msg00071.html
 
 Signed-off-by: Simona Toaca <simona.toaca@nxp.com>
 Signed-off-by: Radu Pascale <radu.pascale@nxp.com>
 ---
- hw/misc/Kconfig             |   3 +
- hw/misc/imx95_src.c         | 399 ++++++++++++++++++++++++++++++++++++
- hw/misc/meson.build         |   1 +
- hw/misc/trace-events        |  10 +
- include/hw/misc/imx95_src.h | 221 ++++++++++++++++++++
- 5 files changed, 634 insertions(+)
- create mode 100644 hw/misc/imx95_src.c
- create mode 100644 include/hw/misc/imx95_src.h
+ hw/sd/sdhci.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/hw/misc/Kconfig b/hw/misc/Kconfig
-index cadfcac789..9fed7c6ba4 100644
---- a/hw/misc/Kconfig
-+++ b/hw/misc/Kconfig
-@@ -141,6 +141,9 @@ config FSL_IMX95_CCM
-     bool
-     select IMX_CCM
+diff --git a/hw/sd/sdhci.c b/hw/sd/sdhci.c
+index 781dedf254..1b3deb3286 100644
+--- a/hw/sd/sdhci.c
++++ b/hw/sd/sdhci.c
+@@ -679,9 +679,11 @@ static void sdhci_sdma_transfer_multi_blocks(SDHCIState *s)
+     /*
+      * XXX: Some sd/mmc drivers (for example, u-boot-slp) do not account for
+      * possible stop at page boundary if initial address is not page aligned,
+-     * allow them to work properly
++     * allow them to work properly. For the U-Boot i.MX eSDHC implementation
++     * this would fail, so, as a workaround, make it an exception.
+      */
+-    if ((sdma_address % boundary_chk) == 0) {
++    if ((sdma_address % boundary_chk) == 0 &&
++        !object_dynamic_cast(OBJECT(s), TYPE_IMX_USDHC)) {
+         page_aligned = true;
+     }
  
-+config FSL_IMX95_SRC
-+    bool
-+
- config STM32_RCC
-     bool
- 
-diff --git a/hw/misc/imx95_src.c b/hw/misc/imx95_src.c
-new file mode 100644
-index 0000000000..10bca413fa
---- /dev/null
-+++ b/hw/misc/imx95_src.c
-@@ -0,0 +1,399 @@
-+/*
-+ * i.MX95 System Reset Controller
-+ *
-+ * Copyright 2025 NXP
-+ *
-+ * Author: Simona Toaca, <simona.toaca@nxp.com>
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+
-+#include "qemu/osdep.h"
-+#include "hw/misc/imx95_src.h"
-+#include "migration/vmstate.h"
-+#include "hw/core/qdev-properties.h"
-+#include "qapi/error.h"
-+#include "qemu/bitops.h"
-+#include "qemu/log.h"
-+#include "qemu/module.h"
-+#include "target/arm/arm-powerctl.h"
-+#include "target/arm/cpu-qom.h"
-+#include "exec/cpu-common.h"
-+#include "hw/core/cpu.h"
-+#include "system/physmem.h"
-+#include "trace.h"
-+
-+#define STARTUP_EL      (3)
-+
-+#define SRC_BLOCK_SIZE  (0x400)
-+#define SRC_PD_OFFSET(pd)  (((pd) + 1) * SRC_BLOCK_SIZE)
-+
-+static const hwaddr imx95_src_mem_offset[MAX_MEM] = {
-+    [AON_MEM]                = 0x900,
-+    [CAMERA_MEM]             = 0x1100,
-+    [CORTEX_A55_CORE0_MEM]   = 0x1900,
-+    [CORTEX_A55_CORE1_MEM]   = 0x1D00,
-+    [CORTEX_A55_CORE2_MEM]   = 0x2100,
-+    [CORTEX_A55_CORE3_MEM]   = 0x2500,
-+    [CORTEX_A55_CORE4_MEM]   = 0x2900,
-+    [CORTEX_A55_CORE5_MEM]   = 0x2D00,
-+    [CORTEX_A55_PLATFORM_MEM0] = 0x3100,
-+    [CORTEX_A55_PLATFORM_MEM1] = 0x3120,
-+    [DRAM_MEM]               = 0x3500,
-+    [DISPLAY_MEM]            = 0x3900,
-+    [GPU_MEM]                = 0x3D00,
-+    [HSIO_MEM]               = 0x4100,
-+    [CORTEX_M7_MEM]          = 0x4900,
-+    [NETC_MEM]               = 0x4D00,
-+    [NOC_MEM0]               = 0x5100,
-+    [NOC_MEM1]               = 0x5120,
-+    [NPU_MEM]                = 0x5500,
-+    [VPU_MEM]                = 0x5900,
-+    [WAKEUP_MEM]             = 0x5D00,
-+};
-+
-+static const VMStateDescription vmstate_imx95_src = {
-+    .name = TYPE_IMX95_SRC,
-+    .version_id = 1,
-+    .minimum_version_id = 1,
-+    .fields = (const VMStateField[]) {
-+        VMSTATE_UINT32_ARRAY(gp_regs, IMX95SRCState, GEN_REGS_MAX),
-+        VMSTATE_UINT32_2DARRAY(pd_regs, IMX95SRCState,
-+                               MAX_DOMAINS, PR_REGS_MAX),
-+        VMSTATE_UINT32_2DARRAY(mem_regs, IMX95SRCState,
-+                               MAX_MEM, MEM_REGS_MAX),
-+        VMSTATE_END_OF_LIST()
-+    },
-+};
-+
-+static int find_first_cpu(const char *type)
-+{
-+    CPUState *cpu = NULL;
-+
-+    CPU_FOREACH(cpu) {
-+        if (!g_strcmp0(object_get_typename(OBJECT(cpu)), type)) {
-+            return cpu->cpu_index;
-+        }
-+    }
-+
-+    return cpu_get_free_index();
-+}
-+
-+static void imx95_src_reset_mem(DeviceState *dev)
-+{
-+    IMX95SRCState *s = IMX95_SRC(dev);
-+
-+    memset(s->mem_regs, 0, sizeof(s->mem_regs));
-+}
-+
-+static void imx95_src_reset_gpr(DeviceState *dev)
-+{
-+    IMX95SRCState *s = IMX95_SRC(dev);
-+
-+    memset(s->gp_regs, 0, sizeof(s->gp_regs));
-+    s->gp_regs[AUTHEN_CTRL] = 0xFFFF0000;
-+    s->gp_regs[RESET_EVENT_SSAR_ACK_CTRL] = 0x00002EE0;
-+}
-+
-+static void imx95_src_reset_pd(DeviceState *dev, enum IMX95PowerDomain pd)
-+{
-+    IMX95SRCState *s = IMX95_SRC(dev);
-+    uint32_t *regs;
-+
-+    if (pd < 0) {
-+        return;
-+    }
-+
-+    regs = s->pd_regs[pd];
-+    memset(regs, 0, sizeof(s->pd_regs[0]));
-+
-+    regs[PD_AUTHEN_CTRL]   = 0xFFFF0000;
-+    regs[PD_LPM_SETTING0]  = 0x00000003;
-+    regs[PD_LPM_SETTING1]  = 0x33333333;
-+    regs[PD_LPM_SETTING2]  = 0x33333333;
-+    regs[PD_SLICE_SW_CTRL] = 0x7F000003;
-+    regs[PD_SSAR_ACK_CTRL] = 0x00002EE0;
-+    regs[PD_PSW_ACK_CTRL0] = 0x10A000A0;
-+    regs[PD_PSW_ACK_CTRL1] = 0x00010001;
-+
-+    /* As if after a Power Down */
-+    regs[PD_FUNC_STAT] = (~(uint32_t)FUNC_STAT_RST_STAT);
-+
-+    if (pd == DRAM_DOMAIN) {
-+        /* Power up DRAM by default */
-+        regs[PD_FUNC_STAT] = FUNC_STAT_RST_STAT;
-+    }
-+}
-+
-+static void imx95_src_reset(DeviceState *dev)
-+{
-+    enum IMX95PowerDomain pd;
-+
-+    imx95_src_reset_gpr(dev);
-+    imx95_src_reset_mem(dev);
-+    for (pd = ANA_DOMAIN; pd < MAX_DOMAINS; pd++) {
-+        imx95_src_reset_pd(dev, pd);
-+    }
-+}
-+
-+static void imx95_src_power_domain(IMX95SRCState *s, enum IMX95PowerDomain pd,
-+                                   bool power_down)
-+{
-+    CPUState *cpu_state = NULL;
-+    uint64_t addr = 0;
-+    uint32_t i;
-+    int cpu = -1;
-+    int ret = 0;
-+
-+    trace_imx95_src_pwr_dom(pd, power_down ? "DOWN" : "UP");
-+
-+    switch (pd) {
-+    case CORTEX_A55_PLATFORM_DOMAIN:
-+        if (power_down) {
-+            break;
-+        }
-+
-+        for (i = 0; i < s->a55_platform_obj_n; i++) {
-+            resettable_reset(OBJECT(s->a55_platform[i]), RESET_TYPE_COLD);
-+        }
-+        break;
-+    case CORTEX_A55_CORE0_DOMAIN ... CORTEX_A55_CORE5_DOMAIN:
-+        cpu = pd - CORTEX_A55_CORE0_DOMAIN;
-+        physical_memory_read(s->a55_reset_vecs[cpu], &addr, 8);
-+
-+        cpu += s->first_a55_idx;
-+        break;
-+    case CORTEX_M7_DOMAIN:
-+        cpu = s->m7_idx;
-+        break;
-+    default:
-+       break;
-+    }
-+
-+    cpu_state = qemu_get_cpu(cpu);
-+
-+    if (cpu_state) {
-+        addr <<= 2;
-+
-+        trace_imx95_src_pwr_cpu(cpu, power_down ? "DOWN" : "UP", addr);
-+
-+        cpu = object_property_get_uint(OBJECT(cpu_state),
-+                                       "mp-affinity", NULL);
-+
-+        if (power_down) {
-+            ret = arm_set_cpu_off(cpu);
-+        } else {
-+            ret = arm_set_cpu_on(cpu, addr, 0, STARTUP_EL, true);
-+        }
-+
-+        if (ret) {
-+            return;
-+        }
-+    }
-+
-+    /* Mark power up/down completed */
-+    if (power_down) {
-+        s->pd_regs[pd][PD_FUNC_STAT] &= ~FUNC_STAT_RST_STAT;
-+        s->pd_regs[pd][PD_FUNC_STAT] |= FUNC_STAT_PSW_STAT  |
-+                                     FUNC_STAT_ISO_STAT  |
-+                                     FUNC_STAT_SSAR_STAT |
-+                                     FUNC_STAT_A55_HDSK_STAT |
-+                                     FUNC_STAT_MEM_STAT  |
-+                                     FUNC_STAT_SYSMAN_STAT;
-+    } else {
-+        s->pd_regs[pd][PD_FUNC_STAT] = FUNC_STAT_RST_STAT;
-+    }
-+}
-+
-+static uint64_t imx95_src_gpr_read(void *opaque, hwaddr offset,
-+                                   unsigned size)
-+{
-+    IMX95SRCState *s = IMX95_SRC(opaque);
-+    unsigned int reg = offset >> 2;
-+    uint32_t value = s->gp_regs[reg];
-+
-+    trace_imx95_src_read_gpr(offset, value);
-+
-+    return value;
-+}
-+
-+static void imx95_src_gpr_write(void *opaque, hwaddr offset, uint64_t value,
-+                                unsigned size)
-+{
-+    IMX95SRCState *s = IMX95_SRC(opaque);
-+    unsigned int reg = offset >> 2;
-+
-+    trace_imx95_src_write_gpr(offset, value);
-+
-+    s->gp_regs[reg] = value;
-+}
-+
-+static uint64_t imx95_src_pd_read(void *opaque, hwaddr offset, unsigned size)
-+{
-+    IMX95SRCBlock *blk = opaque;
-+    unsigned int reg = offset >> 2;
-+    uint32_t value = blk->src->pd_regs[blk->index][reg];
-+
-+    trace_imx95_src_read(blk->index, offset, value);
-+
-+    return value;
-+}
-+
-+static void imx95_src_pd_write(void *opaque, hwaddr offset, uint64_t value,
-+                               unsigned size)
-+{
-+    IMX95SRCBlock *blk = opaque;
-+    IMX95SRCState *s = blk->src;
-+    unsigned int reg = offset >> 2;
-+    uint32_t *pd_regs = s->pd_regs[blk->index];
-+
-+    trace_imx95_src_write_pd(blk->index, offset, value);
-+
-+    switch (reg) {
-+    case PD_SLICE_SW_CTRL:
-+        uint64_t pdn = (value ^ SLICE_SW_CTRL_PDN_SOFT);
-+        if (pdn && !(pd_regs[PD_AUTHEN_CTRL] & AUTHEN_CTRL_LPM_MODE)) {
-+            pd_regs[reg] = value;
-+            imx95_src_power_domain(s, blk->index, value &
-+                                   SLICE_SW_CTRL_PDN_SOFT);
-+            return;
-+        }
-+        break;
-+    default:
-+        break;
-+    }
-+
-+    pd_regs[reg] = value;
-+}
-+
-+static uint64_t imx95_src_mem_read(void *opaque, hwaddr offset, unsigned size)
-+{
-+    IMX95SRCBlock *blk = opaque;
-+    uint32_t value;
-+    unsigned int reg = offset >> 2;
-+
-+    value = blk->src->mem_regs[blk->index][reg];
-+    trace_imx95_src_mem_read(blk->index, offset, value);
-+
-+    return value;
-+}
-+
-+static void imx95_src_mem_write(void *opaque, hwaddr offset, uint64_t value,
-+                                unsigned size)
-+{
-+    IMX95SRCBlock *blk = opaque;
-+    unsigned int reg = offset >> 2;
-+
-+    blk->src->mem_regs[blk->index][reg] = value;
-+    trace_imx95_src_mem_write(blk->index, offset, value);
-+}
-+
-+static const Property imx95_src_properties[] = {
-+    DEFINE_PROP_ARRAY("a55-reset-vecs", IMX95SRCState, a55_cores,
-+                      a55_reset_vecs, qdev_prop_uint64, uint64_t),
-+    DEFINE_PROP_LINK_ARRAY("a55-platform", IMX95SRCState, a55_platform_obj_n,
-+                           a55_platform, TYPE_DEVICE, DeviceState *),
-+};
-+
-+/*
-+ * Our device would not work correctly if the guest was doing
-+ * unaligned access. This might not be a limitation on the real
-+ * device but in practice there is no reason for a guest to access
-+ * this device unaligned.
-+ */
-+#define IMX95_SRC_VALID_ACCESS \
-+    .valid = {                 \
-+        .min_access_size = 4,  \
-+        .max_access_size = 4,  \
-+        .unaligned = false,    \
-+    }
-+
-+static const MemoryRegionOps imx95_src_gpr_ops = {
-+    .read = imx95_src_gpr_read,
-+    .write = imx95_src_gpr_write,
-+    .endianness = DEVICE_LITTLE_ENDIAN,
-+    IMX95_SRC_VALID_ACCESS,
-+};
-+
-+static const MemoryRegionOps imx95_src_pd_ops = {
-+    .read = imx95_src_pd_read,
-+    .write = imx95_src_pd_write,
-+    .endianness = DEVICE_LITTLE_ENDIAN,
-+    IMX95_SRC_VALID_ACCESS,
-+};
-+
-+static const MemoryRegionOps imx95_src_mem_ops = {
-+    .read = imx95_src_mem_read,
-+    .write = imx95_src_mem_write,
-+    .endianness = DEVICE_LITTLE_ENDIAN,
-+    IMX95_SRC_VALID_ACCESS,
-+};
-+
-+static void imx95_src_realize(DeviceState *dev, Error **errp)
-+{
-+    IMX95SRCState *s = IMX95_SRC(dev);
-+    int i;
-+
-+    if (s->a55_cores != A55_CORE_COUNT) {
-+        error_setg(errp, "a55-reset-vecs must have %d entries, got %u",
-+                   A55_CORE_COUNT, s->a55_cores);
-+        return;
-+    }
-+
-+    s->first_a55_idx = find_first_cpu(ARM_CPU_TYPE_NAME("cortex-a55"));
-+    s->m33_idx = find_first_cpu(ARM_CPU_TYPE_NAME("cortex-m33"));
-+    s->m7_idx = find_first_cpu(ARM_CPU_TYPE_NAME("cortex-m7"));
-+
-+    memory_region_init(&s->iomem, OBJECT(dev), TYPE_IMX95_SRC, 0x10000);
-+
-+    memory_region_init_io(&s->gpr_mem, OBJECT(dev), &imx95_src_gpr_ops, s,
-+                          TYPE_IMX95_SRC ".gpr", GEN_REGS_MAX * 4);
-+    memory_region_add_subregion(&s->iomem, 0, &s->gpr_mem);
-+
-+    for (i = 0; i < MAX_DOMAINS; i++) {
-+        g_autofree char *name = g_strdup_printf(TYPE_IMX95_SRC ".pd%d", i);
-+
-+        s->pd_blk[i] = (IMX95SRCBlock) { .src = s, .index = i };
-+        memory_region_init_io(&s->pd_mem[i], OBJECT(dev), &imx95_src_pd_ops,
-+                              &s->pd_blk[i], name, PR_REGS_MAX * 4);
-+        memory_region_add_subregion(&s->iomem, SRC_PD_OFFSET(i),
-+                                    &s->pd_mem[i]);
-+    }
-+
-+    for (i = 0; i < MAX_MEM; i++) {
-+        g_autofree char *name = g_strdup_printf(TYPE_IMX95_SRC ".mem%d", i);
-+
-+        s->mem_blk[i] = (IMX95SRCBlock) { .src = s, .index = i };
-+        memory_region_init_io(&s->mem_mem[i], OBJECT(dev), &imx95_src_mem_ops,
-+                              &s->mem_blk[i], name, MEM_REGS_MAX * 4);
-+        memory_region_add_subregion(&s->iomem, imx95_src_mem_offset[i],
-+                                    &s->mem_mem[i]);
-+    }
-+
-+    sysbus_init_mmio(SYS_BUS_DEVICE(dev), &s->iomem);
-+}
-+
-+static void imx95_src_class_init(ObjectClass *klass, const void *data)
-+{
-+    DeviceClass *dc = DEVICE_CLASS(klass);
-+
-+    dc->realize = imx95_src_realize;
-+    device_class_set_legacy_reset(dc, imx95_src_reset);
-+    dc->vmsd = &vmstate_imx95_src;
-+    dc->desc = "i.MX95 System Reset Controller";
-+    device_class_set_props(dc, imx95_src_properties);
-+}
-+
-+static const TypeInfo imx95_src_info = {
-+    .name          = TYPE_IMX95_SRC,
-+    .parent        = TYPE_SYS_BUS_DEVICE,
-+    .instance_size = sizeof(IMX95SRCState),
-+    .class_init    = imx95_src_class_init,
-+};
-+
-+static void imx95_src_register_types(void)
-+{
-+    type_register_static(&imx95_src_info);
-+}
-+
-+type_init(imx95_src_register_types)
-diff --git a/hw/misc/meson.build b/hw/misc/meson.build
-index e5b8735f22..f2dd6e8f4a 100644
---- a/hw/misc/meson.build
-+++ b/hw/misc/meson.build
-@@ -75,6 +75,7 @@ system_ss.add(when: 'CONFIG_FSL_IMX8MP_ANALOG', if_true: files('imx8mp_analog.c'
- system_ss.add(when: 'CONFIG_FSL_IMX8MP_CCM', if_true: files('imx8mp_ccm.c'))
- system_ss.add(when: 'CONFIG_FSL_IMX95_ANALOG', if_true: files('imx95_analog.c'))
- system_ss.add(when: 'CONFIG_FSL_IMX95_CCM', if_true: files('imx95_ccm.c'))
-+system_ss.add(when: 'CONFIG_FSL_IMX95_SRC', if_true: files('imx95_src.c'))
- system_ss.add(when: 'CONFIG_IMX_CCM', if_true: files('imx_ccm.c'))
- system_ss.add(when: 'CONFIG_IMX_RNG', if_true: files('imx_rngc.c'))
- system_ss.add(when: 'CONFIG_MAX78000_AES', if_true: files('max78000_aes.c'))
-diff --git a/hw/misc/trace-events b/hw/misc/trace-events
-index cb1e72da55..b95e119d81 100644
---- a/hw/misc/trace-events
-+++ b/hw/misc/trace-events
-@@ -310,6 +310,16 @@ imx95_ccm_oscpll_write(uint32_t idx, const char *reg, uint64_t value) "oscpll[%u
- imx95_ccm_lpcg_read(uint32_t idx, const char *reg, uint64_t value) "lpcg[%u][%s] = 0x%"PRIx64
- imx95_ccm_lpcg_write(uint32_t idx, const char *reg, uint64_t value) "lpcg[%u][%s] <- 0x%"PRIx64
- 
-+# imx95_src.c
-+imx95_src_read_gpr(uint64_t offset, uint32_t value) "gpr 0x%"PRIx64" value 0x%"PRIx32
-+imx95_src_write_gpr(uint64_t offset, uint32_t value) "gpr 0x%"PRIx64" value 0x%"PRIx32
-+imx95_src_read(int pd, uint64_t offset, uint32_t value) "pd %d reg 0x%"PRIx64" value 0x%"PRIx32
-+imx95_src_write_pd(int pd, uint64_t offset, uint32_t value) "pd %d reg 0x%"PRIx64" value 0x%"PRIx32
-+imx95_src_mem_read(int mem, uint64_t offset, uint32_t value) "mem %d reg 0x%"PRIx64" value 0x%"PRIx32
-+imx95_src_mem_write(int mem, uint64_t offset, uint32_t value) "mem %d reg 0x%"PRIx64" value 0x%"PRIx32
-+imx95_src_pwr_dom(int pd, const char *pwr) "Power Domain %d, %s"
-+imx95_src_pwr_cpu(int cpu, const char *pwr, uint64_t addr) "CPU %d, %s (addr 0x%"PRIx64")"
-+
- # iotkit-sysinfo.c
- iotkit_sysinfo_read(uint64_t offset, uint64_t data, unsigned size) "IoTKit SysInfo read: offset 0x%" PRIx64 " data 0x%" PRIx64 " size %u"
- iotkit_sysinfo_write(uint64_t offset, uint64_t data, unsigned size) "IoTKit SysInfo write: offset 0x%" PRIx64 " data 0x%" PRIx64 " size %u"
-diff --git a/include/hw/misc/imx95_src.h b/include/hw/misc/imx95_src.h
-new file mode 100644
-index 0000000000..fe08f87d5e
---- /dev/null
-+++ b/include/hw/misc/imx95_src.h
-@@ -0,0 +1,221 @@
-+/*
-+ * i.MX95 System Reset Controller
-+ *
-+ * Copyright 2025 NXP
-+ *
-+ * Author: Simona Toaca, <simona.toaca@nxp.com>
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+
-+#ifndef IMX95_SRC_H
-+#define IMX95_SRC_H
-+
-+#include "hw/core/sysbus.h"
-+#include "qemu/bitops.h"
-+#include "qemu/timer.h"
-+#include "qom/object.h"
-+
-+#define TYPE_IMX95_SRC "imx95.src"
-+OBJECT_DECLARE_SIMPLE_TYPE(IMX95SRCState, IMX95_SRC)
-+
-+/* Register Fields */
-+
-+/* AUTHEN CTRL */
-+#define AUTHEN_CTRL_LPM_MODE     BIT(2)
-+
-+/* SLICE_SW_CTRL */
-+#define SLICE_SW_CTRL_PDN_SOFT   BIT(31)
-+
-+/* FUNC STAT */
-+#define FUNC_STAT_PSW_STAT       BIT(0)
-+#define FUNC_STAT_RST_STAT       BIT(2)
-+#define FUNC_STAT_ISO_STAT       BIT(4)
-+#define FUNC_STAT_SSAR_STAT      BIT(8)
-+#define FUNC_STAT_A55_HDSK_STAT  BIT(10)
-+#define FUNC_STAT_MEM_STAT       BIT(12)
-+#define FUNC_STAT_SYSMAN_STAT    BIT(14)
-+
-+enum IMX95PowerDomain {
-+    INVALID_DOMAIN = -1,
-+    ANA_DOMAIN,
-+    AON_DOMAIN,
-+    BBSM_DOMAIN,
-+    CAMERA_DOMAIN,
-+    CCMSRCGPC_DOMAIN,
-+    CORTEX_A55_CORE0_DOMAIN    = 5,
-+    CORTEX_A55_CORE1_DOMAIN,
-+    CORTEX_A55_CORE2_DOMAIN,
-+    CORTEX_A55_CORE3_DOMAIN,
-+    CORTEX_A55_CORE4_DOMAIN,
-+    CORTEX_A55_CORE5_DOMAIN,
-+    CORTEX_A55_PLATFORM_DOMAIN = 11,
-+    DRAM_DOMAIN,
-+    DISPLAY_DOMAIN,
-+    GPU_DOMAIN,
-+    HSIO_TOP_DOMAIN,
-+    HSIO_WAON_DOMAIN,
-+    CORTEX_M7_DOMAIN,
-+    NETC_DOMAIN,
-+    NOC_DOMAIN,
-+    NPU_DOMAIN,
-+    VPU_DOMAIN,
-+    WAKEUP_DOMAIN,
-+    MAX_DOMAINS
-+};
-+
-+#define A55_CORE_COUNT (CORTEX_A55_PLATFORM_DOMAIN - CORTEX_A55_CORE0_DOMAIN)
-+
-+enum IMX95Mem {
-+    AON_MEM,
-+    CAMERA_MEM,
-+    CORTEX_A55_CORE0_MEM,
-+    CORTEX_A55_CORE1_MEM,
-+    CORTEX_A55_CORE2_MEM,
-+    CORTEX_A55_CORE3_MEM,
-+    CORTEX_A55_CORE4_MEM,
-+    CORTEX_A55_CORE5_MEM,
-+    CORTEX_A55_PLATFORM_MEM0,
-+    CORTEX_A55_PLATFORM_MEM1,
-+    DRAM_MEM,
-+    DISPLAY_MEM,
-+    GPU_MEM,
-+    HSIO_MEM,
-+    CORTEX_M7_MEM,
-+    NETC_MEM,
-+    NOC_MEM0,
-+    NOC_MEM1,
-+    NPU_MEM,
-+    VPU_MEM,
-+    WAKEUP_MEM,
-+    MAX_MEM
-+};
-+
-+enum IMX95SRCGeneralRegs {
-+    AUTHEN_CTRL                 = 0x04 / 4,
-+    SRTMR                       = 0x14 / 4,
-+    SRMASK                      = 0x18 / 4,
-+    SBMR1                       = 0x40 / 4,
-+    SBMR2                       = 0x44 / 4,
-+    SMRSR                       = 0x4C / 4,
-+    SRESR                       = 0x50 / 4,
-+    GPR1                        = 0x54 / 4,
-+    GPR2                        = 0x58 / 4,
-+    GPR3                        = 0x5C / 4,
-+    GPR4                        = 0x60 / 4,
-+    GPR5                        = 0x64 / 4,
-+    GPR6                        = 0x68 / 4,
-+    GPR7                        = 0x6C / 4,
-+    GPR8                        = 0x70 / 4,
-+    GPR9                        = 0x74 / 4,
-+    GPR10                       = 0x78 / 4,
-+    GPR11                       = 0x7C / 4,
-+    GPR12                       = 0x80 / 4,
-+    GPR13                       = 0x84 / 4,
-+    GPR14                       = 0x88 / 4,
-+    GPR15                       = 0x8C / 4,
-+    GPR16                       = 0x90 / 4,
-+    GPR17                       = 0x94 / 4,
-+    GPR18                       = 0x98 / 4,
-+    GPR19                       = 0x9C / 4,
-+    GPR20                       = 0x100 / 4,
-+    RESET_EVENT_SSAR_ACK_CTRL   = 0x108 / 4,
-+    A55_DENY_STAT               = 0x114 / 4,
-+    EVENT_RESET_SYSMAN_ACK_CTRL = 0x118 / 4,
-+    SRMR0                       = 0x120 / 4,
-+    SRMR1,
-+    SRMR2,
-+    SRMR3,
-+    SRMR4,
-+    SRMR5,
-+    SRMR6,
-+    SRMR7,
-+    SRMR8,
-+    SRMR9,
-+    SRMR10,
-+    SRMR11,
-+    SRMR12,
-+    SRMR13                      = 0x154 / 4,
-+    SRDR                        = 0x1C0 / 4,
-+    SMMU_OPERATIONAL_STAT       = 0x1C4 / 4,
-+    GEN_REGS_MAX
-+};
-+
-+enum IMX95SRCPowerRegionRegs {
-+    PD_AUTHEN_CTRL       = 0x4 / 4,
-+    PD_LPM_SETTING0      = 0x10 / 4,
-+    PD_LPM_SETTING1      = 0x14 / 4,
-+    PD_LPM_SETTING2      = 0x18 / 4,
-+    PD_SLICE_SW_CTRL     = 0x20 / 4,
-+    PD_IRST_REQ_CTRL     = 0x24 / 4,
-+    PD_A55_HDSK_ACK_CTRL = 0x40 / 4,
-+    PD_A55_HDSK_ACK_STAT = 0x44 / 4,
-+    PD_SYSMAN_ACK_CTRL   = 0x48 / 4,
-+    PD_SYSMAN_ACK_STAT   = 0x4C / 4,
-+    PD_SSAR_ACK_CTRL     = 0x50 / 4,
-+    PD_SSAR_ACK_STAT     = 0x54 / 4,
-+    PD_PSW_ACK_CTRL0     = 0x80 / 4,
-+    PD_PSW_ACK_CTRL1     = 0x84 / 4,
-+    PD_PSW_ACK_STAT      = 0x88 / 4,
-+    PD_UPI_STAT0         = 0xA0 / 4,
-+    PD_UPI_STAT1         = 0xA4 / 4,
-+    PD_UPI_STAT2         = 0xA8 / 4,
-+    PD_UPI_STAT3         = 0xAC / 4,
-+    PD_FSM_STAT          = 0xB0 / 4,
-+    PD_FUNC_STAT         = 0xB4 / 4,
-+    PD_RSTR_STAT         = 0xB8 / 4,
-+    PR_REGS_MAX
-+};
-+
-+enum IMX95SRCMemRegs {
-+    MEM_CTRL             = 0x04 / 4,
-+    MEM_STAT             = 0x18 / 4,
-+    MEM_REGS_MAX
-+};
-+
-+typedef struct IMX95SRCBlock {
-+    IMX95SRCState *src;
-+    int index;
-+} IMX95SRCBlock;
-+
-+struct IMX95SRCState {
-+    /* <private> */
-+    SysBusDevice parent_obj;
-+
-+    /* <public> */
-+    MemoryRegion iomem;
-+    MemoryRegion gpr_mem;
-+    MemoryRegion pd_mem[MAX_DOMAINS];
-+    MemoryRegion mem_mem[MAX_MEM];
-+    IMX95SRCBlock pd_blk[MAX_DOMAINS];
-+    IMX95SRCBlock mem_blk[MAX_MEM];
-+
-+    uint32_t gp_regs[GEN_REGS_MAX];
-+    uint32_t pd_regs[MAX_DOMAINS][PR_REGS_MAX];
-+    uint32_t mem_regs[MAX_MEM][MEM_REGS_MAX];
-+
-+    uint32_t a55_cores;
-+    uint32_t a55_platform_obj_n;
-+
-+    /*
-+     * CPU indexes computed on init
-+     */
-+    int first_a55_idx;
-+    int m33_idx;
-+    int m7_idx;
-+
-+    /*
-+     * Property set from board init, pointing to BLKCTRL_AON_S addresses
-+     * that hold the CPU reset vectors (set beforehand by the SM)
-+     */
-+    uint64_t *a55_reset_vecs;
-+
-+    /*
-+     * Link array set from board init, pointing to instances of the
-+     * HW modules that should be reinitialized on reboot of the
-+     * A55 platform.
-+     */
-+    DeviceState **a55_platform;
-+};
-+
-+#endif /* IMX95_SRC_H */
 -- 
 2.53.0
 
