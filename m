@@ -1,30 +1,30 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F844606A31A
-	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 01:28:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF6EE606A31A
+	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 01:30:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=processmission.com header.i=@processmission.com header.a=rsa-sha256 header.s=selector1 header.b=E8mXPSPT
+	dkim=pass (2048-bit key, unprotected) header.d=processmission.com header.i=@processmission.com header.a=rsa-sha256 header.s=selector1 header.b=VCTl8Z2V
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbpQn-00040L-VX; Thu, 10 Dec 2026 20:28:19 -0500
+	id 1xbpSe-0004ly-5Z; Thu, 10 Dec 2026 20:30:12 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <chao.liu@processmission.com>)
- id 1xbpQc-0003zh-Kc; Thu, 10 Dec 2026 20:28:07 -0500
-Received: from mail-japaneastazlp170120005.outbound.protection.outlook.com
- ([2a01:111:f403:c405::5] helo=TYPPR03CU001.outbound.protection.outlook.com)
+ id 1xbpST-0004jC-Qb; Thu, 10 Dec 2026 20:30:05 -0500
+Received: from mail-japaneastazon11023141.outbound.protection.outlook.com
+ ([52.101.127.141] helo=TYDPR03CU002.outbound.protection.outlook.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <chao.liu@processmission.com>)
- id 1xbpQT-0000FA-5D; Thu, 10 Dec 2026 20:28:04 -0500
+ id 1xbpSE-0005Ll-8X; Thu, 10 Dec 2026 20:30:01 -0500
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=tTgZc8zCfSS4y8XnrlJE76kPSTZ/fzo/PtosAeD68SUaqy/X3RtRrteMjItMShtDLeVGTzkodrE+3j727tK7tEgtlP5i+faXPP8Be4V18dxXllKOxvxxrQ2MKx2UbemuvQNzyMacz8/DRFirtY7D0kxub/fuCS59qkwaJH2A+HnvyLTVRRP9oSAFrBHhw8CQvfLqlWysE/IU4tk5436M1EZCjoSlOf7Z91kMFVYBL0CR14bjUOi/NLZ1ROacNZBcsYtHpKXVc+QCxCQS2oZDhBiP53GhCfJo59LKlaraAIhS/i40gcEcJi8HOTDmihsam9GtfHePpq7IwWesCqhIng==
+ b=cgYlYFMa1TI0Ku40s76qYxFul8h8JgU7tuPb3sXuWgr6TnYYqOjQ4zIHKW6gPtvXrdBT5Arq2q1Yba5Z8bDSNFmCylaH299tCJAVezgxxa/fWi6EFx+D7NpwJGK8i7GxF8pYjQQS9zx/6CnJZdF1Z2ljXe/Y/2vFlTRNBSj1/B5raPoISD8xRexa9PSUHxIOrAHuBL8rn0ptV8zqQN0idIYy5nIg+lMM09ZcbWJgpqvd96ULcLlDF/euoo6IJ+98OlJfU2Y12CEx5InRquqycnUwgEjyujH1Xymom8G8Olsqax/a2wcpDawB9gO/vQvYbeyw+xnGPSeEmGaNT11sMg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=dqb8rROtWSxo+OXgopXqV1M2v+we+GNkXZ2O/pGRryw=;
- b=YJUGGWHbVDgMJvhGb7bvgJsIM2jp0YM2vaR55HVe3qlIl4bflAr42guOxwcFNwbH7fiXLa9lY06pIjBK6yCOUAlTbAoWTSk+i7i9RVz+nNnIp4aWSz++BtdnEmSwwrOnKCbs2moKcvm0NNLDA1bJe32U2pskYKZMWM6S96lhasAopwU12iav7DY/KKQ+egqxvAT/vYnBCwuKF5q6r5qqQq0kuE4LbSDSKE7oqwyhvkFQnjZx1WWeMk+BZBF4d+cigZWWmrrbPLAoHJdM3gebivB3QYsk6cKxqyIPfVQkv4FTzqReWkvLkeZPBLCuthUqBMLnLo4afebUKw356npKUQ==
+ bh=/l/KtYL92Y735yTjzd7JqtHNR4AiU0vDvjpHFqxjz6M=;
+ b=xxHNM9C8yjsydmRm0DU0KIItK3jiDk7Xfa/RNKmC6Vxlow3ianKYbQ+A+c9JlW285qWMGmkZlt+AtletCUPzuYWQCrSugE1THJNREIVHFOs4wLFLzUbi2PW2ONW1uqDds3zM4kgr1VYwGdOZPzJb3//BoTG+YO6L/cxTtM9OnmRlK7iL+DrdnG/h4x2nB16Yirc6WbrDQA4cthDCoy8Pn4p25z4biN7+lwdx3XTDcuhdj4ZUR8g402ZRpM+NXnF1WNWYdxj/tedbagWNLn+hnYrIYsLHK02K8M0+q6h5eVggXtmSEJW2A88KFrCHz86vujwNtKLoWQn45OJion91IQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=processmission.com; dmarc=pass action=none
  header.from=processmission.com; dkim=pass header.d=processmission.com;
@@ -32,17 +32,17 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=processmission.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=dqb8rROtWSxo+OXgopXqV1M2v+we+GNkXZ2O/pGRryw=;
- b=E8mXPSPTAggR3RXVrVvB4y7XEL8NcsN7MD9KFuE4Jt3bNVbS4Hl07sdgk7qAWim40t5WUpPbSnB/7TgJEzY1PTtPinupLcmOP6/Gxe5XRxqne0PeoTWzZT5F4ndh8kK39n+wVcq1IJC6rHsmX0oiQJlvL+Ih4sRz4UdZ6RJ0kDgntmY7crnPonsldtAYXcd6z1msvmpVtcNhnNfDh0AK20isI9t/wU4kXmotwlpHd9HsgVxV/wOPe94nJvvu4nhYwFKBtB/rTY2WW2yNYZOWLOuZvXLdEaSZ6w3lvPFnz83lra/EhpQ3fUUNKemx0k6C68UNvqf4htFmEaIt8S1/Pg==
+ bh=/l/KtYL92Y735yTjzd7JqtHNR4AiU0vDvjpHFqxjz6M=;
+ b=VCTl8Z2VaVas2/63J0u50UBdXgOtiBuuBBc/erV+Upd8Ew3Lj5Vovy4X7YYpYxqGR99XboXgZwRkZsaB9L8agLPtm2RfPY2fMbajq9zPRt1qhyDwp1Lg+iIZuB4NRI8m+3Gc36FsfAqCldiOH5VO9IBoNIt57m1gE5glArKCax3WsLcRY482Uw398v64sSGkmANOQyxx7us87sHtRef2jbRnkucGNF+JvZmlP2SIIIRBAP1OmOsFmtuK7rcGP6fWkhEhEXtamJI+v2XDiIjNLkKyLlOU8tv52vArUaPhI08G5iHvErKGH23s3grxixvzgwbH/WKBlg27J1Q5QKWbZA==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=processmission.com;
 Received: from TYNPR02MB9351.apcprd02.prod.outlook.com (2603:1096:405:3d0::15)
- by SEZPR02MB7869.apcprd02.prod.outlook.com with HTTP via P2P;
- Fri, 11 Dec 2026 01:27:46 +0000
+ by SEYPR02MB7693.apcprd02.prod.outlook.com with HTTP via P2P;
+ Fri, 11 Dec 2026 01:24:36 +0000
 Received: from TYNPR02MB9351.apcprd02.prod.outlook.com
  ([fe80::e5f3:5fb7:3d29:5934]) by TYNPR02MB9351.apcprd02.prod.outlook.com
  ([fe80::e5f3:5fb7:3d29:5934%3]) with mapi id 15.21.0709.009; Fri, 11 Dec 2026
- 01:27:46 +0000
+ 01:24:35 +0000
 From: Chao Liu <chao.liu@processmission.com>
 To: Kangjie Huang <flamboyant.h.01@gmail.com>
 Cc: Chao Liu <chao.liu@processmission.com>, qemu-devel@nongnu.org,
@@ -56,84 +56,84 @@ Cc: Chao Liu <chao.liu@processmission.com>, qemu-devel@nongnu.org,
  Paolo Bonzini <pbonzini@redhat.com>, Fabiano Rosas <farosas@suse.de>,
  Laurent Vivier <lvivier@redhat.com>,
  Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
-Subject: Re: [PATCH v4 2/3] hw/riscv/k230: Instantiate DWC SSI controllers and
- route IRQs to PLIC
-Date: Fri, 11 Dec 2026 09:27:27 +0800
-Message-ID: <20261211012728.9613-1-chao.liu@processmission.com>
+Subject: Re: [PATCH v4 1/3] hw/ssi: Add Synopsys DWC SSI standard PIO
+ controller
+Date: Fri, 11 Dec 2026 09:24:15 +0800
+Message-ID: <20261211012415.7034-1-chao.liu@processmission.com>
 X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20260831-t_v4_spi_patch-v4-2-370d416f26b5@gmail.com>
+In-Reply-To: <20260831-t_v4_spi_patch-v4-1-370d416f26b5@gmail.com>
 References: 
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: BY5PR20CA0014.namprd20.prod.outlook.com
- (2603:10b6:a03:1f4::25) To TYNPR02MB9351.apcprd02.prod.outlook.com
+X-ClientProxiedBy: PH7PR13CA0020.namprd13.prod.outlook.com
+ (2603:10b6:510:174::27) To TYNPR02MB9351.apcprd02.prod.outlook.com
  (2603:1096:405:3d0::15)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: TYNPR02MB9351:EE_|SEZPR02MB7869:EE_
+X-MS-TrafficTypeDiagnostic: TYNPR02MB9351:EE_|SEYPR02MB7693:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 954c1f4e-1446-4ef9-bcbb-9c29601b039b
-request-id: 06d56179-5b2d-4cbe-d82a-08df5725f59f
-X-MS-Office365-Filtering-Correlation-Id: 06d56179-5b2d-4cbe-d82a-08df5725f59f
+client-request-id: 274a6fa1-7e0f-49d5-aebf-db879c37c7c8
+request-id: 90c793e1-d96d-4cf7-9af3-08df572583ea
+X-MS-Office365-Filtering-Correlation-Id: 90c793e1-d96d-4cf7-9af3-08df572583ea
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|1800799024|366016|7416014|23010399003|56012099006|5023799004|261009223027099003|6133799003|3023799007|22082099003|18002099003|10067099003|260925021311599003|260925021911599003|260925022911599003|261102123227099003|261022105027099003|261026140227099003|261021123027099003|261028144727099003|261021121427099003|261022075727099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info: IOXzVXZ/wUd/u4AhUglosu74TBfEC+OD27D5CAetbTDo553MyO4rdVD4GoRqb/3bpDzoo0oW/wyCF5XtsiKI/mMAk1RVCiICJyVBIem5alIezxUAkJB6f6+IR2QSx5eUoyxqizJmWY5GHBQWIEs8JJH9ZCVlHi1q0mnmbkp+HAY5XAZL5NnXiahGH4jveQTQKLEprpvCtQEGdX+x5gJ8fSP+uR2m2+MOwz/G231lk25Ye8mCuyPg5FSqpKPAn8l38AGcRayGQPhJoR4ImbcPHi3VVDorCse3D4seQA0Ibzu/v+EjwNQwyoAcM22jdCIBAvgBjVQq6TeUeY76T+i1mV/d/PdraixES0lshddCR/nnW6BmjI7Y1C78xc2Q/JUsUoyvBF2eYqubPH8ji0JPwmDphbgxUhbIFB6arTJ6jAl1/lj7UgkSi69BmuQMpUt+AiEPg5ynBXd72AwQYLMhx8BKCtVPXeKx7FobH82/j/Lgx37XgwgodjPwW2OSXX6wAEX7u4FCWieYRY0o3mJqC7/JZ4iL8tk0BYF0o8JmhYl2lgzttgfgwGxQ+0OqK4YwgLQozzMboVRsVDG8kejEwJMRRxLbmag9NgHu6YGW18jltTCo0eMvUL5u1YWxo2UJTqsSosJ0UR7FZaAOs8HYdFwereesPm+lpPygd/PiKYQ=
+ ARA:13230040|366016|7416014|1800799024|23010399003|376014|18002099003|22082099003|261026140227099003|260925022911599003|10067099003|260925021311599003|260925021911599003|261022075727099003|261021135927099003|261022105027099003|261009223027099003|261102124527099003|261021123027099003|261021121427099003|261102123227099003|261026121527099003|261028144727099003|5023799004|56012099006|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info: fDKAfYuhAyitAmWdFw4MauTzNLEFwHANXDrHotJqU7G4uGUNXzAmnsE+Qce/tNnnof51Mv1yEdvoSLY0KpyIaI/GuaUTkd2MqehL+o9WZX5D4SCcYv+tmwG221oj9FY4IdeEKPauvBOAoPpS57e8a/BJheYvUmXt7U3mGAbUFr/OFK9NVNW4Y4gQdDKXU9LrbzDSDPONv9GTO4xK1gT9JRKUtOyB2LzpWmwck+5zYoT0kZ86iUrjNY8+Ltg1pfNuFji7sRWmizye1pt5tj4F2Vp0+xv/2ufxkVXuEAjrEy3Vsse3SXWXa48UrBpHak1eax7l2VH0cz5NVjni4W/YJMpddL8TaCOyY39kVRpqUy8ivDfu96d4rVJfa6KRzODgguNtWe8SDzXDItxCiNjzecorR7s204UY+stMVwDcBghziEJyBV4u8Hr5HQzkKa7snFIZVpe3R+qJ2XIdL3b+ZmuvmtUiGesYteL5P2RFK3EfUBEWUKmdmpQ1UhxEhYJ9HgwuOKneLbplodzPrP8DSWah3jHxXD60PchGaC1wZErBWxq6rydjbl6/rKMV4f6pwlNV2Q+oNjjNefuvBWJC1dyBA313KzwxWV2yoFQubxpgZp/DREKZclGj1b6m5gO/
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(1800799024)(366016)(7416014)(23010399003)(56012099006)(5023799004)(261009223027099003)(6133799003)(3023799007)(22082099003)(18002099003)(10067099003)(260925021311599003)(260925021911599003)(260925022911599003)(261102123227099003)(261022105027099003)(261026140227099003)(261021123027099003)(261028144727099003)(261021121427099003)(261022075727099003)(261026121527099003);
+ SFS:(13230040)(366016)(7416014)(1800799024)(23010399003)(376014)(18002099003)(22082099003)(261026140227099003)(260925022911599003)(10067099003)(260925021311599003)(260925021911599003)(261022075727099003)(261021135927099003)(261022105027099003)(261009223027099003)(261102124527099003)(261021123027099003)(261021121427099003)(261102123227099003)(261026121527099003)(261028144727099003)(5023799004)(56012099006)(6133799003)(3023799007);
  DIR:OUT; SFP:1102; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?vOvwOL11RMxz50rROCelMQSj9C4LIHg6ZmRcUz8Psm/37FVyQQlYfvTjR0Pk?=
- =?us-ascii?Q?7pKld1Rl1kJnmDLscceJYJlzZfVhtCl9naplVlBeNVzss0AYNYJvIYTSEqLv?=
- =?us-ascii?Q?5JRgKrYjVTdgJUNeHpz2hpA2lpy584t6UA7ddWrpPiI3U8barzyu33Gr9TBk?=
- =?us-ascii?Q?mrK7p5KKt8HBUB6NFn8YbnPN8hEOPJpQzDY1seu+yxOyKbBqfczSQNYKYLM6?=
- =?us-ascii?Q?QHm70Lt3dblNGlGe40Rik3nyCh1RDZ2A7hbBNJpNUIH6biIY6CXMrGrSunYf?=
- =?us-ascii?Q?Gw4AkbRBoT8od2mkmRtXwSzz2Rk4uFrvIQdnimeKsNON4uuHRdkxu2R/x1fc?=
- =?us-ascii?Q?E8hnc6Ror20glBdeFTASm5T8di0Fvdz28MuTG1jnYQ54M8Zt2KR96YOpzAr3?=
- =?us-ascii?Q?6W9SNYAg4lXy1EZ4C77hVnPAfH0sSTOChqM/ykvczI5gRCNciH2R+IotDSEC?=
- =?us-ascii?Q?ZLdnsJ27kmhvKcCKBe54C/diRlAswAklUgcKggKr2b+5COtDJ+sODNaA9vXc?=
- =?us-ascii?Q?ZnkdO6TMjByBhkMfsRd2e4ZgjsTerR98P4Xk3qj6D5qfuPP1wlZ6PmGVyq54?=
- =?us-ascii?Q?SctQE6SOqXloEpsIosv3WgF7LTKtQwdxYDsX303Ynji6Ejy6W8sk6fLG7lAY?=
- =?us-ascii?Q?1n4ffY3GgZoq0Q3XSWR7KAybXvCCGcQHsSUv66QXY5HNW9fk/E6YLirFQjNs?=
- =?us-ascii?Q?BPkDRtc7p8tA+ITUZHwDTgNVMK7dATKJSU1JhGXgeRpRDamMnxFjyPpnsJiE?=
- =?us-ascii?Q?In7IxNiEb1wvZBuG7KslMSPlFZqc69RWwRC2WZCBywnsb0b9BNg2FhB56Erx?=
- =?us-ascii?Q?fdzXtBn5Nfjqlz3nyVywtl4IDOFp/QHpQMcvPi+o2N7zGifJOjZwbAEHi2PZ?=
- =?us-ascii?Q?fOrJ/hQLaZIUECWXr4RJdVmF0f7dT0SFG232hoJxwkiEyD3iFv7hrxNizQDv?=
- =?us-ascii?Q?PDsP84gwiy46fr/G/CpBbpLay5zdCuy6Gx7pH4DYzJ6UiZaxDwI+jr9eGVDy?=
- =?us-ascii?Q?ofCYhx+MvKm69kQb5arViphN6aZcPH9Ha46XNrl20+SjuZAweGkpeTPtt9cB?=
- =?us-ascii?Q?hUWxP0+I71VDLKKggQ99/KZtDszROs3vRuYVLl20BNauJtWeqq8RSHZ5SQW8?=
- =?us-ascii?Q?mQnwG8dfKXOfALNPJhWAtnBbVu7xCYhU1VrMEDB4dVwZHRKPZkLlPcqX7Yc+?=
- =?us-ascii?Q?5pR0/uR5taTKSKv58UzdN4zt5y4trOrO1/KaGvqPHW15bNWp9T4VqdPLDFI3?=
- =?us-ascii?Q?jOTpGOPbEeDSgd4cTkCX1tQBXmCNdJBe0btd89LUu6pr47Y4/Ihcx2cdOSW5?=
- =?us-ascii?Q?ssVa2ieN3OAN3D/z711ZQkRpP5z4yaa94s4Fuc/z6JVkvlcZ8A9ivrVNnnZm?=
- =?us-ascii?Q?H2IWuDlNwOv3i3OXDmXq+e6FutAq/5aTrgyNoBOvDlxLxmFw5RHnoQLn6Wf/?=
- =?us-ascii?Q?nbgMvWjdiX9dwxdob6tsa2zlutDOTRkd+/izkUPskE+M/uwR17m7txHao9x1?=
- =?us-ascii?Q?1OrVpQIQjS0eb3bLNs1Bh35tZ1RoRwCuUXwKlXJX4i/QyT8z6DKE1C9BC/Az?=
- =?us-ascii?Q?amX+hE5zZ1Ic2SvTMi5N/J1rgNBuaQoiZ44uGun6rgmA5NWQVjpsq9EcPKzu?=
- =?us-ascii?Q?yM0RI06NS7P0jzwVCNZ4DdiFxRohaHgtJagt6lV5qo7xnlR+HiOHI+K9QcOJ?=
- =?us-ascii?Q?pehY1x0kHPhmVJp4mFVo+VBrBST0RbXJQU9QDdMzlvzYSqonqzAZflqpn+u6?=
- =?us-ascii?Q?iiRDXWYDyJNt+jWV6F+JX/He/tTLSbQ=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?a1RYt8sgPsilR72EJus6J99cqqnLNLtGliIt3hJ/fGg9lHPoESw8xcKDDQjc?=
+ =?us-ascii?Q?SkDgKFjGtayGf+ive3SP3gBzrMI5YbJ84L580lWpC3J4eF2/EKbuLnkDU/Yu?=
+ =?us-ascii?Q?DkMDp1ZVjrNTYFqQj5gOUeJcOKHwHulaobjFzYwo/tfqp6ERK7dZUfAq8MYS?=
+ =?us-ascii?Q?JS4jqVY7BgDUnQZ0mFsLMkfFHwWStF2gaZawvXjqP6BKAiVyBVxT92R3Flrx?=
+ =?us-ascii?Q?CARiL3BKtPJRwqn0k6inWM/Lmxirs35GSe1yAyXtlTGR4mTcf9o+609yWQKx?=
+ =?us-ascii?Q?d1Ps1wk+2xFmtBbAH28Y5vjtlUVfgkTHrrVmDlFVLTtdKeWnSsICZkT8vs94?=
+ =?us-ascii?Q?h+Rxcnjd2o3wc4o/hISNvflYfBkwWwv+1I6oDF887owl3n7x+/0+cCCYA5Pj?=
+ =?us-ascii?Q?mDUmQoj0LhKmYJ6ndaey3T8wZkJJoYnNSFepudNc8v38nDxA0i5tzFQph3my?=
+ =?us-ascii?Q?ORUD8vsNZrfgXTqOfnCsQtE+tCpzQbQwUOtb8Y0edFVQJK6rWL7roNigAP5u?=
+ =?us-ascii?Q?qa0TBvZuWoAb0gjFW8YTXSyDbNHctizRcATzx3V9ptYCrjF3DCpb+8T2xkuT?=
+ =?us-ascii?Q?7g8M2m+8cV02MtMgfri6PEbfzghKGvN4wEgH3Y+3y8y1IIBwJpo+xgIrbJI1?=
+ =?us-ascii?Q?ctWKvIJwS4ypwVzreJ/YL84G4qAXsoSx8vKieHFeHTeWtDP6UX2ZMspJjAi3?=
+ =?us-ascii?Q?AgOKVPhCtmwWebgaHBQFt0J8hJr6N/0lyMzakDliKqBjIDDBXGWZj7fP4Tbw?=
+ =?us-ascii?Q?Nn78Ka2Lefeh+tclH079puFsC0qZNX0qgW7X6zQt6+YSwryL6KGUFik9T3ez?=
+ =?us-ascii?Q?1m3RofxfVGTbzcrim6GikDuAZbCZ4xkGhN+j60QRJWGv7nVh/obj7q2iXnFp?=
+ =?us-ascii?Q?krjAdjDqhQkrWVy1d97orSkQhc0A/PqM5E9ygTxfyNQ/ZMMANK0B8x59rvGX?=
+ =?us-ascii?Q?H4WNoRtksVK9mpWJm6S3Rv+qU+wikEM106zGONSfpatmU9/QEdKLkB3XnK2q?=
+ =?us-ascii?Q?cwG81QrMT2b4sJgfbHAFx1JwW8n3VPBspIksctzb/yzXIq3LiPhtKkLpfYK8?=
+ =?us-ascii?Q?aVVKBl5eYTvolBabWET7oyy82m9guE9XiLjTQGuBDGt0DRmlSakUUgzPQEfO?=
+ =?us-ascii?Q?CcgKfxeCnRZBhhKbxLqSxd1lsqx8V3NNqG9HCzQYE7fDKWxHM+yYlYaP3xMZ?=
+ =?us-ascii?Q?Q8uvuj8DI/ifeIbpsuI3Us2zgY+AOO17oCMtsFozjOzryWQEk+3UBacvFoWo?=
+ =?us-ascii?Q?QYmZgiT+Vtma31Ros17WX/VlTmfLkNs0hbcZmP9OeE11tbLPN3qnU63QWLEy?=
+ =?us-ascii?Q?u/BIQckdk5NM4Jgh8Kr24hyVQBFhku7oiAww3ihjYCEAYm/Hhe2HxOGuHIh2?=
+ =?us-ascii?Q?855qd87+J+3NQk0SNTNcmhlNUjM7UJ37PTI00f7o+WDRkrSfIfO4GhV3a5pG?=
+ =?us-ascii?Q?4OLIIAmdwRnLQnNF0cmrruwprEhrG7B54qpAycvBMYStwJCJAB+P2wUlmiJT?=
+ =?us-ascii?Q?8MkePc9zo6iWO13EjZInzfdkf2Rh+2gSrp4S6QDytbF3r0PfS0DPbdV4hhrQ?=
+ =?us-ascii?Q?Kjld8bKxoYUrhOPcd+cEJ+PnoUmvOatGcVgS/yGHD+qTem7uQV4u0ESFBxdi?=
+ =?us-ascii?Q?a6odjY/7tmDPVeSFqUG8bQgILqZmHL/3tw89L1uSu22kZsq1mn0sJ2MpMAvw?=
+ =?us-ascii?Q?0eBNwSYQB+REnLKcS3QP0740eyzyrY+Y3Bc136eLU38e5W82aPBflvujiVKy?=
+ =?us-ascii?Q?ZagJYV4+gK7m/cw/NeKy8C4e1mjxF8g=3D?=
 X-OriginatorOrg: processmission.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 06d56179-5b2d-4cbe-d82a-08df5725f59f
+X-MS-Exchange-CrossTenant-Network-Message-Id: 90c793e1-d96d-4cf7-9af3-08df572583ea
 X-MS-Exchange-CrossTenant-AuthSource: TYNPR02MB9351.apcprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 01:27:46.0018 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 01:24:35.3742 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: e0544bf7-9765-4630-ab69-0b266dc2169c
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: bgB0SnoZs9K5hKUWYUd4H4jGDi61uRvlolEzofgzuRVAflL3QPPPaSTYVWfVnt7QAddz9/UW0ZjRSa+aYh33s2nN2vpNfe8E3JGZHME+1xY=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEZPR02MB7869
-Received-SPF: pass client-ip=2a01:111:f403:c405::5;
+X-MS-Exchange-CrossTenant-UserPrincipalName: dOI2OTbMT0zeRrnMhb+36xRrwDTAisiYwohKDBS+Ffo21826ZxiL9HwcV+WNdMfq1jyFXGSh8/3nzUnjZ7Gv7GwYnCIQ8GbpmVP+toA5W5g=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEYPR02MB7693
+Received-SPF: pass client-ip=52.101.127.141;
  envelope-from=chao.liu@processmission.com;
- helo=TYPPR03CU001.outbound.protection.outlook.com
+ helo=TYDPR03CU002.outbound.protection.outlook.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -150,907 +150,1293 @@ X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
 	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 31 Aug 2026 19:11:13 +0800 Kangjie Huang <flamboyant.h.01@gmail.com> wrote:
+On Mon, 31 Aug 2026 19:11:12 +0800 Kangjie Huang <flamboyant.h.01@gmail.com> wrote:
 
-> Instantiate the three DWC SSI profiles used on the K230 and map each
-> controller's MMIO region at the documented address.
+> Add a reusable Synopsys DWC SSI SysBus model. It follows the DWC CTRLR0
+> layout where TMOD sits at [11:10]; the DW APB SSI variant with TMOD at
+> [9:8] is not supported.
 > 
-> Configure the chip-select count, FIFO depth and master-mode setting used
-> to derive the IMR reset value for the QSPI0, QSPI1 and SPI-OPI
-> instances.
+> Implement the Standard SPI register subset, configurable chip-select and
+> FIFO resources, the four Standard PIO transfer modes, reset handling,
+> chip-select GPIOs, and RAZ/WI for the enhanced, DMA and XIP registers
+> that are not supported.
 > 
-> Wire the nine interrupt outputs of each K230 DWC SSI controller to the
-> PLIC source range given in the documentation. The TXU, DONE and AXIE
-> lines are wired to preserve the physical K230 interrupt topology but
-> remain inactive until their transfer engines are modelled.
+> Implement the SSI raw and masked interrupt status, threshold interrupts
+> and the read-to-clear registers. TXE and RXF are derived from FIFO
+> thresholds, while TXO, RXO and RXU are latched. Nine physical interrupt
+> outputs are exposed. TXU, DONE and AXIE depend on a transfer engine
+> beyond the Standard PIO scope, so they remain deasserted in the current
+> model.
 > 
-> Add a K230 SSI qtest covering the three instance profiles, interrupt
-> routing and instance isolation.
+> The K230 TRM serves as the register reference for this model:
 > 
+> https://github.com/revyos/external-docs/blob/79b3a79072412ead81427e6755b4d9e6d9ded8d8/K230/en-us/K230_Technical_Reference_Manual_V0.3.1_20241118.pdf
+> 
+> The Linux driver and binding serve as a reference for the software-visible
+> behavior and capabilities:
+> 
+> https://github.com/torvalds/linux/blob/f9a2394a23482bfd330911e9c8295b71724feacd/drivers/spi/spi-dw-core.c
+> 
+> https://github.com/torvalds/linux/blob/f9a2394a23482bfd330911e9c8295b71724feacd/drivers/spi/spi-dw.h
+> 
+> https://github.com/torvalds/linux/blob/f9a2394a23482bfd330911e9c8295b71724feacd/Documentation/devicetree/bindings/spi/snps,dw-apb-ssi.yaml
 > Signed-off-by: Kangjie Huang <flamboyant.h.01@gmail.com>
 Reviewed-by: Chao Liu <chao.liu@processmission.com>
 
 Thanks,
 Chao
 > ---
->  MAINTAINERS                     |   1 +
->  docs/system/riscv/k230.rst      |   1 +
->  hw/riscv/Kconfig                |   1 +
->  hw/riscv/k230.c                 |  99 ++++++-
->  include/hw/riscv/k230.h         |   5 +
->  tests/qtest/k230-dwc-ssi-test.c | 637 ++++++++++++++++++++++++++++++++++++++++
->  tests/qtest/meson.build         |   3 +-
->  7 files changed, 737 insertions(+), 10 deletions(-)
+>  MAINTAINERS              |    1 +
+>  hw/ssi/Kconfig           |    5 +
+>  hw/ssi/dwc_ssi.c         | 1108 ++++++++++++++++++++++++++++++++++++++++++++++
+>  hw/ssi/meson.build       |    1 +
+>  include/hw/ssi/dwc_ssi.h |   80 ++++
+>  5 files changed, 1195 insertions(+)
 > 
 > diff --git a/MAINTAINERS b/MAINTAINERS
-> index a5e76934b6..832348bd51 100644
+> index dc2f465628..a5e76934b6 100644
 > --- a/MAINTAINERS
 > +++ b/MAINTAINERS
-> @@ -1877,6 +1877,7 @@ F: tests/qtest/k230-ddr-test.c
->  F: tests/qtest/k230-wdt-test.c
->  F: tests/qtest/k230-gsdma-test.c
->  F: tests/qtest/k230-decomp-gzip-test.c
-> +F: tests/qtest/k230-dwc-ssi-test.c
+> @@ -2408,6 +2408,7 @@ F: docs/devel/ssi.rst
+>  F: hw/ssi/*
+>  F: hw/block/m25p80*
+>  F: include/hw/ssi/ssi.h
+> +F: include/hw/ssi/dwc_ssi.h
+>  X: hw/ssi/xilinx_*
+>  F: tests/qtest/aspeed_smc-test.c
 >  
->  RX Machines
->  -----------
-> diff --git a/docs/system/riscv/k230.rst b/docs/system/riscv/k230.rst
-> index 237611eddf..a7f7a494cd 100644
-> --- a/docs/system/riscv/k230.rst
-> +++ b/docs/system/riscv/k230.rst
-> @@ -23,6 +23,7 @@ The ``k230`` machine supports the following devices:
->  * K230 DDRC CFG and DDR PHY
->  * System Direct Memory Access (SDMA)
->  * GZIP Decompress Engine (Decomp_gzip)
-> +* 3 DWC SSI controllers (Standard SPI mode)
+> diff --git a/hw/ssi/Kconfig b/hw/ssi/Kconfig
+> index 1bd56463c1..db7f1488fc 100644
+> --- a/hw/ssi/Kconfig
+> +++ b/hw/ssi/Kconfig
+> @@ -6,6 +6,11 @@ config SIFIVE_SPI
+>      bool
+>      select SSI
 >  
->  Boot options
->  ------------
-> diff --git a/hw/riscv/Kconfig b/hw/riscv/Kconfig
-> index d06ac26648..f348da6d20 100644
-> --- a/hw/riscv/Kconfig
-> +++ b/hw/riscv/Kconfig
-> @@ -164,3 +164,4 @@ config K230
->      select K230_WDT
->      select K230_GSDMA
->      select K230_DECOMP_GZIP
-> +    select DWC_SSI
-> diff --git a/hw/riscv/k230.c b/hw/riscv/k230.c
-> index 558f30b97e..eb40b53ba8 100644
-> --- a/hw/riscv/k230.c
-> +++ b/hw/riscv/k230.c
-> @@ -103,6 +103,55 @@ static const MemMapEntry memmap[] = {
->      [K230_DEV_CLINT] =        { 0xF04000000, 0x00400000 },
->  };
+> +config DWC_SSI
+> +    bool
+> +    select SSI
+> +    select REGISTER
+> +
+>  config SSI
+>      bool
 >  
-> +typedef struct K230SsiRoute {
-> +    unsigned int ssi_index;
-> +    unsigned int irq_base;
-> +} K230SsiRoute;
-> +
-> +/*
-> + * SDK numbering follows the address map: spi0 is the SPI-OPI instance,
-> + * while spi1 and spi2 are QSPI0 and QSPI1.
-> + */
-> +static const K230SsiRoute k230_ssi_routes[] = {
-> +    { .ssi_index = 2, .irq_base = K230_SPI0_IRQ_BASE },
-> +    { .ssi_index = 0, .irq_base = K230_SPI1_IRQ_BASE },
-> +    { .ssi_index = 1, .irq_base = K230_SPI2_IRQ_BASE },
-> +};
-> +
-> +typedef struct K230DwcSsiProfile {
-> +    uint32_t num_cs;
-> +    uint32_t fifo_depth;
-> +    bool master_mode;
-> +} K230DwcSsiProfile;
-> +
-> +static const K230DwcSsiProfile k230_dwc_ssi_profiles[] = {
-> +    [0] = { /* QSPI0, SDK spi1 */
-> +        .num_cs = 5,
-> +        .fifo_depth = 256,
-> +        .master_mode = true,
-> +    },
-> +    [1] = { /* QSPI1, SDK spi2 */
-> +        .num_cs = 5,
-> +        .fifo_depth = 256,
-> +        .master_mode = true,
-> +    },
-> +    [2] = { /* SPI-OPI/FMC, SDK spi0 */
-> +        .num_cs = 1,
-> +        .fifo_depth = 256,
-> +        .master_mode = true,
-> +    },
-> +};
-> +
-> +static void k230_configure_dwc_ssi(DwcSsiState *ssi,
-> +                                   const K230DwcSsiProfile *profile)
-> +{
-> +    DeviceState *dev = DEVICE(ssi);
-> +
-> +    qdev_prop_set_uint32(dev, "num-cs", profile->num_cs);
-> +    qdev_prop_set_uint32(dev, "fifo-depth", profile->fifo_depth);
-> +    qdev_prop_set_bit(dev, "master-mode", profile->master_mode);
-> +}
-> +
->  static void k230_soc_init(Object *obj)
->  {
->      K230SoCState *s = RISCV_K230_SOC(obj);
-> @@ -119,6 +168,12 @@ static void k230_soc_init(Object *obj)
->      object_initialize_child(obj, "k230-gsdma", &s->gsdma, TYPE_K230_GSDMA);
->      object_initialize_child(obj, "k230-decomp-gzip", &s->decomp_gzip,
->                              TYPE_K230_DECOMP_GZIP);
-> +    object_initialize_child(obj, "k230-qspi0", &s->dwc_ssi[0],
-> +                            TYPE_DWC_SSI);
-> +    object_initialize_child(obj, "k230-qspi1", &s->dwc_ssi[1],
-> +                            TYPE_DWC_SSI);
-> +    object_initialize_child(obj, "k230-spi-opi", &s->dwc_ssi[2],
-> +                            TYPE_DWC_SSI);
->  
->      qdev_prop_set_uint32(DEVICE(cpu0), "hartid-base", 0);
->      qdev_prop_set_string(DEVICE(cpu0), "cpu-type", TYPE_RISCV_CPU_THEAD_C908);
-> @@ -160,6 +215,25 @@ static void k230_create_uart(MemoryRegion *sys_mem, DeviceState *plic,
->                     399193, serial_hd(index), DEVICE_LITTLE_ENDIAN);
->  }
->  
-> +static void k230_connect_ssi_irqs(K230SoCState *s)
-> +{
-> +    for (size_t route_idx = 0;
-> +         route_idx < ARRAY_SIZE(k230_ssi_routes); route_idx++) {
-> +        const K230SsiRoute *route = &k230_ssi_routes[route_idx];
-> +        SysBusDevice *ssi;
-> +
-> +        g_assert(route->ssi_index < ARRAY_SIZE(s->dwc_ssi));
-> +        g_assert(route->irq_base + DWC_SSI_IRQ_COUNT <=
-> +                 K230_PLIC_NUM_SOURCES);
-> +
-> +        ssi = SYS_BUS_DEVICE(&s->dwc_ssi[route->ssi_index]);
-> +        for (unsigned int i = 0; i < DWC_SSI_IRQ_COUNT; i++) {
-> +            sysbus_connect_irq(ssi, i,
-> +                qdev_get_gpio_in(DEVICE(s->c908_plic), route->irq_base + i));
-> +        }
-> +    }
-> +}
-> +
->  static void k230_soc_realize(DeviceState *dev, Error **errp)
->  {
->      K230SoCState *s = RISCV_K230_SOC(dev);
-> @@ -217,6 +291,15 @@ static void k230_soc_realize(DeviceState *dev, Error **errp)
->          }
->      }
->  
-> +    for (int i = 0; i < ARRAY_SIZE(s->dwc_ssi); i++) {
-> +        k230_configure_dwc_ssi(&s->dwc_ssi[i], &k230_dwc_ssi_profiles[i]);
-> +        if (!sysbus_realize(SYS_BUS_DEVICE(&s->dwc_ssi[i]), errp)) {
-> +            return;
-> +        }
-> +    }
-> +
-> +    k230_connect_ssi_irqs(s);
-> +
->      sysbus_mmio_map(SYS_BUS_DEVICE(&s->wdt[0]), 0, memmap[K230_DEV_WDT0].base);
->      sysbus_connect_irq(SYS_BUS_DEVICE(&s->wdt[0]), 0,
->                         qdev_get_gpio_in(DEVICE(s->c908_plic), K230_WDT0_IRQ));
-> @@ -253,6 +336,13 @@ static void k230_soc_realize(DeviceState *dev, Error **errp)
->      /* Noc stub, the k230 decomp_gzip driver in uboot will access this region */
->      create_unimplemented_device("noc-stub", 0x91302000, 0x1000);
->  
-> +    sysbus_mmio_map(SYS_BUS_DEVICE(&s->dwc_ssi[0]), 0,
-> +                    memmap[K230_DEV_QSPI0].base);
-> +    sysbus_mmio_map(SYS_BUS_DEVICE(&s->dwc_ssi[1]), 0,
-> +                    memmap[K230_DEV_QSPI1].base);
-> +    sysbus_mmio_map(SYS_BUS_DEVICE(&s->dwc_ssi[2]), 0,
-> +                    memmap[K230_DEV_SPI].base);
-> +
->      /* unimplemented devices */
->      create_unimplemented_device("kpu.l2-cache",
->                                  memmap[K230_DEV_KPU_L2_CACHE].base,
-> @@ -389,15 +479,6 @@ static void k230_soc_realize(DeviceState *dev, Error **errp)
->      create_unimplemented_device("sd1", memmap[K230_DEV_SD1].base,
->                                  memmap[K230_DEV_SD1].size);
->  
-> -    create_unimplemented_device("qspi0", memmap[K230_DEV_QSPI0].base,
-> -                                memmap[K230_DEV_QSPI0].size);
-> -
-> -    create_unimplemented_device("qspi1", memmap[K230_DEV_QSPI1].base,
-> -                                memmap[K230_DEV_QSPI1].size);
-> -
-> -    create_unimplemented_device("spi", memmap[K230_DEV_SPI].base,
-> -                                memmap[K230_DEV_SPI].size);
-> -
->      create_unimplemented_device("hi_sys_cfg", memmap[K230_DEV_HI_SYS_CFG].base,
->                                  memmap[K230_DEV_HI_SYS_CFG].size);
->  
-> diff --git a/include/hw/riscv/k230.h b/include/hw/riscv/k230.h
-> index 8679d09891..fdabf454be 100644
-> --- a/include/hw/riscv/k230.h
-> +++ b/include/hw/riscv/k230.h
-> @@ -18,6 +18,7 @@
->  #include "hw/core/boards.h"
->  #include "hw/misc/k230_ddr.h"
->  #include "hw/riscv/riscv_hart.h"
-> +#include "hw/ssi/dwc_ssi.h"
->  #include "hw/watchdog/k230_wdt.h"
->  #include "hw/dma/k230_gsdma.h"
->  #include "hw/misc/k230_decomp_gzip.h"
-> @@ -40,6 +41,7 @@ typedef struct K230SoCState {
->      K230WdtState wdt[2];
->      K230GSDMAState gsdma;
->      K230DecompGzipState decomp_gzip;
-> +    DwcSsiState dwc_ssi[3];
->      MemoryRegion sram;
->      MemoryRegion bootrom;
->  
-> @@ -138,6 +140,9 @@ enum {
->      K230_WDT0_IRQ   = 107,
->      K230_WDT1_IRQ   = 108,
->      K230_GSDMA_IRQ  = 140,
-> +    K230_SPI0_IRQ_BASE = 146,
-> +    K230_SPI1_IRQ_BASE = 155,
-> +    K230_SPI2_IRQ_BASE = 164,
->  };
->  
->  #define K230_UART_COUNT 5
-> diff --git a/tests/qtest/k230-dwc-ssi-test.c b/tests/qtest/k230-dwc-ssi-test.c
+> diff --git a/hw/ssi/dwc_ssi.c b/hw/ssi/dwc_ssi.c
 > new file mode 100644
-> index 0000000000..42e3190cb4
+> index 0000000000..b5cc6d614c
 > --- /dev/null
-> +++ b/tests/qtest/k230-dwc-ssi-test.c
-> @@ -0,0 +1,637 @@
+> +++ b/hw/ssi/dwc_ssi.c
+> @@ -0,0 +1,1108 @@
 > +/*
-> + * QTest for the Kendryte K230 DWC SSI
+> + * Synopsys DesignWare SSI
 > + *
 > + * Copyright (c) 2026 Kangjie Huang <flamboyant.h.01@gmail.com>
 > + *
 > + * SPDX-License-Identifier: GPL-2.0-or-later
+> + *
+> + * Emulates the DesignWare SSI controller in Standard SPI mode,
+> + * covering the PIO/FIFO data path, interrupt outputs and cs and
+> + * serial-slave is not modelled.
 > + */
 > +
 > +#include "qemu/osdep.h"
-> +#include "libqtest.h"
+> +#include "hw/core/registerfields.h"
+> +#include "hw/core/qdev-properties.h"
+> +#include "hw/core/irq.h"
+> +#include "hw/ssi/dwc_ssi.h"
+> +#include "migration/vmstate.h"
+> +#include "qapi/error.h"
 > +#include "qemu/bitops.h"
-> +#include "qemu/units.h"
+> +#include "qemu/log.h"
+> +#include "qemu/module.h"
 > +
-> +#define K230_SPI0_BASE          0x91584000ULL
-> +#define K230_SPI1_BASE          0x91582000ULL
-> +#define K230_SPI2_BASE          0x91583000ULL
-> +#define K230_PLIC_BASE          0xf00000000ULL
-> +#define K230_PLIC_PENDING_BASE  0x1000
-> +#define K230_SSI_CTRLR0          0x000
-> +#define K230_SSI_CTRLR1          0x004
-> +#define K230_SSI_SSIENR          0x008
-> +#define K230_SSI_MWCR            0x00c
-> +#define K230_SSI_SER             0x010
-> +#define K230_SSI_BAUDR           0x014
-> +#define K230_SSI_TXFTLR          0x018
-> +#define K230_SSI_TXFLR           0x020
-> +#define K230_SSI_RXFLR           0x024
-> +#define K230_SSI_SR              0x028
-> +#define K230_SSI_IMR             0x02c
-> +#define K230_SSI_ISR             0x030
-> +#define K230_SSI_RISR            0x034
-> +#define K230_SSI_RXUICR          0x040
-> +#define K230_SSI_IDR             0x058
-> +#define K230_SSI_VERSION_ID      0x05c
-> +#define K230_SSI_DR0             0x060
-> +#define K230_SSI_SPI_CTRLR0      0x0f4
-> +#define K230_SSI_AXIECR          0x130
-> +#define K230_SSI_DONECR          0x134
+> +/* DWC SSI 1.03 derivative */
+> +#define DWC_SSI_CTRLR0_RESET            0x00004007
+> +#define DWC_SSI_SR_RESET                0x00000006
+> +#define DWC_SSI_IDR_RESET               0xa1b2c3d5
+> +#define DWC_SSI_VERSION                 0x3130332a
+> +#define DWC_SSI_IMR_RESET_BASE          0x0000001f
+> +#define DWC_SSI_IRQ_VALID_MASK          0x000009bf
+> +#define DWC_SSI_IMPLEMENTED_LATCHED_IRQ_MASK \
+> +    (R_RISR_TXOIR_MASK | R_RISR_RXOIR_MASK | R_RISR_RXUIR_MASK)
 > +
-> +#define K230_SSI_CTRLR0_RESET           0x00004007U
-> +#define K230_SSI_IDR_RESET              0xa1b2c3d5U
-> +#define K230_SSI_VERSION_RESET          0x3130332aU
+> +enum {
+> +    DWC_SSI_TMOD_TR,
+> +    DWC_SSI_TMOD_TO,
+> +    DWC_SSI_TMOD_RO,
+> +    DWC_SSI_TMOD_EEPROM_READ,
+> +};
 > +
-> +#define K230_SSI_CTRLR0_WRITABLE_MASK   0x000f7f1fU
-> +#define K230_SSI_BAUDR_WRITABLE_MASK    0x0000fffeU
+> +REG32(CTRLR0, 0x000)
+> +    FIELD(CTRLR0, DFS, 0, 5)
+> +    FIELD(CTRLR0, FRF, 6, 2)
+> +    FIELD(CTRLR0, SCPH, 8, 1)
+> +    FIELD(CTRLR0, SCPOL, 9, 1)
+> +    FIELD(CTRLR0, TMOD, 10, 2)
+> +    FIELD(CTRLR0, SLV_OE, 12, 1)
+> +    FIELD(CTRLR0, SRL, 13, 1)
+> +    FIELD(CTRLR0, SSTE, 14, 1)
+> +    FIELD(CTRLR0, CFS, 16, 4)
+> +    FIELD(CTRLR0, SPI_FRF, 22, 2)
+> +    FIELD(CTRLR0, SPI_HYPERBUS_EN, 24, 1)
+> +    FIELD(CTRLR0, SPI_DWS_EN, 25, 1)
+> +REG32(CTRLR1, 0x004)
+> +    FIELD(CTRLR1, NDF, 0, 16)
+> +REG32(SSIENR, 0x008)
+> +    FIELD(SSIENR, SSIC_EN, 0, 1)
+> +REG32(MWCR, 0x00c)
+> +    FIELD(MWCR, MWMOD, 0, 1)
+> +    FIELD(MWCR, MDD, 1, 1)
+> +    FIELD(MWCR, MHS, 2, 1)
+> +REG32(SER, 0x010)
+> +REG32(BAUDR, 0x014)
+> +    FIELD(BAUDR, SCKDV, 1, 15)
+> +REG32(TXFTLR, 0x018)
+> +    FIELD(TXFTLR, TFT, 0, 8)
+> +    FIELD(TXFTLR, TXFTHR, 16, 11)
+> +REG32(RXFTLR, 0x01c)
+> +    FIELD(RXFTLR, RFT, 0, 8)
+> +REG32(TXFLR, 0x020)
+> +    FIELD(TXFLR, TXTFL, 0, 9)
+> +REG32(RXFLR, 0x024)
+> +    FIELD(RXFLR, RXTFL, 0, 9)
+> +REG32(SR, 0x028)
+> +    FIELD(SR, CMPLTD_DF, 15, 17)
+> +    FIELD(SR, DCOL, 6, 1)
+> +    FIELD(SR, TXE, 5, 1)
+> +    FIELD(SR, BUSY, 0, 1)
+> +    FIELD(SR, TFNF, 1, 1)
+> +    FIELD(SR, TFE, 2, 1)
+> +    FIELD(SR, RFNE, 3, 1)
+> +    FIELD(SR, RFF, 4, 1)
+> +REG32(IMR, 0x02c)
+> +    FIELD(IMR, DONEM, 11, 1)
+> +    FIELD(IMR, SPITEM, 10, 1)
+> +    FIELD(IMR, AXIEM, 8, 1)
+> +    FIELD(IMR, TXUIM, 7, 1)
+> +    FIELD(IMR, XRXOIM, 6, 1)
+> +    FIELD(IMR, MSTIM, 5, 1)
+> +    FIELD(IMR, RXOIM, 3, 1)
+> +    FIELD(IMR, RXUIM, 2, 1)
+> +    FIELD(IMR, TXOIM, 1, 1)
+> +    FIELD(IMR, TXEIM, 0, 1)
+> +    FIELD(IMR, RXFIM, 4, 1)
+> +REG32(ISR, 0x030)
+> +    FIELD(ISR, DONES, 11, 1)
+> +    FIELD(ISR, SPITES, 10, 1)
+> +    FIELD(ISR, AXIES, 8, 1)
+> +    FIELD(ISR, TXUIS, 7, 1)
+> +    FIELD(ISR, XRXOIS, 6, 1)
+> +    FIELD(ISR, MSTIS, 5, 1)
+> +    FIELD(ISR, RXOIS, 3, 1)
+> +    FIELD(ISR, RXUIS, 2, 1)
+> +    FIELD(ISR, TXOIS, 1, 1)
+> +    FIELD(ISR, TXEIS, 0, 1)
+> +    FIELD(ISR, RXFIS, 4, 1)
+> +REG32(RISR, 0x034)
+> +    FIELD(RISR, DONER, 11, 1)
+> +    FIELD(RISR, SPITER, 10, 1)
+> +    FIELD(RISR, AXIER, 8, 1)
+> +    FIELD(RISR, TXUIR, 7, 1)
+> +    FIELD(RISR, XRXOIR, 6, 1)
+> +    FIELD(RISR, MSTIR, 5, 1)
+> +    FIELD(RISR, RXOIR, 3, 1)
+> +    FIELD(RISR, RXUIR, 2, 1)
+> +    FIELD(RISR, TXOIR, 1, 1)
+> +    FIELD(RISR, TXEIR, 0, 1)
+> +    FIELD(RISR, RXFIR, 4, 1)
+> +REG32(TXEICR, 0x038)
+> +    FIELD(TXEICR, TXEICR, 0, 1)
+> +REG32(RXOICR, 0x03c)
+> +    FIELD(RXOICR, RXOICR, 0, 1)
+> +REG32(RXUICR, 0x040)
+> +    FIELD(RXUICR, RXUICR, 0, 1)
+> +REG32(MSTICR, 0x044)
+> +    FIELD(MSTICR, MSTICR, 0, 1)
+> +REG32(ICR, 0x048)
+> +    FIELD(ICR, ICR, 0, 1)
+> +REG32(DMACR, 0x04c)
+> +    FIELD(DMACR, RDMAE, 0, 1)
+> +    FIELD(DMACR, TDMAE, 1, 1)
+> +    FIELD(DMACR, IDMAE, 2, 1)
+> +    FIELD(DMACR, ATW, 3, 2)
+> +    FIELD(DMACR, AINC, 6, 1)
+> +    FIELD(DMACR, ACACHE, 8, 4)
+> +    FIELD(DMACR, APROT, 12, 3)
+> +    FIELD(DMACR, AID, 15, 4)
+> +REG32(AXIAWLEN, 0x050)
+> +    FIELD(AXIAWLEN, AWLEN, 8, 8)
+> +REG32(AXIARLEN, 0x054)
+> +    FIELD(AXIARLEN, ARLEN, 8, 8)
+> +REG32(IDR, 0x058)
+> +    FIELD(IDR, IDCODE, 0, 32)
+> +REG32(SSIC_VERSION_ID, 0x05c)
+> +    FIELD(SSIC_VERSION_ID, VERSION_ID, 0, 32)
+> +REG32(DR0, 0x060)
+> +REG32(DR_END, 0x0ec)
+> +REG32(RX_SAMPLE_DELAY, 0x0f0)
+> +    FIELD(RX_SAMPLE_DELAY, RSD, 0, 8)
+> +    FIELD(RX_SAMPLE_DELAY, SE, 16, 1)
+> +REG32(SPI_CTRLR0, 0x0f4)
+> +    FIELD(SPI_CTRLR0, CLK_STRETCH_EN, 30, 1)
+> +    FIELD(SPI_CTRLR0, XIP_PREFETCH_EN, 29, 1)
+> +    FIELD(SPI_CTRLR0, XIP_MBL, 26, 2)
+> +    FIELD(SPI_CTRLR0, SPI_RXDS_SIG_EN, 25, 1)
+> +    FIELD(SPI_CTRLR0, SPI_DM_EN, 24, 1)
+> +    FIELD(SPI_CTRLR0, SSIC_XIP_CONT_XFER_EN, 21, 1)
+> +    FIELD(SPI_CTRLR0, XIP_INST_EN, 20, 1)
+> +    FIELD(SPI_CTRLR0, XIP_DFS_HC, 19, 1)
+> +    FIELD(SPI_CTRLR0, SPI_RXDS_EN, 18, 1)
+> +    FIELD(SPI_CTRLR0, INST_DDR_EN, 17, 1)
+> +    FIELD(SPI_CTRLR0, SPI_DDR_EN, 16, 1)
+> +    FIELD(SPI_CTRLR0, WAIT_CYCLES, 11, 5)
+> +    FIELD(SPI_CTRLR0, INST_L, 8, 2)
+> +    FIELD(SPI_CTRLR0, XIP_MD_BIT_EN, 7, 1)
+> +    FIELD(SPI_CTRLR0, ADDR_L, 2, 4)
+> +    FIELD(SPI_CTRLR0, TRANS_TYPE, 0, 2)
+> +REG32(DDR_DRIVE_EDGE, 0x0f8)
+> +    FIELD(DDR_DRIVE_EDGE, TDE, 0, 8)
+> +REG32(XIP_MODE_BITS, 0x0fc)
+> +    FIELD(XIP_MODE_BITS, XIP_MD_BITS, 0, 16)
+> +REG32(XIP_INCR_INST, 0x100)
+> +    FIELD(XIP_INCR_INST, INCR_INST, 0, 16)
+> +REG32(XIP_WRAP_INST, 0x104)
+> +    FIELD(XIP_WRAP_INST, WRAP_INST, 0, 16)
+> +REG32(XIP_CTRL, 0x108)
+> +REG32(XIP_SER, 0x10c)
+> +REG32(XRXOICR, 0x110)
+> +REG32(XIP_CNT_TIME_OUT, 0x114)
+> +REG32(SPI_CTRLR1, 0x118)
+> +REG32(SPITECR, 0x11c)
+> +REG32(SPIDR, 0x120)
+> +    FIELD(SPIDR, SPI_INST, 0, 16)
+> +REG32(SPIAR, 0x124)
+> +    FIELD(SPIAR, SDAR, 0, 32)
+> +REG32(AXIAR0, 0x128)
+> +    FIELD(AXIAR0, AXIAR_0_31, 0, 32)
+> +REG32(AXIAR1, 0x12c)
+> +    FIELD(AXIAR1, AXIAR_32_63, 0, 32)
+> +REG32(AXIECR, 0x130)
+> +    FIELD(AXIECR, AXIECR, 0, 1)
+> +REG32(DONECR, 0x134)
+> +    FIELD(DONECR, DONECR, 0, 1)
+> +REG32(RSVD_138, 0x138)
+> +REG32(RSVD_13C, 0x13c)
+> +REG32(XIP_WRITE_INCR_INST, 0x140)
+> +REG32(XIP_WRITE_WRAP_INST, 0x144)
+> +REG32(XIP_WRITE_CTRL, 0x148)
 > +
-> +#define K230_SSI_CTRLR0_DFS_MASK        0x1fU
-> +#define K230_SSI_CTRLR0_TMOD_SHIFT      10
-> +#define K230_SSI_CTRLR0_SRL             BIT(13)
-> +#define K230_SSI_CTRLR0_SPI_FRF_MASK    (3U << 22)
-> +#define K230_SSI_MWCR_WRITABLE_MASK     0x00000007U
-> +#define K230_SSI_TXFTLR_TXFTHR_SHIFT     16
-> +#define K230_SSI_TMOD_TR                0
-> +#define K230_SSI_TMOD_TO                1
-> +#define K230_SSI_TMOD_RO                2
-> +#define K230_SSI_TMOD_EEPROM_READ       3
+> +#define DWC_SSI_CTRLR0_STANDARD_WRITABLE_MASK \
+> +    (R_CTRLR0_DFS_MASK | \
+> +     R_CTRLR0_SCPH_MASK | \
+> +     R_CTRLR0_SCPOL_MASK | \
+> +     R_CTRLR0_TMOD_MASK | \
+> +     R_CTRLR0_SLV_OE_MASK | \
+> +     R_CTRLR0_SRL_MASK | \
+> +     R_CTRLR0_SSTE_MASK | \
+> +     R_CTRLR0_CFS_MASK)
 > +
-> +#define K230_SSI_SR_BUSY                BIT(0)
-> +#define K230_SSI_SR_TFNF                BIT(1)
-> +#define K230_SSI_SR_TFE                 BIT(2)
-> +#define K230_SSI_SR_RFNE                BIT(3)
+> +#define DWC_SSI_CTRLR1_WRITABLE_MASK R_CTRLR1_NDF_MASK
+> +#define DWC_SSI_MWCR_WRITABLE_MASK \
+> +    (R_MWCR_MWMOD_MASK | R_MWCR_MDD_MASK | R_MWCR_MHS_MASK)
+> +#define DWC_SSI_BAUDR_WRITABLE_MASK R_BAUDR_SCKDV_MASK
+> +#define DWC_SSI_TXFTLR_WRITABLE_MASK \
+> +    (R_TXFTLR_TFT_MASK | R_TXFTLR_TXFTHR_MASK)
+> +#define DWC_SSI_RXFTLR_WRITABLE_MASK R_RXFTLR_RFT_MASK
+> +#define DWC_SSI_IMR_WRITABLE_MASK \
+> +    (R_IMR_TXEIM_MASK | R_IMR_TXOIM_MASK | R_IMR_RXUIM_MASK | \
+> +     R_IMR_RXOIM_MASK | R_IMR_RXFIM_MASK | R_IMR_MSTIM_MASK | \
+> +     R_IMR_TXUIM_MASK)
+> +#define DWC_SSI_RX_SAMPLE_DELAY_WRITABLE_MASK \
+> +    (R_RX_SAMPLE_DELAY_RSD_MASK | R_RX_SAMPLE_DELAY_SE_MASK)
 > +
-> +#define K230_SSI_INT_TXE                BIT(0)
-> +#define K230_SSI_INT_TXO                BIT(1)
-> +#define K230_SSI_INT_RXO                BIT(3)
-> +#define K230_SSI_INT_RXU                BIT(2)
-> +#define K230_SSI_INT_RXF                BIT(4)
-> +#define K230_SSI_INT_DONE               BIT(11)
-> +#define K230_SSI_INT_AXIE               BIT(8)
-> +#define K230_SSI_IRQ_TXE                0
-> +#define K230_SSI_IRQ_RXU                5
-> +#define K230_SSI_IRQ_DONE               7
-> +#define K230_SSI_IRQ_AXIE               8
+> +/*
+> + * TXU/DONE/AXIE: not modeled in Standard PIO.
+> + * Just wired out and tied low.
+> + */
+> +static const uint32_t dwc_ssi_irq_status_mask[DWC_SSI_IRQ_COUNT] = {
+> +    [DWC_SSI_IRQ_TXE] = R_RISR_TXEIR_MASK,
+> +    [DWC_SSI_IRQ_TXO] = R_RISR_TXOIR_MASK,
+> +    [DWC_SSI_IRQ_RXF] = R_RISR_RXFIR_MASK,
+> +    [DWC_SSI_IRQ_RXO] = R_RISR_RXOIR_MASK,
+> +    [DWC_SSI_IRQ_TXU] = R_RISR_TXUIR_MASK,
+> +    [DWC_SSI_IRQ_RXU] = R_RISR_RXUIR_MASK,
+> +    [DWC_SSI_IRQ_MST] = R_RISR_MSTIR_MASK,
+> +    [DWC_SSI_IRQ_DONE] = R_RISR_DONER_MASK,
+> +    [DWC_SSI_IRQ_AXIE] = R_RISR_AXIER_MASK,
+> +};
 > +
-> +#define K230_SSI_RXFTLR                 0x01c
-> +#define K230_SSI_RXOICR                 0x03c
-> +#define K230_SSI_TXEICR                 0x038
-> +#define K230_SSI_ICR                    0x048
-> +#define K230_SSI_DMACR                  0x04c
-> +#define K230_SSI_XIP_MODE_BITS          0x0fc
+> +static bool dwc_ssi_validate_config(DwcSsiState *s, Error **errp)
+> +{
+> +    DeviceState *dev = DEVICE(s);
 > +
-> +#define K230_SSI_FIFO_DEPTH             256
+> +    if (s->cfg.num_cs == 0 || s->cfg.num_cs > 8) {
+> +        error_setg(errp, "%s: num-cs must be in range 1..8",
+> +                   dev->canonical_path);
+> +        return false;
+> +    }
 > +
-> +typedef struct K230SsiInstance {
-> +    uint64_t base;
-> +    uint32_t num_cs;
-> +    uint32_t imr_reset;
-> +    uint32_t first_irq;
-> +} K230SsiInstance;
+> +    if (s->cfg.fifo_depth < 2 || s->cfg.fifo_depth > 256) {
+> +        error_setg(errp, "%s: fifo-depth must be in range 2..256",
+> +                   dev->canonical_path);
+> +        return false;
+> +    }
 > +
-> +static const K230SsiInstance k230_ssi_instances[3] = {
-> +    {
-> +        .base = K230_SPI0_BASE,
-> +        .num_cs = 1,
-> +        .imr_reset = 0x0000003fU,
-> +        .first_irq = 146,
-> +    }, {
-> +        .base = K230_SPI1_BASE,
-> +        .num_cs = 5,
-> +        .imr_reset = 0x0000003fU,
-> +        .first_irq = 155,
-> +    }, {
-> +        .base = K230_SPI2_BASE,
-> +        .num_cs = 5,
-> +        .imr_reset = 0x0000003fU,
-> +        .first_irq = 164,
+> +    return true;
+> +}
+> +
+> +static uint32_t dwc_ssi_imr_reset(const DwcSsiState *s)
+> +{
+> +    /* Select the profile-specific IMR reset value */
+> +    return DWC_SSI_IMR_RESET_BASE |
+> +           (s->cfg.master_mode ? R_IMR_MSTIM_MASK : 0);
+> +}
+> +
+> +static bool dwc_ssi_fifo_threshold_valid(const DwcSsiState *s, uint32_t value)
+> +{
+> +    return value < s->cfg.fifo_depth;
+> +}
+> +
+> +static void dwc_ssi_write_masked(DwcSsiState *s, unsigned int reg,
+> +                                 uint32_t value, uint32_t mask)
+> +{
+> +    s->regs[reg] = (s->regs[reg] & ~mask) | (value & mask);
+> +}
+> +
+> +static uint32_t dwc_ssi_irq_raw_status(DwcSsiState *s)
+> +{
+> +    uint32_t status = s->irq_latched;
+> +    uint32_t tx_used = fifo32_num_used(&s->tx_fifo);
+> +    uint32_t rx_used = fifo32_num_used(&s->rx_fifo);
+> +    uint32_t tx_threshold =
+> +        FIELD_EX32(s->regs[R_TXFTLR], TXFTLR, TFT);
+> +    uint32_t rx_threshold =
+> +        FIELD_EX32(s->regs[R_RXFTLR], RXFTLR, RFT);
+> +
+> +    if (tx_used <= tx_threshold) {
+> +        status |= R_RISR_TXEIR_MASK;
+> +    }
+> +    if (rx_used > rx_threshold) {
+> +        status |= R_RISR_RXFIR_MASK;
+> +    }
+> +    return status & DWC_SSI_IRQ_VALID_MASK;
+> +}
+> +
+> +static void dwc_ssi_update_irq(DwcSsiState *s)
+> +{
+> +    uint32_t status = dwc_ssi_irq_raw_status(s) &
+> +                      s->regs[R_IMR] & DWC_SSI_IRQ_VALID_MASK;
+> +
+> +    for (int i = 0; i < DWC_SSI_IRQ_COUNT; i++) {
+> +        qemu_set_irq(s->irqs[i], !!(status & dwc_ssi_irq_status_mask[i]));
+> +    }
+> +}
+> +
+> +static uint32_t dwc_ssi_irq_read_clear(DwcSsiState *s,
+> +                                       uint32_t clear_mask)
+> +{
+> +    uint32_t active = s->irq_latched & clear_mask;
+> +
+> +    s->irq_latched &= ~clear_mask;
+> +    dwc_ssi_update_irq(s);
+> +    return !!active;
+> +}
+> +
+> +static uint32_t dwc_ssi_frame_masked(DwcSsiState *s)
+> +{
+> +    unsigned int bits = FIELD_EX32(s->regs[R_CTRLR0], CTRLR0, DFS) + 1;
+> +
+> +    return bits == 32 ? UINT32_MAX : MAKE_64BIT_MASK(0, bits);
+> +}
+> +
+> +static bool dwc_ssi_is_enabled(const DwcSsiState *s)
+> +{
+> +    return FIELD_EX32(s->regs[R_SSIENR], SSIENR, SSIC_EN);
+> +}
+> +
+> +static void dwc_ssi_deselect(DwcSsiState *s)
+> +{
+> +    if (s->active_cs < 0) {
+> +        return;
+> +    }
+> +
+> +    qemu_irq_raise(s->cs_lines[s->active_cs]);
+> +    s->active_cs = -1;
+> +}
+> +
+> +static void dwc_ssi_select(DwcSsiState *s, unsigned cs)
+> +{
+> +    if (cs >= s->cfg.num_cs) {
+> +        qemu_log_mask(LOG_GUEST_ERROR,
+> +                      "%s: invalid cs %u\n",
+> +                      DEVICE(s)->canonical_path, cs);
+> +        dwc_ssi_deselect(s);
+> +        return;
+> +    }
+> +
+> +    if (s->active_cs == cs) {
+> +        return;
+> +    }
+> +
+> +    dwc_ssi_deselect(s);
+> +    qemu_irq_lower(s->cs_lines[cs]);
+> +    s->active_cs = cs;
+> +}
+> +
+> +static void dwc_ssi_update_cs(DwcSsiState *s)
+> +{
+> +    uint32_t ser = s->regs[R_SER];
+> +
+> +    if (!dwc_ssi_is_enabled(s) || !ser) {
+> +        dwc_ssi_deselect(s);
+> +        return;
+> +    }
+> +
+> +    if (ser & (ser - 1)) {
+> +        qemu_log_mask(LOG_GUEST_ERROR,
+> +                      "%s: multiple cs enabled: 0x%x\n",
+> +                      DEVICE(s)->canonical_path, ser);
+> +        dwc_ssi_deselect(s);
+> +        return;
+> +    }
+> +
+> +    dwc_ssi_select(s, ctz32(ser));
+> +}
+> +
+> +static void dwc_ssi_abort_transfer(DwcSsiState *s)
+> +{
+> +    dwc_ssi_deselect(s);
+> +    fifo32_reset(&s->tx_fifo);
+> +    fifo32_reset(&s->rx_fifo);
+> +    s->phase = DWC_SSI_PHASE_IDLE;
+> +    s->remaining_frames = 0;
+> +    s->dummy_frame = 0;
+> +    dwc_ssi_update_irq(s);
+> +}
+> +
+> +static uint32_t dwc_ssi_status(DwcSsiState *s)
+> +{
+> +    uint32_t tx_used = fifo32_num_used(&s->tx_fifo);
+> +    uint32_t rx_used = fifo32_num_used(&s->rx_fifo);
+> +    uint32_t sr = 0;
+> +
+> +    sr = FIELD_DP32(sr, SR, BUSY, s->phase != DWC_SSI_PHASE_IDLE);
+> +    sr = FIELD_DP32(sr, SR, TFNF, tx_used < s->cfg.fifo_depth);
+> +    sr = FIELD_DP32(sr, SR, TFE, tx_used == 0);
+> +    sr = FIELD_DP32(sr, SR, RFNE, rx_used != 0);
+> +    sr = FIELD_DP32(sr, SR, RFF,
+> +                    rx_used == s->cfg.fifo_depth);
+> +
+> +    return sr;
+> +}
+> +
+> +static void dwc_ssi_run_transfer(DwcSsiState *s);
+> +
+> +static void dwc_ssi_push_tx(DwcSsiState *s, uint32_t tx)
+> +{
+> +    if (!dwc_ssi_is_enabled(s)) {
+> +        return;
+> +    }
+> +
+> +    if (fifo32_is_full(&s->tx_fifo)) {
+> +        s->irq_latched |= R_RISR_TXOIR_MASK;
+> +        dwc_ssi_update_irq(s);
+> +        return;
+> +    }
+> +
+> +    fifo32_push(&s->tx_fifo, tx);
+> +    dwc_ssi_run_transfer(s);
+> +    dwc_ssi_update_irq(s);
+> +}
+> +
+> +static uint32_t dwc_ssi_send_frame(DwcSsiState *s,
+> +                                   uint32_t tx)
+> +{
+> +    uint32_t mask = dwc_ssi_frame_masked(s);
+> +    uint32_t rx;
+> +
+> +    tx &= mask;
+> +
+> +    /*
+> +     * For frame widths greater than 8 bits, 8-bit device models such as
+> +     * m25p80 consume only the lower 8 bits; the upper bits are ignored.
+> +     */
+> +    if (mask > 0xff) {
+> +        qemu_log_mask(LOG_UNIMP,
+> +                      "%s: frames wider than 8 bits are passed to the "
+> +                      "bus as-is; 8-bit peripherals drop the high bits\n",
+> +                      DEVICE(s)->canonical_path);
+> +    }
+> +
+> +    if (FIELD_EX32(s->regs[R_CTRLR0], CTRLR0, SRL)) {
+> +        rx = tx;
+> +    } else {
+> +        rx = ssi_transfer(s->spi, tx);
+> +    }
+> +
+> +    return rx & mask;
+> +}
+> +
+> +static void dwc_ssi_run_transfer(DwcSsiState *s)
+> +{
+> +    uint32_t tmod;
+> +
+> +    if (!dwc_ssi_is_enabled(s) || s->active_cs < 0) {
+> +        return;
+> +    }
+> +
+> +    /* SCKDV=0 disables sclk_out: no transfer can start. */
+> +    if (FIELD_EX32(s->regs[R_BAUDR], BAUDR, SCKDV) == 0) {
+> +        return;
+> +    }
+> +
+> +    /*
+> +     * Shift doesn't start until TX FIFO > TXFTLR.TXFTHR.
+> +     * In-flight transfers won't be aborted if FIFO drops below.
+> +     */
+> +    if (s->phase == DWC_SSI_PHASE_IDLE &&
+> +        fifo32_num_used(&s->tx_fifo) <=
+> +            FIELD_EX32(s->regs[R_TXFTLR], TXFTLR, TXFTHR)) {
+> +        return;
+> +    }
+> +
+> +    tmod = FIELD_EX32(s->regs[R_CTRLR0], CTRLR0, TMOD);
+> +
+> +    switch (tmod) {
+> +    case DWC_SSI_TMOD_TR:
+> +        if (s->phase == DWC_SSI_PHASE_IDLE) {
+> +            s->phase = DWC_SSI_PHASE_STANDARD_TR;
+> +        }
+> +
+> +        while (!fifo32_is_empty(&s->tx_fifo)) {
+> +            uint32_t tx = fifo32_pop(&s->tx_fifo);
+> +            uint32_t rx = dwc_ssi_send_frame(s, tx);
+> +
+> +            if (fifo32_is_full(&s->rx_fifo)) {
+> +                s->irq_latched |= R_RISR_RXOIR_MASK;
+> +                qemu_log_mask(LOG_GUEST_ERROR,
+> +                              "%s: RX FIFO full, dropping frame\n",
+> +                              DEVICE(s)->canonical_path);
+> +            } else {
+> +                fifo32_push(&s->rx_fifo, rx);
+> +            }
+> +        }
+> +
+> +        if (fifo32_is_empty(&s->tx_fifo)) {
+> +            s->phase = DWC_SSI_PHASE_IDLE;
+> +        }
+> +        break;
+> +    case DWC_SSI_TMOD_TO:
+> +        if (fifo32_is_empty(&s->tx_fifo)) {
+> +            s->phase = DWC_SSI_PHASE_IDLE;
+> +            break;
+> +        }
+> +
+> +        s->phase = DWC_SSI_PHASE_STANDARD_TX_ONLY;
+> +        while (!fifo32_is_empty(&s->tx_fifo)) {
+> +            uint32_t tx = fifo32_pop(&s->tx_fifo);
+> +
+> +            dwc_ssi_send_frame(s, tx);
+> +        }
+> +        s->phase = DWC_SSI_PHASE_IDLE;
+> +        break;
+> +    case DWC_SSI_TMOD_RO:
+> +        switch (s->phase) {
+> +        case DWC_SSI_PHASE_IDLE:
+> +            if (fifo32_is_empty(&s->tx_fifo)) {
+> +                break;
+> +            }
+> +            s->dummy_frame = fifo32_pop(&s->tx_fifo);
+> +            s->phase = DWC_SSI_PHASE_RX_ONLY;
+> +            s->remaining_frames = FIELD_EX32(s->regs[R_CTRLR1], CTRLR1,
+> +                                              NDF) + 1;
+> +            /* Fall through */
+> +        case DWC_SSI_PHASE_RX_ONLY:
+> +            while (s->remaining_frames > 0 &&
+> +                   !fifo32_is_full(&s->rx_fifo)) {
+> +                uint32_t rx = dwc_ssi_send_frame(s, s->dummy_frame);
+> +
+> +                fifo32_push(&s->rx_fifo, rx);
+> +                s->remaining_frames--;
+> +            }
+> +            if (s->remaining_frames == 0) {
+> +                s->phase = DWC_SSI_PHASE_IDLE;
+> +            }
+> +            break;
+> +        }
+> +        break;
+> +    case DWC_SSI_TMOD_EEPROM_READ:
+> +        switch (s->phase) {
+> +        case DWC_SSI_PHASE_IDLE:
+> +            if (fifo32_is_empty(&s->tx_fifo)) {
+> +                break;
+> +            }
+> +            s->phase = DWC_SSI_PHASE_EEPROM_COMMAND;
+> +            /* Fall through */
+> +        case DWC_SSI_PHASE_EEPROM_COMMAND:
+> +            if (fifo32_is_empty(&s->tx_fifo)) {
+> +                break;
+> +            }
+> +            while (!fifo32_is_empty(&s->tx_fifo)) {
+> +                uint32_t tx = fifo32_pop(&s->tx_fifo);
+> +
+> +                dwc_ssi_send_frame(s, tx);
+> +            }
+> +            s->phase = DWC_SSI_PHASE_EEPROM_DATA;
+> +            s->remaining_frames = FIELD_EX32(s->regs[R_CTRLR1], CTRLR1,
+> +                                              NDF) + 1;
+> +            /* Fall through */
+> +        case DWC_SSI_PHASE_EEPROM_DATA:
+> +            while (s->remaining_frames > 0 &&
+> +                   !fifo32_is_full(&s->rx_fifo)) {
+> +                uint32_t rx = dwc_ssi_send_frame(s, 0x00);
+> +
+> +                fifo32_push(&s->rx_fifo, rx);
+> +                s->remaining_frames--;
+> +            }
+> +            if (s->remaining_frames == 0) {
+> +                s->phase = DWC_SSI_PHASE_IDLE;
+> +            }
+> +            break;
+> +        }
+> +        break;
+> +    default:
+> +        g_assert_not_reached();
+> +    }
+> +}
+> +
+> +static bool dwc_ssi_is_dr(hwaddr addr)
+> +{
+> +    return addr >= A_DR0 && addr <= A_DR_END &&
+> +           (addr & 0x3) == 0;
+> +}
+> +
+> +static bool dwc_ssi_is_unsupported_offset(hwaddr addr)
+> +{
+> +    switch (addr) {
+> +    /* Enhanced SPI extensions */
+> +    case A_SPI_CTRLR0:
+> +    case A_DDR_DRIVE_EDGE:
+> +
+> +    /* XIP extensions */
+> +    case A_XIP_MODE_BITS:
+> +    case A_XIP_INCR_INST:
+> +    case A_XIP_WRAP_INST:
+> +    case A_XIP_CTRL:
+> +    case A_XIP_SER:
+> +    case A_XRXOICR:
+> +    case A_XIP_CNT_TIME_OUT:
+> +    case A_SPI_CTRLR1:
+> +    case A_SPITECR:
+> +    case A_RSVD_138:
+> +    case A_RSVD_13C:
+> +    case A_XIP_WRITE_INCR_INST:
+> +    case A_XIP_WRITE_WRAP_INST:
+> +    case A_XIP_WRITE_CTRL:
+> +
+> +    /* Internal-AXI DMA/IDMA extensions */
+> +    case A_DMACR:
+> +    case A_AXIAWLEN:
+> +    case A_AXIARLEN:
+> +    case A_SPIDR:
+> +    case A_SPIAR:
+> +    case A_AXIAR0:
+> +    case A_AXIAR1:
+> +    case A_AXIECR:
+> +    case A_DONECR:
+> +
+> +    /* SSI unsupported extensions */
+> +    case A_RX_SAMPLE_DELAY:
+> +        return true;
+> +    default:
+> +        return false;
+> +    }
+> +}
+> +
+> +static bool dwc_ssi_write_requires_disabled(hwaddr addr)
+> +{
+> +    switch (addr) {
+> +    case A_CTRLR0:
+> +    case A_CTRLR1:
+> +    case A_MWCR:
+> +    case A_BAUDR:
+> +        return true;
+> +    default:
+> +        return false;
+> +    }
+> +}
+> +
+> +static uint32_t dwc_ssi_unsupported_read(DwcSsiState *s,
+> +                                        hwaddr addr)
+> +{
+> +    qemu_log_mask(LOG_UNIMP,
+> +                  "%s: unsupported read at 0x%" HWADDR_PRIx "\n",
+> +                  DEVICE(s)->canonical_path, addr);
+> +    return 0;
+> +}
+> +
+> +static void dwc_ssi_unsupported_write(DwcSsiState *s,
+> +                                     hwaddr addr,
+> +                                     uint32_t value)
+> +{
+> +    qemu_log_mask(LOG_UNIMP,
+> +                  "%s: unsupported write at 0x%" HWADDR_PRIx
+> +                  " value 0x%08x\n",
+> +                  DEVICE(s)->canonical_path, addr, value);
+> +}
+> +
+> +static uint64_t dwc_ssi_read(void *opaque, hwaddr addr, unsigned int size)
+> +{
+> +    DwcSsiState *s = DWC_SSI(opaque);
+> +    uint32_t value = 0;
+> +
+> +    if (dwc_ssi_is_dr(addr)) {
+> +        if (!fifo32_is_empty(&s->rx_fifo)) {
+> +            value = fifo32_pop(&s->rx_fifo) & dwc_ssi_frame_masked(s);
+> +        } else {
+> +            value = 0;
+> +            s->irq_latched |= R_RISR_RXUIR_MASK;
+> +        }
+> +
+> +        dwc_ssi_run_transfer(s);
+> +        dwc_ssi_update_irq(s);
+> +        return value;
+> +    }
+> +
+> +    if (dwc_ssi_is_unsupported_offset(addr)) {
+> +        value = dwc_ssi_unsupported_read(s, addr);
+> +        return value;
+> +    }
+> +
+> +    switch (addr) {
+> +    case A_CTRLR0:
+> +    case A_CTRLR1:
+> +    case A_SSIENR:
+> +    case A_MWCR:
+> +    case A_BAUDR:
+> +    case A_TXFTLR:
+> +    case A_RXFTLR:
+> +    case A_IMR:
+> +    case A_IDR:
+> +    case A_SSIC_VERSION_ID:
+> +        value = s->regs[addr / sizeof(uint32_t)];
+> +        break;
+> +
+> +    case A_SER:
+> +        value = s->regs[R_SER] & MAKE_64BIT_MASK(0, s->cfg.num_cs);
+> +        break;
+> +    case A_TXFLR:
+> +        value = fifo32_num_used(&s->tx_fifo);
+> +        break;
+> +    case A_RXFLR:
+> +        value = fifo32_num_used(&s->rx_fifo);
+> +        break;
+> +    case A_SR:
+> +        value = dwc_ssi_status(s);
+> +        break;
+> +    case A_ISR:
+> +        value = dwc_ssi_irq_raw_status(s) & s->regs[R_IMR] &
+> +                DWC_SSI_IRQ_VALID_MASK;
+> +        break;
+> +    case A_RISR:
+> +        value = dwc_ssi_irq_raw_status(s);
+> +        break;
+> +    case A_TXEICR:
+> +        value = dwc_ssi_irq_read_clear(
+> +            s, R_RISR_TXOIR_MASK | R_RISR_TXUIR_MASK);
+> +        break;
+> +    case A_RXOICR:
+> +        value = dwc_ssi_irq_read_clear(s, R_RISR_RXOIR_MASK);
+> +        break;
+> +    case A_RXUICR:
+> +        value = dwc_ssi_irq_read_clear(s, R_RISR_RXUIR_MASK);
+> +        break;
+> +    case A_MSTICR:
+> +        value = dwc_ssi_irq_read_clear(s, R_RISR_MSTIR_MASK);
+> +        break;
+> +    case A_ICR:
+> +        value = dwc_ssi_irq_read_clear(
+> +            s, R_RISR_TXOIR_MASK | R_RISR_RXUIR_MASK |
+> +               R_RISR_RXOIR_MASK | R_RISR_MSTIR_MASK);
+> +        break;
+> +
+> +    default:
+> +        if (addr >= DWC_SSI_REGS_SIZE || (addr & 0x3) != 0) {
+> +            qemu_log_mask(LOG_GUEST_ERROR,
+> +                          "%s: bad read offset 0x%" HWADDR_PRIx "\n",
+> +                          DEVICE(s)->canonical_path, addr);
+> +        }
+> +        break;
+> +    }
+> +
+> +    return value;
+> +}
+> +
+> +static void dwc_ssi_write(void *opaque, hwaddr addr,
+> +                          uint64_t value, unsigned int size)
+> +{
+> +    DwcSsiState *s = DWC_SSI(opaque);
+> +
+> +    if (dwc_ssi_is_dr(addr)) {
+> +        dwc_ssi_push_tx(s, value);
+> +        return;
+> +    }
+> +
+> +    if (dwc_ssi_is_unsupported_offset(addr)) {
+> +        dwc_ssi_unsupported_write(s, addr, value);
+> +        return;
+> +    }
+> +
+> +    if (dwc_ssi_write_requires_disabled(addr) &&
+> +        dwc_ssi_is_enabled(s)) {
+> +        qemu_log_mask(LOG_GUEST_ERROR,
+> +                      "%s: write to offset 0x%" HWADDR_PRIx
+> +                      " while SSI is enabled\n",
+> +                      DEVICE(s)->canonical_path, addr);
+> +        return;
+> +    }
+> +
+> +    switch (addr) {
+> +    case A_CTRLR0: {
+> +        uint32_t dfs = FIELD_EX32(value, CTRLR0, DFS);
+> +
+> +        if (dfs < 3) {
+> +            qemu_log_mask(LOG_GUEST_ERROR,
+> +                          "%s: unsupported DFS value %u (must encode "
+> +                          "4..32 bits)\n",
+> +                          DEVICE(s)->canonical_path, dfs);
+> +            return;
+> +        }
+> +
+> +        if (FIELD_EX32(value, CTRLR0, SPI_FRF) != 0) {
+> +            qemu_log_mask(LOG_UNIMP,
+> +                          "%s: enhanced SPI frame formats are not modelled\n",
+> +                          DEVICE(s)->canonical_path);
+> +        }
+> +        dwc_ssi_write_masked(s, R_CTRLR0, value,
+> +                             DWC_SSI_CTRLR0_STANDARD_WRITABLE_MASK);
+> +        break;
+> +    }
+> +    case A_CTRLR1:
+> +        dwc_ssi_write_masked(s, R_CTRLR1, value,
+> +                             DWC_SSI_CTRLR1_WRITABLE_MASK);
+> +        break;
+> +    case A_SSIENR: {
+> +        bool old_enabled = dwc_ssi_is_enabled(s);
+> +        bool new_enabled = value & R_SSIENR_SSIC_EN_MASK;
+> +
+> +        if (old_enabled == new_enabled) {
+> +            return;
+> +        }
+> +
+> +        s->regs[R_SSIENR] = FIELD_DP32(0, SSIENR, SSIC_EN, new_enabled);
+> +        if (!new_enabled) {
+> +            dwc_ssi_abort_transfer(s);
+> +            return;
+> +        }
+> +
+> +        dwc_ssi_update_cs(s);
+> +        dwc_ssi_run_transfer(s);
+> +        dwc_ssi_update_irq(s);
+> +        break;
+> +    }
+> +    case A_MWCR:
+> +        dwc_ssi_write_masked(s, R_MWCR, value,
+> +                             DWC_SSI_MWCR_WRITABLE_MASK);
+> +        break;
+> +    case A_SER: {
+> +        uint32_t old_ser = s->regs[R_SER];
+> +        uint32_t new_ser = value & MAKE_64BIT_MASK(0, s->cfg.num_cs);
+> +
+> +        /*
+> +         * Switching CS aborts pending xfer.
+> +         * Stale RO/EEPROM phase must not resume on the new slave.
+> +         */
+> +        if (old_ser != new_ser && s->phase != DWC_SSI_PHASE_IDLE) {
+> +            s->phase = DWC_SSI_PHASE_IDLE;
+> +            s->remaining_frames = 0;
+> +        }
+> +        s->regs[R_SER] = new_ser;
+> +
+> +        dwc_ssi_update_cs(s);
+> +        dwc_ssi_run_transfer(s);
+> +        dwc_ssi_update_irq(s);
+> +        break;
+> +    }
+> +    case A_BAUDR:
+> +        dwc_ssi_write_masked(s, R_BAUDR, value,
+> +                             DWC_SSI_BAUDR_WRITABLE_MASK);
+> +        break;
+> +    case A_TXFTLR:
+> +        if (!dwc_ssi_fifo_threshold_valid(
+> +                s, FIELD_EX32(value, TXFTLR, TFT)) ||
+> +            !dwc_ssi_fifo_threshold_valid(
+> +                s, FIELD_EX32(value, TXFTLR, TXFTHR))) {
+> +            qemu_log_mask(LOG_GUEST_ERROR,
+> +                          "%s: invalid txftlr value %x\n",
+> +                          DEVICE(s)->canonical_path, (unsigned int)value);
+> +            break;
+> +        }
+> +        dwc_ssi_write_masked(s, R_TXFTLR, value,
+> +                             DWC_SSI_TXFTLR_WRITABLE_MASK);
+> +        dwc_ssi_run_transfer(s);
+> +        dwc_ssi_update_irq(s);
+> +        break;
+> +    case A_RXFTLR:
+> +        if (!dwc_ssi_fifo_threshold_valid(
+> +                s, FIELD_EX32(value, RXFTLR, RFT))) {
+> +            qemu_log_mask(LOG_GUEST_ERROR,
+> +                          "%s: invalid rxftlr value %x\n",
+> +                          DEVICE(s)->canonical_path, (unsigned int)value);
+> +            break;
+> +        }
+> +        dwc_ssi_write_masked(s, R_RXFTLR, value,
+> +                             DWC_SSI_RXFTLR_WRITABLE_MASK);
+> +        dwc_ssi_update_irq(s);
+> +        break;
+> +    case A_TXFLR:
+> +    case A_RXFLR:
+> +    case A_SR:
+> +        break;
+> +    case A_IMR:
+> +        dwc_ssi_write_masked(s, R_IMR, value,
+> +                             DWC_SSI_IMR_WRITABLE_MASK);
+> +        dwc_ssi_update_irq(s);
+> +        break;
+> +    case A_ISR:
+> +    case A_RISR:
+> +        break;
+> +    case A_TXEICR:
+> +    case A_RXOICR:
+> +    case A_RXUICR:
+> +    case A_MSTICR:
+> +    case A_ICR:
+> +        break;
+> +    case A_IDR:
+> +    case A_SSIC_VERSION_ID:
+> +        break;
+> +    default:
+> +        if (addr >= DWC_SSI_REGS_SIZE || (addr & 0x3) != 0) {
+> +            qemu_log_mask(LOG_GUEST_ERROR,
+> +                          "%s: bad write offset 0x%" HWADDR_PRIx "\n",
+> +                          DEVICE(s)->canonical_path, addr);
+> +        }
+> +        break;
+> +    }
+> +}
+> +
+> +static const MemoryRegionOps dwc_ssi_ops = {
+> +    .read = dwc_ssi_read,
+> +    .write = dwc_ssi_write,
+> +    .endianness = DEVICE_LITTLE_ENDIAN,
+> +    .impl = {
+> +        .min_access_size = 4,
+> +        .max_access_size = 4,
+> +        .unaligned = false,
+> +    },
+> +    .valid = {
+> +        .min_access_size = 4,
+> +        .max_access_size = 4,
+> +        .unaligned = false,
 > +    },
 > +};
 > +
-> +static QTestState *k230_ssi_start(void)
+> +static void dwc_ssi_enter_reset(Object *obj, ResetType type)
 > +{
-> +    return qtest_init("-machine k230");
+> +    DwcSsiState *s = DWC_SSI(obj);
+> +
+> +    memset(s->regs, 0, sizeof(s->regs));
+> +    fifo32_reset(&s->tx_fifo);
+> +    fifo32_reset(&s->rx_fifo);
+> +    s->phase = DWC_SSI_PHASE_IDLE;
+> +    s->remaining_frames = 0;
+> +    s->dummy_frame = 0;
+> +    s->irq_latched = 0;
+> +
+> +    s->regs[R_CTRLR0] = DWC_SSI_CTRLR0_RESET;
+> +    s->regs[R_SR] = DWC_SSI_SR_RESET;
+> +    s->regs[R_IMR] = dwc_ssi_imr_reset(s);
+> +    s->regs[R_IDR] = DWC_SSI_IDR_RESET;
+> +    s->regs[R_SSIC_VERSION_ID] = DWC_SSI_VERSION;
+> +
+> +    dwc_ssi_update_irq(s);
 > +}
 > +
-> +static uint32_t k230_ssi_readl(QTestState *qts, uint64_t base,
-> +                               uint32_t offset)
+> +static void dwc_ssi_hold_reset(Object *obj, ResetType type)
 > +{
-> +    return qtest_readl(qts, base + offset);
-> +}
+> +    DwcSsiState *s = DWC_SSI(obj);
+> +    s->active_cs = -1;
 > +
-> +static void k230_ssi_writel(QTestState *qts, uint64_t base,
-> +                            uint32_t offset, uint32_t value)
-> +{
-> +    qtest_writel(qts, base + offset, value);
-> +}
-> +
-> +static bool k230_ssi_plic_pending(QTestState *qts, uint32_t irq)
-> +{
-> +    uint64_t addr = K230_PLIC_BASE + K230_PLIC_PENDING_BASE +
-> +                    (irq / 32) * sizeof(uint32_t);
-> +
-> +    return qtest_readl(qts, addr) & BIT(irq % 32);
-> +}
-> +
-> +static void k230_ssi_disable(QTestState *qts, uint64_t base)
-> +{
-> +    k230_ssi_writel(qts, base, K230_SSI_SSIENR, 0);
-> +}
-> +
-> +static void k230_ssi_configure(QTestState *qts, uint64_t base,
-> +                               uint32_t tmod, uint32_t dfs_bits,
-> +                               uint32_t ndf)
-> +{
-> +    uint32_t ctrlr0;
-> +
-> +    g_assert_cmpuint(dfs_bits, >=, 4);
-> +    g_assert_cmpuint(dfs_bits, <=, 32);
-> +    g_assert_cmpuint(tmod, <=, K230_SSI_TMOD_EEPROM_READ);
-> +
-> +    k230_ssi_disable(qts, base);
-> +    ctrlr0 = (dfs_bits - 1) & K230_SSI_CTRLR0_DFS_MASK;
-> +    ctrlr0 |= tmod << K230_SSI_CTRLR0_TMOD_SHIFT;
-> +    k230_ssi_writel(qts, base, K230_SSI_CTRLR0, ctrlr0);
-> +    k230_ssi_writel(qts, base, K230_SSI_CTRLR1, ndf);
-> +    k230_ssi_writel(qts, base, K230_SSI_BAUDR, 2);
-> +}
-> +
-> +static void k230_ssi_enable_cs(QTestState *qts, uint64_t base, uint32_t ser)
-> +{
-> +    k230_ssi_writel(qts, base, K230_SSI_SER, ser);
-> +    k230_ssi_writel(qts, base, K230_SSI_SSIENR, 1);
-> +}
-> +
-> +static void k230_ssi_write_frame(QTestState *qts, uint64_t base,
-> +                                 uint32_t value)
-> +{
-> +    k230_ssi_writel(qts, base, K230_SSI_DR0, value);
-> +}
-> +
-> +static uint32_t k230_ssi_read_frame(QTestState *qts, uint64_t base)
-> +{
-> +    return k230_ssi_readl(qts, base, K230_SSI_DR0);
-> +}
-> +
-> +static void k230_ssi_wait_mask(QTestState *qts, uint64_t base,
-> +                               uint32_t offset, uint32_t mask,
-> +                               uint32_t expected)
-> +{
-> +    for (int i = 0; i < 1000; i++) {
-> +        uint32_t value = k230_ssi_readl(qts, base, offset);
-> +
-> +        if ((value & mask) == expected) {
-> +            return;
-> +        }
-> +        qtest_clock_step(qts, 1000);
-> +    }
-> +
-> +    g_assert_cmphex(k230_ssi_readl(qts, base, offset) & mask,
-> +                    ==, expected);
-> +}
-> +
-> +static void configure_loopback(QTestState *qts, uint32_t tmod,
-> +                               uint32_t ndf)
-> +{
-> +    uint32_t ctrlr0;
-> +
-> +    k230_ssi_configure(qts, K230_SPI1_BASE, tmod, 8, ndf);
-> +    ctrlr0 = k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_CTRLR0);
-> +    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_CTRLR0,
-> +                    ctrlr0 | K230_SSI_CTRLR0_SRL);
-> +}
-> +
-> +static void test_register_contract(void)
-> +{
-> +    QTestState *qts = k230_ssi_start();
-> +
-> +    for (int i = 0; i < ARRAY_SIZE(k230_ssi_instances); i++) {
-> +        const K230SsiInstance *inst = &k230_ssi_instances[i];
-> +
-> +        g_assert_cmphex(k230_ssi_readl(qts, inst->base, K230_SSI_CTRLR0),
-> +                        ==, K230_SSI_CTRLR0_RESET);
-> +        g_assert_cmphex(k230_ssi_readl(qts, inst->base, K230_SSI_SSIENR),
-> +                        ==, 0);
-> +        g_assert_cmphex(k230_ssi_readl(qts, inst->base,
-> +                                      K230_SSI_SPI_CTRLR0),
-> +                        ==, 0);
-> +        g_assert_cmphex(k230_ssi_readl(qts, inst->base, K230_SSI_IMR),
-> +                        ==, inst->imr_reset);
-> +        k230_ssi_writel(qts, inst->base, K230_SSI_SER, UINT32_MAX);
-> +        g_assert_cmphex(k230_ssi_readl(qts, inst->base, K230_SSI_SER),
-> +                        ==, MAKE_64BIT_MASK(0, inst->num_cs));
-> +    }
-> +
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI0_BASE, K230_SSI_IDR),
-> +                    ==, K230_SSI_IDR_RESET);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI0_BASE,
-> +                                  K230_SSI_VERSION_ID),
-> +                    ==, K230_SSI_VERSION_RESET);
-> +    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_CTRLR0, UINT32_MAX);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_CTRLR0),
-> +                    ==, K230_SSI_CTRLR0_WRITABLE_MASK);
-> +    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_CTRLR0,
-> +                    K230_SSI_CTRLR0_RESET | K230_SSI_CTRLR0_SPI_FRF_MASK);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_CTRLR0) &
-> +                    K230_SSI_CTRLR0_SPI_FRF_MASK, ==, 0);
-> +    /* SSTE is R/W per TRM; the frame-boundary toggle is not modelled. */
-> +    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_CTRLR0,
-> +                    K230_SSI_CTRLR0_RESET & ~BIT(14));
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_CTRLR0) &
-> +                    BIT(14), ==, 0);
-> +    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_BAUDR, UINT32_MAX);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_BAUDR),
-> +                    ==, K230_SSI_BAUDR_WRITABLE_MASK);
-> +    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_MWCR, UINT32_MAX);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_MWCR),
-> +                    ==, K230_SSI_MWCR_WRITABLE_MASK);
-> +
-> +    qtest_system_reset(qts);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI0_BASE, K230_SSI_CTRLR0),
-> +                    ==, K230_SSI_CTRLR0_RESET);
-> +    qtest_quit(qts);
-> +}
-> +
-> +static void test_pio_data_path(void)
-> +{
-> +    QTestState *qts = k230_ssi_start();
-> +    uint32_t status;
-> +
-> +    configure_loopback(qts, K230_SSI_TMOD_TR, 0);
-> +    k230_ssi_enable_cs(qts, K230_SPI1_BASE, BIT(0));
-> +    k230_ssi_write_frame(qts, K230_SPI1_BASE, 0xa5);
-> +    k230_ssi_wait_mask(qts, K230_SPI1_BASE, K230_SSI_SR,
-> +                       K230_SSI_SR_RFNE, K230_SSI_SR_RFNE);
-> +    g_assert_cmphex(k230_ssi_read_frame(qts, K230_SPI1_BASE), ==, 0xa5);
-> +
-> +    configure_loopback(qts, K230_SSI_TMOD_RO, 3);
-> +    k230_ssi_enable_cs(qts, K230_SPI1_BASE, BIT(0));
-> +    k230_ssi_write_frame(qts, K230_SPI1_BASE, 0xa5);
-> +    k230_ssi_wait_mask(qts, K230_SPI1_BASE, K230_SSI_RXFLR,
-> +                       UINT32_MAX, 4);
-> +    for (int i = 0; i < 4; i++) {
-> +        g_assert_cmphex(k230_ssi_read_frame(qts, K230_SPI1_BASE), ==, 0xa5);
-> +    }
-> +
-> +    k230_ssi_disable(qts, K230_SPI1_BASE);
-> +    status = k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_SR);
-> +    g_assert_cmpuint(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RXFLR),
-> +                     ==, 0);
-> +    g_assert_cmphex(status & (K230_SSI_SR_BUSY | K230_SSI_SR_TFNF |
-> +                              K230_SSI_SR_TFE | K230_SSI_SR_RFNE),
-> +                    ==, K230_SSI_SR_TFNF | K230_SSI_SR_TFE);
-> +    qtest_quit(qts);
-> +}
-> +
-> +static void test_interrupt_controller(void)
-> +{
-> +    QTestState *qts = k230_ssi_start();
-> +
-> +    k230_ssi_configure(qts, K230_SPI1_BASE, K230_SSI_TMOD_TR, 8, 0);
-> +    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_TXFTLR, 0);
-> +    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_IMR, 0);
-> +    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_SSIENR, 1);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RISR) &
-> +                    K230_SSI_INT_TXE, ==, K230_SSI_INT_TXE);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_ISR) &
-> +                    K230_SSI_INT_TXE, ==, 0);
-> +    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_IMR,
-> +                    K230_SSI_INT_TXE);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_ISR) &
-> +                    K230_SSI_INT_TXE, ==, K230_SSI_INT_TXE);
-> +
-> +    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_IMR,
-> +                    K230_SSI_INT_RXU);
-> +    (void)k230_ssi_read_frame(qts, K230_SPI1_BASE);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RISR) &
-> +                    K230_SSI_INT_RXU, ==, K230_SSI_INT_RXU);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_ISR) &
-> +                    K230_SSI_INT_RXU, ==, K230_SSI_INT_RXU);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RXUICR),
-> +                    ==, 1);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RISR) &
-> +                    K230_SSI_INT_RXU, ==, 0);
-> +    qtest_quit(qts);
-> +}
-> +
-> +static void test_plic_routing(void)
-> +{
-> +    QTestState *qts = k230_ssi_start();
-> +    const K230SsiInstance *target = &k230_ssi_instances[1];
-> +
-> +    for (int i = 0; i < ARRAY_SIZE(k230_ssi_instances); i++) {
-> +        const K230SsiInstance *inst = &k230_ssi_instances[i];
-> +
-> +        g_assert_true(k230_ssi_plic_pending(qts,
-> +                                           inst->first_irq +
-> +                                           K230_SSI_IRQ_TXE));
-> +        k230_ssi_writel(qts, inst->base, K230_SSI_IMR, 0);
-> +        g_assert_false(k230_ssi_plic_pending(qts, inst->first_irq +
-> +                                              K230_SSI_IRQ_DONE));
-> +        g_assert_false(k230_ssi_plic_pending(qts, inst->first_irq +
-> +                                              K230_SSI_IRQ_AXIE));
-> +    }
-> +
-> +    k230_ssi_writel(qts, target->base, K230_SSI_IMR, K230_SSI_INT_RXU);
-> +    (void)k230_ssi_read_frame(qts, target->base);
-> +    g_assert_true(k230_ssi_plic_pending(qts,
-> +                                       target->first_irq +
-> +                                       K230_SSI_IRQ_RXU));
-> +    for (int i = 0; i < ARRAY_SIZE(k230_ssi_instances); i++) {
-> +        if (&k230_ssi_instances[i] != target) {
-> +            g_assert_false(k230_ssi_plic_pending(
-> +                qts, k230_ssi_instances[i].first_irq + K230_SSI_IRQ_RXU));
+> +    if (s->cs_lines) {
+> +        for (int i = 0; i < s->cfg.num_cs; i++) {
+> +            qemu_irq_raise(s->cs_lines[i]);
 > +        }
 > +    }
-> +    qtest_quit(qts);
 > +}
 > +
-> +static void test_tx_only_mode(void)
+> +static void dwc_ssi_exit_reset(Object *obj, ResetType type)
 > +{
-> +    QTestState *qts = k230_ssi_start();
+> +    DwcSsiState *s = DWC_SSI(obj);
 > +
-> +    configure_loopback(qts, K230_SSI_TMOD_TO, 0);
-> +    k230_ssi_enable_cs(qts, K230_SPI1_BASE, BIT(0));
-> +    k230_ssi_write_frame(qts, K230_SPI1_BASE, 0x55);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_SR) &
-> +                    K230_SSI_SR_TFE, ==, K230_SSI_SR_TFE);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_TXFLR),
-> +                    ==, 0);
-> +
-> +    configure_loopback(qts, K230_SSI_TMOD_TO, 0);
-> +    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_TXFTLR,
-> +                    (K230_SSI_FIFO_DEPTH - 1) <<
-> +                    K230_SSI_TXFTLR_TXFTHR_SHIFT);
-> +    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_SER, 0);
-> +    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_SSIENR, 1);
-> +    for (int i = 0; i < K230_SSI_FIFO_DEPTH; i++) {
-> +        k230_ssi_write_frame(qts, K230_SPI1_BASE, i);
-> +    }
-> +    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_SER, BIT(0));
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_TXFLR),
-> +                    ==, 0);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_SR) &
-> +                    K230_SSI_SR_BUSY, ==, 0);
-> +    qtest_quit(qts);
+> +    dwc_ssi_update_irq(s);
 > +}
 > +
+> +static bool dwc_ssi_fifo_valid(const Fifo32 *fifo, uint32_t depth)
+> +{
+> +    const Fifo8 *fifo8 = &fifo->fifo;
+> +    uint32_t capacity = depth * sizeof(uint32_t);
+> +
+> +    return fifo8->capacity == capacity &&
+> +           (fifo8->capacity % sizeof(uint32_t)) == 0 &&
+> +           fifo8->head < fifo8->capacity &&
+> +           fifo8->num <= fifo8->capacity &&
+> +           (fifo8->head % sizeof(uint32_t)) == 0 &&
+> +           (fifo8->num % sizeof(uint32_t)) == 0;
+> +}
+> +
+> +static int dwc_ssi_post_load(void *opaque, int version_id)
+> +{
+> +    DwcSsiState *s = opaque;
+> +    uint32_t ndf = FIELD_EX32(s->regs[R_CTRLR1], CTRLR1, NDF) + 1;
+> +
+> +    if (s->active_cs < -1 || s->active_cs >= (int)s->cfg.num_cs) {
+> +        return -EINVAL;
+> +    }
+> +    if (s->irq_latched & ~DWC_SSI_IMPLEMENTED_LATCHED_IRQ_MASK) {
+> +        return -EINVAL;
+> +    }
+> +    if (!dwc_ssi_fifo_valid(&s->tx_fifo, s->cfg.fifo_depth) ||
+> +        !dwc_ssi_fifo_valid(&s->rx_fifo, s->cfg.fifo_depth)) {
+> +        return -EINVAL;
+> +    }
+> +    if (s->phase >= DWC_SSI_PHASE_COUNT) {
+> +        return -EINVAL;
+> +    }
+> +    if (s->phase == DWC_SSI_PHASE_RX_ONLY ||
+> +        s->phase == DWC_SSI_PHASE_EEPROM_DATA) {
+> +        if (s->remaining_frames == 0 || s->remaining_frames > ndf) {
+> +            return -EINVAL;
+> +        }
+> +    } else if (s->remaining_frames != 0) {
+> +        return -EINVAL;
+> +    }
+> +    if (s->active_cs >= 0 &&
+> +        (!dwc_ssi_is_enabled(s) ||
+> +         s->regs[R_SER] != BIT(s->active_cs))) {
+> +        return -EINVAL;
+> +    }
+> +
+> +    for (int i = 0; i < s->cfg.num_cs; i++) {
+> +        qemu_irq_raise(s->cs_lines[i]);
+> +    }
+> +    if (s->active_cs >= 0) {
+> +        qemu_irq_lower(s->cs_lines[s->active_cs]);
+> +    }
+> +
+> +    dwc_ssi_update_irq(s);
+> +    return 0;
+> +}
+> +
+> +static const VMStateDescription vmstate_dwc_ssi = {
+> +    .name = TYPE_DWC_SSI,
+> +    .version_id = 1,
+> +    .minimum_version_id = 1,
+> +    .post_load = dwc_ssi_post_load,
+> +    .fields = (const VMStateField[]) {
+> +        VMSTATE_UINT32_EQUAL(cfg.num_cs, DwcSsiState),
+> +        VMSTATE_UINT32_EQUAL(cfg.fifo_depth, DwcSsiState),
+> +        VMSTATE_BOOL(cfg.master_mode, DwcSsiState),
+> +        VMSTATE_UINT32_ARRAY(regs, DwcSsiState, DWC_SSI_NUM_REGS),
+> +        VMSTATE_FIFO32(tx_fifo, DwcSsiState),
+> +        VMSTATE_FIFO32(rx_fifo, DwcSsiState),
+> +        VMSTATE_UINT32(irq_latched, DwcSsiState),
+> +        VMSTATE_UINT32(phase, DwcSsiState),
+> +        VMSTATE_UINT32(remaining_frames, DwcSsiState),
+> +        VMSTATE_UINT32(dummy_frame, DwcSsiState),
+> +        VMSTATE_INT32(active_cs, DwcSsiState),
+> +        VMSTATE_END_OF_LIST()
+> +    },
+> +};
+> +
+> +static void dwc_ssi_init(Object *obj)
+> +{
+> +    DwcSsiState *s = DWC_SSI(obj);
+> +    DeviceState *dev = DEVICE(obj);
+> +    SysBusDevice *sbd = SYS_BUS_DEVICE(obj);
+> +
+> +    s->spi = ssi_create_bus(dev, "spi");
+> +
+> +    memory_region_init_io(&s->mmio, obj, &dwc_ssi_ops, s,
+> +                          TYPE_DWC_SSI, DWC_SSI_MMIO_SIZE);
+> +    sysbus_init_mmio(sbd, &s->mmio);
+> +
+> +    for (int i = 0; i < DWC_SSI_IRQ_COUNT; i++) {
+> +        sysbus_init_irq(sbd, &s->irqs[i]);
+> +    }
+> +
+> +    s->active_cs = -1;
+> +}
+> +
+> +static void dwc_ssi_realize(DeviceState *dev, Error **errp)
+> +{
+> +    DwcSsiState *s = DWC_SSI(dev);
+> +
+> +    if (!dwc_ssi_validate_config(s, errp)) {
+> +        return;
+> +    }
+> +
+> +    s->cs_lines = g_new0(qemu_irq, s->cfg.num_cs);
+> +    qdev_init_gpio_out_named(dev, s->cs_lines, "cs", s->cfg.num_cs);
+> +
+> +    fifo32_create(&s->tx_fifo, s->cfg.fifo_depth);
+> +    fifo32_create(&s->rx_fifo, s->cfg.fifo_depth);
+> +}
+> +
+> +static void dwc_ssi_finalize(Object *obj)
+> +{
+> +    DwcSsiState *s = DWC_SSI(obj);
+> +
+> +    fifo32_destroy(&s->tx_fifo);
+> +    fifo32_destroy(&s->rx_fifo);
+> +    g_free(s->cs_lines);
+> +}
+> +
+> +static const Property dwc_ssi_properties[] = {
+> +    DEFINE_PROP_UINT32("num-cs", DwcSsiState, cfg.num_cs, 1),
+> +    DEFINE_PROP_UINT32("fifo-depth", DwcSsiState, cfg.fifo_depth, 256),
+> +    DEFINE_PROP_BOOL("master-mode", DwcSsiState, cfg.master_mode, true),
+> +};
+> +
+> +static void dwc_ssi_class_init(ObjectClass *klass, const void *data)
+> +{
+> +    DeviceClass *dc = DEVICE_CLASS(klass);
+> +    ResettableClass *rc = RESETTABLE_CLASS(klass);
+> +
+> +    dc->realize = dwc_ssi_realize;
+> +    dc->vmsd = &vmstate_dwc_ssi;
+> +    device_class_set_props(dc, dwc_ssi_properties);
+> +    rc->phases.enter = dwc_ssi_enter_reset;
+> +    rc->phases.hold = dwc_ssi_hold_reset;
+> +    rc->phases.exit = dwc_ssi_exit_reset;
+> +}
+> +
+> +static const TypeInfo dwc_ssi_info = {
+> +    .name = TYPE_DWC_SSI,
+> +    .parent = TYPE_SYS_BUS_DEVICE,
+> +    .instance_size = sizeof(DwcSsiState),
+> +    .instance_init = dwc_ssi_init,
+> +    .instance_finalize = dwc_ssi_finalize,
+> +    .class_init = dwc_ssi_class_init,
+> +};
+> +
+> +static void dwc_ssi_register_types(void)
+> +{
+> +    type_register_static(&dwc_ssi_info);
+> +}
+> +
+> +type_init(dwc_ssi_register_types)
+> diff --git a/hw/ssi/meson.build b/hw/ssi/meson.build
+> index 6afb1ea200..e3776325ce 100644
+> --- a/hw/ssi/meson.build
+> +++ b/hw/ssi/meson.build
+> @@ -1,6 +1,7 @@
+>  system_ss.add(when: 'CONFIG_ALLWINNER_A10_SPI', if_true: files('allwinner-a10-spi.c'))
+>  system_ss.add(when: 'CONFIG_ASPEED_SOC', if_true: files('aspeed_smc.c'))
+>  system_ss.add(when: 'CONFIG_MSF2', if_true: files('mss-spi.c'))
+> +system_ss.add(when: 'CONFIG_DWC_SSI', if_true: files('dwc_ssi.c'))
+>  system_ss.add(when: 'CONFIG_NPCM7XX', if_true: files('npcm7xx_fiu.c', 'npcm_pspi.c'))
+>  system_ss.add(when: 'CONFIG_PL022', if_true: files('pl022.c'))
+>  system_ss.add(when: 'CONFIG_SIFIVE_SPI', if_true: files('sifive_spi.c'))
+> diff --git a/include/hw/ssi/dwc_ssi.h b/include/hw/ssi/dwc_ssi.h
+> new file mode 100644
+> index 0000000000..cc7ab40928
+> --- /dev/null
+> +++ b/include/hw/ssi/dwc_ssi.h
+> @@ -0,0 +1,80 @@
 > +/*
-> + * An interrupt-driven guest waits for TXE without reading TXFLR or SR.
-> + * The transfer must already be complete by the time the last frame is
-> + * queued, since the FIFO drains synchronously on DR writes.
+> + * Synopsys DesignWare SSI
+> + *
+> + * Copyright (c) 2026 Kangjie Huang <flamboyant.h.01@gmail.com>
+> + *
+> + * SPDX-License-Identifier: GPL-2.0-or-later
+> + *
+> + * Emulates the DesignWare SSI controller in Standard SPI mode,
+> + * covering the PIO/FIFO data path, interrupt outputs and cs.
 > + */
-> +static void test_tx_only_irq_ready(void)
-> +{
-> +    QTestState *qts = k230_ssi_start();
 > +
-> +    configure_loopback(qts, K230_SSI_TMOD_TO, 0);
-> +    k230_ssi_enable_cs(qts, K230_SPI1_BASE, BIT(0));
-> +    for (int i = 0; i < 8; i++) {
-> +        k230_ssi_write_frame(qts, K230_SPI1_BASE, 0x11 * (i + 1));
-> +    }
+> +#ifndef HW_SSI_DWC_SSI_H
+> +#define HW_SSI_DWC_SSI_H
 > +
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_TXFLR),
-> +                    ==, 0);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_ISR) &
-> +                    K230_SSI_INT_TXE, ==, K230_SSI_INT_TXE);
-> +    qtest_quit(qts);
-> +}
+> +#include "hw/core/sysbus.h"
+> +#include "hw/ssi/ssi.h"
+> +#include "qemu/fifo32.h"
+> +#include "qom/object.h"
 > +
-> +static void test_eeprom_read_contract(void)
-> +{
-> +    QTestState *qts = k230_ssi_start();
-> +    const int frames = K230_SSI_FIFO_DEPTH + 4;
+> +#define TYPE_DWC_SSI "dwc-ssi"
+> +OBJECT_DECLARE_SIMPLE_TYPE(DwcSsiState, DWC_SSI)
 > +
-> +    configure_loopback(qts, K230_SSI_TMOD_EEPROM_READ, 3);
-> +    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_SSIENR, 1);
-> +    k230_ssi_write_frame(qts, K230_SPI1_BASE, 0x03);
-> +    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_SER, BIT(0));
-> +    /* EEPROM data must start without a status read driving the engine. */
-> +    k230_ssi_wait_mask(qts, K230_SPI1_BASE, K230_SSI_ISR,
-> +                       K230_SSI_INT_RXF, K230_SSI_INT_RXF);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RXFLR),
-> +                    ==, 4);
-> +    for (int i = 0; i < 4; i++) {
-> +        g_assert_cmphex(k230_ssi_read_frame(qts, K230_SPI1_BASE), ==, 0);
-> +    }
+> +#define DWC_SSI_MMIO_SIZE 0x1000
+> +#define DWC_SSI_REGS_SIZE 0x14c
+> +#define DWC_SSI_NUM_REGS \
+> +    (DWC_SSI_REGS_SIZE / sizeof(uint32_t))
 > +
-> +    configure_loopback(qts, K230_SSI_TMOD_EEPROM_READ, 0);
-> +    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_SSIENR, 1);
-> +    k230_ssi_write_frame(qts, K230_SPI1_BASE, 0x03);
-> +    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_SER, BIT(0));
-> +    k230_ssi_wait_mask(qts, K230_SPI1_BASE, K230_SSI_RXFLR,
-> +                       UINT32_MAX, 1);
-> +    g_assert_cmphex(k230_ssi_read_frame(qts, K230_SPI1_BASE), ==, 0);
+> +/* SSI GPIO output ordering differs from RISR/ISR bit ordering */
+> +typedef enum DwcSsiIrq {
+> +    DWC_SSI_IRQ_TXE,
+> +    DWC_SSI_IRQ_TXO,
+> +    DWC_SSI_IRQ_RXF,
+> +    DWC_SSI_IRQ_RXO,
+> +    DWC_SSI_IRQ_TXU,
+> +    DWC_SSI_IRQ_RXU,
+> +    DWC_SSI_IRQ_MST,
+> +    DWC_SSI_IRQ_DONE,
+> +    DWC_SSI_IRQ_AXIE,
+> +    DWC_SSI_IRQ_COUNT,
+> +} DwcSsiIrq;
 > +
-> +    configure_loopback(qts, K230_SSI_TMOD_EEPROM_READ, frames - 1);
-> +    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_SSIENR, 1);
-> +    k230_ssi_write_frame(qts, K230_SPI1_BASE, 0x03);
-> +    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_SER, BIT(0));
-> +    k230_ssi_wait_mask(qts, K230_SPI1_BASE, K230_SSI_RXFLR,
-> +                       UINT32_MAX, K230_SSI_FIFO_DEPTH);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RISR) &
-> +                    K230_SSI_INT_RXO, ==, 0);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_SR) &
-> +                    K230_SSI_SR_BUSY, ==, K230_SSI_SR_BUSY);
-> +    g_assert_cmphex(k230_ssi_read_frame(qts, K230_SPI1_BASE), ==, 0);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RXFLR),
-> +                    ==, K230_SSI_FIFO_DEPTH);
-> +    for (int i = 1; i < frames; i++) {
-> +        g_assert_cmphex(k230_ssi_read_frame(qts, K230_SPI1_BASE), ==, 0);
-> +    }
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RXFLR),
-> +                    ==, 0);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RISR) &
-> +                    K230_SSI_INT_RXO, ==, 0);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_SR) &
-> +                    K230_SSI_SR_BUSY, ==, 0);
-> +    qtest_quit(qts);
-> +}
+> +typedef enum DwcSsiPhase {
+> +    DWC_SSI_PHASE_IDLE,
+> +    DWC_SSI_PHASE_STANDARD_TX_ONLY,
+> +    DWC_SSI_PHASE_RX_ONLY,
+> +    DWC_SSI_PHASE_EEPROM_COMMAND,
+> +    DWC_SSI_PHASE_EEPROM_DATA,
+> +    DWC_SSI_PHASE_STANDARD_TR,
+> +    DWC_SSI_PHASE_COUNT,
+> +} DwcSsiPhase;
 > +
-> +static void test_rx_fifo_overflow(void)
-> +{
-> +    QTestState *qts = k230_ssi_start();
+> +typedef struct DwcSsiConfig {
+> +    uint32_t num_cs;
+> +    uint32_t fifo_depth;
+> +    bool master_mode;
+> +} DwcSsiConfig;
 > +
-> +    configure_loopback(qts, K230_SSI_TMOD_TR, 0);
-> +    k230_ssi_enable_cs(qts, K230_SPI1_BASE, BIT(0));
-> +    for (int i = 0; i < K230_SSI_FIFO_DEPTH; i++) {
-> +        k230_ssi_write_frame(qts, K230_SPI1_BASE, 0xa5);
-> +    }
-> +    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_TXFTLR,
-> +                    (K230_SSI_FIFO_DEPTH - 1) <<
-> +                    K230_SSI_TXFTLR_TXFTHR_SHIFT);
-> +    for (int i = 0; i < K230_SSI_FIFO_DEPTH; i++) {
-> +        k230_ssi_write_frame(qts, K230_SPI1_BASE, 0xa5);
-> +    }
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RISR) &
-> +                    K230_SSI_INT_RXO, ==, K230_SSI_INT_RXO);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_TXFLR),
-> +                    ==, 0);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_SR) &
-> +                    K230_SSI_SR_BUSY, ==, 0);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RXFLR),
-> +                    ==, K230_SSI_FIFO_DEPTH);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE,
-> +                                  K230_SSI_RXOICR), ==, 1);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RISR) &
-> +                    K230_SSI_INT_RXO, ==, 0);
+> +struct DwcSsiState {
+> +    SysBusDevice parent_obj;
 > +
-> +    configure_loopback(qts, K230_SSI_TMOD_RO, K230_SSI_FIFO_DEPTH + 3);
-> +    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_TXFTLR, 0);
-> +    k230_ssi_enable_cs(qts, K230_SPI1_BASE, BIT(0));
-> +    k230_ssi_write_frame(qts, K230_SPI1_BASE, 0xa5);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RISR) &
-> +                    K230_SSI_INT_RXO, ==, 0);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_SR) &
-> +                    K230_SSI_SR_BUSY, ==, K230_SSI_SR_BUSY);
-> +    g_assert_cmphex(k230_ssi_read_frame(qts, K230_SPI1_BASE), ==, 0xa5);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RXFLR),
-> +                    ==, K230_SSI_FIFO_DEPTH);
-> +    for (int i = 1; i < K230_SSI_FIFO_DEPTH + 4; i++) {
-> +        g_assert_cmphex(k230_ssi_read_frame(qts, K230_SPI1_BASE), ==, 0xa5);
-> +    }
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RXFLR),
-> +                    ==, 0);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RISR) &
-> +                    K230_SSI_INT_RXO, ==, 0);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_SR) &
-> +                    K230_SSI_SR_BUSY, ==, 0);
-> +    qtest_quit(qts);
-> +}
+> +    MemoryRegion mmio;
+> +    SSIBus *spi;
 > +
-> +static void test_txfthr_start_gate(void)
-> +{
-> +    QTestState *qts = k230_ssi_start();
+> +    qemu_irq *cs_lines;
+> +    qemu_irq irqs[DWC_SSI_IRQ_COUNT];
 > +
-> +    /* TXFTHR=4: transfer starts only once 5+ frames are queued. */
-> +    k230_ssi_configure(qts, K230_SPI1_BASE, K230_SSI_TMOD_TR, 8, 0);
-> +    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_TXFTLR, 4 << 16);
-> +    k230_ssi_enable_cs(qts, K230_SPI1_BASE, BIT(0));
+> +    Fifo32 tx_fifo;
+> +    Fifo32 rx_fifo;
+> +    uint32_t regs[DWC_SSI_NUM_REGS];
 > +
-> +    k230_ssi_write_frame(qts, K230_SPI1_BASE, 0x11);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_TXFLR),
-> +                    ==, 1);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RXFLR),
-> +                    ==, 0);
+> +    DwcSsiConfig cfg;
 > +
-> +    for (int i = 0; i < 4; i++) {
-> +        k230_ssi_write_frame(qts, K230_SPI1_BASE, 0x22 + i);
-> +    }
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_TXFLR),
-> +                    ==, 0);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RXFLR),
-> +                    ==, 5);
-> +    qtest_quit(qts);
-> +}
+> +    uint32_t irq_latched;
+> +    uint32_t phase;
+> +    uint32_t remaining_frames;
+> +    uint32_t dummy_frame;
 > +
-> +static void test_baudr_zero(void)
-> +{
-> +    QTestState *qts = k230_ssi_start();
-> +
-> +    /* SCKDV=0 disables sclk_out: queued frames must not be shifted out. */
-> +    k230_ssi_configure(qts, K230_SPI1_BASE, K230_SSI_TMOD_TR, 8, 0);
-> +    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_BAUDR, 0);
-> +    k230_ssi_enable_cs(qts, K230_SPI1_BASE, BIT(0));
-> +
-> +    k230_ssi_write_frame(qts, K230_SPI1_BASE, 0xa5);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_TXFLR),
-> +                    ==, 1);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RXFLR),
-> +                    ==, 0);
-> +    qtest_quit(qts);
-> +}
-> +
-> +static void test_ser_terminates_ro(void)
-> +{
-> +    QTestState *qts = k230_ssi_start();
-> +
-> +    /*
-> +     * RO transfer with NDF larger than the RX FIFO: after the FIFO
-> +     * fills, SER=0 must terminate the pending transaction.  Re-selecting
-> +     * the slave must not resume receiving the stale remaining frames
-> +     * without a new dummy word.
-> +     */
-> +    k230_ssi_configure(qts, K230_SPI1_BASE, K230_SSI_TMOD_RO, 8, 0xffff);
-> +    k230_ssi_enable_cs(qts, K230_SPI1_BASE, BIT(0));
-> +    k230_ssi_write_frame(qts, K230_SPI1_BASE, 0);
-> +    k230_ssi_wait_mask(qts, K230_SPI1_BASE, K230_SSI_RXFLR,
-> +                       UINT32_MAX, K230_SSI_FIFO_DEPTH);
-> +
-> +    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_SER, 0);
-> +    (void)k230_ssi_read_frame(qts, K230_SPI1_BASE);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RXFLR),
-> +                    ==, K230_SSI_FIFO_DEPTH - 1);
-> +
-> +    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_SER, BIT(0));
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RXFLR),
-> +                    ==, K230_SSI_FIFO_DEPTH - 1);
-> +
-> +    /* A direct BIT(0) -> BIT(1) switch must also terminate the tx. */
-> +    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_SER, BIT(1));
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RXFLR),
-> +                    ==, K230_SSI_FIFO_DEPTH - 1);
-> +    qtest_quit(qts);
-> +}
-> +
-> +static void test_icr_total_clear(void)
-> +{
-> +    QTestState *qts = k230_ssi_start();
-> +
-> +    configure_loopback(qts, K230_SSI_TMOD_TR, 0);
-> +    k230_ssi_enable_cs(qts, K230_SPI1_BASE, BIT(0));
-> +    (void)k230_ssi_read_frame(qts, K230_SPI1_BASE); /* latch RXU */
-> +    for (int i = 0; i < K230_SSI_FIFO_DEPTH + 1; i++) {
-> +        k230_ssi_write_frame(qts, K230_SPI1_BASE, 0xa5);
-> +    }
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RISR) &
-> +                    K230_SSI_INT_RXU, ==, K230_SSI_INT_RXU);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE,
-> +                                  K230_SSI_ICR), ==, 1);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RISR) &
-> +                    K230_SSI_INT_RXU, ==, 0);
-> +    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RISR) &
-> +                    K230_SSI_INT_RXO, ==, 0);
-> +    qtest_quit(qts);
-> +}
-> +
-> +
-> +
-> +static void test_unsupported_registers(void)
-> +{
-> +    QTestState *qts = k230_ssi_start();
-> +    static const uint32_t unsupported[] = {
-> +        K230_SSI_DMACR, K230_SSI_XIP_MODE_BITS, K230_SSI_SPI_CTRLR0,
-> +    };
-> +
-> +    for (size_t i = 0; i < ARRAY_SIZE(unsupported); i++) {
-> +        uint32_t off = unsupported[i];
-> +
-> +        g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, off), ==, 0);
-> +        k230_ssi_writel(qts, K230_SPI1_BASE, off, UINT32_MAX);
-> +        g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, off), ==, 0);
-> +    }
-> +    qtest_quit(qts);
-> +}
-> +
-> +int main(int argc, char **argv)
-> +{
-> +    g_test_init(&argc, &argv, NULL);
-> +
-> +    qtest_add_func("/k230-dwc-ssi/register-contract", test_register_contract);
-> +    qtest_add_func("/k230-dwc-ssi/pio-data-path", test_pio_data_path);
-> +    qtest_add_func("/k230-dwc-ssi/interrupt-controller",
-> +                   test_interrupt_controller);
-> +    qtest_add_func("/k230-dwc-ssi/plic-routing", test_plic_routing);
-> +    qtest_add_func("/k230-dwc-ssi/tx-only-mode", test_tx_only_mode);
-> +    qtest_add_func("/k230-dwc-ssi/tx-only-irq-ready",
-> +                   test_tx_only_irq_ready);
-> +    qtest_add_func("/k230-dwc-ssi/eeprom-read-contract",
-> +                   test_eeprom_read_contract);
-> +    qtest_add_func("/k230-dwc-ssi/rx-fifo-overflow", test_rx_fifo_overflow);
-> +    qtest_add_func("/k230-dwc-ssi/txfthr-start-gate", test_txfthr_start_gate);
-> +    qtest_add_func("/k230-dwc-ssi/baudr-zero", test_baudr_zero);
-> +    qtest_add_func("/k230-dwc-ssi/ser-terminates-ro", test_ser_terminates_ro);
-> +    qtest_add_func("/k230-dwc-ssi/icr-total-clear", test_icr_total_clear);
-> +    qtest_add_func("/k230-dwc-ssi/unsupported-registers",
-> +                   test_unsupported_registers);
-> +    return g_test_run();
-> +}
-> diff --git a/tests/qtest/meson.build b/tests/qtest/meson.build
-> index cbdef5a545..1cfff1471a 100644
-> --- a/tests/qtest/meson.build
-> +++ b/tests/qtest/meson.build
-> @@ -300,7 +300,8 @@ qtests_riscv64 = ['riscv-csr-test'] + \
->     config_all_devices.has_key('CONFIG_RISCV_IOMMU') ?
->     ['iommu-riscv-test'] : []) + \
->    (config_all_devices.has_key('CONFIG_K230') ?
-> -   ['k230-ddr-test', 'k230-wdt-test', 'k230-gsdma-test', 'k230-decomp-gzip-test'] : [])
-> +   ['k230-ddr-test', 'k230-wdt-test', 'k230-gsdma-test',
-> +    'k230-decomp-gzip-test', 'k230-dwc-ssi-test'] : [])
->  
->  qtests_hexagon = ['boot-serial-test', 'l2vic-test', 'qct-qtimer-test']
->  
+> +    int active_cs;
+> +};
+> +#endif /* HW_SSI_DWC_SSI_H */
 > 
 > -- 
 > 2.43.0
