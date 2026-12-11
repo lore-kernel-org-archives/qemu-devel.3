@@ -1,52 +1,52 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3327F606A31A
-	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 12:45:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87D2E606A327
+	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 12:45:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Ig+8xJqC
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Gc5R97cg
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbzws-0004Jk-BP; Fri, 11 Dec 2026 07:42:07 -0500
+	id 1xbzxA-0004s9-Lr; Fri, 11 Dec 2026 07:42:29 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xbzwT-0003HQ-Aq
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 07:41:42 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ id 1xbzwY-0003RN-1U
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 07:41:47 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xbzwR-0006nV-Pj
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 07:41:41 -0500
+ id 1xbzwV-0006nr-Mb
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 07:41:45 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796992899;
+ s=mimecast20190719; t=1796992903;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=+1lj0QuB1EJGNsBpXvfBzE+/cNivzpNAUzWdUSoxg8w=;
- b=Ig+8xJqC1OPlESuN2opCCcSsD9xNW72yvFJ0PNqOnoZ/GSvY2Gxt5+g9UtjW//wTZiNuLJ
- IoG72vwvK9ucKxaS/B5ti0f5Imj0bRce626FYOrAI2qr9etEeGhy+Gc6xTqeHiayix3ExP
- epq2o9bc0ExKJiLB72poLCLhNQ/Pwv0=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ bh=5NS7qREienMjQSQEZvBqT21enW6dQH+DHuAmv5AIX14=;
+ b=Gc5R97cgLcjpqc221BmaMbG9v/DiDJ0XO1ZYUcMfGjKg2aIzWF+9+6hc+L3kyQIcE2PFmu
+ n0KFOOxvf5uWSj25YgxtlIrEmfnF0ujL/j7KT2a6SzfXcYAWuJ1KAGBEZBC26T54IwtjQ8
+ TPOxk2AA533h8c2EwKPzcnK9gPKC7rc=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-624-X1dNkUMLMz2RswXpBuqAtQ-1; Fri,
- 11 Dec 2026 12:41:35 +0000
-X-MC-Unique: X1dNkUMLMz2RswXpBuqAtQ-1
-X-Mimecast-MFC-AGG-ID: X1dNkUMLMz2RswXpBuqAtQ_1796992894
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-671-rxdqenzVPoC4HJ9-LlcR5Q-1; Fri,
+ 11 Dec 2026 12:41:37 +0000
+X-MC-Unique: rxdqenzVPoC4HJ9-LlcR5Q-1
+X-Mimecast-MFC-AGG-ID: rxdqenzVPoC4HJ9-LlcR5Q_1796992896
 Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com
  (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 598591956095; Fri, 11 Dec 2026 12:41:34 +0000 (UTC)
+ by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 2A1A719560AA; Fri, 11 Dec 2026 12:41:36 +0000 (UTC)
 Received: from berrange.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com
  [10.4.224.30])
  by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id DA4131956086; Fri, 11 Dec 2026 12:41:32 +0000 (UTC)
+ id ABC9B1956086; Fri, 11 Dec 2026 12:41:34 +0000 (UTC)
 From: =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>
 To: qemu-devel@nongnu.org
 Cc: Yonggang Luo <luoyonggang@gmail.com>,
@@ -54,9 +54,9 @@ Cc: Yonggang Luo <luoyonggang@gmail.com>,
  Markus Armbruster <armbru@redhat.com>,
  =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>
-Subject: [PATCH v2 35/48] include/qemu: add QEMU_ARCH(...) macro
-Date: Fri, 11 Dec 2026 12:40:13 +0000
-Message-ID: <20261211124026.1712681-36-berrange@redhat.com>
+Subject: [PATCH v2 36/48] hw/arm: declare arm machine targets
+Date: Fri, 11 Dec 2026 12:40:14 +0000
+Message-ID: <20261211124026.1712681-37-berrange@redhat.com>
 In-Reply-To: <20261211124026.1712681-1-berrange@redhat.com>
 References: <20261211124026.1712681-1-berrange@redhat.com>
 X-Archived-By: <archiver.kernel.org>
@@ -64,14 +64,14 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=berrange@redhat.com;
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=berrange@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -2
 X-Spam_score: -0.3
 X-Spam_bar: /
 X-Spam_report: (-0.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.842,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
  RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
@@ -92,61 +92,245 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a QEMU_ARCH(...) macro that takes a list of arch names and turns
-them into a QEMU arch bit mask. The arch names correspond to the
-suffixes of the SYS_EMU_TARGET_xxx constants.
-
-IOW,
-
-    QEMU_ARCH(ARM, AARCH64)
-
-is equivalent to
-
-    QEMU_ARCH_BIT(SYS_EMU_TARGET_ARM) |
-    QEMU_ARCH_BIT(SYS_EMU_TARGET_AARCH64)
-
-The macro supports selecting upto 8 arches, on the basis that
-the common usage will be either to create a bitmask of a small
-number of arches, or to use QEMU_ARCH_ALL for everything.
+This prevents creation of arm machines unless the current selected
+target is arm and enables removal of the 'is_available' callback.
 
 Signed-off-by: Daniel P. Berrangé <berrange@redhat.com>
 ---
- include/qemu/base-arch-defs.h | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+ hw/arm/aspeed_ast27x0-fc.c  |  5 ++++-
+ hw/arm/aspeed_ast27x0_evb.c |  7 +++++--
+ hw/arm/raspi.c              | 11 ++++++++---
+ hw/arm/raspi4b.c            |  6 ++++--
+ hw/arm/virt.c               |  5 +++--
+ 5 files changed, 24 insertions(+), 10 deletions(-)
 
-diff --git a/include/qemu/base-arch-defs.h b/include/qemu/base-arch-defs.h
-index f2e3bc54203..0756230ba66 100644
---- a/include/qemu/base-arch-defs.h
-+++ b/include/qemu/base-arch-defs.h
-@@ -9,8 +9,28 @@
+diff --git a/hw/arm/aspeed_ast27x0-fc.c b/hw/arm/aspeed_ast27x0-fc.c
+index 73362b60d2a..72b6ee1e507 100644
+--- a/hw/arm/aspeed_ast27x0-fc.c
++++ b/hw/arm/aspeed_ast27x0-fc.c
+@@ -22,6 +22,8 @@
+ #include "hw/arm/boot.h"
+ #include "hw/block/flash.h"
+ #include "hw/arm/aspeed_coprocessor.h"
++#include "qom/object_interfaces.h"
++#include "qemu/base-arch-defs.h"
  
- #include "qapi/qapi-types-machine.h"
+ #define TYPE_AST2700FC MACHINE_TYPE_NAME("ast2700fc")
+ OBJECT_DECLARE_SIMPLE_TYPE(Ast2700FCState, AST2700FC);
+@@ -220,12 +222,14 @@ static void ast2700fc_init(MachineState *machine)
+ static void ast2700fc_class_init(ObjectClass *oc, const void *data)
+ {
+     MachineClass *mc = MACHINE_CLASS(oc);
++    TargetSpecificClass *tsc = TARGET_SPECIFIC_CLASS(oc);
  
-+/* Takes an integer value for SYS_EMU_TARGET_xxx constant */
- #define QEMU_ARCH_BIT(target) (1ULL << (target))
+     mc->desc = "ast2700 full core support";
+     mc->init = ast2700fc_init;
+     mc->no_floppy = 1;
+     mc->no_cdrom = 1;
+     mc->min_cpus = mc->max_cpus = mc->default_cpus = 6;
++    tsc->targets = QEMU_ARCH(AARCH64);
+ }
  
-+#define _QEMU_ARCH_1(a) QEMU_ARCH_BIT(SYS_EMU_TARGET_##a)
-+#define _QEMU_ARCH_2(a, ...) (_QEMU_ARCH_1(a) | _QEMU_ARCH_1(__VA_ARGS__))
-+#define _QEMU_ARCH_3(a, ...) (_QEMU_ARCH_1(a) | _QEMU_ARCH_2(__VA_ARGS__))
-+#define _QEMU_ARCH_4(a, ...) (_QEMU_ARCH_1(a) | _QEMU_ARCH_3(__VA_ARGS__))
-+#define _QEMU_ARCH_5(a, ...) (_QEMU_ARCH_1(a) | _QEMU_ARCH_4(__VA_ARGS__))
-+#define _QEMU_ARCH_6(a, ...) (_QEMU_ARCH_1(a) | _QEMU_ARCH_5(__VA_ARGS__))
-+#define _QEMU_ARCH_7(a, ...) (_QEMU_ARCH_1(a) | _QEMU_ARCH_6(__VA_ARGS__))
-+#define _QEMU_ARCH_8(a, ...) (_QEMU_ARCH_1(a) | _QEMU_ARCH_7(__VA_ARGS__))
-+
-+#define _QEMU_ARCH_SELECT(_1, _2, _3, _4, _5, _6, _7, _8, NAME, ...) NAME
-+
-+/* Takes a list of SYS_EMU_TARGET_ suffixes */
-+#define QEMU_ARCH(...) \
-+    (_QEMU_ARCH_SELECT(__VA_ARGS__, \
-+                       _QEMU_ARCH_8, _QEMU_ARCH_7, \
-+                       _QEMU_ARCH_6, _QEMU_ARCH_5, \
-+                       _QEMU_ARCH_4, _QEMU_ARCH_3, \
-+                       _QEMU_ARCH_2, _QEMU_ARCH_1)(__VA_ARGS__))
-+
- enum {
-     QEMU_ARCH_ALPHA =       QEMU_ARCH_BIT(SYS_EMU_TARGET_ALPHA),
-     QEMU_ARCH_ARM =         QEMU_ARCH_BIT(SYS_EMU_TARGET_ARM) |
+ static const TypeInfo ast2700fc_types[] = {
+@@ -234,7 +238,6 @@ static const TypeInfo ast2700fc_types[] = {
+         .parent         = TYPE_MACHINE,
+         .class_init     = ast2700fc_class_init,
+         .instance_size  = sizeof(Ast2700FCState),
+-        .is_available   = target_aarch64,
+     },
+ };
+ 
+diff --git a/hw/arm/aspeed_ast27x0_evb.c b/hw/arm/aspeed_ast27x0_evb.c
+index 9f7d4395114..b739360e133 100644
+--- a/hw/arm/aspeed_ast27x0_evb.c
++++ b/hw/arm/aspeed_ast27x0_evb.c
+@@ -12,6 +12,7 @@
+ #include "hw/arm/aspeed_soc.h"
+ #include "hw/sensor/tmp105.h"
+ #include "qom/object_interfaces.h"
++#include "qemu/base-arch-defs.h"
+ 
+ /* AST2700 evb hardware value */
+ /* SCU HW Strap1 */
+@@ -33,7 +34,9 @@ static void aspeed_machine_ast2700a1_evb_class_init(ObjectClass *oc,
+ {
+     MachineClass *mc = MACHINE_CLASS(oc);
+     AspeedMachineClass *amc = ASPEED_MACHINE_CLASS(oc);
++    TargetSpecificClass *tsc = TARGET_SPECIFIC_CLASS(oc);
+ 
++    tsc->targets = QEMU_ARCH(AARCH64);
+     mc->desc = "Aspeed AST2700 A1 EVB (Cortex-A35)";
+     amc->soc_name  = "ast2700-a1";
+     amc->hw_strap1 = AST2700_EVB_HW_STRAP1;
+@@ -55,11 +58,13 @@ static void aspeed_machine_ast2700a2_evb_class_init(ObjectClass *oc,
+     MachineClass *mc = MACHINE_CLASS(oc);
+     AspeedMachineClass *amc = ASPEED_MACHINE_CLASS(oc);
+     AliasedClass *alc = ALIASED_CLASS(oc);
++    TargetSpecificClass *tsc = TARGET_SPECIFIC_CLASS(oc);
+     static const char *const aliases[] = {
+         MACHINE_TYPE_NAME("ast2700-evb"), NULL,
+     };
+ 
+     alc->aliases = aliases;
++    tsc->targets = QEMU_ARCH(AARCH64);
+     mc->desc = "Aspeed AST2700 A2 EVB (Cortex-A35)";
+     amc->soc_name  = "ast2700-a2";
+     amc->hw_strap1 = AST2700_EVB_HW_STRAP1;
+@@ -80,13 +85,11 @@ static const TypeInfo aspeed_ast27x0_evb_types[] = {
+         .name          = MACHINE_TYPE_NAME("ast2700a1-evb"),
+         .parent        = TYPE_ASPEED_MACHINE,
+         .class_init    = aspeed_machine_ast2700a1_evb_class_init,
+-        .is_available  = target_aarch64,
+     },
+     {
+         .name          = MACHINE_TYPE_NAME("ast2700a2-evb"),
+         .parent        = TYPE_ASPEED_MACHINE,
+         .class_init    = aspeed_machine_ast2700a2_evb_class_init,
+-        .is_available  = target_aarch64,
+     }
+ };
+ 
+diff --git a/hw/arm/raspi.c b/hw/arm/raspi.c
+index fadbacb2534..5e3af2adf01 100644
+--- a/hw/arm/raspi.c
++++ b/hw/arm/raspi.c
+@@ -24,7 +24,8 @@
+ #include "qemu/error-report.h"
+ #include "hw/core/boards.h"
+ #include "hw/core/loader.h"
+-#include "qom/object.h"
++#include "qom/object_interfaces.h"
++#include "qemu/base-arch-defs.h"
+ 
+ #define TYPE_RASPI_MACHINE  MACHINE_TYPE_NAME("raspi-common")
+ OBJECT_DECLARE_SIMPLE_TYPE(RaspiMachineState, RASPI_MACHINE)
+@@ -332,8 +333,10 @@ void raspi_machine_class_common_init(MachineClass *mc,
+ static void raspi_machine_class_init(MachineClass *mc,
+                                      uint32_t board_rev)
+ {
++    TargetSpecificClass *tsc = TARGET_SPECIFIC_CLASS(mc);
+     raspi_machine_class_common_init(mc, board_rev);
+     mc->init = raspi_machine_init;
++    tsc->targets = QEMU_ARCH(ARM, AARCH64);
+ };
+ 
+ static void raspi0_machine_class_init(ObjectClass *oc, const void *data)
+@@ -370,20 +373,24 @@ static void raspi3ap_machine_class_init(ObjectClass *oc, const void *data)
+ {
+     MachineClass *mc = MACHINE_CLASS(oc);
+     RaspiBaseMachineClass *rmc = RASPI_BASE_MACHINE_CLASS(oc);
++    TargetSpecificClass *tsc = TARGET_SPECIFIC_CLASS(oc);
+ 
+     mc->auto_create_sdcard = true;
+     rmc->board_rev = 0x9020e0; /* Revision 1.0 */
+     raspi_machine_class_init(mc, rmc->board_rev);
++    tsc->targets = QEMU_ARCH(AARCH64);
+ };
+ 
+ static void raspi3b_machine_class_init(ObjectClass *oc, const void *data)
+ {
+     MachineClass *mc = MACHINE_CLASS(oc);
+     RaspiBaseMachineClass *rmc = RASPI_BASE_MACHINE_CLASS(oc);
++    TargetSpecificClass *tsc = TARGET_SPECIFIC_CLASS(oc);
+ 
+     mc->auto_create_sdcard = true;
+     rmc->board_rev = 0xa02082;
+     raspi_machine_class_init(mc, rmc->board_rev);
++    tsc->targets = QEMU_ARCH(AARCH64);
+ };
+ 
+ static const TypeInfo raspi_machine_types[] = {
+@@ -403,12 +410,10 @@ static const TypeInfo raspi_machine_types[] = {
+         .name           = MACHINE_TYPE_NAME("raspi3ap"),
+         .parent         = TYPE_RASPI_MACHINE,
+         .class_init     = raspi3ap_machine_class_init,
+-        .is_available   = target_aarch64,
+     }, {
+         .name           = MACHINE_TYPE_NAME("raspi3b"),
+         .parent         = TYPE_RASPI_MACHINE,
+         .class_init     = raspi3b_machine_class_init,
+-        .is_available   = target_aarch64,
+     }, {
+         .name           = TYPE_RASPI_MACHINE,
+         .parent         = TYPE_RASPI_BASE_MACHINE,
+diff --git a/hw/arm/raspi4b.c b/hw/arm/raspi4b.c
+index 600dfe686f2..b5648177efa 100644
+--- a/hw/arm/raspi4b.c
++++ b/hw/arm/raspi4b.c
+@@ -19,8 +19,9 @@
+ #include "hw/core/boards.h"
+ #include "hw/core/loader.h"
+ #include "hw/arm/boot.h"
+-#include "qom/object.h"
++#include "qom/object_interfaces.h"
+ #include "hw/arm/bcm2838.h"
++#include "qemu/base-arch-defs.h"
+ #include <libfdt.h>
+ 
+ #define TYPE_RASPI4B_MACHINE MACHINE_TYPE_NAME("raspi4b")
+@@ -88,11 +89,13 @@ static void raspi4b_machine_class_init(ObjectClass *oc, const void *data)
+ {
+     MachineClass *mc = MACHINE_CLASS(oc);
+     RaspiBaseMachineClass *rmc = RASPI_BASE_MACHINE_CLASS(oc);
++    TargetSpecificClass *tsc = TARGET_SPECIFIC_CLASS(oc);
+ 
+     rmc->board_rev = 0xb03115; /* Revision 1.5, 2 Gb RAM */
+     raspi_machine_class_common_init(mc, rmc->board_rev);
+     mc->auto_create_sdcard = true;
+     mc->init = raspi4b_machine_init;
++    tsc->targets = QEMU_ARCH(AARCH64);
+ }
+ 
+ static const TypeInfo raspi4b_machine_type = {
+@@ -100,7 +103,6 @@ static const TypeInfo raspi4b_machine_type = {
+     .parent         = TYPE_RASPI_BASE_MACHINE,
+     .instance_size  = sizeof(Raspi4bMachineState),
+     .class_init     = raspi4b_machine_class_init,
+-    .is_available   = target_aarch64,
+ };
+ 
+ static void raspi4b_machine_register_type(void)
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index 6217771032e..67ae7f106ed 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -95,6 +95,7 @@
+ #include "qemu/guest-random.h"
+ #include "hw/watchdog/sbsa_gwdt.h"
+ #include "qom/object_interfaces.h"
++#include "qemu/base-arch-defs.h"
+ 
+ static GlobalProperty arm_virt_compat_defaults[] = {
+     { TYPE_VIRTIO_IOMMU_PCI, "aw-bits", "48" },
+@@ -119,10 +120,12 @@ static void arm_virt_compat_default_set(MachineClass *mc)
+         const void *data) \
+     { \
+         MachineClass *mc = MACHINE_CLASS(oc); \
++        TargetSpecificClass *tsc = TARGET_SPECIFIC_CLASS(oc); \
+         arm_virt_compat_default_set(mc); \
+         MACHINE_VER_SYM(options, virt, __VA_ARGS__)(mc); \
+         mc->desc = "QEMU " MACHINE_VER_STR(__VA_ARGS__) " ARM Virtual Machine"; \
+         MACHINE_VER_DEPRECATION(__VA_ARGS__); \
++        tsc->targets = QEMU_ARCH(ARM, AARCH64); \
+         classinitextra \
+     } \
+     static const TypeInfo MACHINE_VER_SYM(info, virt, __VA_ARGS__) = \
+@@ -130,7 +133,6 @@ static void arm_virt_compat_default_set(MachineClass *mc)
+         .name = MACHINE_VER_TYPE_NAME("arm-virt", __VA_ARGS__), \
+         .parent = TYPE_VIRT_MACHINE, \
+         .class_init = MACHINE_VER_SYM(class_init, virt, __VA_ARGS__), \
+-        .is_available = target_base_arm, \
+         .secure = true, \
+     }; \
+     static void MACHINE_VER_SYM(register, virt, __VA_ARGS__)(void) \
+@@ -4467,7 +4469,6 @@ static const TypeInfo virt_machine_info = {
+          { TYPE_HOTPLUG_HANDLER },
+          { }
+     },
+-    .is_available = target_base_arm,
+ };
+ 
+ static void machvirt_machine_init(void)
 -- 
 2.56.1
 
