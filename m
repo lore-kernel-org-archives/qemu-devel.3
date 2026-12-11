@@ -1,86 +1,85 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B9D2606A31A
-	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 23:43:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BF1B606A31D
+	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 23:44:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Glskjn2q
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=w/6SJPvl
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xcAGZ-0004UI-8n; Fri, 11 Dec 2026 18:43:07 -0500
+	id 1xcAH6-0004vo-UB; Fri, 11 Dec 2026 18:43:41 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xcAGG-0004Lt-IE
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 18:42:54 -0500
-Received: from mail-pf1-x434.google.com ([2607:f8b0:4864:20::434])
+ id 1xcAGZ-0004WS-GZ
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 18:43:07 -0500
+Received: from mail-pf1-x429.google.com ([2607:f8b0:4864:20::429])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xcAGE-00079L-Nj
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 18:42:48 -0500
-Received: by mail-pf1-x434.google.com with SMTP id
- d2e1a72fcca58-8c70c2ab5a2so635546b3a.3
- for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 15:42:45 -0800 (PST)
+ id 1xcAGX-0000CD-FK
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 18:43:07 -0500
+Received: by mail-pf1-x429.google.com with SMTP id
+ d2e1a72fcca58-8dfbecb6b2eso800216b3a.3
+ for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 15:43:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797032564; x=1797637364; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797032583; x=1797637383; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=PWa5b7qB6/VzE/XApCUoQVZFL8CJGIEbyy7v1ERWfGo=;
- b=Glskjn2qtDJvNzvsPNOdOcHhcVMLMnxrsvOzKXJLcmqb/If2DC6uiKwNLcFXPZFw6x
- gaL5VVqhPstffwqKuQGF3lKCkRbS+5TPhDoy0GYVkj2/ZHnY/LCyuhL+IH1gYXxqwMo6
- ocvXPuocpeZSj/FEVIgKaHDUDEksXY/A7SDUl6YQ6zx3Qvl3I/JWv/YbDkaAR/ixKL+R
- quvQZKjTSuzTIQwqSOk/3+lz0kiKQxZ5ja/dQp+ec84ZiFMLFzIw/30rzzqUEqWvBg5a
- WJqbBLOrr09nCijJSfdP4MtJCZJ7d7duEfsNpDtDMHSKWTAuGrpOlG2MvV09gLx8LBM4
- 1IpQ==
+ bh=kjHD3LcmPKDiFsR5m3+wmDeO1syKM3ODQne2TqosEh0=;
+ b=w/6SJPvl1sAUMiNqiyKitez/uto48Sz8bsl8mcdZ7HzKZ38c1Ps3X5/jNpNNFaiWqs
+ NG7CzMolMAHMnY/lj3+tYkWhLaiOdskkY35GqfmSpCKlwitoAH10K2sflnb1j/QZJ+3l
+ ARR+4QDLJWakg1xzea48H6hqYoF3LAXP3AkIq3osGpiMw2Mn1+sESLeXGHqmGJIc9egq
+ O5Gw477APNI+h9H8UflacvJ6OsH9owToQeqEJ06WQTtzVNDW8pjyWkpDCA+ZcIIUidQf
+ ZIA0uTTZwj2Q31TGqaUUi9DRIFApaj2XSkmD1c4xj/siHs6+K/gXgdGeFvnbN6AlJrSS
+ 58bQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797032564; x=1797637364;
+ d=1e100.net; s=20260707; t=1797032583; x=1797637383;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
  :cc:subject:date:message-id:reply-to:content-type;
- bh=PWa5b7qB6/VzE/XApCUoQVZFL8CJGIEbyy7v1ERWfGo=;
- b=EWtTBN0yCmq8I9aWoJGb4imKvt+mOLLjKwguB7JFQasDoVGBFvk4gX1r9/vqyfPlZG
- ygOHLjFaKlHOQuqm/4LmY57/sqtCO1gFt1SgL0UMwbxG8ybdyKRcJSh7V+rkIlGU0AuP
- CwwbLXsb0/Jh/O3K+inoOBzrD2F0AsdsgAmQfDhQulzUS6+FSfwHWEg/u3s5+9M+9Mui
- EhhOBIDe+MjOewuGl//MLDbgygkUXedWcBxG5F+Y3xAQiHcsNLsLk99SiavGuaPk/tTO
- e+mnvTX+/s/9kb3n+FprG5pJGqjd54iFKZrspmcjLcq/o3ED32j8YuUsyH+mKC7NktGd
- /7dA==
-X-Gm-Message-State: AB4q+uGVf6QltW8oGATlHgvjalhLqfhEIrqcX/8qmcTGD+0Oca5KIcN1
- Kc08TwORgUhHi3sTBwq+uH0UKKNwEYYa3Lm9i9tp8MVJzGG2dRdubugX3t/IiBE7mB6zav0wAhh
- 3KIFj
-X-Gm-Gg: AZFdTZeh2SF7H3k1WcI74rCYwiS4U+MmnyMJUpKWn+BYXr8lgNoNwE8kNiPS64erBoH
- pw6r9ckwTrXzKN/qwd2hdHTsytl62TkbHd/dkTWYWczFYnJpVoZ1rP9ttENuM03xttcD9fRd5DF
- Avmu8sIM2/thVHxLEFo9SE6cOQtVZTYFGHrydC6B/RfHtaRl5htxzdNWPPYP5OQaaCdMRv9GD0W
- EyYQLpn6pO3eswGZsdKp0yrrbDiKMslTi5y4X2Obbj/eLNw6MKyXLm6BhSpg2iJS6+mTdQfrMjq
- lNTC0TdPIBnkyvIqUSBZAeR59GifiqWzB+A6C6LT2Vcw944+t9pYwAJh7yNUG9RqewNbtG5B589
- ng+3eIVzI3LXpMC7249CgTz2EH4WYRyeMh4gyRzA58lkL0/szfKHN+UldHuNKfDSYQkowYtmb7g
- zCJMXIHvjlwROnKygZibEDAJYpmJK+9shXJ0vNwpgEO45xXh/7GIGPPfMgQYOn69SlkS23xYZus
- LtjNyai4X5Nl41nedwtsB3mNd5CrFkKnEk1/oPrIgLsQoSFHL33WpMa7HWRX+3BUjUL6UZyb/CY
- KeaqxC2wQNgJjWvfV3s+INMbfNkj9y5OLkFGpSfuYca1l2EE20RdZUdtLSuYDDAptkT8NzE40Vi
- 75np6OtRDsHiUodQxCQ==
-X-Received: by 2002:a17:90b:4a91:b0:3a0:516d:9f88 with SMTP id
- 98e67ed59e1d1-3b8e063bd44mr128209a91.26.1797032564177; 
- Fri, 11 Dec 2026 15:42:44 -0800 (PST)
+ bh=kjHD3LcmPKDiFsR5m3+wmDeO1syKM3ODQne2TqosEh0=;
+ b=WGtWzXHt3RbXnm40+EOs7bleODBOMKCIYFoRJJKU0Hl1gBumNK6XAJnxcowtnyETVr
+ 7tXFPSavIVKnOVUpU2P4V/IU5ffN0uacij0N/QZ7ZKpJUpBlHpulfWOq9BkHjPl88KNs
+ BvLs+Z9JFdOBEuUEOTwGPkG7m7Bw2HEoxQEHhOYDHwSwo0ZrWA6zRDCfrg0jrD5U9oYj
+ p1iuXw/iqiJO1azbAGpOecKStWN6zywRkdtg80iGyzpZTgI0IidBDQzu+GlS/fzPk3cn
+ MiCWjvbSquKFDYgBMeVy3lQnrHiiGDgKtjM2n2pMcq/ATsqKCRXbNmJ2i4ZHab39BhMD
+ awiw==
+X-Gm-Message-State: AB4q+uHJBBrH+NYz8mGd6aoQ4glLQaS8GoV9uQULk9M4pwO4CQ7BV/on
+ LehW+BNJYGqsAj9KgH2zTtOMNiGywhwiHLu8kMxU22a/MilpsiLpwCSdNsl3Wsah+8n+B69DJry
+ 6XeOv
+X-Gm-Gg: AZFdTZee1JrQLA0bV8cjCq5X/tgxkYJj7cmEImMpa2i8IvXrDNj5Adpe22gHP39t4m9
+ ZBoBwIdJ4BdPvQ2j/rZKvfn7oTciPulIaLjb4eTbBYGMk+ryGuM6lNZ8daOW57e3UGEgnEXRVl9
+ Kp/sSubxMdEhsGJ+E6Cnkw/7DmPASKNtc++mAKzStXWGlLAcwA/yXG3/pPPClI3uqrF1NT3EiD5
+ vcPFvI+XqugZ8qrKkU9tWOMgKc0+AiIJ0iPnGeE8E1Vompqr9LmYtWJwl/YAcrMiXCMz8sAeWQW
+ kcgUJFe1JGaAOtHbAtG2kW54LDxQLEsc7E6apg55atMzdf868ub6iwNrAhHMTlGhVB8E9wd0S9L
+ uuVKjY1kTVjwzQ88GdZhCJnkDSIof46Xo/xPipNnyH6j/2+0lzvW/LjpYRsrQQKyMB/VUNSeRCy
+ 6V/9Hd3ME7t67fLWihSdRpOfhQOWXLrhHMBjUVdbdN2UllRrAa5ONqA3UaSHQAZbtCoV5LQC+YR
+ qPgsByJkOka+8uAc+I2gDODBjEnjZyYRW6VWu6FyFt/xjb+0fIpQ48mRRJfESe8J9KZB09JzF/J
+ dclH0mOH/7sSS5MzdO+qxfORUbKPK5F+2MtmetH+6hN4kVUyVEI9193M7TNJW8exEPaiMUqt
+X-Received: by 2002:a17:90b:35cf:b0:3aa:f2c4:12e9 with SMTP id
+ 98e67ed59e1d1-3b8e04295e0mr170627a91.3.1797032582812; 
+ Fri, 11 Dec 2026 15:43:02 -0800 (PST)
 Received: from stoup (n114-77-82-54.mas2.nsw.optusnet.com.au. [114.77.82.54])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b8bf488d69sm5653043a91.6.2026.12.11.15.42.42
+ 98e67ed59e1d1-3b8bf488d69sm5653043a91.6.2026.12.11.15.43.01
  for <qemu-devel@nongnu.org>
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 11 Dec 2026 15:42:43 -0800 (PST)
+ Fri, 11 Dec 2026 15:43:02 -0800 (PST)
 From: Richard Henderson <richard.henderson@linaro.org>
 To: qemu-devel@nongnu.org
-Subject: [PATCH v3 16/51] accel/tcg: Pass full addr to victim_tlb_hit
-Date: Sat, 12 Dec 2026 10:41:27 +1100
-Message-ID: <20261211234202.2345016-17-richard.henderson@linaro.org>
+Subject: [PATCH v3 25/51] accel/tcg: Merge mmu_lookup1 into mmu_lookup
+Date: Sat, 12 Dec 2026 10:41:36 +1100
+Message-ID: <20261211234202.2345016-26-richard.henderson@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261211234202.2345016-1-richard.henderson@linaro.org>
 References: <20261211234202.2345016-1-richard.henderson@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::434;
- envelope-from=richard.henderson@linaro.org; helo=mail-pf1-x434.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::429;
+ envelope-from=richard.henderson@linaro.org; helo=mail-pf1-x429.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -106,71 +105,109 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Do not mask the address to the page in these calls.
-It is easy enough to use a different helper instead.
+Reuse most of TLBLookupInput between calls to tlb_lookup.
 
 Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
 ---
- accel/tcg/cputlb.c | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+ accel/tcg/cputlb.c | 56 +++++++++++++++++-----------------------------
+ 1 file changed, 20 insertions(+), 36 deletions(-)
 
 diff --git a/accel/tcg/cputlb.c b/accel/tcg/cputlb.c
-index 4c0712dd17..f0977614bf 100644
+index c25ef1494b..88167af46c 100644
 --- a/accel/tcg/cputlb.c
 +++ b/accel/tcg/cputlb.c
-@@ -1367,7 +1367,7 @@ static void io_failed(CPUState *cpu, CPUTLBEntryFull *full, vaddr addr,
- /* Return true if ADDR is present in the victim tlb, and has been copied
-    back to the main tlb.  */
- static bool victim_tlb_hit(CPUState *cpu, size_t mmu_idx, size_t index,
--                           MMUAccessType access_type, vaddr page)
-+                           MMUAccessType access_type, vaddr addr)
+@@ -1651,34 +1651,6 @@ typedef struct MMULookupLocals {
+     int mmu_idx;
+ } MMULookupLocals;
+ 
+-/**
+- * mmu_lookup1: translate one page
+- * @cpu: generic cpu state
+- * @data: lookup parameters
+- * @memop: memory operation for the access, or 0
+- * @mmu_idx: virtual address context
+- * @access_type: load/store/code
+- * @ra: return address into tcg generated code, or 0
+- *
+- * Resolve the translation for the one page at @data.addr, filling in
+- * the rest of @data with the results.  If the translation fails,
+- * tlb_fill_align will longjmp out.
+- */
+-static void mmu_lookup1(CPUState *cpu, MMULookupPageData *data, MemOp memop,
+-                        int mmu_idx, MMUAccessType access_type, uintptr_t ra)
+-{
+-    TLBLookupInput i = {
+-        .addr = data->addr,
+-        .ra = ra,
+-        .access_type = access_type,
+-        .memop_probe = memop,
+-        .size = data->size,
+-        .mmu_idx = mmu_idx,
+-    };
+-
+-    tlb_lookup_nofail(cpu, &data->o, &i);
+-}
+-
+ /**
+  * mmu_watch_or_dirty
+  * @cpu: generic cpu state
+@@ -1725,22 +1697,32 @@ static void mmu_watch_or_dirty(CPUState *cpu, MMULookupPageData *data,
+ static bool mmu_lookup(CPUState *cpu, vaddr addr, MemOpIdx oi,
+                        uintptr_t ra, MMUAccessType type, MMULookupLocals *l)
  {
-     size_t vidx;
++    MemOp memop = get_memop(oi);
++    int mmu_idx = get_mmuidx(oi);
++    TLBLookupInput i = {
++        .addr = addr,
++        .ra = ra,
++        .access_type = type,
++        .memop_probe = memop,
++        .size = memop_size(memop),
++        .mmu_idx = mmu_idx,
++    };
+     bool crosspage;
+     vaddr last;
+     int flags;
  
-@@ -1375,7 +1375,7 @@ static bool victim_tlb_hit(CPUState *cpu, size_t mmu_idx, size_t index,
-     for (vidx = 0; vidx < CPU_VTLB_SIZE; ++vidx) {
-         CPUTLBEntry *vtlb = &cpu->neg.tlb.d[mmu_idx].vtable[vidx];
+-    l->memop = get_memop(oi);
+-    l->mmu_idx = get_mmuidx(oi);
++    l->memop = memop;
++    l->mmu_idx = mmu_idx;
  
--        if (tlb_hit_page(tlb_read_idx(vtlb, access_type), page)) {
-+        if (tlb_hit(tlb_read_idx(vtlb, access_type), addr)) {
-             /* Found entry in victim tlb, swap tlb and iotlb.  */
-             CPUTLBEntry tmptlb, *tlb = &cpu_tlb_fast(cpu, mmu_idx)->table[index];
+-    tcg_debug_assert(l->mmu_idx < NB_MMU_MODES);
++    tcg_debug_assert(mmu_idx < NB_MMU_MODES);
  
-@@ -1428,12 +1428,11 @@ static int probe_access_internal(CPUState *cpu, vaddr addr,
-     uintptr_t index = tlb_index(cpu, mmu_idx, addr);
-     CPUTLBEntry *entry = tlb_entry(cpu, mmu_idx, addr);
-     uint64_t tlb_addr = tlb_read_idx(entry, access_type);
--    vaddr page_addr = addr & TARGET_PAGE_MASK;
-     int flags = TLB_FLAGS_MASK & ~TLB_FORCE_SLOW;
-     CPUTLBEntryFull *full;
+     l->page[0].addr = addr;
+-    l->page[0].size = memop_size(l->memop);
++    l->page[0].size = i.size;
+     l->page[1].addr = 0;
+     l->page[1].size = 0;
  
--    if (!tlb_hit_page(tlb_addr, page_addr)) {
--        if (!victim_tlb_hit(cpu, mmu_idx, index, access_type, page_addr)) {
-+    if (!tlb_hit(tlb_addr, addr)) {
-+        if (!victim_tlb_hit(cpu, mmu_idx, index, access_type, addr)) {
-             if (!tlb_fill_align(cpu, addr, access_type, mmu_idx,
-                                 0, fault_size, nonfault, retaddr)) {
-                 /* Non-faulting page table read failed.  */
-@@ -1708,8 +1707,7 @@ static bool mmu_lookup1(CPUState *cpu, MMULookupPageData *data, MemOp memop,
+     /* Lookup and recognize exceptions from the first page. */
+-    mmu_lookup1(cpu, &l->page[0], l->memop, l->mmu_idx, type, ra);
++    tlb_lookup_nofail(cpu, &l->page[0].o, &i);
  
-     /* If the TLB entry is for a different page, reload and try again.  */
-     if (!tlb_hit(tlb_addr, addr)) {
--        if (!victim_tlb_hit(cpu, mmu_idx, index, access_type,
--                            addr & TARGET_PAGE_MASK)) {
-+        if (!victim_tlb_hit(cpu, mmu_idx, index, access_type, addr)) {
-             tlb_fill_align(cpu, addr, access_type, mmu_idx,
-                            memop, data->size, false, ra);
-             maybe_resized = true;
-@@ -1883,8 +1881,7 @@ static void *atomic_mmu_lookup(CPUState *cpu, vaddr addr, MemOpIdx oi,
-     /* Check TLB entry and enforce page permissions.  */
-     flags = TLB_FLAGS_MASK;
-     if (!tlb_hit(tlb_addr_write(tlbe), addr)) {
--        if (!victim_tlb_hit(cpu, mmu_idx, index, MMU_DATA_STORE,
--                            addr & TARGET_PAGE_MASK)) {
-+        if (!victim_tlb_hit(cpu, mmu_idx, index, MMU_DATA_STORE, addr)) {
-             tlb_fill_align(cpu, addr, MMU_DATA_STORE, mmu_idx,
-                            mop, size, false, retaddr);
-             did_tlb_fill = true;
+     last = addr + l->page[0].size - 1;
+     crosspage = (addr ^ last) & TARGET_PAGE_MASK;
+@@ -1756,13 +1738,15 @@ static bool mmu_lookup(CPUState *cpu, vaddr addr, MemOpIdx oi,
+         /* Finish compute of page crossing. */
+         vaddr addr1 = last & TARGET_PAGE_MASK;
+         int size0 = addr1 - addr;
+-        l->page[1].size = l->page[0].size - size0;
++
++        l->page[1].size = i.size - size0;
+         l->page[0].size = size0;
+         l->page[1].addr = cpu->cc->tcg_ops->pointer_wrap(cpu, l->mmu_idx,
+                                                          addr1, addr);
+ 
+-        /* Lookup and recognize exceptions from the second page. */
+-        mmu_lookup1(cpu, &l->page[1], 0, l->mmu_idx, type, ra);
++        i.addr = l->page[1].addr;
++        i.size = l->page[1].size;
++        tlb_lookup_nofail(cpu, &l->page[1].o, &i);
+ 
+         flags = l->page[0].o.flags | l->page[1].o.flags;
+         if (unlikely(flags & (TLB_WATCHPOINT | TLB_NOTDIRTY))) {
 -- 
 2.53.0
 
