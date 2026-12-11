@@ -1,52 +1,52 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76A17606A31A
-	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 12:47:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 316BA606A31D
+	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 12:47:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ehEclfL/
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=fr+4yS1j
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbzvj-0002ab-NY; Fri, 11 Dec 2026 07:40:55 -0500
+	id 1xbzwG-00031C-Ur; Fri, 11 Dec 2026 07:41:29 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xbzvf-0002Yr-9A
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 07:40:51 -0500
+ id 1xbzvx-0002iV-L6
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 07:41:19 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xbzvd-0006fL-MR
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 07:40:50 -0500
+ id 1xbzvw-0006ju-1c
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 07:41:09 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796992849;
+ s=mimecast20190719; t=1796992868;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=Gf/3hNNjLLmflFX4Ew+W8HzJM58CXENFV/CELyzX3do=;
- b=ehEclfL/EunCY3I/PgxmznUTSULqB50+dEm9YI5tHziTKpMtTaMoqpFeFZnCrA7mnXwlhh
- NYO1z8nXYhlLriwHKbT9Om6WB3eHU+S/5/8NhAfrBqkQTBYlISY2DnsVc3ElcNxKCZuI+/
- OXg3UHdXuqYQHytVXUvTHRMDNj+j8h8=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ bh=JcM+juI18mu2nvrZfL7t+hC2Pg+/33yaeBqtcyR6n0M=;
+ b=fr+4yS1jWWD4WPzrRcka/pHG7AUVMyGFBaHrGYVLzqHmk1HtfuIkcK1+0NTqMQT+KBA2gy
+ hEZFgpq/6eFZ8jyUE4ZYd8qBDZdeGDizCufBdPSuOvP86apuL4Gxq8+7omSrCeY7FQLF/k
+ 2F/l07XTYZZxLmDtZWps+As5jGnLbLI=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-394-rZvHJXG7MAmxZnBKjVZ60Q-1; Fri,
- 11 Dec 2026 12:40:47 +0000
-X-MC-Unique: rZvHJXG7MAmxZnBKjVZ60Q-1
-X-Mimecast-MFC-AGG-ID: rZvHJXG7MAmxZnBKjVZ60Q_1796992846
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-676-6QsmXlnmN-uoLRX_tnI2Fw-1; Fri,
+ 11 Dec 2026 12:41:03 +0000
+X-MC-Unique: 6QsmXlnmN-uoLRX_tnI2Fw-1
+X-Mimecast-MFC-AGG-ID: 6QsmXlnmN-uoLRX_tnI2Fw_1796992862
 Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com
  (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 0BFE21800541; Fri, 11 Dec 2026 12:40:46 +0000 (UTC)
+ by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 6A839180034F; Fri, 11 Dec 2026 12:41:02 +0000 (UTC)
 Received: from berrange.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com
  [10.4.224.30])
  by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 8EC921956086; Fri, 11 Dec 2026 12:40:44 +0000 (UTC)
+ id ED1151956086; Fri, 11 Dec 2026 12:41:00 +0000 (UTC)
 From: =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>
 To: qemu-devel@nongnu.org
 Cc: Yonggang Luo <luoyonggang@gmail.com>,
@@ -54,10 +54,10 @@ Cc: Yonggang Luo <luoyonggang@gmail.com>,
  Markus Armbruster <armbru@redhat.com>,
  =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>
-Subject: [PATCH v2 09/48] system: resolve multiple aliases when creating
- machines
-Date: Fri, 11 Dec 2026 12:39:47 +0000
-Message-ID: <20261211124026.1712681-10-berrange@redhat.com>
+Subject: [PATCH v2 18/48] hw/s390x: convert machines to use AliasedClass
+ interface
+Date: Fri, 11 Dec 2026 12:39:56 +0000
+Message-ID: <20261211124026.1712681-19-berrange@redhat.com>
 In-Reply-To: <20261211124026.1712681-1-berrange@redhat.com>
 References: <20261211124026.1712681-1-berrange@redhat.com>
 X-Archived-By: <archiver.kernel.org>
@@ -92,76 +92,47 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Use aliased_class_resolve() to lookup a machine class when
-no primary QOM type or MachineClass alias matches.
+Stop setting 'alias' in the MachineClass and instead set
+'aliases' in the AliasedClass.
 
 Reviewed-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
 Signed-off-by: Daniel P. Berrangé <berrange@redhat.com>
 ---
- system/vl.c | 24 ++++++++++++++----------
- 1 file changed, 14 insertions(+), 10 deletions(-)
+ hw/s390x/s390-virtio-ccw.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/system/vl.c b/system/vl.c
-index 7624de9cfdc..e42d8ef28bf 100644
---- a/system/vl.c
-+++ b/system/vl.c
-@@ -843,19 +843,22 @@ static bool usb_parse(const char *cmdline, Error **errp)
- /***********************************************************/
- /* machine registration */
+diff --git a/hw/s390x/s390-virtio-ccw.c b/hw/s390x/s390-virtio-ccw.c
+index eafb603f3e0..3e14df4800f 100644
+--- a/hw/s390x/s390-virtio-ccw.c
++++ b/hw/s390x/s390-virtio-ccw.c
+@@ -52,6 +52,7 @@
+ #include "hw/virtio/virtio-md-pci.h"
+ #include "hw/s390x/virtio-ccw-md.h"
+ #include "system/replay.h"
++#include "qom/object_interfaces.h"
+ #include CONFIG_DEVICES
  
--static MachineClass *find_machine(const char *name, GSList *machines)
-+static ObjectClass *find_machine(const char *name, GSList *machines,
-+                                 Error **errp)
- {
-     GSList *el;
-+    g_autofree char *typename = NULL;
+ static Error *pv_mig_blocker;
+@@ -995,9 +996,18 @@ static const TypeInfo ccw_machine_info = {
+     }                                                                         \
+     type_init(MACHINE_VER_SYM(register, ccw, __VA_ARGS__))
  
-     for (el = machines; el; el = el->next) {
-         MachineClass *mc = el->data;
++#define DEFINE_CCW_MACHINE_ALIASES_LATEST(...) \
++    AliasedClass *alc = ALIASED_CLASS(oc); \
++    static const char *const MACHINE_VER_SYM(aliases, virt, __VA_ARGS__)[] = \
++    { \
++        MACHINE_TYPE_NAME("s390-ccw-virtio"), \
++        NULL, \
++    }; \
++    alc->aliases = MACHINE_VER_SYM(aliases, virt, __VA_ARGS__)
++
+ #define DEFINE_CCW_MACHINE_AS_LATEST(major, minor) \
+     DEFINE_CCW_MACHINE_IMPL({ \
+-            mc->alias = "s390-ccw-virtio"; \
++            DEFINE_CCW_MACHINE_ALIASES_LATEST(major, minor); \
+             mc->is_default = true; \
+         }, major, minor)
  
-         if (!strcmp(mc->name, name) || !g_strcmp0(mc->alias, name)) {
--            return mc;
-+            return OBJECT_CLASS(mc);
-         }
-     }
- 
--    return NULL;
-+    typename = g_strdup_printf("%s" TYPE_MACHINE_SUFFIX, name);
-+    return aliased_class_resolve(TYPE_MACHINE, typename, errp);
- }
- 
- static MachineClass *find_default_machine(GSList *machines)
-@@ -1572,11 +1575,14 @@ static void machine_help_func(const QDict *qdict)
- 
-     machines = object_class_get_list(TYPE_MACHINE, false);
-     if (type) {
--        ObjectClass *machine_class = OBJECT_CLASS(find_machine(type, machines));
--        if (machine_class) {
--            type_print_class_properties(object_class_get_name(machine_class));
-+        Error *local_err = NULL;
-+        ObjectClass *machine_class = find_machine(type, machines, &local_err);
-+        if (local_err) {
-+            error_report_err(local_err);
-             return;
-         }
-+        type_print_class_properties(object_class_get_name(machine_class));
-+        return;
-     }
- 
-     printf("Supported machines are:\n");
-@@ -1696,10 +1702,8 @@ static MachineClass *select_machine(QDict *qdict, Error **errp)
-     MachineClass *machine_class = NULL;
- 
-     if (machine_type) {
--        machine_class = find_machine(machine_type, machines);
--        if (!machine_class) {
--            error_setg(errp, "unsupported machine type: \"%s\"", machine_type);
--        }
-+        machine_class = MACHINE_CLASS(
-+            find_machine(machine_type, machines, errp));
-         qdict_del(qdict, "type");
-     } else {
-         machine_class = find_default_machine(machines);
 -- 
 2.56.1
 
