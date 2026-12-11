@@ -1,119 +1,95 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B925D606A31A
-	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 10:45:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0C3A606A31A
+	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 10:51:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=tA4VpmFt
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0ecejZ/H
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xby7X-0000hy-NC; Fri, 11 Dec 2026 05:44:59 -0500
+	id 1xbyCx-00036S-SN; Fri, 11 Dec 2026 05:50:37 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xby7W-0000he-Jv
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 05:44:58 -0500
-Received: from mail-yw1-x1136.google.com ([2607:f8b0:4864:20::1136])
+ (Exim 4.90_1) (envelope-from <jeuk20.kim@gmail.com>)
+ id 1xbyCk-00030T-Vt
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 05:50:23 -0500
+Received: from mail-dy1-x1330.google.com ([2607:f8b0:4864:20::1330])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xby7U-0005ME-Rd
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 05:44:58 -0500
-Received: by mail-yw1-x1136.google.com with SMTP id
- 00721157ae682-8b4e2fcc300so7783347b3.2
- for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 02:44:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796985895; cv=none;
- d=google.com; s=arc-20260327;
- b=b8+jzLQvYe2+HWfLhMvj7uK8dJF3hNvAa5ZYdf6akQn4G74QPazrInW951mQcEihBU
- XkRRid8+Vl+CY9uqwgTE9i9r1nW5KZPFpExIFaCfvmnmCYK/4p+CiAluJmZyaKiMwQ7P
- sucq3m1Lt1QhSOHVh4nyTnRFwRVz7CSV0nh9h8rhzOQJW/w8i5TIkm04xbnui0aVdJXv
- VivMxlbjQIoBGIJdPuHjW/VyQ0UbMOCOyPBROwsawqS2oQiZjwM9btOY3PZ/CaodIu8E
- olj6iDa/a3IxfwGC8MZw2kbQRnv+h38tVsu3fdo5zW6UsXZq8+OMowYF7Hi0Iwd4QgMq
- P0PA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=3tkCFJ/7XI6rQv3y8Au/USBdq5jaWwcync7srqs0QUg=;
- fh=rL2eurF4iZbDnqRUGlPAUA6MCcDOxlfAOyFEq+nclI4=;
- b=lOLyQWh22i0+YYqlW6fB/1en1wa52ovA3gbjUgzIxyyM4i2kfh7+mQK2rjFX7Qs6aE
- MkB7ZmquJ2RXyGn7X1jpf4QJ33iAn06fqh0P4GMbZruWOUGSL3WKlByF0hteloxE1VAs
- s7KRzT885wVFjA4/6UzspHSqTkC3REGGMwkFmD0NLGSm97in55kD6tL6Ljq9JJlR+Pr0
- vUF3rt63A0vKy7c6oyelBCYyceRHE0r0FNBfQ99T8UHMFIKBLdKkc6XVxXWHh5PFpEiM
- 4pC4NwVvos7DdFgazIbOQYrBxCbNmTuaWk8tLpozkiGE/FucQMDt8tEkhAWpC0wqEMMN
- O2SQ==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ (Exim 4.90_1) (envelope-from <jeuk20.kim@gmail.com>)
+ id 1xbyCj-0005Xg-0j
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 05:50:22 -0500
+Received: by mail-dy1-x1330.google.com with SMTP id
+ 5a478bee46e88-3874cf36e63so1096736eec.0
+ for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 02:50:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796985895; x=1797590695; darn=nongnu.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=3tkCFJ/7XI6rQv3y8Au/USBdq5jaWwcync7srqs0QUg=;
- b=tA4VpmFtkYXr2uTnEaDrIGLSviCm+y854zRdwKWZLGWi7a1P64FHgttFY6x6WU9wAp
- zO189J9s/wgJd7L0nj8bYHlb3aIDOtDSDcdImH4969XAMzqDxiEO6LkctOxjkLJCPMXW
- g4ErKQxD9m5Rjl9HyLDWxC919v1f1OcF55xsEBOPkhBk4YAilYPoHA6F014BRWIh7m6U
- NmfV+9keE9ChP0aNDyTOw7ZJbL5QQR3rJ2HIl3+zH9ToOYgVOrHQwMcacVvdeu4Fpld6
- bTQYklYKOGi32x5IyY4EHy9R5PlxjAiiAJ8sLs0bivNpf/vWU+0fJwAjJUzjkB/erd96
- xGEA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796985895; x=1797590695;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ d=gmail.com; s=20260707; t=1796986219; x=1797591019; darn=nongnu.org;
+ h=message-id:date:references:in-reply-to:cc:to:from:subject
+ :content-transfer-encoding:content-type:mime-version:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=3tkCFJ/7XI6rQv3y8Au/USBdq5jaWwcync7srqs0QUg=;
- b=Xffd9BorGF2CiGS8R1ixhbCHM0lSuF6lkhbA9nbOhPgFv6Z+yA6T0ZFoXx/VbTCPoI
- KFdKR1b/qbWM3sThs2kzQRi4Izeas9zUPs56T1bT9AevWLYidndHhsYERQbsbFvxk5QP
- ylf4/h/2V/nssmeuEM3+ZGutC1tTlY8Pl5ucWV8PBqg4GbYDtAKnt41InUtqKvIL7rr8
- 78qgOxF0dlb8s6acPYPynxXTBaz06Ry7a5GxRI1EmSu8O61wdKhyY1N47HEm5ZnEe1+d
- 5PTSyi6fJRTRAekZhvh9AsQ1MV7A5oUXXjA6l0aR3y+2CXjpLFZzE5oJfzrrh0vdgdWu
- hqcg==
-X-Forwarded-Encrypted: i=1;
- AL+hErGLRIhthGwdL3WKFruFb4t7wdbN8Tq27MjFOvO4Wt4DUQwhxc+8X1d2wZEllQRGX7cLL0XmCpwQkTKr@nongnu.org
-X-Gm-Message-State: APuU4Z8o5KCYiPca6oGgdBNwdjYn0/uXvfyCcrRfsMGZOEvvZc2QCgwp
- S0qWzL0KWKljtRBG+zqbZyzoE1zqoPfa/KywZ7ZYNYUpVMhMOrPew6/KdFu7R4XM/CafX/PJYnJ
- 0NJ5L3chxV02M9QCWn1xMlifvlGeK23Pm+9fnwr2xcA==
-X-Gm-Gg: AZFdTZcCDUtdlj5vcxzR4C5cIxYwPymMQXFGlV+89Vzd7YPNYOwS07MpeRYVI4Nf1HQ
- z2nVvFbN/zF66uLFNWDP/UUhoYesnJI5HAuHtcuuWBdCe3Az3I3gx+RAwWQpvPaF3ce1gejXQIj
- 2upEdZc44ZvmAEyLoW0AD0iJHTLAhcZ3yxTyfAkdZOhiWKseI/p5nSuR5QJ5aET2iD84UvOGX46
- NF69m03Uji5uWtmPvI2Ei3/JHyXxoT2oSiZXJAacTMYUyDdnANRNTqsJlgFKiCfhSJ38m5r7QRv
- n5b0KhXaKYFgCvDElJG9FY08DyvMiOVOhA9UwNHAR+kmT0dkeogsDgw1Q60xeJ0W1FJBDcwCvS4
- lIhOzcBkF50ynkLtRLZ5VkMKuiphiLXWsRWVUI4i0Y7R1+Vau6FLjmnzON9SDp4sUrsJFS1d53f
- 6QyJHQF5Ah6MIens+ujpeb
-X-Received: by 2002:a05:690c:e:b0:8b7:5e5c:6d77 with SMTP id
- 00721157ae682-8b75e9a0838mr10302527b3.1.1796985895040; Fri, 11 Dec 2026
- 02:44:55 -0800 (PST)
+ bh=F1eUQ+GddJmWw+maAAYLP1174w+2i1nLRM6z9oeMuks=;
+ b=0ecejZ/HDxf9UjkeIpMR9J5+DVUgLG4cBtgiwZ0GN7PbIeG9U9p89gIk+lSbbpAA4H
+ +R7ktwwaCi2+pQIXnjNu9Ry7NNrUUbnzDNaodTn6NySzsG5etETa2evkHnXKheLGoiIt
+ eVN96N0lkI6h+c0SjDpmwUx/MHliFSDz9U4+5aAduyca1NcegT0puSNFkQjj0rRFNHmp
+ 4knegszkPFbmEUxrzW1xl7eDzcjWYc583mV4CnOk7kYdkd8PoAnkrhJUpHMyG2FjcUF/
+ HQIgWCWdZBRNda32eo+Ooqqd9grzUVfaJR7xs2Efk/vPGxTz9gX6hKzU9o8uzXC64Wd0
+ hyzg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796986219; x=1797591019;
+ h=message-id:date:references:in-reply-to:cc:to:from:subject
+ :content-transfer-encoding:content-type:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=F1eUQ+GddJmWw+maAAYLP1174w+2i1nLRM6z9oeMuks=;
+ b=AVXWbOi/HhvrbvK6CR826jVTyQAraaBlSdqX6K5IYoLYRN42YDorpnK4H/QHDygGnl
+ 2ocPflXt3IsPeSuA/WLrFVrG1JnIr9TeLOF5q3KKcpruPzyJl7JL2RTuX8x3hs76rcf8
+ jtyldR5Pkorw7ijLr3WO0EEb9rjlRNCaKeH/SM5UZs96rb7XG3QGxX5p9ur5BXEFwtMW
+ ASJ0ughEjqX6Cq+GsgJYYiVWWpHlhnCZpoyM5zfGSYaNfFFMqTLc2WgsfA4qvVo88agi
+ f85fkgMXqXliqJccqm/hDEnl72Kz2dlOJ8OCFwLL8M7cCOksdAez0yirr9Kn1Wl6Nxe5
+ HsKg==
+X-Gm-Message-State: APuU4Z8cIyPv+c5sYO4q32fu6ZbCb55rxNUk5lRtI5YYNKijdZSfBtul
+ ybu4q/+78W60/e0y4tzreI8em+OuzXNGiN7gPHn1lxqcbLvK3cuGDqHx
+X-Gm-Gg: AZFdTZeyXDQ8iMASF9+hcVCqfCte4dXkuoFIbaDRyytRHAvMmssljb6Nu14VhclOYM1
+ lgxopgKSPEEmEadZSkhibwWSDrww+DIXFlIL2vJ39CSzZ9iH+JpzKp0as61acZZZYLmRxVGwY5U
+ 3nmJWXrn8BSefvJ3UgDYZ0RWPNGqxEP+/ZBMkj4amPq+Vc553oL5L7ElJcRABWeruYzoLBYciTq
+ voWX3/8cIN+087pI/h92puMv4z+6RLPZNMpZ7nCn2BRe1tecB1Az3/Ndhsx9ZfMu7CoNhkUYugw
+ Va0OoEiN94GLo+nUUDxBQPMASGolg53vD5ofnPkc5lG1fJE78jG4iEE+OXJuhE2zLwOtBr02Z6l
+ zvpXDOTm8FRYXCpaGCjJuYGdyIjP5XlDZUO9uKfQXyu14TiAp57p1B0hLx8VkjkEj2PEGARIBa3
+ h3cYmzCEy4VN0697XvW2UON5v4Nl5ou5yst8wvnm4e80wOvIYA/VfdsdN7qroJSHMSHRFzDCZ6i
+ 43ocVdpbPKLYP7EJi2BSqIp7I28XDVCToS+15mG2ql54EoaH4YjN4Fa7Scm5nxK92vQUagfanKi
+ +dMC1cnEH/MbHlFtA1eWcqyLmDQ9HO9JwJ2asOSXVQHK/3SkPWCSHIeC9biDHg==
+X-Received: by 2002:a05:7301:4902:b0:386:fbc1:95ca with SMTP id
+ 5a478bee46e88-389e3683ff2mr2074852eec.33.1796986219133; 
+ Fri, 11 Dec 2026 02:50:19 -0800 (PST)
+Received: from [127.0.1.1] ([211.226.54.223]) by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-389e773cf8dsm4626229eec.4.2026.12.11.02.50.16
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 11 Dec 2026 02:50:18 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261208225801.1458801-1-pierrick.bouvier@oss.qualcomm.com>
- <7f076af9-6ec4-4df2-a88d-204a279f77e0@nutanix.com>
- <CAFEAcA-9Gt=a1cas_mi0dbdMDs3Ufis4C1xNWJR7qTVDMo+w9g@mail.gmail.com>
- <a6480ecb-4dc5-4ee3-8a3b-01ec0944cede@nutanix.com>
- <CAFEAcA-RwaL7ZW1GYXFWCobLJjnF_qSAY-icjF0enoXPfqVpwQ@mail.gmail.com>
- <bed08533-0ce8-42dc-a327-f1fd4dab8103@nutanix.com>
- <fa15e985-a858-4aa9-9001-7f121d41f333@oss.qualcomm.com>
- <b2b90761-95d2-4336-a46c-a0beee712cc8@nutanix.com>
-In-Reply-To: <b2b90761-95d2-4336-a46c-a0beee712cc8@nutanix.com>
-From: Peter Maydell <peter.maydell@linaro.org>
-Date: Fri, 11 Dec 2026 10:44:43 +0000
-X-Gm-Features: Aa3M54pR6kSqPF_HRBHa9dBusfIMs__5T_W7ysvJ-Nx44LPfgJOFudT5Sea8bDM
-Message-ID: <CAFEAcA8yJ9n723oXWqM7OkQXxt3J2jTuDLGy9-fDNC8-aFXyUg@mail.gmail.com>
-Subject: Re: [PATCH 00/15] heterogeneous: remove address_space_memory from
- hw/dma
-To: Mark Cave-Ayland <mark.caveayland@nutanix.com>
-Cc: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, qemu-devel@nongnu.org,
- Chao Liu <chao.liu@processmission.com>, 
- Richard Henderson <richard.henderson@linaro.org>, 
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>, 
- =?UTF-8?Q?Philippe_Mathieu=2DDaud=C3=A9?= <philmd@oss.qualcomm.com>, 
- Paolo Bonzini <pbonzini@redhat.com>,
- "Edgar E. Iglesias" <edgar.iglesias@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1136;
- envelope-from=peter.maydell@linaro.org; helo=mail-yw1-x1136.google.com
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 2/2] hw/ufs: Add minimal model for M-PHY TX/RX FSM states
+From: Jeuk Kim <jeuk20.kim@gmail.com>
+To: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+Cc: qemu-devel@nongnu.org, Jeuk Kim <jeuk20.kim@samsung.com>, 
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, 
+ Kevin Wolf <kwolf@redhat.com>, Hanna Reitz <hreitz@redhat.com>, 
+ qemu-block@nongnu.org, mps@arvanta.net, tgamblin@baylibre.com, 
+ j-young.choi@samsung.com
+In-Reply-To: <20261129-ufs_fixes-v1-2-cd67a74b1ae3@oss.tenstorrent.com>
+References: <20261129-ufs_fixes-v1-0-cd67a74b1ae3@oss.tenstorrent.com>
+ <20261129-ufs_fixes-v1-2-cd67a74b1ae3@oss.tenstorrent.com>
+Date: Fri, 11 Dec 2026 19:50:08 +0900
+Message-Id: <179698620828.134616.2945254350226742377.b4-review@b4>
+X-Mailer: b4 0.17-dev
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1330;
+ envelope-from=jeuk20.kim@gmail.com; helo=mail-dy1-x1330.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
@@ -127,72 +103,100 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 10 Dec 2026 at 21:59, Mark Cave-Ayland
-<mark.caveayland@nutanix.com> wrote:
-> I do understand the aim of this series is to completely remove
-> address_space_memory and physical_memory_{read,write}, and I also agree
-> this is a good thing. The part I was querying above was this part in
-> Peter's reply:
+> Add a minimal model to track the M-PHY TX/RX_FSM_State so DME reads of
+> it return a value other than 0 (DISABLED). The following 3 states (along
+> with transitions between then) are modelled: DISABLED, HIBERN8 and SLEEP.
+> 
+> Some Linux drivers poll TX_FSM_STATE regularly (before/after
+> hibernation) and expect to see something other than DISABLED. This
+> spams the dmesg logs with prints like this. This patch gets rid of these
+> prints.
+> 
+> [   25.827278] ufshcd-spacemit c0e00000.ufshc: ufs_spacemit_check_hibern8: invalid TX_FSM_STATE, lane0 = 0, lane1 = 0
+> [   25.827327] ufshcd-spacemit c0e00000.ufshc: ufs_spacemit_check_hibern8 error
+> 
+> Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+> ---
+>  docs/system/devices/ufs.rst |  8 +++++---
+>  hw/ufs/ufs.c                | 14 ++++++++++++--
+>  hw/ufs/ufs.h                |  1 +
+>  include/block/ufs.h         | 10 ++++++++++
+>  4 files changed, 28 insertions(+), 5 deletions(-)
 >
->  >>> This is because you don't
->  >>> know if the object you're passing the MR to is going to directly
->  >>> use it as its target for doing DMA, or if it's just using the MR
->  >>> and assembling more things into it and passing it on (like what an
->  >>> SoC does).
->
-> Specifically the question is what are these SoCs doing which means it
-> isn't possible to pass in a (mostly shared) AddressSpace and simply
-> dispatch the access via address_space_write() and address_space_read()?
->
-> The suggestion above is that each MMIO-mapped device requires a unique
-> AddressSpace due to some dynamic memory region mappings that are being
-> implemented somewhere in a SoC. A device on a PCI bus can already manage
-> this using various QEMU IOMMU APIs on the shared PCI AddressSpace, so
-> I'm curious to understand why the SoC world is different here.
+> diff --git a/docs/system/devices/ufs.rst b/docs/system/devices/ufs.rst
+> index c493806d53..7f3dc0e5ff 100644
+> --- a/docs/system/devices/ufs.rst
+> +++ b/docs/system/devices/ufs.rst
+> @@ -80,9 +80,11 @@ Limitations
+>  ===========
+>  
+>  * UniPro and M-PHY are not modelled. Only the UIC commands needed for
+> -  link startup, DME attribute access and hibernation are handled; DME
+> -  reads return fixed values, and DME writes, power mode changes and
+> -  hibernation do not change any link state.
+> +  link startup, DME attribute access and hibernation are handled. Most
+> +  DME reads return fixed values; and DME writes, power mode changes do
+> +  not change any link state. M-PHY FSM state is modelled with 3 simple
+> +  states (DISABLED, HIBERN8 or SLEEP) and DME reads for this return
+> +  the current state.
+>  * Only the ``QUERY TASK`` and ``ABORT TASK`` UTP task management
+>    requests are supported; other task management functions such as
+>    ``LOGICAL UNIT RESET`` return ``TASK MANAGEMENT FUNCTION NOT
+> diff --git a/hw/ufs/ufs.c b/hw/ufs/ufs.c
+> index 4a5b07b102..cfb449cf7a 100644
+> --- a/hw/ufs/ufs.c
+> +++ b/hw/ufs/ufs.c
+> @@ -394,12 +394,16 @@ static void ufs_process_db(UfsHc *u, uint32_t val)
+>  }
+>  
+>  /*
+> - * Return canned PA layer attribute values. The emulated link has no PHY, so
+> - * these are purely declarative: u->params.num_lanes in HS-Gear 4, FAST_MODE.
+> + * Return canned PA layer attribute values, except for M-PHY FSM state
+> + * which is tracked by u->mphy_fsm_state. The emulated link has no PHY,
+> + * so these are purely declarative: u->params.num_lanes in HS-Gear 4, FAST_MODE.
+>   */
+>  static uint32_t ufs_uic_dme_get_value(UfsHc *u, uint16_t attr_id)
+>  {
+>      switch (attr_id) {
+> +    case UFS_ATTR_MPHY_TX_FSM_STATE:
+> +    case UFS_ATTR_MPHY_RX_FSM_STATE:
+> +        return u->mphy_fsm_state;
+>      case UFS_ATTR_PA_AVAILTXDATALANES:
+>      case UFS_ATTR_PA_AVAILRXDATALANES:
+>      case UFS_ATTR_PA_CONNECTEDTXDATALANES:
+> @@ -430,6 +434,7 @@ static void ufs_process_uiccmd(UfsHc *u, uint32_t val)
+>          u->reg.hcs = FIELD_DP32(u->reg.hcs, HCS, DP, 1);
+>          u->reg.hcs = FIELD_DP32(u->reg.hcs, HCS, UTRLRDY, 1);
+>          u->reg.hcs = FIELD_DP32(u->reg.hcs, HCS, UTMRLRDY, 1);
+> +        u->mphy_fsm_state = UFS_MPHY_FSM_SLEEP;
+>          u->reg.ucmdarg2 = UFS_UIC_CMD_RESULT_SUCCESS;
+>          break;
+>      case UFS_UIC_CMD_DME_GET:
+> @@ -457,11 +462,13 @@ static void ufs_process_uiccmd(UfsHc *u, uint32_t val)
+>      case UFS_UIC_CMD_DME_HIBER_ENTER:
+>          u->reg.is = FIELD_DP32(u->reg.is, IS, UHES, 1);
+>          u->reg.hcs = FIELD_DP32(u->reg.hcs, HCS, UPMCRS, UFS_PWR_LOCAL);
+> +        u->mphy_fsm_state = UFS_MPHY_FSM_HIBERN8;
+>          u->reg.ucmdarg2 = UFS_UIC_CMD_RESULT_SUCCESS;
+>          break;
+>      case UFS_UIC_CMD_DME_HIBER_EXIT:
+>          u->reg.is = FIELD_DP32(u->reg.is, IS, UHXS, 1);
+>          u->reg.hcs = FIELD_DP32(u->reg.hcs, HCS, UPMCRS, UFS_PWR_LOCAL);
+> +        u->mphy_fsm_state = UFS_MPHY_FSM_SLEEP;
 
-Consider a simple board model with a few devices, and an SoC
-object which also has some internal devices. To create this
-the board model creates a MemoryRegion, and adds its devices to
-that. Then it passes that MemoryRegion to the SoC. The SoC creates
-a container MemoryRegion, which has its own devices in it and also
-the board's MR, so it see can both lots of devices. Then it will pass
-that MemoryRegion to the CPUs; where it has devices that do DMA it
-will pass the MR to those as well. Or perhaps those DMA devices
-don't have the same view of the world that the CPU does; in which
-case it can construct a different container MR to build up the
-view of the world that those devices need.
 
-If the board passed an AddressSpace to the SoC, we couldn't do this,
-because the APIs for "make this MR visible at this address in
-this other MR" are all operations on MemoryRegions.
+Could HIBER_EXIT report STALL? PA_PWRMode is fixed at FAST_MODE,
+and SLEEP is the low-speed idle state.
 
-In theory we could say "I know that this specific device doesn't
-need to do any extra manipulations to construct its view of the
-world, so we could pass it an AS" versus "this device is going to
-be adding extra mappings first so we must pass it an MR". But that
-then means that the code creating and assembling devices needs to
-care about "some of these want MRs and some of these want ASes",
-which is awkward (and now the board or SoC code needs to also
-construct AddressSpaces sometimes even though it doesn't care
-about doing anything with them).
-
-It's awkward because that's not how the design is intended to
-work: the expected approach is that we assemble the view of the
-world using MemoryRegions, and it's only when you really know
-that you're going to be generating memory transactions and you
-need the APIs for "I am sending memory transactions into this"
-that you create the AddressSpace from the MemoryRegion that you
-want to deal with. The AS is essentially a view into the MR data
-structure, that provides the operations you need for that in
-an optimised way.
-
-thanks
--- PMM
+-- 
+Jeuk Kim <jeuk20.kim@samsung.com>
 
