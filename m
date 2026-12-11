@@ -1,139 +1,111 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97158606A31D
-	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 00:13:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 436B2606A31A
+	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 00:21:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ub5I81DI;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=En9xlJnJ
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=a59iMo4I
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xboGL-0003Yy-RI; Thu, 10 Dec 2026 19:13:27 -0500
+	id 1xboNG-0006dv-G5; Thu, 10 Dec 2026 19:20:34 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xboGB-0003XU-GU
- for qemu-devel@nongnu.org; Thu, 10 Dec 2026 19:13:16 -0500
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xboG9-00088y-SS
- for qemu-devel@nongnu.org; Thu, 10 Dec 2026 19:13:15 -0500
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BB0722V3930743
- for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 00:13:12 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:message-id
- :mime-version:subject:to; s=qcppdkim1; bh=RiJ9LSohPefhgshwOHrSLg
- VGR865gChLPTPK05p2KBo=; b=Ub5I81DI09RaXQRwXRgxMffgZfFTNHZcPjh8mI
- jBJOIAie6Zqf0Sr83U4F4hp2DIW1FrD1JFX7jq9O/kUvvTAgqIimAdW8zy7dGGYW
- aKFYRxt0fioNpNcd/HzhunZzNpsxiZ/RCvybrE9AOEvy3wzq/+8gvXr+mESDRQ+W
- Q/jvRyu7P+tRuKETj7vVyz00Pi1YPJJSnnBzSQHUcQZ1gShp3Qm8fk/P00OmHy1M
- iZtBsg9WUDh4Kwt+un/9unugNJFUI4PrBRnPseSQcMqUR/LcJQL9rsgBe4SRVuT5
- 5KtuG3jZEQFEW0w4W2GFpPqHOQDGn2dNcYW4woN6fA3FOkXw==
-Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com
- [209.85.160.199])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg6bp80ms-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 00:13:11 +0000 (GMT)
-Received: by mail-qt1-f199.google.com with SMTP id
- d75a77b69052e-55d32f54d21so5740331cf.2
- for <qemu-devel@nongnu.org>; Thu, 10 Dec 2026 16:13:11 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <mohamed.mediouni@linaro.org>)
+ id 1xboNB-0006Yq-63
+ for qemu-devel@nongnu.org; Thu, 10 Dec 2026 19:20:29 -0500
+Received: from mail-oo1-xc2e.google.com ([2607:f8b0:4864:20::c2e])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <mohamed.mediouni@linaro.org>)
+ id 1xboN7-0000MM-NK
+ for qemu-devel@nongnu.org; Thu, 10 Dec 2026 19:20:28 -0500
+Received: by mail-oo1-xc2e.google.com with SMTP id
+ 006d021491bc7-70b875f6f1fso514310eaf.2
+ for <qemu-devel@nongnu.org>; Thu, 10 Dec 2026 16:20:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796948424; cv=none;
+ d=google.com; s=arc-20260327;
+ b=rHk/AIJGH/+Ig4tzDK9DFDxvkYvMZK6vUEtGY3bx3IYu27gLUgGLnRGBUGF59xGcN+
+ zWKjvFyaUCKtf9EpzTGn0LA4htq3KuFuP6OiReNnII26YIFVCGGYrGpjKdC4bCrmJHSq
+ HnhWsPOTqFPaGoi/0QWJDKyNHpdFg0fYPXxxT4+q/2SfTjkbYYp55l6OBLhre+CH5yky
+ OwI+m/Uu74zDnUYpb5dASRfZw79gRfI2MTvj+9a9sVOfq2t6qtJZm11bnRjXHhqZ/JDf
+ FYq3HHhF0jnP6ILSPuWo5xP9DJQ8WYdlvcAkXSFOeTwhrcHXa+B+1UcvSgWHxUN+9a7b
+ zpHA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=X4tulbJQ551zPBsabhljMs+ihBXmh4/mDjHTPmowRR4=;
+ fh=sOJL0yHTEuDA5sMAM8rteuQBki1q/PG2V+5lXTORPQA=;
+ b=MK3h3C0/mC52rniuj4XgGOpIwNR1/vTRcCNokJlaZCI3d4u/to1074pqCv00ePAsj3
+ Qm7IvfBX0hC5W59fbiLDmejZuBd2FCWbv+n/kl84P/deJYWj5weytEYeFdvQVOntJIdR
+ RCb2KPiQTkFJ89zL0aI2u0CBRLzSPJzFZIqAsm+U7JKU5GhgOcWFxfK++Ts8dRHpDLGj
+ fGLyPGY5LfZDeiFxy/YXJd9fhOvJD8QRQLymR5rHR18ZVxQHCuDVKKCxWfYR2zjq6iVo
+ WGMsodrRPd6QgVPpkWAxr0s92XOKuSTNJCebzLne4I7yED5AUryWy33dHV2onvkVXYio
+ +Tvg==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796947991; x=1797552791; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=RiJ9LSohPefhgshwOHrSLgVGR865gChLPTPK05p2KBo=;
- b=En9xlJnJ1YHFzGhpTaw26a6jtgnXfI1MlkUFzLikNcS6nadJLVH+T8hknrO/x+XjNh
- ezozPqPdDlLPzPHCbXGFCXFVvE4n80NMoBVCya71ZdNQ4ut04wtQt4sWnlanK9sZD/CZ
- azeMRqrjQgAtXBVKuPzdcBfBQrPPN56nU4c4LS8zHp5c7iSQMVRx5MN+gXr7/ElIfQ25
- 4DNH+CCQDDQgdJopxxno5+WtHkmaMTBATMFaFJZOLhwykfLICHc/37ITYMpiMN28VDwa
- yhFuHA99+Z0KHLLq8d6XBLZ7ANsgG+pvVe5vWntHi6KpGLGtXUycEX/ilhpUxcJXdZgl
- lb7g==
+ d=linaro.org; s=google; t=1796948424; x=1797553224; darn=nongnu.org;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=X4tulbJQ551zPBsabhljMs+ihBXmh4/mDjHTPmowRR4=;
+ b=a59iMo4ImlUcKbcCXE2TOywJGnN8WpJKPMT/MwE+R5UgIqIVQP8a1WOEPaA7BGP9p/
+ jaiRcGAeKa1AXJyafIOk7OL7JpMq/01Lk01dpxJzUNdjV8IVgi6RXX49xlu1pvJANrHF
+ /GDkeErvGizvKCyg9ov554Uwcrmeg5CAxc+Kxo+3sDholEEqLIEXFCW5NpB0CNVJvihC
+ rZC1c9CDb/+C3j2wrqjLm+bf6aLkV2P9glDoW/5k/MZ0XoN7d6rfIjO0dnUWZebQEMHE
+ 2ar9k+q/D/im8VFRe/y2lDbQ6uAqqc39FsxDeNHB6R24y/0ZbBq6YowXUTLttFem6CoF
+ f8hg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796947991; x=1797552791;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=RiJ9LSohPefhgshwOHrSLgVGR865gChLPTPK05p2KBo=;
- b=Z7bhxgPCEGAjC6RaGDmNphEjmrCfAIdTSuxrzJmRciRV6ySijt2o7XdbxVYtDgW+1N
- hV1bf9zI47V0W25VqRT8sI7rb+lsFT2ILBe24aYY58ZZi24hVR5SdMuTWpeBq7SHzy3M
- hDtozgkQgFlv6porNG7AsPA4akB09dPw5lB/BA7Lh8RLi7EKNBCnJUNq5Vvu98kcILXj
- XCoohrpVGHSmiV9JbCefAi+ABcZqlvQAYnikQXgK/LsmPBSXwExum9kZuA+IeJeWiNTz
- d8LGT4+9djzR66t9XVBuKJRW5sqMkUhjigBPR/7vbDi4KCRzywhQ4TwK19kSGMNlqaMX
- Kjfw==
-X-Gm-Message-State: APuU4Z+j0GKyvE7OY2VyaopHiGcaYiPE8ICF0qiM+gqQv/5cs5/7GFt3
- tI0EaJ09vYF7qdfAoFe2hivnKzp7FcK0MvrUYGel8Q6Fb3fxr4l5EqtK5WIkWNBj4nFSh8BZx2P
- Oo3NwtEF3Tq6XsV7V/yWfCWwId583yYe2fzT12k3fp34yGCWepaXQnT46MZ3HOFBZkqfm
-X-Gm-Gg: AZFdTZcgrxiCZksDaVrWCQu4abOW6eFIbUxvJtjQElYG8yfgdsEWXBeGKSXtMjJvekP
- Dd29IN4eCoRG8ZmDQO5RAylCMxDh41HNoKmWn2GNupQi4klG7Y+pxKjJ2mxRp7EL16dZY1zVizK
- F+Pe+r3pkOqAhwDOFUWHiPsg7G4LMNUzgBjPnkzEzASLJOs6kZblzsnIJO1JrOVB7q9bKZzHgXf
- k24t4HrujdVY3fU9QuQ18nd1vZ3LUjiCTppJ1QvVuD/5ecmTgwG2eNu6CLNJwgFhAb2Q+i6KJEj
- ya7yH2hx/Uh8PStSxqKKAnjr07p4tng8FjGDWhtYMop+YAtYp6hxBE+M2TD8mclqUZiz0qmLP5x
- /4s3A0r0ha2fADs9pOzUthXxsNgeVZI80+e3UL/JoglHTVL6j8QNMQ20W9QRV0V4dK4UiJ/mj/T
- cmuRIOnTfVvQovreDrnllpWWGZ
-X-Received: by 2002:a05:622a:44d:b0:55d:2e31:88fd with SMTP id
- d75a77b69052e-55e98fb34b2mr23566981cf.2.1796947990632; 
- Thu, 10 Dec 2026 16:13:10 -0800 (PST)
-X-Received: by 2002:a05:622a:44d:b0:55d:2e31:88fd with SMTP id
- d75a77b69052e-55e98fb34b2mr23566501cf.2.1796947990179; 
- Thu, 10 Dec 2026 16:13:10 -0800 (PST)
-Received: from localhost.localdomain (pmd666.hd.free.fr. [82.67.153.177])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc2a4d7a70sm5407895e9.14.2026.12.10.16.13.08
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Thu, 10 Dec 2026 16:13:08 -0800 (PST)
-From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-To: qemu-devel@nongnu.org
-Cc: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>,
- Thomas Huth <th.huth+qemu@posteo.eu>
-Subject: [PATCH] tests/functional: Remove shebang from qemu_test/ports.py
-Date: Fri, 11 Dec 2026 01:13:07 +0100
-Message-ID: <20261211001307.4006-1-philmd@oss.qualcomm.com>
-X-Mailer: git-send-email 2.55.0
+ d=1e100.net; s=20260707; t=1796948424; x=1797553224;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=X4tulbJQ551zPBsabhljMs+ihBXmh4/mDjHTPmowRR4=;
+ b=osNfaVh5RA7k/IPPqkifT1WjsAAzfSl3dS6IwLl1UlmqiLDo3Pa3fDZLpnldls9UmS
+ A9zVjVlclVfTZ5NobJ8QJTeoig6Tw+Ey5dVWz47hVjlQLVQCFuR3lgXumEkjgw75s/cJ
+ ZUPDaK4dbIrtmgE7gDpU8LPZa4NMh/OSfjNuxOSj58EVWmdNwWL7F+ERdLevS7y0I0uU
+ 3436UYf1SYRKhp06ASAeV0cFuHkl7jA2QBT77CVqk2erFyad0quFZBuWRfFfjTbqna7e
+ iPkdNFnyZ5MC9jSHttpXGmjAlZZVRh/Me5mVWKb3rh1OkHFVh8lJ1aWqbhW1OG5WLWNs
+ t4KQ==
+X-Gm-Message-State: APuU4Z8Fq2UH3XlIHGmqRTErkK11qZh7Fd06b1XZjIT7cFfz4+2Xj3ax
+ zsUD39rkLtrKkZgrjP9THmyDye1l8NbrMaiKfuSlM5kdJ3IoHxMSEP0m7ovoy9XzJXcbRiAs7Oi
+ Bc+vzbxJOY5gFYVchQDmTMArklhrCbL2M9nroxHnidw==
+X-Gm-Gg: AZFdTZcZ2riw4n0tmmyzDOviWsCnLMpQmFORLBWYXlLaUd3Bqy3VeydKc2mHcm4G4wN
+ VD0OYZvxmcwjHvwQeF3X1+NwQcBlluNur3IQMstCZNkZiN2cHWoGcJwNkFBNojF2oxP95ZoMCIX
+ RvNgjcuPBFSYA4DLaDxYKLJW8zjmMRjpv54+zQ1/MF1AjH/YhCiRkrnd7FPwC19sZn1ZME4Nh/R
+ vkkb3Ilm3QWi5wJEp6nmJg0QPbhW++0nkP4diIl6i97xL8rpegtSQamO4XPqCRMtYBvV0FIblGN
+ u8zoNgcfGhFF09H48zcIZC4idsxvBp9pC7oA2d7AxCzHD6hep4pYOeJtQ5DE5n5RSUiG4eEci2k
+ sMe8o5nf440wufQ9GhQ23TxNeXdQNC2pTLbF5IB7FguEL287ahDRnshI2XeK+0c42oEKDtMpO4O
+ 1b/IR5Lkbp3viTpzP9JDhwFcBu0WZ+6Cv/
+X-Received: by 2002:a05:6820:3090:b0:71b:7bb3:9443 with SMTP id
+ 006d021491bc7-71c4cf1c0c0mr606692eaf.19.1796948424024; Thu, 10 Dec 2026
+ 16:20:24 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAwMCBTYWx0ZWRfX3eYV6LvgXR9r
- gdzqlKWnZCGdjlkA/cm5f2pCBYF1haLyX+VcwGd+++v5YNAqYkWYPLQj1hXWPBVOO9I6iFk79b1
- yc8qQnUZHsuWqI5XUHZpedgP/RIL8kA=
-X-Proofpoint-GUID: 4kzktY_Sd7nXQIEoCkKyxnvwcQ76o4GX
-X-Proofpoint-ORIG-GUID: 4kzktY_Sd7nXQIEoCkKyxnvwcQ76o4GX
-X-Authority-Analysis: v=2.4 cv=f7Tdl+yM c=1 sm=1 tr=0 ts=6b1b4017 cx=c_pps
- a=WeENfcodrlLV9YRTxbY/uA==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=EUspDBNiAAAA:8 a=rPubDmqH_u3iTbpv80cA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=kacYvNCVWA4VmyqE58fU:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAwMCBTYWx0ZWRfX+aTQy7VvLzGr
- ViF1S7DfhXvtWdpymaOVmZFlrX74T/TT6lQLWfcqNcOUaGB3sfx5cRFc/vRaRmHayhrVYojjdmp
- tNQW1fb4Cw67Of6CfIA3Af2sizaJRssy0Z46Xrvv5DhtOAkPJ6uRw/PkTX6jDUTt0DH74ma00D7
- VzPiPTE/RVCK3mNrNlO3/X4dYkkyf/ZhYUMMPc92sad2Ylw90x9Q6nq+f9dCFP+MZhErNIovO3F
- WFIF6GPlJB9X5DrVwhDiVouP2w1/kzEYyI0gAjeKZTjIrHrbmdthtP63DNkCHcJvbTmNoTUpbzQ
- 7bRxUrTD9xpaEc9RGtg6B7WgXJZD3k2biu0JYOjQXZduGn2V8MqB28pXETIqcloXzELrdw7qu8n
- EFCLxCW/5pWzGgVH4eBI+QP3RYQe4vTqp83j8wCrbWCjsoCtuFlEwDMZuvgEyimDf37JOucDQcw
- 5j9vG+w6/9hqrSugDDA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 spamscore=0 suspectscore=0 bulkscore=0 impostorscore=0
- malwarescore=0 phishscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110000
-Received-SPF: pass client-ip=205.220.180.131;
- envelope-from=philmd@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+References: <20261207154607.18329-1-mohamed.mediouni@linaro.org>
+ <20261207154607.18329-7-mohamed.mediouni@linaro.org>
+ <9026f4d1-246d-4b3b-a211-a07d1271584f@linaro.org>
+ <CANB4M1i8t4d3_fj7KTkuFqUfVzyqRSDmu1VpQSV8n-n=vO=RLA@mail.gmail.com>
+ <43ea940f-8ddf-4b14-9850-7ad6c5f31cec@linaro.org>
+In-Reply-To: <43ea940f-8ddf-4b14-9850-7ad6c5f31cec@linaro.org>
+From: Mohamed Mediouni <mohamed.mediouni@linaro.org>
+Date: Fri, 11 Dec 2026 01:20:12 +0100
+X-Gm-Features: Aa3M54rfFTF7dlKqz32SBudXUOGdo6gjs9RAyVAXxxnHMVOThUXcD8UgVLX_XIA
+Message-ID: <CANB4M1h45ijGXbA6e5qFeQMcTL8dD7dhoama3YvcJR7OhW7fTA@mail.gmail.com>
+Subject: Re: [PATCH v3 06/10] target/arm: translate-a64: set BTYPE for b/bl
+To: Richard Henderson <richard.henderson@linaro.org>
+Cc: qemu-devel@nongnu.org, Peter Maydell <peter.maydell@linaro.org>,
+ qemu-arm@nongnu.org, Zhao Liu <zhao1.liu@intel.com>,
+ =?UTF-8?Q?Philippe_Mathieu=2DDaud=C3=A9?= <philmd@oss.qualcomm.com>
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=2607:f8b0:4864:20::c2e;
+ envelope-from=mohamed.mediouni@linaro.org; helo=mail-oo1-xc2e.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -145,33 +117,158 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The file is a module which is only imported: it is not executable
-and uses relative imports. It is the only one in qemu_test/ with a
-shebang, remove it to unify qemu_test/.
+On Fri, 11 Dec 2026 at 01:12, Richard Henderson
+<richard.henderson@linaro.org> wrote:
+>
+> On 12/11/26 11:04, Mohamed Mediouni wrote:
+> > On Fri, 11 Dec 2026 at 01:00, Richard Henderson
+> > <richard.henderson@linaro.org> wrote:
+> >>
+> >> On 12/8/26 02:46, Mohamed Mediouni wrote:
+> >>> FEAT_BTIE has BTI on PC-rel branches, add support.
+> >>>
+> >>> Signed-off-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
+> >>> ---
+> >>>    target/arm/tcg/helper-a64-defs.h |  2 ++
+> >>>    target/arm/tcg/helper-a64.c      | 31 +++++++++++++++++++++++++
+> >>>    target/arm/tcg/translate-a64.c   | 40 ++++++++++++++++++++++++++++++--
+> >>>    3 files changed, 71 insertions(+), 2 deletions(-)
+> >>>
+> >>> diff --git a/target/arm/tcg/helper-a64-defs.h b/target/arm/tcg/helper-a64-defs.h
+> >>> index a64bb67d00..c3e793927f 100644
+> >>> --- a/target/arm/tcg/helper-a64-defs.h
+> >>> +++ b/target/arm/tcg/helper-a64-defs.h
+> >>> @@ -131,6 +131,8 @@ DEF_HELPER_4(cpyfe, void, env, i32, i32, i32)
+> >>>
+> >>>    DEF_HELPER_FLAGS_3(guarded_page_check, TCG_CALL_NO_WG, void, env, i32, i32)
+> >>>    DEF_HELPER_FLAGS_2(guarded_page_br, TCG_CALL_NO_RWG, void, env, vaddr)
+> >>> +DEF_HELPER_FLAGS_3(guarded_page_b, TCG_CALL_NO_RWG, void, env, vaddr, i32)
+> >>> +DEF_HELPER_FLAGS_3(guarded_page_bl, TCG_CALL_NO_RWG, void, env, vaddr, i32)
+> >>>
+> >>>    DEF_HELPER_FLAGS_5(gvec_fdiv_h, TCG_CALL_NO_RWG, void, ptr, ptr, ptr, fpst, i32)
+> >>>    DEF_HELPER_FLAGS_5(gvec_fdiv_s, TCG_CALL_NO_RWG, void, ptr, ptr, ptr, fpst, i32)
+> >>> diff --git a/target/arm/tcg/helper-a64.c b/target/arm/tcg/helper-a64.c
+> >>> index 7e96f25033..2d60f6efee 100644
+> >>> --- a/target/arm/tcg/helper-a64.c
+> >>> +++ b/target/arm/tcg/helper-a64.c
+> >>> @@ -1796,3 +1796,34 @@ void HELPER(guarded_page_br)(CPUARMState *env, vaddr pc)
+> >>>         */
+> >>>        env->btype = is_guarded_page(env, pc, GETPC()) ? 3 : 1;
+> >>>    }
+> >>> +
+> >>> +/* These are only reached when FEAT_BTIE is enabled */
+> >>> +void HELPER(guarded_page_b)(CPUARMState *env, vaddr pc, uint32_t small_disp)
+> >>> +{
+> >>> +    bool is_egp = is_enhanced_guarded_page(env, pc, GETPC());
+> >>> +
+> >>> +    if (is_egp) {
+> >>> +        env->btype = 0;
+> >>> +    } else if (small_disp) {
+> >>> +        /* Small displacement */
+> >>> +        env->btype = 0;
+> >>> +    } else {
+> >>> +        env->btype = 5;
+> >>> +    }
+> >>> +}
+> >>
+> >> Is this correct, that btype is always 0 with egp?
+> >> I'd have thought !egp would always be 0.
+> >> But again, where are the docs?
+> >
+> > Hi,
+> >
+> > Quoting from the Arm XML (in the earlier email):
+> >
+> > BL:
+> >
+> > if IsFeatureImplemented(FEAT_GCS) && GCSPCREnabled(PSTATE.EL) then
+> >      AddGCSRecord(PC64() + 4);
+> > end;
+> > if IsFeatureImplemented(FEAT_BTIE) then
+> >      // Value in BTypeNext will be used to set PSTATE.BTYPE
+> >      BTypeNext = if InEnhancedGuardedPage && IsOffsetShort(offset) then '000'
+> >                  else '110';
+> > end;
+>
+> That's more or less what I expected, and not what you've coded in
+> HELPER(guarded_page_bl).
+>
+>
 
-Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
----
- tests/functional/qemu_test/ports.py | 2 --
- 1 file changed, 2 deletions(-)
+Checking my local branch, I have this, but I didn't sync oops.
 
-diff --git a/tests/functional/qemu_test/ports.py b/tests/functional/qemu_test/ports.py
-index 81174a615328..395527a721c4 100644
---- a/tests/functional/qemu_test/ports.py
-+++ b/tests/functional/qemu_test/ports.py
-@@ -1,5 +1,3 @@
--#!/usr/bin/env python3
--#
- # Simple functional tests for VNC functionality
- #
- # Copyright 2018, 2024 Red Hat, Inc.
--- 
-2.55.0
+void HELPER(guarded_page_bl)(CPUARMState *env, vaddr pc, uint32_t small_disp)
+{
+    bool is_egp = is_enhanced_guarded_page(env, pc, GETPC());
 
+    if (is_egp) {
+        if (small_disp) {
+            /* Small displacement */
+            env->btype = 0;
+        } else {
+            env->btype = 6;
+        }
+    } else {
+        env->btype = 6;
+    }
+}
+
+void HELPER(guarded_page_cond)(CPUARMState *env, vaddr pc, uint32_t small_disp)
+{
+    bool is_gp = is_guarded_page(env, pc, GETPC());
+
+    if (is_gp) {
+        if (small_disp) {
+            /* Small displacement */
+            env->btype = 0;
+        } else {
+            env->btype = 5;
+        }
+    } else {
+        env->btype = 7;
+    }
+}
+
+That said as pointed out earlier it's becoming quite a lot of helper calls...
+
+> r~
+>
+> > X{64}(d) = PC64() + 4;
+> >
+> > let branch_conditional : boolean = FALSE;
+> > BranchTo{64}(PC64() + offset, BranchType_DIRCALL, branch_conditional);
+> >
+> > in ISA_A64_xml_A_profile_FAT-2026-09/ISA_A64_xml_A_profile_FAT-2026-09/xhtml/bl.html
+> >
+> >>
+> >>> +
+> >>> +void HELPER(guarded_page_bl)(CPUARMState *env, vaddr pc, uint32_t small_disp)
+> >>> +{
+> >>> +    bool is_egp = is_enhanced_guarded_page(env, pc, GETPC());
+> >>> +
+> >>> +    if (is_egp) {
+> >>> +        if (small_disp) {
+> >>> +            /* Small displacement */
+> >>> +            env->btype = 0;
+> >>> +        } else {
+> >>> +            env->btype = 6;
+> >>> +        }
+> >>> +    } else {
+> >>> +        env->btype = 6;
+> >>> +    }
+> >>> +}
+> >>
+> >> Long displacement is always 6, which is detected at translation.
+> >> But again, seems wrong.
+> >>
+> >>
+> >> r~
+>
 
