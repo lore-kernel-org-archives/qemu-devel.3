@@ -1,145 +1,104 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3193B606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5D37606A31A
 	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 23:18:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=MWc3FxHa;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Jp39OBrZ
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Veye+H6g
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xc9su-0006Ln-Ia; Fri, 11 Dec 2026 18:18:40 -0500
+	id 1xc9sR-0006Dq-Fw; Fri, 11 Dec 2026 18:18:11 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
- id 1xc9ss-0006KS-QM
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 18:18:38 -0500
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
- id 1xc9sq-00054L-Uy
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 18:18:38 -0500
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BBK7VrU3000665
- for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 23:18:34 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- boRrhAlx1x//mIoZcSPTrYPGrUQvZmDlXmMYu0TIZ/4=; b=MWc3FxHar/fKLrEI
- bW51ViKcLDIOXPkL9JwF2n4CFK7uXqAd4+SsXnK57jS6Ey7zYGGquqqwVg7uLxqn
- +HLpNb4SFIUH97ioke/VilPbv8B7Ay7uigseOtaPbt8kI9In+kdK262wzSMA2b0p
- VBzrNIBaRLs3TnsMfO53+hz63KacjhLweg/vmWw9wc7w5H8+iXiSNqg+dlwfbRU0
- I52K7X5SBR0CF4VwCxFN+07+fx1037TE2h9Cydg4zRo4QlhdlJ+Y/YsXNJ+Q6u9n
- J4jO0RayB4EAYo/a22vlBggdiBjRl8fGPCFPLSyP1HbbdLBBic64GAs/AZR6ej3S
- Zd3y4g==
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com
- [74.125.82.199])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbukkq67-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 23:18:33 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id
- 5a478bee46e88-387504b29bfso2816644eec.1
- for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 15:18:33 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
+ id 1xc9sM-0006DA-H6
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 18:18:06 -0500
+Received: from mail-pg1-x534.google.com ([2607:f8b0:4864:20::534])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
+ id 1xc9sK-0002fB-3t
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 18:18:05 -0500
+Received: by mail-pg1-x534.google.com with SMTP id
+ 41be03b00d2f7-ce170fb9dd4so1083077a12.1
+ for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 15:18:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797031113; x=1797635913; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797031082; x=1797635882; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=boRrhAlx1x//mIoZcSPTrYPGrUQvZmDlXmMYu0TIZ/4=;
- b=Jp39OBrZoZMPLLFj63AHA4vEsmMdqHlpiQCSOL2/31p9wPWX53AdJFLcCEkAX5an+K
- y2OOPNiOYqS1FuhLE8UuvB9+T8BZZJMdKpPq9UrYD8RLHkovYL4ahwm2xXFffQBau4av
- PglAhnBlgH66b1vS8FlAyKdkDnizE3vTNMTkiNcgdWEYySnXbh4Y0eXiBKVXrXpjNbFP
- +UwHBun0vX8//VOWC1Goz0SllUbGqpN795Euy0rsRJLLwROe2C1X3YZ66mgrSMvkdqR8
- MCuru5IdmAPFMrcDCugpDAug3RJP1/LXPWww2ugi4ATKC0ceDMRbFweUwhVXvBpQQQN2
- TEfQ==
+ bh=mWRpd00up8KOzdF1ZV7T+GBELcZRa2WzX+f+ngxAHAo=;
+ b=Veye+H6gUEDitbSnQrf/w2E4PmjabFsbyZkkIx7UfRUYv/MVTeWldlE8Xp09kI81rB
+ Xn2DdFqgf0WU4AQUwwdL4GjNAApu/h73OEEPGUgIXbNtq9vBudLgz0pgm7VMor+8kFH+
+ YEhI7QQ2WIVAviKsVSKSqxV9pgSHmHQaZ7c2Xl9Y/o0wLerfWIC1yNP7lIG87pDI4Q1i
+ czMe3Ux0QX1YvW7zXff5ROrV948CzG/iLqsh+zNE7FWodj6vpZn/8wfjHIAXF0d6TT1v
+ dPNRIaJXX0hQlV0eEN7rG65SosE5gRjzQCb/fKh/yf3HnUCmKKpwg+3gh1USc5FU837H
+ zTrw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797031113; x=1797635913;
+ d=1e100.net; s=20260707; t=1797031082; x=1797635882;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=boRrhAlx1x//mIoZcSPTrYPGrUQvZmDlXmMYu0TIZ/4=;
- b=c6VHX7daaCqW/9ZyGHfvXTGvjwGE3BW/gsSirjFBBta36l+Y6aHdvfih7XHpFqWMCz
- rdvQVISz30f3X6VET4lBrVgue1Hjwjkjc6lr3qG4ap0uKbdRNI+71L/oREBndCtiqpol
- jnUPnrFaWaROt1rGhzESjAlU1H5bLnUcYK8RxdwCH/jDcEg83KJ95nM/xn3omDdJDhGi
- 0tH6voVEmDXKiZSKophHm3Fgp1HHJO3hOlqEn8QvafBQHO/ntP5STQsD/QtVRYVXkNdY
- V7hj4+qJF1xMvteEVwC41gG4pyKWPXst706sXvYnElmcC/J3mYgh+At8Rjdx4t3ezMCi
- PVCA==
+ bh=mWRpd00up8KOzdF1ZV7T+GBELcZRa2WzX+f+ngxAHAo=;
+ b=ljx0qH9NtKgkTT5XPdr2m6+aGf0S8KTCoHrS6wZ69PeLtB+cvqT1Fr969CLWKoOFNo
+ bljYO2PG2gt/vlYd3156SJ5yh339Y+Zzhcxleg1En4rUU6u88YQViX51Q9DvzlZF92M0
+ GlGRYWFRc5eIwZ3AY8hRj4et44VD5Dea4LmZ20I3UOhupHmMBfBpGDSxheiM5/vPftQG
+ DYplD/dBEr+BSO02U9riG7rvpTZ3PJkaWnPV6+JpA04WjtoXRNWctYIpegkPFVnqqC4q
+ MKoooNKZTkGX/LGYcgiQ76voTAoe43aK0t/qj5HVqvQirvEjtscjIswcLK5Vx6KquAzZ
+ OOjQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErE2Payarvh5aiqwGlLC4wLEHunZRn/VAZ5jZQWLUSRC85PeeDeeSG19L5qcjg7AFQEHRAvpu4YXIZCR@nongnu.org
-X-Gm-Message-State: AB4q+uErgmr9VvezBLZxrg3Q5gGyUrC485PIcSR8CZX6CPvMlFQjxuy4
- jsYDhXFhXEzeSBnpHPquGFxhStecod6jfr+7bbsKPXHJ5quUxyKyDXQwSxpNZXPbYVHKhMpYYRM
- OdUvPhhv24ghsPrWkShImn6PYS6V1LCXnvuN18qN0jtDhxhCKFp59QUvbQQ==
-X-Gm-Gg: AZFdTZd4OkplIlmBzozrE37N2VEAhC4LBHIjxxl9zp6drRYKVXma9aR0ppY/7m96IXb
- 2K6WMgTFWP9eE7jwphYXBDNzOOPSwHfgfSYA3Hkbb+HC5ebt+rDechSItvzKEOHH6Bar8BUlK4V
- k2LBUhT/WmPytaRUKdvLs3qSwFDyMbfY/SLv9WcV2DOoHV5mRUMCxFVs7MyAzDHEjgAqGfe39ER
- jBEP+JVL8wize7BVawPJOxhEvdlM7jns0kSpA02LRO/UyZKutDpNoBAFauz7M0uuUmJFVI+aT1+
- D2cLcynV9gGVCYX/iI0gazoB4Jle1w+rrbcLNglHeptIgXH09In8O63OMvSKem50YR0kerGKIWy
- WXSayQyLJ/b2s9gotGy/XfsJ+qFtMUiNAC6F9BqibCeckJ9WpCZNEmhLe8bNp7ai5QInuDXUwEt
- XDdM+2n4qXjEM/PDPqPaVtQdT09Jhj1gASTQssQM43DCM=
-X-Received: by 2002:a05:7300:220a:b0:386:a0cc:b97d with SMTP id
- 5a478bee46e88-389e34450c0mr3999744eec.4.1797031112954; 
- Fri, 11 Dec 2026 15:18:32 -0800 (PST)
-X-Received: by 2002:a05:7300:220a:b0:386:a0cc:b97d with SMTP id
- 5a478bee46e88-389e34450c0mr3999720eec.4.1797031112293; 
- Fri, 11 Dec 2026 15:18:32 -0800 (PST)
-Received: from [192.168.1.199] (192-80-163-190.dyn.novuscom.net.
- [192.80.163.190]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-389f76aaae1sm208217eec.10.2026.12.11.15.18.31
+ AL+hErEOjKbkrwylyej4+8Eq4+M5S+RfUuAmDEe4NgCa5hyiefYlbZac7/KamGcyIjrgcBwrYLAEannUs1t3@nongnu.org
+X-Gm-Message-State: APuU4Z+asFYflsviyl8g9XHe58jJOLq2du9yJPbE8VMt5LVK1WScvgEi
+ pgrIjxQG9VS1EPVr/NNrayLpnx0C5bpBoqK/ramtZysJ4SnIbZ5tcWw/i9wWMuFR5LQ=
+X-Gm-Gg: AZFdTZdxOzwRMJa4CSTOmgQS0ztF7TBb1z/BjeezwHN1lnXNqsLdq9MnoJVZ1hYofGz
+ zcbcU1mEkoV23Mtc8Tabs8j9LmaHnDLYcZsW5l72bPNtm1pKPJwXD1DTpq7HUaVoNgXe2IWYkLO
+ 99h92a5emI/XUzp/zobpaFFZOEoJVRowmeiE0rQmIKPBvI03o20/FRfxrtYmSZuWuY54S3hjdfU
+ vgktnnWRC+lJ4tQofAg5e0KZ32N/8GRRXf0z81ASbBR6xf3XblJAm5MRLoh1o2wxtxKskxdcIFc
+ hypf/+1ok5c4t9OVjL+tSqeOUxOUR4/Jf6FI0yBORTr4wPwnt161NbXndN7H8QLvoXmcE9vzBdy
+ EkeApLmZvyMPQ6W0PJaZxQIAf5rWF0CTu7YEc+P0TFi1AL1XDxC8p1o8b3l4kRDg0KYidx0+RGe
+ 5t6/S8pn4N6RS0ll5jKMVrmuM/h26/LaPi9wfdpeJLZ67JA3jc6boqw2xX1V3/Q48RR3gFYtsMk
+ hIi87sCyRIKp4G+aPIMgwk4a5ixDqYmYYHXmUV6hzDsi1wEXFzleIdgB67nAIZFM+/2OjeUk6be
+ Y1dG32cWITcyKgl6HAO6JAgtNNdWKyUxbxqavYKLAbgNVKSXs7N7P1p9uWJkvqP5hpEmBr6+kKz
+ QDXkiSxh9
+X-Received: by 2002:a05:6a21:8210:b0:3f9:6c3:4c12 with SMTP id
+ adf61e73a8af0-41f3147b87bmr4934479637.15.1797031082043; 
+ Fri, 11 Dec 2026 15:18:02 -0800 (PST)
+Received: from [192.168.0.15] (n114-77-82-54.mas2.nsw.optusnet.com.au.
+ [114.77.82.54]) by smtp.gmail.com with ESMTPSA id
+ 41be03b00d2f7-ce195c8b55esm2351134a12.22.2026.12.11.15.17.57
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Fri, 11 Dec 2026 15:18:31 -0800 (PST)
-Message-ID: <239a99d0-35f0-40d2-a6c4-3e78d7cdc746@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 15:18:30 -0800
+ Fri, 11 Dec 2026 15:18:01 -0800 (PST)
+Message-ID: <6d2bc255-141a-48d0-8922-769d66f90d3a@linaro.org>
+Date: Sat, 12 Dec 2026 10:17:55 +1100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: target/hexagon: Add info tlb support
-To: Sid Manning <sid.manning@oss.qualcomm.com>, qemu-devel@nongnu.org
-Cc: Brian Cain <brian.cain@oss.qualcomm.com>
-References: <CAJpW4SUWhZmq8ESjHjV6YRBP+kthQ7aifdDSjABYEnO7-r6jVg@mail.gmail.com>
-From: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+Subject: Re: [PATCH v3 1/3] target/riscv: return leaf size from
+ get_physical_address()
+To: Trevor Gamblin <tgamblin@baylibre.com>, qemu-devel@nongnu.org
+Cc: Palmer Dabbelt <palmer@dabbelt.com>,
+ Alistair Francis <alistair.francis@wdc.com>, Weiwei Li
+ <liwei1518@gmail.com>,
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ Liu Zhiwei <zhiwei_liu@linux.alibaba.com>,
+ Chao Liu <chao.liu@processmission.com>, qemu-riscv@nongnu.org,
+ Wang Yechao <wang.yechao255@zte.com.cn>
+References: <20261211-riscv_tlb_page_flush-v3-0-1b9a6475d9ad@baylibre.com>
+ <20261211-riscv_tlb_page_flush-v3-1-1b9a6475d9ad@baylibre.com>
+From: Richard Henderson <richard.henderson@linaro.org>
 Content-Language: en-US
-In-Reply-To: <CAJpW4SUWhZmq8ESjHjV6YRBP+kthQ7aifdDSjABYEnO7-r6jVg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
+In-Reply-To: <20261211-riscv_tlb_page_flush-v3-1-1b9a6475d9ad@baylibre.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: pUgsJxm4i5oV1BtoEN5Ec8a6NC0OL228
-X-Proofpoint-ORIG-GUID: pUgsJxm4i5oV1BtoEN5Ec8a6NC0OL228
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA5MiBTYWx0ZWRfXw8flN2y3I7cD
- hIKa5ThEfTDb6KesouFMp0xjY0Hca0o1vF9U559PzAL2IMJDxI1kVePB6q23FosH+DMOuKpjFoY
- q/xe1ar7DvuxCfXV8UZj0+6QLosAyzlJeBYzX+VIsEg+7vXwb5uvPLW7a+tbK7l4DDrhLew3LR8
- 09VxTjU90kEqQJhriHqyvqT2EWMEMjd6EQTxODxQ5OCOHNcBvv2h3jN+BjBpXHr24l5VZtk810L
- 7+GL517B5+huozP84nGGI2n5xqUuEquD/VWID/wledUQjFLZSbvh7l6Ma8xnTzEq60YZaEJCvOA
- wek3yRO1qivmZBatnqTnUwIyuMib+vfjcXWtag5fiaCH4ovyvq5uJ8y8pN283lLZ1begUFcO1nj
- TBFhB/BThpb7TKMYMdmiwbjxB+YOYuQHupvLZEw8Z6IDDU34QAKSjdSthaNscqQM1dIPg9lYbrQ
- XQLygpSxfgWQfMNIHGQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA5MiBTYWx0ZWRfX/6bHF9csWz8Y
- FDlt17f3KFCnXW2UxlDQyVMnNQoAspuwfLbOpweff/LjJogNTTXjKtQeW0y7L9IRgsy9STt1NM8
- PeH+XsslXGwiPvkxmWG/Agk1ZQZbmWc=
-X-Authority-Analysis: v=2.4 cv=BNgmP1QG c=1 sm=1 tr=0 ts=6b1c84c9 cx=c_pps
- a=cFYjgdjTJScbgFmBucgdfQ==:117 a=9852oil1ID9t5xBSyQ/BEA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=EUspDBNiAAAA:8 a=DVvDe8e6pk12efya2BkA:9 a=QEXdDO2ut3YA:10
- a=scEy_gLbYbu1JhEsrz4S:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_05,2026-12-11_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 priorityscore=1501 adultscore=0 spamscore=0
- lowpriorityscore=0 malwarescore=0 clxscore=1015 bulkscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110092
-Received-SPF: pass client-ip=205.220.180.131;
- envelope-from=pierrick.bouvier@oss.qualcomm.com;
- helo=mx0b-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+Received-SPF: pass client-ip=2607:f8b0:4864:20::534;
+ envelope-from=richard.henderson@linaro.org; helo=mail-pg1-x534.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -152,20 +111,26 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/11/2026 1:21 PM, Sid Manning wrote:
->     target/hexagon: Add info tlb support
-> 
->     Expose the TLB contents via the 'info tlb' command.
-> 
->     Signed-off-by: Sid Manning <sidneym@oss.qualcomm.com>
-> 
+On 12/12/26 06:05, Trevor Gamblin wrote:
+> The RISC-V TLB fill always passes a page size of TARGET_PAGE_SIZE or
+> smaller to tlb_set_page(), even for superpages and Svnapot pages. This
+> means that large pages aren't properly tracked by cputlb. If sfence.vma
+> with rs1 flushed a single page, stale entries would remain because
+> cputlb doesn't know the real leaf size. Do the following to fix this:
 
-Reviewed-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+Please convert riscv_cpu_tlb_fill to riscv_cpu_tlb_fill_align, which 
+fills in a CPUTLBEntryFull, which contains the lg_page_size.
+
+You can then pass down the CPUTLBEntryFull pointer to subroutines, 
+rather than multiple pieces (&physical, &prot, &lg_page_size, etc).
+
+
+r~
 
