@@ -1,82 +1,83 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77A11606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78E62606A33C
 	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 19:06:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=VIniElBn
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=l+Qm60t4
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xc5wE-0007FX-Vi; Fri, 11 Dec 2026 14:05:51 -0500
+	id 1xc5w6-0007DN-HE; Fri, 11 Dec 2026 14:05:42 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <tgamblin@baylibre.com>)
- id 1xc5w4-0007DG-U0
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 14:05:41 -0500
-Received: from mail-vs1-xe30.google.com ([2607:f8b0:4864:20::e30])
+ id 1xc5w1-0007Cb-OM
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 14:05:38 -0500
+Received: from mail-ua1-x932.google.com ([2607:f8b0:4864:20::932])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <tgamblin@baylibre.com>)
- id 1xc5w0-0001cY-09
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 14:05:39 -0500
-Received: by mail-vs1-xe30.google.com with SMTP id
- ada2fe7eead31-7cc0ccc2fddso432683137.1
- for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 11:05:35 -0800 (PST)
+ id 1xc5vy-0001cD-SH
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 14:05:37 -0500
+Received: by mail-ua1-x932.google.com with SMTP id
+ a1e0cc1a2514c-9828fee1b4bso376257241.3
+ for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 11:05:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=baylibre.com; s=google; t=1797015934; x=1797620734; darn=nongnu.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=BJXhEDIHvZGIRE3jKTbznUtt4EQQzJ8lE1UVH0/aRjo=;
- b=VIniElBnSA04rFUG8ZvuTR8diXQsMYcCiEQ/jXJrwYez2+Aj4jvUQaXme36yZOhJct
- yFWB+FrvZ70yQLg+PMRgQgqEX3ULs9Su2Pae4DO6R8BZlYUN68+bb6t5A8s3Pw9B0yPg
- buHRJHMFwEf9za+rLty+SN/wBtYGwtOoX4/QRF2bjIoNZyLo0VUTkkOlLkmWR1Ptrpat
- E4JbsnplWFT/9Yzmow6LNlCGNJJJ1eki6h23s+fM3S/sXlIlsZmJznAfsffe2LGTstmn
- Rqs7ixR3VURO7vPP/zLXyQTec8uUgxYzVutFMR/JjvypMImAr0bCGuvfLNw3i8o9aiOM
- pQJQ==
+ d=baylibre.com; s=google; t=1797015933; x=1797620733; darn=nongnu.org;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=QVW5un8I1u1Ux5DUDxuiM7jVkMsRsnAWiltyNIHAp2M=;
+ b=l+Qm60t4zM5XbRmep3GGtowFFap6J51RUgigFTE6EL/rX7hhl1nrXaD6FhxHD0sP9p
+ VmO6pNHgi0uv+OLx+JtylnaDMXzVzI/N38LBGeix4HeUhqP1Yjp09Tqant9O8FczNnRg
+ lmx4PE55ijx4N7RCxlJ9Abintr8hccbAXJrOE2BajI4glJw5UCV4YtsfS5DE/VmYd8lU
+ 4XHR8spJv1GN9XjekMxZEXMQ1VvFsmnze5upvJlJf37dnkK8ORd2gH8bHGC6TKh6Fmdy
+ m0+UWH0MOSRnNaSPlW9i6yvXBYJFvmcsnEXTKVe9OGHHXnmEq3Idy26o8I2w/+eWQ7ZL
+ nGLg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797015934; x=1797620734;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=BJXhEDIHvZGIRE3jKTbznUtt4EQQzJ8lE1UVH0/aRjo=;
- b=Uad8000VVMj4o7xoUFMrupSW4WpyCx0cv+RDJ51lLIMdxd3vxPdieRAlpGQCi//Rwj
- hrFybeN0a9WioxIO4KUDzNQNFygiCp4yXXjxaGZs/jYMtBcMXrC0mG2yNqthl15AWucM
- KwVV5N9njvvd7/HUAkpDSJX964i8ObPgFlZZGKA6mR19XEc2XGFrGk+uBKcymV8XIt/C
- axl2crejuIK2pYebY2HUQMySnQcZEk3tZofhoRn3tPD0ynVNqDcKUe80Yq7rxGZHWMBW
- 2zm6dtROZMReKSz58kraQOvDTA2Y6Gie3BZ+JtJM7eanKFVBBsVVQXjckTyuNyy6PVz2
- Gokw==
-X-Gm-Message-State: AB4q+uHYsSp3K+ISMAMtXD/dH0tZtwuV7nyX2RcoB4/7fZR/PejiYOBI
- TfWWQfRNWPvA0a3eYfoQFHaRyGgRNRIgE9qKC3kaEaq61RyYHvapLZTVWTY61/ec/6Q=
-X-Gm-Gg: AZFdTZfIQT2gk+KZ9ZKWQpK+eZEUeBBobSI0bffHrXFkha0Zmz4AKGti99Q3jZJhFfw
- dAK2JyTO7rHaU1DXKp7irU1bXtvxGPbECJg6X+j40ka+wHy4rmclowYYo/I5p1MUZDi10qjO2gL
- LYj2a2+jF3+wTn7Aegy7ORJpXMN7EokQcE63z+TTPu/ZI5pJ342dK0MoVSfK8G7PFinibatSmVK
- tmd9kdxhPI6OvYOrrMbwxqsZkPAYITOzuQ4jmZi2uhdIMQUB8BytnI04Ci7WsG/AVCjXj/4qoW6
- /CapJvMyXZcNO7INY5ba9zildE2ShEwF3oxz1G6Nl81CEo89LduE08dwg5W8aEv8rZuyoHZLDZA
- MHRlV5R1vEpt7PgIwF4OBKMqLFhTqjmjyyNLJVJtHelPWUIz8Ans4Jh2PISlmXOQB73SHhIo0qr
- pd3lNLtnjsGYDbm+01F1a5Vt4+3Y6Z5nkZgEUlQ+7OjWSc4H6WG6agaPbr6gsDyfGJuioZvCSFZ
- NjRzh/nMBG8wtYuuaUQrrMkLet5O6c8BJvBZJ0sRpETxeLpvDNgOoOFZXaioAAc9ACtHW5DWlAQ
- DSa0LFqn/t4vPVE6Dle4TFVjzNoFAnSN4iHT7R9IrgskNzsg3nMUhsQMol7yI5jz6bFMVbg=
-X-Received: by 2002:a05:6102:5814:b0:7db:19e5:ca04 with SMTP id
- ada2fe7eead31-7db72ef2327mr2510121137.1.1797015934318; 
- Fri, 11 Dec 2026 11:05:34 -0800 (PST)
+ d=1e100.net; s=20260707; t=1797015933; x=1797620733;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=QVW5un8I1u1Ux5DUDxuiM7jVkMsRsnAWiltyNIHAp2M=;
+ b=pRQm6kcTZVZFU0tl56mh8yRuEyHeZIDee8it4b0Nzs9VPhD8sLyscNEJYFeRiXSLvj
+ laocfdBJ8fd+ahB9CNRlmhPyrkm+VD/P3PNO452fkbJSGxoMwEu1tQMTuFf9YeRAspUM
+ a3UlRRtJ2IwrrXMgg7c7bTR9Bb/ToiY5F7X/0ueEIsyTABvrzuotdX/QoPbXLP3ubb+c
+ sWHexlKAN3scgYY5B4S4Fo+n1rusbRDWxn2M2DSen9kiDqm+NkSqerpOi7aseZlyBOb9
+ PP0Wkxrg3ko4si7rdCAK3VoDPtR2jlFqrFWfl6HLTPgMmUGoZa8gv5SiZBi3LQZuHpWJ
+ pa1A==
+X-Gm-Message-State: AB4q+uHiNvPI5WwBh0lkORlI9a6mr3veh4XMOc27UH9dJidA9WNpOdrX
+ Hr+DbglGcsP7NeWdpjiNi8aSAbU09Ay4wMcb0eNDW6iD4lXXGFTMc9Uxo4yU1x/7mPQ=
+X-Gm-Gg: AZFdTZfyhLtAlQXLiHeCUMKWT4/3sYo0cusqbFN0lJ1kHVYMok7LX56Rw0qEAesI7b5
+ byQB8CC28AI6e6pbFQXvRILCiXOAYHRaGEer7+VQ34HN7KqBWpow3qMtj3I+fr4DCau8ySF02zY
+ zYAb7pAJnOvLb4j4+W3y6NbLAUihKc7gKwzPCDDBOE6JVHg7GFPtdIA5II1x7mamZNq9R6j0pr7
+ 8rdrshwT1BQ9Nky8PeB/fA3m2JgyRMHOOtcnohbDWrQjEcL25rR7TEf6K+UZMgyGQFQLPnBucYo
+ 4OC1sQtrizUI23fa6TO0QHB4ZWUtJHw0iqHrJ9BifYWcE5ifGTT0B3vniD9zOjGbsxL9G1C9A/d
+ jmYb2yAZHHtlBfQVDtA0wz8rs1S1D0nr80X2cMjZmaHC/COD8pOdmPtC16wMtcaWrmVzx9Z8Cue
+ Tqx9sComHc7C3jAhDbP0ok6CDnCYWRl1CHMPIlPwibnTwldSrdnb/TWFmCJmVOyOzs0M8VB7raK
+ 8JdCfsFk8T3tf6EbBJqHYZDAhfr+tBuVccHxLJX5unI3Yrg+eKzlsW2YU3XZKZTUUxrD9KxAkNF
+ 7UCQE9ALEVHqREESg++FtJcKOPzi2iR1aq2xN0jdp5RxNz56i2frEEHODbRWIRPq6FT4oo4=
+X-Received: by 2002:a05:6102:3f07:b0:7db:30a6:d8ab with SMTP id
+ ada2fe7eead31-7db733d7fb1mr3110717137.35.1797015932488; 
+ Fri, 11 Dec 2026 11:05:32 -0800 (PST)
 Received: from [100.86.14.21] ([2001:1970:3847:e000:1977:be2f:4a71:2892])
  by smtp.gmail.com with ESMTPSA id
- ada2fe7eead31-7db72d5b798sm1406329137.3.2026.12.11.11.05.32
+ ada2fe7eead31-7db72d5b798sm1406329137.3.2026.12.11.11.05.30
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 11 Dec 2026 11:05:33 -0800 (PST)
+ Fri, 11 Dec 2026 11:05:31 -0800 (PST)
 From: Trevor Gamblin <tgamblin@baylibre.com>
-Date: Fri, 11 Dec 2026 14:05:13 -0500
-Subject: [PATCH v3 1/3] target/riscv: return leaf size from
- get_physical_address()
+Subject: [PATCH v3 0/3] target/riscv: support TLB page flush for sfence.vma
+Date: Fri, 11 Dec 2026 14:05:12 -0500
+Message-Id: <20261211-riscv_tlb_page_flush-v3-0-1b9a6475d9ad@baylibre.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-riscv_tlb_page_flush-v3-1-1b9a6475d9ad@baylibre.com>
-References: <20261211-riscv_tlb_page_flush-v3-0-1b9a6475d9ad@baylibre.com>
-In-Reply-To: <20261211-riscv_tlb_page_flush-v3-0-1b9a6475d9ad@baylibre.com>
+X-B4-Tracking: v=1; b=H4sIAGhJHGsC/4WNXQuCMBhG/4rsusU+zI+u+h8Rss13ujCVTUci/
+ vc2uwiC6PLA85yzIgfWgEPnZEUWvHFm6APwQ4JUK/oGsKkDI0ZYRgpOsTVO+WrqZDWKBirdza7
+ FlIqCayghlxSF62hBm+euvd7e7GZ5BzVFV1y0xk2DXfaup3H3J+EpJjjVKhO6PGU5Fxcpls5IC
+ 0c1PFCsePbxlCT94WHBU4MGxTUrOWVfnm3bXggKwtsVAQAA
+X-Change-ID: 20260831-riscv_tlb_page_flush-11a83fe9e7b1
 To: qemu-devel@nongnu.org
 Cc: Trevor Gamblin <tgamblin@baylibre.com>, 
  Palmer Dabbelt <palmer@dabbelt.com>, 
@@ -87,24 +88,24 @@ Cc: Trevor Gamblin <tgamblin@baylibre.com>,
  Chao Liu <chao.liu@processmission.com>, qemu-riscv@nongnu.org, 
  Wang Yechao <wang.yechao255@zte.com.cn>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openssh-sha256; t=1797015919; l=9978;
+X-Developer-Signature: v=1; a=openssh-sha256; t=1797015915; l=8262;
  i=tgamblin@baylibre.com; h=from:subject:message-id;
- bh=nriHZlhmlgMiNIaJfyb7nB6FcvlrXlfRZCQNH2+ycQk=;
+ bh=JxfLrX0qqbZDAzp+jq2Qzy3nte+YDd9A6sp7MgxVTHQ=;
  b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgUcqXz03EQCLmeMcFWHJ02d0VYeV6z
  Ttk+yGZStDiR14AAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
- QK8rt68phggnQKSewJfocB/UZlraGGy+LLOTMCq/HK/Soh8oGp89XrAlCXV5/SQE3TcX8VFT9TT
- Bq5p6NIX0Zwg=
+ QB2AoxEVqE7IWmcmdrtxxjUN2Oyk6A9IPZG+hxl+nlY/IStw4SuLGR8qW0DaRRKxXqI6soVn+ru
+ z36NJrpgTqgs=
 X-Developer-Key: i=tgamblin@baylibre.com; a=openssh;
  fpr=SHA256:s+VaJcD7eTAm/Hi9cl2BGATus4b9m4IlclRWXnHE1xI
-Received-SPF: pass client-ip=2607:f8b0:4864:20::e30;
- envelope-from=tgamblin@baylibre.com; helo=mail-vs1-xe30.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::932;
+ envelope-from=tgamblin@baylibre.com; helo=mail-ua1-x932.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -119,204 +120,184 @@ Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The RISC-V TLB fill always passes a page size of TARGET_PAGE_SIZE or
-smaller to tlb_set_page(), even for superpages and Svnapot pages. This
-means that large pages aren't properly tracked by cputlb. If sfence.vma
-with rs1 flushed a single page, stale entries would remain because
-cputlb doesn't know the real leaf size. Do the following to fix this:
+Follow precedent set by ARM (e.g. in target/arm/ptw.c's
+get_phys_addr_lpae()) and rework target/riscv/tcg/cpu_helper.c so that
+get_physical_address() can return the leaf size for use in
+tlb_set_page(). cputlb needs to know this, or the rest of the superpage
+remains stale once a page-level sfence.vma drops a 4K entry. This issue
+was raised during review of v2.
 
-1. Add a new parameter, ret_lg_page_size, to get_physical_address() to
-   return the leaf size.
-2. Pass the leaf size to tlb_set_page().
-3. Use the VS-stage leaf size for the two-stage case, since guest
-   sfence.vma covers only the VS stage, while hfence.gvma flushes fully.
-4. Keep PMP sub-page behaviour.
+Introduce a new function, check_sfence_vma(), to handle
+privilege/hypervisor checks currently performed in helper_tlb_flush(),
+and make use of it in that function. Then, add helper_tlb_flush_page()
+for flushing only a single TLB page, using check_sfence_vma() inside it
+similarly to helper_tlb_flush(). Finally, rework the trans_sfence_vma()
+function to use helper_tlb_flush_page() when rs1 != x0.
 
-This change is preparation for the addition of page-level flushing,
-based on an issue pointed out by Wang Yechao, who found the same
-problem in a similar patch[1].
+The third patch also uses get_gpr() again, rather than get_address().
+Previously I used the latter to address an indefinite hang when running
+'test_tuxrun.TuxRunRiscV64Test.test_riscv64_maxcpu'. After reviewing the
+spec, get_gpr() is the right approach since it doesn't do pointer
+masking. I was not able to reproduce the hang again, so I'm attributing
+it to PEBKAC. 'make check' and 'make check-functional' were both run
+with the patches applied on master, and no regressions for riscv64 were
+observed.
 
-[1]: https://lore.kernel.org/qemu-devel/20261008070029.20239-1-wang.yechao255@zte.com.cn/
+On previous reviews, suggestions were made to clean up sinval.vma and
+hinval.*. Given that this version includes a new, more invasive change
+I've avoided doing those (intending them for a follow-up). If preferred
+I could submit a v4 with them included. trans_sinval.c.inc has a comment
+about matching sfence.vma which will be outdated until that case is
+handled, but I'm not sure if changing it temporarily is worth the churn.
 
-Reported-by: Wang Yechao <wang.yechao255@zte.com.cn>
-AI-used-for: code (outlining changes required)
+Daniel Barboza helped me with initial triage, direction, and cleaning up
+this series for submission - thanks again!
+
+Some background context: as part of the RISE Project[1] mission to
+improve the RISC-V software ecosystem, the Yocto Project[2] is receiving
+assistance with triaging bugs and enhancing RISC-V support in the core
+layer. The 'qemuriscv32' and 'qemuriscv64' targets were enabled as part
+of Yocto's CI system, known as the Autobuilder[3] in 2025, and since
+that time various intermittent failures have been observed on the
+'ptest' ('package test', where a package's test suites are bundled into
+an image and then booted to do basic runtime compatibility testing)
+case, 'qemuriscv64-ptest'. These almost always manifest as timeouts in
+the guest, usually around heavier and/or more complex test cases, and
+they additionally seem to occur only under heavy host system (x86_64)
+load.
+
+Compared to other major architectures like x86_64 and arm64, the
+riscv64 guests are always emulated in TCG mode, since the Yocto
+Autobuilder cluster does not (yet) have native riscv64 hosts to dedicate
+for runtime testing with kvm support. While this is likely a major
+factor in why qemuriscv64 runs fail at higher rates than other
+architectures, it was noted after compiling the triage data[4] that
+local comparisons of the same ptest images running on TCG-mode qemuarm64
+and qemuriscv64 showed the latter taking significantly longer to
+complete (using some of the test suites which have been observed failing
+as examples), even with no other meaningful system load on the host. In
+particular, the coreutils case showed over 70% longer runtime for
+qemuriscv64 compared to qemuarm64 (~1000s vs ~580s).
+
+Fully investigating the source of this discrepancy was a long process.
+For Yocto builds, native QEMU binaries are built from source as part of
+the overall image build, so the first place to look was in QEMU's
+configuration and boot options. Other suggestions included trying to
+disable TCG plugins or alter the QEMU and guest package configs (Yocto's
+QEMU is RVA23S64 profile by default, while the runtime packages are
+built for riscv64gc). However, these changes either produced no
+meaningful effect or actually increased runtime. The next step was to
+investigate the QEMU source, which is what ultimately led to this patch
+series. It turns out that these changes significantly improve the
+reference runtime test case for coreutils in Yocto, although it is still
+somewhat slower than in qemuarm64. It remains to be seen whether these
+changes to the QEMU source eliminate the intermittent issues in Yocto's
+testing, but it is a meaningful improvement which opens the door to
+further optimizations for RISC-V.
+
+As an example, compare the before and after results on a local run of
+core-image-ptest-coreutils for qemuriscv64:
+
+before:
+
+|============================================================================
+|Testsuite summary for GNU coreutils 9.12
+|============================================================================
+|# TOTAL: 759
+|# PASS:  591
+|# SKIP:  168
+|# XFAIL: 0
+|# FAIL:  0
+|# XPASS: 0
+|# ERROR: 0
+|============================================================================
+|make[1]: Leaving directory '/usr/lib/coreutils/ptest'
+|DURATION: 1237
+|END: /usr/lib/coreutils/ptest
+|2026-11-27T02:18
+|STOP: ptest-runner
+|TOTAL: 1 FAIL: 0
+|root@qemuriscv64:~#
+
+versus:
+
+|============================================================================
+|Testsuite summary for GNU coreutils 9.12
+|============================================================================
+|# TOTAL: 759
+|# PASS:  591
+|# SKIP:  168
+|# XFAIL: 0
+|# FAIL:  0
+|# XPASS: 0
+|# ERROR: 0
+|============================================================================
+|make[1]: Leaving directory '/usr/lib/coreutils/ptest'
+|DURATION: 755
+|END: /usr/lib/coreutils/ptest
+|2026-11-27T01:38
+|STOP: ptest-runner
+|TOTAL: 1 FAIL: 0
+|root@qemuriscv64:~#
+
 Signed-off-by: Trevor Gamblin <tgamblin@baylibre.com>
+
+[1]: https://riseproject.dev/
+[2]: https://www.yoctoproject.org/
+[3]: https://autobuilder.yoctoproject.org/valkyrie/
+[4]: https://docs.google.com/document/d/1HUk-RvMDdW2EKV-qE1VNfZBycPscQUsayEZ5AgJ85C8
+
 ---
- target/riscv/tcg/cpu_helper.c | 65 ++++++++++++++++++++++++++++++++-----------
- 1 file changed, 49 insertions(+), 16 deletions(-)
+Changes in v3:
+- Added a new patch before the sfence.vma change, addressing the THP point
+  raised during review of v2: https://lore.kernel.org/qemu-devel/20261008070029.20239-1-wang.yechao255@zte.com.cn
+- Use get_gpr(..., EXT_ZERO) instead of get_address() in patch 3, since
+  pointer masking must not apply to sfence.vma according to the spec.
+  The Reviewed-by tags have been dropped, since the patch is different
+  from the version previously reviewed.
+- Updated cover letter subject line, testing info, examples,
+  acknowledgement of extra rework suggestions
+- Reword patch 3's commit message to fix function and variable names
+- Link to v2: https://lore.kernel.org/qemu-devel/20260904-riscv_tlb_page_flush-v2-0-defec3f29312@baylibre.com
 
-diff --git a/target/riscv/tcg/cpu_helper.c b/target/riscv/tcg/cpu_helper.c
-index 58e98e975c..8a2128bd0b 100644
---- a/target/riscv/tcg/cpu_helper.c
-+++ b/target/riscv/tcg/cpu_helper.c
-@@ -1084,6 +1084,8 @@ static bool check_svukte_addr(CPURISCVState *env, vaddr addr)
-  * @fault_pte_addr: If not NULL, this will be set to fault pte address
-  *                  when a error occurs on pte address translation.
-  *                  This will already be shifted to match htval.
-+ * @ret_lg_page_size: If not NULL, this will be set to log2 of the page
-+ *                    size mapped by the leaf PTE.
-  * @access_type: The type of MMU access
-  * @mmu_idx: Indicates current privilege level
-  * @first_stage: Are we in first stage translation?
-@@ -1094,6 +1096,7 @@ static bool check_svukte_addr(CPURISCVState *env, vaddr addr)
- static int get_physical_address(CPURISCVState *env, hwaddr *physical,
-                                 int *ret_prot, vaddr addr,
-                                 hwaddr *fault_pte_addr,
-+                                int *ret_lg_page_size,
-                                 int access_type, int mmu_idx,
-                                 bool first_stage, bool two_stage,
-                                 bool is_debug, bool is_probe)
-@@ -1133,6 +1136,9 @@ static int get_physical_address(CPURISCVState *env, hwaddr *physical,
-     if (mode == PRV_M || !riscv_cpu_cfg(env)->mmu) {
-         *physical = addr;
-         *ret_prot = PAGE_READ | PAGE_WRITE | PAGE_EXEC;
-+        if (ret_lg_page_size) {
-+            *ret_lg_page_size = TARGET_PAGE_BITS;
-+        }
-         return TRANSLATE_SUCCESS;
-     }
- 
-@@ -1183,6 +1189,9 @@ static int get_physical_address(CPURISCVState *env, hwaddr *physical,
-     case VM_1_10_MBARE:
-         *physical = addr;
-         *ret_prot = PAGE_READ | PAGE_WRITE | PAGE_EXEC;
-+        if (ret_lg_page_size) {
-+            *ret_lg_page_size = TARGET_PAGE_BITS;
-+        }
-         return TRANSLATE_SUCCESS;
-     default:
-       g_assert_not_reached();
-@@ -1252,9 +1261,9 @@ static int get_physical_address(CPURISCVState *env, hwaddr *physical,
- 
-             /* Do the second stage translation on the base PTE address. */
-             int vbase_ret = get_physical_address(env, &vbase, &vbase_prot,
--                                                 base, NULL, MMU_DATA_LOAD,
--                                                 MMUIdx_U, false, true,
--                                                 is_debug, false);
-+                                                 base, NULL, NULL,
-+                                                 MMU_DATA_LOAD, MMUIdx_U,
-+                                                 false, true, is_debug, false);
- 
-             if (vbase_ret != TRANSLATE_SUCCESS) {
-                 if (fault_pte_addr) {
-@@ -1537,9 +1546,9 @@ static int get_physical_address(CPURISCVState *env, hwaddr *physical,
-             int gpa_prot;
-             hwaddr gpa_paddr;
-             int gpa_ret = get_physical_address(env, &gpa_paddr, &gpa_prot,
--                                               pte_gpa, NULL, MMU_DATA_STORE,
--                                               MMUIdx_U, false, true,
--                                               is_debug, false);
-+                                               pte_gpa, NULL, NULL,
-+                                               MMU_DATA_STORE, MMUIdx_U, false,
-+                                               true, is_debug, false);
-             if (gpa_ret != TRANSLATE_SUCCESS) {
-                 if (fault_pte_addr) {
-                     *fault_pte_addr = pte_gpa >> 2;
-@@ -1601,6 +1610,9 @@ static int get_physical_address(CPURISCVState *env, hwaddr *physical,
-     *physical = (((ppn & ~napot_mask) | (vpn & napot_mask) |
-                   (vpn & (((target_ulong)1 << ptshift) - 1))
-                  ) << PGSHIFT) | (addr & ~TARGET_PAGE_MASK);
-+    if (ret_lg_page_size) {
-+        *ret_lg_page_size = PGSHIFT + ptshift + napot_bits;
-+    }
- 
-     /*
-      * Remove write permission unless this is a store, or the page is
-@@ -1668,13 +1680,13 @@ bool riscv_cpu_translate_for_debug(CPUState *cs, vaddr addr,
-     int prot;
-     int mmu_idx = riscv_env_mmu_index(&cpu->env, false);
- 
--    if (get_physical_address(env, &phys_addr, &prot, addr, NULL, 0, mmu_idx,
--                             true, env->virt_enabled, true, false)) {
-+    if (get_physical_address(env, &phys_addr, &prot, addr, NULL, NULL, 0,
-+                             mmu_idx, true, env->virt_enabled, true, false)) {
-         return false;
-     }
- 
-     if (env->virt_enabled) {
--        if (get_physical_address(env, &phys_addr, &prot, phys_addr, NULL,
-+        if (get_physical_address(env, &phys_addr, &prot, phys_addr, NULL, NULL,
-                                  0, MMUIdx_U, false, true, true, false)) {
-             return false;
-         }
-@@ -1775,6 +1787,7 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
-     vaddr im_address;
-     hwaddr pa = 0;
-     int prot, prot2, prot_pmp;
-+    int lg_page_size = TARGET_PAGE_BITS;
-     bool pmp_pma_violation = false;
-     bool first_stage_error = true;
-     bool two_stage_lookup = mmuidx_2stage(mmu_idx);
-@@ -1793,8 +1806,9 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
-     if (two_stage_lookup) {
-         /* Two stage lookup */
-         ret = get_physical_address(env, &pa, &prot, address,
--                                   &env->guest_phys_fault_addr, access_type,
--                                   mmu_idx, true, true, false, probe);
-+                                   &env->guest_phys_fault_addr, &lg_page_size,
-+                                   access_type, mmu_idx, true, true, false,
-+                                   probe);
-         /*
-          * A G-stage exception may be triggered during two state lookup.
-          * And the env->guest_phys_fault_addr has already been set in
-@@ -1815,8 +1829,8 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
-             im_address = pa;
- 
-             ret = get_physical_address(env, &pa, &prot2, im_address, NULL,
--                                       access_type, MMUIdx_U, false, true,
--                                       false, probe);
-+                                       NULL, access_type, MMUIdx_U, false,
-+                                       true, false, probe);
- 
-             qemu_log_mask(CPU_LOG_MMU,
-                           "%s 2nd-stage address=%" VADDR_PRIx
-@@ -1853,8 +1867,8 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
-     } else {
-         /* Single stage lookup */
-         ret = get_physical_address(env, &pa, &prot, address, NULL,
--                                   access_type, mmu_idx, true, false, false,
--                                   probe);
-+                                   &lg_page_size, access_type, mmu_idx, true,
-+                                   false, false, probe);
- 
-         qemu_log_mask(CPU_LOG_MMU,
-                       "%s address=%" VADDR_PRIx " ret %d physical "
-@@ -1880,8 +1894,27 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
-     }
- 
-     if (ret == TRANSLATE_SUCCESS) {
-+        /*
-+         * Only TARGET_PAGE_SIZE entries are mapped by cputlb, so the leaf size
-+         * only influences which range tlb_flush_page() ends up invalidating.
-+         * If a large page is mapped, page_size needs to hold the guest
-+         * mapping's real size. A later tlb_flush_page() with an address inside
-+         * that region flushes the whole mmu_idx. Without the real size, only
-+         * the TARGET_PAGE_SIZE entry at the address given to sfence.vma gets
-+         * dropped by a page flush, leaving all other entries of the large page
-+         * stale.
-+         *
-+         * A guest's sfence.vma covers the VS stage, so lg_page_size comes from
-+         * there. G-stage changes use hfence.gvma for fencing, which flushes
-+         * the whole TLB, so ignoring their size won't leave stale entries. PMP
-+         * may also split the page into parts smaller than TARGET_PAGE_SIZE, so
-+         * tlb_size is passed instead of the leaf size, making cputlb re-check
-+         * the entry for every access.
-+         */
-+        vaddr page_size = tlb_size < TARGET_PAGE_SIZE ?
-+                          tlb_size : (vaddr)1 << lg_page_size;
-         tlb_set_page(cs, address & ~(tlb_size - 1), pa & ~(tlb_size - 1),
--                     prot, mmu_idx, tlb_size);
-+                     prot, mmu_idx, page_size);
-         return true;
-     } else if (probe) {
-         return false;
+Changes in v2:
+- Renamed sfence_vma_allowed() to check_sfence_vma()
+- Squashed patches 2 and 3 together
+- Reworked check_sfence_vma() and helpers using it to be consistent with
+  rest of codebase (e.g. no unnecessary returns)
+- Adjusted cover letter to match check_sfence_vma() naming
+- Link to v1: https://lore.kernel.org/qemu-devel/20260831-riscv_tlb_page_flush-v1-0-4fc6af95673a@baylibre.com
 
--- 
-2.56.1
+To: qemu-devel@nongnu.org
+Cc: Palmer Dabbelt <palmer@dabbelt.com>
+Cc: Alistair Francis <alistair.francis@wdc.com>
+Cc: Weiwei Li <liwei1518@gmail.com>
+Cc: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Cc: Liu Zhiwei <zhiwei_liu@linux.alibaba.com>
+Cc: Chao Liu <chao.liu@processmission.com>
+Cc: qemu-riscv@nongnu.org
+
+---
+Trevor Gamblin (3):
+      target/riscv: return leaf size from get_physical_address()
+      target/riscv: extract check_sfence_vma() from tlb_flush helper
+      target/riscv: add tlb_flush_page helper, use for sfence.vma with vaddr operand
+
+ target/riscv/helper.h                              |  1 +
+ target/riscv/tcg/cpu_helper.c                      | 65 ++++++++++++++++------
+ target/riscv/tcg/insn_trans/trans_privileged.c.inc |  6 +-
+ target/riscv/tcg/op_helper.c                       | 22 ++++++--
+ 4 files changed, 71 insertions(+), 23 deletions(-)
+---
+base-commit: 20c0565dea3cafee2ac9f1e9e28b4ee2b1df7746
+change-id: 20260831-riscv_tlb_page_flush-11a83fe9e7b1
+
+Best regards,
+--  
+Trevor Gamblin <tgamblin@baylibre.com>
 
 
