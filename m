@@ -1,86 +1,85 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9396A606A31A
-	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 23:45:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87072606A31A
+	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 23:45:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=dkYZP981
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=I6GRfMmo
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xcAHr-0007aO-95; Fri, 11 Dec 2026 18:44:27 -0500
+	id 1xcAHH-0005o4-5C; Fri, 11 Dec 2026 18:43:51 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xcAGx-0004wr-7z
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 18:43:36 -0500
-Received: from mail-pf1-x435.google.com ([2607:f8b0:4864:20::435])
+ id 1xcAGN-0004NE-Mx
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 18:42:56 -0500
+Received: from mail-pg1-x52d.google.com ([2607:f8b0:4864:20::52d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xcAGo-000243-8D
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 18:43:30 -0500
-Received: by mail-pf1-x435.google.com with SMTP id
- d2e1a72fcca58-8d9a1df134eso689989b3a.2
- for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 15:43:20 -0800 (PST)
+ id 1xcAGM-0007gX-2D
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 18:42:55 -0500
+Received: by mail-pg1-x52d.google.com with SMTP id
+ 41be03b00d2f7-cc4be0e5351so1148010a12.0
+ for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 15:42:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797032600; x=1797637400; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797032571; x=1797637371; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=BfSjQj+FGMq8YBUn5nOchRSHfWmCWxqOXySi8SxS0ic=;
- b=dkYZP981eYdLA0f8SQVq0xGCYeomlXFmq9VbFl4ECsLzRg3VLu3wsV/HWyLXeVI68j
- z5yFBT2DQsedgWeCxKz1w8zfN6KsshR/BlFyw8/vQvCjbnhkzfK6j3fcEKAdftLOFkkq
- A4AUiNgl3fEAK/5ndEIIe7H8FIvuX15c+bMBUchXobRHwOzEe/SDndDiCYe93B+HDwEz
- JrPWR2by91McdDBRpKPYNWvyraoIJrXxgzU+YL8a1glWp1oyWWBUdw7HhIPtV5xfyyC3
- lysCYyzVuvJ2uD0L+Bd9DeKVnhjnOGV+j3nampdmtgiNMKyRn7EqWuEy80a2xMtM1rcj
- rONQ==
+ bh=oXCuOrZvVyTN4xBgkYfW5e21kemJmMX6+Lzf6xCwpk0=;
+ b=I6GRfMmodUVsC5Y9Reum6n1QLPUR8ziN8de+8RORQNqt3airCutCLqohgT8b0bTI3V
+ rAj2Ne00xnga8XhvbXk+dKrt6s2Ak1ko0vzluwJQP587bJ2xquUruUjO4vwyDTUPsxym
+ mOc41E255oyebjjHn98d6BjgxIbDP5zXtlTyZLSBMIUx9DQbaSsEio8LUyx6r0nXgKgv
+ PToyqYpS8WAxcM38V7CMnspEXlU3t0HWuh56vaYF8NAOqF3d3D6VmaggKmHtVauI70zY
+ FhjpA2lXJQoYiID7IgkiRa31l+a0gQfv1yRpUDoOiEj3/zw6fjhdfN1JG6K1fFGEaUSL
+ pt+Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797032600; x=1797637400;
+ d=1e100.net; s=20260707; t=1797032571; x=1797637371;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
  :cc:subject:date:message-id:reply-to:content-type;
- bh=BfSjQj+FGMq8YBUn5nOchRSHfWmCWxqOXySi8SxS0ic=;
- b=KzMwlScYXZ5HF35f6HuqTUbJEiVgQqy5A+ka4vokOqvyUgMWhh9Dq34yqI54kUqZPl
- LRr+mQgqCG1SSGFg6q8tRepbi+6B2bosgcAHHbaHMx7QQCd1RP/aNphmTauFcVDkHf2u
- NLGF3NVywESXkaPNzH5b0HyS6zImSQrQGBASSPQueNEMhgn+Xg3Jv1thx7mQbKsIzgGE
- XFVR+4E0Eb1PGOkylvS1RqrbY3X5NncwSBrhCRujE0X0dIkPuDG4mA8VJeWXqRBYerNT
- 8a2sZL7SmSSr6JG5G8Wuh/9UxuO1elZ+J9KVRHPjJ0E1wCAaWzkagMJ33kAf57qK/gnJ
- LMIg==
-X-Gm-Message-State: AB4q+uFzCsfi5wDSou7+D7KqwObSgxjWshxaa8VAxCKc06RoUlFWFBbd
- WH0U2fDyxpMyc+ulbqT9Uc3BBRgRzXKzh37BW1dy8zDvge/3STBCuMoKhrRcHGtA9omj3affYYN
- beK+M
-X-Gm-Gg: AZFdTZfw77OiJ78e54N9N9rE52ugi1CHB8X/o7rduKV1oTJhg+O1TM1cWoNOhCQc+Jp
- DPmYTR8Pr57wl1QlFyAW4+G+OyOf1ppSY8vTZLeNCICRj35BSIbKzBEPHDvXTlquhPR0qEjR/9V
- Db3czfw9VUBnsOB4JrolmgNhS7betF7G9Of1VfTvlC5I50Szcx5Ugkv/jl5+J8LtiEWSLKr+8Ef
- S7E3Cuie1zMJzxerH5yK77mVvD0Ldgfqnk0yJXth/0Ln7l0jCCaNOpgrdXVeAyu2nq55QjSl4j8
- Lg7K1/rZZdHUHys5Sa042ZIzlKCyERSgBzinKAwVYvme+C4Jv4wJm565UPVAdXnKw/XGJCulAbm
- 9wkl0jl782vxIkX6RvKQmVHn/DATyc6uAT+C7Zv9L8j8U9tKWt4IT8SiPjHrZ7+MdRjgwMVr47H
- gARoVICAzrTGemju1hQRb2ON9pWZWjjyhDwkO07u/M6N1y9rbpSBTDmwde2icgueC7TQQJZ9WhS
- YPWxhMpbowz2o96iOO4KLAISTdTkPogq3eekpVYoHSb/MaHakzqHZEP+xzaowsVlihyVSkCPPmK
- gwITYm8E8ZmtAG3omHRhLcVKsdGh0w7AlGBg76hewnG82+4jcKHGAJNqo4TPevlmQ1h+KWWggY9
- gAoPr99gbOcj5H6cEixg=
-X-Received: by 2002:a17:90a:e7ca:b0:3ac:a11a:7c7f with SMTP id
- 98e67ed59e1d1-3b8e0696d0cmr131360a91.23.1797032599832; 
- Fri, 11 Dec 2026 15:43:19 -0800 (PST)
+ bh=oXCuOrZvVyTN4xBgkYfW5e21kemJmMX6+Lzf6xCwpk0=;
+ b=MgmJ5bl7ds9GgX5MtUyjZy+CqfcF+j7jSK8JiNjDpjWNi2BosHRMCok/YiB9LaEsn1
+ TmaAriW4ubVQKeENKegO3L2MLzpOiqgepNtvhr6RPIWMJdAFeNiCFSr5jW32dg6bGyG1
+ 3PXK7SLhDbF8BKYEa/bLGAirk1k7X9hncyp1sE8iqfYLJcfjbYBytA1cU20UHpInTBm5
+ FLGCrthrWcL4Z8qYT5smd1QMO0JiHptbiz0zFQ2wlqh+7IUxqcz+YRJqwl1ENWT9NEMD
+ LDQni74bKb3oAy1v6ACPmlF1bD+oMHpMqBuXr8ZyiPXh1E7ZZiLpt3bn9y6GGJv/WX6z
+ U08g==
+X-Gm-Message-State: AB4q+uHYL242MMJoLQYRXb4m79Cxbhv29IOxyvoUJ5GO1guw6/UoR+nK
+ Vir5gRPD/nYtzOdYFQE0pbJMoLPctNonEvKakRD2sCIHNl8Pjfr+mbmUJoh+iVKifLVS9JggFCW
+ cZCof
+X-Gm-Gg: AZFdTZeynBkekAq31g/4R9dIWrSfm4E3HzB4Bl1uSBa/RDZ8/VV/ZWpOYnr0ZSv4X8x
+ Unuhu81b952pLrA/43kSiZo/L9j+ZI4GRv8O3x+FKLcGrmi2YlU8UBLG8H+ciQbf/L2UrY77bDR
+ Z0hbBe+X9sjOcidk+XoqDwx2v9Oon5N0xhXPel9lJU5kXo/0ELQkGVvTixpjeGk4UhInpbQZjNb
+ 29Oi5Smn5yZK9JaxdTJdmWjafeo5yXS0L9mIg+Z1ZtCy+rGTAUP+Jvv8vX0sncq5TxMxypcGdj5
+ yriwYenuYUjY7hGLhkublnjQ1L/VBq5UUPzyv6wm2CMp/HCTy8XXvHvafp0/ute/af9BN/PPoHD
+ yF+1Fd04UU76DQqGIeAtknwQIlJJJslImheOSMy/9zVT31NGihkWZnEyt1eSvY7hT8zsligITB6
+ xvnXXsu+I85ohWKd/eljy/JIE9HlJ053AfffQwur76PTFEbz68bdBShs+Dh7S+ZWL5MPL7VVzo2
+ um4UwRduMsQTonSo8FDaY2aCCFMNzQQyZicmr93OlcCErakRhDfMR2W+xamV7vC9n2IoWTBLBFZ
+ aAledKPXVDTCDVT9aKLVx5zn+oAxUAvqvNBJgKOypMpE3kfUro5LSXn7gA+gplIAvjzbrmge
+X-Received: by 2002:a17:90a:e7c6:b0:3b4:691:d073 with SMTP id
+ 98e67ed59e1d1-3b8ba871603mr3847457a91.55.1797032570916; 
+ Fri, 11 Dec 2026 15:42:50 -0800 (PST)
 Received: from stoup (n114-77-82-54.mas2.nsw.optusnet.com.au. [114.77.82.54])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b8bf488d69sm5653043a91.6.2026.12.11.15.43.18
+ 98e67ed59e1d1-3b8bf488d69sm5653043a91.6.2026.12.11.15.42.49
  for <qemu-devel@nongnu.org>
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 11 Dec 2026 15:43:19 -0800 (PST)
+ Fri, 11 Dec 2026 15:42:50 -0800 (PST)
 From: Richard Henderson <richard.henderson@linaro.org>
 To: qemu-devel@nongnu.org
-Subject: [PATCH v3 33/51] target/i386: Convert to TCGCPUOps.tlb_fill_align
-Date: Sat, 12 Dec 2026 10:41:44 +1100
-Message-ID: <20261211234202.2345016-34-richard.henderson@linaro.org>
+Subject: [PATCH v3 19/51] accel/tcg: Remove tlb_n_used_entries_inc
+Date: Sat, 12 Dec 2026 10:41:30 +1100
+Message-ID: <20261211234202.2345016-20-richard.henderson@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261211234202.2345016-1-richard.henderson@linaro.org>
 References: <20261211234202.2345016-1-richard.henderson@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::435;
- envelope-from=richard.henderson@linaro.org; helo=mail-pf1-x435.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::52d;
+ envelope-from=richard.henderson@linaro.org; helo=mail-pg1-x52d.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -106,89 +105,39 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Expand the function into its only caller, using the
+existing CPUTLBDesc local pointer.
+
 Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
 ---
- target/i386/tcg/helper-tcg.h         |  6 +++---
- target/i386/tcg/system/excp_helper.c | 28 ++++++++++++++++------------
- target/i386/tcg/tcg-cpu.c            |  2 +-
- 3 files changed, 20 insertions(+), 16 deletions(-)
+ accel/tcg/cputlb.c | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
 
-diff --git a/target/i386/tcg/helper-tcg.h b/target/i386/tcg/helper-tcg.h
-index 4d543556a9..a9c87b3289 100644
---- a/target/i386/tcg/helper-tcg.h
-+++ b/target/i386/tcg/helper-tcg.h
-@@ -79,9 +79,9 @@ void x86_cpu_record_sigsegv(CPUState *cs, vaddr addr,
- void x86_cpu_record_sigbus(CPUState *cs, vaddr addr,
-                            MMUAccessType access_type, uintptr_t ra);
- #else
--bool x86_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
--                      MMUAccessType access_type, int mmu_idx,
--                      bool probe, uintptr_t retaddr);
-+bool x86_cpu_tlb_fill_align(CPUState *cs, CPUTLBEntryFull *out, vaddr addr,
-+                            MMUAccessType access_type, int mmu_idx,
-+                            MemOp memop, int size, bool probe, uintptr_t ra);
- G_NORETURN void x86_cpu_do_unaligned_access(CPUState *cs, vaddr vaddr,
-                                             MMUAccessType access_type,
-                                             int mmu_idx, uintptr_t retaddr);
-diff --git a/target/i386/tcg/system/excp_helper.c b/target/i386/tcg/system/excp_helper.c
-index 44be98a3c9..b9b97431cd 100644
---- a/target/i386/tcg/system/excp_helper.c
-+++ b/target/i386/tcg/system/excp_helper.c
-@@ -610,25 +610,29 @@ static bool get_physical_address(CPUX86State *env, vaddr addr,
-     return true;
+diff --git a/accel/tcg/cputlb.c b/accel/tcg/cputlb.c
+index 0b6fa71ca3..3f7b78f93e 100644
+--- a/accel/tcg/cputlb.c
++++ b/accel/tcg/cputlb.c
+@@ -325,11 +325,6 @@ static void tlb_mmu_init(CPUTLBDesc *desc, CPUTLBDescFast *fast, int64_t now)
+     tlb_mmu_flush_locked(desc, fast);
  }
  
--bool x86_cpu_tlb_fill(CPUState *cs, vaddr addr, int size,
--                      MMUAccessType access_type, int mmu_idx,
--                      bool probe, uintptr_t retaddr)
-+bool x86_cpu_tlb_fill_align(CPUState *cs, CPUTLBEntryFull *full, vaddr addr,
-+                            MMUAccessType access_type, int mmu_idx,
-+                            MemOp memop, int size, bool probe,
-+                            uintptr_t retaddr)
+-static inline void tlb_n_used_entries_inc(CPUState *cpu, uintptr_t mmu_idx)
+-{
+-    cpu->neg.tlb.d[mmu_idx].n_used_entries++;
+-}
+-
+ void tlb_init(CPUState *cpu)
  {
-     CPUX86State *env = cpu_env(cs);
-     TranslateResult out;
-     TranslateFault err;
+     int64_t now = get_clock_realtime();
+@@ -1167,7 +1162,7 @@ void tlb_set_page_full(CPUState *cpu, int mmu_idx,
  
-+    if (addr & ((1 << memop_alignment_bits(memop)) - 1)) {
-+        if (probe) {
-+            return false;
-+        }
-+        x86_cpu_do_unaligned_access(cs, addr, access_type, mmu_idx, retaddr);
-+    }
-+
-     if (get_physical_address(env, addr, access_type, mmu_idx, &out, &err,
-                              retaddr)) {
--        /*
--         * Even if 4MB pages, we map only one 4KB page in the cache to
--         * avoid filling it too fast.
--         */
--        assert(out.prot & (1 << access_type));
--        tlb_set_page_with_attrs(cs, addr & TARGET_PAGE_MASK,
--                                out.paddr & TARGET_PAGE_MASK,
--                                cpu_get_mem_attrs(env),
--                                out.prot, mmu_idx, out.page_size);
-+        memset(full, 0, sizeof(*full));
-+        full->phys_addr = out.paddr;
-+        full->prot = out.prot;
-+        full->lg_page_size = ctz32(out.page_size);
-+        full->attrs = cpu_get_mem_attrs(env);
-         return true;
-     }
+     node->full = *full;
+     copy_tlb_helper_locked(te, &node->copy);
+-    tlb_n_used_entries_inc(cpu, mmu_idx);
++    desc->n_used_entries++;
+     qemu_spin_unlock(&tlb->c.lock);
+ }
  
-diff --git a/target/i386/tcg/tcg-cpu.c b/target/i386/tcg/tcg-cpu.c
-index 167ff7695a..737d6a3d61 100644
---- a/target/i386/tcg/tcg-cpu.c
-+++ b/target/i386/tcg/tcg-cpu.c
-@@ -179,7 +179,7 @@ const TCGCPUOps x86_tcg_ops = {
-     .record_sigsegv = x86_cpu_record_sigsegv,
-     .record_sigbus = x86_cpu_record_sigbus,
- #else
--    .tlb_fill = x86_cpu_tlb_fill,
-+    .tlb_fill_align = x86_cpu_tlb_fill_align,
-     .pointer_wrap = x86_pointer_wrap,
-     .do_interrupt = x86_cpu_do_interrupt,
-     .poll_during_halt = x86_cpu_poll_during_halt,
 -- 
 2.53.0
 
