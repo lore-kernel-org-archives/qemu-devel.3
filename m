@@ -1,98 +1,98 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2F18606A684
-	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 08:49:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 223BC606A681
+	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 09:00:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EYfPML++;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=UVIa3vpN
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GxLiakri;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=H26ETa+U
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbwJc-0001LM-Le; Fri, 11 Dec 2026 03:49:20 -0500
+	id 1xbwU3-00030J-8P; Fri, 11 Dec 2026 04:00:07 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xbwJb-0001KZ-Ez
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 03:49:19 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xbwTw-0002yx-1Z
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 04:00:00 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xbwJZ-0001EL-IM
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 03:49:19 -0500
+ (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xbwTu-0007Eg-EC
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 03:59:59 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796978955;
+ s=mimecast20190719; t=1796979597;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=l8hRFCVkokGWwmGNlqY5BDFo4dAOJikkercXqfUDhMw=;
- b=EYfPML++ywltj7+OqTS0grqH6d+ZqtSxwBVwe7NBFQ9rae1984Q0mG+Uh9aC7Oyqiq+Hes
- QjimdHrLRGNWD4zCw19PLCbM3uX+N0Hpy82nkzIFZ8klUR733uCxylwmSXaoKjupsTcWH6
- q1cnsxRJIOlEa1PzZjURgEt+8awqF6Q=
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
- [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=bHyPsTKHvEm5J88pxX4ReeWF0LJjAjP0gINqjsJwBCw=;
+ b=GxLiakriFKPPHhQu3rxJm8KuU7W6D6+iJ23e1UmrTXOuzLpawi4QUSFLgj4f0gin/usGhP
+ D3qV0OqdrfkdKb7SNxILfcBo90BKgI9PRyf1YvZYz7BrX9ts9fU/0Wp4d7zjXuhGQavLOn
+ u1J/6SpErTzzTxaFOg2eaKLqyDSdRJE=
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-397-ub_LAHfgNge3FcgAcub2LA-1; Fri, 11 Dec 2026 08:49:13 +0000
-X-MC-Unique: ub_LAHfgNge3FcgAcub2LA-1
-X-Mimecast-MFC-AGG-ID: ub_LAHfgNge3FcgAcub2LA_1796978952
-Received: by mail-wr1-f71.google.com with SMTP id
- ffacd0b85a97d-48e0461e040so529476f8f.0
- for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 00:49:13 -0800 (PST)
+ us-mta-140-uBeKlFhJNcyPT5L1SNG1Pw-1; Fri, 11 Dec 2026 08:59:55 +0000
+X-MC-Unique: uBeKlFhJNcyPT5L1SNG1Pw-1
+X-Mimecast-MFC-AGG-ID: uBeKlFhJNcyPT5L1SNG1Pw_1796979594
+Received: by mail-wm1-f72.google.com with SMTP id
+ 5b1f17b1804b1-4a009f82bedso5480085e9.0
+ for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 00:59:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1796978952; x=1797583752; darn=nongnu.org;
+ d=redhat.com; s=google; t=1796979594; x=1797584394; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:from
  :content-language:references:cc:to:subject:user-agent:mime-version
  :date:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=l8hRFCVkokGWwmGNlqY5BDFo4dAOJikkercXqfUDhMw=;
- b=UVIa3vpNGcNE6ZabHYF1W4yYfITXc1jFMinXKwMhgmoHh6y+hEkR9Q/NdsCJle2nMr
- IWO93YmKx6FB2bo8nA1k/pKu21pdIxZ0sBYjmo1cBkE/PjriCD0xYNHBaA4FPQB8zv25
- IsWH5jJG/uQB3mTBQdCZRSn+bRSrDuadaAoeq8mPjSTfTVM/XPYtXjO05rJBy1e9shRE
- GCMHHztgDqX/OmwOorJMX14I7sS03cAhSePhw4Mmom0W0Cyjxx+1BvWaWtUkHd6vHe3j
- vEVG2lsKESAJgXs+JqvdEHjr9SegClHqA57PIDhRpDmQJ4/zVO43nPoANmNP79K0SU4f
- /3Cw==
+ :content-type; bh=bHyPsTKHvEm5J88pxX4ReeWF0LJjAjP0gINqjsJwBCw=;
+ b=H26ETa+U9mRv+DDTP7OxTGkjny4MBNif/LfR6FYFT2+g/H+C8b09xVCiIHUYc0bfZx
+ i3JUyI5f6arjHwnzhKDW1VY56ho9Etc0gqJPiQ4vLfEEld1lGFnnH64uapyhZL0Th3Mk
+ cNwCP3zcshQGp1WAyp0oDotN3CtFSmVHO85bk1ECP8F3o5DtOGM9Sl1XquLdZBXtSj11
+ WIR7/GTW2qUeFF82Oo5xl5ATjNG6H74WjPrKBqvzEWykwHZTyUkb1mPkBxSmnxBZ6DqE
+ NVkbg2oy2OcVyOuAI+aXVHoiSpOmlEsWijDDKJBO1fCdgx/7ztfdTx14cRs5wNq2Dn+x
+ cIUQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796978952; x=1797583752;
+ d=1e100.net; s=20260707; t=1796979594; x=1797584394;
  h=content-transfer-encoding:content-type:in-reply-to:from
  :content-language:references:cc:to:subject:user-agent:mime-version
  :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=l8hRFCVkokGWwmGNlqY5BDFo4dAOJikkercXqfUDhMw=;
- b=2BKs9GMmWi5WV3AWweWiI4peBAPDeb7Yr25ThsAbeCKqKpN6XbRW5wQdkLelY6pZb/
- Orii2+cgdE0vPkthOczoOPueRVMAGeXmfS84fULbAiSw02bsao4w7h+PY5fUf4vzzjyC
- aCqDI3ywu3esMUTC8fw6bKAaeekrRkBDxQR2sESJGJcfoQZ/8M7AAJ0mIVl5suRn++Iv
- 7tnjmbC6EJ0kR52p9R1yOLf2aYB8xTfrgkLY8ADvXU4XocT0cP706M6hb7EPIQb8bunq
- EqhwxYlfytDMCYbs27djy3/qOLY5p3ttATs/jhYCgKg4X+H7kyfh6nhZS1g+UWH88qg/
- 8afA==
+ bh=bHyPsTKHvEm5J88pxX4ReeWF0LJjAjP0gINqjsJwBCw=;
+ b=p2/SabvbxyI4SNz5QDw/Ixbsf8yYtD9PBDUB5crAFZ28Ai/mqsjYQ5II0q5Xp6uoFp
+ EkOws/C9r3Wy8icr5Cqstie1QwFXZQROmU1AK7XfVsh7zbYvwyHTEAFgNmIakcq/tMK2
+ a9vV7WiiB1V6YZF0FeY225MxZJbreD1oF7pZo9LR7N3MsjSxTtUikUVdTw6Ry8x7Pes/
+ 9uNJUT1i++wxX8uhEDl17yy1hmMw+TTjgIS5pvqlLQphNexRLShAqFFuZbtMinZELAV9
+ eQOvHasq0jkQujmSY3eAmJzTuMDtq7wTgYu7n4+jxeNiAX4pO8JVb+ss67t6x/WvpPiZ
+ 9CbA==
 X-Forwarded-Encrypted: i=1;
- AL+hErHe2ovIeGHzvV+J3QyvgdI0DB2jijTLTAHOMRqhNUI9WWSD1xo9M6eCkESVmVRDIAqlX/AzouDessX1@nongnu.org
-X-Gm-Message-State: AB4q+uEOihQCPVxHMnLNtyAsXPvMcqaERbuRPziaoP4BnHecBR0w1sGR
- SIij6EXZAarI2kwJtMmi3vfp9i8X+SHk/Y8H0KK0q6vv3tO+++Xzozg4wRHDzy/g50fl2pn6vta
- 0N+k9lFpJvFAqs3KOdhwSkxRrVIIcApBcEnfMsIDi6MpHdfwB7x0xUzdM
-X-Gm-Gg: AZFdTZf3MOCNrZa1QsgbRYaLxVebRfwspy5p/O4ZVaMzcmILqaW+45Wrm82Rg8/Zfvl
- 5VqllSYm3EH0K5Cu2NL3JohYG6SYzA9SOtvqQbzmrRaNstiNEbxzNXyGfItF0wjmhqV/EGzpN1j
- bmMsjdnJiKLIqzROK/e74cxg+r5lqsw+wBBsmreDonbX6yBhfB5F1QuX9s5Epmgckr2RmjLMZ1H
- AeQHfS5/b0hDSJQuqdGdA1lKwiJMF29UpzfCaUvrD0RVh9mBt4UjYGjDhZK5t+mDQBgAkUtYm0C
- kzFelZzr4bLPkMWjdR1z55Julw839oph3e3kxAl6fl8F5IcEbCMpCvex/gB2aMAbzUP43jIjive
- LveaMAYDz4PxOT5/V/joqdxyzdAEmAFAmhoJ9F2HyvD8B6to3LKLOdEsBp+4Q4Is24pr0YjoD0e
- D9UrV0nt4Rcy5D1wVt
-X-Received: by 2002:a05:6000:2988:10b0:4df:5d59:5dc with SMTP id
- ffacd0b85a97d-4e33ddecfcbmr2405810f8f.15.1796978952536; 
- Fri, 11 Dec 2026 00:49:12 -0800 (PST)
-X-Received: by 2002:a05:6000:2988:10b0:4df:5d59:5dc with SMTP id
- ffacd0b85a97d-4e33ddecfcbmr2405787f8f.15.1796978952169; 
- Fri, 11 Dec 2026 00:49:12 -0800 (PST)
+ AL+hErGjpWISf4WBo7M4ZrV3UUaJRNALV5IU7CYaPDCFUKu8M2WJIDzwSZwWC+uG7uYl+fhf3ehjQLwE9Ixp@nongnu.org
+X-Gm-Message-State: APuU4Z8AEp9BKhTyI0EvIhYyOPyxwr3sHt8c3dxApsM2FC2SU8HkZavg
+ qh9OEhRm3pyz+Z8GcUa+S+YfVu4XjbYG6DySI9N3O9GUTEgAPUZ5q3NFK5se/hmyeoaWTlgcvop
+ uh3pYzZIXkaRmMQKoSQ3DrPWzRqp3cSt5nt1vw6SaIXqFxJNdAKQBd0Ca
+X-Gm-Gg: AZFdTZf4rtIO4Gzqwh23W0myLAW2xXZGAXyQuDB/0PVT4HCxrNIHlyuqryUyoT9ekmL
+ /GKlwNc4vm3c+Ek6kpQJWtr1/Rz3M7SCLyjSgfyxxU7N5kgChOU6C3GYbK9Pgf0ejVsnQ+f1XiJ
+ u1gRPfvvVdCt3GgoCny46uxqjZmkYQaWhjqOAxiFCfkLeLXkmc5FQYa0scuvIre/gxh1PTlmmbd
+ aGAylB0wdDBxnTKdj7XV3Ad9MMSmi+7Lnq+c0cDt0rekCMVmOPDrPaeqXY79Dw5rzL3cTz6WJ6V
+ kyRVJTXeWb6M8Rl8kClv1IlhLniFx+IqQSMT7opd2wSGCzcuZEYOuSljs8mjDFkmpr/1rlUSyPD
+ 7m65QW5jBSoGQvO6Gv74agVzIUSfVNK78orv5eVHUU7FBOci+mJSH7VI1Tbd+8n12uhPvOKw0if
+ AVvm5xDLM3ydAZtY2Z
+X-Received: by 2002:a05:600c:3b1f:b0:4a7:8fe8:130c with SMTP id
+ 5b1f17b1804b1-4bc27a3f11emr33962065e9.28.1796979594403; 
+ Fri, 11 Dec 2026 00:59:54 -0800 (PST)
+X-Received: by 2002:a05:600c:3b1f:b0:4a7:8fe8:130c with SMTP id
+ 5b1f17b1804b1-4bc27a3f11emr33961735e9.28.1796979594030; 
+ Fri, 11 Dec 2026 00:59:54 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9?
  ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e342534683sm3896828f8f.41.2026.12.11.00.49.10
+ ffacd0b85a97d-4e33f6ee123sm4082641f8f.4.2026.12.11.00.59.51
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Fri, 11 Dec 2026 00:49:11 -0800 (PST)
-Message-ID: <30d155e1-5b22-4187-80a7-b433a6c73a02@redhat.com>
-Date: Fri, 11 Dec 2026 09:49:09 +0100
+ Fri, 11 Dec 2026 00:59:52 -0800 (PST)
+Message-ID: <c20e17e4-1848-45c7-91a2-bf31a12ec1ab@redhat.com>
+Date: Fri, 11 Dec 2026 09:59:50 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v5 01/21] target/arm: expose SYSREG_ props for
- REVIDR_EL1 and AIDR_EL1
+Subject: Re: [RFC PATCH v5 02/21] target/arm/kvm: enable writable
+ implementation ID registers
 To: Khushit Shah <khushit.shah@nutanix.com>, qemu-devel@nongnu.org,
  qemu-arm@nongnu.org, peter.maydell@linaro.org, eric.auger@redhat.com
 Cc: eric.auger.pro@gmail.com, richard.henderson@linaro.org,
@@ -101,20 +101,20 @@ Cc: eric.auger.pro@gmail.com, richard.henderson@linaro.org,
  skolothumtho@nvidia.com, mbawa@redhat.com, shaju.abraham@nutanix.com,
  jsnow@redhat.com, crosa@redhat.com, kvm@vger.kernel.org
 References: <20261208153936.1773531-1-khushit.shah@nutanix.com>
- <20261208153936.1773531-2-khushit.shah@nutanix.com>
+ <20261208153936.1773531-3-khushit.shah@nutanix.com>
 Content-Language: en-US
 From: Eric Auger <eauger@redhat.com>
-In-Reply-To: <20261208153936.1773531-2-khushit.shah@nutanix.com>
+In-Reply-To: <20261208153936.1773531-3-khushit.shah@nutanix.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=eauger@redhat.com;
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=eauger@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -35
 X-Spam_score: -3.6
 X-Spam_bar: ---
 X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.839,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
  SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -135,111 +135,46 @@ X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
+Hi Khushit,
 
 On 12/8/26 4:39 PM, Khushit Shah wrote:
-> REVIDR_EL1 and AIDR_EL1 are implementation-defined and have no named
-> fields in Registers.json.
-> 
-> Emit dummy VAL fields covering the full register for these registers
-> in scripts/update-aarch64-cpu-sysreg-properties.py, then remove the
-> special case for these in aarch64_add_idreg_properties(), exposing
-> them as SYSREG_ props.
+> Enable KVM_CAP_ARM_WRITABLE_IMP_ID_REGS if the host kernel supports it.
+explain again what it does, ie.
+lets userspace override the PE implementation ID register: MID8RlE1, REVIDR_EL1, AIDR_EL1.
+> This allows QEMU to write implementation-defined ID registers (MIDR,
+> REVIDR) so that named CPU models can present the intended values to the
+> guest instead of the host value.
 > 
 > Signed-off-by: Khushit Shah <khushit.shah@nutanix.com>
-Reviewed-by: Eric Auger <eric.auger@redhat.com>
-
-Thanks
-
-Eric> ------------
-> Changes from v4 -> v5:
-> - Property names are now SYSREG_REVIDR_EL1/SYSREG_AIDR_EL1
-> ---
->  .../update-aarch64-cpu-sysreg-properties.py   |  9 ++++++++
->  target/arm/cpu-idregs.h.inc                   |  2 ++
->  target/arm/cpu64.c                            | 22 ++++++++-----------
->  3 files changed, 20 insertions(+), 13 deletions(-)
 > 
-> diff --git a/scripts/update-aarch64-cpu-sysreg-properties.py b/scripts/update-aarch64-cpu-sysreg-properties.py
-> index 86a2d2db84..8c9729bf76 100644
-> --- a/scripts/update-aarch64-cpu-sysreg-properties.py
-> +++ b/scripts/update-aarch64-cpu-sysreg-properties.py
-> @@ -287,6 +287,15 @@ def generate_sysreg_properties_from_registers_json(idregs, raw_json_path):
->          # Sort by decreasing lsbs
->          sorted_fields = sorted(unique_fields.items(),
->                                 key=lambda x: x[1]['lsb'], reverse=True)
-> +        if len(sorted_fields) == 0:
-> +            # For cases like REVIDR_EL1, add a dummy field covering the
-> +            # full register.
-> +            sorted_fields.append(('VAL', {
-> +                'lsb': 0,
-> +                'msb': 63,
-> +                'width': 64,
-> +                'enums': []
-> +            }))
->  
->          for unique_key, bits in sorted_fields:
->              enums_list = bits.get('enums', [])
-> diff --git a/target/arm/cpu-idregs.h.inc b/target/arm/cpu-idregs.h.inc
-> index b9beda484b..aced4baf4a 100644
-> --- a/target/arm/cpu-idregs.h.inc
-> +++ b/target/arm/cpu-idregs.h.inc
-> @@ -10,6 +10,7 @@
->  /* IDREG_END(REG) */
->  
->  IDREG_START(AIDR_EL1)
-> +    IDREG_FIELD(AIDR_EL1, VAL, 0, 64)
->  IDREG_END(AIDR_EL1)
->  
->  IDREG_START(CCSIDR2_EL1)
-> @@ -1514,6 +1515,7 @@ IDREG_START(MVFR2_EL1)
->  IDREG_END(MVFR2_EL1)
->  
->  IDREG_START(REVIDR_EL1)
-> +    IDREG_FIELD(REVIDR_EL1, VAL, 0, 64)
->  IDREG_END(REVIDR_EL1)
->  
->  IDREG_START(SMIDR_EL1)
-> diff --git a/target/arm/cpu64.c b/target/arm/cpu64.c
-> index d4f98d83e8..ba616fe654 100644
-> --- a/target/arm/cpu64.c
-> +++ b/target/arm/cpu64.c
-> @@ -1092,7 +1092,13 @@ aarch64_add_one_idreg_properties(Object *obj, ARM64SysReg *reg)
->              continue;
+> -------
+> Guest errata management will require Shameer's RFC as a prerequisite:
+> https://lore.kernel.org/qemu-devel/B789DAF5-F8F9-444C-B0FF-4CA0081AFDED@nutanix.com/
+point to Shameer's RFC V2:
+https://lore.kernel.org/all/20260911152754.706518-1-skolothumtho@nvidia.com/
+> ---
+>  target/arm/kvm.c | 7 +++++++
+>  1 file changed, 7 insertions(+)
+> 
+> diff --git a/target/arm/kvm.c b/target/arm/kvm.c
+> index a06f873956..bcabf31bb3 100644
+> --- a/target/arm/kvm.c
+> +++ b/target/arm/kvm.c
+> @@ -783,6 +783,13 @@ int kvm_arch_init(MachineState *ms, KVMState *s)
 >          }
->  
-> -        prop_name = g_strdup_printf("SYSREG_%s_%s", reg->name, field->name);
-> +        if (field->index == REVIDR_EL1_IDX || field->index == AIDR_EL1_IDX) {
-> +            g_assert(field->length == 64);
-> +            prop_name = g_strdup_printf("SYSREG_%s", reg->name);
-> +        } else {
-> +            prop_name = g_strdup_printf("SYSREG_%s_%s", reg->name, field->name);
-> +        }
-> +
->          object_property_add(obj, prop_name, "uint64", &uint64_type_info,
->                              get_sysreg_prop, set_sysreg_prop, NULL, field);
->          trace_add_idreg_property(prop_name, lower, upper, field_writable_mask);
-> @@ -1120,19 +1126,9 @@ static void aarch64_add_idreg_properties(Object *obj)
->      for (int i = 0; i < NUM_ID_IDX; i++) {
->          ARM64SysReg *sysregdesc = &arm64_id_regs[i];
->  
-> -        if (!sysregdesc->writable_mask) {
-> -            continue;
-> -        }
-> -        /*
-> -         * special case REVIDR_EL1 and AIDR_EL1 which are writable but
-> -         * do not expose named fields. They will need to be handled
-> -         * separately
-> -         */
-> -        if (!strcmp(sysregdesc->name, "REVIDR_EL1") ||
-> -            !strcmp(sysregdesc->name, "AIDR_EL1")) {
-> -            continue;
-> +        if (sysregdesc->writable_mask) {
-> +            aarch64_add_one_idreg_properties(obj, sysregdesc);
->          }
-> -        aarch64_add_one_idreg_properties(obj, sysregdesc);
 >      }
->  }
->  #endif
+>  
+> +    if (kvm_check_extension(s, KVM_CAP_ARM_WRITABLE_IMP_ID_REGS)) {
+do we want to expose the REVIDR and AIDR props if the capability is not advertised by the host?
+
+Eric> +        if (kvm_vm_enable_cap(s, KVM_CAP_ARM_WRITABLE_IMP_ID_REGS, 0)) {
+> +            error_report("Failed to enable "
+> +                         "KVM_CAP_ARM_WRITABLE_IMP_ID_REGS cap");
+> +        }
+> +    }
+> +
+>      if (s->kvm_eager_split_size) {
+>          uint32_t sizes;
+>  
 
 
