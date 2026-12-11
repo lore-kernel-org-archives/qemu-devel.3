@@ -1,29 +1,29 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46E96606A31A
-	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 17:43:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2943606A327
+	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 17:43:39 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xc4eD-00021M-Px; Fri, 11 Dec 2026 12:43:09 -0500
+	id 1xc4e9-0001sQ-IP; Fri, 11 Dec 2026 12:43:05 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <zakinko@snowrabbit.org>)
- id 1xc4eA-0001wT-Rj; Fri, 11 Dec 2026 12:43:06 -0500
+ id 1xc4e5-0001jl-Cs; Fri, 11 Dec 2026 12:43:03 -0500
 Received: from bambi.snowrabbit.org ([182.48.54.220])
  by eggs.gnu.org with esmtp (Exim 4.90_1)
  (envelope-from <zakinko@snowrabbit.org>)
- id 1xc4e8-00007n-Ro; Fri, 11 Dec 2026 12:43:06 -0500
+ id 1xc4e1-0007cL-II; Fri, 11 Dec 2026 12:42:59 -0500
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
- id 7FD2CC936F; Sat, 12 Dec 2026 02:43:03 +0900 (JST)
-Message-ID: <db4b486c045c45e8e045c82f499233bc9082373c.1797010849.git.zakinko@snowrabbit.org>
+ id 295BDC92FE; Sat, 12 Dec 2026 02:42:55 +0900 (JST)
+Message-ID: <cc20aaf4740f517954aa2f09e3f68b2949ce2a98.1797010849.git.zakinko@snowrabbit.org>
 In-Reply-To: <cover.1797010849.git.zakinko@snowrabbit.org>
 References: <cover.1797010849.git.zakinko@snowrabbit.org>
 From: Showta Ishizaki <zakinko@snowrabbit.org>
-Date: Sat, 12 Dec 2026 02:41:09 +0900
-Subject: [PATCH 05/10] hw/ppc/mac_newworld: Run the 970 in hypervisor state as
- Apple's do
+Date: Sat, 12 Dec 2026 02:41:05 +0900
+Subject: [PATCH 01/10] target/ppc: Clear MSR[LE] on hypervisor interrupts
+ before POWER8
 To: qemu-ppc@nongnu.org
 Cc: qemu-devel@nongnu.org, Nicholas Piggin <npiggin@gmail.com>,
  Harsh Prateek Bora <harshpb@linux.ibm.com>,
@@ -57,93 +57,45 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-The 970 in Apple's machines runs with MSR[HV] set, and LPES0 and LPES1
-in HID4 always read 0, so there is no supervisor state with HV clear.
-Linux describes this in 969391c58a4e ("powerpc, KVM: Split HVMODE_206
-cpu feature bit into separate HV and architecture bits") and tells such
-a 970 apart by whether LPES1 can be set; xnu's start64 builds its first
-MSR with HV set.
+ppc_interrupts_little_endian() takes the endianness of an interrupt
+that sets MSR[HV] from HID0_HILE on every CPU before ISA v3.0, but that
+bit is a POWER8 one.  Power ISA 2.02 Book III 5.5 (Figure 35) has such
+an interrupt clear MSR[LE].  2.06 copies LE from a HILE bit whose
+location it leaves to the implementation, and no POWER7 document at
+hand says where it is.  On the 970, HID0 bit 19 is ext_tb_en (970FX
+User's Manual 2.1.3.2).
 
-A System Reset interrupt sets MSR[HV] (Power ISA 2.02 Book III 5.5,
-Figure 35).  ppc_cpu_reset_hold() asks for it, but hreg_store_msr()
-does not set HV from a state without it, so a machine has to, as
-pnv_core_cpu_reset() does.  Do that on mac99 for a CPU that has the
-bit, and keep the LPES bits of HID4 at 0.  Both are for TCG only:
-under KVM the host decides the MSR and HID4 of the guest.  None of
-mac99's CPUs has the bit yet.
+Only POWER8 and later have reached this path so far, being the only
+server CPUs with MSR[HV] in their msr_mask.  Use HILE from ISA 2.07 on
+and clear LE before it, ahead of giving the older CPUs their HV bit.
 
 Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
 ---
- hw/ppc/mac_newworld.c   | 14 ++++++++++++++
- target/ppc/cpu.h        |  1 +
- target/ppc/mmu-hash64.c |  3 +++
- 3 files changed, 18 insertions(+)
+ target/ppc/cpu.h | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/hw/ppc/mac_newworld.c b/hw/ppc/mac_newworld.c
-index 3680d96ed3..e738a868b9 100644
---- a/hw/ppc/mac_newworld.c
-+++ b/hw/ppc/mac_newworld.c
-@@ -71,6 +71,7 @@
- #include "qemu/error-report.h"
- #include "system/kvm.h"
- #include "system/reset.h"
-+#include "helper_regs.h"
- #include "kvm_ppc.h"
- #include "hw/usb/usb.h"
- #include "hw/core/sysbus.h"
-@@ -127,6 +128,11 @@ static void ppc_core99_reset(void *opaque)
-     cpu_reset(CPU(cpu));
-     /* 970 CPUs want to get their initial IP as part of their boot protocol */
-     cpu->env.nip = PROM_BASE + 0x100;
-+    /* A system reset puts a CPU with hypervisor state into it */
-+    if (!kvm_enabled() && (cpu->env.msr_mask & MSR_HVB)) {
-+        cpu->env.msr |= MSR_HVB;
-+        hreg_compute_hflags(&cpu->env);
-+    }
- }
- 
- /* PowerPC Mac99 hardware initialisation */
-@@ -164,6 +170,14 @@ static void ppc_core99_init(MachineState *machine)
- 
-         /* Set time-base frequency to 100 Mhz */
-         cpu_ppc_tb_init(env, TBFREQ);
-+        /*
-+         * The 970 in Apple's machines runs with MSR[HV] set, and LPES0
-+         * and LPES1 in HID4 stay 0.  Linux tells this apart from a 970
-+         * that can run a partition by whether LPES1 can be set
-+         * (969391c58a4e); xnu starts with HV set.  Under KVM the host
-+         * decides both.
-+         */
-+        cpu->lpes_read_only = !kvm_enabled();
-         qemu_register_reset(ppc_core99_reset, cpu);
-     }
- 
 diff --git a/target/ppc/cpu.h b/target/ppc/cpu.h
-index 0223df9da3..c190403424 100644
+index 0f44096bad..762879910e 100644
 --- a/target/ppc/cpu.h
 +++ b/target/ppc/cpu.h
-@@ -1532,6 +1532,7 @@ struct ArchCPU {
-     int32_t node_id; /* NUMA node this CPU belongs to */
-     PPCHash64Options *hash64_opts;
-     bool rtas_stopped_state;
-+    bool lpes_read_only;    /* HID4 keeps LPES at 0 */
+@@ -3059,8 +3059,16 @@ static inline bool ppc_interrupts_little_endian(const PowerPCCPU *cpu, bool hv)
+     if (hv && env->has_hv_mode) {
+         if (is_isa300(pcc)) {
+             ile = !!(env->spr[SPR_HID0] & HID0_POWER9_HILE);
+-        } else {
++        } else if (pcc->insns_flags2 & PPC2_ISA207) {
+             ile = !!(env->spr[SPR_HID0] & HID0_HILE);
++        } else {
++            /*
++             * Power ISA 2.02 Book III 5.5 has an interrupt that sets
++             * MSR[HV] clear MSR[LE].  2.06 copies LE from HILE, whose
++             * location is implementation-dependent and not documented
++             * for POWER7; HID0 bit 19 is something else on the 970.
++             */
++            ile = false;
+         }
  
-     /* Those resources are used only during code translation */
-     /* opcode handlers */
-diff --git a/target/ppc/mmu-hash64.c b/target/ppc/mmu-hash64.c
-index 9c3c781ff1..6673e6f313 100644
---- a/target/ppc/mmu-hash64.c
-+++ b/target/ppc/mmu-hash64.c
-@@ -1232,6 +1232,9 @@ void HELPER(store_970_hid4)(CPUPPCState *env, target_ulong val)
-     PowerPCCPU *cpu = env_archcpu(env);
-     target_ulong lpcr;
- 
-+    if (cpu->lpes_read_only) {
-+        val &= ~(HID4_970_LPES0 | HID4_970_LPES1);
-+    }
-     env->spr[SPR_970_HID4] = val;
- 
-     /* Under a virtual hypervisor the machine owns LPES, not the guest */
+     } else if (pcc->lpcr_mask & LPCR_ILE) {
 -- 
 2.54.0 (Apple Git-157)
 
