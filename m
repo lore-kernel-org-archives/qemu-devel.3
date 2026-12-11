@@ -1,52 +1,52 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36317606A31A
-	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 12:41:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CB68606A329
+	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 12:41:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EALJlE65
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Aci/usTt
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbzvd-0002YT-TS; Fri, 11 Dec 2026 07:40:50 -0500
+	id 1xbzvq-0002dB-Tl; Fri, 11 Dec 2026 07:41:03 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xbzvc-0002Xw-8H
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 07:40:48 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ id 1xbzvk-0002ah-KL
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 07:40:56 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xbzva-0006es-PT
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 07:40:47 -0500
+ id 1xbzvj-0006iq-45
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 07:40:56 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796992846;
+ s=mimecast20190719; t=1796992855;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=kml2fbHIs2gClRyvOO6E7Z5/uX39Yh1hufilMp6rgOs=;
- b=EALJlE65quypSklKBi1G/V699Nft9Fe0QOaCE27s7V7f6WMq9x/LDoBMGxuMRSC86yqFkK
- veGds3Q0teo1Qcx5BdimCiMjH7v2YGGRassO+G4d+ySHIlqLAFkVlQfGA7x65q50clW/uB
- ww0ea2bANtbCZUUrFYVuzKDNAVNiXwk=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ bh=xU/oF3wAIrS9N37FyHE1A60uMNO4qEY4Z+HsDFZJzwc=;
+ b=Aci/usTt8dGshswgrlO7CPt2HBINPPzAuGUwUxkzFfHKZgZRXgOEyxbxHKUOZqXyuiDG4J
+ 7wjWLtuvvk+ldkNmfr1USu1BbvMwRnRkSiP9i4hvVOXwsVb9Iei00u6pytwhq3rvCCohzl
+ j9B5bUbn+br8cdw/96UQn0QnYkPkNTI=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-36-b5bSvWe0MQyHkESb5pZI1A-1; Fri,
- 11 Dec 2026 12:40:39 +0000
-X-MC-Unique: b5bSvWe0MQyHkESb5pZI1A-1
-X-Mimecast-MFC-AGG-ID: b5bSvWe0MQyHkESb5pZI1A_1796992838
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-101-Hm5S0coFO7WkNeJbnQk1EQ-1; Fri,
+ 11 Dec 2026 12:40:50 +0000
+X-MC-Unique: Hm5S0coFO7WkNeJbnQk1EQ-1
+X-Mimecast-MFC-AGG-ID: Hm5S0coFO7WkNeJbnQk1EQ_1796992849
 Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com
  (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id CC5B7195608A; Fri, 11 Dec 2026 12:40:38 +0000 (UTC)
+ by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id A3D5E1800473; Fri, 11 Dec 2026 12:40:49 +0000 (UTC)
 Received: from berrange.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com
  [10.4.224.30])
  by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 533C41956087; Fri, 11 Dec 2026 12:40:36 +0000 (UTC)
+ id 3253C1956086; Fri, 11 Dec 2026 12:40:48 +0000 (UTC)
 From: =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>
 To: qemu-devel@nongnu.org
 Cc: Yonggang Luo <luoyonggang@gmail.com>,
@@ -54,9 +54,10 @@ Cc: Yonggang Luo <luoyonggang@gmail.com>,
  Markus Armbruster <armbru@redhat.com>,
  =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>
-Subject: [PATCH v2 05/48] hw/core: implement TYPE_ALIASED interface in machines
-Date: Fri, 11 Dec 2026 12:39:43 +0000
-Message-ID: <20261211124026.1712681-6-berrange@redhat.com>
+Subject: [PATCH v2 11/48] hw/arm: convert machines to use AliasedClass
+ interface
+Date: Fri, 11 Dec 2026 12:39:49 +0000
+Message-ID: <20261211124026.1712681-12-berrange@redhat.com>
 In-Reply-To: <20261211124026.1712681-1-berrange@redhat.com>
 References: <20261211124026.1712681-1-berrange@redhat.com>
 X-Archived-By: <archiver.kernel.org>
@@ -64,16 +65,15 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=berrange@redhat.com;
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=berrange@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -2
-X-Spam_score: -0.3
-X-Spam_bar: /
-X-Spam_report: (-0.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.842,
+X-Spam_score_int: -35
+X-Spam_score: -3.6
+X-Spam_bar: ---
+X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.842,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -92,33 +92,102 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Make the TYPE_MACHINE class implement the TYPE_ALIASED
-interface which will replace use of the 'alias' parameter
-in MachineClass. The current 'alias' records the user
-facing machine name, while 'aliases' in TYPE_ALIASED
-will report an internal type name alias.
+Stop setting 'alias' in the MachineClass and instead set
+'aliases' in the AliasedClass.
 
 Reviewed-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
 Signed-off-by: Daniel P. Berrangé <berrange@redhat.com>
 ---
- hw/core/machine.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ hw/arm/aspeed_ast27x0_evb.c |  7 ++++++-
+ hw/arm/virt.c               | 12 +++++++++++-
+ hw/arm/xlnx-versal-virt.c   |  7 ++++++-
+ 3 files changed, 23 insertions(+), 3 deletions(-)
 
-diff --git a/hw/core/machine.c b/hw/core/machine.c
-index 8342a3bb94c..9075a2c9d5c 100644
---- a/hw/core/machine.c
-+++ b/hw/core/machine.c
-@@ -1797,6 +1797,10 @@ static const TypeInfo machine_info = {
-     .instance_size = sizeof(MachineState),
-     .instance_init = machine_initfn,
-     .instance_finalize = machine_finalize,
-+    .interfaces = (const InterfaceInfo[]) {
-+        { TYPE_ALIASED },
-+        { }
-+    }
- };
+diff --git a/hw/arm/aspeed_ast27x0_evb.c b/hw/arm/aspeed_ast27x0_evb.c
+index 460c9ff0d2e..9f7d4395114 100644
+--- a/hw/arm/aspeed_ast27x0_evb.c
++++ b/hw/arm/aspeed_ast27x0_evb.c
+@@ -11,6 +11,7 @@
+ #include "hw/arm/aspeed.h"
+ #include "hw/arm/aspeed_soc.h"
+ #include "hw/sensor/tmp105.h"
++#include "qom/object_interfaces.h"
  
- static void machine_register_types(void)
+ /* AST2700 evb hardware value */
+ /* SCU HW Strap1 */
+@@ -53,8 +54,12 @@ static void aspeed_machine_ast2700a2_evb_class_init(ObjectClass *oc,
+ {
+     MachineClass *mc = MACHINE_CLASS(oc);
+     AspeedMachineClass *amc = ASPEED_MACHINE_CLASS(oc);
++    AliasedClass *alc = ALIASED_CLASS(oc);
++    static const char *const aliases[] = {
++        MACHINE_TYPE_NAME("ast2700-evb"), NULL,
++    };
+ 
+-    mc->alias = "ast2700-evb";
++    alc->aliases = aliases;
+     mc->desc = "Aspeed AST2700 A2 EVB (Cortex-A35)";
+     amc->soc_name  = "ast2700-a2";
+     amc->hw_strap1 = AST2700_EVB_HW_STRAP1;
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index e481d0e548b..60385971b6a 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -94,6 +94,7 @@
+ #include "hw/cxl/cxl_host.h"
+ #include "qemu/guest-random.h"
+ #include "hw/watchdog/sbsa_gwdt.h"
++#include "qom/object_interfaces.h"
+ 
+ static GlobalProperty arm_virt_compat_defaults[] = {
+     { TYPE_VIRTIO_IOMMU_PCI, "aw-bits", "48" },
+@@ -139,9 +140,18 @@ static void arm_virt_compat_default_set(MachineClass *mc)
+     } \
+     type_init(MACHINE_VER_SYM(register, virt, __VA_ARGS__));
+ 
++#define DEFINE_VIRT_MACHINE_ALIASES_LATEST(...) \
++    AliasedClass *alc = ALIASED_CLASS(oc); \
++    static const char *const MACHINE_VER_SYM(aliases, virt, __VA_ARGS__)[] = \
++    { \
++        MACHINE_TYPE_NAME("virt"), \
++        NULL, \
++    }; \
++    alc->aliases = MACHINE_VER_SYM(aliases, virt, __VA_ARGS__)
++
+ #define DEFINE_VIRT_MACHINE_AS_LATEST(major, minor) \
+     DEFINE_VIRT_MACHINE_IMPL({ \
+-            mc->alias = "virt"; \
++            DEFINE_VIRT_MACHINE_ALIASES_LATEST(major, minor); \
+         }, major, minor)
+ #define DEFINE_VIRT_MACHINE(major, minor) \
+     DEFINE_VIRT_MACHINE_IMPL({}, major, minor)
+diff --git a/hw/arm/xlnx-versal-virt.c b/hw/arm/xlnx-versal-virt.c
+index 4018f2bf7d1..309063d38d8 100644
+--- a/hw/arm/xlnx-versal-virt.c
++++ b/hw/arm/xlnx-versal-virt.c
+@@ -23,6 +23,7 @@
+ #include "hw/arm/boot.h"
+ #include "qom/object.h"
+ #include "target/arm/cpu.h"
++#include "qom/object_interfaces.h"
+ 
+ #define TYPE_XLNX_VERSAL_VIRT_BASE_MACHINE \
+     MACHINE_TYPE_NAME("amd-versal-virt-base")
+@@ -368,9 +369,13 @@ static void versal_virt_machine_class_init(ObjectClass *oc, const void *data)
+ {
+     MachineClass *mc = MACHINE_CLASS(oc);
+     VersalVirtClass *vvc = XLNX_VERSAL_VIRT_BASE_MACHINE_CLASS(oc);
++    AliasedClass *alc = ALIASED_CLASS(oc);
++    static const char *const aliases[] = {
++        MACHINE_TYPE_NAME("xlnx-versal-virt"), NULL,
++    };
+ 
+     mc->desc = "AMD Versal Virtual development board";
+-    mc->alias = "xlnx-versal-virt";
++    alc->aliases = aliases;
+     vvc->version = VERSAL_VER_VERSAL;
+ 
+     versal_virt_machine_class_init_common(oc);
 -- 
 2.56.1
 
