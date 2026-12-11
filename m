@@ -1,72 +1,71 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A118606A335
-	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 13:54:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D6B9606A32E
+	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 13:56:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZKVlOxea
+	dkim=pass (2048-bit key, unprotected) header.d=eik.bme.hu header.i=@eik.bme.hu header.a=rsa-sha256 header.s=eik.bme.hu header.b=MFYRHJiv
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xc14u-0003sY-Ly; Fri, 11 Dec 2026 08:54:28 -0500
+	id 1xc16U-0004jS-C6; Fri, 11 Dec 2026 08:56:06 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xc14r-0003rK-JH
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 08:54:26 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ (Exim 4.90_1) (envelope-from <balaton@eik.bme.hu>)
+ id 1xc16K-0004cF-3U
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 08:56:03 -0500
+Received: from zero.eik.bme.hu ([152.66.115.2])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xc14p-0004NN-EN
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 08:54:25 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796997263;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding;
- bh=F/vR2tEk9C7BntnCLC/eGLiBK57gsVx+qUJvRZVfvnY=;
- b=ZKVlOxeaHpWxXMDetDbn1xjoawh6h/PxoX5VbszqeCJ2Fb/6BHp+lSMPBpWjBYNz3w+Q0D
- N17sYIRbFOIcjDLw2BnU/etrmTWQpUgg2Lv5CtPqym4nih8W00AeQDQa2gCqeXKtBuV/56
- KjPKoBeEUn7A1TNAXiMuEahkg8ieDyY=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-393-HNOFxLMfOeCw-Dg5_P3tiw-1; Fri,
- 11 Dec 2026 13:54:17 +0000
-X-MC-Unique: HNOFxLMfOeCw-Dg5_P3tiw-1
-X-Mimecast-MFC-AGG-ID: HNOFxLMfOeCw-Dg5_P3tiw_1796997257
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id BC25B1800488; Fri, 11 Dec 2026 13:54:16 +0000 (UTC)
-Received: from berrange.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com
- [10.4.224.30])
- by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id AA5DD1956086; Fri, 11 Dec 2026 13:54:15 +0000 (UTC)
-From: =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>
-To: qemu-devel@nongnu.org
-Cc: =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
- =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>
-Subject: [PATCH] scripts: add cleanup script for closed confidential issues
-Date: Fri, 11 Dec 2026 13:54:14 +0000
-Message-ID: <20261211135414.1891332-1-berrange@redhat.com>
+ (Exim 4.90_1) (envelope-from <balaton@eik.bme.hu>)
+ id 1xc16H-0006eQ-0N
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 08:55:55 -0500
+Received: from localhost (localhost [127.0.0.1])
+ by zero.eik.bme.hu (Postfix) with ESMTP id 26B8E60C167;
+ Fri, 11 Dec 2026 14:55:49 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=eik.bme.hu;
+ s=eik.bme.hu; t=1796997349;
+ bh=gZB3KCFETwKoCx0opBKAtuGDef9OlgngeCg+kFJoMU4=;
+ h=Date:From:To:cc:Subject:In-Reply-To:References;
+ b=MFYRHJivSe7bYPzcix/ZsN20aVa2UsZwOHYDy81ZMEXPgDVWC2wOl06aFN2vQT3M9
+ rFtNZD+AG50YLD0uPUOJl2As3V1VyKkeUW3z2BGt2WRa9nBUekxvA+FVbQURY+fwFK
+ VrP08DkR3g6g/Wvm1o6n2S9gJCulq+tk2v2aoL7Vz96gtMw69fi/LBKr+nJlbSVN7f
+ 0I/BZyAhdlC0IDAKFG4gKvePxJukcT2CEA8rV40oGbYFMFolJmSv4acMwstKD7HPdZ
+ 4Uyk0tjmXJielwFPwBQbGuTRnvvKDaLO7JDPlaZBgjuefnJZseuPCIvQaekdLwyhUu
+ ZO0t08WveS/Xw==
+X-Virus-Scanned: amavis at eik.bme.hu
+Received: from zero.eik.bme.hu ([127.0.0.1])
+ by localhost (zero.eik.bme.hu [127.0.0.1]) (amavis, port 10028) with ESMTP
+ id wsRQldw-HBi2; Fri, 11 Dec 2026 14:55:46 +0100 (CET)
+Received: by zero.eik.bme.hu (Postfix, from userid 432)
+ id 1899060C0DB; Fri, 11 Dec 2026 14:55:46 +0100 (CET)
+Received: from localhost (localhost [127.0.0.1])
+ by zero.eik.bme.hu (Postfix) with ESMTP id 1674A1398B0;
+ Fri, 11 Dec 2026 14:55:46 +0100 (CET)
+Date: Fri, 11 Dec 2026 14:55:46 +0100 (CET)
+From: BALATON Zoltan <balaton@eik.bme.hu>
+To: Markus Armbruster <armbru@pond.sub.org>
+cc: Peter Maydell <peter.maydell@linaro.org>, 
+ QEMU Developers <qemu-devel@nongnu.org>, 
+ =?ISO-8859-15?Q?Philippe_Mathieu-Daud=E9?= <philmd@oss.qualcomm.com>, 
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Huth <thuth@redhat.com>, 
+ "Michael S. Tsirkin" <mst@redhat.com>
+Subject: Re: Who should be allowed to unrealize a device, and what can you
+ still do with it afterwards?
+In-Reply-To: <871p7oe2co.fsf@pond.sub.org>
+Message-ID: <e91c8d5e-99e2-6a3f-0e51-c8a5e71d9899@eik.bme.hu>
+References: <CAFEAcA9Ob8CsaufaAZ6jUhrKkxSfCkcig3ciG5LK_WCNCi14NA@mail.gmail.com>
+ <871p7oe2co.fsf@pond.sub.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=berrange@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -35
-X-Spam_score: -3.6
-X-Spam_bar: ---
-X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.842,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=US-ASCII; format=flowed
+Received-SPF: pass client-ip=152.66.115.2; envelope-from=balaton@eik.bme.hu;
+ helo=zero.eik.bme.hu
+X-Spam_score_int: -19
+X-Spam_score: -2.0
+X-Spam_bar: --
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -78,121 +77,137 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The general intent is that all confidential issues will eventually
-have the confidential flag removed. IOW, theoretically there
-should not be any closed confidential issues, but that's not the
-case for a number of reasons:
+On Fri, 11 Dec 2026, Markus Armbruster wrote:
+> I finally found time to think and write.  Hope it's still useful.
+>
+> Peter Maydell <peter.maydell@linaro.org> writes:
+>
+>> We give QOM objects a reference count. This means that if you are
+>> going to try to use one, you can take a ref to it, and then you're
+>> guaranteed that it won't disappear while you're working with it.
+>>
+>> For QDEV devices, we add the "realize" and "unrealize" steps to
+>> the lifecycle. There is no "reference count for having a realized
+>> device". So what do we intend here?
+>
+> Qdev predates QOM.  Reference counts were added in commit 85ed303bfe1
+> (dated 2011-12-12) to prepare for QOM integration starting at commit
+> 32fea4025bf (2011-12-16).
+>
+> Pre-QOM qdev has a rudimentary life cycle, tracked in DeviceState member
+> @state:
+>
+> 1. qdev_create()
+>
+>   Cannot fail.  Unwritten contract: must not have guest-visible side
+>   effects.  @state is initialized to DEV_STATE_CREATED.
+>
+> 2. Configure
+>
+>   Set properties one after the other.  Each set may fail.  Constraints
+>   involving multiple properties often need to be checked in the next
+>   step.
+>
+> 3. qdev_init()
+>
+>   Runs callback init(), may fail.  Unwritten contract: device becomes
+>   guest-visible.  @state becomes DEV_STATE_INITIALIZED.
+>
+> 4. qdev_free()
+>
+>   Runs callback exit() in state DEV_STATE_INITIALIZED, and callback
+>   free() always.  Cannot fail.  Unwritten contract: must cleanly undo
+>   qdev_create() and, in DEV_STATE_INITIALIZED, qdev_init().
+>
+> I'm glossing over reset and hot unplug here.
+>
+> The intent is clear enough, I think.
+>
+> If I remember correctly, we mostly didn't bother with qdev_free(),
+> except when 2. Configure failed.  I'm again glossing over unplug.  The
+> code undoing qdev_init() was mostly unused / missing.
+>
+> During QOM integration, @state became property "realized", init became
+> realize, create became init and acquired callback instance_init(), and
+> free got split into unrealize and automatic destruction on reference
+> count dropping to zero.  Intent became less than clear, as you pointed
+> out.
+>
+> We never spelled out how initialization work should be split between the
+> instance_init() and the realize callback.  Much confusion.
+>
+> Splitting qdev_free() also splits its unwritten contract.  On the
+> reasonable basis of "unrealize undoes realize", we get "device ceases to
+> be guest-visible".
+>
+> QOM introspection added the constraint that init followed by destruction
+> must be a no-op.  Fertile source of bugs.
+>
+> In theory, a device can be unrealized and then re-realized.  I believe
+> this is never done in practice, thus unlikely to work.
+>
+> I'm not 100% sure what exactly the split into unrealize and destruction
+> was supposed to accomplish.  My best guess is the ability to unrealize
+> immediately.  More on that below.
+>
+>> (1) We could say that if you have a reference to the device then you
+>> can assume it's not going to be unrealized under your feet, and have
+>> very careful rules about who can unrealize a device and when.
+>>
+>> (2) We could say that if you have a reference to the device then it
+>> might be unrealized, but it won't be deinitialized, and you can assume
+>> that all the API calls you might make on it will in some sense still
+>> work, and at any rate at least won't try to access memory that's been
+>> freed or crash.
+>>
+>> In fact we don't say either of those. What we have instead is:
+>> (a) Some devices will free memory in unrealize, so aren't safe to
+>> make calls on after unrealize
+>
+> As long as they only free memory allocated in realize, "after unrealize"
+> is the same as "before realize".  The actual difference: "don't do this"
+> is easy before realize simply because we don't do much then.
+>
+>> (b) Some code will call qdev_unrealize() on a device even if it has
+>> a ton of references on it and is likely still in use by unrelated code.
+>
+> We need a way to make the device invisible to the guest.  This is
+> unrealize.  I don't think we can delay that until everything else
+> dropped their references.
 
- * Maintainers forget to toggle a bug to public when posting
-   the patch
- * When closing a issue as a duplicate, we keep it private
-   as long as the duplicate is also private.
- * We have been spammed with some flaws which are likely
-   valid but we decline to triage them.
- * Sometimes a reporter closes themselves with no comment,
-   but may be because the issue is invalid, or maybe it is
-   a duplicate, or something else
+This suggests we either need to split the unrealized state into another 
+state such as unrealizing in which the device becomes invisible and no new 
+uses should be started but current ones can finish before the unrelize 
+method is called to reach unrealized state but this cannot be represented 
+by a single Boolean realized value.
 
-Items 3 and 4 will remain closed and confidential forever.
-Items 1 and 2 need to be toggled to public at some point.
+> Certain operations on a device are only valid in certain device states.
+> This is not specific to the "after unrealize" state.  I acknowledge that
+> devices changing "is realized" state behind your back while you work
+> with them can be a problem.  A synchronization problem we pretty much
+> ignore, to be specific.
+>
+> Holding a reference keeps the referenced object alive.  It does not
+> freeze the referenced object's state.  This includes "device is
+> realized".  If you need to prevent certain state changes within some
+> critical section, you have to synchronize somehow.
 
-The added script is an aid for cleaning up closed confidential
-issues in items 1 and 2.
+Or instead of an unrealizing state, every use should check the realized 
+property and fail if it's false, then it's OK to unrealize the device any 
+time and only need to wait for the current uses to fail and drop their 
+references. This seems simpler then trying to track the state but I don't 
+know if there's an easy way to add a check somewhere centrally in QDev or 
+every device access would need to do this. For DMA these go through 
+functions so a check could be added there, I don't know about other 
+uses. And another question is how much overhead this would introduce.
 
-Issues which are marked as duplicates, will automatically be
-marked as public if they dupe is now public
-
-Other issues will be flagged for human attention, on the basis
-that they probably have a public patch but this needs to be
-verified.
-
-Signed-off-by: Daniel P. Berrangé <berrange@redhat.com>
----
- scripts/gitlab-conf-issue-cleanup | 67 +++++++++++++++++++++++++++++++
- 1 file changed, 67 insertions(+)
- create mode 100755 scripts/gitlab-conf-issue-cleanup
-
-diff --git a/scripts/gitlab-conf-issue-cleanup b/scripts/gitlab-conf-issue-cleanup
-new file mode 100755
-index 00000000000..84557625f30
---- /dev/null
-+++ b/scripts/gitlab-conf-issue-cleanup
-@@ -0,0 +1,67 @@
-+#!/bin/sh
-+#
-+# SPDX-License-Identifier: GPL-2.0-or-later
-+#
-+# Query for closed confidential issue cleanup
-+#
-+# Goal: long term all confidential issues should become public
-+#
-+# Exceptions which we keep private as a precaution:
-+#
-+#   * label=Closed::Spam - the reporter was flagged as a
-+#     spammer for abusing project with bulk filed issues.
-+#     Might be a valid security flaw, but project won't
-+#     triage the such issues.
-+#
-+#   * label=Closed::Report - the reporter closed their own
-+#     issue with no explanation. It might be a invalid
-+#     bug or it might be an unidentified dupe of something
-+#     else.
-+#
-+#   * label=Kind::Question - a question about some security
-+#     aspect. Might be relevant security information, but
-+#     actual flaws will be tracked separately.
-+#
-+# Actions:
-+#   * If an issue is marked as a duplicate, then it
-+#     should be made public when the target issue is
-+#     also public. This script automates that action
-+#
-+#   * If an issue has a patch published, it should be
-+#     made public. This script flags that for manual
-+#     human review and action
-+#
-+#   * Otherwise
-+#      - Add one of the above exception labels
-+#      - Mark as a duplicate of another issue
-+#      - Make public for some other justification
-+##
-+
-+closed_issues=$(
-+    glab api --paginate 'projects/:id/issues?confidential=true&state=closed&not[labels]=Closed::Reporter,Closed::Spam,Kind::Question' --method GET |
-+    jq -r '.[] |  [.iid, ._links.closed_as_duplicate_of] | @csv'
-+	     )
-+
-+for row in $closed_issues
-+do
-+    issueid=$(echo $row | awk -F , '{print $1}' | sed -e 's,",,g')
-+    dupe=$(echo $row | awk -F , '{print $2}' | sed -e 's,",,g')
-+    if test "$dupe" == ""
-+    then
-+	echo "Confidential issue $issueid is closed and not a duplicate, take action:"
-+	echo "  - If a patch is published, make this issue public"
-+	echo "  - Tag with Closed::Spam, or Closed::Reporter or Kind::Question to hide"
-+	continue
-+    fi
-+
-+    dupeapi=$(echo $dupe | sed -e 's,.*v4/,,')
-+    dupeid=$(echo $dupeapi | sed -e 's,.*issues/,,')
-+    echo "Confidential issue $issueid is closed as duplicate of $dupeid"
-+
-+    conf=$(glab api $dupeapi | jq '.confidential')
-+    if test $conf = "false"
-+    then
-+	echo " >> Dupe $dupeid is public, making $issueid public too"
-+	glab issue update --public $issueid
-+    fi
-+done
--- 
-2.56.1
-
+Regards,
+BALATON Zoltan
 
