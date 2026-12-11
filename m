@@ -1,128 +1,113 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 248B0606A31D
-	for <qemu-devel@archiver.kernel.org>; Sun, 13 Dec 2026 12:50:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37046606A31D
+	for <qemu-devel@archiver.kernel.org>; Sun, 13 Dec 2026 13:10:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=KXZezqdP;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=hMR7UYjP
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=WIzJn0jm
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xcj13-00087V-PU; Sun, 13 Dec 2026 07:49:28 -0500
+	id 1xcjLD-0007W3-BH; Sun, 13 Dec 2026 08:10:16 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eashurov@redhat.com>)
- id 1xcj0r-00086w-IX
- for qemu-devel@nongnu.org; Sun, 13 Dec 2026 07:49:18 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ (Exim 4.90_1) (envelope-from <Michael.Roth@amd.com>)
+ id 1xcjL4-0007OZ-SX
+ for qemu-devel@nongnu.org; Sun, 13 Dec 2026 08:10:07 -0500
+Received: from mail-eastus2azlp170110003.outbound.protection.outlook.com
+ ([2a01:111:f403:c110::3] helo=BN8PR05CU002.outbound.protection.outlook.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eashurov@redhat.com>)
- id 1xcj0p-0002nC-17
- for qemu-devel@nongnu.org; Sun, 13 Dec 2026 07:49:13 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797166149;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=iAxrundn6TE0amYheNVbBe0OImt6aVmdP5CyYlux1jw=;
- b=KXZezqdPoqsWE4o+R8IQV7vuCP7q4DA/cdM+oySEyf+/euiJChVrwGy2EVlUMmqQSO19XI
- wRKEIUYOyQb+J0XqbHZscfKZH64YTHo852uzWrOeoUy4nHlU8rQS/I8wR/5r8jAof7FBta
- FlH6mgob2myahaE5MZfdoglVn5xqv3E=
-Received: from mail-lj1-f197.google.com (mail-lj1-f197.google.com
- [209.85.208.197]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-411-HT402qebOKuHIkxDjUSFRg-1; Sun, 13 Dec 2026 12:49:07 +0000
-X-MC-Unique: HT402qebOKuHIkxDjUSFRg-1
-X-Mimecast-MFC-AGG-ID: HT402qebOKuHIkxDjUSFRg_1797166146
-Received: by mail-lj1-f197.google.com with SMTP id
- 38308e7fff4ca-3adfca7c1faso900881fa.2
- for <qemu-devel@nongnu.org>; Sun, 13 Dec 2026 04:49:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797166145; cv=none;
- d=google.com; s=arc-20260327;
- b=olVtBdYkrMOjEwx7xfNXTEFq2Nwrr62RssqnUHcfZwm2WU1w4OxTXzlO/54nEnfS2H
- nuZC33ha92aHBUrvIMmdojcQVkwhdvbtKTcaIMM9DlpKcWYOS7UcpDOtYnBYZIDTHGHe
- p0Y9i9UnaZcemWQEpkTk2S6pTvyxt8E+EVPbKgMkgbJvUYDcPI1bhAs09Sp2rWr3Gjqy
- D6QepF/FdYovHygLwnUKRNY3sDisEIkxr5be0ZTWIWk0+tAG+Bte5s1SAkU3joOY9BDf
- 2PfzNJII4LmgqdFTfRsgbIBSEoWLCwx81yHMb6OMKB1xzzdX1jH6HgZ/NP0QG8V7uZGv
- 0oRA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=iAxrundn6TE0amYheNVbBe0OImt6aVmdP5CyYlux1jw=;
- fh=yo/t/i7ODWD85+T9SzdAvQjRG7f0gjSliuLYx+ujI/M=;
- b=YJpcwYVyro55245pzU6FVD+i2J0FBXwFljUgUPkuuJqKL8WpB28hZ+ldB9TSD82Wzm
- nm8orWMZifl61q/DN0k2lyorcGL81cUbmYwepEMYfHDeOiuA3ussrgWqH7a0tZ5Pirln
- moAbtDUUmapgGpMkb2hbSKC11xpbK5upBqwb7wS8r3VLgpI71/tJhiqpctMrtNL27J70
- fvnAzDCPAbCHzAf+Bwkm4PDi1CdBLFiclScRFgrqXF2D1OakoNYoV9OhHbTc9NiV8nuN
- tIcAxPNoXz+1TryM7raZwfbYH+g10/Ojp1bhUJrvtyO7O/8CMMSiTWCWM/Wc2wXobCwy
- DH1Q==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1797166145; x=1797770945; darn=nongnu.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=iAxrundn6TE0amYheNVbBe0OImt6aVmdP5CyYlux1jw=;
- b=hMR7UYjPKO5RyB9qJTavim+W6C7lE7wv7yerAFZpb4HR2EiO2YofS59Df3uDyQtp2H
- j/t8bOC4hGP84zPPcWFLDnRFONzI1eKakeSVag/ocz8R9R7cTDD+myYtqVaThQ0GlfKK
- GfNuERsm4hhg0bUMW424OM/YLWQ7RZOrIOU1cfMP+qG6C6cWkqAcVE3NXEMJMKV8cgdZ
- mae9RyXA07Y5DHa8sG6gR7z2FWPYPqQgHVresNBZ/NbeWHkz8sU+2mL2ZsweICk4NH9P
- RBTMqx1BgjLL7LAJXijt5zIKbBigtN2TvKcQundT3zbykm+LhyoLEsWoE7eatIFic8W5
- LXIQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797166145; x=1797770945;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=iAxrundn6TE0amYheNVbBe0OImt6aVmdP5CyYlux1jw=;
- b=rQhrhUQAMgSRykYyKP2Y3DfTf30CRL2ArbFd6xw/3uIxtwKsfwhNVCVThGoFcqusGn
- zES7x5hXco+cSW6PB3bd+aUL0+6O0CQTxyoIBclt4oWxUoxck0MG8LRAnjj2Nt587H75
- CukFsSAhLVxBo46Cv8FOSB5zzDbBwe/LLUmQyfQkB8PRlumnmiXMRE3Pcya2y+qedY+Z
- 4Tjk8G62SFY92ZSZvCdXEEJFxr4s/ZLnXvykhu280e6a2mm0DZYhzZudvsuUIvNHRha+
- RlgAOFy6k+o7Ji8dtjJY9MxAZb/LwV8gTLQGybwz74ADf5XyO/AaGHWrv+kQ5Wgp5RVW
- FD1Q==
-X-Gm-Message-State: AB4q+uGDMVGC0OOZ7uws2gWfkJHa4P4NYzHkZ3Fi72zKwb/BtoLoMI5Y
- WxFMi2ZGLf96H9uBjksW4njwfd3o/ybJ+ZwYGxPsr5tVg3jR8l8L8ih6VtR+rJbx/1QW1nE0R4B
- MokQLCBZMlHYdj8QMqJqxGIXEW+VbqlLIN5ZZF5Y4SVomaTW8r4EnTjF0YT15Ft/1GJdL7lloMF
- ISSGTcBT64z9dU0jztMfZSlq7+Uk+qF4o=
-X-Gm-Gg: AZFdTZew9ZQccVFQlu0pnALGLdSG2hpH6B2iUx0v3i5zVqLD4UB4SKbgRREGE1uCjs+
- SgnVud1oMH486DoUNHrjahNJgDZGop7uJskQKsiCw4dDK9jRW5QTeFYueXXHnPb0nTqtLkkrRSX
- RfQ1kvwvoEFzR0mBbkx+wAt6s953ATpcxpU/mArQa6v5nx/d72V3ZW/y5zdbg/C3cnmJTAM7nGT
- R1X721Imny64jT6chs=
-X-Received: by 2002:a05:6512:3181:b0:5c3:a483:ae50 with SMTP id
- 2adb3069b0e04-5c515cec8d8mr942013e87.2.1797166145564; 
- Sun, 13 Dec 2026 04:49:05 -0800 (PST)
-X-Received: by 2002:a05:6512:3181:b0:5c3:a483:ae50 with SMTP id
- 2adb3069b0e04-5c515cec8d8mr942008e87.2.1797166145194; Sun, 13 Dec 2026
- 04:49:05 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <Michael.Roth@amd.com>)
+ id 1xcjL1-0002L5-Sd
+ for qemu-devel@nongnu.org; Sun, 13 Dec 2026 08:10:05 -0500
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=gLyNjO7XGn97TDhevA5Fnt3CFXKsfGlKcgFUwaVBAmWmqSjeyIKlfEPq8TXEi9lICS3mvjFWwKcK9RGrzVDga99QomVj1KY6L62+GiLKvfEz7IM22sTIGLX/CohYdDyDtPA0iXJvX7ZY0pO+qAjcgZWf8O7gCa2Q+rkJ94mhw5910n8pA/tC0kmCZ2xX5PUYwwXvbLlsi9NltR7d/uBYVjn+w5QHiwM3gIcDwLd99cglf286s2uruYf92szcK800tH3J5SMuO/zpSw7B8WAWtJaO+rueYlKVIXenXc/NZf1QnuAZF+RyKS3LbfNHQMxni5tsQvkobNo6ZahFe++otA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=bQLxbWi/UA/7jqmQLJtZiI/e/n6T7jAt2nEUErRmGkk=;
+ b=m1M03JJrA0jz6Q0PYhBPYtOTDCOIApIcF9yVH7kGiwSLU8jA4NmDZoZytdz0siGHnrtzao8qqIdDjELSKfqgli2g5kN6uwhMvCn5UVx/g1lx+TCUOw+mT61o4+ORMsfrLG4WraqDNAmDxbL5xjGRqXk95ul97T9xkXfNEE/rfXhANcXU3rjfAbp475ZpISRqPlYtPC33DryNkOTscCgjwemyqJkbFUHmvcX5koRYbxFrPWdWuPJS2WzM7byqxjiBhfd9aAi7diPSSsp2t5x8LBbt52jxHOYNKePghIhM9jOv+4jGFC3XXdR7xlPloHyzqO6XUd/IU6VO9sx4Rz4bIQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=redhat.com smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=bQLxbWi/UA/7jqmQLJtZiI/e/n6T7jAt2nEUErRmGkk=;
+ b=WIzJn0jmg0Fqjnh8JDXBVcIfwWWvN8W2zImUpz5TYUbZRfVwEblsN7/nPhJ6ARWoJKnd1EC6cI+0sDSdeCWsSFrGBVFGckd4SqSaZVTPf97tVINZXgLB1tN+NUsSP1JhVz/bElpzeLwwF2mJZjHKoQAqlWDN+w5G+Fw5+FhKbWU=
+Received: from CH0PR03CA0273.namprd03.prod.outlook.com (2603:10b6:610:e6::8)
+ by LV2PR12MB812143.namprd12.prod.outlook.com (2603:10b6:404:300::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.18; Sun, 13 Dec
+ 2026 13:09:58 +0000
+Received: from CH2PEPF00016D47.namprd02.prod.outlook.com
+ (2603:10b6:610:e6:cafe::73) by CH0PR03CA0273.outlook.office365.com
+ (2603:10b6:610:e6::8) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Sun, 13
+ Dec 2026 13:09:58 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
+Received: from satlexmb09.amd.com (165.204.84.17) by
+ CH2PEPF00016D47.mail.protection.outlook.com (10.167.244.116) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Sun, 13 Dec 2026 13:09:58 +0000
+Received: from localhost (10.180.168.240) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 11 Dec
+ 2026 15:42:44 -0600
+Date: Fri, 11 Dec 2026 15:41:36 -0600
+From: Michael Roth <michael.roth@amd.com>
+To: Ani Sinha <anisinha@redhat.com>
+CC: <qemu-devel@nongnu.org>, <kraxel@redhat.com>, <bonzini@redhat.com>
+Subject: Re: [PATCH 0/3] Fixes for changing cpu state across resets in coco
+ guests
+Message-ID: <jq6v477lvyb4kjdhbutuvev4czzu4zd5hchpuwbsto7fpxdmv7@tzg2r5cwv4e2>
+In-Reply-To: <20261207145431.51847-1-anisinha@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261119072437.1418565-1-eashurov@redhat.com>
- <20261119072437.1418565-3-eashurov@redhat.com>
- <32ce4aa92a0e12800fd8095bb24f2eb9555ea0dd.camel@redhat.com>
-In-Reply-To: <32ce4aa92a0e12800fd8095bb24f2eb9555ea0dd.camel@redhat.com>
-From: Elizabeth Ashurov <eashurov@redhat.com>
-Date: Sun, 13 Dec 2026 14:48:53 +0200
-X-Gm-Features: Aa3M54q_FzdnsJxZdW5pyPmVKwcTsQVPTVArFEAU9oUtY9SJqBYyHbY42HCQORE
-Message-ID: <CAK957kHhC2qa7zKd=Xzg9vR3NEAstJvZm_m9+t3jOB3WYY7C4g@mail.gmail.com>
-Subject: Re: [PATCH v5 2/2] qga: Add guest-get-driver-services command for
- Windows
-To: Felix Matouschek <fmatousc@redhat.com>
-Cc: qemu-devel@nongnu.org, kkostiuk@redhat.com, michael.roth@amd.com, 
- dholler@redhat.com, armbru@redhat.com, fdeutsch@redhat.com, 
- yvugenfi@redhat.com, kramdoss@redhat.com
-Content-Type: multipart/alternative; boundary="000000000000afdf9306628359d9"
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=eashurov@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -50
-X-Spam_score: -5.1
-X-Spam_bar: -----
-X-Spam_report: (-5.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.264,
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
+ (10.181.42.218)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH2PEPF00016D47:EE_|LV2PR12MB812143:EE_
+X-MS-Office365-Filtering-Correlation-Id: f935ae18-3527-448c-72e9-08df591a63d2
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|1800799024|36860700016|23010399003|82310400026|376014|18002099003|22082099003|10067099003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info: FpynSkOhcz3H9Y/I1NLTJRUAa5WCf/3YoGIm02YAUdzN+D/nVqQqWit6lN52ZsF+iassbh+zWAW6cgtA64mT3eCL+mFIl/IJU1C4Vdf1hfEK+qxeOiDhTML17dzjPCwf3nkwI++Y6VokUEbg+bFlAIr5g38dh3Ux/yqARwryAIGUsw1yDzqZSkvx7v2vwYTX8enT0TUTxS5JPeEq8kpIBiB6Pb1Mvj86UoFrEb1gCrP+L8ka7/AD2DW3bEdrFzxTpqEozHqBngTgQT6jjfCj1nVafolj8/tpCcqu+ut+Y2TL8SRXWpm+8PlNphBE6DJc9SOsETxIzrTWMym4Skpbt8M5gqX7jLwmhy+v/brT3guqUMYHsc1Dml7yVY53KRGdbANO90W3ftA/Ixg4BU6MEbNa3d7pQasTaExoqtWmD5erjt3YKaU10VLjqqmOQnsusbKl97ii5LSsOCC5kFxLmWMRFM0YYMcxP/p+5p6e6/fNfQVRqJIuwBZ5x3Z2YfmdLzjqToEkm/4prS1BGFsf52LsvfxyqewrZQasUQxR8kLFKGbczRiChzMjlX7BKASUxC8UvH7BPhePAUV0+fMKJ8wJ7U2Ce/cj6rzOZeGHoXDWxTKBrpEieZS77zU22hJmbyGEkMtYZHMCi531oQvWu0r08JG8OZl4QPic+b+mMaCPXiuw3siBEVQSXJBNwir2LEQ1aApagtBKzFMZV9ClOg==
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb09.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(1800799024)(36860700016)(23010399003)(82310400026)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(11063799006);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: scfUD1OLsNvFl9j99l5nek6rJaaBeh3BYdN5svW6VyKxpfQLLCIhRxsYA2/zIFKPHvlhvj9CokTyFbNiQzyFiLttta0MAiL/3LXUKZ+Hsyp2pEzSrMqNE1lT7HQ0rjvStdQYIqlwNuoroa6ttWEUv6CtexLt7h1W61+rZyujy2D7Tl/T+RvPyXVaRjTu/3z4HoL9Mw1D9W1Rp1Epz40/+0F6meNOK54Tcn0fsVnoszyCkYS1xeV4NXNtcJF5TSI06dtk6iEhCPIqfb/uuWuPugqEVHnuhwxEFaduGOXiBFS3qj2ZEBdNv4ds5XeAFkhNpA8/nkO1xxXVkrZdp0jMdfz+4K3E9yyzkhHQAoplM7hifmwFNQ1e59Rc79pbTn1HeDRVu77WRxiPPm35Gd26H+RgnJIJ3Xvv8dZzlex43lvziQ0IlGiEcdE7AA0OuIVu
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 13 Dec 2026 13:09:58.7419 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: f935ae18-3527-448c-72e9-08df591a63d2
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb09.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: CH2PEPF00016D47.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV2PR12MB812143
+Received-SPF: pass client-ip=2a01:111:f403:c110::3;
+ envelope-from=Michael.Roth@amd.com;
+ helo=BN8PR05CU002.outbound.protection.outlook.com
+X-Spam_score_int: -33
+X-Spam_score: -3.4
+X-Spam_bar: ---
+X-Spam_report: (-3.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.264,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=-1,
- RCVD_IN_MSPIKE_WL=-0.01, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -134,178 +119,15 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	HTML_MESSAGE,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---000000000000afdf9306628359d9
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Series:
 
-Regarding the buffer, it's already 256 KiB, which is the maximum supported
-by EnumServicesStatusExW, so increasing it to bytes_needed wouldn't help.
-
-I'll address the other comments.
-
-On Tue, Dec 8, 2026 at 3:17=E2=80=AFPM Felix Matouschek <fmatousc@redhat.co=
-m> wrote:
-
-> On Thu, Nov 19, 2026 at 09:24:37AM +0200, Elizabeth Ashurov wrote:
-> [...]
-> > +    windows_dir_len =3D GetWindowsDirectoryW(windows_dir,
-> > +                                            ARRAY_SIZE(windows_dir));
->
-> GetWindowsDirectoryW -> GetSystemWindowsDirectoryW?
->
-> [...]
-> > +    path_len =3D wcslen(expanded);
-> > +    start =3D expanded;
-> > +    while (*start =3D=3D L'\\' || *start =3D=3D L'/') {
->
-> A leading '\\' is already returned above, so only '/' can get here?
->
-> [...]
-> > +    if (config->lpBinaryPathName =3D=3D NULL ||
-> > +        config->lpBinaryPathName[0] =3D=3D L'\0') {
-> > +        goto out;
-> > +    }
->
-> Should an empty lpBinaryPathName fall back to System32\drivers\<name>.sys=
-?
->
-> [...]
-> > +            if (services_returned =3D=3D 0) {
-> > +                error_setg(errp, "driver service enumeration made no "
-> > +                           "progress (buffer needs %lu bytes)",
-> bytes_needed);
-> > +                goto out;
-> > +            }
->
-> Grow buffer to bytes_needed and retry instead of erroring out?
->
-> [...]
-> > +    return head;
-> > +}
-> > +
-> > +
->
-> nit: double blank line.
->
-> [...]
-> > -  qga_libs +=3D ['-lws2_32', '-lwinmm', '-lpowrprof', '-lwtsapi32',
-> '-lwininet',
-> > -               '-liphlpapi', '-lnetapi32',
-> > -               '-lsetupapi', '-lcfgmgr32', '-luserenv', '-lpdh' ]
-> > +  qga_libs +=3D ['-lws2_32', '-lwinmm', '-lpowrprof', '-lwtsapi32',
-> > +               '-lwininet', '-liphlpapi', '-lnetapi32', '-lsetupapi',
-> > +               '-lcfgmgr32', '-luserenv', '-lpdh', '-lversion' ]
->
-> nit: just append '-lversion' and keep the reflow out of this patch?
->
-> [...]
-> > +##
-> > +# @GuestDriverServiceStatus:
->
-> nit: put GuestDriverServiceStatus and GuestDriverService after
-> guest-get-driver-packages, so the package and service definitions don't
-> interleave?
->
->
-
---000000000000afdf9306628359d9
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><p>Regarding the buffer, it&#39;s already 256 KiB, which i=
-s the maximum supported by <code>EnumServicesStatusExW</code>, so increasin=
-g it to <code>bytes_needed</code> wouldn&#39;t help.</p><p>I&#39;ll address=
- the other comments.</p></div><br><div class=3D"gmail_quote gmail_quote_con=
-tainer"><div dir=3D"ltr" class=3D"gmail_attr">On Tue, Dec 8, 2026 at 3:17=
-=E2=80=AFPM Felix Matouschek &lt;<a href=3D"mailto:fmatousc@redhat.com">fma=
-tousc@redhat.com</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" =
-style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);pa=
-dding-left:1ex">On Thu, Nov 19, 2026 at 09:24:37AM +0200, Elizabeth Ashurov=
- wrote:<br>
-[...]<br>
-&gt; +=C2=A0 =C2=A0 windows_dir_len =3D GetWindowsDirectoryW(windows_dir,<b=
-r>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 ARRAY_SIZE(windows_dir));<br>
-<br>
-GetWindowsDirectoryW -&gt; GetSystemWindowsDirectoryW?<br>
-<br>
-[...]<br>
-&gt; +=C2=A0 =C2=A0 path_len =3D wcslen(expanded);<br>
-&gt; +=C2=A0 =C2=A0 start =3D expanded;<br>
-&gt; +=C2=A0 =C2=A0 while (*start =3D=3D L&#39;\\&#39; || *start =3D=3D L&#=
-39;/&#39;) {<br>
-<br>
-A leading &#39;\\&#39; is already returned above, so only &#39;/&#39; can g=
-et here?<br>
-<br>
-[...]<br>
-&gt; +=C2=A0 =C2=A0 if (config-&gt;lpBinaryPathName =3D=3D NULL ||<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 config-&gt;lpBinaryPathName[0] =3D=3D L&#=
-39;\0&#39;) {<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 goto out;<br>
-&gt; +=C2=A0 =C2=A0 }<br>
-<br>
-Should an empty lpBinaryPathName fall back to System32\drivers\&lt;name&gt;=
-.sys?<br>
-<br>
-[...]<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (services_returned =3D=
-=3D 0) {<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 error_setg(er=
-rp, &quot;driver service enumeration made no &quot;<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0 =C2=A0 =C2=A0&quot;progress (buffer needs %lu bytes)&quot;, =
-bytes_needed);<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 goto out;<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
-<br>
-Grow buffer to bytes_needed and retry instead of erroring out?<br>
-<br>
-[...]<br>
-&gt; +=C2=A0 =C2=A0 return head;<br>
-&gt; +}<br>
-&gt; +<br>
-&gt; +<br>
-<br>
-nit: double blank line.<br>
-<br>
-[...]<br>
-&gt; -=C2=A0 qga_libs +=3D [&#39;-lws2_32&#39;, &#39;-lwinmm&#39;, &#39;-lp=
-owrprof&#39;, &#39;-lwtsapi32&#39;, &#39;-lwininet&#39;,<br>
-&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&#39;-liphlpap=
-i&#39;, &#39;-lnetapi32&#39;,<br>
-&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&#39;-lsetupap=
-i&#39;, &#39;-lcfgmgr32&#39;, &#39;-luserenv&#39;, &#39;-lpdh&#39; ]<br>
-&gt; +=C2=A0 qga_libs +=3D [&#39;-lws2_32&#39;, &#39;-lwinmm&#39;, &#39;-lp=
-owrprof&#39;, &#39;-lwtsapi32&#39;,<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&#39;-lwininet=
-&#39;, &#39;-liphlpapi&#39;, &#39;-lnetapi32&#39;, &#39;-lsetupapi&#39;,<br=
->
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&#39;-lcfgmgr3=
-2&#39;, &#39;-luserenv&#39;, &#39;-lpdh&#39;, &#39;-lversion&#39; ]<br>
-<br>
-nit: just append &#39;-lversion&#39; and keep the reflow out of this patch?=
-<br>
-<br>
-[...]<br>
-&gt; +##<br>
-&gt; +# @GuestDriverServiceStatus:<br>
-<br>
-nit: put GuestDriverServiceStatus and GuestDriverService after<br>
-guest-get-driver-packages, so the package and service definitions don&#39;t=
-<br>
-interleave?<br>
-<br>
-</blockquote></div>
-
---000000000000afdf9306628359d9--
+Reviewed-by: Michael Roth <michael.roth@amd.com>
+Tested-by: Michael Roth <michael.roth@amd.com>
 
