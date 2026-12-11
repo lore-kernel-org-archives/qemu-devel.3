@@ -1,86 +1,85 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8BCD606A31A
-	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 23:47:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CAA8606A31D
+	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 23:47:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=nLAvjtaj
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=TxmH87KG
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xcAL4-00009x-UR; Fri, 11 Dec 2026 18:47:47 -0500
+	id 1xcAL7-0000ST-Ao; Fri, 11 Dec 2026 18:47:49 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xcAKX-0007l4-1g
+ id 1xcAKG-0007jq-Lx
  for qemu-devel@nongnu.org; Fri, 11 Dec 2026 18:47:15 -0500
-Received: from mail-pg1-x534.google.com ([2607:f8b0:4864:20::534])
+Received: from mail-pf1-x434.google.com ([2607:f8b0:4864:20::434])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xcAKM-0003Ny-Hy
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 18:47:06 -0500
-Received: by mail-pg1-x534.google.com with SMTP id
- 41be03b00d2f7-cc4aa18f9afso773004a12.3
- for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 15:47:00 -0800 (PST)
+ id 1xcAKE-0002ZI-94
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 18:46:55 -0500
+Received: by mail-pf1-x434.google.com with SMTP id
+ d2e1a72fcca58-8e0bcaeed37so1266749b3a.0
+ for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 15:46:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797032819; x=1797637619; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797032813; x=1797637613; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=9EeUS3bQvwas1n2SlqYSvVFj+2+XwFo/+dF2QNN/9bU=;
- b=nLAvjtajU7eMADm/uHcG5BniXLajTC/P0U589jOVSYwpZcWaLQt+jGGeSeOlPeZU+d
- Tf7ufmoI+8L+SYxe73qKPrMMzm/Q5OFIQY9CoDy/WuX6ZvTDktnkLajNmViRLZLa4xcv
- YlVEd5G+qUyAy+9pyRnSjoM067nVGXdXVsCMNljpbf18JI7UiPhRbhwU0RKydR3ILS9h
- nGAqVYGqVdh25p9jlFWOobMh2ydrx7SpmJ/y0Tux62vSNW1GZybGm/oCvqGPgoeov7O1
- OJoDl6HCMEFpO67FlPp7PeW2wC7zFu9K7vpLuvnJtSNqX3+0xbUbT09NCBSo5vx+yOdk
- V8qg==
+ bh=s4iPR3k1Xl+P1Kb/i1npUf+pYHQZzbjJhN3CGa9cuaE=;
+ b=TxmH87KG3pUuReeryclhsJsBBtSC5/ctoAnYOghYMd7ed+I2BU2MICuXFg9fygEp86
+ q38p6SDrNdsck26/4/D3bcZQ8VahH6pp1tnt/mtKd6ReFXu2L6vGu9dvn5Ma2LYiiTjh
+ TK5eVHn+0e97QRsN6qvP9NQJgg7s2jbTFLvKtlu7+Y86oWQ+VNZG0/omt22EUlqeLO7U
+ OJ5MwiMVTwFPNzvTvsxv9ARdHX4CxYkSYK23UO3UJoGw/qre5GSIK4dGBmmeIKfEcHoi
+ 1ItVVfhklVcjE0axMs06j9jcIMRQZLzKZlZBCJ6djIwzQgE73FXROiNXpcTM5dkYQw1d
+ Dr/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797032819; x=1797637619;
+ d=1e100.net; s=20260707; t=1797032813; x=1797637613;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
  :cc:subject:date:message-id:reply-to:content-type;
- bh=9EeUS3bQvwas1n2SlqYSvVFj+2+XwFo/+dF2QNN/9bU=;
- b=jQiQHT9hlGNauW8UUcsFzPC1UKV6ZVtv2hiDN0/HNrfIWApUkQMPzOfNz+w1w0I1w/
- hhcOZV5wv53P8rkLjYbHYu1aMqkaXBEtuqq9jrjYhlY3GFgRzxcQTBWcuiIwmL+8YKNX
- 8/TDpITybu+fYVfBSBNhAftpZXLUXrTBAXHCntvgjP/+pGqAr+oYlAHD5o6ApJyywyEI
- PlA6U3G6NLG2gbeN8NEUTAqHetPWyOK3pW3ktva7bFGyHw7urPpa/83IzxVc28arsjo6
- xq4d3LFbvPMh8a9Ylrl20pZEbHHznpCchkz2lIlKX7wteZNQQBb/2Up4EiGIcJbE9fVt
- xmGw==
-X-Gm-Message-State: AB4q+uHXhgCDUSIavis1tUJOheI6MU8ZWDDIXizlJ4a86tyCGhkzbocq
- JeVj193kXfn1dOWej6mJ+BaiJlYEdk/isPMygA9paoq5yCGY0QUWHvBYfVouLEQkFWEU7+OvWT3
- yrCzW
-X-Gm-Gg: AZFdTZfftdNSv90BamXSAKmIqIlMTMUNSsDC8gvi1ANODqM3PgHuCb/uQ7WPWmPnaVk
- eby12/3xzyHMRphzwTxFa7MORrtgT2/GZJl3eS+TRpiD9OhZSCDhqvbvx0hIRTYZYVoRrq1mg4B
- 4ZPQ0gCckI8nUAyduos8sBXMm9lbs9xVtsejKoD2thUtNDr5cV0CJcTVl9iy7lcIEkIOIfLxXH7
- YwqI2J4LS05nGSeWZQVPe6RPLbJ1k7CNzTDe7vbUNIspbwdjdMR90vT+XMSa9KS/g5lNItir9xF
- 8f6xRQnMz3r+A4H33Kw2hZoSqJg558kPh3QOCOcFBU5cQsrsvYntoYddZvDALtTfFHZv0suGAMy
- 6ASx8AHxpxJYuR4banWwpAEhfM72v+MaTZb5ThGQaqAovVFRhua8XsJ6bFuFJo+grRznB7dHzCd
- iZDCmFhXZqhnOq5SIcAxoWyiHoAxHtZ9RHerXrFs93QNVSSt/i+0mI0EBQvvJHcyJ36iMJeZA3+
- W7cdX+oe3JCUtyLe+CX9HoEgIQZ5tDqtYcGO/quJUMfUvSYTc6IgsljoWLgiLyDlfzHwGjTEHcO
- vwJToeMtyLPUrpaq7YIBkRc5niCWjTmcxWFp1+c6qFdWA0tbQ9vjUJYdY8cwzLQ6zBS+UKseDw=
- =
-X-Received: by 2002:a17:90b:37c5:b0:3ac:9c37:942e with SMTP id
- 98e67ed59e1d1-3b8ba83887emr3355620a91.49.1797032819165; 
- Fri, 11 Dec 2026 15:46:59 -0800 (PST)
+ bh=s4iPR3k1Xl+P1Kb/i1npUf+pYHQZzbjJhN3CGa9cuaE=;
+ b=LwQFrbCrAkVLd7bMESnpzjzssZo4os5xCq7x3vUqlzWPAA+5t6jD7aoL7jfniEi4UE
+ m3eYSM8Php5LARmLFVJNUgaLQSEq3s3LqgiGYM4KCDSxVutzGBjoBXN0e9nPJdmebGDZ
+ OTTftbHmmMLohE6JmKd5eKTR0sP+Scn+VvjmPMHP5do9guE7Q48mQ615/eMsOwNwcLBT
+ PGZpX9j6gFjpyCZ10AK29J8L1txgD+1FZmvXmkFvKFUKnmOP1xAggqAVKLFWdb/BxGAL
+ S1HEpNCD81PnfJOi2YhBxzT8wQ5fzJRHYyXy9dge6ppij9OcLJuA2qpc8ZgDhOl6OsxD
+ XyhQ==
+X-Gm-Message-State: AB4q+uGPt5DPwIBP4FfpBSMNlkL7njk/mFWd2hsZvit7xvNR3Hm0S6ho
+ vFC/8aIM1nqF2AuWC3ylywWpndfDjN1+0Gqi4ZyN/lRz2BVCOAJ6ANSYYfalLRV14CdoCaJJ6ot
+ /4h2a
+X-Gm-Gg: AZFdTZd8wXsxhvAf8fxhrHuiIhlbNmScXT6OfywZaSk74iC2PLON9bY1wHL4p01tdaT
+ K6PaNmvccehN0czIy//zIT0SHsILgnPzvoA+20Slvwi3vPY6dECU4RB+f+ASJeuUNdmq9nbzfuy
+ 5DdPV7h10Z7jJjcrp3xqcKjyPqGQIQ4X+Bx0azi6bVQqClPg3APxIK1MVooz7XjMYueON0qKE1j
+ vvfCBop6FcZr2xZa/QM0r/1SKYswSXOmkUZkJFlAOKLjULSjgP9ELP/dsh/UmdB4OAUX2K5rQSE
+ wjrpHv8N3XfSN+hLi0AzXNV7ikOob0wDjeMqNGHNQLWTZoE6IpRlRTY+/GnoCLD4X5R0C8HoTVl
+ UBFUi5Wkx022txRWlVdBsX2/J5fWGYz2WTBVAVm6lZMruZCAlesMUD91ckHiRmmaNv/eKQw46uZ
+ ckFnp3eTit72WEeu/bHno8i3nXSYNorqL3utgMuBbi7SFbOVnl5YvwzZibsXD0knBIYTaVPmWAR
+ Jf8TTuTtANcCJGbTo0chhM2ThVHrZwAsfQim7PFlhXDIxz73O0qgmR6GATMTrF53UCUqGM9zI2Z
+ v1i9vXK9lT82Vr2XLrjPwAyNmUkAb/TEEGEMpW7muVmIyHbsHk6sUSLnq8WMJom+PQ4imC2i
+X-Received: by 2002:a17:90b:4acc:b0:3b3:ab74:cc9a with SMTP id
+ 98e67ed59e1d1-3b8ba09cb39mr3416527a91.0.1797032812674; 
+ Fri, 11 Dec 2026 15:46:52 -0800 (PST)
 Received: from stoup (n114-77-82-54.mas2.nsw.optusnet.com.au. [114.77.82.54])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b8bf4c2b03sm5791545a91.8.2026.12.11.15.46.57
+ 98e67ed59e1d1-3b8bf4c2b03sm5791545a91.8.2026.12.11.15.46.51
  for <qemu-devel@nongnu.org>
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 11 Dec 2026 15:46:58 -0800 (PST)
+ Fri, 11 Dec 2026 15:46:52 -0800 (PST)
 From: Richard Henderson <richard.henderson@linaro.org>
 To: qemu-devel@nongnu.org
-Subject: [PATCH v3 49/51] accel/tcg: Unexport tlb_set_page*
-Date: Sat, 12 Dec 2026 10:42:00 +1100
-Message-ID: <20261211234202.2345016-50-richard.henderson@linaro.org>
+Subject: [PATCH v3 46/51] target/tricore: Convert to TCGCPUOps.tlb_fill_align
+Date: Sat, 12 Dec 2026 10:41:57 +1100
+Message-ID: <20261211234202.2345016-47-richard.henderson@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261211234202.2345016-1-richard.henderson@linaro.org>
 References: <20261211234202.2345016-1-richard.henderson@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::534;
- envelope-from=richard.henderson@linaro.org; helo=mail-pg1-x534.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::434;
+ envelope-from=richard.henderson@linaro.org; helo=mail-pf1-x434.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -106,132 +105,86 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The new tlb_fill_align hook returns page data via structure
-rather than by function call, so we can make tlb_set_page_full
-be local to cputlb.c.  There are no users of tlb_set_page
-or tlb_set_page_with_attrs, so those can be eliminated.
-
 Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
 ---
- include/exec/cputlb.h | 59 -------------------------------------------
- accel/tcg/cputlb.c    | 27 ++------------------
- 2 files changed, 2 insertions(+), 84 deletions(-)
+ target/tricore/cpu.h    |  7 ++++---
+ target/tricore/cpu.c    |  2 +-
+ target/tricore/helper.c | 19 ++++++++++++-------
+ 3 files changed, 17 insertions(+), 11 deletions(-)
 
-diff --git a/include/exec/cputlb.h b/include/exec/cputlb.h
-index f7f7020382..60763b4b00 100644
---- a/include/exec/cputlb.h
-+++ b/include/exec/cputlb.h
-@@ -32,65 +32,6 @@ void tlb_reset_dirty(CPUState *cpu, uintptr_t start, uintptr_t length);
- void tlb_reset_dirty_range_all(ram_addr_t start, ram_addr_t length);
- #endif
+diff --git a/target/tricore/cpu.h b/target/tricore/cpu.h
+index 17e3d1fe80..bf9730c5df 100644
+--- a/target/tricore/cpu.h
++++ b/target/tricore/cpu.h
+@@ -261,8 +261,9 @@ void tricore_translate_code(CPUState *cs, TranslationBlock *tb,
+ #define CPU_RESOLVING_TYPE TYPE_TRICORE_CPU
  
--/**
-- * tlb_set_page_full:
-- * @cpu: CPU context
-- * @mmu_idx: mmu index of the tlb to modify
-- * @addr: virtual address of the entry to add
-- * @full: the details of the tlb entry
-- *
-- * Add an entry to @cpu tlb index @mmu_idx.  All of the fields of
-- * @full must be filled, except for xlat_offset & section, and
-- * constitute the complete description of the translated page.
-- *
-- * This is generally called by the target tlb_fill function after
-- * having performed a successful page table walk to find the physical
-- * address and attributes for the translation.
-- *
-- * At most one entry for a given virtual address is permitted. Only a
-- * single TARGET_PAGE_SIZE region is mapped; @full->lg_page_size is only
-- * used by tlb_flush_page.
-- */
--void tlb_set_page_full(CPUState *cpu, int mmu_idx, vaddr addr,
--                       CPUTLBEntryFull *full);
--
--/**
-- * tlb_set_page_with_attrs:
-- * @cpu: CPU to add this TLB entry for
-- * @addr: virtual address of page to add entry for
-- * @paddr: physical address of the page
-- * @attrs: memory transaction attributes
-- * @prot: access permissions (PAGE_READ/PAGE_WRITE/PAGE_EXEC bits)
-- * @mmu_idx: MMU index to insert TLB entry for
-- * @size: size of the page in bytes
-- *
-- * Add an entry to this CPU's TLB (a mapping from virtual address
-- * @addr to physical address @paddr) with the specified memory
-- * transaction attributes. This is generally called by the target CPU
-- * specific code after it has been called through the tlb_fill()
-- * entry point and performed a successful page table walk to find
-- * the physical address and attributes for the virtual address
-- * which provoked the TLB miss.
-- *
-- * At most one entry for a given virtual address is permitted. Only a
-- * single TARGET_PAGE_SIZE region is mapped; the supplied @size is only
-- * used by tlb_flush_page.
-- */
--void tlb_set_page_with_attrs(CPUState *cpu, vaddr addr,
--                             hwaddr paddr, MemTxAttrs attrs,
--                             int prot, int mmu_idx, vaddr size);
--
--/**
-- * tlb_set_page:
-- *
-- * This function is equivalent to calling tlb_set_page_with_attrs()
-- * with an @attrs argument of MEMTXATTRS_UNSPECIFIED. It's provided
-- * as a convenience for CPUs which don't use memory transaction attributes.
-- */
--void tlb_set_page(CPUState *cpu, vaddr addr,
--                  hwaddr paddr, int prot,
--                  int mmu_idx, vaddr size);
--
- #if defined(CONFIG_TCG) && !defined(CONFIG_USER_ONLY)
- /**
-  * tlb_flush_page:
-diff --git a/accel/tcg/cputlb.c b/accel/tcg/cputlb.c
-index 271894122c..4d9cd8006c 100644
---- a/accel/tcg/cputlb.c
-+++ b/accel/tcg/cputlb.c
-@@ -997,8 +997,8 @@ static inline void tlb_set_compare(CPUTLBEntryFull *full, CPUTLBEntry *ent,
-  * Called from TCG-generated code, which is under an RCU read-side
-  * critical section.
-  */
--void tlb_set_page_full(CPUState *cpu, int mmu_idx,
--                       vaddr addr, CPUTLBEntryFull *full)
-+static void tlb_set_page_full(CPUState *cpu, int mmu_idx,
-+                              vaddr addr, CPUTLBEntryFull *full)
+ /* helpers.c */
+-bool tricore_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
+-                          MMUAccessType access_type, int mmu_idx,
+-                          bool probe, uintptr_t retaddr);
++bool tricore_cpu_tlb_fill_align(CPUState *cs, CPUTLBEntryFull *out,
++                                vaddr addr, MMUAccessType access_type,
++                                int mmu_idx, MemOp memop, int size,
++                                bool probe, uintptr_t retaddr);
+ 
+ #endif /* TRICORE_CPU_H */
+diff --git a/target/tricore/cpu.c b/target/tricore/cpu.c
+index fa782f82f0..929f272f14 100644
+--- a/target/tricore/cpu.c
++++ b/target/tricore/cpu.c
+@@ -220,7 +220,7 @@ static const TCGCPUOps tricore_tcg_ops = {
+     .synchronize_from_tb = tricore_cpu_synchronize_from_tb,
+     .restore_state_to_opc = tricore_restore_state_to_opc,
+     .mmu_index = tricore_cpu_mmu_index,
+-    .tlb_fill = tricore_cpu_tlb_fill,
++    .tlb_fill_align = tricore_cpu_tlb_fill_align,
+     .pointer_wrap = cpu_pointer_wrap_uint32,
+     .cpu_exec_interrupt = tricore_cpu_exec_interrupt,
+     .cpu_exec_reset = cpu_reset,
+diff --git a/target/tricore/helper.c b/target/tricore/helper.c
+index 9cc80b14c8..87203c9af9 100644
+--- a/target/tricore/helper.c
++++ b/target/tricore/helper.c
+@@ -74,16 +74,19 @@ static void raise_mmu_exception(CPUTriCoreState *env, vaddr address,
  {
-     CPUTLB *tlb = &cpu->neg.tlb;
-     CPUTLBDesc *desc = &tlb->d[mmu_idx];
-@@ -1145,29 +1145,6 @@ void tlb_set_page_full(CPUState *cpu, int mmu_idx,
-     qemu_spin_unlock(&tlb->c.lock);
  }
  
--void tlb_set_page_with_attrs(CPUState *cpu, vaddr addr,
--                             hwaddr paddr, MemTxAttrs attrs, int prot,
--                             int mmu_idx, vaddr size)
--{
--    CPUTLBEntryFull full = {
--        .phys_addr = paddr,
--        .attrs = attrs,
--        .prot = prot,
--        .lg_page_size = ctz64(size)
--    };
--
--    assert(is_power_of_2(size));
--    tlb_set_page_full(cpu, mmu_idx, addr, &full);
--}
--
--void tlb_set_page(CPUState *cpu, vaddr addr,
--                  hwaddr paddr, int prot,
--                  int mmu_idx, vaddr size)
--{
--    tlb_set_page_with_attrs(cpu, addr, paddr, MEMTXATTRS_UNSPECIFIED,
--                            prot, mmu_idx, size);
--}
--
- /**
-  * tlb_hit_page: return true if page aligned @addr is a hit against the
-  * TLB entry @tlb_addr
+-bool tricore_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
+-                          MMUAccessType rw, int mmu_idx,
+-                          bool probe, uintptr_t retaddr)
++bool tricore_cpu_tlb_fill_align(CPUState *cs, CPUTLBEntryFull *out,
++                                vaddr address, MMUAccessType access_type,
++                                int mmu_idx, MemOp memop, int size,
++                                bool probe, uintptr_t retaddr)
+ {
+     CPUTriCoreState *env = cpu_env(cs);
+     hwaddr physical;
+     int prot;
+     int ret = 0;
++    int rw = access_type & 1;
++
++    /* TODO: alignment faults not currently handled. */
+ 
+-    rw &= 1;
+     ret = get_physical_address(env, &physical, &prot,
+                                address, rw, mmu_idx);
+ 
+@@ -92,9 +95,11 @@ bool tricore_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
+                   __func__, address, ret, physical, prot);
+ 
+     if (ret == TLBRET_MATCH) {
+-        tlb_set_page(cs, address & TARGET_PAGE_MASK,
+-                     physical & TARGET_PAGE_MASK, prot | PAGE_EXEC,
+-                     mmu_idx, TARGET_PAGE_SIZE);
++        memset(out, 0, sizeof(*out));
++        out->phys_addr = physical;
++        out->prot = prot | PAGE_EXEC;
++        out->lg_page_size = TARGET_PAGE_BITS;
++        out->attrs = MEMTXATTRS_UNSPECIFIED;
+         return true;
+     } else {
+         assert(ret < 0);
 -- 
 2.53.0
 
