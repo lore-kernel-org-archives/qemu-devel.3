@@ -1,44 +1,46 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A191A606A33B
-	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 13:06:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15AC6606A334
+	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 13:10:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=ZFCp50sy
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=bWfyKxg0
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xc0KB-0006QL-7a; Fri, 11 Dec 2026 08:06:11 -0500
+	id 1xc0NU-0006sp-Jx; Fri, 11 Dec 2026 08:09:36 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <magnuskulke@linux.microsoft.com>)
- id 1xc0K5-0006Po-9n
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 08:06:05 -0500
+ id 1xc0NR-0006sY-0X
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 08:09:33 -0500
 Received: from linux.microsoft.com ([13.77.154.182])
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <magnuskulke@linux.microsoft.com>) id 1xc0K3-0001Dv-N1
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 08:06:04 -0500
+ (envelope-from <magnuskulke@linux.microsoft.com>) id 1xc0NO-0003pf-If
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 08:09:31 -0500
 Received: from DESKTOP-TUU1E5L.localdomain (unknown [167.220.208.39])
- by linux.microsoft.com (Postfix) with ESMTPSA id 9B47920B7167;
- Fri, 11 Dec 2026 05:05:54 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 9B47920B7167
+ by linux.microsoft.com (Postfix) with ESMTPSA id 8AA5A20B7168;
+ Fri, 11 Dec 2026 05:09:23 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 8AA5A20B7168
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
- s=default; t=1796994356;
- bh=wdTbTrZiS9E5Q9zKCwq3b5sox3U0qDw+Zwi+QKgaahg=;
+ s=default; t=1796994565;
+ bh=x07W+bLp1d2WXfYaWRpzzDaXhsXfCnhp8zF6vsKGHow=;
  h=From:To:Cc:Subject:Date:From;
- b=ZFCp50syKBL/0AxdjFNbDD/xXdbMS018IUSGXmz629D5gEy4ozyS25oPo7iX1DAgz
- VkyA4UFWGial/Vy4UeL5bNH7GKkXFp5XopgaoA1yvD7o8TUhVfAzFeoTc1qFTP1ot4
- Ot1IsyWYYaSSQxtQWuyLvOlEfH5VAjClN1gL4SqA=
+ b=bWfyKxg0Tr28wyokat+7AAC06jV/Ehoc7JlnjD9Fsp+t/pTZaU0Ez5CUiR2thaX4z
+ I8mv28TjMV0IuHZpIxKnq45EMLh04pPozzkFXf1t4w8INIYHAdcuyHgYKiODYZwzsf
+ HHurC3tmThLFfaveK1fs8LLyPxAejsWL9N3gQErQ=
 From: Magnus Kulke <magnuskulke@linux.microsoft.com>
 To: qemu-devel@nongnu.org
-Cc: Wei Liu <wei.liu@kernel.org>, Paolo Bonzini <pbonzini@redhat.com>,
+Cc: Paolo Bonzini <pbonzini@redhat.com>,
  =?UTF-8?q?Doru=20Bl=C3=A2nzeanu?= <doru.blanzeanu@microsoft.com>,
+ Wei Liu <liuwe@microsoft.com>,
+ =?UTF-8?q?Doru=20Bl=C3=A2nzeanu?= <dblanzeanu@linux.microsoft.com>,
+ Magnus Kulke <magnuskulke@microsoft.com>,
  Magnus Kulke <magnuskulke@linux.microsoft.com>,
- Wei Liu <liuwe@microsoft.com>, Magnus Kulke <magnuskulke@microsoft.com>,
- =?UTF-8?q?Doru=20Bl=C3=A2nzeanu?= <dblanzeanu@linux.microsoft.com>
-Subject: [PATCH] target/i386/mshv: feature-gate tsc-deadline msr
-Date: Fri, 11 Dec 2026 14:05:55 +0100
-Message-Id: <20261211130555.321132-1-magnuskulke@linux.microsoft.com>
+ Wei Liu <wei.liu@kernel.org>
+Subject: [PATCH v2] target/i386/mshv: feature-gate tsc-deadline msr
+Date: Fri, 11 Dec 2026 14:09:25 +0100
+Message-Id: <20261211130925.321926-1-magnuskulke@linux.microsoft.com>
 X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
@@ -75,7 +77,7 @@ instances. The hypervisor reports the support for the register in the
 processor features bitmap. We add a case to filter this MSR from state
 migrations depending on the `tsc_deadline_tmr_support` bit.
 
-Fixes: d540dcc5e28 ("target/i386/mshv: migrate MSRs")
+Fixes: d540dcc5e28c ("target/i386/mshv: migrate MSRs")
 AI-used-for: RCA
 Reported-by: Feng Liang <feng.liang@microsoft.com>
 Signed-off-by: Magnus Kulke <magnuskulke@linux.microsoft.com>
