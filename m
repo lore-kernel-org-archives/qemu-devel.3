@@ -1,86 +1,85 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 019B2606A31A
-	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 23:44:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C62BE606A31A
+	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 23:44:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=YunmM16h
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Ww7BqvPP
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xcAGZ-0004UH-9r; Fri, 11 Dec 2026 18:43:07 -0500
+	id 1xcAG4-0004JY-4M; Fri, 11 Dec 2026 18:42:36 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xcAGQ-0004OJ-Fu
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 18:42:58 -0500
-Received: from mail-pj1-x1030.google.com ([2607:f8b0:4864:20::1030])
+ id 1xcAFy-0004Fy-12
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 18:42:31 -0500
+Received: from mail-pg1-x52f.google.com ([2607:f8b0:4864:20::52f])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xcAGM-0007pq-7h
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 18:42:56 -0500
-Received: by mail-pj1-x1030.google.com with SMTP id
- 98e67ed59e1d1-3b5e1644e2fso734135a91.2
- for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 15:42:53 -0800 (PST)
+ id 1xcAFw-0005qN-Ex
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 18:42:29 -0500
+Received: by mail-pg1-x52f.google.com with SMTP id
+ 41be03b00d2f7-ce19c50af01so729933a12.0
+ for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 15:42:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797032573; x=1797637373; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797032547; x=1797637347; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=pZtonxuDpmrWuCZWlGM3ODRXKK8Sb6LIEDWrruLPoMg=;
- b=YunmM16hGESRttyNq/p/kf5vh9pmalwTXOYGpic3vi3dHxkSkR+81+2QBFghrVksJa
- pRcJ4g04bc8ET4oZUB/0oqAJbbSsQ02taTkGCy5DTg5+KqBGZB2oKZgetaEm3KfWu8NS
- CARAb8nstsJJFXCZxpPXfuG0uMArfV312NWzml+KIP3u4wsfKPz/jbU/ZQZOGpubFjLT
- muk0FbNW9DY97QpPS8NjjLLP8EqTVHl5Itvws4U5XRpfYZaQf7qDUw8KhC7+g+VgYrKr
- Ta/SyYXn3qZMQMpDjEqSxcdhfb8yiW8glTog9dZeqLL+2FXB181sKCe/YeMDKvKFlXD7
- CWNA==
+ bh=lW8sIlV5SNQwo0DajmOihoLVmq61pJPLNNIrv1XE1BU=;
+ b=Ww7BqvPP/LgHdBEvjNcBpIH+arikYbbREAIMgf0io34azWdoLf3FDCaUIlVbXYLexO
+ OGaoNrNqyopu+noGQB6K30LoaNzkICbZjpm7ycRSWRlft+XNn3QnJzRzF/3dJ5wLWDVN
+ azEeRZ3MOuhZ3MCSboHvJ+Dv1whQ4LbVWlk1ih5oDQdCW71QUrIZT+CJY+98whdpLtHD
+ ARPCYe8d67Eo+bbdT/z7TjJ8pBDoHrOId5DndUr7i0HzcQeSodCeNvM9Oz+um6xN+Zqk
+ HRgQZMVJGMrZQDAoG6wKb9mlg4GrRKmEkc051sgw6MGLU9CUz726+GOTcSRSpc5P1HYh
+ wBNw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797032573; x=1797637373;
+ d=1e100.net; s=20260707; t=1797032547; x=1797637347;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
  :cc:subject:date:message-id:reply-to:content-type;
- bh=pZtonxuDpmrWuCZWlGM3ODRXKK8Sb6LIEDWrruLPoMg=;
- b=Z5ksqRrxIlZU6JD5gOOWIIZOGP/NAGTbf3OghAXNT2kw9uB4InKwyZbVz9CVGUF76A
- Iv0siE6inD7HNTKA57F4xse5hevberYeBLkfONaC4fuiy1jtQXNSQkyAnCOicn9l3Hvi
- seLPy4xTa5Ne9m/iMcodRTdV1zEjwDyfiqINw9OrfF+vICnhL5GY4mxgrI4d8zWYPstH
- MdgLB3UXvgWEHnDLqfQPg1oFUifUJifckQSbWfPgZJEMx08UVRYfzLn1x4YCf6x4/30x
- qAX8Yxr2sDjXgVrv6kK6AUfZMg0XkoLAcpYWlSMSOzq0EuVT7NNw4TW3lPBFN3GCx17b
- F6pw==
-X-Gm-Message-State: AB4q+uG7EpKZYZFRVjx8o2tRJVxEUuEawq2QIEzwXMahT8w2yaZebBJ1
- /zEOczHue9J9xgu8BGEFldRgywX+Ilu+WTQVp1BIo3HNdjehj4PqGB9DsO5Ap/MqUzVofaf1Q2r
- IWKZ8
-X-Gm-Gg: AZFdTZdiBUswYvrRz+CofX/PXRy4ebjo69+8WY7TTg32Q4nhwr82ZkS00qHL1TFMaMa
- 3kRJY/2hSXC+4NZwX8WRUMp7aeFCIxYxsjzhBB60AqVR7H/M0EKkwJ+h6abomD4VKo6VY41JaOW
- ERDqv64oW8PL0SAdiMmd5Fu+FYT8HaD+Yivef6A2s/QfK3WyhCkBAmmQFAhntpeFfaIL5PLvBE7
- la+QZETyzCv34IttRZc6XchtKaXa5PcLeXINE3FLyA+JnFylB+ARQq7jvajMJUnfTuKHHtUqNp/
- QgfP1bkWTGPzk971trgoZtvstGCgYd/drXsqgs0Qx67Bwqw0oUKwqItK4L6C/3QwKTXWFicyNcy
- W+UtcICKboqWa2ClONvC7rNzKj9Aj7WualATcysJn3k4Blsc3w93DyrwimIVspuWlhr6jDyabaO
- xFqNLqsBnCo5VSOMIoJUBxND2T3DKiaWJ1Ws5eporRWoAYZtHPRWW3w5wW35wXDliADivg5U9Fn
- fOcx3GRANXQd6vtNyiLJi+KyyNtjKwHe4kGGjw/P6jtYjhXMzii7CfaaaoiPxdS4gEfXBLjesd6
- pgssnTI41GSMk53rpYLpJHURKuPqdOOh95g1csjwhrgOkbhdLOGbqNzJB8BP6OoGN5vu7oTx
-X-Received: by 2002:a17:90a:1617:b0:3b8:bc19:ba83 with SMTP id
- 98e67ed59e1d1-3b8bc19bac3mr2479110a91.14.1797032572782; 
- Fri, 11 Dec 2026 15:42:52 -0800 (PST)
+ bh=lW8sIlV5SNQwo0DajmOihoLVmq61pJPLNNIrv1XE1BU=;
+ b=10QxzdtJIRoQTHGYlwX+foQPJDVFLEoZa+GmxzKcGR8/wbiG5xRUnnW7W3ZwKmZA1K
+ pDezrAQ+5ICvqciNo3kSZa9pw3zYh8s8Ep9ylrph61lNO/ZUnfPhRRNzGlc0yrKcghcB
+ tYWW+BmgFGkGzvUj+JEd78ReEbJC0NFy/ky2w5i9SygpK57B+8/n2P1MdRuM88YY/iJP
+ hLAFJ+12nqWx42vH3vaDgLOHfdEjmZQZHnkO6ceyT45onHv7ickx+j7YNM7+iX6KsTQY
+ TWKv35FEvDLpLPJDR7Z7bPLze8aNx48MW619ieUh9685EElaa/MeWxw2eN1trqySt8B6
+ Txvg==
+X-Gm-Message-State: AB4q+uGmXPLVNlWeooGCP1InygY6HJp3jLdqTYbygKAGjf70f8/irtah
+ ZNdY4nOq1AHZ1MOfkCphQ0aRLFdZqp7uwYC3y+APoJXWczZIG3HsLCYi5+ApRVwcmR7IJfLuzzp
+ PWDnN
+X-Gm-Gg: AZFdTZeVe6j5SiV3VW/43yoVMSe7UXYh1wK8NksHMpz45eV2LK/ltuBNc2di5uNF2qZ
+ ky4+4zYI97yk4TkchDwoS7Asyip4exl4DTJ+p2S1n56ByiBRFD1hPf0SUe8Rr1HafQ27gzcl+Dz
+ FWN7O6U25EIZteRfk4ToulZUXRWGcTxG6ki8mo8mkA7bpeqJkK379lKH4+OmYGSh9+FZA/22imZ
+ UmKUCihWzlKnlGaShEIAfeevWTyEX4f4BrQ1i56kgZuuaUTeD3S0HBsppgx+blDbwMri9vorOfF
+ sP7uN3fHUem9pP5+TPGRLAks6D5/TNxXjdOWfWZ8hvfTPyGXrdi4hjDRGooTnvxHp8PMmvRsIe+
+ LOxBP4MI6Bj0bbe23Alo0iYj4Vuqi0jW7Mqz/4171kQyAXgpV2gZhxzrX+pQ6VWn+NYITsWqQVa
+ iaNoO+hy7xwM1wEkfZG4XAzjWnPQCvzrqq/ZrxP0n2JTRfhOk5r4mloUSB4Ze4EUW0WErlgVwoc
+ ma+fmCPYGtdRu90D2FjnjMeifr90IlLEY7yE6J9gqsW8XEbpAe3qdiygV6qmP7NmlsijpRlWWi9
+ tPEG5JtSo3/GCeQF/Y/Cku4tSKvjpj8PMoljWw5cgvZdMik5UWcqR5xXN4XcEmsMY7Z9oP3X
+X-Received: by 2002:a17:90b:254e:b0:3b8:b7c8:a863 with SMTP id
+ 98e67ed59e1d1-3b8e06c2a50mr129092a91.53.1797032546961; 
+ Fri, 11 Dec 2026 15:42:26 -0800 (PST)
 Received: from stoup (n114-77-82-54.mas2.nsw.optusnet.com.au. [114.77.82.54])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b8bf488d69sm5653043a91.6.2026.12.11.15.42.51
+ 98e67ed59e1d1-3b8bf488d69sm5653043a91.6.2026.12.11.15.42.25
  for <qemu-devel@nongnu.org>
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 11 Dec 2026 15:42:52 -0800 (PST)
+ Fri, 11 Dec 2026 15:42:26 -0800 (PST)
 From: Richard Henderson <richard.henderson@linaro.org>
 To: qemu-devel@nongnu.org
-Subject: [PATCH v3 20/51] include/exec/tlb-common: Move CPUTLBEntryFull from
- hw/core/cpu.h
-Date: Sat, 12 Dec 2026 10:41:31 +1100
-Message-ID: <20261211234202.2345016-21-richard.henderson@linaro.org>
+Subject: [PATCH v3 08/51] accel/tcg: Flush entire tlb when a masked range wraps
+Date: Sat, 12 Dec 2026 10:41:19 +1100
+Message-ID: <20261211234202.2345016-9-richard.henderson@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261211234202.2345016-1-richard.henderson@linaro.org>
 References: <20261211234202.2345016-1-richard.henderson@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1030;
- envelope-from=richard.henderson@linaro.org; helo=mail-pj1-x1030.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::52f;
+ envelope-from=richard.henderson@linaro.org; helo=mail-pg1-x52f.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -106,164 +105,47 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-CPUTLBEntryFull structures are no longer directly included within
-the CPUState structure.  Move the structure definition out of cpu.h
-to reduce visibility.
+We expect masked address spaces to be quite large, e.g. 56 bits
+for AArch64 top-byte-ignore mode.  We do not expect addr+len to
+wrap around, but it is possible with AArch64 guest flush range
+instructions.
+
+Convert this unlikely case to a full tlb flush.  This can simplify
+the subroutines actually performing the range flush.
 
 Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
 ---
- include/exec/tlb-common.h | 64 +++++++++++++++++++++++++++++++++++++++
- include/hw/core/cpu.h     | 64 ---------------------------------------
- 2 files changed, 64 insertions(+), 64 deletions(-)
+ accel/tcg/cputlb.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/include/exec/tlb-common.h b/include/exec/tlb-common.h
-index 03b5a8ffc7..0a6a0a2924 100644
---- a/include/exec/tlb-common.h
-+++ b/include/exec/tlb-common.h
-@@ -53,4 +53,68 @@ typedef struct CPUTLBDescFast {
-     CPUTLBEntry *table;
- } CPUTLBDescFast QEMU_ALIGNED(2 * sizeof(void *));
+diff --git a/accel/tcg/cputlb.c b/accel/tcg/cputlb.c
+index 65c954ca3b..817d01ad69 100644
+--- a/accel/tcg/cputlb.c
++++ b/accel/tcg/cputlb.c
+@@ -766,6 +766,11 @@ void tlb_flush_range_by_mmuidx(CPUState *cpu, vaddr addr,
+         tlb_flush_page_by_mmuidx(cpu, addr, idxmap);
+         return;
+     }
++    /* If addr+len wraps in len bits, fall back to full flush. */
++    if (bits < tl_bits && ((addr ^ (addr + len - 1)) >> bits)) {
++        tlb_flush_by_mmuidx(cpu, idxmap);
++        return;
++    }
  
-+/*
-+ * The full TLB entry, which is not accessed by generated TCG code,
-+ * so the layout is not as critical as that of CPUTLBEntry. This is
-+ * also why we don't want to combine the two structs.
-+ */
-+struct CPUTLBEntryFull {
-+    /*
-+     * @xlat_offset: TARGET_PAGE_BITS aligned offset which must be added to
-+     * the virtual address to obtain:
-+     *   + the ram_addr_t of the target RAM (if the physical section
-+     *     number is PHYS_SECTION_NOTDIRTY or PHYS_SECTION_ROM)
-+     *   + the offset within the target MemoryRegion (otherwise)
-+     */
-+    hwaddr xlat_offset;
-+
-+    /* @section contains physical section. */
-+    MemoryRegionSection *section;
-+
-+    /*
-+     * @phys_addr contains the physical address in the address space
-+     * given by cpu_asidx_from_attrs(cpu, @attrs).
-+     */
-+    hwaddr phys_addr;
-+
-+    /* @attrs contains the memory transaction attributes for the page. */
-+    MemTxAttrs attrs;
-+
-+    /* @prot contains the complete protections for the page. */
-+    uint8_t prot;
-+
-+    /* @lg_page_size contains the log2 of the page size. */
-+    uint8_t lg_page_size;
-+
-+    /* Additional tlb flags requested by tlb_fill. */
-+    uint8_t tlb_fill_flags;
-+
-+    /*
-+     * Additional tlb flags for use by the slow path. If non-zero,
-+     * the corresponding CPUTLBEntry comparator must have TLB_FORCE_SLOW.
-+     */
-+    uint8_t slow_flags[MMU_ACCESS_COUNT];
-+
-+    /*
-+     * Allow target-specific additions to this structure.
-+     * This may be used to cache items from the guest cpu
-+     * page tables for later use by the implementation.
-+     */
-+    union {
-+        /*
-+         * Cache the attrs and shareability fields from the page table entry.
-+         *
-+         * For ARMMMUIdx_Stage2*, pte_attrs is the S2 descriptor bits [5:2].
-+         * Otherwise, pte_attrs is the same as the MAIR_EL1 8-bit format.
-+         * For shareability and guarded, as in the SH and GP fields respectively
-+         * of the VMSAv8-64 PTEs.
-+         */
-+        struct {
-+            uint8_t pte_attrs;
-+            uint8_t shareability;
-+            bool guarded;
-+        } arm;
-+    } extra;
-+};
-+
- #endif /* EXEC_TLB_COMMON_H */
-diff --git a/include/hw/core/cpu.h b/include/hw/core/cpu.h
-index e3b23f516b..ace4649d0e 100644
---- a/include/hw/core/cpu.h
-+++ b/include/hw/core/cpu.h
-@@ -214,70 +214,6 @@ struct CPUClass {
- #define NB_MMU_MODES 22
- typedef uint32_t MMUIdxMap;
+     /* This should already be page aligned */
+     d.addr = addr & TARGET_PAGE_MASK;
+@@ -803,6 +808,11 @@ void tlb_flush_range_by_mmuidx_all_cpus_synced(CPUState *src_cpu,
+         tlb_flush_page_by_mmuidx_all_cpus_synced(src_cpu, addr, idxmap);
+         return;
+     }
++    /* If addr+len wraps in len bits, fall back to full flush. */
++    if (bits < tl_bits && ((addr ^ (addr + len - 1)) >> bits)) {
++        tlb_flush_by_mmuidx_all_cpus_synced(src_cpu, idxmap);
++        return;
++    }
  
--/*
-- * The full TLB entry, which is not accessed by generated TCG code,
-- * so the layout is not as critical as that of CPUTLBEntry. This is
-- * also why we don't want to combine the two structs.
-- */
--struct CPUTLBEntryFull {
--    /*
--     * @xlat_offset: TARGET_PAGE_BITS aligned offset which must be added to
--     * the virtual address to obtain:
--     *   + the ram_addr_t of the target RAM (if the physical section
--     *     number is PHYS_SECTION_NOTDIRTY or PHYS_SECTION_ROM)
--     *   + the offset within the target MemoryRegion (otherwise)
--     */
--    hwaddr xlat_offset;
--
--    /* @section contains physical section. */
--    MemoryRegionSection *section;
--
--    /*
--     * @phys_addr contains the physical address in the address space
--     * given by cpu_asidx_from_attrs(cpu, @attrs).
--     */
--    hwaddr phys_addr;
--
--    /* @attrs contains the memory transaction attributes for the page. */
--    MemTxAttrs attrs;
--
--    /* @prot contains the complete protections for the page. */
--    uint8_t prot;
--
--    /* @lg_page_size contains the log2 of the page size. */
--    uint8_t lg_page_size;
--
--    /* Additional tlb flags requested by tlb_fill. */
--    uint8_t tlb_fill_flags;
--
--    /*
--     * Additional tlb flags for use by the slow path. If non-zero,
--     * the corresponding CPUTLBEntry comparator must have TLB_FORCE_SLOW.
--     */
--    uint8_t slow_flags[MMU_ACCESS_COUNT];
--
--    /*
--     * Allow target-specific additions to this structure.
--     * This may be used to cache items from the guest cpu
--     * page tables for later use by the implementation.
--     */
--    union {
--        /*
--         * Cache the attrs and shareability fields from the page table entry.
--         *
--         * For ARMMMUIdx_Stage2*, pte_attrs is the S2 descriptor bits [5:2].
--         * Otherwise, pte_attrs is the same as the MAIR_EL1 8-bit format.
--         * For shareability and guarded, as in the SH and GP fields respectively
--         * of the VMSAv8-64 PTEs.
--         */
--        struct {
--            uint8_t pte_attrs;
--            uint8_t shareability;
--            bool guarded;
--        } arm;
--    } extra;
--};
--
- /*
-  * Data elements that are per MMU mode, minus the bits accessed by
-  * the TCG fast path.
+     /* This should already be page aligned */
+     d.addr = addr & TARGET_PAGE_MASK;
 -- 
 2.53.0
 
