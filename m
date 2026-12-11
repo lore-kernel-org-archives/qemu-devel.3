@@ -1,111 +1,66 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FED2606A31D
-	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 06:09:38 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BsMNkWVm
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F30C3606A696
+	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 06:16:41 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbtoO-0000WA-OK; Fri, 11 Dec 2026 01:08:56 -0500
+	id 1xbtvZ-0001Wm-2B; Fri, 11 Dec 2026 01:16:21 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <marcandre.lureau@gmail.com>)
- id 1xbtoK-0000Vf-Jr
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 01:08:52 -0500
-Received: from mail-dl1-x1233.google.com ([2607:f8b0:4864:20::1233])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <marcandre.lureau@gmail.com>)
- id 1xbtoI-0006jy-Po
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 01:08:52 -0500
-Received: by mail-dl1-x1233.google.com with SMTP id
- a92af1059eb24-15ea896ddc8so873270c88.0
- for <qemu-devel@nongnu.org>; Thu, 10 Dec 2026 22:08:48 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796969327; cv=none;
- d=google.com; s=arc-20260327;
- b=OWYSqJA1KRxUZDyDYnaGV94VzfnQdDExXOVRHqjKrFw5p22h9643xIPTy7C/IoOFjp
- H4aEr14mpSjKJDUm+cwGg2PCXp0dymsX7kdPdq3M+OLICjKSExwpN1ZpwyQxvwiDGeTD
- 6Z5shuxzEjCzXzJSd1Iw5ajKkFREfguUia0QOkGV4/tYdnciuBnaPSVeWkKwZ4ABFGYu
- lDFM4yNoWgwK4lC0BisTXAJIBix72/drFi4MTOXHxoX9kD/QIvHThonQ7nR9g50j1ZrE
- LFGFpqkZ4PX7IO93s2qDw/UPqzZTcQuZkZxRcQj9E6Z//HxY6ff8Tvf/MIVWBjt40Ua/
- p4tA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=z5WULe4WPi5mj3bNThduxJ40nNNfgY3QcmzFtxChH/Y=;
- fh=c3IueYT8Qu4Ofb6yQwBY9M01iJOADFVqQL9oOqNcxdI=;
- b=I7r52yn0LqfVffFxNWEEUoZZNWfQlLjLMrWdI6Nvni8QjMBugmSaONBKGZKgGi0oHY
- Z5KgWcJlyECWVZ8EB88t5fRm2LJmuXJ7o+m21yeiUyDuFo5OijZ0tezSbhfULR1D2qaX
- 48k1nCwaGqPy7GH01HLarlY2z20ZApFSxtzET5/jxsvMvktRbI3t7C8GqLyClX6fh7VY
- gnJ+q1BCvp9drS5u5DBXzTkvvfRstW5carxq/d3ymhD7Fv+mAjDhXdnMlhOb0jVzI3ZQ
- YvkA6s4HvPLpIRMJodO+KEd1JLtAg0A4+3bXhr1wtCDhVooGjVbknPD+7H+FUbH5Osu0
- WGmQ==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796969327; x=1797574127; darn=nongnu.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=z5WULe4WPi5mj3bNThduxJ40nNNfgY3QcmzFtxChH/Y=;
- b=BsMNkWVmZTHZEc7T6Sd3cnL6KAEGcMO9iuT5/bvkmHgMIlmM4hayMtxRX1BGU2l20x
- GptMglhnIpRu5DYHD6o/5XHwUijND3iGCdAxBVWbSJbblk/jYavhqm8Lxw/l/vAIiT1q
- i3HzSTppg1gktNtOYRBuW4ZqDcCosJs5jZF2lUMf7r7+J6fl5XJgjXcP370M40D1SHWF
- 9Fdki52zjrrvEloXSGwb4fZapL9SlqXv5IoW2WIOSpQuvA62El+zkIyrjRP35SshcieO
- tLlCV7NpK2sgG6hF+QE+2TQ+SxRRudHu8BRkroaA6VmCvsNdBIXQIgKJ7TORW9skrG3V
- MF8w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796969327; x=1797574127;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=z5WULe4WPi5mj3bNThduxJ40nNNfgY3QcmzFtxChH/Y=;
- b=PsKZJ38ZQzUbUc7MEgRsxLlclsR3sLZAO0a3QYnG7MPfHli222RMOS8l0MRUX1ScPg
- R+HK12vnqDFAAYG61ygOGSb+A7NvZKr6Df1oCqFEurIjmRUHuW5tGVyIYVF4L3MB6BGH
- 8qWJBmyHpkKJq8YsUuQ76RZY/uuOrwen0om9b0yMYcheXcjc9rL7c0En3mNcl9O6m2DH
- TUtDspDWJcOXZLanTaR6cxwf53gWZcYxE598Uzc+jyQhnVZGub+Kw6a9cjZWbW5NXskx
- n/W7jmgnZzbYb/Bk24WAnW24Na4ScId0WMzqSAGVA8dFe78bZLNgnscCI27AURGAn3Vn
- MKGQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErGhrGlSILl1X2bZ7JQ9IFrW9KdquAjKdX00IXYr0jIP9Vsy7Lbvpcp87UtY91zaVGTAz2WzJlAG3ycL@nongnu.org
-X-Gm-Message-State: AB4q+uFxxRz58T4WoW8XgYYum3Zrpa97X8W4AdxiJUPfiwgp2HPnhcvu
- TF9gyXWovst8aYLizO2782EskQdvMnWhP836R5QJiFnZyhkUWgZHoJDdtSIg+zRiTFEn/2NZUA9
- iSQF3+3XDzU05wY1jRlDTo7apaR5lIuM=
-X-Gm-Gg: AZFdTZejpTtE8axS8EaEGZJUsWvhL46hZa8NbcdlcnWRmGNpQEBMOaEydiomvQv3K1j
- fcsKKp89dE9d/j2FUIpYXly0mAUvHjcjrJdvcIQWQ+M3S2l9LecDRb7BLaaMQasB4b7Nlla16JX
- cV402LRDOX2/UffQ11Jxe6qryXzbUs3WOeeFcm6ceKeL9SHhmHXYBM9pkn8+2KdNxxYM7Fx816x
- QciRKWkxxnNYi+YJfH1k30Hw6I5jJMTKo8z0eYPTZrkLVKkAQokHQUfNaRtLnYwWkGMj7xYKqic
- HZ9TLyj3rc1eJ+CdXVxuo3QKc9avMrZbM5FYnOtJWmxIOR+34pRg2gByeSUidN/HbvddVKT5stU
- Nn21LDKaymgcFX5DG/wU+bt7SF3W1Q1bhOIBoX6MSS2njO5IJFmkXa8xTg2hhddKOlgPZ28K/0p
- N1sWOkj6UCFjkkkg==
-X-Received: by 2002:a05:7300:220d:b0:387:13e7:d0bf with SMTP id
- 5a478bee46e88-389e35d85c1mr1494747eec.12.1796969327301; Thu, 10 Dec 2026
- 22:08:47 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <tangtao1634@phytium.com.cn>)
+ id 1xbtvO-0001Vh-UN; Fri, 11 Dec 2026 01:16:12 -0500
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net ([162.243.164.118])
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <tangtao1634@phytium.com.cn>)
+ id 1xbtvM-0006Lh-Mj; Fri, 11 Dec 2026 01:16:10 -0500
+Received: from prodtpl.icoremail.net (unknown [10.12.1.20])
+ by hzbj-icmmx-6 (Coremail) with UTF8SMTP id AQAAfwCnr1selRtrKr5bAg--.21522S2; 
+ Fri, 11 Dec 2026 14:15:58 +0800 (CST)
+Received: from [10.31.91.158] (unknown [218.76.62.144])
+ by mail (Coremail) with SMTP id AQAAf8Dwv3UblRtryI8HAQ--.60759S2;
+ Fri, 11 Dec 2026 14:15:56 +0800 (CST)
+Message-ID: <73312002-890b-4a7a-8ac5-8429ca497b3d@phytium.com.cn>
+Date: Fri, 11 Dec 2026 14:15:55 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261211050636.209019-1-sw@weilnetz.de>
-In-Reply-To: <20261211050636.209019-1-sw@weilnetz.de>
-From: =?UTF-8?B?TWFyYy1BbmRyw6kgTHVyZWF1?= <marcandre.lureau@gmail.com>
-Date: Fri, 11 Dec 2026 10:08:34 +0400
-X-Gm-Features: Aa3M54rhNEXhvzSeRbwQo4Mu6uS6cT4JKlUir-z6eg1zmKxVmRTU995bXKmoSZc
-Message-ID: <CAJ+F1CKLE71tXEMK=xN5b4acGzTaaHFCA6En3SgkeyEowJeHUw@mail.gmail.com>
-Subject: Re: [PATCH for-11.2.0] scripts/nsis.py: Update for latest SDL2.dll
-To: Stefan Weil <sw@weilnetz.de>
-Cc: Richard Henderson <richard.henderson@linaro.org>,
- John Snow <jsnow@redhat.com>, 
- Cleber Rosa <crosa@redhat.com>, qemu-devel@nongnu.org, qemu-trivial@nongnu.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1233;
- envelope-from=marcandre.lureau@gmail.com; helo=mail-dl1-x1233.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 00/35] hw/arm/smmuv3: Support Secure state for SMMUv3
+To: Eric Auger <eauger@redhat.com>, Peter Maydell <peter.maydell@linaro.org>, 
+ Leif Lindholm <leif.lindholm@oss.qualcomm.com>,
+ Eric Auger <eric.auger@redhat.com>, "Michael S . Tsirkin" <mst@redhat.com>,
+ Igor Mammedov <imammedo@redhat.com>, Ani Sinha <anisinha@redhat.com>,
+ =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ Zhao Liu <zhao1.liu@intel.com>
+Cc: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ qemu-devel@nongnu.org, qemu-arm@nongnu.org,
+ Mostafa Saleh <smostafa@google.com>, Chao Liu <chao.liu@processmission.com>,
+ Chen Baozi <chenbaozi@phytium.com.cn>,
+ Jim MacArthur <jim.macarthur@linaro.org>
+References: <20261114154623.3599750-1-tangtao1634@phytium.com.cn>
+ <079ac72f-8a2e-4174-9ffe-47b8bdde12ad@redhat.com>
+From: Tao Tang <tangtao1634@phytium.com.cn>
+In-Reply-To: <079ac72f-8a2e-4174-9ffe-47b8bdde12ad@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID: AQAAf8Dwv3UblRtryI8HAQ--.60759S2
+X-CM-SenderInfo: pwdqw3tdrrljuu6sx5pwlxzhxfrphubq/1tbiAQAFBWsZrE4HBwATsC
+Authentication-Results: hzbj-icmmx-6; spf=neutral smtp.mail=tangtao163
+ 4@phytium.com.cn;
+X-Coremail-Antispam: 1Uk129KBjvJXoW7KFWkGF4xCw43KF47trW3Awb_yoW8Zw1xpF
+ WfKa4fKws5Gr1I9w10va1UAay0grZ3Jw4UXF18WryxWr98Cr93ZrWxKryUuF9ruFy8Aa1a
+ qayjqFykZw1Y9aDanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
+ DUYxn0WfASr-VFAU7a7-sFnT9fnUUIcSsGvfJ3UbIYCTnIWIevJa73UjIFyTuYvj4RJUUU
+ UUUUU
+Received-SPF: pass client-ip=162.243.164.118;
+ envelope-from=tangtao1634@phytium.com.cn;
+ helo=zg8tmtyylji0my4xnjqumte4.icoremail.net
+X-Spam_score_int: -25
+X-Spam_score: -2.6
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.6 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_LOW=-0.7,
+ RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -118,69 +73,63 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.5 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 11, 2026 at 9:09=E2=80=AFAM Stefan Weil via qemu development
-<qemu-devel@nongnu.org> wrote:
->
-> MSYS2 now uses SDL3.dll. QEMU still uses SDL2.dll which loads SDL3.dll at=
- runtime.
->
-> Fixes: https://gitlab.com/qemu-project/qemu/-/work_items/4894
-> Signed-off-by: Stefan Weil <sw@weilnetz.de>
 
-Reviewed-by: Marc-Andr=C3=A9 Lureau <marcandre.lureau@redhat.com>
+On 2026/12/10 01:21, Eric Auger wrote:
+> Hi Tao,
+>
+> On 11/14/26 4:46 PM, Tao Tang wrote:
+>> Hi all,
+>>
+>> This is v6 of the Secure SMMUv3 series.
+>>
+>> Many thanks to everyone who reviewed the earlier versions. This version contains
+>> 35 commits in total. Most of them are confined to the Arm SMMU model. But a few
+>> commits also touch the PCI device model, and the virt machine model.
+>>
+>> Secure Stage 2 is not implemented. Secure STEs which enable Stage 2 are
+>> rejected with C_BAD_STE. Realm and Root programming interfaces are outside the
+>> scope of this series.
+>>
+>>
+>> Commits layout:
+>> ---------------
+>> The commits are roughly grouped as follows:
+>>
+>> 1. (#30, hw/pci only) Add a PCIDevice "sec-sid" property so boards can mark a
+>>     device's SEC_SID (system integration knob).
+>> 2. (#1-2, #31-35) Core data-structure and plumbing refactors.
+>> 3. (#3-8) Introduce SEC_SID through caches, notifiers, and helpers.
+>> 4. (#9-12) Page table walk related updates (e.g. NSCFG/PTE helpers).
+>> 5. (#13-20) EVTQ/CMDQ handling and invalidation paths.
+>> 6. (#21-29) MMIO/register access checks and architectural corner cases.
+> For the follow-up, Mostafa and I strongly suggest you to send a separate series for fixes of existing code:
+> I think this matches those 21 - 29. Or if you prefer put those at the beginning of the series so that can be pulled first by Peter.
+>
+> Most of the comments are non controversial I think and this looks already in a pretty good shape. Though I have some questions/comments on "[PATCH v6 31/35] hw/arm/smmuv3: Select sec-sid from PCI property and validate SECURE_IMPL" and you need to get approval from Michael on "[PATCH v6 30/35] hw/pci: Add sec-sid property to PCIDevice"
+>
+> Please try to respin quickly so that we keep the momentum and we don't forget everything about the series between 2 respins ;-)
 
-> ---
+Thanks for reviewing the series. Sorry for the delay. I was away from 
+the office for a few days.
+
+I'll go through the review comments and follow up shortly.
+
+Thanks,
+Tao
+
 >
-> This is a last minute fix for 11.2.0. I missed the related issue until to=
-day.
+> Thanks
 >
-> QEMU should switch from SDL2 to SDL3, but for now this fixes new builds
-> of the installer for Windows.
+> Eric
 >
-> Regards,
-> Stefan W.
->
->  scripts/nsis.py | 9 +++++++++
->  1 file changed, 9 insertions(+)
->
-> diff --git a/scripts/nsis.py b/scripts/nsis.py
-> index 33069f4a86e..7c6e87d71dc 100644
-> --- a/scripts/nsis.py
-> +++ b/scripts/nsis.py
-> @@ -36,6 +36,15 @@ def find_deps(exe_or_dll, search_path, analyzed_deps):
->              continue
->
->          analyzed_deps.add(dep)
-> +
-> +        # Special case: sdl2-compat loads SDL3.dll at runtime via LoadLi=
-brary
-> +        # which objdump doesn't detect. We need to explicitly check for =
-it.
-> +        if dep.upper() =3D=3D "SDL2.DLL":
-> +            sdl3_dll =3D os.path.join(search_path, "SDL3.dll")
-> +            if os.path.exists(sdl3_dll) and "SDL3.dll" not in analyzed_d=
-eps:
-> +                analyzed_deps.add("SDL3.dll")
-> +                deps.append(sdl3_dll)
-> +
->          # locate the dll dependencies recursively
->          analyzed_deps, rdeps =3D find_deps(dll, search_path, analyzed_de=
-ps)
->          deps.extend(rdeps)
-> --
-> 2.47.3
 >
 >
 
-
---=20
-Marc-Andr=C3=A9 Lureau
 
