@@ -1,83 +1,66 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16B6F606A32F
-	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 14:44:17 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Mu8+OL4N
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8F09606A31A
+	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 14:59:46 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xc1qb-000202-Cu; Fri, 11 Dec 2026 09:43:46 -0500
+	id 1xc25O-0006SS-R0; Fri, 11 Dec 2026 09:59:02 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xc1qM-0001ys-59
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 09:43:35 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xc1qJ-0000tI-Ig
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 09:43:29 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797000207;
- h=from:from:reply-to:reply-to:subject:subject:date:date:
- message-id:message-id:to:to:cc:cc:mime-version:mime-version:
- content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=DJutOrfD6AWl/EHdAhijcv7oKC2l+C7W28ZrmkUvfb8=;
- b=Mu8+OL4NScG66OxmoSMXki21EtRXwscUM28tucdNiZzexN5xfnIwx51chJGZzITOolfk27
- pfco3h1Z3lsnK8LIuOl0QmjU3Q9tGK+sBOYLvieCWXpFS7rqweLsd2Nxcnmv/hSwZKy9KP
- LMssRUsJweyIIOdM4vaGLqzX7eiLdfk=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-125-5KFf0KIcPvCTspUyo8MuCA-1; Fri,
- 11 Dec 2026 14:43:21 +0000
-X-MC-Unique: 5KFf0KIcPvCTspUyo8MuCA-1
-X-Mimecast-MFC-AGG-ID: 5KFf0KIcPvCTspUyo8MuCA_1797000200
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 7A296180049F; Fri, 11 Dec 2026 14:43:20 +0000 (UTC)
-Received: from redhat.com (headnet03.pony-001.prod.rdu2.dc.redhat.com
- [10.4.224.30])
- by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 9E3A41956086; Fri, 11 Dec 2026 14:43:18 +0000 (UTC)
-Date: Fri, 11 Dec 2026 14:43:15 +0000
-From: Daniel =?utf-8?B?UC4gQmVycmFuZ8Op?= <berrange@redhat.com>
-To: "Dr. David Alan Gilbert" <dave@treblig.org>
-Cc: qemu-devel@nongnu.org, Markus Armbruster <armbru@redhat.com>,
- =?utf-8?Q?Marc-Andr=C3=A9?= Lureau <marcandre.lureau@redhat.com>,
- Paolo Bonzini <pbonzini@redhat.com>,
- Peter Maydell <peter.maydell@linaro.org>,
- Richard Henderson <richard.henderson@linaro.org>
-Subject: Re: [PATCH 3/6] util: introduce a configurable message format template
-Message-ID: <axwMA4365Rbt2dsM@redhat.com>
-References: <20261203172543.676434-1-berrange@redhat.com>
- <20261203172543.676434-4-berrange@redhat.com>
- <axIKE_0Bouppq7Cj@gallifrey>
+ (Exim 4.90_1) (envelope-from <tangtao1634@phytium.com.cn>)
+ id 1xc25L-0006S2-RA; Fri, 11 Dec 2026 09:58:59 -0500
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net ([162.243.164.118])
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <tangtao1634@phytium.com.cn>)
+ id 1xc25J-00062c-20; Fri, 11 Dec 2026 09:58:59 -0500
+Received: from prodtpl.icoremail.net (unknown [10.12.1.20])
+ by hzbj-icmmx-6 (Coremail) with UTF8SMTP id AQAAfwDHzlqmDxxrK6RdAg--.23819S2; 
+ Fri, 11 Dec 2026 22:58:46 +0800 (CST)
+Received: from [192.168.31.147] (unknown [113.246.119.1])
+ by mail (Coremail) with SMTP id AQAAf8DwsHOkDxxrRv8HAQ--.59627S2;
+ Fri, 11 Dec 2026 22:58:44 +0800 (CST)
+Message-ID: <bf0e65d4-d94f-4699-8c0b-89d329448dcc@phytium.com.cn>
+Date: Fri, 11 Dec 2026 22:58:42 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 16/35] hw/arm/smmuv3: Scope configuration invalidation
+ by SEC_SID
+To: Eric Auger <eauger@redhat.com>, Peter Maydell <peter.maydell@linaro.org>, 
+ Eric Auger <eric.auger@redhat.com>,
+ =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
+Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ Mostafa Saleh <smostafa@google.com>, Chao Liu <chao.liu@processmission.com>,
+ Chen Baozi <chenbaozi@phytium.com.cn>,
+ Jim MacArthur <jim.macarthur@linaro.org>
+References: <20261114154623.3599750-1-tangtao1634@phytium.com.cn>
+ <20261114161753.3645568-7-tangtao1634@phytium.com.cn>
+ <a2bf4047-b389-4c4e-9ccc-4bf5232359ef@redhat.com>
+From: Tao Tang <tangtao1634@phytium.com.cn>
+In-Reply-To: <a2bf4047-b389-4c4e-9ccc-4bf5232359ef@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <axIKE_0Bouppq7Cj@gallifrey>
-User-Agent: Mutt/2.4.3 (2026-10-09)
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=berrange@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -35
-X-Spam_score: -3.6
-X-Spam_bar: ---
-X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.842,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-CM-TRANSID: AQAAf8DwsHOkDxxrRv8HAQ--.59627S2
+X-CM-SenderInfo: pwdqw3tdrrljuu6sx5pwlxzhxfrphubq/1tbiAQAGBWsa-c4HhwAEsE
+Authentication-Results: hzbj-icmmx-6; spf=neutral smtp.mail=tangtao163
+ 4@phytium.com.cn;
+X-Coremail-Antispam: 1Uk129KBjvJXoW7Ww1UWFyDXr18uF1kGF1UAwb_yoW8Aw13pF
+ s3JFy3JrW8GF4xC3W3Jr4UWFyrXwn2kr18Jry7trykJr1vyr98Jr1UKw18W34kJry7Xr47
+ ZryjqFnrCryUA3DanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
+ DUYxn0WfASr-VFAU7a7-sFnT9fnUUIcSsGvfJ3UbIYCTnIWIevJa73UjIFyTuYvj4RJUUU
+ UUUUU
+Received-SPF: pass client-ip=162.243.164.118;
+ envelope-from=tangtao1634@phytium.com.cn;
+ helo=zg8tmtyylji0my4xnjqumte4.icoremail.net
+X-Spam_score_int: -25
+X-Spam_score: -2.6
+X-Spam_bar: --
+X-Spam_report: (-2.6 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_LOW=-0.7,
+ RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -88,32 +71,71 @@ List-Post: <mailto:qemu-devel@nongnu.org>
 List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
-Reply-To: Daniel =?utf-8?B?UC4gQmVycmFuZ8Op?= <berrange@redhat.com>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-8.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 04, 2026 at 12:32:19AM +0000, Dr. David Alan Gilbert wrote:
-> * Daniel P. Berrangé (berrange@redhat.com) wrote:
-> 
-> > + * Currently defined placeholders are:
-> > + *
-> > + *  - 'timestamp': the ISO 8601 formatted current time
-> 
-> Should this state the format and whether it is localtime
-> or UTC (I hope!).
+Hi Eric,
 
-Yes, it should say it is UTC.
+On 2026/12/4 23:09, Eric Auger wrote:
+>
+> On 11/14/26 5:17 PM, Tao Tang wrote:
+>> Configuration cache entries are keyed by device and SEC_SID, but command
+>> invalidation must also select the matching security state.
+>>
+>> Add SEC_SID-aware configuration cache invalidation helpers and use the
+>> command queue state and command SSec field when processing CFGI commands.
+>> Keep full-cache invalidation available for operations that require it.
+>> Include the issuing and target SEC_SID values in the affected traces.
+>>
+>> Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
+>> ---
+>>   include/hw/arm/smmu-common.h |  5 +++
+>>   hw/arm/smmu-common.c         | 82 +++++++++++++++++++++++++++++++++++-
+>>   hw/arm/smmuv3.c              | 18 ++++----
+>>   hw/arm/trace-events          |  9 ++--
+>>   4 files changed, 100 insertions(+), 14 deletions(-)
+>>
+>> ------------------------------<snip>------------------------------
+>>
+>>
+>>
+>> ------------------------------<snip>------------------------------
+>>   
+>> @@ -343,6 +407,20 @@ void smmu_configs_inv_sdev(SMMUState *s, SMMUDevice *sdev)
+>>       g_hash_table_foreach_remove(s->configs, smmu_hash_remove_by_sdev, sdev);
+>>   }
+>>   
+>> +void smmu_configs_inv_sdev_by_sec_sid(SMMUState *s, SMMUDevice *sdev,
+>> +                                      SMMUSecSID sec_sid)
+>> +{
+>> +    SMMUConfigInvSdevInfo info = {
+>> +        .sdev = sdev,
+>> +        .sec_sid = sec_sid,
+>> +    };
+>> +
+>> +    g_assert(sec_sid < SMMU_SEC_SID_NUM);
+> is that needed? Anyway this is shared by all cmdqv commands and not specific to the config cache invalidation, right?
 
-With regards,
-Daniel
--- 
-|: https://berrange.com       ~~        https://hachyderm.io/@berrange :|
-|: https://libvirt.org          ~~          https://entangle-photo.org :|
-|: https://pixelfed.art/berrange   ~~    https://fstop138.berrange.com :|
+Right, the decoded SEC_SID can only be Non-secure or Secure, so I’ll 
+drop the assertion in v7.
+
+>
+> Eric> +
+
+
+Thanks,
+
+Tao
+
+>> +    g_hash_table_foreach_remove(s->configs, smmu_hash_remove_by_sdev_sec,
+>> +                                &info);
+>> +}
+>> +
+>>   
 
 
