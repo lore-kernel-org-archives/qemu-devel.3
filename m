@@ -1,64 +1,103 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67CEB606A31A
-	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 02:16:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18C20606A31A
+	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 03:26:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Uu6JGvFR
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pmxCWP4i
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbqAs-0006nn-0c; Thu, 10 Dec 2026 21:15:54 -0500
+	id 1xbrGF-0001jV-BZ; Thu, 10 Dec 2026 22:25:32 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <zhiwei_liu@linux.alibaba.com>)
- id 1xbqAo-0006nY-MV; Thu, 10 Dec 2026 21:15:50 -0500
-Received: from [115.124.30.118] (helo=out30-118.freemail.mail.aliyun.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <zhiwei_liu@linux.alibaba.com>)
- id 1xbqAi-0004Ga-G9; Thu, 10 Dec 2026 21:15:50 -0500
+ (Exim 4.90_1) (envelope-from <wxchen0913@gmail.com>)
+ id 1xbrGB-0001h6-TG
+ for qemu-devel@nongnu.org; Thu, 10 Dec 2026 22:25:28 -0500
+Received: from mail-pg1-x531.google.com ([2607:f8b0:4864:20::531])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <wxchen0913@gmail.com>)
+ id 1xbrGA-00033Z-3W
+ for qemu-devel@nongnu.org; Thu, 10 Dec 2026 22:25:27 -0500
+Received: by mail-pg1-x531.google.com with SMTP id
+ 41be03b00d2f7-ce14f644f55so235675a12.3
+ for <qemu-devel@nongnu.org>; Thu, 10 Dec 2026 19:25:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linux.alibaba.com; s=default;
- t=1796955323; h=Message-ID:Date:MIME-Version:Subject:From:To:Content-Type;
- bh=xE1QLSHZzWVfjH91HP18Kg4jKE6ZBvfFLcu/nRqPNdk=;
- b=Uu6JGvFR11BY1ZKLm9a8G3pp01sglFGiCCmP3vwlu7Y93sMRYn4uncrlJyPAaLpAqNSjgQkTMs7W+mB8OIQw+1iZRW8Y9agmjW79jjXNlq8ljvRBt0ay4U9ifeMoxlahXCuv5Pdscvv8p0+ueexrGr5fa2uKQxGiZF+ysvP0LiU=
-X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R101e4; CH=green; DM=||false|;
- DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=maildocker-contentspam033037009110;
- MF=zhiwei_liu@linux.alibaba.com; NM=1; PH=DS; RN=7; SR=0;
- TI=SMTPD_---0XGy0pkP_1796955322; 
-Received: from 30.251.240.7(mailfrom:zhiwei_liu@linux.alibaba.com
- fp:SMTPD_---0XGy0pkP_1796955322 cluster:ay36) by smtp.aliyun-inc.com;
- Fri, 11 Dec 2026 10:15:22 +0800
-Message-ID: <08c74395-60a9-46bd-b6ec-e511d603102c@linux.alibaba.com>
-Date: Fri, 11 Dec 2026 10:15:22 +0800
+ d=gmail.com; s=20260707; t=1796959524; x=1797564324; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=SSqxXIlCQ7f6BYStL+d6/jws/5o6wdUCHkRRztu5isE=;
+ b=pmxCWP4iu7hE0urQKMXqalI8z+VGAF//PWgcieyTshd7ps2lm9oN+bl/fMV447b7rf
+ K7tS1xyc+TlNJ4kla5L82uA6SLBT3eYlcNP4XfOgk1A+NTFf6UWmNOUXv/nbp9SurSpd
+ hd6Yjkd1ciKNR9IvezGHlkVl9hOLsR94ejGle3xPiYestU/4FyHJRNzDehxIbH7PDGuP
+ r4nS7i7jDeQiuatwiUzSByUW1iFWNRwf5pfLCl1ekddy6Y15jenlfEPExzTHxhNMMhJP
+ OrBnjnw3p+ZkOj0yo+JdSHRFanQxEsyOR/wfuPkIGtZAEcnZyMHBFaYfReyqt1kPpGDV
+ xXHg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796959524; x=1797564324;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=SSqxXIlCQ7f6BYStL+d6/jws/5o6wdUCHkRRztu5isE=;
+ b=O5RTeb5bVxxsKS1f7gbmh0k3oDeFClLU976BkdH1W629K1W7UkcZLdj6PECyKi8qTx
+ dSKtEGUshuHuXnjwrTfjqxKgS5Gp41BgCtqGTO+2u7eP1MShBwK+lfJzUQFeC3w072as
+ 3CnEIuyMLJFGsjx21IE3IAwynYTspetVvTb4lfjWJIM69rfYaNVwRWw0FKCp+bn9BFNo
+ heTx2gKJ3mw+m/t2fNNKGAWKA85/48KgMkzVABAIR85By74eHBzc7uFRpHADhPBB0cQM
+ Fsbm287fQM8PKpZMF9qUqAYbNq5wvSplG3e5qK5jh9dDuIcXx6svXaySOxAs3GYWaBAU
+ +TRg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHrR/gj++0ECHBlLQlo9afRFul8SNXPkZkMm6zKUBNk6ZnfoyvTaWsiGii4gp9oNUrzhtbbxTaTdBua@nongnu.org
+X-Gm-Message-State: AB4q+uEylN82g0EfXFZlDD52X59U/8Yri901b39HraSMgvuw6IT4jRRS
+ cFYHNloy87l6UaQPdkPw2YnobhdfE/82TRfqlAx3AGOGHOiIQc4+oa92
+X-Gm-Gg: AZFdTZeYtnzv5eZ/Escud57g7zZ29+dM+klSP9tZgmOziFDio7TouYXXhnYAUeS/Je6
+ IRXUmWARWOcJXKRv8pArD84lYSqicjEFaRkS534A+XfwMXbCiXczaVUfWb32RjjT8i4aiGA6Emg
+ XQkhkW6mR1r6Ti/LR9IvzslZ/sAlu2MZ2jEmbR8EXfq+zzU6T0s98/n8ueNEj3/xM4N2rpiEneg
+ wTtbNxALcWf9Ad6scQsFn2dXKp0oz6LeWWlrLtZGp2P99n11leEqUY+BSLEHSVUZRtDUbobVnr1
+ BLFcULuhG00m540ZPMx7P50TB5wlcy9hCI7d3kRaGUz4MyV0GSrNxb5Ep2Yzh9w5s6MXLagqYbT
+ dk2dytyzCOHC7O8XAL9v2DWBO1MYdPSo1RiHZBqyEu6XQL6D9qnCpjT0pYyPOWUh6cclq/UTzAf
+ WOo+wuZ2gGWSQ7ZsmM9Cjsj48tHyA08cGPEbsmq/r1SERKzuFyrnpPWgYMB2sVEL2XGIJm/Wi66
+ XMUSicVGP34CSzzFIn9aZ+pRalmj1pbuESK7oLvrZi3IH/DTl7VzaVnOD818UOQVWKP5S+not3q
+ FIWlmuOnni123dLSXqrewfxtqHCAP01UV90=
+X-Received: by 2002:a17:90b:5608:b0:3ac:b867:81df with SMTP id
+ 98e67ed59e1d1-3b8ba6e1ac5mr899395a91.39.1796959524269; 
+ Thu, 10 Dec 2026 19:25:24 -0800 (PST)
+Received: from [192.168.200.201] ([14.19.79.128])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b8bc431b44sm778569a91.4.2026.12.10.19.25.19
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Thu, 10 Dec 2026 19:25:23 -0800 (PST)
+Message-ID: <40268a82-58ce-4617-b146-079eba2a7e2c@gmail.com>
+Date: Fri, 11 Dec 2026 11:25:17 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 06/12] target/riscv: do not set guest_phys_addr_fault
- outside of get_physical_address()
-From: LIU Zhiwei <zhiwei_liu@linux.alibaba.com>
-To: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+Subject: Re: [PATCH v4 03/20] target/riscv: Add packed SIMD arithmetic
+ instructions
+To: Molly Chen <xiaoou@iscas.ac.cn>, palmer@dabbelt.com,
+ alistair.francis@wdc.com, liwei1518@gmail.com,
+ daniel.barboza@oss.qualcomm.com, zhiwei_liu@linux.alibaba.com,
+ chao.liu.zevorn@gmail.com, Chao Liu <chao.liu@processmission.com>
+Cc: nutty.liu@hotmail.com, max.chou@sifive.com, qemu-riscv@nongnu.org,
  qemu-devel@nongnu.org
-Cc: qemu-riscv@nongnu.org, alistair.francis@wdc.com, liwei1518@gmail.com,
- chao.liu@processmission.com, Palmer Dabbelt <palmer@dabbelt.com>
-References: <20261210000118.1212-1-daniel.barboza@oss.qualcomm.com>
- <20261210000118.1212-7-daniel.barboza@oss.qualcomm.com>
- <021be7bc-2856-45b8-8d87-5b345c5f9701@linux.alibaba.com>
+References: <20261119074345.866125-1-xiaoou@iscas.ac.cn>
+ <20261119074345.866125-4-xiaoou@iscas.ac.cn>
 Content-Language: en-US
-In-Reply-To: <021be7bc-2856-45b8-8d87-5b345c5f9701@linux.alibaba.com>
+From: WX Chen <wxchen0913@gmail.com>
+In-Reply-To: <20261119074345.866125-4-xiaoou@iscas.ac.cn>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 115.124.30.118 (deferred)
-Received-SPF: pass client-ip=115.124.30.118;
- envelope-from=zhiwei_liu@linux.alibaba.com;
- helo=out30-118.freemail.mail.aliyun.com
-X-Spam_score_int: -88
-X-Spam_score: -8.9
-X-Spam_bar: --------
-X-Spam_report: (-8.9 / 5.0 requ) BAYES_00=-1.9, DKIM_INVALID=0.1,
- DKIM_SIGNED=0.1, ENV_AND_HDR_SPF_MATCH=-0.5, RCVD_IN_DNSWL_NONE=-0.0001,
- RDNS_NONE=0.793, SPF_HELO_NONE=0.001, SPF_PASS=-0.001, UNPARSEABLE_RELAY=0.001,
- USER_IN_DEF_SPF_WL=-7.5 autolearn=no autolearn_force=no
+Received-SPF: pass client-ip=2607:f8b0:4864:20::531;
+ envelope-from=wxchen0913@gmail.com; helo=mail-pg1-x531.google.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
+X-Spam_bar: -
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -70,213 +109,74 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-30.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=unavailable
+X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On 12/11/26 9:56 AM, LIU Zhiwei wrote:
+On 11/19/26 15:43, Molly Chen wrote:
+> Implement addition, subtraction, shift-and-add, and
+> saturation/clipping operations.  Cover signed and unsigned,
+> saturating and non-saturating variants across the supported element
+> widths.
 >
-> On 12/10/26 8:01 AM, Daniel Henrique Barboza wrote:
->> riscv_cpu_tlb_fill() is setting env->guest_phys_addr_fault in the second
->> stage error path.  The issue is that the function does not have enough
->> info to do so.  get_physical_address() sets guest_phys_addr_fault only
->> when we have a TRANSLATE_G_STAGE_FAIL, leaving it as zero for all other
->> cases.
->>
->> What we're doing in riscv_cpu_tlb_fill() is setting it again for almost
->> all second stage errors.  Commit  6c9a34424713 ("target/riscv: do not
->> set mtval2 for non guest-page faults") attempted to fix it but it fixed
->> only for PMP errors.  All other errors being thrown by
->> get_physical_address() are being interpreted as G_STAGE_FAIL errors that
->> would set mtval2/htval.
->>
->> Even if we change the existing PMP check for a G_STAGE_FAIL check the
->> code is still moot: guest_phys_addr_fault is already being set by
->> get_physical_address() for G_STAGE_FAIL errors, meaning we're just doing
->> the same thing twice.
->>
->> Let get_physical_address() be the only place where guest_phys_addr_fault
->> is set.
->>
->> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4955
->> Fixes: 36a18664bafc ("target/riscv: Implement second stage MMU")
->> Signed-off-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-> Reviewed-by: LIU Zhiwei <zhiwei_liu@linux.alibaba.com>
+> The implementation includes four components: instruction decodings,
+> translation functions, helper declarations and helper implementations.
 >
-> Zhiwei
+> Create trans_rvp.c.inc and define the GEN_SIMD_TRANS_* macros used by
+> the P extension instruction groups added in this and subsequent
+> patches. These macros provide common translation paths for checking
+> P extension availability and invoking helpers.
 >
->> ---
->>   target/riscv/tcg/cpu_helper.c        |   5 --
->>   tests/tcg/riscv64/system/meson.build |   5 ++
->>   tests/tcg/riscv64/test-htval-zero.S  | 114 +++++++++++++++++++++++++++
->>   3 files changed, 119 insertions(+), 5 deletions(-)
->>   create mode 100644 tests/tcg/riscv64/test-htval-zero.S
->>
->> diff --git a/target/riscv/tcg/cpu_helper.c 
->> b/target/riscv/tcg/cpu_helper.c
->> index 0689bb731e..7676132ddc 100644
->> --- a/target/riscv/tcg/cpu_helper.c
->> +++ b/target/riscv/tcg/cpu_helper.c
->> @@ -1835,11 +1835,6 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr 
->> address, int size,
->>                    * level exception
->>                    */
->>                   first_stage_error = false;
->> -                if (ret != TRANSLATE_PMP_FAIL) {
+> Update vxsat when a saturating operation overflows.
+>
+> Signed-off-by: Molly Chen <xiaoou@iscas.ac.cn>
+> ---
+>
+Hi, another report:
+vxsat CSR is used to track if any saturation has happened.
+In my local test, I used an RV64 CPU with MXL=2 (MXLEN=64) and:
+- UXL = 1 (UXLEN = 32)
+- MPP = 0 (mret will go to U-mode)
 
-Hmm, what about TRANSLTE_FAIL here? Invalid G-Stage PTE.
+Then, execute `psadd.b t2, t1, t0` in u-mode. The psadd.b is:
+- one byte per lane
+- signed, with maximum value of +127
 
-Zhiwei
+The qemu command is:
+qemu-system-riscv64 -machine virt -bios none \
+   -cpu rv64,x-p=true \
+   -nographic -kernel path/to/repro_psadd_b_uxl32.elf
 
->>
->> -                    env->guest_phys_fault_addr = (im_address |
->> -                                                  (address &
->> - (TARGET_PAGE_SIZE - 1))) >> 2;
->> -                }
->>               }
->>           }
->>       } else {
->> diff --git a/tests/tcg/riscv64/system/meson.build 
->> b/tests/tcg/riscv64/system/meson.build
->> index 3eec2cc6d0..8f6fcb3fb8 100644
->> --- a/tests/tcg/riscv64/system/meson.build
->> +++ b/tests/tcg/riscv64/system/meson.build
->> @@ -191,6 +191,11 @@ tests += {
->>       'cflags': cflags,
->>       'qemu_args': ['-cpu', 'max', qemu_args],
->>     },
->> +
->> +  'test-htval-zero.S': {
->> +    'cflags': cflags + ['-march=rv64gcvh'],
->> +    'qemu_args': ['-cpu', 'max', qemu_args],
->> +  },
->>   }
->>     if 'qemu-system-riscv64' in emulators
->> diff --git a/tests/tcg/riscv64/test-htval-zero.S 
->> b/tests/tcg/riscv64/test-htval-zero.S
->> new file mode 100644
->> index 0000000000..fd1f71e87d
->> --- /dev/null
->> +++ b/tests/tcg/riscv64/test-htval-zero.S
->> @@ -0,0 +1,114 @@
->> +/*
->> + * Test that we're *not* setting htval/mtval2 on G-stage
->> + * guest page faults.
->> + *
->> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
->> + * SPDX-License-Identifier: GPL-2.0-or-later
->> + */
->> +
->> +#define INST_GUEST_PAGE_FAULT    20
->> +
->> +#define hstatus_SPV    (1 << 7)
->> +#define hstatus_SPP    (1 << 8)
->> +
->> +.option norvc
->> +    .text
->> +    .global _start
->> +
->> +_start:
->> +    lla    t0, hs_trap
->> +    csrw    stvec, t0
->> +
->> +    /* Allow S-mode access through PMP.  */
->> +    li    t0, -1
->> +    csrw    pmpaddr0, t0
->> +    /* NAPOT, RWX.  */
->> +    li    t0, 0x1f
->> +    csrw    pmpcfg0, t0
->> +
->> +    /* Delegate faults to medeleg.  */
->> +    li      t0, (1 << INST_GUEST_PAGE_FAULT)
->> +    csrs    medeleg, t0
->> +
->> +    /*
->> +     * Set a mock G-stage translation to an empty root page
->> +     * table.  We want it to fault.
->> +     */
->> +    la    t0, gstage_root_pt
->> +    /* PPN */
->> +    srli    t0, t0, 12
->> +    /* Sv39x4 (8) */
->> +    li    t1, (8 << 60)
->> +    or    t0, t0, t1
->> +    csrw    hgatp, t0
->> +    hfence.gvma
->> +
->> +    /* GVA == GPA.  */
->> +    csrw    vsatp, zero
->> +
->> +    /*
->> +     * hstatus_SPV so sret enters virt mode V=1
->> +     * hstatus_SPP so sret enters VS-mode
->> +     */
->> +    li      t0, hstatus_SPV | hstatus_SPP
->> +    csrs    hstatus, t0
->> +
->> +    lla      t0, vs_payload
->> +    csrw    sepc, t0
->> +
->> +    sret
->> +
->> +vs_payload:
->> +    /* This should trigger a guest-page fault.  */
->> +    li      t0, 0x0
->> +    ld      t1, 0(t0)
->> +
->> +hs_trap:
->> +    csrr    s2, htval
->> +    bnez    s2, _fail
->> +
->> +    li    a0, 0
->> +    j    _exit
->> +
->> +_fail:
->> +    li    a0, 1
->> +    j    _exit
->> +
->> +trap:
->> +    # Any trap is a fail code 1
->> +    li    a0, 1
->> +
->> +# Exit code in a0
->> +_exit:
->> +    lla    a1, semiargs
->> +    li    t0, 0x20026    # ADP_Stopped_ApplicationExit
->> +    sd    t0, 0(a1)
->> +    sd    a0, 8(a1)
->> +    li    a0, 0x20    # TARGET_SYS_EXIT_EXTENDED
->> +
->> +    # Semihosting call sequence
->> +    .balign    16
->> +    slli    zero, zero, 0x1f
->> +    ebreak
->> +    srai    zero, zero, 0x7
->> +    j    .
->> +
->> +    .data
->> +
->> +    .balign    64
->> +cbo_step:
->> +    .word 0
->> +buffer:
->> +    .fill 64, 1, 0xa5
->> +
->> +    .balign    16
->> +semiargs:
->> +    .space    16
->> +
->> +
->> +# Root G-stage page table (16 KiB aligned for Sv39x4, zero-initialized)
->> +.section .bss
->> +    .align 14
->> +gstage_root_pt:
->> +    .space 16384
->> +
+Since UXLEN = 32, the computation on the upper 32 bits integer registers
+should not be observed by software. which includes the vxsat CSR
+mentioned above. That is, saturation happening in the upper 32 bits
+should not set vxsat. But for the current implementation, I made:
+- t0 = 0x7f000000_00000001
+- t1 = 0x7f000000_00000001
+The lower 32 bits do not saturate, whereas the upper 32 bits do. After
+this instruction, the vxsat is set, which should not happen:
+```
+mstatus      = 0x0000000900000000
+vxsat_before = 0x0000000000000000
+t2           = 0x0000000000000002
+vxsat_after  = 0x0000000000000001
+```
+
+Then, I cleared the upper 32 bits and ran it again:
+```
+mstatus      = 0x0000000900000000
+vxsat_before = 0x0000000000000000
+t2           = 0x0000000000000002
+vxsat_after  = 0x0000000000000000
+```
+
+Hope this helps.
+
+Regards,
+Chen
 
