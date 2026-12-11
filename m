@@ -1,86 +1,85 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CF28606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0A47606A31D
 	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 23:43:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=T4Xea0Bw
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=s0tr2x6g
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xcAFs-0004CC-EF; Fri, 11 Dec 2026 18:42:24 -0500
+	id 1xcAFu-0004Em-BW; Fri, 11 Dec 2026 18:42:26 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xcAFp-0004BH-Sw
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 18:42:21 -0500
-Received: from mail-pj1-x102e.google.com ([2607:f8b0:4864:20::102e])
+ id 1xcAFr-0004C2-Ar
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 18:42:24 -0500
+Received: from mail-pj1-x1030.google.com ([2607:f8b0:4864:20::1030])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xcAFg-0005T5-A4
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 18:42:17 -0500
-Received: by mail-pj1-x102e.google.com with SMTP id
- 98e67ed59e1d1-3b402824d07so963183a91.1
- for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 15:42:11 -0800 (PST)
+ id 1xcAFp-0005U2-CI
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 18:42:23 -0500
+Received: by mail-pj1-x1030.google.com with SMTP id
+ 98e67ed59e1d1-3b40f4d4b5dso657306a91.1
+ for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 15:42:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797032530; x=1797637330; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797032535; x=1797637335; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=gYnaKom8Uy34dzSFYhrOZZxHuZ8Mj38byaep/B9CyFw=;
- b=T4Xea0BwNG0VBpOkM/VZyFTq6DDtKMp1U9dmg1Pv60oNOEvheuCVqzu17hDNqJ3Lij
- h0ZsPzv0xTCI9oVEtByRJcIsfd13nW6+3odxg8f5ch34IKqjX/tXtaaOawtTro/Cjf1I
- 99hPh+5g2/YUFwHSPywimCEOEc+neDMgsyEsEwr4O/ALXnh+aj80zzw38dyR4rtKImpf
- aKJixI6w0BZpsgesZ1+tc8ozHbTNxLf6fa+oAdu8X2Y/HnXQqqfdeRLIj4Rh+mB4avLx
- QxFCTCCH1Ddxro/hTpPwiftLPnMRAS5opQrXzWWlHj2kQUemilT+PHMImVB+zPUFFIBD
- SzCg==
+ bh=2CCXYkGlorhs6ymuNz08gm6fpCmWUZu5FhVkfes3zyc=;
+ b=s0tr2x6g1sQNDLHikrFRHwQ4T3WTqRF+qs9SHFPgNpHgz/p4WdtbidoPKgLr+WuFu9
+ YzksJYXlDBCr8Nzzu78eqejyI4fuG3qphQeg0reUUiRWvGQn7RrtXgSYlw7SVhqQYVby
+ zfxddpqEkO310MuseR55wHzIdtAmDaPusbZcAQ6XbEuXzdxXsQstQ4GZH24oeUCkGOI2
+ jc9Bn6mtSrpcHCjE0c6RCVVwM2wiLgr/JAp4feLqYeUNnN1jNmkcqObY9aDznEmbe5gH
+ RRBmPOgQcfbDABe9hTmKbp+Di9ITk2m41wkcYmDWkB6AciFuTadUzXoP9XefPexjYIc8
+ G2tg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797032530; x=1797637330;
+ d=1e100.net; s=20260707; t=1797032535; x=1797637335;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
  :cc:subject:date:message-id:reply-to:content-type;
- bh=gYnaKom8Uy34dzSFYhrOZZxHuZ8Mj38byaep/B9CyFw=;
- b=ekx0/A/n5RxwJGt7/cmox0I4p8oQgTvpvh7w4IKPaI3Daih82rhsi7bIVFCCWhtAAQ
- Q+pIsxIXHomXuE/39NzIrZxoyFG+wrl2khglNnKqug84SXfmj42ANBE8D3Sn3INNlSem
- jwjYVi/zgujtxzEKvza3OxRep/xOS29PoapJBchu3iNE5CQKF9aNvpvgM6KFPuwEdrPx
- nTtzDmbBgEfHcKMS8Uzk1qqjTWt/u0l5KTylu08pBJktuucMb8pDPvYOLnygD+yPxCyk
- KZta3xCCt7znQmm42tXJL90GGMCmeFhEzYBL3rqmDTe7Nr8a3sR6X4ogW4C3mQAmw+By
- 9fJw==
-X-Gm-Message-State: AB4q+uFyJFMTnSjZ94F6D/mm0CkndgeSf82o8EHSM9oTbyYXo9iEUZHp
- AK382eQxfFtdqibf+77tMr9tTCbi+VI1OjywJH6mZ7beuzFzvVa+DdOvlnUCERrrdZcnJKOBHpA
- s3U8G
-X-Gm-Gg: AZFdTZc8raYsIYYROJ0H+i93ukDYCooDpkJftK0GX76NTEiFyHSaDadlKjiAQG6Q8dP
- FUxPQwekf2RAWojbe0bJu59XNa+pzC9+F4SB/XiT6bW+UTPiUNHqrveqON9RvV+i/WOQ4u2Y2TB
- o+l57gtR7I139pr8nqSjs2wLX5PkRe2raCY1Hu3/TiTQ77Qng7s3HnnJhROUlsH+/lWYW+OYWNH
- H3IK/F5Iu+7Iv/DMYYmcM15R0dgPi6c2fSwSL3+5bCA18QjYLIKcWsEVCQiOzngUbwSospwX7W3
- zF8uorbJf+YarLg/gnPFO2fKEjTikbRXdwNcL3OKdQgMMCdDAGtR0ThBIQlJ9YL3gnxzWYiBAFH
- E7bsq1P8WWmqwb0Ytiipb+HqVXvbFDvM7Ec3J/A/QoUTvCIus6JDalUH/SWdWR/9eTFuI0Eeqao
- H7Z+Yau7Jt94jb6K6xvCCSOM6ss1BoAHqHI4sYIpPnSbEOFO4wH26/VMBPDgMCOg2GouKeyzLL0
- GvPk/ayna6T7tFS7wlIPFTAGsxvRMKySYtQ8KiFCdm55i6GPeVoYv4HU/2TemWLsTd5OtUdiDEs
- 2CwarwDZY9aN6Q6XQgYQtUDxSpaJnzm4tFz0I02YTpddt2Rkvb0C6w/5vEfG478XFK6oijLA
-X-Received: by 2002:a17:90b:4d84:b0:3ab:a3ee:33ad with SMTP id
- 98e67ed59e1d1-3b8e05bf148mr144824a91.22.1797032530146; 
- Fri, 11 Dec 2026 15:42:10 -0800 (PST)
+ bh=2CCXYkGlorhs6ymuNz08gm6fpCmWUZu5FhVkfes3zyc=;
+ b=O5LIYiukvL5TRxaAPW6cM8gJIqUjSt0DIPW/GD90H/5s1Fhhz9HJoulV/QpCUPlCfx
+ jMkYzFOL/dY0jLYKm+jy77+0JRmDDLYI/haDPY0VndwPIzy1AlDT75PHjYpSTR5xwCr+
+ wHHce+aMkytEbfxnRRf1sug/jQt46zyNG6t78X9DRT+LS0xg/mdo6VHPxSne+Hc0Quof
+ cO4rRIR6a34bzDLgOLRj/1/r5m7So62VzcnaOt+EFoWHSdx8TpiwhN+Lm9ZzM5ZehVLW
+ cqntfk1BQ2BDb3HBR40xUlofM7phqGosknTxk8Z94X/ldQkW5EfOZJsJinwdJqKmX4IN
+ 5CJg==
+X-Gm-Message-State: AB4q+uGOOIBXVKMvekZ2MSvdbyupX7VpGsOHOM2Uiu3c+034tez3LzdM
+ KSli9kNOoH+tf16XJejH6AaK+NObe0tWs9VZ2n9kzRpNvkQ0li2eh6b2TN3XTrwqjAXO3hbIauD
+ 0f7Ns
+X-Gm-Gg: AZFdTZfKP1g89blnQrzc1t98hvJO1Hi6LpU0QaAsNSYRD3W+xNRAMA7GWydaX755yul
+ 5y2xQkxubuVtJI50NtYXvfttUQWr7MPPIEyk3eQlfCyI2uPpkhF61dAo/LiyK+yOshIFcDVJWs/
+ cqJxJmB8KBj6bbPvbyiv91W4FB2/k8e/s176dCRvQqSJs6aazjXmDEhWs1jurAlJZHKvNrqEj2P
+ 6t4KZNbecbhF7HbIUp/1ga3s4Wr19ysv3EgyW/q3y6zlWMkH8tZrPIGmwBKhHnVkVJ77ZM4XhCV
+ MxFidhc6qYpGdxxdSj5WQhfPLqHuVoKMML2wwn/pTlM1H+BJZjbB3WOcK9hns6VlkLUIA7gkaz0
+ 3VBkqc7Es7PKfNr+a3lO3b7SgQfzRF99vcOly7qqO/pBoR1nrkJrwR3TAZW1tLG8uV8bT4uWgJ/
+ gNHFfwBDL4QetQ/xS2SkMWcagYut9cP/FWWN5W7VUEaWclXfy/g6yI4QEMIqXWZDFDWEH34kvZV
+ xaZod2IL3sCGiDtb9j7iTqWmQpFwkWG9K5M174qrTIcFpG+E6fPjlRmQBytNtKVBhY3fl3OE1E2
+ CRdehMSbthkJT4fVleexDsoZl5jcEfKrcaj/h+0GbAENjRwvj8HJAkHAro5X5X2q37Go27hW
+X-Received: by 2002:a17:90b:528a:b0:3a8:545a:9e87 with SMTP id
+ 98e67ed59e1d1-3b8ba7ea0ccmr3456393a91.15.1797032534567; 
+ Fri, 11 Dec 2026 15:42:14 -0800 (PST)
 Received: from stoup (n114-77-82-54.mas2.nsw.optusnet.com.au. [114.77.82.54])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b8bf488d69sm5653043a91.6.2026.12.11.15.42.08
+ 98e67ed59e1d1-3b8bf488d69sm5653043a91.6.2026.12.11.15.42.13
  for <qemu-devel@nongnu.org>
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 11 Dec 2026 15:42:09 -0800 (PST)
+ Fri, 11 Dec 2026 15:42:14 -0800 (PST)
 From: Richard Henderson <richard.henderson@linaro.org>
 To: qemu-devel@nongnu.org
-Subject: [PATCH v3 01/51] util/interval-tree: Introduce
- interval_tree_free_nodes
-Date: Sat, 12 Dec 2026 10:41:12 +1100
-Message-ID: <20261211234202.2345016-2-richard.henderson@linaro.org>
+Subject: [PATCH v3 03/51] accel/tcg: Split out tlbfast_{index,entry}
+Date: Sat, 12 Dec 2026 10:41:14 +1100
+Message-ID: <20261211234202.2345016-4-richard.henderson@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261211234202.2345016-1-richard.henderson@linaro.org>
 References: <20261211234202.2345016-1-richard.henderson@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::102e;
- envelope-from=richard.henderson@linaro.org; helo=mail-pj1-x102e.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1030;
+ envelope-from=richard.henderson@linaro.org; helo=mail-pj1-x1030.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -106,103 +105,51 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Provide a general-purpose release-all-nodes operation, that allows
-for the IntervalTreeNode to be embeded within a larger structure.
+Often we already have the CPUTLBDescFast structure pointer.
+Allows future code simplification.
 
 Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
 ---
- include/qemu/interval-tree.h | 11 +++++++++++
- common-user/selfmap.c        | 13 +------------
- util/interval-tree.c         | 20 ++++++++++++++++++++
- 3 files changed, 32 insertions(+), 12 deletions(-)
+ accel/tcg/cputlb.c | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/include/qemu/interval-tree.h b/include/qemu/interval-tree.h
-index 25006debe8..d90ea6d17f 100644
---- a/include/qemu/interval-tree.h
-+++ b/include/qemu/interval-tree.h
-@@ -96,4 +96,15 @@ IntervalTreeNode *interval_tree_iter_first(IntervalTreeRoot *root,
- IntervalTreeNode *interval_tree_iter_next(IntervalTreeNode *node,
-                                           uint64_t start, uint64_t last);
+diff --git a/accel/tcg/cputlb.c b/accel/tcg/cputlb.c
+index b56b3f1728..71417fc640 100644
+--- a/accel/tcg/cputlb.c
++++ b/accel/tcg/cputlb.c
+@@ -102,20 +102,28 @@ static inline uint64_t tlb_addr_write(const CPUTLBEntry *entry)
+     return tlb_read_idx(entry, MMU_DATA_STORE);
+ }
  
-+/**
-+ * interval_tree_free_nodes:
-+ * @root: root of the tree
-+ * @it_offset: offset from outermost type to IntervalTreeNode
-+ *
-+ * Free, via g_free, all nodes under @root.  IntervalTreeNode may
-+ * not be the true type of the nodes allocated; @it_offset gives
-+ * the offset from the outermost type to the IntervalTreeNode member.
-+ */
-+void interval_tree_free_nodes(IntervalTreeRoot *root, size_t it_offset);
++static inline uintptr_t tlbfast_index(CPUTLBDescFast *fast, vaddr addr)
++{
++    return (addr >> TARGET_PAGE_BITS) & (fast->mask >> CPU_TLB_ENTRY_BITS);
++}
 +
- #endif /* QEMU_INTERVAL_TREE_H */
-diff --git a/common-user/selfmap.c b/common-user/selfmap.c
-index 139dae15e8..1c65f5880a 100644
---- a/common-user/selfmap.c
-+++ b/common-user/selfmap.c
-@@ -134,23 +134,12 @@ IntervalTreeRoot *read_self_maps(void)
-  * @root: an interval tree
-  *
-  * Free a tree of MapInfo structures.
-- * Since we allocated each MapInfo in one chunk, we need not consider the
-- * contents and can simply free each RBNode.
-  */
- 
--static void free_rbnode(RBNode *n)
--{
--    if (n) {
--        free_rbnode(n->rb_left);
--        free_rbnode(n->rb_right);
--        g_free(n);
--    }
--}
--
- void free_self_maps(IntervalTreeRoot *root)
++static inline CPUTLBEntry *tlbfast_entry(CPUTLBDescFast *fast, vaddr addr)
++{
++    return fast->table + tlbfast_index(fast, addr);
++}
++
+ /* Find the TLB index corresponding to the mmu_idx + address pair.  */
+ static inline uintptr_t tlb_index(CPUState *cpu, uintptr_t mmu_idx,
+                                   vaddr addr)
  {
-     if (root) {
--        free_rbnode(root->rb_root.rb_node);
-+        interval_tree_free_nodes(root, offsetof(MapInfo, itree));
-         g_free(root);
-     }
- }
-diff --git a/util/interval-tree.c b/util/interval-tree.c
-index 53465182e6..663d3ec222 100644
---- a/util/interval-tree.c
-+++ b/util/interval-tree.c
-@@ -639,6 +639,16 @@ static void rb_erase_augmented_cached(RBNode *node, RBRootLeftCached *root,
-     rb_erase_augmented(node, &root->rb_root, augment);
+-    uintptr_t size_mask = cpu_tlb_fast(cpu, mmu_idx)->mask >> CPU_TLB_ENTRY_BITS;
+-
+-    return (addr >> TARGET_PAGE_BITS) & size_mask;
++    return tlbfast_index(cpu_tlb_fast(cpu, mmu_idx), addr);
  }
  
-+static void rb_node_free(RBNode *rb, size_t rb_offset)
-+{
-+    if (rb->rb_left) {
-+        rb_node_free(rb->rb_left, rb_offset);
-+    }
-+    if (rb->rb_right) {
-+        rb_node_free(rb->rb_right, rb_offset);
-+    }
-+    g_free((void *)rb - rb_offset);
-+}
- 
- /*
-  * Interval trees.
-@@ -870,6 +880,16 @@ IntervalTreeNode *interval_tree_iter_next(IntervalTreeNode *node,
-     }
+ /* Find the TLB entry corresponding to the mmu_idx + address pair.  */
+ static inline CPUTLBEntry *tlb_entry(CPUState *cpu, uintptr_t mmu_idx,
+                                      vaddr addr)
+ {
+-    return &cpu_tlb_fast(cpu, mmu_idx)->table[tlb_index(cpu, mmu_idx, addr)];
++    return tlbfast_entry(cpu_tlb_fast(cpu, mmu_idx), addr);
  }
  
-+void interval_tree_free_nodes(IntervalTreeRoot *root, size_t it_offset)
-+{
-+    if (root && root->rb_root.rb_node) {
-+        rb_node_free(root->rb_root.rb_node,
-+                     it_offset + offsetof(IntervalTreeNode, rb));
-+        root->rb_root.rb_node = NULL;
-+        root->rb_leftmost = NULL;
-+    }
-+}
-+
- /* Occasionally useful for calling from within the debugger. */
- #if 0
- static void debug_interval_tree_int(IntervalTreeNode *node,
+ static void tlb_window_reset(CPUTLBDesc *desc, int64_t ns,
 -- 
 2.53.0
 
