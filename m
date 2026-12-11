@@ -1,90 +1,91 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91B77606A31D
-	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 22:10:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2C02606A31A
+	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 22:16:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=CTzGtK24
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=AhvXDwrz
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xc8os-0001yN-8U; Fri, 11 Dec 2026 17:10:26 -0500
+	id 1xc8tu-0003nx-Gg; Fri, 11 Dec 2026 17:15:38 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xc8op-0001x9-0P
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 17:10:23 -0500
-Received: from mail-dy1-x1330.google.com ([2607:f8b0:4864:20::1330])
+ id 1xc8tr-0003nZ-Sf
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 17:15:35 -0500
+Received: from mail-pj1-x1035.google.com ([2607:f8b0:4864:20::1035])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xc8om-00063l-Kr
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 17:10:22 -0500
-Received: by mail-dy1-x1330.google.com with SMTP id
- 5a478bee46e88-3282db206d3so2965254eec.0
- for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 14:10:17 -0800 (PST)
+ id 1xc8tn-0005mX-V7
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 17:15:34 -0500
+Received: by mail-pj1-x1035.google.com with SMTP id
+ 98e67ed59e1d1-3b8b7bc139fso508385a91.0
+ for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 14:15:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797027016; x=1797631816; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797027330; x=1797632130; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:to:subject:user-agent:mime-version:date:message-id
- :from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=qPrQC5tMmpoHoGKUs+ezQhvy/m0pPEe6vSQaoC3QjJ4=;
- b=CTzGtK24RpoYaFZMyv8A1Onmb3nx7jhpj2T95zm/+HRV7l46d/jgVhG/ZnnoqQQb0C
- 6qqx9qsslteFuvsEuE6Q8kEJneMcDTrnStKRvw0ePOvbBWMFFMD6xuAo/j+e8/c4tk3j
- nVFJlyR9vr+bWrcJZDRFPNCfyuY1zfMJ7uWQ3hMdiwFQNDg+/qyy37Ouk5AiOjymmag3
- x0bjjExYMjtiPt7XpkqpmbBrbND45Yic7LV/Pt3a1pkOA8OuhOG7mDnq+LKZ6ThoJbDD
- CYyrfPjgmEzD5B5UV2IYzjWNZyzAZ9cbcFT72J4dZ3t3L4ou0i/qDoQQ04NlsNEdpGDv
- 9+0Q==
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=iGicBFPXrTLOeFUwFy0HURXnFDbderxZc8hD27p8tn0=;
+ b=AhvXDwrzRqfXwf51BpQpU4F5LXWBEmpbkkJ3hien7QEqDnX87epmzKyuKgV1tYD0Nu
+ RMVxSRfY5Ev5Kths63vU87f3xd3H3dWWxvKaa3N3Shemqx8NHmF4j2NKeVV/QP/u+qsV
+ t4uHB36bGqMIvgOO1zfRIATpte4S2RSMOhoxb+0EhwB3xNQ21dStebkYI860CUcbTyPE
+ 6cufmHSk/E0cgUjQs7i8ITO8GW8Bg8EjzYSnyP8SShcAr3pkgk5yWe9+azbC+aHUjHoO
+ eYBiz6ihiMvc2jBJvLTGdF4url26CCemWqzbh8oFlrAVB4+V3DkWjvAp8LSqDCjidbQg
+ Bl/w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797027016; x=1797631816;
+ d=1e100.net; s=20260707; t=1797027330; x=1797632130;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:to:subject:user-agent:mime-version:date:message-id
- :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=qPrQC5tMmpoHoGKUs+ezQhvy/m0pPEe6vSQaoC3QjJ4=;
- b=rhZAGInOMey1h6vH5SUbmBo8GiLgZzduaZjLdJMaB8poxEDRyy/uIhi0qpSLtC862R
- 91rF0aUy+2UaHJzKz6PO5n9oGQuGlHYK/Mv+ipkRnGGy+ILts5KqWcmUvvmq8xAGuuMs
- O6QfnQmXOjfIOmSc/NFqerPzJBYuEbRXHhS6Umvftv/CcGf+dLGTi/s9oJgHkC7UZvoO
- QYVQzr8bux0YZRBPJVYi9iZ5EHRPki7bNgquWqJfm2KTeBKk3ySDb+prTPCtEnuK5zz0
- r5axkH915+0L5qqA8SQsZrsN3bLvqhOrQQMZErnrI+rMtVW+POqvUcHdpYWG4LwamAIu
- 8joQ==
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=iGicBFPXrTLOeFUwFy0HURXnFDbderxZc8hD27p8tn0=;
+ b=wjFnvtFtDdJb01eac+/5wyOnRNqALR8MJ5Xhwkbw1VRhhBcRnfdx152ELta7yy1FH1
+ VukFINZn6wa650vWAjnpU7/Uy/9Djvg6wXifOcusXe625LxT/JCv0af2TLNOibfz3Px2
+ o5+KBdSzoJBvvyR09qKrZZwZi8n21jCoX5n4R+kFqsFEf/eldh8TpVkbFUzFZJ4QX+jD
+ SKXEBxjs50eNv+2Rkl+Nv9fNGFbGan+EgoZlGNBnTgRI0eA3zVYA1X8RKbovdGqbNa/y
+ GZEw2HGdp2ULi3ZNrVFhh/sxRNmLl6eAKuWQgnsL45WpAmkv/yxezuS7idx1rw1w3GNV
+ V9GQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErEWrQlnCKbrcj/qZ5n/nBePE33jBcB8ao17ytPkubSPG5V1P744BYYjHrrGgA6cjLKm4XPKaxzpx91K@nongnu.org
-X-Gm-Message-State: AB4q+uElyzR3Rm0sISlqO0BahLCrXasEMnCaMdwz/j7R2FBw7eR6gNwG
- SrD4t4IoICKudHJwiYv7u7HAA6jijcaJKr1QIAQCjj4lzrsiqJDJspKYdgrgD0lCoOQ=
-X-Gm-Gg: AZFdTZf3xtamhXK7f8swle8FEVBk8p0XS0FRu6E0uCrCIbUozmXuk2o1AF+97Hg7gfq
- rnx1r1DWpS+SIobLaCVjW31Fz1A/QVT0YHS7kBfrWayEHZMJiRtsltnk7OY7+xGCbuVe1sUPKPz
- WTu6CT7/79zDxtGhT7BXz4neLI6EP9yA6BS+7s91JrUt1+YZ+Tce6PfWAx4uOzY6HFGMtMeGyjh
- 8Y/vOvaw1XJbKJo7JFMXF6mcTkQ2G2lVVrV2gtlYmRNXjZO7t/ll9p+HyxPJff6NhIYb0ZpC0K8
- TxQgmWO9OOaMtZAHrjDauRVW1Tnqi7I53FyPoRzs+sZX1a8mxtqzF/zGCZ5KnyFPOcf4apsvzMN
- wHi0Cvs8R36nbdC5YtmkCTAMeo0DQuLPVJZDZHGT4XfgIF+6144B32hNnWB87iMAWQRX7mmo5gp
- 54MmGuIGjqtc/wbDS31oZbYIBwGGcmwarHdHPUNhE6c4MsYnlqZ32B0ClO4n3Bna2I8nlNvQGem
- MG2zat4LEnmuVKa8YKsksQQHW4uY8FGhua/TlQPQmDLDgwWCBG0jjkckQ5ovjL4euA3/t64uWwu
- 6K+7yBk5eQXnVGo06IsSO+nJ+W/OyFgRTiCMz9Iq1UbK+xc0SnZ0N03TFlDrjnEtMooMxYcmjus
- DpnZVtjFc
-X-Received: by 2002:a05:7300:cd87:b0:387:3d9a:d2d4 with SMTP id
- 5a478bee46e88-389e35f3692mr4159163eec.19.1797027015957; 
- Fri, 11 Dec 2026 14:10:15 -0800 (PST)
+ AL+hErF9a6Yl/5PwK2CTFc5StgGvw3mwd9Qlro6A+2GkHtn6BoiFAEmmpTs2GeqvnJB5h5JUFrUEQozQR3x+@nongnu.org
+X-Gm-Message-State: AB4q+uExBaiVGRZuW09iADRX9agVVubxgAfY4kpFiEtb8mwju6L4Jz2S
+ Qr0mhrpf9Ln8O7JPGu92AjFcfdhTSp0272FnWlT4tc+Wwue0HSh56+zT8hgOU1Za0zM=
+X-Gm-Gg: AZFdTZeAdL4y9m+ft1vlZ+Goe322LZe7pWugWkkggbN7kD0NYr293fGgB66sY+L6oE1
+ 0WJesHdRco8G/7XZbSpQMH74peC0+vum0Ws07Q9GF9WAFRp1TUyDgbLH8vV36hj5fV7Khkf87re
+ aM/mHo43CustpH8PIKBHqDr7lPTiCWtU+bnpprbNm1tCm+XTE1Flf/OG2fEiZ11oq75Iqm4eXiM
+ 8bSWDLHeH1bRv2TtaAEkjlc9YA+1foE8/wRugjuBs0GdKJYR5Pd88oZw5Gce25sgVUoUb0JePJ8
+ aqy0JO+GK7WpiVS2wptTvqyKjsTEt0C5hf6bjGeOpOl0x0wYiR9NJeRFAqFWV136jWRBNXhzcXM
+ ZlgVlQVazutiLiJMe7sKsay0N8ajDH0kp1kJVdLHsaOp8twyqixo0n5RQ89cXsBT7WWR2+gAdS4
+ hxscGQ6MDip+HogEkrBnZAhNOpmyCPT3RMOMBd7wRWphXxRkm2rjjnXH3P0Kd8stpX2tkv8TcJg
+ MsWn53jlX1Dr/j2AOBDTSGpmGLEbQynMfy3SpWCrTfCklkqeRYbudgUemHdAsz+aTfNKOMuy6tt
+ oARXA79o3AlX6/ZO9ni1blrwHOIi53GhAFbrixY7aYTYcBPewUBRmPOwhC5dcv3rAmiQ0RaIjJR
+ TlNpHP4Zx
+X-Received: by 2002:a17:90b:52cd:b0:3b3:7759:d2da with SMTP id
+ 98e67ed59e1d1-3b8e03e65a2mr28620a91.5.1797027329759; 
+ Fri, 11 Dec 2026 14:15:29 -0800 (PST)
 Received: from [192.168.0.15] (n114-77-82-54.mas2.nsw.optusnet.com.au.
  [114.77.82.54]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-389f39599acsm1440643eec.18.2026.12.11.14.10.13
+ 98e67ed59e1d1-3b8bf08f04asm5387886a91.12.2026.12.11.14.15.27
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Fri, 11 Dec 2026 14:10:15 -0800 (PST)
-Message-ID: <f9ff51d4-bfb5-45de-8c1c-d44570c07d3b@linaro.org>
-Date: Sat, 12 Dec 2026 09:10:07 +1100
+ Fri, 11 Dec 2026 14:15:29 -0800 (PST)
+Message-ID: <cc2df565-ea91-4cb5-a36c-a62a27ba73f9@linaro.org>
+Date: Sat, 12 Dec 2026 09:15:23 +1100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] tcg/optimize: Use 256b integers in `TempOptInfo`
-To: ash <tnuha@proton.me>, qemu-devel@nongnu.org
-References: <20261206-simd_arith_transfer_functions-v1-0-2d603dfa8678@proton.me>
- <20261206-simd_arith_transfer_functions-v1-1-2d603dfa8678@proton.me>
+Subject: Re: [PATCH] target/arm: Make FMAXP, FMINP UNDEF when SVE2 is not
+ implemented
+To: Solomon Tan <root@wjsota.com>, qemu-devel@nongnu.org
+Cc: qemu-arm@nongnu.org, peter.maydell@linaro.org
+References: <20261207173529.4422-1-root@wjsota.com>
 From: Richard Henderson <richard.henderson@linaro.org>
 Content-Language: en-US
-In-Reply-To: <20261206-simd_arith_transfer_functions-v1-1-2d603dfa8678@proton.me>
+In-Reply-To: <20261207173529.4422-1-root@wjsota.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1330;
- envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x1330.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1035;
+ envelope-from=richard.henderson@linaro.org; helo=mail-pj1-x1035.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -106,42 +107,29 @@ Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/7/26 14:19, ash wrote:
-> Signed-off-by: Ashton Hunt<tnuha@proton.me>
-> ---
->   tcg/optimize.c | 75 +++++++++++++++++++++++++++++++++++-----------------------
->   1 file changed, 45 insertions(+), 30 deletions(-)
+On 12/8/26 04:35, Solomon Tan wrote:
+> According to the Arm A-profile A64 Instruction Set Architecture,
+> the SVE2 FMAXP and FMINP instructions should be decoded as UNDEF if
+> neither FEAT_SVE2 nor FEAT_SME is implemented.
 > 
-> diff --git a/tcg/optimize.c b/tcg/optimize.c
-> index a518707887..d9621583de 100644
-> --- a/tcg/optimize.c
-> +++ b/tcg/optimize.c
-> @@ -38,13 +38,15 @@ typedef struct MemCopyInfo {
->       TCGType type;
->   } MemCopyInfo;
->   
-> +typedef unsigned _BitInt(256) BitInfo;
-> +
->   typedef struct TempOptInfo {
->       TCGTemp *prev_copy;
->       TCGTemp *next_copy;
->       QSIMPLEQ_HEAD(, MemCopyInfo) mem_copy;
-> -    uint64_t z_mask;  /* mask bit is 0 if and only if value bit is 0 */
-> -    uint64_t o_mask;  /* mask bit is 1 if and only if value bit is 1 */
-> -    uint64_t s_mask;  /* mask bit is 1 if value bit matches msb */
-> +    BitInfo z_mask;  /* mask bit is 0 if and only if value bit is 0 */
-> +    BitInfo o_mask;  /* mask bit is 1 if and only if value bit is 1 */
-> +    BitInfo s_mask;  /* mask bit is 1 if value bit matches msb */
->   } TempOptInfo;
->   
+> The feature test for these two became aa64_sme_or_sve when
+> DO_ZPZZ_AH_FP was removed. FADDP, FMAXNMP and FMINNMP next to them
+> still use aa64_sme_or_sve2.
+> 
+> Fixes: cc80ed3524824 ("target/arm: Remove DO_ZPZZ_AH_FP from translate-sme.c")
+> Signed-off-by: Solomon Tan<root@wjsota.com>
+> ---
+>   target/arm/tcg/translate-sve.c | 4 ++--
+>   1 file changed, 2 insertions(+), 2 deletions(-)
 
-Why do you think you need this?
+Oops,
 
+Reviewed-by: Richard Henderson <richard.henderson@linaro.org>
 
 r~
 
