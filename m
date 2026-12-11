@@ -1,33 +1,32 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62512606A325
-	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 17:43:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 086B5606A329
+	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 17:44:01 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xc4e8-0001ka-14; Fri, 11 Dec 2026 12:43:04 -0500
+	id 1xc4eq-0002f0-NE; Fri, 11 Dec 2026 12:43:52 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <zakinko@snowrabbit.org>)
- id 1xc4e3-0001jB-GT; Fri, 11 Dec 2026 12:42:59 -0500
+ id 1xc4eO-0002Ah-0I; Fri, 11 Dec 2026 12:43:22 -0500
 Received: from bambi.snowrabbit.org ([182.48.54.220])
  by eggs.gnu.org with esmtp (Exim 4.90_1)
  (envelope-from <zakinko@snowrabbit.org>)
- id 1xc4e0-0007Sf-Po; Fri, 11 Dec 2026 12:42:59 -0500
+ id 1xc4eL-0001L7-Ky; Fri, 11 Dec 2026 12:43:19 -0500
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
- id 12EE2C92FA; Sat, 12 Dec 2026 02:42:53 +0900 (JST)
-Message-ID: <cover.1797010849.git.zakinko@snowrabbit.org>
+ id 12AD2C937E; Sat, 12 Dec 2026 02:43:16 +0900 (JST)
+Message-ID: <cover.1797010864.git.zakinko@snowrabbit.org>
 From: Showta Ishizaki <zakinko@snowrabbit.org>
-Date: Sat, 12 Dec 2026 02:41:04 +0900
-Subject: [PATCH 00/10] target/ppc: MSR[HV] for the 970, POWER5+ and POWER7
+Date: Sat, 12 Dec 2026 02:41:15 +0900
+Subject: [PATCH 0/3] target/ppc: mfsr and mtsr on the 64-bit bridge
 To: qemu-ppc@nongnu.org
 Cc: qemu-devel@nongnu.org, Nicholas Piggin <npiggin@gmail.com>,
  Harsh Prateek Bora <harshpb@linux.ibm.com>,
  Chinmay Rath <rathc@linux.ibm.com>, Glenn Miles <milesg@linux.ibm.com>,
  Fabiano Rosas <farosas@suse.de>, Laurent Vivier <lvivier@redhat.com>,
- Paolo Bonzini <pbonzini@redhat.com>,
- Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>, zakinko@snowrabbit.org
+ Paolo Bonzini <pbonzini@redhat.com>, zakinko@snowrabbit.org
 Received-SPF: pass client-ip=182.48.54.220;
  envelope-from=zakinko@snowrabbit.org; helo=bambi.snowrabbit.org
 X-Spam_score_int: -18
@@ -53,70 +52,48 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-The 970, POWER5+ and POWER7 models leave MSR[HV] out of their
-msr_mask, so 'sc 1' on any of them trips the assertion in
-powerpc_set_excp_state(). On a 970, -M none with 'sc 1' at 0 is
-enough to see it.
+On a CPU with an SLB, mfsr and mfsrin always read 0, and mtsr leaves
+QEMU's TLB alone. NetBSD and OpenBSD/macppc on a 970 save and restore
+Open Firmware's segment registers with these around every firmware
+call, so they hang right after the boot loader hands over.
 
-I ran into this while bringing up NetBSD and OpenBSD on a G5 model.
-Apple's 970 runs with MSR[HV] set, and the firmware and kernels
-expect it.
+The first patch stops mtsr from taking the L bit into the VSID, the
+second makes mfsr return what mtsr stored, as Power ISA 2.02 Book
+III 9.1 has it, and the third flushes the TLB when mtsr changes an
+entry, as slbie does. The new qtest runs on -M none with a 970; with
+any of the three code changes reverted it fails on the value it
+reads back.
 
-The bit itself comes in patches 7 and 8. POWER7 has a patch of its
-own because it changes what a TCG pseries guest sees: without
-HFLAGS_HV, SDR1, the time base writes, the LPCR and tlbsync are no
-longer available to the guest, as is already the case on POWER8.
-The same holds for 970 and POWER5+ pseries guests in patch 7.
+Based-on: <cover.1797010849.git.zakinko@snowrabbit.org>
 
-Patches 1-4 make the paths the bit opens follow Power ISA 2.02 for
-the 970 and POWER5+: the interrupt endianness, the External
-interrupt, LPES (held in HID4 on the 970), and HSRR0/1, HSPRG0/1
-and hrfid. Patch 5 starts mac99's 970 in hypervisor state under
-TCG, as pnv does for its cores, and patch 6 creates the HDEC timer
-only for CPUs that can take its interrupt. Patch 9 sets MSR[HV] on
-the interrupts that Figure 35 of 2.02 marks for LPES1=0.
+The test enters hypervisor state with 'sc 1', which needs the
+MSR[HV] series, and both series add to the same lines of
+MAINTAINERS and tests/qtest/meson.build.
 
-The HID4 bits follow the 970MP User's Manual and Linux, with LPES0
-as bit 0; the 970FX manual's table disagrees with itself there.
+Showta Ishizaki (3):
+  target/ppc: Keep mtsr's L bit out of the 64-bit bridge's VSID
+  target/ppc: Read the 64-bit bridge's segment registers with mfsr
+  target/ppc: Flush the TLB when mtsr changes a 64-bit bridge segment
 
-The new ppc-hv-test covers patches 1-3 and 7-9; patch 10 adds the
-cases for 1 and 2. With the code changes of any of those reverted
-and the test kept, it fails. Each commit builds without warnings
-on master (7223ad1), and check-qtest-ppc64 and check-qtest-ppc
-show no new failures.
-
-Not modelled for the 970: HDEC, HRMOR, and RMLR/RMOR/LPID.
-
-Showta Ishizaki (10):
-  target/ppc: Clear MSR[LE] on hypervisor interrupts before POWER8
-  target/ppc: Take the 970's External interrupt as Power ISA 2.02 has it
-  target/ppc: Carry the 970's LPES from HID4 into the LPCR
-  target/ppc: Give the 970 and POWER5+ HSRR0/1, HSPRG0/1 and hrfid
-  hw/ppc/mac_newworld: Run the 970 in hypervisor state as Apple's do
-  hw/ppc: Create the HDEC timer only for CPUs with LPCR[HDICE]
-  target/ppc: Give the 970 and POWER5+ their MSR[HV]
-  target/ppc: Give POWER7 its MSR[HV]
-  target/ppc: Set MSR[HV] on interrupts when LPES1=0 before ISA 2.06
-  tests/qtest/ppc-hv-test: Cover LE and External interrupt changes
-
- MAINTAINERS               |   1 +
- hw/ppc/mac_newworld.c     |  14 ++
- hw/ppc/ppc.c              |   8 +-
- target/ppc/cpu.h          |  15 +-
- target/ppc/cpu_init.c     |  79 ++++---
- target/ppc/excp_helper.c  |  55 ++++-
- target/ppc/helper.h       |   1 +
- target/ppc/machine.c      |   6 +
- target/ppc/mmu-hash64.c   |  24 ++
- target/ppc/spr_common.h   |   1 +
- target/ppc/translate.c    |   6 +
- tests/qtest/meson.build   |   1 +
- tests/qtest/ppc-hv-test.c | 476 ++++++++++++++++++++++++++++++++++++++
- 13 files changed, 650 insertions(+), 37 deletions(-)
- create mode 100644 tests/qtest/ppc-hv-test.c
+ MAINTAINERS                      |   1 +
+ target/ppc/mmu_helper.c          |  28 +++-
+ tests/qtest/meson.build          |   1 +
+ tests/qtest/ppc-bridge-sr-test.c | 211 +++++++++++++++++++++++++++++++
+ 4 files changed, 236 insertions(+), 5 deletions(-)
+ create mode 100644 tests/qtest/ppc-bridge-sr-test.c
 
 
 base-commit: 7223ad1c9ba358d5ead37c5b536061dfe2b3257c
+prerequisite-patch-id: 41ce98240754a3f76a32285466af7fe1f4c04433
+prerequisite-patch-id: 206424cf65cef37724978eb2b73b68555715c189
+prerequisite-patch-id: e49f32081b8630139f27e301ace2aad70dc7ee7d
+prerequisite-patch-id: 8d2a4e5a47ac8ce56fc46b8269d04b08edd13ccc
+prerequisite-patch-id: ad673983a3b17b8c18a983b4c75c8f08ee63bdc8
+prerequisite-patch-id: aaf65da773889c42468d5e008548fe2ce6720369
+prerequisite-patch-id: dbbce6f58ade71b6834fa1d894f407e59dc005f5
+prerequisite-patch-id: bb322e7fa2deadbb20268449f8f023853289bc0f
+prerequisite-patch-id: 4a843d4775fe5dab8eea53713d562b01eaac0d00
+prerequisite-patch-id: df71ebbc255196ac07765f3bc2ba7b984cc46627
 -- 
 2.54.0 (Apple Git-157)
 
