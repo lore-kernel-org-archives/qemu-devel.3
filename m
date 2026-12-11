@@ -1,144 +1,148 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CD07606A33C
-	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 13:16:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0DFD606A6A9
+	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 13:17:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZJHY+BHs;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NrB//8g0
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oBLiAsI1;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aFRTPhjF
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xc0TV-00017d-2Y; Fri, 11 Dec 2026 08:15:49 -0500
+	id 1xc0Um-0001dj-4P; Fri, 11 Dec 2026 08:17:08 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xc0TR-00013f-LZ
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 08:15:46 -0500
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+ id 1xc0UX-0001XM-3j
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 08:17:02 -0500
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xc0TO-0006hh-Ae
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 08:15:45 -0500
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+ id 1xc0UU-0004AO-UL
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 08:16:52 -0500
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BB8p8mK1473757
- for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 13:15:38 GMT
+ 6BB8pW1e3513085
+ for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 13:16:48 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- Qc2XbMXSIA+fdKeAECyEZWbk2FkquYc+tElFgt1IJdc=; b=ZJHY+BHsX+JZWQ8B
- C84nQc+ynrWzMn0mFghGo7i3Dcr/pxoHXLuqI9Kyw9Hug6x8nD1ZiE+BlxN6JMaH
- B00kxdBWMRd8a6g+XKBmH1vFKLuqAzlTAvxA9aisNNMPT7GR/RLXdZaVV629I3yy
- J6wB+bzR9Ez3KQ1MF31DWUGoJiIyApicrwsxRc5VsMxfJ8LoI/7MyftDKBJcYJxR
- 1ituS7nliJoOjAJrrI0n6/j5flbY8XU09sdv+ktfg4vbNApn001QrMzlUJnRZgkH
- SvWxxK2vjfJ4PNyKWlXNO1ZeqgaPOnTA/Pgiifm/2Pul4nRsUjlNV6JRh68BqC2q
- IaJQ4A==
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com
- [209.85.160.197])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbtf1cep-1
+ LCH208qdPy8W2q36jBttOeCvzR1nub/ucwPwe4aEn7E=; b=oBLiAsI18Q5yZJB3
+ BXsLYCS39PydX54OIQsXYadvc+nw7iXBIIH3tPCbr90eKnS8zOyvh9Tt82Xoosx1
+ yoSsiwFK7s0oJuDkafZxx4qwQmMYDZ8M9TXsQLbS4bg46psCPGe2j9EEGQ4ge7hH
+ ynT/YO8dUqAJCH9tgtxfQA/GLm+qlX83V/3kha59Wc+ZtUIEIjMXA1T5TyxmPaRj
+ vCpdJmCo/Xn00CIwLHN+lMJVPksMnS3Hct90rIM64pE6VmZc8QcNlRAYhMrjVNZG
+ R0QLwwB4dRvJzqNbuuIWj87MpToGUtPbGyrTe2gvPeL9tJKMa2n5Cag+ZrWh3wJ7
+ YHmhRQ==
+Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com
+ [209.85.219.71])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg2hdbcqt-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 13:15:37 +0000 (GMT)
-Received: by mail-qt1-f197.google.com with SMTP id
- d75a77b69052e-55db3f05536so27986631cf.3
- for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 05:15:37 -0800 (PST)
+ for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 13:16:48 +0000 (GMT)
+Received: by mail-qv1-f71.google.com with SMTP id
+ 6a1803df08f44-921dfb7ca12so17697356d6.1
+ for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 05:16:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796994937; x=1797599737; darn=nongnu.org;
+ d=oss.qualcomm.com; s=google; t=1796995008; x=1797599808; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=Qc2XbMXSIA+fdKeAECyEZWbk2FkquYc+tElFgt1IJdc=;
- b=NrB//8g0rhdz2yT4dzG/WFPxcYw6xvaalhe/IRikiT12w7/K9Ny3Ogp0v8exr0Uyn4
- 1sZ4gtqni3vMt8W5GnUiSU6xsUZyvUyNoZGXgUZgJFOaZsNZ2Wq1sJwarREK25BdFZtn
- YmtZZxIKjBiaNzJ5PWevM52N4iHDNGkKncjZrGyjlqYutsz3ygqbgIWLL/+mywSPfaJP
- mqphRvexE5+AjU0RLXoqncgNpQfyt66txwPv/N8VQO7Qa6moRV8/cZMpp0eF6lYsJiGM
- hL7oFGbVlAeyGICAVh2j74S+8KsUINlr6J+2sJ+EhgawxZcpezRrhK+9eKZQCOhYlOXp
- 1HjQ==
+ bh=LCH208qdPy8W2q36jBttOeCvzR1nub/ucwPwe4aEn7E=;
+ b=aFRTPhjF/qaXh3HuXGHcAWBCOj0vU71Xfk4rzyDDaLepe2TdiEibC7ZtdjRMj031H0
+ uj6ji24zOW3VRzJhQ6HfZfkUWXoVLbdcqNSZJcYwwPZTOmKZkkU4pmqMoe5i02EARBJK
+ BmlyvFSk9fvsO+n0TQk1VlwqRWWWQ9gojfnJ75M+iWLSiZYU4vYzDoUbxrRUH+pXDm3X
+ RBSjFTsfQXmdTs7DyTe4Bn5bAhIHHOAsUy0A6Sq9WgZcqiLxBhtEX1w717B0KoKVPXrJ
+ K1C2qgSoh6EsbMK3epf0Mzm0iI9MCH+jib6FMVDVnFklbcJIs0FxUnHFzgP9PRRb7JaW
+ C3Ig==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796994937; x=1797599737;
+ d=1e100.net; s=20260707; t=1796995008; x=1797599808;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=Qc2XbMXSIA+fdKeAECyEZWbk2FkquYc+tElFgt1IJdc=;
- b=pQo6ees3mGwM1V3CHkztZL9uyiP36wWLx8Jrrgsitu5XTuOxqq2nPLalp+4s3E9/di
- 13sPGB84cn52gsBQ++1+QyrHSgRNkL0uGMvdHdhIPCj7RTGC+k/HqL/BgJTyfBd2ZpF7
- iya25HtkPbjK7sJKwRP/HXaxSK974zh6b8jyImZ5HIby+3VswYwJnXSjqBPyoDg9FwNu
- snQBKWdpsS8s9hE/+Wz/SCKWJhFx+AA/dDq/HfCFgySHX8oOQ7zQF3/maJRhjiQDrD/k
- WaT+avgqoy3XAao29fqQUvpSzFTabHPJV2utqrdHGCOlgoMwRz6VJH8kNQmEJZbe+OHL
- ixWA==
+ bh=LCH208qdPy8W2q36jBttOeCvzR1nub/ucwPwe4aEn7E=;
+ b=JGojd1AhxfKUNl+COLpKJnSTjC6qbV6fwlkdt2CEf8ekMUuXSfOeKhZbK0PmlqOu2A
+ hJ7IKwbuLoW36nbb+TwH8DbwjLstnuWJIFU3x8Y7NwtSU4XvxysjH2lFrRAqlHtrFE6O
+ ekOnI4NAcOv89TmQY2rW1oFZ5CeeRykydL25Zy13SXVwFt7o53hJmpt0g2deKw/jfDke
+ lhUGt9ewcc9S9WzzoigkqQTPtkzpYSRzL43+nLwz0gylxKD4aCBRRI5XCLJ6jE9fSO+5
+ DBYteboSkR/5TQZ6czqNew7TCq/F5BwSqep1wwK0wGv03S3vXHyAqRjXuKmlikQZyn5t
+ ev8g==
 X-Forwarded-Encrypted: i=1;
- AL+hErEZF9YTOkvBRdok84y9LXnjR0RXMakc2FQRbFMkdgg66bHeN8cJv+TityRn4Q0AArUXV1bn08e+bxjV@nongnu.org
-X-Gm-Message-State: APuU4Z8SjujjaX/6xD81+SOFeEC2idOvtHHl/CVmQ8X0CTFvr4PyWcg0
- /KV+FfY/mjmFI5kk8/pen1/5bfke6Yh5mrZIXyUmlFtZnmtPt9oJMKnSR9dW8Hp8vlT+Avfb7Ej
- mFKG2YyAoHEQ7Gh652OA6z0FkaHJ+cO301DJDYtHfWDKs192UhUghpRgoAw==
-X-Gm-Gg: AZFdTZdb0lGXZiHk1npyLYB0i9NQUVcXUx3Ihg8KQk+Er1R5eECVt8lavFOdc/QdlBp
- tKBiX9QgZ4ILTbwVkZKW9jOaOHiYaNXQ3iC382zff420k4RD6n0F9eeOnPltEc+8tRAUaC3fDYZ
- 1NfCgeyE/1D15oSNDxhzbBN8re699VHYbycOKJ072bAfi6gdbAgpVhjsp9do/Fzo5lDxKUeVdum
- mrjGZ1a0SGZ1eeLPC48Jz1OCXLfxQOSQy7WA0cR6oRD8tdEAPGldIPH0kElfjEnTIRH1Nac4e+a
- bVCpv+wQWn4Ut8tHUnLjCRQ9P2XAU3bieXOLTSa9dOOehHWNRApY4my+g/R16DXDJzidU6ugiEN
- gmZeQ7bxzf5A0kuYi0oMQXbY9+dqao+EuCuGtY5mVxAKgqGU81A2vOJV9g/tETk1PkvORUIyZJ8
- BWs2qujWge/A==
-X-Received: by 2002:a05:620a:290a:b0:948:e2fc:177a with SMTP id
- af79cd13be357-94ae6eced64mr344535185a.60.1796994936431; 
- Fri, 11 Dec 2026 05:15:36 -0800 (PST)
-X-Received: by 2002:a05:620a:290a:b0:948:e2fc:177a with SMTP id
- af79cd13be357-94ae6eced64mr344526585a.60.1796994935629; 
- Fri, 11 Dec 2026 05:15:35 -0800 (PST)
+ AL+hErGnTOrt3NUOrGzhTnr1qumeToS770/jZVn01ysznF3Ry8FQq5GS6NgyowAfftgOX6jKe3z2DWjdDg+C@nongnu.org
+X-Gm-Message-State: AB4q+uF2AR2uiP5YYno3+iG+hb5ZigMmwdhcmJKG5eIgPonbqnWOPRL7
+ doR6OnrHpVtJSOxiSuBzFLI5Y95U0M8MfVJlqd3JwNpuTrlnVx3J3vxK9yzREhM51K/MQHvUldZ
+ l4Rf61Q/WcNLeqULBejLMZdXYwiGlf83/3KhS4F8YpQMm0Sgid7+ZPaFTHQ==
+X-Gm-Gg: AZFdTZeQqnLw8DANJ33vAalvQJz0r27xgq10mR50pwjt+DibZ8+SuYWvz2BaCWwEwz4
+ 1ATH5MtoKLDhSS0DDlEz4J56d5yqb3rFEjSXvU/DSKJilg7Mm1ErjZKq81qXZ1RQqhZbNNbQBAl
+ NEDjGWYc2Sxz7/HPkVNPCUMVjWvYrr9t8zpr92f+merdjOc4T9TbakfE1a88Pwe+rKL0zdBGbZv
+ eZRML0BK7icqEcNKUpUxCr0VgWc7j6n6KodZeJcqIFW97OfuFcvmbkT6gv7BpgLkaR1KvQlY8DS
+ cgF01fnqTdf1i7NdFRoHGyvTPVHObr707k1oXOwGMQ7h9gnmEkMPtChTfFvvW1egEy39cu+sjtm
+ g0zmwQeABpAAvfBt/pnmP4A9c1qsY1JC9aYWs7XamWbicRCgGsNRFqmpnQZ1IoCOefDumMhc39H
+ 50FAkPan2Ymg==
+X-Received: by 2002:a05:6214:29ee:b0:923:c0f3:772d with SMTP id
+ 6a1803df08f44-923e589dd1fmr35075506d6.37.1796995007243; 
+ Fri, 11 Dec 2026 05:16:47 -0800 (PST)
+X-Received: by 2002:a05:6214:29ee:b0:923:c0f3:772d with SMTP id
+ 6a1803df08f44-923e589dd1fmr35074736d6.37.1796995006233; 
+ Fri, 11 Dec 2026 05:16:46 -0800 (PST)
 Received: from [192.168.68.101] ([152.234.122.120])
  by smtp.gmail.com with ESMTPSA id
- af79cd13be357-94ae50f0892sm232287785a.35.2026.12.11.05.15.33
+ 6a1803df08f44-923e3e95b8dsm21408236d6.9.2026.12.11.05.16.43
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Fri, 11 Dec 2026 05:15:35 -0800 (PST)
-Message-ID: <de04a531-188b-4b70-b12f-f095c483cfed@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 10:15:31 -0300
+ Fri, 11 Dec 2026 05:16:45 -0800 (PST)
+Message-ID: <d1b95b7d-eb04-446a-8ab7-05f475ad9b08@oss.qualcomm.com>
+Date: Fri, 11 Dec 2026 10:16:42 -0300
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] hw/riscv: fix IOTINVAL.GVMA for nested translation
-To: Dmitry Kokorev <domestos48@mail.ru>, qemu-devel@nongnu.org
+Subject: Re: [PATCH v1 13/38] target/riscv: rvv: Implement Zvfwdota16bf
+ instruction
+To: Max Chou <max.chou@sifive.com>, qemu-devel@nongnu.org,
+ qemu-riscv@nongnu.org
 Cc: Palmer Dabbelt <palmer@dabbelt.com>,
- Alistair Francis <alistair.francis@wdc.com>, Weiwei Li
- <liwei1518@gmail.com>, Liu Zhiwei <zhiwei_liu@linux.alibaba.com>,
- Chao Liu <chao.liu@processmission.com>,
- Fabiano Rosas <farosas@suse.de>, Laurent Vivier <lvivier@redhat.com>,
- Paolo Bonzini <pbonzini@redhat.com>,
- "open list:RISC-V TCG CPUs" <qemu-riscv@nongnu.org>
-References: <20261129081534.437370-1-domestos48@mail.ru>
+ Alistair Francis <Alistair.Francis@wdc.com>,
+ Aurelien Jarno <aurelien@aurel32.net>,
+ Peter Maydell <peter.maydell@linaro.org>,
+ =?UTF-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>,
+ Weiwei Li <liwei1518@gmail.com>, Liu Zhiwei <zhiwei_liu@linux.alibaba.com>,
+ Chao Liu <chao.liu@processmission.com>
+References: <20261201160100.1911581-1-max.chou@sifive.com>
+ <20261201160100.1911581-14-max.chou@sifive.com>
 From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 Content-Language: en-US
-In-Reply-To: <20261129081534.437370-1-domestos48@mail.ru>
+In-Reply-To: <20261201160100.1911581-14-max.chou@sifive.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA1MiBTYWx0ZWRfXyDnBwyuOQGyy
- 8QYA6sjC5GgV+VXze0guRTTHolkHq9pAKsZggV/GsExlS0O+EuxGhXCA7W66U1SLwTJ6JWh5u+1
- krzK4b4jFkSOTIxcACRe3YgjO982skg=
-X-Proofpoint-ORIG-GUID: WwXhjFiiEPgaws70QqqOy07PsUr6ZhIm
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA1MiBTYWx0ZWRfXxLFt7CmZRl3o
- njfNkMQGWC+nNr88ooJ6B5c7kIAWlBANGfvZ0OyRbkgI0HG6GjsqeuaSBoDh5TUpWo/WP7RMSP/
- wgmCH59HY+QEvKU/pjCDlwoX0F6ZubUeHEtVO0VO+IvQRVWFF3BPgnN0kYAWInFMQerUdpe64/6
- c5fE3uSnbv4fD4wI2fA74kHJ6Hep2k9NW5pi1+o8a4udslNAfKB6gzlhaMf+qm+vYn6Riqn3xVy
- y4FoWP84djXfOnw0FQYZwJPEjcrWEq1EtqMPd2WNEKuD2pfqaNkIz9iuT8PvsqiLtMZ6smlvgHm
- Hlj0qv0sUddczUCPpFgkymu9CUTM7P5a/W8QHuX7pYz3H7FIfQZlA0oFGorBR8bmHA6WUpFqvnk
- HTV94zHsNdzXJP3sv0N9HJmvsjzdJrItg6df36jgaUsWA8etK4YS5pnJccBr/BTk0khh0AQN9WK
- 5avax+SDOFa6TBDYaKg==
-X-Proofpoint-GUID: WwXhjFiiEPgaws70QqqOy07PsUr6ZhIm
-X-Authority-Analysis: v=2.4 cv=AOscPQt4 c=1 sm=1 tr=0 ts=6b1bf779 cx=c_pps
- a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=swK/HRN2wW4+tyxzpb2Cew==:17
+X-Proofpoint-GUID: 5j6e9eYMPiCdZ_F5xaE0dTQhP00332KX
+X-Authority-Analysis: v=2.4 cv=RYUFmFtv c=1 sm=1 tr=0 ts=6b1bf7c0 cx=c_pps
+ a=UgVkIMxJMSkC9lv97toC5g==:117 a=swK/HRN2wW4+tyxzpb2Cew==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=p0WdMEafAAAA:8 a=RgBw9RmQAAAA:8 a=QRbWs0Ksye3dlkT5XXcA:9 a=QEXdDO2ut3YA:10
- a=a_PwQJl-kcHnX1M80qC6:22
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=FRSEYCzRAAAA:8 a=pFyQfRViAAAA:8 a=EUspDBNiAAAA:8 a=HEIHqTYH2p8Bl3rUUkAA:9
+ a=QEXdDO2ut3YA:10 a=1HOtulTD9v-eNWfpl4qZ:22 a=H4N_Y-AU75W7NKDNhZlT:22
+ a=oJz5jJLG1JtSoe7EL652:22
+X-Proofpoint-ORIG-GUID: 5j6e9eYMPiCdZ_F5xaE0dTQhP00332KX
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA1MiBTYWx0ZWRfX7fl0wwwCXbjI
+ 8pUyuPOJ2FdK4SyG/jhCIwxlO/ao523+XKnuxwaJ6fbTdNAsd2ZcE+JC1y4n3sv2XJGCzCmPo1i
+ WILcDqSI7ORahjk2wPDYoEz1dpXd6aGV2nqnaQJoH+FQo9pGLhpoVgJ/Mv79Hd89Q9lEALTP+0k
+ m44+qLX3sqBn3nAybFXgEbmQeqZ/aMcaMo+CyEq4jpze96CslYKS8e59DkGO8XeagCGGVymfIMX
+ RJk2UAQ6sEZ1CG/pBbk+z3rrTY62YOuexp7IHV0yXYjOO7qOlinJTfPMbChiz7q9c+zibI3MNxL
+ fIQ6IV9Gml2oOyOmO5oK8oav1XFerIZH87pb5z5jaY/+949oFwIowSsIulwLQnUOY6sBneJI79q
+ bg0S6/5YXBPVBhhWiRZd5FSTdd4BKA4Cup+oneaZmQfH3MbB6tDYLMwE7NtFCSNTN3sEz1re6Xf
+ Zo7bDFCegRz06K52thw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA1MiBTYWx0ZWRfX5+4KWvn6aU9x
+ 2nqF4Zja7pVB0TCxmOoLzlhzdkexzE+TRlk6BhMH4X1cT4Nu/QC/ttSIMbLkn5T1Xz9Tf1nc6RH
+ +7PhhexqUsPdh3Tm+wN+eIIYlO1DObo=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 spamscore=0 phishscore=0 priorityscore=1501 impostorscore=0
- lowpriorityscore=0 malwarescore=0 adultscore=0 clxscore=1015 bulkscore=0
+ phishscore=0 lowpriorityscore=0 malwarescore=0 bulkscore=0 clxscore=1015
+ impostorscore=0 adultscore=0 suspectscore=0 priorityscore=1501 spamscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110052
-Received-SPF: pass client-ip=205.220.168.131;
- envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
+Received-SPF: pass client-ip=205.220.180.131;
+ envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
@@ -157,424 +161,176 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-13.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNWANTED_LANGUAGE_BODY,USER_AGENT_SANE_1
 	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
 
-On 11/29/2026 5:15 AM, Dmitry Kokorev wrote:
-> The IOTINVAL.GVMA command with GV=1 and AV=1 expects a Guest Physical
-> Address to invalidate cache entries. But the IOATC cache only stores
-> IOVA and the final physical address, not the GPA in between. So when
-> QEMU tries to match the GPA from the command, it compares it against
-> IOVA in the cache, which never matches. The cache entry stays valid,
-> and DMA keeps using the old physical address even after the guest
-> updates its G-stage page tables. This is issue #3574.
+On 12/1/2026 1:00 PM, Max Chou wrote:
+> Implement the vfwdota.vv instruction from the Zvfwdota16bf extension.
+> This instruction computes a dot product between two BF16 vectors,
+> accumulating into an FP32 scalar in vd[0].
 > 
-> The fix adds a GPA field to the cache entry. For nested translation,
-> the GPA is saved when switching from S-stage to G-stage. For G-stage
-> only translation, the GPA is just the IOVA since they are the same.
-> Now IOTINVAL.GVMA with GV=1 and AV=1 matches entries by GSCID and
-> GPA instead of IOVA. The invalidation applies to both VG and VN tags,
-> so both G-stage only and nested entries are cleared. IOTINVAL.VMA
-> still uses IOVA as before.
-
-Hmmm what if we have a VN case with a VS stage remap?  Let's say that we have
-a VS leaf PTE with gpa "A".  IOMMU translates that to SPA "P".  The cache
-entry will be:
-
-{iova=X, gpa=A, phys=P, tag=VN}
-
-Later on the hypervisor remaps P to a new page with gpa "B".  IOTINVAL will
-have GV=1,AV=1,ADDR=B.  Down there we would do:
-
-iot->gpa == B,  But iot->gpa = A, so we won't invalidate the entry.
-
-Can't we just invalidate everything if GV=1,AV=1, i.e. handle it as if
-GV=1,AV=0?  The spec doesn't forbid over invalidation of entries, at least
-afaik, and carrying additional entries can eventually lead to an IOT cache
-flush in riscv_iommu_iot_update().  Or maybe we're okay with leaving these
-entries in the cache because the invalidation cost for a valid entry is
-bigger than doing a full cache flush ...
-
-
-One more thing:
-
-> 
-> A new test `gvma-nested` sets up nested translation, runs DMA to fill
-> the cache, changes the G-stage page table so the same GPA points to a
-> new physical address, sends IOTINVAL.GVMA with GV=1 and AV=1, then
-> runs DMA again and checks that the new physical address is used.
-> 
-> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/3574
-> Signed-off-by: Dmitry Kokorev <domestos48@mail.ru>
+> Reviewed-by: Chao Liu <chao.liu@processmission.com>
+> Tested-by: Chao Liu <chao.liu@processmission.com>
+> Signed-off-by: Max Chou <max.chou@sifive.com>
 > ---
->   hw/riscv/riscv-iommu.c         |  88 +++++++++++++-----------
->   tests/qtest/iommu-riscv-test.c | 118 +++++++++++++++++++++++++++++++++
->   2 files changed, 168 insertions(+), 38 deletions(-)
+
+Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+
+>   target/riscv/helper.h                       |  3 +
+>   target/riscv/insn32.decode                  |  3 +
+>   target/riscv/tcg/insn_trans/trans_rvv.c.inc | 23 ++++++
+>   target/riscv/tcg/vector_helper.c            | 79 +++++++++++++++++++++
+>   4 files changed, 108 insertions(+)
 > 
-> diff --git a/hw/riscv/riscv-iommu.c b/hw/riscv/riscv-iommu.c
-> index 0e6970773a..74c5234bff 100644
-> --- a/hw/riscv/riscv-iommu.c
-> +++ b/hw/riscv/riscv-iommu.c
-> @@ -56,19 +56,20 @@ struct RISCVIOMMUSpace {
->   };
+> diff --git a/target/riscv/helper.h b/target/riscv/helper.h
+> index db3ff132fa5..a234ad5da22 100644
+> --- a/target/riscv/helper.h
+> +++ b/target/riscv/helper.h
+> @@ -1393,6 +1393,9 @@ DEF_HELPER_6(vqwdotas_vv_b, void, ptr, ptr, ptr, ptr, env, i32)
+>   DEF_HELPER_6(vqwdotau_vv_h, void, ptr, ptr, ptr, ptr, env, i32)
+>   DEF_HELPER_6(vqwdotas_vv_h, void, ptr, ptr, ptr, ptr, env, i32)
 >   
->   typedef enum RISCVIOMMUTransTag {
-> -    RISCV_IOMMU_TRANS_TAG_BY,  /* Bypass */
-> -    RISCV_IOMMU_TRANS_TAG_SS,  /* Single Stage */
-> -    RISCV_IOMMU_TRANS_TAG_VG,  /* G-stage only */
-> -    RISCV_IOMMU_TRANS_TAG_VN,  /* Nested translation */
-> +    RISCV_IOMMU_TRANS_TAG_BY = 0,  /* Bypass */
-> +    RISCV_IOMMU_TRANS_TAG_SS = 1,  /* Single Stage */
-> +    RISCV_IOMMU_TRANS_TAG_VG = 2,  /* G-stage only */
-> +    RISCV_IOMMU_TRANS_TAG_VN = 3,  /* Nested translation */
->   } RISCVIOMMUTransTag;
+> +/* Zvfwdota16bf - BF16 dot product */
+> +DEF_HELPER_6(vfwdota_vv, void, ptr, ptr, ptr, ptr, env, i32)
+> +
+>   /* SiFive Custom int8 Matrix-Multiply */
+>   DEF_HELPER_5(sf_vqmaccu_4x8x4, void, ptr, ptr, ptr, env, i32)
+>   DEF_HELPER_5(sf_vqmacc_4x8x4, void, ptr, ptr, ptr, env, i32)
+> diff --git a/target/riscv/insn32.decode b/target/riscv/insn32.decode
+> index b8a5d0567b1..d800ad99451 100644
+> --- a/target/riscv/insn32.decode
+> +++ b/target/riscv/insn32.decode
+> @@ -1101,3 +1101,6 @@ vwabdau_vx    111110 . ..... ..... 100 ..... 1010111 @r_vm
+>   # *** Zvqwdota8i/Zvqwdota16i Integer Dot-Product Extension ***
+>   vqwdotau_vv  100110 . ..... ..... 000 ..... 1110111 @r_vm
+>   vqwdotas_vv  100111 . ..... ..... 000 ..... 1110111 @r_vm
+> +
+> +# *** Zvfwdota16bf BF16 Dot-Product Extension ***
+> +vfwdota_vv  100100 . ..... ..... 001 ..... 1110111 @r_vm
+> diff --git a/target/riscv/tcg/insn_trans/trans_rvv.c.inc b/target/riscv/tcg/insn_trans/trans_rvv.c.inc
+> index dc794d13b7a..f0eb749e48b 100644
+> --- a/target/riscv/tcg/insn_trans/trans_rvv.c.inc
+> +++ b/target/riscv/tcg/insn_trans/trans_rvv.c.inc
+> @@ -4176,3 +4176,26 @@ static bool vext_vqwdota_check(DisasContext *s, arg_rmrr *a)
 >   
->   /* Address translation cache entry */
->   struct RISCVIOMMUEntry {
-> -    RISCVIOMMUTransTag tag;     /* Translation Tag */
-> -    uint64_t iova:44;           /* IOVA Page Number */
-> -    uint64_t pscid:20;          /* Process Soft-Context identifier */
-> +    RISCVIOMMUTransTag tag:2;   /* Translation Tag */
-
-
-I don't mind this change but I prefer if you make it on a separated patch before
-this one.  I suppose the idea here is to spare some bytes in the cache entry (an
-enum occupies 4 bytes I guess, now it would be just 2 bits).  That's fair, but
-it doesn't have much to do with the invalidate fix and should be another patch.
-
-
-Thanks,
-Daniel
-
->       uint64_t phys:44;           /* Physical Page Number */
->       uint64_t gscid:16;          /* Guest Soft-Context identifier */
-> +    uint64_t iova:44;           /* IOVA Page Number */
-> +    uint64_t pscid:20;          /* Process Soft-Context identifier */
-> +    uint64_t gpa:44;            /* Guest Physical Page Number */
->       uint64_t perm:2;            /* IOMMU_RW flags */
->   };
->   
-> @@ -279,7 +280,7 @@ static hwaddr riscv_iommu_napot_page_mask(hwaddr ppn, hwaddr addr, hwaddr *out)
->    * @return   : success or fault cause code.
->    */
->   static int riscv_iommu_spa_fetch(RISCVIOMMUState *s, RISCVIOMMUContext *ctx,
-> -    IOMMUTLBEntry *iotlb)
-> +    IOMMUTLBEntry *iotlb, hwaddr *gpa)
->   {
->       IOMMUAccessFlags trans_perm = IOMMU_NONE;
->       dma_addr_t addr, base;
-> @@ -563,6 +564,7 @@ static int riscv_iommu_spa_fetch(RISCVIOMMUState *s, RISCVIOMMUContext *ctx,
->   
->               /* Continue with G-Stage translation? */
->               if (!pass && en_g) {
-> +                *gpa = PPN_DOWN(base);
->                   pass = G_STAGE;
->                   addr = base;
->                   base = gatp;
-> @@ -1646,7 +1648,6 @@ static gboolean riscv_iommu_iot_inval_gscid_pscid(gpointer key,
->   }
->   
->   /* GV: 1 AV: 1 PSCV: 0 GVMA: 0 */
-> -/* GV: 1 AV: 1 GVMA: 1 */
->   static gboolean riscv_iommu_iot_inval_gscid_iova(gpointer key,
->                                                    gpointer value,
->                                                    gpointer data)
-> @@ -1658,6 +1659,18 @@ static gboolean riscv_iommu_iot_inval_gscid_iova(gpointer key,
->              iot->iova == arg->iova;
->   }
->   
-> +/* GV: 1 AV: 1 GVMA: 1 */
-> +static gboolean riscv_iommu_iot_inval_gscid_gpa(gpointer key,
-> +                                                gpointer value,
-> +                                                gpointer data)
-> +{
-> +    RISCVIOMMUEntry *iot = (RISCVIOMMUEntry *) value;
-> +    RISCVIOMMUEntry *arg = (RISCVIOMMUEntry *) data;
-> +    return iot->tag == arg->tag &&
-> +           iot->gscid == arg->gscid &&
-> +           iot->gpa == arg->gpa;
+>   GEN_ZVDOTA_INT_TRANS(vqwdotau_vv, vext_vqwdota_check)
+>   GEN_ZVDOTA_INT_TRANS(vqwdotas_vv, vext_vqwdota_check)
+> +
+> +#define GEN_ZVDOTA_FP_TRANS(NAME, CHECK)                 \
+> +static bool trans_##NAME(DisasContext *s, arg_rmrr *a)   \
+> +{                                                        \
+> +    if (CHECK(s, a)) {                                   \
+> +        gen_set_rm(s, RISCV_FRM_DYN);                    \
+> +        return opivv_trans(a->rd, a->rs1, a->rs2, a->vm, \
+> +                           gen_helper_##NAME, s);        \
+> +    }                                                    \
+> +    return false;                                        \
 > +}
 > +
->   /* GV: 1 AV: 1 PSCV: 1 GVMA: 0 */
->   static gboolean riscv_iommu_iot_inval_gscid_pscid_iova(gpointer key,
->                                                          gpointer value,
-> @@ -1702,17 +1715,10 @@ static void riscv_iommu_iot_update(RISCVIOMMUState *s, RISCVIOMMUEntry *iot)
->   }
->   
->   static void riscv_iommu_iot_inval(RISCVIOMMUState *s, GHRFunc func,
-> -    uint32_t gscid, uint32_t pscid, hwaddr iova, RISCVIOMMUTransTag transtag)
-> +                                  RISCVIOMMUEntry *key)
->   {
-> -    RISCVIOMMUEntry key = {
-> -        .tag = transtag,
-> -        .gscid = gscid,
-> -        .pscid = pscid,
-> -        .iova  = PPN_DOWN(iova),
-> -    };
-> -
->       qemu_mutex_lock(&s->iot_lock);
-> -    g_hash_table_foreach_remove(s->iot_cache, func, &key);
-> +    g_hash_table_foreach_remove(s->iot_cache, func, key);
->       qemu_mutex_unlock(&s->iot_lock);
->   }
->   
-> @@ -1739,6 +1745,7 @@ static int riscv_iommu_translate(RISCVIOMMUState *s, RISCVIOMMUContext *ctx,
->       bool enable_pid;
->       bool enable_pri;
->       hwaddr phys = 0;
-> +    hwaddr gpa = PPN_DOWN(iotlb->iova);
->       int fault;
->   
->       riscv_iommu_hpm_incr_ctr(s, ctx, RISCV_IOMMU_HPMEVENT_URQ);
-> @@ -1776,7 +1783,7 @@ static int riscv_iommu_translate(RISCVIOMMUState *s, RISCVIOMMUContext *ctx,
->       riscv_iommu_hpm_incr_ctr(s, ctx, RISCV_IOMMU_HPMEVENT_TLB_MISS);
->   
->       /* Translate using device directory / page table information. */
-> -    fault = riscv_iommu_spa_fetch(s, ctx, iotlb);
-> +    fault = riscv_iommu_spa_fetch(s, ctx, iotlb, &gpa);
->   
->       if (!fault && iotlb->target_as == &s->trap_as) {
->           /* Do not cache trapped MSI translations */
-> @@ -1797,6 +1804,7 @@ static int riscv_iommu_translate(RISCVIOMMUState *s, RISCVIOMMUContext *ctx,
->           iot->pscid = get_field(ctx->ta, RISCV_IOMMU_DC_TA_PSCID);
->           iot->perm = iotlb->perm;
->           iot->tag = transtag;
-> +        iot->gpa = gpa;
->           qemu_mutex_lock(&s->iot_lock);
->           riscv_iommu_iot_update(s, iot);
->           qemu_mutex_unlock(&s->iot_lock);
-> @@ -2014,11 +2022,14 @@ static void riscv_iommu_process_cq_tail(RISCVIOMMUState *s)
->               bool gv = !!(cmd.dword0 & RISCV_IOMMU_CMD_IOTINVAL_GV);
->               bool av = !!(cmd.dword0 & RISCV_IOMMU_CMD_IOTINVAL_AV);
->               bool pscv = !!(cmd.dword0 & RISCV_IOMMU_CMD_IOTINVAL_PSCV);
-> -            uint32_t gscid = get_field(cmd.dword0,
-> -                                       RISCV_IOMMU_CMD_IOTINVAL_GSCID);
-> -            uint32_t pscid = get_field(cmd.dword0,
-> -                                       RISCV_IOMMU_CMD_IOTINVAL_PSCID);
-> -            hwaddr iova = (cmd.dword1 << 2) & TARGET_PAGE_MASK;
-> +            RISCVIOMMUEntry key = {
-> +                .tag = RISCV_IOMMU_TRANS_TAG_VG,
-> +                .gscid = get_field(cmd.dword0,
-> +                                   RISCV_IOMMU_CMD_IOTINVAL_GSCID),
-> +                .pscid = get_field(cmd.dword0,
-> +                                   RISCV_IOMMU_CMD_IOTINVAL_PSCID),
-> +                .gpa   = PPN_DOWN((cmd.dword1 << 2) & TARGET_PAGE_MASK),
-> +            };
->   
->               if (pscv) {
->                   /* illegal command arguments IOTINVAL.GVMA & PSCV == 1 */
-> @@ -2028,15 +2039,15 @@ static void riscv_iommu_process_cq_tail(RISCVIOMMUState *s)
->               iot_func = riscv_iommu_iot_inval_all;
->   
->               if (gv) {
-> -                iot_func = (av) ? riscv_iommu_iot_inval_gscid_iova :
-> +                iot_func = (av) ? riscv_iommu_iot_inval_gscid_gpa :
->                                 riscv_iommu_iot_inval_gscid;
->               }
->   
-> -            riscv_iommu_iot_inval(
-> -                s, iot_func, gscid, pscid, iova, RISCV_IOMMU_TRANS_TAG_VG);
-> +            riscv_iommu_iot_inval(s, iot_func, &key);
-> +
-> +            key.tag = RISCV_IOMMU_TRANS_TAG_VN;
-> +            riscv_iommu_iot_inval(s, iot_func, &key);
->   
-> -            riscv_iommu_iot_inval(
-> -                s, iot_func, gscid, pscid, iova, RISCV_IOMMU_TRANS_TAG_VN);
->               break;
->           }
->   
-> @@ -2046,15 +2057,16 @@ static void riscv_iommu_process_cq_tail(RISCVIOMMUState *s)
->               bool gv = !!(cmd.dword0 & RISCV_IOMMU_CMD_IOTINVAL_GV);
->               bool av = !!(cmd.dword0 & RISCV_IOMMU_CMD_IOTINVAL_AV);
->               bool pscv = !!(cmd.dword0 & RISCV_IOMMU_CMD_IOTINVAL_PSCV);
-> -            uint32_t gscid = get_field(cmd.dword0,
-> -                                       RISCV_IOMMU_CMD_IOTINVAL_GSCID);
-> -            uint32_t pscid = get_field(cmd.dword0,
-> -                                       RISCV_IOMMU_CMD_IOTINVAL_PSCID);
-> -            hwaddr iova = (cmd.dword1 << 2) & TARGET_PAGE_MASK;
-> -            RISCVIOMMUTransTag transtag;
-> +            RISCVIOMMUEntry key = {
-> +                .gscid = get_field(cmd.dword0,
-> +                                   RISCV_IOMMU_CMD_IOTINVAL_GSCID),
-> +                .iova = PPN_DOWN((cmd.dword1 << 2) & TARGET_PAGE_MASK),
-> +                .pscid = get_field(cmd.dword0,
-> +                                   RISCV_IOMMU_CMD_IOTINVAL_PSCID),
-> +            };
->   
->               if (gv) {
-> -                transtag = RISCV_IOMMU_TRANS_TAG_VN;
-> +                key.tag = RISCV_IOMMU_TRANS_TAG_VN;
->                   if (pscv) {
->                       iot_func = (av) ? riscv_iommu_iot_inval_gscid_pscid_iova :
->                                     riscv_iommu_iot_inval_gscid_pscid;
-> @@ -2063,7 +2075,7 @@ static void riscv_iommu_process_cq_tail(RISCVIOMMUState *s)
->                                     riscv_iommu_iot_inval_gscid;
->                   }
->               } else {
-> -                transtag = RISCV_IOMMU_TRANS_TAG_SS;
-> +                key.tag = RISCV_IOMMU_TRANS_TAG_SS;
->                   if (pscv) {
->                       iot_func = (av) ? riscv_iommu_iot_inval_pscid_iova :
->                                     riscv_iommu_iot_inval_pscid;
-> @@ -2073,7 +2085,7 @@ static void riscv_iommu_process_cq_tail(RISCVIOMMUState *s)
->                   }
->               }
->   
-> -            riscv_iommu_iot_inval(s, iot_func, gscid, pscid, iova, transtag);
-> +            riscv_iommu_iot_inval(s, iot_func, &key);
->               break;
->           }
->   
-> diff --git a/tests/qtest/iommu-riscv-test.c b/tests/qtest/iommu-riscv-test.c
-> index 1cd753c4f2..09b7024e1c 100644
-> --- a/tests/qtest/iommu-riscv-test.c
-> +++ b/tests/qtest/iommu-riscv-test.c
-> @@ -15,6 +15,7 @@
->   #include "hw/misc/iommu-testdev.h"
->   #include "hw/riscv/riscv-iommu-bits.h"
->   #include "libqos/qos-riscv-iommu.h"
-> +#include "libqos/qos-iommu-testdev.h"
->   #include "libqos/riscv-iommu.h"
->   
->   #define DMA_LEN           4
-> @@ -328,6 +329,119 @@ static void test_riscv_iommu_nested(void)
->       run_riscv_iommu_translation(&cfg);
->   }
->   
-> +static void riscv_iommu_iotinval_gvma(RiscvIommuTestState *state,
-> +                                      uint64_t gscid, uint64_t gpa)
+> +/*
+> + * Zvfwdota16bf - BF16 dot-product extension
+> + */
+> +static bool vext_vfwdota_check(DisasContext *s, arg_rmrr * a)
 > +{
-> +    struct riscv_iommu_command iot_inval = { 0 };
-> +    struct riscv_iommu_command iofence = { 0 };
-> +
-> +    uint64_t cq_base = QRIOMMU_SPACE_OFFS + QRIOMMU_CQ_BASE_ADDR;
-> +    uint32_t cq_mask = QRIOMMU_QUEUE_ENTRIES - 1;
-> +    uint32_t cqt;
-> +    uint32_t cqh;
-> +    uint32_t new_cqt;
-> +    uint32_t iofence_index;
-> +
-> +    gint64 deadline;
-> +
-> +    cqt = qtest_readl(state->qts,
-> +                      state->iommu_base + RISCV_IOMMU_REG_CQT) & cq_mask;
-> +    cqh = qtest_readl(state->qts,
-> +                      state->iommu_base + RISCV_IOMMU_REG_CQH) & cq_mask;
-> +    g_assert_cmpuint(cqh, ==, cqt);
-> +
-> +    new_cqt = (cqt + 2) & cq_mask;
-> +
-> +    iot_inval.dword0 =
-> +        RISCV_IOMMU_CMD_IOTINVAL_OPCODE |
-> +        (RISCV_IOMMU_CMD_IOTINVAL_FUNC_GVMA << 7) |
-> +        RISCV_IOMMU_CMD_IOTINVAL_AV |
-> +        RISCV_IOMMU_CMD_IOTINVAL_GV |
-> +        (gscid << 44);
-> +    iot_inval.dword1 = (gpa >> 12) << 10;
-> +
-> +    qtest_bufwrite(state->qts,
-> +                   cq_base + (uint64_t)cqt * QRIOMMU_CQ_ENTRY_SIZE,
-> +                   &iot_inval,
-> +                   QRIOMMU_CQ_ENTRY_SIZE);
-> +
-> +    iofence.dword0 =
-> +        RISCV_IOMMU_CMD_IOFENCE_OPCODE |
-> +        RISCV_IOMMU_CMD_IOFENCE_FUNC_C << 7;
-> +
-> +    iofence_index = (cqt + 1) & cq_mask;
-> +
-> +    qtest_bufwrite(state->qts,
-> +                   cq_base + iofence_index * QRIOMMU_CQ_ENTRY_SIZE,
-> +                   &iofence,
-> +                   QRIOMMU_CQ_ENTRY_SIZE);
-> +
-> +    qtest_writel(state->qts, state->iommu_base + RISCV_IOMMU_REG_CQT, new_cqt);
-> +
-> +    deadline = g_get_monotonic_time() + 2 * G_TIME_SPAN_SECOND;
-> +
-> +    for (; cqh != new_cqt;) {
-> +        qtest_clock_step(state->qts, 100);
-> +        g_assert_cmpuint(g_get_monotonic_time(), <, deadline);
-> +
-> +        cqh = qtest_readl(state->qts,
-> +                          state->iommu_base + RISCV_IOMMU_REG_CQH) & cq_mask;
-> +    }
+> +    return s->mstatus_fs != EXT_STATUS_DISABLED &&
+> +           vext_zvdota_base_check(s, a) &&
+> +           (s->cfg_ptr->ext_zvfwdota16bf && s->sew == MO_16 && s->altfmt == 1);
 > +}
 > +
-> +static void test_riscv_iommu_gvma_nested(void)
+> +GEN_ZVDOTA_FP_TRANS(vfwdota_vv, vext_vfwdota_check)
+> diff --git a/target/riscv/tcg/vector_helper.c b/target/riscv/tcg/vector_helper.c
+> index ee327b30d7a..3320ae7370f 100644
+> --- a/target/riscv/tcg/vector_helper.c
+> +++ b/target/riscv/tcg/vector_helper.c
+> @@ -6048,3 +6048,82 @@ GEN_VEXT_ZVDOTA_INT(vqwdotau_vv_b, do_dotau_b)
+>   GEN_VEXT_ZVDOTA_INT(vqwdotas_vv_b, do_dotas_b)
+>   GEN_VEXT_ZVDOTA_INT(vqwdotau_vv_h, do_dotau_h)
+>   GEN_VEXT_ZVDOTA_INT(vqwdotas_vv_h, do_dotas_h)
+> +
+> +static inline float32 op_rvbna_bf16(const bfloat16 *a, const bfloat16 *b,
+> +                                    uint32_t n_prod, bool altfmt,
+> +                                    float_status *status)
 > +{
-> +    RiscvIommuTestState state = { 0 };
-> +
-> +    uint32_t result;
-> +    uint64_t iova = QRIOMMU_IOVA;
-> +    uint64_t gpa = QRIOMMU_L2_PTE_VAL;
-> +    uint64_t offset = iova & 0xfff;
-> +    uint64_t old_spa = QRIOMMU_SPACE_OFFS + QRIOMMU_L2_PTE_VAL + offset;
-> +    uint64_t new_spa = QRIOMMU_SPACE_OFFS +
-> +                       QRIOMMU_L2_PTE_VAL + 0x5000 + offset;
-> +
-> +    uint64_t pte_index = (gpa >> 12) & 0x1ff;
-> +    uint64_t pte_addr = QRIOMMU_SPACE_OFFS + QRIOMMU_G_L1_PTE_VAL +
-> +        pte_index * sizeof(uint64_t);
-> +    uint64_t new_pte_val = ((new_spa >> 12) << 10) | QRIOMMU_LEAF_PTE_RW_MASK;
-> +
-> +    if (!riscv_iommu_test_setup(&state)) {
-> +        return;
-> +    }
-> +
-> +    riscv_iommu_check(state.qts, state.iommu_base, QRIOMMU_TM_NESTED);
-> +
-> +    result = qriommu_build_translation(
-> +                       state.qts, QRIOMMU_TM_NESTED,
-> +                       state.testdev->devfn);
-> +    g_assert_cmpuint(result, ==, 0);
-> +
-> +    qriommu_program_regs(state.qts, state.iommu_base);
-> +
-> +    qtest_memset(state.qts, old_spa, 0, DMA_LEN);
-> +    qtest_memset(state.qts, new_spa, 0, DMA_LEN);
-> +
-> +    result = qos_iommu_testdev_trigger_dma(
-> +            state.testdev, state.testdev_bar,
-> +            iova, old_spa, DMA_LEN, 0
-> +    );
-> +    g_assert_cmpuint(result, ==, 0);
-> +
-> +    qtest_writeq(state.qts, pte_addr, new_pte_val);
-> +    g_assert_cmphex(qtest_readq(state.qts, pte_addr), ==, new_pte_val);
-> +
-> +    riscv_iommu_iotinval_gvma(&state, 0, gpa);
-> +
-> +    result = qos_iommu_testdev_trigger_dma(
-> +            state.testdev, state.testdev_bar,
-> +            iova, new_spa, DMA_LEN, 0
-> +    );
-> +    g_assert_cmpuint(result, ==, 0);
-> +
-> +    riscv_iommu_test_teardown(&state);
+> +    return rvbna_dot_bfloat16_bfloat16(a, b, n_prod, status);
 > +}
 > +
->   static void riscv_iommu_dbg_map_leaf(QTestState *qts, uint64_t l1_pa,
->                                       uint64_t l2_pa, uint64_t va, uint64_t pa,
->                                       uint64_t page_size)
-> @@ -462,6 +576,10 @@ int main(int argc, char **argv)
->                      test_riscv_iommu_g_stage_only);
->       qtest_add_func("/iommu-testdev/translation/ns-nested",
->                      test_riscv_iommu_nested);
+> +#define GEN_OP_DOTA_FP(TYPE_VS2, TYPE, HS)                               \
+> +static void do_dota_##TYPE_VS2(void *vd, void *v0, void *vs1, void *vs2, \
+> +                               uint32_t ci, bool batched,                \
+> +                               CPURISCVState *env, uint32_t desc)        \
+> +{                                                                        \
+> +    uint32_t vl = env->vl;                                               \
+> +    uint32_t vm = vext_vm(desc);                                         \
+> +    uint32_t vlenb = riscv_cpu_cfg(env)->vlenb;                          \
+> +    uint32_t log_esz = ctzl(sizeof(TYPE));                               \
+> +    uint32_t vlmax = batched ? vlenb >> log_esz :                        \
+> +                               vext_max_elems(desc, log_esz);            \
+> +    uint32_t total_elems = batched ?                                     \
+> +        vext_zvbdota_total_elems(desc, sizeof(float32)) : vlenb >> 2;    \
+> +    uint32_t outputs = batched ? 8 : 1;                                  \
+> +    bool altfmt = FIELD_EX64(env->vtype, VTYPE, ALTFMT);                 \
+> +    bool vs1_gathered = false;                                           \
+> +    FloatExceptionFlags pre_fflag;                                       \
+> +    float32 partial, acc;                                                \
+> +    g_autofree TYPE *a_vec = NULL;                                       \
+> +    g_autofree TYPE *b_vec = NULL;                                       \
+> +                                                                         \
+> +    VSTART_CHECK_EARLY_EXIT(env, vl);                                    \
+> +                                                                         \
+> +    a_vec = g_new0(TYPE, vlmax);                                         \
+> +    b_vec = g_new0(TYPE, vlmax);                                         \
+> +                                                                         \
+> +    pre_fflag = get_float_exception_flags(&env->fp_status);              \
+> +    for (uint32_t n = 0; n < outputs; n++) {                             \
+> +        if (batched && !vm && !vext_elem_mask(v0, ci + n)) {             \
+> +            continue;                                                    \
+> +        }                                                                \
+> +        if (!vs1_gathered) {                                             \
+> +            for (uint32_t k = 0; k < vl; k++) {                          \
+> +                if (!batched && !vm && !vext_elem_mask(v0, k)) {         \
+> +                    continue;                                            \
+> +                }                                                        \
+> +                b_vec[k] = *((TYPE *)vs1 + HS(k));                       \
+> +            }                                                            \
+> +            vs1_gathered = true;                                         \
+> +        }                                                                \
+> +        for (uint32_t k = 0; k < vl; k++) {                              \
+> +            if (!batched && !vm && !vext_elem_mask(v0, k)) {             \
+> +                continue;                                                \
+> +            }                                                            \
+> +            a_vec[k] = *((TYPE *)vs2 + n * vlmax + HS(k));               \
+> +        }                                                                \
+> +        partial = op_rvbna_##TYPE_VS2(a_vec, b_vec, vlmax, altfmt,       \
+> +                                      &env->fp_status);                  \
+> +        acc = *((float32 *)vd + H4(ci + n));                             \
+> +        *((float32 *)vd + H4(ci + n)) = rvbna_final_f32_add(             \
+> +            partial, acc, &env->fp_status);                              \
+> +    }                                                                    \
+> +    riscv_cpu_check_fflags(env, pre_fflag);                              \
+> +    env->vstart = 0;                                                     \
+> +    vext_set_elems_1s(vd, vext_vta(desc),                                \
+> +                      (ci + outputs) * 4, total_elems * 4);              \
+> +}
 > +
-> +    qtest_add_func("/iommu-testdev/invalidation/gvma-nested",
-> +                   test_riscv_iommu_gvma_nested);
+> +GEN_OP_DOTA_FP(bf16, bfloat16, H2)
 > +
->       for (unsigned i = 0; i < G_N_ELEMENTS(debug_tests); i++) {
->           g_autofree char *path = g_strdup_printf("/iommu-testdev/debug/%s",
->                                                  debug_tests[i].name);
+> +/*
+> + * Zvfwdota16bf - BF16 dot product
+> + */
+> +#define GEN_VEXT_ZVDOTA_FP(NAME, OP)                         \
+> +void HELPER(NAME)(void *vd, void *v0, void *vs1, void *vs2,  \
+> +                  CPURISCVState *env, uint32_t desc)         \
+> +{                                                            \
+> +    OP(vd, v0, vs1, vs2, 0, false, env, desc);               \
+> +}
+> +
+> +GEN_VEXT_ZVDOTA_FP(vfwdota_vv, do_dota_bf16)
 
 
