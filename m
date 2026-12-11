@@ -1,112 +1,65 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 772E2606A31A
-	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 06:57:47 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=alexrp.com header.i=@alexrp.com header.a=rsa-sha256 header.s=fm1 header.b=Zq2bf+ko;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=jjCcuoWi
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83621606A688
+	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 07:31:34 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbuZK-0007Wm-Cw; Fri, 11 Dec 2026 01:57:26 -0500
+	id 1xbv5q-0000xm-MM; Fri, 11 Dec 2026 02:31:02 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <alex@alexrp.com>) id 1xbuZG-0007WW-Cz
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 01:57:22 -0500
-Received: from fout-b5-smtp.messagingengine.com ([202.12.124.148])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <alex@alexrp.com>) id 1xbuZE-0003IU-R7
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 01:57:22 -0500
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
- by mailfout.stl.internal (Postfix) with ESMTP id AE0101D00247
- for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 01:57:17 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
- by phl-compute-02.internal (MEProxy); Fri, 11 Dec 2026 01:57:17 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alexrp.com; h=cc
- :cc:content-transfer-encoding:content-type:content-type:date
- :date:from:from:in-reply-to:message-id:mime-version:reply-to
- :subject:subject:to:to; s=fm1; t=1796972237; x=1797058637; bh=73
- KeWpNDXMtAvabBS/GmkkKoPvAaJe2afjeeD3u3z68=; b=Zq2bf+koPPy7FSWNtV
- NmdDI1oUpXz5ld3kSazp4JmsQPxir2ElV+fjqjfeOcSS7CgNIuPnz6veaf/7s08/
- ldrtCW8ZbWnOUn5ljmqd/R1JKVSgGuMiM1NonB/Yyg1gaFglsOkxTfchAKOP48sy
- wfkjJWxsHMzbcdiA0KPHJlKykzFfsZMj/pE/KHtxyBeheNZMD6eGKVGBQFVg0euC
- bpBZcB98UgBNkhvGJ+VEvprvMsogqeLIfQ8P1MWakCFf7voGgbnoFsYBm5t/Jqbj
- DXAd98Jcj4uc64OPPC8hTwOT2InDhqG8BFQpFjCJTrTLacaUlB2VP6f7/M1aDo+7
- QDCw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:cc:content-transfer-encoding
- :content-type:content-type:date:date:feedback-id:feedback-id
- :from:from:in-reply-to:message-id:mime-version:reply-to:subject
- :subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
- fm1; t=1796972237; x=1797058637; bh=73KeWpNDXMtAvabBS/GmkkKoPvAa
- Je2afjeeD3u3z68=; b=jjCcuoWisk12PYyhqOB1Svfz1DUkUiOkkjV8j1+RhSx6
- 6M4v87IvHLXGPnMTm79JC4MSHu0mUTSOfa4xECVCskZLGYNEYoDCO/u1+kii6iwt
- 4ydZKFX5towG90fT0rvyPGFjTiZWj8NzbuH3c0MdrBBklsTEkgN4ui2Evbk2o/oF
- 7fVfZJuguLil/PixdFWHYyNlC2ddZN8vvr78eCapqg3mcWTbsM10unfukI5VixWe
- uj24Q2qQvE/fIxk6pN+3l3wsfmIsNv97VtIRT5vMWWZXXipnZqn9POIGhnG4iF4o
- 0MeKU9ZxsAeBD9Ks16IiFVxyUeXvs+ODvJPlwoA5sA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
- repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
- action=sign d=alexrp.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796972237; d=alexrp.com;
- mf=PGFsZXhAYWxleHJwLmNvbT4=;
- rt=PHFlbXUtZGV2ZWxAbm9uZ251Lm9yZz4=;
- s=fm1:rsa-sha256:ZUPbLr6/0v2bf+ml52/KHiseMx8f1P5PdJ9DStWDvf9598C
- 1QOGIJoNkjL8YpW7WXLsPoEozGF/DfwJ9AlwtP+R8WcMPSVtD5zD6O+buoYeiszJ
- bZCp9X4Hrlu4HPqyX4QNPGihvYsWW+/CFfyaEmJWY6wZSIkzknovDsHlOJUa5sFK
- 8f7zZ9rZM89B9ajc0HsGwT1LbqQ6EylrSjMfHNhRZSby/SgBYVJYzj/eKPpzNiZk
- k8dbj4m4E++SjUIZgG4lIHCuINB10SNLMD0kVGpzHiMjRwxz2DiLEjGc6zHoIltO
- Ubb9etZ9C21yc2MhlanCbXYV63wnYNlyuH6YyrQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
- repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
- action=mi-m=1; hc=10;
- hn=cc,content-transfer-encoding,content-type,date,feedback-id,
- from,message-id,mime-version,subject,to;
-Message-Instance: m=1;
- h=sha256:xDV22R5Z8TGKzbvkoF61FZ4PAfPzYLq4Eeb7SHLl30U=:PiHR3n0ART+zrGSNkV6y4rKXbQeneIwjC9fVe/P8XiQ=;
-X-ME-Sender: <xms:zZ4ba-Y4i0ODFilDjvDQrY4PWRZ54RF5ktGDvuAkErXSB7w4WAbllQ>
- <xme:zZ4ba9vKGIFo-SCxPKvUvB88uOtlJPjxSktX3siVPM9_631taKmjhqf0VeEQ1_2kz
- D7tFEDYrsDSvHRxsMHbb6_SfxSm0XQnBTdSVb8tg9X3A5ZBYSKKC0Gt>
-X-ME-Received: <xmr:zZ4ba7sqsjhIs1TQ96WVKVZxAubKmIY3e2K5sqd0sgMCO-3rzw_wg95vNhOaFn30wLw>
-X-ME-Proxy-Cause: dmFkZTEzW7bMnqHJJ8O6BiPHDKfGYGjkvZDZZdOsqAArlaAmXjfXpwgY8TedQ9e5I90mFP
- iK9OreYjrvRege92iYmeXZZICOgLe0nz+cwzIp8Ia6WmnIU9RauHCAXBp9nXjKMHu5broY
- 7D7i5eghvq9gTno39wMwY7Lyj3tA1SOeVnMxRbi2j/wzV3K/WYswzq0vmughhmJ4TIkEnb
- HUlLqkmdv7xQ+gP4alje0b2gjmX1AaNlXJjsbjWIuhkHMWQFsqOXrxSItvkJFvL72t9BbH
- 9oynb0s8C218IQsqXWw2U1zCcGE2lV2QPmWebqVvjZsdI5Io0F9FuRjvYu3i9uD6biQjSo
- CFTsD8CGrWfXlKUapJSKh4Zc5jP1INFHh/5dFd3DpLP3XZrmZ/YKSI/4BUsdVdjYoUH0cp
- g65NVOZ4HLcI2HI/T8+m+lcLcAFar2E8AloUu5OvIDrrnk5SVWyCBk/2KRfk8o5g5cYsD+
- cdXzi7+X7ETJl3Ot4YketyGdYvX4H6mK2ZKjQpdO2CzP2N+5nIH20ltlIVBHi5CNln0/5l
- xnSs0/LI+rQ8wtAWk0CRWEHU9IFa/mR8PwV2Y9KYNW02c2+ENBWxSl5ciKgkL3GSPtaSYD
- TE4vVh+o88RynXCJ99hGn7b283gBvUYIusABwmDmZGfOOWD1lFy1ZHqfLYAw
-X-ME-Proxy: <xmx:zZ4bayfTN504guAZStoTjvKqX89Wu0cTJBizshe2NoVfnB3VcVJWrA>
- <xmx:zZ4ba8bntsZtSq_iNcrVCR3gGy8798FirX_xPYOFqIaFPAHB7N4qxQ>
- <xmx:zZ4ba1Xcfnbw6wFtG0I_QAPLmPJu15CLBni42Bk67fcL6oo9e_HZpg>
- <xmx:zZ4ba-irGiyJq5NG_VUnOIjAHKHZjM6IHYf_1GyJvTLwfAe-JkReag>
- <xmx:zZ4baxP_qoiw5nnX3Lw_wLPrJj1t2zR8eUWCzyYnMaCUgvcZyo8bhAjZ>
-Feedback-ID: i799648cc:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 11 Dec 2026 01:57:16 -0500 (EST)
-From: =?UTF-8?q?Alex=20R=C3=B8nne=20Petersen?= <alex@alexrp.com>
-To: qemu-devel@nongnu.org
-Cc: =?UTF-8?q?Alex=20R=C3=B8nne=20Petersen?= <alex@alexrp.com>
-Subject: [PATCH v2 0/2] linux-user/mmap: fix a few MAP_SHARED_VALIDATE +
- mismatched page size bugs
-Date: Fri, 11 Dec 2026 07:57:05 +0100
-Message-ID: <20261211065707.472451-1-alex@alexrp.com>
-X-Mailer: git-send-email 2.53.0
+ (Exim 4.90_1) (envelope-from <tangtao1634@phytium.com.cn>)
+ id 1xbv5Z-0000wh-Gq; Fri, 11 Dec 2026 02:30:45 -0500
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net ([162.243.164.118])
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <tangtao1634@phytium.com.cn>)
+ id 1xbv5R-0007n8-GA; Fri, 11 Dec 2026 02:30:45 -0500
+Received: from prodtpl.icoremail.net (unknown [10.12.1.20])
+ by hzbj-icmmx-7 (Coremail) with UTF8SMTP id AQAAfwCnr5+Rphtr7pP5Bw--.55246S2; 
+ Fri, 11 Dec 2026 15:30:25 +0800 (CST)
+Received: from [10.31.91.158] (unknown [218.76.62.144])
+ by mail (Coremail) with SMTP id AQAAf8DwwXOQphtrBpQHAQ--.53596S2;
+ Fri, 11 Dec 2026 15:30:24 +0800 (CST)
+Message-ID: <2b96a16c-8747-4474-a8a4-24f67aff5882@phytium.com.cn>
+Date: Fri, 11 Dec 2026 15:30:23 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 13/35] hw/arm/smmuv3: Pass sec_sid into cmdq consume
+ path
+To: Mostafa Saleh <smostafa@google.com>
+Cc: Peter Maydell <peter.maydell@linaro.org>,
+ Eric Auger <eric.auger@redhat.com>,
+ =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ qemu-devel@nongnu.org, qemu-arm@nongnu.org,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ Chao Liu <chao.liu@processmission.com>, Chen Baozi
+ <chenbaozi@phytium.com.cn>, Jim MacArthur <jim.macarthur@linaro.org>
+References: <20261114154623.3599750-1-tangtao1634@phytium.com.cn>
+ <20261114161753.3645568-4-tangtao1634@phytium.com.cn>
+ <axGQAgs37K1ktzda@google.com>
+From: Tao Tang <tangtao1634@phytium.com.cn>
+In-Reply-To: <axGQAgs37K1ktzda@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=202.12.124.148; envelope-from=alex@alexrp.com;
- helo=fout-b5-smtp.messagingengine.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+X-CM-TRANSID: AQAAf8DwwXOQphtrBpQHAQ--.53596S2
+X-CM-SenderInfo: pwdqw3tdrrljuu6sx5pwlxzhxfrphubq/1tbiAQAFBWsZrE4HBwAVsE
+Authentication-Results: hzbj-icmmx-7; spf=neutral smtp.mail=tangtao163
+ 4@phytium.com.cn;
+X-Coremail-Antispam: 1Uk129KBjvJXoWxXFyxXFW8urWxXF1ftFW7CFg_yoW7Jr48pr
+ W8G3ZxWw4rtF93CFyagw48uFySqwsFkrn8JrWjg3Wruw1vyrnxXrWqkr1ru34Dury0qw4x
+ Zay8uan8u3WYy3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
+ DUYxn0WfASr-VFAU7a7-sFnT9fnUUIcSsGvfJ3UbIYCTnIWIevJa73UjIFyTuYvj4RJUUU
+ UUUUU
+Received-SPF: pass client-ip=162.243.164.118;
+ envelope-from=tangtao1634@phytium.com.cn;
+ helo=zg8tmtyylji0my4xnjqumte4.icoremail.net
+X-Spam_score_int: -25
+X-Spam_score: -2.6
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
+X-Spam_report: (-2.6 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_LOW=-0.7,
+ RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -119,32 +72,163 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This fixes a few bugs related to file mappings using MAP_SHARED_VALIDATE
-when guest page size differs from host page size. We encountered this
-problem for sparc64-linux in Zig's x86_64-linux CI.
+Hi Mostafa,
 
-Changes in v2:
-- Use MAP_PRIVATE for anonymous stand-in mappings instead of merely
-  turning MAP_SHARED_VALIDATE into MAP_SHARED.
+On 2026/12/3 23:51, Mostafa Saleh wrote:
+> On Sun, Nov 15, 2026 at 12:17:47AM +0800, Tao Tang wrote:
+>> Make smmuv3_cmdq_consume() security-state aware by passing sec_sid
+>> from smmu_writel() call sites (CR0/GERRORN/CMDQ_PROD paths), instead
+>> of hardcoding Non-secure state. The related AddressSpace and MemTxAttrs
+>> are also obtained based on sec_sid.
+>>
+>> Also move CMD_SSEC legality checking to a single early check before
+>> command dispatch: Secure commands are rejected on Non-secure queues
+>> (including future Realm queue) with CERROR_ILL. This removes duplicated
+>> per-command checks in CFGI handlers.
+>>
+>> Finally, extend cmdq trace output with sec_sid so command processing
+>> can be correlated with the correct security bank.
+>>
+>> Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
+>> Reviewed-by: Eric Auger <eric.auger@redhat.com>
+>> Reviewed-by: Pierrick Bouvier <pierrick.bouvier@linaro.org>
+>> Reviewed-by: Jim MacArthur <jim.macarthur@linaro.org>
+>> Reviewed-by: Mostafa Saleh <smostafa@google.com>
+>> ---
+>>   hw/arm/smmuv3.c     | 47 +++++++++++++++++++++------------------------
+>>   hw/arm/trace-events |  2 +-
+>>   2 files changed, 23 insertions(+), 26 deletions(-)
+>>
+>> diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
+>> index 63a77368035..55b3970bbf2 100644
+>> --- a/hw/arm/smmuv3.c
+>> +++ b/hw/arm/smmuv3.c
+>> @@ -112,14 +112,14 @@ static void smmuv3_write_gerrorn(SMMUv3State *s, uint32_t new_gerrorn)
+>>       trace_smmuv3_write_gerrorn(toggled & pending, bank->gerrorn);
+>>   }
+>>   
+>> -static inline MemTxResult queue_read(SMMUQueue *q, Cmd *cmd)
+>> +static inline MemTxResult queue_read(SMMUQueue *q, Cmd *cmd,
+>> +                                     AddressSpace *as, MemTxAttrs attrs)
+>>   {
+>>       dma_addr_t addr = Q_CONS_ENTRY(q);
+>>       MemTxResult ret;
+>>       int i;
+>>   
+>> -    ret = dma_memory_read(&address_space_memory, addr, cmd, sizeof(Cmd),
+>> -                          MEMTXATTRS_UNSPECIFIED);
+>> +    ret = dma_memory_read(as, addr, cmd, sizeof(Cmd), attrs);
+>>       if (ret != MEMTX_OK) {
+>>           return ret;
+>>       }
+>> @@ -1384,14 +1384,15 @@ static void smmuv3_range_inval(SMMUState *s, Cmd *cmd, SMMUStage stage,
+>>       }
+>>   }
+>>   
+>> -static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp)
+>> +static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
+>>   {
+>>       SMMUState *bs = ARM_SMMU(s);
+>>       SMMUCmdError cmd_error = SMMU_CERROR_NONE;
+>> -    SMMUSecSID sec_sid = SMMU_SEC_SID_NS;
+>>       SMMUv3RegBank *bank = smmuv3_bank(s, sec_sid);
+>>       SMMUQueue *q = &bank->cmdq;
+>>       SMMUCommandType type = 0;
+>> +    MemTxAttrs attrs = smmu_get_txattrs(sec_sid);
+>> +    AddressSpace *as = smmu_get_address_space(bs, sec_sid);
+>>   
+>>       if (!smmuv3_cmdq_enabled(s, sec_sid)) {
+>>           return 0;
+>> @@ -1406,19 +1407,30 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp)
+>>       while (!smmuv3_q_empty(q)) {
+>>           uint32_t pending = bank->gerror ^ bank->gerrorn;
+>>           Cmd cmd;
+>> +        SMMUSecSID ssec = SMMU_SEC_SID_NS;
+> ssec is overridden below, so no need to init it here.
+>
+>>   
+>> -        trace_smmuv3_cmdq_consume(Q_PROD(q), Q_CONS(q),
+>> +        trace_smmuv3_cmdq_consume(sec_sid, Q_PROD(q), Q_CONS(q),
+>>                                     Q_PROD_WRAP(q), Q_CONS_WRAP(q));
+>>   
+>>           if (FIELD_EX32(pending, GERROR, CMDQ_ERR)) {
+>>               break;
+>>           }
+>>   
+>> -        if (queue_read(q, &cmd) != MEMTX_OK) {
+>> +        if (queue_read(q, &cmd, as, attrs) != MEMTX_OK) {
+>>               cmd_error = SMMU_CERROR_ABT;
+>>               break;
+>>           }
+>>   
+>> +        ssec = CMD_SSEC(&cmd) ? SMMU_SEC_SID_S : SMMU_SEC_SID_NS;
+>> +        /*
+>> +         * A command with SSec == 1 is illegal on Non-secure and Realm Command
+>> +         * queues and raises CERROR_ILL, as specified by (IHI 0070G.b) 4.1.6.
+>> +         */
+>> +        if (ssec && sec_sid != SMMU_SEC_SID_S) {
+>> +            cmd_error = SMMU_CERROR_ILL;
+>> +            break;
+>> +        }
+> Not all commands have this bit, AFAICT, the other possible value is
+> RES0, so that check won't hurt but it can be more consistent.
 
-v1: https://lore.kernel.org/qemu-devel/20261208162237.307061-1-alex@alexrp.com/
 
-Alex Rønne Petersen (2):
-  linux-user/mmap: reject writable MAP_SHARED_VALIDATE fragments
-  linux-user/mmap: fix MAP_SHARED_VALIDATE for guest page size != host
-    page size
+Thanks for the advice. I’ll drop the redundant initialization and decode 
+SSec only for opcodes that define it. Here’s what the code would look like:
 
- linux-user/mmap.c | 25 ++++++++++++++++++++-----
- 1 file changed, 20 insertions(+), 5 deletions(-)
+```C
 
--- 
-2.53.0
+SMMUSecSID ssec;
+....
+
+
+type = CMD_TYPE(&cmd);
+switch (type) {
+case SMMU_CMD_PREFETCH_CONFIG:
+case SMMU_CMD_PREFETCH_ADDR:
+case SMMU_CMD_CFGI_STE:
+case SMMU_CMD_CFGI_STE_RANGE:
+case SMMU_CMD_CFGI_CD:
+case SMMU_CMD_CFGI_CD_ALL:
+case SMMU_CMD_RESUME:
+case SMMU_CMD_STALL_TERM:
+     ssec = CMD_SSEC(&cmd) ? SMMU_SEC_SID_S : SMMU_SEC_SID_NS;
+     break;
+default:
+     ssec = SMMU_SEC_SID_NS;
+     break;
+}
+
+if (smmu_sec_sid_is_secure(ssec) &&
+     !smmu_sec_sid_is_secure(sec_sid)) {
+     cmd_error = SMMU_CERROR_ILL;
+     break;
+}
+
+```
+
+
+Best regard,
+
+Tao
+
+>
+> Thanks,
+> Mostafa
+>
+>> +
+>>           type = CMD_TYPE(&cmd);
+>>   
+>>           trace_smmuv3_cmdq_opcode(smmu_cmd_string(type));
+>> @@ -1438,11 +1450,6 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp)
+>>
 
 
