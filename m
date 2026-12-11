@@ -1,85 +1,86 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66C3D606A325
-	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 23:43:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8402D606A31A
+	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 23:43:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=OeAxMUdg
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=pZUNrro9
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xcAGk-0004cn-Pb; Fri, 11 Dec 2026 18:43:20 -0500
+	id 1xcAGo-0004mL-Ew; Fri, 11 Dec 2026 18:43:23 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xcAGb-0004ZQ-0B
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 18:43:09 -0500
-Received: from mail-pg1-x52f.google.com ([2607:f8b0:4864:20::52f])
+ id 1xcAGY-0004VQ-QL
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 18:43:07 -0500
+Received: from mail-pj1-x1030.google.com ([2607:f8b0:4864:20::1030])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xcAGY-0000FS-Oa
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 18:43:08 -0500
-Received: by mail-pg1-x52f.google.com with SMTP id
- 41be03b00d2f7-ce18a820a28so909000a12.3
- for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 15:43:06 -0800 (PST)
+ id 1xcAGV-00007N-Kd
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 18:43:06 -0500
+Received: by mail-pj1-x1030.google.com with SMTP id
+ 98e67ed59e1d1-3b49a6e8212so914010a91.2
+ for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 15:43:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797032585; x=1797637385; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797032581; x=1797637381; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=jfHCbzfWV1uJoC6tLy7o5918KCVv8i/DFEH+TW+t/9U=;
- b=OeAxMUdgbMgaVMKvuUak1Wo5P5UjNMTZGZR6Rjjkxgu02q9Zc9NtQG9mQjluAA8ES0
- tU4CitbnPdl9OfqkRvk1T+TaSXmE3avqpAhnmWGm6/DSfBzTN2okHbjP7EHUmPZtYtIu
- DNi5BNrtvPR2NCtGQJ60TK2AAD2J7/AFgMl7pQgAem/9Io8THC37ArrYrtQWhdujvYR4
- 1tT+O3hB6Aus90fuiB7BfyrcA54O7l+B0H6ZagGb/7z7v06pamrg75d/MCJvgZKDERFr
- 8vZGO6Gk7X9VH9NkoMxJmvEB1alyFN+VSPQQGnPdvKsEerQ/UQ42tLGdSEakebvFpyjx
- aZOA==
+ bh=zChNDiUVT8/S6+PBHMff+6USQpZFVFbSizs0dnit9Sw=;
+ b=pZUNrro9TF8fq9gka1Mdqd0CEC7p0itu7MEUQUGphfHoREq32bQx38EkaL24QgfKZW
+ dRewwVjyeZ/wVKrRN2EUAtm0Qbx0Dmya3mn0UIH0YyYDIWKX2Oke1jr+edzvKykG4okq
+ +nX4U8n3fR51NEWmVLH9UM0zPuPuuPqHgF/sPsgj8GKfdkOTBoVjgGnInk3MW6qcWdhN
+ 2gdMmvSDWfd1OYzmf1ryhoO9pYBRZ8JN4SM/G2EKpGeAFdFEhho0KQvNfhfEIqWosj5A
+ BvmWVFdBMeMo1hbFXH4LuCl0KKDackVKyOtKjnV1mJ0wF3NkMG5Wmx1SWcYxxutC4knx
+ LcUg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797032585; x=1797637385;
+ d=1e100.net; s=20260707; t=1797032581; x=1797637381;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
  :cc:subject:date:message-id:reply-to:content-type;
- bh=jfHCbzfWV1uJoC6tLy7o5918KCVv8i/DFEH+TW+t/9U=;
- b=1L1A3XlGHVXgaZLtGnqsZn7jecomo6ZJs4jXlYUdM/yJlZmy4FLDj42EWDWTljrw5v
- 5YfczYrpHFsxnTuXfUpvZ8xZ5vYQ2iRyI4zVCD77mh+aMgcjE7JuM+a7gQUkEPJl+oTc
- cLPLjcvQCRWkkih7bjrd1DVow/rGy8EpE0Ldmc8rGXCRaCMyC6edAA6TTEQTHK8g5E/E
- PHZ+tPGkW4phu3demuLOXCFeg94dIBgAq5IVyQeR/jFm8dYmbL65pZMyOmyxEnYnv7jR
- W+IfnCzGhnb4satxJddmB6FiEcOePEys9uzTAMICwbf3nSJAUDKsTkyfv0lefOlFLYLs
- ldDQ==
-X-Gm-Message-State: AB4q+uGXoIEY8rDllE+WuH1iHhAiGB4ygTB07GF9DGITTLmQEZhl1O+B
- eoCvRQuKWoGBXwHRO8PQQTUGqXFDnI5MyQLLo7lbeq4nIMf2gUjIyiPIz/a3KMpMiNTySNiWji0
- fr4LX
-X-Gm-Gg: AZFdTZcBxuTb88NvEqxuCs6nljF2vtrtriOzbflCxYYstumDtRI4uYVlZoXAiRzZNHM
- +Qby/IxB2vT8tXZJEqSpqvH9Gqxc7ChgyZtceWHjxOfda0I2Sd/QAGbQ68FU9KRWtPDfvuKkzFG
- Y8C8aV3QiibduoAt/GcSX3dPPbecPne0wtHusVBewcnMGNiwsYmx1uEPC1/Ez6tYxtIz6pWqr9P
- H9Xrkz+0ZYO44FIWbTYXSfrujr5UGiOVBg4V9CCEvPg7Ewgy+MuF4b5xJwGE1qncTXAIHVBXpar
- xF3FzmGM6/Rm0HW8BFfY+aBuq33fkFcZXZqpJs0BI5s9csdF23nI9SvTBzgherhMPDkM0WLLyRa
- D5iLltUOdAZYnsmZO7uyVsiRAPHcSrDZV50aUpxhyL9pA/HhNhonMWS4qNtReoSOlFoXULl/vpW
- Gg//XKvaU6LlT4mK0A2LYRAsxSii46nOIWABdTxVxQKPU0N8+1LNpW0Vw0ZsyW6X5I0hTlOPazR
- QLqQVThGeJAaO+9ymE7NH2H+brGfHTR1MpiD9R+2Dq/95dx1A+RcumNMND+RwqDdZo/I8CqpJde
- +VyLpOFfmzLhsC6NEyJCKpxDKxCC6EkvKd1NJqTX9r0QansEbjyK12d9zDKrRTBI6X6OPsqf
-X-Received: by 2002:a17:90b:3d86:b0:3a0:7261:d58e with SMTP id
- 98e67ed59e1d1-3b8e0623ef5mr137411a91.22.1797032584937; 
- Fri, 11 Dec 2026 15:43:04 -0800 (PST)
+ bh=zChNDiUVT8/S6+PBHMff+6USQpZFVFbSizs0dnit9Sw=;
+ b=jAW3bKM/6B8JFKv4UmBjxC7NKjZnA2cm6meA1iRSF7e6r59cin5Bht/oKv9+oWtxTm
+ UID9bLbvLRA3rliZdVMoPxEquvfSsSzjCYCyH4EnJTsUlGWKew6AqO60eGspSuzVCxSh
+ PaoA5PXTUR10IRHaLdSDIa7e1cCrzT+N4w0vPACfOSwGl0wKFPlOLbyyNkuNPiqE9Rlh
+ PR4O6VPpuxY94+JH/Kby14BzmWLIgaVwoaLjoJFBJA9QJ+5CrPcXgXjlec+dd9GZdtXj
+ KC3yMhIlZt/A0dv34ezXXXcgC1e4Kpbdud3Rln8tIg7X/CY1ifdFlb04IvkfaFpEI8sH
+ +osg==
+X-Gm-Message-State: AB4q+uFepG1Zgi+jVlmYbcmOcSbfo6TNxaiP14UB3QEor9rrqK/XcpLh
+ 8wwkcAoMdtYYFcqTMTlZcdU9lMqxrJxpaHIZZTaABnY5xNLjyRxdHFbawGDNZhZQuCBZ6R0P1Rm
+ EHwNS
+X-Gm-Gg: AZFdTZcgV7T9zpEnxmna2pH8KJuexVLWIQhvifw0CfFxZiE3ce/1JkdRrwXjsTi2Rjg
+ 6sxWuFn0kw5hUgzJgw2v7Oc7rTy8atiqaMFhzpMyTTKRfdLoxjQcMIpk6RzeRC5yCds34GFMxDl
+ 5ws7C3XVuxMwXBbMru/Gx1Bjn4t0ddKLSaTL7/mwFFxMsFgPOauQama+nW8NzsUFQB6El+OVDo6
+ MrMTVfil9Khzn3MfNWRwNyGnlGzvDz5mEOVPw4m8tARBiGNaHJMYixaiBuDCwns3ix9fOQkMe1x
+ 5k4LFgVtXcdpoIWq/vqtWoJlxq1CVyw5pb1adjyv4lAbYuZrRdx6ALkRnF8YTX8kpQvlQxPJyoq
+ +SvWgOhAM7fmwI1uo8WfEMwlRoMjtE0Q+LcrDDmPz2nyugQAz9W+HEle+d+fZZCDN8ZTJvEBdEn
+ wMgMzjLvQJL6FJIupJR/6Fkkdgw6aP2OnYJXjK/NfJkYxAfu1ZMld/YhsPcoZX55R+s0leNeByk
+ Hn/slagvlWS8zapy+J618sqXiLdCrBZsXUpanIOXe4uVc7qtBQSKvaD7AAmeQJhLFOcCqNdqXuj
+ la1Qpa589mOlkKRrk73Ns848N3yGjYRg3JA4zy4V8vGFJjatRXIlzbedWDHfQ/m3IdO357Zj
+X-Received: by 2002:a17:90b:4a03:b0:3b4:9a2:9a2f with SMTP id
+ 98e67ed59e1d1-3b8ba6d7c40mr4036594a91.14.1797032580781; 
+ Fri, 11 Dec 2026 15:43:00 -0800 (PST)
 Received: from stoup (n114-77-82-54.mas2.nsw.optusnet.com.au. [114.77.82.54])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b8bf488d69sm5653043a91.6.2026.12.11.15.43.03
+ 98e67ed59e1d1-3b8bf488d69sm5653043a91.6.2026.12.11.15.42.59
  for <qemu-devel@nongnu.org>
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 11 Dec 2026 15:43:04 -0800 (PST)
+ Fri, 11 Dec 2026 15:43:00 -0800 (PST)
 From: Richard Henderson <richard.henderson@linaro.org>
 To: qemu-devel@nongnu.org
-Subject: [PATCH v3 26/51] accel/tcg: Always use IntervalTree for code lookups
-Date: Sat, 12 Dec 2026 10:41:37 +1100
-Message-ID: <20261211234202.2345016-27-richard.henderson@linaro.org>
+Subject: [PATCH v3 24/51] accel/tcg: Partially unify MMULookupPageData and
+ TLBLookupOutput
+Date: Sat, 12 Dec 2026 10:41:35 +1100
+Message-ID: <20261211234202.2345016-25-richard.henderson@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261211234202.2345016-1-richard.henderson@linaro.org>
 References: <20261211234202.2345016-1-richard.henderson@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::52f;
- envelope-from=richard.henderson@linaro.org; helo=mail-pg1-x52f.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1030;
+ envelope-from=richard.henderson@linaro.org; helo=mail-pj1-x1030.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -105,227 +106,449 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Because translation is special, we don't need the speed
-of the direct-mapped softmmu tlb.  We cache lookups in
-DisasContextBase within the translator loop anyway.
-
-Drop the addr_code comparator from CPUTLBEntry.
-Go directly to the IntervalTree for MMU_INST_FETCH.
-Derive exec flags from read flags.
-
 Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
 ---
- include/exec/mmu-access-type.h |  1 -
- include/exec/tlb-common.h      |  7 ++-
- accel/tcg/cputlb.c             | 95 ++++++++++++++++++++--------------
- 3 files changed, 58 insertions(+), 45 deletions(-)
+ accel/tcg/cputlb.c | 147 ++++++++++++++++++++++-----------------------
+ 1 file changed, 72 insertions(+), 75 deletions(-)
 
-diff --git a/include/exec/mmu-access-type.h b/include/exec/mmu-access-type.h
-index 28bbb05b94..e3fba07f82 100644
---- a/include/exec/mmu-access-type.h
-+++ b/include/exec/mmu-access-type.h
-@@ -12,7 +12,6 @@ typedef enum MMUAccessType {
-     MMU_DATA_LOAD  = 0,
-     MMU_DATA_STORE = 1,
-     MMU_INST_FETCH = 2
--#define MMU_ACCESS_COUNT 3
- } MMUAccessType;
- 
- #endif
-diff --git a/include/exec/tlb-common.h b/include/exec/tlb-common.h
-index 0a6a0a2924..099b3917d4 100644
---- a/include/exec/tlb-common.h
-+++ b/include/exec/tlb-common.h
-@@ -19,14 +19,13 @@
- #ifndef EXEC_TLB_COMMON_H
- #define EXEC_TLB_COMMON_H 1
- 
--#define CPU_TLB_ENTRY_BITS (HOST_LONG_BITS == 32 ? 4 : 5)
-+#define CPU_TLB_ENTRY_BITS  5
- 
- /* Minimalized TLB entry for use by TCG fast path. */
- typedef union CPUTLBEntry {
-     struct {
-         uintptr_t addr_read;
-         uintptr_t addr_write;
--        uintptr_t addr_code;
-         /*
-          * Addend to virtual address to get host address.  IO accesses
-          * use the corresponding iotlb value.
-@@ -35,7 +34,7 @@ typedef union CPUTLBEntry {
-     };
-     /*
-      * Padding to get a power of two size, as well as index
--     * access to addr_{read,write,code}.
-+     * access to addr_{read,write}.
-      */
-     uintptr_t addr_idx[(1 << CPU_TLB_ENTRY_BITS) / sizeof(uintptr_t)];
- } CPUTLBEntry;
-@@ -93,7 +92,7 @@ struct CPUTLBEntryFull {
-      * Additional tlb flags for use by the slow path. If non-zero,
-      * the corresponding CPUTLBEntry comparator must have TLB_FORCE_SLOW.
-      */
--    uint8_t slow_flags[MMU_ACCESS_COUNT];
-+    uint8_t slow_flags[2];
- 
-     /*
-      * Allow target-specific additions to this structure.
 diff --git a/accel/tcg/cputlb.c b/accel/tcg/cputlb.c
-index 88167af46c..a6c6d492ce 100644
+index 6fa6238409..c25ef1494b 100644
 --- a/accel/tcg/cputlb.c
 +++ b/accel/tcg/cputlb.c
-@@ -96,8 +96,9 @@ static inline uint64_t tlb_read_idx(const CPUTLBEntry *entry,
-                       MMU_DATA_LOAD * sizeof(uintptr_t));
-     QEMU_BUILD_BUG_ON(offsetof(CPUTLBEntry, addr_write) !=
-                       MMU_DATA_STORE * sizeof(uintptr_t));
--    QEMU_BUILD_BUG_ON(offsetof(CPUTLBEntry, addr_code) !=
--                      MMU_INST_FETCH * sizeof(uintptr_t));
-+
-+    tcg_debug_assert(access_type == MMU_DATA_LOAD ||
-+                     access_type == MMU_DATA_STORE);
+@@ -1640,10 +1640,7 @@ bool tlb_plugin_lookup(CPUState *cpu, vaddr addr, int mmu_idx,
+  */
  
-     const uintptr_t *ptr = &entry->addr_idx[access_type];
-     /* ofs might correspond to .addr_write, so use qatomic_read */
-@@ -445,8 +446,7 @@ static bool tlb_hit_page_mask_anyprot(CPUTLBEntry *tlb_entry,
-     mask &= TARGET_PAGE_MASK | TLB_INVALID_MASK;
+ typedef struct MMULookupPageData {
+-    CPUTLBEntryFull *full;
+-    void *haddr;
+     vaddr addr;
+-    int flags;
+     int size;
+     TLBLookupOutput o;
+ } MMULookupPageData;
+@@ -1680,10 +1677,6 @@ static void mmu_lookup1(CPUState *cpu, MMULookupPageData *data, MemOp memop,
+     };
  
-     return (page == (tlb_entry->addr_read & mask) ||
--            page == (tlb_addr_write(tlb_entry) & mask) ||
--            page == (tlb_entry->addr_code & mask));
-+            page == (tlb_addr_write(tlb_entry) & mask));
+     tlb_lookup_nofail(cpu, &data->o, &i);
+-
+-    data->full = data->o.full;
+-    data->flags = data->o.flags;
+-    data->haddr = data->o.haddr;
  }
  
- /* Called with tlb_c.lock held */
-@@ -1140,9 +1140,6 @@ void tlb_set_page_full(CPUState *cpu, int mmu_idx,
-     /* Now calculate the new entry */
-     node->copy.addend = addend - addr_page;
+ /**
+@@ -1699,24 +1692,22 @@ static void mmu_lookup1(CPUState *cpu, MMULookupPageData *data, MemOp memop,
+ static void mmu_watch_or_dirty(CPUState *cpu, MMULookupPageData *data,
+                                MMUAccessType access_type, uintptr_t ra)
+ {
+-    CPUTLBEntryFull *full = data->full;
+-    vaddr addr = data->addr;
+-    int flags = data->flags;
+-    int size = data->size;
++    int flags = data->o.flags;
  
--    tlb_set_compare(full, &node->copy, addr_page, read_flags,
--                    MMU_INST_FETCH, prot & PAGE_EXEC);
--
-     if (wp_flags & BP_MEM_READ) {
-         read_flags |= TLB_WATCHPOINT;
-     }
-@@ -1273,35 +1270,40 @@ static bool tlb_lookup(CPUState *cpu, TLBLookupOutput *o,
-     CPUTLBDescFast *fast = cpu_tlb_fast(cpu, i->mmu_idx);
-     vaddr addr = i->addr;
-     MMUAccessType access_type = i->access_type;
--    CPUTLBEntryFull *full;
--    CPUTLBEntryTree *node;
--    CPUTLBEntry *entry;
--    uint64_t cmp;
-     bool probe = i->memop_probe < 0;
-     MemOp memop = probe ? 0 : i->memop_probe;
-     int flags = TLB_FLAGS_MASK & ~TLB_FORCE_SLOW;
-+    CPUTLBEntry *entry = NULL;
-+    CPUTLBEntryFull *full = NULL;
-+    CPUTLBEntryTree *node;
- 
-     o->did_tlb_fill = false;
- 
--    /* Primary lookup in the fast tlb. */
--    entry = tlbfast_entry(fast, addr);
--    full = &desc->fulltlb[tlbfast_index(fast, addr)];
--    cmp = tlb_read_idx(entry, access_type);
--    if (tlb_hit(cmp, addr)) {
--        goto found;
-+    /* Primary lookup in the fast tlb, data only. */
-+    if (access_type != MMU_INST_FETCH) {
-+        entry = tlbfast_entry(fast, addr);
-+        full = &desc->fulltlb[tlbfast_index(fast, addr)];
-+        if (tlb_hit(tlb_read_idx(entry, access_type), addr)) {
-+            goto found_data;
-+        }
+     /* On watchpoint hit, this will longjmp out.  */
+     if (flags & TLB_WATCHPOINT) {
+         int wp = access_type == MMU_DATA_STORE ? BP_MEM_WRITE : BP_MEM_READ;
+-        cpu_check_watchpoint(cpu, addr, size, full->attrs, wp, ra);
++        cpu_check_watchpoint(cpu, data->addr, data->size,
++                             data->o.full->attrs, wp, ra);
+         flags &= ~TLB_WATCHPOINT;
      }
  
-     /* Secondary lookup in the IntervalTree. */
-     node = tlbtree_lookup_addr(desc, addr);
-     if (node) {
--        cmp = tlb_read_idx(&node->copy, access_type);
--        if (tlb_hit(cmp, addr)) {
--            /* Install the cached entry. */
--            qemu_spin_lock(&cpu->neg.tlb.c.lock);
--            copy_tlb_helper_locked(entry, &node->copy);
--            qemu_spin_unlock(&cpu->neg.tlb.c.lock);
--            *full = node->full;
--            goto found;
-+        if (access_type == MMU_INST_FETCH) {
-+            if (node->full.prot & PAGE_EXEC) {
-+                goto found_code;
-+            }
-+        } else {
-+            if (tlb_hit(tlb_read_idx(&node->copy, access_type), addr)) {
-+                /* Install the cached entry. */
-+                qemu_spin_lock(&cpu->neg.tlb.c.lock);
-+                copy_tlb_helper_locked(entry, &node->copy);
-+                qemu_spin_unlock(&cpu->neg.tlb.c.lock);
-+                *full = node->full;
-+                goto found_data;
-+            }
+     /* Note that notdirty is only set for writes. */
+     if (flags & TLB_NOTDIRTY) {
+-        notdirty_write(cpu, addr, size, full, ra);
++        notdirty_write(cpu, data->addr, data->size, data->o.full, ra);
+         flags &= ~TLB_NOTDIRTY;
+     }
+-    data->flags = flags;
++    data->o.flags = flags;
+ }
+ 
+ /**
+@@ -1754,7 +1745,7 @@ static bool mmu_lookup(CPUState *cpu, vaddr addr, MemOpIdx oi,
+     last = addr + l->page[0].size - 1;
+     crosspage = (addr ^ last) & TARGET_PAGE_MASK;
+     if (likely(!crosspage)) {
+-        flags = l->page[0].flags;
++        flags = l->page[0].o.flags;
+         if (unlikely(flags & (TLB_WATCHPOINT | TLB_NOTDIRTY))) {
+             mmu_watch_or_dirty(cpu, &l->page[0], type, ra);
          }
+@@ -1773,7 +1764,7 @@ static bool mmu_lookup(CPUState *cpu, vaddr addr, MemOpIdx oi,
+         /* Lookup and recognize exceptions from the second page. */
+         mmu_lookup1(cpu, &l->page[1], 0, l->mmu_idx, type, ra);
+ 
+-        flags = l->page[0].flags | l->page[1].flags;
++        flags = l->page[0].o.flags | l->page[1].o.flags;
+         if (unlikely(flags & (TLB_WATCHPOINT | TLB_NOTDIRTY))) {
+             mmu_watch_or_dirty(cpu, &l->page[0], type, ra);
+             mmu_watch_or_dirty(cpu, &l->page[1], type, ra);
+@@ -1986,7 +1977,7 @@ static Int128 do_ld16_mmio_beN(CPUState *cpu, CPUTLBEntryFull *full,
+  */
+ static uint64_t do_ld_bytes_beN(MMULookupPageData *p, uint64_t ret_be)
+ {
+-    uint8_t *haddr = p->haddr;
++    uint8_t *haddr = p->o.haddr;
+     int i, size = p->size;
+ 
+     for (i = 0; i < size; i++) {
+@@ -2004,7 +1995,7 @@ static uint64_t do_ld_bytes_beN(MMULookupPageData *p, uint64_t ret_be)
+  */
+ static uint64_t do_ld_parts_beN(MMULookupPageData *p, uint64_t ret_be)
+ {
+-    void *haddr = p->haddr;
++    void *haddr = p->o.haddr;
+     int size = p->size;
+ 
+     do {
+@@ -2055,7 +2046,7 @@ static uint64_t do_ld_whole_be8(CPUState *cpu, uintptr_t ra,
+                                 MMULookupPageData *p, uint64_t ret_be)
+ {
+     int o = p->addr & 7;
+-    uint64_t x = load_atomic8(p->haddr - o);
++    uint64_t x = load_atomic8(p->o.haddr - o);
+ 
+     x = cpu_to_be64(x);
+     x <<= o * 8;
+@@ -2075,7 +2066,7 @@ static Int128 do_ld_whole_be16(CPUState *cpu, uintptr_t ra,
+                                MMULookupPageData *p, uint64_t ret_be)
+ {
+     int o = p->addr & 15;
+-    Int128 x, y = load_atomic16_or_exit(cpu, ra, p->haddr - o);
++    Int128 x, y = load_atomic16_or_exit(cpu, ra, p->o.haddr - o);
+     int size = p->size;
+ 
+     if (!HOST_BIG_ENDIAN) {
+@@ -2098,8 +2089,8 @@ static uint64_t do_ld_beN(CPUState *cpu, MMULookupPageData *p,
+     MemOp atom;
+     unsigned tmp, half_size;
+ 
+-    if (unlikely(p->flags & TLB_MMIO)) {
+-        return do_ld_mmio_beN(cpu, p->full, ret_be, p->addr, p->size,
++    if (unlikely(p->o.flags & TLB_MMIO)) {
++        return do_ld_mmio_beN(cpu, p->o.full, ret_be, p->addr, p->size,
+                               mmu_idx, type, ra);
      }
  
-@@ -1311,23 +1313,38 @@ static bool tlb_lookup(CPUState *cpu, TLBLookupOutput *o,
-         tcg_debug_assert(probe);
-         return false;
-     }
--
-     o->did_tlb_fill = true;
+@@ -2144,8 +2135,9 @@ static Int128 do_ld16_beN(CPUState *cpu, MMULookupPageData *p,
+     uint64_t b;
+     MemOp atom;
  
--    entry = tlbfast_entry(fast, addr);
--    full = &desc->fulltlb[tlbfast_index(fast, addr)];
--    cmp = tlb_read_idx(entry, access_type);
--    /*
--     * With PAGE_WRITE_INV, we set TLB_INVALID_MASK immediately,
--     * to force the next access through tlb_fill_align.  We've just
--     * called tlb_fill_align, so we know that this entry *is* valid.
--     */
--    flags &= ~TLB_INVALID_MASK;
-+    /* Find the node just inserted by tlb_fill_align. */
-+    node = tlbtree_lookup_addr(desc, addr);
-+    tcg_debug_assert(node);
-+
-+    if (access_type != MMU_INST_FETCH) {
-+        full = &node->full;
-+        entry = &node->copy;
-+        goto found_data;
-+    }
-+
-+ found_code:
-+    full = &node->full;
-+    entry = &node->copy;
-+    flags = full->slow_flags[MMU_DATA_LOAD] & TLB_MMIO;
-     goto done;
- 
-- found:
--    /* Alignment has not been checked by tlb_fill_align. */
--    {
-+ found_data:
-+    flags = TLB_FLAGS_MASK & ~TLB_FORCE_SLOW;
-+    flags &= tlb_read_idx(entry, access_type);
-+    flags |= full->slow_flags[access_type];
-+
-+    if (o->did_tlb_fill) {
-+        /*
-+         * With PAGE_WRITE_INV, we set TLB_INVALID_MASK immediately,
-+         * to force the next access through tlb_fill_align.  We've just
-+         * called tlb_fill_align, so we know that this entry *is* valid.
-+         */
-+        flags &= ~TLB_INVALID_MASK;
-+    } else {
-+        /* Alignment has not been checked by tlb_fill_align. */
-         int a_bits = memop_tlb_alignment_bits(memop, flags & TLB_CHECK_ALIGNED);
-         if (unlikely(addr & ((1 << a_bits) - 1))) {
-             cpu_unaligned_access(cpu, addr, access_type, i->mmu_idx, i->ra);
-@@ -1335,8 +1352,6 @@ static bool tlb_lookup(CPUState *cpu, TLBLookupOutput *o,
+-    if (unlikely(p->flags & TLB_MMIO)) {
+-        return do_ld16_mmio_beN(cpu, p->full, a, p->addr, size, mmu_idx, ra);
++    if (unlikely(p->o.flags & TLB_MMIO)) {
++        return do_ld16_mmio_beN(cpu, p->o.full, a, p->addr,
++                                size, mmu_idx, ra);
      }
  
-  done:
--    flags &= cmp;
--    flags |= full->slow_flags[access_type];
-     o->flags = flags;
-     o->full = full;
-     o->haddr = (void *)((uintptr_t)addr + entry->addend);
+     /*
+@@ -2157,7 +2149,7 @@ static Int128 do_ld16_beN(CPUState *cpu, MMULookupPageData *p,
+     case MO_ATOM_SUBALIGN:
+         p->size = size - 8;
+         a = do_ld_parts_beN(p, a);
+-        p->haddr += size - 8;
++        p->o.haddr += size - 8;
+         p->size = 8;
+         b = do_ld_parts_beN(p, 0);
+         break;
+@@ -2176,7 +2168,7 @@ static Int128 do_ld16_beN(CPUState *cpu, MMULookupPageData *p,
+     case MO_ATOM_NONE:
+         p->size = size - 8;
+         a = do_ld_bytes_beN(p, a);
+-        b = ldq_be_p(p->haddr + size - 8);
++        b = ldq_be_p(p->o.haddr + size - 8);
+         break;
+ 
+     default:
+@@ -2189,10 +2181,11 @@ static Int128 do_ld16_beN(CPUState *cpu, MMULookupPageData *p,
+ static uint8_t do_ld_1(CPUState *cpu, MMULookupPageData *p, int mmu_idx,
+                        MMUAccessType type, uintptr_t ra)
+ {
+-    if (unlikely(p->flags & TLB_MMIO)) {
+-        return do_ld_mmio_beN(cpu, p->full, 0, p->addr, 1, mmu_idx, type, ra);
++    if (unlikely(p->o.flags & TLB_MMIO)) {
++        return do_ld_mmio_beN(cpu, p->o.full, 0, p->addr, 1,
++                              mmu_idx, type, ra);
+     } else {
+-        return *(uint8_t *)p->haddr;
++        return *(uint8_t *)p->o.haddr;
+     }
+ }
+ 
+@@ -2201,14 +2194,15 @@ static uint16_t do_ld_2(CPUState *cpu, MMULookupPageData *p, int mmu_idx,
+ {
+     uint16_t ret;
+ 
+-    if (unlikely(p->flags & TLB_MMIO)) {
+-        ret = do_ld_mmio_beN(cpu, p->full, 0, p->addr, 2, mmu_idx, type, ra);
++    if (unlikely(p->o.flags & TLB_MMIO)) {
++        ret = do_ld_mmio_beN(cpu, p->o.full, 0, p->addr, 2,
++                             mmu_idx, type, ra);
+         if ((memop & MO_BSWAP) == MO_LE) {
+             ret = bswap16(ret);
+         }
+     } else {
+         /* Perform the load host endian, then swap if necessary. */
+-        ret = load_atom_2(cpu, ra, p->haddr, memop);
++        ret = load_atom_2(cpu, ra, p->o.haddr, memop);
+         if (memop & MO_BSWAP) {
+             ret = bswap16(ret);
+         }
+@@ -2221,14 +2215,15 @@ static uint32_t do_ld_4(CPUState *cpu, MMULookupPageData *p, int mmu_idx,
+ {
+     uint32_t ret;
+ 
+-    if (unlikely(p->flags & TLB_MMIO)) {
+-        ret = do_ld_mmio_beN(cpu, p->full, 0, p->addr, 4, mmu_idx, type, ra);
++    if (unlikely(p->o.flags & TLB_MMIO)) {
++        ret = do_ld_mmio_beN(cpu, p->o.full, 0, p->addr, 4,
++                             mmu_idx, type, ra);
+         if ((memop & MO_BSWAP) == MO_LE) {
+             ret = bswap32(ret);
+         }
+     } else {
+         /* Perform the load host endian. */
+-        ret = load_atom_4(cpu, ra, p->haddr, memop);
++        ret = load_atom_4(cpu, ra, p->o.haddr, memop);
+         if (memop & MO_BSWAP) {
+             ret = bswap32(ret);
+         }
+@@ -2241,14 +2236,15 @@ static uint64_t do_ld_8(CPUState *cpu, MMULookupPageData *p, int mmu_idx,
+ {
+     uint64_t ret;
+ 
+-    if (unlikely(p->flags & TLB_MMIO)) {
+-        ret = do_ld_mmio_beN(cpu, p->full, 0, p->addr, 8, mmu_idx, type, ra);
++    if (unlikely(p->o.flags & TLB_MMIO)) {
++        ret = do_ld_mmio_beN(cpu, p->o.full, 0, p->addr, 8,
++                             mmu_idx, type, ra);
+         if ((memop & MO_BSWAP) == MO_LE) {
+             ret = bswap64(ret);
+         }
+     } else {
+         /* Perform the load host endian. */
+-        ret = load_atom_8(cpu, ra, p->haddr, memop);
++        ret = load_atom_8(cpu, ra, p->o.haddr, memop);
+         if (memop & MO_BSWAP) {
+             ret = bswap64(ret);
+         }
+@@ -2348,15 +2344,15 @@ static Int128 do_ld16_mmu(CPUState *cpu, vaddr addr,
+     cpu_req_mo(cpu, TCG_MO_LD_LD | TCG_MO_ST_LD);
+     crosspage = mmu_lookup(cpu, addr, oi, ra, MMU_DATA_LOAD, &l);
+     if (likely(!crosspage)) {
+-        if (unlikely(l.page[0].flags & TLB_MMIO)) {
+-            ret = do_ld16_mmio_beN(cpu, l.page[0].full, 0, addr, 16,
++        if (unlikely(l.page[0].o.flags & TLB_MMIO)) {
++            ret = do_ld16_mmio_beN(cpu, l.page[0].o.full, 0, addr, 16,
+                                    l.mmu_idx, ra);
+             if ((l.memop & MO_BSWAP) == MO_LE) {
+                 ret = bswap128(ret);
+             }
+         } else {
+             /* Perform the load host endian. */
+-            ret = load_atom_16(cpu, ra, l.page[0].haddr, l.memop);
++            ret = load_atom_16(cpu, ra, l.page[0].o.haddr, l.memop);
+             if (l.memop & MO_BSWAP) {
+                 ret = bswap128(ret);
+             }
+@@ -2498,10 +2494,10 @@ static uint64_t do_st_leN(CPUState *cpu, MMULookupPageData *p,
+     MemOp atom;
+     unsigned tmp, half_size;
+ 
+-    if (unlikely(p->flags & TLB_MMIO)) {
+-        return do_st_mmio_leN(cpu, p->full, val_le, p->addr,
++    if (unlikely(p->o.flags & TLB_MMIO)) {
++        return do_st_mmio_leN(cpu, p->o.full, val_le, p->addr,
+                               p->size, mmu_idx, ra);
+-    } else if (unlikely(p->flags & TLB_DISCARD_WRITE)) {
++    } else if (unlikely(p->o.flags & TLB_DISCARD_WRITE)) {
+         return val_le >> (p->size * 8);
+     }
+ 
+@@ -2512,7 +2508,7 @@ static uint64_t do_st_leN(CPUState *cpu, MMULookupPageData *p,
+     atom = mop & MO_ATOM_MASK;
+     switch (atom) {
+     case MO_ATOM_SUBALIGN:
+-        return store_parts_leN(p->haddr, p->size, val_le);
++        return store_parts_leN(p->o.haddr, p->size, val_le);
+ 
+     case MO_ATOM_IFALIGN_PAIR:
+     case MO_ATOM_WITHIN16_PAIR:
+@@ -2522,14 +2518,14 @@ static uint64_t do_st_leN(CPUState *cpu, MMULookupPageData *p,
+         if (atom == MO_ATOM_IFALIGN_PAIR
+             ? p->size == half_size
+             : p->size >= half_size) {
+-            return store_whole_le8(p->haddr, p->size, val_le);
++            return store_whole_le8(p->o.haddr, p->size, val_le);
+         }
+         /* fall through */
+ 
+     case MO_ATOM_IFALIGN:
+     case MO_ATOM_WITHIN16:
+     case MO_ATOM_NONE:
+-        return store_bytes_leN(p->haddr, p->size, val_le);
++        return store_bytes_leN(p->o.haddr, p->size, val_le);
+ 
+     default:
+         g_assert_not_reached();
+@@ -2546,10 +2542,10 @@ static uint64_t do_st16_leN(CPUState *cpu, MMULookupPageData *p,
+     int size = p->size;
+     MemOp atom;
+ 
+-    if (unlikely(p->flags & TLB_MMIO)) {
+-        return do_st16_mmio_leN(cpu, p->full, val_le, p->addr,
++    if (unlikely(p->o.flags & TLB_MMIO)) {
++        return do_st16_mmio_leN(cpu, p->o.full, val_le, p->addr,
+                                 size, mmu_idx, ra);
+-    } else if (unlikely(p->flags & TLB_DISCARD_WRITE)) {
++    } else if (unlikely(p->o.flags & TLB_DISCARD_WRITE)) {
+         return int128_gethi(val_le) >> ((size - 8) * 8);
+     }
+ 
+@@ -2560,8 +2556,8 @@ static uint64_t do_st16_leN(CPUState *cpu, MMULookupPageData *p,
+     atom = mop & MO_ATOM_MASK;
+     switch (atom) {
+     case MO_ATOM_SUBALIGN:
+-        store_parts_leN(p->haddr, 8, int128_getlo(val_le));
+-        return store_parts_leN(p->haddr + 8, p->size - 8,
++        store_parts_leN(p->o.haddr, 8, int128_getlo(val_le));
++        return store_parts_leN(p->o.haddr + 8, p->size - 8,
+                                int128_gethi(val_le));
+ 
+     case MO_ATOM_WITHIN16_PAIR:
+@@ -2569,7 +2565,7 @@ static uint64_t do_st16_leN(CPUState *cpu, MMULookupPageData *p,
+         if (!HAVE_CMPXCHG128) {
+             cpu_loop_exit_atomic(cpu, ra);
+         }
+-        return store_whole_le16(p->haddr, p->size, val_le);
++        return store_whole_le16(p->o.haddr, p->size, val_le);
+ 
+     case MO_ATOM_IFALIGN_PAIR:
+         /*
+@@ -2579,8 +2575,8 @@ static uint64_t do_st16_leN(CPUState *cpu, MMULookupPageData *p,
+     case MO_ATOM_IFALIGN:
+     case MO_ATOM_WITHIN16:
+     case MO_ATOM_NONE:
+-        stq_le_p(p->haddr, int128_getlo(val_le));
+-        return store_bytes_leN(p->haddr + 8, p->size - 8,
++        stq_le_p(p->o.haddr, int128_getlo(val_le));
++        return store_bytes_leN(p->o.haddr + 8, p->size - 8,
+                                int128_gethi(val_le));
+ 
+     default:
+@@ -2591,69 +2587,69 @@ static uint64_t do_st16_leN(CPUState *cpu, MMULookupPageData *p,
+ static void do_st_1(CPUState *cpu, MMULookupPageData *p, uint8_t val,
+                     int mmu_idx, uintptr_t ra)
+ {
+-    if (unlikely(p->flags & TLB_MMIO)) {
+-        do_st_mmio_leN(cpu, p->full, val, p->addr, 1, mmu_idx, ra);
+-    } else if (unlikely(p->flags & TLB_DISCARD_WRITE)) {
++    if (unlikely(p->o.flags & TLB_MMIO)) {
++        do_st_mmio_leN(cpu, p->o.full, val, p->addr, 1, mmu_idx, ra);
++    } else if (unlikely(p->o.flags & TLB_DISCARD_WRITE)) {
+         /* nothing */
+     } else {
+-        *(uint8_t *)p->haddr = val;
++        *(uint8_t *)p->o.haddr = val;
+     }
+ }
+ 
+ static void do_st_2(CPUState *cpu, MMULookupPageData *p, uint16_t val,
+                     int mmu_idx, MemOp memop, uintptr_t ra)
+ {
+-    if (unlikely(p->flags & TLB_MMIO)) {
++    if (unlikely(p->o.flags & TLB_MMIO)) {
+         if ((memop & MO_BSWAP) != MO_LE) {
+             val = bswap16(val);
+         }
+-        do_st_mmio_leN(cpu, p->full, val, p->addr, 2, mmu_idx, ra);
+-    } else if (unlikely(p->flags & TLB_DISCARD_WRITE)) {
++        do_st_mmio_leN(cpu, p->o.full, val, p->addr, 2, mmu_idx, ra);
++    } else if (unlikely(p->o.flags & TLB_DISCARD_WRITE)) {
+         /* nothing */
+     } else {
+         /* Swap to host endian if necessary, then store. */
+         if (memop & MO_BSWAP) {
+             val = bswap16(val);
+         }
+-        store_atom_2(cpu, ra, p->haddr, memop, val);
++        store_atom_2(cpu, ra, p->o.haddr, memop, val);
+     }
+ }
+ 
+ static void do_st_4(CPUState *cpu, MMULookupPageData *p, uint32_t val,
+                     int mmu_idx, MemOp memop, uintptr_t ra)
+ {
+-    if (unlikely(p->flags & TLB_MMIO)) {
++    if (unlikely(p->o.flags & TLB_MMIO)) {
+         if ((memop & MO_BSWAP) != MO_LE) {
+             val = bswap32(val);
+         }
+-        do_st_mmio_leN(cpu, p->full, val, p->addr, 4, mmu_idx, ra);
+-    } else if (unlikely(p->flags & TLB_DISCARD_WRITE)) {
++        do_st_mmio_leN(cpu, p->o.full, val, p->addr, 4, mmu_idx, ra);
++    } else if (unlikely(p->o.flags & TLB_DISCARD_WRITE)) {
+         /* nothing */
+     } else {
+         /* Swap to host endian if necessary, then store. */
+         if (memop & MO_BSWAP) {
+             val = bswap32(val);
+         }
+-        store_atom_4(cpu, ra, p->haddr, memop, val);
++        store_atom_4(cpu, ra, p->o.haddr, memop, val);
+     }
+ }
+ 
+ static void do_st_8(CPUState *cpu, MMULookupPageData *p, uint64_t val,
+                     int mmu_idx, MemOp memop, uintptr_t ra)
+ {
+-    if (unlikely(p->flags & TLB_MMIO)) {
++    if (unlikely(p->o.flags & TLB_MMIO)) {
+         if ((memop & MO_BSWAP) != MO_LE) {
+             val = bswap64(val);
+         }
+-        do_st_mmio_leN(cpu, p->full, val, p->addr, 8, mmu_idx, ra);
+-    } else if (unlikely(p->flags & TLB_DISCARD_WRITE)) {
++        do_st_mmio_leN(cpu, p->o.full, val, p->addr, 8, mmu_idx, ra);
++    } else if (unlikely(p->o.flags & TLB_DISCARD_WRITE)) {
+         /* nothing */
+     } else {
+         /* Swap to host endian if necessary, then store. */
+         if (memop & MO_BSWAP) {
+             val = bswap64(val);
+         }
+-        store_atom_8(cpu, ra, p->haddr, memop, val);
++        store_atom_8(cpu, ra, p->o.haddr, memop, val);
+     }
+ }
+ 
+@@ -2746,19 +2742,20 @@ static void do_st16_mmu(CPUState *cpu, vaddr addr, Int128 val,
+     cpu_req_mo(cpu, TCG_MO_LD_ST | TCG_MO_ST_ST);
+     crosspage = mmu_lookup(cpu, addr, oi, ra, MMU_DATA_STORE, &l);
+     if (likely(!crosspage)) {
+-        if (unlikely(l.page[0].flags & TLB_MMIO)) {
++        if (unlikely(l.page[0].o.flags & TLB_MMIO)) {
+             if ((l.memop & MO_BSWAP) != MO_LE) {
+                 val = bswap128(val);
+             }
+-            do_st16_mmio_leN(cpu, l.page[0].full, val, addr, 16, l.mmu_idx, ra);
+-        } else if (unlikely(l.page[0].flags & TLB_DISCARD_WRITE)) {
++            do_st16_mmio_leN(cpu, l.page[0].o.full, val, addr,
++                             16, l.mmu_idx, ra);
++        } else if (unlikely(l.page[0].o.flags & TLB_DISCARD_WRITE)) {
+             /* nothing */
+         } else {
+             /* Swap to host endian if necessary, then store. */
+             if (l.memop & MO_BSWAP) {
+                 val = bswap128(val);
+             }
+-            store_atom_16(cpu, ra, l.page[0].haddr, l.memop, val);
++            store_atom_16(cpu, ra, l.page[0].o.haddr, l.memop, val);
+         }
+         return;
+     }
 -- 
 2.53.0
 
