@@ -1,109 +1,138 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CBA0606A327
-	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 19:06:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8833E606A327
+	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 19:34:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=DiypG/G0
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=baDXrzJ3;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EPbwvtk9
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xc5wI-0007Gj-7m; Fri, 11 Dec 2026 14:05:54 -0500
+	id 1xc6ND-0005wU-EV; Fri, 11 Dec 2026 14:33:43 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <tgamblin@baylibre.com>)
- id 1xc5w5-0007DV-TG
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 14:05:42 -0500
-Received: from mail-ua1-x931.google.com ([2607:f8b0:4864:20::931])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <tgamblin@baylibre.com>)
- id 1xc5w3-0001dG-7y
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 14:05:40 -0500
-Received: by mail-ua1-x931.google.com with SMTP id
- a1e0cc1a2514c-97ccbba8e86so340995241.3
- for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 11:05:38 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
+ id 1xc6NA-0005wD-RP
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 14:33:40 -0500
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
+ id 1xc6N8-0005OP-Hg
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 14:33:40 -0500
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BBGuOpn787675
+ for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 19:33:36 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:date:from:message-id:mime-version
+ :subject:to; s=qcppdkim1; bh=Aq7q/Ff2gU557oxupQX91Ms8LmznWsctykn
+ Ucznx7F8=; b=baDXrzJ3CqaexyL+yIcaWFAR8GEf5wAfFF2t5Z+2iND45x+22wC
+ gJdwVSpsvw3NXZDRTigOrVI6CI5H2yxYwLletU8VM5F/R4qPRJNuXiA1vf4Y/EN5
+ tGQKmsIIgJPm6QfdbQLtZnGfcGx7mNk2F5+XCyQhdKHy+Uddxd4qWgTvUdl9jz/T
+ zQQhWan3yP+SX16S4o+XHpY1h2Fj7bPdepTJeVNmMPW6fos/1KP6eWO0FvFZLxA5
+ 4fFwZqO4v40yxD1oupnJV2Jg109arxpRcL7R+PRZjDja9rcsgghExHJNrPcuLU2U
+ eIdrbONxtQ4lR3SFSH/Ok/Njn/iAYZAAqig==
+Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com
+ [209.85.210.198])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbsv31eg-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 19:33:36 +0000 (GMT)
+Received: by mail-pf1-f198.google.com with SMTP id
+ d2e1a72fcca58-8b5e3b5daffso1990305b3a.2
+ for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 11:33:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=baylibre.com; s=google; t=1797015938; x=1797620738; darn=nongnu.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=r2g1rdoAl5S2ihlq+RHRAN34f76f4e0PTea3m6g3TWc=;
- b=DiypG/G0lKtniVN7lsVzVb5XTeqmYrs319ntAxExtj6AVmsxauWnDN/U6B0QMn9mVd
- WMpgPNC7uHdDrVtUgvOMG6G/gy8eUh7u77gdMOedfvW7xon6fy2DAUSSQEkZxGiT8NoV
- WVXLOoYBvUUa7MTSdhGTrbdtfRhEcvGjaCkJxNAzpcovdsLfVtpC/f0MLj8UU+yOCbVK
- sk2somxojR+td26gDij32JB6P+QFrzpeM78prdmiO+XPErpC/K7ImTpVf+qvOR69yCTD
- k8F7yGLp+JvH9rjhqNTrjvZGdH+jgWO+7ZTWUqLTXfZD/kDhIDAH1Jz1ccTu8F19tiF9
- pARA==
+ d=oss.qualcomm.com; s=google; t=1797017616; x=1797622416; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=Aq7q/Ff2gU557oxupQX91Ms8LmznWsctyknUcznx7F8=;
+ b=EPbwvtk9TlIxeFVAKRabxDeFFVCpHXGnqiY3+9Ac7wLfnlv9SvMGyYnoKfyQVCwuCM
+ muhM22+xPSu/FvopCmwqW2Fe2ECNa8lYOPxeY9+f4P7BKqL6o83ByGgy+DO1OyMOtu19
+ a4XvEDk2QvXuwnUqJ9FUKqRKpDvZDAmGL89bJtKrqGOwnh9XGLAA/NQCwuVKDD31n8G2
+ nPQrNmdCzuvjV+aPrzt8raLci3iunZWbtudjgAsEaXDs0CAUuVLPP9sSoFESiOHw415j
+ pLZ5gFrGHLb8CCOFfTneXUb6xleNeihURzgyjY3cuSX7nt3yEnanLPdCP/SZ1mazSCLS
+ BI9w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797015938; x=1797620738;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=r2g1rdoAl5S2ihlq+RHRAN34f76f4e0PTea3m6g3TWc=;
- b=Q97yQUbTiCC1OMBvGPSaYNXVP7oqWJRkKmPjVP3OiZc0aXeS7TZYrn/rw7zOHPgWkV
- jDrpiAsnS3FStQjlBBvVZYmKm0cTDzeDNJwNDqmoUYYs1xiS2FtrfBxUQR8wGJ9zd2VU
- WmtB98SsJb0ohnBgbnmWcSsjWuFb8JhWdGmX4ChRDjVf+cfgxoImr72LwKV4XqkB1Txy
- WFC/Nbu5uwqDRkWu4Qi1x1+rM7tiCrfKx4KH5KezPOfez8CShfCa+7fAWf6RGDWKPvrx
- GdbPgI5vbGQhVykDkQXN8V5laEbZk+7CCxS50VCJa3CxImvqONK+AcZSNkk3VMINFjAk
- ItQw==
-X-Gm-Message-State: AB4q+uGPT5Bzzd5pQMtBDQSFHW1dOpk6FexD0chCka8YkoiAFI3m9yqn
- 1lLEkG51XKlDdjStj62CYg7NpbSgppcdutZhPUtS+mEeOVYksO7oT2GHXRkcQc2gJ8I=
-X-Gm-Gg: AZFdTZe0mKrXeWFNWXI9tmjcyaXV7ZKVZzin+YwWxmkrrILQwwlYQrEb8lZEEAEQRpS
- W+KuPdFH0WSWRuqERFvKRVzbFFgO5A8gw05RcPjt7Ny/D9jhrHevk3khhTMHBadhJ/Y8zc1Gn7U
- tuHvPPC9bQ7ooiRLB0v4xXbyrBr9j8WM3QUh0dC+r5VM8/Li6tQU4tbhNVzbFAPoMKrl7NcEagE
- imvaFqJh7xoY3mnky0hFF4HMmlwcI+7eOeJqmkLJhscYsE3BIfH0OXtzYFm1frscpziR/QGiBgO
- Bli6n5F5+TKAe9rKQoo27ttlyOpCICLoDQT2wxpicaEsA6VNDUpZ159qWBUQ9PGH1SGYoYZXOx1
- sDAiA91x6laKos0w+IoaFIbn1/BsfUPZDDRb1wF2Rj5tdVr80Pyve1r3LYmeNjU7h0cF4uUbQIq
- Iuj6Fi2ZRWHOgpwjbLsPA34RqXEJpJkFnPpxC3vfzAy6hNFQ9X5DzPT++LNhoqS4DLTPbnliiNI
- 9g+dkzwwdhcsDBHoOGiNbNWfSwsGS47tWyX8qOkg1+i4rBIm3T2ZVCGjJfKuQv88PTu/Tlfskuh
- I7EzVLol/Te1qhzzbIz3RTOOgDb8hWr3x24JUnZX//6lDcVUsfAmsOa9+q0hymj/cwO+w3A=
-X-Received: by 2002:a05:6102:e12:b0:7c3:8150:83e7 with SMTP id
- ada2fe7eead31-7db731004demr2833973137.9.1797015937979; 
- Fri, 11 Dec 2026 11:05:37 -0800 (PST)
-Received: from [100.86.14.21] ([2001:1970:3847:e000:1977:be2f:4a71:2892])
- by smtp.gmail.com with ESMTPSA id
- ada2fe7eead31-7db72d5b798sm1406329137.3.2026.12.11.11.05.36
+ d=1e100.net; s=20260707; t=1797017616; x=1797622416;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=Aq7q/Ff2gU557oxupQX91Ms8LmznWsctyknUcznx7F8=;
+ b=oNHJ2MoR66mwVB0i+1WTrdfSJn98uOrboYnpmZVQjNl5j/PVHCv599xsKFSY9whOuj
+ o96U37zut4t7CPROHeo8Bypkcw3lYN0LpFzSlLKxmghGXUTtOrqDRlgzCVfk+saIQZ8T
+ zOyVLc3MR5kZF9Xg4Dxglmw8vuoZaryR9WV3WSG/YUPcE3Nea3EGt+Iroh5giKeWpghg
+ PckgC6eEu+/7Ud1d6oyZWGchkadmVfLeT0EF7zmA3y6unpa4q7uj6PJcz/mpwkCgxGx6
+ BTTz8VzQHIPgC8kRyGU+ctEqSQbh0U4nMQx4Rh3eu9FqqvBHhiUb1E1PGUG+6GKDM+FE
+ EZSQ==
+X-Gm-Message-State: AB4q+uECrxvsnyzyzQL1uhRnsqEqlGTYbZX17rmz5L/fCLCLngFlGLls
+ 3dZliUgtTeNtkYRWrdS3ZaHZ+KqQQkoViY7Fz2bGPTX7/MI+op4fJu6xhY1VqJbr/maRLbkHqR0
+ Bgj2kFwgLuEOxpdeZfWpJKVvawlQI1rlwMPZeymX9fOd2qiPEsrYw0gaqm3IGc/KZmg==
+X-Gm-Gg: AZFdTZdcqh84LFek5rqgUz9qxuQdJppaQc6BGg3+lFveqcZtgv09zqa7rpAUOB960qm
+ HoBVxtqNsyMKlIfGzwWQKNO7OlIOq14AK8rfPW5qVIVRIL6+WlZGL6zXIqNWepy0QbeIxkNN5nV
+ h/b3Veae5s3Qmyv0ShDPv01yQBtzh0Aax8BXxC3D64YJdlXaR+HI5iTSmL1DfpWa6BgDuBuoECu
+ LHNOv6ekreEBKc2pU9h7yqGY8fNYUJz2pGcHHC1msCGBjhhZ55nN4ppNIM+CuPo8qcVvsEmdLm2
+ Uu7zJZrs5YeVcAdbrfkbMbLWw3hSlbCgas4x1bp6KmJSNU4qkha1XUQkl6aDlG74T+0FJVHe8Ek
+ XTMT4mdlR+1akJb4Ikt65VPMxWIONmhElvnuUIeTQpRYeEz9lI/KAN5XzNMBv/rmeDET/qVrLvE
+ ZDccIDjt+M8QId+EpH6K33Q70T3AiizOrKiEbN
+X-Received: by 2002:a05:6a00:a90b:b0:8e1:a567:6aae with SMTP id
+ d2e1a72fcca58-8e7c469c298mr4173835b3a.8.1797017615700; 
+ Fri, 11 Dec 2026 11:33:35 -0800 (PST)
+X-Received: by 2002:a05:6a00:a90b:b0:8e1:a567:6aae with SMTP id
+ d2e1a72fcca58-8e7c469c298mr4173815b3a.8.1797017615128; 
+ Fri, 11 Dec 2026 11:33:35 -0800 (PST)
+Received: from pc.taild8403c.ts.net (192-80-163-190.dyn.novuscom.net.
+ [192.80.163.190]) by smtp.gmail.com with ESMTPSA id
+ d2e1a72fcca58-8e7f2a3606dsm2396473b3a.54.2026.12.11.11.33.34
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 11 Dec 2026 11:05:37 -0800 (PST)
-From: Trevor Gamblin <tgamblin@baylibre.com>
-Date: Fri, 11 Dec 2026 14:05:15 -0500
-Subject: [PATCH v3 3/3] target/riscv: add tlb_flush_page helper, use for
- sfence.vma with vaddr operand
+ Fri, 11 Dec 2026 11:33:34 -0800 (PST)
+From: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+To: qemu-devel@nongnu.org
+Cc: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ qemu-stable@nongnu.org, Brian Cain <brian.cain@oss.qualcomm.com>
+Subject: [PATCH] target/hexagon: report architecture name to gdbstub
+Date: Fri, 11 Dec 2026 12:33:14 -0700
+Message-ID: <20261211193314.3297648-1-pierrick.bouvier@oss.qualcomm.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-riscv_tlb_page_flush-v3-3-1b9a6475d9ad@baylibre.com>
-References: <20261211-riscv_tlb_page_flush-v3-0-1b9a6475d9ad@baylibre.com>
-In-Reply-To: <20261211-riscv_tlb_page_flush-v3-0-1b9a6475d9ad@baylibre.com>
-To: qemu-devel@nongnu.org
-Cc: Trevor Gamblin <tgamblin@baylibre.com>, 
- Palmer Dabbelt <palmer@dabbelt.com>, 
- Alistair Francis <alistair.francis@wdc.com>, 
- Weiwei Li <liwei1518@gmail.com>, 
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>, 
- Liu Zhiwei <zhiwei_liu@linux.alibaba.com>, 
- Chao Liu <chao.liu@processmission.com>, qemu-riscv@nongnu.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openssh-sha256; t=1797015927; l=3033;
- i=tgamblin@baylibre.com; h=from:subject:message-id;
- bh=1sjR+Uoi7Zi1h+or1EjPSfCNvZTC/LaaBONQRoNOKmA=;
- b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgUcqXz03EQCLmeMcFWHJ02d0VYeV6z
- Ttk+yGZStDiR14AAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
- QP0jptIcA/vMdyXG8X+/Ql5QoZKkUIwvqySu44kCoqrhvKbPv7owJVOV2IMlf7oc7hbQX6LZSaF
- tg73K8L8e1A0=
-X-Developer-Key: i=tgamblin@baylibre.com; a=openssh;
- fpr=SHA256:s+VaJcD7eTAm/Hi9cl2BGATus4b9m4IlclRWXnHE1xI
-Received-SPF: pass client-ip=2607:f8b0:4864:20::931;
- envelope-from=tgamblin@baylibre.com; helo=mail-ua1-x931.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-GUID: e-MorrE_gep3_mDh06SqvMzprHk1y4bL
+X-Authority-Analysis: v=2.4 cv=EttHPicA c=1 sm=1 tr=0 ts=6b1c5010 cx=c_pps
+ a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=9852oil1ID9t5xBSyQ/BEA==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=EUspDBNiAAAA:8
+ a=OPIrRinFT4dddJ6bA10A:9 a=IoOABgeZipijB_acs4fv:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA3NyBTYWx0ZWRfX1H52TMziUr8t
+ rXETPAKQJusIBVt0G6G9E3kRCgtMIbcreoERNc29/wI4O0EXFFOW4I+wyOXrgYpQ4JZ1wWG9NSN
+ r4SBs3BFWNYckOmr7OJJ6vsLCLfAnxXInxkMhTrFnhi6VyMnLup42MnBg83JjKx7kCrTV3KMkYB
+ p+YRC9wGYzrz0jWtZuvFC4q7+L99cZ0odymyLUF1kgHZPMPCAWm/bzs7fnFm7nx0rwOJ4jQxtnE
+ OTDbxqbQdWBte6eO9iJiEofHlyNMUwXsANdO0ww29DZ39dTTf8iHnSHvK1m56Wl4BgpINowy7l4
+ HnjPYB/MaG212XkfLYsCVwMUgAWKGDKDjAUIEBjlhpNQPZXlnAUpw1ksxSkx8f1KqRVCOOIZiga
+ 6QRlybSRTYrIfmJGMJPTWAeNgxV2QEg5+uIBaqgWGPpSX+TOjjSAoehQ4v+6qmt351BgE1qR/ml
+ 76EW57YZgpP0M4uHEOw==
+X-Proofpoint-ORIG-GUID: e-MorrE_gep3_mDh06SqvMzprHk1y4bL
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA3NyBTYWx0ZWRfX5slikg9lkXqu
+ QD9DZzKAZVXiW+W8D4jLRwzBcCimGHQw3tZ/2NvRh0NNbAPUgJPFaJSaXUJHksqRvmy0eOCtu7l
+ WbAVOrnF+HkaiPjRrQA5ZG2qTyIsgU4=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_04,2026-12-11_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 phishscore=0 adultscore=0 impostorscore=0 suspectscore=0
+ lowpriorityscore=0 malwarescore=0 clxscore=1015 priorityscore=1501
+ spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612110077
+Received-SPF: pass client-ip=205.220.168.131;
+ envelope-from=pierrick.bouvier@oss.qualcomm.com;
+ helo=mx0a-0031df01.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -118,84 +147,52 @@ Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-sfence.vma unconditionally called the tlb_flush helper, regardless of
-the rs1 (vaddr) and rs2 (asid) operands, forcing a page-table walk on
-the next access. Create a page-level helper counterpart called
-tlb_flush_page, and use it whenever rs1 != x0, falling back to
-the existing full flush for rs1 == x0. This makes RISC-V behaviour more
-similar to ARM's equivalent (tlbi_aa64_vae1_write), which already does
-tlb_flush_page_bits_by_mmuidx() instead of a full flush.
+Without gdb_arch_name, target.xml contains no <architecture> element,
+only xi:include of hexagon-core.xml, hexagon-hvx.xml and hexagon-sys.xml.
 
-Pass get_gpr(ctx, a->rs1, EXT_ZERO) to gen_helper_tlb_flush_page(),
-truncating rs1 to the current XLEN (and zero-extending in RV32 mode).
-Otherwise, the raw register value can carry garbage above XLEN and never
-match the address the TLB entry was actually filled under, so the flush
-silently misses and a stale mapping survives. Using get_address() would
-apply pointer masking, and the pointer-masking chapter of the privileged
-spec[1] states that pointer masking is not applied to SFENCE.*.
+LLDB only follows those includes when it already knows the target
+architecture. When connecting with gdb-remote before any module is
+loaded, it does not, so it never reads any register description and
+fails with "the debug server did not describe any registers". Stops
+are then reported as SIGTRAP with no pc, and breakpoints can't be
+matched.
 
-[1]: https://docs.riscv.org/reference/isa/v20260120/priv/zpm.html
+Report "hexagon" as architecture name, so LLDB can use it as triple.
 
-Signed-off-by: Trevor Gamblin <tgamblin@baylibre.com>
+Signed-off-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
 ---
- target/riscv/helper.h                              | 1 +
- target/riscv/tcg/insn_trans/trans_privileged.c.inc | 6 +++++-
- target/riscv/tcg/op_helper.c                       | 6 ++++++
- 3 files changed, 12 insertions(+), 1 deletion(-)
+ target/hexagon/cpu.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/target/riscv/helper.h b/target/riscv/helper.h
-index 1cffcad580..0fb082dfe0 100644
---- a/target/riscv/helper.h
-+++ b/target/riscv/helper.h
-@@ -138,6 +138,7 @@ DEF_HELPER_1(ctr_clear, void, env)
- DEF_HELPER_1(wfi, void, env)
- DEF_HELPER_1(wrs_nto, void, env)
- DEF_HELPER_1(tlb_flush, void, env)
-+DEF_HELPER_2(tlb_flush_page, void, env, tl)
- DEF_HELPER_1(tlb_flush_all, void, env)
- DEF_HELPER_4(ctr_add_entry, void, env, tl, tl, tl)
- /* Native Debug */
-diff --git a/target/riscv/tcg/insn_trans/trans_privileged.c.inc b/target/riscv/tcg/insn_trans/trans_privileged.c.inc
-index e22df6fbe7..20f9e99a47 100644
---- a/target/riscv/tcg/insn_trans/trans_privileged.c.inc
-+++ b/target/riscv/tcg/insn_trans/trans_privileged.c.inc
-@@ -180,7 +180,11 @@ static bool trans_sfence_vma(DisasContext *ctx, arg_sfence_vma *a)
- {
- #ifndef CONFIG_USER_ONLY
-     decode_save_opc(ctx, 0);
--    gen_helper_tlb_flush(tcg_env);
-+    if (a->rs1 == 0) {
-+        gen_helper_tlb_flush(tcg_env);
-+    } else {
-+        gen_helper_tlb_flush_page(tcg_env, get_gpr(ctx, a->rs1, EXT_ZERO));
-+    }
-     return true;
- #endif
-     return false;
-diff --git a/target/riscv/tcg/op_helper.c b/target/riscv/tcg/op_helper.c
-index 43192969d4..ba9042c682 100644
---- a/target/riscv/tcg/op_helper.c
-+++ b/target/riscv/tcg/op_helper.c
-@@ -679,6 +679,12 @@ void HELPER(tlb_flush)(CPURISCVState *env)
-     tlb_flush(cs);
- }
+diff --git a/target/hexagon/cpu.c b/target/hexagon/cpu.c
+index 3575b31d196..e180b77fbd5 100644
+--- a/target/hexagon/cpu.c
++++ b/target/hexagon/cpu.c
+@@ -941,6 +941,11 @@ static const TCGCPUOps hexagon_tcg_ops = {
+ #endif /* !CONFIG_USER_ONLY */
+ };
  
-+void HELPER(tlb_flush_page)(CPURISCVState *env, target_ulong addr)
++static const gchar *hexagon_gdb_arch_name(CPUState *cs)
 +{
-+    check_sfence_vma(env, GETPC());
-+    tlb_flush_page(env_cpu(env), addr);
++    return "hexagon";
 +}
 +
- void HELPER(tlb_flush_all)(CPURISCVState *env)
+ static void hexagon_cpu_class_init(ObjectClass *c, const void *data)
  {
-     CPUState *cs = env_cpu(env);
-
+     HexagonCPUClass *mcc = HEXAGON_CPU_CLASS(c);
+@@ -964,6 +969,7 @@ static void hexagon_cpu_class_init(ObjectClass *c, const void *data)
+     cc->gdb_write_register = hexagon_gdb_write_register;
+     cc->gdb_stop_before_watchpoint = true;
+     cc->gdb_core_xml_file = "hexagon-core.xml";
++    cc->gdb_arch_name = hexagon_gdb_arch_name;
+     cc->disas_set_info = hexagon_cpu_disas_set_info;
+ #ifndef CONFIG_USER_ONLY
+     cc->sysemu_ops = &hexagon_sysemu_ops;
 -- 
-2.56.1
+2.53.0
 
 
