@@ -1,52 +1,52 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2A0F606A325
-	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 12:43:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 514C2606A31D
+	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 12:43:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=XMooAyyt
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=QlnC6Vn1
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbzvZ-0002X4-DV; Fri, 11 Dec 2026 07:40:45 -0500
+	id 1xbzwa-0003YR-B6; Fri, 11 Dec 2026 07:41:48 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xbzvX-0002Wn-1n
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 07:40:43 -0500
+ id 1xbzw2-0002kx-6B
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 07:41:20 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xbzvU-0006eM-Tl
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 07:40:42 -0500
+ id 1xbzw0-0006kN-Jj
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 07:41:13 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796992840;
+ s=mimecast20190719; t=1796992872;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=IgU5BQq4tja/Ks53O+uYZoUn0zmjkCJP9Mr7e8YxuxM=;
- b=XMooAyytnbW1+AMHQxQc46Eg4KFj6sz3aCpympGew6d55yj9Km2eid9OVnYYUamMxn3GMx
- 6f3TS1o14CRIWq/05zQfMaJXwDMyO2vFLFLOic0usa9Va3WFwSnFJ6pmTZzNpCeFveTokF
- DsWdZgxeIHcxqOi0Xrq31KlDYj5oG20=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ bh=nnBy6ySR8Ry5ul7moz4XQz84KW9q0hcBPbRekhobvhA=;
+ b=QlnC6Vn1fEBn3TEY4mPgy94vJELUl1wnMgMhyFx4U/Kh+EmdRlOfBNFPMwwWnvMaT/TWHr
+ A4AtRH3eJ9NmiBEZ4cVn0zV13IaT/O/SNjO8pD2ey1JNKzcCV6u85yI8g/rBrDEO+bt9Tw
+ F4FR34zRYlICgDCdpfViDOvbdVYPYTk=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-183-Of3-pCi1Pc-HPgsf-9CzKQ-1; Fri,
- 11 Dec 2026 12:40:36 +0000
-X-MC-Unique: Of3-pCi1Pc-HPgsf-9CzKQ-1
-X-Mimecast-MFC-AGG-ID: Of3-pCi1Pc-HPgsf-9CzKQ_1796992835
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-631-V0ianG4HNJqgoJJUsABjWA-1; Fri,
+ 11 Dec 2026 12:41:07 +0000
+X-MC-Unique: V0ianG4HNJqgoJJUsABjWA-1
+X-Mimecast-MFC-AGG-ID: V0ianG4HNJqgoJJUsABjWA_1796992866
 Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com
  (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id CA8A51800546; Fri, 11 Dec 2026 12:40:34 +0000 (UTC)
+ by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 196411800476; Fri, 11 Dec 2026 12:41:06 +0000 (UTC)
 Received: from berrange.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com
  [10.4.224.30])
  by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 59A191956087; Fri, 11 Dec 2026 12:40:33 +0000 (UTC)
+ id 9D73B1956086; Fri, 11 Dec 2026 12:41:04 +0000 (UTC)
 From: =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>
 To: qemu-devel@nongnu.org
 Cc: Yonggang Luo <luoyonggang@gmail.com>,
@@ -54,9 +54,9 @@ Cc: Yonggang Luo <luoyonggang@gmail.com>,
  Markus Armbruster <armbru@redhat.com>,
  =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>
-Subject: [PATCH v2 03/48] qom: define an Aliased interface
-Date: Fri, 11 Dec 2026 12:39:41 +0000
-Message-ID: <20261211124026.1712681-4-berrange@redhat.com>
+Subject: [PATCH v2 20/48] hw: drop 'alias' field from MachineClass
+Date: Fri, 11 Dec 2026 12:39:58 +0000
+Message-ID: <20261211124026.1712681-21-berrange@redhat.com>
 In-Reply-To: <20261211124026.1712681-1-berrange@redhat.com>
 References: <20261211124026.1712681-1-berrange@redhat.com>
 X-Archived-By: <archiver.kernel.org>
@@ -91,193 +91,88 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-All QOM types must have a globally unique typename, however, for
-user convenience, some might also want to have aliases which are
-permitted to be ambiguous. Define an "Aliased" interface which
-can be implemented by types which want to support aliases.
+Everything is converted to use the AliasedClass 'aliases' field
+now.
 
-When resolving an alias, if there are multiple QOM types with a
-matching alias this is considered an error. Ambiguity can be
-resolved by matching system state, with the selected target
-being the currently implemented filter.
-
+Reviewed-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
 Signed-off-by: Daniel P. Berrangé <berrange@redhat.com>
 ---
- include/qom/object_interfaces.h | 77 +++++++++++++++++++++++++++++++++
- qom/object_interfaces.c         | 57 ++++++++++++++++++++++++
- 2 files changed, 134 insertions(+)
+ hw/core/machine-qmp-cmds.c | 16 ++++------------
+ include/hw/core/boards.h   |  1 -
+ system/vl.c                |  4 +---
+ 3 files changed, 5 insertions(+), 16 deletions(-)
 
-diff --git a/include/qom/object_interfaces.h b/include/qom/object_interfaces.h
-index a2d1b3c72b9..d888aca7bb9 100644
---- a/include/qom/object_interfaces.h
-+++ b/include/qom/object_interfaces.h
-@@ -27,6 +27,17 @@ DECLARE_CLASS_CHECKERS(TargetSpecificClass, TARGET_SPECIFIC,
+diff --git a/hw/core/machine-qmp-cmds.c b/hw/core/machine-qmp-cmds.c
+index 787c69e176f..ade5a31c239 100644
+--- a/hw/core/machine-qmp-cmds.c
++++ b/hw/core/machine-qmp-cmds.c
+@@ -175,6 +175,7 @@ MachineInfoList *qmp_query_machines(bool has_compat_props, bool compat_props,
+         if (alc->aliases) {
+             strList **aliases = &info->aliases;
+             size_t i;
++            int len;
+             info->has_aliases = true;
+             for (i = 0; alc->aliases[i] != NULL; i++) {
+                 /*
+@@ -182,21 +183,12 @@ MachineInfoList *qmp_query_machines(bool has_compat_props, bool compat_props,
+                  * we report machine types to the user, hence must
+                  * strip the typename suffix
+                  */
+-                int len = strlen(alc->aliases[i]) - strlen(TYPE_MACHINE_SUFFIX);
++                len = strlen(alc->aliases[i]) - strlen(TYPE_MACHINE_SUFFIX);
+                 QAPI_LIST_APPEND(aliases,
+                                  g_strndup(alc->aliases[i], len));
+             }
+-            if (!mc->alias) {
+-                int len = strlen(alc->aliases[0]) - strlen(TYPE_MACHINE_SUFFIX);
+-                info->alias = g_strndup(alc->aliases[0], len);
+-            }
+-        }
+-        if (mc->alias) {
+-            info->alias = g_strdup(mc->alias);
+-            if (!info->aliases) {
+-                strList **aliases = &info->aliases;
+-                QAPI_LIST_APPEND(aliases, g_strdup(mc->alias));
+-            }
++            len = strlen(alc->aliases[0]) - strlen(TYPE_MACHINE_SUFFIX);
++            info->alias = g_strndup(alc->aliases[0], len);
+         }
  
- typedef struct TargetSpecific TargetSpecific;
+         info->name = g_strdup(mc->name);
+diff --git a/include/hw/core/boards.h b/include/hw/core/boards.h
+index fbbb59b600f..eadcb68120c 100644
+--- a/include/hw/core/boards.h
++++ b/include/hw/core/boards.h
+@@ -270,7 +270,6 @@ struct MachineClass {
  
-+#define TYPE_ALIASED "aliased"
-+
-+typedef struct AliasedClass AliasedClass;
-+DECLARE_CLASS_CHECKERS(AliasedClass, ALIASED,
-+                       TYPE_ALIASED)
-+#define ALIASED(obj) \
-+     INTERFACE_CHECK(Aliased, (obj), \
-+                     TYPE_ALIASED)
-+
-+typedef struct Aliased Aliased;
-+
- /**
-  * UserCreatableClass:
-  * @parent_class: the base class
-@@ -242,4 +253,70 @@ bool target_specific_class_creatable(ObjectClass *oc);
- ObjectClass *target_specific_class_check(ObjectClass *oc,
-                                          Error **errp);
+     const char *family; /* NULL iff @name identifies a standalone machtype */
+     char *name;
+-    const char *alias;
+     const char *desc;
+     const char *deprecation_reason;
  
-+/**
-+ * AliasedClass
-+ * @parent_class: the base class
-+ *
-+ * Interface for classes that want to declare they have aliases
-+ * for their primary type name.
-+ *
-+ * While QOM type names are required to be unique, aliases allow
-+ * for ambiguity across classes. The ambiguity is resolved at
-+ * runtime based on system state, typically by the selection of
-+ * a specific target. If ambiguity cannot be resolved, the user
-+ * will need to use the unique QOM type name instead.
-+ */
-+struct AliasedClass {
-+    InterfaceClass parent_class;
-+
-+    const char *const *aliases; /* NULL terminated list of typenames */
-+};
-+
-+
-+/**
-+ * aliased_class_matches:
-+ * @oc: the class object to check
-+ * @typename: the possible type name alias to check
-+ *
-+ * Determine whether @oc implements the Aliased interface
-+ * and has declared an alias that matches @typename.
-+ *
-+ * Returns: true if @oc implements Aliased and has an
-+ * alias named @typename, false otherwise
-+ */
-+bool aliased_class_matches(ObjectClass *oc,
-+                           const char *typename);
-+
-+
-+/**
-+ * aliased_class_resolve:
-+ * @implements: a parent type to validate
-+ * @typename: a type name to search for
-+ * @errp: pointer to a NULL initialized error object
-+ *
-+ * Search all registered QOM types that implement
-+ * both @implements and the Aliased interface for
-+ * one that declares an alias @typename.
-+ *
-+ * If there is a single QOM class with a matching alias
-+ * it will be returned.
-+ *
-+ * If there are multiple QOM classes with a matching
-+ * alias an error will be raised about the ambiguous
-+ * match.
-+ *
-+ * If the QOM class also implements the TargetSpecific
-+ * interface and the current system target does not
-+ * match the declared supported targets, aliases for
-+ * that QOM class will be ignored. This is usually
-+ * sufficient to resolve ambiguity between types.
-+ *
-+ * Returns: a unique QOM class with an alias @typename,
-+ * or NULL if zero or multiple aliases match, with @errp
-+ * set.
-+ */
-+ ObjectClass *aliased_class_resolve(const char *implements,
-+                                    const char *typename,
-+                                    Error **errp);
-+
- #endif
-diff --git a/qom/object_interfaces.c b/qom/object_interfaces.c
-index f523a55b93a..136629f88b2 100644
---- a/qom/object_interfaces.c
-+++ b/qom/object_interfaces.c
-@@ -305,6 +305,57 @@ ObjectClass *target_specific_class_check(ObjectClass *oc,
- }
+diff --git a/system/vl.c b/system/vl.c
+index e42d8ef28bf..189945d24a6 100644
+--- a/system/vl.c
++++ b/system/vl.c
+@@ -852,7 +852,7 @@ static ObjectClass *find_machine(const char *name, GSList *machines,
+     for (el = machines; el; el = el->next) {
+         MachineClass *mc = el->data;
  
- 
-+bool aliased_class_matches(ObjectClass *oc, const char *typename)
-+{
-+    AliasedClass *alc =
-+        (AliasedClass *)object_class_dynamic_cast(
-+            oc, TYPE_ALIASED);
-+
-+    return alc && alc->aliases && g_strv_contains(alc->aliases, typename);
-+}
-+
-+
-+ObjectClass *aliased_class_resolve(const char *implements,
-+                                   const char *typename,
-+                                   Error **errp)
-+{
-+    g_autoptr(GSList) objs = object_class_get_list(implements, false);
-+    GSList *el;
-+    ObjectClass *ret = NULL;
-+    g_autofree const char **matches = NULL;
-+    size_t nmatches = 0;
-+
-+    for (el = objs; el; el = el->next) {
-+        ObjectClass *oc = el->data;
-+
-+        if (aliased_class_matches(oc, typename) &&
-+            target_specific_class_creatable(oc)) {
-+            matches = g_renew(const char *, matches, nmatches + 2);
-+            matches[nmatches] = object_class_get_name(oc);
-+            matches[nmatches + 1] = NULL;
-+
-+            ret = oc;
-+        }
-+    }
-+
-+    if (nmatches > 1) {
-+        g_autofree char *matchesstr = g_strjoinv(", ", (char **)matches);
-+        error_setg(errp,
-+                   "Object alias '%s' is not unique, matches %s",
-+                   typename, matchesstr);
-+        return NULL;
-+    }
-+
-+    if (!ret) {
-+        error_setg(errp, "Object '%s' not found, no child of '%s' registered",
-+                   typename, implements);
-+        return NULL;
-+    }
-+
-+    return ret;
-+}
-+
-+
- static void register_types(void)
- {
-     static const TypeInfo uc_interface_info = {
-@@ -317,9 +368,15 @@ static void register_types(void)
-         .parent        = TYPE_INTERFACE,
-         .class_size = sizeof(TargetSpecificClass),
-     };
-+    static const TypeInfo al_interface_info = {
-+        .name          = TYPE_ALIASED,
-+        .parent        = TYPE_INTERFACE,
-+        .class_size = sizeof(AliasedClass),
-+    };
- 
-     type_register_static(&uc_interface_info);
-     type_register_static(&ts_interface_info);
-+    type_register_static(&al_interface_info);
- }
- 
- type_init(register_types)
+-        if (!strcmp(mc->name, name) || !g_strcmp0(mc->alias, name)) {
++        if (!strcmp(mc->name, name)) {
+             return OBJECT_CLASS(mc);
+         }
+     }
+@@ -1598,8 +1598,6 @@ static void machine_help_func(const QDict *qdict)
+                              strlen(TYPE_MACHINE_SUFFIX)),
+                        alc->aliases[i], mc->desc, mc->name);
+             }
+-        } else if (mc->alias) {
+-            printf("%-25s %s (alias of %s)\n", mc->alias, mc->desc, mc->name);
+         }
+         printf("%-25s %s%s%s%s\n", mc->name, mc->desc,
+                mc->is_default ? " (default)" : "",
 -- 
 2.56.1
 
