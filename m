@@ -1,134 +1,111 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37859606A681
-	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 11:29:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEAF5606A31A
+	for <qemu-devel@archiver.kernel.org>; Fri, 11 Dec 2026 12:05:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=irrelevant.dk header.i=@irrelevant.dk header.a=rsa-sha256 header.s=fm3 header.b=BQ5QM+ft;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=TBjeEcex
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x+xjx9cr
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xbymV-0003eL-Mq; Fri, 11 Dec 2026 06:27:19 -0500
+	id 1xbzMS-0004nb-Up; Fri, 11 Dec 2026 07:04:30 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <its@irrelevant.dk>) id 1xbymK-0003ZS-3H
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 06:27:09 -0500
-Received: from fhigh-b1-smtp.messagingengine.com ([202.12.124.152])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <its@irrelevant.dk>) id 1xbymH-0005qq-T2
- for qemu-devel@nongnu.org; Fri, 11 Dec 2026 06:27:07 -0500
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
- by mailfhigh.stl.internal (Postfix) with ESMTP id D4A547A0366
- for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 06:27:04 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
- by phl-compute-01.internal (MEProxy); Fri, 11 Dec 2026 06:27:04 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=irrelevant.dk;
- h=cc:cc:content-transfer-encoding:content-type:content-type
- :date:date:from:from:in-reply-to:in-reply-to:message-id
- :mime-version:references:reply-to:subject:subject:to:to; s=fm3;
- t=1796988424; x=1797074824; bh=ko17JaC+11ZEicj5lqIA/6wV9XX/CyCq
- mRuz/8pzbYQ=; b=BQ5QM+ftfWZjDgXmtsUyMvtd3Bd72sqtDATovaIOMJXng2Eg
- +kIAS0ulVsM7xcIkI+9vC4cfFXBNIDpsZb0AhLznVAQAXTwCFdef4DO0Yfa7FHrw
- 7JwZIjJQ4XCNvWboUe2yFU1+3b8bQxvmQ1D3jklRzcIz5CZ82zO0ezGqL22veYW5
- I1knd5Rm3RB0xyRk1nU+BE6UcYKTtM0e67PieysVV7DXQeRZ2NupSKSfAPit/5Q7
- xxVtuTvvb13vBXBlGBSgk2tWVQAzORoQuwk/DH+FyeuscWJfPvsxwXpsX9jecw1e
- +7mPnpKkmRrr/+ry94QZ02j68qqWnrgooYSTlQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:cc:content-transfer-encoding
- :content-type:content-type:date:date:feedback-id:feedback-id
- :from:from:in-reply-to:in-reply-to:message-id:mime-version
- :references:reply-to:subject:subject:to:to:x-me-proxy
- :x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796988424; x=
- 1797074824; bh=ko17JaC+11ZEicj5lqIA/6wV9XX/CyCqmRuz/8pzbYQ=; b=T
- BjeEcexY2SqSI4w3pLuAjmHHGyPqgFI8pOH4Hzx6LpSKu450D2TaLhVIYFmsXUs1
- 4b52jsqbKhQyAAASartB8h+ok1KYnhZywhmBr2u+TWddsVqi5RepjbMJfyAf4nmM
- uZv8OSX4rEaFRSGYMXyMQEHDkVs2fN3uf2vidgNX9zw0OoFSULIsbkk8bS9jjspd
- zViuJg5NkAzMBa9/RRLUagynRhT45W9YI74h71VCmKA9nyPp0cKFSzvT9+zGG6dV
- qeRk0rt+DYIqxV0xSbGhbdQDbz/XxYW6PbkKnEbu0f2a8SVxUp2Jt4SExWRVZqnM
- 8yYmbxh++R13EybynD2hA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
- repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
- action=sign d=irrelevant.dk a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796988424; d=irrelevant.dk;
- mf=PGl0c0BpcnJlbGV2YW50LmRrPg==;
- rt=PHFlbXUtZGV2ZWxAbm9uZ251Lm9yZz4=;
- s=fm3:rsa-sha256:GBxUQY6sbmsIkoqKSk578JSl7FcPW+t9IYpZgjXB4yfmDE0
- JELMSmXTnblEhf7UJ242bjyol+llmH/vo9QDD2xRBpMKNzVwFajPyDfNX64+6tUp
- a0oXgtiA4y/rb/f6LeLvWjesIJKVmZafOAWOTqw/2L0EkFVWm/TqBTNsiFfneufh
- PtOgPK+L/DKtIjDnhwTspzPPWDNqf02cqtkE/jIuW5L1QJUmPRZKB0Rb1AmbAg1X
- z9KUjk7Q3VRcKtdPb7nEu84GwXBxHcDg9DKHkycNgx8T1M9dB7fx06SdNAf1DS8Q
- LuiGer5bsOMAG0V87BbyzTn5cWTyoLsGEMOsWUQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
- repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
- action=mi-m=1; hc=12;
- hn=cc,content-transfer-encoding,content-type,date,feedback-id,
- from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1;
- h=sha256:CFDVW30MP6Lso/ZfSvkJudiBY9GYIzsTkWLLC9GUjyI=:WXdO/j3e+DdNoFpuJtruGflURBDhoxVKbeG4l9pfZq0=;
-X-ME-Sender: <xms:CN4ba8Vrip_C6AIw99EWbkUAqh7zYjQJxnFaRapQafnA4u3vIUl6wQ>
- <xme:CN4ba7j_jgliZde_HRp3A8mzxCel7mcWeHB4v4ZNC2J9NuAIz2UKY5h_3kGLblGpv
- jzya2eS2AkEln_ydAqOsuSG6u8nF2BEfLuC6UMjqjPwrcXVmVi3JG9s>
-X-ME-Received: <xmr:CN4ba_anSufgdIbbttPYJ-8RLsBaN17d9qdgMR0ZaMWkdg2MOA6gCFj5auiw5IC9klHNHmh2TowShXlmb1JueOJcJly0FQCuGMqkwSfqT-Gw9rBsdxLOjzsIRA>
-X-ME-Proxy-Cause: dmFkZTGMdjGy2k/HX3I85QSMNjWHtLxFgrmr1+9suuPfFN5jCumBAVrwZ244ujkyDvBGw0
- ns3x9K4SIikKIO8aoJBdRYrFk0HsxY1U3jF8KhOBxrahOsKchluEvQcZOXB+VGA9b5mKyw
- 2sGqiE6BZhCO9d/JaUJJDXgNRlUoCY+ygu6f5azqfCTkDoE276FjIPhgzmCJX9qgVPoSEk
- bI9C79hQr2LMkSYhrFL9QngP78DEyXWtZ0r2h9iFmWyBjIEoSLnepkwpMiHwvB8btWKCjv
- x2Sc4lv71el0LgmruRXE5iOBxV11w7vzF9b6wQL+HAbv3SzeqodI+BbG6qrBBMFfgTcrdy
- USI6Fzc016W2dGA0grZXNiaHK6FU55d6dgihq8yroq1K4s6LGWD6kHUS0eG338RKPidrKX
- Qcy1W9uXBnmQW80qm7lF8/PAUyFybw0q4cEjW7GWuBuKSOvYrewTYZdblTtO5hv2JdQzHF
- bWP4eRlqm/L5aW+Q3hJsGL27ctpueIpNoOGeLsFM9/QJ58PcROFBX59OFyO70TR16XeVT5
- LfacHHXbBWwGsqK1v10sK4+H0nFIndvPn1JJPca+MfYfIXW0Gdrf46430linOsm4MKQdeM
- img6B48rMLrW5wokZCi9PHs35IEgIPnZotbYn+jm4VDzAVefF/eGgYm3In2A
-X-ME-Proxy: <xmx:CN4bawqMRrcASfe7Hv8qKllP8rbFo9vGM48fb-iHawLY3YKcXkdEEw>
- <xmx:CN4ba0N4Vhv62fb5lTY0JztJOUU-S5xCJxNPnip0CTGL8EF_m0wycA>
- <xmx:CN4ba7rUUNpA4Cl34HAtFiaHyd47ExE0aWxOqfk9CwbVXZrCNcFdCQ>
- <xmx:CN4ba5eDtkLK2hTHu80t7qyWN8AtyakMRWXxWJhI7FKJybOwaKUNKg>
- <xmx:CN4ba1Ap4UVkqylP9dvu8rMb00dkDHqqjS9yJEcvwEOYU-CbXtOwv3jB>
-Feedback-ID: idc91472f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 11 Dec 2026 06:27:03 -0500 (EST)
-From: Klaus Jensen <its@irrelevant.dk>
-Date: Fri, 11 Dec 2026 12:26:46 +0100
-Subject: [PATCH 5/5] hw/nvme: reject a copy reading from a formatting
- source
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xbzMJ-0004mr-Nm
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 07:04:21 -0500
+Received: from mail-ej1-x636.google.com ([2a00:1450:4864:20::636])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xbzMI-00067m-3z
+ for qemu-devel@nongnu.org; Fri, 11 Dec 2026 07:04:19 -0500
+Received: by mail-ej1-x636.google.com with SMTP id
+ a640c23a62f3a-c55435ba668so152327166b.0
+ for <qemu-devel@nongnu.org>; Fri, 11 Dec 2026 04:04:17 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796990656; cv=none;
+ d=google.com; s=arc-20260327;
+ b=pHrIweeaVQyyDvck6R+0SODBG+qKcGu28V5xrwQuZZ5Nv+l3VThyaXV+/ZJ/0PNDXw
+ oZvES/L3nRO3ClNR2aM5Vk3scKDfCJiJvp8UvD/lBtkYb4lnYaOIh+T26jtDpopJCl1h
+ HSji20Uc3+VhsuPdYINxtvr7QQEYsCeAXvF39+4NcgnMEWgYSt1OGahp0opkTj4B1C78
+ 29UBDTZEqiPShi0j2bJnu61Kz7MsNolhM7EN/vF8ysJNLLU2mQluTMp11F51EAaSAomd
+ 9eP9Mys3C/9P1vMBGKZ5wutNQ+EQEUqCGGy5ECEGnxicdYd4VZLaQ7A1CV45oezStoOm
+ RwKA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=JlJXanJa+wYlIYAh6nkket5BfC174FsaaMytbhL3aYc=;
+ fh=AYtM0ajxDUt+Z56gGTcjjKuQB7BQ1bPfSs8eHH/koN0=;
+ b=lRTaNa7frTe66dxQBVcgDg3XIOZoN3/DmJsihO9bt9La4+RBP3BZdJsCUWILPHo3GK
+ VY8II8Vho6o6bOiWDR0IFIxisZ0abmdp1aM0nzUnNcPZgU4NmBo7q7wwRI1fNFkAe1ec
+ x4oM8ZecsJzwziJ6zLtXzFoBp3Bn5s9LQQDVOoAcyIYfhsmUakMtRPNUL81ut3PAfwvy
+ YQYmMoZeJjVDEixhRA4N3o2x9qoSBhAMm1dWuR9DJAaP0EuLe2H8asOahejzTsqsQNss
+ fXEE5V0NqDOpE00V2QSh75aeRvb37QGrKQLeENVmct6qlLHYo0UHi0/ITCdXmTytCW0D
+ Stjw==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796990656; x=1797595456; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=JlJXanJa+wYlIYAh6nkket5BfC174FsaaMytbhL3aYc=;
+ b=x+xjx9crO0udzRNmS96mcZQrSGe739jzGq/kpxyA8/616QX3HMheFJav0eBrtE9Sx4
+ CgCowe+vx9HxE2AnETE8HFwhsA00L56g5P1raui5/ttbwCXuNZTGCb5ooasrR104s8M7
+ SlPGj8lJ+3DFm4VfdB4fP6ckKc/rDL6c9Bov9KxjO8Bmuv7ipYXbOSQXrchjhIvv7Cbu
+ BUHrUHN9gbXxQJv2QeRYLAplVfhXGbQY++cRwX5a40nouce+dR9q380Pec3e6VOGhm2n
+ 5nqheomV6lN4j9e2DZGC5/OYYn5mW9zmVGUphrtmeTw/utZy2Z+Xw6Jwh1WR+S0UUnlH
+ r/9w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796990656; x=1797595456;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=JlJXanJa+wYlIYAh6nkket5BfC174FsaaMytbhL3aYc=;
+ b=CpdkTjQ1GZMG8nlJZRdfidjhjC/Vh4lj/kEuxdBnrhYAbB8ZfqQ5dF2uPVYMlEMqua
+ KNCfPNCOrtn3CUxqFvQ+QDiap13R8wCymmQR3zMSWnugiPP0AMZM/2jW75fRqdxL6HSX
+ gZpo9sgGp/Ddq3QYItxM4pcqQoUmLic4VFoNwTwtTNBLeThJDCHfb7AKHU5OqxgfUrC+
+ /p2PKAF/QODi173/XxV43cI7vTRnSbj6wlJMEkIcE9bt3p7odLp2jV/Jsu7Aar1qdDrs
+ gceCfkqwyFqtyOnE/aCCHwBH5b3zxRDFPil0E2VTg1lgpIdoXZUEXNJiqY+ENyokjpJk
+ FQ9A==
+X-Gm-Message-State: APuU4Z+W4oQK+KH1j/Vwl8cqJb0FZTzjjBKFDKKqzvjyOO/FFPI1f1qK
+ hq4wVzI0u0qY6dn8m+qGyBCQj5BAdl4ZDlcawBYTbXU1Sbphk/bIG1OKTcuTjZ6s/ZAPLtvHtu+
+ jjGO9qaAtyQZ5brSWNT8llHxsBuMBRVI=
+X-Gm-Gg: AZFdTZeTnVJXe1XSyfrKnn0SNtkmvEeITADqYC7zGnM357KS53fnu/B3RTWatPOiLW7
+ kN8seVeo0tyhgrgB0vZ3jQER4RUdCbjUPznDYUHuo7pQVKj5GxOaZPBmo0bNHaYkW62otIo+iBh
+ q3w+rHEg9eqtkHaAHvU50IiO6V0T22P4PikkwR5fRsSN0ht5VLEE0DSKLTBhVjAlLgPb8u/F3nC
+ ebtIAqSRCVK+YUaPlKCzHMKee01WCveSG9rRDrrR3gqXMBbzhNmRpVeA0bwND1U8RKy3C7KlUtz
+ I9Q5yH7iGpV57WB3RFlM5ELXNwDGEtP9jvzij6OjlqFd2/2lGOrzxck1cPsN88IBbYwNLRYeEqE
+ lhBpzclOFsDmZYrAS42hQYBDgVeOS8kX8niXGFrp/8hXCmPznPAcQhQozU85MXGPa/DUjRRWO6R
+ 8RBLxycVUre6Y7T7ryjxJusY6iMcCHdkU=
+X-Received: by 2002:a17:906:9c8d:b0:c55:6817:dd2f with SMTP id
+ a640c23a62f3a-c55d10feb0bmr152383566b.17.1796990656293; Fri, 11 Dec 2026
+ 04:04:16 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-fix-format-race-v1-5-7d2ee57bb459@samsung.com>
-References: <20261211-fix-format-race-v1-0-7d2ee57bb459@samsung.com>
-In-Reply-To: <20261211-fix-format-race-v1-0-7d2ee57bb459@samsung.com>
-To: qemu-devel@nongnu.org, Keith Busch <kbusch@kernel.org>, 
- Klaus Jensen <its@irrelevant.dk>, Jesper Devantier <foss@defmacro.it>, 
- qemu-block@nongnu.org
-Cc: Klaus Jensen <k.jensen@samsung.com>, qemu-stable@nongnu.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3095; i=k.jensen@samsung.com; 
- h=from:subject:message-id;
- bh=vTorqzafYtB7HetDdfQiZJaomEzPGGvljfX3QT9kUno=; 
- b=LS0tLS1CRUdJTiBQR1AgTUVTU0FHRS0tLS0tCgpvd0o0bkFGdEFaTCtrQTBEQUFvQlRlR3ZNV
- zFQRGVrQnl5WmlBR3NiM2ZqbUVYTG0yZGdZa0Z6eW9leXRxMmpJClF0UFo1Y2MwT0RmRjRZMTVi
- MWhoWFlrQk13UUFBUW9BSFJZaEJGSW9NNnAxNHR6bW9rZG13RTNocnpGdFR3M3AKQlFKckc5MzR
- BQW9KRUUzaHJ6RnRUdzNwUFJRSC9qZndIU1ZDV3llS0ZLS3JFSzlrQkg5amdUcXI4SlEzT1paRQ
- pRc3Qxa3V5TUtZTVhMZEw3WmkyUTdzdVBDekw1VDRvdmpKM21rUEQ4MS94dHk3MURubzJFSmZTR
- GQ2aGpGeWp1CmJwZ3VKeWhWS1pRWVpnd1hRaDJONi93d2hMcEYzUS81R0p4OFZIZmhUalMwelps
- OXlScXBPa3k2NTVqc05teEEKdUU5OUNtc1BMV2ViMGN3MXBnUDlUNkErZDNMZlVOM3FERW5yYjQ
- 2eU9JMThGSVZpaHRpVnhDOFd0a29pLzFlTwo2eGFmMnpyYytJODljSHNwQ1F4UFl5NW9mYWkrc1
- pUMTVYbjQ0UWhXbzlhR0NrSGdPT1ljZG14b0tUcDZZZW0xCkhkbDJ6cnVaWXV3V2RETU9aNVRVa
- UxLb0RQSE5JM2tzWS9DUFcrWjh6M3RHQ3YxcStNZ3pkNnRNCj05ajByCi0tLS0tRU5EIFBHUCBN
- RVNTQUdFLS0tLS0K
-X-Developer-Key: i=k.jensen@samsung.com; a=openpgp;
- fpr=DDCA4D9C9EF931CC3468427263D56FC5E55DA838
-Received-SPF: pass client-ip=202.12.124.152; envelope-from=its@irrelevant.dk;
- helo=fhigh-b1-smtp.messagingengine.com
+References: <20261211074640.1458998-1-radu.pascale@nxp.com>
+ <20261211074640.1458998-8-radu.pascale@nxp.com>
+In-Reply-To: <20261211074640.1458998-8-radu.pascale@nxp.com>
+From: Alejandro Lucero <aleszlucero@gmail.com>
+Date: Fri, 11 Dec 2026 06:04:03 -0600
+X-Gm-Features: Aa3M54q7BYs_LwcljEjsZgyn2dhRS3QKyMUfpfaVaW3OxRJ9BDCUV8sLwxdVg9M
+Message-ID: <CAHDi9trZ0+0Q+cmJDGfAngHcGBniyXw-qy9ZZOWRdUsF7wkW1Q@mail.gmail.com>
+Subject: Re: [PATCH 7/9] hw/sd/sdhci: Add missing i.MX uSDHC registers
+To: Radu Pascale <radu.pascale@nxp.com>
+Cc: qemu-devel@nongnu.org, Simona Toaca <simona.toaca@nxp.com>, 
+ =?UTF-8?Q?Philippe_Mathieu=2DDaud=C3=A9?= <philmd@oss.qualcomm.com>, 
+ Bin Meng <bmeng.cn@gmail.com>, qemu-block@nongnu.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2a00:1450:4864:20::636;
+ envelope-from=aleszlucero@gmail.com; helo=mail-ej1-x636.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -140,104 +117,126 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Klaus Jensen <k.jensen@samsung.com>
+In esdhc_write(), handling ESDHC_SYS_CTRL (0x2C) with a break shadows
+the SDHC_CLKCON case at the same offset in sdhci_write(), skipping
+sdhci_reset_write(s, value >> 24) and breaking software reset
+(RSTA/RSTC/RSTD in bits 24-26) across i.MX/FSL controllers. Also, on
+uSDHC variants where bits 2:0 are not used for clock enables, updating
+timeout or dividers in 0x2C will hit the else branch and clear
+s->clkcon.
 
-The "namespace is busy" check depends on the io_outstanding counter
-being incremented for the namespace indicated in the NSID field of the
-SQE.
+In esdhc_read(), returning a hardcoded 0x0080800F for ESDHC_SYS_CTRL
+breaks read-modify-write sequences (e.g U-Boot updating clock dividers
+or DTOCV) and prevents reading back reset or divider status. It can also
+assign ret and break instead of returnng early inside the switch.
 
-A cross-namespace copy command may also affect a number of source
-namespaces. Account for that as well so a format command cannot launch
-underneat and mess with the namespace geometry.
+And in esdhc_write() under ESDHC_VENDOR_SPEC, clearing s->clkcon in the
+else branch whenever PEREN/CKEN (bits 13-14) are 0 will disable the
+clock on variants or guests that write VENDOR_SPEC only to toggle
+FRC_SDCLK_ON or VSELECT without setting those bits. If PEREN/CKEN are
+uSDHC-specific, this handling can move to usdhc_write() instead of
+esdhc_write().
 
-Cc: qemu-stable@nongnu.org
-Fixes: 3bcf26d3d619 ("hw/nvme: reimplement format nvm to allow cancellation")
-Link: https://gitlab.com/qemu-project/qemu/-/work_items/4520
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/4641
-AI-used-for: code (prototype)
-Signed-off-by: Klaus Jensen <k.jensen@samsung.com>
----
- hw/nvme/ctrl.c | 23 ++++++++++++++++++-----
- 1 file changed, 18 insertions(+), 5 deletions(-)
-
-diff --git a/hw/nvme/ctrl.c b/hw/nvme/ctrl.c
-index 49c9594b26f7..8ac2d33b6a0f 100644
---- a/hw/nvme/ctrl.c
-+++ b/hw/nvme/ctrl.c
-@@ -3256,6 +3256,11 @@ static void nvme_do_copy(NvmeCopyAIOCB *iocb)
-     uint32_t dnsid = le32_to_cpu(req->cmd.nsid);
-     uint32_t snsid = dnsid;
- 
-+    if (iocb->sns) {
-+        iocb->sns->io_outstanding--;
-+        iocb->sns = NULL;
-+    }
-+
-     if (iocb->ret < 0) {
-         goto done;
-     }
-@@ -3273,13 +3278,18 @@ static void nvme_do_copy(NvmeCopyAIOCB *iocb)
-                 status = NVME_INVALID_NSID | NVME_DNR;
-                 goto invalid;
-             }
--            iocb->sns = nvme_ns(iocb->n, snsid);
--            if (unlikely(!iocb->sns)) {
-+            sns = nvme_ns(iocb->n, snsid);
-+            if (unlikely(!sns)) {
-                 status = NVME_INVALID_FIELD | NVME_DNR;
-                 goto invalid;
-             }
-+
-+            if (sns->format) {
-+                status = NVME_FORMAT_IN_PROGRESS;
-+                goto invalid;
-+            }
-         } else {
--            iocb->sns = dns;
-+            sns = dns;
- 
-             if (((slba + nlb) > iocb->slba) &&
-                 ((slba + nlb) < (iocb->slba + iocb->tcl))) {
-@@ -3290,9 +3300,9 @@ static void nvme_do_copy(NvmeCopyAIOCB *iocb)
-     } else {
-         nvme_copy_source_range_parse(iocb->ranges, iocb->idx, iocb->format,
-                                      &slba, &nlb, NULL, NULL, NULL, NULL);
-+        sns = dns;
-     }
- 
--    sns = iocb->sns;
-     if ((snsid == dnsid) && NVME_ID_NS_DPS_TYPE(sns->id_ns.dps) &&
-         ((prinfor & NVME_PRINFO_PRACT) != (prinfow & NVME_PRINFO_PRACT))) {
-         status = NVME_INVALID_FIELD | NVME_DNR;
-@@ -3388,6 +3398,9 @@ static void nvme_do_copy(NvmeCopyAIOCB *iocb)
-     assert(len <= blen);
-     qemu_iovec_add(&iocb->iov, iocb->bounce, len);
- 
-+    sns->io_outstanding++;
-+    iocb->sns = sns;
-+
-     block_acct_start(blk_get_stats(sns->blkconf.blk), &iocb->acct.read, len,
-                      BLOCK_ACCT_READ);
- 
-@@ -3479,7 +3492,7 @@ static uint16_t nvme_copy(NvmeCtrl *n, NvmeRequest *req)
-     qemu_iovec_init(&iocb->iov, 1);
- 
-     req->aiocb = &iocb->common;
--    iocb->sns = req->ns;
-+    iocb->sns = NULL;
-     iocb->n = n;
-     iocb->bounce = NULL;
-     nvme_do_copy(iocb);
-
--- 
-2.53.0
-
+El vie, 11 dic 2026 a la(s) 1:47=E2=80=AFa.m., Radu Pascale
+(radu.pascale@nxp.com) escribi=C3=B3:
+>
+> From: Simona Toaca <simona.toaca@nxp.com>
+>
+> The U-Boot i.MX eSDHC driver uses the SYS_CTL or
+> the VENDOR_SPEC registers to enable/disable clocking.
+>
+> Signed-off-by: Simona Toaca <simona.toaca@nxp.com>
+> Signed-off-by: Radu Pascale <radu.pascale@nxp.com>
+> ---
+>  hw/sd/sdhci.c | 37 +++++++++++++++++++++++++++++++++++--
+>  1 file changed, 35 insertions(+), 2 deletions(-)
+>
+> diff --git a/hw/sd/sdhci.c b/hw/sd/sdhci.c
+> index f33e2cec9b..781dedf254 100644
+> --- a/hw/sd/sdhci.c
+> +++ b/hw/sd/sdhci.c
+> @@ -1787,11 +1787,17 @@ static void sdhci_bus_class_init(ObjectClass *kla=
+ss, const void *data)
+>  }
+>
+>  /* --- qdev i.MX eSDHC --- */
+> +#define ESDHC_SYS_CTRL                  0x2C
+> +#define ESDHC_SYS_CTRL_PEREN            BIT(2)
+> +#define ESDHC_SYS_CTRL_HCKEN            BIT(1)
+> +#define ESDHC_SYS_CTRL_IPGEN            BIT(0)
+>
+>  #define ESDHC_MIX_CTRL                  0x48
+>
+>  #define ESDHC_VENDOR_SPEC               0xc0
+> -#define ESDHC_FRC_SDCLK_ON              (1 << 8)
+> +#define ESDHC_VENDOR_SPEC_FRC_SDCLK_ON  (1 << 8)
+> +#define ESDHC_VENDOR_SPEC_PEREN         (1 << 13)
+> +#define ESDHC_VENDOR_SPEC_CKEN          (1 << 14)
+>
+>  #define ESDHC_DLL_CTRL                  0x60
+>
+> @@ -1851,6 +1857,8 @@ static uint64_t esdhc_read(void *opaque, hwaddr off=
+set, unsigned size)
+>      case ESDHC_VENDOR_SPEC:
+>          ret =3D s->vendor_spec;
+>          break;
+> +    case ESDHC_SYS_CTRL:
+> +        return 0x0080800F;
+>      case ESDHC_DLL_CTRL:
+>      case ESDHC_TUNE_CTRL_STATUS:
+>      case ESDHC_UNDOCUMENTED_REG27:
+> @@ -1879,13 +1887,38 @@ esdhc_write(void *opaque, hwaddr offset, uint64_t=
+ val, unsigned size)
+>      case ESDHC_WTMK_LVL:
+>          break;
+>
+> +    case ESDHC_SYS_CTRL:
+> +        if (value & (ESDHC_SYS_CTRL_PEREN |
+> +                     ESDHC_SYS_CTRL_HCKEN |
+> +                     ESDHC_SYS_CTRL_IPGEN)) {
+> +            s->clkcon |=3D SDHC_CLOCK_INT_STABLE |
+> +                         SDHC_CLOCK_INT_EN |
+> +                         SDHC_CLOCK_SDCLK_EN;
+> +        } else {
+> +            s->clkcon &=3D ~(SDHC_CLOCK_INT_STABLE |
+> +                           SDHC_CLOCK_INT_EN |
+> +                           SDHC_CLOCK_SDCLK_EN);
+> +        }
+> +
+> +        break;
+> +
+>      case ESDHC_VENDOR_SPEC:
+>          s->vendor_spec =3D value;
+> -        if (value & ESDHC_FRC_SDCLK_ON) {
+> +        if (value & ESDHC_VENDOR_SPEC_FRC_SDCLK_ON) {
+>              s->prnsts &=3D ~ESDHC_PRNSTS_CLOCK_GATE_OFF;
+>          } else {
+>              s->prnsts |=3D ESDHC_PRNSTS_CLOCK_GATE_OFF;
+>          }
+> +
+> +        if (value & (ESDHC_VENDOR_SPEC_PEREN | ESDHC_VENDOR_SPEC_CKEN)) =
+{
+> +            s->clkcon |=3D SDHC_CLOCK_INT_STABLE |
+> +                         SDHC_CLOCK_INT_EN |
+> +                         SDHC_CLOCK_SDCLK_EN;
+> +        } else {
+> +            s->clkcon &=3D ~(SDHC_CLOCK_INT_STABLE |
+> +                           SDHC_CLOCK_INT_EN |
+> +                           SDHC_CLOCK_SDCLK_EN);
+> +        }
+>          break;
+>
+>      case SDHC_HOSTCTL:
+> --
+> 2.53.0
+>
+>
 
