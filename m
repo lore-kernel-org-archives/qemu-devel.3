@@ -1,180 +1,182 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2080606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1E01606A31A
 	for <qemu-devel@archiver.kernel.org>; Sat, 12 Dec 2026 21:59:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=u5OAhBlu;
-	dkim=pass (1024-bit key) header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=gFvruIvE
+	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=ZIWfYie2;
+	dkim=pass (1024-bit key) header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=BmmvB8Gl
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xcV7a-0000tZ-PS; Sat, 12 Dec 2026 16:59:15 -0500
+	id 1xcV7b-0000th-4k; Sat, 12 Dec 2026 16:59:15 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <william.roche@oracle.com>)
- id 1xcV7Y-0000tI-Rt
+ id 1xcV7Y-0000tH-Ny
  for qemu-devel@nongnu.org; Sat, 12 Dec 2026 16:59:12 -0500
 Received: from mx0a-00069f02.pphosted.com ([205.220.165.32])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <william.roche@oracle.com>)
- id 1xcV7V-0007EX-Kb
+ id 1xcV7V-0007LY-P3
  for qemu-devel@nongnu.org; Sat, 12 Dec 2026 16:59:12 -0500
-Received: from pps.filterd (m0246629.ppops.net [127.0.0.1])
+Received: from pps.filterd (m0246627.ppops.net [127.0.0.1])
  by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BCLx4gr4141700; Sat, 12 Dec 2026 21:59:04 GMT
+ 6BCLrd3P1733320; Sat, 12 Dec 2026 21:59:05 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=cc
- :content-transfer-encoding:content-type:date:from:message-id
- :mime-version:subject:to; s=corp-2026-11-19; bh=yMjUxT1Vm18bmygV
- AqgBYTCMsg1zLmUAMl3RFg9ksa4=; b=u5OAhBlul3BT3PAzHBHZ5M5/q5VbZJnH
- z5lai+3m2aNb2k7QEeUZ6Jv8jqCqUDo+qNGJabT/lk/LpVQyGE2ea5nXeeFA1aa+
- QEuTvqWlUenqlwt3eR8ZnCHnoY9hhqKapCZgjC05fJAMcI+GM+ynyFvbFbA3gCOG
- BqxoQJJwqf+i76NjQ6+8DNfpSJ3SnJWKKiYkQ2jDS+TUCcZX5JvkJ2TxM8g/9aFg
- /bIIVABnx9trfTHRMCqomS8PifyCBUiHxys4l8EOQk93A/STaphRanO/xNUV6otI
- Grk48huigngNZKssWX3v0ndnKPnserdiis6CV03v/Kk4Bw64TimG0A==
-Received: from iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com
- (iadpaimrmta03.appoci.oracle.com [130.35.103.27])
- by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jgyh50bmx-1
+ :content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=
+ corp-2026-11-19; bh=+mFdCzlfJJw4x1ndUWg/HHUs8aK2OiM8sz6USITE+cA=; b=
+ ZIWfYie2CIvFxgwL7gST0TB23W1KrSpHBBMH8YKyk2DjO7grqUKqIgQEg66piHha
+ qFG3xb6jdOYtvMQw78HwMte1c6R1uYwfgh+d/hxyQmTCOVhXIpCI23tQsOoawXCv
+ hIqLXp5c+X5y1zSI4j5muNAnL2CcJmx5AgsTmt98sKrtSd0dm79IJz5Qs61R40Nj
+ PfSod8u6mwJ/WDg+tSTtP5dSuJwdEoekcm744fK8rZQIo7Fs0+Kk2YFzf4lOlXxt
+ Dy0Q87EmMsco05qAtN7d5cebfOKcTB3K7jRfpbRb9cpBRgHl/unU0YNXHKzQ0bIP
+ 5uI9ncrLYuiGF7CC88Hi4A==
+Received: from phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com
+ (phxpaimrmta02.appoci.oracle.com [147.154.114.232])
+ by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jgygb0bpy-1
  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=OK);
- Sat, 12 Dec 2026 21:59:04 +0000 (GMT)
+ Sat, 12 Dec 2026 21:59:05 +0000 (GMT)
 Received: from pps.filterd
- (iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
- by iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com (8.18.1.11/8.18.1.11)
- with ESMTP id 6BCJg3x9843855; Sat, 12 Dec 2026 21:59:03 GMT
+ (phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
+ by phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com (8.18.1.11/8.18.1.11)
+ with ESMTP id 6BCJCWjO2757052; Sat, 12 Dec 2026 21:59:04 GMT
 Received: from sn4pr2101cu001.outbound.protection.outlook.com
- (mail-southcentralusazon11012014.outbound.protection.outlook.com
- [40.93.195.14])
- by iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTPS id
- 4jhcneskpd-1
+ (mail-southcentralusazon11012061.outbound.protection.outlook.com
+ [40.93.195.61])
+ by phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTPS id
+ 4jhc7nhyxg-1
  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=FAIL);
- Sat, 12 Dec 2026 21:59:03 +0000 (GMT)
+ Sat, 12 Dec 2026 21:59:04 +0000 (GMT)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=p19tMhekWYuDYGG21YYeS3I2LsLFkd+rZ41HIMEytZkCYg3V5gRRm948Ujkl5Ibh0QdvCyDyynGD7Bj0Uw2Wo5ktOgrPVLb32OcVw2Nik+oALmozt+V0yJ5WxzrkBOXMBh4Qq/0SVwpjq0RWWtzknVdzMYo0zzx/oU5G27l3FbDxlNHYju4rp2/VjUYGelZP1PWOGf5Ql9MSe5/6tgvP+JNaP6/ORPLIm+pERkRyxhKhuAiKs7YtV4SkpJZjhHsyI0jGKR02DIQRLTNdLbW9qQdA84RN7R1HtdTIwMloQtoj54y0wcrqtWl4YaPudXYV0c4741iCwr4mzH/LGcXbHA==
+ b=oqjOuk1W9tt0jdOYx0NebiE7FX7gwL6audUXiklnRvU4/BkGSahcCf7nnDyhiMq7FZjc3GzWlX7YlSr8GQEXFdlOduFc3eOMaxr7LlgpwTzmi8H8JRSgnL8nY9dENxQ+iUCmfstdVMJXszTrR9GcQ/MqQIBtDqQtzIaYYa1fx4v536JKhABJV9xGGk5gnO+SKXaNOsnZX0txgpsYchJYV7PmMW25tskarlyxxFNr++W4OKwO+7Koc0gXzhthfXFUDes9N6iOSSrgOcU53Ai6hvPprJXLjgNoS7TcfkPXo2+eDpIRLKINKOqmzPd8CitQs/lKAnP9H0xoBUQqakN5SA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=yMjUxT1Vm18bmygVAqgBYTCMsg1zLmUAMl3RFg9ksa4=;
- b=xOjvyZvTQucTyI8zVzD9JMljqlRddReVUfswm8sjM9dIkVzg96chNxfGI59iPBt5rMW8SbQM3Q90f4FNYs2zbq1CCzhg0OLceErYwqAcHF2Ps9+oUg0igm5d00QLEsMAlWZz0BuPdAC7cJk2fwAoCgcM+MszW+3nMwIMwOhP2u+574vwckAfO4oB5r2cpThncB4nygw8W2aknfVRVzaZAtTWb7QksmOx1+ApS/QuGMVg0HDw7A+wLtwuIzOfqF7hl1j9er7H4jyYJIySfY/f/JxmMPfZxgV00yCA5NwMhuXUijv9lTD8CaSl0juSXZk8YdPR4Nfc0XCQu5fTfWxnnQ==
+ bh=+mFdCzlfJJw4x1ndUWg/HHUs8aK2OiM8sz6USITE+cA=;
+ b=a4Bahgjbbps9ZRxvCamUw6Fs+YAblnmYlzP5yaiHWe/fSDY7adeEjUMzaoSiDE7jYCHzmz/9c3FMEY+QMIS7B4awGZF3IVWO6SgPehIlgLedy6+UKH5PlLlP80tx+OF10t+zKB6xDHUR50XoTMj3aSycjv+hsDZSVdzY/yClYtpMy5CoeHjqLJE4DUpyVPfA0pwpPqDgWjJF2BUZdkvJ2NskcX9OOqRWUqQb1kkV423m+II+U1jZ9PON3XW/FNP5Cei9BXLtcXwiDqwG3o9JpEAXO+2/a2WbgLncoUoZr216vacKdFpw6rz+tHz8xeXOTR8uNQDAP6rGcvCRYxHd8w==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
  dkim=pass header.d=oracle.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=yMjUxT1Vm18bmygVAqgBYTCMsg1zLmUAMl3RFg9ksa4=;
- b=gFvruIvEnPD5MemNC1ZUH2FDiOD7C+KAkDckts3B1tTRlz/eeKd/QxmoMmFOzSjmC49gqzR6CUW1DCJpmeBGkhkyBvYKLUdU/N20y7qz/2I3zOeWoXHdABji/AUuHT9GSInZHBRkEN2kREtlD3lm6nxzLnDiggH6W1D68AFgIH8=
+ bh=+mFdCzlfJJw4x1ndUWg/HHUs8aK2OiM8sz6USITE+cA=;
+ b=BmmvB8Gl/Nm60JUvG7ZPlfuM3We0SE+s43vLFzPUWhUbnjIQy7rAmlJgp4wqn20UsHpfXGZ611+HIyzPLmTHBJPO7GPwGZLbzB7TrtQggfbGzrHGvs5et0jucBtoJCFzOc+0gJKqkelhRok5GjLhMZ54z3jGaD41yj+EFLv9JSk=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oracle.com;
 Received: from CH3PR10MB7329.namprd10.prod.outlook.com (2603:10b6:610:12c::16)
  by CY5PR10MB5987.namprd10.prod.outlook.com (2603:10b6:930:29::5) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.11; Sat, 12 Dec
- 2026 21:59:00 +0000
+ 2026 21:59:02 +0000
 Received: from CH3PR10MB7329.namprd10.prod.outlook.com
  ([fe80::c2a4:fdda:f0c2:6f71]) by CH3PR10MB7329.namprd10.prod.outlook.com
  ([fe80::c2a4:fdda:f0c2:6f71%4]) with mapi id 15.21.0688.015; Sat, 12 Dec 2026
- 21:59:00 +0000
+ 21:59:02 +0000
 From: =?UTF-8?q?=E2=80=9CWilliam=20Roche?= <william.roche@oracle.com>
 To: pbonzini@redhat.com, richard.henderson@linaro.org, philmd@oss.qualcomm.com,
  kvm@vger.kernel.org, qemu-devel@nongnu.org
 Cc: david@redhat.com, peterx@redhat.com, william.roche@oracle.com
-Subject: [RFC 0/1] Poisoned memory remapping may corrupt an outstanding I/O
-Date: Sat, 12 Dec 2026 21:58:57 +0000
-Message-ID: <20261212215858.608765-1-william.roche@oracle.com>
+Subject: [RFC 1/1] system/physmem: protect I/O from poisoned memory reset on
+ reboot
+Date: Sat, 12 Dec 2026 21:58:58 +0000
+Message-ID: <20261212215858.608765-2-william.roche@oracle.com>
 X-Mailer: git-send-email 2.52.0
+In-Reply-To: <20261212215858.608765-1-william.roche@oracle.com>
+References: <20261212215858.608765-1-william.roche@oracle.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: CY5PR17CA0016.namprd17.prod.outlook.com
- (2603:10b6:930:17::15) To CH3PR10MB7329.namprd10.prod.outlook.com
+X-ClientProxiedBy: CY5PR16CA0005.namprd16.prod.outlook.com
+ (2603:10b6:930:10::8) To CH3PR10MB7329.namprd10.prod.outlook.com
  (2603:10b6:610:12c::16)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: CH3PR10MB7329:EE_|CY5PR10MB5987:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8338fa62-0cea-481c-d6fa-08df589b209e
+X-MS-Office365-Filtering-Correlation-Id: 3fe9281a-7fd5-4225-22d6-08df589b21ba
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|376014|1800799024|366016|18002099003|56012099006|261102123227099003|261009223027099003|261021121427099003|261022115727099003|261026140227099003|261022105027099003|261028144727099003|10067099003|6133799003;
-X-Microsoft-Antispam-Message-Info: tY49JNs9IxIWXTcwkGABL7V/VnXOwTKaY/zYPbfxCC7Ns5jsPslG6y06/tSstT6yHXe7Bev30SyAPlzpgPB3dCeempqht5DiNBfyP4iBOgAQotywowtMBR0swuEI72QKazqYDtvMxRedesT8RFqRCD9hsPfQK/U3aZwL6e6A/urkAYSLRKou1mYT3rHWXXxkaCu1iCtXvcwqL5LwmIH9vTzQ6ITzhI2b3wLZ9mlWKrbMnUkLBQKy34/sQpaFThML4nZA12yrBfvP3bUcBo+3l3BkIaODOO+WAFSl1BNbvWxDCVxCnzVlxceKEuwyvahKgm9vgtAKKGbBCbhfVNW9Rv6ZdGhJuhETiUIKFAXAIrlK04jE1uZf4qoOj8YZ313l7hXRRRBdr11a+LFggdMSncnXSlfuyUmVje3zIi6HQ8TH86orPlad/jiUG4dZqAujBAA5OV2snvT20/+BVzURTz39h+83qGMujuyKgYRJPxiH0Ng2fTXDmExLElJmdMdq2a3GpH7gg8w2vmzQburokZqOniwRYrKYh7UKiWFDtRRJH6My0qSc9FXRiheJOmWTe8/aqo7VfbqZ5Fb+K0/qV8vJFeNOihlTVhp+lk+Fny3jnLL6Pp6fHWi57n8gv+BsDLhLbQVtzjuwPwHRJSWAXna0pWRto19jXixRtU7aKs0=
+ ARA:13230040|23010399003|376014|1800799024|366016|18002099003|22082099003|56012099006|261102123227099003|261009223027099003|261021121427099003|261026121527099003|261026140227099003|261022105027099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info: CI2+MrOv6JabIts8TJrKE9VG2IPFb2LuFxbNyTIIgbL61BoqZPtAIT3PgZ1nysoXfyFO9sapvMNfZVlncoTTX6kXY2bXPO+Qpft8Br7lsyHVKrYpD77dW8CTy0ZtXVCd+J9MZtS6+JVqX8EwIXYCMX5naZ2FE8+88XCCiVm2vLXKROOFRDhx/TFKA3s02oLOSAw7Kdz92FHl6/GHrbcW9LhoHF3vWBn2FKb+Ney+29zsZyQB2AbocFy0UX6ofSdNYw2pP6ZE67gLxEN0LuzdoUB/uQVgg0SAnApAVKWgj+BAoy7QSeHEM6zBuyIYiKTYmOEE8tUNFFCXjHlwwBLs3xVaXToUsPMbdYxifeULyYFcciUSbRfxWG0R69BB8EqTRY8X9iiRwLRBfnkr6y74B16UQgPdfiaVZvufEM0+UVyr3Nsat3f3GI2Vc+xShxRI0nH7sY5uwrUrX8qTMcfEmtnKqABeKgLtViv3ZmNkRXzB8H0Bi8tmJVlPFa/261uq74hxWSGQVKlHLklciY8lGhlE+QBpDfmhIpDHX+6Mvx3giJ1sWwJd7M5tTHZlnNEKOAEmGJdwoRFG6IUaewHA2QDk8pZpdNfGbYexEbHN4uCn8/vbJ3B+asMb7NBHdemRe7m03iI9PgyxUEalahc4NMSV2WFD2UZPbHrOXGFAseg=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:CH3PR10MB7329.namprd10.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(376014)(1800799024)(366016)(18002099003)(56012099006)(261102123227099003)(261009223027099003)(261021121427099003)(261022115727099003)(261026140227099003)(261022105027099003)(261028144727099003)(10067099003)(6133799003);
+ SFS:(13230040)(23010399003)(376014)(1800799024)(366016)(18002099003)(22082099003)(56012099006)(261102123227099003)(261009223027099003)(261021121427099003)(261026121527099003)(261026140227099003)(261022105027099003)(261028144727099003)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?VjFOJKwBokXx2l7Wpe/wvqpU+MKSzl6o04NQcL/9PeLRxrvIQ+7BT/Gs7jeh?=
- =?us-ascii?Q?gvsE0j2eQsN37PmUqa7PvLKoudtWEKtCAvPAL+Ty6tKcWEZZQcsty9o1DcrM?=
- =?us-ascii?Q?qPDtn6u4q/Bkvkoo7+db0AzjnFQx14SjHNMK9sJP1upLSu47fKzvdzfMq8ip?=
- =?us-ascii?Q?fT5kM0bDwpS5MQ7OtzMzro0Tt07QkRMwujiGNkyRPyNV2ZxU4/iFwbaeVLIE?=
- =?us-ascii?Q?DKQK/PqOT5w79KaJughHqVFW9mpLFeTaFJz9y5VBsHrdfoXd2I0+KlPRs0xs?=
- =?us-ascii?Q?QzJ9VcrYQ1NzhQmhw3DuVZ8+Lc3rzTE9RplN3cg+x/Dgcuvj39M3yHvprqPi?=
- =?us-ascii?Q?5uJ1e/k/DtLp8ExGVdXBt3tbKqqSOdWvS1XNDFae4mScqDl7Cruxibs0aiBH?=
- =?us-ascii?Q?TUHXBSDeP6k1NdbD7jag948CZfG2G4E3aHQUbs1T7TkL64JlDq7Y/ofXRDic?=
- =?us-ascii?Q?oflYBkGXI66EnXpEgyv9Kv6FRPH/2PHpBAUjcH4Kc5CYHCqGXPtf2Aybg/c+?=
- =?us-ascii?Q?+av7gOGeO12sm0ua2UALBpXcKPnEe7A0dBEe9+eNOBdpHfe9zVIEvo4g3xY6?=
- =?us-ascii?Q?W0IL8TOYq+BdmVn2508vymlUDM09Vchrw5SfneiDMAn9G6uCgwAD7EzRCU7G?=
- =?us-ascii?Q?5WL4mY9IceadPJQfUte+Y+IZIa32AIs1a75lhLwqkxz6cCgTRdllnc6hDJl3?=
- =?us-ascii?Q?erWGS+M5ebbjPEpxzdCmyuawsjIp/vBRrTP8s3jud0iWsrfG/p+vrY/DD1h0?=
- =?us-ascii?Q?c4sboC8bO8o+/U5U4BG4kc637tcpl6W9fxUhfkxVaXHy9IKMWObLRP5ZCliW?=
- =?us-ascii?Q?zTPUPVHNSd0AgiWtyrUUtYi7JkPPa1O29Scb3Qv9NX9JnzeLKEWNHTB3YEJ7?=
- =?us-ascii?Q?RtjnB63ZMjrIqAUDboAIdxTqVmX74KFtp/PUpSUVYY4GFzJtpyWQa6ZfByaq?=
- =?us-ascii?Q?Bvua88E9E3r9AV2+/HiSmkp45pTJBfuF41I3ZzgjCAeMqmrnTIwK51KKmMpH?=
- =?us-ascii?Q?9agluCgc3AzcGBu5stdtTxc3nH4nL0aSZHbqR8eTwuXsML0NNS0doRiqzynZ?=
- =?us-ascii?Q?EiI/yzZl0hWJEnRGS3mFUrc5lTzJaDDp/+OOWXadz6zdlVtgr/fAlJQhQk0D?=
- =?us-ascii?Q?ghUJ3zybUBO/yhxoiXVLXtqbxobgKNH4GvVz35Vvn9rPV9UPnL7DqPRQc7tU?=
- =?us-ascii?Q?12yS3cEE1RkR4CelbqH2KKro8/b4jBfI11VGKl0Ysj75ArynOM+wN8WcH/4b?=
- =?us-ascii?Q?PO0us45QCtsXSURz6K1f+NEmLyt8YHOEv9/vtXq7pUddnXfUwhFZCJofIaFd?=
- =?us-ascii?Q?vWoIj4V6Mb0ABIQg2UkiZSZc0VENfSP+tMdqFHOO3QPOF+fQDql7T+c0aRu4?=
- =?us-ascii?Q?IKEI2CZlTi6Km3j+Xxv3WWAffdYSEcKPBYf/i1BrlucwOI8j3MoOemLahXl9?=
- =?us-ascii?Q?9g5muePTAWmStyyjsEwWMMiHIb+8tF9eC483I1y+umlmZIIQeKEXR0+0Yi2T?=
- =?us-ascii?Q?s/P+6vq9XEVRhJrFUg5Cn9ha6gsG0+p8AtikU2NIHUJrJI0PrNJOEUkfsRZc?=
- =?us-ascii?Q?ebkUcqvcvNhXQK9Z0CSd/s7HOjUSgkxImcjq2AD6X/BIld3dxMTtFGElwYgn?=
- =?us-ascii?Q?fZEzjuo/C5657evjbM5KpD4/ttU/QUDydCq7Fj6IkDP+ZOBi0bOBNRXcavfh?=
- =?us-ascii?Q?lPwj0A5QgRty5kLFGVxzqaOFoA7EsbjIICaSSyBIz852csUxGmqgnXhW3w6i?=
- =?us-ascii?Q?zlyNepzFFQ=3D=3D?=
-X-Exchange-RoutingPolicyChecked: WhiEqs3NnluE6K3/H9lA4dsrdzeY5liFg5DUm3RVpQNTJIjJvMi4HKB+FxIo1pifATQrs/7AgXH+A/cml3dsNbvHd/4ehPITOPCk2Lm9c4GvLC9n9ADUWLlQ0btc3cwCEYeL6YMnIiB4W/TxUh66IWfdnIO93bXouy6ooNzbSsJLsnDIcinxGLSiih23e/l4BKKrEiQ9dL0HwatE0Z+6dljbBb+IH8A2poupF/F5WX9I7BnRmYKdfprncOrf8ekY25CtZjbaS0WgH1hhh4sikNikXsGZwO4YOTDG8AYgKWm/fglRQTvoPrTqBU3nSgOR08iNy4Z64Aw5+iScSIbtww==
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?ggmFQntbB9zh6whcK726ZQx/vF12tZBGgUrrgCVPkamXB/q4wrkxxgDjIMTc?=
+ =?us-ascii?Q?cVdRr7+R4JDTmERsJrhbzKIXIwXsKOGppESh53mm2Ay3XiXQy3lALmPnBiTl?=
+ =?us-ascii?Q?j/gp0uK5Ji0He4jMhw8hoh+jBekzT0Ek+HEuZmF/ZU2Of7GLctBBEEhN3lic?=
+ =?us-ascii?Q?xHozi2bDAOsYph+wF9xpe4tQoaHLAErgtU0cXNvyIBKsLWKOrjiRGzkUsRCs?=
+ =?us-ascii?Q?EhwVwSzF+ERiuWtTH+njvgfcdzi3LKEIv/kI9pT6I2//vMnNkRsc3KnySmBb?=
+ =?us-ascii?Q?sxRuYALD7HDGqWZ/NNI0ESdZS0oRNl09fFAi3FRwgdl2JB5XL6OPcUcB9NpW?=
+ =?us-ascii?Q?H7+9XxGGhbD3nrAzN9v5UgYP95l9r386XpsqN99dSPpB2ecHpsFnD7QlM/OA?=
+ =?us-ascii?Q?ZJ3OYoEKoA3/qq4pApri+JgedTIQsHvuJznSRNMY11p4OfE+vAjc71aL7nup?=
+ =?us-ascii?Q?NEDHAG+x6+pzcIO7+tS0OU5bPI+7/A6OPizLCtOn3MG6uElPPo4np36iaH/R?=
+ =?us-ascii?Q?ljmUn08YMceKKaQd5/i41EAbi1xTsr1BE2R3C8G9BdfIxAyqpJu4AtDS6kpw?=
+ =?us-ascii?Q?K8zrjhmwG8iAKxD3g7ZuO0v30HN0LsocQUgpG4Z1Yy4rdTn2acZya5oS1frk?=
+ =?us-ascii?Q?NLWBVWNTh6rUkBV5RQyvY9O6DjUqvXZtDHObRS0bBqpBqw+pWam6YsYaH48T?=
+ =?us-ascii?Q?B9+EAapCUzkk28Nkd63OOrsdU6W+SOFQsbmQ4vaV44V3logHtFU+lIxgycV3?=
+ =?us-ascii?Q?9yZvUYv35TqjbcQ5uvyllYqWyd+WwxKkS/7xIc2UTAXvFQyYOn6w2+trbi3v?=
+ =?us-ascii?Q?s88ObdybmLDy/DQ171lsfzElXOCYuxnVgPqwTbv8bN5ih0RAJitBRAtGHo46?=
+ =?us-ascii?Q?uhwQdLkoKHh0rvhgyzyAivHsokPf7yjpNKT9MtWSJDPRvIKw9MezmXUnLlcQ?=
+ =?us-ascii?Q?Kypz/KECdFOTn66YTlaHw0nz7x+/J8cGvrB1eYuxNMRGRH44ZC13ooSxadOS?=
+ =?us-ascii?Q?+YrioYb7Ob5dFiOLrhGSYEwQvMr/G/btthXvHXEaW/U0hySN3odXVbrbxOc5?=
+ =?us-ascii?Q?qb98pl4bfbFmU91Fng3WioSGESSUSXuX28uDKavmmrf2nv8xZtxc/GQRbezJ?=
+ =?us-ascii?Q?snBD77i/Sz9Tx2/ZJ9cBmbcitzB+fhnewAHdwCyQ15JYOnwqNC3S9Sx3ej89?=
+ =?us-ascii?Q?WrchnjMNxFQH7ifNYcKKb47W47+WONQHu9ct1VMw2ZL094BsVz8nPaccDKuV?=
+ =?us-ascii?Q?TnCoThybjkvdJ2FKoebaZU5GsmVz2brHA9n0wUiZAy5QkF0JDCNAWP7RsKB8?=
+ =?us-ascii?Q?befALDBlTUPWZFHA5dnuz1bIfSn7LRQZoSmeHx+AIhVtqIMGlXoHrhotHzVA?=
+ =?us-ascii?Q?SzIXFcq2L8N730z+RDMoJmpM24PMmb3YH6CuX9TNN10xzU4gVZ7mv1vedBDC?=
+ =?us-ascii?Q?VKwspRdVWx3pa3u+K9gTkUCxZNYFOmKMM0+162MgfCI99VK8GWJm7NbK9ZEg?=
+ =?us-ascii?Q?TMGybk5CxCHGXx6Rh99Z5iLNT3o4Z3R4ZZGl7mIyS14HquWUFY4G0CcLOkDA?=
+ =?us-ascii?Q?87OmoK1H2JvQggvuu7WQ1PYOjf5AU88AAnWYO0VlskuAZR36kcx5jF08gXHg?=
+ =?us-ascii?Q?4Xh819gd/ftJxlrQfSMhb7L6vyq4xpc1rDFkAQpin8HxNzYZSP7e/9qWuEwh?=
+ =?us-ascii?Q?xpKOHm1xZIlUhmxGYdRIFXncI94zJgQzdkGWiU1+iK9Z6kkcol4C2shmxdjF?=
+ =?us-ascii?Q?h2kbCLbUgQ=3D=3D?=
+X-Exchange-RoutingPolicyChecked: g8yB54O+mSxgubOwnTz01XGn7dKWyHUTbMoNjrPA5B3pMsWxLshyiBBi2SZDSj07+6TuduuFuNfsMZottQwvXsdNjARMq9j0DGLwNlzPEiuJyzlPgbLmBLI+nAdbd0NvXuBAJTemJlpJeF2QTW5M9RQDMTx08wS60swtMvtS8XVuzSK8YRdjq41zlSA6HWLfOhyBHcnv1DoGEUYzjS9EDjVAh/fnxYgUFp2rmdJ7nrFCe6kcgQJol3vcGS5Xc/0iCsAwcVWeNVPbg2j8FG3LdhNLT0/qAOSE1WfeMRmmcB60OIiwDD58GcPDCTp7sHXathDiskDXCNbcaddI/MVjBw==
 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0: aLYxdpjnxvsBgkGjddIplKMPh4D7mRmwkZjAPliOl2yW1AKZOUqgzFMv7kdhOoCovcQLxxM7H/gy+xpEsup8sFWX3nTuZTAvfbbbWC3rr/oMrzazrV6y5q5F/RKf04Kpo8jdCpGJVYNvQoAlynB+UZwlZWm53BrZqtktOqnkbfk79uPMTyzMaC/vMqQul3LEPTdGf78oydGRTPGppFjyPTsrepGMOSyu76PasMQSWStj7GOZ26BBNkDvSPQrMZoKBWeUThsEOZovoDkPXPbDq9Lhb/r0QoHKi3h9DDyifJBuH+72NLS2tTNW5KavmvXvw7fQXVHyBJgryQGu0eQjNAS6rnD4//o/OjYI25FVyd4n/GghcOlNkBeu0KoJhHzpgpYzJeD5ZvuRAK87vtOojj2PKC6IMlGWW7JQ33ZWuMHYpoqGDTxYGeuFlAvGuLqZDmB+Vfq32Ptrq6CPNW7EibVIT3SJWsmMQVudLSPcUngt9jC5TSC7xlMqAgkjlU3VOZpisTj3ReMs7Yrbp+S1pFAA5dh0lomMWn6xJjmVpRhPM8jCldAAq5qRUfmsTCsOPULLSs7h5Cr8rRg0bUdo9IXBbjtYYaJhcJzjCx2Rips=
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0: RBZA9T/5B4dKHuf3XOOgaOQ5KNqWOgo8MLAbOZT4/FF1zvVM2cw47mrm8HHmczJMEUr2pBFKbxh0MLJkumaN5xyWBZN+OOknNRZgSwHMhRhKWEdCGJHP11mPb0S8YTfSdd3iV5BNvGTGzNi9Z6pb7lQf2wWSfEdqLtjBsjqY+c8k/grLmE9v/TtXgXSXSUGplBklEvtX8B0YMNTMx2TY4Opvc4och8RCh4DBQzkwoGFhPDT3o4agbF3XPUMhtKxhf+sOIR/wpN2SyOh57zym15fKicv5FzyWX47IoP6Zcmze2T3+BmRD65Xx4kdHRBB9wRyEBkOmbS8uy6DdaZ3dFPHy9/iZYUdex5Hc1pXkSlec6Eko59G26Vh8Zy2ZAw4z9Ky0/q1aqQ0RHttn1rlnHRNSa9yGbv8MBsxOi6JK86I1uNJXqcDLs4+GZVJnaiJ5AEPfXlS1c3M39LE68pYx1rwGZynK6WWtZaU8ayQ/9rJV3+Q1JPvyJnJCcUkOGe+FrSUEWeAjH0l+FvjjDtt/7xUjya43QM3n0yLYMCPHmMiljUrRqgKG4EIFXlQm0Y52A0AKr/s50A4+w2CG5RnHppKNWLrwc/YSeFlzeXIbSWw=
 X-OriginatorOrg: oracle.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8338fa62-0cea-481c-d6fa-08df589b209e
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3fe9281a-7fd5-4225-22d6-08df589b21ba
 X-MS-Exchange-CrossTenant-AuthSource: CH3PR10MB7329.namprd10.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 12 Dec 2026 21:59:00.2024 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 12 Dec 2026 21:59:02.0364 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: hWEZriAzZa32Tuhw4/IQ2bsgeB3tiFJiLljnf7hs8oQC0JIUR5kafNMa15GXo36zCVnV6BgfvCX3cR32/U/yNdNNVNda/UAVbVGluvqhBz8=
+X-MS-Exchange-CrossTenant-UserPrincipalName: usnEcw7NQ93jawE20y13bUi0qdstsYrLPx3LR6Vic2Pfx3k0uKLfba8LnZeJmtwmzo4oh8U4ytMin5t0JKpI2UBN5u3aFxugEJqjC81xX80=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR10MB5987
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
- phishscore=0 lowpriorityscore=0 mlxscore=0
- malwarescore=0 bulkscore=0
- spamscore=0 adultscore=0 mlxlogscore=860 classifier=spam adjust=0 reason=mlx
+ mlxscore=0 spamscore=0 adultscore=0 mlxlogscore=999
+ lowpriorityscore=0
+ bulkscore=0 phishscore=0 malwarescore=0 classifier=spam adjust=0 reason=mlx
  scancount=1 engine=8.22.0-2612040000 definitions=main-2612120087
-X-Proofpoint-GUID: xBRsRgmus8ZiCmfC6fnDaQIRHmlbn6TW
-X-Authority-Analysis: v=2.4 cv=RMsmjIi+ c=1 sm=1 tr=0 ts=6b1dc3a8 b=1 cx=c_pps
- a=qoll8+KPOyaMroiJ2sR5sw==:117
- a=qoll8+KPOyaMroiJ2sR5sw==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA4NyBTYWx0ZWRfX+LO8dwZrtfnK
+ z4NFQFUNUuU1hc8/m0WDlBxPoXvTMgTXCW07LE4zAsYW52/PkDvWsOBFMs8X4+eF4qDngjx+tYh
+ gdy4o94ut8C2naVE+lu0EGW69HS3XtE7+1w8fiIABjGrUbhBDDwIIag4NCLA6Xzf/kC+W7mmO7F
+ frHMNkI7xtJ+AY4A5yS+8mDiFpD9P6HJAYAWbRdSuO5a1PvR8IEGkW4vyMcxnjIrh7ukpO2gKxu
+ 2opr5Ro/Pcug87ZgrrIZ/BJ39DJnnZxsiqs4y7JivInG7FvjusDpj8oFzUC5yhz0OCU51j5kTTE
+ 0hkg9Uxa5JXC4K63CmGqzb+X1Xbp2W7Ba0x0Yo/Xi3jsVnIL2glqNkCY7z7CgjxPjbEDhYtrIUx
+ zX1v8+ONj2DTR3fY7a/DJvX5cBjkDbdzYM/6kS6d3ye12ukaiyCU3vITcT8kVajak/gKG/NOnX/
+ Sv9GJLs4H1TBUSZCLqg==
+X-Authority-Analysis: v=2.4 cv=d/5gWhjE c=1 sm=1 tr=0 ts=6b1dc3a9 cx=c_pps
+ a=OOZaFjgC48PWsiFpTAqLcw==:117 a=OOZaFjgC48PWsiFpTAqLcw==:17
  a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
  a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10
  a=M51BFTxLslgA:10 a=GoEa3M9JfhUA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=jiCTI4zE5U7BLdzWsZGv:22 a=EIcjfB9IiI4px24ztqRk:22 a=yPCof4ZbAAAA:8
- a=9aqncnzEvuuMkLmRsicA:9 a=5yU3S35YU4bGjq-dph-N:22 a=Bho9c0fBagfJEIQBS7DQ:22
- cc=ntf awl=host:12092
-X-Proofpoint-ORIG-GUID: xBRsRgmus8ZiCmfC6fnDaQIRHmlbn6TW
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA4NyBTYWx0ZWRfX+OOL4zx+0GlN
- J+QXzqqyNmE9D9fgpgy+Us3ioP4hLX4l7+mb1hx9xDboIWO7gObc6S+J4bPC7cBYWHOPhobPSOm
- RKVKtwchgXO6bAm5hGKQBM/jhwdyye3FiFF8BJg7OyD6v5jqrVA+
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA4NyBTYWx0ZWRfX4IQJZ38KPr/S
- uxooQqlq3hxCD2FaHhTsqJuMtnlVGOL1AKeLMPa1BnSy2OtB+0Dnr22ERXH2nZzrtpWC9ds9ymc
- IigFzhPh4wp1rQl4kDrHzB3r//n3bizx3viWPB/QzGeBwcLm2OAb0dIW8NhUp4Wk4zjrOFm6qof
- FvHIddBSEi+OVbYZjClgWYSWiLua0FHgArG7NHEBI465w5KovmTEsT3ndSn9leNe5158c8kbaj7
- NqhiDqoW8Vbxl5SVBkWZ2VhR/PogHKZjisL8Bn2h/zzJz0r+fC+GToeG12ExPZuUOfSoDHkMhKD
- 7XSKd+bcICLVdqiEcc479GLXcaWiPn0UkFHvl/YImu12ri24OFJWQNVMHhJqvxxQ5b+ljkg0+y4
- auwncyXcEtd5yY9Tef4Tu/1W0a4ZLJusjhDpWDRHcHVFN2bb0gUk5umpiQvgpkYqJILKN/cG2KJ
- tKruJml6ukmQYhYIzrBOTnDBYx6DxAbrb5HsPW80=
+ a=jiCTI4zE5U7BLdzWsZGv:22 a=RD47p0oAkeU5bO7t-o6f:22 a=yPCof4ZbAAAA:8
+ a=Zmka8Blr4BUslsHJdDMA:9
+X-Proofpoint-GUID: 9b_X9P1o6St_bOjO9v4v44LMNMYcymOj
+X-Proofpoint-ORIG-GUID: 9b_X9P1o6St_bOjO9v4v44LMNMYcymOj
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA4NyBTYWx0ZWRfX1lpubDSH8rfz
+ VQRrMB0mQE3vp0pYuvhEHgiYjvyY3jSVt128gAkr5IXw6Wfow/uS3cv7UloP+AJSMRmyTwTLHOZ
+ kG8xiK/0dnNUoXz/zPE891TWEwbqs5sUv5w0fBiEyyBJ6VCVWGtm
 Received-SPF: pass client-ip=205.220.165.32;
  envelope-from=william.roche@oracle.com; helo=mx0a-00069f02.pphosted.com
 X-Spam_score_int: -27
@@ -195,123 +197,141 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: William Roche <william.roche@oracle.com>
 
-Hello,
+When poisoned pages are present on VM reset, make sure a pending I/O
+doesn't take its data from a replaced poisoned memory page.
+As pausing vCPUs on VM reset does not stop independent backend I/O,
+we call vm_stop(RUN_STATE_PAUSED) before replacing poisoned backing
+memory. It changes runstate, sends device-stop notifications, drains
+blocked I/O, and flushes storage.
 
-I think I have identified a possible corruption bug on the VM reset
-phase when the VM has a poisoned memory page, and I would like to
-have your feedback about it:
+To undo the additional VM stop, we keep track of it with a new kvm_state
+flag and restore the running-state notifications with a call to
+vm_prepare_start(), before the existing resume_all_vcpus().
 
-When the VM memory is impacted by a hardware memory error, Qemu tracks
-the poison locations, and is able to replace them with a clean memory
-page on "VM reset". In other words, if the VM is rebooted, the
-poisoned locations are replaced with new pages, calling
-kvm_unpoison_all(), so that the VM can run with its full capacity
-after the reboot.
+This new mechanism only takes place when a memory error was recorded
+on the VM. Keeping unpoisoning step before loader and ROM restoration.
 
-The sequence is currently:
- main_loop_should_exit()
-    pause_all_vcpus()
-    qemu_system_reset(reason)
-        pc_machine_reset()
-            qemu_devices_reset(reason)
-                kvm_unpoison_all()
-                    qemu_ram_remap() for each poison entry
-				[Discards/replaces the affected memory]
-                resettable_cold_reset_fn(sysbus)
-                    device-tree reset traversal
-                        virtio_pci_reset()
-                            virtio_bus_reset()
-                                virtio_reset()
-                                    virtio_set_status(vdev, 0)
-					[backend stop]
- 
-For vhost-scsi, that backend stop path is:
-  vhost_scsi_set_status()
-        vhost_scsi_stop()
-            vhost_scsi_clear_endpoint()
-                VHOST_SCSI_CLEAR_ENDPOINT ioctl
-			[Kernel disconnects the endpoint
-			 and drains outstanding I/O]
-            vhost_scsi_common_stop()
-                vhost_dev_stop()
- 
-For kernel vhost-net backed by TAP, it is:
-  virtio_net_set_status()
-        virtio_net_vhost_status()
-            vhost_net_stop()
-                vhost_net_stop_one() for each queue pair
-                    vhost_net_set_backend(fd = -1) for each queue
-                        VHOST_NET_SET_BACKEND ioctl
-				[Kernel detaches and synchronizes
-				 backend I/O]
-                    vhost_dev_stop()
-
-As we can see, Qemu starts to pause all vcpus, so that the system is
-"suspended" while we replace the memory.
-But Some IO subsystems can continue to perform IOs even when the vCPUs
-are suspended.
-This would be the case for example with vhost_scsi and vhost_net or
-VFIO.
-
-But we can notice an ordering issue: the devices reset callback is
-executed ater the kvm_unpoison_all() call.
-
-A pending IO operation, referencing a memory area could still be
-performed after the poisoned memory is fixed/replaced/remapped.
-So imagine the case where this pending IO would take data from the
-poisoned page location:
-	- Before the remapping, this IO would fail (the failure
-	  condition depends on the hardware/software stack used),
-	- but after the remapping, the IO could be reading data from the
-	  clean page replacing the poisoned one.
-	  Getting its data from a valid blank page,
-	  and leading to an IO corruption !
-
-Note that I haven't been able to create a test case showing a corruption
-with this possible race condition.
-
-
-The reset callback of a device stops, drains and reinitializes the
-device.
-
-So I'm suggesting to force a drain and flush of the block I/Os before
-the page remapping only in the case where a poisoned page needs to be
-replaced. And the reinitialization, loader and ROM restoration continue
-to be performed after the memory replacement.
-
-The attached Patch forces a vm_stop before the memory remap, takes note
-of it, and calls vm_prepare_start(false) to trigger the VM state-change
-and prepare the VM to resume with resume_all_vcpus() (only if vm_stop
-was used).
-
-Could you please let me know what you think about this possible tiny
-race condition and more importanly if my fixing approach is correct ?
-
-If not, would you suggest another way to protect I/Os from poisoned
-memory reset on reboot ?
-
-Thanks in advance for your feedback.
-William.
-
-
-William Roche (1):
-  system/physmem: protect I/O from poisoned memory reset on reboot
-
+Signed-off-by: William Roche <william.roche@oracle.com>
+---
  accel/kvm/kvm-all.c       | 28 ++++++++++++++++++++++++++++
  include/accel/accel-ops.h |  1 +
  include/system/kvm_int.h  |  1 +
  system/runstate.c         | 13 +++++++++++++
  4 files changed, 43 insertions(+)
 
+diff --git a/accel/kvm/kvm-all.c b/accel/kvm/kvm-all.c
+index 411f28dde2..1c47e1eec7 100644
+--- a/accel/kvm/kvm-all.c
++++ b/accel/kvm/kvm-all.c
+@@ -1478,13 +1478,40 @@ static QLIST_HEAD(, HWPoisonPage) hwpoison_page_list =
+ 
+ static void kvm_unpoison_all(void *param)
+ {
++    KVMState *s = kvm_state;
+     HWPoisonPage *page, *next_page;
++    bool was_running;
++
++    s->restart_after_unpoison = false;
++
++    if (QLIST_EMPTY(&hwpoison_page_list)) {
++        return;
++    }
++
++    was_running = runstate_is_running();
++
++    if (vm_stop(RUN_STATE_PAUSED) < 0) {
++        error_report("Failed to stop VM before unpoisoning RAM");
++        return;
++    }
+ 
+     QLIST_FOREACH_SAFE(page, &hwpoison_page_list, list, next_page) {
+         QLIST_REMOVE(page, list);
+         qemu_ram_remap(page->ram_addr);
+         g_free(page);
+     }
++
++    s->restart_after_unpoison = was_running;
++}
++
++/* Return and clear a restart request from accelerator reset handling. */
++static bool kvm_take_reset_restart_request(AccelState *as)
++{
++    KVMState *s = KVM_STATE(as);
++    bool restart = s->restart_after_unpoison;
++
++    s->restart_after_unpoison = false;
++    return restart;
+ }
+ 
+ void kvm_hwpoison_page_add(ram_addr_t ram_addr)
+@@ -4295,6 +4322,7 @@ static void kvm_accel_class_init(ObjectClass *oc, const void *data)
+     ac->rebuild_guest = kvm_reset_vmfd;
+     ac->has_memory = kvm_accel_has_memory;
+     ac->allowed = &kvm_allowed;
++    ac->take_reset_restart_request = kvm_take_reset_restart_request;
+ 
+     object_class_property_add_enum(oc, "kernel-irqchip", "on|off|split",
+                                    &OnOffSplit_type_info, NULL,
+diff --git a/include/accel/accel-ops.h b/include/accel/accel-ops.h
+index 9f3f329c44..2a1d84251c 100644
+--- a/include/accel/accel-ops.h
++++ b/include/accel/accel-ops.h
+@@ -34,6 +34,7 @@ struct AccelClass {
+ 
+     /* system related hooks */
+     void (*setup_post)(AccelState *as);
++    bool (*take_reset_restart_request)(AccelState *as);
+     void (*pre_resume_vm)(AccelState *as, bool step_pending);
+     bool (*has_memory)(AccelState *accel, AddressSpace *as,
+                        hwaddr start_addr, hwaddr size);
+diff --git a/include/system/kvm_int.h b/include/system/kvm_int.h
+index 0876aac938..ee80ae4bda 100644
+--- a/include/system/kvm_int.h
++++ b/include/system/kvm_int.h
+@@ -168,6 +168,7 @@ struct KVMState
+     uint16_t xen_evtchn_max_pirq;
+     char *device;
+     OnOffAuto honor_guest_pat;
++    bool restart_after_unpoison;
+ };
+ 
+ void kvm_memory_listener_register(KVMState *s, KVMMemoryListener *kml,
+diff --git a/system/runstate.c b/system/runstate.c
+index 56bfc5b07d..e1a816cab2 100644
+--- a/system/runstate.c
++++ b/system/runstate.c
+@@ -1044,9 +1044,22 @@ static bool main_loop_should_exit(int *status)
+     }
+     request = qemu_reset_requested();
+     if (request) {
++        AccelState *as = current_accel();
++        AccelClass *ac = ACCEL_GET_CLASS(as);
++        bool restart = false;
++
+         pause_all_vcpus();
+         qemu_system_reset(request);
++
++        if (ac->take_reset_restart_request) {
++            restart = ac->take_reset_restart_request(as);
++        }
++        if (restart && runstate_check(RUN_STATE_PAUSED)) {
++            vm_prepare_start(false);
++        }
++
+         resume_all_vcpus();
++
+         /*
+          * runstate can change in pause_all_vcpus()
+          * as iothread mutex is unlocked
 -- 
 2.52.0
 
