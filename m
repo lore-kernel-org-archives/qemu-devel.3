@@ -1,147 +1,106 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 177CF606A31A
-	for <qemu-devel@archiver.kernel.org>; Sat, 12 Dec 2026 17:32:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 421D9606A335
+	for <qemu-devel@archiver.kernel.org>; Sat, 12 Dec 2026 18:13:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FkPQFDER;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DtLwJ42o
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iPX0REbR
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xcQwk-0000WP-Py; Sat, 12 Dec 2026 12:31:50 -0500
+	id 1xcRZc-0002MQ-8T; Sat, 12 Dec 2026 13:11:56 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xcQwU-0000Ps-PS
- for qemu-devel@nongnu.org; Sat, 12 Dec 2026 12:31:31 -0500
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xcQwS-0007oc-Ns
- for qemu-devel@nongnu.org; Sat, 12 Dec 2026 12:31:30 -0500
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BC58Wq22983208
- for <qemu-devel@nongnu.org>; Sat, 12 Dec 2026 17:31:27 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- UGs+7LJNx6bPmYUINu5+fBQ6RldXSmSoJ/GiXJhDsJ8=; b=FkPQFDERdi1H9S4o
- i8MickhOKVsrgGAhlULZUdWAIBLFPRUt/7V+Q+USyMkd3Mf1P6CLZFQnRPgqlaEV
- W5iKjtntpJAYg7F+dM0LDp9FeN4Ui0wbCYPFgKRBiGUW3SLp336pIYfcbSaemCNs
- AhtTHbmHz2ys0dS6xe5/de5IXiPrPIX81XvEmosOjs6/23GwgyJAHj2o4eqv6Ikp
- y3quTJ02569YiNJMbVoTLIYvxPY2PvzwNc+57BhViuGJWJpb/m3ZQgEj3/h9qcCY
- 82xD9Y5woRHiQiwDnCnkzIt4z4/3oefLQqo0shyRf3QqrFhFpeP58ZhBAKiiKGtC
- /R0MXw==
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com
- [209.85.160.198])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyfh962c-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Sat, 12 Dec 2026 17:31:27 +0000 (GMT)
-Received: by mail-qt1-f198.google.com with SMTP id
- d75a77b69052e-55d2c49c3d9so30093721cf.3
- for <qemu-devel@nongnu.org>; Sat, 12 Dec 2026 09:31:27 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <caojunze424@gmail.com>)
+ id 1xcRZa-0002Ln-L6
+ for qemu-devel@nongnu.org; Sat, 12 Dec 2026 13:11:54 -0500
+Received: from mail-pl1-x62f.google.com ([2607:f8b0:4864:20::62f])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <caojunze424@gmail.com>)
+ id 1xcRZY-0005N3-Qn
+ for qemu-devel@nongnu.org; Sat, 12 Dec 2026 13:11:54 -0500
+Received: by mail-pl1-x62f.google.com with SMTP id
+ d9443c01a7336-2ed3df47bc7so7391295ad.0
+ for <qemu-devel@nongnu.org>; Sat, 12 Dec 2026 10:11:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797096687; x=1797701487; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=UGs+7LJNx6bPmYUINu5+fBQ6RldXSmSoJ/GiXJhDsJ8=;
- b=DtLwJ42op4+9B4rl+3xvPgAlq2j7HuXN1XSnyFytKTCdhmOfLk+o+zkjG/l3HehmqK
- 5/Di1mXOglrcksF3OUNnANOxn1Kdfs0cdurQC3IosyxCYMFzimmj3wr/NN7pO85q9tWP
- 9tImsAAhLWrmW+zA3tdf5lzNuNI2C3D+X7SDw/RVUwmh7OSOAtAPghSca3m1d+dmgqd7
- VvNkWCmCrciAZBuKoB4n91QfRA8Z6w3LdJzZc3Sx9hBTgMXlVwVUJJTA3rneehYQhOig
- AvzdQcdfbOcfpf2X90x5QzsEb7J0TAW+L3OqOpuIxKQI3dHm8pgMjxnTKnoSQmHi+CnL
- +G2w==
+ d=gmail.com; s=20260707; t=1797099111; x=1797703911; darn=nongnu.org;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=8qr7DnJAKq28xPGckLUvewMBwaQhT/ivcnEGXSjRLQk=;
+ b=iPX0REbRrvOKdZhK32YQbPQIfgb1iYADkBxqKUgjFFmb4Fgq/h6uYCOn84edvABB+m
+ N+LTl7LoYFNDnHGEz1Aurwz1Ylm1W2EG89WCjh61TerPkfk9C4w8ASSjJx6m25m0miK3
+ l73K4Gblsk8wKlfFGkeFBj04Tc32+c85wmTnBEA7eHNGvtcXq6Tf3JkFs61uAqa5cQqJ
+ O/LoYIaAlzm/0pXRDLuj3ZhdY0EbGUu7tYREIWdFn06QgDDLHEOnJpcc3ulKuVHqSyAU
+ +NDdvXROJnXw8QLbKZQATC75cxXIn/gZC1n4w3djz/HSfAViQxnHqBhl49ei8qadf0Vm
+ ZUow==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797096687; x=1797701487;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=UGs+7LJNx6bPmYUINu5+fBQ6RldXSmSoJ/GiXJhDsJ8=;
- b=JBSS3zb67E2Z1uiahB8TuFRoVkCS8kp6XZnrRln43/yJ2J0/NT8HEZC58iBG6K7qRf
- RtYr/i54LUlXuUN71ma7c8Kb6EoHSIXGEMbRxLGb2b6Q1MdzE/7Od/CvkG8Alcndiivi
- kB/ci0wd574CZOU7bKPOiv71c8ihl0IZUTYoXDKtgW5Ik00IXCtkH9ajKoHRdkE39iJc
- FuS9YVdNtPEtCGL5zZHAMUPlbfd0wjnsbNLEa4+6W9U3F+18XcB11kMeQC9PVizWsBLl
- pfIrN8QbnqvRF3flLi+HLgxhX0PY6VJK7cYh8qiajME17KnefZFPLpTttGjLmstDtRQb
- Fdyw==
-X-Gm-Message-State: APuU4Z+qoVkKFknT6SVGiPmDFHT6I5jj3gewaTqWuIzN6pMfCVJAPP0d
- 6MJ347LrUBcaMRs9P+TdhGc/3CrYH4Qz1JJFbFZ3qUUDLLiY6pY0PQmUFEdAfOBfqBOrCx1tCTm
- E2QcSiyK6OoyNJA7oKIDBRktDLYq/4hkcLI9oMy8HZLlCcXP8YY+w3ZYWJfggwc0a2g==
-X-Gm-Gg: AZFdTZcKOzf5vVlHh5GUGbzvDPlUj1vl7fOKaFWlqiS1cZqEjrKwJS+5bd0ui/h1H4A
- mwmxDKaJDDy4JtlYBs349qfKtKgS3jKa+FGQxMuwxEZGv7p7IwN3uO7WX+/43pSfdf4rYdxjOPJ
- Nz+qdE1LRcbYrjtMixApWzYRv+MFgdb14EJQPerLJo5Pu2ToGecRoPmYPW6uHISMO+1mf/NB785
- bBwxJg9aQmJZxeCtI13c0ZuVtFrJT4CZW1+3FCabn5aCRjSbnomjaXYwqF9tfFrZmx47hqc2oOq
- IEFC1GvdwBfBnhNmcGKGfbqm0Rk80V1yInp08xd8/IrVMXp0cNm+oeOiZEvHo/vRayEun4ZjZuP
- CO+S4vR/0btyhRnRi5LC5bgC8phYjha2+vPkDO+DQSaN/Ell3UWSEdeevw73xlI9qdwuygN9vBF
- AYKDANLCF50vGgcF3R4c7RuQb1
-X-Received: by 2002:a05:622a:343:b0:533:438a:2aa9 with SMTP id
- d75a77b69052e-55eab5db7a1mr25527741cf.61.1797096686865; 
- Sat, 12 Dec 2026 09:31:26 -0800 (PST)
-X-Received: by 2002:a05:622a:343:b0:533:438a:2aa9 with SMTP id
- d75a77b69052e-55eab5db7a1mr25527351cf.61.1797096686447; 
- Sat, 12 Dec 2026 09:31:26 -0800 (PST)
-Received: from localhost.localdomain (pmd666.hd.free.fr. [82.67.153.177])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc2a774a88sm150183035e9.5.2026.12.12.09.31.25
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Sat, 12 Dec 2026 09:31:25 -0800 (PST)
-From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-To: qemu-devel@nongnu.org
-Cc: Paolo Bonzini <pbonzini@redhat.com>,
- Peter Maydell <peter.maydell@linaro.org>,
- Fabiano Rosas <farosas@suse.de>, qemu-arm@nongnu.org,
- Subbaraya Sundeep <sundeep.lkml@gmail.com>,
- Laurent Vivier <lvivier@redhat.com>,
- =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-Subject: [PATCH v2 3/3] hw/arm/msf2: Give the UARTs and the SPI flash a QOM
- parent
-Date: Sat, 12 Dec 2026 18:31:00 +0100
-Message-ID: <20261212173101.92523-4-philmd@oss.qualcomm.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261212173101.92523-1-philmd@oss.qualcomm.com>
-References: <20261212173101.92523-1-philmd@oss.qualcomm.com>
+ d=1e100.net; s=20260707; t=1797099111; x=1797703911;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=8qr7DnJAKq28xPGckLUvewMBwaQhT/ivcnEGXSjRLQk=;
+ b=09Qyd6sfXjB+nIszybW1SXOHpB5i4EJ3sOU5mITIrm2Ut668QgvRwIGOf+tStQHNfk
+ mE/+RVNo+5xoYkZ5PgCsn8yZOLWDBQywLk4GR0D5vqKrWoHls7rf0ruYJ6ZSfCrzE5IZ
+ jWmnIQ2KvGe96+13XcszeKAuLqwn0T7+bwDkixw4Q8PIhZGxkS+JSxHjQZcqQdNNF/S0
+ tJWJ2p8xUIyptexW7RXll4qK2XoogvRLSAaNclwRWw8QtPkn/x4OMzICU1BDrQoZ/7e6
+ +fZLD6zPCZNyQ5A1o1RCn3KrOI5QBmqadj11nOaHqWcWIYWc804r7QilUosfeShBJnXp
+ ZxLw==
+X-Gm-Message-State: AB4q+uFVD7UCpoM8ZuK8IcF83sG6B4Qdn4O36BQRlyhIWS8n4187jfK7
+ PgFYxG0Z+7D3IkGty7WvX9pwf/0vv5KbLwThlC9tNP8Kt0syXNCNvxN6
+X-Gm-Gg: AZFdTZegMN8eEibJthY1uDdb77RbcX+ZdWmolj4hLF1hZEJBroLicKJ9f5Pqd/HjQdf
+ lubPrtnBoHk5BTMky/txtZyFlH6XddS9CgYnJUD1BhSckpGEebsLH0KAldiJ0WJBRxV4XzTsNOx
+ 9KYQ+XqendZEkv40+hrPtahCW1m5tiFyPKyBH/kIDgu7qzG+xlRUd9Dd/u6jB2gOOhOlBQzJUTN
+ X4BBGz5Iv1HuUTDrOm70syYhpUyT1WIrkLWHcLh0YeAlP/he4m3B6/bLnHhsKgA//I2CrBxhxuS
+ EWYibTS8DWp3rZqwmzuLRtP+ZNSC/wqwn6dhxOuVCsX6tv40sNE8+o8JZW0/27qrSOnp4TU2edZ
+ hzr5eL3APvmHENfoWn5tV0NTrteRcFKKiRa5NK1O1TxlZy8iBZ86J4M8xnxTO2nSuUlr9SoMRcL
+ Fo/aRRbLoNw3byo5C906VJDI1Oujmv9VSy2f84LJm9kmv3gvmicg9UFCyu2lX4A7WAH1NmapM9G
+ SPliqhFlIMosyyEVJGSQP61ZXnlimyZv5VoNr/LgmbtSflqdFkbMb8Qqlpnkoa/AEsYVd7nmMdB
+ O9FfEKTVU2XpbufgWcEn09CgoEohAbYUKd8hZLfWfauszb/Q2B9ObyFxEdRGTKiLsOA+ZWY6cPE
+ vpyYgU2lF30Tx/GP2zUQFBB8oBLjiDxxkWs+8tZFrTeNekB43NaqTVjgOZ7lotvwM/cYjKA9MPV
+ 7JjHS8BTH9cFX5uxV9Zl4gBvMHQ8rgnnC6tg==
+X-Received: by 2002:a17:90b:2682:b0:3b4:22d:e072 with SMTP id
+ 98e67ed59e1d1-3b8dd4a0954mr3230598a91.5.1797099110943; 
+ Sat, 12 Dec 2026 10:11:50 -0800 (PST)
+Received: from
+ 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa
+ ([123.116.41.212]) by smtp.gmail.com with ESMTPSA id
+ d2e1a72fcca58-8ea89b082bbsm174690b3a.29.2026.12.12.10.11.47
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sat, 12 Dec 2026 10:11:50 -0800 (PST)
+From: Junze Cao <caojunze424@gmail.com>
+Subject: [PATCH 0/4] hw/riscv/k230: Add sysctl-boot device and fix WDT/RAM
+ issues
+Date: Sun, 13 Dec 2026 02:11:31 +0800
+Message-Id: <20261213-k230-sysctl-boot-v1-0-403581f08b1f@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA2OSBTYWx0ZWRfX3T8wR2UVV1Da
- sqoE71Y22iCoS86r+iaiy7SrYtIMj75NzMIkwqr0zKVvoeiNerabRB0Ueh8zg89JHYlOqnkyMzp
- wvHXtGbd5ulgO8OiB6EA3SA6d8p+DmswExSKxDoPkkBxw3scVpXq6WIrVnslVc1uMVbU7fgS25b
- sCcZi6ypZYBm8gu4QeeJd2ng11htB47uE7TwrBXNw92nhxvlG9Kt4Wt80QrwbBqsLtufzqBdkk9
- hR3RK4cCMqpiXGlLiypX7c6xxl4DIUTkiK6gA0p2mmokhykkWIIwgyHxgJzxGUwaSyRLWoZrnXh
- OgYkJ//HzyQ2ceNEBPYfrjORYJSVo/g0/I0Ckup5rcAU/2EwjCcQL4Vq7pEi3N1d7k8LxrjGVef
- pLQA0LT8oEYBGZkZ57r8qGGFUUCaCRlrSB6DKxip6RRAYNfDEL/TL36EVq4WgaoKSaDNvfykDx+
- smdNA8Cb7YLNh9MljlA==
-X-Proofpoint-GUID: YuNQrs5HMUjmeb5zXIeMRcl6iKqagQqW
-X-Proofpoint-ORIG-GUID: YuNQrs5HMUjmeb5zXIeMRcl6iKqagQqW
-X-Authority-Analysis: v=2.4 cv=M6nYuCws c=1 sm=1 tr=0 ts=6b1d84ef cx=c_pps
- a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=EUspDBNiAAAA:8 a=BgTHhWdXoxLgqyGgbGMA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=dawVfQjAaf238kedN5IG:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA2OSBTYWx0ZWRfX97du+IJJGgRI
- XGQl5yoD3vMXOiM8oK7Olvf49oKv7IUftD0RLzYFHhWBwJhWNFqqBfd6qTfG1lHtebKdoWA1P/v
- sgSK/HQNdw8ge0YHtHaQCi5Hfz1jgBM=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_06,2026-12-12_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 impostorscore=0 lowpriorityscore=0 malwarescore=0 adultscore=0
- spamscore=0 suspectscore=0 phishscore=0 bulkscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612120069
-Received-SPF: pass client-ip=205.220.180.131;
- envelope-from=philmd@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCMBBA0auEWTvQTKABr1JcmDjR0ZJIJi1K6
+ d2NunyL/zdQrsIKR7NB5VVUSu6wBwPxds5XRrl0Aw00WrIOH+QG1LfGNmMopSEnSsm50XsfoGf
+ Pyklev+V0+luXcOfYvh/Y9w+jXqwhdAAAAA==
+X-Change-ID: 20261213-k230-sysctl-boot-ef2ff336777b
+To: qemu-devel@nongnu.org
+Cc: Paolo Bonzini <pbonzini@redhat.com>, 
+ Chao Liu <chao.liu@processmission.com>, qemu-riscv@nongnu.org, 
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, 
+ Palmer Dabbelt <palmer@dabbelt.com>, 
+ Alistair Francis <alistair.francis@wdc.com>, 
+ Weiwei Li <liwei1518@gmail.com>, 
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>, 
+ LIU Zhiwei <zhiwei_liu@linux.alibaba.com>, 
+ Junze Cao <caojunze424@gmail.com>
+X-Mailer: b4 0.15.2
+Received-SPF: pass client-ip=2607:f8b0:4864:20::62f;
+ envelope-from=caojunze424@gmail.com; helo=mail-pl1-x62f.google.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
+X-Spam_bar: -
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -154,58 +113,65 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Create the UARTs with serial_mm_create() as children of the SoC,
-and parent the SPI flash to the machine, instead of leaving them
-under /machine/unattached.
+Hi everyone,
 
-No functional change, besides the QOM paths.
+K230 upstream work has paused for a while because I was busy with work.
+Now I plan to resume it. This patch series is a first step.
 
-Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+This series adds the K230 sysctl-boot device to support four boot modes:
+SPI NOR Flash, SPI NAND Flash, eMMC, and SD.
+
+It also fixes two issues on the K230 board:
+
+1. WDT: wdt0 and wdt1 are already wired into the K230 board, but
+   hw/riscv/k230.c still had leftover create_unimplemented_device()
+   stubs for them. The WDT MMIO size was also wrong (0x100 instead of
+   0x800). This series removes the stubs and fixes the MMIO size.
+
+2. RAM size: update the K230 RAM limits to match the K230 TRM (128 MiB
+   minimum for firmware boot, 256 MiB for direct boot, and 2 GiB
+   maximum).
+
+I did not add a standalone qtest for the sysctl-boot device. Its logic
+is simple, and the main thing to test is the four boot modes. We can
+cover them in K230 board boot tests once SDHCI/SD and Flash models are
+added later.
+
+Signed-off-by: Junze Cao <caojunze424@gmail.com>
 ---
- hw/arm/msf2-soc.c | 8 +++++---
- hw/arm/msf2-som.c | 1 +
- 2 files changed, 6 insertions(+), 3 deletions(-)
+Junze Cao (4):
+      hw/misc: Add Kendryte K230 sysctl-boot device
+      hw/riscv: Add K230 sysctl-boot to k230 board with four boot modes
+      hw/watchdog/k230_wdt: Fix k230-WDT MMIO size and remove unimplemented stubs
+      hw/riscv/k230: Adjust minimum and maximum RAM size limits
 
-diff --git a/hw/arm/msf2-soc.c b/hw/arm/msf2-soc.c
-index 0fac5eb8108d..a4a2a1b211c7 100644
---- a/hw/arm/msf2-soc.c
-+++ b/hw/arm/msf2-soc.c
-@@ -160,9 +160,11 @@ static void m2sxxx_soc_realize(DeviceState *dev_soc, Error **errp)
- 
-     for (i = 0; i < MSF2_NUM_UARTS; i++) {
-         if (serial_hd(i)) {
--            serial_mm_init(get_system_memory(), uart_addr[i], 2,
--                           qdev_get_gpio_in(armv7m, uart_irq[i]),
--                           115200, serial_hd(i), DEVICE_NATIVE_ENDIAN);
-+            g_autofree char *name = g_strdup_printf("uart%d", i);
-+
-+            serial_mm_create(OBJECT(s), name, uart_addr[i], 2,
-+                             qdev_get_gpio_in(armv7m, uart_irq[i]),
-+                             115200, serial_hd(i), DEVICE_NATIVE_ENDIAN);
-         }
-     }
- 
-diff --git a/hw/arm/msf2-som.c b/hw/arm/msf2-som.c
-index 1372d7f628ae..067dc33975e7 100644
---- a/hw/arm/msf2-som.c
-+++ b/hw/arm/msf2-som.c
-@@ -83,6 +83,7 @@ static void emcraft_sf2_s2s010_init(MachineState *machine)
-     /* Attach SPI flash to SPI0 controller */
-     spi_bus = qdev_get_child_bus(dev, "spi0");
-     spi_flash = qdev_new("s25sl12801"); /* Spansion S25FL128SDPBHICO */
-+    object_property_add_child(OBJECT(machine), "flash", OBJECT(spi_flash));
-     qdev_prop_set_uint8(spi_flash, "spansion-cr2nv", 0x8);
-     if (dinfo) {
-         qdev_prop_set_drive_err(spi_flash, "drive",
--- 
-2.55.0
+ MAINTAINERS                        |   2 +
+ docs/system/riscv/k230.rst         |   9 +
+ hw/misc/Kconfig                    |   3 +
+ hw/misc/k230_sysctl_boot.c         | 395 +++++++++++++++++++++++++++++++++++++
+ hw/misc/meson.build                |   1 +
+ hw/misc/trace-events               |   5 +
+ hw/riscv/Kconfig                   |   1 +
+ hw/riscv/k230.c                    | 101 ++++++++--
+ hw/watchdog/k230_wdt.c             |  13 +-
+ include/hw/misc/k230_sysctl_boot.h |  73 +++++++
+ include/hw/riscv/k230.h            |   3 +
+ include/hw/watchdog/k230_wdt.h     |   2 +-
+ 12 files changed, 588 insertions(+), 20 deletions(-)
+---
+base-commit: 1774f2209b91274da1b83294a08ae1ab08995cd6
+change-id: 20261213-k230-sysctl-boot-ef2ff336777b
+
+Best regards,
+--  
+Junze Cao <caojunze424@gmail.com>
 
 
