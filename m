@@ -1,97 +1,97 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 785D2606A31D
-	for <qemu-devel@archiver.kernel.org>; Sat, 12 Dec 2026 15:28:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC054606A31A
+	for <qemu-devel@archiver.kernel.org>; Sat, 12 Dec 2026 15:31:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YoiVYrMr
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W34bxKLp
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xcP0g-0008L9-AO; Sat, 12 Dec 2026 10:27:42 -0500
+	id 1xcP46-0000ny-5N; Sat, 12 Dec 2026 10:31:14 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <shentey@gmail.com>) id 1xcP0e-0008KU-PY
- for qemu-devel@nongnu.org; Sat, 12 Dec 2026 10:27:40 -0500
-Received: from mail-wr1-x434.google.com ([2a00:1450:4864:20::434])
+ (Exim 4.90_1) (envelope-from <shentey@gmail.com>) id 1xcP43-0000nR-FA
+ for qemu-devel@nongnu.org; Sat, 12 Dec 2026 10:31:11 -0500
+Received: from mail-wm1-x32d.google.com ([2a00:1450:4864:20::32d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <shentey@gmail.com>) id 1xcP0c-0005QM-TF
- for qemu-devel@nongnu.org; Sat, 12 Dec 2026 10:27:40 -0500
-Received: by mail-wr1-x434.google.com with SMTP id
- ffacd0b85a97d-498f5fa5103so1123995f8f.2
- for <qemu-devel@nongnu.org>; Sat, 12 Dec 2026 07:27:38 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <shentey@gmail.com>) id 1xcP40-0002nv-6G
+ for qemu-devel@nongnu.org; Sat, 12 Dec 2026 10:31:11 -0500
+Received: by mail-wm1-x32d.google.com with SMTP id
+ 5b1f17b1804b1-4bc1c346855so21322025e9.1
+ for <qemu-devel@nongnu.org>; Sat, 12 Dec 2026 07:31:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797089257; x=1797694057; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797089466; x=1797694266; darn=nongnu.org;
  h=content-transfer-encoding:content-type:mime-version:message-id
  :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=M/DwyOMdqdtw4VGxTLO2zLBdK1AGGaNMIm+X/Z8GiiI=;
- b=YoiVYrMrf7VxJslUpJF/rQAeTmV269R0/jA7gRjHdpM4FAwSqG/Rs5zOKpWH2HiTny
- 7l3C6BRfYBSP0wYMpEHOi+6hGxiciRDB9G8vPwb3aXpz+LNawbncQBdfYsy8fwTFHZBf
- qAzodRCYgdw//iN857mBub5Ap/zxhgyBCN1R/5ehBVaAbR0j2642XB80V9xcZ7uXf2qp
- rY7R/3GBy8Ne/EMCT/yTUqIr4MIv77VESBEPeVTQF3WR/vbmekPc7mp7ht6+Akm8deAN
- +VITpF9u66y0UDjOSZpAH19BEPf4EOvaRSHgX33LZHeGqw1zWnCXCUwT4k0Mzb6+XYDl
- cD+Q==
+ bh=7sX12Ou6kNrSDSniaV6nlUMNXfqYb5XkkKx2M7ii+8M=;
+ b=W34bxKLpm7zr8aKVI0pNnbVv4CHj0tzMk725tbdQTC7I8fOp88TzO5JWakccy/V7ZG
+ /uOT/UNkW/TKvQ31fUrggXMC9wyxSfWky0w12UcCvXCtmKtonU2AxkSBtwogxaPonuP3
+ 6H86pmL8SH23hWbDU3U7R7oLA26ni+00eQ3ejrzTgHqdNVM7qWQzFzRxk1b4KkKR7gkL
+ 8j8JnLXt/MTygs8rhYNXGGVvr5ouvWVoI4HuizfCTGqeLhkVQMhK8RheRUdi2eUwKAIO
+ Jbq/CaUEAJf5xR2mcFqEIo1Yrcjd6jnixi84NsOiIfENn+wKdYlikYc9VvD4N0buNyse
+ C1eQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797089257; x=1797694057;
+ d=1e100.net; s=20260707; t=1797089466; x=1797694266;
  h=content-transfer-encoding:content-type:mime-version:message-id
  :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=M/DwyOMdqdtw4VGxTLO2zLBdK1AGGaNMIm+X/Z8GiiI=;
- b=eolOmyEUODQKMgBMYoVZlsLKL51O6HYCh8uij5vmXjQwn0csC2YEYnV/s5kwmiz7Y8
- X1BAmxOLwpmz9TvzYpf5G5OOArO3kQifWTfohzQLp2QBzgXeqnCPl5GS9wICdUETp4Q0
- mGSlH0ghvanTyxrrEeaEczt4zJOa8Y2U9ne89reU7zMYpKeA/GBepCN9bqUen/LD4hXJ
- 38Xa5Cf+gRwETfCbEJfw6wW3zQGLLkU4J8Vp3+WZuy0PZvyDMaZAAYmtDHoFvW/CL+H2
- Jb7DfXe1+S7596Z5tFSeZ9Qc0p+qPAx9I3fJEjhV11ahCE5jvrXbDAbNZW38Df5FeKc2
- Vb0Q==
-X-Gm-Message-State: AB4q+uEyIqja8IcXPfoGJdwUJecIqlx/zjzU8eYadLzIb5cMAjCgOoyz
- 4LoZK9UeWtC/sTnJwTInNhhWl1LbGpBt51cRXeLnxzZZA5F5HEsw6QaBWFV7ww==
-X-Gm-Gg: AZFdTZen2PO+IEsS749fKIi42yWI8zpU0KJhSYXtKSZuVl7h42O+awuP2ERunPIWN2/
- BCdKN+rZIGb2Gx0paT14HkNN6AGrndAsX1KuOGdFV0ynX+9MXdWkDRubJ8pHitleW4ZdkrwCJN9
- tJkjq+YgETwitutMjQUzPA7emHdu6X0CYm3TUpErMPyH3zrQFDwBMEKkQa15+KWcUh4UPh++6H4
- oiJUz5KGx8xQBZs0IdFZ1FoPIBdOPVqApA/gBjQEc1xIBCi4hCQdR5b+aWGyFuby3I51Wd0IEjX
- rwKf1AAtDZJGDNuG1nI6rMiqsp2P1mVW/gbo+VNcaExU8vN5L7TPk21QebAy6q4tcRcpvSh35/z
- CEZ/OHvyOWnAGPHBJmsviAcc3c7ZpxJ63c5zcJ1YupqeMi2vmqNzsSk0A7QNrRgZQ98cVRDujOi
- 9DM336f2S0pXwloy1pukMJU6zLBXjuWT5l7mR3OaTNeWP7DvK1Bsj+a5e9ik9DsdZ1hFb3L+bz3
- eIeDEs164RLBFBDeKqHcXJG7QbdTjCZN1Gbl6ciL/jD40YUqPQRJ0ThjG3BE7s80ZDYlzYgmdhC
- b7rnqKLZxoZZChBzj2If0AKfHqAko9u2I+Aowv8FsfMntbC/cAUrbw0F/tbU1pDrvMAb3drdfhf
- qxYhxXJh1Q4ahcvJI/AW5iyfUlsSneGEWpXav7RCwVQIVTA==
-X-Received: by 2002:a05:6000:18a4:b0:49d:78ad:a2ec with SMTP id
- ffacd0b85a97d-4e55ad99d0fmr2517942f8f.25.1797089256780; 
- Sat, 12 Dec 2026 07:27:36 -0800 (PST)
+ bh=7sX12Ou6kNrSDSniaV6nlUMNXfqYb5XkkKx2M7ii+8M=;
+ b=bSd3NblvgH608nT4NnVMjcTFp3jetP0iyFV+T0WIeU6S8TylhS+roXLiRuIjd1D+YT
+ Ljon+t/0GfEqVT6o7cauWNmNeYXbzkG27izV438Oz6/XZj7NM1EZUNtC7g2eqfSpRKj9
+ sk3CmZm1yIbBeLn62pNZJie80OFAyvN2cagy2CrvDrKsmO4wB27J3HJNrHd2kQ2Kah7d
+ ROEyAT3vcyhN3k9T922VXEKl3Dpk83oDgeQmVEDzmguqpl22Xtncf0sY4sj7kDcDEm7+
+ sW+JQoH/fyT02ttMcQXMyZ5B8JuMUrkcOBPSGE8bUReIE7Q/FWM4OcO+J1gmxAfxRPxQ
+ /n1Q==
+X-Gm-Message-State: APuU4Z8eu1+cp9lhJFhMlCzuohJ2Mqzu75FD6nv17ZKz3vcvVzBDQRES
+ VpS2rr800ZyXEw5MAZglkgcwbppv+EuuHlXRhI2OyaDNAE7VT7sEkoIQ1vTbnQ==
+X-Gm-Gg: AZFdTZdSvZbeLxZX8mW68Ap/k/lZ/ziSDC8ZbT+rn8X3kqGy9JdNxA+xMYhoL6EHRRu
+ iXg1w1zKCtGc5MXsA4M0UNQW2yPoTwQXFy126vnpHcgPe+ciSZX46u13OWR1qzZqgF4f3sEHNSd
+ GHEM0Dg/bI2UGZdZLxlAU0qkZkJGpaa/bqer8V85GJ2kNTiJLrAMW2OXAyxvrbraDXL5ggX0JYl
+ MHmvNPcHN1APKnS58BtYAx0GlIJzx6mTFqRVBU1VURTphtt4qlBotBlYQXBazqjnP5a4D4xcPzI
+ 080ygsFqw4ZJB8cw0QqIBVVzb4Hy7z3wWQ6rXBK6/DTzMp3WqQSMIC981I92OXt6PjeDL/D3DbK
+ k9u7tsp8bkVv5/PbhiqdEdR5iOchJb7RSgxzn/AjZJkEsmdwPKqLy/uiUnInlvJfxzstHjfTPdY
+ t8wDDIY+Z75wcw0Rc7lYBMG/AJW5ybpGAitvlhV+9C5cThwJOpdm8TYmh671zP9a+tyvxoDv4+0
+ s7qxoykocQ/X9rHuUj7rczrUN6RCNgmePw7ap4pWWbiFQ/NZUNg3p7r25aDgO+CbZ2g0q+05mXt
+ v6y1TQ0ieVGGBEJe1G9hWKuRuynHcD9ONHiuT0up9yuMhG9WA+8VSlOS2l3SYO/iI9q/StFhfhH
+ elh8hRSVq0yS7diT3sXDnrftnGMlbi1oq1pARDY38tgFUIw==
+X-Received: by 2002:a05:600c:1d88:b0:4bb:875b:3d91 with SMTP id
+ 5b1f17b1804b1-4bc368cb804mr25949175e9.30.1797089466379; 
+ Sat, 12 Dec 2026 07:31:06 -0800 (PST)
 Received: from ehlo.thunderbird.net
  (p200300faaf37c000b5897a955b016b4b.dip0.t-ipconnect.de.
  [2003:fa:af37:c000:b589:7a95:5b01:6b4b])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e3418b33eesm13380543f8f.9.2026.12.12.07.27.36
+ ffacd0b85a97d-4e34243ce3esm16292301f8f.39.2026.12.12.07.31.05
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Sat, 12 Dec 2026 07:27:36 -0800 (PST)
-Date: Sat, 12 Dec 2026 15:27:35 +0000
+ Sat, 12 Dec 2026 07:31:05 -0800 (PST)
+Date: Sat, 12 Dec 2026 15:31:06 +0000
 From: Bernhard Beschow <shentey@gmail.com>
 To: qemu-devel@nongnu.org, Radu Pascale <radu.pascale@nxp.com>
 CC: Simona Toaca <simona.toaca@nxp.com>,
  =?ISO-8859-1?Q?Philippe_Mathieu-Daud=E9?= <philmd@oss.qualcomm.com>,
  Bin Meng <bmeng.cn@gmail.com>, qemu-block@nongnu.org
-Subject: Re: [PATCH 7/9] hw/sd/sdhci: Add missing i.MX uSDHC registers
-In-Reply-To: <20261211074640.1458998-8-radu.pascale@nxp.com>
+Subject: Re: [PATCH 8/9] hw/sd/sdhci: Remove FSL uSDHC from page align case
+In-Reply-To: <20261211074640.1458998-9-radu.pascale@nxp.com>
 References: <20261211074640.1458998-1-radu.pascale@nxp.com>
- <20261211074640.1458998-8-radu.pascale@nxp.com>
-Message-ID: <A2B109F5-F652-4E65-A0A7-DC0365327BC6@gmail.com>
+ <20261211074640.1458998-9-radu.pascale@nxp.com>
+Message-ID: <01EA8756-D97E-4D85-8F4D-9C86B362F6A6@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain;
  charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2a00:1450:4864:20::434;
- envelope-from=shentey@gmail.com; helo=mail-wr1-x434.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::32d;
+ envelope-from=shentey@gmail.com; helo=mail-wm1-x32d.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -113,100 +113,55 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 
 
-Am 11=2E Dezember 2026 07:46:35 UTC schrieb Radu Pascale <radu=2Epascale@n=
+Am 11=2E Dezember 2026 07:46:36 UTC schrieb Radu Pascale <radu=2Epascale@n=
 xp=2Ecom>:
 >From: Simona Toaca <simona=2Etoaca@nxp=2Ecom>
 >
->The U-Boot i=2EMX eSDHC driver uses the SYS_CTL or
->the VENDOR_SPEC registers to enable/disable clocking=2E
-
-Looks like <https://lore=2Ekernel=2Eorg/qemu-devel/20261104165927=2E678833=
--7-bin=2Emeng@processmission=2Ecom/> fixes the same issue=2E
-
-Best regards,
-Bernhard
-
+>Trying to boot from an SD card using U-Boot for i=2EMX platforms
+>fails, because the transferred size can be bigger than the
+>boundary_chk=2E This means that the transfer would end prematurely,
+>with no way to signal this to the driver=2E The U-Boot i=2EMX eSDHC
+>implementation does not receive interrupts and does not do any
+>splitting into chunks of the data to be transferred=2E
+>
+>To mitigate this, this patch disables page alignment on FSL uSDHCs=2E
+>
+>This issue has been signaled before:
+>https://lists=2Egnu=2Eorg/archive/html/qemu-block/2025-01/msg00071=2Ehtml
 >
 >Signed-off-by: Simona Toaca <simona=2Etoaca@nxp=2Ecom>
 >Signed-off-by: Radu Pascale <radu=2Epascale@nxp=2Ecom>
 >---
-> hw/sd/sdhci=2Ec | 37 +++++++++++++++++++++++++++++++++++--
-> 1 file changed, 35 insertions(+), 2 deletions(-)
+> hw/sd/sdhci=2Ec | 6 ++++--
+> 1 file changed, 4 insertions(+), 2 deletions(-)
 >
 >diff --git a/hw/sd/sdhci=2Ec b/hw/sd/sdhci=2Ec
->index f33e2cec9b=2E=2E781dedf254 100644
+>index 781dedf254=2E=2E1b3deb3286 100644
 >--- a/hw/sd/sdhci=2Ec
 >+++ b/hw/sd/sdhci=2Ec
->@@ -1787,11 +1787,17 @@ static void sdhci_bus_class_init(ObjectClass *kla=
-ss, const void *data)
-> }
+>@@ -679,9 +679,11 @@ static void sdhci_sdma_transfer_multi_blocks(SDHCISt=
+ate *s)
+>     /*
+>      * XXX: Some sd/mmc drivers (for example, u-boot-slp) do not account=
+ for
+>      * possible stop at page boundary if initial address is not page ali=
+gned,
+>-     * allow them to work properly
+>+     * allow them to work properly=2E For the U-Boot i=2EMX eSDHC implem=
+entation
+>+     * this would fail, so, as a workaround, make it an exception=2E
+>      */
+>-    if ((sdma_address % boundary_chk) =3D=3D 0) {
+>+    if ((sdma_address % boundary_chk) =3D=3D 0 &&
+>+        !object_dynamic_cast(OBJECT(s), TYPE_IMX_USDHC)) {
+>         page_aligned =3D true;
+>     }
 >=20
-> /* --- qdev i=2EMX eSDHC --- */
->+#define ESDHC_SYS_CTRL                  0x2C
->+#define ESDHC_SYS_CTRL_PEREN            BIT(2)
->+#define ESDHC_SYS_CTRL_HCKEN            BIT(1)
->+#define ESDHC_SYS_CTRL_IPGEN            BIT(0)
->=20
-> #define ESDHC_MIX_CTRL                  0x48
->=20
-> #define ESDHC_VENDOR_SPEC               0xc0
->-#define ESDHC_FRC_SDCLK_ON              (1 << 8)
->+#define ESDHC_VENDOR_SPEC_FRC_SDCLK_ON  (1 << 8)
->+#define ESDHC_VENDOR_SPEC_PEREN         (1 << 13)
->+#define ESDHC_VENDOR_SPEC_CKEN          (1 << 14)
->=20
-> #define ESDHC_DLL_CTRL                  0x60
->=20
->@@ -1851,6 +1857,8 @@ static uint64_t esdhc_read(void *opaque, hwaddr off=
-set, unsigned size)
->     case ESDHC_VENDOR_SPEC:
->         ret =3D s->vendor_spec;
->         break;
->+    case ESDHC_SYS_CTRL:
->+        return 0x0080800F;
->     case ESDHC_DLL_CTRL:
->     case ESDHC_TUNE_CTRL_STATUS:
->     case ESDHC_UNDOCUMENTED_REG27:
->@@ -1879,13 +1887,38 @@ esdhc_write(void *opaque, hwaddr offset, uint64_t=
- val, unsigned size)
->     case ESDHC_WTMK_LVL:
->         break;
->=20
->+    case ESDHC_SYS_CTRL:
->+        if (value & (ESDHC_SYS_CTRL_PEREN |
->+                     ESDHC_SYS_CTRL_HCKEN |
->+                     ESDHC_SYS_CTRL_IPGEN)) {
->+            s->clkcon |=3D SDHC_CLOCK_INT_STABLE |
->+                         SDHC_CLOCK_INT_EN |
->+                         SDHC_CLOCK_SDCLK_EN;
->+        } else {
->+            s->clkcon &=3D ~(SDHC_CLOCK_INT_STABLE |
->+                           SDHC_CLOCK_INT_EN |
->+                           SDHC_CLOCK_SDCLK_EN);
->+        }
->+
->+        break;
->+
->     case ESDHC_VENDOR_SPEC:
->         s->vendor_spec =3D value;
->-        if (value & ESDHC_FRC_SDCLK_ON) {
->+        if (value & ESDHC_VENDOR_SPEC_FRC_SDCLK_ON) {
->             s->prnsts &=3D ~ESDHC_PRNSTS_CLOCK_GATE_OFF;
->         } else {
->             s->prnsts |=3D ESDHC_PRNSTS_CLOCK_GATE_OFF;
->         }
->+
->+        if (value & (ESDHC_VENDOR_SPEC_PEREN | ESDHC_VENDOR_SPEC_CKEN)) =
-{
->+            s->clkcon |=3D SDHC_CLOCK_INT_STABLE |
->+                         SDHC_CLOCK_INT_EN |
->+                         SDHC_CLOCK_SDCLK_EN;
->+        } else {
->+            s->clkcon &=3D ~(SDHC_CLOCK_INT_STABLE |
->+                           SDHC_CLOCK_INT_EN |
->+                           SDHC_CLOCK_SDCLK_EN);
->+        }
->         break;
->=20
->     case SDHC_HOSTCTL:
+
+There is already a reviewed patch fixing the same problem on the list: <ht=
+tps://lore=2Ekernel=2Eorg/qemu-devel/20261104165927=2E678833-9-bin=2Emeng@p=
+rocessmission=2Ecom/>
+
+Best regards,
+Bernhard
 
