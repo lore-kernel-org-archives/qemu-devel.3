@@ -1,69 +1,69 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 507A0606A31A
-	for <qemu-devel@archiver.kernel.org>; Sat, 12 Dec 2026 14:50:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFB89606A327
+	for <qemu-devel@archiver.kernel.org>; Sat, 12 Dec 2026 15:03:56 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=jh5aB70n
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xcOQ8-0005xv-8z; Sat, 12 Dec 2026 09:49:57 -0500
+	id 1xcOdJ-0000SU-EF; Sat, 12 Dec 2026 10:03:33 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <tangtao1634@phytium.com.cn>)
- id 1xcOPq-0005wv-7F; Sat, 12 Dec 2026 09:49:39 -0500
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net ([162.243.164.118])
- by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <tangtao1634@phytium.com.cn>)
- id 1xcOPi-0000bA-39; Sat, 12 Dec 2026 09:49:36 -0500
-Received: from prodtpl.icoremail.net (unknown [10.12.1.20])
- by hzbj-icmmx-6 (Coremail) with UTF8SMTP id AQAAfwDX3lrxXh1rSD5gAg--.25740S2; 
- Sat, 12 Dec 2026 22:49:21 +0800 (CST)
-Received: from [IPV6:240e:b81:70c:5901:84b3:4b66:d2cb:bb99] (unknown
- [240e:b81:70c:5901:84b3:4b66:d2cb:bb99])
- by mail (Coremail) with SMTP id AQAAf8DwBXTpXh1rBB8IAQ--.58666S2;
- Sat, 12 Dec 2026 22:49:13 +0800 (CST)
-Message-ID: <0624517d-500f-4caf-98ea-920e410b1b52@phytium.com.cn>
-Date: Sat, 12 Dec 2026 22:49:12 +0800
+ (Exim 4.90_1) (envelope-from <zhiwei_liu@linux.alibaba.com>)
+ id 1xcOdD-0000S7-LX; Sat, 12 Dec 2026 10:03:27 -0500
+Received: from [115.124.30.112] (helo=out30-112.freemail.mail.aliyun.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <zhiwei_liu@linux.alibaba.com>)
+ id 1xcOd5-00073F-V1; Sat, 12 Dec 2026 10:03:27 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linux.alibaba.com; s=default;
+ t=1797087760; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+ bh=DugqygGAZrsJOT/nzRVAFjx0sxvvCid43B+N80lhDJA=;
+ b=jh5aB70nEiAJTtwwqDW0R52CnC9KPut8PhTT7jbulHanY/lze1kG53mx+N4o8xY0UtTFmqIvAw9t7RBg4VmONzkVrwce4YEqmUeJVJz5oVR68r1DEF0wwyYrHVviMiZrvns94JH3QeXKGfeB8Kilg95xNTyL0FuJ2wv4S40Wq3M=
+X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R111e4; CH=green; DM=||false|;
+ DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=maildocker-contentspam033037033178;
+ MF=zhiwei_liu@linux.alibaba.com; NM=1; PH=DS; RN=7; SR=0;
+ TI=SMTPD_---0XH0IXlp_1797087758; 
+Received: from 30.171.201.172(mailfrom:zhiwei_liu@linux.alibaba.com
+ fp:SMTPD_---0XH0IXlp_1797087758 cluster:ay36) by smtp.aliyun-inc.com;
+ Sat, 12 Dec 2026 23:02:39 +0800
+Message-ID: <65c97c9d-5d4d-4208-949c-6cef0fa92b80@linux.alibaba.com>
+Date: Sat, 12 Dec 2026 23:02:37 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 29/35] hw/arm/smmuv3: Harden security checks in MMIO
- handlers
-To: Mostafa Saleh <smostafa@google.com>, Eric Auger <eauger@redhat.com>
-Cc: Peter Maydell <peter.maydell@linaro.org>,
- Eric Auger <eric.auger@redhat.com>,
- =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- qemu-devel@nongnu.org, qemu-arm@nongnu.org,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- Chao Liu <chao.liu@processmission.com>, Chen Baozi
- <chenbaozi@phytium.com.cn>, Jim MacArthur <jim.macarthur@linaro.org>
-References: <20261114154623.3599750-1-tangtao1634@phytium.com.cn>
- <20261114161949.3648535-1-tangtao1634@phytium.com.cn>
- <axHaVAPfh_Mo94ol@google.com>
- <7a769585-8e03-4272-8806-a9f6eb1a875c@redhat.com>
- <axk3DBuy8LyKy107@google.com>
-From: Tao Tang <tangtao1634@phytium.com.cn>
-In-Reply-To: <axk3DBuy8LyKy107@google.com>
+Subject: Re: [PATCH 06/12] target/riscv: do not set guest_phys_addr_fault
+ outside of get_physical_address()
+To: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ qemu-devel@nongnu.org
+Cc: qemu-riscv@nongnu.org, alistair.francis@wdc.com, liwei1518@gmail.com,
+ chao.liu@processmission.com, Palmer Dabbelt <palmer@dabbelt.com>
+References: <20261210000118.1212-1-daniel.barboza@oss.qualcomm.com>
+ <20261210000118.1212-7-daniel.barboza@oss.qualcomm.com>
+ <021be7bc-2856-45b8-8d87-5b345c5f9701@linux.alibaba.com>
+ <08c74395-60a9-46bd-b6ec-e511d603102c@linux.alibaba.com>
+ <c1135565-73ee-464e-8623-729d86a3562c@oss.qualcomm.com>
+ <190e6818-7cc2-41a6-bae8-c0e69fd11c7b@linux.alibaba.com>
+ <73b1c6f5-8fb8-4551-8baa-0e23c6e7edb7@oss.qualcomm.com>
+Content-Language: en-US
+From: LIU Zhiwei <zhiwei_liu@linux.alibaba.com>
+In-Reply-To: <73b1c6f5-8fb8-4551-8baa-0e23c6e7edb7@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: AQAAf8DwBXTpXh1rBB8IAQ--.58666S2
-X-CM-SenderInfo: pwdqw3tdrrljuu6sx5pwlxzhxfrphubq/1tbiAQAGBWsa-c4HhwAKsK
-Authentication-Results: hzbj-icmmx-6; spf=neutral smtp.mail=tangtao163
- 4@phytium.com.cn;
-X-Coremail-Antispam: 1Uk129KBjvJXoW3XF43XrW8tr1xWF43Ar4rAFb_yoWxXryDpr
- W8G3WYqFWDGF13G3ySqw1DC3Z3t3y8Gr13Wrn3Kw1UuayDtrnrXr1UArWY9rn7XryUAa1I
- qr47ArWfuryYy3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
- DUYxn0WfASr-VFAU7a7-sFnT9fnUUIcSsGvfJ3UbIYCTnIWIevJa73UjIFyTuYvj4RJUUU
- UUUUU
-Received-SPF: pass client-ip=162.243.164.118;
- envelope-from=tangtao1634@phytium.com.cn;
- helo=zg8tmtyylji0my4xnjqumte4.icoremail.net
-X-Spam_score_int: -25
-X-Spam_score: -2.6
-X-Spam_bar: --
-X-Spam_report: (-2.6 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_LOW=-0.7,
- RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 115.124.30.112 (deferred)
+Received-SPF: pass client-ip=115.124.30.112;
+ envelope-from=zhiwei_liu@linux.alibaba.com;
+ helo=out30-112.freemail.mail.aliyun.com
+X-Spam_score_int: -166
+X-Spam_score: -16.7
+X-Spam_bar: ----------------
+X-Spam_report: (-16.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, ENV_AND_HDR_SPF_MATCH=-0.5,
+ RCVD_IN_DNSWL_NONE=-0.0001, RDNS_NONE=0.793, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, UNPARSEABLE_RELAY=0.001, USER_IN_DEF_DKIM_WL=-7.5,
+ USER_IN_DEF_SPF_WL=-7.5 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -75,191 +75,361 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-30.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Eric, Mostafa,
 
-On 2026/12/9 19:10, Mostafa Saleh wrote:
-> On Wed, Dec 09, 2026 at 11:19:48AM +0100, Eric Auger wrote:
+On 12/12/26 5:36 PM, Daniel Henrique Barboza wrote:
+>
+>
+> On 12/11/2026 9:51 PM, LIU Zhiwei wrote:
 >>
->> On 12/3/26 10:08 PM, Mostafa Saleh wrote:
->>> On Sun, Nov 15, 2026 at 12:19:49AM +0800, Tao Tang wrote:
->>>> This patch hardens the security validation within the main MMIO
->>>> dispatcher functions (smmu_read_mmio and smmu_write_mmio).
->>>>
->>>> First, accesses to the Secure register space are gated by whether
->>>> SECURE_IMPL is enabled. When it is disabled, all SMMU_S_* registers are
->>>> read-as-zero and write-ignored.
->>>>
->>>> Second, the check for the input stream's security is made more robust.
->>>> It now validates not only the legacy MemTxAttrs.secure bit, but also
->>>> the .space field. This improves compatibility with Arm security space
->>>> handling.
->>>>
->>> I feel like this should be squashed with patch 26, but no strong
->>> opinion.
+>> On 12/12/26 4:56 AM, Daniel Henrique Barboza wrote:
 >>>
->>>> Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
->>>> Reviewed-by: Pierrick Bouvier <pierrick.bouvier@linaro.org>
->>>> Reviewed-by: Jim MacArthur <jim.macarthur@linaro.org>
->>>> ---
->>>>   hw/arm/smmuv3.c | 48 ++++++++++++++++++++++++++++++++++++++++++++++++
->>>>   1 file changed, 48 insertions(+)
+>>>
+>>> On 12/10/2026 11:15 PM, LIU Zhiwei wrote:
 >>>>
->>>> diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
->>>> index 5c3d8b4bd98..0c367dc5221 100644
->>>> --- a/hw/arm/smmuv3.c
->>>> +++ b/hw/arm/smmuv3.c
->>>> @@ -1455,6 +1455,12 @@ static bool smmu_strtab_base_writable(SMMUv3State *s, SMMUSecSID sec_sid)
->>>>       return !smmu_enabled(s, sec_sid);
->>>>   }
->>>>   
->>>> +/* Check if the SMMU hardware itself implements Secure state features */
->>>> +static inline bool smmu_hw_secure_implemented(SMMUv3State *s)
->>>> +{
->>>> +    return FIELD_EX32(s->bank[SMMU_SEC_SID_S].idr[1], S_IDR1, SECURE_IMPL);
->>>> +}
->>>> +
->>>>   static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
->>>>   {
->>>>       SMMUState *bs = ARM_SMMU(s);
->>>> @@ -1771,6 +1777,37 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
->>>>       return 0;
->>>>   }
->>>>   
->>>> +/*
->>>> + * Helper function for Secure register access validation.
->>>> + *
->>>> + * Follow S_IDR1.SECURE_IMPL accessibility rules for SMMU_S_*:
->>>> + *  - SECURE_IMPL == 0: Secure state is not implemented; SMMU_S_* are RAZ/WI to
->>>> + *    all accesses.
->>>> + *  - SECURE_IMPL == 1: Non-secure accesses to SMMU_S_* are RAZ/WI.
->>>> + */
->>>> +static bool smmu_check_secure_access(SMMUv3State *s, MemTxAttrs attrs,
->>>> +
->>                                     hwaddr offset, bool is_read)
+>>>> On 12/11/26 9:56 AM, LIU Zhiwei wrote:
+>>>>>
+>>>>> On 12/10/26 8:01 AM, Daniel Henrique Barboza wrote:
+>>>>>> riscv_cpu_tlb_fill() is setting env->guest_phys_addr_fault in the 
+>>>>>> second
+>>>>>> stage error path.  The issue is that the function does not have 
+>>>>>> enough
+>>>>>> info to do so.  get_physical_address() sets guest_phys_addr_fault 
+>>>>>> only
+>>>>>> when we have a TRANSLATE_G_STAGE_FAIL, leaving it as zero for all 
+>>>>>> other
+>>>>>> cases.
+>>>>>>
+>>>>>> What we're doing in riscv_cpu_tlb_fill() is setting it again for 
+>>>>>> almost
+>>>>>> all second stage errors.  Commit  6c9a34424713 ("target/riscv: do 
+>>>>>> not
+>>>>>> set mtval2 for non guest-page faults") attempted to fix it but it 
+>>>>>> fixed
+>>>>>> only for PMP errors.  All other errors being thrown by
+>>>>>> get_physical_address() are being interpreted as G_STAGE_FAIL 
+>>>>>> errors that
+>>>>>> would set mtval2/htval.
+>>>>>>
+>>>>>> Even if we change the existing PMP check for a G_STAGE_FAIL check 
+>>>>>> the
+>>>>>> code is still moot: guest_phys_addr_fault is already being set by
+>>>>>> get_physical_address() for G_STAGE_FAIL errors, meaning we're 
+>>>>>> just doing
+>>>>>> the same thing twice.
+>>>>>>
+>>>>>> Let get_physical_address() be the only place where 
+>>>>>> guest_phys_addr_fault
+>>>>>> is set.
+>>>>>>
+>>>>>> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4955
+>>>>>> Fixes: 36a18664bafc ("target/riscv: Implement second stage MMU")
+>>>>>> Signed-off-by: Daniel Henrique Barboza 
+>>>>>> <daniel.barboza@oss.qualcomm.com>
+>>>>> Reviewed-by: LIU Zhiwei <zhiwei_liu@linux.alibaba.com>
+>>>>>
+>>>>> Zhiwei
+>>>>>
+>>>>>> ---
+>>>>>>   target/riscv/tcg/cpu_helper.c        |   5 --
+>>>>>>   tests/tcg/riscv64/system/meson.build |   5 ++
+>>>>>>   tests/tcg/riscv64/test-htval-zero.S  | 114 
+>>>>>> +++++++++++++++++++++++++++
+>>>>>>   3 files changed, 119 insertions(+), 5 deletions(-)
+>>>>>>   create mode 100644 tests/tcg/riscv64/test-htval-zero.S
+>>>>>>
+>>>>>> diff --git a/target/riscv/tcg/cpu_helper.c 
+>>>>>> b/target/riscv/tcg/cpu_helper.c
+>>>>>> index 0689bb731e..7676132ddc 100644
+>>>>>> --- a/target/riscv/tcg/cpu_helper.c
+>>>>>> +++ b/target/riscv/tcg/cpu_helper.c
+>>>>>> @@ -1835,11 +1835,6 @@ bool riscv_cpu_tlb_fill(CPUState *cs, 
+>>>>>> vaddr address, int size,
+>>>>>>                    * level exception
+>>>>>>                    */
+>>>>>>                   first_stage_error = false;
+>>>>>> -                if (ret != TRANSLATE_PMP_FAIL) {
+>>>>
+>>>> Hmm, what about TRANSLTE_FAIL here? Invalid G-Stage PTE.
+>>>
+>>> TRANSLATE_FAIL won't set env->guest_phys_fault_addr. 
+>>> get_physical_address() will
+>>> set env->guest_phys_fault_addr only in two places, both returning a
+>>> TRANSLATE_G_STAGE_FAIL error.
 >>
->> I would renamed to something is smmu_is_secure_reg_res0()
+>> If I am wrong, please correct me. I think TRANSLATE_FAIL for G-Stage 
+>> translation in get_physical_address
+>> should set env->guest_phys_fault_addr. That's the reason we should 
+>> not remove this else branch.
+>
+> Is that the case? There's a lot of TRANSLATE_FAIL errors in 
+> get_physical_address() that
+> I'm not sure we should set guest_phys_fault_addr.  E.g.:
+>
+>     if (first_stage == true) {
+>         target_ulong mask, masked_msbs;
+>
+>         if (sxlen > (va_bits - 1)) {
+>             mask = (1L << (sxlen - (va_bits - 1))) - 1;
+>         } else {
+>             mask = 0;
+>         }
+>         masked_msbs = (addr >> (va_bits - 1)) & mask;
+>
+>         if (masked_msbs != 0 && masked_msbs != mask) {
+>             return TRANSLATE_FAIL;
+>         }
+>     } else {
+>         if (vm != VM_1_10_SV32 && addr >> va_bits != 0) {
+>             return TRANSLATE_FAIL;  <=========
+>         }
+>     }
+>
+> This happens way early in the process and I'm not sure if we have a 
+> valid guest address
+> at this point, i.e. the TRANSLATE_FAIL happens before the address is 
+> fully resolved.
+
+No, this 'else' branch is in a context where GVA has been translated to 
+GPA and GPA failed translate to SPA because
+get_physical_address return TRANSLATE_FAIL. In this context, htval could 
+be set to GPA >> 2.
+If we remove the 'else' branch, htval will be 0 with a correct guest 
+page fault exception.
+
+If we process this TRANSLATE_FAIL in get_physical_address, we can use 
+the first_stage and two_stage
+parameters information in a call from riscv_cpu_tlb_fill to record the 
+GPA into env->guest_phys_fault_addr.
+But as you point out, there's a lot of TRANSLATE_FAIL errors in 
+get_physical_address() . We must
+process the TRANSLATE_FAIL again and again.
+
+If we process it in riscv_cpu_tlb_fill, it has already known the 
+context. It can set env->guest_page_fault_addr correctly.
+The 'else' branch never set env->guest_page_fault_addr twice because 
+get_physical_address does't set
+env->guest_page_fault_addr in this context.
+
+Zhiwei
+
+>
+> What if we introduce a way of differentiate between the error stages?  
+> Maybe a new error
+> code, let's say TRANSLATE_EARLY_ERROR, indicating that "an error 
+> happened early in the
+> process, do not bother setting guest_phys_fault_addr".
+>
+> If we do that then we could keep the 'else' as:
+>
+>  // no address to set, failed too early
+>  if (ret != TRANSLATE_EARLY_ERROR
+>
+>      // pmp errors don't set guest_phys_fault_addr
+>      && ret != TRANSLATE_PMP_ERROR
+>
+>      // guest_phys_fault_addr already set
+>      && ret != TRANSLATE_G_STAGE_FAIL) {
+>      (...)
+>   }
+>
+>
+>
+> Let me know what do you think.  I'll experiment with this a little 
+> bit, using the
+> gitlab bug I'm trying to fix as a benchmark.
+>
+>
+> Cheers,
+> Daniel
+>
+>
+>
 >>
->>>> +{
->>>> +    /* Check if the access is Secure */
->>>> +    if (!(attrs.space == ARMSS_Secure ||
->>> ARMSS_Secure is 0 and MEMTXATTRS_UNSPECIFIED has all fields zero except
->>> "unspecified", can we check for "unspecified" also or drop the
->>> ARMSS_Secure check?
->> isn't it weird to have MEMTXATTRS_UNSPECIFIED with space ==  ARMSS_Secure by the way?
-> By grepping, I see:
-> #define MEMTXATTRS_UNSPECIFIED ((MemTxAttrs) { .unspecified = true })
->
-> Which would imply: unsigned int space:1 = 0
->
-> While:
-> typedef enum ARMSecuritySpace {
->      ARMSS_Secure     = 0,
->      [..]
->
-> So, MEMTXATTRS_UNSPECIFIED (for ex pci_dma_read/write()) would pass
-> this check unless I am missing something.
-
-Indeed, Pierrick pointed out a similar issue in v3 [1]. In 
-pci_msi_trigger(), MemTxAttrs is zero-initialized and only requester_id 
-is set, leaving attrs.space equal to ARMSS_Secure while 
-attrs.unspecified is false. So checking attrs.unspecified alone wouldn't 
-be sufficient.
-
-I'll drop the ARMSS_Secure check and introduce the following helper, 
-which can also be reused in smmu_attrs_to_index() as Eric suggested in 
-patch 31/35.
-
-```
-
-static inline bool smmu_attrs_is_secure(MemTxAttrs attrs)
-{
-     return !attrs.unspecified && attrs.secure;
-}
-
-```
-
-For Secure accesses, the initiator needs to set attrs.secure explicitly. 
-This also preserves backward compatibility with legacy initiators that 
-only set attrs.secure and are unaware of attrs.space.
-
-For future Realm support, we can use attrs.space to distinguish Realm 
-from Non-secure accesses. ARMSS_Realm has a non-zero value, so there is 
-no ambiguity with a zero-initialized .space field.
-The default value of attrs.secure (0) also happens to be consistent with 
-ARMSS_Realm.
-
-[1] 
-https://lore.kernel.org/qemu-devel/dbc4d33e-3477-4f39-a745-4fdc0866fc08@linaro.org/
-
-Thanks,
-Tao
-
-
->
-> Thanks,
-> Mostafa
->
+>>>
+>>> In theory this patch could be changed to 'set 
+>>> env->guest_phys_fault_addr only for
+>>> TRANSLATE_G_STAGE_FAIL'.  But, as I said in the commit message, 
+>>> env->guest_phys_fault_addr
+>>> is already being set by get_physical_address() for this error code. 
+>>> We would just
+>>> set it again, which is unneeded.
+>>>
+>>> And, in case get_physical_address() changes in the future and 
+>>> env->guest_phys_fault_addr
+>>> starts to be set by other error codes, this 'else' path will be 
+>>> outdated.
+>>>
+>>> I believe env->guest_phys_fault_addr should be handled solely by 
+>>> get_physical_address(),
+>> Agree. Will you correct this(Don't return TRANSLATE_FAIL for G-Stage 
+>> translation page fault) in get_physical_address in your next patch set?
+>>
+>> Zhiwei
+>>> and anything related to it should be dealt with inside the function.
+>>>
+>>>
 >>> Thanks,
->>> Mostafa
+>>> Daniel
 >>>
->>>> +          attrs.secure == 1)) {
->>>> +        qemu_log_mask(LOG_GUEST_ERROR,
->>>> +            "%s: Non-secure %s at offset 0x%" PRIx64 "\n",
->>>> +            __func__, is_read ? "read" : "write", offset);
->>>> +        return false;
->>>> +    }
->>>> +
->>>> +    /* Check if the Secure state is implemented. */
->>>> +    if (!smmu_hw_secure_implemented(s)) {
->>>> +        qemu_log_mask(LOG_GUEST_ERROR,
->>>> +            "%s: Secure %s at offset 0x%" PRIx64
->>>> +            ": Secure state is not implemented\n",
->>>> +            __func__, is_read ? "read" : "write", offset);
->>>> +        return false;
->>>> +    }
->>>> +    return true;
->>>> +}
->>>> +
->>>>   static bool smmuv3_reg_is_raz_wi(hwaddr offset, SMMUSecSID reg_sec_sid)
->>>>   {
->>>>       switch (offset) {
->>>> @@ -2065,6 +2102,11 @@ static MemTxResult smmu_write_mmio(void *opaque, hwaddr offset, uint64_t data,
->>>>        * translate the Secure window to its bank-local register offsets.
->>>>        */
->>>>       if (offset >= SMMU_SECURE_REG_START) {
->>>> +        if (!smmu_check_secure_access(s, attrs, offset, false)) {
->>>> +            trace_smmuv3_write_mmio(offset, data, size, MEMTX_OK);
->>>> +            /* WI */
->>>> +            return MEMTX_OK;
->>>> +        }
->>>>           reg_sec_sid = SMMU_SEC_SID_S;
->>>>           offset -= SMMU_SECURE_REG_START;
->>>>       }
->>>> @@ -2244,6 +2286,12 @@ static MemTxResult smmu_read_mmio(void *opaque, hwaddr offset, uint64_t *data,
->>>>       /* CONSTRAINED UNPREDICTABLE choice to have page0/1 be exact aliases */
->>>>       offset &= ~0x10000;
->>>>       if (offset >= SMMU_SECURE_REG_START) {
->>>> +        if (!smmu_check_secure_access(s, attrs, offset, true)) {
->>>> +            /* RAZ */
->>>> +            *data = 0;
->>>> +            trace_smmuv3_read_mmio(offset, *data, size, MEMTX_OK);
->>>> +            return MEMTX_OK;
->>>> +        }
->>>>           reg_sec_sid = SMMU_SEC_SID_S;
->>>>           offset -= SMMU_SECURE_REG_START;
->>>>       }
->>>> -- 
->>>> 2.34.1
 >>>>
->> Thanks
->>
->> Eric
-
+>>>> Zhiwei
+>>>>
+>>>>>>
+>>>>>> -                    env->guest_phys_fault_addr = (im_address |
+>>>>>> - (address &
+>>>>>> - (TARGET_PAGE_SIZE - 1))) >> 2;
+>>>>>> -                }
+>>>>>>               }
+>>>>>>           }
+>>>>>>       } else {
+>>>>>> diff --git a/tests/tcg/riscv64/system/meson.build 
+>>>>>> b/tests/tcg/riscv64/system/meson.build
+>>>>>> index 3eec2cc6d0..8f6fcb3fb8 100644
+>>>>>> --- a/tests/tcg/riscv64/system/meson.build
+>>>>>> +++ b/tests/tcg/riscv64/system/meson.build
+>>>>>> @@ -191,6 +191,11 @@ tests += {
+>>>>>>       'cflags': cflags,
+>>>>>>       'qemu_args': ['-cpu', 'max', qemu_args],
+>>>>>>     },
+>>>>>> +
+>>>>>> +  'test-htval-zero.S': {
+>>>>>> +    'cflags': cflags + ['-march=rv64gcvh'],
+>>>>>> +    'qemu_args': ['-cpu', 'max', qemu_args],
+>>>>>> +  },
+>>>>>>   }
+>>>>>>     if 'qemu-system-riscv64' in emulators
+>>>>>> diff --git a/tests/tcg/riscv64/test-htval-zero.S 
+>>>>>> b/tests/tcg/riscv64/test-htval-zero.S
+>>>>>> new file mode 100644
+>>>>>> index 0000000000..fd1f71e87d
+>>>>>> --- /dev/null
+>>>>>> +++ b/tests/tcg/riscv64/test-htval-zero.S
+>>>>>> @@ -0,0 +1,114 @@
+>>>>>> +/*
+>>>>>> + * Test that we're *not* setting htval/mtval2 on G-stage
+>>>>>> + * guest page faults.
+>>>>>> + *
+>>>>>> + * Copyright (c) Qualcomm Technologies, Inc. and/or its 
+>>>>>> subsidiaries.
+>>>>>> + * SPDX-License-Identifier: GPL-2.0-or-later
+>>>>>> + */
+>>>>>> +
+>>>>>> +#define INST_GUEST_PAGE_FAULT    20
+>>>>>> +
+>>>>>> +#define hstatus_SPV    (1 << 7)
+>>>>>> +#define hstatus_SPP    (1 << 8)
+>>>>>> +
+>>>>>> +.option norvc
+>>>>>> +    .text
+>>>>>> +    .global _start
+>>>>>> +
+>>>>>> +_start:
+>>>>>> +    lla    t0, hs_trap
+>>>>>> +    csrw    stvec, t0
+>>>>>> +
+>>>>>> +    /* Allow S-mode access through PMP.  */
+>>>>>> +    li    t0, -1
+>>>>>> +    csrw    pmpaddr0, t0
+>>>>>> +    /* NAPOT, RWX.  */
+>>>>>> +    li    t0, 0x1f
+>>>>>> +    csrw    pmpcfg0, t0
+>>>>>> +
+>>>>>> +    /* Delegate faults to medeleg.  */
+>>>>>> +    li      t0, (1 << INST_GUEST_PAGE_FAULT)
+>>>>>> +    csrs    medeleg, t0
+>>>>>> +
+>>>>>> +    /*
+>>>>>> +     * Set a mock G-stage translation to an empty root page
+>>>>>> +     * table.  We want it to fault.
+>>>>>> +     */
+>>>>>> +    la    t0, gstage_root_pt
+>>>>>> +    /* PPN */
+>>>>>> +    srli    t0, t0, 12
+>>>>>> +    /* Sv39x4 (8) */
+>>>>>> +    li    t1, (8 << 60)
+>>>>>> +    or    t0, t0, t1
+>>>>>> +    csrw    hgatp, t0
+>>>>>> +    hfence.gvma
+>>>>>> +
+>>>>>> +    /* GVA == GPA.  */
+>>>>>> +    csrw    vsatp, zero
+>>>>>> +
+>>>>>> +    /*
+>>>>>> +     * hstatus_SPV so sret enters virt mode V=1
+>>>>>> +     * hstatus_SPP so sret enters VS-mode
+>>>>>> +     */
+>>>>>> +    li      t0, hstatus_SPV | hstatus_SPP
+>>>>>> +    csrs    hstatus, t0
+>>>>>> +
+>>>>>> +    lla      t0, vs_payload
+>>>>>> +    csrw    sepc, t0
+>>>>>> +
+>>>>>> +    sret
+>>>>>> +
+>>>>>> +vs_payload:
+>>>>>> +    /* This should trigger a guest-page fault.  */
+>>>>>> +    li      t0, 0x0
+>>>>>> +    ld      t1, 0(t0)
+>>>>>> +
+>>>>>> +hs_trap:
+>>>>>> +    csrr    s2, htval
+>>>>>> +    bnez    s2, _fail
+>>>>>> +
+>>>>>> +    li    a0, 0
+>>>>>> +    j    _exit
+>>>>>> +
+>>>>>> +_fail:
+>>>>>> +    li    a0, 1
+>>>>>> +    j    _exit
+>>>>>> +
+>>>>>> +trap:
+>>>>>> +    # Any trap is a fail code 1
+>>>>>> +    li    a0, 1
+>>>>>> +
+>>>>>> +# Exit code in a0
+>>>>>> +_exit:
+>>>>>> +    lla    a1, semiargs
+>>>>>> +    li    t0, 0x20026    # ADP_Stopped_ApplicationExit
+>>>>>> +    sd    t0, 0(a1)
+>>>>>> +    sd    a0, 8(a1)
+>>>>>> +    li    a0, 0x20    # TARGET_SYS_EXIT_EXTENDED
+>>>>>> +
+>>>>>> +    # Semihosting call sequence
+>>>>>> +    .balign    16
+>>>>>> +    slli    zero, zero, 0x1f
+>>>>>> +    ebreak
+>>>>>> +    srai    zero, zero, 0x7
+>>>>>> +    j    .
+>>>>>> +
+>>>>>> +    .data
+>>>>>> +
+>>>>>> +    .balign    64
+>>>>>> +cbo_step:
+>>>>>> +    .word 0
+>>>>>> +buffer:
+>>>>>> +    .fill 64, 1, 0xa5
+>>>>>> +
+>>>>>> +    .balign    16
+>>>>>> +semiargs:
+>>>>>> +    .space    16
+>>>>>> +
+>>>>>> +
+>>>>>> +# Root G-stage page table (16 KiB aligned for Sv39x4, 
+>>>>>> zero-initialized)
+>>>>>> +.section .bss
+>>>>>> +    .align 14
+>>>>>> +gstage_root_pt:
+>>>>>> +    .space 16384
+>>>>>> +
+>>>
+>
 
