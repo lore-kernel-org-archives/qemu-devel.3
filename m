@@ -1,147 +1,138 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43058606A31A
-	for <qemu-devel@archiver.kernel.org>; Sat, 12 Dec 2026 15:46:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD508606A31A
+	for <qemu-devel@archiver.kernel.org>; Sat, 12 Dec 2026 15:50:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FSuuA4qo;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kbQv3S9N
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=e/TqAK19;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BZti25g5
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xcPIR-0003zR-4s; Sat, 12 Dec 2026 10:46:03 -0500
+	id 1xcPMc-000656-Jx; Sat, 12 Dec 2026 10:50:23 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xcPIB-0003xU-FP
- for qemu-devel@nongnu.org; Sat, 12 Dec 2026 10:45:59 -0500
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+ (Exim 4.90_1) (envelope-from <brian.cain@oss.qualcomm.com>)
+ id 1xcPMZ-00063U-T6
+ for qemu-devel@nongnu.org; Sat, 12 Dec 2026 10:50:20 -0500
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xcPI8-0005o4-O7
- for qemu-devel@nongnu.org; Sat, 12 Dec 2026 10:45:47 -0500
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+ (Exim 4.90_1) (envelope-from <brian.cain@oss.qualcomm.com>)
+ id 1xcPMW-0005ES-WE
+ for qemu-devel@nongnu.org; Sat, 12 Dec 2026 10:50:19 -0500
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BC58WXG2983256
- for <qemu-devel@nongnu.org>; Sat, 12 Dec 2026 15:45:41 GMT
+ 6BC598RD164664
+ for <qemu-devel@nongnu.org>; Sat, 12 Dec 2026 15:50:15 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- dwHW5pOi0IPnomody/FDNsCirv2okdbrNUnZvn609RU=; b=FSuuA4qo6ZDGXzBH
- s291drSzf8MOyA6PauBrGD4ELwWON5J/KqZ3OxNyPUNGTZxiUsDxlJG7EfX2P5xQ
- 0PNAyv1Gl0BeQj4BzGs9WgrEMEoQsGbdubmzoZBYYbbJwPO1miv/unzyoztHPKEe
- QmprPlETqlHPXYvhw7IpFc3OEcrLAZY6k2eu/DrDw0VQxnNJQpNqeHFQeQTzQ6yN
- ZDaAzjAuJawoFp4eSkDUxQu5Cf7iXBJy64ENiGRh4HfbttLhOJJsl0HNK9S3yN6h
- KRo8Gnh2TkGiji7L7L23oSfUUFdRKlQqG9Cie+QC0XnGOgOprRsmZ5vHGf7hwLWz
- KA8xvQ==
-Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com
- [209.85.219.72])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyfh90fd-1
+ c21HZqcpo0iQIxKNoBjTV8A45FVML0lmke8XZNf54eM=; b=e/TqAK195i4SrPnT
+ 9cgNjfHctvRcFN2dd1auNnxiuRtwkaKzlARvrYYEULMDGbzBKnZHsaxZzG4jb2Lz
+ 0MhBIN7IFaOJAfLVKXS/BuhlAaeqS/PLa+jC5TC9exsRXEGoxUfozDBUw4A/TDfQ
+ 9Jb9jeGx9sYP8U6T3NuX3nv0weK1ISC0QkIkjiH/PoxyIUVXF5dOtzcC6iCDULGM
+ aTgYyrUpTSFLRCKAVQu8DRJoRd5kEhJ8QLy7JHNZuL0zhVEoiCDDxLJtAPBThvMj
+ od3AE9UZt8iANqY4iiQ9m9WO+swX1EXIwIDa2NTefVEfZ5SgTT+XC1ndGy9gt0pz
+ WR5K/w==
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com
+ [74.125.82.197])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyjq10k8-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Sat, 12 Dec 2026 15:45:41 +0000 (GMT)
-Received: by mail-qv1-f72.google.com with SMTP id
- 6a1803df08f44-921161ab1a2so26354056d6.0
- for <qemu-devel@nongnu.org>; Sat, 12 Dec 2026 07:45:41 -0800 (PST)
+ for <qemu-devel@nongnu.org>; Sat, 12 Dec 2026 15:50:15 +0000 (GMT)
+Received: by mail-dy1-f197.google.com with SMTP id
+ 5a478bee46e88-387568f8f14so2112159eec.1
+ for <qemu-devel@nongnu.org>; Sat, 12 Dec 2026 07:50:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797090341; x=1797695141; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=dwHW5pOi0IPnomody/FDNsCirv2okdbrNUnZvn609RU=;
- b=kbQv3S9N2/Tdev0tLfopQK+zfv96V2qBy4lJFska6emmcgPHTCL+rVrKYgJhyEiO+T
- kpnjO6glEvGOVmV8LwsgA7t4i7Jv7xpehCk1TXTUsYTzZ7iLcxKQhDWuyZ8vXtOQUaPl
- vTxH1WjVYTyvB5e+vKhVXlfmWuJ6mJDoZeKsZigh27wzaJSK5maBlw3K68nZ5wP+kxkf
- npvgGn3Jv8TSafFGTKcjgJxBu9/4N/3vVI1F0SyQVgPY3tJCB/PZnY1w2FJJ9Kt90U/o
- Zb3wuQ8K/o1U1VljiDNs6ot8h53wgorJyFDi5oGORQ2D9xiENGl1n3iwO9bzAEgtr3QV
- D6Ow==
+ d=oss.qualcomm.com; s=google; t=1797090615; x=1797695415; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=c21HZqcpo0iQIxKNoBjTV8A45FVML0lmke8XZNf54eM=;
+ b=BZti25g59ll1YFuWwy7mhLDVIcQY/ifs1n+MgfLdFVUZeXddXxBObrt/YKt+MOMXSE
+ tT8OgHTJtZrvpTRD1WULSmiVScZxtwGLHN9NVqS/0YmoAlSNjN1Nn0/MTDiyOCKQ/ngM
+ GZulpba4RSF4Wz5jpn64Djaj101ok3jSEtixQ1dm5Pwgc4+Q9xBjdBodfwC0kIFrzJpe
+ sO82SrxOzeD9lEJvToFGNp5c7YH0rihu5czJmYsfXuRb+ByRQ41aJjCJY4Z7ofS/rRkf
+ ZefKWeHxvSlIhj7q5pcWtiEIOrow7aJG3QpMWWDbNAPyGtP0PJfLVDVTGbfh6TdR027Y
+ iKFA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797090341; x=1797695141;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=dwHW5pOi0IPnomody/FDNsCirv2okdbrNUnZvn609RU=;
- b=lw6jbexet5iIHhAdbdGewn5jI1xFfXD4QpRJlV+e/efhsPs4CJzZSEoQovoEJJCBeE
- DBUUlzbiuMb28mI4g6RcSDEcZQ0xeSqE7fyDlq7iM9eTeFM9wcAt/ZBCPgYc/TleXDHn
- l1j0qoSuuOOC2H6Ln+4x9Fs4PwkqVSkKD+RkcQFU7gfxSsiD1r1sbubRUWpoLyNmJPeN
- gygQEFlIAX/Y65cZNoGCpr1KsyaHoTmq6KokIYPkOuuI6kQQ6boeC/2w2OZsEmNtfTyD
- ecqH6V496huotskO/zI4RHD5Iu2LtuBD+p5Xw26MYF6SjQmK3SqvdZlerznqetexKS/x
- 3Nyw==
-X-Forwarded-Encrypted: i=1;
- AL+hErHoofLcsgZXKESuw339PCKnH0i9GtqczSfVxCNrzVcDudhV0+pXONycPyz0ND4rY+zGxJZd8qb9j70Q@nongnu.org
-X-Gm-Message-State: AB4q+uFUnGaVEGxrLInxp2P+Jfg0q+rKLSvfQtyhpxmXCNM0mBsnULmx
- D5kEtZlvJHZN/XMG+q4f6jzyc32vpJJ65QLjBaTARx3WFE687VhEK6J7g6OxIOrNn/v004rRNDm
- 91w2W9ODyofrC36nZNi+NgRSgZT7tfOU7rnskIR+P/MHsIFalyt48ce/vbw==
-X-Gm-Gg: AZFdTZc/L6YyHozEY59fM4rrg3l2fYP+AcMI27FGlW2Oc4UqxiiNp2ZXMwGYMSaelB3
- 2tQYksj+oKzfhZ6R8kPBrw4vjRJS/GIg992OqMJQT0mWgVI4hEDsCk9T5fmF05AhnvLLHlT5Viw
- UD+vzqD14JOxESK3s2icOlgk1tCv2abCs05pnzanjbZi/6DzlgIVrLrBpphtoAvYm8EQlm2n2H8
- tUrxD38MyLSnJZzE3NdoP42OXZ1H8A5K0z1kr+FtwAW0vWwZPACmXmBBXf6WK01hP9YBam/bpX9
- pysr4zkcanEwEcKL5Yn/G7WTqI9c9DE1UemFl6hckgqMws5vVYek/AtkpjjTBsGD5iNhvGb2elr
- Y3GsgcaKEShxmNtOp1KX2X0IHS5xg+UOu9jEAZf+H/9ktc0JYP8BPTCEX40Fvdbxte3b6TO7+z9
- I7ChEgx+u9OKImyNqb7npkOm7XVmeJVLDzRv78qfH8
-X-Received: by 2002:a05:6214:1c83:b0:923:d170:c3b8 with SMTP id
- 6a1803df08f44-923f41589f0mr39171076d6.18.1797090340598; 
- Sat, 12 Dec 2026 07:45:40 -0800 (PST)
-X-Received: by 2002:a05:6214:1c83:b0:923:d170:c3b8 with SMTP id
- 6a1803df08f44-923f41589f0mr39170586d6.18.1797090339980; 
- Sat, 12 Dec 2026 07:45:39 -0800 (PST)
-Received: from [192.168.68.102] (189-68-253-95.dsl.telesp.net.br.
- [189.68.253.95]) by smtp.gmail.com with ESMTPSA id
- 6a1803df08f44-923e3eaf8b2sm47712926d6.18.2026.12.12.07.45.37
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Sat, 12 Dec 2026 07:45:39 -0800 (PST)
-Message-ID: <37afee09-6ceb-4c2a-91eb-41e1a8fee627@oss.qualcomm.com>
-Date: Sat, 12 Dec 2026 12:45:36 -0300
+ d=1e100.net; s=20260707; t=1797090615; x=1797695415;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=c21HZqcpo0iQIxKNoBjTV8A45FVML0lmke8XZNf54eM=;
+ b=jYOMkspuGxY38eNd1M6Oe9WB7zX1zPk+Xyi9OcluAVFvAr7QWe7j+ShjSKu855V/fb
+ b5d1AHiSAMFATfutlYzIK444GXlbjE6jNwQjQ2QE+7NyZx1Q+Z8tgsB3O7PYT+ZKBKFu
+ 2DMas/R5G5Q34OhisYLB67Vt01f0/pf5gZvH8wKWSzmtHdbWaOXICVeyCPbiAYS/w58q
+ JMpevvo5VycBV5B3wydqS/AdQ4Fz1fiW970AAjlBdfeiKeRAjjo8W9w9dCITjDXsnx2c
+ TrDNjUgT5kQykvbIuCtl1XUeh5jXj+cGOKIOrvJeAce9xfTbab6QyLpugAdnDj1kpOYo
+ iWag==
+X-Gm-Message-State: AB4q+uFHphrqd/cCjhBuA/pKWfFjhvG5sHbXGFcevYUi4L8VpscKmOTy
+ XseubDRHEjG/nkk0MZrFkdon4y8WkHOWQ00BXsTZW6LwJPiQipnZ4P8gNkUqkXP1jpQrJfsSCCK
+ S8TmZfPJvKjwLknaIbzIK4jdCafhEGdfsfc8Qa88ZsCvEWxyM/uXI4tjHBxU8Xs5ZFg==
+X-Gm-Gg: AZFdTZduZVT7ij36p6yZB0406VncB8hA/AtrSuKwkhezCO4PKhXiTBsqFGPCE4jtNuD
+ td2wSa0geoyB6/h+6nAXzUsetGR5fbfcsV/i0FzvDjq91kF8pndkpWczvXbvnHg9VZAqKWOpnro
+ J+BKyfvuWIC8UJq3xsGE/sKsIQpaw3pRGPuGhpVnxhvS538odlj5NHpX9i7Eb54dK0RD3VaHg6d
+ YrnQ+kMrf2nuF2lAaon9cWVp3WNiFm/bf/9I5P85EiJkpe/t2qQKN9FLxWK6U7Sd4tvb9rnDl7J
+ 3rGalov9fTUyYAAYthayclrj/YQdcgmMm9xDZCWhjXYqdOStG9Iu5aYzJAP/HpB5tQPUlohalsS
+ /BAS56OG1595y5sAmmL17I1BRnFUogh6+qYJX952Y0VYGc+oieI7xZ79kY60wLM+4ezOyRGGoQq
+ gdVFgG+Zd/hnOIoKTC4NBE
+X-Received: by 2002:a05:7300:7fa8:b0:380:f112:3cc9 with SMTP id
+ 5a478bee46e88-389fc991d68mr1551988eec.38.1797090614637; 
+ Sat, 12 Dec 2026 07:50:14 -0800 (PST)
+X-Received: by 2002:a05:7300:7fa8:b0:380:f112:3cc9 with SMTP id
+ 5a478bee46e88-389fc991d68mr1551962eec.38.1797090614040; 
+ Sat, 12 Dec 2026 07:50:14 -0800 (PST)
+Received: from hu-bcain-lv.qualcomm.com (Global_NAT1.qualcomm.com.
+ [129.46.96.20]) by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-389f758f6a2sm8275412eec.9.2026.12.12.07.50.11
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sat, 12 Dec 2026 07:50:11 -0800 (PST)
+From: Brian Cain <brian.cain@oss.qualcomm.com>
+To: qemu-devel@nongnu.org
+Cc: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ Brian Cain <brian.cain@oss.qualcomm.com>, qemu-stable@nongnu.org
+Subject: [PATCH 03/11] target/hexagon: fix the rounding of negative v79+
+ QFloat results
+Date: Sat, 12 Dec 2026 07:49:58 -0800
+Message-Id: <20261212155006.1321281-4-brian.cain@oss.qualcomm.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261212155006.1321281-1-brian.cain@oss.qualcomm.com>
+References: <20261212155006.1321281-1-brian.cain@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 06/12] target/riscv: do not set guest_phys_addr_fault
- outside of get_physical_address()
-To: LIU Zhiwei <zhiwei_liu@linux.alibaba.com>, qemu-devel@nongnu.org
-Cc: qemu-riscv@nongnu.org, alistair.francis@wdc.com, liwei1518@gmail.com,
- chao.liu@processmission.com, Palmer Dabbelt <palmer@dabbelt.com>
-References: <20261210000118.1212-1-daniel.barboza@oss.qualcomm.com>
- <20261210000118.1212-7-daniel.barboza@oss.qualcomm.com>
- <021be7bc-2856-45b8-8d87-5b345c5f9701@linux.alibaba.com>
- <08c74395-60a9-46bd-b6ec-e511d603102c@linux.alibaba.com>
- <c1135565-73ee-464e-8623-729d86a3562c@oss.qualcomm.com>
- <190e6818-7cc2-41a6-bae8-c0e69fd11c7b@linux.alibaba.com>
- <73b1c6f5-8fb8-4551-8baa-0e23c6e7edb7@oss.qualcomm.com>
- <65c97c9d-5d4d-4208-949c-6cef0fa92b80@linux.alibaba.com>
-From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <65c97c9d-5d4d-4208-949c-6cef0fa92b80@linux.alibaba.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA2MiBTYWx0ZWRfXwbBhhsuHpcu7
- DFnty4lHnAqkRCiWkEXLai5TjnHnUL6Ay29gA0jCLv+nDU425B8keGKNntr91yWryFq1lGPeUGq
- JLjp7MyhR8Acoe1Ndq6T6qf+rXs+fyPyNunAGnMpF38OL4EzPyLEvR26qLCm1YRCpcdVH6do6Y6
- w9tpG3SVwaFI3+0kBD4EXBTBfBVJik37TnjdUf4G06RiBDKyHNis12gIbtW+EbMV4sRYtCK1hB/
- LkfIwaT99gf+Oux9Uig/XKijyvHOSxQ73GH/P59S8jhkU1QFKDXzxb91R6zCxDr/mbGsb+hIM48
- PM3wmP0n36LAHm+4rNnOonZwFmiS2syDKFKQSSqSFekNK6SQhQ4i8hHgn/fc96yeeRf5OtWhEdZ
- gGc+Dv2qaofo/w/y5sx685J74Tkk4Jqb9A1ldvhKE4V7ydyZLARS1vipv6fS/QMdcdmlg8sBpdR
- +dnIZi0boGqgfZIQcKw==
-X-Proofpoint-GUID: N7iw2lkI2Wyk2uRKM8Sv23A3m0QZd3Uu
-X-Proofpoint-ORIG-GUID: N7iw2lkI2Wyk2uRKM8Sv23A3m0QZd3Uu
-X-Authority-Analysis: v=2.4 cv=M6nYuCws c=1 sm=1 tr=0 ts=6b1d6c25 cx=c_pps
- a=7E5Bxpl4vBhpaufnMqZlrw==:117 a=NtVUOMCVa3bbQ7DgozQNHA==:17
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA2MiBTYWx0ZWRfX5DconefNoOuW
+ qBXGgNFCoNob9oNrH8wI0wmdej/zAKGZ686bILup+7Bb/H8pLevwSAJOVzGjF6Q0PJJwa/syplz
+ OITrWeULxWIB7AIEciS3QXT9aFvd+njTrzpkDS1dMy2KI1fwxC7hM4ez/xShlY0HUE04995pDl6
+ UtXh9mm38itC2KIcfjbnr9mxN1k1nAOjJA9Y3/rBkuWS7mc25aHh1vmIq7huvNUiMD/t+jH99st
+ pd7aa5PIRuj8fIllkULJ/qfh73MDc4aV3X7E87ErQFnnfWnTLHh2AK4l9uzseGa16uNcLmc2mUY
+ Xz7i6PZR7pONHZBv2q+itnd4SxQrhOe9aF7WAIR6MM+ehsTQNZtsFXPkG1a19pf7ZhqiC0u/xuU
+ QZ+tsyED+RTGTzqgNFcu16JFp0gb7UwkVpEGkxLM1/OTHWZx+/HxnuIjwsRSDTeedamvQimuWYE
+ hrAHd/WhOHkqpRZEeAg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA2MiBTYWx0ZWRfX9ftQfGXyaPpD
+ lGoCRAkOJtSrNL/Hp/2lwDLrS6GZYTAjGzcgS/Mit6dDEj/DfLU/pVvJF1VlfNB2tYKMTGBGWkI
+ MI6AKnyG3StUN9jgmxReovlPFA2Gd88=
+X-Authority-Analysis: v=2.4 cv=MMz1C8Zl c=1 sm=1 tr=0 ts=6b1d6d37 cx=c_pps
+ a=Uww141gWH0fZj/3QKPojxA==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=p0WdMEafAAAA:8 a=EUspDBNiAAAA:8 a=SRrdq9N9AAAA:8 a=EXXy1WioltyW7i35hawA:9
- a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=pJ04lnu7RYOZP9TFuWaZ:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA2MiBTYWx0ZWRfX/QEfrhk44mEn
- 0mB/qVZ+tJAHDWdI7NZADXtdTxVWrt6OsNX+r64ix5NXR4onRwgpx5U37aorW6ReGO88nEupWr1
- bwlzLqLuFqXHsS2M7s0C4qvrGultoJM=
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=69wJf7TsAAAA:8 a=EUspDBNiAAAA:8 a=hVKnF1ZWBrIDA0aiThYA:9 a=QEXdDO2ut3YA:10
+ a=PxkB5W3o20Ba91AHUih5:22 a=Fg1AiH1G6rFz08G2ETeA:22
+X-Proofpoint-ORIG-GUID: YD4Rc9yDUUn26IzoQ09PHsN1DyVZbrW8
+X-Proofpoint-GUID: YD4Rc9yDUUn26IzoQ09PHsN1DyVZbrW8
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-11_06,2026-12-12_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 impostorscore=0 lowpriorityscore=0 malwarescore=0 adultscore=0
- spamscore=0 suspectscore=0 phishscore=0 bulkscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612120062
-Received-SPF: pass client-ip=205.220.180.131;
- envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
+ bulkscore=0 lowpriorityscore=0 priorityscore=1501 clxscore=1015
+ suspectscore=0 spamscore=0 malwarescore=0 adultscore=0 impostorscore=0
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612120062
+Received-SPF: pass client-ip=205.220.168.131;
+ envelope-from=brian.cain@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
@@ -160,416 +151,227 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-
-On 12/12/2026 12:02 PM, LIU Zhiwei wrote:
-> 
-> On 12/12/26 5:36 PM, Daniel Henrique Barboza wrote:
->>
->>
->> On 12/11/2026 9:51 PM, LIU Zhiwei wrote:
->>>
->>> On 12/12/26 4:56 AM, Daniel Henrique Barboza wrote:
->>>>
->>>>
->>>> On 12/10/2026 11:15 PM, LIU Zhiwei wrote:
->>>>>
->>>>> On 12/11/26 9:56 AM, LIU Zhiwei wrote:
->>>>>>
->>>>>> On 12/10/26 8:01 AM, Daniel Henrique Barboza wrote:
->>>>>>> riscv_cpu_tlb_fill() is setting env->guest_phys_addr_fault in the second
->>>>>>> stage error path.  The issue is that the function does not have enough
->>>>>>> info to do so.  get_physical_address() sets guest_phys_addr_fault only
->>>>>>> when we have a TRANSLATE_G_STAGE_FAIL, leaving it as zero for all other
->>>>>>> cases.
->>>>>>>
->>>>>>> What we're doing in riscv_cpu_tlb_fill() is setting it again for almost
->>>>>>> all second stage errors.  Commit  6c9a34424713 ("target/riscv: do not
->>>>>>> set mtval2 for non guest-page faults") attempted to fix it but it fixed
->>>>>>> only for PMP errors.  All other errors being thrown by
->>>>>>> get_physical_address() are being interpreted as G_STAGE_FAIL errors that
->>>>>>> would set mtval2/htval.
->>>>>>>
->>>>>>> Even if we change the existing PMP check for a G_STAGE_FAIL check the
->>>>>>> code is still moot: guest_phys_addr_fault is already being set by
->>>>>>> get_physical_address() for G_STAGE_FAIL errors, meaning we're just doing
->>>>>>> the same thing twice.
->>>>>>>
->>>>>>> Let get_physical_address() be the only place where guest_phys_addr_fault
->>>>>>> is set.
->>>>>>>
->>>>>>> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4955
->>>>>>> Fixes: 36a18664bafc ("target/riscv: Implement second stage MMU")
->>>>>>> Signed-off-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
->>>>>> Reviewed-by: LIU Zhiwei <zhiwei_liu@linux.alibaba.com>
->>>>>>
->>>>>> Zhiwei
->>>>>>
->>>>>>> ---
->>>>>>>   target/riscv/tcg/cpu_helper.c        |   5 --
->>>>>>>   tests/tcg/riscv64/system/meson.build |   5 ++
->>>>>>>   tests/tcg/riscv64/test-htval-zero.S  | 114 +++++++++++++++++++++++++++
->>>>>>>   3 files changed, 119 insertions(+), 5 deletions(-)
->>>>>>>   create mode 100644 tests/tcg/riscv64/test-htval-zero.S
->>>>>>>
->>>>>>> diff --git a/target/riscv/tcg/cpu_helper.c b/target/riscv/tcg/cpu_helper.c
->>>>>>> index 0689bb731e..7676132ddc 100644
->>>>>>> --- a/target/riscv/tcg/cpu_helper.c
->>>>>>> +++ b/target/riscv/tcg/cpu_helper.c
->>>>>>> @@ -1835,11 +1835,6 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
->>>>>>>                    * level exception
->>>>>>>                    */
->>>>>>>                   first_stage_error = false;
->>>>>>> -                if (ret != TRANSLATE_PMP_FAIL) {
->>>>>
->>>>> Hmm, what about TRANSLTE_FAIL here? Invalid G-Stage PTE.
->>>>
->>>> TRANSLATE_FAIL won't set env->guest_phys_fault_addr. get_physical_address() will
->>>> set env->guest_phys_fault_addr only in two places, both returning a
->>>> TRANSLATE_G_STAGE_FAIL error.
->>>
->>> If I am wrong, please correct me. I think TRANSLATE_FAIL for G-Stage translation in get_physical_address
->>> should set env->guest_phys_fault_addr. That's the reason we should not remove this else branch.
->>
->> Is that the case? There's a lot of TRANSLATE_FAIL errors in get_physical_address() that
->> I'm not sure we should set guest_phys_fault_addr.  E.g.:
->>
->>     if (first_stage == true) {
->>         target_ulong mask, masked_msbs;
->>
->>         if (sxlen > (va_bits - 1)) {
->>             mask = (1L << (sxlen - (va_bits - 1))) - 1;
->>         } else {
->>             mask = 0;
->>         }
->>         masked_msbs = (addr >> (va_bits - 1)) & mask;
->>
->>         if (masked_msbs != 0 && masked_msbs != mask) {
->>             return TRANSLATE_FAIL;
->>         }
->>     } else {
->>         if (vm != VM_1_10_SV32 && addr >> va_bits != 0) {
->>             return TRANSLATE_FAIL;  <=========
->>         }
->>     }
->>
->> This happens way early in the process and I'm not sure if we have a valid guest address
->> at this point, i.e. the TRANSLATE_FAIL happens before the address is fully resolved.
-> 
-> No, this 'else' branch is in a context where GVA has been translated to GPA and GPA failed translate to SPA because
-> get_physical_address return TRANSLATE_FAIL. In this context, htval could be set to GPA >> 2.
-> If we remove the 'else' branch, htval will be 0 with a correct guest page fault exception.
-> 
-> If we process this TRANSLATE_FAIL in get_physical_address, we can use the first_stage and two_stage
-> parameters information in a call from riscv_cpu_tlb_fill to record the GPA into env->guest_phys_fault_addr.
-> But as you point out, there's a lot of TRANSLATE_FAIL errors in get_physical_address() . We must
-> process the TRANSLATE_FAIL again and again.
-> 
-> If we process it in riscv_cpu_tlb_fill, it has already known the context. It can set env->guest_page_fault_addr correctly.
-> The 'else' branch never set env->guest_page_fault_addr twice because get_physical_address does't set
-> env->guest_page_fault_addr in this context.
-
-
-So I was just testing this patch:
-
-diff --git a/target/riscv/tcg/cpu_helper.c b/target/riscv/tcg/cpu_helper.c
-index 0689bb731e..e8d647cb6b 100644
---- a/target/riscv/tcg/cpu_helper.c
-+++ b/target/riscv/tcg/cpu_helper.c
-@@ -1832,10 +1832,19 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
-              } else {
-                  /*
-                   * Guest physical address translation failed, this is a HS
--                 * level exception
-+                 * level exception.
-+                 *
-+                 * get_physical_address() already set guest_phys_fault_addr
-+                 * for TRANSLATE_G_STAGE_FAIL.  We don't want to set it for
-+                 * any PMP/PMA related errors.
-+                 *
-+                 * In theory not all TRANSLATE_FAIL errors should set it
-+                 * either, but it's simpler to gate guest_phys_fault_addr
-+                 * before writing htval/mtval2 than to dwell on all eligible
-+                 * get_physical_address() code paths that should.
-                   */
-                  first_stage_error = false;
--                if (ret != TRANSLATE_PMP_FAIL) {
-+                if (ret == TRANSLATE_FAIL) {
-                      env->guest_phys_fault_addr = (im_address |
-                                                    (address &
-                                                     (TARGET_PAGE_SIZE - 1))) >> 2;
-@@ -2146,6 +2155,24 @@ static void riscv_do_nmi(CPURISCVState *env, target_ulong cause, bool virt)
-      riscv_cpu_set_mode(env, PRV_M, false);
-  }
-
-+static uint64_t get_guest_phys_fault_addr(CPURISCVState *env,
-+                                          bool async,
-+                                          uint32_t excp_cause)
-+{
-+    if (async) {
-+        return 0;
-+    }
-+
-+    switch (excp_cause) {
-+    case RISCV_EXCP_LOAD_GUEST_ACCESS_FAULT:
-+    case RISCV_EXCP_STORE_GUEST_AMO_ACCESS_FAULT:
-+    case RISCV_EXCP_INST_GUEST_PAGE_FAULT:
-+        return env->guest_phys_fault_addr;
-+    default:
-+        return 0;
-+    }
-+}
-+
-@@ -2347,13 +2374,13 @@ void riscv_cpu_do_interrupt(CPUState *cs)
-                                           env->priv);
-                  env->hstatus = set_field(env->hstatus, HSTATUS_SPV, true);
-
--                htval = env->guest_phys_fault_addr;
-+                htval = get_guest_phys_fault_addr(env, async, cause);
-
-                  virt = false;
-              } else {
-                  /* Trap into HS mode */
-                  env->hstatus = set_field(env->hstatus, HSTATUS_SPV, false);
--                htval = env->guest_phys_fault_addr;
-+                htval = get_guest_phys_fault_addr(env, async, cause);
-              }
-              env->hstatus = set_field(env->hstatus, HSTATUS_GVA, write_gva);
-          }
-@@ -2393,7 +2420,7 @@ void riscv_cpu_do_interrupt(CPUState *cs)
-                  env->mstatus = set_field(env->mstatus, MSTATUS_GVA, 1);
-              }
-
--            mtval2 = env->guest_phys_fault_addr;
-+            mtval2 = get_guest_phys_fault_addr(env, async, cause);
-
-              /* Trapping to M mode, virt is disabled */
-              virt = false;
-
-
-I thought I was over complicating things in that approach I sent earlier and decided
-to simplify.  What I want is to set htinval/mtinval2 in the right conditions: eligible
-guest page faults.
-
-I can do that in riscv_cpu_do_interrupt(), where I know the excp_cause, returning
-either env->guest_phys_fault_addr or 0 if excp_cause does not match what we want. We are
-(hopefully) setting excp_cause accordingly, and in that case we're guaranteeing that
-what's in env->guest_phys_fault_addr is sane.
-
-I think this is more robust than what I said earlier.  And IIUC your reply I think you're
-leaning in this direction too.  What do you think?
-
-Cheers,
-Daniel
-
-
-> 
-> Zhiwei
-> 
->>
->> What if we introduce a way of differentiate between the error stages? Maybe a new error
->> code, let's say TRANSLATE_EARLY_ERROR, indicating that "an error happened early in the
->> process, do not bother setting guest_phys_fault_addr".
->>
->> If we do that then we could keep the 'else' as:
->>
->>  // no address to set, failed too early
->>  if (ret != TRANSLATE_EARLY_ERROR
->>
->>      // pmp errors don't set guest_phys_fault_addr
->>      && ret != TRANSLATE_PMP_ERROR
->>
->>      // guest_phys_fault_addr already set
->>      && ret != TRANSLATE_G_STAGE_FAIL) {
->>      (...)
->>   }
->>
->>
->>
->> Let me know what do you think.  I'll experiment with this a little bit, using the
->> gitlab bug I'm trying to fix as a benchmark.
->>
->>
->> Cheers,
->> Daniel
->>
->>
->>
->>>
->>>>
->>>> In theory this patch could be changed to 'set env->guest_phys_fault_addr only for
->>>> TRANSLATE_G_STAGE_FAIL'.  But, as I said in the commit message, env->guest_phys_fault_addr
->>>> is already being set by get_physical_address() for this error code. We would just
->>>> set it again, which is unneeded.
->>>>
->>>> And, in case get_physical_address() changes in the future and env->guest_phys_fault_addr
->>>> starts to be set by other error codes, this 'else' path will be outdated.
->>>>
->>>> I believe env->guest_phys_fault_addr should be handled solely by get_physical_address(),
->>> Agree. Will you correct this(Don't return TRANSLATE_FAIL for G-Stage translation page fault) in get_physical_address in your next patch set?
->>>
->>> Zhiwei
->>>> and anything related to it should be dealt with inside the function.
->>>>
->>>>
->>>> Thanks,
->>>> Daniel
->>>>
->>>>>
->>>>> Zhiwei
->>>>>
->>>>>>>
->>>>>>> -                    env->guest_phys_fault_addr = (im_address |
->>>>>>> - (address &
->>>>>>> - (TARGET_PAGE_SIZE - 1))) >> 2;
->>>>>>> -                }
->>>>>>>               }
->>>>>>>           }
->>>>>>>       } else {
->>>>>>> diff --git a/tests/tcg/riscv64/system/meson.build b/tests/tcg/riscv64/system/meson.build
->>>>>>> index 3eec2cc6d0..8f6fcb3fb8 100644
->>>>>>> --- a/tests/tcg/riscv64/system/meson.build
->>>>>>> +++ b/tests/tcg/riscv64/system/meson.build
->>>>>>> @@ -191,6 +191,11 @@ tests += {
->>>>>>>       'cflags': cflags,
->>>>>>>       'qemu_args': ['-cpu', 'max', qemu_args],
->>>>>>>     },
->>>>>>> +
->>>>>>> +  'test-htval-zero.S': {
->>>>>>> +    'cflags': cflags + ['-march=rv64gcvh'],
->>>>>>> +    'qemu_args': ['-cpu', 'max', qemu_args],
->>>>>>> +  },
->>>>>>>   }
->>>>>>>     if 'qemu-system-riscv64' in emulators
->>>>>>> diff --git a/tests/tcg/riscv64/test-htval-zero.S b/tests/tcg/riscv64/test-htval-zero.S
->>>>>>> new file mode 100644
->>>>>>> index 0000000000..fd1f71e87d
->>>>>>> --- /dev/null
->>>>>>> +++ b/tests/tcg/riscv64/test-htval-zero.S
->>>>>>> @@ -0,0 +1,114 @@
->>>>>>> +/*
->>>>>>> + * Test that we're *not* setting htval/mtval2 on G-stage
->>>>>>> + * guest page faults.
->>>>>>> + *
->>>>>>> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
->>>>>>> + * SPDX-License-Identifier: GPL-2.0-or-later
->>>>>>> + */
->>>>>>> +
->>>>>>> +#define INST_GUEST_PAGE_FAULT    20
->>>>>>> +
->>>>>>> +#define hstatus_SPV    (1 << 7)
->>>>>>> +#define hstatus_SPP    (1 << 8)
->>>>>>> +
->>>>>>> +.option norvc
->>>>>>> +    .text
->>>>>>> +    .global _start
->>>>>>> +
->>>>>>> +_start:
->>>>>>> +    lla    t0, hs_trap
->>>>>>> +    csrw    stvec, t0
->>>>>>> +
->>>>>>> +    /* Allow S-mode access through PMP.  */
->>>>>>> +    li    t0, -1
->>>>>>> +    csrw    pmpaddr0, t0
->>>>>>> +    /* NAPOT, RWX.  */
->>>>>>> +    li    t0, 0x1f
->>>>>>> +    csrw    pmpcfg0, t0
->>>>>>> +
->>>>>>> +    /* Delegate faults to medeleg.  */
->>>>>>> +    li      t0, (1 << INST_GUEST_PAGE_FAULT)
->>>>>>> +    csrs    medeleg, t0
->>>>>>> +
->>>>>>> +    /*
->>>>>>> +     * Set a mock G-stage translation to an empty root page
->>>>>>> +     * table.  We want it to fault.
->>>>>>> +     */
->>>>>>> +    la    t0, gstage_root_pt
->>>>>>> +    /* PPN */
->>>>>>> +    srli    t0, t0, 12
->>>>>>> +    /* Sv39x4 (8) */
->>>>>>> +    li    t1, (8 << 60)
->>>>>>> +    or    t0, t0, t1
->>>>>>> +    csrw    hgatp, t0
->>>>>>> +    hfence.gvma
->>>>>>> +
->>>>>>> +    /* GVA == GPA.  */
->>>>>>> +    csrw    vsatp, zero
->>>>>>> +
->>>>>>> +    /*
->>>>>>> +     * hstatus_SPV so sret enters virt mode V=1
->>>>>>> +     * hstatus_SPP so sret enters VS-mode
->>>>>>> +     */
->>>>>>> +    li      t0, hstatus_SPV | hstatus_SPP
->>>>>>> +    csrs    hstatus, t0
->>>>>>> +
->>>>>>> +    lla      t0, vs_payload
->>>>>>> +    csrw    sepc, t0
->>>>>>> +
->>>>>>> +    sret
->>>>>>> +
->>>>>>> +vs_payload:
->>>>>>> +    /* This should trigger a guest-page fault.  */
->>>>>>> +    li      t0, 0x0
->>>>>>> +    ld      t1, 0(t0)
->>>>>>> +
->>>>>>> +hs_trap:
->>>>>>> +    csrr    s2, htval
->>>>>>> +    bnez    s2, _fail
->>>>>>> +
->>>>>>> +    li    a0, 0
->>>>>>> +    j    _exit
->>>>>>> +
->>>>>>> +_fail:
->>>>>>> +    li    a0, 1
->>>>>>> +    j    _exit
->>>>>>> +
->>>>>>> +trap:
->>>>>>> +    # Any trap is a fail code 1
->>>>>>> +    li    a0, 1
->>>>>>> +
->>>>>>> +# Exit code in a0
->>>>>>> +_exit:
->>>>>>> +    lla    a1, semiargs
->>>>>>> +    li    t0, 0x20026    # ADP_Stopped_ApplicationExit
->>>>>>> +    sd    t0, 0(a1)
->>>>>>> +    sd    a0, 8(a1)
->>>>>>> +    li    a0, 0x20    # TARGET_SYS_EXIT_EXTENDED
->>>>>>> +
->>>>>>> +    # Semihosting call sequence
->>>>>>> +    .balign    16
->>>>>>> +    slli    zero, zero, 0x1f
->>>>>>> +    ebreak
->>>>>>> +    srai    zero, zero, 0x7
->>>>>>> +    j    .
->>>>>>> +
->>>>>>> +    .data
->>>>>>> +
->>>>>>> +    .balign    64
->>>>>>> +cbo_step:
->>>>>>> +    .word 0
->>>>>>> +buffer:
->>>>>>> +    .fill 64, 1, 0xa5
->>>>>>> +
->>>>>>> +    .balign    16
->>>>>>> +semiargs:
->>>>>>> +    .space    16
->>>>>>> +
->>>>>>> +
->>>>>>> +# Root G-stage page table (16 KiB aligned for Sv39x4, zero-initialized)
->>>>>>> +.section .bss
->>>>>>> +    .align 14
->>>>>>> +gstage_root_pt:
->>>>>>> +    .space 16384
->>>>>>> +
->>>>
->>
-
+QSBuZWdhdGl2ZSByZXN1bHQgd2FzIHJvdW5kZWQgYXMgaXRzIG1hZ25pdHVkZSBhbmQgdGhlbiBu
+ZWdhdGVkLCBhbmQKbmVnYXRlZCB0d2ljZSBpZiB0aGUgbmVnYXRpb24gd2FzIGRlZmVycmVkLCBz
+byAtMS4wICogMS4wIHdhcyBvZmYgYnkgdHdvCnVscC4gIFJvdW5kIHRoZSBzaWduZWQgdmFsdWUg
+aW5zdGVhZC4KClRoZSB2bmVnKDIuMCkgdGVzdCBleHBlY3RlZCB0aGUgd3JvbmcgdmFsdWUsIGNv
+cnJlY3QgaXQuCgpGaXhlczogMjYzM2RhMWUxMjdmICgidGFyZ2V0L2hleGFnb246IGFkZCB0aGUg
+UUZsb2F0IGxvZ2ljIikKQ2M6IHFlbXUtc3RhYmxlQG5vbmdudS5vcmcKU2lnbmVkLW9mZi1ieTog
+QnJpYW4gQ2FpbiA8YnJpYW4uY2FpbkBvc3MucXVhbGNvbW0uY29tPgotLS0KIHRhcmdldC9oZXhh
+Z29uL21tdmVjL2h2eF9xZmxvYXQuYyB8ICA1MiArKysrKystLS0tCiB0ZXN0cy90Y2cvaGV4YWdv
+bi9xZmxvYXRfZXh0LmMgICAgfCAgMjYgKysrKy0KIHRlc3RzL3RjZy9oZXhhZ29uL3FmbG9hdF92
+ODEuYyAgICB8IDE2NCArKysrKysrKysrKysrKysrKysrKysrKysrKysrKy0KIDMgZmlsZXMgY2hh
+bmdlZCwgMjIyIGluc2VydGlvbnMoKyksIDIwIGRlbGV0aW9ucygtKQoKZGlmZiAtLWdpdCBhL3Rh
+cmdldC9oZXhhZ29uL21tdmVjL2h2eF9xZmxvYXQuYyBiL3RhcmdldC9oZXhhZ29uL21tdmVjL2h2
+eF9xZmxvYXQuYwppbmRleCBmOGNiYTUyNzJjOS4uZjZlMzM3ZWQyYTcgMTAwNjQ0Ci0tLSBhL3Rh
+cmdldC9oZXhhZ29uL21tdmVjL2h2eF9xZmxvYXQuYworKysgYi90YXJnZXQvaGV4YWdvbi9tbXZl
+Yy9odnhfcWZsb2F0LmMKQEAgLTIzMyw5ICsyMzMsMTAgQEAgdWludDY0X3QgcWZsb2F0X3JvdW5k
+X2V4dF9wYXJ0cyh1bnNpZ25lZCBzaXplLCBGbG9hdFBhcnRzNjQgcGFydHMsIGludCBleHAsCiAg
+ICAgaW50IGJpYXMgPSBzaXplID09IDMyID8gQklBU19FWFRRRjMyIDogQklBU19RRjE2OwogICAg
+IGludCBzaGlmdDsKICAgICB1aW50NjRfdCBpbnRlZ2VyLCBkaXNjYXJkZWQsIG1hc2s7Ci0gICAg
+Ym9vbCBoYWxmLCBzdGlja3ksIGluY3JlbWVudDsKLSAgICB1aW50NjRfdCBxdWFydGVycywgcnEx
+LCBldmVuOwotICAgIGludDY0X3Qgc2lnOworICAgIGJvb2wgaGFsZiwgc3RpY2t5LCBpbmNyZW1l
+bnQsIG5lZ19zaWc7CisgICAgdWludDY0X3QgcXVhcnRlcnM7CisgICAgaW50NjRfdCBzaWcsIG4s
+IHJxMSwgZXZlbjsKKyAgICB1bnNpZ25lZCBmcmFjX3E7CiAgICAgTFJFUV90IGxyZXEgPSAwOwog
+CiAgICAgaWYgKHBhcnRzLmNscyA9PSBmbG9hdF9jbGFzc196ZXJvKSB7CkBAIC0yNTEsNiArMjUy
+LDcgQEAgdWludDY0X3QgcWZsb2F0X3JvdW5kX2V4dF9wYXJ0cyh1bnNpZ25lZCBzaXplLCBGbG9h
+dFBhcnRzNjQgcGFydHMsIGludCBleHAsCiAgICAgICAgIH0KICAgICAgICAgcmV0dXJuIHFmbG9h
+dF9wYWNrX2V4dChzaXplLCBzaWcsIE1BWChleHAsIGVtaW4pICsgYmlhcywgbHJlcSk7CiAgICAg
+fQorICAgIG5lZ19zaWcgPSBwYXJ0cy5zaWduICE9IGRlZmVycmVkX3NpZ247CiAgICAgaWYgKHBh
+cnRzLmV4cCAtIGV4cCA+PSAxKSB7CiAgICAgICAgIGV4cCsrOwogICAgIH0KQEAgLTI4NCw0MCAr
+Mjg2LDU2IEBAIHVpbnQ2NF90IHFmbG9hdF9yb3VuZF9leHRfcGFydHModW5zaWduZWQgc2l6ZSwg
+RmxvYXRQYXJ0czY0IHBhcnRzLCBpbnQgZXhwLAogICAgIH0KICAgICBxdWFydGVycyA9IGludGVn
+ZXIgKiA0ICsgKGhhbGYgPyAyIDogMCkgKyAoc3RpY2t5ID8gMSA6IDApOwogCisgICAgLyoKKyAg
+ICAgKiBUaGUgc2lnbmlmaWNhbmQgaXMgcm91bmRlZCBhcyBhIHNpZ25lZCB2YWx1ZSwgd2hpY2gg
+aXMgdGhlIG5lZ2F0ZWQKKyAgICAgKiBvbmUgd2hlbiB0aGUgbmVnYXRpb24gaXMgZGVmZXJyZWQu
+ICBBIG5lZ2F0aXZlIHZhbHVlIGlzIHJvdW5kZWQKKyAgICAgKiBmcm9tIHRoZSBpbnRlZ2VyIGJl
+bG93IGl0LCBzbyB3aGF0IGlzIGRpc2NhcmRlZCBtaXJyb3JzIHRoYXQgb2YgaXRzCisgICAgICog
+bWFnbml0dWRlLgorICAgICAqLworICAgIG4gPSBxdWFydGVycyA+PiAyOworICAgIGZyYWNfcSA9
+IHF1YXJ0ZXJzICYgMzsKKyAgICBpZiAobmVnX3NpZykgeworICAgICAgICBpZiAoZnJhY19xKSB7
+CisgICAgICAgICAgICBuID0gLW4gLSAxOworICAgICAgICAgICAgZnJhY19xID0gNCAtIGZyYWNf
+cTsKKyAgICAgICAgfSBlbHNlIHsKKyAgICAgICAgICAgIG4gPSAtbjsKKyAgICAgICAgfQorICAg
+IH0KKwogICAgIHN3aXRjaCAobW9kZSkgewogICAgIGNhc2UgUk5EX1RPX05FQVJFU1RfRVZFTjoK
+LSAgICAgICAgaW5jcmVtZW50ID0gKHF1YXJ0ZXJzICYgMykgPj0gKChxdWFydGVycyA+PiAyICYg
+MSkgPyAyIDogMyk7CisgICAgICAgIGluY3JlbWVudCA9IGZyYWNfcSA+PSAoKG4gJiAxKSA/IDIg
+OiAzKTsKICAgICAgICAgYnJlYWs7CiAgICAgY2FzZSBSTkRfVE9fWkVSTzoKICAgICAgICAgaW5j
+cmVtZW50ID0gZmFsc2U7CiAgICAgICAgIGJyZWFrOwogICAgIGNhc2UgUk5EX1RPV0FSRFNfTkVH
+X0lORjoKLSAgICAgICAgaW5jcmVtZW50ID0gcGFydHMuc2lnbiAmJiAocXVhcnRlcnMgJiAzKTsK
+KyAgICAgICAgaW5jcmVtZW50ID0gcGFydHMuc2lnbiAmJiBmcmFjX3E7CiAgICAgICAgIGJyZWFr
+OwogICAgIGNhc2UgUk5EX1RPV0FSRFNfUE9TX0lORjoKLSAgICAgICAgaW5jcmVtZW50ID0gIXBh
+cnRzLnNpZ24gJiYgKHF1YXJ0ZXJzICYgMyk7CisgICAgICAgIGluY3JlbWVudCA9ICFwYXJ0cy5z
+aWduICYmIGZyYWNfcTsKICAgICAgICAgYnJlYWs7CiAgICAgZGVmYXVsdDoKICAgICAgICAgZ19h
+c3NlcnRfbm90X3JlYWNoZWQoKTsKICAgICB9CiAKLSAgICBycTEgPSAocXVhcnRlcnMgPj4gMikg
+KiA4ICsgaW5jcmVtZW50ICogNCArCi0gICAgICAgICAgKGluY3JlbWVudCBeICgocXVhcnRlcnMg
+JiAzKSAhPSAwKSkgKiAyICsgMTsKLSAgICBldmVuID0gKHJxMSA+PiAzKSAmIH5VSU5UNjRfQygx
+KTsKKyAgICAvKgorICAgICAqIEluIGVpZ2h0aHMgb2YgdGhlIEwgYml0OiB0aGUgaW50ZWdlciwg
+dGhlIFIgYW5kIFEgYml0cyAoUiBpcyBhCisgICAgICogaGFsZiBhbmQgUSBpcyBhIHF1YXJ0ZXIp
+IGFuZCB0aGUgc3RpY2t5IGVpZ2h0aC4KKyAgICAgKi8KKyAgICBycTEgPSBuICogOCArIGluY3Jl
+bWVudCAqIDQgKyAoaW5jcmVtZW50IF4gKGZyYWNfcSAhPSAwKSkgKiAyICsgMTsKKyAgICBpZiAo
+ZGVmZXJyZWRfc2lnbikgeworICAgICAgICBycTEgPSAtcnExOworICAgIH0KKyAgICBldmVuID0g
+cnExID4+IDM7CisgICAgZXZlbiAtPSBldmVuICYgMTsKICAgICBycTEgLT0gZXZlbiAqIDggKyAx
+OwogICAgIHNpZyA9IGV2ZW4gPj4gMTsKICAgICBscmVxIHw9IChycTEgPj4gMykgPyBMUkVRX0wg
+OiAwOwogICAgIGxyZXEgfD0gKChycTEgPj4gMikgJiAxKSA/IExSRVFfUiA6IDA7CiAgICAgbHJl
+cSB8PSAoKHJxMSA+PiAxKSAmIDEpID8gTFJFUV9RIDogMDsKIAotICAgIGlmIChwYXJ0cy5zaWdu
+KSB7Ci0gICAgICAgIHNpZyA9IH5zaWc7Ci0gICAgICAgIGxyZXEgPSBuZWdhdGVfbHJlcShscmVx
+KTsKLSAgICB9Ci0gICAgaWYgKGRlZmVycmVkX3NpZ24pIHsKLSAgICAgICAgbHJlcSA9IG5lZ2F0
+ZV9scmVxKGxyZXEpOwotICAgIH0KLQogICAgIHJldHVybiBxZmxvYXRfcGFja19leHQoc2l6ZSwg
+c2lnLCBleHAgKyBiaWFzLCBscmVxKTsKIH0KIApkaWZmIC0tZ2l0IGEvdGVzdHMvdGNnL2hleGFn
+b24vcWZsb2F0X2V4dC5jIGIvdGVzdHMvdGNnL2hleGFnb24vcWZsb2F0X2V4dC5jCmluZGV4IDMx
+ODFjM2NkMThjLi43MGJmODQxM2Q0YSAxMDA2NDQKLS0tIGEvdGVzdHMvdGNnL2hleGFnb24vcWZs
+b2F0X2V4dC5jCisrKyBiL3Rlc3RzL3RjZy9oZXhhZ29uL3FmbG9hdF9leHQuYwpAQCAtMiw4ICsy
+LDkgQEAKICAqIFJlc3VsdHMgb2YgdGhlIFFGbG9hdCBhcml0aG1ldGljIG9mIHY3OSBhbmQgbGF0
+ZXIsIHdob3NlIHFmMzIgYW5kIHFmMTYKICAqIHZhbHVlcyBjYXJyeSBleHRlbnNpb24gYml0cyB0
+aGF0IG1ha2UgdGhlaXIgcm91bmRpbmcgZXhhY3QuCiAgKgotICogVGhlIGNhc2VzIGNoZWNrIHRo
+ZSBzaWduIGFuZCB0aGUgZXhwb25lbnQgb2YgYSB6ZXJvLiAgVGhlIHRlc3QgbXVzdCBiZSBydW4K
+LSAqIG9uIGEgdjc5IG9yIGxhdGVyIENQVTogdGhlIHJlc3VsdHMgb2YgdGhlIGVhcmxpZXIgb25l
+cyBkaWZmZXIuCisgKiBUaGUgY2FzZXMgY2hlY2sgdGhlIHNpZ24gb2YgYSB6ZXJvLCB0aGUgZXhw
+b25lbnQgb2YgYSB6ZXJvIGFuZCB0aGUgcm91bmRpbmcKKyAqIG9mIGFuIGV4YWN0IG5lZ2F0aXZl
+IHJlc3VsdC4gIFRoZSB0ZXN0IG11c3QgYmUgcnVuIG9uIGEgdjc5IG9yIGxhdGVyIENQVToKKyAq
+IHRoZSByZXN1bHRzIG9mIHRoZSBlYXJsaWVyIG9uZXMgZGlmZmVyLgogICoKICAqIENvcHlyaWdo
+dCAoYykgUXVhbGNvbW0gVGVjaG5vbG9naWVzLCBJbmMuIGFuZC9vciBpdHMgc3Vic2lkaWFyaWVz
+LgogICogU1BEWC1MaWNlbnNlLUlkZW50aWZpZXI6IEdQTC0yLjAtb3ItbGF0ZXIKQEAgLTEwNyw2
+ICsxMDgsOCBAQCBzdGF0aWMgY29uc3Qgc3RydWN0IHsKICAgICBpbnQgb3A7CiAgICAgdWludDMy
+X3QgYSwgYiwgZXhwZWN0OwogfSBzZl9jYXNlc1tdID0geworICAgIHsgMiwgMHgzZjgwMDAwMCwg
+MHhiZjgwMDAwMCwgMHhiZjgwMDAwMCB9LAorICAgIHsgMiwgMHhiZjgwMDAwMCwgMHhiZjgwMDAw
+MCwgMHgzZjgwMDAwMCB9LAogICAgIHsgMCwgMHg4MDAwMDAwMCwgMHg4MDAwMDAwMCwgMHg4MDAw
+MDAwMCB9LAogICAgIHsgMCwgMHgzZjgwMDAwMCwgMHhiZjgwMDAwMCwgMHgwMDAwMDAwMCB9LAog
+ICAgIHsgMSwgMHgzZjgwMDAwMCwgMHgzZjgwMDAwMCwgMHgwMDAwMDAwMCB9LApAQCAtMTE0LDE5
+ICsxMTcsMzggQEAgc3RhdGljIGNvbnN0IHN0cnVjdCB7CiAgICAgeyAyLCAweDAwMDAwMDAwLCAw
+eGJmODAwMDAwLCAweDgwMDAwMDAwIH0sCiAgICAgeyAyLCAweDAwMDAwMDAwLCAweDNmODAwMDAw
+LCAweDAwMDAwMDAwIH0sCiAgICAgeyAyLCAweDgwMDAwMDAwLCAweGJmODAwMDAwLCAweDAwMDAw
+MDAwIH0sCisgICAgeyAwLCAweDNmODAwMDAwLCAweGMwMDAwMDAwLCAweGJmODAwMDAwIH0sCisg
+ICAgeyAwLCAweGMwMDAwMDAwLCAweDAwMDAwMDAwLCAweGMwMDAwMDAwIH0sCisgICAgeyAzLCAw
+eGJmODAwMDAwLCAweDNmODAwMDAwLCAweGMwMDAwMDAwIH0sCisgICAgeyA0LCAweGMwMTlmN2Rk
+LCAweDgwMDAwMDAwLCAweGMwMTlmN2RkIH0sCisgICAgeyA1LCAweGJmNzc4ODA1LCAweDgwMDVh
+OGI3LCAweDNmNmY1N2MyIH0sCisgICAgeyAwLCAweDNlODdhZDMwLCAweDAwNTE2M2ZlLCAweDNl
+ODdhZDMwIH0sCisgICAgeyA1LCAweDgwN2QwMzlmLCAweGJmMTAyOTVkLCAweGJlYTI1ZDFmIH0s
+CisgICAgeyAzLCAweDAwNjFhNTk4LCAweDNlODBjZjAwLCAweDAwN2EzNjc4IH0sCisgICAgeyAx
+LCAweDAwNDU0NWRhLCAweDNlNDkyZWRiLCAweGJlNDkyZWRiIH0sCisgICAgeyAwLCAweDgwMzVl
+NTViLCAweDNlOTQ1NjM2LCAweDNlOTQ1NjM2IH0sCisgICAgeyAyLCAweDAwODAwMDAwLCAweGJm
+ODAwMDAwLCAweDgwODAwMDAwIH0sCisgICAgeyAxLCAweGJmODAwMDAwLCAweDgwMDAwMDAwLCAw
+eGJmODAwMDAwIH0sCiB9OwogCiBzdGF0aWMgY29uc3Qgc3RydWN0IHsKICAgICBpbnQgb3A7CiAg
+ICAgdWludDE2X3QgYSwgYiwgZXhwZWN0OwogfSBoZl9jYXNlc1tdID0geworICAgIHsgMiwgMHgz
+YzAwLCAweGJjMDAsIDB4YmMwMCB9LAogICAgIHsgMCwgMHg4MDAwLCAweDgwMDAsIDB4ODAwMCB9
+LAogICAgIHsgMCwgMHgzYzAwLCAweGJjMDAsIDB4MDAwMCB9LAogICAgIHsgMiwgMHgwMDAwLCAw
+eGJjMDAsIDB4ODAwMCB9LAogICAgIHsgMiwgMHgwMDAwLCAweDNjMDAsIDB4MDAwMCB9LAorICAg
+IHsgMCwgMHg4MDAxLCAweDgwMDEsIDB4ODAwMiB9LAogICAgIHsgMCwgMHgwMDAxLCAweDgwMDEs
+IDB4MDAwMCB9LAorICAgIHsgMCwgMHhjMDAwLCAweDAwMDAsIDB4YzAwMCB9LAorICAgIHsgMSwg
+MHhiMDAwLCAweDAwMDAsIDB4YjAwMCB9LAorICAgIHsgMCwgMHg4NDAwLCAweGJjMDAsIDB4YmMw
+MCB9LAogICAgIHsgMywgMHhjMDAwLCAweDgwMDAsIDB4YzAwMCB9LAorICAgIHsgNSwgMHhjMDAw
+LCAweDgwMDAsIDB4NDQwMCB9LAogICAgIHsgMiwgMHg4MDAwLCAweGJjMDAsIDB4MDAwMCB9LAor
+ICAgIHsgNCwgMHhiYzAwLCAweDgwMDAsIDB4YmMwMCB9LAogICAgIHsgMSwgMHg4MDAwLCAweDAw
+MDAsIDB4ODAwMCB9LAogfTsKIApkaWZmIC0tZ2l0IGEvdGVzdHMvdGNnL2hleGFnb24vcWZsb2F0
+X3Y4MS5jIGIvdGVzdHMvdGNnL2hleGFnb24vcWZsb2F0X3Y4MS5jCmluZGV4IGQ3ZGI2Y2NlZmU5
+Li4zOTA3OTI1Y2ExZCAxMDA2NDQKLS0tIGEvdGVzdHMvdGNnL2hleGFnb24vcWZsb2F0X3Y4MS5j
+CisrKyBiL3Rlc3RzL3RjZy9oZXhhZ29uL3FmbG9hdF92ODEuYwpAQCAtNjEsNyArNjEsNyBAQCBz
+dGF0aWMgdm9pZCB0ZXN0X3FmMTYodm9pZCkKICAgICBleHBlY3RfaCgwLCAweDQyMDApOwogICAg
+IGV4cGVjdF9oKDEsIDB4M2MwMCk7CiAgICAgZXhwZWN0X2goMiwgMHg0MDAwKTsKLSAgICBleHBl
+Y3RfaCgzLCAweGMwMDIpOworICAgIGV4cGVjdF9oKDMsIDB4YzAwMCk7CiAgICAgY2hlY2tfb3V0
+cHV0X2goX19MSU5FX18sIDQpOwogfQogCkBAIC0yMTcsMTEgKzIxNywxNzMgQEAgc3RhdGljIHZv
+aWQgdGVzdF92Y29udl9mOF9xZjE2KHZvaWQpCiAgICAgfQogfQogCitlbnVtIHsgUU9QX0FERCwg
+UU9QX1NVQiwgUU9QX01QWSB9OworCitzdGF0aWMgSFZYX1ZlY3RvciBxZjE2X29wKGludCBvcCwg
+SFZYX1ZlY3RvciBhLCBIVlhfVmVjdG9yIGIpCit7CisgICAgc3dpdGNoIChvcCkgeworICAgIGNh
+c2UgUU9QX0FERDoKKyAgICAgICAgcmV0dXJuIFE2X1ZoZl9lcXVhbHNfVnFmMTYoUTZfVnFmMTZf
+dmFkZF9WaGZWaGYoYSwgYikpOworICAgIGNhc2UgUU9QX1NVQjoKKyAgICAgICAgcmV0dXJuIFE2
+X1ZoZl9lcXVhbHNfVnFmMTYoUTZfVnFmMTZfdnN1Yl9WaGZWaGYoYSwgYikpOworICAgIGRlZmF1
+bHQ6CisgICAgICAgIHJldHVybiBRNl9WaGZfZXF1YWxzX1ZxZjE2KFE2X1ZxZjE2X3ZtcHlfVmhm
+VmhmKGEsIGIpKTsKKyAgICB9Cit9CisKK3N0YXRpYyBIVlhfVmVjdG9yIHFmMzJfb3AoaW50IG9w
+LCBIVlhfVmVjdG9yIGEsIEhWWF9WZWN0b3IgYikKK3sKKyAgICBzd2l0Y2ggKG9wKSB7CisgICAg
+Y2FzZSBRT1BfQUREOgorICAgICAgICByZXR1cm4gUTZfVnNmX2VxdWFsc19WcWYzMihRNl9WcWYz
+Ml92YWRkX1ZzZlZzZihhLCBiKSk7CisgICAgY2FzZSBRT1BfU1VCOgorICAgICAgICByZXR1cm4g
+UTZfVnNmX2VxdWFsc19WcWYzMihRNl9WcWYzMl92c3ViX1ZzZlZzZihhLCBiKSk7CisgICAgZGVm
+YXVsdDoKKyAgICAgICAgcmV0dXJuIFE2X1ZzZl9lcXVhbHNfVnFmMzIoUTZfVnFmMzJfdm1weV9W
+c2ZWc2YoYSwgYikpOworICAgIH0KK30KKworLyoKKyAqIFplcm8gcmVzdWx0cyBhbmQgbmVnYXRp
+dmUgcmVzdWx0cywgdGhlIGZvcm1lciB3aXRoIHRoZSBzaWduIHRoYXQgYQorICogbmVnYXRpdmUg
+b3BlcmFuZCBnaXZlcyB0aGVtLCBhbmQgdGhlIGxhdHRlciB3aXRoIHRoZSBmcmFjdGlvbiBiaXRz
+IHRoYXQKKyAqIGEgbmVnYXRpdmUgbnVtYmVyIGNhcnJpZXMuCisgKi8KK3N0YXRpYyB2b2lkIHRl
+c3RfcWZfemVyb19uZWdhdGl2ZSh2b2lkKQoreworICAgIHN0YXRpYyBjb25zdCBzdHJ1Y3Qgewor
+ICAgICAgICBpbnQgb3A7CisgICAgICAgIHVpbnQxNl90IGEsIGIsIHJlc3VsdDsKKyAgICB9IGhm
+X2Nhc2VzW10gPSB7CisgICAgICAgIHsgUU9QX0FERCwgMHgzYzAwLCAweGJjMDAsIDB4MDAwMCB9
+LAorICAgICAgICB7IFFPUF9BREQsIDB4MDAwMCwgMHgwMDAwLCAweDAwMDAgfSwKKyAgICAgICAg
+eyBRT1BfQURELCAweDgwMDAsIDB4ODAwMCwgMHg4MDAwIH0sCisgICAgICAgIHsgUU9QX1NVQiwg
+MHgzYzAwLCAweDNjMDAsIDB4MDAwMCB9LAorICAgICAgICB7IFFPUF9TVUIsIDB4ODAwMCwgMHgw
+MDAwLCAweDgwMDAgfSwKKyAgICAgICAgeyBRT1BfTVBZLCAweDAwMDAsIDB4M2MwMCwgMHgwMDAw
+IH0sCisgICAgICAgIHsgUU9QX01QWSwgMHg4MDAwLCAweDNjMDAsIDB4ODAwMCB9LAorICAgICAg
+ICB7IFFPUF9NUFksIDB4MDAwMCwgMHhiYzAwLCAweDgwMDAgfSwKKyAgICAgICAgeyBRT1BfTVBZ
+LCAweDgwMDAsIDB4YmMwMCwgMHgwMDAwIH0sCisgICAgICAgIHsgUU9QX01QWSwgMHhiYzAwLCAw
+eDNjMDAsIDB4YmMwMCB9LAorICAgICAgICB7IFFPUF9NUFksIDB4YmQwMCwgMHgzYzAwLCAweGJk
+MDAgfSwKKyAgICAgICAgeyBRT1BfTVBZLCAweGJjMDEsIDB4M2MwMywgMHhiYzA0IH0sCisgICAg
+ICAgIHsgUU9QX0FERCwgMHhiYzAxLCAweGJjMDMsIDB4YzAwMiB9LAorICAgIH07CisgICAgc3Rh
+dGljIGNvbnN0IHN0cnVjdCB7CisgICAgICAgIGludCBvcDsKKyAgICAgICAgdWludDMyX3QgYSwg
+YiwgcmVzdWx0OworICAgIH0gc2ZfY2FzZXNbXSA9IHsKKyAgICAgICAgeyBRT1BfQURELCAweDNm
+ODAwMDAwLCAweGJmODAwMDAwLCAweDAwMDAwMDAwIH0sCisgICAgICAgIHsgUU9QX0FERCwgMHg4
+MDAwMDAwMCwgMHg4MDAwMDAwMCwgMHg4MDAwMDAwMCB9LAorICAgICAgICB7IFFPUF9NUFksIDB4
+ODAwMDAwMDAsIDB4M2Y4MDAwMDAsIDB4ODAwMDAwMDAgfSwKKyAgICAgICAgeyBRT1BfTVBZLCAw
+eGJmODAwMDAwLCAweDNmODAwMDAwLCAweGJmODAwMDAwIH0sCisgICAgfTsKKworICAgIGZvciAo
+aW50IGkgPSAwOyBpIDwgQVJSQVlfU0laRShoZl9jYXNlcyk7IGkrKykgeworICAgICAgICBIVlhf
+VmVjdG9yIHJlc3VsdCA9IHFmMTZfb3AoaGZfY2FzZXNbaV0ub3AsCisgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICBRNl9WaF92c3BsYXRfUihoZl9jYXNlc1tpXS5hKSwKKyAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFE2X1ZoX3ZzcGxhdF9SKGhmX2Nhc2VzW2ld
+LmIpKTsKKworICAgICAgICBtZW1jcHkob3V0cHV0LCAmcmVzdWx0LCBzaXplb2YocmVzdWx0KSk7
+CisgICAgICAgIGV4cGVjdF9oKDAsIGhmX2Nhc2VzW2ldLnJlc3VsdCk7CisgICAgICAgIGNoZWNr
+X291dHB1dF9oKF9fTElORV9fLCAxKTsKKyAgICB9CisgICAgZm9yIChpbnQgaSA9IDA7IGkgPCBB
+UlJBWV9TSVpFKHNmX2Nhc2VzKTsgaSsrKSB7CisgICAgICAgIEhWWF9WZWN0b3IgcmVzdWx0ID0g
+cWYzMl9vcChzZl9jYXNlc1tpXS5vcCwKKyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgIFE2X1ZfdnNwbGF0X1Ioc2ZfY2FzZXNbaV0uYSksCisgICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICBRNl9WX3ZzcGxhdF9SKHNmX2Nhc2VzW2ldLmIpKTsKKworICAgICAgICBt
+ZW1jcHkob3V0cHV0LCAmcmVzdWx0LCBzaXplb2YocmVzdWx0KSk7CisgICAgICAgIGV4cGVjdF93
+KDAsIHNmX2Nhc2VzW2ldLnJlc3VsdCk7CisgICAgICAgIGNoZWNrX291dHB1dF93KF9fTElORV9f
+LCAxKTsKKyAgICB9Cit9CisKKy8qCisgKiBUaGUgc2lnbmlmaWNhbmQgYW5kIGV4dGVuc2lvbiBi
+aXRzIG9mIG5lZ2F0aXZlIHJlc3VsdHMuICBUaGUgcWYgdmFsdWVzCisgKiBhcmUgY2hlY2tlZCBh
+cyB0aGV5J3JlIHN0b3JlZCwgYW5kIG5vdCBvbmx5IGFmdGVyIGNvbnZlcnRpbmcgYmFjayB0byBh
+biBJRUVFCisgKiBmb3JtYXQuCisgKi8KK3N0YXRpYyB2b2lkIHRlc3RfcWZfZW5jb2Rpbmcodm9p
+ZCkKK3sKKyAgICBzdGF0aWMgY29uc3Qgc3RydWN0IHsKKyAgICAgICAgaW50IG9wOworICAgICAg
+ICB1aW50MTZfdCBhLCBiLCBxZjsKKyAgICB9IGhmX2Nhc2VzW10gPSB7CisgICAgICAgIHsgUU9Q
+X0FERCwgMHg4NDAwLCAweDAwMDAsIDB4YzAwMSB9LAorICAgICAgICB7IFFPUF9BREQsIDB4YzAw
+MCwgMHgxNTlhLCAweDgwMGYgfSwKKyAgICAgICAgeyBRT1BfQURELCAweDAwMDEsIDB4MDAwMCwg
+MHgwMDAxIH0sCisgICAgICAgIHsgUU9QX0FERCwgMHg4MDAxLCAweDAwMDAsIDB4ZmZlMSB9LAor
+ICAgICAgICB7IFFPUF9BREQsIDB4YmMwMSwgMHgzYzAzLCAweDAwMmYgfSwKKyAgICAgICAgeyBR
+T1BfQURELCAweDNjMDEsIDB4YmMwMywgMHhmZmVmIH0sCisgICAgICAgIHsgUU9QX0FERCwgMHhi
+YzAxLCAweGJjMDMsIDB4YmZkMCB9LAorICAgICAgICB7IFFPUF9BREQsIDB4M2MwMCwgMHhiYzAw
+LCAweDAwMGYgfSwKKyAgICAgICAgeyBRT1BfQURELCAweDgwMDAsIDB4ODAwMCwgMHhmZmUxIH0s
+CisgICAgICAgIHsgUU9QX1NVQiwgMHhiYzAwLCAweGJjMDAsIDB4MDAwZiB9LAorICAgICAgICB7
+IFFPUF9TVUIsIDB4ODAwMCwgMHgwMDAwLCAweGZmZTEgfSwKKyAgICAgICAgeyBRT1BfTVBZLCAw
+eGJjMDAsIDB4M2MwMCwgMHhiZmVmIH0sCisgICAgICAgIHsgUU9QX01QWSwgMHhiYzAxLCAweDNj
+MDMsIDB4YmZhZiB9LAorICAgICAgICB7IFFPUF9NUFksIDB4MDAwMSwgMHhkYzAwLCAweGZmZTkg
+fSwKKyAgICB9OworICAgIHN0YXRpYyBjb25zdCBzdHJ1Y3QgeworICAgICAgICBpbnQgb3A7Cisg
+ICAgICAgIHVpbnQzMl90IGEsIGIsIHFmOworICAgIH0gc2ZfY2FzZXNbXSA9IHsKKyAgICAgICAg
+eyBRT1BfQURELCAweDgwMDAwMDAxLCAweDAwMDAwMDAwLCAweGZmZmZmZjAxIH0sCisgICAgICAg
+IHsgUU9QX0FERCwgMHhiZjgwMDAwMCwgMHgzZjgwMDAwMSwgMHgwMDAwMDA3ZiB9LAorICAgICAg
+ICB7IFFPUF9TVUIsIDB4YmY4MDAwMDAsIDB4YmY4MDAwMDAsIDB4MDAwMDAwN2YgfSwKKyAgICAg
+ICAgeyBRT1BfTVBZLCAweGJmODAwMDAwLCAweDNmODAwMDAwLCAweGJmZmZmZjdmIH0sCisgICAg
+ICAgIHsgUU9QX01QWSwgMHhiZjgwMDAwMSwgMHgzZjgwMDAwMywgMHhiZmZmZmQ3ZiB9LAorICAg
+IH07CisKKyAgICBmb3IgKGludCBpID0gMDsgaSA8IEFSUkFZX1NJWkUoaGZfY2FzZXMpOyBpKysp
+IHsKKyAgICAgICAgSFZYX1ZlY3RvciBhID0gUTZfVmhfdnNwbGF0X1IoaGZfY2FzZXNbaV0uYSk7
+CisgICAgICAgIEhWWF9WZWN0b3IgYiA9IFE2X1ZoX3ZzcGxhdF9SKGhmX2Nhc2VzW2ldLmIpOwor
+ICAgICAgICBIVlhfVmVjdG9yIHFmOworCisgICAgICAgIHN3aXRjaCAoaGZfY2FzZXNbaV0ub3Ap
+IHsKKyAgICAgICAgY2FzZSBRT1BfQUREOgorICAgICAgICAgICAgcWYgPSBRNl9WcWYxNl92YWRk
+X1ZoZlZoZihhLCBiKTsKKyAgICAgICAgICAgIGJyZWFrOworICAgICAgICBjYXNlIFFPUF9TVUI6
+CisgICAgICAgICAgICBxZiA9IFE2X1ZxZjE2X3ZzdWJfVmhmVmhmKGEsIGIpOworICAgICAgICAg
+ICAgYnJlYWs7CisgICAgICAgIGRlZmF1bHQ6CisgICAgICAgICAgICBxZiA9IFE2X1ZxZjE2X3Zt
+cHlfVmhmVmhmKGEsIGIpOworICAgICAgICAgICAgYnJlYWs7CisgICAgICAgIH0KKyAgICAgICAg
+bWVtY3B5KG91dHB1dCwgJnFmLCBzaXplb2YocWYpKTsKKyAgICAgICAgZXhwZWN0X2goMCwgaGZf
+Y2FzZXNbaV0ucWYpOworICAgICAgICBjaGVja19vdXRwdXRfaChfX0xJTkVfXywgMSk7CisgICAg
+fQorICAgIGZvciAoaW50IGkgPSAwOyBpIDwgQVJSQVlfU0laRShzZl9jYXNlcyk7IGkrKykgewor
+ICAgICAgICBIVlhfVmVjdG9yIGEgPSBRNl9WX3ZzcGxhdF9SKHNmX2Nhc2VzW2ldLmEpOworICAg
+ICAgICBIVlhfVmVjdG9yIGIgPSBRNl9WX3ZzcGxhdF9SKHNmX2Nhc2VzW2ldLmIpOworICAgICAg
+ICBIVlhfVmVjdG9yIHFmOworCisgICAgICAgIHN3aXRjaCAoc2ZfY2FzZXNbaV0ub3ApIHsKKyAg
+ICAgICAgY2FzZSBRT1BfQUREOgorICAgICAgICAgICAgcWYgPSBRNl9WcWYzMl92YWRkX1ZzZlZz
+ZihhLCBiKTsKKyAgICAgICAgICAgIGJyZWFrOworICAgICAgICBjYXNlIFFPUF9TVUI6CisgICAg
+ICAgICAgICBxZiA9IFE2X1ZxZjMyX3ZzdWJfVnNmVnNmKGEsIGIpOworICAgICAgICAgICAgYnJl
+YWs7CisgICAgICAgIGRlZmF1bHQ6CisgICAgICAgICAgICBxZiA9IFE2X1ZxZjMyX3ZtcHlfVnNm
+VnNmKGEsIGIpOworICAgICAgICAgICAgYnJlYWs7CisgICAgICAgIH0KKyAgICAgICAgbWVtY3B5
+KG91dHB1dCwgJnFmLCBzaXplb2YocWYpKTsKKyAgICAgICAgZXhwZWN0X3coMCwgc2ZfY2FzZXNb
+aV0ucWYpOworICAgICAgICBjaGVja19vdXRwdXRfdyhfX0xJTkVfXywgMSk7CisgICAgfQorfQor
+CiBpbnQgbWFpbigpCiB7CiAgICAgdGVzdF9xZjE2KCk7CiAgICAgdGVzdF9xZjMyKCk7CiAgICAg
+dGVzdF9xZjMyX2JmX2NvbnZlcnNpb24oKTsKKyAgICB0ZXN0X3FmX3plcm9fbmVnYXRpdmUoKTsK
+KyAgICB0ZXN0X3FmX2VuY29kaW5nKCk7CiAgICAgdGVzdF92Y29udl9xZjE2X2Y4KCk7CiAgICAg
+dGVzdF92Y29udl9mOF9xZjE2KCk7CiAKLS0gCjIuMzQuMQoK
 
