@@ -1,96 +1,74 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95CBA606A31D
-	for <qemu-devel@archiver.kernel.org>; Sun, 13 Dec 2026 14:31:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A513D606A31D
+	for <qemu-devel@archiver.kernel.org>; Sun, 13 Dec 2026 14:39:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (4096-bit key) header.d=ilande.co.uk header.i=@ilande.co.uk header.a=rsa-sha256 header.s=20220518 header.b=K8IjA71M
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ajkpqfmN
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xckbZ-0000yl-29; Sun, 13 Dec 2026 09:31:17 -0500
+	id 1xckj4-0002pd-IV; Sun, 13 Dec 2026 09:38:58 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mark.cave-ayland@ilande.co.uk>)
- id 1xckb5-0000x7-Bj; Sun, 13 Dec 2026 09:30:44 -0500
-Received: from mail.ilande.co.uk ([2001:41c9:1:41f::167])
+ (Exim 4.90_1) (envelope-from <yi.l.liu@intel.com>)
+ id 1xckj1-0002oz-Bh
+ for qemu-devel@nongnu.org; Sun, 13 Dec 2026 09:38:55 -0500
+Received: from mgamail.intel.com ([192.198.163.9])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mark.cave-ayland@ilande.co.uk>)
- id 1xckb3-0003tE-Iz; Sun, 13 Dec 2026 09:30:43 -0500
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=ilande.co.uk; s=20220518; h=Subject:Content-Transfer-Encoding:Content-Type:
- In-Reply-To:From:References:Cc:To:MIME-Version:Date:Message-ID:Sender:
- Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
- :Resent-To:Resent-Cc:Resent-Message-ID;
- bh=jIytKkjSqeV1EvsXhOUVIwsA3oKX6ox4GKo7z2IjI3I=; b=K8IjA71McWgFbEEvUxcTbLXiXk
- +9oK8LQc36bqQZnoXgg+VWACZoO2c7jnaayiMJTZWPtOufmixa2kErNWN6/pvKnO90KhTbDW0hG6C
- WcSyCFqlh8BpV+FnFX5LBqjVW3Yj7YQgZjm3ArZSAHoDAa7xl745AtSAc6ibjrvI15mE0f5E+DOB7
- 0bvpq/FdqwBOGPH7VNwGJ7vgJZWujJhFSJO9LfEXxT1bwCETAHA1Ixnb3OrtfzXOneroKbBVCWppP
- tHKGOzkx9ksXvU+9kITRbYBZOtodIGSWwdRgLnnTQ4J0sU0LeNH7v5Wlg4uS0loPz4yCzXqi/Gd+I
- F4T852fEANOJ1X26TRUTH6wwsqtHdcxYlIKGhVcTnzHO2tFywwtVI4IRuzBo37o92pONHZKfwIyG+
- VE8jhCxyWS7sh4OW0K7RzNUuih3uyHnfQwKPT1WZd7H/I/xDPx/OE9mZAZRU/iZxCvnBHzRW0Ka/Z
- 7eA2As0tpdb4Yz+ZLTetNtAUEpZXF52xK4V3BYJTZCrJVz2342SnmlBQvJBeeZ8mXKK2iQDfroq+G
- /3BJirv9NFiei9USF3EWaD6Cdw6fAteCdyCzveNkwM07xng5u14hwPsL27xXBRkIdHbFL0sadmdBJ
- 0H0DSs1sS8YFD54Pps3egL8GjWbaVP5ABS21di4aA=;
-Received: from [217.155.175.48] (helo=[10.8.0.6])
- by mail.ilande.co.uk with esmtpsa (TLS1.3) tls
- TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 (Exim 4.94.2)
- (envelope-from <mark.cave-ayland@ilande.co.uk>)
- id 1xcka3-00CXdd-SS; Sun, 13 Dec 2026 14:29:40 +0000
-Message-ID: <55f751f1-d46a-485f-84fb-01616954c000@ilande.co.uk>
-Date: Sun, 13 Dec 2026 14:30:36 +0000
+ (Exim 4.90_1) (envelope-from <yi.l.liu@intel.com>)
+ id 1xckiz-0000OX-Qg
+ for qemu-devel@nongnu.org; Sun, 13 Dec 2026 09:38:55 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797172733; x=1828708733;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=FBhPLgJTL06u72PLadh7kswoU5xAvpR9x5QsnUs9JRM=;
+ b=ajkpqfmNSkvvXNsaErlOZ8adA7o14rJQJ2xO7TWH1oU2k1+Rvn6rpLMc
+ GTDPLJFu/fOktxHIXzjfodRRSSU/gQGN0anRZOGTajPxf0VSfQMQIxbbD
+ EKhwIA5C8jplIETJ/38e1q+cDjEU3ME2yZtHduL4D3A3I6AiaJVvdsY5B
+ vOszvSvZSyxk8Y3ind6U5AkYeiUwo/+IQhJz3Zz7bmV/Nbt7QrnfLkF5a
+ nmDgBxEkGXTNlp9OvsBnKcY/q5CRfyh+TIDpGUKkyUtob1elYSocTsavj
+ oGzi9s0nqNJn8MkNOSkyP/X7+e++eXgMGaD/wzR0N1acZtSU1wMh/0ht9 g==;
+X-CSE-ConnectionGUID: 7hb5AK7pQuipO7mzcjNuXA==
+X-CSE-MsgGUID: KDaH0sbiQT67YQVM5XE4Rg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6083250"
+X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
+   d="scan'208";a="6083250"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+ by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 13 Dec 2026 06:38:46 -0800
+X-CSE-ConnectionGUID: MFR8uvvmQXy6nS+wF3JrIg==
+X-CSE-MsgGUID: I9/ONUybQnuO+LBa9VQ3IQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="16334252"
+Received: from 984fee00a4c6.jf.intel.com ([10.165.58.231])
+ by orviesa006.jf.intel.com with ESMTP; 13 Dec 2026 06:38:47 -0800
+From: Yi Liu <yi.l.liu@intel.com>
+To: qemu-devel@nongnu.org
+Cc: mst@redhat.com, jasowangio@gmail.com, yi.l.liu@intel.com,
+ clement.mathieu--drif@bull.com, zhenzhong.duan@intel.com
+Subject: [PATCH 1/2] intel_iommu: Treat the PS bit of PDP level as reserved if
+ no FS1GP support
+Date: Sun, 13 Dec 2026 07:36:38 -0700
+Message-ID: <20261213143639.60795-2-yi.l.liu@intel.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261213143639.60795-1-yi.l.liu@intel.com>
+References: <20261213143639.60795-1-yi.l.liu@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: Dmitry Pimenov <sun4qemu@gmail.com>, pierrick.bouvier@oss.qualcomm.com
-Cc: qemu-devel@nongnu.org, qemu-trivial@nongnu.org,
- Artyom Tarasenko <atar4qemu@gmail.com>
-References: <20261114162002.1995864-3-sun4qemu@gmail.com>
- <CAAM0arP89Yr1fU5r5KPxLqAGnUt6QAy3uta7Ztoj_jm5CBZaPg@mail.gmail.com>
- <B2788CCD-4F6C-4D7D-867D-02E654E0DB15@gmail.com>
- <E8EF7DEC-99B2-4FD8-BFEB-352A4CA34307@gmail.com>
-Content-Language: en-US
-From: Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>
-Autocrypt: addr=mark.cave-ayland@ilande.co.uk; keydata=
- xsBNBFQJuzwBCADAYvxrwUh1p/PvUlNFwKosVtVHHplgWi5p29t58QlOUkceZG0DBYSNqk93
- 3JzBTbtd4JfFcSupo6MNNOrCzdCbCjZ64ik8ycaUOSzK2tKbeQLEXzXoaDL1Y7vuVO7nL9bG
- E5Ru3wkhCFc7SkoypIoAUqz8EtiB6T89/D9TDEyjdXUacc53R5gu8wEWiMg5MQQuGwzbQy9n
- PFI+mXC7AaEUqBVc2lBQVpAYXkN0EyqNNT12UfDLdxaxaFpUAE2pCa2LTyo5vn5hEW+i3VdN
- PkmjyPvL6DdY03fvC01PyY8zaw+UI94QqjlrDisHpUH40IUPpC/NB0LwzL2aQOMkzT2NABEB
- AAHNME1hcmsgQ2F2ZS1BeWxhbmQgPG1hcmsuY2F2ZS1heWxhbmRAaWxhbmRlLmNvLnVrPsLA
- eAQTAQIAIgUCVAm7PAIbAwYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQW8LFb64PMh9f
- NAgAuc3ObOEY8NbZko72AGrg2tWKdybcMVITxmcor4hb9155o/OWcA4IDbeATR6cfiDL/oxU
- mcmtXVgPqOwtW3NYAKr5g/FrZZ3uluQ2mtNYAyTFeALy8YF7N3yhs7LOcpbFP7tEbkSzoXNG
- z8iYMiYtKwttt40WaheWuRs0ZOLbs6yoczZBDhna3Nj0LA3GpeJKlaV03O4umjKJgACP1c/q
- T2Pkg+FCBHHFP454+waqojHp4OCBo6HyK+8I4wJRa9Z0EFqXIu8lTDYoggeX0Xd6bWeCFHK3
- DhD0/Xi/kegSW33unsp8oVcM4kcFxTkpBgj39dB4KwAUznhTJR0zUHf63M7ATQRUCbs8AQgA
- y7kyevA4bpetM/EjtuqQX4U05MBhEz/2SFkX6IaGtTG2NNw5wbcAfhOIuNNBYbw6ExuaJ3um
- 2uLseHnudmvN4VSJ5Hfbd8rhqoMmmO71szgT/ZD9MEe2KHzBdmhmhxJdp+zQNivy215j6H27
- 14mbC2dia7ktwP1rxPIX1OOfQwPuqlkmYPuVwZP19S4EYnCELOrnJ0m56tZLn5Zj+1jZX9Co
- YbNLMa28qsktYJ4oU4jtn6V79H+/zpERZAHmH40IRXdR3hA+Ye7iC/ZpWzT2VSDlPbGY9Yja
- Sp7w2347L5G+LLbAfaVoejHlfy/msPeehUcuKjAdBLoEhSPYzzdvEQARAQABwsBfBBgBAgAJ
- BQJUCbs8AhsMAAoJEFvCxW+uDzIfabYIAJXmBepHJpvCPiMNEQJNJ2ZSzSjhic84LTMWMbJ+
- opQgr5cb8SPQyyb508fc8b4uD8ejlF/cdbbBNktp3BXsHlO5BrmcABgxSP8HYYNsX0n9kERv
- NMToU0oiBuAaX7O/0K9+BW+3+PGMwiu5ml0cwDqljxfVN0dUBZnQ8kZpLsY+WDrIHmQWjtH+
- Ir6VauZs5Gp25XLrL6bh/SL8aK0BX6y79m5nhfKI1/6qtzHAjtMAjqy8ChPvOqVVVqmGUzFg
- KPsrrIoklWcYHXPyMLj9afispPVR8e0tMKvxzFBWzrWX1mzljbBlnV2n8BIwVXWNbgwpHSsj
- imgcU9TTGC5qd9g=
-In-Reply-To: <E8EF7DEC-99B2-4FD8-BFEB-352A4CA34307@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-SA-Exim-Connect-IP: 217.155.175.48
-X-SA-Exim-Mail-From: mark.cave-ayland@ilande.co.uk
-Subject: Re: [PATCH] docs/system/target-sparc64: mention sun4v-qemu-kit
-X-SA-Exim-Version: 4.2.1 (built Sat, 13 Feb 2021 17:57:42 +0000)
-X-SA-Exim-Scanned: Yes (on mail.ilande.co.uk)
-Received-SPF: pass client-ip=2001:41c9:1:41f::167;
- envelope-from=mark.cave-ayland@ilande.co.uk; helo=mail.ilande.co.uk
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Received-SPF: pass client-ip=192.198.163.9; envelope-from=yi.l.liu@intel.com;
+ helo=mgamail.intel.com
+X-Spam_score_int: -56
+X-Spam_score: -5.7
+X-Spam_bar: -----
+X-Spam_report: (-5.7 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.264,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
+ SPF_NONE=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -102,81 +80,63 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 08/12/2026 14:36, Dmitry Pimenov wrote:
+Per the VT-d spec, the PS bit of a PDP-level First-Stage (FS) paging
+entry is Reserved (must be 0) when the implementation does not support
+First-Stage 1-GByte pages (FS1GP).
 
-> Pierrick, Mark, who should pick up patches for docs/system/target-sparc64.rst ?
-> 
-> If anything is missing, wrong or needs more explanation, please let me know.
-> (Also added qemu-trivial to cc. )
-> 
-> This patch is Acked-by Artyom Tarasenko, Sun4v/niagara maintainer
-> 
-> Regards,
-> Dmitry.
+s->fs1gp already controls whether VTD_CAP_FS1GP is advertised in the
+capability register, but vtd_fspte_nonzero_rsvd() never checked it: a
+guest could set the PS bit at the PDP level and use a 1-GByte page
+even with fs1gp=off. Treat this as a reserved-bit violation.
 
-That's fine, I can queue this along with your other patch when the 12.0 branch opens.
+Fixes: d9d32478ed45 ("intel_iommu: Introduce a property to control FS1GP cap bit setting")
+Signed-off-by: Yi Liu <yi.l.liu@intel.com>
+---
+ hw/i386/intel_iommu.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
->> On 23 Nov 2026, at 10:23, Dmitry Pimenov <sun4qemu@gmail.com> wrote:
->>
->> Pierrick, Mark, a gentle ping,
->>
->> Artyom: thx for your support, I hope the project will be useful for the QEMU community.
->>
->> Regards,
->> Dmitry
->>
->>> On 14 Nov 2026, at 17:31, Artyom Tarasenko <atar4qemu@gmail.com> wrote:
->>>
->>>
->>>
->>> сб, 14 нояб. 2026 г., 17:21 Dmitry Pimenov <sun4qemu@gmail.com>:
->>> This patch adds the reference to sun4v-qemu-kit; it builds the set
->>> of firmware (hypervisor, OpenBoot and binary set of machine descriptions)
->>> for the Niagara machine based on the OpenSPARC source code archive
->>> with some changes and build tests. The kit can be used instead of
->>> S10image/ firmware.
->>>
->>> Signed-off-by: Dmitry Pimenov <sun4qemu@gmail.com>
->>>
->>> Great work, Dmitry! This is really important step towards making OpenBoot really open.
->>>
->>> Acked-by: Artyom Tarasenko <atar4qemu@gmail.com>
->>>
->>> ---
->>>
->>> Artyom, Mark, please look at this project.
->>>
->>> docs/system/target-sparc64.rst | 4 ++++
->>> 1 file changed, 4 insertions(+)
->>>
->>> diff --git a/docs/system/target-sparc64.rst b/docs/system/target-sparc64.rst
->>> index 97e334b930..24d5883cf5 100644
->>> --- a/docs/system/target-sparc64.rst
->>> +++ b/docs/system/target-sparc64.rst
->>> @@ -20,6 +20,10 @@ and is able to boot the disk.s10hw2 Solaris image.
->>>                         -nographic -m 256 \
->>>                         -drive if=pflash,readonly=on,file=/S10image/disk.s10hw2
->>>
->>> +Alternatively, sun4v-qemu-kit https://github.com/unix0cc/sun4v-qemu-kit contains
->>> +a set of components (hypervisor, OpenBoot and machine descriptions) for building
->>> +the Niagara firmware based on the OpenSPARC code.
->>> +
->>> QEMU emulates the following peripherals:
->>>
->>> -  UltraSparc IIi APB PCI Bridge
->>> -- 
->>> 2.43.0
-
-ATB,
-
-Mark.
+diff --git a/hw/i386/intel_iommu.c b/hw/i386/intel_iommu.c
+index 01befad9a5..df2fd6ff0d 100644
+--- a/hw/i386/intel_iommu.c
++++ b/hw/i386/intel_iommu.c
+@@ -1933,7 +1933,8 @@ static bool vtd_try_enable_pt_fast_path(IntelIOMMUState *s,
+ static uint64_t vtd_fpte_rsvd[VTD_FPTE_RSVD_LEN];
+ static uint64_t vtd_fpte_rsvd_large[VTD_FPTE_RSVD_LEN];
+ 
+-static bool vtd_fspte_nonzero_rsvd(uint64_t fspte, uint32_t level)
++static bool vtd_fspte_nonzero_rsvd(IntelIOMMUState *s, uint64_t fspte,
++                                   uint32_t level)
+ {
+     uint64_t rsvd_mask;
+ 
+@@ -1950,6 +1951,10 @@ static bool vtd_fspte_nonzero_rsvd(uint64_t fspte, uint32_t level)
+ 
+     if ((level == VTD_PD_LEVEL || level == VTD_PDP_LEVEL) &&
+         (fspte & VTD_PT_PAGE_SIZE_MASK)) {
++        if (level == VTD_PDP_LEVEL && !s->fs1gp) {
++            return true;
++        }
++
+         /* large page */
+         rsvd_mask = vtd_fpte_rsvd_large[level];
+     } else {
+@@ -2047,7 +2052,7 @@ static int vtd_iova_to_fspte(IntelIOMMUState *s, VTDContextEntry *ce,
+         if (is_write && !(fspte & VTD_FS_RW) && iommu_idx != VTD_IDX_ATS) {
+             return -VTD_FR_SM_WRITE;
+         }
+-        if (vtd_fspte_nonzero_rsvd(fspte, *fspte_level)) {
++        if (vtd_fspte_nonzero_rsvd(s, fspte, *fspte_level)) {
+             error_report_once("%s: detected fspte reserved non-zero "
+                               "iova=0x%" PRIx64 ", level=0x%" PRIx32
+                               "fspte=0x%" PRIx64 ", pasid=0x%" PRIX32 ")",
+-- 
+2.43.0
 
 
