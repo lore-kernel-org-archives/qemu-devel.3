@@ -1,81 +1,81 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8F56606A31D
-	for <qemu-devel@archiver.kernel.org>; Sun, 13 Dec 2026 14:50:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB30B606A31D
+	for <qemu-devel@archiver.kernel.org>; Sun, 13 Dec 2026 14:50:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GFopVKEc
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QB/qSINi
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xcktu-0006dF-34; Sun, 13 Dec 2026 09:50:10 -0500
+	id 1xcktz-0006fj-Nb; Sun, 13 Dec 2026 09:50:15 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <masaki.kimura.kz@gmail.com>)
- id 1xcj4q-0000K2-2c
- for qemu-devel@nongnu.org; Sun, 13 Dec 2026 07:53:20 -0500
-Received: from mail-pj1-x102e.google.com ([2607:f8b0:4864:20::102e])
+ id 1xcj4j-0000Iz-Gn
+ for qemu-devel@nongnu.org; Sun, 13 Dec 2026 07:53:13 -0500
+Received: from mail-pf1-x42f.google.com ([2607:f8b0:4864:20::42f])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <masaki.kimura.kz@gmail.com>)
- id 1xcj4o-0000xr-3k
- for qemu-devel@nongnu.org; Sun, 13 Dec 2026 07:53:19 -0500
-Received: by mail-pj1-x102e.google.com with SMTP id
- 98e67ed59e1d1-3b532f8a51eso1196480a91.1
- for <qemu-devel@nongnu.org>; Sun, 13 Dec 2026 04:53:17 -0800 (PST)
+ id 1xcj4h-0000Cy-Tb
+ for qemu-devel@nongnu.org; Sun, 13 Dec 2026 07:53:13 -0500
+Received: by mail-pf1-x42f.google.com with SMTP id
+ d2e1a72fcca58-8d9a1df134eso1076320b3a.2
+ for <qemu-devel@nongnu.org>; Sun, 13 Dec 2026 04:53:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797166397; x=1797771197; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797166390; x=1797771190; darn=nongnu.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=8M6WkBAmFmlvZznpBINfApIBaIEIMNogpe9jo3yfzPk=;
- b=GFopVKEcGGXLaCbPT/ctftDWzWVfrsbZ/UJPX+rK2oJLHWdKiUpf6YvHXb105JbUER
- 9mFmEnMBmmoi25opNJ5p1/rRRVF0Zg/8qhltG7jvFVJAINTNTD060IjLXmGJU6iCAeSJ
- Ub8Ijd4PHMJ49EREzbu3cacRrdXkdheVEDfNh3MISnEM1Mzi67Ix7Q+QIKCGYX4p04cA
- 2YomAY43Ay8PHwvMCunb2rxZVX7RQuiMgJxdUFeQ3kYkG8gaYJjvpRwgzWvHeUjvVDJL
- 4/fPWbBSx8P+sUax6ppmZIQHQtNdqpWeI9M0cY1nqCGEQ/26RtfvJpQ11FTOu+jHwJzu
- HDVA==
+ bh=kChE4ayExMSLEdJHN1CtKCK0b6tc6QNrP6ZnAXoL400=;
+ b=QB/qSINi6R+dwya9t642qQyPtX4zVJ2ax8lOdeToxpkYZZa9ICA+T1ue466UXDQvG9
+ 37oVSxW7o0VS43EVXKK3r+q5suVIGs8sbi5wHxTbNQxI89rKjSahmFSj9Sj5j9g3YBUX
+ ATaj1509pgEUhktUR0K4DgRF2QhMh+6y06xg36/OLQp0n0+EM4If5LaAVVsy5V7ddO+X
+ bBi//jCYkTffKbY7nFKLjdA0irHb3NaahY1FTzt00oUtH8zo9R9jePUgI/1U1HJDnt9a
+ 1Jv6xYhOwj2IJkq66O/mIBImQi6BEWjeI7PxoSqXSZgCQCeYtOijl53zAfZBbBs02FuX
+ 8t/A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797166397; x=1797771197;
+ d=1e100.net; s=20260707; t=1797166390; x=1797771190;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=8M6WkBAmFmlvZznpBINfApIBaIEIMNogpe9jo3yfzPk=;
- b=yBVe/WV8VJiwAheydC7NxgfSIQ4J5VqxFPhexCnODnRwSoizcOw6tjdtIkuZCx0Bku
- HW27AzyS8VNO5lziwgofQt8LB7Aw96l4IqRFB6MwFqq1Pplwins40YiOTkYWuDFYMwPD
- C+ZJz1FK6ZkaLyCUrefmNX6V68UqAC6svvget9YrsYvfZab6XCmWc5SseDIp7yGGmY3Q
- xJC4nmGae9EW7MghIiKRlRep58F6waA0TnTYvJKZrSExJXF5vDy2/aYPHJyjhhR1RbiM
- 45U3QHpG3aBh2xaMopU1gsaOlGm0NXvQMII3ux4pMIqQNiVfHY5N5ltv+H3uWNGy8No9
- bdHQ==
-X-Gm-Message-State: AB4q+uEcB17iwxdjVEU3f2ZhqtEvAWDeHKmWJ62WpzY2KGifHDTf+SlZ
- x4L3ov+YEpWcgLY3mJBYlfP3z9Xza2GsCO3ep59mLREfNsgl4A68uu56
-X-Gm-Gg: AZFdTZdXYbTGCQjg62Q5QQfVc57moHqQ7BDS9uXseaiRk06m+gXZvBfpwd4tnWFOYWE
- /v53ohhxT0SlZbsSLSdvQ6sewe85jVmr/lU8xOQ5cyY1McsDDDbyXWTAfEWiex6GtXrBFBBR672
- 02kqXY0sg5lLf40XkNumSs+crO6N57jIEyu0xJVhZ/ZNYxXOLa1mpi4Aw3hz2zgycpyS1KG8klr
- T3N+xE814fLOwVwW99OWXeTKmMl8xLu9e7K2WbDj7m/Z+LPVHZPClm/KYD/EO1Rcc/k/cyzRUSz
- /WnSi+dSpJPw8NKXPG5sCiDOSNfvNdpg5ThmC2hZSCWWEFr1hvxW8amJf0apZgH1Y7EYHj3KiJw
- llCrZURec27ZOXpWkVYZcCU6bJBL8JSLFRBMYiYT8ciniJfcsaxWIVEqj5N87ajtLnHMMa83gD6
- o99ucDx724Oha6Bqwr1M6i4wWSOsmKU2Fqth7CbROFmcni6CceXlS8aE1kguMO67VzlTRTMXbFY
- uo0+6sydpBX7ZiqniGrOwBpY28B6zPcDUORSDpQDzUF9VmdEsxxTJxARxumwoi/U6AREOXkwl5/
- g/HSCT7nng4IhqNbdF6OcgkznEz7W1/xhNzr06cyHL/oMQJx4s1LMktezaJq1H2LNL3wzGfKVmw
+ bh=kChE4ayExMSLEdJHN1CtKCK0b6tc6QNrP6ZnAXoL400=;
+ b=PjARVMrI6EC1Y15MmKtzS7beIsqINqcrLhJGaIzMyg7wpe8qP4sgtPfG7HnWYJNyJy
+ tQdpe5mt9ycwJUvWf0H8iMU+Gs8QsVYj43mSd/hemN7h9iEW9j5f3OFHtx2iAqFWPurM
+ 87rrLEfqFb3vznMOfpUxpMsX0Xfzhxv9j910QA6aEnrWc6y5HYWCBxvsoL4A2UAu2Tin
+ Exi9AjIlI8/+WrrLN6iB0QysiqFJMlv9c2uGe3vGpp8Lf/SmyoMGeCnPpJLHt9pNDE+1
+ ON9MbOCyUDbgh3FFBSrEnoOwFuGz6+e/91N+oLYBdGZ7sb51XQPtcn7jFTOYgoeeXAh6
+ 6LtQ==
+X-Gm-Message-State: AB4q+uHxhn47qg1MEaBZJsbjNNlmZvZFzbK2aimfwDItd61Rjue3Jo+1
+ jQ/NllXKNlOXyIq94n2MOY68NVOVwUvszUFHkORbxx1RbzFr4o3cgKII
+X-Gm-Gg: AZFdTZfYsXxUGKfP+CpjjtJB1/ZKrpOxT1QSj/WINzQgFSmdxQWWu6ljAB+NuMT6T7t
+ Gs0MNslXvPHJOMg67AMfShDZPlpd0ClHFi4fH7Hwm8RBJsrAlZ0T3rppyUetMv8skkMKRkPNgVU
+ SA3soIn5froFwnCF/y/mWDMY55Uub7Umk2amVOw9d4qd84V1jvXCXiDGQc77nWfr2GvVwxLgQON
+ 8uMAzH38a2MR85E/w5wJtgZckyxh01knbZkqBoSG3WnM+Td8zx+rUzUo48JSS5b9EnMndg0/hwW
+ fFUPUJk/YesDJzgcV2xjwMtxbzN9pgqnEmsaTVGhzliM96PHAb3YoJDDEbSwW5bvntNJ4YQHvck
+ D3vIKejL4DkpNx3d/gjlEBzYiDubtvN/NKVn4bHZTRufnIqpjgfLxOeN160D7+ZCEfx/ATvH9eD
+ 8CNyMQhcAD/jexE5bvqTtVt7cfolUuLDGtLVe52lvfyE8fbZkFjLUTXZKKgjubQeezPtBdIhdnR
+ ip5kP9r2TzqTt31rZbEA7QFH0jnnFxX72ZW7rdIvF85ozCb5KF2QJ0CSmPTNcfZEG00xWrEP0Th
+ 2HIJu9qP3Ct/KL3u2HFQnlX99dTxRWTOGO7c2yOjKqiox0gEhR6qAtfLTFTMLYa7K/FetBM/yQ=
  =
-X-Received: by 2002:a17:90b:3f50:b0:3b3:ba43:54bf with SMTP id
- 98e67ed59e1d1-3b8ea0244d2mr2236561a91.27.1797166396592; 
- Sun, 13 Dec 2026 04:53:16 -0800 (PST)
+X-Received: by 2002:a17:90b:442c:b0:3ad:3e8:12 with SMTP id
+ 98e67ed59e1d1-3b8e0713addmr2552822a91.48.1797166390218; 
+ Sun, 13 Dec 2026 04:53:10 -0800 (PST)
 Received: from mksrv01.blvr.hmlab (KD027093035128.au-net.ne.jp. [27.93.35.128])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b8bf003da1sm12110053a91.6.2026.12.13.04.53.14
+ 98e67ed59e1d1-3b8bf003da1sm12110053a91.6.2026.12.13.04.53.07
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 13 Dec 2026 04:53:16 -0800 (PST)
+ Sun, 13 Dec 2026 04:53:09 -0800 (PST)
 From: Masaki Kimura <masaki.kimura.kz@gmail.com>
-Date: Sun, 13 Dec 2026 21:52:58 +0900
-Subject: [PATCH 3/6] net/tx_pkt: Preserve GSO when splitting large TCPv4
- requests
+Date: Sun, 13 Dec 2026 21:52:56 +0900
+Subject: [PATCH 1/6] net/tx_pkt: Restore FIN and PSH on the final software
+ TSO segment
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-net-tx-tso-qtest-v1-3-412f1db0be54@gmail.com>
+Message-Id: <20261213-net-tx-tso-qtest-v1-1-412f1db0be54@gmail.com>
 References: <20261213-net-tx-tso-qtest-v1-0-412f1db0be54@gmail.com>
 In-Reply-To: <20261213-net-tx-tso-qtest-v1-0-412f1db0be54@gmail.com>
 To: qemu-devel@nongnu.org
@@ -83,10 +83,10 @@ Cc: Dmitry Fleytman <dmitry.fleytman@gmail.com>,
  Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>, 
  Jason Wang <jasowangio@gmail.com>, Fabiano Rosas <farosas@suse.de>, 
  Laurent Vivier <lvivier@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>, 
- Masaki Kimura <masaki.kimura.kz@gmail.com>
+ qemu-stable@nongnu.org, Masaki Kimura <masaki.kimura.kz@gmail.com>
 X-Mailer: b4 0.14.3
-Received-SPF: pass client-ip=2607:f8b0:4864:20::102e;
- envelope-from=masaki.kimura.kz@gmail.com; helo=mail-pj1-x102e.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::42f;
+ envelope-from=masaki.kimura.kz@gmail.com; helo=mail-pf1-x42f.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -95,7 +95,7 @@ X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Sun, 13 Dec 2026 09:49:56 -0500
+X-Mailman-Approved-At: Sun, 13 Dec 2026 09:49:53 -0500
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -114,142 +114,76 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Sending one MSS at a time turns a 261340-byte request at MSS 1460 into
-179 backend calls. A backend supporting vnet headers can instead
-segment whole-MSS batches, reducing this example to five calls.
+In the current software segmentation path, FIN and PSH are cleared on
+the internal copy of the TCP header to avoid closing the stream or
+pushing data early. However, the final segment is also sent with both
+bits cleared, so FIN and PSH are lost even when requested by the guest.
 
-Keep each batched buffer within 64 KiB including the virtio and
-Ethernet headers so it does not rely on extra headroom in NET_BUFSIZE.
-Enforce the IP datagram length limit independently, and advance the
-IPv4 ID by the number of segments represented by each batch.
+Save the original bits and restore them before checksumming the
+segment that consumes the final byte, for both IPv4 and IPv6.
 
-Set the TCP checksum of each GSO batch to the pseudo-header partial
-sum for its batch length. When at most one segment remains, there is
-nothing left to offload, so compute the full checksum in software and
-send it without GSO metadata.
-
+Fixes: 02ef5fdc092b ("hw/net/net_tx_pkt: Implement TCP segmentation")
+Cc: qemu-stable@nongnu.org
 AI-used-for: code
 Signed-off-by: Masaki Kimura <masaki.kimura.kz@gmail.com>
 ---
- hw/net/net_tx_pkt.c | 48 ++++++++++++++++++++++++++++++++++++++++++++----
- 1 file changed, 44 insertions(+), 4 deletions(-)
+ hw/net/net_tx_pkt.c | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
 diff --git a/hw/net/net_tx_pkt.c b/hw/net/net_tx_pkt.c
-index 81edc7dfaa..981f8f4a40 100644
+index c331628134..23fafb9d37 100644
 --- a/hw/net/net_tx_pkt.c
 +++ b/hw/net/net_tx_pkt.c
-@@ -27,6 +27,8 @@
- 
- #define NET_TX_PKT_MAX_TCP_DATA (256 * KiB)
- #define NET_TX_PKT_MAX_TCP_SEGS 256
-+/* Includes the virtio header and the complete Ethernet frame. */
-+#define NET_TX_PKT_MAX_GSO_BATCH (64 * KiB)
- 
- enum {
-     NET_TX_PKT_VHDR_FRAG = 0,
-@@ -693,7 +695,9 @@ static void net_tx_pkt_tcp_fragment_advance(struct NetTxPkt *pkt,
-     struct tcp_hdr *th = l4hdr->iov_base;
- 
-     if (gso_type == VIRTIO_NET_HDR_GSO_TCPV4) {
--        ip->ip_id = cpu_to_be16(be16_to_cpu(ip->ip_id) + 1);
-+        unsigned count = DIV_ROUND_UP(fragment_len, pkt->virt_hdr.gso_size);
-+
-+        ip->ip_id = cpu_to_be16(be16_to_cpu(ip->ip_id) + count);
-     }
- 
-     th->th_seq = cpu_to_be32(be32_to_cpu(th->th_seq) + fragment_len);
-@@ -799,7 +803,35 @@ static size_t net_tx_pkt_linearize(struct NetTxPkt *pkt, int *src_idx,
-     return copied;
- }
- 
-+static size_t net_tx_pkt_batch_size(struct NetTxPkt *pkt, size_t tcp_len)
-+{
-+    size_t hdr = sizeof(pkt->virt_hdr) + pkt->virt_hdr.hdr_len;
-+    size_t ip = pkt->vec[NET_TX_PKT_L3HDR_FRAG].iov_len + tcp_len;
-+    size_t mss = pkt->virt_hdr.gso_size;
-+    size_t room;
-+
-+    if (!mss || hdr >= NET_TX_PKT_MAX_GSO_BATCH ||
-+        ip >= ETH_MAX_IP_DGRAM_LEN) {
-+        return mss;
-+    }
-+    room = MIN(NET_TX_PKT_MAX_GSO_BATCH - hdr, ETH_MAX_IP_DGRAM_LEN - ip);
-+    return MAX(mss, room / mss * mss);
-+}
-+
-+static void net_tx_pkt_prepare_tcp_gso(struct iovec *fragment, size_t tcp_len)
-+{
-+    struct tcp_hdr *th = fragment[NET_TX_PKT_PL_START_FRAG].iov_base;
-+    void *ip = fragment[NET_TX_PKT_L3HDR_FRAG].iov_base;
-+    uint32_t offset, sum;
-+
-+    assert(tcp_len <= UINT16_MAX);
-+    sum = eth_calc_ip4_pseudo_hdr_csum(ip, tcp_len, &offset);
-+    th->th_sum = cpu_to_be16(~net_checksum_finish(sum));
-+}
-+
-+/* Split in software, retaining GSO for batches of multiple TCP segments. */
- static bool net_tx_pkt_do_sw_fragmentation(struct NetTxPkt *pkt,
-+                                           bool offload,
-                                            NetTxPktSend callback,
-                                            void *context)
+@@ -606,7 +606,8 @@ static bool net_tx_pkt_tcp_fragment_init(struct NetTxPkt *pkt,
+                                          size_t *l4hdr_len,
+                                          int *src_idx,
+                                          size_t *src_offset,
+-                                         size_t *src_len)
++                                         size_t *src_len,
++                                         uint8_t *last_flags)
  {
-@@ -821,7 +853,6 @@ static bool net_tx_pkt_do_sw_fragmentation(struct NetTxPkt *pkt,
-     };
+     struct iovec *l4 = fragment + NET_TX_PKT_PL_START_FRAG;
+     size_t bytes_read = 0;
+@@ -638,6 +639,7 @@ static bool net_tx_pkt_tcp_fragment_init(struct NetTxPkt *pkt,
+            *src_offset);
  
-     /* Copy headers */
--    fragment[NET_TX_PKT_VHDR_FRAG].iov_base = &virt_hdr;
-     fragment[NET_TX_PKT_VHDR_FRAG].iov_len = sizeof(virt_hdr);
-     fragment[NET_TX_PKT_L2HDR_FRAG] = pkt->vec[NET_TX_PKT_L2HDR_FRAG];
-     fragment[NET_TX_PKT_L3HDR_FRAG] = pkt->vec[NET_TX_PKT_L3HDR_FRAG];
-@@ -834,6 +865,9 @@ static bool net_tx_pkt_do_sw_fragmentation(struct NetTxPkt *pkt,
-                                           &last_flags)) {
+     th = l4->iov_base;
++    *last_flags = th->th_flags & (TH_FIN | TH_PUSH);
+     th->th_flags &= ~(TH_FIN | TH_PUSH);
+ 
+     *pl_idx = NET_TX_PKT_PL_START_FRAG + 1;
+@@ -744,6 +746,7 @@ static bool net_tx_pkt_do_sw_fragmentation(struct NetTxPkt *pkt,
+     int src_idx, dst_idx, pl_idx;
+     size_t src_offset;
+     size_t fragment_offset = 0;
++    uint8_t last_flags = 0;
+     struct virtio_net_hdr virt_hdr = {
+         .flags = pkt->virt_hdr.flags & VIRTIO_NET_HDR_F_NEEDS_CSUM ?
+                  VIRTIO_NET_HDR_F_DATA_VALID : 0
+@@ -759,7 +762,8 @@ static bool net_tx_pkt_do_sw_fragmentation(struct NetTxPkt *pkt,
+     case VIRTIO_NET_HDR_GSO_TCPV4:
+     case VIRTIO_NET_HDR_GSO_TCPV6:
+         if (!net_tx_pkt_tcp_fragment_init(pkt, fragment, &pl_idx, &l4hdr_len,
+-                                          &src_idx, &src_offset, &src_len)) {
++                                          &src_idx, &src_offset, &src_len,
++                                          &last_flags)) {
              return false;
          }
-+        if (offload && (pkt->virt_hdr.flags & VIRTIO_NET_HDR_F_NEEDS_CSUM)) {
-+            src_len = net_tx_pkt_batch_size(pkt, l4hdr_len);
-+        }
          break;
- 
-     case VIRTIO_NET_HDR_GSO_UDP:
-@@ -850,6 +884,7 @@ static bool net_tx_pkt_do_sw_fragmentation(struct NetTxPkt *pkt,
- 
-     /* Put as much data as possible and send */
-     while (true) {
-+        fragment[NET_TX_PKT_VHDR_FRAG].iov_base = &virt_hdr;
-         dst_idx = pl_idx;
-         fragment_len = net_tx_pkt_fetch_fragment(pkt,
-             &src_idx, &src_offset, src_len, fragment, &dst_idx);
-@@ -874,6 +909,11 @@ static bool net_tx_pkt_do_sw_fragmentation(struct NetTxPkt *pkt,
-                 th->th_flags |= last_flags;
-             }
-             net_tx_pkt_tcp_fragment_fix(pkt, fragment, fragment_len, gso_type);
-+            if (fragment_len > pkt->virt_hdr.gso_size) {
-+                fragment[NET_TX_PKT_VHDR_FRAG].iov_base = &pkt->virt_hdr;
-+                net_tx_pkt_prepare_tcp_gso(fragment, l4hdr_len + fragment_len);
-+                break;
+@@ -788,6 +792,13 @@ static bool net_tx_pkt_do_sw_fragmentation(struct NetTxPkt *pkt,
+         switch (gso_type) {
+         case VIRTIO_NET_HDR_GSO_TCPV4:
+         case VIRTIO_NET_HDR_GSO_TCPV6:
++            if (fragment_offset + fragment_len + l4hdr_len ==
++                pkt->payload_len) {
++                struct tcp_hdr *th =
++                    fragment[NET_TX_PKT_PL_START_FRAG].iov_base;
++
++                th->th_flags |= last_flags;
 +            }
+             net_tx_pkt_tcp_fragment_fix(pkt, fragment, fragment_len, gso_type);
              net_tx_pkt_do_sw_csum(pkt, fragment + NET_TX_PKT_L2HDR_FRAG,
                                    dst_idx - NET_TX_PKT_L2HDR_FRAG,
-                                   l4hdr_len + fragment_len);
-@@ -927,7 +967,7 @@ bool net_tx_pkt_send_custom(struct NetTxPkt *pkt, bool offload,
-         if (!net_tx_pkt_can_split(pkt, gso_type)) {
-             return false;
-         }
--        return net_tx_pkt_do_sw_fragmentation(pkt, callback, context);
-+        return net_tx_pkt_do_sw_fragmentation(pkt, offload, callback, context);
-     }
- 
-     if (offload || gso_type == VIRTIO_NET_HDR_GSO_NONE) {
-@@ -946,7 +986,7 @@ bool net_tx_pkt_send_custom(struct NetTxPkt *pkt, bool offload,
-         return true;
-     }
- 
--    return net_tx_pkt_do_sw_fragmentation(pkt, callback, context);
-+    return net_tx_pkt_do_sw_fragmentation(pkt, false, callback, context);
- }
- 
- void net_tx_pkt_fix_ip6_payload_len(struct NetTxPkt *pkt)
 
 -- 
 2.56.1
