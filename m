@@ -1,67 +1,71 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BDAC606A31D
-	for <qemu-devel@archiver.kernel.org>; Sun, 13 Dec 2026 16:36:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73608606A329
+	for <qemu-devel@archiver.kernel.org>; Sun, 13 Dec 2026 16:41:32 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=D578QyYA
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xcmXY-0007K9-6e; Sun, 13 Dec 2026 11:35:12 -0500
+	id 1xcmdJ-0000Nv-3n; Sun, 13 Dec 2026 11:41:09 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <tangtao1634@phytium.com.cn>)
- id 1xcmXV-0007Je-7d; Sun, 13 Dec 2026 11:35:09 -0500
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net ([162.243.164.118])
- by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <tangtao1634@phytium.com.cn>)
- id 1xcmXR-0007Rj-2b; Sun, 13 Dec 2026 11:35:08 -0500
-Received: from prodtpl.icoremail.net (unknown [10.12.1.20])
- by hzbj-icmmx-6 (Coremail) with UTF8SMTP id AQAAfwBXzN0qyR5ryhZjAg--.36920S2; 
- Mon, 14 Dec 2026 00:34:50 +0800 (CST)
-Received: from [192.168.31.177] (unknown [113.246.118.177])
- by mail (Coremail) with SMTP id AQAAf8DwfXMoyR5rWj0IAQ--.44S2;
- Mon, 14 Dec 2026 00:34:49 +0800 (CST)
-Message-ID: <e3ee6d55-fc38-4bfa-a032-c471a51a7b2b@phytium.com.cn>
-Date: Mon, 14 Dec 2026 00:34:48 +0800
+ (Exim 4.90_1) (envelope-from <zhiwei_liu@linux.alibaba.com>)
+ id 1xcmdA-0000MX-4B; Sun, 13 Dec 2026 11:41:00 -0500
+Received: from [115.124.30.99] (helo=out30-99.freemail.mail.aliyun.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <zhiwei_liu@linux.alibaba.com>)
+ id 1xcmcx-0001Gl-Qf; Sun, 13 Dec 2026 11:40:59 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linux.alibaba.com; s=default;
+ t=1797180025; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+ bh=9Io/cIwHoxOwh+HRGn/d9lAkIJADhF+ZSGCg8AEC3+0=;
+ b=D578QyYAtbn54ZjRoS1AHPlDWNHBE7YFVs21ta0UoJksACwuGk/Yam79j4/uZpNTrm30cLw/Sj5RjPNRpC1u+GNRuVpRJBjTanamh+prNJb++NcLe6SKpqttqGORdvqdqfLn4CFVOthkQdJk9V3TvS7A9z5fcrbBDcWaPvD8XVc=
+X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R821e4; CH=green; DM=||false|;
+ DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=maildocker-contentspam033071064103;
+ MF=zhiwei_liu@linux.alibaba.com; NM=1; PH=DS; RN=7; SR=0;
+ TI=SMTPD_---0XH2PnYc_1797180023; 
+Received: from 30.213.242.114(mailfrom:zhiwei_liu@linux.alibaba.com
+ fp:SMTPD_---0XH2PnYc_1797180023 cluster:ay36) by smtp.aliyun-inc.com;
+ Mon, 14 Dec 2026 00:40:24 +0800
+Message-ID: <5677c406-b66b-4fac-a77f-1be9acd71d19@linux.alibaba.com>
+Date: Mon, 14 Dec 2026 00:40:23 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 31/35] hw/arm/smmuv3: Select sec-sid from PCI property
- and validate SECURE_IMPL
-To: Eric Auger <eauger@redhat.com>, Peter Maydell <peter.maydell@linaro.org>, 
- Eric Auger <eric.auger@redhat.com>,
- =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- "Michael S . Tsirkin" <mst@redhat.com>, skolothumtho@nvidia.com
-Cc: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- qemu-devel@nongnu.org, qemu-arm@nongnu.org,
- Mostafa Saleh <smostafa@google.com>, Chao Liu <chao.liu@processmission.com>,
- Chen Baozi <chenbaozi@phytium.com.cn>,
- Jim MacArthur <jim.macarthur@linaro.org>
-References: <20261114154623.3599750-1-tangtao1634@phytium.com.cn>
- <20261114160722.3629356-1-tangtao1634@phytium.com.cn>
- <78c4a37d-f7c9-46c2-8406-bd7b1b0f33bf@redhat.com>
-From: Tao Tang <tangtao1634@phytium.com.cn>
-In-Reply-To: <78c4a37d-f7c9-46c2-8406-bd7b1b0f33bf@redhat.com>
+Subject: Re: [PATCH 06/12] target/riscv: do not set guest_phys_addr_fault
+ outside of get_physical_address()
+To: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ qemu-devel@nongnu.org
+Cc: qemu-riscv@nongnu.org, alistair.francis@wdc.com, liwei1518@gmail.com,
+ chao.liu@processmission.com, Palmer Dabbelt <palmer@dabbelt.com>
+References: <20261210000118.1212-1-daniel.barboza@oss.qualcomm.com>
+ <20261210000118.1212-7-daniel.barboza@oss.qualcomm.com>
+ <021be7bc-2856-45b8-8d87-5b345c5f9701@linux.alibaba.com>
+ <08c74395-60a9-46bd-b6ec-e511d603102c@linux.alibaba.com>
+ <c1135565-73ee-464e-8623-729d86a3562c@oss.qualcomm.com>
+ <190e6818-7cc2-41a6-bae8-c0e69fd11c7b@linux.alibaba.com>
+ <73b1c6f5-8fb8-4551-8baa-0e23c6e7edb7@oss.qualcomm.com>
+ <65c97c9d-5d4d-4208-949c-6cef0fa92b80@linux.alibaba.com>
+ <37afee09-6ceb-4c2a-91eb-41e1a8fee627@oss.qualcomm.com>
+Content-Language: en-US
+From: LIU Zhiwei <zhiwei_liu@linux.alibaba.com>
+In-Reply-To: <37afee09-6ceb-4c2a-91eb-41e1a8fee627@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID: AQAAf8DwfXMoyR5rWj0IAQ--.44S2
-X-CM-SenderInfo: pwdqw3tdrrljuu6sx5pwlxzhxfrphubq/1tbiAQAGBWsa-c4HhwANsN
-Authentication-Results: hzbj-icmmx-6; spf=neutral smtp.mail=tangtao163
- 4@phytium.com.cn;
-X-Coremail-Antispam: 1Uk129KBjvAXoW3ury8urWrGr4DAF1rWw4kZwb_yoW8Xr4fAo
- Wftrn2vw1xJr15uF42v34vya97X34kKr47Xry5Zw42gFs8tw1j9r15Ja1DXayYyF48GFyk
- AasrCrWFvFW8X3Z5n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7KY7ZEXasCq-sGcSsGvf
- J3UbIjqfuFe4nvWSU8nxnvy29KBjDU0xBIdaVrnUUvcSsGvfC2KfnxnUUI43ZEXa7xR_UU
- UUUUUUU==
-Received-SPF: pass client-ip=162.243.164.118;
- envelope-from=tangtao1634@phytium.com.cn;
- helo=zg8tmtyylji0my4xnjqumte4.icoremail.net
-X-Spam_score_int: -25
-X-Spam_score: -2.6
-X-Spam_bar: --
-X-Spam_report: (-2.6 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_LOW=-0.7,
- RCVD_IN_MSPIKE_H3=-0.01, RCVD_IN_MSPIKE_WL=-0.01, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Transfer-Encoding: 8bit
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 115.124.30.99 (deferred)
+Received-SPF: pass client-ip=115.124.30.99;
+ envelope-from=zhiwei_liu@linux.alibaba.com;
+ helo=out30-99.freemail.mail.aliyun.com
+X-Spam_score_int: -166
+X-Spam_score: -16.7
+X-Spam_bar: ----------------
+X-Spam_report: (-16.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, ENV_AND_HDR_SPF_MATCH=-0.5,
+ RCVD_IN_DNSWL_NONE=-0.0001, RDNS_NONE=0.793, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, UNPARSEABLE_RELAY=0.001, USER_IN_DEF_DKIM_WL=-7.5,
+ USER_IN_DEF_SPF_WL=-7.5 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -73,387 +77,494 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-30.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Eric, Shameer,
-> On 12/10/2026 1:10 AM, Eric Auger wrote:
->> Hi Tao,
->>
->> On 11/14/26 5:07 PM, Tao Tang wrote:
->>> Read each PCI device's sec-sid property in smmu-common and cache the
->>> corresponding SEC_SID in SMMUDevice::sec_sid, defaulting to Non-secure
->>> when the property is unset. The PCI property setter validates explicit
->>> values. Use sdev->sec_sid in smmuv3_translate() to select the register
->>> bank instead of hardcoding the Non-secure context.
->>>
->>> Add a SMMUv3-specific compatibility check through
->>> PCIIOMMUOps.supports_address_space(). Reject sec-sid=secure when
->>> SMMU_S_IDR1.SECURE_IMPL is 0 or SMMUv3 acceleration is enabled.
->>> Propagate errors through errp so incompatible PCI hotplug requests
->>> fail without terminating QEMU.
->>>
->>> Typically, SEC_SID is a system-defined attribute (e.g. sideband or tied-off)
->>> rather than something a PCIe endpoint can freely toggle in pre-RME scenario.
->>> So this PCI sec-sid property is used as a static platform/testing knob to
->>> drive the SMMU bank selection.
->>>
->>> Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
->>> Reviewed-by: Pierrick Bouvier <pierrick.bouvier@linaro.org>
->>> ---
->>>   include/hw/arm/smmu-common.h |  8 +++++
->>>   hw/arm/smmu-common.c         | 65 ++++++++++++++++++++++++++++++++++++
->>>   hw/arm/smmuv3-accel.c        |  2 +-
->>>   hw/arm/smmuv3.c              | 48 +++++++++++++++++++++++++-
->>>   4 files changed, 121 insertions(+), 2 deletions(-)
->>>
->>> diff --git a/include/hw/arm/smmu-common.h b/include/hw/arm/smmu-common.h
->>> index a21c6061808..c94bce0e04f 100644
->>> --- a/include/hw/arm/smmu-common.h
->>> +++ b/include/hw/arm/smmu-common.h
->>> @@ -50,6 +50,8 @@ typedef enum SMMUSecSID {
->>>   
->>>   MemTxAttrs smmu_get_txattrs(SMMUSecSID sec_sid);
->>>   ARMSecuritySpace smmu_get_security_space(SMMUSecSID sec_sid);
->>> +int smmu_attrs_to_index(IOMMUMemoryRegion *iommu, MemTxAttrs attrs);
->>> +int smmu_num_indexes(IOMMUMemoryRegion *iommu);
->>>   
->>>   /*
->>>    * Page table walk error types
->>> @@ -134,6 +136,7 @@ typedef struct SMMUDevice {
->>>       void               *smmu;
->>>       PCIBus             *bus;
->>>       int                devfn;
->>> +    SMMUSecSID         sec_sid;
->>>       IOMMUMemoryRegion  iommu;
->>>       AddressSpace       as;
->>>       uint32_t           cfg_cache_hits;
->>> @@ -204,6 +207,8 @@ struct SMMUBaseClass {
->>>       /*< public >*/
->>>   
->>>       DeviceRealize parent_realize;
->>> +    bool (*validate_sec_sid)(struct SMMUState *s, SMMUSecSID sec_sid,
->>> +                            int bus_num, int devfn, Error **errp);
->>>   
->>>   };
->>>   
->>> @@ -221,6 +226,9 @@ SMMUPciBus *smmu_get_sbus(SMMUState *s, PCIBus *bus);
->>>   /* Initialize SMMUDevice handle associated to a SMMUPciBus */
->>>   void smmu_init_sdev(SMMUState *s, SMMUDevice *sdev, PCIBus *bus, int devfn);
->>>   
->>> +bool smmu_supports_address_space(PCIBus *bus, void *opaque, int devfn,
->>> +                                Error **errp);
->>> +
->>>   
->>>   static inline bool smmu_sec_sid_is_secure(SMMUSecSID sec_sid)
->>>   {
->>> diff --git a/hw/arm/smmu-common.c b/hw/arm/smmu-common.c
->>> index 0408fd25b3a..eec270dac1d 100644
->>> --- a/hw/arm/smmu-common.c
->>> +++ b/hw/arm/smmu-common.c
->>> @@ -21,6 +21,7 @@
->>>   #include "exec/target_page.h"
->>>   #include "hw/core/cpu.h"
->>>   #include "hw/pci/pci_bridge.h"
->>> +#include "hw/pci/pci_device.h"
->>>   #include "hw/core/qdev-properties.h"
->>>   #include "qapi/error.h"
->>>   #include "qemu/jhash.h"
->>> @@ -91,6 +92,19 @@ AddressSpace *smmu_get_address_space(SMMUState *s, SMMUSecSID sec_sid)
->>>       g_assert_not_reached();
->>>   }
->>>   
->>> +int smmu_attrs_to_index(IOMMUMemoryRegion *iommu, MemTxAttrs attrs)
->>> +{
->>> +    if (attrs.unspecified) {
->>> +        return SMMU_SEC_SID_NS;
->>> +    }
->>> +    return attrs.secure ? SMMU_SEC_SID_S : SMMU_SEC_SID_NS;
->>> +}
->> maybe you could have used that earlier in 29/35?
-Sure.
->>> +
->>> +int smmu_num_indexes(IOMMUMemoryRegion *iommu)
->>> +{
->>> +    return SMMU_SEC_SID_NUM;
->>> +}
->> I don't see much value having that that kind of indirection. Also the semantic of the helper is not really understandable from its name
-Peter introduced the IOMMU index concept in commit 21f402093c5 ("iommu: 
-Add IOMMU index concept to IOMMU API").
 
-With Secure transaction support, attrs_to_index() can now return either 
-0 (Non-secure) or 1 (Secure). Maybe we need to keep num_indexes() 
-returning 2 for consistency with attrs_to_index(), as it defaults to 1. 
-See also tz_mpc_num_indexes() in hw/misc/tz-mpc.c, which follows the 
-same pattern.
-
-I'll add a comment to clarify this especially iommu_idx uses the 
-SMMUSecSID encoding rather than the ARMSecuritySpace encoding for the 
-incoming transaction's security state.
->>> +
->>>   /* IOTLB Management */
->>>   
->>>   static guint smmu_iotlb_key_hash(gconstpointer v)
->>> @@ -1096,15 +1110,52 @@ SMMUPciBus *smmu_find_smmu_pcibus(SMMUState *s, uint8_t bus_num)
->>>       return NULL;
->>>   }
->>>   
->>> +static SMMUSecSID smmu_parse_pci_sec_sid(PCIDevice *pdev)
->>> +{
->>> +    if (!pdev || !pdev->sec_sid ||
->>> +        !strcmp(pdev->sec_sid, "non-secure")) {
->>> +        return SMMU_SEC_SID_NS;
->>> +    }
->>> +
->>> +    assert(!strcmp(pdev->sec_sid, "secure"));
->>> +    return SMMU_SEC_SID_S;
->>> +}
->>> +
->>> +bool smmu_supports_address_space(PCIBus *bus, void *opaque, int devfn,
->>> +                                Error **errp)
->>> +{
->>> +    SMMUState *s = opaque;
->>> +    SMMUBaseClass *sbc = ARM_SMMU_GET_CLASS(s);
->>> +    int bus_num = pci_bus_num(bus);
->>> +    PCIDevice *pdev = pci_find_device(bus, bus_num, devfn);
->>> +    SMMUSecSID sec_sid = smmu_parse_pci_sec_sid(pdev);
->>> +
->>> +    return !sbc->validate_sec_sid ||
->>> +           sbc->validate_sec_sid(s, sec_sid, bus_num, devfn, errp);
->>> +}
->>> +
->>>   void smmu_init_sdev(SMMUState *s, SMMUDevice *sdev, PCIBus *bus, int devfn)
->>>   {
->>>       static unsigned int index;
->>>       g_autofree char *name = g_strdup_printf("%s-%d-%d", s->mrtypename, devfn,
->>>                                               index++);
->>> +    SMMUBaseClass *sbc = ARM_SMMU_GET_CLASS(s);
->>> +    PCIDevice *pdev;
->>> +    int bus_num;
->>> +
->>>       sdev->smmu = s;
->>>       sdev->bus = bus;
->>>       sdev->devfn = devfn;
->>>   
->>> +    bus_num = pci_bus_num(bus);
->>> +    pdev = pci_find_device(bus, bus_num, devfn);
->>> +
->>> +    sdev->sec_sid = smmu_parse_pci_sec_sid(pdev);
->>> +    /* Also check devices realized before the SMMU was attached. */
->> If I understand correctly this check is in case devices are registered BEFORE the smmu is attached, which can happen with user creatable smmuv3-device.
->> sounds to me that the pci subsystem should rather call supports_address_space() in that situation too instead of hacking the check in the SMMU directily.
->> Adding Shameer in TO.
-> Yes, that looks like a possibility. A PCI device can register before a user
-> created SMMUv3 is attached to its bus, so PCI skips supports_address_space()
-> for that device.
+On 12/12/26 11:45 PM, Daniel Henrique Barboza wrote:
 >
->  From a quick look, pci_setup_iommu_per_bus() might be a good place to
-> handle this. Once the IOMMU ops are installed, PCI could walk the bus
-> and its children, call supports_address_space() for devices routed
-> through that IOMMU, and fail the attach if any are incompatible.
-Yes, this check was intended to cover PCI devices registered before a 
-user-created SMMUv3 is attached.
-
-As suggested, I'll have PCI walk the bus and its children after 
-installing the IOMMU ops and call supports_address_space() for devices 
-routed through that IOMMU. If any device is incompatible, PCI will roll 
-back the attachment. Devices registered afterwards are already covered 
-by the existing PCI registration path. I'll introduce a common helper 
-and use it in both pci_setup_iommu_per_bus() and the legacy SMMUv3 setup 
-path.
-
-I'll also move smmuv3_init_id_regs() before parent_realize(), since the 
-latter attaches the SMMU and can now trigger the S_IDR1.SECURE_IMPL check.
-
-> Thanks,
-> Shameer
-
->>> +    if (sbc->validate_sec_sid) {
->>> +        sbc->validate_sec_sid(s, sdev->sec_sid, bus_num, devfn, &error_fatal);
->>> +    }
->>> +
->>>       memory_region_init_iommu(&sdev->iommu, sizeof(sdev->iommu),
->>>                                s->mrtypename, OBJECT(s), name, UINT64_MAX);
->>>       address_space_init(&sdev->as, MEMORY_REGION(&sdev->iommu), name);
->>> @@ -1129,18 +1180,32 @@ static AddressSpace *smmu_find_add_as(PCIBus *bus, void *opaque, int devfn)
->>>   {
->>>       SMMUState *s = opaque;
->>>       SMMUPciBus *sbus = smmu_get_sbus(s, bus);
->>> +    SMMUBaseClass *sbc = ARM_SMMU_GET_CLASS(s);
->>>       SMMUDevice *sdev;
->>> +    PCIDevice *pdev;
->>> +    SMMUSecSID sec_sid;
->>> +    int bus_num;
->>>   
->>>       sdev = sbus->pbdev[devfn];
->>>       if (!sdev) {
->>>           sdev = sbus->pbdev[devfn] = g_new0(SMMUDevice, 1);
->>>           smmu_init_sdev(s, sdev, bus, devfn);
->>> +    } else {
->>> +        bus_num = pci_bus_num(bus);
->>> +        pdev = pci_find_device(bus, bus_num, devfn);
->>> +        sec_sid = smmu_parse_pci_sec_sid(pdev);
->>> +
->>> +        if (sbc->validate_sec_sid) {
->>> +            sbc->validate_sec_sid(s, sec_sid, bus_num, devfn, &error_fatal);
->> do we need to check again given we implemented it already on supports_address_space path and smmu_init_sdev path? sec_sid is not going to change, right?
-
-I'll remove them from both smmu_init_sdev() and smmu_find_add_as().
-
-sec-sid is fixed for a given device.Unless I'm missing something, 
-wouldn't we still need to refresh the cached value in smmu_find_add_as() 
-if a replacement device at the same BDF has a different sec-sid?
+>
+> On 12/12/2026 12:02 PM, LIU Zhiwei wrote:
 >>
->>> +        }
->>> +        sdev->sec_sid = sec_sid;
->>>       }
->>>   
->>>       return &sdev->as;
->>>   }
->>>   
->>>   static const PCIIOMMUOps smmu_ops = {
->>> +    .supports_address_space = smmu_supports_address_space,
->>>       .get_address_space = smmu_find_add_as,
->>>   };
->>>   
->>> diff --git a/hw/arm/smmuv3-accel.c b/hw/arm/smmuv3-accel.c
->>> index 6fac9420cdf..5a0a689ebc9 100644
->>> --- a/hw/arm/smmuv3-accel.c
->>> +++ b/hw/arm/smmuv3-accel.c
->>> @@ -899,7 +899,7 @@ static bool smmuv3_accel_supports_as(PCIBus *bus, void *opaque, int devfn,
->>>           }
->>>           return false;
->>>       }
->>> -    return true;
->>> +    return smmu_supports_address_space(bus, opaque, devfn, errp);
->>>   }
->>>   /*
->>>    * Find or add an address space for the given PCI device.
->>> diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
->>> index 0c367dc5221..04955d0691b 100644
->>> --- a/hw/arm/smmuv3.c
->>> +++ b/hw/arm/smmuv3.c
->>> @@ -1162,6 +1162,20 @@ static void smmuv3_fixup_event(SMMUEventInfo *event, hwaddr iova)
->>>       }
->>>   }
->> I think you should split that patch. First patch dedicated to sec_sid settings and validation, second related to the changes below.>
-I'll split it in V7.
->>> +static AddressSpace *smmuv3_bypass_target_as(SMMUv3State *s,
->>> +                                             SMMUSecSID sec_sid,
->>> +                                             int iommu_idx)
->> why is it called "bypass"> +{
-
-The helper determines the target address space for both global bypass 
-and STE bypass, as described in sections 13.2 and 13.3 of IHI 0070G.b, 
-respectively.
-
-Since SMMU_IDR1.ATTR_PERMS_OVR is 0 in our implementation, both 
-SMMU_S_GBPA.NSCFG(section 6.3.63) and STE.NSCFG(section 5.2) effectively 
-use the incoming NS attribute for Secure streams.
-
-So I define the name as smmuv3_bypass_target_as. Maybe some comments is 
-necessary here.
-
-
-Thanks,
-
-Tao
-
->>> +    g_assert(iommu_idx >= SMMU_SEC_SID_NS &&
->>> +             iommu_idx < SMMU_SEC_SID_NUM);
->>> +
->>> +    if (smmu_sec_sid_is_secure(sec_sid) &&
->>> +        iommu_idx == SMMU_SEC_SID_S) {
->>> +        return smmu_get_address_space(&s->smmu_state, SMMU_SEC_SID_S);
->>> +    }
->>> +    return smmu_get_address_space(&s->smmu_state, SMMU_SEC_SID_NS);
->>> +}
->>> +
->>>   /* Entry point to SMMU, does everything. */
->>>   static IOMMUTLBEntry smmuv3_translate(IOMMUMemoryRegion *mr, hwaddr addr,
->>>                                         IOMMUAccessFlags flag, int iommu_idx)
->>> @@ -1169,7 +1183,7 @@ static IOMMUTLBEntry smmuv3_translate(IOMMUMemoryRegion *mr, hwaddr addr,
->>>       SMMUDevice *sdev = container_of(mr, SMMUDevice, iommu);
->>>       SMMUv3State *s = sdev->smmu;
->>>       uint32_t sid = smmu_get_sid(sdev);
->>> -    SMMUSecSID sec_sid = SMMU_SEC_SID_NS;
->>> +    SMMUSecSID sec_sid = sdev->sec_sid;
->>>       SMMUv3RegBank *bank = smmuv3_bank(s, sec_sid);
->>>       SMMUEventInfo event = {.type = SMMU_EVT_NONE,
->>>                              .sid = sid,
->>> @@ -1186,6 +1200,8 @@ static IOMMUTLBEntry smmuv3_translate(IOMMUMemoryRegion *mr, hwaddr addr,
->>>       };
->>>       SMMUTLBEntry *cached_entry = NULL;
->>>   
->>> +    entry.target_as = smmuv3_bypass_target_as(s, sec_sid, iommu_idx);
->>> +
->>>       qemu_mutex_lock(&s->mutex);
->>>   
->>>       if (!smmu_enabled(s, sec_sid)) {
->>> @@ -1461,6 +1477,32 @@ static inline bool smmu_hw_secure_implemented(SMMUv3State *s)
->>>       return FIELD_EX32(s->bank[SMMU_SEC_SID_S].idr[1], S_IDR1, SECURE_IMPL);
->>>   }
->>>   
->>> +static bool smmuv3_validate_sec_sid(SMMUState *bs, SMMUSecSID sec_sid,
->>> +                                    int bus_num, int devfn, Error **errp)
->>> +{
->>> +    SMMUv3State *s = ARM_SMMUV3(bs);
->>> +
->>> +    if (sec_sid != SMMU_SEC_SID_S) {
->>> +        return true;
->>> +    }
->>> +
->>> +    if (s->accel) {
->>> +        error_setg(errp, "PCI device %02x:%02x.%x: sec-sid=secure "
->>> +                   "is not supported with SMMUv3 acceleration",
->>> +                   bus_num, PCI_SLOT(devfn), PCI_FUNC(devfn));
->>> +        return false;
->>> +    }
->>> +
->>> +    if (!smmu_hw_secure_implemented(s)) {
->>> +        error_setg(errp, "PCI device %02x:%02x.%x: sec-sid=secure "
->>> +                   "requires S_IDR1.SECURE_IMPL=1",
->>> +                   bus_num, PCI_SLOT(devfn), PCI_FUNC(devfn));
->>> +        return false;
->>> +    }
->>> +
->>> +    return true;
->>> +}
->>> +
->>>   static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
->>>   {
->>>       SMMUState *bs = ARM_SMMU(s);
->>> @@ -2567,6 +2609,7 @@ static void smmuv3_class_init(ObjectClass *klass, const void *data)
->>>       DeviceClass *dc = DEVICE_CLASS(klass);
->>>       ResettableClass *rc = RESETTABLE_CLASS(klass);
->>>       SMMUv3Class *c = ARM_SMMUV3_CLASS(klass);
->>> +    SMMUBaseClass *sbc = ARM_SMMU_CLASS(klass);
->>>   
->>>       dc->vmsd = &vmstate_smmuv3;
->>>       resettable_class_set_parent_phases(rc, NULL, NULL, smmu_reset_exit,
->>> @@ -2576,6 +2619,7 @@ static void smmuv3_class_init(ObjectClass *klass, const void *data)
->>>       device_class_set_props(dc, smmuv3_properties);
->>>       dc->hotpluggable = false;
->>>       dc->user_creatable = true;
->>> +    sbc->validate_sec_sid = smmuv3_validate_sec_sid;
->>>   
->>>       object_class_property_set_description(klass, "accel",
->>>           "Enable SMMUv3 accelerator support. Allows host SMMUv3 to be "
->>> @@ -2649,6 +2693,8 @@ static void smmuv3_iommu_memory_region_class_init(ObjectClass *klass,
->>>   
->>>       imrc->translate = smmuv3_translate;
->>>       imrc->notify_flag_changed = smmuv3_notify_flag_changed;
->>> +    imrc->attrs_to_index = smmu_attrs_to_index;
->>> +    imrc->num_indexes = smmu_num_indexes;
->>>   }
->>>   
->>>   static const TypeInfo smmuv3_type_info = {
->> Thanks
+>> On 12/12/26 5:36 PM, Daniel Henrique Barboza wrote:
+>>>
+>>>
+>>> On 12/11/2026 9:51 PM, LIU Zhiwei wrote:
+>>>>
+>>>> On 12/12/26 4:56 AM, Daniel Henrique Barboza wrote:
+>>>>>
+>>>>>
+>>>>> On 12/10/2026 11:15 PM, LIU Zhiwei wrote:
+>>>>>>
+>>>>>> On 12/11/26 9:56 AM, LIU Zhiwei wrote:
+>>>>>>>
+>>>>>>> On 12/10/26 8:01 AM, Daniel Henrique Barboza wrote:
+>>>>>>>> riscv_cpu_tlb_fill() is setting env->guest_phys_addr_fault in 
+>>>>>>>> the second
+>>>>>>>> stage error path.  The issue is that the function does not have 
+>>>>>>>> enough
+>>>>>>>> info to do so.  get_physical_address() sets 
+>>>>>>>> guest_phys_addr_fault only
+>>>>>>>> when we have a TRANSLATE_G_STAGE_FAIL, leaving it as zero for 
+>>>>>>>> all other
+>>>>>>>> cases.
+>>>>>>>>
+>>>>>>>> What we're doing in riscv_cpu_tlb_fill() is setting it again 
+>>>>>>>> for almost
+>>>>>>>> all second stage errors.  Commit  6c9a34424713 ("target/riscv: 
+>>>>>>>> do not
+>>>>>>>> set mtval2 for non guest-page faults") attempted to fix it but 
+>>>>>>>> it fixed
+>>>>>>>> only for PMP errors.  All other errors being thrown by
+>>>>>>>> get_physical_address() are being interpreted as G_STAGE_FAIL 
+>>>>>>>> errors that
+>>>>>>>> would set mtval2/htval.
+>>>>>>>>
+>>>>>>>> Even if we change the existing PMP check for a G_STAGE_FAIL 
+>>>>>>>> check the
+>>>>>>>> code is still moot: guest_phys_addr_fault is already being set by
+>>>>>>>> get_physical_address() for G_STAGE_FAIL errors, meaning we're 
+>>>>>>>> just doing
+>>>>>>>> the same thing twice.
+>>>>>>>>
+>>>>>>>> Let get_physical_address() be the only place where 
+>>>>>>>> guest_phys_addr_fault
+>>>>>>>> is set.
+>>>>>>>>
+>>>>>>>> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4955
+>>>>>>>> Fixes: 36a18664bafc ("target/riscv: Implement second stage MMU")
+>>>>>>>> Signed-off-by: Daniel Henrique Barboza 
+>>>>>>>> <daniel.barboza@oss.qualcomm.com>
+>>>>>>> Reviewed-by: LIU Zhiwei <zhiwei_liu@linux.alibaba.com>
+>>>>>>>
+>>>>>>> Zhiwei
+>>>>>>>
+>>>>>>>> ---
+>>>>>>>>   target/riscv/tcg/cpu_helper.c        |   5 --
+>>>>>>>>   tests/tcg/riscv64/system/meson.build |   5 ++
+>>>>>>>>   tests/tcg/riscv64/test-htval-zero.S  | 114 
+>>>>>>>> +++++++++++++++++++++++++++
+>>>>>>>>   3 files changed, 119 insertions(+), 5 deletions(-)
+>>>>>>>>   create mode 100644 tests/tcg/riscv64/test-htval-zero.S
+>>>>>>>>
+>>>>>>>> diff --git a/target/riscv/tcg/cpu_helper.c 
+>>>>>>>> b/target/riscv/tcg/cpu_helper.c
+>>>>>>>> index 0689bb731e..7676132ddc 100644
+>>>>>>>> --- a/target/riscv/tcg/cpu_helper.c
+>>>>>>>> +++ b/target/riscv/tcg/cpu_helper.c
+>>>>>>>> @@ -1835,11 +1835,6 @@ bool riscv_cpu_tlb_fill(CPUState *cs, 
+>>>>>>>> vaddr address, int size,
+>>>>>>>>                    * level exception
+>>>>>>>>                    */
+>>>>>>>>                   first_stage_error = false;
+>>>>>>>> -                if (ret != TRANSLATE_PMP_FAIL) {
+>>>>>>
+>>>>>> Hmm, what about TRANSLTE_FAIL here? Invalid G-Stage PTE.
+>>>>>
+>>>>> TRANSLATE_FAIL won't set env->guest_phys_fault_addr. 
+>>>>> get_physical_address() will
+>>>>> set env->guest_phys_fault_addr only in two places, both returning a
+>>>>> TRANSLATE_G_STAGE_FAIL error.
+>>>>
+>>>> If I am wrong, please correct me. I think TRANSLATE_FAIL for 
+>>>> G-Stage translation in get_physical_address
+>>>> should set env->guest_phys_fault_addr. That's the reason we should 
+>>>> not remove this else branch.
+>>>
+>>> Is that the case? There's a lot of TRANSLATE_FAIL errors in 
+>>> get_physical_address() that
+>>> I'm not sure we should set guest_phys_fault_addr.  E.g.:
+>>>
+>>>     if (first_stage == true) {
+>>>         target_ulong mask, masked_msbs;
+>>>
+>>>         if (sxlen > (va_bits - 1)) {
+>>>             mask = (1L << (sxlen - (va_bits - 1))) - 1;
+>>>         } else {
+>>>             mask = 0;
+>>>         }
+>>>         masked_msbs = (addr >> (va_bits - 1)) & mask;
+>>>
+>>>         if (masked_msbs != 0 && masked_msbs != mask) {
+>>>             return TRANSLATE_FAIL;
+>>>         }
+>>>     } else {
+>>>         if (vm != VM_1_10_SV32 && addr >> va_bits != 0) {
+>>>             return TRANSLATE_FAIL;  <=========
+>>>         }
+>>>     }
+>>>
+>>> This happens way early in the process and I'm not sure if we have a 
+>>> valid guest address
+>>> at this point, i.e. the TRANSLATE_FAIL happens before the address is 
+>>> fully resolved.
 >>
->> Eric
+>> No, this 'else' branch is in a context where GVA has been translated 
+>> to GPA and GPA failed translate to SPA because
+>> get_physical_address return TRANSLATE_FAIL. In this context, htval 
+>> could be set to GPA >> 2.
+>> If we remove the 'else' branch, htval will be 0 with a correct guest 
+>> page fault exception.
+>>
+>> If we process this TRANSLATE_FAIL in get_physical_address, we can use 
+>> the first_stage and two_stage
+>> parameters information in a call from riscv_cpu_tlb_fill to record 
+>> the GPA into env->guest_phys_fault_addr.
+>> But as you point out, there's a lot of TRANSLATE_FAIL errors in 
+>> get_physical_address() . We must
+>> process the TRANSLATE_FAIL again and again.
+>>
+>> If we process it in riscv_cpu_tlb_fill, it has already known the 
+>> context. It can set env->guest_page_fault_addr correctly.
+>> The 'else' branch never set env->guest_page_fault_addr twice because 
+>> get_physical_address does't set
+>> env->guest_page_fault_addr in this context.
+>
+>
+> So I was just testing this patch:
+>
+> diff --git a/target/riscv/tcg/cpu_helper.c 
+> b/target/riscv/tcg/cpu_helper.c
+> index 0689bb731e..e8d647cb6b 100644
+> --- a/target/riscv/tcg/cpu_helper.c
+> +++ b/target/riscv/tcg/cpu_helper.c
+> @@ -1832,10 +1832,19 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr 
+> address, int size,
+>              } else {
+>                  /*
+>                   * Guest physical address translation failed, this is 
+> a HS
+> -                 * level exception
+> +                 * level exception.
+> +                 *
+> +                 * get_physical_address() already set 
+> guest_phys_fault_addr
+> +                 * for TRANSLATE_G_STAGE_FAIL.  We don't want to set 
+> it for
+> +                 * any PMP/PMA related errors.
+> +                 *
+> +                 * In theory not all TRANSLATE_FAIL errors should set it
+> +                 * either, but it's simpler to gate 
+> guest_phys_fault_addr
+> +                 * before writing htval/mtval2 than to dwell on all 
+> eligible
+> +                 * get_physical_address() code paths that should.
+>                   */
+>                  first_stage_error = false;
+> -                if (ret != TRANSLATE_PMP_FAIL) {
+> +                if (ret == TRANSLATE_FAIL) {
 
+I prefer to explicitly exclude the physical acess fault by 
+!is_physical_access_fault(), as did in 
+https://lists.gnu.org/archive/html/qemu-riscv/2026-12/msg00342.html. 
+TRANSLATE_FAIL is not a  return value with mono mean. We may
+return it in other cases in future, where we should also think about it 
+here.
+
+>
+>                      env->guest_phys_fault_addr = (im_address |
+>                                                    (address &
+> (TARGET_PAGE_SIZE - 1))) >> 2;
+> @@ -2146,6 +2155,24 @@ static void riscv_do_nmi(CPURISCVState *env, 
+> target_ulong cause, bool virt)
+>      riscv_cpu_set_mode(env, PRV_M, false);
+>  }
+>
+> +static uint64_t get_guest_phys_fault_addr(CPURISCVState *env,
+> +                                          bool async,
+> +                                          uint32_t excp_cause)
+> +{
+> +    if (async) {
+> +        return 0;
+> +    }
+> +
+> +    switch (excp_cause) {
+> +    case RISCV_EXCP_LOAD_GUEST_ACCESS_FAULT:
+> +    case RISCV_EXCP_STORE_GUEST_AMO_ACCESS_FAULT:
+> +    case RISCV_EXCP_INST_GUEST_PAGE_FAULT:
+> +        return env->guest_phys_fault_addr;
+> +    default:
+> +        return 0;
+> +    }
+> +}
+> +
+> @@ -2347,13 +2374,13 @@ void riscv_cpu_do_interrupt(CPUState *cs)
+>                                           env->priv);
+>                  env->hstatus = set_field(env->hstatus, HSTATUS_SPV, 
+> true);
+>
+> -                htval = env->guest_phys_fault_addr;
+> +                htval = get_guest_phys_fault_addr(env, async, cause);
+>
+>                  virt = false;
+>              } else {
+>                  /* Trap into HS mode */
+>                  env->hstatus = set_field(env->hstatus, HSTATUS_SPV, 
+> false);
+> -                htval = env->guest_phys_fault_addr;
+> +                htval = get_guest_phys_fault_addr(env, async, cause);
+>              }
+>              env->hstatus = set_field(env->hstatus, HSTATUS_GVA, 
+> write_gva);
+>          }
+> @@ -2393,7 +2420,7 @@ void riscv_cpu_do_interrupt(CPUState *cs)
+>                  env->mstatus = set_field(env->mstatus, MSTATUS_GVA, 1);
+>              }
+>
+> -            mtval2 = env->guest_phys_fault_addr;
+> +            mtval2 = get_guest_phys_fault_addr(env, async, cause);
+>
+>              /* Trapping to M mode, virt is disabled */
+>              virt = false;
+>
+>
+> I thought I was over complicating things in that approach I sent 
+> earlier and decided
+> to simplify.  What I want is to set htinval/mtinval2 in the right 
+> conditions: eligible
+> guest page faults.
+>
+> I can do that in riscv_cpu_do_interrupt(), where I know the 
+> excp_cause, returning
+> either env->guest_phys_fault_addr or 0 if excp_cause does not match 
+> what we want. We are
+> (hopefully) setting excp_cause accordingly, and in that case we're 
+> guaranteeing that
+> what's in env->guest_phys_fault_addr is sane.
+>
+> I think this is more robust than what I said earlier.  And IIUC your 
+> reply I think you're
+> leaning in this direction too.  What do you think?
+
+Agree with others.
+
+Zhiwei
+
+>
+> Cheers,
+> Daniel
+>
+>
+>>
+>> Zhiwei
+>>
+>>>
+>>> What if we introduce a way of differentiate between the error 
+>>> stages? Maybe a new error
+>>> code, let's say TRANSLATE_EARLY_ERROR, indicating that "an error 
+>>> happened early in the
+>>> process, do not bother setting guest_phys_fault_addr".
+>>>
+>>> If we do that then we could keep the 'else' as:
+>>>
+>>>  // no address to set, failed too early
+>>>  if (ret != TRANSLATE_EARLY_ERROR
+>>>
+>>>      // pmp errors don't set guest_phys_fault_addr
+>>>      && ret != TRANSLATE_PMP_ERROR
+>>>
+>>>      // guest_phys_fault_addr already set
+>>>      && ret != TRANSLATE_G_STAGE_FAIL) {
+>>>      (...)
+>>>   }
+>>>
+>>>
+>>>
+>>> Let me know what do you think.  I'll experiment with this a little 
+>>> bit, using the
+>>> gitlab bug I'm trying to fix as a benchmark.
+>>>
+>>>
+>>> Cheers,
+>>> Daniel
+>>>
+>>>
+>>>
+>>>>
+>>>>>
+>>>>> In theory this patch could be changed to 'set 
+>>>>> env->guest_phys_fault_addr only for
+>>>>> TRANSLATE_G_STAGE_FAIL'.  But, as I said in the commit message, 
+>>>>> env->guest_phys_fault_addr
+>>>>> is already being set by get_physical_address() for this error 
+>>>>> code. We would just
+>>>>> set it again, which is unneeded.
+>>>>>
+>>>>> And, in case get_physical_address() changes in the future and 
+>>>>> env->guest_phys_fault_addr
+>>>>> starts to be set by other error codes, this 'else' path will be 
+>>>>> outdated.
+>>>>>
+>>>>> I believe env->guest_phys_fault_addr should be handled solely by 
+>>>>> get_physical_address(),
+>>>> Agree. Will you correct this(Don't return TRANSLATE_FAIL for 
+>>>> G-Stage translation page fault) in get_physical_address in your 
+>>>> next patch set?
+>>>>
+>>>> Zhiwei
+>>>>> and anything related to it should be dealt with inside the function.
+>>>>>
+>>>>>
+>>>>> Thanks,
+>>>>> Daniel
+>>>>>
+>>>>>>
+>>>>>> Zhiwei
+>>>>>>
+>>>>>>>>
+>>>>>>>> -                    env->guest_phys_fault_addr = (im_address |
+>>>>>>>> - (address &
+>>>>>>>> - (TARGET_PAGE_SIZE - 1))) >> 2;
+>>>>>>>> -                }
+>>>>>>>>               }
+>>>>>>>>           }
+>>>>>>>>       } else {
+>>>>>>>> diff --git a/tests/tcg/riscv64/system/meson.build 
+>>>>>>>> b/tests/tcg/riscv64/system/meson.build
+>>>>>>>> index 3eec2cc6d0..8f6fcb3fb8 100644
+>>>>>>>> --- a/tests/tcg/riscv64/system/meson.build
+>>>>>>>> +++ b/tests/tcg/riscv64/system/meson.build
+>>>>>>>> @@ -191,6 +191,11 @@ tests += {
+>>>>>>>>       'cflags': cflags,
+>>>>>>>>       'qemu_args': ['-cpu', 'max', qemu_args],
+>>>>>>>>     },
+>>>>>>>> +
+>>>>>>>> +  'test-htval-zero.S': {
+>>>>>>>> +    'cflags': cflags + ['-march=rv64gcvh'],
+>>>>>>>> +    'qemu_args': ['-cpu', 'max', qemu_args],
+>>>>>>>> +  },
+>>>>>>>>   }
+>>>>>>>>     if 'qemu-system-riscv64' in emulators
+>>>>>>>> diff --git a/tests/tcg/riscv64/test-htval-zero.S 
+>>>>>>>> b/tests/tcg/riscv64/test-htval-zero.S
+>>>>>>>> new file mode 100644
+>>>>>>>> index 0000000000..fd1f71e87d
+>>>>>>>> --- /dev/null
+>>>>>>>> +++ b/tests/tcg/riscv64/test-htval-zero.S
+>>>>>>>> @@ -0,0 +1,114 @@
+>>>>>>>> +/*
+>>>>>>>> + * Test that we're *not* setting htval/mtval2 on G-stage
+>>>>>>>> + * guest page faults.
+>>>>>>>> + *
+>>>>>>>> + * Copyright (c) Qualcomm Technologies, Inc. and/or its 
+>>>>>>>> subsidiaries.
+>>>>>>>> + * SPDX-License-Identifier: GPL-2.0-or-later
+>>>>>>>> + */
+>>>>>>>> +
+>>>>>>>> +#define INST_GUEST_PAGE_FAULT    20
+>>>>>>>> +
+>>>>>>>> +#define hstatus_SPV    (1 << 7)
+>>>>>>>> +#define hstatus_SPP    (1 << 8)
+>>>>>>>> +
+>>>>>>>> +.option norvc
+>>>>>>>> +    .text
+>>>>>>>> +    .global _start
+>>>>>>>> +
+>>>>>>>> +_start:
+>>>>>>>> +    lla    t0, hs_trap
+>>>>>>>> +    csrw    stvec, t0
+>>>>>>>> +
+>>>>>>>> +    /* Allow S-mode access through PMP.  */
+>>>>>>>> +    li    t0, -1
+>>>>>>>> +    csrw    pmpaddr0, t0
+>>>>>>>> +    /* NAPOT, RWX.  */
+>>>>>>>> +    li    t0, 0x1f
+>>>>>>>> +    csrw    pmpcfg0, t0
+>>>>>>>> +
+>>>>>>>> +    /* Delegate faults to medeleg.  */
+>>>>>>>> +    li      t0, (1 << INST_GUEST_PAGE_FAULT)
+>>>>>>>> +    csrs    medeleg, t0
+>>>>>>>> +
+>>>>>>>> +    /*
+>>>>>>>> +     * Set a mock G-stage translation to an empty root page
+>>>>>>>> +     * table.  We want it to fault.
+>>>>>>>> +     */
+>>>>>>>> +    la    t0, gstage_root_pt
+>>>>>>>> +    /* PPN */
+>>>>>>>> +    srli    t0, t0, 12
+>>>>>>>> +    /* Sv39x4 (8) */
+>>>>>>>> +    li    t1, (8 << 60)
+>>>>>>>> +    or    t0, t0, t1
+>>>>>>>> +    csrw    hgatp, t0
+>>>>>>>> +    hfence.gvma
+>>>>>>>> +
+>>>>>>>> +    /* GVA == GPA.  */
+>>>>>>>> +    csrw    vsatp, zero
+>>>>>>>> +
+>>>>>>>> +    /*
+>>>>>>>> +     * hstatus_SPV so sret enters virt mode V=1
+>>>>>>>> +     * hstatus_SPP so sret enters VS-mode
+>>>>>>>> +     */
+>>>>>>>> +    li      t0, hstatus_SPV | hstatus_SPP
+>>>>>>>> +    csrs    hstatus, t0
+>>>>>>>> +
+>>>>>>>> +    lla      t0, vs_payload
+>>>>>>>> +    csrw    sepc, t0
+>>>>>>>> +
+>>>>>>>> +    sret
+>>>>>>>> +
+>>>>>>>> +vs_payload:
+>>>>>>>> +    /* This should trigger a guest-page fault.  */
+>>>>>>>> +    li      t0, 0x0
+>>>>>>>> +    ld      t1, 0(t0)
+>>>>>>>> +
+>>>>>>>> +hs_trap:
+>>>>>>>> +    csrr    s2, htval
+>>>>>>>> +    bnez    s2, _fail
+>>>>>>>> +
+>>>>>>>> +    li    a0, 0
+>>>>>>>> +    j    _exit
+>>>>>>>> +
+>>>>>>>> +_fail:
+>>>>>>>> +    li    a0, 1
+>>>>>>>> +    j    _exit
+>>>>>>>> +
+>>>>>>>> +trap:
+>>>>>>>> +    # Any trap is a fail code 1
+>>>>>>>> +    li    a0, 1
+>>>>>>>> +
+>>>>>>>> +# Exit code in a0
+>>>>>>>> +_exit:
+>>>>>>>> +    lla    a1, semiargs
+>>>>>>>> +    li    t0, 0x20026    # ADP_Stopped_ApplicationExit
+>>>>>>>> +    sd    t0, 0(a1)
+>>>>>>>> +    sd    a0, 8(a1)
+>>>>>>>> +    li    a0, 0x20    # TARGET_SYS_EXIT_EXTENDED
+>>>>>>>> +
+>>>>>>>> +    # Semihosting call sequence
+>>>>>>>> +    .balign    16
+>>>>>>>> +    slli    zero, zero, 0x1f
+>>>>>>>> +    ebreak
+>>>>>>>> +    srai    zero, zero, 0x7
+>>>>>>>> +    j    .
+>>>>>>>> +
+>>>>>>>> +    .data
+>>>>>>>> +
+>>>>>>>> +    .balign    64
+>>>>>>>> +cbo_step:
+>>>>>>>> +    .word 0
+>>>>>>>> +buffer:
+>>>>>>>> +    .fill 64, 1, 0xa5
+>>>>>>>> +
+>>>>>>>> +    .balign    16
+>>>>>>>> +semiargs:
+>>>>>>>> +    .space    16
+>>>>>>>> +
+>>>>>>>> +
+>>>>>>>> +# Root G-stage page table (16 KiB aligned for Sv39x4, 
+>>>>>>>> zero-initialized)
+>>>>>>>> +.section .bss
+>>>>>>>> +    .align 14
+>>>>>>>> +gstage_root_pt:
+>>>>>>>> +    .space 16384
+>>>>>>>> +
+>>>>>
+>>>
+>
 
