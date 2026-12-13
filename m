@@ -1,140 +1,140 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFEA4606A31D
-	for <qemu-devel@archiver.kernel.org>; Sun, 13 Dec 2026 22:50:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F84D606A31D
+	for <qemu-devel@archiver.kernel.org>; Sun, 13 Dec 2026 22:54:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YHYjydnD;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Y+xCFzlE
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WrrftDZE;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=T5h7iT16
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xcsO5-0001Ek-LI; Sun, 13 Dec 2026 17:49:49 -0500
+	id 1xcsSZ-0001yQ-Gc; Sun, 13 Dec 2026 17:54:27 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xcsNz-0001EF-Tt
- for qemu-devel@nongnu.org; Sun, 13 Dec 2026 17:49:44 -0500
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+ id 1xcsSX-0001y0-EV
+ for qemu-devel@nongnu.org; Sun, 13 Dec 2026 17:54:25 -0500
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xcsNy-0000fp-7d
- for qemu-devel@nongnu.org; Sun, 13 Dec 2026 17:49:43 -0500
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+ id 1xcsSV-00012K-OQ
+ for qemu-devel@nongnu.org; Sun, 13 Dec 2026 17:54:25 -0500
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BDA02Yq075784
- for <qemu-devel@nongnu.org>; Sun, 13 Dec 2026 22:49:35 GMT
+ 6BDEsqJ41651074
+ for <qemu-devel@nongnu.org>; Sun, 13 Dec 2026 22:54:21 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- 8b4RcUd0T2ee3J8DgiS58UtEZl4K5AFVHl3R9pDUH5g=; b=YHYjydnDIYBoyEY6
- +lW5RSFl5N+2TnXaDt4rTvKbKa1vx7jHhCaGJhraFlB+m4zG/1bzabD5QJ6OXIFa
- fAaFLK0V9dmGFZyPJi8IyIcY7MESjOs9xAWIPO7RKs8O5Q0mCe2URMk/8Zb584kL
- Jly9kWgV6O+bfOLLSal+bKrSUsIeEGYJExEtDKHCUSn75lo2WeZ6KDWZRWT8O1/d
- 7l/ez8uD09w2p+Kwsji1uIhex/GRhhRLB1JPGN/FkZ98QzGSpIvszZgDCznO+pd1
- marc1e8fCDaWiAFMHn8bX3ZW3DTown8F6qleI63n/zkRupawxUqLMXeagsPrx0pu
- UblP5Q==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
- [209.85.222.198])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyjq3ngp-1
+ GUJqZoLnh1u8vPOkxIbD6NmaH1qSH5XJgnjfroHQA0o=; b=WrrftDZEFo7ohKxA
+ xa4A4/uzvEyK7KfQBzs65B1W+6fkznSEtP562GZ0AGZiall2GOrkmZpiYW59P9kS
+ FWme8xEfievi3QnolyOtVlqd77J0BkPJ4ESIbXQwWO2vPEYAspgNlR1s7ziTZmBD
+ Olj5wPz/MjtBLqpThht93zCLaSITM6bfxGz1aKh2rfUGMuwH7Iockfef2BXC3tCX
+ R53tdvrjuMbpHPQM5IXvXVXLhvvdcoCkkZOfvpehCXlU7OqHD07O3C6uG3Y4Fy/P
+ bAbE33/QU+SWIw/MWeyI+pS+qmyfIH6cR1VZQ1iEe1DWZcR19TCBGMAr65fjgPjF
+ 988Eyw==
+Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com
+ [209.85.219.69])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyk63mr8-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Sun, 13 Dec 2026 22:49:35 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id
- af79cd13be357-94b03c45677so208160885a.0
- for <qemu-devel@nongnu.org>; Sun, 13 Dec 2026 14:49:35 -0800 (PST)
+ for <qemu-devel@nongnu.org>; Sun, 13 Dec 2026 22:54:21 +0000 (GMT)
+Received: by mail-qv1-f69.google.com with SMTP id
+ 6a1803df08f44-921e1950a0dso45986886d6.2
+ for <qemu-devel@nongnu.org>; Sun, 13 Dec 2026 14:54:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797202174; x=1797806974; darn=nongnu.org;
+ d=oss.qualcomm.com; s=google; t=1797202461; x=1797807261; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:from:references
  :to:content-language:subject:user-agent:mime-version:date:message-id
  :from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=8b4RcUd0T2ee3J8DgiS58UtEZl4K5AFVHl3R9pDUH5g=;
- b=Y+xCFzlE0CkJUU82eXpy5d3OONM1WuSmuebtFct7ASaFsOUwKS+0im1OXPWLSdxgEd
- w5z60rnGmq1mYh/KFER7Cpk+3HJUErrf2WE9uXsnsAdrq/VqSbkxlKjYQcoSd6ltKEcz
- FqbP2Nn7yuvmC3eMALpcmh50TY+GJqVecnfC2sRo3xsgYttOBmxBJtSyPBdw94g5w1yU
- sOU0dP6IbhMb5xSlAfQnQMxqP7LG6w2xjpBhBwh5XgNI+rhYt5kHGQYUdtvrtIBdZn0a
- qQsA8kFExMTQ55Rk+xVB36XCWwARdzjg441sKF4WajqeQWQpOoOS3NCsM9nMtB1vqHte
- 1Zzw==
+ bh=GUJqZoLnh1u8vPOkxIbD6NmaH1qSH5XJgnjfroHQA0o=;
+ b=T5h7iT16BPQTN3n9hVr8kuBKAlUvyYI+0brh8NOTH0htFWlSz4WXJzHxR2soRRl+7N
+ IyXtOeuPBwcT+IPN6FJY0BPA3dV+p5PEhSS+vTCjyJFPg1cGk2w+p/HSYaFyLSyBwbsg
+ dcSqONCDELu8OrlQAweASmjF2I8aInOGawpx6Y9BCt0GxiLse77AYbbfLTrKgXHJeotn
+ hGFskItens3xtr+H5L/4+IJy0MJ99kIaABzO8rFJsGz1oZ5qXP4e33/ynRZT13F6I8To
+ zgbLPhVXUAOZQBdyB7l5yA40a6aNJ+ZwGXeioEUQ6fm50B2/kKl1azvLEisqwZIkSlF8
+ smmg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797202174; x=1797806974;
+ d=1e100.net; s=20260707; t=1797202461; x=1797807261;
  h=content-transfer-encoding:content-type:in-reply-to:from:references
  :to:content-language:subject:user-agent:mime-version:date:message-id
  :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=8b4RcUd0T2ee3J8DgiS58UtEZl4K5AFVHl3R9pDUH5g=;
- b=IZGduByGlLrYclvE3PD3tOvZsIX7ifFBNYDO+q6cqzXdUcjIhu+OfrAzL059L4/WwG
- 5XB8rHWfbYM13F08xy3IvE10m1SQ4fshYpb5j7iHIQ251jDuBlfFLFrYCwKMOo/u8p0+
- z36LVvlLPzJvyOTIOEsu1XjvFAok8I/k5piyo+xf0JRU7qmYWy0pL3nXliXr1m+oheQB
- 8FrLuwMdLj7qBht5bNxC64fPMr5JNifDAK5Bf4nQprAID8oY2MFs5RNj4gTlYi9Pb50O
- 5ZauP2ax5NZ8Kzs2C5rZ31gDRWWQtmXpe63PRmMWWV5Loe9YgvZ4oOG0VKA141MeDCg5
- DARg==
+ bh=GUJqZoLnh1u8vPOkxIbD6NmaH1qSH5XJgnjfroHQA0o=;
+ b=uZLcAWGYm+juoggsKMCHaxgIHfbhMPapYgX33Nq7Eyjw2/UMaRKK8NUtKHIMKgJj1P
+ QaDzD28ZM3GJ2Unup5jQdBZu5tWNDUy9h3lOhssT6vPZxD5BmgX772rt9A5nFhXtnt/v
+ Df2/QxPi+OS3E1itHFe+dE7tQ5i3a1s8xqHYnKWqVn36+t/uQYuj86bU8EhlcyZ1Qg1H
+ ObWdqHLHSeYyWYZ+R79HlpPjGsyqSiIPOGQRDhjSNUBsW42UKV7k+/vreMLVInbKE/CS
+ N4/idZXJEOANcZQid9GH/0STS96VuyHLGIni3Aw7hkBD7i9Qv0hZld/BkhkLGpL/LFRr
+ /1cw==
 X-Forwarded-Encrypted: i=1;
- AL+hErHCVqrBru5irAGcyylMu1VXiE8cd4/DAeqZ0p7h/eixvfErHbirCNyJK9i9ZqGxRVJLrGGIOqYAKQx1@nongnu.org
-X-Gm-Message-State: APuU4Z9mshP7A9AbSlvr7fI9Bw/pDOvMmdlm6GDifXegkiH2N3zAW8g1
- zfC1FDifv2EqE5aC4qY8NGVpOGLGOuAxUfDC/oYn+Fa+yckcKEPVnj9E4ntGfjR4d0n9muKrsXB
- TSKWCbEtuv9b/bbzkC6Lr5e0+USTkAlCq4x2xCJ9486pxtInjh3sQdf64V9nhF2A7fA==
-X-Gm-Gg: AZFdTZeFPuDsUeo0usszefmCqgnWb6g/6gb6wpGJ60fmJ4v1eZXxC6v41RxQuEjxXYn
- K3zP9zYEUb2LPUrEJ+xuh1jOM/asZ3AX4K9gEZwzhnYV2UAveMNXJPlNhoINR4xQOuXlpNzTjMo
- +/870P4+dXrhTq3K4HpQfdn+U/Xam9btUliXMz4pqH/ZbTqYxafEsU+MndHURw8r9jDH0/F/pmZ
- pb47zw8Ek64RGFwJX2d7VYi/dkNkd1zM/t7+j+ZsFc6LPhOZ5KIhZgwhSU3qrnxvNyYKFPkSA5f
- k3YFnDUjUKdX5vz8GfhUf63ttNnk84GKCkc3QLk7vFrJk1vII8a/+dt8dccLCwhDVoa90Ul8lR6
- bo7+4w/TNOowvwvFebikUJ5uGWnUjKXbdfd5SUCrkkBMf0LyZeyEUseldfKsQ8ys7Tc0uEp02wk
- NxX/92//VqTEyhGJjrLw==
-X-Received: by 2002:a05:622a:3d0:b0:535:a5fb:67f6 with SMTP id
- d75a77b69052e-55eab5d4566mr86662531cf.66.1797202174440; 
- Sun, 13 Dec 2026 14:49:34 -0800 (PST)
-X-Received: by 2002:a05:622a:3d0:b0:535:a5fb:67f6 with SMTP id
- d75a77b69052e-55eab5d4566mr86662311cf.66.1797202174009; 
- Sun, 13 Dec 2026 14:49:34 -0800 (PST)
+ AL+hErEHuOUinPJg7QFhX4MgIYwdJIjT0TC/xToLy5h8C7Fl1kNoo4F2RVqA5nbxyt/C0BZhby4Tp9GehIOJ@nongnu.org
+X-Gm-Message-State: APuU4Z9tozWNjHqF1rDImK17xjJeAXa9aCoS4Zfh+ntw4tEXLHThmbnU
+ wv3bg/nuqalgIohxR910fARrgKZVeT+wlDjpC+IpUtZvihsIn97m8yABKGHGnvR+YkwLlBKD/Y5
+ YSZZ40v3s6xQU/A4rLfy1SSTPvLB3zCdP2stbDu65qaGc9Ppq4nJffEzg5Qk2gj8arg==
+X-Gm-Gg: AZFdTZdcndUmZRzAAL6vsiXeP/Gq1Gsb/X26QY69WXWIJU3efmsaQCXXLQoZiNmZEUV
+ nLf0HdiUDJWSZBWqHP7lqBijMFpH5+7Nu8j5xxCjMXzdtvrxnQXVybwBJ/S1Sw2cybXRrOW45dj
+ rjT4Oy86kIp2fzsOP30WZGMFyU9SKOSzoZAdcQ1ufV0KRd8MLu/cfLQBJ1yIm+x6NvDHckuLK2m
+ YoQZORpRoBpUh1hbYar/aeqGdG/eTLbq7CsGxljcMdVSJH21Cq+AfU4+wqKGEjQlISBibtN5+wV
+ e/NzhITPzGwDXYLJhJH7PjIm6WCzKEEUSJmgl5Teqe1r+92udw+Q+1EUswkpn7axLD4iJHqHJ3d
+ dtCR7E6CPIaX9k2pQbHHy0v+EVO3ClI6Hpf5NgXRAG7Bzr/l3E4qFMPhvSSXsvEmfVexl8Y6+aL
+ ZXPAmNV4JJUoF/+Q3JJw==
+X-Received: by 2002:a05:622a:4d1:b0:560:2598:2791 with SMTP id
+ d75a77b69052e-56025982a52mr2283331cf.24.1797202461045; 
+ Sun, 13 Dec 2026 14:54:21 -0800 (PST)
+X-Received: by 2002:a05:622a:4d1:b0:560:2598:2791 with SMTP id
+ d75a77b69052e-56025982a52mr2283181cf.24.1797202460634; 
+ Sun, 13 Dec 2026 14:54:20 -0800 (PST)
 Received: from [192.168.69.207] (pmd666.hd.free.fr. [82.67.153.177])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc28ae4e83sm262942385e9.3.2026.12.13.14.49.33
+ ffacd0b85a97d-4e64c209b4asm6110988f8f.16.2026.12.13.14.54.18
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Sun, 13 Dec 2026 14:49:33 -0800 (PST)
-Message-ID: <0fc2d0cd-feed-42f3-8c9c-255a2b8f9925@oss.qualcomm.com>
-Date: Sun, 13 Dec 2026 23:49:32 +0100
+ Sun, 13 Dec 2026 14:54:19 -0800 (PST)
+Message-ID: <9febb882-d266-4b07-99f6-ebd8d891f8fc@oss.qualcomm.com>
+Date: Sun, 13 Dec 2026 23:54:17 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 05/51] accel/tcg: Fix flags usage in mmu_lookup1,
- atomic_mmu_lookup
+Subject: Re: [PATCH v3 07/51] accel/tcg: Assert bits in range in
+ tlb_flush_range_by_mmuidx*
 Content-Language: en-US
 To: Richard Henderson <richard.henderson@linaro.org>, qemu-devel@nongnu.org
 References: <20261211234202.2345016-1-richard.henderson@linaro.org>
- <20261211234202.2345016-6-richard.henderson@linaro.org>
+ <20261211234202.2345016-8-richard.henderson@linaro.org>
 From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-In-Reply-To: <20261211234202.2345016-6-richard.henderson@linaro.org>
+In-Reply-To: <20261211234202.2345016-8-richard.henderson@linaro.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEzMDA4OSBTYWx0ZWRfX1iANyeKMqTTg
- xTJdWLatbCzJRAn/jVLhYnVQO6dCLs2SssNlq+EqucdKtuXn5ZGrAKpxDdOGUT7Acv/NWnxbNAe
- GStXWmwx79WIoAjOMz5Y/mRBfjBV3PhUQiaFtzooApU0s/DrLyjgoGqgQZfDmwct8kRyvTERZx6
- uG0F9HuVvby4AyNKkX5i7HvN0a7PRIJnr6uieJd5gn1wC3cWur46a9cqedzT5JB/d2BAZDrDAMu
- 3JYlgwkNeqOGmUb/iMxWZUBz6FERKi68/hAiZDDvwRgIdJSJSeQZzVaxLhWGtKQnmBn01Org/0H
- DpHXaBqtvfsmxqQXTDc8XSONfq6u7zpYQTJpgu4JKBmPvxg0WibwXN1/4yehN8zb0k4JnZwxl7I
- ht3CqZfbOLIZTY9YVkdJEqEnt601hE7MP/VLeTcShveUbwVW0fiajz/za8sgS2IwvwFuBZIl9gM
- t/YPKfI4O57yaOyvQGg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEzMDA4OSBTYWx0ZWRfX5PBESzzzK92a
- dIRkuYj96Q06MW9yYKgeJdJz5ckBC7luYdc6ErGDI1jg0+eTsEC+6vDvDYc2KEunrnYGzqhfBDE
- kOyays9oomZuq1kIAxJsXz4N6lwgE1E=
-X-Authority-Analysis: v=2.4 cv=MMz1C8Zl c=1 sm=1 tr=0 ts=6b1f20ff cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEzMDA5MCBTYWx0ZWRfX0C1NGgHUpi/K
+ F2nO2TF6o6vSvVHBj306KNSrHDBfJfAiHPbSwE8fCCFfbotz4p47TzSDHjHJ/Lo4lvvPX+SXwgd
+ HDG63eHhaQXmEVUZx9e4BPedyPWKoOJLKVqcLNZu8TGZC+5psxuMSsOLPi42Dh9NCaX5bpYc0Ft
+ C0jAE4wA2OUEgoWRISNbHD86rBVaLXtVC2pM8iYAG3z6Lb2k2xXCyHt4EK5rIuYFqsln1IHhsuw
+ RkhOHxzH8wMRxVviBQNSnDuv77DtBECdoH2Z7MFbErVH+7vfjIHkuzpmdDvm2Ox4AAozMYpeNyT
+ dR6t/mhcBCy4PSZP7EkezB0BpdfVuW44Tw1VvstJo1Xg162ALyFtM0q2zTpfMRDOOyPDc4lHwZI
+ LmqJQsXdO5A8qcsKN0+QhFqAxikRBo5x+l2kkBxHBApyoFirv3GEHiaU5jh9s0OD+GZy50k74ha
+ 5CyObZnna8zxZhMVLxA==
+X-Proofpoint-GUID: PS4oAmKRTFhcyt4k_WSq-Ms9nphkw1LL
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEzMDA5MCBTYWx0ZWRfX9gLZ5OQgqNW4
+ XfwdH6QqiUgqnU4c8JC10BtiVK52Uu9M4HpG9bV2aFS8NbyxQeYrh55kBpRMPd6YLK2H/dKGeHH
+ Z5j7trM8/pZY0n4vVTijRn+s/bALJ/U=
+X-Proofpoint-ORIG-GUID: PS4oAmKRTFhcyt4k_WSq-Ms9nphkw1LL
+X-Authority-Analysis: v=2.4 cv=A+P5rKWG c=1 sm=1 tr=0 ts=6b1f221d cx=c_pps
+ a=wEM5vcRIz55oU/E2lInRtA==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=KKAkSRfTAAAA:8 a=0I-vPpsa8RetYOv7y4YA:9 a=QEXdDO2ut3YA:10
- a=NFOGd7dJGGMPyQGDc5-O:22 a=cvBusfyB2V15izCimMoJ:22
-X-Proofpoint-ORIG-GUID: Typy2gfEkKaOpNGPvICMhGXy9ce23z7c
-X-Proofpoint-GUID: Typy2gfEkKaOpNGPvICMhGXy9ce23z7c
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=KKAkSRfTAAAA:8 a=EUspDBNiAAAA:8 a=PnE9NiBO5pO7HoerWgQA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=OIgjcC2v60KrkQgK7BGD:22 a=cvBusfyB2V15izCimMoJ:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 lowpriorityscore=0 priorityscore=1501 clxscore=1015
- suspectscore=0 spamscore=0 malwarescore=0 adultscore=0 impostorscore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ clxscore=1015 impostorscore=0 adultscore=0 phishscore=0 spamscore=0
+ bulkscore=0 lowpriorityscore=0 priorityscore=1501 suspectscore=0
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612130089
-Received-SPF: pass client-ip=205.220.168.131;
- envelope-from=philmd@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
+ definitions=main-2612130090
+Received-SPF: pass client-ip=205.220.180.131;
+ envelope-from=philmd@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
@@ -162,17 +162,72 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 12/12/26 00:41, Richard Henderson wrote:
-> The INVALID bit should only be auto-cleared when we have
-> just called tlb_fill, not along the victim_tlb_hit path.
-
-These look like 2 atomic changes in a single patch.
-
-> In atomic_mmu_lookup, rename tlb_addr to flags, as that
-> is what we're actually carrying around.
+> The only target that does not use TARGET_LONG_BITS is Arm, which
+> only reduces bits based on TBI.  There is no point in handling
+> odd combinations of parameters.
 > 
 > Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
 > ---
->   accel/tcg/cputlb.c | 36 +++++++++++++++++++++++-------------
->   1 file changed, 23 insertions(+), 13 deletions(-)
+>   accel/tcg/cputlb.c | 18 ++++++------------
+>   1 file changed, 6 insertions(+), 12 deletions(-)
+> 
+> diff --git a/accel/tcg/cputlb.c b/accel/tcg/cputlb.c
+> index a874a06994..65c954ca3b 100644
+> --- a/accel/tcg/cputlb.c
+> +++ b/accel/tcg/cputlb.c
+> @@ -752,20 +752,17 @@ void tlb_flush_range_by_mmuidx(CPUState *cpu, vaddr addr,
+>                                  unsigned bits)
+>   {
+>       TLBFlushRangeData d;
+> +    vaddr tl_bits = target_long_bits();
+
+tl_bits is used to count, vaddr surprises me, I'd rather unsigned type.
+
+>   
+>       assert_cpu_is_self_or_stopped(cpu);
+>       assert(len != 0);
+> +    assert(bits >= TARGET_PAGE_BITS && bits <= tl_bits);
+>   
+> -    /* If no page bits are significant, this devolves to tlb_flush. */
+> -    if (bits < TARGET_PAGE_BITS) {
+> -        tlb_flush_by_mmuidx(cpu, idxmap);
+> -        return;
+> -    }
+>       /*
+>        * If all bits are significant, and len is small,
+>        * this devolves to tlb_flush_page.
+>        */
+> -    if (len <= TARGET_PAGE_SIZE && bits >= target_long_bits()) {
+> +    if (len <= TARGET_PAGE_SIZE && bits == tl_bits) {
+>           tlb_flush_page_by_mmuidx(cpu, addr, idxmap);
+>           return;
+>       }
+> @@ -793,19 +790,16 @@ void tlb_flush_range_by_mmuidx_all_cpus_synced(CPUState *src_cpu,
+>   {
+>       TLBFlushRangeData d, *p;
+>       CPUState *dst_cpu;
+> +    vaddr tl_bits = target_long_bits();
+
+Ditto. Otherwise,
+Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+
+>   
+>       assert(len != 0);
+> +    assert(bits >= TARGET_PAGE_BITS && bits <= tl_bits);
+>   
+> -    /* If no page bits are significant, this devolves to tlb_flush. */
+> -    if (bits < TARGET_PAGE_BITS) {
+> -        tlb_flush_by_mmuidx_all_cpus_synced(src_cpu, idxmap);
+> -        return;
+> -    }
+>       /*
+>        * If all bits are significant, and len is small,
+>        * this devolves to tlb_flush_page.
+>        */
+> -    if (len <= TARGET_PAGE_SIZE && bits >= target_long_bits()) {
+> +    if (len <= TARGET_PAGE_SIZE && bits == tl_bits) {
+>           tlb_flush_page_by_mmuidx_all_cpus_synced(src_cpu, addr, idxmap);
+>           return;
+>       }
 
 
