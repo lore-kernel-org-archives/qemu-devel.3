@@ -1,101 +1,101 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C97E0606A31D
-	for <qemu-devel@archiver.kernel.org>; Mon, 14 Dec 2026 21:46:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 811EE606A31D
+	for <qemu-devel@archiver.kernel.org>; Mon, 14 Dec 2026 21:51:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ORK3LzwX
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d5Cs/fp8
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdDry-0000TI-Mi; Mon, 14 Dec 2026 16:46:06 -0500
+	id 1xdDwl-0002bS-B7; Mon, 14 Dec 2026 16:51:03 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <shentey@gmail.com>) id 1xdDrx-0000Sw-DO
- for qemu-devel@nongnu.org; Mon, 14 Dec 2026 16:46:05 -0500
-Received: from mail-wm1-x32b.google.com ([2a00:1450:4864:20::32b])
+ (Exim 4.90_1) (envelope-from <shentey@gmail.com>) id 1xdDwj-0002ZZ-SS
+ for qemu-devel@nongnu.org; Mon, 14 Dec 2026 16:51:01 -0500
+Received: from mail-wm1-x32a.google.com ([2a00:1450:4864:20::32a])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <shentey@gmail.com>) id 1xdDru-0007F3-SZ
- for qemu-devel@nongnu.org; Mon, 14 Dec 2026 16:46:05 -0500
-Received: by mail-wm1-x32b.google.com with SMTP id
- 5b1f17b1804b1-4bd85564de9so701555e9.2
- for <qemu-devel@nongnu.org>; Mon, 14 Dec 2026 13:46:02 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <shentey@gmail.com>) id 1xdDwh-00020g-T0
+ for qemu-devel@nongnu.org; Mon, 14 Dec 2026 16:51:01 -0500
+Received: by mail-wm1-x32a.google.com with SMTP id
+ 5b1f17b1804b1-4bc39f8eb98so736815e9.3
+ for <qemu-devel@nongnu.org>; Mon, 14 Dec 2026 13:50:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797284761; x=1797889561; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797285058; x=1797889858; darn=nongnu.org;
  h=content-transfer-encoding:content-type:mime-version:message-id
  :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=DWYcPS6k++q9NCOoQBMJ2TpwxarzhE3R+8SOlvgP0wE=;
- b=ORK3LzwXM4oliTxohbLF2glI8SrtfJsbgO6ZfcVKrHiMWVVjTUbh7E5Cgk4zwdxQ78
- VB5GXP9jWomLf/KODBPay0V/KAeiA8n1jhoum9WUXoxAqTq+b0vMeK/zQbvspgfrAQg7
- IJ0BwFeDMBFxthstQYSej9EP/nCbMMNtgPcyTkm+0KbWk51z/uRaTvQacsNFW/pImWvC
- bItp1JlaZadjyNpeq1+gaZMIGCK24oCDBjC59od5jlamAjCT4nWiMHhZWN4gAt7BJCjp
- QBXZ2EI+EL3Bgj0fakObwrOcN83+ISWXXlX4f3wcMkioVyJ8csGDNbRONSR1i1dokgGI
- e5OQ==
+ bh=ZMNrGA4tOqWHFSEu85iWKjBZjqG+/4cx/HqbihRAQLw=;
+ b=d5Cs/fp8Eedg19OQPI5RuL2Xo6oIvKGbLDNf3UeYzcGDQfpSYDucpcE9KuTrglmkNF
+ 4II7iT0Zlt8u6nXxwx319fhov6zdMXZ+WcQF3tw9hVpL+DMnIRz0AukD9y26VxcKuDit
+ kqgudPGt17mvGTNsKxkV0FEPtLbWS/j2YCERJGkOXJXro53OShNqGwDo+Gp0uUk/BfUT
+ 0kk+2b7/ffCvTJUIrzO9DDXN6Qf1o2s6jspDFvQ8ZaDjHm3vAz4VzVOmopImx+z3tEFH
+ aZSrZ67Oo4tgocZT7UZg9fDl+fmsxrcswYPioDjo18kz2NQM3wKvYOogWoy9W0bqA/W1
+ wVjw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797284761; x=1797889561;
+ d=1e100.net; s=20260707; t=1797285058; x=1797889858;
  h=content-transfer-encoding:content-type:mime-version:message-id
  :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=DWYcPS6k++q9NCOoQBMJ2TpwxarzhE3R+8SOlvgP0wE=;
- b=TrsLM2ahZehfEBBdSJYrLUbyvM9LeY3OdcMgiy1sobFdK5qQ/YbdC4Lof1KqnxZvQH
- s5ZAAusiPOyqr+Pd8GeXw9thDXjJ/salEtJNGoDIGWu+oOSJKtbfYv0M173TUijXXyyA
- QliDr4S0ptDCp4MnXhWiL88jO8y4h3JmduNMIjwzMIDpPAtdmVQh8U0pcM8lW4GO4Z7W
- +G9D/UNG7bHWMT7f0u9MmB0+DwyIBJQXJ6+RfS8pmNmasg3xQIU1L+B0euXgG4VcO0P3
- rhOwcLHDtxiG3sq8if85R43QMQn9WKgrxSKJjEOytu3q/ctcTBAuYp0BvqJxQffjmGuv
- of1Q==
+ bh=ZMNrGA4tOqWHFSEu85iWKjBZjqG+/4cx/HqbihRAQLw=;
+ b=T0fOx4MMLkbVA6NK/N4Jz+Wvxo79K4xHQJ5CpVNkeHAyf3PBJqzk6tUaKyjsM/atbF
+ InSOoH1ohZEtMhrV4plcPouoAS3wgpi7o9nz7SveyOxQmERsBeb18KACw2c4QoLkKpnE
+ NgzuiM4rmQLsp+2BIZH5zHMWmS+OAmh044GnbmY6+srPU/IvLot6N3bCDqFzRtVlMIQu
+ 3OgcEPcFocW9fd1fnFfmheflS5yiKBF/4y/zM3hRE8yJGjogPQyQYWnAdVJ3TrSWwxaA
+ jvUY8JWhNje/e191sxuuy+7jNrkF/zewpWGfYKeL48ofNB8F30SQ2ZXD28BhCLnpqyBf
+ yepA==
 X-Forwarded-Encrypted: i=1;
- AL+hErHUwMspJng4O+rP5apxgtUSV+8E543k8JU31H/UzZMr4cKxVBko6Hoq03Bx636uY2PzB91lkkc9mOUC@nongnu.org
-X-Gm-Message-State: APuU4Z8Ygln8JGPBxqO0jfE1lvUBJweN5i23mUaAmLt0ra6sWzlIm7JO
- rupHAnAZaeoLn3BRSmrYp6q+vURXfZcHnE4wp9K2MtoZ0TZfd4TfNEv63YCgVw==
-X-Gm-Gg: AZFdTZeuCfTy0r41wMlXZJCFvkb3BIvI1wjW22n3fdtBv64Rw+Kq/AREa7JV6mZGu7U
- Y8Jx+Oi2mQxDRdGGzS4aP0U3nOa/cukalA6DbsUwgjjwMKSGyceKBgwCfVwhCFc1dMFZ4UHa48v
- 3tPhnTOfnunz/oNHNvuox7ePBhWhFSxCt4ONw3vR5zAJOBL60Ur03szRHxKbhFaLeTkhH7+AJHb
- ouO2NsTlpbjoH2MWRHoUWKaAuK+hc2jBItx0aeR77uZizOGwKOqaPqd0psoM4LRMQPcRQgIUJov
- Wkdc8BeTYwHje0q0detGrbvrEiVuEZjnDM+7Gj54JJQj7bv4/nihKqHAHG8NPp6ookXr6j5p01C
- 2nrZHuakWYoyW6gFJHyJiFbozFtPxJDmln2thes1VBbVKX0gIS/o6YOLjmlz3jpWe8zySSUwThh
- thWEqWunF53/SXSPADr4ZBYGRWSs9phNP8pS4CAMUDCzZjFBJqKDUQgVsWD1jvHBPIDJakrucUR
- GdhR1zNOIjjoafD2baAaIhHAcar/9jZDgted2MchGN07kQ98/QJhL+FkbgjU210zVej2gaUOO+u
- W7LEr8bUs655iTte4jtgKXiW4jvKntH2K47W4Zhfol5FswBk3vd44IjChJrQ1EwSfeVzmVjGMBR
- BVGfitHVu1E7OZm4DDYe0QA5uSeNF9s8IY2ufk01u9OfAjvJ/cA==
-X-Received: by 2002:a05:600c:c4a6:b0:4bd:831c:e8d1 with SMTP id
- 5b1f17b1804b1-4bd831cf3f6mr76150975e9.26.1797284760811; 
- Mon, 14 Dec 2026 13:46:00 -0800 (PST)
+ AL+hErFrNCSVDehcw8IfIo/dujaOYuulIIHoTVhftByRBF443u9RAVXmyMZRgFaHBQYyiPlDJD+4pveZ+Ul3@nongnu.org
+X-Gm-Message-State: APuU4Z+4PEthwf2bkpTipVIs37CIM03DTdCvWQeuX/StWpx46YOWgJOe
+ gXLT7Z/ypcarueLPtTDjP8zu9P4B7nzGRQXaOgE+cQIq90Vp9qrywcgdrR6T/w==
+X-Gm-Gg: AZFdTZcxsyJoRuJ8EI76JA+1zSM8G0xlnAvtZtxQdKezZO9DH6+qI1fWFK3AnacDkE+
+ iLB9RYC+BZLsoNxPjtXOm9Lz+B+0UCLirNmHyqP5wmlc1hMBcnpe4artT1ORoz90IZvnAUip1oF
+ hdX6Ec2ce2ndVMsM9eezBD+tK2zaH2CdoT8PHa/2EsGHxUw1yQB2E/CGOfMQiHGMfnuZilzWT/V
+ xKOdH6nzd00ARnFQm/sWfDXAPY/CLvqqOkLSjqmSA3h9c173tg7d3fpZbWsxazTU8lq5lqL+Oxp
+ yf7lfVVoyyNrCGNXl57HbeExS/9ww8wLE1L79BBk89u0t4tjljRHXFE8yzCNwk4+EQEzWk1o65v
+ gZbhb7IJukYD2N6cU8xJC8Z73HiDYlB9K8fgTXxBCt3KWAPsumVnBVw8jwDu2Du5H/9fapgfDS9
+ +bJzlohpClgi3WTNquUreJZ3UxEvm3zjL9Nysk7bwKKa62fChsOpAPP0K1Ha2o4nYwnQ/t6kTxu
+ t9lb12vU0mnl7vIhqTXpjV1dCCX37NpnWFZI32jIKIG7H6krs3sxPp8hoyz1PyfGnyNsN33wj8o
+ pM8lhdeXZGL3X1yvY8tewzY9tbjyteZb9+lzvGDcSCBaXtoKiqmEkSJFgBSZvJ8y0Pni7GYIODT
+ ie/F/p8a+ODQkKYrHRWwMbJWuzcPJKNNWbgOCnOx8wEqj0/SBrQ==
+X-Received: by 2002:a05:600c:8b35:b0:49f:ce78:356d with SMTP id
+ 5b1f17b1804b1-4bd8c4fce50mr97645e9.30.1797285058399; 
+ Mon, 14 Dec 2026 13:50:58 -0800 (PST)
 Received: from ehlo.thunderbird.net
  (dynamic-2a02-3100-24d2-4700-b589-7a95-5b01-6b4b.310.pool.telefonica.de.
  [2a02:3100:24d2:4700:b589:7a95:5b01:6b4b])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e903dea912sm564022f8f.25.2026.12.14.13.46.00
+ 5b1f17b1804b1-4bd8bfcaf37sm2173735e9.11.2026.12.14.13.50.57
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 14 Dec 2026 13:46:00 -0800 (PST)
-Date: Mon, 14 Dec 2026 21:45:56 +0000
+ Mon, 14 Dec 2026 13:50:57 -0800 (PST)
+Date: Mon, 14 Dec 2026 21:50:55 +0000
 From: Bernhard Beschow <shentey@gmail.com>
 To: qemu-devel@nongnu.org, Bin Meng <bin.meng@processmission.com>,
  QEMU <qemu-devel@nongnu.org>
 CC: Bin Meng <bmeng.cn@gmail.com>,
  =?ISO-8859-1?Q?Philippe_Mathieu-Daud=E9?= <philmd@oss.qualcomm.com>,
  qemu-block@nongnu.org
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v5_06/10=5D_hw/sd=3A_sdhci=3A_?=
- =?US-ASCII?Q?Honor_i=2EMX_uSDHC_vendor_clock_gates?=
-In-Reply-To: <20261104165927.678833-7-bin.meng@processmission.com>
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v5_07/10=5D_hw/sd=3A_sdhci=3A_Pr?=
+ =?US-ASCII?Q?eserve_uSDHC_status_enables_for_U-Boot?=
+In-Reply-To: <20261104165927.678833-8-bin.meng@processmission.com>
 References: <20261104165927.678833-1-bin.meng@processmission.com>
- <20261104165927.678833-7-bin.meng@processmission.com>
-Message-ID: <DD4D36E4-0195-493E-B623-F5F1422556F8@gmail.com>
+ <20261104165927.678833-8-bin.meng@processmission.com>
+Message-ID: <B13D048B-7623-4FE0-989A-B5B9893FE52A@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain;
  charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2a00:1450:4864:20::32b;
- envelope-from=shentey@gmail.com; helo=mail-wm1-x32b.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::32a;
+ envelope-from=shentey@gmail.com; helo=mail-wm1-x32a.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -117,211 +117,88 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 
 
-Am 4=2E November 2026 16:59:18 UTC schrieb Bin Meng <bin=2Emeng@processmis=
+Am 4=2E November 2026 16:59:19 UTC schrieb Bin Meng <bin=2Emeng@processmis=
 sion=2Ecom>:
->U-Boot enables i=2EMX uSDHC clocks through VEND_SPEC, so checking only
->the standard SDHCI clock-control bits drops commands and prevents
->firmware from loading its kernel from the SD card=2E
+>U-Boot's i=2EMX uSDHC probe calls fsl_esdhc_init(), which resets the
+>controller and programs INT_STATUS_EN=2E esdhc_init_common() is then
+>called, which issues a second RSTA and only clears the BRR/BWR
+>status enables afterward=2E
 >
->Present vendor gates to the common clock check during uSDHC command
->writes, then restore the guest clock register=2E Retain the standard
->clock path used by Linux without adding vendor quirks to generic code=2E
->Report SDSTB and handle partial vendor accesses in uSDHC MMIO handlers=2E
+>The generic SDHCI reset clears QEMU's normal and error status-enable
+>fields=2E Consequently, the second RSTA removes command-complete,
+>transfer-complete, DMA, and error enables=2E Commands still reach the
+>card, but QEMU does not latch completion status, so U-Boot times out
+>and fails to expose an MMC block device=2E
 >
->Reference: IMX6ULRM (Rev=2E2), sections 56=2E8=2E10, 56=2E8=2E12 and 56=
-=2E8=2E26
->https://www=2Enxp=2Ecom/webapp/Download?colCode=3DIMX6ULRM
+>Preserve the normal and error status-enable fields around RSTA in the
+>i=2EMX uSDHC register path=2E Signal enables still follow the generic res=
+et
+>because U-Boot disables interrupt signaling and polls INT_STATUS=2E
+>
+>The IMX6ULRM describes RSTA as clearing read-write state and does not
+>document INT_STATUS_EN as reset-persistent=2E Treat this as compatibility
+>with U-Boot's established two-reset initialization sequence rather than
+>as behavior directly specified by the reference manual=2E
 >
 >Signed-off-by: Bin Meng <bin=2Emeng@processmission=2Ecom>
 >
 >---
 >
 >Changes in v5:
->- Use a const SDHCIState pointer in usdhc_vendor_clocks_on()
->- Drop the unnecessary QOM cast in usdhc_read()
->- Consolidate uSDHC write dispatch in a switch on word offsets
->- Preserve partial accesses and exact MIX_CTRL offset matching
+>- Adapt RSTA status preservation to the unified uSDHC switch
 >
 >Changes in v3:
->- Translate vendor gates in uSDHC MMIO instead of a generic quirk
->- Preserve the standard clock path used by direct Linux boot
->- Handle partial vendor accesses and report SDSTB in uSDHC reads
->- Migrate the vendor register in an optional subsection
+>- Preserve status enables for byte, halfword and word RSTA writes
+>- Integrate RSTA handling with the uSDHC clock translation
 >
-> hw/sd/sdhci=2Ec | 95 ++++++++++++++++++++++++++++++++++++++++++++-------
-> 1 file changed, 83 insertions(+), 12 deletions(-)
+> hw/sd/sdhci=2Ec | 19 ++++++++++++++++++-
+> 1 file changed, 18 insertions(+), 1 deletion(-)
 >
 >diff --git a/hw/sd/sdhci=2Ec b/hw/sd/sdhci=2Ec
->index 0c5b0ed984=2E=2Edf921b85e8 100644
+>index df921b85e8=2E=2Ef6419319da 100644
 >--- a/hw/sd/sdhci=2Ec
 >+++ b/hw/sd/sdhci=2Ec
->@@ -1604,6 +1604,24 @@ static const VMStateDescription sdhci_hostctl2_vms=
-tate =3D {
->     },
-> };
+>@@ -1831,6 +1831,7 @@ static void sdhci_bus_class_init(ObjectClass *klass=
+, const void *data)
+> #define ESDHC_TUNING_CTRL               0xcc
+> #define ESDHC_TUNE_CTRL_STATUS          0x68
+> #define ESDHC_WTMK_LVL                  0x44
+>+#define ESDHC_SYSCTL_RSTA               BIT(24)
 >=20
->+static bool sdhci_vendor_spec_vmstate_needed(void *opaque)
->+{
->+    SDHCIState *s =3D opaque;
->+
->+    return s->vendor_spec;
->+}
->+
->+static const VMStateDescription sdhci_vendor_spec_vmstate =3D {
->+    =2Ename =3D "sdhci/vendor-spec",
->+    =2Eversion_id =3D 1,
->+    =2Eminimum_version_id =3D 1,
->+    =2Eneeded =3D sdhci_vendor_spec_vmstate_needed,
->+    =2Efields =3D (const VMStateField[]) {
->+        VMSTATE_UINT16(vendor_spec, SDHCIState),
->+        VMSTATE_END_OF_LIST()
->+    },
->+};
->+
-> static bool sdhci_pending_insert_vmstate_needed(void *opaque)
-> {
->     SDHCIState *s =3D opaque;
->@@ -1623,6 +1641,7 @@ static int sdhci_pre_load(void *opaque)
->     SDHCIState *s =3D opaque;
->=20
->     s->hostctl2 =3D 0;
->+    s->vendor_spec =3D 0;
-
-In sdhci_reset() the reset value of s->vendor_spec should be 0x7809, possi=
-bly gated by a dynamic cast for TYPE_IMX_USDHC=2E
-
-Do we need a similar treatment here as well?
-
->     s->sdma_boundary_paused =3D false;
->     return 0;
-> }
->@@ -1698,6 +1717,7 @@ const VMStateDescription sdhci_vmstate =3D {
->     },
->     =2Esubsections =3D (const VMStateDescription * const []) {
->         &sdhci_hostctl2_vmstate,
->+        &sdhci_vendor_spec_vmstate,
->         &sdhci_pending_insert_vmstate,
->         &sdhci_sdma_boundary_paused_vmstate,
->         NULL
->@@ -1801,6 +1821,10 @@ static void sdhci_bus_class_init(ObjectClass *klas=
-s, const void *data)
->=20
-> #define ESDHC_VENDOR_SPEC               0xc0
-> #define ESDHC_FRC_SDCLK_ON              (1 << 8)
->+#define ESDHC_VENDOR_IPGEN              (1 << 11)
->+#define ESDHC_VENDOR_HCKEN              (1 << 12)
->+#define ESDHC_VENDOR_PEREN              (1 << 13)
->+#define ESDHC_VENDOR_CKEN               (1 << 14)
->=20
-> #define ESDHC_DLL_CTRL                  0x60
->=20
->@@ -2051,14 +2075,67 @@ static void fsl_esdhc_le_init(Object *obj)
->     qdev_prop_set_uint8(dev, "sd-spec-version", 2);
-> }
->=20
->+static bool usdhc_vendor_clocks_on(const SDHCIState *s)
->+{
->+    uint16_t clocks =3D ESDHC_VENDOR_IPGEN | ESDHC_VENDOR_HCKEN |
->+                      ESDHC_VENDOR_PEREN | ESDHC_VENDOR_CKEN;
->+
->+    return (s->vendor_spec & clocks) =3D=3D clocks;
->+}
->+
->+static uint64_t usdhc_read(void *opaque, hwaddr offset, unsigned size)
->+{
->+    SDHCIState *s =3D opaque;
->+    uint32_t value;
->+
->+    switch (offset & ~3) {
->+    case SDHC_PRNSTS:
->+        value =3D esdhc_read(opaque, SDHC_PRNSTS, 4);
->+        if ((s->vendor_spec & (ESDHC_VENDOR_IPGEN | ESDHC_VENDOR_HCKEN))=
- =3D=3D
->+            (ESDHC_VENDOR_IPGEN | ESDHC_VENDOR_HCKEN)) {
->+            value |=3D ESDHC_PRNSTS_SDSTB;
->+        }
->+        break;
->+    case ESDHC_VENDOR_SPEC:
->+        value =3D s->vendor_spec;
->+        break;
->+    default:
->+        return esdhc_read(opaque, offset, size);
->+    }
->+    return extract32(value, (offset & 3) * 8, size * 8);
->+}
->+
-> static void
-> usdhc_write(void *opaque, hwaddr offset, uint64_t val, unsigned size)
-> {
->     SDHCIState *s =3D SYSBUS_SDHCI(opaque);
->     uint32_t value =3D (uint32_t)val;
->=20
->-    switch (offset) {
->+    switch (offset & ~3) {
->+    case SDHC_TRNMOD: {
->+        uint16_t clkcon =3D s->clkcon;
->+
->+        /* Present vendor clocks to the common command check */
->+        if (usdhc_vendor_clocks_on(s)) {
->+            s->clkcon |=3D SDHC_CLOCK_CHK_MASK;
->+        }
->+        if (offset =3D=3D SDHC_TRNMOD && size =3D=3D 4) {
->+            val |=3D s->trnmod;
->+        }
->+        sdhci_write(opaque, offset, val, size);
->+        s->clkcon =3D clkcon;
->+        break;
->+    }
->+
->+    case SDHC_CLKCON:
->+        esdhc_write(opaque, offset, val, size);
->+        break;
->+
->     case ESDHC_MIX_CTRL:
->+        if (offset !=3D ESDHC_MIX_CTRL) {
->+            esdhc_write(opaque, offset, val, size);
->+            break;
->+        }
->         /*
->          * So, when SD/MMC stack in Linux tries to write to "Transfer
->          * Mode Register", uSDHC i=2EMX quirk code will translate it
->@@ -2076,16 +2153,10 @@ usdhc_write(void *opaque, hwaddr offset, uint64_t=
- val, unsigned size)
->         s->trnmod =3D value & UINT16_MAX;
+> /* Undocumented register used by guests working around erratum ERR004536=
+ */
+> #define ESDHC_UNDOCUMENTED_REG27        0x6c
+>@@ -2127,9 +2128,25 @@ usdhc_write(void *opaque, hwaddr offset, uint64_t =
+val, unsigned size)
 >         break;
+>     }
 >=20
->-    case SDHC_TRNMOD:
-
-Any reason this label is moved to the top?
-
-With the reset value implemented and the other comments considered:
+>-    case SDHC_CLKCON:
+>+    case SDHC_CLKCON: {
+>+        uint16_t norintstsen =3D s->norintstsen;
+>+        uint16_t errintstsen =3D s->errintstsen;
+>+        bool reset_all =3D (val << ((offset & 3) * 8)) & ESDHC_SYSCTL_RS=
+TA;
+>+
+>         esdhc_write(opaque, offset, val, size);
+>+        if (reset_all) {
+>+            /*
+>+             * U-Boot programs INT_STATUS_EN before issuing another RSTA=
+=2E
+>+             * Preserve status enables for this initialization sequence=
+=2E
+>+             * Signal enables and pending status retain generic reset
+>+             * semantics=2E This compatibility behavior is not specified
+>+             * by the reference manual=2E
+>+             */
+>+            s->norintstsen =3D norintstsen;
+>+            s->errintstsen =3D errintstsen;
+>+        }
+>         break;
+>+    }
+>=20
+>     case ESDHC_MIX_CTRL:
+>         if (offset !=3D ESDHC_MIX_CTRL) {
 
 Reviewed-by: Bernhard Beschow <shentey@gmail=2Ecom>
-
->-        /*
->-         * Similar to above, but this time a write to "Command
->-         * Register" will be translated into a 4-byte write to
->-         * "Transfer Mode register" where lower 16-bit of value would
->-         * be set to zero=2E So what we do is fill those bits with
->-         * cached value from s->trnmod and let the SDHCI
->-         * infrastructure handle the rest
->-         */
->-        sdhci_write(opaque, offset, val | s->trnmod, size);
->+    case ESDHC_VENDOR_SPEC:
->+        value =3D deposit32(s->vendor_spec, (offset & 3) * 8,
->+                          size * 8, value);
->+        esdhc_write(opaque, ESDHC_VENDOR_SPEC, value, 4);
->         break;
->=20
->     default:
->@@ -2095,7 +2166,7 @@ usdhc_write(void *opaque, hwaddr offset, uint64_t v=
-al, unsigned size)
-> }
->=20
-> static const MemoryRegionOps usdhc_mmio_ops =3D {
->-    =2Eread =3D esdhc_read,
->+    =2Eread =3D usdhc_read,
->     =2Ewrite =3D usdhc_write,
->     =2Evalid =3D {
->         =2Emin_access_size =3D 1,
 
