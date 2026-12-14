@@ -1,77 +1,129 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B19BD606A69E
-	for <qemu-devel@archiver.kernel.org>; Mon, 14 Dec 2026 11:19:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 244CF60A261B
+	for <qemu-devel@archiver.kernel.org>; Mon, 14 Dec 2026 11:20:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Vy1WFFdk
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hmszDyh6;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=hlMPWdi9
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xd45f-0007h6-Ko; Mon, 14 Dec 2026 06:19:35 -0500
+	id 1xd462-0007t2-8p; Mon, 14 Dec 2026 06:19:58 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xd457-0007aV-75
- for qemu-devel@nongnu.org; Mon, 14 Dec 2026 06:19:02 -0500
+ (Exim 4.90_1) (envelope-from <afishman@redhat.com>)
+ id 1xd45H-0007dL-1I
+ for qemu-devel@nongnu.org; Mon, 14 Dec 2026 06:19:18 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xd455-0002pT-7G
- for qemu-devel@nongnu.org; Mon, 14 Dec 2026 06:19:00 -0500
+ (Exim 4.90_1) (envelope-from <afishman@redhat.com>)
+ id 1xd45D-00047d-Su
+ for qemu-devel@nongnu.org; Mon, 14 Dec 2026 06:19:09 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797247137;
- h=from:from:reply-to:reply-to:subject:subject:date:date:
- message-id:message-id:to:to:cc:cc:mime-version:mime-version:
- content-type:content-type:in-reply-to:in-reply-to:  references:references;
- bh=D9oNI0DM5djI3ArMH72rJS+OoOXHXb01gId7/sEiUEc=;
- b=Vy1WFFdkDVCi8mPLaNfr/L8vdurbErHO6sM8F7TFhNvx5JEtAIgibo3TTBSOAJU7F4mnu2
- tK38Xkbc8KxLV4HrycSVYqreu36gU9D/75jTT0zmQESLRXU+7SuK4k75sMivRhTJ8iGmYC
- O9jdyZTfb9yhA7zfp/OB6R6i+4xvLMc=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-515-u-ziZX98NfGEPMSlV1Av5w-1; Mon,
- 14 Dec 2026 11:18:54 +0000
-X-MC-Unique: u-ziZX98NfGEPMSlV1Av5w-1
-X-Mimecast-MFC-AGG-ID: u-ziZX98NfGEPMSlV1Av5w_1797247133
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id DC81B19560BE; Mon, 14 Dec 2026 11:18:52 +0000 (UTC)
-Received: from redhat.com (headnet03.pony-001.prod.rdu2.dc.redhat.com
- [10.4.224.30])
- by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 2ECAE1956086; Mon, 14 Dec 2026 11:18:51 +0000 (UTC)
-Date: Mon, 14 Dec 2026 11:18:48 +0000
-From: Daniel =?utf-8?B?UC4gQmVycmFuZ8Op?= <berrange@redhat.com>
-To: Alex Fishman <afishman@redhat.com>
-Cc: qemu-devel@nongnu.org, "Michael S. Tsirkin" <mst@redhat.com>,
- Peter Maydell <peter.maydell@linaro.org>,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-Subject: Re: [PATCH v2] virtio-pci: add a PCIe Device Serial Number (DSN)
-Message-ID: <ax_QmI3yE6GQ-ONd@redhat.com>
-References: <20261214105030.94251-1-afishman@redhat.com>
+ s=mimecast20190719; t=1797247146;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=ku68dmLn8X3So85FsEVf+WkBW8ggXh+ul/OIMXwEM74=;
+ b=hmszDyh6IhNDZqCF1f1AqBtZ9yp4zsH3dFIrpjHhTZQVs/3WONfAe5OeJPKqmvzc9hmgc5
+ JUywF6MwENVE2mlQKsfsMfbjA7NmBfE3vNnFPSztXpFQbEsOHeIkhPyfv+g/f+T+KJ/jbp
+ wGRKOC/RjHdu3WBODZO/N/abFDkuk5U=
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com
+ [209.85.160.200]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-15-beKQsR2oPlCgVAV0UAg-Mw-1; Mon, 14 Dec 2026 11:19:02 +0000
+X-MC-Unique: beKQsR2oPlCgVAV0UAg-Mw-1
+X-Mimecast-MFC-AGG-ID: beKQsR2oPlCgVAV0UAg-Mw_1797247141
+Received: by mail-qt1-f200.google.com with SMTP id
+ d75a77b69052e-55d7544d113so68424191cf.1
+ for <qemu-devel@nongnu.org>; Mon, 14 Dec 2026 03:19:02 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797247141; cv=none;
+ d=google.com; s=arc-20260327;
+ b=XKiXMO9xIxT68Jvqg9QrKgmOuolv3qIjUOlV2Kk0M34HSa2ANMHlzxn/smUVtLorxd
+ 4X1Sbou2rdgu1BhalFmGkNvjlKea8FFf14j1choh+FQn9Svgbp4GeHLP7lWzau/HNUSL
+ PhJJk8h6BAhflKezzFD4gK96v7qCLAjEOpwv1/RzBcJErrDHTBrbCaCjzwjbe7vdRn2Z
+ zY/IbBewe06YZ3IxKh7y0uhPb0kQEvIcgkFeW21iFA8QnXLy1a0DwZihj0WIQUpPTf+3
+ YOISWztOP4TT9HlsFgM42ZXTCpdiMxWKAqX4buRP+feI4QooebH4y/JGnTppOZKczjHZ
+ 51dg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=ku68dmLn8X3So85FsEVf+WkBW8ggXh+ul/OIMXwEM74=;
+ fh=GAks28OKhdhYzbDM1MsCIVy9AKxdZoUEDyGrbI6pyIM=;
+ b=Yd67wKHBVNHOnUbSgWtHUYZeGz/2aJypCfjZMfpxKzwl8mNdAkNsghw51r7QdOXxkT
+ GsAsxWIvic6iPht37+nAroH0qadcSwIb+Ippiyc6VfCGb7t6zaAj7zvMJ+Uo7CBNO9N8
+ csl+OASJoYEdHhNrjShDDheQFwP5nV65xgSr4wBuexje9a5Ozq2vNST0bezRcbEiF49d
+ qErIO25CCrETc/9KKHa2kIVgg0Zq5ZMMEcg18VuGaDL4MdbBjBb0HpkKf2k+fo7n5trD
+ rkmZZz+25EyKG0baJTaTXmsxktau8L/RI+Sk0sOeLAYHxBzjZHBweeYNA+gn4nIHVCbD
+ /Zvw==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=redhat.com; s=google; t=1797247141; x=1797851941; darn=nongnu.org;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=ku68dmLn8X3So85FsEVf+WkBW8ggXh+ul/OIMXwEM74=;
+ b=hlMPWdi9bo0daMwPR/d9bZsaGzEl/qtagGL7Y6sK/Crr06K2u69sRCNXXOqHNOyGAM
+ fVz1+VU7tmRbnuC2YraJ3srul6tAkjqaY6IgbMRLm1qOg7INmnpKtIwC4bQmZPbnxrm+
+ PAn645nR9e11BSy+0DbReS0t2WqkAzOVhhrQxNonGcW6Y7uhi0IQAV78R2vp7yFS3VG+
+ /2Wq8MhtWAKm1gAAMMos377HQOn3PAEqRWL0pJAaBbciZg+KgasWw511yjs0KTckWZhS
+ jkRLs9/7uaku9Br2vQp/mGccKkSDSKbdU8p3cefOZGr6e1S0saacgZWfS8RB5XpHwff9
+ IYMA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797247141; x=1797851941;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=ku68dmLn8X3So85FsEVf+WkBW8ggXh+ul/OIMXwEM74=;
+ b=AlsxFxIhxO3EjDwQ9mdyl16uLi+mErVWzjP8H+/oJu9LmJNmrzUXiW2Z25PM/bFhPZ
+ HqGhe+scXb9ZzGt6+GzBakdarleU74aUFhCMff3w4EhKmME8Sjd7iA/kdXzR2SmUXirc
+ 3hKMiyZYlrX5lrQq6qnyGBN2Zr1A5KDtci6jg1z/Dg3TwqSgGyhWLVJD1YfZ9YOOHlP7
+ I8mCeX7iKaMdHDR0vUAIL3Hmza+J+ZY71P2+nDEzDcpA1VnsDrY9llDDJRDMqbvU0vF3
+ b1UWZz87bKJ97TKvL2kwcczdyVgsDRoYVDMfqte9bnwv7Ry4zSKQNeiXzvtE5rplUAzd
+ XeQg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFfj3Vwhcjn90SIl8RMKbHEqpTpHUfWHJ4RfgY0+X/DRuq+R0qMCgsSBMeRTd7JJPAYCo2I0Ftxqe+2@nongnu.org
+X-Gm-Message-State: APuU4Z+0JCbyTPFLtvI+QN65zWy4xsol0plcGIx2VlrSaUs4YZtIelED
+ 9oT/On0iF2D9a81q+zt40UxbMNKWJrhQG/lzNQbgQ/ICcsJn3MmuFPtIWnFFVPLiiSifDYmrmMO
+ OS4LSCjWiFcpQnaYs1FgQLHypO0qPlsFrwvJCySJLBrTyWMN15N1QYQywBj+YJAYIaHBdbQc6nz
+ a7/bgPSFGRsAkMaYIlP4cVjwdrZt+KSjg=
+X-Gm-Gg: AZFdTZeNWO7N/cHl75All6G9xTZKFx4jtJALyzh/w4dUOOZcRbtiS/8HuurFV5OkX47
+ QN07dXc7QRYmlfDAEqzm5UxHGfyA+5sAQgnYuMFexyxD9mhT7/jd9HybQXWcIipnqCoBKs+Non5
+ NXigJUuZaA/yv4HBkxRo0fDxdZkKqyZgpmk1YuKrweGxPw6aR2DlSMWFWeLXX40PeB3YMrkK7x9
+ C14igZLYEmRKytpZQ+CTPwgk7VZq91emb7XvcZntdB2PQ==
+X-Received: by 2002:ac8:5f54:0:b0:533:39bc:efec with SMTP id
+ d75a77b69052e-55eab4cddd0mr119278681cf.2.1797247141333; 
+ Mon, 14 Dec 2026 03:19:01 -0800 (PST)
+X-Received: by 2002:ac8:5f54:0:b0:533:39bc:efec with SMTP id
+ d75a77b69052e-55eab4cddd0mr119278241cf.2.1797247140781; Mon, 14 Dec 2026
+ 03:19:00 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261214105030.94251-1-afishman@redhat.com>
-User-Agent: Mutt/2.4.3 (2026-10-09)
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=berrange@redhat.com;
+References: <20261214105030.94251-1-afishman@redhat.com>
+ <20261214055418-mutt-send-email-mst@kernel.org>
+ <CAFEAcA_MeOUcB3D5y7CijsZx=sAjE74=XZ5ZMDxAOGJityg8vg@mail.gmail.com>
+ <20261214061309-mutt-send-email-mst@kernel.org>
+In-Reply-To: <20261214061309-mutt-send-email-mst@kernel.org>
+From: Alex Fishman <afishman@redhat.com>
+Date: Mon, 14 Dec 2026 13:18:49 +0200
+X-Gm-Features: Aa3M54peMnyr_E_3tS-mddYwlAoWve7gVBqKfS2NskqRD70sUfqDVe9fZLKZ9ug
+Message-ID: <CAGqnWRabd1icGHdQ1R2YUhpwSZ4t-nhPgbYo+=6WB0YDxJJBOA@mail.gmail.com>
+Subject: Re: [PATCH v2] virtio-pci: add a PCIe Device Serial Number (DSN)
+To: "Michael S. Tsirkin" <mst@redhat.com>
+Cc: Peter Maydell <peter.maydell@linaro.org>, qemu-devel@nongnu.org, 
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+Content-Type: multipart/alternative; boundary="00000000000066732a0662963537"
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=afishman@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -16
-X-Spam_score: -1.7
-X-Spam_bar: -
-X-Spam_report: (-1.7 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.264,
+X-Spam_score_int: -50
+X-Spam_score: -5.1
+X-Spam_bar: -----
+X-Spam_report: (-5.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.264,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=-1, RCVD_IN_MSPIKE_WL=-0.01,
- RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=-1,
+ RCVD_IN_MSPIKE_WL=-0.01, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -82,157 +134,88 @@ List-Post: <mailto:qemu-devel@nongnu.org>
 List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
-Reply-To: Daniel =?utf-8?B?UC4gQmVycmFuZ8Op?= <berrange@redhat.com>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-4.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	HTML_MESSAGE,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 14, 2026 at 12:49:26PM +0200, Alex Fishman wrote:
-> Add the 64-bit pci-express-device-serial-number property to the shared
-> virtio-pci transport.
-> This lets a user supply a stable PCIe identity for endpoints such
-> as virtio-blk devices and virtio-scsi controllers.
-> 
-> When Windows processes the PCIe DSN capability, it can use the DSN
-> to construct a PnP instance ID that remains stable across PCI
-> topology changes.
-> 
-> Signed-off-by: Alex Fishman <afishman@redhat.com>
-> ---
-> Changes in v2
-> - Rename the property to pci-express-device-serial-number.
+--00000000000066732a0662963537
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-This name is incredibly verbose. If we don't want to use the
-abbreviation dsn, then 'pcie-dev-serial' is a bit more sane.
+I'll change it back to 0. I think it's clearer that way because it's an u64
+number.
+What do you think?
 
-> - Use UI64_NULL as the default for an unset serial.
-> - Document the property and include a Q35 example.
-> 
-> Previous revision
-> https://lore.kernel.org/all/20261202104935.29518-1-afishman@redhat.com/
-> 
->  docs/system/devices/virtio/index.rst      |  1 +
->  docs/system/devices/virtio/virtio-pci.rst | 32 +++++++++++++++++++++++
->  hw/virtio/virtio-pci.c                    | 10 +++++++
->  include/hw/virtio/virtio-pci.h            |  2 ++
->  4 files changed, 45 insertions(+)
->  create mode 100644 docs/system/devices/virtio/virtio-pci.rst
-> 
-> diff --git a/docs/system/devices/virtio/index.rst b/docs/system/devices/virtio/index.rst
-> index c292101ade..dab2756fd1 100644
-> --- a/docs/system/devices/virtio/index.rst
-> +++ b/docs/system/devices/virtio/index.rst
-> @@ -25,5 +25,6 @@ can also be off-loaded to an external process via :ref:`vhost user
->     virtio-snd.rst
->     vhost-user.rst
->     vhost-user-contrib.rst
-> +   virtio-pci.rst
->  
->  .. _VirtIO specification: https://docs.oasis-open.org/virtio/virtio/v1.3/virtio-v1.3.html
-> diff --git a/docs/system/devices/virtio/virtio-pci.rst b/docs/system/devices/virtio/virtio-pci.rst
-> new file mode 100644
-> index 0000000000..7d0b47ae5a
-> --- /dev/null
-> +++ b/docs/system/devices/virtio/virtio-pci.rst
-> @@ -0,0 +1,32 @@
-> +..
-> +   SPDX-License-Identifier: GPL-2.0-or-later
-> +
-> +.. _virtio_pci:
-> +
-> +VirtIO PCI
-> +==========
-> +
-> +This document explains the setup and usage of the additional pci
-> +properties for virtio devices.
-> +
-> +PCI Express Device Serial Number
-> +--------------------------------
-> +
-> +The ``pci-express-device-serial-number`` property sets the 64-bit
-> +Device Serial Number reported by a virtio-pci endpoint attached
-> +behind a PCI Express port. Assign a unique value to each endpoint
-> +and keep it when moving the endpoint to a different PCI address.
-> +
-> +The capability is omitted when the property is unset, set to ``0``,
-> +or set to ``0xffffffffffffffff``.
-> +
-> +The following example assigns a serial number to a virtio-scsi
-> +controller behind a PCI Express root port on Q35.
-> +
-> +.. code-block:: shell
-> +
-> +   serial_opt=pci-express-device-serial-number=0x52540012020100a1
-> +
-> +   qemu-system-x86_64 -machine q35 \
-> +       -device pcie-root-port,id=rp0,bus=pcie.0,chassis=1 \
-> +       -device virtio-scsi-pci-non-transitional,bus=rp0,"$serial_opt"
-> diff --git a/hw/virtio/virtio-pci.c b/hw/virtio/virtio-pci.c
-> index 9ff8b63d09..0260ce69bd 100644
-> --- a/hw/virtio/virtio-pci.c
-> +++ b/hw/virtio/virtio-pci.c
-> @@ -43,6 +43,8 @@
->  #include "system/replay.h"
->  #include "trace.h"
->  
-> +#define UI64_NULL (~0ULL)
-> +
->  #define VIRTIO_PCI_REGION_SIZE(dev)     VIRTIO_PCI_CONFIG_OFF(msix_present(dev))
->  
->  #undef VIRTIO_PCI_CONFIG
-> @@ -2306,6 +2308,12 @@ static void virtio_pci_realize(PCIDevice *pci_dev, Error **errp)
->              proxy->last_pcie_cap_offset += PCI_EXT_CAP_ATS_SIZEOF;
->          }
->  
-> +        if (proxy->pcie_dev_serial && proxy->pcie_dev_serial != UI64_NULL) {
-> +            pcie_dev_ser_num_init(pci_dev, proxy->last_pcie_cap_offset,
-> +                                  proxy->pcie_dev_serial);
-> +            proxy->last_pcie_cap_offset += PCI_EXT_CAP_DSN_SIZEOF;
-> +        }
-> +
->          /* Set Function Level Reset capability bit */
->          pcie_cap_flr_init(pci_dev);
->      } else {
-> @@ -2415,6 +2423,8 @@ static const Property virtio_pci_properties[] = {
->                      VIRTIO_PCI_FLAG_PM_NO_SOFT_RESET_BIT, false),
->      DEFINE_PROP_BIT("aer", VirtIOPCIProxy, flags,
->                      VIRTIO_PCI_FLAG_AER_BIT, false),
-> +    DEFINE_PROP_UINT64("pci-express-device-serial-number", VirtIOPCIProxy,
-> +                       pcie_dev_serial, UI64_NULL),
->  };
->  
->  static void virtio_pci_dc_realize(DeviceState *qdev, Error **errp)
-> diff --git a/include/hw/virtio/virtio-pci.h b/include/hw/virtio/virtio-pci.h
-> index b2738ceafa..f760c7b36e 100644
-> --- a/include/hw/virtio/virtio-pci.h
-> +++ b/include/hw/virtio/virtio-pci.h
-> @@ -147,6 +147,8 @@ struct VirtIOPCIProxy {
->      VirtIOIRQFD *vector_irqfd;
->      int nvqs_with_notifiers;
->      VirtioBusState bus;
-> +
-> +    uint64_t pcie_dev_serial;
->  };
->  
->  static inline bool virtio_pci_modern(VirtIOPCIProxy *proxy)
-> 
-> base-commit: 3c061218fcf37a98c944ecb88cff56f94f5c0a43
-> -- 
-> 2.47.3
-> 
-> 
-> 
+On Mon, Dec 14, 2026 at 1:14=E2=80=AFPM Michael S. Tsirkin <mst@redhat.com>=
+ wrote:
 
-With regards,
-Daniel
--- 
-|: https://berrange.com       ~~        https://hachyderm.io/@berrange :|
-|: https://libvirt.org          ~~          https://entangle-photo.org :|
-|: https://pixelfed.art/berrange   ~~    https://fstop138.berrange.com :|
+> On Mon, Dec 14, 2026 at 11:06:03AM +0000, Peter Maydell wrote:
+> > On Mon, 14 Dec 2026 at 11:00, Michael S. Tsirkin <mst@redhat.com> wrote=
+:
+> > >
+> > > On Mon, Dec 14, 2026 at 12:49:26PM +0200, Alex Fishman wrote:
+> > > >
+> > > > +#define UI64_NULL (~0ULL)
+> >
+> > > I thought we have this in the common header. I checked and we don't.
+> > > Either move this to a common header or just stick to 0.
+> > > Either fine by me.
+> >
+> > Is the name a standard one for PCI or something? It seems
+> > very misleading to me, given that it isn't actually the
+> > integer version of a NULL pointer value (which would be zero).
+> >
+> > -- PMM
+>
+> CXL uses it for some reason. But I agree, it was a bad idea
+> there, too.
+>
+> --
+> MST
+>
+>
 
+--00000000000066732a0662963537
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">I&#39;ll change it back to 0. I think it&#39;s clearer tha=
+t way because it&#39;s=C2=A0an u64 number.<div>What do you think?</div></di=
+v><br><div class=3D"gmail_quote gmail_quote_container"><div dir=3D"ltr" cla=
+ss=3D"gmail_attr">On Mon, Dec 14, 2026 at 1:14=E2=80=AFPM Michael S. Tsirki=
+n &lt;<a href=3D"mailto:mst@redhat.com">mst@redhat.com</a>&gt; wrote:<br></=
+div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;bor=
+der-left:1px solid rgb(204,204,204);padding-left:1ex">On Mon, Dec 14, 2026 =
+at 11:06:03AM +0000, Peter Maydell wrote:<br>
+&gt; On Mon, 14 Dec 2026 at 11:00, Michael S. Tsirkin &lt;<a href=3D"mailto=
+:mst@redhat.com" target=3D"_blank">mst@redhat.com</a>&gt; wrote:<br>
+&gt; &gt;<br>
+&gt; &gt; On Mon, Dec 14, 2026 at 12:49:26PM +0200, Alex Fishman wrote:<br>
+&gt; &gt; &gt;<br>
+&gt; &gt; &gt; +#define UI64_NULL (~0ULL)<br>
+&gt; <br>
+&gt; &gt; I thought we have this in the common header. I checked and we don=
+&#39;t.<br>
+&gt; &gt; Either move this to a common header or just stick to 0.<br>
+&gt; &gt; Either fine by me.<br>
+&gt; <br>
+&gt; Is the name a standard one for PCI or something? It seems<br>
+&gt; very misleading to me, given that it isn&#39;t actually the<br>
+&gt; integer version of a NULL pointer value (which would be zero).<br>
+&gt; <br>
+&gt; -- PMM<br>
+<br>
+CXL uses it for some reason. But I agree, it was a bad idea<br>
+there, too.<br>
+<br>
+-- <br>
+MST<br>
+<br>
+</blockquote></div>
+
+--00000000000066732a0662963537--
 
