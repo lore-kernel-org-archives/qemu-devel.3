@@ -1,73 +1,102 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FE95606A31D
-	for <qemu-devel@archiver.kernel.org>; Mon, 14 Dec 2026 22:38:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 114F2606A31D
+	for <qemu-devel@archiver.kernel.org>; Mon, 14 Dec 2026 22:53:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=J7oWLq+X
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=u37+OGiy
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdEey-0004lT-Qy; Mon, 14 Dec 2026 17:36:44 -0500
+	id 1xdEuZ-0004QK-Py; Mon, 14 Dec 2026 17:52:51 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <kwolf@redhat.com>) id 1xdEew-0004is-DQ
- for qemu-devel@nongnu.org; Mon, 14 Dec 2026 17:36:42 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <kwolf@redhat.com>) id 1xdEet-0004cZ-D2
- for qemu-devel@nongnu.org; Mon, 14 Dec 2026 17:36:42 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797287798;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=t7xuBhw4hL9ANOoQoDOc4/WgTzohHRTv7V8cvzZeVVA=;
- b=J7oWLq+XdaASU5Mk6Y4kfYruut8EstF6dTS8Bi5ZXcj4OsDekVsDyA12qhG8bGqOgtWK0G
- Ox7P5Ud8AVT25OrWRek1yMZL4OZLZwPJSTdHswhfJa23L8Wo9K5eamrs4xD2LlQKqP3QzL
- 0C3xXLvBXujV1I0/h1z48J2LM29fI/8=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-649-wG1DlbgjN9a9X7BqkJmEGA-1; Mon,
- 14 Dec 2026 22:36:36 +0000
-X-MC-Unique: wG1DlbgjN9a9X7BqkJmEGA-1
-X-Mimecast-MFC-AGG-ID: wG1DlbgjN9a9X7BqkJmEGA_1797287795
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 179A5180049F; Mon, 14 Dec 2026 22:36:35 +0000 (UTC)
-Received: from merkur.fritz.box (unknown [10.44.48.27])
- by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 403331956086; Mon, 14 Dec 2026 22:36:31 +0000 (UTC)
-From: Kevin Wolf <kwolf@redhat.com>
-To: qemu-block@nongnu.org
-Cc: kwolf@redhat.com, hreitz@redhat.com, stefanha@redhat.com, mst@redhat.com,
- cohuck@redhat.com, rjones@redhat.com, afishman@redhat.com,
- atolani@redhat.com, manos.pitsidianakis@linaro.org,
- borntraeger@linux.ibm.com, pkrempa@redhat.com, qemu-devel@nongnu.org
-Subject: [RFC PATCH 05/10] virtio-blk: Add long-serial property
-Date: Mon, 14 Dec 2026 23:35:55 +0100
-Message-ID: <20261214223600.183165-6-kwolf@redhat.com>
-In-Reply-To: <20261214223600.183165-1-kwolf@redhat.com>
-References: <20261214223600.183165-1-kwolf@redhat.com>
+ (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
+ id 1xdEuX-0004Px-VE
+ for qemu-devel@nongnu.org; Mon, 14 Dec 2026 17:52:49 -0500
+Received: from mail-pj1-x102e.google.com ([2607:f8b0:4864:20::102e])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
+ id 1xdEuW-00061M-CA
+ for qemu-devel@nongnu.org; Mon, 14 Dec 2026 17:52:49 -0500
+Received: by mail-pj1-x102e.google.com with SMTP id
+ 98e67ed59e1d1-3b564fe29cfso28573a91.3
+ for <qemu-devel@nongnu.org>; Mon, 14 Dec 2026 14:52:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1797288766; x=1797893566; darn=nongnu.org;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=kygFu0D0dd8un+aEaYxgKzeOSQD9/htHIUF2XTuzp6c=;
+ b=u37+OGiyLy4IHhjJpQg4MsAusaCZJK3lEyJEN9MI7hBORlEuEgCknbcGN4eA6i/i/P
+ 4NYfnqArazs5UuGLPFVTtSGOZJwO/Ul329pRbNG3dXtCiRY1APOySoOncPlxL81+ObTb
+ dt5XxcqP0ITCsLO7K6/HvyqOvDMwswFVnHJ5rx0Iz3CDqRwbeNjgrSG8ZVfDe5/W2N2Y
+ 9gNgKhQEwLkZRh2rITY6C3SQkUjncUaI92/KbyywFiOHUirE24U7fRf2FgDZ6Z1x6+ms
+ ClMzaKUBd5v4tN3pMa8dGb4IaZ0Jz735bMiYpBz/yJc9OfpIwRLm7rkWOqrdg2f4D7AV
+ OeOA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797288766; x=1797893566;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=kygFu0D0dd8un+aEaYxgKzeOSQD9/htHIUF2XTuzp6c=;
+ b=ZrH5XX0VPeHeiLhG9kE7FHSYWVmmiiFF7drt7ywj0q2BfCc4wgr4t+J/IlRIIVbSjT
+ a/FBZTwEPnd3Fn6Gj9aGKS9TVbjfnYvk3WEhXXvef/YlBtQ4DWuhCtmWL8o+LJqCUHIS
+ 7ePnlPzil9XBaOvoffAUADn0WxvfOacSO8P7pm7k0t6bHcYYIBg17CoUhcofRwBs+i16
+ I4EAF6Zb5bnhSOtQU1KmT1TaRWTf9k6gtyJeMhDKy5OoluRJrJA52RADrzL49WPg0z2p
+ 4Gcp+MjoDvPI0bSn47R5mrI7s010gwbFOJt2s/A8LyGqvvNaxx6HT7gADVxzRJyYAgZl
+ d5Cg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErF8LQ9SokpFOHj9TKefJtzAQMHLiekSSap7nNRkFIuSMhAII3nNg9waiBKiBDgHDY3UshPwCYIeFD1O@nongnu.org
+X-Gm-Message-State: AB4q+uF90vT7MZ4hwB/+oPhsUySgEvaS09tlK8oTaRfsnfpcnw2D35/d
+ eoYMq4OlMUMH53fxL+NJ29mt9EoHi+/7VtQDaA5sVG7xFf3xXM4c2OeijSXB3/aWvso=
+X-Gm-Gg: AZFdTZe19NLPjpC4GCOaeAwG/EBq/Z3sPI1zrALHnlnokj5ANhhNgO46DaBwUHfkBxH
+ RsFwoViBUh7xo4uzMWqGY7KQWCHMczruu6eFfNYQ1Cpd3snikLsUxxZ7R5RlX6zehI96zU1GQOW
+ cxhOhR4cnA3OotbGc2neFqkndJwx8vfU7qmtmyugXHP1VG8XRwvVcTeulofbN3XgjbhgWN93CkO
+ MktEN18KttZ4epHeJORmgPibnvtuoT92IKxMgIDX7/WDSgfOwKBngJI909tOld9iNTYxmMF8VD0
+ GEXZ/OChDW2ctvYExhOpMLGg39891hqfAU+aaeaK8Lj3XN+4F+276kY1v7JIDYaOdMkbHYhRNZ7
+ To8by43wTXMzkZGOlXJ+5gB1SUfxTKgP6UtzrQGySA0a2YRckzhWWxZlPuLOWFR287S7gfZaCdC
+ iQFCLW/Pg6tbxUn3raA3Q4/duTyS3OLNPbYpPkhZLpFUHNg108vz1x2+R5pDCmbFNO6S3ujtPqX
+ 7f7F7LY0HfK7D/zWSMpr660Gqolb8lkPsTYmjj3uCcXgzw2gzzo3ZFYQBwVX27GeqGAyLbecDT1
+ Obyo8jKHHWvHSjGucutKOFeMF3KpTdeO
+X-Received: by 2002:a17:90b:4d02:b0:3ac:bfa7:b079 with SMTP id
+ 98e67ed59e1d1-3b8e9d2cc31mr6057744a91.7.1797288766298; 
+ Mon, 14 Dec 2026 14:52:46 -0800 (PST)
+Received: from p14s ([2604:3d09:148c:c800:6523:4b9e:279c:9993])
+ by smtp.gmail.com with ESMTPSA id
+ d2e1a72fcca58-8ef61c20871sm34508b3a.44.2026.12.14.14.52.45
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 14 Dec 2026 14:52:45 -0800 (PST)
+Date: Mon, 14 Dec 2026 16:52:43 -0600
+From: Mathieu Poirier <mathieu.poirier@linaro.org>
+To: Kohei Enju <enju.kohei@fujitsu.com>
+Cc: berrange@redhat.com, kchamart@redhat.com,
+ pierrick.bouvier@oss.qualcomm.com, peter.maydell@linaro.org,
+ mst@redhat.com, cohuck@redhat.com, pbonzini@redhat.com,
+ eblake@redhat.com, armbru@redhat.com, lorenzo.pieralisi@linaro.org,
+ gshan@redhat.com, michael.roth@amd.com, qemu-devel@nongnu.org,
+ qemu-arm@nongnu.org, kvm@vger.kernel.org
+Subject: Re: [PATCH v7 14/24] target/arm/cpu: Don't adjust virtual counter
+ for Realms
+Message-ID: <ayBzO9oCSva6HRfY@p14s>
+References: <20261209201627.358877-1-mathieu.poirier@linaro.org>
+ <20261209201627.358877-15-mathieu.poirier@linaro.org>
+ <axouo0DNujlCJTQ5@FCCLS0092175.localdomain>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=kwolf@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -43
-X-Spam_score: -4.4
-X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.583,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axouo0DNujlCJTQ5@FCCLS0092175.localdomain>
+Received-SPF: pass client-ip=2607:f8b0:4864:20::102e;
+ envelope-from=mathieu.poirier@linaro.org; helo=mail-pj1-x102e.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -79,130 +108,55 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This option enables serials that are longer than the traditional
-20 byte limit. The option is disabled by default to avoid breaking
-existing guests that were installed with a truncated serial number.
+Hi,
 
-If the guest doesn't support VIRTIO_BLK_F_EXT_GET_ID and the serial is
-longer than 20 bytes, GET_ID requests return an error and a cleared data
-buffer now. It is better not to return any serial than a truncated one.
+On Thu, Dec 10, 2026 at 01:50:51PM +0900, Kohei Enju wrote:
+> Hi Mathieu,
+> 
+> On 12/09 14:16, Mathieu Poirier wrote:
+> > [...]
+> > diff --git a/target/arm/kvm.c b/target/arm/kvm.c
+> > index 572d0e294b1c..a292e6e96f87 100644
+> > --- a/target/arm/kvm.c
+> > +++ b/target/arm/kvm.c
+> > @@ -584,7 +584,22 @@ static bool kvm_no_adjvtime_get(Object *obj, Error **errp)
+> >  
+> >  static void kvm_no_adjvtime_set(Object *obj, bool value, Error **errp)
+> >  {
+> > -    ARM_CPU(obj)->kvm_adjvtime = !value;
+> > +    MachineState *ms = MACHINE(qdev_get_machine());
+> > +
+> > +    if (!ms->cgs) {
+> > +        ARM_CPU(obj)->kvm_adjvtime = !value;
+> > +    }
+> > +
+> > +    /*
+> > +     * Management of KVM_REG_ARM_TIMER_CNT is done by the RMM, no need
+> > +     * to take care of it.
+> > +     */
+> > +    if (!value) {
+> 
+> Should this be else if (!value)? As written, setting kvm-no-adjvtime=off
+> without CGS enables the adjustment but still reports that it is being
+> disabled.
 
-Signed-off-by: Kevin Wolf <kwolf@redhat.com>
----
- docs/about/deprecated.rst      |  4 +++-
- include/hw/virtio/virtio-blk.h |  1 +
- hw/block/virtio-blk.c          | 44 +++++++++++++++++++++++++++-------
- 3 files changed, 39 insertions(+), 10 deletions(-)
+You are correct, I am missing a `return` statement in the first if() statement.
 
-diff --git a/docs/about/deprecated.rst b/docs/about/deprecated.rst
-index 5ab329705b6..24575441460 100644
---- a/docs/about/deprecated.rst
-+++ b/docs/about/deprecated.rst
-@@ -391,7 +391,9 @@ guests.
- Specifying a longer serial than can be exposed to the guest is a configuration
- error and deprecated; it will become a hard error in later versions. If the
- truncation is intentional, explicitly specify the serial already in truncated
--form on the command line instead.
-+form on the command line instead. If the longer serial is intentional and
-+doesn't cause compatibility problems in the guest, explicitly enable the new
-+option ``long-serial=on``.
- 
- Block device options
- ''''''''''''''''''''
-diff --git a/include/hw/virtio/virtio-blk.h b/include/hw/virtio/virtio-blk.h
-index 26e35351d7d..f1732463dde 100644
---- a/include/hw/virtio/virtio-blk.h
-+++ b/include/hw/virtio/virtio-blk.h
-@@ -60,6 +60,7 @@ struct VirtIOBlock {
-     VirtIOBlkConf conf;
-     unsigned short sector_mask;
-     bool original_wce;
-+    bool long_serial;
-     VMChangeStateEntry *change;
-     bool ioeventfd_disabled;
-     bool ioeventfd_started;
-diff --git a/hw/block/virtio-blk.c b/hw/block/virtio-blk.c
-index 708371adb00..01bd68022af 100644
---- a/hw/block/virtio-blk.c
-+++ b/hw/block/virtio-blk.c
-@@ -939,10 +939,19 @@ static void virtio_blk_handle_get_id(VirtIOBlockReq *req, struct iovec *in_iov,
-          * Technically drivers have to ask for exactly VIRTIO_BLK_ID_BYTES, but
-          * we have always tolerated other request sizes instead of returning an
-          * error.
-+         *
-+         * If the serial is longer than VIRTIO_BLK_ID_BYTES, fill the whole
-+         * buffer with NUL bytes and return an error.
-          */
-         id_string = s->conf.serial ?: "";
-+        size = strlen(id_string);
-+        if (size > VIRTIO_BLK_ID_BYTES) {
-+            id_string = "";
-+            size = 0;
-+            status = VIRTIO_BLK_S_IOERR;
-+        }
-         req_size = MIN(req_size, VIRTIO_BLK_ID_BYTES);
--        size = MIN(strlen(id_string), req_size);
-+        size = MIN(size, req_size);
-     }
- 
-     /* The string is terminated by '\0' only when shorter than the buffer */
-@@ -1923,16 +1932,32 @@ static void virtio_blk_device_realize(DeviceState *dev, Error **errp)
-         return;
-     }
- 
--    if (conf->serial && strlen(conf->serial) > VIRTIO_BLK_ID_BYTES) {
--        char *truncated;
-+    if (!virtio_has_feature(s->host_features, VIRTIO_BLK_F_EXT_GET_ID)) {
-+        if (s->long_serial) {
-+            error_setg(errp, "long-serial=on requires ext-get-id=on");
-+            return;
-+        }
-+    }
-+    if (conf->serial) {
-+        if (!s->long_serial && strlen(conf->serial) > VIRTIO_BLK_ID_BYTES) {
-+            char *truncated;
- 
--        warn_report("serial is longer than %d characters and will be truncated "
--                    "for the guest. This configuration is deprecated.",
--                    VIRTIO_BLK_ID_BYTES);
-+            warn_report("serial is longer than %d characters and will be "
-+                        "truncated for the guest. This configuration is "
-+                        "deprecated.", VIRTIO_BLK_ID_BYTES);
-+            if (strlen(conf->serial) <= UINT8_MAX) {
-+                error_printf("Hint: Consider enabling long-serial=on if the "
-+                             "length of serial is intentional\n");
-+            }
- 
--        truncated = g_strndup(conf->serial, VIRTIO_BLK_ID_BYTES);
--        g_free(conf->serial);
--        conf->serial = truncated;
-+            truncated = g_strndup(conf->serial, VIRTIO_BLK_ID_BYTES);
-+            g_free(conf->serial);
-+            conf->serial = truncated;
-+        } else if (strlen(conf->serial) > UINT8_MAX) {
-+            error_setg(errp, "serial must be at most %d characters",
-+                       UINT8_MAX);
-+            return;
-+        }
-     }
- 
-     if (!blkconf_apply_backend_options(&conf->conf,
-@@ -2101,6 +2126,7 @@ static const Property virtio_blk_properties[] = {
-     DEFINE_BLOCK_ERROR_PROPERTIES(VirtIOBlock, conf.conf),
-     DEFINE_BLOCK_CHS_PROPERTIES(VirtIOBlock, conf.conf),
-     DEFINE_PROP_STRING("serial", VirtIOBlock, conf.serial),
-+    DEFINE_PROP_BOOL("long-serial", VirtIOBlock, long_serial, false),
-     DEFINE_PROP_BIT64("ext-get-id", VirtIOBlock, host_features,
-                       VIRTIO_BLK_F_EXT_GET_ID, true),
-     DEFINE_PROP_BIT64("config-wce", VirtIOBlock, host_features,
--- 
-2.56.1
-
+> 
+> Thanks,
+> Kohei
+> 
+> > +        error_report("Adjustement of the virtual counter is "
+> > +                     "incompatible with '--object rme-guest', disabling.");
+> > +    }
+> > +
+> > +    return;
+> >  }
 
