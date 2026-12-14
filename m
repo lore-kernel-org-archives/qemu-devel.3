@@ -1,58 +1,58 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6E74606A321
-	for <qemu-devel@archiver.kernel.org>; Mon, 14 Dec 2026 22:37:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59355606A31D
+	for <qemu-devel@archiver.kernel.org>; Mon, 14 Dec 2026 22:37:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eH1EJqpT
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=jEnkY9Pg
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdEf4-0004pB-W8; Mon, 14 Dec 2026 17:36:51 -0500
+	id 1xdEfU-0005Bo-CS; Mon, 14 Dec 2026 17:37:17 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <kwolf@redhat.com>) id 1xdEf1-0004ng-QP
- for qemu-devel@nongnu.org; Mon, 14 Dec 2026 17:36:48 -0500
+ (Exim 4.90_1) (envelope-from <kwolf@redhat.com>) id 1xdEf7-0004qU-2F
+ for qemu-devel@nongnu.org; Mon, 14 Dec 2026 17:36:54 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <kwolf@redhat.com>) id 1xdEez-00056P-85
- for qemu-devel@nongnu.org; Mon, 14 Dec 2026 17:36:47 -0500
+ (Exim 4.90_1) (envelope-from <kwolf@redhat.com>) id 1xdEf3-0005Ra-PF
+ for qemu-devel@nongnu.org; Mon, 14 Dec 2026 17:36:52 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797287804;
+ s=mimecast20190719; t=1797287809;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=p1uXSkmSe7vuXz5QhvzppnaG15Rjkuak8PvhC2Rm99I=;
- b=eH1EJqpTCwXl8VQPye/489IvseuxgQgUXcGBqahkGC7u32uL4Now6/HgVre1L7wEvAOpD5
- ryLJRbLaDFjxJJ3IfuUb2uEBWeRo4z5Kbhqi5w6FFHFDQfFpRXUEYvgJVdlJxToU+V0ySD
- Hqv4Tdkx8Xoqu2+2rm8OYfDCfO77jdk=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ bh=PoZOCvjQVpYGgmrhJZECUUS4Orjg/6MUDjRw/LQCVVc=;
+ b=jEnkY9PgBS8GVdOAykOwZ01H6pPs+tkiGZiEFkVEJFJ9MTgYSipNIBUwVP0uJyW5rYBFri
+ fPiG/XzVL99Kkd2TxbaQe7PHX7miiMmU4+7pDClRoQUATTnqsH0O1yCuJwqh7tuprZGUoB
+ hcKmjZigigI/LmzvQOLRMmPVu+adSPo=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-42-RtJH6I_TOIS8tQ06vwSOow-1; Mon,
- 14 Dec 2026 22:36:39 +0000
-X-MC-Unique: RtJH6I_TOIS8tQ06vwSOow-1
-X-Mimecast-MFC-AGG-ID: RtJH6I_TOIS8tQ06vwSOow_1797287798
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-532-dbaUlsHAP4CUEafYZ5Cl1w-1; Mon,
+ 14 Dec 2026 22:36:44 +0000
+X-MC-Unique: dbaUlsHAP4CUEafYZ5Cl1w-1
+X-Mimecast-MFC-AGG-ID: dbaUlsHAP4CUEafYZ5Cl1w_1797287802
 Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com
  (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id C89B11800353; Mon, 14 Dec 2026 22:36:38 +0000 (UTC)
+ by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id ADB4E180044F; Mon, 14 Dec 2026 22:36:42 +0000 (UTC)
 Received: from merkur.fritz.box (unknown [10.44.48.27])
  by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 7D40B195608B; Mon, 14 Dec 2026 22:36:35 +0000 (UTC)
+ id 3771A1956086; Mon, 14 Dec 2026 22:36:39 +0000 (UTC)
 From: Kevin Wolf <kwolf@redhat.com>
 To: qemu-block@nongnu.org
 Cc: kwolf@redhat.com, hreitz@redhat.com, stefanha@redhat.com, mst@redhat.com,
  cohuck@redhat.com, rjones@redhat.com, afishman@redhat.com,
  atolani@redhat.com, manos.pitsidianakis@linaro.org,
  borntraeger@linux.ibm.com, pkrempa@redhat.com, qemu-devel@nongnu.org
-Subject: [RFC PATCH 06/10] virtio-blk: Add device_id and scsi_name properties
-Date: Mon, 14 Dec 2026 23:35:56 +0100
-Message-ID: <20261214223600.183165-7-kwolf@redhat.com>
+Subject: [RFC PATCH 07/10] virtio-blk-test: Make get_id tests data-driven
+Date: Mon, 14 Dec 2026 23:35:57 +0100
+Message-ID: <20261214223600.183165-8-kwolf@redhat.com>
 In-Reply-To: <20261214223600.183165-1-kwolf@redhat.com>
 References: <20261214223600.183165-1-kwolf@redhat.com>
 X-Archived-By: <archiver.kernel.org>
@@ -86,113 +86,162 @@ X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-These are two additional device identifier strings that are exposed to
-the guest.
+We want to add more tests for VIRTIO_BLK_T_GET_ID. Currently each case
+is implemented as a separate function, but all the functions do more or
+less the same thing. Converting it to a single data-driven test function
+with varying parameters reduces the overhead per case.
 
-'device_id' is like 'serial' an arbitrary free-form string. Its
-envisioned primary use case is when 'long-serial' can't be enabled for
-compatibility reasons with existing guest applications, but a longer
-identifier is required nonetheless.
-
-'scsi_name' is a SCSI name string as defined by VPD page 83h, descriptor
-type 8h, and can communicate a WWID to the guest.
-
-Adding both of these identifiers makes virtio-blk match the LUN-level
-identifiers that exist in scsi-hd.
-
-The properties use underscores even though newly added qdev properties
-generally prefer hyphens because device_id already exists with the same
-spelling in scsi-hd, and scsi_name follows suit for consistency.
-
+AI-used-for: tests
 Signed-off-by: Kevin Wolf <kwolf@redhat.com>
 ---
- include/hw/virtio/virtio-blk.h |  2 ++
- hw/block/virtio-blk.c          | 30 ++++++++++++++++++++++++++++++
- 2 files changed, 32 insertions(+)
+ tests/qtest/virtio-blk-test.c | 106 +++++++++++++++++-----------------
+ 1 file changed, 53 insertions(+), 53 deletions(-)
 
-diff --git a/include/hw/virtio/virtio-blk.h b/include/hw/virtio/virtio-blk.h
-index f1732463dde..a6826b2ccb0 100644
---- a/include/hw/virtio/virtio-blk.h
-+++ b/include/hw/virtio/virtio-blk.h
-@@ -40,6 +40,8 @@ struct VirtIOBlkConf
-     IOThread *iothread;
-     IOThreadVirtQueueMappingList *iothread_vq_mapping_list;
-     char *serial;
-+    char *device_id;
-+    char *scsi_name;
-     uint32_t request_merging;
-     uint16_t num_queues;
-     uint16_t queue_size;
-diff --git a/hw/block/virtio-blk.c b/hw/block/virtio-blk.c
-index 01bd68022af..af5e706a785 100644
---- a/hw/block/virtio-blk.c
-+++ b/hw/block/virtio-blk.c
-@@ -922,7 +922,17 @@ static void virtio_blk_handle_get_id(VirtIOBlockReq *req, struct iovec *in_iov,
-         case VIRTIO_BLK_ID_SERIAL:
-             id_string = s->conf.serial ?: "";
-             break;
-+        case VIRTIO_BLK_ID_DEVICE_ID:
-+            id_string = s->conf.device_id;
-+            break;
-+        case VIRTIO_BLK_ID_SCSI_NAME:
-+            id_string = s->conf.scsi_name;
-+            break;
-         default:
-+            id_string = NULL;
-+            break;
-+        }
-+        if (id_string == NULL) {
-             status = VIRTIO_BLK_S_UNSUPP;
-             goto out;
-         }
-@@ -1385,6 +1395,8 @@ static void virtio_blk_update_config(VirtIODevice *vdev, uint8_t *config)
+diff --git a/tests/qtest/virtio-blk-test.c b/tests/qtest/virtio-blk-test.c
+index a7e864ee81b..529dc634cca 100644
+--- a/tests/qtest/virtio-blk-test.c
++++ b/tests/qtest/virtio-blk-test.c
+@@ -810,61 +810,67 @@ static uint8_t get_id_request(QVirtioDevice *dev, QVirtQueue *vq,
+     return status;
+ }
  
-     if (virtio_host_has_feature(vdev, VIRTIO_BLK_F_EXT_GET_ID)) {
-         blkcfg.serial_len = strlen(s->conf.serial ?: "");
-+        blkcfg.device_id_len = strlen(s->conf.device_id ?: "");
-+        blkcfg.scsi_name_len = strlen(s->conf.scsi_name ?: "");
-     }
+-static void get_id_serial_short(void *obj, void *data, QGuestAllocator *t_alloc)
++typedef struct VirtioBlkGetIdTest {
++    const char *name;
++    const char *device_opts;
++    int id_type;
++    size_t buf_len;
++    /* Expected buffer: string, then zeros, then 0xa5 to buf_len */
++    const char *expected_string;
++    size_t expected_zeros;
++    uint8_t expected_status;
++} VirtioBlkGetIdTest;
++
++static void get_id_test(void *obj, void *data, QGuestAllocator *t_alloc)
+ {
+     QVirtioBlk *blk_if = obj;
+     QVirtioDevice *dev = blk_if->vdev;
++    const VirtioBlkGetIdTest *t = data;
+     QVirtQueue *vq;
++    g_autofree char *buf = g_malloc(t->buf_len);
++    g_autofree char *expected = g_malloc(t->buf_len);
++    size_t str_len = t->expected_string ? strlen(t->expected_string) : 0;
+     uint8_t status;
+-    const char expected[20] = "abc";
+-    char buf[20];
  
-     if (bs->bl.zoned != BLK_Z_NONE) {
-@@ -1936,6 +1948,12 @@ static void virtio_blk_device_realize(DeviceState *dev, Error **errp)
-         if (s->long_serial) {
-             error_setg(errp, "long-serial=on requires ext-get-id=on");
-             return;
-+        } else if (conf->device_id) {
-+            error_setg(errp, "device_id requires ext-get-id=on");
-+            return;
-+        } else if (conf->scsi_name) {
-+            error_setg(errp, "scsi_name requires ext-get-id=on");
-+            return;
-         }
-     }
-     if (conf->serial) {
-@@ -1959,6 +1977,16 @@ static void virtio_blk_device_realize(DeviceState *dev, Error **errp)
-             return;
-         }
-     }
-+    if (conf->device_id && strlen(conf->device_id) > UINT8_MAX) {
-+        error_setg(errp, "device_id must be at most %d characters",
-+                   UINT8_MAX);
-+        return;
+-    vq = get_id_setup(dev, t_alloc);
+-    status = get_id_request(dev, vq, buf, 20, 0xa5, t_alloc);
+-    g_assert_cmpint(status, ==, 0);
+-    g_assert_cmpmem(buf, 20, expected, sizeof(expected));
++    g_assert_cmpuint(str_len + t->expected_zeros, <=, t->buf_len);
+ 
+-    qvirtqueue_cleanup(blk_if->vdev->bus, vq, t_alloc);
+-}
+-
+-static void get_id_serial_short_20_characters(void *obj, void *data,
+-                                              QGuestAllocator *t_alloc)
+-{
+-    QVirtioBlk *blk_if = obj;
+-    QVirtioDevice *dev = blk_if->vdev;
+-    QVirtQueue *vq;
+-    uint8_t status;
+-    /* Edge case of a serial with exactly 20 characters: No NUL termination */
+-    const char expected[25] = "01234567890123456789\xa5\xa5\xa5\xa5\xa5";
+-    char buf[25];
++    memset(expected, 0xa5, t->buf_len);
++    if (str_len) {
++        memcpy(expected, t->expected_string, str_len);
 +    }
-+    if (conf->scsi_name && strlen(conf->scsi_name) > UINT8_MAX) {
-+        error_setg(errp, "scsi_name must be at most %d characters",
-+                   UINT8_MAX);
-+        return;
-+    }
++    memset(expected + str_len, 0, t->expected_zeros);
  
-     if (!blkconf_apply_backend_options(&conf->conf,
-                                        !blk_supports_write_perm(conf->conf.blk),
-@@ -2127,6 +2155,8 @@ static const Property virtio_blk_properties[] = {
-     DEFINE_BLOCK_CHS_PROPERTIES(VirtIOBlock, conf.conf),
-     DEFINE_PROP_STRING("serial", VirtIOBlock, conf.serial),
-     DEFINE_PROP_BOOL("long-serial", VirtIOBlock, long_serial, false),
-+    DEFINE_PROP_STRING("device_id", VirtIOBlock, conf.device_id),
-+    DEFINE_PROP_STRING("scsi_name", VirtIOBlock, conf.scsi_name),
-     DEFINE_PROP_BIT64("ext-get-id", VirtIOBlock, host_features,
-                       VIRTIO_BLK_F_EXT_GET_ID, true),
-     DEFINE_PROP_BIT64("config-wce", VirtIOBlock, host_features,
+     vq = get_id_setup(dev, t_alloc);
+-    status = get_id_request(dev, vq, buf, 25, 0xa5, t_alloc);
+-    g_assert_cmpint(status, ==, 0);
+-    g_assert_cmpmem(buf, 25, expected, sizeof(expected));
+ 
+-    qvirtqueue_cleanup(blk_if->vdev->bus, vq, t_alloc);
+-}
+-
+-static void get_id_serial_short_trunc(void *obj, void *data,
+-                                      QGuestAllocator *t_alloc)
+-{
+-    QVirtioBlk *blk_if = obj;
+-    QVirtioDevice *dev = blk_if->vdev;
+-    QVirtQueue *vq;
+-    uint8_t status;
+-    /* Everything after the 20 character maximum is untouched, no '\0' */
+-    const char expected[25] = "01234567890123456789\xa5\xa5\xa5\xa5\xa5";
+-    char buf[25];
+-
+-    vq = get_id_setup(dev, t_alloc);
+-    status = get_id_request(dev, vq, buf, 25, 0xa5, t_alloc);
+-    g_assert_cmpint(status, ==, 0);
+-    g_assert_cmpmem(buf, 25, expected, sizeof(expected));
++    status = get_id_request(dev, vq, buf, t->buf_len, 0xa5, t_alloc);
++    g_assert_cmpint(status, ==, t->expected_status);
++    g_assert_cmpmem(buf, t->buf_len, expected, t->buf_len);
+ 
+     qvirtqueue_cleanup(blk_if->vdev->bus, vq, t_alloc);
+ }
+ 
++static const VirtioBlkGetIdTest get_id_tests[] = {
++    {
++        .name = "get_id/serial_short",
++        .device_opts = "serial=abc",
++        .buf_len = 20,
++        .expected_string = "abc",
++        .expected_zeros = 17,
++    }, {
++        /* Exactly 20 characters: no NUL termination */
++        .name = "get_id/serial_short_20_characters",
++        .device_opts = "serial=01234567890123456789",
++        .buf_len = 25,
++        .expected_string = "01234567890123456789",
++    }, {
++        /* Truncated to 20 characters, no NUL */
++        .name = "get_id/serial_short_trunc",
++        .device_opts = "serial=012345678901234567890123456789",
++        .buf_len = 25,
++        .expected_string = "01234567890123456789",
++    },
++};
++
+ static void *virtio_blk_test_setup(GString *cmd_line, void *arg)
+ {
+     char *tmp_path = drive_create();
+@@ -884,6 +890,7 @@ static void register_virtio_blk_test(void)
+     QOSGraphTestOptions opts = {
+         .before = virtio_blk_test_setup,
+     };
++    int i;
+ 
+     qos_add_test("indirect", "virtio-blk", indirect, &opts);
+     qos_add_test("config", "virtio-blk", config, &opts);
+@@ -897,18 +904,11 @@ static void register_virtio_blk_test(void)
+                       test_nonexistent_virtqueue, &opts);
+     qos_add_test("hotplug", "virtio-blk-pci", pci_hotplug, &opts);
+ 
+-    /* serial number tests */
+-    opts.edge.extra_device_opts = "serial=abc";
+-    qos_add_test("get_id/serial_short", "virtio-blk",
+-                 get_id_serial_short, &opts);
+-
+-    opts.edge.extra_device_opts = "serial=01234567890123456789";
+-    qos_add_test("get_id/serial_short_20_characters", "virtio-blk",
+-                 get_id_serial_short_20_characters, &opts);
+-
+-    opts.edge.extra_device_opts = "serial=012345678901234567890123456789";
+-    qos_add_test("get_id/serial_short_trunc", "virtio-blk",
+-                 get_id_serial_short_trunc, &opts);
++    for (i = 0; i < ARRAY_SIZE(get_id_tests); i++) {
++        opts.edge.extra_device_opts = get_id_tests[i].device_opts;
++        opts.arg = (void *)&get_id_tests[i];
++        qos_add_test(get_id_tests[i].name, "virtio-blk", get_id_test, &opts);
++    }
+ }
+ 
+ libqos_init(register_virtio_blk_test);
 -- 
 2.56.1
 
