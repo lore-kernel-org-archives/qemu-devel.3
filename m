@@ -1,86 +1,82 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 556FA606A329
-	for <qemu-devel@archiver.kernel.org>; Mon, 14 Dec 2026 14:28:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB316606A31D
+	for <qemu-devel@archiver.kernel.org>; Mon, 14 Dec 2026 14:28:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ea6c3Q2Q
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pC1m5s2o
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xd71Y-0002cA-Dw; Mon, 14 Dec 2026 09:27:32 -0500
+	id 1xd71X-0002bz-Mh; Mon, 14 Dec 2026 09:27:31 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <adityasinghv05@gmail.com>)
- id 1xd49D-0001l0-ON
- for qemu-devel@nongnu.org; Mon, 14 Dec 2026 06:23:23 -0500
-Received: from mail-pj1-x1032.google.com ([2607:f8b0:4864:20::1032])
+ id 1xd496-0001k7-4p
+ for qemu-devel@nongnu.org; Mon, 14 Dec 2026 06:23:15 -0500
+Received: from mail-pg1-x52e.google.com ([2607:f8b0:4864:20::52e])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <adityasinghv05@gmail.com>)
- id 1xd49A-00018r-Vc
- for qemu-devel@nongnu.org; Mon, 14 Dec 2026 06:23:15 -0500
-Received: by mail-pj1-x1032.google.com with SMTP id
- 98e67ed59e1d1-3b4a93d0814so1306891a91.1
- for <qemu-devel@nongnu.org>; Mon, 14 Dec 2026 03:23:11 -0800 (PST)
+ id 1xd494-0008Vh-EC
+ for qemu-devel@nongnu.org; Mon, 14 Dec 2026 06:23:07 -0500
+Received: by mail-pg1-x52e.google.com with SMTP id
+ 41be03b00d2f7-ce1a8387e58so1166940a12.0
+ for <qemu-devel@nongnu.org>; Mon, 14 Dec 2026 03:23:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797247390; x=1797852190; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=Rx1nqLwbsa1ufQcfzH7yibyd54lFzuluNaw/jn2/v+Y=;
- b=ea6c3Q2QzIAEY5Tx6KFzN1eClidct++TlFlc8ELdwZ6BfDy4xFVQJbAnM8rk4PSf6n
- TOmAmi95QTTg9MeLun81dHUjtCCLl2rbmYfSDJGc6zfvMNrp+jHxqfph7qA+sFHaqdhq
- 3S1Lx1+e53jduZckWFba8CAYmEFFmt+gP11o5kskz0oQQGUojW/0TivV+U5JL1uGYlEo
- dAtihW8hTL1Nn5q/Qx+w4HZCmwsUu0VQ35jkKDyKbsGoilx26q2rqZQRQhQ8VVBI6PAi
- Q4JgfqQ5xo7L9yVNg1cu9vKTR9dzAxV9p4fRl47uomiP0HHsbhgowDMmrvLje8MfNKJW
- lwfw==
+ d=gmail.com; s=20260707; t=1797247383; x=1797852183; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=Cn6XXUem34hwqlqSbooYrTg8cRvT/KtMk+yNV1ohmQk=;
+ b=pC1m5s2oghaCHVbwt6ELa4GZJlnl1W6u9M29hmA6BCX7OYdGubJcLaBwDDdtB42cn5
+ b/9szYgx8d/l/anGi4KEPOEb/nFKQ1LNS8jq6X6WDd0lVHhJUN780B/f5m1vV5fDdH9J
+ 82J3MwxK74QMTr8L4auoG+vtYx/CXNtiloetXSkAquabuLSC63yA44OK6YzzWmKZ60nV
+ 2w79yC/CdXE1YS26FCvTxpgs3+4fpzSX97CTnXxHM+4MJdPztDorSciPd9Mge/zUwjpQ
+ WKzDvFkVULlQOTG4UK52r+RdbM0rpxvKru1v5eLiUHEka0fhkTGD83OSwXXgaNaVbxNf
+ clRA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797247390; x=1797852190;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=Rx1nqLwbsa1ufQcfzH7yibyd54lFzuluNaw/jn2/v+Y=;
- b=YFXf0hdwM008ct/55G71eQwNiXHDF6mRzkM5xhZYP3w0kYpAA2rdsHVQHdBSI0VCYT
- vZwrRpXhrqD6g6E8M+NG0rwFNoDP3eumTMKb+0A/yHdhnk8GzkHycrtRs2+CRuT4mUud
- FUlMhIBoNX+ENJlpjs/U7+3B4SWmQsVMmLXOYq13ukbg4TqSL0JZ9PB5+dO4fiA0zk6L
- LSiXkoVZguzS3vz2pEyFOM8evpXQz7qZE7Ve3PBoC8QcZs4gYhiwVyw4P9nhBfEHVVV1
- aHCBKiTKsQ06V7UGZKQUU+2Uz6H94NgvJpiT5w9tIPHKibIAV4jBf9HJ2Wfpkd8xwwk2
- 0CDw==
-X-Gm-Message-State: AB4q+uFG65KEpUYs/cVwm1mCqAbH/cmaXr6cy0TERhQK9pyUXDbeFMaf
- BUmJDHDvkfpGXTACznU00MnaoXQQA+PeEwA2FswIqRbLALw3hCV3rkiEHzj+ndnN
-X-Gm-Gg: AZFdTZeHGP82mzXqrzoOJ6X6bBSaFDMMmGPX7UMTwogoEGH3T9yV3BlQgKQqKuLQVJD
- i/zXnvCwionORh2+C7eRaDek9UQnn6i/iSr/rxW14CBRFHC3V23KXh1ibr6zu+Wu0G8JOC0TX0U
- O3zD1rVHmRxi/jCHLZ66qv9Iz3MQCl9P8zVG8YbOVnUnhgdaaj2t11B19JSXL4p/S065pvSBDii
- Ay+jfllOb44ti+AgHsJsfzEIDt5kUgf8PbYkgXo7DWZMOinFtUykBjvcE/tAu/XJPxus3DkrZDO
- kc6IPVT/N3flMTs5mCTfPtfa/W+tkNWJdFIIXPVfTal6wBfN4f4CqA20UkANRZXJKWmz5pkz4Nv
- +CRwOe4gvbjfiQSc0Ygj1EB7V9xRbEYYXYZaBFUPgZZsuPuaMTHAv96poLrNFTgs6a+J3DOKfif
- paQ8qb9lADU9IU0eJxXab84uJxveqHzU1FYEu1XA0B7ZKQU1JD+OE8CHoR1Q6VQ1tKGUS+lgES9
- fK08Dn023y8MO5xFOdfgx2qOmLG8kJLaQ1EHVgfmED+saKjQrU5DtBpBVf6iChBl5D8bJPqQqAa
- RH1PfiaVQiZfUshLjnX59ExjApUQdXZ4
-X-Received: by 2002:a17:90b:2f4d:b0:3a4:ca46:840f with SMTP id
- 98e67ed59e1d1-3b8e05e0959mr4654925a91.8.1797247389892; 
- Mon, 14 Dec 2026 03:23:09 -0800 (PST)
+ d=1e100.net; s=20260707; t=1797247383; x=1797852183;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=Cn6XXUem34hwqlqSbooYrTg8cRvT/KtMk+yNV1ohmQk=;
+ b=iLwBbZpUTsndhkhHDfl2vYwbVGI1YBNBSYCokRrhj06zI34/ZaA7DGci1Geju+MPNP
+ llsYntsofN9rihGTlD/c8lb3NHMEZiTCucsAz5AifBI/f8LWQ0nxg+kVhuiB1eqny7aA
+ IVqYXQIPX9e5YXejocmV0y5eBdV7fODak1gPCWOI10KiM634JOkw+BNbc64yZ0FsaPAQ
+ AaRChA4e/VP+WHW56ASXazsu0Tg5vl4rZh4uupaeehvAml76elnHPhz0HEFw6/5UtZm4
+ ojDvQJ1vNPdPrmAlEOZpoAeII/4H6SWnHV6iUVsQx9AyrxXkIkczhxdfJkcKjJPzMAMp
+ /+vA==
+X-Gm-Message-State: AB4q+uHHk3JKOeSvNhf2oxzsVluNml87KSQL5wIh2uTNaPjnhIQEWFT3
+ 7dURybAEChi75yDTQevfwnpfvlqxGKqM+DCOVQACnlISUH1pQUd4HTQtvT2ZhM4d
+X-Gm-Gg: AZFdTZdBQFb4Xn8hYWMe3wFVVu7BkCjNNCr9nrsJcwq+0ggS2ALRiPua78TQTv+NMyT
+ po4OC3r7iZoq0tlfoKNz8yMRfgP5mmMzp+2RSE++J2PHFBlI3o3gP54cRpZyBQUF/lMrAGk+pEV
+ n47s2H65bbZfn0OC8GVsKR2FgZnKZqQ91awMDcP3izvzqoEVM9mJUUBEf4zsztlaDR59NRLAHmS
+ WPXfABLIibgS1gYJIbcnqZuMrM4MfmK+Zj//OvVo1ksS1lzi5NcAgj7qahG5eKyjyeXYHEnfY4g
+ vksOodxwv7UFzM3fqdJRMBCI/Xm2DLYcvplK3rZOKHr12COisWwWyd8kbROaAIL5MzL7OyPPF3k
+ EkV/nlnW2sDQ7NDd2fm8KkZPOBKjJaPkvyXcYz8dtN5YENlPD1GNrzqQAYzuJotM9OzMfx+cSBz
+ nhxw5Qdn02ZxuN1NXf20pOW3ow9F48P4S6Qc2EZhyX+kd0+Zp3SHuRiIuxCd42eZ79zRgyVX9/l
+ Z0EbLkhT0wgvtpVKOUogvohtYvhTNDSC0bMjhKIpiwPDh99nXkhYuGuZuY5WAonCy4VJLwMBXAA
+ p7xrV6+1CnWO/1sbYj9RQoGGaMWCyd0u
+X-Received: by 2002:a17:90b:5867:b0:3b0:9162:948e with SMTP id
+ 98e67ed59e1d1-3b8e062af16mr5100539a91.27.1797247383183; 
+ Mon, 14 Dec 2026 03:23:03 -0800 (PST)
 Received: from archlinux ([202.131.133.60]) by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b8bededf1fsm17215958a91.1.2026.12.14.03.23.07
+ 98e67ed59e1d1-3b8bededf1fsm17215958a91.1.2026.12.14.03.23.00
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Dec 2026 03:23:09 -0800 (PST)
+ Mon, 14 Dec 2026 03:23:02 -0800 (PST)
 From: Aditya Singh <adityasinghv05@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: qemu-stable@nongnu.org, berrange@redhat.com, arei.gonglei@huawei.com,
  zhenwei.pi@linux.dev, th.huth+qemu@posteo.eu,
  Aditya Singh <adityasinghv05@gmail.com>
-Subject: [PATCH 2/2] cryptodev-builtin: reject non-zero IV length for ECB
- ciphers
-Date: Mon, 14 Dec 2026 16:52:48 +0530
-Message-ID: <215fda072c9011c5d9df38bd5bca3c35fbd52c16.1797244173.git.adityasinghv05@gmail.com>
+Subject: [PATCH 0/2] crypto: reject IV on ECB sessions to fix GnuTLS NULL deref
+Date: Mon, 14 Dec 2026 16:52:46 +0530
+Message-ID: <cover.1797244173.git.adityasinghv05@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1797244173.git.adityasinghv05@gmail.com>
-References: <cover.1797244173.git.adityasinghv05@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1032;
- envelope-from=adityasinghv05@gmail.com; helo=mail-pj1-x1032.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::52e;
+ envelope-from=adityasinghv05@gmail.com; helo=mail-pg1-x52e.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -101,54 +97,48 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In cryptodev_builtin_sym_operation(), op_info->iv_len comes from the
-guest's virtio-crypto request and is passed to qcrypto_cipher_setiv()
-even for ECB ciphers, which do not use an IV. On GnuTLS builds, a
-guest with control of its kernel/driver can send an ECB
-request (AES or 3DES) with a block-sized iv_len and crash QEMU on the
-host.
+This series fixes a crash reported in
+https://gitlab.com/qemu-project/qemu/-/work_items/5156, where a guest
+can crash QEMU with SIGSEGV on GnuTLS builds by sending a virtio-crypto
+AES-ECB or 3DES-ECB request with an IV, because ECB ciphers have a
+NULL handle in the GnuTLS backend. As requested by Thomas Huth, I'm
+sending it to qemu-devel with qemu-stable Cc'd.
 
-Reject ECB requests with op_info->iv_len > 0 before calling
-qcrypto_cipher_setiv(), so the guest gets an error instead. Placing
-the check inside the existing iv_len > 0 branch leaves normal ECB
-requests without an IV unaffected, and makes behaviour consistent
-across all crypto backends.
+Patch 1 checks for a NULL handle in the GnuTLS setiv function
+(crypto/cipher-gnutls.c.inc) and returns an error instead of passing
+NULL to GnuTLS, which protects every user of that crypto backend in
+QEMU, not just virtio-crypto. Patch 2 rejects ECB requests with an IV
+in backends/cryptodev-builtin.c before calling setiv, so the behaviour
+is the same across GnuTLS, nettle and gcrypt builds.
 
-On gcrypt builds, an IV sent with an ECB request was previously
-ignored silently and the request succeeded; it now fails with an
-error.
+One behaviour change to note: on gcrypt builds, an ECB request with an
+IV used to have the IV silently ignored and succeed; after patch 2 it
+fails with an error.
 
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5156
-Cc: qemu-stable@nongnu.org
-AI-used-for: code
-Signed-off-by: Aditya Singh <adityasinghv05@gmail.com>
----
+Tested on current master with GnuTLS: unpatched QEMU crashes with
+SIGSEGV on AES-128-ECB and 3DES-ECB with an IV, while patched QEMU
+returns VIRTIO_CRYPTO_ERR, keeps running, and handles the next normal
+request correctly. A 20,000-request fuzzing run caused no crashes, and
+checkpatch reports 0 errors and 0 warnings.
+
+Thanks
+
+Aditya Singh (2):
+  crypto: reject setiv when GnuTLS cipher handle is NULL
+  cryptodev-builtin: reject non-zero IV length for ECB ciphers
+
  backends/cryptodev-builtin.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ crypto/cipher-gnutls.c.inc   | 6 ++++++
+ 2 files changed, 10 insertions(+)
 
-diff --git a/backends/cryptodev-builtin.c b/backends/cryptodev-builtin.c
-index 55a3fbd..5250bbc 100644
---- a/backends/cryptodev-builtin.c
-+++ b/backends/cryptodev-builtin.c
-@@ -457,6 +457,10 @@ static int cryptodev_builtin_sym_operation(
-     }
- 
-     if (op_info->iv_len > 0) {
-+        if (sess->cipher->mode == QCRYPTO_CIPHER_MODE_ECB) {
-+            error_setg(errp, "IV is not supported in ECB mode");
-+            return -VIRTIO_CRYPTO_ERR;
-+        }
-         ret = qcrypto_cipher_setiv(sess->cipher, op_info->iv,
-                                    op_info->iv_len, errp);
-         if (ret < 0) {
 -- 
 2.56.1
 
