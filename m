@@ -1,148 +1,110 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CEA3606A31D
-	for <qemu-devel@archiver.kernel.org>; Mon, 14 Dec 2026 12:00:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 147A9606A31D
+	for <qemu-devel@archiver.kernel.org>; Mon, 14 Dec 2026 12:16:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=B++lTtf+;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=c3dcb5ib
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=tDI6QwUr
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xd4j5-0007Bd-SZ; Mon, 14 Dec 2026 07:00:19 -0500
+	id 1xd4yF-0001ay-Fa; Mon, 14 Dec 2026 07:15:59 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xd4iv-00075K-0m
- for qemu-devel@nongnu.org; Mon, 14 Dec 2026 07:00:12 -0500
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xd4is-000442-Ju
- for qemu-devel@nongnu.org; Mon, 14 Dec 2026 07:00:08 -0500
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BEBHI7n1197320
- for <qemu-devel@nongnu.org>; Mon, 14 Dec 2026 11:59:50 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- f5q5hW+vAkYhkN3Wf2YDiY+f9wIXeZAFsj+RYF9bZ6I=; b=B++lTtf+4tZJ52Z8
- F9IOt/xkuKIM7spXfTDAhrGPqsBfuEHE1i/i9KMDrTmVN3tQyhFNZqsAMwofj9Gm
- EjoBnAIzU+ttRmKbvqnPgW6Dlxk4aQ4p/EpWNNS9Qf26U1vugB30BETLCE0bSJWI
- 4jP1OuCDSwujMPrZA7x6CcdCfhs7Gq87yf/x2KJlyh5k33PEnKoIt2gHgM/UtkG0
- kIi2U38ScH3QTCEFMsloRqwfOqMG9wZk0iBZ0Cuj+o+lTveGZLLf4yHtWmlDUzT6
- SVx+3GB26XEpACIPN5icBky+XK5O1hPsmGQEqAQu6ELaZQiA6pFzdDRIZc2Q+S8/
- cDu/3g==
-Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com
- [209.85.219.72])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjf9f85u9-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Mon, 14 Dec 2026 11:59:50 +0000 (GMT)
-Received: by mail-qv1-f72.google.com with SMTP id
- 6a1803df08f44-921dafa1ce6so74892126d6.1
- for <qemu-devel@nongnu.org>; Mon, 14 Dec 2026 03:59:50 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <marcandre.lureau@gmail.com>)
+ id 1xd4yC-0001aj-EF
+ for qemu-devel@nongnu.org; Mon, 14 Dec 2026 07:15:56 -0500
+Received: from mail-dy1-x1336.google.com ([2607:f8b0:4864:20::1336])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <marcandre.lureau@gmail.com>)
+ id 1xd4y8-0005ZU-RB
+ for qemu-devel@nongnu.org; Mon, 14 Dec 2026 07:15:55 -0500
+Received: by mail-dy1-x1336.google.com with SMTP id
+ 5a478bee46e88-389abda70cbso4252805eec.0
+ for <qemu-devel@nongnu.org>; Mon, 14 Dec 2026 04:15:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797250551; cv=none;
+ d=google.com; s=arc-20260327;
+ b=dkBt3aENnCXJ9uVDjLCrqAEAaIOrZwGiQ8JxAZXlysNo8Iw51bhf5d1aCGPZqD5755
+ W5SIeBXxEBBi+GCI//GjZArfDK1WVdsSYrKhIFEj3IhAmJTis2pSZDx3SX3AXmzxsEaB
+ rhzkFve1QcrEoRM3hnrGMg+7cvL5XZ1TUYlGvl8vt1qAdTVzPg3+Wj0MHGx3qSTdmzAJ
+ 7FImGU4lPUcL4W1QELJE9mmZnQuflEZ+4ZvOuHnVN0vrhEXbZ0aSfm4y9I8oT55TeX4D
+ 4mtho6mAfCbmcgnVSQSxVbWCBoCqc0zNcXIdKNE/Wv7YtnQrn6H64+wkX/XBuJRI5ZcR
+ dEaw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=QGayXvwwJlzYoadnu8uIE0xmmgfpiVrn5QFuBpx3YKc=;
+ fh=xErnWcyaRg5BUoc73HOfJ1BaH8L5+WEpD9WIGIcKLuc=;
+ b=r4LD+e+eS5M8cEeo3Y6svs7viepLa71d3ie5s1C+ecWg8/gWQZo0jQ/U+tnL1Hrr0H
+ TTfQVWCMWrz/d3ojsJh8tEAvGP4TAVR5d7nfGVqKSmIyqCOi7ZAu679qxbksH2qs3Zhh
+ RcndwcbVZ0LXEumqoL0yPFI9lGTnaRsyF8hP879zAQ835WKfRa7PyLIGDMd3RMnmhO0q
+ lFpcYNM5p2cHXRIX6YiVB4927R6R1+yaTFTwfuWEn1XxBSqDIqdrGcvp5UQ6ZOlXUbP4
+ KHti4zpZO3aI3v4X1ilq2Kbl3INKIDHg5zsVV2ebU4rpwy8XOnPSzJXJnIwPPEC76VFx
+ gwRg==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797249590; x=1797854390; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:references:cc:to
- :from:content-language:subject:user-agent:mime-version:date
- :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=f5q5hW+vAkYhkN3Wf2YDiY+f9wIXeZAFsj+RYF9bZ6I=;
- b=c3dcb5ibJ4tadK4Za78EUUhP9jSiIrnMocgzBI/CPNgiCUNm2TDHf2QX1pm7Di9PIs
- FcW76hnsJPxJH5iN59cZK5ool2AmvRgBnYAFFLcQvxEA9wk8LMAcoThYDdJkj1XDqj9b
- efnBm6VTrMCHmm4dzQpFPdFlr/Yw3BtAyTK2WrVa95VOn+8OMxMOTELK0i+39csyDgmW
- vKxIrVkp6e3q0cBFA5RteiogdU+CfntJN29BOyc4FveLO5dG6JP4EwCWE3fc+gXuIp3E
- ncJDVv45QP+nIJ4W+XqMAeNREp4DysZG9eCq+HQaXk0ZFtKxkCgd/rgW/1JqnVPgyIgs
- oPyw==
+ d=redhat.com; s=google; t=1797250551; x=1797855351; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=QGayXvwwJlzYoadnu8uIE0xmmgfpiVrn5QFuBpx3YKc=;
+ b=tDI6QwUreTTpwv7ndy59eOF2Jmr9Aae6lIrbIuCxZTyAfXzBKGqO4J40IAa0mw3rPW
+ 1976aRJx8YQkVkcLbT9nLgR2BRYRmiJ0AQPPwOb18WvK1m+QPe0N06NYrk5PwIK0cy6a
+ zI+KxBvTZscuXbLFdviF4oCweq7RhLkHEPb/Zoe7z7v51Kg0WEuXARiW40xnUDC86Ym0
+ TSJWzngu4/5nMoc4IkQZkaT4lo3TQOHRuPTYvekkKBRht/ulUvP28/vdIBObEsvTiqLh
+ B22cYBeawTho9np4h6cbpfBkuMD0bv7XTbNTVty/o1c+EMJeGH5HgPyZOzIcRBrsy8yd
+ leHw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797249590; x=1797854390;
- h=content-transfer-encoding:content-type:in-reply-to:references:cc:to
- :from:content-language:subject:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=f5q5hW+vAkYhkN3Wf2YDiY+f9wIXeZAFsj+RYF9bZ6I=;
- b=nSijHgiGTLMf71cLEapki9Y2eo2hWiVnY3j97AoapLIbdvj00WUgOk+fClXr/ZPKS+
- pkvIB/d6iVM7OXOciPuGW/1FtJejZLFkzrNNaT9StfwrKjFEEftSBtSsdXXMYABkIQWk
- 3SEW/kHNqz2Y+z1+YryLxT8Shl0mWUF96t3+9kH/zE3AS9xyX7x6+fDzVtTCMRXf6+84
- 25B391OFjPTkkx0+EknfmAUurEi6Vhs010abLXmjokXAZ3O/qXB4Hy5VmdlZExPJB9RB
- d00fBvGuAk+sP8ZVwbsmPmA8HVF0g4Dc/1rIQubGV6VfMkNjI2wW/U3QUBRGfsysNDxm
- /+2g==
-X-Gm-Message-State: APuU4Z8gO7a6nW1JxX6UcB9ZHMb00Q3XYN8KgZepxyJPEFU5HnxxczkT
- tT3ri2EAeEs3vAevVZ2iSjwNRFgoBHwNu1Z7F/IjhblzwQuu6NY3qGs+kulGbSxvW14V9kGpW7O
- NhUjZZKkwQQy7IoldHheuHiq1wqt2rc+2bM7R2owxM8e8YKFfhyWEPDHJcg==
-X-Gm-Gg: AZFdTZdfAyXkcfLmQbrtGQXdddEb1rbmPGc0YqsLxMgk30LKdwY8whoxPbn1lMLRnde
- V4YrusErDbTkS+dO13EFZpbbXG/PN6CN6C8az8TZkRWfa8ZdfFZV51gOAsrf7kt8zgfibAwRdra
- 2wyMzwSwxOvdWhoXRCJFemCaU1EWJCaWypB5DVq1nV25trU8aike9RcZ1lH3hqiOEZIYnn2Ob7r
- PBFlmaef+q/PhljTeqyBYhMIvXNWifmXH/1F32/Qp0coTzThIlZUKCFWtYAJDqvo0ZXpUwD5EFW
- Q4BhGasLAY9QNCBrZ/ez1MR5YqbKeFVxOvATVq5iSKB9ylk+rWfohEnpbC33DYSlfP6iMNqEJ3R
- v3A92b5uc+VFKb8yOsluGDS5qaAla1u8Do9yUU6GbZQFefv0CSqrQAbx+OMw9WEJTJTzRfMZ/Up
- Q+s4zo86IzXTwsVRZHfQ==
-X-Received: by 2002:a05:622a:5a08:b0:55d:2d49:b5c4 with SMTP id
- d75a77b69052e-55ea9e19de2mr123586681cf.69.1797249589840; 
- Mon, 14 Dec 2026 03:59:49 -0800 (PST)
-X-Received: by 2002:a05:622a:5a08:b0:55d:2d49:b5c4 with SMTP id
- d75a77b69052e-55ea9e19de2mr123586291cf.69.1797249589116; 
- Mon, 14 Dec 2026 03:59:49 -0800 (PST)
-Received: from [192.168.69.207] (pmd666.hd.free.fr. [82.67.153.177])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc2a4a86fcsm257306585e9.10.2026.12.14.03.59.48
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 14 Dec 2026 03:59:48 -0800 (PST)
-Message-ID: <33afe20f-794c-4d04-98c2-cf28a9808d1f@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 12:59:47 +0100
+ d=1e100.net; s=20260707; t=1797250551; x=1797855351;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=QGayXvwwJlzYoadnu8uIE0xmmgfpiVrn5QFuBpx3YKc=;
+ b=RhMWU89iLv8YBW7+Ig6J90GIjy8BZ2ixl8qYiehXU2kDYkCwIplb7wfyVbN4b1/i4Z
+ 3WANxXihD3CUqzxRYDOKCl+LHCWmK3/CmGlfcR9R3S4rAYblMaOqRdPWw6+jB+tTQ2pc
+ wf+QwzrOlNiyNhkST0mOMTqYonlI9bSYAW9jL7Ap/5C/Bl5GK+NJdKrAvi5gN4+slK2u
+ S2JaXA/pdmY1vUiXjuG/A/W/A+bhXTOlA5vuc7LIzsXxU2umdQtF4OU0KYJxlqM5QZoC
+ 59YGqCRz20BdXZY8R+NScpV+GNC1TN9hzx/Cr2Ti/nwa4HO3Qo/GFin4REs8F9OsYjB4
+ xBEA==
+X-Gm-Message-State: AB4q+uFnMPS7YGA//1hizAyvKv9m8Xy6di1+wc6grs0cr8QD2Fvl1RpY
+ w/JLHc6ypeCPPJCDLXbVAP/EFLnY077AvHeaRKXh3BYsd+AioMOZLXgxQ74gIbDr25x7PMcjF8J
+ tHT2GFKkFKsAMPj71hOGbxcSNjEfb3iA=
+X-Gm-Gg: AZFdTZeA91nCjZBte9taVWe+VqHVeYHkBjwFflr3nYtDvtFQcxvNtmFpRsXhXrAXQpG
+ OkxhaEpEfa0G7R1YUWwhkSFwuwU0LIGeYHFzNlUWH3CQJWYd0+1Frpxf0pBwRNZ8mTXgt4y7QQi
+ jWBnCDo3VoKBAu1mNTyeOw0ev6gt9eesraH6zYDZMf0J59YdMO/wms8MTWGnhIoWo+FfKfqdOhD
+ Mo8K4Hyqv8DkHnbW4MJj2sb3QrZHoc7WxKFUTTkZPlWO9i2vyfvE8cVvtKnk5u/QHH3pJX3FM+7
+ SMrjxxJ6syJwTTOuB0cmr+dyGp8PP83duJlwQGM0ocfqVlY/pRq7mJzpYnNxocR5benLINf1KpK
+ n5vCrwk3hz8Q9daQi0JP70F5katUUuCSYGNIXr9sgyy7/ir6j0jKHeVRk3hOZWa9xK4uIYHK81e
+ 79YfbwTPN2djiu54o=
+X-Received: by 2002:a05:7300:3b08:b0:386:de41:be4e with SMTP id
+ 5a478bee46e88-389f63fdf08mr9229029eec.27.1797250551050; Mon, 14 Dec 2026
+ 04:15:51 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] hw/pci-host/uninorth: Initialise AGP and internal PCI
- regions
-Content-Language: en-US
-From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-To: Peter Maydell <peter.maydell@linaro.org>
-Cc: qemu-devel@nongnu.org, qemu-ppc@nongnu.org,
- Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>, qemu-stable@nongnu.org
-References: <20261214110519.52206-1-philmd@oss.qualcomm.com>
- <CAFEAcA8PHb2Y1ZxLQYq8ywpWDWD2hdf-WANsvRkQj-ffur+2kw@mail.gmail.com>
- <b6764327-84f1-45a6-8830-945ad6ef8b28@oss.qualcomm.com>
-In-Reply-To: <b6764327-84f1-45a6-8830-945ad6ef8b28@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA0NyBTYWx0ZWRfXxKuTlKgfzsph
- zsksfe64HqWCYiztSmW6jRxPWm1NDmwA+dbNrw10ATx5NTCo6E2RZAPJVNrmqb2CmiM/8FnyLwl
- C7xYC1EjyIz7CQuzsVueZf1952+xXDGGBss2wlOW1uoItbpRsD4tedSm4RDgntE0bRkzcOhv9au
- 86wR/5+EkFRZgTAhUSMTcMi+4gwS5vrqjvyG0dXLeGBUuTavwcVRcMg8ucGBIZWuom/vvE+c0cF
- auUlu8VHFXWRD/Fa+8fXjLH79gT+yxRFYMGv0g0/ejugRVqe+gIr7cQILpAiIalADHhLRNrPldC
- D9sn+gNMp5fkbsCJioVYkz19NHA7+TfSHO0/jy39ifLui7LcY3+9w2facwrLK3LfMeQyMbGLQdd
- eQHYr58Q+FkCeEbUUcjCgwtz5cNZAibGwTkqOGlW943EsI41AoPLUpA+4P4chHf1iROfcUroNAX
- pK43uZScKR2M8aH0cfQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA0NyBTYWx0ZWRfX/uDQrrMJgfBW
- /rDVQOi05QDWWaerqPl8I/Ls9luhMujV12PIHujAzks+IXlYiEuidFDEcaYplbHAXpNhpTdcUL7
- ayvX9VvbuvdjXIVW8yjd2Je0Wnvm85Y=
-X-Proofpoint-ORIG-GUID: N27os1SH6healI-j0QCDxnm9SDpO5L6Z
-X-Authority-Analysis: v=2.4 cv=Ds7Da2/+ c=1 sm=1 tr=0 ts=6b1fda36 cx=c_pps
- a=7E5Bxpl4vBhpaufnMqZlrw==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=EUspDBNiAAAA:8 a=DMn-aMo7vEVLt16EMa0A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=pJ04lnu7RYOZP9TFuWaZ:22
-X-Proofpoint-GUID: N27os1SH6healI-j0QCDxnm9SDpO5L6Z
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_03,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 spamscore=0 lowpriorityscore=0 impostorscore=0
- suspectscore=0 bulkscore=0 phishscore=0 adultscore=0 malwarescore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612140047
-Received-SPF: pass client-ip=205.220.180.131;
- envelope-from=philmd@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+References: <20261214113757.21260-1-philmd@oss.qualcomm.com>
+In-Reply-To: <20261214113757.21260-1-philmd@oss.qualcomm.com>
+From: =?UTF-8?B?TWFyYy1BbmRyw6kgTHVyZWF1?= <marcandre.lureau@redhat.com>
+Date: Mon, 14 Dec 2026 16:15:38 +0400
+X-Gm-Features: Aa3M54odBOmwGjR4MqzRTng0gp47wh2Ol3S2O8bSsFMTP0Y4419DUC7wgLRXMmE
+Message-ID: <CAJ+F1CJ=Ho05ziMgjqH8S+iAE=cekUey-YXjmR6rQERaix46vw@mail.gmail.com>
+Subject: Re: [PATCH v2] hw/qdev: Fix stack overflow in qdev_get_fw_dev_path()
+To: =?UTF-8?Q?Philippe_Mathieu=2DDaud=C3=A9?= <philmd@oss.qualcomm.com>
+Cc: qemu-devel@nongnu.org, "Michael S . Tsirkin" <mst@redhat.com>, 
+ Paolo Bonzini <pbonzini@redhat.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1336;
+ envelope-from=marcandre.lureau@gmail.com; helo=mail-dy1-x1336.google.com
+X-Spam_score_int: -19
+X-Spam_score: -2.0
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, FREEMAIL_FORGED_FROMDOMAIN=0.001,
+ FREEMAIL_FROM=0.001, HEADER_FROM_DIFFERENT_DOMAINS=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -154,43 +116,134 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 14/12/26 12:49, Philippe Mathieu-DaudÃ© wrote:
-> On 14/12/26 12:08, Peter Maydell wrote:
->> On Mon, 14 Dec 2026 at 11:06, Philippe Mathieu-Daudé
->> <philmd@oss.qualcomm.com> wrote:
->>>
->>> The AGP and internal host bridges pass their pci_mmio and pci_io
->>> regions to pci_register_root_bus() without initialising them, so
->>> mapping anything on either bus (PCI bridge, device BAR) crashes.
->>> Initialise them as the main host does.
->>>
->>>    $ qemu-system-ppc -M mac99 \
->>>      -nodefaults -display none -S -monitor none \
->>>      -device pci-bridge,chassis_nr=1,bus=pci.1
->>>    Segmentation fault: 11
->>
->> Does this mean PCI has been completely broken on this machine type
->> for years, or do simple uses of PCI devices work by luck?
-> 
-> Board devices and -devices work when using the main bus (no 'bus='),
-> the problem is when specifying AGP or internal bus, IIUC it has always
-> be broken (since v3.0.0).
-> 
-> Reading further, my patch only prevents the SEGV but the devices remain
-> unusable as the CPU can not reach the BARs.
+On Mon, Dec 14, 2026 at 3:39=E2=80=AFPM Philippe Mathieu-Daud=C3=A9
+<philmd@oss.qualcomm.com> wrote:
+>
+> qdev_get_fw_dev_path() formats into a char[128] and sums snprintf()
+> return values. Once truncated, the sum exceeds the buffer size, the
+> remaining size wraps and the next snprintf() writes past the end.
+> Use a GString instead. Paths which fit are unchanged.
+>
+> Reproducer, with 9 nested PCI bridges:
+>
+>   $ qemu-system-x86_64 -M pc \
+>     -nodefaults -display none -S -monitor none \
+>     -device pci-bridge,id=3Dbr1,chassis_nr=3D1,addr=3D3 \
+>     -device pci-bridge,id=3Dbr2,chassis_nr=3D2,bus=3Dbr1,addr=3D3 \
+>     -device pci-bridge,id=3Dbr3,chassis_nr=3D3,bus=3Dbr2,addr=3D3 \
+>     -device pci-bridge,id=3Dbr4,chassis_nr=3D4,bus=3Dbr3,addr=3D3 \
+>     -device pci-bridge,id=3Dbr5,chassis_nr=3D5,bus=3Dbr4,addr=3D3 \
+>     -device pci-bridge,id=3Dbr6,chassis_nr=3D6,bus=3Dbr5,addr=3D3 \
+>     -device pci-bridge,id=3Dbr7,chassis_nr=3D7,bus=3Dbr6,addr=3D3 \
+>     -device pci-bridge,id=3Dbr8,chassis_nr=3D8,bus=3Dbr7,addr=3D3 \
+>     -device pci-bridge,id=3Dbr9,chassis_nr=3D9,bus=3Dbr8,addr=3D3 \
+>     -device e1000,bus=3Dbr9,addr=3D3,bootindex=3D1
+>
+>   =3D=3D36994=3D=3DERROR: AddressSanitizer: stack-buffer-overflow on addr=
+ess 0x16fdfc2aa
+>   WRITE of size 1 at 0x16fdfc2aa thread T0
+>       #0 0x108fa9c9c in memcpy+0x29c (libclang_rt.asan_osx_dynamic.dylib:=
+arm64e+0x85c9c)
+>       #1 0x198cd0ac8 in __sfvwrite+0x14c (libsystem_c.dylib:arm64e+0x4ac8=
+)
+>       #2 0x198cd06ec in __vfprintf+0x2c84 (libsystem_c.dylib:arm64e+0x46e=
+c)
+>       #3 0x198cf8c1c in _vsnprintf+0xd0 (libsystem_c.dylib:arm64e+0x2cc1c=
+)
+>       #4 0x108f3fc00 in vsnprintf+0x7c (libclang_rt.asan_osx_dynamic.dyli=
+b:arm64e+0x1bc00)
+>       #5 0x108f40768 in snprintf+0x44 (libclang_rt.asan_osx_dynamic.dylib=
+:arm64e+0x1c768)
+>       #6 0x100936630 in qdev_get_fw_dev_path_helper qdev-fw.c:81
+>       #7 0x100935fb4 in qdev_get_fw_dev_path qdev-fw.c:91
+>       #8 0x101674738 in get_boot_device_path bootdevice.c:215
+>       #9 0x101673f8c in get_boot_devices_list bootdevice.c:261
+>       #10 0x101045ac0 in fw_cfg_machine_reset fw_cfg.c:975
+>
+> Cc: qemu-stable@nongnu.org
+> Fixes: 1ca4d09ae0bc ("Add bootindex parameter to net/block/fd device")
+> Acked-by: Michael S. Tsirkin <mst@redhat.com>
+> Signed-off-by: Philippe Mathieu-Daud=C3=A9 <philmd@oss.qualcomm.com>
 
-OpenBIOS only uses the config registers at 0xf2800000 (the main bus)
-and never probes pci.0 / pci.1, so I'd classify this bugfix as a QEMU\
-CLI one, not trying to implement something nobody will ever use.
+Reviewed-by: Marc-Andr=C3=A9 Lureau <marcandre.lureau@redhat.com>
 
-We could report GUEST_UNIMP in by replacing the I/O config space
-handler (pci_host_data_le_ops), checking for AGP/internal bus and
-warn otherwise call pci_host_data_le_ops.write.
+> ---
+> v2: Use Marc-Andr=C3=A9's suggestion
+> ---
+>  hw/core/qdev-fw.c | 41 +++++++++++++++++------------------------
+>  1 file changed, 17 insertions(+), 24 deletions(-)
+>
+> diff --git a/hw/core/qdev-fw.c b/hw/core/qdev-fw.c
+> index f1489c02dfc8..6e3deb4b4663 100644
+> --- a/hw/core/qdev-fw.c
+> +++ b/hw/core/qdev-fw.c
+> @@ -60,37 +60,30 @@ char *qdev_get_own_fw_dev_path_from_handler(BusState =
+*bus, DeviceState *dev)
+>      return fw_path_provider_try_get_dev_path(obj, bus, dev);
+>  }
+>
+> -static int qdev_get_fw_dev_path_helper(DeviceState *dev, char *p, int si=
+ze)
+> +static void qdev_get_fw_dev_path_helper(DeviceState *dev, GString *p)
+>  {
+> -    int l =3D 0;
+> +    g_autofree char *d =3D NULL;
+>
+> -    if (dev && dev->parent_bus) {
+> -        char *d;
+> -        l =3D qdev_get_fw_dev_path_helper(dev->parent_bus->parent, p, si=
+ze);
+> -        d =3D qdev_get_fw_dev_path_from_handler(dev->parent_bus, dev);
+> -        if (!d) {
+> -            d =3D bus_get_fw_dev_path(dev->parent_bus, dev);
+> -        }
+> -        if (d) {
+> -            l +=3D snprintf(p + l, size - l, "%s", d);
+> -            g_free(d);
+> -        } else {
+> -            return l;
+> -        }
+> +    if (!dev || !dev->parent_bus) {
+> +        return;
+>      }
+> -    l +=3D snprintf(p + l , size - l, "/");
+> -
+> -    return l;
+> +    qdev_get_fw_dev_path_helper(dev->parent_bus->parent, p);
+> +    d =3D qdev_get_fw_dev_path_from_handler(dev->parent_bus, dev);
+> +    if (!d) {
+> +        d =3D bus_get_fw_dev_path(dev->parent_bus, dev);
+> +    }
+> +    if (!d) {
+> +        return;
+> +    }
+> +    g_string_append_c(p, '/');
+> +    g_string_append(p, d);
+>  }
+>
+>  char *qdev_get_fw_dev_path(DeviceState *dev)
+>  {
+> -    char path[128];
+> -    int l;
+> +    GString *p =3D g_string_new(NULL);
+>
+> -    l =3D qdev_get_fw_dev_path_helper(dev, path, 128);
+> +    qdev_get_fw_dev_path_helper(dev, p);
+>
+> -    path[l - 1] =3D '\0';
+> -
+> -    return g_strdup(path);
+> +    return g_string_free(p, FALSE);
+>  }
+> --
+> 2.55.0
+>
+>
 
