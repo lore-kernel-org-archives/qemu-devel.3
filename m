@@ -1,142 +1,150 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DF25606A324
-	for <qemu-devel@archiver.kernel.org>; Mon, 14 Dec 2026 21:00:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9AC6606A31D
+	for <qemu-devel@archiver.kernel.org>; Mon, 14 Dec 2026 21:06:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WzPYHBv0;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GaT57Jn/
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KaK49kOi;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=irkHfQaY
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdD9w-0005Zu-Rq; Mon, 14 Dec 2026 16:00:36 -0500
+	id 1xdDFM-0007go-W9; Mon, 14 Dec 2026 16:06:13 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
- id 1xdD9h-0005Ot-NZ
- for qemu-devel@nongnu.org; Mon, 14 Dec 2026 16:00:29 -0500
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+ (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
+ id 1xdDFL-0007gT-95
+ for qemu-devel@nongnu.org; Mon, 14 Dec 2026 16:06:11 -0500
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
- id 1xdD9f-0003B0-A3
- for qemu-devel@nongnu.org; Mon, 14 Dec 2026 16:00:21 -0500
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+ (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
+ id 1xdDFJ-0003td-5F
+ for qemu-devel@nongnu.org; Mon, 14 Dec 2026 16:06:10 -0500
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BEK9Shf933289
- for <qemu-devel@nongnu.org>; Mon, 14 Dec 2026 21:00:12 GMT
+ 6BEK9jMC2405095
+ for <qemu-devel@nongnu.org>; Mon, 14 Dec 2026 21:06:07 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:date:from:message-id:mime-version
- :subject:to; s=qcppdkim1; bh=ifU4mRnY+5Ls9LrimoIz4XkpM0vn/90ntpP
- eW702jxI=; b=WzPYHBv0TPzF4eEg2bz5IofLSgFt01VtmkU3/fGew0BM9BpHgKo
- +2Tel+wMvtcjIGMbXMMYCM5V8VVo7JmLt4595Z3YSE2loU3m8xXOYA+KORBK5SeC
- YoyJhjtHaDGy0UNME6qpY2mt/P/WCKKBwm4s4AN5zWzlWwjpA9/uVxJwHEA3O5xc
- sthWdEGlZlQ5VGjMV+iNRMjS55X7K8p9J2jY/KbBvJwpboov+Ig0puS3RtyNgnuF
- KbzkCUlzowS+CNme/tWvDk8ET6yyqhzrvh+YHvYsCv3NvUjaShgUKBDqzdo+j+0X
- DlvpWHn2whND+EY9hImHaAgBEJI/i3Lmg4g==
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com
- [209.85.216.70])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjegcjgtx-1
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ jB6oQ5kmI40uXufmqMZAZN3bKsKB/FRfu3CjOhp4yCc=; b=KaK49kOiwBD+c8/3
+ UlZSPUI1MzTwHdS6b0RYHA3Pl9Ql4njwu0ClEF/5ECCc6PSxc21Hm+sE0il+1uk1
+ tFm6sGJi5tTZlNhASPzxiaXB04a7mYjquHZh5TdKsd4dlSnn+ON1a1UBBF6KqNfo
+ 8q8fuuqf8Ew3nLuVS9/dEFROYAqxpeAtlM/asEwYnkfVFcbUJm1TfST8qn+TSRQn
+ SewIMERO5JUFzHiCkjpMfLPZNCPuxj8Smn5YAtDOPbyxdVb5iIYHUdSa9jBIVUI3
+ Wp7G9MYfyaTIDusRB4NaQtDJS/t+JCXK0SPbUP+EDDsrJSIWQelLDWAFT8t/xaW0
+ 8udqyQ==
+Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com
+ [209.85.219.71])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjf9faf60-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Mon, 14 Dec 2026 21:00:11 +0000 (GMT)
-Received: by mail-pj1-f70.google.com with SMTP id
- 98e67ed59e1d1-3b8eb2422e2so1652196a91.3
- for <qemu-devel@nongnu.org>; Mon, 14 Dec 2026 13:00:11 -0800 (PST)
+ for <qemu-devel@nongnu.org>; Mon, 14 Dec 2026 21:06:07 +0000 (GMT)
+Received: by mail-qv1-f71.google.com with SMTP id
+ 6a1803df08f44-9213659143bso74681866d6.0
+ for <qemu-devel@nongnu.org>; Mon, 14 Dec 2026 13:06:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797282011; x=1797886811; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=ifU4mRnY+5Ls9LrimoIz4XkpM0vn/90ntpPeW702jxI=;
- b=GaT57Jn/9wClV9GyMqgt6eAr6re9SAZyFfUAoxoiMqCLbWYA0GopvVxhBX77dqoe6C
- 9eMVEKOMPhDu13sT+RkiE0NfG94MavpkHpSi/LcsmFf/FrH/UfsSmNwaYe3czl7BQ7cC
- ScJye21dNwteF/fs/LEIP1eSHgm/xFOOGMz/uExikH0FSqgrU9jcUdcBQu0Sv3OYowsg
- RNxEQu2VDGjE/DFeJY4pONKrkn/nFhEDJBsZ6PdCJMwVghG6P+6VHW65X+Jty04ynmxi
- +Oio+eK4yivGFHtAypdiP21IRCr0km49U5MFHuRkbxWyOxEcbDEXa7oG4p6nOX5kw1xw
- ArWQ==
+ d=oss.qualcomm.com; s=google; t=1797282366; x=1797887166; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=jB6oQ5kmI40uXufmqMZAZN3bKsKB/FRfu3CjOhp4yCc=;
+ b=irkHfQaYToG0avht1k2BuJK5C/b+9N9wF73o0b4YzLS890Ry4/yJdImC2vGtpif4um
+ WTxuSzzzJ9LDZLjrfuJxQHn6eXrLj5cctjQNz/PpX4GhTyAQSP90ok1/yhcc+1z/34kl
+ Yc32ssnG2/yDpw82fE2WLWPgjVT2cJ7JoY1NJgL30zF54A3RM7Rj3COJ/D8zt9BUc51/
+ DQCt/msx+7hYft+xEQcvK8HpQM3hICW/4aNz/Cef9cM0ehmQ1MuSdsmkTSBC4T/XnBLp
+ OylvB5g5JwxAa6Xog3/5HIqGGYMw47rr4wH1sP+aXc9Q0V+1rXThDsKP7kuI3Nj6DmuN
+ QTFg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797282011; x=1797886811;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=1e100.net; s=20260707; t=1797282366; x=1797887166;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=ifU4mRnY+5Ls9LrimoIz4XkpM0vn/90ntpPeW702jxI=;
- b=vyQX4ahbnQgWobm2Nc3P554+To69u1uB0BEUaAA5vQVhDpS6dsbiQMXzOLgO66S9Qt
- yNMxWiAiUqrEpRFqiKO6/9Ju9P96foC2H4Mj/uEjff7yIwJXrvcabIux4Xl87s7QF/WW
- chVzQGxfUC0fCgn9JTfvmcMlVIC5/lb7gu7TN6FGaiGatZRn2zDDaS7Teu78TaPFgww2
- IZ/DuBMZ+WAkT7N9Gpd/1TPoyXPlOhFzniOJXeSU7aDZjmZ+Z2wd8E51fU9CSzyB7mdt
- cCsjxPYKUUrKJ32CGts0CSCEjpNFuwpzxyiVKsxVGzgyBfNvY+aM2QV/l2p9Smp3xbQJ
- RtNQ==
-X-Gm-Message-State: AB4q+uGWIN+5u97MCKM26bltcGupvv9UW6xYcfK5PQRhgZHRak5rH2A2
- 6zcU1idExAXqshlMGPY0D2tNI3k9+ZJHQaK6uF0ImFVeGc40BbHDN2qRlBJTdxx9EmLmiq3fbsy
- nzKvc8wUs0fD3bZ1oq+tEz+8iClZmldavtpm0eFxAce9XCNxK7KCYe5BP3vmCDqt0+A==
-X-Gm-Gg: AZFdTZdWA00a7omhNmzGISoTPH9/Ow4vIenm/2Z+H3GQ0I+bFFIJ5HOE4VoPHBwGVg3
- qXJSHAbNhWnI8+7wo8N4tXoKFGsFzEc2T52ma+gtnC/JfHxtqmC56qvaO+Y4zKNEwsPJuqujapS
- TVIVNqa9XK3gEUuP97r9xsxWYJLqzoHTfU97hmcAk+Zw1wPXobzTbOa/TvaudF/lLHKiHwjFEAJ
- 1otfTLW8O0QXxG2BtLKJi8/aJ02zZv5mrFWhSegsZhS3EgUiwoDtobU4Pp3i/kvyBs/FJ/mJi2L
- nM2L7kV7StPJEIbySJ1+d1IX/xvLrRMPB5XDMdWChhDl7L37ovkPEjAUAY18LTMJXDugUmqPtIC
- WkmCWCJcLierNuL96aJYuPeU6r2vORE9uCt2C3K/mdRB0TO2fHrI4EnokNt20HVE+meDur+Gavj
- NKGGyyJfRI43Q+ZITM/8eKcCZ44LiJyZAKGVSO
-X-Received: by 2002:a17:90b:180d:b0:3a0:4668:4cb0 with SMTP id
- 98e67ed59e1d1-3b8ea012eb9mr5951716a91.47.1797282010628; 
- Mon, 14 Dec 2026 13:00:10 -0800 (PST)
-X-Received: by 2002:a17:90b:180d:b0:3a0:4668:4cb0 with SMTP id
- 98e67ed59e1d1-3b8ea012eb9mr5951671a91.47.1797282009857; 
- Mon, 14 Dec 2026 13:00:09 -0800 (PST)
-Received: from pc.taild8403c.ts.net (192-80-163-190.dyn.novuscom.net.
- [192.80.163.190]) by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b92b55a5f7sm1689036a91.2.2026.12.14.13.00.09
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Dec 2026 13:00:09 -0800 (PST)
-From: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-To: qemu-devel@nongnu.org
-Cc: Stefan Weil <sw@weilnetz.de>, Mohamed Mediouni <mohamed@unpredictable.fr>, 
- =?UTF-8?q?Martin=20Storsj=C3=B6?= <martin@martin.st>,
- Richard Henderson <richard.henderson@linaro.org>,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-Subject: [PATCH] win32: use __USE_MINGW_SETJMP_NON_SEH instead of overriding
- setjmp/longjmp
-Date: Mon, 14 Dec 2026 13:59:41 -0700
-Message-ID: <20261214205941.384193-1-pierrick.bouvier@oss.qualcomm.com>
-X-Mailer: git-send-email 2.53.0
+ bh=jB6oQ5kmI40uXufmqMZAZN3bKsKB/FRfu3CjOhp4yCc=;
+ b=wkw1wR6equTr7Tg9PZgFif4iXpxF0qtIJIEBFko65G5LE2pYlxrKYaGAu++nbdP+DM
+ ffnc5bsjqRQDWilifk+uzAJA22VsWjcYS86GVp6wESrHOFOSVdBvw33zjj1IpZG1MC/u
+ 9hE4bInCwaA/boNGDD+V/DYtwm2kTixNZ/DRqvMMujDj6tbwLFeyiVvp/tfWr3/+EZWE
+ usTu9sG9k0Az+u4QHRjWJRsIjm4Aki6PhwSH2oTW9V1FydbTj19INyhZd06U4RXGAWdF
+ Khi/aTC/BX0frfKq7+A7OKOPIK+ySb943VxtAKIebTCPeMfP8aizDyNT/RhIuXf0NQ0T
+ LwpA==
+X-Gm-Message-State: APuU4Z/4mnLRwJq/P4dsAAasucKmQ8jmToZB+LMhgHa+LR466LaJYZ82
+ cKhKc/LX81RhrQyaQECbg6fAJv0OjizDLlC5gdT0JkrEL7WdugkuHg+GJXCgGIbALkanhUseZXt
+ TL/BSlcuaLET27IwwC5WKhKY5Y1vNGYBLuj7qxWA+JdzA6/QavlGSYvy/9A==
+X-Gm-Gg: AZFdTZckwpdi1jOEU5QCmAzJC5/Dmtu5IAQxk7tL4dayauG6X2zhcHLud1DVHDPLqTV
+ i6VclXS0+pOZYcwrnd6C1EC12jwM0hG2FA6wJJPBoumv9h1bDFu5PPUzqvZ9n+ag5KHQQVrJUPS
+ /7SKtVa1y89Foj0axWK+Xq66HBziI/bZsOfHbZ/Nm+cuqux2Dforw9H3CmmPgG2+wTpIW3rmyRH
+ t9oRXcyWgmDni66df2Foo6smnmJdoF1wkMGYhV3Jh5jCcvwQYmMGHcH1VNzeKbktbEjuHbsfku1
+ ZkEKdXTTuXJl65O1antiCmG3hMnSI2QGfdjzchARV/hO9NtyT0vlwwB8kISyw9+6g4vEO1OXLNO
+ oQGHBIflIH9QsdtWzvXGQoKMMS3nKxF1/rgM3PoETigepc+feqGEo3VRSZ71e4scYNsKIbZLfYX
+ ycQqqZ/VTTgmriLNdqrU1idRa44iZ8M99OJ1bWLpEo
+X-Received: by 2002:ac8:5702:0:b0:536:6856:f590 with SMTP id
+ d75a77b69052e-55eab58c7c6mr144799051cf.18.1797282366308; 
+ Mon, 14 Dec 2026 13:06:06 -0800 (PST)
+X-Received: by 2002:ac8:5702:0:b0:536:6856:f590 with SMTP id
+ d75a77b69052e-55eab58c7c6mr144798651cf.18.1797282365663; 
+ Mon, 14 Dec 2026 13:06:05 -0800 (PST)
+Received: from [192.168.68.102] (189-68-253-95.dsl.telesp.net.br.
+ [189.68.253.95]) by smtp.gmail.com with ESMTPSA id
+ 6a1803df08f44-92423476e56sm999266d6.2.2026.12.14.13.06.03
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 14 Dec 2026 13:06:05 -0800 (PST)
+Message-ID: <6c6f27c6-96ed-4fe2-b513-feadbae84045@oss.qualcomm.com>
+Date: Mon, 14 Dec 2026 18:06:02 -0300
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: 1PMC0AbTHxo5QtPod_EtcB1GdPAX2ImG
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA4MyBTYWx0ZWRfX5wm1hIURtIVa
- 5ayWX/PozICXxAlyRgSzkFc8aAVEL6jFAlJd/QIqMuzeRyJeBLHLjAiCmQZoyLwLnb/MUcFMjLX
- SNkuAUNkHLfWZYvR5xwvevIkph4XgKmpt5DxBfs1ceK+bm86dhe50g75fiYNdHsyMJAuSctJeY0
- cnKthwebJfrYaDFtIo7UmqsL9N7YK4i2ARNIsRiQoRewiyUIhRKaB7mZhSzczkbLc3of6zDo3Zx
- 7XhJmoSsbWz3OnE6PN+7CrCUV5X9A91d6b7hI380CgaLBj9y4v+RdrHoAu1dbbOEaoJFY7SeWUZ
- CMENHdWDdWud7Sf+dcUk7kfiQolCesU/zA5Aav2OWo8mfdFCX6D2yj65aOuF1sknx0vN2/nAjru
- y56VkpLn2GYFaYkwBFU7TRcGqhrnngXrvyRiWAyDugRuviW+xerGG6o2ZkPaaknjvcd2JeM/547
- lsUU8WxHrK1AEEZUW6g==
-X-Authority-Analysis: v=2.4 cv=cssOAF4i c=1 sm=1 tr=0 ts=6b2058dc cx=c_pps
- a=0uOsjrqzRL749jD1oC5vDA==:117 a=9852oil1ID9t5xBSyQ/BEA==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=NEAV23lmAAAA:8
- a=EUspDBNiAAAA:8 a=l5BSuIbYMq3ps579e34A:9 a=O8hF6Hzn-FEA:10
- a=mQ_c8vxmzFEMiUWkPHU9:22
-X-Proofpoint-ORIG-GUID: 1PMC0AbTHxo5QtPod_EtcB1GdPAX2ImG
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA4MyBTYWx0ZWRfXzqwiSdNrLa7R
- yNQ1QahWTuZWc6vnlbKH36TaMxHGqu5xsmmwYxWEY5tcXv2SB+4qn9dggTzwiOEHgGotSlWuXmC
- EQKXG/AnAoa6XqRBvfzA9EuAKHgNSVQ=
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PULL 34/61] target/riscv/cpu.c: remove cpu->cfg.vlen
+To: Peter Maydell <peter.maydell@linaro.org>,
+ Alistair Francis <alistair23@gmail.com>
+Cc: qemu-devel@nongnu.org, Daniel Henrique Barboza <dbarboza@ventanamicro.com>,
+ Richard Henderson <richard.henderson@linaro.org>,
+ Alistair Francis <alistair.francis@wdc.com>
+References: <20240209105813.3590056-1-alistair.francis@wdc.com>
+ <20240209105813.3590056-35-alistair.francis@wdc.com>
+ <CAFEAcA8RFU+1DE80+QfaTUS+AYN9R1SPDEGF2EnkJZ_6hK9FOw@mail.gmail.com>
+From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Content-Language: en-US
+In-Reply-To: <CAFEAcA8RFU+1DE80+QfaTUS+AYN9R1SPDEGF2EnkJZ_6hK9FOw@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA4NCBTYWx0ZWRfX0HT4x9LwrMLN
+ IG8S76f5eZgQPBQpAZv5RnCvllbRSW1+2SosBZSfS0METI4Tg2iPDffm9tIftB+b7rNaD3i1Ht3
+ U7Od/KyQ2S6l0gecq6VXbJXCbJrHhD93rBcriefJYykmRzDip+B+CAc8NKMujuByB/yJwae+Ltp
+ WWR0jR2vOXk6nyDJGceB+SiQCnOHjpM05AszOQqoiuJjsQrsNRp5J7L2XYrlLgFxxhLfZwS6ydR
+ D4B2xATeXcXP6Il6NTDy2O69AtsTq0I3d6DLpwISK5d9mgXdJs2pXrRXfUMaEhlDsikmXhPSawj
+ IelO+34U2Fvm80uNHKg30BvW3SlyIEbEaxfBCkkMBHSAE9aRo4U3F5wb5p9c3/wCX8Oi4OY1N7f
+ 8/XgsHd94CndCY7XIVyC6J51n0KCOPh/gYd0ITU5noy/0+cjpJAvZTxO9jiRTwwyblavzNnnB2O
+ l7wxD6tWI1pHXHU6WCg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA4NCBTYWx0ZWRfX8oFDrlunB6RS
+ Mx9f4eFh86H8nCInLsdgex+d2o9T6jqoo50TPMlZ4ObVTBa+Kem7Nrhir47vhOYp0r3LaeFewCI
+ Exlk8mn6faCnQVIEPc963eHrdu4QCUo=
+X-Proofpoint-ORIG-GUID: 1In1Hlg4PH9q_emgOGVzL5Kaevm-7-ob
+X-Authority-Analysis: v=2.4 cv=Ds7Da2/+ c=1 sm=1 tr=0 ts=6b205a3f cx=c_pps
+ a=UgVkIMxJMSkC9lv97toC5g==:117 a=NtVUOMCVa3bbQ7DgozQNHA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=pGLkceISAAAA:8 a=bDdBU3oEAAAA:8 a=KKAkSRfTAAAA:8 a=JF9118EUAAAA:8
+ a=z0ufvdbb2NrEZpopkRUA:9 a=QEXdDO2ut3YA:10 a=1HOtulTD9v-eNWfpl4qZ:22
+ a=DN7SgORnOiO7RqxRx1GC:22 a=cvBusfyB2V15izCimMoJ:22 a=xVlTc564ipvMDusKsbsT:22
+X-Proofpoint-GUID: 1In1Hlg4PH9q_emgOGVzL5Kaevm-7-ob
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-14_05,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 spamscore=0 adultscore=0 clxscore=1015 malwarescore=0
- priorityscore=1501 impostorscore=0 lowpriorityscore=0 bulkscore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ priorityscore=1501 spamscore=0 lowpriorityscore=0 impostorscore=0
+ suspectscore=0 bulkscore=0 phishscore=0 adultscore=0 malwarescore=0
+ clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612140083
-Received-SPF: pass client-ip=205.220.168.131;
- envelope-from=pierrick.bouvier@oss.qualcomm.com;
- helo=mx0a-0031df01.pphosted.com
+ definitions=main-2612140084
+Received-SPF: pass client-ip=205.220.180.131;
+ envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
 X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ WEIRD_QUOTING=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -148,134 +156,130 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1,WEIRD_QUOTING autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-QEMU needs setjmp/longjmp that never perform SEH stack unwinding, as
-unwinding through generated code crashes. So far, os-win32.h redefined
-setjmp (and longjmp on windows-arm64, using __mingw_longjmp) by hand,
-and meson.build checked that __mingw_longjmp was available at link time.
+Hi,
 
-mingw-w64 added __USE_MINGW_SETJMP_NON_SEH precisely for this use case
-(added in 2023, in v11.0.0):
-https://github.com/mingw-w64/mingw-w64/commit/ac7db0d3ff68276d932607a2d88a248572188a10
+On 11/10/2026 9:08 AM, Peter Maydell wrote:
+> On Fri, 9 Feb 2024 at 11:14, Alistair Francis <alistair23@gmail.com> wrote:
+>>
+>> From: Daniel Henrique Barboza <dbarboza@ventanamicro.com>
+>>
+>> There is no need to keep both 'vlen' and 'vlenb'. All existing code
+>> that requires 'vlen' is retrieving it via 'vlenb << 3'.
+>>
+>> Signed-off-by: Daniel Henrique Barboza <dbarboza@ventanamicro.com>
+>> Reviewed-by: Richard Henderson <richard.henderson@linaro.org>
+>> Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
+>> Message-ID: <20240122161107.26737-14-dbarboza@ventanamicro.com>
+>> Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
+> 
+> Hi; I was looking at this code while investigating a Coverity
+> issue (CID 1467672) and noticed something a little odd:
+> 
+>> @@ -1816,22 +1815,21 @@ static void prop_vlen_set(Object *obj, Visitor *v, const char *name,
+>>           return;
+>>       }
+> 
+> This property setter forbids values that aren't a power of 2:
+>      if (!is_power_of_2(value)) {
+>          error_setg(errp, "Vector extension VLEN must be power of 2");
+>          return;
+>      }
+> and that implicitly includes ruling out 0. But...
+> 
+>> -    if (value != cpu->cfg.vlen && riscv_cpu_is_vendor(obj)) {
+>> +    if (value != cpu->cfg.vlenb && riscv_cpu_is_vendor(obj)) {
+>>           cpu_set_prop_err(cpu, name, errp);
+>>           error_append_hint(errp, "Current '%s' val: %u\n",
+>> -                          name, cpu->cfg.vlen);
+>> +                          name, cpu->cfg.vlenb << 3);
+>>           return;
+>>       }
+>>
+>>       cpu_option_add_user_setting(name, value);
+>> -    cpu->cfg.vlen = value;
+>>       cpu->cfg.vlenb = value >> 3;
+> 
+> ...here we shift the user-provided value right by 3 without checking
+> that it's still non-zero. So the user can pass '2', for example, and
+> get past the validity check and set cfg.vlenb to 0 anyway.
+> 
+>> diff --git a/target/riscv/tcg/tcg-cpu.c b/target/riscv/tcg/tcg-cpu.c
+>> index b580b83f9a..5618769a00 100644
+>> --- a/target/riscv/tcg/tcg-cpu.c
+>> +++ b/target/riscv/tcg/tcg-cpu.c
+>> @@ -298,7 +298,9 @@ static void riscv_cpu_validate_misa_mxl(RISCVCPU *cpu, Error **errp)
+>>   static void riscv_cpu_validate_v(CPURISCVState *env, RISCVCPUConfig *cfg,
+>>                                    Error **errp)
+>>   {
+>> -    if (cfg->vlen > RV_VLEN_MAX || cfg->vlen < 128) {
+>> +    uint32_t vlen = cfg->vlenb << 3;
+>> +
+>> +    if (vlen > RV_VLEN_MAX || vlen < 128) {
+>>           error_setg(errp,
+>>                      "Vector extension implementation only supports VLEN "
+>>                      "in the range [128, %d]", RV_VLEN_MAX);
+> 
+> Here it looks like we will catch the 0 later, but it seems inconsistent
+> to do half the property validity check in the setter function and
+> then half of it later on in realize. Plus the property and its setter
+> are present in the base class, but we only do the realize-time validity
+> checks for TCG.
 
-Define it in osdep.h, right before including setjmp.h, and drop our
-own definitions and the configure check.
+For KVM the check is done in riscv_kvm_cpu_finalize_features().  It is a very simple
+check given that, for now, KVM does not allow vlen/vlenb to be set to a different
+value.
 
-Signed-off-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
----
- include/qemu/osdep.h      | 16 ++++++++++++++--
- include/system/os-win32.h | 30 ------------------------------
- meson.build               | 21 ---------------------
- 3 files changed, 14 insertions(+), 53 deletions(-)
+As for TCG, the reason why we're doing validation in realize() is because the minimal
+value for vlen varies with the enabled extensions (can be 32, 64 or 128).  We can't do
+this check in the setter because there's no guarantee that the user won't disable/enable
+stuff right after it, invalidating the range check done in the callback.
 
-diff --git a/include/qemu/osdep.h b/include/qemu/osdep.h
-index b27d159d5bb..87fee33ba62 100644
---- a/include/qemu/osdep.h
-+++ b/include/qemu/osdep.h
-@@ -127,8 +127,20 @@ QEMU_EXTERN_C int daemon(int, int);
- #include <sys/stat.h>
- #include <sys/time.h>
- #include <assert.h>
--/* setjmp must be declared before system/os-win32.h
-- * because it is redefined there. */
-+/*
-+ * setjmp must be declared before system/os-win32.h
-+ * because sigsetjmp is defined in terms of it there.
-+ */
-+#ifdef _WIN32
-+/*
-+ * setjmp/longjmp must not perform SEH stack unwinding, which crashes when
-+ * jumping out of generated code (windows-arm64 longjmp always unwinds
-+ * otherwise). This makes mingw setjmp.h use _setjmp/_setjmpex(buf, NULL)
-+ * and __mingw_longjmp where needed.
-+ * https://github.com/mingw-w64/mingw-w64/commit/ac7db0d3ff68276d932607a2d88a248572188a10
-+ */
-+#define __USE_MINGW_SETJMP_NON_SEH
-+#endif
- #include <setjmp.h>
- #include <signal.h>
- 
-diff --git a/include/system/os-win32.h b/include/system/os-win32.h
-index f3896763cdd..b914c894354 100644
---- a/include/system/os-win32.h
-+++ b/include/system/os-win32.h
-@@ -52,36 +52,6 @@ typedef struct sockaddr_un {
- extern "C" {
- #endif
- 
--#if defined(__aarch64__)
--/*
-- * On windows-arm64, setjmp is available in only one variant, and longjmp always
-- * does stack unwinding. This crash with generated code.
-- * Thus, we use another implementation of longjmp (not windows one), coming from
-- * mingw, which never performs stack unwinding.
-- *
-- * mingw used to provide __mingw_setjmp, but it was removed in favor of
-- * _setjmpex(env, NULL):
-- * https://github.com/mingw-w64/mingw-w64/commit/326b51ef75c4dde099edb063a573b7d114a93af1
-- */
--#undef setjmp
--#undef longjmp
--/*
-- * __mingw_longjmp is not always declared in setjmp.h, but it is defined in
-- * libmingwex.a, which gets linked automatically.
-- */
--void __attribute__((noreturn)) __mingw_longjmp(jmp_buf, int);
--#define setjmp(env) _setjmpex(env, NULL)
--#define longjmp(env, val) __mingw_longjmp(env, val)
--#elif defined(_WIN64)
--/*
-- * On windows-x64, setjmp is implemented by _setjmp which needs a second parameter.
-- * If this parameter is NULL, longjump does no stack unwinding.
-- * That is what we need for QEMU. Passing the value of register rsp (default)
-- * lets longjmp try a stack unwinding which will crash with generated code.
-- */
--# undef setjmp
--# define setjmp(env) _setjmp(env, NULL)
--#endif /* __aarch64__ */
- /* QEMU uses sigsetjmp()/siglongjmp() as the portable way to specify
-  * "longjmp and don't touch the signal masks". Since we know that the
-  * savemask parameter will always be zero we can safely define these
-diff --git a/meson.build b/meson.build
-index 35e10d8cf10..3b1ba2d51a1 100644
---- a/meson.build
-+++ b/meson.build
-@@ -3206,27 +3206,6 @@ if spice.found()
-     cc.has_function('spice_qxl_gl_scanout2', dependencies: spice))
- endif
- 
--if host_os == 'windows'
--  mingw_has_setjmp_longjmp = cc.links('''
--    #include <setjmp.h>
--    #include <stddef.h>
--    int main(void) {
--      /*
--       * __mingw_longjmp is not always declared in setjmp header, but may be
--       * available at link time, from libmingwex.a.
--       */
--      extern void __attribute__((noreturn)) __mingw_longjmp(jmp_buf, int);
--      jmp_buf env;
--      _setjmpex(env, NULL);
--      __mingw_longjmp(env, 0);
--    }
--  ''', name: 'mingw setjmp and longjmp')
--
--  if cpu == 'aarch64' and not mingw_has_setjmp_longjmp
--    error('mingw must provide setjmp/longjmp for windows-arm64')
--  endif
--endif
--
- # Detect if ConvertStringToBSTR has been defined in _com_util namespace
- if host_os == 'windows' and 'cpp' in all_languages
-   has_convert_string_to_bstr = cxx.links('''
--- 
-2.53.0
+To avoid Coverity flagging the "value >> 3" as an UB we can do a check using the minimal
+value we're sure the option must have, i.e. 32.  This will promote situations where
+the callback claims "vlen must be at least 32", the user set it to 32, then the user gets
+another error saying "vlen must be at least 128".  With a good error message in the callback,
+e.g. we error out if value < 32 and then:
+
+"Minimal vlen values: 128 (v=on), 64 (zve64x=on) or 32 (zve32x=on)"
+
+Users might be ok with it.
+
+Another alternative is to carry the non-shifted value in cpu->cfg.vlenb and handle all
+validation later during TCG realize.  We have ways of knowing if the user set this property
+in the command line and, in this case, we would handle the ">> 3" rshift along with the
+appropriate range validation.  This yields a better user experience because we won't make
+guesses about the range, and will make Coverity happy.  However we'll have to deal with
+cpu->cfg.vlenb carrying a non-shifted value until realize if the user sets vlen.  There's a
+good potential for """fun""" debug sessions if the developer is not aware of this behavior.
+
+To be honest I would rather live with the first alternative since the corner case is niche
+and with a good error message we can be less annoying.  I don't hate option 2 though, so let
+me know what you think.
+
+
+Cheers,
+Daniel
+
+
+
+
+> 
+> (The Coverity issue is in code that implicitly is relying on
+> cfg->vlenb being non-zero, because it passes it to ctzl() to get
+> a shift count, so vlenb == 0 would be UB. I'm going to mark it
+> a false positive because we do still sanitize vlenb in the
+> TCG realize function.)
+> 
+> thanks
+> -- PMM
+> 
 
 
