@@ -1,57 +1,56 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A502606A329
-	for <qemu-devel@archiver.kernel.org>; Mon, 14 Dec 2026 07:26:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BF10606A31D
+	for <qemu-devel@archiver.kernel.org>; Mon, 14 Dec 2026 07:26:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=PEQlBuOO
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IFMMT4qh
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xd0Rk-0004XN-Ee; Mon, 14 Dec 2026 02:26:08 -0500
+	id 1xd0Rk-0004XR-VO; Mon, 14 Dec 2026 02:26:08 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xd0Ri-0004X3-Ky
- for qemu-devel@nongnu.org; Mon, 14 Dec 2026 02:26:06 -0500
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xd0Rj-0004XB-E5
+ for qemu-devel@nongnu.org; Mon, 14 Dec 2026 02:26:07 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xd0Rh-0002Uh-4C
- for qemu-devel@nongnu.org; Mon, 14 Dec 2026 02:26:06 -0500
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xd0Rh-0002Un-BW
+ for qemu-devel@nongnu.org; Mon, 14 Dec 2026 02:26:07 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
  s=mimecast20190719; t=1797233165;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=J9CXrQrR25HjWK7NIQS1lTSSCJFVm9BnqChCJQIVK9k=;
- b=PEQlBuOOPckKhxc/0EtgHDsZnGSfgdIohqCBSg+gB5N2/blYm472wQebcM9CqnoCOeaFo3
- hJDXKl4leShMg+dZ69Xkp4gu7mRsiXGsZjsMZ8ZUxey6PVVt4wbxsQt/ww8k0KUVQYu6HF
- Mz/0nQVZVzJmde4uBIA/35mYqmo1hM4=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ bh=oKky/ctrFVzBhAwAVSr1ZyO7Ym9BkIFicRMo7VqQqWM=;
+ b=IFMMT4qh8z0pNGITD8OJUHV9Pcdbq02yKjQ7V1sX6Wjp0pGdnxJnbkn3XXIPl/GhZEfbP4
+ +rN9gIOLXz02Fh1sBnK33m/K+bUb0UXTCSlmYnyfjb2bTCG1l1LbuCUTYd0UOO6Fo5/aJ0
+ 1fyPgNZFFGl408p+xFOXr4LVOJw3Y1M=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-218-F-yFtB2jO8KoFynwpMrKoQ-1; Mon,
- 14 Dec 2026 07:26:02 +0000
-X-MC-Unique: F-yFtB2jO8KoFynwpMrKoQ-1
-X-Mimecast-MFC-AGG-ID: F-yFtB2jO8KoFynwpMrKoQ_1797233161
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-326-6rBcorEhMR2yDopSYPSLlA-1; Mon,
+ 14 Dec 2026 07:26:00 +0000
+X-MC-Unique: 6rBcorEhMR2yDopSYPSLlA-1
+X-Mimecast-MFC-AGG-ID: 6rBcorEhMR2yDopSYPSLlA_1797233159
 Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com
  (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 2938F19560BA; Mon, 14 Dec 2026 07:26:01 +0000 (UTC)
+ by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 5EC9419560A7; Mon, 14 Dec 2026 07:25:59 +0000 (UTC)
 Received: from circe.redhat.com (unknown [10.44.32.4])
  by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id CE57530002D3; Mon, 14 Dec 2026 07:25:59 +0000 (UTC)
+ id 2E72130002D3; Mon, 14 Dec 2026 07:25:57 +0000 (UTC)
 From: =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@redhat.com>
 To: qemu-devel@nongnu.org
 Cc: Alex Williamson <alex@shazbot.org>,
  =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@redhat.com>
-Subject: [PATCH for-12.0 v2 6/8] vfio/pci: Rename
- vfio_sub_page_bar_update_mappings() function
-Date: Mon, 14 Dec 2026 08:25:43 +0100
-Message-ID: <20261214072545.3299178-7-clg@redhat.com>
+Subject: [PATCH for-12.0 v2 5/8] vfio/pci: Rename capability functions
+Date: Mon, 14 Dec 2026 08:25:42 +0100
+Message-ID: <20261214072545.3299178-6-clg@redhat.com>
 In-Reply-To: <20261214072545.3299178-1-clg@redhat.com>
 References: <20261214072545.3299178-1-clg@redhat.com>
 X-Archived-By: <archiver.kernel.org>
@@ -87,56 +86,199 @@ X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-  vfio_sub_page_bar_update_mappings -> vfio_pci_bar_update_sub_page_mappings
+  vfio_add_emulated_word      -> vfio_pci_cap_add_emulated_word
+  vfio_add_emulated_long      -> vfio_pci_cap_add_emulated_long
+  vfio_pci_disable_rp_atomics -> vfio_pci_cap_disable_rp_atomics
 
 No functional change.
 
 Signed-off-by: Cédric Le Goater <clg@redhat.com>
 ---
- hw/vfio/pci.h | 2 +-
- hw/vfio/cpr.c | 2 +-
- hw/vfio/pci.c | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+ hw/vfio/pci.h      | 10 +++++-----
+ hw/vfio/pci-caps.c | 32 ++++++++++++++++----------------
+ hw/vfio/pci.c      | 12 ++++++------
+ 3 files changed, 27 insertions(+), 27 deletions(-)
 
 diff --git a/hw/vfio/pci.h b/hw/vfio/pci.h
-index 774a6fe63453..5231dfee1da7 100644
+index f4ce0e8c3367..774a6fe63453 100644
 --- a/hw/vfio/pci.h
 +++ b/hw/vfio/pci.h
-@@ -260,7 +260,7 @@ bool vfio_populate_vga(VFIOPCIDevice *vdev, Error **errp);
- 
- /* BARs */
- void vfio_pci_bars_exit(VFIOPCIDevice *vdev);
--void vfio_sub_page_bar_update_mappings(VFIOPCIDevice *vdev);
-+void vfio_pci_bar_update_sub_page_mappings(VFIOPCIDevice *vdev);
+@@ -263,11 +263,11 @@ void vfio_pci_bars_exit(VFIOPCIDevice *vdev);
+ void vfio_sub_page_bar_update_mappings(VFIOPCIDevice *vdev);
  
  /* Capabilities */
- void vfio_pci_cap_add_emulated_word(VFIOPCIDevice *vdev, int pos,
-diff --git a/hw/vfio/cpr.c b/hw/vfio/cpr.c
-index 3c1304781d76..152122c558c7 100644
---- a/hw/vfio/cpr.c
-+++ b/hw/vfio/cpr.c
-@@ -116,7 +116,7 @@ static int vfio_cpr_pci_post_load(void *opaque, int version_id)
-     PCIDevice *pdev = PCI_DEVICE(vdev);
-     int nr_vectors;
+-void vfio_add_emulated_word(VFIOPCIDevice *vdev, int pos,
+-                            uint16_t val, uint16_t mask);
+-void vfio_add_emulated_long(VFIOPCIDevice *vdev, int pos,
+-                            uint32_t val, uint32_t mask);
+-void vfio_pci_disable_rp_atomics(VFIOPCIDevice *vdev);
++void vfio_pci_cap_add_emulated_word(VFIOPCIDevice *vdev, int pos,
++                                    uint16_t val, uint16_t mask);
++void vfio_pci_cap_add_emulated_long(VFIOPCIDevice *vdev, int pos,
++                                    uint32_t val, uint32_t mask);
++void vfio_pci_cap_disable_rp_atomics(VFIOPCIDevice *vdev);
+ bool vfio_pci_add_capabilities(VFIOPCIDevice *vdev, Error **errp);
  
--    vfio_sub_page_bar_update_mappings(vdev);
-+    vfio_pci_bar_update_sub_page_mappings(vdev);
- 
-     if (msix_enabled(pdev)) {
-         vfio_pci_msix_set_notifiers(vdev);
-diff --git a/hw/vfio/pci.c b/hw/vfio/pci.c
-index 6728b5e017fb..00371bdc5680 100644
---- a/hw/vfio/pci.c
-+++ b/hw/vfio/pci.c
-@@ -927,7 +927,7 @@ VFIOPCIDevice *vfio_pci_from_vfio_device(VFIODevice *vbasedev)
-     return NULL;
+ /* Quirks */
+diff --git a/hw/vfio/pci-caps.c b/hw/vfio/pci-caps.c
+index 6c4fb8db4209..df0759d38b22 100644
+--- a/hw/vfio/pci-caps.c
++++ b/hw/vfio/pci-caps.c
+@@ -59,7 +59,7 @@ static void vfio_set_word_bits(uint8_t *buf, uint16_t val, uint16_t mask)
+     pci_set_word(buf, (pci_get_word(buf) & ~mask) | val);
  }
  
--void vfio_sub_page_bar_update_mappings(VFIOPCIDevice *vdev)
-+void vfio_pci_bar_update_sub_page_mappings(VFIOPCIDevice *vdev)
+-void vfio_add_emulated_word(VFIOPCIDevice *vdev, int pos,
++void vfio_pci_cap_add_emulated_word(VFIOPCIDevice *vdev, int pos,
+                             uint16_t val, uint16_t mask)
  {
      PCIDevice *pdev = PCI_DEVICE(vdev);
-     int page_size = qemu_real_host_page_size();
+@@ -74,7 +74,7 @@ static void vfio_set_long_bits(uint8_t *buf, uint32_t val, uint32_t mask)
+     pci_set_long(buf, (pci_get_long(buf) & ~mask) | val);
+ }
+ 
+-void vfio_add_emulated_long(VFIOPCIDevice *vdev, int pos,
++void vfio_pci_cap_add_emulated_long(VFIOPCIDevice *vdev, int pos,
+                             uint32_t val, uint32_t mask)
+ {
+     PCIDevice *pdev = PCI_DEVICE(vdev);
+@@ -148,7 +148,7 @@ static void vfio_pci_enable_rp_atomics(VFIOPCIDevice *vdev)
+     vdev->clear_parent_atomics_on_exit = true;
+ }
+ 
+-void vfio_pci_disable_rp_atomics(VFIOPCIDevice *vdev)
++void vfio_pci_cap_disable_rp_atomics(VFIOPCIDevice *vdev)
+ {
+     PCIDevice *pdev = PCI_DEVICE(vdev);
+ 
+@@ -220,15 +220,15 @@ static bool vfio_setup_pcie_cap(VFIOPCIDevice *vdev, int pos, uint8_t size,
+          * Endpoints, which changes the type and clears the LNK & LNK2 fields.
+          */
+         if (type == PCI_EXP_TYPE_ENDPOINT) {
+-            vfio_add_emulated_word(vdev, pos + PCI_CAP_FLAGS,
++            vfio_pci_cap_add_emulated_word(vdev, pos + PCI_CAP_FLAGS,
+                                    PCI_EXP_TYPE_RC_END << 4,
+                                    PCI_EXP_FLAGS_TYPE);
+ 
+             /* Link Capabilities, Status, and Control goes away */
+             if (size > PCI_EXP_LNKCTL) {
+-                vfio_add_emulated_long(vdev, pos + PCI_EXP_LNKCAP, 0, ~0);
+-                vfio_add_emulated_word(vdev, pos + PCI_EXP_LNKCTL, 0, ~0);
+-                vfio_add_emulated_word(vdev, pos + PCI_EXP_LNKSTA, 0, ~0);
++                vfio_pci_cap_add_emulated_long(vdev, pos + PCI_EXP_LNKCAP, 0, ~0);
++                vfio_pci_cap_add_emulated_word(vdev, pos + PCI_EXP_LNKCTL, 0, ~0);
++                vfio_pci_cap_add_emulated_word(vdev, pos + PCI_EXP_LNKSTA, 0, ~0);
+ 
+ #ifndef PCI_EXP_LNKCAP2
+ #define PCI_EXP_LNKCAP2 44
+@@ -238,9 +238,9 @@ static bool vfio_setup_pcie_cap(VFIOPCIDevice *vdev, int pos, uint8_t size,
+ #endif
+                 /* Link 2 Capabilities, Status, and Control goes away */
+                 if (size > PCI_EXP_LNKCAP2) {
+-                    vfio_add_emulated_long(vdev, pos + PCI_EXP_LNKCAP2, 0, ~0);
+-                    vfio_add_emulated_word(vdev, pos + PCI_EXP_LNKCTL2, 0, ~0);
+-                    vfio_add_emulated_word(vdev, pos + PCI_EXP_LNKSTA2, 0, ~0);
++                    vfio_pci_cap_add_emulated_long(vdev, pos + PCI_EXP_LNKCAP2, 0, ~0);
++                    vfio_pci_cap_add_emulated_word(vdev, pos + PCI_EXP_LNKCTL2, 0, ~0);
++                    vfio_pci_cap_add_emulated_word(vdev, pos + PCI_EXP_LNKSTA2, 0, ~0);
+                 }
+             }
+ 
+@@ -258,13 +258,13 @@ static bool vfio_setup_pcie_cap(VFIOPCIDevice *vdev, int pos, uint8_t size,
+          * These devices don't support LNK/LNK2 capabilities, so make them up.
+          */
+         if (type == PCI_EXP_TYPE_RC_END) {
+-            vfio_add_emulated_word(vdev, pos + PCI_CAP_FLAGS,
++            vfio_pci_cap_add_emulated_word(vdev, pos + PCI_CAP_FLAGS,
+                                    PCI_EXP_TYPE_ENDPOINT << 4,
+                                    PCI_EXP_FLAGS_TYPE);
+-            vfio_add_emulated_long(vdev, pos + PCI_EXP_LNKCAP,
++            vfio_pci_cap_add_emulated_long(vdev, pos + PCI_EXP_LNKCAP,
+                            QEMU_PCI_EXP_LNKCAP_MLW(QEMU_PCI_EXP_LNK_X1) |
+                            QEMU_PCI_EXP_LNKCAP_MLS(QEMU_PCI_EXP_LNK_2_5GT), ~0);
+-            vfio_add_emulated_word(vdev, pos + PCI_EXP_LNKCTL, 0, ~0);
++            vfio_pci_cap_add_emulated_word(vdev, pos + PCI_EXP_LNKCTL, 0, ~0);
+         }
+ 
+         vfio_pci_enable_rp_atomics(vdev);
+@@ -278,7 +278,7 @@ static bool vfio_setup_pcie_cap(VFIOPCIDevice *vdev, int pos, uint8_t size,
+      * config space.
+      */
+     if ((flags & PCI_EXP_FLAGS_VERS) == 0) {
+-        vfio_add_emulated_word(vdev, pos + PCI_CAP_FLAGS,
++        vfio_pci_cap_add_emulated_word(vdev, pos + PCI_CAP_FLAGS,
+                                1, PCI_EXP_FLAGS_VERS);
+     }
+ 
+@@ -476,8 +476,8 @@ static int vfio_setup_rebar_ecap(VFIOPCIDevice *vdev, uint16_t pos)
+          * BAR size.  A write of an unsupported value is undefined, therefore
+          * the register field is essentially RO.
+          */
+-        vfio_add_emulated_long(vdev, pos + PCI_REBAR_CAP + (i * 8), cap, ~0);
+-        vfio_add_emulated_long(vdev, pos + PCI_REBAR_CTRL + (i * 8), ctrl, ~0);
++        vfio_pci_cap_add_emulated_long(vdev, pos + PCI_REBAR_CAP + (i * 8), cap, ~0);
++        vfio_pci_cap_add_emulated_long(vdev, pos + PCI_REBAR_CTRL + (i * 8), ctrl, ~0);
+     }
+ 
+     return 0;
+diff --git a/hw/vfio/pci.c b/hw/vfio/pci.c
+index bffc93c77a4e..6728b5e017fb 100644
+--- a/hw/vfio/pci.c
++++ b/hw/vfio/pci.c
+@@ -1158,7 +1158,7 @@ bool vfio_pci_config_setup(VFIOPCIDevice *vdev, Error **errp)
+             error_setg(errp, "invalid PCI vendor ID provided");
+             return false;
+         }
+-        vfio_add_emulated_word(vdev, PCI_VENDOR_ID, vdev->vendor_id, ~0);
++        vfio_pci_cap_add_emulated_word(vdev, PCI_VENDOR_ID, vdev->vendor_id, ~0);
+         trace_vfio_pci_emulated_vendor_id(vbasedev->name, vdev->vendor_id);
+     } else {
+         vdev->vendor_id = pci_get_word(pdev->config + PCI_VENDOR_ID);
+@@ -1169,7 +1169,7 @@ bool vfio_pci_config_setup(VFIOPCIDevice *vdev, Error **errp)
+             error_setg(errp, "invalid PCI device ID provided");
+             return false;
+         }
+-        vfio_add_emulated_word(vdev, PCI_DEVICE_ID, vdev->device_id, ~0);
++        vfio_pci_cap_add_emulated_word(vdev, PCI_DEVICE_ID, vdev->device_id, ~0);
+         trace_vfio_pci_emulated_device_id(vbasedev->name, vdev->device_id);
+     } else {
+         vdev->device_id = pci_get_word(pdev->config + PCI_DEVICE_ID);
+@@ -1180,7 +1180,7 @@ bool vfio_pci_config_setup(VFIOPCIDevice *vdev, Error **errp)
+             error_setg(errp, "invalid PCI subsystem vendor ID provided");
+             return false;
+         }
+-        vfio_add_emulated_word(vdev, PCI_SUBSYSTEM_VENDOR_ID,
++        vfio_pci_cap_add_emulated_word(vdev, PCI_SUBSYSTEM_VENDOR_ID,
+                                vdev->sub_vendor_id, ~0);
+         trace_vfio_pci_emulated_sub_vendor_id(vbasedev->name,
+                                               vdev->sub_vendor_id);
+@@ -1191,7 +1191,7 @@ bool vfio_pci_config_setup(VFIOPCIDevice *vdev, Error **errp)
+             error_setg(errp, "invalid PCI subsystem device ID provided");
+             return false;
+         }
+-        vfio_add_emulated_word(vdev, PCI_SUBSYSTEM_ID, vdev->sub_device_id, ~0);
++        vfio_pci_cap_add_emulated_word(vdev, PCI_SUBSYSTEM_ID, vdev->sub_device_id, ~0);
+         trace_vfio_pci_emulated_sub_device_id(vbasedev->name,
+                                               vdev->sub_device_id);
+     }
+@@ -1206,7 +1206,7 @@ bool vfio_pci_config_setup(VFIOPCIDevice *vdev, Error **errp)
+             return false;
+         }
+         /* Higher 24 bits of PCI_CLASS_REVISION are class code */
+-        vfio_add_emulated_long(vdev, PCI_CLASS_REVISION,
++        vfio_pci_cap_add_emulated_long(vdev, PCI_CLASS_REVISION,
+                                vdev->class_code << 8, ~0xff);
+         trace_vfio_pci_emulated_class_code(vbasedev->name, vdev->class_code);
+     } else {
+@@ -1435,7 +1435,7 @@ static void vfio_exitfn(PCIDevice *pdev)
+         timer_free(vdev->intx.mmap_timer);
+     }
+     vfio_pci_teardown_msi(vdev);
+-    vfio_pci_disable_rp_atomics(vdev);
++    vfio_pci_cap_disable_rp_atomics(vdev);
+     vfio_pci_bars_exit(vdev);
+     vfio_migration_exit(vbasedev);
+     if (!vbasedev->mdev) {
 -- 
 2.56.1
 
