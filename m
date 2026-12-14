@@ -1,129 +1,117 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAA1C606A686
-	for <qemu-devel@archiver.kernel.org>; Mon, 14 Dec 2026 09:59:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A93D8606A31D
+	for <qemu-devel@archiver.kernel.org>; Mon, 14 Dec 2026 10:07:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=McUiJm7/;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=TywIwyMn
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=DiE/H7uQ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xd2pN-0005Od-4n; Mon, 14 Dec 2026 04:58:46 -0500
+	id 1xd2xi-0007kV-5S; Mon, 14 Dec 2026 05:07:18 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mcascell@redhat.com>)
- id 1xd2p1-0005Mi-Td
- for qemu-devel@nongnu.org; Mon, 14 Dec 2026 04:58:21 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ (Exim 4.90_1) (envelope-from <freude@linux.ibm.com>)
+ id 1xd2xK-0007ha-Ad; Mon, 14 Dec 2026 05:06:59 -0500
+Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mcascell@redhat.com>)
- id 1xd2ox-0001U5-SC
- for qemu-devel@nongnu.org; Mon, 14 Dec 2026 04:58:18 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797242294;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=mC+HUm7oRyoONis9PmMP+x24XJ6CFZjv0HmevEHy9Eo=;
- b=McUiJm7/DRiFyXrRUXgujBbt541gInQv/6kJfElFvYDSFt6paX/Xdf2xHiu1CUyTKM+bdX
- OwKuoVsKuZH+Vg0uck9eeYcbjIWj2FWG/mufeDE/KUAy/pqj79mBhu98YR+FtzRVZmEzRZ
- y+7S7vR0MP062KLHvGBFZya8/bzo5kc=
-Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com
- [209.85.167.200]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-302-6MWvClBuOzSOTifu_z5cIw-1; Mon, 14 Dec 2026 09:58:12 +0000
-X-MC-Unique: 6MWvClBuOzSOTifu_z5cIw-1
-X-Mimecast-MFC-AGG-ID: 6MWvClBuOzSOTifu_z5cIw_1797242291
-Received: by mail-oi1-f200.google.com with SMTP id
- 5614622812f47-4b2d1eb484aso3624247b6e.2
- for <qemu-devel@nongnu.org>; Mon, 14 Dec 2026 01:58:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797242291; cv=none;
- d=google.com; s=arc-20260327;
- b=Fte5bBU2sG3nJwxEg2+NVQaQ3WxaTOMSUqL5Lr0ih5ZojXtBpUmv3g0+lsbLisyaND
- XqTZ0teeYqQ96Omc21luJPtz45Kshftxqg8hHm5Wo6/GoWcp6nxj4NNlkgI1EubltGn0
- 0Cc2zekpiZorj9IJHROQVpC/UVxux/cXbr1KgWuwk03FZty25yeViJ315qx+ir0e5JRq
- RQTYbNQhWd9YNoh+2DpYhhjZP/D4h79iunYBukC4qp2xo6pEfcRxWdf/1QirMMrbe38w
- sXeZTI6ZARWoLVUWLgAtEic4mxeh1nptltvj6Cwv+iApm3rmU59UHIRK6z8Mlc50YkV4
- tahw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=mC+HUm7oRyoONis9PmMP+x24XJ6CFZjv0HmevEHy9Eo=;
- fh=vpQi1C0w0PzMkrbyp65VQn36ypiwyWPgtRCayfiiweg=;
- b=jNL8xPp6iiwTALMNagRX5fCzpJvGsoNTWtkrIXD2yGuxC+q5IolrwsHy+p02xM1ihS
- MaC34mHdPbY42Crkqb80QwmO4gyJfdUQRfgGLV9IFrh1yMK4E/e3Uwllms8bzMHdtgeM
- om7y0r3BYbRXohGsQ1r6cRbsgCs1YNYpZUEAG0WHi6ybDY36/qQQCScCBEWDM3+a+JvR
- pDmmODZyTtLACBQBcw2gVuW0lVyasl1nGm3YZIiu7911THYJO0HYF6zHwJ5Bjcen3FP/
- 7FGEtU14bcFyYHDB2HLmfw1tEXGw8+5zsaXMOrk6RG7mY6g+3DFeQpeCPPflpOdsPTdF
- Cn0w==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1797242291; x=1797847091; darn=nongnu.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=mC+HUm7oRyoONis9PmMP+x24XJ6CFZjv0HmevEHy9Eo=;
- b=TywIwyMntURyOZxkKvCO+TUHgnQMgF7Y4wTLfawICB+dRfY8tM5lQNAr5vV1pK/Xs2
- sqdYVL/vTI1czCWWV1/tHT76VPPum4nK0BV3cDP4Uw+BNyz+FewZJW5uFxnVDA+A4Rfz
- mhCaLkL91qnHW4x00j8SRT7yZpIbqih/emM9/+uCy+h83MXkq6HMi7sWSpNA2rsf+BfB
- yqa7CIqIUBiP0k2/wM6LrQgFRs5g5rkgu+jRD3I2He72nQm5rRljescu4IryJLw51ncN
- e0/5nrG/VpsYp2BZe91ZiOJwqC+gsk6Uq8+i+XvhZ+iIiGMtINm+lHldwFtRCBfBGTaX
- oUIA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797242291; x=1797847091;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=mC+HUm7oRyoONis9PmMP+x24XJ6CFZjv0HmevEHy9Eo=;
- b=K27f51V/qwJCvbxG298PKsgB5ATAd5wQp0d4TL/SraOWiyNJKtmYVDaHnRsnZP0R+8
- qXciv3Q3hyYS51FiWLZ1JUcnWCg6NHXXKoZCIsdRo4EzbvjLwiDuJo+TxL8Ys2b5EHf/
- Db6mfe92lmIjNhQTfvlZZ/AK07ixsR7h8bXzrKOtbPTVakTgc7JTqd+lS2to4WEREIis
- D6TMf8oXOTxliOBdtgDlPoKG67xA1LdCNmeKqAsD3vms3FXE+T4P67+qMd9GkfFwPzR5
- ftr/Y6MP7DFQadyVLnOLySEjdamyz9nHTQmmApfrRc3ltwCvtvXvmZnHnUquQDU/ehmd
- dwhA==
-X-Gm-Message-State: APuU4Z9iNzyaqJxCEwmWs/GD3baDNzgxlAcHLgHXTKa6bq1YKRMmarte
- NL7/QARiQ8ZcN7Tz00UxYfr572lbwpLZ2DBB93nq9Lr2D9ASJj7vsJ4zbPRWrgIuWkR9ROiaU+G
- uctFbvz+c7h1kBSZmJQfaVRNZQn4XL1RbzXZctCO06rx6hpsUjHVPVL/FhXIh8DZOj5Gdi6J3pM
- x6Fd3kkQBqItqzZTseSM99FCl8sVv9/UA=
-X-Gm-Gg: AZFdTZf316yy2NnCk3bp8dCebDcSOPueRSHPb4E9rzCp4aidm0/QJhutZR7PrFDa8WH
- CuOCuLCrzK8TDOT0qjG+PNxndSmx0erykZlwuBO29oy6xiaa2i5930mbextNGdHkBW1owVu78CN
- Cf/V+BrgD4Mcm5BvSmKxWx7nXc4MjapoFYyFjl6o8vl+mR6IYeCBZ+D7dd
-X-Received: by 2002:a05:6808:1b10:b0:539:dfe8:9953 with SMTP id
- 5614622812f47-57fedc6283cmr7086334b6e.50.1797242291366; 
- Mon, 14 Dec 2026 01:58:11 -0800 (PST)
-X-Received: by 2002:a05:6808:1b10:b0:539:dfe8:9953 with SMTP id
- 5614622812f47-57fedc6283cmr7086312b6e.50.1797242290835; Mon, 14 Dec 2026
- 01:58:10 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <freude@linux.ibm.com>)
+ id 1xd2xE-0002H7-3c; Mon, 14 Dec 2026 05:06:51 -0500
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BE7VMSV903847; Mon, 14 Dec 2026 10:06:44 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+ :content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:reply-to:subject:to; s=pp1;
+ bh=1itfAK7V6R7oJ8ffa/Au9BGZawDpKAtF6SlbAAAehOE=; b=DiE/H7uQJjAL
+ n8npLdOrkNDtPV4lPFKHz5WCS7YAbOJGdrznRnjtV/foyLuM41VYguAokNZMcTyN
+ VFmk3223HOTHpRORVYq4hbTemvVtJqRQHDAc3ezCfISj9+LqKw/hOkKUwIRFbV70
+ wFwsE9DIfpW6egmiy20HmiWX9i76iHfRlqMBP173q1KKJ1iuaF4YS2bBcb3m7GKp
+ tdKKqYutq4DmzsROiMW0aMbPMHq0z4/sMla5Z2JtfyT1k/aKEDZYUCg8dV/clD8l
+ GgYb8KXkfdCWeV3cbZVoOSKXuV8GO/Gvb224E3g3GvjpJUd/zExkKDZBgsh0vC7y
+ 1j7ufM/q3Q==
+Received: from ppma22.wdc07v.mail.ibm.com
+ (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyfw0k15-1
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+ Mon, 14 Dec 2026 10:06:43 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+ by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BE7YK1g4031221; Mon, 14 Dec 2026 10:06:42 GMT
+Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
+ by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhgyvcg9u-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Mon, 14 Dec 2026 10:06:42 +0000 (GMT)
+Received: from smtpav05.dal12v.mail.ibm.com (smtpav05.dal12v.mail.ibm.com
+ [10.241.53.104])
+ by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 6BEA6fqi19661434
+ (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Mon, 14 Dec 2026 10:06:41 GMT
+Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 945EE58056;
+ Mon, 14 Dec 2026 10:06:41 +0000 (GMT)
+Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 15E9758052;
+ Mon, 14 Dec 2026 10:06:41 +0000 (GMT)
+Received: from ltc.linux.ibm.com (unknown [9.5.196.140])
+ by smtpav05.dal12v.mail.ibm.com (Postfix) with ESMTP;
+ Mon, 14 Dec 2026 10:06:41 +0000 (GMT)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20260416061933.1982-1-arei.gonglei@huawei.com>
- <agGz70Vjs2shvW1T@redhat.com>
-In-Reply-To: <agGz70Vjs2shvW1T@redhat.com>
-From: Mauro Matteo Cascella <mcascell@redhat.com>
-Date: Mon, 14 Dec 2026 10:57:59 +0100
-X-Gm-Features: Aa3M54p9ws0ofO3HKzKOGG0PKgtMA5y9tu97FdE1FY5uQ-__KqYl-12Ba-sQxSA
-Message-ID: <CAA8xKjUODdyZQNiCi=Bu_sBpSKr7qVsunugdb0pm06eF48Qvtg@mail.gmail.com>
-Subject: Re: [PATCH v2] backends/cryptodev-lkcf: fix use-after-free in session
- lifecycle
-To: Gonglei <arei.gonglei@huawei.com>
-Cc: qemu-devel@nongnu.org, zhenwei.pi@linux.dev, qemu-security@nongnu.org, 
- Buzzy <buzzy0257@gmail.com>,
- =?UTF-8?Q?Daniel_P=2E_Berrang=C3=A9?= <berrange@redhat.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=mcascell@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -40
-X-Spam_score: -4.1
-X-Spam_bar: ----
-X-Spam_report: (-4.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.264,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=-0.01, RCVD_IN_MSPIKE_WL=-0.01,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+Date: Mon, 14 Dec 2026 11:06:40 +0100
+From: Harald Freudenberger <freude@linux.ibm.com>
+To: Andrew Holden <andy0x48@linux.ibm.com>
+Cc: qemu-devel@nongnu.org, iii@linux.ibm.com, qemu-s390x@nongnu.org,
+ richard.henderson@linaro.org, david@kernel.org, cohuck@redhat.com,
+ farman@linux.ibm.com, mjrosato@linux.ibm.com
+Subject: Re: [PATCH v3 1/3] target/s390x: export access_prepare,
+ access_memmove, and add memcpy helpers
+Mail-Reply-To: freude@linux.ibm.com
+In-Reply-To: <20261209150434.1630603-2-andy0x48@linux.ibm.com>
+References: <20261209150434.1630603-1-andy0x48@linux.ibm.com>
+ <20261209150434.1630603-2-andy0x48@linux.ibm.com>
+Message-ID: <6a4975aaeefe2735e56239f20f9fadad@linux.ibm.com>
+X-Sender: freude@linux.ibm.com
+Content-Type: text/plain; charset=US-ASCII;
+ format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Authority-Analysis: v=2.4 cv=Rb4FmFtv c=1 sm=1 tr=0 ts=6b1fbfb3 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8
+ a=1UHo_mSTGlIynK5VmY8A:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-ORIG-GUID: Wm7mSzA68SENdIuRXU7S6iA4p2tiBt0f
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAzOSBTYWx0ZWRfXwljlZKsmnWuO
+ LisfJMrG7CshmwkiymO0R+i/J0Ow+DoSrD9HIT3Dqml8OgRvmsSfwJzQ7bEJAf3Qc6UuTlyFejP
+ dNO2vch24K0l1zPAVPLGb6XjO0L226A=
+X-Proofpoint-GUID: Wm7mSzA68SENdIuRXU7S6iA4p2tiBt0f
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAzOSBTYWx0ZWRfX8P+7k2pgAd35
+ XELUZ9GkKXARxQ4alass4XVpLT/xCH+NiMDekb41OK4Scdvdbbh+Mdp6APdeG9yHP19Pp6HL3F2
+ STQjPTS1uuk04Vs/2H+ONubt/3M567l2M2/H9dXdTOtKW6cHMs6bFqHcY9lEV/PLopsLzj1Nwuy
+ buW06hWl0371/uHJ1+mWZRVo2hdCfqoYP7CleVoppBpKEpdWg1bXMSFUOrpXvGGoT24I3VL+/t3
+ pK5eRsCrZonaO5M38gR69TlY89gsN2yah4e9MNhWiCfNm8yTkJ5cYNgXFnibZRWU6se4VaJOr1R
+ cPILP949IEqhYNCktdsFdh4bL36gaGEc0nSLmOxlXElc/ON13MosReoMilg8m/V1i+aXoAd+yVu
+ qW9N+rn26HCnCL4uAAjbAahUpWyhhe+Im+krzgYhCGSOu6BKWLXAegPw/zZWpRuKcXQ9b7lEfck
+ FK7fs5XnAPBjx8CEy7w==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_02,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 spamscore=0 impostorscore=0 phishscore=0 clxscore=1015
+ priorityscore=1501 malwarescore=0 adultscore=0 bulkscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140039
+Received-SPF: pass client-ip=148.163.156.1; envelope-from=freude@linux.ibm.com;
+ helo=mx0a-001b2d01.pphosted.com
+X-Spam_score_int: -26
+X-Spam_score: -2.7
+X-Spam_bar: --
+X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
+ RCVD_IN_MSPIKE_H4=-0.01, RCVD_IN_MSPIKE_WL=-0.01, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -134,167 +122,229 @@ List-Post: <mailto:qemu-devel@nongnu.org>
 List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
+Reply-To: freude@linux.ibm.com
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, May 11, 2026 at 12:48=E2=80=AFPM Daniel P. Berrang=C3=A9 <berrange@=
-redhat.com> wrote:
->
-> On Thu, Apr 16, 2026 at 02:19:32PM +0800, Gonglei wrote:
-> > The cryptodev-lkcf backend had a race condition where session close
-> > could free a session while tasks using that session were still pending
-> > in the queue. This leads to use-after-free when the worker thread
-> > later accesses the freed session pointer.
-> >
-> > Add reference counting (in_use) and pending_close flag to ensure:
-> > - New operations are rejected when a session is closing
-> > - Session close waits for all in-flight tasks to complete
-> > - No use-after-free can occur
-> >
-> > Fixes: CVE-2026-6288
-> > Fixes: 39fff6f3e8 ("cryptodev: Add a lkcf-backend for cryptodev")
-> > Reported-by: Buzzy <buzzy0257@gmail.com>
-> > Signed-off-by: Gonglei <arei.gonglei@huawei.com>
-> > Tested-by: Buzzy <buzzy0257@gmail.com>
-> > ---
->
-> This patch was reviewed quite a while ago, but I don't see it
-> merged in git yet, so just wanted to double-check it was
-> queued for a future pull request and not lost.
+On 2026-12-09 16:04, Andrew Holden wrote:
+> The helpers are needed by CPACF AES for a partial completion fix. There
+> is no functional change with this modification.
+> 
+> Also introduce access_memcpy_to_buf() and access_memcpy_from_buf() to
+> mem_helper.c. These new functions copy a chunk of memory between guest
+> description and a plain host-side buffer. These utilise direct memcpy()
+> on the probed host pointer/s, falling back to safe byte-by-byte helpers
+> only for non-faulting pages.
+> 
+> Signed-off-by: Andrew Holden <andy0x48@linux.ibm.com>
+> ---
+>  target/s390x/s390x-internal.h | 31 ++++++++++++
+>  target/s390x/tcg/mem_helper.c | 89 ++++++++++++++++++++++++-----------
+>  2 files changed, 93 insertions(+), 27 deletions(-)
+> 
+> diff --git a/target/s390x/s390x-internal.h 
+> b/target/s390x/s390x-internal.h
+> index 1dfd4317d2..81a9c993f2 100644
+> --- a/target/s390x/s390x-internal.h
+> +++ b/target/s390x/s390x-internal.h
+> @@ -372,6 +372,37 @@ void ioinst_handle_sal(S390CPU *cpu, uint64_t
+> reg1, uintptr_t ra);
+> 
+> 
+>  /* mem_helper.c */
+> +
+> +/* An access covers at most 4096 bytes and therefore at most two 
+> pages. */
+> +typedef struct S390Access {
+> +    vaddr vaddr1;
+> +    vaddr vaddr2;
+> +    void *haddr1;
+> +    void *haddr2;
+> +    uint16_t size1;
+> +    uint16_t size2;
+> +    /*
+> +     * If we can't access the host page directly, we'll have to do I/O 
+> access
+> +     * via ld/st helpers. These are internal details, so we store the
+> +     * mmu idx to do the access here instead of passing it around in 
+> the
+> +     * helpers.
+> +     */
+> +    int mmu_idx;
+> +} S390Access;
+> +
+> +void access_prepare(S390Access *ret, CPUS390XState *env, vaddr vaddr,
+> +                    int size, MMUAccessType access_type, int mmu_idx,
+> +                    uintptr_t ra);
+> +uint8_t access_get_byte(CPUS390XState *env, S390Access *access, int 
+> offset,
+> +                        uintptr_t ra);
+> +void access_set_byte(CPUS390XState *env, S390Access *access, int 
+> offset,
+> +                     uint8_t byte, uintptr_t ra);
+> +void access_memmove(CPUS390XState *env, S390Access *desta,
+> +                    S390Access *srca, uintptr_t ra);
+> +void access_memcpy_to_buf(CPUS390XState *env, uint8_t *dest,
+> +                          S390Access *srca, uintptr_t ra);
+> +void access_memcpy_from_buf(CPUS390XState *env, S390Access *desta,
+> +                            const uint8_t *src, uintptr_t ra);
+>  void probe_write_access(CPUS390XState *env, uint64_t addr, uint64_t 
+> len,
+>                          uintptr_t ra);
+> 
+> diff --git a/target/s390x/tcg/mem_helper.c 
+> b/target/s390x/tcg/mem_helper.c
+> index baf074240f..c8b0dd9e51 100644
+> --- a/target/s390x/tcg/mem_helper.c
+> +++ b/target/s390x/tcg/mem_helper.c
+> @@ -126,23 +126,6 @@ static inline void
+> cpu_stsize_data_ra(CPUS390XState *env, uint64_t addr,
+>      }
+>  }
+> 
+> -/* An access covers at most 4096 bytes and therefore at most two 
+> pages. */
+> -typedef struct S390Access {
+> -    vaddr vaddr1;
+> -    vaddr vaddr2;
+> -    void *haddr1;
+> -    void *haddr2;
+> -    uint16_t size1;
+> -    uint16_t size2;
+> -    /*
+> -     * If we can't access the host page directly, we'll have to do I/O 
+> access
+> -     * via ld/st helpers. These are internal details, so we store the
+> -     * mmu idx to do the access here instead of passing it around in 
+> the
+> -     * helpers.
+> -     */
+> -    int mmu_idx;
+> -} S390Access;
+> -
+>  /*
+>   * With nonfault=1, return the PGM_ exception that would have been 
+> injected
+>   * into the guest; return 0 if no exception was detected.
+> @@ -219,10 +202,10 @@ static int access_prepare_nf(S390Access *access,
+> CPUS390XState *env,
+>      return 0;
+>  }
+> 
+> -static inline void access_prepare(S390Access *ret, CPUS390XState *env,
+> -                                  vaddr vaddr, int size,
+> -                                  MMUAccessType access_type, int 
+> mmu_idx,
+> -                                  uintptr_t ra)
+> +void access_prepare(S390Access *ret, CPUS390XState *env,
+> +                    vaddr vaddr, int size,
+> +                    MMUAccessType access_type, int mmu_idx,
+> +                    uintptr_t ra)
+>  {
+>      int exc = access_prepare_nf(ret, env, false, vaddr, size,
+>                                  access_type, mmu_idx, ra);
+> @@ -257,8 +240,8 @@ static void access_memset(CPUS390XState *env,
+> S390Access *desta,
+>      clear_helper_retaddr();
+>  }
+> 
+> -static uint8_t access_get_byte(CPUS390XState *env, S390Access *access,
+> -                               int offset, uintptr_t ra)
+> +uint8_t access_get_byte(CPUS390XState *env, S390Access *access,
+> +                        int offset, uintptr_t ra)
+>  {
+>      vaddr vaddr = access->vaddr1;
+>      void *haddr = access->haddr1;
+> @@ -277,8 +260,8 @@ static uint8_t access_get_byte(CPUS390XState *env,
+> S390Access *access,
+>      }
+>  }
+> 
+> -static void access_set_byte(CPUS390XState *env, S390Access *access,
+> -                            int offset, uint8_t byte, uintptr_t ra)
+> +void access_set_byte(CPUS390XState *env, S390Access *access,
+> +                     int offset, uint8_t byte, uintptr_t ra)
+>  {
+>      vaddr vaddr = access->vaddr1;
+>      void *haddr = access->haddr1;
+> @@ -301,8 +284,8 @@ static void access_set_byte(CPUS390XState *env,
+> S390Access *access,
+>   * Move data with the same semantics as memmove() in case ranges don't 
+> overlap
+>   * or src > dest. Undefined behavior on destructive overlaps.
+>   */
+> -static void access_memmove(CPUS390XState *env, S390Access *desta,
+> -                           S390Access *srca, uintptr_t ra)
+> +void access_memmove(CPUS390XState *env, S390Access *desta,
+> +                    S390Access *srca, uintptr_t ra)
+>  {
+>      int len = desta->size1 + desta->size2;
+> 
+> @@ -342,6 +325,58 @@ static void access_memmove(CPUS390XState *env,
+> S390Access *desta,
+>      }
+>  }
+> 
+> +/*
+> + * Copy length bytes from a prepared guest access into a host buffer.
+> + */
+> +void access_memcpy_to_buf(CPUS390XState *env, uint8_t *dest,
+> +                          S390Access *srca, uintptr_t ra)
+> +{
+> +    int len = srca->size1 + srca->size2;
+> +
+> +    /*
+> +     * Fallback to slow access, just in case we don't have access
+> +     * to all host pages.
+> +     */
+> +    if (user_or_likely(srca->haddr1 &&
+> +                       (!srca->size2 || srca->haddr2))) {
+> +        memcpy(dest, srca->haddr1, srca->size1);
+> +
+> +        if (unlikely(srca->size2)) {
+> +            memcpy(dest + srca->size1, srca->haddr2, srca->size2);
+> +        }
+> +    } else {
+> +        for (int i = 0; i < len; i++) {
+> +            dest[i] = access_get_byte(env, srca, i, ra);
+> +        }
+> +    }
+> +}
+> +
+> +/*
+> + * Copy length bytes from a host buffer into a prepared guest access.
+> + */
+> +void access_memcpy_from_buf(CPUS390XState *env, S390Access *desta,
+> +                            const uint8_t *src, uintptr_t ra)
+> +{
+> +    int len = desta->size1 + desta->size2;
+> +
+> +    /*
+> +     * Fallback to slow access, just in case we don't have access
+> +     * to all host pages.
+> +     */
+> +    if (user_or_likely(desta->haddr1 &&
+> +                       (!desta->size2 || desta->haddr2))) {
+> +        memcpy(desta->haddr1, src, desta->size1);
+> +
+> +        if (unlikely(desta->size2)) {
+> +            memcpy(desta->haddr2, src + desta->size1, desta->size2);
+> +        }
+> +    } else {
+> +        for (int i = 0; i < len; i++) {
+> +            access_set_byte(env, desta, i, src[i], ra);
+> +        }
+> +    }
+> +}
+> +
+>  static int mmu_idx_from_as(uint8_t as)
+>  {
+>      switch (as) {
 
-Any updates here? This is still pending AFAICS.
-
-> > Changes:
-> >
-> > v2:
-> >  * moved sess->pending_close checking before @task allocated
-> >    in cryptodev_lkcf_operation().
-> >
-> > ---
-> >  backends/cryptodev-lkcf.c | 59 ++++++++++++++++++++++++++++++++++++++-
-> >  1 file changed, 58 insertions(+), 1 deletion(-)
-> >
-> > diff --git a/backends/cryptodev-lkcf.c b/backends/cryptodev-lkcf.c
-> > index 40c7bd3c5a..3a93c81372 100644
-> > --- a/backends/cryptodev-lkcf.c
-> > +++ b/backends/cryptodev-lkcf.c
-> > @@ -66,6 +66,9 @@ typedef struct CryptoDevBackendLKCFSession {
-> >      size_t keylen;
-> >      QCryptoAkCipherKeyType keytype;
-> >      QCryptoAkCipherOptions akcipher_opts;
-> > +    int in_use;  /* number of tasks currently using this session */
-> > +    /* session close requested, waiting for in_use to become 0 */
-> > +    bool pending_close;
-> >  } CryptoDevBackendLKCFSession;
-> >
-> >  typedef struct CryptoDevLKCFTask CryptoDevLKCFTask;
-> > @@ -428,6 +431,18 @@ out:
-> >      if (key_id >=3D 0) {
-> >          keyctl_unlink(key_id, KCTL_KEY_RING);
-> >      }
-> > +
-> > +    /*
-> > +     * Decrement session in_use counter and signal if session is pendi=
-ng close.
-> > +     * This allows close_session to proceed after all tasks complete.
-> > +     */
-> > +    qemu_mutex_lock(&task->lkcf->mutex);
-> > +    task->sess->in_use--;
-> > +    if (task->sess->pending_close && task->sess->in_use =3D=3D 0) {
-> > +        qemu_cond_broadcast(&task->lkcf->cond);
-> > +    }
-> > +    qemu_mutex_unlock(&task->lkcf->mutex);
-> > +
-> >      task->status =3D status;
-> >
-> >      qemu_mutex_lock(&task->lkcf->rsp_mutex);
-> > @@ -486,12 +501,32 @@ static int cryptodev_lkcf_operation(
-> >          return -VIRTIO_CRYPTO_INVSESS;
-> >      }
-> >
-> > -    sess =3D lkcf->sess[op_info->session_id];
-> >      if (algtype !=3D QCRYPTODEV_BACKEND_ALGO_TYPE_ASYM) {
-> >          error_report("algtype not supported: %u", algtype);
-> >          return -VIRTIO_CRYPTO_NOTSUPP;
-> >      }
-> >
-> > +    /*
-> > +     * Check if session is pending close and increment in_use counter
-> > +     * atomically under the mutex. This prevents the session from bein=
-g
-> > +     * freed while a task is pending.
-> > +     */
-> > +    qemu_mutex_lock(&lkcf->mutex);
-> > +    sess =3D lkcf->sess[op_info->session_id];
-> > +    if (!sess) {
-> > +        qemu_mutex_unlock(&lkcf->mutex);
-> > +        error_report("Cannot find a valid session id: %" PRIu64 "",
-> > +                     op_info->session_id);
-> > +        return -VIRTIO_CRYPTO_INVSESS;
-> > +    }
-> > +    if (sess->pending_close) {
-> > +        qemu_mutex_unlock(&lkcf->mutex);
-> > +        error_report("Session %" PRIu64 " is closing", op_info->sessio=
-n_id);
-> > +        return -VIRTIO_CRYPTO_INVSESS;
-> > +    }
-> > +    sess->in_use++;
-> > +    qemu_mutex_unlock(&lkcf->mutex);
-> > +
-> >      task =3D g_new0(CryptoDevLKCFTask, 1);
-> >      task->op_info =3D op_info;
-> >      task->cb =3D op_info->cb;
-> > @@ -606,8 +641,30 @@ static int cryptodev_lkcf_close_session(CryptoDevB=
-ackend *backend,
-> >      CryptoDevBackendLKCFSession *session;
-> >
-> >      assert(session_id < MAX_SESSIONS && lkcf->sess[session_id]);
-> > +
-> > +    qemu_mutex_lock(&lkcf->mutex);
-> >      session =3D lkcf->sess[session_id];
-> > +
-> > +    /*
-> > +     * Mark session as pending close. New operations using this sessio=
-n
-> > +     * will be rejected. We hold the mutex until in_use becomes 0 to
-> > +     * prevent race conditions.
-> > +     */
-> > +    session->pending_close =3D true;
-> > +
-> > +    /*
-> > +     * Wait for all in-flight tasks using this session to complete.
-> > +     * The worker thread decrements in_use after task execution.
-> > +     */
-> > +    while (session->in_use > 0) {
-> > +        qemu_cond_wait(&lkcf->cond, &lkcf->mutex);
-> > +    }
-> > +
-> > +    /*
-> > +     * Now safe to remove session and free resources.
-> > +     */
-> >      lkcf->sess[session_id] =3D NULL;
-> > +    qemu_mutex_unlock(&lkcf->mutex);
-> >
-> >      g_free(session->key);
-> >      g_free(session);
-> > --
-> > 2.43.0
-> >
->
-> With regards,
-> Daniel
-> --
-> |: https://berrange.com       ~~        https://hachyderm.io/@berrange :|
-> |: https://libvirt.org          ~~          https://entangle-photo.org :|
-> |: https://pixelfed.art/berrange   ~~    https://fstop138.berrange.com :|
->
-
---=20
-Mauro Matteo Cascella
-Red Hat Product Security
+Reviewed-by: Harald Freudenberger <freude@linux.ibm.com>
 
