@@ -1,108 +1,77 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0B62606A32F
-	for <qemu-devel@archiver.kernel.org>; Mon, 14 Dec 2026 11:16:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B19BD606A69E
+	for <qemu-devel@archiver.kernel.org>; Mon, 14 Dec 2026 11:19:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LyL3TQC8
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Vy1WFFdk
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xd428-0006sc-5F; Mon, 14 Dec 2026 06:15:56 -0500
+	id 1xd45f-0007h6-Ko; Mon, 14 Dec 2026 06:19:35 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <marcandre.lureau@gmail.com>)
- id 1xd421-0006pt-20
- for qemu-devel@nongnu.org; Mon, 14 Dec 2026 06:15:51 -0500
-Received: from mail-dl1-x122c.google.com ([2607:f8b0:4864:20::122c])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <marcandre.lureau@gmail.com>)
- id 1xd41x-0002KU-6i
- for qemu-devel@nongnu.org; Mon, 14 Dec 2026 06:15:47 -0500
-Received: by mail-dl1-x122c.google.com with SMTP id
- a92af1059eb24-1b5d60183f9so4683632c88.1
- for <qemu-devel@nongnu.org>; Mon, 14 Dec 2026 03:15:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797246942; cv=none;
- d=google.com; s=arc-20260327;
- b=mphqSKrvOFKTKWwIS9ze/u140AEGoElK9lFzGRHrzsZuUc/s1J9rp39xgPZrgGRQOg
- ICLmHWE9s3via6fDWXgIQEhVBHAiGEEQdr1JEMsplk8VfAxhjfgLSrZ9MNJECMvVWEwU
- BUhds/AgMXYDnnb4tam8w33Y196WhD9js90VmwoKZpC2U6zfcS+BGwVUgeu59C1A/Egn
- YaNYZSx98KGpESzPE6vZu1pqnIM1FsADz2C2xwX9wJbMgeL3G+lbNq+ZxYV8B8rHSKB6
- RZ7cO0IwtGQ7faRoYqisN2j/WePZ+cLbH8yfWJG1W48X1P7BZ+bsZ9vkd8+aeQXB+TJ1
- XN5w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=9xVj13xscQQrnFS1oHeY/WbTQib/4MLZTRIOvYvUI2A=;
- fh=xErnWcyaRg5BUoc73HOfJ1BaH8L5+WEpD9WIGIcKLuc=;
- b=QI8ErnaWRNcphAQ62McN7xshLNAcbceROfd44oIYRof5TYO1DkA5S17G8uSmaKCF9K
- NGmzyqdeRBK8itOBMiNb30qtg5Skx/uNaDQi1IQ48alWXt4vBzV/N7zv5fBhMIJB+G3E
- GflELGFiiVMcg1K3IeGMJgqLFssduUoC94fvWOlzu6t9dOozCqpTlYZrRv9gXAfH8U/d
- 9t80E+aKgJSl8N0K16TzMrfpy3AkNYvArw/+OR53aWTDwzHL8pkrx2Ri/sjxnStm95A1
- ku/46evQqJAX/FG1um6zKUB5w7xrz+OMehbja8wMJmnD0NLhdtf15KkYRuzDZ+mF2SW2
- gYww==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797246942; x=1797851742; darn=nongnu.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=9xVj13xscQQrnFS1oHeY/WbTQib/4MLZTRIOvYvUI2A=;
- b=LyL3TQC84PRYDrY+E3uimPAoFDLORA0E/UpnAv9uAWOGaSUgzVv/PCtDrPVfOwAo5J
- /+Btk4ySFYKcH8gnKcqi+wPY+3ZhRrG3MVdcCaOmpfwneAjoMzkexl1gKTOYXunYLnwL
- lrPUTcK59vCs+TcrBYEoqmOngFT4/7TaJqZZfnc+847iEi0b5oVQ+IH69znN8+1WBaZf
- w+w7x/I+zDJNlq3Cqu+HKJe9M1SZiRPke4TGQft3Si9o4yljOjhM8YpZiFJPNYhbuYtT
- qEOU83j+c871NsGQuCQLj6YZpzPzElEaX4lOlU8he12ZOs1LY02do2ZcW3qJ0S93Vt++
- tb8g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797246942; x=1797851742;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=9xVj13xscQQrnFS1oHeY/WbTQib/4MLZTRIOvYvUI2A=;
- b=f2BoZfR2Qkq6u+810Z5ierx23CrJ7FQhjGy3CTUeo6ZW2NhWbCcJSdqm9L1ELLYWc6
- yK2k7wd/0aJwjVrUsQwmQxsM4ewlHdhKS7OeSZqR9+KaXwPdAtTm8x/xr29GeZ5wyqhh
- BhEUisnk/xC8CzD6M5M8OfyM6YRpdeucYX0o8sETqPaHoKiFWtF6NPxqQgf4ATdDItIz
- VMEWz7zuTbHEwjd+LTILhkdnKshB5LqL/ITdTScl4FhFKxlDg11QYB7Vwqm0Uh9VB5St
- MznwAj9kgd79q1ARpeAa+UIRIxdyr/QTDLcVSgBCf9Udh9ffEuJZ79Xs7QGwYT0RDAHJ
- vmFA==
-X-Gm-Message-State: AB4q+uExnKV47PYkfzlneaXzn7pJFVSUx4fm41bFnVGFWPaLdtCUwvi7
- 5pGOU2Ysj9c2lun7l4n9N7nFHbOX5/cVEQar73Wf1bZdJbuCraXFcOhAM7DejQ3BedS42RNr63n
- zDXVki3GscodSLA5A/wYkmpx+/C9gDf7+JAuahKA=
-X-Gm-Gg: AZFdTZfZsEq6FJN8+SxbgzY9/LPK7bi1+TOaJnYNe5d0R8vQKCSxJ6EKUkx3X47wm45
- qcCSq6U69C5dYj6ofuWmNKWZuKHn3RF3OpcS+TFbzSxwQP3YksKG01f4sB5wiQhCOMnQOtZvGLu
- Idv7ukH65FDd/wN2JBJsps4oOipAOw+sv4oy6rQhUpiawAh9NV+5bZZko9UVdGfnTnRdXAZKysM
- rzeHX2nzdzOtMCDdIJOmIb4pZK/vafkmHjjNuLRt3vUicxa/douWtdxe0EI6mCzTUdWLv168Ifu
- tSv096Ns4fI2HC5i0ajeOE/hXe8v+VUtXnBp7RjCJA07Qy6LVuLyL3hm/uYOAC0RhdfJBXwQawb
- Jj0tHa4n8ncFDRqDHDpalYiS7Qm5kOrT2NTFrJbUbox9E+JcGAw7iVpR9KP/6vrj2kMAR
-X-Received: by 2002:a05:7300:72ce:b0:389:c077:ce9 with SMTP id
- 5a478bee46e88-389f6315cebmr7836094eec.10.1797246941677; Mon, 14 Dec 2026
- 03:15:41 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
+ id 1xd457-0007aV-75
+ for qemu-devel@nongnu.org; Mon, 14 Dec 2026 06:19:02 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
+ id 1xd455-0002pT-7G
+ for qemu-devel@nongnu.org; Mon, 14 Dec 2026 06:19:00 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1797247137;
+ h=from:from:reply-to:reply-to:subject:subject:date:date:
+ message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+ content-type:content-type:in-reply-to:in-reply-to:  references:references;
+ bh=D9oNI0DM5djI3ArMH72rJS+OoOXHXb01gId7/sEiUEc=;
+ b=Vy1WFFdkDVCi8mPLaNfr/L8vdurbErHO6sM8F7TFhNvx5JEtAIgibo3TTBSOAJU7F4mnu2
+ tK38Xkbc8KxLV4HrycSVYqreu36gU9D/75jTT0zmQESLRXU+7SuK4k75sMivRhTJ8iGmYC
+ O9jdyZTfb9yhA7zfp/OB6R6i+4xvLMc=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-515-u-ziZX98NfGEPMSlV1Av5w-1; Mon,
+ 14 Dec 2026 11:18:54 +0000
+X-MC-Unique: u-ziZX98NfGEPMSlV1Av5w-1
+X-Mimecast-MFC-AGG-ID: u-ziZX98NfGEPMSlV1Av5w_1797247133
+Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id DC81B19560BE; Mon, 14 Dec 2026 11:18:52 +0000 (UTC)
+Received: from redhat.com (headnet03.pony-001.prod.rdu2.dc.redhat.com
+ [10.4.224.30])
+ by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 2ECAE1956086; Mon, 14 Dec 2026 11:18:51 +0000 (UTC)
+Date: Mon, 14 Dec 2026 11:18:48 +0000
+From: Daniel =?utf-8?B?UC4gQmVycmFuZ8Op?= <berrange@redhat.com>
+To: Alex Fishman <afishman@redhat.com>
+Cc: qemu-devel@nongnu.org, "Michael S. Tsirkin" <mst@redhat.com>,
+ Peter Maydell <peter.maydell@linaro.org>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+Subject: Re: [PATCH v2] virtio-pci: add a PCIe Device Serial Number (DSN)
+Message-ID: <ax_QmI3yE6GQ-ONd@redhat.com>
+References: <20261214105030.94251-1-afishman@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261214091606.48941-1-philmd@oss.qualcomm.com>
-In-Reply-To: <20261214091606.48941-1-philmd@oss.qualcomm.com>
-From: =?UTF-8?B?TWFyYy1BbmRyw6kgTHVyZWF1?= <marcandre.lureau@gmail.com>
-Date: Mon, 14 Dec 2026 15:15:29 +0400
-X-Gm-Features: Aa3M54q2zwLyU4s3orVxzWvX-zslyo8-eCrIjq242E-rVJT9sdq965J5MXump9E
-Message-ID: <CAJ+F1CLJJ+-DdS_8TqXKo+Epfm4v0ZtPQRvD8WowBiaARsjx+g@mail.gmail.com>
-Subject: Re: [PATCH] hw/qdev: Fix stack overflow in qdev_get_fw_dev_path()
-To: =?UTF-8?Q?Philippe_Mathieu=2DDaud=C3=A9?= <philmd@oss.qualcomm.com>
-Cc: qemu-devel@nongnu.org, "Michael S . Tsirkin" <mst@redhat.com>, 
- Paolo Bonzini <pbonzini@redhat.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2607:f8b0:4864:20::122c;
- envelope-from=marcandre.lureau@gmail.com; helo=mail-dl1-x122c.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261214105030.94251-1-afishman@redhat.com>
+User-Agent: Mutt/2.4.3 (2026-10-09)
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=berrange@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -16
+X-Spam_score: -1.7
+X-Spam_bar: -
+X-Spam_report: (-1.7 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.264,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=-1, RCVD_IN_MSPIKE_WL=-0.01,
+ RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -113,181 +82,157 @@ List-Post: <mailto:qemu-devel@nongnu.org>
 List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
+Reply-To: Daniel =?utf-8?B?UC4gQmVycmFuZ8Op?= <berrange@redhat.com>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi
-
-On Mon, Dec 14, 2026 at 1:18=E2=80=AFPM Philippe Mathieu-Daud=C3=A9
-<philmd@oss.qualcomm.com> wrote:
->
-> qdev_get_fw_dev_path() formats into a char[128] and sums snprintf()
-> return values. Once truncated, the sum exceeds the buffer size, the
-> remaining size wraps and the next snprintf() writes past the end.
-> Use a GString instead. Paths which fit are unchanged.
->
-> Reproducer, with 9 nested PCI bridges:
->
->   $ qemu-system-x86_64 -M pc \
->     -nodefaults -display none -S -monitor none \
->     -device pci-bridge,id=3Dbr1,chassis_nr=3D1,addr=3D3 \
->     -device pci-bridge,id=3Dbr2,chassis_nr=3D2,bus=3Dbr1,addr=3D3 \
->     -device pci-bridge,id=3Dbr3,chassis_nr=3D3,bus=3Dbr2,addr=3D3 \
->     -device pci-bridge,id=3Dbr4,chassis_nr=3D4,bus=3Dbr3,addr=3D3 \
->     -device pci-bridge,id=3Dbr5,chassis_nr=3D5,bus=3Dbr4,addr=3D3 \
->     -device pci-bridge,id=3Dbr6,chassis_nr=3D6,bus=3Dbr5,addr=3D3 \
->     -device pci-bridge,id=3Dbr7,chassis_nr=3D7,bus=3Dbr6,addr=3D3 \
->     -device pci-bridge,id=3Dbr8,chassis_nr=3D8,bus=3Dbr7,addr=3D3 \
->     -device pci-bridge,id=3Dbr9,chassis_nr=3D9,bus=3Dbr8,addr=3D3 \
->     -device e1000,bus=3Dbr9,addr=3D3,bootindex=3D1
->
->   =3D=3D36994=3D=3DERROR: AddressSanitizer: stack-buffer-overflow on addr=
-ess 0x16fdfc2aa
->   WRITE of size 1 at 0x16fdfc2aa thread T0
->       #0 0x108fa9c9c in memcpy+0x29c (libclang_rt.asan_osx_dynamic.dylib:=
-arm64e+0x85c9c)
->       #1 0x198cd0ac8 in __sfvwrite+0x14c (libsystem_c.dylib:arm64e+0x4ac8=
-)
->       #2 0x198cd06ec in __vfprintf+0x2c84 (libsystem_c.dylib:arm64e+0x46e=
-c)
->       #3 0x198cf8c1c in _vsnprintf+0xd0 (libsystem_c.dylib:arm64e+0x2cc1c=
-)
->       #4 0x108f3fc00 in vsnprintf+0x7c (libclang_rt.asan_osx_dynamic.dyli=
-b:arm64e+0x1bc00)
->       #5 0x108f40768 in snprintf+0x44 (libclang_rt.asan_osx_dynamic.dylib=
-:arm64e+0x1c768)
->       #6 0x100936630 in qdev_get_fw_dev_path_helper qdev-fw.c:81
->       #7 0x100935fb4 in qdev_get_fw_dev_path qdev-fw.c:91
->       #8 0x101674738 in get_boot_device_path bootdevice.c:215
->       #9 0x101673f8c in get_boot_devices_list bootdevice.c:261
->       #10 0x101045ac0 in fw_cfg_machine_reset fw_cfg.c:975
->
-> Cc: qemu-stable@nongnu.org
-> Fixes: 1ca4d09ae0bc ("Add bootindex parameter to net/block/fd device")
-> Signed-off-by: Philippe Mathieu-Daud=C3=A9 <philmd@oss.qualcomm.com>
+On Mon, Dec 14, 2026 at 12:49:26PM +0200, Alex Fishman wrote:
+> Add the 64-bit pci-express-device-serial-number property to the shared
+> virtio-pci transport.
+> This lets a user supply a stable PCIe identity for endpoints such
+> as virtio-blk devices and virtio-scsi controllers.
+> 
+> When Windows processes the PCIe DSN capability, it can use the DSN
+> to construct a PnP instance ID that remains stable across PCI
+> topology changes.
+> 
+> Signed-off-by: Alex Fishman <afishman@redhat.com>
 > ---
->  hw/core/qdev-fw.c | 44 ++++++++++++++++++++------------------------
->  1 file changed, 20 insertions(+), 24 deletions(-)
->
-> diff --git a/hw/core/qdev-fw.c b/hw/core/qdev-fw.c
-> index f1489c02dfc8..e6189b1802c0 100644
-> --- a/hw/core/qdev-fw.c
-> +++ b/hw/core/qdev-fw.c
-> @@ -60,37 +60,33 @@ char *qdev_get_own_fw_dev_path_from_handler(BusState =
-*bus, DeviceState *dev)
->      return fw_path_provider_try_get_dev_path(obj, bus, dev);
->  }
->
-> -static int qdev_get_fw_dev_path_helper(DeviceState *dev, char *p, int si=
-ze)
-> +static void qdev_get_fw_dev_path_helper(DeviceState *dev, GString *p)
->  {
-> -    int l =3D 0;
-> +    char *d;
->
-> -    if (dev && dev->parent_bus) {
-> -        char *d;
-> -        l =3D qdev_get_fw_dev_path_helper(dev->parent_bus->parent, p, si=
-ze);
-> -        d =3D qdev_get_fw_dev_path_from_handler(dev->parent_bus, dev);
-> -        if (!d) {
-> -            d =3D bus_get_fw_dev_path(dev->parent_bus, dev);
-> -        }
-> -        if (d) {
-> -            l +=3D snprintf(p + l, size - l, "%s", d);
-> -            g_free(d);
-> -        } else {
-> -            return l;
-> -        }
-> +    if (!dev || !dev->parent_bus) {
-> +        g_string_append_c(p, '/');
-> +        return;
->      }
-> -    l +=3D snprintf(p + l , size - l, "/");
-> -
-> -    return l;
-> +    qdev_get_fw_dev_path_helper(dev->parent_bus->parent, p);
-> +    d =3D qdev_get_fw_dev_path_from_handler(dev->parent_bus, dev);
-> +    if (!d) {
-> +        d =3D bus_get_fw_dev_path(dev->parent_bus, dev);
-> +    }
-> +    if (!d) {
-> +        return;
-> +    }
-> +    g_string_append(p, d);
-> +    g_free(d);
-> +    g_string_append_c(p, '/');
->  }
->
->  char *qdev_get_fw_dev_path(DeviceState *dev)
->  {
-> -    char path[128];
-> -    int l;
-> +    GString *p =3D g_string_new(NULL);
->
-> -    l =3D qdev_get_fw_dev_path_helper(dev, path, 128);
-> +    qdev_get_fw_dev_path_helper(dev, p);
-> +    g_string_truncate(p, p->len - 1);
+> Changes in v2
+> - Rename the property to pci-express-device-serial-number.
 
-lgtm,
-but while at it we could remove that truncation by prepending '/'
-before each element instead.
+This name is incredibly verbose. If we don't want to use the
+abbreviation dsn, then 'pcie-dev-serial' is a bit more sane.
 
-diff --git a/hw/core/qdev-fw.c b/hw/core/qdev-fw.c
-index e6189b1802c0..6e3deb4b4663 100644
---- a/hw/core/qdev-fw.c
-+++ b/hw/core/qdev-fw.c
-@@ -62,10 +62,9 @@ char
-*qdev_get_own_fw_dev_path_from_handler(BusState *bus, DeviceState
-*dev)
+> - Use UI64_NULL as the default for an unset serial.
+> - Document the property and include a Q35 example.
+> 
+> Previous revision
+> https://lore.kernel.org/all/20261202104935.29518-1-afishman@redhat.com/
+> 
+>  docs/system/devices/virtio/index.rst      |  1 +
+>  docs/system/devices/virtio/virtio-pci.rst | 32 +++++++++++++++++++++++
+>  hw/virtio/virtio-pci.c                    | 10 +++++++
+>  include/hw/virtio/virtio-pci.h            |  2 ++
+>  4 files changed, 45 insertions(+)
+>  create mode 100644 docs/system/devices/virtio/virtio-pci.rst
+> 
+> diff --git a/docs/system/devices/virtio/index.rst b/docs/system/devices/virtio/index.rst
+> index c292101ade..dab2756fd1 100644
+> --- a/docs/system/devices/virtio/index.rst
+> +++ b/docs/system/devices/virtio/index.rst
+> @@ -25,5 +25,6 @@ can also be off-loaded to an external process via :ref:`vhost user
+>     virtio-snd.rst
+>     vhost-user.rst
+>     vhost-user-contrib.rst
+> +   virtio-pci.rst
+>  
+>  .. _VirtIO specification: https://docs.oasis-open.org/virtio/virtio/v1.3/virtio-v1.3.html
+> diff --git a/docs/system/devices/virtio/virtio-pci.rst b/docs/system/devices/virtio/virtio-pci.rst
+> new file mode 100644
+> index 0000000000..7d0b47ae5a
+> --- /dev/null
+> +++ b/docs/system/devices/virtio/virtio-pci.rst
+> @@ -0,0 +1,32 @@
+> +..
+> +   SPDX-License-Identifier: GPL-2.0-or-later
+> +
+> +.. _virtio_pci:
+> +
+> +VirtIO PCI
+> +==========
+> +
+> +This document explains the setup and usage of the additional pci
+> +properties for virtio devices.
+> +
+> +PCI Express Device Serial Number
+> +--------------------------------
+> +
+> +The ``pci-express-device-serial-number`` property sets the 64-bit
+> +Device Serial Number reported by a virtio-pci endpoint attached
+> +behind a PCI Express port. Assign a unique value to each endpoint
+> +and keep it when moving the endpoint to a different PCI address.
+> +
+> +The capability is omitted when the property is unset, set to ``0``,
+> +or set to ``0xffffffffffffffff``.
+> +
+> +The following example assigns a serial number to a virtio-scsi
+> +controller behind a PCI Express root port on Q35.
+> +
+> +.. code-block:: shell
+> +
+> +   serial_opt=pci-express-device-serial-number=0x52540012020100a1
+> +
+> +   qemu-system-x86_64 -machine q35 \
+> +       -device pcie-root-port,id=rp0,bus=pcie.0,chassis=1 \
+> +       -device virtio-scsi-pci-non-transitional,bus=rp0,"$serial_opt"
+> diff --git a/hw/virtio/virtio-pci.c b/hw/virtio/virtio-pci.c
+> index 9ff8b63d09..0260ce69bd 100644
+> --- a/hw/virtio/virtio-pci.c
+> +++ b/hw/virtio/virtio-pci.c
+> @@ -43,6 +43,8 @@
+>  #include "system/replay.h"
+>  #include "trace.h"
+>  
+> +#define UI64_NULL (~0ULL)
+> +
+>  #define VIRTIO_PCI_REGION_SIZE(dev)     VIRTIO_PCI_CONFIG_OFF(msix_present(dev))
+>  
+>  #undef VIRTIO_PCI_CONFIG
+> @@ -2306,6 +2308,12 @@ static void virtio_pci_realize(PCIDevice *pci_dev, Error **errp)
+>              proxy->last_pcie_cap_offset += PCI_EXT_CAP_ATS_SIZEOF;
+>          }
+>  
+> +        if (proxy->pcie_dev_serial && proxy->pcie_dev_serial != UI64_NULL) {
+> +            pcie_dev_ser_num_init(pci_dev, proxy->last_pcie_cap_offset,
+> +                                  proxy->pcie_dev_serial);
+> +            proxy->last_pcie_cap_offset += PCI_EXT_CAP_DSN_SIZEOF;
+> +        }
+> +
+>          /* Set Function Level Reset capability bit */
+>          pcie_cap_flr_init(pci_dev);
+>      } else {
+> @@ -2415,6 +2423,8 @@ static const Property virtio_pci_properties[] = {
+>                      VIRTIO_PCI_FLAG_PM_NO_SOFT_RESET_BIT, false),
+>      DEFINE_PROP_BIT("aer", VirtIOPCIProxy, flags,
+>                      VIRTIO_PCI_FLAG_AER_BIT, false),
+> +    DEFINE_PROP_UINT64("pci-express-device-serial-number", VirtIOPCIProxy,
+> +                       pcie_dev_serial, UI64_NULL),
+>  };
+>  
+>  static void virtio_pci_dc_realize(DeviceState *qdev, Error **errp)
+> diff --git a/include/hw/virtio/virtio-pci.h b/include/hw/virtio/virtio-pci.h
+> index b2738ceafa..f760c7b36e 100644
+> --- a/include/hw/virtio/virtio-pci.h
+> +++ b/include/hw/virtio/virtio-pci.h
+> @@ -147,6 +147,8 @@ struct VirtIOPCIProxy {
+>      VirtIOIRQFD *vector_irqfd;
+>      int nvqs_with_notifiers;
+>      VirtioBusState bus;
+> +
+> +    uint64_t pcie_dev_serial;
+>  };
+>  
+>  static inline bool virtio_pci_modern(VirtIOPCIProxy *proxy)
+> 
+> base-commit: 3c061218fcf37a98c944ecb88cff56f94f5c0a43
+> -- 
+> 2.47.3
+> 
+> 
+> 
 
- static void qdev_get_fw_dev_path_helper(DeviceState *dev, GString *p)
- {
--    char *d;
-+    g_autofree char *d =3D NULL;
+With regards,
+Daniel
+-- 
+|: https://berrange.com       ~~        https://hachyderm.io/@berrange :|
+|: https://libvirt.org          ~~          https://entangle-photo.org :|
+|: https://pixelfed.art/berrange   ~~    https://fstop138.berrange.com :|
 
-     if (!dev || !dev->parent_bus) {
--        g_string_append_c(p, '/');
-         return;
-     }
-     qdev_get_fw_dev_path_helper(dev->parent_bus->parent, p);
-@@ -76,9 +75,8 @@ static void qdev_get_fw_dev_path_helper(DeviceState
-*dev, GString *p)
-     if (!d) {
-         return;
-     }
--    g_string_append(p, d);
--    g_free(d);
-     g_string_append_c(p, '/');
-+    g_string_append(p, d);
- }
-
- char *qdev_get_fw_dev_path(DeviceState *dev)
-@@ -86,7 +84,6 @@ char *qdev_get_fw_dev_path(DeviceState *dev)
-     GString *p =3D g_string_new(NULL);
-
-     qdev_get_fw_dev_path_helper(dev, p);
--    g_string_truncate(p, p->len - 1);
-
-     return g_string_free(p, FALSE);
->
-> -    path[l - 1] =3D '\0';
-> -
-> -    return g_strdup(path);
-> +    return g_string_free(p, FALSE);
->  }
-> --
-> 2.55.0
->
->
-
-
---=20
-Marc-Andr=C3=A9 Lureau
 
