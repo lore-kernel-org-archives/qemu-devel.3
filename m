@@ -1,150 +1,65 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67290606A31D
-	for <qemu-devel@archiver.kernel.org>; Mon, 14 Dec 2026 14:08:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 302DB606A685
+	for <qemu-devel@archiver.kernel.org>; Mon, 14 Dec 2026 14:14:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WN+IgvAN;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VXqx2LNd
+	dkim=pass (2048-bit key, unprotected) header.d=dupond.be header.i=@dupond.be header.a=rsa-sha256 header.s=dkim header.b=Njgsb6kS
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xd6ho-0001Ov-58; Mon, 14 Dec 2026 09:07:08 -0500
+	id 1xd6o1-0003vz-8B; Mon, 14 Dec 2026 09:13:33 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xd6hi-0001OB-AW
- for qemu-devel@nongnu.org; Mon, 14 Dec 2026 09:07:03 -0500
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+ (Exim 4.90_1) (envelope-from <jean-louis@dupond.be>)
+ id 1xd6nz-0003vj-Jq; Mon, 14 Dec 2026 09:13:31 -0500
+Received: from apollo.dupie.be ([51.159.20.238])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xd6hg-00045D-0C
- for qemu-devel@nongnu.org; Mon, 14 Dec 2026 09:07:02 -0500
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BEDk4lF2297944
- for <qemu-devel@nongnu.org>; Mon, 14 Dec 2026 14:06:58 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- RRSAWVGVviexeBVLWAxX4BmVRGvVISThBnF/deBR2js=; b=WN+IgvANO4o/KWoj
- ac5ZGrQjkYsL9w92R6fbiM2/jepKqAul8Cn4Ihn13/Hz9fVDbh8gU0c3rdFON9ZC
- a9o3lGbsEl8rwhnD5F7FrzlVKgOkEZ2tO518msYvdXyoq58k7xT1x1b2WKpkuUr4
- nSQzR4dusew93BLDOkcRSpU4MP1hUwJ0wAhxCL2AflThzsc7waB5AGnm3GRAcq+X
- 4CexccQ4eSFQ8RJzEDnUqaQPQrGECS+BvVCOfvdXroLdHeTP7okVH8TejbMWbvQh
- SPXu9d8LaNeQqmCidEeZ8ldOWIiHHTHL0DoAR9Y1xxKQdGHfUNHe6FHnG1my6Jfl
- 05BLAg==
-Received: from mail-ua1-f70.google.com (mail-ua1-f70.google.com
- [209.85.222.70])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjdnu91g4-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Mon, 14 Dec 2026 14:06:57 +0000 (GMT)
-Received: by mail-ua1-f70.google.com with SMTP id
- a1e0cc1a2514c-99077a0be0bso612121241.2
- for <qemu-devel@nongnu.org>; Mon, 14 Dec 2026 06:06:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797257217; x=1797862017; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=RRSAWVGVviexeBVLWAxX4BmVRGvVISThBnF/deBR2js=;
- b=VXqx2LNdQr0KtPTiWDXy0Py1GL81dTl0lu5LCRrDN5wUZa4prFhquV+WaoE3IqXctP
- J5Wse2x0GxX+ORKu1K+55tnt1YN+aXudKMU2syRgP2wI3k0ma3yTfudXlR8w3Hwv+9Fv
- MAkQQOIvNNxc+rgViONSdAZDYqp4fusnPcKVvvQnNnAAWu2rJv57EJlZheFO0+fjew5M
- 7a2lv4m+u4C/cKbGzdyvyiWi78KOkcKqGlz+2OM3TY3UHuXnQpgXq7sI39xU0Ihdfy4Q
- Gie9rjB+XcZDCjZL5wbP4+gzmzWUDnwcDtzNuwlUuEh+yoSopDhEzaVIWKLdpYwNlL5v
- Qnsg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797257217; x=1797862017;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=RRSAWVGVviexeBVLWAxX4BmVRGvVISThBnF/deBR2js=;
- b=gn8+EGw418z9Vo+EXOthpJtdfZ3L5zjE867dffcswJwgQlHj16scjMdVAPWIgaYd8z
- nRNcuLSbV8lML5XsBM+jRq6R9aolePhEUkz2boaxlwhIcd0kIX5IL5NcdCPcn1XclpQi
- sha9k2D8MNz1OZEnB1SBT8rpdEXRZ9Ts1V/+UWSBSWhTZl8DhhjJF4Y7+UAxTGF4vzvW
- pghHgbZ9xgEJ3o7MXgYRChBaeSp7Bm0enYWOcXlzPS1N2ePgn1wyEzsXBrlnERgKwqGN
- 9En10FotzBisDgpPdQaQrQdYFDyZAFdyH/kDwqYIZlw2Tfs/KL+HzlElHaRGpAfK6YMp
- h4+w==
-X-Forwarded-Encrypted: i=1;
- AL+hErH/D2JmVMsKa+ByWbdQD8Qj5tFdZ1NLHslo12jc/Z40wTvDNgPABrUAx6H8EelAzpCgDqcOF7tnlQYH@nongnu.org
-X-Gm-Message-State: AB4q+uGwMFXXILoP+JY2iQ2RIMQyfTfbvGvEa7XmOSsc+8xfYHz4AZA2
- T9lHbSl5etMozfS9OVZ80PuAKnRw9r1LOE2lBY9bUzIlBegReVAr+kgtwdTOqA8L0KCHOgl26mf
- v3M9d6uPB5rT/3k1X8Fqqvd/mCWo5v1AqJTmwykO3FvXYhqS2kZQEoF6gfw==
-X-Gm-Gg: AZFdTZfY27mEGwN5Uki2rfq3wJYAEaanoEipc3QVQS4noQH79IuizgXX1w2JHdVoQ5G
- tS9eZxPwVn94y4MudX4s+V39klfpMeZeQkWVX5P3GswWpDhkrpd9Zfuaom/XD/Tn4ZEGWmilWvA
- VvH0otEjKQZkCTN51Sz+Cr6KPUg/aK2RqVHrND5UfZEF74kvP/pg7UUdrnMgt9bWcOv9W9uVEIS
- 5g8r9R7BFSdhAKAZul4wjhnc/QbvsEwvSdAkO3uioITZ60+p4EArWMyxEtQdSaSb227rqhq/2lt
- OQj+iKFoGy77KMcvEB6AVWg7cFfl9Rjcmz7b3JaB5J+fNZfOyfq6UKsXuN3cxH2MXZgvednAoF+
- gHSWSdbuFe1Rzh65OR90LJlOMLUBtxVO4spZr6mM5EVoMhWGaXrYOImmWU/P3WGKap7BW27ODIk
- DFa3lZR2yeJplQCoVm4DsbPhLR119RAJBWC9Fb4r5x
-X-Received: by 2002:a05:6102:5090:b0:7d0:3ed0:c61d with SMTP id
- ada2fe7eead31-7db8dc6f5cdmr2687723137.2.1797257217229; 
- Mon, 14 Dec 2026 06:06:57 -0800 (PST)
-X-Received: by 2002:a05:6102:5090:b0:7d0:3ed0:c61d with SMTP id
- ada2fe7eead31-7db8dc6f5cdmr2687643137.2.1797257216587; 
- Mon, 14 Dec 2026 06:06:56 -0800 (PST)
-Received: from [192.168.68.102] (189-68-253-95.dsl.telesp.net.br.
- [189.68.253.95]) by smtp.gmail.com with ESMTPSA id
- 6a1803df08f44-92407c6e648sm36282276d6.38.2026.12.14.06.06.54
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 14 Dec 2026 06:06:56 -0800 (PST)
-Message-ID: <aa7b80f0-b55f-480a-ae8a-d97d0b4cec79@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 11:06:52 -0300
+ (Exim 4.90_1) (envelope-from <jean-louis@dupond.be>)
+ id 1xd6nv-0007xV-5k; Mon, 14 Dec 2026 09:13:31 -0500
+Received: from [IPV6:2a02:a03f:faf8:2701:d5d4:b41a:3175:be85] (unknown
+ [IPv6:2a02:a03f:faf8:2701:d5d4:b41a:3175:be85])
+ by apollo.dupie.be (Postfix) with ESMTPSA id 953AE1520F17;
+ Mon, 14 Dec 2026 15:13:24 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dupond.be; s=dkim;
+ t=1797257604;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=VlGVVPewIP9LKx5ly6U6FSaZewY/YWEr9lWEHupTAmA=;
+ b=Njgsb6kSzn8ixWXLLz/wLvZKer4MRqkR8XogUGqD6mPBDg/YuYYsmSDquMMRYhoPCf8O/g
+ h8gUo16LYqcKoAMHbAe3wV9/EOEAC0gjoj2Q8fdc2eUgyplLPUvBGAbBtwmAxgjhqJnQG7
+ p/poWQiKRXe9YCT2TEvDlg62uizZX4zlU064nOUBZzVV95F/rz87bHBbxoKyR3JB7HBWZV
+ TU6o7/xBDTIaKYJixy2lusRN+NIBqskJFwUc/MkI5feLIS7QHmB3jHy6BgUVoQ0bejay98
+ mFGtWDB17wwgzh7MMYFI8xZfpO8hWLgc65R4DJazikyIf2DC02uTSyUOOcDk2g==
+Content-Type: multipart/alternative;
+ boundary="------------odwadVnvbvXrqOSKElq0jkUf"
+Message-ID: <04ccc411-1437-4f24-8a7f-5b7aae228ede@dupond.be>
+Date: Mon, 14 Dec 2026 15:13:24 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 04/12] target/riscv/tcg/pmp.c: mask WARL zero bits in
- pmpaddr_csr_write()
-To: Alistair <alistair@alistair23.me>, qemu-devel@nongnu.org
-Cc: qemu-riscv@nongnu.org, alistair.francis@wdc.com, liwei1518@gmail.com,
- zhiwei_liu@linux.alibaba.com, chao.liu@processmission.com,
- Palmer Dabbelt <palmer@dabbelt.com>
-References: <20261210000118.1212-1-daniel.barboza@oss.qualcomm.com>
- <20261210000118.1212-5-daniel.barboza@oss.qualcomm.com>
- <ce5f333a4ce6ffef08e68ab212dd5ddbed04cd49.camel@alistair23.me>
-From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <ce5f333a4ce6ffef08e68ab212dd5ddbed04cd49.camel@alistair23.me>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA1NiBTYWx0ZWRfX8tLFr7gkBckS
- hJtmhftt2UYm8nxJru8OlT/eFjvHBXIbSLSXjIXAfOeUD0fZocFwBkhdKnA5lyp5pdK/N9T9x3d
- vE5OHRVRzUiCe2e3YxH5Gqn7Ui9OPwWHwqiudPUXjA60+fFScToqljbqJPtF0suoEU4d6cg+zXV
- djpD3i6egCJigao+ygA8S8YSUibXiYZiwFkgipyQIj8Ff+NLXOGs86s2sse9zOMBKy256pusS00
- zL/pL2YV+6OLDLN/zdF9I9CfguQktVSCFXUAXmYu1BU7Mk1bFNy7JqozoppucFWoL8JzKamZfpW
- jrjIlxVjjbIVdiQnouXyGFOl1SkvUxKFgGNfBFUaQFST7LSdjQfgIagnlQto5bN/uHjC0PySIUT
- HoqJAYWByfHpC33UJW3ViDavhPgYIWBDUxv21VY90gWlYgbsnHbZMCmDsioFXqmCgdjp4lpHLQ0
- 6dUqDibfdNvT4WzM+/A==
-X-Authority-Analysis: v=2.4 cv=KqzYSmWN c=1 sm=1 tr=0 ts=6b1ff802 cx=c_pps
- a=R6oCqFB+Yf/t2GF8e0/dFg==:117 a=NtVUOMCVa3bbQ7DgozQNHA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=p0WdMEafAAAA:8 a=EUspDBNiAAAA:8 a=PGuG28YGNuxEFHM5MagA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=TD8TdBvy0hsOASGTdmB-:22
-X-Proofpoint-ORIG-GUID: J4GooVqaiV_5TId_3ir5kazvqnhiPQuu
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA1NiBTYWx0ZWRfX9iQJ3lifz0LI
- HvXaXEWIce+WbuutumD762pgSMIJqUz4W3+qMlljEiX3lG/MuFdSW/g5XgEbMpANiBmfAytlKZZ
- plwKwARlFR6y7l2Mp+XR3yJKxQGonL4=
-X-Proofpoint-GUID: J4GooVqaiV_5TId_3ir5kazvqnhiPQuu
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 suspectscore=0 phishscore=0 impostorscore=0 priorityscore=1501
- bulkscore=0 lowpriorityscore=0 clxscore=1015 malwarescore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140056
-Received-SPF: pass client-ip=205.220.180.131;
- envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+Subject: Re: [PATCH v2 2/3] block: support measure for commit
+To: Kevin Wolf <kwolf@redhat.com>
+Cc: qemu-devel@nongnu.org,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ John Snow <jsnow@redhat.com>,
+ Vladimir Sementsov-Ogievskiy <vsementsov@yandex-team.ru>,
+ Hanna Reitz <hreitz@redhat.com>, Fiona Ebner <f.ebner@proxmox.com>,
+ qemu-block@nongnu.org
+References: <20260915140444.1223798-1-jean-louis@dupond.be>
+ <20260915140444.1223798-3-jean-louis@dupond.be> <auTqyiE15f9XdGOP@redhat.com>
+Content-Language: en-US, en-GB, nl-BE
+From: Jean-Louis Dupond <jean-louis@dupond.be>
+In-Reply-To: <auTqyiE15f9XdGOP@redhat.com>
+Received-SPF: pass client-ip=51.159.20.238; envelope-from=jean-louis@dupond.be;
+ helo=apollo.dupie.be
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, HTML_MESSAGE=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -156,175 +71,882 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-19.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
 	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+This is a multi-part message in MIME format.
+--------------odwadVnvbvXrqOSKElq0jkUf
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
 
-On 12/10/2026 1:17 AM, Alistair wrote:
-> On Wed, 2026-12-09 at 21:01 -0300, Daniel Henrique Barboza wrote:
->> We're not ignoring the WARL zero bits 63:54 from PMPADDR registers.
->> Filter them out right at the start of the function to avoid using
->> these
->> bits in the address calculation algorithm later on.
+On 30/10/2026 20:06, Kevin Wolf wrote:
+> Am 15.09.2026 um 16:04 hat Jean-Louis Dupond geschrieben:
+>> Add a new option to qemu-img measure to specify the base node you want
+>> to merge the image into.
+>> This will open all the images between top and base, and calculate the
+>> size required for merging this layer into the base image.
 >>
->> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4965
->> Fixes: 65c5b75c38b3 ("RISC-V Physical Memory Protection")
->> Signed-off-by: Daniel Henrique Barboza
->> <daniel.barboza@oss.qualcomm.com>
->> ---
->>   target/riscv/tcg/pmp.c                    | 18 +++++-
->>   tests/tcg/riscv64/system/meson.build      |  5 ++
->>   tests/tcg/riscv64/test-pmpaddr-reserved.S | 72
->> +++++++++++++++++++++++
->>   3 files changed, 94 insertions(+), 1 deletion(-)
->>   create mode 100644 tests/tcg/riscv64/test-pmpaddr-reserved.S
+>> Also modify the calculation so it takes into account the
+>> discard-no-unref setting of the base image.
+>> If discard-no-unref is enabled on the base, discarded blocks in the
+>> layers above the base will not free clusters in the base image, but will
+>> only mark them ZERO.
 >>
->> diff --git a/target/riscv/tcg/pmp.c b/target/riscv/tcg/pmp.c
->> index cdcdea64d8..b41ba9cc35 100644
->> --- a/target/riscv/tcg/pmp.c
->> +++ b/target/riscv/tcg/pmp.c
->> @@ -599,10 +599,26 @@ target_ulong pmpcfg_csr_read(CPURISCVState
->> *env, uint32_t reg_index)
->>   void pmpaddr_csr_write(CPURISCVState *env, uint32_t addr_index,
->>                          target_ulong val)
->>   {
->> -    trace_pmpaddr_csr_write(env->mhartid, addr_index, val);
-> 
-> I do feel like we should trace the original value that is actually
-> written
-
-Fair enough.  I'll keep the trace in its original place.  Thanks,
-
-Daniel
-
-> 
-> Alistair
-> 
->>       bool is_next_cfg_tor = false;
->>       uint8_t pmp_regions = riscv_cpu_cfg(env)->pmp_regions;
+>> [1]:https://gitlab.com/qemu-project/qemu/-/issues/2369
+>>
+>> Signed-off-by: Jean-Louis Dupond<jean-louis@dupond.be>
+> I think we need to make it clearer what this interface is for, because
+> specifying a base file doesn't immediately make me think of committing
+> to that base file. 'qemu-img convert' has a -B option that specifies a
+> base file, and the meaning there would be that any data that can already
+> be read from the base file is_not_ written to the output file.
+What about just a long-arg like '--commit-base' ?
+>> diff --git a/block.c b/block.c
+>> index 9763137d8c..acc77777ed 100644
+>> --- a/block.c
+>> +++ b/block.c
+>> @@ -6091,7 +6091,8 @@ int64_t coroutine_fn bdrv_co_get_allocated_file_size(BlockDriverState *bs)
+>>    * If an error occurs the @errp pointer is set.
+>>    */
+>>   BlockMeasureInfo *bdrv_measure(BlockDriver *drv, QemuOpts *opts,
+>> -                               BlockDriverState *in_bs, Error **errp)
+>> +                               BlockDriverState *in_bs,
+>> +                               BlockDriverState *base_bs, Error **errp)
+>>   {
+>>       IO_CODE();
+>>       if (!drv->bdrv_measure) {
+>> @@ -6100,7 +6101,7 @@ BlockMeasureInfo *bdrv_measure(BlockDriver *drv, QemuOpts *opts,
+>>           return NULL;
+>>       }
 >>   
->> +     /*
->> +      * For RV64, bits 54-63 of the address registers
->> +      * PMPAADDR(0-63) is a WARL zero field (priv spec,
->> +      * section "Physical Memory Protection CSRs").
->> +      *
->> +      * Similar to what we're doing in pmpaddr_csr_read() we need to
->> +      * check for TARGET_RISCV64 to avoid compiler warnings with
->> +      * the target_ulong 'val' being a 32 bit variable.
->> +      */
->> +#ifdef TARGET_RISCV64
->> +    if (riscv_cpu_mxl(env) == MXL_RV64) {
->> +        val &= PMPADDR_RV64_RWMASK;
->> +    }
->> +#endif
->> +
->> +    trace_pmpaddr_csr_write(env->mhartid, addr_index, val);
->> +
->>       if (addr_index < pmp_regions) {
->>           if (env->pmp_state.pmp[addr_index].addr_reg == val) {
->>               /* no change */
->> diff --git a/tests/tcg/riscv64/system/meson.build
->> b/tests/tcg/riscv64/system/meson.build
->> index 44b6994281..3eec2cc6d0 100644
->> --- a/tests/tcg/riscv64/system/meson.build
->> +++ b/tests/tcg/riscv64/system/meson.build
->> @@ -186,6 +186,11 @@ tests += {
->>       'cflags': cflags,
->>       'qemu_args': ['-cpu', 'max', qemu_args],
->>     },
->> +
->> +  'test-pmpaddr-reserved.S': {
->> +    'cflags': cflags,
->> +    'qemu_args': ['-cpu', 'max', qemu_args],
->> +  },
->>   }
+>> -    return drv->bdrv_measure(opts, in_bs, errp);
+>> +    return drv->bdrv_measure(opts, in_bs, base_bs, errp);
+>>   }
 >>   
->>   if 'qemu-system-riscv64' in emulators
->> diff --git a/tests/tcg/riscv64/test-pmpaddr-reserved.S
->> b/tests/tcg/riscv64/test-pmpaddr-reserved.S
->> new file mode 100644
->> index 0000000000..d71ec95f4d
->> --- /dev/null
->> +++ b/tests/tcg/riscv64/test-pmpaddr-reserved.S
->> @@ -0,0 +1,72 @@
->> +/*
->> + * Test if reserved pmpaddr bits are zero on read and write.
->> + *
->> + * Copyright (c) Qualcomm Technologies, Inc. and/or its
->> subsidiaries.
->> + * SPDX-License-Identifier: GPL-2.0-or-later
->> + */
+>>   /**
+>> diff --git a/block/crypto.c b/block/crypto.c
+>> index 36abb7af46..e0236b3382 100644
+>> --- a/block/crypto.c
+>> +++ b/block/crypto.c
+>> @@ -634,6 +634,7 @@ block_crypto_co_getlength(BlockDriverState *bs)
+>>   
+>>   static BlockMeasureInfo *block_crypto_measure(QemuOpts *opts,
+>>                                                 BlockDriverState *in_bs,
+>> +                                              BlockDriverState *base_bs,
+>>                                                 Error **errp)
+>>   {
+>>       g_autoptr(QCryptoBlockCreateOptions) create_opts = NULL;
+>> diff --git a/block/qcow2.c b/block/qcow2.c
+>> index 7292dd036c..ee9c815830 100644
+>> --- a/block/qcow2.c
+>> +++ b/block/qcow2.c
+>> @@ -5225,7 +5225,7 @@ static coroutine_fn GRAPH_RDLOCK int qcow2_co_flush_to_os(BlockDriverState *bs)
+>>   }
+>>   
+>>   static BlockMeasureInfo *qcow2_measure(QemuOpts *opts, BlockDriverState *in_bs,
+>> -                                       Error **errp)
+>> +                                       BlockDriverState *base_bs, Error **errp)
+>>   {
+>>       Error *local_err = NULL;
+>>       BlockMeasureInfo *info;
+>> @@ -5241,6 +5241,7 @@ static BlockMeasureInfo *qcow2_measure(QemuOpts *opts, BlockDriverState *in_bs,
+>>       bool has_backing_file;
+>>       bool has_luks;
+>>       bool extended_l2;
+>> +    bool base_discard_no_unref = false;
+>>       size_t l2e_size;
+>>   
+>>       /* Parse image creation options */
+>> @@ -5321,6 +5322,13 @@ static BlockMeasureInfo *qcow2_measure(QemuOpts *opts, BlockDriverState *in_bs,
+>>               goto err;
+>>           }
+>>   
+>> +        if (base_bs && base_bs->drv &&
+>> +            !strcmp(base_bs->drv->format_name, "qcow2")) {
+>> +            BDRVQcow2State *base_s = base_bs->opaque;
 >> +
->> +.option norvc
->> +	.text
->> +	.global _start
+>> +            base_discard_no_unref = base_s->discard_no_unref;
+>> +        }
+> The driver check should be base_bs->drv == &bdrv_qcow2.
+>
+> But more importantly, this is the only case that actually makes sense
+> because the output file_is_ the base image. If the base image actually
+> has a different format than the driver than runs bdrv_measuer(), the
+> result is garbage.
+>
+> So how about fixing 'qemu-img measure' to forbid this case (i.e.
+> specifying the base automatically takes the driver from the base and
+> it's incompatible with specifying an output format) and just asserting
+> it here like this:
+>
+>      if (base_bs) {
+>          BDRVQcow2State *base_s = base_bs->opaque;
+>          assert(base_bs->drv == &bdrv_qcow2);
+>
+>          base_discard_no_unref = base_s->discard_no_unref;
+>      }
+Yep, I'll add this indeed. Better then returning garbage.
+>>           virtual_size = ROUND_UP(ssize, cluster_size);
+>>   
+>>           if (has_backing_file) {
+>> @@ -5336,8 +5344,10 @@ static BlockMeasureInfo *qcow2_measure(QemuOpts *opts, BlockDriverState *in_bs,
+>>   
+>>               for (offset = 0; offset < ssize; offset += pnum) {
+>>                   int ret;
+>> +                int retp = 0;
+>> +                bool count = false;
+>>   
+>> -                ret = bdrv_block_status_above(in_bs, NULL, offset,
+>> +                ret = bdrv_block_status_above(in_bs, base_bs, offset,
+>>                                                 ssize - offset, &pnum, NULL,
+>>                                                 NULL);
+>>                   if (ret < 0) {
+>> @@ -5346,15 +5356,67 @@ static BlockMeasureInfo *qcow2_measure(QemuOpts *opts, BlockDriverState *in_bs,
+>>                       goto err;
+>>                   }
+>>   
+>> -                if (ret & BDRV_BLOCK_ZERO) {
+>> +                if (ret & BDRV_BLOCK_ZERO && !base_bs) {
+>>                       /* Skip zero regions (safe with no backing file) */
+>> -                } else if ((ret & (BDRV_BLOCK_DATA | BDRV_BLOCK_ALLOCATED)) ==
+>> -                           (BDRV_BLOCK_DATA | BDRV_BLOCK_ALLOCATED)) {
+>> -                    /* Extend pnum to end of cluster for next iteration */
+>> -                    pnum = ROUND_UP(offset + pnum, cluster_size) - offset;
+>> -
+>> -                    /* Count clusters we've seen */
+>> -                    required += offset % cluster_size + pnum;
+>> +                } else {
+>> +                    /*
+>> +                     * If there is a base image in the chain, query its
+>> +                     * allocation status for this region so we can decide
+>> +                     * whether the cluster survives a commit into the base.
+>> +                     */
+>> +                    if (base_bs) {
+>> +                        int64_t pnum_base = 0;
+>> +                        retp = bdrv_block_status(base_bs, offset,
+>> +                                            ssize - offset, &pnum_base, NULL,
+>> +                                            NULL);
+>> +                        if (retp < 0) {
+>> +                            error_setg_errno(&local_err, -retp,
+>> +                                    "Unable to get block status of the base");
+>> +                            goto err;
+>> +                        }
+>> +                        /*
+>> +                         * If the base contiguous block is smaller,
+>> +                         * use that pnum, so the next iteration starts with
+>> +                         * the smallest offset.
+>> +                         */
+>> +                        if (pnum_base > 0 && pnum_base < pnum) {
+>> +                            pnum = pnum_base;
+>> +                        }
+>> +                    }
 >> +
->> +_start:
->> +	lla	t0, trap
->> +	csrw	mtvec, t0
->> +
->> +	la	x8, dpage
->> +
->> +        /* A=TOR, RWX */
->> +	li	t0, 0x0f
->> +	csrw	pmpcfg0, t0
->> +	srli	x9, x8, 2
->> +
->> +	/* Reserved bits [63:54].  */
->> +	li	t0, 0xffc0000000000000
->> +	or	x9, x9, t0
->> +	csrw	pmpaddr0, x9
->> +
->> +	csrr	t1, pmpaddr0
->> +	and	t1, t1, t0
->> +	bnez	t1, _fail
->> +
->> +	li	a0, 0
->> +	j	_exit
->> +
->> +_fail:
->> +	li	a0, 1
->> +	j	_exit
->> +
->> +trap:
->> +	# Any trap is a fail code 1
->> +	li	a0, 1
->> +
->> +# Exit code in a0
->> +_exit:
->> +	lla	a1, semiargs
->> +	li	t0, 0x20026	# ADP_Stopped_ApplicationExit
->> +	sd	t0, 0(a1)
->> +	sd	a0, 8(a1)
->> +	li	a0, 0x20	# TARGET_SYS_EXIT_EXTENDED
->> +
->> +	# Semihosting call sequence
->> +	.balign	16
->> +	slli	zero, zero, 0x1f
->> +	ebreak
->> +	srai	zero, zero, 0x7
->> +	j	.
->> +
->> +	.data
->> +
->> +	.balign	64
->> +cbo_step:
->> +	.word 0
->> +buffer:
->> +	.fill 64, 1, 0xa5
->> +
->> +	.balign	16
->> +semiargs:
->> +	.space	16
->> +
->> +	.p2align 12
->> +dpage:
->> +	.fill 4096, 1, 0x5a
+>> +                    if ((ret & (BDRV_BLOCK_DATA | BDRV_BLOCK_ALLOCATED)) ==
+>> +                        (BDRV_BLOCK_DATA | BDRV_BLOCK_ALLOCATED)) {
+> Doesn't BDRV_BLOCK_DATA automatically imply BDRV_BLOCK_ALLOCATED?
+It does indeed ...
+>> +                        /* The overlay has its own data here; it is written. */
+>> +                        count = true;
+>> +                    } else if (base_discard_no_unref) {
+>> +                        /*
+>> +                         * With discard-no-unref enabled on the base, clusters
+>> +                         * allocated in the base keep their reference when the
+>> +                         * overlay is committed (discarded clusters are only
+>> +                         * marked zero), so count any cluster that has a valid
+>> +                         * offset in the base.
+>> +                         */
+>> +                        count = (retp & BDRV_BLOCK_OFFSET_VALID) != 0;
+> This condition seems wrong. Encrypted clusters don't have a valid
+> offset, but they still need to be counted.
+I didn't know this encrypted clusters detail.
+So this is indeed wrong then.
+>
+> Isn't the correct condition BDRV_BLOCK_DATA like above, just for retp
+> instead of ret?
+But also BDRV_BLOCK_OFFSET_VALID, as ZERO blocks with an offset are not 
+freed when using discard-no-unref.
+>
+>> +                    } else {
+>> +                        /*
+>> +                         * Without discard-no-unref, committing the overlay
+>> +                         * frees the base clusters that the overlay discards
+>> +                         * (the overlay marks them zero). Every other cluster
+>> +                         * that is allocated in the base is retained, so count
+>> +                         * it unless the overlay zeroes it out.
+>> +                         */
+>> +                        count = (retp & BDRV_BLOCK_ALLOCATED) &&
+>> +                                !((ret & BDRV_BLOCK_ALLOCATED) &&
+>> +                                  (ret & BDRV_BLOCK_ZERO));
+> BDRV_BLOCK_ALLOCATED doesn't mean that it uses space, it could already
+> be a zero cluster. I think you want to check BDRV_BLOCK_DATA here again.
+>
+> For the second half of the condition, BDRV_BLOCK_ZERO should imply
+> BDRV_BLOCK_ALLOCATED.
+We need (BDRV_BLOCK_DATA | BDRV_BLOCK_OFFSET_VALID) without BDRV_BLOCK_ZERO.
+This as we need to take into account ZERO_ALLOC clusters.
 
+>> +                    }
+>> +
+>> +                    if (count) {
+>> +                        /* Extend pnum to end of cluster for next iteration */
+>> +                        pnum = ROUND_UP(offset + pnum, cluster_size) - offset;
+>> +
+>> +                        /* Count clusters we've seen */
+>> +                        required += offset % cluster_size + pnum;
+>> +                    }
+>>                   }
+>>               }
+>>           }
+>> diff --git a/block/raw-format.c b/block/raw-format.c
+>> index a57c2922d5..8efa86c8b0 100644
+>> --- a/block/raw-format.c
+>> +++ b/block/raw-format.c
+>> @@ -369,7 +369,7 @@ raw_co_getlength(BlockDriverState *bs)
+>>   }
+>>   
+>>   static BlockMeasureInfo *raw_measure(QemuOpts *opts, BlockDriverState *in_bs,
+>> -                                     Error **errp)
+>> +                                     BlockDriverState *base_bs, Error **errp)
+>>   {
+>>       BlockMeasureInfo *info;
+>>       int64_t required;
+>> diff --git a/docs/tools/qemu-img.rst b/docs/tools/qemu-img.rst
+>> index b0c798b77a..3d9052c4bb 100644
+>> --- a/docs/tools/qemu-img.rst
+>> +++ b/docs/tools/qemu-img.rst
+>> @@ -632,7 +632,7 @@ Command description:
+>>     For more information, consult ``include/block/block.h`` in QEMU's
+>>     source code.
+>>   
+>> -.. option:: measure [--output=OFMT] [-O OUTPUT_FMT] [-o OPTIONS] [--size N | [--object OBJECTDEF] [--image-opts] [-f FMT] [-l SNAPSHOT_PARAM] FILENAME]
+>> +.. option:: measure [--output=OFMT] [-O OUTPUT_FMT] [-o OPTIONS] [-b BASE] [--size N | [--object OBJECTDEF] [--image-opts] [-f FMT] [-l SNAPSHOT_PARAM] FILENAME]
+>>   
+>>     Calculate the file size required for a new image.  This information
+>>     can be used to size logical volumes or SAN LUNs appropriately for
+>> @@ -649,6 +649,13 @@ Command description:
+>>   
+>>     A snapshot in an existing image can be specified using*SNAPSHOT_PARAM*.
+>>   
+>> +  If*BASE* is given, open the backing chain of*FILENAME* up to and
+>> +  including the image*BASE*, and calculate the file size that*BASE*
+>> +  will occupy after*FILENAME* is committed into it (i.e. the size of
+>> +  the merged image).  This is different from the default behaviour,
+>> +  which calculates the size of a standalone copy of*FILENAME*.
+>> +*BASE* has to be part of the backing chain of*FILENAME*.
+>> +
+>>     The following fields are reported:
+>>   
+>>     ::
+>> diff --git a/include/block/block-io.h b/include/block/block-io.h
+>> index d34d846bb2..c0abd646d0 100644
+>> --- a/include/block/block-io.h
+>> +++ b/include/block/block-io.h
+>> @@ -92,7 +92,8 @@ int64_t co_wrapper_bdrv_rdlock
+>>   bdrv_get_allocated_file_size(BlockDriverState *bs);
+>>   
+>>   BlockMeasureInfo *bdrv_measure(BlockDriver *drv, QemuOpts *opts,
+>> -                               BlockDriverState *in_bs, Error **errp);
+>> +                               BlockDriverState *in_bs,
+>> +                               BlockDriverState *base_bs, Error **errp);
+>>   
+>>   int coroutine_fn GRAPH_RDLOCK
+>>   bdrv_co_delete_file(BlockDriverState *bs, Error **errp);
+>> diff --git a/include/block/block_int-common.h b/include/block/block_int-common.h
+>> index 147c08155f..b99b1a7d7d 100644
+>> --- a/include/block/block_int-common.h
+>> +++ b/include/block/block_int-common.h
+>> @@ -731,7 +731,7 @@ struct BlockDriver {
+>>           BlockDriverState *bs);
+>>   
+>>       BlockMeasureInfo *(*bdrv_measure)(QemuOpts *opts, BlockDriverState *in_bs,
+>> -                                      Error **errp);
+>> +                                      BlockDriverState *base_bs, Error **errp);
+>>   
+>>       int coroutine_fn GRAPH_RDLOCK_PTR (*bdrv_co_pwritev_compressed)(
+>>           BlockDriverState *bs, int64_t offset, int64_t bytes,
+>> diff --git a/qemu-img-cmds.hx b/qemu-img-cmds.hx
+>> index 6bc8265cfb..f3f5c63773 100644
+>> --- a/qemu-img-cmds.hx
+>> +++ b/qemu-img-cmds.hx
+>> @@ -78,9 +78,9 @@ SRST
+>>   ERST
+>>   
+>>   DEF("measure", img_measure,
+>> -"measure [--output=ofmt] [-O output_fmt] [-o options] [--size N | [--object objectdef] [--image-opts] [-f fmt] [-l snapshot_param] filename]")
+>> +"measure [--output=ofmt] [-O output_fmt] [-o options] [--size N | [--object objectdef] [--image-opts] [-f fmt] [-l snapshot_param] [-b base] filename]")
+>>   SRST
+>> -.. option:: measure [--output=OFMT] [-O OUTPUT_FMT] [-o OPTIONS] [--size N | [--object OBJECTDEF] [--image-opts] [-f FMT] [-l SNAPSHOT_PARAM] FILENAME]
+>> +.. option:: measure [--output=OFMT] [-O OUTPUT_FMT] [-o OPTIONS] [--size N | [--object OBJECTDEF] [--image-opts] [-f FMT] [-l SNAPSHOT_PARAM] [-b BASE] FILENAME]
+>>   ERST
+>>   
+>>   DEF("snapshot", img_snapshot,
+>> diff --git a/qemu-img.c b/qemu-img.c
+>> index 2f63d31141..0567067ec2 100644
+>> --- a/qemu-img.c
+>> +++ b/qemu-img.c
+>> @@ -5694,6 +5694,7 @@ static int img_measure(const img_cmd_t *ccmd, int argc, char **argv)
+>>       BlockBackend *in_blk = NULL;
+>>       BlockDriver *drv;
+>>       const char *filename = NULL;
+>> +    const char *base_filename = NULL;
+>>       const char *fmt = NULL;
+>>       const char *out_fmt = "raw";
+>>       char *options = NULL;
+>> @@ -5705,6 +5706,7 @@ static int img_measure(const img_cmd_t *ccmd, int argc, char **argv)
+>>       QemuOptsList *create_opts = NULL;
+>>       bool image_opts = false;
+>>       int64_t img_size = -1;
+>> +    BlockDriverState *base_bs = NULL;
+>>       BlockMeasureInfo *info = NULL;
+>>       Error *local_err = NULL;
+>>       int ret = 1;
+>> @@ -5717,6 +5719,7 @@ static int img_measure(const img_cmd_t *ccmd, int argc, char **argv)
+>>           {"image-opts", no_argument, 0, OPTION_IMAGE_OPTS},
+>>           {"source-image-opts", no_argument, 0, OPTION_IMAGE_OPTS}, /* img_convert */
+>>           {"snapshot", required_argument, 0, 'l'},
+>> +        {"base", required_argument, 0, 'b'},
+>>           {"target-format", required_argument, 0, 'O'},
+>>           {"target-format-options", required_argument, 0, 'o'}, /* img_convert */
+>>           {"options", required_argument, 0, 'o'},
+>> @@ -5727,11 +5730,11 @@ static int img_measure(const img_cmd_t *ccmd, int argc, char **argv)
+>>           {0, 0, 0, 0}
+>>       };
+>>   
+>> -    while ((c = getopt_long(argc, argv, "hf:l:O:o:Us:",
+>> +    while ((c = getopt_long(argc, argv, "hf:l:b:O:o:Us:",
+>>                               long_options, NULL)) != -1) {
+>>           switch (c) {
+>>           case 'h':
+>> -            cmd_help(ccmd, "[-f FMT|--image-opts] [-l SNAPSHOT]\n"
+>> +            cmd_help(ccmd, "[-f FMT|--image-opts] [-l SNAPSHOT] [-b BASE]\n"
+>>   "       [-O TARGET_FMT] [-o TARGET_FMT_OPTS] [--output human|json]\n"
+>>   "       [--object OBJDEF] (--size SIZE | FILE)\n"
+>>   ,
+>> @@ -5742,6 +5745,8 @@ static int img_measure(const img_cmd_t *ccmd, int argc, char **argv)
+>>   "     instead of a file name (incompatible with --format)\n"
+>>   "  -l, --snapshot SNAPSHOT\n"
+>>   "     use this snapshot in FILE as source\n"
+>> +"  -b, --base BASE\n"
+>> +"     open FILE backing chain up to BASE (inclusive)\n"
+> This is technically true in the common case (it isn't for --image-opts),
+> but an irrelevant implementation detail that doesn't tell anything about
+> what you'd use it for.
+>
+> This should say something about measuring the size of BASE after
+> committing FILE to it.
+>
+> As I said above, --base could also have a different meaning, so we might
+> think of a more descriptive name like --commit-base. Not sure what a
+> good short option name for it would be - maybe it doesn't even need one.
+See above, dropped the short option name.
+>
+>>   "  -O, --target-format TARGET_FMT\n"
+>>   "     desired target/output image format (default: raw)\n"
+>>   "  -o TARGET_FMT_OPTS\n"
+> Kevin
+Jean-Louis
+--------------odwadVnvbvXrqOSKElq0jkUf
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  </head>
+  <body>
+    <p><br>
+    </p>
+    <div class="moz-cite-prefix">On 30/10/2026 20:06, Kevin Wolf wrote:<br>
+    </div>
+    <blockquote type="cite" cite="mid:auTqyiE15f9XdGOP@redhat.com">
+      <div class="moz-text-plain" wrap="true" graphical-quote="true"
+        style="font-family: -moz-fixed; font-size: 12px;"
+        lang="x-western">
+        <pre wrap="" class="moz-quote-pre">Am 15.09.2026 um 16:04 hat Jean-Louis Dupond geschrieben:
+</pre>
+        <blockquote type="cite" style="color: #007cff;">
+          <pre wrap="" class="moz-quote-pre">Add a new option to qemu-img measure to specify the base node you want
+to merge the image into.
+This will open all the images between top and base, and calculate the
+size required for merging this layer into the base image.
+
+Also modify the calculation so it takes into account the
+discard-no-unref setting of the base image.
+If discard-no-unref is enabled on the base, discarded blocks in the
+layers above the base will not free clusters in the base image, but will
+only mark them ZERO.
+
+[1]: <a class="moz-txt-link-freetext"
+          href="https://gitlab.com/qemu-project/qemu/-/issues/2369"
+          moz-do-not-send="true">https://gitlab.com/qemu-project/qemu/-/issues/2369</a>
+
+Signed-off-by: Jean-Louis Dupond <a class="moz-txt-link-rfc2396E"
+          href="mailto:jean-louis@dupond.be" moz-do-not-send="true">&lt;jean-louis@dupond.be&gt;</a>
+</pre>
+        </blockquote>
+        <pre wrap="" class="moz-quote-pre">I think we need to make it clearer what this interface is for, because
+specifying a base file doesn't immediately make me think of committing
+to that base file. 'qemu-img convert' has a -B option that specifies a
+base file, and the meaning there would be that any data that can already
+be read from the base file is <span class="moz-txt-underscore"><span
+        class="moz-txt-tag">_</span>not<span class="moz-txt-tag">_</span></span> written to the output file.
+</pre>
+      </div>
+    </blockquote>
+    What about just a long-arg like '--commit-base' ?
+    <blockquote type="cite" cite="mid:auTqyiE15f9XdGOP@redhat.com">
+      <div class="moz-text-plain" wrap="true" graphical-quote="true"
+        style="font-family: -moz-fixed; font-size: 12px;"
+        lang="x-western">
+        <pre wrap="" class="moz-quote-pre">
+</pre>
+        <blockquote type="cite" style="color: #007cff;">
+          <pre wrap="" class="moz-quote-pre">diff --git a/block.c b/block.c
+index 9763137d8c..acc77777ed 100644
+--- a/block.c
++++ b/block.c
+@@ -6091,7 +6091,8 @@ int64_t coroutine_fn bdrv_co_get_allocated_file_size(BlockDriverState *bs)
+  * If an error occurs the @errp pointer is set.
+  */
+ BlockMeasureInfo *bdrv_measure(BlockDriver *drv, QemuOpts *opts,
+-                               BlockDriverState *in_bs, Error **errp)
++                               BlockDriverState *in_bs,
++                               BlockDriverState *base_bs, Error **errp)
+ {
+     IO_CODE();
+     if (!drv-&gt;bdrv_measure) {
+@@ -6100,7 +6101,7 @@ BlockMeasureInfo *bdrv_measure(BlockDriver *drv, QemuOpts *opts,
+         return NULL;
+     }
+ 
+-    return drv-&gt;bdrv_measure(opts, in_bs, errp);
++    return drv-&gt;bdrv_measure(opts, in_bs, base_bs, errp);
+ }
+ 
+ /**
+diff --git a/block/crypto.c b/block/crypto.c
+index 36abb7af46..e0236b3382 100644
+--- a/block/crypto.c
++++ b/block/crypto.c
+@@ -634,6 +634,7 @@ block_crypto_co_getlength(BlockDriverState *bs)
+ 
+ static BlockMeasureInfo *block_crypto_measure(QemuOpts *opts,
+                                               BlockDriverState *in_bs,
++                                              BlockDriverState *base_bs,
+                                               Error **errp)
+ {
+     g_autoptr(QCryptoBlockCreateOptions) create_opts = NULL;
+diff --git a/block/qcow2.c b/block/qcow2.c
+index 7292dd036c..ee9c815830 100644
+--- a/block/qcow2.c
++++ b/block/qcow2.c
+@@ -5225,7 +5225,7 @@ static coroutine_fn GRAPH_RDLOCK int qcow2_co_flush_to_os(BlockDriverState *bs)
+ }
+ 
+ static BlockMeasureInfo *qcow2_measure(QemuOpts *opts, BlockDriverState *in_bs,
+-                                       Error **errp)
++                                       BlockDriverState *base_bs, Error **errp)
+ {
+     Error *local_err = NULL;
+     BlockMeasureInfo *info;
+@@ -5241,6 +5241,7 @@ static BlockMeasureInfo *qcow2_measure(QemuOpts *opts, BlockDriverState *in_bs,
+     bool has_backing_file;
+     bool has_luks;
+     bool extended_l2;
++    bool base_discard_no_unref = false;
+     size_t l2e_size;
+ 
+     /* Parse image creation options */
+@@ -5321,6 +5322,13 @@ static BlockMeasureInfo *qcow2_measure(QemuOpts *opts, BlockDriverState *in_bs,
+             goto err;
+         }
+ 
++        if (base_bs &amp;&amp; base_bs-&gt;drv &amp;&amp;
++            !strcmp(base_bs-&gt;drv-&gt;format_name, "qcow2")) {
++            BDRVQcow2State *base_s = base_bs-&gt;opaque;
++
++            base_discard_no_unref = base_s-&gt;discard_no_unref;
++        }
+</pre>
+        </blockquote>
+        <pre wrap="" class="moz-quote-pre">The driver check should be base_bs-&gt;drv == &amp;bdrv_qcow2.
+
+But more importantly, this is the only case that actually makes sense
+because the output file <span class="moz-txt-underscore"><span
+        class="moz-txt-tag">_</span>is<span class="moz-txt-tag">_</span></span> the base image. If the base image actually
+has a different format than the driver than runs bdrv_measuer(), the
+result is garbage.
+
+So how about fixing 'qemu-img measure' to forbid this case (i.e.
+specifying the base automatically takes the driver from the base and
+it's incompatible with specifying an output format) and just asserting
+it here like this:
+
+    if (base_bs) {
+        BDRVQcow2State *base_s = base_bs-&gt;opaque;
+        assert(base_bs-&gt;drv == &amp;bdrv_qcow2);
+
+        base_discard_no_unref = base_s-&gt;discard_no_unref;
+    }
+</pre>
+      </div>
+    </blockquote>
+    Yep, I'll add this indeed. Better then returning garbage.
+    <blockquote type="cite" cite="mid:auTqyiE15f9XdGOP@redhat.com">
+      <div class="moz-text-plain" wrap="true" graphical-quote="true"
+        style="font-family: -moz-fixed; font-size: 12px;"
+        lang="x-western">
+        <pre wrap="" class="moz-quote-pre">
+</pre>
+        <blockquote type="cite" style="color: #007cff;">
+          <pre wrap="" class="moz-quote-pre">         virtual_size = ROUND_UP(ssize, cluster_size);
+ 
+         if (has_backing_file) {
+@@ -5336,8 +5344,10 @@ static BlockMeasureInfo *qcow2_measure(QemuOpts *opts, BlockDriverState *in_bs,
+ 
+             for (offset = 0; offset &lt; ssize; offset += pnum) {
+                 int ret;
++                int retp = 0;
++                bool count = false;
+ 
+-                ret = bdrv_block_status_above(in_bs, NULL, offset,
++                ret = bdrv_block_status_above(in_bs, base_bs, offset,
+                                               ssize - offset, &amp;pnum, NULL,
+                                               NULL);
+                 if (ret &lt; 0) {
+@@ -5346,15 +5356,67 @@ static BlockMeasureInfo *qcow2_measure(QemuOpts *opts, BlockDriverState *in_bs,
+                     goto err;
+                 }
+ 
+-                if (ret &amp; BDRV_BLOCK_ZERO) {
++                if (ret &amp; BDRV_BLOCK_ZERO &amp;&amp; !base_bs) {
+                     /* Skip zero regions (safe with no backing file) */
+-                } else if ((ret &amp; (BDRV_BLOCK_DATA | BDRV_BLOCK_ALLOCATED)) ==
+-                           (BDRV_BLOCK_DATA | BDRV_BLOCK_ALLOCATED)) {
+-                    /* Extend pnum to end of cluster for next iteration */
+-                    pnum = ROUND_UP(offset + pnum, cluster_size) - offset;
+-
+-                    /* Count clusters we've seen */
+-                    required += offset % cluster_size + pnum;
++                } else {
++                    /*
++                     * If there is a base image in the chain, query its
++                     * allocation status for this region so we can decide
++                     * whether the cluster survives a commit into the base.
++                     */
++                    if (base_bs) {
++                        int64_t pnum_base = 0;
++                        retp = bdrv_block_status(base_bs, offset,
++                                            ssize - offset, &amp;pnum_base, NULL,
++                                            NULL);
++                        if (retp &lt; 0) {
++                            error_setg_errno(&amp;local_err, -retp,
++                                    "Unable to get block status of the base");
++                            goto err;
++                        }
++                        /*
++                         * If the base contiguous block is smaller,
++                         * use that pnum, so the next iteration starts with
++                         * the smallest offset.
++                         */
++                        if (pnum_base &gt; 0 &amp;&amp; pnum_base &lt; pnum) {
++                            pnum = pnum_base;
++                        }
++                    }
++
++                    if ((ret &amp; (BDRV_BLOCK_DATA | BDRV_BLOCK_ALLOCATED)) ==
++                        (BDRV_BLOCK_DATA | BDRV_BLOCK_ALLOCATED)) {
+</pre>
+        </blockquote>
+        <pre wrap="" class="moz-quote-pre">Doesn't BDRV_BLOCK_DATA automatically imply BDRV_BLOCK_ALLOCATED?
+</pre>
+      </div>
+    </blockquote>
+    It does indeed ...
+    <blockquote type="cite" cite="mid:auTqyiE15f9XdGOP@redhat.com">
+      <div class="moz-text-plain" wrap="true" graphical-quote="true"
+        style="font-family: -moz-fixed; font-size: 12px;"
+        lang="x-western">
+        <pre wrap="" class="moz-quote-pre">
+</pre>
+        <blockquote type="cite" style="color: #007cff;">
+          <pre wrap="" class="moz-quote-pre">+                        /* The overlay has its own data here; it is written. */
++                        count = true;
++                    } else if (base_discard_no_unref) {
++                        /*
++                         * With discard-no-unref enabled on the base, clusters
++                         * allocated in the base keep their reference when the
++                         * overlay is committed (discarded clusters are only
++                         * marked zero), so count any cluster that has a valid
++                         * offset in the base.
++                         */
++                        count = (retp &amp; BDRV_BLOCK_OFFSET_VALID) != 0;
+</pre>
+        </blockquote>
+        <pre wrap="" class="moz-quote-pre">This condition seems wrong. Encrypted clusters don't have a valid
+offset, but they still need to be counted.</pre>
+      </div>
+    </blockquote>
+    I didn't know this encrypted clusters detail.<br>
+    So this is indeed wrong then.
+    <blockquote type="cite" cite="mid:auTqyiE15f9XdGOP@redhat.com">
+      <div class="moz-text-plain" wrap="true" graphical-quote="true"
+        style="font-family: -moz-fixed; font-size: 12px;"
+        lang="x-western">
+        <pre wrap="" class="moz-quote-pre">
+
+Isn't the correct condition BDRV_BLOCK_DATA like above, just for retp
+instead of ret?</pre>
+      </div>
+    </blockquote>
+    But also BDRV_BLOCK_OFFSET_VALID, as ZERO blocks with an offset are
+    not freed when using discard-no-unref.
+    <blockquote type="cite" cite="mid:auTqyiE15f9XdGOP@redhat.com">
+      <div class="moz-text-plain" wrap="true" graphical-quote="true"
+        style="font-family: -moz-fixed; font-size: 12px;"
+        lang="x-western">
+        <pre wrap="" class="moz-quote-pre">
+
+</pre>
+        <blockquote type="cite" style="color: #007cff;">
+          <pre wrap="" class="moz-quote-pre">+                    } else {
++                        /*
++                         * Without discard-no-unref, committing the overlay
++                         * frees the base clusters that the overlay discards
++                         * (the overlay marks them zero). Every other cluster
++                         * that is allocated in the base is retained, so count
++                         * it unless the overlay zeroes it out.
++                         */
++                        count = (retp &amp; BDRV_BLOCK_ALLOCATED) &amp;&amp;
++                                !((ret &amp; BDRV_BLOCK_ALLOCATED) &amp;&amp;
++                                  (ret &amp; BDRV_BLOCK_ZERO));
+</pre>
+        </blockquote>
+        <pre wrap="" class="moz-quote-pre">BDRV_BLOCK_ALLOCATED doesn't mean that it uses space, it could already
+be a zero cluster. I think you want to check BDRV_BLOCK_DATA here again.
+
+For the second half of the condition, BDRV_BLOCK_ZERO should imply
+BDRV_BLOCK_ALLOCATED.
+</pre>
+      </div>
+    </blockquote>
+    We need (BDRV_BLOCK_DATA | BDRV_BLOCK_OFFSET_VALID) without
+    BDRV_BLOCK_ZERO.<br>
+    This as we need to take into account ZERO_ALLOC clusters.<br>
+    <br>
+    <blockquote type="cite" cite="mid:auTqyiE15f9XdGOP@redhat.com">
+      <div class="moz-text-plain" wrap="true" graphical-quote="true"
+        style="font-family: -moz-fixed; font-size: 12px;"
+        lang="x-western">
+        <pre wrap="" class="moz-quote-pre">
+</pre>
+        <blockquote type="cite" style="color: #007cff;">
+          <pre wrap="" class="moz-quote-pre">+                    }
++
++                    if (count) {
++                        /* Extend pnum to end of cluster for next iteration */
++                        pnum = ROUND_UP(offset + pnum, cluster_size) - offset;
++
++                        /* Count clusters we've seen */
++                        required += offset % cluster_size + pnum;
++                    }
+                 }
+             }
+         }
+diff --git a/block/raw-format.c b/block/raw-format.c
+index a57c2922d5..8efa86c8b0 100644
+--- a/block/raw-format.c
++++ b/block/raw-format.c
+@@ -369,7 +369,7 @@ raw_co_getlength(BlockDriverState *bs)
+ }
+ 
+ static BlockMeasureInfo *raw_measure(QemuOpts *opts, BlockDriverState *in_bs,
+-                                     Error **errp)
++                                     BlockDriverState *base_bs, Error **errp)
+ {
+     BlockMeasureInfo *info;
+     int64_t required;
+diff --git a/docs/tools/qemu-img.rst b/docs/tools/qemu-img.rst
+index b0c798b77a..3d9052c4bb 100644
+--- a/docs/tools/qemu-img.rst
++++ b/docs/tools/qemu-img.rst
+@@ -632,7 +632,7 @@ Command description:
+   For more information, consult ``include/block/block.h`` in QEMU's
+   source code.
+ 
+-.. option:: measure [--output=OFMT] [-O OUTPUT_FMT] [-o OPTIONS] [--size N | [--object OBJECTDEF] [--image-opts] [-f FMT] [-l SNAPSHOT_PARAM] FILENAME]
++.. option:: measure [--output=OFMT] [-O OUTPUT_FMT] [-o OPTIONS] [-b BASE] [--size N | [--object OBJECTDEF] [--image-opts] [-f FMT] [-l SNAPSHOT_PARAM] FILENAME]
+ 
+   Calculate the file size required for a new image.  This information
+   can be used to size logical volumes or SAN LUNs appropriately for
+@@ -649,6 +649,13 @@ Command description:
+ 
+   A snapshot in an existing image can be specified using <b
+          class="moz-txt-star"><span class="moz-txt-tag">*</span>SNAPSHOT_PARAM<span
+          class="moz-txt-tag">*</span></b>.
+ 
++  If <b class="moz-txt-star"><span class="moz-txt-tag">*</span>BASE<span
+          class="moz-txt-tag">*</span></b> is given, open the backing chain of <b
+          class="moz-txt-star"><span class="moz-txt-tag">*</span>FILENAME<span
+          class="moz-txt-tag">*</span></b> up to and
++  including the image <b class="moz-txt-star"><span class="moz-txt-tag">*</span>BASE<span
+          class="moz-txt-tag">*</span></b>, and calculate the file size that <b
+          class="moz-txt-star"><span class="moz-txt-tag">*</span>BASE<span
+          class="moz-txt-tag">*</span></b>
++  will occupy after <b class="moz-txt-star"><span class="moz-txt-tag">*</span>FILENAME<span
+          class="moz-txt-tag">*</span></b> is committed into it (i.e. the size of
++  the merged image).  This is different from the default behaviour,
++  which calculates the size of a standalone copy of <b
+          class="moz-txt-star"><span class="moz-txt-tag">*</span>FILENAME<span
+          class="moz-txt-tag">*</span></b>.
++  <b class="moz-txt-star"><span class="moz-txt-tag">*</span>BASE<span
+          class="moz-txt-tag">*</span></b> has to be part of the backing chain of <b
+          class="moz-txt-star"><span class="moz-txt-tag">*</span>FILENAME<span
+          class="moz-txt-tag">*</span></b>.
++
+   The following fields are reported:
+ 
+   ::
+diff --git a/include/block/block-io.h b/include/block/block-io.h
+index d34d846bb2..c0abd646d0 100644
+--- a/include/block/block-io.h
++++ b/include/block/block-io.h
+@@ -92,7 +92,8 @@ int64_t co_wrapper_bdrv_rdlock
+ bdrv_get_allocated_file_size(BlockDriverState *bs);
+ 
+ BlockMeasureInfo *bdrv_measure(BlockDriver *drv, QemuOpts *opts,
+-                               BlockDriverState *in_bs, Error **errp);
++                               BlockDriverState *in_bs,
++                               BlockDriverState *base_bs, Error **errp);
+ 
+ int coroutine_fn GRAPH_RDLOCK
+ bdrv_co_delete_file(BlockDriverState *bs, Error **errp);
+diff --git a/include/block/block_int-common.h b/include/block/block_int-common.h
+index 147c08155f..b99b1a7d7d 100644
+--- a/include/block/block_int-common.h
++++ b/include/block/block_int-common.h
+@@ -731,7 +731,7 @@ struct BlockDriver {
+         BlockDriverState *bs);
+ 
+     BlockMeasureInfo *(*bdrv_measure)(QemuOpts *opts, BlockDriverState *in_bs,
+-                                      Error **errp);
++                                      BlockDriverState *base_bs, Error **errp);
+ 
+     int coroutine_fn GRAPH_RDLOCK_PTR (*bdrv_co_pwritev_compressed)(
+         BlockDriverState *bs, int64_t offset, int64_t bytes,
+diff --git a/qemu-img-cmds.hx b/qemu-img-cmds.hx
+index 6bc8265cfb..f3f5c63773 100644
+--- a/qemu-img-cmds.hx
++++ b/qemu-img-cmds.hx
+@@ -78,9 +78,9 @@ SRST
+ ERST
+ 
+ DEF("measure", img_measure,
+-"measure [--output=ofmt] [-O output_fmt] [-o options] [--size N | [--object objectdef] [--image-opts] [-f fmt] [-l snapshot_param] filename]")
++"measure [--output=ofmt] [-O output_fmt] [-o options] [--size N | [--object objectdef] [--image-opts] [-f fmt] [-l snapshot_param] [-b base] filename]")
+ SRST
+-.. option:: measure [--output=OFMT] [-O OUTPUT_FMT] [-o OPTIONS] [--size N | [--object OBJECTDEF] [--image-opts] [-f FMT] [-l SNAPSHOT_PARAM] FILENAME]
++.. option:: measure [--output=OFMT] [-O OUTPUT_FMT] [-o OPTIONS] [--size N | [--object OBJECTDEF] [--image-opts] [-f FMT] [-l SNAPSHOT_PARAM] [-b BASE] FILENAME]
+ ERST
+ 
+ DEF("snapshot", img_snapshot,
+diff --git a/qemu-img.c b/qemu-img.c
+index 2f63d31141..0567067ec2 100644
+--- a/qemu-img.c
++++ b/qemu-img.c
+@@ -5694,6 +5694,7 @@ static int img_measure(const img_cmd_t *ccmd, int argc, char **argv)
+     BlockBackend *in_blk = NULL;
+     BlockDriver *drv;
+     const char *filename = NULL;
++    const char *base_filename = NULL;
+     const char *fmt = NULL;
+     const char *out_fmt = "raw";
+     char *options = NULL;
+@@ -5705,6 +5706,7 @@ static int img_measure(const img_cmd_t *ccmd, int argc, char **argv)
+     QemuOptsList *create_opts = NULL;
+     bool image_opts = false;
+     int64_t img_size = -1;
++    BlockDriverState *base_bs = NULL;
+     BlockMeasureInfo *info = NULL;
+     Error *local_err = NULL;
+     int ret = 1;
+@@ -5717,6 +5719,7 @@ static int img_measure(const img_cmd_t *ccmd, int argc, char **argv)
+         {"image-opts", no_argument, 0, OPTION_IMAGE_OPTS},
+         {"source-image-opts", no_argument, 0, OPTION_IMAGE_OPTS}, /* img_convert */
+         {"snapshot", required_argument, 0, 'l'},
++        {"base", required_argument, 0, 'b'},
+         {"target-format", required_argument, 0, 'O'},
+         {"target-format-options", required_argument, 0, 'o'}, /* img_convert */
+         {"options", required_argument, 0, 'o'},
+@@ -5727,11 +5730,11 @@ static int img_measure(const img_cmd_t *ccmd, int argc, char **argv)
+         {0, 0, 0, 0}
+     };
+ 
+-    while ((c = getopt_long(argc, argv, "hf:l:O:o:Us:",
++    while ((c = getopt_long(argc, argv, "hf:l:b:O:o:Us:",
+                             long_options, NULL)) != -1) {
+         switch (c) {
+         case 'h':
+-            cmd_help(ccmd, "[-f FMT|--image-opts] [-l SNAPSHOT]\n"
++            cmd_help(ccmd, "[-f FMT|--image-opts] [-l SNAPSHOT] [-b BASE]\n"
+ "       [-O TARGET_FMT] [-o TARGET_FMT_OPTS] [--output human|json]\n"
+ "       [--object OBJDEF] (--size SIZE | FILE)\n"
+ ,
+@@ -5742,6 +5745,8 @@ static int img_measure(const img_cmd_t *ccmd, int argc, char **argv)
+ "     instead of a file name (incompatible with --format)\n"
+ "  -l, --snapshot SNAPSHOT\n"
+ "     use this snapshot in FILE as source\n"
++"  -b, --base BASE\n"
++"     open FILE backing chain up to BASE (inclusive)\n"
+</pre>
+        </blockquote>
+        <pre wrap="" class="moz-quote-pre">This is technically true in the common case (it isn't for --image-opts),
+but an irrelevant implementation detail that doesn't tell anything about
+what you'd use it for.
+
+This should say something about measuring the size of BASE after
+committing FILE to it.
+
+As I said above, --base could also have a different meaning, so we might
+think of a more descriptive name like --commit-base. Not sure what a
+good short option name for it would be - maybe it doesn't even need one.</pre>
+      </div>
+    </blockquote>
+    See above, dropped the short option name.
+    <blockquote type="cite" cite="mid:auTqyiE15f9XdGOP@redhat.com">
+      <div class="moz-text-plain" wrap="true" graphical-quote="true"
+        style="font-family: -moz-fixed; font-size: 12px;"
+        lang="x-western">
+        <pre wrap="" class="moz-quote-pre">
+
+</pre>
+        <blockquote type="cite" style="color: #007cff;">
+          <pre wrap="" class="moz-quote-pre"> "  -O, --target-format TARGET_FMT\n"
+ "     desired target/output image format (default: raw)\n"
+ "  -o TARGET_FMT_OPTS\n"
+</pre>
+        </blockquote>
+        <pre wrap="" class="moz-quote-pre">Kevin</pre>
+      </div>
+    </blockquote>
+    Jean-Louis
+    <blockquote type="cite" cite="mid:auTqyiE15f9XdGOP@redhat.com">
+      <div class="moz-text-plain" wrap="true" graphical-quote="true"
+        style="font-family: -moz-fixed; font-size: 12px;"
+        lang="x-western">
+        <pre wrap="" class="moz-quote-pre">
+</pre>
+      </div>
+    </blockquote>
+  </body>
+</html>
+
+--------------odwadVnvbvXrqOSKElq0jkUf--
 
