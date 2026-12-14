@@ -1,152 +1,131 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0128C606A31D
-	for <qemu-devel@archiver.kernel.org>; Mon, 14 Dec 2026 13:39:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F308606A31D
+	for <qemu-devel@archiver.kernel.org>; Mon, 14 Dec 2026 13:47:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IiwIB9CY;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VTssYpAJ
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Z0ippRDs;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=LnN8d8oI
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xd6Fz-0003PM-SR; Mon, 14 Dec 2026 08:38:23 -0500
+	id 1xd6Od-0006DK-1x; Mon, 14 Dec 2026 08:47:20 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xd6Fx-0003OY-KV
- for qemu-devel@nongnu.org; Mon, 14 Dec 2026 08:38:21 -0500
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+ (Exim 4.90_1) (envelope-from <afishman@redhat.com>)
+ id 1xd6OR-0006CP-M1
+ for qemu-devel@nongnu.org; Mon, 14 Dec 2026 08:47:10 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xd6Ft-0006rb-RR
- for qemu-devel@nongnu.org; Mon, 14 Dec 2026 08:38:21 -0500
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BEBHGM81587276
- for <qemu-devel@nongnu.org>; Mon, 14 Dec 2026 13:38:15 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- hOQ0vv/TqAxjJ4PRsaqJYhXoD6E2MbR8W+QHP7eCDbc=; b=IiwIB9CYiMtqWQFt
- o1mH6Z/NqKq+0PNA5VqQ/qzNZKoCDCstS3pCxQDOo2CC8PhCUFKEPHn5cgHWo932
- EZ6T9jHRuUegZH7SF/dkda+iG4gIbh7IIrvPDfI+6ZLziNvB1pPNo0WwmzqYSIkk
- IlFM2Qx/ruStSNqPW6uV+lU8Kw8XW7o4pzq0Y749jTmWFJYKrUcN1zBs15Vkz1Gl
- GfZhQ60DH2dL+4AYEPbfv0D70S/S6F4dIB1k3l4QBTy78C7Ydb7tONZCMaiQ4A/q
- 4iSVfIi1C8j2jWYHSImxhyHKl5HytcxsOPEcAX3SnOi2nL2OiA18HfIKvdVcr90e
- oZuB/w==
-Received: from mail-vs1-f71.google.com (mail-vs1-f71.google.com
- [209.85.217.71])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jje988rke-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Mon, 14 Dec 2026 13:38:15 +0000 (GMT)
-Received: by mail-vs1-f71.google.com with SMTP id
- ada2fe7eead31-7d2cba05824so2869272137.1
- for <qemu-devel@nongnu.org>; Mon, 14 Dec 2026 05:38:15 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <afishman@redhat.com>)
+ id 1xd6OP-00080G-Ka
+ for qemu-devel@nongnu.org; Mon, 14 Dec 2026 08:47:07 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1797256023;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=XECoMKGN/YEZ4w5DT3Zr/4USr0yc1CqjrC6F6abuTLw=;
+ b=Z0ippRDsV8yrwDmUk76i3rkRRxMI65Al65iRZl9qYc28XqceY6pmQirpg4tDsBTxZxeNUp
+ 9myQC+AK9QNJgEInlBjvFguYVywfnd4TePlrxGUKXehvJNnTeOwPew4mRR8Bs2u1qqvCbo
+ we2j++AJqYDmWg6+hWjLIqyuDQESZxU=
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com
+ [209.85.160.200]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-205-Yd6s4-OPO56ufx2ORin0EQ-1; Mon, 14 Dec 2026 13:47:01 +0000
+X-MC-Unique: Yd6s4-OPO56ufx2ORin0EQ-1
+X-Mimecast-MFC-AGG-ID: Yd6s4-OPO56ufx2ORin0EQ_1797256021
+Received: by mail-qt1-f200.google.com with SMTP id
+ d75a77b69052e-55effa881b1so18217521cf.0
+ for <qemu-devel@nongnu.org>; Mon, 14 Dec 2026 05:47:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797256021; cv=none;
+ d=google.com; s=arc-20260327;
+ b=m/LSWpCCy0bxgpLQg7xWkpBfz04aNrCc9USQ/4VY5Wb3O1oIzVWPi1BrnNYLJLreXk
+ +YLcKomY1RWb9mOjhAwXo0BqfX3lJbiqX0MQjKLwMDmVUJ4nhfIwGfu/YSvIQN/G4kzM
+ PJ6KJIFGG2EXZaWpQ5N07C7jEgc/Prap8536MaHnwOx6j5rL8HsrWADR0IcaedZz/Iiy
+ 4t+cxajiRyt4ypW5qLCshDAjcn6dfznyaRlA40ahRVvLc4D+YttOP+ZdJjZJ048QnCJ3
+ 7fyq0xWGtlOeVuqprQjd3jMX+T50pKvn9Y1+mp2C7L/rcMyBNKNU+NlSKDC0PcLMq6GA
+ AvyQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=XECoMKGN/YEZ4w5DT3Zr/4USr0yc1CqjrC6F6abuTLw=;
+ fh=1YJdE++u4EtLkyylK+7VxIQmF1yUSj4tdavDF2fCkxY=;
+ b=WYkIucAcCgvUaORXu/fe14NhJdikMXwO8H/wJrpVem5xr+5z8sxMVQXWlqcBJdAXSP
+ rChiE64Waw1Q1+IBGK5gIGY29XXUMaExZphO/i0wwU7d+pC8CK0e2lF58MPIDhkQEQCJ
+ 4KyrqdnbDfmj+ktwfuxAvf4Wzu3EXnFtZgf8gZPsoldJb6jg7nVAKcYdShGXzn7HK03f
+ DwFAlsms2oKAoJbH2rmFt64+oyRJP+a8VAl5lT5l3cZAlNBFSX7MTBNT7veFS1eOM2P1
+ 0gcYSjeStodBXseMBc5QjsxpnhktG/Y3JxL51SiwE60qGr7N+rSbILM4QMbCWnqjG1Ky
+ TUzg==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797255494; x=1797860294; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:from:references
- :cc:to:content-language:subject:user-agent:mime-version:date
- :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=hOQ0vv/TqAxjJ4PRsaqJYhXoD6E2MbR8W+QHP7eCDbc=;
- b=VTssYpAJICLflxePFmRqjjOmhfEnnEjg3wEir8bLip9XJsd2cweIHgxXEMIyMK0Q7x
- Zrf/nP00Jg924WW/zLKw3a1V3mfta1sdoKe83tToS6MOQwDPtN6sn3uc4yK0WL+LCMM5
- 1XByJqs84Y473UgLCLjiQVZoURa80XD6lBFvzo1dvyvW3Q0yjW/g8E8LZO+M9mV+ik2z
- oWPABu19l3RbFch9udxQZ2sEXOIqLiBeI9gsLXwVO/TXuGj/smb9FgVtGMo80Dz1gnHE
- tHCiH+hZsFKo7LEQ3GPiLacsdpbkLOET8N5iHakGiEynllVEKydIvx7Kg22YQDbPVA5Y
- ePgw==
+ d=redhat.com; s=google; t=1797256021; x=1797860821; darn=nongnu.org;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=XECoMKGN/YEZ4w5DT3Zr/4USr0yc1CqjrC6F6abuTLw=;
+ b=LnN8d8oIOfAPLgViexFoUnVbqpCfce7S0Vlcv4d+NlYRdtXFF2gxboHBP8icWswvBv
+ THXmQZ4uctAJRdIxlnsVvxQOII9WSXRkY6QB8nCkXdWbCYQ85LcSVQESpIvuCJwkRpkW
+ lf7+hR033a3OiFc/3A+yIeBQAq+yb+JwZlHa/E0qFu4CGSsFSRUJ1DOXFWsB3FSNgWpm
+ p4rw1bCl23YruKNOF4TBKji/XL4CZUGODS37YyzyTgLZlJY+ObccldX7SmEUszunw0Na
+ Eug4edtl1D74fiW9b8n/lGCA2Puir8K+0Lf7lndmjXXcmCnT2DQMpGEW8r0f30+bCjSE
+ kI4A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797255494; x=1797860294;
- h=content-transfer-encoding:content-type:in-reply-to:from:references
- :cc:to:content-language:subject:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=hOQ0vv/TqAxjJ4PRsaqJYhXoD6E2MbR8W+QHP7eCDbc=;
- b=Cg2mbiXKph4LeVRpHnfySUCNT5NMYONSL/10JWh9WSlUDp0VAHwKoVxTQbYaTHw2MQ
- G8bEU84bU4t7liNCh4Gtdfo4Dx8mUHNq5XNI9073r66tQ0T9sZdEn0TK0c73wX16yTkw
- yBWLp2xgjP8U0KV7TYLR+CP3AtMGdqn3MSuCpKwsgvsr4uqbNKffvjFsbuhgbBADx+3p
- lTgk06+WCqByvRJz8KU7f5ltG5tCoXJa3/KesanDmg4laWYD+nLSNAvi5MkQjXyg65Jo
- /PH7Fd/Pn1SDhzGF3ZFXFqpwnSKBtwGYoZPrvxAD6u0UEL7ki3wkJLEvVfSe8SD5omd9
- JdfQ==
-X-Gm-Message-State: AB4q+uHri3g266xkhWFZxUl2lO1z6gzeI407IAY7lASXmESAItKg6hQI
- L7YVRA9zijWBVMFt1qNiurhcw9UG1j+ZmYFZpO3OeDAPDLkRWAUVmAp7h/UGUFmMZmDbHgotKME
- 8Og00sSJzmOHX27z+Lu9uSIc0rvdVA62Vw/uCz8JrJjdE+/iz5FRyhJYM0A==
-X-Gm-Gg: AZFdTZfSsFUWPAuz1tF2NA8On9sYcZ4vZ5CJ5v6gzIpW1F4XcoaTcrR2qDplDMu+itW
- lnRjWiuPd0EVohPjAJb/la+1F0RhOXCMQxovhRWdtQW2uEqQXuItVzAYM8PGBRkH4TTDxQP7vtC
- dSqfiik27DTCMY1apilYP60GOCoFlA47vohcPFc9z1tQdSNuPb8J2yCX3Z2oM4OOAB20N9eqQ0t
- auEcruXumkvA7GBhvi809OHxJDSn0H5YebCEWq+XtYUCTJlXh7IpuYGZamWQbTF6ZFRQdTQ4KuU
- tjhyP+Las5O7PyAdxIiBy6M1eCQXzjCS8h9OJnxx2RTMrOHRMbdLQIwAKfBTAYiQNSeWU3Ady7H
- AXbEotkZCl9bSvHWmhQOdg4dtH1+m8kFW8sJ5ODSPhheaMbfYHh7ZGW5FFwGyeW2+efzWhIAFOD
- eaLMHtB6EUQty/1cPVjA==
-X-Received: by 2002:a05:6102:358d:b0:7db:19e5:c9fb with SMTP id
- ada2fe7eead31-7db8e14ac76mr3489451137.17.1797255494294; 
- Mon, 14 Dec 2026 05:38:14 -0800 (PST)
-X-Received: by 2002:a05:6102:358d:b0:7db:19e5:c9fb with SMTP id
- ada2fe7eead31-7db8e14ac76mr3489430137.17.1797255493771; 
- Mon, 14 Dec 2026 05:38:13 -0800 (PST)
-Received: from [192.168.69.207] (pmd666.hd.free.fr. [82.67.153.177])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e64c20941asm10283606f8f.12.2026.12.14.05.38.11
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 14 Dec 2026 05:38:13 -0800 (PST)
-Message-ID: <6a4fb8a4-3264-45e0-ad46-876b4c94ea1f@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 14:38:11 +0100
+ d=1e100.net; s=20260707; t=1797256021; x=1797860821;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=XECoMKGN/YEZ4w5DT3Zr/4USr0yc1CqjrC6F6abuTLw=;
+ b=PZyaK/d4vyDJ1seL5OchycHrSGXgu539Ej2yDNkq9lXq/1GaApndsWJK2+bxRWkaiT
+ 6J21aEN2CW6paZ1gslh4QqldpdqmInCWqg8zQmFKR7gnZTZLosZVOT5QexVSFEi0FceP
+ svpAxSQl6d65FdgAvtMkObTEQAIhLrVl8EZnpD1nbCTmSJhXYFsl/RLQChq5+WYZm65H
+ HjgknL6diHCC+1MwcT54xu8NuCeQ4mEoUNxCJ3Ph8/gUZNya5DtE0Xbfv78dI9zHC1ty
+ L6p/iGKjS0M3bQpzNS0K+H3NQVdGIl8Rm08z7rtAXrkXQxQjvUfHEi/Uz8hf0ccaz6bp
+ KFyA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFWPsQclh+jL06XKVeUBS6aET/WnBCF4e67x6/9eW2Zlk6zfLgQSo4t/cND5MnBMS1iZHnD4ygKpdmu@nongnu.org
+X-Gm-Message-State: APuU4Z9Cd1OvAP4ifwzyMqymmuBFZy9WdDHnEHcSo8fXRudEhxOcnOqj
+ zZKkR1ijPCT2XjfXzt7vNTnMn0QWZZvUu6C7qwStb9o/8OqnYM3QmRutyMI+qE7C06fBHhSimeJ
+ Kxc0FccuvcOKCFUIJKH085czU+/PV+pnE/gMm9vPRnp1yVI6QWiQHblbz34BA1qUvQDwFffOkup
+ v7Z+i9ArDhlJL+Ehu+GWsYXHnEkDSDbPv/vhXNs+pEIg==
+X-Gm-Gg: AZFdTZet8hG8HhSX7ja+QGjOIF+Rdu7JmuR7rDNiNgOPVnDTznpGHrvf3fXcgSuSy3q
+ lDfPwcCERnOsj+D6Kw45vWyESgt2r8xDNmOY/F3Gj22oW+kIyfVmileBmBPATcxNHN25xujTK0G
+ o4DQR/cyuQg3ne70BeoZ/PUKKEt/P2I/XkA0zEd2a/oDP8sCI+Arrs20aYyFLu8tlOpVwWH7K93
+ secn8+CbXvDxMY3C7+lP4EdtTcHCjOrHOTd8hhmdP2Uig==
+X-Received: by 2002:a05:622a:5814:b0:560:26b2:8705 with SMTP id
+ d75a77b69052e-56026b2889fmr27259961cf.75.1797256020822; 
+ Mon, 14 Dec 2026 05:47:00 -0800 (PST)
+X-Received: by 2002:a05:622a:5814:b0:560:26b2:8705 with SMTP id
+ d75a77b69052e-56026b2889fmr27259661cf.75.1797256020285; Mon, 14 Dec 2026
+ 05:47:00 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] hw/pci-host/uninorth: Initialise AGP and internal PCI
- regions
-Content-Language: en-US
-To: BALATON Zoltan <balaton@eik.bme.hu>,
- Peter Maydell <peter.maydell@linaro.org>
-Cc: qemu-devel@nongnu.org, qemu-ppc@nongnu.org,
- Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>, qemu-stable@nongnu.org
-References: <20261214110519.52206-1-philmd@oss.qualcomm.com>
- <CAFEAcA8PHb2Y1ZxLQYq8ywpWDWD2hdf-WANsvRkQj-ffur+2kw@mail.gmail.com>
- <b6764327-84f1-45a6-8830-945ad6ef8b28@oss.qualcomm.com>
- <33afe20f-794c-4d04-98c2-cf28a9808d1f@oss.qualcomm.com>
- <CAFEAcA_OUBx7qQqOm5biBN=KwGzoeiNBO5STLh22ztfdPtb6ZA@mail.gmail.com>
- <9ad71907-7f8e-1696-d9c2-02233b84f463@eik.bme.hu>
-From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-In-Reply-To: <9ad71907-7f8e-1696-d9c2-02233b84f463@eik.bme.hu>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=b9gncdGx c=1 sm=1 tr=0 ts=6b1ff147 cx=c_pps
- a=P2rfLEam3zuxRRdjJWA2cw==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=p0WdMEafAAAA:8 a=EUspDBNiAAAA:8 a=EYtjImIfvBSH5mCr-nwA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=ODZdjJIeia2B_SHc_B0f:22
-X-Proofpoint-GUID: vz45tI3FLbPbbleVcSLFDpBfn0HxGZYK
-X-Proofpoint-ORIG-GUID: vz45tI3FLbPbbleVcSLFDpBfn0HxGZYK
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA1MyBTYWx0ZWRfX8gAm1UqYZbfN
- HDnshk7XqpCivrxWeoXAByN+u5TjnIwX730k5BH197J3y2VSQm3zkf8x+ZVvQyKb48Vuh36TmvW
- jBhV8qpu05dFg/xmgu2t/Gtag0j03dr2rg7xWwN5L2ZBTDGizi4onKWkluH3IdQJtLKJjRVitWd
- dAaT55oObTKypLqCT/U3mlH7XtJcIjrUVfYnufQ5fhQ1Q+DboKxMUqqk5ygsaAfJZXt/E/HR1ry
- 3OIFvjHOm1K4Cmyr8K59gZW8C9z0z9Of8jOcw7SCyB6YVfJQ68fa+LRsn1TJfLVKqYgTWmG6PBf
- Q98lLv9BWBsd/EFk6ZmH19TfFAqPsl66C5afbqnip9qwUoLKM3VXxh4YTkIlhMFipc1hY+l1AH0
- qCuD4FqnQr4DDKTXsHwkgBRa2GKNgS3Thrb4QHcEZafpuzI7ZOLfPbW8WuOwvn5teYlWmGm1VeO
- 58Z5XmHWB6/RRmmruIA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA1MyBTYWx0ZWRfXx5cgiHVvHSKV
- 8wllivvqaLlP9IuaT9WONj9dzviEzEQO3f0bV29AbQ86UG0mI8i/XcjvEvAfiVk5tFO3e7u5J55
- LfPI6LNs2ErOt9g8BjoHNxvmrTcwxx4=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_03,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 adultscore=0 bulkscore=0 spamscore=0 clxscore=1015
- lowpriorityscore=0 malwarescore=0 priorityscore=1501 impostorscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612140053
-Received-SPF: pass client-ip=205.220.168.131;
- envelope-from=philmd@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+References: <20261214105030.94251-1-afishman@redhat.com>
+ <20261214055418-mutt-send-email-mst@kernel.org>
+ <CAFEAcA_MeOUcB3D5y7CijsZx=sAjE74=XZ5ZMDxAOGJityg8vg@mail.gmail.com>
+ <20261214061309-mutt-send-email-mst@kernel.org>
+ <CAGqnWRabd1icGHdQ1R2YUhpwSZ4t-nhPgbYo+=6WB0YDxJJBOA@mail.gmail.com>
+ <20261214063004-mutt-send-email-mst@kernel.org>
+In-Reply-To: <20261214063004-mutt-send-email-mst@kernel.org>
+From: Alex Fishman <afishman@redhat.com>
+Date: Mon, 14 Dec 2026 15:46:48 +0200
+X-Gm-Features: Aa3M54pos0ZINKZJN3obZHDadjCd_ZUAf0nXcORY3i76dWZQMDMdfmFnkHVbtU8
+Message-ID: <CAGqnWRYgEzJfHjxnVWiJaRz+KvPr6APmaimX=b_MtQmHADO7Xw@mail.gmail.com>
+Subject: Re: [PATCH v2] virtio-pci: add a PCIe Device Serial Number (DSN)
+To: "Michael S. Tsirkin" <mst@redhat.com>
+Cc: Peter Maydell <peter.maydell@linaro.org>, qemu-devel@nongnu.org, 
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+Content-Type: multipart/alternative; boundary="000000000000a8f53d0662984601"
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=afishman@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -43
+X-Spam_score: -4.4
+X-Spam_bar: ----
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.583,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001,
+ RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -158,78 +137,131 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	HTML_MESSAGE,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 14/12/26 14:12, BALATON Zoltan wrote:
-> On Mon, 14 Dec 2026, Peter Maydell wrote:
->> On Mon, 14 Dec 2026 at 12:00, Philippe Mathieu-Daudé
->> <philmd@oss.qualcomm.com> wrote:
->>>
->>> On 14/12/26 12:49, Philippe Mathieu-DaudÃ© wrote:
->>>> On 14/12/26 12:08, Peter Maydell wrote:
->>>>> On Mon, 14 Dec 2026 at 11:06, Philippe Mathieu-Daudé
->>>>> <philmd@oss.qualcomm.com> wrote:
->>>>>>
->>>>>> The AGP and internal host bridges pass their pci_mmio and pci_io
->>>>>> regions to pci_register_root_bus() without initialising them, so
->>>>>> mapping anything on either bus (PCI bridge, device BAR) crashes.
->>>>>> Initialise them as the main host does.
->>>>>>
->>>>>>    $ qemu-system-ppc -M mac99 \
->>>>>>      -nodefaults -display none -S -monitor none \
->>>>>>      -device pci-bridge,chassis_nr=1,bus=pci.1
->>>>>>    Segmentation fault: 11
->>>>>
->>>>> Does this mean PCI has been completely broken on this machine type
->>>>> for years, or do simple uses of PCI devices work by luck?
->>>>
->>>> Board devices and -devices work when using the main bus (no 'bus='),
->>>> the problem is when specifying AGP or internal bus, IIUC it has always
->>>> be broken (since v3.0.0).
->>>>
->>>> Reading further, my patch only prevents the SEGV but the devices remain
->>>> unusable as the CPU can not reach the BARs.
->>>
->>> OpenBIOS only uses the config registers at 0xf2800000 (the main bus)
->>> and never probes pci.0 / pci.1, so I'd classify this bugfix as a QEMU\
->>> CLI one, not trying to implement something nobody will ever use.
->>>
->>> We could report GUEST_UNIMP in by replacing the I/O config space
->>> handler (pci_host_data_le_ops), checking for AGP/internal bus and
->>> warn otherwise call pci_host_data_le_ops.write.
->>
->> If the buses on the real hardware aren't something you can
->> plug devices into (I guess "internal bus" at least suggests
->> maybe that's true), are they candidates for using qbus_mark_full()
->> to ensure the user doesn't try to plug something into them ?
-> 
-> On real machine AFAIK the internal PCI bus has the on-board ethernet or 
-> some other built-in devices, the AGP bus is the AGP port where usually a 
-> display board is connected and the main PCI is the PCI slots on the 
-> motherboard (behind a PCI bridge from the internal bus if I remember 
-> correctly). QEMU only emulates the main PCI bus without the bridge (it 
-> used to have the bridge but the device model was incomplete and 
-> dropped). As it is emulated today works with OpenBIOS but not with the 
-> original board firmware because of the missing bridge and different 
-> numbering of buses. I think people already fixed that using LLMs 
-> recently so probably there are working implementations somewhere off- 
-> tree in a fork already but I haven't followed those efforts. Marking the 
-> not emulated buses full likely would fix the segfault and may be the 
-> simplest fix for now.
+--000000000000a8f53d0662984601
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-I assigned GitLab issue 5178 so those more familiar with this device
-can work on a fix:
-https://gitlab.com/qemu-project/qemu/-/work_items/5178
+Regarding the name, Michael actually suggested it. I'm open to changing it
+if there's a consensus.
+Other names are shorter: "x-pcie-pm-no-soft-reset" is an example in the
+same block.
 
-I'll keep this patch locally until it is fixed because otherwise I'm
-getting qtest failure in a distinct branch.
+-Alex
 
-Thanks for the feedbacks,
+On Mon, Dec 14, 2026 at 1:30=E2=80=AFPM Michael S. Tsirkin <mst@redhat.com>=
+ wrote:
 
-Phil.
+> On Mon, Dec 14, 2026 at 01:18:49PM +0200, Alex Fishman wrote:
+> > I'll change it back to 0. I think it's clearer that way because it's an
+> u64
+> > number.
+> > What do you think?
+>
+> Right.
+>
+> > On Mon, Dec 14, 2026 at 1:14=E2=80=AFPM Michael S. Tsirkin <mst@redhat.=
+com>
+> wrote:
+> >
+> >     On Mon, Dec 14, 2026 at 11:06:03AM +0000, Peter Maydell wrote:
+> >     > On Mon, 14 Dec 2026 at 11:00, Michael S. Tsirkin <mst@redhat.com>
+> wrote:
+> >     > >
+> >     > > On Mon, Dec 14, 2026 at 12:49:26PM +0200, Alex Fishman wrote:
+> >     > > >
+> >     > > > +#define UI64_NULL (~0ULL)
+> >     >
+> >     > > I thought we have this in the common header. I checked and we
+> don't.
+> >     > > Either move this to a common header or just stick to 0.
+> >     > > Either fine by me.
+> >     >
+> >     > Is the name a standard one for PCI or something? It seems
+> >     > very misleading to me, given that it isn't actually the
+> >     > integer version of a NULL pointer value (which would be zero).
+> >     >
+> >     > -- PMM
+> >
+> >     CXL uses it for some reason. But I agree, it was a bad idea
+> >     there, too.
+> >
+> >     --
+> >     MST
+> >
+> >
+>
+>
+
+--000000000000a8f53d0662984601
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div>Regarding the name, Michael actually suggested it. I&=
+#39;m open to changing it if there&#39;s a consensus.</div><div>Other=C2=A0=
+names are shorter: &quot;x-pcie-pm-no-soft-reset&quot; is an example in the=
+ same block.<span style=3D"color:rgb(165,214,255);background-color:rgb(18,1=
+9,20);font-family:Menlo,Monaco,&quot;Courier New&quot;,monospace;font-size:=
+12px;white-space:pre"></span></div><div><br></div><div>-Alex</div><br><div =
+class=3D"gmail_quote gmail_quote_container"><div dir=3D"ltr" class=3D"gmail=
+_attr">On Mon, Dec 14, 2026 at 1:30=E2=80=AFPM Michael S. Tsirkin &lt;<a hr=
+ef=3D"mailto:mst@redhat.com">mst@redhat.com</a>&gt; wrote:<br></div><blockq=
+uote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1p=
+x solid rgb(204,204,204);padding-left:1ex">On Mon, Dec 14, 2026 at 01:18:49=
+PM +0200, Alex Fishman wrote:<br>
+&gt; I&#39;ll change it back to 0. I think it&#39;s clearer that way becaus=
+e it&#39;s=C2=A0an u64<br>
+&gt; number.<br>
+&gt; What do you think?<br>
+<br>
+Right.<br>
+<br>
+&gt; On Mon, Dec 14, 2026 at 1:14=E2=80=AFPM Michael S. Tsirkin &lt;<a href=
+=3D"mailto:mst@redhat.com" target=3D"_blank">mst@redhat.com</a>&gt; wrote:<=
+br>
+&gt; <br>
+&gt;=C2=A0 =C2=A0 =C2=A0On Mon, Dec 14, 2026 at 11:06:03AM +0000, Peter May=
+dell wrote:<br>
+&gt;=C2=A0 =C2=A0 =C2=A0&gt; On Mon, 14 Dec 2026 at 11:00, Michael S. Tsirk=
+in &lt;<a href=3D"mailto:mst@redhat.com" target=3D"_blank">mst@redhat.com</=
+a>&gt; wrote:<br>
+&gt;=C2=A0 =C2=A0 =C2=A0&gt; &gt;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0&gt; &gt; On Mon, Dec 14, 2026 at 12:49:26PM +0200,=
+ Alex Fishman wrote:<br>
+&gt;=C2=A0 =C2=A0 =C2=A0&gt; &gt; &gt;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0&gt; &gt; &gt; +#define UI64_NULL (~0ULL)<br>
+&gt;=C2=A0 =C2=A0 =C2=A0&gt;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0&gt; &gt; I thought we have this in the common head=
+er. I checked and we don&#39;t.<br>
+&gt;=C2=A0 =C2=A0 =C2=A0&gt; &gt; Either move this to a common header or ju=
+st stick to 0.<br>
+&gt;=C2=A0 =C2=A0 =C2=A0&gt; &gt; Either fine by me.<br>
+&gt;=C2=A0 =C2=A0 =C2=A0&gt;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0&gt; Is the name a standard one for PCI or somethin=
+g? It seems<br>
+&gt;=C2=A0 =C2=A0 =C2=A0&gt; very misleading to me, given that it isn&#39;t=
+ actually the<br>
+&gt;=C2=A0 =C2=A0 =C2=A0&gt; integer version of a NULL pointer value (which=
+ would be zero).<br>
+&gt;=C2=A0 =C2=A0 =C2=A0&gt;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0&gt; -- PMM<br>
+&gt; <br>
+&gt;=C2=A0 =C2=A0 =C2=A0CXL uses it for some reason. But I agree, it was a =
+bad idea<br>
+&gt;=C2=A0 =C2=A0 =C2=A0there, too.<br>
+&gt; <br>
+&gt;=C2=A0 =C2=A0 =C2=A0--<br>
+&gt;=C2=A0 =C2=A0 =C2=A0MST<br>
+&gt; <br>
+&gt; <br>
+<br>
+</blockquote></div></div>
+
+--000000000000a8f53d0662984601--
 
