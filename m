@@ -1,66 +1,66 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2862606A31D
-	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 02:04:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 861F8606A31D
+	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 02:11:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=alistair23.me header.i=@alistair23.me header.a=rsa-sha256 header.s=fm1 header.b=MX0CyiSv;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=mJ6WdWBQ
+	dkim=pass (2048-bit key, unprotected) header.d=alistair23.me header.i=@alistair23.me header.a=rsa-sha256 header.s=fm1 header.b=sm3hH17U;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=CaO0DXFw
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdHtg-00044b-5p; Mon, 14 Dec 2026 21:04:09 -0500
+	id 1xdI0w-0005nJ-NY; Mon, 14 Dec 2026 21:11:39 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alistair@alistair23.me>)
- id 1xdHta-000441-Ch
- for qemu-devel@nongnu.org; Mon, 14 Dec 2026 21:04:03 -0500
+ id 1xdI0v-0005mm-JG
+ for qemu-devel@nongnu.org; Mon, 14 Dec 2026 21:11:37 -0500
 Received: from fhigh-b2-smtp.messagingengine.com ([202.12.124.153])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alistair@alistair23.me>)
- id 1xdHtY-00026O-3C
- for qemu-devel@nongnu.org; Mon, 14 Dec 2026 21:04:02 -0500
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
- by mailfhigh.stl.internal (Postfix) with ESMTP id 0751B7A00E8
- for <qemu-devel@nongnu.org>; Mon, 14 Dec 2026 21:03:57 -0500 (EST)
+ id 1xdI0t-0005ee-13
+ for qemu-devel@nongnu.org; Mon, 14 Dec 2026 21:11:37 -0500
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+ by mailfhigh.stl.internal (Postfix) with ESMTP id 58AE57A0493
+ for <qemu-devel@nongnu.org>; Mon, 14 Dec 2026 21:11:32 -0500 (EST)
 Received: from phl-frontend-04 ([10.202.2.163])
- by phl-compute-05.internal (MEProxy); Mon, 14 Dec 2026 21:03:58 -0500
+ by phl-compute-04.internal (MEProxy); Mon, 14 Dec 2026 21:11:32 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alistair23.me;
  h=cc:cc:content-transfer-encoding:content-type:content-type
  :date:date:from:from:in-reply-to:in-reply-to:message-id
  :mime-version:references:reply-to:subject:subject:to:to; s=fm1;
- t=1797300237; x=1797386637; bh=5lMp+SOy5UZx59PTqZ0UhblbJB3801GF
- Sw8WWgpKv+k=; b=MX0CyiSvwCgEcfWJs5xxhtqXnJ7TBrYLK/gzExchqNHIeG93
- /zykDKir82jP5i1iYD4SI6sdnbJBlt1K6+xn448/nqL9NDfzhdtak5SOljQThXoQ
- 83+FkxoRMGHz0454pKHuwEpfEiTFCmd6TXSdGMXO9yk1AqI63Wh2J4Dsx/21gxYZ
- WTPx9hiP2PrJ6kg/oNM9rC9Ss4XvVWwuixzQUbAU9JliAiZMb5UXIdHwV0iS8HvG
- m9Mu4Z8HJK56IT/XwXygsQrX7tDxX4Z7USt494IY/+hmf+FLNtLID0j9NnKVdi+1
- Cb1ozxsxwzugGmP8BAA42dDR3QqOP582LTrvMA==
+ t=1797300692; x=1797387092; bh=tngX8loOsSd2mklSg8BEWjZsdBeUbUE6
+ hCCqmOtRz0A=; b=sm3hH17Umsr+VmcVYSynHyDKoN4ifhs8ATNbQxH1jNBWcuBb
+ X8WkyA4wu53ftPWqBhLnKHz3oe0Z9R2OngbPEmJA7d/FBjWhzPrszKmmX/nAW1MM
+ xmzJuDr00cgcnmuL34EO+pnDQkOsqdjFB8kij+maVU85dFLQa0WwtSqKwGQOaDJC
+ Ur6v/1YBQIqypOkGDA5E2zhjkB+UCFkRBvzaJt8ajVFlzwrvkbDGLO8X2oUZOaNg
+ 5wYBRZQqDSVljWlq+AtJ5tKiCyKbiddBVMqdW00AW5OmX6+K93dbtfC26GiELjxy
+ M2IUkuI4o76Dp+G7rHsClrcufko55DFKlGuEPg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
  messagingengine.com; h=cc:cc:content-transfer-encoding
  :content-type:content-type:date:date:feedback-id:feedback-id
  :from:from:in-reply-to:in-reply-to:message-id:mime-version
  :references:reply-to:subject:subject:to:to:x-me-proxy
- :x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797300237; x=
- 1797386637; bh=5lMp+SOy5UZx59PTqZ0UhblbJB3801GFSw8WWgpKv+k=; b=m
- J6WdWBQXSJDqkYBnJfRuW6nWr/C0yAceuIciQhJflfDkWjAMoai0fDwiFjJw7etO
- KN6tAewTzAErnN2Pv/WwG54afdD4iAZEFlXmJIaii/RPLuZuE3SsDKX42oJDoRaL
- 6gbvJszqswwVVBpD5pZXs9nVpWA/arXGi+QUVRi+kNo7+G65WJ8mixtpT1M+nMak
- gtQmoh3ebNtHqsq67TDbF6u5Q9PFleOnVFTabOdHcM1JeeAjUNDrA6o142qRRgXc
- pQaJMdDuyEJEZFPAfcuoT9KL0q2lpQ/j4Xo9MNCkXqYu9W1IpZ3huWBJGYP6jyH3
- uzjo9/45qHbSVwuBjPuZg==
+ :x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797300692; x=
+ 1797387092; bh=tngX8loOsSd2mklSg8BEWjZsdBeUbUE6hCCqmOtRz0A=; b=C
+ aO0DXFwe2ao4OUa5oFKaZQhJELFZHR4BSi3IQvwhXlwoOLDS6B/q3HFSDSPlrL4l
+ 7r++Jj0kkuSo/vvYEVvhoFDyO83C+kkIissTGVaoABUK5z0CKfOyhWwGbIyYEO46
+ +jGCtabfoI/o2AJbujHo+Dvfihx2gJaHhOQs5d02AvGKKcue31071fIGen51cTex
+ Tmqab0osc8YjRTJ7f4aA8ClAysvdwt0jlFjmSO1o8bQtqbM689hp7dR9SEKfmtFM
+ 1fN0B91+EgTAPb/WGkO3RPGg3Ns9FyEp4Y1yYENZrSxyFQZYKxFB0Ow8gjDQ04L2
+ 4qQ4AASKF0ZYBX8NAHkBA==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
  repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
  action=sign d=alistair23.me a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797300237; d=alistair23.me;
+DKIM2-Signature: i=1; m=1; t=1797300692; d=alistair23.me;
  mf=PGFsaXN0YWlyQGFsaXN0YWlyMjMubWU+;
  rt=PHFlbXUtZGV2ZWxAbm9uZ251Lm9yZz4=;
- s=fm1:rsa-sha256:G6pfFRYKWg0Qiex1Rq6AGSpbDUACE8EnyFRFsCZ2g3WWjTm
- TuHUQjfdUvB7syBvvFvjCCmRj+gfYPDsi1vWQgClQvRqvs16/AIlv4srcw5iVFG4
- zVzNZlnTlGlW3FN1zVVa2v9MsO1GnqMfH7lXAxfxmbpgiAZ1vP65hoF3IA4xBA2P
- NokRWNUlNT6Sx88kCc+zul9/6MzGdVHvoXwZerNMpnWqhPRa8ANLtqn1OnhL8hLN
- H0/G4Wt564UnuSQ1cZGekRV9WZ2LS2gWvTFCBpoXdjo1Y21HrTIUr/yHvb/XIMvh
- kbf4ZtHz9jirfjbeLvS4wvmJt5cT7tgoPK3nIxQ==;
+ s=fm1:rsa-sha256:wplWD9QQIVxKYl+ToW9NPRVM/DFa2Ym73ujXbvQEYiMzp/J
+ 3NpPwzv5mtW7UJEzqByuTmEhOxmU9YUg/1oWmTIu/lmz3aWaSNyYH9V8nEEt+lYJ
+ N57oNoBVpWpZd8wwkZpQjqN0qJo0TdZG+Owscea4YRO/DQe8UzwatBsHLLrmjOjI
+ yr6uclFjGK/FUcRm1VNQB2AKoWxTSdmY7SbS7/Ii3Sn5ufHJunKXyZx5QWn8FCo/
+ qOmMQjsG0pV6wYosd+I2DZsFtDTv5xZIxBxa38D12dkyDbUus1j8GmKArgkycPcD
+ Xl2kckIDgQ4sNWJJuqOgAWXmcQpTZY6Uy+nWBFw==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
  repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
  action=mi-m=1; hc=13;
@@ -68,42 +68,42 @@ X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
  from,in-reply-to,message-id,mime-version,references,subject,to,
  user-agent;
 Message-Instance: m=1;
- h=sha256:OF4QZi1dUGRGyeMAT8pQ/zIdBDTTvVW/hDj4gZcKLpM=:5lMp+SOy5UZx59PTqZ0UhblbJB3801GFSw8WWgpKv+k=;
-X-ME-Sender: <xms:DaAga8uxzD-yHSilWwbIig6hqdgeiw7Ac_hrSi3dBbrl8dOb9KzYeg>
- <xme:DaAgazcz8XdZM8hp6ByRnNq9YUYk6F0UniDQikHmkjsg8GgAfJibaxaMg2p5pC72K
- Bl1AjEvI5M3crqeF7V8x0VxLMzbJPcbT3TNlq2BTZX-CJHRlMS0v2CS>
-X-ME-Received: <xmr:DaAga-bGqNa6USYEgQt1rY8-gaFXS_LqNLfhaD49_b-b8rrEsb_jTm5kFmZyIR-3tbKX4YWhkpigOY0Rw8mqSZisHiM>
-X-ME-Proxy-Cause: dmFkZTEq16PLmcSFMHhIRNUMYyoVJjEhximf+KPHQKkFDKMWGkI1T3bOYiBVJ4BPumGuGg
- mojpxQFbOIxO9oKuUclYhUxTk7Bbfk3YJWoclXM+wSaSZKaAwPZocmJ99fbuySWaoc0EFD
- euY1zc/UBMKIC6vSzaKQ/Pwz8s3UprzBjGfZuD1K32N41bKfETOmGck33aB51uJaqPnNWm
- VFaAQS47OuIHqb0JwSpT0b6EiAo+/BE9EHIWNIVEHQXXemdeVitEsnQD9f5wvcwNrWzC8o
- s8GxeZAM0RATpPupKFTDyZbQD+qP+z1Gmz9aDJu07CTd5Xi0oLaDj43z7oLU/oAj35yGPG
- GwyqUJTBhxL2z+UbjIahh2tSQnjVjx7y9lYFlXG20zUast5WKcgnkF8JrmzXIlu7F03izq
- nvYMM8cUTbgB/NPXg/EdrF3chfXYITMDxUaCDdjGKf42JoLqm0JPkuzka/r/jVjZqY2oF1
- +usKkIbV+YFP4jsJb3vmIfdCEMXpkn370xlSF7GBK82+tlIvROz7/E0lnz5fjMXAMF2oLb
- KLuhi8Mcn3R7mOuy09s2grgrfeLcjNgJEwutFiZoEI0RgBYxW61vfYYiOkrEIXtT52lQV1
- RPdbgiDnwr9GLNusqc0nIfUxbtyRqHHxuFgTJg9qZ8C1etDdvZ/cHXrR6Olg
-X-ME-Proxy: <xmx:DaAga9ZRT7l8XwsCJWMrNdLUilJpdoRDRGgMIQeYcXJ1RSEDy18mcw>
- <xmx:DaAga7JsV7K6ShrRfEPBEWblbHwPapl2jtsGjtVEfD3u0HYomIvK9w>
- <xmx:DaAgaxsUrT3aq0CDvhMsYqSktePFMTd30GiXPzwo9Wul9BPW-6UWAw>
- <xmx:DaAga3WmwzzAlqhEpV4tXaJc4ysY4W4FjA15ArbTa_F0bj07dVblYw>
- <xmx:DaAgaxzHP5qvzX-QVlbHKN3MlNpYEtfdO_v_3Cp6KoaIvyiX_16YTRlg>
+ h=sha256:a8mrs/f/+nfd+FrRoI5a6lQB/64vvkkwxc1vG+062e4=:tngX8loOsSd2mklSg8BEWjZsdBeUbUE6hCCqmOtRz0A=;
+X-ME-Sender: <xms:06Ega2wRWPinTkaYgyzK3yUlAra-w1j1ShH_9ZHrmFkK0w4npUWbWQ>
+ <xme:06Ega8SQnwlKSvBV7wVrD1WLsRzJVo7dDWfJAALreej2YLIQYwgXxfKkJ-_Xn6ZJZ
+ UpeuqWM_rLvnHw-wq_KajFBplnyBaZnbC5KXFz-Ko099o3CCPRBgixG>
+X-ME-Received: <xmr:06Ega-9J7wmuiiA20uflCRzhTpPJ9AOJdMc_5M3yl1wdfQfvu0DbNaKLY4YCURj178EOnYMbkf1qzCmYuDukrzMoafI>
+X-ME-Proxy-Cause: dmFkZTGQKXs3gYX5NVEL+8qOMOiPdKuSzUK5WvRHv1IC1L4MrjQfbkntp72RV0LYiqESdM
+ Ts/xzMAfXWItABKZtwagxc60pd+B6c600fnJpzm2apWS9SPl/3wrDcTFw4AS96uDUpOHzO
+ iuJnWVsZGnWtvIRqJ9GQNZYcWy3io7gClDpFCyitCo2AqCIHNcUpJwDEblS2gNJsm6fyfX
+ 4GsK7kmrWKTPeJOBkDJSDatQ7+lZTMTwvr+DsHy/3y5xRnYPi5IZOzcIaWnSiFwxsY9JnU
+ aJMGuSsbdyhgRhHHftyhYMkIByfxxoTI2YhWM3g+H5uits1PapO8WZOvyQk1BOvDq4FDjR
+ i5UoUUxrhEm2xxKv9MnFqzRSWK5g/vjjK2jy9+jrPJZflZgJuqhgRYiAGjtDRgmcQyxti+
+ rn7hOcqFhA9qO6mcZKqKOPXtlDFqvdTA2UP12LP0Mbe9HjR2Sg+fKdbqHK4SE28Lw5jV7s
+ DIj1oQZbM0VTUqGnkYvYsqrcdFNpN+JzCz5up9hGUIp0yi4wqqRC7hc8B3R1nnooCiWHOB
+ JfO2ON6ArnI+o4G5zys7oi/co2wUAtxoQLlvnRsrCJ3eP9QZKbJu9XrLaaPE19azKASAkR
+ UBMw1B/nvXjhiCrYKpCp++IpxyspiBoBwLEeimOcWJbY7CLrxDeDirh3LX6w
+X-ME-Proxy: <xmx:06Ega6syW4IcrnaDOD0Ubntk53Yap74UlamsrsenFwwygY_Bcroo9Q>
+ <xmx:06Ega2OFwfLF-WEiw2G6amtIoTu2itSx7Dg3qRpIzjUA9xK0t4Vz3g>
+ <xmx:06Ega3idND7Arm35m0Jo4yK2fthxDxRU3t0XvDb9o58GrVwL27iqTg>
+ <xmx:06Egaw6xnoMexjKZdyMopzVrnCS815BkDCXdoTgm6sqNhvvst0ywgQ>
+ <xmx:1KEga61kZSs7m0tiyqITDM9wyPB3QKlFmgujupeuRAefSaLTW06o6pPC>
 Feedback-ID: ifd214418:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 14 Dec 2026 21:03:54 -0500 (EST)
-Message-ID: <87a1579f5526bc26803e2fde27731c96e6a66d95.camel@alistair23.me>
-Subject: Re: [PATCH v2 04/11] target/riscv/tcg/pmp.c: mask WARL zero bits in
- pmpaddr_csr_write()
+ 14 Dec 2026 21:11:28 -0500 (EST)
+Message-ID: <38a9372ca89d4ffce1b2e51b90935fffa3b8d7f4.camel@alistair23.me>
+Subject: Re: [PATCH v2 06/11] target/riscv: check excp_cause before using
+ env->guest_phys_fault_addr
 From: Alistair <alistair@alistair23.me>
 To: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>, 
  qemu-devel@nongnu.org
 Cc: qemu-riscv@nongnu.org, alistair.francis@wdc.com, liwei1518@gmail.com, 
  zhiwei_liu@linux.alibaba.com, chao.liu@processmission.com, Palmer Dabbelt
  <palmer@dabbelt.com>
-Date: Tue, 15 Dec 2026 12:03:51 +1000
-In-Reply-To: <20261214162923.3653-5-daniel.barboza@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 12:11:26 +1000
+In-Reply-To: <20261214162923.3653-7-daniel.barboza@oss.qualcomm.com>
 References: <20261214162923.3653-1-daniel.barboza@oss.qualcomm.com>
- <20261214162923.3653-5-daniel.barboza@oss.qualcomm.com>
+ <20261214162923.3653-7-daniel.barboza@oss.qualcomm.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.62.2 (by Flathub.org) 
@@ -138,133 +138,299 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On Mon, 2026-12-14 at 13:29 -0300, Daniel Henrique Barboza wrote:
-> We're not ignoring the WARL zero bits 63:54 from PMPADDR registers.
-> Filter them out right at the start of the function to avoid using
-> these
-> bits in the address calculation algorithm later on.
+> Gitlab 4955 [1] reports that htval/mtinval2 is being wrongly set in
+> two
+> cases:
 >=20
-> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4965
-> Fixes: 65c5b75c38b3 ("RISC-V Physical Memory Protection")
+> 1 - access fault raised during a G-stage page table read that hits a
+> physical address with no memory;
+>=20
+> 2 - after setting htval/mtval2, traps that doesn't go in the tlb_fill
+> path ends up retaining the old htval/mtinval2. E.g. an 'ebreak'.
+>=20
+> To fix (1) we could tinker with get_physical_address() and
+> riscv_cpu_tlb_fill(), i.e. the two places where we're setting
+> guest_phys_fault_addr, and try to not set the value when we're not
+> sure
+> we're going to use it.=C2=A0 This isn't trivial because at that point we
+> don't know the exact fault we're going to throw. (2) can be fixed by
+> going after the ebreak path and clearing guest_phys_fault_addr.
+>=20
+> We're going for a more easier and robust solution: set htval/mtinval2
+> only for eligible exceptions: (INST/LOAD/STORE_AMO)_GUEST_FAULTs.=C2=A0
+> For
+> all other exceptions htval/mtinval2 are cleared, regardless of the
+> current value we're storing in env->guest_phys_fault_addr.
+>=20
+> This fixes (1) because we're not setting htval for non-eligible
+> faults
+> and, as a bonus, we don't have to worry about address translation
+> setting guest_addr when it shouldn't.=C2=A0 It also fixes (2) because
+> paths
+> that aren't clearing env->guest_phys_fault_addr never triggers a
+> guest
+> fault that sets htval.
+>=20
+> [1] https://gitlab.com/qemu-project/qemu/-/work_items/4955
+>=20
+> AI-used-for: tests
+> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4955
+> Fixes: 36a18664bafc ("target/riscv: Implement second stage MMU")
 > Signed-off-by: Daniel Henrique Barboza
 > <daniel.barboza@oss.qualcomm.com>
-> Reviewed-by: Chao Liu <chao.liu@processmission.com>
 
 Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
 
 Alistair
 
 > ---
-> =C2=A0target/riscv/tcg/pmp.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 15 =
-+++++
-> =C2=A0tests/tcg/riscv64/system/meson.build=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 =
-|=C2=A0 5 ++
-> =C2=A0tests/tcg/riscv64/test-pmpaddr-reserved.S | 72
-> +++++++++++++++++++++++
-> =C2=A03 files changed, 92 insertions(+)
-> =C2=A0create mode 100644 tests/tcg/riscv64/test-pmpaddr-reserved.S
+> =C2=A0target/riscv/tcg/cpu_helper.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 24 ++-
+> =C2=A0tests/tcg/riscv64/system/meson.build=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0=C2=A0 5 +
+> =C2=A0.../riscv64/test-htval-zero-access-fault.S=C2=A0=C2=A0=C2=A0 | 143
+> ++++++++++++++++++
+> =C2=A03 files changed, 169 insertions(+), 3 deletions(-)
+> =C2=A0create mode 100644 tests/tcg/riscv64/test-htval-zero-access-fault.S
 >=20
-> diff --git a/target/riscv/tcg/pmp.c b/target/riscv/tcg/pmp.c
-> index cdcdea64d8..79332e5503 100644
-> --- a/target/riscv/tcg/pmp.c
-> +++ b/target/riscv/tcg/pmp.c
-> @@ -603,6 +603,21 @@ void pmpaddr_csr_write(CPURISCVState *env,
-> uint32_t addr_index,
-> =C2=A0=C2=A0=C2=A0=C2=A0 bool is_next_cfg_tor =3D false;
-> =C2=A0=C2=A0=C2=A0=C2=A0 uint8_t pmp_regions =3D riscv_cpu_cfg(env)->pmp_=
-regions;
+> diff --git a/target/riscv/tcg/cpu_helper.c
+> b/target/riscv/tcg/cpu_helper.c
+> index 0689bb731e..091cff24ad 100644
+> --- a/target/riscv/tcg/cpu_helper.c
+> +++ b/target/riscv/tcg/cpu_helper.c
+> @@ -2146,6 +2146,24 @@ static void riscv_do_nmi(CPURISCVState *env,
+> target_ulong cause, bool virt)
+> =C2=A0=C2=A0=C2=A0=C2=A0 riscv_cpu_set_mode(env, PRV_M, false);
+> =C2=A0}
 > =C2=A0
-> +=C2=A0=C2=A0=C2=A0=C2=A0 /*
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 * For RV64, bits 54-63 of the address reg=
-isters
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 * PMPAADDR(0-63) is a WARL zero field (pr=
-iv spec,
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 * section "Physical Memory Protection CSR=
-s").
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 *
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 * Similar to what we're doing in pmpaddr_=
-csr_read() we need to
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 * check for TARGET_RISCV64 to avoid compi=
-ler warnings with
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 * the target_ulong 'val' being a 32 bit v=
-ariable.
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 */
-> +#ifdef TARGET_RISCV64
-> +=C2=A0=C2=A0=C2=A0 if (riscv_cpu_mxl(env) =3D=3D MXL_RV64) {
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 val &=3D PMPADDR_RV64_RWMASK;
+> +static uint64_t get_guest_phys_fault_addr(CPURISCVState *env,
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0 bool async,
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0 uint32_t excp_cause)
+> +{
+> +=C2=A0=C2=A0=C2=A0 if (async) {
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 return 0;
 > +=C2=A0=C2=A0=C2=A0 }
-> +#endif
 > +
-> =C2=A0=C2=A0=C2=A0=C2=A0 if (addr_index < pmp_regions) {
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (env->pmp_state.pmp[a=
-ddr_index].addr_reg =3D=3D val) {
+> +=C2=A0=C2=A0=C2=A0 switch (excp_cause) {
+> +=C2=A0=C2=A0=C2=A0 case RISCV_EXCP_LOAD_GUEST_ACCESS_FAULT:
+> +=C2=A0=C2=A0=C2=A0 case RISCV_EXCP_STORE_GUEST_AMO_ACCESS_FAULT:
+> +=C2=A0=C2=A0=C2=A0 case RISCV_EXCP_INST_GUEST_PAGE_FAULT:
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 return env->guest_phys_fault_=
+addr;
+> +=C2=A0=C2=A0=C2=A0 default:
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 return 0;
+> +=C2=A0=C2=A0=C2=A0 }
+> +}
+> +
+> =C2=A0/*
+> =C2=A0 * Handle Traps
+> =C2=A0 *
+> @@ -2347,13 +2365,13 @@ void riscv_cpu_do_interrupt(CPUState *cs)
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0 env->priv);
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0 env->hstatus =3D set_field(env->hstatus, HSTATUS_S=
+PV,
+> true);
+> =C2=A0
+> -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0 htval =3D env->guest_phys_fault_addr;
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0 htval =3D get_guest_phys_fault_addr(env, async,
+> cause);
+> =C2=A0
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0 virt =3D false;
 > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 =
-/* no change */
+} else {
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0 /* Trap into HS mode */
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0 env->hstatus =3D set_field(env->hstatus, HSTATUS_S=
+PV,
+> false);
+> -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0 htval =3D env->guest_phys_fault_addr;
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0 htval =3D get_guest_phys_fault_addr(env, async,
+> cause);
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 =
+}
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 =
+env->hstatus =3D set_field(env->hstatus, HSTATUS_GVA,
+> write_gva);
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 }
+> @@ -2393,7 +2411,7 @@ void riscv_cpu_do_interrupt(CPUState *cs)
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0 env->mstatus =3D set_field(env->mstatus, MSTATUS_G=
+VA,
+> 1);
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 =
+}
+> =C2=A0
+> -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 mtval=
+2 =3D env->guest_phys_fault_addr;
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 mtval=
+2 =3D get_guest_phys_fault_addr(env, async, cause);
+> =C2=A0
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 =
+/* Trapping to M mode, virt is disabled */
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 =
+virt =3D false;
 > diff --git a/tests/tcg/riscv64/system/meson.build
 > b/tests/tcg/riscv64/system/meson.build
-> index 44b6994281..3eec2cc6d0 100644
+> index 3eec2cc6d0..ecf518d279 100644
 > --- a/tests/tcg/riscv64/system/meson.build
 > +++ b/tests/tcg/riscv64/system/meson.build
-> @@ -186,6 +186,11 @@ tests +=3D {
+> @@ -191,6 +191,11 @@ tests +=3D {
 > =C2=A0=C2=A0=C2=A0=C2=A0 'cflags': cflags,
 > =C2=A0=C2=A0=C2=A0=C2=A0 'qemu_args': ['-cpu', 'max', qemu_args],
 > =C2=A0=C2=A0 },
 > +
-> +=C2=A0 'test-pmpaddr-reserved.S': {
-> +=C2=A0=C2=A0=C2=A0 'cflags': cflags,
+> +=C2=A0 'test-htval-zero-access-fault.S': {
+> +=C2=A0=C2=A0=C2=A0 'cflags': cflags + ['-march=3Drv64gcvh'],
 > +=C2=A0=C2=A0=C2=A0 'qemu_args': ['-cpu', 'max', qemu_args],
 > +=C2=A0 },
 > =C2=A0}
 > =C2=A0
 > =C2=A0if 'qemu-system-riscv64' in emulators
-> diff --git a/tests/tcg/riscv64/test-pmpaddr-reserved.S
-> b/tests/tcg/riscv64/test-pmpaddr-reserved.S
+> diff --git a/tests/tcg/riscv64/test-htval-zero-access-fault.S
+> b/tests/tcg/riscv64/test-htval-zero-access-fault.S
 > new file mode 100644
-> index 0000000000..d71ec95f4d
+> index 0000000000..516eab2f3d
 > --- /dev/null
-> +++ b/tests/tcg/riscv64/test-pmpaddr-reserved.S
-> @@ -0,0 +1,72 @@
+> +++ b/tests/tcg/riscv64/test-htval-zero-access-fault.S
+> @@ -0,0 +1,143 @@
 > +/*
-> + * Test if reserved pmpaddr bits are zero on read and write.
+> + * Test that htval/mtval2 are zero when a load access fault is
+> raised
+> + * because a G-stage page table read hits a physical address with no
+> + * memory.=C2=A0 This is not a guest-page fault, so the CSRs must not
+> + * carry a guest physical address.
+> + *
+> + * Reduced from the reproducer attached to
+> + * https://gitlab.com/qemu-project/qemu/-/work_items/4955.
 > + *
 > + * Copyright (c) Qualcomm Technologies, Inc. and/or its
 > subsidiaries.
 > + * SPDX-License-Identifier: GPL-2.0-or-later
 > + */
 > +
+> +#define LOAD_ACCESS_FAULT=095
+> +
+> +#define mstatus_MPP_S=09=09(1 << 11)
+> +#define hstatus_SPV=09=09(1 << 7)
+> +#define hstatus_SPP=09=09(1 << 8)
+> +
+> +#define CSR_MTVAL2=09=090x34b
+> +
+> +/* No memory is mapped here in the virt machine. */
+> +#define NOMEM=09=09=090x2000000000
+> +
+> +/* Start of RAM in the virt machine, see semihost.ld. */
+> +#define RAM_BASE=09=090x80000000
+> +
 > +.option norvc
 > +=09.text
 > +=09.global _start
 > +
 > +_start:
-> +=09lla=09t0, trap
+> +=09lla=09t0, m_trap
 > +=09csrw=09mtvec, t0
+> +=09lla=09t0, hs_trap
+> +=09csrw=09stvec, t0
 > +
-> +=09la=09x8, dpage
-> +
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 /* A=3DTOR, RWX */
-> +=09li=09t0, 0x0f
+> +=09/* Allow S-mode access through PMP (NAPOT, RWX).=C2=A0 */
+> +=09li=09t0, -1
+> +=09csrw=09pmpaddr0, t0
+> +=09li=09t0, 0x1f
 > +=09csrw=09pmpcfg0, t0
-> +=09srli=09x9, x8, 2
 > +
-> +=09/* Reserved bits [63:54].=C2=A0 */
-> +=09li=09t0, 0xffc0000000000000
-> +=09or=09x9, x9, t0
-> +=09csrw=09pmpaddr0, x9
+> +=09/*
+> +=09 * G-stage root table (Sv39x4):
+> +=09 * - entry 0 is a non-leaf PTE (V=3D1, R=3DW=3DX=3D0) pointing to a
+> page
+> +=09 *=C2=A0=C2=A0 with no memory.
+> +=09 * - entry 2 identity maps the 1 GiB at RAM_BASE (our code)
+> as a
+> +=09 *=C2=A0=C2=A0 leaf with V, R, W, X, U, A, D set.
+> +=09 */
+> +=09lla=09t0, gstage_root_pt
+> +=09li=09t1, ((NOMEM >> 12) << 10) | 1
+> +=09sd=09t1, 0(t0)
+> +=09li=09t1, ((RAM_BASE >> 12) << 10) | 0xdf
+> +=09sd=09t1, 16(t0)
 > +
-> +=09csrr=09t1, pmpaddr0
-> +=09and=09t1, t1, t0
-> +=09bnez=09t1, _fail
+> +=09srli=09t0, t0, 12
+> +=09li=09t1, (8 << 60)
+> +=09or=09t0, t0, t1
+> +=09csrw=09hgatp, t0
+> +=09hfence.gvma
+> +
+> +=09/* GVA =3D=3D GPA. */
+> +=09csrw=09vsatp, zero
+> +
+> +=09/* Phase 0: the access fault is taken into M-mode. */
+> +=09li=09s0, 0
+> +=09csrw=09medeleg, zero
+> +
+> +enter_vs:
+> +=09/* sret into VS-mode (SPV=3D1, SPP=3D1) */
+> +=09li=09t0, hstatus_SPV | hstatus_SPP
+> +=09csrs=09hstatus, t0
+> +=09lla=09t0, vs_payload
+> +=09csrw=09sepc, t0
+> +=09sret
+> +
+> +vs_payload:
+> +=09/*
+> +=09 * The VS-stage is Bare, so the G-stage walk starts right
+> away
+> +=09 * and reads the PTE from NOMEM: load access fault.=C2=A0 Use a
+> +=09 * non-zero GPA, otherwise a stale htval could not be told
+> apart
+> +=09 * from zero.
+> +=09 */
+> +=09li=09t0, 0x1000
+> +=09ld=09t1, 0(t0)
+> +=09j=09_fail
+> +
+> +m_trap:
+> +=09csrr=09t0, mcause
+> +=09li=09t1, LOAD_ACCESS_FAULT
+> +=09bne=09t0, t1, _fail
+> +=09csrr=09t0, CSR_MTVAL2
+> +=09bnez=09t0, _fail
+> +=09bnez=09s0, _fail
+> +
+> +=09/* Phase 1: delegate the access fault to HS-mode and try
+> again. */
+> +=09li=09s0, 1
+> +=09li=09t0, (1 << LOAD_ACCESS_FAULT)
+> +=09csrw=09medeleg, t0
+> +=09j=09enter_vs
+> +
+> +hs_trap:
+> +=09csrr=09t0, scause
+> +=09li=09t1, LOAD_ACCESS_FAULT
+> +=09bne=09t0, t1, _fail
+> +=09csrr=09t0, htval
+> +=09bnez=09t0, _fail
+> +=09/* We must have gone through the M-mode phase first. */
+> +=09beqz=09s0, _fail
 > +
 > +=09li=09a0, 0
 > +=09j=09_exit
 > +
 > +_fail:
-> +=09li=09a0, 1
-> +=09j=09_exit
-> +
-> +trap:
-> +=09# Any trap is a fail code 1
 > +=09li=09a0, 1
 > +
 > +# Exit code in a0
@@ -284,17 +450,13 @@ ddr_index].addr_reg =3D=3D val) {
 > +
 > +=09.data
 > +
-> +=09.balign=0964
-> +cbo_step:
-> +=09.word 0
-> +buffer:
-> +=09.fill 64, 1, 0xa5
-> +
 > +=09.balign=0916
 > +semiargs:
 > +=09.space=0916
 > +
-> +=09.p2align 12
-> +dpage:
-> +=09.fill 4096, 1, 0x5a
+> +# Root G-stage page table (16 KiB aligned for Sv39x4)
+> +.section .bss
+> +=09.align 14
+> +gstage_root_pt:
+> +=09.space 16384
 
