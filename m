@@ -1,73 +1,73 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55D23606A682
-	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 14:19:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D779606A32D
+	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 14:20:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=RTsVTA4J
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=f4wJBjZ2
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdTLn-00045x-AD; Tue, 15 Dec 2026 09:17:55 -0500
+	id 1xdTLn-00045y-9z; Tue, 15 Dec 2026 09:17:55 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mohamed.mediouni@linaro.org>)
- id 1xdTLb-00042q-I0
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 09:17:45 -0500
-Received: from mail-wm1-x334.google.com ([2a00:1450:4864:20::334])
+ id 1xdTLa-00042n-UT
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 09:17:44 -0500
+Received: from mail-wm1-x32c.google.com ([2a00:1450:4864:20::32c])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <mohamed.mediouni@linaro.org>)
- id 1xdTLZ-0005CC-7S
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 09:17:43 -0500
-Received: by mail-wm1-x334.google.com with SMTP id
- 5b1f17b1804b1-4bd8494ac86so7819345e9.1
+ id 1xdTLY-0005C4-Na
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 09:17:42 -0500
+Received: by mail-wm1-x32c.google.com with SMTP id
+ 5b1f17b1804b1-4bd8154f27bso6763355e9.0
  for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 06:17:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797344260; x=1797949060; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797344259; x=1797949059; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=XDreeazlHD2gTfrdP46P72hGHFWScXdyDJNJJBHelwU=;
- b=RTsVTA4JLXZlsPP5zFeSe0BMVclW/7glNyw0/fc+rYxtTfVG0V2siFFW7jbeFS+HfD
- rwlkY7y8N8+Di2WpxykpDbjCFtT6YNqHRvWH5ADlndiyRET4dfprpmJojHRFI6lkqI4o
- sz03GApi/bwnkpNwMRCb9v6VPVlI98yKl1yCDRvbI1JA/VrqEOKA9x/edfXTHn/IPKQ/
- +blGjrabwYCU5IYeVtHLJaULW/6UC4SNE/x79xwojKgrMTE8mXPNeUPKWvZdao3xDhVO
- Xp0kkM1njpG5ZMiNE6+l4hsV7Y4h6kRE7JUmBeJP8j7/4yHP60hS+wjPFY4qrG+d1u2H
- fDMA==
+ bh=R8+D3ugAMRZlnAv4G6C0LTSO/tS8YgXKvBG0CYmPTbc=;
+ b=f4wJBjZ2cggBVTOVH4Mbew6T+1DJz4YiYq/CKHY0Vg0KnjsPuLUZP49MGVhP/OB3Kc
+ p96eSstZDVpFEPMbKdmqB58siPDWgftQd/sXGdvp/7tvFbRdDmS1UnkJ30nPK8EF9e90
+ mvDt7aGWxejk7rMx7mmBeEqUpdUqDJpHysLegNM0C3h9jy+JbuAi07bgcEBClf61gtP6
+ JtWv86U72n7jNa49mjKStCrCJEWeYkwlVRffwlEDezUeL6LEV1Yn35fwED249I4qA21s
+ Vq1AD+Da9z1EMWxw2NgQxddYivF2hiH7BwK9GCboBRIbX94InrmVL//fhfVL7vhOZz1U
+ x/Bg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797344260; x=1797949060;
+ d=1e100.net; s=20260707; t=1797344259; x=1797949059;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=XDreeazlHD2gTfrdP46P72hGHFWScXdyDJNJJBHelwU=;
- b=PdBalIBVwCd7trfdZEWqttwaabCFgyc56YEp0Pqbnv1MJjVmXWO2Y3RE7XKlV+n58e
- BC2bJObAwAByxgzx/tPD2a20oWyLCY3w1bval7ISmoq8CCPeRVCvj79eM7vHcUvXiQ0k
- 41oIPDF2uZR3nvjremZP8TY68uaJpAUWBL3+nU6DOQFQNsLSpcxRhH/jbHgmb00Jla5n
- lxL35BcJWQgmduM3W1vy3Ol3GgJvLyznnsiLeOL+LTXegj9XmE5DBL8yP5WMxcpxDsps
- etCvK1minOCo8NIDxjkU1XDx5zN2Cwcss5dqMvESTq8NE1sQb8cjDvn+toQy2Tk86fMz
- Nmaw==
-X-Gm-Message-State: AB4q+uHIRqEIzwAQLdXcd4K3g/uwqmtDZTa5XNfGeHDr3lWEpFO67y++
- SgQiHI53BrVFscpErLX+BhfvAGruUuYdyasLTH2qnQZZ2G7Flp3wmnPdzUsR9XvYFLz2/bT/nMk
- 9QJwlRbI=
-X-Gm-Gg: AZFdTZeLNvE50Hnq8dtBgJKn/90RQa8GccffxTeFGawo2nPJnKaA4eC8On7SsduqSg9
- aoMvK2gKDvTEtl55E/aHAvFTBTBRsqDOtKfWdoDMLpfh0oc6pAHXYAsUhZlWsbFMih11+gHrQSq
- amjP08sDXj1GtRHGJndDlaHHwng5JwSOcayxCCmQ89qCQ3PI5gXw9A+ptYOr3s8XG7VDSfMVIGt
- 7ZfKIdZ046ZOVQAFN8xDIBfks6dm2RCb24lL6RRMnrntFoy4r3wYS8/Fjy7KGQNl6QgYJwrMJ4a
- qpXRfvdmw1pDgMMH+9IRePjJ2bk60onRMlUJxljM4jIViNVxX7l7pvg4GDPlyirJBpfALIR/gey
- 6mmSMGsufvFnvpo34DENwq58LcOgHlievGf36FIsTbtoC5bGjXsstI5zF4CteVlQrAZprpk57RM
- UvSHqkV7PzzXGOeaeFgieu8cjHMxl5y7wRYnPyM4pOaHjiG1Pf3cY8FpYU/IkRrSbF0XstK6ey1
- jSpdf5CplfwgzduNbdUpt+0A372zuMF76aP0oov66AvD73XsjVb7/vHZjiHF9OrjLbzAUWMz474
- vuXXmHCuAYlc8TrpDnHSHFqtsgRjFUH+Zm3FBe6d3Pdl9MmQnHA8MMMfFJ4/gH9HN4hZtu+7bS9
- Sri+Ui/kGBENUnRLcOmr24WkbzCf4knEBwbvywoDn3XDFo2bkXsVRUP1JNP9V0h4RlmekktrN4H
- ca6B1BRbJk+dBiL/HeFT5KHxUxyngHSJ7iirWHNKYZ7nx3aKLtI5Q=
-X-Received: by 2002:a05:600c:5395:b0:4bd:8327:c400 with SMTP id
- 5b1f17b1804b1-4bd8b919cc2mr51873715e9.9.1797344259923; 
- Tue, 15 Dec 2026 06:17:39 -0800 (PST)
+ bh=R8+D3ugAMRZlnAv4G6C0LTSO/tS8YgXKvBG0CYmPTbc=;
+ b=xVU330w+hxTM6cY37asdxxN4LWIKy2K3ZWxwnnQ40+FqRBjIqmhzBpkfFy4L1fte8J
+ HzJ/M2X9ONWMGm4TiN8KJHLmcyUC2LOOhoq5GhDEH7vhKZwl2GeEPbQ+PmVnJm+BdWKt
+ Y4gIk7GFIAGJ/XWCBGYDT2spQSIjWNx8mWSVU0DwwAyVjadQCspm34hdFEgvxo7R+n/m
+ vvxrtwcE6aLpQCWJhNBygVjaZmqpk7efXf8/VepXZ2BcrjCj5ZMkrBPEJk5/TybMGjgy
+ dumQMbF3peYmP4XGkjgWGPsf8qi+AbntiHW0SvQKsVnllwKA5kNm5b5q1ygNLoTpNhmH
+ oiHQ==
+X-Gm-Message-State: AB4q+uERGp727ZMddmqYHbIqPXCqJ4W2a+naN5GdIrDHj7hyhsP0D4fS
+ pp3RnAfEzTtGR0bi+BgAaN3J8o82O0lMEno069C5woZSTZKuuoJeD3mTpCEsSRyY+TYhsuwOBl1
+ nShb5/ZQ=
+X-Gm-Gg: AZFdTZe3M62OpFGDM2XGhUAeLqL1PYy/l5w8hlNFgdCo3P2aod82mpfJa9hXwp/ZuYs
+ J9jb1AEzOKZN4Fty+on0eqFmQEKiOUoaJ26J7NGQrRvweTHyonTEWOPNWGV1iWt1uy+EIeCEgg9
+ vBbr4n00fhR/ruxceC/AO43QVbCLYQ136UlkoeV7SKGu3KHpM1WLm1A+jQTQo7qYFICyTViO6XE
+ H1OPHlqnrj3SHexUBjKjZrmy/VW3oipQ10jSlh5xdVg0pYsE6pLGZVDH6yKSLllJLsMPhavO+k7
+ GvjDr56yqiJHCP8RyZJobv182YJq5tgmG9zI7UDAkjn4e9lNHgd77c4QoF6T9o276pVpvaw0kT0
+ aPbCMdEVJ54ZLjunofzc9WkFyORagfazFb/ppRDzWZAxSqZd5NTEr3BEuDDt2+RqVqVsLm+5mX1
+ pU41cUdrgRkNssDb6TFe0xMTlBET6+h5MUFs1LNe2gVPym8eXJwQ1O39/NwYXDW3j4VfsA0uz+K
+ WlqE+fxtahmU8Xym/KHisqlQnIPXHX4zu4tQvlHFJG/VDeQwLzvhYOk9dZ+U4C7WthapXjM04eX
+ BkKz73OnsscgF1a+U8dica3AUd/uDXxUvvhZIBMppgi6FTSYxAJ2afiyo5olnA8mNQRetvOBFbc
+ TWYcIAHGHpbWbstHnJ4ecuHQeJ7W3kJhHnH+0fjwkH5TympamuBuTlWyQ4FtM5QZLJMwdoz4eQn
+ eEiOqsUYTcZu2xD6mvLjRQZSUEXWEXgyUKtZvBezmRU/SMHc4bi2E=
+X-Received: by 2002:a05:600c:1d06:b0:4a3:5991:718 with SMTP id
+ 5b1f17b1804b1-4bd8c2d96acmr44802385e9.16.1797344258949; 
+ Tue, 15 Dec 2026 06:17:38 -0800 (PST)
 Received: from localhost.localdomain ([46.189.47.18])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bd8bfb891csm53949185e9.3.2026.12.15.06.17.39
+ 5b1f17b1804b1-4bd8bfb891csm53949185e9.3.2026.12.15.06.17.38
  (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Tue, 15 Dec 2026 06:17:39 -0800 (PST)
+ Tue, 15 Dec 2026 06:17:38 -0800 (PST)
 From: Mohamed Mediouni <mohamed.mediouni@linaro.org>
 To: qemu-devel@nongnu.org
 Cc: Paolo Bonzini <pbonzini@redhat.com>,
@@ -75,17 +75,17 @@ Cc: Paolo Bonzini <pbonzini@redhat.com>,
  "Michael S. Tsirkin" <mst@redhat.com>,
  Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org,
  Mohamed Mediouni <mohamed.mediouni@linaro.org>
-Subject: [PATCH v2 03/10] hw/serial: char: clean up qemu_chr_fe_write test
-Date: Tue, 15 Dec 2026 15:17:27 +0100
-Message-ID: <20261215141734.52419-4-mohamed.mediouni@linaro.org>
+Subject: [PATCH v2 02/10] chardev: qemu_chr_write_buffer: return 0 on EAGAIN
+Date: Tue, 15 Dec 2026 15:17:26 +0100
+Message-ID: <20261215141734.52419-3-mohamed.mediouni@linaro.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261215141734.52419-1-mohamed.mediouni@linaro.org>
 References: <20261215141734.52419-1-mohamed.mediouni@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::334;
- envelope-from=mohamed.mediouni@linaro.org; helo=mail-wm1-x334.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::32c;
+ envelope-from=mohamed.mediouni@linaro.org; helo=mail-wm1-x32c.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -112,29 +112,92 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Now that there's a 0 return code instead of -1 + errno == EGAIN,
-check for rc == 0.
+In the specific case of an EAGAIN, 0 bytes are written but
+that's a transient expected state instead of a failure.
+
+So in that case, return 0 as the count of bytes written.
 
 Signed-off-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
 ---
- hw/char/serial.c | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ chardev/char.c         | 20 +++++++++++++++++++-
+ tests/unit/test-char.c | 11 +++++------
+ 2 files changed, 24 insertions(+), 7 deletions(-)
 
-diff --git a/hw/char/serial.c b/hw/char/serial.c
-index fefd2cf9fc..cf0cc53cba 100644
---- a/hw/char/serial.c
-+++ b/hw/char/serial.c
-@@ -263,9 +263,7 @@ static void serial_xmit(SerialState *s)
-         } else {
-             int rc = qemu_chr_fe_write(&s->chr, &s->tsr, 1);
+diff --git a/chardev/char.c b/chardev/char.c
+index 972550ba1f..b402ddfa73 100644
+--- a/chardev/char.c
++++ b/chardev/char.c
+@@ -142,6 +142,21 @@ static void qemu_chr_write_log(Chardev *s, const uint8_t *buf, size_t len)
+     }
+ }
  
--            if ((rc == 0 ||
--                 (rc == -1 && errno == EAGAIN)) &&
--                s->tsr_retry < MAX_XMIT_RETRY) {
-+            if (rc == 0 && s->tsr_retry < MAX_XMIT_RETRY) {
-                 assert(s->watch_tag == 0);
-                 s->watch_tag =
-                     qemu_chr_fe_add_watch(&s->chr, G_IO_OUT | G_IO_HUP,
++/*
++ * qemu_chr_write_buffer
++ *
++ * @s: char device
++ * @buf: Buffer to be read
++ * @len: length of @buf
++ * @offset: Offset
++ * @write_all: Retry until the write is complete.
++ *
++ * This function returns a negative number in case
++ * of an error, or the number of bytes written otherwise.
++ *
++ * EAGAIN isn't considered as an error, but as a write
++ * of 0 bytes.
++ */
+ static int qemu_chr_write_buffer(Chardev *s,
+                                  const uint8_t *buf, int len,
+                                  int *offset, bool write_all)
+@@ -154,7 +169,7 @@ static int qemu_chr_write_buffer(Chardev *s,
+     while (*offset < len) {
+     retry:
+         res = cc->chr_write(s, buf + *offset, len - *offset);
+-        if (res < 0 && errno == EAGAIN && write_all) {
++        if (((res < 0 && errno == EAGAIN) || res == 0) && write_all) {
+             if (qemu_in_coroutine()) {
+                 qemu_co_sleep_ns(QEMU_CLOCK_REALTIME, 100000);
+             } else {
+@@ -164,6 +179,9 @@ static int qemu_chr_write_buffer(Chardev *s,
+         }
+ 
+         if (res <= 0) {
++            if (errno == EAGAIN) {
++                res = 0;
++            }
+             break;
+         }
+ 
+diff --git a/tests/unit/test-char.c b/tests/unit/test-char.c
+index b88b557133..dbc8b05fec 100644
+--- a/tests/unit/test-char.c
++++ b/tests/unit/test-char.c
+@@ -668,20 +668,19 @@ static void char_hub_test(void)
+         g_assert_cmpint(ret, ==, 0);
+ 
+         /*
+-         * Write to frontend, chr_be, until EAGAIN. Make sure length is
++         * Write to frontend, chr_be, until ret == 0. Make sure length is
+          * power of two to fit nicely the whole pipe buffer.
+          */
+         len = 0;
+         while ((ret = qemu_chr_fe_write(&chr_fe, (void *)"thisisit", 8))
+-               != -1) {
++               > 0) {
+             len += ret;
+         }
+-        g_assert_cmpint(errno, ==, EAGAIN);
++        g_assert_cmpint(ret, ==, 0);
+ 
+-        /* Further all writes should cause EAGAIN */
++        /* Further all writes should cause 0 */
+         ret = qemu_chr_fe_write(&chr_fe, (void *)"b", 1);
+-        g_assert_cmpint(ret, ==, -1);
+-        g_assert_cmpint(errno, ==, EAGAIN);
++        g_assert_cmpint(ret, ==, 0);
+ 
+         /*
+          * Add watch. Non 0 indicates we have a blocked chardev, which
 -- 
 2.54.0 (Apple Git-157)
 
