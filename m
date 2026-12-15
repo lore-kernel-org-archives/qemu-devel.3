@@ -1,101 +1,155 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC9DD606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 12:04:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87D42606A31D
+	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 12:04:52 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=PC5ZM6DC;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=bq5xv5ux
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdRFx-0002rZ-64; Tue, 15 Dec 2026 07:03:45 -0500
+	id 1xdRH0-0003PJ-46; Tue, 15 Dec 2026 07:04:50 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mhej@vps-ovh.mhejs.net>)
- id 1xdRFs-0002rB-9g; Tue, 15 Dec 2026 07:03:40 -0500
-Received: from vps-ovh.mhejs.net ([145.239.82.108])
+ (Exim 4.90_1) (envelope-from <thuth@redhat.com>) id 1xdRGx-0003O4-1b
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 07:04:47 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mhej@vps-ovh.mhejs.net>)
- id 1xdRFp-0001ho-Ij; Tue, 15 Dec 2026 07:03:39 -0500
-Received: from MUA
- by vps-ovh.mhejs.net with esmtpsa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
- (Exim 4.100.1) (envelope-from <mhej@vps-ovh.mhejs.net>)
- id 1xdRFa-000000024U3-0r8N; Tue, 15 Dec 2026 13:03:22 +0100
-Message-ID: <960a1570-54ac-4a83-a751-35b18f520794@maciej.szmigiero.name>
-Date: Tue, 15 Dec 2026 13:03:17 +0100
+ (Exim 4.90_1) (envelope-from <thuth@redhat.com>) id 1xdRGt-0007QP-Ve
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 07:04:46 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1797336282;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+ bh=Y8xLWSHGAVqCqjeO1oT4uKC7CR6rL37WQ6RP6XmIDAo=;
+ b=PC5ZM6DCI+R7F8SW98gr/enNv4ND2sUiXMTRPJ/Uq3um2fQ2jRgCtohKR+cY0t1J3XEZXT
+ gXHVCGrB67inO9tSWkv8JGUlHa5pfzxzhvjhm8n5Y3pKYYncX7pGOzVoarBt/RcmknVu6S
+ /2rueMC8ZA78wGnw/phUhRQlLyCzpT8=
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-567-LfugGlgFOf6IkOFD3uiAMg-1; Tue, 15 Dec 2026 12:04:39 +0000
+X-MC-Unique: LfugGlgFOf6IkOFD3uiAMg-1
+X-Mimecast-MFC-AGG-ID: LfugGlgFOf6IkOFD3uiAMg_1797336278
+Received: by mail-wm1-f72.google.com with SMTP id
+ 5b1f17b1804b1-4bc23a9d3ddso6903595e9.1
+ for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 04:04:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=redhat.com; s=google; t=1797336278; x=1797941078; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=Y8xLWSHGAVqCqjeO1oT4uKC7CR6rL37WQ6RP6XmIDAo=;
+ b=bq5xv5uxVJtIbIJVH+QcZA309PIeSPXWwBEmILZuU0zGsXEcQ5iuDB2L1UqFS2gYRA
+ 3w7MqMk/mGNz+7GERJ8JDoW+TPeGa1INGYn15JOImtIEkKHV2COVcrkY62ywVhV6ii9E
+ nmieJIXByUIfWr0xPPwDaW651nUV++X/OtFgldVZfN52D6H/knZINlR8lb4+kjW2X87g
+ gYdhOsUIMHLGG65+9VPBs/oabhQFOTkH5Z/axFoqT/mO4q6o/5LHWEf7+gjhNMbGlMEQ
+ B1dbiOi8UIf/ii9jiINeB78MygxTPIPZxIun4LM1Vq/pLyPXAygCV0OTIhvR9I68Hr6i
+ yNIg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797336278; x=1797941078;
+ h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=Y8xLWSHGAVqCqjeO1oT4uKC7CR6rL37WQ6RP6XmIDAo=;
+ b=EyIN6MIOt7d8PfIvvWWF27x/z6Cx7u6axZpTUVFjwxDSfda6O8RDfddFvSPc2r62+i
+ YaVJzvIN7z/usZvKcXZ2Ke0G/OSQZAzQpXmPUYbPMB3NDUDTB0mlCsxwfza7PyEg/ZjS
+ 1v68+Y7R2uJg/Pwlt2VyKRX9V/8otQvqisma+z/aU3jMoWZm7pzzyabnjE1cExI2iJWK
+ /NR/FVlwT8ZWg1V09VK8o5hctd/833dBw/ceK5QeMVL3Ee7X46W17nJQmf+JCfs9Cb/I
+ 263eV5zgIEtkAM/oe+p4hEE34nW3+7gp3wxHwx9ciQBCK9ySdYhMHTF184ECIrTVkx/a
+ qZXg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFbhbD7+0Rnxz7TzWa9dY9iYHCs/aShyGNVGOZqGuNtq9BRe+90V4Tbro+MyYKpLtOZ5W101aamO/dX@nongnu.org
+X-Gm-Message-State: AB4q+uEL+7NW7q6gmcDpYAZQNBcG3TBq6a/JTBHW4Jdgy5iXsjFy5EOg
+ 8VLqIEfQq+3zaoWcgkIJf0YDKWBARtrr8HQW0iNLjASemQAw8sjcTQmjgukIL9prT5rJSCLYJUA
+ F8XsxWGp3c7fheQZwNA62nZtRIYPI7RQkm8Wkz+Gy9ADQiYxZamZQIPV/
+X-Gm-Gg: AZFdTZcRBTmj0EL143MvmZ4VhtT3ZPRZ6razxnRBfVozmc98FC8E4gxU+7wciBDG/b6
+ PRxP2X2eNSr5kzvY/sBQufmaOTiyD+FFajNRLVMqBTFbxrltp7cLkCVYyTkzTNdSfqqj2AwkAX8
+ P3W4aWfNlKUm5cHPgotXDHqTZMkVsnc4zBxNXU2vzu+SMN9SezBTB+0QxHKJuyVAyBWQvGcjYcq
+ GeEUJXSLkDxLh5+KldkjGtrKpfRx4p+iieGrEb/K7JjH1RFTtmbq9uIJTyAWNDrvx5m9AcaaiIB
+ g/rIcwOWY72BEdXt0veVJVzSUDfh5uAWjraonhx1IgopWJfDfHL/CY4Hv2qQkiV3yg14EdVzOlV
+ YqEeZ4rYz8y5lwuHUpgQYvk0HfkbGeF2Tqe0JeAr04OYO
+X-Received: by 2002:a05:6000:2893:b0:48e:5550:c64c with SMTP id
+ ffacd0b85a97d-4e559c4faafmr18127166f8f.14.1797336277479; 
+ Tue, 15 Dec 2026 04:04:37 -0800 (PST)
+X-Received: by 2002:a05:6000:2893:b0:48e:5550:c64c with SMTP id
+ ffacd0b85a97d-4e559c4faafmr18127110f8f.14.1797336277002; 
+ Tue, 15 Dec 2026 04:04:37 -0800 (PST)
+Received: from [192.168.0.9] ([47.64.115.32]) by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4e95edc7056sm3063991f8f.43.2026.12.15.04.04.35
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Tue, 15 Dec 2026 04:04:36 -0800 (PST)
+Message-ID: <f91dde5d-019c-40a3-a4db-d72ef07e2677@redhat.com>
+Date: Tue, 15 Dec 2026 13:04:34 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 07/13] runstate: Start/stop interrupt controllers
- before/after ordinary devices
-To: Avihai Horon <avihaih@nvidia.com>, Peter Xu <peterx@redhat.com>
-Cc: Alex Williamson <alex@shazbot.org>, =?UTF-8?Q?C=C3=A9dric_Le_Goater?=
- <clg@redhat.com>, Fabiano Rosas <farosas@suse.de>,
- Paolo Bonzini <pbonzini@redhat.com>, Peter Maydell
- <peter.maydell@linaro.org>, Glenn Miles <milesg@linux.ibm.com>,
- Gautam Menghani <gautam@linux.ibm.com>, Nicholas Piggin <npiggin@gmail.com>,
- Harsh Prateek Bora <harshpb@linux.ibm.com>,
- Amit Machhiwal <amachhiw@linux.ibm.com>, qemu-arm@nongnu.org,
- qemu-ppc@nongnu.org, qemu-devel@nongnu.org,
- Narayana Murty N <nnmlinux@linux.ibm.com>,
- Stefan Hajnoczi <stefanha@redhat.com>
-References: <cover.1792758435.git.maciej.szmigiero@oracle.com>
- <eeedb2ec3c595fb060884d24733a0a4379322178.1792758436.git.maciej.szmigiero@oracle.com>
- <axh11OnR5RiLjPky@zhexu-thinkpadt14gen5.rmtcaon.csb>
- <6c2fbd20-7631-4780-92ba-f34b1fc37b49@maciej.szmigiero.name>
- <ayBUFcXusABEyP6X@zhexu-thinkpadt14gen5.rmtcaon.csb>
- <590391b6-a17a-4786-8180-d6f21c28950c@nvidia.com>
-From: "Maciej S. Szmigiero" <mail@maciej.szmigiero.name>
-Content-Language: en-US, pl-PL
-Autocrypt: addr=mail@maciej.szmigiero.name; keydata=
- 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
-In-Reply-To: <590391b6-a17a-4786-8180-d6f21c28950c@nvidia.com>
+Subject: Re: [PATCH v3 2/2] tests/functional: add test_tap_migration
+To: Vladimir Sementsov-Ogievskiy <vsementsov@yandex-team.ru>, mst@redhat.com
+Cc: peterx@redhat.com, qemu-devel@nongnu.org,
+ Paolo Bonzini <pbonzini@redhat.com>, Zhao Liu <zhao1.liu@intel.com>,
+ Fabiano Rosas <farosas@suse.de>
+References: <20261102154041.3799429-1-vsementsov@yandex-team.ru>
+ <20261102154041.3799429-3-vsementsov@yandex-team.ru>
+Content-Language: en-US
+From: Thomas Huth <thuth@redhat.com>
+Autocrypt: addr=thuth@redhat.com; keydata=
+ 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
+In-Reply-To: <20261102154041.3799429-3-vsementsov@yandex-team.ru>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=145.239.82.108;
- envelope-from=mhej@vps-ovh.mhejs.net; helo=vps-ovh.mhejs.net
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9,
- HEADER_FROM_DIFFERENT_DOMAINS=0.001, RCVD_IN_DNSWL_NONE=-0.0001,
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=thuth@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -42
+X-Spam_score: -4.3
+X-Spam_bar: ----
+X-Spam_report: (-4.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.523,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
  SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -108,118 +162,490 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-10.5 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 15.12.2026 10:19, Avihai Horon wrote:
+Am 02.11.26 um 16:40 schrieb Vladimir Sementsov-Ogievskiy:
+> Add test for a new local-migration migration of virtio-net/tap, with fd
+> passing through UNIX socket.
 > 
-> On 12/14/2026 10:39 PM, Peter Xu wrote:
->> External email: Use caution opening links or attachments
->>
->>
->> On Wed, Dec 09, 2026 at 10:19:45PM +0100, Maciej S. Szmigiero wrote:
->>> On 8.12.2026 22:25, Peter Xu wrote:
->>>> On Fri, Oct 23, 2026 at 09:16:18PM +0200, Maciej S. Szmigiero wrote:
->>>>> @@ -813,8 +803,12 @@ int kvmppc_xive_connect(SpaprInterruptController *intc, uint32_t nr_servers,
->>>>>        memory_region_add_subregion_overlap(&xive->tm_mmio, 0,
->>>>>                                            &xive->tm_mmio_kvm, 1);
->>>>> -    xive->change = qemu_add_vm_change_state_handler(
->>>>> -        kvmppc_xive_change_state_handler, xive);
->>>>> +    xive->change_start = qemu_add_vm_change_state_handler_prio_full(
->>>>> +        kvmppc_xive_change_state_start, NULL, xive,
->>>>> +        VM_CHANGE_STATE_PRI_HIGH, VM_CHANGE_STATE_DEPTH_XIVE);
->>>>> +    xive->change_stop = qemu_add_vm_change_state_handler_prio_full(
->>>>> +        kvmppc_xive_change_state_stop, NULL, xive,
->>>>> +        VM_CHANGE_STATE_PRI_NORMAL, VM_CHANGE_STATE_DEPTH_XIVE);
->>>> So this is one example I start to question myself, on why we needed this if
->>>> we have the depth info.  I meant, why we still need to specify two
->>>> different priorities for a same type of device.  We shouldn't.
->>>>
->>>> The depth is exactly the info needed to solve this ordering problem.
->>>>
->>>> I believe it is because we do priority-first approach, which makes sense
->>>> when we only think about VFIO and its trick on threadify the state
->>>> transition.  But then it stops making a lot of sense here.. and then it
->>>> also makes these changes very weird, requiring different PRIORITY passed
->>>> into vmstate handlers, and split start/stop.
->>>>
->>>> So I'm exploring if we can still make it depth-first, then such issue
->>>> should go away.  At least, avoid specifying different priorities.
->>>>
->>>> If we go back and think about the VFIO problem, it's fundamentally not
->>>> about priority, it's about asynchronous.
->>>>
->>>> So I have another thought.  I apologize if I'm asking different things
->>>> during review, but essentailly I'm thinking with you together to figure out
->>>> the right approach, and it looks like the problem isn't that trivial to
->>>> notice what is right upfront..
->>> Figuring out all possible ordering dependencies between various VM state
->>> change handlers for this v2 took quite a bit of work...
->> Thanks for looking into all these.  I hope most of the hard works were not
->> really wasted, because the next version needs to be done on top of the same
->> understanding, which was the most important findings.
->>
->>> Hopefully this new overall design will turn out to be the final one.
->> Let's try to discuss more thoroughly before doing anything.
->>
->>>> So... How about we don't introduce priority at all, but instead this?
->>>>
->>>>     (1) Provide async support for vmstate notifiers
->>>>
->>>>     It means, when an notifier->async is set, vm_state_notify() will create a
->>>>     thread, let it run, and move on running all the rest notifiers with the
->>>>     same depth, then before moving to the next depth, join() all the async
->>>>     notifier threads.  We should likely declare that no BQL is allowed or it
->>>>     doesn't make sense doing async at all (and vm_state_notify holds it).
->>>>
->>>>     (2) Merge VFIO's prepare_cb() and cb() into one async notifier
->>>>
->>>>     In the notifier, it needs to do the trick I mentioned while discussing
->>>>     with you on v1, roughly:
->>>>
->>>>     [1] https://lore.kernel.org/qemu-devel/ah86Z0r5sMnxwgo-@x1.local/
->>>>
->>>>     There, sem can't work because we don't have the main thread doing SYNC,
->>>>     so we need N vfio threads sync itself, start with moving to P2P, all wait
->>>>     on vfio_p2p_done_event, then moving to PRECOPY_STOP together.
->>>>
->>>>     With this, we can also drop the prepare_cb() completely from the notifier
->>>>     core when doing this, similarly like what this series do, but without
->>>>     introducing a new priority concept: just do it in the same notifier with
->>>>     the sync trick above [1].
->>> Unless I missed something we still need prepare_cb() (or its equivalent of
->>> HIGH priority) for implementing the old non-parallelized
->>> (x-migration-parallel-states=off) mode for benchmarking/debugging/working
->>> around bugs here and there.
->> Can we drop it directly and compare between branches?  It would be good to
->> hear from Avihai on this if he can comment.  It was a nice debug feature if
->> trivial, but not justified to keep the notifier API only for that if the
->> concurrent approach is always better.
+> Signed-off-by: Vladimir Sementsov-Ogievskiy <vsementsov@yandex-team.ru>
+> Acked-by: Peter Xu <peterx@redhat.com>
+> ---
+>   tests/functional/x86_64/meson.build           |   1 +
+>   tests/functional/x86_64/test_tap_migration.py | 425 ++++++++++++++++++
+>   2 files changed, 426 insertions(+)
+>   create mode 100755 tests/functional/x86_64/test_tap_migration.py
 > 
-> Hi,
-> 
-> Sorry, I've been busy with other stuff and couldn't follow all the details, so please bear with me.
-> 
-> Indeed, device state transition can be a delicate flow in FW, so I can imagine it'd be useful to have an option to run it serially for debug/testing purposes.
-> If you want to drop the prepare_cb() from notifier core, maybe we can implement a VFIO-only serial flow through the notifier->async()? E.g., a lock internal to VFIO?
+> diff --git a/tests/functional/x86_64/meson.build b/tests/functional/x86_64/meson.build
+> index bcda07620ff..a2bbc2bbd0e 100644
+> --- a/tests/functional/x86_64/meson.build
+> +++ b/tests/functional/x86_64/meson.build
+> @@ -54,4 +54,5 @@ tests_x86_64_system_thorough = [
+>     'virtio_gpu',
+>     'rebuild_vmfd',
+>     'vhost_vsock_cpr',
+> +  'tap_migration',
+>   ]
+> diff --git a/tests/functional/x86_64/test_tap_migration.py b/tests/functional/x86_64/test_tap_migration.py
+> new file mode 100755
+> index 00000000000..a34bd94fd25
+> --- /dev/null
+> +++ b/tests/functional/x86_64/test_tap_migration.py
+> @@ -0,0 +1,425 @@
+> +#!/usr/bin/env python3
+> +#
+> +# Functional test that tests TAP local migration
+> +# with fd passing
+> +#
+> +# Copyright (c) Yandex Technologies LLC, 2026
+> +#
+> +# SPDX-License-Identifier: GPL-2.0-or-later
+> +
+> +import os
+> +import time
+> +import subprocess
+> +from subprocess import run
+> +import signal
+> +import ctypes
+> +import ctypes.util
+> +import unittest
+> +from contextlib import contextmanager, ExitStack
+> +
+> +from qemu_test import (
+> +    LinuxKernelTest,
+> +    Asset,
+> +    exec_command_and_wait_for_pattern,
+> +    skipIfMissingCommands,
+> +)
+> +from qemu_test.decorators import skipWithoutSudo
+> +
+> +
+> +GUEST_IP = "192.168.100.2"
+> +GUEST_IP_MASK = f"{GUEST_IP}/24"
+> +GUEST_MAC = "d6:0d:75:f8:0f:b7"
+> +HOST_IP = "192.168.100.1"
+> +HOST_IP_MASK = f"{HOST_IP}/24"
+> +TAP_ID = "tap0"
+> +TAP_ID2 = "tap1"
+> +TAP_MAC = "e6:1d:44:b5:03:5d"
 
-I guess you mean using the whole new VFIO device state change framework and its
-threads but having a serialization interlock around actual changing of state
-operation done by these threads?
+  Hi Vladimir!
 
-This would still use mostly the new code and new VM state change handler ordering,
-so wouldn't be optimal from debugging/regression checking perspective.
+This test uses hardcoded "tap0" and "tap1" names for the interfaces ... what 
+if there is already such an interface on the host? I think that would result 
+in a clash ... I think this test should handle this more gracefully, e.g. by 
+skipping the test in this case?
 
-I think we should just keep the existing prepare_cb() functionality.
-After all, it's already there and does not conflict with the new async notifiers.
+> +NETNS = f"qemu_test_ns_{os.getpid()}"
+> +
+> +
+> +def ip(args, check=True) -> None:
+> +    """Run ip command with sudo"""
+> +    run(["sudo", "ip"] + args, check=check)
+> +
+> +
+> +@contextmanager
+> +def switch_netns(netns_name):
+> +    libc = ctypes.CDLL(ctypes.util.find_library("c"))
+> +    netns_path = f"/var/run/netns/{netns_name}"
 
-> Thanks.
+This is very specific to Linux ... maybe this test should get a 
+@skipUnlessOperatingSystem('Linux') decorator below the other @skip... 
+decorators, just to be sure?
 
-Thanks,
-Maciej
+> +    def switch_to_fd(fd, check: bool = False):
+> +        """Switch to netns by file descriptor"""
+> +        sys_setns = 308
+
+setns is only 308 on x86, xtensa and mips hosts ... it has a different 
+number on other host architecture, so if anybody tries to e.g. run this on a 
+ppc64 machine, this falls apart.
+
+> +        clone_newnet = 0x40000000
+> +        ret = libc.syscall(sys_setns, fd, clone_newnet)
+
+So this part doesn't run with sudo, does it? Is this syscall available for 
+the normal users, or does this require any special capabilities?
+
+> +        if check and ret != 0:
+> +            raise RuntimeError("syscall SETNS failed")
+> +
+> +    with ExitStack() as stack:
+> +        original_netns_fd = os.open("/proc/self/ns/net", os.O_RDONLY)
+> +        stack.callback(os.close, original_netns_fd)
+> +
+> +        ip(["netns", "add", netns_name])
+> +        stack.callback(ip, ["netns", "del", netns_name], check=False)
+> +
+> +        new_netns_fd = os.open(netns_path, os.O_RDONLY)
+> +        stack.callback(os.close, new_netns_fd)
+> +
+> +        switch_to_fd(new_netns_fd)
+> +        stack.callback(switch_to_fd, original_netns_fd, check=False)
+> +
+> +        yield
+> +
+> +
+> +def del_tap(tap_name: str = TAP_ID) -> None:
+> +    ip(["tuntap", "del", tap_name, "mode", "tap", "multi_queue"], check=False)
+> +
+> +
+> +def init_tap(tap_name: str = TAP_ID, with_ip: bool = True) -> None:
+> +    ip(["tuntap", "add", "dev", tap_name, "mode", "tap", "multi_queue"])
+> +    if with_ip:
+> +        ip(["link", "set", "dev", tap_name, "address", TAP_MAC])
+> +        ip(["addr", "add", HOST_IP_MASK, "dev", tap_name])
+> +    ip(["link", "set", tap_name, "up"])
+> +
+> +
+> +def switch_network_to_tap2() -> None:
+> +    ip(["link", "set", TAP_ID2, "down"])
+> +    ip(["link", "set", TAP_ID, "down"])
+> +    ip(["addr", "delete", HOST_IP_MASK, "dev", TAP_ID])
+> +    ip(["link", "set", "dev", TAP_ID2, "address", TAP_MAC])
+> +    ip(["addr", "add", HOST_IP_MASK, "dev", TAP_ID2])
+> +    ip(["link", "set", TAP_ID2, "up"])
+> +
+> +
+> +def parse_ping_line(line: str) -> float:
+> +    # suspect lines like
+> +    # [1748524876.590509] 64 bytes from 94.245.155.3 \
+> +    #      (94.245.155.3): icmp_seq=1 ttl=250 time=101 ms
+> +    spl = line.split()
+> +    return float(spl[0][1:-1])
+> +
+> +
+> +def parse_ping_output(out) -> float:
+> +    lines = [x for x in out.split("\n") if x.startswith("[")]
+> +
+> +    max_gap = 0.0
+> +    prev_timestamp = None
+> +
+> +    for line in lines:
+> +        if "no ans" not in line:
+> +            # This is a successful ping line
+> +            try:
+> +                timestamp = parse_ping_line(line)
+> +                if prev_timestamp is not None:
+> +                    gap = timestamp - prev_timestamp
+> +                    if gap > max_gap:
+> +                        max_gap = gap
+> +                prev_timestamp = timestamp
+> +            except (IndexError, ValueError):
+> +                # Skip malformed lines
+> +                continue
+> +
+> +    assert prev_timestamp is not None, "No successful pings found"
+> +    assert max_gap > 0.0, "Need at least two successful pings to calculate gap"
+> +
+> +    return max_gap
+> +
+> +
+> +def wait_migration_finish(source_vm, target_vm):
+> +    migr_events = (
+> +        ("MIGRATION", {"data": {"status": "completed"}}),
+> +        ("MIGRATION", {"data": {"status": "failed"}}),
+> +    )
+> +
+> +    source_e = source_vm.events_wait(migr_events)["data"]
+> +    target_e = target_vm.events_wait(migr_events)["data"]
+> +
+> +    source_s = source_vm.cmd("query-status")["status"]
+> +    target_s = target_vm.cmd("query-status")["status"]
+> +
+> +    assert (
+> +        source_e["status"] == "completed"
+> +        and target_e["status"] == "completed"
+> +        and source_s == "postmigrate"
+> +        and target_s == "paused"
+> +    ), f"""Migration failed:
+> +    SRC status: {source_s}
+> +    SRC event: {source_e}
+> +    TGT status: {target_s}
+> +    TGT event:{target_e}"""
+> +
+> +
+> +@skipIfMissingCommands("ip", "ping")
+> +@skipWithoutSudo()
+> +class TAPFdMigration(LinuxKernelTest):
+> +    ASSET_ALPINE_ISO = Asset(
+> +        (
+> +            "https://dl-cdn.alpinelinux.org/"
+> +            "alpine/v3.22/releases/x86_64/alpine-standard-3.22.1-x86_64.iso"
+> +        ),
+> +        "96d1b44ea1b8a5a884f193526d92edb4676054e9fa903ad2f016441a0fe13089",
+> +    )
+> +
+> +    @classmethod
+> +    def setUpClass(cls):
+> +        super().setUpClass()
+> +
+> +        # The test namespace has no external connectivity.
+> +        cls.ASSET_ALPINE_ISO.fetch()
+> +
+> +        try:
+> +            cls.netns_context = switch_netns(NETNS)
+> +            cls.netns_context.__enter__()
+> +        except (OSError, subprocess.CalledProcessError) as e:
+> +            raise unittest.SkipTest(f"can't switch network namespace: {e}")
+> +
+> +    @classmethod
+> +    def tearDownClass(cls):
+> +        if hasattr(cls, "netns_context"):
+> +            cls.netns_context.__exit__(None, None, None)
+> +        super().tearDownClass()
+> +
+> +    def setUp(self):
+> +        super().setUp()
+> +
+> +        self.require_accelerator("kvm")
+> +        self.set_machine("q35")
+> +
+> +        self.setup_shared_memory()
+> +
+> +        init_tap()
+> +
+> +        self.outer_ping_proc = None
+> +
+> +    def tearDown(self):
+> +        with ExitStack() as stack:
+> +            stack.callback(super().tearDown)
+> +
+> +            if self.shm_path:
+> +                stack.callback(lambda p: (os.unlink(p) if os.path.exists(p)
+> +                                         else None),
+> +                               self.shm_path)
+> +                self.shm_path = None
+> +
+> +            stack.callback(del_tap, TAP_ID2)
+> +            stack.callback(del_tap, TAP_ID)
+> +
+> +            if self.outer_ping_proc:
+> +                self.stop_outer_ping()
+> +
+> +    def start_outer_ping(self) -> None:
+> +        assert self.outer_ping_proc is None
+> +        self.outer_ping_log = self.scratch_file("ping.log")
+> +        with open(self.outer_ping_log, "w", encoding="utf-8") as f:
+> +            self.outer_ping_proc = subprocess.Popen(
+> +                ["sudo", "ping", "-i", "0", "-O", "-D", GUEST_IP],
+> +                text=True,
+> +                stdout=f,
+> +            )
+> +
+> +    def stop_outer_ping(self) -> str:
+> +        assert self.outer_ping_proc
+> +        self.outer_ping_proc.send_signal(signal.SIGINT)
+> +
+> +        self.outer_ping_proc.communicate(timeout=5)
+> +        self.outer_ping_proc = None
+> +
+> +        with open(self.outer_ping_log, encoding="utf-8") as f:
+> +            return f.read()
+> +
+> +    def stop_ping_and_check(self):
+> +        ping_res = self.stop_outer_ping()
+> +
+> +        disconnect_time = parse_ping_output(ping_res)
+> +        if disconnect_time > 0.5:
+> +            self.fail(f"long disconnect time: {disconnect_time}")
+> +
+> +    def one_ping_from_guest(self, vm) -> None:
+> +        exec_command_and_wait_for_pattern(
+> +            self,
+> +            f"ping -c 1 -W 1 {HOST_IP}",
+> +            "1 packets transmitted, 1 packets received",
+> +            "1 packets transmitted, 0 packets received",
+> +            vm=vm,
+> +        )
+> +        self.wait_for_console_pattern("# ", vm=vm)
+> +
+> +    def one_ping_from_host(self) -> None:
+> +        run(
+> +            ["ping", "-c", "1", "-W", "1", GUEST_IP],
+> +            stdout=subprocess.DEVNULL,
+> +            check=True,
+> +        )
+> +
+> +    def setup_shared_memory(self):
+> +        self.shm_path = f"/dev/shm/qemu_test_{os.getpid()}"
+> +
+> +        try:
+> +            with open(self.shm_path, "wb") as f:
+> +                f.write(b"\0" * (1024 * 1024 * 1024))  # 1GB
+
+Can you use the truncate() function from Python instead?
+
+> +        except OSError as e:
+> +            self.fail(f"Failed to create shared memory file: {e}")
+> +
+> +    def prepare_vm(self, vm, shm_path, incoming):
+> +        if not vm:
+> +            vm = self.vm
+> +
+> +        vm.set_console()
+> +        vm.add_args("-accel", "kvm")
+> +        vm.add_args("-device", "pcie-pci-bridge,id=pci.1,bus=pcie.0")
+> +        vm.add_args("-m", "1G")
+> +        vm.add_args("-net", "none")
+> +
+> +        vm.add_args(
+> +            "-object",
+> +            f"memory-backend-file,id=ram0,size=1G,mem-path={shm_path},share=on",
+> +        )
+> +        vm.add_args("-machine", "memory-backend=ram0")
+> +
+> +        vm.add_args(
+> +            "-drive",
+> +            f"file={self.ASSET_ALPINE_ISO.fetch()},media=cdrom,format=raw",
+> +        )
+> +
+> +        vm.add_args("-S")
+> +
+> +        if incoming:
+> +            vm.add_args("-incoming", "defer")
+> +
+> +    def add_virtio_net(
+> +        self, vm, vhost: bool, tap_name: str, local: bool, incoming: bool
+> +    ):
+> +        netdev_params = {
+> +            "id": "netdev.1",
+> +            "vhost": vhost,
+> +            "type": "tap",
+> +            "queues": 4,
+> +            "script": "no",
+> +            "downscript": "no",
+> +            "x-permit-local-migration": local,
+> +        }
+> +
+> +        if not (local and incoming):
+> +            netdev_params["vnet_hdr"] = True
+> +            netdev_params["ifname"] = tap_name
+> +
+> +        vm.cmd("netdev_add", netdev_params)
+> +
+> +        vm.cmd(
+> +            "device_add",
+> +            driver="virtio-net-pci",
+> +            romfile="",
+> +            id="vnet.1",
+> +            netdev="netdev.1",
+> +            mq=True,
+> +            vectors=18,
+> +            bus="pci.1",
+> +            mac=GUEST_MAC,
+> +            disable_legacy="off",
+> +        )
+> +
+> +    def set_migration_capabilities(self, vm, local):
+> +        vm.cmd(
+> +            "migrate-set-capabilities",
+> +            {
+> +                "capabilities": [
+> +                    {"capability": "events", "state": True},
+> +                    {"capability": "x-ignore-shared", "state": True},
+> +                ]
+> +            },
+> +        )
+> +        vm.cmd("migrate-set-parameters", {"local": local})
+> +
+> +    def setup_guest_network(self) -> None:
+> +        exec_command_and_wait_for_pattern(self, "ip addr", "# ")
+> +        exec_command_and_wait_for_pattern(
+> +            self,
+> +            f"ip addr add {GUEST_IP_MASK} dev eth0 && "
+> +            "ip link set eth0 up && echo OK",
+> +            "OK",
+> +        )
+> +        self.wait_for_console_pattern("# ")
+> +
+> +    def migrate(self, vm, mig_sock):
+> +        vm.cmd("migrate", uri=f"unix:{mig_sock}")
+> +
+> +    def do_test_tap_fd_migration(self, vhost, local=True):
+> +        socket_dir = self.socket_dir()
+> +        mig_sock = os.path.join(socket_dir.name, "mig.sock")
+> +
+> +        # Setup second TAP if needed
+> +        if not local:
+> +            del_tap(TAP_ID2)
+> +            init_tap(TAP_ID2, with_ip=False)
+> +
+> +        self.prepare_vm(self.vm, self.shm_path, False)
+> +        self.vm.launch()
+> +        self.set_migration_capabilities(self.vm, local=local)
+> +        self.add_virtio_net(self.vm, vhost, TAP_ID, local, incoming=False)
+> +
+> +        self.vm.cmd("cont")
+> +        self.wait_for_console_pattern("login:")
+> +        exec_command_and_wait_for_pattern(self, "root", "# ")
+> +
+> +        self.setup_guest_network()
+> +
+> +        self.one_ping_from_guest(self.vm)
+> +        self.one_ping_from_host()
+> +        self.start_outer_ping()
+> +
+> +        # Get some successful pings before migration
+> +        time.sleep(0.5)
+> +
+> +        target_vm = self.get_vm(name="target")
+> +        self.prepare_vm(target_vm, self.shm_path, True)
+> +
+> +        target_vm.launch()
+> +        if not local:
+> +            tap_name = TAP_ID2
+> +        else:
+> +            tap_name = TAP_ID
+> +        self.set_migration_capabilities(target_vm, local=local)
+> +        self.add_virtio_net(target_vm, vhost, tap_name, local, incoming=True)
+> +
+> +        target_vm.cmd("migrate-incoming", {"uri": f"unix:{mig_sock}"})
+> +
+> +        self.log.info("Starting migration")
+> +        self.migrate(self.vm, mig_sock)
+> +
+> +        self.log.info("Waiting for migration completion")
+> +        wait_migration_finish(self.vm, target_vm)
+> +
+> +        # Switch network to tap1 if not using local-migration
+> +        if not local:
+> +            switch_network_to_tap2()
+> +
+> +        target_vm.cmd("cont")
+> +
+> +        self.log.info("Verifying PING on target VM after migration")
+> +
+> +        # Keep the stopped source alive while checking the target.
+> +        time.sleep(0.3)
+> +        self.stop_ping_and_check()
+> +
+> +        self.one_ping_from_guest(target_vm)
+> +        self.one_ping_from_host()
+> +
+> +        self.vm.shutdown()
+> +        target_vm.shutdown()
+> +
+> +    def test_tap_fd_migration(self):
+> +        self.do_test_tap_fd_migration(False)
+> +
+> +    def test_tap_fd_migration_vhost(self):
+> +        self.do_test_tap_fd_migration(True)
+> +
+> +    def test_tap_new_tap_migration(self):
+> +        self.do_test_tap_fd_migration(False, local=False)
+> +
+> +    def test_tap_new_tap_migration_vhost(self):
+> +        self.do_test_tap_fd_migration(True, local=False)
+> +
+> +
+> +if __name__ == "__main__":
+> +    LinuxKernelTest.main()
 
 
