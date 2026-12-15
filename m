@@ -1,26 +1,26 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83DAF606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 10:16:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55042606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 10:16:15 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdPZd-0003JH-6T; Tue, 15 Dec 2026 05:15:57 -0500
+	id 1xdPZn-0003yv-2i; Tue, 15 Dec 2026 05:16:07 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <tangtao1634@phytium.com.cn>)
- id 1xdPVC-0004N2-8V; Tue, 15 Dec 2026 05:11:24 -0500
+ id 1xdPVj-0004gH-0K; Tue, 15 Dec 2026 05:11:58 -0500
 Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net ([162.243.164.118])
  by eggs.gnu.org with esmtp (Exim 4.90_1)
  (envelope-from <tangtao1634@phytium.com.cn>)
- id 1xdPV5-0001Pe-2m; Tue, 15 Dec 2026 05:11:19 -0500
+ id 1xdPVg-0004bF-P4; Tue, 15 Dec 2026 05:11:54 -0500
 Received: from prodtpl.icoremail.net (unknown [10.12.1.20])
- by hzbj-icmmx-7 (Coremail) with UTF8SMTP id AQAAfwBnF5xAEiFr20ozCA--.8206S2;
- Tue, 15 Dec 2026 18:11:12 +0800 (CST)
+ by hzbj-icmmx-6 (Coremail) with UTF8SMTP id AQAAfwAH6X1kEiFrXs5pAg--.27457S2; 
+ Tue, 15 Dec 2026 18:11:48 +0800 (CST)
 Received: from phytium.com.cn (unknown [218.76.62.144])
- by mail (Coremail) with SMTP id AQAAf8Dwa3Q9EiFroAAJAQ--.63607S3;
- Tue, 15 Dec 2026 18:11:09 +0800 (CST)
+ by mail (Coremail) with SMTP id AQAAf8Dw9HNgEiFr1QAJAQ--.55999S3;
+ Tue, 15 Dec 2026 18:11:45 +0800 (CST)
 From: Tao Tang <tangtao1634@phytium.com.cn>
 To: Peter Maydell <peter.maydell@linaro.org>,
  Eric Auger <eric.auger@redhat.com>
@@ -32,25 +32,25 @@ Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org,
  Chen Baozi <chenbaozi@phytium.com.cn>,
  Jim MacArthur <jim.macarthur@linaro.org>,
  Tao Tang <tangtao1634@phytium.com.cn>
-Subject: [PATCH v7 11/28] hw/arm/smmu-common: Implement Secure state handling
- in ptw
-Date: Tue, 15 Dec 2026 18:11:08 +0800
-Message-Id: <20261215101108.3425721-1-tangtao1634@phytium.com.cn>
+Subject: [PATCH v7 17/28] hw/arm/smmuv3: Scope IOTLB invalidation and VMID
+ tagging by SEC_SID
+Date: Tue, 15 Dec 2026 18:11:44 +0800
+Message-Id: <20261215101144.3426892-1-tangtao1634@phytium.com.cn>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261215095517.3401069-1-tangtao1634@phytium.com.cn>
 References: <20261215095517.3401069-1-tangtao1634@phytium.com.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: AQAAf8Dwa3Q9EiFroAAJAQ--.63607S3
-X-CM-SenderInfo: pwdqw3tdrrljuu6sx5pwlxzhxfrphubq/1tbiAQAKBWsgQ8kEigAAsB
-Authentication-Results: hzbj-icmmx-7; spf=neutral smtp.mail=tangtao163
+X-CM-TRANSID: AQAAf8Dw9HNgEiFr1QAJAQ--.55999S3
+X-CM-SenderInfo: pwdqw3tdrrljuu6sx5pwlxzhxfrphubq/1tbiAQAKBWsgQ8kEmwAAsQ
+Authentication-Results: hzbj-icmmx-6; spf=neutral smtp.mail=tangtao163
  4@phytium.com.cn;
-X-Coremail-Antispam: 1Uk129KBjvAXoW3trWxCF4kJF1kurW3CFyDWrg_yoW8JFW7uo
- WSkr4Ygw409w13u3Wjkr18Jas7uFWvg3yrZr4YyrsI9a17A345GFyUtwsxZa9Yq348AF4x
- tF93Ga1rXFy8Arn5n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7KY7ZEXasCq-sGcSsGvf
- J3UbIjqfuFe4nvWSU8nxnvy29KBjDU0xBIdaVrnUUvcSsGvfC2KfnxnUUI43ZEXa7xR_UU
- UUUUUUU==
+X-Coremail-Antispam: 1Uk129KBjvJXoW3ury7WFyDZFWUCw45tr4kXrb_yoWDZrW3pF
+ 4Dur95Gr18CF93ZasrAw4xu3ZxXw1DKryakr90gF9Yka4kAryUXr4DCw15Ar9rWr13CrZx
+ Z3yUWr45ZF17ZrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
+ DUYxn0WfASr-VFAU7a7-sFnT9fnUUIcSsGvfJ3UbIYCTnIWIevJa73UjIFyTuYvj4RJUUU
+ UUUUU
 Received-SPF: pass client-ip=162.243.164.118;
  envelope-from=tangtao1634@phytium.com.cn;
  helo=zg8tmtyylji0my4xnjqumte4.icoremail.net
@@ -73,363 +73,252 @@ List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Enhance the page table walker to correctly handle Secure and Non-secure
-memory accesses. This change introduces logic to select the appropriate
-address space and enforce architectural security policies during walks.
+IOTLB invalidation must select the security state represented in the
+cache key. Add SEC_SID matching to the invalidation helpers and propagate
+the command queue or command-selected state through TLBI handling.
 
-The page table walker now correctly processes Secure Stage 1
-translations. Key changes include:
+Select stage-2 capability from the issuing command queue when deciding
+whether to match VMID, including SEL2 for the Secure command queue.
+Use the same stage-2 capability check as NH TLBI when tagging the
+entry. With SEL2 clear, Secure stage-1 entries use the internal
+no-VMID value -1. Non-secure VMID handling is unchanged.
 
-- The get_pte() function now uses the effective security state to fetch
-page-table entries from either the Secure or Non-secure address space,
-with explicit transaction attributes matching that address space.
-
-- The stage 1 walker tracks the security state, respecting the NSCFG
-and NSTable attributes. It correctly handles the hierarchical security
-model: if a table descriptor in a Secure walk has NSTable=1, all
-subsequent lookups for that walk are forced into the Non-secure space.
-This is a one-way transition, as specified by the architecture.
-
-- The final TLB entry is tagged with the correct output address space,
-ensuring proper memory isolation.
-
-Adapt the stage-2 walker to get_pte()'s new interface and record
-its Non-secure output AddressSpace.
-
-Note: We do not yet support Secure stage 2 translations. This patch
-only implements Secure stage 1 page-table walks. Baseline propagation
-of the incoming NS attribute for stage 1 bypass is handled separately
-in this series with ATTR_PERMS_OVR == 0. Full ATTR_PERMS_OVR support
-is left for a separate series.
+Preserve full-cache invalidation for operations that require it and
+include SEC_SID in the affected invalidation traces.
 
 Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
-Reviewed-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-Reviewed-by: Eric Auger <eric.auger@redhat.com>
+Reviewed-by: Jim MacArthur <jim.macarthur@linaro.org>
 ---
- include/hw/arm/smmu-common.h |  7 ++--
- hw/arm/smmu-common.c         | 67 ++++++++++++++++++++++++++++--------
- hw/arm/smmuv3.c              | 16 +++++----
- 3 files changed, 66 insertions(+), 24 deletions(-)
+ include/hw/arm/smmu-common.h |  1 +
+ include/hw/arm/smmuv3.h      |  6 ++++--
+ hw/arm/smmu-common.c         | 18 ++++++++++++++++
+ hw/arm/smmuv3.c              | 41 +++++++++++++++++++++---------------
+ hw/arm/trace-events          |  3 ++-
+ 5 files changed, 49 insertions(+), 20 deletions(-)
 
 diff --git a/include/hw/arm/smmu-common.h b/include/hw/arm/smmu-common.h
-index 5dbc8513505..424f10bcf16 100644
+index 6d468a8dc99..92bab819653 100644
 --- a/include/hw/arm/smmu-common.h
 +++ b/include/hw/arm/smmu-common.h
-@@ -222,18 +222,19 @@ static inline uint16_t smmu_get_sid(SMMUDevice *sdev)
+@@ -267,6 +267,7 @@ SMMUIOTLBKey smmu_get_iotlb_key(int asid, int vmid, uint64_t iova,
+                                 uint8_t tg, uint8_t level, SMMUSecSID sec_sid);
+ SMMUConfigKey smmu_get_config_key(SMMUDevice *sdev, SMMUSecSID sec_sid);
+ void smmu_iotlb_inv_all(SMMUState *s);
++void smmu_iotlb_inv_by_sec_sid(SMMUState *s, SMMUSecSID sec_sid);
+ void smmu_iotlb_inv_asid_vmid(SMMUState *s, int asid, int vmid,
+                               SMMUSecSID sec_sid);
+ void smmu_iotlb_inv_vmid(SMMUState *s, int vmid, SMMUSecSID sec_sid);
+diff --git a/include/hw/arm/smmuv3.h b/include/hw/arm/smmuv3.h
+index 8cd2edc3412..07690e97c9f 100644
+--- a/include/hw/arm/smmuv3.h
++++ b/include/hw/arm/smmuv3.h
+@@ -110,8 +110,10 @@ OBJECT_DECLARE_TYPE(SMMUv3State, SMMUv3Class, ARM_SMMUV3)
  
- /**
-  * smmu_ptw - Perform the page table walk for a given iova / access flags
-- * pair, according to @cfg translation config
-+ * pair, according to @cfg translation config and @sec_sid
-  */
- int smmu_ptw(SMMUState *bs, SMMUTransCfg *cfg, dma_addr_t iova,
-              IOMMUAccessFlags perm, SMMUTLBEntry *tlbe,
--             SMMUPTWEventInfo *info);
-+             SMMUPTWEventInfo *info, SMMUSecSID sec_sid);
+ #define STAGE1_SUPPORTED(s) \
+     FIELD_EX32((s)->bank[SMMU_SEC_SID_NS].idr[0], IDR0, S1P)
+-#define STAGE2_SUPPORTED(s) \
+-    FIELD_EX32((s)->bank[SMMU_SEC_SID_NS].idr[0], IDR0, S2P)
++#define STAGE2_SUPPORTED(s, sec_sid) \
++    (smmu_sec_sid_is_secure(sec_sid) ? \
++     FIELD_EX32((s)->bank[SMMU_SEC_SID_S].idr[1], S_IDR1, SEL2) : \
++     FIELD_EX32((s)->bank[SMMU_SEC_SID_NS].idr[0], IDR0, S2P))
  
- /*
-  * smmu_translate - Look for a translation in TLB, if not, do a PTW.
-  * Returns NULL on PTW error or incase of TLB permission errors.
-  */
- SMMUTLBEntry *smmu_translate(SMMUState *bs, SMMUTransCfg *cfg, dma_addr_t addr,
--                             IOMMUAccessFlags flag, SMMUPTWEventInfo *info);
-+                             IOMMUAccessFlags flag, SMMUPTWEventInfo *info,
-+                             SMMUSecSID sec_sid);
- 
- /**
-  * select_tt - compute which translation table shall be used according to
+ static inline SMMUv3RegBank *smmuv3_bank(SMMUv3State *s, SMMUSecSID sec_sid)
+ {
 diff --git a/hw/arm/smmu-common.c b/hw/arm/smmu-common.c
-index 0f079b16868..22a6e9d863c 100644
+index 6148e1555c3..beff5d6288b 100644
 --- a/hw/arm/smmu-common.c
 +++ b/hw/arm/smmu-common.c
-@@ -413,13 +413,13 @@ void smmu_iotlb_inv_vmid_s1(SMMUState *s, int vmid)
-  * @base_addr[@index]
-  */
- static int get_pte(dma_addr_t baseaddr, uint32_t index, uint64_t *pte,
--                   SMMUPTWEventInfo *info)
-+                   SMMUPTWEventInfo *info, AddressSpace *as, MemTxAttrs attrs)
- {
-     int ret;
-     dma_addr_t addr = baseaddr + index * sizeof(*pte);
+@@ -222,12 +222,30 @@ void smmu_iotlb_insert(SMMUState *bs, SMMUTransCfg *cfg, SMMUTLBEntry *new,
+     g_hash_table_insert(bs->iotlb, key, new);
+ }
  
-     /* TODO: guarantee 64-bit single-copy atomicity */
--    ret = ldq_le_dma(&address_space_memory, addr, pte, MEMTXATTRS_UNSPECIFIED);
-+    ret = ldq_le_dma(as, addr, pte, attrs);
- 
-     if (ret != MEMTX_OK) {
-         info->type = SMMU_PTW_ERR_WALK_EABT;
-@@ -506,7 +506,8 @@ static inline int translate_table_addr_ipa(SMMUState *bs,
-     asid = cfg->asid;
-     cfg->stage = SMMU_STAGE_2;
-     cfg->asid = -1;
--    cached_entry = smmu_translate(bs, cfg, addr, IOMMU_RO, info);
-+    cached_entry = smmu_translate(bs, cfg, addr, IOMMU_RO, info,
-+                                  SMMU_SEC_SID_NS);
-     cfg->asid = asid;
-     cfg->stage = SMMU_NESTED;
- 
-@@ -529,6 +530,7 @@ static inline int translate_table_addr_ipa(SMMUState *bs,
-  * @perm: access type
-  * @tlbe: SMMUTLBEntry (out)
-  * @info: handle to an error info
-+ * @sec_sid: StreamID Security state
-  *
-  * Return 0 on success, < 0 on error. In case of error, @info is filled
-  * and tlbe->perm is set to IOMMU_NONE.
-@@ -537,12 +539,16 @@ static inline int translate_table_addr_ipa(SMMUState *bs,
-  */
- static int smmu_ptw_64_s1(SMMUState *bs, SMMUTransCfg *cfg,
-                           dma_addr_t iova, IOMMUAccessFlags perm,
--                          SMMUTLBEntry *tlbe, SMMUPTWEventInfo *info)
-+                          SMMUTLBEntry *tlbe, SMMUPTWEventInfo *info,
-+                          SMMUSecSID sec_sid)
- {
-     dma_addr_t baseaddr, indexmask;
-     SMMUStage stage = cfg->stage;
-     SMMUTransTableInfo *tt = select_tt(cfg, iova);
-     uint8_t level, granule_sz, inputsize, stride;
-+    int nscfg, current_ns;
-+    bool sid_is_ns = !smmu_sec_sid_is_secure(sec_sid);
-+    SMMUSecSID table_sec_sid;
- 
-     if (!tt || tt->disabled) {
-         info->type = SMMU_PTW_ERR_TRANSLATION;
-@@ -557,6 +563,7 @@ static int smmu_ptw_64_s1(SMMUState *bs, SMMUTransCfg *cfg,
- 
-     baseaddr = extract64(tt->ttb, 0, cfg->oas);
-     baseaddr &= ~indexmask;
-+    nscfg = tt->nscfg;
- 
-     while (level < VMSA_LEVELS) {
-         uint64_t subpage_size = 1ULL << level_shift(level, granule_sz);
-@@ -565,8 +572,20 @@ static int smmu_ptw_64_s1(SMMUState *bs, SMMUTransCfg *cfg,
-         uint64_t pte, gpa;
-         dma_addr_t pte_addr = baseaddr + offset * sizeof(pte);
-         uint8_t ap;
-+        AddressSpace *pte_as;
-+        MemTxAttrs pte_attrs;
-+        SMMUSecSID cur_sec_sid;
- 
--        if (get_pte(baseaddr, offset, &pte, info)) {
-+        /*
-+         * At the starting level, fetch translation tables in NS for
-+         * Non-secure streams or CD.NSCFGx == 1. Once fetching in NS,
-+         * continue the walk at subsequent levels in NS.
-+         */
-+        current_ns = sid_is_ns || nscfg;
-+        table_sec_sid = current_ns ? SMMU_SEC_SID_NS : sec_sid;
-+        pte_as = smmu_get_address_space(bs, table_sec_sid);
-+        pte_attrs = smmu_get_txattrs(table_sec_sid);
-+        if (get_pte(baseaddr, offset, &pte, info, pte_as, pte_attrs)) {
-                 goto error;
-         }
-         trace_smmu_ptw_level(stage, level, iova, subpage_size,
-@@ -591,6 +610,12 @@ static int smmu_ptw_64_s1(SMMUState *bs, SMMUTransCfg *cfg,
-                     goto error;
-                 }
-             }
++static gboolean smmu_hash_remove_by_sec_sid(gpointer key, gpointer value,
++                                            gpointer user_data)
++{
++    SMMUIOTLBKey *iotlb_key = (SMMUIOTLBKey *)key;
++    SMMUSecSID *sec_sid = (SMMUSecSID *)user_data;
 +
-+            if (!current_ns) {
-+                nscfg = PTE_NSTABLE(pte);
-+            } else {
-+                nscfg = 1;
-+            }
-             level++;
-             continue;
-         } else if (is_page_pte(pte, level)) {
-@@ -633,6 +658,12 @@ static int smmu_ptw_64_s1(SMMUState *bs, SMMUTransCfg *cfg,
-             goto error;
-         }
- 
-+        if (current_ns) {
-+            cur_sec_sid = SMMU_SEC_SID_NS;
-+        } else {
-+            cur_sec_sid = PTE_NS(pte) ? SMMU_SEC_SID_NS : SMMU_SEC_SID_S;
-+        }
-+        tlbe->entry.target_as = smmu_get_address_space(bs, cur_sec_sid);
-         tlbe->entry.translated_addr = gpa;
-         tlbe->entry.iova = iova & ~mask;
-         tlbe->entry.addr_mask = mask;
-@@ -653,6 +684,7 @@ error:
- /**
-  * smmu_ptw_64_s2 - VMSAv8-64 Walk of the page tables for a given ipa
-  * for stage-2.
-+ * @bs: smmu state which includes TLB instance
-  * @cfg: translation config
-  * @ipa: ipa to translate
-  * @perm: access type
-@@ -664,7 +696,7 @@ error:
-  * Upon success, @tlbe is filled with translated_addr and entry
-  * permission rights.
-  */
--static int smmu_ptw_64_s2(SMMUTransCfg *cfg,
-+static int smmu_ptw_64_s2(SMMUState *bs, SMMUTransCfg *cfg,
-                           dma_addr_t ipa, IOMMUAccessFlags perm,
-                           SMMUTLBEntry *tlbe, SMMUPTWEventInfo *info)
++    return SMMU_IOTLB_SEC_SID(*iotlb_key) == *sec_sid;
++}
++
+ void smmu_iotlb_inv_all(SMMUState *s)
  {
-@@ -702,7 +734,8 @@ static int smmu_ptw_64_s2(SMMUTransCfg *cfg,
-         dma_addr_t pte_addr = baseaddr + offset * sizeof(pte);
-         uint8_t s2ap;
- 
--        if (get_pte(baseaddr, offset, &pte, info)) {
-+        if (get_pte(baseaddr, offset, &pte, info, &bs->memory_as,
-+                    MEMTXATTRS_UNSPECIFIED)) {
-                 goto error;
-         }
-         trace_smmu_ptw_level(stage, level, ipa, subpage_size,
-@@ -755,6 +788,7 @@ static int smmu_ptw_64_s2(SMMUTransCfg *cfg,
-             goto error_ipa;
-         }
- 
-+        tlbe->entry.target_as = &bs->memory_as;
-         tlbe->entry.translated_addr = gpa;
-         tlbe->entry.iova = ipa & ~mask;
-         tlbe->entry.addr_mask = mask;
-@@ -796,7 +830,7 @@ static void combine_tlb(SMMUTLBEntry *tlbe, SMMUTLBEntry *tlbe_s2,
+     trace_smmu_iotlb_inv_all();
+     g_hash_table_remove_all(s->iotlb);
  }
  
- /**
-- * smmu_ptw - Walk the page tables for an IOVA, according to @cfg
-+ * smmu_ptw - Walk the page tables for an IOVA, according to @cfg and @sec_sid
-  *
-  * @bs: smmu state which includes TLB instance
-  * @cfg: translation configuration
-@@ -804,18 +838,20 @@ static void combine_tlb(SMMUTLBEntry *tlbe, SMMUTLBEntry *tlbe_s2,
-  * @perm: tentative access type
-  * @tlbe: returned entry
-  * @info: ptw event handle
-+ * @sec_sid: StreamID Security state
-  *
-  * return 0 on success
-  */
- int smmu_ptw(SMMUState *bs, SMMUTransCfg *cfg, dma_addr_t iova,
--             IOMMUAccessFlags perm, SMMUTLBEntry *tlbe, SMMUPTWEventInfo *info)
-+             IOMMUAccessFlags perm, SMMUTLBEntry *tlbe, SMMUPTWEventInfo *info,
-+             SMMUSecSID sec_sid)
++void smmu_iotlb_inv_by_sec_sid(SMMUState *s, SMMUSecSID sec_sid)
++{
++    g_assert(sec_sid < SMMU_SEC_SID_NUM);
++
++    trace_smmu_iotlb_inv_by_sec_sid(sec_sid);
++    g_hash_table_foreach_remove(s->iotlb, smmu_hash_remove_by_sec_sid,
++                                &sec_sid);
++}
++
+ static gboolean smmu_hash_remove_by_asid_vmid(gpointer key, gpointer value,
+                                               gpointer user_data)
  {
-     int ret;
-     SMMUTLBEntry tlbe_s2;
-     dma_addr_t ipa;
- 
-     if (cfg->stage == SMMU_STAGE_1) {
--        return smmu_ptw_64_s1(bs, cfg, iova, perm, tlbe, info);
-+        return smmu_ptw_64_s1(bs, cfg, iova, perm, tlbe, info, sec_sid);
-     } else if (cfg->stage == SMMU_STAGE_2) {
-         /*
-          * If bypassing stage 1(or unimplemented), the input address is passed
-@@ -830,17 +866,17 @@ int smmu_ptw(SMMUState *bs, SMMUTransCfg *cfg, dma_addr_t iova,
-             return -EINVAL;
-         }
- 
--        return smmu_ptw_64_s2(cfg, iova, perm, tlbe, info);
-+        return smmu_ptw_64_s2(bs, cfg, iova, perm, tlbe, info);
-     }
- 
-     /* SMMU_NESTED. */
--    ret = smmu_ptw_64_s1(bs, cfg, iova, perm, tlbe, info);
-+    ret = smmu_ptw_64_s1(bs, cfg, iova, perm, tlbe, info, sec_sid);
-     if (ret) {
-         return ret;
-     }
- 
-     ipa = CACHED_ENTRY_TO_ADDR(tlbe, iova);
--    ret = smmu_ptw_64_s2(cfg, ipa, perm, &tlbe_s2, info);
-+    ret = smmu_ptw_64_s2(bs, cfg, ipa, perm, &tlbe_s2, info);
-     if (ret) {
-         return ret;
-     }
-@@ -850,7 +886,8 @@ int smmu_ptw(SMMUState *bs, SMMUTransCfg *cfg, dma_addr_t iova,
- }
- 
- SMMUTLBEntry *smmu_translate(SMMUState *bs, SMMUTransCfg *cfg, dma_addr_t addr,
--                             IOMMUAccessFlags flag, SMMUPTWEventInfo *info)
-+                             IOMMUAccessFlags flag, SMMUPTWEventInfo *info,
-+                             SMMUSecSID sec_sid)
- {
-     SMMUTLBEntry *cached_entry = NULL;
-     SMMUTransTableInfo *tt;
-@@ -892,7 +929,7 @@ SMMUTLBEntry *smmu_translate(SMMUState *bs, SMMUTransCfg *cfg, dma_addr_t addr,
-     }
- 
-     cached_entry = g_new0(SMMUTLBEntry, 1);
--    status = smmu_ptw(bs, cfg, addr, flag, cached_entry, info);
-+    status = smmu_ptw(bs, cfg, addr, flag, cached_entry, info, sec_sid);
-     if (status) {
-             g_free(cached_entry);
-             return NULL;
 diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
-index 748f8d373fb..690d2ed64ee 100644
+index aae83660b2f..56701545437 100644
 --- a/hw/arm/smmuv3.c
 +++ b/hw/arm/smmuv3.c
-@@ -393,7 +393,8 @@ static SMMUTranslationStatus smmuv3_do_translate(SMMUv3State *s, hwaddr addr,
-                                                  SMMUEventInfo *event,
-                                                  IOMMUAccessFlags flag,
-                                                  SMMUTLBEntry **out_entry,
--                                                 SMMUTranslationClass class);
-+                                                 SMMUTranslationClass class,
-+                                                 SMMUSecSID sec_sid);
- /* @ssid > 0 not supported yet */
- static int smmu_get_cd(SMMUv3State *s, STE *ste, SMMUTransCfg *cfg,
-                        uint32_t ssid, CD *buf, SMMUEventInfo *event,
-@@ -410,7 +411,7 @@ static int smmu_get_cd(SMMUv3State *s, STE *ste, SMMUTransCfg *cfg,
+@@ -631,7 +631,7 @@ static int decode_ste(SMMUv3State *s, SMMUTransCfg *cfg,
+         qemu_log_mask(LOG_GUEST_ERROR, "SMMUv3 S1 used but not supported.\n");
+         goto bad_ste;
+     }
+-    if (!STAGE2_SUPPORTED(s) && STE_CFG_S2_ENABLED(config)) {
++    if (!STAGE2_SUPPORTED(s, SMMU_SEC_SID_NS) && STE_CFG_S2_ENABLED(config)) {
+         qemu_log_mask(LOG_GUEST_ERROR, "SMMUv3 S2 used but not supported.\n");
+         goto bad_ste;
+     }
+@@ -643,11 +643,11 @@ static int decode_ste(SMMUv3State *s, SMMUTransCfg *cfg,
+         goto bad_ste;
+     }
  
-     if (cfg->stage == SMMU_NESTED) {
-         status = smmuv3_do_translate(s, addr, cfg, event,
--                                     IOMMU_RO, &entry, SMMU_CLASS_CD);
-+                                     IOMMU_RO, &entry, SMMU_CLASS_CD, sec_sid);
+-    if (STAGE2_SUPPORTED(s)) {
+-        /* VMID is considered even if s2 is disabled. */
++    if (STAGE2_SUPPORTED(s, sec_sid)) {
++        /* VMID is considered even if stage 2 is disabled in the STE. */
+         cfg->s2cfg.vmid = STE_S2VMID(ste);
+     } else {
+-        /* Default to -1 */
++        /* No VMID tagging without stage 2 in this Security state. */
+         cfg->s2cfg.vmid = -1;
+     }
  
-         /* Same PTW faults are reported but with CLASS = CD. */
-         if (status != SMMU_TRANS_SUCCESS) {
-@@ -865,7 +866,8 @@ static int decode_cd(SMMUv3State *s, SMMUTransCfg *cfg,
-         /* Translate the TTBx, from IPA to PA if nesting is enabled. */
-         if (cfg->stage == SMMU_NESTED) {
-             status = smmuv3_do_translate(s, tt->ttb, cfg, event, IOMMU_RO,
--                                         &entry, SMMU_CLASS_TT);
-+                                         &entry, SMMU_CLASS_TT,
-+                                         SMMU_SEC_SID_NS);
-             /*
-              * Same PTW faults are reported but with CLASS = TT.
-              * If TTBx is larger than the effective stage 1 output addres
-@@ -1000,7 +1002,8 @@ static SMMUTranslationStatus smmuv3_do_translate(SMMUv3State *s, hwaddr addr,
-                                                  SMMUEventInfo *event,
-                                                  IOMMUAccessFlags flag,
-                                                  SMMUTLBEntry **out_entry,
--                                                 SMMUTranslationClass class)
-+                                                 SMMUTranslationClass class,
-+                                                 SMMUSecSID sec_sid)
+@@ -1339,7 +1339,7 @@ static void smmuv3_inv_notifiers_all(SMMUState *s, SMMUSecSID sec_sid)
+ }
+ 
+ static void smmuv3_range_inval(SMMUState *s, Cmd *cmd, SMMUStage stage,
+-                               SMMUSecSID sec_sid)
++                               SMMUSecSID sec_sid, bool use_vmid)
  {
-     SMMUPTWEventInfo ptw_info = {};
-     SMMUState *bs = ARM_SMMU(s);
-@@ -1026,7 +1029,7 @@ static SMMUTranslationStatus smmuv3_do_translate(SMMUv3State *s, hwaddr addr,
-         cfg->stage = SMMU_STAGE_2;
+     dma_addr_t end, addr = CMD_ADDR(cmd);
+     uint8_t type = CMD_TYPE(cmd);
+@@ -1352,10 +1352,8 @@ static void smmuv3_range_inval(SMMUState *s, Cmd *cmd, SMMUStage stage,
+     uint64_t num_pages;
+     uint8_t granule;
+     int asid = -1;
+-    SMMUv3State *smmuv3 = ARM_SMMUV3(s);
+ 
+-    /* Only consider VMID if stage-2 is supported. */
+-    if (STAGE2_SUPPORTED(smmuv3)) {
++    if (use_vmid) {
+         vmid = CMD_VMID(cmd);
      }
  
--    cached_entry = smmu_translate(bs, cfg, addr, flag, &ptw_info);
-+    cached_entry = smmu_translate(bs, cfg, addr, flag, &ptw_info, sec_sid);
+@@ -1411,6 +1409,7 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
+     SMMUCommandType type = 0;
+     MemTxAttrs attrs = smmu_get_txattrs(sec_sid);
+     AddressSpace *as = smmu_get_address_space(bs, sec_sid);
++    bool queue_stage2_supported = STAGE2_SUPPORTED(s, sec_sid);
  
-     if (desc_s2_translation) {
-         cfg->asid = asid;
-@@ -1172,13 +1175,14 @@ static IOMMUTLBEntry smmuv3_translate(IOMMUMemoryRegion *mr, hwaddr addr,
-     }
+     if (!smmuv3_cmdq_enabled(s, sec_sid)) {
+         return 0;
+@@ -1553,7 +1552,7 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
+              * VMID is only matched when stage 2 is supported, otherwise set it
+              * to -1 as the value used for stage-1 only VMIDs.
+              */
+-            if (STAGE2_SUPPORTED(s)) {
++            if (queue_stage2_supported) {
+                 vmid = CMD_VMID(&cmd);
+             }
  
-     status = smmuv3_do_translate(s, addr, cfg, &event, flag,
--                                 &cached_entry, SMMU_CLASS_IN);
-+                                 &cached_entry, SMMU_CLASS_IN, sec_sid);
+@@ -1579,18 +1578,25 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
+              * If stage-2 is supported, invalidate for this VMID only, otherwise
+              * invalidate the whole thing.
+              */
+-            if (STAGE2_SUPPORTED(s)) {
++            if (queue_stage2_supported) {
+                 vmid = CMD_VMID(&cmd);
+                 trace_smmuv3_cmdq_tlbi_nh(sec_sid, vmid);
+                 smmu_iotlb_inv_vmid_s1(bs, vmid, sec_sid);
+                 break;
+             }
+-            QEMU_FALLTHROUGH;
++            trace_smmuv3_cmdq_tlbi_nh(sec_sid, vmid);
++            smmuv3_inv_notifiers_all(bs, sec_sid);
++            smmu_iotlb_inv_by_sec_sid(bs, sec_sid);
++            if (!smmuv3_accel_issue_inv_cmd(s, &cmd, NULL, errp)) {
++                cmd_error = SMMU_CERROR_ILL;
++                break;
++            }
++            break;
+         }
+         case SMMU_CMD_TLBI_NSNH_ALL:
+-            trace_smmuv3_cmdq_tlbi_nsnh();
++            trace_smmuv3_cmdq_tlbi_nsnh(sec_sid, SMMU_SEC_SID_NS);
+             smmuv3_inv_notifiers_all(bs, SMMU_SEC_SID_NS);
+-            smmu_iotlb_inv_all(bs);
++            smmu_iotlb_inv_by_sec_sid(bs, SMMU_SEC_SID_NS);
+             if (!smmuv3_accel_issue_inv_cmd(s, &cmd, NULL, errp)) {
+                 cmd_error = SMMU_CERROR_ILL;
+                 break;
+@@ -1602,7 +1608,8 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
+                 cmd_error = SMMU_CERROR_ILL;
+                 break;
+             }
+-            smmuv3_range_inval(bs, &cmd, SMMU_STAGE_1, SMMU_SEC_SID_NS);
++            smmuv3_range_inval(bs, &cmd, SMMU_STAGE_1, sec_sid,
++                               queue_stage2_supported);
+             if (!smmuv3_accel_issue_inv_cmd(s, &cmd, NULL, errp)) {
+                 cmd_error = SMMU_CERROR_ILL;
+                 break;
+@@ -1612,7 +1619,7 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
+         {
+             int vmid = CMD_VMID(&cmd);
  
- epilogue:
-     qemu_mutex_unlock(&s->mutex);
-     switch (status) {
-     case SMMU_TRANS_SUCCESS:
-         entry.perm = cached_entry->entry.perm;
-+        entry.target_as = cached_entry->entry.target_as;
-         entry.translated_addr = CACHED_ENTRY_TO_ADDR(cached_entry, addr);
-         entry.addr_mask = cached_entry->entry.addr_mask;
-         trace_smmuv3_translate_success(mr->parent_obj.name, sid, addr,
+-            if (!STAGE2_SUPPORTED(s)) {
++            if (!STAGE2_SUPPORTED(s, SMMU_SEC_SID_NS)) {
+                 cmd_error = SMMU_CERROR_ILL;
+                 break;
+             }
+@@ -1623,7 +1630,7 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
+             break;
+         }
+         case SMMU_CMD_TLBI_S2_IPA:
+-            if (!STAGE2_SUPPORTED(s)) {
++            if (!STAGE2_SUPPORTED(s, SMMU_SEC_SID_NS)) {
+                 cmd_error = SMMU_CERROR_ILL;
+                 break;
+             }
+@@ -1631,7 +1638,7 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
+              * As currently only either s1 or s2 are supported
+              * we can reuse same function for s2.
+              */
+-            smmuv3_range_inval(bs, &cmd, SMMU_STAGE_2, SMMU_SEC_SID_NS);
++            smmuv3_range_inval(bs, &cmd, SMMU_STAGE_2, SMMU_SEC_SID_NS, true);
+             break;
+         case SMMU_CMD_ATC_INV:
+         {
+diff --git a/hw/arm/trace-events b/hw/arm/trace-events
+index 8bf81284010..f450ba0dd6c 100644
+--- a/hw/arm/trace-events
++++ b/hw/arm/trace-events
+@@ -19,6 +19,7 @@ smmu_ptw_page_pte(int stage, int level,  uint64_t iova, uint64_t baseaddr, uint6
+ smmu_ptw_block_pte(int stage, int level, uint64_t baseaddr, uint64_t pteaddr, uint64_t pte, uint64_t iova, uint64_t gpa, int bsize_mb) "stage=%d level=%d base@=0x%"PRIx64" pte@=0x%"PRIx64" pte=0x%"PRIx64" iova=0x%"PRIx64" block address = 0x%"PRIx64" block size = %d MiB"
+ smmu_get_pte(uint64_t baseaddr, int index, uint64_t pteaddr, uint64_t pte) "baseaddr=0x%"PRIx64" index=0x%x, pteaddr=0x%"PRIx64", pte=0x%"PRIx64
+ smmu_iotlb_inv_all(void) "IOTLB invalidate all"
++smmu_iotlb_inv_by_sec_sid(int sec_sid) "IOTLB invalidate sec_sid=%d"
+ smmu_iotlb_inv_asid_vmid(int sec_sid, int asid, int vmid) "IOTLB invalidate sec_sid=%d asid=%d vmid=%d"
+ smmu_iotlb_inv_vmid(int sec_sid, int vmid) "IOTLB invalidate sec_sid=%d vmid=%d"
+ smmu_iotlb_inv_vmid_s1(int sec_sid, int vmid) "IOTLB invalidate S1 sec_sid=%d vmid=%d"
+@@ -59,7 +60,7 @@ smmuv3_config_cache_hit(uint32_t sid, uint32_t hits, uint32_t misses, uint32_t p
+ smmuv3_config_cache_miss(uint32_t sid, uint32_t hits, uint32_t misses, uint32_t perc) "Config cache MISS for sid=0x%x (hits=%d, misses=%d, hit rate=%d)"
+ smmuv3_range_inval(int sec_sid, int vmid, int asid, uint64_t addr, uint8_t tg, uint64_t num_pages, uint8_t ttl, bool leaf, int stage) "sec_sid=%d vmid=%d asid=%d addr=0x%"PRIx64" tg=%d num_pages=0x%"PRIx64" ttl=%d leaf=%d stage=%d"
+ smmuv3_cmdq_tlbi_nh(int sec_sid, int vmid) "sec_sid=%d vmid=%d"
+-smmuv3_cmdq_tlbi_nsnh(void) ""
++smmuv3_cmdq_tlbi_nsnh(int sec_sid, int target_sec_sid) "cmdq_sec_sid=%d target_sec_sid=%d"
+ smmuv3_cmdq_tlbi_nh_asid(int sec_sid, int asid) "sec_sid=%d asid=%d"
+ smmuv3_cmdq_tlbi_s12_vmid(int vmid) "vmid=%d"
+ smmuv3_notify_flag_add(const char *iommu) "ADD SMMUNotifier node for iommu mr=%s"
 -- 
 2.34.1
 
