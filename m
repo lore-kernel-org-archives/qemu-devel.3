@@ -1,101 +1,152 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9A13606A31D
-	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 19:49:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3368606A321
+	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 20:27:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=LEikwZxx
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HQwu4RiE;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=K3gmxNZU
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdYVj-00084r-U8; Tue, 15 Dec 2026 14:48:32 -0500
+	id 1xdZ6h-0002Dg-Eu; Tue, 15 Dec 2026 15:26:43 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
- id 1xdYVf-000842-Nc
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 14:48:27 -0500
-Received: from mail-pj1-x102e.google.com ([2607:f8b0:4864:20::102e])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
- id 1xdYVd-0002K8-Ku
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 14:48:27 -0500
-Received: by mail-pj1-x102e.google.com with SMTP id
- 98e67ed59e1d1-3b602512f9aso602295a91.1
- for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 11:48:25 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
+ id 1xdZ6V-0002CX-V2
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 15:26:33 -0500
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
+ id 1xdZ6U-0000lB-6E
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 15:26:31 -0500
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BFGwcbL1006578
+ for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 20:26:27 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ mJtcZ2ovW6TNwga+sW3VGolst0lVUoCLhHh9BwbB97s=; b=HQwu4RiEA8MfeA2b
+ vKo0qW4qNLj1Jl9lkTu5ZE31+6TWJvnn3O+7E0LzxMM/804bUPpaaclE9JLAvpu0
+ ON0bhGUDajgUs4mTrOqplA+yCUsDNhyfkogts8TlzImVNOUpzSIGRZl4wXkrNuDg
+ Tz5CDNMj8bZpAGq8EsiTZi5Ow9O1vviOjcC5WzrCH38x1Y7Lj1fa3fIZ2NDwrCTh
+ OcmCcRVBjJrpfvpET/mxU0jE9/pxuw28RtmB21mfLbfQnWUKnHzrz4u5PhUaKoaG
+ sWI12PxlHugmttNbDu2kdv1g/SIfHUiqZbE6bq8TBPhd/LuUdSU3S5uJUFzR4DWo
+ dFFG5w==
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com
+ [209.85.160.198])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jk1bguatq-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 20:26:27 +0000 (GMT)
+Received: by mail-qt1-f198.google.com with SMTP id
+ d75a77b69052e-537548d4bc0so24082681cf.2
+ for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 12:26:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797364104; x=1797968904; darn=nongnu.org;
- h=in-reply-to:content-transfer-encoding:content-disposition
- :content-type:mime-version:references:message-id:subject:cc:to:from
- :date:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=PAorkXxWW8tvDDdEiBX/4fbJ9cJDHcjk/SBtXeFouBw=;
- b=LEikwZxxVNDejINeO+5IzzYqsbNMt414tLnWa7gw3EsWBQi27yhHAEY9FDGmXmT55X
- xUTEksXiOILmd9iVVEscM9ESfzk3WH0MfZ1h2J4Hptp/IXi7vvszCPPpFsarWN2RZIhW
- 2sMwfPIFLs+ZQExoy2i/h7WpWSG+dQpm446rY+LGkvirVYNnHfb0O3FIaoDGtcvz0L5z
- Ss3uNCx/Fyys4MY9/IvhZBSOKmCqC4FTMFg2JolVyPDbeKtPvVgtYW4W0qNEeQZOe5gE
- BuQEUH4TyTzlTUDLTTrVqT0185W5RbzHgAoP06ZyuywdRDldKAAtS7zovD7/D+Uqiy/F
- n7lw==
+ d=oss.qualcomm.com; s=google; t=1797366387; x=1797971187; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=mJtcZ2ovW6TNwga+sW3VGolst0lVUoCLhHh9BwbB97s=;
+ b=K3gmxNZUhkHE0GXoLt7YeI+jtl0xbe+2niLG2KkKyrm3EpKQZsdd8G/InfF0f2XcFU
+ j8WFq8kGd5DmG5r34sHijIiPZEBDU+g7fBee4k6nPiBoQYZ4JG0YVKpUotLt3K86kUB5
+ LSKbPcSpT3BT2eu4SN0xfZiJJhNqsIJUP7kPX2iW8GYog7hoYw2SGjAmr/8sGGxpseD/
+ FY8fQXjLb/FTv1j1HywFeDkNiBhz9Hu85NTrx6kMq0RwaoW4q+EMdN/xIJWn2CqhrBZo
+ yKFmMV8fHE3To6/I3SfKTDpEbrglj1TZwG+vbfYjALaOT5kIBQalj+/jORLi7ufGu85u
+ 4kFQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797364104; x=1797968904;
- h=in-reply-to:content-transfer-encoding:content-disposition
- :content-type:mime-version:references:message-id:subject:cc:to:from
- :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=PAorkXxWW8tvDDdEiBX/4fbJ9cJDHcjk/SBtXeFouBw=;
- b=Givwog9Q6w2OggG9i4Mux3RNeQFUzTVXhb3yezdST194eMyNNKTIROWFsnu72s314C
- TCH1cJCKSHXy+2t6sB2HMzZxuhxskl4l9Jdpv4LJ0hJ3lO6dFjuvv0ViEifwmgIelJFM
- 1a5nTGgdpnIKqmr3FCf3gLYTDD4LxUEljQPKFUxdKhL46D/99xRALWmN+Do0bEC82GBO
- c1o1IrJmnny6ij4EagrPlTDYqnWqhQF3j/1vgQ98H6HYRU/Dpw/ZccGCUMamNx/Z56Vk
- HoAHQQKSeKYE8Tbq5G3mYgzIWmyUbI4+bqiGGUaVidIghW5Yf12+8/TBTnPoREvQ7z4H
- VLTQ==
+ d=1e100.net; s=20260707; t=1797366387; x=1797971187;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=mJtcZ2ovW6TNwga+sW3VGolst0lVUoCLhHh9BwbB97s=;
+ b=NVEKpMemjnkLBBBquFK96TtW+MqcEMTuBURCx1R/GbFzpukZOPegjwYut1maxBBZZs
+ UKmaNg7KvfURkzCwXt/MeFVIbcZiueQ15bWbKSm2gUelhZ1nTdBgL5nsklTTK1hvMZvA
+ fFKTXErd2NuyEHzuH9sICC+YSm3m5gh6dVqyWoG46iLXFuVdgsSl2C75XnKAoxEjvlZX
+ iQKbIYC8rPRqj/oqjJqt96KjTqkHxLggIyiouEa+MQHnOfebVr3N7nJJsaNeb6fzQ8FN
+ TBK26kCqzRdwkvumqcKUPEcEjOYLDxGy4pU4GJv57dDvBcbpWS/2yxJ8o+o4wBfCVfP+
+ wQTw==
 X-Forwarded-Encrypted: i=1;
- AL+hErHhGEi1I8N6F7gGiEGhn/0DDN4eg6EPUUevyBjyh1e1Ch4d3+Wf1K1cKpsuWWOIkV9QqLpEmTJaGF84@nongnu.org
-X-Gm-Message-State: AB4q+uHPCpv9gPH+/8UCiX5DlL12qt9mITHJYcUylv2ykRHD/CrFhi78
- zU2cqdqovcNYDUYZwLNn+LLy9LuSToTh3I3SF7Xnh095lrsH9a7hF9Facc1kUU7IX3g=
-X-Gm-Gg: AZFdTZen05VH3Gzj/mvKanAGDRNH3AOJy94Ellh0nnwBCWCrLv6zaNLuFmaWbFC0L4r
- x3dh2md3vQ5aG90vW/qkLrnrkkziJGcykehgmyhCWjPJdv+UUC837y0GIDMO+JXkHvUQanyThHZ
- wgfj0WWi0HUW6A7ibFOS9/Kj9/iTWvQxk0bJ4Xu3NCmQ6s1/Olp4KFeB+zf2hSoOMNca0JrtMil
- kGlTIa/uwclzzlcrLRO8Jte+FsQ/UYsDk8Oqs9vjpEXAMY3xL4ZUgGgjHvj4EzKUqQ6oUa9iIfe
- TJciJ0CbKHBgcf/y5WjZwFgfGx3XcXePcw6lX9XBPUFyItu+y9m5YYx6+sdbiooI6hWZuFOV0xb
- Ov3trLs5UgBb1UTNfcdjTKvJm2JCGw5ITeSOIyfCVNow12aTZwB/NF8JKkf4R1CTYf2Kqum8gZ8
- U11hqgXrYHEB3O/3AOoKYF8L70HW+Qy74QGng5NKWDuffW6xNaaHQ2TIjf9n4/bgVKoYT9CMn2F
- 7BbybdSYuYLF9jWIw3E/VLQibaZf/A+Dpgp5aMJ8jOEzH2iqMhUuDsqK5FUl1wBMzdQ1WcAiLsZ
- EJJcxw8Eyr1A8SDGes+TesYnHxSSvT/p5n3W643Tq1sZq6uKlC6Tow==
-X-Received: by 2002:a17:90b:2711:b0:3b4:1352:6ae with SMTP id
- 98e67ed59e1d1-3b946034c11mr433146a91.30.1797364103512; 
- Tue, 15 Dec 2026 11:48:23 -0800 (PST)
-Received: from p14s ([2604:3d09:148c:c800:a847:ecde:8aee:8e8c])
+ AL+hErGyyqKXy69nL3b685mRxSKkh5I/593a6i6ILZIEP4H1EHUlNoiZY7mlZ0u0U56/DKiZhZ4RqOlSJgLE@nongnu.org
+X-Gm-Message-State: AB4q+uHKTodbip31F7uW3/K3mRYSIIkkp1fc+qj/5fIfCmRUQb6pUo3W
+ BglU3kOQcykzhgAeVBQZxh8ZYqa2iOYmytMGcpHGI5K2CqGvuqwwx0ndZYzzw7r05Q0+XLUMYZc
+ D8fju7ReLuj8LIXmfRRxJDFUg8AublMaw+VDBgxsCad7UbLee99BgHNw1Hg==
+X-Gm-Gg: AZFdTZc1SX40cc4KNvkMDw8E16HKZztnZt4g5VS+AHSGHUovgKYyiBdUXwyeZLmQexi
+ B5URedXkV/+IIWb0bQRm3V0Mwgnr/aJgo2ArI8zV6s1zbqg5OfwpIQAO2jfrDwNNET2nRoqPdDF
+ 4Swzfm/jcHY6+990vkirBzqhZl8YN+magmiGvwnl9QAZ0hlPjKLs8r8CJEp8V4aV1GY7D36DptK
+ ebf7Ogf22k2WyFBLGxlqTjDVzF3PrXT/XfxXoP60m+cOan/jrs8U5L/6kbT4BSHmVTh7PP/x+i+
+ Mj+BgiE8HPLzdQzzHsJLpJgUg40tHLPs0KXc9rA78ERSiPKt0kDEfjiuiEQsPU3l4cc/VTyhLOO
+ PcFGZ8QREvw6m++kBHUmakaYbUHhId3AUK0W6MJy7I/205rSG58p10jhiUjbCC1KxcGpa3VVbNH
+ cFs/E8xQ==
+X-Received: by 2002:a05:622a:a09:b0:560:2999:ed55 with SMTP id
+ d75a77b69052e-5603dd6d498mr8660521cf.17.1797366386931; 
+ Tue, 15 Dec 2026 12:26:26 -0800 (PST)
+X-Received: by 2002:a05:622a:a09:b0:560:2999:ed55 with SMTP id
+ d75a77b69052e-5603dd6d498mr8660161cf.17.1797366386467; 
+ Tue, 15 Dec 2026 12:26:26 -0800 (PST)
+Received: from [10.111.129.99] ([212.136.9.21])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b9351d7715sm5391588a91.3.2026.12.15.11.48.22
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 11:48:23 -0800 (PST)
-Date: Tue, 15 Dec 2026 13:48:20 -0600
-From: Mathieu Poirier <mathieu.poirier@linaro.org>
-To: Markus Armbruster <armbru@pond.sub.org>
-Cc: berrange@redhat.com, kchamart@redhat.com,
- pierrick.bouvier@oss.qualcomm.com, peter.maydell@linaro.org,
- mst@redhat.com, cohuck@redhat.com, pbonzini@redhat.com,
- eblake@redhat.com, enju.kohei@fujitsu.com,
- lorenzo.pieralisi@linaro.org, gshan@redhat.com,
- michael.roth@amd.com, qemu-devel@nongnu.org, qemu-arm@nongnu.org,
- kvm@vger.kernel.org
-Subject: Re: [PATCH v7 00/24] Add Realm support to QEMU-VMM
-Message-ID: <ayGZhOjGhUFccHwM@p14s>
-References: <20261209201627.358877-1-mathieu.poirier@linaro.org>
- <87wlphhd7a.fsf@pond.sub.org>
+ 4fb4d7f45d1cf-6c8064d7f8bsm1022717a12.31.2026.12.15.12.26.22
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Tue, 15 Dec 2026 12:26:25 -0800 (PST)
+Message-ID: <56845e65-10fb-4fc1-b11a-6e716c5fdc45@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 21:26:21 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <87wlphhd7a.fsf@pond.sub.org>
-Received-SPF: pass client-ip=2607:f8b0:4864:20::102e;
- envelope-from=mathieu.poirier@linaro.org; helo=mail-pj1-x102e.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 12/15] hw/dma/rc4030: use own AddressSpace as DMA
+ translation target
+To: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, qemu-devel@nongnu.org
+Cc: Peter Maydell <peter.maydell@linaro.org>,
+ Chao Liu <chao.liu@processmission.com>,
+ Richard Henderson <richard.henderson@linaro.org>,
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ Paolo Bonzini <pbonzini@redhat.com>,
+ "Edgar E. Iglesias" <edgar.iglesias@gmail.com>
+References: <20261208225801.1458801-1-pierrick.bouvier@oss.qualcomm.com>
+ <20261208225801.1458801-13-pierrick.bouvier@oss.qualcomm.com>
+From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
+Content-Language: en-US
+In-Reply-To: <20261208225801.1458801-13-pierrick.bouvier@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-GUID: t9Nn6dAPahnzDfq9ZwHFOx8Y1abKdSZO
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA4MSBTYWx0ZWRfX6leTmY65mdIy
+ SX3jKiUMwrzJxqlO7d32JLO7pz3pu8E7toGGUJHOTrxff+Y6wuYewDgigXwEGgmwAtnLR0YGCR+
+ gXgHyRbK7rJhBlTJIQnAM5CPc7qyL2M=
+X-Authority-Analysis: v=2.4 cv=X7XHu2Te c=1 sm=1 tr=0 ts=6b21a273 cx=c_pps
+ a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=/bviTfK1dmy+WGcHzWQ0gg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=EUspDBNiAAAA:8 a=-Nv7A91z81XBUc2zpzQA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=dawVfQjAaf238kedN5IG:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA4MSBTYWx0ZWRfX1PyEQZMH8Dbu
+ GLRuGyV3Wh2s74YlI7x7sTAv9PXqKQ8Jxy4qtaUfYnh1cADA/O8fN/j6hU3qUadutA6ilNN+4xn
+ 7MbiENwr+gayeFzfazpQqa287hI7R8agMHP9cTCN/w6H2j2e4p1DCLCyVMTuWkyJbJ0mhQsuIrQ
+ 1JRxjRj1UWuBTIDdupuJC55j1T9CgyyZbqY6MH+WheXSAgvaxztQJ6AePwuHzdy6nI1cWUy/J8U
+ wnr8eiWrYhCShHA07pqZ9F93DEdmU1EZobrSy1mivdhr+f8k6eZJhT66Hpb4zyLtEzrXw2F2I8h
+ p3F6KjoYKdg8dvpw5eD+GUCrfV7AzFbO5Rfk9WSf2zEf8FFz871E9iuCWsm8mVC6E3OFpriIzxA
+ 4BDJTwqUi1kAyLiY5Jwp4C/+eG7VoOScDRLBU0VPKrfe+tF0nouynv6/+cJphq64TnSXkOIRR8k
+ 2LAWwd4VSTccUYiLAfw==
+X-Proofpoint-ORIG-GUID: t9Nn6dAPahnzDfq9ZwHFOx8Y1abKdSZO
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 phishscore=0 adultscore=0 bulkscore=0 impostorscore=0
+ clxscore=1015 priorityscore=1501 lowpriorityscore=0 spamscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612150081
+Received-SPF: pass client-ip=205.220.180.131;
+ envelope-from=philmd@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -108,105 +159,99 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 10, 2026 at 07:17:13AM +0100, Markus Armbruster wrote:
-> Mathieu Poirier <mathieu.poirier@linaro.org> writes:
->=20
-> > This patchset provides minimal functionality to start a Realm VM
-> > from an Arm RME capable host using the following command line:
-> >
-> > qemu-system-aarch64 \
-> >  -M confidential-guest-support=3Drme0,memory-backend=3Dram0 \
-> >  -object rme-guest,id=3Drme0 \
-> >  -object memory-backend-memfd,id=3Dram0,size=3D1G,share=3Don \
-> >  -cpu host -M virt -enable-kvm -M gic-version=3D3,its=3Don -nodefaults =
-=2E.
-> >
-> > It is a refactoring of Jean-Philippe Brucker's initial work dating from=
- a while
-> > back.  It is based on Steven Price's latest work [1] and the integratio=
-n branch
-> > that comes with it.  It is also compatible with Michael Roth's third re=
-vision of
-> > his work on guest-memfd convert-in-place [2], rebased to QEMU master.
-> >
-> > It was tested on the QEMU SBSA machine.
-> >
-> > For convenience a repository is hosted here [3], along with the TF-A [4=
-],
-> > RMM [5] and kernel [6].  Instructions to compile and run the entire sta=
-ck are
-> > here [7].
-> >
-> > Of all the issues raised by Gavin in this post [8], only the last one, =
-i.e (5),
-> > has yet to be addressed.  The other ones have either been fixed or comm=
-ented on.
-> >
-> > [1]. https://lore.kernel.org/kvm/axLnQQFSSNMOM03U@FCCLS0092175.localdom=
-ain/T/#m5d3adf264c838d59a8a90750be171ffda90635db =20
-> > [2]. https://lore.kernel.org/kvm/20261007134323.1606088-1-michael.roth@=
-amd.com/
-> > [3]. https://gitlab.com/Linaro/cca-public/qemu/-/tree/upstream-v7?ref_t=
-ype=3Dheads=20
->=20
-> I fetched this.  Doesn't compile on my machine:
->=20
-> [4175/7590] Compiling C object libqemu-aarch64-linux-user.a.p/target_arm_=
-cpu.c.o
-> FAILED: [code=3D1] libqemu-aarch64-linux-user.a.p/target_arm_cpu.c.o=20
-> cc -m64 -Ilibqemu-aarch64-linux-user.a.p -I. -I.. -Itarget/arm -I../targe=
-t/arm -I../common-user/host/x86_64 -I../linux-user/include/host/x86_64 -I..=
-/linux-user/include -Ilinux-user -I../linux-user -Ilinux-user/aarch64 -I../=
-linux-user/aarch64 -Iqapi -Itrace -Iui -Iui/shader -I/usr/include/capstone =
--I/usr/include/glib-2.0 -I/usr/lib64/glib-2.0/include -I/usr/include/syspro=
-f-6 -fdiagnostics-color=3Dauto -Wall -Winvalid-pch -Werror -std=3Dgnu11 -O2=
- -g -mcx16 -msse2 -D_GNU_SOURCE -D_FILE_OFFSET_BITS=3D64 -D_LARGEFILE_SOURC=
-E -fno-strict-aliasing -fno-common -fwrapv -ftrivial-auto-var-init=3Dzero -=
-fzero-init-padding-bits=3Dall -fzero-call-used-regs=3Dused-gpr -fstack-prot=
-ector-strong -Wempty-body -Wendif-labels -Wexpansion-to-defined -Wformat-ov=
-erflow=3D2 -Wformat-security -Wformat-y2k -Wignored-qualifiers -Wimplicit-f=
-allthrough=3D2 -Winit-self -Wmissing-format-attribute -Wmissing-prototypes =
--Wnested-externs -Wold-style-declaration -Wold-style-definition -Wredundant=
--decls -Wshadow=3Dlocal -Wstrict-prototypes -Wtype-limits -Wundef -Wvla -Ww=
-rite-strings -Wno-missing-include-dirs -Wno-psabi -Wno-shift-negative-value=
- -isystem /work/armbru/qemu/linux-headers -isystem linux-headers -iquote . =
--iquote /work/armbru/qemu -iquote /work/armbru/qemu/include -iquote /work/a=
-rmbru/qemu/host/include/x86_64 -iquote /work/armbru/qemu/host/include/gener=
-ic -iquote /work/armbru/qemu/tcg/x86_64 -pthread -DSTAP_SDT_V2 -fPIE -DWITH=
-_GZFILEOP -isystem../linux-headers -isystemlinux-headers -DCOMPILING_PER_TA=
-RGET '-DCONFIG_TARGET=3D"aarch64-linux-user-config-target.h"' -DTARGET_ARCH=
-_PREFIX=3Dtarget_arm -MD -MQ libqemu-aarch64-linux-user.a.p/target_arm_cpu.=
-c.o -MF libqemu-aarch64-linux-user.a.p/target_arm_cpu.c.o.d -o libqemu-aarc=
-h64-linux-user.a.p/target_arm_cpu.c.o -c ../target/arm/cpu.c
-> ../target/arm/cpu.c: In function =E2=80=98aarch64_cpu_dump_state=E2=80=99:
-> ../target/arm/cpu.c:978:9: error: implicit declaration of function =E2=80=
-=98MACHINE=E2=80=99 [-Wimplicit-function-declaration]
->   978 |     if (MACHINE(qdev_get_machine())->cgs) {
->       |         ^~~~~~~
-> ../target/arm/cpu.c:978:9: error: nested extern declaration of =E2=80=98M=
-ACHINE=E2=80=99 [-Werror=3Dnested-externs]
-> ../target/arm/cpu.c:978:36: error: invalid type argument of =E2=80=98->=
-=E2=80=99 (have =E2=80=98int=E2=80=99)
->   978 |     if (MACHINE(qdev_get_machine())->cgs) {
->       |                                    ^~
-> cc1: all warnings being treated as errors
+On 2026-12-08 23:57, Pierrick Bouvier wrote:
+> rc4030 translates DMA into the global address_space_memory, and writes to
+> memory through physical_memory_write. Create a private AddressSpace for
+> that, from system memory.
+> 
+> Signed-off-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+> ---
+>   hw/dma/rc4030.c | 9 ++++++---
+>   1 file changed, 6 insertions(+), 3 deletions(-)
+> 
+> diff --git a/hw/dma/rc4030.c b/hw/dma/rc4030.c
+> index 546ff67908a..f535bb6c2c8 100644
+> --- a/hw/dma/rc4030.c
+> +++ b/hw/dma/rc4030.c
+> @@ -34,7 +34,6 @@
+>   #include "qemu/log.h"
+>   #include "qemu/module.h"
+>   #include "system/address-spaces.h"
+> -#include "system/physmem.h"
+>   #include "trace.h"
+>   #include "qom/object.h"
+>   
+> @@ -100,6 +99,7 @@ struct rc4030State {
+>       /* whole DMA memory region, root of DMA address space */
+>       IOMMUMemoryRegion dma_mr;
+>       AddressSpace dma_as;
 
-I did some research and found the header that includes MACHINE() is not
-added for user-mode emulation, hence triggering the error.  I added the same
-kind of #ifndef mechanic as found in the other instance where MACHINE() is
-called in target/arm/cpu.c and the error isn't triggered anymore.
+(Actually there are 2 DMA AS, this one for SCSI &co and a specific
+one for SONIC Ethernet, they use the same mapping so this is OK).
 
-Thanks for bringing this to my attention,
-Mathieu=20
+> +    AddressSpace sysmem_as;
 
->=20
->=20
-> [...]
+This is the direct access to physical memory bus (where translation
+tables are stored).
+
+>   
+>       MemoryRegion iomem_chipset;
+>       MemoryRegion iomem_jazzio;
+
+(These are physical mapping for CPU I/O access)
+
+> @@ -304,7 +304,8 @@ static void rc4030_write(void *opaque, hwaddr addr, uint64_t data,
+>           if (s->cache_ltag == 0x80000001 && s->cache_bmask == 0xf0f0f0f) {
+>               hwaddr dest = s->cache_ptag & ~0x1;
+>               dest += (s->cache_maint & 0x3) << 3;
+> -            physical_memory_write(dest, &val, 4);
+> +            address_space_write(&s->sysmem_as, dest, MEMTXATTRS_UNSPECIFIED,
+
+Being pedantic we could set MemTxAttrs::memory (it can not be access to
+devices, while the other port dma_as can). Just mentioning, out of scope
+of this refactor. Also some stl_*phys() should be more appropriate.
+
+> +                                &val, 4);
+>           }
+>           break;
+>       /* Remote Speed Registers */
+> @@ -503,7 +504,7 @@ static IOMMUTLBEntry rc4030_dma_translate(IOMMUMemoryRegion *iommu, hwaddr addr,
+>   {
+>       rc4030State *s = container_of(iommu, rc4030State, dma_mr);
+>       IOMMUTLBEntry ret = {
+> -        .target_as = &address_space_memory,
+> +        .target_as = &s->sysmem_as,
+>           .iova = addr & ~(DMA_PAGESIZE - 1),
+>           .translated_addr = 0,
+>           .addr_mask = DMA_PAGESIZE - 1,
+> @@ -691,6 +692,7 @@ static void rc4030_realize(DeviceState *dev, Error **errp)
+>                                TYPE_RC4030_IOMMU_MEMORY_REGION,
+>                                o, "rc4030.dma", 4 * GiB);
+>       address_space_init(&s->dma_as, MEMORY_REGION(&s->dma_mr), "rc4030-dma");
+> +    address_space_init(&s->sysmem_as, get_system_memory(), "rc4030-sysmem");
+>   }
+>   
+>   static void rc4030_unrealize(DeviceState *dev)
+> @@ -700,6 +702,7 @@ static void rc4030_unrealize(DeviceState *dev)
+>       timer_free(s->periodic_timer);
+>   
+>       address_space_destroy(&s->dma_as);
+> +    address_space_destroy(&s->sysmem_as);
+
+With the review I'm tempted to rename as physmem_as. Anyhow,
+faithful conversion, so:
+Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+
+>       object_unparent(OBJECT(&s->dma_mr));
+>   }
+>   
+
 
