@@ -1,113 +1,71 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 569ED606A31D
-	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 15:39:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11DBF606A31D
+	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 15:40:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Z6MoWged
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=QbhK57wJ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdUbo-0007rE-Hf; Tue, 15 Dec 2026 10:38:32 -0500
+	id 1xdUd5-0008Tn-1v; Tue, 15 Dec 2026 10:39:51 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <alex@amutable.com>) id 1xdUbn-0007qn-4G
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 10:38:31 -0500
-Received: from mail-ua1-x930.google.com ([2607:f8b0:4864:20::930])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <alex@amutable.com>) id 1xdUbl-0002CY-34
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 10:38:30 -0500
-Received: by mail-ua1-x930.google.com with SMTP id
- a1e0cc1a2514c-9906034086cso228502241.1
- for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 07:38:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797349107; cv=none;
- d=google.com; s=arc-20260327;
- b=VqTVjAlzIaJAqCaQJRx8aByb7R65HChPcQWKrk+q44b44EyOHJngPpqz/hPuXhmSZO
- 2r/cVbP+2C583kG1/a0SyU8sJWncX2L0xnKlJSRpr+beiDDf5dQaXPsY++M3AxKvBn82
- Hk9ucsweqUc9qe0nMh55YIKedkF4BBbWnfgdoOk0fPQSmFzTv7RanKZc58eW/pc8+Vkk
- xjL13r5udC6j9nLfcj3Yf7vJ9sdbX5YTWrnla+AJBTvm1UVnYBdxajUAn3YMyZv0hpkr
- 3Gj3TNMug5oduRFHabEmueX+hBj6hL0f7yzkYisbc5r/wWcTwyAbwUaCDIFNw8jQZ5hl
- dc5w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=CxDm4X9qzVoRGk4412l+IXC9QimGQ5AWU9pRCXktrCw=;
- fh=bME4YpRP++VzXTwogPm6U/i3JTzWrjg2FAGW6e18w9E=;
- b=ZK8XTmLaVui+QKACATBg3JZBC7TypyP936bLkMHLD8iJ7PPqeLyYXsGw6p5YbI/E8b
- alI6uodhwnNkaotifkzbfc9a2tXyrC0FPTiPH058p55nICBV2+mB4ivRhcxK/w0hhQA4
- s6JWJP/ouM5D5jx+1wBJxbqV5hyA/FJnTd0NGvTWmiIl9A9eRTqNt00g2cok5qx3BxtA
- xDuv4gUNKEMjDigc1AzE17u6YXcs2G495fE2w2qEqz6ACRzs8zdqFkI7ALAAAl5uSwEe
- QbMKxSm/V8SzS7oUkYUrZ5L2g0vtMnJvHLs5m10nFuaKAnhOtAe0xh2hCiFHo9xJW4ej
- gGsQ==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1797349107; x=1797953907;
- darn=nongnu.org; 
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=CxDm4X9qzVoRGk4412l+IXC9QimGQ5AWU9pRCXktrCw=;
- b=Z6MoWgedx4+/FDu43BwH4bHGP7MgXMthrsnRyqZoiF/iOPGQBGKaPaYSmN4phRtt3h
- 7N0dBzmA8BFF0nmOj3v1nlJDpO0Cvw69IPX/SN873EfoBLxiP50EpX1ZeV4iQtJ+cimz
- 1zigg4ipm+Q3fZymgXypqs5g/F4ysk9kRUCnDzI2rpjlhxTsGraPyWMpgKrg2HRaQ6UK
- IAQbfJuugtcaC9keQfzUsRSGy7w/+u6lCC0uCCzGawrXBgYBthNa+NBJk4SrwAAKyfpa
- VSFvOpInsrXSZTnF7CBrX5ubeBQknHvNFHG7eLXusn+iKoR7KyQAIf30dq27zAibqtiP
- Ul8w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797349107; x=1797953907;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=CxDm4X9qzVoRGk4412l+IXC9QimGQ5AWU9pRCXktrCw=;
- b=JKnlfKTvQ25ON+MVO57sI4aVRpD9VVh/P3Znp9E/jHnjbU/kYnK6f4hW7XNzV9VQNE
- GeJPM+7wz5CJibWY7Tc35tJd7IQxLrH+2iLVLe/Ff0CVHn6wm4lOyDxFe+lGu3f/Jr9o
- /rBEfttvFMkvIpb1fy9mCvyMf3WLZr0NR1YxklZzyCD7D0ZRBcNwZbNqQ2uBFihyRGuN
- NFtBfWwscX59CQnaTen7pj+cysy0Jx/Xd+fHQZkzxTXNgq5Wy0b8TcKRzE08j2mxYa7q
- 8eWsMmxsc16CUeo4lT71BYZh7vglHfPitbT8O0RrIdzvVpLEK5WVfCppJ7W0NCOuAMSL
- hFng==
-X-Gm-Message-State: AB4q+uEV1Vr4QAO9VYdHteVBFtk/ol9jMkvhAnrdleN9wVx/VTKQ/zku
- Rm6OjZ9qvyJyTb2+co91PANFNS9jYza3q7MfR0OfQ0qS99tLMqg2w7ESp+BHvulwiVvAceews7C
- s+eqK5yBx/RTUqxh/gqgGJPTdBNeesZVKjPr69cw9tzU=
-X-Gm-Gg: AZFdTZdDS+CLglIgFuZI9Xf2uReY1jPgK3mv504LerAlx4GJWH7FCBjPCmF8gPyPoa8
- rMJWMZI4nm1ntSJhMOcW7MmqsUG8x4yK/ehhuIjP+A0cGnqgiViHZdZ2O+asaEGTgWxsMUJYoQB
- zIt0pp4Mub4Jhraw9hjCq9X3SEVph825SJByFqmnwpdZRR4TpgMn7DkQnNwONIhBN6Zx05Tl6QQ
- CswSZifa25qII0lxYXpC06Q5K4T5BPJ33WrBWiGxBDccg53irBX2xJvUqtpfwFrqIwaIkCim4i0
- 1ZQejrK66bfebrh1rUhq/3qlgHC6y2sN71hbciLYSYfpTfy/u5ZyLRz7SwtweduhDUQVWd9AZzf
- BRvJu1mtTrurEMekO6eNWP9QijizvEsVL17BwZpJrDzYJj5Ptld6BrFCiYd0jCDL/dmha
-X-Received: by 2002:a05:6102:f88:b0:7cc:b246:31e2 with SMTP id
- ada2fe7eead31-7db8e1c34e6mr3776308137.22.1797349107442; Tue, 15 Dec 2026
- 07:38:27 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <thuth@redhat.com>) id 1xdUci-0008Kj-To
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 10:39:34 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <thuth@redhat.com>) id 1xdUcg-0003Xy-SY
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 10:39:28 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1797349164;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:
+ content-transfer-encoding:content-transfer-encoding;
+ bh=9xdmQMXSQ7f1djjX0c3ig5JvWhcpddpxRJ1QPd1qY4Q=;
+ b=QbhK57wJv7LKJl517kZZvP+o/FFj04i7e+WKpYAYL4Ro6DrsKDqYFEpdHgZI4pPI4z0zr7
+ pG3ortPo7SKj4ZPEHmA8AaxI9dSJTXCsBQR3OwO9jPyyCuF+0ePbOobnPYpadepqgjKAsp
+ GzJRi+GTOtbIb5IP4w2lImQYpBhlXjY=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-124-Tt_ewjOcNOS2dQMdPIl3nw-1; Tue,
+ 15 Dec 2026 15:39:18 +0000
+X-MC-Unique: Tt_ewjOcNOS2dQMdPIl3nw-1
+X-Mimecast-MFC-AGG-ID: Tt_ewjOcNOS2dQMdPIl3nw_1797349157
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 286E81800476; Tue, 15 Dec 2026 15:39:17 +0000 (UTC)
+Received: from thuth-p1g4.redhat.corp
+ (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+ by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
+ id 4E395420; Tue, 15 Dec 2026 15:39:15 +0000 (UTC)
+From: Thomas Huth <thuth@redhat.com>
+To: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ qemu-devel@nongnu.org
+Cc: qemu-stable@nongnu.org,
+	qemu-arm@nongnu.org
+Subject: [PATCH] hw/sensor/max31785: Prohibit possible out-of-bounds array
+ accesses
+Date: Tue, 15 Dec 2026 16:39:13 +0100
+Message-ID: <20261215153913.735607-1-thuth@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261203095327.31399-1-alex@amutable.com> <87a4m6blxz.fsf@suse.de>
-In-Reply-To: <87a4m6blxz.fsf@suse.de>
-From: Alexander Mikhalitsyn <alex@amutable.com>
-Date: Tue, 15 Dec 2026 16:38:16 +0100
-X-Gm-Features: Aa3M54qNQ0HGW69QLfMno7quqeeMwPgxKEtKvZgkTXs0zTOyq32tdVuTdsyPI7I
-Message-ID: <CAL65ydTVG8VL6L8MqVwOBqbCjvv3p50LnRvKDGyacV2_Roeang@mail.gmail.com>
-Subject: Re: [PATCH v2] tests/functional/x86_64: fix race in NVMe live
- migration test
-To: Fabiano Rosas <farosas@suse.de>
-Cc: qemu-devel@nongnu.org,
- =?UTF-8?Q?St=C3=A9phane_Graber?= <stgraber@stgraber.org>, 
- Jesper Devantier <foss@defmacro.it>, qemu-block@nongnu.org,
- Zhao Liu <zhao1.liu@intel.com>, 
- Peter Xu <peterx@redhat.com>, Keith Busch <kbusch@kernel.org>,
- Klaus Jensen <its@irrelevant.dk>, 
- =?UTF-8?B?QWxleCBCZW5uw6ll?= <alex.bennee@linaro.org>, 
- Paolo Bonzini <pbonzini@redhat.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2607:f8b0:4864:20::930;
- envelope-from=alex@amutable.com; helo=mail-ua1-x930.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=thuth@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -42
+X-Spam_score: -4.3
+X-Spam_bar: ----
+X-Spam_report: (-4.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.523,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -119,85 +77,67 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-22.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 4:30=E2=80=AFPM Fabiano Rosas <farosas@suse.de> wro=
-te:
->
-> Alexander Mikhalitsyn <alex@amutable.com> writes:
->
-> > This test uses /tmp to hold test_nvme_mig_workload.pid file, which
-> > is a PID of a "workload" process (producing heavy read I/O).
-> >
-> > Earlier I did a mistake and forgot to mount /tmp as tmpfs, instead
-> > /tmp was using the same storage as root-filesystem (which lives on
-> > NVMe device).
-> >
-> > The problem here is that for this device we use "snapshot=3Don" mode,
-> > so after live migration all data that was written on the underlying
-> > disk is lost. It is not critical for the test itself (because it's
-> > read-only test by design), but very critical for the test logic
-> > that uses /tmp to find out the PID of the workload process to kill it
-> > after live migration. Absence of this file causes test to fail
-> > spontaneously.
-> >
-> > Another part of the fix to make test more stable is to set migration
-> > parameters downtime-limit and max-bandwith explicitly. As Alex
-> > and Peter has reported only with this change test becomes stable enough=
-.
-> > [ I personally wasn't able to reproduce the problem on my 2 different
-> > amd64 machines. ]
-> >
-> > Link: https://lore.kernel.org/all/20260921190345.1709227-1-alex.bennee@=
-linaro.org/
-> > Reported-by: Alex Benn=C3=A9e <alex.bennee@linaro.org>
-> > Tested-by: Peter Xu <peterx@redhat.com>
-> > Tested-by: Alex Benn=C3=A9e <alex.bennee@linaro.org>
-> > Signed-off-by: Alexander Mikhalitsyn <alex@amutable.com>
-> > ---
-> >  tests/functional/x86_64/test_nvme_migration.py | 7 +++++++
-> >  1 file changed, 7 insertions(+)
-> >
-> > diff --git a/tests/functional/x86_64/test_nvme_migration.py b/tests/fun=
-ctional/x86_64/test_nvme_migration.py
-> > index 890f0aab6d..a82551309a 100755
-> > --- a/tests/functional/x86_64/test_nvme_migration.py
-> > +++ b/tests/functional/x86_64/test_nvme_migration.py
-> > @@ -75,6 +75,11 @@ def configure_machine(self, vm):
-> >      def launch_source_vm(self, vm):
-> >          vm.launch()
-> >
-> > +        vm.cmd('migrate-set-parameters', **{
-> > +            'downtime-limit': 2000000,
-> > +            'max-bandwidth': 10 * 1024**3,
-> > +        })
-> > +
-> >          self.wait_for_console_pattern('Entering emergency mode.', vm)
-> >          prompt =3D '# '
-> >          self.wait_for_console_pattern(prompt, vm)
-> > @@ -94,6 +99,8 @@ def launch_source_vm(self, vm):
-> >                                            prompt, vm=3Dvm)
-> >          exec_command_and_wait_for_pattern(self, 'mount -t sysfs sysfs =
-/sys',
-> >                                            prompt, vm=3Dvm)
-> > +        exec_command_and_wait_for_pattern(self, 'mount -t tmpfs tmpfs =
-/tmp',
-> > +                                          prompt, vm=3Dvm)
-> >
-> >          # Run workload before migration to check if it continues
-> >          # to run properly after migration.
->
-> Queued, thanks.
+The "receive_byte" handlers of a PMBus device can be called with
+pmdev->page set to PB_ALL_PAGES = 0xff. In this case the max31785
+device accesses its mfr_mode[], fault_response[] and time_count[]
+arrays outside of their bounds. For reading, we should follow the
+comment in pmbus_receive_byte():
 
-Thank you guys!
+ Reading from all pages will return the value from page 0
 
-P.S. Have a great Christmas break ;-)
+Thus make sure to use page index 0 here.
 
-Kind regards,
-Alex
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/5015
+Signed-off-by: Thomas Huth <thuth@redhat.com>
+---
+ hw/sensor/max31785.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/hw/sensor/max31785.c b/hw/sensor/max31785.c
+index 468858a60e4..c5fb62a432c 100644
+--- a/hw/sensor/max31785.c
++++ b/hw/sensor/max31785.c
+@@ -169,6 +169,8 @@ typedef struct MAX31785State {
+ static uint8_t max31785_read_byte(PMBusDevice *pmdev)
+ {
+     MAX31785State *s = MAX31785(pmdev);
++    uint8_t page = pmdev->page < MAX31785_TOTAL_NUM_PAGES ? pmdev->page : 0;
++
+     switch (pmdev->code) {
+ 
+     case PMBUS_FAN_CONFIG_1_2:
+@@ -220,7 +222,7 @@ static uint8_t max31785_read_byte(PMBusDevice *pmdev)
+         break;
+ 
+     case MAX31785_MFR_MODE:
+-        pmbus_send16(pmdev, s->mfr_mode[pmdev->page]);
++        pmbus_send16(pmdev, s->mfr_mode[page]);
+         break;
+ 
+     case MAX31785_MFR_VOUT_PEAK:
+@@ -245,11 +247,11 @@ static uint8_t max31785_read_byte(PMBusDevice *pmdev)
+         break;
+ 
+     case MAX31785_MFR_FAULT_RESPONSE:
+-        pmbus_send8(pmdev, s->fault_response[pmdev->page]);
++        pmbus_send8(pmdev, s->fault_response[page]);
+         break;
+ 
+     case MAX31785_MFR_TIME_COUNT: /* R/W 32 */
+-        pmbus_send32(pmdev, s->time_count[pmdev->page]);
++        pmbus_send32(pmdev, s->time_count[page]);
+         break;
+ 
+     case MAX31785_MFR_TEMP_SENSOR_CONFIG: /* R/W 16 */
+-- 
+2.56.1
+
 
