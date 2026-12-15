@@ -1,139 +1,138 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DDEE606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71433606A31D
 	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 11:56:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=selector2 header.b=bhz2vf0K
+	dkim=pass (2048-bit key, unprotected) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=selector2 header.b=HFv8EOEv
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdR8X-0008U1-PA; Tue, 15 Dec 2026 06:56:05 -0500
+	id 1xdR8x-0008WN-T9; Tue, 15 Dec 2026 06:56:32 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <den@virtuozzo.com>) id 1xdR8W-0008Td-8J
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 06:56:04 -0500
-Received: from mail-northeuropeazlp170110003.outbound.protection.outlook.com
- ([2a01:111:f403:c200::3] helo=DU2PR03CU002.outbound.protection.outlook.com)
+ (Exim 4.90_1) (envelope-from <den@virtuozzo.com>)
+ id 1xdR8s-0008Ve-RI; Tue, 15 Dec 2026 06:56:27 -0500
+Received: from mail-northeuropeazlp170120005.outbound.protection.outlook.com
+ ([2a01:111:f403:c200::5] helo=DUZPR83CU001.outbound.protection.outlook.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <den@virtuozzo.com>) id 1xdR8T-0004nm-06
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 06:56:03 -0500
+ (Exim 4.90_1) (envelope-from <den@virtuozzo.com>)
+ id 1xdR8q-0006eQ-RU; Tue, 15 Dec 2026 06:56:26 -0500
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=DwlvzyoR/71tdc4LptLEnfdNB7zhGemywfiB//1Z3vwBSYV5EPVX+02ro/yFrI01Zq4tRUOOvcqgEqICC3SRHLyyfqR69kJFa7HIs3GBro4tNdepW+YPW+DK0Jpdc03BuAiQ+xhLH13EfCxZ0nBxV1v2YXnPH7pd4yjoIXaWZ64qpxsLcTqCEphzD7ve0q/m98iO4tqRHQoRce4QnuQd0uuI3EQSTMQ94lw5rRzHpFI9aix34fgko0ugT85OjA31MXTXWY9FtBsesWIFv/N+sIbdLM+/SjJzdlUszOMMLHmDS7ZfaIeNquATd5tWMcMn06TDwWLEjkLhem9uhCPKKA==
+ b=i35MBf3J5XO5+11n6lzP57EJDrmaiPVauy8ktK3plnbriWlqH9zGGl/isRPeJmBKW8HqdusdClFS5knoUFvIUeyQRcrI/lrgTlSx+Oysiq7rR5cS3RCt12UiHF92g4Qosf8ROm1b1Qvx5+SaTj70JDmTuX/C0l12nJFt1kc6I1AvQIVi8cRNZIThXLCrVpR8FrXPynOKTE0cJAcVMB827P6KoQ6u+06yzPpKrcV6PfF9+dkElnFfaVw2n8MkkXsyH93nf8ABR9CkXTOxl44eowG/Zgf/wjMNIATZ/cZSFaqQYYhSUOFrYqt+CyQWhyKy8lHYYWoQ+PtvNKxTT42AgA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=KBuvXNNoWwErXtTi25F1FzZaHbfYte5/fI7nNjIpWGQ=;
- b=NaszDl2PXIO1FvfrEPRalYMShqHFxo2zaH9LCZ0DNUNrRAxiReo1yt6cii153o0+J0er0n/FB1J/NThQC8n8bYbkW2y68Amu94/AHUk7VpgDERdDE2PnKm7m8BjwzXJo5MQswnpEOHvQpb2Krn6pCDIoNW2XxHUvnApekTpV4KlR8kop6z6cYJGWw5PelRndC3Xudj7lfsjhfJRtU5FqSOSEPcqFntOrcPwP4n4RchMR/5ceYbgEkdvsNzJJeyOKoy0Y43+mYcL+lN+AF5Xpdhb1RNdxVs1lgGUid7yn93JvwjU7mvXm8fBgzXhrck8xXVfj+vErfUlPKUTKyKHuSw==
+ bh=NXesp/jPZQAAFCLY1rut2x9QXVXoNPdFBw/9TrqyziA=;
+ b=xsvAY5iAgt5gtD4UMRSf4m5NkIVy47r6xG6UjLbQi49d1Od3WTmXtkWuBDzKCo3n7qg/yOBongGD2ASkJEdUGSHvFpWYEzLAgyQpmMfXI2mMniR8R7UaH+DgakJjFdp8kuxV2F53cURAEVFY+kHMczmB85fwU6GGndscq5cPPXKz0qgbORBby5Eiag6y4JlVU8AfYqkygWmY/fxGJkWd1ubveJc57zmMf5Ujl1Kyk/fZPaoaujASU6HpDynBwMbbqQxU6oajaY9+LCpiFuEYUATZ+uVYv7DVmTH7uSvEI/1yIwZYzMNAmq0ZswKeRyfeK7DZkUcU36JOHSxRv2GD4A==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=virtuozzo.com; dmarc=pass action=none
  header.from=virtuozzo.com; dkim=pass header.d=virtuozzo.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=virtuozzo.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=KBuvXNNoWwErXtTi25F1FzZaHbfYte5/fI7nNjIpWGQ=;
- b=bhz2vf0KT6OByMXHjgER6pAjACbfJXFasy1qPeTJ/PNk/keBXCR8Op+kJiA4lRbbC39t1Jf75fv7oRRgoKRdc39RA0cP0+NeGrVhgIJAMebmFI4k8KnGj/w6hWoo1QgZNDApp6Kn+BLuU3HbNCuu6v/6kpNCsHOjrqyFCpR6SJlSFadHmMQ7caoVerWpNWWHDUQITG9XtehLWuzebpH7ede03fNcSPb6gzw7y+YA8QPlMz03oPI5DMrRiYuZZ+WenXS0QxO2W6/e4NVOI36xN7l+DTPY6bj7ZzorI8j9CKbIHAV8l+3GU0JKussWS9WPXPbh1xaFnxIY/k7z5/0zzA==
+ bh=NXesp/jPZQAAFCLY1rut2x9QXVXoNPdFBw/9TrqyziA=;
+ b=HFv8EOEv/eHyTzPc8Ht5PjQbKfkLKhMxNw4KdQBwnfoqZujx1bsFAhaU0r2eZFoIH9SHxYk3V6x7wImzS2+gJyNVZdadQxmlpIqMKsMX/tPfcpGY72vF4qOEca40jr2S+1wskPNwZoGuBWNNPDOcrHee/Xa9gF9SgAiCYPTOcUniivRT2ZlJoHFBjSx3MYQodK1qOB58k0vBnlTIZZ4iwOC/BPIDtblFtME9nUoE64X2LJVLe/DQt4vGFRfAVm1u8GAz9D0IaxrbwvV80sJ9pngfbPI4NGYs0W1yDBoId9TSsd+07GZOpvD39KOMIKVqFrtWCUUO9M22xRarfoVqGA==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=virtuozzo.com;
 Received: from AM9PR08MB5892.eurprd08.prod.outlook.com (2603:10a6:20b:2dd::16)
- by VI3PR08MB877902.eurprd08.prod.outlook.com with HTTP via P2P;
- Tue, 15 Dec 2026 11:55:57 +0000
+ by MI3PR08MB331644.eurprd08.prod.outlook.com with HTTP via P2P;
+ Tue, 15 Dec 2026 11:56:20 +0000
 Received: from AM9PR08MB5892.eurprd08.prod.outlook.com
  ([fe80::94bb:633f:1f55:4bbd]) by AM9PR08MB5892.eurprd08.prod.outlook.com
  ([fe80::94bb:633f:1f55:4bbd%5]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 11:55:57 +0000
-Message-ID: <5846bec4-a54f-4da7-b498-4995031cabfb@virtuozzo.com>
-Date: Tue, 15 Dec 2026 12:55:56 +0100
+ 11:56:20 +0000
+Message-ID: <3fc39347-0ae7-411c-b8c6-7dd5497498c8@virtuozzo.com>
+Date: Tue, 15 Dec 2026 12:56:18 +0100
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/6] migration: cut destination-side downtime on a big
- guest
+Subject: Re: [PATCH v2 0/5] migration/postcopy: report destination states only
+ after the run state change
 To: "Denis V. Lunev" <den@openvz.org>, qemu-devel@nongnu.org
 Cc: Peter Xu <peterx@redhat.com>, Fabiano Rosas <farosas@suse.de>,
- Paolo Bonzini <pbonzini@redhat.com>,
- Philippe Mathieu-Daude <philmd@oss.qualcomm.com>,
- Zhao Liu <zhao1.liu@intel.com>, Marcelo Tosatti <mtosatti@redhat.com>,
- "Maciej S. Szmigiero" <maciej.szmigiero@oracle.com>
-References: <20260911142345.3999518-1-den@openvz.org>
- <20261105172244.2804598-1-den@openvz.org>
+ Juraj Marcin <jmarcin@redhat.com>,
+ Vladimir Sementsov-Ogievskiy <vsementsov@yandex-team.ru>,
+ Eric Blake <eblake@redhat.com>, Kevin Wolf <kwolf@redhat.com>,
+ Hanna Reitz <hreitz@redhat.com>, qemu-block@nongnu.org
+References: <20261110183257.2930908-1-den@openvz.org>
 Content-Language: en-US
 From: "Denis V. Lunev" <den@virtuozzo.com>
-In-Reply-To: <20261105172244.2804598-1-den@openvz.org>
+In-Reply-To: <20261110183257.2930908-1-den@openvz.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: VI1PR03CA0064.eurprd03.prod.outlook.com
- (2603:10a6:803:50::35) To AM9PR08MB5892.eurprd08.prod.outlook.com
+X-ClientProxiedBy: VI1PR03CA0047.eurprd03.prod.outlook.com
+ (2603:10a6:803:50::18) To AM9PR08MB5892.eurprd08.prod.outlook.com
  (2603:10a6:20b:2dd::16)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM9PR08MB5892:EE_|VI3PR08MB877902:EE_
+X-MS-TrafficTypeDiagnostic: AM9PR08MB5892:EE_|MI3PR08MB331644:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 062ddfe6-b1dd-43e1-a886-c2c1b2b4a0a8
-request-id: ef145111-6b37-4563-06e2-08df5aa26124
-X-MS-Office365-Filtering-Correlation-Id: ef145111-6b37-4563-06e2-08df5aa26124
+client-request-id: b0c4f16b-7c1d-4373-8b42-e2b6370acd61
+request-id: 18cd1039-f945-41da-d2b7-08df5aa26ec3
+X-MS-Office365-Filtering-Correlation-Id: 18cd1039-f945-41da-d2b7-08df5aa26ec3
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|10070799003|23010399003|366016|376014|1800799024|4143699003|5023799004|56012099006|22082099003|18002099003|261026135527099003|261102123227099003|261022105027099003|261022075727099003|261021121427099003|261021123027099003|261026121527099003|261009223027099003|261026140227099003|261021135927099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info: loH8d7swEbMwfuvGIW2qTBwQhlhri9XuaDxEYTAhoy4YHRIUE5NGW2clfVNMYtR7noMpfTcmOe/2cWpRqhRu/bKYzDfxnYg0dLnAgS04wS0seYKdo36X0yM+mr9gAgx/k6qB1bOVSn/m9HaBvrWum/ldldlRq/6C7fh1qHFjEbc/O6Z53R2szxGqeW1SEZKA73YHRDyljHBEsIf0tH691+E9Eq0LzOVYdcMC+nIlQ0qsztF8KJCm8mDas8SHUruxDmjnDqNT9dQR5zX3V4nROZ5SxJ2ocX7sfSIzIdorvzXCayHvnnTTLbe1LXO5o0AnzooPTmK5jjsmkhxb2qNxIYvKnk4yHmBbAxrk8NuxpfnegKKqYvooPBq3KpKxkk0SNI9qEdkrF9xpKUXqL516/y+KrblTMpSpBHYP12oftxgX4spYqfCysvBcWDOy6VLIew7vwahM7bi9LoiI1L/DMfgO/ZAnDsmDmCfGbGAH2B7PRjbboErzdQSrpmMK8v+Pmk9hX4WiZHiq9OwkY78WZNTzfOVRNq4RgSbQJQCsBhXV3BtYn2PxGJrFQsg/eX1+ZN0GJ7f3P1yrGucH8pI+GAvZ/2u2y6wWgsTBkhTqvog8vGzRwvvUZGs+Uulsb82H
+ ARA:13230040|10070799003|7416014|1800799024|366016|376014|23010399003|56012099006|5023799004|6133799003|22082099003|18002099003|261022105027099003|261022075727099003|261021123027099003|261028144727099003|261102123227099003|261009223027099003|261009221227099003|261026140227099003|261021121427099003|261026135527099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info: +YqkPFbG8SD9ecMdk5/X0xIVDOkPAcJF21hiQxYVsQI1pZHG3/c4Ldb7Pgmht2GC+P4Fvw+EJSvIBpBN964+Zo1B8HgAshpWbuer7yO4FpH1qAw4NmfeFjsJXeT6WcYRUSv+YzX4rlkq/fhgqj4l0tC9BpAUY73dFdBIC1IPyj7TBPPKtND72Fs++AHQDCrvnngsWWRnFbGB0hOxr1akB/8fS22r3+IGeBcPyEZUbtjg32dq8OO9S+hgDn8xNqqRXirlOPp1ZlYyraH15GZ/lLGa0CKDOCEMVRJb4LjiU3p2LegsF0zIUG87qVQYrL3fdgwas0nT++AabrdhybGQ/B/P3B8M3ixXJgp1j6ssf7Da0eGmhYrb88/4jGV1pyury6j5ASG1rSPrkvze245ULNrC7OJMaOp6oOvRoWDcuZQ5jLMDNwbFRNpDpmF+fnlDw1GdqxLch8ENRdBJZdouyyH3Mx68XJjR2ZzMXkQdupdFwYGtk/XRQuyhTblHX9XNAg9tDravvCU2hCzSOtkzl0vGQyX2NP63q9wpjp4jUgTK7DxlF98GsX9Eb2lwMxvVY7CIf6MY29ag89Alyg4Gt/dp3GC7sQKxGIolhvVlVJ/aesaRppy9/X+iQr/kCSoP
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(10070799003)(23010399003)(366016)(376014)(1800799024)(4143699003)(5023799004)(56012099006)(22082099003)(18002099003)(261026135527099003)(261102123227099003)(261022105027099003)(261022075727099003)(261021121427099003)(261021123027099003)(261026121527099003)(261009223027099003)(261026140227099003)(261021135927099003)(261028144727099003)(10067099003);
+ SFS:(13230040)(10070799003)(7416014)(1800799024)(366016)(376014)(23010399003)(56012099006)(5023799004)(6133799003)(22082099003)(18002099003)(261022105027099003)(261022075727099003)(261021123027099003)(261028144727099003)(261102123227099003)(261009223027099003)(261009221227099003)(261026140227099003)(261021121427099003)(261026135527099003)(261026121527099003)(10067099003);
  DIR:OUT; SFP:1102; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?S3dWVU9HS0owR2ltK0d0aTdTZHcrNVkzMEYyUW43VkMwdnFoNG13a0M3OFpH?=
- =?utf-8?B?dWJlYjBsNmE1cmVRTW8xSGtRSzVteXM5QWJvU05NcUNMeVY5MXRYL3ZFaGly?=
- =?utf-8?B?KzZHZFpEL2l5ZWNiY2NIajFTYmJhb1JON1RvMVE2SWtJREQvek1WemlFQWZN?=
- =?utf-8?B?amZjOExpOXVrei9rdHQ1K3hxNVdxdUhSdE1Fbmk4QWFNN0hoanY1WGJ6VDFL?=
- =?utf-8?B?UldNTE5qTVVDUWNRRExwcVY4blZJTXJkcWo4dURNSUY5RzlIeWZ3V3BFSDhK?=
- =?utf-8?B?Y24yNTdwZEFrNGJaR1dKL2xJTXhDbnZmeGVCTTJrV0hFMW1rRUFSMC9SK1lh?=
- =?utf-8?B?T2tLYlVFTk5vUzl4RERna0RXcmpRVmF3aTc1blhCS0xBZTB0MEFtckdndnNx?=
- =?utf-8?B?cnQrWTZPeWphQUtGSjh6UTNzZXQ2c3d0bkZZbjZ3MTJLNmxkbUZ6em1ld0du?=
- =?utf-8?B?YUNMQ3FHdHZBOHZxZ054Yml6QWRBRnpTamVKU1hZb2hkVzR2bDVpWi8wOE9V?=
- =?utf-8?B?QjBESnR6Zk5MTzFwUE96a0dJMy9naUUydWZ3WGQ3OHRkdUVVbUpob3M5NEhS?=
- =?utf-8?B?OU9rVU9uKzJneFk0YzRDVTZaUnJOTUZsb21mNXNZVWFhWWd6UVhiemNINTcz?=
- =?utf-8?B?VjJlYmRQc1EyNGREeDlSOFNFYnRpM0p3TGtPVUdUZFpXRjVvaStFd3ZlRGo1?=
- =?utf-8?B?aHp2SnhacGVZenNtTzBoSmJKalZwTThNMWhGbzJ1b1hRSFIzZXFwVU0rQXJ1?=
- =?utf-8?B?NCtpOEc1Q3J2Q3FqQk40TXVmMUZQSEtmRTBzOGhhWUlDY1o5anRwWlpremI2?=
- =?utf-8?B?Y3VlZ25uRFFJR1krR0NIb3BUai9jbkVzZzZpeFlyeTFDSkk5R212NDRvYTh1?=
- =?utf-8?B?ejdLWWtLVWdlbmx1SGZDK3FVNVFGT1gyR2VsdVVEQklkWHBmLzNqaHpuSXps?=
- =?utf-8?B?MlM1OUpVSHh2ZlZONkNuemRKMllxQ3ROOUJWR245bngxclhMRDJZdjlhU2JL?=
- =?utf-8?B?OXFiMDVUTXd6b3FCUURvU1pDbTlKRDRwTlFTWDA5NnRhUjN3QWVoY1FHN3FI?=
- =?utf-8?B?NzdwdWVGL3IwZEgwVXpEei9XanpRTlNtMENCeFY2ZlJZQ0FqN0NjbEwxTW5W?=
- =?utf-8?B?NzcrZGVOSUFGbld4MzJscnVwOEhOQkpsTDJjVW1sWTRCZnNRc0pEL21jV01R?=
- =?utf-8?B?Q1FUMndpT3VwVm4vRWd2YjcyaTkrMzZrSThab1hXKzlBOVpZbTZIb2RtTDE4?=
- =?utf-8?B?cWVibURKdG1WUWYzS3ZuWG5hQTkxWjhmU3phMi9Xek52Si9OeURmRVVKRkV3?=
- =?utf-8?B?WWJVNmw1U3pWV2M3cllEVVNBME45OElEcWthZjB5blVwYnEvWmllZVBWWDN3?=
- =?utf-8?B?NzhzS0hEQnczUE95dHZ1SXlPM1p1K1pVOWl5Sm5aVEgvVTdSa1RBYTEyQTFn?=
- =?utf-8?B?a0NmVXRhL3p2aVBuaEhzemhrY1ZvNUplRm5jbHJWWmdGc2JkSktWaFpnbWp2?=
- =?utf-8?B?d1lrQ3duZjBYNFNtL2wzSHZqT24rbFBOcGZSTkFoRWlkcUdBNm93aFZ4ZWJi?=
- =?utf-8?B?WlhJOXRyb1FBRmZTUVl4WWJlUHUxemloTVdUdGVQTEYyK0pwT0k1Nk9kbVFY?=
- =?utf-8?B?S3BjSjdPV1pnZFUxbHp5OWN3emcxQnk3a0t6VW9Kd3Z0cm9NQ3ZSTlBpejcx?=
- =?utf-8?B?YmJTOHZEbFpRMWNYQ2cyeU93U01MeHE3amhCZEdEdS9PMllCOGxpUWR6aUJo?=
- =?utf-8?B?TUJrQW15VDNXRWFnY2hjak1lWHIzN2c1YnpoMVh0ZTR5R3d5M09CQkNrVFJl?=
- =?utf-8?B?L2YveDZxM2FXZDNYL0JLYno3VHV2bnJUSGhaVDdnNzE1dXRKT3hOUVdtZ0cz?=
- =?utf-8?B?dmZJblFwa2lWcTF1Z3JHQ0hKZnhyem9kQUZGaERMMGVBb3p6VTZEVUZhazVJ?=
- =?utf-8?B?TjlENWlKZUppWkNKbHp1TmkzVlRiSWdhYmZXZVdaWGJQU01xY2dIM2tQNWtK?=
- =?utf-8?B?WWhUay9FOEdZdzV6eHRUVDJqUzd1aW5MWXVXZHNVSjUxVlphYXQ4K1ltMS9N?=
- =?utf-8?B?NDl6cEtzRjJ6RmJiQ0E4YXlRcG45akJwSFp0SWFYUCtHb0IzbWVRZGtYWVc5?=
- =?utf-8?B?aXNaRVU3MlRXK2tGaXlvK25IbVFtVGNZYWNZeHA5RU1pNDZOSVRCckZhRmd0?=
- =?utf-8?B?M2FpZzVKV0hEdlJHOEpha01PVFAvTDJqNnJBREgydzhOR25PQUlPQ3p3cjl3?=
- =?utf-8?B?a01XWUtMdGFYRkJWelB4b1FxWkYyeEs0dkNvQTNGZ3NSeWJHZm9hOVd4aTdh?=
- =?utf-8?B?cm8rNWFweW9zSWEzbjkyZkJucmVGSmJiUGY0RGtFUEJOV3dIM2h2amUvUXps?=
- =?utf-8?Q?ISAih478AGuxqcf68EizmRdqCRAhJJclwI6rV6aHovbfy?=
-X-MS-Exchange-AntiSpam-MessageData-1: 5mKp/0aLNS2XDw==
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?U2xFRCtRelhPbTdGTCtZd2FOMjEyem8rN283NDJ5SFl6Y0UwWnFVampFK2pZ?=
+ =?utf-8?B?aXZRUFB3dEg4bkNKU05CaDBwUTZIS3JTSEtZeHk0Y3ZpTDNLdFFzSFVhdkdy?=
+ =?utf-8?B?U1dwb0F3dTI1L1I4NmRFaWlNMHpqZWdQQkxBdDNwUWQ2dS9pVHFBUFdLZFBr?=
+ =?utf-8?B?OU9KaHRpS21hb2tqQXByelF6M0I3K0hZUFkzNU9tclNiNlZrajZUdWo3Q2hB?=
+ =?utf-8?B?aE1oc1l1VEllTjk2KytPdFpBQldEY0xlOEFsc2lmZ0t4YTh4cmJPOFJ5RWt6?=
+ =?utf-8?B?bENSS2J2SEtBeDJIczhkNGtZVkhuUFB1bkxkYmRzdHZUV2kzSTRCb2NiQkN2?=
+ =?utf-8?B?WTN3QkZrZHBYT3BNTGhkazB5bHQ1WlZVejVMdXh3MGRDZU1Yd0xpWDNtdzNs?=
+ =?utf-8?B?TmFMd1FMYWwzVzBwQXVxd0NudmNia3hYV0t4S0Nub2ErMjdQUEMyS1hHKytl?=
+ =?utf-8?B?Tk1MYkJYNEMybDJaVzJmS3NGSnBIdTRnNFZtRnFZeFR0UExLTmVrQi9lT0Fs?=
+ =?utf-8?B?UHY3dlZZUFI2UU0xdmJ3d2kvZFArMzVnSjFxbit3aEdkQlU3QzRhYkxES1JY?=
+ =?utf-8?B?T1VUWkcwWDBqQnNoNWJpalZibFd5ZGk0UTl2eU45NmZ5b0pscVE3a0hrU0Nm?=
+ =?utf-8?B?NC92ZkVxaCtFeTJnbGU3eGwzcWVrdUNEamJ6WFAybUpoTnl4VHJsSEh4MW5N?=
+ =?utf-8?B?VGJWVlBWVnlKcTNrUGxiMTB5a280V0REQlFNeXBHTHhuMW9tVTdtVFRNcFVK?=
+ =?utf-8?B?OTFaTUd3ek51VDB2U2t5TWtJcXVhc0V4dG5YMFp1Ymgvc1dTVDM0bUdBLzl6?=
+ =?utf-8?B?U2ZneUJKc3o2NHJsOG1URUxrTWQ1OWJTK2lUeTYvcDlpTnJIVEhTTDg0M0t6?=
+ =?utf-8?B?emZBVXZ4bGt6Zk1EaDE1cmMxZ1duSldiRkpyY2VjUmpodHlBL3hDMVJaZjVi?=
+ =?utf-8?B?RjBGbEtoRDF2NmRDMk1BMC9WZENhR2c4MUduTHFRWDhBWmZudmJ4YlFqS3hB?=
+ =?utf-8?B?T0U2MzJFYkZBcHdSbmtJRC9QWnhvMXBSb3k3TllrZU9NOHE3VTVZSVRxWlNN?=
+ =?utf-8?B?NmpQc2ZwVWExZmlSSkMxN1p3V1pOMDFMOEh5empaa2UwYk1HT0YyR1hUcGto?=
+ =?utf-8?B?OFprdC85VHdNTitSK2dVclZNeEp0aWtHUzRueVl5Q0pXL2xqVWI4T280MHhK?=
+ =?utf-8?B?VWE4V2x1Vjl1a254TEFEK2RvZXlwc0xmUWlEamZpSzJzQXV4TGx5TEZ0NElJ?=
+ =?utf-8?B?bnZWOHlzMDVPK0h0Rm1YYVhoZFA0dEhZa1dHQTZpeHhqWVg0eE9VQVZrMjVH?=
+ =?utf-8?B?YkllemdEWklOWC93RDVzWS9MSkNjWjRCdzhyTXVCRjBJUFpLY3FPU2RrRUdt?=
+ =?utf-8?B?U1U3UDFtM1J1cEV3V2ZMSkQ2Z2R2b05BOWlMaktoakFubVNkVDlRQk1QUWdt?=
+ =?utf-8?B?N0JrMVNaMkdweEJOT1RvUTR5UGt2TmNTRUJjYmJLVWhBQzhZOXh0ek9UYk1s?=
+ =?utf-8?B?NHNKWi9MWGdzVWtLUTZGM2IvOUdQUERwV0JNRWV1TGY4b3djbkFuTSttKy8r?=
+ =?utf-8?B?cUJnN3p5TnpvK1dlakJTTVJyUjNlMDk2VnFtNklHYTM4bll2VlVNVExiUFgw?=
+ =?utf-8?B?dVREeU13bEtVQjh4NmFRQ0xWZDF1Z3dBNERDK1NObi9jaCt0Zi9pZlZ1dXB6?=
+ =?utf-8?B?UnFxU29yODBlN2tudzZlUFJNekNadFR6VkVTYjRPa3VRRktScUFQc29HQlRk?=
+ =?utf-8?B?SmJ5bTFUMXFHbXlmRSt6NVMyMkE2NmE3T2xuZ2c1cEZXcnZJRWZmbHBTbm8y?=
+ =?utf-8?B?aVoxRlJyeWEzVExibk5ISkJRYUc5WXpGYmFyakd4SSs0T2dicm96dERWS3Ir?=
+ =?utf-8?B?Q3hLSmQzWkZ2alh5aHVLKzVTRVBIS1cvY3BWMGdmUlIwTXN3OTNLMEpEUmlH?=
+ =?utf-8?B?bHl5bjd5ZzJKZ2Y4VGQ0R2dkaGQwaTh3bTNlaUhrZHFCRkRmZ3pkdW0zMnpR?=
+ =?utf-8?B?bWRBdlJydFZlL1duWlBDaDRnZGs4SWMwZEdaeVk1R2JBdUdHZ0J6RFJxcjk4?=
+ =?utf-8?B?NVczM2hnemtYb1dKUUtRSUZ4WnFUOFR5M1N0ZVR2eHlSVDk2cFU3L0hCdXU4?=
+ =?utf-8?B?UWFCL29waXJScWVEbFJFWStSZlhNWVUzc0JkODNRMTZUaHkwMzJISnY3enFr?=
+ =?utf-8?B?dVpBL2NHUFpZaWJHVk5TaXlpOHRkcFdTbTNMWjgyUjV4S1VwSmZnVjhjYnRI?=
+ =?utf-8?B?UmU2OGJFV3FoS2U4MFNLc1FzRmJscFBSL016SHAzZ3VNdlk5QXltUGZUSTc0?=
+ =?utf-8?B?emlpZHFKZFB5OEkyOWVIOUVKUStDRms2R3QyTWFtNjY5Y1o0bDdRbHBCU3hi?=
+ =?utf-8?Q?ZBmqHiXXAqmnOAQ5mQGCm6FCXauExJH6U9FRAsaSAu66G?=
+X-MS-Exchange-AntiSpam-MessageData-1: bO0/IR76hK3fNA==
 X-OriginatorOrg: virtuozzo.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ef145111-6b37-4563-06e2-08df5aa26124
+X-MS-Exchange-CrossTenant-Network-Message-Id: 18cd1039-f945-41da-d2b7-08df5aa26ec3
 X-MS-Exchange-CrossTenant-AuthSource: AM9PR08MB5892.eurprd08.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 11:55:57.2211 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 11:56:20.0968 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 0bc7f26d-0264-416e-a6fc-8352af79c58f
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: EzjFmv/m+5Uuq84haY61Z2cnwJh58+Zg9tfj3WkgZ0wMYVnUGGwY5/20STZYBvE2Czx0LeySVT/w38IeouJA5Q==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI3PR08MB877902
-Received-SPF: pass client-ip=2a01:111:f403:c200::3;
+X-MS-Exchange-CrossTenant-UserPrincipalName: mvcbTJuSwjqPtp+NWm/mqkgWiocQY5xZfItUL1rp2mJrjFb+gxA7IuQtBlBt8wGxYWRVRTyxcV7BGML/obOCDA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MI3PR08MB331644
+Received-SPF: pass client-ip=2a01:111:f403:c200::5;
  envelope-from=den@virtuozzo.com;
- helo=DU2PR03CU002.outbound.protection.outlook.com
+ helo=DUZPR83CU001.outbound.protection.outlook.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -160,113 +159,102 @@ X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/5/26 18:22, Denis V. Lunev wrote:
-> v1 deferred the Hyper-V SynIC post_load so that it stopped forcing a
-> flatview rebuild per vCPU. Measuring it showed the rebuild itself was
-> the larger target: most of it is building the dispatch tree, which
-> nothing translates through until a vCPU runs. Patches 1 to 3 stop
-> building trees until the machine is about to run, for machine creation
-> and an incoming stream alike. Patches 4 to 6 are v1 reworked after
-> Peter's review: a device gets a separate post_load_mr_update callback
-> which only maps or unmaps its regions, and a load batches those calls
-> into one memory transaction after the device state has been read and
-> before the guest can start.
+On 11/10/26 19:32, Denis V. Lunev wrote:
+> This email originated from an IP that might not be authorized by the domain it was sent from.
+> Do not click links or open attachments unless it is an email you expected to receive.
+> On the postcopy destination, the postcopy-active and completed states
+> can be reported while the VM is still in RUN_STATE_INMIGRATE. The run
+> state only changes in loadvm_postcopy_handle_run_bh(), but
+> loadvm_postcopy_handle_run() switches to postcopy-active before it
+> schedules the BH, and the listen thread can report completed before the
+> BH has run. Precopy does not have this problem: the run state changes
+> before completed is reported.
 >
-> The split is a correctness fix, not only an API change. v1 deferred the
-> whole SynIC post_load, including the control bit VMBus reads in its own
-> post_load to decide whether a SINT route gets a GSI. With a vmbus-bridge
-> the destination would create the route without one, and the guest would
-> get no further VMBus interrupts. Patch 5 separates state from mapping,
-> patch 6 batches only the mapping.
+> We hit this in production. A VM with a persistent dirty bitmap migrates
+> its bitmaps in postcopy, so libvirt runs the Finish phase as soon as the
+> source enters postcopy-active. Our libvirt reattaches disks on the
+> destination in Finish, and the blockdev-add calls land while the
+> destination is still in RUN_STATE_INMIGRATE. The new nodes are created
+> inactive, the device cannot be attached to them ("Block node is
+> read-only"), and the guest is lost on both hosts. A bitmap-only
+> postcopy makes the window wide, because the listen thread has almost
+> nothing to load.
 >
-> The batch spans the whole load rather than one device, the alternative
-> Chuang's series and the ToDo item point towards: a remap which repeats
-> per vCPU sits in a per-vCPU section, so per-device batching would still
-> rebuild once per vCPU. Unlike that series, the stream is not loaded
-> inside the transaction: only callbacks which by contract resolve nothing
-> share it, so no loader sees a stale view.
+> The series orders both destination states after the run state change
+> and adds a qtest check that fails on master; fast snapshot load
+> (postcopy-ram with mapped-ram) is not covered. The series also gives the
+> source's postcopy-active the same meaning. It takes Peter's idea from
+> the review of Juraj's RFC [1]: record the package-loaded ping and send
+> the pong later [2]. Here the pong is sent from the run BH, after the run
+> state change, rather than from loadvm_postcopy_handle_run(). Juraj
+> confirmed that this fixes the unrecoverable source he reported [3]. The
+> late pong keeps the source in postcopy-device longer, so it can be
+> dropped without affecting the rest.
 >
-> Measured on a 24-core EPYC 7443P restoring a captured stream of a
-> Windows Server 2022 guest, median of three interleaved rounds. The
-> metric is the sum of vmstate_downtime_load over the non-iterable
-> sections plus everything deferred past the last section, so work moved
-> to the end is not mistaken for work removed:
+> The late pong has two more consequences. A bitmap-only postcopy with a
+> return path deadlocks unless dirty_bitmap_load() stops holding its lock
+> while it reads the stream. That fix was sent separately [4] and this
+> series is based on it. The new iotest case covers that configuration;
+> feel free to drop it. And an autostarting destination that dies between
+> vm_start() and the pong lets the source resume after the guest has
+> briefly run there. This cannot happen with -S, which libvirt uses.
 >
->                         64 vCPU, 65 ports    4 vCPU, 16 ports
->   upstream                    175 ms              25 ms
->   after patch 3                50 ms              10 ms
->   after patch 6                29 ms               9 ms
+> [1] https://lore.kernel.org/qemu-devel/20260423154525.10292-1-jmarcin@redhat.com/
+> [2] https://lore.kernel.org/qemu-devel/afJg6VzsaslzZQW1@x1.local/
+> [3] https://lore.kernel.org/qemu-devel/20260929132150.2215007-1-jmarcin@redhat.com/
+> [4] https://lore.kernel.org/qemu-devel/20261110155113.2721134-1-den@openvz.org/
 >
-> Patch 3 helps every guest; its saving tracks device count. Patch 6
-> scales with vCPUs: 21 ms on the large guest, 1 ms on the small one.
-> Both guests map only the SynIC message page; one which also maps the
-> event page saves about twice as much.
+> Many thanks to Juraj for the postcopy-device state in 7b842fe354c. It is
+> what gives the source a point to wait at, and this series only moves
+> that point to where the destination has really left
+> RUN_STATE_INMIGRATE.
 >
-> Patches 1 to 3 rest on no vCPU having run, so only the thread creating
-> the machine or loading the stream, under the BQL, can reach a view
-> without a tree; building one asserts the BQL. Postcopy starts the guest
-> through vm_prepare_start() like any other start.
+> v2:
+> - the run BH sets main_thread_load_event instead of a second event
+>   (Peter)
+> - the destination's switch to postcopy-active keeps the explicit
+>   POSTCOPY_DEVICE check (Peter)
+> - new iotest case for a bitmap postcopy with a return path
+> - the commit message of the late pong is updated; the code is
+>   unchanged, so I kept the tags
+> - rebased
 >
-> Tested on x86_64 with make check-unit, check-qtest-x86_64 and
-> migration-test --full under KVM and forced onto TCG, where the subpage
-> path runs; both include the postcopy cases. A guest which programs the
-> SynIC from its boot sector comes back from save and restore with both
-> pages mapped where they were.
+> v1: https://lore.kernel.org/qemu-devel/20261002110258.1835979-1-den@openvz.org/
 >
-> v1: https://lore.kernel.org/qemu-devel/20260911142345.3999518-1-den@openvz.org/
-> Chuang Xu: https://lore.kernel.org/r/20230317081904.24389-1-xuchuangxclwt@bytedance.com
-> ToDo: https://wiki.qemu.org/ToDo/LiveMigration#Optimize_memory_updates_for_non-iterative_vmstates
+> Based-on: <20261110155113.2721134-1-den@openvz.org>
+> Signed-off-by: Denis V. Lunev <den@openvz.org>
+> Cc: Peter Xu <peterx@redhat.com>
+> Cc: Fabiano Rosas <farosas@suse.de>
+> Cc: Juraj Marcin <jmarcin@redhat.com>
+> Cc: Vladimir Sementsov-Ogievskiy <vsementsov@yandex-team.ru>
+> Cc: Eric Blake <eblake@redhat.com>
+> Cc: Kevin Wolf <kwolf@redhat.com>
+> Cc: Hanna Reitz <hreitz@redhat.com>
+> Cc: qemu-block@nongnu.org
 >
-> Changes in v2:
->  - added patches 1 to 3, the dispatch-tree work; the batch runs inside
->    the window patch 3 opens
->  - post_load_deferrable replaced by post_load_mr_update, a callback for
->    region updates only (Peter)
->  - SynIC post_load split, patch 5, so VMBus still sees the SynIC state
->  - postcopy covered: the batch is made in the POSTCOPY_RUN handler
->    before the bottom half which starts the guest is scheduled (Peter);
->    the listen thread is not batched
->  - snapshot and xen loads batched the same way, COLO checkpoints not
->    (Peter)
->  - the callback cannot fail; the abort on a failing hook is gone (Peter)
->  - documentation says the batch is one transaction and a lookup during
->    it sees the old topology (Peter)
->  - APIC example dropped; the new callback cannot carry cross-thread work
+> Denis V. Lunev (5):
+>   migration/postcopy: report COMPLETED only after the run BH has run
+>   migration/postcopy: set destination postcopy-active in the run BH
+>   tests/qtest/migration: check the destination run state in postcopy
+>     tests
+>   migration/postcopy: answer the package-loaded ping from the run BH
+>   iotests/migrate-bitmaps-postcopy-test: cover postcopy with a return
+>     path
 >
-> CC: Peter Xu <peterx@redhat.com>
-> CC: Fabiano Rosas <farosas@suse.de>
-> CC: Paolo Bonzini <pbonzini@redhat.com>
-> CC: Philippe Mathieu-Daude <philmd@oss.qualcomm.com>
-> CC: Zhao Liu <zhao1.liu@intel.com>
-> CC: Marcelo Tosatti <mtosatti@redhat.com>
-> CC: Maciej S. Szmigiero <maciej.szmigiero@oracle.com>
-> Signed-off-by: Denis V. Lunev <den@virtuozzo.com>
+>  migration/migration.c                         |  1 +
+>  migration/migration.h                         |  4 +-
+>  migration/savevm.c                            | 25 +++++++++---
+>  .../tests/migrate-bitmaps-postcopy-test       | 39 +++++++++++++++++++
+>  .../tests/migrate-bitmaps-postcopy-test.out   |  4 +-
+>  tests/qtest/migration/framework.c             |  6 ++-
+>  tests/qtest/migration/migration-qmp.c         | 10 ++++-
+>  tests/qtest/migration/migration-qmp.h         |  3 +-
+>  tests/qtest/migration/migration-util.c        |  8 ++++
+>  tests/qtest/migration/migration-util.h        |  2 +
+>  10 files changed, 88 insertions(+), 14 deletions(-)
 >
-> Denis V. Lunev (6):
->   memory: publish a dispatch tree only once it is complete
->   physmem: pass the FlatView to address_space_translate_internal
->   memory: stop building dispatch trees before the machine runs
->   migration: add post_load_mr_update to batch region remaps on load
->   hw/hyperv: split the SynIC page mapping from its state update
->   target/i386: batch the Hyper-V SynIC page remaps on load
 >
->  hw/hyperv/hyperv.c            |  70 ++++++++++++++------
->  include/hw/hyperv/hyperv.h    |   3 +
->  include/migration/vmstate.h   |  30 +++++++++
->  include/system/memory.h       |  19 ++++++
->  migration/savevm.c            |  22 +++++++
->  migration/vmstate.c           |  50 ++++++++++++++
->  system/memory-internal.h      |  17 ++---
->  system/memory.c               | 119 +++++++++++++++++++++++++++++++---
->  system/physmem.c              |  78 +++++++++++++++-------
->  system/runstate.c             |   3 +
->  system/trace-events           |   1 +
->  target/i386/kvm/hyperv-stub.c |   8 +++
->  target/i386/kvm/hyperv.c      |  16 ++++-
->  target/i386/kvm/hyperv.h      |   2 +
->  target/i386/machine.c         |   8 ++-
->  tests/unit/test-vmstate.c     | 109 +++++++++++++++++++++++++++++++
->  16 files changed, 489 insertions(+), 66 deletions(-)
->
+> base-commit: 723622bedb0b423de7d1c61ebbe6e7a71934949c
+> prerequisite-patch-id: 67b7337e86202ef7509fc53ff8915a814a477e3b
 ping
 
