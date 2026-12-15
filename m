@@ -1,129 +1,78 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D36C606A31D
-	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 13:20:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D0C6606A31D
+	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 13:20:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HF6eYjnK;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=oJeVP2GF
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JyhJQ+v5
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdSRA-0001N6-Ur; Tue, 15 Dec 2026 08:19:24 -0500
+	id 1xdSRS-0001Sc-IQ; Tue, 15 Dec 2026 08:19:42 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mlureau@redhat.com>)
- id 1xdSR9-0001Mn-Fi
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 08:19:23 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ (Exim 4.90_1) (envelope-from <thuth@redhat.com>) id 1xdSRQ-0001PW-Om
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 08:19:40 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mlureau@redhat.com>)
- id 1xdSR7-0003zh-Aj
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 08:19:22 -0500
+ (Exim 4.90_1) (envelope-from <thuth@redhat.com>) id 1xdSRN-0006Wk-Nl
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 08:19:40 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797340759;
+ s=mimecast20190719; t=1797340776;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ to:to:cc:cc:mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=hijlMtjGFmOSWJU8M419cdBk5B4FQlNTm1TA7eQtmCA=;
- b=HF6eYjnKr899OosEBM4iZIpluTWQuEzAQQzLiUMDrckOqhP7SSMiC4DRrPMJqz9WxAu0kb
- QKX0cW28xOnBpqyyRWm2UdRhdBXuXb2ld4GMFfFU4PUhwwMw/A8rdE+L/IGqA/0ufjFgr4
- cTp3cNWsqI04W2hm3JxxTj6qGG2vBPE=
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com
- [209.85.214.197]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-520-3QFX2p-zNgWn6pzr9PA69w-1; Tue, 15 Dec 2026 13:19:17 +0000
-X-MC-Unique: 3QFX2p-zNgWn6pzr9PA69w-1
-X-Mimecast-MFC-AGG-ID: 3QFX2p-zNgWn6pzr9PA69w_1797340757
-Received: by mail-pl1-f197.google.com with SMTP id
- d9443c01a7336-2f1426c0ee8so11470815ad.2
- for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 05:19:17 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797340757; cv=none;
- d=google.com; s=arc-20260327;
- b=XWDAJhYIGiL4G/qbcoPj60ccEX/2L6sMlgc5YP6TJ5Ee8+GTZv4LaBKEbu/Vkyu1a+
- ANkJ8sT3ZbQNHe1i4v55WsagoSM8o1462WUsdwz/jfbFzzikOsKr/HbclRTkCsCgKEtG
- gg9EjZD2R0k2bb6zFTtEKJdvwcK4673bdiPoDC7e+wTv3KBHmHSMpOq0f1iLp9UVsdBr
- W4LYiv7Ij6FHEAyVwXy01mVgeVOfXDL1Afa7W2cCFQIr34Z0r5z/B0vM9BVizbH6I7DM
- V2es+0JwWSpO4QA1LbSQzwuIOEim86t+Hd+0NlbSLXNNV/GtGSRRgGaCGwvWOLYvJ4ZO
- MgXA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=hijlMtjGFmOSWJU8M419cdBk5B4FQlNTm1TA7eQtmCA=;
- fh=TaF73bhFovL82cEy9LoeNb5W70AJ9mgaIySJVYZYKEI=;
- b=Ug5M92gJkRVsBXzICma3GVADGHTUTO/CwQB2rU7ZjffvhTtBIklB/Yuf4T65LYBZxI
- lKxTFSGjLvOr9+PAq4d9+ov8xlhXQtyS0EaC1PItS9PqfSEf0W0Kh9YI8XriMhfOp+f6
- n/u3HYTV86f7ShTXhaQiKJgWLQzMMxSODaNoOvCfK6BId8EGbjWsYW0hEgdOtqm6hKav
- 14NkBQd1wNUEGWnAiCPCnMHhZ61Nwxi7/kwlBSMeiGLUMUVZiiM7bRjgFzDlkpvCr99/
- 9oXljXusIs23IzKmJRlkQaD81nZlBQbKuG7bR+gYahxW+lRnN4jt8mFHa2wy2gFE1ljw
- /mEw==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1797340757; x=1797945557; darn=nongnu.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=hijlMtjGFmOSWJU8M419cdBk5B4FQlNTm1TA7eQtmCA=;
- b=oJeVP2GFhkUzco+0ehLmDbWRL3D5ZoWxfVZ0XbosaNzhm3RgwrCCM5Tx9WD7gxtM3A
- JQq8saV8+jkz/sgB534ZHgn4+Lh2UuuEfE3uhcMj/O0ThAJpGtRcAnmHT0S2nYvO4sxa
- RxSVaNM9BtKGZM5NVz9SrOYOjhGBEtwKViLeVKqAtIOrt+ahCHLpRpMOiXcYn5GNwQ/V
- lhc5NNLTVX/PWM4pcsPCeOhJa//SCmhgYVMOaxWUE8OFrZYqSgZYzKQuj4tbdxIKUTeF
- 5sQWtZMni1x+MQKBR/pdiSjCkztapnuf8saPXij+ErObZgvAwYknPSL9OpYcsudpcwLz
- 2RXg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797340757; x=1797945557;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=hijlMtjGFmOSWJU8M419cdBk5B4FQlNTm1TA7eQtmCA=;
- b=M/xHoppLDM5GMySMJwTEjnMXflmNh+qQgJ1uvf02NzZXcYWvTH+uYv02pxNsF5MT2a
- XONtq5r4/6/SszIMKQqM68daV3ErxN9642i8nn95Y2fjtbfARj1t8KCuYly54cPsoOI2
- 5vfgngeKh6I1Y/e5ryqSRPt2zVOJNGqWGRU6b1b86yax6fS9SrkgaH9W2C/SjcoaeBKl
- ix1Ms82M1lwenfSqAHIVOvwPN6Hy59JULIxxGWxScxpD/z4ziLgE16HYHcPLSwinWX6a
- Uu8OLtuz81RtNCCR+KGHV0Lo0F5o+q/It8wz5zPhW1opWQGWdmxiSLllyAdi0xbSIjXx
- +rRw==
-X-Gm-Message-State: AB4q+uFKNFuheQC1wwXQA2aJhW5qsmVrj7M9Bpm5D+/veBR4AxgbXT07
- J2XjAHmwpM+P9BNLDDJLZ1P94U6lJN9I28LNA6DH1ju/REY/XRScPTPDg72jClqGnYGfbYn3A2i
- +htGxt6bOFf6trkRXnC0Jv8ig+BFg4TA7Y4mYH3FZVNsxKKZ6nxTcUzABih0PQbyokyu1E58K+m
- 77NHzSdHM5jqSxpQz7SgX+r8HTIcmY6fg=
-X-Gm-Gg: AZFdTZfVFXQPByc9bU2NhU2Q01nwvjnN0b7dfPe2g+1IG2aFqAwrhm5FT0Y2UIDPqVf
- zL4pMVnp6alzzlGEY+VhC2cNS+5k6mjbggEW30VhFKXAQEtidiymuI284WZz9gvF+39flweRzFG
- q+6rTVCZOXaptHYo5eBXc34dj6ufy6BNRxhQSxCfxN05K/6OEjDkMP5gr531kS5USBwqK/saxUx
- ibsItJZ5l7Bc3mKTb1TT6yEpqQIkylcLARG84iTF5N2ZLcJrQlz+/rVoZZMfAvay2YMP3cTZZkf
- 3w==
-X-Received: by 2002:a17:903:181:b0:2e9:77c0:c7ab with SMTP id
- d9443c01a7336-2f4a92b6265mr86211125ad.29.1797340756612; 
- Tue, 15 Dec 2026 05:19:16 -0800 (PST)
-X-Received: by 2002:a17:903:181:b0:2e9:77c0:c7ab with SMTP id
- d9443c01a7336-2f4a92b6265mr86210765ad.29.1797340756040; Tue, 15 Dec 2026
- 05:19:16 -0800 (PST)
+ bh=vBuGIRc9GKTS1wN6c8O221qhf6UamYqjQ5kWr0edjMM=;
+ b=JyhJQ+v5hv5B7y4N6v7JhPun2ajWHH/meZWlW0l6fN+kk3eIXAyTtvX5wTGwsyHvKn8elA
+ iAYYpgTsYp7cYCLka866osyGIFYG7StqKs/bRPKNyD+QndYmj2cY8Volty/bycmKdg9NHL
+ 897/1MA7zVDYDNDcumoomJxDkLjqjik=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-515-rTJ2L-oSPWGPP6A6gzTkdQ-1; Tue,
+ 15 Dec 2026 13:19:32 +0000
+X-MC-Unique: rTJ2L-oSPWGPP6A6gzTkdQ-1
+X-Mimecast-MFC-AGG-ID: rTJ2L-oSPWGPP6A6gzTkdQ_1797340771
+Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 23F5019560B8; Tue, 15 Dec 2026 13:19:31 +0000 (UTC)
+Received: from thuth-p1g4.redhat.corp
+ (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+ by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
+ id EB3D91956086; Tue, 15 Dec 2026 13:19:27 +0000 (UTC)
+From: Thomas Huth <thuth@redhat.com>
+To: Peter Maydell <peter.maydell@linaro.org>,
+ Jason Wang <jasowangio@gmail.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Sven Schnelle <svens@stackframe.org>,
+ =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ Bin Meng <bmeng.cn@gmail.com>
+Cc: qemu-devel@nongnu.org,
+	qemu-block@nongnu.org
+Subject: [PATCH 01/13] Introduce a MEMTXATTRS_RAM_ONLY macro for accessing
+ non-IO memory only
+Date: Tue, 15 Dec 2026 14:19:11 +0100
+Message-ID: <20261215131924.618737-2-thuth@redhat.com>
+In-Reply-To: <20261215131924.618737-1-thuth@redhat.com>
+References: <20261215131924.618737-1-thuth@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261215131141.45430-1-mohamed.mediouni@linaro.org>
- <20261215131141.45430-2-mohamed.mediouni@linaro.org>
-In-Reply-To: <20261215131141.45430-2-mohamed.mediouni@linaro.org>
-From: =?UTF-8?B?TWFyYy1BbmRyw6kgTHVyZWF1?= <marcandre.lureau@redhat.com>
-Date: Tue, 15 Dec 2026 17:19:03 +0400
-X-Gm-Features: Aa3M54qAEDTpwGfiHZ-OsE2H6g-5-szLFXqCV1AJlmWsTQRaPlikB-5tneltUHs
-Message-ID: <CAMxuvayfRLeQkbuTSb5aqwRzXoMNszobuB-yXsU5X5Zk=OsG_g@mail.gmail.com>
-Subject: Re: [PATCH 1/8] chardev: qemu_chr_write_buffer: return 0 on EAGAIN
-To: Mohamed Mediouni <mohamed.mediouni@linaro.org>
-Cc: qemu-devel@nongnu.org, Paolo Bonzini <pbonzini@redhat.com>,
- qemu-arm@nongnu.org, Peter Maydell <peter.maydell@linaro.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=mlureau@redhat.com;
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=thuth@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -42
-X-Spam_score: -4.3
-X-Spam_bar: ----
-X-Spam_report: (-4.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.523,
+X-Spam_score_int: -9
+X-Spam_score: -1.0
+X-Spam_bar: -
+X-Spam_report: (-1.0 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.523,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -138,72 +87,185 @@ Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi
+We've seen a lot of security-related issues in the past months where
+a guest abuses a device to use its DMA transfers to write to its IO
+memory or the IO memory of other devices. A lot of these issues could
+have been avoided by not allowing DMA transfers to the IO memory space,
+and we already fixed a fistful of our devices this way.
 
-On Tue, Dec 15, 2026 at 5:11=E2=80=AFPM Mohamed Mediouni
-<mohamed.mediouni@linaro.org> wrote:
->
-> In the specific case of an EAGAIN, 0 bytes are written but
-> that's a transient expected state instead of a failure.
->
-> So in that case, return 0 as the count of bytes written.
+Reflecting why we ended in this situation, it is very likely that a
+lot of people who are implementing a device simply use the macro
+MEMTXATTRS_UNSPECIFIED out of convenience, so that they don't have
+to set up a local MemTxAttrs variable for their functions that need
+a corresponding parameter. Thus let's provide an easy alternative
+to that macro that does not allow to access IO memory space, in the
+hope that this will be adopted by future device code instead (wherever
+it is applicable). Start using the macro in the places where we
+already set up a MemTxAttrs variable with ".memory = true".
 
-Shouldn't we follow write() and return -1 instead? But since write()
-returns 0 is also a case of no-error / no-progress, I guess returning
-0 is fine.
+Signed-off-by: Thomas Huth <thuth@redhat.com>
+---
+ include/exec/memattrs.h |  6 ++++++
+ hw/audio/intel-hda.c    | 13 +++++--------
+ hw/net/rtl8139.c        |  6 ++----
+ hw/net/tulip.c          |  4 ++--
+ hw/sd/sdhci.c           |  2 +-
+ 5 files changed, 16 insertions(+), 15 deletions(-)
 
->
-> Signed-off-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
+diff --git a/include/exec/memattrs.h b/include/exec/memattrs.h
+index 52ee9552491..3395aa8bc4e 100644
+--- a/include/exec/memattrs.h
++++ b/include/exec/memattrs.h
+@@ -72,6 +72,12 @@ typedef struct MemTxAttrs {
+ 
+ QEMU_BUILD_BUG_ON(sizeof(MemTxAttrs) > 8);
+ 
++/*
++ * Most devices should be fine with accessing plain memory - and
++ * prohibiting IO memory can help to avoid that bad things can happen!
++ */
++#define MEMTXATTRS_RAM_ONLY ((MemTxAttrs) { .memory = true })
++
+ /* Bus masters which don't specify any attributes will get this,
+  * which has all attribute bits clear except the topmost one
+  * (so that we can distinguish "all attributes deliberately clear"
+diff --git a/hw/audio/intel-hda.c b/hw/audio/intel-hda.c
+index 514df06885e..07306b0e9e7 100644
+--- a/hw/audio/intel-hda.c
++++ b/hw/audio/intel-hda.c
+@@ -306,7 +306,6 @@ static int intel_hda_send_command(IntelHDAState *d, uint32_t verb)
+ 
+ static void intel_hda_corb_run(IntelHDAState *d)
+ {
+-    const MemTxAttrs attrs = { .memory = true };
+     hwaddr addr;
+     uint32_t rp, verb;
+ 
+@@ -332,7 +331,7 @@ static void intel_hda_corb_run(IntelHDAState *d)
+ 
+         rp = (d->corb_rp + 1) & 0xff;
+         addr = intel_hda_addr(d->corb_lbase, d->corb_ubase);
+-        ldl_le_pci_dma(&d->pci, addr + 4 * rp, &verb, attrs);
++        ldl_le_pci_dma(&d->pci, addr + 4 * rp, &verb, MEMTXATTRS_RAM_ONLY);
+         d->corb_rp = rp;
+ 
+         dprint(d, 2, "%s: [rp 0x%x] verb 0x%08x\n", __func__, rp, verb);
+@@ -342,7 +341,7 @@ static void intel_hda_corb_run(IntelHDAState *d)
+ 
+ static void intel_hda_response(HDACodecDevice *dev, bool solicited, uint32_t response)
+ {
+-    const MemTxAttrs attrs = { .memory = true };
++    const MemTxAttrs attrs = MEMTXATTRS_RAM_ONLY;
+     HDACodecBus *bus = HDA_BUS(dev->qdev.parent_bus);
+     IntelHDAState *d = container_of(bus, IntelHDAState, codecs);
+     hwaddr addr;
+@@ -397,7 +396,6 @@ static void intel_hda_response(HDACodecDevice *dev, bool solicited, uint32_t res
+ static bool intel_hda_xfer(HDACodecDevice *dev, uint32_t stnr, bool output,
+                            uint8_t *buf, uint32_t len)
+ {
+-    const MemTxAttrs attrs = { .memory = true };
+     HDACodecBus *bus = HDA_BUS(dev->qdev.parent_bus);
+     IntelHDAState *d = container_of(bus, IntelHDAState, codecs);
+     hwaddr addr;
+@@ -432,7 +430,7 @@ static bool intel_hda_xfer(HDACodecDevice *dev, uint32_t stnr, bool output,
+                st->be, st->bp, st->bpl[st->be].len, copy);
+ 
+         pci_dma_rw(&d->pci, st->bpl[st->be].addr + st->bp, buf, copy, !output,
+-                   attrs);
++                   MEMTXATTRS_RAM_ONLY);
+         st->lpib += copy;
+         st->bp += copy;
+         buf += copy;
+@@ -455,7 +453,7 @@ static bool intel_hda_xfer(HDACodecDevice *dev, uint32_t stnr, bool output,
+     if (d->dp_lbase & 0x01) {
+         s = st - d->st;
+         addr = intel_hda_addr(d->dp_lbase & ~0x01, d->dp_ubase);
+-        stl_le_pci_dma(&d->pci, addr + 8 * s, st->lpib, attrs);
++        stl_le_pci_dma(&d->pci, addr + 8 * s, st->lpib, MEMTXATTRS_RAM_ONLY);
+     }
+     dprint(d, 3, "dma: --\n");
+ 
+@@ -468,7 +466,6 @@ static bool intel_hda_xfer(HDACodecDevice *dev, uint32_t stnr, bool output,
+ 
+ static void intel_hda_parse_bdl(IntelHDAState *d, IntelHDAStream *st)
+ {
+-    const MemTxAttrs attrs = { .memory = true };
+     hwaddr addr;
+     uint8_t buf[16];
+     uint32_t i;
+@@ -479,7 +476,7 @@ static void intel_hda_parse_bdl(IntelHDAState *d, IntelHDAStream *st)
+     st->bpl = g_new(bpl, st->bentries);
+     for (i = 0; i < st->bentries; i++, addr += 16) {
+         pci_dma_rw(&d->pci, addr, buf, 16,
+-                   DMA_DIRECTION_TO_DEVICE, attrs);
++                   DMA_DIRECTION_TO_DEVICE, MEMTXATTRS_RAM_ONLY);
+         st->bpl[i].addr  = le64_to_cpu(*(uint64_t *)buf);
+         st->bpl[i].len   = le32_to_cpu(*(uint32_t *)(buf + 8));
+         st->bpl[i].flags = le32_to_cpu(*(uint32_t *)(buf + 12));
+diff --git a/hw/net/rtl8139.c b/hw/net/rtl8139.c
+index f3d1718921a..be04400c1cf 100644
+--- a/hw/net/rtl8139.c
++++ b/hw/net/rtl8139.c
+@@ -522,17 +522,15 @@ struct RTL8139State {
+ static MemTxResult rtl8139_dma_write(PCIDevice *dev, dma_addr_t addr,
+                                      const void *buf, dma_addr_t len)
+ {
+-    const MemTxAttrs attrs = { .memory = true };
+     return pci_dma_rw(dev, addr, (void *)buf, len,
+-                      DMA_DIRECTION_FROM_DEVICE, attrs);
++                      DMA_DIRECTION_FROM_DEVICE, MEMTXATTRS_RAM_ONLY);
+ }
+ 
+ static inline MemTxResult rtl8139_dma_read(PCIDevice *dev, dma_addr_t addr,
+                                            void *buf, dma_addr_t len)
+ {
+-    const MemTxAttrs attrs = { .memory = true };
+     return pci_dma_rw(dev, addr, buf, len,
+-                      DMA_DIRECTION_TO_DEVICE, attrs);
++                      DMA_DIRECTION_TO_DEVICE, MEMTXATTRS_RAM_ONLY);
+ }
+ 
+ /* Writes tally counters to memory via DMA */
+diff --git a/hw/net/tulip.c b/hw/net/tulip.c
+index bc7b18ed36d..ca87771453b 100644
+--- a/hw/net/tulip.c
++++ b/hw/net/tulip.c
+@@ -70,7 +70,7 @@ static const VMStateDescription vmstate_pci_tulip = {
+ static void tulip_desc_read(TULIPState *s, hwaddr p,
+         struct tulip_descriptor *desc)
+ {
+-    const MemTxAttrs attrs = { .memory = true };
++    const MemTxAttrs attrs = MEMTXATTRS_RAM_ONLY;
+ 
+     if (s->csr[0] & CSR0_DBO) {
+         ldl_be_pci_dma(&s->dev, p, &desc->status, attrs);
+@@ -88,7 +88,7 @@ static void tulip_desc_read(TULIPState *s, hwaddr p,
+ static void tulip_desc_write(TULIPState *s, hwaddr p,
+         struct tulip_descriptor *desc)
+ {
+-    const MemTxAttrs attrs = { .memory = true };
++    const MemTxAttrs attrs = MEMTXATTRS_RAM_ONLY;
+ 
+     if (s->csr[0] & CSR0_DBO) {
+         stl_be_pci_dma(&s->dev, p, desc->status, attrs);
+diff --git a/hw/sd/sdhci.c b/hw/sd/sdhci.c
+index f33e2cec9b3..b5162472d24 100644
+--- a/hw/sd/sdhci.c
++++ b/hw/sd/sdhci.c
+@@ -865,7 +865,7 @@ static void sdhci_do_adma(SDHCIState *s)
+ {
+     unsigned int begin, length;
+     const uint16_t block_size = s->blksize & BLOCK_SIZE_MASK;
+-    const MemTxAttrs attrs = { .memory = true };
++    const MemTxAttrs attrs = MEMTXATTRS_RAM_ONLY;
+     ADMADescr dscr = {};
+     MemTxResult res = MEMTX_ERROR;
+     int i;
+-- 
+2.56.1
 
-Reviewed-by: Marc-Andr=C3=A9 Lureau <marcandre.lureau@redhat.com>
-
-> ---
->  chardev/char.c | 18 ++++++++++++++++++
->  1 file changed, 18 insertions(+)
->
-> diff --git a/chardev/char.c b/chardev/char.c
-> index 972550ba1f..57609690c7 100644
-> --- a/chardev/char.c
-> +++ b/chardev/char.c
-> @@ -142,6 +142,21 @@ static void qemu_chr_write_log(Chardev *s, const uin=
-t8_t *buf, size_t len)
->      }
->  }
->
-> +/*
-> + * qemu_chr_write_buffer
-> + *
-> + * @s: char device
-> + * @buf: Buffer to be read
-> + * @len: length of @buf
-> + * @offset: Offset
-> + * @write_all: Retry until the write is complete.
-> + *
-> + * This function returns a negative number in case
-> + * of an error, or the number of bytes written otherwise.
-> + *
-> + * EAGAIN isn't considered as an error, but as a write
-> + * of 0 bytes.
-> + */
->  static int qemu_chr_write_buffer(Chardev *s,
->                                   const uint8_t *buf, int len,
->                                   int *offset, bool write_all)
-> @@ -164,6 +179,9 @@ static int qemu_chr_write_buffer(Chardev *s,
->          }
->
->          if (res <=3D 0) {
-> +            if (errno =3D=3D EAGAIN) {
-> +                res =3D 0;
-> +            }
->              break;
->          }
->
-> --
-> 2.54.0 (Apple Git-157)
->
->
 
