@@ -1,80 +1,81 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92087606A31D
-	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 04:38:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E9DE606A31D
+	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 04:38:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ioja86+h
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=preNOzAs
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdKHg-0007Gp-1d; Mon, 14 Dec 2026 23:37:04 -0500
+	id 1xdKHt-0007Ml-Uy; Mon, 14 Dec 2026 23:37:18 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mattst88@gmail.com>)
- id 1xdKHc-0007F6-PF
- for qemu-devel@nongnu.org; Mon, 14 Dec 2026 23:37:00 -0500
-Received: from mail-yw1-x112a.google.com ([2607:f8b0:4864:20::112a])
+ id 1xdKHq-0007MV-Kk
+ for qemu-devel@nongnu.org; Mon, 14 Dec 2026 23:37:14 -0500
+Received: from mail-yx1-xb131.google.com ([2607:f8b0:4864:20::b131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <mattst88@gmail.com>)
- id 1xdKHa-0002gy-UI
- for qemu-devel@nongnu.org; Mon, 14 Dec 2026 23:37:00 -0500
-Received: by mail-yw1-x112a.google.com with SMTP id
- 00721157ae682-8b0ca1ebc8bso3479887b3.2
- for <qemu-devel@nongnu.org>; Mon, 14 Dec 2026 20:36:58 -0800 (PST)
+ id 1xdKHo-0004iJ-6U
+ for qemu-devel@nongnu.org; Mon, 14 Dec 2026 23:37:14 -0500
+Received: by mail-yx1-xb131.google.com with SMTP id
+ 956f58d0204a3-67bee1f693bso274363d50.1
+ for <qemu-devel@nongnu.org>; Mon, 14 Dec 2026 20:37:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797309418; x=1797914218; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797309431; x=1797914231; darn=nongnu.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=JiuF5I2UNiHkWw0YvdGLoKzw9yiT2xWvhKB+mIjSEag=;
- b=ioja86+h85ZMO1EG3AuKz1cazkSfTjn7zd01E7NjF3TVAXoIktHFoy73aY7r7nmDjW
- CGDyLOoS6vgqJIMyfrGplP+TWW+h9SSAf4MRJEyIeBltXZ5M7NiWccHuJkp2KkUjA7ct
- wa4W/XKPavRiuYoyQiaSMumJpIFP7klnLBpBj5k5zb9khvMPn/txu7WsldH6w3xHXRcu
- tdHWk0TeNPkkrbmG+0csAA1imyJ1UHdqJSkECx5UJ66maukDBMEg4XIylXfx4sTYo9Ll
- dhOQL8xIlaLpQy+YXPIGZTx8A0q5foujzWcXc33O+WA2LYdVGktpGVMAdPFKHzVkNN1K
- Sy9g==
+ bh=n88gWJUPtEGbMWAiYSYD2yD3N/vBMZ+FobHKvYgbwZ8=;
+ b=preNOzAseiumKFxmGDu8igMB7Sa0oysqS3kn9Pr6jIGcgmy01sE1e5wmTFWDw+cr4H
+ BDj9lHSYAuhYE/A8nymqDfWFNTaeh3HfRjLzk8WjBqjhpbhIPdZILfN2JWxV1O8JhpiD
+ KL54fZkdEyHpfbt+5JZkVhDTy78pmKZNDWCx8tw34BfC4yXiSTiuS9x31jHYImb3dgwt
+ f3Wo+VHQc+UzjOm6YW0UQdRS0hlo82jkazEkhtACREwJJPAmG7a5Bqsr1/u6y40tnELs
+ hsRn5nCY/EOpMHOoDn+ukBUMPjzfUdDSTEy9bik3s/L/ptuvuVlO1H/oto6Z6/7xdXuA
+ X6Qg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797309418; x=1797914218;
+ d=1e100.net; s=20260707; t=1797309431; x=1797914231;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=JiuF5I2UNiHkWw0YvdGLoKzw9yiT2xWvhKB+mIjSEag=;
- b=BATn1aCmyjvRHYrsEiX1gEIpm9bRmZygD6Jwz+zFsT35UoMZ5Mj+b8J1Ds2PbyTkk8
- PZvDVXCHcqBQgQE8HkrkTZfAitnVxLzuK1C9auaoEaEByf6AMwQeyBxUUeeSwd9VZYZU
- OIMgz1txMqSQ/z9LEkDR+0EkkoR9JToxyvD2v1/YBvDWEvCeyqkugYDHMo1QtlMCsrs9
- uq73YKcmPfvW10RiqsglZZRpJi+frzEre+G6hOBxQxmZb22IsTJcU+dzVTYc3vxupUHB
- 261FzFjc4zCTGf2pDnJDNNr/DOUFzN0XUzdM+Fq6T5+9U6+ZO2KB8duFgkUU7wqFSsyB
- 6eDg==
-X-Gm-Message-State: AB4q+uG+QDUUEDF4a6zhjMI8KBVuSZOyN+kJK4WNSKM+SEcUjMyg2usK
- tuCMhkJZNHxKylpmJTka8f3XNrPt2Izg5LhEfmW8Sr80K3Dz3XbKQnbHrmGp8m1mte8=
-X-Gm-Gg: AZFdTZfCbULyb/DkPq7TzdamNd/C6i/Xy7EE9mH+d9/nN5iOmd5jnANxI55Y5KHjaMU
- PWQ+wGOnY0/D1OlJQoa7nihydnG5MUF+doI8DKII5t1lfM7i5SOFffVYkCnGFRKLi84UxkOMUkc
- gdgVX4Zsmjb0vKPsguvDgx9rr0YmkaUhflEZHDOpsSJV60OVWAhOOfqn5CSK0eKu6WzmGEcH2Sx
- oy/9EBZbUY29XXXe5MquW0cw0jHA2QFLQRS//T2usD5AD0zmKNrI6cKhTCBX6tGSl3GlO0jy11Z
- hVp1OTKCyNsLu8e/t5OvKH+Spenwc/hTAzGyL2jZhw3DfA+OkOvBHqOoWTWyAqFnoyck9O1XXX1
- D2iI2TcTjetp69Pjn40L5JwiLhkWsFFfqpSzBey/WHsoMQ9Xnn9h7BaLYKRvTkqVRxrHQsIt/sA
- 8wg5OKxI3zaXKIvZPh6F8F8ZxUWRbOaLWoJKa1bqNPhuj2zTfBjlEubLbXW6bS3l6LjmAfznj6v
- d0JMXa7XjKwY/QzAuVvif0DqwZ9EPKrA+jimXJnQJN7C0QObEG+DpOEMRbYHw/2AiIxP6fXRzDK
- +O4wzpV3znXyaf0vZHkVAmUw/HO/B4NbyuAsO/ft71dsvQ2ohElbbnuwR6AdJxaTpZzbUVxSjV/
- 26y8hN+wWvDyTqufFrztCLni7sDbMdn50D0keHad8NTrmhHTSdOjf/zFQaM3CPG8=
-X-Received: by 2002:a05:690c:e298:20b0:8b7:5954:a729 with SMTP id
- 00721157ae682-8b7a534b78amr3977267b3.2.1797309417670; 
- Mon, 14 Dec 2026 20:36:57 -0800 (PST)
+ bh=n88gWJUPtEGbMWAiYSYD2yD3N/vBMZ+FobHKvYgbwZ8=;
+ b=MdCYUIzWG6lFWCU+mmV5FGZ8MwEG/S8ekfvBF5ejRRkDqgHHqSgSYYVE7PvxZweGRk
+ mZ3D93JgEZse5uiFU/+Q1zRGXSk4ePPjQZhzotifm85Mjd9eQejoPjTfMbFM0E8cGz4h
+ n/mVRF7d003BehSwzvtjrsoWmBLJtkj1F6k6D4uhdvt3Hjc1ktJMbXeOtIH8A9SxyewI
+ kOBAWpaAycuobTo2XHpnXDCNUluNaALpIv2utpNJoMFDkWGngst2COwDG1GcoSQ6GeeG
+ Oa3+ucQQUNXMDpSnp7SnFdocCBECRd+gCt8jle91AmN6KkVnZMxkVua7Pg3r3bAIpmeV
+ P+LA==
+X-Gm-Message-State: AB4q+uFq79HP9pSekqgAQkBrKMhtPVHO3TGhkRftoNrZqm7ufmhOD+vX
+ pI0NuL3/7bGtaW7TdO7DEI8Qz/G0HbDgLb+6/2FdArNu2PcTnZ5QUgkVioNLNZk7T9E=
+X-Gm-Gg: AZFdTZcGqOiKze9kjMtBHgB8uvkITDGncJhocO5mBR0ZRJg1UJkzugQ2V7tNoiUETlw
+ bma+qzwOgEl30bZvE9UXyu9EK/MTaiDFrOOM3+hj04HIF6roc0MEhC5sZEwjm4eCfkeFkjgdPUB
+ D4CFPINTX6XceWJBakm4flNnGvnSJjBOpuYtnMt8CiJTNb0EA/ZNJ0GDYoz5FWSkb6GsBee/CCa
+ mXSSw4z0Ixq5kpHGiOpdca6d4MHa0uOn7EutzOKtn0IFHK8r6ILDn66P5XX75NevkBcnvwaKYKg
+ Imvqw6y7WU3sGLzpuPjNjXmEsUiohSGWk0zr0NSZWqP4hEcgJAZm6TZ/R2wmpj0uVT/5era8CKM
+ vwtRqI35X96zsqSLxC2nRDzLR3j+EuZZjCUXGYvKBuKFV/1C+ZEjSDSDKZqccmq9BFcfcVk7qpV
+ k7sPNpg/mHnr4cMdON/AV91Gwod4VUBQFUC/baJ8gfSkgwshv+MuHnrWlUdSgVPkc1Jzuw9zIGP
+ +BPNokxu1zjy/QFcD00847DBkrqSIx1i7GX0SQz7mr0sYhTp6gwwd8ipZKnPqy4Ts5wn3DG1M1F
+ jnEKSp6H/p704rtJFQNzV7PmN88RRkbuyJGQsbugCiZNvfShVFKMsBwwL8NQ4flqUaTjyI7fExF
+ CH9jiTOCR7zlAZuSDTxtFWUnvWxPv8NG6PlixQ1cNQkOUd0cGzXLq4DLrEOCVSoA=
+X-Received: by 2002:a05:690e:150e:b0:67d:b299:df5c with SMTP id
+ 956f58d0204a3-68093c3aaa4mr298188d50.22.1797309430921; 
+ Mon, 14 Dec 2026 20:37:10 -0800 (PST)
 Received: from localhost ([2600:1702:7a90:6f9f:8bc4:8aec:108d:7a04])
  by smtp.gmail.com with ESMTPSA id
- 00721157ae682-8b7a84338bfsm3749527b3.7.2026.12.14.20.36.55
+ 00721157ae682-8b7a84338bfsm3751407b3.7.2026.12.14.20.37.08
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Dec 2026 20:36:55 -0800 (PST)
+ Mon, 14 Dec 2026 20:37:09 -0800 (PST)
 From: Matt Turner <mattst88@gmail.com>
-Date: Mon, 14 Dec 2026 23:36:47 -0500
-Subject: [PATCH v6 4/9] fpu: Add float_tininess_after_formatting
+Date: Mon, 14 Dec 2026 23:36:52 -0500
+Subject: [PATCH v6 9/9] target/alpha: Prefer the NaN in Fb when both
+ operands are NaNs
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-alpha-fpcr-status-s-v6-4-01a5c85b22b9@gmail.com>
+Message-Id: <20261214-alpha-fpcr-status-s-v6-9-01a5c85b22b9@gmail.com>
 References: <20261214-alpha-fpcr-status-s-v6-0-01a5c85b22b9@gmail.com>
 In-Reply-To: <20261214-alpha-fpcr-status-s-v6-0-01a5c85b22b9@gmail.com>
 To: qemu-devel@nongnu.org
@@ -85,18 +86,18 @@ Cc: Richard Henderson <richard.henderson@linaro.org>,
  Peter Maydell <peter.maydell@linaro.org>, 
  =?utf-8?q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3632; i=mattst88@gmail.com;
- h=from:subject:message-id; bh=8IbKJL2SaS5pPiiXR9z3H4RirGIVCny/dmc8bu/Zum4=;
- b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLIVDt8xFXy4svibzbPW15qLr/xVP3bALNjQ5OqnB7w/c
- 30/78hU7/jIwiDGxTBTTJElbr0iy6y2HUt9Tkv/gpnDygQyRFqkgQEIWBj4chPzSo10jPRMtQ31
- DIEMHaN4iJweg0ZmcXFpapFuWkGRQ15+SWJJZn5esV5+QWpeQXqBXlpmWklGRn5RcSrQCL281BJ
- TV0c3I0MDE0tHCzMnC0dTE2dnJ0MnN0dHZ1cnI0tzEwNnS0cTV0tzBi5OAZhrincz/NN5NWv+e6
- uL/Vui38qFn1nQ/iL7bPuR7ZJJ+7QTPHNr5eUYGb5v8mVbYsbVY3qr5gnr9SimE1NztrzmrvbS7
- j13sO/ELmYA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=11574; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=W6+YpbYHWRntSg7zaihpQWtmOPpAxTDXt4nMgq20K/k=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLIVDt8N/VXx61DZPsvfyzYuc//foS7xRuKexxznubsMJ
+ Rf+nS7+v+MjC4MYF8NMMUWWuPWKLLPadiz1OS39C2YOKxPIEGmRBgYgYGHgy03MKzXSMdIz1TbU
+ MwQydIziIXJ6DBqZxcWlqUW6aQVFDnn5JYklmfl5xXr5Bal5BekFemmZaSUZGflFxalAI/TyUkt
+ MXR3djAwNTCwdLcycLBxNTZydnQyd3BwdnV2djCzNTQycLR1NXC3NGbg4BWCuWejI8M/QaE7k4x
+ mTJrzZqDN9m+OMhzJ/BAu2fs0QeMq7yFL+8JbpDP/jVbwtLYqc736Q6zpXG6gkcjdy3+4lDYe9d
+ aedPWWd0cwKAA==
 X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
  fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
-Received-SPF: pass client-ip=2607:f8b0:4864:20::112a;
- envelope-from=mattst88@gmail.com; helo=mail-yw1-x112a.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::b131;
+ envelope-from=mattst88@gmail.com; helo=mail-yx1-xb131.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -124,95 +125,209 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Alpha detects underflow from the result it delivers in the destination
-format: a result is tiny only if it is not normal. IEEE 754 tininess
-after rounding instead rounds as if the exponent range were unbounded.
-The two disagree about a result that rounds up to the smallest normal,
-such as
+Section 4.7.10.4 of the Alpha Architecture Handbook says that when both
+operands are NaNs, the result is the one in Fb, whether it is a QNaN or
+an SNaN. Commit 8403a5015c kept x87 propagation, which picks the larger
+significand, and left a TODO about it.
 
-  0x4p-1024 / 0x1.0000000000001p+0 in FE_UPWARD = 0x4p-1024
+On an AlphaServer ES47 (EV7) running Linux 7.4-rc1, ADDT, SUBT, MULT
+and DIVT with /SU, ADDT/SUI, and ADDS and MULS with /SU all return the
+NaN in Fb, for every pairing of a positive and a negative QNaN and SNaN
+with different payloads. qemu-alpha now matches the hardware in all of
+these cases and with a single NaN operand; 35 of the 140 differed
+before.
 
-which is tiny after rounding but not after formatting.
+float_madds.ref was generated from QEMU and encodes the x87 choice in
+the NaN results of glibc's fmaf, which computes in T format. Regenerate
+it. It now matches the output of the same binary on the ES47.
 
-Add float_tininess_after_formatting, which decides tininess from the
-rounded, denormalized result in partsN(uncanon_normal). With
-flush_to_zero and float_ftz_after_rounding, only a result delivered
-below the smallest normal is flushed.
-
-floatx80 keeps treating anything but before rounding as after rounding.
-No target that uses floatx80 needs the new mode.
-
+Reviewed-by: Richard Henderson <richard.henderson@linaro.org>
 Signed-off-by: Matt Turner <mattst88@gmail.com>
 ---
- fpu/softfloat-parts.c.inc      | 7 ++++++-
- fpu/softfloat-specialize.c.inc | 5 +++++
- include/fpu/softfloat-types.h  | 8 ++++++++
- 3 files changed, 19 insertions(+), 1 deletion(-)
+ target/alpha/cpu.c              |  9 +++----
+ tests/tcg/alpha/float_madds.ref | 56 ++++++++++++++++++++---------------------
+ 2 files changed, 32 insertions(+), 33 deletions(-)
 
-diff --git a/fpu/softfloat-parts.c.inc b/fpu/softfloat-parts.c.inc
-index deb712e092..a704a3a39b 100644
---- a/fpu/softfloat-parts.c.inc
-+++ b/fpu/softfloat-parts.c.inc
-@@ -426,7 +426,7 @@ static void partsN(uncanon_normal)(FloatPartsN *p, float_status *s,
-         bool has_pseudo_denormals = fmt->has_explicit_bit &&
-             (get_floatx80_behaviour(s) & floatx80_pseudo_denormal_valid);
+diff --git a/target/alpha/cpu.c b/target/alpha/cpu.c
+index 05ac9cb9bf..725b0d4b23 100644
+--- a/target/alpha/cpu.c
++++ b/target/alpha/cpu.c
+@@ -212,12 +212,11 @@ static void alpha_cpu_initfn(Object *obj)
+     env->lock_addr = -1;
  
--        if (!is_tiny) {
-+        if (!is_tiny && !get_tininess_after_formatting(s)) {
-             FloatPartsN discard;
-             is_tiny = !fracN(addi)(&discard, p, inc);
-         }
-@@ -463,6 +463,11 @@ static void partsN(uncanon_normal)(FloatPartsN *p, float_status *s,
-             p->frac_lo &= ~round_mask;
-         }
- 
-+        if (get_tininess_after_formatting(s)) {
-+            /* Tiny unless rounding produced a normal number. */
-+            is_tiny = !(p->frac_hi & DECOMPOSED_IMPLICIT_BIT);
-+        }
-+
-         exp = (p->frac_hi & DECOMPOSED_IMPLICIT_BIT) && !has_pseudo_denormals;
-         fracN(shr)(p, frac_shift);
- 
-diff --git a/fpu/softfloat-specialize.c.inc b/fpu/softfloat-specialize.c.inc
-index 916a390f21..bbb35f847d 100644
---- a/fpu/softfloat-specialize.c.inc
-+++ b/fpu/softfloat-specialize.c.inc
-@@ -84,6 +84,11 @@ static inline bool get_tininess_before_rounding(const float_status *status)
-     return status->tininess == float_tininess_before_rounding;
- }
- 
-+static inline bool get_tininess_after_formatting(const float_status *status)
-+{
-+    return status->tininess == float_tininess_after_formatting;
-+}
-+
- static inline bool get_ftz_before_rounding(const float_status *status)
- {
-     return status->ftz_before_rounding;
-diff --git a/include/fpu/softfloat-types.h b/include/fpu/softfloat-types.h
-index c63a92b0ac..63f882439a 100644
---- a/include/fpu/softfloat-types.h
-+++ b/include/fpu/softfloat-types.h
-@@ -128,10 +128,18 @@ typedef uint8_t float8_e5m2;
- 
- /*
-  * Software IEC/IEEE floating-point underflow tininess-detection mode.
-+ *
-+ * float_tininess_after_formatting considers a result tiny only if,
-+ * rounded to the destination format, it is below the smallest normal
-+ * number. After rounding instead rounds as if the exponent range were
-+ * unbounded. The two differ for a result that rounds up to the smallest
-+ * normal number.
-+ * floatx80 treats float_tininess_after_formatting as after rounding.
-  */
- typedef enum __attribute__((__packed__)) {
-     float_tininess_after_rounding,
-     float_tininess_before_rounding,
-+    float_tininess_after_formatting,
- } FloatTininess;
- 
- /*
+     /*
+-     * TODO: this is incorrect. The Alpha Architecture Handbook version 4
+-     * describes NaN propagation in section 4.7.10.4. We should prefer
+-     * the operand in Fb (whether it is a QNaN or an SNaN), then the
+-     * operand in Fa. That is float_2nan_prop_ba.
++     * The Alpha Architecture Handbook version 4 describes NaN propagation
++     * in section 4.7.10.4: prefer the operand in Fb, whether it is a QNaN
++     * or an SNaN, then the operand in Fa.
+      */
+-    set_float_2nan_prop_rule(float_2nan_prop_x87, &env->fp_status);
++    set_float_2nan_prop_rule(float_2nan_prop_ba, &env->fp_status);
+     /* Default NaN: sign bit clear, msb frac bit set */
+     set_float_default_nan_pattern(0b01000000, &env->fp_status);
+     /* Decide tininess from the result rounded to the destination format. */
+diff --git a/tests/tcg/alpha/float_madds.ref b/tests/tcg/alpha/float_madds.ref
+index 76996f432d..79419f003e 100644
+--- a/tests/tcg/alpha/float_madds.ref
++++ b/tests/tcg/alpha/float_madds.ref
+@@ -1,8 +1,8 @@
+ ### Rounding to nearest
+ op : f32(-nan:0xffa00000) * f32(-nan:0xffc00000) + f32(-inf:0xff800000)
+-res: f32(-nan:0xffe00000) flags=INVALID (0/0)
++res: f32(-nan:0xffc00000) flags=INVALID (0/0)
+ op : f32(-nan:0xffc00000) * f32(-inf:0xff800000) + f32(-nan:0xffa00000)
+-res: f32(-nan:0xffe00000) flags=INVALID (0/1)
++res: f32(-nan:0xffc00000) flags=INVALID (0/1)
+ op : f32(-inf:0xff800000) * f32(-nan:0xffa00000) + f32(-nan:0xffc00000)
+ res: f32(-nan:0xffe00000) flags=INVALID (0/2)
+ op : f32(-nan:0xffc00000) * f32(-inf:0xff800000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
+@@ -168,7 +168,7 @@ res: f32(nan:0x7fc00000) flags=OK (27/1)
+ op : f32(nan:0x7fc00000) * f32(0x1.fffffe00000000000000p+127:0x7f7fffff) + f32(inf:0x7f800000)
+ res: f32(nan:0x7fc00000) flags=OK (27/2)
+ op : f32(inf:0x7f800000) * f32(nan:0x7fc00000) + f32(nan:0x7fa00000)
+-res: f32(nan:0x7fe00000) flags=INVALID (28/0)
++res: f32(nan:0x7fc00000) flags=INVALID (28/0)
+ op : f32(nan:0x7fc00000) * f32(nan:0x7fa00000) + f32(inf:0x7f800000)
+ res: f32(nan:0x7fe00000) flags=INVALID (28/1)
+ op : f32(nan:0x7fa00000) * f32(inf:0x7f800000) + f32(nan:0x7fc00000)
+@@ -176,13 +176,13 @@ res: f32(nan:0x7fe00000) flags=INVALID (28/2)
+ op : f32(nan:0x7fc00000) * f32(nan:0x7fa00000) + f32(-nan:0xffa00000)
+ res: f32(nan:0x7fe00000) flags=INVALID (29/0)
+ op : f32(nan:0x7fa00000) * f32(-nan:0xffa00000) + f32(nan:0x7fc00000)
+-res: f32(nan:0x7fe00000) flags=INVALID (29/1)
++res: f32(-nan:0xffe00000) flags=INVALID (29/1)
+ op : f32(-nan:0xffa00000) * f32(nan:0x7fc00000) + f32(nan:0x7fa00000)
+-res: f32(nan:0x7fe00000) flags=INVALID (29/2)
++res: f32(nan:0x7fc00000) flags=INVALID (29/2)
+ op : f32(nan:0x7fa00000) * f32(-nan:0xffa00000) + f32(-nan:0xffc00000)
+-res: f32(nan:0x7fe00000) flags=INVALID (30/0)
++res: f32(-nan:0xffe00000) flags=INVALID (30/0)
+ op : f32(-nan:0xffa00000) * f32(-nan:0xffc00000) + f32(nan:0x7fa00000)
+-res: f32(nan:0x7fe00000) flags=INVALID (30/1)
++res: f32(-nan:0xffc00000) flags=INVALID (30/1)
+ op : f32(-nan:0xffc00000) * f32(nan:0x7fa00000) + f32(-nan:0xffa00000)
+ res: f32(nan:0x7fe00000) flags=INVALID (30/2)
+ # LP184149
+@@ -192,9 +192,9 @@ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.0000000000000000000
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
+ ### Rounding upwards
+ op : f32(-nan:0xffa00000) * f32(-nan:0xffc00000) + f32(-inf:0xff800000)
+-res: f32(-nan:0xffe00000) flags=INVALID (0/0)
++res: f32(-nan:0xffc00000) flags=INVALID (0/0)
+ op : f32(-nan:0xffc00000) * f32(-inf:0xff800000) + f32(-nan:0xffa00000)
+-res: f32(-nan:0xffe00000) flags=INVALID (0/1)
++res: f32(-nan:0xffc00000) flags=INVALID (0/1)
+ op : f32(-inf:0xff800000) * f32(-nan:0xffa00000) + f32(-nan:0xffc00000)
+ res: f32(-nan:0xffe00000) flags=INVALID (0/2)
+ op : f32(-nan:0xffc00000) * f32(-inf:0xff800000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
+@@ -360,7 +360,7 @@ res: f32(nan:0x7fc00000) flags=OK (27/1)
+ op : f32(nan:0x7fc00000) * f32(0x1.fffffe00000000000000p+127:0x7f7fffff) + f32(inf:0x7f800000)
+ res: f32(nan:0x7fc00000) flags=OK (27/2)
+ op : f32(inf:0x7f800000) * f32(nan:0x7fc00000) + f32(nan:0x7fa00000)
+-res: f32(nan:0x7fe00000) flags=INVALID (28/0)
++res: f32(nan:0x7fc00000) flags=INVALID (28/0)
+ op : f32(nan:0x7fc00000) * f32(nan:0x7fa00000) + f32(inf:0x7f800000)
+ res: f32(nan:0x7fe00000) flags=INVALID (28/1)
+ op : f32(nan:0x7fa00000) * f32(inf:0x7f800000) + f32(nan:0x7fc00000)
+@@ -368,13 +368,13 @@ res: f32(nan:0x7fe00000) flags=INVALID (28/2)
+ op : f32(nan:0x7fc00000) * f32(nan:0x7fa00000) + f32(-nan:0xffa00000)
+ res: f32(nan:0x7fe00000) flags=INVALID (29/0)
+ op : f32(nan:0x7fa00000) * f32(-nan:0xffa00000) + f32(nan:0x7fc00000)
+-res: f32(nan:0x7fe00000) flags=INVALID (29/1)
++res: f32(-nan:0xffe00000) flags=INVALID (29/1)
+ op : f32(-nan:0xffa00000) * f32(nan:0x7fc00000) + f32(nan:0x7fa00000)
+-res: f32(nan:0x7fe00000) flags=INVALID (29/2)
++res: f32(nan:0x7fc00000) flags=INVALID (29/2)
+ op : f32(nan:0x7fa00000) * f32(-nan:0xffa00000) + f32(-nan:0xffc00000)
+-res: f32(nan:0x7fe00000) flags=INVALID (30/0)
++res: f32(-nan:0xffe00000) flags=INVALID (30/0)
+ op : f32(-nan:0xffa00000) * f32(-nan:0xffc00000) + f32(nan:0x7fa00000)
+-res: f32(nan:0x7fe00000) flags=INVALID (30/1)
++res: f32(-nan:0xffc00000) flags=INVALID (30/1)
+ op : f32(-nan:0xffc00000) * f32(nan:0x7fa00000) + f32(-nan:0xffa00000)
+ res: f32(nan:0x7fe00000) flags=INVALID (30/2)
+ # LP184149
+@@ -384,9 +384,9 @@ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.0000000000000000000
+ res: f32(0x1.00000000000000000000p-148:0x00000002) flags=UNDERFLOW INEXACT  (32/0)
+ ### Rounding downwards
+ op : f32(-nan:0xffa00000) * f32(-nan:0xffc00000) + f32(-inf:0xff800000)
+-res: f32(-nan:0xffe00000) flags=INVALID (0/0)
++res: f32(-nan:0xffc00000) flags=INVALID (0/0)
+ op : f32(-nan:0xffc00000) * f32(-inf:0xff800000) + f32(-nan:0xffa00000)
+-res: f32(-nan:0xffe00000) flags=INVALID (0/1)
++res: f32(-nan:0xffc00000) flags=INVALID (0/1)
+ op : f32(-inf:0xff800000) * f32(-nan:0xffa00000) + f32(-nan:0xffc00000)
+ res: f32(-nan:0xffe00000) flags=INVALID (0/2)
+ op : f32(-nan:0xffc00000) * f32(-inf:0xff800000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
+@@ -552,7 +552,7 @@ res: f32(nan:0x7fc00000) flags=OK (27/1)
+ op : f32(nan:0x7fc00000) * f32(0x1.fffffe00000000000000p+127:0x7f7fffff) + f32(inf:0x7f800000)
+ res: f32(nan:0x7fc00000) flags=OK (27/2)
+ op : f32(inf:0x7f800000) * f32(nan:0x7fc00000) + f32(nan:0x7fa00000)
+-res: f32(nan:0x7fe00000) flags=INVALID (28/0)
++res: f32(nan:0x7fc00000) flags=INVALID (28/0)
+ op : f32(nan:0x7fc00000) * f32(nan:0x7fa00000) + f32(inf:0x7f800000)
+ res: f32(nan:0x7fe00000) flags=INVALID (28/1)
+ op : f32(nan:0x7fa00000) * f32(inf:0x7f800000) + f32(nan:0x7fc00000)
+@@ -560,13 +560,13 @@ res: f32(nan:0x7fe00000) flags=INVALID (28/2)
+ op : f32(nan:0x7fc00000) * f32(nan:0x7fa00000) + f32(-nan:0xffa00000)
+ res: f32(nan:0x7fe00000) flags=INVALID (29/0)
+ op : f32(nan:0x7fa00000) * f32(-nan:0xffa00000) + f32(nan:0x7fc00000)
+-res: f32(nan:0x7fe00000) flags=INVALID (29/1)
++res: f32(-nan:0xffe00000) flags=INVALID (29/1)
+ op : f32(-nan:0xffa00000) * f32(nan:0x7fc00000) + f32(nan:0x7fa00000)
+-res: f32(nan:0x7fe00000) flags=INVALID (29/2)
++res: f32(nan:0x7fc00000) flags=INVALID (29/2)
+ op : f32(nan:0x7fa00000) * f32(-nan:0xffa00000) + f32(-nan:0xffc00000)
+-res: f32(nan:0x7fe00000) flags=INVALID (30/0)
++res: f32(-nan:0xffe00000) flags=INVALID (30/0)
+ op : f32(-nan:0xffa00000) * f32(-nan:0xffc00000) + f32(nan:0x7fa00000)
+-res: f32(nan:0x7fe00000) flags=INVALID (30/1)
++res: f32(-nan:0xffc00000) flags=INVALID (30/1)
+ op : f32(-nan:0xffc00000) * f32(nan:0x7fa00000) + f32(-nan:0xffa00000)
+ res: f32(nan:0x7fe00000) flags=INVALID (30/2)
+ # LP184149
+@@ -576,9 +576,9 @@ op : f32(0x1.00000000000000000000p-149:0x00000001) * f32(0x1.0000000000000000000
+ res: f32(0x1.00000000000000000000p-149:0x00000001) flags=UNDERFLOW INEXACT  (32/0)
+ ### Rounding to zero
+ op : f32(-nan:0xffa00000) * f32(-nan:0xffc00000) + f32(-inf:0xff800000)
+-res: f32(-nan:0xffe00000) flags=INVALID (0/0)
++res: f32(-nan:0xffc00000) flags=INVALID (0/0)
+ op : f32(-nan:0xffc00000) * f32(-inf:0xff800000) + f32(-nan:0xffa00000)
+-res: f32(-nan:0xffe00000) flags=INVALID (0/1)
++res: f32(-nan:0xffc00000) flags=INVALID (0/1)
+ op : f32(-inf:0xff800000) * f32(-nan:0xffa00000) + f32(-nan:0xffc00000)
+ res: f32(-nan:0xffe00000) flags=INVALID (0/2)
+ op : f32(-nan:0xffc00000) * f32(-inf:0xff800000) + f32(-0x1.fffffe00000000000000p+127:0xff7fffff)
+@@ -744,7 +744,7 @@ res: f32(nan:0x7fc00000) flags=OK (27/1)
+ op : f32(nan:0x7fc00000) * f32(0x1.fffffe00000000000000p+127:0x7f7fffff) + f32(inf:0x7f800000)
+ res: f32(nan:0x7fc00000) flags=OK (27/2)
+ op : f32(inf:0x7f800000) * f32(nan:0x7fc00000) + f32(nan:0x7fa00000)
+-res: f32(nan:0x7fe00000) flags=INVALID (28/0)
++res: f32(nan:0x7fc00000) flags=INVALID (28/0)
+ op : f32(nan:0x7fc00000) * f32(nan:0x7fa00000) + f32(inf:0x7f800000)
+ res: f32(nan:0x7fe00000) flags=INVALID (28/1)
+ op : f32(nan:0x7fa00000) * f32(inf:0x7f800000) + f32(nan:0x7fc00000)
+@@ -752,13 +752,13 @@ res: f32(nan:0x7fe00000) flags=INVALID (28/2)
+ op : f32(nan:0x7fc00000) * f32(nan:0x7fa00000) + f32(-nan:0xffa00000)
+ res: f32(nan:0x7fe00000) flags=INVALID (29/0)
+ op : f32(nan:0x7fa00000) * f32(-nan:0xffa00000) + f32(nan:0x7fc00000)
+-res: f32(nan:0x7fe00000) flags=INVALID (29/1)
++res: f32(-nan:0xffe00000) flags=INVALID (29/1)
+ op : f32(-nan:0xffa00000) * f32(nan:0x7fc00000) + f32(nan:0x7fa00000)
+-res: f32(nan:0x7fe00000) flags=INVALID (29/2)
++res: f32(nan:0x7fc00000) flags=INVALID (29/2)
+ op : f32(nan:0x7fa00000) * f32(-nan:0xffa00000) + f32(-nan:0xffc00000)
+-res: f32(nan:0x7fe00000) flags=INVALID (30/0)
++res: f32(-nan:0xffe00000) flags=INVALID (30/0)
+ op : f32(-nan:0xffa00000) * f32(-nan:0xffc00000) + f32(nan:0x7fa00000)
+-res: f32(nan:0x7fe00000) flags=INVALID (30/1)
++res: f32(-nan:0xffc00000) flags=INVALID (30/1)
+ op : f32(-nan:0xffc00000) * f32(nan:0x7fa00000) + f32(-nan:0xffa00000)
+ res: f32(nan:0x7fe00000) flags=INVALID (30/2)
+ # LP184149
 
 -- 
 2.56.1
