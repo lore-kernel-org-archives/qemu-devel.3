@@ -1,26 +1,26 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB37F606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 03:44:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AFBA606A31D
+	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 03:44:40 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdJSN-0002MP-2g; Mon, 14 Dec 2026 22:44:03 -0500
+	id 1xdJS3-0002Ic-5q; Mon, 14 Dec 2026 22:43:43 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <tangtao1634@phytium.com.cn>)
- id 1xdJS0-0002Gn-9X; Mon, 14 Dec 2026 22:43:40 -0500
+ id 1xdJRz-0002Fg-BP; Mon, 14 Dec 2026 22:43:39 -0500
 Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net ([162.243.164.118])
  by eggs.gnu.org with esmtp (Exim 4.90_1)
  (envelope-from <tangtao1634@phytium.com.cn>)
- id 1xdJRy-0006s8-D9; Mon, 14 Dec 2026 22:43:40 -0500
+ id 1xdJRv-0005Yu-89; Mon, 14 Dec 2026 22:43:38 -0500
 Received: from prodtpl.icoremail.net (unknown [10.12.1.20])
- by hzbj-icmmx-7 (Coremail) with UTF8SMTP id AQAAfwD3_tJmtyBrNUYtCA--.64958S2; 
- Tue, 15 Dec 2026 11:43:34 +0800 (CST)
-Received: from phytium.com.cn (unknown [218.76.62.144])
- by mail (Coremail) with SMTP id AQAAf8DwsHNTtyBrLecIAQ--.61373S8;
+ by hzbj-icmmx-6 (Coremail) with UTF8SMTP id AQAAfwAnnN1etyBrwoFoAg--.39702S2; 
  Tue, 15 Dec 2026 11:43:26 +0800 (CST)
+Received: from phytium.com.cn (unknown [218.76.62.144])
+ by mail (Coremail) with SMTP id AQAAf8DwsHNTtyBrLecIAQ--.61373S5;
+ Tue, 15 Dec 2026 11:43:22 +0800 (CST)
 From: Tao Tang <tangtao1634@phytium.com.cn>
 To: Peter Maydell <peter.maydell@linaro.org>,
  Eric Auger <eric.auger@redhat.com>
@@ -32,22 +32,23 @@ Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org,
  Chen Baozi <chenbaozi@phytium.com.cn>,
  Jim MacArthur <jim.macarthur@linaro.org>,
  Tao Tang <tangtao1634@phytium.com.cn>
-Subject: [PATCH 5/6] hw/arm/smmuv3: Guard command queue register writes
-Date: Tue, 15 Dec 2026 11:43:14 +0800
-Message-Id: <20261215034315.2845346-6-tangtao1634@phytium.com.cn>
+Subject: [PATCH 2/6] hw/arm/smmuv3: Make GERROR_IRQ_CFG registers RES0 without
+ MSI
+Date: Tue, 15 Dec 2026 11:43:11 +0800
+Message-Id: <20261215034315.2845346-3-tangtao1634@phytium.com.cn>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261215034315.2845346-1-tangtao1634@phytium.com.cn>
 References: <20261215034315.2845346-1-tangtao1634@phytium.com.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: AQAAf8DwsHNTtyBrLecIAQ--.61373S8
-X-CM-SenderInfo: pwdqw3tdrrljuu6sx5pwlxzhxfrphubq/1tbiAQAKBWsgQ8kBiwAAsF
-Authentication-Results: hzbj-icmmx-7; spf=neutral smtp.mail=tangtao163
+X-CM-TRANSID: AQAAf8DwsHNTtyBrLecIAQ--.61373S5
+X-CM-SenderInfo: pwdqw3tdrrljuu6sx5pwlxzhxfrphubq/1tbiAQAJBWse8kgF+wAesi
+Authentication-Results: hzbj-icmmx-6; spf=neutral smtp.mail=tangtao163
  4@phytium.com.cn;
-X-Coremail-Antispam: 1Uk129KBjvJXoWxArW8urWrtF4UKF4rJw4xZwb_yoW5AryDpa
- 97KrZ5Kr4Ikr4fWF9rCa18Zr13Grn5KFy7Ar4UWryfXw1UGw45uF4qgay5tr93WFn8ta1q
- gFZF9FyDur18trJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
+X-Coremail-Antispam: 1Uk129KBjvJXoWxZr4kGrWUGw1xKF48AF45GFg_yoW5GFWxpr
+ 93twsI9r1xta1Iqr1xA3s8A3W8urykXFy3KrW5G343uw109rW5tF1jqFWSg3s8WF9rGw4U
+ KF4fur9rZrn0yw7anT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
  DUYxn0WfASr-VFAU7a7-sFnT9fnUUIcSsGvfJ3UbIYCTnIWIevJa73UjIFyTuYvj4RJUUU
  UUUUU
 Received-SPF: pass client-ip=162.243.164.118;
@@ -72,98 +73,90 @@ List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Ignore writes to CMDQ_BASE and CMDQ_CONS while CMDQEN is set. This is
-permitted in SMMUv3.1 and earlier and required in SMMUv3.2 and later.
+The SMMUv3 model does not advertise MSI support, but writes to
+GERROR_IRQ_CFG0/1/2 were stored and could be read back. These registers
+must be RES0 when SMMU_IDR0.MSI is zero.
 
-Mask reserved CMDQ_BASE bits on 64-bit writes and writes to either
-32-bit half. Use the high-half mask for writes to CMDQ_BASE + 4.
+Make GERROR_IRQ_CFG0/1/2 read as zero and ignore writes. This includes
+both 64-bit accesses to GERROR_IRQ_CFG0 and accesses to its individual
+32-bit halves.
 
 Fixes: fae4be38b35d ("hw/arm/smmuv3: Implement MMIO write operations")
 Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
 Reviewed-by: Pierrick Bouvier <pierrick.bouvier@linaro.org>
+Reviewed-by: Mostafa Saleh <smostafa@google.com>
+Reviewed-by: Eric Auger <eric.auger@redhat.com>
 ---
- include/hw/arm/smmuv3-common.h |  1 +
- hw/arm/smmuv3.c                | 30 ++++++++++++++++++++++++++++--
- 2 files changed, 29 insertions(+), 2 deletions(-)
+ hw/arm/smmuv3.c | 24 +++++-------------------
+ 1 file changed, 5 insertions(+), 19 deletions(-)
 
-diff --git a/include/hw/arm/smmuv3-common.h b/include/hw/arm/smmuv3-common.h
-index d6f506cc668..e4dea9ea3de 100644
---- a/include/hw/arm/smmuv3-common.h
-+++ b/include/hw/arm/smmuv3-common.h
-@@ -412,6 +412,7 @@ REG32(EVENTQ_IRQ_CFG2,     0xbc)
- #define A_IDREGS           0xfd0
- 
- #define SMMU_STRTAB_BASE_RESERVED       0x40FFFFFFFFFFFFC0
-+#define SMMU_QUEUE_BASE_RESERVED        0x40FFFFFFFFFFFFFF
- 
- /* Commands */
- 
 diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
-index f3e77098f6c..5a606e9abc9 100644
+index 62773995388..212632177f2 100644
 --- a/hw/arm/smmuv3.c
 +++ b/hw/arm/smmuv3.c
-@@ -1625,7 +1625,13 @@ static MemTxResult smmu_writell(SMMUv3State *s, hwaddr offset,
-         s->strtab_base = data & SMMU_STRTAB_BASE_RESERVED;
+@@ -1613,7 +1613,6 @@ static MemTxResult smmu_writell(SMMUv3State *s, hwaddr offset,
+ {
+     switch (offset) {
+     case A_GERROR_IRQ_CFG0:
+-        s->gerror_irq_cfg0 = data;
          return MEMTX_OK;
-     case A_CMDQ_BASE:
--        s->cmdq.base = data;
-+        if (smmuv3_cmdq_enabled(s)) {
-+            qemu_log_mask(LOG_GUEST_ERROR,
-+                          "CMDQ_BASE write ignored: register is RO\n");
-+            return MEMTX_OK;
-+        }
-+
-+        s->cmdq.base = data & SMMU_QUEUE_BASE_RESERVED;
-         s->cmdq.log2size = extract64(s->cmdq.base, 0, 5);
-         if (s->cmdq.log2size > SMMU_CMDQS) {
-             s->cmdq.log2size = SMMU_CMDQS;
-@@ -1744,13 +1750,27 @@ static MemTxResult smmu_writel(SMMUv3State *s, hwaddr offset,
-         }
-         break;
-     case A_CMDQ_BASE: /* 64b */
-+        if (smmuv3_cmdq_enabled(s)) {
-+            qemu_log_mask(LOG_GUEST_ERROR,
-+                          "CMDQ_BASE write ignored: register is RO\n");
-+            return MEMTX_OK;
-+        }
-+
-+        data &= SMMU_QUEUE_BASE_RESERVED;
-         s->cmdq.base = deposit64(s->cmdq.base, 0, 32, data);
-         s->cmdq.log2size = extract64(s->cmdq.base, 0, 5);
-         if (s->cmdq.log2size > SMMU_CMDQS) {
-             s->cmdq.log2size = SMMU_CMDQS;
-         }
-         break;
--    case A_CMDQ_BASE + 4: /* 64b */
-+    case A_CMDQ_BASE + 4:
-+        if (smmuv3_cmdq_enabled(s)) {
-+            qemu_log_mask(LOG_GUEST_ERROR,
-+                          "CMDQ_BASE + 4 write ignored: register is RO\n");
-+            return MEMTX_OK;
-+        }
-+
-+        data &= SMMU_QUEUE_BASE_RESERVED >> 32;
-         s->cmdq.base = deposit64(s->cmdq.base, 32, 32, data);
-         break;
-     case A_CMDQ_PROD:
-@@ -1758,6 +1778,12 @@ static MemTxResult smmu_writel(SMMUv3State *s, hwaddr offset,
+     case A_STRTAB_BASE:
+         s->strtab_base = data;
+@@ -1678,18 +1677,11 @@ static MemTxResult smmu_writel(SMMUv3State *s, hwaddr offset,
+          */
          smmuv3_cmdq_consume(s, &local_err);
          break;
-     case A_CMDQ_CONS:
-+        if (smmuv3_cmdq_enabled(s)) {
-+            qemu_log_mask(LOG_GUEST_ERROR,
-+                          "CMDQ_CONS write ignored: register is RO\n");
-+            return MEMTX_OK;
-+        }
-+
-         s->cmdq.cons = data;
-         break;
-     case A_EVENTQ_BASE: /* 64b */
+-    case A_GERROR_IRQ_CFG0: /* 64b */
+-        s->gerror_irq_cfg0 = deposit64(s->gerror_irq_cfg0, 0, 32, data);
+-        break;
++    case A_GERROR_IRQ_CFG0:
+     case A_GERROR_IRQ_CFG0 + 4:
+-        s->gerror_irq_cfg0 = deposit64(s->gerror_irq_cfg0, 32, 32, data);
+-        break;
+     case A_GERROR_IRQ_CFG1:
+-        s->gerror_irq_cfg1 = data;
+-        break;
+     case A_GERROR_IRQ_CFG2:
+-        s->gerror_irq_cfg2 = data;
+-        break;
++        return MEMTX_OK;
+     case A_GBPA:
+         /*
+          * If UPDATE is not set, the write is ignored. This is the only
+@@ -1810,7 +1802,7 @@ static MemTxResult smmu_readll(SMMUv3State *s, hwaddr offset,
+ {
+     switch (offset) {
+     case A_GERROR_IRQ_CFG0:
+-        *data = s->gerror_irq_cfg0;
++        *data = 0;
+         return MEMTX_OK;
+     case A_STRTAB_BASE:
+         *data = s->strtab_base;
+@@ -1874,17 +1866,11 @@ static MemTxResult smmu_readl(SMMUv3State *s, hwaddr offset,
+     case A_GERRORN:
+         *data = s->gerrorn;
+         return MEMTX_OK;
+-    case A_GERROR_IRQ_CFG0: /* 64b */
+-        *data = extract64(s->gerror_irq_cfg0, 0, 32);
+-        return MEMTX_OK;
++    case A_GERROR_IRQ_CFG0:
+     case A_GERROR_IRQ_CFG0 + 4:
+-        *data = extract64(s->gerror_irq_cfg0, 32, 32);
+-        return MEMTX_OK;
+     case A_GERROR_IRQ_CFG1:
+-        *data = s->gerror_irq_cfg1;
+-        return MEMTX_OK;
+     case A_GERROR_IRQ_CFG2:
+-        *data = s->gerror_irq_cfg2;
++        *data = 0;
+         return MEMTX_OK;
+     case A_STRTAB_BASE: /* 64b */
+         *data = extract64(s->strtab_base, 0, 32);
 -- 
 2.34.1
 
