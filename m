@@ -1,125 +1,155 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 425E0606A31D
-	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 21:15:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5FA2606A31D
+	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 21:22:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=W175SZP0;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=YYuLQR3Z
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mackK8+S;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PPGYQD+P
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdZrK-0007HK-MH; Tue, 15 Dec 2026 16:14:54 -0500
+	id 1xdZyG-000258-93; Tue, 15 Dec 2026 16:22:04 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xdZrD-000771-7w
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 16:14:50 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
+ id 1xdZy9-00024M-R7
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 16:21:58 -0500
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xdZr8-0007Nq-Ql
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 16:14:46 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797369278;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=UHh52J2b4J9rwBI3I8Li+ihRImLkaJepiSMpyS1l4Ug=;
- b=W175SZP0M/DVbRANeUc5ZLQwFy1R/8sJRiflzR6fMDPoU2vvFYVnCoySRjm/bjF2o/BoZK
- OpSVuzb85/aPnzCU68TiUU4IamVppYP2+Awe5FZy1Ac4RQrGXYrrNmFmhNkEWMz9jlGUQP
- b0Nxs4rYH/AamnJe2YQ7WsFm3FrCLwk=
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com
- [74.125.82.200]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-526-2INnDDbAPOyiXi4_m41kug-1; Tue, 15 Dec 2026 21:14:36 +0000
-X-MC-Unique: 2INnDDbAPOyiXi4_m41kug-1
-X-Mimecast-MFC-AGG-ID: 2INnDDbAPOyiXi4_m41kug_1797369275
-Received: by mail-dy1-f200.google.com with SMTP id
- 5a478bee46e88-389fc8cd3c2so1477778eec.1
- for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 13:14:35 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
+ id 1xdZy5-0004VK-Oq
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 16:21:55 -0500
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BFLGVbF2352538
+ for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 21:21:48 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ S0CYPsBiUfOPf7A67OAd2id9MiWcRIWbWouQL2QNu14=; b=mackK8+SweU4bBmk
+ s9D85gODXaFjuFR9XoIExId6P9NR8ZhrqT062WFDbFA5rwja6c7m6cUufteCF9fP
+ 4bWx8+kY54gFzYLSXSJ8Pgzk8PdGdxkExqKDs4hCpcypVJaVXj53wjl+H7VBBbzp
+ Mspx60SILLWRBQb0ytS6QtPRWzQkwHSRSSCJ0EKOn9ql7x3kpg5c8HGdY4HSoZms
+ B1CsifnyIaaP4zgkUn9FhRay4BCm3oj7JzwppGC8KtgnO2DfyEARFpAU3hfynsHb
+ 1iPknus6gOWzDrajiAw0u4rxIv4lYjy8W9VjV2F4LxhCvVOnrgRPf8wV0R1RDTDg
+ PECPsA==
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com
+ [209.85.216.70])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkbperct8-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 21:21:48 +0000 (GMT)
+Received: by mail-pj1-f70.google.com with SMTP id
+ 98e67ed59e1d1-3b4139b7abcso1079071a91.3
+ for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 13:21:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1797369275; x=1797974075; darn=nongnu.org;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=UHh52J2b4J9rwBI3I8Li+ihRImLkaJepiSMpyS1l4Ug=;
- b=YYuLQR3ZGnOwthdaoT3kJphjo9vVtnJ8mZuGvMsVklFmNjv+k/j7NM9pxxsVAeUfUB
- d+PuLEPQ320iie9wSfFGlsdiiLQB37pXojYP4Bmji6XErEMK9xtb5GGmKt1KxrbnqV5w
- HD4eS1VaCdqtY/SvXNHY/xp2hwW3ESUQsZ91yPQoexsT7cTT+yZzMmsUm/3RcE4oDfGe
- er9WDuq/6KIew73pV5i6cIrDFVzZ9yqmmERhYdiOGP7V8LXQEUxQ12wm8pDBeJnGyDtY
- Gta0X9MOv2VGc9CGgf+s5oLRRJhwnHK2Q1bhSfx2iT3OziUxB5lbxz2VcVUhTObg11Iw
- UxCA==
+ d=oss.qualcomm.com; s=google; t=1797369708; x=1797974508; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=S0CYPsBiUfOPf7A67OAd2id9MiWcRIWbWouQL2QNu14=;
+ b=PPGYQD+PwHcLpn+U6SGy3ALZmQe2tUaFe7kiJg64k+Ccmj1M6/64Z6XVuFOhlO3xYA
+ UueQuKx4ZtwP1UDRHg1UZGEMpgeYC1CiEj87fxckBaV8pGPtq6zmCU/M8Fem287cyMcy
+ ZJOXUzgSTTF6ls9twwTJvlT/KnHU9fGud0mWFrJZCS6C6yfZCv2iGwnzIYHuDEo6FxA2
+ 2he7sOhjVXGKKktcw8Rn8Axcjxz7nf/6mRQDjXY5hUBTv8SzxtXuKchl8u/E9zhyfBtQ
+ TvVVwR8MJLhdhNR0n4cojimso1DrWCcWG3ma7y94JJrz4W99hDAqW11fSo6egQzmSPt6
+ f29w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797369275; x=1797974075;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=UHh52J2b4J9rwBI3I8Li+ihRImLkaJepiSMpyS1l4Ug=;
- b=d8My72rNsIy1gkcllXo8PZ1KGCrrhEY7bNoZungL3VG4eACAsDrLrrEpfVlg0S3fdU
- TEME6duoGbvFM273dfa+2Eu8bSPrO/j+ut3oTmXna1yVv301s8FURDLcJNCMy7nZEZeK
- hTAAc9TfMf3CTilzmgZRumhYiK9IYY4b04H47f0WSuu4P0nO7w2T+cMQDCGY47HzNw94
- O9M5s87hcyC0vTCV9hncHfJKG2MGouzoDZmwuqKJOJ5QqUElTGvANeXjN/+Apvo+CbLC
- PZLHZK1oYJSppGh5ULtIYfI1/URNZolqjYatS/fxG6utPg6LKk2nVzE/HmoYXxGXuTfz
- TfyA==
+ d=1e100.net; s=20260707; t=1797369708; x=1797974508;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=S0CYPsBiUfOPf7A67OAd2id9MiWcRIWbWouQL2QNu14=;
+ b=cRxYt7Eit9VLc7HfAfZz4klDc3WaHkjrMgfBfOheN/2DI95hkE3JrW2/zC/B6fkEx8
+ DhBgHAOkk/NMZaK6J8TR8RQPb4JE0jJjg/aZtnVLcl653SH86ntUAqkH8wexNhVCim+v
+ tN2P7oBVM4Ot184prJCjDPRW96MPHxDY8FMhYqDaTEGJhFTNKzYTdnTDoZ8meknU6k+Z
+ JCl8Q90SSlCRz8lIfQcyds508hJpehKeenkuyZB0IFeaGko2RbNuA40whRf7eORQeHIV
+ HSAkn/9VUh9ZaHHepPJRBMSeJe80Hr0nN7lq3o8RqU4x3dw1fLvH2O4Fjd773l8z8UVV
+ sVIQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErGStDYu/UfeE7S4KhfqEGUpxo+zkUg/HPzIBbpNhwoYew+ilQhxNwm31TO5xbrvk1qrBnma6cGN4UKL@nongnu.org
-X-Gm-Message-State: AB4q+uHuKAt4ASCyZL7lQM2n8ZWmNxRI0SQP+JW2moCw9k1voTXKp0sY
- sqLxmurtJvMDgPg6vqIjS7Kd7uAZcY/ES9+0phNpmSo7TNn2MBIEC8CJRSFrZxdMffWLn904TiK
- GNeUbno1kkspq6t8xCXvCR68LoZK0JxeUE4IZys4ULADCTqGZmxIfpG4n
-X-Gm-Gg: AZFdTZcwB3sPuLSlLSPnEiRZL3fvVuyVcPiffJwR1ePaY3chmojf92rvmPqLaKP4BhR
- c/GiC5/LASTP9ElCMXdlc/7iyDvwHjttdAkGvjHGQoHmf9zSeLYmPCc43klfK4/pCIHZDhJ1ysY
- ztLhi1akEHofZFdmQJjjHfPEFietbuK1PJeOKom/ivd4eFBgB7e9QNxE+NJDegChVqcdOBJ5Yrh
- zWvgnFaoZ4Dl3MwDIp520TkS5/ZaXSRpiN9XNxPp4vgkickjalIN7Fw4MbC81lr8S+p8O0KKjSf
- +7L2oPHR6UvFVPo3/QO1vneALGGF+Og8FGkT8/wpEiQrxJgOagqcQSJi6BYkdn3+czyzMx8jo/j
- FU0HbDNOLREAAWj/teAUA1Y/2kskbqO7jsdhKLjpR9BZ0JtPVo+2870o=
-X-Received: by 2002:a05:7300:a2c5:b0:386:c6e4:5732 with SMTP id
- 5a478bee46e88-38a53f19093mr814972eec.3.1797369274386; 
- Tue, 15 Dec 2026 13:14:34 -0800 (PST)
-X-Received: by 2002:a05:7300:a2c5:b0:386:c6e4:5732 with SMTP id
- 5a478bee46e88-38a53f19093mr814934eec.3.1797369273718; 
- Tue, 15 Dec 2026 13:14:33 -0800 (PST)
-Received: from localhost ([142.188.212.246]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a419c9fa2sm7714606eec.9.2026.12.15.13.14.32
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 13:14:33 -0800 (PST)
-Date: Tue, 15 Dec 2026 16:14:30 -0500
-From: Peter Xu <peterx@redhat.com>
-To: "Maciej S. Szmigiero" <mail@maciej.szmigiero.name>
-Cc: Alex Williamson <alex@shazbot.org>,
- =?utf-8?Q?C=C3=A9dric?= Le Goater <clg@redhat.com>,
- Fabiano Rosas <farosas@suse.de>, Paolo Bonzini <pbonzini@redhat.com>,
- Avihai Horon <avihaih@nvidia.com>,
- Peter Maydell <peter.maydell@linaro.org>,
- Glenn Miles <milesg@linux.ibm.com>, Gautam Menghani <gautam@linux.ibm.com>,
- Nicholas Piggin <npiggin@gmail.com>,
- Harsh Prateek Bora <harshpb@linux.ibm.com>,
- Amit Machhiwal <amachhiw@linux.ibm.com>, qemu-arm@nongnu.org,
- qemu-ppc@nongnu.org, qemu-devel@nongnu.org,
- Narayana Murty N <nnmlinux@linux.ibm.com>,
- Stefan Hajnoczi <stefanha@redhat.com>
-Subject: Re: [PATCH v2 07/13] runstate: Start/stop interrupt controllers
- before/after ordinary devices
-Message-ID: <ayGttgslFsC_iA2l@zhexu-thinkpadt14gen5.rmtcaon.csb>
-References: <cover.1792758435.git.maciej.szmigiero@oracle.com>
- <eeedb2ec3c595fb060884d24733a0a4379322178.1792758436.git.maciej.szmigiero@oracle.com>
- <axh11OnR5RiLjPky@zhexu-thinkpadt14gen5.rmtcaon.csb>
- <6c2fbd20-7631-4780-92ba-f34b1fc37b49@maciej.szmigiero.name>
- <ayBUFcXusABEyP6X@zhexu-thinkpadt14gen5.rmtcaon.csb>
- <48b05bd3-4cf9-4714-aaef-66471c32fd2d@maciej.szmigiero.name>
+ AL+hErHMxTIF50K969kOjnMI6VPU1wsceylXGVBWVjaErMtYGLcLJogvJynvlI7sFxY88LrBgM3RFixSvIR9@nongnu.org
+X-Gm-Message-State: AB4q+uGAOzuxyAfyX3MPMr2ALFWQeEY729+2RR9GHnzHhgTsuUHHmghn
+ QDiGzopUxyAjZUvmE68JbnJZEVfCMLeXQBYWyDD+tiGbEHOpeXj8PxMlXWE2JUNCbONChax+NnM
+ 6PxUcVCTErCmiCHGO28XH7ipof/buZ9Rh83maAi9eLLaPIZxy6afdR+nWqA==
+X-Gm-Gg: AZFdTZclXlh8L/ojVFZoiMBAaR9gmvuHwBbpMXk8HDJ19AsMxxIifk9VMZlyHQY1uFP
+ amPviQ6UPWMPb5lo9Kpwj9FQ1vhOtwEirBHcYrNWrodCF12P91ezP/OYg68lLJGO4LScmJVfX/B
+ FWnlHDJJ9l1t/oTD3APW2mq3J3pgoi5/bkI3SRZim8/G2iQ1mNYEBWSLrLvFZ7XyFhiPkIZVKHD
+ tHT5PESwVrH1TYeIVhcRx6gFa1Abao25q3+OgVbQoa0TOoEW/qYEMROngwUAen7AxVs/4oAtV88
+ P7X8cND78MwHT7aOquhU0DdreF9ljAWQGqVc8BCeT7PtmulefN5We/RDvKupU/3zYiXCb17y3Nz
+ qy/fLogACzW67gYXDAgEJuSg0KV3qZ6mIohRZwEdU0XYX1oW2x9kpF0L3QqOMJNWbPAjd1gejRD
+ hO9u7PDJDUBL5owwoEahszJnkhUcaTxoxtiCX0RYFI4NE=
+X-Received: by 2002:a17:90b:2e42:b0:3b4:fd89:5f97 with SMTP id
+ 98e67ed59e1d1-3b9460499femr558824a91.33.1797369707561; 
+ Tue, 15 Dec 2026 13:21:47 -0800 (PST)
+X-Received: by 2002:a17:90b:2e42:b0:3b4:fd89:5f97 with SMTP id
+ 98e67ed59e1d1-3b9460499femr558801a91.33.1797369707036; 
+ Tue, 15 Dec 2026 13:21:47 -0800 (PST)
+Received: from [192.168.1.199] (192-80-163-190.dyn.novuscom.net.
+ [192.80.163.190]) by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b934e35153sm6105434a91.1.2026.12.15.13.21.46
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Tue, 15 Dec 2026 13:21:46 -0800 (PST)
+Message-ID: <9cd28fb2-c627-410f-93a7-ae525ae41186@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 13:21:45 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <48b05bd3-4cf9-4714-aaef-66471c32fd2d@maciej.szmigiero.name>
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=peterx@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -42
-X-Spam_score: -4.3
-X-Spam_bar: ----
-X-Spam_report: (-4.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.523,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 12/15] hw/dma/rc4030: use own AddressSpace as DMA
+ translation target
+To: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ qemu-devel@nongnu.org
+Cc: Peter Maydell <peter.maydell@linaro.org>,
+ Chao Liu <chao.liu@processmission.com>,
+ Richard Henderson <richard.henderson@linaro.org>,
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ Paolo Bonzini <pbonzini@redhat.com>,
+ "Edgar E. Iglesias" <edgar.iglesias@gmail.com>
+References: <20261208225801.1458801-1-pierrick.bouvier@oss.qualcomm.com>
+ <20261208225801.1458801-13-pierrick.bouvier@oss.qualcomm.com>
+ <56845e65-10fb-4fc1-b11a-6e716c5fdc45@oss.qualcomm.com>
+From: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+Content-Language: en-US
+In-Reply-To: <56845e65-10fb-4fc1-b11a-6e716c5fdc45@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Authority-Analysis: v=2.4 cv=B+csQ+tM c=1 sm=1 tr=0 ts=6b21af6c cx=c_pps
+ a=0uOsjrqzRL749jD1oC5vDA==:117 a=9852oil1ID9t5xBSyQ/BEA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=EUspDBNiAAAA:8 a=mSVPupopcpaG2qDP-YIA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=mQ_c8vxmzFEMiUWkPHU9:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA4NSBTYWx0ZWRfX08lsDVKA/deP
+ Gfa6HfIUtxyQME/mSk3wRigEgsmKa7YglT7HFahvOgVl/2URpj0bIprL7fMHehhEamzB6tafm5c
+ 3wfSZywsOcDbyafXtNiL8o5zMq36o68YuUcN/HjQ07RcTJI8WNpq0R2npBXVVFt9wbX8DRuY1nD
+ DHaCYbBx4lUC77zlunOoDsnOY7KzOutu3DEppfMMiUIqVuMWmIpTbPmK2K/QnynO+oD3wuN1QHb
+ UKtPnc+4XYVQvDyhktsKBPLykxUFm1Hr4kmn9VcuHVoCxRINNnvAiEdPoSDxFmMsjQRYNArzM8a
+ hwDoIH7jY1d07iJlr3jfc4kWyoJR7s7wqxi7vG4p34nA7AguHe75sS+rTxndzKOgVJgEe00Wl5w
+ 1QMLz4DPgedZL6tBhY2glZShYnVZmuTyWD3zaMtlecg6G3vj/7oopLjPxaZWgpx3cRfHMLjjAay
+ QcYeb9iHc72UkpthJFA==
+X-Proofpoint-ORIG-GUID: P7GUg7hhXjuz99SNQSq8CI86qrkl2nC6
+X-Proofpoint-GUID: P7GUg7hhXjuz99SNQSq8CI86qrkl2nC6
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA4NSBTYWx0ZWRfX/on3SOsd47l5
+ vcPzypCw0okG+Eo91O1i71G71+H6mW870yOwnH+cX2L2G2bE2ARelm5efO5UkGKGtKhSVbuB7F5
+ HyZMeTBfrAD412+PIh1hbcmDhOhZuuY=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_04,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 bulkscore=0 malwarescore=0 phishscore=0 priorityscore=1501
+ impostorscore=0 lowpriorityscore=0 spamscore=0 adultscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150085
+Received-SPF: pass client-ip=205.220.180.131;
+ envelope-from=pierrick.bouvier@oss.qualcomm.com;
+ helo=mx0b-0031df01.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -131,159 +161,111 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 03:47:32PM +0100, Maciej S. Szmigiero wrote:
-> > The question is whether those depth=0 notifiers need to be ordered at all.
-> > 
-> > I had this impression that they're depth=0 only because they never cared.
-> > But it's a good question asked now.  So IMO one way is we ignore them until
-> > needed.
+On 12/15/2026 12:26 PM, Philippe Mathieu-Daudé wrote:
+> On 2026-12-08 23:57, Pierrick Bouvier wrote:
+>> rc4030 translates DMA into the global address_space_memory, and writes to
+>> memory through physical_memory_write. Create a private AddressSpace for
+>> that, from system memory.
+>>
+>> Signed-off-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+>> ---
+>>   hw/dma/rc4030.c | 9 ++++++---
+>>   1 file changed, 6 insertions(+), 3 deletions(-)
+>>
+>> diff --git a/hw/dma/rc4030.c b/hw/dma/rc4030.c
+>> index 546ff67908a..f535bb6c2c8 100644
+>> --- a/hw/dma/rc4030.c
+>> +++ b/hw/dma/rc4030.c
+>> @@ -34,7 +34,6 @@
+>>   #include "qemu/log.h"
+>>   #include "qemu/module.h"
+>>   #include "system/address-spaces.h"
+>> -#include "system/physmem.h"
+>>   #include "trace.h"
+>>   #include "qom/object.h"
+>>   @@ -100,6 +99,7 @@ struct rc4030State {
+>>       /* whole DMA memory region, root of DMA address space */
+>>       IOMMUMemoryRegion dma_mr;
+>>       AddressSpace dma_as;
 > 
-> I think depth=0 handlers do not care about ordering with respect to other
-> depth=0 handlers.
+> (Actually there are 2 DMA AS, this one for SCSI &co and a specific
+> one for SONIC Ethernet, they use the same mapping so this is OK).
 > 
-> But the same can't be said about ordering wrt to positive depth handlers -
-> I think certainly handler like net does care about ordering with respect to
-> virtio-net (besides the DMA started/stopped by depth=0 handlers ordering
-> requirement vs VFIO devices).
-
-IIUC this is fine.  Note that before Stefan's work at [1] below, there's no
-depth concept at all, it means the virtio_init() vmstate handler and the
-net one were both using the same depth.
-
-> > Now thinking again, if the initial problem was only about iothread and so
-> > only that scsi bus & device depth matters:
-> > 
-> > https://lore.kernel.org/qemu-devel/20190620173709.14753-4-stefanha@redhat.com/
-
-[1]
-
-> > 
-> > Then I wonder if we can assume that most of the rest do not care, and then
-> > we can also explicitly define the depth always, even including the iothread
-> > problem, where we can define depth for the scsi bus and scsi device.
-> > 
-> > The point is to avoid a mixture of definition of depth to be either one of
-> > (1) qom depth, (2) custom.
+>> +    AddressSpace sysmem_as;
 > 
-> I'm not sure I fully understand what's your proposal here - as you wrote above,
-> there's need for ordering between SCSI device handler and its parent SCSI
-> controller/bus handler (like virtio-scsi).
-> So some kind of "depth" mechanism is necessary for these.
-
-Yes.  What I was proposing is still relying on the depth, but do not mix
-use QOM depth and custom depth, but stick with custom depth always.
-
+> This is the direct access to physical memory bus (where translation
+> tables are stored).
 > 
-> Then there's VFIO ordering dependency vs IRQ controllers and DMA-producing
-> devices.
-
-True.
-
+>>         MemoryRegion iomem_chipset;
+>>       MemoryRegion iomem_jazzio;
 > 
-> Then there's a ordering dependency of global net handler and virtio-net.
-
-I assume not true on this one, as discussed above.
-
+> (These are physical mapping for CPU I/O access)
 > 
-> That's not necessary an exhaustive list - one of the issues there is that
-> finding such dependencies reliably isn't easy.
-
-The same reasoning should apply here: all notifiers before Stefan's work
-used to have totally no ordering, depth wasn't even there.  So I don't
-worry too much on this yet, unless you have an explicit reason to.
-
-Said that, there is one qdev_add_vm_change_state_handler() that needs
-special care I think (virtio_blk_device_realize), it has one line comment:
-
-    /*
-     * This must be after virtio_init() so virtio_blk_dma_restart_cb() gets
-     * called after ->start_ioeventfd() has already set blk's AioContext.
-     */
-    s->change =
-        qdev_add_vm_change_state_handler(dev, virtio_blk_dma_restart_cb, NULL, s);
-
-So IIUC it needs to happen after virtio_init()'s handler.
-
+>> @@ -304,7 +304,8 @@ static void rc4030_write(void *opaque, hwaddr
+>> addr, uint64_t data,
+>>           if (s->cache_ltag == 0x80000001 && s->cache_bmask ==
+>> 0xf0f0f0f) {
+>>               hwaddr dest = s->cache_ptag & ~0x1;
+>>               dest += (s->cache_maint & 0x3) << 3;
+>> -            physical_memory_write(dest, &val, 4);
+>> +            address_space_write(&s->sysmem_as, dest,
+>> MEMTXATTRS_UNSPECIFIED,
 > 
-> > We could break things if some silent dependency introduced after Stefan's
-> > depth work, but then we trying to maintain old behavior forever will also
-> > be a burden to QEMU.  I actually now slightly prefer doing it the right way
-> > we think.
-> > 
-> > If so, it'll be clearer IMO, comparing to hard-coding depth for VFIO, which
-> > I'd confess is another way of hack that I proposed before..
+> Being pedantic we could set MemTxAttrs::memory (it can not be access to
+> devices, while the other port dma_as can). Just mentioning, out of scope
+> of this refactor. Also some stl_*phys() should be more appropriate.
 > 
-> If don't want to hardcode depth for VFIO then let's just use its native qdev
-> depth with HIGH/MEDIUM/LOW handler priorities...
+>> +                                &val, 4);
+>>           }
+>>           break;
+>>       /* Remote Speed Registers */
+>> @@ -503,7 +504,7 @@ static IOMMUTLBEntry
+>> rc4030_dma_translate(IOMMUMemoryRegion *iommu, hwaddr addr,
+>>   {
+>>       rc4030State *s = container_of(iommu, rc4030State, dma_mr);
+>>       IOMMUTLBEntry ret = {
+>> -        .target_as = &address_space_memory,
+>> +        .target_as = &s->sysmem_as,
+>>           .iova = addr & ~(DMA_PAGESIZE - 1),
+>>           .translated_addr = 0,
+>>           .addr_mask = DMA_PAGESIZE - 1,
+>> @@ -691,6 +692,7 @@ static void rc4030_realize(DeviceState *dev, Error
+>> **errp)
+>>                                TYPE_RC4030_IOMMU_MEMORY_REGION,
+>>                                o, "rc4030.dma", 4 * GiB);
+>>       address_space_init(&s->dma_as, MEMORY_REGION(&s->dma_mr),
+>> "rc4030-dma");
+>> +    address_space_init(&s->sysmem_as, get_system_memory(), "rc4030-
+>> sysmem");
+>>   }
+>>     static void rc4030_unrealize(DeviceState *dev)
+>> @@ -700,6 +702,7 @@ static void rc4030_unrealize(DeviceState *dev)
+>>       timer_free(s->periodic_timer);
+>>         address_space_destroy(&s->dma_as);
+>> +    address_space_destroy(&s->sysmem_as);
+>
 
-We need to hard-code VFIO.
+For me, sysmem is implicitly physical memory.
+In case it's clearer as physmem, I'll update this patch and follow this
+pattern for the rest of the devices.
 
-So here is a rephrased proposal, with more explanations below.
+> With the review I'm tempted to rename as physmem_as. Anyhow,
+> faithful conversion, so:
+> Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+> 
+>>       object_unparent(OBJECT(&s->dma_mr));
+>>   }
+>>   
+> 
 
-The native qdev depth doesn't work for VFIO otherwise when VFIO devices put
-under different levels will report different depths.  We need them to
-report the same thing to do proper concurrency with two stages.
-
-We need to drop the API, qdev_add_vm_change_state_handler(), because the
-QOM depth is enough for the two block layer requirements, but it's not
-enough for VFIO and the rest because they need not only order between
-directly attached devices (which QOM depth guarantees, say, bus / devices
-under it) but also globally too (which QOM depth doesn't gurarantee
-anymore).
-
-And, the goal is to remove prepare_cb() along the way too, the same VFIO
-depth is required to support async and finally drop prepare_cb().
-
-Firstly, I think we can drop qdev depth completely and still covering the
-two known depth orders.  The two known depth orders are all covered by the
-existing user of the API qdev_add_vm_change_state_handler():
-
-  - Stefan's original commit 1a8c091c4ea5db in 2019, which requires depth
-    of scsi_dma_restart_cb() to be higher than virtio_init().
-
-  - Stefan's latter commit a937f8e8577b in 2022, which requires depth of
-    virtio_blk_dma_restart_cb() to be higher than virtio_init().
-
-So the idea is to have exactly one scheme, an explicit set of levels, no
-qdev tree depth anywhere.  Something like:
-
-    typedef enum VMChangeStateHandlerDepth {
-        VM_CHANGE_STATE_DEPTH_IRQ       = -300, /* this can be multiple */
-        VM_CHANGE_STATE_DEPTH_VFIO      = -200,
-        VM_CHANGE_STATE_DEPTH_BUS       = -100,
-        VM_CHANGE_STATE_DEPTH_DEVICE    = 0,    /* default, all uses 0, rather than QOM depth */
-        VM_CHANGE_STATE_DEPTH_BACKEND   = 100,
-    } VMChangeStateHandlerDepth;
-
-And since we don't mix use QOM depth, we can even start with zero or
-anything, not negative.  Doesn't matter now.
-
-VM start goes low to high, stop goes high to low, as today.
-
-Above should explain the depth design.
-
-For async: we still need support of it to get rid of prepare_cb().  Now
-with all VFIO devices under the same level, we can define the async logic
-as discussed previously, so that we join() all the async work after
-traversing all the handlers at the same depth.  Then in the async handler
-for VFIO, we do the trick I mentioned to synchronize between VFIO handlers,
-moving P2P to STOP_COPY, then report to join()s.
-
-Then if we plus what Avihai suggested on the debuggability, we'd add a
-mutex controlled by a vfio flag, serialize async tasks only for VFIO's,
-default off.
-
-Please review above to see if it makes sense to you.
-
-Thanks,
-
--- 
-Peter Xu
+Regards,
+Pierrick
 
