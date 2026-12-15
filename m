@@ -1,88 +1,88 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 693F4606A33E
-	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 14:52:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3EE5606A31D
+	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 14:52:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dPgVJnOq
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G4sJTJ/1
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdTt5-00036t-8R; Tue, 15 Dec 2026 09:52:21 -0500
+	id 1xdTtE-0003AZ-SH; Tue, 15 Dec 2026 09:52:32 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <takano32@gmail.com>)
- id 1xdTsu-00033H-Au
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 09:52:10 -0500
-Received: from mail-pg1-x52d.google.com ([2607:f8b0:4864:20::52d])
+ id 1xdTsr-00032S-95
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 09:52:06 -0500
+Received: from mail-pg1-x534.google.com ([2607:f8b0:4864:20::534])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <takano32@gmail.com>)
- id 1xdTss-00053s-7O
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 09:52:08 -0500
-Received: by mail-pg1-x52d.google.com with SMTP id
- 41be03b00d2f7-ce12f7fb764so305074a12.2
- for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 06:52:04 -0800 (PST)
+ id 1xdTsp-0004vC-Fy
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 09:52:05 -0500
+Received: by mail-pg1-x534.google.com with SMTP id
+ 41be03b00d2f7-cd60c5da24cso544960a12.0
+ for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 06:52:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797346324; x=1797951124; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797346322; x=1797951122; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=F+V7X3LME8CuQvbSXei3nhmv9Xfait1h5WWklLN7QL0=;
- b=dPgVJnOqGm5VmzlWcOzvd0ynErZ0PfhPjDjeTnSiKr0QoboqK3JmwkQB9NA80Wgdn/
- IDyL4rNGrHWedXYJrjx/q9svSKrcamlgtDQ1TWr9llmZockAL3IMYIl9M9v2P+k1ZoIR
- 3FVZXg9K0VXYYrvv52v/rprB6P31P69OTAxAKXlPV5RQ69DgBHwLsaLw+CLzW6o4fyC9
- fogcOQgqzDLQ1njbhhEO+ra+x8qqOonAYSJ13cG9h6upytf5hNgv18yVNKa/l4HsRHba
- jDmK457WflJ3RROkMVzyohVIAwYJCnESHjWF5TrSBM2OawGBdDvh+/JIt4qi6sJeZAER
- yvtg==
+ bh=BTdA9x7pUx2E0FKlf7Mw49+01RhVaqMANsNUhC28hMA=;
+ b=G4sJTJ/1axXeuQmosS0DhhOHVE1fUPLSI8yAH8TFkdxgh7hXpqjjnEnWt3uT9cMEvE
+ Xu+8sSLYq7gzN0a7Z1tBqJ+i8Wc9gnLsic1nY7UTrvNFtEmw0gk8UoPUCNJOs5WTbFpI
+ 6gjtiRTOYXB5EQyWkMzBAxVtfmW+kO5tNq03dKtU0r9eIv5Fq7w+GGcEz2KSHkBeVL2e
+ wAPIYrmB4O36VVPWIe3VSmFrwPrr0G2u/PfBSbWiy59A1oDZNWbdK6NmkJKoYMt6SduH
+ 4M8hO/9glii3oK8PTo+8nFs86S8+7F1rcUFO71JdJat94qGwGIQyYlQ6J+vW1awBRwpS
+ Q75g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797346324; x=1797951124;
+ d=1e100.net; s=20260707; t=1797346322; x=1797951122;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=F+V7X3LME8CuQvbSXei3nhmv9Xfait1h5WWklLN7QL0=;
- b=OzFwZaHEHxu5uNTFX9HI/rdxzymtwIRj7XsOW7HIcEUeui7j1obevQE+cmzg+DW5oT
- Ts8NQmWgGGADpYymD1R8ZjLfPM1Y5Cl3b7Qs8cQjJYgfTHdIqPWY8jVA85kueK03VG5i
- cS0l7Ya7IpUtFHIbPspGS2I8Pu2DMKehTAavz3lK7nne/nVXxqulZInvXbi79JKQK+94
- Rx2cPmFToyvUhcWo7aabPwyoUoNxlgd85hXFop193YP2XWIuC6FnEONYLgLY78Zw17qm
- RxIbK3FGHIN0jz6572jfl/ROjpgdxXeWsRN9mgtdcYvaKAFCZoigOCFEGV3gHD561iy1
- k6SQ==
-X-Gm-Message-State: AB4q+uGexge5WevpxM/ITM/8F/hDDcz6yJcWmM2asT7tjeVvI4jKd8+E
- 4Q1aAxXPT/fIeJY5Za0XUl1bNgZjjTmgGsgPPGjq/nor1JAPvlGxpjMsW+lum+hw
-X-Gm-Gg: AZFdTZfbR91xfJ6FhCbFpce0PXLLCFto1XzZRbKPDZrLkN4E952iT0M+/e95aOzGcC1
- bNEirBou3hsI5O/JlBaY+0JIEnOJVrxRgQSQk4wCpsGf12inOAsqA1FOSa1O/rxOpczcz3/TXR9
- suA3JCsYREZGuvaMvNjT2mlXv6QtArkFiXPtSaCIkvmKxiT/gfJsLU7lIclMZJh8Lb49noCDrhH
- hfsCklam73RIyisSK3p1eY0idxktkAqk4gvDBqDtY7wQxhDS+6QgtYUy/dnzMa7iYZO6FSkjOUW
- YM4q/Z+3NoI+iYjB8WWZAqqmKknuBZ8wNfd8X9382fcfHtMNmQJhCWpVaKyrC+YbQewfNQ2BjO/
- E/4q4EsjxszTMqag8LmbgWUf4cAuCywVt9/Ah9DIUAt8KPzuvaQ6v02cXKbOyu999A8ei+ct2YD
- n6T7hMFnhpjLfdVmEtRm5yIgsWru2NPebFWQGnxwdr1spccdQip7BqQinZrwKVCtcd0YouThX/F
- ecTPboX0q8XlvrDf/1VD3w3v7UC+h1KPaWIbdDA8xaR2wuueN4CuJzR7lGaLLngC/6u+dApSOrs
- oLq3DR8IfnarywzCh9/36YTqueY/EF/T/W5yrLFPhFXxSLPe8tHrUkkTz7zJ33g=
-X-Received: by 2002:a05:6a20:10c5:b0:423:25d:dbb5 with SMTP id
- adf61e73a8af0-427032f4ee2mr2475017637.8.1797346323427; 
- Tue, 15 Dec 2026 06:52:03 -0800 (PST)
+ bh=BTdA9x7pUx2E0FKlf7Mw49+01RhVaqMANsNUhC28hMA=;
+ b=yriLwh4qKiGW7FllCdXQ65dFaxOu/54VjzVosQEZWyOSG5sNAX7kWvLznc+WTfF812
+ EI54fjBrMtkaF6AYO2NVxKpYrGYnJnxMfNp07wuIg0SvNaAtlBq2v9kfJUIDE+EE15Vz
+ ZjJK3Ezv2Dc7Orl4ZUO727YnFGYpV3ljFP1CSjLwlCmZPhz+U5JSqhlAEqyY2aPScZQm
+ QegbjaNNZdCS/Zv/x9AgQ6oVTFQmJk/Pf29TYRZXQoNYFtMdml4feOm9KxgDKUBGrqR7
+ S008fgjO05NjB+7Z/1ypsisd9iwYX8ugN4JuTghIfIFf1nzDS1obWq9iR6dolY40qL40
+ BCWQ==
+X-Gm-Message-State: AB4q+uG1mBvz1QftYRff0ddi+wlzoZPmGcJzP0sfuxlvc/roUdtQIoor
+ Qq0cR/lqGhfN1ULpY4ON+wHBCg6fCHI6uLH3QTAKFqFkprxEHZfjYLgcCf0AS6v6
+X-Gm-Gg: AZFdTZfD8V7F7QA85FqbhOL7ywuDB2qPj+sxegBiAlxKWnzLuk875I2iiPcmRm2Sjwe
+ oSuJJP+rlVqMp0+fB2wqQnyDYz+UJDPvw1fFSJrNiXZrRPBu5VoJL3yAVQlGdiPHlWJJxPSXD8M
+ 0wIBBvWluoIK7IMLJwem3VYDMQb08YrIp0A0W/JiAF5gUYVKikgLSjhqATWRvTMTMD/CuYYDe47
+ SxPfSissHD9EP9Mb35l8BCbRv0xwkNlULmp+Qnd05kWp9M6XvYiedP1OBPNrEwTtCVRLmmVFMY3
+ 2j8r/feP9gs5hoo2YeeImdnqaUi+Ere2LjeKB7Nr95oXFVx24CbyonBSJU+FF1D033WvwN/LuE8
+ oToDMIIOUIRvxF90N5hxzZtf7IOKx6ZrLQZ4B3AJqB3DKepQKvRoLyV0q4wOUc8Ub2Gbrl6mqOv
+ Yv/dunKvUnLtJ+5v/5XmzGIa/EUXUC/izMk773MD4OoweHVIo4a+tafuEVUrvcHgPXwL7VTqiYL
+ LMY2ZawdiOItJECR9tD2zrAz9lbuEsE4ElKzWcDGKO9uP/POomWCul5Xlmt+0o4G7KbFpzEUxjl
+ bWohik0AMIoC4dMiFcjQ2TbZJcIUdwsd7kDSR7GZIA==
+X-Received: by 2002:a05:6a20:244a:b0:41d:f8b2:6b1d with SMTP id
+ adf61e73a8af0-42341814747mr9895009637.41.1797346321850; 
+ Tue, 15 Dec 2026 06:52:01 -0800 (PST)
 Received: from a1-free ([2603:c021:8021:f000:0:1865:8c38:18fc])
  by smtp.gmail.com with ESMTPSA id
- 41be03b00d2f7-ce3c84360bbsm1996562a12.6.2026.12.15.06.52.02
+ 41be03b00d2f7-ce3c84360bbsm1996562a12.6.2026.12.15.06.52.00
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 06:52:03 -0800 (PST)
+ Tue, 15 Dec 2026 06:52:01 -0800 (PST)
 From: TAKANO Mitsuhiro <takano32@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: TAKANO Mitsuhiro <takano32@gmail.com>, Laurent Vivier <laurent@vivier.eu>,
  Helge Deller <deller@gmx.de>,
  Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
  =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>
-Subject: [PATCH 2/2] linux-user: validate the filter in
+Subject: [PATCH 1/2] linux-user: lock the whole filter in
  setsockopt(SO_ATTACH_FILTER)
-Date: Tue, 15 Dec 2026 14:51:56 +0000
-Message-ID: <20261215145157.1163543-3-takano32@gmail.com>
+Date: Tue, 15 Dec 2026 14:51:55 +0000
+Message-ID: <20261215145157.1163543-2-takano32@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261215145157.1163543-1-takano32@gmail.com>
 References: <20261215145157.1163543-1-takano32@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::52d;
- envelope-from=takano32@gmail.com; helo=mail-pg1-x52d.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::534;
+ envelope-from=takano32@gmail.com; helo=mail-pg1-x534.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -110,55 +110,153 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The kernel's bpf_check_basics_ok() rejects a NULL filter, a zero length
-and a length above BPF_MAXINSNS with EINVAL before allocating anything.
-do_setsockopt() goes straight to lock_user() and g_try_new(), so those
-calls return EFAULT or ENOMEM where the kernel says EINVAL.
+do_setsockopt() locks the target struct sock_fprog with lock_user_struct(),
+which covers a single struct sock_filter, and then copies fprog.len
+instructions out of that address.  A filter that reaches the end of a
+mapped page makes the following instructions unreadable and QEMU dies
+with an internal SIGSEGV in do_setsockopt().
 
-Check the three conditions once the program has been read and before the
-instructions are locked, in the kernel's order.
+Lock fprog.len instructions with lock_user() and unlock the same range.
 
+Fixes: f57d419241e7 ("linux-user: Add setsockopt(SO_ATTACH_FILTER)")
 AI-used-for: code, tests
 Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
 ---
- linux-user/syscall.c                             | 6 ++++++
- tests/tcg/multiarch/linux/linux-sockopt-filter.c | 8 ++++++++
- 2 files changed, 14 insertions(+)
+ linux-user/syscall.c                          | 12 +--
+ .../multiarch/linux/linux-sockopt-filter.c    | 76 +++++++++++++++++++
+ tests/tcg/multiarch/meson.build               |  1 +
+ 3 files changed, 84 insertions(+), 5 deletions(-)
+ create mode 100644 tests/tcg/multiarch/linux/linux-sockopt-filter.c
 
 diff --git a/linux-user/syscall.c b/linux-user/syscall.c
-index d1d5dece825..4a8f8880683 100644
+index d2a6cfb4547..d1d5dece825 100644
 --- a/linux-user/syscall.c
 +++ b/linux-user/syscall.c
-@@ -2442,6 +2442,12 @@ static abi_long do_setsockopt(int sockfd, int level, int optname,
+@@ -2440,16 +2440,18 @@ static abi_long do_setsockopt(int sockfd, int level, int optname,
+                 if (!lock_user_struct(VERIFY_READ, tfprog, optval_addr, 0)) {
+                     return -TARGET_EFAULT;
+                 }
+-                if (!lock_user_struct(VERIFY_READ, tfilter,
+-                                      tswapal(tfprog->filter), 0)) {
++
++                fprog.len = tswap16(tfprog->len);
++                tfilter = lock_user(VERIFY_READ, tswapal(tfprog->filter),
++                                    fprog.len * sizeof(*tfilter), 1);
++                if (!tfilter) {
+                     unlock_user_struct(tfprog, optval_addr, 1);
+                     return -TARGET_EFAULT;
                  }
  
-                 fprog.len = tswap16(tfprog->len);
-+                /* Like the kernel's bpf_check_basics_ok() */
-+                if (!tfprog->filter || fprog.len == 0 ||
-+                    fprog.len > BPF_MAXINSNS) {
-+                    unlock_user_struct(tfprog, optval_addr, 1);
-+                    return -TARGET_EINVAL;
-+                }
-                 tfilter = lock_user(VERIFY_READ, tswapal(tfprog->filter),
-                                     fprog.len * sizeof(*tfilter), 1);
-                 if (!tfilter) {
-diff --git a/tests/tcg/multiarch/linux/linux-sockopt-filter.c b/tests/tcg/multiarch/linux/linux-sockopt-filter.c
-index 41fb1c55128..bf42bb0ca99 100644
---- a/tests/tcg/multiarch/linux/linux-sockopt-filter.c
-+++ b/tests/tcg/multiarch/linux/linux-sockopt-filter.c
-@@ -72,5 +72,13 @@ int main(void)
-     errno = 0;
-     assert(attach(fd, insn, 64) == -1 && errno == EFAULT);
+-                fprog.len = tswap16(tfprog->len);
+                 filter = g_try_new(struct sock_filter, fprog.len);
+                 if (filter == NULL) {
+-                    unlock_user_struct(tfilter, tfprog->filter, 1);
++                    unlock_user(tfilter, tswapal(tfprog->filter), 0);
+                     unlock_user_struct(tfprog, optval_addr, 1);
+                     return -TARGET_ENOMEM;
+                 }
+@@ -2465,7 +2467,7 @@ static abi_long do_setsockopt(int sockfd, int level, int optname,
+                                 SO_ATTACH_FILTER, &fprog, sizeof(fprog)));
+                 g_free(filter);
  
-+    /* EINVAL comes first, whatever the array looks like. */
-+    errno = 0;
-+    assert(attach(fd, insn, 0) == -1 && errno == EINVAL);
-+    errno = 0;
-+    assert(attach(fd, NULL, 1) == -1 && errno == EINVAL);
-+    errno = 0;
-+    assert(attach(fd, insn, BPF_MAXINSNS + 1) == -1 && errno == EINVAL);
+-                unlock_user_struct(tfilter, tfprog->filter, 1);
++                unlock_user(tfilter, tswapal(tfprog->filter), 0);
+                 unlock_user_struct(tfprog, optval_addr, 1);
+                 return ret;
+         }
+diff --git a/tests/tcg/multiarch/linux/linux-sockopt-filter.c b/tests/tcg/multiarch/linux/linux-sockopt-filter.c
+new file mode 100644
+index 00000000000..41fb1c55128
+--- /dev/null
++++ b/tests/tcg/multiarch/linux/linux-sockopt-filter.c
+@@ -0,0 +1,76 @@
++/*
++ * setsockopt(SO_ATTACH_FILTER) must check the whole filter array.
++ *
++ * The array holds sock_fprog.len instructions.  When it ends before that,
++ * at an unmapped page, the kernel fails with EFAULT.  Before looking at the
++ * array, it also rejects an empty one, a NULL one and one longer than
++ * BPF_MAXINSNS with EINVAL.
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++#define _GNU_SOURCE
++#include <assert.h>
++#include <errno.h>
++#include <stdint.h>
++#include <stdlib.h>
++#include <sys/auxv.h>
++#include <sys/mman.h>
++#include <sys/socket.h>
++#include <sys/syscall.h>
++#include <unistd.h>
 +
-     return EXIT_SUCCESS;
++/*
++ * The kernel's <linux/filter.h> is not available to every cross toolchain,
++ * so define what the test needs.
++ */
++#define BPF_RET        0x06
++#define BPF_K          0x00
++#define BPF_MAXINSNS   4096
++
++struct sock_filter {
++    uint16_t code;
++    uint8_t jt;
++    uint8_t jf;
++    uint32_t k;
++};
++
++struct sock_fprog {
++    unsigned short len;
++    struct sock_filter *filter;
++};
++
++static int attach(int fd, struct sock_filter *insn, unsigned short len)
++{
++    struct sock_fprog prog = { .len = len, .filter = insn };
++
++    return syscall(SYS_setsockopt, fd, SOL_SOCKET, SO_ATTACH_FILTER,
++                   &prog, sizeof(prog));
++}
++
++int main(void)
++{
++    long pagesize = getauxval(AT_PAGESZ);
++    char *map = mmap(NULL, 2 * pagesize, PROT_READ | PROT_WRITE,
++                     MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++    struct sock_filter *insn;
++    int fd = socket(AF_UNIX, SOCK_DGRAM, 0);
++
++    assert(map != MAP_FAILED);
++    assert(fd >= 0);
++    assert(mprotect(map + pagesize, pagesize, PROT_NONE) == 0);
++
++    /* The array has room for a single instruction. */
++    insn = (struct sock_filter *)(map + pagesize - sizeof(*insn));
++    *insn = (struct sock_filter){ .code = BPF_RET | BPF_K, .k = 0xffff };
++
++    errno = 0;
++    assert(attach(fd, insn, 1) == 0);
++
++    /* Claiming more instructions than the array holds fails. */
++    errno = 0;
++    assert(attach(fd, insn, 2) == -1 && errno == EFAULT);
++    errno = 0;
++    assert(attach(fd, insn, 64) == -1 && errno == EFAULT);
++
++    return EXIT_SUCCESS;
++}
+diff --git a/tests/tcg/multiarch/meson.build b/tests/tcg/multiarch/meson.build
+index 8f2f57d9ab4..8f3a6ae1ed9 100644
+--- a/tests/tcg/multiarch/meson.build
++++ b/tests/tcg/multiarch/meson.build
+@@ -61,6 +61,7 @@ tests += {
+   multiarch/'linux/linux-shmat-maps.c': {},
+   multiarch/'linux/linux-shmat-null.c': {},
+   multiarch/'linux/linux-sigrtminmax.c': {},
++  multiarch/'linux/linux-sockopt-filter.c': {},
+   multiarch/'linux/linux-test.c': {},
+   multiarch/'linux/test-vma.c': {},
  }
 -- 
 2.53.0
