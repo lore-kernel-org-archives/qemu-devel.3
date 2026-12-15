@@ -1,92 +1,128 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57A5E606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 14:59:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE645606A33D
+	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 15:01:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F3VIUHhL
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Dwd/wTxi;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Nm2aXdrp
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdTzY-0001Br-Nv; Tue, 15 Dec 2026 09:59:01 -0500
+	id 1xdU1p-0003FC-2i; Tue, 15 Dec 2026 10:01:21 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <takano32@gmail.com>)
- id 1xdTzU-00013s-Aa
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 09:58:57 -0500
-Received: from mail-pg1-x52e.google.com ([2607:f8b0:4864:20::52e])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <takano32@gmail.com>)
- id 1xdTzS-0001uZ-5q
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 09:58:55 -0500
-Received: by mail-pg1-x52e.google.com with SMTP id
- 41be03b00d2f7-cc4aa18f9afso406665a12.3
- for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 06:58:53 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xdU1m-0003EM-0t
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 10:01:19 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xdU1j-0008Hs-7y
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 10:01:17 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1797346874;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=6x87CFn26rQLtfIqVelGVNei2wutZenCHY+4c92KrjQ=;
+ b=Dwd/wTxii9mOqiqlxjmL5VWQc2Cby3jwXHVGc89XWDzckmm1Y7dKaG1b/lNrulMveCO+dZ
+ 1cYPWONXZY086FLQLDSzHCubil0RYnCf9cLQzfFIPHQQaCuoJdzRzxhxVEQGqSuVdJ14bR
+ POliUbC4r0YPVQt05T2pzmfeCpCJkW8=
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com
+ [74.125.82.198]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-74-n31yu3UuNb-vSgWqDYvfcg-1; Tue, 15 Dec 2026 15:01:09 +0000
+X-MC-Unique: n31yu3UuNb-vSgWqDYvfcg-1
+X-Mimecast-MFC-AGG-ID: n31yu3UuNb-vSgWqDYvfcg_1797346866
+Received: by mail-dy1-f198.google.com with SMTP id
+ 5a478bee46e88-375bac6bd21so906555eec.0
+ for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 07:01:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797346732; x=1797951532; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=2NS9pi8kq/pnotLqSczNwzF0C2TdpqQD+mqeYPH9fBg=;
- b=F3VIUHhL6tci/H+VO/TqadnEfgy3gY2KgE6zxRD93hGtjTu4ye6/yI7eSrW8gykzoG
- IIluDpgPycFk8AsqsaGXURq0DS6ed/ghPglNCtOQeq9VyAfdtg0+n5/DmdyyxdrZY/Q0
- LCxww8JH4dSqr4u06mncl9qB6ScuU6VUQybiqi5JoVUFHiiI3IOb4uUnCTQSyOgZt3B+
- HHyu5FbOQFbb6x2nrXW9rH7fMUfoAD0PxqoboxXE/dbFKfYSz+TP3N3Nrz5PI08kqC0f
- dgQY+vvgbmPQ1jTLyLckxma83KgnNrpZjDqClDhzxOWkIdRcgfmtvOmrQgFlOMSpWXva
- 3dRg==
+ d=redhat.com; s=google; t=1797346866; x=1797951666; darn=nongnu.org;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=6x87CFn26rQLtfIqVelGVNei2wutZenCHY+4c92KrjQ=;
+ b=Nm2aXdrpsmMOJNg5SGkiuGeCDyY4/dTqhOEuCAXjQKtwDXCqVvsusBEtGPFJvXfXCr
+ VdtBq6l/TQLeYB50/+y8ZQfXcGXGGAfHfeqSVxtDRkA+gKw2QNzo3CHz/ic3eEJaa8mn
+ 15u1WOrCNba7ZU8D38YgM5w0yxTY5hcar8Voi0+grNphQ24e/zVMv+z/7Ezg1mWbV5Jt
+ 0FLNJepztQKfMFr/DF7jqNdzfTsOBjhf0NDhF11TOKJqE9Be2A5S78+brKXbGKjHHCYn
+ /oZXCPomDVVBy6YEbbdRAkAhpYr2xPwNcuO5gYIZ09qQeNCfnHK3F/oLJcQEZjudi6fJ
+ 14xw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797346732; x=1797951532;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=2NS9pi8kq/pnotLqSczNwzF0C2TdpqQD+mqeYPH9fBg=;
- b=oo836zq3zEiQzFYxHyJ6pA4fDcYWyvkjd4N3bXZ3o3skdonhMJwovSxpjCN6dE4v+A
- 5XuL0DEgwXEq2UrHCxmDQiAXThVNZ74COqyWXKeANW+hVkIEl+uxe2fu1lhBNSmf2tVD
- vY6ZAxXVbi/hJ6MxbQMx3TuWTEyw8O3OVwmUhQpqs6IJAvZDaFHioVicxgRqk7xFuV2P
- zxsyCrvsFdzHXT/uGMHykEbgHNl1WHJW8XtGxFQqnXMM3nFS1mxJHIfjbvCeXFyS8Fqi
- U4aZQr95FA9VyhuS9uU4q8busGvA2HCE6Wh41X5TLfIdi5DOqlDYik4lKAQNgaqN5k61
- bTqQ==
-X-Gm-Message-State: AB4q+uFZWQmtviJhyVqHrb5UE0g78mtcAJkzz05WNeZ47kIkZocFT+Iy
- mnjYhBnOCvoTJBdu3dEUydNkCEpjgUc9tVuSWUHHLhhd6qlPosAS59262IORlbHt
-X-Gm-Gg: AZFdTZcmlToLSEAgQvfWcXb8s2YB1SsHgr5bSafIFlyl0Fad8KfFHP4/Z++mR3xbpks
- DRtxfDD31W0ZwSfvS58DVhtyfTXvglX9kVwxnlu2WG58cTq0qis2LeIX33h2qf5Yi3ac37jnb5b
- SA0vsyNj7xWtoe64qEQ0iYoe+vCuqH79rl3Q3GjRD/eBACVwoEtiQu0eZyUAIU70rkXV9wjTG2r
- pNF4MEfjBK+6B5MxiekoJO19wXA3eC50YD0QYEyCRInjnafJHjRb2rL+vlPti1NTd19ZOV/rQGQ
- +CrqrdhSD3uJAVWNDka3+gAormj+9OE3BAbTWV6gOWhBrIIdmMddsGRUkexN/oZms6GIhzmfsDr
- /aiV9tT4EuKB0A4Ns9bqUkxWRqLd4HpBtLrdm7VnGc+phBEOTy6DCWOdjayKisLYjcZ+PEajRu2
- mNTlIOZ6olVa/oym6LUUVgnYTiOmOogkW/4MMrWfs3MoWHrutjQ5VFUdEHSSCJNuDJ6/NPqw3rs
- A7KvyK7KJ9j7hcgImkqkCJ82ZzZYpgZyMe8kTNl/EQuqraq4WgmKwKmoC99UJRRD6BCclJ3Jco3
- ImTnGl2ERYhe1ko7JGJkuSk71UPCkbH//HZVcRDeSg==
-X-Received: by 2002:a05:6a20:a124:b0:3e0:d038:eb22 with SMTP id
- adf61e73a8af0-42340b2475bmr9219397637.17.1797346732163; 
- Tue, 15 Dec 2026 06:58:52 -0800 (PST)
-Received: from a1-free ([2603:c021:8021:f000:0:1865:8c38:18fc])
+ d=1e100.net; s=20260707; t=1797346866; x=1797951666;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=6x87CFn26rQLtfIqVelGVNei2wutZenCHY+4c92KrjQ=;
+ b=0LMgzcpMlgT0a/WWiCw0nfe9mqP+sq29jNxXdI9Qb3pSMnRLBdcpm+WbgdgezQfEr4
+ sDfZey0884hry8zcGThGMxOvOXLnjADYfLnrP6A+yku83TpHPRdO59I0kO8yJ6+TmurS
+ ElBfR2+Mp1+sjJsQ/pG6nCRtLcPuos3XKo220NW1y27DYgZPoWBpCOdxZ3hHI6Gtavuq
+ MVHm6IHR9We9dDdz7qW+7sZ+3YkOvW2ZkIMKJHOx0WYFkSnaIczH+24OE76w4D/W6fik
+ KR6LSrriJ0SJaJXn34aoZmMQ9fBTnOYQS5d5D/H/0dl6TYwdCqwJxroZHa1WXrm9BSjD
+ zdjw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFgcaW53cAqhJZ+zVeKz74KpOqiLwhfQcOF9tGkYSVUH+76wVJ9rwGsj/QWZBsZqFbHvEJ6RWLJ9LlJ@nongnu.org
+X-Gm-Message-State: AB4q+uFhP16Xmp4VJiaKFKAhZZikEd25uaiy7tsQmVUOsohmNkYUN7sC
+ iP2bgDvEtvm3UdBMsmwFPDZ1SXQSx6aEaoraTq9VGB5sC786jmW0umn89AFUckfuDEStxK3KfhP
+ uXTEsoWf5x5MfpyF0NKbx5XJmkITC0GZ/g2G4HeQxjW/i38GYoTQXWN5T
+X-Gm-Gg: AZFdTZe4Yos1vgvl9GkkdotbfiX33Gr4NeS29eDSd/UpgJLXndCpcT7E69Ml8MTunmm
+ 0N3pK2cGAHCAvN8Eh7dmOLPSwYF2MJBQ6UiAqrJTfDLWf9H3Au7S01ESFBpg6CEBjmxyR8joKAO
+ 2Y7KPIALPqtputfTIAn0tppBTHzsfJDR4Dz+RnXCmONr9QLTki8UKSCCt6EalRJMLLm+Wztg1hs
+ D/M3WTx1S0gbms/LqAklaDrmYf3F1fBNWkm+MJkwuuL7WlY6O+O2ga831ZIQS33jc6/QLBNhl2o
+ /yhumpebVf+QsNWCHMk2PYjEdf64c9HMOcTUPusNem7strGEPzOy2CL84/arV9lU7M5UHMre5zv
+ atLdqmS+EPAaVGWqZjaK7j0Fnhp55CMK2m28+b9o29Qw3hkbDQlNtPPT9
+X-Received: by 2002:a05:7300:da12:b0:389:f4b7:eb47 with SMTP id
+ 5a478bee46e88-38a3eca21admr2349491eec.16.1797346865716; 
+ Tue, 15 Dec 2026 07:01:05 -0800 (PST)
+X-Received: by 2002:a05:7300:da12:b0:389:f4b7:eb47 with SMTP id
+ 5a478bee46e88-38a3eca21admr2349452eec.16.1797346865083; 
+ Tue, 15 Dec 2026 07:01:05 -0800 (PST)
+Received: from localhost ([2605:8d80:6a22:5fe0:29f5:f68d:248f:c211])
  by smtp.gmail.com with ESMTPSA id
- 41be03b00d2f7-ce3c8436150sm2095836a12.9.2026.12.15.06.58.50
+ 5a478bee46e88-38a419ffe03sm5569672eec.13.2026.12.15.07.01.04
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 06:58:51 -0800 (PST)
-From: TAKANO Mitsuhiro <takano32@gmail.com>
-To: qemu-devel@nongnu.org
-Cc: TAKANO Mitsuhiro <takano32@gmail.com>, Laurent Vivier <laurent@vivier.eu>,
- Helge Deller <deller@gmx.de>,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>
-Subject: [PATCH] linux-user: convert si_signo in target_to_host_siginfo()
-Date: Tue, 15 Dec 2026 14:58:48 +0000
-Message-ID: <20261215145848.1174178-1-takano32@gmail.com>
-X-Mailer: git-send-email 2.53.0
+ Tue, 15 Dec 2026 07:01:04 -0800 (PST)
+Date: Tue, 15 Dec 2026 10:01:02 -0500
+From: Peter Xu <peterx@redhat.com>
+To: "Maciej S. Szmigiero" <mail@maciej.szmigiero.name>
+Cc: Avihai Horon <avihaih@nvidia.com>, Alex Williamson <alex@shazbot.org>,
+ =?utf-8?Q?C=C3=A9dric?= Le Goater <clg@redhat.com>,
+ Fabiano Rosas <farosas@suse.de>, Paolo Bonzini <pbonzini@redhat.com>,
+ Peter Maydell <peter.maydell@linaro.org>,
+ Glenn Miles <milesg@linux.ibm.com>, Gautam Menghani <gautam@linux.ibm.com>,
+ Nicholas Piggin <npiggin@gmail.com>,
+ Harsh Prateek Bora <harshpb@linux.ibm.com>,
+ Amit Machhiwal <amachhiw@linux.ibm.com>, qemu-arm@nongnu.org,
+ qemu-ppc@nongnu.org, qemu-devel@nongnu.org,
+ Narayana Murty N <nnmlinux@linux.ibm.com>,
+ Stefan Hajnoczi <stefanha@redhat.com>
+Subject: Re: [PATCH v2 07/13] runstate: Start/stop interrupt controllers
+ before/after ordinary devices
+Message-ID: <ayFWLittVsRrMQhy@zhexu-thinkpadt14gen5.rmtcaon.csb>
+References: <cover.1792758435.git.maciej.szmigiero@oracle.com>
+ <eeedb2ec3c595fb060884d24733a0a4379322178.1792758436.git.maciej.szmigiero@oracle.com>
+ <axh11OnR5RiLjPky@zhexu-thinkpadt14gen5.rmtcaon.csb>
+ <6c2fbd20-7631-4780-92ba-f34b1fc37b49@maciej.szmigiero.name>
+ <ayBUFcXusABEyP6X@zhexu-thinkpadt14gen5.rmtcaon.csb>
+ <590391b6-a17a-4786-8180-d6f21c28950c@nvidia.com>
+ <960a1570-54ac-4a83-a751-35b18f520794@maciej.szmigiero.name>
+ <ayE4TG5YLDsm96Mo@zhexu-thinkpadt14gen5.rmtcaon.csb>
+ <2828fb7a-23b5-434c-bb00-10daa4e8935e@maciej.szmigiero.name>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::52e;
- envelope-from=takano32@gmail.com; helo=mail-pg1-x52e.google.com
-X-Spam_score_int: -17
-X-Spam_score: -1.8
-X-Spam_bar: -
-X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <2828fb7a-23b5-434c-bb00-10daa4e8935e@maciej.szmigiero.name>
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=peterx@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -42
+X-Spam_score: -4.3
+X-Spam_bar: ----
+X-Spam_report: (-4.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.523,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -98,158 +134,30 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-pidfd_send_signal() converts the signal argument but
-target_to_host_siginfo() copies the guest's si_signo as is.  On targets
-whose signal numbers differ from the host's (RT signals, MIPS) the
-kernel finds sig != si_signo and fails with EINVAL before delivering the
-signal.
+On Tue, Dec 15, 2026 at 03:47:41PM +0100, Maciej S. Szmigiero wrote:
+> The new code is doing the actual state change by calling the old
+> vfio_vmstate_change_prepare() and vfio_vmstate_change() VM state change handlers
+> anyway so if prepare_cb() was kept implementing the old way in VFIO is just
+> matter of registering these two VM state change handlers via
+> qdev_add_vm_change_state_handler() as the old code did.
+> So it shouldn't be a maintenance burden.
 
-Convert si_signo in target_to_host_siginfo().  rt_sigqueueinfo() and
-rt_tgsigqueueinfo() are unaffected: the kernel overwrites si_signo for
-them.
+I think it's better if possible to replace prepare_cb() with the new API,
+so prepare_cb() is not needed anymore.
 
-Fixes: cc054c6f139c ("linux-user: Add pidfd_open(), pidfd_send_signal() and pidfd_getfd() syscalls")
-AI-used-for: code, tests
-Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
----
- linux-user/signal.c                           |  8 +-
- .../tcg/multiarch/linux/linux-pidfd-siginfo.c | 80 +++++++++++++++++++
- tests/tcg/multiarch/meson.build               |  1 +
- 3 files changed, 87 insertions(+), 2 deletions(-)
- create mode 100644 tests/tcg/multiarch/linux/linux-pidfd-siginfo.c
+IMO maintaining both prepare_cb() and the current priority (or depth) is an
+existing burden on its own; it's not obvious how they correlates in the
+current code base.
 
-diff --git a/linux-user/signal.c b/linux-user/signal.c
-index cabcc2bb288..247f5fd363d 100644
---- a/linux-user/signal.c
-+++ b/linux-user/signal.c
-@@ -488,12 +488,16 @@ void host_to_target_siginfo(target_siginfo_t *tinfo, const siginfo_t *info)
- /* XXX: find a solution for 64 bit (additional malloced data is needed) */
- void target_to_host_siginfo(siginfo_t *info, const target_siginfo_t *tinfo)
- {
--    /* This conversion is used only for the rt_sigqueueinfo syscall,
--     * and so we know that the _rt fields are the valid ones.
-+    /*
-+     * This conversion is used for the rt_sigqueueinfo, rt_tgsigqueueinfo
-+     * and pidfd_send_signal syscalls, and so we know that the _rt fields
-+     * are the valid ones.  The first two let the kernel overwrite si_signo,
-+     * but pidfd_send_signal requires it to match the signal argument.
-      */
-     abi_ulong sival_ptr;
- 
-     __get_user(info->si_signo, &tinfo->si_signo);
-+    info->si_signo = target_to_host_signal(info->si_signo);
-     __get_user(info->si_errno, &tinfo->si_errno);
-     __get_user(info->si_code, &tinfo->si_code);
-     __get_user(info->si_pid, &tinfo->_sifields._rt._pid);
-diff --git a/tests/tcg/multiarch/linux/linux-pidfd-siginfo.c b/tests/tcg/multiarch/linux/linux-pidfd-siginfo.c
-new file mode 100644
-index 00000000000..4a317f8c4d0
---- /dev/null
-+++ b/tests/tcg/multiarch/linux/linux-pidfd-siginfo.c
-@@ -0,0 +1,80 @@
-+/*
-+ * pidfd_send_signal() with a siginfo must accept the guest signal numbers.
-+ *
-+ * The kernel rejects the call with EINVAL unless si_signo matches the signal
-+ * number, so the siginfo has to carry the host number of a signal that QEMU
-+ * renumbers, such as SIGRTMIN, just like the signal argument does.  A
-+ * si_signo that differs from the signal must still be rejected.
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+#define _GNU_SOURCE
-+#include <assert.h>
-+#include <errno.h>
-+#include <signal.h>
-+#include <stdio.h>
-+#include <string.h>
-+#include <sys/syscall.h>
-+#include <time.h>
-+#include <unistd.h>
-+
-+#if defined(SYS_pidfd_open) && defined(SYS_pidfd_send_signal)
-+
-+static int send_signal(int pidfd, int sig, int si_signo)
-+{
-+    siginfo_t si;
-+
-+    memset(&si, 0, sizeof(si));
-+    si.si_signo = si_signo;
-+    si.si_code = SI_QUEUE;
-+    si.si_value.sival_int = 42;
-+    return syscall(SYS_pidfd_send_signal, pidfd, sig, &si, 0);
-+}
-+
-+static void check_delivery(int pidfd, int sig)
-+{
-+    sigset_t set;
-+    siginfo_t si;
-+    struct timespec none = { 0, 0 };
-+
-+    sigemptyset(&set);
-+    sigaddset(&set, sig);
-+    assert(sigprocmask(SIG_BLOCK, &set, NULL) == 0);
-+
-+    assert(send_signal(pidfd, sig, sig) == 0);
-+
-+    /* The signal is already pending, so no time needs to pass. */
-+    memset(&si, 0, sizeof(si));
-+    assert(sigtimedwait(&set, &si, &none) == sig);
-+    assert(si.si_signo == sig);
-+    assert(si.si_code == SI_QUEUE);
-+    assert(si.si_value.sival_int == 42);
-+}
-+
-+int main(void)
-+{
-+    int pidfd = syscall(SYS_pidfd_open, getpid(), 0);
-+
-+    if (pidfd < 0) {
-+        /* Too old a kernel, or pidfds are not available. */
-+        printf("pidfd_open: %s, skipping\n", strerror(errno));
-+        return 0;
-+    }
-+
-+    check_delivery(pidfd, SIGUSR1);
-+    check_delivery(pidfd, SIGRTMIN);
-+
-+    /* A siginfo that names another signal is still an error. */
-+    errno = 0;
-+    assert(send_signal(pidfd, SIGUSR1, SIGUSR2) == -1 && errno == EINVAL);
-+    return 0;
-+}
-+
-+#else
-+
-+int main(void)
-+{
-+    return 0;
-+}
-+
-+#endif
-diff --git a/tests/tcg/multiarch/meson.build b/tests/tcg/multiarch/meson.build
-index 8f2f57d9ab4..ba68a12d1ff 100644
---- a/tests/tcg/multiarch/meson.build
-+++ b/tests/tcg/multiarch/meson.build
-@@ -58,6 +58,7 @@ tests += {
- tests += {
-   multiarch/'linux/linux-madvise.c': {},
-   multiarch/'linux/linux-null-buffer.c': {},
-+  multiarch/'linux/linux-pidfd-siginfo.c': {},
-   multiarch/'linux/linux-shmat-maps.c': {},
-   multiarch/'linux/linux-shmat-null.c': {},
-   multiarch/'linux/linux-sigrtminmax.c': {},
+Thanks,
 
-base-commit: 20c0565dea3cafee2ac9f1e9e28b4ee2b1df7746
 -- 
-2.53.0
-
+Peter Xu
 
