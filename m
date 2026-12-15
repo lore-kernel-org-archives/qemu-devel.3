@@ -1,81 +1,81 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45788606A31D
-	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 19:42:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 223E8606A322
+	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 19:42:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=cVjDI5zk
+	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=bCLj7Bsh
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdYNM-0006IV-JE; Tue, 15 Dec 2026 14:39:52 -0500
+	id 1xdYNM-0006IK-Ch; Tue, 15 Dec 2026 14:39:52 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
- id 1xdYNJ-0006Fy-Fu
+ id 1xdYNJ-0006FX-6I
  for qemu-devel@nongnu.org; Tue, 15 Dec 2026 14:39:49 -0500
-Received: from mail-oi1-x233.google.com ([2607:f8b0:4864:20::233])
+Received: from mail-oi1-x22d.google.com ([2607:f8b0:4864:20::22d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
- id 1xdYNH-0007sU-56
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 14:39:49 -0500
-Received: by mail-oi1-x233.google.com with SMTP id
- 5614622812f47-4b28d7c729fso732997b6e.0
- for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 11:39:46 -0800 (PST)
+ id 1xdYNF-0007rd-Bi
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 14:39:48 -0500
+Received: by mail-oi1-x22d.google.com with SMTP id
+ 5614622812f47-4c5d8c7f326so456509b6e.1
+ for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 11:39:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=tenstorrent.com; s=google; t=1797363586; x=1797968386; darn=nongnu.org;
+ d=tenstorrent.com; s=google; t=1797363584; x=1797968384; darn=nongnu.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=gj75SdF+uBT/1TPwE7mnD+iwHI+IjR8wmbptReOolYA=;
- b=cVjDI5zkTlWHaKWOzqxiPP68VUpr/rsM8sfY2wNv3itsHlbSMzNFlGqiiw0YLWCNcF
- /cKyEu3cEPMOxypKMWYCvtpeKgzIP8+yhXWMr5Fp9rioAaHBo8hRj7nuSz7ShN8az6h3
- 78uBLEvvsVHPbxHWCacwBLNZF/ioHYb4lO7x6hPsGUhWLc+YaK/Gyg10sqtJEuufYPOi
- uBdFdwhbnh1Qg6dQGIFM05ylu4jlzh5xIVIcDYjeroCJE6rfd13uNyo5MxI0Ladm0a7w
- upxNHZIJ+DqC94UB904U4t4+p7+w7KxDhdIB/728vwFQqZI9etoz2L31lvvPfq0uSV9c
- ch7Q==
+ bh=5YiI4kN1v7zjNEo9W3IAE3T5nXPrhCcidSDMkRBsEXk=;
+ b=bCLj7BshoRo9egFH3dUcDAR12Nt+ggr/b7rrcX8e3QpyzUC/6pZnvPiuSK6HHeK3Yt
+ IzaYnPiEvAz7GfY+0jLqOofWsuDQ2LSmojBzAa9FslBd/xbrJMOoxGptP7OQEVNoHIB5
+ gs+QHHs6SHW4aP7buhaTn1wGwztfF9AqBsGC51bnO8ySgBOGr4HFVsIPmxJYyPhmYIu6
+ zwlWoW64ggCrV2X1F7+EUAvCh5q+v9ZB3b1fc3QhvV7d8AJ9lzUUY5NCmb+dtJNKLQ6W
+ EeodRLM7idfvCK61VX4k6NujE4TBs4EQBsTaiAnIpn+SXO/ywe1btOlDFx7CrM3q0FpW
+ QYOA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797363586; x=1797968386;
+ d=1e100.net; s=20260707; t=1797363584; x=1797968384;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=gj75SdF+uBT/1TPwE7mnD+iwHI+IjR8wmbptReOolYA=;
- b=dVzwsKVKHclVDc5IcN+KMw8eRwA1tawBvrDG54F3GLqQOM2CdyNAhkkeusCCQknxBH
- NFO0MscPWLvqKIwZxE5aTjOhj8NJHzBywRmzxqrCnUi9w7ENQ/aTW1lB2WrjWDAP7IXx
- oFl10e7MiVo+IYulzTf81HQRt8IUo9lQUsx247BeU7hcebbe+z9TmlFNLXNSdBJlKkEn
- AefteRWhHOuhTBbYnaZ9I+a+k87YNMYP7sHtCoVI9idBvY7Qr3YLdzhUZx68IYU0O7yf
- IzRDWok8LezGUCIaz1RZNIT3naqFaEmfdlbCUnDQ904mHWcseu8Zi5e+nUzirnIqjbDS
- MlzQ==
-X-Gm-Message-State: AB4q+uEL+AQSCugjbzetKbgyxM3ponMQludulkzTvF/SoLJJ/XeCzxM/
- ibu0vIE5Q+wTgLV08sfguWKYvhxNiU5IdWQVwTddjFElNY7nIrnNSUMqrSS2kZLNxYw=
-X-Gm-Gg: AZFdTZdthnWww30I69YkQvmbWm4HXT7FLJReBsDjv+KuqZj6I30U6IuMts3OWe6397R
- jSw5GINPakGgTxeSRJFckEU9GPDVX5N8gFX1RHWoulJ80TiERwzZc3Zyfs25dx2zhKWP1fmCrXX
- +frVufvObmG70S0TzOORmhdbX+R93/GnAH0sCrpjKre8W8VJ3xB+dg8j7NtvTAj28AQALE12QGx
- 90BNjGgYBoYxmwYzvbOgOMrFuIPZ64zzuUG51zfQV7rq47sNIrrYt1zGgD67FHduC348SHDNqFi
- wQKm3H95IuCb0022QrODtSAvbF8xKYnBHL7bDj1seOLgi8dhYZSJIyo/kuD2WjCaToNG7hpfcB1
- JLwUAOgra2lT9QwAjnLJ8b92LArZMsCB/+GJHtgqOXqcGMIW/6tGa2bVg63ErlPoP5EUofVgWLX
- UWiwYouLpy2trRRb2F5laIh88+nqc6eDXZKxcpfwY/A/y+Gdjcqr4YJANr6ZCyFbHEOqGwxfMk5
- zKs4jFNmiho56kqFzD4F7uh/FJkwTdoS6HMhAIN6bw7M5i7AQRc0BaULLq597UWVbj5vf0o2bGz
- 4vqT1/NXnQsx6dYccH6T+IFOkCUk5rtMIXjfIImLEwNdGuNsQbkfvISkLdH/PTYN1NgRCtIQGds
- zGsB3pAOoEhuGXBW4M6Z3e3AR
-X-Received: by 2002:a05:6808:4f4e:b0:57e:8312:4dc1 with SMTP id
- 5614622812f47-581d985566emr595992b6e.25.1797363585928; 
- Tue, 15 Dec 2026 11:39:45 -0800 (PST)
+ bh=5YiI4kN1v7zjNEo9W3IAE3T5nXPrhCcidSDMkRBsEXk=;
+ b=Le4fs1uq8pD+TaKZKNMebdkVZZIawBn2hxwutgf+ZD108T5MdvudMVckLMYfUrV7Bw
+ or66agbhregQAJ5Kpzm+YRuNaJ/WOoto85ntIKXSvmj83vlwhTDMggSiPe2hriAcpVeO
+ fN1+znJb+3OId0a+ma82VXf8DnEN6qI5uDRMokiG73tVmNWnpbZcnrn8g5sWNA9hQgxe
+ I0SfgNeNapNWlVXxmMtcsHteAlX5n91tQBcvXjpqis8b7QTHKG6tpWuc4RT/GDmxf/g8
+ rgkci35A/abyDjl2bw4bk/lvWbcSSzCs4j22s76UTXf598KdvyEgnsTcLDm9qPvHfSGK
+ hPEA==
+X-Gm-Message-State: AB4q+uEQXK3r9/Dc9yZUYpKzNNEKdWCOXMXKxSswW+tAXDWPA/jQpcvA
+ 1TSD5K4kOK9wgJzZbPKLIWYFE5qyosFVM5qTv9G1WvVkhphJs2/95mcCgwCb7yD7tg0=
+X-Gm-Gg: AZFdTZdxKB/lltgjWDXUMy+8mzxSGyvOd9uHeISuWhF45rfY1/R7aaKtnCqZzWjbq+H
+ g2PC+w/WUp6d8nny52JX/sXDweCxmHWBMqko17tHYxANAhRpboe1o1zlM4H9iy1/RoUOacYtoxJ
+ jdTdSzsDJqxKdoMFfquKIwQq2ZA07UIjAqzlu7kVLJPn7fTTG0ubErXBQUBIV3kIwQ3j+ekL07n
+ grOgVYJpfovFZ3Y737Zq+SR+YKi1dlqLIU4tFEJZi8tYZhPBShCtWWoXhUju18pi1FLoRUsqr3o
+ /ELj03x496lLwFyNL2v4Jj85oVNPRUR3JgLh4toUlr1b4yjgMPbXketW/rGeyO269jCu3XT1nn3
+ g6I5OKWzW1xjFPArExI43UtUJK5KPEz8PNxw8tVlDiUEdzDuogvcdq6cCHik69INwWLKv3u7kqF
+ i5zOMDcLH+ZGeV7IUwMmEE929Wwi25YrDzLAnZPHXjQEgGzhbr8EQoDkAv4opMHLetNtQZbJ6cV
+ VSKPtiR5s0Uk8ZXOlhrTiml8JjubjBFNldO89qMe3JOta1MyFzrpv+3tP8Ib6TucocO48u3eiSI
+ tXWBgJRtcjzBpzTZlV0gyO4yIJzU0VV+FKYQYRZw2RSnX75szDeQEg+bCdZcJQRZPScWDEAw4ym
+ kUwg=
+X-Received: by 2002:a05:6808:1508:b0:567:f627:67eb with SMTP id
+ 5614622812f47-581e564a28dmr662960b6e.25.1797363584168; 
+ Tue, 15 Dec 2026 11:39:44 -0800 (PST)
 Received: from [10.200.24.109] ([12.55.13.134])
  by smtp.gmail.com with ESMTPSA id
- 5614622812f47-58043a11495sm2006273b6e.1.2026.12.15.11.39.45
+ 5614622812f47-58043a11495sm2006273b6e.1.2026.12.15.11.39.43
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 11:39:45 -0800 (PST)
+ Tue, 15 Dec 2026 11:39:43 -0800 (PST)
 From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
-Date: Tue, 15 Dec 2026 13:39:35 -0600
-Subject: [PATCH 14/17] hw/pci-host/designware: Support controllers that are
- behind an iommu
+Date: Tue, 15 Dec 2026 13:39:33 -0600
+Subject: [PATCH 12/17] hw/pci-host/designware: Move atu register handling
+ to separate function
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-asrinivasan-designware_pcie_fixes-v1-14-835d3802030d@oss.tenstorrent.com>
+Message-Id: <20261215-asrinivasan-designware_pcie_fixes-v1-12-835d3802030d@oss.tenstorrent.com>
 References: <20261215-asrinivasan-designware_pcie_fixes-v1-0-835d3802030d@oss.tenstorrent.com>
 In-Reply-To: <20261215-asrinivasan-designware_pcie_fixes-v1-0-835d3802030d@oss.tenstorrent.com>
 To: qemu-devel@nongnu.org
@@ -84,8 +84,8 @@ Cc: Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org,
  "Michael S. Tsirkin" <mst@redhat.com>, 
  Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
 X-Mailer: b4 0.15.1
-Received-SPF: pass client-ip=2607:f8b0:4864:20::233;
- envelope-from=asrinivasan@tenstorrent.com; helo=mail-oi1-x233.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::22d;
+ envelope-from=asrinivasan@tenstorrent.com; helo=mail-oi1-x22d.google.com
 X-Spam_score_int: -19
 X-Spam_score: -2.0
 X-Spam_bar: --
@@ -110,66 +110,179 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add an option to allow disabling the Designware controller model from
-registering it's iommu_ops function for the pcie bus. This allows
-another iommu on the system (e.g RISC-V IOMMU, ARM SMMU) to register
-its own iommu_ops for the PCIe bus and handle address translation.
-
-Note that this bypasses the inbound iATU rules that are setup in the
-controller, and the integrated MSI receiver's registers are also
-inaccessible to endpoints. This isn't an issue though as most systems
-with an IOMMU don't use the inbuilt MSI receiver and rely on some other
-component in the system to handle MSIs (RISC-V IMSIC, ARM GIC).
+Move the ATU register read/write handling into separate helper functions
+so that they can be referenced in the ATU region ops.
 
 Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
 ---
- hw/pci-host/designware.c         | 12 ++++++++----
- include/hw/pci-host/designware.h |  2 ++
- 2 files changed, 10 insertions(+), 4 deletions(-)
+ hw/pci-host/designware.c | 121 ++++++++++++++++++++++++++++++++---------------
+ 1 file changed, 82 insertions(+), 39 deletions(-)
 
 diff --git a/hw/pci-host/designware.c b/hw/pci-host/designware.c
-index 4f3fd688d5..2490dd9455 100644
+index f49994dd8b..e613c1afa0 100644
 --- a/hw/pci-host/designware.c
 +++ b/hw/pci-host/designware.c
-@@ -947,10 +947,12 @@ static void designware_pcie_host_realize(DeviceState *dev, Error **errp)
-                                         &s->pci.address_space_root_default,
-                                         -10);
- 
--    address_space_init(&s->pci.address_space,
--                       &s->pci.address_space_root,
--                       "pcie-bus-address-space");
--    pci_setup_iommu(pci->bus, &designware_iommu_ops, s);
-+    if (!s->behind_iommu) {
-+        address_space_init(&s->pci.address_space,
-+                           &s->pci.address_space_root,
-+                           "pcie-bus-address-space");
-+        pci_setup_iommu(pci->bus, &designware_iommu_ops, s);
-+    }
- 
-     qdev_realize(DEVICE(&s->root), BUS(pci->bus), &error_fatal);
+@@ -142,6 +142,43 @@ designware_pcie_root_get_current_viewport(DesignwarePCIERoot *root)
+     return &root->viewports[dir][idx];
  }
-@@ -974,6 +976,8 @@ static const Property designware_pcie_host_properties[] = {
-     DEFINE_PROP_UINT8("atu-addr-bits", DesignwarePCIEHost, atu_addr_bits, 32),
-     DEFINE_PROP_UINT32("domain", DesignwarePCIEHost, domain, 0),
-     DEFINE_PROP_BOOL("unrolled-iatu", DesignwarePCIEHost, unrolled_iatu, false),
-+    DEFINE_PROP_BOOL("behind-iommu", DesignwarePCIEHost,
-+                     behind_iommu, false),
- };
  
- static void designware_pcie_host_class_init(ObjectClass *klass,
-diff --git a/include/hw/pci-host/designware.h b/include/hw/pci-host/designware.h
-index b461c8fb27..0eab410122 100644
---- a/include/hw/pci-host/designware.h
-+++ b/include/hw/pci-host/designware.h
-@@ -110,6 +110,8 @@ struct DesignwarePCIEHost {
-     char bus_path[16]; /* root-bus path "%04x:00" derived from domain */
- 
-     bool unrolled_iatu;
++static uint32_t
++designware_pcie_atu_read_helper(DesignwarePCIEViewport *viewport,
++                                                hwaddr address)
++{
++    uint32_t val = 0;
 +
-+    bool behind_iommu;
- };
++    switch (address) {
++    case DESIGNWARE_PCIE_ATU_LOWER_BASE:
++    case DESIGNWARE_PCIE_ATU_UPPER_BASE:
++        val = extract64(viewport->base,
++                        address == DESIGNWARE_PCIE_ATU_LOWER_BASE ? 0 : 32, 32);
++        break;
++
++    case DESIGNWARE_PCIE_ATU_LOWER_TARGET:
++    case DESIGNWARE_PCIE_ATU_UPPER_TARGET:
++        val = extract64(viewport->target,
++                        address == DESIGNWARE_PCIE_ATU_LOWER_TARGET ? 0 : 32,
++                        32);
++        break;
++
++    case DESIGNWARE_PCIE_ATU_LIMIT:
++    case DESIGNWARE_PCIE_ATU_UPPER_LIMIT:
++        val = extract64(viewport->limit,
++                        address == DESIGNWARE_PCIE_ATU_LIMIT ? 0 : 32,
++                        32);
++        break;
++
++    case DESIGNWARE_PCIE_ATU_CR1:
++    case DESIGNWARE_PCIE_ATU_CR2:
++        val = viewport->cr[(address - DESIGNWARE_PCIE_ATU_CR1) /
++                           sizeof(uint32_t)];
++        break;
++    }
++
++    return val;
++}
++
+ static uint32_t
+ designware_pcie_root_config_read(PCIDevice *d, uint32_t address, int len)
+ {
+@@ -203,28 +240,13 @@ designware_pcie_root_config_read(PCIDevice *d, uint32_t address, int len)
  
- #endif /* DESIGNWARE_H */
+     case DESIGNWARE_PCIE_ATU_LOWER_BASE:
+     case DESIGNWARE_PCIE_ATU_UPPER_BASE:
+-        val = extract64(viewport->base,
+-                        address == DESIGNWARE_PCIE_ATU_LOWER_BASE ? 0 : 32, 32);
+-        break;
+-
+     case DESIGNWARE_PCIE_ATU_LOWER_TARGET:
+     case DESIGNWARE_PCIE_ATU_UPPER_TARGET:
+-        val = extract64(viewport->target,
+-                        address == DESIGNWARE_PCIE_ATU_LOWER_TARGET ? 0 : 32,
+-                        32);
+-        break;
+-
+     case DESIGNWARE_PCIE_ATU_LIMIT:
+     case DESIGNWARE_PCIE_ATU_UPPER_LIMIT:
+-        val = extract64(viewport->limit,
+-                        address == DESIGNWARE_PCIE_ATU_LIMIT ? 0 : 32,
+-                        32);
+-        break;
+-
+     case DESIGNWARE_PCIE_ATU_CR1:
+     case DESIGNWARE_PCIE_ATU_CR2:
+-        val = viewport->cr[(address - DESIGNWARE_PCIE_ATU_CR1) /
+-                           sizeof(uint32_t)];
++        val = designware_pcie_atu_read_helper(viewport, address);
+         break;
+ 
+     default:
+@@ -348,6 +370,49 @@ static void designware_pcie_update_viewport(DesignwarePCIERoot *root,
+     memory_region_set_enabled(current, enabled);
+ }
+ 
++static void designware_pcie_atu_write_helper(DesignwarePCIERoot *root,
++                                             DesignwarePCIEViewport *viewport,
++                                             hwaddr address, uint64_t val)
++{
++    DesignwarePCIEHost *host = designware_pcie_root_to_host(root);
++
++    switch (address) {
++    case DESIGNWARE_PCIE_ATU_LOWER_BASE:
++    case DESIGNWARE_PCIE_ATU_UPPER_BASE:
++        viewport->base = deposit64(viewport->base,
++                                   address == DESIGNWARE_PCIE_ATU_LOWER_BASE
++                                   ? 0 : 32, 32, val);
++    break;
++
++    case DESIGNWARE_PCIE_ATU_LOWER_TARGET:
++    case DESIGNWARE_PCIE_ATU_UPPER_TARGET:
++        viewport->target = deposit64(viewport->target,
++                                     address == DESIGNWARE_PCIE_ATU_LOWER_TARGET
++                                     ? 0 : 32, 32, val);
++    break;
++
++    case DESIGNWARE_PCIE_ATU_LIMIT:
++        viewport->limit = deposit64(viewport->limit, 0, 32, val);
++    break;
++
++    case DESIGNWARE_PCIE_ATU_UPPER_LIMIT:
++        /* Hardware automatically zeros bits > (atu_addr_bits - 32) */
++        val &= host->atu_addr_bits > 32 ?
++               MAKE_64BIT_MASK(0, host->atu_addr_bits - 32) : 0;
++        viewport->limit = deposit64(viewport->limit, 32, 32, val);
++        break;
++    case DESIGNWARE_PCIE_ATU_CR1:
++        viewport->cr[0] = val;
++        break;
++    case DESIGNWARE_PCIE_ATU_CR2:
++        viewport->cr[1] = val;
++        designware_pcie_update_viewport(root, viewport);
++        break;
++    }
++
++    return;
++}
++
+ static void designware_pcie_root_config_write(PCIDevice *d, uint32_t address,
+                                               uint32_t val, int len)
+ {
+@@ -395,35 +460,13 @@ static void designware_pcie_root_config_write(PCIDevice *d, uint32_t address,
+ 
+     case DESIGNWARE_PCIE_ATU_LOWER_BASE:
+     case DESIGNWARE_PCIE_ATU_UPPER_BASE:
+-        viewport->base = deposit64(viewport->base,
+-                                   address == DESIGNWARE_PCIE_ATU_LOWER_BASE
+-                                   ? 0 : 32, 32, val);
+-        break;
+-
+     case DESIGNWARE_PCIE_ATU_LOWER_TARGET:
+     case DESIGNWARE_PCIE_ATU_UPPER_TARGET:
+-        viewport->target = deposit64(viewport->target,
+-                                     address == DESIGNWARE_PCIE_ATU_LOWER_TARGET
+-                                     ? 0 : 32, 32, val);
+-        break;
+-
+     case DESIGNWARE_PCIE_ATU_LIMIT:
+-        viewport->limit = deposit64(viewport->limit, 0, 32, val);
+-        break;
+-
+     case DESIGNWARE_PCIE_ATU_UPPER_LIMIT:
+-        /* Hardware automatically zeros bits > (atu_addr_bits - 32) */
+-        val &= host->atu_addr_bits > 32 ?
+-               MAKE_64BIT_MASK(0, host->atu_addr_bits - 32) : 0;
+-        viewport->limit = deposit64(viewport->limit, 32, 32, val);
+-        break;
+-
+     case DESIGNWARE_PCIE_ATU_CR1:
+-        viewport->cr[0] = val;
+-        break;
+     case DESIGNWARE_PCIE_ATU_CR2:
+-        viewport->cr[1] = val;
+-        designware_pcie_update_viewport(root, viewport);
++        designware_pcie_atu_write_helper(root, viewport, address, val);
+         break;
+ 
+     default:
 
 -- 
 2.43.0
