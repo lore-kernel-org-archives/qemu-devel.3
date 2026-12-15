@@ -1,81 +1,81 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0597606A31D
-	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 23:21:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 594C4606A321
+	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 23:21:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q0jXE9Qa
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SMQzLETL
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdbom-0006yl-RW; Tue, 15 Dec 2026 18:20:24 -0500
+	id 1xdbon-00070Y-6v; Tue, 15 Dec 2026 18:20:25 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mattst88@gmail.com>)
- id 1xdbof-0006tL-4a
+ id 1xdbog-0006ti-8M
  for qemu-devel@nongnu.org; Tue, 15 Dec 2026 18:20:18 -0500
-Received: from mail-yw1-x112a.google.com ([2607:f8b0:4864:20::112a])
+Received: from mail-yw1-x1132.google.com ([2607:f8b0:4864:20::1132])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <mattst88@gmail.com>)
- id 1xdboc-0007fK-Jq
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 18:20:16 -0500
-Received: by mail-yw1-x112a.google.com with SMTP id
- 00721157ae682-8b5e346b658so16198147b3.3
- for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 15:20:14 -0800 (PST)
+ id 1xdboe-0007r2-3B
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 18:20:17 -0500
+Received: by mail-yw1-x1132.google.com with SMTP id
+ 00721157ae682-8b4cd576f2aso12742617b3.0
+ for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 15:20:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797376813; x=1797981613; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797376815; x=1797981615; darn=nongnu.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=A6Yj1RbFi9zDQ2R6xsABhLwF7yOqLgRaVUFdb7qu1xQ=;
- b=q0jXE9QaHC5eaj2KIIS1iZIi/Qoqqoc2hwasxNfzvPoiVqck2bbrzp+46QqTm6UvrY
- P/txcKRDRiIQ0HGl+c+7/T4gqXctlf2GdI113/V7AFbd41rEQ8tQrYhObTGE1bPbtfUt
- HiqGNL84s7nEgmqDn+2sBTMXP83x4ZdtYLmeHS+Vz1dLKMUeUrS5jfaKYc+L1ImUWSxJ
- gh4VTagd5QdaJhfWqRwIgRkgjf8YnXsPEONpf/9Ybi80PFdnncQSMXHzDWfXNqrnGdW2
- PR5OiWb3eRvwkHgdND5/YXzTtVx01mzLBYUNM0ksWAiWVijbIWVKHWaMhLZZrs15eJq4
- lthQ==
+ bh=Zf+dx4TKGpUXeu7rJMzcEe9lL4Z3OauR/saUw3eEjxE=;
+ b=SMQzLETL2MceY5FY11X8tgTZGsR6NiLzH5veDD0+5HwBM7h3awR6lgIKwKPbTl35Ps
+ yZxB697Tmgsev0NEPLfMRjiv25Y1KeYfCnFTPwVehFTy1YT9EymtC3hRkv+h7cXoyl1c
+ Dp7IJWjtNTsEmazoHTJAKEBOkzZRV/L8Y5x2MDz24Q6BWWqAQjCR29lIJrTL9bV8K2oB
+ WKOBa6uxzhZf+5aRKml3jyqu90mm0P9aTpt7CaDrtqwNc1fqPYRxQksI3ixe1otQpgXz
+ LBilS4mI9MA9u+dKHJPQ2KWn7v11ZFAWRGI+HHdP0fJdHXcUtsTtboRM8LDjKuOXCS56
+ 7Qow==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797376813; x=1797981613;
+ d=1e100.net; s=20260707; t=1797376815; x=1797981615;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=A6Yj1RbFi9zDQ2R6xsABhLwF7yOqLgRaVUFdb7qu1xQ=;
- b=bwutD+TGNHbwPAxC+e1uqo7aNIGBC2chuxmDZfaCFV22UUHoKl4uoYBt5XgMo5Br27
- 6l9kwRghkRxB6NDIDPKtk1473haiXVWn9dDtkSOQVJ0+oEpdvKiabXhu/yhYHacwVjHV
- bwVArKxqH+VewhoR+yv0rFBq3tvW/0ZNSFaYzMs8CNHsIH9wVzFBMZIk/oH1Q9CWf1oV
- WWc5Q09cQbOftLG01hX9pHYMgsLzA1At5ogii/tvWY1cM4g1zl7+ZfySW/diAr9HDmXd
- ONC//K951uU3+LjLjdtJDroBGZ1nWmZpN3y18lGyGZN2nVZC2G4iEPfr5YE2FfiWVQqT
- I+XA==
-X-Gm-Message-State: AB4q+uG8+NXiLpQn4vTSlFoj0WOIjaP+42c7XWxrK5ixVZTWAZ5geRkM
- 8mSiYTf5Y8Oyj7BnkxAErUxD6k+DkD17+GPM3EM5FUCfGkO0L+JylRshj4+SFdemUJ7RCw==
-X-Gm-Gg: AZFdTZeOc5Xv2JGSwPQUawTSdavN9k0alMKrfWYjFHyVZhbU7XsFgyx1YKroJvS+xpF
- sZM9DOnlKvrXNZPJzRESd1Jeo456f7efTsxwyAG0urcbAZmcsxDXhWvj7OlckdUFs8bG12rvxh1
- eZr89f62HTuQS2kse7B3XrXMQU8UOuVDbV+rkU2kkJR2tLja0rCCU580AeMpxVa2I4sumci1gcW
- nlv+q38UkgTxQfnP2RkQPoHzd5NvaRbFu7iJ7aXHe/Rz5SGf3XpZLebwrZV64xGJ6nc1sA5prpk
- QNmwLf+ZpoKrvYgn7sBB2GRo76oeDigNksxYKa+wyB80W1LdoLL2eBZKa61RKNevsMjqswk8h8J
- +GfT16Dpoc1SnM38xGtHm7q46n6xC/y1dt3UjdOt+40Hh8kFaVAHowKqz+8Z0Nwum1eoYey6KOP
- NulboiYgBdeF+cz3j9YkPGVR03O2jqeu4WyACsdQOUk6uTiEbZJhYMpN94ThhsfJsWk3gGh/A+x
- LKK/P5OAIjIZNQqJ7g1z4HZLxcqh3+B0ySZyFTlOxZskifVUdYm2LE9nUjjyvchrNRqHQyVaaFC
- MLyO+X3tiZQOCjcBYY9fgh9cgz8+ammm/VC7Y4VbnvW4HVrMFQMYIM0UP7x08s03m3j0ga4ZsRk
- CRRTdfaRPA2Or4/prvwXckeJSLhcEE7Fnq+DpoyAaRt6JFkPmVJVzN3FRFY1Zsd9A
-X-Received: by 2002:a05:690c:e153:b0:8b5:1232:645 with SMTP id
- 00721157ae682-8b7bb10b872mr2849347b3.31.1797376813370; 
- Tue, 15 Dec 2026 15:20:13 -0800 (PST)
+ bh=Zf+dx4TKGpUXeu7rJMzcEe9lL4Z3OauR/saUw3eEjxE=;
+ b=OAXChHh/Mt/S+W/Z+0aF35d1sGA37eUoY0BS4eDE58pjxC+L8h/bOjXdh0fW/pur5l
+ 8ilCRvKd9UF6Llm4Z07t42u6TDBVKB6GIPhZXMjUPoLz3jIMeI8ssWKVZ15rC7CZJdQm
+ s2n526ywhRE8Y7DzTTOwrMdP04O95YsCVpNeyfoey1PibTxJ3CP7+jURaRQl+8/wyoKQ
+ fFnW5OZK5YVUwUq0Avw0L2d6PmvlJXVAHvP0d1giqpbqbtWVHJoS9Y04ivBFUXh1Hs49
+ js0OneOmYPW5lcxNGMhZZ1Hsetjqcr20bqnwj5ebxu4hj8yxUqwf2T//zWcLWsL1Kz5U
+ rNNA==
+X-Gm-Message-State: AB4q+uEqmN/p4Jr3C8Q3Zpxg/vacj8KhCYyFA1AHvujwvYb3kSMlsNyX
+ wot0TmfLuYq+3UKzDTe0tu+yJCh7VvLRaXsz0hC/s1pBvsEfAyMBoV0Nx+Tb4kHsluzjfQ==
+X-Gm-Gg: AZFdTZcGYBvDUrNejsrV3QeQZPvEj5VFH7sO+YGlJ9eji1L5/w5UBU9YfMOAxm5Ocn2
+ jUPZb5k6nYoS91uaL37zhnBmS0wpeh9xpjzNno+RILn1IJbrRiNd4JZ3/Y6QDB57IYkvpegeZXL
+ ZlicjTcgxPxx/Qa9JLpIprDu/+lD04J7j4sXyBRfheibJxc0XhOqVkorZvcoNjWbiybVBWyVCrQ
+ UrBP7G9EpVX5DTW14jKoBreY6843QLZUFueh9uxYWDRbQmx/8bOFnObxQNit3NkTxwZ0dJhFwwd
+ XqyEaAsR3GT6/0N2A0a2h4epVLTByjazZLtzM+q/TZu3+nw6x4vt/OsJAjl3iPaqvuU+O4iDpqP
+ Wl8+TdmUQuwf151ue11dRBeAGh+lY5HWRMEgUDp0CUJ9qedKbuQabeFc552pHt6G+ZoFPRIXqLi
+ CxI9sJAQjxNh+8npdju0VZqMQA5i6AiGkWgDOIZbNgfS+dROE/IsDPwz1bjGrYPFJ+vGpYDDr3Y
+ /odXmumlE2dETQAGfnbOuVIL7dbm+Fp3Mo+Pm9x+10+dTfpqC07kzldfQuU/QIwd4YrX8vI89CS
+ /cA1/UsbcXJ9onK47Xgi+d6eyyG1NV98qi6eNKiKOjGfcjIoUuwn0GtumUO4ZDs4TWhTRS5o7dx
+ fhkrxsqyw/v+W07/G2uFhqdkbgzR1uEGTXGZxk3IEjnilB+oPXUz8hj0gfVBHCLxg
+X-Received: by 2002:a05:690c:8009:20b0:8b4:e12c:2f50 with SMTP id
+ 00721157ae682-8b7bf28e9a5mr490927b3.54.1797376814763; 
+ Tue, 15 Dec 2026 15:20:14 -0800 (PST)
 Received: from localhost ([2600:1702:7a90:6f9f:8bc4:8aec:108d:7a04])
  by smtp.gmail.com with ESMTPSA id
- 00721157ae682-8b7a8430aaasm16055067b3.9.2026.12.15.15.20.12
+ 00721157ae682-8b7a8482d7bsm16223817b3.37.2026.12.15.15.20.13
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 15:20:12 -0800 (PST)
+ Tue, 15 Dec 2026 15:20:14 -0800 (PST)
 From: Matt Turner <mattst88@gmail.com>
-Date: Tue, 15 Dec 2026 18:20:03 -0500
-Subject: [PATCH v7 07/11] target/alpha: Flush tiny results to zero after
- rounding
+Date: Tue, 15 Dec 2026 18:20:04 -0500
+Subject: [PATCH v7 08/11] tests/tcg/alpha: Add a test for underflow and
+ flush to zero
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-alpha-fpcr-status-s-v7-7-9724d5f78f6c@gmail.com>
+Message-Id: <20261215-alpha-fpcr-status-s-v7-8-9724d5f78f6c@gmail.com>
 References: <20261215-alpha-fpcr-status-s-v7-0-9724d5f78f6c@gmail.com>
 In-Reply-To: <20261215-alpha-fpcr-status-s-v7-0-9724d5f78f6c@gmail.com>
 To: qemu-devel@nongnu.org
@@ -87,18 +87,18 @@ Cc: Richard Henderson <richard.henderson@linaro.org>,
  =?utf-8?q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>, 
  Matt Turner <mattst88@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6920; i=mattst88@gmail.com;
- h=from:subject:message-id; bh=+LSi5mXf/0t9mX5r5smbBf2wIykNUOUAG5Lxxw5qsMw=;
- b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLIVT8u+Lz2bvutI0BKVvllzpyVEps5sStP537Ct4G9g/
- FWBCLP+jo8sDGJcDDPFFFni1iuyzGrbsdTntPQvmDmsTCBDpEUaGICAhYEvNzGv1EjHSM9U21DP
- EMjQMYqHyOkxaGQWF5emFummFRQ55OWXJJZk5ucV6+UXpOYVpBfopWWmlWRk5BcVpwKN0MtLLTF
- 1dXQzMjQwsXS0MHOycDQ1cXZ2MnRyc3R0dnUysjQ3MXC2dDRxtTRn4OIUgLnG2YLhf+XJS0XuZU
- x2r05c562Z/5nZlPOnIevLqQfbz/P8ElU+O5GR4XLMfM66JzdvP3lV6nxXeMvbP68kN6e22q8U6
- f8gacrwjgkA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4800; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=pKYNPt31cDo87BJMXobuRMX+ciBxPinW5Rfd4tTxdHQ=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLIVT8t67Y/karx79uyiSr9TdVPL0u7sfPssabfKF6evH
+ U5hZ1scOz6yMIhxMcwUU2SJW6/IMqttx1Kf09K/YOawMoEMkRZpYAACFga+3MS8UiMdIz1TbUM9
+ QyBDxygeIqfHoJFZXFyaWqSbVlDkkJdfkliSmZ9XrJdfkJpXkF6gl5aZVpKRkV9UnAo0Qi8vtcT
+ U1dHNyNDAxNLRwszJwtHUxNnZydDJzdHR2dXJyNLcxMDZ0tHE1dKcgYtTAOYaaUeGfyYBAtbK1Z
+ WPxCZ5zC3+E5MyiSG50j5J3Ubs84r9FdxLJBgZbql2t5cnVXq0bzuWXsEwf9X0LV/WGfn/WvAlW
+ XhG99ZeRgA=
 X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
  fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
-Received-SPF: pass client-ip=2607:f8b0:4864:20::112a;
- envelope-from=mattst88@gmail.com; helo=mail-yw1-x112a.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1132;
+ envelope-from=mattst88@gmail.com; helo=mail-yw1-x1132.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -126,186 +126,157 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With underflow disabled (no /U), or with FPCR.UNDZ and UNFD set, Alpha
-replaces a tiny result with +0. qemu does this with softfloat's
-flush-to-zero, which decides before rounding and raises no exceptions.
-On an ES47 (EV7), in round-to-nearest:
-
-  mult 0x4p-1024 * 0x1.fffffffffffffp-1
-    hardware: 0x4p-1024, inexact          qemu: 0
-  mult 0x4p-1024 * 0x1p-2
-    hardware: 0, underflow and inexact    qemu: 0, no exceptions
-  mult -0x4p-1024 * 0x1p-2
-    hardware: +0, underflow and inexact   qemu: -0, no exceptions
-
-The first result rounds up to the smallest normal, which the hardware
-delivers. The other two are exact denormals, which the hardware
-flushes with underflow and inexact.
-
-Flush after rounding instead. With tininess after formatting, a result
-that rounds up to the smallest normal is kept. This resolves the TODO
-from commit 28f13bccbe ("fpu: allow flushing of output denormals to be
-after rounding"). softfloat keeps the sign of a flushed result and
-raises only float_flag_output_denormal_flushed, so for the S and T
-format results that can be tiny, replace a flushed result with +0 and
-raise underflow and inexact.
-
-On Linux, the kernel's software completion of an operation with a
-denormal operand ignores UNDZ and flushes only if the program set
-IEEE_MAP_UMZ. linux-user does not model that.
+Check that a result rounding up to the smallest normal is delivered
+without underflow, both with dynamic rounding toward plus infinity and
+when flushing is enabled; that an exact denormal result is flushed to
++0 with underflow and inexact, whatever its sign; and that a VAX
+instruction does not leave a flushed flag that zeroes the next IEEE
+result.
 
 Reviewed-by: Richard Henderson <richard.henderson@linaro.org>
 Signed-off-by: Matt Turner <mattst88@gmail.com>
 ---
- target/alpha/cpu.c        |  8 +++-----
- target/alpha/fpu_helper.c | 46 +++++++++++++++++++++++++++++++++++++---------
- 2 files changed, 40 insertions(+), 14 deletions(-)
+ tests/tcg/alpha/meson.build      |   1 +
+ tests/tcg/alpha/test-underflow.c | 119 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 120 insertions(+)
 
-diff --git a/target/alpha/cpu.c b/target/alpha/cpu.c
-index df985412de..05ac9cb9bf 100644
---- a/target/alpha/cpu.c
-+++ b/target/alpha/cpu.c
-@@ -224,12 +224,10 @@ static void alpha_cpu_initfn(Object *obj)
-     set_float_detect_tininess(float_tininess_after_formatting,
-                               &env->fp_status);
-     /*
--     * TODO: this is incorrect. The Alpha Architecture Handbook version 4
--     * section 4.7.7.11 says that we flush to zero for underflow cases, so
--     * this should be float_ftz_after_rounding to match the
--     * tininess_after_rounding (which is specified in section 4.7.5).
-+     * Flush after rounding, so a result that rounds up to the smallest
-+     * normal is kept. s_result() and t_result() make a flushed result +0.
-      */
--    set_float_ftz_detection(float_ftz_before_rounding, &env->fp_status);
-+    set_float_ftz_detection(float_ftz_after_rounding, &env->fp_status);
- #if defined(CONFIG_USER_ONLY)
-     env->flags = ENV_FLAG_PS_USER | ENV_FLAG_FEN;
-     cpu_alpha_store_fpcr(env, (uint64_t)(FPCR_INVD | FPCR_DZED | FPCR_OVFD
-diff --git a/target/alpha/fpu_helper.c b/target/alpha/fpu_helper.c
-index 2616a9a569..27e4268d08 100644
---- a/target/alpha/fpu_helper.c
-+++ b/target/alpha/fpu_helper.c
-@@ -50,11 +50,39 @@ static uint32_t soft_to_fpcr_exc(CPUAlphaState *env)
-         ret |= CONVERT_BIT(exc, float_flag_overflow, FPCR_OVF);
-         ret |= CONVERT_BIT(exc, float_flag_underflow, FPCR_UNF);
-         ret |= CONVERT_BIT(exc, float_flag_inexact, FPCR_INE);
-+        /* Flushing a tiny result raises underflow and inexact. */
-+        if (exc & float_flag_output_denormal_flushed) {
-+            ret |= FPCR_UNF | FPCR_INE;
-+        }
-     }
- 
-     return ret;
+diff --git a/tests/tcg/alpha/meson.build b/tests/tcg/alpha/meson.build
+index 970b845ac2..30dfd2800d 100644
+--- a/tests/tcg/alpha/meson.build
++++ b/tests/tcg/alpha/meson.build
+@@ -27,6 +27,7 @@ tests += {
+   'test-cond.c': {},
+   'test-cvttq.c': {},
+   'test-ovf.c': {},
++  'test-underflow.c': {},
  }
  
+ tests += {
+diff --git a/tests/tcg/alpha/test-underflow.c b/tests/tcg/alpha/test-underflow.c
+new file mode 100644
+index 0000000000..6ab4928d24
+--- /dev/null
++++ b/tests/tcg/alpha/test-underflow.c
+@@ -0,0 +1,119 @@
 +/*
-+ * Set the exceptions of an S or T format result that may be tiny.
-+ * A tiny result flushed to zero is +0, whatever the sign of the result.
++ * Test Alpha underflow detection and flush to zero.
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
 + */
-+static float32 s_result(CPUAlphaState *env, float32 r)
++
++#include <stdint.h>
++#include <stdio.h>
++#include <string.h>
++
++#define FPCR_DYN_NORMAL (2ULL << 58)
++#define FPCR_DYN_PLUS   (3ULL << 58)
++#define FPCR_INE        (1ULL << 56)
++#define FPCR_UNF        (1ULL << 55)
++
++#define D_MIN           0x0010000000000000ULL   /* 0x4p-1024 */
++#define D_ONE           0x3ff0000000000000ULL
++#define D_TWO           0x4000000000000000ULL
++
++static int failed;
++
++static double from_bits(uint64_t x)
 +{
-+    if (get_float_exception_flags(&FP_STATUS)
-+        & float_flag_output_denormal_flushed) {
-+        r = float32_zero;
-+    }
-+    env->error_code = soft_to_fpcr_exc(env);
-+    return r;
++    double d;
++
++    memcpy(&d, &x, sizeof(d));
++    return d;
 +}
 +
-+static float64 t_result(CPUAlphaState *env, float64 r)
++static uint64_t to_bits(double d)
 +{
-+    if (get_float_exception_flags(&FP_STATUS)
-+        & float_flag_output_denormal_flushed) {
-+        r = float64_zero;
-+    }
-+    env->error_code = soft_to_fpcr_exc(env);
-+    return r;
++    uint64_t x;
++
++    memcpy(&x, &d, sizeof(x));
++    return x;
 +}
 +
- static void fp_exc_raise1(CPUAlphaState *env, uintptr_t retaddr,
-                           uint32_t exc, uint32_t regno, uint32_t hw_exc)
- {
-@@ -233,7 +261,7 @@ uint64_t HELPER(adds)(CPUAlphaState *env, uint64_t a, uint64_t b)
-     fa = s_to_float32(a);
-     fb = s_to_float32(b);
-     fr = float32_add(fa, fb, &FP_STATUS);
--    env->error_code = soft_to_fpcr_exc(env);
-+    fr = s_result(env, fr);
- 
-     return float32_to_s(fr);
- }
-@@ -245,7 +273,7 @@ uint64_t HELPER(subs)(CPUAlphaState *env, uint64_t a, uint64_t b)
-     fa = s_to_float32(a);
-     fb = s_to_float32(b);
-     fr = float32_sub(fa, fb, &FP_STATUS);
--    env->error_code = soft_to_fpcr_exc(env);
-+    fr = s_result(env, fr);
- 
-     return float32_to_s(fr);
- }
-@@ -257,7 +285,7 @@ uint64_t HELPER(muls)(CPUAlphaState *env, uint64_t a, uint64_t b)
-     fa = s_to_float32(a);
-     fb = s_to_float32(b);
-     fr = float32_mul(fa, fb, &FP_STATUS);
--    env->error_code = soft_to_fpcr_exc(env);
-+    fr = s_result(env, fr);
- 
-     return float32_to_s(fr);
- }
-@@ -269,7 +297,7 @@ uint64_t HELPER(divs)(CPUAlphaState *env, uint64_t a, uint64_t b)
-     fa = s_to_float32(a);
-     fb = s_to_float32(b);
-     fr = float32_div(fa, fb, &FP_STATUS);
--    env->error_code = soft_to_fpcr_exc(env);
-+    fr = s_result(env, fr);
- 
-     return float32_to_s(fr);
- }
-@@ -310,7 +338,7 @@ uint64_t HELPER(addt)(CPUAlphaState *env, uint64_t a, uint64_t b)
-     fa = t_to_float64(a);
-     fb = t_to_float64(b);
-     fr = float64_add(fa, fb, &FP_STATUS);
--    env->error_code = soft_to_fpcr_exc(env);
-+    fr = t_result(env, fr);
- 
-     return float64_to_t(fr);
- }
-@@ -322,7 +350,7 @@ uint64_t HELPER(subt)(CPUAlphaState *env, uint64_t a, uint64_t b)
-     fa = t_to_float64(a);
-     fb = t_to_float64(b);
-     fr = float64_sub(fa, fb, &FP_STATUS);
--    env->error_code = soft_to_fpcr_exc(env);
-+    fr = t_result(env, fr);
- 
-     return float64_to_t(fr);
- }
-@@ -334,7 +362,7 @@ uint64_t HELPER(mult)(CPUAlphaState *env, uint64_t a, uint64_t b)
-     fa = t_to_float64(a);
-     fb = t_to_float64(b);
-     fr = float64_mul(fa, fb, &FP_STATUS);
--    env->error_code = soft_to_fpcr_exc(env);
-+    fr = t_result(env, fr);
- 
-     return float64_to_t(fr);
- }
-@@ -346,7 +374,7 @@ uint64_t HELPER(divt)(CPUAlphaState *env, uint64_t a, uint64_t b)
-     fa = t_to_float64(a);
-     fb = t_to_float64(b);
-     fr = float64_div(fa, fb, &FP_STATUS);
--    env->error_code = soft_to_fpcr_exc(env);
-+    fr = t_result(env, fr);
- 
-     return float64_to_t(fr);
- }
-@@ -435,7 +463,7 @@ uint64_t HELPER(cvtts)(CPUAlphaState *env, uint64_t a)
- 
-     fa = t_to_float64(a);
-     fr = float64_to_float32(fa, &FP_STATUS);
--    env->error_code = soft_to_fpcr_exc(env);
-+    fr = s_result(env, fr);
- 
-     return float32_to_s(fr);
- }
++static void set_fpcr(uint64_t fpcr)
++{
++    asm volatile("excb\n\tmt_fpcr %0\n\texcb" : : "f"(from_bits(fpcr)));
++}
++
++static uint64_t get_fpcr(void)
++{
++    double fpcr;
++
++    asm volatile("excb\n\tmf_fpcr %0\n\texcb" : "=f"(fpcr));
++    return to_bits(fpcr);
++}
++
++#define OP(name, insn)                                                  \
++static uint64_t name(uint64_t a, uint64_t b)                            \
++{                                                                       \
++    double r;                                                           \
++                                                                        \
++    asm volatile(insn " %1,%2,%0\n\ttrapb"                              \
++                 : "=&f"(r) : "f"(from_bits(a)), "f"(from_bits(b)));    \
++    return to_bits(r);                                                  \
++}
++
++OP(mult, "mult")
++OP(divt_d, "divt/d")
++OP(mulg, "mulg")
++OP(addt, "addt")
++
++static void check(const char *name, uint64_t r, uint64_t want_r,
++                  uint64_t want_exc)
++{
++    uint64_t exc = get_fpcr() & (FPCR_INE | FPCR_UNF);
++
++    if (r != want_r || exc != want_exc) {
++        printf("FAIL %s: got %016llx exc %016llx, "
++               "want %016llx exc %016llx\n", name,
++               (unsigned long long)r, (unsigned long long)exc,
++               (unsigned long long)want_r, (unsigned long long)want_exc);
++        failed = 1;
++    }
++}
++
++int main(void)
++{
++    uint64_t r;
++
++    /* Rounds up to the smallest normal: not tiny, so no underflow. */
++    set_fpcr(FPCR_DYN_PLUS);
++    r = divt_d(D_MIN, 0x3ff0000000000001ULL);
++    check("divt/d up", r, D_MIN, FPCR_INE);
++
++    /* Rounds to the smallest normal, which is delivered, not flushed. */
++    set_fpcr(FPCR_DYN_NORMAL);
++    r = mult(D_MIN, 0x3fefffffffffffffULL);
++    check("mult to min normal", r, D_MIN, FPCR_INE);
++
++    /* An exact denormal is flushed to zero with underflow and inexact. */
++    set_fpcr(FPCR_DYN_NORMAL);
++    r = mult(D_MIN, 0x3fd0000000000000ULL);
++    check("mult denormal", r, 0, FPCR_UNF | FPCR_INE);
++
++    /* A negative one is flushed to +0. */
++    set_fpcr(FPCR_DYN_NORMAL);
++    r = mult(D_MIN | (1ULL << 63), 0x3fd0000000000000ULL);
++    check("mult -denormal", r, 0, FPCR_UNF | FPCR_INE);
++
++    /*
++     * A flushed VAX result does not affect the next IEEE instruction.
++     * The MULT without /U turns on flush to zero.
++     */
++    set_fpcr(FPCR_DYN_NORMAL);
++    mult(D_ONE, D_ONE);
++    mulg(0x0100000000000000ULL, 0x0100000000000000ULL);
++    r = addt(D_ONE, D_ONE);
++    if (r != D_TWO) {
++        printf("FAIL addt after mulg: got %016llx\n", (unsigned long long)r);
++        failed = 1;
++    }
++
++    puts(failed ? "FAILED" : "OK");
++    return failed;
++}
 
 -- 
 2.56.1
