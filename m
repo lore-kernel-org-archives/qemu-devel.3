@@ -1,83 +1,83 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98AEE606A31D
-	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 13:13:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85D00606A322
+	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 13:13:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=x5Dd/Ez8
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Ob7K1YQs
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdSK6-0003xL-6B; Tue, 15 Dec 2026 08:12:06 -0500
+	id 1xdSK3-0003tl-BB; Tue, 15 Dec 2026 08:12:03 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mohamed.mediouni@linaro.org>)
- id 1xdSJr-0003mj-QT
+ id 1xdSJr-0003mf-LR
  for qemu-devel@nongnu.org; Tue, 15 Dec 2026 08:11:52 -0500
-Received: from mail-wm1-x32b.google.com ([2a00:1450:4864:20::32b])
+Received: from mail-wm1-x329.google.com ([2a00:1450:4864:20::329])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <mohamed.mediouni@linaro.org>)
- id 1xdSJp-0002Ht-Rj
+ id 1xdSJp-0002Hb-21
  for qemu-devel@nongnu.org; Tue, 15 Dec 2026 08:11:51 -0500
-Received: by mail-wm1-x32b.google.com with SMTP id
- 5b1f17b1804b1-4bd829e7984so7364685e9.0
- for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 05:11:49 -0800 (PST)
+Received: by mail-wm1-x329.google.com with SMTP id
+ 5b1f17b1804b1-4bc3442ac14so5600015e9.0
+ for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 05:11:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797340308; x=1797945108; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797340307; x=1797945107; darn=nongnu.org;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=KklnP/58fcSbPYnTssZNOCgM6DCi0DVBVswUG5eTC2U=;
- b=x5Dd/Ez8mIxuaqkA7mQbOZM42UqrSryS9SvNFpBgKb4WhfyH7JirE9Y2H2HtBvzrT2
- AixvJ7/4KrPclwzJ2XjheEyshr8cVRmiE8NsjXZM+LGA8yHzrTOKB3tCoE7tMLQzTqnb
- 8JJk4lfuM2MSz73SGvghqGOKzQ9/zI626wZ4RjSijYC5VD2i49Kv85htv9r4yTrgro3k
- E/DFhg2NFPlJNtKFqm7VvkhhIAnnffCH3xTJSLlr1iSZaSrSiMmMe/IgSYg9/kZrHFlo
- nV4XN5j6CExM5pFhrQ3tHV8IkmSxSrRD9nEMB0Ir5WHVu+0BxDBXZTmyqRasFPHmKlLP
- LeFA==
+ bh=kR2FcddjNbQszS9xYNyFFApmPrF3crrVZY35TPMKRLg=;
+ b=Ob7K1YQsomtNeLQ5EO8w/Nli0Mee34Xzj8SwopJOe2m+SNqgbMWi37LuauwvQhIXou
+ 45GPO0dChPpyu533r482niJKBA02P5XlmYFsBRIOeqsERQTX3/Oo5jtiPxdmpYstsq1Z
+ 9Y3xdeN29LHFo6fRIMMQ4X4FY2NTJmL0R/VMOj7VSVdpQCZVoDBp7sn4vorpvDODZZdu
+ fnz/GAXk2adK1Epp5hKTDYPx6jzOnWZ91OOPI74r/HBD5lLuzQc7NtM4RFtgunPIwVdI
+ 4I1LEZsLw0z5N9fJcYbW0Od4U1rMDQJD+Cn5mBslaE15X7Rmjqjnot/fAOYOgtLZLCIy
+ wV1g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797340308; x=1797945108;
+ d=1e100.net; s=20260707; t=1797340307; x=1797945107;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=KklnP/58fcSbPYnTssZNOCgM6DCi0DVBVswUG5eTC2U=;
- b=amDpuFEAaBA9i9JLV5FlVrKRoeERGH9BJZyNNBOjMwSp5bq77tTk7cw4sQXw0x71uL
- HbUeoZISLG0V8we4fyLy/0HMhznbMBKtmtqvvFDZomu95v22PbT5Wl2GcbKMpd/9z/C3
- qP2q0yGSgchmkHydOM7WdMtk3gq9Dk6QKFLxbXuN5iJk0iPgrhzobp2pRfjpe/0Z1260
- crCjKycIEOySMWg645XFS2XPrjuXvf3vzffypfsC/ojju5UX1dx+dH2dbEClXkiqEo1i
- sWx/sO+Gc/jHXy9ATRjz2SdFJVsrtp6/6tmD8GTeu3wj7RXqRDHTf1vD5P+ea/IFBd55
- 3YIg==
-X-Gm-Message-State: AB4q+uHpiyMRYIglHXnNmyMyyc6h0L1Rf/kWUtjzulgpmd3J3pm1hn6p
- +yEpck2KVLCtRZ5tL/JLFsGZg4HzXfgnmdzoC24k1DgRlfS1rft29vkLJ8bGTkbdGXW1NLDbUVp
- as2YbjTk=
-X-Gm-Gg: AZFdTZcZgldQ7nREyS+Mu+TW7nAT3DdiAioLg32jf1YCSJJLzEcPS63pC91/D5dctP2
- ioxzurQ0EcCkUzHB1sU14JCddtWB19Ehmi2YuCHDbLx/L1iH8t9Ppu0DGG3ntTZL04Y02IikGZB
- Az1emCAiTdV/c2ry18E3+5tr7GbVqeQuHv/jqZzLuZ1YDFs2WS94lgGjnU71kIbWxEonVTOivpc
- gyKtcDqlpuE/u+4jDEilWHIKeaai1o0M5mqM4jJRCVZD+x6WiT3VzKWFLcyYAo+zGsd1qGr3Tod
- pEmouDqKTColYNf1qDhNlqpZQa30MR17cFFHZHnuXm14suijF/GIZBRQ2nCYD8zYAN7Ap07N9Sv
- RI/9JbQjw1ljH10cNDZ+W/K651TfRhzkjueZUTPrhBYc/hRGm4CEjf3uMzHymX1jfbQmerN0lq8
- 4R5iu2a23dcnrHk+ag6Y38a2EUGKd52VJAHmthqc0jBPUaf+7YbhhHsNFXCBTBbenaQ3YmdDRC0
- MLX2mNCCOuGQheBOTQniqB8zg0I8fnXcWE/+txCiI1yqcRh1bt6paJvrfnQ+vbjF/LcL9wiDu8y
- TzWuWyU+RiphzLLjvUBMZll8P1H7qlCSeP6aJb7LDNKUa5h3gCfHpev1V3QHc1qWmh9652psOrh
- o4/tEIH8JU21VIdRAZV7b5olHQDQumcDNflxJd0/XCC5EefFJQJTQUV4Va4J9Rz2v0zy5TAb+Zl
- yMvkV2uPxYjuBPDfUxsaZlY7Kw5fNBJfXROFptfQ1On/1zgInZJCQ=
-X-Received: by 2002:a05:600c:c44c:20b0:4bb:6814:7391 with SMTP id
- 5b1f17b1804b1-4bd8c1d606fmr29906965e9.25.1797340308107; 
- Tue, 15 Dec 2026 05:11:48 -0800 (PST)
+ bh=kR2FcddjNbQszS9xYNyFFApmPrF3crrVZY35TPMKRLg=;
+ b=bQMrWWQiWWvnpZbUuXwywEqFXPMCGxTFXKAvVCUDr/QAujimfQ0sKIZGMIJXKHAwEZ
+ 1grS4fs7VMKtfA667FR3qCnvikCI3Inwqe7KzgvB/JKgjEme97szDFX26YLlRoaYB3qz
+ Lgo8/qngRGRQ+PL5r6FhsSv6QwIpeSC3fZFuPumD6d7kTTF1gjmNj+hqGmG173rss1PP
+ dK28wNnFhRo63HmvqpirE4gRv9ZVhn3CVbzFowtDLnHD9LYXnbha5N1FBghNXaIi3KjR
+ tSHH8bfEVEBmHX2pRtLljl8bzaSZPyXFYxxuzuQYpT+QltpCqMxuq/8I0+DbXElfgCuq
+ YtIA==
+X-Gm-Message-State: AB4q+uHmpAOFOQkr8t87BNjBNJ2uHcATSTTVyVqXLMfXCo1HrsmkKfm6
+ WhsRkK7Cwu6AF7PlL24X3WDeWlthJd3G2GI4q7Q9k+YVQ+uqGQRtFdL9BBkZbnS8eBBzylD2FCU
+ w3oLU4ms=
+X-Gm-Gg: AZFdTZc+ltYDrZUW8oa0rzw0O1xkqzmwCdLPJmAoyhfsDuwg0+Ym2ofvxIpWczM0hY2
+ y4z8yIP8MnnQW7VmxIQFuNiCA4VA8FHeFnN7TcTJvSmJ1MHxtqBoP35cdPEFmTm6bRAazaP4NB8
+ RjmbZWY6Zlj2yJbjgaE92FUQMLS+q03qea748icMbXbchnMzubLrmNTwigLBvhrdRq31JjNxgno
+ OVwgY9JO9xvhN7DeiGV0uo+wyqOEBAJy/JXT0vqfrakh85OTmbPOD2TumJ80Gunprrh9jaxdh21
+ /CELYRvu/lsgqq4G5FoJ8xONeuxfHk8EMsYm69yY0/lVwESvYL5xR6h/lDfUiNohU+nIbaPKQdl
+ j52RAcWVMetsIFVyWbCtChCc2gutvAQ605Nh7Wnh+b5yHTgZJBCoik0N1/8O7VsUe5bdVCjDH0D
+ hNMiOsxCjtA//ymyzUxDnXEFoEKOR3yyI12EibOBXRcpic9CJH/wn7wO8XvQoRbOTkSy/gC7Jrr
+ EX9a/EN+94gSMx12gQCs5Z0l7KYy449OhFg+9TcaI9YXuXziZfZL0nQACkauM8NK+F9DEB8RQtZ
+ aCfyFaSp+RjfFhs/PQeN7K9pXJPXaMHOJBlD8UfWXPDt4Y6uhqjfinKDBO8eFwpiIHnGbdZ+6BT
+ Me+DKfQ7azQAmfQkENrlfq5GOESqnRuFIZjNzbY5hbe1nfooaQHCLp6J4ELGVzKIVZUN/jNY4kT
+ c7bYCJtDsjcDD4rbC3chHmLk5cTQQJSrVbiqA54xvVcNuLfUl8EvU=
+X-Received: by 2002:a05:600c:5246:b0:4bd:8168:edb4 with SMTP id
+ 5b1f17b1804b1-4bd8c50829bmr35241735e9.35.1797340307136; 
+ Tue, 15 Dec 2026 05:11:47 -0800 (PST)
 Received: from localhost.localdomain ([46.189.47.18])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bd8bfb8a17sm45105065e9.5.2026.12.15.05.11.47
+ 5b1f17b1804b1-4bd8bfb8a17sm45105065e9.5.2026.12.15.05.11.46
  (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Tue, 15 Dec 2026 05:11:47 -0800 (PST)
+ Tue, 15 Dec 2026 05:11:46 -0800 (PST)
 From: Mohamed Mediouni <mohamed.mediouni@linaro.org>
 To: qemu-devel@nongnu.org
 Cc: =?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>,
  Paolo Bonzini <pbonzini@redhat.com>, qemu-arm@nongnu.org,
  Peter Maydell <peter.maydell@linaro.org>,
  =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@linaro.org>
-Subject: [PATCH 4/8] hw/char/pl011: Factor pl011_xmit_cb() out as GSource
-Date: Tue, 15 Dec 2026 14:11:37 +0100
-Message-ID: <20261215131141.45430-5-mohamed.mediouni@linaro.org>
+Subject: [PATCH 3/8] hw/char/pl011: Introduce pl011_xmit()
+Date: Tue, 15 Dec 2026 14:11:36 +0100
+Message-ID: <20261215131141.45430-4-mohamed.mediouni@linaro.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261215131141.45430-1-mohamed.mediouni@linaro.org>
 References: <20261215131141.45430-1-mohamed.mediouni@linaro.org>
@@ -85,15 +85,15 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::32b;
- envelope-from=mohamed.mediouni@linaro.org; helo=mail-wm1-x32b.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::329;
+ envelope-from=mohamed.mediouni@linaro.org; helo=mail-wm1-x329.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -114,57 +114,92 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Philippe Mathieu-Daudé <philmd@linaro.org>
 
-Implement pl011_xmit_cb() using the FEWatchFunc prototype
-to register it as GSource. While the return value is not
-yet used, we return G_SOURCE_REMOVE, meaning the GSource is
-removed from the main loop (because we only send one char).
+Extract pl011_xmit() from pl011_write_txdata().
+Use the FIFO to pass the single character to be transmitted.
+Update flags appropriately.
 
 Reviewed-by: Peter Maydell <peter.maydell@linaro.org>
 Signed-off-by: Philippe Mathieu-Daudé <philmd@linaro.org>
 ---
- hw/char/pl011.c | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ hw/char/pl011.c      | 43 ++++++++++++++++++++++++++++++++++++-------
+ hw/char/trace-events |  3 +++
+ 2 files changed, 39 insertions(+), 7 deletions(-)
 
 diff --git a/hw/char/pl011.c b/hw/char/pl011.c
-index ba589a6d7b..2bc7d1fb06 100644
+index 04b69c4a36..ba589a6d7b 100644
 --- a/hw/char/pl011.c
 +++ b/hw/char/pl011.c
-@@ -226,8 +226,9 @@ static void pl011_loopback_tx(PL011State *s, uint32_t value)
+@@ -226,6 +226,36 @@ static void pl011_loopback_tx(PL011State *s, uint32_t value)
      pl011_fifo_rx_put(s, value);
  }
  
--static void pl011_xmit(PL011State *s)
-+static gboolean pl011_xmit_cb(void *do_not_use, GIOCondition cond, void *opaque)
- {
-+    PL011State *s = opaque;
-     int bytes_consumed;
-     uint8_t buf[PL011_FIFO_DEPTH];
-     uint32_t count;
-@@ -254,6 +255,13 @@ static void pl011_xmit(PL011State *s)
-     }
- 
-     pl011_update(s);
-+
-+    return G_SOURCE_REMOVE;
-+}
-+
 +static void pl011_xmit(PL011State *s)
 +{
-+    (void)pl011_xmit_cb(NULL, G_IO_OUT, s);
- }
- 
- static void pl011_write_txdata(PL011State *s, uint8_t data)
-@@ -654,6 +662,11 @@ static int pl011_post_load(void *opaque, int version_id)
-         s->read_pos = 0;
-     }
- 
-+    if (!fifo8_is_empty(&s->xmit_fifo)) {
-+        /* Reschedule another transmission */
-+        qemu_chr_fe_add_watch(&s->chr, G_IO_OUT | G_IO_HUP, pl011_xmit_cb, s);
++    int bytes_consumed;
++    uint8_t buf[PL011_FIFO_DEPTH];
++    uint32_t count;
++    bool emptied_fifo;
++
++    count = fifo8_num_used(&s->xmit_fifo);
++    trace_pl011_fifo_tx_xmit_used(count);
++
++    buf[0] = fifo8_pop(&s->xmit_fifo);
++    bytes_consumed = 1;
++
++    /*
++     * XXX this blocks entire thread. Rewrite to use
++     * qemu_chr_fe_write and background I/O callbacks
++     */
++    qemu_chr_fe_write_all(&s->chr, buf, bytes_consumed);
++    trace_pl011_fifo_tx_xmit_consumed(bytes_consumed);
++    s->int_level |= INT_TX;
++    s->flags &= ~PL011_FLAG_TXFF;
++
++    emptied_fifo = fifo8_is_empty(&s->xmit_fifo);
++    if (emptied_fifo) {
++        s->flags |= PL011_FLAG_TXFE;
 +    }
 +
-     s->ibrd &= IBRD_MASK;
-     s->fbrd &= FBRD_MASK;
++    pl011_update(s);
++}
++
+ static void pl011_write_txdata(PL011State *s, uint8_t data)
+ {
+     if (!(s->cr & CR_UARTEN)) {
+@@ -252,14 +282,13 @@ static void pl011_write_txdata(PL011State *s, uint8_t data)
+                       "PL011 data written to disabled TX UART\n");
+     }
+ 
+-    /*
+-     * XXX this blocks entire thread. Rewrite to use
+-     * qemu_chr_fe_write and background I/O callbacks
+-     */
+-    qemu_chr_fe_write_all(&s->chr, &data, 1);
++    trace_pl011_fifo_tx_put(data);
+     pl011_loopback_tx(s, data);
+-    s->int_level |= INT_TX;
+-    pl011_update(s);
++    fifo8_push(&s->xmit_fifo, data);
++    s->flags |= PL011_FLAG_TXFF;
++    s->flags &= ~PL011_FLAG_TXFE;
++
++    pl011_xmit(s);
+ }
+ 
+ static uint32_t pl011_read_rxdata(PL011State *s)
+diff --git a/hw/char/trace-events b/hw/char/trace-events
+index e387c8853f..449834eb59 100644
+--- a/hw/char/trace-events
++++ b/hw/char/trace-events
+@@ -66,6 +66,9 @@ pl011_write(uint64_t addr, uint32_t value, const char *regname) "addr 0x%03" PRI
+ pl011_can_receive(uint32_t lcr, unsigned rx_fifo_used, unsigned rx_fifo_depth, unsigned rx_fifo_available) "LCR 0x%02x, RX FIFO used %u/%u, can_receive %u chars"
+ pl011_fifo_rx_put(uint32_t c, unsigned read_count, unsigned rx_fifo_depth) "RX FIFO push char [0x%02x] %d/%u depth used"
+ pl011_fifo_rx_full(void) "RX FIFO now full, RXFF set"
++pl011_fifo_tx_put(uint8_t byte) "TX FIFO push char [0x%02x]"
++pl011_fifo_tx_xmit_used(unsigned sent) "TX FIFO used %u chars"
++pl011_fifo_tx_xmit_consumed(unsigned sent) "TX FIFO consumed %u chars"
+ pl011_baudrate_change(unsigned int baudrate, uint64_t clock, uint32_t ibrd, uint32_t fbrd) "new baudrate %u (clk: %" PRIu64 "hz, ibrd: %" PRIu32 ", fbrd: %" PRIu32 ")"
+ pl011_receive(size_t size) "recv %zd chars"
  
 -- 
 2.54.0 (Apple Git-157)
