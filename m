@@ -1,55 +1,54 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 100A5606A31D
-	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 10:02:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE240606A31D
+	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 10:02:39 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdPM1-00057p-Uq; Tue, 15 Dec 2026 05:01:53 -0500
+	id 1xdPMY-0005Tu-B6; Tue, 15 Dec 2026 05:02:26 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <tangtao1634@phytium.com.cn>)
- id 1xdPLz-00056u-Rt; Tue, 15 Dec 2026 05:01:51 -0500
+ id 1xdPMV-0005Qt-T3; Tue, 15 Dec 2026 05:02:23 -0500
 Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net ([162.243.164.118])
  by eggs.gnu.org with esmtp (Exim 4.90_1)
  (envelope-from <tangtao1634@phytium.com.cn>)
- id 1xdPLy-0000Fk-4M; Tue, 15 Dec 2026 05:01:51 -0500
+ id 1xdPMU-0000Mk-0b; Tue, 15 Dec 2026 05:02:23 -0500
 Received: from prodtpl.icoremail.net (unknown [10.12.1.20])
- by hzbj-icmmx-7 (Coremail) with UTF8SMTP id AQAAfwDn7dELECFrCy0zCA--.7594S2;
- Tue, 15 Dec 2026 18:01:47 +0800 (CST)
+ by hzbj-icmmx-7 (Coremail) with UTF8SMTP id AQAAfwDn7tIrECFr3S4zCA--.7602S2;
+ Tue, 15 Dec 2026 18:02:19 +0800 (CST)
 Received: from phytium.com.cn (unknown [218.76.62.144])
- by mail (Coremail) with SMTP id AQAAf8DwnnQJECFruv0IAQ--.63356S3;
- Tue, 15 Dec 2026 18:01:45 +0800 (CST)
+ by mail (Coremail) with SMTP id AQAAf8DwWnQqECFrxv0IAQ--.34S3;
+ Tue, 15 Dec 2026 18:02:19 +0800 (CST)
 From: Tao Tang <tangtao1634@phytium.com.cn>
 To: Peter Maydell <peter.maydell@linaro.org>,
- Eric Auger <eric.auger@redhat.com>
-Cc: "Michael S . Tsirkin" <mst@redhat.com>, qemu-devel@nongnu.org,
- qemu-arm@nongnu.org,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ Eric Auger <eric.auger@redhat.com>,
  =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ Zhao Liu <zhao1.liu@intel.com>
+Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org,
  Mostafa Saleh <smostafa@google.com>,
  Chao Liu <chao.liu@processmission.com>,
  Chen Baozi <chenbaozi@phytium.com.cn>,
  Jim MacArthur <jim.macarthur@linaro.org>,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
  Tao Tang <tangtao1634@phytium.com.cn>
-Subject: [PATCH v7 22/28] hw/pci: Validate existing devices when attaching an
- IOMMU
-Date: Tue, 15 Dec 2026 18:01:44 +0800
-Message-Id: <20261215100144.3410560-1-tangtao1634@phytium.com.cn>
+Subject: [PATCH v7 27/28] hw/arm/smmuv3: Add the secure-impl property
+Date: Tue, 15 Dec 2026 18:02:18 +0800
+Message-Id: <20261215100218.3411322-1-tangtao1634@phytium.com.cn>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261215095517.3401069-1-tangtao1634@phytium.com.cn>
 References: <20261215095517.3401069-1-tangtao1634@phytium.com.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: AQAAf8DwnnQJECFruv0IAQ--.63356S3
-X-CM-SenderInfo: pwdqw3tdrrljuu6sx5pwlxzhxfrphubq/1tbiAQAKBWsgQ8kESAAAsD
+X-CM-TRANSID: AQAAf8DwWnQqECFrxv0IAQ--.34S3
+X-CM-SenderInfo: pwdqw3tdrrljuu6sx5pwlxzhxfrphubq/1tbiAQAKBWsgQ8kESgAAsB
 Authentication-Results: hzbj-icmmx-7; spf=neutral smtp.mail=tangtao163
  4@phytium.com.cn;
-X-Coremail-Antispam: 1Uk129KBjvJXoWxXFWUuw48Zr1fGrW7JF18Zrb_yoWrCFWkpF
- Z8uFW3trW5GF1xJFsxZF18Cr1YqF4vva4rJr1fKa9Ykw17XFZ8t3yYya4Ykw17GrZ8X3W3
- J3WavrZxur4UtFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
+X-Coremail-Antispam: 1Uk129KBjvJXoWxKrW5tw17JrW3WFW5ZryDAwb_yoW7XF4UpF
+ 4UCwn8KFyxC3WSvrsxX3WxuF45Wws7Ga15CrWxG3yrua1DAr15Xw1qkr1YkFWkJr4kJayS
+ 9F1xuFW8ur48XrJanT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
  DUYxn0WfASr-VFAU7a7-sFnT9fnUUIcSsGvfJ3UbIYCTnIWIevJa73UjIFyTuYvj4RJUUU
  UUUUU
 Received-SPF: pass client-ip=162.243.164.118;
@@ -79,134 +78,141 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A PCI device registered before the IOMMU skips supports_address_space().
-Check the devices routed to the new IOMMU, including those on child
-buses, and restore the old routing if the association fails.
+Add the secure-impl property and advertise the resolved value through
+S_IDR1.SECURE_IMPL. The default auto mode follows the availability of
+the Secure memory address space, allowing the SMMU to follow the
+machine's Secure configuration without a separate global override.
 
-Keep the existing per-bus entry point and apply its routing boundary
-before checking devices. Let other users opt in to the same checks.
+Resolve auto and validate the result in smmu_validate_property(). Reject
+secure-impl=on without Secure memory or stage-1 translation support.
+Select the available IRQ outputs after resolving the property.
+
+Document the relationship to virt Secure configuration and explicit
+arm-smmuv3 device creation.
 
 Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
+Reviewed-by: Pierrick Bouvier <pierrick.bouvier@linaro.org>
+Reviewed-by: Jim MacArthur <jim.macarthur@linaro.org>
+Reviewed-by: Eric Auger <eric.auger@redhat.com>
 ---
- include/hw/pci/pci.h | 14 ++++++++++++
- hw/pci/pci.c         | 52 ++++++++++++++++++++++++++++++++++++++++----
- 2 files changed, 62 insertions(+), 4 deletions(-)
+ docs/system/arm/virt.rst | 11 +++++++++++
+ include/hw/arm/smmuv3.h  |  2 ++
+ hw/arm/smmuv3.c          | 34 +++++++++++++++++++++++++++++++++-
+ hw/core/machine.c        |  1 +
+ 4 files changed, 47 insertions(+), 1 deletion(-)
 
-diff --git a/include/hw/pci/pci.h b/include/hw/pci/pci.h
-index 359331102fd..e80c867dfa3 100644
---- a/include/hw/pci/pci.h
-+++ b/include/hw/pci/pci.h
-@@ -877,6 +877,20 @@ int pci_iommu_unregister_iotlb_notifier(PCIDevice *dev, uint32_t pasid,
-  */
- void pci_setup_iommu(PCIBus *bus, const PCIIOMMUOps *ops, void *opaque);
+diff --git a/docs/system/arm/virt.rst b/docs/system/arm/virt.rst
+index 5f6dd179786..1876fb02e88 100644
+--- a/docs/system/arm/virt.rst
++++ b/docs/system/arm/virt.rst
+@@ -289,6 +289,17 @@ User-creatable SMMUv3 devices
+       -device pxb-pcie,id=pcie.1,numa_node=1
+       -device arm-smmuv3,primary-bus=pcie.1,id=smmuv3.1
  
-+/**
-+ * pci_setup_iommu_checked: Attach an IOMMU and check existing devices
-+ *
-+ * @bus: the #PCIBus being updated
-+ * @ops: the #PCIIOMMUOps
-+ * @opaque: passed to callbacks of the @ops structure
-+ * @errp: error handle
-+ *
-+ * Return true on success. On failure, restore the previous routing,
-+ * set @errp and return false.
-+ */
-+bool pci_setup_iommu_checked(PCIBus *bus, const PCIIOMMUOps *ops,
-+                             void *opaque, Error **errp);
++  ``secure-impl`` accepts ``on``, ``off``, or the default ``auto``. In
++  ``auto`` mode, the ``secure-memory`` link determines whether the Secure
++  programming interface is enabled. On virt, this link is controlled by the
++  machine's ``secure`` option. Secure support requires Secure memory and
++  Stage 1 support. Secure Stage 2 is not supported.
 +
- /**
-  * pci_setup_iommu_per_bus: Initialize specific IOMMU handlers for a PCIBus
-  *
-diff --git a/hw/pci/pci.c b/hw/pci/pci.c
-index 7b6b4509e5f..a835cc05b2a 100644
---- a/hw/pci/pci.c
-+++ b/hw/pci/pci.c
-@@ -151,14 +151,19 @@ static void pci_set_master(PCIDevice *d, bool enable)
-     d->is_master = enable; /* cache the status */
++  This property also applies to user-created devices, for example::
++
++      -M virt,secure=on
++      -device arm-smmuv3,primary-bus=pcie.0,secure-impl=on
++
+   *Accelerated SMMUv3 (nested translation)*
+ 
+   The ``accel=on`` option enables hardware-accelerated nested translation
+diff --git a/include/hw/arm/smmuv3.h b/include/hw/arm/smmuv3.h
+index aa0cdd0006e..f993bde7bda 100644
+--- a/include/hw/arm/smmuv3.h
++++ b/include/hw/arm/smmuv3.h
+@@ -93,6 +93,8 @@ struct SMMUv3State {
+     OnOffAuto ats;
+     OasMode oas;
+     SsidSizeMode ssidsize;
++    OnOffAuto secure_impl;
++
+     /* SMMU CMDQV extension */
+     OnOffAuto cmdqv;
+ 
+diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
+index eb46a08bb30..4f69915c76b 100644
+--- a/hw/arm/smmuv3.c
++++ b/hw/arm/smmuv3.c
+@@ -353,6 +353,8 @@ static void smmuv3_init_id_regs(SMMUv3State *s)
+ 
+     sbank->idr[1] = FIELD_DP32(sbank->idr[1], S_IDR1, S_SIDSIZE,
+                                SMMU_IDR1_SIDSIZE);
++    sbank->idr[1] = FIELD_DP32(sbank->idr[1], S_IDR1, SECURE_IMPL,
++                               s->secure_impl == ON_OFF_AUTO_ON);
+     smmuv3_accel_idr_override(s);
  }
  
--static bool
--pci_device_supports_iommu_address_space(PCIDevice *dev, Error **errp)
-+static bool pci_device_supports_iommu_address_space(PCIDevice *dev,
-+                                                    PCIBus *target,
-+                                                    Error **errp)
+@@ -2352,7 +2354,7 @@ static const MemoryRegionOps smmu_mem_ops = {
+ 
+ int smmuv3_get_num_irqs(SMMUv3State *s)
  {
-     PCIBus *bus;
-     PCIBus *iommu_bus;
-     int devfn;
- 
-     pci_device_get_iommu_bus_devfn(dev, &iommu_bus, &bus, &devfn);
-+    /* During attachment, check only devices routed to the new IOMMU. */
-+    if (target && iommu_bus != target) {
-+        return true;
-+    }
-     if (iommu_bus && iommu_bus->iommu_ops->supports_address_space) {
-         return iommu_bus->iommu_ops->supports_address_space(bus,
-                                 iommu_bus->iommu_opaque, devfn, errp);
-@@ -1487,7 +1492,7 @@ static PCIDevice *do_pci_register_device(PCIDevice *pci_dev,
-     pci_dev->config_write = config_write;
-     bus->devices[devfn] = pci_dev;
-     pci_dev->version_id = 2; /* Current pci device vmstate version */
--    if (!pci_device_supports_iommu_address_space(pci_dev, errp)) {
-+    if (!pci_device_supports_iommu_address_space(pci_dev, NULL, errp)) {
-         do_pci_unregister_device(pci_dev);
-         bus->devices[devfn] = NULL;
-         return NULL;
-@@ -3349,6 +3354,42 @@ void pci_setup_iommu(PCIBus *bus, const PCIIOMMUOps *ops, void *opaque)
-     bus->iommu_opaque = opaque;
+-    return SMMU_IRQ_NUM;
++    return s->secure_impl == ON_OFF_AUTO_ON ? SMMU_IRQ_NUM : SMMU_IRQ_NUM_NS;
  }
  
-+static bool pci_check_iommu_devices(PCIBus *bus, PCIBus *target, Error **errp)
-+{
-+    PCIBus *child;
+ static void smmu_init_irq(SMMUv3State *s, SysBusDevice *dev)
+@@ -2385,6 +2387,29 @@ static void smmu_reset_exit(Object *obj, ResetType type)
+ 
+ static bool smmu_validate_property(SMMUv3State *s, Error **errp)
+ {
++    SMMUState *bs = ARM_SMMU(s);
++    bool secure_as_available = bs->secure_memory != NULL;
 +
-+    for (int i = 0; i < ARRAY_SIZE(bus->devices); i++) {
-+        PCIDevice *dev = bus->devices[i];
-+
-+        if (dev &&
-+            !pci_device_supports_iommu_address_space(dev, target, errp)) {
-+            return false;
-+        }
-+    }
-+    QLIST_FOREACH(child, &bus->child, sibling) {
-+        if (!pci_check_iommu_devices(child, target, errp)) {
-+            return false;
-+        }
-+    }
-+    return true;
-+}
-+
-+bool pci_setup_iommu_checked(PCIBus *bus, const PCIIOMMUOps *ops,
-+                             void *opaque, Error **errp)
-+{
-+    const PCIIOMMUOps *old_ops = bus->iommu_ops;
-+    void *old_opaque = bus->iommu_opaque;
-+
-+    pci_setup_iommu(bus, ops, opaque);
-+    if (ops->supports_address_space &&
-+        !pci_check_iommu_devices(bus, bus, errp)) {
-+        bus->iommu_ops = old_ops;
-+        bus->iommu_opaque = old_opaque;
++    if (s->secure_impl == ON_OFF_AUTO_AUTO) {
++        s->secure_impl = secure_as_available ? ON_OFF_AUTO_ON
++                                             : ON_OFF_AUTO_OFF;
++    } else if (s->secure_impl == ON_OFF_AUTO_ON && !secure_as_available) {
++        error_setg(errp,
++                   "secure-impl=on requires a secure-memory address space");
 +        return false;
 +    }
-+    return true;
-+}
 +
- /*
-  * Similar to pci_setup_iommu(), but sets iommu_per_bus to true,
-  * indicating that the IOMMU is specific to this bus. This is used by
-@@ -3367,8 +3408,11 @@ bool pci_setup_iommu_per_bus(PCIBus *bus, const PCIIOMMUOps *ops,
-         error_setg(errp, "An iommu is already attached to this bus");
-         return false;
-     }
--    pci_setup_iommu(bus, ops, opaque);
-     bus->iommu_per_bus = true;
-+    if (!pci_setup_iommu_checked(bus, ops, opaque, errp)) {
-+        bus->iommu_per_bus = false;
++    /*
++     * When SECURE_IMPL == 1, stage 1 must be supported according to
++     * (IHI 0070G.b) 6.3.53 SMMU_S_IDR1, Page 442.
++     */
++    if (s->secure_impl == ON_OFF_AUTO_ON &&
++        s->stage && !strcmp(s->stage, "2")) {
++        error_setg(errp,
++                    "secure-impl=on requires stage=1 or stage=nested");
 +        return false;
 +    }
-     return true;
- }
++
+     if (s->oas != OAS_MODE_44 && s->oas != OAS_MODE_48 &&
+         s->oas != OAS_MODE_AUTO) {
+         error_setg(errp, "QEMU SMMUv3 model only implements auto, "
+@@ -2570,6 +2595,13 @@ static const Property smmuv3_properties[] = {
+     DEFINE_PROP_SSIDSIZE_MODE("ssidsize", SMMUv3State, ssidsize,
+                               SSID_SIZE_MODE_AUTO),
+     DEFINE_PROP_ON_OFF_AUTO("cmdqv", SMMUv3State, cmdqv, ON_OFF_AUTO_AUTO),
++    /*
++     * SECURE_IMPL field in S_IDR1 register.
++     * Indicates whether Secure state is implemented.
++     * Defaults to auto.
++     */
++    DEFINE_PROP_ON_OFF_AUTO("secure-impl", SMMUv3State, secure_impl,
++                            ON_OFF_AUTO_AUTO),
+ };
+ 
+ static void smmuv3_instance_init(Object *obj)
+diff --git a/hw/core/machine.c b/hw/core/machine.c
+index 8342a3bb94c..d2c9eea1c2c 100644
+--- a/hw/core/machine.c
++++ b/hw/core/machine.c
+@@ -46,6 +46,7 @@ GlobalProperty hw_compat_11_1[] = {
+     { "pci-ehci-usb", "x-migrate-fetch-addr-64bit", "off" },
+     { "pcie-root-port", "speed", "16" },
+     { "virtio-blk-device", "fua", "off" },
++    { TYPE_ARM_SMMUV3, "secure-impl", "off" },
+ };
+ const size_t hw_compat_11_1_len = G_N_ELEMENTS(hw_compat_11_1);
  
 -- 
 2.34.1
