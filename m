@@ -1,102 +1,125 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FCB5606A31D
-	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 11:28:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A754606A31D
+	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 11:30:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=byaym7Db
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=YbmODUDD
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdQha-00017I-KQ; Tue, 15 Dec 2026 06:28:14 -0500
+	id 1xdQil-0001IX-AU; Tue, 15 Dec 2026 06:29:27 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xdQhZ-00016c-4l
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 06:28:13 -0500
-Received: from mail-pf1-x42d.google.com ([2607:f8b0:4864:20::42d])
+ (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
+ id 1xdQij-0001Hk-JO
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 06:29:25 -0500
+Received: from mail-wr1-x431.google.com ([2a00:1450:4864:20::431])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xdQhX-0008DL-C0
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 06:28:12 -0500
-Received: by mail-pf1-x42d.google.com with SMTP id
- d2e1a72fcca58-8e9fb9ca464so360074b3a.3
- for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 03:28:10 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
+ id 1xdQii-0002kM-2v
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 06:29:25 -0500
+Received: by mail-wr1-x431.google.com with SMTP id
+ ffacd0b85a97d-4c8fef0a906so350788f8f.1
+ for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 03:29:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797334089; x=1797938889; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=dBYGQ9ZeYdUEzbvZqgpF1sEHLzuyz++IjUc5JLroE5Q=;
- b=byaym7DbXipjWF0JfSO4DEVaqA4eSwzfiZIeNhqpJeOHc746vWFAA7VFe6+vnl1ACr
- u3m8uJhXCbTh42HS55k+imVSk+U3ENKX+5aoCmHHMvvut3n+RJe2iIAdSMD6LbKkNGPL
- itF6xFbiP9sgdo9STCYtpgU8K+IT+NoTG+FW4bnLojms82/u9lMmcyXGQzXwZMaJOBbO
- beEPU/naxg0Do+hD6/Zl5/PLxfU3YapmNCtLC3T6rJTaJoD1N6J92iMAnVGfgD/0DeTI
- kr1vAuRnoCkoip33ACybLlQclJeiXKOw/MLE3lI49Cxh6S684sOYk3VtilHSt7YaM9er
- NSVQ==
+ d=linaro.org; s=google; t=1797334162; x=1797938962; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :user-agent:references:in-reply-to:subject:cc:to:from:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=+k+8wQu2ZNx+HxG8y6i9deLkvRLSQ5NX9HldOxmbo18=;
+ b=YbmODUDDlIRqGqnDNyCnXrvtwXtqd47KSDm24UKkoMn7d+hVM/WNC/5RSQQqvfnIEK
+ UhbGCqd6sxQMgPHWoMPx3KEmUsJZV7xsd6OwyE76KXqeX39TheLB9BpnSLbA52uUCdyJ
+ 2/P5lTQP9+LosLbr4kIzBV9EIZwN82eX3sUgop4GxjNjM+xqzOfslzdxCjcl80oFRVIC
+ G55ZQUi76eLkz42a0JJoZSguIEIYSZDkDSZ+GGBlJTnxF9Xo27DVqNxkeGE6uu2y++69
+ dSNVO64ybSt6jNycvnGM4kb1YCvfY5hxhA05OKnrnrPdY0SP4qnjRQqM/UHpns/IhXpU
+ sFmg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797334089; x=1797938889;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=dBYGQ9ZeYdUEzbvZqgpF1sEHLzuyz++IjUc5JLroE5Q=;
- b=dvxcSENF2TvjGs9i+xcZELdi5C2PpqsQrvtYYXUkRHoWJWfdbetafTeH3hGf8JyE13
- rlfb/zy1Z4OP9bJ1pLwLE1rVQdCzSi5Rmd/CX3DlSWvLlxQrp8ZoE+ZRiXiEuOJ840gv
- hF41/pHw+l5v8JN4CZm2FvgNKGzNFELII1A7X+eT2ObPdyJHTi4KihxXK4T7W8+6v/Bt
- jA+nUkdMPv4aaAtFwjlSzIoRMZ+K4Ql70Qc+jqT8YYvDpJttKqbOp6X7B70fTpQmqDA5
- 2jUXOW6ZzNINBTap6A4+bi3irikNdkuFG/qKrJzoWaWd62UcZYUq4CrZ4JeAJ6yB6CKZ
- BWzw==
-X-Forwarded-Encrypted: i=1;
- AL+hErFJmOlFVMWvKcXGPehsIFgS+pBOPODGwO/A9tYfLW/Z5mMnViuVJ1x45BHMt6uP6nBvICWfD4j61EfP@nongnu.org
-X-Gm-Message-State: AB4q+uFk3A8tDvdXDMwzvR53cKZRiBsRqjEGy+qEd6lTFt3Ef+B4Wg1d
- 1l/yPF+iqG0xWPbc/1csTl2YDugb6nC2nAVnBaDLtFf72iW8lt7POaX8L3Qc4Al2UXc=
-X-Gm-Gg: AZFdTZcOPkTtThFAAYdrfhe3R4rDAVOppgtwnCLmR+n83hvZkRnOEWT1RLVvBXrmTWm
- xUlBPAOvvKDW2aWN1PLqdt7QpaMYe1ztP77UMCwPcaR14n6/BepojeOgu0r3DcJY2qnJrTG1J7V
- ihB6I0qbeXhfH9srWBQTqHEiWej+g1Uuwd5KWOKtrrKhRjLU3vKVlsfQSFi/GPIyiXQht4osYrQ
- 3jQOEgmsuvrE5v7BiBnxd5A0fW/1zkChUHKYt9VKhwHPfBK8tLKPshp0pzTYbTx4o1zzGYhbAfj
- /VrlISPIViWh4jiwrUKP+2/D12nsuTY607I4n/gMDarMkNssVNS9BmArXRDZGVFo51D9KBmcUsK
- fS6CkjeD43yBTw0elFK7Kat1+3w5MvNXbfJgprxBvLVHOtZhJ2Mufw6B6Qa77fnFvRLeCphxH6w
- TZ/sYHNHty1EJiX/g+DMKE04s9bCWmRdyAtYERQcrjnmq5fbQ2aCMsyoWgKu/qUlxT2YNpCu06V
- sGk/UC29KjG+4peTuf8Q7zlLIYLlaX5JDwee0orjy2CLrbBuffkHS5/0YvfK6uPdtJhR5HEIlj1
- rwqMYOG+sdeHrnZEW8X9BE9aPSLPOkBNezliYM2cVbMz74RjkXlTqjWe+V3zSZFE6LNTG0hE
-X-Received: by 2002:a17:90b:2dc5:b0:3b4:a63:d581 with SMTP id
- 98e67ed59e1d1-3b8e9d2c36dmr7262443a91.7.1797334089390; 
- Tue, 15 Dec 2026 03:28:09 -0800 (PST)
-Received: from [172.16.7.11] (wyn3556827.lnk.telstra.net. [144.130.175.110])
- by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b8bc40ce49sm13800073a91.3.2026.12.15.03.28.06
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 15 Dec 2026 03:28:09 -0800 (PST)
-Message-ID: <5c391d7f-4fa2-453a-9ec1-041b5a9d23bf@linaro.org>
-Date: Tue, 15 Dec 2026 22:28:02 +1100
+ d=1e100.net; s=20260707; t=1797334162; x=1797938962;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :user-agent:references:in-reply-to:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=+k+8wQu2ZNx+HxG8y6i9deLkvRLSQ5NX9HldOxmbo18=;
+ b=ZtSgbwrZ8Hm5ST0AiDlfaG6QpbkOX51BW5SAuVAgMiEXvSOH1KzrPPrsZaVDEY5jVh
+ 4Ei2D8dUK/9z8AqaoRwDc4x/Or3F3esgTbP3THq1XwQZA1gpnGs+fuAfqtBMCsIuYJgo
+ w0wLEkohezUOLUDTRe5beoftC8pXptdn+BjNMdhibx/BHEf8HoKe34HdI+ZOn3qZNCYT
+ ANXdaTObAq8LJeATZZvro+kJmx7J7gBI7215i0RM+Cb1f7vLc/zbE9vbfJ4YmMbEHIpv
+ hcB1PqqHwnVu6Rzmb21NoP9TWyoS3cAf3zFhibPHzU1qgywdkbUPsqj7mPALJa/mx+Vn
+ yzDw==
+X-Gm-Message-State: AB4q+uGXFDSCd+52dLlFypclngGkbc6Tk/LL0aAQukIlCoIb5bh/ra77
+ hYzW53wxA1zughxMLqpoqy9/Qz4TIOJYUJS/RsL41eHw4ANMe/+A41ANoeReNUXwecY=
+X-Gm-Gg: AZFdTZciFAgWBW9flJqXAJPr9HMaIpzul6jMJSgCOfoaq4lxtt38XDr9bngAMc7g1xZ
+ /vqGxpMJan3kpcDgvUCF3koMgs6p46AemLOVNqHqj3NMvQq6Y/0gu2OIH4EVsPWyqZFtelZPYnC
+ biTAB+2Iehki1OivS4ivggiw1xC86op3S1zX9t+JmPWsSiOvhB1Eib9RaqZQUwvj+QgmQ5x/vzY
+ Ynpgr8Ihs636Fv/TN66dqTjR2IpfWon1y1tUpCgtTSwCIbaH73HYFI7pY5uInv+nWnjNtJGh5lX
+ qqrCZ0E5Nxklk+lC1Z9UYIR8jwMMK1VdNCDl44bLPFqRyOqfZ0y675+ohNfrE7mDAyxyhUa7OBA
+ lHUORsz1cpL+VOdRJwQK1BqsiJ0YXXvDgCs+mN8bhrCTpVkiJ2Q/p668GkxBe9AHGsnS+umFPwG
+ Fh0flZ9+CEolOYnPEtvYQcnD31rPucyLyCLHS7c2w6R/GvoTFTsS4tsmMEl9KtKSn7N4rrR/cnL
+ hAcYvTZqzSBHCyK4j7/aa67fPyEDv9aQuGFj+lpvv2o9Nb3jyRywtCNs9YY3eHYV3kGqgVhvlvE
+ jfJH5IN/AhMHiU4hEnsZl6I/A7EBH/8aNE7PGx/p3RmPG0QttA==
+X-Received: by 2002:a05:6000:481a:b0:48e:6f76:de9d with SMTP id
+ ffacd0b85a97d-4e925402862mr3355708f8f.46.1797334162450; 
+ Tue, 15 Dec 2026 03:29:22 -0800 (PST)
+Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4e95f29524asm3227577f8f.48.2026.12.15.03.29.21
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 15 Dec 2026 03:29:21 -0800 (PST)
+Received: from draig (localhost [IPv6:::1])
+ by draig.lan (Postfix) with ESMTP id 9D6FE5F819;
+ Tue, 15 Dec 2026 11:29:20 +0000 (GMT)
+From: =?utf-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
+To: Bjoern Walk <bwalk@linux.ibm.com>
+Cc: qemu-devel@nongnu.org,  Steffen Eiden <seiden@linux.ibm.com>,  Andreas
+ Grapentin <gra@linux.ibm.com>,  Paolo Bonzini <pbonzini@redhat.com>,
+ David Hildenbrand <david@kernel.org>,  Igor Mammedov
+ <imammedo@redhat.com>,  "Michael S. Tsirkin" <mst@redhat.com>,  Richard
+ Henderson <richard.henderson@linaro.org>,  David Woodhouse
+ <dwmw2@infradead.org>,  Paul Durrant <paul@xen.org>,  Song Gao
+ <17746591750@163.com>,  Bibo Mao <maobibo@loongson.cn>,  Xianglai Li
+ <lixianglai@loongson.cn>,  Jiaxun Yang <jiaxun.yang@flygoat.com>,  Matthew
+ Rosato <mjrosato@linux.ibm.com>,  Farhan Ali <alifm@linux.ibm.com>,  Eric
+ Farman <farman@linux.ibm.com>,  Cornelia Huck <cohuck@redhat.com>,  Halil
+ Pasic <pasic@linux.ibm.com>,  Christian Borntraeger
+ <borntraeger@linux.ibm.com>,  Ilya Leoshkevich <iii@linux.ibm.com>,  Alex
+ Williamson <alex@shazbot.org>,  =?utf-8?Q?C=C3=A9dric?= Le Goater
+ <clg@redhat.com>,  Peter
+ Maydell <peter.maydell@linaro.org>,  Marcelo Tosatti
+ <mtosatti@redhat.com>,  Zhao Liu <zhao1.liu@intel.com>,  Nicholas Piggin
+ <npiggin@gmail.com>,  Harsh Prateek Bora <harshpb@linux.ibm.com>,  Amit
+ Machhiwal <amachhiw@linux.ibm.com>,  Chinmay Rath <rathc@linux.ibm.com>,
+ Glenn Miles <milesg@linux.ibm.com>,  Palmer Dabbelt <palmer@dabbelt.com>,
+ Alistair Francis <alistair.francis@wdc.com>,  Weiwei Li
+ <liwei1518@gmail.com>,  Daniel Henrique Barboza
+ <daniel.barboza@oss.qualcomm.com>,  Liu Zhiwei
+ <zhiwei_liu@linux.alibaba.com>,  Chao Liu <chao.liu@processmission.com>,
+ Peter Xu <peterx@redhat.com>,  Fabiano Rosas <farosas@suse.de>,  Laurent
+ Vivier <lvivier@redhat.com>,  kvm@vger.kernel.org (open list:Overall KVM
+ CPUs),  qemu-s390x@nongnu.org (open list:S390 PCI),  qemu-arm@nongnu.org
+ (open list:ARM TCG CPUs),  qemu-ppc@nongnu.org (open list:PowerPC TCG
+ CPUs),  qemu-riscv@nongnu.org (open list:RISC-V TCG CPUs)
+Subject: Re: [RFC Patch 3/8] kvm: Prefer including "system/kvm.h" over
+ <linux/kvm.h>
+In-Reply-To: <20261109171036.3806884-4-bwalk@linux.ibm.com> (Bjoern Walk's
+ message of "Mon, 9 Nov 2026 18:10:29 +0100")
+References: <20261109171036.3806884-1-bwalk@linux.ibm.com>
+ <20261109171036.3806884-4-bwalk@linux.ibm.com>
+User-Agent: mu4e 1.14.5-pre2; emacs 30.1
+Date: Tue, 15 Dec 2026 11:29:20 +0000
+Message-ID: <87ecbiixyn.fsf@draig.linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 8/9] tests/tcg/alpha: Add a test for underflow and
- flush to zero
-To: Matt Turner <mattst88@gmail.com>, qemu-devel@nongnu.org
-Cc: Helge Deller <deller@gmx.de>,
- =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- Aurelien Jarno <aurelien@aurel32.net>,
- Peter Maydell <peter.maydell@linaro.org>,
- =?UTF-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
-References: <20261214-alpha-fpcr-status-s-v6-0-01a5c85b22b9@gmail.com>
- <20261214-alpha-fpcr-status-s-v6-8-01a5c85b22b9@gmail.com>
-From: Richard Henderson <richard.henderson@linaro.org>
-Content-Language: en-US
-In-Reply-To: <20261214-alpha-fpcr-status-s-v6-8-01a5c85b22b9@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::42d;
- envelope-from=richard.henderson@linaro.org; helo=mail-pf1-x42d.google.com
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2a00:1450:4864:20::431;
+ envelope-from=alex.bennee@linaro.org; helo=mail-wr1-x431.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -108,29 +131,37 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/15/26 15:36, Matt Turner wrote:
-> Check that a result rounding up to the smallest normal is delivered
-> without underflow, both with dynamic rounding toward plus infinity and
-> when flushing is enabled; that an exact denormal result is flushed to
-> +0 with underflow and inexact, whatever its sign; and that a VAX
-> instruction does not leave a flushed flag that zeroes the next IEEE
-> result.
-> 
-> Signed-off-by: Matt Turner<mattst88@gmail.com>
-> ---
->   tests/tcg/alpha/meson.build      |   1 +
->   tests/tcg/alpha/test-underflow.c | 119 +++++++++++++++++++++++++++++++++++++++
->   2 files changed, 120 insertions(+)
+Bjoern Walk <bwalk@linux.ibm.com> writes:
 
-Reviewed-by: Richard Henderson <richard.henderson@linaro.org>
+> "system/kvm.h" provides scaffolding around usage of KVM definitions from
+> <linux/kvm.h> and can act as the central include for KVM-related definiti=
+ons.
+>
+> Signed-off-by: Bjoern Walk <bwalk@linux.ibm.com>
+<snip>
 
-r~
+> diff --git a/backends/hostmem-memfd.c b/backends/hostmem-memfd.c
+> index 46489212..9341169e 100644
+> --- a/backends/hostmem-memfd.c
+> +++ b/backends/hostmem-memfd.c
+> @@ -20,7 +20,6 @@
+>  #include "qom/object.h"
+>  #include "migration/cpr.h"
+>  #include "system/kvm.h"
+> -#include <linux/kvm.h>
+>  #include "qapi/qapi-type-infos-common.h"
+
+I guess this clashes with e66e5d5e3504 ("hostmem: allow building without
+KVM support") which was merged a week later.
+
+--=20
+Alex Benn=C3=A9e
+Virtualisation Tech Lead @ Linaro
 
