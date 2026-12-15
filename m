@@ -1,80 +1,80 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55EBA606A31D
-	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 11:22:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FCB5606A31D
+	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 11:28:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=l++0m38i
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=byaym7Db
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdQb0-0007h7-Id; Tue, 15 Dec 2026 06:21:26 -0500
+	id 1xdQha-00017I-KQ; Tue, 15 Dec 2026 06:28:14 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xdQau-0007fQ-VU
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 06:21:22 -0500
-Received: from mail-pf1-x435.google.com ([2607:f8b0:4864:20::435])
+ id 1xdQhZ-00016c-4l
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 06:28:13 -0500
+Received: from mail-pf1-x42d.google.com ([2607:f8b0:4864:20::42d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xdQas-0002RX-Qd
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 06:21:20 -0500
-Received: by mail-pf1-x435.google.com with SMTP id
- d2e1a72fcca58-8e32ddf6faaso365817b3a.1
- for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 03:21:18 -0800 (PST)
+ id 1xdQhX-0008DL-C0
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 06:28:12 -0500
+Received: by mail-pf1-x42d.google.com with SMTP id
+ d2e1a72fcca58-8e9fb9ca464so360074b3a.3
+ for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 03:28:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797333677; x=1797938477; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797334089; x=1797938889; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=RircY5B0WpvMwOzUlJCgBG77DfERPyt8JFvklz5FUvI=;
- b=l++0m38iIflquSFc7U1t90XwNQ7X2X6qcXE/PVhpA6BxBa2oIsPuAaVZOOS2YiCdw8
- Dro7kPWDU2r1OaeIVx3t7E2WfdZEyvxkfwu4nbqsL7rDMpJX1aADYtHf9+rSEjRz1SCp
- hNRXmoiZVMdKqeRQ+yiD8ire2FrYODjXeYdwJXT8fI/Z4qk0cCHx2MhJ0ueNnS3bIyzM
- rhI6b3uflTHIsmy1H0jyGzOCL8bcnD7SXxYllYBHCsGjyG5EfSsdsHDMV8+SBOrZaQTD
- Vk/6O9ErfwuOGdJxYUg996SpYBiiANYSy73gCrE7H7deGydvEAzP1xmU3u23ZPBLf2dA
- u4jQ==
+ bh=dBYGQ9ZeYdUEzbvZqgpF1sEHLzuyz++IjUc5JLroE5Q=;
+ b=byaym7DbXipjWF0JfSO4DEVaqA4eSwzfiZIeNhqpJeOHc746vWFAA7VFe6+vnl1ACr
+ u3m8uJhXCbTh42HS55k+imVSk+U3ENKX+5aoCmHHMvvut3n+RJe2iIAdSMD6LbKkNGPL
+ itF6xFbiP9sgdo9STCYtpgU8K+IT+NoTG+FW4bnLojms82/u9lMmcyXGQzXwZMaJOBbO
+ beEPU/naxg0Do+hD6/Zl5/PLxfU3YapmNCtLC3T6rJTaJoD1N6J92iMAnVGfgD/0DeTI
+ kr1vAuRnoCkoip33ACybLlQclJeiXKOw/MLE3lI49Cxh6S684sOYk3VtilHSt7YaM9er
+ NSVQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797333677; x=1797938477;
+ d=1e100.net; s=20260707; t=1797334089; x=1797938889;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=RircY5B0WpvMwOzUlJCgBG77DfERPyt8JFvklz5FUvI=;
- b=hjB3+0H3Al3YZa66WnxwogRcFUrSS89UqdWXoGcsHnZ+mm3SI6K4VnBK3CTSRHQt63
- f9KBBKBVSwBlrltQJBB9tba4ktWZze2rgdKi2SE0qKvU4lBI1CrxCt73pMpk7tQo5g3m
- ub2WmI3ryKRjIZ4dQ3sSwx4yU6F/U9lMtKDqSZKU2q9j1eFD10r4Edd3eaEPey6PIvSs
- 81xGbwNClx/O2gAnxt8amlMqeAWNVLWSnC/Ulw6heMGZge9w/S6THuqWYzf0cqk5eMoK
- kPOMkfnFUS+0kki5wKTW18loTT/o82b1O2QGOSq3MmBjuTOOF9ECMRiHyr21EPEzqy45
- mO5Q==
+ bh=dBYGQ9ZeYdUEzbvZqgpF1sEHLzuyz++IjUc5JLroE5Q=;
+ b=dvxcSENF2TvjGs9i+xcZELdi5C2PpqsQrvtYYXUkRHoWJWfdbetafTeH3hGf8JyE13
+ rlfb/zy1Z4OP9bJ1pLwLE1rVQdCzSi5Rmd/CX3DlSWvLlxQrp8ZoE+ZRiXiEuOJ840gv
+ hF41/pHw+l5v8JN4CZm2FvgNKGzNFELII1A7X+eT2ObPdyJHTi4KihxXK4T7W8+6v/Bt
+ jA+nUkdMPv4aaAtFwjlSzIoRMZ+K4Ql70Qc+jqT8YYvDpJttKqbOp6X7B70fTpQmqDA5
+ 2jUXOW6ZzNINBTap6A4+bi3irikNdkuFG/qKrJzoWaWd62UcZYUq4CrZ4JeAJ6yB6CKZ
+ BWzw==
 X-Forwarded-Encrypted: i=1;
- AL+hErH+OXK28hDkPKu8efHQjxkeHlSarSYLCIohjkCM/7L6Q1E0YdHJHr9mMWw0VDPuxTQygFbtg4tgoYAp@nongnu.org
-X-Gm-Message-State: AB4q+uG9373ZxWX1QmqA/NqCLA8qQLlRZJh9QR8r3TaXxtq2pmqUjHfe
- pkwKq2SXDuWkRskI25p8AG9xKtLaLspEjTO+f4fpXwf4Lm/re+7R5LBx6v4X/UJHw/Y=
-X-Gm-Gg: AZFdTZdhsxGdhP2SoBb5/S1TOLlgdcNdJdyL9Paf8OlslVkGLr3v44+1lGtxCSrLOWD
- lOa1vqrGlnvbbatQUtFPygw6fmng/CaTIZXiuJgoX9gIoWSpvpky0jkdB9b6vj3mOoXSVArf8iz
- Y2WW09IFSYsNZ7+NlNWx9f+OHUL3AgMxE6T/TjA6JPNeC4kjbG+QfqzOpALXAtjajRSY4CR+VL8
- coyEuLdIXjSDuhA5OOccaoSsgR7OSa5J8W6oQ5TyGxjUQEgBRtWCVCn5PSeNT9R/kMEh0Fvcbrz
- /Qw0COPG4qd2gu8ebHHp/FWOQqmxdxBQH5JE4Be5phbI6imPqO9czCiLtJrhUCU0hi4lnXjwQAI
- vB2dAwtCQw76/cSwKeEpioabzVJrEFad3rGancL3AX6EvNloBW0yxcsfSoz+M4nea8Aa2DA5IA4
- ntlQjl3e50lQHD3wnwoqoD8J4LjK/IURtKhuYX1bA10iI9ZdLSARZ62H0DNSwVL3IO2OUvO/YmO
- FlJgfmi8dt11Hy0txyqXDjiOUYwe1mSnJO6QcDN/jWtiRacq/YLXbZMbLJfPhHJIuEYgsfgq+LY
- AAv9MX0to5iNHvwJW/JHItXVtvUFI1R9eUpaqAi0Llgmfi8LeInFLA+lxcydz1jsD1rcAKpm
-X-Received: by 2002:a05:6a00:3019:b0:8a0:5eff:ad5b with SMTP id
- d2e1a72fcca58-8ef3d340d3emr1205430b3a.33.1797333677121; 
- Tue, 15 Dec 2026 03:21:17 -0800 (PST)
+ AL+hErFJmOlFVMWvKcXGPehsIFgS+pBOPODGwO/A9tYfLW/Z5mMnViuVJ1x45BHMt6uP6nBvICWfD4j61EfP@nongnu.org
+X-Gm-Message-State: AB4q+uFk3A8tDvdXDMwzvR53cKZRiBsRqjEGy+qEd6lTFt3Ef+B4Wg1d
+ 1l/yPF+iqG0xWPbc/1csTl2YDugb6nC2nAVnBaDLtFf72iW8lt7POaX8L3Qc4Al2UXc=
+X-Gm-Gg: AZFdTZcOPkTtThFAAYdrfhe3R4rDAVOppgtwnCLmR+n83hvZkRnOEWT1RLVvBXrmTWm
+ xUlBPAOvvKDW2aWN1PLqdt7QpaMYe1ztP77UMCwPcaR14n6/BepojeOgu0r3DcJY2qnJrTG1J7V
+ ihB6I0qbeXhfH9srWBQTqHEiWej+g1Uuwd5KWOKtrrKhRjLU3vKVlsfQSFi/GPIyiXQht4osYrQ
+ 3jQOEgmsuvrE5v7BiBnxd5A0fW/1zkChUHKYt9VKhwHPfBK8tLKPshp0pzTYbTx4o1zzGYhbAfj
+ /VrlISPIViWh4jiwrUKP+2/D12nsuTY607I4n/gMDarMkNssVNS9BmArXRDZGVFo51D9KBmcUsK
+ fS6CkjeD43yBTw0elFK7Kat1+3w5MvNXbfJgprxBvLVHOtZhJ2Mufw6B6Qa77fnFvRLeCphxH6w
+ TZ/sYHNHty1EJiX/g+DMKE04s9bCWmRdyAtYERQcrjnmq5fbQ2aCMsyoWgKu/qUlxT2YNpCu06V
+ sGk/UC29KjG+4peTuf8Q7zlLIYLlaX5JDwee0orjy2CLrbBuffkHS5/0YvfK6uPdtJhR5HEIlj1
+ rwqMYOG+sdeHrnZEW8X9BE9aPSLPOkBNezliYM2cVbMz74RjkXlTqjWe+V3zSZFE6LNTG0hE
+X-Received: by 2002:a17:90b:2dc5:b0:3b4:a63:d581 with SMTP id
+ 98e67ed59e1d1-3b8e9d2c36dmr7262443a91.7.1797334089390; 
+ Tue, 15 Dec 2026 03:28:09 -0800 (PST)
 Received: from [172.16.7.11] (wyn3556827.lnk.telstra.net. [144.130.175.110])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8ef7970579fsm1799013b3a.20.2026.12.15.03.21.13
+ 98e67ed59e1d1-3b8bc40ce49sm13800073a91.3.2026.12.15.03.28.06
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 15 Dec 2026 03:21:16 -0800 (PST)
-Message-ID: <692db59c-0770-4f3d-ac42-d5609a511e24@linaro.org>
-Date: Tue, 15 Dec 2026 22:21:11 +1100
+ Tue, 15 Dec 2026 03:28:09 -0800 (PST)
+Message-ID: <5c391d7f-4fa2-453a-9ec1-041b5a9d23bf@linaro.org>
+Date: Tue, 15 Dec 2026 22:28:02 +1100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 7/9] target/alpha: Flush tiny results to zero after
- rounding
+Subject: Re: [PATCH v6 8/9] tests/tcg/alpha: Add a test for underflow and
+ flush to zero
 To: Matt Turner <mattst88@gmail.com>, qemu-devel@nongnu.org
 Cc: Helge Deller <deller@gmx.de>,
  =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
@@ -82,14 +82,14 @@ Cc: Helge Deller <deller@gmx.de>,
  Peter Maydell <peter.maydell@linaro.org>,
  =?UTF-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
 References: <20261214-alpha-fpcr-status-s-v6-0-01a5c85b22b9@gmail.com>
- <20261214-alpha-fpcr-status-s-v6-7-01a5c85b22b9@gmail.com>
+ <20261214-alpha-fpcr-status-s-v6-8-01a5c85b22b9@gmail.com>
 From: Richard Henderson <richard.henderson@linaro.org>
 Content-Language: en-US
-In-Reply-To: <20261214-alpha-fpcr-status-s-v6-7-01a5c85b22b9@gmail.com>
+In-Reply-To: <20261214-alpha-fpcr-status-s-v6-8-01a5c85b22b9@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::435;
- envelope-from=richard.henderson@linaro.org; helo=mail-pf1-x435.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::42d;
+ envelope-from=richard.henderson@linaro.org; helo=mail-pf1-x42d.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -117,39 +117,18 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 12/15/26 15:36, Matt Turner wrote:
-> With underflow disabled (no /U), or with FPCR.UNDZ and UNFD set, Alpha
-> replaces a tiny result with +0. qemu does this with softfloat's
-> flush-to-zero, which decides before rounding and raises no exceptions.
-> On an ES47 (EV7), in round-to-nearest:
-> 
->    mult 0x4p-1024 * 0x1.fffffffffffffp-1
->      hardware: 0x4p-1024, inexact          qemu: 0
->    mult 0x4p-1024 * 0x1p-2
->      hardware: 0, underflow and inexact    qemu: 0, no exceptions
->    mult -0x4p-1024 * 0x1p-2
->      hardware: +0, underflow and inexact   qemu: -0, no exceptions
-> 
-> The first result rounds up to the smallest normal, which the hardware
-> delivers. The other two are exact denormals, which the hardware
-> flushes with underflow and inexact.
-> 
-> Flush after rounding instead. With tininess after formatting, a result
-> that rounds up to the smallest normal is kept. This resolves the TODO
-> from commit 28f13bccbe ("fpu: allow flushing of output denormals to be
-> after rounding"). softfloat keeps the sign of a flushed
-> result and raises only float_flag_output_denormal_flushed, so for the S
-> and T format results that can be tiny, replace a flushed result with +0
-> and raise underflow and inexact.
-> 
-> On Linux, the kernel's software completion of an operation with a
-> denormal operand ignores UNDZ and flushes only if the program set
-> IEEE_MAP_UMZ. As with tininess, linux-user does not model that.
+> Check that a result rounding up to the smallest normal is delivered
+> without underflow, both with dynamic rounding toward plus infinity and
+> when flushing is enabled; that an exact denormal result is flushed to
+> +0 with underflow and inexact, whatever its sign; and that a VAX
+> instruction does not leave a flushed flag that zeroes the next IEEE
+> result.
 > 
 > Signed-off-by: Matt Turner<mattst88@gmail.com>
 > ---
->   target/alpha/cpu.c        |  8 +++-----
->   target/alpha/fpu_helper.c | 46 +++++++++++++++++++++++++++++++++++++---------
->   2 files changed, 40 insertions(+), 14 deletions(-)
+>   tests/tcg/alpha/meson.build      |   1 +
+>   tests/tcg/alpha/test-underflow.c | 119 +++++++++++++++++++++++++++++++++++++++
+>   2 files changed, 120 insertions(+)
 
 Reviewed-by: Richard Henderson <richard.henderson@linaro.org>
 
