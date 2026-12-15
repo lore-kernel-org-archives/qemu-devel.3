@@ -1,32 +1,30 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0DE0606A33B
-	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 10:00:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FAEB606A327
+	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 10:01:20 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdPKH-000417-Fy; Tue, 15 Dec 2026 05:00:05 -0500
+	id 1xdPLG-0004T7-Uc; Tue, 15 Dec 2026 05:01:06 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <tangtao1634@phytium.com.cn>)
- id 1xdPKA-00040a-Ri; Tue, 15 Dec 2026 05:00:00 -0500
+ id 1xdPLE-0004SN-Eb; Tue, 15 Dec 2026 05:01:04 -0500
 Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net ([162.243.164.118])
  by eggs.gnu.org with esmtp (Exim 4.90_1)
  (envelope-from <tangtao1634@phytium.com.cn>)
- id 1xdPK8-0001xV-DM; Tue, 15 Dec 2026 04:59:58 -0500
+ id 1xdPLB-0005Hd-VN; Tue, 15 Dec 2026 05:01:03 -0500
 Received: from prodtpl.icoremail.net (unknown [10.12.1.20])
- by hzbj-icmmx-6 (Coremail) with UTF8SMTP id AQAAfwBXX1uYDyFrmMNpAg--.27522S2; 
- Tue, 15 Dec 2026 17:59:52 +0800 (CST)
+ by hzbj-icmmx-6 (Coremail) with UTF8SMTP id AQAAfwDnPNzbDyFru8RpAg--.27920S2; 
+ Tue, 15 Dec 2026 18:00:59 +0800 (CST)
 Received: from phytium.com.cn (unknown [218.76.62.144])
- by mail (Coremail) with SMTP id AQAAf8Dw4XWTDyFrjP0IAQ--.57368S3;
- Tue, 15 Dec 2026 17:59:48 +0800 (CST)
+ by mail (Coremail) with SMTP id AQAAf8DwSXTYDyFrrP0IAQ--.63774S3;
+ Tue, 15 Dec 2026 18:00:56 +0800 (CST)
 From: Tao Tang <tangtao1634@phytium.com.cn>
 To: Peter Maydell <peter.maydell@linaro.org>,
  Eric Auger <eric.auger@redhat.com>
-Cc: "Michael S . Tsirkin" <mst@redhat.com>,
- Igor Mammedov <imammedo@redhat.com>, Ani Sinha <anisinha@redhat.com>,
- Leif Lindholm <leif.lindholm@oss.qualcomm.com>, qemu-devel@nongnu.org,
+Cc: "Michael S . Tsirkin" <mst@redhat.com>, qemu-devel@nongnu.org,
  qemu-arm@nongnu.org,
  =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  Mostafa Saleh <smostafa@google.com>,
@@ -35,23 +33,22 @@ Cc: "Michael S . Tsirkin" <mst@redhat.com>,
  Jim MacArthur <jim.macarthur@linaro.org>,
  Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
  Tao Tang <tangtao1634@phytium.com.cn>
-Subject: [PATCH v7 19/28] hw/arm/smmuv3: Route IRQ and GERROR handling by
- SEC_SID
-Date: Tue, 15 Dec 2026 17:59:47 +0800
-Message-Id: <20261215095947.3408058-1-tangtao1634@phytium.com.cn>
+Subject: [PATCH v7 21/28] hw/pci: Add sec-sid property to PCIDevice
+Date: Tue, 15 Dec 2026 18:00:56 +0800
+Message-Id: <20261215100056.3409411-1-tangtao1634@phytium.com.cn>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261215095517.3401069-1-tangtao1634@phytium.com.cn>
 References: <20261215095517.3401069-1-tangtao1634@phytium.com.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: AQAAf8Dw4XWTDyFrjP0IAQ--.57368S3
-X-CM-SenderInfo: pwdqw3tdrrljuu6sx5pwlxzhxfrphubq/1tbiAQAKBWsgQ8kEOwABsx
+X-CM-TRANSID: AQAAf8DwSXTYDyFrrP0IAQ--.63774S3
+X-CM-SenderInfo: pwdqw3tdrrljuu6sx5pwlxzhxfrphubq/1tbiAQAKBWsgQ8kEQwAAsI
 Authentication-Results: hzbj-icmmx-6; spf=neutral smtp.mail=tangtao163
  4@phytium.com.cn;
-X-Coremail-Antispam: 1Uk129KBjvJXoWxKrWUGrykuw45ZF4kXw4ktFb_yoWfKFWUpr
- 4DCwnYgr4rKF15Xr9aga17uanxG34vkF1Ykr4UKFZ3C3WjkryYqr4DG3Wj93yDurykua13
- ZayfWFW8Zr1xArJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
+X-Coremail-Antispam: 1Uk129KBjvJXoWxGrWftFWkuFy3JrW7JF4xZwb_yoW5Wr1UpF
+ Z3Ca4Ikr4DGa4xCwsaq3WxGFW5ua97K3yYkrW2kw17CF4UAryYqr4YkFyj9w4UXrZ5uF1Y
+ ka4jkFW8ur1DAaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
  DUYxn0WfASr-VFAU7a7-sFnT9fnUUIcSsGvfJ3UbIYCTnIWIevJa73UjIFyTuYvj4RJUUU
  UUUUU
 Received-SPF: pass client-ip=162.243.164.118;
@@ -76,307 +73,84 @@ List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Interrupt and global error handling currently always selects the
-Non-secure register bank, even when the event or command originates
-from the Secure programming interface. This splits CMDQ_CONS.ERR from
-GERROR.CMDQ_ERR and prevents Secure software from acknowledging the
-error through S_GERRORN.
+Arm SMMUv3 uses a SEC_SID (StreamID Security state) to determine the
+security state of the programming interface that controls a transaction.
+The architecture explicitly states that the association between a device
+and its SEC_SID is a system-defined property, not something derived from
+the physical address space.
 
-Pass SEC_SID through the IRQ and GERROR helpers and all queue call
-sites so interrupt enable checks, global error reporting, and
-acknowledgement use the originating programming-interface bank.
+We need a way to represent this system-defined SEC_SID for PCI devices
+if we want to implement SMMU's Secure state. So that SMMUv3 can select
+the correct register bank and configuration when handling their streams.
 
-Add separate wired interrupt outputs for Secure EventQ, CMD_SYNC
-and GERROR. Select the output by SEC_SID, register the new outputs
-and wire them to the GIC on virt and sbsa-ref. Adjust the CMDQV ACPI
-interrupt index to account for the additional SMMU outputs.
+This patch adds a new char *sec_sid field to PCIDevice, together with
+a "sec-sid" QOM property. The property is intended to carry the
+platform-defined SEC_SID for the device; for now only Non-secure and
+Secure security states are supported.
+
+Use a string property and validate it in pci_qdev_realize() before
+registering the device. Accept only the case-sensitive strings
+"non-secure" and "secure" when the property is set.
 
 Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
-Reviewed-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-Reviewed-by: Eric Auger <eric.auger@redhat.com>
+Reviewed-by: Pierrick Bouvier <pierrick.bouvier@linaro.org>
+Reviewed-by: Jim MacArthur <jim.macarthur@linaro.org>
 ---
- include/hw/arm/smmuv3.h  | 22 ++++++++++++--------
- include/hw/arm/virt.h    |  1 +
- hw/arm/sbsa-ref.c        |  8 ++++++++
- hw/arm/smmuv3.c          | 43 ++++++++++++++++++++++++++++------------
- hw/arm/virt-acpi-build.c |  3 ++-
- hw/arm/virt.c            |  7 +++++++
- 6 files changed, 62 insertions(+), 22 deletions(-)
+ include/hw/pci/pci_device.h |  3 +++
+ hw/pci/pci.c                | 14 ++++++++++++++
+ 2 files changed, 17 insertions(+)
 
-diff --git a/include/hw/arm/smmuv3.h b/include/hw/arm/smmuv3.h
-index 07690e97c9f..aa0cdd0006e 100644
---- a/include/hw/arm/smmuv3.h
-+++ b/include/hw/arm/smmuv3.h
-@@ -57,6 +57,18 @@ typedef struct SMMUv3RegBank {
-     SMMUQueue eventq, cmdq;
- } SMMUv3RegBank;
+diff --git a/include/hw/pci/pci_device.h b/include/hw/pci/pci_device.h
+index 5cac6e16886..6e6c49fdd19 100644
+--- a/include/hw/pci/pci_device.h
++++ b/include/hw/pci/pci_device.h
+@@ -187,6 +187,9 @@ struct PCIDevice {
+     uint32_t max_bounce_buffer_size;
  
-+typedef enum {
-+    SMMU_IRQ_EVTQ,
-+    SMMU_IRQ_PRIQ,
-+    SMMU_IRQ_CMD_SYNC,
-+    SMMU_IRQ_GERROR,
-+    SMMU_IRQ_NUM_NS,
-+    SMMU_IRQ_S_EVTQ = SMMU_IRQ_NUM_NS,
-+    SMMU_IRQ_S_CMD_SYNC,
-+    SMMU_IRQ_S_GERROR,
-+    SMMU_IRQ_NUM,
-+} SMMUIrq;
+     char *sriov_pf;
 +
- struct SMMUv3State {
-     SMMUState     smmu_state;
- 
-@@ -67,7 +79,7 @@ struct SMMUv3State {
- 
-     SMMUv3RegBank bank[SMMU_SEC_SID_NUM];
- 
--    qemu_irq     irq[4];
-+    qemu_irq     irq[SMMU_IRQ_NUM];
-     QemuMutex mutex;
-     char *stage;
-     uint8_t identifier;
-@@ -87,13 +99,6 @@ struct SMMUv3State {
-     Notifier machine_done;
++    /* Arm SMMU SEC_SID */
++    char *sec_sid;
  };
  
--typedef enum {
--    SMMU_IRQ_EVTQ,
--    SMMU_IRQ_PRIQ,
--    SMMU_IRQ_CMD_SYNC,
--    SMMU_IRQ_GERROR,
--} SMMUIrq;
--
- struct SMMUv3Class {
-     /*< private >*/
-     SMMUBaseClass smmu_base_class;
-@@ -104,6 +109,7 @@ struct SMMUv3Class {
+ static inline int pci_intx(PCIDevice *pci_dev)
+diff --git a/hw/pci/pci.c b/hw/pci/pci.c
+index 57072590b11..7b6b4509e5f 100644
+--- a/hw/pci/pci.c
++++ b/hw/pci/pci.c
+@@ -107,6 +107,13 @@ static const Property pci_props[] = {
+     DEFINE_PROP_STRING("sriov-pf", PCIDevice, sriov_pf),
+     DEFINE_PROP_BIT("x-pcie-ext-tag", PCIDevice, cap_present,
+                     QEMU_PCIE_EXT_TAG_BITNR, true),
++
++    /*
++     * System-defined, statically configured SEC_SID for this PCI device, used
++     * by Arm SMMU. Only support "non-secure" and "secure" security states.
++     */
++    DEFINE_PROP_STRING("sec-sid", PCIDevice, sec_sid),
++
+     { .name = "busnr", .info = &prop_pci_busnr },
  };
  
- bool smmuv3_ats_enabled(struct SMMUv3State *s);
-+int smmuv3_get_num_irqs(struct SMMUv3State *s);
+@@ -2287,6 +2294,13 @@ static void pci_qdev_realize(DeviceState *qdev, Error **errp)
+     bool is_default_rom;
+     uint16_t class_id;
  
- #define TYPE_ARM_SMMUV3   "arm-smmuv3"
- OBJECT_DECLARE_TYPE(SMMUv3State, SMMUv3Class, ARM_SMMUV3)
-diff --git a/include/hw/arm/virt.h b/include/hw/arm/virt.h
-index 22e66d1a113..e1ec8fe53d4 100644
---- a/include/hw/arm/virt.h
-+++ b/include/hw/arm/virt.h
-@@ -79,6 +79,7 @@ enum {
-     VIRT_GICV5_ITS_TR_EL3,
-     VIRT_GICV5_ITS_TR_REALM,
-     VIRT_SMMU,
-+    VIRT_SMMU_SECURE,
-     VIRT_UART0,
-     VIRT_MMIO,
-     VIRT_RTC,
-diff --git a/hw/arm/sbsa-ref.c b/hw/arm/sbsa-ref.c
-index 158b461eb48..ad6d0171723 100644
---- a/hw/arm/sbsa-ref.c
-+++ b/hw/arm/sbsa-ref.c
-@@ -82,6 +82,7 @@ enum {
-     SBSA_GWDT_REFRESH,
-     SBSA_GWDT_CONTROL,
-     SBSA_SMMU,
-+    SBSA_SMMU_SECURE,
-     SBSA_UART,
-     SBSA_RTC,
-     SBSA_PCIE,
-@@ -155,6 +156,7 @@ static const int sbsa_ref_irqmap[] = {
-     [SBSA_XHCI] = 11,
-     [SBSA_SMMU] = 12, /* ... to 15 */
-     [SBSA_GWDT_WS0] = 16,
-+    [SBSA_SMMU_SECURE] = 17,
- };
- 
- static uint64_t sbsa_ref_cpu_mp_affinity(SBSAMachineState *sms, int idx)
-@@ -618,6 +620,7 @@ static void create_smmu(const SBSAMachineState *sms, PCIBus *bus,
- {
-     hwaddr base = sbsa_ref_memmap[SBSA_SMMU].base;
-     int irq =  sbsa_ref_irqmap[SBSA_SMMU];
-+    int secure_irq = sbsa_ref_irqmap[SBSA_SMMU_SECURE];
-     DeviceState *dev;
-     int i;
- 
-@@ -636,6 +639,11 @@ static void create_smmu(const SBSAMachineState *sms, PCIBus *bus,
-         sysbus_connect_irq(SYS_BUS_DEVICE(dev), i,
-                            qdev_get_gpio_in(sms->gic, irq + i));
-     }
-+    for (i = SMMU_IRQ_NUM_NS; i < smmuv3_get_num_irqs(ARM_SMMUV3(dev)); i++) {
-+        sysbus_connect_irq(SYS_BUS_DEVICE(dev), i,
-+                           qdev_get_gpio_in(sms->gic,
-+                                            secure_irq + i - SMMU_IRQ_NUM_NS));
++    if (pci_dev->sec_sid && strcmp(pci_dev->sec_sid, "non-secure") &&
++        strcmp(pci_dev->sec_sid, "secure")) {
++        error_setg(errp, "Invalid sec-sid value '%s'; "
++                   "expected 'non-secure' or 'secure'", pci_dev->sec_sid);
++        return;
 +    }
- }
- 
- static void create_pcie(SBSAMachineState *sms,
-diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
-index a2ed97d797b..d7eeccf77ce 100644
---- a/hw/arm/smmuv3.c
-+++ b/hw/arm/smmuv3.c
-@@ -49,13 +49,12 @@
-  *
-  * @irq: irq type
-  * @gerror_mask: mask of gerrors to toggle (relevant if @irq is GERROR)
-+ * @sec_sid: security state of the programming interface
-  */
- static void smmuv3_trigger_irq(SMMUv3State *s, SMMUIrq irq,
--                               uint32_t gerror_mask)
-+                               uint32_t gerror_mask, SMMUSecSID sec_sid)
- {
--    SMMUSecSID sec_sid = SMMU_SEC_SID_NS;
-     SMMUv3RegBank *bank = smmuv3_bank(s, sec_sid);
--
-     bool pulse = false;
- 
-     switch (irq) {
-@@ -83,16 +82,27 @@ static void smmuv3_trigger_irq(SMMUv3State *s, SMMUIrq irq,
-         pulse = smmuv3_gerror_irq_enabled(s, sec_sid);
-         break;
-     }
-+    default:
-+        g_assert_not_reached();
-     }
-     if (pulse) {
--            trace_smmuv3_trigger_irq(irq);
--            qemu_irq_pulse(s->irq[irq]);
-+        int irq_index = irq;
 +
-+        if (smmu_sec_sid_is_secure(sec_sid)) {
-+            irq_index += SMMU_IRQ_NUM_NS;
-+            /* Secure IRQs omit PRIQ, so shift later indices down by one. */
-+            if (irq > SMMU_IRQ_PRIQ) {
-+                irq_index--;
-+            }
-+        }
-+        trace_smmuv3_trigger_irq(irq_index);
-+        qemu_irq_pulse(s->irq[irq_index]);
-     }
- }
- 
--static void smmuv3_write_gerrorn(SMMUv3State *s, uint32_t new_gerrorn)
-+static void smmuv3_write_gerrorn(SMMUv3State *s, uint32_t new_gerrorn,
-+                                 SMMUSecSID sec_sid)
- {
--    SMMUSecSID sec_sid = SMMU_SEC_SID_NS;
-     SMMUv3RegBank *bank = smmuv3_bank(s, sec_sid);
-     uint32_t pending = bank->gerror ^ bank->gerrorn;
-     uint32_t toggled = bank->gerrorn ^ new_gerrorn;
-@@ -173,7 +183,7 @@ static MemTxResult smmuv3_write_eventq(SMMUv3State *s, SMMUSecSID sec_sid,
-     }
- 
-     if (!smmuv3_q_empty(q)) {
--        smmuv3_trigger_irq(s, SMMU_IRQ_EVTQ, 0);
-+        smmuv3_trigger_irq(s, SMMU_IRQ_EVTQ, 0, sec_sid);
-     }
-     return MEMTX_OK;
- }
-@@ -187,7 +197,8 @@ void smmuv3_propagate_event(SMMUv3State *s, Evt *evt, SMMUSecSID sec_sid)
-     QEMU_LOCK_GUARD(&s->mutex);
-     r = smmuv3_write_eventq(s, sec_sid, evt);
-     if (r != MEMTX_OK) {
--        smmuv3_trigger_irq(s, SMMU_IRQ_GERROR, R_GERROR_EVENTQ_ABT_ERR_MASK);
-+        smmuv3_trigger_irq(s, SMMU_IRQ_GERROR,
-+                           R_GERROR_EVENTQ_ABT_ERR_MASK, sec_sid);
-     }
- }
- 
-@@ -1474,7 +1485,7 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
-         switch (type) {
-         case SMMU_CMD_SYNC:
-             if (CMD_SYNC_CS(&cmd) & CMD_SYNC_SIG_IRQ) {
--                smmuv3_trigger_irq(s, SMMU_IRQ_CMD_SYNC, 0);
-+                smmuv3_trigger_irq(s, SMMU_IRQ_CMD_SYNC, 0, sec_sid);
-             }
-             break;
-         case SMMU_CMD_PREFETCH_CONFIG:
-@@ -1706,7 +1717,8 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
-     if (cmd_error) {
-         trace_smmuv3_cmdq_consume_error(smmu_cmd_string(type), cmd_error);
-         smmu_write_cmdq_err(s, cmd_error, sec_sid);
--        smmuv3_trigger_irq(s, SMMU_IRQ_GERROR, R_GERROR_CMDQ_ERR_MASK);
-+        smmuv3_trigger_irq(s, SMMU_IRQ_GERROR,
-+                           R_GERROR_CMDQ_ERR_MASK, sec_sid);
-     }
- 
-     trace_smmuv3_cmdq_consume_out(Q_PROD(q), Q_CONS(q),
-@@ -1849,7 +1861,7 @@ static MemTxResult smmu_writel(SMMUv3State *s, hwaddr offset,
-         bank->irq_ctrl = data;
-         break;
-     case A_GERRORN:
--        smmuv3_write_gerrorn(s, data);
-+        smmuv3_write_gerrorn(s, data, reg_sec_sid);
-         /*
-          * By acknowledging the CMDQ_ERR, SW may notify cmds can
-          * be processed again
-@@ -2249,11 +2261,16 @@ static const MemoryRegionOps smmu_mem_ops = {
-     },
- };
- 
-+int smmuv3_get_num_irqs(SMMUv3State *s)
-+{
-+    return SMMU_IRQ_NUM;
-+}
-+
- static void smmu_init_irq(SMMUv3State *s, SysBusDevice *dev)
- {
-     int i;
- 
--    for (i = 0; i < ARRAY_SIZE(s->irq); i++) {
-+    for (i = 0; i < smmuv3_get_num_irqs(s); i++) {
-         sysbus_init_irq(dev, &s->irq[i]);
-     }
- }
-diff --git a/hw/arm/virt-acpi-build.c b/hw/arm/virt-acpi-build.c
-index 5670d1eca71..812139a5422 100644
---- a/hw/arm/virt-acpi-build.c
-+++ b/hw/arm/virt-acpi-build.c
-@@ -1169,7 +1169,8 @@ static void acpi_dsdt_add_tegra241_cmdqv(Aml *scope, VirtMachineState *vms)
-         sbdev = SYS_BUS_DEVICE(obj);
-         base = platform_bus_get_mmio_addr(pbus, sbdev, 1);
-         base += vms->memmap[VIRT_PLATFORM_BUS].base;
--        irq = platform_bus_get_irqn(pbus, sbdev, NUM_SMMU_IRQS);
-+        irq = platform_bus_get_irqn(pbus, sbdev,
-+                                    smmuv3_get_num_irqs(ARM_SMMUV3(obj)));
-         irq += vms->irqmap[VIRT_PLATFORM_BUS];
-         irq += ARM_SPI_BASE;
- 
-diff --git a/hw/arm/virt.c b/hw/arm/virt.c
-index 0b11f7e328c..d1e12ae1b54 100644
---- a/hw/arm/virt.c
-+++ b/hw/arm/virt.c
-@@ -267,6 +267,7 @@ static const int a15irqmap[] = {
-     [VIRT_UART1] = 8,
-     [VIRT_ACPI_GED] = 9,
-     [VIRT_GWDT_WS0] = 10,
-+    [VIRT_SMMU_SECURE] = 11,
-     [VIRT_MMIO] = 16, /* ...to 16 + NUM_VIRTIO_TRANSPORTS - 1 */
-     [VIRT_GIC_V2M] = 48, /* ...to 48 + NUM_GICV2M_SPIS - 1 */
-     [VIRT_SMMU] = 74,    /* ...to 74 + NUM_SMMU_IRQS - 1 */
-@@ -2069,6 +2070,7 @@ static void create_smmu(const VirtMachineState *vms, PCIBus *bus)
- {
-     VirtMachineClass *vmc = VIRT_MACHINE_GET_CLASS(vms);
-     int irq =  vms->irqmap[VIRT_SMMU];
-+    int secure_irq = vms->irqmap[VIRT_SMMU_SECURE];
-     int i;
-     hwaddr base = vms->memmap[VIRT_SMMU].base;
-     hwaddr size = vms->memmap[VIRT_SMMU].size;
-@@ -2095,6 +2097,11 @@ static void create_smmu(const VirtMachineState *vms, PCIBus *bus)
-         sysbus_connect_irq(SYS_BUS_DEVICE(dev), i,
-                            qdev_get_gpio_in(vms->gic, irq + i));
-     }
-+    for (i = SMMU_IRQ_NUM_NS; i < smmuv3_get_num_irqs(ARM_SMMUV3(dev)); i++) {
-+        sysbus_connect_irq(SYS_BUS_DEVICE(dev), i,
-+                           qdev_get_gpio_in(vms->gic,
-+                                            secure_irq + i - SMMU_IRQ_NUM_NS));
-+    }
-     create_smmuv3_dt_bindings(vms, base, size, irq);
- }
- 
+     /*
+      * capped by systemd (see: udev-builtin-net_id.c)
+      * as it's the only known user honor it to avoid users
 -- 
 2.34.1
 
