@@ -1,71 +1,102 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11DBF606A31D
-	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 15:40:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37C02606A31D
+	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 15:41:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=QbhK57wJ
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=VwehhXLr
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdUd5-0008Tn-1v; Tue, 15 Dec 2026 10:39:51 -0500
+	id 1xdUel-00011O-8D; Tue, 15 Dec 2026 10:41:35 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <thuth@redhat.com>) id 1xdUci-0008Kj-To
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 10:39:34 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <thuth@redhat.com>) id 1xdUcg-0003Xy-SY
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 10:39:28 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797349164;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:
- content-transfer-encoding:content-transfer-encoding;
- bh=9xdmQMXSQ7f1djjX0c3ig5JvWhcpddpxRJ1QPd1qY4Q=;
- b=QbhK57wJv7LKJl517kZZvP+o/FFj04i7e+WKpYAYL4Ro6DrsKDqYFEpdHgZI4pPI4z0zr7
- pG3ortPo7SKj4ZPEHmA8AaxI9dSJTXCsBQR3OwO9jPyyCuF+0ePbOobnPYpadepqgjKAsp
- GzJRi+GTOtbIb5IP4w2lImQYpBhlXjY=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-124-Tt_ewjOcNOS2dQMdPIl3nw-1; Tue,
- 15 Dec 2026 15:39:18 +0000
-X-MC-Unique: Tt_ewjOcNOS2dQMdPIl3nw-1
-X-Mimecast-MFC-AGG-ID: Tt_ewjOcNOS2dQMdPIl3nw_1797349157
-Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 286E81800476; Tue, 15 Dec 2026 15:39:17 +0000 (UTC)
-Received: from thuth-p1g4.redhat.corp
- (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
- by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 4E395420; Tue, 15 Dec 2026 15:39:15 +0000 (UTC)
-From: Thomas Huth <thuth@redhat.com>
-To: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org,
-	qemu-arm@nongnu.org
-Subject: [PATCH] hw/sensor/max31785: Prohibit possible out-of-bounds array
- accesses
-Date: Tue, 15 Dec 2026 16:39:13 +0100
-Message-ID: <20261215153913.735607-1-thuth@redhat.com>
+ (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
+ id 1xdUeY-0000wn-At
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 10:41:26 -0500
+Received: from mail-wm1-x332.google.com ([2a00:1450:4864:20::332])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
+ id 1xdUeV-0004GD-W8
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 10:41:22 -0500
+Received: by mail-wm1-x332.google.com with SMTP id
+ 5b1f17b1804b1-4bc1c346855so9590115e9.1
+ for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 07:41:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1797349277; x=1797954077; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :user-agent:references:in-reply-to:subject:cc:to:from:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=ammwKSL3Lcv6e80R2YBZLwYTXh6BA4A4M/C8MLfsW70=;
+ b=VwehhXLr6KeQEaU9DEZ7OtT548ZzmgppIYLn5zn5VX0wY/gqmYLDZNgtvHYFCHlmaz
+ aMHlaUaCG6InpkvTN8aQ7tM4dzT2QuGkKLGErSjlng7bLP6wqI+IEiRh++xPlCohf5as
+ 26JmscAoRIb0eFHFggHJfSr7Y1rEGLGlB/4IikSXx3yg177rwtv8ceoYMAItM2PtKEzU
+ dliIakGehAeVCtFO1URsPWFSz+5XHEWTsRTQhNIW/LDR6VePAZ0eO6+onYCGhjYKsBBH
+ EJbMppUC1s0RAX05MN3jGuI+5zPF/qKM0y+RwBFqyaVgjQ9kjbtDYXGGRvMD4N7Ys5Nk
+ AnpQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797349277; x=1797954077;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :user-agent:references:in-reply-to:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=ammwKSL3Lcv6e80R2YBZLwYTXh6BA4A4M/C8MLfsW70=;
+ b=zlcHCdgUxO84ykR0AAAW8E4HnihD9PfiaApEwMYDL343RlV6mJn0Dy7TUTNKfL516s
+ VUbj5bbExWwnrpxb4S++JElYVjbl5M6j2x+/yCWyhkKGaB/pUbLda27wahc6jJS4KlGr
+ H7x6DwyotzPIYgLZSW1g2fvMLRQhsVO01fcDA9+tReC2y1tDUTBdM4L4IhADMEfWiTpu
+ H0fSd2bLTOw7yCsI8B2VdXEzv85K8AE6DSg6goOX4mdFR32AFKTTnDvWkVV0KZ0/vehN
+ ImR/naDy1QzlX/kPsIhmnjdFEyYRtUJylk1rcQQQnLL2ZsEgYCyHzmcYeEjmQrXyll83
+ LQxA==
+X-Gm-Message-State: AB4q+uFxizqw9d5pQ0PPno09H7FMzervl98AiaoCA487pZJfDTCyvaGN
+ ogNslCMgQdCW0jDU4fur2DFf7hIad3lAdg7Cx7zAL9kvVG8lhTQTIZJbhWKY409dn94=
+X-Gm-Gg: AZFdTZeA5fCXY5+FBLh58pmIV4L5Szg/vuj+Dc+7qxHhgh52rvh1owzOvaDz5U4CjCc
+ TNbyExR09KJcfq+h1LqlIQTl5Y1Leg8xgv5KT8uiUT31Qg8s/2zDY/0tgHkoF3fPPfhdvnWOXyE
+ v22iEdWq4IqqIORaEU/fy2oryoDlQBdqwvOOXJzF12I6aFK5hILArM/d+jZoa5m/Lu4cp2X75ER
+ pzhDlPe0Od+ln9ydiPvcQTvRAMFI2FXb8Hi7xzbS9ZbbDzzf9vm6GmaW5FxpnXAhe7pYUOvhmdr
+ CH1IHMxgQxsDpAWXprj3WPiC8TYpUo/4Gx80YaEZVh78pisialhsVuW9rwxQ9f6K7W68MikMhCM
+ I+gTStIOAJ6B79r7+z9V5Ap16eJPt5nz+Ev2CunAMqbseFjrboYIhqT6crvOwHBmURGGyXbfJiC
+ RImggOFhEtEBUY/Wolxwv+rB1mDByE1chob2D/k/yhy60E4qt3KxoXAckEGfDGqFb/bpoupqANB
+ tIfn85gq+vu0067eLK8B/SPh1AaT6JmG2a+G4q3XdH30/b288JGPmxRms+VAM7UFQjzYWJRg9hH
+ iDnH9IB9g/mVZdOm3TCEJdu21OoeJNV7wW6HBDdM+Iqdkr9Y9A==
+X-Received: by 2002:a05:600c:4e14:b0:4bd:811d:5862 with SMTP id
+ 5b1f17b1804b1-4bd811d5dc3mr140812985e9.6.1797349277188; 
+ Tue, 15 Dec 2026 07:41:17 -0800 (PST)
+Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bd897b546fsm88361125e9.12.2026.12.15.07.41.15
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 15 Dec 2026 07:41:16 -0800 (PST)
+Received: from draig (localhost [IPv6:::1])
+ by draig.lan (Postfix) with ESMTP id E9EC85F819;
+ Tue, 15 Dec 2026 15:41:14 +0000 (GMT)
+From: =?utf-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
+To: Ole =?utf-8?Q?Andr=C3=A9?= Vadla =?utf-8?Q?Ravn=C3=A5s?= <oleavr@frida.re>
+Cc: qemu-devel@nongnu.org,  Richard Henderson
+ <richard.henderson@linaro.org>,  Paolo Bonzini <pbonzini@redhat.com>,
+ Philippe =?utf-8?Q?Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,  Zhao
+ Liu <zhao1.liu@intel.com>
+Subject: Re: [PATCH 1/5] accel/tcg: Test for clean pages under the TLB lock
+ on fill
+In-Reply-To: <20261215140056.23902-2-oleavr@frida.re> ("Ole =?utf-8?Q?Andr?=
+ =?utf-8?Q?=C3=A9?= Vadla
+ =?utf-8?Q?Ravn=C3=A5s=22's?= message of "Tue, 15 Dec 2026 15:00:52 +0100")
+References: <20261215140056.23902-1-oleavr@frida.re>
+ <20261215140056.23902-2-oleavr@frida.re>
+User-Agent: mu4e 1.14.5-pre2; emacs 30.1
+Date: Tue, 15 Dec 2026 15:41:14 +0000
+Message-ID: <87zeu6h7qd.fsf@draig.linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=thuth@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -42
-X-Spam_score: -4.3
-X-Spam_bar: ----
-X-Spam_report: (-4.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.523,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2a00:1450:4864:20::332;
+ envelope-from=alex.bennee@linaro.org; helo=mail-wm1-x332.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -77,67 +108,78 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-22.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The "receive_byte" handlers of a PMBus device can be called with
-pmdev->page set to PB_ALL_PAGES = 0xff. In this case the max31785
-device accesses its mfr_mode[], fault_response[] and time_count[]
-arrays outside of their bounds. For reading, we should follow the
-comment in pmbus_receive_byte():
+Ole Andr=C3=A9 Vadla Ravn=C3=A5s <oleavr@frida.re> writes:
 
- Reading from all pages will return the value from page 0
+> tlb_set_page_full() decides whether a writable RAM page needs
+> TLB_NOTDIRTY before taking the TLB lock.  If another vCPU translates
+> code from the page in between, tlb_protect_code() clears the dirty flag
+> and flags existing entries before ours is installed, so the new entry
+> lets stores to the code page through without invalidating its TBs.
+>
+> Do the test under the lock.  tlb_protect_code() clears the flag before
+> taking the lock to flag entries, so either the test sees the page clean
+> or the entry is installed by the time it is flagged.
+>
+> Signed-off-by: Ole Andr=C3=A9 Vadla Ravn=C3=A5s <oleavr@frida.re>
+> ---
+>  accel/tcg/cputlb.c | 15 ++++++++++++---
+>  1 file changed, 12 insertions(+), 3 deletions(-)
+>
+> diff --git a/accel/tcg/cputlb.c b/accel/tcg/cputlb.c
+> index d79eae5..de56e05 100644
+> --- a/accel/tcg/cputlb.c
+> +++ b/accel/tcg/cputlb.c
+> @@ -999,7 +999,7 @@ void tlb_set_page_full(CPUState *cpu, int mmu_idx,
+>      hwaddr iotlb, xlat, sz, paddr_page;
+>      vaddr addr_page;
+>      int asidx, wp_flags, prot;
+> -    bool is_ram, is_romd;
+> +    bool is_ram, is_romd, may_be_clean =3D false;
+>=20=20
+>      assert_cpu_is_self_or_stopped(cpu);
+>=20=20
+> @@ -1046,8 +1046,8 @@ void tlb_set_page_full(CPUState *cpu, int mmu_idx,
+>          if (prot & PAGE_WRITE) {
+>              if (section->readonly) {
+>                  write_flags |=3D TLB_DISCARD_WRITE;
+> -            } else if (physical_memory_is_clean(iotlb)) {
+> -                write_flags |=3D TLB_NOTDIRTY;
+> +            } else {
+> +                may_be_clean =3D true;
+>              }
+>          }
+>      } else {
+> @@ -1079,6 +1079,15 @@ void tlb_set_page_full(CPUState *cpu, int mmu_idx,
+>       */
+>      qemu_spin_lock(&tlb->c.lock);
+>=20=20
+> +    /*
+> +     * tlb_protect_code() clears the dirty flag before it takes our lock=
+ to
+> +     * flag existing entries, so test it under the lock: either we see t=
+he
+> +     * page clean, or the entry is in place by the time it is flagged.
+> +     */
+> +    if (may_be_clean && physical_memory_is_clean(iotlb)) {
+> +        write_flags |=3D TLB_NOTDIRTY;
+> +    }
+> +
 
-Thus make sure to use page index 0 here.
+I don't understand this move - how has the physical_memory_is_clean(iotlb) =
+been
+serialised by qemu_spin_lock(&tlb->c.lock)?
 
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/5015
-Signed-off-by: Thomas Huth <thuth@redhat.com>
----
- hw/sensor/max31785.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+>      /* Note that the tlb is no longer clean.  */
+>      tlb->c.dirty |=3D 1 << mmu_idx;
 
-diff --git a/hw/sensor/max31785.c b/hw/sensor/max31785.c
-index 468858a60e4..c5fb62a432c 100644
---- a/hw/sensor/max31785.c
-+++ b/hw/sensor/max31785.c
-@@ -169,6 +169,8 @@ typedef struct MAX31785State {
- static uint8_t max31785_read_byte(PMBusDevice *pmdev)
- {
-     MAX31785State *s = MAX31785(pmdev);
-+    uint8_t page = pmdev->page < MAX31785_TOTAL_NUM_PAGES ? pmdev->page : 0;
-+
-     switch (pmdev->code) {
- 
-     case PMBUS_FAN_CONFIG_1_2:
-@@ -220,7 +222,7 @@ static uint8_t max31785_read_byte(PMBusDevice *pmdev)
-         break;
- 
-     case MAX31785_MFR_MODE:
--        pmbus_send16(pmdev, s->mfr_mode[pmdev->page]);
-+        pmbus_send16(pmdev, s->mfr_mode[page]);
-         break;
- 
-     case MAX31785_MFR_VOUT_PEAK:
-@@ -245,11 +247,11 @@ static uint8_t max31785_read_byte(PMBusDevice *pmdev)
-         break;
- 
-     case MAX31785_MFR_FAULT_RESPONSE:
--        pmbus_send8(pmdev, s->fault_response[pmdev->page]);
-+        pmbus_send8(pmdev, s->fault_response[page]);
-         break;
- 
-     case MAX31785_MFR_TIME_COUNT: /* R/W 32 */
--        pmbus_send32(pmdev, s->time_count[pmdev->page]);
-+        pmbus_send32(pmdev, s->time_count[page]);
-         break;
- 
-     case MAX31785_MFR_TEMP_SENSOR_CONFIG: /* R/W 16 */
--- 
-2.56.1
-
+--=20
+Alex Benn=C3=A9e
+Virtualisation Tech Lead @ Linaro
 
