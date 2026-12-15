@@ -1,141 +1,154 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 664F2606A334
-	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 21:59:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 303DD606A31D
+	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 22:03:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JJeAo8re;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NWG6PqCq
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fA5luTeQ;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=C9t2KiNX
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdaXW-0007Kz-J4; Tue, 15 Dec 2026 16:58:30 -0500
+	id 1xdac0-0000o4-7E; Tue, 15 Dec 2026 17:03:08 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xdaXQ-0007Je-1f
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 16:58:24 -0500
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+ id 1xdabs-0000n2-PS
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 17:03:01 -0500
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xdaXN-0001VG-Lx
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 16:58:23 -0500
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+ id 1xdabq-0003fX-Pe
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 17:03:00 -0500
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BFLGOax1178496
- for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 21:58:19 GMT
+ 6BFLH813109419
+ for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 22:02:57 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:message-id
- :mime-version:subject:to; s=qcppdkim1; bh=ut/1Xwb8Sv1bYF0xF4l/Mn
- GzaY4XuwCqtO0l4Es5TtE=; b=JJeAo8retcBJ4O4HyyBVFhDocS9tBxi5Tun/cB
- q0mPuD3ZZ2snx0u71pa9J4C/hulHQHF/OJ3PFMeqSjf4ct+vTCeDeulvyfTGCkoi
- vi3i92ccvAEq2ZfcBDyhO+WoVu4zH7BKJyejDF7BkolEV44Q0Kff1uZh9rittUbr
- hSoezjuhvOL7VUHoto46QHbzyPt2+zGu5LxyeFm1NjxhEypZ6ZhIs8+WqFTtEIe+
- Wc69IolY+U2BSpuTENTOlMJJF1coNACcjAiFS9ScqcY61NTPyEf5ddEuJJEIrSE2
- 5r88n57N+iYCvAg4AFf8UDBJe88OWc7/CbXKAMTc1u/CO4zg==
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
- [209.85.222.199])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkbcfrjce-1
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ 5+I7Y1SjQToXt4oqZ8p0OwRC5RaT8BSFmdwzIaEL8WM=; b=fA5luTeQBOf3Bm7h
+ 7WxAeiSj01vrRHWR74oa1V0FyocWJHezIX18NHhPQT5y++18pPAtL1w49CH9KAlt
+ ItSoYGuBt916/7OBMOWmHUE8UmIfv3eWmN/IdlQvm2T6IJNeam94RPPP6iOvfJ70
+ 6MN5OXsADyg9Vfx6e8aDLbM7s1O8J4vC7a1ekt9wKX2Ueo/Q5wMd605l/kahAWTu
+ FdYkrA25z9Xkj12TD5n0J/8Jbq7Hk/8HeCKyS04Y06LPYtuyHCIhru3WBF57Es+b
+ f/B0xRhDtmcaQKRgmPiw4/WP1Sf9+ot/wN5ULJiC5z7mRiAPae0lvdpOMnDmFuyG
+ Glyikg==
+Received: from mail-vk1-f197.google.com (mail-vk1-f197.google.com
+ [209.85.221.197])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jk17e3juc-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 21:58:19 +0000 (GMT)
-Received: by mail-qk1-f199.google.com with SMTP id
- af79cd13be357-94a37bdbae0so221539885a.0
- for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 13:58:19 -0800 (PST)
+ for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 22:02:56 +0000 (GMT)
+Received: by mail-vk1-f197.google.com with SMTP id
+ 71dfb90a1353d-5f0185f6df8so976858e0c.3
+ for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 14:02:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797371899; x=1797976699; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=ut/1Xwb8Sv1bYF0xF4l/MnGzaY4XuwCqtO0l4Es5TtE=;
- b=NWG6PqCqdyBYmyKKuTRKdoukyDLt5i0WrxRAn6uGQ1h3RrHFfFlHeAWF6CCfna7PTU
- u0o4BpQvU+Wa/xR0ZvkDJ5IL7or+E3pXVGcWAYBcH9tNr7GXhVb1watfn9I2Wd2EddLv
- 5Lynkim730IQNZM45ZMXVHt5sDXiyTuYSI6A2X07y2bVoZYKeQ55Txg9ImkbR+3O9Wd9
- dPjeexFfdfBziLv+lMeT7Nok+9ySNd+ZetjgCXEoTbag5+ESaEEcsA2AtYbb+uHN2p/a
- zzB6HUbuv46nI6ERiEfOrBAeNdi/gDW6r/mzlnSonyQlJLxAnrmi4dfjaIDBRsd7W2cj
- LNdw==
+ d=oss.qualcomm.com; s=google; t=1797372175; x=1797976975; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=5+I7Y1SjQToXt4oqZ8p0OwRC5RaT8BSFmdwzIaEL8WM=;
+ b=C9t2KiNXFpzWEb1L1ab/MKKQqRaCL/q6wzhvvSPgr4nrz9NLw/r/ai5slSY+i5DzG7
+ eh4bG7nEGZ/ul2EsSOYTDaaBTjtEDDsDofJojaPaqjMNzaGG7heXTpWItQR1SM+h3i5o
+ lt4UtcT4K2esqpPxT+Ebn9zgDYnNi1LzQ1F0P1bIdgUDKYnUKaqGP3ieLnWCD0+L/JjL
+ p2LQQD689O1hp4tqz39Sv1XESu6gKMh3VRwWJJHo3JOWbJiigjLCSvEkxuDLiqHG8l0U
+ vNMme9Kb+adbYa5yU3fJKhFz6Tg9GDsHFT5TQAzaWbM0MV0hQw0XjhueBfOJXlnLG8pa
+ N29w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797371899; x=1797976699;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=ut/1Xwb8Sv1bYF0xF4l/MnGzaY4XuwCqtO0l4Es5TtE=;
- b=fUiAHDoKWjyEJRwMXwkj4eurYF6izvMd90l8YU0YGMFPGtOlb/W2UNQlvClH8wYRz5
- Qd91FkNPyYyDLZbgfZneHzdAQKc0tvAMA+iUJxveiNIH1ZUX9QRwsMpuUgAtrYyYS5p0
- UBNPQW0XpLJANaP7N/osPZRWOroZcPTUkjWQmQMzR9oOgXM4WVXDgKh3/Sj30hZh4AhH
- 0EHdk8XRdhzAODHjQMFlQ8t94DWVIHcujcKplKx/+7DEF1tMMVuVAbDOyS4oFA+FOl5V
- 2xf+GiuDTP780LMV19mfCnQ0QPMrwzKuhFsXiTyv9wXT1Y+vcfRcroIjTA0JEI+qSQAN
- dwqA==
-X-Gm-Message-State: AB4q+uEY79JbZHd9s2dyXr0t34SgXKZ3kPCSidV9m1KF68vj7MGI2NMU
- WOrUFB1Kh6fgDYlmWDSTyUqkI8zmYibYKZKmTeoEdE4i+/zNu722w1p0AyxY9+EcuHIwSW/d0It
- ewf6pQuk7ADO63Glk28/9DOlqEmfU9AIJXVmDYq2zxW+3JLvv3NR05L3ITL/oHoSxdbtm
-X-Gm-Gg: AZFdTZd1LEKWamgcqo0ZK8mA80BcZQ9d4f325pNHYakCLclMapCHNaYJF6VNv22Furv
- QjE/uSJqHis5TL17XVLGjONWElfv8MaFFfU5NELxErUBbK6RKC458ua3s7iKzxopswovFnDYxOx
- MudMFXo0CnQYmJIhXiG4mv+DufowUI18zrUuhRlZKQtaREQNn5uFkmVgRJRTF21rXkhe1sDUNgA
- KEd3JPiu6NhJS2EiENDbEJyyWsb5xAPM9YLwwIBnAAnHcbNbxzuvZYclYX08d7BXz798aW7I6yy
- VA9l005wXn5hDRiF7B1bWk8bKec+ZuU7ZabAhYazvdah7KaJgzcenQhGOsMeAC0Y/PiD3f1WUpo
- hELXQPEuOGV47bQIUJ4uxaqa1fffbphef+bLSrPGuJd7D57KQZIg1iqHK+IecSbxqRa/chVyw9t
- XIftOBXHPn7FlRY7UQPXAvi4Nr
-X-Received: by 2002:a05:620a:9489:b0:94a:cd76:a468 with SMTP id
- af79cd13be357-94d4563f08fmr76551585a.4.1797371898517; 
- Tue, 15 Dec 2026 13:58:18 -0800 (PST)
-X-Received: by 2002:a05:620a:9489:b0:94a:cd76:a468 with SMTP id
- af79cd13be357-94d4563f08fmr76547185a.4.1797371897758; 
- Tue, 15 Dec 2026 13:58:17 -0800 (PST)
-Received: from localhost.localdomain (pmd666.hd.free.fr. [82.67.153.177])
+ d=1e100.net; s=20260707; t=1797372175; x=1797976975;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=5+I7Y1SjQToXt4oqZ8p0OwRC5RaT8BSFmdwzIaEL8WM=;
+ b=iX1EMHgwUulIWbsSvFYib/5pyDcaq2shKQq/qkD5R68PPhvye0L8ZeUPDAjp8zHow+
+ 9S4e/L960lwlQ4NByEa+djTWjDJJYSqa92ZbntAyfp4Ayme6MRaD0UHLVNyE40v8+mhH
+ o/DLnl2WDnMbUVlSQQE5UCVTBQAqxvUoI0jN3wpYaH3Yni3hLc4sV+iTI/rURccunn4z
+ quMQI925dYqFcakob42ksT7mWdOC1xHRw1kqT6cUGWDHBmODE4yZJ8IBOHLU83sBlPNK
+ FoxILZQeaoCJ27N77lywkTS7/UJfGf704JL+Xpg8UiQ/Q/YxJtvNSsUKm/fWdRnuk+pg
+ pZOw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHv/VMKqmsNpNels1nGbHfKCKjqfipglLo+DP5keyVusf2eHCxhz+A1LFTfNi9zcAtpJ6VlIvlv3uFF@nongnu.org
+X-Gm-Message-State: AB4q+uGi8vE0UGzDfHWzdY/ZwWAYsMWZA5YdwA9uFzVy0zX1xSUogzhe
+ pRd8SE9c3dnFPFV9gGlIRo7DOqKIs/R0SJNGRPim36sX2p7GnSkclUqjymVhLe2W6iomvrsfldd
+ xJedTuASIi/pFwnTx3fzlxkfitZbSxcotCcsjxjWyXWfhpGnZnJYB/DaI4Q==
+X-Gm-Gg: AZFdTZdRSsrYXehmV6X6LbUyWtYcCE6kXDJSq/qIwpiTO26wruzpq8P/6VJqPOjaqtk
+ QvHAvUQTAmaMfZs6qLzT6fwUxZpqu1SfRaukA/qk38zj75vZUM7iFKosRMJaQbud21wrBfJQAKm
+ TBtNXlc7v6ZfAiGKxHjBNRIKy6eKVBCe3J6nvEg4wxfcM5QaM8A2y8iz7hjZXddgV/elH//4U3a
+ Fv+WNAoycSfXSGGfP/nerDEFjLL4zFYH05hJuFm6XDsXTS263BfbXC1/I/CrzLPsplmquF2gtIi
+ HBWHqgpXP1uU6PNLxcMz3FXOm0MiSQx1wuy48DTky+eKYQ4PsWCCpedvTn+wGdEol6a5N67NS/z
+ S23FiBRNPystkQcIn6FG+UMap2huPQmGLW9HfuHdR0g2NA5N/GaPnZPo5SPNiIkA8vbtjfZBlfj
+ hedpU+dBI+k7DYkdA6FQ==
+X-Received: by 2002:a05:6122:d28:b0:5f0:1286:a593 with SMTP id
+ 71dfb90a1353d-5f1ab69904amr756951e0c.16.1797372175317; 
+ Tue, 15 Dec 2026 14:02:55 -0800 (PST)
+X-Received: by 2002:a05:6122:d28:b0:5f0:1286:a593 with SMTP id
+ 71dfb90a1353d-5f1ab69904amr756931e0c.16.1797372174893; 
+ Tue, 15 Dec 2026 14:02:54 -0800 (PST)
+Received: from [192.168.69.207] (pmd666.hd.free.fr. [82.67.153.177])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bd8970ee8bsm105134205e9.1.2026.12.15.13.58.16
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Tue, 15 Dec 2026 13:58:17 -0800 (PST)
-From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-To: qemu-devel@nongnu.org
-Cc: Gerd Hoffmann <kraxel@redhat.com>, qemu-arm@nongnu.org,
- Markus Armbruster <armbru@redhat.com>, qemu-riscv@nongnu.org,
- Paolo Bonzini <pbonzini@redhat.com>,
- =?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>
-Subject: [PATCH] hw/display/ramfb: Convert standalone SysBusDevice to plain
- QDev
-Date: Tue, 15 Dec 2026 22:58:15 +0100
-Message-ID: <20261215215815.74301-1-philmd@oss.qualcomm.com>
-X-Mailer: git-send-email 2.55.0
+ ffacd0b85a97d-4ea5c327a1dsm1181008f8f.34.2026.12.15.14.02.53
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Tue, 15 Dec 2026 14:02:54 -0800 (PST)
+Message-ID: <09bc7f5d-8180-4fef-b468-169c5aa86998@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 23:02:53 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 12/15] hw/dma/rc4030: use own AddressSpace as DMA
+ translation target
+To: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, qemu-devel@nongnu.org
+Cc: Peter Maydell <peter.maydell@linaro.org>,
+ Chao Liu <chao.liu@processmission.com>,
+ Richard Henderson <richard.henderson@linaro.org>,
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ Paolo Bonzini <pbonzini@redhat.com>,
+ "Edgar E. Iglesias" <edgar.iglesias@gmail.com>
+References: <20261208225801.1458801-1-pierrick.bouvier@oss.qualcomm.com>
+ <20261208225801.1458801-13-pierrick.bouvier@oss.qualcomm.com>
+ <56845e65-10fb-4fc1-b11a-6e716c5fdc45@oss.qualcomm.com>
+ <9cd28fb2-c627-410f-93a7-ae525ae41186@oss.qualcomm.com>
+From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
+Content-Language: en-US
+In-Reply-To: <9cd28fb2-c627-410f-93a7-ae525ae41186@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=C9Z8WgP+ c=1 sm=1 tr=0 ts=6b21b7fb cx=c_pps
- a=HLyN3IcIa5EE8TELMZ618Q==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA4NyBTYWx0ZWRfX6Ci9MTOTxBup
+ Jd+PWpd98LSOHYtZN28ikW9dPE35rjn9Gg140Fl6hK556/QcghfDO6HSr4V5iY3JwdaAzvMrrLw
+ gafsUzQ1meGOYLRTnhH8rT92BYPcI74=
+X-Authority-Analysis: v=2.4 cv=W8atxhWk c=1 sm=1 tr=0 ts=6b21b910 cx=c_pps
+ a=JIY1xp/sjQ9K5JH4t62bdg==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=EUspDBNiAAAA:8 a=Fmc3s7bnN9SC3RaZt5kA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=bTQJ7kPSJx9SKPbeHEYW:22
-X-Proofpoint-GUID: b-cXcE9tMrU2H6Ih7iHkMMpa09VDxxl-
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA4NyBTYWx0ZWRfX67VO3xcJbJNe
- FQAsDMpvgq/2VHI8jezhWH9FsDchWdYuymkPUjI4pcm4m9M5tYTZc1SfhZshyCEo15gn4dnM2xH
- xDtN7IcZISoUA6vm/0TUnrOyEBhMREkhKnEUoEBf49AWXZL/lvQi2IZoKdlt56CugnNUsAuTVTY
- BfSjtxfcICKLvu7z5xTVbIcue+MGaB64vyK5Ce7+Oa+qZAEl40jyhz9ynKIECiSIx1olvni/zjQ
- E0A8RPEw8qbhAYv8+oisrpdydvtHToPDGWVqbZb8mEX3TJP/RoiwvTitJ87bdrxaBUzT/H5+WpG
- Si7ffWR3tLwqGJfXXqOQX3IHCWBNhOATd5Vuey6cH3sIH10gmy9V2Zb82QhIozYjf8Ccrn5n2ll
- 7fuO0vunWFd0zLvswREWNa+jK3LmtzOeTJRj16BR1W4+9dgbYzKoQGwtlCgBLkVjt11xk+UKe3B
- +05n9haOSHmuTKmbc1Q==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA4NyBTYWx0ZWRfX54M5lE/QVBx6
- ZG34oyHdMd0g0D2KnAq1blx+XBtHYTH8T41/6JnHHz6J4CAIV85vhZn25SzRqOkF8BOT2Zlz30r
- ggvap1upnQb91Ml7lbbLMUdv0WRn4T8=
-X-Proofpoint-ORIG-GUID: b-cXcE9tMrU2H6Ih7iHkMMpa09VDxxl-
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=EUspDBNiAAAA:8 a=XpFv62Y1ytpxUjb2xuAA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=tNoRWFLymzeba-QzToBc:22
+X-Proofpoint-ORIG-GUID: 3B7IgesUrE5oaMFBgE0zh3GmJ8mavB_E
+X-Proofpoint-GUID: 3B7IgesUrE5oaMFBgE0zh3GmJ8mavB_E
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA4NyBTYWx0ZWRfX4+XGkFdCknf7
+ sj0eoKu3Rvgpsro7BBXRIriE2vHoRTILB4p1Ek8PfSBQ/d4IgcGvXnEWfYEqVXEwy4DBLEi44ip
+ 3omxJ1QYimCJsNXVewV7H3d24hLBZP+Jx5bPpnriqpkm1bhdAVW0YqNxoy+RTBTjSqV9MIoWJeI
+ Gx+GPF74i3vIunPyq+SGCgv9MuhWMiO8uTMLaIKkmGS+sCR2zvFIrQV+ok1K5LF/U70ciXckUOF
+ Wvq/MV/BmI1dDBshISlL3WVR4HxeZJnnOtsIX52Uc5ua8DYWzdXI86NWKOl4AkdreCO4iYzWP92
+ zQmQcFxu9UV3EsPUYDkSBo0k5NJW1mLJrq0v/EezDRmvpXAvgS1UtigOG91R6tnC6gIzF9sTsIu
+ IwmSYdD0Zpn6yXARj2wfc49m+Wmxq1VNIHbYxcHxgY54Jvjm8aL/KBHipJXbvVsA8Ltj7zeY0Iw
+ aVMkYEt58n3yGQUOXPg==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-15_04,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 priorityscore=1501 malwarescore=0 spamscore=0 adultscore=0
- impostorscore=0 lowpriorityscore=0 clxscore=1015 suspectscore=0 bulkscore=0
+ suspectscore=0 bulkscore=0 clxscore=1015 spamscore=0 lowpriorityscore=0
+ adultscore=0 malwarescore=0 impostorscore=0 phishscore=0 priorityscore=1501
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150087
-Received-SPF: pass client-ip=205.220.180.131;
- envelope-from=philmd@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
+Received-SPF: pass client-ip=205.220.168.131;
+ envelope-from=philmd@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
 X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -147,194 +160,118 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The ramfb-standalone device has no MMIO region and no IRQ, it
-only needs to exist to hold the console. ramfb_setup() does not
-use anything from SysBusDevice: it only needs fw_cfg_find() to
-return a device with DMA. Derive from plain QDev. The device has
-no reset handler, so the reset behaviour is unchanged. Migration
-IDs are unchanged.
+On 15/12/26 22:21, Pierrick Bouvier wrote:
+> On 12/15/2026 12:26 PM, Philippe Mathieu-Daudé wrote:
+>> On 2026-12-08 23:57, Pierrick Bouvier wrote:
+>>> rc4030 translates DMA into the global address_space_memory, and writes to
+>>> memory through physical_memory_write. Create a private AddressSpace for
+>>> that, from system memory.
+>>>
+>>> Signed-off-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+>>> ---
+>>>    hw/dma/rc4030.c | 9 ++++++---
+>>>    1 file changed, 6 insertions(+), 3 deletions(-)
+>>>
+>>> diff --git a/hw/dma/rc4030.c b/hw/dma/rc4030.c
+>>> index 546ff67908a..f535bb6c2c8 100644
+>>> --- a/hw/dma/rc4030.c
+>>> +++ b/hw/dma/rc4030.c
+>>> @@ -34,7 +34,6 @@
+>>>    #include "qemu/log.h"
+>>>    #include "qemu/module.h"
+>>>    #include "system/address-spaces.h"
+>>> -#include "system/physmem.h"
+>>>    #include "trace.h"
+>>>    #include "qom/object.h"
+>>>    @@ -100,6 +99,7 @@ struct rc4030State {
+>>>        /* whole DMA memory region, root of DMA address space */
+>>>        IOMMUMemoryRegion dma_mr;
+>>>        AddressSpace dma_as;
+>>
+>> (Actually there are 2 DMA AS, this one for SCSI &co and a specific
+>> one for SONIC Ethernet, they use the same mapping so this is OK).
+>>
+>>> +    AddressSpace sysmem_as;
+>>
+>> This is the direct access to physical memory bus (where translation
+>> tables are stored).
+>>
+>>>          MemoryRegion iomem_chipset;
+>>>        MemoryRegion iomem_jazzio;
+>>
+>> (These are physical mapping for CPU I/O access)
+>>
+>>> @@ -304,7 +304,8 @@ static void rc4030_write(void *opaque, hwaddr
+>>> addr, uint64_t data,
+>>>            if (s->cache_ltag == 0x80000001 && s->cache_bmask ==
+>>> 0xf0f0f0f) {
+>>>                hwaddr dest = s->cache_ptag & ~0x1;
+>>>                dest += (s->cache_maint & 0x3) << 3;
+>>> -            physical_memory_write(dest, &val, 4);
+>>> +            address_space_write(&s->sysmem_as, dest,
+>>> MEMTXATTRS_UNSPECIFIED,
+>>
+>> Being pedantic we could set MemTxAttrs::memory (it can not be access to
+>> devices, while the other port dma_as can). Just mentioning, out of scope
+>> of this refactor. Also some stl_*phys() should be more appropriate.
+>>
+>>> +                                &val, 4);
+>>>            }
+>>>            break;
+>>>        /* Remote Speed Registers */
+>>> @@ -503,7 +504,7 @@ static IOMMUTLBEntry
+>>> rc4030_dma_translate(IOMMUMemoryRegion *iommu, hwaddr addr,
+>>>    {
+>>>        rc4030State *s = container_of(iommu, rc4030State, dma_mr);
+>>>        IOMMUTLBEntry ret = {
+>>> -        .target_as = &address_space_memory,
+>>> +        .target_as = &s->sysmem_as,
+>>>            .iova = addr & ~(DMA_PAGESIZE - 1),
+>>>            .translated_addr = 0,
+>>>            .addr_mask = DMA_PAGESIZE - 1,
+>>> @@ -691,6 +692,7 @@ static void rc4030_realize(DeviceState *dev, Error
+>>> **errp)
+>>>                                 TYPE_RC4030_IOMMU_MEMORY_REGION,
+>>>                                 o, "rc4030.dma", 4 * GiB);
+>>>        address_space_init(&s->dma_as, MEMORY_REGION(&s->dma_mr),
+>>> "rc4030-dma");
+>>> +    address_space_init(&s->sysmem_as, get_system_memory(), "rc4030-
+>>> sysmem");
+>>>    }
+>>>      static void rc4030_unrealize(DeviceState *dev)
+>>> @@ -700,6 +702,7 @@ static void rc4030_unrealize(DeviceState *dev)
+>>>        timer_free(s->periodic_timer);
+>>>          address_space_destroy(&s->dma_as);
+>>> +    address_space_destroy(&s->sysmem_as);
+>>
+> 
+> For me, sysmem is implicitly physical memory.
+> In case it's clearer as physmem, I'll update this patch and follow this
+> pattern for the rest of the devices.
 
-By no longer sitting on the main system bus, it is not listed in
-monitor 'info qtree' but it is still under /machine/peripheral.
+No need to bikeshed on that, I was just corroborating with the
+RC4030 notes I took over the years.
 
-Being a sysbus device made it subject to the per-machine dynamic
-sysbus allow list. The allow list entries and the placeholder FDT
-binding are now dead: remove them, along with the includes they
-left unused.
-
-Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
----
- hw/arm/virt.c                 | 2 --
- hw/core/sysbus-fdt.c          | 2 --
- hw/display/ramfb-standalone.c | 7 +++++--
- hw/i386/microvm.c             | 1 -
- hw/i386/pc_piix.c             | 1 -
- hw/i386/pc_q35.c              | 1 -
- hw/loongarch/virt.c           | 2 --
- hw/riscv/virt.c               | 2 --
- 8 files changed, 5 insertions(+), 13 deletions(-)
-
-diff --git a/hw/arm/virt.c b/hw/arm/virt.c
-index 0b11f7e328cd..16bcb8add0f3 100644
---- a/hw/arm/virt.c
-+++ b/hw/arm/virt.c
-@@ -38,7 +38,6 @@
- #include "hw/arm/boot.h"
- #include "hw/arm/virt.h"
- #include "hw/block/flash.h"
--#include "hw/display/ramfb.h"
- #include "net/net.h"
- #include "system/device_tree.h"
- #include "system/numa.h"
-@@ -4176,7 +4175,6 @@ static void virt_machine_class_init(ObjectClass *oc, const void *data)
-      * configuration of the particular instance.
-      */
-     mc->max_cpus = 512;
--    machine_class_allow_dynamic_sysbus_dev(mc, TYPE_RAMFB_DEVICE);
-     machine_class_allow_dynamic_sysbus_dev(mc, TYPE_UEFI_VARS_SYSBUS);
-     machine_class_allow_dynamic_sysbus_dev(mc, TYPE_ARM_SMMUV3);
-     machine_class_allow_dynamic_sysbus_dev(mc, TYPE_WDT_SBSA);
-diff --git a/hw/core/sysbus-fdt.c b/hw/core/sysbus-fdt.c
-index 12238570b5e1..ddc02fb5385d 100644
---- a/hw/core/sysbus-fdt.c
-+++ b/hw/core/sysbus-fdt.c
-@@ -33,7 +33,6 @@
- #include "system/tpm.h"
- #include "hw/arm/smmuv3.h"
- #include "hw/core/platform-bus.h"
--#include "hw/display/ramfb.h"
- #include "hw/uefi/var-service-api.h"
- #include "hw/arm/fdt.h"
- #include "hw/watchdog/sbsa_gwdt.h"
-@@ -139,7 +138,6 @@ static const BindingEntry bindings[] = {
- #endif
-     /* No generic DT support for smmuv3 dev. Support added for arm virt only */
-     TYPE_BINDING(TYPE_ARM_SMMUV3, no_fdt_node),
--    TYPE_BINDING(TYPE_RAMFB_DEVICE, no_fdt_node),
-     TYPE_BINDING(TYPE_UEFI_VARS_SYSBUS, add_uefi_vars_node),
-     TYPE_BINDING(TYPE_WDT_SBSA, no_fdt_node),
-     TYPE_BINDING("", NULL), /* last element */
-diff --git a/hw/display/ramfb-standalone.c b/hw/display/ramfb-standalone.c
-index 9427009acc8b..c4301f1676bf 100644
---- a/hw/display/ramfb-standalone.c
-+++ b/hw/display/ramfb-standalone.c
-@@ -3,6 +3,7 @@
- #include "qapi/error.h"
- #include "qemu/module.h"
- #include "hw/core/loader.h"
-+#include "hw/core/qdev.h"
- #include "hw/core/qdev-properties.h"
- #include "hw/display/ramfb.h"
- #include "ui/console.h"
-@@ -13,7 +14,8 @@ DECLARE_INSTANCE_CHECKER(RAMFBStandaloneState, RAMFB,
-                          TYPE_RAMFB_DEVICE)
- 
- struct RAMFBStandaloneState {
--    SysBusDevice parent_obj;
-+    DeviceState parent_obj;
-+
-     QemuConsole *con;
-     RAMFBState *state;
-     bool migrate;
-@@ -78,11 +80,12 @@ static void ramfb_class_initfn(ObjectClass *klass, const void *data)
-     dc->realize = ramfb_realizefn;
-     dc->desc = "ram framebuffer standalone device";
-     device_class_set_props(dc, ramfb_properties);
-+    dc->hotpluggable = false;
- }
- 
- static const TypeInfo ramfb_info = {
-     .name          = TYPE_RAMFB_DEVICE,
--    .parent        = TYPE_DYNAMIC_SYS_BUS_DEVICE,
-+    .parent        = TYPE_DEVICE,
-     .instance_size = sizeof(RAMFBStandaloneState),
-     .class_init    = ramfb_class_initfn,
-     .secure        = true,
-diff --git a/hw/i386/microvm.c b/hw/i386/microvm.c
-index 18983a363bdf..6e0accec75aa 100644
---- a/hw/i386/microvm.c
-+++ b/hw/i386/microvm.c
-@@ -698,7 +698,6 @@ static void microvm_class_init(ObjectClass *oc, const void *data)
-         MICROVM_MACHINE_AUTO_KERNEL_CMDLINE,
-         "Set off to disable adding virtio-mmio devices to the kernel cmdline");
- 
--    machine_class_allow_dynamic_sysbus_dev(mc, TYPE_RAMFB_DEVICE);
- 
-     compat_props_add(mc->compat_props, microvm_properties,
-                      G_N_ELEMENTS(microvm_properties));
-diff --git a/hw/i386/pc_piix.c b/hw/i386/pc_piix.c
-index 6d04d1c75be7..9e186c5bb602 100644
---- a/hw/i386/pc_piix.c
-+++ b/hw/i386/pc_piix.c
-@@ -383,7 +383,6 @@ static void pc_i440fx_machine_options(MachineClass *m)
-     m->default_nic = "e1000";
-     m->no_floppy = !module_object_class_by_name(TYPE_ISA_FDC);
-     m->no_parallel = !module_object_class_by_name(TYPE_ISA_PARALLEL);
--    machine_class_allow_dynamic_sysbus_dev(m, TYPE_RAMFB_DEVICE);
-     machine_class_allow_dynamic_sysbus_dev(m, TYPE_VMBUS_BRIDGE);
-     machine_class_allow_dynamic_sysbus_dev(m, TYPE_UEFI_VARS_X64);
- 
-diff --git a/hw/i386/pc_q35.c b/hw/i386/pc_q35.c
-index e6a6c711f473..f6cb3f7cb80b 100644
---- a/hw/i386/pc_q35.c
-+++ b/hw/i386/pc_q35.c
-@@ -366,7 +366,6 @@ static void pc_q35_machine_options(MachineClass *m)
-     m->no_parallel = !module_object_class_by_name(TYPE_ISA_PARALLEL);
-     machine_class_allow_dynamic_sysbus_dev(m, TYPE_AMD_IOMMU_DEVICE);
-     machine_class_allow_dynamic_sysbus_dev(m, TYPE_INTEL_IOMMU_DEVICE);
--    machine_class_allow_dynamic_sysbus_dev(m, TYPE_RAMFB_DEVICE);
-     machine_class_allow_dynamic_sysbus_dev(m, TYPE_VMBUS_BRIDGE);
-     machine_class_allow_dynamic_sysbus_dev(m, TYPE_UEFI_VARS_X64);
-     object_class_property_add_bool(oc, "wdat",
-diff --git a/hw/loongarch/virt.c b/hw/loongarch/virt.c
-index c67dad095ab5..1ae6574383f8 100644
---- a/hw/loongarch/virt.c
-+++ b/hw/loongarch/virt.c
-@@ -41,7 +41,6 @@
- #include "hw/acpi/generic_event_device.h"
- #include "hw/mem/nvdimm.h"
- #include "hw/core/platform-bus.h"
--#include "hw/display/ramfb.h"
- #include "hw/uefi/var-service-api.h"
- #include "hw/mem/pc-dimm.h"
- #include "system/tpm.h"
-@@ -1484,7 +1483,6 @@ static void virt_class_init(ObjectClass *oc, const void *data)
-                                    virt_set_dmsi);
-     object_class_property_set_description(oc, "dmsi",
-                             "Enable direct Message-interrupts Controller.");
--    machine_class_allow_dynamic_sysbus_dev(mc, TYPE_RAMFB_DEVICE);
-     machine_class_allow_dynamic_sysbus_dev(mc, TYPE_UEFI_VARS_SYSBUS);
- #ifdef CONFIG_TPM
-     machine_class_allow_dynamic_sysbus_dev(mc, TYPE_TPM_TIS_SYSBUS);
-diff --git a/hw/riscv/virt.c b/hw/riscv/virt.c
-index c70671d8f967..649b31c1c3ec 100644
---- a/hw/riscv/virt.c
-+++ b/hw/riscv/virt.c
-@@ -56,7 +56,6 @@
- #include "system/qtest.h"
- #include "hw/pci/pci.h"
- #include "hw/pci-host/gpex.h"
--#include "hw/display/ramfb.h"
- #include "hw/acpi/aml-build.h"
- #include "qapi/qapi-type-infos-common.h"
- #include "hw/virtio/virtio-iommu.h"
-@@ -1162,7 +1161,6 @@ static void virt_machine_class_init(ObjectClass *oc, const void *data)
- 
-     hc->plug = virt_machine_device_plug_cb;
- 
--    machine_class_allow_dynamic_sysbus_dev(mc, TYPE_RAMFB_DEVICE);
-     machine_class_allow_dynamic_sysbus_dev(mc, TYPE_UEFI_VARS_SYSBUS);
- #ifdef CONFIG_TPM
-     machine_class_allow_dynamic_sysbus_dev(mc, TYPE_TPM_TIS_SYSBUS);
--- 
-2.55.0
+> 
+>> With the review I'm tempted to rename as physmem_as. Anyhow,
+>> faithful conversion, so:
+>> Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+>>
+>>>        object_unparent(OBJECT(&s->dma_mr));
+>>>    }
+>>>    
+>>
+> 
+> Regards,
+> Pierrick
+> 
 
 
