@@ -1,72 +1,73 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E528606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DFA0606A32D
 	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 19:07:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=FvPOyNd4
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=EaxuEaHA
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdXrV-0007ky-O1; Tue, 15 Dec 2026 14:06:59 -0500
+	id 1xdXro-0007r3-Ub; Tue, 15 Dec 2026 14:07:17 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xdXrH-0007iH-TM
+ id 1xdXrI-0007iJ-3q
  for qemu-devel@nongnu.org; Tue, 15 Dec 2026 14:06:47 -0500
-Received: from mail-wr1-x433.google.com ([2a00:1450:4864:20::433])
+Received: from mail-wr1-x432.google.com ([2a00:1450:4864:20::432])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xdXr9-0003mA-D2
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 14:06:41 -0500
-Received: by mail-wr1-x433.google.com with SMTP id
- ffacd0b85a97d-4deb7e5518aso848567f8f.2
- for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 11:06:34 -0800 (PST)
+ id 1xdXrD-0003mN-5P
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 14:06:43 -0500
+Received: by mail-wr1-x432.google.com with SMTP id
+ ffacd0b85a97d-4ac109a8a12so836789f8f.3
+ for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 11:06:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797361593; x=1797966393; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797361594; x=1797966394; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=+q9BT8mVGsLGhkWzMpKA7B37m0flQ0fm8TQvq+41X44=;
- b=FvPOyNd4AHIviqbdIV6IgwSS7AYUFAHrurFjFEygh0lLxdKeZokV8zXqSqNkoK2ebK
- dro/228xHfgZrMvKI7p7IJZkXwitk/shnyWqoBp/7swOggPY7uRKBpgOXEDBTJ38rhu1
- rohK60KCqiIgUHVOhO2kIlr4w9w6WGAXyyv3AQ9xG/B2hLgTQCja24ok2zcV0scZtm5v
- HDLVIfRZoY5LmLeZEnSAPqjrENxlo7jxb6qxUgcpn7Qt0TpqsCGlrC672DcUEFMi9ct5
- Dzp/AV6bC62fZu+LU4z8AU0GutmstpbWJyBC45cUE0Wjifr8D0tDvhQzoZvVlXCCyF2G
- ayFQ==
+ bh=ZUvnGULMDzfgPqQYE2UQpMMGpMZxFrTq1DR7B7h90H8=;
+ b=EaxuEaHAoIHEFIFhLUqtEUg7yU1KcVxuYKv4J1gFlX9VNbI3XytKxegQqQt+/MHNz8
+ aTqu2TuAUTk33usvcVHXVXT+8sFNbc0VSY8XaKpbq3obLVbqYkw72heuaI40kjZSpR5u
+ jyZQE5cHP8RpYbyYD7SRmVjF0Ro0Cn5piU1KaxAWpkinrHK1/IXGgY7UVAV8A1yMYGyX
+ PVeYRLzkvA6G961D0aufrWDuYbR6lP0tbds1Lmn3P7tel8PgEpvNLGN0shJSpdEqeLle
+ WY75tulGQZpwD914C7zq0cWL2tGa2RtGte5ryFBTUbfJdWsiurnW65QgYIX4p0o398lT
+ fwHA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797361593; x=1797966393;
+ d=1e100.net; s=20260707; t=1797361594; x=1797966394;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=+q9BT8mVGsLGhkWzMpKA7B37m0flQ0fm8TQvq+41X44=;
- b=XFg9xk2o/3vX4WYoAZT9DYGXFtKL/VTmpHIQ6DcEZTOTbFCUs1CGZom1H9G7s8XUpB
- J3wulxnJ6V8jrdB3i39vgwgb3RyMY2g6iolmquYjrLhmAq14jRKxhJk4fifIrwfdAmH1
- ma0j+rqAiSiDP8mMXIYzmEcxb8muBWPSEwabMQqaoFyJYI0DzmRkGFT4csth2XOsuCg3
- hr4VYgWFG8mZIXljiTjchLFaM4MH0dM66bkBzUWd6YLIBQM+aBqYx3VhRz1jKzaSa3YV
- nALcgE8ZCLe8doMAi1bbrYyVp/eTXs9k30CYCs3KkcrIoV15kJTpDaz50YhWwlcp2wt8
- +eZw==
-X-Gm-Message-State: AB4q+uHPH7WOixg3l8XHQ9e1ZPeTltPwAoRmhBXTHe4tcD71a10v1Gbj
- gi3sXL1iyCgkNv1gKuqUZtlrAf9mzSDfWvOPuLcJz8WIN9oNqG2X2EIGrcuZ8ZMqTXuHT5VbzU+
- 6zK1AtWg=
-X-Gm-Gg: AZFdTZev5luQnD/dKxZiOAk7Z68F1FOMdTJcJC6/86P6lFKhOJw5j2sPNa7h9W0AEjr
- TLXLjghxPi+IyuyWMBNgeN3k2fK1fEuYNHopNdNMF9y26RsHn6iGdPtIZUy3APh83QqTPv4hfE2
- SwEFUKvX8r6/Ig6/IXyS+xRrGiYLVYUmZ1Y/Ok+dCqQN1lriBpsR1AvFqi0E+X1UwyRExLLi9fs
- VyUo2+AwMnIhC5MNzJvftGOcHQR9/DkQrx5GAOaHEneamPKfwE34PrhT3G/q34LTuLr8paQgCGJ
- aFGhpDs6o1iY1dCnQd5A+v1WX1rABEv6eEqOIWbx8tC4B9V0YAPVZxoIRdDfa270IW02mCcEuMp
- f6olRgGyH37Zu9GIFKC7xm0pxXhWhKt4/0p3obprBT/HVLmDJu4LJQeqR+4FEoBV0FShBJW9jHn
- /c/K9m5JlxzrnU8lv+2wlAQLcZ3Gmgae1Edr6YDS82CLdWfzEXg9/uFoVChucmRxGyU7oSQNrpw
- riv0liOHKFBSHefd4DQKN0yhDHPJDpFgJkUhuNBiM4B8Dyk/mdVTKvPW9hjFHNlHwwVnDT6nxUt
- 9O56qqTczfGZb/lNPaOw7+XdLcXxo3t/GIGfb34EzCu3bK9ge/vAR5x+Jcv+0kIDe/JfNXQTNwE
- CkDfr6a9fV1mTMJjLi9NCsfZtRnpoYNcjhFAgdxqIEeNMimf2KrfOir4=
-X-Received: by 2002:a05:6000:2482:b0:4ad:5e91:8fcb with SMTP id
- ffacd0b85a97d-4ea5d28320emr303962f8f.25.1797361593385; 
- Tue, 15 Dec 2026 11:06:33 -0800 (PST)
+ bh=ZUvnGULMDzfgPqQYE2UQpMMGpMZxFrTq1DR7B7h90H8=;
+ b=jzZo4cJKyc4p0Z0x5YA7j3qo7CoU8WTEZZQ24oBFF3tyFRmMQUv0XQNI3q9zYU3J/5
+ Y7R7XWORdj0+zazxwKbuWd4HRXoLNjUsz5XI8lrVTpu3yyIeRPfCqygQu0N2wUQObhcD
+ l5954VadL4rMqqWa8iqqkdMX1/JTr6vWK4dck8bG47JsrgVteBNHfMoEALdr/1UQ2ZHc
+ dpNIzdpKqvZThTwcwIPzTCSH0ZOqhLtUqmFfzaSXFKoqNxF5Q7naQZ98gxdZZzv8wnPN
+ Gx0DneQa+IosQBzUa3HkKRaC7OLJCX/IBm956j4vKG+ctuLZk/W81GFsLPMu3ueMxcdd
+ nrTA==
+X-Gm-Message-State: AB4q+uFQSLzr61Fjq9bPzee8ktzvtPVVHLoStHHfwVDw1knOGSutDidH
+ AzminTAzwsnbHx6Z+kMjOOiZ7/HinL8avl3KgXbl+rzCC4njZuyxQg1bYpeYgmJQkPKwB57Hm9p
+ EumhttKM=
+X-Gm-Gg: AZFdTZddWAj5wyTBUZk3KNdBelMu5HSMsOfeyW6XotVIFVP1Pi1zffg24h1GC4GIfgX
+ pIvXRQTbvv9yCHUmziqTGeu3lrIIjjPYXe2SiWh2/9fy4j0MrtwD8SzybVuYyVLPhDPl32XhF78
+ H21ujuRl4YAjvBf7UuXD399+uuJAoQI8buHOKL4oJp1cs55cihf+wFKHSailO4JgQxTpBCpnzgQ
+ 5lBzHOxtwJP9mADTlSrJTa+lU2TmInOyPxLjwDXaG01dw45j/g17OP8u+8XRzmJqmjGYEYgLV42
+ qD6jsTg89paEFbS7e3irmHTLmMdnuabEOYbm+MRZCWYD520JtgA/qQlbOl+XFbgDBejqj7uIT/R
+ tXBqxMPlVCfwzTnjqp9o3MXmXI0G/fLpJaTXsvCyQS+RWHWmu212CYeFGyyUJhD9x0TpBNzgqNQ
+ uNBXDhmXLWwebbZJU4n4Oe2bxgRiTdcL/5XPXrM7Ue/uT7n/cM13NJK0ntYnSqNYyOUJswZPSfi
+ E47XzH4KQbSjdmaltbh8Nkuny89ncMEPB9RK51SZSTLNrk5cVjMAvRSn/xC3Anmxazp+9e1DC05
+ TZlAdC1VJyPxdp8NwAYRLHzMN5k1D3+B0czPKlYFWu34h9zryRnaPK0Ufnveisdfud+mrY+iLZN
+ NIvH61sFhZl1xdJ4cSyxqyVKwEmBwZv8ibF3uWG3Nmkz2L0HpYbN5pk/Yk9NP0ocJ3WaW05xYUT
+ F5
+X-Received: by 2002:a05:6000:1a8d:b0:48e:3767:d885 with SMTP id
+ ffacd0b85a97d-4ea5cea91abmr312590f8f.53.1797361594438; 
+ Tue, 15 Dec 2026 11:06:34 -0800 (PST)
 Received: from lanath.. (wildly.archaic.org.uk. [81.2.115.145])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ea5c32805bsm284841f8f.41.2026.12.15.11.06.30
+ ffacd0b85a97d-4ea5c32805bsm284841f8f.41.2026.12.15.11.06.33
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 11:06:32 -0800 (PST)
+ Tue, 15 Dec 2026 11:06:33 -0800 (PST)
 From: Peter Maydell <peter.maydell@linaro.org>
 To: qemu-devel@nongnu.org
 Cc: qemu-stable@nongnu.org, Paolo Bonzini <pbonzini@redhat.com>,
@@ -75,18 +76,18 @@ Cc: qemu-stable@nongnu.org, Paolo Bonzini <pbonzini@redhat.com>,
  "Michael S. Tsirkin" <mst@redhat.com>, Peter Xu <peterx@redhat.com>,
  =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  =?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>
-Subject: [PATCH 02/15] util/qemu-timer: Add optional reentrancy guard to the
- timer API
-Date: Tue, 15 Dec 2026 19:06:14 +0000
-Message-ID: <20261215190627.3850482-3-peter.maydell@linaro.org>
+Subject: [PATCH 03/15] util/qemu-timer: Add MemReentrancyGuard to timer_{init,
+ new}_full()
+Date: Tue, 15 Dec 2026 19:06:15 +0000
+Message-ID: <20261215190627.3850482-4-peter.maydell@linaro.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261215190627.3850482-1-peter.maydell@linaro.org>
 References: <20261215190627.3850482-1-peter.maydell@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::433;
- envelope-from=peter.maydell@linaro.org; helo=mail-wr1-x433.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::432;
+ envelope-from=peter.maydell@linaro.org; helo=mail-wr1-x432.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -112,162 +113,229 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-It's common for devices that use QEMU timers to do things in their
-timer callbacks that may either directly be a DMA operation, or to
-call out to other device models (e.g.  by setting an interrupt) that
-might indirectly trigger a DMA operation.  If the guest can arrange
-for that DMA operation to be to an address which is in the device's
-own memory-mapped registers, the device code will be re-entered in a
-way it doesn't expect.
+Add a MemReentrancyGuard parameter to timer_init_full() and
+timer_new_full(), so callers can specify a guard if they want to.
+Since there are not many direct callers of these two "full" functions
+we add the parameter here rather than having a new function
+timer_init_full_guarded().
 
-Our mechanism for avoiding that is the MemReentrancyGuard.  We
-automatically set that when calling into a device's memory operation
-read and write functions, and if the device directly uses the QEMUBH
-API they can ask for the BH callbacks to be guarded (via e.g.
-aio_bh_new_guarded() or qemu_bh_new_guarded()), but for a timer
-callback the device has to manually enable its guard.  We did that
-for the USB XHCI device in commit f91b0544fe1f ("hw/usb/hcd-xhci: Set
-reentrancy guard in timer functions").
-
-To make it less awkward for devices to enable a reentrancy guard for
-their timer callbacks, add support for the guard to the QEMU timer
-API, in the same way that we did for the BH API in commit 9c86c97f12
-("async: Add an optional reentrancy guard to the BH API").
-
-In this commit, we add the MemReentrancyGuard pointer to the QEMU
-timer struct, and if it is set we engage it across the callback.
-This will do nothing yet because we don't expose any API changes to
-allow it to be set up when the timer is initialized.
-
-Note that it is OK to write to reentrancy_guard->engaged_in_io even
-after the callback has returned and potentially might have e.g.
-deleted a timer, because we are going to require that the guard
-structure itself remains valid.  The expected guard is the one in the
-DeviceState struct, and devices shouldn't be deleting themselves in
-timer callbacks, so this should be OK.  (It's also an implicit
-requirement for other uses of the reentrancy guard mechanism.)
+In a following commit we'll add _guarded() versions of some of the
+simpler timer initialization functions, which are what most callers
+will probably prefer over timer_init_full().
 
 Cc: qemu-stable@nongnu.org
 Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
 Reviewed-by: Thomas Huth <thuth@redhat.com>
-Message-id: 20261204131946.2175006-3-peter.maydell@linaro.org
+Reviewed-by: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
+Message-id: 20261204131946.2175006-4-peter.maydell@linaro.org
 ---
- include/qemu/timer.h |  2 ++
- util/qemu-timer.c    | 31 +++++++++++++++++++++++++++++--
- util/trace-events    |  3 +++
- 3 files changed, 34 insertions(+), 2 deletions(-)
+ include/qemu/aio.h             |  8 ++++----
+ include/qemu/timer.h           | 17 ++++++++++++-----
+ net/slirp.c                    |  4 ++--
+ tests/unit/ptimer-test-stubs.c |  4 +++-
+ ui/input.c                     |  3 ++-
+ util/qemu-timer.c              |  5 +++--
+ rust/util/src/timer.rs         |  1 +
+ 7 files changed, 27 insertions(+), 15 deletions(-)
 
+diff --git a/include/qemu/aio.h b/include/qemu/aio.h
+index dbc5370eb03..b175d3f50d8 100644
+--- a/include/qemu/aio.h
++++ b/include/qemu/aio.h
+@@ -628,7 +628,7 @@ static inline QEMUTimer *aio_timer_new_with_attrs(AioContext *ctx,
+                                                   int scale, int attributes,
+                                                   QEMUTimerCB *cb, void *opaque)
+ {
+-    return timer_new_full(&ctx->tlg, type, scale, attributes, cb, opaque);
++    return timer_new_full(&ctx->tlg, type, scale, attributes, cb, opaque, NULL);
+ }
+ 
+ /**
+@@ -648,7 +648,7 @@ static inline QEMUTimer *aio_timer_new(AioContext *ctx, QEMUClockType type,
+                                        int scale,
+                                        QEMUTimerCB *cb, void *opaque)
+ {
+-    return timer_new_full(&ctx->tlg, type, scale, 0, cb, opaque);
++    return timer_new_full(&ctx->tlg, type, scale, 0, cb, opaque, NULL);
+ }
+ 
+ /**
+@@ -670,7 +670,7 @@ static inline void aio_timer_init_with_attrs(AioContext *ctx,
+                                              int scale, int attributes,
+                                              QEMUTimerCB *cb, void *opaque)
+ {
+-    timer_init_full(ts, &ctx->tlg, type, scale, attributes, cb, opaque);
++    timer_init_full(ts, &ctx->tlg, type, scale, attributes, cb, opaque, NULL);
+ }
+ 
+ /**
+@@ -690,7 +690,7 @@ static inline void aio_timer_init(AioContext *ctx,
+                                   int scale,
+                                   QEMUTimerCB *cb, void *opaque)
+ {
+-    timer_init_full(ts, &ctx->tlg, type, scale, 0, cb, opaque);
++    timer_init_full(ts, &ctx->tlg, type, scale, 0, cb, opaque, NULL);
+ }
+ 
+ /**
 diff --git a/include/qemu/timer.h b/include/qemu/timer.h
-index 8e7c217306b..11bcc3f0d36 100644
+index 11bcc3f0d36..52f835a362b 100644
 --- a/include/qemu/timer.h
 +++ b/include/qemu/timer.h
-@@ -4,6 +4,7 @@
- #include "qemu/bitops.h"
- #include "qemu/notify.h"
- #include "qemu/host-utils.h"
-+#include "qemu/mem-reentrancy.h"
+@@ -394,6 +394,8 @@ int64_t timerlistgroup_deadline_ns(QEMUTimerListGroup *tlg);
+  * @attributes: 0, or one or more OR'ed QEMU_TIMER_ATTR_<id> values
+  * @cb: the callback to be called when the timer expires
+  * @opaque: the opaque pointer to be passed to the callback
++ * @reentrancy_guard: A guard set when entering @cb to prevent
++ *    device-reentrancy issues. Optional; NULL for no guard.
+  *
+  * Initialise a timer with the given scale and attributes,
+  * and associate it with timer list for given clock @type in @timer_list_group
+@@ -406,7 +408,8 @@ int64_t timerlistgroup_deadline_ns(QEMUTimerListGroup *tlg);
+ void timer_init_full(QEMUTimer *ts,
+                      QEMUTimerListGroup *timer_list_group, QEMUClockType type,
+                      int scale, int attributes,
+-                     QEMUTimerCB *cb, void *opaque);
++                     QEMUTimerCB *cb, void *opaque,
++                     MemReentrancyGuard *reentrancy_guard);
  
- #define NANOSECONDS_PER_SECOND 1000000000LL
- #define MICROSECONDS_PER_SECOND 1000000LL
-@@ -88,6 +89,7 @@ struct QEMUTimer {
-     QEMUTimerCB *cb;
-     void *opaque;
-     QEMUTimer *next;
-+    MemReentrancyGuard *reentrancy_guard;
-     int attributes;
-     int scale;
- };
-diff --git a/util/qemu-timer.c b/util/qemu-timer.c
-index f7920130854..6658e5e623d 100644
---- a/util/qemu-timer.c
-+++ b/util/qemu-timer.c
-@@ -31,6 +31,7 @@
- #include "system/replay.h"
- #include "system/cpus.h"
- #include "hw/core/cpu.h"
-+#include "trace.h"
+ /**
+  * timer_init:
+@@ -423,7 +426,7 @@ void timer_init_full(QEMUTimer *ts,
+ static inline void timer_init(QEMUTimer *ts, QEMUClockType type, int scale,
+                               QEMUTimerCB *cb, void *opaque)
+ {
+-    timer_init_full(ts, NULL, type, scale, 0, cb, opaque);
++    timer_init_full(ts, NULL, type, scale, 0, cb, opaque, NULL);
+ }
  
- #ifdef CONFIG_POSIX
- #include <pthread.h>
-@@ -362,6 +363,7 @@ void timer_init_full(QEMUTimer *ts,
+ /**
+@@ -485,6 +488,8 @@ static inline void timer_init_ms(QEMUTimer *ts, QEMUClockType type,
+  * @attributes: 0, or one or more OR'ed QEMU_TIMER_ATTR_<id> values
+  * @cb: the callback to be called when the timer expires
+  * @opaque: the opaque pointer to be passed to the callback
++ * @reentrancy_guard: A guard set when entering @cb to prevent
++ *    device-reentrancy issues. Optional; NULL for no guard.
+  *
+  * Create a new timer with the given scale and attributes,
+  * and associate it with timer list for given clock @type in @timer_list_group
+@@ -507,10 +512,12 @@ static inline void timer_init_ms(QEMUTimer *ts, QEMUClockType type,
+ static inline QEMUTimer *timer_new_full(QEMUTimerListGroup *timer_list_group,
+                                         QEMUClockType type,
+                                         int scale, int attributes,
+-                                        QEMUTimerCB *cb, void *opaque)
++                                        QEMUTimerCB *cb, void *opaque,
++                                        MemReentrancyGuard *reentrancy_guard)
+ {
+     QEMUTimer *ts = g_new0(QEMUTimer, 1);
+-    timer_init_full(ts, timer_list_group, type, scale, attributes, cb, opaque);
++    timer_init_full(ts, timer_list_group, type, scale, attributes,
++                    cb, opaque, reentrancy_guard);
+     return ts;
+ }
+ 
+@@ -532,7 +539,7 @@ static inline QEMUTimer *timer_new_full(QEMUTimerListGroup *timer_list_group,
+ static inline QEMUTimer *timer_new(QEMUClockType type, int scale,
+                                    QEMUTimerCB *cb, void *opaque)
+ {
+-    return timer_new_full(NULL, type, scale, 0, cb, opaque);
++    return timer_new_full(NULL, type, scale, 0, cb, opaque, NULL);
+ }
+ 
+ /**
+diff --git a/net/slirp.c b/net/slirp.c
+index eea12e79816..298695a6766 100644
+--- a/net/slirp.c
++++ b/net/slirp.c
+@@ -212,7 +212,7 @@ static void *net_slirp_timer_new_opaque(SlirpTimerId id,
+     t->cb_opaque = cb_opaque;
+     timer_init_full(&t->timer, NULL, QEMU_CLOCK_VIRTUAL,
+                     SCALE_MS, QEMU_TIMER_ATTR_EXTERNAL,
+-                    net_slirp_timer_cb, t);
++                    net_slirp_timer_cb, t, NULL);
+     return t;
+ }
+ #else
+@@ -222,7 +222,7 @@ static void *net_slirp_timer_new(SlirpTimerCb cb,
+     SlirpTimer *t = g_new(SlirpTimer, 1);
+     timer_init_full(&t->timer, NULL, QEMU_CLOCK_VIRTUAL,
+                     SCALE_MS, QEMU_TIMER_ATTR_EXTERNAL,
+-                    cb, cb_opaque);
++                    cb, cb_opaque, NULL);
+     return t;
+ }
+ #endif
+diff --git a/tests/unit/ptimer-test-stubs.c b/tests/unit/ptimer-test-stubs.c
+index da46dda32d2..2f18d626b37 100644
+--- a/tests/unit/ptimer-test-stubs.c
++++ b/tests/unit/ptimer-test-stubs.c
+@@ -37,7 +37,8 @@ bool qtest_allowed;
+ void timer_init_full(QEMUTimer *ts,
+                      QEMUTimerListGroup *timer_list_group, QEMUClockType type,
+                      int scale, int attributes,
+-                     QEMUTimerCB *cb, void *opaque)
++                     QEMUTimerCB *cb, void *opaque,
++                     MemReentrancyGuard *reentrancy_guard)
+ {
+     if (!timer_list_group) {
+         timer_list_group = &main_loop_tlg;
+@@ -48,6 +49,7 @@ void timer_init_full(QEMUTimer *ts,
      ts->scale = scale;
      ts->attributes = attributes;
      ts->expire_time = -1;
-+    ts->reentrancy_guard = NULL;
++    ts->reentrancy_guard = reentrancy_guard;
+ }
+ 
+ void timer_mod(QEMUTimer *ts, int64_t expire_time)
+diff --git a/ui/input.c b/ui/input.c
+index f40a9883701..846b936ba40 100644
+--- a/ui/input.c
++++ b/ui/input.c
+@@ -431,7 +431,8 @@ void qemu_input_event_send_key_delay(uint32_t delay_ms)
+     if (!kbd_timer) {
+         kbd_timer = timer_new_full(NULL, QEMU_CLOCK_VIRTUAL,
+                                    SCALE_MS, QEMU_TIMER_ATTR_EXTERNAL,
+-                                   qemu_input_queue_process, &kbd_queue);
++                                   qemu_input_queue_process, &kbd_queue,
++                                   NULL);
+     }
+     if (queue_count < queue_limit) {
+         qemu_input_queue_delay(&kbd_queue, kbd_timer,
+diff --git a/util/qemu-timer.c b/util/qemu-timer.c
+index 6658e5e623d..946c3dab13d 100644
+--- a/util/qemu-timer.c
++++ b/util/qemu-timer.c
+@@ -352,7 +352,8 @@ int qemu_poll_ns(GPollFD *fds, guint nfds, int64_t timeout)
+ void timer_init_full(QEMUTimer *ts,
+                      QEMUTimerListGroup *timer_list_group, QEMUClockType type,
+                      int scale, int attributes,
+-                     QEMUTimerCB *cb, void *opaque)
++                     QEMUTimerCB *cb, void *opaque,
++                     MemReentrancyGuard *reentrancy_guard)
+ {
+     if (!timer_list_group) {
+         timer_list_group = &main_loop_tlg;
+@@ -363,7 +364,7 @@ void timer_init_full(QEMUTimer *ts,
+     ts->scale = scale;
+     ts->attributes = attributes;
+     ts->expire_time = -1;
+-    ts->reentrancy_guard = NULL;
++    ts->reentrancy_guard = reentrancy_guard;
  }
  
  void timer_deinit(QEMUTimer *ts)
-@@ -388,11 +390,33 @@ static void timer_del_locked(QEMUTimerList *timer_list, QEMUTimer *ts)
+diff --git a/rust/util/src/timer.rs b/rust/util/src/timer.rs
+index f8e65c9a0ac..9533b34deb8 100644
+--- a/rust/util/src/timer.rs
++++ b/rust/util/src/timer.rs
+@@ -85,6 +85,7 @@ pub fn init_full<T, F>(
+                 attributes as c_int,
+                 Some(timer_cb),
+                 (opaque as *mut T).cast::<c_void>(),
++                ::core::ptr::null_mut(),
+             )
+         }
      }
- }
- 
-+static void timer_run_callback(QEMUTimerCB *cb, void *opaque,
-+                               MemReentrancyGuard *reentrancy_guard)
-+{
-+    /* Run the timer cb, optionally with a reentrancy guard engaged. */
-+    bool last_engaged_in_io = false;
-+
-+    if (reentrancy_guard) {
-+        last_engaged_in_io = reentrancy_guard->engaged_in_io;
-+        if (last_engaged_in_io) {
-+            trace_reentrant_timer(cb, opaque);
-+        }
-+
-+        reentrancy_guard->engaged_in_io = true;
-+    }
-+
-+    cb(opaque);
-+
-+    if (reentrancy_guard) {
-+        reentrancy_guard->engaged_in_io = last_engaged_in_io;
-+    }
-+}
-+
- static void timer_fire(CPUState *cpu, run_on_cpu_data data)
- {
-     QEMUTimer *t = data.host_ptr;
- 
--    t->cb(t->opaque);
-+    timer_run_callback(t->cb, t->opaque, t->reentrancy_guard);
- }
- 
- static bool timer_mod_ns_locked(QEMUTimerList *timer_list,
-@@ -571,6 +595,8 @@ static bool timerlist_run_timers(QEMUTimerList *timer_list)
-     current_time = qemu_clock_get_ns(timer_list->clock->type);
-     qemu_mutex_lock(&timer_list->active_timers_lock);
-     while ((ts = timer_list->active_timers)) {
-+        MemReentrancyGuard *reentrancy_guard;
-+
-         if (!timer_expired_ns(ts, current_time)) {
-             /* No expired timers left.  The checkpoint can be skipped
-              * if no timers fired or they were all external.
-@@ -595,10 +621,11 @@ static bool timerlist_run_timers(QEMUTimerList *timer_list)
-         ts->expire_time = -1;
-         cb = ts->cb;
-         opaque = ts->opaque;
-+        reentrancy_guard = ts->reentrancy_guard;
- 
-         /* run the callback (the timer list can be modified) */
-         qemu_mutex_unlock(&timer_list->active_timers_lock);
--        cb(opaque);
-+        timer_run_callback(cb, opaque, reentrancy_guard);
-         qemu_mutex_lock(&timer_list->active_timers_lock);
- 
-         progress = true;
-diff --git a/util/trace-events b/util/trace-events
-index df549646d12..45763bca80f 100644
---- a/util/trace-events
-+++ b/util/trace-events
-@@ -85,6 +85,9 @@ qemu_mutex_lock(void *mutex, const char *file, const int line) "waiting on mutex
- qemu_mutex_locked(void *mutex, const char *file, const int line) "taken mutex %p (%s:%d)"
- qemu_mutex_unlock(void *mutex, const char *file, const int line) "released mutex %p (%s:%d)"
- 
-+# qemu-timer.c
-+reentrant_timer(void *cb, void *opaque) "timer callback %p opaque %p"
-+
- # vfio-helpers.c
- qemu_vfio_dma_reset_temporary(void *s) "s %p"
- qemu_vfio_ram_block_added(void *s, void *p, size_t size) "s %p host %p size 0x%zx"
 -- 
 2.43.0
 
