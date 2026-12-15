@@ -1,84 +1,84 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E68EA606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 14:56:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DCF4606A696
+	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 14:57:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z6La6zvV
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vD8r74F1
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdTwv-0006Ot-Lu; Tue, 15 Dec 2026 09:56:17 -0500
+	id 1xdTy1-0007Yw-Ak; Tue, 15 Dec 2026 09:57:27 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <takano32@gmail.com>)
- id 1xdTwj-0006A2-0I
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 09:56:06 -0500
-Received: from mail-pg1-x52f.google.com ([2607:f8b0:4864:20::52f])
+ id 1xdTxw-0007Qe-1U
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 09:57:20 -0500
+Received: from mail-pl1-x631.google.com ([2607:f8b0:4864:20::631])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <takano32@gmail.com>)
- id 1xdTwh-0006cV-53
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 09:56:04 -0500
-Received: by mail-pg1-x52f.google.com with SMTP id
- 41be03b00d2f7-ce1d97764b4so645333a12.1
- for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 06:56:01 -0800 (PST)
+ id 1xdTxu-00086H-79
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 09:57:19 -0500
+Received: by mail-pl1-x631.google.com with SMTP id
+ d9443c01a7336-2f0481b35c9so5533745ad.0
+ for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 06:57:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797346561; x=1797951361; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797346637; x=1797951437; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=AHnfskh0dF3YxSW0XRY/OUU76eSInHObKB9lsZw4L3E=;
- b=z6La6zvV6w5OQJKIJvKmX1AU4sm/A8rp9xfcnPfWYHsl8rST38MFbLkm0LdWH2IxZI
- 0BxHblHkVNVEzgj254GZaus1F171TDZ3wFR79eVqZFv/Sf3xxFsVDOYImfucKKyN0ddG
- LDzaPTqJjOGhMO756PnT1nZQPrRMwqqx7GfRmJbe2igZ4aTDCzwIbxNX1A1lRwUO/tnf
- 6AgeZSQ6w8oTTTg4F5noo9y+yFXk62eKCulWOf7CzvYiQrUwUJiXJFy7mjdi+dSfJ+u9
- TEW/1r3uXY2GUtpQZC9O/BnVoxe81bZYT8zc09iWeyQyMRexlZWbYL5vv646+Fon/ViU
- OZ8g==
+ bh=fDmS9W0ajnpL+ukS9aDrmRk8qR9k+nZQBTxYfYWQPIU=;
+ b=vD8r74F11/9cq91hxo7MPhcPwrMXdo5z4Bx6bq7/TM5XOFr+Gffo8Q1hvefiO6ifeT
+ f3DKFTUioMyHIewX/PlxDvPjqCHx8ZmLES7TUvHjELDd1Akc/d36QjQDIPh3eOMX/vlX
+ wqjpBVdynxwi0Tjw4JJHQpemI14xXr71i58kaAc+ZRaYnVE6wVy62CbOE+7erAWd6z9B
+ JC3Blrs+CqZFrCq7Uqd/vIHOVBWE/3OyW939nbygLYm0PSTNix/Pko7DyLkAYzk4p3Fw
+ As53aN8LC9r3rKVc7q480oG6bDxidw1fhUopWsUpas3+L9887Ex6rOprH5BoJ2Vb4Xmj
+ SwkQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797346561; x=1797951361;
+ d=1e100.net; s=20260707; t=1797346637; x=1797951437;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=AHnfskh0dF3YxSW0XRY/OUU76eSInHObKB9lsZw4L3E=;
- b=xW4LZE3gQiBO4VTzhZ1fSxnr/wSonDTiSbFdqCT1nuBsu2ThPxyMEkouDM1e5wygBz
- fRdlwYglBfyVC5IIwH3We+tFfYFa0xfjzopcNkjWo+OD9DHEeuT6MGLP4Tu2VvF7sMVA
- sDaUeQjPu4pIehncLSYA89peWo2O3krAE0OiVrfqsHgSvXKkDfSl1r0r18B6S5Xgjrms
- 1IcVAgXzL6TQJbr71EzmlxQ6dhme9JUWrWZ1ZKDdVA96bOvAav8KX/AKNSZEFIL5uUwI
- aP+WMDWmoHSutyIVp3oCtZ+hjTowlZ1hmU8VaX0lWiI4X+l54T/ErVE7bNkw6Jfx07Fg
- +zgw==
-X-Gm-Message-State: AB4q+uHKFPv3246RTukZ3pHyU5+NJHX939Ot30WYSZgtL0tvAjlNTZbE
- PQFdPP5Ki4DZVNImHwb43EZPdKb8+obkKODdW5e4Kts8jAoUU0FKsczsVA0y0/po
-X-Gm-Gg: AZFdTZdnoOevmzWBbDy8b/VlvzNrR2ZEaTqR3RcbgGeo3MikpbY7PrsX58F2FCcW7RD
- MIpKeu4J9FUah4rafuuSFOQG3zTBWt5njPnkvg4jOYcOznXEpNvjOwTYHYvX2JEaJ3yuDhq2w9k
- REyTqp14/WrRBMWmwvnjEBHj6khksW4JMydgZvhV6YyXO7wSt1P04joSsZ8IuPCXoqr6ZchFBx0
- xnWN/efx16S3O7TE0+pX0Hxmb2OWZ6HSROtIZAzKHiqf89oPuUw7P65OxrJwzUI9ze3BZKTXb1m
- v4+4lQE/lDoGmKaIn4ZTmM8BTInZBL9tRq5gU6EMP9VJSf3sJFZrh6vZ9h+rIXaEosTpQ2NyyQC
- PIzY+MD3aJ7fPZ0x7X3gChMZPD3AJP3OaEqZJIVqSLhMZlbCRhuhB782AmwUX4F2hx4xH9p4Pua
- 6tAcvXYE4jX+/PbP021WcrNwm523zA5DFx5u+lnjwveNLukBwthcLvUbOaQbbdr0Il94n0KL8fe
- vig9Cs9g88BA2xEHofCfoS6yONiwbMvM6wMk0bjHxZgLx5fw1WUDs/Tk/Y8jx6wD5icgxD5dhR6
- 6+s+cLbeJbbcwiNwe2AXgpJVy4pf3QzjUjORgesiCAI=
-X-Received: by 2002:a05:6a21:8201:b0:424:7416:6dfd with SMTP id
- adf61e73a8af0-42474167202mr7985675637.62.1797346560213; 
- Tue, 15 Dec 2026 06:56:00 -0800 (PST)
+ bh=fDmS9W0ajnpL+ukS9aDrmRk8qR9k+nZQBTxYfYWQPIU=;
+ b=eblIj0V0A4eIEHiPH3HX+3g51VnPp9fmaEJflgDYogONfdMTRdvCDp3faR9c8oqEmn
+ njMVOYOQ/j60mFxOA7TDZFpTQhrKWcjJ8+nzn19mpBXjUlfL7fQz4T5PhnojhoOUGUne
+ c+4IKXQtXV48uvUCif1Xpp7fFYpkcx488fRxvxQ1BItkhVxiFMaZIHLjcneBfCqbw5Ih
+ B+bfKr+pMf/uWQsPRvxKo7fuVl6X2RZUGZ7EuSu1fDmgVq5GTVe7kWUVbrW0yXnwoNhu
+ 81yGAsnSOYuocFzakiHV7mtniyLegNMD44FAfcAkqv/TVPBuLkWI/8NcubwksspHwwTP
+ CK+Q==
+X-Gm-Message-State: AB4q+uF5k3HjpEAyNIzuEpoOKJKPltQLRb5ThrGPT6U/3HxZxSTqyzJs
+ cwWN34oLQHFPYqv38HONTzp5Ug55UmEJqrHOliZqHWt/wd1U7Z3/nWSkWEm/O6td
+X-Gm-Gg: AZFdTZfAZgNzwdu/Lte2Tt/d7HAZVQupmKFri4FaqB6qZ304EP/tMQu4ptRjSqv32Mk
+ QYQMTq94dB9vnQ2d6P8Ujt7IsL3tRtWiMfk6MHfShwUOTJTD8rixYmPEJfFZQTIKA/0hsjjD44R
+ PtXyEgm3nJY1eiodVp9ZvgcEoOf4n1wqSwDEgklqABqkCnYZHdtCRCzAa7B0gLbZuqfhAtbdSzd
+ cELfZ2g2D3taX9+pBIOQRPd11IiVqruaRxXlkfhcNYBuBSLtDPOqKAb0kbybWWw2NtMYQTLGdze
+ Ph3xupzte4KDnTFj+d6TNxPnYkpdrtVLy1jiG9mRztiEF7KubFpVmPpoA0pZ7i5Tzwqyyryafb2
+ uuxjUdVcrmqZz4orkTVKE6BeIz27MmEkQzi8DQrD+BxqH535+lk7gb1tL3i6G55ztb3egtSVvbc
+ yPLY2xKlpckXgi9VivRskQhGk8ZKC9vMr3xDV2DxV4hcMpWAST244HxLxnMF+XEZVrd4F7MEKTu
+ 7EcX5yz26NKGJhcyF5y6Yi9/461ojwl4aTXhOXNxXYIdIAoiFxYiu8bsD6w6gFidrsvzzgr8AvP
+ WmXAXpz9T0dYHZQi+0bVoeAU6w0oNCi9HApJQ+uT3A==
+X-Received: by 2002:a17:903:1b2e:b0:2ef:d9b8:469 with SMTP id
+ d9443c01a7336-2f5046b5425mr22376275ad.43.1797346636578; 
+ Tue, 15 Dec 2026 06:57:16 -0800 (PST)
 Received: from a1-free ([2603:c021:8021:f000:0:1865:8c38:18fc])
  by smtp.gmail.com with ESMTPSA id
- 41be03b00d2f7-ce3c8447281sm1939658a12.15.2026.12.15.06.55.58
+ d9443c01a7336-2f5095e389csm23004875ad.6.2026.12.15.06.57.15
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 06:55:59 -0800 (PST)
+ Tue, 15 Dec 2026 06:57:16 -0800 (PST)
 From: TAKANO Mitsuhiro <takano32@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: TAKANO Mitsuhiro <takano32@gmail.com>, Laurent Vivier <laurent@vivier.eu>,
  Helge Deller <deller@gmx.de>,
  Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
  =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>
-Subject: [PATCH] linux-user: do not write mtype when msgrcv fails
-Date: Tue, 15 Dec 2026 14:55:57 +0000
-Message-ID: <20261215145557.1170687-1-takano32@gmail.com>
+Subject: [PATCH] linux-user: add SEM_STAT_ANY, MSG_STAT_ANY and SHM_STAT_ANY
+Date: Tue, 15 Dec 2026 14:57:13 +0000
+Message-ID: <20261215145713.1171595-1-takano32@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::52f;
- envelope-from=takano32@gmail.com; helo=mail-pg1-x52f.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::631;
+ envelope-from=takano32@gmail.com; helo=mail-pl1-x631.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -106,135 +106,179 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-do_msgrcv() stores host_mb->mtype into the guest's buffer unconditionally,
-so a failed call (EINVAL, E2BIG, ENOMSG, ...) still overwrites the mtype
-field the caller set up, with whatever the uninitialised host buffer
-holds.
-
-Write the mtype only when the host call returned a message, as bsd-user
-already does.
+semctl(), msgctl() and shmctl() have no case for the *_STAT_ANY commands
+added in Linux 4.17, so they fall through to the default and return
+EINVAL without calling the host.  These commands fill the same buffer as
+IPC_STAT and *_STAT.
 
 AI-used-for: code, tests
 Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
 ---
- linux-user/syscall.c                     |  4 +-
- tests/tcg/multiarch/linux/linux-msgrcv.c | 79 ++++++++++++++++++++++++
- tests/tcg/multiarch/meson.build          |  1 +
- 3 files changed, 83 insertions(+), 1 deletion(-)
- create mode 100644 tests/tcg/multiarch/linux/linux-msgrcv.c
+ linux-user/syscall.c                          |   3 +
+ .../tcg/multiarch/linux/linux-sysv-stat-any.c | 113 ++++++++++++++++++
+ tests/tcg/multiarch/meson.build               |   1 +
+ 3 files changed, 117 insertions(+)
+ create mode 100644 tests/tcg/multiarch/linux/linux-sysv-stat-any.c
 
 diff --git a/linux-user/syscall.c b/linux-user/syscall.c
-index d2a6cfb4547..2da396782d6 100644
+index d2a6cfb4547..85f6bd70c30 100644
 --- a/linux-user/syscall.c
 +++ b/linux-user/syscall.c
-@@ -4453,7 +4453,9 @@ static inline abi_long do_msgrcv(int msqid, abi_long msgp,
-         unlock_user(target_mtext, target_mtext_addr, ret);
-     }
- 
--    target_mb->mtype = tswapal(host_mb->mtype);
-+    if (!is_error(ret)) {
-+        target_mb->mtype = tswapal(host_mb->mtype);
-+    }
- 
- end:
-     if (target_mb)
-diff --git a/tests/tcg/multiarch/linux/linux-msgrcv.c b/tests/tcg/multiarch/linux/linux-msgrcv.c
+@@ -4109,6 +4109,7 @@ static inline abi_long do_semctl(int semid, int semnum, int cmd,
+ 	case IPC_STAT:
+ 	case IPC_SET:
+ 	case SEM_STAT:
++        case SEM_STAT_ANY:
+             err = target_to_host_semid_ds(&dsarg, target_su.buf);
+             if (err)
+                 return err;
+@@ -4330,6 +4331,7 @@ static inline abi_long do_msgctl(int msgid, int cmd, abi_long ptr)
+     case IPC_STAT:
+     case IPC_SET:
+     case MSG_STAT:
++    case MSG_STAT_ANY:
+         if (target_to_host_msqid_ds(&dsarg,ptr))
+             return -TARGET_EFAULT;
+         ret = get_errno(msgctl(msgid, cmd, &dsarg));
+@@ -4563,6 +4565,7 @@ static inline abi_long do_shmctl(int shmid, int cmd, abi_long buf)
+     case IPC_STAT:
+     case IPC_SET:
+     case SHM_STAT:
++    case SHM_STAT_ANY:
+         if (target_to_host_shmid_ds(&dsarg, buf))
+             return -TARGET_EFAULT;
+         ret = get_errno(shmctl(shmid, cmd, &dsarg));
+diff --git a/tests/tcg/multiarch/linux/linux-sysv-stat-any.c b/tests/tcg/multiarch/linux/linux-sysv-stat-any.c
 new file mode 100644
-index 00000000000..73ccbe23c0e
+index 00000000000..5383299e286
 --- /dev/null
-+++ b/tests/tcg/multiarch/linux/linux-msgrcv.c
-@@ -0,0 +1,79 @@
++++ b/tests/tcg/multiarch/linux/linux-sysv-stat-any.c
+@@ -0,0 +1,113 @@
 +/*
-+ * A failed msgrcv() must leave the message type in the guest buffer alone,
-+ * and a successful one must fill it in.
-+ *
-+ * The buffer starts with a marker in mtype.  If msgrcv() fails, the kernel
-+ * never touches the user buffer, so the marker has to survive; copying
-+ * back whatever the emulator's host-side buffer holds would show up here.
++ * Test SEM_STAT_ANY, MSG_STAT_ANY and SHM_STAT_ANY.
 + *
 + * SPDX-License-Identifier: GPL-2.0-or-later
 + */
 +#include <assert.h>
-+#include <errno.h>
++#include <stdlib.h>
 +#include <string.h>
 +#include <sys/ipc.h>
 +#include <sys/msg.h>
++#include <sys/sem.h>
++#include <sys/shm.h>
 +
-+#define MARKER 0x1234
++#ifndef SEM_STAT_ANY
++#define SEM_STAT_ANY 20
++#endif
++#ifndef MSG_STAT_ANY
++#define MSG_STAT_ANY 13
++#endif
++#ifndef SHM_STAT_ANY
++#define SHM_STAT_ANY 15
++#endif
 +
-+struct msg {
-+    long mtype;
-+    char mtext[16];
++union sem_arg {
++    int val;
++    struct semid_ds *buf;
++    unsigned short *array;
 +};
 +
-+static void init(struct msg *m)
++typedef int (*ctl_fn)(int idx, int cmd, void *buf);
++
++static int sem_ctl(int idx, int cmd, void *buf)
 +{
-+    memset(m, 0, sizeof(*m));
-+    m->mtype = MARKER;
++    union sem_arg arg = { .buf = buf };
++
++    return semctl(idx, 0, cmd, arg);
++}
++
++static int msg_ctl(int idx, int cmd, void *buf)
++{
++    return msgctl(idx, cmd, buf);
++}
++
++static int shm_ctl(int idx, int cmd, void *buf)
++{
++    return shmctl(idx, cmd, buf);
++}
++
++static const struct {
++    ctl_fn ctl;
++    int info, stat, stat_any;
++    size_t size;
++} kinds[] = {
++    { sem_ctl, SEM_INFO, SEM_STAT, SEM_STAT_ANY, sizeof(struct semid_ds) },
++    { msg_ctl, MSG_INFO, MSG_STAT, MSG_STAT_ANY, sizeof(struct msqid_ds) },
++    { shm_ctl, SHM_INFO, SHM_STAT, SHM_STAT_ANY, sizeof(struct shmid_ds) },
++};
++
++/* Find the index of @id by trying every index up to the highest in use. */
++static int find(int kind, int id, int cmd, void *ds)
++{
++    union {
++        struct seminfo s;
++        struct msginfo m;
++        struct shm_info h;
++    } info;
++    int i, max;
++
++    max = kinds[kind].ctl(0, kinds[kind].info, &info);
++    assert(max >= 0);
++    for (i = 0; i <= max; i++) {
++        if (kinds[kind].ctl(i, cmd, ds) == id) {
++            return i;
++        }
++    }
++    return -1;
++}
++
++static void test(int mode)
++{
++    int ids[3], kind, idx;
++    char ds[3][512], ds2[512];
++
++    ids[0] = semget(IPC_PRIVATE, 1, IPC_CREAT | mode);
++    ids[1] = msgget(IPC_PRIVATE, IPC_CREAT | mode);
++    ids[2] = shmget(IPC_PRIVATE, 4096, IPC_CREAT | mode);
++    assert(ids[0] != -1 && ids[1] != -1 && ids[2] != -1);
++
++    for (kind = 0; kind < 3; kind++) {
++        assert(kinds[kind].size <= sizeof(ds2));
++        /* *_STAT_ANY finds the object even when its mode denies access. */
++        memset(ds[kind], 0xa5, sizeof(ds[kind]));
++        idx = find(kind, ids[kind], kinds[kind].stat_any, ds[kind]);
++        assert(idx != -1);
++        if (mode) {
++            /* With read permission, *_STAT_ANY matches *_STAT. */
++            memset(ds2, 0xa5, sizeof(ds2));
++            assert(find(kind, ids[kind], kinds[kind].stat, ds2) == idx);
++            assert(memcmp(ds[kind], ds2, kinds[kind].size) == 0);
++        }
++    }
++
++    assert(semctl(ids[0], 0, IPC_RMID) == 0);
++    assert(msgctl(ids[1], IPC_RMID, NULL) == 0);
++    assert(shmctl(ids[2], IPC_RMID, NULL) == 0);
 +}
 +
 +int main(void)
 +{
-+    struct msg m;
-+    int id = msgget(IPC_PRIVATE, IPC_CREAT | 0600);
-+
-+    assert(id >= 0);
-+
-+    /* Empty queue. */
-+    init(&m);
-+    assert(msgrcv(id, &m, sizeof(m.mtext), 0, IPC_NOWAIT) == -1);
-+    assert(errno == ENOMSG);
-+    assert(m.mtype == MARKER);
-+
-+    /* Message too long for the buffer, without MSG_NOERROR. */
-+    m.mtype = 7;
-+    strcpy(m.mtext, "hello");
-+    assert(msgsnd(id, &m, sizeof("hello"), 0) == 0);
-+    init(&m);
-+    assert(msgrcv(id, &m, 2, 0, IPC_NOWAIT) == -1);
-+    assert(errno == E2BIG);
-+    assert(m.mtype == MARKER);
-+
-+    /* No message of the requested type. */
-+    init(&m);
-+    assert(msgrcv(id, &m, sizeof(m.mtext), 8, IPC_NOWAIT) == -1);
-+    assert(errno == ENOMSG);
-+    assert(m.mtype == MARKER);
-+
-+    /* A truncated message succeeds and reports its type. */
-+    init(&m);
-+    assert(msgrcv(id, &m, 2, 0, IPC_NOWAIT | MSG_NOERROR) == 2);
-+    assert(m.mtype == 7);
-+    assert(memcmp(m.mtext, "he", 2) == 0);
-+
-+    /* So does an empty one. */
-+    m.mtype = 9;
-+    assert(msgsnd(id, &m, 0, 0) == 0);
-+    init(&m);
-+    assert(msgrcv(id, &m, sizeof(m.mtext), 0, IPC_NOWAIT) == 0);
-+    assert(m.mtype == 9);
-+
-+    /* Removed queue. */
-+    assert(msgctl(id, IPC_RMID, NULL) == 0);
-+    init(&m);
-+    assert(msgrcv(id, &m, sizeof(m.mtext), 0, IPC_NOWAIT) == -1);
-+    assert(errno == EIDRM || errno == EINVAL);
-+    assert(m.mtype == MARKER);
-+
-+    return 0;
++    test(0);
++    test(0600);
++    return EXIT_SUCCESS;
 +}
 diff --git a/tests/tcg/multiarch/meson.build b/tests/tcg/multiarch/meson.build
-index 8f2f57d9ab4..8ab8843329c 100644
+index 8f2f57d9ab4..1987cc3c7bc 100644
 --- a/tests/tcg/multiarch/meson.build
 +++ b/tests/tcg/multiarch/meson.build
-@@ -57,6 +57,7 @@ tests += {
- # Linux tests
- tests += {
-   multiarch/'linux/linux-madvise.c': {},
-+  multiarch/'linux/linux-msgrcv.c': {},
-   multiarch/'linux/linux-null-buffer.c': {},
+@@ -61,6 +61,7 @@ tests += {
    multiarch/'linux/linux-shmat-maps.c': {},
    multiarch/'linux/linux-shmat-null.c': {},
+   multiarch/'linux/linux-sigrtminmax.c': {},
++  multiarch/'linux/linux-sysv-stat-any.c': {},
+   multiarch/'linux/linux-test.c': {},
+   multiarch/'linux/test-vma.c': {},
+ }
 
 base-commit: 20c0565dea3cafee2ac9f1e9e28b4ee2b1df7746
 -- 
