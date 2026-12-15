@@ -1,84 +1,84 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 842CA606A31D
-	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 14:53:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B6BB606A31D
+	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 14:53:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JiQiRvsp
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L2/6/SC3
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdTtV-0003KZ-Dm; Tue, 15 Dec 2026 09:52:46 -0500
+	id 1xdTth-0003Xp-2c; Tue, 15 Dec 2026 09:52:57 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <takano32@gmail.com>)
- id 1xdTtB-0003CD-IH
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 09:52:28 -0500
-Received: from mail-pf1-x42d.google.com ([2607:f8b0:4864:20::42d])
+ id 1xdTtP-0003Oz-U8
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 09:52:44 -0500
+Received: from mail-pj1-x1036.google.com ([2607:f8b0:4864:20::1036])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <takano32@gmail.com>)
- id 1xdTt9-0006XN-Kz
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 09:52:25 -0500
-Received: by mail-pf1-x42d.google.com with SMTP id
- d2e1a72fcca58-8e0bcaeed37so630298b3a.0
- for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 06:52:22 -0800 (PST)
+ id 1xdTtN-0007l8-TE
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 09:52:39 -0500
+Received: by mail-pj1-x1036.google.com with SMTP id
+ 98e67ed59e1d1-3b54096b2d0so623023a91.1
+ for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 06:52:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797346341; x=1797951141; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797346356; x=1797951156; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=nLvHQoI7BhmT1ObS4RkoHRCA9PUMi4z/lFf3E1Hs0XQ=;
- b=JiQiRvspcRuLkqr499YpBVVn5pPZSz8qU9KDiS57mMXtdTfLnCP1NWD8aTdCOrDQpT
- hPxjyuQTy8QZMNoAhBBIpN+RkUM6WGrOFrCIaXrkmrbxtZh+AEEXSjgq2h1ol90FkM3K
- ZZ5swj3/8zgHvG4XWlafDnSJjpe7M+QEE8TX92EODGOKFbOFO32nuS4dXOZSLU9rBNvx
- SGTdnJGquDPwkqsCfZ+XTe4i8BmGblLNyllPOo28YqL5uWse/Ym9N+I+VYYofjI4Cf4C
- Vf54noFUkSlDagGsM4ZxIH0XTBJVgApSoJHHPL2bnCfL1U1ePlSN9LC6/bgcZhCLLYgc
- yzbw==
+ bh=nJU6fCSK0B7hA5xrD2DC1LX9qSCsLvFABY1J0er4xhw=;
+ b=L2/6/SC346HfT3bR5L865O4M5DouNym2+qQfStYutNz7ZjZhX/ExI7WVHGtSGgXzr5
+ SI2kYZ2yw0ZGp+SE/dKjzIn6Fz4ckI9Thx/O1pqctWsYMW1OZH0DgwFoC+9NgqrlefG5
+ 5VourgAfaT8IHHQTKSyiJ4kP+I0cEK7WhNa0IBi7Cv1cYYR4eE5sFanL6UW042YBvZYV
+ V7CQXkGtOucM9ef10Ox7MCeUBWLGVAXpHZWKi1hlN18zvnyr6Gp0WpnFRH5dp4hrlhFh
+ GXt6N1dG07vnyfsuM3RsKt2j9Y9HyPRmOLGXFOvGuGPO8fY1CjfLwi+XsXKlO8vld2hT
+ y5ig==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797346341; x=1797951141;
+ d=1e100.net; s=20260707; t=1797346356; x=1797951156;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=nLvHQoI7BhmT1ObS4RkoHRCA9PUMi4z/lFf3E1Hs0XQ=;
- b=2N/fHskBxZma6Dk/zBRCQAL943tBhMMDhMb1L1Cjhno9ppiecf4AkFjlxn7n00pDxp
- Hvn3pJ7HBea18XSc0D8gH+p4ppCem6uDVA9+IzcwxCG7IOOGAtf/N5yooK370FanL91g
- g0jwEYVjt7PEwrm6ljGdQePy28NWFW/BRtswS/eSSwP3n4IYsBNJns2XeAgngRv3XWe/
- zfhnBuf3m8P1ZhUZ0p68ouwB3kE7l8ny24NytTojk6hMvdnH0nGgYqilwXHtSiukCY0T
- LB0VmvLDeeZI4uqA+Hn5h6LBdCwa7TYSI6WUTl+o956jk7kj6aWJpXJUvoWQdM7QtUMX
- JLXg==
-X-Gm-Message-State: AB4q+uHI3S1/8pfeYynHfuHrC4Im30D8Fu49haPSSmRbmvRCuIIFkLD9
- qcO7DgVfjw8ObgVshTAhH3aFWtScmeIKiDB33XReKmofx6iA2mCJZGqWyNiECQ==
-X-Gm-Gg: AZFdTZcEiBJepw/KNf9b9myTiu1Kj7LlrQaNfHiq9LoCFO95/55nbG4VYHazcvLbwZG
- wsaMeL+XxLlB4pSoBv3YWJzM6lhzDgku+wS9fweUEloDC60S9iGWutkcBD/EWZs/fieazw6stds
- HQr8bD2vkhn8qUEEjvZ2d7CGJRVxJhquM1VoJDJxqePN+kCGveyCcyAGfVEgDjCgASZJb1OAno0
- GlZWtPc1TKp+IKLyb68HO3dgWr+z+GJmcu1yWXgXbCvo1uuVpKEJJ1uuS9HhUoTmD6V4x1ZRhLa
- Hcp7XTc7ymF2HFX2LBYY0agh4IMFqDS6aA206VMdQaZU0r4x6qBwRzz3Sha43aXhDT7pixp5H9Z
- hyMu3riSlCmNFQOC6sYajANC0ulmVeGjrX2z9Ukr0RUkMPw/XWrWduIRFgxoyoJYXzFdc1Vweeg
- 8zhbeQR9C6+ztE1Msu5yj50LubdUmOI8b1PMkOvgS1D3ghYi1RdAsrSHkFg6sTnWVyNi9B7kriQ
- Vl+svRDMSyS653mwU6SSn5xhPcHI5XwlF+sGipgt4OSZm+B2zBiO+j58j7rLTVwkp71AtvFiBLB
- Jn3x/ClV78XwTD1cyOVGm5ysUWrOmOrsSdYqqx4Fvg==
-X-Received: by 2002:a17:90b:558b:b0:3b4:1b37:ac89 with SMTP id
- 98e67ed59e1d1-3b8e9fd4f9emr8275827a91.34.1797346341071; 
- Tue, 15 Dec 2026 06:52:21 -0800 (PST)
+ bh=nJU6fCSK0B7hA5xrD2DC1LX9qSCsLvFABY1J0er4xhw=;
+ b=Vf2pj2lywnCFZqzvDOZVpyIdWst6mGcuOZU3cxPn8VjONZBsZ46OfEngWxS0nelxMU
+ x6RS3leFNfsczMLYa0D2sq/hy8yW90DQ2ttITpBvZ8Zwf5cvYHAiFxxoSa1v9nd2oTn0
+ wPPuxMyeBc77RIacW0slcR69t6mjHJS1J+BMxbK0Tpv3/aW2fHDNxOb6OPP1qKF39DDQ
+ yWbf1zTySI3mq6Tv+wU5XUVyfV/rY8cnioaWfYrmRD+mY57eAvV+vayJt77KCmXSkHRg
+ 9mLYDHfu2d38w3QgjEU6+SV3LAYLK8lWBb7WdCVD8AuJl7wl99lw1wFRx0uofpPFbkI/
+ 4vjg==
+X-Gm-Message-State: AB4q+uFTVoJHilgTdqwBilDimtC5y8IIeDz4rEhbQA5c4FY6i/5MbYpI
+ MppE03x5/4jCtVveIfWygR9PzRimMsrDqU00gcSTpyALonKExp+oyTuJNyDzJw==
+X-Gm-Gg: AZFdTZd96hVHFIfHsqWw9agt1hoyCt/E/fZ6WMWTNOHBkGZpE0VSisoUv2HqW0KL/OW
+ DsHhn+ZYkwSfVWPeUdXyxPsPowTKX7KE1kiostBLxUgXpiSHxpVcs2tLqLvkBxnLmDHOK1Cg4A/
+ 7HwEtiS9IanqM/yrINZ13k0X/QGJ8GTJbWQXQ7BjaNa3JwF5qFqv8LO1zsrCSJicjO22gLwkDFn
+ fkpb+wrY9ZIxwiY8lhPUB5CVXu0sbUu04AbMlsdH0hv9FQpiWI2RvAzi3qta73a2b0BV4+i6aTJ
+ uBB9oXqnzCOHTU4gFz4igc/WOqklklnjI2DCyUmkSpK+BIP3xK6V2HV2/YKcvshqOQpKGomN0dm
+ eD7wUfZHOzbrYOr41nsykayVmaaLe0sh93Rp1jmvSWiZlqusVTufVPbE3qplhJPFka1ZFIeb6MP
+ dUwQge7zLtwgn6LPvdslspyVMNVVq7x/KY2lxckYEpFJiiLGY7fHUQ+MyLax+WNxCc6jW+EJFOK
+ KWFBRbVCKEgp5MuAK4FwOyfG4OpE/znR9nUkYWlQ66LQD5nK+Pt2Yli0jsSVk+CwIt4mUHXZY5v
+ n4ghChJUdwWnl2mPI6pmXrdA37y56Nw0hmY/Fz+woeE=
+X-Received: by 2002:a17:90b:5643:b0:3ad:a462:f07f with SMTP id
+ 98e67ed59e1d1-3b8ea01b906mr9618999a91.45.1797346356334; 
+ Tue, 15 Dec 2026 06:52:36 -0800 (PST)
 Received: from a1-free ([2603:c021:8021:f000:0:1865:8c38:18fc])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8ef7a59fe6esm2295299b3a.49.2026.12.15.06.52.19
+ d2e1a72fcca58-8ef79be2b51sm2454658b3a.28.2026.12.15.06.52.35
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 06:52:20 -0800 (PST)
+ Tue, 15 Dec 2026 06:52:35 -0800 (PST)
 From: TAKANO Mitsuhiro <takano32@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: TAKANO Mitsuhiro <takano32@gmail.com>, Laurent Vivier <laurent@vivier.eu>,
  Helge Deller <deller@gmx.de>,
  Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
  =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>
-Subject: [PATCH] linux-user: lock msgsz bytes of the message in msgsnd
-Date: Tue, 15 Dec 2026 14:52:17 +0000
-Message-ID: <20261215145218.1164385-1-takano32@gmail.com>
+Subject: [PATCH] linux-user: check the ifc_buf pointer in SIOCGIFCONF
+Date: Tue, 15 Dec 2026 14:52:33 +0000
+Message-ID: <20261215145233.1164940-1-takano32@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::42d;
- envelope-from=takano32@gmail.com; helo=mail-pf1-x42d.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1036;
+ envelope-from=takano32@gmail.com; helo=mail-pj1-x1036.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -106,138 +106,122 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-do_msgsnd() locks the target struct msgbuf with lock_user_struct(), which
-covers the mtype only, and then copies msgsz bytes out of the text that
-follows it.  When the text crosses into an unmapped page the copy reads
-past the locked region and QEMU dies with an internal SIGSEGV.
+do_ioctl_ifconf() hands the result of lock_user() for target_ifc_buf to
+thunk_convert() without looking at it.  An ifc_buf that cannot be locked,
+NULL or a length that reaches past the mapping, leaves argptr NULL and
+QEMU writes the first ifreq[] through it.
 
-Lock sizeof(abi_long) + msgsz bytes with lock_user(), the range the
-kernel reads in load_msg().
+Report EFAULT when the buffer cannot be locked and there is at least one
+ifreq to copy.
 
+Fixes: 059c2f2cd773 ("linux-user: convert ioctl(SIOCGIFCONF, ...) result.")
 AI-used-for: code, tests
 Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
 ---
- linux-user/syscall.c                          |  8 ++-
- .../tcg/multiarch/linux/linux-msgsnd-range.c  | 68 +++++++++++++++++++
- tests/tcg/multiarch/meson.build               |  1 +
- 3 files changed, 74 insertions(+), 3 deletions(-)
- create mode 100644 tests/tcg/multiarch/linux/linux-msgsnd-range.c
+ linux-user/syscall.c                     |  4 ++
+ tests/tcg/multiarch/linux/linux-ifconf.c | 65 ++++++++++++++++++++++++
+ tests/tcg/multiarch/meson.build          |  1 +
+ 3 files changed, 70 insertions(+)
+ create mode 100644 tests/tcg/multiarch/linux/linux-ifconf.c
 
 diff --git a/linux-user/syscall.c b/linux-user/syscall.c
-index d2a6cfb4547..c17306d9fe5 100644
+index d2a6cfb4547..d6f4620b9a7 100644
 --- a/linux-user/syscall.c
 +++ b/linux-user/syscall.c
-@@ -4366,11 +4366,13 @@ static inline abi_long do_msgsnd(int msqid, abi_long msgp,
-         return -TARGET_EINVAL;
-     }
- 
--    if (!lock_user_struct(VERIFY_READ, target_mb, msgp, 0))
-+    target_mb = lock_user(VERIFY_READ, msgp, sizeof(abi_long) + msgsz, 1);
-+    if (!target_mb) {
-         return -TARGET_EFAULT;
-+    }
-     host_mb = g_try_malloc(msgsz + sizeof(long));
-     if (!host_mb) {
--        unlock_user_struct(target_mb, msgp, 0);
-+        unlock_user(target_mb, msgp, 0);
-         return -TARGET_ENOMEM;
-     }
-     host_mb->mtype = (abi_long) tswapal(target_mb->mtype);
-@@ -4391,7 +4393,7 @@ static inline abi_long do_msgsnd(int msqid, abi_long msgp,
-     }
- #endif
-     g_free(host_mb);
--    unlock_user_struct(target_mb, msgp, 0);
-+    unlock_user(target_mb, msgp, 0);
- 
-     return ret;
- }
-diff --git a/tests/tcg/multiarch/linux/linux-msgsnd-range.c b/tests/tcg/multiarch/linux/linux-msgsnd-range.c
+@@ -4903,6 +4903,10 @@ static abi_long do_ioctl_ifconf(const IOCTLEntry *ie, uint8_t *buf_temp,
+         if (target_ifc_buf != 0) {
+             /* copy ifreq[] to target user */
+             argptr = lock_user(VERIFY_WRITE, target_ifc_buf, target_ifc_len, 0);
++            if (!argptr && nb_ifreq > 0) {
++                ret = -TARGET_EFAULT;
++                nb_ifreq = 0;
++            }
+             for (i = 0; i < nb_ifreq ; i++) {
+                 thunk_convert(argptr + i * target_ifreq_size,
+                               host_ifc_buf + i * sizeof(struct ifreq),
+diff --git a/tests/tcg/multiarch/linux/linux-ifconf.c b/tests/tcg/multiarch/linux/linux-ifconf.c
 new file mode 100644
-index 00000000000..498b79ad0fa
+index 00000000000..d4b3281db4d
 --- /dev/null
-+++ b/tests/tcg/multiarch/linux/linux-msgsnd-range.c
-@@ -0,0 +1,68 @@
++++ b/tests/tcg/multiarch/linux/linux-ifconf.c
+@@ -0,0 +1,65 @@
 +/*
-+ * msgsnd() must read exactly the message the caller describes.
-+ *
-+ * The kernel fetches the message type and then msgsz bytes of text, so
-+ * the part of the buffer that has to be readable is sizeof(long) + msgsz
-+ * bytes.  Place the buffer right in front of an unreadable page: a text
-+ * that runs into it is EFAULT, and a message that ends exactly at the
-+ * boundary is sent.  This holds for any msgsz, including 0, where only
-+ * the message type is read.
++ * SIOCGIFCONF must report EFAULT, not crash, when there is something to
++ * write and the guest buffer is unusable.
 + *
 + * SPDX-License-Identifier: GPL-2.0-or-later
 + */
 +#define _GNU_SOURCE
 +#include <assert.h>
 +#include <errno.h>
++#include <net/if.h>
 +#include <stdlib.h>
 +#include <string.h>
-+#include <sys/ipc.h>
++#include <sys/ioctl.h>
 +#include <sys/mman.h>
-+#include <sys/msg.h>
++#include <sys/socket.h>
 +#include <unistd.h>
-+
-+#define TEXT_LEN 16
-+
-+/* A multiple of any page size, so the boundary is a page boundary. */
-+#define REGION_SIZE (1024 * 1024)
-+
-+/* Put a message with @avail readable text bytes at the end of the region. */
-+static long send_at_end(int q, char *end, size_t avail, size_t msgsz)
-+{
-+    long mtype = 1;
-+    char *buf = end - sizeof(long) - avail;
-+
-+    memcpy(buf, &mtype, sizeof(mtype));
-+    memset(buf + sizeof(long), 'x', avail);
-+    errno = 0;
-+    return msgsnd(q, buf, msgsz, IPC_NOWAIT);
-+}
 +
 +int main(void)
 +{
-+    char *map = mmap(NULL, 2 * REGION_SIZE, PROT_READ | PROT_WRITE,
-+                     MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-+    char *end = map + REGION_SIZE;
-+    int q;
++    struct ifconf ifc;
++    struct ifreq req[64];
++    void *bad;
++    int s;
 +
-+    assert(map != MAP_FAILED);
-+    assert(mprotect(end, REGION_SIZE, PROT_NONE) == 0);
-+
-+    q = msgget(IPC_PRIVATE, 0600);
-+    if (q < 0) {
-+        /* SysV IPC is not available here. */
-+        return EXIT_SUCCESS;
++    s = socket(AF_INET, SOCK_DGRAM, 0);
++    if (s < 0) {
++        return EXIT_SUCCESS; /* no IPv4 sockets here */
 +    }
 +
-+    /* The whole text is readable. */
-+    assert(send_at_end(q, end, TEXT_LEN, TEXT_LEN) == 0);
++    /* A NULL buffer asks for the size needed. */
++    memset(&ifc, 0, sizeof(ifc));
++    assert(ioctl(s, SIOCGIFCONF, &ifc) == 0);
++    if (ifc.ifc_len == 0) {
++        return EXIT_SUCCESS; /* no IPv4 addresses, nothing to write */
++    }
 +
-+    /* The text runs into the unreadable page. */
-+    assert(send_at_end(q, end, TEXT_LEN, TEXT_LEN * 4) == -1);
-+    assert(errno == EFAULT);
++    /* A buffer that can hold the result works. */
++    memset(&ifc, 0, sizeof(ifc));
++    ifc.ifc_len = sizeof(req);
++    ifc.ifc_req = req;
++    assert(ioctl(s, SIOCGIFCONF, &ifc) == 0);
++    assert(ifc.ifc_len > 0);
 +
-+    /* An empty text needs only the message type to be readable. */
-+    assert(send_at_end(q, end, 0, 0) == 0);
++    /* An unusable buffer is reported, not followed. */
++    bad = mmap(NULL, 65536, PROT_NONE,
++               MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++    assert(bad != MAP_FAILED);
++    memset(&ifc, 0, sizeof(ifc));
++    ifc.ifc_len = sizeof(struct ifreq);
++    ifc.ifc_buf = bad;
++    errno = 0;
++    assert(ioctl(s, SIOCGIFCONF, &ifc) == -1 && errno == EFAULT);
 +
-+    msgctl(q, IPC_RMID, NULL);
++    ifc.ifc_len = sizeof(struct ifreq);
++    ifc.ifc_buf = (char *)1;
++    errno = 0;
++    assert(ioctl(s, SIOCGIFCONF, &ifc) == -1 && errno == EFAULT);
++
++    /* Nothing to write needs no buffer. */
++    ifc.ifc_len = 0;
++    ifc.ifc_buf = bad;
++    assert(ioctl(s, SIOCGIFCONF, &ifc) == 0);
++
 +    return EXIT_SUCCESS;
 +}
 diff --git a/tests/tcg/multiarch/meson.build b/tests/tcg/multiarch/meson.build
-index 8f2f57d9ab4..d451051f6d1 100644
+index 8f2f57d9ab4..3474ab935fa 100644
 --- a/tests/tcg/multiarch/meson.build
 +++ b/tests/tcg/multiarch/meson.build
-@@ -57,6 +57,7 @@ tests += {
+@@ -56,6 +56,7 @@ tests += {
+ 
  # Linux tests
  tests += {
++  multiarch/'linux/linux-ifconf.c': {},
    multiarch/'linux/linux-madvise.c': {},
-+  multiarch/'linux/linux-msgsnd-range.c': {},
    multiarch/'linux/linux-null-buffer.c': {},
    multiarch/'linux/linux-shmat-maps.c': {},
-   multiarch/'linux/linux-shmat-null.c': {},
 
 base-commit: 20c0565dea3cafee2ac9f1e9e28b4ee2b1df7746
 -- 
