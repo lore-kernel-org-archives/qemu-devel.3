@@ -1,70 +1,105 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F179606A31D
-	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 21:11:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47F19606A321
+	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 21:14:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NqFYR7ix
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=k7Pjt/nK
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdZnN-00069t-UE; Tue, 15 Dec 2026 16:10:49 -0500
+	id 1xdZqP-0006mi-0X; Tue, 15 Dec 2026 16:14:00 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <fustini@kernel.org>)
- id 1xdZnL-00069Q-7h; Tue, 15 Dec 2026 16:10:47 -0500
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <fustini@kernel.org>)
- id 1xdZnI-0004Uu-LE; Tue, 15 Dec 2026 16:10:46 -0500
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 014BF60F8B;
- Tue, 15 Dec 2026 21:10:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BFB31F00936;
- Tue, 15 Dec 2026 21:10:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797369042;
- bh=QD0519MUATWEcWgujxNdA1nIbsMSRqWdRkGtEX1aKU0=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=NqFYR7ixKEK7HJVfgP14lpERxHGoN9dIfQJzBTJvZYFyqo6mCFAQO0h7puzt5HIxP
- d3zPshZ2o5DvwLQXLXhwfQ17OlIRNIqZ1iF2s0p505NCz335NXcNNXKEuER1CX6mHa
- AI9PGM54pQGLSaXVipBp60PorbcGfQoEeTVjHp5ItLLDPrEejAGNlqjQsDfJBvP1u9
- YzX89ZQlSZ/K4XBpnZZOadt0Hku3QGPUxwDf52aqXYmi8QecZLFhAlZ40WuVUFuQbS
- bMse6FCrFJeJSuyRv2gi6S5zfShc2uDy0TAhfYjoQNn9oToLe6m7RmD2x5SDEvROvC
- mNN5phhxw2u6g==
-Date: Tue, 15 Dec 2026 13:10:41 -0800
-From: Drew Fustini <fustini@kernel.org>
-To: Jinjie Ruan <ruanjinjie@huawei.com>
-Cc: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
- peter.maydell@linaro.org, pierrick.bouvier@oss.qualcomm.com,
- mst@redhat.com, imammedo@redhat.com, anisinha@redhat.com,
- pbonzini@redhat.com, armbru@redhat.com, michael.roth@amd.com,
- eblake@redhat.com, farosas@suse.de, lvivier@redhat.com,
- qemu-arm@nongnu.org, qemu-devel@nongnu.org, jic23@kernel.org
-Subject: Re: [PATCH v2 05/29] hw/acpi: Build PPTT rev 3 with cache IDs for
- MPAM cross-references
-Message-ID: <ayGs0S91Mb6kjlsI@thelio>
-References: <20261208035813.3983305-1-ruanjinjie@huawei.com>
- <20261208035813.3983305-6-ruanjinjie@huawei.com>
- <ax-qZpLZIm62GUNL@thelio>
- <c1895697-1985-4ca6-b9a9-65023b14514a@huawei.com>
- <20261214115252.00003e2d@oss.qualcomm.com>
- <12edbdf6-efe4-488e-beaf-3d51b0baa8b2@huawei.com>
+ (Exim 4.90_1) (envelope-from <tgamblin@baylibre.com>)
+ id 1xdZqI-0006lv-M4
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 16:13:51 -0500
+Received: from mail-qt1-x835.google.com ([2607:f8b0:4864:20::835])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <tgamblin@baylibre.com>)
+ id 1xdZqG-0005Zu-6M
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 16:13:50 -0500
+Received: by mail-qt1-x835.google.com with SMTP id
+ d75a77b69052e-5603e0fe3bcso1953311cf.1
+ for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 13:13:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=baylibre.com; s=google; t=1797369225; x=1797974025; darn=nongnu.org;
+ h=in-reply-to:references:cc:subject:from:to:message-id:date
+ :content-type:content-transfer-encoding:mime-version:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=pb4BQ/OZnPkNMFBrgSniMrQ8Ty3Jd5NObFz5lm+TA5U=;
+ b=k7Pjt/nKByT5g0yaozbB/AuuFJduDpacTp6J0e3B9C7ZTTj7NPJgj9yatRFB/0Wn1I
+ XOcmgAlw8wopKZyQBeSrx9Fn3SL2cXZN+K+7udqZoMa5k9oKrwRdHmX6tNsskb8pI0kc
+ M0AcuY+xZLoUZA9WjDm9XmUCYtZ2bwb6mY0kF3erBO9Dl1F1Y52SdFgp0aai8Q4aHz7o
+ GJz6sRB+wwOGpi76ahovn1t+7zjpH3E3ksLbep9Wq1b8hIeYGZLZp55NZq19WWE10cAN
+ bCYAyWTdQP0Oqy5JLTO0lgaFBNqwT3JWJUOh1ytvVQr0yhYRtY/45G92T894q3n0Uvv2
+ gLbQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797369225; x=1797974025;
+ h=in-reply-to:references:cc:subject:from:to:message-id:date
+ :content-type:content-transfer-encoding:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=pb4BQ/OZnPkNMFBrgSniMrQ8Ty3Jd5NObFz5lm+TA5U=;
+ b=gH1Tr5naBv0zGHkSTEUdAkjLr7tvpr5usQNdGk6l+8ESICZILU+/azKSaPtseMJfcU
+ 1dnH+1lBavUd5a6n/Hq1vA2UMcB7aVzn4p3uCHDH0TWqYSzspQA3vsxdqUvBekijHm5e
+ byJN4L2pqfRkajz9dUtrMMU0isrTMZqGVbretZ+SDxyno8ARuuoHjv9tzxdtyGHrJ0xD
+ mUerXqlcGsTqAE/PLeDDE2C7vqnbOCRuJQB9Ezq8+ZfmiI4z5y8bipkPSvNErwVCbeQo
+ IcptJUM5GC8wzQXudLRQ0hy4QgnYXzGae6l2OBgeMhKGnmhFg3uSSuqpDbPg3jZrJobL
+ JWKQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHcYSTGTYZB8zr5gs1oEYRTkVI2wTcq/yhCfplMjzacewIMvwpBrYCIUoxuxPukrnkcp1Vtk7qVGGch@nongnu.org
+X-Gm-Message-State: AB4q+uFmVb0wSmSxLIsqkRBJ8qnwX0HA2ZvHB8N2bTeLCUYhOIrzJeRF
+ uaS07RawMNApRvIUas5sVvNOEN2nApAcrK01BGCXDp2adeA/Nces7FiIpaZjWYg93HQ=
+X-Gm-Gg: AZFdTZdcNBdoOUvCtLFcUwpnKcyuPezU9TNFYpg59ifsHxMl7sZ7xidqFaYLzASVluM
+ EvBkYsog1jlyNiwEpSBJo0Equg9EGKPYUq6hr6RdOSbIE+YM3ozfVY0bRtN0bEmltsJyDpa3qlr
+ LIHdRdWx8KOEAY7kumK+Qeb7Fczql1ygqEziv5e7QOsICI8zOiLGc/pQRVsBZ8xxJrPbWOt3ono
+ V3tPbRg5k4atewsKMh5zc4p//kFNGcuw0xG49Z+dAUHSIbKq63LjS3ZHsJ4+EHcjg3to3ieQMUT
+ KLmvTZoUWFAMDQ5SWsfe40JrDpzCL5+6Mbpj4fbWA/4ocfIq0TpPn+RCV5S8zweFaGwomwuq40V
+ voMWgIhHMRzAOGg1Pvb7zWRnKKtvxaA9YbAuzczTRQwfZhKJssJH7/cgFWS0qkO1E5QKMnzs6Wq
+ S7VIqWO1ky3vz0ZB0jP/k3SJ5qSF8uuRB1J4U/fkqi6OXYWFPEtT55U6mslBUi+gwWfSDwQAAfx
+ T4Plag4h7gyXBiJR4NLaBpbGxUVtT8R8zHIBf8doNFfH0W+FRljE9RxYBm919KSCfGXWWVTvMBs
+ ljXS4rJpk0sEPEFTE4OxJ+ScJ+0NFVOzMXY4mdbkjsgNVAZnfxnozn6Kg7tmLrZE
+X-Received: by 2002:a05:620a:400c:b0:93e:746e:235c with SMTP id
+ af79cd13be357-94d485aafffmr87534585a.15.1797369225056; 
+ Tue, 15 Dec 2026 13:13:45 -0800 (PST)
+Received: from localhost ([2001:1970:3847:e000:1977:be2f:4a71:2892])
+ by smtp.gmail.com with ESMTPSA id
+ af79cd13be357-94d3f5a6ac2sm34512085a.42.2026.12.15.13.13.43
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Tue, 15 Dec 2026 13:13:44 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <12edbdf6-efe4-488e-beaf-3d51b0baa8b2@huawei.com>
-Received-SPF: pass client-ip=2600:3c04:e001:324:0:1991:8:25;
- envelope-from=fustini@kernel.org; helo=tor.source.kernel.org
-X-Spam_score_int: -58
-X-Spam_score: -5.9
-X-Spam_bar: -----
-X-Spam_report: (-5.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.523,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 15 Dec 2026 16:13:42 -0500
+Message-Id: <DNLM7PVKBLN2.IHF1N7HQZJB2@baylibre.com>
+To: "Richard Henderson" <richard.henderson@linaro.org>, "Trevor Gamblin"
+ <tgamblin@baylibre.com>, <qemu-devel@nongnu.org>
+From: "Trevor Gamblin" <tgamblin@baylibre.com>
+Subject: Re: [PATCH v3 1/3] target/riscv: return leaf size from
+ get_physical_address()
+Cc: "Palmer Dabbelt" <palmer@dabbelt.com>, "Alistair Francis"
+ <alistair.francis@wdc.com>, "Weiwei Li" <liwei1518@gmail.com>, "Daniel
+ Henrique Barboza" <daniel.barboza@oss.qualcomm.com>, "Liu Zhiwei"
+ <zhiwei_liu@linux.alibaba.com>, "Chao Liu" <chao.liu@processmission.com>,
+ <qemu-riscv@nongnu.org>, "Wang Yechao" <wang.yechao255@zte.com.cn>,
+ <qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org>
+X-Mailer: aerc 0.22.0
+References: <20261211-riscv_tlb_page_flush-v3-0-1b9a6475d9ad@baylibre.com>
+ <20261211-riscv_tlb_page_flush-v3-1-1b9a6475d9ad@baylibre.com>
+ <6d2bc255-141a-48d0-8922-769d66f90d3a@linaro.org>
+ <14971519-becb-4dbe-b6c6-cd69abe67fe8@linaro.org>
+In-Reply-To: <14971519-becb-4dbe-b6c6-cd69abe67fe8@linaro.org>
+Received-SPF: pass client-ip=2607:f8b0:4864:20::835;
+ envelope-from=tgamblin@baylibre.com; helo=mail-qt1-x835.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -76,86 +111,40 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 10:12:48AM +0800, Jinjie Ruan wrote:
-> 
-> 
-> 在 2026/12/15 3:52, Jonathan Cameron 写道:
-> > On Mon, 14 Dec 2026 21:01:08 +0800
-> > Jinjie Ruan <ruanjinjie@huawei.com> wrote:
-> > 
-> >> Hi Drew,
-> >>
-> >> 在 2026/12/14 16:35, Drew Fustini 写道:
-> >>> On Tue, Dec 08, 2026 at 11:57:49AM +0800, Jinjie Ruan wrote:  
-> >>>> The MPAM ACPI table points at cache MSCs via a cache_reference that
-> >>>> is resolved against a PPTT cache node carrying a Cache ID (only
-> >>>> present in PPTT revision 3, with the Cache ID valid flag).  Without
-> >>>> it, cache MSCs cannot be associated with caches and are rejected.
-> >>>>
-> >>>> Bump the PPTT to revision 3 and give every cache node an ID. The
-> >>>> encoding is implementation defined, build a 32-bit ID as below:
-> >>>>
-> >>>>   bits 31:24  cache type
-> >>>>   bits 23:16  cache level
-> >>>>   bits 15:0   index of the first CPU in the cache's topology container  
-> >>>
-> >>> I noticed while working on the RISC-V RQSC series [1] these cache IDs
-> >>> result in odd looking resctrl schemata. Linux uses the cache ID as the
-> >>> resctrl domain ID so a machine with two L2 caches and one L3 shows:
-> >>>     
-> >>>   L2:33685504=fff;33685508=fff
-> >>>   L3:33751040=ffff
-> >>>
-> >>> This is not a big problem, but I am wondering if we could do something
-> >>> more user friendly. Maybe it would be better to 
-> >>>   
-> >>>   bits 31:4  index of the first CPU in the cache's topology container
-> >>>   bits 3:1   cache level
-> >>>   bit 0      set for an instruction cache
-> >>>
-> >>> The macro would then be:
-> >>>
-> >>> #define PPTT_CACHE_ID(type, level, cpu)                          \
-> >>>     (((uint32_t)(cpu) << 4) | ((uint32_t)(level) << 1) |         \
-> >>>      ((type) == INSTRUCTION_CACHE))
-> >>>
-> >>> The schemata for my example would become:
-> >>>
-> >>>   L2:4=fff;68=fff
-> >>>   L3:6=ffff  
-> >>
-> >> I'm fine with both of the two encodings. What suggestions does everyone
-> >> have?
-> > 
-> > 
-> > Don't care.  Drew's version only smells better with relatively small
-> > numbers of CPUs.  It'll get hideous again with a few hundred / thousands.
-> 
-> OK，I will adopt Drew's suggestion in v3.
+On Fri Dec 11, 2026 at 6:59 PM EST, Richard Henderson wrote:
+> On 12/12/26 10:17, Richard Henderson wrote:
+>> On 12/12/26 06:05, Trevor Gamblin wrote:
+>>> The RISC-V TLB fill always passes a page size of TARGET_PAGE_SIZE or
+>>> smaller to tlb_set_page(), even for superpages and Svnapot pages. This
+>>> means that large pages aren't properly tracked by cputlb. If sfence.vma
+>>> with rs1 flushed a single page, stale entries would remain because
+>>> cputlb doesn't know the real leaf size. Do the following to fix this:
+>>=20
+>> Please convert riscv_cpu_tlb_fill to riscv_cpu_tlb_fill_align, which=20
+>> fills in a CPUTLBEntryFull, which contains the lg_page_size.
+>>=20
+>> You can then pass down the CPUTLBEntryFull pointer to subroutines,=20
+>> rather than multiple pieces (&physical, &prot, &lg_page_size, etc).
+> FYI, I did a bare conversion without logic changes here:
+>
+> https://lore.kernel.org/qemu-devel/20261211234202.2345016-42-richard.hend=
+erson@linaro.org/
+>
+> as part of removing both TCGCPUOps.tlb_fill and tlb_set_page.
 
-Thanks. I know it is not a perfect solution. My RISC-V systems are quite
-modest in comparison.
+Thanks! Working on the change now, then the usual round of testing.
 
-BTW, what do the cache IDs look like on big ARM servers?
+Trevor
+>
+>
+> r~
 
-> > Hex would be nice for the resctl print but ah well.  Let us not over engineer
-> > for that interface.   However I don't mind which secheme.
-> 
-> This is indeed the root cause of the trouble.
 
-Yeah, good point. resctrl is going through an overhaul with the generic
-schema v3 proposal [1], so it may be possible to tweak this. I'll take a
-look.
-
-Thanks,
-Drew
-
-[1] https://lore.kernel.org/lkml/b06e1fc2-87f1-4004-8102-c8cc8928345c@intel.com/
 
