@@ -1,199 +1,233 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC91E606A31D
-	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 16:38:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52F7A606A31D
+	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 16:38:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=proofpoint20171006 header.b=xwGz25/+;
-	dkim=pass (2048-bit key, unprotected) header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=selector1 header.b=qMwh3ACn
+	dkim=pass (2048-bit key) header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=uJCcpK5u
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdVWv-00062H-5o; Tue, 15 Dec 2026 11:37:33 -0500
+	id 1xdVXI-00064d-Px; Tue, 15 Dec 2026 11:37:57 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mark.caveayland@nutanix.com>)
- id 1xdVWn-00061v-Kn
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 11:37:25 -0500
-Received: from mx0b-002c1b01.pphosted.com ([148.163.155.12])
+ (Exim 4.90_1) (envelope-from <deller@gmx.de>) id 1xdVXE-00063x-Mx
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 11:37:54 -0500
+Received: from mout.gmx.net ([212.227.17.20])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mark.caveayland@nutanix.com>)
- id 1xdVWk-0000Yz-78
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 11:37:25 -0500
-Received: from pps.filterd (m0127841.ppops.net [127.0.0.1])
- by mx0b-002c1b01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BFD1G3D4130624; Tue, 15 Dec 2026 08:37:17 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nutanix.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=
- proofpoint20171006; bh=BwjiO7uTgrctSPyvZeRJnSYpDDqkE8CrgYBzdRZOn
- yE=; b=xwGz25/+1wNKP+N1mYhlKnkAIAgj6pC7r8nI3nFwvLpsGQHDrqzjzEGzj
- wNPW1nSq2GOvsuEubDssLycEhKW2PgvX6kR8irx74n0vAbwaP/hsrFuTdhT8A1Jj
- vZ2sq0vKFzWPmdfif0FCbrXt/5ONjd2YklCFjk1bOPUYwxJkILEIdrp0QrbHjHpv
- pXGU/MzTE2jhhMWKxyrPSwFub6GrcsLEFcReowFSU943qiAlPWQDodkEsMPclWXC
- b9JuGkzZkehnfEKMN/IhixGzDc6j9xFXlEASjHRCvqPlgTRMfeeS7ykNGTeJpPNs
- lSeppJqxh05WbkUmYya2rGTCa4+gA==
-Received: from ch4pr04cu002.outbound.protection.outlook.com
- (mail-northcentralusazon11023113.outbound.protection.outlook.com
- [40.107.201.113])
- by mx0b-002c1b01.pphosted.com (PPS) with ESMTPS id 4jjaqmves3-1
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Tue, 15 Dec 2026 08:37:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=L0wgDLFhP1ijHFBCLbwuK48jUpKgd2PauifQWThpNPb1I0sTkytj45WTx4vMBGkeFQhu6ChzwDJ63hQL97Hgc8ML9bA1yVK2kQUbEBEv3Wfm6c3tQf3t+1GsGB/DX+IDOBpT81hQGDLafitPWLi+HuRq5FHfChqPgopIkbJI6CHCqMevrPac8/+AdIf0gAIF0DbeFZXLVnM9c2oBvgEyK2v9NVde0eooRTO+lQEcR7OAdRC/AlZFbI7E2MH6+i1ml1yVd/M3EYgCtpeuKpxx8H82gdtMbkcTT5j9TwfL/FRBk1n3aEUGErI5tDkd2KtDKxsNQVVWPBz2yLmEkZk1cw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=BwjiO7uTgrctSPyvZeRJnSYpDDqkE8CrgYBzdRZOnyE=;
- b=vausRtOwXxJWUyxP4WoqWXCzmV92wwNnam1JGK0JVkcU1CbU1albfEOIU9Ibeivhp9eei6tpxDgDaCBHjMApjeQA3CyxeNbhiRKJ9svW4Ps7vnLmpOed9ZOLyCbQSx18nlREu5xIlr7dGD8LgRP9fTlxpDq6TPBJ1PKQvoxRyCelT1xfzZxkeQa+0g50Zmqh7r4ybkTyoPvrT4jgwTXAFVjW0iwgdblJJTOef5PFuv1D27yENKY2HBUcKBMkVPBlZI+9SezSZ3aCZFi9spB0ptmgcxdjCS79qLc3iI3tAm30qtuGorMY4t/JeHRLPPExKtaoSyV4FGlliVsTmCriGg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nutanix.com; dmarc=pass action=none header.from=nutanix.com;
- dkim=pass header.d=nutanix.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nutanix.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=BwjiO7uTgrctSPyvZeRJnSYpDDqkE8CrgYBzdRZOnyE=;
- b=qMwh3ACnDCTk1O8DgDWITnJ+HDs+OofWX6vSbbMjuUyLcRwF3Gkd111a9ClobzwwzwQ0+u6iLpQ5MGNqvzHhG8zkZMkbAjIA9Ka+Dxc6rO45SIARhU6J2+Tlbq2S+Htc7eWVwvqi8E+ohpzM0LxfHG+FycC1iPq11fOY7ihvZRjyR6JaKbE4yBap0aDrCwaXQkIkZ/eEHNYuphp8O3rQx0+9YpByeCiVoOoFItMZasUKAgyUn0Vafdg2XnEXKv9+FYwiKdoZIjUc4ncXArh6dW8jXejZhQ7zNAIMp0Lfdh4BK7XQEVZE0zvKD78mxW33btNg6eWF59uLI5p3AG/DgQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nutanix.com;
-Received: from PH0PR02MB7159.namprd02.prod.outlook.com (2603:10b6:510:16::8)
- by SA1PR02MB8494.namprd02.prod.outlook.com (2603:10b6:806:1f9::24) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.19; Tue, 15 Dec
- 2026 16:37:13 +0000
-Received: from PH0PR02MB7159.namprd02.prod.outlook.com
- ([fe80::8e97:bc32:822c:b250]) by PH0PR02MB7159.namprd02.prod.outlook.com
- ([fe80::8e97:bc32:822c:b250%4]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
- 16:37:12 +0000
-Message-ID: <029dfa49-d5d8-4d65-8dbb-e8b3559a928a@nutanix.com>
-Date: Tue, 15 Dec 2026 16:37:07 +0000
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/15] heterogeneous: remove address_space_memory from
- hw/dma
-To: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- Peter Maydell <peter.maydell@linaro.org>
-Cc: qemu-devel@nongnu.org, Chao Liu <chao.liu@processmission.com>,
- Richard Henderson <richard.henderson@linaro.org>,
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
- =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- Paolo Bonzini <pbonzini@redhat.com>,
- "Edgar E. Iglesias" <edgar.iglesias@gmail.com>
-References: <20261208225801.1458801-1-pierrick.bouvier@oss.qualcomm.com>
- <7f076af9-6ec4-4df2-a88d-204a279f77e0@nutanix.com>
- <CAFEAcA-9Gt=a1cas_mi0dbdMDs3Ufis4C1xNWJR7qTVDMo+w9g@mail.gmail.com>
- <a6480ecb-4dc5-4ee3-8a3b-01ec0944cede@nutanix.com>
- <CAFEAcA-RwaL7ZW1GYXFWCobLJjnF_qSAY-icjF0enoXPfqVpwQ@mail.gmail.com>
- <bed08533-0ce8-42dc-a327-f1fd4dab8103@nutanix.com>
- <fa15e985-a858-4aa9-9001-7f121d41f333@oss.qualcomm.com>
- <b2b90761-95d2-4336-a46c-a0beee712cc8@nutanix.com>
- <1ab6f6aa-51ea-4521-af89-60604b3c4714@oss.qualcomm.com>
-Content-Language: en-US
-From: Mark Cave-Ayland <mark.caveayland@nutanix.com>
-In-Reply-To: <1ab6f6aa-51ea-4521-af89-60604b3c4714@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: LO4P265CA0275.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:600:37a::11) To PH0PR02MB7159.namprd02.prod.outlook.com
- (2603:10b6:510:16::8)
+ (Exim 4.90_1) (envelope-from <deller@gmx.de>) id 1xdVXB-0002UF-2x
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 11:37:51 -0500
+DKIM2-Signature: i=1; m=1; t=1797352663; mf=PGRlbGxlckBnbXguZGU+;
+ rt=PHFlbXUtZGV2ZWxAbm9uZ251Lm9yZz4=; d=gmx.de;
+ s=s31663417:rsa-sha256:YTZHzafDyA9xeCXxHPJqYv0VQkWp
+ Ne9rqECh+J96wErHBfguaGGy5YpWxAhFJ/2zwVwznh7KtyWWOFVzpcKkZHv64p4xXhL4lZtbJ8L
+ W7HOyYeDw5sESf5FPzbvgB/SeMm8lxKQVOuXNqmuTdUm5aDa/vrnlYhkZmRaJtH/103IGrQRLhh
+ EkykcADe1SrotGfwEKQknqwy0FJzGahmj9nQ7h88PuUHnl8+HVF/oAQ9X4iu+iENqg/p9bHErc0
+ LfEWJE3deBZ6YFHF5Xs33pJT5i9/Lfwlaim5o0/JLo0nlONfBr8kamb8F5WiWr0GM3KsfsqB0Xr
+ bFY9mL4F1FezBw==;
+Message-Instance: m=1; h=sha256: Uc03lotQk6oyx2dA5/ic41b97R1yLB89dLnhilK8sE4=:
+ SUlZJ7947KezlhWueb7bWs4Wl7Hx075n2kIf1Y4OKPg=, sha512:
+ n1k8nskyz0aVXaqFd7zaFFmtQiSMGU43BTuuVQp9huemLnw64QVjOEgRWUB/+9SsKoFXmpdF9Htk57oC9OSanw==:
+ Za3ikwPOt+9qu5i9MFRb0yvAr+Db94dE/lOKLVyj0YhtU+et4zFKtaGv38rgVWRBz81jxy1qBUaCaleDtNm7Sw==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
+ s=s31663417; t=1797352663; x=1797957463; i=deller@gmx.de;
+ bh=JUAGpKMVJ92NlM3AAMYfAFgbNHV1AcNmZOHwTBCJsf0=;
+ h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+ References:From:In-Reply-To:Content-Type:
+ Content-Transfer-Encoding:cc:content-transfer-encoding:
+ content-type:date:from:message-id:mime-version:reply-to:subject:
+ to;
+ b=uJCcpK5uZ1Zmv0PdTCsDmEjBl1gMKfdHtG8TqeCxvz0X7j3aVgcXKsbcBsa0xCGJ
+ KXfPieU34OJxHP63foIdF5plRANyORlz2GvZkGdP17EMBqLnYowYMXppnO2cH5KGz
+ RAQ5F06+Q5845FZ6qcgylAZ6qbSZGhgNTboRdv7sUqM5zRXklBgCil9gyQgL2IY9u
+ 9uUQnSibTJgTkywosEI2lKJLYkBuqxd4NzlWlI8K6WtnlrgsSPemcIHxaTnLi2mQw
+ D6UKj9BJ1Gj3dXyp0FLt3HF0XWzEGmwcmuMFHukoF7ZohFVij5jc3Kljd+4L2TmNH
+ ghHHXdeLVby8X5XIkA==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx105
+ [212.227.17.168]) with ESMTPSA (Nemesis) id 1N6bjy-1yTnJI2yfm-0180zd; Tue, 15
+ Dec 2026 17:37:42 +0100
+Message-ID: <c1cc7688-5784-436d-91d8-9044782ce91c@gmx.de>
+Date: Tue, 15 Dec 2026 17:37:39 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH0PR02MB7159:EE_|SA1PR02MB8494:EE_
-X-MS-Office365-Filtering-Correlation-Id: 850b6334-1d76-4dac-7324-08df5ac9ab9b
-x-proofpoint-crosstenant: true
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|366016|1800799024|376014|4143699003|261026130827099003|6133799003|261021135927099003|261021123027099003|261021121427099003|261022113327099003|261022115727099003|261021130227099003|261022075727099003|261022105027099003|261026140227099003|261026121527099003|22082099003|18002099003|56012099006|261028144727099003|261009223027099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info: PXwPdB7WqyeQdgRFW+TIKeIThQKMsmkQiwaYroYfRx12pyWc1fUpPK3QF30VPgPBacjCz2soZ3JoI+VWMomJ/BRCgcvQVt37TAMV4/mN+iJ7uJZHZlZmyDwhvOLVGi0JBvZM6ylYaXi4Kz/nStzPzqBKOIhXXePTIPBdlungBvSUOh6ow6t2T99PusG2luJ2bsJEtUPZbZBJqNOAEiRdPTklpN9A/NsL5g1jHu+QYif8mZdI8C1boueFvxPpua5aTcpfD2EZDhPCCU5jG29482eh3kVdWmrsmAHOAoVy8IVYQjENkJQ0g33kw/1Gaj9L5VJbZHyxeLpS6bgi4Z15uPCU+GbAt8R3gg23qXkDQLbtcL3VZjekk+255LZ5F010kckN4jsQdcoC5DUZ8VOmMPMqn0D7rAdn9w58C6ihT8ngIFRoJc9uZMoxBnJUqzxZo+m0OyQQgV2ZC54gtUzadXGoEwhG6tfwLP4NUstYTt6Ng4F7N38vmprWlReaUX0axlzvS2U28VrluQQ9Ezj7TjcP97aqTUiZhbFh1l1w1JBe5rOh4h/YGe0gjUTrknFxQQEeGlJWMGpEsU6gSC9+rLKFa0ZAmd1YeHvhxM/lOg0/MrkbCrDq3m1xEgtrfgzW
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:PH0PR02MB7159.namprd02.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(4143699003)(261026130827099003)(6133799003)(261021135927099003)(261021123027099003)(261021121427099003)(261022113327099003)(261022115727099003)(261021130227099003)(261022075727099003)(261022105027099003)(261026140227099003)(261026121527099003)(22082099003)(18002099003)(56012099006)(261028144727099003)(261009223027099003)(261102123227099003)(10067099003);
- DIR:OUT; SFP:1102; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?MW9HakY4NDhHNmZZU1ZHUWFjTTRmVFFjNkxSVWp0Nm9KcGJySi9pZXVQMjB2?=
- =?utf-8?B?Ujd4ZUdDZHN6eUZHRjY2WW9jNURFMW1nTVRoVlI4R2g5UXRkMEtlNUlMTjBB?=
- =?utf-8?B?RTRwRXdqSm9Ob3NtMHdxZ2RuWDdRcXV2MEJ6bzFnYjQwMkF4UHJXRUR5UjVY?=
- =?utf-8?B?MU5OVUhha1JiWmtmQVdwcTRKVEFYdkx3Zkw3UWtYcm1KUUtMNS9nY1ZmNGEw?=
- =?utf-8?B?UXN2YmdzVllaWm0zRk40TzloTUNrUlZraVRBTm9hNGwwVGFLcy8xOWdRTTY1?=
- =?utf-8?B?ZTdoK0Y0S1ZBcEo1QmVkTnQzWFRscDhmS2dDV3dIQitkbUF5ZmxzckZEM0ps?=
- =?utf-8?B?YUZtOTBSb21teVhMRzFRSFZURVJmK1JKQTdMMUU0RDg0NmdhdDl6NlNXWVBi?=
- =?utf-8?B?bkg3SWlXNTltSHk2NDY0S3JOUlpISWFCdGJHbjFORERobCtHb1h4eE5YOHFF?=
- =?utf-8?B?UTIrd2FmM083R0g5N0R1Ky9tM1hmUndCVzFXc2RYV1lGLzl3aE51NXhkNFhZ?=
- =?utf-8?B?N3NSRThvOTVkb2VOTzhXakJ6Q1crSUhJZXp6ZldKMWFPZGUyaW5XNmRaYWhM?=
- =?utf-8?B?b3p5dWNHbUxCTmNXTGlEUm8yaWZXc1NTYVJiNWlDSkI0UExvYnZwOFhsdE9S?=
- =?utf-8?B?Y3QrckpLZ0htVnJIdWl6L1V5TDQ5YmZqTXFkaTJ5RXB1bTErSUVmQURIOC84?=
- =?utf-8?B?cnRPc0p2MlhQTEZsWURycDhILzVUWWVlemdvQWk3ME1sbVlFZVBMSTFpaHVz?=
- =?utf-8?B?bEhpcGtudnNyd1VFcVBXbEpGbGRObVZjN3BLTmxXSU8vL3hrek9Fd0o0dlhm?=
- =?utf-8?B?QnBEY1llNUhhaXBxQXkxeGZXaG0vam1va1JHUWJCUzlRU0k4K0pvWjFJQXB6?=
- =?utf-8?B?bEVvNkZmTWZ1L29icUtTdjBscFp3cXpjbVFmZ082enJlcDBHdGdyUnRTMFVl?=
- =?utf-8?B?VmF4alVyVGx6dTRROUJKUTF1TVArQlBvelozSWR4TlNoNFdUQis1ZHZaMTcw?=
- =?utf-8?B?RG5wcDhUbGxkMEJRQ3RicGtBVDNZMFE1dVZxUTJFd2JoQ3ZiV0FXZUVqSnNX?=
- =?utf-8?B?YWQ5WWdQUDM0ZDV0RWRJYjFQVDdhNGp3cG5Zbm1BM1NwVmlBL0l0QXp1SSt3?=
- =?utf-8?B?TE9ZVktuZTJjSHMwY2JpeW5kZjNWTWo3YkZpZjZVbUEzbkxGb29qa1pqMGNx?=
- =?utf-8?B?MlBGOGoyblI4cE5aLzRJdDJzYWdSR3VTcTFSR3IrcXNFdkNrL2NORUN0Qnpy?=
- =?utf-8?B?MncvR1N0enk0RkUwRGFCZ0NMdllCVGJKSGdxZFJxaFFRN01ta0x6cUdpeG9t?=
- =?utf-8?B?UkVxUG40ek1KK0EyQVh3U29vWXl6M1g0dDh6Nm9Da2w1WFZMM3IraXkyeXBs?=
- =?utf-8?B?TGtML3hJSnM3SXF0cnlQc1l6cFErR1lXMHlSQnpuQkNEV3g0WitIMFB0ZDVZ?=
- =?utf-8?B?VTVWN1hnaklmQkh4dU5NU0VRTk5rUDhSeVNMT1NRTjlWT2Z6aXpsR1gxZy9T?=
- =?utf-8?B?Q2RWc1k4N0dOMFVLallSckRqb0JaMHZDRVVjTnI1ODR5WHhPd24wY21uKzVX?=
- =?utf-8?B?cVM2dldJYXo0UFNnRjRkMS85VTFOMkhQQnAzS21lejJFRGJkNllDaHNmWW9X?=
- =?utf-8?B?UHkxZHE0TWQrbi9rNlkyeXorLy80K1QybmZuWGg4NU0xc3VEWGl0WnRPODlM?=
- =?utf-8?B?d1AvWmNNTktNWEhOK3ZGUFczdERObkt4ZjBGTkM1NzYrVC8xdnoxVDI4bFBP?=
- =?utf-8?B?U1RGZ1J0R0RBQmRYVTltTVBiVDc2Z01BZEF0QnFVeGZWTFdESUUxb05IbXVK?=
- =?utf-8?B?dENpbUdVVmhvV1pYdjdKVFYvL0pwUWNJRFRGWHhoUUwxcVJhQXcyZUpsOXRx?=
- =?utf-8?B?S2RXQmNYam8vZ25wNnJoNi85SkMva0hKNXJTZVJNSHJrcVQ5SHpaeGQyTGxH?=
- =?utf-8?B?YU5Faldkb0ZTUGRRdWVKc2p3eTllNWc1U01OMDdYcTQvOGJrUTBoVGxhdVFv?=
- =?utf-8?B?c2RsUkYrZ1U3Rmp0c0Rpa3F5azVFVkJMZ0FuZHU5Ky9JSG5mbjFrMzBOMU9O?=
- =?utf-8?B?R0VlYVYzZHJzaEkwaW9pbG5sRWlzZnpQZURmbjVRQWhhcmFqRkZ5OHlWTHUy?=
- =?utf-8?B?MFBiVGZkV3VGOTVSbjMxQ25xRjIzWjlkZ2EzZkVjWnRZQmdRYm42Y2JjSWtT?=
- =?utf-8?B?SGF6L09zM2xPWWR3Sks2NHhFYmc2UHRGcXhYK0pYNTVqdHEwMTBVWDEyNkM4?=
- =?utf-8?B?eEVwZXVPNXFXU2JpbmE5ZUcwOUVlY0RFclBKazJieS9CWSsrdThzNHpVZUtP?=
- =?utf-8?B?TnlJMzZaSjdCUDhVWm5GeHZuSkN6OGVmR2hPb0YxMk1UdWw3Z0hlV2tmQ0lY?=
- =?utf-8?Q?pzLUYB6ZPB7gSn/A=3D?=
-X-Exchange-RoutingPolicyChecked: RoEmPY9XsCulGi46rDR+9HW/DffXeXrndTDN+w3BzG5nhNAOzXDIkf+XTstKhu79OHwr43nifgOt2mkEyWu6G93j063b7n6wCjw5vzd8bviVF6zXxZ59DvGPSevjXOZ4Q975pi2hteu+5FoqFCB6j1N8obgpxpgtQ+GwfM9AKF3+EVQWWfQqOjLyyL6ajFcb/JxFRGSrbtu++aYsXc7bTr4h3RyXKCT3IZ0hBIyBAPOoJtq1lbdZDiaJG3GL+VA9BBRY6Ij8YmH2wh1uVFB7Kld6OZeXh9Cef/L9o+3jAbxi8te49jKIRTCE7l1CwWjpnuySWTICFR0RdKCRgPincA==
-X-OriginatorOrg: nutanix.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 850b6334-1d76-4dac-7324-08df5ac9ab9b
-X-MS-Exchange-CrossTenant-AuthSource: PH0PR02MB7159.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 16:37:12.5787 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bb047546-786f-4de1-bd75-24e5b6f79043
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: JaraDUqQotv682/vUwCtxo4IDOnFM9EKYWacg85m0VO/UiJwyt6tatuoJa5cEDV4G32vVOLut2VpoThFVMaNQt7DEz1vUD5A8jI02XJXKUA=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR02MB8494
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2NiBTYWx0ZWRfXwKN3Jp7wFaq1
- 2HY7yyFXfsLNqtK+G0OO8bmGGV+scga9CbbImt7OCZl1rvnyYhukAF9UPQviH0AYwxr1KIQ7cb4
- 4v6vNz7PGD2MAemwfDkGKmM/Vv13BG8=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2NiBTYWx0ZWRfX+Ant8ApQGfIA
- d/nVzC2KOUKW/+VVPEGYS3JVYFHhFdJbLFdjEwz7rt4aOCRLMiyMCtc5tnNu9E8qJT0YPH4gS2O
- +tcIFUJwRsTb7iMrsX3mC+Ut9amiQxr4T5B+LOjaPTkpuXH9iZYCiYK8kr36w0DeQUJTXzAxhfA
- 4ZujYck6ipKP1BbubTGALQ+IJtWpZHCTNpi8/E89rbe8esB9fMWp8oVfKHGfO17XfBBDsvaJPx3
- KzukXULqQU1KwpP6ocQura/iA2+dMyKdYnDcLxnIdS8FO/Z5jzFdEO2NdPrCMLigRV/CCgo0Qz8
- Slg/zzYolXJ9X2fAHSvTVGLDIJsnpjWDRpHFPbjJyMtqBUVH93A5LtsGY7Y4BJS3ZH6mVbuKSb7
- WO7ytJJmnp5lUOU/zyJN+WOtLW6mZvP+F88528lfOQSmpsynhJp8v/GwZIR9/JnuKMGWoqbvKja
- 4iQLFVo6trlkjNSBRlg==
-X-Authority-Analysis: v=2.4 cv=esZKXYpX c=1 sm=1 tr=0 ts=6b216cbc cx=c_pps
- a=vL0jU3dZPGfqiLyGZ87aZA==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
- a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
- a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=0kUYKlekyDsA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=VofLwUrZ8Iiv6rRUPXIb:22 a=jxMXjlTPpCISP5mWtjnE:22
- a=GaQpPoNlAAAA:8 a=64Cc0HZtAAAA:8 a=Elw5naGM7V0tD2S_vX8A:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=xF5q_uoM5gZT5J3czcBi:22
-X-Proofpoint-ORIG-GUID: OKrXQ1Hut1DXNJxINnXDcCFH_nejJBs_
-X-Proofpoint-GUID: OKrXQ1Hut1DXNJxINnXDcCFH_nejJBs_
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Reason: safe
-Received-SPF: pass client-ip=148.163.155.12;
- envelope-from=mark.caveayland@nutanix.com; helo=mx0b-002c1b01.pphosted.com
-X-Spam_score_int: -42
-X-Spam_score: -4.3
-X-Spam_bar: ----
-X-Spam_report: (-4.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.523,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] linux-user: align target_time64_t like a pair of longs
+To: Peter Maydell <peter.maydell@linaro.org>
+Cc: TAKANO Mitsuhiro <takano32@gmail.com>, qemu-devel@nongnu.org,
+ Laurent Vivier <laurent@vivier.eu>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ =?UTF-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>,
+ Andreas Schwab <schwab@linux-m68k.org>,
+ Geert Uytterhoeven <geert@linux-m68k.org>
+References: <20261215145809.1172873-1-takano32@gmail.com>
+ <CAFEAcA-hd6nNyMp54Ae2kxSMc6OcDxvYw6UDxRQNq96XO3HvbQ@mail.gmail.com>
+ <4d7274d3-e513-420d-b0d5-e1aeb5305955@gmx.de>
+ <CAFEAcA81naW_DUqKesgepLU1z4h4xtyhHRojurk2SSagQrmigg@mail.gmail.com>
+From: Helge Deller <deller@gmx.de>
+Content-Language: en-US
+Autocrypt: addr=deller@gmx.de; keydata=
+ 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
+In-Reply-To: <CAFEAcA81naW_DUqKesgepLU1z4h4xtyhHRojurk2SSagQrmigg@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:b79/a2M7WolZ8dY7ZWJ59gFgo2ntvpGAfMdFLl9S0dSFqvc+RuU
+ M5P+coTjhzlUWgC6D0mdh7TTgwb74gVPySUs2MU2ANKfdbqTinYu7ChptRnOU9CkQOh/gHP
+ +4WJuabb7jg2Ncc2FRRWFFOl3vrx1ke05v4nOpeDDaUkK1zTepgfDFrK1zQ8kYKS4EVaX+6
+ q8qPMkfCLVIWUyWWxMJ8w==
+UI-OutboundReport: notjunk:1;M01:P0:BQp92BVEEuo=;c5q5aXV7BXni+vUTSt8k17+J1J6
+ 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
+ jl6cLMCfXm6sfst
+Received-SPF: pass client-ip=212.227.17.20; envelope-from=deller@gmx.de;
+ helo=mout.gmx.net
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -206,217 +240,99 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 10/12/2026 23:29, Pierrick Bouvier wrote:
-
-> On 12/10/2026 1:59 PM, Mark Cave-Ayland wrote:
->> On 10/12/2026 21:32, Pierrick Bouvier wrote:
+On 12/15/26 16:59, Peter Maydell wrote:
+> On Tue, 15 Dec 2026 at 15:53, Helge Deller <deller@gmx.de> wrote:
 >>
->> Hi Pierrick,
->>
->>> On 12/10/2026 1:00 PM, Mark Cave-Ayland wrote:
->>>> On 10/12/2026 18:25, Peter Maydell wrote:
+>> On 12/15/26 16:04, Peter Maydell wrote:
+>>> On Tue, 15 Dec 2026 at 14:58, TAKANO Mitsuhiro <takano32@gmail.com> wr=
+ote:
 >>>>
->>>>> On Thu, 10 Dec 2026 at 17:42, Mark Cave-Ayland
->>>>> <mark.caveayland@nutanix.com> wrote:
->>>>>>
->>>>>> On 10/12/2026 10:26, Peter Maydell wrote:
->>>>>>> I think that where the bus we're modelling has a concept of "devices
->>>>>>> on this bus can issue memory transactions", we should typically
->>>>>>> handle
->>>>>>> that with bus-specific code. We already do that for PCI (usually
->>>>>>> device
->>>>>>> use pci_dma_write() and friends, which work by getting the
->>>>>>> AddressSpace
->>>>>>> for the PCI device using pci_get_address_space(); the AS is set up
->>>>>>> appropriately so the devices (ideally at least) see what they ought
->>>>>>> to see.)
->>>>>>
->>>>>> Yes: this was certainly one of the examples I was thinking of.
->>>>>>
->>>>>>> Where the device we're modelling is just something that can issue
->>>>>>> memory transactions and isn't on a particularly well-defined bus,
->>>>>>> the best way to model that is for it to have its own AddressSpace
->>>>>>> (initialized by passing it a MemoryRegion* that defines what it
->>>>>>> can see). This is likely to be the case for anything that today we
->>>>>>> model as a SysBus device. I think of this as the outgoing-transaction
->>>>>>> equivalent to the "expose some MemoryRegions" interface that these
->>>>>>> devices use for their incoming transactions. (The way an SoC or
->>>>>>> board model can wire the MRs up is very roughly modelling an
->>>>>>> "interconnect".)
->>>>>>
->>>>>> I'm just about in agreement here, although I'm wondering why does each
->>>>>> individual device require its own address space? In the PCI example
->>>>>> you
->>>>>> mention above, there is a single AddressSpace which is stored in
->>>>>> PCIBus
->>>>>> which is passed to all the devices.
->>>>>
->>>>> If every device on a bus has the same view of the world, sure,
->>>>> we can do that. But where they don't, we can't. And "sysbus"
->>>>> isn't a bus, it's just a (rather bad) set of QEMU APIs: not
->>>>> every sysbus device has the same view of the world, so they
->>>>> can't share an AddressSpace.
->>>>>
->>>>>> Can we not use a similar approach and pass the AddressSpace into the
->>>>>> device? For a set of SysBus devices they should also effectively share
->>>>>> the same AddressSpace (note: what happened to Akihiko Odaki's "memory:
->>>>>> QOM-ify AddressSpace" series?).
->>>>>
->>>>> This isn't how the design is intended to work. You pass in
->>>>> MemoryRegions, not AddressSpaces. This is because you don't
->>>>> know if the object you're passing the MR to is going to directly
->>>>> use it as its target for doing DMA, or if it's just using the MR
->>>>> and assembling more things into it and passing it on (like what an
->>>>> SoC does). It's only within a device which is an initiator of memory
->>>>> transactions that you create an AddressSpace. The AS is effectively
->>>>> the API for "I can do outbound memory transactions".
+>>>> target_time64_t is abi_ullong, so it is 8-byte aligned on every targe=
+t.
+>>>> The kernel's 32-bit msqid_ds lays the timestamps out as pairs of 32-b=
+it
+>>>> longs, aligned like abi_ulong.  On arm, mips and mipsel the two views
+>>>> differ by four bytes, so everything after target_ipc_perm -- qnum,
+>>>> cbytes, lspid -- shifts: IPC_STAT reports the wrong fields and IPC_SE=
+T
+>>>> silently drops msg_qbytes.
 >>>>
->>>> Thanks for explanation. I feel I must be missing something here as to
->>>> how the SoCs are dispatching DMA memory accesses for MMIO devices, and
->>>> how this is different to buses such as PCI and ISA. Can you point me
->>>> towards an example device?
+>>>> Give target_time64_t the alignment of abi_ulong.  Where the long is
+>>>> 64-bit nothing changes.
 >>>>
+>>>> Fixes: 9e3df3019d21 ("linux-user: Fix msqid_ds struct wrt 32-bit big =
+endian architectures")
+>>>> Cc: qemu-stable@nongnu.org
+>>>> AI-used-for: code, tests
+>>>> Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
+>=20
+>>>> + */
+>>>> +typedef uint64_t target_time64_t __attribute__((aligned(ABI_LONG_ALI=
+GNMENT)));
 >>>
->>> All the devices that currently use address_space_memory or
->>> physical_memory_{read,write}.
+>>> If the kernel handles it as a pair of longs, we probably should too.
+>>> Notably, the struct definition in include/uapi/asm-generic/msgbuf.h
+>>> defines the struct for the 32-bit target case as
 >>>
->>> For instance, the dma controllers:
+>>>           unsigned long   msg_stime;      /* last msgsnd time */
+>>>           unsigned long   msg_stime_high;
+>>>           unsigned long   msg_rtime;      /* last msgrcv time */
+>>>           unsigned long   msg_rtime_high;
+>>>           unsigned long   msg_ctime;      /* last change time */
+>>>           unsigned long   msg_ctime_high;
 >>>
->>> k230_gsdma, pl330, xlnx_dpdma, xlnx-zynq-devcfg, i8257, sifive_pdma,
->>> rc4030, omap soc_dma, next-cube, ppc440_uc.
->>>
->>> In addition, some other devices do direct access too:
->>> - network: ftgmac100, npcm7xx_emc, npcm_gmac, imx_fec, ...
->>> - usb: ehci-sysbus, ohci-sysbus, xhci-sysbus, ...
->>> - storage;: ahci-sysbus, macio IDE, mac_dbdma/macio, sdhci, ...
->>>
->>> and many others I didn't list here.
->>>
->>> As Peter said, some devices have a direct access without going through a
->>> bus, and the existing API is basically a mix of:
->>> - physical_memory_read/write
->>> - address_space_*
->>> - dma_memory_*
->>>
->>> The two last are good and can stay as they are, we just need to get rid
->>> of the global address_space_memory. Also, we need to replace
->>> physical_memory_read/write, with address_space_*.
->>>   From what I understand dma_memory_read/write simply add a memory barrier
->>> over address_space_read/write.
->>
->> I do understand the aim of this series is to completely remove
->> address_space_memory and physical_memory_{read,write}, and I also agree
->> this is a good thing. The part I was querying above was this part in
->> Peter's reply:
->>
->>>>> This is because you don't
->>>>> know if the object you're passing the MR to is going to directly
->>>>> use it as its target for doing DMA, or if it's just using the MR
->>>>> and assembling more things into it and passing it on (like what an
->>>>> SoC does).
->>
->> Specifically the question is what are these SoCs doing which means it
->> isn't possible to pass in a (mostly shared) AddressSpace and simply
->> dispatch the access via address_space_write() and address_space_read()?
->>
->> The suggestion above is that each MMIO-mapped device requires a unique
->> AddressSpace due to some dynamic memory region mappings that are being
->> implemented somewhere in a SoC. A device on a PCI bus can already manage
->> this using various QEMU IOMMU APIs on the shared PCI AddressSpace, so
->> I'm curious to understand why the SoC world is different here.
->>
-> 
-> 1. Address space is not a QOM model, so it can't be passed as a
->    property. You have to inherit from a class providing it or get it via
->    a function.
+>>> and so "treat it like a 64-bit value with funny alignment" is not
+>>> correct for big-endian systems, because the high and low halves
+>>> are not in the same order.
+>> Well, it's not so easy.
+>> The comment in include/uapi/asm-generic/msgbuf.h is wrong.
+>=20
+> But the comment in that header matches the code in that header.
 
-That's true: as an aside there was Akihiko Odaki's series at 
-https://patchew.org/QEMU/20250917-qom-v1-0-7262db7b0a84@rsg.ci.i.u-tokyo.ac.jp/ 
-which did the conversion. It looks like it was reviewed, but never 
-applied...
+Yes.
 
-> 2. It holds very specific state:
->     - bounce buffer state: for writing to non ram region
->       I don't know this very well at the moment.
->     - client_list: who to notify once this write is done
-> 3. creating the as is cheap. Underlying flatview is shared between
->     address spaces, so you don't gain anything by sharing as.
-> 
-> MemoryRegion represent the mapping, AddressSpace the access, and that's
-> why the first is shared, but the second should not.
+> So if the comment is wrong then the code is also wrong (or
+> perhaps for some architectures never used).
 
-Hmmm that's true, each AddressSpace has its own bounce buffer which 
-means it is restricted in terms of the simultaneous mappings. I'd 
-forgotten about that.
+Big-endian architectures don't use this code, but their own header.
+ =20
+>> To handle the 64-bit and compat case, the kernel stores even
+>> on big endian systems 64-bit time64_t in the native format.
+>> There is an whole old mail thread about it, one except is here:
+>> https://lists.nongnu.org/archive/html/qemu-devel/2026-08/msg00893.html
+>> I think right now, only m68k arch is still broken.
+>=20
+> Yeah, I vaguely remember that. I think we should:
+> (a) find out what the kernel's actual ABI is
 
-> Looking more closely (thanks for pushing me to do it), PCI do *not*
-> share their address space. You'll find that each pci device has a
-> distinct bus_master_as (shared in class code, but not for instances).
-> It's initialized from bus_master_container_region, which is the shared
-> region. This region is an alias from dma_as->root, which comes from
->    AddressSpace *dma_as = pci_device_iommu_address_space(pci_dev);
-> This returns the memory region given by each iommu through
-> .get_address_space callback.
-> I agree that's a bit confusing that we get the shared region through an
-> address space, but in the end, no address space is shared among PCI devices.
+The ABI is clear... it has to handle compat case and normal case at once.
+And that's what we currently have in qemu.
 
-Ah yes, you're right - whilst the AddressSpace is returned from 
-pci_device_iommu_address_space(), each PCIDevice creates an alias 
-MemoryRegion onto dma_as->root, and then uses that alias as the root of 
-its own AddressSpace. Apologies for the misunderstanding.
+> (b) get the kernel folks to make their headers actually provide that ABI
 
-> So in the end, each PCI device has its own address space, with
-> underlying region matching what their iommu wants them to see.
-> 
->  From this, this comforts me that sharing address space is not the right
-> pattern, no matter which bus you're sitting on. Thus, passing memory
-> regions as properties and creating private as seems like the way to go.
+it works correct for all architectures, with the exception of m68k.
+m68k has the problem, that glibc an kernel disagrees on their implementati=
+on.
+The m68k people should know that.
 
-Agreed, sharing the AddressSpace doesn't sound correct in this case. I 
-do wonder what the best way to set this property is in the case of 
-user-createable devices, but it seems Peter has a plan for that.
+> (c) implement QEMU's version of this following that, and using
+> the same struct name the kernel does
+>=20
+> The current situation is very confusing.
 
->>>    >> (I vaguely thought we had some provision for "if two ASes are
->>>>> both working with the same root MemoryRegion then share some
->>>>> of the internals", but can't find it. Maybe it was just a proposal.)
->>>>>
->>>>>> Another approach I've seen in the i8257 ISA DMA controller
->>>>>> (hw/dma/i8257.c) is to define a QOM interface for managing DMA
->>>>>> accesses:
->>>>>> maybe this would be a better for more dynamic scenarios such as
->>>>>> hotplug
->>>>>> and IOMMU?
->>>>>
->>>>> i8257.c seems to do DMA by direct calls to physical_memory_read()
->>>>> and physical_memory_write(). This is the kind of "assume every
->>>>> device has the same view of the world" that we want to remove.
->>>> Oh I definitely wasn't suggesting we want to use this approach
->>>> everywhere - the question was whether it makes sense to design a more
->>>> formal QOM DMA interface for this purpose.
->>>>
->>>
->>> It could maybe help to follow the code, but I don't see how we could
->>> ensure the right thing is used in the right place. All the API we have
->>> that are supposed to be "clearer" without cleaning the old ones end up
->>> being used wrongly.
->>>
->>> I didn't audit all the uses of dma_memory_read/write, but I'm pretty
->>> sure at least one of them does not really require the barrier it's
->>> supposed to add.
->>>
->>> Also, the logic that a device owns its personal link to physical memory
->>> (address space) is a good design IMHO. Moving that out makes things
->>> harder to follow.
+I think the biggest problem is, that the kernel comment above needs to go.
+I will try to take care of that and get it dropped from the kernel.
 
-ATB,
+The second problem is:
+m68k needs to decide how they want to solve it.
 
-Mark.
-
+Helge
 
