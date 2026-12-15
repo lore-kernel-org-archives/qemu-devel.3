@@ -1,61 +1,61 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 833B8606A31D
-	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 13:13:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E585606A31D
+	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 13:13:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=I2eM3FzQ
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=i7NCo33W
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdSLU-0005Y8-8j; Tue, 15 Dec 2026 08:13:33 -0500
+	id 1xdSLl-0006Fq-37; Tue, 15 Dec 2026 08:13:49 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <nnmlinux@linux.ibm.com>)
- id 1xdSLC-0005A8-Nz; Tue, 15 Dec 2026 08:13:17 -0500
+ id 1xdSLh-00063A-Km; Tue, 15 Dec 2026 08:13:45 -0500
 Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <nnmlinux@linux.ibm.com>)
- id 1xdSLA-0002Os-5h; Tue, 15 Dec 2026 08:13:14 -0500
+ id 1xdSLd-0002si-R0; Tue, 15 Dec 2026 08:13:45 -0500
 Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
  by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BFD0Aai3134655; Tue, 15 Dec 2026 13:13:05 GMT
+ 6BFD0A8v3134661; Tue, 15 Dec 2026 13:13:39 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
- :content-transfer-encoding:content-type:date:from:message-id
- :mime-version:subject:to; s=pp1; bh=fdPQ+iInYxcZlJsJH7cD7nJkW4VV
- QU2iBhsFJ0BFfMk=; b=I2eM3FzQDKz891sM0DKQk+45K0M1BVAjR2BKCfuIlgbT
- G7VHqjHK3FQ63U95MgydTGCeEjUZv5FJj99KcPbQFlUQEck6YjXnzyZftAGfFIZ0
- BZEY4MO0yzlDCHK3LL4o2zXpXmkG00d2Y2nMmkV4qSoY3yZGSyozny0tOcYLAgjV
- ox/XsxV/kEE9xtZYADuiCWVZ7BRs52vu4pxKRI8mm97JnUO7zBfzpnCTSXE/2XH8
- TRZ0dtYVxwC09hll7VYXRWJb3u92EDLFwqPJG8fk6x0y46gq5b1GYkzOPgWjVCLt
- cxBM3eQ8vbCIAq+/0OFTDWB2mSfQp4sS5LyFBtrmzg==
-Received: from ppma11.dal12v.mail.ibm.com
- (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyemfesu-1
+ :content-transfer-encoding:date:from:in-reply-to:message-id
+ :mime-version:references:subject:to; s=pp1; bh=XQalIuD7WyDxPoY43
+ R1RO54AoRG6MxOrCwFLB86oFGk=; b=i7NCo33WXSSj5FJC5rBhp7p/6BV8jAyXf
+ 9gv/IB7lZolk115DY7pvAsx3AanJXRfFwyBUJQo74yntvT/9WWboM2wIu9UnGJtz
+ YsyZDortzaoqSyq43a6cTrl+8eux3wZYg2zsoIa0DQf21u6R8VdfYJxWVyN8Uusq
+ uojHIbkMTrVUMTqaQKZF4OVsPvicYSba21zlMvtF8oU1XHDXVKzfc7Q1zSG8bR1b
+ xLVxGMeHx2jKmVO3XVD1q34wccsoBfMGVNPQBereWD7Dqn+1hf/sm3xX6gSBzpZ8
+ rTEd77Z1xuC8prMEIv7Bch0IEsmq1urCM/JAFvH1NVq4NIm/WmBUg==
+Received: from ppma23.wdc07v.mail.ibm.com
+ (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyemfew0-1
  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Tue, 15 Dec 2026 13:13:05 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
- by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BFD4Ir72507157; Tue, 15 Dec 2026 13:13:04 GMT
-Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
- by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhk9yh8dv-1
+ Tue, 15 Dec 2026 13:13:38 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+ by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BFD4pnl3615577; Tue, 15 Dec 2026 13:13:37 GMT
+Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
+ by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhj3h1duu-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Tue, 15 Dec 2026 13:13:04 +0000 (GMT)
+ Tue, 15 Dec 2026 13:13:37 +0000 (GMT)
 Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com
  [10.241.53.101])
- by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 6BFDD2jc10158716
+ by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 6BFDDaIg32572078
  (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Tue, 15 Dec 2026 13:13:02 GMT
+ Tue, 15 Dec 2026 13:13:36 GMT
 Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 54E805805C;
- Tue, 15 Dec 2026 13:13:02 +0000 (GMT)
+ by IMSVA (Postfix) with ESMTP id 7B5A758062;
+ Tue, 15 Dec 2026 13:13:36 +0000 (GMT)
 Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 9ABF058060;
- Tue, 15 Dec 2026 13:12:56 +0000 (GMT)
+ by IMSVA (Postfix) with ESMTP id CAEE65805E;
+ Tue, 15 Dec 2026 13:13:30 +0000 (GMT)
 Received: from Narayanas-MacBook-Pro.ibm.com (unknown [9.124.218.234])
  by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
- Tue, 15 Dec 2026 13:12:56 +0000 (GMT)
+ Tue, 15 Dec 2026 13:13:30 +0000 (GMT)
 From: Narayana Murty N <nnmlinux@linux.ibm.com>
 To: qemu-devel@nongnu.org, qemu-ppc@nongnu.org, sbhat@linux.ibm.com,
  mahesh@linux.ibm.com, sourabhjain@linux.ibm.com, adityag@linux.ibm.com,
@@ -63,37 +63,34 @@ To: qemu-devel@nongnu.org, qemu-ppc@nongnu.org, sbhat@linux.ibm.com,
  =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@redhat.com>
 Cc: amachhiw@linux.ibm.com, hbathini@linux.ibm.com, shivangu@linux.ibm.com,
  anushree.mathur@linux.ibm.com
-Subject: [PATCH v4 0/2] ppc/spapr: Fix MSI-X shadow and BAR mmap handling
- during EEH PE reset
-Date: Tue, 15 Dec 2026 18:42:46 +0530
-Message-ID: <20261215131248.80076-1-nnmlinux@linux.ibm.com>
+Subject: [PATCH v4 1/2] vfio/pci: Add persistent BAR mmap blocking helper
+Date: Tue, 15 Dec 2026 18:42:47 +0530
+Message-ID: <20261215131248.80076-2-nnmlinux@linux.ibm.com>
 X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261215131248.80076-1-nnmlinux@linux.ibm.com>
+References: <20261215131248.80076-1-nnmlinux@linux.ibm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
 X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1MSBTYWx0ZWRfX13X47kENeJOb
- 76D/sepkh2eQWChMvsZN7rz2M2+ThtIxf+z4TZywooiuPTqm1Ft6uafP38y2zfIwJcAspPy+jCy
- ooMxqan8mgt4l6/WEEZRzvPvf267zAk=
-X-Proofpoint-GUID: bR479hBaJvS-Vy2XQTunfxKflZNZWTrc
-X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b213ce1 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
- a=ID6ng7r3AAAA:8 a=Ikd4Dj_1AAAA:8 a=NEAV23lmAAAA:8 a=IA0wh2spAAAA:8
- a=VnNF1IyMAAAA:8 a=ZJYA3bpa3RDfPPgLgBEA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=AkheI1RvQwOzcTXhi5f4:22
-X-Proofpoint-ORIG-GUID: _DEuxAYdT2iYy8XrBl5AB9E3x-AqPe6x
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1MSBTYWx0ZWRfX6XpzCBpVvKV0
- kOfgstJgjpF5S86Lx3d/4eYu614tpvONH9RPmqWiaLFv9FfSYBjlcCQggx3LcYL6I0XJaL1K9j3
- 4jz4kuzl4tVms8g25B2l8rY3DhUtDQgZqxrby87fVnjQV9dfqcYdquox/L/0wrIFm7ZmqAXl7Pu
- hDL5KihYz0UuYZZiiGlA3BVGEV/dKQ/vE3aAXcCehjOAJQLvb0o/9eNomjrjv4WocK1JFVoJv2R
- 5uk8gsE+IG7b02nAn7OMo9GDTcF0vbDxw/hepRoduvgPzbybY54Ic9fcVNse1ehZF8JatDstREO
- 5ZudH3X2DEfNBqkzl+A91iWHhxQtO6A5VZjX49L4gAH03H4KKYkNf5dA4t02/aUhBasseQqt8/2
- +6/W6GcREI0MWFfSIA10l12obyd3wFZbG+kAmEhnl5kOjuCH+a/qhN6ztej/yIzLYkTbMf16zFJ
- WnLxMfBKa7vMfrpniIw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1MSBTYWx0ZWRfX7ML8vClpYMpf
+ gZ+zl5lZX6WgIDQo6NSP+gfa6SVAHg+IRHQkDpsDELQGLYss8z8QBlRHAh2642/H/RWjruCln7M
+ 5hHaa1aRkICh0T2XODy1Qs2n0ewu9js=
+X-Proofpoint-GUID: px3XKsNMgqHHFIJwVPd_vapxY1L_FsJc
+X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b213d03 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8 a=rG-UVZN6froun8Nsr7gA:9
+X-Proofpoint-ORIG-GUID: jWq-YD-bUb85bczaHZal9d23EionUOnZ
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1MSBTYWx0ZWRfX7Ftu5DVIszgO
+ yLJujMWUSXthpy3RHKPyumlTmogE41iWF2UOQkJ2VGXNUaWvLeGx7S1d8Yjo6quThChy6Oz9+xD
+ Z2ZLwdiuvCnXmRvmhtIrCJLMkF0HN9uSY+dCVU5z0KdgfFHMx0rAS5DBVYGGCoOMOWGea4aoFCQ
+ 0x859AWdG40x0wDSHOgKyupnppK4FQWlIcZ8JgmJTih7fsBUprs1fRz7I2t0Y47u/sHmu7N5YY5
+ rc33dmThE9wTh2zWtP8+kcVtsy9LHsfIv9T8xt4SsoMMGg1JbW9LkpZVtH2cGH1eBs7R5LhROe4
+ Z54dfgfTLbz0Jt3ljPVTpQ9XrY9grPGGXGZdawXm06svKjK1cOC8ESPwpMkOnX/yiw+K0CWb74H
+ ZYwDh6lgzcGJACXZ0qRfL6aKbL8MJAyX42CxYpNaKtkHN7HN4iVW+elIpB9PosjwuCV1AoZYRgy
+ jpw8LOdWWO+LssOxc4g==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
@@ -123,240 +120,189 @@ List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Enhanced Error Handling (EEH) is an existing POWER platform feature
-for detecting, isolating and recovering from PCI errors. EEH operates
-at the Partitionable Endpoint (PE) level, where a PE represents an
-isolation domain that may contain one or more PCI devices or functions.
+Some platform recovery flows need to stop using direct mmap-backed BAR
+subregions after a device reset. Disabling the subregions once is not
+sufficient because the VFIO INTx mmap timer and interrupt-mode
+transitions can later call vfio_mmap_set_enabled() to re-enable them.
+Furthermore, merely disabling the subregions leaves the underlying
+host mappings alive in QEMU's address space.
 
-Unlike PCIe AER, which provides standardized PCIe error reporting,
-EEH provides platform-specific error isolation and recovery through
-firmware interfaces, RTAS on pSeries and OPAL on PowerNV.
+Add a reusable vfio_region_unmap() helper to remove the mmap-backed
+MemoryRegions and release the underlying host mappings of a VFIORegion.
 
-For VFIO passthrough devices in a pSeries guest, the guest EEH
-subsystem drives recovery through RTAS (Run-Time Abstraction Services)
-calls. QEMU implements these RTAS services and forwards the recovery
-requests to the host through the existing VFIO EEH PE operations.
-The guest device driver participates in recovery through the standard
-PCI error recovery callbacks.
+Add a generic per-device mmap_blocked state and vfio_pci_mmap_block().
+Once a device is blocked, attempts to re-enable its direct BAR mmap
+subregions are ignored. The helper also cancels any pending INTx mmap
+re-enable timer and releases all currently mapped BAR subregions via
+vfio_region_unmap().
 
-The Linux EEH documentation [1], PCI error recovery documentation [2]
-and QEMU sPAPR documentation [3][4] provide further details.
+The parent VFIO MemoryRegion remains intact, allowing BAR accesses to
+continue through vfio_region_read()/vfio_region_write() using
+pread()/pwrite() on the VFIO device fd, subject to the device's access
+state. The helper contains no platform-specific recovery policy;
+callers decide when direct mmap access needs to remain blocked.
 
-This series addresses two issues in the existing sPAPR VFIO EEH
-recovery path.
+The block is intentionally persistent for the lifetime of the VFIO
+device object. No unblock operation is provided until a safe mechanism
+for re-establishing direct BAR mappings following recovery has been
+established.
 
-1. MSI-X shadow preservation:
-
-On pSeries, QEMU maintains the MSI-X messages programmed through
-the ibm,change-msi RTAS call in its software shadow.
-
-The existing EEH pre-reset path calls msix_reset(), which clears
-this state. Since the guest EEH recovery sequence does not necessarily
-reissue ibm,change-msi, the MSI-X message address and data required
-for interrupt restoration may be lost.
-
-Preserve the MSI-X shadow by clearing only MSI-X Enable through the
-normal PCI configuration-write path.
-
-2. BAR mmap handling across PE reset:
-
-For devices where the MSI-X table is excluded from direct mmap,
-the BAR can be split into multiple mmap-backed subregions.
-
-Testing with a VFIO-passed-through BCM5719 device showed that
-restoring direct BAR mmap access after VFIO_EEH_PE_CONFIGURE could
-leave the device inaccessible again during guest driver resume,
-while keeping BAR accesses on the VFIO region read/write path
-allowed recovery to complete.
-
-The previous revision disabled these mmap subregions persistently,
-but retained the underlying host mappings.
-
-Following Cédric's review, this revision releases the existing
-BAR mappings instead of retaining them in a disabled state.
-The VFIO region read/write path remains available, subject to
-the device's recovery state.
-
-Direct BAR mmap access remains blocked for the lifetime of the
-VFIO device object, as a safe mechanism for re-establishing the
-mappings following EEH recovery has not yet been established.
-
-Relationship with generic VFIO PCI error recovery:
-
-Shameer's proposed VFIO PCI error recovery framework [5][6] introduces
-host-driven PCI error recovery and recovery state notification to
-userspace.
-
-The existing sPAPR EEH mechanism already provides platform-specific
-error isolation and guest-driven recovery through VFIO EEH PE
-operations and RTAS interfaces.
-
-The subsequent RFC v3 [7] also excludes EEH-enabled configurations
-because their recovery callbacks do not provide the locking guarantees
-required by the proposed recovery implementation.
-
-This series is therefore intended to fix MSI-X shadow and BAR mapping
-handling within the existing sPAPR EEH recovery path, rather than
-introduce another PCI error recovery mechanism.
-
-Patch organization:
-
-Patch 1 provides a generic VFIO helper to release and persistently
-block direct BAR mappings.
-
-Patch 2 uses this helper in the existing sPAPR EEH pre-reset path
-and preserves the MSI-X software shadow.
-
-Testing:
-
-The series was tested on both pSeries and PowerNV platforms with
-VFIO-passed-through PCI devices in QEMU/KVM pSeries guests.
-
-1. pSeries (POWER10)
-
-   Host platform: pSeries LPAR
-   Processor: POWER10 (architected)
-   Guest platform: pSeries
-   PCI device: Broadcom BCM5719 Ethernet controller
-   Guest driver: tg3
-
-Without the fixes, EEH recovery reports success for the passed-through
-BCM5719 device, but the network interface fails to recover its link:
-
-<snip>
-    EEH: Beginning: 'resume'
-    PCI 0001:00:01.0#0001: EEH: Invoking tg3->resume()
-    PCI 0001:00:01.0#0001: EEH: tg3 driver reports: 'none'
-    EEH: Finished:'resume'
-    EEH: Recovery successful.
-# ethtool enP1p0s1 | grep Link
-        Link detected: no
-</snip>
-
-With the series applied, EEH recovery completes and the network
-link is restored:
-
-<snip>
-    EEH: Beginning: 'resume'
-    PCI 0001:00:01.0#0001: EEH: Invoking tg3->resume()
-    PCI 0001:00:01.0#0001: EEH: tg3 driver reports: 'none'
-    EEH: Finished:'resume'
-    EEH: Recovery successful.
-    tg3 0001:00:01.0 enP1p0s1: Link is up at 1000 Mbps, full duplex
-    tg3 0001:00:01.0 enP1p0s1: Flow control is on for TX and on for RX
-# ethtool enP1p0s1 | grep Link
-        Link detected: yes
-</snip>
-
-2. PowerNV
-
-   Host platform: PowerNV (POWER9)
-   Guest platform: pSeries
-   PCI device: VFIO-passed-through NVMe controller
-   Guest driver: nvme
-
-An EEH error was injected on the host for the passed-through NVMe
-device. The error was detected and recovery completed successfully.
-Following recovery, the guest was able to resume filesystem mount
-operations and successfully unmount the filesystem.
-
-These tests exercise EEH recovery on both pSeries and PowerNV host
-platforms, covering Ethernet and NVMe passthrough devices.
-
-
-References:
-
-[1] Linux PCI Bus EEH Error Recovery
-    https://docs.kernel.org/arch/powerpc/eeh-pci-error-recovery.html
-
-[2] Linux PCI Error Recovery
-    https://www.kernel.org/doc/html/v6.8/PCI/pci-error-recovery.html
-
-[3] QEMU pSeries documentation
-    https://www.qemu.org/docs/master/system/ppc/pseries.html
-
-[4] QEMU sPAPR hypervisor calls and RTAS
-    https://www.qemu.org/docs/master/specs/ppc-spapr-hcalls.html
-
-[5] Shameer's VFIO PCI error recovery RFC v2
-    https://lore.kernel.org/all/20260929173305.204856-1-skolothumtho@nvidia.com/
-
-[6] Corresponding QEMU implementation
-    https://github.com/shamiali2008/qemu-master/commits/private-master-vfio-aer-test-v2/
-
-[7] RFC v3, patch 20/20: vfio/pci: Enable recovery for supported
-    native PCIe endpoints
-    https://lkml.rescloud.iu.edu/hypermail/linux/kernel/2611.1/15652.html
-
-Related kernel EEH work:
-
-[8] https://lore.kernel.org/all/20261123102237.95860-6-nnmlinux@linux.ibm.com/
-
-[9] https://lore.kernel.org/all/20260901174110.45356-1-nnmlinux@linux.ibm.com/
-
+Signed-off-by: Narayana Murty N <nnmlinux@linux.ibm.com>
 ---
+ hw/vfio/pci.c         | 63 +++++++++++++++++++++++++++++++++++++++++++
+ hw/vfio/pci.h         |  7 +++++
+ hw/vfio/region.c      | 15 +++++++++++
+ hw/vfio/vfio-region.h |  1 +
+ 4 files changed, 86 insertions(+)
 
-Change log:
-
-v3-v4:
-https://lore.kernel.org/qemu-devel/20261123081546.49210-4-nnmlinux@linux.ibm.com/
-
-- Release the existing BAR mmap subregions instead of retaining them
-  in a disabled state. (Cédric)
-- Reuse vfio_subregion_unmap() through vfio_region_unmap().
-- Retain the persistent mmap blocking policy and MSI-X shadow
-  preservation from v3.
-- Update the cover letter with EEH background, documentation references
-  and the relationship with Shameer's proposed VFIO PCI error recovery
-  framework. (Cédric)
-- Include references to related kernel EEH patches and correct the
-  revision history. (Cédric)
-
-v2-v3:
-https://lore.kernel.org/qemu-devel/20261027160258.48207-1-nnmlinux@linux.ibm.com/
-
-- Replace the EEH-specific VFIO helpers with a generic
-  vfio_pci_mmap_block() helper, keeping the EEH recovery policy
-  local to sPAPR.
-- Introduce per-device mmap_blocked state to prevent INTx timer
-  and interrupt-mode transitions from re-enabling BAR mmap.
-- Change BAR mmap handling from temporary disable/restore to
-  persistent blocking based on BCM5719 passthrough testing.
-- Remove the post-configure mmap restoration and associated
-  sPAPR device/bus walkers.
-- Separate the generic VFIO mechanism and sPAPR EEH policy into
-  patches 1/2 and 2/2, respectively.
-- Block BAR mmap before changing MSI-X state.
-- Retain the MSI-X shadow preservation from v2.
-
-v1-v2:
-https://lore.kernel.org/qemu-devel/20260902114758.85160-1-nnmlinux@linux.ibm.com/
-
-- Move BAR mmap and INTx mmap timer handling into VFIO PCI
-  helpers. (Mahesh)
-- Avoid direct access to VFIOPCIDevice BAR and INTx internals
-  from spapr_pci_vfio.c. (Mahesh)
-- Restore normal mmap handling after successful PE configuration.
-- Keep BAR mmap disabled if VFIO_EEH_PE_CONFIGURE fails.
-- Retain the MSI-X shadow preservation from v1.
-
-Narayana Murty N (2):
-  vfio/pci: Add persistent BAR mmap blocking helper
-  ppc/spapr: Preserve VFIO MSI-X shadow and block BAR mmap on EEH reset
-
- hw/ppc/spapr_pci_vfio.c | 75 ++++++++++++++++++++++++++++-------------
- hw/vfio/pci.c           | 63 ++++++++++++++++++++++++++++++++++
- hw/vfio/pci.h           |  7 ++++
- hw/vfio/region.c        | 15 +++++++++
- hw/vfio/vfio-region.h   |  1 +
- 5 files changed, 137 insertions(+), 24 deletions(-)
-
+diff --git a/hw/vfio/pci.c b/hw/vfio/pci.c
+index cb7cc011fc..2c32f031bc 100644
+--- a/hw/vfio/pci.c
++++ b/hw/vfio/pci.c
+@@ -1949,11 +1949,74 @@ static void vfio_mmap_set_enabled(VFIOPCIDevice *vdev, bool enabled)
+ {
+     int i;
+ 
++    /*
++     * Some recovery flows require direct BAR mmap to remain disabled
++     * after a device reset.  Honour mmap_blocked so that INTx timer
++     * callbacks and interrupt-mode transitions cannot re-enable
++     * the direct mmap subregions once the device has been blocked.
++     */
++    if (vdev->mmap_blocked) {
++        return;
++    }
++
+     for (i = 0; i < PCI_ROM_SLOT; i++) {
+         vfio_region_mmaps_set_enabled(&vdev->bars[i].region, enabled);
+     }
+ }
+ 
++/**
++ * vfio_pci_mmap_block - Persistently block direct BAR mmap access
++ * @vdev: the VFIO PCI device
++ *
++ * Some recovery flows cannot safely resume direct BAR mmap access using
++ * mappings that were established before the device was reset.  Once the
++ * device is blocked, keep accesses on the VFIO region read/write path
++ * rather than allowing later interrupt-mode or timer activity to restore
++ * the direct mmap subregions.
++ *
++ * This helper:
++ *   1. Sets mmap_blocked so that no subsequent interrupt-mode
++ *      transition or INTx mmap timer callback can re-enable direct
++ *      BAR mmap access.
++ *   2. Cancels any pending INTx mmap re-enable timer.
++ *   3. Unmaps all currently active BAR mmap subregions.
++ *
++ * The parent slow-path VFIO MemoryRegion remains enabled, so BAR
++ * accesses continue via vfio_region_read()/vfio_region_write() which
++ * use pread()/pwrite() on the VFIO device fd.  This is slower than
++ * the direct mmap path but remains available while mmap is blocked.
++ *
++ * The flag is intentionally not cleared by this helper.  Blocking is
++ * persistent for the lifetime of the VFIO device object unless a future
++ * change introduces an explicit, proven-safe unblock operation.
++ *
++ * The function is idempotent.
++ */
++void vfio_pci_mmap_block(VFIOPCIDevice *vdev)
++{
++    int i;
++
++    if (vdev->mmap_blocked) {
++        return;
++    }
++
++    vdev->mmap_blocked = true;
++
++    /*
++     * Cancel any pending INTx mmap re-enable timer.  Without this the
++     * timer could still fire and call vfio_mmap_set_enabled() with
++     * enabled=true.  That would be blocked by the flag above, but
++     * cancelling it avoids the unnecessary wakeup.
++     */
++    if (vdev->intx.mmap_timer) {
++        timer_del(vdev->intx.mmap_timer);
++    }
++
++    for (i = 0; i < PCI_ROM_SLOT; i++) {
++        vfio_region_unmap(&vdev->bars[i].region);
++    }
++}
++
+ static void vfio_bar_prepare(VFIOPCIDevice *vdev, int nr)
+ {
+     VFIOBAR *bar = &vdev->bars[nr];
+diff --git a/hw/vfio/pci.h b/hw/vfio/pci.h
+index 7ff52e9a52..d4c3c9eeae 100644
+--- a/hw/vfio/pci.h
++++ b/hw/vfio/pci.h
+@@ -187,6 +187,12 @@ struct VFIOPCIDevice {
+     bool defer_kvm_irq_routing;
+     bool clear_parent_atomics_on_exit;
+     bool skip_vsc_check;
++    /*
++     * Block direct BAR mmap subregions for the lifetime of this
++     * VFIO device.  Calls that would re-enable mmap are ignored
++     * while this flag is set.
++     */
++    bool mmap_blocked;
+     uint16_t vpasid_cap_offset;
+     OnOffAuto ats;
+     VFIODisplay *dpy;
+@@ -243,6 +249,7 @@ bool vfio_populate_vga(VFIOPCIDevice *vdev, Error **errp);
+ /* BARs */
+ void vfio_pci_bars_exit(VFIOPCIDevice *vdev);
+ void vfio_sub_page_bar_update_mappings(VFIOPCIDevice *vdev);
++void vfio_pci_mmap_block(VFIOPCIDevice *vdev);
+ 
+ /* Capabilities */
+ bool vfio_pci_add_capabilities(VFIOPCIDevice *vdev, Error **errp);
+diff --git a/hw/vfio/region.c b/hw/vfio/region.c
+index 8de26f3d9b..3832984668 100644
+--- a/hw/vfio/region.c
++++ b/hw/vfio/region.c
+@@ -536,6 +536,21 @@ void vfio_region_finalize(VFIORegion *region)
+     region->nr = 0;
+ }
+ 
++void vfio_region_unmap(VFIORegion *region)
++{
++    int i;
++
++    if (!region->mem) {
++        return;
++    }
++
++    for (i = 0; i < region->nr_mmaps; i++) {
++        if (region->mmaps[i].mmap) {
++            vfio_subregion_unmap(region, i);
++        }
++    }
++}
++
+ void vfio_region_mmaps_set_enabled(VFIORegion *region, bool enabled)
+ {
+     int i;
+diff --git a/hw/vfio/vfio-region.h b/hw/vfio/vfio-region.h
+index abcfbacfff..8705c41c68 100644
+--- a/hw/vfio/vfio-region.h
++++ b/hw/vfio/vfio-region.h
+@@ -42,6 +42,7 @@ uint64_t vfio_region_read(void *opaque,
+ int vfio_region_setup(Object *obj, VFIODevice *vbasedev, VFIORegion *region,
+                       int index, const char *name, Error **errp);
+ int vfio_region_mmap(VFIORegion *region);
++void vfio_region_unmap(VFIORegion *region);
+ void vfio_region_mmaps_set_enabled(VFIORegion *region, bool enabled);
+ void vfio_region_exit(VFIORegion *region);
+ void vfio_region_finalize(VFIORegion *region);
 -- 
 2.54.0
 
