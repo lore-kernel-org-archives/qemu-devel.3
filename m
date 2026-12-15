@@ -1,35 +1,35 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1836606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 962E9606A326
 	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 14:48:57 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdTop-0000dz-89; Tue, 15 Dec 2026 09:47:55 -0500
+	id 1xdTor-0000ei-NL; Tue, 15 Dec 2026 09:47:57 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mhej@vps-ovh.mhejs.net>)
- id 1xdToi-0000cq-R7; Tue, 15 Dec 2026 09:47:49 -0500
+ id 1xdToj-0000cr-D2; Tue, 15 Dec 2026 09:47:49 -0500
 Received: from vps-ovh.mhejs.net ([145.239.82.108])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mhej@vps-ovh.mhejs.net>)
- id 1xdToh-0008Ia-3E; Tue, 15 Dec 2026 09:47:48 -0500
+ id 1xdToh-0008IZ-2t; Tue, 15 Dec 2026 09:47:49 -0500
 Received: from MUA
  by vps-ovh.mhejs.net with esmtpsa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
  (Exim 4.100.1) (envelope-from <mhej@vps-ovh.mhejs.net>)
- id 1xdTob-000000024e4-1VFy; Tue, 15 Dec 2026 15:47:41 +0100
-Message-ID: <2828fb7a-23b5-434c-bb00-10daa4e8935e@maciej.szmigiero.name>
-Date: Tue, 15 Dec 2026 15:47:41 +0100
+ id 1xdToY-000000024e4-0HIW; Tue, 15 Dec 2026 15:47:38 +0100
+Message-ID: <48b05bd3-4cf9-4714-aaef-66471c32fd2d@maciej.szmigiero.name>
+Date: Tue, 15 Dec 2026 15:47:32 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH v2 07/13] runstate: Start/stop interrupt controllers
  before/after ordinary devices
 To: Peter Xu <peterx@redhat.com>
-Cc: Avihai Horon <avihaih@nvidia.com>, Alex Williamson <alex@shazbot.org>,
- =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@redhat.com>,
- Fabiano Rosas <farosas@suse.de>, Paolo Bonzini <pbonzini@redhat.com>,
+Cc: Alex Williamson <alex@shazbot.org>, =?UTF-8?Q?C=C3=A9dric_Le_Goater?=
+ <clg@redhat.com>, Fabiano Rosas <farosas@suse.de>,
+ Paolo Bonzini <pbonzini@redhat.com>, Avihai Horon <avihaih@nvidia.com>,
  Peter Maydell <peter.maydell@linaro.org>, Glenn Miles
  <milesg@linux.ibm.com>, Gautam Menghani <gautam@linux.ibm.com>,
  Nicholas Piggin <npiggin@gmail.com>,
@@ -43,9 +43,6 @@ References: <cover.1792758435.git.maciej.szmigiero@oracle.com>
  <axh11OnR5RiLjPky@zhexu-thinkpadt14gen5.rmtcaon.csb>
  <6c2fbd20-7631-4780-92ba-f34b1fc37b49@maciej.szmigiero.name>
  <ayBUFcXusABEyP6X@zhexu-thinkpadt14gen5.rmtcaon.csb>
- <590391b6-a17a-4786-8180-d6f21c28950c@nvidia.com>
- <960a1570-54ac-4a83-a751-35b18f520794@maciej.szmigiero.name>
- <ayE4TG5YLDsm96Mo@zhexu-thinkpadt14gen5.rmtcaon.csb>
 From: "Maciej S. Szmigiero" <mail@maciej.szmigiero.name>
 Content-Language: en-US, pl-PL
 Autocrypt: addr=mail@maciej.szmigiero.name; keydata=
@@ -89,9 +86,9 @@ Autocrypt: addr=mail@maciej.szmigiero.name; keydata=
  WHQjcZZbROLql/+ngphSgdthGIhVWrIMHJu1UxnRiwKc/fzDFUZ9hFL+W4ZLm+52TzMatpta
  oNdcP9rtsQjdYMNLuwysP4keDX8yBXADwJD7eQ+ryIIKh6X1lBMIWxeZG5W0DQ6/4BCUEbCe
  1DqkYRtZyUEzgAbaHliaa5t3dfCtSMz5cAbGqxarXc7bKOjA6P8hCwgP0tEypA==
-In-Reply-To: <ayE4TG5YLDsm96Mo@zhexu-thinkpadt14gen5.rmtcaon.csb>
+In-Reply-To: <ayBUFcXusABEyP6X@zhexu-thinkpadt14gen5.rmtcaon.csb>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 Received-SPF: pass client-ip=145.239.82.108;
  envelope-from=mhej@vps-ovh.mhejs.net; helo=vps-ovh.mhejs.net
 X-Spam_score_int: -18
@@ -111,57 +108,218 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-5.5 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-10.5 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 15.12.2026 13:53, Peter Xu wrote:
-> On Tue, Dec 15, 2026 at 01:03:17PM +0100, Maciej S. Szmigiero wrote:
->>> Hi,
+On 14.12.2026 21:39, Peter Xu wrote:
+> On Wed, Dec 09, 2026 at 10:19:45PM +0100, Maciej S. Szmigiero wrote:
+>> On 8.12.2026 22:25, Peter Xu wrote:
+>>> On Fri, Oct 23, 2026 at 09:16:18PM +0200, Maciej S. Szmigiero wrote:
+>>>> @@ -813,8 +803,12 @@ int kvmppc_xive_connect(SpaprInterruptController *intc, uint32_t nr_servers,
+>>>>        memory_region_add_subregion_overlap(&xive->tm_mmio, 0,
+>>>>                                            &xive->tm_mmio_kvm, 1);
+>>>> -    xive->change = qemu_add_vm_change_state_handler(
+>>>> -        kvmppc_xive_change_state_handler, xive);
+>>>> +    xive->change_start = qemu_add_vm_change_state_handler_prio_full(
+>>>> +        kvmppc_xive_change_state_start, NULL, xive,
+>>>> +        VM_CHANGE_STATE_PRI_HIGH, VM_CHANGE_STATE_DEPTH_XIVE);
+>>>> +    xive->change_stop = qemu_add_vm_change_state_handler_prio_full(
+>>>> +        kvmppc_xive_change_state_stop, NULL, xive,
+>>>> +        VM_CHANGE_STATE_PRI_NORMAL, VM_CHANGE_STATE_DEPTH_XIVE);
 >>>
->>> Sorry, I've been busy with other stuff and couldn't follow all the details, so please bear with me.
+>>> So this is one example I start to question myself, on why we needed this if
+>>> we have the depth info.  I meant, why we still need to specify two
+>>> different priorities for a same type of device.  We shouldn't.
 >>>
->>> Indeed, device state transition can be a delicate flow in FW, so I can imagine it'd be useful to have an option to run it serially for debug/testing purposes.
->>> If you want to drop the prepare_cb() from notifier core, maybe we can implement a VFIO-only serial flow through the notifier->async()? E.g., a lock internal to VFIO?
+>>> The depth is exactly the info needed to solve this ordering problem.
+>>>
+>>> I believe it is because we do priority-first approach, which makes sense
+>>> when we only think about VFIO and its trick on threadify the state
+>>> transition.  But then it stops making a lot of sense here.. and then it
+>>> also makes these changes very weird, requiring different PRIORITY passed
+>>> into vmstate handlers, and split start/stop.
+>>>
+>>> So I'm exploring if we can still make it depth-first, then such issue
+>>> should go away.  At least, avoid specifying different priorities.
+>>>
+>>> If we go back and think about the VFIO problem, it's fundamentally not
+>>> about priority, it's about asynchronous.
+>>>
+>>> So I have another thought.  I apologize if I'm asking different things
+>>> during review, but essentailly I'm thinking with you together to figure out
+>>> the right approach, and it looks like the problem isn't that trivial to
+>>> notice what is right upfront..
 >>
->> I guess you mean using the whole new VFIO device state change framework and its
->> threads but having a serialization interlock around actual changing of state
->> operation done by these threads?
+>> Figuring out all possible ordering dependencies between various VM state
+>> change handlers for this v2 took quite a bit of work...
+> 
+> Thanks for looking into all these.  I hope most of the hard works were not
+> really wasted, because the next version needs to be done on top of the same
+> understanding, which was the most important findings.
+
+A lot of research in these handlers ordering is indeed common to both
+approaches, however the previous version really only cared about IRQ
+controllers and DMA-producing devices since these two types were known to
+possibly interact with VFIO devices and so need explicit ordering wrt them.
+
+The rest of the VM state change handlers were essentially left alone
+in v2.
+
 >>
->> This would still use mostly the new code and new VM state change handler ordering,
+>> Hopefully this new overall design will turn out to be the final one.
 > 
-> IMHO keeping the ordering as legacy code, maintained together with new
-> ordering might be an overkill to QEMU.  We either should choose to keep it
-> to be conservative, or change it, likely not keeping both.
+> Let's try to discuss more thoroughly before doing anything.
 
-The new code is doing the actual state change by calling the old
-vfio_vmstate_change_prepare() and vfio_vmstate_change() VM state change handlers
-anyway so if prepare_cb() was kept implementing the old way in VFIO is just
-matter of registering these two VM state change handlers via
-qdev_add_vm_change_state_handler() as the old code did.
-So it shouldn't be a maintenance burden.
+Sure.
 
-But as you wrote below, let's wait for Cédric (and Alex) answer.
-
->> so wouldn't be optimal from debugging/regression checking perspective.
 >>
->> I think we should just keep the existing prepare_cb() functionality.
->> After all, it's already there and does not conflict with the new async notifiers.
+>>>
+>>> So... How about we don't introduce priority at all, but instead this?
+>>>
+>>>     (1) Provide async support for vmstate notifiers
+>>>
+>>>     It means, when an notifier->async is set, vm_state_notify() will create a
+>>>     thread, let it run, and move on running all the rest notifiers with the
+>>>     same depth, then before moving to the next depth, join() all the async
+>>>     notifier threads.  We should likely declare that no BQL is allowed or it
+>>>     doesn't make sense doing async at all (and vm_state_notify holds it).
+>>>
+>>>     (2) Merge VFIO's prepare_cb() and cb() into one async notifier
+>>>
+>>>     In the notifier, it needs to do the trick I mentioned while discussing
+>>>     with you on v1, roughly:
+>>>
+>>>     [1] https://lore.kernel.org/qemu-devel/ah86Z0r5sMnxwgo-@x1.local/
+>>>
+>>>     There, sem can't work because we don't have the main thread doing SYNC,
+>>>     so we need N vfio threads sync itself, start with moving to P2P, all wait
+>>>     on vfio_p2p_done_event, then moving to PRECOPY_STOP together.
+>>>
+>>>     With this, we can also drop the prepare_cb() completely from the notifier
+>>>     core when doing this, similarly like what this series do, but without
+>>>     introducing a new priority concept: just do it in the same notifier with
+>>>     the sync trick above [1].
+>>
+>> Unless I missed something we still need prepare_cb() (or its equivalent of
+>> HIGH priority) for implementing the old non-parallelized
+>> (x-migration-parallel-states=off) mode for benchmarking/debugging/working
+>> around bugs here and there.
 > 
-> IIUC the prepare_cb() is a separate question, even if keeping prepare_cb()
-> we may change the depth ordering for VFIO against other devices.
+> Can we drop it directly and compare between branches?  It would be good to
+> hear from Avihai on this if he can comment.  It was a nice debug feature if
+> trivial, but not justified to keep the notifier API only for that if the
+> concurrent approach is always better.
 > 
-> For prepare_cb() on its own, I think what Avihai suggested sounds like a
-> good idea?  If we think random FW may break with concurrency, a conditional
-> mutex sounds like a good fit and low maint burden (and if Cédric agrees
-> too).
+>>
+>>>
+>>>     (3) We need to enable special depth variables similarly as what you
+>>>     proposed
+>>>
+>>>     Perhaps starting with throttling qdev_get_dev_tree_depth() to only allow
+>>>     returning 1<=depth<1000, then we can reuse anything <=0 and >=1000.  Then
+>>>     we should define:
+>>>
+>>>     - IRQ chips, etc. to use -1/-2/... as you suggested
+>>>
+>>>     - VFIO may need to stick with some constant depth to make sure when
+>>>       different vfio devices exist at different pci depth they got properly
+>>>       ordered, say, all with depth 0 enforced (or -1,-2,... but needs to be
+>>>       lower than irq chips)
+>>
+>> This assumes that there won't ever be need to strictly order VFIO devices
+>> against VFIO devices at different qdev depths (besides making sure that for any
+>> two VFIO devices in the system their second state transitions will only start
+>> after their first state transitions finish) - since their qdev depth will now
+>> be effectively ignored.
+>>
+>> Or thet we won't need to strictly order in the qdev tree depth VFIO devices
+>> against non-VFIO devices that have VM state change handlers.
+>>
+>> To be fair, these two observations should not cause problems in the current
+>> QEMU code AFAIK - just making sure that the trade-offs with respect to future
+>> enhancements are noted.
+>>
+>> Also, there are still handlers registered without explicit depth (so
+>> effectively at depth 0) - I presume these should still be ordered with
+>> respect to VFIO so VFIO should really be at depth 1.
+> 
+> The question is whether those depth=0 notifiers need to be ordered at all.
+> 
+> I had this impression that they're depth=0 only because they never cared.
+> But it's a good question asked now.  So IMO one way is we ignore them until
+> needed.
+
+I think depth=0 handlers do not care about ordering with respect to other
+depth=0 handlers.
+
+But the same can't be said about ordering wrt to positive depth handlers -
+I think certainly handler like net does care about ordering with respect to
+virtio-net (besides the DMA started/stopped by depth=0 handlers ordering
+requirement vs VFIO devices).
+> Now thinking again, if the initial problem was only about iothread and so
+> only that scsi bus & device depth matters:
+> 
+> https://lore.kernel.org/qemu-devel/20190620173709.14753-4-stefanha@redhat.com/
+> 
+> Then I wonder if we can assume that most of the rest do not care, and then
+> we can also explicitly define the depth always, even including the iothread
+> problem, where we can define depth for the scsi bus and scsi device.
+> 
+> The point is to avoid a mixture of definition of depth to be either one of
+> (1) qom depth, (2) custom.
+
+I'm not sure I fully understand what's your proposal here - as you wrote above,
+there's need for ordering between SCSI device handler and its parent SCSI
+controller/bus handler (like virtio-scsi).
+So some kind of "depth" mechanism is necessary for these.
+
+Then there's VFIO ordering dependency vs IRQ controllers and DMA-producing
+devices.
+
+Then there's a ordering dependency of global net handler and virtio-net.
+
+That's not necessary an exhaustive list - one of the issues there is that
+finding such dependencies reliably isn't easy.
+
+> We could break things if some silent dependency introduced after Stefan's
+> depth work, but then we trying to maintain old behavior forever will also
+> be a burden to QEMU.  I actually now slightly prefer doing it the right way
+> we think.
+> 
+> If so, it'll be clearer IMO, comparing to hard-coding depth for VFIO, which
+> I'd confess is another way of hack that I proposed before..
+
+If don't want to hardcode depth for VFIO then let's just use its native qdev
+depth with HIGH/MEDIUM/LOW handler priorities...
+
+Then custom depths are only necessary for interrupt controllers, so this would
+satisfy your "avoid a mixture of definition of depth [between] (1) qom depth,
+(2) custom" requirement above.
+>>
+>>>
+>>>     - backends (net, audio, etc.) to be 1000
+>>
+>> For the net backend, this will reverse the ordering versus the virtio(-net)
+>> handler.
+>> Looks risky, so net handler may need to go between the VFIO depth and qdev
+>> base depth - so if VFIO will be at depth 1, net will be at depth 2 and qdev
+>> depths will then start at depth 3.
+> 
+> This sounds more like the depth isn't the best solution, and I wonder if we
+> can just define the depth completely and avoid using QOM depth.
+
+As I wrote above, some way of ordering SCSI devices and its parent SCSI
+controllers have to be done anyway and qdev tree is a natural and proven
+way to do so...
+
+> Let me loop in Stefan in case he would like to comment.
 > 
 > Thanks,
 > 
-
 Thanks,
 Maciej
 
