@@ -1,80 +1,81 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26160606A31D
-	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 19:41:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBE44606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 19:41:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=hIZLlY/E
+	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=HVid46fR
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdYNG-0006CB-9W; Tue, 15 Dec 2026 14:39:46 -0500
+	id 1xdYNK-0006H0-Ox; Tue, 15 Dec 2026 14:39:50 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
- id 1xdYND-0006AK-PS
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 14:39:43 -0500
-Received: from mail-oi1-x22c.google.com ([2607:f8b0:4864:20::22c])
+ id 1xdYNE-0006An-Fa
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 14:39:44 -0500
+Received: from mail-oi1-x22a.google.com ([2607:f8b0:4864:20::22a])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
- id 1xdYNA-0007pA-9Y
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 14:39:43 -0500
-Received: by mail-oi1-x22c.google.com with SMTP id
- 5614622812f47-4d198f1a591so1097137b6e.2
- for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 11:39:39 -0800 (PST)
+ id 1xdYNB-0007pi-Lo
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 14:39:44 -0500
+Received: by mail-oi1-x22a.google.com with SMTP id
+ 5614622812f47-57f16997391so638539b6e.1
+ for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 11:39:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=tenstorrent.com; s=google; t=1797363579; x=1797968379; darn=nongnu.org;
+ d=tenstorrent.com; s=google; t=1797363580; x=1797968380; darn=nongnu.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=jlhXUe+W+bSf4WEArngjD2YhsFWC4dt4Sxb5tKLEFkw=;
- b=hIZLlY/EBsobrn6fia4LgtUP9EowtylSd0Q9HMImb2TJr8wQi+o+h98xgRLDV8ZgEF
- h2Sol7btSYsBtPp8CgN8p5xx9hwWCNaxlIOzw/aIi0X2IU/5LqDdez0DCmjvmq6F3Egs
- GtRE3FoqkQ4a/NSFRs6EBPGLpEqGAObb39EnVvIKIr9SNUvfEoEcy8qzigCEA5ihs4D/
- 4nWDcDkuAoJmzaCnr4Ej15M5l1Pkai8GgnNCQ5enz47G/7Ini1Bylb23+ekVjGjX2hfX
- 9OKer9BDYnyQdNAczjNmL2dZZbB3lPd8k7cctCDhKF/hVz7KWYawoA0rdjs2Mks/pNoL
- MXNg==
+ bh=XlJJU34co6izrl/WcwU/zG3MMZHLMMimy8nlXMIIv/0=;
+ b=HVid46fR81ZhhIbEQh6SVX9fGFiS/lqQNhhmA3VpqRGH0mJ2FXgf56KSFJRLa7/OgQ
+ 9ChyDuO6mNmkgNLxV1aA/Geqhz2Qr8lp+av5qFdlmsn2Cyu0iXXgEmK9rjT4w2eJzLRj
+ 5gNSBN0pY1yk/gTPKHrKCWZGv5ovKeMpvFCj6veCdJ9AuC/GRXN9TFodNOS1xXTKzbSW
+ E3y2+nQM/0iFvV2XIAsRq9sRDXoe1CQR2VArbLTbzp1TU9dRAkgxuPLCAzlsPRAXxeVx
+ Iuf/XhWBJhZTJfXHZGZEqPVM6Sj38jROBIDlp9w+EaZ4KtnK8E0mrK9aw3I3yrRuN+C+
+ GhUw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797363579; x=1797968379;
+ d=1e100.net; s=20260707; t=1797363580; x=1797968380;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=jlhXUe+W+bSf4WEArngjD2YhsFWC4dt4Sxb5tKLEFkw=;
- b=PHr7JN5gEfQwb4Gd3vkzxcjmKLy5sugfu2qqbqRb1FAlIT3RzbbxV4e+EpxeUSt8Bq
- 1NbEJfB/ix/bX83AVXjfgsrxuJHPijEHZ7dGBtMI1buUcX1Auor0rR8eSEq4PxpBjPV1
- MBylsH46q7TJS8Em/TXJy+C965yk1TQqxqyDes0r5UBmf+VhDOoWud0qd/dJ38QncFLK
- r/Z47oadQgnNAdmQ7MR5HdWTBLldKC6AlkF0ut2KTF3veNGA0ho/OhZbiVlpO5KyRGUe
- NoryCrbL6tSXDhqwYGt8/xr5v6Zc8+MIiqgnOgXmWA5ynA4GtGN3P5/asUIIEkud2bFL
- q7gw==
-X-Gm-Message-State: AB4q+uHOdQ8pfZ5HTTEWpWxNv4FjkzjGkfvI2dC818zi2PPdTw2LCltp
- +tq1krB6jzUStYE6772PaFj8hT42HcnGfIF6K4S+4Uh50G21RcMfyvZLKecKgrNu3tQ=
-X-Gm-Gg: AZFdTZdE3wXNKaLXGS2UaVpyOjuhY0u9fL0nRcRxt1ODmY1kyIla1micdj0HZ5n1EBv
- 1819Yrua98OeAaHJsQCJsStn8v8z/f26Qkt5r36JvmN7iC7R7lFTf0VGDaqu+Mxboucsd2UleYI
- MDl99u3bb8cpNHXo2tTeD+eCOVNqe2yqaxa6VsAdWwEZQvOCZU5f3voV6URTZZwG2lWWHAGpXCr
- RJEFkbkrlJzzu2baT9lEDeLOaPX5NULFMuXp3ykY/pWXS8/m2iVkkL/RyxBon3FTOyy8I3L0O2M
- JAEtxRP8PA9aJFwQNVJkKNnfpkISVsSPto17tSvvGzEQHtM+uLGtz2lkUe0cX9GVqb5Y2Ns/Y3c
- D5Vw5t5FD3b/KUGmG6x/yAOmRyx4nUjwKrPI4FIVzZnZnSygCUqaDw0GPZYt9c6Wy25iy6cWFv8
- nkJ0CAK6oz5kaXPGU88eithvVj7uCxih9GHdoagB6KED+AMkv2dfH1zqL5WudEBRLd/8jioiqdB
- FECO/7TxBsB1yWZi7yTk4XcF+ckPDkhkqlvAk7vU3bCt9RIXbUVUheOh0MK9/XzFa92lcPyOVB8
- gMH7fmb1BaL2wLIaGbWxz0IWyZHEsY4X3Nf5qoO3kmvfRh7NQVYnj08Q3VXbvFR4WUlfg3TJvIL
- cLG7k0JvyuE0oAtpSz2uo8noc
-X-Received: by 2002:a05:6808:1512:b0:572:e8fb:2125 with SMTP id
- 5614622812f47-581f1ddb38emr719358b6e.20.1797363579195; 
- Tue, 15 Dec 2026 11:39:39 -0800 (PST)
+ bh=XlJJU34co6izrl/WcwU/zG3MMZHLMMimy8nlXMIIv/0=;
+ b=pupwZNCkNcejFYQWV4y1gt9y+2FCDNlaGOQAxmMOWtAMC87pR+PKIIsIHhkecs/vS+
+ F9r6+XhOINUDAiYC4XgIGnL81Nosa68FNNnjJsFWT0eYM54UAKLXDN41IZBCB54gVmcr
+ DvWKGH+r6og3D+UDUyjN0/KZWjH5mLhQOCZTYAxMo9LT+QsLdL8eUcGo/VGH0wrUSfeZ
+ l30IErrQaS8aOaNTQO4i22YJn2rb7Bg0xRlfYvxTXQtN+5sXcYa3IQxx6N1OmXpcl6dM
+ /bIGMK0Vnlz04IX3GnXdMq0btHBPA55RrRqTKZGLYwV0y+huLSIV107Zwva6CjVzM3Qx
+ R27Q==
+X-Gm-Message-State: AB4q+uHR4Km+NbLxLY+RQkPO0ry5H2vrTLIAlYqd6vh6BbDclqcmM5S7
+ mT3pjmSt9ZzJ0qJ6e5PxJm5cpBaHA4lIqVCLL6aq9aFkskWfUS1tSSZTYMIaJxqU6CY=
+X-Gm-Gg: AZFdTZd8/XkbMSbgE4v1yAE6yy2QCsYTj585N9wxMwPFbycZQidHWe2F8tszL1KDRi3
+ 6QoTtYl8aW1G2q8SphG1iJtK7WOZ86FudxU/3IkdjrixyDuZofNHW9iUwP1giJmXZ5YpXcjKUfq
+ B2R7Q5Xe7w6SWyLe+2Mkl9rVcEF4wTQq8PIVNSBtA58mGeLnOFQ5cq5noVrVVdSBGjnGV+GMVj9
+ vq4F6uhz9KgJwEiRVJRfhWMVX4DoU02MHvIozTPw87nV2saHhnYAC3ZPLvt6wD55matuxhlU/6o
+ IjdUmxGoel+VGfpJmgMV+4S7/zqrtzo5WCVS6z/ER99lLpz2r+0clqEatlFrRFdA08tZVYZYu8k
+ fPnVk2SVn2PAxOsUOSQPTgfrhDNyUkR7QSUwxchFxbKaRkbB4dXs52fVmOfWSOFwnpBsFY1zd9u
+ MWvDr395XyrFDW0MIlH9JOUDhTeDj6cyaGX91ni4aY6QVZcJpjxfEXyLNh2uNJQ4XeTdvNijund
+ ZwQAhARYQOzejfsrulqiwj7mlBxsj6WiMsOEhSBlDCrpD0nxmBrr3jZK8gJP9GoP++oWjrRMxvt
+ 8JUmZaJe/nT8XihtBC7l9RLsjVFhEym8tWqrx/NlOtXYTUcm8dZESVkZHHcatWXLgsBT6uIxRKC
+ RcxI=
+X-Received: by 2002:a05:6808:1387:b0:574:54c:4e08 with SMTP id
+ 5614622812f47-581f1dee023mr642909b6e.64.1797363580443; 
+ Tue, 15 Dec 2026 11:39:40 -0800 (PST)
 Received: from [10.200.24.109] ([12.55.13.134])
  by smtp.gmail.com with ESMTPSA id
- 5614622812f47-58043a11495sm2006273b6e.1.2026.12.15.11.39.38
+ 5614622812f47-58043a11495sm2006273b6e.1.2026.12.15.11.39.39
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 11:39:38 -0800 (PST)
+ Tue, 15 Dec 2026 11:39:40 -0800 (PST)
 From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
-Date: Tue, 15 Dec 2026 13:39:26 -0600
-Subject: [PATCH 05/17] hw/pci-host/designware: Fix I/O range
+Date: Tue, 15 Dec 2026 13:39:28 -0600
+Subject: [PATCH 07/17] hw/arm/fsl-imx8mp: Do not map PCI window as
+ unimplemented
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-asrinivasan-designware_pcie_fixes-v1-5-835d3802030d@oss.tenstorrent.com>
+Message-Id: <20261215-asrinivasan-designware_pcie_fixes-v1-7-835d3802030d@oss.tenstorrent.com>
 References: <20261215-asrinivasan-designware_pcie_fixes-v1-0-835d3802030d@oss.tenstorrent.com>
 In-Reply-To: <20261215-asrinivasan-designware_pcie_fixes-v1-0-835d3802030d@oss.tenstorrent.com>
 To: qemu-devel@nongnu.org
@@ -83,14 +84,14 @@ Cc: Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org,
  "Michael S. Tsirkin" <mst@redhat.com>, 
  Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
 X-Mailer: b4 0.15.1
-Received-SPF: pass client-ip=2607:f8b0:4864:20::22c;
- envelope-from=asrinivasan@tenstorrent.com; helo=mail-oi1-x22c.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::22a;
+ envelope-from=asrinivasan@tenstorrent.com; helo=mail-oi1-x22a.google.com
 X-Spam_score_int: -19
 X-Spam_score: -2.0
 X-Spam_bar: --
 X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_NONE=-0.0001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -105,47 +106,36 @@ Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Bernhard Beschow <shentey@gmail.com>
 
-Fix the size of the I/O space to be 64KiB, as defined by the PCI
-specification. This fixes illegal memory access by guests in the
-imx8mp-evk machine such that the FSL_IMX8MP_PCIE1_MEM unimplemented
-region can be omitted there.
+Now that populating the PCI window via iATUs is functional, it's no longer
+necessary to cover the PCI window with an unimplemented memory region.
+Previously, this workaround was required because the device model failed to map
+all configured memory regions, which caused Linux to emit backtraces during
+access attempts.
 
-Fixes: d64e5eabc4c7 ("pci: Add support for Designware IP block")
 Signed-off-by: Bernhard Beschow <shentey@gmail.com>
-Co-authored-by: Joel Stanley <joel@jms.id.au>
-Signed-off-by: Joel Stanley <joel@jms.id.au>
 Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
 ---
- hw/pci-host/designware.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ hw/arm/fsl-imx8mp.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/hw/pci-host/designware.c b/hw/pci-host/designware.c
-index 9344e6df53..054cb48ce9 100644
---- a/hw/pci-host/designware.c
-+++ b/hw/pci-host/designware.c
-@@ -22,6 +22,7 @@
- #include "qapi/error.h"
- #include "qemu/log.h"
- #include "qemu/bitops.h"
-+#include "qemu/units.h"
- #include "hw/pci/msi.h"
- #include "hw/pci/pci_bridge.h"
- #include "hw/pci/pci_host.h"
-@@ -710,7 +711,7 @@ static void designware_pcie_host_realize(DeviceState *dev, Error **errp)
-                           "pcie.reg", 4 * 1024);
-     sysbus_init_mmio(sbd, &s->mmio);
- 
--    memory_region_init(&s->pci.io, OBJECT(s), "pcie-pio", 16);
-+    memory_region_init(&s->pci.io, OBJECT(s), "pcie-pio", 64 * KiB);
-     memory_region_init(&s->pci.memory, OBJECT(s),
-                        "pcie-bus-memory",
-                        UINT64_MAX);
+diff --git a/hw/arm/fsl-imx8mp.c b/hw/arm/fsl-imx8mp.c
+index fbc094b7db..7d3be59d88 100644
+--- a/hw/arm/fsl-imx8mp.c
++++ b/hw/arm/fsl-imx8mp.c
+@@ -728,6 +728,7 @@ static void fsl_imx8mp_realize(DeviceState *dev, Error **errp)
+         case FSL_IMX8MP_I2C1 ... FSL_IMX8MP_I2C6:
+         case FSL_IMX8MP_OCRAM:
+         case FSL_IMX8MP_PCIE1:
++        case FSL_IMX8MP_PCIE1_MEM:
+         case FSL_IMX8MP_PCIE_PHY1:
+         case FSL_IMX8MP_RAM:
+         case FSL_IMX8MP_SNVS_HP:
 
 -- 
 2.43.0
