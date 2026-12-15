@@ -1,142 +1,143 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D20E606A337
-	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 07:12:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7153A606A327
+	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 07:14:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=U+UNp/lG;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XCCk9k+O
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=MqPT6Gtr;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=X/B23eqS
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdMiG-0002Zr-2x; Tue, 15 Dec 2026 02:12:40 -0500
+	id 1xdMkC-0003os-C9; Tue, 15 Dec 2026 02:14:40 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xdMiE-0002YN-0Y
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 02:12:38 -0500
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+ id 1xdMkB-0003oR-AU
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 02:14:39 -0500
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xdMiB-0001lJ-MX
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 02:12:37 -0500
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+ id 1xdMk9-00083w-Iu
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 02:14:39 -0500
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BF3FxIT2170010
- for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 07:12:32 GMT
+ 6BF3Gejn726367
+ for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 07:14:36 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- hcBJQcVdlwCHnu7FkTTOtitkAdWBSxG0eMxglK4lzhk=; b=U+UNp/lGSMQ5gdWo
- rZdA5sepT97MmkYZjqxyzNyScViCv5yZo7EcPbeXvVuvnDTrm6JFsMZ0jTKzBmFd
- godMXc9umtbB97o8PpQi+5dcQ2/JGjlphdtJ1sswlKuyFpfwNGOP6jFu7yNieI7a
- odYcoHtqUIwb9+yKdtgQA3FILdrzCaSodkJT/qv4MqQyhf0Kj1BlgeeZCHOVvQw1
- qNw7P69rN5oQWeTS9w+NVyaxWZykN4GGzNj6NnFyOoCFIdQ42YMhXmejK32rr3m+
- 3zxD2fqAvMaP8H/d//jgrIIS1l9Ne8Sw4wrUnKQWw72BMx2TUC5nDFzBj0nt/09K
- rqyVOQ==
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com
- [209.85.160.200])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjvja8xsw-1
+ 2jf7Wm69siTj9hxeMXx/56x/08jqSPHrRKKI1CzmPa0=; b=MqPT6Gtr1SAnA3IU
+ E/fLTwHOq2zAkp4EDv7OlES8pWT8yiuGaz3TvE/ZWjLlKwmW3L6+kf6XA2pGOa/d
+ vM7h8fpfmTna9it4YIJC7TTu3LF6MW/ty3SbEb6z/3Np/hlYfhXELEMWtJESOn3s
+ Ic5W5Ws/+XO5ZvQhgWlC2+oiJ78gMkEuWjCqjI+SKOVIogAcaqwa72zE57pQ2iQX
+ 7h6e8lTCnwRUvMktsD6kEjffTKHzLJU8/zabVdHEe9rpyHGOZ8FYYOf4tUGEJPHE
+ U6RX3/Xr6OO/U9F2FqQYaCpIeGRXCbfF8k8cJ54Z32wovFHRXkWBPuSDrCwAsxc1
+ d01ELA==
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com
+ [209.85.160.199])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjtuhs965-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 07:12:32 +0000 (GMT)
-Received: by mail-qt1-f200.google.com with SMTP id
- d75a77b69052e-5363b06bcb2so6519651cf.2
- for <qemu-devel@nongnu.org>; Mon, 14 Dec 2026 23:12:31 -0800 (PST)
+ for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 07:14:35 +0000 (GMT)
+Received: by mail-qt1-f199.google.com with SMTP id
+ d75a77b69052e-5602169ed7bso8591921cf.0
+ for <qemu-devel@nongnu.org>; Mon, 14 Dec 2026 23:14:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797318751; x=1797923551; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
+ d=oss.qualcomm.com; s=google; t=1797318875; x=1797923675; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:from:references
+ :cc:to:content-language:subject:user-agent:mime-version:date
  :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=hcBJQcVdlwCHnu7FkTTOtitkAdWBSxG0eMxglK4lzhk=;
- b=XCCk9k+O/r83WD+eWD+Q0MPyXpkSyPrEnX/ppLGcrI6Xc96/IWRZbEOHMQurQDZ1gI
- 4TL/76LX+AVQWAvks+lJtXeamFFrn0IPn4y45EDy+qlOanq7N+qcy+nE7lLXa/1Bvukf
- HFTH/qqH8ofvVH6ZQPk9FPIphk2RFyQQhyNRqk+s6u+iDFP6XcdllhHGoA4r2hDb3+k5
- W9iMBJsnBNSz6ZvRcjnojOdexiOBS0usRfS3gG8tMn7HlCheRZUosysrKm4IbWplUVIq
- 0EkqhvM6eW5RAFCIKGMjnlu5UJLxHc0NOlnLqx9K6c3gmdzWxobD5ypu2Y53o8QglH0w
- TwEA==
+ bh=2jf7Wm69siTj9hxeMXx/56x/08jqSPHrRKKI1CzmPa0=;
+ b=X/B23eqSCdrD2JMGNxhg24Bv3h766mKmtrZutERrCukloc5hu3FuPmoDC+fHOSg4+i
+ r4+HiMgWifj1tzqhMeeGSXUzwOgS7aef1lcuZFBZbBJdP5Fs3AjRDvTo0dofteNWncKl
+ zGNUg2ImFgKwzD09xX7DHzheFwnfp6KLocUgxtYZpf9sCfitpCWsAyayzQC0W/xEN4Da
+ lYysomBoZO1uZ8g9rdNklkW/VhpKgZDoZHuWtcpGr0ManxDsoTWGsPUiBx+5H+xGA2wO
+ hdk+WyiZ8l+5YByXG9SBWIv4K8HmJBtvw9az3SwxeHOVO6rmA1lAlxrMTQpeOrR39h3p
+ lgAQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797318751; x=1797923551;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
+ d=1e100.net; s=20260707; t=1797318875; x=1797923675;
+ h=content-transfer-encoding:content-type:in-reply-to:from:references
+ :cc:to:content-language:subject:user-agent:mime-version:date
  :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=hcBJQcVdlwCHnu7FkTTOtitkAdWBSxG0eMxglK4lzhk=;
- b=tYTGRlGRff2aOYEdIGu8rNc3Z4zTVwC9JlxBJbNg5Pac7a1aXnhCAZjRFj16xVpYRi
- lnOOHPm6FMZPLsolUumMapLxDQk5g9JzgRQfzKXrb5kBo3cB4o0VF9zY9KXc7OmBGbic
- 6IvOu6kaXkk291kfcZo4JuhwxAq8iKpe1ybLuWe9gdUgf4qlcTVqNe2uJ6qTqpUaXYew
- loI7HyCAhCIemIqqhaa3qiWlmmkwSkBx3jSXGXrWj+SEfos5B5Hz6ApWcAxN5Nvn4xAw
- Kd4cNQwnVTFDjMTMqF0Ds89stJqBYxEf57AI7nFaZtXbyjuSdnhS6I2gpfw1MocoBvR4
- Nk8Q==
+ bh=2jf7Wm69siTj9hxeMXx/56x/08jqSPHrRKKI1CzmPa0=;
+ b=HQzu8O2nNjOTW3/FRxuiFIx3/WlVf9tMRE9xCVTxHjawBSkhMCZ2YiaO47qMoTExj2
+ aawgeDK2Y4mItpKZcr50NSaldwJ7UzB0Fzcz0CiAEFb8plJkaOSb6WjlIQIC89w02ziu
+ IsQcOFRKbH1W3sKZFluFMn9ulITSohjhUhKqYKq1s1wpSUOdOCNE5cO4/ZkLhxs83bbw
+ MDdAJrYOUF0/7hQfI7/TLq1bmhGEgKgDI6ofqMOJjF3beh2XpqGEkDNv3hINKBPvghbz
+ YpgmB4Jh/FLr2wGFM7FcBEcKl6scw8OpjtPGLbcBZ90PgmMMKxjltV3HFDmYvG3Ypqiz
+ d6uA==
 X-Forwarded-Encrypted: i=1;
- AL+hErEb6IKTF4X+4rtFLtjH6LlTB7bRWbSayozSyT51c9XdgPtesVDERYbFyuYD3GbfXWIIwLzBzMiD8ruc@nongnu.org
-X-Gm-Message-State: APuU4Z+eavmigyfyu/rap9uiSUzw6M8i6jhTrcdSghSdV7iLATNXdsi5
- 0fqG0FATHD4o1ooDwsN1FzlwRVkTDkaOp4iGnZZah938Cik4nJVU5zA5K0Ou4XXeyCAJqWjEf8o
- 82xUUZXryzWNYkkcFs/Vqprg77+Kjn/3dd0h883nVJB2KHWjZTYuM4ux6YA==
-X-Gm-Gg: AZFdTZfMPxZxLXEhDACs6MPIzMa8RWNbX0AGud9kG8Dkoy2DNU4Sho+DWXlq0XWHvpD
- +Z7BAIK/luEgUKZkEc5XDNMZPCLXP4RbINBlgNBCEGuLmp9LKngydxLrHvkW3rqUaOlDJnlcdTA
- gHqc8h+KykXdfq5a1LlzGNoaZ+fZeo/Va2X17sG57cChHJN18d/UuOFX+bXnjNw/bDouDIwgmTr
- 3ZaI+wKIGFmdXFvfvAbET3uEqLcunEZyDIob7tohMvFW9iPuEIcv2TSfg3a2iKr4KFfqH1lda5d
- JQsejW0FPhE1HDEDFCIReWGD12LP1aSrlSQ12zupf9jmuDSlUgnHnTDSvxa1y/RUkLsUIH7cRQR
- m7Mdx4s1YQGeDzwGNhe3wBUnoveidnwY5xR7ilY5r5+mgM01kcFVg9S1XbhOaCA+CPCL1rvNPMa
- sSyL1cdt1vDhreUI4x4A==
-X-Received: by 2002:a05:622a:1a96:b0:536:5696:165e with SMTP id
- d75a77b69052e-5602fbe73f0mr29247821cf.2.1797318750960; 
- Mon, 14 Dec 2026 23:12:30 -0800 (PST)
-X-Received: by 2002:a05:622a:1a96:b0:536:5696:165e with SMTP id
- d75a77b69052e-5602fbe73f0mr29247551cf.2.1797318750351; 
- Mon, 14 Dec 2026 23:12:30 -0800 (PST)
+ AL+hErFMkguN7fZJHnAy9WkX8KUSefK8mbAKYm/mCFzDwT2yNhrZJioozAUD3nUlnzvSFHKXzsxmH33kKwvF@nongnu.org
+X-Gm-Message-State: APuU4Z/aimHGbWryNLckji3/mB26J49ShhabwhKxaMtcY2lPmg4Z/Dmk
+ 0fvvfBkHt+9lk0HzxtQNlAJ9min1ltHJLajaSa7SybCyOOIXRWP3Hc2VB0lAWdPh+2Yi/QLTmE2
+ pgFWs37g5rZ0bmJms8iW1dOZd1nJ6mo1rHqwKkW5cNs9Nor1ttrs1SDSh2CDmUi6rAEa3
+X-Gm-Gg: AZFdTZf+/Ts65mFaHgWDi/+m0unx8y5MAfyc9NPEIHfjXse2U419he0CUEmDqQRAvlz
+ eKXHzUc+ZTaPrPnz+eZA5ZW+GvJQ3MIoPNVyK2MUtj3Sca4uFPgHwtVqhZ5mWsJDUGcFQvaQwj9
+ um42i3PT6vnfkbEwAAYE0SlY1g1Kds7rlFRkMTFAFsA1uuTeH1sYuVFFeoYa+/fXNiu31GtD3zw
+ WZwZT3TcV45IFSPQE5g2r2Un6LakJXsTrYR66VJznj+PFytR4UeFb+PD91MC710S5PGzr/yts8d
+ rh4fDw/c2nVfcgrc994BHx2Nx5MzQ4yJXyk0Qbu29STTeu7Nq4NMhA5DSnaGJYz60A7KJH776ln
+ uDuxQWeJa+3/O9l4Wa/UaI46otR7SMOsAL/r28miS8e+1p39Lxm+mibJCSXVzd6fKG5T7cdAD3c
+ mxo00A5paFBuXNfU4kuA==
+X-Received: by 2002:a05:622a:4c0c:b0:560:25c7:f8e with SMTP id
+ d75a77b69052e-5602fde3377mr25458121cf.31.1797318875092; 
+ Mon, 14 Dec 2026 23:14:35 -0800 (PST)
+X-Received: by 2002:a05:622a:4c0c:b0:560:25c7:f8e with SMTP id
+ d75a77b69052e-5602fde3377mr25457821cf.31.1797318874650; 
+ Mon, 14 Dec 2026 23:14:34 -0800 (PST)
 Received: from [192.168.69.207] (pmd666.hd.free.fr. [82.67.153.177])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e95ae5fbc1sm1662563f8f.4.2026.12.14.23.12.29
+ ffacd0b85a97d-4e95f66ccf0sm1560614f8f.59.2026.12.14.23.14.33
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 14 Dec 2026 23:12:29 -0800 (PST)
-Message-ID: <305262d0-f79c-4a28-b925-b74c90935237@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 08:12:28 +0100
+ Mon, 14 Dec 2026 23:14:33 -0800 (PST)
+Message-ID: <a5fb7372-e4e7-4591-84bf-4385e442f04a@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 08:14:33 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 3/9] fpu: Make the tininess detection mode an enum
+Subject: Re: [PATCH v6 4/9] fpu: Add float_tininess_after_formatting
+Content-Language: en-US
 To: Matt Turner <mattst88@gmail.com>, qemu-devel@nongnu.org
 Cc: Richard Henderson <richard.henderson@linaro.org>,
  Helge Deller <deller@gmx.de>, Aurelien Jarno <aurelien@aurel32.net>,
  Peter Maydell <peter.maydell@linaro.org>,
  =?UTF-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
 References: <20261214-alpha-fpcr-status-s-v6-0-01a5c85b22b9@gmail.com>
- <20261214-alpha-fpcr-status-s-v6-3-01a5c85b22b9@gmail.com>
+ <20261214-alpha-fpcr-status-s-v6-4-01a5c85b22b9@gmail.com>
 From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <20261214-alpha-fpcr-status-s-v6-3-01a5c85b22b9@gmail.com>
+In-Reply-To: <20261214-alpha-fpcr-status-s-v6-4-01a5c85b22b9@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAyOCBTYWx0ZWRfXzcqNGz1eWBqz
- EUTPKje/aXiO96fvwPY07j2JT8Ek5wpLJyn04mGj0cY6lAkySI66CCnjKHN+ljBBMVlGp12nFpG
- ZED5t0Zt2wEfgvp0jTQHJT5bHUyUp/c=
-X-Authority-Analysis: v=2.4 cv=ba/+w+PB c=1 sm=1 tr=0 ts=6b20e860 cx=c_pps
- a=JbAStetqSzwMeJznSMzCyw==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAyOCBTYWx0ZWRfX08iIXNkOTqwX
+ xZuX0YdEVxksC9aBlcBsTeYF1PL1mdUHsBtUAGCYNtBjDzkGmx6mfzoc0Wl1GRcae3lcNUYDNLp
+ tzeyzxwEXycckMauUnn5KMPVLGhBpskx/45GEi9avMjc3wWEHLV7/67SzxcXsU/ZAgt2F9KCNhC
+ /DAD54Q32bWgozAJbXTDrNy62ifKJmzJ8/qnuNdmZpLtgQTYtr5ZbwgBKmoiykzQ5/8KwFSLVhy
+ VxLZNWIZzUhO0D8Vff6BILAWboSrg8NWn69mnngYk4rGEpfIDd/IWKJb2o6nEyCX4BiPlVkDcMH
+ PRQwrvEwLnvq/OB/XlpyPq/Vjb5JT8Ii9l1LuPkogSVuXFpf2yegsI7JsLnUQXGHV9ZpEzd9AbZ
+ IaFT8uOug2ekc1B3FYW7mAaOjutJUWaS8c3P3XDN7xn5bSc+jYZMyudbKkr4dpnq9s+5HrN8a2u
+ E8XUWAQ6IWJqC01KHag==
+X-Authority-Analysis: v=2.4 cv=KZ5HIgYD c=1 sm=1 tr=0 ts=6b20e8db cx=c_pps
+ a=WeENfcodrlLV9YRTxbY/uA==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=EUspDBNiAAAA:8 a=pGLkceISAAAA:8 a=5VdcqkKMzFO_cMXTaTQA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=uxP6HrT_eTzRwkO_Te1X:22
-X-Proofpoint-ORIG-GUID: EljGG-zAEXImC7HOEp_7WK0DbGULOBad
-X-Proofpoint-GUID: EljGG-zAEXImC7HOEp_7WK0DbGULOBad
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAyOCBTYWx0ZWRfX2tB82jUOnywH
- Ygst4ulBzUVmygjSIkJ1HoOK5WuD94PhpYu9cP047tOGfN4cOz3jgaUUYBFXTvl2Hl0WhVbGQ0B
- 4ajZPAIUDiraKEUQnh0CZqAEoudtMkQWmmP1IsV5cCpjw+8t9mxBVAY74jIhQvJa7M+1COjWgA0
- dWnm1t5PbL46DPPQjNIRitx6gof4z+TsRtb3Hs/rNkrpE7CeGn76oMRwV2V0uJA4ZDbDFeyVQ/B
- rLNnny3GB/XIzeaBth+GplVni6e7AlpsM4lC6cbG1+xwEl6sY/2aNe4XgIRhVNrI3Fwe7hDIoMk
- hBx7SDsTsyXzQ+HPDYY+U4Qsy/sfyFBE9OSO2E83k/KYxGRPrriRQcWuZUUW76aRv5oyAxsU9oO
- ABIaGl2sfs+IcjfcbfktXs20yWdZAPIBKmaWcscfHzMQ9/4KDdAH9cA8QBCR0itZrWXDf7tIknu
- SlxiekyTsQmcOo52QiQ==
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=D3MH3XFiM--gdweqJrQA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=kacYvNCVWA4VmyqE58fU:22
+X-Proofpoint-ORIG-GUID: 9d2bdobMFo6GFtmVtzurm1O5AjtYS0at
+X-Proofpoint-GUID: 9d2bdobMFo6GFtmVtzurm1O5AjtYS0at
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAyOCBTYWx0ZWRfXyJDWc4e+HqA8
+ faY9iU+bRcZJy5yRN89VJTpB1oPHQRXN0pN460rVE7MgWt1YqWjeklLSO/9NxZa9tsFQcEbh05J
+ EHQa5ymt4pp1z97GG16WBk0IDbA8MwE=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 adultscore=0 lowpriorityscore=0 phishscore=0 malwarescore=0
- priorityscore=1501 suspectscore=0 bulkscore=0 spamscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150028
-Received-SPF: pass client-ip=205.220.168.131;
- envelope-from=philmd@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
+ suspectscore=0 clxscore=1015 malwarescore=0 spamscore=0 adultscore=0
+ bulkscore=0 priorityscore=1501 lowpriorityscore=0 phishscore=0
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612150028
+Received-SPF: pass client-ip=205.220.180.131;
+ envelope-from=philmd@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
@@ -164,50 +165,58 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 15/12/26 05:36, Matt Turner wrote:
-> Turn float_tininess_after_rounding and float_tininess_before_rounding
-> into a FloatTininess enum
-
-I'd keep that for the next patch:
-
-'''
-, and the tininess_before_rounding flag in
-> float_status into a two-bit field, so that a third mode can be added.
-'''
-
-Otherwise,
-
-Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
-
-> After rounding stays the zero value, so a target that never sets the
-> mode keeps getting it.
+> Alpha detects underflow from the result it delivers in the destination
+> format: a result is tiny only if it is not normal. IEEE 754 tininess
+> after rounding instead rounds as if the exponent range were unbounded.
+> The two disagree about a result that rounds up to the smallest normal,
+> such as
 > 
-> No functional change.
+>    0x4p-1024 / 0x1.0000000000001p+0 in FE_UPWARD = 0x4p-1024
+> 
+> which is tiny after rounding but not after formatting.
+> 
+> Add float_tininess_after_formatting, which decides tininess from the
+> rounded, denormalized result in partsN(uncanon_normal). With
+> flush_to_zero and float_ftz_after_rounding, only a result delivered
+> below the smallest normal is flushed.
+> 
+> floatx80 keeps treating anything but before rounding as after rounding.
+> No target that uses floatx80 needs the new mode.
 > 
 > Signed-off-by: Matt Turner <mattst88@gmail.com>
 > ---
->   fpu/softfloat-specialize.c.inc  |  2 +-
->   include/fpu/softfloat-helpers.h |  5 +++--
->   include/fpu/softfloat-types.h   | 13 +++++++------
->   3 files changed, 11 insertions(+), 9 deletions(-)
+>   fpu/softfloat-parts.c.inc      | 7 ++++++-
+>   fpu/softfloat-specialize.c.inc | 5 +++++
+>   include/fpu/softfloat-types.h  | 8 ++++++++
+>   3 files changed, 19 insertions(+), 1 deletion(-)
 
 
-> -#define float_tininess_after_rounding  false
-> -#define float_tininess_before_rounding true
-> +typedef enum __attribute__((__packed__)) {
-> +    float_tininess_after_rounding,
-> +    float_tininess_before_rounding,
-> +} FloatTininess;
+> diff --git a/include/fpu/softfloat-types.h b/include/fpu/softfloat-types.h
+> index c63a92b0ac..63f882439a 100644
+> --- a/include/fpu/softfloat-types.h
+> +++ b/include/fpu/softfloat-types.h
+> @@ -128,10 +128,18 @@ typedef uint8_t float8_e5m2;
+>   
+>   /*
+>    * Software IEC/IEEE floating-point underflow tininess-detection mode.
+> + *
+> + * float_tininess_after_formatting considers a result tiny only if,
+> + * rounded to the destination format, it is below the smallest normal
+> + * number. After rounding instead rounds as if the exponent range were
+> + * unbounded. The two differ for a result that rounds up to the smallest
+> + * normal number.
+> + * floatx80 treats float_tininess_after_formatting as after rounding.
+>    */
+>   typedef enum __attribute__((__packed__)) {
+>       float_tininess_after_rounding,
+>       float_tininess_before_rounding,
+> +    float_tininess_after_formatting,
 
+Widen float_status::tininess in this patch.
 
-> @@ -427,7 +428,7 @@ typedef struct float_status {
->        * Items that, in general, will be set at cpu realization because
->        * the behaviour is baked into the specific hardware implementation.
->        */
-> -    bool tininess_before_rounding : 1;
-> +    FloatTininess tininess : 2;
->       /* do we detect and flush denormal results before or after rounding? */
->       bool ftz_before_rounding : 1;
->       FloatSNaNRule float_snan_rule : 2;
-> 
+Maybe mention /* One float_status entry unused */
 
+>   } FloatTininess;
+
+Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 
