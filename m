@@ -1,81 +1,81 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F2FB606A31D
-	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 19:41:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52773606A322
+	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 19:42:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=WKFz5fAV
+	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=Q48gPWNT
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdYNK-0006Gw-7W; Tue, 15 Dec 2026 14:39:50 -0500
+	id 1xdYNM-0006ID-5I; Tue, 15 Dec 2026 14:39:52 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
- id 1xdYNE-0006Ar-E9
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 14:39:44 -0500
-Received: from mail-oi1-x231.google.com ([2607:f8b0:4864:20::231])
+ id 1xdYNH-0006Dy-Lv
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 14:39:47 -0500
+Received: from mail-oi1-x22e.google.com ([2607:f8b0:4864:20::22e])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
- id 1xdYNA-0007pT-VV
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 14:39:44 -0500
-Received: by mail-oi1-x231.google.com with SMTP id
- 5614622812f47-57297329b3eso688226b6e.0
- for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 11:39:40 -0800 (PST)
+ id 1xdYNE-0007qt-1Q
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 14:39:47 -0500
+Received: by mail-oi1-x22e.google.com with SMTP id
+ 5614622812f47-5722bc8ddc5so422109b6e.2
+ for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 11:39:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=tenstorrent.com; s=google; t=1797363580; x=1797968380; darn=nongnu.org;
+ d=tenstorrent.com; s=google; t=1797363583; x=1797968383; darn=nongnu.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=0uQO7MdsRMPizMb9oOtGUve+USEIm+Gu5AbDWaXvI6c=;
- b=WKFz5fAVfEQQSYJJCclGdhlltW4CDAB17azg4MKCNg6OrCyk0RWTlhKO8lOZi3beQo
- hXF0wwPpZ4ng3eZ+ZHNMV6dBJ0z/Zae2UWcDZZbJfkv9JYGgZUFMRZis/Mu0PNXFH1y/
- jksCMMYJeS6FvHwY/4pWlxE7g5NdzVvtfAK5Cu9MYbs6sP2hDMpPxD7jLBC5RnEXrkLN
- 3gRxQLS5Voe9K7zCjdS9HGxZO851limHt9f8hzmCC+g4HJcw8cQEylEjIRFIPN0qObnf
- E6ojHk5fUCp3oQgDin8iQJGCS9XBRgQ30JMDGnDcJ8Y9f/tVNvuTtdUkIwj0UZKzSgYL
- kweg==
+ bh=rRmjNsJagQnnMPa1xwX6AiaWrPBzlOk6BDkdWNjTToI=;
+ b=Q48gPWNTf3jUUNd80bqQNvWYqv7ZGbTLjMz7nXle1MmfGQFP83bio2Ml7rh44Nblkm
+ 0pbOiMfdswkijwl/0Mt0lQgSE8LhYuO6QRmyCoAWNssauZLUiDYhIddwDD3eF/e4hnA5
+ 8byByNeuEfPnKgFRamAUZf1MfSgTmCzaf/fijCgSaLiNCXITY+EkHgG9c6iL2T8lNMur
+ 7F+CSi+gbWQj2apx536K1JfYTfvpNKhBcojjeY0MINRFVjxknI+IXVvZsOpbrD2ccX0A
+ 9Xs0cSUbHwreEJo5zvRaDZ12Ksjh0H+FKxsT2YLjlZZeIPUqm8V3d5+t+ZQjuaHz7ugP
+ DjVw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797363580; x=1797968380;
+ d=1e100.net; s=20260707; t=1797363583; x=1797968383;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=0uQO7MdsRMPizMb9oOtGUve+USEIm+Gu5AbDWaXvI6c=;
- b=xf3YHx2JrGi+VPeCiu1pxcjaSfleijduq4gKd3TqqyY4jWzRX4NjN11L/CH/Nmu0ir
- 7VIH1refpYH4ekiVEMJfEgjRBP2w0vwge+zklCrxeUC492B38vsH8Vyg5Pu4SZrMVz7N
- r3oDVzApYhp8aKLDmDnMcz4zOViU9me2VJE7pbVY4kYsuEAsm0aOnrxiyfufZ9ncIoUD
- A+Pgoh3+8Xub//X1fhVL5EAOF5/3iswfvc/V3wcAotMPXm54mYTJw8XC8e8LnivY+kEO
- +Z4ig4vz1GuaQMj9lLY5CXUmAahITX7p6EO7tcSw21ljQO5Opde4ccm4xzYjgqzA/ync
- r3Hw==
-X-Gm-Message-State: AB4q+uFIQvcg3XBBcYOGzOZZ3CkXTuje5T8tiGoXdGeyeSULY0eBZfz8
- +OfPqp3fu3sobiQPWDzjyvweGN1i54Ew5X9jy+T8ypVrfXvcrv23OmZhc/PkS7IbjuP0Mpl/ZCF
- Jr3jHLIs=
-X-Gm-Gg: AZFdTZf+DoM+xPicRwn8EUH99vzL7YC9q57jsZ1RQLXzVaIDT5a1IuWdK4D/fmb7NTy
- ITLAbg7StlYARKGCHd4AM4QlhcNqqpcG6uTmOe1NDmLe9XxoYZmks4WAxAKdNLDt8IuUzGcbM2W
- r6BGMwBLLmnQyugrbQyNh+BOIObamKU0hASPJGZ4nOA99ah0tXvz1DIQXXjtteWXoZzCIh7S1vo
- kZkyTn5QxoJ6NZg8JTJt2xXiEj3KYfdu0HajrGO+tqo8AuN/VcuRx8dVFYt5TM4G0mXOYY1wgGP
- PmGId1M1rkhCrDN7Blg3Urvx5uj3ye7B/y1NXjQIGCCvWi5HFKubAIqoQY6B0Q48uzKf6VzW9ws
- AlvK1q/VtcxaKPzOTmx2+tT4WDMQrwz6mANFvYpTnFc1VGfjY1pMdZuiUBTQseaf/SDIPRnl88i
- AXv1cgr4utvsPCxXkwpc71KFaKTBjFO18527HnE66XIAhmIip8KB0X4wEkQptU5VvSq89idrOrv
- sc/ZUXbjRTwIOHxmjyjDZfaEBX2ydKzUE8jYxDoOK7M0d82sm+jMbYOQNzzNFNs2Xydkho3D3q4
- YCcGRyTr7ou5rNA4ODnHCSulrCeAgSncrOFBJ4VqLmC4dM9Tc/FkqmroTChK/fwZUdxnryZNtRc
- raI4=
-X-Received: by 2002:a05:6808:4f07:b0:579:f58e:bf8d with SMTP id
- 5614622812f47-581e57f0557mr719758b6e.20.1797363579761; 
- Tue, 15 Dec 2026 11:39:39 -0800 (PST)
+ bh=rRmjNsJagQnnMPa1xwX6AiaWrPBzlOk6BDkdWNjTToI=;
+ b=tnuUhI8rFW/Ps0/+Phmf9eel/orUhGtE87Q85vOZlvhlHh/ss7Xz0sG5LJMa4h+SmC
+ dquEPf7Nf1QLloKdAG755LXYsPp+65ECm460Y8P3kkn5m/jIisFXZjKiORJ5/YAx5G+j
+ SloIgnWJ82AaVHdYWCBBZcy4WCOEzZYF0KBgvn94tpO0Iwfe5LFQ343GGT3GXqG+TJRt
+ 9u6LVzcLfEuEYIypcJqLeY0HBYe/RW+fJGYLMDAqnEu5ubNkuEw781hyuMh57SnIpLwi
+ /J7fNleoGrIO+uQdkFKiNW9OFVNP4JSVXpwSPIy0FFnAzc96nQm9H9/QUE1BCx40bskc
+ iWvg==
+X-Gm-Message-State: AB4q+uHFKhRZ+E690Sbt+3B+Wq8oKECq97abF2U1ts7FG8/zRjAzXG/L
+ TLs71tgDOiKuaI1oyQspbjHxoEOnaMxppE81PWxy+abn/0DhL/XR4VD1LHtGJrEUHbs=
+X-Gm-Gg: AZFdTZde4dEfGtRlbCOAZ6Vfi90k3M55rSyAgu+UBZedQ92dDTirqM5+YQ6hll3X3c9
+ qPLrbsyFSEhkWgG+0/TGOJhrwEMTFRax8MRUb+xlNREWVj5Z4Mz8wbrsocM5hjJOTtVvIxOaSCs
+ ToMU/KF5+bg42CHnD4JO9AJ7gnKd3HfETxfNhd8RZTnBIKrz5Z7OMkgeTATzZ4IApgvtvcxQnWj
+ +p2J/+vuX8Eahjw0ZcM5vM5fGUd2IGeOiJjK6HWSNsnIUAy7J0aNWYedbKif1HkfiMZ/6OmkKQd
+ B3dy/WOidioDDQ9+iiA4ZNPbonQvw+e5yKy9FBiEzNAKyW8KVZ8L7VTpIWATKQUHX3kfmibG4U3
+ WQVS7TOl3dwVuHbOmlIInK+ci82aZzQgFI3/udvKxKkGbYEQ2ZgMclSYENJ1bAt4r4/DPHIYGre
+ LU2wbS/W11Hp3LFhfJdOCKYYgKtDm9VuT/cKS6G0Fs0V905WXDK1N7AtYyFOG/RTIyaJDSYIGj4
+ 2nuWNu7CEUxipFqw+yESR1bOOHPoiiMu5AW2WFin62ZC5r04lTBa7gL+NM8egYPCDTD7kTw/HZj
+ Eqgxz3SwCkp8tn97ULge/Rbqy86pvgNXUNC107Tj7+tvI9aXislB1/r0FsWyZwJdX9iMVEeoraT
+ Rv/o=
+X-Received: by 2002:a05:6808:6d92:b0:57f:b88:3976 with SMTP id
+ 5614622812f47-581d956c76cmr758571b6e.5.1797363582800; 
+ Tue, 15 Dec 2026 11:39:42 -0800 (PST)
 Received: from [10.200.24.109] ([12.55.13.134])
  by smtp.gmail.com with ESMTPSA id
- 5614622812f47-58043a11495sm2006273b6e.1.2026.12.15.11.39.39
+ 5614622812f47-58043a11495sm2006273b6e.1.2026.12.15.11.39.41
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 11:39:39 -0800 (PST)
+ Tue, 15 Dec 2026 11:39:42 -0800 (PST)
 From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
-Date: Tue, 15 Dec 2026 13:39:27 -0600
-Subject: [PATCH 06/17] hw/pci-host/designware: Implement device reset
+Date: Tue, 15 Dec 2026 13:39:31 -0600
+Subject: [PATCH 10/17] hw/pci-host/designware: Add support for larger than
+ 4G windows
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-asrinivasan-designware_pcie_fixes-v1-6-835d3802030d@oss.tenstorrent.com>
+Message-Id: <20261215-asrinivasan-designware_pcie_fixes-v1-10-835d3802030d@oss.tenstorrent.com>
 References: <20261215-asrinivasan-designware_pcie_fixes-v1-0-835d3802030d@oss.tenstorrent.com>
 In-Reply-To: <20261215-asrinivasan-designware_pcie_fixes-v1-0-835d3802030d@oss.tenstorrent.com>
 To: qemu-devel@nongnu.org
@@ -84,14 +84,14 @@ Cc: Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org,
  "Michael S. Tsirkin" <mst@redhat.com>, 
  Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
 X-Mailer: b4 0.15.1
-Received-SPF: pass client-ip=2607:f8b0:4864:20::231;
- envelope-from=asrinivasan@tenstorrent.com; helo=mail-oi1-x231.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::22e;
+ envelope-from=asrinivasan@tenstorrent.com; helo=mail-oi1-x22e.google.com
 X-Spam_score_int: -19
 X-Spam_score: -2.0
 X-Spam_bar: --
 X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_NONE=-0.0001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -110,111 +110,164 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Bernhard Beschow <shentey@gmail.com>
+The Designware PCIe controller model can currently support windows of
+max size 4G, because it models only a 32-bit limit register. In newer
+versions of the IP, software can set the INCREASE_REGION_SIZE bit in the
+CR1 register to indicate that it wants a 64-bit sized window, and makes
+use of a new UPPER_LIMIT register to configure the upper 32 bits of the
+window size.
 
-Fixes the memory mapping to be cleared during reset, like real hardware would
-do.
+In these cases, the IP is configured with a property
+CX_ATU_MAX_REGION_SIZE to indicate the max window size possible. Add a
+qdev property atu-addr-bits that models log2(CX_ATU_MAX_REGION_SIZE),
+and use this and the UPPER_LIMIT register to allow configuration of
+windows larger than 4G in size.
 
-Signed-off-by: Bernhard Beschow <shentey@gmail.com>
-Co-authored-by: Joel Stanley <joel@jms.id.au>
-Signed-off-by: Joel Stanley <joel@jms.id.au>
-Co-authored-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+Since this commit changes the size of the limit register tracked in
+VMState, the id version of the VMState is updated to 2.
+
 Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
 ---
- hw/pci-host/designware.c | 44 ++++++++++++++++++++++++++++++++++----------
- 1 file changed, 34 insertions(+), 10 deletions(-)
+ hw/pci-host/designware.c         | 47 ++++++++++++++++++++++++++++++----------
+ include/hw/pci-host/designware.h |  5 ++++-
+ 2 files changed, 40 insertions(+), 12 deletions(-)
 
 diff --git a/hw/pci-host/designware.c b/hw/pci-host/designware.c
-index 054cb48ce9..06feec2e8e 100644
+index 18b52f1bb3..4326443716 100644
 --- a/hw/pci-host/designware.c
 +++ b/hw/pci-host/designware.c
-@@ -454,10 +454,6 @@ static void designware_pcie_root_realize(PCIDevice *dev, Error **errp)
+@@ -51,12 +51,14 @@
+ #define DESIGNWARE_PCIE_ATU_TYPE_CFG0              0x4
+ #define DESIGNWARE_PCIE_ATU_TYPE_CFG1              0x5
+ #define DESIGNWARE_PCIE_ATU_TYPE_MASK              0x1f
++#define DESIGNWARE_PCIE_ATU_INCREASE_REGION_SIZE   BIT(13)
+ #define DESIGNWARE_PCIE_ATU_CR2                    0x908
+ #define DESIGNWARE_PCIE_ATU_ENABLE                 BIT(31)
+ #define DESIGNWARE_PCIE_ATU_LOWER_BASE             0x90C
+ #define DESIGNWARE_PCIE_ATU_UPPER_BASE             0x910
+ #define DESIGNWARE_PCIE_ATU_LIMIT                  0x914
+ #define DESIGNWARE_PCIE_ATU_LOWER_TARGET           0x918
++#define DESIGNWARE_PCIE_ATU_UPPER_LIMIT            0x924
+ #define DESIGNWARE_PCIE_ATU_BUS(x)                 (((x) >> 24) & 0xff)
+ #define DESIGNWARE_PCIE_ATU_DEVFN(x)               (((x) >> 16) & 0xff)
+ #define DESIGNWARE_PCIE_ATU_UPPER_TARGET           0x91C
+@@ -213,7 +215,10 @@ designware_pcie_root_config_read(PCIDevice *d, uint32_t address, int len)
+         break;
  
-         viewport = &root->viewports[DESIGNWARE_PCIE_VIEWPORT_INBOUND][i];
-         viewport->inbound = true;
--        viewport->base    = 0x0000000000000000ULL;
--        viewport->target  = 0x0000000000000000ULL;
--        viewport->limit   = UINT32_MAX;
--        viewport->cr[0]   = DESIGNWARE_PCIE_ATU_TYPE_MEM;
+     case DESIGNWARE_PCIE_ATU_LIMIT:
+-        val = viewport->limit;
++    case DESIGNWARE_PCIE_ATU_UPPER_LIMIT:
++        val = extract64(viewport->limit,
++                        address == DESIGNWARE_PCIE_ATU_LIMIT ? 0 : 32,
++                        32);
+         break;
  
-         source      = &host->pci.address_space_root;
-         destination = host_mem;
-@@ -478,10 +474,6 @@ static void designware_pcie_root_realize(PCIDevice *dev, Error **errp)
-         viewport = &root->viewports[DESIGNWARE_PCIE_VIEWPORT_OUTBOUND][i];
-         viewport->root    = root;
-         viewport->inbound = false;
--        viewport->base    = 0x0000000000000000ULL;
--        viewport->target  = 0x0000000000000000ULL;
--        viewport->limit   = UINT32_MAX;
--        viewport->cr[0]   = DESIGNWARE_PCIE_ATU_TYPE_MEM;
- 
-         destination = &host->pci.memory;
-         direction   = "Outbound";
-@@ -528,14 +520,45 @@ static void designware_pcie_root_realize(PCIDevice *dev, Error **errp)
-     memory_region_init_io(&root->msi.iomem, OBJECT(root),
-                           &designware_pci_host_msi_ops,
-                           root, "pcie-msi", 0x4);
-+    memory_region_add_subregion(address_space, dummy_offset, &root->msi.iomem);
-+}
-+
-+static void designware_pcie_root_reset_hold(Object *obj, ResetType type)
-+{
-+    DeviceState *dev = DEVICE(obj);
-+    DesignwarePCIERoot *root = DESIGNWARE_PCIE_ROOT(dev);
+     case DESIGNWARE_PCIE_ATU_CR1:
+@@ -283,16 +288,23 @@ static const MemoryRegionOps designware_pci_host_conf_ops = {
+ static void designware_pcie_update_viewport(DesignwarePCIERoot *root,
+                                             DesignwarePCIEViewport *viewport)
+ {
 +    DesignwarePCIEHost *host = designware_pcie_root_to_host(root);
-+    DesignwarePCIEViewport *viewport;
+     const uint64_t target = viewport->target;
+     const uint64_t base   = viewport->base;
+-    const uint64_t limit_upper = base & ~MAKE_64BIT_MASK(0, 32);
+-    const uint64_t limit_lower = viewport->limit;
+-    const uint64_t limit  = limit_upper | limit_lower;
+-    const uint64_t size   = limit - base + 1;
+-    const bool enabled    = viewport->cr[1] & DESIGNWARE_PCIE_ATU_ENABLE;
+-
++    const bool enabled = viewport->cr[1] & DESIGNWARE_PCIE_ATU_ENABLE;
++    uint64_t limit_lower, limit_upper, limit, size;
+     MemoryRegion *current, *other[2];
+ 
++    if (viewport->cr[0] & DESIGNWARE_PCIE_ATU_INCREASE_REGION_SIZE) {
++        limit_upper = base & ~MAKE_64BIT_MASK(0, host->atu_addr_bits);
++        limit_lower = viewport->limit;
++    } else {
++        limit_upper = base & ~MAKE_64BIT_MASK(0, 32);
++        limit_lower = viewport->limit & MAKE_64BIT_MASK(0, 32);
++    }
++    limit  = limit_upper | limit_lower;
++    size   = limit - base + 1;
 +
-+    pci_bridge_reset(dev);
+     switch (viewport->cr[0] & DESIGNWARE_PCIE_ATU_TYPE_MASK) {
+     case DESIGNWARE_PCIE_ATU_TYPE_IO:
+         if (viewport->inbound) {
+@@ -396,7 +408,14 @@ static void designware_pcie_root_config_write(PCIDevice *d, uint32_t address,
+         break;
+ 
+     case DESIGNWARE_PCIE_ATU_LIMIT:
+-        viewport->limit = val;
++        viewport->limit = deposit64(viewport->limit, 0, 32, val);
++        break;
 +
-+    for (int i = 0; i < ARRAY_SIZE(root->viewports); i++) {
-+        for (int j = 0; j < DESIGNWARE_PCIE_NUM_VIEWPORTS; j++) {
-+            viewport = &root->viewports[i][j];
-+
-+            viewport->base    = 0x0000000000000000ULL;
-+            viewport->target  = 0x0000000000000000ULL;
-+            viewport->limit   = UINT32_MAX;
-+            viewport->cr[0]   = DESIGNWARE_PCIE_ATU_TYPE_MEM;
-+            viewport->cr[1]   = 0;
-+
-+            designware_pcie_update_viewport(root, viewport);
-+        }
++    case DESIGNWARE_PCIE_ATU_UPPER_LIMIT:
++        /* Hardware automatically zeros bits > (atu_addr_bits - 32) */
++        val &= host->atu_addr_bits > 32 ?
++               MAKE_64BIT_MASK(0, host->atu_addr_bits - 32) : 0;
++        viewport->limit = deposit64(viewport->limit, 32, 32, val);
+         break;
+ 
+     case DESIGNWARE_PCIE_ATU_CR1:
+@@ -610,12 +629,12 @@ static const VMStateDescription vmstate_designware_pcie_msi = {
+ 
+ static const VMStateDescription vmstate_designware_pcie_viewport = {
+     .name = "designware-pcie-viewport",
+-    .version_id = 1,
+-    .minimum_version_id = 1,
++    .version_id = 2,
++    .minimum_version_id = 2,
+     .fields = (const VMStateField[]) {
+         VMSTATE_UINT64(base, DesignwarePCIEViewport),
+         VMSTATE_UINT64(target, DesignwarePCIEViewport),
+-        VMSTATE_UINT32(limit, DesignwarePCIEViewport),
++        VMSTATE_UINT64(limit, DesignwarePCIEViewport),
+         VMSTATE_UINT32_ARRAY(cr, DesignwarePCIEViewport, 2),
+         VMSTATE_END_OF_LIST()
+     }
+@@ -729,6 +748,11 @@ static void designware_pcie_host_realize(DeviceState *dev, Error **errp)
+     SysBusDevice *sbd = SYS_BUS_DEVICE(dev);
+     size_t i;
+ 
++    if (s->atu_addr_bits < 32 || s->atu_addr_bits > 63) {
++        error_setg(errp, "atu-addr-bits must be between 32 and 63");
++        return;
 +    }
 +
-     /*
-      * We initially place MSI interrupt I/O region at address 0 and
-      * disable it. It'll be later moved to correct offset and enabled
-      * in designware_pcie_root_update_msi_mapping() as a part of
-      * initialization done by guest OS
-      */
--    memory_region_add_subregion(address_space, dummy_offset, &root->msi.iomem);
-+    memory_region_set_address(&root->msi.iomem, 0);
-     memory_region_set_enabled(&root->msi.iomem, false);
-+    root->msi.base = 0;
-+    root->msi.intr[0].enable = 0;
-+    root->msi.intr[0].mask = 0;
-+    root->msi.intr[0].status = 0;
-+    qemu_set_irq(host->pci.msi, 0);
- }
+     for (i = 0; i < ARRAY_SIZE(s->pci.irqs); i++) {
+         sysbus_init_irq(sbd, &s->pci.irqs[i]);
+     }
+@@ -799,6 +823,7 @@ static const VMStateDescription vmstate_designware_pcie_host = {
  
- static void designware_pcie_set_irq(void *opaque, int irq_num, int level)
-@@ -620,6 +643,7 @@ static void designware_pcie_root_class_init(ObjectClass *klass,
- {
-     PCIDeviceClass *k = PCI_DEVICE_CLASS(klass);
-     DeviceClass *dc = DEVICE_CLASS(klass);
-+    ResettableClass *rc = RESETTABLE_CLASS(klass);
+ static const Property designware_pcie_host_properties[] = {
+     DEFINE_PROP_UINT32("version", DesignwarePCIEHost, version, 0),
++    DEFINE_PROP_UINT8("atu-addr-bits", DesignwarePCIEHost, atu_addr_bits, 32),
+ };
  
-     k->vendor_id = PCI_VENDOR_ID_SYNOPSYS;
-     k->device_id = 0xABCD;
-@@ -629,8 +653,8 @@ static void designware_pcie_root_class_init(ObjectClass *klass,
-     k->realize = designware_pcie_root_realize;
-     k->config_read = designware_pcie_root_config_read;
-     k->config_write = designware_pcie_root_config_write;
-+    rc->phases.hold = designware_pcie_root_reset_hold;
+ static void designware_pcie_host_class_init(ObjectClass *klass,
+diff --git a/include/hw/pci-host/designware.h b/include/hw/pci-host/designware.h
+index 1ebea74d67..472a903f2b 100644
+--- a/include/hw/pci-host/designware.h
++++ b/include/hw/pci-host/designware.h
+@@ -47,7 +47,7 @@ typedef struct DesignwarePCIEViewport {
  
--    device_class_set_legacy_reset(dc, pci_bridge_reset);
-     /*
-      * PCI-facing part of the host bridge, not usable without the
-      * host-facing part, which can't be device_add'ed, yet.
+     uint64_t base;
+     uint64_t target;
+-    uint32_t limit;
++    uint64_t limit;
+     uint32_t cr[2];
+ 
+     bool inbound;
+@@ -101,6 +101,9 @@ struct DesignwarePCIEHost {
+     MemoryRegion mmio;
+ 
+     uint32_t version; /* Designware PCIe IP version number */
++
++    /* log2(CX_ATU_MAX_REGION_SIZE) as configured in the IP */
++    uint8_t atu_addr_bits;
+ };
+ 
+ #endif /* DESIGNWARE_H */
 
 -- 
 2.43.0
