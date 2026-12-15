@@ -1,66 +1,66 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F49E606A31D
-	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 02:36:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59738606A31D
+	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 02:39:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=alistair23.me header.i=@alistair23.me header.a=rsa-sha256 header.s=fm1 header.b=2Odc9HAy;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=aVQ0UTvs
+	dkim=pass (2048-bit key, unprotected) header.d=alistair23.me header.i=@alistair23.me header.a=rsa-sha256 header.s=fm1 header.b=2fHyZjbA;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=1zd4TS7c
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdIOq-0004bJ-Qj; Mon, 14 Dec 2026 21:36:21 -0500
+	id 1xdIRB-0005Bk-Lf; Mon, 14 Dec 2026 21:38:46 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alistair@alistair23.me>)
- id 1xdIOa-0004ZA-Hg
- for qemu-devel@nongnu.org; Mon, 14 Dec 2026 21:36:06 -0500
+ id 1xdIR3-00059a-6d
+ for qemu-devel@nongnu.org; Mon, 14 Dec 2026 21:38:38 -0500
 Received: from fout-b1-smtp.messagingengine.com ([202.12.124.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alistair@alistair23.me>)
- id 1xdIOX-0006Uq-FL
- for qemu-devel@nongnu.org; Mon, 14 Dec 2026 21:36:04 -0500
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
- by mailfout.stl.internal (Postfix) with ESMTP id 3F0FB1D00115
- for <qemu-devel@nongnu.org>; Mon, 14 Dec 2026 21:35:59 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
- by phl-compute-06.internal (MEProxy); Mon, 14 Dec 2026 21:35:59 -0500
+ id 1xdIQw-00025V-Jc
+ for qemu-devel@nongnu.org; Mon, 14 Dec 2026 21:38:36 -0500
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+ by mailfout.stl.internal (Postfix) with ESMTP id B5FBA1D00115
+ for <qemu-devel@nongnu.org>; Mon, 14 Dec 2026 21:38:29 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+ by phl-compute-04.internal (MEProxy); Mon, 14 Dec 2026 21:38:29 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alistair23.me;
  h=cc:cc:content-transfer-encoding:content-type:content-type
  :date:date:from:from:in-reply-to:in-reply-to:message-id
  :mime-version:references:reply-to:subject:subject:to:to; s=fm1;
- t=1797302158; x=1797388558; bh=u1MjPc+L4i4FmIxPbRGnfRD+yeZC8gjZ
- kthRuM4Gt1o=; b=2Odc9HAygge8sqaicBZbnWHqAdGiZcuSQv7BC3mHxLg4QDJO
- pl+ZNpg9aiYQpemulMpe8DEnvJCeX6WJoYxZ0PNXtD1R5vk06wjJB3Xu9UHacsXI
- L6nErbCZ0MzsyrJcLtNnnRKK0RmGFR47+Gw8RR29ZYK8eDf7ymRpaCuSDZ+dDsg4
- XEGnb8OTR88lmOI2ISWzR3DLQcSoaY6OxGMKoKUSQM2hRRAt0qR6lHF+0JChYH9s
- x+FcK8cRx1qF165u1HJPjHNeWhPa9sWIaom7sSJXY8fvj65L9DI8LW4R/ib/w2yX
- Gzmvj5D3YLTy3wrbkv7nDc2gg9AkZ9Lc8EQQCg==
+ t=1797302309; x=1797388709; bh=QmwIEhNNkWJs77tdLon8m8Az3G0D/PXJ
+ vhnUWImOokc=; b=2fHyZjbAcTOh/7amgnFCDlp8e/8x2LtpE32c2KFgcF7fQM7p
+ GB3ExS51Gz7iW5Pw1LjgOhOstgus/86viraLKYyJMOlezT1zM5fftrQ6MPuUo6N1
+ QMSUSN6EePxmyiW7r8TbXVJaJMh4bZEnxt9XT4sgR4egJojYOFQOJ70vUKgw5QW6
+ FWV+KlExLyhyCkLXQdJC/+2OT2mkNelk/U7Y8yUl2puPWLn7LdHuMrBLW+WmrdKS
+ 5KUul33jGmY57Xp3fEvfWK/UbUvwadscUrYv3wL6ClpkYOWvaYEByACaMzJQKIcJ
+ TFkpieBjFBkFF3rIU4cpl4SFYjeIhiypxQNwaA==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
  messagingengine.com; h=cc:cc:content-transfer-encoding
  :content-type:content-type:date:date:feedback-id:feedback-id
  :from:from:in-reply-to:in-reply-to:message-id:mime-version
  :references:reply-to:subject:subject:to:to:x-me-proxy
- :x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797302158; x=
- 1797388558; bh=u1MjPc+L4i4FmIxPbRGnfRD+yeZC8gjZkthRuM4Gt1o=; b=a
- VQ0UTvsCB3cOxPO06VjbuQkwhSZPV52rwA2Wh2yAZwJi6sfqnquOfefmiSWAJejh
- kTLrQdz/lIyK8Bhh/xr06qd863pv6x7FTRb8/FkYb23C5w4n5k8LhOaB0n7i8vsx
- fFSo9tyZqzysEVbid+7qHhc6rvBBQ1XWs6X4nN/mAxgfL5IcSSMgY0wVfiTuC96C
- F6o5meilLbzUmN62UMs3MiNka5OCZcI+Ra6vmb0ssyL/Hy6ytbAK17A86z/ayhJS
- 8VibqqzO1ezjKq/+8cpwtb6TUcQ6D/Mnhm5jwFWSFO/7qmrA3zFIHFU6/CrAdzGe
- NAbZSBsc95acxWK8GuSlw==
+ :x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797302309; x=
+ 1797388709; bh=QmwIEhNNkWJs77tdLon8m8Az3G0D/PXJvhnUWImOokc=; b=1
+ zd4TS7cjZw/Cism+QAJITbjVUP8hLOyaWGHKR2FW3v6Y+fSX/6e8vmlB61aJ3ndg
+ aJHIUa918yM+P14WcFzfyi5oi/KcJHqP07Zx06EGC9Yhl4kPDHx3K+ND6mI3iefu
+ GcicqzbgckkE/7ctM16+ehfyJkToGomCjt1CvRgg8RRxxrovHWOrtoVzc5qoaFAi
+ Vwf5r9/HgR6k32cuoRPtuvOBwF51KsLnFzjglxoPA+8KKmMo1cH9Y7NBVpjz667P
+ 6YKAUH34AMKoOfYgKq0fa8+TD1shCLUPlNTY4VUAxx4J+KoBEZ+6ffPnb/x6kZER
+ gLPAZm1KTlYLC+PYnM3Cg==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
  repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
  action=sign d=alistair23.me a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797302158; d=alistair23.me;
+DKIM2-Signature: i=1; m=1; t=1797302309; d=alistair23.me;
  mf=PGFsaXN0YWlyQGFsaXN0YWlyMjMubWU+;
  rt=PHFlbXUtZGV2ZWxAbm9uZ251Lm9yZz4=;
- s=fm1:rsa-sha256:FWZlh8UTlJxUUqgpSZqIW3ZvvapH9FTJ3LDn2+6N6I50P1r
- ut9/4ACBtRnL6jqQn3TABbIZdEUwp01xv/AHpxM2S2ooj8TNeYcqJ2Rx+kDYFWgR
- QXPiCbH6odyZTyhJ1/wXShKR6EEmr53uep/clk98nbgIZsSvOHV/YmMje+OkQIL0
- rZJWhOn2SkagxRW/OyyqWV9IvLtecMS12ThIWxhBU6QK/QWsQ3K59aHUSKDyi985
- gUy6wWX2Hq4ne0DrexkNbraibZEJbdKwfL5AbLi6QLsnsxvqxXvi3ubnNQSvXiIx
- XSH56WZ7hcw9w4eVWv9+mwaOgckeiDhfBHSjtyw==;
+ s=fm1:rsa-sha256:wBMIEklutT0Cup1idcai9knqrls36yJiJBsIPVF+NhnjYkT
+ Y+SR29u9YsSGIwvdr8EAf5qStiLuPIXem8Dlq8nA92AXbPb4ItPRKQaclMrz+Bwa
+ 8mr5OuawAIR39Etu7SoSZW8mZonagUtWar+SuHKdrPMtWrQgbk6eV3gbtFY3Ycva
+ joRiG1W5sZQrEznYed9f4uCqqlwOath5g8wiz7HXBlpwZ/wuSAhgFaILpZa3aKnP
+ R7eAq459jnOxVEQM4hEHpTf/WeS9kgEGE1M62BFkzboRdim0jFnvFD0UVscM0hUj
+ ho2G01XNVdCJB7PlQS+C0HgUVIv6GWb39cqiKSA==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
  repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
  action=mi-m=1; hc=13;
@@ -68,42 +68,42 @@ X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
  from,in-reply-to,message-id,mime-version,references,subject,to,
  user-agent;
 Message-Instance: m=1;
- h=sha256:vTWyCdb6/n6Xlqc5OJ2T3ucZ5pxLJDxLXgUuFS8jgOs=:u1MjPc+L4i4FmIxPbRGnfRD+yeZC8gjZkthRuM4Gt1o=;
-X-ME-Sender: <xms:jqcgaxo5xIZJwU67gaQaz0GBNP3B5iGpfm-hiKSUA0Ag3HW5E5OLKQ>
- <xme:jqcga9rJulHsc4L0YkMDaSqUccklj1Q5Dqkde-ZruCUpbNy1g16ZOiiTcy0lv5BVN
- xHRSHSK7EFsE86KRRVflTXpkAS6eYrVBabfEPOaaCGv5ss8GxrtGyQh>
-X-ME-Received: <xmr:jqcga01cGOfJcYyq5zaVj-QNl47TavF88_fNhaMCpKb2fYH5wom84FXzpkLLRX22WHyQx8VHdmoJyTlS51RswuuwCaM>
-X-ME-Proxy-Cause: dmFkZTEUW/7wIA0dT3/B0a5OPEhuKT+Xe48zUSN/HayMMgohQy+YHz0q9vKFU9Fl7Y2shG
- OiZ3b8ejNr7jkWH2D7HmXC8BTiITYYz9AHx/hMAES9i/OtoYHR9ESNXF6xRLP8Wy6SxC8l
- GawdJIgNyw+gX0wGgygn51TLmid9YhtJjcPQxSMcd4xPzMv50HBEbTdk2tiWtFm/ZCWDxF
- 0V8D5OCWlGzOyxH2+itfjKKlAKdnYq5CrB00uqIdDk3Xjg+DNaYT3lJCuPZa6OeERY5Xh3
- 7/wF9Lr8DfMBw4xGMX2Mg39lITbdKZGddpPbjVD4H1k7Xq5VKukcQVPbRbXIvKYUhMeDRM
- pjgf7w1FEmML8UP/M52RIMgzQiQ45TArShQbux4NPyktvbI4zOOrvJt+uluNg3L/FUFKiN
- Vrjl9P+6mvvxWkZsrdUoT7BCbUsCCEQxHeNL0M2B/elTBJGyIOUpe0Du/LnIjaZRzqCrL8
- zv/XRRcKBaGqWB3HOn+G1C9UafNMwIUA1YPmf++v3eDNanc3vATHIFRSBONJmwGblhQ5p9
- vvbaG+AehvG7XODVta3lgXbiPVjIk9KyeA/NhI7iW8CjXtS8xIi/yc2l6jTMTCjlZKJ+Q6
- frN4mi1Ad00iRgQMom7Ye7bXkuOO/tJCbVzIXksNO+UQUAm4YzpP4hJpyBtw
-X-ME-Proxy: <xmx:jqcga7F4AAbxfFtUIhmxLeCiFXudg-UnB5Y6YqdFMndZBPmiITSmkg>
- <xmx:jqcga_G5kT7W-mtO2iYUJsLnNeX6tuyhAW2SyxRHeUR4teBeyxiV7A>
- <xmx:jqcga-6R-isv9h3MwcxnF1NTLAHFRUsNM-dLs0ERTvOMzf97riZ3Cg>
- <xmx:jqcga0zLUUvYpsp5v4sVf4glRMf9JuOkWhqfOn4-jORTjOBgkU6D0g>
- <xmx:jqcgawOa4XfATu0_S6tTaAkOOfjL6V8NVZIWqPgHw9C7oFfIoabUQozU>
+ h=sha256:bix2DUwFqW1zbiNDFF4dj3gM8vA3Ug1l7OEl74QHDDU=:QmwIEhNNkWJs77tdLon8m8Az3G0D/PXJvhnUWImOokc=;
+X-ME-Sender: <xms:Jagga0YxdjJI8G1zQuXVyirFkn3l2fccM5XDCRhIMU3Ri8tK06bvcQ>
+ <xme:Jagga5b8CEJxAq4i10__iYxVDK9UO6BienJPbdUyc-blfxNnydEy1LlG8Xr7rv-O6
+ YmjjTXvjb9tCmrhpu0W0mlYn0RU5oi-19Hsp4ksyOpb3HK98lR7BB5b>
+X-ME-Received: <xmr:Jagga1neSEcEuY-VONqWfEkCxGTy-S56T6j5znmVoDV3GrdhFRZRHoDn4Dsa8c0T2JIe6wf2Vs1CGS6Lx8lNepmIIck>
+X-ME-Proxy-Cause: dmFkZTFWJEFWd6mhLFeHZoQVhf6uUhWT5dClxRMpvHfKdEXalsxnVpnkfGR3L2zw//nuIw
+ 7zfCrRDOoBkp4BTdiS8yOulUF19T7PHt4CLLE1A8tPDQGVaE3TWgPeejm2PJapbk9yy29n
+ UYZqMb67VWoCb7C6Hcch9mypBI2WrkqjcPfQSTO5YcYxalwO9n4nFewq2P3JwbJZIA1pIM
+ Dbpc8KK1b9Hu/7B/CMa1ibGXxUVASxmaJe58BtXDGFbihNn2vlObW6G9f0U4kwptAP2iQp
+ Psfo4nhxS9SV9qaWkKBACZKtgA+PFWQEVaR+/v3Ic22xBWaUt/EZpnBLwYTkWvl1oV/tVJ
+ 5SNpPHE3xcUwm0nBAQb2FoZpUVndEyXILaos8YGVnXlXDF2FNKUs4ozTAh8s/sGuuO8XjY
+ +MWwPZXD2rAe/vbKViNhrBnN+fJMh7X6mQJuUuzDrqBb8jvSapLXXmHBKwg/PxuvNjTVEG
+ 5USZteEWqqsgGueTnbMGtATc7oefN4ordt73lmZ7oKmj+qYLzriNgc3f4QXVyktZKveGJK
+ qAgwpNUfcLHGf4bu3IjG84QHLU+qZTpeoLGOrOsv6LlV53TLeNQFjKuuYUeSXojJzyV2b6
+ T4V7yEvSbH16wrGcqB2zW3mxK0nik5fnLA/RMLXbbx2n1El/RtyZ8CU9L+SA
+X-ME-Proxy: <xmx:Jagga82fjtrZArg-kfCAHhhZ8U8SCFabjQxxqpTldbqDqUIaYY5D9Q>
+ <xmx:Jagga92IC8xTi0PYyWi5DKQoGne7Wel6dgJKG8ARSHmO2Mpl3Sc_sw>
+ <xmx:Jagga2q0T0JB18gJj4pFvtUJ2L7N8bKKNdTivoMR5v9VYH_s7jEhwg>
+ <xmx:Jaggaxji3JxZqmAH1vG0dqmduyIgzXaZJSCiy8KZRAHQTEdZDDlNbA>
+ <xmx:Jagga8_uUar7RAOdO0eIwLCoOa4nLynhnLBTj9z8QM08FfdJZ8RRXaqw>
 Feedback-ID: ifd214418:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 14 Dec 2026 21:35:55 -0500 (EST)
-Message-ID: <e82c94eb1da6fe1c4f1f7349f0100c5eb18f9437.camel@alistair23.me>
-Subject: Re: [PATCH v2 09/11] target/riscv/tcg: do not change
- hstatus/htinval/htinst in VS-mode traps
+ 14 Dec 2026 21:38:26 -0500 (EST)
+Message-ID: <6849fa41be641784f3c5eaacad79156ee8634ced.camel@alistair23.me>
+Subject: Re: [PATCH v2 10/11] target/riscv/tcg: check HENVCFG_(ADUE|PBMTE)
+ for HLV and friends
 From: Alistair <alistair@alistair23.me>
 To: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>, 
  qemu-devel@nongnu.org
 Cc: qemu-riscv@nongnu.org, alistair.francis@wdc.com, liwei1518@gmail.com, 
  zhiwei_liu@linux.alibaba.com, chao.liu@processmission.com, Palmer Dabbelt
  <palmer@dabbelt.com>
-Date: Tue, 15 Dec 2026 12:35:53 +1000
-In-Reply-To: <20261214162923.3653-10-daniel.barboza@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 12:38:24 +1000
+In-Reply-To: <20261214162923.3653-11-daniel.barboza@oss.qualcomm.com>
 References: <20261214162923.3653-1-daniel.barboza@oss.qualcomm.com>
- <20261214162923.3653-10-daniel.barboza@oss.qualcomm.com>
+ <20261214162923.3653-11-daniel.barboza@oss.qualcomm.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.62.2 (by Flathub.org) 
@@ -138,149 +138,107 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On Mon, 2026-12-14 at 13:29 -0300, Daniel Henrique Barboza wrote:
-> We can't change hstatus, htinval and htinst in VS-mode traps.=C2=A0 Gate
-> all
-> these changes using (!vsmode_exc).=C2=A0 There's also no need to clear
-> write_gva in the vsmode_exc code path.
+> We're not honoring henvcfg.ADUE and henvcfg.PBMTE when translating
+> hlv,
+> hlvx and hsv.=C2=A0 This happens because our check is filtering for V=3D1
+> and
+> these instructions run with V=3D0.
 >=20
-> The attached testcase for this issue [1] was a little too much this
-> time.=C2=A0 Lots
-> of macros, two trap entries in different modes and so on.=C2=A0 I decided
-> to cave and
-> asked Claude Code to reduce it.
-
-Let's not commit advertisements for specific companies
-
+> Remove the env->virt_enabled flag since, for this case, it will allow
+> these insns to be handled accordingly while not adding any unintended
+> side effects.
 >=20
-> [1] https://gitlab.com/qemu-project/qemu/-/work_items/4951
+> As for the testcase, added this is another case where the bug
+> reproducer
+> [1] was too harsh to reproduce by hand and I used AI to reduce it.
+>=20
+> [1] https://gitlab.com/qemu-project/qemu/-/work_items/4815
 >=20
 > AI-used-for: tests
-> Fixes: 3067553993ae ("target/riscv: Set htval and mtval2 on
-> execptions")
-> Fixes: 8e2aa21b0a0d ("target/riscv: Update [m|h]tinst CSR in
-> riscv_cpu_do_interrupt()")
-> Fixes: 86d0c457396b ("target/riscv: Fixup setting GVA")
-> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4951
+> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4815
+> Fixes: 7a6613da99cc ("target/riscv: Add *envcfg.PBMTE related check
+> in address translation")
 > Signed-off-by: Daniel Henrique Barboza
 > <daniel.barboza@oss.qualcomm.com>
 > ---
 > =C2=A0target/riscv/tcg/cpu_helper.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 12 ++-
-> =C2=A0tests/tcg/riscv64/system/meson.build=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=
-=A0=C2=A0 5 +
-> =C2=A0tests/tcg/riscv64/test-hs-csrs-vs-trap.S | 129
-> +++++++++++++++++++++++
-> =C2=A03 files changed, 142 insertions(+), 4 deletions(-)
-> =C2=A0create mode 100644 tests/tcg/riscv64/test-hs-csrs-vs-trap.S
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0=C2=A0 9 +-
+> =C2=A0tests/tcg/riscv64/system/meson.build=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 =
+|=C2=A0=C2=A0 5 +
+> =C2=A0tests/tcg/riscv64/test-hlv-henvcfg-adue.S | 113
+> ++++++++++++++++++++++
+> =C2=A03 files changed, 126 insertions(+), 1 deletion(-)
+> =C2=A0create mode 100644 tests/tcg/riscv64/test-hlv-henvcfg-adue.S
 >=20
 > diff --git a/target/riscv/tcg/cpu_helper.c
 > b/target/riscv/tcg/cpu_helper.c
-> index 0e9a6daba0..a3af5ecf4d 100644
+> index a3af5ecf4d..12d9835618 100644
 > --- a/target/riscv/tcg/cpu_helper.c
 > +++ b/target/riscv/tcg/cpu_helper.c
-> @@ -2362,7 +2362,6 @@ void riscv_cpu_do_interrupt(CPUState *cs)
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 cause =3D=3D IRQ_VS_EXT)) {
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 cause =3D cause - 1;
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0 }
-> -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0 write_gva =3D false;
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 =
-} else if (env->virt_enabled) {
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0 /* Trap into HS mode, from virt */
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0 riscv_cpu_swap_hypervisor_regs(env);
-> @@ -2378,7 +2377,6 @@ void riscv_cpu_do_interrupt(CPUState *cs)
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0 env->hstatus =3D set_field(env->hstatus, HSTATUS_S=
-PV,
-> false);
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0 htval =3D get_guest_phys_fault_addr(env, async,
-> cause);
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 =
-}
-> -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 env->=
-hstatus =3D set_field(env->hstatus, HSTATUS_GVA,
-> write_gva);
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 }
+> @@ -1214,7 +1214,14 @@ static int get_physical_address(CPURISCVState
+> *env, hwaddr *physical,
+> =C2=A0=C2=A0=C2=A0=C2=A0 bool adue =3D svadu ? env->menvcfg & MENVCFG_ADU=
+E : !svade;
+> =C2=A0=C2=A0=C2=A0=C2=A0 bool svrsw60t59b =3D riscv_cpu_cfg(env)->ext_svr=
+sw60t59b;
 > =C2=A0
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 s =3D env->mstatus;
-> @@ -2393,10 +2391,16 @@ void riscv_cpu_do_interrupt(CPUState *cs)
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 env->scause =3D cause | =
-((target_ulong)async << (sxlen - 1));
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 env->sepc =3D env->pc;
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 env->stval =3D tval;
-> -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 env->htval =3D htval;
-> -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 env->htinst =3D tinst;
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 env->pc =3D (env->stvec =
->> 2 << 2) +
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ((async && (env->stvec & 3) =3D=3D 1) =
-? cause * 4 :
-> 0);
-> +
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 /* A trap into VS-mode can't =
-touch hstatus, htval and
-> htinst.=C2=A0 */
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (!vsmode_exc) {
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 env->=
-htval =3D htval;
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 env->=
-htinst =3D tinst;
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 env->=
-hstatus =3D set_field(env->hstatus, HSTATUS_GVA,
-> write_gva);
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 }
-> +
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 riscv_cpu_set_mode(env, =
-PRV_S, virt);
-> =C2=A0
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 src =3D env->sepc;
+> -=C2=A0=C2=A0=C2=A0 if (first_stage && two_stage && env->virt_enabled) {
+> +=C2=A0=C2=A0=C2=A0 /*
+> +=C2=A0=C2=A0=C2=A0=C2=A0 * We were checking for env->virt_enabled here t=
+oo but that
+> +=C2=A0=C2=A0=C2=A0=C2=A0 * would exclude HLV, HLVX and HSV.=C2=A0 These =
+insns run with
+> +=C2=A0=C2=A0=C2=A0=C2=A0 * V=3D0 but must go through these checks.=C2=A0=
+ Removing the
+> +=C2=A0=C2=A0=C2=A0=C2=A0 * virt_enabled check doesn't add any other case=
+s aside from
+> +=C2=A0=C2=A0=C2=A0=C2=A0 * them so we went for it.
+> +=C2=A0=C2=A0=C2=A0=C2=A0 */
+> +=C2=A0=C2=A0=C2=A0 if (first_stage && two_stage) {
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 pbmte =3D pbmte && (env-=
+>henvcfg & HENVCFG_PBMTE);
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 adue =3D adue && (env->h=
+envcfg & HENVCFG_ADUE);
+> =C2=A0=C2=A0=C2=A0=C2=A0 }
 > diff --git a/tests/tcg/riscv64/system/meson.build
 > b/tests/tcg/riscv64/system/meson.build
-> index c3b9d8a868..0ebd7d6fd3 100644
+> index 0ebd7d6fd3..4570708af4 100644
 > --- a/tests/tcg/riscv64/system/meson.build
 > +++ b/tests/tcg/riscv64/system/meson.build
-> @@ -211,6 +211,11 @@ tests +=3D {
+> @@ -216,6 +216,11 @@ tests +=3D {
 > =C2=A0=C2=A0=C2=A0=C2=A0 'cflags': cflags,
 > =C2=A0=C2=A0=C2=A0=C2=A0 'qemu_args': ['-cpu', 'max', qemu_args],
 > =C2=A0=C2=A0 },
 > +
-> +=C2=A0 'test-hs-csrs-vs-trap.S': {
-> +=C2=A0=C2=A0=C2=A0 'cflags': cflags,
+> +=C2=A0 'test-hlv-henvcfg-adue.S': {
+> +=C2=A0=C2=A0=C2=A0 'cflags': cflags + ['-march=3Drv64gcvh'],
 > +=C2=A0=C2=A0=C2=A0 'qemu_args': ['-cpu', 'max', qemu_args],
 > +=C2=A0 },
 > =C2=A0}
 > =C2=A0
 > =C2=A0if 'qemu-system-riscv64' in emulators
-> diff --git a/tests/tcg/riscv64/test-hs-csrs-vs-trap.S
-> b/tests/tcg/riscv64/test-hs-csrs-vs-trap.S
+> diff --git a/tests/tcg/riscv64/test-hlv-henvcfg-adue.S
+> b/tests/tcg/riscv64/test-hlv-henvcfg-adue.S
 > new file mode 100644
-> index 0000000000..66c0c0690f
+> index 0000000000..14f8b37173
 > --- /dev/null
-> +++ b/tests/tcg/riscv64/test-hs-csrs-vs-trap.S
-> @@ -0,0 +1,129 @@
+> +++ b/tests/tcg/riscv64/test-hlv-henvcfg-adue.S
+> @@ -0,0 +1,113 @@
 > +/*
-> + * Test that a trap taken into VS-mode does not modify hstatus.GVA,
-> htval
-> + * or htinst. These are HS-level state, written only by traps taken
-> into
-> + * HS-mode.
+> + * Test that a HLV instruction executed with V=3D0 honors henvcfg.ADUE
+> for
+> + * its VS-stage translation.
 > + *
-> + * A breakpoint is delegated to VS-mode via medeleg and hedeleg. The
-> + * ecall from VS-mode (never delegated) brings us back to M-mode,
-> where
-> + * the three registers are checked against the values set up before.
+> + * With menvcfg.ADUE=3D1 and henvcfg.ADUE=3D0, the VS-stage must behave
+> as
+> + * Svade: a leaf PTE with A=3D0 raises a load page fault instead of
+> having
+> + * its A bit updated by hardware.
 > + *
 > + * Reduced using Claude Code from the reproducer attached to
-> + * https://gitlab.com/qemu-project/qemu/-/work_items/4951.
+>=20
 
-Same here.
+Same comment here about specific companies
 
 Otherwise:
 
@@ -288,29 +246,30 @@ Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
 
 Alistair
 
+> + * https://gitlab.com/qemu-project/qemu/-/work_items/4815.
 > + *
 > + * Copyright (c) Qualcomm Technologies, Inc. and/or its
 > subsidiaries.
 > + * SPDX-License-Identifier: GPL-2.0-or-later
-> + *
 > + */
 > +
-> +#define MSTATUS_MPP_S=C2=A0=C2=A0 (1 << 11)
-> +#define MSTATUS_MPV=C2=A0=C2=A0=C2=A0=C2=A0 (1 << 39)
-> +#define HSTATUS_GVA=C2=A0=C2=A0=C2=A0=C2=A0 (1 << 6)
-> +#define CAUSE_BREAKPOINT 3
-> +#define CAUSE_VS_ECALL=C2=A0 10
+> +#define MENVCFG_ADUE=C2=A0=C2=A0=C2=A0 (1 << 61)
+> +#define HENVCFG_ADUE=C2=A0=C2=A0=C2=A0 (1 << 61)
+> +#define HSTATUS_SPVP=C2=A0=C2=A0=C2=A0 (1 << 8)
+> +#define SATP_SV39=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 (8 << 60)
+> +#define CAUSE_LOAD_PAGE_FAULT 13
 > +
-> +#define HTVAL_VAL=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 0x45670
-> +#define HTINST_VAL=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 0x3000
+> +#define CSR_HENVCFG=C2=A0=C2=A0=C2=A0=C2=A0 0x60a
 > +
-> +#define CSR_HEDELEG=C2=A0=C2=A0=C2=A0=C2=A0 0x602
-> +#define CSR_VSTVEC=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 0x205
+> +/* Sv39 gigapage leaf: V | R | W | X, A =3D D =3D 0, U =3D 0. */
+> +#define PTE_VRWX=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 0xf
+> +
+> +#define VA=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0 0x80000000
 > +
 > +=09.option=09norvc
 > +=09.text
 > +=09.global=09_start
-> +
 > +_start:
 > +=09/* Allow lower privilege modes to access all memory. */
 > +=09li=09t0, -1
@@ -320,75 +279,57 @@ Alistair
 > +
 > +=09lla=09t0, m_trap
 > +=09csrw=09mtvec, t0
-> +=09lla=09t0, vs_trap
-> +=09csrw=09CSR_VSTVEC, t0
 > +
-> +=09/* Delegate breakpoints M -> HS (medeleg) and HS -> VS
-> (hedeleg). */
-> +=09li=09t0, 1 << CAUSE_BREAKPOINT
-> +=09csrw=09medeleg, t0
-> +=09csrw=09CSR_HEDELEG, t0
-> +
-> +=09/* Set up the state that must survive a trap into VS-mode.
-> */
-> +=09li=09t0, HTVAL_VAL
-> +=09csrw=09htval, t0
-> +=09li=09t0, HTINST_VAL
-> +=09csrw=09htinst, t0
-> +=09li=09t0, HSTATUS_GVA
-> +=09csrs=09hstatus, t0
+> +=09/* menvcfg.ADUE=3D1, henvcfg.ADUE=3D0. */
+> +=09li=09t0, MENVCFG_ADUE
+> +=09csrs=09menvcfg, t0
+> +=09li=09a0, 1=09=09/* menvcfg.ADUE not settable: no
+> Svadu? */
+> +=09csrr=09t1, menvcfg
+> +=09and=09t1, t1, t0
+> +=09beqz=09t1, _exit
+> +=09li=09t0, HENVCFG_ADUE
+> +=09csrc=09CSR_HENVCFG, t0
+> +=09li=09a0, 2=09=09/* henvcfg.ADUE did not clear */
+> +=09csrr=09t1, CSR_HENVCFG
+> +=09and=09t1, t1, t0
+> +=09bnez=09t1, _exit
 > +
 > +=09/*
-> +=09 * Save what htval/htinst read back, in case an
-> implementation
-> +=09 * does not hold the values as written.
+> +=09 * VS-stage: Sv39, root table with a single 1 GiB identity
+> leaf
+> +=09 * for VA 0x80000000 with A=3D0. hgatp stays Bare.
 > +=09 */
-> +=09csrr=09s1, htval
-> +=09csrr=09s2, htinst
+> +=09csrw=09hgatp, zero
+> +=09lla=09t0, vs_root
+> +=09srli=09t0, t0, 12
+> +=09li=09t1, SATP_SV39
+> +=09or=09t0, t0, t1
+> +=09csrw=09vsatp, t0
 > +
-> +=09/* Sanity check: the setup itself must have worked. */
-> +=09csrr=09t0, hstatus
-> +=09andi=09t0, t0, HSTATUS_GVA
-> +=09li=09a0, 1
-> +=09beqz=09t0, _exit
+> +=09li=09t0, (VA >> 12) << 10=09/* PPN of the leaf */
+> +=09ori=09t0, t0, PTE_VRWX
+> +=09lla=09t1, vs_root
+> +=09sd=09t0, 2 * 8(t1)=09=09/* VPN[2] of VA is 2 */
 > +
-> +=09/* mret into VS-mode (MPP=3DS, MPV=3D1) at vs_code. */
-> +=09li=09t0, MSTATUS_MPP_S | MSTATUS_MPV
-> +=09csrs=09mstatus, t0
-> +=09lla=09t0, vs_code
-> +=09csrw=09mepc, t0
-> +=09mret
+> +=09hfence.gvma
+> +=09hfence.vvma
 > +
-> +vs_code:
-> +=09ebreak
-> +=09/* Not reached: the breakpoint is taken into VS-mode. */
-> +=09li=09a0, 2
+> +=09/* HLV accesses use the VS privilege level. */
+> +=09li=09t0, HSTATUS_SPVP
+> +=09csrs=09hstatus, t0
+> +
+> +=09li=09t1, VA
+> +=09li=09a0, 3=09=09/* HLV succeeded, expected a page
+> fault */
+> +=09hlv.w=09t2, (t1)
 > +=09j=09_exit
-> +
-> +vs_trap:
-> +=09/* Trap taken into VS-mode. Go back to M-mode. */
-> +=09ecall
-> +=09j=09.
 > +
 > +m_trap:
 > +=09csrr=09t0, mcause
-> +=09li=09t1, CAUSE_VS_ECALL
-> +=09li=09a0, 3=09=09/* not the ecall from vs_trap */
+> +=09li=09t1, CAUSE_LOAD_PAGE_FAULT
+> +=09li=09a0, 4=09=09/* wrong exception cause */
 > +=09bne=09t0, t1, _exit
-> +
-> +=09csrr=09t0, hstatus
-> +=09andi=09t0, t0, HSTATUS_GVA
-> +=09li=09a0, 4=09=09/* hstatus.GVA was cleared */
-> +=09beqz=09t0, _exit
-> +
-> +=09csrr=09t0, htval
-> +=09li=09a0, 5=09=09/* htval was overwritten */
-> +=09bne=09t0, s1, _exit
-> +
-> +=09csrr=09t0, htinst
-> +=09li=09a0, 6=09=09/* htinst was overwritten */
-> +=09bne=09t0, s2, _exit
-> +
 > +=09li=09a0, 0
 > +
 > +/* Exit code in a0. */
@@ -410,4 +351,8 @@ Alistair
 > +=09.balign=0916
 > +semiargs:
 > +=09.space=0916
+> +
+> +=09.balign=094096
+> +vs_root:
+> +=09.space=094096
 
