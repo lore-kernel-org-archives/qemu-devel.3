@@ -1,127 +1,96 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4247C606A329
-	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 12:54:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A16E606A329
+	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 13:12:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZdMJ4pWv;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=d00bVNVY
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=roPI0l/j
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdS2P-0006As-RG; Tue, 15 Dec 2026 07:53:49 -0500
+	id 1xdSJt-0003mY-7b; Tue, 15 Dec 2026 08:11:55 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xdS2K-00069o-M5
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 07:53:45 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xdS2G-00071j-Bb
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 07:53:43 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797339218;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=xtnEszGheg6kCBPb5su/jvDIe9QIGF4tJ6g6d5JV/N4=;
- b=ZdMJ4pWv31q74twClOpJQK//vRr224y0/Ic++FSG+zW6gpH1dAluy8riZWmYDn8kLp6BwV
- RvdL8qg4sW+lKyTPk9zzx7nip+Xy2SgdVcp1Xxz/HexRDEJV2kCXq5wMNRQduICy8oMpT9
- /5826IqMWR+oowJVWQmHwROij/Xi/cY=
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com
- [74.125.82.200]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-503-ZZTFoB7tO1WPS_SlMU4VHg-1; Tue, 15 Dec 2026 12:53:36 +0000
-X-MC-Unique: ZZTFoB7tO1WPS_SlMU4VHg-1
-X-Mimecast-MFC-AGG-ID: ZZTFoB7tO1WPS_SlMU4VHg_1797339215
-Received: by mail-dy1-f200.google.com with SMTP id
- 5a478bee46e88-389f9f0bdaaso2109465eec.1
- for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 04:53:36 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <mohamed.mediouni@linaro.org>)
+ id 1xdSJo-0003kg-KM
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 08:11:48 -0500
+Received: from mail-wm1-x32d.google.com ([2a00:1450:4864:20::32d])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <mohamed.mediouni@linaro.org>)
+ id 1xdSJm-0002H9-LL
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 08:11:48 -0500
+Received: by mail-wm1-x32d.google.com with SMTP id
+ 5b1f17b1804b1-4bd81927addso6974655e9.2
+ for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 05:11:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1797339215; x=1797944015; darn=nongnu.org;
- h=in-reply-to:content-transfer-encoding:content-disposition
- :content-type:mime-version:references:message-id:subject:cc:to:from
- :date:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=xtnEszGheg6kCBPb5su/jvDIe9QIGF4tJ6g6d5JV/N4=;
- b=d00bVNVYb5oVZklldgVxS4TKAlo0GrzFYCrhQ6oCYhh6e2SLq1cCfsnfK98g+5aHIi
- TnlWj64YXxLVPYt1UKxMOBp3XtVV5iNpccD31A4rMaXWaGnfXzuOrmeFmWLYAjX0dMWC
- 8WJlTCs0Ra17OSuNEiS7Bj/KiUCPyvSEgQjuOAEzSJptnxfrHUGgapdI099wSMb2ZNQ7
- LmKAI7SCCNq0ggUTsKxOffdSF0TBLyt9RNflWOrAl8VyLbCeZbK2cEGHXUnoDw1TtZXx
- nvG/+Mpri5PS0wRmkINNCWxKIPwQ6QatZdeze45H1Mjrlb7wmL0SyjbEKfYL93bYnMSS
- nyMA==
+ d=linaro.org; s=google; t=1797340304; x=1797945104; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=kXz0BmQ1/G+SEj2BSzASwRONThAKid6jtC84wdVQGjI=;
+ b=roPI0l/jca6ck6LVRIyCAi17i/sS72k6mYqGN1N3tq5Stkf8yL9hD9ruMHbNaGSLfk
+ TASCvuvR++DuM2zJwfA+TXtMXb//x1vjuoJLlPTaejQP6ecEtRuO3ALwiNMwcvr7zJfy
+ KDpfSnQVv3IlhpZwOX9KyxYpu3OZC+wsvb+ZggiaSG4K94mkBXG9IT2VM6SjA4EfwZ+M
+ mEoYqsNkvuq37neeuqRShW98kPY0yY5EB/qZDse294uuPqKuwLXl09vbwSt/GCyDhRBg
+ FYDWoEHe2J0AHM/+oinNn0fk60pxIU31RpkGMwze8+hSTuF5M0YUaNmISbhmZ7Co9sbR
+ NJ8Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797339215; x=1797944015;
- h=in-reply-to:content-transfer-encoding:content-disposition
- :content-type:mime-version:references:message-id:subject:cc:to:from
- :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=xtnEszGheg6kCBPb5su/jvDIe9QIGF4tJ6g6d5JV/N4=;
- b=xWK8c+fFPuOUE0JcP3tkm5Idz+XgWnS+lUebMjSfTU5h5/GWq8sysSK1huaJIDqd9P
- 6KMTvdPRPO/DF97f4ecY2kA0zGGgQ/jx2XmDwqw7u03Mj/MEhDebRVCXRwoj/niLkDUc
- qCh4vv7S89VI31uS/ovPmQggjjQ119cVU7kCBkFG1Sw1vSQY2O2CaC+ezh8DNb+jewBP
- y7DZDRVpOx0xIHvDoJ0WWBLf1cYoc/efpgvRsRlVMpl6fMaG5J+RrehDNAAmfOvh+xq2
- JCVMkTH2+RKKoZBbhIKPNxHH9MU3WYoFmHp4hutuANZL/46+OZ/YsGYW0ZOcf9fxUmRA
- ykiA==
-X-Forwarded-Encrypted: i=1;
- AL+hErGlr5W9c3E40603Twy8vVyywnkgF3uNYFyHHZUXU2EDVG58Ay1/Nwa36z/1NcW+fQ8NWtjoZW2VMWb6@nongnu.org
-X-Gm-Message-State: AB4q+uHGWQuIc6vpvuvtNJxRKKLQhpn+CwO6MpYgVY+6Lk9dwfbvHhbw
- xp2S5cSIjKVPWfGcPUgM16c0N0BOcZlGs7uBJpVXP98gR5IOKOXbkGnHWkMDna2PJoNH4tr5bAE
- pUVb9LeSGQABXuWe7hJFrwwhUyofLGbQxBbQINlUjyk3TnDPP4RcgUYNL
-X-Gm-Gg: AZFdTZdzJUh8cVQFGghl80V+9II4hCRrS6rYbmCnrhLIecEjotreV4aNsvmbuevQmOw
- df5vvx6SY4y57APPCRdW8G63la9138rSaLJ+Glq8761sNzDMcHijxiIs3B6kNK9e4Lltf2TTyIS
- tmHsaO+Ym7Hq2RHAbbDcIix0o1Msc7sHrenfRGuK0n5Deyc25FTxC0+Q61PibhIsi3aUa8ApGkc
- NSDrcUGLvHuwRPHfcUBymD/gJzlT4OV+HUrn/WnQNb/jUmYFUQ7AlkLLIyt2uc2XaOrhfHBnUxH
- CPljg0jZuWyi6blF0FfI/PbIRgRO/z17F/dFOSfhjGyb+78Svi9L0cYSYZiyjTQwcoxMzU9Qacs
- gjWIhWgGx9fiQ0NFWb1G3cROfF5LSuQuSa1N/8AjsS0ur1i8z2bHki1s=
-X-Received: by 2002:a05:7300:2d08:b0:387:4b50:f0e7 with SMTP id
- 5a478bee46e88-389fc97c606mr12346249eec.32.1797339215125; 
- Tue, 15 Dec 2026 04:53:35 -0800 (PST)
-X-Received: by 2002:a05:7300:2d08:b0:387:4b50:f0e7 with SMTP id
- 5a478bee46e88-389fc97c606mr12346203eec.32.1797339214549; 
- Tue, 15 Dec 2026 04:53:34 -0800 (PST)
-Received: from localhost ([142.188.212.246]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a419cb30dsm4421053eec.5.2026.12.15.04.53.33
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 04:53:34 -0800 (PST)
-Date: Tue, 15 Dec 2026 07:53:32 -0500
-From: Peter Xu <peterx@redhat.com>
-To: "Maciej S. Szmigiero" <mail@maciej.szmigiero.name>
-Cc: Avihai Horon <avihaih@nvidia.com>, Alex Williamson <alex@shazbot.org>,
- =?utf-8?Q?C=C3=A9dric?= Le Goater <clg@redhat.com>,
- Fabiano Rosas <farosas@suse.de>, Paolo Bonzini <pbonzini@redhat.com>,
+ d=1e100.net; s=20260707; t=1797340304; x=1797945104;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=kXz0BmQ1/G+SEj2BSzASwRONThAKid6jtC84wdVQGjI=;
+ b=v8xyNeBge7+J2H8tAtgFXcAexYpclVyd8aa1QnUwtD2WzahLxZJkZiFPb3gvyhxAgx
+ u2DzZvisCgdit4HAtoIGvnOAQ14MJv0eJ5+aTHI3l7sasxW4QlYTwQ81c08QSTX1kvCX
+ N7c0X6qDtGisVhbYHnNKR19jqSBxqPgWmTnzF0AthuaKcA6ybtwLcHq4kB56ZWd+/o3t
+ A5pOX0buEqVOYDeFe16W1xM5jUfsB8qrcNKc4JEWM0LxZwmcVTrDAfsltys16HuqmS4Q
+ OJdvIeUmFvGhixwceSeSO7lBGnW8WZ4kFOSNzUTk8ELShEFckRwVpP2Mp7pFgaXh3OqN
+ 6Fpw==
+X-Gm-Message-State: AB4q+uEXR31qtoykTqrgAYkHorB0a6G/3QLLzfPDb9nojNHt0zdxzj1q
+ zPFEqAWP4YOJKdbAiaM1pAFirCtHn31PDu9i76vXd8GZv0WTdsshdfDNSkQr4KdV5El6snK3DUz
+ UzXUiUSs=
+X-Gm-Gg: AZFdTZebN5Imt2J5U3cnv+Nwq+d2bDK4gAJFbPapuXl23GT/2NseieJ4nDOI7HlmlEO
+ kVdMJh9uc8NhOi2Tp/nB71svVcNBeHmDiLXyLlv5xMA7ZpLk5kFy7FKdXJnqa466t1BMnZyHL0h
+ u/AzM5DOSANF/hgB1/a8qLY2PHrLN4mPZI+zudTFlfFlHWbAQ8FigX4C/h8tgtYyBTRnHBnZdSx
+ bTcWihH6Gp5PEPWVmacb3GR7hANd6rHWFss006qqDebOm+rngbSBPRbndncECVBdxbca+q7oJUM
+ NIxQ05mwH1so+/vp4AoP/J5NiR083AciIGH8k84Nw9C0ImeKv2/XMnk20WjLiqIdvjAS+m2MZdw
+ g7Easl403now9b7rDIgXug3L8TsNSM68EVDW2BjLP/ocNtAwiKLlBQua4xu6CAPBaleEb4/XLPw
+ uuzRyLfTWXn64cVW44q7eWUuqAs0hI8IuvSd9xzHtMZuFNpmtJKqrmgCJIuN3l0QjdYXLrHdWMh
+ vQVPWr3L1WCnjjZZ+FoaWEMCpmVndM11lMI8vkXV1MH+sG2NY8XyNXisI0uwR30wEEZ214l6V85
+ 41F3R1a5JZ5C5puND7Am9dYUPPd5lT6d9AXEWuyt6Nd9af4yVY47k6CmcntrocX2UumS8avYQbr
+ xCfWmWOGOds51TVXJSAoN6bTDfrBCEiBnJ0nZUwOq2eKmgeEO9aK+PkWNPROKi+eGo+t/pQ1tqO
+ HcpAunX3kxv/KFnwpyvaOfk1xBDnFK8gnfpCFxiABGuTzEh0w2ROQ=
+X-Received: by 2002:a05:600c:4e16:b0:4bb:7347:d5df with SMTP id
+ 5b1f17b1804b1-4bd8c2de040mr33864665e9.13.1797340304358; 
+ Tue, 15 Dec 2026 05:11:44 -0800 (PST)
+Received: from localhost.localdomain ([46.189.47.18])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bd8bfb8a17sm45105065e9.5.2026.12.15.05.11.43
+ (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+ Tue, 15 Dec 2026 05:11:43 -0800 (PST)
+From: Mohamed Mediouni <mohamed.mediouni@linaro.org>
+To: qemu-devel@nongnu.org
+Cc: =?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, qemu-arm@nongnu.org,
  Peter Maydell <peter.maydell@linaro.org>,
- Glenn Miles <milesg@linux.ibm.com>, Gautam Menghani <gautam@linux.ibm.com>,
- Nicholas Piggin <npiggin@gmail.com>,
- Harsh Prateek Bora <harshpb@linux.ibm.com>,
- Amit Machhiwal <amachhiw@linux.ibm.com>, qemu-arm@nongnu.org,
- qemu-ppc@nongnu.org, qemu-devel@nongnu.org,
- Narayana Murty N <nnmlinux@linux.ibm.com>,
- Stefan Hajnoczi <stefanha@redhat.com>
-Subject: Re: [PATCH v2 07/13] runstate: Start/stop interrupt controllers
- before/after ordinary devices
-Message-ID: <ayE4TG5YLDsm96Mo@zhexu-thinkpadt14gen5.rmtcaon.csb>
-References: <cover.1792758435.git.maciej.szmigiero@oracle.com>
- <eeedb2ec3c595fb060884d24733a0a4379322178.1792758436.git.maciej.szmigiero@oracle.com>
- <axh11OnR5RiLjPky@zhexu-thinkpadt14gen5.rmtcaon.csb>
- <6c2fbd20-7631-4780-92ba-f34b1fc37b49@maciej.szmigiero.name>
- <ayBUFcXusABEyP6X@zhexu-thinkpadt14gen5.rmtcaon.csb>
- <590391b6-a17a-4786-8180-d6f21c28950c@nvidia.com>
- <960a1570-54ac-4a83-a751-35b18f520794@maciej.szmigiero.name>
+ Mohamed Mediouni <mohamed.mediouni@linaro.org>
+Subject: [PATCH 0/8] hw/char/pl011: Implement TX (async) FIFO to avoid
+ blocking the main loop
+Date: Tue, 15 Dec 2026 14:11:33 +0100
+Message-ID: <20261215131141.45430-1-mohamed.mediouni@linaro.org>
+X-Mailer: git-send-email 2.54.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <960a1570-54ac-4a83-a751-35b18f520794@maciej.szmigiero.name>
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=peterx@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -42
-X-Spam_score: -4.3
-X-Spam_bar: ----
-X-Spam_report: (-4.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.523,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+Received-SPF: pass client-ip=2a00:1450:4864:20::32d;
+ envelope-from=mohamed.mediouni@linaro.org; helo=mail-wm1-x32d.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -133,46 +102,79 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 01:03:17PM +0100, Maciej S. Szmigiero wrote:
-> > Hi,
-> > 
-> > Sorry, I've been busy with other stuff and couldn't follow all the details, so please bear with me.
-> > 
-> > Indeed, device state transition can be a delicate flow in FW, so I can imagine it'd be useful to have an option to run it serially for debug/testing purposes.
-> > If you want to drop the prepare_cb() from notifier core, maybe we can implement a VFIO-only serial flow through the notifier->async()? E.g., a lock internal to VFIO?
-> 
-> I guess you mean using the whole new VFIO device state change framework and its
-> threads but having a serialization interlock around actual changing of state
-> operation done by these threads?
-> 
-> This would still use mostly the new code and new VM state change handler ordering,
+Hi,
 
-IMHO keeping the ordering as legacy code, maintained together with new
-ordering might be an overkill to QEMU.  We either should choose to keep it
-to be conservative, or change it, likely not keeping both.
+This is picking up again Philippe Mathieu-Daudé's previous series at:
+https://patchew.org/QEMU/20250310012825.79614-1-philmd@linaro.org/
 
-> so wouldn't be optimal from debugging/regression checking perspective.
-> 
-> I think we should just keep the existing prepare_cb() functionality.
-> After all, it's already there and does not conflict with the new async notifiers.
+with some changes:
+- adding a patch to return 0 on EGAIN for qemu_chr_write_buffer
+- changing the TX FIFO implementation to create a watch callback
+dynamically when it doesn't succeed the first time
 
-IIUC the prepare_cb() is a separate question, even if keeping prepare_cb()
-we may change the depth ordering for VFIO against other devices.
+--
+original cover letter:
 
-For prepare_cb() on its own, I think what Avihai suggested sounds like a
-good idea?  If we think random FW may break with concurrency, a conditional
-mutex sounds like a good fit and low maint burden (and if Cédric agrees
-too).
+Hi,
 
-Thanks,
+This series add support for (async) FIFO on the transmit path
+of the PL011 UART.
+
+Since v6:
+- Incorporated Peter's fixes in corresponding patches
+
+Since v5:
+- Rebased (few patches already merged)
+- Do not forbid disabled UART/receiver (Peter)
+- Use fifo8_peek API for wrapped buffer (Mark)
+
+Since v4:
+- Rebased (loopback)
+- Addressed Richard & Juan migration comments
+- Split in smaller patches
+
+Since v3:
+- Document migration bits (Alex, Richard)
+- Just check FIFO is not empty in pl011_xmit_fifo_state_needed (rth)
+- In pl011_xmit check TX enabled first, and ignore < 8-bit TX (rth)
+
+Since v2:
+- Added R-b tags
+- Addressed Richard comments on migration
+
+Since v1:
+- Restrict pl011_ops[] impl access_size,
+- Do not check transmitter is enabled (Peter),
+- Addressed Alex's review comments,
+- Simplified migration trying to care about backward compat,
+  but still unsure...
+
+Mohamed Mediouni (1):
+  chardev: qemu_chr_write_buffer: return 0 on EAGAIN
+
+Philippe Mathieu-Daudé (7):
+  hw/char/pl011: Add transmit FIFO to PL011State
+  hw/char/pl011: Introduce pl011_xmit()
+  hw/char/pl011: Factor pl011_xmit_cb() out as GSource
+  hw/char/pl011: Trace FIFO enablement
+  hw/char/pl011: Consider TX FIFO overrun error
+  hw/char/pl011: Drain TX FIFO when no backend connected
+  hw/char/pl011: Implement TX FIFO
+
+ chardev/char.c          |  18 +++++
+ hw/char/pl011.c         | 162 +++++++++++++++++++++++++++++++++++++---
+ hw/char/trace-events    |   8 ++
+ include/hw/char/pl011.h |   3 +
+ 4 files changed, 181 insertions(+), 10 deletions(-)
 
 -- 
-Peter Xu
+2.54.0 (Apple Git-157)
+
 
