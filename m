@@ -1,160 +1,141 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C47D606A31D
-	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 21:31:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAF64606A327
+	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 21:33:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iTDPZeA6;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IpX9DjUa
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=H4t9hdon;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QXtlQcDv
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xda7C-0005Cf-Mx; Tue, 15 Dec 2026 16:31:20 -0500
+	id 1xda9M-00064G-PB; Tue, 15 Dec 2026 16:33:32 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
- id 1xda78-0005An-Lt
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 16:31:14 -0500
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+ (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
+ id 1xda9L-00063N-7w
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 16:33:31 -0500
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
- id 1xda76-00053e-IZ
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 16:31:14 -0500
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+ (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
+ id 1xda9I-0001p9-Nn
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 16:33:30 -0500
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BFLHEfX1584033
- for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 21:30:45 GMT
+ 6BFLGqF02376123
+ for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 21:33:26 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- FisF1SKqD/g+UqfH1vmL4Cgx96/oVeBy6ndP1BMPBRg=; b=iTDPZeA6HiVb5XRh
- pSJTH/pYuVQ7nJxuAS7kVhhybOtzsnKLq6+S/9Gn7CibWkXDD7qI/hsGTN6Ttywg
- sADn9czbEep+Oa/QIURG12k+Hbrbh/LWX1YPRkOFp02HwuPHotl52GvZBFNBWo4y
- RwO2VxlTePKcO1UvpOXzVTu07g4/hZgpnmgCQsvR5yaAtYNWdYBPLjKmiC9dQeOv
- 69J/vfIsTaeBN0dl8WwyTVUKf+S5gHanyTVR/GHODE12Sj9Fv1NYDVrXzjrXds0J
- M4dMnWGuMymvqRVAQgm61S9EsdxnGN8uisMxsCHe6fblg9qR3/khLL7qMHkzGL09
- QAewdA==
-Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com
- [209.85.210.199])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jk1bguhr9-1
+ cc:content-transfer-encoding:content-type:date:from:message-id
+ :mime-version:subject:to; s=qcppdkim1; bh=shsBwqWK940aaKqcnU9UKD
+ BdMKVn7ygsL9SeBJuET5k=; b=H4t9hdonGNCI7YWsse6OD8lbV01zomDhdvB34K
+ EvwxDx16N95shjrh91/iMzs7oa3uq1RdS3D/yVruZjZDxlHySVTXfp7ahgUNMT7v
+ qky/m0WofSdeMI9s1OpDAKy9KRe6cCNEAqas0pdWTDe5vpdmGplAvbk63TECkn1J
+ ZQLshk6dMDy3CWNSdvq1yHfGSbzKlMybLen8MWEAyhjgZ0B2XOCfiGMHMP15yDqq
+ CHr0tqwBB3lpbHr8C8RxSNCLzLpz2p3kWqXHODBCpGutYBgqX/QY4Mj1shEWMWUe
+ fbMz4PbrL2eiR5XdUEDWrLCHKldXNxDw+ssNL/VKsUfo5aCg==
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com
+ [209.85.160.198])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkb1f0kc2-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 21:30:44 +0000 (GMT)
-Received: by mail-pf1-f199.google.com with SMTP id
- d2e1a72fcca58-8e0558afebeso1435077b3a.3
- for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 13:30:44 -0800 (PST)
+ for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 21:33:26 +0000 (GMT)
+Received: by mail-qt1-f198.google.com with SMTP id
+ d75a77b69052e-544019b1831so21903211cf.0
+ for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 13:33:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797370244; x=1797975044; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=FisF1SKqD/g+UqfH1vmL4Cgx96/oVeBy6ndP1BMPBRg=;
- b=IpX9DjUaOq4NGb/HIxYRSOWPWiPJX/jvcaNdvIbgoYk9GGtL4hjawDH+a77uSNxU0G
- vK8zNTNzEHM7jh7HLBvoU1briPQVSJyBwJliEyrVlCp7+reTMBo5MrrpDjIX4Qi8tggE
- AkSr7mUjrR72GD7nVppv0D7c/10k4gWhbq5SZ5mzV/Yl9/OSkWV2D1A3AeBRK4we++tL
- mqCDG88xC5FRYhmEEpyMl8HM1mzzJOkiqiac7TmilBfy5yUKqreHTWImfSTHPWoKIk3B
- C6/5FnYfy0CN+5GWy92ewDFtzWBoFurslpxe7+tYboy+fAu+XMzJ6zp1TKKZugT9Auxk
- TfaQ==
+ d=oss.qualcomm.com; s=google; t=1797370405; x=1797975205; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=shsBwqWK940aaKqcnU9UKDBdMKVn7ygsL9SeBJuET5k=;
+ b=QXtlQcDvuD23/uYZh4i3CmEgD6bz5bLsfqkjtVnOSJeJimAgLhemQFk6ly5OM1ils7
+ Zo7Vg72eM7hiZvNGG+4/iftFd46Q2W7p+8+XdGe5VrT+Q3wZBqb+3gXb7FSZ8NFsgHPF
+ lQ31uAmw0rdbNuiqOGS0AlPoA9j7AeoSkj//BVShmrIuRe2MCCDJXyVf0/sJhrXiNDQ/
+ JWFkNKrS9ahu1A88xuVHVlVNw5ciIhSJB/dhC2zlPHnKiYyMwpmkzjYmh3ntigwrCrgU
+ 5tfz4lPtw9Da8w0UgRSjtf1XGT2iHuiSfBRsXDYz4TlTLIBVwvQxLNqICRn8uZ5WIn3v
+ GK9g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797370244; x=1797975044;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=FisF1SKqD/g+UqfH1vmL4Cgx96/oVeBy6ndP1BMPBRg=;
- b=sbqRE6zsBO7EI/GO0QDoHwrU9NRAFSks2v0ckdS2itwK76GfQU6gYu9+YmnE1ZlYb6
- bu4MJ+OE1eWKnyL6kLkHczBG2W3/Uon1EfPdwW//nYrksrglSV0wvYwjO5VbB2oILSgN
- VnBNqtGRPDcM03aB5ktjlA+AYhKtYgahAeg2m0uZggddQjv4y6mQzqcpcqUtuub0mDpH
- xCxYart5/SyLRU+oGFJVNBh3mHNPvrHD3uzm/Dhar7/iWnfwtldd8VsR8nqX+eXjKs9y
- 4Miq9/R093hhSCVKRxvnUt+nhLGAKQGkwL092FDy2XyrZl8DZfWtmyidPD1fWRYzyPkq
- eizA==
-X-Forwarded-Encrypted: i=1;
- AL+hErGKmDexhYsuWfmpxV2/QErAtMqB0s2gdjiGDy09VsX95LX1xTnRmq3vh8y+DzsU5A5Ge08O4i+/WHZL@nongnu.org
-X-Gm-Message-State: AB4q+uFnwk4CB/ToXLsjx5OIT03VspTnGdhhUbUSDlkJyd/G4pp1SdWC
- jjvOQnw7Lxg1vFQKaDfPEQpd86TvMVdydC8HFHRvTHRDRwNHW4KwX2wbjJNEC5tODcRV82bOvVn
- GgK2AvoKfSRR6Lullp35UJSgU0FrnObST+x3xJOJqnZOGDMRkrfgRfY9lxg==
-X-Gm-Gg: AZFdTZfGiMj8VTrzA7AkhP5R5L54p8H6g+0lvAJGLkvy/WbW+FMrYCkBhs7CKxcSJVU
- 6ZZpCMXiJn4ndcFpyOEuVCK1+ubHQ9DPb8lduuzLZgmagLf5Ib7Tbl1kl333W7dsVpUuMcfBZ4a
- VT/dQZ5IVgk+Z4pvzN96a9e6/GuN/5Hyl4HUGLjvsSiV8A6Lt3FKPS1b+tda59dVt0NayPEG4GE
- hpw2kF2inb8VtgIDVKUstlA7YGQdt3t4p15IZvZs4Ve8PWSzysxY/lyYU3i9yxCugICV02PemJk
- PWTAebe9aHkCUWcHbRdfBqDjeh8YSMBFSjMR4/4sf2P17EzMPqGERFca5v35vGg8KcW8+649aKg
- 3bIXQOYeuwWM1suvYl9nHyn6mJDartjBmGTm1PeLhsgoCJ4KNMGbxyAF3zUqJA6vunzPTRjdrpo
- Z3UVYIbDaTb778XgkjxXZj+Qhe+Jl26zgc6HwW91RSrIQ=
-X-Received: by 2002:a05:6a00:4289:b0:8e1:9dec:a1ce with SMTP id
- d2e1a72fcca58-8f0a3707113mr103818b3a.54.1797370243662; 
- Tue, 15 Dec 2026 13:30:43 -0800 (PST)
-X-Received: by 2002:a05:6a00:4289:b0:8e1:9dec:a1ce with SMTP id
- d2e1a72fcca58-8f0a3707113mr103785b3a.54.1797370243113; 
- Tue, 15 Dec 2026 13:30:43 -0800 (PST)
-Received: from [192.168.1.199] (192-80-163-190.dyn.novuscom.net.
- [192.80.163.190]) by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8ef7a6a27acsm3204385b3a.54.2026.12.15.13.30.42
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 15 Dec 2026 13:30:42 -0800 (PST)
-Message-ID: <212fefcd-9a4c-4add-a99b-540ad17d7395@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 13:30:41 -0800
+ d=1e100.net; s=20260707; t=1797370405; x=1797975205;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=shsBwqWK940aaKqcnU9UKDBdMKVn7ygsL9SeBJuET5k=;
+ b=LO6UV+hNMxwrZPxZIWVa9lx/xYxed4HtFy8HJ0tHZjVOhXXZ9HIzY13aMw0ugOrJTE
+ UxpXIRxQZadmcGOz75NY2EpeogofUJuevCIm49l8QQ7j061Pv0iMYyM9MvlOnEVkxGrd
+ M49Y1Xv+gFWCYV19sebymuUBW5L4PwzC+E3L+0kOW72I+yjYIim7I/Z3kzrWNZlrB6We
+ 6Kn4n8EeSQyWboaaYKczHG4qOgXz6lBUGJsE9SS9IqTDNz3QHhdl85fxiCKKEGaI37BB
+ oJ6B3l/vlxOzSXxdnwnUjZEIda9a+x5eHQCQYrzMUc1cUA0SU+vmUvrHfvNICQcgm3mf
+ q6/w==
+X-Gm-Message-State: AB4q+uEXhWVEmuLjz8Ie59xuOzKym3sIgbmrcLFl+1tKniH/xGuNo1eg
+ W0ZdKbngtAg3o6LWGSLy2+/1MIfU6jScCEDlsYQfIucJqqDD/B7RktuFoIp5NcjFa7HojA6H/x1
+ eHHu+6i8rvqONLHOIyjnxkysjCp3WTurcrsrAS6fCn01PWQS5BPXR9cX2cUaJAIIrYeGX
+X-Gm-Gg: AZFdTZfErzlXfFcOqBlTzWVsG0EzUyDJ+53dB3mbISK+PeshY5tgWEaZBIttUzuwMhw
+ EX6+D89kIzN+Lp1DhzrvlcqkA8gF3Z9buLWFQe7FoGO4qM4DH45WvmUNjkHOv6n+Pk1edB+s9u+
+ 4KOrVQTO8y0YCCtTz/Q+PilgpdiOPifkZmkRJCqPjgtKyHP/Y0BRdMDSRabYy6x81zLm3NsPNna
+ Q9ES/iHP+Q+qHMQjJ5U4dmClo7YvHWxgJqeBh9+4yWpplpdPA2JEYMLRf/FvPr1OesDThZFmTBr
+ ihFJs9UkwKq3arhnprp+mypwl9Qi7l8K6XYknKy9KOTUPejQ2pAN1HbpuiuunD4Y6+HEKBRmHM7
+ 9aWuzdprJPnO/5hHDHtWIdjo4LrruAgFKTpAp8t2/anCNG3KUgoZL3dK6ApOY1JiE20S1C2gEp0
+ aWy2sADK+jAp9YCzPEIWjZewOQ
+X-Received: by 2002:ac8:47cf:0:b0:560:29bc:7c20 with SMTP id
+ d75a77b69052e-5603ddf1aaemr13241691cf.47.1797370405246; 
+ Tue, 15 Dec 2026 13:33:25 -0800 (PST)
+X-Received: by 2002:ac8:47cf:0:b0:560:29bc:7c20 with SMTP id
+ d75a77b69052e-5603ddf1aaemr13241431cf.47.1797370404664; 
+ Tue, 15 Dec 2026 13:33:24 -0800 (PST)
+Received: from localhost.localdomain (pmd666.hd.free.fr. [82.67.153.177])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bd92e49c51sm9723755e9.6.2026.12.15.13.33.23
+ (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+ Tue, 15 Dec 2026 13:33:23 -0800 (PST)
+From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
+To: qemu-devel@nongnu.org
+Cc: Stefano Stabellini <sstabellini@kernel.org>,
+ Markus Armbruster <armbru@redhat.com>, xen-devel@lists.xenproject.org,
+ Anthony PERARD <anthony@xenproject.org>,
+ "Edgar E. Iglesias" <edgar.iglesias@gmail.com>,
+ =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
+Subject: [RFC PATCH] hw/xen: Remove dead xen_set_dynamic_sysbus()
+Date: Tue, 15 Dec 2026 22:33:22 +0100
+Message-ID: <20261215213322.71121-1-philmd@oss.qualcomm.com>
+X-Mailer: git-send-email 2.55.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] target/riscv: add SiFive S7-AD CPU profile
-To: Alistair <alistair@alistair23.me>,
- =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- Gary Zancanelli <gzancane@qti.qualcomm.com>, qemu-devel@nongnu.org
-Cc: "Fea.Wang" <fea.wang@sifive.com>, qemu-riscv@nongnu.org,
- Gary Zancanelli <quic_gzancane@quicinc.com>, Jay Chang
- <jay.chang@sifive.com>,
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
- Frank Chang <frank.chang@sifive.com>, Jim Shu <jim.shu@sifive.com>,
- brian.cain@oss.qualcomm.com, Mark Burton <mburton@qti.qualcomm.com>,
- Max Chou <max.chou@sifive.com>
-References: <20261202213357.10067-1-pierrick.bouvier@oss.qualcomm.com>
- <ae751facd905203b610202ed5d094126f2a52ec2.camel@alistair23.me>
- <2e5f3134-e55a-4f9a-a046-b2cfc5cf39fb@oss.qualcomm.com>
- <95a911013583689211a8d461b988b8131ef371e6.camel@alistair23.me>
-From: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <95a911013583689211a8d461b988b8131ef371e6.camel@alistair23.me>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: ERLirnjY3HelhQlCCfKjyUTkWkU8uMjf
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA4NSBTYWx0ZWRfX2Ta4nuHvnQJQ
- DDN6BQGfExKQCTBWPCgtQzBPvSHRqu51PetkQg+b4VaITy8Zbg6lcx2q5ctxfAFgPBWnRJflq9S
- O/HvE6ds+qLs2HZEfl/ayp+Qh9E68oI=
-X-Authority-Analysis: v=2.4 cv=X7XHu2Te c=1 sm=1 tr=0 ts=6b21b184 cx=c_pps
- a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=9852oil1ID9t5xBSyQ/BEA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=pFyQfRViAAAA:8 a=COk6AnOGAAAA:8 a=JF9118EUAAAA:8 a=EUspDBNiAAAA:8
- a=6A_38apj2m1bhSMS5woA:9 a=PRpDppDLrCsA:10 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=OpyuDcXvxspvyRM73sMx:22 a=oJz5jJLG1JtSoe7EL652:22
- a=TjNXssC_j7lpFel5tvFf:22 a=xVlTc564ipvMDusKsbsT:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA4NSBTYWx0ZWRfX80TWyC1TB1z/
- b5pYq7mWr3jCA1TxXaTiRhbrcDdBTNHd1eA0Prvva40b5Rz9K+hvKcl7S2NCj6R2QZ6ME0HLrR/
- AQT7zGmHt7qIFuYNvEohIBiob6Ak4WE0hm7xXfmHTOHCtWRt/lIhg9L0vX7FG1g52SfQn/lWVT+
- uHVV5YbALTNyJvb9jiEsh9949O5xYOQfLenguszpotCXMG69tSdmh9EFrVqkV77iO27jgUcAw5f
- 04FKYHkszG8PluCQdTatQg8cVWI+hyFUfUI/qupxNL+dHQLESrlTMS+TvZR7QjQy0GrP1qRvrpq
- 6XthWhc1IoE2fbbFQGPtfh0JGJaJEP6D7WjjQvJ05FCTGDd5mFXwj+TIrlDp5/16g9PWbrtZCxU
- SbHE3i5haTKMGRd4NpsA4FdwxIFxb8quAhFpIX3f0H715Yd+6qaSO58XmSMRfaF+iZ3ZfpwOqqo
- W91iqI3XEnYtsqSaeUQ==
-X-Proofpoint-ORIG-GUID: ERLirnjY3HelhQlCCfKjyUTkWkU8uMjf
+X-Proofpoint-ORIG-GUID: aGyuAcJTrP2-3mhFE-lzUmMCCkW4GmjP
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA4NSBTYWx0ZWRfX5fEhpWfJ+2bB
+ b7uHHq5uBc/raGIUqSUX09X+o31Vw9407V3G+Jrury/wMDzQ5sHbsx9ig/SlK4frkSyX2jifVLn
+ XrKQnIk935JQM6PkeFUkGuKzieq8XNs92OxuIMVfW/1UaoxIAaDpc7Tj0okXZruxq4OKsIAfUbL
+ K+w7lg/T03QE6rn8X4wsgcHQhJou8dNKxNiBW2lyJOn5U3kTnthu7Aje0RwyWGSk8QZ54ZCFD8Z
+ meYmAbRXix7rbFLNUZ61Wr5ghSGou5NFxfPzsUKckOkGJY5bwb20Qc6+VP309Dlttea+rwcRyO2
+ J7PUqAci12iRYTLq5QkuApFHPltWvpSRxHRfQFkHxza8gOG7NpBXR2alWoQNa7tg+2H7nOqq83x
+ O7n+kQJWRnnqQZmcJyhZs6SeCl98UZ3huEt8854SPVprzrAP6E5EFWR7eeZ34KrI/UleUqOml4y
+ nfzZvzBsXiaM1b4u2rg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA4NSBTYWx0ZWRfX/yC0J3yTuRUq
+ StzBFuvqm+RX3xGz0WqmZ+IucNR+APkqqGOVP6rY+xMSi0OAuLhNpwi8ZrleMIYdQigervuzY21
+ yI+cla6U/g4or314Bn0XbWwP8pIZwUM=
+X-Authority-Analysis: v=2.4 cv=HvbjiETS c=1 sm=1 tr=0 ts=6b21b226 cx=c_pps
+ a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=EUspDBNiAAAA:8 a=-J31N3aERdEwpNg_7ckA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=dawVfQjAaf238kedN5IG:22
+X-Proofpoint-GUID: aGyuAcJTrP2-3mhFE-lzUmMCCkW4GmjP
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-15_04,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 phishscore=0 adultscore=0 bulkscore=0 impostorscore=0
- clxscore=1015 priorityscore=1501 lowpriorityscore=0 spamscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612150085
-Received-SPF: pass client-ip=205.220.180.131;
- envelope-from=pierrick.bouvier@oss.qualcomm.com;
- helo=mx0b-0031df01.pphosted.com
+ bulkscore=0 adultscore=0 impostorscore=0 suspectscore=0 lowpriorityscore=0
+ clxscore=1015 malwarescore=0 phishscore=0 priorityscore=1501 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150085
+Received-SPF: pass client-ip=205.220.168.131;
+ envelope-from=philmd@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
 X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -166,142 +147,66 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/14/2026 8:06 PM, Alistair wrote:
-> On Thu, 2026-12-10 at 09:08 +0100, Philippe Mathieu-Daudé wrote:
->> On 10/12/26 04:42, Alistair wrote:
->>> On Wed, 2026-12-02 at 21:33 +0000, Pierrick Bouvier wrote:
->>>> From: Gary Zancanelli <quic_gzancane@quicinc.com>
->>>>
->>>> See https://www.sifive.com/cores/automotive-s7-ad for more
->>>> details.
->>
->> "Double, Single, and Half-precision floating point" is detailed,
->> shouldn't misa_ext have RVF / RVD bits enabled? Or is FP optional?
->>
->>>>
->>>> We are using this cpu internally at Qualcomm. After a
->>>> conversation
->>>> with
->>>> SiFive folks, we publish this in case it might interest upstream.
->>
->> Hmm. This description doesn't add valuable info in git history.
->> Besides, RISC-V 'profile' has another meaning. Read nicer as:
->>
->> ---
->> target/riscv: Add SiFive S7-AD CPU model
->>
->> Add the 'sifive-s7-ad' vendor CPU: RV64IMAC with S and U modes
->> (privileged spec 1.12), Zba, Zbb, Zkt, Zihintpause, Sscofpmf, 8 PMP
->> regions and no paged virtual memory (satp Bare mode only).
->>
->> See https://www.sifive.com/cores/automotive-s7-ad for more details.
->> ---
->>
->>    ¯\_(ツ)_/¯
-> 
-> Good point, that is cleaner, I have updated the commit message to
-> reflect this
->
+Since commit b1b68e1094af ("xen: Add only xen-sysdev to
+dynamic sysbus device list") xen_set_dynamic_sysbus()
+allows only TYPE_XENSYSDEV, and then with commit
+74c505c6fde4 ("xen-sysdev: Remove user_creatable flag")
+that type can only be used internally by xen_be_init(),
+so the allow list entry is dead. No machine allowed
+TYPE_XENBACKEND either. Remove the function.
 
-Thank you Alistair 🙏.
+Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+---
+RFC because I'm having hard time figuring how legacy backend work.
+---
+ hw/xen/xen-legacy-backend.c | 12 ------------
+ 1 file changed, 12 deletions(-)
 
-> Alistair
-> 
->>
->>>>
->>>> Acked-by: Alistair Francis <alistair.francis@wdc.com>
->>>> Signed-off-by: Gary Zancanelli <quic_gzancane@quicinc.com>
->>>> Signed-off-by: Pierrick Bouvier
->>>> <pierrick.bouvier@oss.qualcomm.com>
->>
->> Having a SiFive Acked-by could settle the floating point question,
->> but my 2 cents.
->>
->>>
->>> Thanks!
->>>
->>> Applied to riscv-to-apply.next
->>>
->>> Alistair
->>>
->>>> ---
->>>>   target/riscv/cpu-qom.h |  1 +
->>>>   target/riscv/cpu.c     | 24 ++++++++++++++++++++++++
->>>>   2 files changed, 25 insertions(+)
->>>>
->>>> diff --git a/target/riscv/cpu-qom.h b/target/riscv/cpu-qom.h
->>>> index 61234842e3c..0aa38544094 100644
->>>> --- a/target/riscv/cpu-qom.h
->>>> +++ b/target/riscv/cpu-qom.h
->>>> @@ -49,6 +49,7 @@
->>>>   #define TYPE_RISCV_CPU_SIFIVE_E31      
->>>> RISCV_CPU_TYPE_NAME("sifive-
->>>> e31")
->>>>   #define TYPE_RISCV_CPU_SIFIVE_E34      
->>>> RISCV_CPU_TYPE_NAME("sifive-
->>>> e34")
->>>>   #define TYPE_RISCV_CPU_SIFIVE_E51      
->>>> RISCV_CPU_TYPE_NAME("sifive-
->>>> e51")
->>>> +#define TYPE_RISCV_CPU_SIFIVE_S7_AD    
->>>> RISCV_CPU_TYPE_NAME("sifive-
->>>> s7-ad")
->>>>   #define TYPE_RISCV_CPU_SIFIVE_U        
->>>> RISCV_CPU_TYPE_NAME("sifive-
->>>> u")
->>>>   #define TYPE_RISCV_CPU_SIFIVE_U34      
->>>> RISCV_CPU_TYPE_NAME("sifive-
->>>> u34")
->>>>   #define TYPE_RISCV_CPU_SIFIVE_U54      
->>>> RISCV_CPU_TYPE_NAME("sifive-
->>>> u54")
->>>> diff --git a/target/riscv/cpu.c b/target/riscv/cpu.c
->>>> index 15c27f4ce46..87b15692326 100644
->>>> --- a/target/riscv/cpu.c
->>>> +++ b/target/riscv/cpu.c
->>>> @@ -3608,6 +3608,30 @@ static const TypeInfo
->>>> riscv_cpu_type_infos[] =
->>>> {
->>>>           .misa_mxl_max = MXL_RV64
->>>>       ),
->>>>   
->>>> +    DEFINE_RISCV_CPU(TYPE_RISCV_CPU_SIFIVE_S7_AD,
->>>> TYPE_RISCV_VENDOR_CPU,
->>>> +        .misa_mxl_max = MXL_RV64,
->>>> +        .misa_ext = RVI | RVM | RVA | RVC | RVS | RVU,
->>>> +        .priv_spec = PRIV_VERSION_1_12_0,
->>>> +
->>>> +        .cfg.mmu = true,
->>>> +        .cfg.ext_zifencei = true,
->>>> +        .cfg.ext_zicsr = true,
->>>> +        .cfg.pmp = true,
->>>> +        .cfg.pmp_regions = 8,
->>>> +        .cfg.ext_zihintpause = true,
->>>> +        .cfg.ext_zba = true,
->>>> +        .cfg.ext_zbb = true,
->>>> +        .cfg.ext_zkt = true,
->>>> +        .cfg.ext_sscofpmf = true,
->>>> +        .cfg.ext_svadu = false,
->>>> +        .cfg.pmu_mask = MAKE_64BIT_MASK(3, 29),
->>>> +        .cfg.max_satp_mode = VM_1_10_MBARE,
->>>> +
->>>> +        .cfg.mvendorid = 0x489,
->>>> +        .cfg.marchid = UINT64_C(0x8000000000000d07),
->>>> +        .cfg.mimpid = UINT64_C(0x0a231123),
->>>> +    ),
->>>> +
->>>>       DEFINE_RISCV_CPU(TYPE_RISCV_CPU_SIFIVE_U54,
->>>> TYPE_RISCV_CPU_SIFIVE_U,
->>>>           .misa_mxl_max = MXL_RV64,
->>>>       ),
->>>
+diff --git a/hw/xen/xen-legacy-backend.c b/hw/xen/xen-legacy-backend.c
+index 54af62467258..e227e528f8df 100644
+--- a/hw/xen/xen-legacy-backend.c
++++ b/hw/xen/xen-legacy-backend.c
+@@ -25,7 +25,6 @@
+ #include "qemu/osdep.h"
+ 
+ #include "hw/core/sysbus.h"
+-#include "hw/core/boards.h"
+ #include "hw/core/qdev-properties.h"
+ #include "qemu/main-loop.h"
+ #include "qapi/error.h"
+@@ -576,15 +575,6 @@ static int xenstore_scan(const char *type, int dom, const struct XenDevOps *ops)
+ 
+ /* -------------------------------------------------------------------- */
+ 
+-static void xen_set_dynamic_sysbus(void)
+-{
+-    Object *machine = qdev_get_machine();
+-    ObjectClass *oc = object_get_class(machine);
+-    MachineClass *mc = MACHINE_CLASS(oc);
+-
+-    machine_class_allow_dynamic_sysbus_dev(mc, TYPE_XENSYSDEV);
+-}
+-
+ void xen_be_init(void)
+ {
+     xenstore = qemu_xen_xs_open();
+@@ -602,8 +592,6 @@ void xen_be_init(void)
+     sysbus_realize_and_unref(SYS_BUS_DEVICE(xen_sysdev), &error_fatal);
+     xen_sysbus = qbus_new(TYPE_XENSYSBUS, xen_sysdev, "xen-sysbus");
+     qbus_set_bus_hotplug_handler(xen_sysbus);
+-
+-    xen_set_dynamic_sysbus();
+ }
+ 
+ int xen_be_register(const char *type, const struct XenDevOps *ops)
+-- 
+2.55.0
 
 
