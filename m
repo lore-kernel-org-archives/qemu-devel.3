@@ -1,110 +1,97 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9588A606A339
-	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 19:36:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5C51606A31D
+	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 19:40:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=VwMHDxKZ;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6x7hpZA3;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=VwMHDxKZ;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6x7hpZA3
+	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=bEgo6+sr
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdYIX-0003nt-7m; Tue, 15 Dec 2026 14:34:53 -0500
+	id 1xdYNB-00068l-NP; Tue, 15 Dec 2026 14:39:41 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <farosas@suse.de>) id 1xdYIO-0003lt-0C
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 14:34:45 -0500
-Received: from smtp-out1.suse.de ([2a07:de40:b251:101:10:150:64:1])
+ (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
+ id 1xdYN9-00067L-Nn
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 14:39:39 -0500
+Received: from mail-oi1-x22a.google.com ([2607:f8b0:4864:20::22a])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <farosas@suse.de>) id 1xdYIL-0004ql-Fp
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 14:34:43 -0500
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
- (No client certificate requested)
- by smtp-out1.suse.de (Postfix) with ESMTPS id 3008021B3C;
- Tue, 15 Dec 2026 19:34:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
- t=1797363276; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=n17vefOBTaXphuaVJmtvKtZcj9nQFdxXPAsj+8vVuqc=;
- b=VwMHDxKZR7EF+CCfIjIFXw+DNV2X+aC47/P1MXXpK0mltO4FFATa1bg9JHuOjb6tB1+17N
- lWUkcqyhbEIgbuW+lrlc+11cuSudgvb2VMcNykicz1tEMofhgOWCDZRKk2tvfAn/+7/CW3
- cz8P8rSUvWgDsr4E18OXauCnBMns7I0=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
- s=susede2_ed25519; t=1797363276;
- h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=n17vefOBTaXphuaVJmtvKtZcj9nQFdxXPAsj+8vVuqc=;
- b=6x7hpZA3EdH/HPmcapWNgufPE+SxzX+OUiFxCo4D2Lbi+hp3AjM2tBqDrW8URYxFkPp5Zm
- 7YPFyRjSqUK4VbAA==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
- t=1797363276; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=n17vefOBTaXphuaVJmtvKtZcj9nQFdxXPAsj+8vVuqc=;
- b=VwMHDxKZR7EF+CCfIjIFXw+DNV2X+aC47/P1MXXpK0mltO4FFATa1bg9JHuOjb6tB1+17N
- lWUkcqyhbEIgbuW+lrlc+11cuSudgvb2VMcNykicz1tEMofhgOWCDZRKk2tvfAn/+7/CW3
- cz8P8rSUvWgDsr4E18OXauCnBMns7I0=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
- s=susede2_ed25519; t=1797363276;
- h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=n17vefOBTaXphuaVJmtvKtZcj9nQFdxXPAsj+8vVuqc=;
- b=6x7hpZA3EdH/HPmcapWNgufPE+SxzX+OUiFxCo4D2Lbi+hp3AjM2tBqDrW8URYxFkPp5Zm
- 7YPFyRjSqUK4VbAA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
- (No client certificate requested)
- by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 920CB1344F;
- Tue, 15 Dec 2026 19:34:35 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
- by imap1.dmz-prg2.suse.org with ESMTPSA id YZ4FC0uWIWvTPgAAD6G6ig
- (envelope-from <farosas@suse.de>); Tue, 15 Dec 2026 19:34:35 +0000
-From: Fabiano Rosas <farosas@suse.de>
-To: Peter Xu <peterx@redhat.com>, qemu-devel@nongnu.org
-Cc: Jiri Denemark <jdenemar@redhat.com>, Serge Hallyn <sergeh@kernel.org>,
- Juraj Marcin <jmarcin@redhat.com>, peterx@redhat.com, Vladimir
- Sementsov-Ogievskiy <vsementsov@yandex-team.ru>, =?utf-8?Q?Daniel_P_=2E?=
- =?utf-8?Q?_Berrang=C3=A9?=
- <berrange@redhat.com>, Haresh Khandelwal <hakhande@redhat.com>
-Subject: Re: [PATCH RFC 16/21] migration: Add "handshake" migration parameter
-In-Reply-To: <20261207191644.1521268-17-peterx@redhat.com>
-References: <20261207191644.1521268-1-peterx@redhat.com>
- <20261207191644.1521268-17-peterx@redhat.com>
-Date: Tue, 15 Dec 2026 16:34:33 -0300
-Message-ID: <874icebanq.fsf@suse.de>
+ (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
+ id 1xdYN7-0007oK-EV
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 14:39:39 -0500
+Received: by mail-oi1-x22a.google.com with SMTP id
+ 5614622812f47-4c5d8c7f326so456453b6e.1
+ for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 11:39:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=tenstorrent.com; s=google; t=1797363576; x=1797968376; darn=nongnu.org;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=3JdFBQTSsTps6tQtdx9tuBRxTCxyp/TOi1NwadCmpeA=;
+ b=bEgo6+srMB5sEzvlTFQs5D93OW9WvudmwSZoQxwziTQmEmjPXotjDHGFEvt1E7zTVC
+ DgbgLRfb5fJ/Cd5ZGm8UKdgLe0CtmlHUruyKF2cb1Oqp5j2fVpvauwF37eso49sBWT+U
+ hSUbeodVtEVvX4vSuIa0dxog0iugY1+a8525AYBs49cZPasyEbtqJPvc9sJDn7iLwZPL
+ Xitfezgfk+d2DkKttGeeJCmFkq9c+1YbJBLttxjY1xq75APcPOo3667AWmLpPSSPbWlG
+ sFB3CtSTIaZjgveFfAzL2yHDM/I7Iueebmd9O/G9QSgAEvGkmqwEcalATNhm6wX3Hh+E
+ u2ww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797363576; x=1797968376;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=3JdFBQTSsTps6tQtdx9tuBRxTCxyp/TOi1NwadCmpeA=;
+ b=qqCfHgKP7jmbA5NWNvR8Ar0TtiXdY85loSfBt8EkUkKj7U7xj4/WnpCPJdYHBbOB+4
+ 4wZ5OvgDOeorcf63E9JcOZT9gn4ehB4wdWBDfixVsG7xX1Z17LG+qg5ZI85OGY6ImtsM
+ /6Rd8qPaqMf78gu+3ZWNrwtzyiZk8YswsHQ0hilCBk53lNhMTFvB07YP+S0e2qqk01k9
+ lCQusoF9FzzjB/ZUlQPbBnUPRwd9fQKqYpGEYTiTko97aVgzhsinPywXRL0Iod4TWo46
+ 9ClBLzRbN+J68e46elziAIno+c1CJiKPGNHRcOydGHZDHtJcD1NDRPTlCnc731zJHkdm
+ anIg==
+X-Gm-Message-State: AB4q+uEybdrlV6OEVDgsL6mcb5Clwjc5jwAHW0+94R6VB5IU3iQpTbs4
+ 3gISKsPIEofuv+RG54gJt26Hf2MVgOE5c2ARKfHxiBouV1S2ALuGp1xZT4pdPJmavnU=
+X-Gm-Gg: AZFdTZcvBKdGQnzqT0SI1yxhjI8NhFrrxqIJtXGm9v2LGdLoLpb9D856fL7YLIZyLPC
+ u7HyX8RuMkDkVYrVdBj/ubNl/t7nyzUcwXY46eWLvvLlWIq51fXuCCLIgdYLlfFzWd/78g9XXYF
+ S5JmUiRSkDPvqjbMgO3pff7uJvXkc9agmEMnIqtHH64cGQFB74KvKK8OE0B3CSVs+C5u18etqFU
+ 1xt1qWgDZtaqnEcumbHRAFOljonCyAAhBArdL6D/5pLiSGxFZ+iw8lyylffkDg2VWAM3rK1F27t
+ k4ZVmlZMwV8v9pOV5LLxwOxeoDDKmkf4h+Ua9kY0ZAqFzoAYXvg0A9SG5gv7s1N4eSPYHJtyKJd
+ 7rdA/D/r+zMEzFdkzuNiHpXggU/RpVsNOWqmpNXV6dtAWK9DBWWMjxIKcaXEO7PoWgoC6oFjCxb
+ 7z2Q/XhWnnw7pkCF//VjOKi/o0qbgs1WnkaPYE6rxt3CUa4xt+CtJdM1Z9cxzlEXR3pGZ2F3bxd
+ 5yDqKSbMoEfNmpq8+RcPgeRqXzshgQATtfQJyDAS5bAJlHPeqktVMn2deu+Kwonpgbo+cjJlCTP
+ qbgVIaAi7y8s20ZaJ56RivkpZoZgm0wnbJDhs02MSddXqD0cgnZ6xoZPsY1GYjBgT0m+TnPbLr4
+ 5Dz4=
+X-Received: by 2002:a05:6808:1b24:b0:580:313b:1e44 with SMTP id
+ 5614622812f47-581e56cc52bmr698759b6e.37.1797363575852; 
+ Tue, 15 Dec 2026 11:39:35 -0800 (PST)
+Received: from [10.200.24.109] ([12.55.13.134])
+ by smtp.gmail.com with ESMTPSA id
+ 5614622812f47-58043a11495sm2006273b6e.1.2026.12.15.11.39.35
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 15 Dec 2026 11:39:35 -0800 (PST)
+From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+Subject: [PATCH 00/17] Designware PCIe fixes and new functionality
+Date: Tue, 15 Dec 2026 13:39:21 -0600
+Message-Id: <20261215-asrinivasan-designware_pcie_fixes-v1-0-835d3802030d@oss.tenstorrent.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Spam-Score: -13.30
-X-Spamd-Result: default: False [-13.30 / 50.00]; SUSE_INTERNAL_BYPASS(-9.00)[];
- BAYES_HAM(-3.00)[100.00%]; NEURAL_HAM_LONG(-1.00)[-1.000];
- NEURAL_HAM_SHORT(-0.20)[-1.000]; MIME_GOOD(-0.10)[text/plain];
- TO_MATCH_ENVRCPT_ALL(0.00)[];
- DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
- ARC_NA(0.00)[]; RCVD_TLS_ALL(0.00)[]; MIME_TRACE(0.00)[0:+];
- FROM_HAS_DN(0.00)[]; MISSING_XM_UA(0.00)[];
- RCVD_VIA_SMTP_AUTH(0.00)[]; FROM_EQ_ENVFROM(0.00)[];
- TO_DN_SOME(0.00)[]; RCVD_COUNT_TWO(0.00)[2];
- RCPT_COUNT_SEVEN(0.00)[9]; MID_RHS_MATCH_FROM(0.00)[];
- DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
-Received-SPF: pass client-ip=2a07:de40:b251:101:10:150:64:1;
- envelope-from=farosas@suse.de; helo=smtp-out1.suse.de
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAGmXIWsC/yXMQQrCMBBG4auUWRtIQirqVUTKmP6t42IsmVqF0
+ rsbdfnx4K1kKAKjU7NSwSImD60Iu4byjXWEk76aoo/7EEPr2IqoLGysrofJqC8u6KYs6AZ5w5x
+ P4cjtwQ+JE9XPVPALdXO+/G3P6x15/o5p2z7H/4hkhQAAAA==
+X-Change-ID: 20261215-asrinivasan-designware_pcie_fixes-0419a580f4a4
+To: qemu-devel@nongnu.org
+Cc: Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org, 
+ Bernhard Beschow <shentey@gmail.com>, Joel Stanley <joel@jms.id.au>, 
+ "Michael S. Tsirkin" <mst@redhat.com>, 
+ Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+X-Mailer: b4 0.15.1
+Received-SPF: pass client-ip=2607:f8b0:4864:20::22a;
+ envelope-from=asrinivasan@tenstorrent.com; helo=mail-oi1-x22a.google.com
+X-Spam_score_int: -19
+X-Spam_score: -2.0
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_NONE=-0.0001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -116,301 +103,83 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Peter Xu <peterx@redhat.com> writes:
+This series consists of fixes and feature enhancements to the designware
+pcie controller model in QEMU. This controller is currently used by
+some iMX6-8 machines, but endpoints connected to the controller do not
+function once linux boots.
 
-> Add a new migration parameter "handshake", which will allow source and
-> destination QEMUs to talk to each other and settle the rest protocols to
-> be used for the migration afterwards.
->
-> Since we have ongoing work to make all capabilities to parameters, I used
-> a parameter directly for the feature, rather than a new capability that we
-> used to do.  This should hopefully make the concurrent work slightly
-> easier.
+The first 8 patches are fixes to the controller to get it working on
+these existing machines. A test is also added to the imx8mp-evk machine
+that exercises the controller with virtio-blk (with iommu_platform=on)
+and e1000 endpoints. These tests should ensure the MSI, DMA and IO
+address space work properly with this controller. Some of these fixes
+are adapted from Bernhard Beschow's series from last year [1].
 
-Why should this be user-controlled at all? We can keep compatibility
-with the property set via the machine-type.
+The remaining 9 patches add additional functionality to the controller.
+Some of the features added are: greater than 4G window sizes, IO address
+space that sits on 32-bit addresses, unrolled iATU region, multiple RCs
+in the same machine and instantiating the controller in a machine that
+has it's own IOMMU. Many of these features are configurable options of
+the designware IP, and qdev properties are used to enable/disable these
+features.
 
->
-> This patch only adds the parameter and the rule to enable it: the feature
-> is enabled only when (1) the user selected it (e.g. old machine types
-> should never enable it), and (2) the migration is socket based.  Nothing
-> consumes it yet.
->
-> Signed-off-by: Peter Xu <peterx@redhat.com>
-> ---
->  qapi/migration.json            |  8 ++++++++
->  migration/handshake.h          | 14 ++++++++++++++
->  migration/migration.h          |  8 ++++++++
->  migration/options.h            |  1 +
->  migration/handshake.c          | 22 ++++++++++++++++++++++
->  migration/migration-hmp-cmds.c |  4 ++++
->  migration/migration.c          |  2 ++
->  migration/options.c            | 10 ++++++++++
->  migration/socket.c             |  5 +++++
->  migration/meson.build          |  1 +
->  10 files changed, 75 insertions(+)
->  create mode 100644 migration/handshake.h
->  create mode 100644 migration/handshake.c
->
-> diff --git a/qapi/migration.json b/qapi/migration.json
-> index 889a9b89c2..be03161a1b 100644
-> --- a/qapi/migration.json
-> +++ b/qapi/migration.json
-> @@ -820,6 +820,7 @@
->             'direct-io',
->             { 'name': 'x-rdma-chunk-size', 'features': [ 'unstable' ] },
->             'cpr-exec-command',
-> +           'handshake',
->             { 'name': 'local', 'features': [ 'unstable' ] } ] }
->  
->  ##
-> @@ -1011,6 +1012,12 @@
->  #     local migration optimizations.  This will be documented against
->  #     the device backends where it applies.  (Since 11.2)
->  #
-> +# @handshake: Enable the handshake process at setup phase.  Only
-> +#     used in socket based migrations and ignored otherwise.  During
-> +#     the handshake phase, both source and destination QEMUs will
-> +#     communicate and define the protocols to be used in the follow
-> +#     up migration procedure.  (Since 12.0)
-> +#
->  # Features:
->  #
->  # @unstable: Members @local, @x-checkpoint-delay, @x-rdma-chunk-size,
-> @@ -1053,6 +1060,7 @@
->              '*x-rdma-chunk-size': { 'type': 'uint64',
->                                      'features': [ 'unstable' ] },
->              '*cpr-exec-command': [ 'str' ],
-> +            '*handshake': 'bool',
->              '*local': { 'type': 'bool',
->                          'features': [ 'unstable' ] } } }
->  
-> diff --git a/migration/handshake.h b/migration/handshake.h
-> new file mode 100644
-> index 0000000000..5cfbae71a4
-> --- /dev/null
-> +++ b/migration/handshake.h
-> @@ -0,0 +1,14 @@
-> +/*
-> + * Migration handshake logic.
-> + *
-> + * Copyright (c) 2026 Red Hat Inc
-> + *
-> + * SPDX-License-Identifier: GPL-2.0-or-later
-> + */
-> +#ifndef MIGRATION_HANDSHAKE_H
-> +#define MIGRATION_HANDSHAKE_H
-> +
-> +/* Enable handshake for socket migrations (if machine supports) */
+These features are needed to get the designware pcie controller working
+on RISC-V machines like the spacemit-k3 (being added to qemu here[2])
+and tt-atlantis [3]. PCIe support will be added to these machines in
+the future.
 
-"Enable handshake if the machine-type supports it"
+One missing feature from the controller (that these RISC-V systems
+with this IP have) is support for more than 4 inbound/outbound
+viewports. This is however not needed at the moment as the 4 outbound
+viewports the controller implements covers the PCIe ranges that the host
+needs to access(CFG, IO, MMIO32 and MMIO64).
 
-Let's keep the implementation details somewhere else.
+[1] https://lore.kernel.org/qemu-devel/20250820211932.27302-1-shentey@gmail.com/
+[2] https://lore.kernel.org/qemu-riscv/20261129-spacemit_k3-v2-0-462c078463e9@oss.tenstorrent.com/
+[3] https://www.qemu.org/docs/master/system/riscv/tt_atlantis.html
 
-> +void migration_handshake_enable(void);
-> +
-> +#endif /* MIGRATION_HANDSHAKE_H */
-> diff --git a/migration/migration.h b/migration/migration.h
-> index 2cd2d5beae..2693cba077 100644
-> --- a/migration/migration.h
-> +++ b/migration/migration.h
-> @@ -584,6 +584,14 @@ struct MigrationState {
->       * anything as input.
->       */
->      bool has_block_bitmap_mapping;
-> +
-> +    /*
-> +     * NOTE: the @handshake parameter in migration parameters controls
-> +     * general enablement of the feature.  Here, @handshake_enabled is set
-> +     * only if finally enabled in this migration (e.g. only set on socket
-> +     * migrations).
-> +     */
-> +    bool handshake_enabled;
+Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+---
+Anirudh Srinivasan (13):
+      hw/pci-host/designware: check only the TYPE field of CR1 register
+      hw/pci-host/designware: calculate viewport size correctly in 64-bit scenarios
+      hw/pci-host/designware: Pass unmatched inbound accesses through to system memory
+      tests/functional: Exercise the designware pcie controller in imx8mp_evk tests
+      hw/pci-host/designware: Allow configuring IP version register
+      hw/pci-host/designware: Add support for larger than 4G windows
+      hw/pci-host/designware: Support multiple root complexes in a machine
+      hw/pci-host/designware: Move atu register handling to separate function
+      hw/pci-host/designware: Support unrolled iATU region
+      hw/pci-host/designware: Support controllers that are behind an iommu
+      hw/pci-host/designware: Allow customizing cpu-memory pointer used for configuring windows
+      hw/pci: Clear upper 16 bits of IO base/limit register on bridge reset
+      hw/pci-host/designware: Support 32-bit I/O addresses
 
-Good time to create a global object that is shared between the two
-sides. Otherwise I imagine we'll start sprinkling migrate_get_current()
-in the incoming code just for this.
+Bernhard Beschow (4):
+      hw/pci-host/designware: Implement I/O space
+      hw/pci-host/designware: Fix I/O range
+      hw/pci-host/designware: Implement device reset
+      hw/arm/fsl-imx8mp: Do not map PCI window as unimplemented
 
-struct MigrationSharedState {
-    bool handshake_enabled;                     
-}
+ hw/arm/fsl-imx8mp.c                         |   1 +
+ hw/pci-host/designware.c                    | 431 ++++++++++++++++++++++------
+ hw/pci/pci_bridge.c                         |   2 +
+ include/hw/pci-host/designware.h            |  23 +-
+ tests/functional/aarch64/test_imx8mp_evk.py | 111 ++++---
+ 5 files changed, 444 insertions(+), 124 deletions(-)
+---
+base-commit: f210851c088e477e9b79fa906b60c4f15a8bb011
+change-id: 20261215-asrinivasan-designware_pcie_fixes-0419a580f4a4
 
-(we can rename later)
+Best regards,
+--  
+Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
 
->  };
->  
->  void migrate_set_state(MigrationStatus *state, MigrationStatus old_state,
-> diff --git a/migration/options.h b/migration/options.h
-> index c7da2d0b5b..8069b844c1 100644
-> --- a/migration/options.h
-> +++ b/migration/options.h
-> @@ -88,6 +88,7 @@ const char *migrate_tls_hostname(void);
->  uint64_t migrate_xbzrle_cache_size(void);
->  ZeroPageDetection migrate_zero_page_detection(void);
->  uint64_t migrate_rdma_chunk_size(void);
-> +bool migrate_handshake(void);
->  
->  /* parameters helpers */
->  
-> diff --git a/migration/handshake.c b/migration/handshake.c
-> new file mode 100644
-> index 0000000000..eceafe3da4
-> --- /dev/null
-> +++ b/migration/handshake.c
-> @@ -0,0 +1,22 @@
-> +/*
-> + * Migration handshake logic.
-> + *
-> + * Copyright (c) 2026 Red Hat Inc
-> + *
-> + * SPDX-License-Identifier: GPL-2.0-or-later
-> + */
-> +
-> +#include "qemu/osdep.h"
-> +
-> +#include "handshake.h"
-> +#include "migration.h"
-> +
-> +void migration_handshake_enable(void)
-> +{
-> +    MigrationState *s = migrate_get_current();
-> +
-> +    /* Only enable if the user selected */
-> +    if (s->parameters.handshake) {
-> +        s->handshake_enabled = true;
-> +    }
-> +}
-> diff --git a/migration/migration-hmp-cmds.c b/migration/migration-hmp-cmds.c
-> index 27b38d0e5f..fccdff1791 100644
-> --- a/migration/migration-hmp-cmds.c
-> +++ b/migration/migration-hmp-cmds.c
-> @@ -754,6 +754,10 @@ void hmp_migrate_set_parameter(MonitorHMP *hmp, const QDict *qdict)
->          p->has_x_rdma_chunk_size = true;
->          visit_type_size(v, param, &p->x_rdma_chunk_size, &err);
->          break;
-> +    case MIGRATION_PARAMETER_HANDSHAKE:
-> +        p->has_handshake = true;
-> +        visit_type_bool(v, param, &p->handshake, &err);
-> +        break;
->      case MIGRATION_PARAMETER_CPR_EXEC_COMMAND: {
->          /*
->           * NOTE: g_autofree will only auto g_free() the strv array when
-> diff --git a/migration/migration.c b/migration/migration.c
-> index f87d987b86..355fe027b0 100644
-> --- a/migration/migration.c
-> +++ b/migration/migration.c
-> @@ -669,6 +669,7 @@ migration_incoming_state_setup(MigrationIncomingState *mis, Error **errp)
->          return false;
->      }
->  
-> +    migrate_get_current()->handshake_enabled = false;
->      migrate_set_state(&mis->state, current, MIGRATION_STATUS_SETUP);
->      return true;
->  }
-> @@ -1784,6 +1785,7 @@ int migrate_init(MigrationState *s, Error **errp)
->      migration_reset_vfio_bytes_transferred();
->  
->      s->postcopy_package_loaded = false;
-> +    s->handshake_enabled = false;
->  
->      return 0;
->  }
-> diff --git a/migration/options.c b/migration/options.c
-> index bd40394aa7..1483e51499 100644
-> --- a/migration/options.c
-> +++ b/migration/options.c
-> @@ -134,6 +134,8 @@ const Property migration_properties[] = {
->                        DEFAULT_MIGRATE_CPU_THROTTLE_INCREMENT),
->      DEFINE_PROP_BOOL("x-cpu-throttle-tailslow", MigrationState,
->                        parameters.cpu_throttle_tailslow, false),
-> +    DEFINE_PROP_BOOL("handshake", MigrationState,
-> +                     parameters.handshake, false),
->      DEFINE_PROP_SIZE("x-max-bandwidth", MigrationState,
->                        parameters.max_bandwidth, MAX_THROTTLE),
->      DEFINE_PROP_SIZE("avail-switchover-bandwidth", MigrationState,
-> @@ -974,6 +976,13 @@ int migrate_multifd_zlib_level(void)
->      return s->parameters.multifd_zlib_level;
->  }
->  
-> +bool migrate_handshake(void)
-> +{
-> +    MigrationState *s = migrate_get_current();
-> +
-> +    return s->handshake_enabled;
-> +}
-> +
->  int migrate_multifd_qatzip_level(void)
->  {
->      MigrationState *s = migrate_get_current();
-> @@ -1163,6 +1172,7 @@ static void migrate_mark_all_params_present(MigrationParameters *p)
->          &p->has_x_vcpu_dirty_limit_period, &p->has_vcpu_dirty_limit,
->          &p->has_mode, &p->has_zero_page_detection, &p->has_direct_io,
->          &p->has_x_rdma_chunk_size, &p->has_cpr_exec_command, &p->has_local,
-> +        &p->has_handshake,
->      };
->  
->      len = ARRAY_SIZE(has_fields);
-> diff --git a/migration/socket.c b/migration/socket.c
-> index 31bfa1eeeb..7ccd2edc6b 100644
-> --- a/migration/socket.c
-> +++ b/migration/socket.c
-> @@ -30,6 +30,7 @@
->  #include "options.h"
->  #include "qapi/clone-visitor.h"
->  #include "qapi/qapi-visit-sockets.h"
-> +#include "handshake.h"
->  
->  struct SocketOutgoingArgs {
->      SocketAddress *saddr;
-> @@ -87,6 +88,8 @@ void socket_connect_outgoing(MigrationState *s, SocketAddress *saddr,
->      struct SocketConnectData *data = g_new0(struct SocketConnectData, 1);
->      SocketAddress *addr = QAPI_CLONE(SocketAddress, saddr);
->  
-> +    migration_handshake_enable();
-> +
-
-Hm, isn't this already super late? This thing should be in qmp_migrate()
-and then we work around all the TLS and CPR issues and whatnot. There's
-several options already consumed at this point that we might want to
-include in the handshake in the future.
-
-To be clear, I do think we should keep the handshake as socket-only, but
-just as a matter of design decision. We could still conceivably find
-ways to include the other transports in the future. It's not like we
-don't already check the transport type very early.
-
-I think something like migration_transport_can_handshake() right at the
-beginning would be ideal.
-
->      data->s = s;
->  
->      /* in case previous migration leaked it */
-> @@ -163,6 +166,8 @@ void socket_connect_incoming(SocketAddress *saddr, Error **errp)
->      size_t i;
->      int num = socket_get_max_channels();
->  
-> +    migration_handshake_enable();
-> +
->      qio_net_listener_set_name(listener, "migration-socket-listener");
->  
->      if (qio_net_listener_open_sync(listener, saddr, num, errp) < 0) {
-> diff --git a/migration/meson.build b/migration/meson.build
-> index 4ab9d99cea..6c0cc61d29 100644
-> --- a/migration/meson.build
-> +++ b/migration/meson.build
-> @@ -23,6 +23,7 @@ system_ss.add(files(
->    'fd.c',
->    'file.c',
->    'global_state.c',
-> +  'handshake.c',
->    'migration.c',
->    'multifd.c',
->    'multifd-device-state.c',
 
