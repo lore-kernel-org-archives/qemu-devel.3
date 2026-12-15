@@ -1,148 +1,142 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E159606A31D
-	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 22:26:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FCE5606A31D
+	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 22:37:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=famBPFID;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XHzNi1aH
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=L5k5Aflz;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QqkIcK0c
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdauq-0001Bs-8x; Tue, 15 Dec 2026 17:22:36 -0500
+	id 1xdb8O-0007Ua-Vp; Tue, 15 Dec 2026 17:36:37 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
- id 1xdatX-0008Lk-Bb
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 17:21:16 -0500
+ (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
+ id 1xdb8J-0007U6-C6
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 17:36:32 -0500
 Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
- id 1xdatU-0007gO-Nx
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 17:21:15 -0500
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+ (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
+ id 1xdb8H-00031U-7n
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 17:36:31 -0500
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BFLGQfJ3683890
- for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 22:21:10 GMT
+ 6BFLH6SK1462508
+ for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 22:36:26 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- GQvZgyoXe4BUYO62ZKuY6OZWfuL0y91L/M+XD9k3Cuk=; b=famBPFIDTOKpW9dH
- fR73NOeZepY04tsIVWyL6+E3xRhDefuendWpqJSgKHhOdFj95H1FYcm7UaGRsyQW
- F8MheXxRTyKlUK28iVsa8195Dkbt59WMZU3jMH97gw3tZZA50hAHqyIEHZOi951K
- FCz1Yoh0g4QunmbDLB+k6RY6XbXJix8QlG7yCNM7IVEAVXtQMoRhK+ESdLWEmria
- s9eZY8O8cN//1UfwI/5U4v2mgGdHdVd/uGNzbVfXsHITS5Yb4yRqHdtJ2CwU6h3k
- UB//s/NZ7sb8n1KvTVyTFO1l9gelMDjqSgLzxRY/Ro8r37Q5psjJKOwEiVKUslFz
- U9tEiA==
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com
- [209.85.216.70])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkbp58jg1-1
+ cc:content-transfer-encoding:content-type:date:from:message-id
+ :mime-version:subject:to; s=qcppdkim1; bh=huWJn2hOEgAZuAfa8Uu2fl
+ xXE1jBOzCVO769DBKRrFw=; b=L5k5AflziUALadNbyYG4TGTDhGACLwSxanD4tK
+ BeBkOhybz5NFG+BZD5JOL42Ri1siCmnWp5CwZFs6pFt0UOpJXi+T/sTjLFA6ZDnQ
+ MGg6MB6ngIrk2Mb/jkxKiz+/1sVON1VBL4C90MLUMIBQprT9+1aQazSN1QQpEERZ
+ xVEFyvuFGsZhZ/ezmL/R6jralT5f18rIpujb+3MQXZcIsqpD5Ff0l3b64KhCk7L+
+ RpwVRs1/oUFx1fLnxLw+tYratDbC7TDS+9NOjr38C6qQbvTsmGgYfegI8jl7wJhv
+ c2L1f2HuFYVwpLyAk9diiPJvbPLwdSS++ZjZaJf0dWyWTuPQ==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com
+ [209.85.160.197])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jk8m49e0x-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 22:21:10 +0000 (GMT)
-Received: by mail-pj1-f70.google.com with SMTP id
- 98e67ed59e1d1-3b4b76a2b95so1768972a91.1
- for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 14:21:10 -0800 (PST)
+ for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 22:36:26 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id
+ d75a77b69052e-55fc89a25dcso31044031cf.1
+ for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 14:36:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797373270; x=1797978070; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=GQvZgyoXe4BUYO62ZKuY6OZWfuL0y91L/M+XD9k3Cuk=;
- b=XHzNi1aH7R+5h8indF9SxjRzqcIlEp0sOfBfWZno5ohvkR3ZZPG2ef6Y43KGvN0/3v
- nZ2upBwMDidhAELMMKcfJVrMGppZ4CNGgf/nFHemjDma26eKamDncApJNk5LfX4KDInw
- +Y5CRO6g/75hCE0pYEQtrWDh1as02SjjJHC4MPtEWY6yBe0JiKhr4vQJekso3+G2jMVg
- 8PEukh6D0tcETttYsOBUVgXNjr2EXwUkIAFyW4jdGKlV1RBy+8b7f4YGBTIjTs8Gus1z
- Qm8enJtWr2C6ycTsF4iUoH0MZrRy4vvTSvjktj8iq21yTAj/bbp3M/E644AQQbOdM4vJ
- zcmg==
+ d=oss.qualcomm.com; s=google; t=1797374186; x=1797978986; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=huWJn2hOEgAZuAfa8Uu2flxXE1jBOzCVO769DBKRrFw=;
+ b=QqkIcK0cI6Cunnqih13/nle4rahqGaPx651X7k/ufmyV9wKP1qNS1UuxJ0D+mcsfMF
+ 41HI+f5YvFMjdsjzjQpdTE2GcZE5JsUklLChOCGjTfJ9Vcics6Z8m6a+NV/TswopkVjv
+ 4wrLeiNLUYAKCFdFdWLRxFdAAxxplg2BKNytdgQEUa5dD5oikgVQrU8Nz1wsWlkLsMdz
+ WUGEeLu8LV9GTA5Pu1xVBOpAiY2B8xWZV0/XnKpKz4apgZrsacKjT+IXiaiJPBH+9SEK
+ XUs1qPLSs40ypPtxXZnpEJIJnKeic686MYye25f1UpNAsJkmRNhPOq//+M5Uueyhd07A
+ Hnzw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797373270; x=1797978070;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=GQvZgyoXe4BUYO62ZKuY6OZWfuL0y91L/M+XD9k3Cuk=;
- b=EyRYh/9PMU/Ao8gQcjfJhrC/wceMRCnb/D/N8NwQHsVDP2h0h0hnQhWHAbbJTUAug9
- 2doqaxDMEeVFInkLORGD55BoUK6hHeatIkNl1biMnq/azjHjmHl5offhwgH92SMHoArw
- 3+MOYp2egdOEfJmpcGzW1vAKRRRLr4JBNpnSDWJN/77Bkj7Cvh77s5Xta93AGjxgYHBu
- EQxsIAGihkC6nanGK+6TV7M6Sfugtzb7zC5Tbx8AQmDWt0PIeo1TbVIOvC8/SUk4UZi3
- VIqW5t5IgLZZdEiVSsk4p9JZNIdKkUrUt9isvxBxUY3gd+JtulqT+w5hYVQwzPwKpDk7
- XYNQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErGS+Duh3+CZ0sLHTPzs/45Ai5Bxu70z4WVzPWaA2LZnT4Kr9Elbz7k4SG+/J+DayF6fiZHtALoZ0FJJ@nongnu.org
-X-Gm-Message-State: AB4q+uGur4RZuchunApymjwh91K8je81jpVMW7/yRn3Omx/lLhGNwSPU
- 61SsQ6YKSppOpqKRTu2vzpBMWtzoTo+TLCGbZ4QL0OeJmtooL3PNMkK6zWmcMfkva62pyQIFPek
- gXZUw1ulUfmaOxnFsRvEYPPOXQI2D01UcFF7URjHnWpMuMip8eoarh00oOA==
-X-Gm-Gg: AZFdTZeO48FhoQJROfEzs+T0/M1aeoHwe1hAJLiBQxoUgMTxeQgnzMApn/ATa4Uv9T0
- BUju2eNSbRl2YjR/pO79NK0+QpRGKBjXyh3JBnHNy59XImX1IA9n6GW2QsLHAHl+nFt0cgcfkY1
- YWtffcfROqzbS/V7GLH3DKEpb5qIb3MlILlSg45orOlJdShP9Jculei9fUZHwS2oZBAARJDsaW/
- fhssfgFOwfs3Ff6Z1BuGIox19tLKe3ZveLcGP2FZyT72CwvTdQeCJfkDsGYV8mvK4w1QsxqXs7Y
- Sct26SkMwQ3XuZKT0FNFJKLiPX2V0pNUnuDb5cG72ACHXZ09GoLPfNQSeY9HzQZnRA2aFx4ZsPr
- eQJ4ucSUd4v2ouofo+2dHhBPJHlbGk8iKOJygkX/9DZooOIiOQkWkLyBgIOYKt95X45OKInVmi9
- ZhUZwje3JRDXUSjLpXTTPfT8l/l9E5tG3tx1j8d8c2bCM=
-X-Received: by 2002:a17:90b:1844:b0:3b4:127a:2bc2 with SMTP id
- 98e67ed59e1d1-3b94602e64cmr679164a91.14.1797373269519; 
- Tue, 15 Dec 2026 14:21:09 -0800 (PST)
-X-Received: by 2002:a17:90b:1844:b0:3b4:127a:2bc2 with SMTP id
- 98e67ed59e1d1-3b94602e64cmr679107a91.14.1797373268984; 
- Tue, 15 Dec 2026 14:21:08 -0800 (PST)
-Received: from [192.168.1.199] (192-80-163-190.dyn.novuscom.net.
- [192.80.163.190]) by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b934b9a35csm5672908a91.0.2026.12.15.14.21.08
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 15 Dec 2026 14:21:08 -0800 (PST)
-Message-ID: <2a3e9ffe-87b5-4494-b0e8-e3cf7073741a@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 14:21:08 -0800
+ d=1e100.net; s=20260707; t=1797374186; x=1797978986;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=huWJn2hOEgAZuAfa8Uu2flxXE1jBOzCVO769DBKRrFw=;
+ b=eRxI0B0emUaGTLr0JWp97gbbPEMVV+1rgWZWVwZ8rB9qWpWDF7zs0zin6bezDOS0H7
+ ARdYYcbQ06gjqj0E0gDhoFGyWHj3FWO0fyuRwwUjEg1tpJ4FCO6LXMQVTGo7lNXputVS
+ f4S5vwr3CYSpMHDJ07gvJHSGp6gKcUmXBs9roNvFc66B7Knc2VnviyhRzF+xRIysQsNv
+ qdxJvOOxdfb/gjO1YHFD11G3QOlbcMasZtTTntMw6AVO4eMP0HBIA0lDrkqQJ6qfBIu4
+ CH/Bduy+VLf8kO2ShVzAjEtrB3evVMSrao1Kn3KT1kgjMLT2GW7KUAb0EGAP5+ZmOfDL
+ 7nzA==
+X-Gm-Message-State: AB4q+uG8tNH4n6xhLe9Y2dMtyxxTzBS9f6yVHGVwYA0Sfbaci5Z5gZvN
+ VmPGCOrDO+fVp9kCPlt6VsaKZ6PaSLWecP1bcCJkTWKMs5Xe89tFvgPx7tc6m4JQqS90tnsuOCw
+ FpBZ7raNf99dJTcMF5qBN7XuNkGk4Bogs25sHEupLQ5piT11YUjPzPYcUv9S4RSiNkzr7
+X-Gm-Gg: AZFdTZdQy4t9fmm5Ws6A6OSIh/cMw5/4y8ZDEgfY8qZeR/JeWj5e5WCY983AOmJKtFH
+ mtp4nktAcWrhmk8/0R91LI+RU4FdD8Yxjxou/0ssgjy4NSAilgpPseqQeRGlE1llybQGcijprAK
+ 3S71ExKKgPUfshuTZDrNnL/bd5QFDIxTjxk33K5eVgPEQXJrcacTVo3nIwNb/OyCY6fuHkFNR35
+ 8NpOLd2O95b1BfBh+frNycg/aa26m3kRqZVJMpIgG7acu389Ds1TQXboYnaxCnBLtPPFAMSVBZ3
+ hGgvJuBBLfWkV5IlbsfedwW5QoeJvfmuxFyOgxnOXTizgvX+irbsXuOJUrIQEgCump1qWr6lW0b
+ aLMBT+xsgMU23IZDGJ5YOCyzDl35WMtVRkzpy8F0A8+1PsHlBEpShYlSWdQQXh32n9sEDlzwM56
+ EC6bZl6UBezjZGLGW2g8Uqak3G
+X-Received: by 2002:a05:622a:30c:b0:560:1fe9:3fc5 with SMTP id
+ d75a77b69052e-5603fdc6105mr2638021cf.11.1797374185729; 
+ Tue, 15 Dec 2026 14:36:25 -0800 (PST)
+X-Received: by 2002:a05:622a:30c:b0:560:1fe9:3fc5 with SMTP id
+ d75a77b69052e-5603fdc6105mr2637661cf.11.1797374185162; 
+ Tue, 15 Dec 2026 14:36:25 -0800 (PST)
+Received: from localhost.localdomain (pmd666.hd.free.fr. [82.67.153.177])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bd8bfc2144sm72883775e9.8.2026.12.15.14.36.23
+ (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+ Tue, 15 Dec 2026 14:36:24 -0800 (PST)
+From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
+To: qemu-devel@nongnu.org
+Cc: Alistair Francis <alistair.francis@wdc.com>, qemu-riscv@nongnu.org,
+ Palmer Dabbelt <palmer@dabbelt.com>,
+ Chao Liu <chao.liu@processmission.com>,
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ Weiwei Li <liwei1518@gmail.com>, LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
+ =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
+Subject: [PATCH] target/riscv: Use host carry-less multiply for Zvbc helpers
+Date: Tue, 15 Dec 2026 23:36:22 +0100
+Message-ID: <20261215223623.296-1-philmd@oss.qualcomm.com>
+X-Mailer: git-send-email 2.55.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] tests/tcg/plugins: fix dangling key and free records
- in insn plugin
-To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>, qemu-devel@nongnu.org
-Cc: =?UTF-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>,
- Alexandre Iooss <erdnaxe@crans.org>
-References: <20261215070818.2156413-1-liguangshuo@mail.sdu.edu.cn>
-From: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <20261215070818.2156413-1-liguangshuo@mail.sdu.edu.cn>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA4OSBTYWx0ZWRfX+I/Be94H1Qjd
- XDDVtyWHVlu4Je0WDbzhmQ1ckKyMIJOKc/S8kDsWd6bxJpSrCrZIBQRK/QSX8FgCFyE7XLGLBsZ
- LwVYZOp9CyO6uIUKp+fpkXpSk1g3aYo=
-X-Proofpoint-GUID: HyPUo-8TlA1_k3AqREh3vlkZ4T7db1cm
-X-Proofpoint-ORIG-GUID: HyPUo-8TlA1_k3AqREh3vlkZ4T7db1cm
-X-Authority-Analysis: v=2.4 cv=PddqFShd c=1 sm=1 tr=0 ts=6b21bd56 cx=c_pps
- a=0uOsjrqzRL749jD1oC5vDA==:117 a=9852oil1ID9t5xBSyQ/BEA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=EUspDBNiAAAA:8 a=hPQ-YMyZT1DceSQ6y2UA:9 a=QEXdDO2ut3YA:10
- a=mQ_c8vxmzFEMiUWkPHU9:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA4OSBTYWx0ZWRfX/IQ8Wb1Sp2gi
- b0wgx8PTqxUnkWTFmohy/jNnAFSWIcEenqJmoS5zudXGFGQLpiXWQP1aRp2IGZ7LM3QoCQu06uy
- sDYLxT1259xAHEgU1KpQeRrP8bgbrpWtLJjhZzG6aZL+aQ6mVeWyTBemLDdLYwdsPiLW8ETGlWJ
- aFq1Fw9nQQyNSA+ueZxriyOzX4dycslH7K2m/WQDkrhjJQaQBIJZoOpwmQQfCwuTqX6x2XMeC+u
- KJuxFO3QkbR1IM+SNRBq9H3ke/R/R+VFuapUrAZiMfm7gW/N323Jb8bLppnua/dS54aY8zY67SQ
- Kd0PXaVxZGXkjETJgjBci6HtMtODYMo3H52CBhi2ThYPFEICpI1RQCWMDwT9R6ndkuntTo6fZhF
- NBa/XP3EDXjP4IoISplIan75gKcykJoMTsA2LMIrGBjN/VmmN+2rx0d032sIkd5Ll1mrNE50XkH
- 4eXf5/ICKHPItUooRGA==
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA5MCBTYWx0ZWRfXyzKvHLlnsaR2
+ 0BEeBvC+VtZV6FRu5X0sW4X46VNDu3EvzPjyzkZ5yYECd73MLFtNnQ+YQ4fO9ePUbrcEXAvnCmE
+ tvSMD5tUzdKyXJGi6yOsqt4OdE3VFq0=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA5MCBTYWx0ZWRfXyXveltEcbQxO
+ Ud/YTyNbCx4R7v3B924MYnmIRjAuvF8eqFnGElu2uVDSwrczXbsvnKE214ng8BjkmX4BJq9AWgn
+ PiZ9vG6wYBRihOGiblMZlLIUSGl9qoXI3E1HuMbl7KNd8zn6Vv1O3B+HDZTAJzYK4Sdqv7/QBdp
+ iCkVOdY6w8m9FKzeD2DreP8Bu/JB0lauyvQGThDrBXLVpZ+XM8vhltqtvJVqm3ac9NFJwaUOU0e
+ VFn5Q5gF65zhuZjB3QRL0PBROv9Hgonf37+/86TIrwBowURK9+G4NisITiqSJRXHLlljKCjmoGW
+ /Pj8OS1SSLw7V6jaUd1HQLTWg6gbthHW8peEEFmaXQGk+R3XbNnBKWwLS/LhSlOlqrdmuv5Rs2V
+ yIyI9MwSuG1DTyWDckWiTqgzOSMizJjhS8RfVnlVHaPTzX4Ajr214hufCEKC6D+bHuVIv9ht2kw
+ RPAmcgvuEcWrkU142JQ==
+X-Proofpoint-ORIG-GUID: 9CucJobIFso2fxi7gKZJwnhn5O69Sx-k
+X-Authority-Analysis: v=2.4 cv=Cukq4X4D c=1 sm=1 tr=0 ts=6b21c0ea cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=EUspDBNiAAAA:8 a=3G_zmSyvHGMI6PF1Z7cA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=a_PwQJl-kcHnX1M80qC6:22
+X-Proofpoint-GUID: 9CucJobIFso2fxi7gKZJwnhn5O69Sx-k
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-15_04,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 clxscore=1015 lowpriorityscore=0 bulkscore=0 suspectscore=0
- adultscore=0 spamscore=0 priorityscore=1501 impostorscore=0 phishscore=0
+ clxscore=1015 priorityscore=1501 suspectscore=0 impostorscore=0 bulkscore=0
+ spamscore=0 phishscore=0 malwarescore=0 adultscore=0 lowpriorityscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150089
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150090
 Received-SPF: pass client-ip=205.220.168.131;
- envelope-from=pierrick.bouvier@oss.qualcomm.com;
- helo=mx0a-0031df01.pphosted.com
+ envelope-from=philmd@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
 X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -154,44 +148,62 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/14/2026 11:08 PM, Guangshuo Li wrote:
-> In get_insn_record(), 'str_hash' is declared with g_autofree and passed
-> directly as the key to g_hash_table_insert(match_insn_records, ...),
-> where 'match_insn_records' stores the raw key pointer without copying
-> it. When get_insn_record() returns, g_autofree frees 'str_hash', leaving
-> a dangling key pointer in 'match_insn_records' for subsequent lookups.
-> 
-> Steal 'str_hash' via g_steal_pointer() when inserting a new record, and
-> initialize 'match_insn_records' with key and value destroy callbacks so
-> both keys and Instruction records are freed in plugin_exit().
-> 
-> Fixes: ee3878bda105 ("test/plugins: preserve the instruction record over translations")
-> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-> ---
-> v3:
-> - Drop plugin_flush callback so saved instruction records are preserved
->   across TB cache flushes (Pierrick); dropped Alex's Acked-by due to
->   code change.
-> v2:
-> - Free keys and Instruction records in match_insn_records on TB flush
->   (via qemu_plugin_register_flush_cb) and in plugin_exit() (Pierrick).
-> 
->  tests/tcg/plugins/insn.c | 17 ++++++++++++-----
->  1 file changed, 12 insertions(+), 5 deletions(-)
-> 
+Use clmul_64() for vclmul[h].{vv,vx} when the host has carry-less
+multiply instructions. Otherwise keep the single-half loops:
+clmul_64_gen() computes both halves and is slower.
 
-Thanks Guangshuo!
+Note: HAVE_CLMUL_ACCEL is evaluated twice, but the compiler merges
+the two; the outer one only selects the cheaper single-half software
+fallback.
 
-Reviewed-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+---
+ target/riscv/tcg/vcrypto_helper.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Regards,
-Pierrick
+diff --git a/target/riscv/tcg/vcrypto_helper.c b/target/riscv/tcg/vcrypto_helper.c
+index 9a0d9b4f536b..5136ed022251 100644
+--- a/target/riscv/tcg/vcrypto_helper.c
++++ b/target/riscv/tcg/vcrypto_helper.c
+@@ -24,6 +24,7 @@
+ #include "cpu.h"
+ #include "crypto/aes.h"
+ #include "crypto/aes-round.h"
++#include "crypto/clmul.h"
+ #include "crypto/sm4.h"
+ #include "exec/memop.h"
+ #include "exec/helper-proto.h"
+@@ -33,6 +34,10 @@
+ static uint64_t clmul64(uint64_t y, uint64_t x)
+ {
+     uint64_t result = 0;
++
++    if (HAVE_CLMUL_ACCEL) {
++        return int128_getlo(clmul_64(y, x));
++    }
+     for (int j = 63; j >= 0; j--) {
+         if ((y >> j) & 1) {
+             result ^= (x << j);
+@@ -44,6 +49,10 @@ static uint64_t clmul64(uint64_t y, uint64_t x)
+ static uint64_t clmulh64(uint64_t y, uint64_t x)
+ {
+     uint64_t result = 0;
++
++    if (HAVE_CLMUL_ACCEL) {
++        return int128_gethi(clmul_64(y, x));
++    }
+     for (int j = 63; j >= 1; j--) {
+         if ((y >> j) & 1) {
+             result ^= (x >> (64 - j));
+-- 
+2.55.0
+
 
