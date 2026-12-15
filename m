@@ -1,26 +1,26 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D746606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 10:16:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95028606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 10:16:58 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdPZq-0004HD-Iv; Tue, 15 Dec 2026 05:16:10 -0500
+	id 1xdPaW-0004z8-MX; Tue, 15 Dec 2026 05:16:52 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <tangtao1634@phytium.com.cn>)
- id 1xdPVy-00050U-Kv; Tue, 15 Dec 2026 05:12:11 -0500
+ id 1xdPY7-0007cQ-S0; Tue, 15 Dec 2026 05:14:24 -0500
 Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net ([162.243.164.118])
  by eggs.gnu.org with esmtp (Exim 4.90_1)
  (envelope-from <tangtao1634@phytium.com.cn>)
- id 1xdPVv-0006HB-RH; Tue, 15 Dec 2026 05:12:10 -0500
+ id 1xdPY3-0005ql-AI; Tue, 15 Dec 2026 05:14:22 -0500
 Received: from prodtpl.icoremail.net (unknown [10.12.1.20])
- by hzbj-icmmx-7 (Coremail) with UTF8SMTP id AQAAfwAnLqZrEiFroUwzCA--.7098S2;
- Tue, 15 Dec 2026 18:11:55 +0800 (CST)
+ by hzbj-icmmx-6 (Coremail) with UTF8SMTP id AQAAfwCXn1vzEiFrf9BpAg--.28566S2; 
+ Tue, 15 Dec 2026 18:14:11 +0800 (CST)
 Received: from phytium.com.cn (unknown [218.76.62.144])
- by mail (Coremail) with SMTP id AQAAf8DwSXRlEiFr3gAJAQ--.63809S3;
- Tue, 15 Dec 2026 18:11:49 +0800 (CST)
+ by mail (Coremail) with SMTP id AQAAf8DwSXTkEiFrmgEJAQ--.63824S3;
+ Tue, 15 Dec 2026 18:13:57 +0800 (CST)
 From: Tao Tang <tangtao1634@phytium.com.cn>
 To: Peter Maydell <peter.maydell@linaro.org>,
  Eric Auger <eric.auger@redhat.com>
@@ -32,23 +32,23 @@ Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org,
  Chen Baozi <chenbaozi@phytium.com.cn>,
  Jim MacArthur <jim.macarthur@linaro.org>,
  Tao Tang <tangtao1634@phytium.com.cn>
-Subject: [PATCH v7 18/28] hw/arm/smmuv3: Select and validate register banks on
- MMIO accesses
-Date: Tue, 15 Dec 2026 18:11:48 +0800
-Message-Id: <20261215101148.3426949-1-tangtao1634@phytium.com.cn>
+Subject: [PATCH v7 23/28] hw/arm/smmuv3: Select sec-sid from PCI property and
+ validate SECURE_IMPL
+Date: Tue, 15 Dec 2026 18:13:56 +0800
+Message-Id: <20261215101356.3430424-1-tangtao1634@phytium.com.cn>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261215095517.3401069-1-tangtao1634@phytium.com.cn>
 References: <20261215095517.3401069-1-tangtao1634@phytium.com.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: AQAAf8DwSXRlEiFr3gAJAQ--.63809S3
-X-CM-SenderInfo: pwdqw3tdrrljuu6sx5pwlxzhxfrphubq/1tbiAQAKBWsgQ8kEnQAAsW
-Authentication-Results: hzbj-icmmx-7; spf=neutral smtp.mail=tangtao163
+X-CM-TRANSID: AQAAf8DwSXTkEiFrmgEJAQ--.63824S3
+X-CM-SenderInfo: pwdqw3tdrrljuu6sx5pwlxzhxfrphubq/1tbiAQAKBWsgQ8kEqwAAsg
+Authentication-Results: hzbj-icmmx-6; spf=neutral smtp.mail=tangtao163
  4@phytium.com.cn;
-X-Coremail-Antispam: 1Uk129KBjvJXoWxKryUJFyrur1furW8JryrWFg_yoWfGr1xpr
- WkGryFgr1DKayfJFZxJa1UC3W8Jan2gr1ayr9xK34UuayUtw1xXay0934S9ryDGFyUZws5
- WrWfCr43ur1qy3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
+X-Coremail-Antispam: 1Uk129KBjvJXoWxKr4rGryrZw13tF17uFy7GFg_yoW3CFWUpF
+ W8ZasIqrW8GFn7Aa9Iqw4293W5Xan3WF1rtryfKas5Cry7Jrn5tr4vkw1avryDGrWDZa13
+ ZayIqFW5ur17A3DanT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
  DUYxn0WfASr-VFAU7a7-sFnT9fnUUIcSsGvfJ3UbIYCTnIWIevJa73UjIFyTuYvj4RJUUU
  UUUUU
 Received-SPF: pass client-ip=162.243.164.118;
@@ -78,265 +78,236 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Modify the main MMIO handlers to select the target register bank from the
-memory-mapped offset.
+Read each PCI device's sec-sid property in smmu-common and cache the
+corresponding SEC_SID in SMMUDevice::sec_sid, defaulting to Non-secure
+when the property is unset. Refresh the cached value when a replacement
+device reuses the same BDF.
 
-Offsets in the Secure register window select SMMU_SEC_SID_S and are
-normalized by subtracting SMMU_SECURE_REG_START. Other offsets select the
-Non-secure bank. Pass the selected SEC_SID to the register access helpers,
-where the normalized bank-local offset identifies the register.
+Add a SMMUv3-specific compatibility check through
+PCIIOMMUOps.supports_address_space(). Reject sec-sid=secure when
+SMMU_S_IDR1.SECURE_IMPL is 0 or SMMUv3 acceleration is enabled.
+Initialize the ID registers before the parent attaches the SMMU so
+PCI can check devices registered before attachment. Use the checked
+setup path for machine-created SMMUs as well. Propagate errors through
+errp so incompatible PCI hotplug requests fail without terminating QEMU.
 
-Keep bank-specific differences explicit, such as S_IDR5 being unimplemented.
-Realm and Root programming interfaces are not modeled.
-
-First, accesses to the Secure register space are gated by whether
-SECURE_IMPL is enabled. When it is disabled, all SMMU_S_* registers are
-read-as-zero and write-ignored.
-
-Second, require both !attrs.unspecified and attrs.secure for Secure
-register accesses, since a zero-initialized MemTxAttrs also has
-space == ARMSS_Secure.
+Typically, SEC_SID is a system-defined attribute (e.g. sideband or tied-off)
+rather than something a PCIe endpoint can freely toggle in pre-RME scenario.
+So this PCI sec-sid property is used as a static platform/testing knob to
+drive the SMMU bank selection.
 
 Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
 Reviewed-by: Pierrick Bouvier <pierrick.bouvier@linaro.org>
-Reviewed-by: Jim MacArthur <jim.macarthur@linaro.org>
-Reviewed-by: Eric Auger <eric.auger@redhat.com>
-Reviewed-by: Mostafa Saleh <smostafa@google.com>
 ---
- include/hw/arm/smmu-common.h |   5 ++
- hw/arm/smmuv3.c              | 127 +++++++++++++++++++++++++++++++----
- 2 files changed, 118 insertions(+), 14 deletions(-)
+ include/hw/arm/smmu-common.h |  6 ++++++
+ hw/arm/smmu-common.c         | 39 +++++++++++++++++++++++++++++++++---
+ hw/arm/smmuv3-accel.c        |  2 +-
+ hw/arm/smmuv3.c              | 31 +++++++++++++++++++++++++++-
+ 4 files changed, 73 insertions(+), 5 deletions(-)
 
 diff --git a/include/hw/arm/smmu-common.h b/include/hw/arm/smmu-common.h
-index 92bab819653..076db405160 100644
+index 076db405160..e961472370d 100644
 --- a/include/hw/arm/smmu-common.h
 +++ b/include/hw/arm/smmu-common.h
-@@ -225,6 +225,11 @@ static inline bool smmu_sec_sid_is_secure(SMMUSecSID sec_sid)
+@@ -133,6 +133,7 @@ typedef struct SMMUDevice {
+     void               *smmu;
+     PCIBus             *bus;
+     int                devfn;
++    SMMUSecSID         sec_sid;
+     IOMMUMemoryRegion  iommu;
+     AddressSpace       as;
+     uint32_t           cfg_cache_hits;
+@@ -203,6 +204,8 @@ struct SMMUBaseClass {
+     /*< public >*/
+ 
+     DeviceRealize parent_realize;
++    bool (*validate_sec_sid)(struct SMMUState *s, SMMUSecSID sec_sid,
++                            int bus_num, int devfn, Error **errp);
+ 
+ };
+ 
+@@ -220,6 +223,9 @@ SMMUPciBus *smmu_get_sbus(SMMUState *s, PCIBus *bus);
+ /* Initialize SMMUDevice handle associated to a SMMUPciBus */
+ void smmu_init_sdev(SMMUState *s, SMMUDevice *sdev, PCIBus *bus, int devfn);
+ 
++bool smmu_supports_address_space(PCIBus *bus, void *opaque, int devfn,
++                                Error **errp);
++
+ static inline bool smmu_sec_sid_is_secure(SMMUSecSID sec_sid)
+ {
      return sec_sid == SMMU_SEC_SID_S;
+diff --git a/hw/arm/smmu-common.c b/hw/arm/smmu-common.c
+index beff5d6288b..d7e5fa73fa4 100644
+--- a/hw/arm/smmu-common.c
++++ b/hw/arm/smmu-common.c
+@@ -21,6 +21,7 @@
+ #include "exec/target_page.h"
+ #include "hw/core/cpu.h"
+ #include "hw/pci/pci_bridge.h"
++#include "hw/pci/pci_device.h"
+ #include "hw/core/qdev-properties.h"
+ #include "qapi/error.h"
+ #include "qemu/jhash.h"
+@@ -1031,14 +1032,41 @@ SMMUPciBus *smmu_find_smmu_pcibus(SMMUState *s, uint8_t bus_num)
+     return NULL;
  }
  
-+static inline bool smmu_attrs_is_secure(MemTxAttrs attrs)
++static SMMUSecSID smmu_parse_pci_sec_sid(PCIDevice *pdev)
 +{
-+    return !attrs.unspecified && attrs.secure;
++    if (!pdev || !pdev->sec_sid ||
++        !strcmp(pdev->sec_sid, "non-secure")) {
++        return SMMU_SEC_SID_NS;
++    }
++
++    assert(!strcmp(pdev->sec_sid, "secure"));
++    return SMMU_SEC_SID_S;
 +}
 +
- /* Return the stream ID of an SMMU device */
- static inline uint16_t smmu_get_sid(SMMUDevice *sdev)
++bool smmu_supports_address_space(PCIBus *bus, void *opaque, int devfn,
++                                Error **errp)
++{
++    SMMUState *s = opaque;
++    SMMUBaseClass *sbc = ARM_SMMU_GET_CLASS(s);
++    int bus_num = pci_bus_num(bus);
++    PCIDevice *pdev = pci_find_device(bus, bus_num, devfn);
++    SMMUSecSID sec_sid = smmu_parse_pci_sec_sid(pdev);
++
++    return !sbc->validate_sec_sid ||
++           sbc->validate_sec_sid(s, sec_sid, bus_num, devfn, errp);
++}
++
+ void smmu_init_sdev(SMMUState *s, SMMUDevice *sdev, PCIBus *bus, int devfn)
  {
-diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
-index 56701545437..a2ed97d797b 100644
---- a/hw/arm/smmuv3.c
-+++ b/hw/arm/smmuv3.c
-@@ -1400,6 +1400,12 @@ static void smmuv3_range_inval(SMMUState *s, Cmd *cmd, SMMUStage stage,
+     static unsigned int index;
+     g_autofree char *name = g_strdup_printf("%s-%d-%d", s->mrtypename, devfn,
+                                             index++);
++    PCIDevice *pdev = pci_find_device(bus, pci_bus_num(bus), devfn);
++
+     sdev->smmu = s;
+     sdev->bus = bus;
+     sdev->devfn = devfn;
++    sdev->sec_sid = smmu_parse_pci_sec_sid(pdev);
+ 
+     memory_region_init_iommu(&sdev->iommu, sizeof(sdev->iommu),
+                              s->mrtypename, OBJECT(s), name, UINT64_MAX);
+@@ -1064,18 +1092,23 @@ static AddressSpace *smmu_find_add_as(PCIBus *bus, void *opaque, int devfn)
+ {
+     SMMUState *s = opaque;
+     SMMUPciBus *sbus = smmu_get_sbus(s, bus);
+-    SMMUDevice *sdev;
++    SMMUDevice *sdev = sbus->pbdev[devfn];
+ 
+-    sdev = sbus->pbdev[devfn];
+     if (!sdev) {
+         sdev = sbus->pbdev[devfn] = g_new0(SMMUDevice, 1);
+         smmu_init_sdev(s, sdev, bus, devfn);
++    } else {
++        /* A replacement device at the same BDF may have a new SEC_SID. */
++        PCIDevice *pdev = pci_find_device(bus, pci_bus_num(bus), devfn);
++
++        sdev->sec_sid = smmu_parse_pci_sec_sid(pdev);
      }
+ 
+     return &sdev->as;
  }
  
-+/* Check if the SMMU hardware itself implements Secure state features */
-+static inline bool smmu_hw_secure_implemented(SMMUv3State *s)
+ static const PCIIOMMUOps smmu_ops = {
++    .supports_address_space = smmu_supports_address_space,
+     .get_address_space = smmu_find_add_as,
+ };
+ 
+@@ -1171,7 +1204,7 @@ static void smmu_base_realize(DeviceState *dev, Error **errp)
+                 return;
+             }
+         } else {
+-            pci_setup_iommu(pci_bus, s->iommu_ops, s);
++            pci_setup_iommu_checked(pci_bus, s->iommu_ops, s, errp);
+         }
+         return;
+     }
+diff --git a/hw/arm/smmuv3-accel.c b/hw/arm/smmuv3-accel.c
+index 6fac9420cdf..5a0a689ebc9 100644
+--- a/hw/arm/smmuv3-accel.c
++++ b/hw/arm/smmuv3-accel.c
+@@ -899,7 +899,7 @@ static bool smmuv3_accel_supports_as(PCIBus *bus, void *opaque, int devfn,
+         }
+         return false;
+     }
+-    return true;
++    return smmu_supports_address_space(bus, opaque, devfn, errp);
+ }
+ /*
+  * Find or add an address space for the given PCI device.
+diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
+index 1fd2bed0f23..eda4b67105e 100644
+--- a/hw/arm/smmuv3.c
++++ b/hw/arm/smmuv3.c
+@@ -1434,6 +1434,32 @@ static inline bool smmu_hw_secure_implemented(SMMUv3State *s)
+     return FIELD_EX32(s->bank[SMMU_SEC_SID_S].idr[1], S_IDR1, SECURE_IMPL);
+ }
+ 
++static bool smmuv3_validate_sec_sid(SMMUState *bs, SMMUSecSID sec_sid,
++                                    int bus_num, int devfn, Error **errp)
 +{
-+    return FIELD_EX32(s->bank[SMMU_SEC_SID_S].idr[1], S_IDR1, SECURE_IMPL);
++    SMMUv3State *s = ARM_SMMUV3(bs);
++
++    if (!smmu_sec_sid_is_secure(sec_sid)) {
++        return true;
++    }
++
++    if (s->accel) {
++        error_setg(errp, "PCI device %02x:%02x.%x: sec-sid=secure "
++                   "is not supported with SMMUv3 acceleration",
++                   bus_num, PCI_SLOT(devfn), PCI_FUNC(devfn));
++        return false;
++    }
++
++    if (!smmu_hw_secure_implemented(s)) {
++        error_setg(errp, "PCI device %02x:%02x.%x: sec-sid=secure "
++                   "requires S_IDR1.SECURE_IMPL=1",
++                   bus_num, PCI_SLOT(devfn), PCI_FUNC(devfn));
++        return false;
++    }
++
++    return true;
 +}
 +
  static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
  {
      SMMUState *bs = ARM_SMMU(s);
-@@ -1709,10 +1715,54 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
-     return 0;
- }
- 
-+/*
-+ * Helper function for Secure register access validation.
-+ *
-+ * Follow S_IDR1.SECURE_IMPL accessibility rules for SMMU_S_*:
-+ *  - SECURE_IMPL == 0: Secure state is not implemented; SMMU_S_* are RAZ/WI to
-+ *    all accesses.
-+ *  - SECURE_IMPL == 1: Non-secure accesses to SMMU_S_* are RAZ/WI.
-+ */
-+static bool smmuv3_secure_reg_is_raz_wi(SMMUv3State *s, MemTxAttrs attrs,
-+                                        hwaddr offset, bool is_read)
-+{
-+    /* Check if the access is Secure */
-+    if (!smmu_attrs_is_secure(attrs)) {
-+        qemu_log_mask(LOG_GUEST_ERROR,
-+            "%s: Non-secure %s at offset 0x%" PRIx64 "\n",
-+            __func__, is_read ? "read" : "write", offset);
-+        return true;
-+    }
-+
-+    /* Check if the Secure state is implemented. */
-+    if (!smmu_hw_secure_implemented(s)) {
-+        qemu_log_mask(LOG_GUEST_ERROR,
-+            "%s: Secure %s at offset 0x%" PRIx64
-+            ": Secure state is not implemented\n",
-+            __func__, is_read ? "read" : "write", offset);
-+        return true;
-+    }
-+    return false;
-+}
-+
-+static bool smmuv3_reg_is_raz_wi(hwaddr offset, SMMUSecSID reg_sec_sid)
-+{
-+    switch (offset) {
-+    case A_IDR5:
-+    case A_IIDR:
-+    case A_AIDR:
-+    case A_STATUSR:
-+    case A_IDREGS ... A_IDREGS + 0x2f:
-+        return smmu_sec_sid_is_secure(reg_sec_sid);
-+    default:
-+        return false;
-+    }
-+}
-+
- static MemTxResult smmu_writell(SMMUv3State *s, hwaddr offset,
--                               uint64_t data, MemTxAttrs attrs)
-+                                uint64_t data, MemTxAttrs attrs,
-+                                SMMUSecSID reg_sec_sid)
- {
--    SMMUSecSID reg_sec_sid = SMMU_SEC_SID_NS;
-     SMMUv3RegBank *bank = smmuv3_bank(s, reg_sec_sid);
- 
-     switch (offset) {
-@@ -1765,16 +1815,18 @@ static MemTxResult smmu_writell(SMMUv3State *s, hwaddr offset,
- }
- 
- static MemTxResult smmu_writel(SMMUv3State *s, hwaddr offset,
--                               uint64_t data, MemTxAttrs attrs)
-+                               uint64_t data, MemTxAttrs attrs,
-+                               SMMUSecSID reg_sec_sid)
- {
-     Error *local_err = NULL;
--    SMMUSecSID reg_sec_sid = SMMU_SEC_SID_NS;
-     SMMUv3RegBank *bank = smmuv3_bank(s, reg_sec_sid);
- 
-     switch (offset) {
-     case A_CR0:
-+        data &= ~(smmu_sec_sid_is_secure(reg_sec_sid) ?
-+                  SMMU_S_CR0_RESERVED : SMMU_CR0_RESERVED);
-         bank->cr[0] = data;
--        bank->cr0ack = data & ~SMMU_CR0_RESERVED;
-+        bank->cr0ack = data;
-         /* in case the command queue has been enabled */
-         smmuv3_cmdq_consume(s, &local_err, reg_sec_sid);
-         if (local_err) {
-@@ -1817,7 +1869,9 @@ static MemTxResult smmu_writel(SMMUv3State *s, hwaddr offset,
-         if (data & R_GBPA_UPDATE_MASK) {
-             /* Ignore update bit as write is synchronous. */
-             bank->gbpa = data & ~R_GBPA_UPDATE_MASK;
--            smmuv3_accel_attach_gbpa_hwpt(s, &local_err);
-+            if (!smmu_sec_sid_is_secure(reg_sec_sid)) {
-+                smmuv3_accel_attach_gbpa_hwpt(s, &local_err);
-+            }
+@@ -2392,6 +2418,8 @@ static void smmu_realize(DeviceState *d, Error **errp)
          }
-         break;
-     case A_STRTAB_BASE: /* 64b */
-@@ -1958,16 +2012,40 @@ static MemTxResult smmu_write_mmio(void *opaque, hwaddr offset, uint64_t data,
-     SMMUState *sys = opaque;
-     SMMUv3State *s = ARM_SMMUV3(sys);
-     MemTxResult r;
-+    SMMUSecSID reg_sec_sid = SMMU_SEC_SID_NS;
+     }
  
-     /* CONSTRAINED UNPREDICTABLE choice to have page0/1 be exact aliases */
-     offset &= ~0x10000;
++    /* PCI may check existing devices against S_IDR1 during attachment. */
++    smmuv3_init_id_regs(s);
+     c->parent_realize(d, &local_err);
+     if (local_err) {
+         error_propagate(errp, local_err);
+@@ -2408,7 +2436,6 @@ static void smmu_realize(DeviceState *d, Error **errp)
+     sysbus_init_mmio(dev, &sys->iomem);
  
-+    /*
-+     * Dispatch the Non-secure window directly. After access validation,
-+     * translate the Secure window to its bank-local register offsets.
-+     */
-+    if (offset >= SMMU_SECURE_REG_START) {
-+        if (smmuv3_secure_reg_is_raz_wi(s, attrs, offset, false)) {
-+            trace_smmuv3_write_mmio(offset, data, size, MEMTX_OK);
-+            /* WI */
-+            return MEMTX_OK;
-+        }
-+        reg_sec_sid = SMMU_SEC_SID_S;
-+        offset -= SMMU_SECURE_REG_START;
-+    }
-+
-+    if (smmuv3_reg_is_raz_wi(offset, reg_sec_sid)) {
-+        qemu_log_mask(LOG_GUEST_ERROR,
-+                      "%s: write to undefined register: bank=%d "
-+                      "offset=0x%" PRIx64 " (WI)\n",
-+                      __func__, reg_sec_sid, offset);
-+        trace_smmuv3_write_mmio(offset, data, size, MEMTX_OK);
-+        return MEMTX_OK;
-+    }
-+
-     switch (size) {
-     case 8:
--        r = smmu_writell(s, offset, data, attrs);
-+        r = smmu_writell(s, offset, data, attrs, reg_sec_sid);
-         break;
-     case 4:
--        r = smmu_writel(s, offset, data, attrs);
-+        r = smmu_writel(s, offset, data, attrs, reg_sec_sid);
-         break;
-     default:
-         r = MEMTX_ERROR;
-@@ -1979,9 +2057,9 @@ static MemTxResult smmu_write_mmio(void *opaque, hwaddr offset, uint64_t data,
+     smmu_init_irq(s, dev);
+-    smmuv3_init_id_regs(s);
  }
  
- static MemTxResult smmu_readll(SMMUv3State *s, hwaddr offset,
--                               uint64_t *data, MemTxAttrs attrs)
-+                               uint64_t *data, MemTxAttrs attrs,
-+                               SMMUSecSID reg_sec_sid)
- {
--    SMMUSecSID reg_sec_sid = SMMU_SEC_SID_NS;
-     SMMUv3RegBank *bank = smmuv3_bank(s, reg_sec_sid);
+ static const VMStateDescription vmstate_smmuv3_queue = {
+@@ -2522,6 +2549,7 @@ static void smmuv3_class_init(ObjectClass *klass, const void *data)
+     DeviceClass *dc = DEVICE_CLASS(klass);
+     ResettableClass *rc = RESETTABLE_CLASS(klass);
+     SMMUv3Class *c = ARM_SMMUV3_CLASS(klass);
++    SMMUBaseClass *sbc = ARM_SMMU_CLASS(klass);
  
-     switch (offset) {
-@@ -2010,9 +2088,9 @@ static MemTxResult smmu_readll(SMMUv3State *s, hwaddr offset,
- }
+     dc->vmsd = &vmstate_smmuv3;
+     resettable_class_set_parent_phases(rc, NULL, NULL, smmu_reset_exit,
+@@ -2531,6 +2559,7 @@ static void smmuv3_class_init(ObjectClass *klass, const void *data)
+     device_class_set_props(dc, smmuv3_properties);
+     dc->hotpluggable = false;
+     dc->user_creatable = true;
++    sbc->validate_sec_sid = smmuv3_validate_sec_sid;
  
- static MemTxResult smmu_readl(SMMUv3State *s, hwaddr offset,
--                              uint64_t *data, MemTxAttrs attrs)
-+                              uint64_t *data, MemTxAttrs attrs,
-+                              SMMUSecSID reg_sec_sid)
- {
--    SMMUSecSID reg_sec_sid = SMMU_SEC_SID_NS;
-     SMMUv3RegBank *bank = smmuv3_bank(s, reg_sec_sid);
- 
-     switch (offset) {
-@@ -2116,16 +2194,37 @@ static MemTxResult smmu_read_mmio(void *opaque, hwaddr offset, uint64_t *data,
-     SMMUState *sys = opaque;
-     SMMUv3State *s = ARM_SMMUV3(sys);
-     MemTxResult r;
-+    SMMUSecSID reg_sec_sid = SMMU_SEC_SID_NS;
- 
-     /* CONSTRAINED UNPREDICTABLE choice to have page0/1 be exact aliases */
-     offset &= ~0x10000;
-+    if (offset >= SMMU_SECURE_REG_START) {
-+        if (smmuv3_secure_reg_is_raz_wi(s, attrs, offset, true)) {
-+            /* RAZ */
-+            *data = 0;
-+            trace_smmuv3_read_mmio(offset, *data, size, MEMTX_OK);
-+            return MEMTX_OK;
-+        }
-+        reg_sec_sid = SMMU_SEC_SID_S;
-+        offset -= SMMU_SECURE_REG_START;
-+    }
-+
-+    if (smmuv3_reg_is_raz_wi(offset, reg_sec_sid)) {
-+        *data = 0;
-+        qemu_log_mask(LOG_GUEST_ERROR,
-+                      "%s: read from undefined register: bank=%d "
-+                      "offset=0x%" PRIx64 " (RAZ)\n",
-+                      __func__, reg_sec_sid, offset);
-+        trace_smmuv3_read_mmio(offset, *data, size, MEMTX_OK);
-+        return MEMTX_OK;
-+    }
- 
-     switch (size) {
-     case 8:
--        r = smmu_readll(s, offset, data, attrs);
-+        r = smmu_readll(s, offset, data, attrs, reg_sec_sid);
-         break;
-     case 4:
--        r = smmu_readl(s, offset, data, attrs);
-+        r = smmu_readl(s, offset, data, attrs, reg_sec_sid);
-         break;
-     default:
-         r = MEMTX_ERROR;
+     object_class_property_set_description(klass, "accel",
+         "Enable SMMUv3 accelerator support. Allows host SMMUv3 to be "
 -- 
 2.34.1
 
