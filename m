@@ -1,72 +1,73 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16BE2606A31D
-	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 19:08:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D9B1606A31D
+	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 19:08:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=X6PXFxXY
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ncm2C3uI
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdXsC-0007wN-UP; Tue, 15 Dec 2026 14:07:42 -0500
+	id 1xdXrl-0007pq-4K; Tue, 15 Dec 2026 14:07:13 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xdXrK-0007iV-U9
+ id 1xdXrL-0007if-41
  for qemu-devel@nongnu.org; Tue, 15 Dec 2026 14:06:48 -0500
-Received: from mail-wm1-x331.google.com ([2a00:1450:4864:20::331])
+Received: from mail-wr1-x436.google.com ([2a00:1450:4864:20::436])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xdXrF-0003mU-Cf
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 14:06:44 -0500
-Received: by mail-wm1-x331.google.com with SMTP id
- 5b1f17b1804b1-4bbd2c5931bso7280775e9.2
- for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 11:06:36 -0800 (PST)
+ id 1xdXrH-0003nA-MC
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 14:06:46 -0500
+Received: by mail-wr1-x436.google.com with SMTP id
+ ffacd0b85a97d-4a9be758734so753365f8f.1
+ for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 11:06:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797361595; x=1797966395; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797361598; x=1797966398; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=OXAfUHRnudFc7u3s6nWnJUFJV9ypMi/2SlhBZ3NlX6E=;
- b=X6PXFxXYNmTSZ9nhjVM7vk54jUwfQ1TnzKexvDpFHZlAmv0wKRaK94j2lZR90hpKYq
- XvKQfqT8ob8Pms4dx92HgxVzElhuNFho+HbV20/ZFwFZ/6IgJ0+vcPcKPG0aDxe8tl/N
- Ay08K40vbfxAYOYCA8TTyIy/idosvdpCP/64AzNPYBQBL4esIMd6d3L8aov6iUMw+8KE
- q9tj9XMim/02Cc0RFhOZqQdmEl/0QFMAUhicsKz+Yo8PpXgin4ep0Z1IvpJKrBGkJayv
- VtCc/UabFj+AklzRScKURpOimfAjCTEc84eZpc39+ioBkHCgYj5XWnLH7krQ5kmx/B1B
- bSLg==
+ bh=b94EYHD+4/lCSPRz5UO9lpy/KrZRAieB4p/YkfO4PZk=;
+ b=ncm2C3uIoT7LZiUAZ+6Nrw3607hn4VmmPmsN7WhAyvhpQF+xsAJk/GRof68l8Lm8++
+ pFH284SWlfDYGQh7yr6vYNYeXYzKHsBebFHwKOGKzTOUm2RLfWjG5YW4pcKZAJB0FMbQ
+ elSamcZOQkrbB/0ee3qdmBXt+xfiLPKjDV5bSXbbsbK1wg1w5QX9Fhfn5GBtYsPQ6CNw
+ +xYQoHKedTzY0aXEHqrudfSz5vDMcCj2SK0ywFRSfZ5KXiIhLH6uPvZBOpBuKJaBP/hh
+ RDTVAlgRpyzYyc7EXRrVOFq2YWIUaI3J5OW2l6Uv1lf7T6XUwunRYvxYIT+I1J0pFsGU
+ OEAw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797361595; x=1797966395;
+ d=1e100.net; s=20260707; t=1797361598; x=1797966398;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=OXAfUHRnudFc7u3s6nWnJUFJV9ypMi/2SlhBZ3NlX6E=;
- b=IaDVA5+nF83BzbQaosEr34xOBl//TAT6Io4vE34+jmLK3JsHxPjG8AtLLxacRx+baJ
- rGgAyeZGTOwUYsG1/o2eO7OLDokzHrBkw20l4CBQ3M5/6PRGj8vFxuvbxY2miVzKWgQg
- CubkdbcC9dX4P/AX90rTvMrwMQ3veTJp2Dot8d2QWt4Hcg/wL1ckxFQAarputQdJGEux
- 4L4vWo3X/q2ETT+9y7wn40m5dclXpJ0rkoP8HaiOlyfB7+O0vmjhXK5K02xdSiHvOX+f
- J3LAd8YL8YcXXmSKjcgedaeOsFSIYv0Oew1q1813wdR/j5xVCoxHVDoMURFvcvYpi1Iu
- NZUw==
-X-Gm-Message-State: AB4q+uFYToEUZ1wj+gffPRSVDDdKhUt4IB2nGlKHW6HtI6Ts/5yGC82+
- ZjQ5qqkuUpPDRlbhTFmt3W5wj/08micbN1ayCIYFKGMKFwux7JL8AxmU3YI1blZaNmQ1pGaID0P
- gr5RF7PA=
-X-Gm-Gg: AZFdTZdb5YkKacDHJ7lIbguYoYSJPqW+EL0PvmU+jphbSrzT/rHjfgBCC2iHatd07Ux
- pKX/lR5NqvjGnmq3EB21YSuoxqSGKt181JtJw5homuqgC7OT/lK+tSRlUyx5QNXgkCryUBoE1yy
- MJpXDqlQYM63HhVe2gdHPG1FZdbiN3uXAFdq458fspEjEz6ErXCjdeDzYuFjmtFhrme3i1/5Map
- jG5z0GpT5rEL0Mf4TCuBcrONO8NKMz5/6WEUF0/FPlM7l5XsARvIx8kzxb5jqDHlmI7SmiZiWEK
- ni0K01rMuFDoA++qnxdhiTStYhly7GgSpuWv337RBHGoPBQBJoSiJOOgJ3aKawvarX5+7eTztRF
- wm6kKKo7MMkTcC5Krvpj0VqPXtumd+t4NjN6jC8NL4shodTPujrfHxV23xI6VyJQ+ZsxIq4wuME
- tIZOY4MeRP2UOc8Pqt8VXHtX8X9dN+PQiNQ2QsXayHpkPfQja7EQd7u0sE2jjiBkWuihOqt5YX0
- xHrz2d7WlhVsM1CYJEWhpUnWEGbsOxs2Z9GzCcyLBpZNfBSFjH1qaAii6+BTGW10CJoFap3EIid
- s93cAOchDwTJganS7ajjisUSB9TjrWGWGItapNbyk+6l9r08jNOnmEoexKjeBayZpOaE/W1eZ5C
- I6ay0xPRLgNY+jupubOXgrkVxwi8h6jblk+t3iHYGa6VMMaaarweFxPw=
-X-Received: by 2002:a05:600c:4e14:b0:4bd:83a7:2ff4 with SMTP id
- 5b1f17b1804b1-4bd92cfd228mr3746135e9.11.1797361595399; 
- Tue, 15 Dec 2026 11:06:35 -0800 (PST)
+ bh=b94EYHD+4/lCSPRz5UO9lpy/KrZRAieB4p/YkfO4PZk=;
+ b=De1P3ERynk5T/8RjKMootGjRcYbbWzFTjZpmIcyKUXUhnYVSIboFPJLbbx8eNDdw9c
+ WGNkyI3qqXf0aIHzIoHyaJOisBXVN5YoSUMUkHcpVv5qnCGASFpIg6/RYomt1ZAMiycl
+ nYU1h1e06c4A1dQ4ee5/bIbY2l+enmLfpUFIazMG3XvZ5OnJNuPv90jgc/7ORkNFe1+/
+ EYlM38Rvy4Lzqz/ewlReJVq+XEqgE5DAlTx7LJxW1fkkByr3gr06K23IEasouGLKsaf2
+ FuAvXrAD/O3Jfy89hhU0MB3gWviR/7HGZqQejoBgUDtn191zMKs+mHrwiYJlvyDcLODh
+ G4Iw==
+X-Gm-Message-State: AB4q+uH9OfpfFur40DaxRdsLIXA/skF48jKXkM+MxdFDf6b1GP0XEN3z
+ +IQdLuomlMaXqt3ebB+feEtzcCapjzvdRvcExRgHLZE9LrFxYjfIi82btRueLdLcvVVSumXKlOp
+ tPGMEKXk=
+X-Gm-Gg: AZFdTZdJD5th2z6I3yo0uVmoGROpdOMK6ow0PcpkDg4gB7t38jAbThlf7DPfyF2IDti
+ 9lrlMIkcHFCpt/lywraZmnXI/94Ztur1OK71vX0MahExbZl4TVnvUIS5uZN7TqsCMU4COoEC3aZ
+ /4H+WkRR9eBd7mNk/1vYXVlmLIah3biwuqoh+3e1E/f51zjxofA8MnxA9TsDRTgwDRS9ardjEVf
+ wMWxLUVuxo7N3C2tNpfwRbxHK/VSDekJoBuHRg2/iNpTDv8G0uCHYsmJJve6V0aj8lt0Z0jBvU6
+ UJgdC/HgFDG4sS6y7TRlTlwxvl0TsIqt15zsmGVePbcus4lqljJEZO1BCHhNdvINOkNq4LsZQuA
+ gtmqkQVupspOdkhx5Mi9+S83grblfA3PeAR5Dy8wX73lr+EgTrRJ7CQ95yXGFZQb93jLPoArtzP
+ b1zOw+Fvv+pzMTzIFnnvisWhz0rGT+zfKoMv6s6OX+3jJ6JvHTmejHeSWNawTlZWXpb8JoNgkOK
+ wrSlPgpcztZpJsn2j41dvmdbkJOqHEXiGc+uiT13sSD/Z+Xa5qBR7WPlhrEK1FYSltri1O8mYrM
+ SWbD5IH94Z/Kpl7BnevPicf11ObmKoiBqGxQR1l7qQ2piSFa/fdJsVSMj12/RHhpSYQ5BAeeEFQ
+ LkEG4QP/kEONwT0xHPQsWb24U0twNgHSnL52qVdpbmcB7IerE1VPARcCoBTqRjrDwMJraqNJw6k
+ 4r
+X-Received: by 2002:a05:6000:178a:b0:4ab:7c3:105 with SMTP id
+ ffacd0b85a97d-4ea5d2827eamr329951f8f.22.1797361598409; 
+ Tue, 15 Dec 2026 11:06:38 -0800 (PST)
 Received: from lanath.. (wildly.archaic.org.uk. [81.2.115.145])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ea5c32805bsm284841f8f.41.2026.12.15.11.06.34
+ ffacd0b85a97d-4ea5c32805bsm284841f8f.41.2026.12.15.11.06.37
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 11:06:34 -0800 (PST)
+ Tue, 15 Dec 2026 11:06:37 -0800 (PST)
 From: Peter Maydell <peter.maydell@linaro.org>
 To: qemu-devel@nongnu.org
 Cc: qemu-stable@nongnu.org, Paolo Bonzini <pbonzini@redhat.com>,
@@ -75,17 +76,17 @@ Cc: qemu-stable@nongnu.org, Paolo Bonzini <pbonzini@redhat.com>,
  "Michael S. Tsirkin" <mst@redhat.com>, Peter Xu <peterx@redhat.com>,
  =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  =?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>
-Subject: [PATCH 04/15] util/qemu_timer: Add timer_new_ns_guarded()
-Date: Tue, 15 Dec 2026 19:06:16 +0000
-Message-ID: <20261215190627.3850482-5-peter.maydell@linaro.org>
+Subject: [PATCH 07/15] mem-reentrancy: Abstract out engage/restore to functions
+Date: Tue, 15 Dec 2026 19:06:19 +0000
+Message-ID: <20261215190627.3850482-8-peter.maydell@linaro.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261215190627.3850482-1-peter.maydell@linaro.org>
 References: <20261215190627.3850482-1-peter.maydell@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::331;
- envelope-from=peter.maydell@linaro.org; helo=mail-wm1-x331.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::436;
+ envelope-from=peter.maydell@linaro.org; helo=mail-wr1-x436.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -111,61 +112,140 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a timer_new_ns_guarded() function which is the same as
-timer_new_ns() but takes a MemReentrancyGuard.
+Currently the various places where we use a MemReentrancyGuard
+open-code the process of setting and clearing the engaged_in_io flag.
+Abstract this out into functions for engaging and restoring the
+guard.  This reduces duplication of code, and provides a place where
+we can put extra functionality that needs to happen whenever
+a guard is checked.
 
-There are a lot of different sub-flavours of timer_new() and
-timer_init() wrappers which could have _guarded() versions added;
-rather than adding half a dozen functions which have no callers,
-start with just the one we need right now.
+In this commit we define the functions, and convert those places
+which had behaviour obviously exactly identical to what the new
+functions do.
+
+Cc'd to stable because a bugfix which we want to backport will
+rely on these functions existing.
 
 Cc: qemu-stable@nongnu.org
 Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
-Reviewed-by: Thomas Huth <thuth@redhat.com>
-Message-id: 20261204131946.2175006-5-peter.maydell@linaro.org
 ---
- include/qemu/timer.h | 28 ++++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
+ include/qemu/mem-reentrancy.h | 30 ++++++++++++++++++++++++++++++
+ hw/usb/hcd-xhci.c             |  7 ++-----
+ util/async.c                  |  7 +++----
+ util/qemu-timer.c             |  6 ++----
+ 4 files changed, 37 insertions(+), 13 deletions(-)
 
-diff --git a/include/qemu/timer.h b/include/qemu/timer.h
-index 52f835a362b..20978e0f2e0 100644
---- a/include/qemu/timer.h
-+++ b/include/qemu/timer.h
-@@ -562,6 +562,34 @@ static inline QEMUTimer *timer_new_ns(QEMUClockType type, QEMUTimerCB *cb,
-     return timer_new(type, SCALE_NS, cb, opaque);
- }
+diff --git a/include/qemu/mem-reentrancy.h b/include/qemu/mem-reentrancy.h
+index 07cafd47179..b57cfe3dfe2 100644
+--- a/include/qemu/mem-reentrancy.h
++++ b/include/qemu/mem-reentrancy.h
+@@ -7,4 +7,34 @@ typedef struct MemReentrancyGuard {
+     bool engaged_in_io;
+ } MemReentrancyGuard;
  
 +/**
-+ * timer_new_ns_guarded:
-+ * @type: the clock type to associate with the timer
-+ * @cb: the callback to call when the timer expires
-+ * @opaque: the opaque pointer to pass to the callback
-+ * @reentrancy_guard: A guard set when entering @cb to prevent
-+ *    device-reentrancy issues
++ * engage_reentrancy_guard: Engage the guard and return its previous state
++ * @g: guard
 + *
-+ * Create a new timer with nanosecond scale on the default timer list
-+ * associated with the clock, and a reentrancy guard.
-+ * See timer_new_full for details.
-+ *
-+ * The timer returned must be freed using timer_free().
-+ *
-+ * The guard is optional, but if you aren't specifying it then
-+ * you can just use timer_new_ns() instead.
-+ *
-+ * Returns: a pointer to the newly created timer
++ * Engage the specified reentrancy guard, returning whatever
++ * its previous status was. If this function returns true, then the
++ * owner of the guard was already performing an IO or similar operation.
++ * The caller will probably want to log or trace this, and may wish
++ * to ignore or fail its action rather than calling into the device.
 + */
-+static inline QEMUTimer *timer_new_ns_guarded(QEMUClockType type,
-+                                              QEMUTimerCB *cb,
-+                                              void *opaque,
-+                                              MemReentrancyGuard *reentrancy_guard)
++static inline bool engage_reentrancy_guard(MemReentrancyGuard *g)
 +{
-+    return timer_new_full(NULL, type, SCALE_NS, 0, cb, opaque,
-+                          reentrancy_guard);
++    bool prev = g->engaged_in_io;
++    g->engaged_in_io = true;
++    return prev;
 +}
 +
- /**
-  * timer_new_us:
-  * @type: the clock type to associate with the timer
++/**
++ * restore_reentrancy_guard: Restore guard to its previous state
++ * @g: guard
++ 8 @prev: previous status (returned by engage_reentrancy_guard())
++ *
++ * Return the reentrancy guard to the state it had before
++ * engage_reentrancy_guard() was called.
++ */
++static inline void restore_reentrancy_guard(MemReentrancyGuard *g, bool prev)
++{
++    g->engaged_in_io = prev;
++}
++
+ #endif
+diff --git a/hw/usb/hcd-xhci.c b/hw/usb/hcd-xhci.c
+index a9f7d1abbbe..4e84ab3ba2b 100644
+--- a/hw/usb/hcd-xhci.c
++++ b/hw/usb/hcd-xhci.c
+@@ -3259,15 +3259,12 @@ static const MemoryRegionOps xhci_doorbell_ops = {
+ 
+ static bool xhci_engage_reentrancy_guard(XHCIState *xhci)
+ {
+-    bool prev_engaged = xhci->parent.mem_reentrancy_guard.engaged_in_io;
+-
+-    xhci->parent.mem_reentrancy_guard.engaged_in_io = true;
+-    return prev_engaged;
++    return engage_reentrancy_guard(&xhci->parent.mem_reentrancy_guard);
+ }
+ 
+ static void xhci_restore_reentrancy_guard(XHCIState *xhci, bool engaged)
+ {
+-    xhci->parent.mem_reentrancy_guard.engaged_in_io = engaged;
++    restore_reentrancy_guard(&xhci->parent.mem_reentrancy_guard, engaged);
+ }
+ 
+ static void xhci_attach(USBPort *usbport)
+diff --git a/util/async.c b/util/async.c
+index 741fcfd6a7a..2833cfc8414 100644
+--- a/util/async.c
++++ b/util/async.c
+@@ -163,17 +163,16 @@ void aio_bh_call(QEMUBH *bh)
+     /* Make a copy of the guard-pointer as cb may free the bh */
+     MemReentrancyGuard *reentrancy_guard = bh->reentrancy_guard;
+     if (reentrancy_guard) {
+-        last_engaged_in_io = reentrancy_guard->engaged_in_io;
+-        if (reentrancy_guard->engaged_in_io) {
++        last_engaged_in_io = engage_reentrancy_guard(reentrancy_guard);
++        if (last_engaged_in_io) {
+             trace_reentrant_aio(bh->ctx, bh->name);
+         }
+-        reentrancy_guard->engaged_in_io = true;
+     }
+ 
+     bh->cb(bh->opaque);
+ 
+     if (reentrancy_guard) {
+-        reentrancy_guard->engaged_in_io = last_engaged_in_io;
++        restore_reentrancy_guard(reentrancy_guard, last_engaged_in_io);
+     }
+ }
+ 
+diff --git a/util/qemu-timer.c b/util/qemu-timer.c
+index 946c3dab13d..fef67405371 100644
+--- a/util/qemu-timer.c
++++ b/util/qemu-timer.c
+@@ -398,18 +398,16 @@ static void timer_run_callback(QEMUTimerCB *cb, void *opaque,
+     bool last_engaged_in_io = false;
+ 
+     if (reentrancy_guard) {
+-        last_engaged_in_io = reentrancy_guard->engaged_in_io;
++        last_engaged_in_io = engage_reentrancy_guard(reentrancy_guard);
+         if (last_engaged_in_io) {
+             trace_reentrant_timer(cb, opaque);
+         }
+-
+-        reentrancy_guard->engaged_in_io = true;
+     }
+ 
+     cb(opaque);
+ 
+     if (reentrancy_guard) {
+-        reentrancy_guard->engaged_in_io = last_engaged_in_io;
++        restore_reentrancy_guard(reentrancy_guard, last_engaged_in_io);
+     }
+ }
+ 
 -- 
 2.43.0
 
