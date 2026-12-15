@@ -1,81 +1,112 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 511D4606A31D
-	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 15:58:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F105606A331
+	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 16:00:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YaldXlcm
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Is/OkGqn
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdUuw-0001vb-BD; Tue, 15 Dec 2026 10:58:19 -0500
+	id 1xdUwn-00030r-86; Tue, 15 Dec 2026 11:00:13 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <cohuck@redhat.com>) id 1xdUuU-0001sf-18
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 10:57:53 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <cohuck@redhat.com>) id 1xdUuQ-0007L9-Ff
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 10:57:49 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797350263;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=BOBIr6cisbiEWWHoYinhbwScgmvjT3HE8jMXpQ8qnNA=;
- b=YaldXlcmIqTvZ8KlUXJbEO0nWZJbR5oesxoPYfY8Jo3strm+3svhLkPW2YhP36CIVmqZ2s
- ZGD/zBAVmm1iup2EW6IiJn9wMYp/yNv3wZK6wUK7am31pltG9gyPFC+btuWt0tsdMmQ8Ze
- CG/pJSMjqsLZZHRvHt+1SNEThYUiGD0=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-317-NELmq4HVMoarJkdzImDz4g-1; Tue,
- 15 Dec 2026 15:57:39 +0000
-X-MC-Unique: NELmq4HVMoarJkdzImDz4g-1
-X-Mimecast-MFC-AGG-ID: NELmq4HVMoarJkdzImDz4g_1797350258
-Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id D677118004F9; Tue, 15 Dec 2026 15:57:37 +0000 (UTC)
-Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com
- [10.4.224.30])
- by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 74F1830010E9; Tue, 15 Dec 2026 15:57:36 +0000 (UTC)
-From: Cornelia Huck <cohuck@redhat.com>
-To: Eric Blake <eblake@redhat.com>, Kevin Wolf <kwolf@redhat.com>
-Cc: qemu-block@nongnu.org, hreitz@redhat.com, stefanha@redhat.com,
- mst@redhat.com, rjones@redhat.com, afishman@redhat.com,
- atolani@redhat.com, manos.pitsidianakis@linaro.org,
- borntraeger@linux.ibm.com, pkrempa@redhat.com, qemu-devel@nongnu.org
-Subject: Re: [RFC PATCH 01/10] [DO NOT MERGE]
- include/standard-headers/linux/virtio_blk.h updates
-In-Reply-To: <ayFeMoG07OOew5IT@redhat.com>
-Organization: "Red Hat GmbH, Sitz: Werner-von-Siemens-Ring 12, D-85630
- Grasbrunn, Handelsregister: Amtsgericht =?utf-8?Q?M=C3=BCnchen=2C?= HRB
- 153243,
- =?utf-8?Q?Gesch=C3=A4ftsf=C3=BChrer=3A?= Ryan Barnhart, Charles Cachera,
- Avril Crosse O'Flaherty"
-References: <20261214223600.183165-1-kwolf@redhat.com>
- <20261214223600.183165-2-kwolf@redhat.com> <ayFeMoG07OOew5IT@redhat.com>
-User-Agent: Notmuch/0.40 (https://notmuchmail.org)
-Date: Tue, 15 Dec 2026 16:57:33 +0100
-Message-ID: <87jylazgcy.fsf@redhat.com>
+ (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
+ id 1xdUwm-00030a-8c
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 11:00:12 -0500
+Received: from mail-yx1-xb135.google.com ([2607:f8b0:4864:20::b135])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
+ id 1xdUwk-0003h1-CJ
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 11:00:12 -0500
+Received: by mail-yx1-xb135.google.com with SMTP id
+ 956f58d0204a3-679a2b5fe87so1033127d50.3
+ for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 08:00:09 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797350409; cv=none;
+ d=google.com; s=arc-20260327;
+ b=jvucpe8VI0NIcadU2K/iJpnxXi5E1vyCpz6lgfh1Uf0WfVqACjyhRYyXCGAK9mYolq
+ 9HIKZ60Hc7mUip96K2T2Ewc4NJoYGLEfPPm/H5DPS582gq2z6glI/TJ+oOKTCeeujdGv
+ E/HQXuRPrN3hdJjdIgPRC8rNWMGGrMsTfutq/CMS6orj3HDZi0c6l2eUVG4txAuZyIlh
+ gZphR5sHqssYRn5OJfQiGBTTI6aEr//t1+27ftdzcolkvxJ4hPNoh09jHNhSNC4j7mlQ
+ LzC+bl2GT19Fi1JY7MKLHqaMBbKqUyPM4z/hCtWnLPcBEx2CaoXOA4Bd+YvmBU7NiaXF
+ bQ5w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=UAMTsEpXshmonM5soeWH+MMc02hZn0+06t04IvJD3UQ=;
+ fh=xN40ql5w/IxIK1565OT56mocXQbREA7XYRbFeAC73S8=;
+ b=fbLsYXHosnBviS5umG6sw82PKqv1QOg/VEHPU4xAHHFoB5wSYaQUrBAwunbMWw7hKX
+ c9PTXfamzVjvJ9Py1nSodvx/zbDgTHsMw/5ipQK2Wbot5a7rd1uAeVqp3j7HfjFg7Xih
+ JwamDaoEB4ZA7UWoKKrYOBkNaEjTDPsCJ1XekoDN32Xj+uWSBddHYMhC2nCyhtjzU8fz
+ 7AUpnm+jAwudVz8sY58YPi6TYc2S1TEipwqTzsAcCfvwq8bt0e+mAoGdCl7FEZ8Aa9Hf
+ BIxrkz3/ccPNaU2CKvraJit2receLgPnXWJqGOTbMde9psFEdc1wMf+Pt6FZ3Btmeh46
+ ZpFA==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1797350409; x=1797955209; darn=nongnu.org;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=UAMTsEpXshmonM5soeWH+MMc02hZn0+06t04IvJD3UQ=;
+ b=Is/OkGqnIfPniWAjYlsx9Ia1nBUXeEEDILNTDI/H8DPhtv49ZarqHRWc6dKCUW1mKy
+ OHjT+2xKzrrZ+ywT9AnkeMGERlVLD7SGEbIaCJUTSuQBpCl4azv8+sqNQs1y/r1VUnxT
+ sKNmyTy3Pbcts0WosGeOmzTveSWrit4yx7jfjUpYI/JQmwAS3US3pPw7nwHiaGNnIWlu
+ gCMe9hiE4qj1HHfj8bYKDTYfwWT90wtxiUwYzbU5s0uDjC/Egam7psDnRJmQnTsfQ6SQ
+ itvP+eDLzqwswnwZ6/2gsrVRrSAD3mHs2P6dDlUTECWoLcETeqqpm/MkB05nw0ccjzWA
+ Bowg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797350409; x=1797955209;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=UAMTsEpXshmonM5soeWH+MMc02hZn0+06t04IvJD3UQ=;
+ b=dhKpr1mIFdsBG12kkXQdBzCSDa/v9FNOE271Xi9iKIKYCtMBfs0Pxtl0LgLzSUJkq+
+ 8d16BamDpG2J3KNJUOCAnq0/ST8l4UOd47GMBddSGC62FfUB7aoQzILZktYLH67EC7BG
+ 7v6sLTaOI651zTARvbhggORsX46LNh7di27CTWQBMkkwQUFPnM4C4hP7zSWGayq626I2
+ TwXnFNoFCU1ZM7CxbK4fWgvaW9+ApKBUp4hPbZr4YHZizs4lYUb3XfJEsqruGVd4wHEG
+ /OAyaE0a/cXpZYeboo4KXB1CCba6JlUiwqagwZaLXWmx3f3KRyr1BVOVLk007HAR4lHS
+ seOg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEOEB10x3jo7FarnvZg3ZCMOpp1BNslDSw9L2JmWP11M/xUACZ7GdAER928yOCvPq56IyeEzwJ7h+KW@nongnu.org
+X-Gm-Message-State: AB4q+uFYqlBrcmyhf9KSapjzGmLQkAZ6Rhyg4JNW2HoMQLx+/CqxUKfR
+ zaZeU93QCRU0egcN4KYYOYvExcCbaJYgjLjA9XubLqq8I1nL7ZGt9DJqjLFx0mC0DlAjwox1ReE
+ YlfVHMiEc2uzUKIKmlmAkYoPRjaDT7ff+70OtlKKdtQ==
+X-Gm-Gg: AZFdTZfLQn1gxE2pp8JPojf7ailoQ/vGk50l+WeFZq+jWOwA7yuZgDrzOE8nRCsIj3M
+ Pz72iOXwh8lDNQGLMrWH0kkbkmcwPy8xVueVFglb7f7jS2FfFparKnim6rZX2bCwsv1KIV+Gt4t
+ vlj9SE9VcIRBF+In4Osf3kX0vrE8dVlx5w622QMO8SvX+xLCkBLiK0XSajqYPzu7EKnyL4mS8UB
+ UCzHtVkLJkI1VHO1hBP+fXrexmFk5e9HZVav38xIa/zMYfisadHQDThVh9H3zi84nLcbc+4teQ0
+ 0FhKbY76uyJkZlO4sYbF8gh9YTP/or0RR1qtnjKjJJtzI20ukiD926Xdi8WBY5QSJ3ew71iXppq
+ fYb+hfefsaZrqSX0pEGi99eHDRsuH/SaD7h/mSPw05dJMLxVgg89pzpzMiPyXgxpT2Xb1npjWM3
+ mAgNzRtCBzvD+ALWPrOpdVJyKtAH1Xw135dipzbJIq7w==
+X-Received: by 2002:a53:b08a:0:b0:67c:332f:3fdc with SMTP id
+ 956f58d0204a3-68093c5714cmr816842d50.82.1797350408561; Tue, 15 Dec 2026
+ 08:00:08 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=cohuck@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -42
-X-Spam_score: -4.3
-X-Spam_bar: ----
-X-Spam_report: (-4.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.523,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+References: <20261215145809.1172873-1-takano32@gmail.com>
+ <CAFEAcA-hd6nNyMp54Ae2kxSMc6OcDxvYw6UDxRQNq96XO3HvbQ@mail.gmail.com>
+ <4d7274d3-e513-420d-b0d5-e1aeb5305955@gmx.de>
+In-Reply-To: <4d7274d3-e513-420d-b0d5-e1aeb5305955@gmx.de>
+From: Peter Maydell <peter.maydell@linaro.org>
+Date: Tue, 15 Dec 2026 15:59:56 +0000
+X-Gm-Features: Aa3M54rZOBvrCzBsWmK1Hl_jyhfLTOh88rJjmCzH9UUbLFKS1K5E-FJjw8VGfSA
+Message-ID: <CAFEAcA81naW_DUqKesgepLU1z4h4xtyhHRojurk2SSagQrmigg@mail.gmail.com>
+Subject: Re: [PATCH] linux-user: align target_time64_t like a pair of longs
+To: Helge Deller <deller@gmx.de>
+Cc: TAKANO Mitsuhiro <takano32@gmail.com>, qemu-devel@nongnu.org, 
+ Laurent Vivier <laurent@vivier.eu>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, 
+ =?UTF-8?B?QWxleCBCZW5uw6ll?= <alex.bennee@linaro.org>
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=2607:f8b0:4864:20::b135;
+ envelope-from=peter.maydell@linaro.org; helo=mail-yx1-xb135.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -87,47 +118,71 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15 2026, Eric Blake <eblake@redhat.com> wrote:
-
-> On Mon, Dec 14, 2026 at 11:35:51PM +0100, Kevin Wolf wrote:
->> Temporary hack to make the code build while corresponding kernel patches
->> haven't been merged yet. Eventually updated kernel headers will be
->> synced so that this commit won't be needed.
->> 
->> Signed-off-by: Kevin Wolf <kwolf@redhat.com>
->> ---
->>  include/standard-headers/linux/virtio_blk.h | 10 ++++++++--
->>  1 file changed, 8 insertions(+), 2 deletions(-)
->> 
->> diff --git a/include/standard-headers/linux/virtio_blk.h b/include/standard-headers/linux/virtio_blk.h
->> index d7be3cf5e42..a7700868c28 100644
->> --- a/include/standard-headers/linux/virtio_blk.h
->> +++ b/include/standard-headers/linux/virtio_blk.h
->> @@ -42,6 +42,7 @@
->>  #define VIRTIO_BLK_F_WRITE_ZEROES	14	/* WRITE ZEROES is supported */
->>  #define VIRTIO_BLK_F_SECURE_ERASE	16 /* Secure Erase is supported */
->>  #define VIRTIO_BLK_F_ZONED		17	/* Zoned block device */
->> +#define VIRTIO_BLK_F_EXT_GET_ID	20 /* Long serials, additional IDs */
+On Tue, 15 Dec 2026 at 15:53, Helge Deller <deller@gmx.de> wrote:
 >
-> This is a temporary patch, but is there a reason 18 and 19 are
-> skipped?
->
-> My guess - the spec has reserved other flags that we don't (yet) care
-> about in QEMU, and since you are just hacking for a build but this
-> series doesn't use those flags, the gap is expected, but won't be
-> present when we can actually sync with new-enough kernel headers after
-> the spec change is approved.
+> On 12/15/26 16:04, Peter Maydell wrote:
+> > On Tue, 15 Dec 2026 at 14:58, TAKANO Mitsuhiro <takano32@gmail.com> wrote:
+> >>
+> >> target_time64_t is abi_ullong, so it is 8-byte aligned on every target.
+> >> The kernel's 32-bit msqid_ds lays the timestamps out as pairs of 32-bit
+> >> longs, aligned like abi_ulong.  On arm, mips and mipsel the two views
+> >> differ by four bytes, so everything after target_ipc_perm -- qnum,
+> >> cbytes, lspid -- shifts: IPC_STAT reports the wrong fields and IPC_SET
+> >> silently drops msg_qbytes.
+> >>
+> >> Give target_time64_t the alignment of abi_ulong.  Where the long is
+> >> 64-bit nothing changes.
+> >>
+> >> Fixes: 9e3df3019d21 ("linux-user: Fix msqid_ds struct wrt 32-bit big endian architectures")
+> >> Cc: qemu-stable@nongnu.org
+> >> AI-used-for: code, tests
+> >> Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
 
-Such a gap might still be present in the actual Linux headers if the
-intermediate features have not been merged; not actually a problem, as
-the source of truth is the virtio spec and the only thing we need to
-make sure is that everyone follows the spec.
+> >> + */
+> >> +typedef uint64_t target_time64_t __attribute__((aligned(ABI_LONG_ALIGNMENT)));
+> >
+> > If the kernel handles it as a pair of longs, we probably should too.
+> > Notably, the struct definition in include/uapi/asm-generic/msgbuf.h
+> > defines the struct for the 32-bit target case as
+> >
+> >          unsigned long   msg_stime;      /* last msgsnd time */
+> >          unsigned long   msg_stime_high;
+> >          unsigned long   msg_rtime;      /* last msgrcv time */
+> >          unsigned long   msg_rtime_high;
+> >          unsigned long   msg_ctime;      /* last change time */
+> >          unsigned long   msg_ctime_high;
+> >
+> > and so "treat it like a 64-bit value with funny alignment" is not
+> > correct for big-endian systems, because the high and low halves
+> > are not in the same order.
+> Well, it's not so easy.
+> The comment in include/uapi/asm-generic/msgbuf.h is wrong.
 
+But the comment in that header matches the code in that header.
+So if the comment is wrong then the code is also wrong (or
+perhaps for some architectures never used).
+
+> To handle the 64-bit and compat case, the kernel stores even
+> on big endian systems 64-bit time64_t in the native format.
+> There is an whole old mail thread about it, one except is here:
+> https://lists.nongnu.org/archive/html/qemu-devel/2026-08/msg00893.html
+> I think right now, only m68k arch is still broken.
+
+Yeah, I vaguely remember that. I think we should:
+(a) find out what the kernel's actual ABI is
+(b) get the kernel folks to make their headers actually provide that ABI
+(c) implement QEMU's version of this following that, and using
+the same struct name the kernel does
+
+The current situation is very confusing.
+
+thanks
+-- PMM
 
