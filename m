@@ -1,142 +1,102 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBF2C606A32D
-	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 12:01:20 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=selector2 header.b=ifInbZrv
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC9DD606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 12:04:31 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdRD3-0001ER-2J; Tue, 15 Dec 2026 07:00:45 -0500
+	id 1xdRFx-0002rZ-64; Tue, 15 Dec 2026 07:03:45 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <den@virtuozzo.com>)
- id 1xdRCo-0001Cd-5P; Tue, 15 Dec 2026 07:00:30 -0500
-Received: from mail-norwayeastazlp170130007.outbound.protection.outlook.com
- ([2a01:111:f403:c20f::7] helo=OSPPR02CU001.outbound.protection.outlook.com)
+ (Exim 4.90_1) (envelope-from <mhej@vps-ovh.mhejs.net>)
+ id 1xdRFs-0002rB-9g; Tue, 15 Dec 2026 07:03:40 -0500
+Received: from vps-ovh.mhejs.net ([145.239.82.108])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <den@virtuozzo.com>)
- id 1xdRCl-0001eK-7P; Tue, 15 Dec 2026 07:00:29 -0500
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=KS64wir9uhF8vvmKrmWegap9cxCSnlvFqkYl8Hg4mxFhERIE9gwDv4PCMf2N3T/2LkOlhypekEpwDFiHDQrqxYFjypqW9mFmfSydUQop143qOkZi4eZSrALxm/zbJR6gmiwG0b/a4KslM44koBwU//5Xl+tqrSNktN2EzheUxkRbrj1Php4Xd35u2pNvauVSLgPGAk39UsAmVvt+JBNo04hqLiipCyfysHXXp5q8RK0k12eq13kakmu/HwviYcdC9Fz2mzAWzEzVtKDw31s4MtWki43ck8lXM5c2kwp90NAGxFYyulebGl70narLV8DLxg6WmxdUmRnzm7MiAAEWfw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=6dA4FwXRK/J76NRKrkN5/gPU/B23IMjdnuV6E4zohFQ=;
- b=keDfRFMYog1w1ituyd1liH+EMDiMg8OJp02W0lbs0kmSaxlcPvfMtMi7mt/IeG4pu8D5dzJCRYYhwbDN5MZVOK+UXgMPEBj6N+8QuAkyxzGyZCCyKOgGZFa5pT1eHlukQACB4dpJJpr4RZPzf56YH/7aw2AoP3uzkzJKnuUm1WyNbThhw2hXXkeIQJt4Zhc+r0H4F1Zzethy4eFNTIF8JYbaYUGh4xCg354VfMmJcaHjbm+nGArZkx90ZmwqLJxNsgbKhrapX0Hqx0LkTIcwBGjCIg5dWLsOS7JKmbg3DhbitrTCc2qJRxFsiwAN1bQwZtPLVnokVosDcCn76+Wsew==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=virtuozzo.com; dmarc=pass action=none
- header.from=virtuozzo.com; dkim=pass header.d=virtuozzo.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=virtuozzo.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=6dA4FwXRK/J76NRKrkN5/gPU/B23IMjdnuV6E4zohFQ=;
- b=ifInbZrvqifO/oWIa8Vt0nRcTaBnTUIqHSX3XvU9QxwHQtIm8r9jmhi0H3R59oS+T/SNYayNSWhuqysKwfupYGzd07UwGpYEWsKHe04HvS86WgYG/JOLUOrjxn8vCzPxTySsGwxBBhzOyB5mQy6cIvXDphIB0x3B1ClV6Ye/xBmSc223yBjrklqgaUueQ+sIhmlwVa3hMzif1PI7u9awOB4mrOyTbBx+vF4lsqNWLomkVHfcXyT4DEEwFo1fO+xxb/3O4DfdOSYU/NoKQ92SKRn+x4mmGUen/cn7LEo5Pmwa16x+czGQpGKU6/uskULR1jmBfwscvmzWJjDa+V7nUA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=virtuozzo.com;
-Received: from AM9PR08MB5892.eurprd08.prod.outlook.com (2603:10a6:20b:2dd::16)
- by VI0PR08MB10617.eurprd08.prod.outlook.com with HTTP via P2P;
- Tue, 15 Dec 2026 12:00:16 +0000
-Received: from AM9PR08MB5892.eurprd08.prod.outlook.com
- ([fe80::94bb:633f:1f55:4bbd]) by AM9PR08MB5892.eurprd08.prod.outlook.com
- ([fe80::94bb:633f:1f55:4bbd%5]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 12:00:16 +0000
-Message-ID: <c5611d05-eaae-496d-8b5d-10b2c5f8ac2e@virtuozzo.com>
-Date: Tue, 15 Dec 2026 13:00:15 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] monitor: fix abort when a rate-limited event races with
- its timer
-To: "Denis V. Lunev" <den@openvz.org>, qemu-devel@nongnu.org
-Cc: Markus Armbruster <armbru@redhat.com>,
- "Dr. David Alan Gilbert" <dave@treblig.org>, qemu-stable@nongnu.org
-References: <20261123212957.242482-1-den@openvz.org>
-Content-Language: en-US
-From: "Denis V. Lunev" <den@virtuozzo.com>
-In-Reply-To: <20261123212957.242482-1-den@openvz.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: VIVP296CA0032.AUTP296.PROD.OUTLOOK.COM
- (2603:10a6:800:356::9) To AM9PR08MB5892.eurprd08.prod.outlook.com
- (2603:10a6:20b:2dd::16)
+ (Exim 4.90_1) (envelope-from <mhej@vps-ovh.mhejs.net>)
+ id 1xdRFp-0001ho-Ij; Tue, 15 Dec 2026 07:03:39 -0500
+Received: from MUA
+ by vps-ovh.mhejs.net with esmtpsa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
+ (Exim 4.100.1) (envelope-from <mhej@vps-ovh.mhejs.net>)
+ id 1xdRFa-000000024U3-0r8N; Tue, 15 Dec 2026 13:03:22 +0100
+Message-ID: <960a1570-54ac-4a83-a751-35b18f520794@maciej.szmigiero.name>
+Date: Tue, 15 Dec 2026 13:03:17 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM9PR08MB5892:EE_|VI0PR08MB10617:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 79643cbb-b6a5-4059-bc21-072c79005dee
-request-id: b81fa2d9-967c-4446-02f5-08df5aa2fbd0
-X-MS-Office365-Filtering-Correlation-Id: b81fa2d9-967c-4446-02f5-08df5aa2fbd0
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|366016|1800799024|376014|10070799003|18002099003|22082099003|261021121427099003|10067099003|261026140227099003|261026121527099003|261022113327099003|261022105027099003|261028144727099003|261021123027099003|261022075727099003|261102123227099003|261009223027099003|56012099006|5023799004;
-X-Microsoft-Antispam-Message-Info: da/f42aJCZPZgBXeAJbhkoeoK4+j1u2j4MNlrryESbLA3cbqR+hWEBCpQiT7pZyVqf+CnVGO5bF7dsCS0eLZDJLZTbj1G/1GCkAPYkXzVrJVKasyqwU1O04oTpnfMNUSbzjHxixUHOLgn/vSsFiYk65EPIEojkOsKmdI+twAHiUFlUuBBuVcE3ShmNQ81rL6Acy4pr26nr2lhaoWblGin0aek6dOiOZTIkAMjpNyrSD4OTjyBRKuk3VMB2AgtnFnP3gYtuCo0wV3QwH/at2DLZ2Tbw7IzIgS8AeZZliQyA44x+cRWXwtu9iLdxLP9eRnYYckzOLsShlyu10WLIWG9FaBXv9tfsYMH9chdw7VGzbHQa+JmoK+C1nnWDrtO3clY8DJ63heQzzVWlV/8SOfNmiBHUGHqBqxzbejFTxhaBXusm4aEsx/jWPdHshacyfj76oWCMnZ55uhxNEgYMHNAHus2QOKHLuL/EYWew+QyYB3JXp2wobEbOQB9zsVHVx0+e3z0Qi6nrNflVrMlQemjfmGZXKUdkFFrgVyIgsUucouEPzyOlFKD1xEmZiJkff0ihZcfeY156Kaw+tVce9Y6Vqsj7jkHbk8335edrQyKuHb6gYuzrfba5yMONclRCCP3YZrA+3pr0+/Yhc5/3Wy9ckLQaHcOwBFMDwIvXerjRM=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(10070799003)(18002099003)(22082099003)(261021121427099003)(10067099003)(261026140227099003)(261026121527099003)(261022113327099003)(261022105027099003)(261028144727099003)(261021123027099003)(261022075727099003)(261102123227099003)(261009223027099003)(56012099006)(5023799004);
- DIR:OUT; SFP:1102; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?c2FUUGZ6alJZUlBvSFlIQmtzS3p5ZlpLU0hRTXl2aEtOTmN0dm9aWW5kVDZQ?=
- =?utf-8?B?djZNUitMSnZObk83VkhDbWw3V09Dbi9hT3E4VEhLdkxVYXdmK0xlYUNaelNV?=
- =?utf-8?B?RGFvdnFTVTVSMkwyV05nSXV3Nmo1cDdwdVVCcEtCWE9Sd2pCV2FucHJkdC9V?=
- =?utf-8?B?OVptWnpKaDh1MDl0WEdaTTJwdzJRbVFubXRvZkdodnpNOFZtYjh0TDlwdnMw?=
- =?utf-8?B?N1liNms5bHBHelhERXBCdE5XZE9wN3dRb2FxQkxGaEplS3lyUjk2ZnYvMDlj?=
- =?utf-8?B?cW1kNVh5bTVpK3lLYUtkd3BzNzBRVmRheEdUNDFPSHRrektkUUdJNDZPOS9v?=
- =?utf-8?B?VmptOWZlM3JpVHlpd0NZRUFYbmlUVmVqa085T3hGeHJmOGp6VFZkVzZhMnZM?=
- =?utf-8?B?dnRhL1hhTGRxaHljRlBOdWMxdW9Fd0ExVC9abEtNNEJjb0VONU1MR2NBZHZ6?=
- =?utf-8?B?cXBlNUtQUkZ6OHpEZ0tiQkV4ZEdzS3g1N1ZKMkFCSFdXS3dMYlYyK3duVldj?=
- =?utf-8?B?MHBSMStHVTRSZm9xZWxURjBBS09zZk1FRjYvaTRCZm04bWJuT0pCdDVKRHov?=
- =?utf-8?B?UlFZYWl2REs1Tjc5QTlIcStOc2NRamNjbmVqendDMUQrK1dSN2s4cHRJM2tr?=
- =?utf-8?B?bnphY3J6eXNUNE9HNFp1aUl3eEhpVmdtWnEzUm95Z2p6MnpyaDFMMlVVMVhi?=
- =?utf-8?B?bFQ4UTJ0bk56K2t1UzQyQnRJOVA2b3dNTXpkKzJUVWI0THBmZGtaM3dKMzM1?=
- =?utf-8?B?eDFWNlllb1IxQm5VRzllM1MyOVpQZWV1NGRqc3VERk5QRlRUWDNqbzgvRW9E?=
- =?utf-8?B?eXNrTUk1TTFObUR0K1AzR1FYT0lQWHg0UVdkQnlrN1VvVld1ai9HWCsreWRC?=
- =?utf-8?B?NDc3QlRtWFVtMFVKbWdQdkJqWkxvOW9CUGVYQjVHOWRGUENjM0xybDRNU2Zq?=
- =?utf-8?B?by84N1JnQUZJQjhtN01HSmI1d01lZS9lbEczYlhJVFA0cTdaRm81aEpzUlc3?=
- =?utf-8?B?RmVFNDFwak1iRCtiaFBHNm9Yd1UyMUZtSmhCL0JtdVJMSXVLUlZXMmd2cXAr?=
- =?utf-8?B?Z01GNjNsTjBnTU5LMit2dkx3OU95bGdZSjdQSm9oZFk2R0g3LzBuaGhUWjQz?=
- =?utf-8?B?YkdzNXZKN1dWWFY2K0ZOOUpHcTNoTGg5WStodnozZ1U4bDNBR2pQZGY4NWJW?=
- =?utf-8?B?eVpnL2MrNkhROVFxZ1BNaTlLMEtIRThhejNUNTVOSEQ5QzZvc2s4UDBxM0o1?=
- =?utf-8?B?VGN2TkE3blpnT2pKa3Urd3BTVDZlbFFxSmZiZFc5QjI2T0l5blFkOFV5Q1FD?=
- =?utf-8?B?c25rQmJRVnYvY2ZCSWh2Q3c2VTh4TUR3RXVFaVlONmNMWDd0MTNBK3dEQmh2?=
- =?utf-8?B?ZUZFZkxIWmRQZUQ5OXE3NFM2Z1k5L09SVWJkajErVTZKUjlBTDk4cFd1S0N5?=
- =?utf-8?B?VG0vSjRWbjZYV085Ti9JMTRUMDhqdTlBR091Znl2MGYvQUYzbDJDb2p6dlAy?=
- =?utf-8?B?WWNEcnNmQk9qbGlsckpaYTVwUDJBTVk1c3hBYjY0cC82aW9ZNi9DR0k4OUEw?=
- =?utf-8?B?a1FBQWtHSkxWbk1OdTdiYit0L24yZzJnSVNGbGFrc1lrOEVURTJxVVJyR0JB?=
- =?utf-8?B?T3ozeTNlQjJpSGcyLzFGOTBOYUJmQWI1OXY2Ly9MdnJZUHRwWUh1YlY3Yldr?=
- =?utf-8?B?ckFqLzJ5VEFIQUNhbkxXRTlKcVBBZ2p4YS9UWU82WU9FUnd2ckFPMWFrNXB0?=
- =?utf-8?B?ZEtKOFBzemF5WHZKeVhReTdTbFp1SDg3WFlRVlRwekM4QkxidGtLaTF6Zi9Z?=
- =?utf-8?B?UzBJODJrMTl4TmVSdVZSRzFCNlpqVEY0djBPL2o2SHFETmRYMlFmRlZrbS9u?=
- =?utf-8?B?L2V6QnRROVA4S0VJRnVFYzNQQkJiUVdFZ01CajJidyswQnlPTDdBSzhacitJ?=
- =?utf-8?B?eEYzZTdxTlZFQ1RETVVWeTBTTVhpbklLcXJYcEFpQ3lESFJJMlN6WlF1ckVF?=
- =?utf-8?B?d2N0c0hEQjQxVFZnUGtyYnFKTGgvWFFRSE1ZQUJEQXNwR0RlQ3g2MzZlb05O?=
- =?utf-8?B?Q3h6czVSOXNIMUg2OVJ6TnFoYUt4ZWIyb2xpR3paREVZV1QwOHcya1FtUHZt?=
- =?utf-8?B?VHlBYXlQUTdNN2d1RUthdzZyZXoxcmZFYzF2YzFudzVDSEZydmNCajZUcFA0?=
- =?utf-8?B?dW9kTGtHaWNyb29OdWpjR1BEN2FkRDh0Q1NJODFNT2hLdHlPZFBtRFRsR0hN?=
- =?utf-8?B?d0tXeTBWT09oMmxZN0lxdmxqK2s3V08rdGprUTRyaVhpVkRad0FrRkNoaGYr?=
- =?utf-8?B?L1RSd1ZKU0VKNEJJMmEvK1FKTm8zTFJNQkRwblRzZmdITkk5OXZJS2YwUEtZ?=
- =?utf-8?Q?9XiozhXOXwc+3R1tjBpBYzXINe2eicPx+QOPryIh6Rc6k?=
-X-MS-Exchange-AntiSpam-MessageData-1: Kyk5sWxHF8LAhQ==
-X-OriginatorOrg: virtuozzo.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b81fa2d9-967c-4446-02f5-08df5aa2fbd0
-X-MS-Exchange-CrossTenant-AuthSource: AM9PR08MB5892.eurprd08.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 12:00:16.7374 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 0bc7f26d-0264-416e-a6fc-8352af79c58f
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: nnIKIVvxQsaDCGDsqm2F6FS2RatbfGUEhTcIaRVdlPPoIqr3/3yNESyU/Jt7Guxuckv0HVHhLi5sFZxUnugUGg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR08MB10617
-Received-SPF: pass client-ip=2a01:111:f403:c20f::7;
- envelope-from=den@virtuozzo.com;
- helo=OSPPR02CU001.outbound.protection.outlook.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 07/13] runstate: Start/stop interrupt controllers
+ before/after ordinary devices
+To: Avihai Horon <avihaih@nvidia.com>, Peter Xu <peterx@redhat.com>
+Cc: Alex Williamson <alex@shazbot.org>, =?UTF-8?Q?C=C3=A9dric_Le_Goater?=
+ <clg@redhat.com>, Fabiano Rosas <farosas@suse.de>,
+ Paolo Bonzini <pbonzini@redhat.com>, Peter Maydell
+ <peter.maydell@linaro.org>, Glenn Miles <milesg@linux.ibm.com>,
+ Gautam Menghani <gautam@linux.ibm.com>, Nicholas Piggin <npiggin@gmail.com>,
+ Harsh Prateek Bora <harshpb@linux.ibm.com>,
+ Amit Machhiwal <amachhiw@linux.ibm.com>, qemu-arm@nongnu.org,
+ qemu-ppc@nongnu.org, qemu-devel@nongnu.org,
+ Narayana Murty N <nnmlinux@linux.ibm.com>,
+ Stefan Hajnoczi <stefanha@redhat.com>
+References: <cover.1792758435.git.maciej.szmigiero@oracle.com>
+ <eeedb2ec3c595fb060884d24733a0a4379322178.1792758436.git.maciej.szmigiero@oracle.com>
+ <axh11OnR5RiLjPky@zhexu-thinkpadt14gen5.rmtcaon.csb>
+ <6c2fbd20-7631-4780-92ba-f34b1fc37b49@maciej.szmigiero.name>
+ <ayBUFcXusABEyP6X@zhexu-thinkpadt14gen5.rmtcaon.csb>
+ <590391b6-a17a-4786-8180-d6f21c28950c@nvidia.com>
+From: "Maciej S. Szmigiero" <mail@maciej.szmigiero.name>
+Content-Language: en-US, pl-PL
+Autocrypt: addr=mail@maciej.szmigiero.name; keydata=
+ xsFNBFpGusUBEADXUMM2t7y9sHhI79+2QUnDdpauIBjZDukPZArwD+sDlx5P+jxaZ13XjUQc
+ 6oJdk+jpvKiyzlbKqlDtw/Y2Ob24tg1g/zvkHn8AVUwX+ZWWewSZ0vcwp7u/LvA+w2nJbIL1
+ N0/QUUdmxfkWTHhNqgkNX5hEmYqhwUPozFR0zblfD/6+XFR7VM9yT0fZPLqYLNOmGfqAXlxY
+ m8nWmi+lxkd/PYqQQwOq6GQwxjRFEvSc09m/YPYo9hxh7a6s8hAP88YOf2PD8oBB1r5E7KGb
+ Fv10Qss4CU/3zaiyRTExWwOJnTQdzSbtnM3S8/ZO/sL0FY/b4VLtlZzERAraxHdnPn8GgxYk
+ oPtAqoyf52RkCabL9dsXPWYQjkwG8WEUPScHDy8Uoo6imQujshG23A99iPuXcWc/5ld9mIo/
+ Ee7kN50MOXwS4vCJSv0cMkVhh77CmGUv5++E/rPcbXPLTPeRVy6SHgdDhIj7elmx2Lgo0cyh
+ uyxyBKSuzPvb61nh5EKAGL7kPqflNw7LJkInzHqKHDNu57rVuCHEx4yxcKNB4pdE2SgyPxs9
+ 9W7Cz0q2Hd7Yu8GOXvMfQfrBiEV4q4PzidUtV6sLqVq0RMK7LEi0RiZpthwxz0IUFwRw2KS/
+ 9Kgs9LmOXYimodrV0pMxpVqcyTepmDSoWzyXNP2NL1+GuQtaTQARAQABzTBNYWNpZWogUy4g
+ U3ptaWdpZXJvIDxtYWlsQG1hY2llai5zem1pZ2llcm8ubmFtZT7CwZQEEwEIAD4CGwMFCwkI
+ BwIGFQoJCAsCBBYCAwECHgECF4AWIQRyeg1N257Z9gOb7O+Ef143kM4JdwUCaZD5QgUJESzD
+ fQAKCRCEf143kM4JdxkAEAC9cPa1ONCizZerNCJR9fI1ezsYWjNYpTWoYWT2vWug8repG8EJ
+ E6/l300/TRf0kYy9vNC0PUe+uJeJig2HxfwuCAHECobvvANSEq+KTUXq1sE3tJ7ZKCZwDiR/
+ zs4axmFlZVzFUHkzCqH/y7xBBHHQJrtSD0W/Gs1DbCb1xCblyE4uzQ9DytlxkZdVgXt3Fmm8
+ Xa6JAxoDnUktl6LWpQ4tW6IRXN4gOQeRQKzREIIbk1gEvba/60JvuS1GX2KK2/SRODspF9TV
+ 5IKHmnepKOSpwLhkR3U4uV1D/4aqcJaDsH1krdAse5nkyXXQ7aBMvGLx2KADaoq6uhBFswyZ
+ L7/AuhKEq4+YTuvE+EBYJS1YXFCisqQgG2zDGQc2I5AVpQlF6isKa+kcQBT7V27XuSrcsYdH
+ Op7nJynlyBg7nYkgAdy+zLgQ+0fgCmtWha5qJUP6oVWcMfA6btSiN+rNkMylqgXbkeHgdDkr
+ 1+VshxGvQSMm/4DStFJwZ7zEln9qxr4AQbfdugNZmMb3F/haKvUuNh2TJHICgbwjEDryZipf
+ 2iUjqBVVzW4ut7fgHkBq9yw2Vy5ryr+R/N/1Pja6gvtvU53dfDIGXxBRGTQFD92xXVd/Ml8/
+ G0QvpiUCuUBvVGJb8k0Xlx9CYWlyFqoNUevPW8e8CCw+j3i+H9tMPuvJjs7AzQRaRrwiAQwA
+ xnVmJqeP9VUTISps+WbyYFYlMFfIurl7tzK74bc67KUBp+PHuDP9p4ZcJUGC3UZJP85/GlUV
+ dE1NairYWEJQUB7bpogTuzMI825QXIB9z842HwWfP2RW5eDtJMeujzJeFaUpmeTG9snzaYxY
+ N3r0TDKj5dZwSIThIMQpsmhH2zylkT0jH7kBPxb8IkCQ1c6wgKITwoHFjTIO0B75U7bBNSDp
+ XUaUDvd6T3xd1Fz57ujAvKHrZfWtaNSGwLmUYQAcFvrKDGPB5Z3ggkiTtkmW3OCQbnIxGJJw
+ /+HefYhB5/kCcpKUQ2RYcYgCZ0/WcES1xU5dnNe4i0a5gsOFSOYCpNCfTHttVxKxZZTQ/rxj
+ XwTuToXmTI4Nehn96t25DHZ0t9L9UEJ0yxH2y8Av4rtf75K2yAXFZa8dHnQgCkyjA/gs0ujG
+ wD+Gs7dYQxP4i+rLhwBWD3mawJxLxY0vGwkG7k7npqanlsWlATHpOdqBMUiAR22hs02FikAo
+ iXNgWTy7ABEBAAHCwXwEGAEIACYCGwwWIQRyeg1N257Z9gOb7O+Ef143kM4JdwUCaZD5YwUJ
+ ESzCOAAKCRCEf143kM4Jd4+KEADEBLxVKXGqinMD1nb/QPA0Rj35WluRdPIB2dcDcyTOtiyN
+ ErIQQMhr0W4sxZOd741a2nv89VZKjzBNjihOZgbEuHfG/0lhIZ5t6aF7k4gbMctzQT7utzmD
+ y5OoV+/VFHguLThwxRvCMkGEieE8Cb4muYdQgaq1s5ipV1IqF3cDYg2iGupnsYSgOfw7ZyvG
+ 9c7Fxn7jiD/wI9eL3AesCkVFbF0r/9yLbuW6vh3kd/+bORO1GK4snSjrZLi04bnihnDfa33N
+ Pik3cmUZZANzo+HkADZjJ1pl3DZn1Qj8STk6YhaTtJhLKH4lteAlSS4xRIeoiw/2hbzbRr4j
+ hnu96hf6ukM7E7oC89SfWGXZHbUds77MFyKvBTCMJnkQq+PbmYp1vgTnOl3JO7ARZ3rNPkHE
+ IpOWDjHRyDiKVVxt2bKaELZrFGcYYTVXt9pUfY1xFt76G0piVr50+jTezgMmZYr7aZOrqlUi
+ WHQjcZZbROLql/+ngphSgdthGIhVWrIMHJu1UxnRiwKc/fzDFUZ9hFL+W4ZLm+52TzMatpta
+ oNdcP9rtsQjdYMNLuwysP4keDX8yBXADwJD7eQ+ryIIKh6X1lBMIWxeZG5W0DQ6/4BCUEbCe
+ 1DqkYRtZyUEzgAbaHliaa5t3dfCtSMz5cAbGqxarXc7bKOjA6P8hCwgP0tEypA==
+In-Reply-To: <590391b6-a17a-4786-8180-d6f21c28950c@nvidia.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=145.239.82.108;
+ envelope-from=mhej@vps-ovh.mhejs.net; helo=vps-ovh.mhejs.net
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9,
+ HEADER_FROM_DIFFERENT_DOMAINS=0.001, RCVD_IN_DNSWL_NONE=-0.0001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -148,82 +108,118 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-10.5 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/23/26 22:29, Denis V. Lunev wrote:
-> This email originated from an IP that might not be authorized by the domain it was sent from.
-> Do not click links or open attachments unless it is an email you expected to receive.
-> From: Denis V. Lunev <den@openvz.org>
->
-> Rate-limited events can be raised from iothreads, outside the BQL.
-> QUORUM_REPORT_BAD always could be. Since 2155d2dd7f73 BLOCK_IO_ERROR is
-> rate limited too, and any disk on an iothread raises it.
->
-> The rate-limit timer runs in the main loop. timerlist_run_timers()
-> takes it off the active list before it calls the handler, and only then
-> does the handler take monitor_lock. An iothread raising the same event
-> for the same device in between finds the rate-limit entry with a timer
-> that is no longer pending, and QEMU aborts with:
->
->   Assertion `!evstate || timer_pending(evstate->timer)' failed.
->
-> This hits virtio-blk on an iothread with an error policy other than
-> stop when the storage goes away and every guest request fails.
->
-> The state is fine, the assert is wrong. Once the timer has fired, the
-> handler is committed to run: it takes the lock as soon as the iothread
-> drops it, sends the stored event and re-arms the timer, exactly as for
-> an event stored while the timer was pending. The event goes out at the
-> same moment it would have had the iothread come in after the handler.
-> The entry is only created, re-armed and freed under monitor_lock, so it
-> cannot go away under the iothread. Drop the assert.
->
-> Fixes: a24712af5425 ("monitor: Turn monitor_qapi_event_state[] into a hash table")
-> Fixes: 2155d2dd7f73 ("block-backend: per-device throttling of BLOCK_IO_ERROR reports")
-> Signed-off-by: Denis V. Lunev <den@openvz.org>
-> Cc: Markus Armbruster <armbru@redhat.com>
-> Cc: Dr. David Alan Gilbert <dave@treblig.org>
-> Cc: qemu-stable@nongnu.org
-> ---
->  monitor/monitor.c | 7 ++++---
->  1 file changed, 4 insertions(+), 3 deletions(-)
->
-> diff --git a/monitor/monitor.c b/monitor/monitor.c
-> index 2654b81890..22c00b6195 100644
-> --- a/monitor/monitor.c
-> +++ b/monitor/monitor.c
-> @@ -360,13 +360,14 @@ monitor_qapi_event_queue_no_reenter(QAPIEvent event, QDict *qdict)
->          MonitorQAPIEventState key = { .event = event, .data = data };
->  
->          evstate = g_hash_table_lookup(monitor_qapi_event_state, &key);
-> -        assert(!evstate || timer_pending(evstate->timer));
->  
->          if (evstate) {
->              /*
->               * Timer is pending for (at least) evconf->rate ns after
-> -             * last send.  Store event for sending when timer fires,
-> -             * replacing a prior stored event if any.
-> +             * last send, or it has expired and its handler has not
-> +             * taken monitor_lock yet. Either way the handler will
-> +             * send what is stored here. Store event for sending
-> +             * then, replacing a prior stored event if any.
->               */
->              qobject_unref(evstate->qdict);
->              evstate->qdict = qobject_ref(qdict);
->
-> base-commit: 8f66cb79044c370e3813c56ceb7a75a5ca2d0a0e
-hmmm, this seems not landed.
+On 15.12.2026 10:19, Avihai Horon wrote:
+> 
+> On 12/14/2026 10:39 PM, Peter Xu wrote:
+>> External email: Use caution opening links or attachments
+>>
+>>
+>> On Wed, Dec 09, 2026 at 10:19:45PM +0100, Maciej S. Szmigiero wrote:
+>>> On 8.12.2026 22:25, Peter Xu wrote:
+>>>> On Fri, Oct 23, 2026 at 09:16:18PM +0200, Maciej S. Szmigiero wrote:
+>>>>> @@ -813,8 +803,12 @@ int kvmppc_xive_connect(SpaprInterruptController *intc, uint32_t nr_servers,
+>>>>>        memory_region_add_subregion_overlap(&xive->tm_mmio, 0,
+>>>>>                                            &xive->tm_mmio_kvm, 1);
+>>>>> -    xive->change = qemu_add_vm_change_state_handler(
+>>>>> -        kvmppc_xive_change_state_handler, xive);
+>>>>> +    xive->change_start = qemu_add_vm_change_state_handler_prio_full(
+>>>>> +        kvmppc_xive_change_state_start, NULL, xive,
+>>>>> +        VM_CHANGE_STATE_PRI_HIGH, VM_CHANGE_STATE_DEPTH_XIVE);
+>>>>> +    xive->change_stop = qemu_add_vm_change_state_handler_prio_full(
+>>>>> +        kvmppc_xive_change_state_stop, NULL, xive,
+>>>>> +        VM_CHANGE_STATE_PRI_NORMAL, VM_CHANGE_STATE_DEPTH_XIVE);
+>>>> So this is one example I start to question myself, on why we needed this if
+>>>> we have the depth info.  I meant, why we still need to specify two
+>>>> different priorities for a same type of device.  We shouldn't.
+>>>>
+>>>> The depth is exactly the info needed to solve this ordering problem.
+>>>>
+>>>> I believe it is because we do priority-first approach, which makes sense
+>>>> when we only think about VFIO and its trick on threadify the state
+>>>> transition.  But then it stops making a lot of sense here.. and then it
+>>>> also makes these changes very weird, requiring different PRIORITY passed
+>>>> into vmstate handlers, and split start/stop.
+>>>>
+>>>> So I'm exploring if we can still make it depth-first, then such issue
+>>>> should go away.  At least, avoid specifying different priorities.
+>>>>
+>>>> If we go back and think about the VFIO problem, it's fundamentally not
+>>>> about priority, it's about asynchronous.
+>>>>
+>>>> So I have another thought.  I apologize if I'm asking different things
+>>>> during review, but essentailly I'm thinking with you together to figure out
+>>>> the right approach, and it looks like the problem isn't that trivial to
+>>>> notice what is right upfront..
+>>> Figuring out all possible ordering dependencies between various VM state
+>>> change handlers for this v2 took quite a bit of work...
+>> Thanks for looking into all these.  I hope most of the hard works were not
+>> really wasted, because the next version needs to be done on top of the same
+>> understanding, which was the most important findings.
+>>
+>>> Hopefully this new overall design will turn out to be the final one.
+>> Let's try to discuss more thoroughly before doing anything.
+>>
+>>>> So... How about we don't introduce priority at all, but instead this?
+>>>>
+>>>>     (1) Provide async support for vmstate notifiers
+>>>>
+>>>>     It means, when an notifier->async is set, vm_state_notify() will create a
+>>>>     thread, let it run, and move on running all the rest notifiers with the
+>>>>     same depth, then before moving to the next depth, join() all the async
+>>>>     notifier threads.  We should likely declare that no BQL is allowed or it
+>>>>     doesn't make sense doing async at all (and vm_state_notify holds it).
+>>>>
+>>>>     (2) Merge VFIO's prepare_cb() and cb() into one async notifier
+>>>>
+>>>>     In the notifier, it needs to do the trick I mentioned while discussing
+>>>>     with you on v1, roughly:
+>>>>
+>>>>     [1] https://lore.kernel.org/qemu-devel/ah86Z0r5sMnxwgo-@x1.local/
+>>>>
+>>>>     There, sem can't work because we don't have the main thread doing SYNC,
+>>>>     so we need N vfio threads sync itself, start with moving to P2P, all wait
+>>>>     on vfio_p2p_done_event, then moving to PRECOPY_STOP together.
+>>>>
+>>>>     With this, we can also drop the prepare_cb() completely from the notifier
+>>>>     core when doing this, similarly like what this series do, but without
+>>>>     introducing a new priority concept: just do it in the same notifier with
+>>>>     the sync trick above [1].
+>>> Unless I missed something we still need prepare_cb() (or its equivalent of
+>>> HIGH priority) for implementing the old non-parallelized
+>>> (x-migration-parallel-states=off) mode for benchmarking/debugging/working
+>>> around bugs here and there.
+>> Can we drop it directly and compare between branches?  It would be good to
+>> hear from Avihai on this if he can comment.  It was a nice debug feature if
+>> trivial, but not justified to keep the notifier API only for that if the
+>> concurrent approach is always better.
+> 
+> Hi,
+> 
+> Sorry, I've been busy with other stuff and couldn't follow all the details, so please bear with me.
+> 
+> Indeed, device state transition can be a delicate flow in FW, so I can imagine it'd be useful to have an option to run it serially for debug/testing purposes.
+> If you want to drop the prepare_cb() from notifier core, maybe we can implement a VFIO-only serial flow through the notifier->async()? E.g., a lock internal to VFIO?
 
-I do not see in thread that I need to change something
-or I am missing thing.
+I guess you mean using the whole new VFIO device state change framework and its
+threads but having a serialization interlock around actual changing of state
+operation done by these threads?
 
-Can you pls take a look?
+This would still use mostly the new code and new VM state change handler ordering,
+so wouldn't be optimal from debugging/regression checking perspective.
 
-Den
+I think we should just keep the existing prepare_cb() functionality.
+After all, it's already there and does not conflict with the new async notifiers.
+
+> Thanks.
+
+Thanks,
+Maciej
+
 
