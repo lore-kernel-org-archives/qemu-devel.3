@@ -1,160 +1,212 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6732606A31D
-	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 16:51:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 863A4606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 17:11:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FWSKaJoT;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TX+574e0
+	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=VQ70L8yp;
+	dkim=pass (1024-bit key) header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=l3TJD8hM
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdVkU-0004gk-U0; Tue, 15 Dec 2026 11:51:35 -0500
+	id 1xdW3B-00044I-M7; Tue, 15 Dec 2026 12:10:55 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
- id 1xdVkT-0004fe-G6
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 11:51:33 -0500
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+ (Exim 4.90_1) (envelope-from <william.roche@oracle.com>)
+ id 1xdW2x-0003xN-NM
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 12:10:42 -0500
+Received: from mx0a-00069f02.pphosted.com ([205.220.165.32])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
- id 1xdVkQ-0003sc-La
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 11:51:33 -0500
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BFD1DSY2602872
- for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 16:51:29 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- k3fDDjG4uvgy2dS15QF2H8syl8pDpwryT6Uv5Cx7QMo=; b=FWSKaJoTw6sNi5Ja
- tK/PONPPoqA7aM6RODERaX5lJDrjmLxPopD7F3AIsjoXtn0EDc1xJSUjg88y4N6P
- BXO4401oVdY5roMRhvdoDuGV2qffpb+KeEBZeECiLDKOnrrIsxfwMcQ5A3mhaTmx
- cKx+CwSy5VTWPV0seEC3La98D/8kMuiK+k7+KaWsdeFsd2SQ7yot/InPSG1ZONlg
- j1c2X4KRfrFSu+wgc9vGZsrRRX+07bKQvpNuoKvyIbRq6sdL3Avx638C4ypxrQHB
- YXnxk6mq0tXkbmltZNP+aWkdzTyopNiS3mJDAxsji4RBqjWBsaMtR2l+ncYlmyp/
- zItqKw==
-Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jk0ma2nr9-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 16:51:28 +0000 (GMT)
-Received: by mail-dl1-f71.google.com with SMTP id
- a92af1059eb24-1b5d5f0e191so764655c88.0
- for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 08:51:28 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <william.roche@oracle.com>)
+ id 1xdW2u-00030k-RM
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 12:10:39 -0500
+Received: from pps.filterd (m0246629.ppops.net [127.0.0.1])
+ by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BFCxObb2175600; Tue, 15 Dec 2026 17:10:27 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=cc
+ :content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=
+ corp-2026-11-19; bh=EKb+T6GSpqgxy2ChxOiPTa0GsiSyrCnjDE7PtRsh8n4=; b=
+ VQ70L8ypnEzCT2/whQ2WaHv4cF043hJPAPuO1LdgUI8SjlP1AnWr5J0aRfpEupTP
+ W6l4teNyTZqwlSKUAT4Msqy7SpbbowEtJmNw0LHwKCaDhjxWUZIvUWL1OmQcQWVf
+ KbwtHB76r5R5eYRqRrs8ogmX5tsp7CM+QzwtQNiBf8l80UiPcYlbBswnzX+5U9VP
+ KSaWGSLaKGuK8zHWNHDWE2Yx9a4vc9w6k7PjgAoavaavH4sgmfubzC5TF4GYH+Q7
+ RDSrRD9G16QLGETQ1c7KJR/zNB5cTmi3R2l+CrzuQwKbmui++1AgauEPM8YqOjdI
+ SCqyUa7xHLtePLIOG/B3Nw==
+Received: from phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com
+ (phxpaimrmta03.appoci.oracle.com [138.1.37.129])
+ by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jgyh54c72-1
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=OK);
+ Tue, 15 Dec 2026 17:10:16 +0000 (GMT)
+Received: from pps.filterd
+ (phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
+ by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (8.18.1.11/8.18.1.11)
+ with ESMTP id 6BFGwo2J3473420; Tue, 15 Dec 2026 17:10:16 GMT
+Received: from sn4pr0501cu005.outbound.protection.outlook.com
+ (mail-southcentralusazon11011046.outbound.protection.outlook.com
+ [40.93.194.46])
+ by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTPS id
+ 4jk911j7g6-1
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=FAIL);
+ Tue, 15 Dec 2026 17:10:16 +0000 (GMT)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=l/uQJT3cgS+rYi5ohmHox0geXuJzKd7HSVUqV63shK7mvOW1zAgt6PL8I031n9hYoeteXKgLr/cf17XbGKdCJPAfdde2a1jhx6irKLwVr/JFw/2OXcTorpI+Ea9vtgXOnKlBNFVliTt90FUZGIVUR6xwRWRA6jVT/vrfqSlHpq0hFZRgWkq5JYWYivZZVIWVNVMBfuwq+K/+A5gshdHKUd5bkRQNt3IjNn+0i3sLMGoW98d14mvMpesK+OBesL/Qmx7wQQHJR3OHQSqPgo8TR03x7XXoQZh/Ec0KlaUDP3lWPaIBpyTbUG8Wn5hpsh+y1ylmLIKTVealGW34ywiT0g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=EKb+T6GSpqgxy2ChxOiPTa0GsiSyrCnjDE7PtRsh8n4=;
+ b=q+hWoMpcvHApxUFLVuNKEXbw7joBwNZR2ENPc1hfm451Xc3epwDWHl6LEbcP6UT9+WmojQb1V3QMfG4SiIo0QuQBPgENSfrXwn0Wlaic1Jd+oHNDtbai8KYRFosJkiNNrPll0fwOPtUR30ZRpr0E55KWHyf710Qs6owUnBpR46UWDc8j2qnkZqbiADWluQSvbf/Dsng8LB5178snuXPxvVy2uLdCa8eCQ+74YUpwaLdKchBh/HTm2XjGXhDNoy0ekkqEpoct4EFEl2O8CcRUVzjwLDBb8/Axy7HFvYWpKOeLhEZku5E6aorza4ACkUqZ1UbmYzSrhGpO3+tf2o6/DA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
+ dkim=pass header.d=oracle.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797353488; x=1797958288; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=k3fDDjG4uvgy2dS15QF2H8syl8pDpwryT6Uv5Cx7QMo=;
- b=TX+574e0IAObBs/i6YX6Vrt2XdZ3Kc5NcytQsZsYHVo/My/h9XODMf5A1Ln+UKg4v/
- tvrxaecq1l61paEwKOmiF2JzkVBF8oAid1FY32Myk/ubDdUMCh3iuQt8yGEOK1hSqixk
- tflHEVqQtYNXBbtRltrWLarrkNloy5HuNDQfj8E33P2U1e2uICkkmsMMQF7dr8wFRrQe
- 9PqPkM4j2IgyiUWw+8LEVhTUVdp/iuIuK/juMDlER6qLpSG4wIK4LmefBqzVysYC7tLw
- xk7qve+oYlAwlGUhJKunnikX9GG2me7XMfsrH6ARAcKdB7S/01L3CV4XSiOmfIQzBTzR
- yjjw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797353488; x=1797958288;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=k3fDDjG4uvgy2dS15QF2H8syl8pDpwryT6Uv5Cx7QMo=;
- b=oZb1qgaSVhj7NIwhM3ElBRvZKbpCDF4NuZ8kQ94HnK6MYBjNA8OHojmkkEgZvD/3cR
- VI0nH8Ez//7WfqKk7Uk1MqwlD9NZfnQX/2UIEckan96+8LJ72SCNJXXkwB0/RfTNo9TE
- 8KpVgkU7hjtMLy3keqmbXEJtw87wEgsP1QRQ4JQCokMYsxCzF483Mn8fLjYezkjru866
- 4yo96uTemlQPKJCQc3WbwMtJvLGv5MEK6pcIiZIiwclBHSaFRrf8S+jGp1utHjHGlNmb
- WrqxZLiXX9JImQLGUOyundSaU5q1CPudnL7lHA/e5rz0N0FG7t5PzAvJ6RsOIpOpsTho
- TSWw==
-X-Gm-Message-State: AB4q+uEeoqyKX6GQF4KKaoYNXK6eKC1BMXWTj4UCcGHx+BKc+cIgOtPu
- TpEyydct5E6jolHFLMVyuGeBiPo1ZiBm/kwgVFyRqvVMM6i5lWfpL+75t8urLlvSgDIkCXy5lte
- H1CnNDrKr2xeBMO1DoLEsJGynH8nSjVmO98XxmFlDRRun9ZG4UIWLHE9gDw==
-X-Gm-Gg: AZFdTZchZ03XeiAwxhTp7/oRPrL03ge7LYiwYHR5d3fH3gP9EWEXvyExVVZ+jFx34to
- QKEH8xwaCkr4i5s1NDMHjeMbSn/qde7VxG9dlkMKbQ4xaaetk+j6vanmdlFLFUJqIQ1Ud0z5N52
- hgLAYx8hrhfm1aCOQ4KtZ/+acST0sIacfJJ0lgIgEoNQtVaHAvJ/sPvOxToQZoJ/67tkoOYmxTL
- ntBbeBXXlzoJZzLAjnzPRG9F7m7Hcz5YlxNMOLjlrinO/4dF3L9xCF3/zckiIHbJoPe1GYNwyDE
- k/SLQin18hPnDFvf2v5Nr/3A7Mu/Nxz61zmaovY3B9kr+k2NDZSPz5ErExRlysb0xw+57xkFKeg
- eRrcJFjAZ4fTk5p4SRTHmzE9LYTOIdC4bg0dfC8S8KnBBawfiCXduvuaS2gYOU1ljxUjQMYiPMo
- dzrSYRMhVYW+LmC3MQCwxoWKYC2yqYmfc3tpZV2hD7aW0=
-X-Received: by 2002:a05:7023:e61:20b0:1b5:8672:bf99 with SMTP id
- a92af1059eb24-1b859adc574mr74049c88.19.1797353487666; 
- Tue, 15 Dec 2026 08:51:27 -0800 (PST)
-X-Received: by 2002:a05:7023:e61:20b0:1b5:8672:bf99 with SMTP id
- a92af1059eb24-1b859adc574mr74031c88.19.1797353486925; 
- Tue, 15 Dec 2026 08:51:26 -0800 (PST)
-Received: from [192.168.1.199] (192-80-163-190.dyn.novuscom.net.
- [192.80.163.190]) by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1b7841a92e5sm4728365c88.8.2026.12.15.08.51.25
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 15 Dec 2026 08:51:26 -0800 (PST)
-Message-ID: <19a03bc4-c313-4b9e-aa95-ffd1bb83141a@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 08:51:25 -0800
+ d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=EKb+T6GSpqgxy2ChxOiPTa0GsiSyrCnjDE7PtRsh8n4=;
+ b=l3TJD8hMspXytjm8kQP/aJZroCePjriyiOAsUaldSiJhThqd3MRXQOUdilC451zTIj/lSsVJjDdATYko3nEDMGRl0WVh922Mshrlo6aS7zTw3WUgKqGzjA1sSxT6HLwQ7aKMKvbE0fbCdngPIOH8a8bpB3RCb058wHonMVNywOE=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oracle.com;
+Received: from CH3PR10MB7329.namprd10.prod.outlook.com (2603:10b6:610:12c::16)
+ by CY5PR10MB6048.namprd10.prod.outlook.com (2603:10b6:930:3b::11)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
+ 2026 17:10:12 +0000
+Received: from CH3PR10MB7329.namprd10.prod.outlook.com
+ ([fe80::c2a4:fdda:f0c2:6f71]) by CH3PR10MB7329.namprd10.prod.outlook.com
+ ([fe80::c2a4:fdda:f0c2:6f71%4]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
+ 17:10:12 +0000
+Message-ID: <f84ce5df-918d-4c96-a12e-9dcdbf67c800@oracle.com>
+Date: Tue, 15 Dec 2026 18:10:08 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC 0/1] Poisoned memory remapping may corrupt an outstanding I/O
+To: "Duan, Zhenzhong" <zhenzhong.duan@intel.com>,
+ =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ "pbonzini@redhat.com" <pbonzini@redhat.com>,
+ "richard.henderson@linaro.org" <richard.henderson@linaro.org>,
+ "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+ "qemu-devel@nongnu.org" <qemu-devel@nongnu.org>
+Cc: "david@redhat.com" <david@redhat.com>,
+ "peterx@redhat.com" <peterx@redhat.com>,
+ Eric Auger <eric.auger@redhat.com>,
+ Peter Maydell <peter.maydell@linaro.org>, =?UTF-8?Q?C=C3=A9dric_Le_Goater?=
+ <clg@kaod.org>, "Michael S. Tsirkin" <mst@redhat.com>,
+ Jason Wang <jasowangio@gmail.com>,
+ Pierrick Bouvier <pierrick.bouvier@linaro.org>
+References: <20261212215858.608765-1-william.roche@oracle.com>
+ <856eef30-917e-4b75-8f76-f5871f2bc4de@oss.qualcomm.com>
+ <DM6PR11MB4010E8AC96D9DBB1D9BD87FC925F2@DM6PR11MB4010.namprd11.prod.outlook.com>
+From: William Roche <william.roche@oracle.com>
+Content-Language: en-US
+In-Reply-To: <DM6PR11MB4010E8AC96D9DBB1D9BD87FC925F2@DM6PR11MB4010.namprd11.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: PA7P264CA0277.FRAP264.PROD.OUTLOOK.COM
+ (2603:10a6:102:373::9) To CH3PR10MB7329.namprd10.prod.outlook.com
+ (2603:10b6:610:12c::16)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/15] heterogeneous: remove address_space_memory from
- hw/dma
-To: Mark Cave-Ayland <mark.caveayland@nutanix.com>,
- Peter Maydell <peter.maydell@linaro.org>
-Cc: qemu-devel@nongnu.org, Chao Liu <chao.liu@processmission.com>,
- Richard Henderson <richard.henderson@linaro.org>,
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
- =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- Paolo Bonzini <pbonzini@redhat.com>,
- "Edgar E. Iglesias" <edgar.iglesias@gmail.com>
-References: <20261208225801.1458801-1-pierrick.bouvier@oss.qualcomm.com>
- <7f076af9-6ec4-4df2-a88d-204a279f77e0@nutanix.com>
- <CAFEAcA-9Gt=a1cas_mi0dbdMDs3Ufis4C1xNWJR7qTVDMo+w9g@mail.gmail.com>
- <a6480ecb-4dc5-4ee3-8a3b-01ec0944cede@nutanix.com>
- <CAFEAcA-RwaL7ZW1GYXFWCobLJjnF_qSAY-icjF0enoXPfqVpwQ@mail.gmail.com>
- <bed08533-0ce8-42dc-a327-f1fd4dab8103@nutanix.com>
- <fa15e985-a858-4aa9-9001-7f121d41f333@oss.qualcomm.com>
- <b2b90761-95d2-4336-a46c-a0beee712cc8@nutanix.com>
- <1ab6f6aa-51ea-4521-af89-60604b3c4714@oss.qualcomm.com>
- <029dfa49-d5d8-4d65-8dbb-e8b3559a928a@nutanix.com>
-From: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <029dfa49-d5d8-4d65-8dbb-e8b3559a928a@nutanix.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2NyBTYWx0ZWRfX2BKYwcqh3A44
- FZw/aGGn/VkwTazHkVX97piLWvg3BLIotxQep8k0Mau8nPKmcMNcBMF5TUpPvMdtcdS/C66fYJZ
- RT5Af8PeHilGo04but9lvZqbuvlzQtc=
-X-Proofpoint-GUID: bXJ27WhBNXLDoYnYgixYUcckOlbOd0Mi
-X-Authority-Analysis: v=2.4 cv=Qu/LTlyd c=1 sm=1 tr=0 ts=6b217010 cx=c_pps
- a=JYo30EpNSr/tUYqK9jHPoA==:117 a=9852oil1ID9t5xBSyQ/BEA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=64Cc0HZtAAAA:8 a=GaQpPoNlAAAA:8 a=t7hajL9x08OM-bvImbgA:9 a=lqcHg5cX4UMA:10
- a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=z2U-W3hJrleVIN9YIjzO:22
- a=Fk4IpSoW4aLDllm1B1p-:22 a=xF5q_uoM5gZT5J3czcBi:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2NyBTYWx0ZWRfX1i90SwbiDdfq
- /LrkyCDsM88MdQ3BxaQGdx4aTV36yeB+ERzlIjO8zEmxhf1wt19B1xCVSMFrGMgSE9R/p/kdm4i
- RKiKi8ZCU5yJl3L1At3nIHoii2a1yrDYhY+6A45+0abJgXr4C/uTlYDyPpy9y4aasaEQmKkwcoo
- sko4f+J/7RgEkBMj0c9jmFKqktZM5tglkCFyA+t24UtGnTnKxr9W8HWKFL6FFUAn836U/7miOpx
- tALfFVKA4ondxsruYbxa+8jP00B3vpTQHiJxZtCmntjvrDe0AIFEWPXiuujKuWwkTlvBKVFi1Il
- LA/kBL1X5WbRERNYaOmUc3Pg1/a9YzUenZzkkGlFfeCEF6aDpv7zqJQY65+cGeN7x1gTWVFMyh0
- VD2yQsk6sVxTqAYOvZpSTh943pBbsSoPkg8AfHOldmq8L9FIYMuydsUjHIYECOd6QRPS4APp70x
- Ry7ftrKdlEWuQNLJEDw==
-X-Proofpoint-ORIG-GUID: bXJ27WhBNXLDoYnYgixYUcckOlbOd0Mi
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH3PR10MB7329:EE_|CY5PR10MB6048:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0d5dae09-d529-476f-7b4b-08df5ace47bd
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|376014|7416014|1800799024|23010399003|366016|22082099003|18002099003|261028144727099003|10067099003|261009223027099003|261022105027099003|261022115727099003|261022075727099003|261026121527099003|261026140227099003|261021121427099003|261102123227099003|6133799003|56012099006|4143699003;
+X-Microsoft-Antispam-Message-Info: 3vBb7mRbk/c8WjNb30ljjYjct6KcHh/4T+tALsI6Ub7PvRfT4RjcH3rNCFXcDFgULjAGf+tVLVPDh7gg2gle4vqQJv/YR6wpMlpaQXqtvAbzQ6LC5ZNHWdjp4xFC/oAa3evOVmw13Uy1OfTMEoYMEKGztuuFSNqqiufcUIGJdxqdTGjx0e1cHbzFoYoOLwzt9/c1gqxU51BlK6WFE9UIew3H2PHI598swdvJb4oO/+8vhqXmumF2Z4LSjLWAwnWfPPgWcA5qp7ZpwvdGCmh3SwLMYEv60jvkVg7GTSVWMi+Sux5m9HMIiQm6I0QbXwjpfNohMxDp+vRU3xtpNQlIlabZlWw2g+4jJ88VkBFmgBkLJLcAkyZVQm4U8ioEj4aucukEegxLCtmI2y0aTzajCPcmbsDWDPeF+A9u8FkzoiXwYZQLhsbm5MylBvE3ty/ia8sTC8D5l8WPK/2+jURIoNbXaoMCv/jidc6dt5Z+sRlvm+UHqS79Opqv+QyhP0HLHL55wuVB15Acat7yaMAnipj/ffaU1Dk4aW9UxTI0lkHD9LEIE9KlI4ViSqYIMQOvSPVeoAwTV4ZWWRbHPWmpQUf7JRrS+nTYLzD/o/1kkdK2EQSTqI99H8qw0FkMhZkR
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:CH3PR10MB7329.namprd10.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(376014)(7416014)(1800799024)(23010399003)(366016)(22082099003)(18002099003)(261028144727099003)(10067099003)(261009223027099003)(261022105027099003)(261022115727099003)(261022075727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261102123227099003)(6133799003)(56012099006)(4143699003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?b0hnVVI4dHRwSUoyTUxtWkFEYmxmbFIvWDlVOEh5QlZ0UURDSVpHV3M5T3BI?=
+ =?utf-8?B?OEl4aXBaVERma0hNQ0dCN091bnJxODZEYTRkL3FaTjZkVjRKbUI5TTQrd1NW?=
+ =?utf-8?B?US8reWFmTGJIMzI5UHFPeTNrWWkxMmI1YU5RUmQ2ZHhkUUtsRG1yODcrb3Jz?=
+ =?utf-8?B?M0I0OTFsdTZtOXRZbG1DTUdZYTBlM0lJMmZrS3ZOWmVRbmZqSzFaMk1SY2gw?=
+ =?utf-8?B?THJGeEE3QU5vbkFSWXR3WERneUdkLzhEQjJnVGsrZk1KVVF1MWcwQmp1Slg2?=
+ =?utf-8?B?bVJ3bERaVkxwZ25ONERNYTVFZ2ZUVkM2TnV0UWE4YVd1MTRTN3plcmV3Tzgx?=
+ =?utf-8?B?WnlveUx5aC94VGl2SnB0bWlYZk9uL0s4UVRMQUdLSDRxekp5cDlOMlBWR1B4?=
+ =?utf-8?B?L0JVaXNQZ2lqSlBIRGJFUDZ3REp3bHZqVWhsc1BnQ05oS04rZGpxL2VWTHU2?=
+ =?utf-8?B?d2pHZ29rU3VaeFpyV0MwT3VVc0czUVk0b3VYaVM3ZUwxYkczbU1RTWxXWThw?=
+ =?utf-8?B?UDRkSlE4cFd6VGh5aVRaWER6bVBNTXVqZU9ndnRvVFZDY3lkNXNva0pwYWNz?=
+ =?utf-8?B?c3RRUmlKYS9ZbXBnQU1sdDFQZWJxbjNxYU5hOWs3a1BBYnJybW9jZDcyV0Fr?=
+ =?utf-8?B?K0lJRHRqTXg2c09YcmVXSjN0S1lLZTNPZFhNQ3llQWFvdnoxdjVkdXRUNTJl?=
+ =?utf-8?B?ZmdyeGswRDFBOHFIZzhPTy9QYkRZMEpaZU5IVWlnejJ4MHVqVE5jQWhCOGI4?=
+ =?utf-8?B?c3FWekFuNXJwRFNuY1Z5SCttTzIraVM1d0ZIbGhBRnpMbk04S2szYkYzWmgv?=
+ =?utf-8?B?K3RnM1U3Y3BUeXl0bURHQlVMQUhyQytEa2tGN2o2YnJlSGlTSndBbkc4NHZz?=
+ =?utf-8?B?dTkyS2ZsbGNxUm52KzhEVG03eUQ3QkFObzUwVVRuYWcrTWZkZkxnS21NNzUy?=
+ =?utf-8?B?Q0liSEs4d1B5OFNnS0RoZ3JWQXlCT0wxMVo4OG9ySmpvWHloVlZObHRVZklx?=
+ =?utf-8?B?bU9jZUdLeHZpK2JwbFQyWTM1V244VEc1ZVg1T3JZM1l2Q3BRY1ltcmhYYXps?=
+ =?utf-8?B?RVZZQzRINkoyNmVMVDFWYkVERWNGZ0picjViSU00aWRLSzdyeEY5Y0xKWVVD?=
+ =?utf-8?B?aG9CbnJnUTQxcy84R0Fib2FvUWVXbFUvKzRZZDV2cU1LcWxyQkZxTWYzeG5Z?=
+ =?utf-8?B?b1BsdmJxNXdxQWhhMWx4MXppUWJDMG9mL2JEd3JHNTI5b2xDWGlYenprUUVX?=
+ =?utf-8?B?RTd2d2I5YytzMCtaazMvRkNrZG9RUk1GQjBlZ3M2N1BQOUhTb3FRbzExU3ds?=
+ =?utf-8?B?Ni9OM2s4aDk4SDkrMC85V2ltM3Z4OE84OE1naW9Dd1hCV1M3REdPWFZJM3pj?=
+ =?utf-8?B?bmFoMEtTamUxdHhKbFZUSS9ZNjBmTnFSd0dNR3M1RGt1R21NVVY4VkQzZzJ4?=
+ =?utf-8?B?ckppSlFUVTgrYlRTUk5wUVJ3SkpzWEFwdy9oWndNQ1I3NEY2R3dudkJpdW8r?=
+ =?utf-8?B?b1dEK2crUmtlRC9qWmlBNGdCNStlZTdocVFDKzgyTUJMR29BVmljN2g2TVRS?=
+ =?utf-8?B?aEFnbFVGQmRGNndzS1FoYUs2V2hlZVd3U3ZBazh0UmtDZXg1SSs3YzJhMFRW?=
+ =?utf-8?B?VWM2Y3pDMEJkNUkvaFhNVU9LMTNuMm1vMVRtbzEzU1RFZkNka3hZcTdvaVRp?=
+ =?utf-8?B?THcyOU9wQ056S1Nmd0ZGQkErRlFiVW5VR2xIeWxZWXRQNHRsc2IzM3NlTEZz?=
+ =?utf-8?B?V3hKVWQ3cUVib2VxcmxLWStqWGVYWVJmSTJNVXd0bWl4cjJja3d2YmJrYnJ0?=
+ =?utf-8?B?STB1cCtZV1o1WFVqaFhwckh5czJydWY4UHdYd016azlYcTNOTTBTdVpiUnls?=
+ =?utf-8?B?S2pVdm9GOE9idG1FbUtYUWxTTXJtdjNQRlRHYkswQVJGaEV3OERIbW5Ma2tX?=
+ =?utf-8?B?ODJDWExvQXppM094ZEc0RTBVZjZHaDV1YlV5eThXbkViNjRIbkFBUnFlNW5M?=
+ =?utf-8?B?ZGxLK0VabFZyS3pRaGN6ZTVqNWlUbXV4Q3lrM3BkN1ViaFJ3eWdobVZIQ3pC?=
+ =?utf-8?B?ZmRyZW5URHkzYzRxVkVqNkJvMHZnTlZEcEdtZlIxbjJ5S1ZRa0VHWkVDemtU?=
+ =?utf-8?B?TjFFalhGdkQ3dEJpNzNQRzFnNm9TOTJzb29CTWxvVHM2cklqdjlVUzdjWHVV?=
+ =?utf-8?B?NTBCemZSTSsyWHNXc2lCZmtHM3JSVVM4ZVlQN1JsTVVNRzNleVhnTVpScTZM?=
+ =?utf-8?B?OHlHVENKN1ZBSGkxOU1ROGtsdUpycWRTUWw5djY5K2swOHNiVzMwU0dPM3VX?=
+ =?utf-8?B?WkM3WjhES2tKMlJ3c3ppOUxqYnFiVE9CczhFdVhJYWhmNllpUmgvdz09?=
+X-Exchange-RoutingPolicyChecked: h5EDvu+x1gxavB/Ez6XmnAz3haszJwjhwEC6SWmqQgxgRU1p7ht/FeqA+6BHpbxK8r6sgMHeoa9ozKCKZVk64uwfT/LYQCvdrlZAPYZXy+TrU6vNVnRgy5GptfjxoslpIkSKeU+QqBAe5XEoPMfU0R1lEuRNKnK7UiwGv+mw4HtzmC7ef5OdtJSNz872+xzpBpnA30hCKutUqNQfc01em+RclXvUbc9Z3Rsnd4q49nxBfqk8kScADQb1orEqDUFawa5jEe0rObqj7K4nHGhzgLfHtPAs1mNO92oa8oLp7nb34+xTWShj+VRpvn/IVcA+0iS/NPUt+UPCTAfPEM6gOg==
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0: gSEA7bQkKFseMZy3fLyMIaVt1H1yIhD9n6+kIIbPSQpO/3vN3XIZZXoykKLibLrXwRGxFp4uReUOl53GYZEdPCgFfs/zkCLBdCJ7boKb61DwlsjtWzgEI5SeWA5HO9hfdG/1kXdDgzbFy8BN76jrNUuhmj/d9zlN+KUaNQMtVqekqBjktPhSCe4XCp++2+/fagmpetZksXGa7aO9EO36LysDcAsWtVoa5yW9bpDT7PzZlyrgNEk7ANs3Rc2yBR86oATdSByFD7g9rdG5VdvRLqqCequtfQkCZYiyCY85MAWrFCh8UX1y9eIPxhNRh2FpdOwQbZpXOb6fDxkFYbrlV5hzjG1DHILaugtYlnmUymiwYVWofIO/Rn/iPGeymjUhd+JEhdFak2ZJxnr/D/ndJezljSVXnOEa4NEd3mGdnrm7dfaaVEyVlJePfCBGEHpCO3AMkU1C6QqEL86w2/mA2RgUrdTBM5cxsgB6oDDLQxY/Ei7hpDxeuCLMkdukBKuwVKfFnqGBa14TYRgYG4FTDwuYxxeTlHM3gKeoTDNgtjTe3A9J4Axu/BlZFr8uar4W0MzeN9Ja4WGvgX+QJe5h/h8BPRjc+0VTiJfcNiD9sVY=
+X-OriginatorOrg: oracle.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0d5dae09-d529-476f-7b4b-08df5ace47bd
+X-MS-Exchange-CrossTenant-AuthSource: CH3PR10MB7329.namprd10.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 17:10:12.5499 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 2nsgdeXswKnrN4fP/CFVWrK0vLtzMBwUoeRdcmfBzecnNLGMBL8l/tDMeomyOeB4BFGhirI7YkoDZJGXAdi09lIwwU7VJP+0TUW6A3OhV6Y=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR10MB6048
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 clxscore=1015 suspectscore=0 malwarescore=0 priorityscore=1501
- adultscore=0 impostorscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150067
-Received-SPF: pass client-ip=205.220.180.131;
- envelope-from=pierrick.bouvier@oss.qualcomm.com;
- helo=mx0b-0031df01.pphosted.com
+ definitions=2026-12-15_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 bulkscore=0
+ phishscore=0 malwarescore=0 mlxlogscore=999 spamscore=0 lowpriorityscore=0
+ mlxscore=0 suspectscore=0 adultscore=0 classifier=spam adjust=0 reason=mlx
+ scancount=1 engine=8.22.0-2612040000 definitions=main-2612150068
+X-Proofpoint-GUID: bBO2Mb5gAfZyqKdnnEo2rdUJkz_XHAGg
+X-Authority-Analysis: v=2.4 cv=RMsmjIi+ c=1 sm=1 tr=0 ts=6b217478 b=1 cx=c_pps
+ a=WeWmnZmh0fydH62SvGsd2A==:117
+ a=WeWmnZmh0fydH62SvGsd2A==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
+ a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=GoEa3M9JfhUA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=jiCTI4zE5U7BLdzWsZGv:22 a=EIcjfB9IiI4px24ztqRk:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=yPCof4ZbAAAA:8 a=20KFwNOVAAAA:8 a=Gq5a02R06grA3pAPkqMA:9
+ a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=WmVTiCyuxqgg3mnwYu6p:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2OCBTYWx0ZWRfX0SDih0NedUmP
+ N9rFVkARZDxzOeyONm0oSi+W782kCfylRaYtcvC21sz6qY/ldfxl6Ku2z2rfN9b5jt0Ms0iMsnN
+ UApGvju4VnTk8y7lO5mNroCHCr7exj9DyKyoZ/8+4dr9Ey7WhbXE
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2OCBTYWx0ZWRfX/2OmT2jLtVTX
+ BV7ScPjT7xFq52PzyFct912lchZoIifhpa/krirVf42nemhva0/cSANvyQGMytQagFl5/N7c1Jk
+ ew9xrOCol0eiMuIJcbNS2ORkUammmWjQk2C6OtRLAhi22h0eKX7GkWTnJaGystUpSA1aaGTaRVY
+ q+ibCWxlhcRbjPCep6IjefF/c2s5cpTnvpTYGoDDY9C/h3FvszzVvJn8pceSz6MLRAfqfxVM8VA
+ hKBPaw+I/xTdnud/yZdTnedlfGieZ0zQb0HnGO79TV/+nabdwgI0R791zfgoUXiyHSbMaV5dMVA
+ Y12Rt0XZ2bhfJ1gS5BQnVHNTA3Pd7WR3ec91CsoMyk17fQSbpuG8C0ye5+IG97oc/xgUPXrtkPi
+ 9DbjdLctr2hNPrrL8lFWNxhXOLpzrw==
+X-Proofpoint-ORIG-GUID: bBO2Mb5gAfZyqKdnnEo2rdUJkz_XHAGg
+Received-SPF: pass client-ip=205.220.165.32;
+ envelope-from=william.roche@oracle.com; helo=mx0a-00069f02.pphosted.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
 X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -173,236 +225,219 @@ X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/15/2026 8:37 AM, Mark Cave-Ayland wrote:
-> On 10/12/2026 23:29, Pierrick Bouvier wrote:
-> 
->> On 12/10/2026 1:59 PM, Mark Cave-Ayland wrote:
->>> On 10/12/2026 21:32, Pierrick Bouvier wrote:
->>>
->>> Hi Pierrick,
->>>
->>>> On 12/10/2026 1:00 PM, Mark Cave-Ayland wrote:
->>>>> On 10/12/2026 18:25, Peter Maydell wrote:
->>>>>
->>>>>> On Thu, 10 Dec 2026 at 17:42, Mark Cave-Ayland
->>>>>> <mark.caveayland@nutanix.com> wrote:
->>>>>>>
->>>>>>> On 10/12/2026 10:26, Peter Maydell wrote:
->>>>>>>> I think that where the bus we're modelling has a concept of
->>>>>>>> "devices
->>>>>>>> on this bus can issue memory transactions", we should typically
->>>>>>>> handle
->>>>>>>> that with bus-specific code. We already do that for PCI (usually
->>>>>>>> device
->>>>>>>> use pci_dma_write() and friends, which work by getting the
->>>>>>>> AddressSpace
->>>>>>>> for the PCI device using pci_get_address_space(); the AS is set up
->>>>>>>> appropriately so the devices (ideally at least) see what they ought
->>>>>>>> to see.)
->>>>>>>
->>>>>>> Yes: this was certainly one of the examples I was thinking of.
->>>>>>>
->>>>>>>> Where the device we're modelling is just something that can issue
->>>>>>>> memory transactions and isn't on a particularly well-defined bus,
->>>>>>>> the best way to model that is for it to have its own AddressSpace
->>>>>>>> (initialized by passing it a MemoryRegion* that defines what it
->>>>>>>> can see). This is likely to be the case for anything that today we
->>>>>>>> model as a SysBus device. I think of this as the outgoing-
->>>>>>>> transaction
->>>>>>>> equivalent to the "expose some MemoryRegions" interface that these
->>>>>>>> devices use for their incoming transactions. (The way an SoC or
->>>>>>>> board model can wire the MRs up is very roughly modelling an
->>>>>>>> "interconnect".)
->>>>>>>
->>>>>>> I'm just about in agreement here, although I'm wondering why does
->>>>>>> each
->>>>>>> individual device require its own address space? In the PCI example
->>>>>>> you
->>>>>>> mention above, there is a single AddressSpace which is stored in
->>>>>>> PCIBus
->>>>>>> which is passed to all the devices.
->>>>>>
->>>>>> If every device on a bus has the same view of the world, sure,
->>>>>> we can do that. But where they don't, we can't. And "sysbus"
->>>>>> isn't a bus, it's just a (rather bad) set of QEMU APIs: not
->>>>>> every sysbus device has the same view of the world, so they
->>>>>> can't share an AddressSpace.
->>>>>>
->>>>>>> Can we not use a similar approach and pass the AddressSpace into the
->>>>>>> device? For a set of SysBus devices they should also effectively
->>>>>>> share
->>>>>>> the same AddressSpace (note: what happened to Akihiko Odaki's
->>>>>>> "memory:
->>>>>>> QOM-ify AddressSpace" series?).
->>>>>>
->>>>>> This isn't how the design is intended to work. You pass in
->>>>>> MemoryRegions, not AddressSpaces. This is because you don't
->>>>>> know if the object you're passing the MR to is going to directly
->>>>>> use it as its target for doing DMA, or if it's just using the MR
->>>>>> and assembling more things into it and passing it on (like what an
->>>>>> SoC does). It's only within a device which is an initiator of memory
->>>>>> transactions that you create an AddressSpace. The AS is effectively
->>>>>> the API for "I can do outbound memory transactions".
->>>>>
->>>>> Thanks for explanation. I feel I must be missing something here as to
->>>>> how the SoCs are dispatching DMA memory accesses for MMIO devices, and
->>>>> how this is different to buses such as PCI and ISA. Can you point me
->>>>> towards an example device?
->>>>>
->>>>
->>>> All the devices that currently use address_space_memory or
->>>> physical_memory_{read,write}.
->>>>
->>>> For instance, the dma controllers:
->>>>
->>>> k230_gsdma, pl330, xlnx_dpdma, xlnx-zynq-devcfg, i8257, sifive_pdma,
->>>> rc4030, omap soc_dma, next-cube, ppc440_uc.
->>>>
->>>> In addition, some other devices do direct access too:
->>>> - network: ftgmac100, npcm7xx_emc, npcm_gmac, imx_fec, ...
->>>> - usb: ehci-sysbus, ohci-sysbus, xhci-sysbus, ...
->>>> - storage;: ahci-sysbus, macio IDE, mac_dbdma/macio, sdhci, ...
->>>>
->>>> and many others I didn't list here.
->>>>
->>>> As Peter said, some devices have a direct access without going
->>>> through a
->>>> bus, and the existing API is basically a mix of:
->>>> - physical_memory_read/write
->>>> - address_space_*
->>>> - dma_memory_*
->>>>
->>>> The two last are good and can stay as they are, we just need to get rid
->>>> of the global address_space_memory. Also, we need to replace
->>>> physical_memory_read/write, with address_space_*.
->>>>   From what I understand dma_memory_read/write simply add a memory
->>>> barrier
->>>> over address_space_read/write.
->>>
->>> I do understand the aim of this series is to completely remove
->>> address_space_memory and physical_memory_{read,write}, and I also agree
->>> this is a good thing. The part I was querying above was this part in
->>> Peter's reply:
->>>
->>>>>> This is because you don't
->>>>>> know if the object you're passing the MR to is going to directly
->>>>>> use it as its target for doing DMA, or if it's just using the MR
->>>>>> and assembling more things into it and passing it on (like what an
->>>>>> SoC does).
->>>
->>> Specifically the question is what are these SoCs doing which means it
->>> isn't possible to pass in a (mostly shared) AddressSpace and simply
->>> dispatch the access via address_space_write() and address_space_read()?
->>>
->>> The suggestion above is that each MMIO-mapped device requires a unique
->>> AddressSpace due to some dynamic memory region mappings that are being
->>> implemented somewhere in a SoC. A device on a PCI bus can already manage
->>> this using various QEMU IOMMU APIs on the shared PCI AddressSpace, so
->>> I'm curious to understand why the SoC world is different here.
->>>
+Thank you very much Duan and Philippe for looking at my description of 
+the problem.
+
+On 12/15/26 09:05, Duan, Zhenzhong wrote:
+>>From: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+>>Subject: Re: [RFC 0/1] Poisoned memory remapping may corrupt an outstanding
+>>I/O
 >>
->> 1. Address space is not a QOM model, so it can't be passed as a
->>    property. You have to inherit from a class providing it or get it via
->>    a function.
-> 
-> That's true: as an aside there was Akihiko Odaki's series at https://
-> patchew.org/QEMU/20250917-qom-v1-0-7262db7b0a84@rsg.ci.i.u-tokyo.ac.jp/
-> which did the conversion. It looks like it was reviewed, but never
-> applied...
-> 
->> 2. It holds very specific state:
->>     - bounce buffer state: for writing to non ram region
->>       I don't know this very well at the moment.
->>     - client_list: who to notify once this write is done
->> 3. creating the as is cheap. Underlying flatview is shared between
->>     address spaces, so you don't gain anything by sharing as.
+>>Hi William,
 >>
->> MemoryRegion represent the mapping, AddressSpace the access, and that's
->> why the first is shared, but the second should not.
-> 
-> Hmmm that's true, each AddressSpace has its own bounce buffer which
-> means it is restricted in terms of the simultaneous mappings. I'd
-> forgotten about that.
-> 
->> Looking more closely (thanks for pushing me to do it), PCI do *not*
->> share their address space. You'll find that each pci device has a
->> distinct bus_master_as (shared in class code, but not for instances).
->> It's initialized from bus_master_container_region, which is the shared
->> region. This region is an alias from dma_as->root, which comes from
->>    AddressSpace *dma_as = pci_device_iommu_address_space(pci_dev);
->> This returns the memory region given by each iommu through
->> .get_address_space callback.
->> I agree that's a bit confusing that we get the shared region through an
->> address space, but in the end, no address space is shared among PCI
->> devices.
-> 
-> Ah yes, you're right - whilst the AddressSpace is returned from
-> pci_device_iommu_address_space(), each PCIDevice creates an alias
-> MemoryRegion onto dma_as->root, and then uses that alias as the root of
-> its own AddressSpace. Apologies for the misunderstanding.
-> 
->> So in the end, each PCI device has its own address space, with
->> underlying region matching what their iommu wants them to see.
+>>On 12/12/26 22:58, âWilliam Roche wrote:
+>>> From: William Roche <william.roche@oracle.com>
+>>>
+>>> Hello,
+>>>
+>>> I think I have identified a possible corruption bug on the VM reset
+>>> phase when the VM has a poisoned memory page, and I would like to have
+>>> your feedback about it:
+>>>
+>>> When the VM memory is impacted by a hardware memory error, Qemu tracks
+>>> the poison locations, and is able to replace them with a clean memory
+>>> page on "VM reset". In other words, if the VM is rebooted, the
+>>> poisoned locations are replaced with new pages, calling
+>>> kvm_unpoison_all(), so that the VM can run with its full capacity
+>>> after the reboot.
+>>>
+>>> The sequence is currently:
+>>>   main_loop_should_exit()
+>>>      pause_all_vcpus()
+>>>      qemu_system_reset(reason)
+>>>          pc_machine_reset()
+>>>              qemu_devices_reset(reason)
+>>>                  kvm_unpoison_all()
+>>>                      qemu_ram_remap() for each poison entry
+>>> 				[Discards/replaces the affected memory]
+>>>                  resettable_cold_reset_fn(sysbus)
+>>>                      device-tree reset traversal
+>>>                          virtio_pci_reset()
+>>>                              virtio_bus_reset()
+>>>                                  virtio_reset()
+>>>                                      virtio_set_status(vdev, 0)
+>>> 					[backend stop]
+>>>
+>>> For vhost-scsi, that backend stop path is:
+>>>    vhost_scsi_set_status()
+>>>          vhost_scsi_stop()
+>>>              vhost_scsi_clear_endpoint()
+>>>                  VHOST_SCSI_CLEAR_ENDPOINT ioctl
+>>> 			[Kernel disconnects the endpoint
+>>> 			 and drains outstanding I/O]
+>>>              vhost_scsi_common_stop()
+>>>                  vhost_dev_stop()
+>>>
+>>> For kernel vhost-net backed by TAP, it is:
+>>>    virtio_net_set_status()
+>>>          virtio_net_vhost_status()
+>>>              vhost_net_stop()
+>>>                  vhost_net_stop_one() for each queue pair
+>>>                      vhost_net_set_backend(fd = -1) for each queue
+>>>                          VHOST_NET_SET_BACKEND ioctl
+>>> 				[Kernel detaches and synchronizes
+>>> 				 backend I/O]
+>>>                      vhost_dev_stop()
+>>>
+>>> As we can see, Qemu starts to pause all vcpus, so that the system is
+>>> "suspended" while we replace the memory.
+>>> But Some IO subsystems can continue to perform IOs even when the vCPUs
+>>> are suspended.
+>>> This would be the case for example with vhost_scsi and vhost_net or
+>>> VFIO.
+>>>
+>>> But we can notice an ordering issue: the devices reset callback is
+>>> executed ater the kvm_unpoison_all() call.
 >>
->>  From this, this comforts me that sharing address space is not the right
->> pattern, no matter which bus you're sitting on. Thus, passing memory
->> regions as properties and creating private as seems like the way to go.
+>>I haven't looked at the patch, but this description reminded me a similar
+>>issue Eric fixed wrt reset ordering rules in general:
+>>https://lore.kernel.org/qemu-devel/20250218182737.76722-6-
+>>eric.auger@redhat.com/
+>>Committed as e39e3f8b8dea (with symptoms description). It seems a related
+>>precedent. Widening Cc list to developers involved with Eric series.
+>>
+>>> A pending IO operation, referencing a memory area could still be
+>>> performed after the poisoned memory is fixed/replaced/remapped.
+>>> So imagine the case where this pending IO would take data from the
+>>> poisoned page location:
+>>> 	- Before the remapping, this IO would fail (the failure
+>>> 	  condition depends on the hardware/software stack used),
+>>> 	- but after the remapping, the IO could be reading data from the
+>>> 	  clean page replacing the poisoned one.
+>>> 	  Getting its data from a valid blank page,
+>>> 	  and leading to an IO corruption !
+>>
+>>Note while looking at RAMBlockNotifier ("system/ramlist.h"), no callback
+>>for remap exist so we can not notify it... Can it be an issue with VFIO
+>>IOMMU after a reset/remap, CPU would use a new page but DMA still access
+>>the poisoned one?
 > 
-> Agreed, sharing the AddressSpace doesn't sound correct in this case. I
-> do wonder what the best way to set this property is in the case of user-
-> createable devices, but it seems Peter has a plan for that.
->
+> I think this is not worse, at least we don't lead to IO corruption with
+> VFIO. But yes, we do stick with the poisoned page in VFIO.
 
-Since those devices are created out of thin air, they rely on global
-state by design - so global memory for now.
-Another solution would be to force all machine definitions to provide
-such global data (bus and memory), and feed it to them.
 
-It's out of the scope of current series though, and I would prefer to
-focus on removal of address_space_memory at the moment.
-Once done, we can focus on eradicating get_system_memory().
+VFIO avoids the corruption on poisoned page, but the situation you 
+describe looks a lot like a separate bug:
+If the backing page changes while that DMA mapping survives, CPU
+accesses can reach the replacement page while the device’s IOVA still
+targets the old page...
+In other words, after a memory error (that led to a VM crash, for 
+example), the VFIO device memory access may be inconsistent after the 
+reboot.   Isn't it ?
 
-Meanwhile, heterogeneous work can progress by catching (and aborting) on
-such calls, which it can't do with a global variable at the moment.
 
-Regards,
-Pierrick
-
->>>>    >> (I vaguely thought we had some provision for "if two ASes are
->>>>>> both working with the same root MemoryRegion then share some
->>>>>> of the internals", but can't find it. Maybe it was just a proposal.)
->>>>>>
->>>>>>> Another approach I've seen in the i8257 ISA DMA controller
->>>>>>> (hw/dma/i8257.c) is to define a QOM interface for managing DMA
->>>>>>> accesses:
->>>>>>> maybe this would be a better for more dynamic scenarios such as
->>>>>>> hotplug
->>>>>>> and IOMMU?
->>>>>>
->>>>>> i8257.c seems to do DMA by direct calls to physical_memory_read()
->>>>>> and physical_memory_write(). This is the kind of "assume every
->>>>>> device has the same view of the world" that we want to remove.
->>>>> Oh I definitely wasn't suggesting we want to use this approach
->>>>> everywhere - the question was whether it makes sense to design a more
->>>>> formal QOM DMA interface for this purpose.
->>>>>
->>>>
->>>> It could maybe help to follow the code, but I don't see how we could
->>>> ensure the right thing is used in the right place. All the API we have
->>>> that are supposed to be "clearer" without cleaning the old ones end up
->>>> being used wrongly.
->>>>
->>>> I didn't audit all the uses of dma_memory_read/write, but I'm pretty
->>>> sure at least one of them does not really require the barrier it's
->>>> supposed to add.
->>>>
->>>> Also, the logic that a device owns its personal link to physical memory
->>>> (address space) is a good design IMHO. Moving that out makes things
->>>> harder to follow.
+>>> Note that I haven't been able to create a test case showing a
+>>> corruption with this possible race condition.
+>>>
+>>>
+>>> The reset callback of a device stops, drains and reinitializes the
+>>> device.
+>>>
+>>> So I'm suggesting to force a drain and flush of the block I/Os before
+>>> the page remapping only in the case where a poisoned page needs to be
+>>> replaced. And the reinitialization, loader and ROM restoration
+>>> continue to be performed after the memory replacement.
 > 
-> ATB,
-> 
-> Mark.
-> 
+> kvm_unpoison_all() is called in 'hold' phase, not clear if it's possible
+> to move outstanding DMA cancelling of those devices to 'enter' phase,
+> just like we moving vIOMMU reset to 'exit' phase. Not all devices need
+> to be moved, only those which can do DMA in parallel with reset.
 
+As far as I understand it, a guest vIOMMU can change the situation, and 
+a reset or subsequent guest reconfiguration could cause real DMA unmap 
+and map operations for a memory range. A fresh map could pin the 
+replacement backing, if the replacement has already been done.  But does 
+it already work that way ?
+
+I found the corruption problem with vhost_scsi and vhost_net where the 
+VFIO DMA associated pinned page issue described above is not the same. 
+Here the CPUs see the appropriate pages for both VM access from the vCPU 
+and the virtio device. (So the inconsistency doesn't exist)
+
+But the difficulty is still the same for VFIO and vhost_scsi or 
+vhost_net: We have to drain and flush the pending I/Os, (quiece DMA, DMA 
+mapping removal) before the memory replacement, and we have to reset the 
+devices *after* the replacement, with their possible memory 
+initialization, pining of the NEW memory, new mapping installation, and 
+finally DMA is allowed again.
+  . A preparation step before the memory replacement,
+  . and a new initialization after the memory replacement.
+
+
+You are suggesting to create a DMA cancelling into the 'enter' phase, so 
+I guess that this step would be a drain/flush/cancel of the pending 
+I/Os, then a DMA quiece, DMA mapping removal before the current 
+kvm_unpoison_all() call in 'hold' phase.
+
+Unfortunately, QEMU has no single drain, flush, or cancel operation for 
+an arbitrary set of devices.
+And I don't think that we have a new mapping installation step available 
+in the code. So we would have to implement all the following new steps:
+
+  1. drain/flush/cancel of the pending I/Os
+  2. DMA quiece, DMA mapping removal
+  3. new mapping installation, re-allowing DMA
+
+1 and 2 in 'enter' phase before kvm_unpoison_all() call in 'hold' phase.
+3. after kvm_unpoison_all() call and before device reset in 'exit' phase.
+And all of this, only if a memory page had to be replaced.
+
+Is it what needs to be done ?
+
+I can see 3 possibilities to fix that:
+
+A. maybe a simple method would be a adding a call to vm_stop() that will 
+do the blk_drain and flush, transition all devices to STOP, at the 
+beginning of the existing kvm_unpoison_all(), before the memory 
+remapping (like I'm suggesting in the proposed commit).
+Of course there is still the unpin/unmap and remap steps that are 
+needed: unpin/unmap between the vm_stop() and memory remapping, and DMA 
+remapping right after the remap (still in the kvm_unpoison_all() function).
+
+
+B. On the other hand, a very quick (and inelegant) possibility is to 
+*exit QEMU* in case of a memory remap is needed on VM reset (after an 
+handled poisoning) *and*  VFIO or vhost is used.
+
+
+C. Or do you prefer that a set of functions (different from the 
+vm_stop() mechanism) is created of each missing steps ? Maybe a hook 
+attached to each devices (so that it can take into account its specific 
+possibilities).
+But this looks like a lot more work. Am I wrong on this ?
+
+
+Please let me know what direction I should adopt to fix both of these 
+problems:
+	- our possible I/O corruption for vhost virtio
+	- our DMA unpin,unmap,remap needs for VFIO
+
+Thanks in advance for your guidance.
+William.
+
+
+>>> The attached Patch forces a vm_stop before the memory remap, takes
+>>> note of it, and calls vm_prepare_start(false) to trigger the VM
+>>> state-change and prepare the VM to resume with resume_all_vcpus()
+>>> (only if vm_stop was used).
+>>>
+>>> Could you please let me know what you think about this possible tiny
+>>> race condition and more importantly if my fixing approach is correct ?
+>>>
+>>> If not, would you suggest another way to protect I/Os from poisoned
+>>> memory reset on reboot ?
+>>>
+>>> Thanks in advance for your feedback.
+>>> William.
+> 
 
