@@ -1,54 +1,53 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE240606A31D
-	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 10:02:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FA09606A31D
+	for <qemu-devel@archiver.kernel.org>; Tue, 15 Dec 2026 10:06:07 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdPMY-0005Tu-B6; Tue, 15 Dec 2026 05:02:26 -0500
+	id 1xdPQ0-0006WQ-6B; Tue, 15 Dec 2026 05:06:00 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <tangtao1634@phytium.com.cn>)
- id 1xdPMV-0005Qt-T3; Tue, 15 Dec 2026 05:02:23 -0500
+ id 1xdPPy-0006Vo-9X; Tue, 15 Dec 2026 05:05:58 -0500
 Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net ([162.243.164.118])
  by eggs.gnu.org with esmtp (Exim 4.90_1)
  (envelope-from <tangtao1634@phytium.com.cn>)
- id 1xdPMU-0000Mk-0b; Tue, 15 Dec 2026 05:02:23 -0500
+ id 1xdPPw-00089l-8t; Tue, 15 Dec 2026 05:05:57 -0500
 Received: from prodtpl.icoremail.net (unknown [10.12.1.20])
- by hzbj-icmmx-7 (Coremail) with UTF8SMTP id AQAAfwDn7tIrECFr3S4zCA--.7602S2;
- Tue, 15 Dec 2026 18:02:19 +0800 (CST)
+ by hzbj-icmmx-7 (Coremail) with UTF8SMTP id AQAAfwCnr9MBESFrczwzCA--.8000S2;
+ Tue, 15 Dec 2026 18:05:53 +0800 (CST)
 Received: from phytium.com.cn (unknown [218.76.62.144])
- by mail (Coremail) with SMTP id AQAAf8DwWnQqECFrxv0IAQ--.34S3;
- Tue, 15 Dec 2026 18:02:19 +0800 (CST)
+ by mail (Coremail) with SMTP id AQAAf8DwS3L8ECFrp_4IAQ--.52810S3;
+ Tue, 15 Dec 2026 18:05:49 +0800 (CST)
 From: Tao Tang <tangtao1634@phytium.com.cn>
 To: Peter Maydell <peter.maydell@linaro.org>,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- Eric Auger <eric.auger@redhat.com>,
- =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- Zhao Liu <zhao1.liu@intel.com>
+ Eric Auger <eric.auger@redhat.com>
 Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org,
+ =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
  Mostafa Saleh <smostafa@google.com>,
  Chao Liu <chao.liu@processmission.com>,
  Chen Baozi <chenbaozi@phytium.com.cn>,
  Jim MacArthur <jim.macarthur@linaro.org>,
  Tao Tang <tangtao1634@phytium.com.cn>
-Subject: [PATCH v7 27/28] hw/arm/smmuv3: Add the secure-impl property
-Date: Tue, 15 Dec 2026 18:02:18 +0800
-Message-Id: <20261215100218.3411322-1-tangtao1634@phytium.com.cn>
+Subject: [PATCH v7 01/28] hw/arm/smmuv3: Introduce Secure registers
+Date: Tue, 15 Dec 2026 18:05:48 +0800
+Message-Id: <20261215100548.3417162-1-tangtao1634@phytium.com.cn>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261215095517.3401069-1-tangtao1634@phytium.com.cn>
 References: <20261215095517.3401069-1-tangtao1634@phytium.com.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: AQAAf8DwWnQqECFrxv0IAQ--.34S3
-X-CM-SenderInfo: pwdqw3tdrrljuu6sx5pwlxzhxfrphubq/1tbiAQAKBWsgQ8kESgAAsB
+X-CM-TRANSID: AQAAf8DwS3L8ECFrp_4IAQ--.52810S3
+X-CM-SenderInfo: pwdqw3tdrrljuu6sx5pwlxzhxfrphubq/1tbiAQAKBWsgQ8kEXAABsW
 Authentication-Results: hzbj-icmmx-7; spf=neutral smtp.mail=tangtao163
  4@phytium.com.cn;
-X-Coremail-Antispam: 1Uk129KBjvJXoWxKrW5tw17JrW3WFW5ZryDAwb_yoW7XF4UpF
- 4UCwn8KFyxC3WSvrsxX3WxuF45Wws7Ga15CrWxG3yrua1DAr15Xw1qkr1YkFWkJr4kJayS
- 9F1xuFW8ur48XrJanT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
+X-Coremail-Antispam: 1Uk129KBjvJXoWxWr45uF17JFy7KrWfXw4fKrg_yoW5Kr43pF
+ WIyr1rG3yDWF42vw1fGa1UAF13Crs3Aa4xJFW7Cr129a4fWryayrW8Ka4rGr1kXF18ZF1U
+ GFnFva4Fg34Syr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
  DUYxn0WfASr-VFAU7a7-sFnT9fnUUIcSsGvfJ3UbIYCTnIWIevJa73UjIFyTuYvj4RJUUU
  UUUUU
 Received-SPF: pass client-ip=162.243.164.118;
@@ -78,141 +77,116 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the secure-impl property and advertise the resolved value through
-S_IDR1.SECURE_IMPL. The default auto mode follows the availability of
-the Secure memory address space, allowing the SMMU to follow the
-machine's Secure configuration without a separate global override.
+The Arm SMMUv3 architecture defines a set of registers for managing
+Secure transactions and contexts.
 
-Resolve auto and validate the result in smmu_validate_property(). Reject
-secure-impl=on without Secure memory or stage-1 translation support.
-Select the available IRQ outputs after resolving the property.
-
-Document the relationship to virt Secure configuration and explicit
-arm-smmuv3 device creation.
+This patch introduces the definitions for these Secure registers within
+the SMMUv3 device model internal header.
 
 Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
-Reviewed-by: Pierrick Bouvier <pierrick.bouvier@linaro.org>
-Reviewed-by: Jim MacArthur <jim.macarthur@linaro.org>
 Reviewed-by: Eric Auger <eric.auger@redhat.com>
+Reviewed-by: Pierrick Bouvier <pierrick.bouvier@linaro.org>
+Reviewed-by: Mostafa Saleh <smostafa@google.com>
+Link: https://lore.kernel.org/qemu-devel/759ec110-365f-488b-802d-c7bb1efe30bc@redhat.com/
+Reviewed-by: Jim MacArthur <jim.macarthur@linaro.org>
 ---
- docs/system/arm/virt.rst | 11 +++++++++++
- include/hw/arm/smmuv3.h  |  2 ++
- hw/arm/smmuv3.c          | 34 +++++++++++++++++++++++++++++++++-
- hw/core/machine.c        |  1 +
- 4 files changed, 47 insertions(+), 1 deletion(-)
+ include/hw/arm/smmuv3-common.h | 68 +++++++++++++++++++++++++++++++++-
+ 1 file changed, 67 insertions(+), 1 deletion(-)
 
-diff --git a/docs/system/arm/virt.rst b/docs/system/arm/virt.rst
-index 5f6dd179786..1876fb02e88 100644
---- a/docs/system/arm/virt.rst
-+++ b/docs/system/arm/virt.rst
-@@ -289,6 +289,17 @@ User-creatable SMMUv3 devices
-       -device pxb-pcie,id=pcie.1,numa_node=1
-       -device arm-smmuv3,primary-bus=pcie.1,id=smmuv3.1
+diff --git a/include/hw/arm/smmuv3-common.h b/include/hw/arm/smmuv3-common.h
+index e4dea9ea3de..63f98cdcd62 100644
+--- a/include/hw/arm/smmuv3-common.h
++++ b/include/hw/arm/smmuv3-common.h
+@@ -269,7 +269,7 @@ REG32(CD_5, 20)
+     ((sel) ? ((cd)->word[4] = FIELD_DP32((cd)->word[4], CD_4, NSCFG1, (v))) : \
+              ((cd)->word[2] = FIELD_DP32((cd)->word[2], CD_2, NSCFG0, (v))))
  
-+  ``secure-impl`` accepts ``on``, ``off``, or the default ``auto``. In
-+  ``auto`` mode, the ``secure-memory`` link determines whether the Secure
-+  programming interface is enabled. On virt, this link is controlled by the
-+  machine's ``secure`` option. Secure support requires Secure memory and
-+  Stage 1 support. Secure Stage 2 is not supported.
+-/* MMIO Registers */
++/* MMIO Registers. Shared by Non-secure/Realm/Root states. */
+ 
+ REG32(IDR0,                0x0)
+     FIELD(IDR0, S2P,         0 , 1)
+@@ -353,6 +353,7 @@ REG32(CR0,                 0x20)
+     FIELD(CR0, CMDQEN,        3, 1)
+ 
+ #define SMMU_CR0_RESERVED 0xFFFFFA20
++#define SMMU_S_CR0_RESERVED 0xFFFFFC12
+ 
+ REG32(CR0ACK,              0x24)
+ REG32(CR1,                 0x28)
+@@ -411,8 +412,73 @@ REG32(EVENTQ_IRQ_CFG2,     0xbc)
+ 
+ #define A_IDREGS           0xfd0
+ 
++#define SMMU_SECURE_REG_START 0x8000 /* Start of Secure-only registers */
 +
-+  This property also applies to user-created devices, for example::
++REG32(S_IDR0,               0x8000)
++    FIELD(S_IDR0, MSI,         13, 1)
++    FIELD(S_IDR0, STALL_MODEL, 24, 2)
++REG32(S_IDR1,               0x8004)
++    FIELD(S_IDR1, S_SIDSIZE,          0 , 6)
++    FIELD(S_IDR1, SEL2,               29, 1)
++    FIELD(S_IDR1, SECURE_IMPL,        31, 1)
 +
-+      -M virt,secure=on
-+      -device arm-smmuv3,primary-bus=pcie.0,secure-impl=on
++REG32(S_IDR2,               0x8008)
++REG32(S_IDR3,               0x800c)
++REG32(S_IDR4,               0x8010)
 +
-   *Accelerated SMMUv3 (nested translation)*
- 
-   The ``accel=on`` option enables hardware-accelerated nested translation
-diff --git a/include/hw/arm/smmuv3.h b/include/hw/arm/smmuv3.h
-index aa0cdd0006e..f993bde7bda 100644
---- a/include/hw/arm/smmuv3.h
-+++ b/include/hw/arm/smmuv3.h
-@@ -93,6 +93,8 @@ struct SMMUv3State {
-     OnOffAuto ats;
-     OasMode oas;
-     SsidSizeMode ssidsize;
-+    OnOffAuto secure_impl;
++REG32(S_CR0,                0x8020)
++    FIELD(S_CR0, SMMUEN,      0, 1)
++    FIELD(S_CR0, EVENTQEN,    2, 1)
++    FIELD(S_CR0, CMDQEN,      3, 1)
 +
-     /* SMMU CMDQV extension */
-     OnOffAuto cmdqv;
- 
-diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
-index eb46a08bb30..4f69915c76b 100644
---- a/hw/arm/smmuv3.c
-+++ b/hw/arm/smmuv3.c
-@@ -353,6 +353,8 @@ static void smmuv3_init_id_regs(SMMUv3State *s)
- 
-     sbank->idr[1] = FIELD_DP32(sbank->idr[1], S_IDR1, S_SIDSIZE,
-                                SMMU_IDR1_SIDSIZE);
-+    sbank->idr[1] = FIELD_DP32(sbank->idr[1], S_IDR1, SECURE_IMPL,
-+                               s->secure_impl == ON_OFF_AUTO_ON);
-     smmuv3_accel_idr_override(s);
- }
- 
-@@ -2352,7 +2354,7 @@ static const MemoryRegionOps smmu_mem_ops = {
- 
- int smmuv3_get_num_irqs(SMMUv3State *s)
- {
--    return SMMU_IRQ_NUM;
-+    return s->secure_impl == ON_OFF_AUTO_ON ? SMMU_IRQ_NUM : SMMU_IRQ_NUM_NS;
- }
- 
- static void smmu_init_irq(SMMUv3State *s, SysBusDevice *dev)
-@@ -2385,6 +2387,29 @@ static void smmu_reset_exit(Object *obj, ResetType type)
- 
- static bool smmu_validate_property(SMMUv3State *s, Error **errp)
- {
-+    SMMUState *bs = ARM_SMMU(s);
-+    bool secure_as_available = bs->secure_memory != NULL;
++REG32(S_CR0ACK,             0x8024)
++REG32(S_CR1,                0x8028)
++REG32(S_CR2,                0x802c)
 +
-+    if (s->secure_impl == ON_OFF_AUTO_AUTO) {
-+        s->secure_impl = secure_as_available ? ON_OFF_AUTO_ON
-+                                             : ON_OFF_AUTO_OFF;
-+    } else if (s->secure_impl == ON_OFF_AUTO_ON && !secure_as_available) {
-+        error_setg(errp,
-+                   "secure-impl=on requires a secure-memory address space");
-+        return false;
-+    }
++REG32(S_INIT,               0x803c)
++    FIELD(S_INIT, INV_ALL,    0, 1)
 +
-+    /*
-+     * When SECURE_IMPL == 1, stage 1 must be supported according to
-+     * (IHI 0070G.b) 6.3.53 SMMU_S_IDR1, Page 442.
-+     */
-+    if (s->secure_impl == ON_OFF_AUTO_ON &&
-+        s->stage && !strcmp(s->stage, "2")) {
-+        error_setg(errp,
-+                    "secure-impl=on requires stage=1 or stage=nested");
-+        return false;
-+    }
++REG32(S_GBPA,               0x8044)
++    FIELD(S_GBPA, ABORT,     20, 1)
++    FIELD(S_GBPA, UPDATE,    31, 1)
 +
-     if (s->oas != OAS_MODE_44 && s->oas != OAS_MODE_48 &&
-         s->oas != OAS_MODE_AUTO) {
-         error_setg(errp, "QEMU SMMUv3 model only implements auto, "
-@@ -2570,6 +2595,13 @@ static const Property smmuv3_properties[] = {
-     DEFINE_PROP_SSIDSIZE_MODE("ssidsize", SMMUv3State, ssidsize,
-                               SSID_SIZE_MODE_AUTO),
-     DEFINE_PROP_ON_OFF_AUTO("cmdqv", SMMUv3State, cmdqv, ON_OFF_AUTO_AUTO),
-+    /*
-+     * SECURE_IMPL field in S_IDR1 register.
-+     * Indicates whether Secure state is implemented.
-+     * Defaults to auto.
-+     */
-+    DEFINE_PROP_ON_OFF_AUTO("secure-impl", SMMUv3State, secure_impl,
-+                            ON_OFF_AUTO_AUTO),
- };
++REG32(S_IRQ_CTRL,           0x8050)
++    FIELD(S_IRQ_CTRL, GERROR_IRQEN,    0, 1)
++    FIELD(S_IRQ_CTRL, EVENTQ_IRQEN,    2, 1)
++
++REG32(S_IRQ_CTRLACK,        0x8054)
++
++REG32(S_GERROR,             0x8060)
++    FIELD(S_GERROR, CMDQ_ERR,          0, 1)
++
++#define SMMU_GERROR_IRQ_CFG0_RESERVED   0x00FFFFFFFFFFFFFC
++#define SMMU_GERROR_IRQ_CFG2_RESERVED   0x000000000000003F
++
+ #define SMMU_STRTAB_BASE_RESERVED       0x40FFFFFFFFFFFFC0
+ #define SMMU_QUEUE_BASE_RESERVED        0x40FFFFFFFFFFFFFF
++#define SMMU_EVENTQ_IRQ_CFG0_RESERVED   0x00FFFFFFFFFFFFFC
++
++REG32(S_GERRORN,            0x8064)
++REG64(S_GERROR_IRQ_CFG0,    0x8068)
++REG32(S_GERROR_IRQ_CFG1,    0x8070)
++REG32(S_GERROR_IRQ_CFG2,    0x8074)
++REG64(S_STRTAB_BASE,        0x8080)
++REG32(S_STRTAB_BASE_CFG,    0x8088)
++    FIELD(S_STRTAB_BASE_CFG, LOG2SIZE, 0, 6)
++    FIELD(S_STRTAB_BASE_CFG, SPLIT,    6, 5)
++    FIELD(S_STRTAB_BASE_CFG, FMT,     16, 2)
++
++REG64(S_CMDQ_BASE,          0x8090)
++REG32(S_CMDQ_PROD,          0x8098)
++REG32(S_CMDQ_CONS,          0x809c)
++    FIELD(S_CMDQ_CONS, ERR,           24, 7)
++
++REG64(S_EVENTQ_BASE,        0x80a0)
++REG32(S_EVENTQ_PROD,        0x80a8)
++REG32(S_EVENTQ_CONS,        0x80ac)
++REG64(S_EVENTQ_IRQ_CFG0,    0x80b0)
++REG32(S_EVENTQ_IRQ_CFG1,    0x80b8)
++REG32(S_EVENTQ_IRQ_CFG2,    0x80bc)
  
- static void smmuv3_instance_init(Object *obj)
-diff --git a/hw/core/machine.c b/hw/core/machine.c
-index 8342a3bb94c..d2c9eea1c2c 100644
---- a/hw/core/machine.c
-+++ b/hw/core/machine.c
-@@ -46,6 +46,7 @@ GlobalProperty hw_compat_11_1[] = {
-     { "pci-ehci-usb", "x-migrate-fetch-addr-64bit", "off" },
-     { "pcie-root-port", "speed", "16" },
-     { "virtio-blk-device", "fua", "off" },
-+    { TYPE_ARM_SMMUV3, "secure-impl", "off" },
- };
- const size_t hw_compat_11_1_len = G_N_ELEMENTS(hw_compat_11_1);
+ /* Commands */
  
 -- 
 2.34.1
