@@ -1,93 +1,93 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F278606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97FDD606A320
 	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 23:14:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=poabvGL9;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=S5cmtgwi
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hg4bqBau;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=g5ib+nGt
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdyBG-0006RY-Ky; Wed, 16 Dec 2026 18:13:06 -0500
+	id 1xdyBU-0006aB-8w; Wed, 16 Dec 2026 18:13:20 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
- id 1xdyBB-0006LG-4B
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 18:13:01 -0500
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+ id 1xdyBR-0006YP-VW
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 18:13:18 -0500
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
- id 1xdyB9-0002KO-5c
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 18:13:00 -0500
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+ id 1xdyBP-0003gU-Tv
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 18:13:17 -0500
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BGK6eZu461349
- for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 23:12:58 GMT
+ 6BGK6dba325204
+ for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 23:13:14 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- uuvUKqNj8KI2NRBYcBHYXZ7Uc6gEXYJyNgZuKQd7Mek=; b=poabvGL988L0qj5S
- aubaOoav+j5VqvdpKMLKaScLbgaIyuwjlT+prUTeZ+x07ati0sRcx7PFCwIA7btq
- zqCfFMTwZOJWNePPEppVmbaHB1mIcCc5aBC46P8P1tGmZ1/8LH4YOpYTY8vLF2EZ
- POpNGJlmX7QzBJfFvWv7lQod3WYiSx5erp54Lw4fnlsO+2vjV+SzxheeLD87/u4+
- 5GRNpslm/zNDxMtsSP6D8OCqRUwviCSxIv5dKW6vPMZl1Qp2bBMdOaQuPNwlL+k4
- bOaUPtj0kLZZ6HBH3br9O/eEjURZiFoVh+GQx1VDNBTGljJKHxj3LnEaaEykLYtu
- fhr72A==
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com
- [74.125.82.197])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkxrbhcrg-1
+ mGytknig2Q3ODyNJjUysq6XBzjPQpI1/K/AdoSsY3UM=; b=hg4bqBauHDEGw2Nn
+ S0iqUMBL7RaxdIxbXo5+2tuirkLT2Ns0WYcHw9wC5MB0rV1KvyHb/O/NDhvBGvga
+ aBhO45kHb9/YnrvSpzy0hpE1c7MQnuaa1jtRPQsoSkGd6r+X4vVh5lHirj3A2SHM
+ 0gdwzIkfMHow9Bt9FSCZLaX5oZJeVQoN75+fTIzQQEdlQ5R6PsCPQ1bWs3aO7NwU
+ O3vh4FdAJdIMCrYKkJ8/QfU3qrPwSiwFti+qvosnoAkYp7tmoZcQmHo9B8AJbbUX
+ +v7KOVT6VUrNqboQF1EHoQVShDDnJwU9typp23zmSCU1RixPsn6RTO6H+0X1dB/X
+ SL3/ug==
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com
+ [74.125.82.198])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkq9abmng-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 23:12:57 +0000 (GMT)
-Received: by mail-dy1-f197.google.com with SMTP id
- 5a478bee46e88-386c3309469so136824eec.0
- for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 15:12:57 -0800 (PST)
+ for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 23:13:14 +0000 (GMT)
+Received: by mail-dy1-f198.google.com with SMTP id
+ 5a478bee46e88-386a0f79047so81837eec.1
+ for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 15:13:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797462777; x=1798067577; darn=nongnu.org;
+ d=oss.qualcomm.com; s=google; t=1797462794; x=1798067594; darn=nongnu.org;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=uuvUKqNj8KI2NRBYcBHYXZ7Uc6gEXYJyNgZuKQd7Mek=;
- b=S5cmtgwinzLH1FmUuMIA6u04Gkl5rGoGLSDv3yvVbTSytt8Vg1XU4DufkaBpr7Esyc
- Sthy9IdsGqmX//BkpvdUBvujzxi1xfSOKFCkDz4rJgGkTIJeUOWTJOXJE4uaez5jHGlW
- 9Ia+jfyBi2fONsUpWD0Ko9hMw7/Gb6G22zrM+DtgJMLGQABk97Qxqy1fYVevFZG95LT3
- xEB271JCwMjMxfY5m+NVKGXdxJ4VVzPx7hcwnu1ZiYjFByc4cls7tFMqPLsV1sFJv2S/
- QArd9iCK3lM8OQlb5ff8JNN5jBY3voohWPlcMHUKl73TKmiT9JYNYZEQTsBOuoO7bDJn
- T7Pg==
+ bh=mGytknig2Q3ODyNJjUysq6XBzjPQpI1/K/AdoSsY3UM=;
+ b=g5ib+nGtEvX6tpuLus26JltTqoXnIzTmQlfcnMdJlPVHbXwuiyozh7iO6FkcLLhxSG
+ lMqqC/Te48Widl6rfsiHBJN1R6SrL6Tk4pFdGRAp3105wj0O21G1xLn0iJhuQT6OGNDS
+ Pf2WLEn0hOGJrDG1MxH3NgAFLN70fWZnvkIKbGhxFgUYQex5EME19vTI24kjol9LqPEz
+ 0oU6iiGm0f976LnrIEBotyZxhWR4st8/4XuTIWSlDnUXLECAsaqU8GcSFkDop/xGUpeq
+ kc2MjQWOn2wU3pwfb5mjgzFplcDO0S1z0fb6tQm2EdQADabWbdlQs7QGAuN7Ek5p3ryt
+ HJCA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797462777; x=1798067577;
+ d=1e100.net; s=20260707; t=1797462794; x=1798067594;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=uuvUKqNj8KI2NRBYcBHYXZ7Uc6gEXYJyNgZuKQd7Mek=;
- b=bHGuOEBeSuW3msFvzW2oICqE7xf+PWwMk5riwuJFIRvzDZmZWGRI7hFdu9Lg5UcXmg
- gyYICGy2k4m+01lQTJ69XBJ1xiMiH/LEfnmyRQoc4NU6RlTmkzqeAJhz543yw9NC6vJ9
- vd05RVLvyqoj1IY0v8etzt67y+gDZF7qFsUcJvfG7V54dkXfvCI7mVftOnmDgXsPajCg
- EfanWRynoZXpVAJz7RWXsA3/Af246OFkUiV9eKH121+FgMPfdnAXrR7HLFTfvJLQfUC3
- 6SkcrvuaGiGvIK6GwOlaKRSf9aeJoFJEaeu8Otf29sRnR1vQxGGZZmhFwITKrXmpeDVQ
- 2iWg==
-X-Gm-Message-State: AB4q+uG/cPyKxzHYGy0q1gB0xCS6G2n2IqTZcxlBGJ49zIPZUmqxJKVQ
- xsCTtRfz2ghHS2LDm3oPWEfIvxQqtt1UCejZ0cXUAOWqNziysKvuv9vM7REYQDeZtoMDMsiKUa5
- nY9doyvXZ2DbnDTCHnJkaStEDMEB7BmnDQxJw8eYVJEeqD45y/yQoqP+9lCcI0kwzMg==
-X-Gm-Gg: AZFdTZeRykIjL6e+yU5gOF/A6GPoAvLV4ZRP6cMJHYk2l73Hq5uV4PdZLoNMGvMhfNx
- 9js2iuqPaydZGStsa+jsoMw6/un40UB8Od5RpbNQe6wqaE+VFZSQQ5Bvwl0BajVNGaZvhzW5uWd
- W6ggLVx6dyHUE6sEbNt7XGBgWcUIGvfJBM7hzCDoJqBQ52qkyJLl9oWgutkOd8neWJ9bUMwt4xg
- UGbgRC0a3Iztpv7Z+1zuHq3UEm+OxiBLf77/AvsbiyeaFKjFDvVuDz9gUA5VmS/nmdmz39H1uH2
- h1aum7rlJuUiji+s5yJq15AWtAMi9XSNrMZW2NS68mRI7XNPOP3UBr+/ODX7ek1EXJYtpkP/pDa
- OKhW5QabHDwFWYXZ6MXk8Oe/u9huWd3LVoJJLH6hn3uNzrZsESWLiipUFuq580KdS33lGI+yqPC
- 0EcaO2szPWFPKJq+evDjhdpVuseBcxW8znknQzKpx2XC1j
-X-Received: by 2002:a05:7301:1f06:b0:381:a3bb:f945 with SMTP id
- 5a478bee46e88-38a543d5c6fmr5650082eec.22.1797462776762; 
- Wed, 16 Dec 2026 15:12:56 -0800 (PST)
-X-Received: by 2002:a05:7301:1f06:b0:381:a3bb:f945 with SMTP id
- 5a478bee46e88-38a543d5c6fmr5650059eec.22.1797462776217; 
- Wed, 16 Dec 2026 15:12:56 -0800 (PST)
+ bh=mGytknig2Q3ODyNJjUysq6XBzjPQpI1/K/AdoSsY3UM=;
+ b=xOXWqAjYJ9LSsSo2XGPBbsZSP6sFNR89Ap/TlCb4WO9L/JQv32oVoxN6Hhk0Wq9f8c
+ Rjj4Dj+qkvOTWpi/z2VcRdp2QuXpYOW9Za/42x7iUTuKrQSdiFdUBXpm7I/8xCxYxpXf
+ G6o4UbJhsHeM2gMdQCcWZJDRpsYCZNS8/NJ4wr7uImKFj3K7Wflfr9F+EgbCqfOnJtFQ
+ oNQklQK72DcGqZOPoB9ORf9hIMv9cadcMByiawdi2IdR9Bab2RX4NxzNG46G0HAqds29
+ RqhwIq7+Y5e7Y5fwmd2lqKTP3ElQ3EVkBhaE2QM4HK/crYEEM+JvQTtd1zsIWnyG7Op0
+ 86BQ==
+X-Gm-Message-State: AB4q+uFYm2/9wICb8E7CjQ99A+vozQRFGah4BVAhfDJhmwzsfC3Y1Ouh
+ w3MdF7S82oETg9MLrWXrO9CejNMZExoiUdDB5DhBhXxns2hsRr9krUXxoup4ggdp8sJxj0/ypiP
+ KcPVHEQNXMzb6NLtrmVn74PUvEFhNMvnvHb/y5Vv6PF48RrsDp5S/jaDiu0rI2aoNkg==
+X-Gm-Gg: AZFdTZd0y41bVdGWcHW9EYO5l0IWi95m/0EdczvM4KNUk9rrSyZky4gLWRD5OsPMTlf
+ DWJfu52eX4BrnjOXGEfsjC7JKeFLf5GKjUJNErNq7Z/NO6/J1E2L1t9g+2HXFJbVbNQEKvixt8z
+ Ec2lNktEvMb0RdFt8RQ08jKLmlaYMyBC9p678i0wdqqgp81+dNiR78Rv8Ogib45CzwvTrer0dYh
+ wPGgBBvWTaPkIxRDNDKfT5NROFtnLOmIu/y78qPvIaV3XBim5pUO2yhye1fud+RqSdvssrQmWFD
+ u25JD9XsmmgfZJi82LolhSGa+rDVBO2XPA6BToNY7Z3cWkFqV3is2EvlWV4bNtUChNfG4Pml3kU
+ RWs9MsR7yd7AIVg9hssCLDWwEH8L1xAH5XU5/rWY/h8Is6RadSF2iNgNlfSuN5Fnrg89Am87LmL
+ 4XscDuXDSbiX3dfEt3kx9G1CdgWsf01yBdkykuUTyx3nq4
+X-Received: by 2002:a05:701a:cb90:20b0:1bb:8e57:ef20 with SMTP id
+ a92af1059eb24-1bb8e57f24cmr400517c88.25.1797462793544; 
+ Wed, 16 Dec 2026 15:13:13 -0800 (PST)
+X-Received: by 2002:a05:701a:cb90:20b0:1bb:8e57:ef20 with SMTP id
+ a92af1059eb24-1bb8e57f24cmr400484c88.25.1797462792921; 
+ Wed, 16 Dec 2026 15:13:12 -0800 (PST)
 Received: from debian.qualcomm.com (192-80-163-190.dyn.novuscom.net.
  [192.80.163.190]) by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1b78409a9f3sm13662605c88.2.2026.12.16.15.12.55
+ a92af1059eb24-1b78409a9f3sm13662605c88.2.2026.12.16.15.13.11
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 15:12:55 -0800 (PST)
+ Wed, 16 Dec 2026 15:13:12 -0800 (PST)
 From: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
 To: qemu-devel@nongnu.org
 Cc: Chao Liu <chao.liu@processmission.com>,
@@ -98,9 +98,9 @@ Cc: Chao Liu <chao.liu@processmission.com>,
  "Edgar E. Iglesias" <edgar.iglesias@gmail.com>,
  Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
  =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-Subject: [PATCH v2 03/15] hw/dma/pl330: always create an AddressSpace for DMA
-Date: Wed, 16 Dec 2026 16:12:20 -0700
-Message-ID: <20261216231232.85017-4-pierrick.bouvier@oss.qualcomm.com>
+Subject: [PATCH v2 14/15] hw/dma/rc4030: add a mandatory memory link property
+Date: Wed, 16 Dec 2026 16:12:31 -0700
+Message-ID: <20261216231232.85017-15-pierrick.bouvier@oss.qualcomm.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261216231232.85017-1-pierrick.bouvier@oss.qualcomm.com>
 References: <20261216231232.85017-1-pierrick.bouvier@oss.qualcomm.com>
@@ -108,37 +108,36 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: njndfzkuPi-nY5kL2nKPC20_wVaz7K10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA5MiBTYWx0ZWRfX+t52J1Ix2Buz
- FuQc7iJNA56Dh28wxzjugkliWTDPg4WpzL6VpJlgpu+bnJr9aLQV7wataMQ4lRi99d8aZULznO3
- hMWGy2Ekyv9BH5i8zqKuPQqsAEDk4hY=
-X-Authority-Analysis: v=2.4 cv=BLgmP1QG c=1 sm=1 tr=0 ts=6b231af9 cx=c_pps
- a=Uww141gWH0fZj/3QKPojxA==:117 a=9852oil1ID9t5xBSyQ/BEA==:17
+X-Authority-Analysis: v=2.4 cv=CIi/zhrD c=1 sm=1 tr=0 ts=6b231b0a cx=c_pps
+ a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=9852oil1ID9t5xBSyQ/BEA==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=EUspDBNiAAAA:8 a=yacNUXWjumjp9A0VZ2EA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=O8hF6Hzn-FEA:10 a=PxkB5W3o20Ba91AHUih5:22
-X-Proofpoint-ORIG-GUID: njndfzkuPi-nY5kL2nKPC20_wVaz7K10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA5MiBTYWx0ZWRfX+S/Pc6w6/4mW
- 5zm5p3gZIMUVxj8kXfON4za+oXqbd5MDDfdl0LCUy/vV7oNaCWJiUyRkX8+IbQnduRTmXiB0h2n
- Oxojt4xgHPi+EqW5deVlKRvbH2hHHhYkfXxACQ5hwDQ7lFGlyufCzvR7Z+rVrahETmOlvYibi4f
- 4LJJ5PWmjhzQSDo1v0Q4lBXlWkO1nnFtvSUj5bekNhiZAUWIN7oTTSU7BuGdDV3zlGJ9x+QPF4U
- VrlT4H4v4Zs7Zu3WYYiv2lg7Cj3N4Dr6vS+55MViaZGgpf+VkqkNipLN7K7hi1gDLnBAxxRUywK
- vp8h3kjJJAQ6HG45R1b1kwYPdFX/VqdCN4H7FLR+nIu4cK8tsjlc1YbXaip4dbpPV4ud0totRPn
- kRaMcyYNixiGHPtXqUC4KV7o3er4gLoW1XV5s1XUmznTLsel3EB4epuvkgFQFa84eM82WDXY8v5
- BjSBGt21dG4bDabT9zQ==
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=EUspDBNiAAAA:8 a=yJoL9fLtwINObxsTzCAA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=bBxd6f-gb0O0v-kibOvt:22
+X-Proofpoint-ORIG-GUID: obzw5ZHUbzTwuh8XpGF4Jf0zNmc5SGpw
+X-Proofpoint-GUID: obzw5ZHUbzTwuh8XpGF4Jf0zNmc5SGpw
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA5MiBTYWx0ZWRfXwjLVJwJRNTdh
+ TFRIrzpiQiva6tCK6bwMWDdGvguxrjqDsyAwINvEY3txcG3Do/AChgJ93fsOgb8xcjfDtoMfwP2
+ 3InyRd2OG5lrzHS5snu0/sPJe+P9M8s=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA5MiBTYWx0ZWRfX66AZ138ekX8g
+ OIISN0Ia3EdDFGEm9A7hfA+8dA83DxUiceVElibcoDlpll/8elKlmflGRBYb6iUJSESawSrpDbU
+ g/QeNhk/xRL515QZ4IE7A4xkLyXaqpmjqb/vDSdjGH59XLKdvcgYimcZp8JrYtxLs5OxDiqMBCG
+ sCfAMK/1OeJGCMCGtJ2fXTI0+DXYL5eQb/pTa5AHo/YtUpRGXQqZ3K5vWHAREuBuk9FvsQpFD8O
+ hbehuZklOjglgnRIWg6phlutSzbXb1BtNSGIndUTI3kBL/6e5LNdt47QCWhfqrBDPRabAra4esp
+ J+mIgPjKF+c0in4uMFaMR8xa5m2WsSMOeQ+1t+XZcTWtUB99rc/t3TNvdB5FKVuLgysPa1IpJ7t
+ yzkdazJ2Vp4Hl4rbDqKUoyu07Z4g6P40f/TWmDbg/22W40zMGtm8vpL30PUz6e0wJMFJogmMx8q
+ FZCcSJr1GQaCHzVl9OQ==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_05,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 suspectscore=0 lowpriorityscore=0 adultscore=0
- impostorscore=0 bulkscore=0 phishscore=0 malwarescore=0 clxscore=1015
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612160092
-Received-SPF: pass client-ip=205.220.180.131;
+ priorityscore=1501 lowpriorityscore=0 clxscore=1015 bulkscore=0 phishscore=0
+ suspectscore=0 malwarescore=0 adultscore=0 spamscore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160092
+Received-SPF: pass client-ip=205.220.168.131;
  envelope-from=pierrick.bouvier@oss.qualcomm.com;
- helo=mx0b-0031df01.pphosted.com
+ helo=mx0a-0031df01.pphosted.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
@@ -164,101 +163,127 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Remove the existing optimization to reuse global address_space_memory,
-and always create a new address space from mem_mr.
+Instead of accessing system memory, add a link property for it. As the
+device is not user creatable, make it mandatory, and set it where it's
+used.
 
 Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 Signed-off-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
 ---
- hw/dma/pl330.c | 26 ++++++++++++++------------
- 1 file changed, 14 insertions(+), 12 deletions(-)
+ hw/dma/rc4030.c        | 21 ++++++++++++++++++---
+ hw/mips/jazz.c         |  2 +-
+ include/hw/mips/mips.h |  3 ++-
+ 3 files changed, 21 insertions(+), 5 deletions(-)
 
-diff --git a/hw/dma/pl330.c b/hw/dma/pl330.c
-index 5a8df39d8f5..85d3616bfab 100644
---- a/hw/dma/pl330.c
-+++ b/hw/dma/pl330.c
-@@ -272,7 +272,7 @@ struct PL330State {
+diff --git a/hw/dma/rc4030.c b/hw/dma/rc4030.c
+index a82a269e33b..e473cc31c03 100644
+--- a/hw/dma/rc4030.c
++++ b/hw/dma/rc4030.c
+@@ -23,6 +23,7 @@
+  */
  
-     /* Memory region that DMA operation access */
-     MemoryRegion *mem_mr;
--    AddressSpace *mem_as;
-+    AddressSpace mem_as;
- };
+ #include "qemu/osdep.h"
++#include "hw/core/qdev-properties.h"
+ #include "qemu/units.h"
+ #include "hw/core/irq.h"
+ #include "hw/mips/mips.h"
+@@ -33,7 +34,6 @@
+ #include "qemu/timer.h"
+ #include "qemu/log.h"
+ #include "qemu/module.h"
+-#include "system/address-spaces.h"
+ #include "trace.h"
+ #include "qom/object.h"
  
- static const VMStateDescription vmstate_pl330 = {
-@@ -1101,7 +1101,7 @@ static inline const PL330InsnDesc *pl330_fetch_insn(PL330Chan *ch)
-     uint8_t opcode;
-     int i;
+@@ -100,6 +100,7 @@ struct rc4030State {
+     IOMMUMemoryRegion dma_mr;
+     AddressSpace dma_as;
+     AddressSpace physmem_as;
++    MemoryRegion *memory;
  
--    dma_memory_read(ch->parent->mem_as, ch->pc, &opcode, 1,
-+    dma_memory_read(&ch->parent->mem_as, ch->pc, &opcode, 1,
-                     MEMTXATTRS_UNSPECIFIED);
-     for (i = 0; insn_desc[i].size; i++) {
-         if ((opcode & insn_desc[i].opmask) == insn_desc[i].opcode) {
-@@ -1116,7 +1116,7 @@ static inline void pl330_exec_insn(PL330Chan *ch, const PL330InsnDesc *insn)
-     uint8_t buf[PL330_INSN_MAXSIZE];
+     MemoryRegion iomem_chipset;
+     MemoryRegion iomem_jazzio;
+@@ -680,6 +681,11 @@ static void rc4030_realize(DeviceState *dev, Error **errp)
+     rc4030State *s = RC4030(dev);
+     Object *o = OBJECT(dev);
  
-     assert(insn->size <= PL330_INSN_MAXSIZE);
--    dma_memory_read(ch->parent->mem_as, ch->pc, buf, insn->size,
-+    dma_memory_read(&ch->parent->mem_as, ch->pc, buf, insn->size,
-                     MEMTXATTRS_UNSPECIFIED);
-     insn->exec(ch, buf[0], &buf[1], insn->size - 1);
- }
-@@ -1181,7 +1181,7 @@ static int pl330_exec_cycle(PL330Chan *channel)
-     if (q != NULL && q->len <= pl330_fifo_num_free(&s->fifo)) {
-         int len = q->len - (q->addr & (q->len - 1));
- 
--        dma_memory_read(s->mem_as, q->addr, buf, len,
-+        dma_memory_read(&s->mem_as, q->addr, buf, len,
-                         MEMTXATTRS_UNSPECIFIED);
-         trace_pl330_exec_cycle(q->addr, len);
-         if (trace_event_get_state_backends(TRACE_PL330_HEXDUMP)) {
-@@ -1213,7 +1213,7 @@ static int pl330_exec_cycle(PL330Chan *channel)
-             fifo_res = pl330_fifo_get(&s->fifo, buf, len, q->tag);
-         }
-         if (fifo_res == PL330_FIFO_OK || q->z) {
--            dma_memory_write(s->mem_as, q->addr, buf, len,
-+            dma_memory_write(&s->mem_as, q->addr, buf, len,
-                              MEMTXATTRS_UNSPECIFIED);
-             trace_pl330_exec_cycle(q->addr, len);
-             if (trace_event_get_state_backends(TRACE_PL330_HEXDUMP)) {
-@@ -1562,13 +1562,6 @@ static void pl330_realize(DeviceState *dev, Error **errp)
-     if (!s->mem_mr) {
-         error_setg(errp, "'memory' link is not set");
-         return;
--    } else if (s->mem_mr == get_system_memory()) {
--        /* Avoid creating new AS for system memory. */
--        s->mem_as = &address_space_memory;
--    } else {
--        s->mem_as = g_new0(AddressSpace, 1);
--        address_space_init(s->mem_as, s->mem_mr,
--                           memory_region_name(s->mem_mr));
-     }
- 
-     s->timer = timer_new_ns(QEMU_CLOCK_VIRTUAL, pl330_exec_cycle_timer, s);
-@@ -1642,6 +1635,14 @@ static void pl330_realize(DeviceState *dev, Error **errp)
-     pl330_queue_init(&s->read_queue, s->rd_q_dep, s);
-     pl330_queue_init(&s->write_queue, s->wr_q_dep, s);
-     pl330_fifo_init(&s->fifo, s->data_width / 4 * s->data_buffer_dep);
-+    address_space_init(&s->mem_as, s->mem_mr, memory_region_name(s->mem_mr));
-+}
++    if (!s->memory) {
++        error_setg(errp, "'memory' link not set");
++        return;
++    }
 +
-+static void pl330_unrealize(DeviceState *dev)
-+{
-+    PL330State *s = PL330(dev);
-+
-+    address_space_destroy(&s->mem_as);
+     s->periodic_timer = timer_new_ns(QEMU_CLOCK_VIRTUAL,
+                                      rc4030_periodic_timer, s);
+ 
+@@ -692,7 +698,7 @@ static void rc4030_realize(DeviceState *dev, Error **errp)
+                              TYPE_RC4030_IOMMU_MEMORY_REGION,
+                              o, "rc4030.dma", 4 * GiB);
+     address_space_init(&s->dma_as, MEMORY_REGION(&s->dma_mr), "rc4030-dma");
+-    address_space_init(&s->physmem_as, get_system_memory(), "rc4030-sysmem");
++    address_space_init(&s->physmem_as, s->memory, "rc4030-sysmem");
  }
  
- static const Property pl330_properties[] = {
-@@ -1674,6 +1675,7 @@ static void pl330_class_init(ObjectClass *klass, const void *data)
+ static void rc4030_unrealize(DeviceState *dev)
+@@ -706,11 +712,17 @@ static void rc4030_unrealize(DeviceState *dev)
+     object_unparent(OBJECT(&s->dma_mr));
+ }
+ 
++static const Property rc4030_properties[] = {
++    DEFINE_PROP_LINK("memory", rc4030State, memory, TYPE_MEMORY_REGION,
++                     MemoryRegion *),
++};
++
+ static void rc4030_class_init(ObjectClass *klass, const void *class_data)
+ {
      DeviceClass *dc = DEVICE_CLASS(klass);
  
-     dc->realize = pl330_realize;
-+    dc->unrealize = pl330_unrealize;
-     device_class_set_legacy_reset(dc, pl330_reset);
-     device_class_set_props(dc, pl330_properties);
-     dc->vmsd = &vmstate_pl330;
+     dc->realize = rc4030_realize;
++    device_class_set_props(dc, rc4030_properties);
+     dc->unrealize = rc4030_unrealize;
+     device_class_set_legacy_reset(dc, rc4030_reset);
+     dc->vmsd = &vmstate_rc4030;
+@@ -746,11 +758,14 @@ static void rc4030_register_types(void)
+ 
+ type_init(rc4030_register_types)
+ 
+-DeviceState *rc4030_init(Rc4030Dma **dmas, IOMMUMemoryRegion **dma_mr)
++DeviceState *rc4030_init(MemoryRegion *memory, Rc4030Dma **dmas,
++                         IOMMUMemoryRegion **dma_mr)
+ {
+     DeviceState *dev;
+ 
+     dev = qdev_new(TYPE_RC4030);
++    object_property_set_link(OBJECT(dev), "memory", OBJECT(memory),
++                             &error_abort);
+     sysbus_realize_and_unref(SYS_BUS_DEVICE(dev), &error_fatal);
+ 
+     *dmas = rc4030_allocate_dmas(dev, 4);
+diff --git a/hw/mips/jazz.c b/hw/mips/jazz.c
+index bde5865875c..4a6ed3d3ea6 100644
+--- a/hw/mips/jazz.c
++++ b/hw/mips/jazz.c
+@@ -261,7 +261,7 @@ static void mips_jazz_init(MachineState *machine,
+     cpu_mips_clock_init(cpu);
+ 
+     /* Chipset */
+-    rc4030 = rc4030_init(&dmas, &rc4030_dma_mr);
++    rc4030 = rc4030_init(address_space, &dmas, &rc4030_dma_mr);
+     sysbus = SYS_BUS_DEVICE(rc4030);
+     sysbus_connect_irq(sysbus, 0, env->irq[6]);
+     sysbus_connect_irq(sysbus, 1, env->irq[3]);
+diff --git a/include/hw/mips/mips.h b/include/hw/mips/mips.h
+index 6b6ad8fb9b0..48303197c69 100644
+--- a/include/hw/mips/mips.h
++++ b/include/hw/mips/mips.h
+@@ -17,6 +17,7 @@ typedef struct rc4030DMAState *Rc4030Dma;
+ void rc4030_dma_read(void *dma, uint8_t *buf, int len);
+ void rc4030_dma_write(void *dma, uint8_t *buf, int len);
+ 
+-DeviceState *rc4030_init(Rc4030Dma **dmas, IOMMUMemoryRegion **dma_mr);
++DeviceState *rc4030_init(MemoryRegion *memory, Rc4030Dma **dmas,
++                         IOMMUMemoryRegion **dma_mr);
+ 
+ #endif
 -- 
 2.47.3
 
