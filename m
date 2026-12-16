@@ -1,62 +1,62 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FFD560A5BC2
-	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 22:06:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F122F606A695
+	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 22:06:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=rB7Ff/SP
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=DZ1qlijL
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdx92-00050Y-Ia; Wed, 16 Dec 2026 17:06:46 -0500
+	id 1xdx9B-0005MH-EN; Wed, 16 Dec 2026 17:06:53 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <uverma@linux.ibm.com>)
- id 1xdx8d-0004iz-TC; Wed, 16 Dec 2026 17:06:20 -0500
-Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
+ id 1xdx94-00057B-1C; Wed, 16 Dec 2026 17:06:46 -0500
+Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <uverma@linux.ibm.com>)
- id 1xdx8b-0000Iq-VD; Wed, 16 Dec 2026 17:06:19 -0500
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+ id 1xdx91-0000KH-N9; Wed, 16 Dec 2026 17:06:45 -0500
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
  by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BGKUHvo486640; Wed, 16 Dec 2026 22:06:13 GMT
+ 6BGKUN3f484240; Wed, 16 Dec 2026 22:06:36 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
  :content-transfer-encoding:date:from:in-reply-to:message-id
- :mime-version:references:subject:to; s=pp1; bh=9dLzseAg8V7UngcrW
- rw31EG21ZnjqV7Q8A7meB7SdI8=; b=rB7Ff/SPiEjDSNHpMLNsULuLF/6wWe1nd
- NCaM3Y2FSz625urZVHnaMSWYxPtCSVK/Bmunt3HdtWt5R5xIocZ3JDfXCIpv9vP5
- DoiHbnxfnBV+ryuov7CRLYtvezOFaAvNGmEnRnZnaf5fUkB7SnxCNyKAszZDQ/Oj
- 0EVyFUuHr2v8z3+T41UY7XgX51GO6/VAHH/ciCG6WUAw0K3TqQhvWes9QNXLjTsZ
- uLLLvvJ0rHC/9VfOpNxibRLrlZr9yHH0dveA8E0fF/RMFAarRPmeZXxUVb1LIJ/u
- 2pLzC/FsHdp6SI6mtUYqrUY7SOjH6gZ+HdM3De18DZxITWnnTMvrg==
-Received: from ppma13.dal12v.mail.ibm.com
- (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyjbqc2p-1
+ :mime-version:references:subject:to; s=pp1; bh=PTtAtFqUXWkvoDzFe
+ sELDyPtm+j+ooig1LLWpvXa6Hc=; b=DZ1qlijLlu2It3EGQlwEThWW6e589edGf
+ A0SRBeDXjNzh6droxGO/7WW0Tt6XuBu35WX1DYYAY5Jk13MEIJsjIs2X6O1U5ACO
+ nW4kjdKcaztfcOTShA+YEkCHfHXUckGPjIE3AzPdAHbn7sGOMlr5EyysWCvS8RQJ
+ ZSNWMrEkm99s+wTgCd7huIeUoyNVFehIwmyZMfAYaoruMjtHAYb3r8221UGlN44z
+ GLKVKoUjDSMgGS6aj1rwt/AtDN5ti5hqiZ3KoULjr9JJvbVXWRY1b3E/Exlt72Ji
+ I9EOfvRqR9wX3AFGjmWibzONRcHfE0AksTNC7DDdSChYyBj2PJu6w==
+Received: from ppma12.dal12v.mail.ibm.com
+ (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyfwg271-1
  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Wed, 16 Dec 2026 22:06:12 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
- by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BGK8NSB3466451; Wed, 16 Dec 2026 22:06:11 GMT
-Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
- by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jkdcbcqvf-1
+ Wed, 16 Dec 2026 22:06:35 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+ by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BGK8NuK278825; Wed, 16 Dec 2026 22:06:34 GMT
+Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
+ by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jk4ptf9sf-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Wed, 16 Dec 2026 22:06:11 +0000 (GMT)
+ Wed, 16 Dec 2026 22:06:34 +0000 (GMT)
 Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com
  [10.241.53.102])
- by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 6BGM6Bgh21824174
+ by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 6BGM6WP558720700
  (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Wed, 16 Dec 2026 22:06:11 GMT
+ Wed, 16 Dec 2026 22:06:33 GMT
 Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id E1B265805A;
- Wed, 16 Dec 2026 22:06:10 +0000 (GMT)
+ by IMSVA (Postfix) with ESMTP id 8B93A58064;
+ Wed, 16 Dec 2026 22:06:32 +0000 (GMT)
 Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 3AEFA58056;
- Wed, 16 Dec 2026 22:05:52 +0000 (GMT)
+ by IMSVA (Postfix) with ESMTP id 8AE8458060;
+ Wed, 16 Dec 2026 22:06:22 +0000 (GMT)
 Received: from li-bd0dea4c-2912-11b2-a85c-e84940f94d2e.damusercontent.com
  (unknown [9.43.117.201])
  by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
- Wed, 16 Dec 2026 22:05:51 +0000 (GMT)
+ Wed, 16 Dec 2026 22:06:21 +0000 (GMT)
 From: Utkarsh Verma <uverma@linux.ibm.com>
 To: qemu-devel@nongnu.org, qemu-ppc@nongnu.org,
  =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
@@ -69,9 +69,10 @@ Cc: Chinmay Rath <rathc@linux.ibm.com>,
  Bernhard Beschow <shentey@gmail.com>,
  Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>,
  Aditya Gupta <adityag@linux.ibm.com>, Utkarsh Verma <uverma@linux.ibm.com>
-Subject: [RFC PATCH 09/20] target/ppc: Change size of gpr and gprh to uint64_t
-Date: Thu, 17 Dec 2026 03:30:55 +0530
-Message-ID: <20261216220106.1475167-10-uverma@linux.ibm.com>
+Subject: [RFC PATCH 11/20] target/ppc: Change size of nip, lr,
+ ctr and cfar to uint64_t
+Date: Thu, 17 Dec 2026 03:30:57 +0530
+Message-ID: <20261216220106.1475167-12-uverma@linux.ibm.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261216220106.1475167-1-uverma@linux.ibm.com>
 References: <20261216220106.1475167-1-uverma@linux.ibm.com>
@@ -80,39 +81,39 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
 X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: qlAdELLg_qiMfCaauDg-0Jhf7z5G_zRp
-X-Authority-Analysis: v=2.4 cv=aJZlOr9m c=1 sm=1 tr=0 ts=6b230b55 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+X-Authority-Analysis: v=2.4 cv=Rb4FmFtv c=1 sm=1 tr=0 ts=6b230b6c cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8 a=IvaIQgkjGtVmbGihZKAA:9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA4NyBTYWx0ZWRfXziSKxiDxrQeD
- GgpRLf96ZSyypfOaXaZVyd46xAHcOGf6mw+GH/63GCwTvcqm/DmxxrXGAW1JLZuSNCC6gechh1b
- vXxbfdlcOJTuAvCxNej9/taQf0GnL41ScnLNvM+yQdwWHy99UF0mWg/csJ7V9Vspko2CM+FhPZK
- bNaCQykpdAzUrtGpAqdetGrOBCsukTpuE0omCgPbO4C2Y8b3B6gfCF/VVqKJRr6rI3UZgJvk9oR
- F23CyelkEpvxq/DChpJYzadaVg0S4LbT+LGl0IE6Q/pphRqKnUbzEBkzm2jN0QVDAdbV/mgjaOi
- JPrngHi6Wd0pEVhsI8w8be8fdmgWYO7tbQaVHd3XZl8vk1SxdulkCIh5bZLN+AeiwQEjZcT2RWT
- ua0YNslGYCSZbiC7dh1m9gc+19fxIo3ZsHrLrTbFwWlr9+8Hxvrnexcy+lvbGOeNYJbZKoUuHnt
- u0/kZHsPlTzfS9uVOwg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA4NyBTYWx0ZWRfX2n1QsBL/h6/8
- IX7qZiML99yQcqnajtgjPUSm9uegWG3ikcMjrXBQ9jxTR7hbtIP+wHS6k1ciTsW9E/WJFSD473p
- brEdLWlXBxR9Xf3Zn1rpJwEIZPFylkY=
-X-Proofpoint-GUID: 8aqETlLVUuAwXSq2tJC6pTSxhhV3m08z
+ a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8 a=7e7E32XFQ3NfJISgBREA:9
+X-Proofpoint-ORIG-GUID: iCi3CdOFZI16yO84igVYSO2EQhmHV67o
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA4NyBTYWx0ZWRfX9MlvhJnanddc
+ nEehi9IRZ0LNJOzvqBv505JZ30G5cl/hBOWHMm59uDMRvLcuaHNaK0YQ+enxN+1UgunXuP2kh00
+ iPKYVdi5HkB+LFaz7Cc4WHxzmVItI1E=
+X-Proofpoint-GUID: -fTZ64WbqpuNlp_GvLvj-Jrz5Obmpytt
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA4NyBTYWx0ZWRfX+Uif2qQXRsWc
+ eZVrk93pr//eaRhSwexuXkn9e6Qi2yknZE6BcRcrgV1uXXCQLz54C8p7q2OjTNwDu6pRJgiiYdO
+ Dz/7ldZOmt6hlyss8P7zf1H9BNgP1jlootpv5FZGe92DwHEt1f1pObhC0UtC7SoAHCWk/pE4885
+ zLBw9gwEy4pSiSEvijX9HI+z27p6Os8Lp7gcIjGj/10psfjtCPvPCJfljXRVfDcbTq186O14vUn
+ 5cqwTPcHcJ0nhszzvZjKACFT4JBQ9yfNmEG/CzP4bgmQtY1a9hxLdt/9GR5jONY2OIpM1w5w0Ab
+ T49FQDvdV3PmUMiqaMf3p0UwyQUca8Ggz49XiCkVmyJMsB7o0gfbaA14nFdY5cCLiEnjhegddJl
+ phQWEFxN/s2KftMNGM2Z75O4EOWuCDCRxzGbmigReO7zde0z+ImBIxGGbVQ8SSF4zUF7AZGvZH6
+ RrBPERv+y6mP/tWKdEA==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_05,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0 phishscore=0
- priorityscore=1501 malwarescore=0 spamscore=0 impostorscore=0 bulkscore=0
+ lowpriorityscore=0 spamscore=0 impostorscore=0 phishscore=0 clxscore=1015
+ priorityscore=1501 malwarescore=0 adultscore=0 bulkscore=0 suspectscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160087
-Received-SPF: pass client-ip=148.163.158.5; envelope-from=uverma@linux.ibm.com;
- helo=mx0b-001b2d01.pphosted.com
+Received-SPF: pass client-ip=148.163.156.1; envelope-from=uverma@linux.ibm.com;
+ helo=mx0a-001b2d01.pphosted.com
 X-Spam_score_int: -26
 X-Spam_score: -2.7
 X-Spam_bar: --
 X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
- RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+ RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -132,216 +133,240 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Change gpr and gprh from target_ulong to uint64_t so that the same code
-serves both qemu-system-ppc and qemu-system-ppc64 (single-binary work).
+Change nip, lr, ctr and cfar from target_ulong to uint64_t so that the
+same code serves both qemu-system-ppc and qemu-system-ppc64 (single
+binary work).
 
-Fix the uint64_t conversion on big endian hosts. The env fields are
-uint64_t for both ppc and ppc64, but on ppc the translator accesses them
-as 32-bit target_ulong values. On a big-endian host that is the high
-half of the field, so add a PPC_TL_OFFSET() helper to add 4 to the
-offset.
+Fix the logging format by converting TARGET_FMT_lx to PRIx64.
 
-Converting VMSTATE_UINTTL* to VMSTATE_UINT64* would break migration of
-ppc32 guests. Breaking it only for ppc32 guests and not for ppc64 guests
-is not possible because ppc and ppc64 share the same VMStateDescription,
-so bumping the version_id would also break migration of ppc64 guests.
-So, add new VMSTATE_TL* helpers that keep the migration format the same
-for both 32 and 64 bit ppc guests.
+Use the kvm_ppc_tl() helper to typecast the values to the env fields
+accordingly for 32 and 64 bit of the ppc guests.
 
-Also, fix the logging format by converting TARGET_FMT_lx to PRIx64.
+Convert the VMSTATE_UINTTL to VMSTATE_TL to keep the migration format
+same for both 32 and 64 bit ppc guests.
 
-Add a helper kvm_ppc_tl() to typecast the values to the gpr accordingly
-for 32 and 64 bit of the ppc guests.
-Since pegasos is ppc32 machine, so explicitly typecast the values to
-uint32_t before assigning them to env->gpr so as  to avoid stale value
-in the upper 32 bits during the next hypercall.
+Also, use the PPC_TL_OFFSET to fix conversion on big endian hosts.
 
 AI-used-for: code
 Signed-off-by: Utkarsh Verma <uverma@linux.ibm.com>
 ---
- hw/ppc/pegasos.c       | 13 +++++++------
- target/ppc/cpu.h       |  4 ++--
- target/ppc/kvm.c       |  7 ++++++-
- target/ppc/machine.c   | 44 ++++++++++++++++++++++++++++++++++++++++--
- target/ppc/translate.c | 17 ++++++++++++++--
- 5 files changed, 72 insertions(+), 13 deletions(-)
+ target/ppc/cpu.h         |  8 ++++----
+ target/ppc/cpu_init.c    | 10 ++++++----
+ target/ppc/excp_helper.c |  6 +++---
+ target/ppc/int_helper.c  |  6 +++---
+ target/ppc/kvm.c         |  6 +++---
+ target/ppc/machine.c     |  2 +-
+ target/ppc/mmu_common.c  |  2 +-
+ target/ppc/mmu_helper.c  |  2 +-
+ target/ppc/translate.c   |  8 ++++----
+ 9 files changed, 26 insertions(+), 24 deletions(-)
 
-diff --git a/hw/ppc/pegasos.c b/hw/ppc/pegasos.c
-index fba2a55890..d3d47ffd88 100644
---- a/hw/ppc/pegasos.c
-+++ b/hw/ppc/pegasos.c
-@@ -703,17 +703,18 @@ static void pegasos_hypercall(PPCVirtualHypervisor *vhyp, PowerPCCPU *cpu)
- 
-     if (FIELD_EX64(env->msr, MSR, PR)) {
-         qemu_log_mask(LOG_GUEST_ERROR, "Hypercall made with MSR[PR]=1\n");
--        env->gpr[3] = H_PRIVILEGE;
--    } else if (env->gpr[3] == KVMPPC_H_RTAS && pm->type == PEGASOS2) {
-+        env->gpr[3] = (uint32_t)H_PRIVILEGE;
-+    } else if ((uint32_t)env->gpr[3] == KVMPPC_H_RTAS &&
-+               pm->type == PEGASOS2) {
-         env->gpr[3] = pegasos2_rtas(cpu, pm, env->gpr[4]);
--    } else if (env->gpr[3] == KVMPPC_H_VOF_CLIENT) {
-+    } else if ((uint32_t)env->gpr[3] == KVMPPC_H_VOF_CLIENT) {
-         int ret = vof_client_call(MACHINE(pm), pm->vof, MACHINE(pm)->fdt,
-                                   env->gpr[4]);
--        env->gpr[3] = (ret ? H_PARAMETER : H_SUCCESS);
-+        env->gpr[3] = (uint32_t)(ret ? H_PARAMETER : H_SUCCESS);
-     } else {
--        qemu_log_mask(LOG_GUEST_ERROR, "Unsupported hypercall " TARGET_FMT_lx
-+        qemu_log_mask(LOG_GUEST_ERROR, "Unsupported hypercall %" PRIx64
-                       "\n", env->gpr[3]);
--        env->gpr[3] = -1;
-+        env->gpr[3] = (uint32_t)-1;
-     }
- }
- 
 diff --git a/target/ppc/cpu.h b/target/ppc/cpu.h
-index c3e19b7c9d..4b43379bce 100644
+index 16b0675c3a..87f8e9dba8 100644
 --- a/target/ppc/cpu.h
 +++ b/target/ppc/cpu.h
-@@ -1277,8 +1277,8 @@ DEXCR_ASPECT(PHIE, 6)
- 
- struct CPUArchState {
+@@ -1279,10 +1279,10 @@ struct CPUArchState {
      /* Most commonly used resources during translated code execution first */
--    target_ulong gpr[32];  /* general purpose registers */
--    target_ulong gprh[32]; /* storage for GPR MSB, used by the SPE extension */
-+    uint64_t gpr[32];  /* general purpose registers */
-+    uint64_t gprh[32]; /* storage for GPR MSB, used by the SPE extension */
-     target_ulong lr;
-     target_ulong ctr;
+     uint64_t gpr[32];  /* general purpose registers */
+     uint64_t gprh[32]; /* storage for GPR MSB, used by the SPE extension */
+-    target_ulong lr;
+-    target_ulong ctr;
++    uint64_t lr;
++    uint64_t ctr;
      uint32_t crf[8];       /* condition register */
+-    target_ulong cfar;
++    uint64_t cfar;
+     target_ulong xer;      /* XER (with SO, OV, CA split out) */
+     target_ulong so;
+     target_ulong ov;
+@@ -1300,7 +1300,7 @@ struct CPUArchState {
+     uint64_t tgpr[4];  /* temporary general purpose registers, */
+                            /* used to speed-up TLB assist handlers */
+ 
+-    target_ulong nip;      /* next instruction pointer */
++    uint64_t nip;      /* next instruction pointer */
+ 
+     /* when a memory exception occurs, the access type is stored here */
+     int access_type;
+diff --git a/target/ppc/cpu_init.c b/target/ppc/cpu_init.c
+index be99322294..05caba35b0 100644
+--- a/target/ppc/cpu_init.c
++++ b/target/ppc/cpu_init.c
+@@ -7603,11 +7603,13 @@ void ppc_cpu_dump_state(CPUState *cs, FILE *f, int flags)
+ #define RFPL  4
+ 
+     CPUPPCState *env = cpu_env(cs);
++    int w = target_long_bits() / 4;
+     int i;
+ 
+-    qemu_fprintf(f, "NIP " TARGET_FMT_lx "   LR " TARGET_FMT_lx " CTR "
+-                 TARGET_FMT_lx " XER " TARGET_FMT_lx " CPU#%d\n",
+-                 env->nip, env->lr, env->ctr, cpu_read_xer(env),
++    qemu_fprintf(f, "NIP %0*" PRIx64 "   LR %0*" PRIx64 " CTR "
++                 "%0*" PRIx64 " XER %0*" PRIx64 " CPU#%d\n",
++                 w, env->nip, w, env->lr, w, env->ctr,
++                 w, (uint64_t)cpu_read_xer(env),
+                  cs->cpu_index);
+     qemu_fprintf(f, "MSR " TARGET_FMT_lx " HID0 " TARGET_FMT_lx "  HF "
+                  "%08x iidx %d didx %d\n",
+@@ -7751,7 +7753,7 @@ void ppc_cpu_dump_state(CPUState *cs, FILE *f, int flags)
+ 
+ #if defined(TARGET_PPC64)
+     if (env->flags & POWERPC_FLAG_CFAR) {
+-        qemu_fprintf(f, " CFAR " TARGET_FMT_lx"\n", env->cfar);
++        qemu_fprintf(f, " CFAR %0*" PRIx64 "\n", w, env->cfar);
+     }
+ #endif
+ 
+diff --git a/target/ppc/excp_helper.c b/target/ppc/excp_helper.c
+index 76ac41e964..0be7c3aab7 100644
+--- a/target/ppc/excp_helper.c
++++ b/target/ppc/excp_helper.c
+@@ -114,7 +114,7 @@ static void dump_syscall(CPUPPCState *env)
+     qemu_log_mask(CPU_LOG_INT, "syscall r0=%016" PRIx64
+                   " r3=%016" PRIx64 " r4=%016" PRIx64 " r5=%016" PRIx64
+                   " r6=%016" PRIx64 " r7=%016" PRIx64 " r8=%016" PRIx64
+-                  " nip=" TARGET_FMT_lx "\n",
++                  " nip=%" PRIx64 "\n",
+                   ppc_dump_gpr(env, 0), ppc_dump_gpr(env, 3),
+                   ppc_dump_gpr(env, 4), ppc_dump_gpr(env, 5),
+                   ppc_dump_gpr(env, 6), ppc_dump_gpr(env, 7),
+@@ -127,7 +127,7 @@ static void dump_hcall(CPUPPCState *env)
+                   " r4=%016" PRIx64 " r5=%016" PRIx64 " r6=%016" PRIx64
+                   " r7=%016" PRIx64 " r8=%016" PRIx64 " r9=%016" PRIx64
+                   " r10=%016" PRIx64 " r11=%016" PRIx64 " r12=%016" PRIx64
+-                  " nip=" TARGET_FMT_lx "\n",
++                  " nip=%" PRIx64 "\n",
+                   ppc_dump_gpr(env, 3), ppc_dump_gpr(env, 4),
+                   ppc_dump_gpr(env, 5), ppc_dump_gpr(env, 6),
+                   ppc_dump_gpr(env, 7), ppc_dump_gpr(env, 8),
+@@ -1724,7 +1724,7 @@ void powerpc_excp(PowerPCCPU *cpu, int excp)
+                   excp);
+     }
+ 
+-    qemu_log_mask(CPU_LOG_INT, "Raise exception at " TARGET_FMT_lx
++    qemu_log_mask(CPU_LOG_INT, "Raise exception at %" PRIx64
+                   " => %s (%d) error=%02x\n", env->nip, powerpc_excp_name(excp),
+                   excp, env->error_code);
+     env->excp_stats[excp]++;
+diff --git a/target/ppc/int_helper.c b/target/ppc/int_helper.c
+index 7d01be9d5f..f86d41a2b2 100644
+--- a/target/ppc/int_helper.c
++++ b/target/ppc/int_helper.c
+@@ -1704,7 +1704,7 @@ void glue(glue(HELPER(VINS), SUFFIX), LX)(CPUPPCState *env, ppc_avr_t *t,      \
+     if (idx < 0 || idx > maxidx) {                                             \
+         idx =  idx < 0 ? sizeof(TYPE) - idx : idx;                             \
+         qemu_log_mask(LOG_GUEST_ERROR,                                         \
+-            "Invalid index for Vector Insert Element after 0x" TARGET_FMT_lx   \
++            "Invalid index for Vector Insert Element after 0x%" PRIx64         \
+             ", RA = " TARGET_FMT_ld " > %d\n", env->nip, idx, maxidx);         \
+     } else {                                                                   \
+         TYPE src = val;                                                        \
+@@ -1729,7 +1729,7 @@ void HELPER(NAME)(CPUPPCState *env, ppc_avr_t *t, ppc_avr_t *a, ppc_avr_t *b,  \
+         memcpy(&t->u8[ARRAY_SIZE(t->u8) / 2 - SIZE], (void *)tmp + idx, SIZE); \
+     } else {                                                                   \
+         qemu_log_mask(LOG_GUEST_ERROR, "Invalid index for " #NAME " after 0x"  \
+-                      TARGET_FMT_lx ", RC = " TARGET_FMT_ld " > %d\n",         \
++                      "%" PRIx64 ", RC = " TARGET_FMT_ld " > %d\n",            \
+                       env->nip, idx < 0 ? SIZE - idx : idx, 32 - SIZE);        \
+     }                                                                          \
+ }
+@@ -1746,7 +1746,7 @@ void HELPER(NAME)(CPUPPCState *env, ppc_avr_t *t, ppc_avr_t *a, ppc_avr_t *b,  \
+                (void *)tmp + sizeof(tmp) - SIZE - idx, SIZE);                  \
+     } else {                                                                   \
+         qemu_log_mask(LOG_GUEST_ERROR, "Invalid index for " #NAME " after 0x"  \
+-                      TARGET_FMT_lx ", RC = " TARGET_FMT_ld " > %d\n",         \
++                      "%" PRIx64 ", RC = " TARGET_FMT_ld " > %d\n",            \
+                       env->nip, idx < 0 ? SIZE - idx : idx, 32 - SIZE);        \
+     }                                                                          \
+ }
 diff --git a/target/ppc/kvm.c b/target/ppc/kvm.c
-index fc34d2db38..b3c50cc89c 100644
+index b3c50cc89c..e4ee2e1056 100644
 --- a/target/ppc/kvm.c
 +++ b/target/ppc/kvm.c
-@@ -654,6 +654,11 @@ static void kvm_sw_tlb_put(PowerPCCPU *cpu)
-     g_free(bitmap);
- }
- 
-+static inline uint64_t kvm_ppc_tl(uint64_t val)
-+{
-+    return target_long_bits() == 64 ? val : (uint32_t)val;
-+}
-+
- static void kvm_get_one_spr(CPUState *cs, uint64_t id, int spr)
- {
-     CPUPPCState *env = cpu_env(cs);
-@@ -1340,7 +1345,7 @@ int kvm_arch_get_registers(CPUState *cs, Error **errp)
-     env->spr[SPR_BOOKE_PID] = regs.pid;
- 
-     for (i = 0; i < 32; i++) {
--        env->gpr[i] = regs.gpr[i];
-+        env->gpr[i] = kvm_ppc_tl(regs.gpr[i]);
+@@ -1324,11 +1324,11 @@ int kvm_arch_get_registers(CPUState *cs, Error **errp)
      }
  
-     kvm_get_fp(cs);
+     ppc_set_cr(env, regs.cr);
+-    env->ctr = regs.ctr;
+-    env->lr = regs.lr;
++    env->ctr = kvm_ppc_tl(regs.ctr);
++    env->lr = kvm_ppc_tl(regs.lr);
+     cpu_write_xer(env, regs.xer);
+     env->msr = regs.msr;
+-    env->nip = regs.pc;
++    env->nip = kvm_ppc_tl(regs.pc);
+ 
+     env->spr[SPR_SRR0] = regs.srr0;
+     env->spr[SPR_SRR1] = regs.srr1;
 diff --git a/target/ppc/machine.c b/target/ppc/machine.c
-index 569536bd02..35b4559300 100644
+index d2b329d583..1fa6e9e1c4 100644
 --- a/target/ppc/machine.c
 +++ b/target/ppc/machine.c
-@@ -1,4 +1,5 @@
- #include "qemu/osdep.h"
-+#include "qemu/target-info.h"
- #include "cpu.h"
- #include "system/kvm.h"
- #include "system/tcg.h"
-@@ -23,6 +24,45 @@ static void post_load_update_msr(CPUPPCState *env)
-     ppc_store_msr(env, msr);
- }
- 
-+static bool load_tl(QEMUFile *f, void *pv, size_t size,
-+                    const VMStateField *field, Error **errp)
-+{
-+    uint64_t *v = pv;
-+
-+    if (target_long_bits() == 64) {
-+        *v = qemu_get_be64(f);
-+    } else {
-+        *v = qemu_get_be32(f);
-+    }
-+    return true;
-+}
-+
-+static bool save_tl(QEMUFile *f, void *pv, size_t size,
-+                    const VMStateField *field, JSONWriter *vmdesc,
-+                    Error **errp)
-+{
-+    uint64_t *v = pv;
-+
-+    if (target_long_bits() == 64) {
-+        qemu_put_be64(f, *v);
-+    } else {
-+        qemu_put_be32(f, *v);
-+    }
-+    return true;
-+}
-+
-+static const VMStateInfo vmstate_info_tl = {
-+    .name = "uint64",
-+    .load = load_tl,
-+    .save = save_tl,
-+};
-+
-+#define VMSTATE_TL(_f, _s)                                        \
-+    VMSTATE_SINGLE(_f, _s, 0, vmstate_info_tl, uint64_t)
-+
-+#define VMSTATE_TL_ARRAY(_f, _s, _n)                              \
-+    VMSTATE_ARRAY(_f, _s, _n, 0, vmstate_info_tl, uint64_t)
-+
- static int get_avr(QEMUFile *f, void *pv, size_t size,
-                    const VMStateField *field)
- {
-@@ -741,9 +781,9 @@ const VMStateDescription vmstate_ppc_cpu = {
-         VMSTATE_UNUSED(sizeof(target_ulong)), /* was _EQUAL(env.spr[SPR_PVR]) */
- 
-         /* User mode architected state */
--        VMSTATE_UINTTL_ARRAY(env.gpr, PowerPCCPU, 32),
-+        VMSTATE_TL_ARRAY(env.gpr, PowerPCCPU, 32),
- #if !defined(TARGET_PPC64)
--        VMSTATE_UINTTL_ARRAY(env.gprh, PowerPCCPU, 32),
-+        VMSTATE_TL_ARRAY(env.gprh, PowerPCCPU, 32),
+@@ -786,7 +786,7 @@ const VMStateDescription vmstate_ppc_cpu = {
+         VMSTATE_TL_ARRAY(env.gprh, PowerPCCPU, 32),
  #endif
          VMSTATE_UINT32_ARRAY(env.crf, PowerPCCPU, 8),
-         VMSTATE_UINTTL(env.nip, PowerPCCPU),
+-        VMSTATE_UINTTL(env.nip, PowerPCCPU),
++        VMSTATE_TL(env.nip, PowerPCCPU),
+ 
+         /* SPRs */
+         VMSTATE_UINTTL_ARRAY(env.spr, PowerPCCPU, 1024),
+diff --git a/target/ppc/mmu_common.c b/target/ppc/mmu_common.c
+index fd232dd2e7..3b280837a8 100644
+--- a/target/ppc/mmu_common.c
++++ b/target/ppc/mmu_common.c
+@@ -299,7 +299,7 @@ static int mmu6xx_get_physical_address(CPUPPCState *env, hwaddr *raddr,
+     vsid = sr & SR32_VSID;
+     qemu_log_mask(CPU_LOG_MMU,
+                   "Check segment v=" TARGET_FMT_lx " %d " TARGET_FMT_lx
+-                  " nip=" TARGET_FMT_lx " lr=" TARGET_FMT_lx
++                  " nip=%" PRIx64 " lr=%" PRIx64
+                   " ir=%d dr=%d pr=%d %d t=%d\n",
+                   eaddr, (int)(eaddr >> 28), sr, env->nip, env->lr,
+                   (int)FIELD_EX64(env->msr, MSR, IR),
+diff --git a/target/ppc/mmu_helper.c b/target/ppc/mmu_helper.c
+index 5a3e3a7bea..413ed86237 100644
+--- a/target/ppc/mmu_helper.c
++++ b/target/ppc/mmu_helper.c
+@@ -175,7 +175,7 @@ static inline void dump_store_bat(CPUPPCState *env, char ID, int ul, int nr,
+                                   target_ulong value)
+ {
+     qemu_log_mask(CPU_LOG_MMU, "Set %cBAT%d%c to " TARGET_FMT_lx " ("
+-                  TARGET_FMT_lx ")\n", ID, nr, ul == 0 ? 'u' : 'l',
++                  "%" PRIx64 ")\n", ID, nr, ul == 0 ? 'u' : 'l',
+                   value, env->nip);
+ }
+ 
 diff --git a/target/ppc/translate.c b/target/ppc/translate.c
-index dccae25bb4..00af07cf74 100644
+index 00af07cf74..4120d99481 100644
 --- a/target/ppc/translate.c
 +++ b/target/ppc/translate.c
-@@ -81,6 +81,19 @@ static TCGv cpu_reserve_val2;
- static TCGv cpu_fpscr;
- static TCGv_i32 cpu_access_type;
- 
-+/*
-+ * The env fields are uint64_t for both ppc and ppc64, but on ppc the
-+ * translator accesses them as 32-bit "tl" values, so on a big endian
-+ * host read the high half.
-+ */
-+static inline intptr_t ppc_tl_env_offset(intptr_t ofs)
-+{
-+    return ofs + ((HOST_BIG_ENDIAN && TARGET_LONG_BITS == 32) ? 4 : 0);
-+}
-+
-+#define PPC_TL_OFFSET(field) \
-+    ppc_tl_env_offset(offsetof(CPUPPCState, field))
-+
- void ppc_translate_init(void)
- {
-     int i;
-@@ -101,12 +114,12 @@ void ppc_translate_init(void)
-     for (i = 0; i < 32; i++) {
-         snprintf(p, cpu_reg_names_size, "r%d", i);
-         cpu_gpr[i] = tcg_global_mem_new(tcg_env,
--                                        offsetof(CPUPPCState, gpr[i]), p);
-+                                        PPC_TL_OFFSET(gpr[i]), p);
-         p += (i < 10) ? 3 : 4;
-         cpu_reg_names_size -= (i < 10) ? 3 : 4;
-         snprintf(p, cpu_reg_names_size, "r%dH", i);
-         cpu_gprh[i] = tcg_global_mem_new(tcg_env,
--                                         offsetof(CPUPPCState, gprh[i]), p);
-+                                         PPC_TL_OFFSET(gprh[i]), p);
-         p += (i < 10) ? 4 : 5;
-         cpu_reg_names_size -= (i < 10) ? 4 : 5;
+@@ -125,20 +125,20 @@ void ppc_translate_init(void)
      }
+ 
+     cpu_nip = tcg_global_mem_new(tcg_env,
+-                                 offsetof(CPUPPCState, nip), "nip");
++                                 PPC_TL_OFFSET(nip), "nip");
+ 
+     cpu_msr = tcg_global_mem_new(tcg_env,
+                                  offsetof(CPUPPCState, msr), "msr");
+ 
+     cpu_ctr = tcg_global_mem_new(tcg_env,
+-                                 offsetof(CPUPPCState, ctr), "ctr");
++                                 PPC_TL_OFFSET(ctr), "ctr");
+ 
+     cpu_lr = tcg_global_mem_new(tcg_env,
+-                                offsetof(CPUPPCState, lr), "lr");
++                                PPC_TL_OFFSET(lr), "lr");
+ 
+ #if defined(TARGET_PPC64)
+     cpu_cfar = tcg_global_mem_new(tcg_env,
+-                                  offsetof(CPUPPCState, cfar), "cfar");
++                                  PPC_TL_OFFSET(cfar), "cfar");
+ #endif
+ 
+     cpu_xer = tcg_global_mem_new(tcg_env,
 -- 
 2.55.0
 
