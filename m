@@ -1,52 +1,52 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58B14606A321
-	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 15:43:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A80A4606A320
+	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 15:43:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VV0b8YFs
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZIJFQ/pJ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdr9w-0004zq-HD; Wed, 16 Dec 2026 10:43:17 -0500
+	id 1xdrA8-0005KF-MM; Wed, 16 Dec 2026 10:43:30 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xdr9l-0004l2-KB
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 10:43:05 -0500
+ id 1xdr9q-0004tn-0h
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 10:43:11 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xdr9j-0001Hx-QF
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 10:43:05 -0500
+ id 1xdr9n-0002At-VB
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 10:43:09 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797435781;
+ s=mimecast20190719; t=1797435787;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=51UMZE/YjAcLs53YA32/LFEfXtesu2zKwjWcmq84Zhg=;
- b=VV0b8YFs3MzffVDm77vDmUAbDZ2LBsqTbsE2S948BweGk0Ab1mY8wotvHh7EueueRdTUU/
- 918MR4C9mpkJGQ2k13Gpn6DASTEXeQM+OOGAgNtSjCbAroh45292YKAVzoMoEMwI3yha5H
- 2Suujd5HBzt4Jz2vFlgH7Aya7xvzRLA=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ bh=kml2fbHIs2gClRyvOO6E7Z5/uX39Yh1hufilMp6rgOs=;
+ b=ZIJFQ/pJGKYBjFBEcBa8PO9XFj4jC4rSJohXMTy0hultSzdiz4V3dFYbncL8OtdCFZPblq
+ AImuIEjj7Ld5O+GYm5vPuarA3A88C+tNJKk7pZciZwFqmAiqdu5mRYgD3/Edpu2eMGA4Py
+ kj/WJ0M8+wpn3IuZsyCA/C4buvXn5gM=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-213-D8M1GCmLOKaMSbmHiD0tFw-1; Wed,
- 16 Dec 2026 15:42:57 +0000
-X-MC-Unique: D8M1GCmLOKaMSbmHiD0tFw-1
-X-Mimecast-MFC-AGG-ID: D8M1GCmLOKaMSbmHiD0tFw_1797435776
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-491-eb_XnDs0N-SIw0Ms87qlgg-1; Wed,
+ 16 Dec 2026 15:43:03 +0000
+X-MC-Unique: eb_XnDs0N-SIw0Ms87qlgg-1
+X-Mimecast-MFC-AGG-ID: eb_XnDs0N-SIw0Ms87qlgg_1797435782
 Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com
  (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 56BA319560BA; Wed, 16 Dec 2026 15:42:56 +0000 (UTC)
+ by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id E831D1965628; Wed, 16 Dec 2026 15:43:01 +0000 (UTC)
 Received: from berrange.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com
  [10.4.224.30])
  by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id D33731956086; Wed, 16 Dec 2026 15:42:54 +0000 (UTC)
+ id 6AB9A1956086; Wed, 16 Dec 2026 15:43:00 +0000 (UTC)
 From: =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>
 To: qemu-devel@nongnu.org
 Cc: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
@@ -54,9 +54,9 @@ Cc: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
  Yonggang Luo <luoyonggang@gmail.com>,
  =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>
-Subject: [PATCH v3 02/49] qom: define a TargetSpecific interface
-Date: Wed, 16 Dec 2026 15:42:02 +0000
-Message-ID: <20261216154249.1633998-3-berrange@redhat.com>
+Subject: [PATCH v3 05/49] hw/core: implement TYPE_ALIASED interface in machines
+Date: Wed, 16 Dec 2026 15:42:05 +0000
+Message-ID: <20261216154249.1633998-6-berrange@redhat.com>
 In-Reply-To: <20261216154249.1633998-1-berrange@redhat.com>
 References: <20261216154249.1633998-1-berrange@redhat.com>
 X-Archived-By: <archiver.kernel.org>
@@ -92,175 +92,33 @@ X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This can be used to declare a type as being target specific.
+Make the TYPE_MACHINE class implement the TYPE_ALIASED
+interface which will replace use of the 'alias' parameter
+in MachineClass. The current 'alias' records the user
+facing machine name, while 'aliases' in TYPE_ALIASED
+will report an internal type name alias.
 
-Implementing the interface just records the target metadata,
-applying the enforcement requires the object creation path to
-call 'target_specific_class_check()' to validate the system
-state.
-
-This approach is intended to allow classes to be unconditionally
-registered, which allows introspection at any time. The target
-specific enforcement is applied at runtime in the object
-creation codepaths that need to apply restrictions. This implies
-that QOM class names must be globally unique across all targets
-known to QEMU.
-
+Reviewed-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
 Signed-off-by: Daniel P. Berrangé <berrange@redhat.com>
 ---
- include/qom/object_interfaces.h | 75 +++++++++++++++++++++++++++++++++
- qom/object_interfaces.c         | 31 ++++++++++++++
- 2 files changed, 106 insertions(+)
+ hw/core/machine.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/include/qom/object_interfaces.h b/include/qom/object_interfaces.h
-index afd0fb93b2b..a2d1b3c72b9 100644
---- a/include/qom/object_interfaces.h
-+++ b/include/qom/object_interfaces.h
-@@ -16,6 +16,17 @@ DECLARE_CLASS_CHECKERS(UserCreatableClass, USER_CREATABLE,
- 
- typedef struct UserCreatable UserCreatable;
- 
-+#define TYPE_TARGET_SPECIFIC "target-specific"
-+
-+typedef struct TargetSpecificClass TargetSpecificClass;
-+DECLARE_CLASS_CHECKERS(TargetSpecificClass, TARGET_SPECIFIC,
-+                       TYPE_TARGET_SPECIFIC)
-+#define TARGET_SPECIFIC(obj) \
-+     INTERFACE_CHECK(TargetSpecific, (obj), \
-+                     TYPE_TARGET_SPECIFIC)
-+
-+typedef struct TargetSpecific TargetSpecific;
-+
- /**
-  * UserCreatableClass:
-  * @parent_class: the base class
-@@ -167,4 +178,68 @@ bool user_creatable_del(const char *id, Error **errp);
-  */
- void user_creatable_cleanup(void);
- 
-+/**
-+ * TargetSpecificClass:
-+ * @parent_class: the base class
-+ *
-+ * Interface for classes that want to declare they have target
-+ * specific restrictions. This is intended to allow classes to
-+ * be registered and introspected unconditionally, while
-+ * preventing creation of instances unless a compatible target
-+ * is selected.
-+ */
-+struct TargetSpecificClass {
-+    InterfaceClass parent_class;
-+
-+    /*
-+     * Leave as 0 to indicate no target specific creation restrictions,
-+     * or set to a bitmask of QEMU_ARCH_nnn constants to limit what
-+     * targets it can be created under.
-+     */
-+    uint64_t targets;
-+};
-+
-+
-+/**
-+ * target_specific_class_creatable:
-+ * @oc: the object class to check
-+ *
-+ * Determine whether @oc implements the TargetSpecific
-+ * interface and if so, whether its declared targets
-+ * allow creation in the current system state.
-+ *
-+ * If @oc does not implement the TargetSpecific interface
-+ * it is assumed there are no creation restrictions.
-+ *
-+ * If @oc implements the TargetSpecific interface but leaves
-+ * the 'targets' field as zero, it is assumed there are
-+ * no creation restrictions.
-+ *
-+ * If @oc implements the TargetSpecific interface and the
-+ * 'targets' field is non-zero, it is compared to
-+ * target_mask_selected() to determine if it is valid to
-+ * create an instance of @oc.
-+ *
-+ * Returns: true if it is valid to create an instance of @oc
-+ * in the current system state, false otherwise.
-+ */
-+bool target_specific_class_creatable(ObjectClass *oc);
-+
-+
-+/**
-+ * target_specific_class_check:
-+ * @oc: the object class to check
-+ * @errp: pointer to a NULL-initialized error object
-+ *
-+ * Check whether it is permitted to create an instance
-+ * of @oc in the current system target state.
-+ *
-+ * This validates @oc against target_specific_class_creatable
-+ * and sets @errp if it is not creatable.
-+ *
-+ * Returns: @oc if it is creatable, NULL otherwise with @errp set.
-+ */
-+ObjectClass *target_specific_class_check(ObjectClass *oc,
-+                                         Error **errp);
-+
- #endif
-diff --git a/qom/object_interfaces.c b/qom/object_interfaces.c
-index d83c12744b7..f523a55b93a 100644
---- a/qom/object_interfaces.c
-+++ b/qom/object_interfaces.c
-@@ -20,6 +20,7 @@
- #include "qapi/opts-visitor.h"
- #include "qemu/config-file.h"
- #include "qemu/keyval.h"
-+#include "qemu/target-info.h"
- #include "trace.h"
- 
- bool user_creatable_complete(UserCreatable *uc, Error **errp)
-@@ -280,6 +281,30 @@ void user_creatable_cleanup(void)
-     object_unparent(object_get_objects_root());
- }
- 
-+
-+bool target_specific_class_creatable(ObjectClass *oc)
-+{
-+    TargetSpecificClass *tsc =
-+        (TargetSpecificClass *)object_class_dynamic_cast(
-+            oc, TYPE_TARGET_SPECIFIC);
-+
-+    return !tsc || !tsc->targets || (tsc->targets & target_mask_selected());
-+}
-+
-+
-+ObjectClass *target_specific_class_check(ObjectClass *oc,
-+                                         Error **errp)
-+{
-+    if (!target_specific_class_creatable(oc)) {
-+        error_setg(errp, "Object '%s' not compatible with selected target",
-+                   object_class_get_name(oc));
-+        return NULL;
+diff --git a/hw/core/machine.c b/hw/core/machine.c
+index 8342a3bb94c..9075a2c9d5c 100644
+--- a/hw/core/machine.c
++++ b/hw/core/machine.c
+@@ -1797,6 +1797,10 @@ static const TypeInfo machine_info = {
+     .instance_size = sizeof(MachineState),
+     .instance_init = machine_initfn,
+     .instance_finalize = machine_finalize,
++    .interfaces = (const InterfaceInfo[]) {
++        { TYPE_ALIASED },
++        { }
 +    }
-+
-+    return oc;
-+}
-+
-+
- static void register_types(void)
- {
-     static const TypeInfo uc_interface_info = {
-@@ -287,8 +312,14 @@ static void register_types(void)
-         .parent        = TYPE_INTERFACE,
-         .class_size = sizeof(UserCreatableClass),
-     };
-+    static const TypeInfo ts_interface_info = {
-+        .name          = TYPE_TARGET_SPECIFIC,
-+        .parent        = TYPE_INTERFACE,
-+        .class_size = sizeof(TargetSpecificClass),
-+    };
+ };
  
-     type_register_static(&uc_interface_info);
-+    type_register_static(&ts_interface_info);
- }
- 
- type_init(register_types)
+ static void machine_register_types(void)
 -- 
 2.56.1
 
