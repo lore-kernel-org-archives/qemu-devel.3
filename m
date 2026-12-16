@@ -1,98 +1,121 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF6D3606A320
-	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 16:31:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5485606A320
+	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 16:32:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=unpredictable.fr header.i=@unpredictable.fr header.a=rsa-sha256 header.s=sig1 header.b=Yi5fispw
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NaI0QD/E;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=D04c+BiO
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdruB-0001Wa-Tz; Wed, 16 Dec 2026 11:31:07 -0500
+	id 1xdrux-00024c-GH; Wed, 16 Dec 2026 11:31:51 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mohamed@unpredictable.fr>)
- id 1xdrtU-0001K3-PK
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 11:30:22 -0500
-Received: from mr-2006j-snip6-11.eps.apple.com ([2a01:b747:3000:204::65]
- helo=outbound.mr.icloud.com)
+ (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xdrtv-0001Tq-Kx
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 11:30:52 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mohamed@unpredictable.fr>)
- id 1xdrtR-0008SC-JF
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 11:30:19 -0500
-Received: from outbound.mr.icloud.com (unknown [127.0.0.2])
- by p00-icloudmta-asmtp-us-west-2a-100-percent-11 (Postfix) with ESMTPS id
- A00DC180018A; Wed, 16 Dec 2026 16:30:14 +0000 (UTC)
-X-ICL-RepId: 01a27fb0-ac3a-77f8-8d51-f4bcec1baf15
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=unpredictable.fr;
- s=sig1; t=1797438616; x=1828974616;
- bh=/b6jt92tOlfBs5zXARnsY/OclSXSxMKt/hH6eKbOELE=;
- h=Content-Type:Mime-Version:Subject:From:Date:Message-Id:To:x-icloud-hme;
- b=Yi5fispwWp9vM5x8FCoj8jaMM1RucIR84WDgAPGKSC5Q0n9HWe1G9ZJCZOvpTsu/a/kepmYCPybFIF5EKMdLne4o47pgBL0E7uzk2eettVXPLOmjUb7/7Uh1C5ijJtb8eTG7vVZsoVmS/gdItQ+fDaEKYJWpW1T0rfTyzHownbnMhhcSY9P3cuRY9myjtdxSG0ZqNX6muAKk6V3AU3UTb4Yje3fDok4OlTuEhinZtBiq6oSF2+9LMuwUT1TSQMhzrr2CsUaDzfTstMuI95JbSTiUJReezWPb9FNUCCQRdUdiBjN4Acvqb9583P8AtfdcHG7Sz1F7nL9gQmVI+EIt6Q==
-mail-alias-created-date: 1752046281608
-Received: from smtpclient.apple (unknown [17.156.200.36])
- by p00-icloudmta-asmtp-us-west-2a-100-percent-11 (Postfix) with ESMTPSA id
- AB2931802BFD; Wed, 16 Dec 2026 16:30:11 +0000 (UTC)
-Content-Type: text/plain;
-	charset=us-ascii
+ (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xdrtk-0001UN-Cj
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 11:30:46 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1797438634;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=HoroC0Pac7THSzr4WYP8dLHek4/y8u1eIchPsTgCaoc=;
+ b=NaI0QD/E0oafa5SBKtZwCieSJYTmr/epjkN+4l9wuhDMV7C5bpcXsrohOxkKPW6AYArK+9
+ AD8OLxwHybLW8pIhp0iiLQsd706UO8RLhkAJxHZaOgobI9nMnbXuj17YLMjRcxHNghz74w
+ l/BH9VJEPKbc40iohl9Hb2vzwdyBuPo=
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-411-DbtFu9HPOYyZ2x_ZQD-TwA-1; Wed, 16 Dec 2026 16:30:32 +0000
+X-MC-Unique: DbtFu9HPOYyZ2x_ZQD-TwA-1
+X-Mimecast-MFC-AGG-ID: DbtFu9HPOYyZ2x_ZQD-TwA_1797438631
+Received: by mail-wr1-f72.google.com with SMTP id
+ ffacd0b85a97d-4915ba023d4so1603274f8f.0
+ for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 08:30:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=redhat.com; s=google; t=1797438631; x=1798043431; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=HoroC0Pac7THSzr4WYP8dLHek4/y8u1eIchPsTgCaoc=;
+ b=D04c+BiOAaWh0kL4q1vCrKWnAsBb6nRq5DbYoVu81dAyk5pAbsPKJtltXR2DEoG+7b
+ VytqTPVbp4Pd3f2cXVtCenbwRVkuWyi1ePtc+zAt9Hl8GlAEM6HrNdgznSKtSgNm1xZE
+ II+1xMylyB498QoA8bYdg3uezDumIkdUVqeT40r0J593nzytpP2ZxdliGgFufi6NsmJC
+ KUNe/WDgyv84FvlxLQBpzqEWVrpZ6z7CX2/7TJ9F0CJUpg/wUUsK9YhUEqAiPBkgOoMr
+ QDYZj2z00glhxau3FGI/NeG3DAPLGRQJBrGYbkdhWSTAM+ouSxVlTdT5FobkAmS9RPWk
+ GO9g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797438631; x=1798043431;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=HoroC0Pac7THSzr4WYP8dLHek4/y8u1eIchPsTgCaoc=;
+ b=TZU3JL+53Ez20bHZKSxhfrrqKhkRbGd2ycqDxc0JS+CO8jCFaZM3iQHlXWhCMGJKqF
+ lxFOlQNQplQBvxr9FJnHAII11YlvXSemID7mj4qlHykGH+uhAXBJ4YPqQv/EVRTc8J2v
+ gSrw2sVu8biP8E892nwoF+zUC8vuQO5/j2xGYWacRtfI8q3l1rNpjrokpdCSc+mepjnk
+ K14ckmuX2JGLLQ4m9ZuLZE6oSAVw6DNOVWGJpHY2XVVe5sxdFM02m3m3Jc8V5f19qGzp
+ hZn5wuzvohP0r6fZ9ZfZoy5DZoLu/VP1pWe6+rb/ZUqgVA00K7ahsix0+esNptd8tsx5
+ 4g9g==
+X-Forwarded-Encrypted: i=1;
+ AL+hErErmax9pTxAKUKf6059/Gk4aeaEfGFsc5QgyXP/VlsZFuLtR7e0ZXnJotw+cTRckNAyX5PZ0Gxn/Cts@nongnu.org
+X-Gm-Message-State: AB4q+uFWTwy19pyFn34o0a/CJkp2aICvS4qEYQTkxTfITbTY8FfBf/Jm
+ i6rataQA7igxZ4NeKFz7Brjzbva5nxjI4jvXGmyXgkdbwRr7mdRTz7M7mNg012Ir2FPU6du7LgA
+ XlwWFVfQf8lN4IU/fZFm5q6lSxxmb/RbZtwaFJfgRAs6woakLygN8Q6Pc
+X-Gm-Gg: AZFdTZeazUwr6pVdJXmpjvuLbYEbbyoykFLxA8sU83TdKu2LgcX8rhAF4dE970A9qXY
+ nJdT7O9XRkVN4OBf2fXdWdpTfLmgJE7HjG2NdnXNmlMm3MLpYFsMw3gRXdLEXfjx4j5erGt3itP
+ IsNV44/O7XxpD5En5RtsEzr6PB6rFTjj+NOj41a1nkdWFdERjIid+89AaANlQZcDXln1RjtMwN7
+ ePL6khW5EsArijvD2EvaJ+k8ABI5XbfSPhHdt0lbW6F6YPOwyWoMWCfFM91dcJEkbMg6uKOh8LE
+ hhVxX5yd0hviFFfP5mo0cpkNx9heNJOjnBPakrHaVr5nF2PQ4U7AzsT3OdL8DxELt9zqCJ2dPZg
+ k7+Vswn0blYq0wcAliMujlTvKvkw5x2IhttX4q5bn3yGW51n0JAYOG4sfMCs4c+twF52GvjoH1H
+ PWw+gLjfbGZV2WxzAOH013/c8cEpk=
+X-Received: by 2002:a05:6000:178d:b0:4e9:1c8b:bcd7 with SMTP id
+ ffacd0b85a97d-4ea55e1602dmr6650273f8f.0.1797438630900; 
+ Wed, 16 Dec 2026 08:30:30 -0800 (PST)
+X-Received: by 2002:a05:6000:178d:b0:4e9:1c8b:bcd7 with SMTP id
+ ffacd0b85a97d-4ea55e1602dmr6650106f8f.0.1797438629702; 
+ Wed, 16 Dec 2026 08:30:29 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9?
+ ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4ea5c327ac1sm7089890f8f.36.2026.12.16.08.30.28
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Wed, 16 Dec 2026 08:30:29 -0800 (PST)
+Message-ID: <90f76815-2a63-471e-9844-9e26d797b065@redhat.com>
+Date: Wed, 16 Dec 2026 17:30:27 +0100
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.300.60.1.1\))
-Subject: Re: [PATCH v3 13/31] hw/arm/mpam: Implement CPOR cache portion
- partitioning
-From: Mohamed Mediouni <mohamed@unpredictable.fr>
-In-Reply-To: <20261216072917.1129052-14-ruanjinjie@huawei.com>
-Date: Wed, 16 Dec 2026 17:30:01 +0100
-Cc: peter.maydell@linaro.org, pierrick.bouvier@oss.qualcomm.com,
- mst@redhat.com, imammedo@redhat.com, anisinha@redhat.com,
- pbonzini@redhat.com, jonathan.cameron@oss.qualcomm.com, armbru@redhat.com,
- michael.roth@amd.com, eblake@redhat.com, farosas@suse.de,
- lvivier@redhat.com, qemu-arm@nongnu.org, qemu-devel@nongnu.org,
- fustini@kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <951D788D-925F-4F2F-B8E2-534EA8A4E606@unpredictable.fr>
-References: <20261216072917.1129052-1-ruanjinjie@huawei.com>
- <20261216072917.1129052-14-ruanjinjie@huawei.com>
-To: Jinjie Ruan <ruanjinjie@huawei.com>
-X-Mailer: Apple Mail (2.3901.300.60.1.1)
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2NSBTYWx0ZWRfX5uWOjfLFfblB
- HyyF1Qa4zhIo6i23GGco5do9EMJOhuAyAalY6ojY2AxvW9z1GKrroZzkWhrRFjz7GKittuheByV
- nqEENuJKuiqq1kDUS+9/i+rh7R/K2sA=
-X-Proofpoint-ORIG-GUID: CqTvb-znJWQW-JfXQu7isGoDb6nB32Iy
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2NSBTYWx0ZWRfX8aKjwyKnvroC
- NVAKQJWRitseYfquSUjn7Ty+yvieBRurQ/CnUBp4DaszGYiZWSHKbs+jxme2SRXrVTK1TLdxBVl
- gDXrb7UTmc1Gi7lv359wZbe+yyPmPmycXzr4UhLDRvV/DRONVXfKW/NtGkV0MGiBjAcRoFxr0VR
- UEX6szw/487zja0UaRHKyzV+L9/MmzE6FQ1S/leVIOm7UgdnvnrrUQFYKn9ktPoe7E7e/huTuxG
- GuOwujqtg2KueESpZZVq//DtJmGtqA3jraUXLavQzxB7k9ALmoDhX3eI3vrkM9ZTKaltXt2+lfq
- Gsk8+PmzvnpvIjQ7Rh3K09ZP8ZfN6qShClH3gy88LyPQujtqMU4B4F/6rjrKjw=
-X-Proofpoint-GUID: CqTvb-znJWQW-JfXQu7isGoDb6nB32Iy
-X-Authority-Info-Out: v=2.4 cv=W/KtxhWk c=1 sm=1 tr=0 ts=6b22bc97
- cx=c_apl:c_pps:t_out a=9mRn2PO/+PIrVdEbaIuMPg==:117
- a=9mRn2PO/+PIrVdEbaIuMPg==:17 a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=wbbCu9YnSpm8ZdSLOl1R:22 a=xjfidZ8fO6b9a0a6N_f6:22
- a=i0EeH86SAAAA:8 a=EUspDBNiAAAA:8 a=KKAkSRfTAAAA:8 a=KJAJtPRB8eDXJ1PQeE4A:9
- a=CjuIK1q_8ugA:10 a=cvBusfyB2V15izCimMoJ:22
-X-JNJ: AAAAAAABgn/696s+HjRQZZPojBdwf5o0NlsQbkxe/ySQ1H0sI3spUyLiYUeoLvArpx7sEY
- Vr1ZgAebxkPrQID7dQ64vH0W16SwMBUTpnKmO5eHqjeB5HPUPWfGSTVxQSYtIgmVi8EO4E
- LVsT6YpBHHWfBkP4vLqPk7JVcwAD35NrtT58KFFnrPYg0DYv2UKxqzx9E/0HZK2lk/XNWr
- FvT5yMrTx4nK4Ra947v/PLC6YaMaJDo8bAweq/76QiqYb6LcSuESPgF9Wqk2iwJMkokdfz
- qGzvC+OxNR6lkA0ynGEeEKB6tDV9wEEymxQcV7WZiqkc8xFgnzTQ9z7zW4LPcvqhoxYXr/
- 2A3yALm+KETyP25wj8171x4u3onyybKW5zAiz7Kup5nBsihxCBHrQilcOix0mqfAhSuTip
- ipPyH58Mb/QlYVmh2uRnGqfAc5WYvjEJamM2Hd9B525aLxUeadF89Kn3XoW6TdycxApnUd
- Nxjcso1iHKQsGh1OUUbQ6sLJROUIqKD141oJCHAyBWj0FogXNiwVqV7mqi7t6V44E/ABEM
- L2Cc2DfgxpUV76Vb7Th3SFC/CMLGXZchRtc5UcBX0+j+YSApNsgupiI1lgY3m4CFxXZoSv
- khkeqSJ446ck8jQC4oaNER8kmG4AeUb4rVoXBKX0JogJdvBiE4q0Dcd1v0LrQCyFtvn9M6
- gqQBn5fx/xUcZpW8E1q98+v2knyqlc/O30KufRyTzObLoYe5BqrAlp9nEiIzdz3SHPb+wV
- dXo7KdkMYdM31K3yRrTWiB51fFAy9pgSy68TbviYItS/M0Ci5M/J2oz8vBGMMXLhOZLBfl
- G3PNCCc0RVErWcMXHECDjW+JLsEAU3Y2BoR7dxnXjw1HWbI7loZIitTCPwhMcTdit7NyZZ
- g0iq7s1qk7asGEvl4ADOAvibps4N8zEHDgx7Dpaa9INTI=
-Received-SPF: pass client-ip=2a01:b747:3000:204::65;
- envelope-from=mohamed@unpredictable.fr; helo=outbound.mr.icloud.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v5 04/21] target/arm: expose all ID register fields as
+ properties
+To: Khushit Shah <khushit.shah@nutanix.com>, qemu-devel@nongnu.org,
+ qemu-arm@nongnu.org, peter.maydell@linaro.org, eric.auger@redhat.com
+Cc: eric.auger.pro@gmail.com, richard.henderson@linaro.org,
+ pbonzini@redhat.com, philmd@oss.qualcomm.com, armbru@redhat.com,
+ eblake@redhat.com, zhao1.liu@intel.com, cohuck@redhat.com,
+ skolothumtho@nvidia.com, mbawa@redhat.com, shaju.abraham@nutanix.com,
+ jsnow@redhat.com, crosa@redhat.com, kvm@vger.kernel.org
+References: <20261208153936.1773531-1-khushit.shah@nutanix.com>
+ <20261208153936.1773531-5-khushit.shah@nutanix.com>
+Content-Language: en-US
+From: Eric Auger <eauger@redhat.com>
+In-Reply-To: <20261208153936.1773531-5-khushit.shah@nutanix.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=eauger@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -40
+X-Spam_score: -4.1
+X-Spam_bar: ----
+X-Spam_report: (-4.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.289,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -104,200 +127,94 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-
-> On 16. Dec 2026, at 08:28, Jinjie Ruan <ruanjinjie@huawei.com> wrote:
->=20
-> From: Jonathan Cameron <Jonathan.Cameron@huawei.com>
->=20
-> Implement the cache-portion partitioning control: MPAMF_CPOR_IDR
-> reports the CPBM width and the cache subtype advertises HAS_CPOR_PART,
-> so software can program the portion bitmap per internal PARTID.  CPBM
-> writes are masked to the implemented width, CPBM reads beyond that
-> width are rejected, and an MSC without CPOR support ignores the
-> accesses.
->=20
-> Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
-> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-> Tested-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Reviewed-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
-
+Hi Khushit,
+On 12/8/26 4:39 PM, Khushit Shah wrote:
+> Upcoming named CPU model infra will require exposing all the field
+> properties.
+> 
+> Furthermore, this exposes the host values of all the ID register fields
+> to the management stack, which can use them to infer migration
+> compatibility constraints between different hosts.
+> 
+> All non-writable fields properties values cannot currently change from
+> the host values as otherwise the KVM writeback will fail.
+> 
+> Handling of fields which help in constructing vCPU init flags follows
+> this commit.
+> 
+> Signed-off-by: Khushit Shah <khushit.shah@nutanix.com>
 > ---
-> v2:
-> - Set the author to Jonathan Cameron, as the patch is split and
->  reworked from his RFC.
-> ---
-> hw/arm/mpam.c | 83 +++++++++++++++++++++++++++++++++++++++++++++++++++
-> 1 file changed, 83 insertions(+)
->=20
-> diff --git a/hw/arm/mpam.c b/hw/arm/mpam.c
-> index 2fa59a209a..b795f3ba79 100644
-> --- a/hw/arm/mpam.c
-> +++ b/hw/arm/mpam.c
-> @@ -266,6 +266,27 @@ typedef struct MPAMMSCState {
->     uint8_t num_ris;
-> } MPAMMSCState;
->=20
-> +/*
-> + * ID narrowing may be in effect.  If it is there is an indirection
-> + * table per RIS mapping from part_sel to the internal ID. To make =
-things
-> + * more complex, the Partition selection register can directly =
-address
-> + * internal IDs. That works for everything other than the ID map =
-itself.
-> + * This function pulls the right internal ID out of this complexity
-> + * for use in accessing the per_nrw_id structures.
-> + */
-> +static uint32_t mpam_get_nrw_id(MPAMMSCState *s)
-> +{
-> +    Mpamf *mpamf =3D &s->mpamf[s->ris];
+>  target/arm/cpu64.c | 25 ++-----------------------
+>  1 file changed, 2 insertions(+), 23 deletions(-)
+> 
+> diff --git a/target/arm/cpu64.c b/target/arm/cpu64.c
+> index ba616fe654..245a313e18 100644
+> --- a/target/arm/cpu64.c
+> +++ b/target/arm/cpu64.c
+> @@ -1052,10 +1052,6 @@ static void get_sysreg_prop(Object *obj, Visitor *v,
+>   *
+>   * @obj: CPU object
+>   * @reg: Description of the sysreg
+> - *
+> - * Always check the consistency between writable_mask and register
+> - * fields description: if a field is writable make sure all its bits
+> - * are writable. Also make sure only named fields are writable.
+>   */
+>  static int
+>  aarch64_add_one_idreg_properties(Object *obj, ARM64SysReg *reg)
+> @@ -1080,18 +1076,6 @@ aarch64_add_one_idreg_properties(Object *obj, ARM64SysReg *reg)
+>              continue;
+>          }
+>  
+> -        if (field_writable_mask &&
+> -            field_writable_mask != MAKE_64BIT_MASK(0, length)) {
+> -            /* only a part of the field is writable, this should never happen */
+> -            error_report("field %s is not fully writable! (0x%"PRIx64")",
+> -                         field->name, field_writable_mask);
+> -        }
+> -        map = map & ~field_mask;
+> -
+> -        if (!field_writable_mask) {
+> -            continue;
+> -        }
+> -
+>          if (field->index == REVIDR_EL1_IDX || field->index == AIDR_EL1_IDX) {
+>              g_assert(field->length == 64);
+>              prop_name = g_strdup_printf("SYSREG_%s", reg->name);
+> @@ -1105,10 +1089,7 @@ aarch64_add_one_idreg_properties(Object *obj, ARM64SysReg *reg)
+>          g_free(prop_name);
+>          nb_sysreg_props++;
+>      }
+> -    if (map) {
+> -        error_report("%s has writable bits which do not match "
+> -                     "any named field! (0x%" PRIx64")", reg->name, map);
+> -    }
 > +
-> +    if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_PARTID_NRW)) {
-> +        return s->part_sel;
-> +    }
-> +    if (s->internal_part_sel) {
-> +        return s->part_sel;
-> +    }
-> +    return mpamf->cfg_intpartid[s->part_sel];
-> +}
-> +
-> typedef struct MPAMMSCMemState {
->     MPAMMSCState parent;
-> } MPAMMSCMemState;
-> @@ -301,6 +322,7 @@ static uint64_t mpam_msc_read_reg(void *opaque, =
-hwaddr offset, unsigned size)
-> {
->     MPAMMSCState *s =3D MPAM_MSC_DEVICE(opaque);
->     Mpamf *mpamf =3D &s->mpamf[s->ris];
-> +    uint32_t nrw_part_sel =3D mpam_get_nrw_id(s);
->=20
->     switch (offset) {
->     case A_MPAMF_IDR:
-> @@ -315,6 +337,13 @@ static uint64_t mpam_msc_read_reg(void *opaque, =
-hwaddr offset, unsigned size)
->         return mpamf->iidr;
->     case A_MPAMF_AIDR:
->         return mpamf->aidr;
-> +    case A_MPAMF_CPOR_IDR:
-> +        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_CPOR_PART)) {
-> +            qemu_log_mask(LOG_UNIMP,
-> +                "MPAM: Unexpected read of CPOR_IDR with no CPOR =
-support\n");
-> +            return 0;
-> +        }
-> +        return mpamf->cpor_idr;
->     case A_MPAMF_PARTID_NRW_IDR: {
->         return mpamf->partid_nrw_idr;
->     }
-> @@ -339,6 +368,26 @@ static uint64_t mpam_msc_read_reg(void *opaque, =
-hwaddr offset, unsigned size)
->         return mpamf->mbwumon_idr;
->     case A_MPAMCFG_PART_SEL:
->         return mpamf->cfg_part_sel;
-> +    case A_MPAMCFG_CPBM0...
-> +        (A_MPAMCFG_CPBM0 + (MPAM_CPBM_WORDS - 1) * 4):
-> +    {
-> +        uint32_t cpbm_wd =3D FIELD_EX32(mpamf->cpor_idr, =
-MPAMF_CPOR_IDR, CPBM_WD);
-> +        uint32_t array_offset =3D (offset - A_MPAMCFG_CPBM0) / =
-sizeof(uint32_t);
-> +
-> +        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_CPOR_PART)) {
-> +            qemu_log_mask(LOG_UNIMP,
-> +                "MPAM: Unexpected read of CPBM with no CPOR =
-support\n");
-> +            return 0;
-> +        }
-> +
-> +        if (array_offset * MPAM_PBM_WORD_BITS >=3D cpbm_wd) {
-> +            qemu_log_mask(LOG_GUEST_ERROR,
-> +                          "MPAM: CPBM%d out of range (CPBM_WD %u)\n",
-> +                          array_offset, cpbm_wd);
-> +            return 0;
-> +        }
-> +        return =
-mpamf->per_nrw_id[nrw_part_sel].cfg_cpbm[array_offset];
-> +    }
->     default:
->         qemu_log_mask(LOG_UNIMP, "MPAM: Unexpected read of %lx\n", =
-offset);
->         return 0x0;
-> @@ -350,6 +399,7 @@ static void mpam_msc_write_reg(void *opaque, =
-hwaddr offset, uint64_t value,
-> {
->     MPAMMSCState *s =3D MPAM_MSC_DEVICE(opaque);
->     Mpamf *mpamf =3D &s->mpamf[s->ris];
-> +    uint32_t nrw_part_sel =3D mpam_get_nrw_id(s);
->=20
->     switch (offset) {
->     case A_MPAMCFG_PART_SEL: {
-> @@ -382,6 +432,30 @@ static void mpam_msc_write_reg(void *opaque, =
-hwaddr offset, uint64_t value,
->         mpamf->cfg_part_sel =3D value & MPAMCFG_PART_SEL_WRITE_MASK;
->         return;
->     }
-> +    case A_MPAMCFG_CPBM0...
-> +        (A_MPAMCFG_CPBM0 + (MPAM_CPBM_WORDS - 1) * 4):
-> +    {
-> +        uint32_t cpbm_wd =3D FIELD_EX32(mpamf->cpor_idr, =
-MPAMF_CPOR_IDR, CPBM_WD);
-> +        uint32_t array_offset =3D (offset - A_MPAMCFG_CPBM0) / =
-sizeof(uint32_t);
-> +        uint32_t bit =3D array_offset * MPAM_PBM_WORD_BITS;
-> +        uint32_t mask;
-> +
-> +        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_CPOR_PART)) {
-> +            qemu_log_mask(LOG_UNIMP,
-> +                          "MPAM: Unexpected write to CPBM when =
-!HAS_CPOR_PART\n");
-> +            return;
-> +        }
-> +
-> +        if (bit >=3D cpbm_wd) {
-> +            qemu_log_mask(LOG_GUEST_ERROR,
-> +                          "MPAM: CPBM%d out of range (CPBM_WD %u)\n",
-> +                          array_offset, cpbm_wd);
-> +            return;
-> +        }
-> +        mask =3D (uint32_t)MAKE_64BIT_MASK(0, cpbm_wd - bit);
-> +        mpamf->per_nrw_id[nrw_part_sel].cfg_cpbm[array_offset] =3D =
-value & mask;
-> +        return;
-> +    }
->     default:
->         qemu_log_mask(LOG_UNIMP,
->                       "MPAM: Write to unexpected register Addr %lx =
-Value=3D%lx\n",
-> @@ -535,6 +609,15 @@ static void mpam_msc_cache_realize(DeviceState =
-*dev, Error **errp)
->     }
->=20
->     mpamf_init_common(s, s->num_ris > 1);
-> +
-> +    for (int i =3D 0; i < s->num_ris; i++) {
-> +        Mpamf *mpamf =3D &s->mpamf[i];
-> +
-> +        mpamf->idr =3D FIELD_DP64(mpamf->idr, MPAMF_IDR, =
-HAS_CPOR_PART, 1);
-> +
-> +        mpamf->cpor_idr =3D FIELD_DP32(mpamf->cpor_idr, =
-MPAMF_CPOR_IDR, CPBM_WD,
-> +                                     MPAM_CACHE_PART);
-> +    }
->     mpam_msc_state_init(s);
-> }
->=20
-> --=20
-> 2.34.1
->=20
->=20
+>      trace_nb_sysreg_props(reg->name, nb_sysreg_props);
+>      return 0;
+>  }
+> @@ -1126,9 +1107,7 @@ static void aarch64_add_idreg_properties(Object *obj)
+>      for (int i = 0; i < NUM_ID_IDX; i++) {
+>          ARM64SysReg *sysregdesc = &arm64_id_regs[i];
+>  
+> -        if (sysregdesc->writable_mask) {
+> -            aarch64_add_one_idreg_properties(obj, sysregdesc);
+> -        }
+> +        aarch64_add_one_idreg_properties(obj, sysregdesc);
+I already commented on that.  Nothing prevents you from having named vcpu models exposing all id reg fields while host model only exposes writable ones (advertised by the writable bitmasl). If my understanding is correct here you also modify the behavior of host model which is unexpected in this series. Please comment on the prereq series to raise the discussion there. It does not belong to this series.
+
+Thanks
+
+Eric>      }
+>  }
+>  #endif
 
 
