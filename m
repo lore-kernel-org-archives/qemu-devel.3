@@ -1,96 +1,96 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 787B2606A31D
-	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 18:01:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17B16606A331
+	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 18:06:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FaFbAQrr
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XasPfMmc
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdtJs-0005h5-GC; Wed, 16 Dec 2026 13:01:40 -0500
+	id 1xdtNp-0008G5-9g; Wed, 16 Dec 2026 13:05:45 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <luoyonggang@gmail.com>)
- id 1xdtJR-0004vD-Kd
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 13:01:15 -0500
-Received: from mail-ed1-x52c.google.com ([2a00:1450:4864:20::52c])
+ id 1xdtNl-0008Fk-JT
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 13:05:42 -0500
+Received: from mail-ej1-x62b.google.com ([2a00:1450:4864:20::62b])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <luoyonggang@gmail.com>)
- id 1xdtJP-0007D8-Mo
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 13:01:13 -0500
-Received: by mail-ed1-x52c.google.com with SMTP id
- 4fb4d7f45d1cf-6c9883dbd62so1471452a12.0
- for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 10:01:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797444069; cv=none;
+ id 1xdtNj-0003qk-CP
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 13:05:41 -0500
+Received: by mail-ej1-x62b.google.com with SMTP id
+ a640c23a62f3a-c530a7692bcso333865666b.2
+ for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 10:05:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797444337; cv=none;
  d=google.com; s=arc-20260327;
- b=OnOSfwY8ggWCVHEM99kbsp3wzK99fQEmVxAEqks9THsMs9tyNL8NVcsCK9TC6N1sW2
- pCURbQdCAJMBov4dfU+DeyU9SZ3F/q03I2utsLdfKNzHrpKHIq0kNP1/gLuog+vpPBqf
- /Y8nEMPrgv5iaPg4x6glzpnz55+xARmJfUkg+OQQcULg7yk1noYoYPzJEp/ieNB9e/yy
- k+PNTRMtiQQ346oDASmW2VENxRRLmrJTcXuM559cwt2LZLOgpMTjwPooBXJ3s+TWzUNZ
- Q4zoLu5Bsr+GuG3/i077cjd8gcBu98MJl3joo7Vip7ML6pGmOAahFPEZSyzJqgtzu0jm
- EwiQ==
+ b=d8H3kw+gDKC7dcJUAQvS4yRl0CoqUXvD3GuU+3Si1ZHqqs7C2q8nnYtI+h3VG6NPWI
+ fvkPM2vqs3WFDSG/60vvmdOCbdX+Y0ZDQY/jk4YG0sUN+NlMvuEfmwBd1fOeFeN6r0LI
+ B7nPVKMiRTx5NhyFnfULRCHw2onD/LRzYCfBBV2W8gcqH75zRDOYUm0udP9xi8WD2EyT
+ 13QULrxFkjQxo3r5gWvD+X45DBlAYTc/VqBemtvz5DcFe3nqAtUN6YmnXtF0ZXTxTb9q
+ KpCoZ0ClUGAfE5gC9M+rD/faZXunC0nYooSiTKIyi7SHiuwo4umyCETa70PeJhdN6lC2
+ 0udQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=content-transfer-encoding:cc:to:subject:message-id:date:from
  :reply-to:in-reply-to:references:mime-version:dkim-signature;
- bh=oIfckKyZX4HhKor3gBUHcnW0i0l54+xhKuGA1Uj0A6M=;
+ bh=aNrg3CfjrxvZmtMmGTOyghyt4jB0j4WjCrK+4zpX7mA=;
  fh=ZD7XTb2IL552RlSZEYIxsEpG8ZPDeqv5hUTassm9hj8=;
- b=gWWwEkhOBPifo13o7HLWcMf0WQ/gDCuoAa2VaUN/Hxdx38ycbDdDi8RulT/rtSzrJR
- CEkEqWtHbhCF/R4+dcy7bPL9vRKLDCvbO39fjRkocYOmUZAUPCfCWUU3wL3Wv35UPlWu
- 8uab/b3z7caXlMdKYX/eDM2uWG2o+t48RwaKa+A3Zl3JNMWvRTYqoZpksLbkp7K5lxCR
- DTKo/4i1yfgZiFc4PvNjbwp4BYpipRmoszPbsOrLZZXhF6qX4v8j2wYMinsD0VYVikmh
- 4jbAEkqDDCTfBPgypte6scZM1SAjLVxfxtQCqYuh1yYEUt8/eQEKtvKHI/AIt5h70ARR
- ZBeQ==; darn=nongnu.org
+ b=TJRWsKAkMvkBdcSkFWtrCU1tgJb8tKOHTQpzp+dikjnh2AAsPMCrgft1lfqtIXqqkz
+ jLTgbbIc0T+zK5zDX0miH1CUKxFB8/f0hBHYScFbTz6gtglhg/u6fLnyd2XSENIuzPma
+ 5aiEWwWrQyBO2YQ6sWuEcj0LFT+Wb/dXYxKYm/Ie79o4ope/kKJnKO5JnY0Yub7nCwwu
+ nkXRlmy/UhtyciM8jfrhbnw6ZtcWDX9XwU9l+V7ezcgccDcII1SIWjS0PKRdLg/2Th5z
+ yGS462Akrfz0Zsd+SGhaAnrkdnRL24qotzD1jc9znZjf9641S2DAXn8Yx733iAPMSUJf
+ e/Vw==; darn=nongnu.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797444069; x=1798048869; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797444337; x=1798049137; darn=nongnu.org;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:reply-to:in-reply-to:references:mime-version:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=oIfckKyZX4HhKor3gBUHcnW0i0l54+xhKuGA1Uj0A6M=;
- b=FaFbAQrrUoHwGUaVTln0Sk1omLo3Y0qqvtkF3zsvzF41JDOty9ki92cdlGBu/qWgjl
- batQ7tn/R9qQdkcAvfeB/OqEvwpnJRpGwJDNbD9kTBLlE8J+PLDe+NrYMU7/Ml8Jv7Vb
- soUxA3m2umaoQO+W9c3TjvDDENLzD4QjZE5FzJh5BkoasJ6RtkVTA23UhlHMKlRyCqJ2
- g9HKmogSire/U2GyqbTDB5zaHVE/Nv4WdWze81s5OGnB0Fi/FE6nKdLzyO/ygrrxd8rE
- KiSdbHmCYru9CyWrmMWhQpLwgW71gWop8fEzckY2HPSL9zkKxNRda+btiFOwJ9tSXAjD
- p4zg==
+ bh=aNrg3CfjrxvZmtMmGTOyghyt4jB0j4WjCrK+4zpX7mA=;
+ b=XasPfMmcbpu1S6oNeEleyK5xhUKQvHmf7oPhHdGLWIH5M26/SCJo19qDJflq4dIGa3
+ nQAvetodkXK2nMqu9jvwyu7h+j8lvEkdvU7zS5g26nosiaEgIZAtCP9AjpU9s1x4UodV
+ DbcM+68ZHuX4avD0sI5SUrEhYj1tgEx25YHAxYSZ1tIaEY4kE6nUeJ4j73sW/zZvl9MM
+ ZqxhTOQYrOuab4zZmlB4xYMmqc044B4pJ3FgH5sBE0CzSsE9FeuAKTP9hr55mG65kS8G
+ HYpd7Xf6qBsNGso+obHPMkVX09kInuwwIfknkfmwzAEk54XHCjLrqeKPwUpbaT/lkN2K
+ TudQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797444069; x=1798048869;
+ d=1e100.net; s=20260707; t=1797444337; x=1798049137;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:reply-to:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=oIfckKyZX4HhKor3gBUHcnW0i0l54+xhKuGA1Uj0A6M=;
- b=NPBfeEhf+9EJ1CNSe51T7fifER3XkyUMMX+p0n8XXuVII9hwt/o2MnEl9fXBtM6cmx
- qIH9IrjrAzqzIjIMpCzRVaIZqcH8pLHZoPQMo3tPsJhS/k6Z0asg3ufD84fEmjh7MMZZ
- UMO2EZ7vWnutclje0oMm2Pgv9pHog6auyEkL/BKDwHNDGfN10NTbzYWrHEv1e91KvlgM
- BxmxQvWyIsk3nSHo1Ro8ysky5ZF9ybdnpYfCXGjzVOSP4/meOEJ7kl6cgQPTkFpTIynQ
- Q1HfV0KI1WtYEu8oeXvN7aXDEbd7yxrra1G9bkZIIrmX+z7OlyUZk4uPdGQ2haV0B5As
- CKIA==
-X-Gm-Message-State: AB4q+uHaBGkFr7Ykwe1yaa3xHCRm8A1Sg3I1Vu9VUDqcFBzo1lRQNbua
- SjQiPaIHGekAatwHIigm3JOK+dF5rBxulERe24iVNm8FMh0WJXHkdU5fYKDwfktma15bQZL7dIw
- V1nyw4zY4D+8kfZPHyP39cb25361z4PA=
-X-Gm-Gg: AZFdTZeGG83mqgZ1WbeaL3UB+u0pwZRl8E50euFRQM/dIYZ5zjelqcwI9aXm5XQYJzo
- cMpetL/Ambzj2yJqtoWCbokwk+iHhF6EidlXPtaazHGMmgQfE7JNgd1xzK/7YJC0gd0AT0BfoM1
- 4Rcfh/C6YskvWIbcoUFFTh6MvWNA5fL4GE23c9J4gtjxfvhEQR2pzg+CEvIZ1PdIVdWOb2Ds+cy
- hH1aHYk26COpjZK0HsOaSGCRR/+q8ZBuxvNlhFE1lcPDNGlu2m5931pB+dvxEYSzGkG+WMugECx
- H314SRB7SlqkzXUFH6mxS/4OPgqGGaRHgzuHO/7sOnRN39t3rnmIaRBFCSHCHED544/IXe25816
- tINh0Z+4CVTLlgq78iay+Ec81So+DP3oQENkYhh6yJGwH6C+kB3MFCYpPQA==
-X-Received: by 2002:a05:6402:ce48:20b0:6c7:3fa0:80f7 with SMTP id
- 4fb4d7f45d1cf-6c932f315f3mr1950787a12.37.1797444068196; Wed, 16 Dec 2026
- 10:01:08 -0800 (PST)
+ bh=aNrg3CfjrxvZmtMmGTOyghyt4jB0j4WjCrK+4zpX7mA=;
+ b=RB7VijlXQg4KTR4/CV5DbrauFE/uOF8+0cpT8VfSQq5Qcy15V9pgQ+ct4YN/HFymzM
+ dy+l9mtdjx585ivcX6RsayCj5hpzgIm2a/REldr5je5O31jnVSDUM6R4dSggKWyQX1RZ
+ TAh29CeBX8XfQIbe4iJ08V/1pHmNmUNeyh1Zyuee6EB6Br0CZwfwsaIDjPhjcdVTp+3Q
+ xKKc5nRx8qa+Keh+TPkczib54D+MlrPUwIM2AHG9KozDdFveB1UQRNwah90Scm7o4oDs
+ q8fEHUmyYltVLyfQtFDptg5sDhDeW/GuY5YqVIaQmSRFqWGksQecG7NDlvLrD9PeIR83
+ jK3A==
+X-Gm-Message-State: AB4q+uGAm49UfyxLmqhASB4o8tQssviuGL/T9t1+y0yPJXPlrlCudInR
+ IPj7RMvgSTHn7PzE2zXPXJ1JXF8cWL5/oMNYo6SdroJFsB50S0BYiqHVy57ECbbTHRvzvbugwSZ
+ O26y4eij2/3JZv7u2QAajTuiBcRdmNQ8=
+X-Gm-Gg: AZFdTZdhy89tj36lT3GDGLSXfV6LaQu50sSlVz4GgRRroeQlgY9v4PmYHBiG2O/JBqV
+ l8yO0b0qEgB2qGV4S4yoQ5/vVlmA1d6MjBfU1k077yaUwgHlhXJgho5ahAE/tI8HrxiPP+PhPPJ
+ K8CVFuweASNVjog9TpG7mZdguHr20krGB3WBQKlOCSP3l91w6KI4JNUsg7VemiOlvcHCUE3bzBg
+ tKr/uNsvXZUnflaQv4XN5dkzPl+5tatMRBah6AJJikUMM06VC5m9DmVrYoQAAI2Rlt7Z6f2bq86
+ dmE1npRE9YpGF2sxJbWn/kvRN6LF2gi4/eYTkCFxNFnUSNGtl5AHVCJ3k+r9a+6YvEwZDN9hOkY
+ eByltvXHNBKehWvBLRShTkto32gV3XCvZeuuo33UsXXWqwEL+lRVxkbzWUw==
+X-Received: by 2002:a17:907:1611:b0:c56:9465:ea0d with SMTP id
+ a640c23a62f3a-c569465eac8mr35263066b.4.1797444336707; Wed, 16 Dec 2026
+ 10:05:36 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 References: <20261216154249.1633998-1-berrange@redhat.com>
- <20261216154249.1633998-48-berrange@redhat.com>
-In-Reply-To: <20261216154249.1633998-48-berrange@redhat.com>
+ <20261216154249.1633998-50-berrange@redhat.com>
+In-Reply-To: <20261216154249.1633998-50-berrange@redhat.com>
 From: Yonggang Luo <luoyonggang@gmail.com>
-Date: Thu, 17 Dec 2026 02:00:54 +0800
-X-Gm-Features: Aa3M54pnc7hM-YKJI1TODan1c1RPIoC2NsMI-qeSr5kdnnz8BsYRAmcNRbZE2Qg
-Message-ID: <CAE2XoE-y-CHkbDsdOs_SKpma8iT8MFcnh80T8OX6CT5mEUyHwg@mail.gmail.com>
-Subject: Re: [PATCH v3 47/49] hw/pci: unconditionally expose the 'loadparm'
- property
+Date: Thu, 17 Dec 2026 02:05:22 +0800
+X-Gm-Features: Aa3M54p4JOWTTVeFFl_jx0rFrr8PvE0widFtbXfx0-NK9nReizuq-iuZO9Lc4EY
+Message-ID: <CAE2XoE_hMqOYE3uBZ6z140k+oLaf6bFA34yJUR3k+vft2ySsHA@mail.gmail.com>
+Subject: Re: [PATCH v3 49/49] hw/virtio/virtio-mem: unconditionally expose
+ 'unplugged-inaccessible'
 To: =?UTF-8?Q?Daniel_P=2E_Berrang=C3=A9?= <berrange@redhat.com>
 Cc: qemu-devel@nongnu.org, 
  Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
@@ -98,8 +98,8 @@ Cc: qemu-devel@nongnu.org,
  =?UTF-8?Q?Philippe_Mathieu=2DDaud=C3=A9?= <philmd@oss.qualcomm.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2a00:1450:4864:20::52c;
- envelope-from=luoyonggang@gmail.com; helo=mail-ed1-x52c.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::62b;
+ envelope-from=luoyonggang@gmail.com; helo=mail-ej1-x62b.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -130,8 +130,6 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 On Wed, Dec 16, 2026 at 11:44=E2=80=AFPM Daniel P. Berrang=C3=A9 <berrange@=
 redhat.com> wrote:
 >
-> From: Yonggang Luo <luoyonggang@gmail.com>
->
 > With the multi-target work, the goal is to move to a single
 > unified QOM tree that applies universally across all targets.
 > This complements the migration away from instance level
@@ -145,81 +143,161 @@ redhat.com> wrote:
 > subclasses are used for specialized use cases that need a
 > distinct impl for some targets.
 >
-> It is harmless to have the 'loadparm' property registered
-> unconditionally so take the simple option.
+> It is harmless to have the 'unplugged-inaccessible' property
+> registered unconditionally so take the simple option.
 >
 > Signed-off-by: Yonggang Luo <luoyonggang@gmail.com>
-> [DB: check load param support on the machine instead
->      of using 'target_s390x()']
+> [DB: check virtio-mem legacy support on the machine instead
+>      of using 'target_i386()']
 > Signed-off-by: Daniel P. Berrang=C3=A9 <berrange@redhat.com>
 > ---
->  hw/pci/pci.c | 19 +++++++++++--------
->  1 file changed, 11 insertions(+), 8 deletions(-)
+>  hw/i386/x86.c                  |  2 ++
+>  hw/virtio/virtio-mem.c         | 37 +++++++++++++++-------------------
+>  include/hw/virtio/virtio-mem.h |  2 ++
+>  3 files changed, 20 insertions(+), 21 deletions(-)
 >
-> diff --git a/hw/pci/pci.c b/hw/pci/pci.c
-> index 57072590b11..800c40ba2b9 100644
-> --- a/hw/pci/pci.c
-> +++ b/hw/pci/pci.c
-> @@ -54,6 +54,7 @@
->  #include "qemu/cutils.h"
->  #include "pci-internal.h"
->  #include "qapi/qapi-builtin-type-infos.h"
-> +#include "hw/s390x/load-parm.h"
+> diff --git a/hw/i386/x86.c b/hw/i386/x86.c
+> index 5f842351daf..08d8fc3be47 100644
+> --- a/hw/i386/x86.c
+> +++ b/hw/i386/x86.c
+> @@ -37,6 +37,7 @@
+>  #include "hw/i386/topology.h"
+>  #include "hw/core/nmi.h"
+>  #include "kvm/kvm_i386.h"
+> +#include "hw/virtio/virtio-mem.h"
 >
->  #include "hw/xen/xen.h"
->  #include "hw/i386/kvm/xen_evtchn.h"
-> @@ -2893,6 +2894,11 @@ static void pci_qdev_property_set_loadparm(Object =
-*obj, const char *value,
+>
+>  void init_topo_info(X86CPUTopoInfo *topo_info,
+> @@ -437,6 +438,7 @@ static const TypeInfo x86_machine_info =3D {
+>      .class_init =3D x86_machine_class_init,
+>      .interfaces =3D (const InterfaceInfo[]) {
+>           { TYPE_NMI },
+> +         { TYPE_VIRTIO_MEM_SUPPORTS_LEGACY_GUESTS },
+
+Do we ensure all x86 machines ensure this.
+
+>           { }
+>      },
+>  };
+> diff --git a/hw/virtio/virtio-mem.c b/hw/virtio/virtio-mem.c
+> index b8780982ff1..55cf33e9b0e 100644
+> --- a/hw/virtio/virtio-mem.c
+> +++ b/hw/virtio/virtio-mem.c
+> @@ -36,20 +36,10 @@
+>
+>  static const VMStateDescription vmstate_virtio_mem_device_early;
+>
+> -static bool virtio_mem_has_legacy_guests(void)
+> +static bool machine_virtio_mem_supports_legacy_guests(void)
 >  {
->      void *lp_str;
->
-> +    if (!machine_supports_load_parm()) {
-> +        error_setg(errp, "'loadparm' is not supported on this machine ty=
-pe");
-> +        return;
-> +    }
-
-this seems I am try to avoid before=EF=BC=9F avoid acesses machine as it wi=
-ll
-not present here, as we are trying to defer the target selection with
-machine selection, if machine is selected, then the target is decided,
-so we circle back. My way(patch) is tested along with the defer select
-target with selection of machine.
-
-
-> +
->      if (object_property_get_int(obj, "bootindex", NULL) < 0) {
->          error_setg(errp, "'loadparm' is only valid for boot devices");
->          return;
-> @@ -2910,14 +2916,11 @@ void pci_qdev_property_add_specifics(DeviceClass =
-*dc)
->  {
->      ObjectClass *oc =3D OBJECT_CLASS(dc);
->
-> -    /* The loadparm property is only supported on s390x */
-> -    if (target_s390x()) {
-> -        object_class_property_add_str(oc, "loadparm",
-> -                                      pci_qdev_property_get_loadparm,
-> -                                      pci_qdev_property_set_loadparm);
-> -        object_class_property_set_description(oc, "loadparm",
-> -                                              "load parameter (s390x onl=
-y)");
+> -    /*
+> -     * We only had legacy x86 guests that did not support
+> -     * VIRTIO_MEM_F_UNPLUGGED_INACCESSIBLE. Other targets don't have
+> -     * legacy guests.
+> -     */
+> -    switch (target_arch()) {
+> -    case SYS_EMU_TARGET_I386:
+> -    case SYS_EMU_TARGET_X86_64:
+> -        return true;
+> -    default:
+> -        return false;
 > -    }
-> +    object_class_property_add_str(oc, "loadparm",
-> +                                  pci_qdev_property_get_loadparm,
-> +                                  pci_qdev_property_set_loadparm);
-> +    object_class_property_set_description(oc, "loadparm",
-> +                                          "load parameter (s390x only)")=
-;
+> +    return object_dynamic_cast(OBJECT(current_machine),
+> +                               TYPE_VIRTIO_MEM_SUPPORTS_LEGACY_GUESTS) !=
+=3D NULL;
 >  }
 >
->  MemoryRegion *pci_address_space(PCIDevice *dev)
+>  /*
+> @@ -860,7 +850,7 @@ static void virtio_mem_device_realize(DeviceState *de=
+v, Error **errp)
+>      rb =3D vmem->memdev->mr.ram_block;
+>      page_size =3D qemu_ram_pagesize(rb);
+>
+> -    if (virtio_mem_has_legacy_guests()) {
+> +    if (machine_virtio_mem_supports_legacy_guests()) {
+
+Yeah, here is the right place to access the machine. Basically the
+machine somewhat
+means target, so I didn't see the advantage.
+
+>          switch (vmem->unplugged_inaccessible) {
+>          case ON_OFF_AUTO_AUTO:
+>              if (virtio_mem_has_shared_zeropage(rb)) {
+> @@ -880,7 +870,11 @@ static void virtio_mem_device_realize(DeviceState *d=
+ev, Error **errp)
+>              break;
+>          }
+>      } else {
+> -        vmem->unplugged_inaccessible =3D ON_OFF_AUTO_ON;
+> +        if (vmem->unplugged_inaccessible !=3D ON_OFF_AUTO_ON) {
+> +            error_setg(errp, "'%s' must be 'on' for this machine",
+> +                       VIRTIO_MEM_UNPLUGGED_INACCESSIBLE_PROP);
+> +            return;
+> +        }
+>      }
+>
+>      if (vmem->dynamic_memslots &&
+> @@ -1573,9 +1567,6 @@ static const Property virtio_mem_properties[] =3D {
+>                       early_migration, true),
+>      DEFINE_PROP_BOOL(VIRTIO_MEM_DYNAMIC_MEMSLOTS_PROP, VirtIOMEM,
+>                       dynamic_memslots, false),
+> -};
+> -
+> -static const Property virtio_mem_legacy_guests_properties[] =3D {
+>      DEFINE_PROP_ON_OFF_AUTO(VIRTIO_MEM_UNPLUGGED_INACCESSIBLE_PROP, Virt=
+IOMEM,
+>                              unplugged_inaccessible, ON_OFF_AUTO_ON),
+>  };
+> @@ -1640,9 +1631,6 @@ static void virtio_mem_class_init(ObjectClass *klas=
+s, const void *data)
+>      RamDiscardSourceClass *rdsc =3D RAM_DISCARD_SOURCE_CLASS(klass);
+>
+>      device_class_set_props(dc, virtio_mem_properties);
+> -    if (virtio_mem_has_legacy_guests()) {
+> -        device_class_set_props(dc, virtio_mem_legacy_guests_properties);
+> -    }
+>      dc->vmsd =3D &vmstate_virtio_mem;
+>
+>      set_bit(DEVICE_CATEGORY_MISC, dc->categories);
+> @@ -1680,9 +1668,16 @@ static const TypeInfo virtio_mem_info =3D {
+>      },
+>  };
+>
+> +static const TypeInfo virtio_mem_supports_legacy_guests_info =3D {
+> +    .parent =3D TYPE_INTERFACE,
+> +    .name =3D TYPE_VIRTIO_MEM_SUPPORTS_LEGACY_GUESTS,
+> +};
+> +
+> +
+>  static void virtio_register_types(void)
+>  {
+>      type_register_static(&virtio_mem_info);
+> +    type_register_static(&virtio_mem_supports_legacy_guests_info);
+>  }
+>
+>  type_init(virtio_register_types)
+> diff --git a/include/hw/virtio/virtio-mem.h b/include/hw/virtio/virtio-me=
+m.h
+> index 5d1d19c6bec..d0a9b1b457d 100644
+> --- a/include/hw/virtio/virtio-mem.h
+> +++ b/include/hw/virtio/virtio-mem.h
+> @@ -29,6 +29,8 @@ OBJECT_DECLARE_TYPE(VirtIOMEM, VirtIOMEMClass,
+>
+>  OBJECT_DECLARE_SIMPLE_TYPE(VirtioMemSystemReset, VIRTIO_MEM_SYSTEM_RESET=
+)
+>
+> +#define TYPE_VIRTIO_MEM_SUPPORTS_LEGACY_GUESTS "virtio-mem-supports-lega=
+cy-guests"
+> +
+>  #define VIRTIO_MEM_MEMDEV_PROP "memdev"
+>  #define VIRTIO_MEM_NODE_PROP "node"
+>  #define VIRTIO_MEM_SIZE_PROP "size"
 > --
 > 2.56.1
 >
 
 
---
+--=20
          =E6=AD=A4=E8=87=B4
 =E7=A4=BC
 =E7=BD=97=E5=8B=87=E5=88=9A
