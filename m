@@ -1,62 +1,62 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4B4B606A31D
-	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 22:08:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC648606A31D
+	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 22:08:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Y/kw5JsD
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=TVo3Oe7h
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdxAJ-0007AE-QH; Wed, 16 Dec 2026 17:08:04 -0500
+	id 1xdxAb-0007o2-3V; Wed, 16 Dec 2026 17:08:21 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <uverma@linux.ibm.com>)
- id 1xdxA9-0006s0-SQ; Wed, 16 Dec 2026 17:07:54 -0500
+ id 1xdxAC-0006vt-E7; Wed, 16 Dec 2026 17:07:58 -0500
 Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <uverma@linux.ibm.com>)
- id 1xdxA2-0001Dx-Ru; Wed, 16 Dec 2026 17:07:53 -0500
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+ id 1xdxA6-0001Eu-PT; Wed, 16 Dec 2026 17:07:54 -0500
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
  by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BGKUEBO3021354; Wed, 16 Dec 2026 22:07:25 GMT
+ 6BGKV0ZQ485046; Wed, 16 Dec 2026 22:07:39 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
  :content-transfer-encoding:date:from:in-reply-to:message-id
- :mime-version:references:subject:to; s=pp1; bh=FV/P10ZjzAo/iB55I
- 4te79kVwSDPVCFecajoiDDd3oI=; b=Y/kw5JsDGooBwqOQFAgSTo1H7Mhk0ZP7w
- 0rarWIJGr7HppI9PS8QG8FkdEjNR3i4Cwa9YSgPRhPIs7CkbTN/Ia92llmCVFhD0
- YKTY4v9TpeSa/qdHL9sgSeTXDiXO2b3XGJIF5Ih5uK6JzlIRJekYrVfqNOpR0Acb
- IS14JqDtZ8zY8iqVmSZEOgxdF6AMQN707Nj5EViYFyWg12eNGn6mTHV8vfZg2ek+
- FjEjK14M6ZcL+A6sGbVt6XHbQSRx+SXckgURBy5nwKGmpNDu6Qs0QDPAaAzA3Pk6
- /EgfnPoYyyjMaZgNqLEsEJZPFAbcKpyQUI9Fzjn/j8JbbDwNff2cg==
-Received: from ppma13.dal12v.mail.ibm.com
- (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyemr36r-1
+ :mime-version:references:subject:to; s=pp1; bh=LgZbH8RgPAY6921hs
+ XbueuuiW+jfevlxEZ0J+Fr35JM=; b=TVo3Oe7hw+eHGzYnZukKl+dOdlAF7NoRG
+ Q0+Zn1NW8wE7kWzOzI5k/bVHH+nlpPG+BZ3vTha1k9kgeAi0zOKmZNvNt3CaOEUt
+ Zp6toe5TvK0H4qBgCuAcJOz0ujm3deBOtQ31dtAxUEKmfBsDFfGYnzqnJa5uvryd
+ HNT6Z+qcGQmcenpLVe52nN4pmuJ6fuO/EMCkNm2tndzufNpErR1dPhm7bot7q8zI
+ AxwOLdkAeYK10Mij4MxTbhSqJTyrz88JYbwbv1oRUoqSQPFRKDK2IPl0F2WmYU7Y
+ aa7Z4soOjo+thGjONb/4vrsGpAYC9rSwzgdfklbNWGAO9HDrlY0gg==
+Received: from ppma23.wdc07v.mail.ibm.com
+ (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyfwg29h-1
  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Wed, 16 Dec 2026 22:07:24 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
- by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BGK8S3W3466601; Wed, 16 Dec 2026 22:07:23 GMT
-Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
- by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jkdcbcr15-1
+ Wed, 16 Dec 2026 22:07:39 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+ by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BGK8QwD1504620; Wed, 16 Dec 2026 22:07:38 GMT
+Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
+ by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhj3h89pr-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Wed, 16 Dec 2026 22:07:23 +0000 (GMT)
+ Wed, 16 Dec 2026 22:07:38 +0000 (GMT)
 Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com
  [10.241.53.102])
- by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 6BGM7Mr213370100
+ by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 6BGM7avD9830958
  (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Wed, 16 Dec 2026 22:07:22 GMT
+ Wed, 16 Dec 2026 22:07:36 GMT
 Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id C47385805A;
- Wed, 16 Dec 2026 22:07:22 +0000 (GMT)
+ by IMSVA (Postfix) with ESMTP id 6EF8458060;
+ Wed, 16 Dec 2026 22:07:36 +0000 (GMT)
 Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id DD3185803F;
- Wed, 16 Dec 2026 22:07:08 +0000 (GMT)
+ by IMSVA (Postfix) with ESMTP id C8B2E5803F;
+ Wed, 16 Dec 2026 22:07:23 +0000 (GMT)
 Received: from li-bd0dea4c-2912-11b2-a85c-e84940f94d2e.damusercontent.com
  (unknown [9.43.117.201])
  by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
- Wed, 16 Dec 2026 22:07:08 +0000 (GMT)
+ Wed, 16 Dec 2026 22:07:23 +0000 (GMT)
 From: Utkarsh Verma <uverma@linux.ibm.com>
 To: qemu-devel@nongnu.org, qemu-ppc@nongnu.org,
  =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
@@ -69,10 +69,10 @@ Cc: Chinmay Rath <rathc@linux.ibm.com>,
  Bernhard Beschow <shentey@gmail.com>,
  Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>,
  Aditya Gupta <adityag@linux.ibm.com>, Utkarsh Verma <uverma@linux.ibm.com>
-Subject: [RFC PATCH 15/20] target/ppc: Change size of spr and ppc_spr_t
- default_value to uint64_t
-Date: Thu, 17 Dec 2026 03:31:01 +0530
-Message-ID: <20261216220106.1475167-16-uverma@linux.ibm.com>
+Subject: [RFC PATCH 16/20] target/ppc: Change size of segment registers,
+ BATs and TLB entries
+Date: Thu, 17 Dec 2026 03:31:02 +0530
+Message-ID: <20261216220106.1475167-17-uverma@linux.ibm.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261216220106.1475167-1-uverma@linux.ibm.com>
 References: <20261216220106.1475167-1-uverma@linux.ibm.com>
@@ -81,29 +81,29 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
 X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA4NyBTYWx0ZWRfX1JPMWMeXby2/
- KYx5eeOsvmlu55jCzlI6zCCf7noFyVWIor03W26IhxZlR7yEV7C1m1LA9Yc0KvneE6KH41Rs1Sw
- sl7v/n8SqltAoW7bxLPAX+VLmCAPYUg=
-X-Proofpoint-GUID: O9yLlrtX9UAVJOy6QjjOmeR23XNoAa65
-X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b230b9d cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+X-Authority-Analysis: v=2.4 cv=Rb4FmFtv c=1 sm=1 tr=0 ts=6b230bab cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8 a=fBUn29lMbGRsF4CbZAcA:9
-X-Proofpoint-ORIG-GUID: SyFPy1khzN9XoOUamq0HILLlebdDbgLy
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA4NyBTYWx0ZWRfX49jlRLcs+qZL
- DP1k4QmHeHvh5d61FTmVR9V5vAkVIL6Iq/33+hgFsYlXF/1MbL0zRv/bWhNMYgCsJc0iwcmcqV2
- PcgbkU/RzVXmj1IZRIPmObMAs29WBVKwuygKkUs6GSovWRHGrNENZ5przCYuSrVblqEJdNvJWUT
- NtSIvlY2CadZspSdUbRiOeVExGJPjriQzDw0hZFREaMCHnZcbqiyZBhQGJB9oMkQPuvu5mSBfGO
- rCeUSvWEZDfqDUZ/PMoVBWgXZIh7PR5nDgxeHlZRpHAj0/i2iCuK+bZQyYkIqJzpS4nD1eXQhmi
- An7KYwlk4DBxM2994s49l441r+iSCgDM7/2Rs8fH2IeaPIVC1yS37kBhzaKX+iD7khK3E9ZiCga
- wg6GoEcIlMAJGneA1hgQtRy/6WMPAdoPRI/kYylvcNFu5iYSe8dq1O+A5gLOJphqjZo4dPCjNjt
- EBdN/DEnqX+AWoO6LPw==
+ a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8 a=o3csJRISlv4unrr7NyAA:9
+X-Proofpoint-ORIG-GUID: d447Mid_HrI_bCqqoF-8j7cHovrGi4Jm
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA4NyBTYWx0ZWRfX2/5vC5a8YSSJ
+ jPN3dgrLgXlugj3TRPbu4sagR/bVHfHioCZVPLKBm1SeTuABO/tvA2zPijUfEpQvGC/C+7omYAo
+ EqXT2mgCcMxJmrkbTS1NHVQVGV1M3AE=
+X-Proofpoint-GUID: kWKrYwD8pVOqg-7IDiMZ39XUhGpF2pJn
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA4NyBTYWx0ZWRfX2jlhwNgCRcLW
+ FAfuBAQr8J9/jfNAp+6qrCMNPMWy0QkLrfNHU+BT+pw8zaMAPTSspsQecM2TLn5pS7tdonQUf+L
+ n47wqHZus00fw2uj3hOUMw//L+wYCpYN2C2o2PDzrIY1wMyBGxEbO7URB9j4g3iTgvW7qztVV+F
+ kzJIs6BF54DnGjh6rCOTgBp+H7GYFO1mLi/IjjZkbQ/4CRt17zX/UONlDpMXt5WzvjxeNhGYKMf
+ HYAT4PUf4V4of5/fwTPGfNMqW+mTPl3z8H0v9Gh1WS9qkr8Dbb1tnJV3j58OeWDTOFig6s2Kt0t
+ bJGzlPSt0+5hCm11crZPwvSkV9Kvvkv6tLFM6OBe88VDrh9kmCEKY5WhTG4GKJUTwPXhLctfA9x
+ qdH8Ls01Ek4s3BYvQoyqBesIAU+F06x5xHW8aX6Q8rqo/nUku9D9SHkI9BRj/av7nWtWDFVuDhc
+ Nq57/80aOQm8VGRRhmg==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_05,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
- suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
+ lowpriorityscore=0 spamscore=0 impostorscore=0 phishscore=0 clxscore=1015
+ priorityscore=1501 malwarescore=0 adultscore=0 bulkscore=0 suspectscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160087
 Received-SPF: pass client-ip=148.163.156.1; envelope-from=uverma@linux.ibm.com;
@@ -133,503 +133,368 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Change spr and ppc_spr_t default_value from target_ulong to uint64_t so
-that the same code serves both qemu-system-ppc and qemu-system-ppc64
-(single binary work).
+Change sr, DBAT, IBAT, ppc6xx_tlb_t and ppcemb_tlb_t fields together
+with the pointers from target_ulong to uint64_t so that the same code
+serves both qemu-system-ppc and qemu-system-ppc64 (single binary work).
 
 Fix the logging format by converting TARGET_FMT_lx to PRIx64.
 
-Use the kvm_ppc_tl() helper to typecast the values to the env->spr field
-accordingly for 32 and 64 bit of the ppc guests.
-
-Convert the VMSTATE_UINTTL_ARRAY to VMSTATE_TL_ARRAY to keep the
-migration format same for both 32 and 64 bit ppc guests.
+Convert the VMSTATE_UINTTL* to VMSTATE_TL* to keep the migration format
+same for both 32 and 64 bit ppc guests.
 
 Also, use the PPC_TL_OFFSET to fix conversion on big endian hosts.
 
 AI-used-for: code
 Signed-off-by: Utkarsh Verma <uverma@linux.ibm.com>
 ---
- target/ppc/cpu.h         |   4 +-
- target/ppc/cpu_init.c    | 183 ++++++++++++++++++++++-----------------
- target/ppc/excp_helper.c |   8 +-
- target/ppc/kvm.c         |  38 ++++----
- target/ppc/machine.c     |   2 +-
- target/ppc/misc_helper.c |   4 +-
- target/ppc/mmu-radix64.c |   4 +-
- target/ppc/translate.c   |   4 +-
- 8 files changed, 136 insertions(+), 111 deletions(-)
+ target/ppc/cpu.h        | 18 +++++++++---------
+ target/ppc/internal.h   |  2 +-
+ target/ppc/machine.c    | 14 +++++++-------
+ target/ppc/mmu-booke.c  |  2 +-
+ target/ppc/mmu-hash32.c |  8 ++++----
+ target/ppc/mmu_common.c | 24 ++++++++++++------------
+ target/ppc/mmu_helper.c | 16 ++++++++--------
+ target/ppc/translate.c  | 12 ++++--------
+ 8 files changed, 46 insertions(+), 50 deletions(-)
 
 diff --git a/target/ppc/cpu.h b/target/ppc/cpu.h
-index c0010b8af5..26ca825405 100644
+index 26ca825405..f06347a911 100644
 --- a/target/ppc/cpu.h
 +++ b/target/ppc/cpu.h
-@@ -307,7 +307,7 @@ typedef struct CPUArchState CPUPPCState;
- /* SPR access micro-ops generations callbacks */
- struct ppc_spr_t {
-     const char *name;
--    target_ulong default_value;
-+    uint64_t default_value;
- #ifndef CONFIG_USER_ONLY
-     unsigned int gdb_id;
- #endif
-@@ -1335,7 +1335,7 @@ struct CPUArchState {
- #endif
+@@ -358,17 +358,17 @@ typedef ppc_vsr_t ppc_acc_t;
+ /* Software TLB cache */
+ typedef struct ppc6xx_tlb_t ppc6xx_tlb_t;
+ struct ppc6xx_tlb_t {
+-    target_ulong pte0;
+-    target_ulong pte1;
+-    target_ulong EPN;
++    uint64_t pte0;
++    uint64_t pte1;
++    uint64_t EPN;
+ };
  
-     /* Other registers */
--    target_ulong spr[1024]; /* special purpose registers */
-+    uint64_t spr[1024]; /* special purpose registers */
-     ppc_spr_t spr_cb[1024];
-     /* Composite status for PMC[1-6] enabled and counting insns or cycles. */
-     uint8_t pmc_ins_cnt;
-diff --git a/target/ppc/cpu_init.c b/target/ppc/cpu_init.c
-index ca0c6de454..e1a0a362b5 100644
---- a/target/ppc/cpu_init.c
-+++ b/target/ppc/cpu_init.c
-@@ -2869,7 +2869,7 @@ static void init_proc_e500(CPUPPCState *env, int version)
-         tlbncfg[1] = 0x40028040;
-         break;
-     default:
--        cpu_abort(env_cpu(env), "Unknown CPU: " TARGET_FMT_lx "\n",
-+        cpu_abort(env_cpu(env), "Unknown CPU: %" PRIx64 "\n",
-                   env->spr[SPR_PVR]);
-     }
- #endif
-@@ -2894,7 +2894,7 @@ static void init_proc_e500(CPUPPCState *env, int version)
-         l1cfg1 |= 0x0B83820;
-         break;
-     default:
--        cpu_abort(env_cpu(env), "Unknown CPU: " TARGET_FMT_lx "\n",
-+        cpu_abort(env_cpu(env), "Unknown CPU: %" PRIx64 "\n",
-                   env->spr[SPR_PVR]);
-     }
-     register_BookE206_sprs(env, 0x000000DF, tlbncfg, mmucfg);
-@@ -7611,9 +7611,9 @@ void ppc_cpu_dump_state(CPUState *cs, FILE *f, int flags)
-                  w, env->nip, w, env->lr, w, env->ctr,
-                  w, (uint64_t)cpu_read_xer(env),
-                  cs->cpu_index);
--    qemu_fprintf(f, "MSR %0*" PRIx64 " HID0 " TARGET_FMT_lx "  HF "
-+    qemu_fprintf(f, "MSR %0*" PRIx64 " HID0 %0*" PRIx64 "  HF "
-                  "%08x iidx %d didx %d\n",
--                 w, env->msr, env->spr[SPR_HID0], env->hflags,
-+                 w, env->msr, w, env->spr[SPR_HID0], env->hflags,
-                  ppc_env_mmu_index(env, true), ppc_env_mmu_index(env, false));
- #if !defined(CONFIG_USER_ONLY)
-     if (env->tb_env) {
-@@ -7667,20 +7667,20 @@ void ppc_cpu_dump_state(CPUState *cs, FILE *f, int flags)
-     }
- 
- #if !defined(CONFIG_USER_ONLY)
--    qemu_fprintf(f, " SRR0 " TARGET_FMT_lx "  SRR1 " TARGET_FMT_lx
--                 "    PVR " TARGET_FMT_lx " VRSAVE " TARGET_FMT_lx "\n",
--                 env->spr[SPR_SRR0], env->spr[SPR_SRR1],
--                 env->spr[SPR_PVR], env->spr[SPR_VRSAVE]);
-+    qemu_fprintf(f, " SRR0 %0*" PRIx64 "  SRR1 %0*" PRIx64
-+                 "    PVR %0*" PRIx64 " VRSAVE %0*" PRIx64 "\n",
-+                 w, env->spr[SPR_SRR0], w, env->spr[SPR_SRR1],
-+                 w, env->spr[SPR_PVR], w, env->spr[SPR_VRSAVE]);
- 
--    qemu_fprintf(f, "SPRG0 " TARGET_FMT_lx " SPRG1 " TARGET_FMT_lx
--                 "  SPRG2 " TARGET_FMT_lx "  SPRG3 " TARGET_FMT_lx "\n",
--                 env->spr[SPR_SPRG0], env->spr[SPR_SPRG1],
--                 env->spr[SPR_SPRG2], env->spr[SPR_SPRG3]);
-+    qemu_fprintf(f, "SPRG0 %0*" PRIx64 " SPRG1 %0*" PRIx64
-+                 "  SPRG2 %0*" PRIx64 "  SPRG3 %0*" PRIx64 "\n",
-+                 w, env->spr[SPR_SPRG0], w, env->spr[SPR_SPRG1],
-+                 w, env->spr[SPR_SPRG2], w, env->spr[SPR_SPRG3]);
- 
--    qemu_fprintf(f, "SPRG4 " TARGET_FMT_lx " SPRG5 " TARGET_FMT_lx
--                 "  SPRG6 " TARGET_FMT_lx "  SPRG7 " TARGET_FMT_lx "\n",
--                 env->spr[SPR_SPRG4], env->spr[SPR_SPRG5],
--                 env->spr[SPR_SPRG6], env->spr[SPR_SPRG7]);
-+    qemu_fprintf(f, "SPRG4 %0*" PRIx64 " SPRG5 %0*" PRIx64
-+                 "  SPRG6 %0*" PRIx64 "  SPRG7 %0*" PRIx64 "\n",
-+                 w, env->spr[SPR_SPRG4], w, env->spr[SPR_SPRG5],
-+                 w, env->spr[SPR_SPRG6], w, env->spr[SPR_SPRG7]);
- 
-     switch (env->excp_model) {
- #if defined(TARGET_PPC64)
-@@ -7688,36 +7688,45 @@ void ppc_cpu_dump_state(CPUState *cs, FILE *f, int flags)
-     case POWERPC_EXCP_POWER8:
-     case POWERPC_EXCP_POWER9:
-     case POWERPC_EXCP_POWER10:
--        qemu_fprintf(f, "HSRR0 " TARGET_FMT_lx " HSRR1 " TARGET_FMT_lx "\n",
--                     env->spr[SPR_HSRR0], env->spr[SPR_HSRR1]);
-+        qemu_fprintf(f, "HSRR0 %0*" PRIx64 " HSRR1 %0*" PRIx64 "\n",
-+                     w, env->spr[SPR_HSRR0], w, env->spr[SPR_HSRR1]);
-         break;
- #endif
-     case POWERPC_EXCP_BOOKE:
--        qemu_fprintf(f, "CSRR0 " TARGET_FMT_lx " CSRR1 " TARGET_FMT_lx
--                     " MCSRR0 " TARGET_FMT_lx " MCSRR1 " TARGET_FMT_lx "\n",
--                     env->spr[SPR_BOOKE_CSRR0], env->spr[SPR_BOOKE_CSRR1],
--                     env->spr[SPR_BOOKE_MCSRR0], env->spr[SPR_BOOKE_MCSRR1]);
--
--        qemu_fprintf(f, "  TCR " TARGET_FMT_lx "   TSR " TARGET_FMT_lx
--                     "    ESR " TARGET_FMT_lx "   DEAR " TARGET_FMT_lx "\n",
--                     env->spr[SPR_BOOKE_TCR], env->spr[SPR_BOOKE_TSR],
--                     env->spr[SPR_BOOKE_ESR], env->spr[SPR_BOOKE_DEAR]);
--
--        qemu_fprintf(f, "  PIR " TARGET_FMT_lx " DECAR " TARGET_FMT_lx
--                     "   IVPR " TARGET_FMT_lx "   EPCR " TARGET_FMT_lx "\n",
--                     env->spr[SPR_BOOKE_PIR], env->spr[SPR_BOOKE_DECAR],
--                     env->spr[SPR_BOOKE_IVPR], env->spr[SPR_BOOKE_EPCR]);
--
--        qemu_fprintf(f, " MCSR " TARGET_FMT_lx " SPRG8 " TARGET_FMT_lx
--                     "    EPR " TARGET_FMT_lx "\n",
--                     env->spr[SPR_BOOKE_MCSR], env->spr[SPR_BOOKE_SPRG8],
--                     env->spr[SPR_BOOKE_EPR]);
-+        qemu_fprintf(f, "CSRR0 %0*" PRIx64 " CSRR1 %0*" PRIx64
-+                     " MCSRR0 %0*" PRIx64 " MCSRR1 %0*" PRIx64 "\n",
-+                     w, env->spr[SPR_BOOKE_CSRR0],
-+                     w, env->spr[SPR_BOOKE_CSRR1],
-+                     w, env->spr[SPR_BOOKE_MCSRR0],
-+                     w, env->spr[SPR_BOOKE_MCSRR1]);
-+
-+        qemu_fprintf(f, "  TCR %0*" PRIx64 "   TSR %0*" PRIx64
-+                     "    ESR %0*" PRIx64 "   DEAR %0*" PRIx64 "\n",
-+                     w, env->spr[SPR_BOOKE_TCR],
-+                     w, env->spr[SPR_BOOKE_TSR],
-+                     w, env->spr[SPR_BOOKE_ESR],
-+                     w, env->spr[SPR_BOOKE_DEAR]);
-+
-+        qemu_fprintf(f, "  PIR %0*" PRIx64 " DECAR %0*" PRIx64
-+                     "   IVPR %0*" PRIx64 "   EPCR %0*" PRIx64 "\n",
-+                     w, env->spr[SPR_BOOKE_PIR],
-+                     w, env->spr[SPR_BOOKE_DECAR],
-+                     w, env->spr[SPR_BOOKE_IVPR],
-+                     w, env->spr[SPR_BOOKE_EPCR]);
-+
-+        qemu_fprintf(f, " MCSR %0*" PRIx64 " SPRG8 %0*" PRIx64
-+                     "    EPR %0*" PRIx64 "\n",
-+                     w, env->spr[SPR_BOOKE_MCSR],
-+                     w, env->spr[SPR_BOOKE_SPRG8],
-+                     w, env->spr[SPR_BOOKE_EPR]);
- 
-         /* FSL-specific */
--        qemu_fprintf(f, " MCAR " TARGET_FMT_lx "  PID1 " TARGET_FMT_lx
--                     "   PID2 " TARGET_FMT_lx "    SVR " TARGET_FMT_lx "\n",
--                     env->spr[SPR_Exxx_MCAR], env->spr[SPR_BOOKE_PID1],
--                     env->spr[SPR_BOOKE_PID2], env->spr[SPR_E500_SVR]);
-+        qemu_fprintf(f, " MCAR %0*" PRIx64 "  PID1 %0*" PRIx64
-+                     "   PID2 %0*" PRIx64 "    SVR %0*" PRIx64 "\n",
-+                     w, env->spr[SPR_Exxx_MCAR],
-+                     w, env->spr[SPR_BOOKE_PID1],
-+                     w, env->spr[SPR_BOOKE_PID2],
-+                     w, env->spr[SPR_E500_SVR]);
- 
-         /*
-          * IVORs are left out as they are large and do not change often --
-@@ -7725,27 +7734,35 @@ void ppc_cpu_dump_state(CPUState *cs, FILE *f, int flags)
-          */
-         break;
-     case POWERPC_EXCP_PPE42:
--        qemu_fprintf(f, "SRR0 " TARGET_FMT_lx " SRR1 " TARGET_FMT_lx "\n",
--                     env->spr[SPR_SRR0], env->spr[SPR_SRR1]);
--
--        qemu_fprintf(f, "  TCR " TARGET_FMT_lx "   TSR " TARGET_FMT_lx
--                     "    ISR " TARGET_FMT_lx "   EDR " TARGET_FMT_lx "\n",
--                     env->spr[SPR_PPE42_TCR], env->spr[SPR_PPE42_TSR],
--                     env->spr[SPR_PPE42_ISR], env->spr[SPR_PPE42_EDR]);
--
--        qemu_fprintf(f, "  PIR " TARGET_FMT_lx "   IVPR " TARGET_FMT_lx "\n",
--                     env->spr[SPR_PPE42_PIR], env->spr[SPR_PPE42_IVPR]);
-+        qemu_fprintf(f, "SRR0 %0*" PRIx64 " SRR1 %0*" PRIx64 "\n",
-+                     w, env->spr[SPR_SRR0],
-+                     w, env->spr[SPR_SRR1]);
-+
-+        qemu_fprintf(f, "  TCR %0*" PRIx64 "   TSR %0*" PRIx64
-+                     "    ISR %0*" PRIx64 "   EDR %0*" PRIx64 "\n",
-+                     w, env->spr[SPR_PPE42_TCR],
-+                     w, env->spr[SPR_PPE42_TSR],
-+                     w, env->spr[SPR_PPE42_ISR],
-+                     w, env->spr[SPR_PPE42_EDR]);
-+
-+        qemu_fprintf(f, "  PIR %0*" PRIx64 "   IVPR %0*" PRIx64 "\n",
-+                     w, env->spr[SPR_PPE42_PIR],
-+                     w, env->spr[SPR_PPE42_IVPR]);
-         break;
-     case POWERPC_EXCP_40x:
--        qemu_fprintf(f, "  TCR " TARGET_FMT_lx "   TSR " TARGET_FMT_lx
--                     "    ESR " TARGET_FMT_lx "   DEAR " TARGET_FMT_lx "\n",
--                     env->spr[SPR_40x_TCR], env->spr[SPR_40x_TSR],
--                     env->spr[SPR_40x_ESR], env->spr[SPR_40x_DEAR]);
--
--        qemu_fprintf(f, " EVPR " TARGET_FMT_lx "  SRR2 " TARGET_FMT_lx
--                     "   SRR3 " TARGET_FMT_lx  "   PID " TARGET_FMT_lx "\n",
--                     env->spr[SPR_40x_EVPR], env->spr[SPR_40x_SRR2],
--                     env->spr[SPR_40x_SRR3], env->spr[SPR_40x_PID]);
-+        qemu_fprintf(f, "  TCR %0*" PRIx64 "   TSR %0*" PRIx64
-+                     "    ESR %0*" PRIx64 "   DEAR %0*" PRIx64 "\n",
-+                     w, env->spr[SPR_40x_TCR],
-+                     w, env->spr[SPR_40x_TSR],
-+                     w, env->spr[SPR_40x_ESR],
-+                     w, env->spr[SPR_40x_DEAR]);
-+
-+        qemu_fprintf(f, " EVPR %0*" PRIx64 "  SRR2 %0*" PRIx64
-+                     "   SRR3 %0*" PRIx64  "   PID %0*" PRIx64 "\n",
-+                     w, env->spr[SPR_40x_EVPR],
-+                     w, env->spr[SPR_40x_SRR2],
-+                     w, env->spr[SPR_40x_SRR3],
-+                     w, env->spr[SPR_40x_PID]);
-         break;
-     default:
-         break;
-@@ -7758,7 +7775,7 @@ void ppc_cpu_dump_state(CPUState *cs, FILE *f, int flags)
- #endif
- 
-     if (env->spr_cb[SPR_LPCR].name) {
--        qemu_fprintf(f, " LPCR " TARGET_FMT_lx "\n", env->spr[SPR_LPCR]);
-+        qemu_fprintf(f, " LPCR %0*" PRIx64 "\n", w, env->spr[SPR_LPCR]);
-     }
- 
-     switch (env->mmu_model) {
-@@ -7772,29 +7789,37 @@ void ppc_cpu_dump_state(CPUState *cs, FILE *f, int flags)
-     case POWERPC_MMU_3_00:
- #endif
-         if (env->spr_cb[SPR_SDR1].name) { /* SDR1 Exists */
--            qemu_fprintf(f, " SDR1 " TARGET_FMT_lx " ", env->spr[SPR_SDR1]);
-+            qemu_fprintf(f, " SDR1 %0*" PRIx64 " ",
-+                         w, env->spr[SPR_SDR1]);
-         }
-         if (env->spr_cb[SPR_PTCR].name) { /* PTCR Exists */
--            qemu_fprintf(f, " PTCR " TARGET_FMT_lx " ", env->spr[SPR_PTCR]);
-+            qemu_fprintf(f, " PTCR %0*" PRIx64 " ",
-+                         w, env->spr[SPR_PTCR]);
-         }
--        qemu_fprintf(f, "  DAR " TARGET_FMT_lx "  DSISR " TARGET_FMT_lx "\n",
--                     env->spr[SPR_DAR], env->spr[SPR_DSISR]);
-+        qemu_fprintf(f, "  DAR %0*" PRIx64 "  DSISR %0*" PRIx64 "\n",
-+                     w, env->spr[SPR_DAR],
-+                     w, env->spr[SPR_DSISR]);
-         break;
-     case POWERPC_MMU_BOOKE206:
--        qemu_fprintf(f, " MAS0 " TARGET_FMT_lx "  MAS1 " TARGET_FMT_lx
--                     "   MAS2 " TARGET_FMT_lx "   MAS3 " TARGET_FMT_lx "\n",
--                     env->spr[SPR_BOOKE_MAS0], env->spr[SPR_BOOKE_MAS1],
--                     env->spr[SPR_BOOKE_MAS2], env->spr[SPR_BOOKE_MAS3]);
--
--        qemu_fprintf(f, " MAS4 " TARGET_FMT_lx "  MAS6 " TARGET_FMT_lx
--                     "   MAS7 " TARGET_FMT_lx "    PID " TARGET_FMT_lx "\n",
--                     env->spr[SPR_BOOKE_MAS4], env->spr[SPR_BOOKE_MAS6],
--                     env->spr[SPR_BOOKE_MAS7], env->spr[SPR_BOOKE_PID]);
--
--        qemu_fprintf(f, "MMUCFG " TARGET_FMT_lx " TLB0CFG " TARGET_FMT_lx
--                     " TLB1CFG " TARGET_FMT_lx "\n",
--                     env->spr[SPR_MMUCFG], env->spr[SPR_BOOKE_TLB0CFG],
--                     env->spr[SPR_BOOKE_TLB1CFG]);
-+        qemu_fprintf(f, " MAS0 %0*" PRIx64 "  MAS1 %0*" PRIx64
-+                     "   MAS2 %0*" PRIx64 "   MAS3 %0*" PRIx64 "\n",
-+                     w, env->spr[SPR_BOOKE_MAS0],
-+                     w, env->spr[SPR_BOOKE_MAS1],
-+                     w, env->spr[SPR_BOOKE_MAS2],
-+                     w, env->spr[SPR_BOOKE_MAS3]);
-+
-+        qemu_fprintf(f, " MAS4 %0*" PRIx64 "  MAS6 %0*" PRIx64
-+                     "   MAS7 %0*" PRIx64 "    PID %0*" PRIx64 "\n",
-+                     w, env->spr[SPR_BOOKE_MAS4],
-+                     w, env->spr[SPR_BOOKE_MAS6],
-+                     w, env->spr[SPR_BOOKE_MAS7],
-+                     w, env->spr[SPR_BOOKE_PID]);
-+
-+        qemu_fprintf(f, "MMUCFG %0*" PRIx64 " TLB0CFG %0*" PRIx64
-+                     " TLB1CFG %0*" PRIx64 "\n",
-+                     w, env->spr[SPR_MMUCFG],
-+                     w, env->spr[SPR_BOOKE_TLB0CFG],
-+                     w, env->spr[SPR_BOOKE_TLB1CFG]);
-         break;
-     default:
-         break;
-diff --git a/target/ppc/excp_helper.c b/target/ppc/excp_helper.c
-index 0be7c3aab7..4b60f708b9 100644
---- a/target/ppc/excp_helper.c
-+++ b/target/ppc/excp_helper.c
-@@ -139,7 +139,7 @@ static void dump_hcall(CPUPPCState *env)
- static void ppc_excp_debug_sw_tlb(CPUPPCState *env, int excp)
- {
-     const char *es;
--    target_ulong *miss, *cmp;
-+    uint64_t *miss, *cmp;
-     int en;
- 
-     if (!qemu_loglevel_mask(CPU_LOG_MMU)) {
-@@ -161,9 +161,9 @@ static void ppc_excp_debug_sw_tlb(CPUPPCState *env, int excp)
-         miss = &env->spr[SPR_DMISS];
-         cmp = &env->spr[SPR_DCMP];
-     }
--    qemu_log("6xx %sTLB miss: %cM " TARGET_FMT_lx " %cC "
--             TARGET_FMT_lx " H1 " TARGET_FMT_lx " H2 "
--             TARGET_FMT_lx " %08x\n", es, en, *miss, en, *cmp,
-+    qemu_log("6xx %sTLB miss: %cM %" PRIx64 " %cC "
-+             "%" PRIx64 " H1 %" PRIx64 " H2 "
-+             "%" PRIx64 " %08x\n", es, en, *miss, en, *cmp,
-              env->spr[SPR_HASH1], env->spr[SPR_HASH2],
-              env->error_code);
+ typedef struct ppcemb_tlb_t ppcemb_tlb_t;
+ struct ppcemb_tlb_t {
+     uint64_t RPN;
+-    target_ulong EPN;
+-    target_ulong PID;
+-    target_ulong size;
++    uint64_t EPN;
++    uint64_t PID;
++    uint64_t size;
+     uint32_t prot;
+     uint32_t attr; /* Storage attributes */
+ };
+@@ -1315,10 +1315,10 @@ struct CPUArchState {
+     ppc_slb_t slb[MAX_SLB_ENTRIES]; /* PowerPC 64 SLB area */
+     struct CPUBreakpoint *ciabr_breakpoint;
+     struct CPUWatchpoint *dawr_watchpoint[2];
+-    target_ulong sr[32];   /* segment registers */
++    uint64_t sr[32];   /* segment registers */
+     uint32_t nb_BATs;      /* number of BATs */
+-    target_ulong DBAT[2][8];
+-    target_ulong IBAT[2][8];
++    uint64_t DBAT[2][8];
++    uint64_t IBAT[2][8];
+     /* PowerPC TLB registers (for 4xx, e500 and 60x software driven TLBs) */
+     int32_t nb_tlb;  /* Total number of TLB */
+     int tlb_per_way; /* Speed-up helper: used to avoid divisions at run time */
+diff --git a/target/ppc/internal.h b/target/ppc/internal.h
+index 8ba12eb63d..0035146a87 100644
+--- a/target/ppc/internal.h
++++ b/target/ppc/internal.h
+@@ -282,7 +282,7 @@ static inline int pte_is_valid(target_ulong pte0)
+     return pte0 & 0x80000000 ? 1 : 0;
  }
-diff --git a/target/ppc/kvm.c b/target/ppc/kvm.c
-index 25105a4cdf..fe7117c71d 100644
---- a/target/ppc/kvm.c
-+++ b/target/ppc/kvm.c
-@@ -683,7 +683,7 @@ static void kvm_get_one_spr(CPUState *cs, uint64_t id, int spr)
-             break;
  
-         case KVM_REG_SIZE_U64:
--            env->spr[spr] = val.u64;
-+            env->spr[spr] = kvm_ppc_tl(val.u64);
-             break;
- 
-         default:
-@@ -1137,10 +1137,10 @@ static int kvmppc_get_booke_sregs(PowerPCCPU *cpu)
-     }
- 
-     if (sregs.u.e.features & KVM_SREGS_E_BASE) {
--        env->spr[SPR_BOOKE_CSRR0] = sregs.u.e.csrr0;
-+        env->spr[SPR_BOOKE_CSRR0] = kvm_ppc_tl(sregs.u.e.csrr0);
-         env->spr[SPR_BOOKE_CSRR1] = sregs.u.e.csrr1;
-         env->spr[SPR_BOOKE_ESR] = sregs.u.e.esr;
--        env->spr[SPR_BOOKE_DEAR] = sregs.u.e.dear;
-+        env->spr[SPR_BOOKE_DEAR] = kvm_ppc_tl(sregs.u.e.dear);
-         env->spr[SPR_BOOKE_MCSR] = sregs.u.e.mcsr;
-         env->spr[SPR_BOOKE_TSR] = sregs.u.e.tsr;
-         env->spr[SPR_BOOKE_TCR] = sregs.u.e.tcr;
-@@ -1152,10 +1152,10 @@ static int kvmppc_get_booke_sregs(PowerPCCPU *cpu)
- 
-     if (sregs.u.e.features & KVM_SREGS_E_ARCH206) {
-         env->spr[SPR_BOOKE_PIR] = sregs.u.e.pir;
--        env->spr[SPR_BOOKE_MCSRR0] = sregs.u.e.mcsrr0;
-+        env->spr[SPR_BOOKE_MCSRR0] = kvm_ppc_tl(sregs.u.e.mcsrr0);
-         env->spr[SPR_BOOKE_MCSRR1] = sregs.u.e.mcsrr1;
-         env->spr[SPR_BOOKE_DECAR] = sregs.u.e.decar;
--        env->spr[SPR_BOOKE_IVPR] = sregs.u.e.ivpr;
-+        env->spr[SPR_BOOKE_IVPR] = kvm_ppc_tl(sregs.u.e.ivpr);
-     }
- 
-     if (sregs.u.e.features & KVM_SREGS_E_64) {
-@@ -1163,7 +1163,7 @@ static int kvmppc_get_booke_sregs(PowerPCCPU *cpu)
-     }
- 
-     if (sregs.u.e.features & KVM_SREGS_E_SPRG8) {
--        env->spr[SPR_BOOKE_SPRG8] = sregs.u.e.sprg8;
-+        env->spr[SPR_BOOKE_SPRG8] = kvm_ppc_tl(sregs.u.e.sprg8);
-     }
- 
-     if (sregs.u.e.features & KVM_SREGS_E_IVOR) {
-@@ -1225,7 +1225,7 @@ static int kvmppc_get_booke_sregs(PowerPCCPU *cpu)
-     if (sregs.u.e.features & KVM_SREGS_E_ARCH206_MMU) {
-         env->spr[SPR_BOOKE_MAS0] = sregs.u.e.mas0;
-         env->spr[SPR_BOOKE_MAS1] = sregs.u.e.mas1;
--        env->spr[SPR_BOOKE_MAS2] = sregs.u.e.mas2;
-+        env->spr[SPR_BOOKE_MAS2] = kvm_ppc_tl(sregs.u.e.mas2);
-         env->spr[SPR_BOOKE_MAS3] = sregs.u.e.mas7_3 & 0xffffffff;
-         env->spr[SPR_BOOKE_MAS4] = sregs.u.e.mas4;
-         env->spr[SPR_BOOKE_MAS6] = sregs.u.e.mas6;
-@@ -1246,7 +1246,7 @@ static int kvmppc_get_booke_sregs(PowerPCCPU *cpu)
- 
-     if (sregs.u.e.impl_id == KVM_SREGS_E_IMPL_FSL) {
-         env->spr[SPR_E500_SVR] = sregs.u.e.impl.fsl.svr;
--        env->spr[SPR_Exxx_MCAR] = sregs.u.e.impl.fsl.mcar;
-+        env->spr[SPR_Exxx_MCAR] = kvm_ppc_tl(sregs.u.e.impl.fsl.mcar);
-         env->spr[SPR_HID0] = sregs.u.e.impl.fsl.hid0;
- 
-         if (sregs.u.e.impl.fsl.features & KVM_SREGS_E_FSL_PIDn) {
-@@ -1330,19 +1330,19 @@ int kvm_arch_get_registers(CPUState *cs, Error **errp)
-     env->msr = kvm_ppc_tl(regs.msr);
-     env->nip = kvm_ppc_tl(regs.pc);
- 
--    env->spr[SPR_SRR0] = regs.srr0;
--    env->spr[SPR_SRR1] = regs.srr1;
-+    env->spr[SPR_SRR0] = kvm_ppc_tl(regs.srr0);
-+    env->spr[SPR_SRR1] = kvm_ppc_tl(regs.srr1);
- 
--    env->spr[SPR_SPRG0] = regs.sprg0;
--    env->spr[SPR_SPRG1] = regs.sprg1;
--    env->spr[SPR_SPRG2] = regs.sprg2;
--    env->spr[SPR_SPRG3] = regs.sprg3;
--    env->spr[SPR_SPRG4] = regs.sprg4;
--    env->spr[SPR_SPRG5] = regs.sprg5;
--    env->spr[SPR_SPRG6] = regs.sprg6;
--    env->spr[SPR_SPRG7] = regs.sprg7;
-+    env->spr[SPR_SPRG0] = kvm_ppc_tl(regs.sprg0);
-+    env->spr[SPR_SPRG1] = kvm_ppc_tl(regs.sprg1);
-+    env->spr[SPR_SPRG2] = kvm_ppc_tl(regs.sprg2);
-+    env->spr[SPR_SPRG3] = kvm_ppc_tl(regs.sprg3);
-+    env->spr[SPR_SPRG4] = kvm_ppc_tl(regs.sprg4);
-+    env->spr[SPR_SPRG5] = kvm_ppc_tl(regs.sprg5);
-+    env->spr[SPR_SPRG6] = kvm_ppc_tl(regs.sprg6);
-+    env->spr[SPR_SPRG7] = kvm_ppc_tl(regs.sprg7);
- 
--    env->spr[SPR_BOOKE_PID] = regs.pid;
-+    env->spr[SPR_BOOKE_PID] = kvm_ppc_tl(regs.pid);
- 
-     for (i = 0; i < 32; i++) {
-         env->gpr[i] = kvm_ppc_tl(regs.gpr[i]);
+-static inline void pte_invalidate(target_ulong *pte0)
++static inline void pte_invalidate(uint64_t *pte0)
+ {
+     *pte0 &= ~0x80000000;
+ }
 diff --git a/target/ppc/machine.c b/target/ppc/machine.c
-index e24202f68a..28e4b019eb 100644
+index 28e4b019eb..715f1a7287 100644
 --- a/target/ppc/machine.c
 +++ b/target/ppc/machine.c
-@@ -789,7 +789,7 @@ const VMStateDescription vmstate_ppc_cpu = {
-         VMSTATE_TL(env.nip, PowerPCCPU),
- 
-         /* SPRs */
--        VMSTATE_UINTTL_ARRAY(env.spr, PowerPCCPU, 1024),
-+        VMSTATE_TL_ARRAY(env.spr, PowerPCCPU, 1024),
-         VMSTATE_UINT64(env.spe_acc, PowerPCCPU),
- 
-         VMSTATE_UNUSED(sizeof(target_ulong)), /* was env.reserve_addr */
-diff --git a/target/ppc/misc_helper.c b/target/ppc/misc_helper.c
-index 59e6573c86..8de43f1507 100644
---- a/target/ppc/misc_helper.c
-+++ b/target/ppc/misc_helper.c
-@@ -33,13 +33,13 @@
- /* SPR accesses */
- void HELPER(load_dump_spr)(CPUPPCState *env, uint32_t sprn)
- {
--    qemu_log("Read SPR %d %03x => " TARGET_FMT_lx "\n", sprn, sprn,
-+    qemu_log("Read SPR %d %03x => %" PRIx64 "\n", sprn, sprn,
-              env->spr[sprn]);
- }
- 
- void HELPER(store_dump_spr)(CPUPPCState *env, uint32_t sprn)
- {
--    qemu_log("Write SPR %d %03x <= " TARGET_FMT_lx "\n", sprn, sprn,
-+    qemu_log("Write SPR %d %03x <= %" PRIx64 "\n", sprn, sprn,
-              env->spr[sprn]);
- }
- 
-diff --git a/target/ppc/mmu-radix64.c b/target/ppc/mmu-radix64.c
-index a09ba2b8d1..52aa5fad99 100644
---- a/target/ppc/mmu-radix64.c
-+++ b/target/ppc/mmu-radix64.c
-@@ -728,8 +728,8 @@ static bool ppc_radix64_xlate_impl(PowerPCCPU *cpu, vaddr eaddr,
-      */
-     if (guest_visible && !ppc64_use_proc_tbl(cpu)) {
-         qemu_log_mask(LOG_GUEST_ERROR,
--                      "LPCR:UPRT not set in radix mode ! LPCR="
--                      TARGET_FMT_lx "\n", env->spr[SPR_LPCR]);
-+                      "LPCR:UPRT not set in radix mode ! LPCR=%" PRIx64 "\n",
-+                      env->spr[SPR_LPCR]);
+@@ -499,7 +499,7 @@ static const VMStateDescription vmstate_sr = {
+     .minimum_version_id = 1,
+     .needed = sr_needed,
+     .fields = (const VMStateField[]) {
+-        VMSTATE_UINTTL_ARRAY(env.sr, PowerPCCPU, 32),
++        VMSTATE_TL_ARRAY(env.sr, PowerPCCPU, 32),
+         VMSTATE_END_OF_LIST()
+     },
+ };
+@@ -584,9 +584,9 @@ static const VMStateDescription vmstate_tlb6xx_entry = {
+     .version_id = 1,
+     .minimum_version_id = 1,
+     .fields = (const VMStateField[]) {
+-        VMSTATE_UINTTL(pte0, ppc6xx_tlb_t),
+-        VMSTATE_UINTTL(pte1, ppc6xx_tlb_t),
+-        VMSTATE_UINTTL(EPN, ppc6xx_tlb_t),
++        VMSTATE_TL(pte0, ppc6xx_tlb_t),
++        VMSTATE_TL(pte1, ppc6xx_tlb_t),
++        VMSTATE_TL(EPN, ppc6xx_tlb_t),
+         VMSTATE_END_OF_LIST()
+     },
+ };
+@@ -621,9 +621,9 @@ static const VMStateDescription vmstate_tlbemb_entry = {
+     .minimum_version_id = 1,
+     .fields = (const VMStateField[]) {
+         VMSTATE_UINT64(RPN, ppcemb_tlb_t),
+-        VMSTATE_UINTTL(EPN, ppcemb_tlb_t),
+-        VMSTATE_UINTTL(PID, ppcemb_tlb_t),
+-        VMSTATE_UINTTL(size, ppcemb_tlb_t),
++        VMSTATE_TL(EPN, ppcemb_tlb_t),
++        VMSTATE_TL(PID, ppcemb_tlb_t),
++        VMSTATE_TL(size, ppcemb_tlb_t),
+         VMSTATE_UINT32(prot, ppcemb_tlb_t),
+         VMSTATE_UINT32(attr, ppcemb_tlb_t),
+         VMSTATE_END_OF_LIST()
+diff --git a/target/ppc/mmu-booke.c b/target/ppc/mmu-booke.c
+index 9cc66c613b..0f1fb902e7 100644
+--- a/target/ppc/mmu-booke.c
++++ b/target/ppc/mmu-booke.c
+@@ -38,7 +38,7 @@ static bool ppcemb_tlb_check(CPUPPCState *env, ppcemb_tlb_t *tlb,
      }
+     mask = ~(tlb->size - 1);
+     qemu_log_mask(CPU_LOG_MMU, "%s: TLB %d address " TARGET_FMT_lx
+-                  " PID %u <=> " TARGET_FMT_lx " " TARGET_FMT_lx " %u %x\n",
++                  " PID %u <=> %" PRIx64 " " TARGET_FMT_lx " %u %x\n",
+                   __func__, i, address, pid, tlb->EPN,
+                   mask, (uint32_t)tlb->PID, tlb->prot);
+     /* Check PID */
+diff --git a/target/ppc/mmu-hash32.c b/target/ppc/mmu-hash32.c
+index cbed4fe50b..fc8d5e2087 100644
+--- a/target/ppc/mmu-hash32.c
++++ b/target/ppc/mmu-hash32.c
+@@ -53,7 +53,7 @@ static hwaddr ppc_hash32_bat_lookup(PowerPCCPU *cpu, target_ulong ea,
+                                     int mmu_idx)
+ {
+     CPUPPCState *env = &cpu->env;
+-    target_ulong *BATlt, *BATut;
++    uint64_t *BATlt, *BATut;
+     bool ifetch = access_type == MMU_INST_FETCH;
+     int i;
  
-     /* Virtual Mode Access - get the fully qualified address */
+@@ -88,7 +88,7 @@ static hwaddr ppc_hash32_bat_lookup(PowerPCCPU *cpu, target_ulong ea,
+     /* No hit */
+ #if defined(DEBUG_BATS)
+     if (qemu_log_enabled()) {
+-        target_ulong *BATu, *BATl;
++        uint64_t *BATu, *BATl;
+         target_ulong BEPIl, BEPIu, bl;
+ 
+         LOG_BATS("no BAT match for " TARGET_FMT_lx ":\n", ea);
+@@ -98,8 +98,8 @@ static hwaddr ppc_hash32_bat_lookup(PowerPCCPU *cpu, target_ulong ea,
+             BEPIu = *BATu & BATU32_BEPIU;
+             BEPIl = *BATu & BATU32_BEPIL;
+             bl = (*BATu & 0x00001FFC) << 15;
+-            LOG_BATS("%s: %cBAT%d v " TARGET_FMT_lx " BATu " TARGET_FMT_lx
+-                     " BATl " TARGET_FMT_lx "\n\t" TARGET_FMT_lx " "
++            LOG_BATS("%s: %cBAT%d v " TARGET_FMT_lx " BATu %" PRIx64
++                     " BATl %" PRIx64 "\n\t" TARGET_FMT_lx " "
+                      TARGET_FMT_lx " " TARGET_FMT_lx "\n",
+                      __func__, ifetch ? 'I' : 'D', i, ea,
+                      *BATu, *BATl, BEPIu, BEPIl, bl);
+diff --git a/target/ppc/mmu_common.c b/target/ppc/mmu_common.c
+index 3b280837a8..3b8e845002 100644
+--- a/target/ppc/mmu_common.c
++++ b/target/ppc/mmu_common.c
+@@ -105,7 +105,7 @@ static int ppc6xx_tlb_check(CPUPPCState *env, hwaddr *raddr, int *prot,
+                             target_ulong ptem, bool key, bool nx)
+ {
+     ppc6xx_tlb_t *tlb;
+-    target_ulong *pte1p;
++    uint64_t *pte1p;
+     int nr, best, way, ret;
+     bool is_code = (access_type == MMU_INST_FETCH);
+ 
+@@ -118,15 +118,15 @@ static int ppc6xx_tlb_check(CPUPPCState *env, hwaddr *raddr, int *prot,
+         tlb = &env->tlb.tlb6[nr];
+         /* This test "emulates" the PTE index match for hardware TLBs */
+         if ((eaddr & TARGET_PAGE_MASK) != tlb->EPN) {
+-            qemu_log_mask(CPU_LOG_MMU, "TLB %d/%d %s [" TARGET_FMT_lx
+-                          " " TARGET_FMT_lx "] <> " TARGET_FMT_lx "\n",
++            qemu_log_mask(CPU_LOG_MMU, "TLB %d/%d %s [%" PRIx64
++                          " %" PRIx64 "] <> " TARGET_FMT_lx "\n",
+                           nr, env->nb_tlb,
+                           pte_is_valid(tlb->pte0) ? "valid" : "inval",
+                           tlb->EPN, tlb->EPN + TARGET_PAGE_SIZE, eaddr);
+             continue;
+         }
+-        qemu_log_mask(CPU_LOG_MMU, "TLB %d/%d %s " TARGET_FMT_lx " <> "
+-                      TARGET_FMT_lx " " TARGET_FMT_lx " %c %c\n",
++        qemu_log_mask(CPU_LOG_MMU, "TLB %d/%d %s %" PRIx64 " <> "
++                      TARGET_FMT_lx " %" PRIx64 " %c %c\n",
+                       nr, env->nb_tlb,
+                       pte_is_valid(tlb->pte0) ? "valid" : "inval",
+                       tlb->EPN, eaddr, tlb->pte1,
+@@ -206,7 +206,7 @@ static int get_bat_6xx_tlb(CPUPPCState *env, hwaddr *raddr, int *prot,
+                            target_ulong eaddr, MMUAccessType access_type,
+                            bool pr)
+ {
+-    target_ulong *BATlt, *BATut, *BATu, *BATl;
++    uint64_t *BATlt, *BATut, *BATu, *BATl;
+     target_ulong BEPIl, BEPIu, bl;
+     int i, ret = -1;
+     bool ifetch = access_type == MMU_INST_FETCH;
+@@ -226,7 +226,7 @@ static int get_bat_6xx_tlb(CPUPPCState *env, hwaddr *raddr, int *prot,
+         BEPIu = *BATu & BATU32_BEPIU;
+         BEPIl = *BATu & BATU32_BEPIL;
+         qemu_log_mask(CPU_LOG_MMU, "%s: %cBAT%d v " TARGET_FMT_lx " BATu "
+-                      TARGET_FMT_lx " BATl " TARGET_FMT_lx "\n", __func__,
++                      "%" PRIx64 " BATl %" PRIx64 "\n", __func__,
+                       ifetch ? 'I' : 'D', i, eaddr, *BATu, *BATl);
+         bl = (*BATu & BATU32_BL) << 15;
+         if ((!pr && (*BATu & BATU32_VS)) || (pr && (*BATu & BATU32_VP))) {
+@@ -262,7 +262,7 @@ static int get_bat_6xx_tlb(CPUPPCState *env, hwaddr *raddr, int *prot,
+                 BEPIl = *BATu & BATU32_BEPIL;
+                 bl = (*BATu & BATU32_BL) << 15;
+                 qemu_log_mask(CPU_LOG_MMU, "%s: %cBAT%d v " TARGET_FMT_lx
+-                              " BATu " TARGET_FMT_lx " BATl " TARGET_FMT_lx
++                              " BATu %" PRIx64 " BATl %" PRIx64
+                               "\n\t" TARGET_FMT_lx " " TARGET_FMT_lx " "
+                               TARGET_FMT_lx "\n", __func__, ifetch ? 'I' : 'D',
+                               i, eaddr, *BATu, *BATl, BEPIu, BEPIl, bl);
+@@ -479,7 +479,7 @@ static void mmubooke206_dump_mmu(CPUPPCState *env)
+ 
+ static void mmu6xx_dump_BATs(CPUPPCState *env, int type)
+ {
+-    target_ulong *BATlt, *BATut, *BATu, *BATl;
++    uint64_t *BATlt, *BATut, *BATu, *BATl;
+     target_ulong BEPIl, BEPIu, bl;
+     int i;
+ 
+@@ -500,8 +500,8 @@ static void mmu6xx_dump_BATs(CPUPPCState *env, int type)
+         BEPIu = *BATu & BATU32_BEPIU;
+         BEPIl = *BATu & BATU32_BEPIL;
+         bl = (*BATu & BATU32_BL) << 15;
+-        qemu_printf("%s BAT%d BATu " TARGET_FMT_lx
+-                    " BATl " TARGET_FMT_lx "\n\t" TARGET_FMT_lx " "
++        qemu_printf("%s BAT%d BATu %" PRIx64
++                    " BATl %" PRIx64 "\n\t" TARGET_FMT_lx " "
+                     TARGET_FMT_lx " " TARGET_FMT_lx "\n",
+                     type == ACCESS_CODE ? "code" : "data", i,
+                     *BATu, *BATl, BEPIu, BEPIl, bl);
+@@ -548,7 +548,7 @@ static void mmu6xx_dump_mmu(CPUPPCState *env)
+ 
+                 tlb = &env->tlb.tlb6[entry];
+                 qemu_printf("%s TLB %02d/%02d way:%d %s ["
+-                            TARGET_FMT_lx " " TARGET_FMT_lx "]\n",
++                            "%" PRIx64 " %" PRIx64 "]\n",
+                             type ? "code" : "data", entry % env->nb_tlb,
+                             env->nb_tlb, way,
+                             pte_is_valid(tlb->pte0) ? "valid" : "inval",
+diff --git a/target/ppc/mmu_helper.c b/target/ppc/mmu_helper.c
+index 413ed86237..5639c6d41e 100644
+--- a/target/ppc/mmu_helper.c
++++ b/target/ppc/mmu_helper.c
+@@ -342,7 +342,7 @@ target_ulong HELPER(load_sr)(CPUPPCState *env, target_ulong sr_num)
+ void HELPER(store_sr)(CPUPPCState *env, target_ulong srnum, target_ulong value)
+ {
+     qemu_log_mask(CPU_LOG_MMU,
+-            "%s: reg=%d " TARGET_FMT_lx " " TARGET_FMT_lx "\n", __func__,
++            "%s: reg=%d " TARGET_FMT_lx " %" PRIx64 "\n", __func__,
+             (int)srnum, value, env->sr[srnum]);
+ #if defined(TARGET_PPC64)
+     if (mmu_is_64bit(env->mmu_model)) {
+@@ -752,7 +752,7 @@ void HELPER(4xx_tlbwe_hi)(CPUPPCState *env, target_ulong entry,
+     /* Invalidate previous TLB (if it's valid) */
+     if ((tlb->prot & PAGE_VALID) && tlb->PID == env->spr[SPR_40x_PID]) {
+         qemu_log_mask(CPU_LOG_MMU, "%s: invalidate old TLB %d start "
+-                      TARGET_FMT_lx " end " TARGET_FMT_lx "\n", __func__,
++                      "%" PRIx64 " end %" PRIx64 "\n", __func__,
+                       (int)entry, tlb->EPN, tlb->EPN + tlb->size);
+         ppcemb_tlb_flush(cs, tlb);
+     }
+@@ -763,7 +763,7 @@ void HELPER(4xx_tlbwe_hi)(CPUPPCState *env, target_ulong entry,
+      * If this ever occurs, we should implement TARGET_PAGE_BITS_VARY
+      */
+     if ((val & PPC4XX_TLBHI_V) && tlb->size < TARGET_PAGE_SIZE) {
+-        cpu_abort(cs, "TLB size " TARGET_FMT_lu " < %u "
++        cpu_abort(cs, "TLB size %" PRIu64 " < %u "
+                   "are not supported (%d)\n"
+                   "Please implement TARGET_PAGE_BITS_VARY\n",
+                   tlb->size, TARGET_PAGE_SIZE, (int)((val >> 7) & 0x7));
+@@ -781,7 +781,7 @@ void HELPER(4xx_tlbwe_hi)(CPUPPCState *env, target_ulong entry,
+     }
+     tlb->PID = env->spr[SPR_40x_PID]; /* PID */
+     qemu_log_mask(CPU_LOG_MMU, "%s: set up TLB %d RPN " HWADDR_FMT_plx
+-                  " EPN " TARGET_FMT_lx " size " TARGET_FMT_lx
++                  " EPN %" PRIx64 " size %" PRIx64
+                   " prot %c%c%c%c PID %d\n", __func__,
+                   (int)entry, tlb->RPN, tlb->EPN, tlb->size,
+                   tlb->prot & PAGE_READ ? 'r' : '-',
+@@ -803,7 +803,7 @@ void HELPER(4xx_tlbwe_lo)(CPUPPCState *env, target_ulong entry,
+     /* Invalidate previous TLB (if it's valid) */
+     if ((tlb->prot & PAGE_VALID) && tlb->PID == env->spr[SPR_40x_PID]) {
+         qemu_log_mask(CPU_LOG_MMU, "%s: invalidate old TLB %d start "
+-                      TARGET_FMT_lx " end " TARGET_FMT_lx "\n", __func__,
++                      "%" PRIx64 " end %" PRIx64 "\n", __func__,
+                       (int)entry, tlb->EPN, tlb->EPN + tlb->size);
+         ppcemb_tlb_flush(cs, tlb);
+     }
+@@ -817,8 +817,8 @@ void HELPER(4xx_tlbwe_lo)(CPUPPCState *env, target_ulong entry,
+         tlb->prot |= PAGE_WRITE;
+     }
+     qemu_log_mask(CPU_LOG_MMU, "%s: set up TLB %d RPN " HWADDR_FMT_plx
+-                  " EPN " TARGET_FMT_lx
+-                  " size " TARGET_FMT_lx " prot %c%c%c%c PID %d\n", __func__,
++                  " EPN %" PRIx64
++                  " size %" PRIx64 " prot %c%c%c%c PID %d\n", __func__,
+                   (int)entry, tlb->RPN, tlb->EPN, tlb->size,
+                   tlb->prot & PAGE_READ ? 'r' : '-',
+                   tlb->prot & PAGE_WRITE ? 'w' : '-',
+@@ -864,7 +864,7 @@ void HELPER(440_tlbwe)(CPUPPCState *env, uint32_t word, target_ulong entry,
+     /* Invalidate previous TLB (if it's valid) */
+     if ((tlb->prot & PAGE_VALID) && mmubooke_pid_match(env, tlb)) {
+         qemu_log_mask(CPU_LOG_MMU, "%s: invalidate old TLB %d start "
+-                      TARGET_FMT_lx " end " TARGET_FMT_lx "\n", __func__,
++                      "%" PRIx64 " end %" PRIx64 "\n", __func__,
+                       (int)entry, tlb->EPN, tlb->EPN + tlb->size);
+         ppcemb_tlb_flush(env_cpu(env), tlb);
+     }
 diff --git a/target/ppc/translate.c b/target/ppc/translate.c
-index 2692087dcc..a1fa692e3b 100644
+index a1fa692e3b..137f4d1165 100644
 --- a/target/ppc/translate.c
 +++ b/target/ppc/translate.c
-@@ -293,12 +293,12 @@ static inline bool gen_serialize_core_lpar(DisasContext *ctx)
- /* SPR load/store helpers */
- static inline void gen_load_spr(TCGv t, int reg)
+@@ -844,15 +844,13 @@ void spr_write_tbu40(DisasContext *ctx, int sprn, int gprn)
+ void spr_read_ibat(DisasContext *ctx, int gprn, int sprn)
  {
--    tcg_gen_ld_tl(t, tcg_env, offsetof(CPUPPCState, spr[reg]));
-+    tcg_gen_ld_tl(t, tcg_env, PPC_TL_OFFSET(spr[reg]));
+     tcg_gen_ld_tl(cpu_gpr[gprn], tcg_env,
+-                  offsetof(CPUPPCState,
+-                           IBAT[sprn & 1][(sprn - SPR_IBAT0U) / 2]));
++                  PPC_TL_OFFSET(IBAT[sprn & 1][(sprn - SPR_IBAT0U) / 2]));
  }
  
- static inline void gen_store_spr(int reg, TCGv t)
+ void spr_read_ibat_h(DisasContext *ctx, int gprn, int sprn)
  {
--    tcg_gen_st_tl(t, tcg_env, offsetof(CPUPPCState, spr[reg]));
-+    tcg_gen_st_tl(t, tcg_env, PPC_TL_OFFSET(spr[reg]));
+     tcg_gen_ld_tl(cpu_gpr[gprn], tcg_env,
+-                  offsetof(CPUPPCState,
+-                           IBAT[sprn & 1][((sprn - SPR_IBAT4U) / 2) + 4]));
++                  PPC_TL_OFFSET(IBAT[sprn & 1][((sprn - SPR_IBAT4U) / 2) + 4]));
  }
  
- static inline void gen_set_access_type(DisasContext *ctx, int access_type)
+ void spr_write_ibatu(DisasContext *ctx, int sprn, int gprn)
+@@ -884,15 +882,13 @@ void spr_write_ibatl_h(DisasContext *ctx, int sprn, int gprn)
+ void spr_read_dbat(DisasContext *ctx, int gprn, int sprn)
+ {
+     tcg_gen_ld_tl(cpu_gpr[gprn], tcg_env,
+-                  offsetof(CPUPPCState,
+-                           DBAT[sprn & 1][(sprn - SPR_DBAT0U) / 2]));
++                  PPC_TL_OFFSET(DBAT[sprn & 1][(sprn - SPR_DBAT0U) / 2]));
+ }
+ 
+ void spr_read_dbat_h(DisasContext *ctx, int gprn, int sprn)
+ {
+     tcg_gen_ld_tl(cpu_gpr[gprn], tcg_env,
+-                  offsetof(CPUPPCState,
+-                           DBAT[sprn & 1][((sprn - SPR_DBAT4U) / 2) + 4]));
++                  PPC_TL_OFFSET(DBAT[sprn & 1][((sprn - SPR_DBAT4U) / 2) + 4]));
+ }
+ 
+ void spr_write_dbatu(DisasContext *ctx, int sprn, int gprn)
 -- 
 2.55.0
 
