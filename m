@@ -1,59 +1,106 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44777606A31F
-	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 09:33:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FD46606A31F
+	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 09:41:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kaod.org header.i=@kaod.org header.a=rsa-sha256 header.s=ovhmo393970-selector1 header.b=o2Ukc0lV
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=fMeZNiYX;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Bo3mDhka
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdlN3-0007na-OB; Wed, 16 Dec 2026 04:32:25 -0500
+	id 1xdlV1-00013z-PJ; Wed, 16 Dec 2026 04:40:39 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@kaod.org>)
- id 1xdlN0-0007me-Pr; Wed, 16 Dec 2026 04:32:22 -0500
-Received: from smtpout1.mo2.mail-out.ovh.net ([79.137.123.219])
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xdlV0-00013p-Lv
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 04:40:38 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@kaod.org>)
- id 1xdlMx-0001hC-2y; Wed, 16 Dec 2026 04:32:22 -0500
-Received: from director5.derp.mail-out.ovh.net
- (director5.derp.mail-out.ovh.net [79.137.60.225])
- by mo2.mail-out.ovh.net (Postfix) with ESMTPS id 4jq7wj6tbtz41gW;
- Wed, 16 Dec 2026 09:32:05 +0000 (UTC)
-Received: from director5.derp.mail-out.ovh.net
- (director5.derp.mail-out.ovh.net. [127.0.0.1])
- by director5.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
- for <jamin_lin@aspeedtech.com>; Wed, 16 Dec 2026 09:32:05 +0000 (UTC)
-Received: from mta2.priv.ovhmail-u2.ea.mail.ovh.net (unknown [10.110.164.204])
- by director5.derp.mail-out.ovh.net (Postfix) with ESMTPS id
- 4jq7wj2VC7z6M4L; Wed, 16 Dec 2026 09:32:05 +0000 (UTC)
-Received: from kaod.org (unknown [10.1.6.6])
- (Authenticated sender: clg@kaod.org)
- by mta2.priv.ovhmail-u2.ea.mail.ovh.net (Postfix) with ESMTPSA id E2DE594229A; 
- Wed, 16 Dec 2026 09:32:04 +0000 (UTC)
-Authentication-Results: garm.ovh; auth=pass
- (GARM-103G005d9c2cb5a-146a-4c71-be6a-34973f391a34,
- DB545A07BDB28B900FB8AB683097910688869C85) smtp.auth=clg@kaod.org
-X-OVh-ClientIp: 82.66.77.115
-Message-ID: <e6a5b346-e6e3-471d-8ced-7e6c41902001@kaod.org>
-Date: Wed, 16 Dec 2026 10:32:02 +0100
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xdlUy-0005di-7O
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 04:40:38 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1797414034;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+ bh=JrBVNZ2npHMRqOJ7sdA15MDVIqeroVi8QlFgDN8PKwM=;
+ b=fMeZNiYXPdWOIxv2r+M/WZs6YYYA+BLxLliuUjmOknJmRL4ZFSLsnw++yL5Qtn8wxHSjZ+
+ zj9qOw9dHQHOVddnWVor7Aa41l4LRqtcMcwLgUn+wa2H3pQPEkMcyBkPXjY/fL5dfdKfIo
+ Eg/WSW+VpqdhpBbduxXpe+niWxkcmqw=
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-330-M2SLmN2HMKGFnDsZc0Llng-1; Wed, 16 Dec 2026 09:40:30 +0000
+X-MC-Unique: M2SLmN2HMKGFnDsZc0Llng-1
+X-Mimecast-MFC-AGG-ID: M2SLmN2HMKGFnDsZc0Llng_1797414029
+Received: by mail-wm1-f69.google.com with SMTP id
+ 5b1f17b1804b1-4bc3706863dso11900085e9.2
+ for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 01:40:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=redhat.com; s=google; t=1797414029; x=1798018829; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:autocrypt
+ :content-language:from:references:cc:to:subject:user-agent
+ :mime-version:date:message-id:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=JrBVNZ2npHMRqOJ7sdA15MDVIqeroVi8QlFgDN8PKwM=;
+ b=Bo3mDhkamOOI2+MPH+DuO3FYCxkDprX+krBKvpGr4EoQTtgcQucmVCSlfSiOsXXPgc
+ tSJ1Efu2F+OZAo2DogAeL+2ZzDaaEa6si1qvjcUbhQj1H1mfbfT8OqoZpOw0FvpX8C7z
+ jh1DXoCRw8xKMOMm6cpiD9/gvmC9cu7fUdyMpv7MLdiG1qblBIyx23N3XAUk24GORp/w
+ iwNPBg1w8FISGDe9gdgKoMHFJ6Mu+UsPGJKxJIqPP/vwq36I2fbicA6utkrsO7GqPANJ
+ Vc1XV8S86/fVD+XDL0V8yadSaFxQmPx9lMY81EyX53YkNY5YJIhjpuG/Vp09i1QfDYl6
+ swOQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797414029; x=1798018829;
+ h=content-transfer-encoding:content-type:in-reply-to:autocrypt
+ :content-language:from:references:cc:to:subject:user-agent
+ :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=JrBVNZ2npHMRqOJ7sdA15MDVIqeroVi8QlFgDN8PKwM=;
+ b=VeWjSf8jL7/HLc3ABg3YUz393+kAecNR25e3SNhjD+8NXacTHRMiCcqjy9IfegFDKn
+ TFLWkvmO/DyZ5vNcZbOwvbNchzBIXt/4LtE+GEFv6LRPb6fDfw59LixQn1JkgFru1MT+
+ tb1zzaK7adMaHPat/W73dBrkaA5lkoRAt9sDgWvywgzxu6fHNpdWKNKuiq5qC15cQRdJ
+ kaPD/YwOZTbdMzf0HzsGrkVNV+8X9VUL+FA3XOhBEKwMJcHLpIbvnchYTc0xcrMtnRmo
+ sOm4CfBXGTc2osw9IXf/SqyxHe9xvM1IbvvN1QiFnpB0zDTmcGRSZPFXwzlDkB+N2huh
+ IIHw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEg4vWzQr63WRCWq5452XuzAF8NZQRZriNKQghpPboya2P36B2oy8uDQISR+ONoJD22ppApF5lk/CTE@nongnu.org
+X-Gm-Message-State: AB4q+uGM8RUh1dt5bDpcTQZEb0Cz90/JY8fN3nYo0mm3/TAz9phL8jT6
+ 4cgsKYTAPOPQryVSdu+59PT9wnGHO72PP24pEh+NAnVcEmp+URhsYj2GuA1+TsyWaKCtzx/wKBq
+ XLlrRAxk8naUxEQH5LQklBntDgTpgBllGiNdyn5qSM5dQt39YM4DqFFun
+X-Gm-Gg: AZFdTZe0d99VJ3gdnlwhVAobHQnOYHFe/l3oOuwl1yRBZAk8uKo3ZhQna/kwoQl5Qru
+ obL1PEgY5Yln1gTLEjiC/MrzDQu87eu/MeR4VQ5OjemMzrQtHokzxkVyK5E+9XeZz6YXeIP11iH
+ a/iByJJt3oUeqDwGErPgg3St4jMVvZmJ5l7QFBZDs+AGladLR/v7n8fsBd2Y2Iu223pM7WS8o3V
+ jM99d5ypS5zLTT1MShEUl35Du1JIo+z2FCIREohTe1F9X2wMDu9+fwBnqJSa5beUfEwKO+vZedS
+ UjJH2l9nPsWm6CNi3L2wHsObJyAJRoNFrRGYqFjkSaYHZjecQrbaBFYVvRJz5V1le6lNoV4lC3R
+ OFxgUHfFfCstSYSCqqBLMer28JFqRnGv1IoIIdVRdYpgXzhU2z7M+78u2XmF2TG/Q1fX7XPqVgo
+ 5MenXeodASalKk3dMNgortnucj
+X-Received: by 2002:a05:600c:310f:b0:4bd:8956:753a with SMTP id
+ 5b1f17b1804b1-4bd92e46db9mr38448765e9.24.1797414029063; 
+ Wed, 16 Dec 2026 01:40:29 -0800 (PST)
+X-Received: by 2002:a05:600c:310f:b0:4bd:8956:753a with SMTP id
+ 5b1f17b1804b1-4bd92e46db9mr38448355e9.24.1797414028645; 
+ Wed, 16 Dec 2026 01:40:28 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:11c3:86f0:970c:89f0:ad32:f84d?
+ ([2a01:e0a:11c3:86f0:970c:89f0:ad32:f84d])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bd8977c55dsm134761155e9.3.2026.12.16.01.40.27
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Wed, 16 Dec 2026 01:40:28 -0800 (PST)
+Message-ID: <d486e2c2-728c-4dee-a511-7088b35f3c3a@redhat.com>
+Date: Wed, 16 Dec 2026 10:40:27 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 00/11] Add SSP/TSP power control and DRAM remap support
- for AST2700
-To: Jamin Lin <jamin_lin@aspeedtech.com>,
- Peter Maydell <peter.maydell@linaro.org>,
- Kane Chen <kane_chen@aspeedtech.com>,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- "open list:ASPEED BMCs" <qemu-arm@nongnu.org>,
- "open list:All patches CC here" <qemu-devel@nongnu.org>
-Cc: Troy Lee <troy_lee@aspeedtech.com>
-References: <20261124055150.1328856-1-jamin_lin@aspeedtech.com>
-From: =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@kaod.org>
+Subject: Re: [PATCH 2/2] vfio: fix memory leaks during realize failures
+To: Mark Cave-Ayland <mark.caveayland@nutanix.com>, qemu-devel@nongnu.org
+Cc: Alex Williamson <alex@shazbot.org>
+References: <20261214073316.3307800-1-clg@redhat.com>
+ <20261214073316.3307800-3-clg@redhat.com>
+ <7dca4695-b20c-4c60-828c-19c1ddf066fd@nutanix.com>
+From: =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@redhat.com>
 Content-Language: en-US, fr
-Autocrypt: addr=clg@kaod.org; keydata=
+Autocrypt: addr=clg@redhat.com; keydata=
  xsFNBFu8o3UBEADP+oJVJaWm5vzZa/iLgpBAuzxSmNYhURZH+guITvSySk30YWfLYGBWQgeo
  8NzNXBY3cH7JX3/a0jzmhDc0U61qFxVgrPqs1PQOjp7yRSFuDAnjtRqNvWkvlnRWLFq4+U5t
  yzYe4SFMjFb6Oc0xkQmaK2flmiJNnnxPttYwKBPd98WfXMmjwAv7QfwW+OL3VlTPADgzkcqj
@@ -63,62 +110,51 @@ Autocrypt: addr=clg@kaod.org; keydata=
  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
- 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
-In-Reply-To: <20261124055150.1328856-1-jamin_lin@aspeedtech.com>
+ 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
+ uVKe8BVz4atMOoktmt0GWTOC8P4=
+In-Reply-To: <7dca4695-b20c-4c60-828c-19c1ddf066fd@nutanix.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-x-ovh-tracer-id: 6527123236335365235
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTGVnNbkzAoXhknoR8qzz51w9+33GOBV55WnDMCld+1blLpZzV+kSB60y9SeY+QDVb+n9hoiMFeZ0hHKyeejMwwAn0g+tahrpOAT46wuQZ9hz06UvOeKDQgYKWvDFAM49mpzwTEtL9ryhzmJAYR6PZmbWftoti6qBmrrjOUhBfkpWGXQlxRkylnnZOf+kxwel+ihpm4aeclp2rWBHmlV6ticakUDl4FDQn7wUuiBv1bIp9FaOk8JLi8hZIBDbi/Vu4s3SFqaNc84GJINoV3AKdHdraMIz2cd3csjJCk5UgsrTxN7G9Oj1fqYgoe24+t0NM3TNqLbkQ7s/wXCDXHw6aQMTCg8gtXzC3dIVfQ4J5+zsrryjPA9n/OEItOUmabmBBZo4Yt+SxbE6YTiYfwiAlF8zezze1yw6xs9/ATQdqCuubpA/u57n9JL2TN1ZYYHHWRgLb29ux/t2f04mtUPGL6rGNs9GNr2erAXDAzpuTRdk308H4CykSaM4gOi2FRXQzzDKiyCzkfbDdRJCgg4oz8c/oYt2H8lccbRDD7yA3vDbw6tdtG8FMoxev5avOgdoQBnngOTehRDg/NTMXjSIQK+N87PqoibHjsndMFgcZPw61lJXP+TvP2jzh+ZnDs85XMEoaRPDx6GgjLjedxgSdvrWyWB9+LbnDT5XJErWqdu6A
-DKIM-Signature: a=rsa-sha256; bh=64S7GOIkHAc94jJvbFLOucwbTGgPMgUPFOOUUaMEQ9k=; 
- c=relaxed/relaxed; d=kaod.org; h=From; s=ovhmo393970-selector1;
- t=1797413526; v=1;
- b=o2Ukc0lVmZBSRxCU7RvlTdUertB/OnXaP+i1C7EUdDAF7Vz9TOAXXAe7bhCYpyd3NciYxWm+
- S5axdkuYu3FHROtLa21xBhgSXG2k6NYZjD4VQVvVHtoq/GTcvkSOscxNSySqIz3Xlmbfo68rVgy
- VTVwGCFH09+o8gav0hM61e7eI2cgVzEml6htBa12D4o3XNN9UahOYaDT5qo7TgRpQn6M9ZjBk4W
- FVNMWSFy7f6DNEaUCR2LQdUX+8ytUHKYIJhcG0KS/Kfe9HF1MvAtilvZMCZCsop92mrJhfOHbSj
- fvoEpBCjt+pmPz/GTadTpAdawY+seoUIyTLWTdJnWIfwg==
-Received-SPF: pass client-ip=79.137.123.219; envelope-from=clg@kaod.org;
- helo=smtpout1.mo2.mail-out.ovh.net
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=clg@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -42
+X-Spam_score: -4.3
+X-Spam_bar: ----
+X-Spam_report: (-4.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.523,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -130,113 +166,94 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/24/26 06:51, Jamin Lin wrote:
-> This series improves AST2700 platform support by aligning SSP/TSP
-> power and reset behavior with hardware, and enabling DRAM remapping
-> required for proper firmware boot flow.
+On 12/14/26 18:39, Mark Cave-Ayland wrote:
+> On 14/12/2026 07:33, Cédric Le Goater wrote:
 > 
-> This series depends on:
-> [v4,0/9] Refactor AST2700 SCU preparation for coprocessors
-> https://www.mail-archive.com/qemu-devel@nongnu.org/msg1209540.html
+>> From: Mark Cave-Ayland <mark.caveayland@nutanix.com>
+>>
+>> Both VFIOBAR and VFIORegion allocate a new MemoryRegion for use with the owner
+>> being the vfio-pci device itself. In the normal case where the vfio-pci device
+>> is finalized, the refcount on these MemoryRegions is decremented as normal
+>> causing them to be removed.
+>>
+>> Unfortunately this doesn't work if the vfio-pci device realize() function
+>> itself fails: in this case the vfio-pci device is never finalized leaving
+>> these MemoryRegions still allocated when the QEMU process terminates.
+>>
+>> Ensure that these MemoryRegions are always removed by manually unparenting
+>> them in the corresponding vfio_bars_finalize() and vfio_region_finalize()
+>> functions.
+>>
+>> Signed-off-by: Mark Cave-Ayland <mark.caveayland@nutanix.com>
+>> Link: https://urldefense.proofpoint.com/v2/url?u=https-3A__lore.kernel.org_qemu-2Ddevel_20261112094802.2904005-2D1-2Dmark.caveayland-40nutanix.com&d=DwIDaQ&c=s883GpUCOChKOHiocYtGcg&r=c23RpsaH4D2MKyD3EPJTDa0BAxz6tV8aUJqVSoytEiY&m=Jj9WRkp2iJy4o3hrzWXks9e8SJn4gjzWQSNF-kPgCWoxdBPoA3RTzICgDZl-bbZI&s=u736BViGxBzxEAdx8zfbVC_uOQe1NT0yUWheSOrJH28&e=
+>> [ clg: also unparent region->mmaps[i].mem as in vfio_subregion_unmap() ]
+>> Signed-off-by: Cédric Le Goater <clg@redhat.com>
+>> ---
+>>   hw/vfio/pci.c    | 1 +
+>>   hw/vfio/region.c | 2 ++
+>>   2 files changed, 3 insertions(+)
+>>
+>> diff --git a/hw/vfio/pci.c b/hw/vfio/pci.c
+>> index 182d875baa71..c7795fb02f0d 100644
+>> --- a/hw/vfio/pci.c
+>> +++ b/hw/vfio/pci.c
+>> @@ -419,6 +419,7 @@ static void vfio_bars_finalize(VFIOPCIDevice *vdev)
+>>           vfio_region_finalize(&bar->region);
+>>           if (bar->mr) {
+>>               assert(bar->size);
+>> +            object_unparent(OBJECT(bar->mr));
+>>               g_free(bar->mr);
+>>               bar->mr = NULL;
+>>           }
+>> diff --git a/hw/vfio/region.c b/hw/vfio/region.c
+>> index 8de26f3d9b59..93ea3b11fe1d 100644
+>> --- a/hw/vfio/region.c
+>> +++ b/hw/vfio/region.c
+>> @@ -519,10 +519,12 @@ void vfio_region_finalize(VFIORegion *region)
+>>       for (i = 0; i < region->nr_mmaps; i++) {
+>>           if (region->mmaps[i].mmap) {
+>> +            object_unparent(OBJECT(&region->mmaps[i].mem));
+>>               munmap(region->mmaps[i].mmap, region->mmaps[i].size);
+>>           }
+>>       }
+>> +    object_unparent(OBJECT(region->mem));
+>>       g_free(region->mem);
+>>       g_free(region->mmaps);
 > 
-> v1:
->    1. The changes move DRAM/SDMC initialization earlier to support memory
-> aliasing, add DRAM aliases for SSP/TSP SDRAM remap, and implement
-> SSP/TSP reset, power-on, and remap controls via SCU registers.
->    2. With these updates, SSP and TSP can be booted via PSP and load their
-> binaries from DRAM. Functional tests and documentation are updated
-> accordingly.
-> 
-> v2:
->    Fix "make check" failure caused by both AST2700 and AST1700 realizing the same
->    TYPE_AST2700_SCU model.
->    
-> v3:
->   1. Drop "Move DRAM and SDMC initialization earlier to support memory aliasing"
->   2. Support SPI/FMC FIFO Mode
->   3. Add unimplemented devices
-> 
-> v4:
->   1. Introduce Aspeed2700SCU subclass and separate from generic SCU.
->   2. Add separate reset handler for AST2700 SCUIO
->   3. Add AST2700 SCUIO RNG control and data registers
->   4. Share single SCUIO instance across PSP, SSP, and TSP
->   5. Fix AST2700 FC hardware strap settings
-> 
-> v5:
->   1. To speed up the review process, move the following patches into a separate
->      patch series, as they are not directly related to the main topic of this series:
->   
->      [v4,01/21] hw/misc/aspeed_scu: Introduce Aspeed2700SCU subclass and separate from generic SCU
->      [v4,02/21] hw/misc/aspeed_scu: Add separate reset handler for AST2700 SCUIO
->      [v4,11/21] hw/arm/ast27x0: Share FMC controller with SSP and TSP
->      [v4,12/21] hw/arm/aspeed_ast27x0: Add unimplemented Privilege Controller MMIO regions for SSP/TSP (Merged)
->      [v4,13/21] hw/arm/aspeed_ast27x0: Add unimplemented OTP controller MMIO regions for SSP/TSP (Merged)
->      [v4,14/21] hw/block/m25p80: Implement volatile status register write enable for Winbond
->      [v4,15/21] hw/ssi/aspeed_smc: Add Data FIFO-based flash access support for AST2700
->      [v4,16/21] hw/misc/aspeed_scu: Drop noisy unhandled read logs for AST2700 SCU/SCUIO (Merged)
->      [v4,17/21] hw/misc/aspeed_scu: Add AST2700 SCUIO RNG control and data registers (Merged)
->      [v4,18/21] hw/arm/ast27x0: Share single SCUIO instance across PSP, SSP, and TSP
->      [v4,19/21] hw/arm/aspeed_ast27x0-fc: Fix hardware strap settings (Merged)
->      
->    2. Add memory_region_transaction_begin() and memory_region_transaction_commit()
->       to protect the transaction.
-> 
-> v6:
->    1. Move the DRAM remap MemoryRegions from the SCU to the SSP/TSP
->       coprocessor state itself.
->    2. Set ssp_cpuid/tsp_cpuid directly once the SSP/TSP's armv7m core is
->       realized, instead of pre-guessing them from board code via a QOM
->       property.
->    3. Correct AST2700 SCU to SCUIO to AST1700
-> 
-> v7:
->    1. SSP/TSP no longer write into the SCU; the board wires the remap
->       aliases and cpu_index after realize.
->    2. Drop the redundant AST2700 SCU realize wrapper.
-> 
-> Jamin Lin (11):
->    hw/arm/aspeed_ast1700: Correct AST2700 SCU to SCUIO
->    hw/arm/ast27x0: Start SSP in powered-off state to match hardware
->      behavior
->    hw/arm/ast27x0: Start TSP in powered-off state to match hardware
->      behavior
->    hw/arm/ast27x0: Add DRAM alias for SSP SDRAM remap
->    hw/arm/ast27x0: Add DRAM alias for TSP SDRAM remap
->    hw/misc/aspeed_scu: Implement SSP reset and power-on control via SCU
->      registers
->    hw/misc/aspeed_scu: Implement TSP reset and power-on control via SCU
->      registers
->    hw/misc/aspeed_scu: Add SCU support for SSP SDRAM remap
->    hw/misc/aspeed_scu: Add SCU support for TSP SDRAM remap
->    tests/functional/aarch64/test_aspeed_ast2700fc: Boot SSP/TSP via PSP
->      and load binaries from DRAM
->    docs: Add support vbootrom and update Manual boot for ast2700fc
-> 
->   docs/system/arm/aspeed.rst                    |  42 ++-
->   include/hw/arm/aspeed_ast1700.h               |   2 +-
->   include/hw/arm/aspeed_coprocessor.h           |   2 +
->   include/hw/misc/aspeed_scu.h                  |   5 +
->   hw/arm/aspeed_ast1700.c                       |  22 +-
->   hw/arm/aspeed_ast27x0-fc.c                    |  16 ++
->   hw/arm/aspeed_ast27x0-ssp.c                   |  31 +++
->   hw/arm/aspeed_ast27x0-tsp.c                   |  24 ++
->   hw/misc/aspeed_scu.c                          | 259 +++++++++++++++++-
->   .../aarch64/test_aspeed_ast2700fc.py          |  29 +-
->   10 files changed, 397 insertions(+), 35 deletions(-)
-> 
+> LGTM - thanks for updating the patch. Out of curiosity what is your test case for vfio subregions?
 
-Applied to aspeed-next.
+I don't have any test case for vfio subregions.
+
+For the above change, I only looked at the code and more specifically
+vfio_subregion_unmap().
+
+May be a unit test with a fake VFIODevice (backed by a memfd) and
+fake io_ops could return custom regions info with MMAP/sparse-mmap
+and drive the VFIORegion lifecycle. Looks complex.
+
 
 Thanks,
 
 C.
+
+
+
+> 
+> Regardless:
+> 
+> Reviewed-by: Mark Cave-Ayland <mark.caveayland@nutanix.com>
+> 
+> 
+> ATB,
+> 
+> Mark.
 
 
