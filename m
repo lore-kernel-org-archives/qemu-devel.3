@@ -1,52 +1,52 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71385606A33C
-	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 15:49:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74293606A329
+	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 15:49:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=P4siKcFV
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FvAUbT2R
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdrB0-000112-Sy; Wed, 16 Dec 2026 10:44:24 -0500
+	id 1xdrAP-0006dF-Ff; Wed, 16 Dec 2026 10:43:45 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xdrAq-0000bz-W6
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 10:44:13 -0500
+ id 1xdrAD-0005l6-Q7
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 10:43:34 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xdrAp-0000a9-1k
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 10:44:12 -0500
+ id 1xdrAA-0004YK-RZ
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 10:43:33 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797435850;
+ s=mimecast20190719; t=1797435810;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=L4sl8YSNhIJr9i2dc6hb5z8t47u33gZaGHbF6YASY+o=;
- b=P4siKcFVtCVqapLb/8N+sifADiHehLyeJFA/YdLwptP3D0xQ6K8VpXH/Va3qxbDQMUDCis
- zpKfaWMQRYNjDslHA57QMCKMaUO7Nfyl9wdzUsKGQJEOpNY6zbkq9LTEOw6UjEo+DesM8O
- yq8iU+aT4ICwDbhdsXj6ejYZy0BVRD8=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ bh=HloAPQyyAYbHDEhWcz/aN7l6pkH4CnIKOojaFr8AJr0=;
+ b=FvAUbT2RpVvWFvDQlvuvmUg5BlH1VOSxaZIIlmqRZN2Flm94WRJ2P4MQkbSBMJM0ocftiv
+ iQ1zGc9ieBb1z72zTvSA+c02rFSrHwD0wkHieLMTGplAKV5XawX8MQaVUB4UJiLx2Kr9Wl
+ awABNBoCa01puDuEuYN7DSEWkr0ngQw=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-642-Z25wbvF3M_CXlAr4Ea-JIw-1; Wed,
- 16 Dec 2026 15:44:04 +0000
-X-MC-Unique: Z25wbvF3M_CXlAr4Ea-JIw-1
-X-Mimecast-MFC-AGG-ID: Z25wbvF3M_CXlAr4Ea-JIw_1797435843
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-120-4-yqeOrgOxyaKLO5mrLu9Q-1; Wed,
+ 16 Dec 2026 15:43:24 +0000
+X-MC-Unique: 4-yqeOrgOxyaKLO5mrLu9Q-1
+X-Mimecast-MFC-AGG-ID: 4-yqeOrgOxyaKLO5mrLu9Q_1797435802
 Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com
  (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 5E1F31956053; Wed, 16 Dec 2026 15:44:03 +0000 (UTC)
+ by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 86702195C5BC; Wed, 16 Dec 2026 15:43:22 +0000 (UTC)
 Received: from berrange.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com
  [10.4.224.30])
  by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id E15321956086; Wed, 16 Dec 2026 15:44:01 +0000 (UTC)
+ id 13F201956086; Wed, 16 Dec 2026 15:43:20 +0000 (UTC)
 From: =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>
 To: qemu-devel@nongnu.org
 Cc: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
@@ -54,9 +54,10 @@ Cc: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
  Yonggang Luo <luoyonggang@gmail.com>,
  =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>
-Subject: [PATCH v3 37/49] hw/hexagon: declare hexagon machine target
-Date: Wed, 16 Dec 2026 15:42:37 +0000
-Message-ID: <20261216154249.1633998-38-berrange@redhat.com>
+Subject: [PATCH v3 16/49] hw/m68k: convert machines to use AliasedClass
+ interface
+Date: Wed, 16 Dec 2026 15:42:16 +0000
+Message-ID: <20261216154249.1633998-17-berrange@redhat.com>
 In-Reply-To: <20261216154249.1633998-1-berrange@redhat.com>
 References: <20261216154249.1633998-1-berrange@redhat.com>
 X-Archived-By: <archiver.kernel.org>
@@ -92,49 +93,49 @@ X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This prevents creation of hexagon machines unless the current selected
-target is hexagon and enables removal of the 'is_available' callback.
+Stop setting 'alias' in the MachineClass and instead set
+'aliases' in the AliasedClass.
 
+Reviewed-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
 Signed-off-by: Daniel P. Berrangé <berrange@redhat.com>
 ---
- hw/hexagon/virt.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ hw/m68k/virt.c | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/hw/hexagon/virt.c b/hw/hexagon/virt.c
-index 645a3146810..88bc8d33e7b 100644
---- a/hw/hexagon/virt.c
-+++ b/hw/hexagon/virt.c
-@@ -20,6 +20,7 @@
- #include "machine_cfg_v68n_1024.h.inc"
- #include "system/device_tree.h"
- #include "qom/object_interfaces.h"
-+#include "qemu/base-arch-defs.h"
+diff --git a/hw/m68k/virt.c b/hw/m68k/virt.c
+index 2418bd3d503..487d9bcc8d0 100644
+--- a/hw/m68k/virt.c
++++ b/hw/m68k/virt.c
+@@ -36,6 +36,7 @@
+ #include "hw/intc/goldfish_pic.h"
+ #include "hw/virtio/virtio-mmio.h"
+ #include "hw/virtio/virtio-blk.h"
++#include "qom/object_interfaces.h"
  
- enum {
-     VIRT_UART0,
-@@ -141,11 +142,14 @@ static void virt_class_init(ObjectClass *oc, const void *data)
- {
-     MachineClass *mc = MACHINE_CLASS(oc);
-     AliasedClass *alc = ALIASED_CLASS(mc);
-+    TargetSpecificClass *tsc = TARGET_SPECIFIC_CLASS(oc);
-     static const char *const aliases[] = {
-         MACHINE_TYPE_NAME("virt"), NULL,
-     };
+ /*
+  * 6 goldfish-pic for CPU IRQ #1 to IRQ #6
+@@ -362,10 +363,19 @@ type_init(virt_machine_register_types)
+     } \
+     type_init(MACHINE_VER_SYM(register, virt, __VA_ARGS__));
  
-     alc->aliases = aliases;
-+    tsc->targets = QEMU_ARCH(HEXAGON);
++#define DEFINE_VIRT_MACHINE_ALIASES_LATEST(...) \
++    AliasedClass *alc = ALIASED_CLASS(oc); \
++    static const char *const MACHINE_VER_SYM(aliases, virt, __VA_ARGS__)[] = \
++    { \
++        MACHINE_TYPE_NAME("virt"), \
++        NULL, \
++    }; \
++    alc->aliases = MACHINE_VER_SYM(aliases, virt, __VA_ARGS__)
 +
-     mc->desc = "Hexagon Virtual Machine";
-     mc->init = virt_init;
-     mc->default_cpu_type = HEXAGON_CPU_TYPE_NAME("v68");
-@@ -167,7 +171,6 @@ static const TypeInfo virt_machine_types[] = { {
-     .parent = TYPE_HEXAGON_COMMON_MACHINE,
-     .instance_size = sizeof(HexagonVirtMachineState),
-     .class_init = virt_class_init,
--    .is_available = target_hexagon,
- } };
+ #define DEFINE_VIRT_MACHINE_AS_LATEST(major, minor) \
+     DEFINE_VIRT_MACHINE_IMPL({ \
+-            mc->alias = "virt"; \
+-    }, major, minor)
++            DEFINE_VIRT_MACHINE_ALIASES_LATEST(major, minor); \
++        }, major, minor)
+ #define DEFINE_VIRT_MACHINE(major, minor) \
+     DEFINE_VIRT_MACHINE_IMPL({}, major, minor)
  
- DEFINE_TYPES(virt_machine_types)
 -- 
 2.56.1
 
