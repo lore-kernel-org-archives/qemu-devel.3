@@ -1,109 +1,122 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F468606A31D
-	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 00:14:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73EA1606A31D
+	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 00:25:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TEe/jx8b;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=mPGLVOvz
+	dkim=pass (2048-bit key, unprotected) header.d=alistair23.me header.i=@alistair23.me header.a=rsa-sha256 header.s=fm1 header.b=YsUkCrcZ;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=XblvKsjL
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdceE-0003uN-GV; Tue, 15 Dec 2026 19:13:34 -0500
+	id 1xdcp9-0007lR-Ad; Tue, 15 Dec 2026 19:24:51 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xdceB-0003sI-Tk
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 19:13:31 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ (Exim 4.90_1) (envelope-from <alistair@alistair23.me>)
+ id 1xdcp7-0007kd-8Z
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 19:24:49 -0500
+Received: from fhigh-b8-smtp.messagingengine.com ([202.12.124.159])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xdce8-00032i-NM
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 19:13:31 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797380006;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=mRIROi0vELVq460aDIycOnHoqTzFuJWyQjYgI9JEzPI=;
- b=TEe/jx8bwcBF0cEn6d8oB+cuZ4R5dvzi9oPUspMrQL84Zb6nJkdWKFAVtq8LpWR+XGpWzv
- 3Ii/Se4N+5xBQTmnNdRI4YbgrP+c8v0rgM8WA5Jz6xq9r8MWQ2MKsWEYleff0fRZFVXGj4
- 9AKaDvnKc7eGvMBT4R+HIAK9gW54Ng4=
-Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com
- [74.125.82.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-45-dOeQFYjeNDWyP5LEDH9M8w-1; Wed, 16 Dec 2026 00:13:24 +0000
-X-MC-Unique: dOeQFYjeNDWyP5LEDH9M8w-1
-X-Mimecast-MFC-AGG-ID: dOeQFYjeNDWyP5LEDH9M8w_1797380004
-Received: by mail-dl1-f71.google.com with SMTP id
- a92af1059eb24-1383723dfddso1499884c88.0
- for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 16:13:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1797380003; x=1797984803; darn=nongnu.org;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=mRIROi0vELVq460aDIycOnHoqTzFuJWyQjYgI9JEzPI=;
- b=mPGLVOvzF9+Sn0LWeIlMRSdlN6zth4TMTgPBBKSV1JAcpY69p6NwSjyzw7Y3GzLGbJ
- awVOiqO9qmiCixXehy/EBiAkxW4ac6L9HdrELMPCgABHPPAP6xlX87UPuU6OFAvulyil
- okO59Z57ZIqlQOZhV29bPbzwOCqA0jRDn4hNHnkZb+5DJMJ1r7u4qwqwHwCSP+2vSeEs
- LylB5bFWS28vwf6zJdRDZPoEiWlRGjBhBk4Yt6wiT70W0QeoA8PKKTBFnRuFEl9qiFTX
- kYDlXxr14vVBAMuYSe3qBxzqczvzp94QNQVgasGXGcNA5L3AfdRr9IZsi1nrV1vd0sgD
- kp0A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797380003; x=1797984803;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=mRIROi0vELVq460aDIycOnHoqTzFuJWyQjYgI9JEzPI=;
- b=z85XA1sKXalCXb/0mA/4u9eJYw9ndYGxQE0c48il78lUHJwgEaeLKpeIvkKdXQ+Que
- POFwGluN1mOhIviZYRc7cpjXs5LRJ87JkJl5XKLEWtn4CzmQVEDeou36Ndhay6Sy6RL+
- 4obwvszBDLj8zUiUg/aO1F9n5DByNOtSxVBAMYRdammESfPYjPql59n9omNNFj/bMpO7
- cdsdudpk/eB8c5oik9n6QlBC0WqQy4k3VfOeQnJSgtPN2IXdHApyi/HX7qTHlOPwfRav
- 2JMUmfYW9sj1Kk8qXiD4W4nhkGKIYhsH0YI/rA/A565XfwUTCjAgKR/pyu6mEv9JwNBl
- vQ2Q==
-X-Gm-Message-State: AB4q+uHgjUHx0tgCHs4hlK9x+sSyS4kT0Go6KyKSV2llb450A7K6arm4
- hrt+VL2hri1z8UWJgT3dN+ROeKCsYvRZGIOeD1OZ7/nkZ03NdC96L4emyUMbqM7GHMBweAP9pDP
- sRD7F9HY4AQCNCtVN+HDZD1k5E7L8t3ExvCD8HqN8rI5lbaVWb8lTDV7r
-X-Gm-Gg: AZFdTZfa/qDa3IPMAiV577a8ViE81DRtkNZqvIKT5DZyDNIl1sB3K5okGFQ+6ebMrp4
- Z1owF5i5w4edaxPipazVRnOy4KZwYN0b/nSHvJeV7nQs7IFBCx0HYf2xMMyxmHgNuWOvzW2rDOQ
- TiIkzJryTbs3dQgrPem+UQYF6OqeFYRknHyz0vkn6dtHTmROobK3VLUbtSiOR1hA1g7RjV2WjOk
- DHb1RwKr5+XeIkjbwmw5y/cMtU6IxqDq8Ri8jxlX9Ny9p17HeBlFUjBe5KaVMhTaWYGVx0IPuWl
- SmiuJzICJOtRHZpr/w+Aq2vX9At36Ccv1J09WQAw4X8ymk/rTXIEDWRQbAOfMM4iRHs0hGG/fXV
- qmPEpW4GZ10zY0p/RZbDKBfxnuQ9x8c9nZP8LIiHsxL/n/KDTvk1jX6w=
-X-Received: by 2002:a05:7023:d21c:10b0:1b7:7fa4:6976 with SMTP id
- a92af1059eb24-1b8e1d60a40mr500228c88.0.1797380003295; 
- Tue, 15 Dec 2026 16:13:23 -0800 (PST)
-X-Received: by 2002:a05:7023:d21c:10b0:1b7:7fa4:6976 with SMTP id
- a92af1059eb24-1b8e1d60a40mr500199c88.0.1797380002605; 
- Tue, 15 Dec 2026 16:13:22 -0800 (PST)
-Received: from localhost ([142.188.212.246]) by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1b784187b86sm6876335c88.3.2026.12.15.16.13.21
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 16:13:22 -0800 (PST)
-Date: Tue, 15 Dec 2026 19:13:20 -0500
-From: Peter Xu <peterx@redhat.com>
-To: "Denis V. Lunev" <den@openvz.org>
-Cc: qemu-devel@nongnu.org, Fabiano Rosas <farosas@suse.de>,
- Juraj Marcin <jmarcin@redhat.com>
-Subject: Re: [PATCH v2 1/5] migration/postcopy: report COMPLETED only after
- the run BH has run
-Message-ID: <ayHXoKJhoIm5yHaF@zhexu-thinkpadt14gen5.rmtcaon.csb>
-References: <20261110183257.2930908-1-den@openvz.org>
- <20261110183257.2930908-2-den@openvz.org>
+ (Exim 4.90_1) (envelope-from <alistair@alistair23.me>)
+ id 1xdcp4-00015o-Pi
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 19:24:48 -0500
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+ by mailfhigh.stl.internal (Postfix) with ESMTP id 51F167A0111
+ for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 19:24:45 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+ by phl-compute-02.internal (MEProxy); Tue, 15 Dec 2026 19:24:45 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alistair23.me;
+ h=cc:cc:content-transfer-encoding:content-type:content-type
+ :date:date:from:from:in-reply-to:in-reply-to:message-id
+ :mime-version:references:reply-to:subject:subject:to:to; s=fm1;
+ t=1797380684; x=1797467084; bh=ILufkMZJjw8c7qA6zkFKC4R6stSsmCxE
+ +H8P7czol08=; b=YsUkCrcZfp0NLxt4F8ysZm1YZnNOdKgkWRqK8soqLYsbHDjY
+ WUnh293q753d2+5TzinnDIn8ydQgub5EgrKqauaQqfQVVXz0/PEfGBZqWrxC/m/4
+ kcJkORhSVX7bS1Dv3d/7m2forC13jpP2jyuabSWcpmzHeUt7iMxG2iYgrf9URd+4
+ 1Os5G6t25xpS3XKNcRZrVKlQQ5B/0vx5KonYgqAeo1KnA7Fh61oRgq3UPj7U3yOS
+ Ar1GDsk11GcT1qT4JEKjdK+mHePvUWmlSyYE7vtNt45hEyF+67dA8+6ZL6uTLdpi
+ L0PoWQtc2+ynWFTXVibN+2zU/d7DmySHgtQ4Cw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+ messagingengine.com; h=cc:cc:content-transfer-encoding
+ :content-type:content-type:date:date:feedback-id:feedback-id
+ :from:from:in-reply-to:in-reply-to:message-id:mime-version
+ :references:reply-to:subject:subject:to:to:x-me-proxy
+ :x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797380684; x=
+ 1797467084; bh=ILufkMZJjw8c7qA6zkFKC4R6stSsmCxE+H8P7czol08=; b=X
+ blvKsjLixXfuKmqHNk/iqU3XAbl+O5o1UA7euQ6LOvTuWn5hjIMm7wLiBMValnxF
+ Q9/lvzTQTSnHfWLtRx/Q52O9wN4AZAJgimQKjz7PQJyJCSWI8IzXGuERm/spL17Z
+ /Aw5V+BIcC/kK7f1kmzeZmJtQPMYe68Rq6topaJ5/JBQWqIUW5UPyDgrBH5by2/9
+ PT0khnoASsMWFdv2Fz/2eew4W7gr5rA2S72ma6SdQ5ny1d9+9BDS/zipl5h9/oub
+ NoLRM0vO72afvJ+GYTan9zjyloiByaUPsLNjRDuyfqb8tM8aTzM6c++EC/4v91MS
+ xCtQGrK+zBEIfO/8/fK7w==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+ repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+ action=sign d=alistair23.me a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797380684; d=alistair23.me;
+ mf=PGFsaXN0YWlyQGFsaXN0YWlyMjMubWU+;
+ rt=PHFlbXUtZGV2ZWxAbm9uZ251Lm9yZz4=;
+ s=fm1:rsa-sha256:Jc7S+d/qp8x9nfzMI72D9L3zZSUTiOqX8U3/QjAyhC5rGhM
+ 4QhbER14aFza+9Ff1bVC/aIng5CaO0EBMnpIIr/xbIN+31WKOo2Ndf3+pz8JikYC
+ +2Tgde6Ay/uP1iFS2yexpX1h0GRL9plFIrrpvkAc7ACYXPrCApokUf3x5s2o9BDD
+ lS89u69i3ZSnCSycczu3NY8n/9EANbbLe0m8r32qKIupOTJP6apvlA17dYXBAZZg
+ pW6JyDe6MEP3zPRlkaIFGiqR3UT7Q37BDHBz1NkDq+9lMEu56Ay0bx9TpcsTw+u3
+ Y/KjsF81fJpYZhatnDYA1zo0gKLlMnY1JGdLSEQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+ repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+ action=mi-m=1; hc=13;
+ hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+ from,in-reply-to,message-id,mime-version,references,subject,to,
+ user-agent;
+Message-Instance: m=1;
+ h=sha256:DK0FHkQADk/TIM6WM9/us/sYI10yuY3vp6yY6/+KNKQ=:ILufkMZJjw8c7qA6zkFKC4R6stSsmCxE+H8P7czol08=;
+X-ME-Sender: <xms:TNoha9VL2hlbSArYo8NECO_emb7_lbQ4pJSzSWwXbizC_VLCvc7lWQ>
+ <xme:TNoha2gBbMQnCPx3prlSea-G9k67ZurZw9oicX3h5pRu3NsfDnKzsCZlwbyAw1kpk
+ C67TszzQrDub3IJqiHfee74T9lq13HAaiIwb59o9CVh8uAKsLYDyVAy>
+X-ME-Received: <xmr:TNoha09RWX3qYyNgQKqzPKh3XSwaf6gitLugAoPriNH7A6Vr2oFG6uenRvxecqmSY40NkWO6Y67EMoxAZUE3BYXaOGs>
+X-ME-Proxy-Cause: dmFkZTEE/ZRjqDFt8WZuKWUIRods04QyN/na5kjeudOb0iwEk85ya5OFgHOhts2zz45ptz
+ nmNw67o/SQ4IPYRYEWSh3+y+xt+RvW0vwcbNIGjJwYe+NZfjejHV24t63y9La635StJNtu
+ rnQWqpA5uPNp50sEljJRQF0v59Yl6sQ9zI6jNbzPDl2PmzrIP3cEjOwTcn5zdF0jggxyG3
+ 1EtF+FB7MQcF3gkA47IJA301wuxvfsLFMimNBdAXBvWxoV76ES0GVK3m19ISQF12+dhgS/
+ HMw5BXxGHc/naCnSW2k3NSFz4WskwkCXJcSqVbLeGBJQn09f9H0O1I6pUE7fkmcdI1p2hd
+ pL8EEnbW1g88eFUSpt3rmCpg9YqdyJJYvAlnJfPrFpArFpQegzixJvltgHxCbZJHO8vKbn
+ VnNctb1p5gPpCRpmDdCr6TlgOYsfGgQqyxk6uZlpKfqdrpP7coc100gnkw3LwR9bRCFjsP
+ SUXiNGa9DkSBrEIhh7N9yANPgkSjiNvdtPK8E/4Sdo/ygpgrlaR61tm+Dhq1ISaitgIO9t
+ fE9ckipqtasy5TfIaMLRwA9I6Ri4iPAq/iUSQH9w8tQnAtjnmdUKBqcC0k3q8xs08t3hgB
+ pM0YH91v7y/U7jB0Ng/7TTgRpj3La7g8HO4V7rANJwjs9+BP7aLBer/Xuvww
+X-ME-Proxy: <xmx:TNohawbaWQxnkx23cBQSbT6-3VQAlz9pKJl4m7KVDaAyfZ4EReaUPA>
+ <xmx:TNohaz2TbnZkxvmdtMGT3qmLzv6KPsmuKFdVtuNVv_85RD8vm1iuTA>
+ <xmx:TNoha7buhkv_GwDg_jPeVmRKmyqvyChhFKgf0EIPARRkr0NcvGUAFA>
+ <xmx:TNoha7L2KK2wngxwO_da8O7jOXaFZdEyq7jnByLXHDFrylJ_oE-zdA>
+ <xmx:TNoha5bE8RLWebESePpnwJTs2ez5As8ATMgWO8aroiueq6Cu-R9_Kt_7>
+Feedback-ID: ifd214418:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 15 Dec 2026 19:24:42 -0500 (EST)
+Message-ID: <e85694318f6700cc695bc676f2cf458f892b4330.camel@alistair23.me>
+Subject: Re: [PATCH 10/13] hw/net/cadence_gem: Disallow DMA transfers to IO
+ memory
+From: Alistair <alistair@alistair23.me>
+To: Thomas Huth <thuth@redhat.com>, Peter Maydell
+ <peter.maydell@linaro.org>,  Jason Wang <jasowangio@gmail.com>, "Edgar E.
+ Iglesias" <edgar.iglesias@gmail.com>
+Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org
+Date: Wed, 16 Dec 2026 10:24:38 +1000
+In-Reply-To: <20261215131924.618737-11-thuth@redhat.com>
+References: <20261215131924.618737-1-thuth@redhat.com>
+ <20261215131924.618737-11-thuth@redhat.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: base64
+User-Agent: Evolution 3.62.2 (by Flathub.org) 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261110183257.2930908-2-den@openvz.org>
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=peterx@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -42
-X-Spam_score: -4.3
-X-Spam_bar: ----
-X-Spam_report: (-4.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.523,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Received-SPF: pass client-ip=202.12.124.159;
+ envelope-from=alistair@alistair23.me; helo=fhigh-b8-smtp.messagingengine.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -115,124 +128,109 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Nov 10, 2026 at 07:32:53PM +0100, Denis V. Lunev wrote:
-> From: Denis V. Lunev <den@openvz.org>
-> 
-> The postcopy listen thread waits for main_thread_load_event before it
-> reports COMPLETED. That event is set as soon as qemu_loadvm_state_main()
-> returns in the main thread, while the run state is changed later, in
-> loadvm_postcopy_handle_run_bh(). The listen thread can therefore report
-> COMPLETED while the VM is still in RUN_STATE_INMIGRATE, easily so in a
-> bitmap-only postcopy where it has little to load.
-> 
-> Management reacting to COMPLETED then finds the VM still incoming: a
-> blockdev-add creates an inactive node, since bds_tree_init() forces
-> BDRV_O_INACTIVE in RUN_STATE_INMIGRATE, and attaching a device to it
-> fails with "Block node is read-only". Precopy gets this right:
-> process_incoming_migration_bh() changes the run state before it reports
-> COMPLETED.
-> 
-> Once CMD_POSTCOPY_RUN has scheduled the run BH, set the event at the
-> end of the BH instead. qemu_loadvm_state() keeps setting it in every
-> other case, including a load that failed before CMD_POSTCOPY_RUN. The
-> postcopy state it checks only becomes RUNNING on the main thread, right
-> before the BH is scheduled.
-> 
-> Signed-off-by: Denis V. Lunev <den@openvz.org>
-> Cc: Peter Xu <peterx@redhat.com>
-> Cc: Fabiano Rosas <farosas@suse.de>
-> Cc: Juraj Marcin <jmarcin@redhat.com>
-> ---
->  migration/migration.h | 2 +-
->  migration/savevm.c    | 6 +++++-
->  2 files changed, 6 insertions(+), 2 deletions(-)
-> 
-> diff --git a/migration/migration.h b/migration/migration.h
-> index 057c85d611..b223480d28 100644
-> --- a/migration/migration.h
-> +++ b/migration/migration.h
-> @@ -127,7 +127,7 @@ struct MigrationIncomingState {
->      QemuEvent  thread_sync_event;
->      /*
->       * Free at the start of the main state load, set as the main thread finishes
-> -     * loading state.
-> +     * loading state, or in postcopy once the run BH has changed the run state.
->       */
->      QemuEvent main_thread_load_event;
->  
-> diff --git a/migration/savevm.c b/migration/savevm.c
-> index fe94ba96e4..7d0276c1d7 100644
-> --- a/migration/savevm.c
-> +++ b/migration/savevm.c
-> @@ -2263,6 +2263,7 @@ static void loadvm_postcopy_handle_run_bh(void *opaque)
->      }
->  
->      trace_vmstate_downtime_checkpoint("dst-postcopy-bh-vm-started");
-> +    qemu_event_set(&mis->main_thread_load_event);
->  }
->  
->  /* After all discards we can start running and asking for pages */
-> @@ -3148,7 +3149,10 @@ int qemu_loadvm_state(QEMUFile *f, Error **errp)
->      cpu_synchronize_all_pre_loadvm();
->  
->      ret = qemu_loadvm_state_main(f, mis, errp);
-> -    qemu_event_set(&mis->main_thread_load_event);
-> +    /* Otherwise loadvm_postcopy_handle_run_bh() sets it */
-
-This comment is still helpful, but didn't state the fact that it only
-covers some special failure case that may stuck the listen thread.  In
-succeed cases, AFAIU the RUN handler always kicks it.
-
-Then, if it's only about failure, IMO we can kick this event only when we
-need it:
-
-diff --git a/migration/postcopy-ram.c b/migration/postcopy-ram.c
-index 5509cbdcb8..be566bcadc 100644
---- a/migration/postcopy-ram.c
-+++ b/migration/postcopy-ram.c
-@@ -2494,6 +2494,9 @@ int postcopy_incoming_cleanup(MigrationIncomingState *mis)
- {
-     int rc = 0;
-
-+    /* Make sure either the listen thread isn't stuck */
-+    qemu_event_set(&mis->main_thread_load_event);
-+
-     if (mis->have_listen_thread) {
-         qemu_thread_join(&mis->listen_thread);
-         mis->have_listen_thread = false;
-
-That avoids both the postcopy_state_get() which smells flacky on its own,
-or adhoc place we kick this event which it's not 100% clear if it covers
-all the failures.
-
-Would this looks better?
-
-PS: I believe the line can also be moved into the have_listen_thread check,
-I just kept it there to keep alignment between the postcopy and fast load
-features, but either way seems good.
-
-Thanks,
-
-> +    if (postcopy_state_get() != POSTCOPY_INCOMING_RUNNING) {
-> +        qemu_event_set(&mis->main_thread_load_event);
-> +    }
->  
->      trace_qemu_loadvm_state_post_main(ret);
->  
-> 
-> base-commit: 723622bedb0b423de7d1c61ebbe6e7a71934949c
-> prerequisite-patch-id: 67b7337e86202ef7509fc53ff8915a814a477e3b
-> -- 
-> 2.53.0
-> 
-
--- 
-Peter Xu
+T24gVHVlLCAyMDI2LTEyLTE1IGF0IDE0OjE5ICswMTAwLCBUaG9tYXMgSHV0aCB3cm90ZToKPiBU
+aGVyZSBpcyBubyBjb21wZWxsaW5nIHJlYXNvbiB0aGF0IGEgTklDIGxpa2UgdGhlIGNhZGVuY2Vf
+Z2VtIGNhbgo+IGRvIERNQSB0cmFuc2ZlcnMgaW50byB0aGUgSU8gbWVtb3J5IG9mIGl0c2VsZiBv
+ciBvdGhlciBkZXZpY2VzLCBzbwo+IGxpbWl0IGl0cyB0cmFuc2ZlcnMgdG8gcGxhaW4gbWVtb3J5
+IG5vdy4KPiAKPiBTaWduZWQtb2ZmLWJ5OiBUaG9tYXMgSHV0aCA8dGh1dGhAcmVkaGF0LmNvbT4K
+CkFja2VkLWJ5OiBBbGlzdGFpciBGcmFuY2lzIDxhbGlzdGFpci5mcmFuY2lzQHdkYy5jb20+CgpB
+bGlzdGFpcgoKPiAtLS0KPiDCoGh3L25ldC9jYWRlbmNlX2dlbS5jIHwgMTYgKysrKysrKystLS0t
+LS0tLQo+IMKgMSBmaWxlIGNoYW5nZWQsIDggaW5zZXJ0aW9ucygrKSwgOCBkZWxldGlvbnMoLSkK
+PiAKPiBkaWZmIC0tZ2l0IGEvaHcvbmV0L2NhZGVuY2VfZ2VtLmMgYi9ody9uZXQvY2FkZW5jZV9n
+ZW0uYwo+IGluZGV4IDc0NTZmMGUxOGU3Li45ZWJiNjc1Yzk1NSAxMDA2NDQKPiAtLS0gYS9ody9u
+ZXQvY2FkZW5jZV9nZW0uYwo+ICsrKyBiL2h3L25ldC9jYWRlbmNlX2dlbS5jCj4gQEAgLTEwNTMs
+NyArMTA1Myw3IEBAIHN0YXRpYyB2b2lkIGdlbV9nZXRfcnhfZGVzYyhDYWRlbmNlR0VNU3RhdGUg
+KnMsCj4gaW50IHEpCj4gwqDCoMKgwqAgREJfUFJJTlQoInJlYWQgZGVzY3JpcHRvciAweCUiIEhX
+QUREUl9QUkl4ICJcbiIsIGRlc2NfYWRkcik7Cj4gwqAKPiDCoMKgwqDCoCAvKiByZWFkIGN1cnJl
+bnQgZGVzY3JpcHRvciAqLwo+IC3CoMKgwqAgYWRkcmVzc19zcGFjZV9yZWFkKCZzLT5kbWFfYXMs
+IGRlc2NfYWRkciwKPiBNRU1UWEFUVFJTX1VOU1BFQ0lGSUVELAo+ICvCoMKgwqAgYWRkcmVzc19z
+cGFjZV9yZWFkKCZzLT5kbWFfYXMsIGRlc2NfYWRkciwgTUVNVFhBVFRSU19SQU1fT05MWSwKPiDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIHMtPnJ4X2Rlc2Nb
+cV0sCj4gwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBzaXpl
+b2YodWludDMyX3QpICogZ2VtX2dldF9kZXNjX2xlbihzLAo+IHRydWUpKTsKPiDCoAo+IEBAIC0x
+MTgwLDcgKzExODAsNyBAQCBzdGF0aWMgc3NpemVfdCBnZW1fcmVjZWl2ZShOZXRDbGllbnRTdGF0
+ZSAqbmMsCj4gY29uc3QgdWludDhfdCAqYnVmLCBzaXplX3Qgc2l6ZSkKPiDCoMKgwqDCoMKgwqDC
+oMKgIC8qIENvcHkgcGFja2V0IGRhdGEgdG8gZW11bGF0ZWQgRE1BIGJ1ZmZlciAqLwo+IMKgwqDC
+oMKgwqDCoMKgwqAgYWRkcmVzc19zcGFjZV93cml0ZSgmcy0+ZG1hX2FzLCByeF9kZXNjX2dldF9i
+dWZmZXIocywgcy0KPiA+cnhfZGVzY1txXSkgKwo+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoAo+IHJ4YnVm
+X29mZnNldCwKPiAtwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgIE1FTVRYQVRUUlNfVU5TUEVDSUZJRUQsIHJ4YnVmX3B0ciwKPiArwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIE1FTVRYQVRUUlNf
+UkFNX09OTFksIHJ4YnVmX3B0ciwKPiDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBNSU4oYnl0ZXNfdG9fY29weSwgcnhidWZzaXplKSk7Cj4g
+wqDCoMKgwqDCoMKgwqDCoCByeGJ1Zl9wdHIgKz0gTUlOKGJ5dGVzX3RvX2NvcHksIHJ4YnVmc2l6
+ZSk7Cj4gwqDCoMKgwqDCoMKgwqDCoCBieXRlc190b19jb3B5IC09IE1JTihieXRlc190b19jb3B5
+LCByeGJ1ZnNpemUpOwo+IEBAIC0xMjE4LDcgKzEyMTgsNyBAQCBzdGF0aWMgc3NpemVfdCBnZW1f
+cmVjZWl2ZShOZXRDbGllbnRTdGF0ZSAqbmMsCj4gY29uc3QgdWludDhfdCAqYnVmLCBzaXplX3Qg
+c2l6ZSkKPiDCoAo+IMKgwqDCoMKgwqDCoMKgwqAgLyogRGVzY3JpcHRvciB3cml0ZS1iYWNrLsKg
+ICovCj4gwqDCoMKgwqDCoMKgwqDCoCBkZXNjX2FkZHIgPSBnZW1fZ2V0X3J4X2Rlc2NfYWRkcihz
+LCBxKTsKPiAtwqDCoMKgwqDCoMKgwqAgYWRkcmVzc19zcGFjZV93cml0ZSgmcy0+ZG1hX2FzLCBk
+ZXNjX2FkZHIsCj4gTUVNVFhBVFRSU19VTlNQRUNJRklFRCwKPiArwqDCoMKgwqDCoMKgwqAgYWRk
+cmVzc19zcGFjZV93cml0ZSgmcy0+ZG1hX2FzLCBkZXNjX2FkZHIsCj4gTUVNVFhBVFRSU19SQU1f
+T05MWSwKPiDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoCBzLT5yeF9kZXNjW3FdLAo+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIHNpemVvZih1aW50MzJfdCkgKiBnZW1fZ2V0X2Rlc2Nf
+bGVuKHMsCj4gdHJ1ZSkpOwo+IMKgCj4gQEAgLTEzMjQsNyArMTMyNCw3IEBAIHN0YXRpYyB2b2lk
+IGdlbV90cmFuc21pdChDYWRlbmNlR0VNU3RhdGUgKnMpCj4gwqAKPiDCoMKgwqDCoMKgwqDCoMKg
+IERCX1BSSU5UKCJyZWFkIGRlc2NyaXB0b3IgMHglIiBIV0FERFJfUFJJeCAiXG4iLAo+IHBhY2tl
+dF9kZXNjX2FkZHIpOwo+IMKgwqDCoMKgwqDCoMKgwqAgYWRkcmVzc19zcGFjZV9yZWFkKCZzLT5k
+bWFfYXMsIHBhY2tldF9kZXNjX2FkZHIsCj4gLcKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAgTUVNVFhBVFRSU19VTlNQRUNJRklFRCwgZGVzYywKPiAr
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBNRU1U
+WEFUVFJTX1JBTV9PTkxZLCBkZXNjLAo+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBzaXplb2YodWludDMyX3QpICogZ2VtX2dldF9kZXNjX2xl
+bihzLAo+IGZhbHNlKSk7Cj4gwqDCoMKgwqDCoMKgwqDCoCAvKiBIYW5kbGUgYWxsIGRlc2NyaXB0
+b3JzIG93bmVkIGJ5IGhhcmR3YXJlICovCj4gwqDCoMKgwqDCoMKgwqDCoCB3aGlsZSAodHhfZGVz
+Y19nZXRfdXNlZChkZXNjKSA9PSAwKSB7Cj4gQEAgLTEzNTksNyArMTM1OSw3IEBAIHN0YXRpYyB2
+b2lkIGdlbV90cmFuc21pdChDYWRlbmNlR0VNU3RhdGUgKnMpCj4gwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqAgKiBjb250aWcgYnVmZmVyLgo+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgICov
+Cj4gwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIGFkZHJlc3Nfc3BhY2VfcmVhZCgmcy0+ZG1hX2Fz
+LCB0eF9kZXNjX2dldF9idWZmZXIocywKPiBkZXNjKSwKPiAtwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIE1FTVRYQVRUUlNfVU5TUEVD
+SUZJRUQsCj4gK8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoCBNRU1UWEFUVFJTX1JBTV9PTkxZLAo+IMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIHAsIHR4X2Rlc2NfZ2V0
+X2xlbmd0aChkZXNjKSk7Cj4gwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIHAgKz0gdHhfZGVzY19n
+ZXRfbGVuZ3RoKGRlc2MpOwo+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCB0b3RhbF9ieXRlcyAr
+PSB0eF9kZXNjX2dldF9sZW5ndGgoZGVzYyk7Cj4gQEAgLTEzNzMsMTEgKzEzNzMsMTEgQEAgc3Rh
+dGljIHZvaWQgZ2VtX3RyYW5zbWl0KENhZGVuY2VHRU1TdGF0ZSAqcykKPiDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgICogdGhlIHByb2Nlc3Nvci4KPiDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgICovCj4gwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAg
+YWRkcmVzc19zcGFjZV9yZWFkKCZzLT5kbWFfYXMsIGRlc2NfYWRkciwKPiAtwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAg
+TUVNVFhBVFRSU19VTlNQRUNJRklFRCwKPiBkZXNjX2ZpcnN0LAo+ICvCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBNRU1U
+WEFUVFJTX1JBTV9PTkxZLCBkZXNjX2ZpcnN0LAo+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAgc2l6ZW9mKGRlc2Nf
+Zmlyc3QpKTsKPiDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCB0eF9kZXNjX3NldF91
+c2VkKGRlc2NfZmlyc3QpOwo+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIGFkZHJl
+c3Nfc3BhY2Vfd3JpdGUoJnMtPmRtYV9hcywgZGVzY19hZGRyLAo+IC3CoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIE1F
+TVRYQVRUUlNfVU5TUEVDSUZJRUQsCj4gZGVzY19maXJzdCwKPiArwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBNRU1U
+WEFUVFJTX1JBTV9PTkxZLCBkZXNjX2ZpcnN0LAo+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBzaXplb2YoZGVz
+Y19maXJzdCkpOwo+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIC8qIEFkdmFuY2Ug
+dGhlIGhhcmR3YXJlIGN1cnJlbnQgZGVzY3JpcHRvciBwYXN0IHRoaXMKPiBwYWNrZXQgKi8KPiDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBpZiAodHhfZGVzY19nZXRfd3JhcChkZXNj
+KSkgewo+IEBAIC0xNDMxLDcgKzE0MzEsNyBAQCBzdGF0aWMgdm9pZCBnZW1fdHJhbnNtaXQoQ2Fk
+ZW5jZUdFTVN0YXRlICpzKQo+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCB9Cj4gwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgIERCX1BSSU5UKCJyZWFkIGRlc2NyaXB0b3IgMHglIiBIV0FERFJfUFJJ
+eCAiXG4iLAo+IHBhY2tldF9kZXNjX2FkZHIpOwo+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBh
+ZGRyZXNzX3NwYWNlX3JlYWQoJnMtPmRtYV9hcywgcGFja2V0X2Rlc2NfYWRkciwKPiAtwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIE1F
+TVRYQVRUUlNfVU5TUEVDSUZJRUQsIGRlc2MsCj4gK8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBNRU1UWEFUVFJTX1JBTV9PTkxZLCBk
+ZXNjLAo+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgIHNpemVvZih1aW50MzJfdCkgKgo+IGdlbV9nZXRfZGVzY19sZW4ocywgZmFs
+c2UpKTsKPiDCoMKgwqDCoMKgwqDCoMKgIH0KPiDCoAo=
 
