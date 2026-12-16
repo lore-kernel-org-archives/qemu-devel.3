@@ -1,66 +1,66 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C28E6606A31D
-	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 00:32:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5131D606A31D
+	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 00:39:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=alistair23.me header.i=@alistair23.me header.a=rsa-sha256 header.s=fm1 header.b=fg8hnO4W;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=gbWMB2IL
+	dkim=pass (2048-bit key, unprotected) header.d=alistair23.me header.i=@alistair23.me header.a=rsa-sha256 header.s=fm1 header.b=o4eSKrsv;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Svw126cO
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdcvg-0002kR-Hi; Tue, 15 Dec 2026 19:31:36 -0500
+	id 1xdd2o-0003oF-8v; Tue, 15 Dec 2026 19:38:58 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alistair@alistair23.me>)
- id 1xdcve-0002js-Hh
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 19:31:34 -0500
-Received: from fhigh-b8-smtp.messagingengine.com ([202.12.124.159])
+ id 1xdd2m-0003nm-HL
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 19:38:56 -0500
+Received: from fout-b5-smtp.messagingengine.com ([202.12.124.148])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alistair@alistair23.me>)
- id 1xdcvc-0001lJ-JR
- for qemu-devel@nongnu.org; Tue, 15 Dec 2026 19:31:34 -0500
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
- by mailfhigh.stl.internal (Postfix) with ESMTP id 75B177A0115
- for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 19:31:31 -0500 (EST)
+ id 1xdd2k-0003Ia-OF
+ for qemu-devel@nongnu.org; Tue, 15 Dec 2026 19:38:56 -0500
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+ by mailfout.stl.internal (Postfix) with ESMTP id E468D1D000A8
+ for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 19:38:52 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
- by phl-compute-04.internal (MEProxy); Tue, 15 Dec 2026 19:31:31 -0500
+ by phl-compute-02.internal (MEProxy); Tue, 15 Dec 2026 19:38:52 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alistair23.me;
  h=cc:cc:content-transfer-encoding:content-type:content-type
  :date:date:from:from:in-reply-to:in-reply-to:message-id
  :mime-version:references:reply-to:subject:subject:to:to; s=fm1;
- t=1797381091; x=1797467491; bh=8KO14ZzyKaFHnwb/CeelewXaAcz1InVU
- uK2Fe1IwYU4=; b=fg8hnO4WZFBfpLSgTemjVFwEF3bMCd2dd3mvbddCCPQ77SE8
- v8YEjbTixbVwk1big2L6p/iS6I5f3BiUsmxPpfpBbz9Ncox6gUjVaht1z88MJi+5
- Sk8xeai+zTm8m4R+IKgAPq64iIDvQlbHaQNOidlkg2e3fjRjtav/62uMd4dFAUD5
- fEmOhJZcOYR6xCbD/2b8laygCpES7miM+TS+qaHWqGKz5HaUqqGiWD3vmaqS7Xol
- vqL+iiZLFdostIxwYNOVJ7g9Fvr8nlzLZehuP/8SFtXj+kcquis5j+ViDUC0G8H5
- d+IxArzw8JAccwyO+cc+quceLIULdAoAYkql7A==
+ t=1797381532; x=1797467932; bh=vgx5GZkaaFdpKx0k4OrxbUrBTdTtCC4l
+ glZHKk5mQIk=; b=o4eSKrsvBMXxpYTyrDacOmXvZjFZAYrXsE9HrbXbziPkWMH4
+ EOby4scb/ugI3XXjbJPnDTyFbp+hqKUhjDWAJI2ZhZUiGNk9NAJ6XHlWYHRnK7fV
+ grS1mYtqXmmN7w7WPSNFsOlp0aE8UPa4Crga9Ge9EEj44fF1xQsdPJ54L+LpzI3l
+ yHcwP9pxBmvY7LpQbWhcns6cMF5QA7ZrEHXxyGImvgF6e3WuoIGAaoIIO1ALOekp
+ CiSHt4oOJZrDBwauQTxvN0QNhFbhDE1sw1i5uxsdrW+FE7c8aPq5aycYFrPi9HbE
+ L5hsEC2937lObFPw4nB/m4lsLB0FXh2YQhKOIw==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
  messagingengine.com; h=cc:cc:content-transfer-encoding
  :content-type:content-type:date:date:feedback-id:feedback-id
  :from:from:in-reply-to:in-reply-to:message-id:mime-version
  :references:reply-to:subject:subject:to:to:x-me-proxy
- :x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797381091; x=
- 1797467491; bh=8KO14ZzyKaFHnwb/CeelewXaAcz1InVUuK2Fe1IwYU4=; b=g
- bWMB2ILg71piTZSduA6EWGpaPd9r52os3fpVlJCxntGmRoNCCJgxZNruLboOprco
- 8FOcCgDiPS954/w3bZOay2AeUq3RnxH4ACYwURv9QKIWD0iPEJTaCoBzC43iYmi7
- HE4nVX+r2n/e79TUeJ/9AJr+qqrMmVxBU8ElSVjZ2t1pOrGAbIoBNoJlzfyTpzJ5
- sLKYAtWWiIKu8RxRgnTJiIlAZ78dK9HMxm67swJ8+nfXPSLe6dn5nnPdggBSsCKl
- eZLIT5+dxiGpo2KcIg7Q8OqysCeRA5r8RT1krP4/fWTMVS1oZ5yh8cvKJpBQrCY0
- KAWw8SWj7SRjoniu8ZI+Q==
+ :x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797381532; x=
+ 1797467932; bh=vgx5GZkaaFdpKx0k4OrxbUrBTdTtCC4lglZHKk5mQIk=; b=S
+ vw126cOWuZQF5nqu4TjnR8jVfFGiDWr165hdXsSgXnmbZCPpJkwISyH3ObpBAcdb
+ MUWuSsiKzFNHiNhxJvS32Brd+k2rvnzHHX/GxtXGslq2gSutkoDdVqp2Hn5BPWGJ
+ FYiBBWUrbcyM3F7QHjo59HsNUzkjQ3G1SHaWkPFsmz4HASa8OSZ2lt1dbRP0HnYb
+ 2V77p0DoWXr3ZbPHfBWufa/UQY4t2qDKfvih0uSttuoFFTUgW3l4J3jk/b6jtiUs
+ /16V+LnurztkaM2frvf6d0ScWN+5fl+nqNINT6jQB00gzFBDiHQGQFmaY53pl1cH
+ ozsugXKX0A3WNfl3fCaXw==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
  repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
  action=sign d=alistair23.me a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797381091; d=alistair23.me;
+DKIM2-Signature: i=1; m=1; t=1797381532; d=alistair23.me;
  mf=PGFsaXN0YWlyQGFsaXN0YWlyMjMubWU+;
  rt=PHFlbXUtZGV2ZWxAbm9uZ251Lm9yZz4=;
- s=fm1:rsa-sha256:HMVWEqJQNuNNxDaPPv4swOiLSpinwwXCZk4XRvbPAPIXXIt
- 7dANXrOy9qxQFUShY/B8lopicraDPYktDdYOge1t7Lf6G7Ql4AsACp/cNmCgT+kf
- QZ915BUtkvNI4+/sWEJ5eZ08yfbtSWWOT2+8hDnI7tqXik8QR8uPbmnHqHGUSEXp
- ZL+ArBTMdtrSk+MIgFjNtzZTvcgnZfoU4vw6zDSAmyMJhjUKQ32dZqVL/F60fnb+
- 6u9UGRpusIGg63hasvb/FNth4nVTmo42iLOv/CfZMswzwdZXPQOUF85AAEhiLiBL
- 0b0Gtlxpj7QPCVcVprYvv64Fd38Pg5Sy9nUHQNg==;
+ s=fm1:rsa-sha256:II/O4aHGuH+SveFYl8+LR/OsyTUTFPv9+I4uBQPDdSTCzHG
+ PmjMN7DKGwtgVLfUg444sRObHNNTFJIeEUS7w0kgiR7VwWizoqFr4wQogMqLun2S
+ oEbkQ16NixxpETHePJEQ0Xro6/+27S1MyZV6HBJTWHPLCLIGsMzqiKqyu8+4t5Xn
+ sYqY08hSRU3emqm3URfSSDO6NuaUVawBUyImfV34fChRmK65spzyEGNqPvdoFfwm
+ suMfx2Btlx9rSUcwQDkHJtpTv/A5c6wdR2biTGDU5unwEH+0g17BF0sVY2QfS6Lo
+ lvRdphl4Yi2wVKEMUGqIAYAAGfPgzGRyuQC4sSw==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
  repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
  action=mi-m=1; hc=13;
@@ -68,46 +68,46 @@ X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
  from,in-reply-to,message-id,mime-version,references,subject,to,
  user-agent;
 Message-Instance: m=1;
- h=sha256:0vOOROJH3g5uBq+UapsBqi3LTE4E3MhvyaArswPR2ig=:8KO14ZzyKaFHnwb/CeelewXaAcz1InVUuK2Fe1IwYU4=;
-X-ME-Sender: <xms:4tshazGD3pUqiWWugIq_LuCo-h53ZTitMcWu3IrRIDIY2P2TXflFwA>
- <xme:4tsha1SXVDY7XFYvh7joIbZ_pKCXPO_u-NhxCbGyfxmok7Ivqi862oYnFDLhXwWhU
- FDeijgDx697jiLuz14H9YfxmG4gnZRlvuB4b8w4pDN8KkU1j5Wrf-g>
-X-ME-Received: <xmr:4tsha5YW6vxRu-wWoD_WZ5zUW8aUFncpzGFvuQb2hHGNNC4UmtS_zQ7CSq4dRtMtg3AWp3F_0v2M0qO3c2wY82Qf5z0>
-X-ME-Proxy-Cause: dmFkZTE7++Kzv0CtKx6yt1NyygfPEs6HgPEFBSmfYsJtaXF8W917s7Ern074iodRTmotSZ
- ml2Y0usNJfoJo+JKci7HL610lyOf5K6x7w7ZD/l56wTyTC6WyLZuk6iCtZrSdhxaplcsDg
- dphnlmJU7z8VKVTfFIK1ehzEJ8MbcwheBmIDRVT56f/Za6GlAx+XayH57WIUBIW+Ah+obs
- Et4/ydvXevgV+OX6DEJ8jLAGGhw38O57zf7E1A38uHtkNAQe/Z1p4dYQOpbeGkrNjG0xb5
- BL+3hl0T2Wkf9Mu1jHqM+tObRiOtqLa04RSLI1H0zA1s5QKjkF0x8S7x9Gn0fgtE1y4BBP
- YrVPCj73a+2fwlH3l4NbnW1GhJd3OBP81jVqCZcWNGp3C36TFN7kXQVfTmfF1tD/MSSTDb
- SBP3nSmQMuqDbRECMJd7iSGf1EnUB7Op06CW6b6S8gYAkwCededqiNB4P9/hfXX+fQ9VdL
- w96AVkGq3lfni9azFfWumcYz9vKzKiwfV5NLWgEDKRzpwdCw7TpbKSG+xUMQ3RQX7B1WEQ
- F9TavgsekHD+Vrs9kPEIRtw55n1p186cLXl7w8LlTKssJGB7XCN1Js9BfgfT0LcKiqfZ80
- 7Bdu7dZZBnLAAMY3YcmIj4mrVqG2+YGXMLBekj5WvhLqxWdUj1/iL4kE4QXg
-X-ME-Proxy: <xmx:4tshaw0Y4PcrGjK2hcWockFXvRiEeNFrIzZn8O6dn0cIfV6BOovXrQ>
- <xmx:4tsha8rnCBsoarcFoeM1Clo6KaikaGMbga4LPw0E5xPUbHKoJZYojw>
- <xmx:4tsha_MTDtVePJsFoGZ5VDRXspK4LboH-Cfp7qBak8bKvtl8_UwADg>
- <xmx:4tsha1oJle4H8uimwCKuO3B2_Y121bfaAlbuxIWowsOOI9KdwqqQ4A>
- <xmx:49sha-JX7M-de_616dO8K8Lsk3Ipiu3ASlUL6LrdCGGd30STJSvjyHEq>
+ h=sha256:4Td0HVmVXA+fhlUefq/zgNbZ5+SUkWDr8kSf0n+JoVI=:vgx5GZkaaFdpKx0k4OrxbUrBTdTtCC4lglZHKk5mQIk=;
+X-ME-Sender: <xms:m90ha-mm8rmjRxn4jQkx7Kd67VHZZeHbv5hADwXXjWVFwvnZaU-RVQ>
+ <xme:m90ha6wcnyiELGGi8c1dlNdWLPvk2VxZ9UlKWtfQqUxQIKtW_D3rvp7yYOvygxpXI
+ eG9JOctlI-ZNHL1w1Z8isPFpnqrRniDrYW1BpQovnL1iX7nbvAwP7p7>
+X-ME-Received: <xmr:m90haw7tkVeDo3obVwcJAs-rOxDKpKm4S7tSQw-O9Re-AAlhzlNuZKwK5pYvxAbEYlgbHgOhMty7qlLLdxFbFxc08mQ>
+X-ME-Proxy-Cause: dmFkZTGGiq4gxGdvFCO0BWRQsYLpM7/mSBer6+ihpqEVlf69ikN+SS+S4r+wAtRRBH0Vh6
+ vB6oPh2fdt/uzYOIFpdHcYoXoDPwgcyWi+U7dR2SBs9j9TsFQGkLqjqmFM6KDYQyVsp9WX
+ W92GedXappnevIa/MToMJLf24UoqXbkxYBoFKFW7oUjMHqHFLQI5o9BMNlgax4ZV3rZ4eR
+ cPssMrOe9QBddNaIAsJKIMU4WLBcjIVhCGBpHFwBrmVFUxT22vWzIiDyuzYjahK6cMuBWU
+ zu+2RxuP5Qmd/nMSNtsq2CY3fs6IgF56W5OlzneURDn8TRAJZm00uAvbpQzVqMok9KKrJl
+ vA3yKo/EnYnlId59WX2rLmACosd/KTVwQYd/slc3rPNhB26COv9eokzo/8zqX4/nKXxuA+
+ tjU/AxH3v68JmuPrQzJBlLImkCc22t6+2rA5yAwbKYPpzt/9O49Vughl2JjuyTBk6E+EOu
+ KX3P/w8Hru/ofPOr790wtfekmDJWVgLinJ7pSht1X3xcGNiXKUITiAOsIyvShQ+YwLlZ5P
+ ZCE0ApKJO4fSjc7heSLUX2BXZHpeljgjv4IWorgPImY2WMvTdYWGRj4NJ8PNdavUDchQW+
+ 8oGZqGgVsmpQagsXZyDAi4hSNFtBGJEGVUfILAjjcdUkpmRILW3NRmnI/FaQ
+X-ME-Proxy: <xmx:m90hayU5piL0A9_I-aX4yBu8AgDZDIeSP1YQ2cvT082PGQFm-1AXhQ>
+ <xmx:m90hawKPQKUfEd-BpbBupbVq4NRjmOjtxFWNNjrZDuDYyt56w641Uw>
+ <xmx:m90ha8uWnGbLxNWVMwBchQDxpcIE6jx5bdazdVbwHh3IFsbpC2iTsQ>
+ <xmx:m90ha1LP8OAjVo_cT4h-ajIlcog-lui03N5u6tJn2pz73eA9QxiY4Q>
+ <xmx:nN0ha-7LnTUT03VXeDyMVevjhJDTTu7kyqwE_DfNaxd-8nzi3NTAHpmb>
 Feedback-ID: ifd214418:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 15 Dec 2026 19:31:27 -0500 (EST)
-Message-ID: <efa475f7cc6337ea1c5f282c5796a4009319ee5d.camel@alistair23.me>
-Subject: Re: [PATCH v2] target/riscv: fix WPRI handling in mhpmevent CSRs
+ 15 Dec 2026 19:38:47 -0500 (EST)
+Message-ID: <71de1986f40700358bda7480bcd516879c567b59.camel@alistair23.me>
+Subject: Re: [PATCH] target/riscv: Reject shadow-stack accesses in Bare mode
 From: Alistair <alistair@alistair23.me>
-To: Dmitry Kokorev <domestos48@mail.ru>, qemu-devel@nongnu.org
-Cc: alistair.francis@wdc.com, chao.liu@processmission.com, 
- daniel.barboza@oss.qualcomm.com, liwei1518@gmail.com, palmer@dabbelt.com, 
- qemu-riscv@nongnu.org, zhiwei_liu@linux.alibaba.com
-Date: Wed, 16 Dec 2026 10:31:25 +1000
-In-Reply-To: <20261111200924.49157-1-domestos48@mail.ru>
-References: <20261111200924.49157-1-domestos48@mail.ru>
+To: Zephyr Li <fritchleybohrer@gmail.com>, qemu-devel@nongnu.org
+Cc: palmer@dabbelt.com, alistair.francis@wdc.com, liwei1518@gmail.com, 
+ daniel.barboza@oss.qualcomm.com, zhiwei_liu@linux.alibaba.com, 
+ chao.liu@processmission.com, qemu-riscv@nongnu.org
+Date: Wed, 16 Dec 2026 10:38:45 +1000
+In-Reply-To: <20261118063027.33313-1-fritchleybohrer@gmail.com>
+References: <20261118063027.33313-1-fritchleybohrer@gmail.com>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: base64
+Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.62.2 (by Flathub.org) 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Received-SPF: pass client-ip=202.12.124.159;
- envelope-from=alistair@alistair23.me; helo=fhigh-b8-smtp.messagingengine.com
+Received-SPF: pass client-ip=202.12.124.148;
+ envelope-from=alistair@alistair23.me; helo=fout-b5-smtp.messagingengine.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -134,83 +134,78 @@ X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gV2VkLCAyMDI2LTExLTExIGF0IDIzOjA5ICswMzAwLCBEbWl0cnkgS29rb3JldiB2aWEgcWVt
-dSBkZXZlbG9wbWVudAp3cm90ZToKPiBXcml0ZXMgdG8gdGhlIG1ocG1ldmVudCBDU1JzIGNhbiBj
-dXJyZW50bHkgbW9kaWZ5IHRoZQo+IHJlc2VydmVkIFdQUkkgYml0cyA1Nzo1Ni4gRml4IHRoaXMg
-YnkgaWdub3Jpbmcgd3JpdGVzIHRvCj4gdGhlc2UgYml0cyB3aGVuIHdyaXRpbmcgdG8gdGhlIG1o
-cG1ldmVudCBDU1JzIHRocm91Z2ggYm90aAo+IGRpcmVjdCBhbmQgaW5kaXJlY3QgQ1NSIGFjY2Vz
-cyBwYXRocy4KPiAKPiBSZXNvbHZlczogaHR0cHM6Ly9naXRsYWIuY29tL3FlbXUtcHJvamVjdC9x
-ZW11Ly0vd29ya19pdGVtcy80NzIyCj4gU3VnZ2VzdGVkLWJ5OiBBbGlzdGFpciBGcmFuY2lzIDxh
-bGlzdGFpci5mcmFuY2lzQHdkYy5jb20+Cj4gU2lnbmVkLW9mZi1ieTogRG1pdHJ5IEtva29yZXYg
-PGRvbWVzdG9zNDhAbWFpbC5ydT4KClRoYW5rcyEKCkFwcGxpZWQgdG8gcmlzY3YtdG8tYXBwbHku
-bmV4dAoKQWxpc3RhaXIKCj4gCj4gLS0tCj4gdjI6Cj4gLSBEcm9wIGV4cGxpY2l0IHByZXNlcnZh
-dGlvbiBvZiBtaHBtZXZlbnQgV1BSSSBiaXRzLgo+IAo+IMKgdGFyZ2V0L3Jpc2N2L2NwdV9iaXRz
-LmggfCAyICsrCj4gwqB0YXJnZXQvcmlzY3YvdGNnL2Nzci5jwqAgfCA5ICsrKysrKy0tLQo+IMKg
-MiBmaWxlcyBjaGFuZ2VkLCA4IGluc2VydGlvbnMoKyksIDMgZGVsZXRpb25zKC0pCj4gCj4gZGlm
-ZiAtLWdpdCBhL3RhcmdldC9yaXNjdi9jcHVfYml0cy5oIGIvdGFyZ2V0L3Jpc2N2L2NwdV9iaXRz
-LmgKPiBpbmRleCAzNTc5Nzg5YTFmLi4zZGY5ZWE0ZWMzIDEwMDY0NAo+IC0tLSBhL3RhcmdldC9y
-aXNjdi9jcHVfYml0cy5oCj4gKysrIGIvdGFyZ2V0L3Jpc2N2L2NwdV9iaXRzLmgKPiBAQCAtMTE2
-MSw2ICsxMTYxLDggQEAgdHlwZWRlZiBlbnVtIENUUlR5cGUgewo+IMKgI2RlZmluZSBNSFBNRVZF
-TlRIX0JJVF9WU0lOSMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAgQklUKDI3KQo+IMKgI2Rl
-ZmluZSBNSFBNRVZFTlRfQklUX1ZVSU5IwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIEJJ
-VF9VTEwoNTgpCj4gwqAjZGVmaW5lIE1IUE1FVkVOVEhfQklUX1ZVSU5IwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoCBCSVQoMjYpCj4gKyNkZWZpbmUgTUhQTUVWRU5UX1dQUknCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIChCSVRfVUxMKDU3KSB8Cj4gQklUX1VMTCg1
-NikpCj4gKyNkZWZpbmUgTUhQTUVWRU5USF9XUFJJwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqAgKEJJVCgyNSkgfCBCSVQoMjQpKQo+IMKgCj4gwqAjZGVmaW5lIE1IUE1FVkVO
-VF9GSUxURVJfTUFTS8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIChNSFBNRVZFTlRfQklUX01J
-TkjCoCB8IFwKPiDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIE1IUE1FVkVOVF9CSVRf
-U0lOSMKgIHwgXAo+IGRpZmYgLS1naXQgYS90YXJnZXQvcmlzY3YvdGNnL2Nzci5jIGIvdGFyZ2V0
-L3Jpc2N2L3RjZy9jc3IuYwo+IGluZGV4IGFmNDQ0ZTNlNmYuLjk0YTU3YTQ1NTMgMTAwNjQ0Cj4g
-LS0tIGEvdGFyZ2V0L3Jpc2N2L3RjZy9jc3IuYwo+ICsrKyBiL3RhcmdldC9yaXNjdi90Y2cvY3Ny
-LmMKPiBAQCAtMTIzMCwxMyArMTIzMCwxNSBAQCBzdGF0aWMgUklTQ1ZFeGNlcHRpb24KPiB3cml0
-ZV9taHBtZXZlbnQoQ1BVUklTQ1ZTdGF0ZSAqZW52LCBpbnQgY3Nybm8sCj4gwqDCoMKgwqAgaWYg
-KHJpc2N2X2NwdV9teGwoZW52KSA9PSBNWExfUlYzMikgewo+IMKgwqDCoMKgwqDCoMKgwqAgbWhw
-bWV2dF92YWwgPSBkZXBvc2l0NjQoZW52LT5taHBtZXZlbnRfdmFsW2V2dF9pbmRleF0sIDAsCj4g
-MzIsIHZhbCk7Cj4gwqDCoMKgwqAgfSBlbHNlIHsKPiAtwqDCoMKgwqDCoMKgwqAgaW5oX2F2YWls
-X21hc2sgPSB+TUhQTUVWRU5UX0ZJTFRFUl9NQVNLIHwKPiBNSFBNRVZFTlRfQklUX01JTkg7Cj4g
-K8KgwqDCoMKgwqDCoMKgIGluaF9hdmFpbF9tYXNrID0gKH5NSFBNRVZFTlRfRklMVEVSX01BU0sg
-fAo+IE1IUE1FVkVOVF9CSVRfTUlOSCkgJgo+ICvCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqAgfk1IUE1FVkVOVF9XUFJJOwo+IMKgwqDCoMKgwqDCoMKgwqAg
-aW5oX2F2YWlsX21hc2sgfD0gcmlzY3ZfaGFzX2V4dChlbnYsIFJWVSkgPwo+IE1IUE1FVkVOVF9C
-SVRfVUlOSCA6IDA7Cj4gwqDCoMKgwqDCoMKgwqDCoCBpbmhfYXZhaWxfbWFzayB8PSByaXNjdl9o
-YXNfZXh0KGVudiwgUlZTKSA/Cj4gTUhQTUVWRU5UX0JJVF9TSU5IIDogMDsKPiDCoMKgwqDCoMKg
-wqDCoMKgIGluaF9hdmFpbF9tYXNrIHw9IChyaXNjdl9oYXNfZXh0KGVudiwgUlZIKSAmJgo+IMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCByaXNj
-dl9oYXNfZXh0KGVudiwgUlZVKSkgPwo+IE1IUE1FVkVOVF9CSVRfVlVJTkggOiAwOwo+IMKgwqDC
-oMKgwqDCoMKgwqAgaW5oX2F2YWlsX21hc2sgfD0gKHJpc2N2X2hhc19leHQoZW52LCBSVkgpICYm
-Cj4gwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-IHJpc2N2X2hhc19leHQoZW52LCBSVlMpKSA/Cj4gTUhQTUVWRU5UX0JJVF9WU0lOSCA6IDA7Cj4g
-Kwo+IMKgwqDCoMKgwqDCoMKgwqAgbWhwbWV2dF92YWwgPSB2YWwgJiBpbmhfYXZhaWxfbWFzazsK
-PiDCoMKgwqDCoCB9Cj4gwqAKPiBAQCAtMTI2Myw2ICsxMjY1LDcgQEAgc3RhdGljIFJJU0NWRXhj
-ZXB0aW9uCj4gd3JpdGVfbWhwbWV2ZW50aChDUFVSSVNDVlN0YXRlICplbnYsIGludCBjc3JubywK
-PiDCoMKgwqDCoCB0YXJnZXRfdWxvbmcgaW5oX2F2YWlsX21hc2sgPQo+ICh0YXJnZXRfdWxvbmcp
-KH5NSFBNRVZFTlRIX0ZJTFRFUl9NQVNLIHwKPiDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgCj4gTUhQTUVWRU5USF9CSVRfTUlOSCk7Cj4gwqAKPiArwqDCoMKgIGlu
-aF9hdmFpbF9tYXNrICY9IH5NSFBNRVZFTlRIX1dQUkk7Cj4gwqDCoMKgwqAgaW5oX2F2YWlsX21h
-c2sgfD0gcmlzY3ZfaGFzX2V4dChlbnYsIFJWVSkgPyBNSFBNRVZFTlRIX0JJVF9VSU5ICj4gOiAw
-Owo+IMKgwqDCoMKgIGluaF9hdmFpbF9tYXNrIHw9IHJpc2N2X2hhc19leHQoZW52LCBSVlMpID8g
-TUhQTUVWRU5USF9CSVRfU0lOSAo+IDogMDsKPiDCoMKgwqDCoCBpbmhfYXZhaWxfbWFzayB8PSAo
-cmlzY3ZfaGFzX2V4dChlbnYsIFJWSCkgJiYKPiBAQCAtMTUzMSw3ICsxNTM0LDcgQEAgc3RhdGlj
-IGludCBybXdfY2RfbWhwbWV2ZW50KENQVVJJU0NWU3RhdGUgKmVudiwKPiBpbnQgZXZ0X2luZGV4
-LAo+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCAqdmFsICY9IH5NSFBNRVZFTlRfQklUX01JTkg7
-Cj4gwqDCoMKgwqDCoMKgwqDCoCB9Cj4gwqDCoMKgwqAgfSBlbHNlIGlmICh3cl9tYXNrKSB7Cj4g
-LcKgwqDCoMKgwqDCoMKgIHdyX21hc2sgJj0gfk1IUE1FVkVOVF9CSVRfTUlOSDsKPiArwqDCoMKg
-wqDCoMKgwqAgd3JfbWFzayAmPSB+KE1IUE1FVkVOVF9CSVRfTUlOSCB8IE1IUE1FVkVOVF9XUFJJ
-KTsKPiDCoMKgwqDCoMKgwqDCoMKgIC8qIHdyX21hc2sgaXMgNjQtYml0IHNvIHVwcGVyIDMyIGJp
-dHMgb2YgbWhwbWV2dF92YWwgYXJlCj4gcmV0YWluZWQgKi8KPiDCoMKgwqDCoMKgwqDCoMKgIG1o
-cG1ldnRfdmFsID0gKG5ld192YWwgJiB3cl9tYXNrKSB8IChtaHBtZXZ0X3ZhbCAmCj4gfndyX21h
-c2spOwo+IMKgwqDCoMKgwqDCoMKgwqAgZW52LT5taHBtZXZlbnRfdmFsW2V2dF9pbmRleF0gPSBt
-aHBtZXZ0X3ZhbDsKPiBAQCAtMTU2MCw3ICsxNTYzLDcgQEAgc3RhdGljIGludCBybXdfY2RfbWhw
-bWV2ZW50aChDUFVSSVNDVlN0YXRlCj4gKmVudiwgaW50IGV2dF9pbmRleCwKPiDCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqAgKnZhbCAmPSB+TUhQTUVWRU5USF9CSVRfTUlOSDsKPiDCoMKgwqDCoMKg
-wqDCoMKgIH0KPiDCoMKgwqDCoCB9IGVsc2UgaWYgKHdyX21hc2spIHsKPiAtwqDCoMKgwqDCoMKg
-wqAgd3JfbWFzayAmPSB+TUhQTUVWRU5USF9CSVRfTUlOSDsKPiArwqDCoMKgwqDCoMKgwqAgd3Jf
-bWFzayAmPSB+KE1IUE1FVkVOVEhfQklUX01JTkggfCBNSFBNRVZFTlRIX1dQUkkpOwo+IMKgwqDC
-oMKgwqDCoMKgwqAgbWhwbWV2dGhfdmFsID0gKG5ld192YWwgJiB3cl9tYXNrKSB8IChtaHBtZXZ0
-aF92YWwgJgo+IH53cl9tYXNrKTsKPiDCoMKgwqDCoMKgwqDCoMKgIG1ocG1ldnRfdmFsID0gZGVw
-b3NpdDY0KG1ocG1ldnRfdmFsLCAzMiwgMzIsIG1ocG1ldnRoX3ZhbCk7Cj4gwqDCoMKgwqDCoMKg
-wqDCoCBlbnYtPm1ocG1ldmVudF92YWxbZXZ0X2luZGV4XSA9IG1ocG1ldnRfdmFsOwo=
+On Wed, 2026-11-18 at 14:30 +0800, Zephyr Li wrote:
+> Zicfiss requires shadow-stack memory accesses to raise a store/AMO
+> access fault when the effective privilege is below M and satp.MODE
+> (or vsatp.MODE when virtualized) is Bare.
+>=20
+> get_physical_address() currently returns an identity mapping with
+> full
+> permissions for Bare before applying any shadow-stack checks. A
+> shadow-stack instruction can therefore access ordinary memory instead
+> of taking the required exception.
+>=20
+> Reject shadow-stack accesses in the first-stage Bare path using
+> TRANSLATE_PMP_FAIL, so the existing exception handling reports an
+> access fault. SSPOPCHK's existing unwind metadata promotes its load
+> fault to the required store/AMO fault.
+>=20
+> Apply the same restriction to the MMU-disabled identity-mapping path,
+> while preserving the M-mode fast path.
+>=20
+> Restrict the check to the first stage so a valid VS-stage shadow-
+> stack
+> mapping can still be used with G-stage Bare, subject to the usual
+> PMP/PMA checks.
+>=20
+> Fixes: 669b4867495c ("target/riscv: mmu changes for zicfiss shadow
+> stack protection")
+> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4432
+> Signed-off-by: Zephyr Li <fritchleybohrer@gmail.com>
+
+Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
+
+Alistair
+
+> ---
+> =C2=A0target/riscv/tcg/cpu_helper.c | 6 ++++++
+> =C2=A01 file changed, 6 insertions(+)
+>=20
+> diff --git a/target/riscv/tcg/cpu_helper.c
+> b/target/riscv/tcg/cpu_helper.c
+> index 58e98e975c..8f6f980ecf 100644
+> --- a/target/riscv/tcg/cpu_helper.c
+> +++ b/target/riscv/tcg/cpu_helper.c
+> @@ -1131,6 +1131,9 @@ static int get_physical_address(CPURISCVState
+> *env, hwaddr *physical,
+> =C2=A0=C2=A0=C2=A0=C2=A0 }
+> =C2=A0
+> =C2=A0=C2=A0=C2=A0=C2=A0 if (mode =3D=3D PRV_M || !riscv_cpu_cfg(env)->mm=
+u) {
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (mode !=3D PRV_M && first_=
+stage && is_sstack_idx) {
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 retur=
+n TRANSLATE_PMP_FAIL;
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 }
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 *physical =3D addr;
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 *ret_prot =3D PAGE_READ =
+| PAGE_WRITE | PAGE_EXEC;
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 return TRANSLATE_SUCCESS=
+;
+> @@ -1181,6 +1184,9 @@ static int get_physical_address(CPURISCVState
+> *env, hwaddr *physical,
+> =C2=A0=C2=A0=C2=A0=C2=A0 case VM_1_10_SV57:
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 levels =3D 5; ptidxbits =3D 9; ptesi=
+ze =3D 8; break;
+> =C2=A0=C2=A0=C2=A0=C2=A0 case VM_1_10_MBARE:
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (first_stage && is_sstack_=
+idx) {
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 retur=
+n TRANSLATE_PMP_FAIL;
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 }
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 *physical =3D addr;
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 *ret_prot =3D PAGE_READ =
+| PAGE_WRITE | PAGE_EXEC;
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 return TRANSLATE_SUCCESS=
+;
 
