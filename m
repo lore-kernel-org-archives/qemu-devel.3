@@ -1,61 +1,59 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54585606A320
-	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 12:11:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3B3E606A320
+	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 12:12:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VH57UzuC
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L/jkY7nI
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdnqp-0004be-Gx; Wed, 16 Dec 2026 07:11:19 -0500
+	id 1xdnqt-0004cO-NK; Wed, 16 Dec 2026 07:11:23 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <yi.l.liu@intel.com>)
- id 1xdnql-0004bR-Tw
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 07:11:16 -0500
+ id 1xdnqo-0004bl-Iy
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 07:11:19 -0500
 Received: from mgamail.intel.com ([192.198.163.11])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <yi.l.liu@intel.com>)
- id 1xdnqj-0004Uc-UN
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 07:11:15 -0500
+ id 1xdnqm-0004sR-VH
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 07:11:18 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797423074; x=1828959074;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=xzmjOIctQLLaxtW5SnBNzL8tLw8NLfla2R533spPp3Y=;
- b=VH57UzuCyPv/4BCAdWBLVRRUZ2+sBEzZNIObJxrWXAb1cBAAGylqlJy3
- DeRQ31u12IVz8hRFcGqeQCBd99Oj3rYZZlWI6yfA2aciseqXk7RUVYJgy
- bXz/1lB6vIBCvu8RsJEXExxrKYafLDIYGtk+bVs+n1Wj9wBRyYi6zK/oy
- 4SUEDS3J+gwGpTKdsEvx6qDkL3m5l5sm7mv7PYSDthOF7cRv13Xm6myhg
- OIvZRYvQh15Zy69jkWM2EPhrT0llFnDu06UYdEMQRSvqOP/DBovJ/xIAO
- slsoL2rtd1egbYWK1frtb/yRuhzayXEj96REmT1aN2s/lvfOYEugN0QOO w==;
-X-CSE-ConnectionGUID: zIFAzM+HTDq0Rzm5p8wShg==
-X-CSE-MsgGUID: sY+BWYdbQoWUR8STpFCZcQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6432458"
+ t=1797423077; x=1828959077;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=3K+jPA/E0yjlLMv4R+JhYxr5cDPsOwx+avQa8sBHNLo=;
+ b=L/jkY7nIsx3h3rSQm1LpTUEqVx6va9Tv6vK4Kk9tAeBXqCtBAgQ+MMYz
+ fU3dLtPa9Yn217sG5sPkUthhkwmqdGnffTuF+KNiVASqPJ7s5V6QH/lE6
+ 2+RA2zdQVCJPMNNgjrbaznl37QUXrLKrnvVEGvNghG0qfAwo3xMyuAAaO
+ m855Vgp25usNocf/XfdhVVjbj0Z2IZaJBjgWLX50J+dSwVZwpmPwA/JF+
+ tUp/0E7bD3a5FdsbBwNP/aZ9i1xdsOLMC5L3zguvQzJXolzP2NcuhfSRg
+ mv0fAHY8G/fiDYxuRv+vMMdSxZLifQBFvGCZPqwZsKCIopdmH8V+2CYHo w==;
+X-CSE-ConnectionGUID: p0Fw9szeR6OcMPbElKS5Ag==
+X-CSE-MsgGUID: dncUhRXqSWGgg0O+S7f+vg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6432453"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6432458"
+   d="scan'208";a="6432453"
 Received: from fmviesa012.fm.intel.com ([10.60.135.152])
  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  16 Dec 2026 04:09:11 -0800
-X-CSE-ConnectionGUID: cCzVIK5hQO28RjiInlRQgQ==
-X-CSE-MsgGUID: tOhW1nQAQLC82lVgURX+yw==
+X-CSE-ConnectionGUID: onSsXqXtS5G73ePSDMEYYw==
+X-CSE-MsgGUID: /bmOEQQZTE6kIREaI6bQJA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="18948992"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="18948989"
 Received: from 984fee00a4c6.jf.intel.com ([10.165.58.231])
  by fmviesa012.fm.intel.com with ESMTP; 16 Dec 2026 04:09:11 -0800
 From: Yi Liu <yi.l.liu@intel.com>
 To: qemu-devel@nongnu.org
 Cc: mst@redhat.com, jasowangio@gmail.com, yi.l.liu@intel.com,
  clement.mathieu--drif@bull.com, zhenzhong.duan@intel.com
-Subject: [PATCH v2 1/2] intel_iommu: Treat the PS bit of PDP level as reserved
- if no FS1GP support
-Date: Wed, 16 Dec 2026 05:07:11 -0700
-Message-ID: <20261216120712.124423-2-yi.l.liu@intel.com>
+Subject: [PATCH v2 0/2] Misc fix for intel_iommu first stage translation
+ support
+Date: Wed, 16 Dec 2026 05:07:10 -0700
+Message-ID: <20261216120712.124423-1-yi.l.liu@intel.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261216120712.124423-1-yi.l.liu@intel.com>
-References: <20261216120712.124423-1-yi.l.liu@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -79,62 +77,36 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Per the VT-d spec, the PS bit of a PDP-level First-Stage (FS) paging
-entry is Reserved (must be 0) when the implementation does not support
-First-Stage 1-GByte pages (FS1GP).
+The two fixes are for the First stage translation emulation.
 
-s->fs1gp already controls whether VTD_CAP_FS1GP is advertised in the
-capability register, but vtd_fspte_nonzero_rsvd() never checked it: a
-guest could set the PS bit at the PDP level and use a 1-GByte page
-even with fs1gp=off. Treat this as a reserved-bit violation. Make
-the VTD_FPTE_LPAGE_L3_RSVD_MASK accept the s->fs1gp parameter to opt
-in the PS bit in the reserved bit mask for PDPE.
+Changelog:
 
-Fixes: d9d32478ed45 ("intel_iommu: Introduce a property to control FS1GP cap bit setting")
-Suggested-by: Clement Mathieu--Drif <clement.mathieu--drif@bull.com>
-Suggested-by: Zhenzhong Duan <zhenzhong.duan@intel.com>
-Signed-off-by: Yi Liu <yi.l.liu@intel.com>
----
- hw/i386/intel_iommu.c          | 2 +-
- hw/i386/intel_iommu_internal.h | 5 +++--
- 2 files changed, 4 insertions(+), 3 deletions(-)
+v2:
+- Adopt Clement and Zhenzhong's suggestion to add the PS bit in the
+  VTD_FPTE_LPAGE_L3_RSVD_MASK if no FS 1G huge page support.       (Clement, Zhenzhong)
+- Add r-b tags from Clement and Zhenzhong on patch 02.
 
-diff --git a/hw/i386/intel_iommu.c b/hw/i386/intel_iommu.c
-index 01befad9a5..d4b6a4de0f 100644
---- a/hw/i386/intel_iommu.c
-+++ b/hw/i386/intel_iommu.c
-@@ -5122,7 +5122,7 @@ static void vtd_init(IntelIOMMUState *s)
-     vtd_fpte_rsvd[4] = VTD_FPTE_PAGE_L4_RSVD_MASK(s->aw_bits);
- 
-     vtd_fpte_rsvd_large[2] = VTD_FPTE_LPAGE_L2_RSVD_MASK(s->aw_bits);
--    vtd_fpte_rsvd_large[3] = VTD_FPTE_LPAGE_L3_RSVD_MASK(s->aw_bits);
-+    vtd_fpte_rsvd_large[3] = VTD_FPTE_LPAGE_L3_RSVD_MASK(s->aw_bits, s->fs1gp);
- 
-     if (s->scalable_mode || s->snoop_control) {
-         vtd_spte_rsvd[1] &= ~VTD_SPTE_SNP;
-diff --git a/hw/i386/intel_iommu_internal.h b/hw/i386/intel_iommu_internal.h
-index 4792035668..fe615b4d80 100644
---- a/hw/i386/intel_iommu_internal.h
-+++ b/hw/i386/intel_iommu_internal.h
-@@ -512,8 +512,9 @@ typedef union VTDPRDesc VTDPRDesc;
- 
- #define VTD_FPTE_LPAGE_L2_RSVD_MASK(aw) \
-         (0x1fe000ULL | ~(VTD_HAW_MASK(aw) | VTD_FS_UPPER_IGNORED))
--#define VTD_FPTE_LPAGE_L3_RSVD_MASK(aw) \
--        (0x3fffe000ULL | ~(VTD_HAW_MASK(aw) | VTD_FS_UPPER_IGNORED))
-+#define VTD_FPTE_LPAGE_L3_RSVD_MASK(aw, fs1gp) \
-+        (0x3fffe000ULL | ~(VTD_HAW_MASK(aw) | VTD_FS_UPPER_IGNORED) | \
-+         (!(fs1gp) ? VTD_PT_PAGE_SIZE_MASK : 0))
- 
- /* Masks for PIOTLB Invalidate Descriptor */
- #define VTD_INV_DESC_PIOTLB_G             (3ULL << 4)
+v1: https://lore.kernel.org/qemu-devel/20261213143639.60795-1-yi.l.liu@intel.com/
+
+Regards,
+    Yi Liu
+
+Yi Liu (2):
+  intel_iommu: Treat the PS bit of PDP level as reserved if no FS1GP
+    support
+  intel_iommu: Fix agaw calculation for First-Stage translation
+
+ hw/i386/intel_iommu.c          | 11 ++++++++++-
+ hw/i386/intel_iommu_internal.h |  5 +++--
+ 2 files changed, 13 insertions(+), 3 deletions(-)
+
 -- 
 2.43.0
 
