@@ -1,92 +1,117 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10BCF606A326
-	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 10:11:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8438C606A322
+	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 10:11:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I66T5fbk
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=PGDGP+wj
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdlyF-0006CQ-Jt; Wed, 16 Dec 2026 05:10:51 -0500
+	id 1xdlya-0006Ha-J1; Wed, 16 Dec 2026 05:11:12 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <munkhuu0825@gmail.com>)
- id 1xdly7-00068l-QA
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 05:10:45 -0500
-Received: from mail-dy1-x1332.google.com ([2607:f8b0:4864:20::1332])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <munkhuu0825@gmail.com>)
- id 1xdly5-0001x5-RW
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 05:10:43 -0500
-Received: by mail-dy1-x1332.google.com with SMTP id
- 5a478bee46e88-38a2a394335so2546406eec.1
- for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 02:10:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797415836; x=1798020636; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=GOWwQpk1vnbPYkzny8AX+QHLvSgH5H5llPGn8ZX2xak=;
- b=I66T5fbk7cZbtdHG/72zGi0lX1zCQjWSb6w75cQXX02KNCF8R/1wEqID4WNM/Fp/vA
- D7R6TgXK/JerjY6cYEMIHkeyzmta1Axxd6GjKyILJ9yhRZBmdIIqIXLQsfC5eROhHV30
- 4kdNhNN4C4Ca5Dhv13b1jOk26VCzP9ab3pJOur5kirCfnRz6jnvomFLuDIy8vnCHlo+Z
- kWbZijZSO5mxwgazYCd+2btHJVR1pSMFfrx/GHor3lkN1Paod00SFPfAv27C3Twy1rl7
- a+heRxpPMEUNWzdqMrxQhGrmsnj6pv5Isj8hquN/+U2ztJbCworP3HJC1yRqq0iQ3pSw
- BnSw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797415836; x=1798020636;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=GOWwQpk1vnbPYkzny8AX+QHLvSgH5H5llPGn8ZX2xak=;
- b=gd/15yp4aAUtwdjUwbPNMreN/Y6tVuigNchq5L/+TlcahH5+YgHgdyW3t3nllr1Jpr
- H80ONI4G21/p8Nez+vPmwOTL8tVu4LULuzc9a/mP3iiO+qyAXBlVNOCo8NpAw0rKT25V
- X5cAbF0z3JB3NJ+lW2tJRTl5djdKhct6mGmycnZ4Es9EMt+gW5IAdUBf87qlX0hNR3/u
- IOtJn+EVrHRcB894eY6EctrHJ8utV3wa5MdYLzffcJpq/GQFl2Nc46iBU5gOe4pp3kNH
- V2vUVA5xKtNNtDv9LBQuRTFS96mDTECo9GO9nk1ZCPfsoLjPZnjQwFkue/2UuEFov9yq
- ykeA==
-X-Gm-Message-State: AB4q+uHkQvFzzC/vBz1T5RF98tsjZGE8s68CUJfEULUOJyKeDej/09FQ
- NR5rr5uMmqfLXbAFDPqjvmXp8vmK34UcjxwYN3hnLAG2mEBs3Ac3K8UQ2sUa5r+0
-X-Gm-Gg: AZFdTZe1lepXMDBfQTilbslXJp2NY9yW/Jab73b57lZ1BRghk/GgLyjbTJF+nCHTJX8
- YDzpTV+Llgu0L2rKhRnTNVWGtt/9LVYRciW4aJSlT/UwyKABAFglDz32WYOANGSGHVh+SLTmdod
- X0umHx+D5aSahYnhLkmlhRFm5t8DBpRSpEudjjKCoHQXMOfb/6fI9cKZHZ45RCvg6d0FWrP4HLZ
- KZ/QWpjeAyW7ZM7npJ8rwmjvDEkC8zqUoemt7US0hL4T5XXGKLjTHBAnnDl+OrntV9fl1SXaRsh
- K+y+LEuIEqM7oZDr48y4onW92LNzstze6Z1odgZ9b318C1zjegbWV/WhLOmHsqzgdx0PB8YJMSZ
- kYbo4gKgTgPQK5BywZXG/wquyZ3pGwlUd2SJCcxyqZdOo4p3vrxhtDCJ9X1rzjZcNUi6/VH6JMc
- ZSDNy/PkHNbjz05Yw+58J7MA0tDtp+DV0sUWw2PT0yvi7ieZbdva1dEbv86mE4IzEcnj1Ca4/dH
- MACv3Rw5sDigOo+IcdPe2OXVs/R08r6L80tlawp7DIlTVEMplZ2s8IO4XXFs9izr6qualrJiSSb
- 2VVOnRISN1FlZlTh9uzC35xxFZ8NKER7MYnsMiXySK9hNZ8Q7hzOe5nP5sRogJHhmFjj9KaiemY
- n6d8Y
-X-Received: by 2002:a05:7300:aca6:b0:386:acf5:b4b5 with SMTP id
- 5a478bee46e88-38a577bd3e8mr2044877eec.23.1797415835613; 
- Wed, 16 Dec 2026 02:10:35 -0800 (PST)
-Received: from localhost.localdomain ([202.55.186.124])
- by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a419cb30dsm10847312eec.5.2026.12.16.02.10.31
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Wed, 16 Dec 2026 02:10:35 -0800 (PST)
-From: Munkhbaatar Enkhbaatar <munkhuu0825@gmail.com>
-To: qemu-devel@nongnu.org
-Cc: qemu-riscv@nongnu.org, qemu-stable@nongnu.org, visitorckw@gmail.com,
- palmer@dabbelt.com, alistair.francis@wdc.com, liwei1518@gmail.com,
- daniel.barboza@oss.qualcomm.com, zhiwei_liu@linux.alibaba.com,
- chao.liu@processmission.com, Munkhbaatar Enkhbaatar <munkhuu0825@gmail.com>
-Subject: [PATCH] hw/riscv/cv1800b: Fix timebase frequency to match device tree
-Date: Wed, 16 Dec 2026 18:08:55 +0800
-Message-ID: <20261216100855.34564-1-munkhuu0825@gmail.com>
-X-Mailer: git-send-email 2.50.1
+ (Exim 4.90_1) (envelope-from <nnmlinux@linux.ibm.com>)
+ id 1xdlyB-0006BQ-Kf; Wed, 16 Dec 2026 05:10:47 -0500
+Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <nnmlinux@linux.ibm.com>)
+ id 1xdly8-0002PT-B3; Wed, 16 Dec 2026 05:10:46 -0500
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BG8UP7S1533901; Wed, 16 Dec 2026 10:10:41 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+ :content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=pp1; bh=L+5lb+
+ vUlgdgjueG/ZoFrymyrplEbYJfaaEwMxFpGdo=; b=PGDGP+wjTRWojrCX9dRPpd
+ y//PoQD5Ftlq8g5hWqBRwljKKcn9CuvN/zGZe+ZpaFjVc8uUbDbyI9hYOv3bRl0e
+ SCtRbBQcwVfp2/2cmUm/SF0iNm6Ai4VB0NRwgXSlqs5i2x14Nbf1xSo23JSGdmwc
+ Kv8fu5Pg6WFHmgZhPCDj4RcJwPXij/cUu3lP0shAlqE/McUqLB90WwPIsp/IQ924
+ TgpkEA/+3R7zC2w5WqXzsSfn+lfWEVUbY+/wPSm6PTsZbf+x691UBqAh4M8J7ubo
+ tTI31O5atNLu5MYV674+0cV4IDhVbZ09uX4FWQkqXoUifD5J0OyKNqUucQXfFoww
+ ==
+Received: from ppma23.wdc07v.mail.ibm.com
+ (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyemn7yp-1
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+ Wed, 16 Dec 2026 10:10:41 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+ by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BG8JJpS714840; Wed, 16 Dec 2026 10:10:40 GMT
+Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
+ by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhj3h5ufm-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Wed, 16 Dec 2026 10:10:40 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com
+ [10.241.53.103])
+ by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 6BGAAcoj24117782
+ (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Wed, 16 Dec 2026 10:10:38 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 7C4105805E;
+ Wed, 16 Dec 2026 10:10:38 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 38E9D58065;
+ Wed, 16 Dec 2026 10:10:36 +0000 (GMT)
+Received: from [9.123.0.66] (unknown [9.123.0.66])
+ by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
+ Wed, 16 Dec 2026 10:10:35 +0000 (GMT)
+Message-ID: <f1dbf5f1-c33e-409b-90ad-16eca563ad81@linux.ibm.com>
+Date: Wed, 16 Dec 2026 15:40:34 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] hw/pci-host/pnv: Reject a PHB not matching the
+ machine or chip
+To: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ qemu-devel@nongnu.org
+Cc: Aditya Gupta <adityag@linux.ibm.com>, Glenn Miles <milesg@linux.ibm.com>, 
+ Nicholas Piggin <npiggin@gmail.com>, qemu-ppc@nongnu.org,
+ Harsh Prateek Bora <harshpb@linux.ibm.com>
+References: <20261215214043.72103-1-philmd@oss.qualcomm.com>
+ <20261215214043.72103-3-philmd@oss.qualcomm.com>
+Content-Language: en-US
+From: Narayana Murty N <nnmlinux@linux.ibm.com>
+In-Reply-To: <20261215214043.72103-3-philmd@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1332;
- envelope-from=munkhuu0825@gmail.com; helo=mail-dy1-x1332.google.com
-X-Spam_score_int: -17
-X-Spam_score: -1.8
-X-Spam_bar: -
-X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAzOSBTYWx0ZWRfX8tZP1T8z3JtM
+ 1DCDAkohf1Or/seIlYI8oBtFdaLvLPKZIIbot9p+albBWnWfaKOtZS936O0VLIyapPES9/5/QVZ
+ /PV94ObhGKbUU/Ut7819j+EYDDEQ1DE=
+X-Proofpoint-GUID: 6F5msZuBSfYW9DPGcfWi3lAbgaqgHcaD
+X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b2263a1 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=EUspDBNiAAAA:8
+ a=5ju_grJCOfDVV3UbtpUA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: NW-pNdWYag5UU3P4WNom6cfygARgXzLJ
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAzOSBTYWx0ZWRfX8wRjebXwO80T
+ d7XVSIlJKJ2e1j/7Lx7U0PmifOE2QAffKC/G1/8w3r8Nolfv60XD4qbAMHfp1JK95ooQJKaKOWs
+ 7vOgmOp/vtyliup/KXEUKvhQEyneTp+psRrZV0/GoUr5oPB9CoA05fYLvFnf5XNQk/zSMhU7HJc
+ Q0cXqWfdxpizmPMoaXYxHpRAY7+hXMzkgByG7+wJbVLmQtOv1LqdKxf0T2U9/9cOYwlS0A7RHjc
+ olOKaYiZln/sxrLi2Y5vFSsmIulQqfkoOPKpDyISkUbHem9Veah53ORK+vv1Jmb64SbrlE73GDF
+ C71O2xA+sb8Nm2+mZm1WMP3aTfNmaBqFsjKn0EJ4bPHZ42Fcwfpp9ZBdfg0GpHB6IQPtn5SdXjd
+ R6O8fJgbjtciSGz643LEffdeGURN11b0UVSRy6QEUAnFvvpJJMFt/HaC4n0qTpiz1j27yGg0NQA
+ q009bz+vKH2gYQbPoqw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
+ suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160039
+Received-SPF: pass client-ip=148.163.156.1;
+ envelope-from=nnmlinux@linux.ibm.com; helo=mx0a-001b2d01.pphosted.com
+X-Spam_score_int: -26
+X-Spam_score: -2.7
+X-Spam_bar: --
+X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
+ RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -99,49 +124,123 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-While looking into the implementation of Milk-V Duo I found that its
-timebase frequency 10MHz does not match the Linux timebase frequency
-25MHz.
+Hi Philippe Mathieu-Daudé,
 
-https://github.com/torvalds/linux/blob/master/arch/riscv/boot/dts/sophgo/cv180x-cpus.dtsi
+On 16/12/26 3:10 AM, Philippe Mathieu-Daudé wrote:
+> pnv_phb_user_device_init() casts the machine to PnvMachineState
+> and the chip to the PHB3/4/5 parent chip type without checking.
+> Creating a pnv-phb on a non-powernv machine, or one whose version
+> does not match the chip, aborts on the QOM cast. Report an error
+> instead.
+> 
+I tested the PHB version and chip combinations across powernv8,
+powernv9 and powernv10. The valid combinations work as expected,
+and the mismatched versions are rejected gracefully.
+> Before:
+> 
+>    $ qemu-system-ppc64 -M powernv10 -device pnv-phb,version=4
+>    include/hw/ppc/pnv_chip.h:78:PNV9_CHIP: Object 0x128470000 is not an instance of type pnv9-chip
+>    Abort trap: 6
+> 
+> After:
+> 
+>    $ qemu-system-ppc64 -M powernv10 -device pnv-phb,version=4
+>    PHB version 4 does not match chip 0 (power10_v2.0-pnv-chip).
+> 
+> Fixes: ba47c3a4f888 ("ppc/pnv: add helpers for pnv-phb user devices")
+> Signed-off-by: Philippe Mathieu-Daudé<philmd@oss.qualcomm.com>
+> ---
+>   hw/pci-host/pnv_phb.c | 21 +++++++++++++++++++--
+>   1 file changed, 19 insertions(+), 2 deletions(-)
+> 
+> diff --git a/hw/pci-host/pnv_phb.c b/hw/pci-host/pnv_phb.c
+> index 8695254c0607..70de5fc4ed84 100644
+> --- a/hw/pci-host/pnv_phb.c
+> +++ b/hw/pci-host/pnv_phb.c
+> @@ -16,6 +16,7 @@
+>   #include "hw/pci-host/pnv_phb4.h"
+>   #include "hw/pci-host/pnv_phb5.h"
+>   #include "hw/ppc/pnv.h"
+> +#include "hw/ppc/pnv_chip.h"
+>   #include "hw/core/qdev-properties.h"
+>   #include "qom/object.h"
+>   #include "system/system.h"
+> @@ -80,15 +81,31 @@ static Object *pnv_phb_user_get_parent(PnvChip *chip, PnvPHB *phb, Error **errp)
+>    */
+>   static bool pnv_phb_user_device_init(PnvPHB *phb, Error **errp)
+>   {
+> -    PnvMachineState *pnv = PNV_MACHINE(qdev_get_machine());
+> -    PnvChip *chip = pnv_get_chip(pnv, phb->chip_id);
+> +    Object *machine = qdev_get_machine();
+> +    const char *chip_type;
+> +    PnvChip *chip;
+>       Object *parent = NULL;
+>   
+> +    if (!object_dynamic_cast(machine, TYPE_PNV_MACHINE)) {
+> +        error_setg(errp, "%s requires a powernv machine", TYPE_PNV_PHB);
+> +        return false;
+> +    }
+Is this check necessary?
 
-Fixes: ec48d0112915 ("hw/riscv: Add Sophgo CV1800B SoC support")
-Signed-off-by: Munkhbaatar Enkhbaatar <munkhuu0825@gmail.com>
----
- hw/riscv/cv1800b.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+I tried creating a pnv-phb on both pseries and none machines.
+Both fail with:
+	Parameter 'driver' expects a dynamic sysbus device type for the machine
 
-diff --git a/hw/riscv/cv1800b.c b/hw/riscv/cv1800b.c
-index 9386c40de8..7fd971966d 100644
---- a/hw/riscv/cv1800b.c
-+++ b/hw/riscv/cv1800b.c
-@@ -19,6 +19,8 @@
- #include "hw/sd/sdhci.h"
- #include "hw/misc/unimp.h"
- 
-+#define CV1800B_ACLINT_TIMEBASE_FREQ 25000000
-+
- const MemMapEntry cv1800b_memmap[] = {
-     [CV1800B_DEV_TOP_MISC]     = { 0x03000000,      0x1000 },
-     [CV1800B_DEV_PINMUX]       = { 0x03001000,      0x1000 },
-@@ -79,7 +81,7 @@ static void cv1800b_soc_realize(DeviceState *dev, Error **errp)
-                                RISCV_ACLINT_DEFAULT_MTIMER_SIZE,
-                                0, num_harts, RISCV_ACLINT_DEFAULT_MTIMECMP,
-                                RISCV_ACLINT_DEFAULT_MTIME,
--                               RISCV_ACLINT_DEFAULT_TIMEBASE_FREQ, true);
-+                               CV1800B_ACLINT_TIMEBASE_FREQ, true);
- 
-     plic_hart_config = riscv_plic_hart_config_string(num_harts);
-     s->plic = sifive_plic_create(
--- 
-2.50.1 (Apple Git-155)
+AFAIU, qdev already checks whether the machine allows the dynamic
+sysbus device before calling the device's realize callback.
+
+Is there another path through which we can reach
+pnv_phb_user_device_init() on a non-powernv machine? Otherwise,
+I think we can drop this check and the corresponding statement
+in the commit message.
+> +
+> +    chip = pnv_get_chip(PNV_MACHINE(machine), phb->chip_id);
+>       if (!chip) {
+>           error_setg(errp, "invalid chip id: %d", phb->chip_id);
+>           return false;
+>       }
+>   
+> +    chip_type = phb->version == 3 ? TYPE_PNV8_CHIP :
+> +                phb->version == 4 ? TYPE_PNV9_CHIP : TYPE_PNV10_CHIP;
+POWER11 also uses PHB5, but TYPE_PNV11_CHIP does not inherit
+from TYPE_PNV10_CHIP.
+
+I tried the following as well:
+  $ qemu-system-ppc64 -M powernv11 -device pnv-phb,version=5
+  Parameter 'driver' expects a dynamic sysbus device type for the machine
+
+Since powernv11 currently doesn't allow user-created PHBs, this
+is not an issue with this patch. Perhaps a comment documenting
+this assumption would be useful when enabling user-created PHBs
+on POWER11 in the future.
+
+> +    if (!object_dynamic_cast(OBJECT(chip), chip_type)) {
+> +        error_setg(errp, "PHB version %u does not match chip %d (%s)",
+> +                   phb->version, phb->chip_id,
+> +                   object_get_typename(OBJECT(chip)));
+> +        return false;
+> +    }
+Minor nit: phb->chip_id is uint32_t, so should we use %u here?
+The existing invalid chip ID error above could use %u as well.
+
+It would also be good to have negative test cases in
+tests/qtest/pnv-phb-test.c for an invalid PHB version and a
+version/chip mismatch, to ensure that we don't regress into
+the assertion failures.
+
+Thanks,
+Narayana Murty.
+> +
+>       parent = pnv_phb_user_get_parent(chip, phb, errp);
+>       if (!parent) {
+>           return false;
+> -- 2.55.0
 
 
