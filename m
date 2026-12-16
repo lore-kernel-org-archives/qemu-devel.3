@@ -1,68 +1,68 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BC49606A320
-	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 11:58:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C2AF606A31D
+	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 11:58:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=h/UpL4tt
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ihX+zTub
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdndC-0000PS-BL; Wed, 16 Dec 2026 06:57:14 -0500
+	id 1xdnd6-0000Lq-KD; Wed, 16 Dec 2026 06:57:10 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rathc@linux.ibm.com>)
- id 1xdncz-0000JU-2I; Wed, 16 Dec 2026 06:57:01 -0500
-Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
+ id 1xdncw-0000Iq-90; Wed, 16 Dec 2026 06:56:58 -0500
+Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rathc@linux.ibm.com>)
- id 1xdncu-0008DS-AZ; Wed, 16 Dec 2026 06:57:00 -0500
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+ id 1xdncr-0008DB-W1; Wed, 16 Dec 2026 06:56:58 -0500
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
  by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BG8UHh41941440; Wed, 16 Dec 2026 11:56:55 GMT
+ 6BG8UIJE3332667; Wed, 16 Dec 2026 11:56:52 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=
  content-transfer-encoding:date:from:in-reply-to:message-id
- :mime-version:references:subject:to; s=pp1; bh=tHklZSYnNu4ohfJp5
- XAq9Fnkzq/OnR55LkOozu9f8nw=; b=h/UpL4ttYdlegsIOl/UxUecpu5Tv65L77
- TCGsuu1Y3oHpVuL/xsjUxwxvHf84y3aRP3zLQo3F7xvno2/nxJaWbjEMjwguwWYI
- IzNZJ/z/xiw5KDtmHTuyxOAqgdaJJDKxV1QCv4SiE5ugqKRHVNWFFKvvc1s9jqqc
- MnqhWOgrpYDmZL1l0zvFbuN7523796T883MsC+l4ZBd0t+DX3LUl1Loc3ryxZNgG
- f3X5AQxvnvzw9i87ZMYcDTe+PkPAG/oun8J7o5/ZnuS9hAmujrnvRvj8BqVii/7P
- kz9hLDQTzRj5ndJjNH0PSHtjl2uPxBKggwqT9jvpw6QkY1HqKsCSg==
-Received: from ppma23.wdc07v.mail.ibm.com
- (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygfvt5g-1
+ :mime-version:references:subject:to; s=pp1; bh=oPtKIIsLj6T0Mj8Rf
+ icomTbNqxsOxEvP46hQ5ZCW5Po=; b=ihX+zTubMJsTWuJdhcN3GFh+w3WKsdtgH
+ 6o0KCzB0yH4hjlQf3J67Jhci97llVcrLFM/Zc37ov0d9lt60tecIW2HukhmCyAre
+ MiUfJPf1i8pcpi5/xLuxqKNyeWpggM6RqfVf/2tQVi5etkfPpbtIuEvtsh29ixsl
+ p5kh0RI64VUyd36k7qlK0yiadfbScaETG8PwMZtyh8aFX4WtnEvBaZPZ5FzBtsr0
+ 19+XqaM0ylrbubxMFR2DH3RtMScOY0H3+rP1wp4YdFipdttUiwTrqXg6K5+VyYbP
+ pYQ4Dt7i3yHWz/NzBdiVOfntvbBJ6dgSheRmDm+VQW77Ra4GFUsCg==
+Received: from ppma13.dal12v.mail.ibm.com
+ (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jhhjpt2c5-1
  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Wed, 16 Dec 2026 11:56:54 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
- by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BGBnJal944017; Wed, 16 Dec 2026 11:56:54 GMT
-Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
- by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhj3h64pv-1
+ Wed, 16 Dec 2026 11:56:51 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+ by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BGBnVQD2902135; Wed, 16 Dec 2026 11:56:51 GMT
+Received: from smtprelay02.wdc07v.mail.ibm.com ([172.16.1.69])
+ by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jkdcbajqw-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Wed, 16 Dec 2026 11:56:54 +0000 (GMT)
+ Wed, 16 Dec 2026 11:56:50 +0000 (GMT)
 Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com
  [10.39.53.230])
- by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 6BGBurAT27787922
+ by smtprelay02.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 6BGBunBw23921328
  (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Wed, 16 Dec 2026 11:56:53 GMT
+ Wed, 16 Dec 2026 11:56:49 GMT
 Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id B0D7258054;
- Wed, 16 Dec 2026 11:56:52 +0000 (GMT)
+ by IMSVA (Postfix) with ESMTP id E8BDA5805D;
+ Wed, 16 Dec 2026 11:56:48 +0000 (GMT)
 Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id A910F5805D;
- Wed, 16 Dec 2026 11:56:49 +0000 (GMT)
+ by IMSVA (Postfix) with ESMTP id 611465805A;
+ Wed, 16 Dec 2026 11:56:46 +0000 (GMT)
 Received: from li-18a0a34c-33fc-11b2-a85c-d9f1631c5692.ibm.com (unknown
  [9.111.28.6]) by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
- Wed, 16 Dec 2026 11:56:49 +0000 (GMT)
+ Wed, 16 Dec 2026 11:56:45 +0000 (GMT)
 From: Chinmay Rath <rathc@linux.ibm.com>
 To: qemu-devel@nongnu.org, qemu-ppc@nongnu.org, harshpb@linux.ibm.com,
  milesg@linux.ibm.com
-Subject: [PATCH 5/7] target/ppc: cpu_proc_book3s32: split out classic 32-bit
- CPU proc initializers
-Date: Wed, 16 Dec 2026 17:26:13 +0530
-Message-ID: <20261216115615.1612422-6-rathc@linux.ibm.com>
+Subject: [PATCH 4/7] target/ppc: cpu_spr_book3s64: split out Book3S 64-bit SPR
+ register initializers
+Date: Wed, 16 Dec 2026 17:26:12 +0530
+Message-ID: <20261216115615.1612422-5-rathc@linux.ibm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216115615.1612422-1-rathc@linux.ibm.com>
 References: <20261216115615.1612422-1-rathc@linux.ibm.com>
@@ -70,40 +70,40 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: MX2yt-EwmdFEEOaLmiIwQvIwFVc9_4gE
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0NSBTYWx0ZWRfX3DUKo3n2DYkz
- MsEE+2K083vhrGq0RMFDAa6/1N+dKX1AbK24NCazM6pwsABS+bCX10mwn9PyYUYHLeubqAjafzh
- 56PLyPgXQ5NM6N2FGCYrbkDhud8HasI=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0NSBTYWx0ZWRfX/BUAYMSeUEXZ
- f5Y9ksYkLu2/qwe7YbAj4DeGKmIsq9M001SOaZVDdWI4oSFCr+YiPEQJD4c0pWTM6e/utnWvPUF
- qBMHJRp6dVwbwXBRndNFLRLsI1X6m/hGOTLuY+NBcmy0v3S2UyBoOJewWr8WNdrEUgCsYCz36aR
- 5EbDxuBMGZyBkbXYaDvRpiF9sgLEsMPoY7swvgGAKXpvJjs/MCPaqPCV7Fdu5HXLPuxpWIzYOuN
- jDfM1RZhgNrpebZI1ERt/FCd5a6O0CNz0bRMu5WTGAH/OHiImZPlFPHcCHRpEjSm43fCFnsqscI
- 0JUCEuD4foyDp8EJIrnD8Fx4D3gjl5GfvrghrFeLm/RDTj2EySo0hvmwWzn8+uKF4P0EX8rCBud
- I4AVJn+fwGpPU20oKZoY+ja193w9gGu5h+5c2d/gI6lsjBuIdnEIRtrUXUTvkT1wTpAtLH3D/GH
- M5t80ffG6BrhEgZ12/w==
-X-Authority-Analysis: v=2.4 cv=PdVqFShd c=1 sm=1 tr=0 ts=6b227c87 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+X-Proofpoint-GUID: VLFj8Hg287_gDqjU8wCKJIJbzwRJwXLX
+X-Authority-Analysis: v=2.4 cv=cZZHPXDM c=1 sm=1 tr=0 ts=6b227c84 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=V8glGbnc2Ofi9Qvn3v5h:22 a=mDV3o1hIAAAA:8 a=VnNF1IyMAAAA:8
- a=U1vOAoN-V_pDtnSx6AcA:9
-X-Proofpoint-GUID: MX2yt-EwmdFEEOaLmiIwQvIwFVc9_4gE
+ a=iQ6ETzBq9ecOQQE5vZCe:22 a=mDV3o1hIAAAA:8 a=VnNF1IyMAAAA:8
+ a=T7x4P0IN6661OS9iyM0A:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0NSBTYWx0ZWRfX+MhJQAoawShH
+ x/zHVUQNxawff6uMTK21iclp4RNN1qIatcNlpO+zT5TwapVvP60iQzRo/qcpHfwfvSy0KXEcJlP
+ zn7vRgpfDrexuLIzqF1B8i0QZeifQok=
+X-Proofpoint-ORIG-GUID: VLFj8Hg287_gDqjU8wCKJIJbzwRJwXLX
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0NSBTYWx0ZWRfX1JbUnwhWUVFE
+ tAxn2Mn2CEFTam1jbVQe49UIRtoNQn0L19wM6lFU6GeMi7+pOgyoMjl1vqW6yA1Fd2K9T2w+Hc8
+ XadZrTY5ERdT/HlgurCXQCEhm6uB7JPx+wC8gdBZzxNVP4J3OSzqFGyLGyOWE6IuFxvL6Ts8mMh
+ cTIil0rMfX7GAz40i9xVWaaQnz0PU4IWQJczW7Q7lBPGUWatlkRYBnGWutCBFxGzqbDrop9SeVP
+ jJo/br57MqZY6OlauHvas9u8S2ESNtHMhLUXeOZxY11alzs8T1csPE8nHCjIko87C4KdkpunggG
+ hdRrByiiXx+trPOz1lQ1oSrkSVG7fI01ju7FrJudiXqw6D5fQ89fQ/9Wj0IjUIL6PeGLF5z5xi6
+ hnPq24SousC++kCFskAUqaOdh9M5lwYbQd6NODrvS7O56c85mDa45jnSb2ya1lEfCtyKOMKP4OD
+ Sk8XSEOnn/MekYsOFEQ==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_02,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 malwarescore=0 priorityscore=1501 spamscore=0
- lowpriorityscore=0 suspectscore=0 clxscore=1015 bulkscore=0 adultscore=0
+ clxscore=1015 lowpriorityscore=0 phishscore=0 priorityscore=1501 adultscore=0
+ spamscore=0 impostorscore=0 bulkscore=0 suspectscore=0 malwarescore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160045
-Received-SPF: pass client-ip=148.163.158.5; envelope-from=rathc@linux.ibm.com;
- helo=mx0b-001b2d01.pphosted.com
+Received-SPF: pass client-ip=148.163.156.1; envelope-from=rathc@linux.ibm.com;
+ helo=mx0a-001b2d01.pphosted.com
 X-Spam_score_int: -26
 X-Spam_score: -2.7
 X-Spam_bar: --
 X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
- RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+ RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -123,15 +123,14 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Move the init_proc_*() functions and CPU family definitions for the
-classic 32-bit Book3S cores (603, e300, G2, 604, 7xx, 74xx and e600),
-together with check_pow_hid0_74xx(), to a new file cpu_proc_book3s32.c
-with the init_proc_*() functions kept static, as before.
-
-check_pow_hid0() is also used by the e500v1/e500v2 cores and
-vscr_init() by the 64-bit Book3S cores, so both stay in cpu_init.c.
-Since the new file now uses them too, they are no longer static and are
-declared in cpu_init.h.
+Move the register_*_sprs() helpers for the 64-bit Book3S cores (970 and
+POWER5+ through POWER11, including AMR/IAMR), together with
+init_tcg_pmu_power8() and the POWERPC970_HID5_INIT definition, to a new
+file cpu_spr_book3s64.c with the companion header cpu_spr_book3s64.h.
+The code in the new file is all under #if defined(TARGET_PPC64).
+The functions are no longer static, since they are still called from
+cpu_init.c, except register_power_common_book4_sprs(), which is used
+only within the new file.
 
 No functional change.
 
@@ -143,2002 +142,964 @@ as per the original file's license text.
 AI-used-for: code (file split, no functional change)
 Signed-off-by: Chinmay Rath <rathc@linux.ibm.com>
 ---
- target/ppc/cpu_init.c          | 1915 +------------------------------
- target/ppc/cpu_init.h          |    5 +
- target/ppc/cpu_proc_book3s32.c | 1939 ++++++++++++++++++++++++++++++++
- target/ppc/meson.build         |    1 +
- 4 files changed, 1947 insertions(+), 1913 deletions(-)
- create mode 100644 target/ppc/cpu_proc_book3s32.c
+ target/ppc/cpu_init.c         | 910 +-------------------------------
+ target/ppc/cpu_spr_book3s64.c | 943 ++++++++++++++++++++++++++++++++++
+ target/ppc/cpu_spr_book3s64.h |  78 +++
+ target/ppc/meson.build        |   1 +
+ 4 files changed, 1023 insertions(+), 909 deletions(-)
+ create mode 100644 target/ppc/cpu_spr_book3s64.c
+ create mode 100644 target/ppc/cpu_spr_book3s64.h
 
 diff --git a/target/ppc/cpu_init.c b/target/ppc/cpu_init.c
-index a9dc10100a..31ac42d0fe 100644
+index 7d63deedf9..a9dc10100a 100644
 --- a/target/ppc/cpu_init.c
 +++ b/target/ppc/cpu_init.c
-@@ -53,7 +53,6 @@
- #endif
- 
+@@ -55,6 +55,7 @@
  #include "cpu_init.h"
--#include "cpu_spr_book3s32.h"
+ #include "cpu_spr_book3s32.h"
  #include "cpu_spr_embedded.h"
- #include "cpu_spr_book3s64.h"
++#include "cpu_spr_book3s64.h"
  #include "cpu_init_excp.h"
-@@ -63,14 +62,14 @@ static const Property powerpc_cpu_properties[] = {
-                       rtas_stopped_state, true),
- };
  
--static inline void vscr_init(CPUPPCState *env, uint32_t val)
-+void vscr_init(CPUPPCState *env, uint32_t val)
- {
-     /* Altivec always uses round-to-nearest */
-     set_float_rounding_mode(float_round_nearest_even, &env->vec_status);
+ static const Property powerpc_cpu_properties[] = {
+@@ -69,51 +70,6 @@ static inline void vscr_init(CPUPPCState *env, uint32_t val)
      ppc_store_vscr(env, val);
  }
  
--static int check_pow_hid0(CPUPPCState *env)
-+int check_pow_hid0(CPUPPCState *env)
+-#ifdef TARGET_PPC64
+-static void register_amr_sprs(CPUPPCState *env)
+-{
+-#ifndef CONFIG_USER_ONLY
+-    /*
+-     * Virtual Page Class Key protection
+-     *
+-     * The AMR is accessible either via SPR 13 or SPR 29.  13 is
+-     * userspace accessible, 29 is privileged.  So we only need to set
+-     * the kvm ONE_REG id on one of them, we use 29
+-     */
+-    spr_register(env, SPR_UAMR, "UAMR",
+-                 &spr_read_generic, &spr_write_amr,
+-                 &spr_read_generic, &spr_write_amr,
+-                 0);
+-    spr_register_kvm_hv(env, SPR_AMR, "AMR",
+-                     SPR_NOACCESS, SPR_NOACCESS,
+-                     &spr_read_generic, &spr_write_amr,
+-                     &spr_read_generic, &spr_write_generic,
+-                     KVM_REG_PPC_AMR, 0);
+-    spr_register_kvm_hv(env, SPR_UAMOR, "UAMOR",
+-                     SPR_NOACCESS, SPR_NOACCESS,
+-                     &spr_read_generic, &spr_write_uamor,
+-                     &spr_read_generic, &spr_write_generic,
+-                     KVM_REG_PPC_UAMOR, 0);
+-    spr_register_hv(env, SPR_AMOR, "AMOR",
+-                    SPR_NOACCESS, SPR_NOACCESS,
+-                    SPR_NOACCESS, SPR_NOACCESS,
+-                    &spr_read_generic, &spr_core_lpar_write_generic,
+-                    0);
+-#endif /* !CONFIG_USER_ONLY */
+-}
+-
+-static void register_iamr_sprs(CPUPPCState *env)
+-{
+-#ifndef CONFIG_USER_ONLY
+-    spr_register_kvm_hv(env, SPR_IAMR, "IAMR",
+-                        SPR_NOACCESS, SPR_NOACCESS,
+-                        &spr_read_generic, &spr_write_iamr,
+-                        &spr_read_generic, &spr_write_generic,
+-                        KVM_REG_PPC_IAMR, 0);
+-#endif /* !CONFIG_USER_ONLY */
+-}
+-#endif /* TARGET_PPC64 */
+-
+ static int check_pow_hid0(CPUPPCState *env)
  {
      if (env->spr[SPR_HID0] & 0x00E00000) {
-         return 1;
-@@ -79,15 +78,6 @@ static int check_pow_hid0(CPUPPCState *env)
+@@ -3020,12 +2976,6 @@ POWERPC_FAMILY(e600)(ObjectClass *oc, const void *data)
+ }
+ 
+ #if defined(TARGET_PPC64)
+-#if defined(CONFIG_USER_ONLY)
+-#define POWERPC970_HID5_INIT 0x00000080
+-#else
+-#define POWERPC970_HID5_INIT 0x00000000
+-#endif
+-
+ static int check_pow_970(CPUPPCState *env)
+ {
+     if (env->spr[SPR_HID0] & (HID0_DEEPNAP | HID0_DOZE | HID0_NAP)) {
+@@ -3035,864 +2985,6 @@ static int check_pow_970(CPUPPCState *env)
      return 0;
  }
  
--static int check_pow_hid0_74xx(CPUPPCState *env)
+-static void register_970_hid_sprs(CPUPPCState *env)
 -{
--    if (env->spr[SPR_HID0] & 0x00600000) {
--        return 1;
+-    /* Hardware implementation registers */
+-    spr_register(env, SPR_HID0, "HID0",
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 &spr_read_generic, &spr_write_clear,
+-                 0x60000000);
+-    spr_register(env, SPR_HID1, "HID1",
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 &spr_read_generic, &spr_write_generic,
+-                 0x00000000);
+-    spr_register(env, SPR_970_HID5, "HID5",
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 &spr_read_generic, &spr_write_generic,
+-                 POWERPC970_HID5_INIT);
+-}
+-
+-static void register_970_hior_sprs(CPUPPCState *env)
+-{
+-    spr_register(env, SPR_HIOR, "HIOR",
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 &spr_read_hior, &spr_write_hior,
+-                 0x00000000);
+-}
+-
+-static void register_book3s_ctrl_sprs(CPUPPCState *env)
+-{
+-    spr_register(env, SPR_CTRL, "CTRL",
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 SPR_NOACCESS, &spr_write_CTRL,
+-                 0x00000000);
+-    spr_register(env, SPR_UCTRL, "UCTRL",
+-                 &spr_read_ureg, SPR_NOACCESS,
+-                 &spr_read_ureg, SPR_NOACCESS,
+-                 0x00000000);
+-}
+-
+-static void register_book3s_altivec_sprs(CPUPPCState *env)
+-{
+-    if (!(env->insns_flags & PPC_ALTIVEC)) {
+-        return;
 -    }
 -
--    return 0;
+-    spr_register_kvm(env, SPR_VRSAVE, "VRSAVE",
+-                     &spr_read_generic, &spr_write_generic32,
+-                     &spr_read_generic, &spr_write_generic32,
+-                     KVM_REG_PPC_VRSAVE, 0x00000000);
+-
 -}
 -
- #if defined(TARGET_PPC64)
- static int check_attn_hid0(CPUPPCState *env)
- {
-@@ -600,105 +590,6 @@ POWERPC_FAMILY(MPC8xx)(ObjectClass *oc, const void *data)
-                  POWERPC_FLAG_BUS_CLK;
- }
- 
--/* Freescale 82xx cores (aka PowerQUICC-II)                                  */
--
--static void init_proc_G2(CPUPPCState *env)
+-static void register_book3s_dbg_sprs(CPUPPCState *env)
 -{
--    register_non_embedded_sprs(env);
--    register_sdr1_sprs(env);
--    register_G2_sprs(env);
--
--    /* Memory management */
--    register_low_BATs(env);
--    register_high_BATs(env);
--    register_6xx_7xx_soft_tlb(env, 64, 2);
--    init_excp_G2(env);
--    env->dcache_line_size = 32;
--    env->icache_line_size = 32;
--    /* Allocate hardware IRQ controller */
--    ppc6xx_irq_init(env_archcpu(env));
--}
--
--POWERPC_FAMILY(G2)(ObjectClass *oc, const void *data)
--{
--    DeviceClass *dc = DEVICE_CLASS(oc);
--    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
--
--    dc->desc = "PowerPC G2";
--    pcc->init_proc = init_proc_G2;
--    pcc->check_pow = check_pow_hid0;
--    pcc->check_attn = check_attn_none;
--    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
--                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
--                       PPC_FLOAT_STFIWX |
--                       PPC_CACHE | PPC_CACHE_ICBI | PPC_CACHE_DCBZ |
--                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
--                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC | PPC_6xx_TLB |
--                       PPC_SEGMENT | PPC_EXTERN;
--    pcc->msr_mask = (1ull << MSR_POW) |
--                    (1ull << MSR_TGPR) |
--                    (1ull << MSR_EE) |
--                    (1ull << MSR_PR) |
--                    (1ull << MSR_FP) |
--                    (1ull << MSR_ME) |
--                    (1ull << MSR_FE0) |
--                    (1ull << MSR_SE) |
--                    (1ull << MSR_DE) |
--                    (1ull << MSR_FE1) |
--                    (1ull << MSR_AL) |
--                    (1ull << MSR_EP) |
--                    (1ull << MSR_IR) |
--                    (1ull << MSR_DR) |
--                    (1ull << MSR_RI);
--    pcc->mmu_model = POWERPC_MMU_SOFT_6xx;
--    pcc->excp_model = POWERPC_EXCP_6xx;
--    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
--    pcc->bfd_mach = bfd_mach_ppc_ec603e;
--    pcc->flags = POWERPC_FLAG_TGPR | POWERPC_FLAG_SE |
--                 POWERPC_FLAG_BE | POWERPC_FLAG_BUS_CLK;
--}
--
--POWERPC_FAMILY(G2LE)(ObjectClass *oc, const void *data)
--{
--    DeviceClass *dc = DEVICE_CLASS(oc);
--    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
--
--    dc->desc = "PowerPC G2LE";
--    pcc->init_proc = init_proc_G2;
--    pcc->check_pow = check_pow_hid0;
--    pcc->check_attn = check_attn_none;
--    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
--                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
--                       PPC_FLOAT_STFIWX |
--                       PPC_CACHE | PPC_CACHE_ICBI | PPC_CACHE_DCBZ |
--                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
--                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC | PPC_6xx_TLB |
--                       PPC_SEGMENT | PPC_EXTERN;
--    pcc->msr_mask = (1ull << MSR_POW) |
--                    (1ull << MSR_TGPR) |
--                    (1ull << MSR_ILE) |
--                    (1ull << MSR_EE) |
--                    (1ull << MSR_PR) |
--                    (1ull << MSR_FP) |
--                    (1ull << MSR_ME) |
--                    (1ull << MSR_FE0) |
--                    (1ull << MSR_SE) |
--                    (1ull << MSR_DE) |
--                    (1ull << MSR_FE1) |
--                    (1ull << MSR_AL) |
--                    (1ull << MSR_EP) |
--                    (1ull << MSR_IR) |
--                    (1ull << MSR_DR) |
--                    (1ull << MSR_RI) |
--                    (1ull << MSR_LE);
--    pcc->mmu_model = POWERPC_MMU_SOFT_6xx;
--    pcc->excp_model = POWERPC_EXCP_6xx;
--    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
--    pcc->bfd_mach = bfd_mach_ppc_ec603e;
--    pcc->flags = POWERPC_FLAG_TGPR | POWERPC_FLAG_SE |
--                 POWERPC_FLAG_BE | POWERPC_FLAG_BUS_CLK;
--}
--
- enum fsl_e500_version {
-     fsl_e500v1,
-     fsl_e500v2,
-@@ -1173,1808 +1064,6 @@ POWERPC_FAMILY(e6500)(ObjectClass *oc, const void *data)
- 
- #endif
- 
--/* Non-embedded PowerPC                                                      */
--static void init_proc_603(CPUPPCState *env)
--{
--    register_non_embedded_sprs(env);
--    register_sdr1_sprs(env);
--    register_603_sprs(env);
--
--    /* Memory management */
--    register_low_BATs(env);
--    register_6xx_7xx_soft_tlb(env, 64, 2);
--    init_excp_603(env);
--    env->dcache_line_size = 32;
--    env->icache_line_size = 32;
--    /* Allocate hardware IRQ controller */
--    ppc6xx_irq_init(env_archcpu(env));
--}
--
--POWERPC_FAMILY(603)(ObjectClass *oc, const void *data)
--{
--    DeviceClass *dc = DEVICE_CLASS(oc);
--    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
--
--    dc->desc = "PowerPC 603";
--    pcc->init_proc = init_proc_603;
--    pcc->check_pow = check_pow_hid0;
--    pcc->check_attn = check_attn_none;
--    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
--                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
--                       PPC_FLOAT_FRSQRTE | PPC_FLOAT_STFIWX |
--                       PPC_CACHE | PPC_CACHE_ICBI | PPC_CACHE_DCBZ |
--                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
--                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC | PPC_6xx_TLB |
--                       PPC_SEGMENT | PPC_EXTERN;
--    pcc->msr_mask = (1ull << MSR_POW) |
--                    (1ull << MSR_TGPR) |
--                    (1ull << MSR_ILE) |
--                    (1ull << MSR_EE) |
--                    (1ull << MSR_PR) |
--                    (1ull << MSR_FP) |
--                    (1ull << MSR_ME) |
--                    (1ull << MSR_FE0) |
--                    (1ull << MSR_SE) |
--                    (1ull << MSR_DE) |
--                    (1ull << MSR_FE1) |
--                    (1ull << MSR_EP) |
--                    (1ull << MSR_IR) |
--                    (1ull << MSR_DR) |
--                    (1ull << MSR_RI) |
--                    (1ull << MSR_LE);
--    pcc->mmu_model = POWERPC_MMU_SOFT_6xx;
--    pcc->excp_model = POWERPC_EXCP_6xx;
--    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
--    pcc->bfd_mach = bfd_mach_ppc_603;
--    pcc->flags = POWERPC_FLAG_TGPR | POWERPC_FLAG_SE |
--                 POWERPC_FLAG_BE | POWERPC_FLAG_BUS_CLK;
--}
--
--POWERPC_FAMILY(603E)(ObjectClass *oc, const void *data)
--{
--    DeviceClass *dc = DEVICE_CLASS(oc);
--    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
--
--    dc->desc = "PowerPC 603e";
--    pcc->init_proc = init_proc_603;
--    pcc->check_pow = check_pow_hid0;
--    pcc->check_attn = check_attn_none;
--    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
--                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
--                       PPC_FLOAT_FRSQRTE | PPC_FLOAT_STFIWX |
--                       PPC_CACHE | PPC_CACHE_ICBI | PPC_CACHE_DCBZ |
--                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
--                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC | PPC_6xx_TLB |
--                       PPC_SEGMENT | PPC_EXTERN;
--    pcc->msr_mask = (1ull << MSR_POW) |
--                    (1ull << MSR_TGPR) |
--                    (1ull << MSR_ILE) |
--                    (1ull << MSR_EE) |
--                    (1ull << MSR_PR) |
--                    (1ull << MSR_FP) |
--                    (1ull << MSR_ME) |
--                    (1ull << MSR_FE0) |
--                    (1ull << MSR_SE) |
--                    (1ull << MSR_DE) |
--                    (1ull << MSR_FE1) |
--                    (1ull << MSR_EP) |
--                    (1ull << MSR_IR) |
--                    (1ull << MSR_DR) |
--                    (1ull << MSR_RI) |
--                    (1ull << MSR_LE);
--    pcc->mmu_model = POWERPC_MMU_SOFT_6xx;
--    pcc->excp_model = POWERPC_EXCP_6xx;
--    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
--    pcc->bfd_mach = bfd_mach_ppc_ec603e;
--    pcc->flags = POWERPC_FLAG_TGPR | POWERPC_FLAG_SE |
--                 POWERPC_FLAG_BE | POWERPC_FLAG_BUS_CLK;
--}
--
--static void init_proc_e300(CPUPPCState *env)
--{
--    init_proc_603(env);
--    register_e300_sprs(env);
--}
--
--POWERPC_FAMILY(e300)(ObjectClass *oc, const void *data)
--{
--    DeviceClass *dc = DEVICE_CLASS(oc);
--    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
--
--    dc->desc = "e300 core";
--    pcc->init_proc = init_proc_e300;
--    pcc->check_pow = check_pow_hid0;
--    pcc->check_attn = check_attn_none;
--    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
--                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
--                       PPC_FLOAT_STFIWX |
--                       PPC_CACHE | PPC_CACHE_ICBI | PPC_CACHE_DCBZ |
--                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
--                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC | PPC_6xx_TLB |
--                       PPC_SEGMENT | PPC_EXTERN;
--    pcc->msr_mask = (1ull << MSR_POW) |
--                    (1ull << MSR_TGPR) |
--                    (1ull << MSR_ILE) |
--                    (1ull << MSR_EE) |
--                    (1ull << MSR_PR) |
--                    (1ull << MSR_FP) |
--                    (1ull << MSR_ME) |
--                    (1ull << MSR_FE0) |
--                    (1ull << MSR_SE) |
--                    (1ull << MSR_DE) |
--                    (1ull << MSR_FE1) |
--                    (1ull << MSR_AL) |
--                    (1ull << MSR_EP) |
--                    (1ull << MSR_IR) |
--                    (1ull << MSR_DR) |
--                    (1ull << MSR_RI) |
--                    (1ull << MSR_LE);
--    pcc->mmu_model = POWERPC_MMU_SOFT_6xx;
--    pcc->excp_model = POWERPC_EXCP_6xx;
--    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
--    pcc->bfd_mach = bfd_mach_ppc_603;
--    pcc->flags = POWERPC_FLAG_TGPR | POWERPC_FLAG_SE |
--                 POWERPC_FLAG_BE | POWERPC_FLAG_BUS_CLK;
--}
--
--static void init_proc_604(CPUPPCState *env)
--{
--    register_non_embedded_sprs(env);
--    register_sdr1_sprs(env);
--    register_604_sprs(env);
--
--    /* Memory management */
--    register_low_BATs(env);
--    init_excp_604(env);
--    env->dcache_line_size = 32;
--    env->icache_line_size = 32;
--    /* Allocate hardware IRQ controller */
--    ppc6xx_irq_init(env_archcpu(env));
--}
--
--POWERPC_FAMILY(604)(ObjectClass *oc, const void *data)
--{
--    DeviceClass *dc = DEVICE_CLASS(oc);
--    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
--
--    dc->desc = "PowerPC 604";
--    pcc->init_proc = init_proc_604;
--    pcc->check_pow = check_pow_nocheck;
--    pcc->check_attn = check_attn_none;
--    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
--                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
--                       PPC_FLOAT_FRSQRTE | PPC_FLOAT_STFIWX |
--                       PPC_CACHE | PPC_CACHE_ICBI | PPC_CACHE_DCBZ |
--                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
--                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC |
--                       PPC_SEGMENT | PPC_EXTERN;
--    pcc->msr_mask = (1ull << MSR_POW) |
--                    (1ull << MSR_ILE) |
--                    (1ull << MSR_EE) |
--                    (1ull << MSR_PR) |
--                    (1ull << MSR_FP) |
--                    (1ull << MSR_ME) |
--                    (1ull << MSR_FE0) |
--                    (1ull << MSR_SE) |
--                    (1ull << MSR_DE) |
--                    (1ull << MSR_FE1) |
--                    (1ull << MSR_EP) |
--                    (1ull << MSR_IR) |
--                    (1ull << MSR_DR) |
--                    (1ull << MSR_PMM) |
--                    (1ull << MSR_RI) |
--                    (1ull << MSR_LE);
--    pcc->mmu_model = POWERPC_MMU_32B;
--    pcc->excp_model = POWERPC_EXCP_6xx;
--    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
--    pcc->bfd_mach = bfd_mach_ppc_604;
--    pcc->flags = POWERPC_FLAG_SE | POWERPC_FLAG_BE |
--                 POWERPC_FLAG_PMM | POWERPC_FLAG_BUS_CLK;
--}
--
--static void init_proc_604E(CPUPPCState *env)
--{
--    init_proc_604(env);
--    register_604e_sprs(env);
--}
--
--POWERPC_FAMILY(604E)(ObjectClass *oc, const void *data)
--{
--    DeviceClass *dc = DEVICE_CLASS(oc);
--    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
--
--    dc->desc = "PowerPC 604E";
--    pcc->init_proc = init_proc_604E;
--    pcc->check_pow = check_pow_nocheck;
--    pcc->check_attn = check_attn_none;
--    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
--                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
--                       PPC_FLOAT_FRSQRTE | PPC_FLOAT_STFIWX |
--                       PPC_CACHE | PPC_CACHE_ICBI | PPC_CACHE_DCBZ |
--                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
--                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC |
--                       PPC_SEGMENT | PPC_EXTERN;
--    pcc->msr_mask = (1ull << MSR_POW) |
--                    (1ull << MSR_ILE) |
--                    (1ull << MSR_EE) |
--                    (1ull << MSR_PR) |
--                    (1ull << MSR_FP) |
--                    (1ull << MSR_ME) |
--                    (1ull << MSR_FE0) |
--                    (1ull << MSR_SE) |
--                    (1ull << MSR_DE) |
--                    (1ull << MSR_FE1) |
--                    (1ull << MSR_EP) |
--                    (1ull << MSR_IR) |
--                    (1ull << MSR_DR) |
--                    (1ull << MSR_PMM) |
--                    (1ull << MSR_RI) |
--                    (1ull << MSR_LE);
--    pcc->mmu_model = POWERPC_MMU_32B;
--    pcc->excp_model = POWERPC_EXCP_6xx;
--    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
--    pcc->bfd_mach = bfd_mach_ppc_604;
--    pcc->flags = POWERPC_FLAG_SE | POWERPC_FLAG_BE |
--                 POWERPC_FLAG_PMM | POWERPC_FLAG_BUS_CLK;
--}
--
--static void init_proc_740(CPUPPCState *env)
--{
--    register_non_embedded_sprs(env);
--    register_sdr1_sprs(env);
--    register_7xx_sprs(env);
--    /* Thermal management */
--    register_thrm_sprs(env);
--
--    /* Memory management */
--    register_low_BATs(env);
--    init_excp_7x0(env);
--    env->dcache_line_size = 32;
--    env->icache_line_size = 32;
--    /* Allocate hardware IRQ controller */
--    ppc6xx_irq_init(env_archcpu(env));
--}
--
--POWERPC_FAMILY(740)(ObjectClass *oc, const void *data)
--{
--    DeviceClass *dc = DEVICE_CLASS(oc);
--    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
--
--    dc->desc = "PowerPC 740";
--    pcc->init_proc = init_proc_740;
--    pcc->check_pow = check_pow_hid0;
--    pcc->check_attn = check_attn_none;
--    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
--                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
--                       PPC_FLOAT_FRSQRTE | PPC_FLOAT_STFIWX |
--                       PPC_CACHE | PPC_CACHE_ICBI | PPC_CACHE_DCBZ |
--                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
--                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC |
--                       PPC_SEGMENT | PPC_EXTERN;
--    pcc->msr_mask = (1ull << MSR_POW) |
--                    (1ull << MSR_ILE) |
--                    (1ull << MSR_EE) |
--                    (1ull << MSR_PR) |
--                    (1ull << MSR_FP) |
--                    (1ull << MSR_ME) |
--                    (1ull << MSR_FE0) |
--                    (1ull << MSR_SE) |
--                    (1ull << MSR_DE) |
--                    (1ull << MSR_FE1) |
--                    (1ull << MSR_EP) |
--                    (1ull << MSR_IR) |
--                    (1ull << MSR_DR) |
--                    (1ull << MSR_PMM) |
--                    (1ull << MSR_RI) |
--                    (1ull << MSR_LE);
--    pcc->mmu_model = POWERPC_MMU_32B;
--    pcc->excp_model = POWERPC_EXCP_7xx;
--    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
--    pcc->bfd_mach = bfd_mach_ppc_750;
--    pcc->flags = POWERPC_FLAG_SE | POWERPC_FLAG_BE |
--                 POWERPC_FLAG_PMM | POWERPC_FLAG_BUS_CLK;
--}
--
--static void init_proc_750(CPUPPCState *env)
--{
--    register_non_embedded_sprs(env);
--    register_sdr1_sprs(env);
--    register_7xx_sprs(env);
--
--    spr_register(env, SPR_L2CR, "L2CR",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, spr_access_nop,
--                 0x00000000);
--    /* Thermal management */
--    register_thrm_sprs(env);
--
--    /* Memory management */
--    register_low_BATs(env);
 -    /*
--     * XXX: high BATs are also present but are known to be bugged on
--     *      die version 1.x
+-     * TODO: different specs define different scopes for these,
+-     * will have to address this:
+-     * 970: super/write and super/read
+-     * powerisa 2.03..2.04: hypv/write and super/read.
+-     * powerisa 2.05 and newer: hypv/write and hypv/read.
 -     */
--    init_excp_7x0(env);
--    env->dcache_line_size = 32;
--    env->icache_line_size = 32;
--    /* Allocate hardware IRQ controller */
--    ppc6xx_irq_init(env_archcpu(env));
+-    spr_register_kvm(env, SPR_DABR, "DABR",
+-                     SPR_NOACCESS, SPR_NOACCESS,
+-                     &spr_read_generic, &spr_write_generic,
+-                     KVM_REG_PPC_DABR, 0x00000000);
+-    spr_register_kvm(env, SPR_DABRX, "DABRX",
+-                     SPR_NOACCESS, SPR_NOACCESS,
+-                     &spr_read_generic, &spr_write_generic,
+-                     KVM_REG_PPC_DABRX, 0x00000000);
 -}
 -
--POWERPC_FAMILY(750)(ObjectClass *oc, const void *data)
+-static void register_book3s_207_dbg_sprs(CPUPPCState *env)
 -{
--    DeviceClass *dc = DEVICE_CLASS(oc);
--    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
--
--    dc->desc = "PowerPC 750";
--    pcc->init_proc = init_proc_750;
--    pcc->check_pow = check_pow_hid0;
--    pcc->check_attn = check_attn_none;
--    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
--                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
--                       PPC_FLOAT_FRSQRTE | PPC_FLOAT_STFIWX |
--                       PPC_CACHE | PPC_CACHE_ICBI | PPC_CACHE_DCBZ |
--                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
--                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC |
--                       PPC_SEGMENT | PPC_EXTERN;
--    pcc->msr_mask = (1ull << MSR_POW) |
--                    (1ull << MSR_ILE) |
--                    (1ull << MSR_EE) |
--                    (1ull << MSR_PR) |
--                    (1ull << MSR_FP) |
--                    (1ull << MSR_ME) |
--                    (1ull << MSR_FE0) |
--                    (1ull << MSR_SE) |
--                    (1ull << MSR_DE) |
--                    (1ull << MSR_FE1) |
--                    (1ull << MSR_EP) |
--                    (1ull << MSR_IR) |
--                    (1ull << MSR_DR) |
--                    (1ull << MSR_PMM) |
--                    (1ull << MSR_RI) |
--                    (1ull << MSR_LE);
--    pcc->mmu_model = POWERPC_MMU_32B;
--    pcc->excp_model = POWERPC_EXCP_7xx;
--    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
--    pcc->bfd_mach = bfd_mach_ppc_750;
--    pcc->flags = POWERPC_FLAG_SE | POWERPC_FLAG_BE |
--                 POWERPC_FLAG_PMM | POWERPC_FLAG_BUS_CLK;
+-    spr_register_kvm_hv(env, SPR_DAWR0, "DAWR0",
+-                        SPR_NOACCESS, SPR_NOACCESS,
+-                        SPR_NOACCESS, SPR_NOACCESS,
+-                        &spr_read_generic, &spr_write_dawr0,
+-                        KVM_REG_PPC_DAWR, 0x00000000);
+-    spr_register_kvm_hv(env, SPR_DAWRX0, "DAWRX0",
+-                        SPR_NOACCESS, SPR_NOACCESS,
+-                        SPR_NOACCESS, SPR_NOACCESS,
+-                        &spr_read_generic, &spr_write_dawrx0,
+-                        KVM_REG_PPC_DAWRX, 0x00000000);
+-    spr_register_kvm_hv(env, SPR_CIABR, "CIABR",
+-                        SPR_NOACCESS, SPR_NOACCESS,
+-                        SPR_NOACCESS, SPR_NOACCESS,
+-                        &spr_read_generic, &spr_write_ciabr,
+-                        KVM_REG_PPC_CIABR, 0x00000000);
 -}
 -
--static void init_proc_750cl(CPUPPCState *env)
+-static void register_book3s_310_dbg_sprs(CPUPPCState *env)
 -{
--    register_non_embedded_sprs(env);
--    register_sdr1_sprs(env);
--    register_7xx_sprs(env);
--
--    spr_register(env, SPR_L2CR, "L2CR",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, spr_access_nop,
--                 0x00000000);
--    /* Thermal management */
--    /* Those registers are fake on 750CL */
--    spr_register(env, SPR_THRM1, "THRM1",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    spr_register(env, SPR_THRM2, "THRM2",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    spr_register(env, SPR_THRM3, "THRM3",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--
--    spr_register(env, SPR_750_TDCL, "TDCL",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    spr_register(env, SPR_750_TDCH, "TDCH",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    /* DMA */
--    spr_register(env, SPR_750_WPAR, "WPAR",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    spr_register(env, SPR_750_DMAL, "DMAL",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    spr_register(env, SPR_750_DMAU, "DMAU",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    /* Hardware implementation registers */
--    spr_register(env, SPR_750CL_HID2, "HID2",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--
--    spr_register(env, SPR_750CL_HID4, "HID4",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    /* Quantization registers */
--    spr_register(env, SPR_750_GQR0, "GQR0",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--
--    spr_register(env, SPR_750_GQR1, "GQR1",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--
--    spr_register(env, SPR_750_GQR2, "GQR2",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--
--    spr_register(env, SPR_750_GQR3, "GQR3",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--
--    spr_register(env, SPR_750_GQR4, "GQR4",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--
--    spr_register(env, SPR_750_GQR5, "GQR5",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--
--    spr_register(env, SPR_750_GQR6, "GQR6",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--
--    spr_register(env, SPR_750_GQR7, "GQR7",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    /* Memory management */
--    register_low_BATs(env);
--    /* PowerPC 750cl has 8 DBATs and 8 IBATs */
--    register_high_BATs(env);
--    init_excp_750cl(env);
--    env->dcache_line_size = 32;
--    env->icache_line_size = 32;
--    /* Allocate hardware IRQ controller */
--    ppc6xx_irq_init(env_archcpu(env));
+-    spr_register_kvm_hv(env, SPR_DAWR1, "DAWR1",
+-                        SPR_NOACCESS, SPR_NOACCESS,
+-                        SPR_NOACCESS, SPR_NOACCESS,
+-                        &spr_read_generic, &spr_write_dawr1,
+-                        KVM_REG_PPC_DAWR1, 0x00000000);
+-    spr_register_kvm_hv(env, SPR_DAWRX1, "DAWRX1",
+-                        SPR_NOACCESS, SPR_NOACCESS,
+-                        SPR_NOACCESS, SPR_NOACCESS,
+-                        &spr_read_generic, &spr_write_dawrx1,
+-                        KVM_REG_PPC_DAWRX1, 0x00000000);
 -}
 -
--POWERPC_FAMILY(750cl)(ObjectClass *oc, const void *data)
+-static void register_970_dbg_sprs(CPUPPCState *env)
 -{
--    DeviceClass *dc = DEVICE_CLASS(oc);
--    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
+-    /* Breakpoints */
+-    spr_register(env, SPR_IABR, "IABR",
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 &spr_read_generic, &spr_write_generic,
+-                 0x00000000);
+-}
 -
--    dc->desc = "PowerPC 750 CL";
--    pcc->init_proc = init_proc_750cl;
--    pcc->check_pow = check_pow_hid0;
--    pcc->check_attn = check_attn_none;
+-static void register_book3s_pmu_sup_sprs(CPUPPCState *env)
+-{
+-    spr_register_kvm(env, SPR_POWER_MMCR0, "MMCR0",
+-                     SPR_NOACCESS, SPR_NOACCESS,
+-                     &spr_read_generic, &spr_write_MMCR0,
+-                     KVM_REG_PPC_MMCR0, 0x80000000);
+-    spr_register_kvm(env, SPR_POWER_MMCR1, "MMCR1",
+-                     SPR_NOACCESS, SPR_NOACCESS,
+-                     &spr_read_generic, &spr_write_MMCR1,
+-                     KVM_REG_PPC_MMCR1, 0x00000000);
+-    spr_register_kvm(env, SPR_POWER_MMCRA, "MMCRA",
+-                     SPR_NOACCESS, SPR_NOACCESS,
+-                     &spr_read_generic, &spr_write_MMCRA,
+-                     KVM_REG_PPC_MMCRA, 0x00000000);
+-    spr_register_kvm(env, SPR_POWER_PMC1, "PMC1",
+-                     SPR_NOACCESS, SPR_NOACCESS,
+-                     &spr_read_PMC, &spr_write_PMC,
+-                     KVM_REG_PPC_PMC1, 0x00000000);
+-    spr_register_kvm(env, SPR_POWER_PMC2, "PMC2",
+-                     SPR_NOACCESS, SPR_NOACCESS,
+-                     &spr_read_PMC, &spr_write_PMC,
+-                     KVM_REG_PPC_PMC2, 0x00000000);
+-    spr_register_kvm(env, SPR_POWER_PMC3, "PMC3",
+-                     SPR_NOACCESS, SPR_NOACCESS,
+-                     &spr_read_PMC, &spr_write_PMC,
+-                     KVM_REG_PPC_PMC3, 0x00000000);
+-    spr_register_kvm(env, SPR_POWER_PMC4, "PMC4",
+-                     SPR_NOACCESS, SPR_NOACCESS,
+-                     &spr_read_PMC, &spr_write_PMC,
+-                     KVM_REG_PPC_PMC4, 0x00000000);
+-    spr_register_kvm(env, SPR_POWER_PMC5, "PMC5",
+-                     SPR_NOACCESS, SPR_NOACCESS,
+-                     &spr_read_PMC, &spr_write_PMC,
+-                     KVM_REG_PPC_PMC5, 0x00000000);
+-    spr_register_kvm(env, SPR_POWER_PMC6, "PMC6",
+-                     SPR_NOACCESS, SPR_NOACCESS,
+-                     &spr_read_PMC, &spr_write_PMC,
+-                     KVM_REG_PPC_PMC6, 0x00000000);
+-    spr_register_kvm(env, SPR_POWER_SIAR, "SIAR",
+-                     SPR_NOACCESS, SPR_NOACCESS,
+-                     &spr_read_generic, &spr_write_generic,
+-                     KVM_REG_PPC_SIAR, 0x00000000);
+-    spr_register_kvm(env, SPR_POWER_SDAR, "SDAR",
+-                     SPR_NOACCESS, SPR_NOACCESS,
+-                     &spr_read_generic, &spr_write_generic,
+-                     KVM_REG_PPC_SDAR, 0x00000000);
+-}
+-
+-static void register_book3s_pmu_user_sprs(CPUPPCState *env)
+-{
+-    spr_register(env, SPR_POWER_UMMCR0, "UMMCR0",
+-                 &spr_read_MMCR0_ureg, &spr_write_MMCR0_ureg,
+-                 &spr_read_ureg, &spr_write_ureg,
+-                 0x80000000);
+-    spr_register(env, SPR_POWER_UMMCR1, "UMMCR1",
+-                 &spr_read_ureg, SPR_NOACCESS,
+-                 &spr_read_ureg, &spr_write_ureg,
+-                 0x00000000);
+-    spr_register(env, SPR_POWER_UMMCRA, "UMMCRA",
+-                 &spr_read_ureg, SPR_NOACCESS,
+-                 &spr_read_ureg, &spr_write_ureg,
+-                 0x00000000);
+-    spr_register(env, SPR_POWER_UPMC1, "UPMC1",
+-                 &spr_read_PMC14_ureg, &spr_write_PMC14_ureg,
+-                 &spr_read_ureg, &spr_write_ureg,
+-                 0x00000000);
+-    spr_register(env, SPR_POWER_UPMC2, "UPMC2",
+-                 &spr_read_PMC14_ureg, &spr_write_PMC14_ureg,
+-                 &spr_read_ureg, &spr_write_ureg,
+-                 0x00000000);
+-    spr_register(env, SPR_POWER_UPMC3, "UPMC3",
+-                 &spr_read_PMC14_ureg, &spr_write_PMC14_ureg,
+-                 &spr_read_ureg, &spr_write_ureg,
+-                 0x00000000);
+-    spr_register(env, SPR_POWER_UPMC4, "UPMC4",
+-                 &spr_read_PMC14_ureg, &spr_write_PMC14_ureg,
+-                 &spr_read_ureg, &spr_write_ureg,
+-                 0x00000000);
+-    spr_register(env, SPR_POWER_UPMC5, "UPMC5",
+-                 &spr_read_PMC56_ureg, &spr_write_PMC56_ureg,
+-                 &spr_read_ureg, &spr_write_ureg,
+-                 0x00000000);
+-    spr_register(env, SPR_POWER_UPMC6, "UPMC6",
+-                 &spr_read_PMC56_ureg, &spr_write_PMC56_ureg,
+-                 &spr_read_ureg, &spr_write_ureg,
+-                 0x00000000);
+-    spr_register(env, SPR_POWER_USIAR, "USIAR",
+-                 &spr_read_ureg, SPR_NOACCESS,
+-                 &spr_read_ureg, &spr_write_ureg,
+-                 0x00000000);
+-    spr_register(env, SPR_POWER_USDAR, "USDAR",
+-                 &spr_read_ureg, SPR_NOACCESS,
+-                 &spr_read_ureg, &spr_write_ureg,
+-                 0x00000000);
+-}
+-
+-static void register_970_pmu_sup_sprs(CPUPPCState *env)
+-{
+-    spr_register_kvm(env, SPR_970_PMC7, "PMC7",
+-                     SPR_NOACCESS, SPR_NOACCESS,
+-                     &spr_read_generic, &spr_write_generic,
+-                     KVM_REG_PPC_PMC7, 0x00000000);
+-    spr_register_kvm(env, SPR_970_PMC8, "PMC8",
+-                     SPR_NOACCESS, SPR_NOACCESS,
+-                     &spr_read_generic, &spr_write_generic,
+-                     KVM_REG_PPC_PMC8, 0x00000000);
+-}
+-
+-static void register_970_pmu_user_sprs(CPUPPCState *env)
+-{
+-    spr_register(env, SPR_970_UPMC7, "UPMC7",
+-                 &spr_read_ureg, SPR_NOACCESS,
+-                 &spr_read_ureg, &spr_write_ureg,
+-                 0x00000000);
+-    spr_register(env, SPR_970_UPMC8, "UPMC8",
+-                 &spr_read_ureg, SPR_NOACCESS,
+-                 &spr_read_ureg, &spr_write_ureg,
+-                 0x00000000);
+-}
+-
+-static void register_power8_pmu_sup_sprs(CPUPPCState *env)
+-{
+-    spr_register_kvm(env, SPR_POWER_MMCR2, "MMCR2",
+-                     SPR_NOACCESS, SPR_NOACCESS,
+-                     &spr_read_generic, &spr_write_generic,
+-                     KVM_REG_PPC_MMCR2, 0x00000000);
+-    spr_register_kvm(env, SPR_POWER_MMCRS, "MMCRS",
+-                     SPR_NOACCESS, SPR_NOACCESS,
+-                     &spr_read_generic, &spr_write_generic,
+-                     KVM_REG_PPC_MMCRS, 0x00000000);
+-    spr_register_kvm(env, SPR_POWER_SIER, "SIER",
+-                     SPR_NOACCESS, SPR_NOACCESS,
+-                     &spr_read_generic, &spr_write_generic,
+-                     KVM_REG_PPC_SIER, 0x00000000);
+-    spr_register_kvm(env, SPR_POWER_SPMC1, "SPMC1",
+-                     SPR_NOACCESS, SPR_NOACCESS,
+-                     &spr_read_generic, &spr_write_generic,
+-                     KVM_REG_PPC_SPMC1, 0x00000000);
+-    spr_register_kvm(env, SPR_POWER_SPMC2, "SPMC2",
+-                     SPR_NOACCESS, SPR_NOACCESS,
+-                     &spr_read_generic, &spr_write_generic,
+-                     KVM_REG_PPC_SPMC2, 0x00000000);
+-    spr_register_kvm(env, SPR_TACR, "TACR",
+-                     SPR_NOACCESS, SPR_NOACCESS,
+-                     &spr_read_generic, &spr_write_generic,
+-                     KVM_REG_PPC_TACR, 0x00000000);
+-    spr_register_kvm(env, SPR_TCSCR, "TCSCR",
+-                     SPR_NOACCESS, SPR_NOACCESS,
+-                     &spr_read_generic, &spr_write_generic,
+-                     KVM_REG_PPC_TCSCR, 0x00000000);
+-    spr_register_kvm(env, SPR_CSIGR, "CSIGR",
+-                     SPR_NOACCESS, SPR_NOACCESS,
+-                     &spr_read_generic, &spr_write_generic,
+-                     KVM_REG_PPC_CSIGR, 0x00000000);
+-}
+-
+-static void register_power8_pmu_user_sprs(CPUPPCState *env)
+-{
+-    spr_register(env, SPR_POWER_UMMCR2, "UMMCR2",
+-                 &spr_read_MMCR2_ureg, &spr_write_MMCR2_ureg,
+-                 &spr_read_ureg, &spr_write_ureg,
+-                 0x00000000);
+-    spr_register(env, SPR_POWER_USIER, "USIER",
+-                 &spr_read_generic, SPR_NOACCESS,
+-                 &spr_read_generic, &spr_write_generic,
+-                 0x00000000);
+-}
+-
+-static void register_power10_pmu_sup_sprs(CPUPPCState *env)
+-{
+-    spr_register_kvm(env, SPR_POWER_MMCR3, "MMCR3",
+-                     SPR_NOACCESS, SPR_NOACCESS,
+-                     &spr_read_generic, &spr_write_generic,
+-                     KVM_REG_PPC_MMCR3, 0x00000000);
+-    spr_register_kvm(env, SPR_POWER_SIER2, "SIER2",
+-                     SPR_NOACCESS, SPR_NOACCESS,
+-                     &spr_read_generic, &spr_write_generic,
+-                     KVM_REG_PPC_SIER2, 0x00000000);
+-    spr_register_kvm(env, SPR_POWER_SIER3, "SIER3",
+-                     SPR_NOACCESS, SPR_NOACCESS,
+-                     &spr_read_generic, &spr_write_generic,
+-                     KVM_REG_PPC_SIER3, 0x00000000);
+-}
+-
+-static void register_power10_pmu_user_sprs(CPUPPCState *env)
+-{
+-    spr_register(env, SPR_POWER_UMMCR3, "UMMCR3",
+-                 &spr_read_generic, &spr_write_generic,
+-                 &spr_read_generic, &spr_write_generic,
+-                 0x00000000);
+-    spr_register(env, SPR_POWER_USIER2, "USIER2",
+-                 &spr_read_generic, SPR_NOACCESS,
+-                 &spr_read_generic, &spr_write_generic,
+-                 0x00000000);
+-    spr_register(env, SPR_POWER_USIER3, "USIER3",
+-                 &spr_read_generic, SPR_NOACCESS,
+-                 &spr_read_generic, &spr_write_generic,
+-                 0x00000000);
+-}
+-
+-static void register_power5p_ear_sprs(CPUPPCState *env)
+-{
+-    /* External access control */
+-    spr_register(env, SPR_EAR, "EAR",
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 &spr_read_generic, &spr_write_generic,
+-                 0x00000000);
+-}
+-
+-static void register_power5p_tb_sprs(CPUPPCState *env)
+-{
+-    /* TBU40 (High 40 bits of the Timebase register */
+-    spr_register_hv(env, SPR_TBU40, "TBU40",
+-                    SPR_NOACCESS, SPR_NOACCESS,
+-                    SPR_NOACCESS, SPR_NOACCESS,
+-                    SPR_NOACCESS, &spr_write_tbu40,
+-                    0x00000000);
+-}
+-
+-static void register_970_lpar_sprs(CPUPPCState *env)
+-{
+-#if !defined(CONFIG_USER_ONLY)
 -    /*
--     * XXX: not implemented:
--     * cache lock instructions:
--     * dcbz_l
--     * floating point paired instructions
--     * psq_lux
--     * psq_lx
--     * psq_stux
--     * psq_stx
--     * ps_abs
--     * ps_add
--     * ps_cmpo0
--     * ps_cmpo1
--     * ps_cmpu0
--     * ps_cmpu1
--     * ps_div
--     * ps_madd
--     * ps_madds0
--     * ps_madds1
--     * ps_merge00
--     * ps_merge01
--     * ps_merge10
--     * ps_merge11
--     * ps_mr
--     * ps_msub
--     * ps_mul
--     * ps_muls0
--     * ps_muls1
--     * ps_nabs
--     * ps_neg
--     * ps_nmadd
--     * ps_nmsub
--     * ps_res
--     * ps_rsqrte
--     * ps_sel
--     * ps_sub
--     * ps_sum0
--     * ps_sum1
+-     * PPC970: HID4 covers things later controlled by the LPCR and
+-     * RMOR in later CPUs, but with a different encoding.  We only
+-     * support the 970 in "Apple mode" which has all hypervisor
+-     * facilities disabled by strapping, so we can basically just
+-     * ignore it
 -     */
--    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
--                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
--                       PPC_FLOAT_FRSQRTE | PPC_FLOAT_STFIWX |
--                       PPC_CACHE | PPC_CACHE_ICBI | PPC_CACHE_DCBZ |
--                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
--                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC |
--                       PPC_SEGMENT | PPC_EXTERN;
--    pcc->msr_mask = (1ull << MSR_POW) |
--                    (1ull << MSR_ILE) |
--                    (1ull << MSR_EE) |
--                    (1ull << MSR_PR) |
--                    (1ull << MSR_FP) |
--                    (1ull << MSR_ME) |
--                    (1ull << MSR_FE0) |
--                    (1ull << MSR_SE) |
--                    (1ull << MSR_DE) |
--                    (1ull << MSR_FE1) |
--                    (1ull << MSR_EP) |
--                    (1ull << MSR_IR) |
--                    (1ull << MSR_DR) |
--                    (1ull << MSR_PMM) |
--                    (1ull << MSR_RI) |
--                    (1ull << MSR_LE);
--    pcc->mmu_model = POWERPC_MMU_32B;
--    pcc->excp_model = POWERPC_EXCP_7xx;
--    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
--    pcc->bfd_mach = bfd_mach_ppc_750;
--    pcc->flags = POWERPC_FLAG_SE | POWERPC_FLAG_BE |
--                 POWERPC_FLAG_PMM | POWERPC_FLAG_BUS_CLK;
+-    spr_register(env, SPR_970_HID4, "HID4",
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 &spr_read_generic, &spr_write_generic,
+-                 0x00000000);
+-#endif
 -}
 -
--static void init_proc_750cx(CPUPPCState *env)
+-static void register_power5p_lpar_sprs(CPUPPCState *env)
 -{
--    register_non_embedded_sprs(env);
--    register_sdr1_sprs(env);
--    register_7xx_sprs(env);
--
--    spr_register(env, SPR_L2CR, "L2CR",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, spr_access_nop,
--                 0x00000000);
--    /* Thermal management */
--    register_thrm_sprs(env);
--
--    spr_register(env, SPR_SDA, "SDA",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--
--    /* Memory management */
--    register_low_BATs(env);
--    /* PowerPC 750cx has 8 DBATs and 8 IBATs */
--    register_high_BATs(env);
--    init_excp_750cx(env);
--    env->dcache_line_size = 32;
--    env->icache_line_size = 32;
--    /* Allocate hardware IRQ controller */
--    ppc6xx_irq_init(env_archcpu(env));
+-#if !defined(CONFIG_USER_ONLY)
+-    /* Logical partitioning */
+-    spr_register_kvm_hv(env, SPR_LPCR, "LPCR",
+-                        SPR_NOACCESS, SPR_NOACCESS,
+-                        SPR_NOACCESS, SPR_NOACCESS,
+-                        &spr_read_generic, &spr_write_lpcr,
+-                        KVM_REG_PPC_LPCR, LPCR_LPES0 | LPCR_LPES1);
+-    spr_register_hv(env, SPR_HDEC, "HDEC",
+-                    SPR_NOACCESS, SPR_NOACCESS,
+-                    SPR_NOACCESS, SPR_NOACCESS,
+-                    &spr_read_hdecr, &spr_write_hdecr, 0);
+-#endif
 -}
 -
--POWERPC_FAMILY(750cx)(ObjectClass *oc, const void *data)
+-static void register_book3s_ids_sprs(CPUPPCState *env)
 -{
--    DeviceClass *dc = DEVICE_CLASS(oc);
--    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
+-    /* FIXME: Will need to deal with thread vs core only SPRs */
 -
--    dc->desc = "PowerPC 750CX";
--    pcc->init_proc = init_proc_750cx;
--    pcc->check_pow = check_pow_hid0;
--    pcc->check_attn = check_attn_none;
--    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
--                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
--                       PPC_FLOAT_FRSQRTE | PPC_FLOAT_STFIWX |
--                       PPC_CACHE | PPC_CACHE_ICBI | PPC_CACHE_DCBZ |
--                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
--                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC |
--                       PPC_SEGMENT | PPC_EXTERN;
--    pcc->msr_mask = (1ull << MSR_POW) |
--                    (1ull << MSR_ILE) |
--                    (1ull << MSR_EE) |
--                    (1ull << MSR_PR) |
--                    (1ull << MSR_FP) |
--                    (1ull << MSR_ME) |
--                    (1ull << MSR_FE0) |
--                    (1ull << MSR_SE) |
--                    (1ull << MSR_DE) |
--                    (1ull << MSR_FE1) |
--                    (1ull << MSR_EP) |
--                    (1ull << MSR_IR) |
--                    (1ull << MSR_DR) |
--                    (1ull << MSR_PMM) |
--                    (1ull << MSR_RI) |
--                    (1ull << MSR_LE);
--    pcc->mmu_model = POWERPC_MMU_32B;
--    pcc->excp_model = POWERPC_EXCP_7xx;
--    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
--    pcc->bfd_mach = bfd_mach_ppc_750;
--    pcc->flags = POWERPC_FLAG_SE | POWERPC_FLAG_BE |
--                 POWERPC_FLAG_PMM | POWERPC_FLAG_BUS_CLK;
+-    /* Processor identification */
+-    spr_register_hv(env, SPR_PIR, "PIR",
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 &spr_read_generic, SPR_NOACCESS,
+-                 &spr_read_generic, NULL,
+-                 0x00000000);
+-    spr_register_hv(env, SPR_LPIDR, "LPIDR",
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 &spr_read_generic, &spr_write_lpidr,
+-                 0x00000000);
+-    spr_register_hv(env, SPR_HFSCR, "HFSCR",
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 &spr_read_generic, &spr_write_generic,
+-                 0x00000000);
+-    spr_register_hv(env, SPR_MMCRC, "MMCRC",
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 &spr_read_generic, &spr_core_write_generic32,
+-                 0x00000000);
+-    spr_register_hv(env, SPR_MMCRH, "MMCRH",
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 &spr_read_generic, &spr_write_generic,
+-                 0x00000000);
+-    spr_register_hv(env, SPR_HSPRG0, "HSPRG0",
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 &spr_read_generic, &spr_write_generic,
+-                 0x00000000);
+-    spr_register_hv(env, SPR_HSPRG1, "HSPRG1",
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 &spr_read_generic, &spr_write_generic,
+-                 0x00000000);
+-    spr_register_hv(env, SPR_HSRR0, "HSRR0",
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 &spr_read_generic, &spr_write_generic,
+-                 0x00000000);
+-    spr_register_hv(env, SPR_HSRR1, "HSRR1",
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 &spr_read_generic, &spr_write_generic,
+-                 0x00000000);
+-    spr_register_hv(env, SPR_HDAR, "HDAR",
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 &spr_read_generic, &spr_write_generic,
+-                 0x00000000);
+-    spr_register_hv(env, SPR_HDSISR, "HDSISR",
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 &spr_read_generic, &spr_write_generic32,
+-                 0x00000000);
+-    spr_register_hv(env, SPR_HRMOR, "HRMOR",
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 &spr_read_generic, &spr_core_write_generic,
+-                 0x00000000);
 -}
 -
--static void init_proc_750fx(CPUPPCState *env)
+-static void register_rmor_sprs(CPUPPCState *env)
 -{
--    register_non_embedded_sprs(env);
--    register_sdr1_sprs(env);
--    register_7xx_sprs(env);
--
--    spr_register(env, SPR_L2CR, "L2CR",
+-    spr_register_hv(env, SPR_RMOR, "RMOR",
 -                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, spr_access_nop,
--                 0x00000000);
--    /* Thermal management */
--    register_thrm_sprs(env);
--
--    spr_register(env, SPR_750_THRM4, "THRM4",
 -                 SPR_NOACCESS, SPR_NOACCESS,
 -                 &spr_read_generic, &spr_write_generic,
 -                 0x00000000);
--    /* Hardware implementation registers */
--    spr_register(env, SPR_750FX_HID2, "HID2",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    /* Memory management */
--    register_low_BATs(env);
--    /* PowerPC 750fx & 750gx has 8 DBATs and 8 IBATs */
--    register_high_BATs(env);
--    init_excp_7x0(env);
--    env->dcache_line_size = 32;
--    env->icache_line_size = 32;
--    /* Allocate hardware IRQ controller */
--    ppc6xx_irq_init(env_archcpu(env));
 -}
 -
--POWERPC_FAMILY(750fx)(ObjectClass *oc, const void *data)
+-static void register_power8_ids_sprs(CPUPPCState *env)
 -{
--    DeviceClass *dc = DEVICE_CLASS(oc);
--    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
--
--    dc->desc = "PowerPC 750FX";
--    pcc->init_proc = init_proc_750fx;
--    pcc->check_pow = check_pow_hid0;
--    pcc->check_attn = check_attn_none;
--    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
--                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
--                       PPC_FLOAT_FRSQRTE | PPC_FLOAT_STFIWX |
--                       PPC_CACHE | PPC_CACHE_ICBI | PPC_CACHE_DCBZ |
--                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
--                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC |
--                       PPC_SEGMENT | PPC_EXTERN;
--    pcc->msr_mask = (1ull << MSR_POW) |
--                    (1ull << MSR_ILE) |
--                    (1ull << MSR_EE) |
--                    (1ull << MSR_PR) |
--                    (1ull << MSR_FP) |
--                    (1ull << MSR_ME) |
--                    (1ull << MSR_FE0) |
--                    (1ull << MSR_SE) |
--                    (1ull << MSR_DE) |
--                    (1ull << MSR_FE1) |
--                    (1ull << MSR_EP) |
--                    (1ull << MSR_IR) |
--                    (1ull << MSR_DR) |
--                    (1ull << MSR_PMM) |
--                    (1ull << MSR_RI) |
--                    (1ull << MSR_LE);
--    pcc->mmu_model = POWERPC_MMU_32B;
--    pcc->excp_model = POWERPC_EXCP_7xx;
--    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
--    pcc->bfd_mach = bfd_mach_ppc_750;
--    pcc->flags = POWERPC_FLAG_SE | POWERPC_FLAG_BE |
--                 POWERPC_FLAG_PMM | POWERPC_FLAG_BUS_CLK;
+-    /* Thread identification */
+-    spr_register(env, SPR_TIR, "TIR",
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 &spr_read_generic, SPR_NOACCESS,
+-                 0x00000000);
 -}
 -
--static void init_proc_750gx(CPUPPCState *env)
+-static void register_book3s_purr_sprs(CPUPPCState *env)
 -{
--    register_non_embedded_sprs(env);
--    register_sdr1_sprs(env);
--    register_7xx_sprs(env);
--
--    spr_register(env, SPR_L2CR, "L2CR",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, spr_access_nop,
--                 0x00000000);
--    /* Thermal management */
--    register_thrm_sprs(env);
--
--    spr_register(env, SPR_750_THRM4, "THRM4",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    /* Hardware implementation registers */
--    spr_register(env, SPR_750FX_HID2, "HID2",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    /* Memory management */
--    register_low_BATs(env);
--    /* PowerPC 750fx & 750gx has 8 DBATs and 8 IBATs */
--    register_high_BATs(env);
--    init_excp_7x0(env);
--    env->dcache_line_size = 32;
--    env->icache_line_size = 32;
--    /* Allocate hardware IRQ controller */
--    ppc6xx_irq_init(env_archcpu(env));
+-#if !defined(CONFIG_USER_ONLY)
+-    /* PURR & SPURR: Hack - treat these as aliases for the TB for now */
+-    spr_register_kvm_hv(env, SPR_PURR,   "PURR",
+-                        &spr_read_purr, SPR_NOACCESS,
+-                        &spr_read_purr, SPR_NOACCESS,
+-                        &spr_read_purr, &spr_write_purr,
+-                        KVM_REG_PPC_PURR, 0x00000000);
+-    spr_register_kvm_hv(env, SPR_SPURR,   "SPURR",
+-                        &spr_read_purr, SPR_NOACCESS,
+-                        &spr_read_purr, SPR_NOACCESS,
+-                        &spr_read_purr, &spr_write_purr,
+-                        KVM_REG_PPC_SPURR, 0x00000000);
+-#endif
 -}
 -
--POWERPC_FAMILY(750gx)(ObjectClass *oc, const void *data)
+-static void register_power6_dbg_sprs(CPUPPCState *env)
 -{
--    DeviceClass *dc = DEVICE_CLASS(oc);
--    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
--
--    dc->desc = "PowerPC 750GX";
--    pcc->init_proc = init_proc_750gx;
--    pcc->check_pow = check_pow_hid0;
--    pcc->check_attn = check_attn_none;
--    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
--                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
--                       PPC_FLOAT_FRSQRTE | PPC_FLOAT_STFIWX |
--                       PPC_CACHE | PPC_CACHE_ICBI | PPC_CACHE_DCBZ |
--                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
--                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC |
--                       PPC_SEGMENT | PPC_EXTERN;
--    pcc->msr_mask = (1ull << MSR_POW) |
--                    (1ull << MSR_ILE) |
--                    (1ull << MSR_EE) |
--                    (1ull << MSR_PR) |
--                    (1ull << MSR_FP) |
--                    (1ull << MSR_ME) |
--                    (1ull << MSR_FE0) |
--                    (1ull << MSR_SE) |
--                    (1ull << MSR_DE) |
--                    (1ull << MSR_FE1) |
--                    (1ull << MSR_EP) |
--                    (1ull << MSR_IR) |
--                    (1ull << MSR_DR) |
--                    (1ull << MSR_PMM) |
--                    (1ull << MSR_RI) |
--                    (1ull << MSR_LE);
--    pcc->mmu_model = POWERPC_MMU_32B;
--    pcc->excp_model = POWERPC_EXCP_7xx;
--    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
--    pcc->bfd_mach = bfd_mach_ppc_750;
--    pcc->flags = POWERPC_FLAG_SE | POWERPC_FLAG_BE |
--                 POWERPC_FLAG_PMM | POWERPC_FLAG_BUS_CLK;
+-#if !defined(CONFIG_USER_ONLY)
+-    spr_register(env, SPR_CFAR, "CFAR",
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 &spr_read_cfar, &spr_write_cfar,
+-                 0x00000000);
+-#endif
 -}
 -
--static void init_proc_745(CPUPPCState *env)
+-static void register_power5p_common_sprs(CPUPPCState *env)
 -{
--    register_non_embedded_sprs(env);
--    register_sdr1_sprs(env);
--    register_7xx_sprs(env);
--    register_745_sprs(env);
--    /* Thermal management */
--    register_thrm_sprs(env);
--
--    /* Memory management */
--    register_low_BATs(env);
--    register_high_BATs(env);
--    register_6xx_7xx_soft_tlb(env, 64, 2);
--    init_excp_7x5(env);
--    env->dcache_line_size = 32;
--    env->icache_line_size = 32;
--    /* Allocate hardware IRQ controller */
--    ppc6xx_irq_init(env_archcpu(env));
+-    spr_register_kvm(env, SPR_PPR, "PPR",
+-                     &spr_read_generic, &spr_write_generic,
+-                     &spr_read_generic, &spr_write_generic,
+-                     KVM_REG_PPC_PPR, 0x00000000);
 -}
 -
--POWERPC_FAMILY(745)(ObjectClass *oc, const void *data)
+-static void register_power6_common_sprs(CPUPPCState *env)
 -{
--    DeviceClass *dc = DEVICE_CLASS(oc);
--    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
--
--    dc->desc = "PowerPC 745";
--    pcc->init_proc = init_proc_745;
--    pcc->check_pow = check_pow_hid0;
--    pcc->check_attn = check_attn_none;
--    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
--                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
--                       PPC_FLOAT_FRSQRTE | PPC_FLOAT_STFIWX |
--                       PPC_CACHE | PPC_CACHE_ICBI | PPC_CACHE_DCBZ |
--                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
--                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC | PPC_6xx_TLB |
--                       PPC_SEGMENT | PPC_EXTERN;
--    pcc->msr_mask = (1ull << MSR_POW) |
--                    (1ull << MSR_ILE) |
--                    (1ull << MSR_EE) |
--                    (1ull << MSR_PR) |
--                    (1ull << MSR_FP) |
--                    (1ull << MSR_ME) |
--                    (1ull << MSR_FE0) |
--                    (1ull << MSR_SE) |
--                    (1ull << MSR_DE) |
--                    (1ull << MSR_FE1) |
--                    (1ull << MSR_EP) |
--                    (1ull << MSR_IR) |
--                    (1ull << MSR_DR) |
--                    (1ull << MSR_PMM) |
--                    (1ull << MSR_RI) |
--                    (1ull << MSR_LE);
--    pcc->mmu_model = POWERPC_MMU_SOFT_6xx;
--    pcc->excp_model = POWERPC_EXCP_7xx;
--    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
--    pcc->bfd_mach = bfd_mach_ppc_750;
--    pcc->flags = POWERPC_FLAG_SE | POWERPC_FLAG_BE |
--                 POWERPC_FLAG_PMM | POWERPC_FLAG_BUS_CLK;
+-#if !defined(CONFIG_USER_ONLY)
+-    spr_register_kvm(env, SPR_DSCR, "DSCR",
+-                     SPR_NOACCESS, SPR_NOACCESS,
+-                     &spr_read_generic, &spr_write_generic,
+-                     KVM_REG_PPC_DSCR, 0x00000000);
+-#endif
+-    /*
+-     * Register PCR to report POWERPC_EXCP_PRIV_REG instead of
+-     * POWERPC_EXCP_INVAL_SPR in userspace. Permit hypervisor access.
+-     */
+-    spr_register_hv(env, SPR_PCR, "PCR",
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 &spr_read_generic, &spr_write_pcr,
+-                 0x00000000);
 -}
 -
--static void init_proc_755(CPUPPCState *env)
+-static void register_HEIR32_spr(CPUPPCState *env)
 -{
--    init_proc_745(env);
--    register_755_sprs(env);
+-    spr_register_hv(env, SPR_HEIR, "HEIR",
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 &spr_read_generic, &spr_write_generic32,
+-                 0x00000000);
 -}
 -
--POWERPC_FAMILY(755)(ObjectClass *oc, const void *data)
+-static void register_HEIR64_spr(CPUPPCState *env)
 -{
--    DeviceClass *dc = DEVICE_CLASS(oc);
--    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
--
--    dc->desc = "PowerPC 755";
--    pcc->init_proc = init_proc_755;
--    pcc->check_pow = check_pow_hid0;
--    pcc->check_attn = check_attn_none;
--    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
--                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
--                       PPC_FLOAT_FRSQRTE | PPC_FLOAT_STFIWX |
--                       PPC_CACHE | PPC_CACHE_ICBI | PPC_CACHE_DCBZ |
--                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
--                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC | PPC_6xx_TLB |
--                       PPC_SEGMENT | PPC_EXTERN;
--    pcc->msr_mask = (1ull << MSR_POW) |
--                    (1ull << MSR_ILE) |
--                    (1ull << MSR_EE) |
--                    (1ull << MSR_PR) |
--                    (1ull << MSR_FP) |
--                    (1ull << MSR_ME) |
--                    (1ull << MSR_FE0) |
--                    (1ull << MSR_SE) |
--                    (1ull << MSR_DE) |
--                    (1ull << MSR_FE1) |
--                    (1ull << MSR_EP) |
--                    (1ull << MSR_IR) |
--                    (1ull << MSR_DR) |
--                    (1ull << MSR_PMM) |
--                    (1ull << MSR_RI) |
--                    (1ull << MSR_LE);
--    pcc->mmu_model = POWERPC_MMU_SOFT_6xx;
--    pcc->excp_model = POWERPC_EXCP_7xx;
--    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
--    pcc->bfd_mach = bfd_mach_ppc_750;
--    pcc->flags = POWERPC_FLAG_SE | POWERPC_FLAG_BE |
--                 POWERPC_FLAG_PMM | POWERPC_FLAG_BUS_CLK;
+-    spr_register_hv(env, SPR_HEIR, "HEIR",
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 &spr_read_generic, &spr_write_generic,
+-                 0x00000000);
 -}
 -
--static void init_proc_7400(CPUPPCState *env)
+-static void register_power7_common_sprs(CPUPPCState *env)
 -{
--    register_non_embedded_sprs(env);
--    register_sdr1_sprs(env);
--    register_74xx_sprs(env);
--    vscr_init(env, 0x00010000);
--
--    spr_register(env, SPR_UBAMR, "UBAMR",
--                 &spr_read_ureg, SPR_NOACCESS,
--                 &spr_read_ureg, SPR_NOACCESS,
+-    spr_register(env, SPR_PPR32, "PPR32",
+-                 &spr_read_ppr32, &spr_write_ppr32,
+-                 &spr_read_ppr32, &spr_write_ppr32,
 -                 0x00000000);
--
--    spr_register(env, SPR_MSSCR1, "MSSCR1",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    /* Thermal management */
--    register_thrm_sprs(env);
--    /* Memory management */
--    register_low_BATs(env);
--    init_excp_7400(env);
--    env->dcache_line_size = 32;
--    env->icache_line_size = 32;
--    /* Allocate hardware IRQ controller */
--    ppc6xx_irq_init(env_archcpu(env));
 -}
 -
--POWERPC_FAMILY(7400)(ObjectClass *oc, const void *data)
+-static void register_power8_tce_address_control_sprs(CPUPPCState *env)
 -{
--    DeviceClass *dc = DEVICE_CLASS(oc);
--    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
--
--    dc->desc = "PowerPC 7400 (aka G4)";
--    pcc->init_proc = init_proc_7400;
--    pcc->check_pow = check_pow_hid0;
--    pcc->check_attn = check_attn_none;
--    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
--                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
--                       PPC_FLOAT_FSQRT | PPC_FLOAT_FRSQRTE |
--                       PPC_FLOAT_STFIWX |
--                       PPC_CACHE | PPC_CACHE_ICBI |
--                       PPC_CACHE_DCBA | PPC_CACHE_DCBZ |
--                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
--                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC |
--                       PPC_MEM_TLBIA |
--                       PPC_SEGMENT | PPC_EXTERN |
--                       PPC_ALTIVEC;
--    pcc->msr_mask = (1ull << MSR_VR) |
--                    (1ull << MSR_POW) |
--                    (1ull << MSR_ILE) |
--                    (1ull << MSR_EE) |
--                    (1ull << MSR_PR) |
--                    (1ull << MSR_FP) |
--                    (1ull << MSR_ME) |
--                    (1ull << MSR_FE0) |
--                    (1ull << MSR_SE) |
--                    (1ull << MSR_DE) |
--                    (1ull << MSR_FE1) |
--                    (1ull << MSR_EP) |
--                    (1ull << MSR_IR) |
--                    (1ull << MSR_DR) |
--                    (1ull << MSR_PMM) |
--                    (1ull << MSR_RI) |
--                    (1ull << MSR_LE);
--    pcc->mmu_model = POWERPC_MMU_32B;
--    pcc->excp_model = POWERPC_EXCP_74xx;
--    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
--    pcc->bfd_mach = bfd_mach_ppc_7400;
--    pcc->flags = POWERPC_FLAG_VRE | POWERPC_FLAG_SE |
--                 POWERPC_FLAG_BE | POWERPC_FLAG_PMM |
--                 POWERPC_FLAG_BUS_CLK;
+-    spr_register_kvm(env, SPR_TAR, "TAR",
+-                     &spr_read_tar, &spr_write_tar,
+-                     &spr_read_generic, &spr_write_generic,
+-                     KVM_REG_PPC_TAR, 0x00000000);
 -}
 -
--static void init_proc_7410(CPUPPCState *env)
+-static void register_power8_tm_sprs(CPUPPCState *env)
 -{
--    register_non_embedded_sprs(env);
--    register_sdr1_sprs(env);
--    register_74xx_sprs(env);
--    vscr_init(env, 0x00010000);
--
--    spr_register(env, SPR_UBAMR, "UBAMR",
--                 &spr_read_ureg, SPR_NOACCESS,
--                 &spr_read_ureg, SPR_NOACCESS,
+-    spr_register_kvm(env, SPR_TFHAR, "TFHAR",
+-                     &spr_read_tm, &spr_write_tm,
+-                     &spr_read_tm, &spr_write_tm,
+-                     KVM_REG_PPC_TFHAR, 0x00000000);
+-    spr_register_kvm(env, SPR_TFIAR, "TFIAR",
+-                     &spr_read_tm, &spr_write_tm,
+-                     &spr_read_tm, &spr_write_tm,
+-                     KVM_REG_PPC_TFIAR, 0x00000000);
+-    spr_register_kvm(env, SPR_TEXASR, "TEXASR",
+-                     &spr_read_tm, &spr_write_tm,
+-                     &spr_read_tm, &spr_write_tm,
+-                     KVM_REG_PPC_TEXASR, 0x00000000);
+-    spr_register(env, SPR_TEXASRU, "TEXASRU",
+-                 &spr_read_tm_upper32, &spr_write_tm_upper32,
+-                 &spr_read_tm_upper32, &spr_write_tm_upper32,
 -                 0x00000000);
--    /* Thermal management */
--    register_thrm_sprs(env);
--    /* L2PMCR */
--
--    spr_register(env, SPR_L2PMCR, "L2PMCR",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    /* LDSTDB */
--
--    spr_register(env, SPR_LDSTDB, "LDSTDB",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    /* Memory management */
--    register_low_BATs(env);
--    init_excp_7400(env);
--    env->dcache_line_size = 32;
--    env->icache_line_size = 32;
--    /* Allocate hardware IRQ controller */
--    ppc6xx_irq_init(env_archcpu(env));
 -}
 -
--POWERPC_FAMILY(7410)(ObjectClass *oc, const void *data)
+-static void register_power8_ebb_sprs(CPUPPCState *env)
 -{
--    DeviceClass *dc = DEVICE_CLASS(oc);
--    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
--
--    dc->desc = "PowerPC 7410 (aka G4)";
--    pcc->init_proc = init_proc_7410;
--    pcc->check_pow = check_pow_hid0;
--    pcc->check_attn = check_attn_none;
--    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
--                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
--                       PPC_FLOAT_FSQRT | PPC_FLOAT_FRSQRTE |
--                       PPC_FLOAT_STFIWX |
--                       PPC_CACHE | PPC_CACHE_ICBI |
--                       PPC_CACHE_DCBA | PPC_CACHE_DCBZ |
--                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
--                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC |
--                       PPC_MEM_TLBIA |
--                       PPC_SEGMENT | PPC_EXTERN |
--                       PPC_ALTIVEC;
--    pcc->msr_mask = (1ull << MSR_VR) |
--                    (1ull << MSR_POW) |
--                    (1ull << MSR_ILE) |
--                    (1ull << MSR_EE) |
--                    (1ull << MSR_PR) |
--                    (1ull << MSR_FP) |
--                    (1ull << MSR_ME) |
--                    (1ull << MSR_FE0) |
--                    (1ull << MSR_SE) |
--                    (1ull << MSR_DE) |
--                    (1ull << MSR_FE1) |
--                    (1ull << MSR_EP) |
--                    (1ull << MSR_IR) |
--                    (1ull << MSR_DR) |
--                    (1ull << MSR_PMM) |
--                    (1ull << MSR_RI) |
--                    (1ull << MSR_LE);
--    pcc->mmu_model = POWERPC_MMU_32B;
--    pcc->excp_model = POWERPC_EXCP_74xx;
--    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
--    pcc->bfd_mach = bfd_mach_ppc_7400;
--    pcc->flags = POWERPC_FLAG_VRE | POWERPC_FLAG_SE |
--                 POWERPC_FLAG_BE | POWERPC_FLAG_PMM |
--                 POWERPC_FLAG_BUS_CLK;
+-    spr_register(env, SPR_BESCRS, "BESCRS",
+-                 &spr_read_ebb, &spr_write_ebb,
+-                 &spr_read_generic, &spr_write_generic,
+-                 0x00000000);
+-    spr_register(env, SPR_BESCRSU, "BESCRSU",
+-                 &spr_read_ebb_upper32, &spr_write_ebb_upper32,
+-                 &spr_read_prev_upper32, &spr_write_prev_upper32,
+-                 0x00000000);
+-    spr_register(env, SPR_BESCRR, "BESCRR",
+-                 &spr_read_ebb, &spr_write_ebb,
+-                 &spr_read_generic, &spr_write_generic,
+-                 0x00000000);
+-    spr_register(env, SPR_BESCRRU, "BESCRRU",
+-                 &spr_read_ebb_upper32, &spr_write_ebb_upper32,
+-                 &spr_read_prev_upper32, &spr_write_prev_upper32,
+-                 0x00000000);
+-    spr_register_kvm(env, SPR_EBBHR, "EBBHR",
+-                     &spr_read_ebb, &spr_write_ebb,
+-                     &spr_read_generic, &spr_write_generic,
+-                     KVM_REG_PPC_EBBHR, 0x00000000);
+-    spr_register_kvm(env, SPR_EBBRR, "EBBRR",
+-                     &spr_read_ebb, &spr_write_ebb,
+-                     &spr_read_generic, &spr_write_generic,
+-                     KVM_REG_PPC_EBBRR, 0x00000000);
+-    spr_register_kvm(env, SPR_BESCR, "BESCR",
+-                     &spr_read_ebb, &spr_write_ebb,
+-                     &spr_read_generic, &spr_write_generic,
+-                     KVM_REG_PPC_BESCR, 0x00000000);
 -}
 -
--static void init_proc_7440(CPUPPCState *env)
+-/* Virtual Time Base */
+-static void register_vtb_sprs(CPUPPCState *env)
 -{
--    register_non_embedded_sprs(env);
--    register_sdr1_sprs(env);
--    register_74xx_sprs(env);
--    vscr_init(env, 0x00010000);
--
--    spr_register(env, SPR_UBAMR, "UBAMR",
--                 &spr_read_ureg, SPR_NOACCESS,
--                 &spr_read_ureg, SPR_NOACCESS,
--                 0x00000000);
--    /* LDSTCR */
--    spr_register(env, SPR_LDSTCR, "LDSTCR",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    /* ICTRL */
--    spr_register(env, SPR_ICTRL, "ICTRL",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    /* MSSSR0 */
--    spr_register(env, SPR_MSSSR0, "MSSSR0",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    /* PMC */
--    spr_register(env, SPR_7XX_PMC5, "PMC5",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--
--    spr_register(env, SPR_7XX_UPMC5, "UPMC5",
--                 &spr_read_ureg, SPR_NOACCESS,
--                 &spr_read_ureg, SPR_NOACCESS,
--                 0x00000000);
--
--    spr_register(env, SPR_7XX_PMC6, "PMC6",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--
--    spr_register(env, SPR_7XX_UPMC6, "UPMC6",
--                 &spr_read_ureg, SPR_NOACCESS,
--                 &spr_read_ureg, SPR_NOACCESS,
--                 0x00000000);
--    /* Memory management */
--    register_low_BATs(env);
--    init_excp_7450(env);
--    env->dcache_line_size = 32;
--    env->icache_line_size = 32;
--    /* Allocate hardware IRQ controller */
--    ppc6xx_irq_init(env_archcpu(env));
+-    spr_register_kvm_hv(env, SPR_VTB, "VTB",
+-                        SPR_NOACCESS, SPR_NOACCESS,
+-                        &spr_read_vtb, SPR_NOACCESS,
+-                        &spr_read_vtb, &spr_write_vtb,
+-                        KVM_REG_PPC_VTB, 0x00000000);
 -}
 -
--POWERPC_FAMILY(7440)(ObjectClass *oc, const void *data)
+-static void register_power8_fscr_sprs(CPUPPCState *env)
 -{
--    DeviceClass *dc = DEVICE_CLASS(oc);
--    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
--
--    dc->desc = "PowerPC 7440 (aka G4)";
--    pcc->init_proc = init_proc_7440;
--    pcc->check_pow = check_pow_hid0_74xx;
--    pcc->check_attn = check_attn_none;
--    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
--                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
--                       PPC_FLOAT_FSQRT | PPC_FLOAT_FRSQRTE |
--                       PPC_FLOAT_STFIWX |
--                       PPC_CACHE | PPC_CACHE_ICBI |
--                       PPC_CACHE_DCBA | PPC_CACHE_DCBZ |
--                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
--                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC |
--                       PPC_MEM_TLBIA |
--                       PPC_SEGMENT | PPC_EXTERN |
--                       PPC_ALTIVEC;
--    pcc->msr_mask = (1ull << MSR_VR) |
--                    (1ull << MSR_POW) |
--                    (1ull << MSR_ILE) |
--                    (1ull << MSR_EE) |
--                    (1ull << MSR_PR) |
--                    (1ull << MSR_FP) |
--                    (1ull << MSR_ME) |
--                    (1ull << MSR_FE0) |
--                    (1ull << MSR_SE) |
--                    (1ull << MSR_DE) |
--                    (1ull << MSR_FE1) |
--                    (1ull << MSR_EP) |
--                    (1ull << MSR_IR) |
--                    (1ull << MSR_DR) |
--                    (1ull << MSR_PMM) |
--                    (1ull << MSR_RI) |
--                    (1ull << MSR_LE);
--    pcc->mmu_model = POWERPC_MMU_32B;
--    pcc->excp_model = POWERPC_EXCP_74xx;
--    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
--    pcc->bfd_mach = bfd_mach_ppc_7400;
--    pcc->flags = POWERPC_FLAG_VRE | POWERPC_FLAG_SE |
--                 POWERPC_FLAG_BE | POWERPC_FLAG_PMM |
--                 POWERPC_FLAG_BUS_CLK;
+-#if defined(CONFIG_USER_ONLY)
+-    target_ulong initval = 1ULL << FSCR_TAR;
+-#else
+-    target_ulong initval = 0;
+-#endif
+-    spr_register_kvm(env, SPR_FSCR, "FSCR",
+-                     SPR_NOACCESS, SPR_NOACCESS,
+-                     &spr_read_generic, &spr_write_generic,
+-                     KVM_REG_PPC_FSCR, initval);
 -}
 -
--static void init_proc_7450(CPUPPCState *env)
+-static void register_power8_pspb_sprs(CPUPPCState *env)
 -{
--    register_non_embedded_sprs(env);
--    register_sdr1_sprs(env);
--    register_74xx_sprs(env);
--    vscr_init(env, 0x00010000);
--    /* Level 3 cache control */
--    register_l3_ctrl(env);
--    /* L3ITCR1 */
--    spr_register(env, SPR_L3ITCR1, "L3ITCR1",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    /* L3ITCR2 */
--    spr_register(env, SPR_L3ITCR2, "L3ITCR2",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    /* L3ITCR3 */
--    spr_register(env, SPR_L3ITCR3, "L3ITCR3",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    /* L3OHCR */
--    spr_register(env, SPR_L3OHCR, "L3OHCR",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--
--    spr_register(env, SPR_UBAMR, "UBAMR",
--                 &spr_read_ureg, SPR_NOACCESS,
--                 &spr_read_ureg, SPR_NOACCESS,
--                 0x00000000);
--    /* LDSTCR */
--    spr_register(env, SPR_LDSTCR, "LDSTCR",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    /* ICTRL */
--    spr_register(env, SPR_ICTRL, "ICTRL",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    /* MSSSR0 */
--    spr_register(env, SPR_MSSSR0, "MSSSR0",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    /* PMC */
--    spr_register(env, SPR_7XX_PMC5, "PMC5",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--
--    spr_register(env, SPR_7XX_UPMC5, "UPMC5",
--                 &spr_read_ureg, SPR_NOACCESS,
--                 &spr_read_ureg, SPR_NOACCESS,
--                 0x00000000);
--
--    spr_register(env, SPR_7XX_PMC6, "PMC6",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--
--    spr_register(env, SPR_7XX_UPMC6, "UPMC6",
--                 &spr_read_ureg, SPR_NOACCESS,
--                 &spr_read_ureg, SPR_NOACCESS,
--                 0x00000000);
--    /* Memory management */
--    register_low_BATs(env);
--    init_excp_7450(env);
--    env->dcache_line_size = 32;
--    env->icache_line_size = 32;
--    /* Allocate hardware IRQ controller */
--    ppc6xx_irq_init(env_archcpu(env));
+-    spr_register_kvm(env, SPR_PSPB, "PSPB",
+-                     SPR_NOACCESS, SPR_NOACCESS,
+-                     &spr_read_generic, &spr_write_generic32,
+-                     KVM_REG_PPC_PSPB, 0);
 -}
 -
--POWERPC_FAMILY(7450)(ObjectClass *oc, const void *data)
+-static void register_power8_dpdes_sprs(CPUPPCState *env)
 -{
--    DeviceClass *dc = DEVICE_CLASS(oc);
--    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
--
--    dc->desc = "PowerPC 7450 (aka G4)";
--    pcc->init_proc = init_proc_7450;
--    pcc->check_pow = check_pow_hid0_74xx;
--    pcc->check_attn = check_attn_none;
--    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
--                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
--                       PPC_FLOAT_FSQRT | PPC_FLOAT_FRSQRTE |
--                       PPC_FLOAT_STFIWX |
--                       PPC_CACHE | PPC_CACHE_ICBI |
--                       PPC_CACHE_DCBA | PPC_CACHE_DCBZ |
--                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
--                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC |
--                       PPC_MEM_TLBIA |
--                       PPC_SEGMENT | PPC_EXTERN |
--                       PPC_ALTIVEC;
--    pcc->msr_mask = (1ull << MSR_VR) |
--                    (1ull << MSR_POW) |
--                    (1ull << MSR_ILE) |
--                    (1ull << MSR_EE) |
--                    (1ull << MSR_PR) |
--                    (1ull << MSR_FP) |
--                    (1ull << MSR_ME) |
--                    (1ull << MSR_FE0) |
--                    (1ull << MSR_SE) |
--                    (1ull << MSR_DE) |
--                    (1ull << MSR_FE1) |
--                    (1ull << MSR_EP) |
--                    (1ull << MSR_IR) |
--                    (1ull << MSR_DR) |
--                    (1ull << MSR_PMM) |
--                    (1ull << MSR_RI) |
--                    (1ull << MSR_LE);
--    pcc->mmu_model = POWERPC_MMU_32B;
--    pcc->excp_model = POWERPC_EXCP_74xx;
--    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
--    pcc->bfd_mach = bfd_mach_ppc_7400;
--    pcc->flags = POWERPC_FLAG_VRE | POWERPC_FLAG_SE |
--                 POWERPC_FLAG_BE | POWERPC_FLAG_PMM |
--                 POWERPC_FLAG_BUS_CLK;
+-#if !defined(CONFIG_USER_ONLY)
+-    /* Directed Privileged Door-bell Exception State, used for IPI */
+-    spr_register_kvm_hv(env, SPR_DPDES, "DPDES",
+-                        SPR_NOACCESS, SPR_NOACCESS,
+-                        &spr_read_dpdes, SPR_NOACCESS,
+-                        &spr_read_dpdes, &spr_write_dpdes,
+-                        KVM_REG_PPC_DPDES, 0x00000000);
+-#endif
 -}
 -
--static void init_proc_7445(CPUPPCState *env)
+-static void register_power8_ic_sprs(CPUPPCState *env)
 -{
--    register_non_embedded_sprs(env);
--    register_sdr1_sprs(env);
--    register_74xx_sprs(env);
--    vscr_init(env, 0x00010000);
--    /* LDSTCR */
--    spr_register(env, SPR_LDSTCR, "LDSTCR",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    /* ICTRL */
--    spr_register(env, SPR_ICTRL, "ICTRL",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    /* MSSSR0 */
--    spr_register(env, SPR_MSSSR0, "MSSSR0",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    /* PMC */
--    spr_register(env, SPR_7XX_PMC5, "PMC5",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--
--    spr_register(env, SPR_7XX_UPMC5, "UPMC5",
--                 &spr_read_ureg, SPR_NOACCESS,
--                 &spr_read_ureg, SPR_NOACCESS,
--                 0x00000000);
--
--    spr_register(env, SPR_7XX_PMC6, "PMC6",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--
--    spr_register(env, SPR_7XX_UPMC6, "UPMC6",
--                 &spr_read_ureg, SPR_NOACCESS,
--                 &spr_read_ureg, SPR_NOACCESS,
--                 0x00000000);
--    /* SPRGs */
--    spr_register(env, SPR_SPRG4, "SPRG4",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    spr_register(env, SPR_USPRG4, "USPRG4",
--                 &spr_read_ureg, SPR_NOACCESS,
--                 &spr_read_ureg, SPR_NOACCESS,
--                 0x00000000);
--    spr_register(env, SPR_SPRG5, "SPRG5",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    spr_register(env, SPR_USPRG5, "USPRG5",
--                 &spr_read_ureg, SPR_NOACCESS,
--                 &spr_read_ureg, SPR_NOACCESS,
--                 0x00000000);
--    spr_register(env, SPR_SPRG6, "SPRG6",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    spr_register(env, SPR_USPRG6, "USPRG6",
--                 &spr_read_ureg, SPR_NOACCESS,
--                 &spr_read_ureg, SPR_NOACCESS,
--                 0x00000000);
--    spr_register(env, SPR_SPRG7, "SPRG7",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    spr_register(env, SPR_USPRG7, "USPRG7",
--                 &spr_read_ureg, SPR_NOACCESS,
--                 &spr_read_ureg, SPR_NOACCESS,
--                 0x00000000);
--    /* Memory management */
--    register_low_BATs(env);
--    register_high_BATs(env);
--    init_excp_7450(env);
--    env->dcache_line_size = 32;
--    env->icache_line_size = 32;
--    /* Allocate hardware IRQ controller */
--    ppc6xx_irq_init(env_archcpu(env));
+-#if !defined(CONFIG_USER_ONLY)
+-    spr_register_hv(env, SPR_IC, "IC",
+-                    SPR_NOACCESS, SPR_NOACCESS,
+-                    &spr_read_generic, SPR_NOACCESS,
+-                    &spr_read_generic, &spr_write_generic,
+-                    0);
+-#endif
 -}
 -
--POWERPC_FAMILY(7445)(ObjectClass *oc, const void *data)
+-/* SPRs specific to IBM POWER CPUs */
+-static void register_power_common_book4_sprs(CPUPPCState *env)
 -{
--    DeviceClass *dc = DEVICE_CLASS(oc);
--    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
--
--    dc->desc = "PowerPC 7445 (aka G4)";
--    pcc->init_proc = init_proc_7445;
--    pcc->check_pow = check_pow_hid0_74xx;
--    pcc->check_attn = check_attn_none;
--    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
--                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
--                       PPC_FLOAT_FSQRT | PPC_FLOAT_FRSQRTE |
--                       PPC_FLOAT_STFIWX |
--                       PPC_CACHE | PPC_CACHE_ICBI |
--                       PPC_CACHE_DCBA | PPC_CACHE_DCBZ |
--                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
--                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC |
--                       PPC_MEM_TLBIA |
--                       PPC_SEGMENT | PPC_EXTERN |
--                       PPC_ALTIVEC;
--    pcc->msr_mask = (1ull << MSR_VR) |
--                    (1ull << MSR_POW) |
--                    (1ull << MSR_ILE) |
--                    (1ull << MSR_EE) |
--                    (1ull << MSR_PR) |
--                    (1ull << MSR_FP) |
--                    (1ull << MSR_ME) |
--                    (1ull << MSR_FE0) |
--                    (1ull << MSR_SE) |
--                    (1ull << MSR_DE) |
--                    (1ull << MSR_FE1) |
--                    (1ull << MSR_EP) |
--                    (1ull << MSR_IR) |
--                    (1ull << MSR_DR) |
--                    (1ull << MSR_PMM) |
--                    (1ull << MSR_RI) |
--                    (1ull << MSR_LE);
--    pcc->mmu_model = POWERPC_MMU_32B;
--    pcc->excp_model = POWERPC_EXCP_74xx;
--    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
--    pcc->bfd_mach = bfd_mach_ppc_7400;
--    pcc->flags = POWERPC_FLAG_VRE | POWERPC_FLAG_SE |
--                 POWERPC_FLAG_BE | POWERPC_FLAG_PMM |
--                 POWERPC_FLAG_BUS_CLK;
+-#if !defined(CONFIG_USER_ONLY)
+-    spr_register_hv(env, SPR_HID0, "HID0",
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 &spr_read_generic, &spr_core_write_generic,
+-                 0x00000000);
+-    spr_register_hv(env, SPR_TSCR, "TSCR",
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 &spr_read_generic, &spr_core_write_generic32,
+-                 0x00000000);
+-    spr_register_hv(env, SPR_HMER, "HMER",
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 &spr_read_generic, &spr_write_hmer,
+-                 0x00000000);
+-    spr_register_hv(env, SPR_HMEER, "HMEER",
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 &spr_read_generic, &spr_core_write_generic,
+-                 0x00000000);
+-    spr_register_hv(env, SPR_TFMR, "TFMR",
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 &spr_read_tfmr, &spr_write_tfmr,
+-                 0x00000000);
+-    spr_register_hv(env, SPR_TRIG1, "TRIG1",
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 &spr_access_nop, &spr_write_generic,
+-                 &spr_access_nop, &spr_write_generic,
+-                 0x00000000);
+-    spr_register_hv(env, SPR_TRIG2, "TRIG2",
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 &spr_access_nop, &spr_write_generic,
+-                 &spr_access_nop, &spr_write_generic,
+-                 0x00000000);
+-    spr_register_hv(env, SPR_LDBAR, "LDBAR",
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 &spr_read_generic, &spr_core_lpar_write_generic,
+-                 0x00000000);
+-    spr_register_hv(env, SPR_POWER_TTR, "TTR",
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 SPR_NOACCESS, SPR_NOACCESS,
+-                 &spr_read_generic, &spr_core_write_generic,
+-                 0x00000000);
+-#endif
 -}
 -
--static void init_proc_7455(CPUPPCState *env)
+-static void register_power9_book4_sprs(CPUPPCState *env)
 -{
--    register_non_embedded_sprs(env);
--    register_sdr1_sprs(env);
--    register_74xx_sprs(env);
--    vscr_init(env, 0x00010000);
--    /* Level 3 cache control */
--    register_l3_ctrl(env);
--    /* LDSTCR */
--    spr_register(env, SPR_LDSTCR, "LDSTCR",
+-    /* Add a number of P9 book4 registers */
+-    register_power_common_book4_sprs(env);
+-#if !defined(CONFIG_USER_ONLY)
+-    spr_register_kvm(env, SPR_WORT, "WORT",
+-                     SPR_NOACCESS, SPR_NOACCESS,
+-                     &spr_read_generic, &spr_write_generic,
+-                     KVM_REG_PPC_WORT, 0);
+-    spr_register_hv(env, SPR_RWMR, "RWMR",
 -                 SPR_NOACCESS, SPR_NOACCESS,
 -                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    /* ICTRL */
--    spr_register(env, SPR_ICTRL, "ICTRL",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    /* MSSSR0 */
--    spr_register(env, SPR_MSSSR0, "MSSSR0",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    /* PMC */
--    spr_register(env, SPR_7XX_PMC5, "PMC5",
--                 SPR_NOACCESS, SPR_NOACCESS,
 -                 &spr_read_generic, &spr_write_generic,
 -                 0x00000000);
 -
--    spr_register(env, SPR_7XX_UPMC5, "UPMC5",
--                 &spr_read_ureg, SPR_NOACCESS,
--                 &spr_read_ureg, SPR_NOACCESS,
--                 0x00000000);
--
--    spr_register(env, SPR_7XX_PMC6, "PMC6",
+-    /* SPRC/SPRD exist in earlier CPUs but only tested on POWER9/10 */
+-    spr_register_hv(env, SPR_POWER_SPRC, "SPRC",
 -                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--
--    spr_register(env, SPR_7XX_UPMC6, "UPMC6",
--                 &spr_read_ureg, SPR_NOACCESS,
--                 &spr_read_ureg, SPR_NOACCESS,
--                 0x00000000);
--    /* SPRGs */
--    spr_register(env, SPR_SPRG4, "SPRG4",
 -                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
+-                 &spr_read_generic, &spr_write_sprc,
 -                 0x00000000);
--    spr_register(env, SPR_USPRG4, "USPRG4",
--                 &spr_read_ureg, SPR_NOACCESS,
--                 &spr_read_ureg, SPR_NOACCESS,
--                 0x00000000);
--    spr_register(env, SPR_SPRG5, "SPRG5",
+-    spr_register_hv(env, SPR_POWER_SPRD, "SPRD",
 -                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    spr_register(env, SPR_USPRG5, "USPRG5",
--                 &spr_read_ureg, SPR_NOACCESS,
--                 &spr_read_ureg, SPR_NOACCESS,
--                 0x00000000);
--    spr_register(env, SPR_SPRG6, "SPRG6",
 -                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
+-                 &spr_read_sprd, &spr_write_sprd,
 -                 0x00000000);
--    spr_register(env, SPR_USPRG6, "USPRG6",
--                 &spr_read_ureg, SPR_NOACCESS,
--                 &spr_read_ureg, SPR_NOACCESS,
--                 0x00000000);
--    spr_register(env, SPR_SPRG7, "SPRG7",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    spr_register(env, SPR_USPRG7, "USPRG7",
--                 &spr_read_ureg, SPR_NOACCESS,
--                 &spr_read_ureg, SPR_NOACCESS,
--                 0x00000000);
--    /* Memory management */
--    register_low_BATs(env);
--    register_high_BATs(env);
--    init_excp_7450(env);
--    env->dcache_line_size = 32;
--    env->icache_line_size = 32;
--    /* Allocate hardware IRQ controller */
--    ppc6xx_irq_init(env_archcpu(env));
+-#endif
 -}
 -
--POWERPC_FAMILY(7455)(ObjectClass *oc, const void *data)
+-static void register_power8_book4_sprs(CPUPPCState *env)
 -{
--    DeviceClass *dc = DEVICE_CLASS(oc);
--    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
--
--    dc->desc = "PowerPC 7455 (aka G4)";
--    pcc->init_proc = init_proc_7455;
--    pcc->check_pow = check_pow_hid0_74xx;
--    pcc->check_attn = check_attn_none;
--    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
--                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
--                       PPC_FLOAT_FSQRT | PPC_FLOAT_FRSQRTE |
--                       PPC_FLOAT_STFIWX |
--                       PPC_CACHE | PPC_CACHE_ICBI |
--                       PPC_CACHE_DCBA | PPC_CACHE_DCBZ |
--                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
--                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC |
--                       PPC_MEM_TLBIA |
--                       PPC_SEGMENT | PPC_EXTERN |
--                       PPC_ALTIVEC;
--    pcc->msr_mask = (1ull << MSR_VR) |
--                    (1ull << MSR_POW) |
--                    (1ull << MSR_ILE) |
--                    (1ull << MSR_EE) |
--                    (1ull << MSR_PR) |
--                    (1ull << MSR_FP) |
--                    (1ull << MSR_ME) |
--                    (1ull << MSR_FE0) |
--                    (1ull << MSR_SE) |
--                    (1ull << MSR_DE) |
--                    (1ull << MSR_FE1) |
--                    (1ull << MSR_EP) |
--                    (1ull << MSR_IR) |
--                    (1ull << MSR_DR) |
--                    (1ull << MSR_PMM) |
--                    (1ull << MSR_RI) |
--                    (1ull << MSR_LE);
--    pcc->mmu_model = POWERPC_MMU_32B;
--    pcc->excp_model = POWERPC_EXCP_74xx;
--    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
--    pcc->bfd_mach = bfd_mach_ppc_7400;
--    pcc->flags = POWERPC_FLAG_VRE | POWERPC_FLAG_SE |
--                 POWERPC_FLAG_BE | POWERPC_FLAG_PMM |
--                 POWERPC_FLAG_BUS_CLK;
+-    /* Add a number of P8 book4 registers */
+-    register_power_common_book4_sprs(env);
+-#if !defined(CONFIG_USER_ONLY)
+-    spr_register_kvm(env, SPR_ACOP, "ACOP",
+-                     SPR_NOACCESS, SPR_NOACCESS,
+-                     &spr_read_generic, &spr_write_generic,
+-                     KVM_REG_PPC_ACOP, 0);
+-    /* PID is only in BookE in ISA v2.07 */
+-    spr_register_kvm(env, SPR_BOOKS_PID, "PIDR",
+-                     SPR_NOACCESS, SPR_NOACCESS,
+-                     &spr_read_generic, &spr_write_pidr,
+-                     KVM_REG_PPC_PID, 0);
+-    spr_register_kvm(env, SPR_WORT, "WORT",
+-                     SPR_NOACCESS, SPR_NOACCESS,
+-                     &spr_read_generic, &spr_write_generic,
+-                     KVM_REG_PPC_WORT, 0);
+-#endif
 -}
 -
--static void init_proc_7457(CPUPPCState *env)
+-static void register_power7_book4_sprs(CPUPPCState *env)
 -{
--    register_non_embedded_sprs(env);
--    register_sdr1_sprs(env);
--    register_74xx_sprs(env);
--    vscr_init(env, 0x00010000);
--    /* Level 3 cache control */
--    register_l3_ctrl(env);
--    /* L3ITCR1 */
--    spr_register(env, SPR_L3ITCR1, "L3ITCR1",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    /* L3ITCR2 */
--    spr_register(env, SPR_L3ITCR2, "L3ITCR2",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    /* L3ITCR3 */
--    spr_register(env, SPR_L3ITCR3, "L3ITCR3",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    /* L3OHCR */
--    spr_register(env, SPR_L3OHCR, "L3OHCR",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    /* LDSTCR */
--    spr_register(env, SPR_LDSTCR, "LDSTCR",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    /* ICTRL */
--    spr_register(env, SPR_ICTRL, "ICTRL",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    /* MSSSR0 */
--    spr_register(env, SPR_MSSSR0, "MSSSR0",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    /* PMC */
--    spr_register(env, SPR_7XX_PMC5, "PMC5",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--
--    spr_register(env, SPR_7XX_UPMC5, "UPMC5",
--                 &spr_read_ureg, SPR_NOACCESS,
--                 &spr_read_ureg, SPR_NOACCESS,
--                 0x00000000);
--
--    spr_register(env, SPR_7XX_PMC6, "PMC6",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--
--    spr_register(env, SPR_7XX_UPMC6, "UPMC6",
--                 &spr_read_ureg, SPR_NOACCESS,
--                 &spr_read_ureg, SPR_NOACCESS,
--                 0x00000000);
--    /* SPRGs */
--    spr_register(env, SPR_SPRG4, "SPRG4",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    spr_register(env, SPR_USPRG4, "USPRG4",
--                 &spr_read_ureg, SPR_NOACCESS,
--                 &spr_read_ureg, SPR_NOACCESS,
--                 0x00000000);
--    spr_register(env, SPR_SPRG5, "SPRG5",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    spr_register(env, SPR_USPRG5, "USPRG5",
--                 &spr_read_ureg, SPR_NOACCESS,
--                 &spr_read_ureg, SPR_NOACCESS,
--                 0x00000000);
--    spr_register(env, SPR_SPRG6, "SPRG6",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    spr_register(env, SPR_USPRG6, "USPRG6",
--                 &spr_read_ureg, SPR_NOACCESS,
--                 &spr_read_ureg, SPR_NOACCESS,
--                 0x00000000);
--    spr_register(env, SPR_SPRG7, "SPRG7",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    spr_register(env, SPR_USPRG7, "USPRG7",
--                 &spr_read_ureg, SPR_NOACCESS,
--                 &spr_read_ureg, SPR_NOACCESS,
--                 0x00000000);
--    /* Memory management */
--    register_low_BATs(env);
--    register_high_BATs(env);
--    init_excp_7450(env);
--    env->dcache_line_size = 32;
--    env->icache_line_size = 32;
--    /* Allocate hardware IRQ controller */
--    ppc6xx_irq_init(env_archcpu(env));
+-    /* Add a number of P7 book4 registers */
+-#if !defined(CONFIG_USER_ONLY)
+-    register_power_common_book4_sprs(env);
+-    spr_register_kvm(env, SPR_ACOP, "ACOP",
+-                     SPR_NOACCESS, SPR_NOACCESS,
+-                     &spr_read_generic, &spr_write_generic,
+-                     KVM_REG_PPC_ACOP, 0);
+-    /* PID is only in BookE in ISA v2.06 */
+-    spr_register_kvm(env, SPR_BOOKS_PID, "PIDR",
+-                     SPR_NOACCESS, SPR_NOACCESS,
+-                     &spr_read_generic, &spr_write_generic32,
+-                     KVM_REG_PPC_PID, 0);
+-#endif
 -}
 -
--POWERPC_FAMILY(7457)(ObjectClass *oc, const void *data)
+-static void register_power8_rpr_sprs(CPUPPCState *env)
 -{
--    DeviceClass *dc = DEVICE_CLASS(oc);
--    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
--
--    dc->desc = "PowerPC 7457 (aka G4)";
--    pcc->init_proc = init_proc_7457;
--    pcc->check_pow = check_pow_hid0_74xx;
--    pcc->check_attn = check_attn_none;
--    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
--                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
--                       PPC_FLOAT_FSQRT | PPC_FLOAT_FRSQRTE |
--                       PPC_FLOAT_STFIWX |
--                       PPC_CACHE | PPC_CACHE_ICBI |
--                       PPC_CACHE_DCBA | PPC_CACHE_DCBZ |
--                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
--                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC |
--                       PPC_MEM_TLBIA |
--                       PPC_SEGMENT | PPC_EXTERN |
--                       PPC_ALTIVEC;
--    pcc->msr_mask = (1ull << MSR_VR) |
--                    (1ull << MSR_POW) |
--                    (1ull << MSR_ILE) |
--                    (1ull << MSR_EE) |
--                    (1ull << MSR_PR) |
--                    (1ull << MSR_FP) |
--                    (1ull << MSR_ME) |
--                    (1ull << MSR_FE0) |
--                    (1ull << MSR_SE) |
--                    (1ull << MSR_DE) |
--                    (1ull << MSR_FE1) |
--                    (1ull << MSR_EP) |
--                    (1ull << MSR_IR) |
--                    (1ull << MSR_DR) |
--                    (1ull << MSR_PMM) |
--                    (1ull << MSR_RI) |
--                    (1ull << MSR_LE);
--    pcc->mmu_model = POWERPC_MMU_32B;
--    pcc->excp_model = POWERPC_EXCP_74xx;
--    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
--    pcc->bfd_mach = bfd_mach_ppc_7400;
--    pcc->flags = POWERPC_FLAG_VRE | POWERPC_FLAG_SE |
--                 POWERPC_FLAG_BE | POWERPC_FLAG_PMM |
--                 POWERPC_FLAG_BUS_CLK;
+-#if !defined(CONFIG_USER_ONLY)
+-    spr_register_hv(env, SPR_RPR, "RPR",
+-                    SPR_NOACCESS, SPR_NOACCESS,
+-                    SPR_NOACCESS, SPR_NOACCESS,
+-                    &spr_read_generic, &spr_core_write_generic,
+-                    0x00000103070F1F3F);
+-#endif
 -}
 -
--static void init_proc_e600(CPUPPCState *env)
+-static void register_power9_mmu_sprs(CPUPPCState *env)
 -{
--    register_non_embedded_sprs(env);
--    register_sdr1_sprs(env);
--    register_74xx_sprs(env);
--    vscr_init(env, 0x00010000);
--
--    spr_register(env, SPR_UBAMR, "UBAMR",
--                 &spr_read_ureg, SPR_NOACCESS,
--                 &spr_read_ureg, SPR_NOACCESS,
--                 0x00000000);
--
--    spr_register(env, SPR_LDSTCR, "LDSTCR",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--
--    spr_register(env, SPR_ICTRL, "ICTRL",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--
--    spr_register(env, SPR_MSSSR0, "MSSSR0",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--
--    spr_register(env, SPR_7XX_PMC5, "PMC5",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--
--    spr_register(env, SPR_7XX_UPMC5, "UPMC5",
--                 &spr_read_ureg, SPR_NOACCESS,
--                 &spr_read_ureg, SPR_NOACCESS,
--                 0x00000000);
--
--    spr_register(env, SPR_7XX_PMC6, "PMC6",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--
--    spr_register(env, SPR_7XX_UPMC6, "UPMC6",
--                 &spr_read_ureg, SPR_NOACCESS,
--                 &spr_read_ureg, SPR_NOACCESS,
--                 0x00000000);
--    /* SPRGs */
--    spr_register(env, SPR_SPRG4, "SPRG4",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    spr_register(env, SPR_USPRG4, "USPRG4",
--                 &spr_read_ureg, SPR_NOACCESS,
--                 &spr_read_ureg, SPR_NOACCESS,
--                 0x00000000);
--    spr_register(env, SPR_SPRG5, "SPRG5",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    spr_register(env, SPR_USPRG5, "USPRG5",
--                 &spr_read_ureg, SPR_NOACCESS,
--                 &spr_read_ureg, SPR_NOACCESS,
--                 0x00000000);
--    spr_register(env, SPR_SPRG6, "SPRG6",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    spr_register(env, SPR_USPRG6, "USPRG6",
--                 &spr_read_ureg, SPR_NOACCESS,
--                 &spr_read_ureg, SPR_NOACCESS,
--                 0x00000000);
--    spr_register(env, SPR_SPRG7, "SPRG7",
--                 SPR_NOACCESS, SPR_NOACCESS,
--                 &spr_read_generic, &spr_write_generic,
--                 0x00000000);
--    spr_register(env, SPR_USPRG7, "USPRG7",
--                 &spr_read_ureg, SPR_NOACCESS,
--                 &spr_read_ureg, SPR_NOACCESS,
--                 0x00000000);
--    /* Memory management */
--    register_low_BATs(env);
--    register_high_BATs(env);
--    init_excp_7450(env);
--    env->dcache_line_size = 32;
--    env->icache_line_size = 32;
--    /* Allocate hardware IRQ controller */
--    ppc6xx_irq_init(env_archcpu(env));
+-#if !defined(CONFIG_USER_ONLY)
+-    /* Partition Table Control */
+-    spr_register_kvm_hv(env, SPR_PTCR, "PTCR",
+-                        SPR_NOACCESS, SPR_NOACCESS,
+-                        SPR_NOACCESS, SPR_NOACCESS,
+-                        &spr_read_generic, &spr_write_ptcr,
+-                        KVM_REG_PPC_PTCR, 0x00000000);
+-    /* Address Segment Descriptor Register */
+-    spr_register_hv(env, SPR_ASDR, "ASDR",
+-                    SPR_NOACCESS, SPR_NOACCESS,
+-                    SPR_NOACCESS, SPR_NOACCESS,
+-                    &spr_read_generic, &spr_write_generic,
+-                    0x0000000000000000);
+-    /* PID is part of the BookS ISA from v3.0 */
+-    spr_register_kvm(env, SPR_BOOKS_PID, "PIDR",
+-                     SPR_NOACCESS, SPR_NOACCESS,
+-                     &spr_read_generic, &spr_write_pidr,
+-                     KVM_REG_PPC_PID, 0);
+-#endif
 -}
 -
--POWERPC_FAMILY(e600)(ObjectClass *oc, const void *data)
+-static void register_power10_hash_sprs(CPUPPCState *env)
 -{
--    DeviceClass *dc = DEVICE_CLASS(oc);
--    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
--
--    dc->desc = "PowerPC e600";
--    pcc->init_proc = init_proc_e600;
--    pcc->check_pow = check_pow_hid0_74xx;
--    pcc->check_attn = check_attn_none;
--    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
--                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
--                       PPC_FLOAT_FSQRT | PPC_FLOAT_FRSQRTE |
--                       PPC_FLOAT_STFIWX |
--                       PPC_CACHE | PPC_CACHE_ICBI |
--                       PPC_CACHE_DCBA | PPC_CACHE_DCBZ |
--                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
--                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC |
--                       PPC_MEM_TLBIA |
--                       PPC_SEGMENT | PPC_EXTERN |
--                       PPC_ALTIVEC;
--    pcc->insns_flags2 = PPC_NONE;
--    pcc->msr_mask = (1ull << MSR_VR) |
--                    (1ull << MSR_POW) |
--                    (1ull << MSR_ILE) |
--                    (1ull << MSR_EE) |
--                    (1ull << MSR_PR) |
--                    (1ull << MSR_FP) |
--                    (1ull << MSR_ME) |
--                    (1ull << MSR_FE0) |
--                    (1ull << MSR_SE) |
--                    (1ull << MSR_DE) |
--                    (1ull << MSR_FE1) |
--                    (1ull << MSR_EP) |
--                    (1ull << MSR_IR) |
--                    (1ull << MSR_DR) |
--                    (1ull << MSR_PMM) |
--                    (1ull << MSR_RI) |
--                    (1ull << MSR_LE);
--    pcc->mmu_model = POWERPC_MMU_32B;
--    pcc->excp_model = POWERPC_EXCP_74xx;
--    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
--    pcc->bfd_mach = bfd_mach_ppc_7400;
--    pcc->flags = POWERPC_FLAG_VRE | POWERPC_FLAG_SE |
--                 POWERPC_FLAG_BE | POWERPC_FLAG_PMM |
--                 POWERPC_FLAG_BUS_CLK;
+-    /*
+-     * it's the OS responsibility to generate a random value for the registers
+-     * in each process' context. So, initialize it with 0 here.
+-     */
+-    uint64_t hashkeyr_initial_value = 0, hashpkeyr_initial_value = 0;
+-#if defined(CONFIG_USER_ONLY)
+-    /* in linux-user, setup the hash register with a random value */
+-    GRand *rand = g_rand_new();
+-    hashkeyr_initial_value =
+-        ((uint64_t)g_rand_int(rand) << 32) | (uint64_t)g_rand_int(rand);
+-    hashpkeyr_initial_value =
+-        ((uint64_t)g_rand_int(rand) << 32) | (uint64_t)g_rand_int(rand);
+-    g_rand_free(rand);
+-#endif
+-    spr_register_kvm(env, SPR_HASHKEYR, "HASHKEYR",
+-            SPR_NOACCESS, SPR_NOACCESS,
+-            &spr_read_generic, &spr_write_generic,
+-            KVM_REG_PPC_HASHKEYR, hashkeyr_initial_value);
+-    spr_register_kvm_hv(env, SPR_HASHPKEYR, "HASHPKEYR",
+-            SPR_NOACCESS, SPR_NOACCESS,
+-            SPR_NOACCESS, SPR_NOACCESS,
+-            &spr_read_generic, &spr_write_generic,
+-            KVM_REG_PPC_HASHPKEYR, hashpkeyr_initial_value);
 -}
 -
- #if defined(TARGET_PPC64)
- static int check_pow_970(CPUPPCState *env)
+-static void register_power10_dexcr_sprs(CPUPPCState *env)
+-{
+-    spr_register_kvm(env, SPR_DEXCR, "DEXCR",
+-            SPR_NOACCESS, SPR_NOACCESS,
+-            &spr_read_generic, &spr_write_generic, KVM_REG_PPC_DEXCR,
+-            0);
+-
+-    spr_register(env, SPR_UDEXCR, "UDEXCR",
+-            &spr_read_dexcr_ureg, SPR_NOACCESS,
+-            &spr_read_dexcr_ureg, SPR_NOACCESS,
+-            0);
+-
+-    spr_register_hv(env, SPR_HDEXCR, "HDEXCR",
+-            SPR_NOACCESS, SPR_NOACCESS,
+-            SPR_NOACCESS, SPR_NOACCESS,
+-            &spr_read_generic, &spr_write_generic,
+-            0);
+-
+-    spr_register(env, SPR_UHDEXCR, "UHDEXCR",
+-            &spr_read_dexcr_ureg, SPR_NOACCESS,
+-            &spr_read_dexcr_ureg, SPR_NOACCESS,
+-            0);
+-}
+-
+-/*
+- * Initialize PMU counter overflow timers for Power8 and
+- * newer Power chips when using TCG.
+- */
+-static void init_tcg_pmu_power8(CPUPPCState *env)
+-{
+-    /* Init PMU overflow timers */
+-    if (tcg_enabled()) {
+-        cpu_ppc_pmu_init(env);
+-    }
+-}
+-
+ static void init_proc_book3s_common(CPUPPCState *env)
  {
-diff --git a/target/ppc/cpu_init.h b/target/ppc/cpu_init.h
-index 4ba559d8af..fb54a47145 100644
---- a/target/ppc/cpu_init.h
-+++ b/target/ppc/cpu_init.h
-@@ -1,6 +1,8 @@
- #ifndef TARGET_PPC_CPU_INIT_H
- #define TARGET_PPC_CPU_INIT_H
- 
-+#include "cpu.h"
-+
- #define PPC_INSNS_FLAGS_POWER9                                       \
-     (PPC_INSNS_BASE | PPC_ISEL | PPC_STRING | PPC_MFTB |             \
-      PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |                   \
-@@ -87,4 +89,7 @@
-     (POWERPC_FLAGS_POWER_COMMON | POWERPC_FLAG_BHRB)
- #define POWERPC_FLAGS_POWER11 POWERPC_FLAGS_POWER10
- 
-+void vscr_init(CPUPPCState *env, uint32_t val);
-+int check_pow_hid0(CPUPPCState *env);
-+
- #endif /* TARGET_PPC_CPU_INIT_H */
-diff --git a/target/ppc/cpu_proc_book3s32.c b/target/ppc/cpu_proc_book3s32.c
+     register_non_embedded_sprs(env);
+diff --git a/target/ppc/cpu_spr_book3s64.c b/target/ppc/cpu_spr_book3s64.c
 new file mode 100644
-index 0000000000..b3f4adf008
+index 0000000000..ca57380f07
 --- /dev/null
-+++ b/target/ppc/cpu_proc_book3s32.c
-@@ -0,0 +1,1939 @@
++++ b/target/ppc/cpu_spr_book3s64.c
+@@ -0,0 +1,943 @@
 +/*
-+ * PowerPC CPU initialization: classic 32-bit Book3S CPU models
++ * PowerPC CPU initialization: Book3S 64-bit SPR registration
 + *
 + *  Copyright (c) 2003-2007 Jocelyn Mayer
 + *  Copyright 2011 Freescale Semiconductor, Inc.
@@ -2161,1933 +1122,1021 @@ index 0000000000..b3f4adf008
 +
 +#include "qemu/osdep.h"
 +#include "cpu.h"
++#include "internal.h"
++#include "system/tcg.h"
 +#include "spr_common.h"
-+#include "cpu_init_excp.h"
-+#include "cpu_spr_book3s32.h"
-+#include "hw/ppc/ppc.h"
-+#include "cpu_init.h"
++#include "cpu_spr_book3s64.h"
++#include "power8-pmu.h"
++#ifndef CONFIG_USER_ONLY
++#include "kvm_ppc.h"
++#endif
 +
-+static int check_pow_hid0_74xx(CPUPPCState *env)
++#if defined(TARGET_PPC64)
++
++#if defined(CONFIG_USER_ONLY)
++#define POWERPC970_HID5_INIT 0x00000080
++#else
++#define POWERPC970_HID5_INIT 0x00000000
++#endif
++
++void register_amr_sprs(CPUPPCState *env)
 +{
-+    if (env->spr[SPR_HID0] & 0x00600000) {
-+        return 1;
++#ifndef CONFIG_USER_ONLY
++    /*
++     * Virtual Page Class Key protection
++     *
++     * The AMR is accessible either via SPR 13 or SPR 29.  13 is
++     * userspace accessible, 29 is privileged.  So we only need to set
++     * the kvm ONE_REG id on one of them, we use 29
++     */
++    spr_register(env, SPR_UAMR, "UAMR",
++                 &spr_read_generic, &spr_write_amr,
++                 &spr_read_generic, &spr_write_amr,
++                 0);
++    spr_register_kvm_hv(env, SPR_AMR, "AMR",
++                     SPR_NOACCESS, SPR_NOACCESS,
++                     &spr_read_generic, &spr_write_amr,
++                     &spr_read_generic, &spr_write_generic,
++                     KVM_REG_PPC_AMR, 0);
++    spr_register_kvm_hv(env, SPR_UAMOR, "UAMOR",
++                     SPR_NOACCESS, SPR_NOACCESS,
++                     &spr_read_generic, &spr_write_uamor,
++                     &spr_read_generic, &spr_write_generic,
++                     KVM_REG_PPC_UAMOR, 0);
++    spr_register_hv(env, SPR_AMOR, "AMOR",
++                    SPR_NOACCESS, SPR_NOACCESS,
++                    SPR_NOACCESS, SPR_NOACCESS,
++                    &spr_read_generic, &spr_core_lpar_write_generic,
++                    0);
++#endif /* !CONFIG_USER_ONLY */
++}
++
++void register_iamr_sprs(CPUPPCState *env)
++{
++#ifndef CONFIG_USER_ONLY
++    spr_register_kvm_hv(env, SPR_IAMR, "IAMR",
++                        SPR_NOACCESS, SPR_NOACCESS,
++                        &spr_read_generic, &spr_write_iamr,
++                        &spr_read_generic, &spr_write_generic,
++                        KVM_REG_PPC_IAMR, 0);
++#endif /* !CONFIG_USER_ONLY */
++}
++
++void register_970_hid_sprs(CPUPPCState *env)
++{
++    /* Hardware implementation registers */
++    spr_register(env, SPR_HID0, "HID0",
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 &spr_read_generic, &spr_write_clear,
++                 0x60000000);
++    spr_register(env, SPR_HID1, "HID1",
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 &spr_read_generic, &spr_write_generic,
++                 0x00000000);
++    spr_register(env, SPR_970_HID5, "HID5",
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 &spr_read_generic, &spr_write_generic,
++                 POWERPC970_HID5_INIT);
++}
++
++void register_970_hior_sprs(CPUPPCState *env)
++{
++    spr_register(env, SPR_HIOR, "HIOR",
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 &spr_read_hior, &spr_write_hior,
++                 0x00000000);
++}
++
++void register_book3s_ctrl_sprs(CPUPPCState *env)
++{
++    spr_register(env, SPR_CTRL, "CTRL",
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 SPR_NOACCESS, &spr_write_CTRL,
++                 0x00000000);
++    spr_register(env, SPR_UCTRL, "UCTRL",
++                 &spr_read_ureg, SPR_NOACCESS,
++                 &spr_read_ureg, SPR_NOACCESS,
++                 0x00000000);
++}
++
++void register_book3s_altivec_sprs(CPUPPCState *env)
++{
++    if (!(env->insns_flags & PPC_ALTIVEC)) {
++        return;
 +    }
 +
-+    return 0;
++    spr_register_kvm(env, SPR_VRSAVE, "VRSAVE",
++                     &spr_read_generic, &spr_write_generic32,
++                     &spr_read_generic, &spr_write_generic32,
++                     KVM_REG_PPC_VRSAVE, 0x00000000);
++
 +}
 +
-+/* Freescale 82xx cores (aka PowerQUICC-II)                                  */
-+
-+static void init_proc_G2(CPUPPCState *env)
++void register_book3s_dbg_sprs(CPUPPCState *env)
 +{
-+    register_non_embedded_sprs(env);
-+    register_sdr1_sprs(env);
-+    register_G2_sprs(env);
-+
-+    /* Memory management */
-+    register_low_BATs(env);
-+    register_high_BATs(env);
-+    register_6xx_7xx_soft_tlb(env, 64, 2);
-+    init_excp_G2(env);
-+    env->dcache_line_size = 32;
-+    env->icache_line_size = 32;
-+    /* Allocate hardware IRQ controller */
-+    ppc6xx_irq_init(env_archcpu(env));
-+}
-+
-+POWERPC_FAMILY(G2)(ObjectClass *oc, const void *data)
-+{
-+    DeviceClass *dc = DEVICE_CLASS(oc);
-+    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
-+
-+    dc->desc = "PowerPC G2";
-+    pcc->init_proc = init_proc_G2;
-+    pcc->check_pow = check_pow_hid0;
-+    pcc->check_attn = check_attn_none;
-+    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
-+                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
-+                       PPC_FLOAT_STFIWX |
-+                       PPC_CACHE | PPC_CACHE_ICBI | PPC_CACHE_DCBZ |
-+                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
-+                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC | PPC_6xx_TLB |
-+                       PPC_SEGMENT | PPC_EXTERN;
-+    pcc->msr_mask = (1ull << MSR_POW) |
-+                    (1ull << MSR_TGPR) |
-+                    (1ull << MSR_EE) |
-+                    (1ull << MSR_PR) |
-+                    (1ull << MSR_FP) |
-+                    (1ull << MSR_ME) |
-+                    (1ull << MSR_FE0) |
-+                    (1ull << MSR_SE) |
-+                    (1ull << MSR_DE) |
-+                    (1ull << MSR_FE1) |
-+                    (1ull << MSR_AL) |
-+                    (1ull << MSR_EP) |
-+                    (1ull << MSR_IR) |
-+                    (1ull << MSR_DR) |
-+                    (1ull << MSR_RI);
-+    pcc->mmu_model = POWERPC_MMU_SOFT_6xx;
-+    pcc->excp_model = POWERPC_EXCP_6xx;
-+    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
-+    pcc->bfd_mach = bfd_mach_ppc_ec603e;
-+    pcc->flags = POWERPC_FLAG_TGPR | POWERPC_FLAG_SE |
-+                 POWERPC_FLAG_BE | POWERPC_FLAG_BUS_CLK;
-+}
-+
-+POWERPC_FAMILY(G2LE)(ObjectClass *oc, const void *data)
-+{
-+    DeviceClass *dc = DEVICE_CLASS(oc);
-+    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
-+
-+    dc->desc = "PowerPC G2LE";
-+    pcc->init_proc = init_proc_G2;
-+    pcc->check_pow = check_pow_hid0;
-+    pcc->check_attn = check_attn_none;
-+    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
-+                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
-+                       PPC_FLOAT_STFIWX |
-+                       PPC_CACHE | PPC_CACHE_ICBI | PPC_CACHE_DCBZ |
-+                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
-+                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC | PPC_6xx_TLB |
-+                       PPC_SEGMENT | PPC_EXTERN;
-+    pcc->msr_mask = (1ull << MSR_POW) |
-+                    (1ull << MSR_TGPR) |
-+                    (1ull << MSR_ILE) |
-+                    (1ull << MSR_EE) |
-+                    (1ull << MSR_PR) |
-+                    (1ull << MSR_FP) |
-+                    (1ull << MSR_ME) |
-+                    (1ull << MSR_FE0) |
-+                    (1ull << MSR_SE) |
-+                    (1ull << MSR_DE) |
-+                    (1ull << MSR_FE1) |
-+                    (1ull << MSR_AL) |
-+                    (1ull << MSR_EP) |
-+                    (1ull << MSR_IR) |
-+                    (1ull << MSR_DR) |
-+                    (1ull << MSR_RI) |
-+                    (1ull << MSR_LE);
-+    pcc->mmu_model = POWERPC_MMU_SOFT_6xx;
-+    pcc->excp_model = POWERPC_EXCP_6xx;
-+    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
-+    pcc->bfd_mach = bfd_mach_ppc_ec603e;
-+    pcc->flags = POWERPC_FLAG_TGPR | POWERPC_FLAG_SE |
-+                 POWERPC_FLAG_BE | POWERPC_FLAG_BUS_CLK;
-+}
-+
-+/* Non-embedded PowerPC                                                      */
-+static void init_proc_603(CPUPPCState *env)
-+{
-+    register_non_embedded_sprs(env);
-+    register_sdr1_sprs(env);
-+    register_603_sprs(env);
-+
-+    /* Memory management */
-+    register_low_BATs(env);
-+    register_6xx_7xx_soft_tlb(env, 64, 2);
-+    init_excp_603(env);
-+    env->dcache_line_size = 32;
-+    env->icache_line_size = 32;
-+    /* Allocate hardware IRQ controller */
-+    ppc6xx_irq_init(env_archcpu(env));
-+}
-+
-+POWERPC_FAMILY(603)(ObjectClass *oc, const void *data)
-+{
-+    DeviceClass *dc = DEVICE_CLASS(oc);
-+    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
-+
-+    dc->desc = "PowerPC 603";
-+    pcc->init_proc = init_proc_603;
-+    pcc->check_pow = check_pow_hid0;
-+    pcc->check_attn = check_attn_none;
-+    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
-+                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
-+                       PPC_FLOAT_FRSQRTE | PPC_FLOAT_STFIWX |
-+                       PPC_CACHE | PPC_CACHE_ICBI | PPC_CACHE_DCBZ |
-+                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
-+                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC | PPC_6xx_TLB |
-+                       PPC_SEGMENT | PPC_EXTERN;
-+    pcc->msr_mask = (1ull << MSR_POW) |
-+                    (1ull << MSR_TGPR) |
-+                    (1ull << MSR_ILE) |
-+                    (1ull << MSR_EE) |
-+                    (1ull << MSR_PR) |
-+                    (1ull << MSR_FP) |
-+                    (1ull << MSR_ME) |
-+                    (1ull << MSR_FE0) |
-+                    (1ull << MSR_SE) |
-+                    (1ull << MSR_DE) |
-+                    (1ull << MSR_FE1) |
-+                    (1ull << MSR_EP) |
-+                    (1ull << MSR_IR) |
-+                    (1ull << MSR_DR) |
-+                    (1ull << MSR_RI) |
-+                    (1ull << MSR_LE);
-+    pcc->mmu_model = POWERPC_MMU_SOFT_6xx;
-+    pcc->excp_model = POWERPC_EXCP_6xx;
-+    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
-+    pcc->bfd_mach = bfd_mach_ppc_603;
-+    pcc->flags = POWERPC_FLAG_TGPR | POWERPC_FLAG_SE |
-+                 POWERPC_FLAG_BE | POWERPC_FLAG_BUS_CLK;
-+}
-+
-+POWERPC_FAMILY(603E)(ObjectClass *oc, const void *data)
-+{
-+    DeviceClass *dc = DEVICE_CLASS(oc);
-+    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
-+
-+    dc->desc = "PowerPC 603e";
-+    pcc->init_proc = init_proc_603;
-+    pcc->check_pow = check_pow_hid0;
-+    pcc->check_attn = check_attn_none;
-+    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
-+                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
-+                       PPC_FLOAT_FRSQRTE | PPC_FLOAT_STFIWX |
-+                       PPC_CACHE | PPC_CACHE_ICBI | PPC_CACHE_DCBZ |
-+                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
-+                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC | PPC_6xx_TLB |
-+                       PPC_SEGMENT | PPC_EXTERN;
-+    pcc->msr_mask = (1ull << MSR_POW) |
-+                    (1ull << MSR_TGPR) |
-+                    (1ull << MSR_ILE) |
-+                    (1ull << MSR_EE) |
-+                    (1ull << MSR_PR) |
-+                    (1ull << MSR_FP) |
-+                    (1ull << MSR_ME) |
-+                    (1ull << MSR_FE0) |
-+                    (1ull << MSR_SE) |
-+                    (1ull << MSR_DE) |
-+                    (1ull << MSR_FE1) |
-+                    (1ull << MSR_EP) |
-+                    (1ull << MSR_IR) |
-+                    (1ull << MSR_DR) |
-+                    (1ull << MSR_RI) |
-+                    (1ull << MSR_LE);
-+    pcc->mmu_model = POWERPC_MMU_SOFT_6xx;
-+    pcc->excp_model = POWERPC_EXCP_6xx;
-+    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
-+    pcc->bfd_mach = bfd_mach_ppc_ec603e;
-+    pcc->flags = POWERPC_FLAG_TGPR | POWERPC_FLAG_SE |
-+                 POWERPC_FLAG_BE | POWERPC_FLAG_BUS_CLK;
-+}
-+
-+static void init_proc_e300(CPUPPCState *env)
-+{
-+    init_proc_603(env);
-+    register_e300_sprs(env);
-+}
-+
-+POWERPC_FAMILY(e300)(ObjectClass *oc, const void *data)
-+{
-+    DeviceClass *dc = DEVICE_CLASS(oc);
-+    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
-+
-+    dc->desc = "e300 core";
-+    pcc->init_proc = init_proc_e300;
-+    pcc->check_pow = check_pow_hid0;
-+    pcc->check_attn = check_attn_none;
-+    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
-+                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
-+                       PPC_FLOAT_STFIWX |
-+                       PPC_CACHE | PPC_CACHE_ICBI | PPC_CACHE_DCBZ |
-+                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
-+                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC | PPC_6xx_TLB |
-+                       PPC_SEGMENT | PPC_EXTERN;
-+    pcc->msr_mask = (1ull << MSR_POW) |
-+                    (1ull << MSR_TGPR) |
-+                    (1ull << MSR_ILE) |
-+                    (1ull << MSR_EE) |
-+                    (1ull << MSR_PR) |
-+                    (1ull << MSR_FP) |
-+                    (1ull << MSR_ME) |
-+                    (1ull << MSR_FE0) |
-+                    (1ull << MSR_SE) |
-+                    (1ull << MSR_DE) |
-+                    (1ull << MSR_FE1) |
-+                    (1ull << MSR_AL) |
-+                    (1ull << MSR_EP) |
-+                    (1ull << MSR_IR) |
-+                    (1ull << MSR_DR) |
-+                    (1ull << MSR_RI) |
-+                    (1ull << MSR_LE);
-+    pcc->mmu_model = POWERPC_MMU_SOFT_6xx;
-+    pcc->excp_model = POWERPC_EXCP_6xx;
-+    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
-+    pcc->bfd_mach = bfd_mach_ppc_603;
-+    pcc->flags = POWERPC_FLAG_TGPR | POWERPC_FLAG_SE |
-+                 POWERPC_FLAG_BE | POWERPC_FLAG_BUS_CLK;
-+}
-+
-+static void init_proc_604(CPUPPCState *env)
-+{
-+    register_non_embedded_sprs(env);
-+    register_sdr1_sprs(env);
-+    register_604_sprs(env);
-+
-+    /* Memory management */
-+    register_low_BATs(env);
-+    init_excp_604(env);
-+    env->dcache_line_size = 32;
-+    env->icache_line_size = 32;
-+    /* Allocate hardware IRQ controller */
-+    ppc6xx_irq_init(env_archcpu(env));
-+}
-+
-+POWERPC_FAMILY(604)(ObjectClass *oc, const void *data)
-+{
-+    DeviceClass *dc = DEVICE_CLASS(oc);
-+    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
-+
-+    dc->desc = "PowerPC 604";
-+    pcc->init_proc = init_proc_604;
-+    pcc->check_pow = check_pow_nocheck;
-+    pcc->check_attn = check_attn_none;
-+    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
-+                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
-+                       PPC_FLOAT_FRSQRTE | PPC_FLOAT_STFIWX |
-+                       PPC_CACHE | PPC_CACHE_ICBI | PPC_CACHE_DCBZ |
-+                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
-+                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC |
-+                       PPC_SEGMENT | PPC_EXTERN;
-+    pcc->msr_mask = (1ull << MSR_POW) |
-+                    (1ull << MSR_ILE) |
-+                    (1ull << MSR_EE) |
-+                    (1ull << MSR_PR) |
-+                    (1ull << MSR_FP) |
-+                    (1ull << MSR_ME) |
-+                    (1ull << MSR_FE0) |
-+                    (1ull << MSR_SE) |
-+                    (1ull << MSR_DE) |
-+                    (1ull << MSR_FE1) |
-+                    (1ull << MSR_EP) |
-+                    (1ull << MSR_IR) |
-+                    (1ull << MSR_DR) |
-+                    (1ull << MSR_PMM) |
-+                    (1ull << MSR_RI) |
-+                    (1ull << MSR_LE);
-+    pcc->mmu_model = POWERPC_MMU_32B;
-+    pcc->excp_model = POWERPC_EXCP_6xx;
-+    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
-+    pcc->bfd_mach = bfd_mach_ppc_604;
-+    pcc->flags = POWERPC_FLAG_SE | POWERPC_FLAG_BE |
-+                 POWERPC_FLAG_PMM | POWERPC_FLAG_BUS_CLK;
-+}
-+
-+static void init_proc_604E(CPUPPCState *env)
-+{
-+    init_proc_604(env);
-+    register_604e_sprs(env);
-+}
-+
-+POWERPC_FAMILY(604E)(ObjectClass *oc, const void *data)
-+{
-+    DeviceClass *dc = DEVICE_CLASS(oc);
-+    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
-+
-+    dc->desc = "PowerPC 604E";
-+    pcc->init_proc = init_proc_604E;
-+    pcc->check_pow = check_pow_nocheck;
-+    pcc->check_attn = check_attn_none;
-+    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
-+                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
-+                       PPC_FLOAT_FRSQRTE | PPC_FLOAT_STFIWX |
-+                       PPC_CACHE | PPC_CACHE_ICBI | PPC_CACHE_DCBZ |
-+                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
-+                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC |
-+                       PPC_SEGMENT | PPC_EXTERN;
-+    pcc->msr_mask = (1ull << MSR_POW) |
-+                    (1ull << MSR_ILE) |
-+                    (1ull << MSR_EE) |
-+                    (1ull << MSR_PR) |
-+                    (1ull << MSR_FP) |
-+                    (1ull << MSR_ME) |
-+                    (1ull << MSR_FE0) |
-+                    (1ull << MSR_SE) |
-+                    (1ull << MSR_DE) |
-+                    (1ull << MSR_FE1) |
-+                    (1ull << MSR_EP) |
-+                    (1ull << MSR_IR) |
-+                    (1ull << MSR_DR) |
-+                    (1ull << MSR_PMM) |
-+                    (1ull << MSR_RI) |
-+                    (1ull << MSR_LE);
-+    pcc->mmu_model = POWERPC_MMU_32B;
-+    pcc->excp_model = POWERPC_EXCP_6xx;
-+    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
-+    pcc->bfd_mach = bfd_mach_ppc_604;
-+    pcc->flags = POWERPC_FLAG_SE | POWERPC_FLAG_BE |
-+                 POWERPC_FLAG_PMM | POWERPC_FLAG_BUS_CLK;
-+}
-+
-+static void init_proc_740(CPUPPCState *env)
-+{
-+    register_non_embedded_sprs(env);
-+    register_sdr1_sprs(env);
-+    register_7xx_sprs(env);
-+    /* Thermal management */
-+    register_thrm_sprs(env);
-+
-+    /* Memory management */
-+    register_low_BATs(env);
-+    init_excp_7x0(env);
-+    env->dcache_line_size = 32;
-+    env->icache_line_size = 32;
-+    /* Allocate hardware IRQ controller */
-+    ppc6xx_irq_init(env_archcpu(env));
-+}
-+
-+POWERPC_FAMILY(740)(ObjectClass *oc, const void *data)
-+{
-+    DeviceClass *dc = DEVICE_CLASS(oc);
-+    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
-+
-+    dc->desc = "PowerPC 740";
-+    pcc->init_proc = init_proc_740;
-+    pcc->check_pow = check_pow_hid0;
-+    pcc->check_attn = check_attn_none;
-+    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
-+                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
-+                       PPC_FLOAT_FRSQRTE | PPC_FLOAT_STFIWX |
-+                       PPC_CACHE | PPC_CACHE_ICBI | PPC_CACHE_DCBZ |
-+                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
-+                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC |
-+                       PPC_SEGMENT | PPC_EXTERN;
-+    pcc->msr_mask = (1ull << MSR_POW) |
-+                    (1ull << MSR_ILE) |
-+                    (1ull << MSR_EE) |
-+                    (1ull << MSR_PR) |
-+                    (1ull << MSR_FP) |
-+                    (1ull << MSR_ME) |
-+                    (1ull << MSR_FE0) |
-+                    (1ull << MSR_SE) |
-+                    (1ull << MSR_DE) |
-+                    (1ull << MSR_FE1) |
-+                    (1ull << MSR_EP) |
-+                    (1ull << MSR_IR) |
-+                    (1ull << MSR_DR) |
-+                    (1ull << MSR_PMM) |
-+                    (1ull << MSR_RI) |
-+                    (1ull << MSR_LE);
-+    pcc->mmu_model = POWERPC_MMU_32B;
-+    pcc->excp_model = POWERPC_EXCP_7xx;
-+    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
-+    pcc->bfd_mach = bfd_mach_ppc_750;
-+    pcc->flags = POWERPC_FLAG_SE | POWERPC_FLAG_BE |
-+                 POWERPC_FLAG_PMM | POWERPC_FLAG_BUS_CLK;
-+}
-+
-+static void init_proc_750(CPUPPCState *env)
-+{
-+    register_non_embedded_sprs(env);
-+    register_sdr1_sprs(env);
-+    register_7xx_sprs(env);
-+
-+    spr_register(env, SPR_L2CR, "L2CR",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, spr_access_nop,
-+                 0x00000000);
-+    /* Thermal management */
-+    register_thrm_sprs(env);
-+
-+    /* Memory management */
-+    register_low_BATs(env);
 +    /*
-+     * XXX: high BATs are also present but are known to be bugged on
-+     *      die version 1.x
++     * TODO: different specs define different scopes for these,
++     * will have to address this:
++     * 970: super/write and super/read
++     * powerisa 2.03..2.04: hypv/write and super/read.
++     * powerisa 2.05 and newer: hypv/write and hypv/read.
 +     */
-+    init_excp_7x0(env);
-+    env->dcache_line_size = 32;
-+    env->icache_line_size = 32;
-+    /* Allocate hardware IRQ controller */
-+    ppc6xx_irq_init(env_archcpu(env));
++    spr_register_kvm(env, SPR_DABR, "DABR",
++                     SPR_NOACCESS, SPR_NOACCESS,
++                     &spr_read_generic, &spr_write_generic,
++                     KVM_REG_PPC_DABR, 0x00000000);
++    spr_register_kvm(env, SPR_DABRX, "DABRX",
++                     SPR_NOACCESS, SPR_NOACCESS,
++                     &spr_read_generic, &spr_write_generic,
++                     KVM_REG_PPC_DABRX, 0x00000000);
 +}
 +
-+POWERPC_FAMILY(750)(ObjectClass *oc, const void *data)
++void register_book3s_207_dbg_sprs(CPUPPCState *env)
 +{
-+    DeviceClass *dc = DEVICE_CLASS(oc);
-+    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
-+
-+    dc->desc = "PowerPC 750";
-+    pcc->init_proc = init_proc_750;
-+    pcc->check_pow = check_pow_hid0;
-+    pcc->check_attn = check_attn_none;
-+    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
-+                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
-+                       PPC_FLOAT_FRSQRTE | PPC_FLOAT_STFIWX |
-+                       PPC_CACHE | PPC_CACHE_ICBI | PPC_CACHE_DCBZ |
-+                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
-+                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC |
-+                       PPC_SEGMENT | PPC_EXTERN;
-+    pcc->msr_mask = (1ull << MSR_POW) |
-+                    (1ull << MSR_ILE) |
-+                    (1ull << MSR_EE) |
-+                    (1ull << MSR_PR) |
-+                    (1ull << MSR_FP) |
-+                    (1ull << MSR_ME) |
-+                    (1ull << MSR_FE0) |
-+                    (1ull << MSR_SE) |
-+                    (1ull << MSR_DE) |
-+                    (1ull << MSR_FE1) |
-+                    (1ull << MSR_EP) |
-+                    (1ull << MSR_IR) |
-+                    (1ull << MSR_DR) |
-+                    (1ull << MSR_PMM) |
-+                    (1ull << MSR_RI) |
-+                    (1ull << MSR_LE);
-+    pcc->mmu_model = POWERPC_MMU_32B;
-+    pcc->excp_model = POWERPC_EXCP_7xx;
-+    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
-+    pcc->bfd_mach = bfd_mach_ppc_750;
-+    pcc->flags = POWERPC_FLAG_SE | POWERPC_FLAG_BE |
-+                 POWERPC_FLAG_PMM | POWERPC_FLAG_BUS_CLK;
++    spr_register_kvm_hv(env, SPR_DAWR0, "DAWR0",
++                        SPR_NOACCESS, SPR_NOACCESS,
++                        SPR_NOACCESS, SPR_NOACCESS,
++                        &spr_read_generic, &spr_write_dawr0,
++                        KVM_REG_PPC_DAWR, 0x00000000);
++    spr_register_kvm_hv(env, SPR_DAWRX0, "DAWRX0",
++                        SPR_NOACCESS, SPR_NOACCESS,
++                        SPR_NOACCESS, SPR_NOACCESS,
++                        &spr_read_generic, &spr_write_dawrx0,
++                        KVM_REG_PPC_DAWRX, 0x00000000);
++    spr_register_kvm_hv(env, SPR_CIABR, "CIABR",
++                        SPR_NOACCESS, SPR_NOACCESS,
++                        SPR_NOACCESS, SPR_NOACCESS,
++                        &spr_read_generic, &spr_write_ciabr,
++                        KVM_REG_PPC_CIABR, 0x00000000);
 +}
 +
-+static void init_proc_750cl(CPUPPCState *env)
++void register_book3s_310_dbg_sprs(CPUPPCState *env)
 +{
-+    register_non_embedded_sprs(env);
-+    register_sdr1_sprs(env);
-+    register_7xx_sprs(env);
-+
-+    spr_register(env, SPR_L2CR, "L2CR",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, spr_access_nop,
-+                 0x00000000);
-+    /* Thermal management */
-+    /* Those registers are fake on 750CL */
-+    spr_register(env, SPR_THRM1, "THRM1",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    spr_register(env, SPR_THRM2, "THRM2",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    spr_register(env, SPR_THRM3, "THRM3",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+
-+    spr_register(env, SPR_750_TDCL, "TDCL",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    spr_register(env, SPR_750_TDCH, "TDCH",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    /* DMA */
-+    spr_register(env, SPR_750_WPAR, "WPAR",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    spr_register(env, SPR_750_DMAL, "DMAL",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    spr_register(env, SPR_750_DMAU, "DMAU",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    /* Hardware implementation registers */
-+    spr_register(env, SPR_750CL_HID2, "HID2",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+
-+    spr_register(env, SPR_750CL_HID4, "HID4",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    /* Quantization registers */
-+    spr_register(env, SPR_750_GQR0, "GQR0",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+
-+    spr_register(env, SPR_750_GQR1, "GQR1",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+
-+    spr_register(env, SPR_750_GQR2, "GQR2",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+
-+    spr_register(env, SPR_750_GQR3, "GQR3",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+
-+    spr_register(env, SPR_750_GQR4, "GQR4",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+
-+    spr_register(env, SPR_750_GQR5, "GQR5",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+
-+    spr_register(env, SPR_750_GQR6, "GQR6",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+
-+    spr_register(env, SPR_750_GQR7, "GQR7",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    /* Memory management */
-+    register_low_BATs(env);
-+    /* PowerPC 750cl has 8 DBATs and 8 IBATs */
-+    register_high_BATs(env);
-+    init_excp_750cl(env);
-+    env->dcache_line_size = 32;
-+    env->icache_line_size = 32;
-+    /* Allocate hardware IRQ controller */
-+    ppc6xx_irq_init(env_archcpu(env));
++    spr_register_kvm_hv(env, SPR_DAWR1, "DAWR1",
++                        SPR_NOACCESS, SPR_NOACCESS,
++                        SPR_NOACCESS, SPR_NOACCESS,
++                        &spr_read_generic, &spr_write_dawr1,
++                        KVM_REG_PPC_DAWR1, 0x00000000);
++    spr_register_kvm_hv(env, SPR_DAWRX1, "DAWRX1",
++                        SPR_NOACCESS, SPR_NOACCESS,
++                        SPR_NOACCESS, SPR_NOACCESS,
++                        &spr_read_generic, &spr_write_dawrx1,
++                        KVM_REG_PPC_DAWRX1, 0x00000000);
 +}
 +
-+POWERPC_FAMILY(750cl)(ObjectClass *oc, const void *data)
++void register_970_dbg_sprs(CPUPPCState *env)
 +{
-+    DeviceClass *dc = DEVICE_CLASS(oc);
-+    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
++    /* Breakpoints */
++    spr_register(env, SPR_IABR, "IABR",
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 &spr_read_generic, &spr_write_generic,
++                 0x00000000);
++}
 +
-+    dc->desc = "PowerPC 750 CL";
-+    pcc->init_proc = init_proc_750cl;
-+    pcc->check_pow = check_pow_hid0;
-+    pcc->check_attn = check_attn_none;
++void register_book3s_pmu_sup_sprs(CPUPPCState *env)
++{
++    spr_register_kvm(env, SPR_POWER_MMCR0, "MMCR0",
++                     SPR_NOACCESS, SPR_NOACCESS,
++                     &spr_read_generic, &spr_write_MMCR0,
++                     KVM_REG_PPC_MMCR0, 0x80000000);
++    spr_register_kvm(env, SPR_POWER_MMCR1, "MMCR1",
++                     SPR_NOACCESS, SPR_NOACCESS,
++                     &spr_read_generic, &spr_write_MMCR1,
++                     KVM_REG_PPC_MMCR1, 0x00000000);
++    spr_register_kvm(env, SPR_POWER_MMCRA, "MMCRA",
++                     SPR_NOACCESS, SPR_NOACCESS,
++                     &spr_read_generic, &spr_write_MMCRA,
++                     KVM_REG_PPC_MMCRA, 0x00000000);
++    spr_register_kvm(env, SPR_POWER_PMC1, "PMC1",
++                     SPR_NOACCESS, SPR_NOACCESS,
++                     &spr_read_PMC, &spr_write_PMC,
++                     KVM_REG_PPC_PMC1, 0x00000000);
++    spr_register_kvm(env, SPR_POWER_PMC2, "PMC2",
++                     SPR_NOACCESS, SPR_NOACCESS,
++                     &spr_read_PMC, &spr_write_PMC,
++                     KVM_REG_PPC_PMC2, 0x00000000);
++    spr_register_kvm(env, SPR_POWER_PMC3, "PMC3",
++                     SPR_NOACCESS, SPR_NOACCESS,
++                     &spr_read_PMC, &spr_write_PMC,
++                     KVM_REG_PPC_PMC3, 0x00000000);
++    spr_register_kvm(env, SPR_POWER_PMC4, "PMC4",
++                     SPR_NOACCESS, SPR_NOACCESS,
++                     &spr_read_PMC, &spr_write_PMC,
++                     KVM_REG_PPC_PMC4, 0x00000000);
++    spr_register_kvm(env, SPR_POWER_PMC5, "PMC5",
++                     SPR_NOACCESS, SPR_NOACCESS,
++                     &spr_read_PMC, &spr_write_PMC,
++                     KVM_REG_PPC_PMC5, 0x00000000);
++    spr_register_kvm(env, SPR_POWER_PMC6, "PMC6",
++                     SPR_NOACCESS, SPR_NOACCESS,
++                     &spr_read_PMC, &spr_write_PMC,
++                     KVM_REG_PPC_PMC6, 0x00000000);
++    spr_register_kvm(env, SPR_POWER_SIAR, "SIAR",
++                     SPR_NOACCESS, SPR_NOACCESS,
++                     &spr_read_generic, &spr_write_generic,
++                     KVM_REG_PPC_SIAR, 0x00000000);
++    spr_register_kvm(env, SPR_POWER_SDAR, "SDAR",
++                     SPR_NOACCESS, SPR_NOACCESS,
++                     &spr_read_generic, &spr_write_generic,
++                     KVM_REG_PPC_SDAR, 0x00000000);
++}
++
++void register_book3s_pmu_user_sprs(CPUPPCState *env)
++{
++    spr_register(env, SPR_POWER_UMMCR0, "UMMCR0",
++                 &spr_read_MMCR0_ureg, &spr_write_MMCR0_ureg,
++                 &spr_read_ureg, &spr_write_ureg,
++                 0x80000000);
++    spr_register(env, SPR_POWER_UMMCR1, "UMMCR1",
++                 &spr_read_ureg, SPR_NOACCESS,
++                 &spr_read_ureg, &spr_write_ureg,
++                 0x00000000);
++    spr_register(env, SPR_POWER_UMMCRA, "UMMCRA",
++                 &spr_read_ureg, SPR_NOACCESS,
++                 &spr_read_ureg, &spr_write_ureg,
++                 0x00000000);
++    spr_register(env, SPR_POWER_UPMC1, "UPMC1",
++                 &spr_read_PMC14_ureg, &spr_write_PMC14_ureg,
++                 &spr_read_ureg, &spr_write_ureg,
++                 0x00000000);
++    spr_register(env, SPR_POWER_UPMC2, "UPMC2",
++                 &spr_read_PMC14_ureg, &spr_write_PMC14_ureg,
++                 &spr_read_ureg, &spr_write_ureg,
++                 0x00000000);
++    spr_register(env, SPR_POWER_UPMC3, "UPMC3",
++                 &spr_read_PMC14_ureg, &spr_write_PMC14_ureg,
++                 &spr_read_ureg, &spr_write_ureg,
++                 0x00000000);
++    spr_register(env, SPR_POWER_UPMC4, "UPMC4",
++                 &spr_read_PMC14_ureg, &spr_write_PMC14_ureg,
++                 &spr_read_ureg, &spr_write_ureg,
++                 0x00000000);
++    spr_register(env, SPR_POWER_UPMC5, "UPMC5",
++                 &spr_read_PMC56_ureg, &spr_write_PMC56_ureg,
++                 &spr_read_ureg, &spr_write_ureg,
++                 0x00000000);
++    spr_register(env, SPR_POWER_UPMC6, "UPMC6",
++                 &spr_read_PMC56_ureg, &spr_write_PMC56_ureg,
++                 &spr_read_ureg, &spr_write_ureg,
++                 0x00000000);
++    spr_register(env, SPR_POWER_USIAR, "USIAR",
++                 &spr_read_ureg, SPR_NOACCESS,
++                 &spr_read_ureg, &spr_write_ureg,
++                 0x00000000);
++    spr_register(env, SPR_POWER_USDAR, "USDAR",
++                 &spr_read_ureg, SPR_NOACCESS,
++                 &spr_read_ureg, &spr_write_ureg,
++                 0x00000000);
++}
++
++void register_970_pmu_sup_sprs(CPUPPCState *env)
++{
++    spr_register_kvm(env, SPR_970_PMC7, "PMC7",
++                     SPR_NOACCESS, SPR_NOACCESS,
++                     &spr_read_generic, &spr_write_generic,
++                     KVM_REG_PPC_PMC7, 0x00000000);
++    spr_register_kvm(env, SPR_970_PMC8, "PMC8",
++                     SPR_NOACCESS, SPR_NOACCESS,
++                     &spr_read_generic, &spr_write_generic,
++                     KVM_REG_PPC_PMC8, 0x00000000);
++}
++
++void register_970_pmu_user_sprs(CPUPPCState *env)
++{
++    spr_register(env, SPR_970_UPMC7, "UPMC7",
++                 &spr_read_ureg, SPR_NOACCESS,
++                 &spr_read_ureg, &spr_write_ureg,
++                 0x00000000);
++    spr_register(env, SPR_970_UPMC8, "UPMC8",
++                 &spr_read_ureg, SPR_NOACCESS,
++                 &spr_read_ureg, &spr_write_ureg,
++                 0x00000000);
++}
++
++void register_power8_pmu_sup_sprs(CPUPPCState *env)
++{
++    spr_register_kvm(env, SPR_POWER_MMCR2, "MMCR2",
++                     SPR_NOACCESS, SPR_NOACCESS,
++                     &spr_read_generic, &spr_write_generic,
++                     KVM_REG_PPC_MMCR2, 0x00000000);
++    spr_register_kvm(env, SPR_POWER_MMCRS, "MMCRS",
++                     SPR_NOACCESS, SPR_NOACCESS,
++                     &spr_read_generic, &spr_write_generic,
++                     KVM_REG_PPC_MMCRS, 0x00000000);
++    spr_register_kvm(env, SPR_POWER_SIER, "SIER",
++                     SPR_NOACCESS, SPR_NOACCESS,
++                     &spr_read_generic, &spr_write_generic,
++                     KVM_REG_PPC_SIER, 0x00000000);
++    spr_register_kvm(env, SPR_POWER_SPMC1, "SPMC1",
++                     SPR_NOACCESS, SPR_NOACCESS,
++                     &spr_read_generic, &spr_write_generic,
++                     KVM_REG_PPC_SPMC1, 0x00000000);
++    spr_register_kvm(env, SPR_POWER_SPMC2, "SPMC2",
++                     SPR_NOACCESS, SPR_NOACCESS,
++                     &spr_read_generic, &spr_write_generic,
++                     KVM_REG_PPC_SPMC2, 0x00000000);
++    spr_register_kvm(env, SPR_TACR, "TACR",
++                     SPR_NOACCESS, SPR_NOACCESS,
++                     &spr_read_generic, &spr_write_generic,
++                     KVM_REG_PPC_TACR, 0x00000000);
++    spr_register_kvm(env, SPR_TCSCR, "TCSCR",
++                     SPR_NOACCESS, SPR_NOACCESS,
++                     &spr_read_generic, &spr_write_generic,
++                     KVM_REG_PPC_TCSCR, 0x00000000);
++    spr_register_kvm(env, SPR_CSIGR, "CSIGR",
++                     SPR_NOACCESS, SPR_NOACCESS,
++                     &spr_read_generic, &spr_write_generic,
++                     KVM_REG_PPC_CSIGR, 0x00000000);
++}
++
++void register_power8_pmu_user_sprs(CPUPPCState *env)
++{
++    spr_register(env, SPR_POWER_UMMCR2, "UMMCR2",
++                 &spr_read_MMCR2_ureg, &spr_write_MMCR2_ureg,
++                 &spr_read_ureg, &spr_write_ureg,
++                 0x00000000);
++    spr_register(env, SPR_POWER_USIER, "USIER",
++                 &spr_read_generic, SPR_NOACCESS,
++                 &spr_read_generic, &spr_write_generic,
++                 0x00000000);
++}
++
++void register_power10_pmu_sup_sprs(CPUPPCState *env)
++{
++    spr_register_kvm(env, SPR_POWER_MMCR3, "MMCR3",
++                     SPR_NOACCESS, SPR_NOACCESS,
++                     &spr_read_generic, &spr_write_generic,
++                     KVM_REG_PPC_MMCR3, 0x00000000);
++    spr_register_kvm(env, SPR_POWER_SIER2, "SIER2",
++                     SPR_NOACCESS, SPR_NOACCESS,
++                     &spr_read_generic, &spr_write_generic,
++                     KVM_REG_PPC_SIER2, 0x00000000);
++    spr_register_kvm(env, SPR_POWER_SIER3, "SIER3",
++                     SPR_NOACCESS, SPR_NOACCESS,
++                     &spr_read_generic, &spr_write_generic,
++                     KVM_REG_PPC_SIER3, 0x00000000);
++}
++
++void register_power10_pmu_user_sprs(CPUPPCState *env)
++{
++    spr_register(env, SPR_POWER_UMMCR3, "UMMCR3",
++                 &spr_read_generic, &spr_write_generic,
++                 &spr_read_generic, &spr_write_generic,
++                 0x00000000);
++    spr_register(env, SPR_POWER_USIER2, "USIER2",
++                 &spr_read_generic, SPR_NOACCESS,
++                 &spr_read_generic, &spr_write_generic,
++                 0x00000000);
++    spr_register(env, SPR_POWER_USIER3, "USIER3",
++                 &spr_read_generic, SPR_NOACCESS,
++                 &spr_read_generic, &spr_write_generic,
++                 0x00000000);
++}
++
++void register_power5p_ear_sprs(CPUPPCState *env)
++{
++    /* External access control */
++    spr_register(env, SPR_EAR, "EAR",
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 &spr_read_generic, &spr_write_generic,
++                 0x00000000);
++}
++
++void register_power5p_tb_sprs(CPUPPCState *env)
++{
++    /* TBU40 (High 40 bits of the Timebase register */
++    spr_register_hv(env, SPR_TBU40, "TBU40",
++                    SPR_NOACCESS, SPR_NOACCESS,
++                    SPR_NOACCESS, SPR_NOACCESS,
++                    SPR_NOACCESS, &spr_write_tbu40,
++                    0x00000000);
++}
++
++void register_970_lpar_sprs(CPUPPCState *env)
++{
++#if !defined(CONFIG_USER_ONLY)
 +    /*
-+     * XXX: not implemented:
-+     * cache lock instructions:
-+     * dcbz_l
-+     * floating point paired instructions
-+     * psq_lux
-+     * psq_lx
-+     * psq_stux
-+     * psq_stx
-+     * ps_abs
-+     * ps_add
-+     * ps_cmpo0
-+     * ps_cmpo1
-+     * ps_cmpu0
-+     * ps_cmpu1
-+     * ps_div
-+     * ps_madd
-+     * ps_madds0
-+     * ps_madds1
-+     * ps_merge00
-+     * ps_merge01
-+     * ps_merge10
-+     * ps_merge11
-+     * ps_mr
-+     * ps_msub
-+     * ps_mul
-+     * ps_muls0
-+     * ps_muls1
-+     * ps_nabs
-+     * ps_neg
-+     * ps_nmadd
-+     * ps_nmsub
-+     * ps_res
-+     * ps_rsqrte
-+     * ps_sel
-+     * ps_sub
-+     * ps_sum0
-+     * ps_sum1
++     * PPC970: HID4 covers things later controlled by the LPCR and
++     * RMOR in later CPUs, but with a different encoding.  We only
++     * support the 970 in "Apple mode" which has all hypervisor
++     * facilities disabled by strapping, so we can basically just
++     * ignore it
 +     */
-+    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
-+                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
-+                       PPC_FLOAT_FRSQRTE | PPC_FLOAT_STFIWX |
-+                       PPC_CACHE | PPC_CACHE_ICBI | PPC_CACHE_DCBZ |
-+                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
-+                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC |
-+                       PPC_SEGMENT | PPC_EXTERN;
-+    pcc->msr_mask = (1ull << MSR_POW) |
-+                    (1ull << MSR_ILE) |
-+                    (1ull << MSR_EE) |
-+                    (1ull << MSR_PR) |
-+                    (1ull << MSR_FP) |
-+                    (1ull << MSR_ME) |
-+                    (1ull << MSR_FE0) |
-+                    (1ull << MSR_SE) |
-+                    (1ull << MSR_DE) |
-+                    (1ull << MSR_FE1) |
-+                    (1ull << MSR_EP) |
-+                    (1ull << MSR_IR) |
-+                    (1ull << MSR_DR) |
-+                    (1ull << MSR_PMM) |
-+                    (1ull << MSR_RI) |
-+                    (1ull << MSR_LE);
-+    pcc->mmu_model = POWERPC_MMU_32B;
-+    pcc->excp_model = POWERPC_EXCP_7xx;
-+    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
-+    pcc->bfd_mach = bfd_mach_ppc_750;
-+    pcc->flags = POWERPC_FLAG_SE | POWERPC_FLAG_BE |
-+                 POWERPC_FLAG_PMM | POWERPC_FLAG_BUS_CLK;
++    spr_register(env, SPR_970_HID4, "HID4",
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 &spr_read_generic, &spr_write_generic,
++                 0x00000000);
++#endif
 +}
 +
-+static void init_proc_750cx(CPUPPCState *env)
++void register_power5p_lpar_sprs(CPUPPCState *env)
 +{
-+    register_non_embedded_sprs(env);
-+    register_sdr1_sprs(env);
-+    register_7xx_sprs(env);
-+
-+    spr_register(env, SPR_L2CR, "L2CR",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, spr_access_nop,
-+                 0x00000000);
-+    /* Thermal management */
-+    register_thrm_sprs(env);
-+
-+    spr_register(env, SPR_SDA, "SDA",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+
-+    /* Memory management */
-+    register_low_BATs(env);
-+    /* PowerPC 750cx has 8 DBATs and 8 IBATs */
-+    register_high_BATs(env);
-+    init_excp_750cx(env);
-+    env->dcache_line_size = 32;
-+    env->icache_line_size = 32;
-+    /* Allocate hardware IRQ controller */
-+    ppc6xx_irq_init(env_archcpu(env));
++#if !defined(CONFIG_USER_ONLY)
++    /* Logical partitioning */
++    spr_register_kvm_hv(env, SPR_LPCR, "LPCR",
++                        SPR_NOACCESS, SPR_NOACCESS,
++                        SPR_NOACCESS, SPR_NOACCESS,
++                        &spr_read_generic, &spr_write_lpcr,
++                        KVM_REG_PPC_LPCR, LPCR_LPES0 | LPCR_LPES1);
++    spr_register_hv(env, SPR_HDEC, "HDEC",
++                    SPR_NOACCESS, SPR_NOACCESS,
++                    SPR_NOACCESS, SPR_NOACCESS,
++                    &spr_read_hdecr, &spr_write_hdecr, 0);
++#endif
 +}
 +
-+POWERPC_FAMILY(750cx)(ObjectClass *oc, const void *data)
++void register_book3s_ids_sprs(CPUPPCState *env)
 +{
-+    DeviceClass *dc = DEVICE_CLASS(oc);
-+    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
++    /* FIXME: Will need to deal with thread vs core only SPRs */
 +
-+    dc->desc = "PowerPC 750CX";
-+    pcc->init_proc = init_proc_750cx;
-+    pcc->check_pow = check_pow_hid0;
-+    pcc->check_attn = check_attn_none;
-+    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
-+                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
-+                       PPC_FLOAT_FRSQRTE | PPC_FLOAT_STFIWX |
-+                       PPC_CACHE | PPC_CACHE_ICBI | PPC_CACHE_DCBZ |
-+                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
-+                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC |
-+                       PPC_SEGMENT | PPC_EXTERN;
-+    pcc->msr_mask = (1ull << MSR_POW) |
-+                    (1ull << MSR_ILE) |
-+                    (1ull << MSR_EE) |
-+                    (1ull << MSR_PR) |
-+                    (1ull << MSR_FP) |
-+                    (1ull << MSR_ME) |
-+                    (1ull << MSR_FE0) |
-+                    (1ull << MSR_SE) |
-+                    (1ull << MSR_DE) |
-+                    (1ull << MSR_FE1) |
-+                    (1ull << MSR_EP) |
-+                    (1ull << MSR_IR) |
-+                    (1ull << MSR_DR) |
-+                    (1ull << MSR_PMM) |
-+                    (1ull << MSR_RI) |
-+                    (1ull << MSR_LE);
-+    pcc->mmu_model = POWERPC_MMU_32B;
-+    pcc->excp_model = POWERPC_EXCP_7xx;
-+    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
-+    pcc->bfd_mach = bfd_mach_ppc_750;
-+    pcc->flags = POWERPC_FLAG_SE | POWERPC_FLAG_BE |
-+                 POWERPC_FLAG_PMM | POWERPC_FLAG_BUS_CLK;
++    /* Processor identification */
++    spr_register_hv(env, SPR_PIR, "PIR",
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 &spr_read_generic, SPR_NOACCESS,
++                 &spr_read_generic, NULL,
++                 0x00000000);
++    spr_register_hv(env, SPR_LPIDR, "LPIDR",
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 &spr_read_generic, &spr_write_lpidr,
++                 0x00000000);
++    spr_register_hv(env, SPR_HFSCR, "HFSCR",
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 &spr_read_generic, &spr_write_generic,
++                 0x00000000);
++    spr_register_hv(env, SPR_MMCRC, "MMCRC",
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 &spr_read_generic, &spr_core_write_generic32,
++                 0x00000000);
++    spr_register_hv(env, SPR_MMCRH, "MMCRH",
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 &spr_read_generic, &spr_write_generic,
++                 0x00000000);
++    spr_register_hv(env, SPR_HSPRG0, "HSPRG0",
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 &spr_read_generic, &spr_write_generic,
++                 0x00000000);
++    spr_register_hv(env, SPR_HSPRG1, "HSPRG1",
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 &spr_read_generic, &spr_write_generic,
++                 0x00000000);
++    spr_register_hv(env, SPR_HSRR0, "HSRR0",
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 &spr_read_generic, &spr_write_generic,
++                 0x00000000);
++    spr_register_hv(env, SPR_HSRR1, "HSRR1",
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 &spr_read_generic, &spr_write_generic,
++                 0x00000000);
++    spr_register_hv(env, SPR_HDAR, "HDAR",
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 &spr_read_generic, &spr_write_generic,
++                 0x00000000);
++    spr_register_hv(env, SPR_HDSISR, "HDSISR",
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 &spr_read_generic, &spr_write_generic32,
++                 0x00000000);
++    spr_register_hv(env, SPR_HRMOR, "HRMOR",
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 &spr_read_generic, &spr_core_write_generic,
++                 0x00000000);
 +}
 +
-+static void init_proc_750fx(CPUPPCState *env)
++void register_rmor_sprs(CPUPPCState *env)
 +{
-+    register_non_embedded_sprs(env);
-+    register_sdr1_sprs(env);
-+    register_7xx_sprs(env);
-+
-+    spr_register(env, SPR_L2CR, "L2CR",
++    spr_register_hv(env, SPR_RMOR, "RMOR",
 +                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, spr_access_nop,
-+                 0x00000000);
-+    /* Thermal management */
-+    register_thrm_sprs(env);
-+
-+    spr_register(env, SPR_750_THRM4, "THRM4",
 +                 SPR_NOACCESS, SPR_NOACCESS,
 +                 &spr_read_generic, &spr_write_generic,
 +                 0x00000000);
-+    /* Hardware implementation registers */
-+    spr_register(env, SPR_750FX_HID2, "HID2",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    /* Memory management */
-+    register_low_BATs(env);
-+    /* PowerPC 750fx & 750gx has 8 DBATs and 8 IBATs */
-+    register_high_BATs(env);
-+    init_excp_7x0(env);
-+    env->dcache_line_size = 32;
-+    env->icache_line_size = 32;
-+    /* Allocate hardware IRQ controller */
-+    ppc6xx_irq_init(env_archcpu(env));
 +}
 +
-+POWERPC_FAMILY(750fx)(ObjectClass *oc, const void *data)
++void register_power8_ids_sprs(CPUPPCState *env)
 +{
-+    DeviceClass *dc = DEVICE_CLASS(oc);
-+    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
-+
-+    dc->desc = "PowerPC 750FX";
-+    pcc->init_proc = init_proc_750fx;
-+    pcc->check_pow = check_pow_hid0;
-+    pcc->check_attn = check_attn_none;
-+    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
-+                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
-+                       PPC_FLOAT_FRSQRTE | PPC_FLOAT_STFIWX |
-+                       PPC_CACHE | PPC_CACHE_ICBI | PPC_CACHE_DCBZ |
-+                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
-+                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC |
-+                       PPC_SEGMENT | PPC_EXTERN;
-+    pcc->msr_mask = (1ull << MSR_POW) |
-+                    (1ull << MSR_ILE) |
-+                    (1ull << MSR_EE) |
-+                    (1ull << MSR_PR) |
-+                    (1ull << MSR_FP) |
-+                    (1ull << MSR_ME) |
-+                    (1ull << MSR_FE0) |
-+                    (1ull << MSR_SE) |
-+                    (1ull << MSR_DE) |
-+                    (1ull << MSR_FE1) |
-+                    (1ull << MSR_EP) |
-+                    (1ull << MSR_IR) |
-+                    (1ull << MSR_DR) |
-+                    (1ull << MSR_PMM) |
-+                    (1ull << MSR_RI) |
-+                    (1ull << MSR_LE);
-+    pcc->mmu_model = POWERPC_MMU_32B;
-+    pcc->excp_model = POWERPC_EXCP_7xx;
-+    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
-+    pcc->bfd_mach = bfd_mach_ppc_750;
-+    pcc->flags = POWERPC_FLAG_SE | POWERPC_FLAG_BE |
-+                 POWERPC_FLAG_PMM | POWERPC_FLAG_BUS_CLK;
++    /* Thread identification */
++    spr_register(env, SPR_TIR, "TIR",
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 &spr_read_generic, SPR_NOACCESS,
++                 0x00000000);
 +}
 +
-+static void init_proc_750gx(CPUPPCState *env)
++void register_book3s_purr_sprs(CPUPPCState *env)
 +{
-+    register_non_embedded_sprs(env);
-+    register_sdr1_sprs(env);
-+    register_7xx_sprs(env);
-+
-+    spr_register(env, SPR_L2CR, "L2CR",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, spr_access_nop,
-+                 0x00000000);
-+    /* Thermal management */
-+    register_thrm_sprs(env);
-+
-+    spr_register(env, SPR_750_THRM4, "THRM4",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    /* Hardware implementation registers */
-+    spr_register(env, SPR_750FX_HID2, "HID2",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    /* Memory management */
-+    register_low_BATs(env);
-+    /* PowerPC 750fx & 750gx has 8 DBATs and 8 IBATs */
-+    register_high_BATs(env);
-+    init_excp_7x0(env);
-+    env->dcache_line_size = 32;
-+    env->icache_line_size = 32;
-+    /* Allocate hardware IRQ controller */
-+    ppc6xx_irq_init(env_archcpu(env));
++#if !defined(CONFIG_USER_ONLY)
++    /* PURR & SPURR: Hack - treat these as aliases for the TB for now */
++    spr_register_kvm_hv(env, SPR_PURR,   "PURR",
++                        &spr_read_purr, SPR_NOACCESS,
++                        &spr_read_purr, SPR_NOACCESS,
++                        &spr_read_purr, &spr_write_purr,
++                        KVM_REG_PPC_PURR, 0x00000000);
++    spr_register_kvm_hv(env, SPR_SPURR,   "SPURR",
++                        &spr_read_purr, SPR_NOACCESS,
++                        &spr_read_purr, SPR_NOACCESS,
++                        &spr_read_purr, &spr_write_purr,
++                        KVM_REG_PPC_SPURR, 0x00000000);
++#endif
 +}
 +
-+POWERPC_FAMILY(750gx)(ObjectClass *oc, const void *data)
++void register_power6_dbg_sprs(CPUPPCState *env)
 +{
-+    DeviceClass *dc = DEVICE_CLASS(oc);
-+    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
-+
-+    dc->desc = "PowerPC 750GX";
-+    pcc->init_proc = init_proc_750gx;
-+    pcc->check_pow = check_pow_hid0;
-+    pcc->check_attn = check_attn_none;
-+    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
-+                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
-+                       PPC_FLOAT_FRSQRTE | PPC_FLOAT_STFIWX |
-+                       PPC_CACHE | PPC_CACHE_ICBI | PPC_CACHE_DCBZ |
-+                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
-+                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC |
-+                       PPC_SEGMENT | PPC_EXTERN;
-+    pcc->msr_mask = (1ull << MSR_POW) |
-+                    (1ull << MSR_ILE) |
-+                    (1ull << MSR_EE) |
-+                    (1ull << MSR_PR) |
-+                    (1ull << MSR_FP) |
-+                    (1ull << MSR_ME) |
-+                    (1ull << MSR_FE0) |
-+                    (1ull << MSR_SE) |
-+                    (1ull << MSR_DE) |
-+                    (1ull << MSR_FE1) |
-+                    (1ull << MSR_EP) |
-+                    (1ull << MSR_IR) |
-+                    (1ull << MSR_DR) |
-+                    (1ull << MSR_PMM) |
-+                    (1ull << MSR_RI) |
-+                    (1ull << MSR_LE);
-+    pcc->mmu_model = POWERPC_MMU_32B;
-+    pcc->excp_model = POWERPC_EXCP_7xx;
-+    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
-+    pcc->bfd_mach = bfd_mach_ppc_750;
-+    pcc->flags = POWERPC_FLAG_SE | POWERPC_FLAG_BE |
-+                 POWERPC_FLAG_PMM | POWERPC_FLAG_BUS_CLK;
++#if !defined(CONFIG_USER_ONLY)
++    spr_register(env, SPR_CFAR, "CFAR",
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 &spr_read_cfar, &spr_write_cfar,
++                 0x00000000);
++#endif
 +}
 +
-+static void init_proc_745(CPUPPCState *env)
++void register_power5p_common_sprs(CPUPPCState *env)
 +{
-+    register_non_embedded_sprs(env);
-+    register_sdr1_sprs(env);
-+    register_7xx_sprs(env);
-+    register_745_sprs(env);
-+    /* Thermal management */
-+    register_thrm_sprs(env);
-+
-+    /* Memory management */
-+    register_low_BATs(env);
-+    register_high_BATs(env);
-+    register_6xx_7xx_soft_tlb(env, 64, 2);
-+    init_excp_7x5(env);
-+    env->dcache_line_size = 32;
-+    env->icache_line_size = 32;
-+    /* Allocate hardware IRQ controller */
-+    ppc6xx_irq_init(env_archcpu(env));
++    spr_register_kvm(env, SPR_PPR, "PPR",
++                     &spr_read_generic, &spr_write_generic,
++                     &spr_read_generic, &spr_write_generic,
++                     KVM_REG_PPC_PPR, 0x00000000);
 +}
 +
-+POWERPC_FAMILY(745)(ObjectClass *oc, const void *data)
++void register_power6_common_sprs(CPUPPCState *env)
 +{
-+    DeviceClass *dc = DEVICE_CLASS(oc);
-+    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
-+
-+    dc->desc = "PowerPC 745";
-+    pcc->init_proc = init_proc_745;
-+    pcc->check_pow = check_pow_hid0;
-+    pcc->check_attn = check_attn_none;
-+    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
-+                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
-+                       PPC_FLOAT_FRSQRTE | PPC_FLOAT_STFIWX |
-+                       PPC_CACHE | PPC_CACHE_ICBI | PPC_CACHE_DCBZ |
-+                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
-+                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC | PPC_6xx_TLB |
-+                       PPC_SEGMENT | PPC_EXTERN;
-+    pcc->msr_mask = (1ull << MSR_POW) |
-+                    (1ull << MSR_ILE) |
-+                    (1ull << MSR_EE) |
-+                    (1ull << MSR_PR) |
-+                    (1ull << MSR_FP) |
-+                    (1ull << MSR_ME) |
-+                    (1ull << MSR_FE0) |
-+                    (1ull << MSR_SE) |
-+                    (1ull << MSR_DE) |
-+                    (1ull << MSR_FE1) |
-+                    (1ull << MSR_EP) |
-+                    (1ull << MSR_IR) |
-+                    (1ull << MSR_DR) |
-+                    (1ull << MSR_PMM) |
-+                    (1ull << MSR_RI) |
-+                    (1ull << MSR_LE);
-+    pcc->mmu_model = POWERPC_MMU_SOFT_6xx;
-+    pcc->excp_model = POWERPC_EXCP_7xx;
-+    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
-+    pcc->bfd_mach = bfd_mach_ppc_750;
-+    pcc->flags = POWERPC_FLAG_SE | POWERPC_FLAG_BE |
-+                 POWERPC_FLAG_PMM | POWERPC_FLAG_BUS_CLK;
++#if !defined(CONFIG_USER_ONLY)
++    spr_register_kvm(env, SPR_DSCR, "DSCR",
++                     SPR_NOACCESS, SPR_NOACCESS,
++                     &spr_read_generic, &spr_write_generic,
++                     KVM_REG_PPC_DSCR, 0x00000000);
++#endif
++    /*
++     * Register PCR to report POWERPC_EXCP_PRIV_REG instead of
++     * POWERPC_EXCP_INVAL_SPR in userspace. Permit hypervisor access.
++     */
++    spr_register_hv(env, SPR_PCR, "PCR",
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 &spr_read_generic, &spr_write_pcr,
++                 0x00000000);
 +}
 +
-+static void init_proc_755(CPUPPCState *env)
++void register_HEIR32_spr(CPUPPCState *env)
 +{
-+    init_proc_745(env);
-+    register_755_sprs(env);
++    spr_register_hv(env, SPR_HEIR, "HEIR",
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 &spr_read_generic, &spr_write_generic32,
++                 0x00000000);
 +}
 +
-+POWERPC_FAMILY(755)(ObjectClass *oc, const void *data)
++void register_HEIR64_spr(CPUPPCState *env)
 +{
-+    DeviceClass *dc = DEVICE_CLASS(oc);
-+    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
-+
-+    dc->desc = "PowerPC 755";
-+    pcc->init_proc = init_proc_755;
-+    pcc->check_pow = check_pow_hid0;
-+    pcc->check_attn = check_attn_none;
-+    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
-+                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
-+                       PPC_FLOAT_FRSQRTE | PPC_FLOAT_STFIWX |
-+                       PPC_CACHE | PPC_CACHE_ICBI | PPC_CACHE_DCBZ |
-+                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
-+                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC | PPC_6xx_TLB |
-+                       PPC_SEGMENT | PPC_EXTERN;
-+    pcc->msr_mask = (1ull << MSR_POW) |
-+                    (1ull << MSR_ILE) |
-+                    (1ull << MSR_EE) |
-+                    (1ull << MSR_PR) |
-+                    (1ull << MSR_FP) |
-+                    (1ull << MSR_ME) |
-+                    (1ull << MSR_FE0) |
-+                    (1ull << MSR_SE) |
-+                    (1ull << MSR_DE) |
-+                    (1ull << MSR_FE1) |
-+                    (1ull << MSR_EP) |
-+                    (1ull << MSR_IR) |
-+                    (1ull << MSR_DR) |
-+                    (1ull << MSR_PMM) |
-+                    (1ull << MSR_RI) |
-+                    (1ull << MSR_LE);
-+    pcc->mmu_model = POWERPC_MMU_SOFT_6xx;
-+    pcc->excp_model = POWERPC_EXCP_7xx;
-+    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
-+    pcc->bfd_mach = bfd_mach_ppc_750;
-+    pcc->flags = POWERPC_FLAG_SE | POWERPC_FLAG_BE |
-+                 POWERPC_FLAG_PMM | POWERPC_FLAG_BUS_CLK;
++    spr_register_hv(env, SPR_HEIR, "HEIR",
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 &spr_read_generic, &spr_write_generic,
++                 0x00000000);
 +}
 +
-+static void init_proc_7400(CPUPPCState *env)
++void register_power7_common_sprs(CPUPPCState *env)
 +{
-+    register_non_embedded_sprs(env);
-+    register_sdr1_sprs(env);
-+    register_74xx_sprs(env);
-+    vscr_init(env, 0x00010000);
-+
-+    spr_register(env, SPR_UBAMR, "UBAMR",
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 &spr_read_ureg, SPR_NOACCESS,
++    spr_register(env, SPR_PPR32, "PPR32",
++                 &spr_read_ppr32, &spr_write_ppr32,
++                 &spr_read_ppr32, &spr_write_ppr32,
 +                 0x00000000);
-+
-+    spr_register(env, SPR_MSSCR1, "MSSCR1",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    /* Thermal management */
-+    register_thrm_sprs(env);
-+    /* Memory management */
-+    register_low_BATs(env);
-+    init_excp_7400(env);
-+    env->dcache_line_size = 32;
-+    env->icache_line_size = 32;
-+    /* Allocate hardware IRQ controller */
-+    ppc6xx_irq_init(env_archcpu(env));
 +}
 +
-+POWERPC_FAMILY(7400)(ObjectClass *oc, const void *data)
++void register_power8_tce_address_control_sprs(CPUPPCState *env)
 +{
-+    DeviceClass *dc = DEVICE_CLASS(oc);
-+    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
-+
-+    dc->desc = "PowerPC 7400 (aka G4)";
-+    pcc->init_proc = init_proc_7400;
-+    pcc->check_pow = check_pow_hid0;
-+    pcc->check_attn = check_attn_none;
-+    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
-+                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
-+                       PPC_FLOAT_FSQRT | PPC_FLOAT_FRSQRTE |
-+                       PPC_FLOAT_STFIWX |
-+                       PPC_CACHE | PPC_CACHE_ICBI |
-+                       PPC_CACHE_DCBA | PPC_CACHE_DCBZ |
-+                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
-+                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC |
-+                       PPC_MEM_TLBIA |
-+                       PPC_SEGMENT | PPC_EXTERN |
-+                       PPC_ALTIVEC;
-+    pcc->msr_mask = (1ull << MSR_VR) |
-+                    (1ull << MSR_POW) |
-+                    (1ull << MSR_ILE) |
-+                    (1ull << MSR_EE) |
-+                    (1ull << MSR_PR) |
-+                    (1ull << MSR_FP) |
-+                    (1ull << MSR_ME) |
-+                    (1ull << MSR_FE0) |
-+                    (1ull << MSR_SE) |
-+                    (1ull << MSR_DE) |
-+                    (1ull << MSR_FE1) |
-+                    (1ull << MSR_EP) |
-+                    (1ull << MSR_IR) |
-+                    (1ull << MSR_DR) |
-+                    (1ull << MSR_PMM) |
-+                    (1ull << MSR_RI) |
-+                    (1ull << MSR_LE);
-+    pcc->mmu_model = POWERPC_MMU_32B;
-+    pcc->excp_model = POWERPC_EXCP_74xx;
-+    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
-+    pcc->bfd_mach = bfd_mach_ppc_7400;
-+    pcc->flags = POWERPC_FLAG_VRE | POWERPC_FLAG_SE |
-+                 POWERPC_FLAG_BE | POWERPC_FLAG_PMM |
-+                 POWERPC_FLAG_BUS_CLK;
++    spr_register_kvm(env, SPR_TAR, "TAR",
++                     &spr_read_tar, &spr_write_tar,
++                     &spr_read_generic, &spr_write_generic,
++                     KVM_REG_PPC_TAR, 0x00000000);
 +}
 +
-+static void init_proc_7410(CPUPPCState *env)
++void register_power8_tm_sprs(CPUPPCState *env)
 +{
-+    register_non_embedded_sprs(env);
-+    register_sdr1_sprs(env);
-+    register_74xx_sprs(env);
-+    vscr_init(env, 0x00010000);
-+
-+    spr_register(env, SPR_UBAMR, "UBAMR",
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 &spr_read_ureg, SPR_NOACCESS,
++    spr_register_kvm(env, SPR_TFHAR, "TFHAR",
++                     &spr_read_tm, &spr_write_tm,
++                     &spr_read_tm, &spr_write_tm,
++                     KVM_REG_PPC_TFHAR, 0x00000000);
++    spr_register_kvm(env, SPR_TFIAR, "TFIAR",
++                     &spr_read_tm, &spr_write_tm,
++                     &spr_read_tm, &spr_write_tm,
++                     KVM_REG_PPC_TFIAR, 0x00000000);
++    spr_register_kvm(env, SPR_TEXASR, "TEXASR",
++                     &spr_read_tm, &spr_write_tm,
++                     &spr_read_tm, &spr_write_tm,
++                     KVM_REG_PPC_TEXASR, 0x00000000);
++    spr_register(env, SPR_TEXASRU, "TEXASRU",
++                 &spr_read_tm_upper32, &spr_write_tm_upper32,
++                 &spr_read_tm_upper32, &spr_write_tm_upper32,
 +                 0x00000000);
-+    /* Thermal management */
-+    register_thrm_sprs(env);
-+    /* L2PMCR */
-+
-+    spr_register(env, SPR_L2PMCR, "L2PMCR",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    /* LDSTDB */
-+
-+    spr_register(env, SPR_LDSTDB, "LDSTDB",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    /* Memory management */
-+    register_low_BATs(env);
-+    init_excp_7400(env);
-+    env->dcache_line_size = 32;
-+    env->icache_line_size = 32;
-+    /* Allocate hardware IRQ controller */
-+    ppc6xx_irq_init(env_archcpu(env));
 +}
 +
-+POWERPC_FAMILY(7410)(ObjectClass *oc, const void *data)
++void register_power8_ebb_sprs(CPUPPCState *env)
 +{
-+    DeviceClass *dc = DEVICE_CLASS(oc);
-+    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
-+
-+    dc->desc = "PowerPC 7410 (aka G4)";
-+    pcc->init_proc = init_proc_7410;
-+    pcc->check_pow = check_pow_hid0;
-+    pcc->check_attn = check_attn_none;
-+    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
-+                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
-+                       PPC_FLOAT_FSQRT | PPC_FLOAT_FRSQRTE |
-+                       PPC_FLOAT_STFIWX |
-+                       PPC_CACHE | PPC_CACHE_ICBI |
-+                       PPC_CACHE_DCBA | PPC_CACHE_DCBZ |
-+                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
-+                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC |
-+                       PPC_MEM_TLBIA |
-+                       PPC_SEGMENT | PPC_EXTERN |
-+                       PPC_ALTIVEC;
-+    pcc->msr_mask = (1ull << MSR_VR) |
-+                    (1ull << MSR_POW) |
-+                    (1ull << MSR_ILE) |
-+                    (1ull << MSR_EE) |
-+                    (1ull << MSR_PR) |
-+                    (1ull << MSR_FP) |
-+                    (1ull << MSR_ME) |
-+                    (1ull << MSR_FE0) |
-+                    (1ull << MSR_SE) |
-+                    (1ull << MSR_DE) |
-+                    (1ull << MSR_FE1) |
-+                    (1ull << MSR_EP) |
-+                    (1ull << MSR_IR) |
-+                    (1ull << MSR_DR) |
-+                    (1ull << MSR_PMM) |
-+                    (1ull << MSR_RI) |
-+                    (1ull << MSR_LE);
-+    pcc->mmu_model = POWERPC_MMU_32B;
-+    pcc->excp_model = POWERPC_EXCP_74xx;
-+    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
-+    pcc->bfd_mach = bfd_mach_ppc_7400;
-+    pcc->flags = POWERPC_FLAG_VRE | POWERPC_FLAG_SE |
-+                 POWERPC_FLAG_BE | POWERPC_FLAG_PMM |
-+                 POWERPC_FLAG_BUS_CLK;
++    spr_register(env, SPR_BESCRS, "BESCRS",
++                 &spr_read_ebb, &spr_write_ebb,
++                 &spr_read_generic, &spr_write_generic,
++                 0x00000000);
++    spr_register(env, SPR_BESCRSU, "BESCRSU",
++                 &spr_read_ebb_upper32, &spr_write_ebb_upper32,
++                 &spr_read_prev_upper32, &spr_write_prev_upper32,
++                 0x00000000);
++    spr_register(env, SPR_BESCRR, "BESCRR",
++                 &spr_read_ebb, &spr_write_ebb,
++                 &spr_read_generic, &spr_write_generic,
++                 0x00000000);
++    spr_register(env, SPR_BESCRRU, "BESCRRU",
++                 &spr_read_ebb_upper32, &spr_write_ebb_upper32,
++                 &spr_read_prev_upper32, &spr_write_prev_upper32,
++                 0x00000000);
++    spr_register_kvm(env, SPR_EBBHR, "EBBHR",
++                     &spr_read_ebb, &spr_write_ebb,
++                     &spr_read_generic, &spr_write_generic,
++                     KVM_REG_PPC_EBBHR, 0x00000000);
++    spr_register_kvm(env, SPR_EBBRR, "EBBRR",
++                     &spr_read_ebb, &spr_write_ebb,
++                     &spr_read_generic, &spr_write_generic,
++                     KVM_REG_PPC_EBBRR, 0x00000000);
++    spr_register_kvm(env, SPR_BESCR, "BESCR",
++                     &spr_read_ebb, &spr_write_ebb,
++                     &spr_read_generic, &spr_write_generic,
++                     KVM_REG_PPC_BESCR, 0x00000000);
 +}
 +
-+static void init_proc_7440(CPUPPCState *env)
++/* Virtual Time Base */
++void register_vtb_sprs(CPUPPCState *env)
 +{
-+    register_non_embedded_sprs(env);
-+    register_sdr1_sprs(env);
-+    register_74xx_sprs(env);
-+    vscr_init(env, 0x00010000);
-+
-+    spr_register(env, SPR_UBAMR, "UBAMR",
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 0x00000000);
-+    /* LDSTCR */
-+    spr_register(env, SPR_LDSTCR, "LDSTCR",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    /* ICTRL */
-+    spr_register(env, SPR_ICTRL, "ICTRL",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    /* MSSSR0 */
-+    spr_register(env, SPR_MSSSR0, "MSSSR0",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    /* PMC */
-+    spr_register(env, SPR_7XX_PMC5, "PMC5",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+
-+    spr_register(env, SPR_7XX_UPMC5, "UPMC5",
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 0x00000000);
-+
-+    spr_register(env, SPR_7XX_PMC6, "PMC6",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+
-+    spr_register(env, SPR_7XX_UPMC6, "UPMC6",
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 0x00000000);
-+    /* Memory management */
-+    register_low_BATs(env);
-+    init_excp_7450(env);
-+    env->dcache_line_size = 32;
-+    env->icache_line_size = 32;
-+    /* Allocate hardware IRQ controller */
-+    ppc6xx_irq_init(env_archcpu(env));
++    spr_register_kvm_hv(env, SPR_VTB, "VTB",
++                        SPR_NOACCESS, SPR_NOACCESS,
++                        &spr_read_vtb, SPR_NOACCESS,
++                        &spr_read_vtb, &spr_write_vtb,
++                        KVM_REG_PPC_VTB, 0x00000000);
 +}
 +
-+POWERPC_FAMILY(7440)(ObjectClass *oc, const void *data)
++void register_power8_fscr_sprs(CPUPPCState *env)
 +{
-+    DeviceClass *dc = DEVICE_CLASS(oc);
-+    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
-+
-+    dc->desc = "PowerPC 7440 (aka G4)";
-+    pcc->init_proc = init_proc_7440;
-+    pcc->check_pow = check_pow_hid0_74xx;
-+    pcc->check_attn = check_attn_none;
-+    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
-+                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
-+                       PPC_FLOAT_FSQRT | PPC_FLOAT_FRSQRTE |
-+                       PPC_FLOAT_STFIWX |
-+                       PPC_CACHE | PPC_CACHE_ICBI |
-+                       PPC_CACHE_DCBA | PPC_CACHE_DCBZ |
-+                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
-+                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC |
-+                       PPC_MEM_TLBIA |
-+                       PPC_SEGMENT | PPC_EXTERN |
-+                       PPC_ALTIVEC;
-+    pcc->msr_mask = (1ull << MSR_VR) |
-+                    (1ull << MSR_POW) |
-+                    (1ull << MSR_ILE) |
-+                    (1ull << MSR_EE) |
-+                    (1ull << MSR_PR) |
-+                    (1ull << MSR_FP) |
-+                    (1ull << MSR_ME) |
-+                    (1ull << MSR_FE0) |
-+                    (1ull << MSR_SE) |
-+                    (1ull << MSR_DE) |
-+                    (1ull << MSR_FE1) |
-+                    (1ull << MSR_EP) |
-+                    (1ull << MSR_IR) |
-+                    (1ull << MSR_DR) |
-+                    (1ull << MSR_PMM) |
-+                    (1ull << MSR_RI) |
-+                    (1ull << MSR_LE);
-+    pcc->mmu_model = POWERPC_MMU_32B;
-+    pcc->excp_model = POWERPC_EXCP_74xx;
-+    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
-+    pcc->bfd_mach = bfd_mach_ppc_7400;
-+    pcc->flags = POWERPC_FLAG_VRE | POWERPC_FLAG_SE |
-+                 POWERPC_FLAG_BE | POWERPC_FLAG_PMM |
-+                 POWERPC_FLAG_BUS_CLK;
++#if defined(CONFIG_USER_ONLY)
++    target_ulong initval = 1ULL << FSCR_TAR;
++#else
++    target_ulong initval = 0;
++#endif
++    spr_register_kvm(env, SPR_FSCR, "FSCR",
++                     SPR_NOACCESS, SPR_NOACCESS,
++                     &spr_read_generic, &spr_write_generic,
++                     KVM_REG_PPC_FSCR, initval);
 +}
 +
-+static void init_proc_7450(CPUPPCState *env)
++void register_power8_pspb_sprs(CPUPPCState *env)
 +{
-+    register_non_embedded_sprs(env);
-+    register_sdr1_sprs(env);
-+    register_74xx_sprs(env);
-+    vscr_init(env, 0x00010000);
-+    /* Level 3 cache control */
-+    register_l3_ctrl(env);
-+    /* L3ITCR1 */
-+    spr_register(env, SPR_L3ITCR1, "L3ITCR1",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    /* L3ITCR2 */
-+    spr_register(env, SPR_L3ITCR2, "L3ITCR2",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    /* L3ITCR3 */
-+    spr_register(env, SPR_L3ITCR3, "L3ITCR3",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    /* L3OHCR */
-+    spr_register(env, SPR_L3OHCR, "L3OHCR",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+
-+    spr_register(env, SPR_UBAMR, "UBAMR",
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 0x00000000);
-+    /* LDSTCR */
-+    spr_register(env, SPR_LDSTCR, "LDSTCR",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    /* ICTRL */
-+    spr_register(env, SPR_ICTRL, "ICTRL",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    /* MSSSR0 */
-+    spr_register(env, SPR_MSSSR0, "MSSSR0",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    /* PMC */
-+    spr_register(env, SPR_7XX_PMC5, "PMC5",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+
-+    spr_register(env, SPR_7XX_UPMC5, "UPMC5",
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 0x00000000);
-+
-+    spr_register(env, SPR_7XX_PMC6, "PMC6",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+
-+    spr_register(env, SPR_7XX_UPMC6, "UPMC6",
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 0x00000000);
-+    /* Memory management */
-+    register_low_BATs(env);
-+    init_excp_7450(env);
-+    env->dcache_line_size = 32;
-+    env->icache_line_size = 32;
-+    /* Allocate hardware IRQ controller */
-+    ppc6xx_irq_init(env_archcpu(env));
++    spr_register_kvm(env, SPR_PSPB, "PSPB",
++                     SPR_NOACCESS, SPR_NOACCESS,
++                     &spr_read_generic, &spr_write_generic32,
++                     KVM_REG_PPC_PSPB, 0);
 +}
 +
-+POWERPC_FAMILY(7450)(ObjectClass *oc, const void *data)
++void register_power8_dpdes_sprs(CPUPPCState *env)
 +{
-+    DeviceClass *dc = DEVICE_CLASS(oc);
-+    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
-+
-+    dc->desc = "PowerPC 7450 (aka G4)";
-+    pcc->init_proc = init_proc_7450;
-+    pcc->check_pow = check_pow_hid0_74xx;
-+    pcc->check_attn = check_attn_none;
-+    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
-+                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
-+                       PPC_FLOAT_FSQRT | PPC_FLOAT_FRSQRTE |
-+                       PPC_FLOAT_STFIWX |
-+                       PPC_CACHE | PPC_CACHE_ICBI |
-+                       PPC_CACHE_DCBA | PPC_CACHE_DCBZ |
-+                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
-+                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC |
-+                       PPC_MEM_TLBIA |
-+                       PPC_SEGMENT | PPC_EXTERN |
-+                       PPC_ALTIVEC;
-+    pcc->msr_mask = (1ull << MSR_VR) |
-+                    (1ull << MSR_POW) |
-+                    (1ull << MSR_ILE) |
-+                    (1ull << MSR_EE) |
-+                    (1ull << MSR_PR) |
-+                    (1ull << MSR_FP) |
-+                    (1ull << MSR_ME) |
-+                    (1ull << MSR_FE0) |
-+                    (1ull << MSR_SE) |
-+                    (1ull << MSR_DE) |
-+                    (1ull << MSR_FE1) |
-+                    (1ull << MSR_EP) |
-+                    (1ull << MSR_IR) |
-+                    (1ull << MSR_DR) |
-+                    (1ull << MSR_PMM) |
-+                    (1ull << MSR_RI) |
-+                    (1ull << MSR_LE);
-+    pcc->mmu_model = POWERPC_MMU_32B;
-+    pcc->excp_model = POWERPC_EXCP_74xx;
-+    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
-+    pcc->bfd_mach = bfd_mach_ppc_7400;
-+    pcc->flags = POWERPC_FLAG_VRE | POWERPC_FLAG_SE |
-+                 POWERPC_FLAG_BE | POWERPC_FLAG_PMM |
-+                 POWERPC_FLAG_BUS_CLK;
++#if !defined(CONFIG_USER_ONLY)
++    /* Directed Privileged Door-bell Exception State, used for IPI */
++    spr_register_kvm_hv(env, SPR_DPDES, "DPDES",
++                        SPR_NOACCESS, SPR_NOACCESS,
++                        &spr_read_dpdes, SPR_NOACCESS,
++                        &spr_read_dpdes, &spr_write_dpdes,
++                        KVM_REG_PPC_DPDES, 0x00000000);
++#endif
 +}
 +
-+static void init_proc_7445(CPUPPCState *env)
++void register_power8_ic_sprs(CPUPPCState *env)
 +{
-+    register_non_embedded_sprs(env);
-+    register_sdr1_sprs(env);
-+    register_74xx_sprs(env);
-+    vscr_init(env, 0x00010000);
-+    /* LDSTCR */
-+    spr_register(env, SPR_LDSTCR, "LDSTCR",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    /* ICTRL */
-+    spr_register(env, SPR_ICTRL, "ICTRL",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    /* MSSSR0 */
-+    spr_register(env, SPR_MSSSR0, "MSSSR0",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    /* PMC */
-+    spr_register(env, SPR_7XX_PMC5, "PMC5",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+
-+    spr_register(env, SPR_7XX_UPMC5, "UPMC5",
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 0x00000000);
-+
-+    spr_register(env, SPR_7XX_PMC6, "PMC6",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+
-+    spr_register(env, SPR_7XX_UPMC6, "UPMC6",
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 0x00000000);
-+    /* SPRGs */
-+    spr_register(env, SPR_SPRG4, "SPRG4",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    spr_register(env, SPR_USPRG4, "USPRG4",
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 0x00000000);
-+    spr_register(env, SPR_SPRG5, "SPRG5",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    spr_register(env, SPR_USPRG5, "USPRG5",
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 0x00000000);
-+    spr_register(env, SPR_SPRG6, "SPRG6",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    spr_register(env, SPR_USPRG6, "USPRG6",
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 0x00000000);
-+    spr_register(env, SPR_SPRG7, "SPRG7",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    spr_register(env, SPR_USPRG7, "USPRG7",
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 0x00000000);
-+    /* Memory management */
-+    register_low_BATs(env);
-+    register_high_BATs(env);
-+    init_excp_7450(env);
-+    env->dcache_line_size = 32;
-+    env->icache_line_size = 32;
-+    /* Allocate hardware IRQ controller */
-+    ppc6xx_irq_init(env_archcpu(env));
++#if !defined(CONFIG_USER_ONLY)
++    spr_register_hv(env, SPR_IC, "IC",
++                    SPR_NOACCESS, SPR_NOACCESS,
++                    &spr_read_generic, SPR_NOACCESS,
++                    &spr_read_generic, &spr_write_generic,
++                    0);
++#endif
 +}
 +
-+POWERPC_FAMILY(7445)(ObjectClass *oc, const void *data)
++/* SPRs specific to IBM POWER CPUs */
++static void register_power_common_book4_sprs(CPUPPCState *env)
 +{
-+    DeviceClass *dc = DEVICE_CLASS(oc);
-+    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
-+
-+    dc->desc = "PowerPC 7445 (aka G4)";
-+    pcc->init_proc = init_proc_7445;
-+    pcc->check_pow = check_pow_hid0_74xx;
-+    pcc->check_attn = check_attn_none;
-+    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
-+                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
-+                       PPC_FLOAT_FSQRT | PPC_FLOAT_FRSQRTE |
-+                       PPC_FLOAT_STFIWX |
-+                       PPC_CACHE | PPC_CACHE_ICBI |
-+                       PPC_CACHE_DCBA | PPC_CACHE_DCBZ |
-+                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
-+                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC |
-+                       PPC_MEM_TLBIA |
-+                       PPC_SEGMENT | PPC_EXTERN |
-+                       PPC_ALTIVEC;
-+    pcc->msr_mask = (1ull << MSR_VR) |
-+                    (1ull << MSR_POW) |
-+                    (1ull << MSR_ILE) |
-+                    (1ull << MSR_EE) |
-+                    (1ull << MSR_PR) |
-+                    (1ull << MSR_FP) |
-+                    (1ull << MSR_ME) |
-+                    (1ull << MSR_FE0) |
-+                    (1ull << MSR_SE) |
-+                    (1ull << MSR_DE) |
-+                    (1ull << MSR_FE1) |
-+                    (1ull << MSR_EP) |
-+                    (1ull << MSR_IR) |
-+                    (1ull << MSR_DR) |
-+                    (1ull << MSR_PMM) |
-+                    (1ull << MSR_RI) |
-+                    (1ull << MSR_LE);
-+    pcc->mmu_model = POWERPC_MMU_32B;
-+    pcc->excp_model = POWERPC_EXCP_74xx;
-+    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
-+    pcc->bfd_mach = bfd_mach_ppc_7400;
-+    pcc->flags = POWERPC_FLAG_VRE | POWERPC_FLAG_SE |
-+                 POWERPC_FLAG_BE | POWERPC_FLAG_PMM |
-+                 POWERPC_FLAG_BUS_CLK;
++#if !defined(CONFIG_USER_ONLY)
++    spr_register_hv(env, SPR_HID0, "HID0",
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 &spr_read_generic, &spr_core_write_generic,
++                 0x00000000);
++    spr_register_hv(env, SPR_TSCR, "TSCR",
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 &spr_read_generic, &spr_core_write_generic32,
++                 0x00000000);
++    spr_register_hv(env, SPR_HMER, "HMER",
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 &spr_read_generic, &spr_write_hmer,
++                 0x00000000);
++    spr_register_hv(env, SPR_HMEER, "HMEER",
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 &spr_read_generic, &spr_core_write_generic,
++                 0x00000000);
++    spr_register_hv(env, SPR_TFMR, "TFMR",
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 &spr_read_tfmr, &spr_write_tfmr,
++                 0x00000000);
++    spr_register_hv(env, SPR_TRIG1, "TRIG1",
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 &spr_access_nop, &spr_write_generic,
++                 &spr_access_nop, &spr_write_generic,
++                 0x00000000);
++    spr_register_hv(env, SPR_TRIG2, "TRIG2",
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 &spr_access_nop, &spr_write_generic,
++                 &spr_access_nop, &spr_write_generic,
++                 0x00000000);
++    spr_register_hv(env, SPR_LDBAR, "LDBAR",
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 &spr_read_generic, &spr_core_lpar_write_generic,
++                 0x00000000);
++    spr_register_hv(env, SPR_POWER_TTR, "TTR",
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 SPR_NOACCESS, SPR_NOACCESS,
++                 &spr_read_generic, &spr_core_write_generic,
++                 0x00000000);
++#endif
 +}
 +
-+static void init_proc_7455(CPUPPCState *env)
++void register_power9_book4_sprs(CPUPPCState *env)
 +{
-+    register_non_embedded_sprs(env);
-+    register_sdr1_sprs(env);
-+    register_74xx_sprs(env);
-+    vscr_init(env, 0x00010000);
-+    /* Level 3 cache control */
-+    register_l3_ctrl(env);
-+    /* LDSTCR */
-+    spr_register(env, SPR_LDSTCR, "LDSTCR",
++    /* Add a number of P9 book4 registers */
++    register_power_common_book4_sprs(env);
++#if !defined(CONFIG_USER_ONLY)
++    spr_register_kvm(env, SPR_WORT, "WORT",
++                     SPR_NOACCESS, SPR_NOACCESS,
++                     &spr_read_generic, &spr_write_generic,
++                     KVM_REG_PPC_WORT, 0);
++    spr_register_hv(env, SPR_RWMR, "RWMR",
 +                 SPR_NOACCESS, SPR_NOACCESS,
 +                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    /* ICTRL */
-+    spr_register(env, SPR_ICTRL, "ICTRL",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    /* MSSSR0 */
-+    spr_register(env, SPR_MSSSR0, "MSSSR0",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    /* PMC */
-+    spr_register(env, SPR_7XX_PMC5, "PMC5",
-+                 SPR_NOACCESS, SPR_NOACCESS,
 +                 &spr_read_generic, &spr_write_generic,
 +                 0x00000000);
 +
-+    spr_register(env, SPR_7XX_UPMC5, "UPMC5",
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 0x00000000);
-+
-+    spr_register(env, SPR_7XX_PMC6, "PMC6",
++    /* SPRC/SPRD exist in earlier CPUs but only tested on POWER9/10 */
++    spr_register_hv(env, SPR_POWER_SPRC, "SPRC",
 +                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+
-+    spr_register(env, SPR_7XX_UPMC6, "UPMC6",
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 0x00000000);
-+    /* SPRGs */
-+    spr_register(env, SPR_SPRG4, "SPRG4",
 +                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
++                 &spr_read_generic, &spr_write_sprc,
 +                 0x00000000);
-+    spr_register(env, SPR_USPRG4, "USPRG4",
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 0x00000000);
-+    spr_register(env, SPR_SPRG5, "SPRG5",
++    spr_register_hv(env, SPR_POWER_SPRD, "SPRD",
 +                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    spr_register(env, SPR_USPRG5, "USPRG5",
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 0x00000000);
-+    spr_register(env, SPR_SPRG6, "SPRG6",
 +                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
++                 &spr_read_sprd, &spr_write_sprd,
 +                 0x00000000);
-+    spr_register(env, SPR_USPRG6, "USPRG6",
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 0x00000000);
-+    spr_register(env, SPR_SPRG7, "SPRG7",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    spr_register(env, SPR_USPRG7, "USPRG7",
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 0x00000000);
-+    /* Memory management */
-+    register_low_BATs(env);
-+    register_high_BATs(env);
-+    init_excp_7450(env);
-+    env->dcache_line_size = 32;
-+    env->icache_line_size = 32;
-+    /* Allocate hardware IRQ controller */
-+    ppc6xx_irq_init(env_archcpu(env));
++#endif
 +}
 +
-+POWERPC_FAMILY(7455)(ObjectClass *oc, const void *data)
++void register_power8_book4_sprs(CPUPPCState *env)
 +{
-+    DeviceClass *dc = DEVICE_CLASS(oc);
-+    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
-+
-+    dc->desc = "PowerPC 7455 (aka G4)";
-+    pcc->init_proc = init_proc_7455;
-+    pcc->check_pow = check_pow_hid0_74xx;
-+    pcc->check_attn = check_attn_none;
-+    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
-+                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
-+                       PPC_FLOAT_FSQRT | PPC_FLOAT_FRSQRTE |
-+                       PPC_FLOAT_STFIWX |
-+                       PPC_CACHE | PPC_CACHE_ICBI |
-+                       PPC_CACHE_DCBA | PPC_CACHE_DCBZ |
-+                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
-+                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC |
-+                       PPC_MEM_TLBIA |
-+                       PPC_SEGMENT | PPC_EXTERN |
-+                       PPC_ALTIVEC;
-+    pcc->msr_mask = (1ull << MSR_VR) |
-+                    (1ull << MSR_POW) |
-+                    (1ull << MSR_ILE) |
-+                    (1ull << MSR_EE) |
-+                    (1ull << MSR_PR) |
-+                    (1ull << MSR_FP) |
-+                    (1ull << MSR_ME) |
-+                    (1ull << MSR_FE0) |
-+                    (1ull << MSR_SE) |
-+                    (1ull << MSR_DE) |
-+                    (1ull << MSR_FE1) |
-+                    (1ull << MSR_EP) |
-+                    (1ull << MSR_IR) |
-+                    (1ull << MSR_DR) |
-+                    (1ull << MSR_PMM) |
-+                    (1ull << MSR_RI) |
-+                    (1ull << MSR_LE);
-+    pcc->mmu_model = POWERPC_MMU_32B;
-+    pcc->excp_model = POWERPC_EXCP_74xx;
-+    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
-+    pcc->bfd_mach = bfd_mach_ppc_7400;
-+    pcc->flags = POWERPC_FLAG_VRE | POWERPC_FLAG_SE |
-+                 POWERPC_FLAG_BE | POWERPC_FLAG_PMM |
-+                 POWERPC_FLAG_BUS_CLK;
++    /* Add a number of P8 book4 registers */
++    register_power_common_book4_sprs(env);
++#if !defined(CONFIG_USER_ONLY)
++    spr_register_kvm(env, SPR_ACOP, "ACOP",
++                     SPR_NOACCESS, SPR_NOACCESS,
++                     &spr_read_generic, &spr_write_generic,
++                     KVM_REG_PPC_ACOP, 0);
++    /* PID is only in BookE in ISA v2.07 */
++    spr_register_kvm(env, SPR_BOOKS_PID, "PIDR",
++                     SPR_NOACCESS, SPR_NOACCESS,
++                     &spr_read_generic, &spr_write_pidr,
++                     KVM_REG_PPC_PID, 0);
++    spr_register_kvm(env, SPR_WORT, "WORT",
++                     SPR_NOACCESS, SPR_NOACCESS,
++                     &spr_read_generic, &spr_write_generic,
++                     KVM_REG_PPC_WORT, 0);
++#endif
 +}
 +
-+static void init_proc_7457(CPUPPCState *env)
++void register_power7_book4_sprs(CPUPPCState *env)
 +{
-+    register_non_embedded_sprs(env);
-+    register_sdr1_sprs(env);
-+    register_74xx_sprs(env);
-+    vscr_init(env, 0x00010000);
-+    /* Level 3 cache control */
-+    register_l3_ctrl(env);
-+    /* L3ITCR1 */
-+    spr_register(env, SPR_L3ITCR1, "L3ITCR1",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    /* L3ITCR2 */
-+    spr_register(env, SPR_L3ITCR2, "L3ITCR2",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    /* L3ITCR3 */
-+    spr_register(env, SPR_L3ITCR3, "L3ITCR3",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    /* L3OHCR */
-+    spr_register(env, SPR_L3OHCR, "L3OHCR",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    /* LDSTCR */
-+    spr_register(env, SPR_LDSTCR, "LDSTCR",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    /* ICTRL */
-+    spr_register(env, SPR_ICTRL, "ICTRL",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    /* MSSSR0 */
-+    spr_register(env, SPR_MSSSR0, "MSSSR0",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    /* PMC */
-+    spr_register(env, SPR_7XX_PMC5, "PMC5",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+
-+    spr_register(env, SPR_7XX_UPMC5, "UPMC5",
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 0x00000000);
-+
-+    spr_register(env, SPR_7XX_PMC6, "PMC6",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+
-+    spr_register(env, SPR_7XX_UPMC6, "UPMC6",
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 0x00000000);
-+    /* SPRGs */
-+    spr_register(env, SPR_SPRG4, "SPRG4",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    spr_register(env, SPR_USPRG4, "USPRG4",
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 0x00000000);
-+    spr_register(env, SPR_SPRG5, "SPRG5",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    spr_register(env, SPR_USPRG5, "USPRG5",
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 0x00000000);
-+    spr_register(env, SPR_SPRG6, "SPRG6",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    spr_register(env, SPR_USPRG6, "USPRG6",
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 0x00000000);
-+    spr_register(env, SPR_SPRG7, "SPRG7",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    spr_register(env, SPR_USPRG7, "USPRG7",
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 0x00000000);
-+    /* Memory management */
-+    register_low_BATs(env);
-+    register_high_BATs(env);
-+    init_excp_7450(env);
-+    env->dcache_line_size = 32;
-+    env->icache_line_size = 32;
-+    /* Allocate hardware IRQ controller */
-+    ppc6xx_irq_init(env_archcpu(env));
++    /* Add a number of P7 book4 registers */
++#if !defined(CONFIG_USER_ONLY)
++    register_power_common_book4_sprs(env);
++    spr_register_kvm(env, SPR_ACOP, "ACOP",
++                     SPR_NOACCESS, SPR_NOACCESS,
++                     &spr_read_generic, &spr_write_generic,
++                     KVM_REG_PPC_ACOP, 0);
++    /* PID is only in BookE in ISA v2.06 */
++    spr_register_kvm(env, SPR_BOOKS_PID, "PIDR",
++                     SPR_NOACCESS, SPR_NOACCESS,
++                     &spr_read_generic, &spr_write_generic32,
++                     KVM_REG_PPC_PID, 0);
++#endif
 +}
 +
-+POWERPC_FAMILY(7457)(ObjectClass *oc, const void *data)
++void register_power8_rpr_sprs(CPUPPCState *env)
 +{
-+    DeviceClass *dc = DEVICE_CLASS(oc);
-+    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
-+
-+    dc->desc = "PowerPC 7457 (aka G4)";
-+    pcc->init_proc = init_proc_7457;
-+    pcc->check_pow = check_pow_hid0_74xx;
-+    pcc->check_attn = check_attn_none;
-+    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
-+                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
-+                       PPC_FLOAT_FSQRT | PPC_FLOAT_FRSQRTE |
-+                       PPC_FLOAT_STFIWX |
-+                       PPC_CACHE | PPC_CACHE_ICBI |
-+                       PPC_CACHE_DCBA | PPC_CACHE_DCBZ |
-+                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
-+                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC |
-+                       PPC_MEM_TLBIA |
-+                       PPC_SEGMENT | PPC_EXTERN |
-+                       PPC_ALTIVEC;
-+    pcc->msr_mask = (1ull << MSR_VR) |
-+                    (1ull << MSR_POW) |
-+                    (1ull << MSR_ILE) |
-+                    (1ull << MSR_EE) |
-+                    (1ull << MSR_PR) |
-+                    (1ull << MSR_FP) |
-+                    (1ull << MSR_ME) |
-+                    (1ull << MSR_FE0) |
-+                    (1ull << MSR_SE) |
-+                    (1ull << MSR_DE) |
-+                    (1ull << MSR_FE1) |
-+                    (1ull << MSR_EP) |
-+                    (1ull << MSR_IR) |
-+                    (1ull << MSR_DR) |
-+                    (1ull << MSR_PMM) |
-+                    (1ull << MSR_RI) |
-+                    (1ull << MSR_LE);
-+    pcc->mmu_model = POWERPC_MMU_32B;
-+    pcc->excp_model = POWERPC_EXCP_74xx;
-+    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
-+    pcc->bfd_mach = bfd_mach_ppc_7400;
-+    pcc->flags = POWERPC_FLAG_VRE | POWERPC_FLAG_SE |
-+                 POWERPC_FLAG_BE | POWERPC_FLAG_PMM |
-+                 POWERPC_FLAG_BUS_CLK;
++#if !defined(CONFIG_USER_ONLY)
++    spr_register_hv(env, SPR_RPR, "RPR",
++                    SPR_NOACCESS, SPR_NOACCESS,
++                    SPR_NOACCESS, SPR_NOACCESS,
++                    &spr_read_generic, &spr_core_write_generic,
++                    0x00000103070F1F3F);
++#endif
 +}
 +
-+static void init_proc_e600(CPUPPCState *env)
++void register_power9_mmu_sprs(CPUPPCState *env)
 +{
-+    register_non_embedded_sprs(env);
-+    register_sdr1_sprs(env);
-+    register_74xx_sprs(env);
-+    vscr_init(env, 0x00010000);
-+
-+    spr_register(env, SPR_UBAMR, "UBAMR",
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 0x00000000);
-+
-+    spr_register(env, SPR_LDSTCR, "LDSTCR",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+
-+    spr_register(env, SPR_ICTRL, "ICTRL",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+
-+    spr_register(env, SPR_MSSSR0, "MSSSR0",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+
-+    spr_register(env, SPR_7XX_PMC5, "PMC5",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+
-+    spr_register(env, SPR_7XX_UPMC5, "UPMC5",
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 0x00000000);
-+
-+    spr_register(env, SPR_7XX_PMC6, "PMC6",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+
-+    spr_register(env, SPR_7XX_UPMC6, "UPMC6",
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 0x00000000);
-+    /* SPRGs */
-+    spr_register(env, SPR_SPRG4, "SPRG4",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    spr_register(env, SPR_USPRG4, "USPRG4",
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 0x00000000);
-+    spr_register(env, SPR_SPRG5, "SPRG5",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    spr_register(env, SPR_USPRG5, "USPRG5",
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 0x00000000);
-+    spr_register(env, SPR_SPRG6, "SPRG6",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    spr_register(env, SPR_USPRG6, "USPRG6",
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 0x00000000);
-+    spr_register(env, SPR_SPRG7, "SPRG7",
-+                 SPR_NOACCESS, SPR_NOACCESS,
-+                 &spr_read_generic, &spr_write_generic,
-+                 0x00000000);
-+    spr_register(env, SPR_USPRG7, "USPRG7",
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 &spr_read_ureg, SPR_NOACCESS,
-+                 0x00000000);
-+    /* Memory management */
-+    register_low_BATs(env);
-+    register_high_BATs(env);
-+    init_excp_7450(env);
-+    env->dcache_line_size = 32;
-+    env->icache_line_size = 32;
-+    /* Allocate hardware IRQ controller */
-+    ppc6xx_irq_init(env_archcpu(env));
++#if !defined(CONFIG_USER_ONLY)
++    /* Partition Table Control */
++    spr_register_kvm_hv(env, SPR_PTCR, "PTCR",
++                        SPR_NOACCESS, SPR_NOACCESS,
++                        SPR_NOACCESS, SPR_NOACCESS,
++                        &spr_read_generic, &spr_write_ptcr,
++                        KVM_REG_PPC_PTCR, 0x00000000);
++    /* Address Segment Descriptor Register */
++    spr_register_hv(env, SPR_ASDR, "ASDR",
++                    SPR_NOACCESS, SPR_NOACCESS,
++                    SPR_NOACCESS, SPR_NOACCESS,
++                    &spr_read_generic, &spr_write_generic,
++                    0x0000000000000000);
++    /* PID is part of the BookS ISA from v3.0 */
++    spr_register_kvm(env, SPR_BOOKS_PID, "PIDR",
++                     SPR_NOACCESS, SPR_NOACCESS,
++                     &spr_read_generic, &spr_write_pidr,
++                     KVM_REG_PPC_PID, 0);
++#endif
 +}
 +
-+POWERPC_FAMILY(e600)(ObjectClass *oc, const void *data)
++void register_power10_hash_sprs(CPUPPCState *env)
 +{
-+    DeviceClass *dc = DEVICE_CLASS(oc);
-+    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
-+
-+    dc->desc = "PowerPC e600";
-+    pcc->init_proc = init_proc_e600;
-+    pcc->check_pow = check_pow_hid0_74xx;
-+    pcc->check_attn = check_attn_none;
-+    pcc->insns_flags = PPC_INSNS_BASE | PPC_STRING | PPC_MFTB |
-+                       PPC_FLOAT | PPC_FLOAT_FSEL | PPC_FLOAT_FRES |
-+                       PPC_FLOAT_FSQRT | PPC_FLOAT_FRSQRTE |
-+                       PPC_FLOAT_STFIWX |
-+                       PPC_CACHE | PPC_CACHE_ICBI |
-+                       PPC_CACHE_DCBA | PPC_CACHE_DCBZ |
-+                       PPC_MEM_SYNC | PPC_MEM_EIEIO |
-+                       PPC_MEM_TLBIE | PPC_MEM_TLBSYNC |
-+                       PPC_MEM_TLBIA |
-+                       PPC_SEGMENT | PPC_EXTERN |
-+                       PPC_ALTIVEC;
-+    pcc->insns_flags2 = PPC_NONE;
-+    pcc->msr_mask = (1ull << MSR_VR) |
-+                    (1ull << MSR_POW) |
-+                    (1ull << MSR_ILE) |
-+                    (1ull << MSR_EE) |
-+                    (1ull << MSR_PR) |
-+                    (1ull << MSR_FP) |
-+                    (1ull << MSR_ME) |
-+                    (1ull << MSR_FE0) |
-+                    (1ull << MSR_SE) |
-+                    (1ull << MSR_DE) |
-+                    (1ull << MSR_FE1) |
-+                    (1ull << MSR_EP) |
-+                    (1ull << MSR_IR) |
-+                    (1ull << MSR_DR) |
-+                    (1ull << MSR_PMM) |
-+                    (1ull << MSR_RI) |
-+                    (1ull << MSR_LE);
-+    pcc->mmu_model = POWERPC_MMU_32B;
-+    pcc->excp_model = POWERPC_EXCP_74xx;
-+    pcc->bus_model = PPC_FLAGS_INPUT_6xx;
-+    pcc->bfd_mach = bfd_mach_ppc_7400;
-+    pcc->flags = POWERPC_FLAG_VRE | POWERPC_FLAG_SE |
-+                 POWERPC_FLAG_BE | POWERPC_FLAG_PMM |
-+                 POWERPC_FLAG_BUS_CLK;
++    /*
++     * it's the OS responsibility to generate a random value for the registers
++     * in each process' context. So, initialize it with 0 here.
++     */
++    uint64_t hashkeyr_initial_value = 0, hashpkeyr_initial_value = 0;
++#if defined(CONFIG_USER_ONLY)
++    /* in linux-user, setup the hash register with a random value */
++    GRand *rand = g_rand_new();
++    hashkeyr_initial_value =
++        ((uint64_t)g_rand_int(rand) << 32) | (uint64_t)g_rand_int(rand);
++    hashpkeyr_initial_value =
++        ((uint64_t)g_rand_int(rand) << 32) | (uint64_t)g_rand_int(rand);
++    g_rand_free(rand);
++#endif
++    spr_register_kvm(env, SPR_HASHKEYR, "HASHKEYR",
++            SPR_NOACCESS, SPR_NOACCESS,
++            &spr_read_generic, &spr_write_generic,
++            KVM_REG_PPC_HASHKEYR, hashkeyr_initial_value);
++    spr_register_kvm_hv(env, SPR_HASHPKEYR, "HASHPKEYR",
++            SPR_NOACCESS, SPR_NOACCESS,
++            SPR_NOACCESS, SPR_NOACCESS,
++            &spr_read_generic, &spr_write_generic,
++            KVM_REG_PPC_HASHPKEYR, hashpkeyr_initial_value);
 +}
++
++void register_power10_dexcr_sprs(CPUPPCState *env)
++{
++    spr_register_kvm(env, SPR_DEXCR, "DEXCR",
++            SPR_NOACCESS, SPR_NOACCESS,
++            &spr_read_generic, &spr_write_generic, KVM_REG_PPC_DEXCR,
++            0);
++
++    spr_register(env, SPR_UDEXCR, "UDEXCR",
++            &spr_read_dexcr_ureg, SPR_NOACCESS,
++            &spr_read_dexcr_ureg, SPR_NOACCESS,
++            0);
++
++    spr_register_hv(env, SPR_HDEXCR, "HDEXCR",
++            SPR_NOACCESS, SPR_NOACCESS,
++            SPR_NOACCESS, SPR_NOACCESS,
++            &spr_read_generic, &spr_write_generic,
++            0);
++
++    spr_register(env, SPR_UHDEXCR, "UHDEXCR",
++            &spr_read_dexcr_ureg, SPR_NOACCESS,
++            &spr_read_dexcr_ureg, SPR_NOACCESS,
++            0);
++}
++
++/*
++ * Initialize PMU counter overflow timers for Power8 and
++ * newer Power chips when using TCG.
++ */
++void init_tcg_pmu_power8(CPUPPCState *env)
++{
++    /* Init PMU overflow timers */
++    if (tcg_enabled()) {
++        cpu_ppc_pmu_init(env);
++    }
++}
++
++#endif /* defined(TARGET_PPC64) */
+diff --git a/target/ppc/cpu_spr_book3s64.h b/target/ppc/cpu_spr_book3s64.h
+new file mode 100644
+index 0000000000..2d391ca10c
+--- /dev/null
++++ b/target/ppc/cpu_spr_book3s64.h
+@@ -0,0 +1,78 @@
++/*
++ * PowerPC CPU initialization: Book3S 64-bit SPR registration
++ *
++ *  Copyright (c) 2003-2007 Jocelyn Mayer
++ *  Copyright 2011 Freescale Semiconductor, Inc.
++ *
++ * This library is free software; you can redistribute it and/or
++ * modify it under the terms of the GNU Lesser General Public
++ * License as published by the Free Software Foundation; either
++ * version 2.1 of the License, or (at your option) any later version.
++ *
++ * This library is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++ * Lesser General Public License for more details.
++ *
++ * You should have received a copy of the GNU Lesser General Public
++ * License along with this library; if not, see <http://www.gnu.org/licenses/>.
++ *
++ * SPDX-License-Identifier: LGPL-2.1-or-later
++ */
++#ifndef CPU_SPR_BOOK3S64_H
++#define CPU_SPR_BOOK3S64_H
++
++#include "cpu.h"
++
++#if defined(TARGET_PPC64)
++void register_amr_sprs(CPUPPCState *env);
++void register_iamr_sprs(CPUPPCState *env);
++void register_970_hid_sprs(CPUPPCState *env);
++void register_970_hior_sprs(CPUPPCState *env);
++void register_book3s_ctrl_sprs(CPUPPCState *env);
++void register_book3s_altivec_sprs(CPUPPCState *env);
++void register_book3s_dbg_sprs(CPUPPCState *env);
++void register_book3s_207_dbg_sprs(CPUPPCState *env);
++void register_book3s_310_dbg_sprs(CPUPPCState *env);
++void register_970_dbg_sprs(CPUPPCState *env);
++void register_book3s_pmu_sup_sprs(CPUPPCState *env);
++void register_book3s_pmu_user_sprs(CPUPPCState *env);
++void register_970_pmu_sup_sprs(CPUPPCState *env);
++void register_970_pmu_user_sprs(CPUPPCState *env);
++void register_power8_pmu_sup_sprs(CPUPPCState *env);
++void register_power8_pmu_user_sprs(CPUPPCState *env);
++void register_power10_pmu_sup_sprs(CPUPPCState *env);
++void register_power10_pmu_user_sprs(CPUPPCState *env);
++void register_power5p_ear_sprs(CPUPPCState *env);
++void register_power5p_tb_sprs(CPUPPCState *env);
++void register_970_lpar_sprs(CPUPPCState *env);
++void register_power5p_lpar_sprs(CPUPPCState *env);
++void register_book3s_ids_sprs(CPUPPCState *env);
++void register_rmor_sprs(CPUPPCState *env);
++void register_power8_ids_sprs(CPUPPCState *env);
++void register_book3s_purr_sprs(CPUPPCState *env);
++void register_power6_dbg_sprs(CPUPPCState *env);
++void register_power5p_common_sprs(CPUPPCState *env);
++void register_power6_common_sprs(CPUPPCState *env);
++void register_HEIR32_spr(CPUPPCState *env);
++void register_HEIR64_spr(CPUPPCState *env);
++void register_power7_common_sprs(CPUPPCState *env);
++void register_power8_tce_address_control_sprs(CPUPPCState *env);
++void register_power8_tm_sprs(CPUPPCState *env);
++void register_power8_ebb_sprs(CPUPPCState *env);
++void register_vtb_sprs(CPUPPCState *env);
++void register_power8_fscr_sprs(CPUPPCState *env);
++void register_power8_pspb_sprs(CPUPPCState *env);
++void register_power8_dpdes_sprs(CPUPPCState *env);
++void register_power8_ic_sprs(CPUPPCState *env);
++void register_power9_book4_sprs(CPUPPCState *env);
++void register_power8_book4_sprs(CPUPPCState *env);
++void register_power7_book4_sprs(CPUPPCState *env);
++void register_power8_rpr_sprs(CPUPPCState *env);
++void register_power9_mmu_sprs(CPUPPCState *env);
++void register_power10_hash_sprs(CPUPPCState *env);
++void register_power10_dexcr_sprs(CPUPPCState *env);
++void init_tcg_pmu_power8(CPUPPCState *env);
++#endif /* defined(TARGET_PPC64) */
++
++#endif /* CPU_SPR_BOOK3S64_H */
 diff --git a/target/ppc/meson.build b/target/ppc/meson.build
-index 1b0df8faa5..16021d1811 100644
+index 7970efff39..1b0df8faa5 100644
 --- a/target/ppc/meson.build
 +++ b/target/ppc/meson.build
 @@ -4,6 +4,7 @@ ppc_ss.add(files(
    'cpu.c',
    'cpu_init_excp.c',
    'cpu_init.c',
-+  'cpu_proc_book3s32.c',
-   'cpu_spr_book3s64.c',
++  'cpu_spr_book3s64.c',
    'cpu_spr_embedded.c',
    'cpu_spr_book3s32.c',
+   'excp_helper.c',
 -- 
 2.56.1
 
