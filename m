@@ -1,120 +1,98 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79376606A320
-	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 10:14:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E46C4606A31F
+	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 10:15:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TwzGQUAD;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=t5tfm7je
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=jyp+lv+P
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdm1s-0007lu-NP; Wed, 16 Dec 2026 05:14:36 -0500
+	id 1xdm2y-0008PO-K8; Wed, 16 Dec 2026 05:15:45 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xdm1q-0007lO-0n
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 05:14:34 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xdm1o-0000ZP-GL
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 05:14:33 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797416071;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=McJfRXjuG9DsHK2nh2kO8M/vDSb6YQtz1cmDXn+m55Q=;
- b=TwzGQUADFTfvlp1Q0pjmEDf7IGlQSORfQy9k+gQWa1SsB3kE2P9icUZx+sV+wz7ZKOrEB2
- XKluczKnY8G8iGG7ZQw3Gc7xZYBXMR7iP0IyigpnzUn5mdbo2aSwsp3b9mwFf2C5/G4MfH
- WzaX1CbGOQETbza4hUDqVCWEotSOyFQ=
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
- [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-480-fv0lWPTGPpGFJVzskIbW_Q-1; Wed, 16 Dec 2026 10:14:28 +0000
-X-MC-Unique: fv0lWPTGPpGFJVzskIbW_Q-1
-X-Mimecast-MFC-AGG-ID: fv0lWPTGPpGFJVzskIbW_Q_1797416067
-Received: by mail-wr1-f69.google.com with SMTP id
- ffacd0b85a97d-4cdb04d7ecaso1544747f8f.1
- for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 02:14:28 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
+ id 1xdm2r-0008Os-P2
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 05:15:38 -0500
+Received: from mail-wr1-x433.google.com ([2a00:1450:4864:20::433])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
+ id 1xdm2p-0001DO-Ss
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 05:15:37 -0500
+Received: by mail-wr1-x433.google.com with SMTP id
+ ffacd0b85a97d-490d59c3edaso1126885f8f.1
+ for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 02:15:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1797416067; x=1798020867; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=McJfRXjuG9DsHK2nh2kO8M/vDSb6YQtz1cmDXn+m55Q=;
- b=t5tfm7jes8QV6X5t/0S7WjvxAJsxh0u6aLwR+JsPcQmm7v9OoZ+UuKHDHoqxlpKI62
- 0/4MR8hWrRdtLjxnvoloDAXw6RCuvkcnoSOTeGJuTMSxqBn3qoKMmVzRRic5TqKpryEQ
- p6Z41JAAyjZEfA0o85O6V9eVaVVPPkdSjLkH5W2yrxPrAmcbyuzM6OKgyf/ArT95Lm2j
- QNwX2HIRw2vSX9f3Qc7pH61Nn24m0qAECCCiuCFU/iZx6w5Wo1yHsO3bl0hdORxI1Msi
- Xppof06CvF5x/KEnT0jlUSRrqMQZNP0Xwji6Qc0QiOuASuHVSJnAav2y6fuO23I1wR8t
- kcKg==
+ d=linaro.org; s=google; t=1797416133; x=1798020933; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :user-agent:references:in-reply-to:subject:cc:to:from:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=4Wg7fY4T1BpayuqZXXJRtheHTQ0xKpP2S2GCt0mBaQE=;
+ b=jyp+lv+Pwi8bVs2Owp5a6rsf9jFPu3UntsUxPz9Jlh2hxpL3pFlQ4ooi1FXYe+UUAc
+ 5HXn3t9j8xWw4D3qHuuxaz9/hMINbG+UwoAwJFf7YfsuJs8mqCTHwYFbUgiZOmhGuC4O
+ L848Ec7se5u+wPM1fj+fvkuMtZdvorKwbN7iWmJFb94QOxXPtQgNLr7sejh0+z7O8fMG
+ oYwe6DW3ShaHVlJ5uC7Jjk006kmnbPNyAJ4uqADbHll1U9RhGSuSD7UGyhrHWJBcuvd5
+ GqYwVR1vufeSxNkfAvcLV6dGNI/rdTLX7loGX52EZV586leXVWXz1TNFCyJNI4/yYY1I
+ QM7w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797416067; x=1798020867;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=McJfRXjuG9DsHK2nh2kO8M/vDSb6YQtz1cmDXn+m55Q=;
- b=AlMFxFUxcC5WM0OYK4UPLPNYtoCWfVIcPhxrV55eVaf575VTYN0qDiqo0pHSj4gYBi
- I8Lbr+TUjzNItYedZNYl2v90KPMtPubpZKMBV1b7fqsbKPo+sYIbUi1l+ZJQvUCP+Lwu
- KLuw8ZugUyJAqhmnEM+2LLiZXqnH8AAAE0M83RSOIST3xKE+dKf/dcoiDJ4wfGmNsKF+
- 2MctcTwrYNZVAErAYQYWkpwmht9sg+2NVZKiZEN5KEUn1sx0huMtfDNcrd3uPQJvIg/1
- Z0ttwuh05X6jjVxq7NhtInkZTNC5Ewy7gRFX9+40R9+mEZZHEVdH3Ai39dh+Fl093lWx
- dNdQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErF26xNqw2f8snNNWpTgtswgfirxgQ8vp+IEK1K6jjVXquX5WnjUz9wPSOOGxyITIR614hreA5Jy+72o@nongnu.org
-X-Gm-Message-State: AB4q+uHMl9waWMb0/qWbcDnwMeS8AWrh35flJ+E83ik7AyrYVJOW6ya0
- HEhgG6ZShLQrDjXDBYX4PgwVuHRvm+PjS4kKQENdiCbZsgqSVZCaiGQX29vQdPOUTxu9+SzE4PC
- KSwcVXABTuj8sHuSkhuIzzofnELczgSoQKFbTEGOEpl/h9bkZkuvfqR+b
-X-Gm-Gg: AZFdTZcaLDnzJJGtUoi19sDqGylWFro+UVVdQNblfRIMa1bXQYfP9n1g+T79TfOzFyj
- lXWjTXqp8GxVDy5vSGltvwbBqF+oRPGGDh3KH1Cfnhup/FV8QzKArgxdzRN5Jz8JGnsj9eIERqv
- 1P1sTWH4xpxwxyRs1Yr8IDT8W2AnIc+XYPDddoNBPdxYMI5/ky15rAGWe8zqcgRAM8rW/K+LuVG
- SNYAc1aL1cdpaa36djCRlguwaD7pkSauJ6K7xoYH9H5gftZguuMaenQIl1JLuo4OwvLJMO3CvHL
- RMpUXMSSksNvYjifwznO3nDAQkEZzkRqPtA2W/1dugpQtTbKL7sv0RdCF5h9/JsYuj2mkw1Uu5Y
- 955H97NuGlGuHYvdcC2WuKQfr/kCfbk3lUpQsVsWUePxHelXjtyzmraJLuPa4MwzECY0spBBWnj
- s9mwZbLTCgcfHanB+iZJM30uWExWs=
-X-Received: by 2002:a05:600c:348a:b0:4bb:5de1:e90f with SMTP id
- 5b1f17b1804b1-4bd936c96efmr33799515e9.31.1797416067173; 
- Wed, 16 Dec 2026 02:14:27 -0800 (PST)
-X-Received: by 2002:a05:600c:348a:b0:4bb:5de1:e90f with SMTP id
- 5b1f17b1804b1-4bd936c96efmr33799075e9.31.1797416066864; 
- Wed, 16 Dec 2026 02:14:26 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9?
- ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bd8968fc11sm128736875e9.0.2026.12.16.02.14.25
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 16 Dec 2026 02:14:25 -0800 (PST)
-Message-ID: <c35aaf8b-fa97-4bcd-abc8-0ab5278550d9@redhat.com>
-Date: Wed, 16 Dec 2026 11:14:24 +0100
+ d=1e100.net; s=20260707; t=1797416133; x=1798020933;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :user-agent:references:in-reply-to:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=4Wg7fY4T1BpayuqZXXJRtheHTQ0xKpP2S2GCt0mBaQE=;
+ b=t8+rB8Q+0zQaxc8Ne1b1tmPPeF/ZnDgvbtuKKj+SiQp5R6XYIX0rdhXqlqGbIswxyJ
+ tK3UgBc0T4Vigc0maN+Xe47caxWYlkTUVxeDBPEqORondq1IS++PpCr9+fK+e25U6woE
+ WdogaWQtcSThKkkfm8hEZsGKsRiLlakcn7mhHO+8iS1T87wiuFuwk9NzqNHyDYqL4VLy
+ B7ouG06U/x3h/0sJ5mqswFeQpU4RsoGy/BADeMX3wqMxf3mVJMRW1sRgtrDQiXTQGn38
+ 3sYSYVWpGjFey8m3Tqx8JrASP9+sj69lsQ0DWR1zpdlv/E3ta3U4RHTDT/y7VHYO8PwD
+ 6gUg==
+X-Gm-Message-State: AB4q+uG/pakqqHMbl22u1ulsmSCgKIul/JzmvITEcje8gqXxKyO0EACL
+ JyXYJCEAo6/wGePo/RLQpvziLFgIW6pQ1xH3N3lTeZz64kgSqZRtDw8UDfgp0vBwbRLbQWxb97f
+ trgtg
+X-Gm-Gg: AZFdTZeDXMNTt4I//RLjeLsLnuNoz0fbQd+7e+cMABgEztPpTmv92UfXQT/BVw1sCKx
+ /yHGV8z/Cf6N6/+RQAbLoBdKFVctP5iqbpnT7ZwF39n6VOFDwV7hxdH1UQUx5NYBgUk8mN/fpPq
+ 8RT4ra2bN/GBbUdjLGHbu6280scY8aA+icnKLUCCBJQKbl3SUqHnRE8gEPtAFZ9x9z/FvTZ9uX+
+ uqGmT+N/ZAb1Zyvx84PmwSgbI4tkM5ZtI/y7+p8vzJ13iEVxmkQO1kW7LoYxV7KigUPPmvA1I9b
+ wCA7+L/0FIrUZCq5VSHlR5pYAKWTDpL68H8w7fe81KdVaex576gPWu4LkNLnltR7TElpbJTg0GY
+ UtmrPFqQTZWI21bsu0VHQPY7Dxph6b2hLzCtF5n3amImcBy8M2Pe3PZDmQM/bffJ0Jn2Or3lpq2
+ haVjlgrUPkc3ysdyHIXOUQX3W5ciF6m8vWug1k6lZPYfZkph5P4SPgZEvwlpFeClFkRzpt5rdjc
+ TCNnXT/WsqTobxCLbbnsKeKf4t/pr7ekXtVomPne29ZvHqqIavW+N/P246PQ35ZxTVKQmzENQ3F
+ 2eQbxxxSJXhxtWTzqY+iBxYYbmRHLyaKkhOKYbrBULKSw9jiltCaSafxA0JJaKatdYhGb78=
+X-Received: by 2002:a05:6000:29d7:b0:491:cd7:e96b with SMTP id
+ ffacd0b85a97d-4ea7cffb12amr2396019f8f.15.1797416133466; 
+ Wed, 16 Dec 2026 02:15:33 -0800 (PST)
+Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4ea5c327ac1sm4853642f8f.36.2026.12.16.02.15.32
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 16 Dec 2026 02:15:32 -0800 (PST)
+Received: from draig (localhost [IPv6:::1])
+ by draig.lan (Postfix) with ESMTP id 6F6385F7D9;
+ Wed, 16 Dec 2026 10:15:30 +0000 (GMT)
+From: =?utf-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
+To: Liviu Ionescu <ilg@livius.net>
+Cc: QEMU Developers <qemu-devel@nongnu.org>, Peter Maydell
+ <peter.maydell@linaro.org>, Gilles Grimaud <gilles.grimaud@univ-lille.fr>
+Subject: Re: Cortex-M0+ and mps2-an383 emulation?
+In-Reply-To: <6ADC699F-B045-47B8-993B-2A8D24CC5C88@livius.net> (Liviu
+ Ionescu's message of "Tue, 15 Dec 2026 23:07:18 +0200")
+References: <6ADC699F-B045-47B8-993B-2A8D24CC5C88@livius.net>
+User-Agent: mu4e 1.14.5-pre2; emacs 30.1
+Date: Wed, 16 Dec 2026 10:15:30 +0000
+Message-ID: <87ld5ph6pp.fsf@draig.linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v5 07/21] target/arm/kvm: handle writeback to DCZID_EL0
-To: Khushit Shah <khushit.shah@nutanix.com>, qemu-devel@nongnu.org,
- qemu-arm@nongnu.org, peter.maydell@linaro.org, eric.auger@redhat.com
-Cc: eric.auger.pro@gmail.com, richard.henderson@linaro.org,
- pbonzini@redhat.com, philmd@oss.qualcomm.com, armbru@redhat.com,
- eblake@redhat.com, zhao1.liu@intel.com, cohuck@redhat.com,
- skolothumtho@nvidia.com, mbawa@redhat.com, shaju.abraham@nutanix.com,
- jsnow@redhat.com, crosa@redhat.com, kvm@vger.kernel.org
-References: <20261208153936.1773531-1-khushit.shah@nutanix.com>
- <20261208153936.1773531-8-khushit.shah@nutanix.com>
-Content-Language: en-US
-From: Eric Auger <eauger@redhat.com>
-In-Reply-To: <20261208153936.1773531-8-khushit.shah@nutanix.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=eauger@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -42
-X-Spam_score: -4.3
-X-Spam_bar: ----
-X-Spam_report: (-4.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.523,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2a00:1450:4864:20::433;
+ envelope-from=alex.bennee@linaro.org; helo=mail-wr1-x433.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -126,54 +104,75 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Liviu Ionescu <ilg@livius.net> writes:
 
+(expand the CC)
 
-On 12/8/26 4:39 PM, Khushit Shah wrote:
-> As DCZID_EL0 is not exposed by KVM, check values set by named CPU models
-> (or users) with the host value of the register. KVM does not trap this
-> register and the guest reads the host value. Hence, do not allow setting
-> any other value to the register.
-> 
-> Signed-off-by: Khushit Shah <khushit.shah@nutanix.com>
-Reviewed-by: Eric Auger <eric.auger@redhat.com>
+> Hi,
+>
+> For my very extensive tests, I successfully use
+> mps2-an385/an386/an500/an505, but I would also need a Cortex-M0+
+> board, like mps2-an383.
 
-> ---
->  target/arm/kvm.c | 15 +++++++++++++++
->  1 file changed, 15 insertions(+)
-> 
-> diff --git a/target/arm/kvm.c b/target/arm/kvm.c
-> index 2253e7cc09..d908a14967 100644
-> --- a/target/arm/kvm.c
-> +++ b/target/arm/kvm.c
-> @@ -1316,6 +1316,21 @@ kvm_arm_set_idreg_field(ARMCPU *cpu, ARM64SysRegField *field,
->  
->      reg = &arm64_id_regs[index];
->  
-> +    if (index == DCZID_EL0_IDX) {
-> +        /* Not exposed by KVM; compare with the host value */
-> +        asm volatile("mrs %0, DCZID_EL0" : "=r" (current));
-> +        currentfv = extract64(current, lower, length);
-> +        if (currentfv != newfv) {
-> +            error_setg(errp,
-> +                "ID register field %s.%s: fail to apply new value=0x%"
-> +                PRIx64" (current is 0x%"PRIx64")",
-> +                reg->name, field->name, newfv, currentfv);
-> +            return -1;
-> +        }
-> +        *appliedfv = currentfv;
-> +        return 0;
-> +    }
-> +
->      kvm_idx = idregs_sysreg_to_kvm_reg(id_register_sysreg[index]);
->  
->      ret = read_sys_reg64(fd, &current, kvm_idx);
+If you are specifically interested in the Cortex-M0+ you might want to
+look at Gilles' series to upstream support for the Pi Pico which also
+has a Cortex M0+. We do however model a whole bunch of the MPS boards
+because they are fairly well documented reference designs for various
+chips.
 
+> I did a quick preliminary study and apparently the effort to do this
+> is reasonable.
+
+I would hope so - there is quite a lot of commonality to the design
+notes as evidenced in the current breadth of mps2 based boards we
+currently support.=20
+
+> If I manage to make it functional in my qemu fork, would you accept it
+> upstream?
+
+This is an interesting question given we are now in an age where writing
+code is no longer a bottleneck but it still takes time to review code.
+We also have to be mindful of how all code entering the code base adds
+to the maintenance burden of the project.
+
+If the code comes with a commitment to be involved with reviewing
+follow-up patches and addressing bug reports then that can help with the
+decision to merge. It is also important to ask if the board proposed is
+a useful board to model for the wider community. We already support
+quite a zoo of boards in QEMU although we have made efforts to retire
+some of the more esoteric models of things that no one seems to be
+using.
+
+That said some general guidance for up-streaming:
+
+  - We don't accept PR's, instead we expect a well formed series of
+    patches on the mailing list. Well formed means they are broken up
+    into easily reviewable chunks that introduce one component and/or
+    concept at a time.
+=20=20=20=20
+  - Good documentation helps. At a minimum there should be page added
+    under docs/system/arm that explains what the board models and what
+    might be missing from it. Bonus points for good example command
+    lines and hints towards software configurations.
+
+  - We should have at least one functional smoke test that boots quickly
+    and gives reasonable confidence the modelled devices haven't been
+    broken in CI.
+
+  - It is also useful to have a functional test that uses a real-life
+    image that someone is shipping rather than some hand crafted binary
+    blob that no one knows how to re-create.
+
+Hope that helps,
+
+--=20
+Alex Benn=C3=A9e
+Virtualisation Tech Lead @ Linaro
 
