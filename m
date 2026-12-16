@@ -1,132 +1,146 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF5F4606A31D
-	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 23:17:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39B16606A320
+	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 23:21:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TuYvY0Tf;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=X9ZEFXCG
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=H6uVx4Zr;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=B8gRooEa
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdyFK-0003cJ-6s; Wed, 16 Dec 2026 18:17:20 -0500
+	id 1xdyJ6-0006It-US; Wed, 16 Dec 2026 18:21:12 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
- id 1xdyEp-0003Qj-Qx
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 18:16:52 -0500
+ id 1xdyJ5-0006Ib-6r
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 18:21:11 -0500
 Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
- id 1xdyEn-0001Gs-6u
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 18:16:47 -0500
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+ id 1xdyJ2-00073p-JR
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 18:21:10 -0500
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BGK75GY461756
- for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 23:16:44 GMT
+ 6BGK6qfH1411352
+ for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 23:21:07 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:date:from:in-reply-to:message-id
- :mime-version:references:subject:to; s=qcppdkim1; bh=Ur/zyS7esQ2
- 0FL93506zh7G18/gZzsxpM5yONniuBF4=; b=TuYvY0Tf95ZRIe2VO+vG1gQfFFa
- insW9rn5SDykkppPVO2K2fYw4hf34yl1gDcAGwvOtmtJ1VAs22i7MT059erGeVJZ
- NuXsgCnuYNvrEM+82emUVQUOuQtYO87++NFOpHB6JFdkrgCoutWZP8NTFPAncsUk
- 6Ua/WUdB4l7K+N+OGwAWiYqz7gY0J69KVq4l/D58tf+69/xPyu+sM765jG9qT7zd
- id0Rnupp0zaolWC7d4/OF4/fBlI/uaO3J35Jb6YzDeRqRY5RJfOzO0bZTsZ5tUTj
- mzzV6Q9qNaBBRavnsPdSYr4xrjM/UxSR+8oz0jU2leBA/PaduYjjadOEFAw==
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com
- [74.125.82.200])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkxrbhd7a-1
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ 4LYQ5tqIrcydFJtvXvP/N6AyXAU4kMWsiykwMmu7xEM=; b=H6uVx4ZrpQ9XIcJZ
+ HRZJk7ywKX4luio5v8id7BkyGJ1ZnuJqnpc0JbC/67nGSD9zS0S+i7eMAm5rN+v/
+ 3kqwUsxwVpcYVDcYUXT5QVykiMSO0Aw5uc6sh/WEFBH/l1kAMSxCrjc5ERA2BCge
+ bxdAM7OqPAcFKEVypCMYtG4hMMZ+MpyVtays7H1YAXLhDwuEqR/JGTKpjhzL1BA8
+ kAJaM/GImYUG8qvHtR3Qd8Eb4ONnmQl9ALvzKyn9UC5x1plMeNd1eEulCPAqwRML
+ ZzEq19jLqzwpLv8Z3NZIg/CyucrKv8uSLduUpMdpUyGwxQ34q1L5olZmAIg163vG
+ yWvcgw==
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com
+ [74.125.82.198])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkrd0kank-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 23:16:44 +0000 (GMT)
-Received: by mail-dy1-f200.google.com with SMTP id
- 5a478bee46e88-382af5cfc58so215428eec.0
- for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 15:16:43 -0800 (PST)
+ for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 23:21:07 +0000 (GMT)
+Received: by mail-dy1-f198.google.com with SMTP id
+ 5a478bee46e88-3869865a304so241073eec.0
+ for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 15:21:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797463003; x=1798067803; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=Ur/zyS7esQ20FL93506zh7G18/gZzsxpM5yONniuBF4=;
- b=X9ZEFXCG0Myim5qnd1rh90ZqUhXh+Cv50tBz78Fypm5tkE+RVi9G2jWNef07oqzcKL
- SWIw8oXn1JJGsu8jHGGdZNK3yHhr6u/tRGnwwEJ1E8Nx72Ri2uMWCyGzP5yG8NxSsqqY
- NeaCrghz9jU2g6IRij6zZdeKIhDcmiKKMCFiRYv3ChDgA7gonirTRMq6OoHYiW/9MKa6
- 0H3yizYMV5+4WqoUrEj7tW7a++4Uytl8bj7F40c5VXdu4kakqExIu6A3yoGxZ5vOt3hU
- O5sORZWR5cEZ7ChYQ3KuaXGLddw/5osBqDfo89I7/q/wZkWYklLbCBKfXsAtqwyEnfrV
- ACNg==
+ d=oss.qualcomm.com; s=google; t=1797463266; x=1798068066; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=4LYQ5tqIrcydFJtvXvP/N6AyXAU4kMWsiykwMmu7xEM=;
+ b=B8gRooEaaOhrDgJqlsuWOczDxZOQf9ltQX/Z2ZeVeLK5+OELHuXZ1ga5E1CbQ2AZWE
+ FCrkZq8y9Bb+hjAzq+kVRO5rJeYFIun9zxA8xmJslj0P/Io0FkQ7Q4fvMQkEhEPSU5pq
+ AvxIhZKYZ2ZOJxTwbJDP13UfTMeUk4kbbu1ip04hfhpbJ00yYX5EIEBc6X+/cMgXD9Ys
+ JseZqJ85SQMpm3bTnHDhkc3o6Q2x9GRgVHTZcPbS6A6iwH3bzfSi45SH4C3XLMkIZoqA
+ hj3YnqACLxIWYjKY6mbVpQPximozTXygIDOU0gpOrG/qmUxh4FefxDFBwykJlYiOW6wB
+ +9+g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797463003; x=1798067803;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=Ur/zyS7esQ20FL93506zh7G18/gZzsxpM5yONniuBF4=;
- b=xN81emcc4IqwSRMI+czVbAyoEruqOEZXzdQi1NofsgniB9WALYcCo5ay0zui1s763U
- DOnaCAxVYEQH5l1Vhvvzpfot7ANPSrEBxNU6RkF61CrmvbiBGYPwD4Vpmdx3iHjhAM6H
- acfFoW9nO79m9aJA6Nt3OPDaRlYqkecPvj7Td6nR8nuofX4R8M05gycpiL2OsYiscmSt
- gTCyFNSS7vsXhyvXE8YbnJnRlFflZMgf5/J+8nYnCasEjeL18OaFHpozwrE1l3mrmu7X
- WXW/v5DpkZa29Unt/neNMPMNDgBLBYLqqtCXzqw99VYlN1ngclciPxkKDLoHL6n7tGfW
- zTvw==
-X-Gm-Message-State: AB4q+uHfyCr4HmBWrt+O+iD3IiB1LVhb5C66eYRLwglJ6GqGYkzh3fIU
- UEhqecp4O/1NL7YmXlklG8viGq37Djy2t5ySbumDn9uAhEGCmKUe+Qk389g/cgJdjAuq0/yfge0
- lhn0k8sc7sYmDp8+rf9MnqZBMygUXpO/y9tt/baEyrEEea4KpFmfXV7UrX5OjbOy3cw==
-X-Gm-Gg: AZFdTZc+T9W7UnVRGYQFjp8bCiRxcdwbWqMra7ixtXCRauofNSpWV7gRAgo4dUGY27Z
- wcD2IigQD4YlrrR1ZF9MmmMvezZKTG4Y5Ic6DT6bzXxoCJWbb8dkyUFntz2WIyL4tfUEc7UP3dk
- vOl3XaTZt2iIbeEOPbRy2m7W532YCPT8YCMbAHIInkHsY98rFXadJ7GDCf+vwX9dw9/JUie0qh3
- XLS9sMumdM7/AReKiFRRWafXmvX72/ZS3JyiruwPalizm5s2gG3EOXWRh9H0aTLLa0Mz8y53dFS
- BhWuaz8i7R2I93BR89y60C+RwqD5wADzxPTceiF5yvfGt50Vzf71p4vsGjA9onCYt9s5L0nF0Kq
- rYcFl/4/RaRV6xshdzbJRYQV4VxyHg7UNb2M3zhrfcGtRizcnYbVnBEbrPbhgghEbu+AbuNESWw
- jR1fxJ+90oEiLWwoL0oLlqxSf13lH9iHdo6MWKoLyNWNxy
-X-Received: by 2002:a05:7300:a14b:b0:35d:4185:5395 with SMTP id
- 5a478bee46e88-38a70897751mr121710eec.16.1797463002934; 
- Wed, 16 Dec 2026 15:16:42 -0800 (PST)
-X-Received: by 2002:a05:7300:a14b:b0:35d:4185:5395 with SMTP id
- 5a478bee46e88-38a70897751mr121672eec.16.1797463002324; 
- Wed, 16 Dec 2026 15:16:42 -0800 (PST)
-Received: from debian.qualcomm.com (192-80-163-190.dyn.novuscom.net.
+ d=1e100.net; s=20260707; t=1797463266; x=1798068066;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=4LYQ5tqIrcydFJtvXvP/N6AyXAU4kMWsiykwMmu7xEM=;
+ b=d+cuTj8v53c0+FXPcqOgxLfa4kWnQEc7DhtdmStj5dHMi8XegIXPZJGWkOa02CcymB
+ wWaeygknKvEEoiOlyNSQfn0xaH949fZFoDDp1wsQkx7xz1zKnf5h3YlB7ceHUb1Le9xO
+ RROFZzvx/FGVc5McMMxTxpyLAs9ZYJkmxg2iCcrk2P22GFBE4+0xadOlQ74dIkL/wO2J
+ 10IyEvrB4xG/ScoVp+heLvJ7GkltArafXn6NikJc/FcNYpDroG0hyOQbtZ6DEEQt671w
+ gTLw1WK9+VFUHnadOjAM9P19cjxogMdv0Kwr0ZF7opKGN5qonPZBI13zeFiDR2TMbn84
+ dk/w==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGuO9PEoaTqvgcUpqFfTq8zWKVlTLmd2aC1qr1HWUWpySD6WtrZlZhFeb33wNJwcFRQ3I5N2BoL6BFn@nongnu.org
+X-Gm-Message-State: AB4q+uEDk9eG8qkPK2iOXtpSysXNJb1Wg7YcGVsWnNnDWxksFsp+o0HE
+ VcGpkJOlA+DmXv22LB5EbKkwGULV9wt9Q4ZS1WSKE0sIisjtVyEJAh5QgYcmrPLgp5VOnQIeKw1
+ CN4Klkkdj6eWduohC8eFaf+X9kq4StGdX4rSeRfIUQWFyce1KLx3hT3my0g==
+X-Gm-Gg: AZFdTZcuqPaCeBlOiQ+U0FUsl7c0XZl9kS7FHP0esXsp05UNdkuhe/NWIJAdrZ7HKR8
+ rnQjorSfZTRSTBWmgm/GY51WqU3PS0A1akba+AYh5dWyQF56oM2yUPynkLI7+6CZRoD2JCfmAGl
+ OyitvqWF2QkTqIGJyz9QC9kvWxYLnS4+f99A8S7emTFK2n5gtQYj/01++HknkEP7YoHAs8rBiQi
+ TVxCb//OefFcSWICFRKk9vCAaTl0JZDrnZHFTRBto8n9dWTrhfBbK7EilzMUD29dvWp7cMtI8c/
+ KBc09pityTquOQDUt1w/SZn7zk2RiyfdC7RRzaMfxZBT7nzrrOw78uyf1dzbh5Iw+rIiIgYlMFc
+ qSPWFJr9U4j9a0XwUcMsK/7W6xz/MQNa0WKeKiCyTvQUafu2g8dXLDpHuZgN2yyqOU5LOSPThN3
+ AEZt+f6omQDDgKfLjrYYIxHYnb49TeQJHlj0e4VQDcdyLMnJohx603AQ==
+X-Received: by 2002:a05:7300:e42f:b0:386:9d4b:9403 with SMTP id
+ 5a478bee46e88-38a5769b4aamr5436612eec.19.1797463265974; 
+ Wed, 16 Dec 2026 15:21:05 -0800 (PST)
+X-Received: by 2002:a05:7300:e42f:b0:386:9d4b:9403 with SMTP id
+ 5a478bee46e88-38a5769b4aamr5436575eec.19.1797463265455; 
+ Wed, 16 Dec 2026 15:21:05 -0800 (PST)
+Received: from [192.168.1.199] (192-80-163-190.dyn.novuscom.net.
  [192.80.163.190]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a619ea61esm6056965eec.2.2026.12.16.15.16.41
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 15:16:41 -0800 (PST)
-From: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-To: qemu-devel@nongnu.org, peter.maydell@linaro.org,
- richard.henderson@linaro.org, pbonzini@redhat.com, stefanha@redhat.com
-Cc: pierrick.bouvier@oss.qualcomm.com
-Subject: [PULL 1/1] tests/tcg/plugins: fix dangling key and free records in
- insn plugin
-Date: Wed, 16 Dec 2026 16:16:26 -0700
-Message-ID: <20261216231626.87519-2-pierrick.bouvier@oss.qualcomm.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261216231626.87519-1-pierrick.bouvier@oss.qualcomm.com>
-References: <20261216231626.87519-1-pierrick.bouvier@oss.qualcomm.com>
+ 5a478bee46e88-38a419c9fa2sm17471915eec.9.2026.12.16.15.21.04
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Wed, 16 Dec 2026 15:21:05 -0800 (PST)
+Message-ID: <b41cf215-6508-4c8e-aa84-43fdc3388666@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 15:21:03 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: IuRFKwsxZ1gTozJaBN8zv-J7wlfUiLW4
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA5MiBTYWx0ZWRfX9Bb2foEeGnzd
- C87MAwI+oLUEhQXBKoIKTd+xzyQ4s4/lFd91Myq4mhkgWJ4s5orcZBQ0CDBy0dPtpQELeM4TtSd
- pnDKUqQUhNsePWO1FQXv/hEmLhU8XTw=
-X-Authority-Analysis: v=2.4 cv=BLgmP1QG c=1 sm=1 tr=0 ts=6b231bdc cx=c_pps
- a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=9852oil1ID9t5xBSyQ/BEA==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=vh9gfy2Zzm4lmulvyeAA:9 a=6Ab_bkdmUrQuMsNx7PHu:22
-X-Proofpoint-ORIG-GUID: IuRFKwsxZ1gTozJaBN8zv-J7wlfUiLW4
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA5MiBTYWx0ZWRfXwmw0uK+S60kK
- nn0DIgNQHTpUAgzesCjFM2U98Xj/zZRJnrLPLLXtng6CL65+EtxiBVEejpeMOxQ/X8XHuSqV1hO
- k/2yvbCDqrSBU8/CQddbtRaCjmW1Bqs2KEggZ2pp1jaERfgrSQkg2L+EGgjtWFBcP6/LcklSQtn
- RM4TTFvqcl3+EWSuzABi3sIDjRUjkANERRYYMn3JpaPvRBt3V8jcj4Yp+kt35tuDXVYGZAn5nv6
- so8O2rLNubjx6UxZOsy0nkEy7emQiE9th8dTtRCkhBZXAuWfMkPuxC06Ka1+G37yXnMrbeHnx6m
- HHwtGM+f+E8RwZJ/3DYi4esdW4UDU4eQpdUrvozp1v2WXJHuo8ymCXPwET/CTE23pFxeH3HLwLs
- LQVp/DdDP78y3/oeiesuTlwAruLVe0Sp7RBnUDfKykNYdo4ZA1AcLv3w7jw/FWwTpJ9tdE5bpvK
- rxvW93rf1x2YJ2vDtGQ==
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 00/20] ppc: make CPUArchState and KVM code
+ compile-once (single binary prep)
+To: Utkarsh Verma <uverma@linux.ibm.com>, qemu-devel@nongnu.org,
+ qemu-ppc@nongnu.org, =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?=
+ <philmd@oss.qualcomm.com>
+Cc: Chinmay Rath <rathc@linux.ibm.com>,
+ Harsh Prateek Bora <harshpb@linux.ibm.com>,
+ Amit Machhiwal <amachhiw@linux.ibm.com>, Nicholas Piggin
+ <npiggin@gmail.com>, BALATON Zoltan <balaton@eik.bme.hu>,
+ Glenn Miles <milesg@linux.ibm.com>, Paolo Bonzini <pbonzini@redhat.com>,
+ Bernhard Beschow <shentey@gmail.com>,
+ Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>,
+ Aditya Gupta <adityag@linux.ibm.com>
+References: <20261216220106.1475167-1-uverma@linux.ibm.com>
+From: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+Content-Language: en-US
+In-Reply-To: <20261216220106.1475167-1-uverma@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: 2GnqOwwduf4y4y6DXpcWlUNpS3dzesyE
+X-Proofpoint-GUID: 2GnqOwwduf4y4y6DXpcWlUNpS3dzesyE
+X-Authority-Analysis: v=2.4 cv=DaWCOftW c=1 sm=1 tr=0 ts=6b231ce3 cx=c_pps
+ a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=9852oil1ID9t5xBSyQ/BEA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=NEAV23lmAAAA:8 a=EUspDBNiAAAA:8 a=2gFpX_1kAXhhUkFdCeUA:9 a=QEXdDO2ut3YA:10
+ a=bBxd6f-gb0O0v-kibOvt:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA5MyBTYWx0ZWRfXzEwZc/rjqfXw
+ SDNbKK0eVrK8puJZXnaaZ3TgfoW/nyDAg2KJkF4C7holJCBPWZGXmB/7qzkgjQYx6ElGNo0VPRj
+ 2Gh2aMdXx9Wsxlr/XmDDj4F25Cp84r8=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA5MyBTYWx0ZWRfX0BJ8rFTCYQlg
+ JrYYTrZ6pKLFMIkmh7bpY0qXU1Bw/g5QMAEr+ai6q1ecTZk764RKCWfEqD3OTCuJSO3LbelgnbW
+ y8DTSzn44f3vXmsnuBNAORqhcd8iXUB6cKxYUz4qKkrTWhTglcHmBGafMhCsniCysewM/F8sv7A
+ DWVdTUjvOyR50qoAXOobp4qFHFT6bO/3v28rRIbNJ/g7Fk4n7zMtDHCn64DXlDj3mZfOtC1KOg+
+ pCpwjZoTtmVRwXgA5T0hb55ego8GgC+6u5SCveuw4gArnYjdTenzOiUTrLDjrQVxh9IWt2X3o8V
+ G9Tmdb6Kt0pXYoz9fMBQ5lhZPk4+VCRhAwmntY+9Up1MG2H/cX5j/wQtsgAmAAHi9hdJFP2qwa6
+ RzUHVKuSHOzMNihnxrfye8ATVQ9CR/RFGFHmN9Qc+4f+1mg/8e1ZXnJh4rGamqI2M2JjIfI93MB
+ Er4C+KlInWQ87Nx2PTg==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_05,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 suspectscore=0 lowpriorityscore=0 adultscore=0
- impostorscore=0 bulkscore=0 phishscore=0 malwarescore=0 clxscore=1015
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612160092
+ clxscore=1015 suspectscore=0 spamscore=0 impostorscore=0 adultscore=0
+ malwarescore=0 phishscore=0 priorityscore=1501 bulkscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160093
 Received-SPF: pass client-ip=205.220.180.131;
  envelope-from=pierrick.bouvier@oss.qualcomm.com;
  helo=mx0b-0031df01.pphosted.com
@@ -148,91 +162,103 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+On 12/16/2026 2:00 PM, Utkarsh Verma wrote:
+> This patch series is the initial work for supporting a qemu single binary for
+> PowerPC architecture.
+>
 
-In get_insn_record(), 'str_hash' is declared with g_autofree and passed
-directly as the key to g_hash_table_insert(match_insn_records, ...),
-where 'match_insn_records' stores the raw key pointer without copying
-it. When get_insn_record() returns, g_autofree frees 'str_hash', leaving
-a dangling key pointer in 'match_insn_records' for subsequent lookups.
+Thanks for joining this effort!
 
-Steal 'str_hash' via g_steal_pointer() when inserting a new record, and
-initialize 'match_insn_records' with key and value destroy callbacks so
-both keys and Instruction records are freed in plugin_exit().
+> In this patch series:
+> - Use a single QOM CPU type name for both the ppc and ppc64 binaries.
+> - Make the CPUArchState struct same for the 32-bit and 64-bit ppc QEMU binaries,
+>   by removing the TARGET_PPC64 and CONFIG_KVM guards and converting the fields
+>   from target_ulong to uint64_t.
+> - Convert VMSTATE_UINTTL* to new custom VMSTATE_TL* helpers, so that the
+>   migration format stays the same for 32-bit and 64-bit ppc guests.
+> - Fix the uint64_t conversion on big-endian hosts for CPUArchState fields.
+> - Fix the logging format by converting TARGET_FMT_lx to PRIx64.
+> - Remove all the CONFIG_KVM usages from the ppc C source files, by creating a
+>   new kvm-stub.c file in which the KVM prototypes are declared unconditionally,
+>   and by moving the other KVM functions and inline asm into kvm.c.
+> 
+> Patches 9-20 convert CPUArchState fields from target_ulong to uint64_t.
+> On ppc32, the translator still accesses these fields as 32-bit values, so the
+> upper 32 bits can hold stale data if C code stores a sign-extended or wider
+> value (e.g. a negative constant). I fixed the cases I found (pegasos hypercalls,
+> KVM register reads via kvm_ppc_tl()), but I have not verified every use of the
+> converted fields, so there may be more. Will thoroughly verify it in later
+> versions, but first wanted to get some feedback on the current approach.
+> 
+> Note: I shall be on vacation till year end, so please expect a delayed response.
+>
 
-Fixes: ee3878bda105 ("test/plugins: preserve the instruction record over translations")
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Reviewed-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-Link: https://lore.kernel.org/qemu-devel/20261215070818.2156413-1-liguangshuo@mail.sdu.edu.cn
-Signed-off-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
----
- tests/tcg/plugins/insn.c | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+Same here.
 
-diff --git a/tests/tcg/plugins/insn.c b/tests/tcg/plugins/insn.c
-index 4ab30d6df8c..c42ccdae4dd 100644
---- a/tests/tcg/plugins/insn.c
-+++ b/tests/tcg/plugins/insn.c
-@@ -47,6 +47,13 @@ typedef struct {
- static GHashTable *match_insn_records;
- static GMutex match_hash_lock;
- 
-+static void free_insn_record(gpointer data)
-+{
-+    Instruction *rec = data;
-+
-+    g_free(rec->disas);
-+    g_free(rec);
-+}
- 
- static Instruction * get_insn_record(const char *disas, uint64_t vaddr, Match *m)
- {
-@@ -55,10 +62,6 @@ static Instruction * get_insn_record(const char *disas, uint64_t vaddr, Match *m
- 
-     g_mutex_lock(&match_hash_lock);
- 
--    if (!match_insn_records) {
--        match_insn_records = g_hash_table_new(g_str_hash, g_str_equal);
--    }
--
-     record = g_hash_table_lookup(match_insn_records, str_hash);
- 
-     if (!record) {
-@@ -69,7 +72,8 @@ static Instruction * get_insn_record(const char *disas, uint64_t vaddr, Match *m
-         record->vaddr = vaddr;
-         record->match = m;
- 
--        g_hash_table_insert(match_insn_records, str_hash, record);
-+        g_hash_table_insert(match_insn_records,
-+                            g_steal_pointer(&str_hash), record);
- 
-         g_string_prepend(ts, "Created record for: ");
-         g_string_append(ts, "\n");
-@@ -242,6 +246,7 @@ static void plugin_exit(void *p)
-         qemu_plugin_scoreboard_free(m->counts);
-     }
- 
-+    g_hash_table_destroy(match_insn_records);
-     g_mutex_unlock(&match_hash_lock);
- 
-     g_array_free(matches, TRUE);
-@@ -294,6 +299,8 @@ QEMU_PLUGIN_EXPORT int qemu_plugin_install(qemu_plugin_id_t id,
- 
-     insn_count = qemu_plugin_scoreboard_u64(
-         qemu_plugin_scoreboard_new(sizeof(uint64_t)));
-+    match_insn_records = g_hash_table_new_full(g_str_hash, g_str_equal,
-+                                               g_free, free_insn_record);
- 
-     /* Register init, translation block and exit callbacks */
-     qemu_plugin_register_vcpu_init_cb(id, vcpu_init, NULL);
--- 
-2.47.3
+> Utkarsh Verma (20):
+>   target/ppc/cpu-qom: use single QOM CPU type name
+>   target/ppc/cpu: make CPUArchState field target independent
+>   target/ppc/cpu: pick PPC_ELF_MACHINE at run time
+>   target/ppc: add kvm-stub.c file for non-KVM stubs
+>   hw/ppc/pef: move KVM SVM code into kvm.c/kvm-stub.c
+>   target/ppc/cpu: Register "host" CPU core type dynamically at runtime
+>   ppc: Replace remaining CONFIG_KVM checks with kvm_enabled()
+>   target/ppc/kvm: set SPR ONE_REG ids from a table in kvm.c
+>   target/ppc: Change size of gpr and gprh to uint64_t
+>   target/ppc: Change size of tgpr and tm_gpr to uint64_t
+>   target/ppc: Change size of nip, lr, ctr and cfar to uint64_t
+>   target/ppc: Change size of xer, so, ov, ca, ov32 and ca32 to uint64_t
+>   target/ppc: Change size of reserve* fields in CPUArchState to uint64_t
+>   target/ppc: Change size of msr fields in CPUArchState to uint64_t
+>   target/ppc: Change size of spr and ppc_spr_t default_value to uint64_t
+>   target/ppc: Change size of segment registers, BATs and TLB entries
+>   target/ppc: Change size of exception vector related fields to uint64_t
+>   target/ppc: Change size of bhrb fields to uint64_t
+>   target/ppc: Change size of fpscr to uint64_t
+>   target/ppc: Drop target_ulong from the vmstate unused-field
+> 
+>  hw/ppc/e500.c            |   6 -
+>  hw/ppc/pef.c             |  54 +-----
+>  hw/ppc/pegasos.c         |  13 +-
+>  hw/ppc/ppce500_spin.c    |   2 -
+>  hw/ppc/spapr_cpu_core.c  |  10 +-
+>  target/ppc/cpu-qom.h     |   4 -
+>  target/ppc/cpu.h         | 106 +++++------
+>  target/ppc/cpu_init.c    | 207 ++++++++++++---------
+>  target/ppc/excp_helper.c |  14 +-
+>  target/ppc/helper_regs.c |  10 +-
+>  target/ppc/int_helper.c  |   6 +-
+>  target/ppc/internal.h    |   2 +-
+>  target/ppc/kvm-stub.c    | 385 ++++++++++++++++++++++++++++++++++++++
+>  target/ppc/kvm.c         | 218 +++++++++++++++++++---
+>  target/ppc/kvm_ppc.h     | 389 ++-------------------------------------
+>  target/ppc/machine.c     | 100 +++++++---
+>  target/ppc/meson.build   |   2 +-
+>  target/ppc/misc_helper.c |   4 +-
+>  target/ppc/mmu-booke.c   |   2 +-
+>  target/ppc/mmu-hash32.c  |   8 +-
+>  target/ppc/mmu-radix64.c |   4 +-
+>  target/ppc/mmu_common.c  |  30 ++-
+>  target/ppc/mmu_helper.c  |  18 +-
+>  target/ppc/spr_common.h  |  20 +-
+>  target/ppc/translate.c   |  86 +++++----
+>  25 files changed, 949 insertions(+), 751 deletions(-)
+>  create mode 100644 target/ppc/kvm-stub.c
+> 
 
+All build configs and tests pass:
+https://github.com/p-b-o/qemu-ci/actions/runs/49918066317/job/153849231663
+
+Tested-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+
+Regards,
+Pierrick
 
