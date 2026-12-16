@@ -1,116 +1,98 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F95B606A327
-	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 16:30:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF6D3606A320
+	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 16:31:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=KdQIcVFz
+	dkim=pass (2048-bit key, unprotected) header.d=unpredictable.fr header.i=@unpredictable.fr header.a=rsa-sha256 header.s=sig1 header.b=Yi5fispw
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdrtC-0000eF-T0; Wed, 16 Dec 2026 11:30:03 -0500
+	id 1xdruB-0001Wa-Tz; Wed, 16 Dec 2026 11:31:07 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <iii@linux.ibm.com>)
- id 1xdrtB-0000dA-62; Wed, 16 Dec 2026 11:30:01 -0500
-Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
+ (Exim 4.90_1) (envelope-from <mohamed@unpredictable.fr>)
+ id 1xdrtU-0001K3-PK
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 11:30:22 -0500
+Received: from mr-2006j-snip6-11.eps.apple.com ([2a01:b747:3000:204::65]
+ helo=outbound.mr.icloud.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <iii@linux.ibm.com>)
- id 1xdrt8-0006wU-UF; Wed, 16 Dec 2026 11:30:00 -0500
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BGG0Tko2860803; Wed, 16 Dec 2026 16:29:55 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
- :content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=pp1; bh=by0q/b
- aIeEs7347NsfVQXslTS8Y9ztgfmoSqsls4/a0=; b=KdQIcVFzAp2QsMaKE4HDk0
- p7ZIEmiNK7TKfqzSHOvQ98m4RtKZxUeVZ6ktgQXlp5PeJz8J+zvBNEzSFTyqBwdO
- TxC9KJqgFwpmFnJsdgjsrDkUJgEJElcUTNj00dVeefgAWJyMwL9QPxdQqFCzmAB4
- lSvb/teSH7K9WlwyxF3RBOM3kZ2UonkCE7ZfNlc88fEpgusMzYNV6sr1EWL5jgqI
- IK2zXGXPlNHqZCeP/UDTttjCzliKS1A2oHgRuGz6YeIZLsOsyOJwdS6VBKUYCuFo
- QQAuH0NwE4llQ/Zwz3eiy+609Ojvxju8OIztG7KT0NvyWUmaTaqcAMoCT7JL0gNw
- ==
-Received: from ppma22.wdc07v.mail.ibm.com
- (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygfwxjm-1
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Wed, 16 Dec 2026 16:29:54 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
- by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BGFnQt03571558; Wed, 16 Dec 2026 16:29:54 GMT
-Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
- by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jknvf9tvv-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Wed, 16 Dec 2026 16:29:54 +0000 (GMT)
-Received: from smtpav01.wdc07v.mail.ibm.com (smtpav01.wdc07v.mail.ibm.com
- [10.39.53.228])
- by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 6BGGTrM614877348
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Wed, 16 Dec 2026 16:29:53 GMT
-Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 1FC8358065;
- Wed, 16 Dec 2026 16:29:53 +0000 (GMT)
-Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 0069F58059;
- Wed, 16 Dec 2026 16:29:50 +0000 (GMT)
-Received: from [0.0.0.0] (unknown [9.87.143.132])
- by smtpav01.wdc07v.mail.ibm.com (Postfix) with ESMTP;
- Wed, 16 Dec 2026 16:29:50 +0000 (GMT)
-Message-ID: <48bd5103-512b-4324-9188-ee0b20180909@linux.ibm.com>
-Date: Wed, 16 Dec 2026 17:29:49 +0100
+ (Exim 4.90_1) (envelope-from <mohamed@unpredictable.fr>)
+ id 1xdrtR-0008SC-JF
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 11:30:19 -0500
+Received: from outbound.mr.icloud.com (unknown [127.0.0.2])
+ by p00-icloudmta-asmtp-us-west-2a-100-percent-11 (Postfix) with ESMTPS id
+ A00DC180018A; Wed, 16 Dec 2026 16:30:14 +0000 (UTC)
+X-ICL-RepId: 01a27fb0-ac3a-77f8-8d51-f4bcec1baf15
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=unpredictable.fr;
+ s=sig1; t=1797438616; x=1828974616;
+ bh=/b6jt92tOlfBs5zXARnsY/OclSXSxMKt/hH6eKbOELE=;
+ h=Content-Type:Mime-Version:Subject:From:Date:Message-Id:To:x-icloud-hme;
+ b=Yi5fispwWp9vM5x8FCoj8jaMM1RucIR84WDgAPGKSC5Q0n9HWe1G9ZJCZOvpTsu/a/kepmYCPybFIF5EKMdLne4o47pgBL0E7uzk2eettVXPLOmjUb7/7Uh1C5ijJtb8eTG7vVZsoVmS/gdItQ+fDaEKYJWpW1T0rfTyzHownbnMhhcSY9P3cuRY9myjtdxSG0ZqNX6muAKk6V3AU3UTb4Yje3fDok4OlTuEhinZtBiq6oSF2+9LMuwUT1TSQMhzrr2CsUaDzfTstMuI95JbSTiUJReezWPb9FNUCCQRdUdiBjN4Acvqb9583P8AtfdcHG7Sz1F7nL9gQmVI+EIt6Q==
+mail-alias-created-date: 1752046281608
+Received: from smtpclient.apple (unknown [17.156.200.36])
+ by p00-icloudmta-asmtp-us-west-2a-100-percent-11 (Postfix) with ESMTPSA id
+ AB2931802BFD; Wed, 16 Dec 2026 16:30:11 +0000 (UTC)
+Content-Type: text/plain;
+	charset=us-ascii
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 2/3] target/s390x/tcg: update regs and IV/tweak per
- block in CPACF AES/PAES
-To: Andrew Holden <andy0x48@linux.ibm.com>, qemu-devel@nongnu.org,
- freude@linux.ibm.com
-Cc: qemu-s390x@nongnu.org, richard.henderson@linaro.org, david@kernel.org,
- cohuck@redhat.com, farman@linux.ibm.com, mjrosato@linux.ibm.com
-References: <20261209150434.1630603-1-andy0x48@linux.ibm.com>
- <20261209150434.1630603-3-andy0x48@linux.ibm.com>
-Content-Language: en-US
-From: Ilya Leoshkevich <iii@linux.ibm.com>
-In-Reply-To: <20261209150434.1630603-3-andy0x48@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: 7aQVGexrJsssTAJcFu1boArESAD5pvdH
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2MyBTYWx0ZWRfX9jM1S01be9Pr
- VHV2w6qXDWCUdvPGhJEWiwfAO3W9Sit9p+9FEFk067Ru6oX6ivsjuS99Ic3hqmsBH2Zb/uMteD+
- hdbxQbBDR7isTl2ioekV/6fm/e517iE=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2MyBTYWx0ZWRfXwbAkw0ihLu6f
- FFVI0/hn/nsQZIXmkciG8yGGFJ4oaB0PCuEtFfNVrQy3X9zVVBWge/+Lg+xgPc9ZTClNwuzCxQi
- zopS99FM3VmMuuv66BS5Cvs8wow7BpyghA29oFLLrxQ2S2QghE3zWAgEQ93hkmydjOu+mGVlffq
- CV6taUTDAQo0pA+oQydXshL91UiYOe5AF+MCBeLVR7FOjF3D3eYoyIRq8VfD6f0GUdSNVrV9617
- rPi1m6GtRSwYsvDuAK2/K7TerNKAG3oZs1i+zVwCeixe8cgztsRgIuOItO6Lth8DU1KsrSSaIwp
- 4+nyqW7XUAj6ZuE6QoZhKfcqlQnEu9iOTTjrxXgwYCO/KcGF66DSj83DvWmGVrbDiYu0Rw63FC0
- WWDsPDFlM8bYS7WY5o+FR7M5PXiZMe4UgW30NavTYE1SO/H2Rh2WOHjHfEh7i7DF5JbJgV7nLD8
- vhEPA++gp9CmNEpf3Ig==
-X-Authority-Analysis: v=2.4 cv=PdVqFShd c=1 sm=1 tr=0 ts=6b22bc82 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8
- a=HXocoYUHmZEhO-K4cmgA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: 7aQVGexrJsssTAJcFu1boArESAD5pvdH
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_04,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 malwarescore=0 priorityscore=1501 spamscore=0
- lowpriorityscore=0 suspectscore=0 clxscore=1015 bulkscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160063
-Received-SPF: pass client-ip=148.163.158.5; envelope-from=iii@linux.ibm.com;
- helo=mx0b-001b2d01.pphosted.com
-X-Spam_score_int: -26
-X-Spam_score: -2.7
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.300.60.1.1\))
+Subject: Re: [PATCH v3 13/31] hw/arm/mpam: Implement CPOR cache portion
+ partitioning
+From: Mohamed Mediouni <mohamed@unpredictable.fr>
+In-Reply-To: <20261216072917.1129052-14-ruanjinjie@huawei.com>
+Date: Wed, 16 Dec 2026 17:30:01 +0100
+Cc: peter.maydell@linaro.org, pierrick.bouvier@oss.qualcomm.com,
+ mst@redhat.com, imammedo@redhat.com, anisinha@redhat.com,
+ pbonzini@redhat.com, jonathan.cameron@oss.qualcomm.com, armbru@redhat.com,
+ michael.roth@amd.com, eblake@redhat.com, farosas@suse.de,
+ lvivier@redhat.com, qemu-arm@nongnu.org, qemu-devel@nongnu.org,
+ fustini@kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <951D788D-925F-4F2F-B8E2-534EA8A4E606@unpredictable.fr>
+References: <20261216072917.1129052-1-ruanjinjie@huawei.com>
+ <20261216072917.1129052-14-ruanjinjie@huawei.com>
+To: Jinjie Ruan <ruanjinjie@huawei.com>
+X-Mailer: Apple Mail (2.3901.300.60.1.1)
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2NSBTYWx0ZWRfX5uWOjfLFfblB
+ HyyF1Qa4zhIo6i23GGco5do9EMJOhuAyAalY6ojY2AxvW9z1GKrroZzkWhrRFjz7GKittuheByV
+ nqEENuJKuiqq1kDUS+9/i+rh7R/K2sA=
+X-Proofpoint-ORIG-GUID: CqTvb-znJWQW-JfXQu7isGoDb6nB32Iy
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2NSBTYWx0ZWRfX8aKjwyKnvroC
+ NVAKQJWRitseYfquSUjn7Ty+yvieBRurQ/CnUBp4DaszGYiZWSHKbs+jxme2SRXrVTK1TLdxBVl
+ gDXrb7UTmc1Gi7lv359wZbe+yyPmPmycXzr4UhLDRvV/DRONVXfKW/NtGkV0MGiBjAcRoFxr0VR
+ UEX6szw/487zja0UaRHKyzV+L9/MmzE6FQ1S/leVIOm7UgdnvnrrUQFYKn9ktPoe7E7e/huTuxG
+ GuOwujqtg2KueESpZZVq//DtJmGtqA3jraUXLavQzxB7k9ALmoDhX3eI3vrkM9ZTKaltXt2+lfq
+ Gsk8+PmzvnpvIjQ7Rh3K09ZP8ZfN6qShClH3gy88LyPQujtqMU4B4F/6rjrKjw=
+X-Proofpoint-GUID: CqTvb-znJWQW-JfXQu7isGoDb6nB32Iy
+X-Authority-Info-Out: v=2.4 cv=W/KtxhWk c=1 sm=1 tr=0 ts=6b22bc97
+ cx=c_apl:c_pps:t_out a=9mRn2PO/+PIrVdEbaIuMPg==:117
+ a=9mRn2PO/+PIrVdEbaIuMPg==:17 a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=wbbCu9YnSpm8ZdSLOl1R:22 a=xjfidZ8fO6b9a0a6N_f6:22
+ a=i0EeH86SAAAA:8 a=EUspDBNiAAAA:8 a=KKAkSRfTAAAA:8 a=KJAJtPRB8eDXJ1PQeE4A:9
+ a=CjuIK1q_8ugA:10 a=cvBusfyB2V15izCimMoJ:22
+X-JNJ: AAAAAAABgn/696s+HjRQZZPojBdwf5o0NlsQbkxe/ySQ1H0sI3spUyLiYUeoLvArpx7sEY
+ Vr1ZgAebxkPrQID7dQ64vH0W16SwMBUTpnKmO5eHqjeB5HPUPWfGSTVxQSYtIgmVi8EO4E
+ LVsT6YpBHHWfBkP4vLqPk7JVcwAD35NrtT58KFFnrPYg0DYv2UKxqzx9E/0HZK2lk/XNWr
+ FvT5yMrTx4nK4Ra947v/PLC6YaMaJDo8bAweq/76QiqYb6LcSuESPgF9Wqk2iwJMkokdfz
+ qGzvC+OxNR6lkA0ynGEeEKB6tDV9wEEymxQcV7WZiqkc8xFgnzTQ9z7zW4LPcvqhoxYXr/
+ 2A3yALm+KETyP25wj8171x4u3onyybKW5zAiz7Kup5nBsihxCBHrQilcOix0mqfAhSuTip
+ ipPyH58Mb/QlYVmh2uRnGqfAc5WYvjEJamM2Hd9B525aLxUeadF89Kn3XoW6TdycxApnUd
+ Nxjcso1iHKQsGh1OUUbQ6sLJROUIqKD141oJCHAyBWj0FogXNiwVqV7mqi7t6V44E/ABEM
+ L2Cc2DfgxpUV76Vb7Th3SFC/CMLGXZchRtc5UcBX0+j+YSApNsgupiI1lgY3m4CFxXZoSv
+ khkeqSJ446ck8jQC4oaNER8kmG4AeUb4rVoXBKX0JogJdvBiE4q0Dcd1v0LrQCyFtvn9M6
+ gqQBn5fx/xUcZpW8E1q98+v2knyqlc/O30KufRyTzObLoYe5BqrAlp9nEiIzdz3SHPb+wV
+ dXo7KdkMYdM31K3yRrTWiB51fFAy9pgSy68TbviYItS/M0Ci5M/J2oz8vBGMMXLhOZLBfl
+ G3PNCCc0RVErWcMXHECDjW+JLsEAU3Y2BoR7dxnXjw1HWbI7loZIitTCPwhMcTdit7NyZZ
+ g0iq7s1qk7asGEvl4ADOAvibps4N8zEHDgx7Dpaa9INTI=
+Received-SPF: pass client-ip=2a01:b747:3000:204::65;
+ envelope-from=mohamed@unpredictable.fr; helo=outbound.mr.icloud.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
- RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -122,204 +104,200 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
 
-On 12/9/26 16:04, Andrew Holden wrote:
-> The CPACF AES and PAES helpers (ECB, CBC, CTR, and XTS) updated the guest
-> registers, and the CBC IV and XTS tweak, only after the whole block
-> loop. A guest fault unwinds out of the helper, so the registers kept
-> their start-of-instruction values, with the instruction having
-> restarted at the first block instead of resuming after the last
-> completed block, as expected regarding PoP. A block crossing a page
-> boundary could also be partly written before the fault.
-> 
-> Probe the source, destination, and IV/tweak of each block with
-> access_prepare() before any data is written, then update the registers
-> last, a fault leaves the block untouched and a re-invocation would
-> redo this. aes_read_block() and aes_write_block() do all the copying
-> for each mode, between guest memory and local stack buffers. Addresses
-> are wrapped per block.
-> 
-> The IV/tweak write is probed first but it is not atomic with the data
-> write. It's unlikely a fault happens between the data store and
-> IV/tweak, but it could happen due to a specific thread unmapping, page
-> change, etc., and only matters when source and destination overlap.
+> On 16. Dec 2026, at 08:28, Jinjie Ruan <ruanjinjie@huawei.com> wrote:
+>=20
+> From: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+>=20
+> Implement the cache-portion partitioning control: MPAMF_CPOR_IDR
+> reports the CPBM width and the cache subtype advertises HAS_CPOR_PART,
+> so software can program the portion bitmap per internal PARTID.  CPBM
+> writes are masked to the implemented width, CPBM reads beyond that
+> width are rejected, and an MSC without CPOR support ignores the
+> accesses.
+>=20
+> Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+> Tested-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Reviewed-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
 
-Nit: I think it's probed last, e.g.:
-
-         aes_prepare_block(env, mmu_idx, ra, &srca, *src_ptr_reg,
-                           MMU_DATA_LOAD);
-         aes_prepare_block(env, mmu_idx, ra, &dsta, *dst_ptr_reg,
-                           MMU_DATA_STORE);
-         aes_prepare_block(env, mmu_idx, ra, &tweaka, param_addr + keysize,
-                           MMU_DATA_STORE);
-
-Anyhow, I believe that this behavior is actually okay according to PoP.
-DAT and protection exceptions cause nullification and suppression
-respectively. "Exceptions to Nullification and Suppression" (z17 PoP
-page 5-27) states:
-
-     In certain unusual situations, the result fields of an
-     instruction having a store-type operand are changed
-     in spite of the occurrence of an exception
-
-There are only two such situations, we are interested in "Modification
-of DAT-Table Entries" (page 5-28):
-
-     When a valid and attached DAT-table entry is
-     changed to a value which would cause an exception,
-     [...] the contents of
-     any fields due to be changed by the instruction are
-     unpredictable.
-
-So I think QEMU is actually in the clear here.
-
-If you agree with this analysis, could you please add a short reference
-to PoP to the commit message or to a comment?
-
-> Signed-off-by: Andrew Holden <andy0x48@linux.ibm.com>
 > ---
->   target/s390x/tcg/cpacf_aes.c | 342 ++++++++++++++++++++++-------------
->   1 file changed, 221 insertions(+), 121 deletions(-)
-> 
-> diff --git a/target/s390x/tcg/cpacf_aes.c b/target/s390x/tcg/cpacf_aes.c
-> index 92884c4120..4d2fffaa93 100644
-> --- a/target/s390x/tcg/cpacf_aes.c
-> +++ b/target/s390x/tcg/cpacf_aes.c
-
-[...]
-
->   /*
-> - * write exactly one AES block from local buffer to guest memory
-> + * read exactly one AES block from a prepared access into a local buffer.
->    */
-> -static void aes_write_block(CPUS390XState *env, const int mmu_idx,
-> -                            const uintptr_t ra, uint64_t guest_addr,
-> -                            uint8_t *buf)
-> +static inline void aes_read_block(CPUS390XState *env, const uintptr_t ra,
-> +                                  S390Access *acc, uint8_t *buf)
->   {
-> -    write_guest_wrap_u8(env, mmu_idx, ra, guest_addr, buf, AES_BLOCK_SIZE);
-> +    access_memcpy_to_buf(env, buf, acc, ra);
-> +}
-
-This function is not really useful now, it just rearranges the argument 
-order. Could you please inline it?
-
-> +
+> v2:
+> - Set the author to Jonathan Cameron, as the patch is split and
+>  reworked from his RFC.
+> ---
+> hw/arm/mpam.c | 83 +++++++++++++++++++++++++++++++++++++++++++++++++++
+> 1 file changed, 83 insertions(+)
+>=20
+> diff --git a/hw/arm/mpam.c b/hw/arm/mpam.c
+> index 2fa59a209a..b795f3ba79 100644
+> --- a/hw/arm/mpam.c
+> +++ b/hw/arm/mpam.c
+> @@ -266,6 +266,27 @@ typedef struct MPAMMSCState {
+>     uint8_t num_ris;
+> } MPAMMSCState;
+>=20
 > +/*
-> + * write exactly one AES block from a local buffer to a prepared access.
+> + * ID narrowing may be in effect.  If it is there is an indirection
+> + * table per RIS mapping from part_sel to the internal ID. To make =
+things
+> + * more complex, the Partition selection register can directly =
+address
+> + * internal IDs. That works for everything other than the ID map =
+itself.
+> + * This function pulls the right internal ID out of this complexity
+> + * for use in accessing the per_nrw_id structures.
 > + */
-> +static inline void aes_write_block(CPUS390XState *env, const uintptr_t ra,
-> +                                   S390Access *acc, uint8_t *buf)
+> +static uint32_t mpam_get_nrw_id(MPAMMSCState *s)
 > +{
-> +    access_memcpy_from_buf(env, acc, buf, ra);
->   }
-
-Same here.
-
->   
->   /*
-> @@ -62,8 +74,9 @@ int cpacf_aes_ecb(CPUS390XState *env, const int mmu_idx, uintptr_t ra,
->   {
->       enum { MAX_BLOCKS_PER_RUN = 8192 / AES_BLOCK_SIZE };
->       uint8_t in[AES_BLOCK_SIZE], out[AES_BLOCK_SIZE];
-> -    uint64_t len = *src_len_reg, done = 0;
->       int i, keysize, addr_reg_size;
-> +    uint64_t len = *src_len_reg;
-> +    S390Access srca, dsta;
->       uint8_t key[32];
->       AES_KEY exkey;
->   
-> @@ -116,23 +129,33 @@ int cpacf_aes_ecb(CPUS390XState *env, const int mmu_idx, uintptr_t ra,
->   
->       /* process up to MAX_BLOCKS_PER_RUN aes blocks */
->       for (i = 0; i < MAX_BLOCKS_PER_RUN && len >= AES_BLOCK_SIZE; i++) {
-> -        aes_read_block(env, mmu_idx, ra, *src_ptr_reg + done, in);
-> +        /* probe source and destination access */
-> +        aes_prepare_block(env, mmu_idx, ra, &srca, *src_ptr_reg,
-> +                          MMU_DATA_LOAD);
-> +        aes_prepare_block(env, mmu_idx, ra, &dsta, *dst_ptr_reg,
-> +                          MMU_DATA_STORE);
+> +    Mpamf *mpamf =3D &s->mpamf[s->ris];
 > +
-> +        set_helper_retaddr(ra);
+> +    if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_PARTID_NRW)) {
+> +        return s->part_sel;
+> +    }
+> +    if (s->internal_part_sel) {
+> +        return s->part_sel;
+> +    }
+> +    return mpamf->cfg_intpartid[s->part_sel];
+> +}
 > +
-> +        aes_read_block(env, ra, &srca, in);
->           if (mod) {
->               AES_decrypt(in, out, &exkey);
->           } else {
->               AES_encrypt(in, out, &exkey);
->           }
-> -        aes_write_block(env, mmu_idx, ra, *dst_ptr_reg + done, out);
-> +        aes_write_block(env, ra, &dsta, out);
+> typedef struct MPAMMSCMemState {
+>     MPAMMSCState parent;
+> } MPAMMSCMemState;
+> @@ -301,6 +322,7 @@ static uint64_t mpam_msc_read_reg(void *opaque, =
+hwaddr offset, unsigned size)
+> {
+>     MPAMMSCState *s =3D MPAM_MSC_DEVICE(opaque);
+>     Mpamf *mpamf =3D &s->mpamf[s->ris];
+> +    uint32_t nrw_part_sel =3D mpam_get_nrw_id(s);
+>=20
+>     switch (offset) {
+>     case A_MPAMF_IDR:
+> @@ -315,6 +337,13 @@ static uint64_t mpam_msc_read_reg(void *opaque, =
+hwaddr offset, unsigned size)
+>         return mpamf->iidr;
+>     case A_MPAMF_AIDR:
+>         return mpamf->aidr;
+> +    case A_MPAMF_CPOR_IDR:
+> +        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_CPOR_PART)) {
+> +            qemu_log_mask(LOG_UNIMP,
+> +                "MPAM: Unexpected read of CPOR_IDR with no CPOR =
+support\n");
+> +            return 0;
+> +        }
+> +        return mpamf->cpor_idr;
+>     case A_MPAMF_PARTID_NRW_IDR: {
+>         return mpamf->partid_nrw_idr;
+>     }
+> @@ -339,6 +368,26 @@ static uint64_t mpam_msc_read_reg(void *opaque, =
+hwaddr offset, unsigned size)
+>         return mpamf->mbwumon_idr;
+>     case A_MPAMCFG_PART_SEL:
+>         return mpamf->cfg_part_sel;
+> +    case A_MPAMCFG_CPBM0...
+> +        (A_MPAMCFG_CPBM0 + (MPAM_CPBM_WORDS - 1) * 4):
+> +    {
+> +        uint32_t cpbm_wd =3D FIELD_EX32(mpamf->cpor_idr, =
+MPAMF_CPOR_IDR, CPBM_WD);
+> +        uint32_t array_offset =3D (offset - A_MPAMCFG_CPBM0) / =
+sizeof(uint32_t);
 > +
-> +        clear_helper_retaddr();
+> +        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_CPOR_PART)) {
+> +            qemu_log_mask(LOG_UNIMP,
+> +                "MPAM: Unexpected read of CPBM with no CPOR =
+support\n");
+> +            return 0;
+> +        }
 > +
-> +        /* update registers at end of each iteration */
-> +        *src_ptr_reg = deposit64(*src_ptr_reg, 0, addr_reg_size,
-> +                                 *src_ptr_reg + AES_BLOCK_SIZE);
-> +        *dst_ptr_reg = deposit64(*dst_ptr_reg, 0, addr_reg_size,
-> +                                 *dst_ptr_reg + AES_BLOCK_SIZE);
-> +        *src_len_reg -= AES_BLOCK_SIZE;
->           len -= AES_BLOCK_SIZE;
-> -        done += AES_BLOCK_SIZE;
->       }
->   
-> -    *src_ptr_reg = deposit64(*src_ptr_reg, 0, addr_reg_size,
-> -                             *src_ptr_reg + done);
-> -    *dst_ptr_reg = deposit64(*dst_ptr_reg, 0, addr_reg_size,
-> -                             *dst_ptr_reg + done);
-> -    *src_len_reg -= done;
-> -
->       return !len ? 0 : 3;
->   }
+> +        if (array_offset * MPAM_PBM_WORD_BITS >=3D cpbm_wd) {
+> +            qemu_log_mask(LOG_GUEST_ERROR,
+> +                          "MPAM: CPBM%d out of range (CPBM_WD %u)\n",
+> +                          array_offset, cpbm_wd);
+> +            return 0;
+> +        }
+> +        return =
+mpamf->per_nrw_id[nrw_part_sel].cfg_cpbm[array_offset];
+> +    }
+>     default:
+>         qemu_log_mask(LOG_UNIMP, "MPAM: Unexpected read of %lx\n", =
+offset);
+>         return 0x0;
+> @@ -350,6 +399,7 @@ static void mpam_msc_write_reg(void *opaque, =
+hwaddr offset, uint64_t value,
+> {
+>     MPAMMSCState *s =3D MPAM_MSC_DEVICE(opaque);
+>     Mpamf *mpamf =3D &s->mpamf[s->ris];
+> +    uint32_t nrw_part_sel =3D mpam_get_nrw_id(s);
+>=20
+>     switch (offset) {
+>     case A_MPAMCFG_PART_SEL: {
+> @@ -382,6 +432,30 @@ static void mpam_msc_write_reg(void *opaque, =
+hwaddr offset, uint64_t value,
+>         mpamf->cfg_part_sel =3D value & MPAMCFG_PART_SEL_WRITE_MASK;
+>         return;
+>     }
+> +    case A_MPAMCFG_CPBM0...
+> +        (A_MPAMCFG_CPBM0 + (MPAM_CPBM_WORDS - 1) * 4):
+> +    {
+> +        uint32_t cpbm_wd =3D FIELD_EX32(mpamf->cpor_idr, =
+MPAMF_CPOR_IDR, CPBM_WD);
+> +        uint32_t array_offset =3D (offset - A_MPAMCFG_CPBM0) / =
+sizeof(uint32_t);
+> +        uint32_t bit =3D array_offset * MPAM_PBM_WORD_BITS;
+> +        uint32_t mask;
+> +
+> +        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_CPOR_PART)) {
+> +            qemu_log_mask(LOG_UNIMP,
+> +                          "MPAM: Unexpected write to CPBM when =
+!HAS_CPOR_PART\n");
+> +            return;
+> +        }
+> +
+> +        if (bit >=3D cpbm_wd) {
+> +            qemu_log_mask(LOG_GUEST_ERROR,
+> +                          "MPAM: CPBM%d out of range (CPBM_WD %u)\n",
+> +                          array_offset, cpbm_wd);
+> +            return;
+> +        }
+> +        mask =3D (uint32_t)MAKE_64BIT_MASK(0, cpbm_wd - bit);
+> +        mpamf->per_nrw_id[nrw_part_sel].cfg_cpbm[array_offset] =3D =
+value & mask;
+> +        return;
+> +    }
+>     default:
+>         qemu_log_mask(LOG_UNIMP,
+>                       "MPAM: Write to unexpected register Addr %lx =
+Value=3D%lx\n",
+> @@ -535,6 +609,15 @@ static void mpam_msc_cache_realize(DeviceState =
+*dev, Error **errp)
+>     }
+>=20
+>     mpamf_init_common(s, s->num_ris > 1);
+> +
+> +    for (int i =3D 0; i < s->num_ris; i++) {
+> +        Mpamf *mpamf =3D &s->mpamf[i];
+> +
+> +        mpamf->idr =3D FIELD_DP64(mpamf->idr, MPAMF_IDR, =
+HAS_CPOR_PART, 1);
+> +
+> +        mpamf->cpor_idr =3D FIELD_DP32(mpamf->cpor_idr, =
+MPAMF_CPOR_IDR, CPBM_WD,
+> +                                     MPAM_CACHE_PART);
+> +    }
+>     mpam_msc_state_init(s);
+> }
+>=20
+> --=20
+> 2.34.1
+>=20
+>=20
 
-I played a bit with GDB on the real hardware and I suspect that what we
-have here is a bit imprecise.
-
-When the first input page is accessible and the second one is not, QEMU
-with this patch processes the first one, updates the registers, and
-raises an exception without updating CC.
-
-The hardware, as seen in GDB, processes the first page and ends the
-instruction with CC=3. Then the instruction is invoked again by the
-loop, but this time the very first block is not accessible - and only
-then an exception is raised.
-
-I tried to find the formalism behind this (because it can be that PoP
-allows both behaviors) and found the following:
-
-1. Execution of interruptible instructions consists of one or more
-    units of operation (page 5-24).
-
-2. KM is subject to "Condition-Code Alternative to Interruptibility"
-    rules (z17 PoP page 5-26) though, in particular:
-
-      [...] each execution is considered the
-      execution of one unit of operation.
-
-    Thus I think for QEMU it would be fair to define the KM's unit of
-    operation as "until MAX_BLOCKS_PER_RUN blocks or an inaccessible
-    page"; I guess that's what we have already anyway.
-
-3. DAT / protection exceptions, respectively, cause nullification (page
-    6-33) or suppression (page 6-35) of the respective unit of operation.
-
-4. Partial completion is a separate type of instruction / unit of
-    operation ending (page 5-22) and thus is not compatible with
-    nullification and suppression.
-
-This means we can't both process blocks (that would be partial or full
-completion) and raise an exception (that would be nullification or
-suppression) at the same time - we need to split these two actions
-between two executions of the instruction.
-
-[...]
 
