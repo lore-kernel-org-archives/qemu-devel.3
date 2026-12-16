@@ -1,52 +1,52 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E0BB606A31D
-	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 15:46:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D8FB606A31D
+	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 15:46:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=D4COUJhh
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Drk0FqGn
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdrAN-0006Wj-5C; Wed, 16 Dec 2026 10:43:43 -0500
+	id 1xdrAQ-0006gt-KY; Wed, 16 Dec 2026 10:43:46 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xdrA4-0005KT-S0
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 10:43:26 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ id 1xdrAF-0005rp-6i
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 10:43:35 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xdrA2-0003tH-F4
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 10:43:23 -0500
+ id 1xdrAC-0004dP-Bj
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 10:43:34 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797435801;
+ s=mimecast20190719; t=1797435811;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=ER06b7oZpoKxyAde1sOeGTV8RRR96qPtozC6rivKc1g=;
- b=D4COUJhhyHhNTiN4VU3jFVkxE0CEFUvvzNI2y5YYgazcV3Tzo+2QDpc2cBJ5m2qCUxfjHA
- 6bp9KF4ItWSWfGks/KFNdOhDLRhvT/v1Kj7PYKNlz46EtWZjgIt6zVy88Cmj8hRbzGx5MN
- OVbimHlOLlaNqOnwk97xmkI1i/hZoiA=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ bh=jHLBjNtmIi5GcZkwIImwVU7dmyEsBn/MjJalYuxb2DE=;
+ b=Drk0FqGnepaTWk0qDVFgF/ibdXkGxFJldptGu5w4JA8sVg2R8RdHC4rZeDuwuBSWBrw5nn
+ 78h+czfaxdHHe3cMMY4IFZrEyWsyC3ENMLqQ9SvWmVsJcb/HKr18CujO8Jh8WaTaiAJDzL
+ ATNI7EeOJI7gkZc1CogpZ5GnTPdgtbk=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-683-t20C9kW0NGeNHFuIrh11CA-1; Wed,
- 16 Dec 2026 15:43:19 +0000
-X-MC-Unique: t20C9kW0NGeNHFuIrh11CA-1
-X-Mimecast-MFC-AGG-ID: t20C9kW0NGeNHFuIrh11CA_1797435798
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-114-rLwLkTBbPdmT9P9s27my5A-1; Wed,
+ 16 Dec 2026 15:43:29 +0000
+X-MC-Unique: rLwLkTBbPdmT9P9s27my5A-1
+X-Mimecast-MFC-AGG-ID: rLwLkTBbPdmT9P9s27my5A_1797435808
 Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com
  (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id A664A180049F; Wed, 16 Dec 2026 15:43:18 +0000 (UTC)
+ by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id E608B195422F; Wed, 16 Dec 2026 15:43:27 +0000 (UTC)
 Received: from berrange.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com
  [10.4.224.30])
  by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 372DA1956086; Wed, 16 Dec 2026 15:43:17 +0000 (UTC)
+ id 768941956086; Wed, 16 Dec 2026 15:43:26 +0000 (UTC)
 From: =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>
 To: qemu-devel@nongnu.org
 Cc: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
@@ -54,10 +54,10 @@ Cc: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
  Yonggang Luo <luoyonggang@gmail.com>,
  =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>
-Subject: [PATCH v3 14/49] hw/i386: convert machines to use AliasedClass
+Subject: [PATCH v3 19/49] include/hw: convert machine docs to use AliasedClass
  interface
-Date: Wed, 16 Dec 2026 15:42:14 +0000
-Message-ID: <20261216154249.1633998-15-berrange@redhat.com>
+Date: Wed, 16 Dec 2026 15:42:19 +0000
+Message-ID: <20261216154249.1633998-20-berrange@redhat.com>
 In-Reply-To: <20261216154249.1633998-1-berrange@redhat.com>
 References: <20261216154249.1633998-1-berrange@redhat.com>
 X-Archived-By: <archiver.kernel.org>
@@ -65,15 +65,16 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=berrange@redhat.com;
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=berrange@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -40
-X-Spam_score: -4.1
-X-Spam_bar: ----
-X-Spam_report: (-4.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.289,
+X-Spam_score_int: -7
+X-Spam_score: -0.8
+X-Spam_bar: /
+X-Spam_report: (-0.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.289,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -92,105 +93,41 @@ X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Stop setting 'alias' in the MachineClass and instead set
-'aliases' in the AliasedClass.
+Stop illustrating setting 'alias' in the MachineClass and
+instead show setting 'aliases' in the AliasedClass.
 
 Reviewed-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
 Signed-off-by: Daniel P. Berrangé <berrange@redhat.com>
 ---
- hw/i386/pc_piix.c | 20 ++++++++++++++++++--
- hw/i386/pc_q35.c  | 12 +++++++++++-
- 2 files changed, 29 insertions(+), 3 deletions(-)
+ include/hw/core/boards.h | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/hw/i386/pc_piix.c b/hw/i386/pc_piix.c
-index 3b85fba8733..f67dbe10a4a 100644
---- a/hw/i386/pc_piix.c
-+++ b/hw/i386/pc_piix.c
-@@ -66,6 +66,7 @@
- #include "hw/uefi/var-service-api.h"
- #include "hw/i386/acpi-build.h"
- #include "target/i386/cpu.h"
-+#include "qom/object_interfaces.h"
- 
- #define XEN_IOAPIC_NUM_PIRQS 128ULL
- 
-@@ -362,13 +363,23 @@ static void pc_i440fx_init(MachineState *machine)
-     pc_init1(machine, TYPE_I440FX_PCI_DEVICE);
- }
- 
-+#define DEFINE_I440FX_MACHINE_ALIASES_LATEST(...) \
-+    AliasedClass *alc = ALIASED_CLASS(oc); \
-+    static const char *const MACHINE_VER_SYM(aliases, virt, __VA_ARGS__)[] = \
-+    { \
-+        MACHINE_TYPE_NAME("pc"), \
-+        NULL, \
-+    }; \
-+    alc->aliases = MACHINE_VER_SYM(aliases, virt, __VA_ARGS__)
-+
- #define DEFINE_I440FX_MACHINE(major, minor) \
-     DEFINE_PC_VER_MACHINE(pc_i440fx, "pc-i440fx", pc_i440fx_init, \
-                           {}, major, minor);
- 
- #define DEFINE_I440FX_MACHINE_AS_LATEST(major, minor) \
-     DEFINE_PC_VER_MACHINE(pc_i440fx, "pc-i440fx", pc_i440fx_init, { \
--            mc->is_default = true; mc->alias = "pc"; \
-+            DEFINE_I440FX_MACHINE_ALIASES_LATEST(major, minor); \
-+            mc->is_default = true; \
-         }, major, minor);
- 
- static void pc_i440fx_machine_options(MachineClass *m)
-@@ -628,9 +639,14 @@ DEFINE_I440FX_MACHINE(4, 2);
- #ifdef CONFIG_XEN
- static void xenfv_machine_4_2_options(MachineClass *m)
- {
-+    AliasedClass *alc = ALIASED_CLASS(m);
-+    static const char *const aliases[] = {
-+        MACHINE_TYPE_NAME("xenfv"), NULL,
-+    };
-+
-     pc_i440fx_machine_4_2_options(m);
-     m->desc = "Xen Fully-virtualized PC";
--    m->alias = "xenfv";
-+    alc->aliases = aliases;
-     m->max_cpus = HVM_MAX_VCPUS;
-     m->default_machine_opts = "accel=xen,suppress-vmdesc=on";
- }
-diff --git a/hw/i386/pc_q35.c b/hw/i386/pc_q35.c
-index 67be7e9be6d..6291ed3bb2a 100644
---- a/hw/i386/pc_q35.c
-+++ b/hw/i386/pc_q35.c
-@@ -63,6 +63,7 @@
- #include "hw/uefi/var-service-api.h"
- #include "hw/i386/acpi-build.h"
- #include "target/i386/cpu.h"
-+#include "qom/object_interfaces.h"
- 
- /* ICH9 AHCI has 6 ports */
- #define MAX_SATA_PORTS     6
-@@ -338,13 +339,22 @@ static void pc_q35_machine_set_wdat(Object *o, bool value, Error **errp)
-     pcms->wdat_enabled = value;
- }
- 
-+#define DEFINE_Q35_MACHINE_ALIASES_LATEST(...) \
-+    AliasedClass *alc = ALIASED_CLASS(oc); \
-+    static const char *const MACHINE_VER_SYM(aliases, virt, __VA_ARGS__)[] = \
-+    { \
-+        MACHINE_TYPE_NAME("q35"), \
-+        NULL, \
-+    }; \
-+    alc->aliases = MACHINE_VER_SYM(aliases, virt, __VA_ARGS__)
-+
- #define DEFINE_Q35_MACHINE(major, minor) \
-     DEFINE_PC_VER_MACHINE(pc_q35, "pc-q35", pc_q35_init, {}, \
-                           major, minor);
- 
- #define DEFINE_Q35_MACHINE_AS_LATEST(major, minor) \
-     DEFINE_PC_VER_MACHINE(pc_q35, "pc-q35", pc_q35_init, { \
--            mc->alias = "q35"; \
-+            DEFINE_Q35_MACHINE_ALIASES_LATEST(major, minor); \
-         }, major, minor);
- 
- #define DEFINE_Q35_MACHINE_BUGFIX(major, minor, micro) \
+diff --git a/include/hw/core/boards.h b/include/hw/core/boards.h
+index b1dfa6e7c75..fbbb59b600f 100644
+--- a/include/hw/core/boards.h
++++ b/include/hw/core/boards.h
+@@ -490,10 +490,20 @@ struct MachineState {
+  * Following this, one (or more) helpers can be added for
+  * whichever scenarios need to be catered for with a machine:
+  *
++ *
++ *  #define DEFINE_VIRT_MACHINE_ALIASES_LATEST(...) \
++ *      AliasedClass *alc = ALIASED_CLASS(oc); \
++ *      static const char *const MACHINE_VER_SYM(aliases, virt, __VA_ARGS__)[] = \
++ *      { \
++ *          MACHINE_TYPE_NAME("virt"), \
++ *          NULL, \
++ *      }; \
++ *      alc->aliases = MACHINE_VER_SYM(aliases, virt, __VA_ARGS__)
++ *
+  *  // Normal 2 digit, marked as latest e.g. 'virt-9.0'
+  *  #define DEFINE_VIRT_MACHINE_LATEST(major, minor) \
+  *      DEFINE_VIRT_MACHINE_IMPL({ \
+- *              mc->alias = "virt"; \
++ *              DEFINE_VIRT_MACHINE_ALIASES_LATEST(major, minor);  \
+  *          }, major, minor)
+  *
+  *  // Normal 2 digit e.g. 'virt-9.0'
 -- 
 2.56.1
 
