@@ -1,45 +1,46 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A93A6606A322
-	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 17:58:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEE8C606A33E
+	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 17:59:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KMphIgqr
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gkrEFWN/
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdtGV-0001p1-QT; Wed, 16 Dec 2026 12:58:12 -0500
+	id 1xdtGY-0001pz-Tu; Wed, 16 Dec 2026 12:58:14 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xdtGR-0001nP-Eq
+ (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xdtGR-0001nO-Ek
  for qemu-devel@nongnu.org; Wed, 16 Dec 2026 12:58:07 -0500
 Received: from tor.source.kernel.org ([172.105.4.254])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xdtGO-0007GB-4Z
+ (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xdtGO-0007S4-4L
  for qemu-devel@nongnu.org; Wed, 16 Dec 2026 12:58:06 -0500
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 7CD60637A4;
+ by tor.source.kernel.org (Postfix) with ESMTP id 7A8A4637A6;
+ Wed, 16 Dec 2026 17:57:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8CA71F00936;
  Wed, 16 Dec 2026 17:57:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B10281F01562;
- Wed, 16 Dec 2026 17:57:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797443877;
- bh=0yiUY2Z9qQHK+/rTlkffNQL8k1/sn9HIstSC9OkeCc0=;
+ s=k20260515; t=1797443879;
+ bh=slVzEktc5+1gJStmegO6czAhXQbAV7xxJjTD36OF0NQ=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=KMphIgqrT8RXR6gi5LrVi/HfLPcQX9kNElS5olyrPlCF6K6fhSh+eTX/oLfb+FY0q
- K+BBcJ432SkyAkP5MegzUKIAikN7Y1QtakZ94lS84bb3+qRumzNV6vR0XRN5AhEU2+
- EZQAyig5KORizhHYlLNY1JW/iwGBvyBtJP5kgay+013Ste93ZfCvwu8g96QOQFlpCV
- dqXB/gNQwQZf9L4TBLRGBDWypYBqiuX/TutkXWcU85tGKJ9LuF3xhID3dc/jS5SOhP
- AJxkWYZIe6dGprFPsIpdMWc95mkQS53w6KuXsEoYjFWRhpS9nOVX/jKpWRg5TkLyMU
- lrxIm2TOLqkug==
+ b=gkrEFWN/G/DRTdSpNPNeXiUxnFCXkFWLssowQoWrKQq+IKHoskGkAGtzfbSFaNrdp
+ FRMtYz0RmUoftZ9Hd/1iUqY7uJk7zcbs5xfICQ4cXIKNAst9kVzIvovUJimGZlm3Nw
+ b48seFoVaaapPYtPbxDjzPHbR5cQDGrwQvRTxsUZk6mKKz8931RYjS4n2PHxaoxLr8
+ Zbxnb6a2dmNCDgoYE0ejWn5qn3RF5VTle/Es5vPCSj8MJR+GeJd7zkSMiDIsdpdQKB
+ nfTvdK/X/fO2/FYQylCRb/t0HEpXTqklP/ckhFCBQhkwJ9WpjEV3i+RCD5Mg6ZxsGc
+ LM4iR4NuoerUA==
 From: Helge Deller <deller@kernel.org>
 To: qemu-devel@nongnu.org
 Cc: Mr Lalley <mr_lalley@yahoo.com>, Gerd Hoffmann <kraxel@redhat.com>,
  Helge Deller <deller@gmx.de>, Keith Monahan <keith@techtravels.org>,
  Richard Henderson <richard.henderson@linaro.org>
-Subject: [PATCH 5/7] hw/audio: Wire up the harmony driver in meson and Kconfig
-Date: Wed, 16 Dec 2026 18:57:41 +0100
-Message-ID: <20261216175743.19228-6-deller@kernel.org>
+Subject: [PATCH 6/7] hw/hppa: Add harmony sound card to HP 715 and B160L
+ machines
+Date: Wed, 16 Dec 2026 18:57:42 +0100
+Message-ID: <20261216175743.19228-7-deller@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261216175743.19228-1-deller@kernel.org>
 References: <20261216175743.19228-1-deller@kernel.org>
@@ -78,33 +79,89 @@ From: Keith Monahan <keith@techtravels.org>
 Signed-off-by: Keith Monahan <keith@techtravels.org
 Signed-off-by: Helge Deller <deller@gmx.de>
 ---
- hw/audio/Kconfig     | 3 +++
- hw/audio/meson.build | 1 +
- 2 files changed, 4 insertions(+)
+ hw/hppa/Kconfig   |  1 +
+ hw/hppa/machine.c | 24 ++++++++++++++++++++++++
+ 2 files changed, 25 insertions(+)
 
-diff --git a/hw/audio/Kconfig b/hw/audio/Kconfig
-index ed93fa2698..ba6f66342e 100644
---- a/hw/audio/Kconfig
-+++ b/hw/audio/Kconfig
-@@ -51,3 +51,6 @@ config VIRTIO_SND
-     bool
-     default y
-     depends on VIRTIO
+diff --git a/hw/hppa/Kconfig b/hw/hppa/Kconfig
+index 9ede4d1140..d00d7ca040 100644
+--- a/hw/hppa/Kconfig
++++ b/hw/hppa/Kconfig
+@@ -19,3 +19,4 @@ config HPPA_B160L
+     select LSI_SCSI_PCI
+     select PARALLEL
+     select ARTIST
++    select HARMONY
+diff --git a/hw/hppa/machine.c b/hw/hppa/machine.c
+index 776665f85a..c560ab989c 100644
+--- a/hw/hppa/machine.c
++++ b/hw/hppa/machine.c
+@@ -32,6 +32,7 @@
+ #include "hw/misc/lasi.h"
+ #include "hw/scsi/ncr53c710.h"
+ #include "hw/scsi/lasi_ncr710.h"
++#include "hw/audio/harmony.h"
+ #include "hppa_hardware.h"
+ #include "qemu/units.h"
+ #include "qapi/error.h"
+@@ -278,6 +279,21 @@ static LasiState *lasi_init(void)
+     return LASI_CHIP(dev);
+ }
+ 
++/* Harmony audio, inside the LASI register block at LASI + 0x4000 */
++static void harmony_create(MachineState *machine, hwaddr addr, qemu_irq irq)
++{
++    DeviceState *dev = qdev_new(TYPE_HARMONY);
 +
-+config HARMONY
-+    bool
-diff --git a/hw/audio/meson.build b/hw/audio/meson.build
-index 3312bcec10..f440324cdf 100644
---- a/hw/audio/meson.build
-+++ b/hw/audio/meson.build
-@@ -6,6 +6,7 @@ system_ss.add(when: 'CONFIG_CS4231', if_true: files('cs4231.c'))
- system_ss.add(when: 'CONFIG_CS4231A', if_true: files('cs4231a.c'))
- system_ss.add(when: 'CONFIG_ES1370', if_true: files('es1370.c'))
- system_ss.add(when: 'CONFIG_GUS', if_true: files('gus.c', 'gusemu_hal.c', 'gusemu_mixer.c'))
-+system_ss.add(when: 'CONFIG_HARMONY', if_true: files('harmony.c'))
- system_ss.add(when: 'CONFIG_HDA', if_true: files('intel-hda.c', 'hda-codec.c'))
- system_ss.add(when: 'CONFIG_PCSPK', if_true: files('pcspk.c'))
- system_ss.add(when: 'CONFIG_PL041', if_true: files('pl041.c', 'lm4549.c'))
++    if (machine->audiodev) {
++        qdev_prop_set_string(dev, "audiodev", machine->audiodev);
++    }
++    sysbus_realize_and_unref(SYS_BUS_DEVICE(dev), &error_fatal);
++    sysbus_connect_irq(SYS_BUS_DEVICE(dev), 0, irq);
++    memory_region_add_subregion_overlap(get_system_memory(), addr,
++                                        sysbus_mmio_get_region(
++                                            SYS_BUS_DEVICE(dev), 0), 1);
++}
++
+ static DinoState *dino_init(MemoryRegion *addr_space)
+ {
+     DeviceState *dev;
+@@ -709,6 +725,9 @@ static void machine_HP_715_init(MachineState *machine)
+                                     sysbus_mmio_get_region(SYS_BUS_DEVICE(dev), 0));
+     }
+ 
++    harmony_create(machine, translate(NULL, LASI_HPA_715 + LASI_AUDIO),
++                   qdev_get_gpio_in(lasi_dev, LASI_IRQ_AUDIO_HPA));
++
+     /* Add NICs, graphics & load firmware */
+     machine_HP_common_init_tail(machine, NULL, translate, false);
+ }
+@@ -789,6 +808,9 @@ static void machine_HP_B160L_init(MachineState *machine)
+         lsi53c8xx_handle_legacy_cmdline(dev);
+     }
+ 
++    harmony_create(machine, translate(NULL, LASI_HPA + LASI_AUDIO),
++                   qdev_get_gpio_in(lasi_dev, LASI_IRQ_AUDIO_HPA));
++
+     /* Add NICs, graphics & load firmware */
+     machine_HP_common_init_tail(machine, pci_bus, translate, false);
+ }
+@@ -1046,6 +1068,7 @@ static void HP_B160L_machine_init_class_init(ObjectClass *oc, const void *data)
+     mc->init = machine_HP_B160L_init;
+     mc->is_default = true;
+     mc->default_ram_size = 512 * MiB;
++    machine_add_audiodev_property(mc);
+ }
+ 
+ static void HP_C3700_machine_init_class_init(ObjectClass *oc, const void *data)
+@@ -1111,6 +1134,7 @@ static void HP_715_machine_init_class_init(ObjectClass *oc, const void *data)
+     mc->default_cpu_type = TYPE_HPPA_CPU_PA_7300LC;
+     mc->valid_cpu_types = valid_cpu_types;
+     mc->init = machine_HP_715_init;
++    machine_add_audiodev_property(mc);
+     /* can only support up to max. 8 CPUs due inventory major numbers */
+     mc->max_cpus = MIN_CONST(HPPA_MAX_CPUS, 8);
+     mc->default_ram_size = 256 * MiB;
 -- 
 2.54.0
 
