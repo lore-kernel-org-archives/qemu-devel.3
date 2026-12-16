@@ -1,116 +1,141 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE720606A31D
-	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 05:20:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5107D606A31D
+	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 05:29:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=woIt+1xp
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=DI/YYspz
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdhQl-0003wL-6C; Wed, 16 Dec 2026 00:19:59 -0500
+	id 1xdhZj-00084S-SH; Wed, 16 Dec 2026 00:29:15 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <Sairaj.K@amd.com>) id 1xdhQj-0003vK-Aq
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 00:19:57 -0500
-Received: from mail-eastus2azon11011051.outbound.protection.outlook.com
- ([52.101.57.51] helo=BN8PR05CU002.outbound.protection.outlook.com)
+ (Exim 4.90_1) (envelope-from <Honglei1.Huang@amd.com>)
+ id 1xdhZi-00084I-Gl
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 00:29:14 -0500
+Received: from mail-westus3azon11010051.outbound.protection.outlook.com
+ ([52.101.201.51] helo=PH7PR06CU001.outbound.protection.outlook.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <Sairaj.K@amd.com>) id 1xdhQg-000732-LV
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 00:19:57 -0500
+ (Exim 4.90_1) (envelope-from <Honglei1.Huang@amd.com>)
+ id 1xdhZf-0005VS-TV
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 00:29:14 -0500
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Y4UtwPMZJXIkDmXMSM+XjrLAJ7mUD3paEQ0UfrN7exiSui6Bpi8AfYg9VCtBch2e6SX0sk4QHFP6gPfOwWqusyApYCzDQX/WlxohJafL2ZdpyUsIWHuhBlxl8aLDg6CTRCG96M91PXbAeQ8wLXYzuA2AOPG8qyd+YYOruWTAZBGKskt7FXv/eSP5M7fHbo9uFY0HpBqUQA3cRyNDpFYqczmwcVi9r4/I9ohj692KTUbCU4EANuE33xv3YsGcH6Kdae7pFy74CF309GtNmRMMk6ko/+Dfm9+bJzRKniLR2zXCXPePapSVyw9Mzvuql25o7fAHSs/eIUD2vo+q/yH6Eg==
+ b=Ou+018ww1+Nxol4tAUcg302wq5C1bQw69mT20zs8G3IkfsaA89uzkZP/I97XzMbzMQ8oJlppJ0nhBVzrkbAz92Zp1O3JnnoRdzoF822/2YHI45iSjjq3/IQAu5KArBT7eWMxr/OmqhR+Sm7LVhh4ex3Y4cKGjhONEtqFp93U5la6VEMBQm8uANARt9WhXiODIk8NDJwh0RDgy3vB4TJcqw3mbz6A9q6JQ0Sp9yqov/fDuOVQvdnMuf4MHpDrQxhNBHHxaG2IyLg4OGVujNqa2iBRzECE70a8XPJQA5SyLWQTO7G1yAIfQk7ObEnwZ4Tbl0n1runNa8TQslE4jKkUhw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=I23EqlJF4hwiI3MbIcGRDnlHc3PauYYwkvR2HqmOnns=;
- b=t3OoUSSXzjFsahY+jBMotuKZ2z1hQRxFpSmcitjT6kW6/Ggxs4sCqf4MTIsQZQcHlnH1l6GlIaoGFkpwfCpghiiYdVPOrryQoSh7bIzTnRpgzlgAfqzqiI2m0LzLUdbmGWNgvHC75Cwb/z4qZ/pc+VjVfxoSvMitUlTRNuUsxzO4z/6Hte6QyyOn5+Xt2Ws0yyR2xiota5zelu3z4EcQi+lJQr43yrNlR4F/hsOHL1gmYKBfwdeAUXFfWehMwGnCPY/vsRJEUuONoHKWy7vARecLYxcMbK22rlLjXKd2E9DYToV19ZmLdAy0a6CbQvtgH9j1J/K3giu8gXmEs//PMg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=gmail.com smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
+ bh=9mSavpr9yag1nKLdT90wHX131upGE84vgWf0BHavP/M=;
+ b=jw5eiy10k7UIUH+O4r2eWJXC1ysYX3NOPhDD/7Rlek43+SKdo+fB/QKuC1CKslQjWCzd/XWn8NYKb9Xa/j2mhZBS6hhnpojf+BxSH8KF701P4xi0pEbeeqiI1ip7PzqXQFcIFJew1KobVCf+q4OoUTxPNO1JhuIez0JH6OqkD81fqXwMK4X2/FGXWm0xzwB4wU/D6WP0ahinW1NhSTxKZoPcMbWpvkRJLj9Bqr8mXYeWxfCCUV5N2BXOAsHFSxFSx9IKZvvEBh+dx8XblHemJY7AVIU+OnoTKW555m/oWSML32T658tZOlpZciz4M6WzNfYc5aHk5WNC+pE3STH9ew==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=I23EqlJF4hwiI3MbIcGRDnlHc3PauYYwkvR2HqmOnns=;
- b=woIt+1xp+KF+acfEhNXHCjljSmQyGKnMI8qKNRSi8RmomvuV62iq8ZqSYrxthZMBrl98eh5mleodUbI/hEO1ggWCPwlMpCA2sPoF7DU7WLqu6K24wCKyvM+0uhyPc/QA0HeEwTxcqDLGjkN8idebw2N+Re6TZGVlY7VyQewB4jQ=
-Received: from CY5PR18CA0036.namprd18.prod.outlook.com (2603:10b6:930:13::21)
- by CH1PR12MB9624.namprd12.prod.outlook.com (2603:10b6:610:2b3::20)
+ bh=9mSavpr9yag1nKLdT90wHX131upGE84vgWf0BHavP/M=;
+ b=DI/YYspzIjnru07i9k0qtEsDBVgEBWTCVML3d+qen3FJvBcKOYYkg3DwityjYGZNXmrUUWrrS/zrlaqy/z+WVsnv8BkwxKj9zCfhWL0f4+WVvZ8VQScNB3Duf5w7yOMP7CM8Z0RC2cA96JnmvGfxBAbJ8gd0/wckH3a4FF7VhJE=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from CY8PR12MB7170.namprd12.prod.outlook.com (2603:10b6:930:5a::18)
+ by SJ1PR12MB6028.namprd12.prod.outlook.com (2603:10b6:a03:489::8)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 16 Dec
- 2026 05:14:48 +0000
-Received: from EA8PEPF0000000B.namprd05.prod.outlook.com
- (2603:10b6:930:13:cafe::51) by CY5PR18CA0036.outlook.office365.com
- (2603:10b6:930:13::21) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed,
- 16 Dec 2026 05:14:48 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- EA8PEPF0000000B.mail.protection.outlook.com (10.167.249.234) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 05:14:48 +0000
-Received: from [192.168.1.47] (10.180.168.240) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 15 Dec
- 2026 23:14:45 -0600
-Message-ID: <e55e5c13-614e-4530-aef8-363533159a5c@amd.com>
-Date: Wed, 16 Dec 2026 10:44:42 +0530
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Wed, 16 Dec
+ 2026 05:24:06 +0000
+Received: from CY8PR12MB7170.namprd12.prod.outlook.com
+ ([fe80::7565:bdd3:383a:de5f]) by CY8PR12MB7170.namprd12.prod.outlook.com
+ ([fe80::7565:bdd3:383a:de5f%7]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
+ 05:24:05 +0000
+Message-ID: <1313c8b7-d033-48d8-9a95-2d47c2e17a01@amd.com>
+Date: Wed, 16 Dec 2026 13:23:58 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v9 0/5] virtio-gpu: Add userptr support and ROCm
+ capability
+To: alex.bennee@linaro.org, dmitry.osipenko@collabora.com,
+ odaki@rsg.ci.i.u-tokyo.ac.jp
+Cc: mst@redhat.com, cohuck@redhat.com, pbonzini@redhat.com,
+ qemu-devel@nongnu.org, Ray.Huang@amd.com
+References: <20261209021901.2040375-1-honghuan@amd.com>
+Content-Language: en-US
+From: "Huang, Honglei" <honghuan@amd.com>
+In-Reply-To: <20261209021901.2040375-1-honghuan@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: TPYP295CA0022.TWNP295.PROD.OUTLOOK.COM
+ (2603:1096:7d0:a::18) To CY8PR12MB7170.namprd12.prod.outlook.com
+ (2603:10b6:930:5a::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-CC: <sarunkod@amd.com>, Alejandro Jimenez <alejandro.j.jimenez@oracle.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Richard Henderson
- <richard.henderson@linaro.org>, "Michael S. Tsirkin" <mst@redhat.com>
-Subject: Re: [PATCH v2 1/4] hw/i386/amd_iommu: Convert to Resettable interface
-Content-Language: en-US
-To: =?UTF-8?Q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>,
- <qemu-devel@nongnu.org>
-References: <20261202-i386-resettable-v2-0-b13c9f632711@gmail.com>
- <20261202-i386-resettable-v2-1-b13c9f632711@gmail.com>
-From: Sairaj Kodilkar <sarunkod@amd.com>
-In-Reply-To: <20261202-i386-resettable-v2-1-b13c9f632711@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
- (10.181.42.219)
-X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: EA8PEPF0000000B:EE_|CH1PR12MB9624:EE_
-X-MS-Office365-Filtering-Correlation-Id: e7ff9356-cc40-43f2-1f88-08df5b338182
+X-MS-TrafficTypeDiagnostic: CY8PR12MB7170:EE_|SJ1PR12MB6028:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9ff98b9f-637c-4f27-c7fd-08df5b34cd53
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|82310400026|1800799024|23010399003|36860700016|56012099006|4143699003|11063799006|261009223027099003|13003099007|18002099003|22082099003|261102123227099003|261028144727099003|261022105027099003|261026121527099003|261021123027099003|261026140227099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info: M6Ai6sUek0iYC/lTutq2UBgTay2AGfKUjR4hfFwmch9QvxJW40WEKS5+0B9i1XaQsHRcqMvc25pigJq+WwlEGb3uf0qmW/zj8DlOt4cI2P5JvxP7ZbgZCFuDGxtFm/w6uM0Ye1veJtEfhdZJRrIy/6cEAVVWBYBV+K6SaAxHCTWePO+PTqLVQ+pMpoLDFMGzGPr3vdf2L75pPdndwcr9uvWqOgiMsdKHMwcofCLAu9+UdXBXn5nouTh1iLvP/1nfbEL+QCEgWTGH8LRtBBAtVnGjA0EznCKx+1lqBoIjveO2jW63j3Ppd/ci5qAQIYeFwIlPgRVJw5T1i/O6wdVG9IG+659oOaji9IFtd6dw2FrtTpRb5gJOuJ5a0BxKR2HJ4qWiYCetud68xPA3ix7yLbeZ6JHiwxEP3aC71iwcPp9CjIhT6eAvnmzbKmU/teWQVddf4vKDi9OXNfIX04D02ki8DRq3hd652QYeIIAR36FkLCJP18W41T/TwTrEomz6aXcuWVMBivlri/VgL0VOsW3tvxMl7JY0tXmHGPPSmexqr8EN7AZS/0NHb+Vn72FpBj207x5cvhUTD53g+k1cobke2G+ZZGEBhueyIK9RsIACxeFm5KF30ki9ndEQRF7I8MhxAk1zhmCKqF0j0m5Ke1BkusKsC3M47U6msk+0DryJIytxMuHcZ/ne2P3+WB/Ch9yIHerBZ6CrXOBGRTZHwA==
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb10.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(376014)(82310400026)(1800799024)(23010399003)(36860700016)(56012099006)(4143699003)(11063799006)(261009223027099003)(13003099007)(18002099003)(22082099003)(261102123227099003)(261028144727099003)(261022105027099003)(261026121527099003)(261021123027099003)(261026140227099003)(261021121427099003)(10067099003);
+ ARA:13230040|1800799024|23010399003|366016|376014|18002099003|22082099003|10067099003|261021123027099003|261021121427099003|261102123227099003|261022105027099003|261026121527099003|261022113327099003|261009223027099003|261026140227099003|261022075727099003|261028144727099003|6133799003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info: iztHtDK8QirxNLwb/+o3aUjyKRUaxk8FvfOZK20qbmCIx6RjizlK0SYI98s6M7nuXI6AUqC38HXJAad8F/B/xIZ+N3tbUpCd8tQs9glW6Ysw8ZCPTjDXXQAoBQ7WDoKLhseqNrpXw45q0zVKH24tQtyelhXGz4zKtSmnJchvOUh0d4XKqzQDKmFRhWNr6bFZISI3Ka+z79Xs7yXTmvKWuqQPnCUls43gEkzl/rqnimL2tW6DSdkRGS9n/FZ9vJ5Gnk0R5Qjpq0lN1lCIHKibx/qFfJAaX1JQSNzrv8J/XwmefK5DD0emjrW+hO/b5qU+Hhk0Y1212Alo35HK62zbLWYMCJFfk4QdgzRm3njR/dSvPUpM20XKFgFXXpbcjHgeTkAua09fzxwEncYacHmStXVrcbg+TLVLHwlRVLsFmnyy0FEQahA4FISu7Nv0m7U5mmiay7XgrdV2SStqZOnC9aDc+afNrRE6Q1n5IIINy/dYu9rzVkkblfj0zs+xS0pP7gWua5+JuXR4T5oZ8EDdnd7TR8SQ0jNdNZqgm9fMT6GFYN6M1/JdCDdgSYEBXfnRV3ox6xH13IWbjoN4Ab6j2yjDUn3EiMrJWrV1NXb1J/qg55LUDxRk3ZYyt78e89hb
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:CY8PR12MB7170.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(18002099003)(22082099003)(10067099003)(261021123027099003)(261021121427099003)(261102123227099003)(261022105027099003)(261026121527099003)(261022113327099003)(261009223027099003)(261026140227099003)(261022075727099003)(261028144727099003)(6133799003)(11063799006)(56012099006);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: CWF81uS1KziVedGV0YnCdT/kwWJSpAPdSPgbwcpbZMYQaLcUdCMvb0MGxqeiI+BAI3ssJsDajbBg02gvS2InRxLRggZQ8pbSyCUKcakXZd8ZFytXRilLz7Sz0FQ99Pj8HzLp/kxI+gTbl0tJ+OnXQx9p1gDZVcg0xH7rZiKTvkfStv0XTrYRIis4hkHhNAJto3G+fnR2xtb6QTCXLBZ0GhKCZOQUd39ti/TzCq1WAUa31C5RS1kL/ynJ+Z9tksE4pWE3dhUnXrQKPCe33iLJu97UMK/Sr4KLnrr+XgoABhoP/K9iwLxtKdQud6/sadZ2fW0q5PZqPj9mt6ZcCx9dZElK2JsAapi1OEFwkqYkJonHt9bn8t5XRwCLVB8jsBJzjLnS7QNicouGmAjMoU+Jb2GiypchYqPuxxvMxibxvHSruKgnRJDTZwUTkEwJxtZp
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?NXhzeTE1bEZ4anV6aDltTFF6RVBLS243QmFFQ3VoNDR0VUlaUlhORm94WnE5?=
+ =?utf-8?B?L2JaY3VwZ0IwYUFOUEFUa3Z1RG56ZUVJYXo5RVhtVzlnMHYxWHhHSzJBQk1M?=
+ =?utf-8?B?V1ZqZTJUUS9zcEJNZmhYMk9wNjVVNGZJUkJ1Y29CV0MycWVzWUUySnZuejl5?=
+ =?utf-8?B?SStKOW5xck5VTytqMjdIRGdDenQwRlJoU1JSNkM5WTljKzJ5UGpuTmoxMndM?=
+ =?utf-8?B?WDM3eXAxb3FJUkhVUDlNNGVoa3R5dzZrQTgycnBpYWx3cWR2bFFiQlMxdG1w?=
+ =?utf-8?B?Yk03SUtORVJDeFljL2FnRmwxTVZWTWZuS2tGQmFNOC8vK2grU3NydXZ5UEZp?=
+ =?utf-8?B?VFlMTm5JMmo1WDF1WHNlbC9aU3FaZnZVNGt1MUJRcHBpMHd4djZQS0M5N2pp?=
+ =?utf-8?B?VlF5dFA1R0hiOHZFS3FBQkZ5L09XbWNZSGtmb3podU9vOFBJaDNQMS9NdjB0?=
+ =?utf-8?B?eitQbThzRHd1K2R0MTRJV0FCU3pUR1lZSEsyc29TcVM2OWJlVlpTZkszVkJB?=
+ =?utf-8?B?cldZeGNYNlZGREl6U1lHU1pTNEVrUTF3SGhXUWRKRnNLTzNneXdVa3VZanpP?=
+ =?utf-8?B?VnVMWjVxOHpqTVF4VTErc0hoREt2Z3Z2OVhEdGx5cWRBamhHTTlvSEcxNzgy?=
+ =?utf-8?B?MUNDUlluWGtEMFFGa0V6RUUxTWpFR2pRamt4bFNJZzhteFFsWHpFSkc2VUo3?=
+ =?utf-8?B?eWppYXNoL2tiemo5UUowZ1FTK3R0Vk5ZUHZjcGpsTEswc3I5QU5ZbzU4N2lK?=
+ =?utf-8?B?Y05udUUvbU9vRi93amV6Wmx2OHlNa3AvRkNiRnBpV05JbUtELzZJdm5BUFh6?=
+ =?utf-8?B?YWhTckNRQUVUd2xKWnpaemdwMU02TFhFdWwxS1gxUXJFdVRSVHlKT3RUb2Jv?=
+ =?utf-8?B?TElqNDFMdVFlM1ZobG11TmJKTGsxWXR1aFZTcGl0VHBCa09FM3N3b0UyRDRY?=
+ =?utf-8?B?TnFNRXBHTXpSdnBSRVd5ejNlVGdzRVJ0ejdJcitsemxnR2pSN09aRzdXUDcy?=
+ =?utf-8?B?RGkyeFdPRy9TVUE0ek5rVDUrMWVoeWdTT0JxRlpRaTdNZW1TQzRlUGppZURT?=
+ =?utf-8?B?VVhQWDRyU2pmeHlwN0xTVmNnQ2x1SU5XcVVTL2MyN284eHpuVFNMbGxlWDYr?=
+ =?utf-8?B?b2J1RnZlZ2NCOUZzR1RtZlhPcElDcnRMQk1ocXpQWG5iWXdOa3paOEdacnp0?=
+ =?utf-8?B?SHZ5QzNWVlhxdmswbEdmZlJ4SnNURUZ1R0xMbnIwamVlbDE5TjdJYkw0cW5y?=
+ =?utf-8?B?ME9EUjNXYVhwMGR1QWtxWmdYU0hRUzhtckNWWWJLUU5qRzNYY3lWTWJTRU8r?=
+ =?utf-8?B?N0I3OUp3cXZYUG5xdHVDa2hyd2Ftc1Uxdk93eEd3MC9sL1dTS1FTTWVlMC9C?=
+ =?utf-8?B?OUZWaHIxbFg3Vk5ubEFucG1TbFFPNHRKTlZPSklYL1pha1BhTnc1Mmx4RzNu?=
+ =?utf-8?B?bGJUS0FyemZTWFU3eGJaZWYwMkxQMFdjWENvS1FXZCs2dUl3enVyNmt5dDdS?=
+ =?utf-8?B?eDArWjNXN1F1dEY3cXVkSi9QZnFtZkxPaGlMcldTMWplYVdIVnIxSEN2dVpl?=
+ =?utf-8?B?L3h2VDFGV0x6VHMxWSt1RTJrV2pUbU42YUV5ZGw2ZkFWcGk2clpqKysvNENZ?=
+ =?utf-8?B?YjV2eFQ1OUhmYW9lVFZTWkVnaUdiUTJEU0RnWmZZYUJ4QVlNd0ovdSswYTM4?=
+ =?utf-8?B?Ti9hNHMzRmxNcUR1UjdpcDUwVW5lTUdRQ3NMOFN2SUdhMjQ2TWpBSjlENU5k?=
+ =?utf-8?B?SmE4WSttWVlMNFNpZHNISVlHVjVUVlU4eFcvUXNYcU9wWG9RVWsrTWxEZUtq?=
+ =?utf-8?B?eW5PbVNhd21HbnVHbWxtcDdiVFU2Y243SGZMSTRIV2wzNTBQeHRJWjdZeUwx?=
+ =?utf-8?B?engrd3MvYVhFd3kyMFdzYmpmdldGcmt1RXhjOHRZRlJwTHQzK0VjbCtPQldT?=
+ =?utf-8?B?UXNjL3RyUjFBY1pMQkw4c1d2cDdPbExaVHZyM2VYRzZpTUk2THc0WWVoTGFV?=
+ =?utf-8?B?UDVpY3RXaXNpeUNrM1FoeXVyQi8xaFZPSFYwdTlsZDJ4aEhDRER0OHlIQUNU?=
+ =?utf-8?B?ZUhaRFNVWFcwWGZ3NUFLcHpKYUR2RlFHT3dRWGR2eVpBWW1LbHlsa015QS83?=
+ =?utf-8?B?SFBqRjhYYS9BUzBQWW9xTDJxY0RaMGJ1UTg5WmtlT3FhREp3VUVzYUc3S3lD?=
+ =?utf-8?B?RUVrRUJqWmxsSUlMUE5NR1NiaktCcC92V3NlWkVZWEtMTnF1blFDT1ljTWRv?=
+ =?utf-8?B?Z1Z2c3JXbW93TzJHeFpsSXd3SGxaek9PaUNtOFZJODlpb21sWS83c05sdXlV?=
+ =?utf-8?Q?9NgPGK/tWfoUq6oyV5?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 05:14:48.2777 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: e7ff9356-cc40-43f2-1f88-08df5b338182
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9ff98b9f-637c-4f27-c7fd-08df5b34cd53
+X-MS-Exchange-CrossTenant-AuthSource: CY8PR12MB7170.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 05:24:05.7756 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: EA8PEPF0000000B.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH1PR12MB9624
-Received-SPF: pass client-ip=52.101.57.51; envelope-from=Sairaj.K@amd.com;
- helo=BN8PR05CU002.outbound.protection.outlook.com
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: n7YhqXog29cjzoPSyygfFZkkCVn7leuj6GpV3Tb8DJTrFhHJu2gS5/NH0P37BExVOJG597EwHwL+JhHiwgP7tw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ1PR12MB6028
+Received-SPF: pass client-ip=52.101.201.51;
+ envelope-from=Honglei1.Huang@amd.com;
+ helo=PH7PR06CU001.outbound.protection.outlook.com
 X-Spam_score_int: -35
 X-Spam_score: -3.6
 X-Spam_bar: ---
 X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.523,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=0.001, SPF_HELO_PASS=-0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -123,66 +148,140 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
+Hi all,
 
-On 12/2/2026 2:20 PM, Oscar Alejandro Sánchez Lucero wrote:
-> [You don't often get email from aleszlucero@gmail.com. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
-> 
-> Replace the deprecated device_class_set_legacy_reset() with the
-> Resettable interface by implementing the exit phase in
-> amdvi_sysbus_reset_exit(), as recommended by docs/devel/reset.rst
-> for IOMMUs.
-> 
-> Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
-> ---
->  hw/i386/amd_iommu.c | 7 ++++---
->  1 file changed, 4 insertions(+), 3 deletions(-)
-> 
-> diff --git a/hw/i386/amd_iommu.c b/hw/i386/amd_iommu.c
-> index be4b9b2..56c4b7c 100644
-> --- a/hw/i386/amd_iommu.c
-> +++ b/hw/i386/amd_iommu.c
-> @@ -2607,9 +2607,9 @@ static void amdvi_pci_realize(PCIDevice *pdev, Error **errp)
->              AMDVI_PA_SIZE_52 | AMDVI_GVA_SIZE_48 | AMDVI_VA_SIZE_64);
->  }
-> 
-> -static void amdvi_sysbus_reset(DeviceState *dev)
-> +static void amdvi_sysbus_reset_exit(Object *obj, ResetType type)
->  {
-> -    AMDVIState *s = AMD_IOMMU_DEVICE(dev);
-> +    AMDVIState *s = AMD_IOMMU_DEVICE(obj);
-> 
->      msi_reset(&s->pci->dev);
->      amdvi_init(s);
-> @@ -2833,8 +2833,9 @@ static void amdvi_sysbus_class_init(ObjectClass *klass, const void *data)
->  {
->      DeviceClass *dc = DEVICE_CLASS(klass);
->      X86IOMMUClass *dc_class = X86_IOMMU_DEVICE_CLASS(klass);
-> +    ResettableClass *rc = RESETTABLE_CLASS(klass);
-> 
-> -    device_class_set_legacy_reset(dc, amdvi_sysbus_reset);
-> +    rc->phases.exit = amdvi_sysbus_reset_exit;
->      dc->vmsd = &vmstate_amdvi_sysbus;
->      dc->hotpluggable = false;
->      dc_class->realize = amdvi_sysbus_realize;
-> 
-> --
-> 2.53.0
-> 
+A soft remind, please let me know if you have any comments, I can
+fix it then return to you after Christmas.
 
-Please use "amd_iommu" instead of "hw/i386/amd_iommu" in the subject.
+Regards,
+Honglei
 
-Reviewed-by: Sairaj Kodilkar <sarunkod@amd.com>
-Tested-by: Sairaj Kodilkar <sarunkod@amd.com>
+On 12/9/2026 10:18 AM, Honglei Huang wrote:
+> This patch series introduces enhancements to virtio-gpu to improve
+> memory management and GPU virtualization capabilities for ROCm (Radeon Open Compute)
+> workloads.
+> 
+> Usage example:
+>    -device virtio-gpu-gl,hostmem=32G,blob=on,rocm=on
+> 
+> The series includes:
+> 
+> 1. Add ROCm capset ID 10, VIRTIO_GPU_F_BLOB_READONLY and
+>    VIRTIO_GPU_BLOB_FLAG_USE_READONLY to the imported Linux headers.
+> 2. Enable ROCm native contexts through the "rocm=on" device property.
+> 3. Replace the qemu side 16384 entry limit with an overflow check.
+> 4. Advertise readonly blob support on virtio-gpu-gl when virglrenderer
+>    supports it.
+> 5. Document ROCm native context in virtio-gpu.rst.
+> 
+> See overall detail in virglrenderer pr [1].
+> kernel header change patch: [2].
+> Virtio spec change request: [3].
+> 
+> Changes in v9:
+> - Patch 1: merge the two linux-headers updates of v8 (Alex).
+> - Patch 3: use g_size_checked_mul() and PRIu32 (Alex).
+> - Patch 4: each context type handles the readonly flag in virglrenderer;
+>    offer VIRTIO_GPU_F_BLOB_READONLY only on virtio-gpu-gl with a
+>    virglrenderer that supports the flag(Akihiko).
+> - Patch 5: document ROCm native context in virtio-gpu.rst (Alex).
+> 
+> Changes in v8:
+> - Rebase onto current master.
+> - Patches 1, 4: generate with update-linux-headers.sh from [2] (Alex).
+> - Patch 2: add Dmitry's Reviewed-by.
+> - Patch 3: check entry array size overflow, not a fixed limit (Dmitry).
+> - Patch 5: advertise readonly blobs generically (Dmitry).
+> 
+> Changes in v7:
+> - Replace the obsolete USE_USERPTR=0x8 / USERPTR_RDONLY=0x10 header
+>    definitions with negotiated BLOB_READONLY feature bit 6 and
+>    USE_READONLY=0x8.
+> - Use ROCm capset ID 10 rather than 8.
+> - Add readonly advertisement for the paired ROCm blob backend.
+> 
+> Changes in v6:
+> - Changed to RFC status
+> - Removed VIRTIO_GPU_F_RESOURCE_USERPTR feature flag from patch 1
+> - Added VIRTIO_GPU_BLOB_FLAG_USERPTR_RDONLY flag to patch 1
+> 
+> Changes in v5:
+> - Split userptr header updates into dedicated patch (patch 1/4)
+> - Extracted nr_entries limit removal into standalone commit (patch 2/4)
+> - Split ROCm header updates into dedicated patch (patch 3/4)
+> - Removed VIRTIO_GPU_F_RESOURCE_USERPTR feature detection
+> - Keep ROCm capability support with "rocm=on" device property (patch 4/4)
+> - Change corresponding commit messages, change corresponding cover letter content
+> - Remove RFC label
+> 
+> Changes in v4:
+> - Change this series to RFC
+> - Renamed HSAKMT-related functionality to ROCm for better clarity and
+>    alignment with the ROCm ecosystem terminology
+> - Changed device property from "hsakmt=on" to "rocm=on"
+> - Changed flag from VIRTIO_GPU_FLAG_HSAKMT_ENABLED to
+>    VIRTIO_GPU_FLAG_ROCM_ENABLED
+> - Changed renderer flag from VIRGL_RENDER_USE_HSAKMT to
+>    VIRGL_RENDERER_USE_ROCM
+> - Updated capset handling to use VIRTIO_GPU_CAPSET_ROCM (8) instead of
+>    VIRTIO_GPU_CAPSET_HSAKMT (8)
+> - Removed the error handling fix from patch 1 (virtio-gpu-virgl.c) into
+>    another thread
+> 
+> Changes in v3:
+> - Renamed HSAKMT-related functionality to ROCm for better clarity and
+>    alignment with the ROCm ecosystem terminology
+> - Changed device property from "hsakmt=on" to "rocm=on"
+> - Changed flag from VIRTIO_GPU_FLAG_HSAKMT_ENABLED to
+>    VIRTIO_GPU_FLAG_ROCM_ENABLED
+> - Changed renderer flag from VIRGL_RENDER_USE_HSAKMT to
+>    VIRGL_RENDERER_USE_ROCM
+> - Updated capset handling to use VIRTIO_GPU_CAPSET_ROCM (8) instead of
+>    VIRTIO_GPU_CAPSET_HSAKMT (8)
+> - Removed the error handling fix from patch 1 (virtio-gpu-virgl.c) into
+>    another thread
+> 
+> Changes in v2:
+> - Fixed error handling bug in virtio-gpu-virgl.c where the return
+>    value check was inverted (changed from "if (!ret)" to "if (ret != 0)")
+> - Added VIRGL_RENDER_USE_HSAKMT flag initialization in virtio_gpu_virgl_init()
+>    when HSAKMT support is enabled
+> - Simplified blob resource creation logic by removing complex conditional
+>    branching for userptr vs regular blob handling
+> - Updated commit messages to reflect bug fixes and improvements
+> - Added references to related patches in Linux kernel, virglrenderer, and
+>    ROCm Runtime components for complete feature implementation tracking
+> 
+> [1]: https://gitlab.freedesktop.org/virgl/virglrenderer/-/merge_requests/1708
+> [2]: https://lore.kernel.org/all/20261202101658.1209083-1-honghuan@amd.com/
+> [3]: https://lore.kernel.org/virtio-comment/20261209020535.1963721-1-honghuan@amd.com/
+> 
+> Honglei Huang (5):
+>    linux-headers: Update to v7.4-rc2-userptr-v11 (!UPSTREAM)
+>    virtio-gpu: Add ROCm capability support
+>    virtio-gpu: remove the artificial IOV mapping limit
+>    virtio-gpu: advertise readonly blobs
+>    docs/system: document ROCm native context for virtio-gpu
+> 
+>   docs/system/devices/virtio/virtio-gpu.rst   | 18 ++++++++++++++++
+>   hw/display/virtio-gpu-base.c                |  3 +++
+>   hw/display/virtio-gpu-gl.c                  |  6 ++++++
+>   hw/display/virtio-gpu-rutabaga.c            |  7 ++++++
+>   hw/display/virtio-gpu-virgl.c               | 24 +++++++++++++++++++++
+>   hw/display/virtio-gpu.c                     | 18 ++++++++++------
+>   include/hw/virtio/virtio-gpu.h              |  6 ++++++
+>   include/standard-headers/linux/virtio_gpu.h |  6 ++++++
+>   8 files changed, 82 insertions(+), 6 deletions(-)
+> 
+> 
+> base-commit: 9cda597a1a3903d090e8e55e23f5b8a859da88ab
 
-Thanks
-Sairaj
 
