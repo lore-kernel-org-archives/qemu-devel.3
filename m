@@ -1,101 +1,103 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38ED6606A31F
-	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 09:16:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13056606A31F
+	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 09:20:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bGJNhiuu;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=cXay38dl
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Ugf0s8aS;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=SgF1SMlg
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdl6n-0004AL-EE; Wed, 16 Dec 2026 04:15:37 -0500
+	id 1xdlBE-0006nU-0p; Wed, 16 Dec 2026 04:20:12 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xdl6T-00048e-Sm
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 04:15:20 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xdlBC-0006li-Ga
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 04:20:10 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xdl6K-0005GY-Ka
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 04:15:10 -0500
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xdlBA-0004PO-AC
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 04:20:09 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797412507;
+ s=mimecast20190719; t=1797412807;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:mime-version:mime-version:content-type:content-type:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
- bh=6rv/9Qbq46nx2tAZIi+aFRQr0EPpuCSXL5EqBfMd9fc=;
- b=bGJNhiuusDcr/khf6rkAQoou+EpoHXiW2nqxnDofDMo5zt/HsD2ORTxc6W4/qv1PrYts0a
- NekxSAanZr8dRAoqReFxBfml3q9ikttmrBH1NP3aMdMvhkXf2zhfnlIXDB59XT49Xa5ruO
- 36VuEGQk0rWeQmKZUL/eHJXmQm4usVI=
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
- [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=kLgAXdD+MWawFASbLQrBTRuoFg3u/pI0nl5ISvO15qs=;
+ b=Ugf0s8aShziN5Y/HK2DBgw3VTz3O8nsRCkgj6GLCQcSx1zgKSaG+yuaKkWhkUQVo9RqJWi
+ +BlpCfMUp2QdKt/JnXLuA2QgTh8hdjUG8o+62MjyDj9jwvPK1Erx277tjgGHBVYL/sQz0o
+ 4wpuf+JC0tc9SynQoiyQX8mnQGC9o5c=
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
+ [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-372-6YC6_j22ObqP7fBAtJVdMg-1; Wed, 16 Dec 2026 09:15:05 +0000
-X-MC-Unique: 6YC6_j22ObqP7fBAtJVdMg-1
-X-Mimecast-MFC-AGG-ID: 6YC6_j22ObqP7fBAtJVdMg_1797412504
-Received: by mail-wm1-f69.google.com with SMTP id
- 5b1f17b1804b1-49953abe51fso15067875e9.1
- for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 01:15:05 -0800 (PST)
+ us-mta-251-x3BE6-WuMvmxUGhJevocaQ-1; Wed, 16 Dec 2026 09:20:05 +0000
+X-MC-Unique: x3BE6-WuMvmxUGhJevocaQ-1
+X-Mimecast-MFC-AGG-ID: x3BE6-WuMvmxUGhJevocaQ_1797412804
+Received: by mail-wr1-f69.google.com with SMTP id
+ ffacd0b85a97d-48fbcf023dcso999767f8f.2
+ for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 01:20:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1797412504; x=1798017304; darn=nongnu.org;
+ d=redhat.com; s=google; t=1797412804; x=1798017604; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:autocrypt
- :content-language:from:references:to:subject:user-agent:mime-version
- :date:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=6rv/9Qbq46nx2tAZIi+aFRQr0EPpuCSXL5EqBfMd9fc=;
- b=cXay38dl2RUlTK6PXXBk/CdcmSO5xHXYzTXXl4932NuS1ei/m7pUNlMceZedLKDn3j
- cEUOQrATWKNVuqg/svMJoruZq1s3lTTnEaWUsvCxiY8PtIKVPDH1h1RADVcwVEUuRVHn
- 6SQe1RJVxpWY8mkf/5yJmqSa1y4hTTsTMHZXLJgHFAMzvfvFGOaHsmIdEFGWhBhAwfoE
- X15LS1SZCDeVdgRi2tCMOL2w95XwC7kznOOZXLaaohbvK9eTqLtCYmoz+mFoCKlhFnXm
- f/w4dp7y2B0Zbv3f9sa7JZpdg9gSytbKMUuVugn6U1WPVXiJkHTH+RTIB585csebGsqS
- RRdw==
+ :content-language:from:references:cc:to:subject:user-agent
+ :mime-version:date:message-id:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=kLgAXdD+MWawFASbLQrBTRuoFg3u/pI0nl5ISvO15qs=;
+ b=SgF1SMlg4kEF+dunQ0sQU07BItIviQlwPrOonbNIP7fIwJvKSURTygfzWaYogBx4VZ
+ wRjUvSatWkIZdOj2OtGKTGWNO8dzb98XHAewB+TrSFNeacPIusIUzR7+nTfwSjsTVfh7
+ hkKpbyH3tSYSV7NjcbCDfY+URNbVzhxU5nO5ouAIE8RCtjusrexObWzMVN00OcTrAh4A
+ xoiFY3W223d8+cU9risLJYKwxch1R0a/oKaa6YCOcJfu9fWbg1kGUp3nKley2qcYGzH9
+ 9BMzBjlnQzDi+FaBRYz5p6s+e97aWgqD1xwoVbkykaFP4Wu5OybSdaf1yO9KqitZiS6c
+ C2hg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797412504; x=1798017304;
+ d=1e100.net; s=20260707; t=1797412804; x=1798017604;
  h=content-transfer-encoding:content-type:in-reply-to:autocrypt
- :content-language:from:references:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=6rv/9Qbq46nx2tAZIi+aFRQr0EPpuCSXL5EqBfMd9fc=;
- b=Nu+yXhb4hp82FtcX8jxgy99Pv3Tk21Uij0I5jkXUgZ51hJtiE4O1kxFvwpcI7jlFA4
- cnU8GLJvzf5oD90Yf0TcND7QNZsvktYjIj7iwN4+2GbTFyh4P182SdPhPtFQCXk3ntuM
- 9ZFns9qoait5TXchsYrCyFaGCydoEgx+iKIbrfWFCbti/qmp2hbWa7Y9EdsCrtn6rEgd
- 2OcP3VCRqRJ5qnlaSz97gx0DcTNWQkD66pDDPcBRXN/GdfeaR8bIYU3PsKvaKWasU6+W
- mJTvzXbf14kBKsO5pXto3kyaqapmZSKP7d0WWzWHzua0HgbjzJLYFG42ZoeYp3jUtZ5h
- 7ntg==
+ :content-language:from:references:cc:to:subject:user-agent
+ :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=kLgAXdD+MWawFASbLQrBTRuoFg3u/pI0nl5ISvO15qs=;
+ b=SHdlbZxce7I/juyhlTJy4v571M8vD4BI5BwTT1mLDhN12QoLC6b6h1C/9GwhGJbm1j
+ u6C9dgOVU1dOwDO/6QcIzJB4cD3B9x8/ieKBl0dBhzvSTkonF5HH2xZD/ioPj3Uen85V
+ yqqqf4GcoOR7kvgw8DPbaMbn2As08ASZ6jZOE2Mx6hiyDrqpK8AR6/19BRSWsjSrd97z
+ z84z0GF/494Rh17rVv9wnXfQpo3gS10Luf9bZwPJeamc4BNoFOE8JhTrxF3EnAOyllQd
+ Zqv3qoKigfXkHEELEJWQQ88q+guZEgEOn24Ot8gBG8uZlzskcciGV+CMlFYvc5b5AbRL
+ +pcw==
 X-Forwarded-Encrypted: i=1;
- AL+hErFvrtoiF6qdmHQ65TEFtss1DkiUWxg32iFnaUCU0WiIdg8dNMVGidxtwgSVBHwcBPbE6K/DDgl1qM45@nongnu.org
-X-Gm-Message-State: AB4q+uFX8TP28DSo9ZLVAyUcMh1P78XkSr1cMG5lnzsOUTDjCsEv3FDM
- SRa/0sPeLkMngC44mdqJ50b5ctcwCi1w95KzLXiIm/Z+npZqxiB+wkH/UiJGnrHdMaRTBWRfNGj
- rGtHQxoOhVa+C4jPbGMLlWKrhMo/s30Eyww8EHajSBUJLOF1NW5stYyZf
-X-Gm-Gg: AZFdTZf7s9liHbTPlUXtqftPqNV84pdWPSRC/AdQM9Hq25yc0tgXhR0E69q6FyvCORV
- S0GirpU3cFQ4iu6ixdGEIoBOAkqYibWwFSTMMJO4pXWUn+333ySGjaFxX8Q6FqNNT10TsD5p50e
- quNXmZC7i5UYuxTG2Nbig6j/0c7bTDLNE+nqxEXL1FYqk5FFB1c/Dh2LR4wpGZOemvaQd2vbnun
- DPz8hQe36dxS19dSce+CWsGzGzDup6K7u2gRZGkKAmL0abqOWMM+Z1lerYJHJhkCYNOo9A2egOW
- d1Yg7LT/Zko2NqyiiwjymrI3/N14ByM4sPQWDxVbsXu5u2QEDIIFTPOskngUfaFLKXGor87YaM5
- a0PqokcM0Y1UNfkaipOWO3EtPWAUYWgU5zrppFTq4SRyDXfFdQ1XP16Gy+gNN2qC4CJuPBiLuuy
- sE6s9vr4pfQQ8zRSF+PFN7S/1o
-X-Received: by 2002:a05:600c:3ba5:b0:4bd:9564:39cc with SMTP id
- 5b1f17b1804b1-4bd95643ef7mr15623115e9.20.1797412504005; 
- Wed, 16 Dec 2026 01:15:04 -0800 (PST)
-X-Received: by 2002:a05:600c:3ba5:b0:4bd:9564:39cc with SMTP id
- 5b1f17b1804b1-4bd95643ef7mr15622715e9.20.1797412503495; 
- Wed, 16 Dec 2026 01:15:03 -0800 (PST)
+ AL+hErG59CNnhP6+Ax5QNceJT0J6JOcqKYXL5bsK2AD2TyNS20Z/N+2NWEwDk0Aj8ylHpQ4euM0tPlEF228D@nongnu.org
+X-Gm-Message-State: AB4q+uEf6SDwKK56IDTazSCXrPZe7UEe/xAlh1k71Cpg4Z6K2WY0w7U0
+ xWA4lmFxtJKn8Zsk1Sh/3f6b9DHuqWmJ7n6sq5lS6Cb5eGkJ3hgRfJO3AuHkSr+bpl3QMD5PjdG
+ U01Fvfh5GnaOXO5yRlpzNpH/fxb1ttKhyx+UcfggpWTgPfn7QvSUJGGKG
+X-Gm-Gg: AZFdTZfkRoyupcA64uGuxUtZ33EDFkwgxnh4C9QXjRDaSk7ibpJBeuoETbax808tmm2
+ ctHPkoJqvQF+RCjWHDxeMFj1ydiitqDK0vWDx1Pj24nDyiiQmzgzaeFBMr4i0V+IaptjpGPD8KQ
+ h9gMidKHK3z/W4kMRPqk/sPGqmejq5C0yzMxQQVbJJWCdykbTbJc9lf/E1lpwyGFOQZHFxKGhio
+ 0h0a1AQrCxoWUre8r7j8CXQE3OMy1fhRFsSCYI5Zp4MWGHdlJy/gjrpzZ3UrUS7hDKFnHYW6jCW
+ 3KSmimk1EoykFXKBoX/i+wviJiP8dwzf3wpInQGAAeS5M8q/0F6s/VLUoICX/DsoKVXTxAMxz/9
+ rmpZa3pHLqlYb3V/9IeHSqPEcwtSnnPszGNXANhjZRL3+Q8V+5EbGbaKSF9wx0qGxC2jiuRONv2
+ r06WMHNSUxgSryYQU2AcmcuzKS
+X-Received: by 2002:a5d:584b:0:b0:4a5:a777:b5df with SMTP id
+ ffacd0b85a97d-4ea77f3313bmr2680499f8f.0.1797412804149; 
+ Wed, 16 Dec 2026 01:20:04 -0800 (PST)
+X-Received: by 2002:a5d:584b:0:b0:4a5:a777:b5df with SMTP id
+ ffacd0b85a97d-4ea77f3313bmr2680446f8f.0.1797412803710; 
+ Wed, 16 Dec 2026 01:20:03 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:11c3:86f0:970c:89f0:ad32:f84d?
  ([2a01:e0a:11c3:86f0:970c:89f0:ad32:f84d])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bd8968fc11sm125493405e9.0.2026.12.16.01.15.02
+ ffacd0b85a97d-4ea5b89e616sm5229803f8f.14.2026.12.16.01.20.03
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 16 Dec 2026 01:15:02 -0800 (PST)
-Message-ID: <cbff3934-33eb-45e4-9ea1-bf5287a6db44@redhat.com>
-Date: Wed, 16 Dec 2026 10:15:02 +0100
+ Wed, 16 Dec 2026 01:20:03 -0800 (PST)
+Message-ID: <23e14eb4-91e1-453f-a8ed-c8dc9a6dc9fe@redhat.com>
+Date: Wed, 16 Dec 2026 10:20:02 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] hw/vfio: use object_dynamic_cast() when iterating over
- AddressSpace containers
-To: Mark Cave-Ayland <mark.caveayland@nutanix.com>, alex@shazbot.org,
- qemu-devel@nongnu.org
-References: <20261208125813.1929513-1-mark.caveayland@nutanix.com>
+Subject: Re: [PATCH 1/2] vfio/pci: Do cleanup in vfio_pci_put_device()
+To: Mark Cave-Ayland <mark.caveayland@nutanix.com>, qemu-devel@nongnu.org
+Cc: Alex Williamson <alex@shazbot.org>
+References: <20261214073316.3307800-1-clg@redhat.com>
+ <20261214073316.3307800-2-clg@redhat.com>
+ <a5ed5145-3a62-4766-95a1-065e9e53d26c@nutanix.com>
 From: =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@redhat.com>
 Content-Language: en-US, fr
 Autocrypt: addr=clg@redhat.com; keydata=
@@ -141,17 +143,17 @@ Autocrypt: addr=clg@redhat.com; keydata=
  HQoPn9qrDJgsgcbBVc1gkUT6hnxShKPp4PlsZVMNjvPAnr5TEBgHkk54HQRhhwcYv1T2QumQ
  izDiU6iOrUzBThaMhZO3i927SG2DwWDVzZltKrCMD1aMPvb3NU8FOYRhNmIFR3fcalYr+9gD
  uVKe8BVz4atMOoktmt0GWTOC8P4=
-In-Reply-To: <20261208125813.1929513-1-mark.caveayland@nutanix.com>
+In-Reply-To: <a5ed5145-3a62-4766-95a1-065e9e53d26c@nutanix.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=clg@redhat.com;
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=clg@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -42
 X-Spam_score: -4.3
 X-Spam_bar: ----
 X-Spam_report: (-4.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.523,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
  SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -164,97 +166,89 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/8/26 13:57, Mark Cave-Ayland wrote:
-> If a vfio-user-pci device is added to machine followed by a legacy vfio-pci device
-> then an assert() is triggered in vfio_container_connect(). This is because the
-> vfio-user-pci device is added to the same AddressSpace as the legacy vfio-pci
-> device causing the VFIO_IOMMU_LEGACY() QOM cast to fail when iterating over all
-> the containers in the AddressSpace.
+On 12/14/26 18:29, Mark Cave-Ayland wrote:
+> On 14/12/2026 07:33, Cédric Le Goater wrote:
 > 
-> Switch to using object_dynamic_cast() for each of the AddressSpace container
-> iterators in hw/vfio and ensure that the iterator loop only proceeds to use a
-> static QOM cast if the dynamic cast succeeds.
+>> vfio-user calls vfio_pci_put_device() twice. Let's make it safe to
+>> avoid double frees. Add a trace too.
 > 
-> Fixes: 5947f69b6363 ("hw/vfio/container.c: use QOM casts where appropriate")
-> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4851
-> Signed-off-by: Mark Cave-Ayland <mark.caveayland@nutanix.com>
-> ---
->   hw/vfio/container-legacy.c | 11 ++++++++++-
->   hw/vfio/iommufd.c          | 10 ++++++----
->   2 files changed, 16 insertions(+), 5 deletions(-)
+> Thanks for doing this! I'm slowly catching up with my vfio bits and pieces...
 > 
-> diff --git a/hw/vfio/container-legacy.c b/hw/vfio/container-legacy.c
-> index 50ca5a3a7e..586fa50ede 100644
-> --- a/hw/vfio/container-legacy.c
-> +++ b/hw/vfio/container-legacy.c
-> @@ -622,6 +622,11 @@ static bool vfio_container_connect(VFIOGroup *group, AddressSpace *as,
->   
->       if (!cpr_is_incoming()) {
->           QLIST_FOREACH(bcontainer, &space->containers, next) {
-> +            if (!object_dynamic_cast(OBJECT(bcontainer),
-> +                    TYPE_VFIO_IOMMU_LEGACY)) {
-> +                continue;
-> +            }
-> +
->               container = VFIO_IOMMU_LEGACY(bcontainer);
->               if (!ioctl(group->fd, VFIO_GROUP_SET_CONTAINER, &container->fd)) {
->                   return vfio_container_group_add(container, group, errp);
-> @@ -640,8 +645,12 @@ static bool vfio_container_connect(VFIOGroup *group, AddressSpace *as,
->            * create the container struct and group list.
->            */
->           QLIST_FOREACH(bcontainer, &space->containers, next) {
-> -            container = VFIO_IOMMU_LEGACY(bcontainer);
-> +            if (!object_dynamic_cast(OBJECT(bcontainer),
-> +                    TYPE_VFIO_IOMMU_LEGACY)) {
-> +                continue;
-> +            }
->   
-> +            container = VFIO_IOMMU_LEGACY(bcontainer);
->               if (vfio_cpr_container_match(container, group, fd)) {
->                   return vfio_container_group_add(container, group, errp);
->               }
-> diff --git a/hw/vfio/iommufd.c b/hw/vfio/iommufd.c
-> index 97f6470643..4ac312668e 100644
-> --- a/hw/vfio/iommufd.c
-> +++ b/hw/vfio/iommufd.c
-> @@ -637,8 +637,6 @@ static bool iommufd_cdev_attach(const char *name, VFIODevice *vbasedev,
->       bool res;
->       uint32_t ioas_id;
->       Error *err = NULL;
-> -    const VFIOIOMMUClass *iommufd_vioc =
-> -        VFIO_IOMMU_CLASS(object_class_by_name(TYPE_VFIO_IOMMU_IOMMUFD));
->   
->       vfio_cpr_load_device(vbasedev);
->   
-> @@ -660,9 +658,13 @@ static bool iommufd_cdev_attach(const char *name, VFIODevice *vbasedev,
->   
->       /* try to attach to an existing container in this space */
->       QLIST_FOREACH(bcontainer, &space->containers, next) {
-> +        if (!object_dynamic_cast(OBJECT(bcontainer),
-> +                TYPE_VFIO_IOMMU_IOMMUFD)) {
-> +            continue;
-> +        }
-> +
->           container = VFIO_IOMMU_IOMMUFD(bcontainer);
-> -        if (VFIO_IOMMU_GET_CLASS(bcontainer) != iommufd_vioc ||
-> -            vbasedev->iommufd != container->be) {
-> +        if (vbasedev->iommufd != container->be) {
->               continue;
->           }
->   
+>> Cc: Mark Cave-Ayland <mark.caveayland@nutanix.com>
+>> Signed-off-by: Cédric Le Goater <clg@redhat.com>
+>> ---
+>>   hw/vfio/pci.c        | 7 +++++++
+>>   hw/vfio/trace-events | 1 +
+>>   2 files changed, 8 insertions(+)
+>>
+>> diff --git a/hw/vfio/pci.c b/hw/vfio/pci.c
+>> index e23085c09cc9..182d875baa71 100644
+>> --- a/hw/vfio/pci.c
+>> +++ b/hw/vfio/pci.c
+>> @@ -427,6 +427,7 @@ static void vfio_bars_finalize(VFIOPCIDevice *vdev)
+>>       if (vdev->vga) {
+>>           vfio_vga_quirk_finalize(vdev);
+>>           g_free(vdev->vga);
+>> +        vdev->vga = NULL;
+>>       }
+>>   }
+>> @@ -876,11 +877,16 @@ bool vfio_pci_populate_device(VFIOPCIDevice *vdev, Error **errp)
+>>   void vfio_pci_put_device(VFIOPCIDevice *vdev)
+>>   {
+>> +    VFIODevice *vbasedev = &vdev->vbasedev;
+>> +
+>> +    trace_vfio_pci_put_device(vbasedev->name);
+>>       vfio_display_finalize(vdev);
+>>       vfio_bars_finalize(vdev);
+>>       vfio_cpr_pci_unregister_device(vdev);
+>>       g_free(vdev->emulated_config_bits);
+>> +    vdev->emulated_config_bits = NULL;
+>>       g_free(vdev->rom);
+>> +    vdev->rom = NULL;
+>>       /*
+>>        * XXX Leaking igd_opregion is not an oversight, we can't remove the
+>>        * fw_cfg entry therefore leaking this allocation seems like the safest
+>> @@ -893,6 +899,7 @@ void vfio_pci_put_device(VFIOPCIDevice *vdev)
+>>       vfio_device_free_name(&vdev->vbasedev);
+>>       g_free(vdev->msix);
+>> +    vdev->msix = NULL;
+>>   }
+> 
+> Looking at the code it seems as if setting vdev->vga to NULL and vdev->msix to NULL are the main double-free fixes here, and the other NULL changes help ensure we don't re-use stale data?
 
-Applied to vfio-next.
+yes. This is to protect a potential double-call path, which can
+happen in a vfio-user realize failure path IIRC. Anyhow, it seems
+a safe practice.
 
 Thanks,
 
 C.
+
+> 
+>>   void vfio_pci_config_register_vga(VFIOPCIDevice *vdev)
+>> diff --git a/hw/vfio/trace-events b/hw/vfio/trace-events
+>> index 7c6437399ba5..e014aa9b253b 100644
+>> --- a/hw/vfio/trace-events
+>> +++ b/hw/vfio/trace-events
+>> @@ -50,6 +50,7 @@ vfio_pci_emulated_device_id(const char *name, uint16_t val) "%s 0x%04x"
+>>   vfio_pci_emulated_sub_vendor_id(const char *name, uint16_t val) "%s 0x%04x"
+>>   vfio_pci_emulated_sub_device_id(const char *name, uint16_t val) "%s 0x%04x"
+>>   vfio_pci_emulated_class_code(const char *name, uint32_t val) "%s 0x%06x"
+>> +vfio_pci_put_device(const char *name) "(%s)"
+>>   # pci-quirks.c
+>>   vfio_quirk_rom_in_denylist(const char *name, uint16_t vid, uint16_t did) "%s %04x:%04x"
+> 
+> 
+> ATB,
+> 
+> Mark.
 
 
