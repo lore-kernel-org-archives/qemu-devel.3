@@ -1,93 +1,91 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E1B5606A33D
-	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 23:15:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD3F0606A31D
+	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 23:15:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=aLIaBzWp;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Uxam4v2V
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=o8wA+E4e;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Vqy8cJYW
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdyBM-0006Uv-2F; Wed, 16 Dec 2026 18:13:12 -0500
+	id 1xdyBM-0006VC-PO; Wed, 16 Dec 2026 18:13:12 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
- id 1xdyBI-0006SH-6G
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 18:13:08 -0500
+ id 1xdyBK-0006Ty-Du
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 18:13:10 -0500
 Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
- id 1xdyBG-0002tt-0c
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 18:13:07 -0500
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+ id 1xdyBI-00035X-Fd
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 18:13:10 -0500
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BGK6gf81242492
- for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 23:13:04 GMT
+ 6BGK6X9C3467129
+ for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 23:13:07 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- 11O85y68KaaeR4rSLt2wa2F1rbvdyfsV0DaKYL0TxIY=; b=aLIaBzWpW1hhGJEF
- QoaArNKwf6lZjkPAsLAfpQSZALemyQ2w0sXqRKGjWD7Sl7ZyV3xQ/1UHPU1iEM7w
- nEDPcQKUKYfPwZD65KCPj9swBpatlD1WycU3JzatTFt5+DUZ3E8HSbIRSBhPGPEl
- ufZLTooY4kCPjgRX5lsmwXNNZnIKm1Fd96KTth4KJluxfZAjdorRoXyfgUjRkw1v
- LaMZ3ZqTHHbXFb8J2mZzvoibm4akuRBMtuKj2EOHLFX8bx6pRNd4T0VYfp1xH42L
- J32vXSzkyA5bAkmfwMICjq++eHBzGEL0+64KlFzlb0qe8c1Bt6WiL2T3jIpSuyUD
- HFk+kQ==
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com
- [74.125.82.198])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkscstxne-1
+ cc:content-transfer-encoding:date:from:in-reply-to:message-id
+ :mime-version:references:subject:to; s=qcppdkim1; bh=dFj/PBC+kdm
+ +n9ovDO6NnqneYc+vJUbQ4QeKk1naOMY=; b=o8wA+E4eY9uDQMF417OkNLeNc/s
+ SjOZ3gwArnh7Mh4IfwFgvWS6V8yZ48SuX4SOuKFcyjhTzDuLegfaldrSJ0gaCu+k
+ U2XSoliP9hzQOgvVWnDmjePdoSJAsvbQsKxgfFo4k1rh4HfqPKdXh97fiBPO3iyA
+ hRoBpCoBg1dw2jrwQrMFdscgI2qhnObC30qG8q8zOa6QrcdvAv21G9orJjI1fL8h
+ VukCce0uOFQ/yfVQN0XRJDDFQDezTmALkn/Txsocou5z5Lb+mCWlZWKtVintjK40
+ FNg5BgRvsd/wrk72zp2KUvFkW8XwBWWsB8OG4zSbqcksRCRhs2zsztdf2xg==
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com
+ [74.125.82.200])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkv9ct5sr-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 23:13:04 +0000 (GMT)
-Received: by mail-dy1-f198.google.com with SMTP id
- 5a478bee46e88-386c3309469so136883eec.0
- for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 15:13:04 -0800 (PST)
+ for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 23:13:06 +0000 (GMT)
+Received: by mail-dy1-f200.google.com with SMTP id
+ 5a478bee46e88-30bcb065bfdso97001eec.0
+ for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 15:13:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797462784; x=1798067584; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=11O85y68KaaeR4rSLt2wa2F1rbvdyfsV0DaKYL0TxIY=;
- b=Uxam4v2VDqU9BAxAfNfOMBdpGpJ0Xph2mvPZyQCrdadj7+MYSGbb4DggwG1ChH8icG
- Eyo2xPWE0JWe6vhvAtuecMYf3mo9JDo6VRZy9orGm6NaUI3AMBsPMj/fQzec81TdWhxT
- PXTfV+X5UkWITLwUpycJ2HpAGnTwA3NeM7qWq17ymcgO+DQ9DPML0aatLpjv3qP30ljZ
- 9YsShPSqZRuzPiNMovUW520+Jw3uTXZQAScB+BQCQFIzeTsaRC5cvWjlUk9Sw//wRzQL
- 0HDZbPCKJHNvBol2YPFGFb2tKLlZ4UZr7TMNBhaP03pvTs851nX53b1oa3baeiSbyaiX
- kB0A==
+ d=oss.qualcomm.com; s=google; t=1797462786; x=1798067586; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=dFj/PBC+kdm+n9ovDO6NnqneYc+vJUbQ4QeKk1naOMY=;
+ b=Vqy8cJYWQUiRFdww0NluHgoDEX9cQiBC1OED7mKFrf3Ze5dj9GAxM2Uu/Hdwff+tKs
+ eGxA9DqyMQPAWxuNuqUZ5wBkXfpueG0seXGZQl0S/zQrnH3s+ZHufQcfBYk2nG3FBj2J
+ sj/46/SuVtE27KqgWVt7WiFM0RisNKFARcNEHXNQOLRShFG+crPHEa/2lbOPQNWNkuu4
+ KOZEC0ac+wN0hAbIsgN4YkFJpU1QjxZqFND7Izw+JoUije9RwItSAiqHdRFyoqGplMU3
+ BkPg2G+adVoZXdH+OX2Ti4FslWBaJur/8pULsROyXL2zFjvTDl33Eptm89aY/SCmq+fZ
+ zc3Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797462784; x=1798067584;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=11O85y68KaaeR4rSLt2wa2F1rbvdyfsV0DaKYL0TxIY=;
- b=bnmeBD06c7aLQ+hvRA/I/ROzUN73q2y0QZ+X6dPF0XJCFyWAhZXh05EmizJK/Wo79u
- 2KsPYSptFEHK5whqFuAxzltIkR7f0MvaOTFRsJ89aeh7gYwVlZXNfaRsl0P8ouRcF4LL
- eLgY1VLvetGtbs7ZtmjdJyI2EIvbHrOzoEvwJmCTNNXEFX3+wL8OusQ8dN8dz78XnUSN
- j/45KyD50RKByKNp7s6Ch22w/n+BDXA/T2TRNxMDuFhqRMczPV8NT3BdQtgxTsv0FOl2
- s6dDNMuJZ8AiISkTsJ/n26q7sBRaY+6EtWLR51f4zrOOGn+hNb622L0Us3JKYRU5xclY
- JUzg==
-X-Gm-Message-State: AB4q+uFHDvFeoSM2Kn8rEU286cANU70bA+cTXGbdqByoP2QDXBZSUc96
- yD40AsaEdQTjIzJ9yLxtgqBryPBT6V34dMVfbRS1wK01PJqPpFV9b3NxBaDDZqq3PjF80mL9dWk
- rCvIRMS1ZkVTWLXYq3DmCpl9Zhf/20z7Yt+7vDvUFVmV5+e5RMQEvVsnBC8cNFEMt0A==
-X-Gm-Gg: AZFdTZepfVr3X3np2qCm0G7NYum3tA1VsB6ELJ+EFmx8zQUoUhjx7/AXhaoy6dlZ0Lj
- Vr63jPpLqaDjphf3O6oJtaWk0cze/g7rLPjCYpeFW6ZyYM9Re4SFDpHX+zyXp09DZ8v/zyJMGkX
- 8dj1Vy34HniZs8gEYAe4K3Ngg54iz5jcMiplWI8GQNFKIPM8K0YYIO9RPdwjt2+lwg8FN3KNi6q
- RqstkAivYAxUEjF6cKKqaabCBlQPclTd8r99plqkgVbVHUwvEPNKQ2tXRt1ynbuZ67T9eh5qNcb
- ku5QPOnBkyt9DFYY6o6xIVvO47LUHCXIOWBKpvKL3dO0Uwx1AQubsEKv+boXyYavrat6lYjVPLU
- r7XDjad3QflDi6b0coXpvoNmfKKA9KkXKcYphSTkiznYYPwc0kY3nnqH6YT1g6rtA6zPFT29xr/
- pLtPFj8wjMcNQ5M/a3d+Toxs/VwTlG8x672j23nh0YbcIw
-X-Received: by 2002:a05:701a:cc9b:20b0:1b5:8f22:9803 with SMTP id
- a92af1059eb24-1b85291a1bfmr4075399c88.1.1797462783793; 
- Wed, 16 Dec 2026 15:13:03 -0800 (PST)
-X-Received: by 2002:a05:701a:cc9b:20b0:1b5:8f22:9803 with SMTP id
- a92af1059eb24-1b85291a1bfmr4075381c88.1.1797462783239; 
- Wed, 16 Dec 2026 15:13:03 -0800 (PST)
+ d=1e100.net; s=20260707; t=1797462786; x=1798067586;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=dFj/PBC+kdm+n9ovDO6NnqneYc+vJUbQ4QeKk1naOMY=;
+ b=1GPZFC+QqX1CA1zZzOUntinRpJmqqTp/yG5b3ZlSpwZcevbQ52WdleJ740/r1ayphp
+ 6kYraNjBCoZGHe9nuFbNJFHSJrP8ndBSER0cechw0iB3BYYPY+crJZTMOo+6MIM+8tbW
+ fOlZs94gB02rkSoBPp8YvqiauVEy/URkm+T4Mauh4nkNl+sVAvLJdIO8DevG+teFY9o6
+ mR1cwaQqVGhteIRGNQBpKBO4UGfQtbCcqFDBrah9W8wl8igEVj4R9/biGYdc7vgK5JWr
+ +/b0GshExEeshBbDoGqMWeGkCHXmlabl/SUlNSXW3+lPX0guz2ba58MqcLLa0b7iR5iR
+ otZA==
+X-Gm-Message-State: AB4q+uFEXmQq4dHgTwcaxj4TNG17cXY5Fd1Tq6Dpp6M9FEW6EKj7DlKq
+ B0xEkjLlshTq1IN+ZUtcFq3Mu+wkKic52M8uSG1+yYoNqp5bv5m+tECx2m/TY4DthCgVpknUgEB
+ yFJ21Id8PkGHP54FY4yCjfnKOrnNaFM31QGnO+L9JSVj1RGw6CLN8eEMyvF5+WKedYw==
+X-Gm-Gg: AZFdTZeH2qjwLfvMNSv0dhEbn09f0ESMC9mWHpLUJrd4HLxzfujUE/xgHwmsY0g/nXk
+ b7JTY2ihApYRhA28+jr/CecCywa4aosvZyWBoTjr5gdm97fmgWJpY+reznH3OvL9Dxu+F761qU8
+ orAn7PTslmxtHJ4pDhCkJqKGlXFheZ9GvuR8zxiIukF2FqlDA8QS0FWIMJ4hrHefdsx0G5SEuFO
+ yN+iUPISSDmTnk8S9FbYdpvwsbcp463OheHI7YRLf9xJseIxCaja1hBgHqy6Y5VWz5geGC8Oifo
+ VXWOT7iLmL7vQ/0zXFBm1BrUk00Z9+78a5SiLo2LZxLgZDxohxuPEnHR8IlyYrAqORjOmm+CVCj
+ a2bUR/MdiLWqsEDgrQC83zwY1MqS2A2e7F81OqBrA563tlyIuv7nHSD90vukjCxCAkK4R1pnw6e
+ yTiugHl7B6zfujHsqP0A6h8OjVxgs+JZPETKBPJTXP/omQ
+X-Received: by 2002:a05:7022:28b:10b0:1b0:430d:d81c with SMTP id
+ a92af1059eb24-1b859516223mr3949392c88.25.1797462786093; 
+ Wed, 16 Dec 2026 15:13:06 -0800 (PST)
+X-Received: by 2002:a05:7022:28b:10b0:1b0:430d:d81c with SMTP id
+ a92af1059eb24-1b859516223mr3949365c88.25.1797462785469; 
+ Wed, 16 Dec 2026 15:13:05 -0800 (PST)
 Received: from debian.qualcomm.com (192-80-163-190.dyn.novuscom.net.
  [192.80.163.190]) by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1b78409a9f3sm13662605c88.2.2026.12.16.15.13.02
+ a92af1059eb24-1b78409a9f3sm13662605c88.2.2026.12.16.15.13.04
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 15:13:02 -0800 (PST)
+ Wed, 16 Dec 2026 15:13:04 -0800 (PST)
 From: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
 To: qemu-devel@nongnu.org
 Cc: Chao Liu <chao.liu@processmission.com>,
@@ -98,43 +96,42 @@ Cc: Chao Liu <chao.liu@processmission.com>,
  "Edgar E. Iglesias" <edgar.iglesias@gmail.com>,
  Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
  =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-Subject: [PATCH v2 06/15] hw/dma/xlnx-zynq-devcfg: use own AddressSpace for DMA
-Date: Wed, 16 Dec 2026 16:12:23 -0700
-Message-ID: <20261216231232.85017-7-pierrick.bouvier@oss.qualcomm.com>
+Subject: [PATCH v2 08/15] hw/dma/i8257: use own AddressSpace for DMA
+Date: Wed, 16 Dec 2026 16:12:25 -0700
+Message-ID: <20261216231232.85017-9-pierrick.bouvier@oss.qualcomm.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261216231232.85017-1-pierrick.bouvier@oss.qualcomm.com>
 References: <20261216231232.85017-1-pierrick.bouvier@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=K4+3jCWI c=1 sm=1 tr=0 ts=6b231b00 cx=c_pps
- a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=9852oil1ID9t5xBSyQ/BEA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=EUspDBNiAAAA:8 a=aJ9nefOiXqsQdeZcveYA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=bBxd6f-gb0O0v-kibOvt:22
-X-Proofpoint-GUID: O0xJNG6P2e4QEWoBimVZI1bFWr08-Pku
-X-Proofpoint-ORIG-GUID: O0xJNG6P2e4QEWoBimVZI1bFWr08-Pku
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA5MiBTYWx0ZWRfX69rg6RE3OJsK
- +kA2ifkG9qLew6w0p1bENWHuIDqVWgs3J2iO689/RbM1lIlh4TXkhIsDzPTN1NkYDk+6FvfKJ1d
- tG+49smg2nHlF8d9M8uE++VfGDfEGocsp7fl4yo3vebKEphue38A6MD2ANZs/OgLbz8y7Rs/91u
- fQn0R2wcilOIy9SCF+jIa59vCi+askh5ZWWUG+y/Q1ObLCg9x4sTgZ+WWyyOysjjySF9EUTE7mb
- 5Jem/8cnbgxe9Kdw/8QGY6TDs5QGyjiKWuTn1zumpSPcKAt0do0nooEIKAqxZMSKgOG+Fd6jKnW
- YDMQQ33VAmFu23YlDIKEUt0p8YGNl9VNmKUmWfZCJORbkgw8bHWoZb18/REhJ1iotexFAxJz9sJ
- bwYrXPjSFbmgZKCY9GVkTvo3gcKrMgCsbsyu8trsqGWdoBEyYDJbmOPrYxgaegUxOfBwFcHxshq
- ZRD0RV66Q6AdRQydUyw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA5MiBTYWx0ZWRfXwEZB8DZLHl8W
- hwYyIYMPLxdpuNYvhQkMpk72lfLNSiTcqNccSZxB96wN3fHvIvkgFYStwzhmIMLOGLyOQGCmnnO
- 2ze53CJOey2FlEH8JHy6yy/6UCdcnZI=
+X-Authority-Analysis: v=2.4 cv=G+aJgNk5 c=1 sm=1 tr=0 ts=6b231b02 cx=c_pps
+ a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=9852oil1ID9t5xBSyQ/BEA==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=EUspDBNiAAAA:8
+ a=U9EZCt5aOdJUh5qsE6kA:9 a=6Ab_bkdmUrQuMsNx7PHu:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA5MiBTYWx0ZWRfX4VC4CNYEn1Ca
+ P+SE5m0pJOHUAb5Ebd4F78hGvBqDN8uR8+dWeeraHKt27lqSoGI6PipGKB2HcXkIBmRL1SiQrrJ
+ g1j2o7G3TA6b70+fbCDhDIWspe62b7I=
+X-Proofpoint-ORIG-GUID: wRORahgwPtQ2aaE8prM_K9DucfzyGWJb
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA5MiBTYWx0ZWRfX1V7q+wePled3
+ pfW72I4xO993xUKNqhJVG07FjfZPLEzpaJdRwJofiimhMgzO8//zqfugqIy4+S4EcVLlrjHMlYp
+ u5epYMIy2gEEa/JfciRU5c7Z0TLWOImDsaDOjNUNdyzDDqiWMj0UcPPB2gzlR+DOFfOPCPbAoHG
+ I0nh9RK7d547Hvl2WXd5Ngk7xmuQknVcBqqGcpjW8czKKgOC4EKdu+X1NOkl8nHo/isPPgL4clS
+ 7jcHnqZZNZSeSVx6zZTVckpYeoathmrrogCQ0lh2PpJ7whw8Dh2yc3l5BGOmtmMfNoqulmVhhAI
+ ggd1klwiPEqXITUmepuMfBL9uxZy2LsuGWK9hDRc/4PbEwUPPiF4Lw4ywTXTb02N25cDv1N48co
+ QjmNDRbhVzDOCOiZsQY2z+KaQUs1Sc9JxaYySl5RPvlaMdCivB2SzcPvBrPGKO2wJCgigeYwqzW
+ JwZ9ruSSEUfOYww+k1A==
+X-Proofpoint-GUID: wRORahgwPtQ2aaE8prM_K9DucfzyGWJb
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_05,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 adultscore=0 suspectscore=0 phishscore=0 clxscore=1015
- bulkscore=0 malwarescore=0 lowpriorityscore=0 spamscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160092
+ malwarescore=0 clxscore=1015 adultscore=0 priorityscore=1501
+ lowpriorityscore=0 phishscore=0 impostorscore=0 bulkscore=0 suspectscore=0
+ spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612160092
 Received-SPF: pass client-ip=205.220.168.131;
  envelope-from=pierrick.bouvier@oss.qualcomm.com;
  helo=mx0a-0031df01.pphosted.com
@@ -166,72 +163,100 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 Replace global address_space_memory with a private address space,
 created from system memory.
 
-Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 Signed-off-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
 ---
- hw/dma/xlnx-zynq-devcfg.c         | 20 ++++++++++++++++++--
- include/hw/dma/xlnx-zynq-devcfg.h |  1 +
- 2 files changed, 19 insertions(+), 2 deletions(-)
+ hw/dma/i8257.c         | 23 ++++++++++++++++++-----
+ include/hw/dma/i8257.h |  1 +
+ 2 files changed, 19 insertions(+), 5 deletions(-)
 
-diff --git a/hw/dma/xlnx-zynq-devcfg.c b/hw/dma/xlnx-zynq-devcfg.c
-index 5608460dc7a..f49ccdedd9c 100644
---- a/hw/dma/xlnx-zynq-devcfg.c
-+++ b/hw/dma/xlnx-zynq-devcfg.c
-@@ -163,13 +163,13 @@ static void xlnx_zynq_devcfg_dma_go(XlnxZynqDevcfg *s)
-             btt = MIN(btt, dmah->dest_len);
+diff --git a/hw/dma/i8257.c b/hw/dma/i8257.c
+index 8ff4cbf4972..762fe2632d6 100644
+--- a/hw/dma/i8257.c
++++ b/hw/dma/i8257.c
+@@ -28,7 +28,7 @@
+ #include "migration/vmstate.h"
+ #include "hw/dma/i8257.h"
+ #include "exec/cpu-common.h"
+-#include "system/physmem.h"
++#include "system/address-spaces.h"
+ #include "qapi/error.h"
+ #include "qemu/main-loop.h"
+ #include "qemu/module.h"
+@@ -435,7 +435,8 @@ static int i8257_dma_read_memory(IsaDma *obj, int nchan, void *buf, int pos,
+         int i;
+         uint8_t *p = buf;
+ 
+-        physical_memory_read(addr - pos - len, buf, len);
++        address_space_read(&d->dma_as, addr - pos - len, MEMTXATTRS_UNSPECIFIED,
++                           buf, len);
+         /* What about 16bit transfers? */
+         for (i = 0; i < len >> 1; i++) {
+             uint8_t b = p[len - i - 1];
+@@ -443,7 +444,8 @@ static int i8257_dma_read_memory(IsaDma *obj, int nchan, void *buf, int pos,
          }
-         DB_PRINT("reading %x bytes from %x\n", btt, dmah->src_addr);
--        dma_memory_read(&address_space_memory, dmah->src_addr, buf, btt,
-+        dma_memory_read(&s->dma_as, dmah->src_addr, buf, btt,
-                         MEMTXATTRS_UNSPECIFIED);
-         dmah->src_len -= btt;
-         dmah->src_addr += btt;
-         if (loopback && (dmah->src_len || dmah->dest_len)) {
-             DB_PRINT("writing %x bytes from %x\n", btt, dmah->dest_addr);
--            dma_memory_write(&address_space_memory, dmah->dest_addr, buf, btt,
-+            dma_memory_write(&s->dma_as, dmah->dest_addr, buf, btt,
-                              MEMTXATTRS_UNSPECIFIED);
-             dmah->dest_len -= btt;
-             dmah->dest_addr += btt;
-@@ -401,10 +401,26 @@ static void xlnx_zynq_devcfg_init(Object *obj)
-     sysbus_init_mmio(sbd, &s->iomem);
- }
+     }
+     else
+-        physical_memory_read(addr + pos, buf, len);
++        address_space_read(&d->dma_as, addr + pos, MEMTXATTRS_UNSPECIFIED, buf,
++                           len);
  
-+static void xlnx_zynq_devcfg_realize(DeviceState *dev, Error **errp)
-+{
-+    XlnxZynqDevcfg *s = XLNX_ZYNQ_DEVCFG(dev);
-+
-+    address_space_init(&s->dma_as, get_system_memory(), "xlnx-zynq-devcfg");
+     return len;
+ }
+@@ -463,7 +465,8 @@ static int i8257_dma_write_memory(IsaDma *obj, int nchan, void *buf, int pos,
+         int i;
+         uint8_t *p = buf;
+ 
+-        physical_memory_write(addr - pos - len, buf, len);
++        address_space_write(&s->dma_as, addr - pos - len,
++                            MEMTXATTRS_UNSPECIFIED, buf, len);
+         /* What about 16bit transfers? */
+         for (i = 0; i < len; i++) {
+             uint8_t b = p[len - i - 1];
+@@ -471,7 +474,8 @@ static int i8257_dma_write_memory(IsaDma *obj, int nchan, void *buf, int pos,
+         }
+     }
+     else
+-        physical_memory_write(addr + pos, buf, len);
++        address_space_write(&s->dma_as, addr + pos, MEMTXATTRS_UNSPECIFIED, buf,
++                            len);
+ 
+     return len;
+ }
+@@ -605,6 +609,14 @@ static void i8257_realize(DeviceState *dev, Error **errp)
+     }
+ 
+     d->dma_bh = qemu_bh_new(i8257_dma_run, d);
++    address_space_init(&d->dma_as, get_system_memory(), "i8257");
 +}
 +
-+static void xlnx_zynq_devcfg_unrealize(DeviceState *dev)
++static void i8257_unrealize(DeviceState *dev)
 +{
-+    XlnxZynqDevcfg *s = XLNX_ZYNQ_DEVCFG(dev);
++    I8257State *d = I8257(dev);
 +
-+    address_space_destroy(&s->dma_as);
-+}
-+
- static void xlnx_zynq_devcfg_class_init(ObjectClass *klass, const void *data)
- {
-     DeviceClass *dc = DEVICE_CLASS(klass);
- 
-+    dc->realize = xlnx_zynq_devcfg_realize;
-+    dc->unrealize = xlnx_zynq_devcfg_unrealize;
-     device_class_set_legacy_reset(dc, xlnx_zynq_devcfg_reset);
-     dc->vmsd = &vmstate_xlnx_zynq_devcfg;
++    address_space_destroy(&d->dma_as);
  }
-diff --git a/include/hw/dma/xlnx-zynq-devcfg.h b/include/hw/dma/xlnx-zynq-devcfg.h
-index 3e3cc7b98ba..52af06fe90f 100644
---- a/include/hw/dma/xlnx-zynq-devcfg.h
-+++ b/include/hw/dma/xlnx-zynq-devcfg.h
-@@ -50,6 +50,7 @@ struct XlnxZynqDevcfg {
-     SysBusDevice parent_obj;
  
-     MemoryRegion iomem;
+ static const Property i8257_properties[] = {
+@@ -620,6 +632,7 @@ static void i8257_class_init(ObjectClass *klass, const void *data)
+     IsaDmaClass *idc = ISADMA_CLASS(klass);
+ 
+     dc->realize = i8257_realize;
++    dc->unrealize = i8257_unrealize;
+     device_class_set_legacy_reset(dc, i8257_reset);
+     dc->vmsd = &vmstate_i8257;
+     device_class_set_props(dc, i8257_properties);
+diff --git a/include/hw/dma/i8257.h b/include/hw/dma/i8257.h
+index 33b6286d5a4..325aea3d0d9 100644
+--- a/include/hw/dma/i8257.h
++++ b/include/hw/dma/i8257.h
+@@ -36,6 +36,7 @@ struct I8257State {
+     uint8_t flip_flop;
+     I8257Regs regs[4];
+     MemoryRegion channel_io;
 +    AddressSpace dma_as;
-     qemu_irq irq;
+     MemoryRegion cont_io;
  
-     XlnxZynqDevcfgDMACmd dma_cmd_fifo[XLNX_ZYNQ_DEVCFG_DMA_CMD_FIFO_LEN];
+     QEMUBH *dma_bh;
 -- 
 2.47.3
 
