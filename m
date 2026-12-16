@@ -1,109 +1,117 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A0F1606A31D
-	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 13:05:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB712606A33B
+	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 13:06:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ADCUYhbv;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=hip8s4sE
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=sBqEEg93
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdohF-0001TU-Jd; Wed, 16 Dec 2026 08:05:29 -0500
+	id 1xdohv-0001rx-K2; Wed, 16 Dec 2026 08:06:13 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xdohC-0001Sh-I5
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 08:05:26 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xdohA-0005m9-E0
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 08:05:26 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797426322;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=vnLuf3rIhV/vW0liN2Dfi2MJRDqm863O3ESDpY748sE=;
- b=ADCUYhbvoAR2iKl5TLusnAtYMTvmh+KL39PrW9IljJE5is4xke8w3hj+s0AEwUS9EgYDF9
- IFQ12wnqmUTWGgTrp2PfvTCePAHUr0IClt1OWK71q8nEe8vnIpmAmncyT/lA7AkuMSaKf2
- sn/3kgh8ksEZSAjHJz09gkjJIH1krrQ=
-Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com
- [209.85.219.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-396-zhseZ-NxOkGm_Dl7Ojct9A-1; Wed, 16 Dec 2026 13:05:20 +0000
-X-MC-Unique: zhseZ-NxOkGm_Dl7Ojct9A-1
-X-Mimecast-MFC-AGG-ID: zhseZ-NxOkGm_Dl7Ojct9A_1797426320
-Received: by mail-qv1-f71.google.com with SMTP id
- 6a1803df08f44-92422c9f7fdso21067246d6.0
- for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 05:05:20 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
+ id 1xdohi-0001oB-DC
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 08:06:00 -0500
+Received: from mail-yx1-xb134.google.com ([2607:f8b0:4864:20::b134])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
+ id 1xdohf-0006R7-18
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 08:05:57 -0500
+Received: by mail-yx1-xb134.google.com with SMTP id
+ 956f58d0204a3-680b0717916so216332d50.1
+ for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 05:05:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797426354; cv=none;
+ d=google.com; s=arc-20260327;
+ b=DREj4BuvU9BzM/4OzP8MVnp9QthZ6sgZHh2sGEH2oZzqdYGvClq0zqhlIzaBhplnyl
+ fSdrnHytcogxvWCuDOMskF63TkQIUcUuxPTxDnlv0MF+AVyxvRh8PYJOFOAcW5QDUlSe
+ nenzMOinESGe5ZuHt6te0XbJP5fNVccCD+yGS0WyMRhCBfCeDltEn3TybC0jpTkVCxFm
+ cgquiKxGAP3Y8SDK9AsCkeNPOZDTCk4N/WTuQ48LOm2udRP6Pgm+bEt7WHhIqoH1hdCM
+ CA/lMfFFVTbkSulEvIPKrl43ItgPwVHyPykWUX44PyYehkJgRKd5xxS193XoIeeh+/Lo
+ pYkA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=XUNf6PI116w4N6+mAkmKX9FSqayJi3TkDO43VXRmvVI=;
+ fh=+JnjGSily9RjyghhTbhRVC0M/Ss3wwW7SrIhiuR+aoQ=;
+ b=Ev/xJp5GHkz1Ru0Bn0wFiP6cgYVQxu+qj+fnTLBfBlDdiw7Mr72Yp7PaUlT7wKeMqr
+ qgi9DByGD7UXTLkBnE4W1x3pqXSqoAVWe+TzuNvI+F4EOXfIN1ckLobaqg2GgKri1H7i
+ 4SHEK1pRcGMijPqJKYM6h6Zs284mMu91KFkYu7/l9dXT4Z/3XM9WSflbg+9vSsVjaqKL
+ Dp6l1SCmgbkVzcG1YalVlMWLUz89Gy9JNCexN4m+cKF5g9kiEc97i3wC3POiwjABfwvT
+ EFowzsSZkKBBitA4bMyRqNZ0Qnra0HpG+sdOdS12grIWX7BzlO+6qa62mm6SX3r23+Fx
+ FKVg==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1797426320; x=1798031120; darn=nongnu.org;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=vnLuf3rIhV/vW0liN2Dfi2MJRDqm863O3ESDpY748sE=;
- b=hip8s4sEYDjy7OI97TByODcLJXUA8/Dw1BjQ2jsQSfiHsPHUEKNxizTzShrdXQW6xZ
- ePJ4wT+RrLqol/HdyNYozSGg7mlTMq4FIM1yDswI4AnPZ+nujZPdyk1pF/7RP+pjpA93
- z4jaI/IGbutUtAHxfEfe/nogX+brwlgahqunsajDpLpxIa6uBtQFhhVSUVXqDo3ALfpW
- LcwY7L8H7N2bcHGoLIEe77hg0JZBam+8XMXi2XbwZRKPQAl4CGeDStn31Q/Sunpslydl
- k6eMQGhDuh5DFxqjlomqhry+9vCDOZ2IMbtQhpWj/W248VC0cYjxuBf2tBcl0Pw0rDZi
- YNWg==
+ d=linaro.org; s=google; t=1797426354; x=1798031154; darn=nongnu.org;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=XUNf6PI116w4N6+mAkmKX9FSqayJi3TkDO43VXRmvVI=;
+ b=sBqEEg93BMpnNqFuhEt/oxFYKKwl3kDSrwfnLX1XipZcRgpucXcn/TstCiRE8IGHxW
+ BESwN2piY1LPv8cfPNxwePKeuMC5zRmC6WsjmANcPgKmv6Fs1kaqhUQc8asq/N8B3aAf
+ k3+S2KoYgiu2i7H3yjl91+BCh30pBD25SR/ERpZiY9NXQxNEM4ZNP208Zq+q1r/WoE0S
+ MlxtTHoDqg9AXAJx5lPJhg7yfO2Tz70mvMGyb5B79GlIQ8DMNkyACLjSzcjym1w0Bshn
+ 2jhyHMcQLjgFUYcoXF0lE2jEpQlmuRuTHAAjXpjMVfyPPcNub0+DrzYasUXibXblK3nx
+ RCgQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797426320; x=1798031120;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=vnLuf3rIhV/vW0liN2Dfi2MJRDqm863O3ESDpY748sE=;
- b=z04jX3X9+GACM0NVGomAST/avlI9Q7mME0x3oO667eglGDe3rFQ+/9XJ2O6eOAdVwQ
- 26hkNf42ph6CP/RjaVH7FXaHOLB2bMKei0jI7HUv5A5dFZXamgjSIZEGZgTQU2mPFck8
- rMP1l5PJQA6+bliqvmx3j9HhSNrmAn2cjcU3b6d0QRgo9EpaQRDA9ge0RvzyOq5CMloi
- x52H67h5dFGIuzsTiUVyRoPQ27AblsXo1QLu+lENt59h2Yh//e/tAQSCwPWbfmTumeTC
- lgGmBKrls5Tt3QBuayzOaMT9rJINuX5rMzTlkSqYcJH3sbKTBj5BT5bLRXgAdq97w09R
- WBaA==
-X-Gm-Message-State: AB4q+uHOlXpKmU8ozSvvdNte989FbGE50edEP0lVOsrARFh4iUErc2uo
- RF8klixFgheU2tEqhHmo6GFi5p87diPnjI4sWuwldYI90x/tLKT4XUwbW5M1RZQDmAWTskl9a9a
- DA+ywfQ/f4PNYnoktStJ8wsLbD+YAuiEW4nZJmJJcSjX3MCPA85we2jrs
-X-Gm-Gg: AZFdTZfmsNS43bSmPCiLXNUO2fsADUNyAdS2pXD8L2jEGiQX5+oGNBfXg8NtlSOdmz1
- jQcODZ3OugxcJb5kwDFojCo2qaqf/b0qkrA3oWubMEvLvwiX/0FUAqsymwkKAcojobYPTakXOyU
- yujDqHCVcp1SXhwpKAXa2w9CZbvrbcag4G0MFrYzIyP0IyU6ys0GKSmbEKfD6mU/2fIxX1a64YQ
- 0WIn7q4mmHpU87Jtpuf7oldJlNtDrCVppyzm0US7skbSsP9kO9bARfBWHHk8gLgTVqhhw3iXstV
- twvB5iPlno3+pzUL99FtxbVuGS7PRmmJxf/6qER90wVe4s5OfwXD7JU1v3m+HD40x6iUtUmOfNf
- DowkkKDnLNMj0uhnIBdWKU4Yu/SU0/b6DfAjUxtjcE0MZlOYTQfDKc3Y=
-X-Received: by 2002:a05:6214:1310:b0:921:9873:214b with SMTP id
- 6a1803df08f44-924366a6671mr34441226d6.29.1797426319737; 
- Wed, 16 Dec 2026 05:05:19 -0800 (PST)
-X-Received: by 2002:a05:6214:1310:b0:921:9873:214b with SMTP id
- 6a1803df08f44-924366a6671mr34440636d6.29.1797426319096; 
- Wed, 16 Dec 2026 05:05:19 -0800 (PST)
-Received: from localhost ([142.188.212.246]) by smtp.gmail.com with ESMTPSA id
- 6a1803df08f44-924357fa9f0sm18456746d6.20.2026.12.16.05.05.18
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 05:05:18 -0800 (PST)
-Date: Wed, 16 Dec 2026 08:05:17 -0500
-From: Peter Xu <peterx@redhat.com>
-To: "Denis V. Lunev" <den@openvz.org>
-Cc: qemu-devel@nongnu.org, Fabiano Rosas <farosas@suse.de>,
- Juraj Marcin <jmarcin@redhat.com>
-Subject: Re: [PATCH v2 3/5] tests/qtest/migration: check the destination run
- state in postcopy tests
-Message-ID: <ayKMjaeokjd6hb9d@zhexu-thinkpadt14gen5.rmtcaon.csb>
-References: <20261110183257.2930908-1-den@openvz.org>
- <20261110183257.2930908-4-den@openvz.org>
+ d=1e100.net; s=20260707; t=1797426354; x=1798031154;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=XUNf6PI116w4N6+mAkmKX9FSqayJi3TkDO43VXRmvVI=;
+ b=QRPHdkX/xYILk244IxXxggCkTIV1a8syX8RAHAgtSC8ew+fxQzq26MJzt3EOCWMAQG
+ JwuAEp/XMxJcq3ABq+dbSNUSB3oAfjIvwL3MUzWSv1RcVw+tLExwbPHJfGgw8EXKW7Jm
+ fhOAZWkrrErsF3av9Shp3VrfwnOXlEkOAXE/48va0Nf9d2CHG5nnA8zCiZg9Z6c5ALY7
+ FqDSLFKbgHSWzg3+SeV9BEd2NM+tSU6LV4sRTxqhrku+GwUJEUTXC7iOfWFx/OWrAonj
+ RjRQu2JClxP9VEhwUH8W5BFy71SFFIEDKTtbvDdVmGCXxMVQjAeSiFjNx8Xjt0BxltQZ
+ AWjg==
+X-Gm-Message-State: AB4q+uFPnXKM7v7mpXTTmsrFFafaqz3thuHfbpgx+LQTtwS2c2p/ETF7
+ 0IZzuI9dA49S+xTSbLBLcMGri6abHADyNuCisOeUcz3fnStDksnRylNZF6TGH0RadSXBqKqcDKt
+ T14D0M+1yx8TlW8dSWK+E9qQ6tfif/I/gYdfXFBlhgQ==
+X-Gm-Gg: AZFdTZeTuzDWUWx9GoUtPzp5Sk0WFJX2KVBMrDm/T6WguWFfhTBoPdDp27oWrmFV2Vb
+ 5ud5exLKpuxvLUEM3ePRCkkzDMO0YGVcDrJFiMckic/q69y6itRhT/gjVDsOHO7IdZU+xZ0/Sil
+ AIxhzF7sDGGngwQUYbwLS9i/lKOoR+R6RodZf87bZneSwhxLFwx4vOf55CMO4Dj5OeumpKHthOo
+ AKG9phwXPC5tYeta0ItFDGJfj3r87cI/z31Ec1OrSHDQNxz6+FmyyNLGmC5t9Fw7j9yTPhk4PrF
+ nPA3D3q2bmdQJ+GD/EdOAXWcGFXrpWqfZlSiyQCp/cPiNxVKfx9h9/kgV0mgYaBNKRYtFW5klhb
+ xPXL224a+RYPXk43oiBxhDmBlVaje/QI72Ozfs8qhZtjjzb2VZICjuICUQhTas7E1dsad5RurDw
+ VzG33BtEERjapSt0zvpt6dxp066vrvuI17+eFJl55hyQ==
+X-Received: by 2002:a05:690e:b8b:b0:680:6844:cc33 with SMTP id
+ 956f58d0204a3-680a5bf10f6mr733699d50.124.1797426353556; Wed, 16 Dec 2026
+ 05:05:53 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261110183257.2930908-4-den@openvz.org>
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=peterx@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -40
-X-Spam_score: -4.1
-X-Spam_bar: ----
-X-Spam_report: (-4.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.289,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+References: <20261215190627.3850482-1-peter.maydell@linaro.org>
+ <20261215190627.3850482-15-peter.maydell@linaro.org>
+ <20261215155420-mutt-send-email-mst@kernel.org>
+ <CAFEAcA8=Swk1oPQrpfAmAiJncv=PAMxUa_5pFFMhVdUw1hV8Aw@mail.gmail.com>
+ <20261215181309-mutt-send-email-mst@kernel.org>
+ <20261215181408-mutt-send-email-mst@kernel.org>
+In-Reply-To: <20261215181408-mutt-send-email-mst@kernel.org>
+From: Peter Maydell <peter.maydell@linaro.org>
+Date: Wed, 16 Dec 2026 13:05:41 +0000
+X-Gm-Features: Aa3M54ouzmiX40YR47n1PX4PwG1zRpSnwHwvFnFd25kEgYEegQcsyAc43UjutfA
+Message-ID: <CAFEAcA9mVSf-BzSX1J0afzmS4G=Q16WN5dgdfj2vmk9hTaH1tg@mail.gmail.com>
+Subject: Re: [PATCH 14/15] hw/pci: Guard PCI control with
+ pci_bridge_engaged_in_io()
+To: "Michael S. Tsirkin" <mst@redhat.com>
+Cc: qemu-devel@nongnu.org, qemu-stable@nongnu.org, 
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Huth <thuth@redhat.com>, 
+ Stefan Hajnoczi <stefanha@redhat.com>,
+ =?UTF-8?Q?Daniel_P=2E_Berrang=C3=A9?= <berrange@redhat.com>, 
+ Peter Xu <peterx@redhat.com>,
+ =?UTF-8?Q?Philippe_Mathieu=2DDaud=C3=A9?= <philmd@oss.qualcomm.com>, 
+ =?UTF-8?B?TWFyYy1BbmRyw6kgTHVyZWF1?= <marcandre.lureau@redhat.com>
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=2607:f8b0:4864:20::b134;
+ envelope-from=peter.maydell@linaro.org; helo=mail-yx1-xb134.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -115,162 +123,47 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Nov 10, 2026 at 07:32:55PM +0100, Denis V. Lunev wrote:
-> From: Denis V. Lunev <den@openvz.org>
-> 
-> The destination must not report postcopy-active or completed while it
-> is still in RUN_STATE_INMIGRATE. The destination autostarts in these
+On Tue, 15 Dec 2026 at 23:14, Michael S. Tsirkin <mst@redhat.com> wrote:
+>
+> On Tue, Dec 15, 2026 at 06:13:53PM -0500, Michael S. Tsirkin wrote:
+> > On Tue, Dec 15, 2026 at 09:27:00PM +0000, Peter Maydell wrote:
+> > > On Tue, 15 Dec 2026 at 20:56, Michael S. Tsirkin <mst@redhat.com> wrote:
+> > > > Can we completely block access to ECAM instead of this specific
+> > > > register?
+> > >
+> > > I was attempting to put this at a fairly broad location but also
+> > > to guarantee that I got all the callsites that touched the reset
+> > > and hot-unplug register handling that are the problems. I don't
+> > > know our PCI code so I was guessing a little at the best place to
+> > > put it. If you can suggest a better location or set of locations
+> > > to put the checks we can certainly move them -- all we really
+> > > need is to be able to get hold of the Bus pointer for everything
+> > > downstream of that.
 
-Good to add the test, but here I'm not sure if we should see complete.
+> > pcie_mmcfg_ops, no?
+>
+> But I don't object against having this in a couple of places
+> as a defence in depth thing.
 
-The goal of postcopy test is we must always switch to postcopy-active
-rather than completing early to provide the postcopy coverage, that is what
-we do with migrate_postcopy_prepare() on migrate_ensure_non_converge().
+Does pcie_mmcfg_ops definitely catch all the cases which
+can get to hot-unplug, including the "pci bridge" type ones?
 
-So I wonder if we should assert postcopy-active alone, or it means postcopy
-phase was wrongly bypassed somehow which invalidated the test.
+(With this patch I was at least able to say "OK, every caller
+that can get to pci_bridge_write_config() or
+pcie_cap_slot_write_config() has a check in place". As we
+go further up the callstack it gets harder for me to be
+confident that we cover everything, given the various levels
+of indirection.)
 
-> tests, so the run state change emits RESUME and the order is visible in
-> the event stream: record a MIGRATION postcopy-active or completed event
-> seen before RESUME and fail the postcopy tests on it once the
-> destination has completed.
-> 
-> migrate_postcopy_start() waited for the destination's RESUME with
-> qtest_qmp_eventwait(), which reads events past the event callback and
-> drops the ones it does not want. Poll query-status instead, so every
-> destination event reaches the callback.
-> 
-> Signed-off-by: Denis V. Lunev <den@openvz.org>
-> Cc: Peter Xu <peterx@redhat.com>
-> Cc: Fabiano Rosas <farosas@suse.de>
-> Cc: Juraj Marcin <jmarcin@redhat.com>
-> ---
->  tests/qtest/migration/framework.c      |  6 ++++--
->  tests/qtest/migration/migration-qmp.c  | 10 ++++++++--
->  tests/qtest/migration/migration-qmp.h  |  3 ++-
->  tests/qtest/migration/migration-util.c |  8 ++++++++
->  tests/qtest/migration/migration-util.h |  2 ++
->  5 files changed, 24 insertions(+), 5 deletions(-)
-> 
-> diff --git a/tests/qtest/migration/framework.c b/tests/qtest/migration/framework.c
-> index b7aef6b21c..1cf18233f7 100644
-> --- a/tests/qtest/migration/framework.c
-> +++ b/tests/qtest/migration/framework.c
-> @@ -667,6 +667,8 @@ static void migrate_postcopy_complete(QTestState *from, QTestState *to,
->      MigrationTestEnv *env = migration_get_env();
->  
->      wait_for_migration_complete(from);
-> +    wait_for_migration_complete(to);
-> +    g_assert(!dst_state.migrated_before_resume);
->  
->      if (args->start.suspend_me) {
->          /* wakeup succeeds only if guest is suspended */
-> @@ -695,7 +697,7 @@ void test_postcopy_common(MigrateCommon *args)
->      if (migrate_postcopy_prepare(&from, &to, &hook_data, args)) {
->          return;
->      }
-> -    migrate_postcopy_start(from, to, &src_state);
-> +    migrate_postcopy_start(from, to, &src_state, &dst_state);
->      migrate_postcopy_complete(from, to, hook_data, args);
->  }
->  
-> @@ -842,7 +844,7 @@ void test_postcopy_recovery_common(MigrateCommon *args,
->      migrate_set_parameter_int(from, "max-postcopy-bandwidth", 4096);
->  
->      /* Now we start the postcopy */
-> -    migrate_postcopy_start(from, to, &src_state);
-> +    migrate_postcopy_start(from, to, &src_state, &dst_state);
->  
->      /*
->       * Wait until postcopy is really started; we can only run the
-> diff --git a/tests/qtest/migration/migration-qmp.c b/tests/qtest/migration/migration-qmp.c
-> index 437b5eaeff..77befe1027 100644
-> --- a/tests/qtest/migration/migration-qmp.c
-> +++ b/tests/qtest/migration/migration-qmp.c
-> @@ -549,10 +549,16 @@ void migrate_cancel(QTestState *who)
->  }
->  
->  void migrate_postcopy_start(QTestState *from, QTestState *to,
-> -                            QTestMigrationState *src_state)
-> +                            QTestMigrationState *src_state,
-> +                            QTestMigrationState *dst_state)
->  {
->      qtest_qmp_assert_success(from, "{ 'execute': 'migrate-start-postcopy' }");
->  
->      wait_for_stop(from, src_state);
-> -    qtest_qmp_eventwait(to, "RESUME");
-> +
-> +    /* Poll so that every destination event passes the event callback */
-> +    while (!dst_state->resume_seen) {
-> +        qtest_qmp_assert_success(to, "{ 'execute': 'query-status' }");
-> +        g_usleep(1000);
-> +    }
+Presumably we'd need to put the check also in every other
+caller to pci_host_config_write_common() ?
 
-I am slightly confused, why "poll so that every event passes the event
-callback"?
-
-Can we simply wait on event "migration/postcopy-active", then "resume"?
-
-If what you're saying is about qtest_qmp_eventwait() may stop feeding
-events to eventCB(), it sounds like a libqtest bug we should fix.
-
->  }
-> diff --git a/tests/qtest/migration/migration-qmp.h b/tests/qtest/migration/migration-qmp.h
-> index 940ffd5950..f275cd7692 100644
-> --- a/tests/qtest/migration/migration-qmp.h
-> +++ b/tests/qtest/migration/migration-qmp.h
-> @@ -46,6 +46,7 @@ void migrate_continue(QTestState *who, const char *state);
->  void migrate_recover(QTestState *who, const char *uri);
->  void migrate_cancel(QTestState *who);
->  void migrate_postcopy_start(QTestState *from, QTestState *to,
-> -                            QTestMigrationState *src_state);
-> +                            QTestMigrationState *src_state,
-> +                            QTestMigrationState *dst_state);
->  
->  #endif /* MIGRATION_QMP_H */
-> diff --git a/tests/qtest/migration/migration-util.c b/tests/qtest/migration/migration-util.c
-> index db66d8b24f..4b5663c5a6 100644
-> --- a/tests/qtest/migration/migration-util.c
-> +++ b/tests/qtest/migration/migration-util.c
-> @@ -178,6 +178,14 @@ bool migrate_watch_for_events(QTestState *who, const char *name,
->      } else if (g_str_equal(name, "RESUME")) {
->          state->resume_seen = true;
->          return true;
-> +    } else if (g_str_equal(name, "MIGRATION") && !state->resume_seen) {
-> +        const char *status = qdict_get_str(qdict_get_qdict(event, "data"),
-> +                                           "status");
-> +
-> +        if (g_str_equal(status, "postcopy-active") ||
-> +            g_str_equal(status, "completed")) {
-> +            state->migrated_before_resume = true;
-> +        }
->      }
->  
->      return false;
-> diff --git a/tests/qtest/migration/migration-util.h b/tests/qtest/migration/migration-util.h
-> index 694773e594..f195aeea48 100644
-> --- a/tests/qtest/migration/migration-util.h
-> +++ b/tests/qtest/migration/migration-util.h
-> @@ -22,6 +22,8 @@ typedef struct QTestMigrationState {
->      bool resume_seen;
->      bool suspend_seen;
->      bool suspend_me;
-> +    /* postcopy-active or completed reported before RESUME */
-> +    bool migrated_before_resume;
->  } QTestMigrationState;
->  
->  bool migrate_watch_for_events(QTestState *who, const char *name,
-> -- 
-> 2.53.0
-> 
-
--- 
-Peter Xu
+-- PMM
 
