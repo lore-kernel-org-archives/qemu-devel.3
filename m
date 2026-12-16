@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2705F606A31D
-	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 07:32:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93F09606A324
+	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 07:32:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=yrAmCK4A
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=ZN90SlAA
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdjSO-0007FV-6t; Wed, 16 Dec 2026 02:29:48 -0500
+	id 1xdjSY-0007Ts-SV; Wed, 16 Dec 2026 02:29:59 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xdjS6-0006zE-9W; Wed, 16 Dec 2026 02:29:30 -0500
-Received: from canpmsgout02.his.huawei.com ([113.46.200.217])
+ id 1xdjSB-00075p-4K; Wed, 16 Dec 2026 02:29:36 -0500
+Received: from canpmsgout11.his.huawei.com ([113.46.200.226])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xdjRx-0002jt-3U; Wed, 16 Dec 2026 02:29:29 -0500
+ id 1xdjS4-0003no-Oz; Wed, 16 Dec 2026 02:29:34 -0500
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
  c=relaxed/relaxed; q=dns/txt; h=From;
- bh=zZsKosZG4QY1xpPtxQ8KPrj7zKZSXuoUtWTbQKkH7zI=;
- b=yrAmCK4A8qBwMdAyLQzuNJ+bNI9i5M+tJjItVuxsmTiYqChhxg4gRQ4iLAK1/rYZsAvRIqheQ
- 4RGr0LY4wLb+jHTj4gfhn7dxviKaI/1whKyW7VWNrWs1LdF5xBsKPbM+NVrtCu0ZACo0VFteBtM
- Q6QaKY78ZcHDHTztLcSsyjg=
-Received: from mail.maildlp.com (unknown [172.19.162.223])
- by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jq58z6TbMzcb4l;
- Wed, 16 Dec 2026 15:27:31 +0800 (CST)
+ bh=rzqu/22qRE3CwUrt26xcFFeOKLlERghB3WvJczL+nzg=;
+ b=ZN90SlAAdDOO9AgVvYTzU9vJJgcC7AKKVAeH6UtwvLj12VKvXvdLeiNPhx6E5v0Gi55XGraU4
+ /+lanYjN1Sd3nhTHk37uPsI/Yf7LB82MCmVKFUOunM83LEYjG4lJ44jBnaRmqIqhWvTaxE1cVHn
+ 5lTBuvETZWT7t0JQONDjFB0=
+Received: from mail.maildlp.com (unknown [172.19.162.92])
+ by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jq59K73PgzKmWD;
+ Wed, 16 Dec 2026 15:27:49 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
- by mail.maildlp.com (Postfix) with ESMTPS id EF32D4057B;
- Wed, 16 Dec 2026 15:29:15 +0800 (CST)
+ by mail.maildlp.com (Postfix) with ESMTPS id AB6C440565;
+ Wed, 16 Dec 2026 15:29:23 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 16 Dec
- 2026 15:29:15 +0800
+ 2026 15:29:22 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <mst@redhat.com>, <imammedo@redhat.com>, <anisinha@redhat.com>,
@@ -41,9 +41,9 @@ To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <michael.roth@amd.com>, <eblake@redhat.com>, <farosas@suse.de>,
  <lvivier@redhat.com>, <qemu-arm@nongnu.org>, <qemu-devel@nongnu.org>,
  <fustini@kernel.org>
-Subject: [PATCH v3 07/31] hw/arm/mpam: Add MPAM MSC register map
-Date: Wed, 16 Dec 2026 15:28:53 +0800
-Message-ID: <20261216072917.1129052-8-ruanjinjie@huawei.com>
+Subject: [PATCH v3 22/31] hw/acpi: Add the MPAM ACPI table
+Date: Wed, 16 Dec 2026 15:29:08 +0800
+Message-ID: <20261216072917.1129052-23-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261216072917.1129052-1-ruanjinjie@huawei.com>
 References: <20261216072917.1129052-1-ruanjinjie@huawei.com>
@@ -53,15 +53,15 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
  kwepemk200008.china.huawei.com (7.202.194.74)
-Received-SPF: pass client-ip=113.46.200.217;
- envelope-from=ruanjinjie@huawei.com; helo=canpmsgout02.his.huawei.com
+Received-SPF: pass client-ip=113.46.200.226;
+ envelope-from=ruanjinjie@huawei.com; helo=canpmsgout11.his.huawei.com
 X-Spam_score_int: -43
 X-Spam_score: -4.4
 X-Spam_bar: ----
 X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- UPPERCASE_50_75=0.008 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -76,320 +76,258 @@ Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UPPERCASE_50_75,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 
-Declare the register layout of an MPAM 1.1 Memory System Component
-(IHI 0099 sections 4-6) with registerfields macros: the offsets, the
-field positions and the write masks for the fields software may
-program.  These are declarations only; the behaviour arrives with the
-patches that implement each register group.
+Add the DEN0065 MSC node builders and assemble the table when
+vms->mpam is set.
 
-Link: https://patchew.org/QEMU/20230808115713.2613-1-Jonathan.Cameron@huawei.com/
+Each node has a fixed 72-byte header plus one 24-byte resource node
+per RIS, with MAX_NRDY_USEC 100.  Interrupt entries use flags 0
+(wired, level; GSIV 0 means not present).  Memory-controller nodes
+locate their MSC by proximity domain, cache-controller nodes by PPTT
+cache id.
+
+Walk the QOM tree for the board-created MSCs and emit each as a
+memory-controller or cache-controller node with its MMIO base, wired
+interrupt GSIVs and per-RIS locators.  Per-node instances scope their
+locator to their own NUMA node, single-MSC instances span every memory
+node, and cache nodes carry the PPTT-referencing cache id.
+
 Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
 Tested-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 ---
-v3:
-- Copyright (c) 2023-2026 Huawei (Jonathan).
 v2:
-- Match the IHI 0099 register names, field names and addresses.
+- Set the author to Jonathan Cameron, as the patch is split and
+  reworked from his RFC; drop his Reviewed-by accordingly.
 ---
- hw/arm/Kconfig        |   4 +
- hw/arm/meson.build    |   1 +
- hw/arm/mpam.c         | 214 ++++++++++++++++++++++++++++++++++++++++++
- include/hw/arm/mpam.h |  23 +++++
- 4 files changed, 242 insertions(+)
- create mode 100644 hw/arm/mpam.c
- create mode 100644 include/hw/arm/mpam.h
+ hw/arm/virt-acpi-build.c | 194 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 194 insertions(+)
 
-diff --git a/hw/arm/Kconfig b/hw/arm/Kconfig
-index e9f796f718..b97cdde4f3 100644
---- a/hw/arm/Kconfig
-+++ b/hw/arm/Kconfig
-@@ -37,6 +37,7 @@ config ARM_VIRT
-     select ACPI_CXL
-     select ACPI_HMAT
-     select WDT_SBSA
-+    select MPAM
- 
- config CUBIEBOARD
-     bool
-@@ -685,6 +686,9 @@ config ARM_SMMUV3
-     select ARM_SMMUV3_ACCEL if IOMMUFD
-     imply TEGRA241_CMDQV
- 
-+config MPAM
-+    bool
-+
- config FSL_IMX6UL
-     bool
-     default y
-diff --git a/hw/arm/meson.build b/hw/arm/meson.build
-index f3c1b0e00f..816786b916 100644
---- a/hw/arm/meson.build
-+++ b/hw/arm/meson.build
-@@ -108,6 +108,7 @@ arm_common_ss.add(when: 'CONFIG_RASPI', if_true: files(
-     'bcm2838_peripherals.c',
-     'bcm2838_pcie.c'))
- arm_common_ss.add(when: 'CONFIG_STRONGARM', if_true: files('strongarm.c'))
-+arm_common_ss.add(when: 'CONFIG_MPAM', if_true: files('mpam.c'))
- arm_common_ss.add(when: 'CONFIG_SX1', if_true: files('omap_sx1.c'))
- arm_common_ss.add(when: 'CONFIG_VERSATILE', if_true: files('versatilepb.c'))
- arm_common_ss.add(when: 'CONFIG_VEXPRESS', if_true: files('vexpress.c'))
-diff --git a/hw/arm/mpam.c b/hw/arm/mpam.c
-new file mode 100644
-index 0000000000..fcf492cd8d
---- /dev/null
-+++ b/hw/arm/mpam.c
-@@ -0,0 +1,214 @@
-+/*
-+ * MPAM emulation
-+ *
-+ * Copyright (c) 2023-2026 Huawei
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+#include "qemu/osdep.h"
-+#include "qapi/error.h"
-+#include "qemu/log.h"
-+#include "hw/core/irq.h"
-+#include "hw/core/qdev-properties.h"
-+#include "hw/core/registerfields.h"
-+#include "hw/core/sysbus.h"
-+#include "qom/object.h"
+diff --git a/hw/arm/virt-acpi-build.c b/hw/arm/virt-acpi-build.c
+index 5670d1eca7..89020f57f3 100644
+--- a/hw/arm/virt-acpi-build.c
++++ b/hw/arm/virt-acpi-build.c
+@@ -52,6 +52,7 @@
+ #include "hw/pci/pci_bus.h"
+ #include "hw/pci-host/gpex.h"
+ #include "hw/arm/virt.h"
 +#include "hw/arm/mpam.h"
-+
-+REG64(MPAMF_IDR, 0)
-+    FIELD(MPAMF_IDR, PARTID_MAX, 0, 16)
-+    FIELD(MPAMF_IDR, PMG_MAX, 16, 8)
-+    FIELD(MPAMF_IDR, HAS_CCAP_PART, 24, 1)
-+    FIELD(MPAMF_IDR, HAS_CPOR_PART, 25, 1)
-+    FIELD(MPAMF_IDR, HAS_MBW_PART, 26, 1)
-+    FIELD(MPAMF_IDR, HAS_PRI_PART, 27, 1)
-+    FIELD(MPAMF_IDR, EXT, 28, 1)
-+    FIELD(MPAMF_IDR, HAS_IMPL_IDR, 29, 1)
-+    FIELD(MPAMF_IDR, HAS_MSMON, 30, 1)
-+    FIELD(MPAMF_IDR, HAS_PARTID_NRW, 31, 1)
-+    FIELD(MPAMF_IDR, HAS_RIS, 32, 1)
-+    FIELD(MPAMF_IDR, NO_IMPL_PART, 36, 1)
-+    FIELD(MPAMF_IDR, NO_IMPL_MSMON, 37, 1)
-+    FIELD(MPAMF_IDR, HAS_EXTD_ESR, 38, 1)
-+    FIELD(MPAMF_IDR, HAS_ESR, 39, 1)
-+    FIELD(MPAMF_IDR, HAS_ERR_MSI, 40, 1)
-+    FIELD(MPAMF_IDR, SP4, 41, 1)
-+    FIELD(MPAMF_IDR, HAS_ENDIS, 42, 1)
-+    FIELD(MPAMF_IDR, HAS_NFU, 43, 1)
-+    FIELD(MPAMF_IDR, RIS_MAX, 56, 4)
-+
-+REG32(MPAMF_IIDR, 0x0018)
-+    FIELD(MPAMF_IIDR, IMPLEMENTER, 0, 12)
-+    FIELD(MPAMF_IIDR, REVISION, 12, 4)
-+    FIELD(MPAMF_IIDR, VARIANT, 16, 4)
-+    FIELD(MPAMF_IIDR, PRODUCT_ID, 20, 12)
-+
-+REG32(MPAMF_AIDR, 0x0020)
-+    FIELD(MPAMF_AIDR, ARCH_MINOR_REV, 0, 4)
-+    FIELD(MPAMF_AIDR, ARCH_MAJOR_REV, 4, 4)
-+
-+REG32(MPAMF_CPOR_IDR, 0x0030)
-+    FIELD(MPAMF_CPOR_IDR, CPBM_WD, 0, 16)
-+
-+REG32(MPAMF_CCAP_IDR, 0x0038)
-+    FIELD(MPAMF_CCAP_IDR, CMAX_WD, 0, 6)
-+    FIELD(MPAMF_CCAP_IDR, CASSOC_WD, 8, 5)
-+    FIELD(MPAMF_CCAP_IDR, HAS_CASSOC, 28, 1)
-+    FIELD(MPAMF_CCAP_IDR, HAS_CMIN, 29, 1)
-+    FIELD(MPAMF_CCAP_IDR, NO_CMAX, 30, 1)
-+    FIELD(MPAMF_CCAP_IDR, HAS_CMAX_SOFTLIM, 31, 1)
-+
-+REG32(MPAMF_MBW_IDR, 0x0040)
-+    FIELD(MPAMF_MBW_IDR, BWA_WD, 0, 6)
-+    FIELD(MPAMF_MBW_IDR, HAS_MIN, 10, 1)
-+    FIELD(MPAMF_MBW_IDR, HAS_MAX, 11, 1)
-+    FIELD(MPAMF_MBW_IDR, HAS_PBM, 12, 1)
-+    FIELD(MPAMF_MBW_IDR, HAS_PROP, 13, 1)
-+    FIELD(MPAMF_MBW_IDR, WINDWR, 14, 1)
-+    FIELD(MPAMF_MBW_IDR, BWPBM_WD, 16, 13)
-+
-+REG32(MPAMF_PRI_IDR, 0x0048)
-+    FIELD(MPAMF_PRI_IDR, HAS_INTPRI, 0, 1)
-+    FIELD(MPAMF_PRI_IDR, INTPRI_0_IS_LOW, 1, 1)
-+    FIELD(MPAMF_PRI_IDR, INTPRI_WD, 4, 6)
-+    FIELD(MPAMF_PRI_IDR, HAS_DSPRI, 16, 1)
-+    FIELD(MPAMF_PRI_IDR, DSPRI_0_IS_LOW, 17, 1)
-+    FIELD(MPAMF_PRI_IDR, DSPRI_WD, 20, 6)
-+
-+REG32(MPAMF_PARTID_NRW_IDR, 0x0050)
-+    FIELD(MPAMF_PARTID_NRW_IDR, INTPARTID_MAX, 0, 16)
-+
-+REG32(MPAMF_MSMON_IDR, 0x0080)
-+    FIELD(MPAMF_MSMON_IDR, MSMON_CSU, 16, 1)
-+    FIELD(MPAMF_MSMON_IDR, MSMON_MBWU, 17, 1)
-+    FIELD(MPAMF_MSMON_IDR, HAS_OFLOW_SR, 28, 1)
-+    FIELD(MPAMF_MSMON_IDR, HAS_OFLW_MSI, 29, 1)
-+    FIELD(MPAMF_MSMON_IDR, NO_HW_OFLW_INTR, 30, 1)
-+    FIELD(MPAMF_MSMON_IDR, HAS_LOCAL_CAPT_EVNT, 31, 1)
-+
-+REG32(MPAMF_CSUMON_IDR, 0x0088)
-+    FIELD(MPAMF_CSUMON_IDR, NUM_MON, 0, 16)
-+    FIELD(MPAMF_CSUMON_IDR, HAS_OFLOW_CAPT, 24, 1)
-+    FIELD(MPAMF_CSUMON_IDR, HAS_CEVNT_OFLW, 25, 1)
-+    FIELD(MPAMF_CSUMON_IDR, HAS_OFSR, 26, 1)
-+    FIELD(MPAMF_CSUMON_IDR, HAS_OFLOW_LNKG, 27, 1)
-+    FIELD(MPAMF_CSUMON_IDR, HAS_XCL, 29, 1)
-+    FIELD(MPAMF_CSUMON_IDR, CSU_RO, 30, 1)
-+    FIELD(MPAMF_CSUMON_IDR, HAS_CAPTURE, 31, 1)
-+
-+REG32(MPAMF_MBWUMON_IDR, 0x0090)
-+    FIELD(MPAMF_MBWUMON_IDR, NUM_MON, 0, 16)
-+    FIELD(MPAMF_MBWUMON_IDR, SCALE, 16, 5)
-+    FIELD(MPAMF_MBWUMON_IDR, HAS_OFLOW_CAPT, 24, 1)
-+    FIELD(MPAMF_MBWUMON_IDR, HAS_CEVNT_OFLW, 25, 1)
-+    FIELD(MPAMF_MBWUMON_IDR, HAS_OFSR, 26, 1)
-+    FIELD(MPAMF_MBWUMON_IDR, HAS_OFLOW_LNKG, 27, 1)
-+    FIELD(MPAMF_MBWUMON_IDR, HAS_RWBW, 28, 1)
-+    FIELD(MPAMF_MBWUMON_IDR, LWD, 29, 1)
-+    FIELD(MPAMF_MBWUMON_IDR, HAS_LONG, 30, 1)
-+    FIELD(MPAMF_MBWUMON_IDR, HAS_CAPTURE, 31, 1)
-+
-+REG32(MPAMF_ERR_MSI_MPAM, 0x00dc)
-+REG32(MPAMF_ERR_MSI_ADDR_L, 0x00e0)
-+REG32(MPAMF_ERR_MSI_ADDR_H, 0x00e4)
-+REG32(MPAMF_ERR_MSI_DATA, 0x00e8)
-+REG32(MPAMF_ERR_MSI_ATTR, 0x00ec)
-+
-+REG32(MPAMF_ECR, 0x00f0)
-+    FIELD(MPAMF_ECR, INTEN, 0, 1)
-+#define MPAMF_ECR_WRITE_MASK ( \
-+    R_MPAMF_ECR_INTEN_MASK)
-+
-+REG64(MPAMF_ESR, 0x00f8)
-+    FIELD(MPAMF_ESR, PARTID_MON, 0, 16)
-+    FIELD(MPAMF_ESR, PMG, 16, 8)
-+    FIELD(MPAMF_ESR, ERRCODE, 24, 4)
-+    FIELD(MPAMF_ESR, OVRWR, 31, 1)
-+    FIELD(MPAMF_ESR, RIS, 32, 4)
-+
-+REG32(MPAMCFG_PART_SEL, 0x0100)
-+    FIELD(MPAMCFG_PART_SEL, PARTID_SEL, 0, 16)
-+    FIELD(MPAMCFG_PART_SEL, INTERNAL, 16, 1)
-+    FIELD(MPAMCFG_PART_SEL, RIS, 24, 4)
-+#define MPAMCFG_PART_SEL_WRITE_MASK ( \
-+    R_MPAMCFG_PART_SEL_PARTID_SEL_MASK | \
-+    R_MPAMCFG_PART_SEL_INTERNAL_MASK | \
-+    R_MPAMCFG_PART_SEL_RIS_MASK)
-+
-+REG32(MPAMCFG_CMAX, 0x0108)
-+    FIELD(MPAMCFG_CMAX, CMAX, 0, 16)
-+    FIELD(MPAMCFG_CMAX, SOFTLIM, 31, 1)
-+#define MPAMCFG_CMAX_WRITE_MASK ( \
-+    R_MPAMCFG_CMAX_CMAX_MASK | \
-+    R_MPAMCFG_CMAX_SOFTLIM_MASK)
-+
-+REG32(MPAMCFG_CMIN, 0x0110)
-+    FIELD(MPAMCFG_CMIN, CMIN, 0, 16)
-+#define MPAMCFG_CMIN_WRITE_MASK ( \
-+    R_MPAMCFG_CMIN_CMIN_MASK)
-+
-+REG32(MPAMCFG_CASSOC, 0x0118)
-+    FIELD(MPAMCFG_CASSOC, CASSOC, 0, 16)
-+#define MPAMCFG_CASSOC_WRITE_MASK ( \
-+    R_MPAMCFG_CASSOC_CASSOC_MASK)
-+
-+REG32(MPAMCFG_MBW_MIN, 0x0200)
-+    FIELD(MPAMCFG_MBW_MIN, MIN, 0, 16)
-+#define MPAMCFG_MBW_MIN_WRITE_MASK ( \
-+    R_MPAMCFG_MBW_MIN_MIN_MASK)
-+
-+REG32(MPAMCFG_MBW_MAX, 0x0208)
-+    FIELD(MPAMCFG_MBW_MAX, MAX, 0, 16)
-+    FIELD(MPAMCFG_MBW_MAX, HARDLIM, 31, 1)
-+#define MPAMCFG_MBW_MAX_WRITE_MASK ( \
-+    R_MPAMCFG_MBW_MAX_MAX_MASK | \
-+    R_MPAMCFG_MBW_MAX_HARDLIM_MASK)
-+
-+REG32(MPAMCFG_MBW_WINWD, 0x0220)
-+    FIELD(MPAMCFG_MBW_WINWD, US_FRAC, 0, 8)
-+    FIELD(MPAMCFG_MBW_WINWD, US_INT, 8, 16)
-+#define MPAMCFG_MBW_WINWD_WRITE_MASK ( \
-+    R_MPAMCFG_MBW_WINWD_US_FRAC_MASK | \
-+    R_MPAMCFG_MBW_WINWD_US_INT_MASK)
+ #include "hw/intc/arm_gicv3_its_common.h"
+ #include "hw/mem/nvdimm.h"
+ #include "hw/core/platform-bus.h"
+@@ -855,6 +856,194 @@ build_srat(GArray *table_data, BIOSLinker *linker, VirtMachineState *vms)
+     acpi_table_end(linker, &table);
+ }
+ 
++/*
++ * DEN0065 4.0: an MSC node is a 72-byte fixed header plus one 24-byte
++ * resource node per RIS.  MAX_NRDY_USEC 100 is the default ready-time.
++ */
++#define MPAM_MSC_NODE_HDR_LEN    72  /* bytes */
++#define MPAM_MSC_RIS_ENTRY_LEN   24  /* bytes */
++#define MPAM_MSC_MAX_NRDY_USEC  100  /* microseconds */
++/* DEN0065 Table 12 locator types */
++#define MPAM_LOCATOR_TYPE_CACHE     0
++#define MPAM_LOCATOR_TYPE_MEMORY    1
 +
 +/*
-+ * MPAMCFG_EN / MPAMCFG_DIS / MPAMCFG_EN_FLAGS (0x300-0x320) are not
-+ * implemented: MPAMF_IDR.HAS_ENDIS is never advertised (IHI 0099 9.5),
-+ * so accesses fall through to the default RAZ/WI handler.
++ * DEN0065 3.0 Table 5: interrupt flags bit0 = mode (0 level, 1 edge),
++ * bits[2:1] = type (00b wired), bit4 = affinity valid (must be 0 for an
++ * SPI).  The MSC model signals both interrupts level, so flags are 0.
++ * GSIV 0 means the interrupt is not present.
 + */
-+
-+REG32(MPAMCFG_PRI, 0x0400)
-+    FIELD(MPAMCFG_PRI, INTPRI, 0, 16)
-+    FIELD(MPAMCFG_PRI, DSPRI, 16, 16)
-+#define MPAMCFG_PRI_WRITE_MASK ( \
-+    R_MPAMCFG_PRI_INTPRI_MASK | \
-+    R_MPAMCFG_PRI_DSPRI_MASK)
-+
-+REG32(MPAMCFG_MBW_PROP, 0x0500)
-+    FIELD(MPAMCFG_MBW_PROP, STRIDEM1, 0, 16)
-+    FIELD(MPAMCFG_MBW_PROP, EN, 31, 1)
-+#define MPAMCFG_MBW_PROP_WRITE_MASK ( \
-+    R_MPAMCFG_MBW_PROP_STRIDEM1_MASK | \
-+    R_MPAMCFG_MBW_PROP_EN_MASK)
-+
-+REG32(MPAMCFG_INTPARTID, 0x0600)
-+    FIELD(MPAMCFG_INTPARTID, INTPARTID, 0, 16)
-+    FIELD(MPAMCFG_INTPARTID, INTERNAL, 16, 1)
-+#define MPAMCFG_INTPARTID_WRITE_MASK ( \
-+    R_MPAMCFG_INTPARTID_INTPARTID_MASK | \
-+    R_MPAMCFG_INTPARTID_INTERNAL_MASK)
-+
-+REG32(MPAMCFG_CPBM0, 0x1000)
-+
-+REG32(MPAMCFG_MBW_PBM0, 0x2000)
-+
-+#define TYPE_MPAM_MSC "mpam-msc"
-+/*
-+ * Max number of portions this model exposes for the cache-portion (CPOR)
-+ * bitmap and the memory-bandwidth-portion (MBW_PBM) bitmap.  IHI 0099
-+ * dimensions CPBM_WD/BWPBM_WD by these widths (see MPAMF_CPOR/MBW_IDR).
-+ */
-+#define MPAM_MBW_PART 4
-+#define MPAM_CACHE_PART 32
-+/* Implementer 0 is reserved for software; product ID 'Q'. */
-+#define MPAM_IIDR_IMPLEMENTER 0
-diff --git a/include/hw/arm/mpam.h b/include/hw/arm/mpam.h
-new file mode 100644
-index 0000000000..815c038674
---- /dev/null
-+++ b/include/hw/arm/mpam.h
-@@ -0,0 +1,23 @@
-+/*
-+ * MPAM emulation
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+#ifndef _MPAM_H_
-+#define _MPAM_H_
-+
-+#include "qom/object.h"
-+
-+#define TYPE_MPAM_MSC_MEM "mpam-msc-mem"
-+#define TYPE_MPAM_MSC_CACHE "mpam-msc-cache"
++static void build_msc_interrupt(GArray *table_data, uint32_t gsiv)
++{
++    build_append_int_noprefix(table_data, gsiv, 4);
++    build_append_int_noprefix(table_data, 0 /* wired, level */, 4);
++}
 +
 +/*
-+ * MMIO window of one MSC: IHI 0099 places the register block in a 16 KiB
-+ * region (0x4000).
++ * DEN0065 MSC node: the fixed header plus one resource node per RIS.
++ * The locator type and its per-instance values are the only parts
++ * that differ between the memory-controller and cache-controller
++ * nodes.
 + */
-+#define MPAM_SIZE 0x4000
-+#define MPAM_MSC_SLOTS 256
-+/* IHI 0099: MPAMCFG_PART_SEL.RIS is 4 bits. */
-+#define MPAM_MSC_MAX_NUM_RIS 16
++static void build_msc_controller(GArray *table_data, int identifier,
++                                 hwaddr base_addr, uint32_t mpam_id,
++                                 int num_ris, const uint64_t *ids,
++                                 uint8_t locator_type,
++                                 uint32_t oflow_gsiv, uint32_t err_gsiv)
++{
++    int length = MPAM_MSC_NODE_HDR_LEN + MPAM_MSC_RIS_ENTRY_LEN * num_ris;
 +
-+#endif /* _MPAM_H_ */
++    build_append_int_noprefix(table_data, length, 2);
++    /* Interface Type */
++    build_append_int_noprefix(table_data, 0 /* MMIO */, 1);
++    /* Reserved */
++    build_append_int_noprefix(table_data, 0, 1);
++    build_append_int_noprefix(table_data, identifier, 4);
++    build_append_int_noprefix(table_data, base_addr, 8);
++    build_append_int_noprefix(table_data, MPAM_SIZE, 4);
++    /* Overflow interrupt */
++    build_msc_interrupt(table_data, oflow_gsiv);
++    /* Reserved */
++    build_append_int_noprefix(table_data, 0, 4);
++    /* Overflow Int Affinity */
++    build_append_int_noprefix(table_data, 0, 4);
++    /* Error interrupt */
++    build_msc_interrupt(table_data, err_gsiv);
++    /* More reserved */
++    build_append_int_noprefix(table_data, 0, 4);
++    /* Error Int Affinity */
++    build_append_int_noprefix(table_data, 0, 4);
++    /* MAX_NRDY_USEC */
++    build_append_int_noprefix(table_data, MPAM_MSC_MAX_NRDY_USEC, 4);
++    /* Linked Device _HID: zero when no device is linked */
++    build_append_int_noprefix(table_data, 0, 8);
++    /* _UID of the linked device: zero when no device is linked */
++    build_append_int_noprefix(table_data, 0, 4);
++    build_append_int_noprefix(table_data, num_ris, 4);
++    for (int i = 0; i < num_ris; i++) {
++        /* Identifier */
++        build_append_int_noprefix(table_data, mpam_id, 4);
++        /* RIS index */
++        build_append_int_noprefix(table_data, i, 1);
++        /* Reserved1 */
++        build_append_int_noprefix(table_data, 0, 2);
++        /* Locator type */
++        build_append_int_noprefix(table_data, locator_type, 1);
++        /* Locator part 1: proximity domain or PPTT cache id */
++        build_append_int_noprefix(table_data, ids[i], 8);
++        /* Locator part 2 reserved */
++        build_append_int_noprefix(table_data, 0, 4);
++        /* Num functional dependencies */
++        build_append_int_noprefix(table_data, 0, 4);
++    }
++}
++
++struct mpam_stat {
++    MachineState *ms;
++    GArray *table_data;
++    int identifier;
++    uint32_t mpam_id; /* Just needs to be unique */
++};
++
++static uint64_t mpam_msc_get_prop(Object *obj, const char *name)
++{
++    return object_property_get_uint(obj, name, &error_fatal);
++}
++
++static void mpam_add_msc_mem(Object *obj, struct mpam_stat *mpam_s)
++{
++    uint32_t oflow_gsiv = mpam_msc_get_prop(obj, "oflow-gsiv");
++    uint32_t err_gsiv = mpam_msc_get_prop(obj, "err-gsiv");
++    int num_ris = mpam_msc_get_prop(obj, "num-ris");
++    uint32_t node = mpam_msc_get_prop(obj, "node");
++    uint64_t *ids = g_new0(uint64_t, num_ris);
++    SysBusDevice *s = SYS_BUS_DEVICE(obj);
++    MachineState *ms = mpam_s->ms;
++
++    /*
++     * A per-node MSC sets "node" to its NUMA node, which is its only
++     * locator.  A single-MSC instance leaves "node" unset and gets one
++     * locator per memory-bearing node, one RIS each.
++     */
++    if (node != UINT16_MAX) {
++        ids[0] = node;
++    } else {
++        int j = 0;
++
++        for (int i = 0; i < ms->numa_state->num_nodes && j < num_ris; i++) {
++            if (ms->numa_state->nodes[i].node_mem) {
++                ids[j++] = i;
++            }
++        }
++    }
++
++    build_msc_controller(mpam_s->table_data, mpam_s->identifier,
++                         s->mmio[0].addr, mpam_s->mpam_id++, num_ris, ids,
++                         MPAM_LOCATOR_TYPE_MEMORY, oflow_gsiv, err_gsiv);
++    mpam_s->identifier++;
++    g_free(ids);
++}
++
++static void mpam_add_msc_cache(Object *obj, struct mpam_stat *mpam_s)
++{
++    uint8_t cache_level = mpam_msc_get_prop(obj, "cache-level");
++    int step = virt_cpus_per_cache(mpam_s->ms,
++                                   (enum CacheLevelAndType)cache_level);
++    uint8_t cache_type = mpam_msc_get_prop(obj, "cache-type");
++    uint32_t oflow_gsiv = mpam_msc_get_prop(obj, "oflow-gsiv");
++    uint32_t err_gsiv = mpam_msc_get_prop(obj, "err-gsiv");
++    int num_ris = mpam_msc_get_prop(obj, "num-ris");
++    uint16_t cpu = mpam_msc_get_prop(obj, "cpu");
++    uint64_t *ids = g_new0(uint64_t, num_ris);
++    SysBusDevice *s = SYS_BUS_DEVICE(obj);
++
++    /*
++     * One resource node per RIS instance: cache instance i's
++     * first CPU is cpu + i * step, and its locator points at
++     * the matching PPTT cache node.
++     */
++    for (int i = 0; i < num_ris; i++) {
++        ids[i] = PPTT_CACHE_ID(cache_type, cache_level, cpu + i * step);
++    }
++    build_msc_controller(mpam_s->table_data, mpam_s->identifier,
++                         s->mmio[0].addr, mpam_s->mpam_id++, num_ris, ids,
++                         MPAM_LOCATOR_TYPE_CACHE, oflow_gsiv, err_gsiv);
++    mpam_s->identifier++;
++    g_free(ids);
++}
++
++static int mpam_add_msc(Object *obj, void *opaque)
++{
++    struct mpam_stat *mpam_s = opaque;
++
++    if (object_dynamic_cast(obj, TYPE_MPAM_MSC_MEM)) {
++        mpam_add_msc_mem(obj, mpam_s);
++    } else if (object_dynamic_cast(obj, TYPE_MPAM_MSC_CACHE)) {
++        mpam_add_msc_cache(obj, mpam_s);
++    }
++
++    return 0;
++}
++
++static void
++build_mpam(GArray *table_data, BIOSLinker *linker, VirtMachineState *vms)
++{
++    AcpiTable table = {
++        .sig = "MPAM",
++        .rev = 1,
++        .oem_id = vms->oem_id,
++        .oem_table_id = vms->oem_table_id,
++    };
++    struct mpam_stat mpam_s = {
++        .ms = MACHINE(vms),
++        .table_data = table_data,
++    };
++
++    acpi_table_begin(&table, table_data);
++    object_child_foreach_recursive(object_get_root(), mpam_add_msc, &mpam_s);
++    acpi_table_end(linker, &table);
++}
++
+ /*
+  * ACPI spec, Revision 6.5
+  * 5.2.25 Generic Timer Description Table (GTDT)
+@@ -1387,6 +1576,11 @@ void virt_acpi_build(VirtMachineState *vms, AcpiBuildTables *tables)
+     acpi_add_table(table_offsets, tables_blob);
+     build_gtdt(tables_blob, tables->linker, vms, wdt && !has_wdat);
+ 
++    if (vms->mpam) {
++        acpi_add_table(table_offsets, tables_blob);
++        build_mpam(tables_blob, tables->linker, vms);
++    }
++
+     acpi_add_table(table_offsets, tables_blob);
+     {
+         AcpiMcfgInfo mcfg = {
 -- 
 2.34.1
 
