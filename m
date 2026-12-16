@@ -1,115 +1,117 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 061CD606A31D
-	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 13:31:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42C28606A322
+	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 13:44:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Fy0VQ0Aw
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=YIQKalmb
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdp69-0004yY-Gc; Wed, 16 Dec 2026 08:31:13 -0500
+	id 1xdpIn-0007hq-91; Wed, 16 Dec 2026 08:44:17 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xdp67-0004y9-US
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 08:31:12 -0500
-Received: from mail-yw1-x112c.google.com ([2607:f8b0:4864:20::112c])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xdp64-0008BQ-TE
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 08:31:11 -0500
-Received: by mail-yw1-x112c.google.com with SMTP id
- 00721157ae682-8b51389f58cso22181397b3.3
- for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 05:31:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797427867; cv=none;
- d=google.com; s=arc-20260327;
- b=Xw5EIVwUvV5wS+McwXwQGcnw8w758rql6AozclADIRHw+caDR1qnxqRsoMcz8E6QWv
- vSmejHQNyCw0rNV9C5VeTStJtslyTK7ihAHOb7OJ6Jih7835LaKxZ+YHiZslwYKXzn6v
- Xps/vBEJosVA6wvArjgyZGAExWiQxnZsU7S5VXUj84KGG2odnbhst6PYpJxBM4JoF7Fz
- 6ZBt2phesAwlEk7HwMNcmPKzV+z4x8sRJ2fZvpUvA1bjyXtGSW7rKgaJSXr318MkrAYI
- PIfzFjuJ4VCJVM1kpuFL5kjwaHMFBCqOyYGOw/O/OcYsqzDC68Dgeqq7//H6VluoV85H
- 6V5A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=ZYGy3np/f+7CvLWuRX8SZK/rb5WpYZyUp1/AxdCIqNI=;
- fh=qHC++XNOFXxAXcwveo4K00kygr5CTIDiMAxwbsrw+u8=;
- b=VOKXVaV8jwJau+/XjZuXqx57s+9cWnKXB52HbLP3P1psanuhx/hxpHRJnG8b2KgaSW
- 3nklKwKTkXNEAl6SBbrfyozlvTqEmII+I/uALiXp8wCmCL4HWSekq1LxHmCIw9hbZ0hy
- hqlrac1HGLI1LgZ6sXsjXnxIG2X4tvgrIGjUCEKa7TLNONy97Y/5K4aR4r/gI8Rda77O
- fDgtupabXeoYBA/RTd1+ne5efRFoTmRl5IpzPGbEw12GcwzIAVhOnVMO/E6NCWNmwUL1
- QIrrRkj0Vkw0XGpHy+xekAwvfJoGYDcjiw9fzqm55/22AVdSZwT73CdYC4ay70Nv876O
- EPuw==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797427867; x=1798032667; darn=nongnu.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=ZYGy3np/f+7CvLWuRX8SZK/rb5WpYZyUp1/AxdCIqNI=;
- b=Fy0VQ0AwU6xI4N2DSMYGeU6YRTbL4PKPDey49Ztmb4oXleqbupDkTIXk1RV2I3CJqk
- VBchzOC6VuE1mcCuvVhvXVVnGxyAgz1Pmo7aHbDZNFxANw50SVdKAnp947ALBMYlkhPh
- fM+jFNMYFo6c2LZrfRwA+77lBcgH7ZY609t2Y50JtICQK8ZzYV82tUttaCTXnJITy9Lx
- rgCdSM3+JgNHJZYlPsNonfb+duxUCkfRi+8lJzWO3xse63m12cUatK4e7VuxOVmwiiy/
- ZHMMoLzX8K5rZ36+6x37ZXTXNgmU0/jqZn2QAbpM9sBWPV2i0S4dbflnuvUUN6NXJ3cX
- 0YrQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797427867; x=1798032667;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=ZYGy3np/f+7CvLWuRX8SZK/rb5WpYZyUp1/AxdCIqNI=;
- b=YKVGYodQAUXYZ15VJR6Wk2vn6wUhE8nGwUtzKAcvme0rLzgi1cMb8+sUn+C6KX+CBt
- U5FMiF8EtRb1vkNkYP1rtzSOg39cCb7VKVJv4cAJfBb5fWrHAV2miJpbe0D4yqwhm5Um
- 7K5gGrmmfFXkg1+rjGAXHhwlbcAwcCNsnmwLJ2S85lzfAtSSh82Gr5n65sOIjB8g5cgX
- H+CjuxSOMlB8zT9wTrWK+KD6SO1KhAaoAWCsYSB1sc1a7KCxLrBJfhr4Qn1k+RLuEEZS
- LAMe6Swne8g0QBpK3cFtxV0UZMGi2qkOdZSB7CN/oXwmfxVNwJNA/UCYOH3yNyursrYy
- WvhA==
-X-Gm-Message-State: AB4q+uHktNz9qsE2ZF9z/pFgRze0agw4HbQUFArhAopWBMu59wUl8z9x
- +UNe40jK+L0l81lTzSaNglFvOlThBPszV3SSX38hZqdao66ZA9M+3QTe9GzbX4xGXzQX2zj2jUK
- JmGN83jNM8TnGQM8Izo7Enp+pTSPE56gvsbpRvXIuYg==
-X-Gm-Gg: AZFdTZckaLK8BW4WvTnHLZpT6hRJg6qBseqy8Eei/U8cUQ4WDbJrJHC7GmMl+MKhorh
- BrnqgaMWMLM+q8zOelH64A7c+jhAMCBunPg7rW5ebomY+nss5Bxqy6y3n7IBT23LMbvPv6DNJkX
- XxG4Y2hMXJJqlJeHV6PjGSXYTfvJdoLEoBLmas3CW5wQfjQxipvQ5Udl+Y4jgqabQBCOGE8MdWW
- wqnpaC+ohqstp+jfTCbiPxBLetudxNCetnb6kLLA5Mo0F86sPqBW80LbevGMB2eY1jay5742VM/
- 9lf2qDNMxkLanJF9N8A30fYIpbxeOwIokXrjA+i/hdzrWT2yqmwLe2LkqevBd+m26Y8Jqn10zK8
- nYelOz0EFA9N6qW3rx3wsW2UQpLzQJAbBEs7bvjlCrc4V4sUUxDJJ2nicSHsy0VtFv0xCzASswF
- N/KGqYrmxuv6NiveE0iyrQA+bBN0+Sls1/DFkMCe7N6A==
-X-Received: by 2002:a05:690c:a207:20b0:8b4:bf25:7e9f with SMTP id
- 00721157ae682-8b7bf248a95mr5681207b3.27.1797427866479; Wed, 16 Dec 2026
- 05:31:06 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <Sairaj.K@amd.com>) id 1xdpIj-0007hZ-C1
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 08:44:14 -0500
+Received: from mail-eastus2azlp170100001.outbound.protection.outlook.com
+ ([2a01:111:f403:c110::1] helo=BN1PR04CU002.outbound.protection.outlook.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <Sairaj.K@amd.com>) id 1xdpIg-0006NJ-OW
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 08:44:13 -0500
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=pYC3QHO6vHM/RJIF30xsBJ4B8xMypT/mNyRq6BgvI98fXTbZzWGO1bgvMqpf9JAhD3qrgGgCz8H5RSlprgSp5ziWsXOj+BU+DHrudyZxjGqHWA0giFTcMkOgOpbaMozzmIsYRlckFpJmc6Lye2sgP/P2N0+BkHGkscB6/KfXTrJVXw1e2WnKt5jUIFiGwoC3/y8psTT+2cO/INWxcbAgt6cLyswMqeXCMo1mS2gSR1C7ZGIpDTQVH9NURc0WBVjz8BppR8HtZ+1Op7LJlx7VrDxzbeE90U08fkO4zrKNTsoQSDJWKkBqYfoY1VdopmCoa3V9FcK7sGmuufM/glLokw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=O3ILhCO/89D7UawkCPsYahoyTw+H5STpAe4JACfhrDE=;
+ b=ZGEv52p6kup3W52GKUhaFR2Yw5Avmy1+Sk/IipNi+ILzfZ0+cBNEW5V3WasGqspqOx70Fidkdy+jDOfn4WlJFUqflepUg1tlTQ/8AsBQMVZBKT4IvWvHiUyqerlwJWaa2YS9Klb/uzoE6SByKJSuxSNFFUPFBZDkFiuCKgkg+I3NbhMXpHDByNecuTMchEIkw9mWLAnanESDVAP41F5CEzMSz3hYscvgNyKcg5JY6YC+Te+DSHAtSwnrBHlG4wEJeJdfJAKhxRZC2N0qEsJTreLXsDRezbiTkesNe2KUc45//BkJ2d81zjF6u2+9M8S8SOJiLMW33scqU5dt8FRBpw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=amazon.de smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=O3ILhCO/89D7UawkCPsYahoyTw+H5STpAe4JACfhrDE=;
+ b=YIQKalmbqfPBGJnB4M64EQp6iQuhnfXPWI8SvkDlGwYclooa6ZUTckExKyOv4m71OtTZ9pwzPAeDW/BumDsuY72IX+RW4woZYnWVJGoZ9U8IKOncOIFMfsvCQeM8lFNk8PkoYS6XLRyycem0fU31L2WoZiutwgm6l/4JawH9/XQ=
+Received: from CY8PR12CA0033.namprd12.prod.outlook.com (2603:10b6:930:49::12)
+ by CH8PR12MB9768.namprd12.prod.outlook.com (2603:10b6:610:260::9)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Wed, 16 Dec
+ 2026 13:44:05 +0000
+Received: from CY5PEPF00000E82.namprd05.prod.outlook.com
+ (2603:10b6:930:49:cafe::96) by CY8PR12CA0033.outlook.office365.com
+ (2603:10b6:930:49::12) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed,
+ 16 Dec 2026 13:44:04 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
+Received: from satlexmb09.amd.com (165.204.84.17) by
+ CY5PEPF00000E82.mail.protection.outlook.com (10.167.247.181) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 13:44:04 +0000
+Received: from [192.168.1.47] (10.180.168.240) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 16 Dec
+ 2026 07:43:57 -0600
+Message-ID: <bfdaaa9d-d76b-480e-8f10-41edd6228efe@amd.com>
+Date: Wed, 16 Dec 2026 19:13:55 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261215190627.3850482-1-peter.maydell@linaro.org>
- <20261215190627.3850482-12-peter.maydell@linaro.org>
- <4191e258-066c-41f6-a4c6-f5283c4a1092@redhat.com>
- <CAFEAcA8NJ5+0=5kmDaSchBCo303Ex1OhzR=GJ=2DRnBiyzh4Mw@mail.gmail.com>
- <a0fd9b49-7b06-4ccb-bd13-b61f9f3ec9dc@redhat.com>
-In-Reply-To: <a0fd9b49-7b06-4ccb-bd13-b61f9f3ec9dc@redhat.com>
-From: Peter Maydell <peter.maydell@linaro.org>
-Date: Wed, 16 Dec 2026 13:30:55 +0000
-X-Gm-Features: Aa3M54p9Wdu_umsuXaQt0HYB8gvYmInilycxU_ByRVITcrEETouV80G5NNEyyB4
-Message-ID: <CAFEAcA-pWwaYO4-oasSHmLD4FPaVPwZK+J8Mv2sqmCgxNNFbyQ@mail.gmail.com>
-Subject: Re: [PATCH 11/15] hw/virtio: Link transport and backend
- MemReentrancyGuards
-To: Thomas Huth <thuth@redhat.com>
-Cc: qemu-devel@nongnu.org, qemu-stable@nongnu.org, 
- Paolo Bonzini <pbonzini@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>, 
- =?UTF-8?Q?Daniel_P=2E_Berrang=C3=A9?= <berrange@redhat.com>, 
- "Michael S. Tsirkin" <mst@redhat.com>, Peter Xu <peterx@redhat.com>, 
- =?UTF-8?Q?Philippe_Mathieu=2DDaud=C3=A9?= <philmd@oss.qualcomm.com>, 
- =?UTF-8?B?TWFyYy1BbmRyw6kgTHVyZWF1?= <marcandre.lureau@redhat.com>, 
- "David Hildenbrand (Red Hat)" <david@kernel.org>
+User-Agent: Mozilla Thunderbird
+CC: <sarunkod@amd.com>, <nh-open-source@amazon.com>, Peter Winkler
+ <pszucs@amazon.com>, Alejandro Jimenez <alejandro.j.jimenez@oracle.com>,
+ "Michael S. Tsirkin" <mst@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
+ Richard Henderson <richard.henderson@linaro.org>
+Subject: Re: [PATCH] hw/i386/amd_iommu: Trace the device table entry on
+ INVALIDATE_DEVTAB_ENTRY
+Content-Language: en-US
+To: Peter Winkler <pszucs@amazon.de>, <qemu-devel@nongnu.org>
+References: <20261215133137.74654-1-pszucs@amazon.de>
+From: Sairaj Kodilkar <sarunkod@amd.com>
+In-Reply-To: <20261215133137.74654-1-pszucs@amazon.de>
 Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::112c;
- envelope-from=peter.maydell@linaro.org; helo=mail-yw1-x112c.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
+ (10.181.42.218)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY5PEPF00000E82:EE_|CH8PR12MB9768:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3140dbf9-e200-4189-39de-08df5b7aa690
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|36860700016|82310400026|23010399003|376014|1800799024|56012099006|11063799006|261009223027099003|13003099007|22082099003|18002099003|261022105027099003|261102123227099003|261022075727099003|261021121427099003|261026121527099003|261028144727099003|261026140227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: +hHQ6o/u1Yz0C6t8uNLTBT3kJrps/coOj5k8TFHIpXZlJ5Siv4YzI1vjUd+DvCL+3L5MCjX6UE60pgHT+N3S10FWeVaRiR1vkp9CHAZ5Ps/GYXJHjnz1s0q6aLXVZgibinne1ASe/dEN8KZSdYPXbOV2/gczm6Fhef5NQQT9sOnEgauSRZzE08MetJE3Ib++MvZWMlexm2Uife82htLhvwyqsq4HQ0+wsKPFLrGqDLeJlQjtyFSTw5/gC9EK1HCwsQqY1/di2roUdWI8groQ6Yvb9OUIhKfbJHU7B8YG7XfIztIYYVD9vqFVDuL4E/HL20jHcoq67rqj+wrhlCqsA1HlIbexuOzHrEomZrd6E4D4z6GFNkDppOqr7TJe8bUhOJYpq8Zs+VHCBZx9FfLlZ40FeE0H29nESIGvaXOoF9tz0GJhiUStHPW2fPXMY8gPQyZ9jdQArTHRAt3Imc6wt/aBJNGRGZPX3+o2AjHFzKJfEfqA4dqLlv9d7+WgCuo6CSt0mep9izUIXLeW15gYL+MT8D/edx+fJO7KlhTM8jgD1dRYGeE6L/YxL+1WB5iCL2jmPRiLxWPnVpxIsrlgCQYb6psf/C5K88e2o1KUZFaXr8ci0JTquUbMsQmcwUKXsOe6ktdkEqQ0MkSQokSPKrzoRv23h1nIYigcYcwC+r5LhqO/5z9R/weGoyEwyJ+gLZPPRF4BFalBVhYWvYMTBw==
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb09.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(36860700016)(82310400026)(23010399003)(376014)(1800799024)(56012099006)(11063799006)(261009223027099003)(13003099007)(22082099003)(18002099003)(261022105027099003)(261102123227099003)(261022075727099003)(261021121427099003)(261026121527099003)(261028144727099003)(261026140227099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: pNomvO4xgCNsUnIOC3Y1PwanVj0PuYIIFQh4tNuD4Bdz+CXRB2DOf2g5BZfyj3nvM8Ua3guNmBMU2jYOhC9QuMVXg1wJixCG/E0P4FXwIQvKOJkXOBlzry0gcmi+YcNMs4Frmb7C138BihkT3XGAca61ub/0OsJxYURCJYfdf2j/anpyLuRSOcJnfCJfJl9+aahbi/8enF5Dov1qHLVFVT/aHWms8qhrvY+wbiTyLdJn5FCarmAU7sUWNx1mNeF7j61+Ig/+UnT5AW0e/WzIV3GJCyTY9pW2J1kqLUOevtX3kZnZGojkA3g0GUiMvISDZdagV5TfctGoIi+k86jphoWq01nme2ZOqfsnLQfoyLj1c0qpemev313l0yb8kbG5LNtuQGCk9aFmwjXdKqOA3qNBijQhjVf1NH+N9T8EKo0spJN53CTrFXp6+K2REkyL
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 13:44:04.7611 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3140dbf9-e200-4189-39de-08df5b7aa690
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb09.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: CY5PEPF00000E82.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH8PR12MB9768
+Received-SPF: pass client-ip=2a01:111:f403:c110::1;
+ envelope-from=Sairaj.K@amd.com;
+ helo=BN1PR04CU002.outbound.protection.outlook.com
+X-Spam_score_int: -33
+X-Spam_score: -3.4
+X-Spam_bar: ---
+X-Spam_report: (-3.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.289,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -122,91 +124,124 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 16 Dec 2026 at 12:58, Thomas Huth <thuth@redhat.com> wrote:
->
-> Am 16.12.26 um 13:46 schrieb Peter Maydell:
-> > On Wed, 16 Dec 2026 at 09:42, Thomas Huth <thuth@redhat.com> wrote:
-> >>
-> >> Am 15.12.26 um 20:06 schrieb Peter Maydell:
-> >>> A virtio device has two guards: one in the backend device itself, and
-> >>> one in the transport (PCI or otherwise) that it is connected to.  By
-> >>> linking the two guards, we don't need to be careful to always use the
-> >>> right one (with the penalty for getting it wrong being to allow
-> >>> through a reentrant access with possible security-important
-> >>> consquences).
-> >>>
-> >>> A concrete example of a bug this fixes is that the virtio-balloon
-> >>> device uses aio_bh_new_guarded() to set up a BH handler, passing it
-> >>> the backend device's guard, which is ineffective at preventing
-> >>> reentrancy via the PCI BARs which check the transport's guard.
-> >> So we now have a bottom half accessing the same guard as the PCI BARs
-> >> guard... what happens if the bottom half takes the guard, then the vCPU
-> >> thread runs the guest and the guest tries to access the PCI BAR registers?
-> >> Will the guest see blocked PCI accesses in that case?
-> >
-> > My assumption was that the BQL avoids this -- while the bottom
-> > half is running it should have the BQL and the vCPU access
-> > will be blocked waiting for its turn.
->
-> Sorry, I might have mixed up bottom halfs with iothreads ... so if BHs run
-> with the BQL locked, it should be fine, indeed!
 
-Well, I don't really know much about the AIO BH stuff, so I might
-also be wrong. Looking through the docs, it looks like a normal
-BH that runs on the main thread will have the BQL held, so that
-will work fine. But if you try to create a guarded BH on some other
-AIO context (via aio_bh_new_guarded()) then this seems to me like
-it's already broken -- the existing aio_bh_call() code will read
-and write the engaged_in_io flag and implicitly assumes that it
-is serialized with vCPU code that also works with that flag.
 
-My guess at the answer to this problem is:
- * if your BH is intended to run on some iothread and not the
-   usual main thread, then its callback should already be written
-   in a careful thread-safe way that can handle being called
-   while the vCPU is accessing the rest of the device (and
-   conversely that the rest of the device expects that that
-   handler can be called at any time). In this case you don't
-   need to engage a reentrancy guard while calling the BH
-   handler, because your existing locking or whatever will cope [*]
- * if your BH is expected to run on the main thread, then
-   you want the same guard that the vCPUs are checking
+On 12/15/2026 7:01 PM, Peter Winkler wrote:
+> [You don't often get email from pszucs@amazon.de. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
+> 
+> From: Peter Winkler <pszucs@amazon.com>
+> 
+> The amdvi_devtab_inval trace event names the device whose entry the
+> guest invalidated, but not what the entry now says. This makes it hard
+> to see which domain and page table the guest kernel moves a device to,
+> or whether the device is left without translation in between.
+> 
+> Add amdvi_devtab_inval_dte, which logs the V and TV bits, domain ID,
+> paging mode and page table root of the entry. The entry is only read
+> while the event is enabled. It is read directly rather than through
+> amdvi_get_dte(). That function writes an event to the guest event log
+> and may raise an interrupt when the entry cannot be read or is invalid,
+> and enabling a trace event must not change what the guest sees.
+> 
+> AI-used-for: code
+> Signed-off-by: Peter Winkler <pszucs@amazon.com>
+> ---
+>  hw/i386/amd_iommu.c  | 21 +++++++++++++++++++++
+>  hw/i386/trace-events |  1 +
+>  2 files changed, 22 insertions(+)
+> 
+> diff --git a/hw/i386/amd_iommu.c b/hw/i386/amd_iommu.c
+> index be4b9b28ef..6448ea5d78 100644
+> --- a/hw/i386/amd_iommu.c
+> +++ b/hw/i386/amd_iommu.c
+> @@ -1311,6 +1311,27 @@ static void amdvi_inval_devtab_entry(AMDVIState *s, uint64_t *cmd)
+>      if (s->dma_remap) {
+>          amdvi_update_addr_translation_mode(s, devid);
+>      }
+> +
+> +    if (trace_event_get_state_backends(TRACE_AMDVI_DEVTAB_INVAL_DTE)) {
+> +        uint64_t dte[AMDVI_DEVTAB_ENTRY_SIZE / sizeof(uint64_t)];
+> +        uint32_t offset = devid * AMDVI_DEVTAB_ENTRY_SIZE;
+> +        uint64_t dte0, dte1;
+> +
+> +        if (dma_memory_read(&address_space_memory, s->devtab + offset, dte,
+> +                            sizeof(dte), MEMTXATTRS_UNSPECIFIED)) {
+> +            trace_amdvi_dte_get_fail(s->devtab, offset);
+> +            return;
+> +        }
+> +        dte0 = le64_to_cpu(dte[0]);
+> +        dte1 = le64_to_cpu(dte[1]);
+> +        trace_amdvi_devtab_inval_dte(PCI_BUS_NUM(devid), PCI_SLOT(devid),
+> +                                     PCI_FUNC(devid),
+> +                                     dte0 & AMDVI_DEV_VALID,
+> +                                     dte0 & AMDVI_DEV_TRANSLATION_VALID,
+> +                                     dte1 & AMDVI_DEV_DOMID_ID_MASK,
+> +                                     get_pte_translation_mode(dte0),
+> +                                     dte0 & AMDVI_DEV_PT_ROOT_MASK);
+> +    }
+>  }
+> 
 
-[*] including having to cope with the device being unrealized
-or reset under its feet, since a guest can directly do that
-with vCPU accesses, with no need to make the device do it
-reentrantly. And there's no way for this kind of iothread BH
-to enforce that its own DMA doesn't reenter the device, sadly.
 
-In this view of the world, anything trying to use
-aio_bh_new_full() with a non-mainloop context and a guard
-is confused.
+Hi Peter,
 
-But looking at the virtio BHs I don't see any sign of them
-being super careful about threading issues, so I suspect
-that *I'm* confused :-)
+Thanks for the patch. Seeing which domain and page table a device moves
+to on an invalidation is useful when debugging guest kernels.
 
-Also, what is the difference between virtio_bh_new_guarded()
-and virtio_bh_io_new_guarded() ? The comments say "_io" means
-run on the main-loop thread, but the implementations don't
-seem to agree about that:
+I'd rather not add another DTE read here. amdvi_inval_devtab_entry()
+already ends up reading the DTE through
+amdvi_update_addr_translation_mode() →
+amdvi_as_update_addr_translation_mode() → amdvi_as_to_dte(). A second
+read in the trace path means two reads that can disagree if the guest
+changes the entry in between.
 
- * virtio_bh_new_guarded_full() calls qemu_bh_new_full(),
-   which calls aio_bh_new_full(qemu_aio_context, ...)
-    -- isn't this the one that runs on the main-loop ?
- * virtio_bh_io_new_guarded_full() calls
-   aio_bh_new_full(iohandler_get_aio_context(), ...)
-   and iohandler_get_aio_context() returns the static iohandler_ctx,
-   which the comments in main-loop.c also say is the main-loop
-   context...
+You're right that calling amdvi_get_dte() isn't an option as it stands.
+It can log an event and raise an interrupt, and enabling a trace point
+must not change what the guest sees.
 
-thanks
--- PMM
+amdvi_iommu_replay has the same problem. It's called from
+amdvi_as_update_addr_translation_mode(), which has already read the DTE
+through amdvi_as_to_dte(). The replay path then reads it again and can
+report the same fault to the guest a second time. I also need the silent
+DTE read for the upcoming cleanup which calls amdvi_as_to_dte() in
+post_load function of the migration (As qemu should not change guest
+visible things during migration).
+
+To fix it, I'm planning to add a way to suppress event-log reporting for
+these internal lookups. I'm considering either a parameter on
+amdvi_as_to_dte() or a flag in AMDVIAddressSpace. With that in place,
+your trace event can reuse the already-fetched DTE, and the helper stays
+silent towards the guest. I'll work out which of the two is cleaner and
+send the patches soon.
+
+
+Thanks
+Sairaj
+
+
+>  static void amdvi_complete_ppr(AMDVIState *s, uint64_t *cmd)
+> diff --git a/hw/i386/trace-events b/hw/i386/trace-events
+> index 3337a7e19c..55b253b4fd 100644
+> --- a/hw/i386/trace-events
+> +++ b/hw/i386/trace-events
+> @@ -97,6 +97,7 @@ amdvi_pages_inval(uint16_t domid) "AMD-Vi pages for domain 0x%"PRIx16 " invalida
+>  amdvi_all_inval(void) "Invalidation of all AMD-Vi cache requested "
+>  amdvi_ppr_exec(void) "Execution of PPR queue requested "
+>  amdvi_devtab_inval(uint8_t bus, uint8_t slot, uint8_t func) "device table entry for devid: %02x:%02x.%x invalidated"
+> +amdvi_devtab_inval_dte(uint8_t bus, uint8_t slot, uint8_t func, bool v, bool tv, uint16_t domid, uint8_t mode, uint64_t root) "devid: %02x:%02x.%x V %d TV %d domid 0x%"PRIx16" mode %u root 0x%"PRIx64
+>  amdvi_completion_wait(uint64_t addr, uint64_t data) "completion wait requested with store address 0x%"PRIx64" and store data 0x%"PRIx64
+>  amdvi_control_status(uint64_t val) "MMIO_STATUS state 0x%"PRIx64
+>  amdvi_iotlb_reset(void) "IOTLB exceed size limit - reset "
+> --
+> 2.47.3
+> 
+
 
