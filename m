@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28B4D606A320
-	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 07:31:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41C1F606A320
+	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 07:31:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=vCoY3AEr
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=CaT33hwb
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdjS6-0006zU-D1; Wed, 16 Dec 2026 02:29:30 -0500
+	id 1xdjSN-0007EX-9p; Wed, 16 Dec 2026 02:29:47 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xdjS3-0006ui-5k; Wed, 16 Dec 2026 02:29:27 -0500
-Received: from canpmsgout06.his.huawei.com ([113.46.200.221])
+ id 1xdjS4-0006wO-A4; Wed, 16 Dec 2026 02:29:28 -0500
+Received: from canpmsgout04.his.huawei.com ([113.46.200.219])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xdjRx-0002Q8-2C; Wed, 16 Dec 2026 02:29:26 -0500
+ id 1xdjRx-0002md-3I; Wed, 16 Dec 2026 02:29:27 -0500
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
  c=relaxed/relaxed; q=dns/txt; h=From;
- bh=nO19ykLAvP1wJlIhdinkdeRFdgagtXHroBJBoo7A71Y=;
- b=vCoY3AErV7tLQXvVP1v5PM6eWgWnx3KC4XR/ZAVzFVbs5SWBSrvAwK+0fN07h0fS4aEJMVxfy
- rXvryrbPa33418aWNn/pf5pJxVKKQn6zq0H4QbEdOn7uDOtktYm4yCEvGSlmVIpFHQjHBZ3I8s6
- P0eT0g99z5xTaF9Nk+XbXds=
-Received: from mail.maildlp.com (unknown [172.19.162.197])
- by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jq5971RpJzRhT5;
- Wed, 16 Dec 2026 15:27:39 +0800 (CST)
+ bh=Q7+0Vffr0PHL4rV5dWRxvd5uqfGao8JZc5yKygS5uew=;
+ b=CaT33hwbcPsApAJraw4z5N1OGJthp9Lc24Qry1/P1djUZqhGwsT9sM0JxR1veWwN6QZqwR2Hp
+ OCk3Qzm+yBdODnLBYbvZ5tldc2Fw1AC6yHe1vr+m2kGmKpK0DXIbIFtuFUfM24PIe/rBM8ut65w
+ BKoYHyoqXpHwEHESKkAaObw=
+Received: from mail.maildlp.com (unknown [172.19.163.0])
+ by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4jq59D16QZz1prKr;
+ Wed, 16 Dec 2026 15:27:44 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
- by mail.maildlp.com (Postfix) with ESMTPS id 3D10040579;
- Wed, 16 Dec 2026 15:29:12 +0800 (CST)
+ by mail.maildlp.com (Postfix) with ESMTPS id 6F89C4058B;
+ Wed, 16 Dec 2026 15:29:16 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 16 Dec
- 2026 15:29:11 +0800
+ 2026 15:29:15 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <mst@redhat.com>, <imammedo@redhat.com>, <anisinha@redhat.com>,
@@ -41,24 +41,26 @@ To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <michael.roth@amd.com>, <eblake@redhat.com>, <farosas@suse.de>,
  <lvivier@redhat.com>, <qemu-arm@nongnu.org>, <qemu-devel@nongnu.org>,
  <fustini@kernel.org>
-Subject: [PATCH v3 00/31] hw/arm/mpam: Add Arm MPAM emulation
-Date: Wed, 16 Dec 2026 15:28:46 +0800
-Message-ID: <20261216072917.1129052-1-ruanjinjie@huawei.com>
+Subject: [PATCH v3 08/31] hw/arm/mpam: Add MPAM MSC base device
+Date: Wed, 16 Dec 2026 15:28:54 +0800
+Message-ID: <20261216072917.1129052-9-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261216072917.1129052-1-ruanjinjie@huawei.com>
+References: <20261216072917.1129052-1-ruanjinjie@huawei.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
  kwepemk200008.china.huawei.com (7.202.194.74)
-Received-SPF: pass client-ip=113.46.200.221;
- envelope-from=ruanjinjie@huawei.com; helo=canpmsgout06.his.huawei.com
+Received-SPF: pass client-ip=113.46.200.219;
+ envelope-from=ruanjinjie@huawei.com; helo=canpmsgout04.his.huawei.com
 X-Spam_score_int: -43
 X-Spam_score: -4.4
 X-Spam_bar: ----
 X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H2=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -71,164 +73,247 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Arm MPAM (Memory System Resource Partitioning and Monitoring) allows
-partitioning and monitoring of memory-system resources.
+From: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 
-This series adds the model for the TCG virt machine, which models
-MPAM v1.1 without the MPAM virtualization option.
+Add the mpam-msc sysbus device: the per-RIS register bank, the
+selector state and the device properties the board sets (num-ris,
+num-partid, num-int-partid), the MMIO region and the handlers for the
+identification registers.
 
-Series layout:
-- target/arm (1-3): MPAM2_EL2/MPAMHCR_EL2, MPAMIDR_EL1, MPAM0/1_EL1 and
-  MPAMSM_EL1, with the EL2 traps.
-- PPTT/ACPI prerequisites (4-6): PPTT revision 3 with cache IDs, needed to
-  resolve the MPAM table's cache_reference against cache nodes.
-- MSC model (7-18): register map and base device, memory-side and cache
-  subtypes, CPOR/MBW/PRI/CCAP controls, PARTID narrowing and error MSI
-  storage.
-- Machine wiring (19-22): the mpam property, implicit node 0 / single
-  memory-MSC handling, MSC creation and interrupt SPIs.
-- ACPI tests (22-24): Add MPAM ACPI table and a bios-tables-test case.
-- Monitors, errors and introspection (25-30): MBWU bandwidth and CSU
-  cache-usage monitors, CMIN/CASSOC storage, MSC-global ECR/ESR, error
-  recording and injection, the error/overflow interrupt outputs.
-- The QMP query-mpam-cache command (31).
+The MMIO interface is 32-bit only, as IHI 0099 9.1 only requires
+32-bit MMR accesses to be single-copy atomic; the 64-bit MPAMF_IDR is
+read as two 32-bit halves, with its EXT high half at 0x4.
 
-The model implements the architectural register interfaces.  Monitoring
-counters are observable but synthetic: MBWU tracks the configured
-bandwidth control, and CSU occupancy is the cache capacity scaled by the
-CPBM fraction; there is no memory-system performance model.  Cache-MSC
-MBWU follows the linked memory-side bandwidth control when the topology
-has exactly one memory MSC.
+The base type registers no features; the mpam-msc-mem and
+mpam-msc-cache subtypes assemble their feature IDR fields.  The
+power-on state is shared between realize and reset.
 
-The series derives from Jonathan Cameron's RFC:
-	https://patchew.org/QEMU/20230808115713.2613-1-Jonathan.Cameron@huawei.com/
+Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+Tested-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+---
+ hw/arm/mpam.c | 203 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 203 insertions(+)
 
-Tested with:
-- AARCH64 and X86_64 builds (the latter for the QAPI stub);
-- Per-patch compilation;
-- MPAM register qtest, bios-tables-test (aarch64 virt), the migration
-  timer test and no-NUMA boot/ACPI table verification on Linux 7.4-rc1;
-- End-to-end guest run on Linux 7.4-rc1. Resctrl mounting, PARTID
-  narrowing, the L3/L2 cache-portion, memory-bandwidth, priority and
-  capacity controls, and the MBWU/CSU monitors all work, with the
-  emulated MSC state matching what the guest driver programmed.
-
-Changes in v3:
-- Collect Reviewed-by and Tested-by tags.
-- Register the target/arm MPAM registers only when FEAT_MPAM is present.
-- Re-encode the PPTT Cache ID (Drew).
-- Add Cache ID iasl dump result in commit message (Jonathan);
-- Copyright (c) 2023 -> Copyright (c) 2023-2026 (Jonathan).
-- Move the call of mpam_msc_state_init() from the shared parent realize
-  to the more specific ones we have set up the state (Jonathan).
-- Gate mpam_mbw_fraction() on the MBW_PART support and MBW_MAX so that
-  we end up with full bandwidth if neither feature is supported and only
-  take one into account it not (Jonathan).
-- Add a bios-tables-test case (Jonathan).
-- QMP 11.2 -> 12.0, mpam.json rendered after misc-arm.json (Markus)
-- v2: https://lore.kernel.org/all/20261208035813.3983305-1-ruanjinjie@huawei.com/
-
-Changes in v2:
-- Add Reviewed-by.
-- MBWU: add a 1 ms virtual-clock tick so overflow interrupts fire without
-  guest reads (Jonathan).
-- MBWU: 31-bit VALUE and 44/63-bit long-view wrap thresholds, W0C
-  OFLOW_STATUS, OFLOW_INTR_L.
-- Split error-MSI storage from the MSC-global ECR/ESR; add error
-  injection and interrupt wiring.
-- No -numa reuses the normal memory-MSC loop with an implicit node 0
-  (Jonathan).
-- Unify bitmask/constant style and declaration placement; move the
-  instance checker before its first use.
-- Fold review fixes into the patches that introduce the code so no
-  separate cleanup patches (Jonathan).
-- QAPI: keep the schema in Miscellanea, use uint64/uint32/uint16/uint8
-  for the register and identity widths, set Since 11.2, drop the level
-  filter (Markus).
-- Put the QAPI stub in stubs/ so non-ARM targets link (Jonathan).
-- Fix some author issues (Jonathan).
-- Link to v1: https://lore.kernel.org/all/tencent_22E95650AA60C6E59860452C0D61A21F1105@qq.com/
-
-Jinjie Ruan (17):
-  target/arm: Add the MPAM2_EL2 register
-  target/arm: Add MPAMSM_EL1 register
-  tests/qtest: Allow PPTT table differences for MPAM
-  hw/acpi: Build PPTT rev 3 with cache IDs for MPAM cross-references
-  tests/data/acpi: Update PPTT expected tables for revision 3
-  hw/arm/mpam: Implement PARTID narrowing
-  hw/arm/virt: Add the mpam machine property
-  hw/arm/virt: Create memory-side MPAM MSCs
-  hw/arm/virt: Create L2/L3 cache MPAM MSCs
-  tests/data/acpi: Add MPAM expected tables
-  tests/qtest: Add MPAM ACPI table test
-  hw/arm/mpam: Emulate MBWU bandwidth monitoring
-  hw/arm/mpam: Implement CMIN/CASSOC storage
-  hw/arm/mpam: Emulate CSU cache-usage monitoring
-  hw/arm/mpam: Add ECR/ESR as MSC-global registers
-  hw/arm/mpam: Drive the error and overflow interrupt outputs
-  hw/arm/mpam: Record errors and reject invalid configuration writes
-
-Jonathan Cameron (14):
-  target/arm: Add support for MPAM CPU registers
-  hw/arm/mpam: Add MPAM MSC register map
-  hw/arm/mpam: Add MPAM MSC base device
-  hw/arm/mpam: Add mpam-msc-mem memory-side MSC subtype
-  hw/arm/mpam: Add mpam-msc-cache MSC subtype
-  hw/arm/mpam: Handle MPAMCFG_PART_SEL selection
-  hw/arm/mpam: Add per-RIS partition config storage
-  hw/arm/mpam: Implement CPOR cache portion partitioning
-  hw/arm/mpam: Implement MBW bandwidth partitioning
-  hw/arm/mpam: Implement PRI priority partitioning
-  hw/arm/mpam: Implement CCAP capacity partitioning
-  hw/arm/mpam: Add error MSI register storage
-  hw/acpi: Add the MPAM ACPI table
-  qapi: Add MPAM cache introspection schema and stub
-
- docs/system/arm/virt.rst                      |   10 +
- hw/acpi/aml-build.c                           |   30 +-
- hw/arm/Kconfig                                |    4 +
- hw/arm/meson.build                            |    1 +
- hw/arm/mpam-qapi.c                            |   49 +
- hw/arm/mpam.c                                 | 2149 +++++++++++++++++
- hw/arm/virt-acpi-build.c                      |  194 ++
- hw/arm/virt.c                                 |  247 ++
- include/hw/acpi/aml-build.h                   |   10 +
- include/hw/arm/mpam.h                         |   26 +
- include/hw/arm/virt.h                         |    3 +
- qapi/meson.build                              |    1 +
- qapi/mpam.json                                |  107 +
- qapi/qapi-schema.json                         |    1 +
- stubs/meson.build                             |    1 +
- stubs/qmp-arm-mpam.c                          |   12 +
- target/arm/cpu-features.h                     |   34 +
- target/arm/cpu.c                              |   25 +-
- target/arm/cpu.h                              |    8 +
- target/arm/helper.c                           |  164 ++
- tests/data/acpi/aarch64/virt/MPAM.mpam        |  Bin 0 -> 324 bytes
- tests/data/acpi/aarch64/virt/PPTT             |  Bin 96 -> 96 bytes
- .../data/acpi/aarch64/virt/PPTT.acpihmatvirt  |  Bin 176 -> 176 bytes
- tests/data/acpi/aarch64/virt/PPTT.mpam        |  Bin 0 -> 220 bytes
- tests/data/acpi/aarch64/virt/PPTT.topology    |  Bin 516 -> 540 bytes
- tests/data/acpi/loongarch64/virt/PPTT         |  Bin 96 -> 96 bytes
- .../data/acpi/loongarch64/virt/PPTT.topology  |  Bin 196 -> 196 bytes
- tests/qtest/bios-tables-test.c                |   20 +
- tests/qtest/qmp-cmd-test.c                    |    1 +
- 29 files changed, 3086 insertions(+), 11 deletions(-)
- create mode 100644 hw/arm/mpam-qapi.c
- create mode 100644 hw/arm/mpam.c
- create mode 100644 include/hw/arm/mpam.h
- create mode 100644 qapi/mpam.json
- create mode 100644 stubs/qmp-arm-mpam.c
- create mode 100644 tests/data/acpi/aarch64/virt/MPAM.mpam
- create mode 100644 tests/data/acpi/aarch64/virt/PPTT.mpam
-
+diff --git a/hw/arm/mpam.c b/hw/arm/mpam.c
+index fcf492cd8d..06c23de6b1 100644
+--- a/hw/arm/mpam.c
++++ b/hw/arm/mpam.c
+@@ -212,3 +212,206 @@ REG32(MPAMCFG_MBW_PBM0, 0x2000)
+ #define MPAM_CACHE_PART 32
+ /* Implementer 0 is reserved for software; product ID 'Q'. */
+ #define MPAM_IIDR_IMPLEMENTER 0
++
++typedef struct Mpamf {
++    uint64_t idr;
++    uint32_t iidr;
++    uint32_t aidr;
++    uint32_t cpor_idr;
++    uint32_t ccap_idr;
++    uint32_t mbw_idr;
++    uint32_t pri_idr;
++    uint32_t partid_nrw_idr;
++    uint32_t msmon_idr;
++    uint32_t csumon_idr;
++    uint32_t mbwumon_idr;
++    uint32_t err_msi_mpam;
++    uint32_t err_msi_addr_l;
++    uint32_t err_msi_addr_h;
++    uint32_t err_msi_data;
++    uint32_t err_msi_attr;
++    uint32_t cfg_part_sel;
++} Mpamf;
++
++typedef struct MPAMMSCState {
++    SysBusDevice parent_obj;
++
++    Mpamf *mpamf;
++
++    uint8_t ris;
++    uint16_t part_sel; /* Technically per ris, but in same reg */
++    bool internal_part_sel;
++    struct MemoryRegion mr;
++    uint32_t num_partid;
++    uint32_t num_int_partid;
++    uint8_t num_ris;
++} MPAMMSCState;
++
++DECLARE_INSTANCE_CHECKER(MPAMMSCState, MPAM_MSC_DEVICE, TYPE_MPAM_MSC);
++
++static bool mpam_has_csu_mon(Mpamf *mf)
++{
++    return FIELD_EX32(mf->idr, MPAMF_IDR, HAS_MSMON) &&
++           FIELD_EX32(mf->msmon_idr, MPAMF_MSMON_IDR, MSMON_CSU);
++}
++
++static bool mpam_has_mbwu_mon(Mpamf *mf)
++{
++    return FIELD_EX32(mf->idr, MPAMF_IDR, HAS_MSMON) &&
++           FIELD_EX32(mf->msmon_idr, MPAMF_MSMON_IDR, MSMON_MBWU);
++}
++
++static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset, unsigned size)
++{
++    MPAMMSCState *s = MPAM_MSC_DEVICE(opaque);
++    Mpamf *mpamf = &s->mpamf[s->ris];
++
++    switch (offset) {
++    case A_MPAMF_IDR:
++        return mpamf->idr;
++    case A_MPAMF_IDR + 0x04:
++        /* 64-bit MPAMF_IDR (EXT == 1 in this model): the high half. */
++        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, EXT)) {
++            return 0;
++        }
++        return extract64(mpamf->idr, 32, 32);
++    case A_MPAMF_IIDR:
++        return mpamf->iidr;
++    case A_MPAMF_AIDR:
++        return mpamf->aidr;
++    case A_MPAMF_PARTID_NRW_IDR: {
++        return mpamf->partid_nrw_idr;
++    }
++    case A_MPAMF_MSMON_IDR:
++        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_MSMON)) {
++            return 0;
++        }
++        return mpamf->msmon_idr;
++    case A_MPAMF_CSUMON_IDR:
++        if (!mpam_has_csu_mon(mpamf)) {
++            qemu_log_mask(LOG_UNIMP,
++                "MPAM: Unexpected read of CSUMON_IDR with no CSU monitor\n");
++            return 0;
++        }
++        return mpamf->csumon_idr;
++    case A_MPAMF_MBWUMON_IDR:
++        if (!mpam_has_mbwu_mon(mpamf)) {
++            qemu_log_mask(LOG_UNIMP,
++                "MPAM: Unexpected read of MBWUMON_IDR with no MBWU monitor\n");
++            return 0;
++        }
++        return mpamf->mbwumon_idr;
++    default:
++        qemu_log_mask(LOG_UNIMP, "MPAM: Unexpected read of %lx\n", offset);
++        return 0x0;
++    }
++}
++
++static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
++                               unsigned size)
++{
++    switch (offset) {
++    default:
++        qemu_log_mask(LOG_UNIMP,
++                      "MPAM: Write to unexpected register Addr %lx Value=%lx\n",
++                      offset, value);
++    }
++}
++
++/*
++ * IHI 0099 B.d 9.1 only requires 32-bit MMR accesses to be single-copy
++ * atomic.  The interface is therefore 32-bit only: the 64-bit MPAMF_IDR
++ * is read as two halves, with the high half at offset 0x4 present when
++ * MPAMF_IDR.EXT is set.
++ */
++static const MemoryRegionOps mpam_msc_ops = {
++    .read = mpam_msc_read_reg,
++    .write = mpam_msc_write_reg,
++    .endianness = DEVICE_LITTLE_ENDIAN,
++    .valid = {
++        .min_access_size = 4,
++        .max_access_size = 4,
++        .unaligned = false,
++    },
++    .impl = {
++        .min_access_size = 4,
++        .max_access_size = 4,
++    },
++};
++
++/*
++ * Power-on state of the MSC, shared between realize and reset.
++ */
++static void mpam_msc_state_init(MPAMMSCState *s)
++{
++    s->ris = 0;
++    s->part_sel = 0;
++    s->internal_part_sel = false;
++}
++
++static void mpam_msc_reset(DeviceState *dev)
++{
++    MPAMMSCState *s = MPAM_MSC_DEVICE(dev);
++
++    mpam_msc_state_init(s);
++}
++
++static void mpam_msc_realize(DeviceState *dev, Error **errp)
++{
++    MPAMMSCState *s = MPAM_MSC_DEVICE(dev);
++
++    /* IHI 0099: MPAMCFG_PART_SEL.RIS is 4 bits, so at most 16 RIS. */
++    if (s->num_ris < 1 || s->num_ris > MPAM_MSC_MAX_NUM_RIS) {
++        error_setg(errp, "num-ris must be in the range 1..%d",
++                   MPAM_MSC_MAX_NUM_RIS);
++        return;
++    }
++    /* PARTID_MAX is a 16-bit field. */
++    if (s->num_partid < 1 || s->num_partid > 65536) {
++        error_setg(errp, "num-partid must be in the range 1..65536");
++        return;
++    }
++    if (s->num_int_partid == 0) {
++        s->num_int_partid = s->num_partid;
++    }
++    if (s->num_int_partid > 65536) {
++        error_setg(errp, "num-int-partid must be <= 65536");
++        return;
++    }
++    s->mpamf = g_new0(Mpamf, s->num_ris);
++    mpam_msc_state_init(s);
++
++    memory_region_init_io(&s->mr, OBJECT(s), &mpam_msc_ops, s, "mpam_msc",
++                          MPAM_SIZE);
++    sysbus_init_mmio(SYS_BUS_DEVICE(dev), &s->mr);
++}
++
++static const Property mpam_msc_props[] = {
++    DEFINE_PROP_UINT8("num-ris", MPAMMSCState, num_ris, 1),
++    DEFINE_PROP_UINT32("num-partid", MPAMMSCState, num_partid, 1),
++    DEFINE_PROP_UINT32("num-int-partid", MPAMMSCState, num_int_partid, 0),
++};
++
++static void mpam_msc_init(ObjectClass *klass, const void *data)
++{
++    DeviceClass *dc = DEVICE_CLASS(klass);
++
++    device_class_set_props(dc, mpam_msc_props);
++    dc->realize = mpam_msc_realize;
++    /* Board-internal sysbus devices; not creatable from the command line. */
++    dc->user_creatable = false;
++    device_class_set_legacy_reset(dc, mpam_msc_reset);
++}
++
++static const TypeInfo mpam_msc_info = {
++    .name = TYPE_MPAM_MSC,
++    .parent = TYPE_SYS_BUS_DEVICE,
++    .instance_size = sizeof(MPAMMSCState),
++    .class_init = mpam_msc_init
++};
++
++static void mpam_register_types(void)
++{
++    type_register_static(&mpam_msc_info);
++}
++type_init(mpam_register_types);
 -- 
 2.34.1
 
