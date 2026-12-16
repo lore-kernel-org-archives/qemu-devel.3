@@ -1,60 +1,60 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEE8C606A33E
-	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 17:59:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F15C5606A324
+	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 17:59:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gkrEFWN/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VgoFob7T
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdtGY-0001pz-Tu; Wed, 16 Dec 2026 12:58:14 -0500
+	id 1xdtGd-0001sb-AG; Wed, 16 Dec 2026 12:58:19 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xdtGR-0001nO-Ek
+ (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xdtGR-0001nR-FX
  for qemu-devel@nongnu.org; Wed, 16 Dec 2026 12:58:07 -0500
-Received: from tor.source.kernel.org ([172.105.4.254])
+Received: from sea.source.kernel.org ([172.234.252.31])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xdtGO-0007S4-4L
+ (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xdtGO-0007bo-3S
  for qemu-devel@nongnu.org; Wed, 16 Dec 2026 12:58:06 -0500
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 7A8A4637A6;
+ by sea.source.kernel.org (Postfix) with ESMTP id 4793445B5C;
+ Wed, 16 Dec 2026 17:58:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5A5E1F00936;
  Wed, 16 Dec 2026 17:57:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8CA71F00936;
- Wed, 16 Dec 2026 17:57:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797443879;
- bh=slVzEktc5+1gJStmegO6czAhXQbAV7xxJjTD36OF0NQ=;
+ s=k20260515; t=1797443881;
+ bh=zf5ppi2teIHh97kn4uw3WTJifd4Yq00Q4xRpdEtBweI=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=gkrEFWN/G/DRTdSpNPNeXiUxnFCXkFWLssowQoWrKQq+IKHoskGkAGtzfbSFaNrdp
- FRMtYz0RmUoftZ9Hd/1iUqY7uJk7zcbs5xfICQ4cXIKNAst9kVzIvovUJimGZlm3Nw
- b48seFoVaaapPYtPbxDjzPHbR5cQDGrwQvRTxsUZk6mKKz8931RYjS4n2PHxaoxLr8
- Zbxnb6a2dmNCDgoYE0ejWn5qn3RF5VTle/Es5vPCSj8MJR+GeJd7zkSMiDIsdpdQKB
- nfTvdK/X/fO2/FYQylCRb/t0HEpXTqklP/ckhFCBQhkwJ9WpjEV3i+RCD5Mg6ZxsGc
- LM4iR4NuoerUA==
+ b=VgoFob7TRImmXXjPinqU9iFZZzd2Z7jVyJCWT/MdCWohWO6kPt1KHoMGttBiVLpXh
+ DG3ArQPppa0y4MaP5N76Cnia09Gase9IRWAdpYEm7l1ZESocTC/FthG3w5qfpNgbzm
+ 0vdCWLPH4JBQjGeotGpq1J1isgB4nO9n/Lp63kuIijg5V6CTul4y5ZKqI/9A1i91zV
+ 76cW/amogPwWvm8DYpNr5GPJMcdOoQX5dSAz7k0hB9Je+QxD1mLK0xZQL8g1+FXa5d
+ rXixlHkPH3taBSIRZuHGLh1baZNJ42z6K9R94kyKgWVN8vt18hWdhcfrc1xklVodTl
+ qoNACm1Bb3HwQ==
 From: Helge Deller <deller@kernel.org>
 To: qemu-devel@nongnu.org
 Cc: Mr Lalley <mr_lalley@yahoo.com>, Gerd Hoffmann <kraxel@redhat.com>,
  Helge Deller <deller@gmx.de>, Keith Monahan <keith@techtravels.org>,
  Richard Henderson <richard.henderson@linaro.org>
-Subject: [PATCH 6/7] hw/hppa: Add harmony sound card to HP 715 and B160L
- machines
-Date: Wed, 16 Dec 2026 18:57:42 +0100
-Message-ID: <20261216175743.19228-7-deller@kernel.org>
+Subject: [PATCH 7/7] hw/misc: Harmony sound registers now handled by harmony
+ driver
+Date: Wed, 16 Dec 2026 18:57:43 +0100
+Message-ID: <20261216175743.19228-8-deller@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261216175743.19228-1-deller@kernel.org>
 References: <20261216175743.19228-1-deller@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=172.105.4.254; envelope-from=deller@kernel.org;
- helo=tor.source.kernel.org
-X-Spam_score_int: -40
-X-Spam_score: -4.1
-X-Spam_bar: ----
-X-Spam_report: (-4.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.289,
+Received-SPF: pass client-ip=172.234.252.31; envelope-from=deller@kernel.org;
+ helo=sea.source.kernel.org
+X-Spam_score_int: -33
+X-Spam_score: -3.4
+X-Spam_bar: ---
+X-Spam_report: (-3.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.289,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -74,94 +74,45 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Keith Monahan <keith@techtravels.org>
+From: Helge Deller <deller@gmx.de>
 
-Signed-off-by: Keith Monahan <keith@techtravels.org
+No need to handle the LASI AUDIO registers here.
+
 Signed-off-by: Helge Deller <deller@gmx.de>
 ---
- hw/hppa/Kconfig   |  1 +
- hw/hppa/machine.c | 24 ++++++++++++++++++++++++
- 2 files changed, 25 insertions(+)
+ hw/misc/lasi.c | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
 
-diff --git a/hw/hppa/Kconfig b/hw/hppa/Kconfig
-index 9ede4d1140..d00d7ca040 100644
---- a/hw/hppa/Kconfig
-+++ b/hw/hppa/Kconfig
-@@ -19,3 +19,4 @@ config HPPA_B160L
-     select LSI_SCSI_PCI
-     select PARALLEL
-     select ARTIST
-+    select HARMONY
-diff --git a/hw/hppa/machine.c b/hw/hppa/machine.c
-index 776665f85a..c560ab989c 100644
---- a/hw/hppa/machine.c
-+++ b/hw/hppa/machine.c
-@@ -32,6 +32,7 @@
- #include "hw/misc/lasi.h"
- #include "hw/scsi/ncr53c710.h"
- #include "hw/scsi/lasi_ncr710.h"
-+#include "hw/audio/harmony.h"
- #include "hppa_hardware.h"
- #include "qemu/units.h"
- #include "qapi/error.h"
-@@ -278,6 +279,21 @@ static LasiState *lasi_init(void)
-     return LASI_CHIP(dev);
- }
+diff --git a/hw/misc/lasi.c b/hw/misc/lasi.c
+index 76029804e1..d4ef832af1 100644
+--- a/hw/misc/lasi.c
++++ b/hw/misc/lasi.c
+@@ -86,13 +86,7 @@ static MemTxResult lasi_chip_read_with_attrs(void *opaque, hwaddr addr,
+         val = s->iar;
+         break;
  
-+/* Harmony audio, inside the LASI register block at LASI + 0x4000 */
-+static void harmony_create(MachineState *machine, hwaddr addr, qemu_irq irq)
-+{
-+    DeviceState *dev = qdev_new(TYPE_HARMONY);
-+
-+    if (machine->audiodev) {
-+        qdev_prop_set_string(dev, "audiodev", machine->audiodev);
-+    }
-+    sysbus_realize_and_unref(SYS_BUS_DEVICE(dev), &error_fatal);
-+    sysbus_connect_irq(SYS_BUS_DEVICE(dev), 0, irq);
-+    memory_region_add_subregion_overlap(get_system_memory(), addr,
-+                                        sysbus_mmio_get_region(
-+                                            SYS_BUS_DEVICE(dev), 0), 1);
-+}
-+
- static DinoState *dino_init(MemoryRegion *addr_space)
- {
-     DeviceState *dev;
-@@ -709,6 +725,9 @@ static void machine_HP_715_init(MachineState *machine)
-                                     sysbus_mmio_get_region(SYS_BUS_DEVICE(dev), 0));
-     }
- 
-+    harmony_create(machine, translate(NULL, LASI_HPA_715 + LASI_AUDIO),
-+                   qdev_get_gpio_in(lasi_dev, LASI_IRQ_AUDIO_HPA));
-+
-     /* Add NICs, graphics & load firmware */
-     machine_HP_common_init_tail(machine, NULL, translate, false);
- }
-@@ -789,6 +808,9 @@ static void machine_HP_B160L_init(MachineState *machine)
-         lsi53c8xx_handle_legacy_cmdline(dev);
-     }
- 
-+    harmony_create(machine, translate(NULL, LASI_HPA + LASI_AUDIO),
-+                   qdev_get_gpio_in(lasi_dev, LASI_IRQ_AUDIO_HPA));
-+
-     /* Add NICs, graphics & load firmware */
-     machine_HP_common_init_tail(machine, pci_bus, translate, false);
- }
-@@ -1046,6 +1068,7 @@ static void HP_B160L_machine_init_class_init(ObjectClass *oc, const void *data)
-     mc->init = machine_HP_B160L_init;
-     mc->is_default = true;
-     mc->default_ram_size = 512 * MiB;
-+    machine_add_audiodev_property(mc);
- }
- 
- static void HP_C3700_machine_init_class_init(ObjectClass *oc, const void *data)
-@@ -1111,6 +1134,7 @@ static void HP_715_machine_init_class_init(ObjectClass *oc, const void *data)
-     mc->default_cpu_type = TYPE_HPPA_CPU_PA_7300LC;
-     mc->valid_cpu_types = valid_cpu_types;
-     mc->init = machine_HP_715_init;
-+    machine_add_audiodev_property(mc);
-     /* can only support up to max. 8 CPUs due inventory major numbers */
-     mc->max_cpus = MIN_CONST(HPPA_MAX_CPUS, 8);
-     mc->default_ram_size = 256 * MiB;
+-    case LASI_AUDIO ... LASI_AUDIO + 0xFF:
+-        /*
+-         * Harmony audio not yet emulated.  DIAG (0x3c) reports a running
+-         * sample clock, which HP-UX 9 checks before using the beeper.
+-         */
+-        val = (addr == LASI_AUDIO + 0x3c);
+-        break;
++    case LASI_AUDIO:    /* handled by harmony audio driver */
+     case LASI_LPT:
+     case LASI_UART:
+     case LASI_LAN:
+@@ -164,8 +158,8 @@ static MemTxResult lasi_chip_write_with_attrs(void *opaque, hwaddr addr,
+     case LASI_LPT:
+         /* XXX: reset parallel port */
+         break;
+-    case LASI_AUDIO ... LASI_AUDIO + 0xFF:
+-        /* XXX: Harmony audio is not emulated */
++    case LASI_AUDIO:
++        /* handled by harmony audio driver */
+         break;
+     case LASI_UART:
+         /* XXX: reset serial port */
 -- 
 2.54.0
 
