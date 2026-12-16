@@ -1,52 +1,52 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03A7E606A31D
-	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 15:44:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78D57606A336
+	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 15:44:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YPK9JTVZ
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gGdG9Zmc
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdrAQ-0006gm-Ku; Wed, 16 Dec 2026 10:43:46 -0500
+	id 1xdrAL-0006QB-NW; Wed, 16 Dec 2026 10:43:41 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xdrAC-0005eg-KO
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 10:43:32 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ id 1xdrA0-0005EC-Jf
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 10:43:20 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xdrAA-0004VI-Jk
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 10:43:32 -0500
+ id 1xdr9y-0003d0-U1
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 10:43:20 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797435809;
+ s=mimecast20190719; t=1797435798;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=q+C3x7xxgk8Z/H4Rje5MVybqmUzcIJoBwNiF/kLEN6Y=;
- b=YPK9JTVZ1f7+ErklaYSHxVa5z3W/WpIJtte5++rwXaRcHvLh16OQV7qq+gvLDc+v4owne0
- ZsXP7wOrJpqRFHkigLqUqRni98BGSfKnh3bZyfVqfQH1F+HR+oKe0tlUME8xzgDKVpcdpG
- CQ1LjNrM6TDZZSVmtqFkY9Qt8fJ7y9g=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ bh=Gf/3hNNjLLmflFX4Ew+W8HzJM58CXENFV/CELyzX3do=;
+ b=gGdG9Zmc/VXbXggw581vcEZd9IjF7oj4MVFUub0nxZZldmUbHGZVkIl+gBlKxwVbY2gZCl
+ 7ra5x3SXYaMpXY6ITX2x7DT5yHbLmR/kMJbYDTLFH8gm/pSWQsU1yK/rlJ7iGUZLtYR0yt
+ wRTm6y/EQzlUb7/hpv0qMMC0kYXB1ww=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-643-kLWqXPbINLKpHDALFN4jiw-1; Wed,
- 16 Dec 2026 15:43:25 +0000
-X-MC-Unique: kLWqXPbINLKpHDALFN4jiw-1
-X-Mimecast-MFC-AGG-ID: kLWqXPbINLKpHDALFN4jiw_1797435804
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-488-aOQP-_i1Pjm4UOPc0M321Q-1; Wed,
+ 16 Dec 2026 15:43:12 +0000
+X-MC-Unique: aOQP-_i1Pjm4UOPc0M321Q-1
+X-Mimecast-MFC-AGG-ID: aOQP-_i1Pjm4UOPc0M321Q_1797435789
 Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com
  (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 5306F1956089; Wed, 16 Dec 2026 15:43:24 +0000 (UTC)
+ by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 9427B1800367; Wed, 16 Dec 2026 15:43:09 +0000 (UTC)
 Received: from berrange.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com
  [10.4.224.30])
  by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id D752B1956086; Wed, 16 Dec 2026 15:43:22 +0000 (UTC)
+ id 245991956086; Wed, 16 Dec 2026 15:43:07 +0000 (UTC)
 From: =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>
 To: qemu-devel@nongnu.org
 Cc: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
@@ -54,10 +54,10 @@ Cc: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
  Yonggang Luo <luoyonggang@gmail.com>,
  =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>
-Subject: [PATCH v3 17/49] hw/ppc: convert machines to use AliasedClass
- interface
-Date: Wed, 16 Dec 2026 15:42:17 +0000
-Message-ID: <20261216154249.1633998-18-berrange@redhat.com>
+Subject: [PATCH v3 09/49] system: resolve multiple aliases when creating
+ machines
+Date: Wed, 16 Dec 2026 15:42:09 +0000
+Message-ID: <20261216154249.1633998-10-berrange@redhat.com>
 In-Reply-To: <20261216154249.1633998-1-berrange@redhat.com>
 References: <20261216154249.1633998-1-berrange@redhat.com>
 X-Archived-By: <archiver.kernel.org>
@@ -65,16 +65,15 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=berrange@redhat.com;
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=berrange@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -7
-X-Spam_score: -0.8
-X-Spam_bar: /
-X-Spam_report: (-0.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.289,
+X-Spam_score_int: -40
+X-Spam_score: -4.1
+X-Spam_bar: ----
+X-Spam_report: (-4.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.289,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -93,81 +92,76 @@ X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Stop setting 'alias' in the MachineClass and instead set
-'aliases' in the AliasedClass.
+Use aliased_class_resolve() to lookup a machine class when
+no primary QOM type or MachineClass alias matches.
 
 Reviewed-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
 Signed-off-by: Daniel P. Berrangé <berrange@redhat.com>
 ---
- hw/ppc/pnv.c   |  7 ++++++-
- hw/ppc/spapr.c | 14 ++++++++++++--
- 2 files changed, 18 insertions(+), 3 deletions(-)
+ system/vl.c | 24 ++++++++++++++----------
+ 1 file changed, 14 insertions(+), 10 deletions(-)
 
-diff --git a/hw/ppc/pnv.c b/hw/ppc/pnv.c
-index f9478545ff9..a93d2953604 100644
---- a/hw/ppc/pnv.c
-+++ b/hw/ppc/pnv.c
-@@ -62,6 +62,7 @@
- #include "hw/char/serial-isa.h"
- #include "hw/rtc/mc146818rtc.h"
- #include "exec/cpu-common.h"
-+#include "qom/object_interfaces.h"
+diff --git a/system/vl.c b/system/vl.c
+index 7624de9cfdc..e42d8ef28bf 100644
+--- a/system/vl.c
++++ b/system/vl.c
+@@ -843,19 +843,22 @@ static bool usb_parse(const char *cmdline, Error **errp)
+ /***********************************************************/
+ /* machine registration */
  
- #include <libfdt.h>
+-static MachineClass *find_machine(const char *name, GSList *machines)
++static ObjectClass *find_machine(const char *name, GSList *machines,
++                                 Error **errp)
+ {
+     GSList *el;
++    g_autofree char *typename = NULL;
  
-@@ -3472,6 +3473,10 @@ static void pnv_machine_power11_class_init(ObjectClass *oc, const void *data)
-     PnvMachineClass *pmc = PNV_MACHINE_CLASS(oc);
-     XiveFabricClass *xfc = XIVE_FABRIC_CLASS(oc);
-     static const char compat[] = "qemu,powernv11\0ibm,powernv";
-+    AliasedClass *alc = ALIASED_CLASS(oc);
-+    static const char *const aliases[] = {
-+        MACHINE_TYPE_NAME("powernv"), NULL
-+    };
+     for (el = machines; el; el = el->next) {
+         MachineClass *mc = el->data;
  
-     static GlobalProperty phb_compat[] = {
-         { TYPE_PNV_PHB, "version", "5" },
-@@ -3493,7 +3498,7 @@ static void pnv_machine_power11_class_init(ObjectClass *oc, const void *data)
-     mc->desc = "IBM PowerNV (Non-Virtualized) Power11";
-     mc->default_cpu_type = POWERPC_CPU_TYPE_NAME("power11_v2.0");
+         if (!strcmp(mc->name, name) || !g_strcmp0(mc->alias, name)) {
+-            return mc;
++            return OBJECT_CLASS(mc);
+         }
+     }
  
--    mc->alias = "powernv";
-+    alc->aliases = aliases;
+-    return NULL;
++    typename = g_strdup_printf("%s" TYPE_MACHINE_SUFFIX, name);
++    return aliased_class_resolve(TYPE_MACHINE, typename, errp);
+ }
  
-     object_class_property_add_bool(oc, "big-core",
-                                    pnv_machine_get_big_core,
-diff --git a/hw/ppc/spapr.c b/hw/ppc/spapr.c
-index 8816f607a8f..aa14322222c 100644
---- a/hw/ppc/spapr.c
-+++ b/hw/ppc/spapr.c
-@@ -92,6 +92,7 @@
- #include "hw/ppc/spapr_tpm_proxy.h"
- #include "hw/ppc/spapr_nvdimm.h"
- #include "hw/ppc/spapr_numa.h"
-+#include "qom/object_interfaces.h"
+ static MachineClass *find_default_machine(GSList *machines)
+@@ -1572,11 +1575,14 @@ static void machine_help_func(const QDict *qdict)
  
- #include <libfdt.h>
+     machines = object_class_get_list(TYPE_MACHINE, false);
+     if (type) {
+-        ObjectClass *machine_class = OBJECT_CLASS(find_machine(type, machines));
+-        if (machine_class) {
+-            type_print_class_properties(object_class_get_name(machine_class));
++        Error *local_err = NULL;
++        ObjectClass *machine_class = find_machine(type, machines, &local_err);
++        if (local_err) {
++            error_report_err(local_err);
+             return;
+         }
++        type_print_class_properties(object_class_get_name(machine_class));
++        return;
+     }
  
-@@ -4752,9 +4753,18 @@ static const TypeInfo spapr_machine_info = {
-     }                                                                \
-     type_init(MACHINE_VER_SYM(register, spapr, __VA_ARGS__))
+     printf("Supported machines are:\n");
+@@ -1696,10 +1702,8 @@ static MachineClass *select_machine(QDict *qdict, Error **errp)
+     MachineClass *machine_class = NULL;
  
--#define DEFINE_SPAPR_MACHINE_AS_LATEST(major, minor) \
-+#define DEFINE_SPAPR_MACHINE_ALIASES_LATEST(...) \
-+    AliasedClass *alc = ALIASED_CLASS(oc); \
-+    static const char *const MACHINE_VER_SYM(aliases, virt, __VA_ARGS__)[] = \
-+    { \
-+        MACHINE_TYPE_NAME("pseries"), \
-+        NULL, \
-+    }; \
-+    alc->aliases = MACHINE_VER_SYM(aliases, virt, __VA_ARGS__)
-+
-+#define DEFINE_SPAPR_MACHINE_AS_LATEST(major, minor)    \
-     DEFINE_SPAPR_MACHINE_IMPL({ \
--            mc->alias = "pseries"; \
-+            DEFINE_SPAPR_MACHINE_ALIASES_LATEST(major, minor);   \
-             mc->is_default = true; \
-         }, major, minor)
- #define DEFINE_SPAPR_MACHINE(major, minor) \
+     if (machine_type) {
+-        machine_class = find_machine(machine_type, machines);
+-        if (!machine_class) {
+-            error_setg(errp, "unsupported machine type: \"%s\"", machine_type);
+-        }
++        machine_class = MACHINE_CLASS(
++            find_machine(machine_type, machines, errp));
+         qdict_del(qdict, "type");
+     } else {
+         machine_class = find_default_machine(machines);
 -- 
 2.56.1
 
