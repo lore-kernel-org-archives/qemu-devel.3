@@ -1,103 +1,103 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C581A606A326
-	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 18:54:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DF1A606A33A
+	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 18:57:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HSA7OQnP;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JSx8robB
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=k+zvUhNn;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OlHigFGy
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdu7s-0000j6-Rt; Wed, 16 Dec 2026 13:53:21 -0500
+	id 1xduC0-00025O-5b; Wed, 16 Dec 2026 13:57:36 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
- id 1xdu7q-0000ij-5a
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 13:53:18 -0500
+ (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
+ id 1xduBy-00024s-Or
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 13:57:34 -0500
 Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pierrick.bouvier@oss.qualcomm.com>)
- id 1xdu7m-0007Vh-AE
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 13:53:17 -0500
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+ (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
+ id 1xduBx-0000PC-7c
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 13:57:34 -0500
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BGFp7Hl3946946
- for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 18:53:11 GMT
+ 6BGH51vC450640
+ for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 18:57:31 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- e4zJT0CtOHtIcXjx8I5NTDz1a/xNimUU9Nf9MCUdm/U=; b=HSA7OQnPGwiGJV19
- KdDC3pqwdebr5dkb3GGzoGM3AviAdBTtZ5dnyN+hStjwNhjjyMqBg41ahZ0F1Gu8
- NT55sVdbUhAmwRiJmYEoK5cip9bgD8P+tLSmNkpTsG0InBwKKWH8lXvwUJrZgeqY
- BYmG7uQbpi4D1K4wW8QOi97cXg9WlXZbr3CzrjXiNmNoRnFCjJaMUnOzhEuYgx4l
- o15A+AL3mESDKmfwUq9oy88RoZuKBK5YDFzr9sKnVkmYxPdKLskaT+wsO01ZWLx3
- G7t+5QhXL03oI0EBAr5Cs6UnzK9GzczoWqMjpuH16Jtqb23cCshy7CLqqD4hdcdv
- qxaF9w==
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com
- [74.125.82.200])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkq9aapdm-1
+ up4vPhW0Q3A2sW7nOD3byDTSFkOsI4DCeZnMsEnnOpU=; b=k+zvUhNnUsFeFCt4
+ KcZQPXR3LLhHEfCRh01wrQQgE/nvej73K5QfvmrbD2IM0Ozl6B0GXAmGg43Ucqao
+ C/u8FWfp4xFF10XfEIsWrBP2qtSfZdwPy4UK+/iXuIaosOwsgcOKz1O202MVGmD1
+ ++ykyNxyJcAFNNrCuDaEUgmdmqs7nm0uiTQNoDXw0T4Hcdb5eiLb5FR0OcPw3BcZ
+ BTi0s30m1qE8G6sb2P2akflxTpa3AxHgtmPf44X/LBo/BuQ34/f3DnvXGxlMz1ke
+ gMxdYMxCADe3I8Oe5dQvulfv0O9Vl8KeQxLlkrjpjUg4lmWE58EK0/OYtfZEsr8M
+ k2xOpQ==
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com
+ [209.85.160.198])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkxqxggyd-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 18:53:11 +0000 (GMT)
-Received: by mail-dy1-f200.google.com with SMTP id
- 5a478bee46e88-33713e5e6daso3120099eec.0
- for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 10:53:11 -0800 (PST)
+ for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 18:57:31 +0000 (GMT)
+Received: by mail-qt1-f198.google.com with SMTP id
+ d75a77b69052e-5602505b32aso22926021cf.3
+ for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 10:57:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797447191; x=1798051991; darn=nongnu.org;
+ d=oss.qualcomm.com; s=google; t=1797447450; x=1798052250; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=e4zJT0CtOHtIcXjx8I5NTDz1a/xNimUU9Nf9MCUdm/U=;
- b=JSx8robBJ+VQhA9pExdXoj88xt1YOnqflMnRX4Avv+1GjI2mQ30wPKH4PTQGDip3Rv
- sapHTCTRVpvCIOXWn/cIgFzGBPeDXNOXgsYyhlUx5W90FqAJd9SyypqRy27v3QdQRxjF
- NpZN1Lxd4U6OPPNMsb7m3yhqByX5VJ8RPNqpbtFe5rBJNtfwZc0VRzRG0tT3yAX8auuY
- mlvsIhrhaO8Bo7cLBAneGVadQ+Ba02CpkyyJWKjnwhLJIMFS8xPabA3QcvFYv3koYF0D
- DnjtttALuVzyD4BXRW2fVRUXAjW/DZqo8WELjUXS9ZVjWCnddEUi6wKgeQwHVT5TtqF1
- GESA==
+ bh=up4vPhW0Q3A2sW7nOD3byDTSFkOsI4DCeZnMsEnnOpU=;
+ b=OlHigFGync3nUaSIMYT1vH69B6+UPOgpC9D0JbDo4JFoCC2GsuHgbaYR7OJSpXu34p
+ SJumJFFTeI0Ud8l46MqPvJqcgPJm2UcvXh5186Lsyk6b8TX7X2c7y6fjkvpOVZWTz2JL
+ Fva4k5eEpXh5wvvUH3s2gnh+lpR1e3XhpieG3qlsIiD6G9SqU4sLfPbwJmHuNhX/SY/8
+ ViJqbPkqtlPy7LV+Jrvy9jjBPD9zqVelEAUjJiepsx8dbmFJhA5XzTM3HRhD5mlcwez3
+ HEKm7tdBHezuFfH/93hBykoP6+J+hdul20t7YPBl2eg5jBhbBXgiZu5IzFzj11/qylW8
+ wywA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797447191; x=1798051991;
+ d=1e100.net; s=20260707; t=1797447450; x=1798052250;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=e4zJT0CtOHtIcXjx8I5NTDz1a/xNimUU9Nf9MCUdm/U=;
- b=PxSJTFhwkOMtQ9bnVjFaZtYBHZhexumczE6DJHduKtVNpNNiawUVhPF5ubFl5+Cv6o
- DCATgOmudwrGTINJtbPAd1iOSUhipouH4i0KZTwL258otsg7WfBeUYY63irt7YAWvGBx
- 9bwHnT2anMJFKIv2eQcyRqqqIkyuzis8Ulk5DGqQyrqu4OIJ6whpmjD5Cmb/nUBbcI6O
- rqvFjet1lV/Nb0wT2iNZfxqck+gebEubfSOLD5klADIxjsdeUsz7wcZ7E7dBKQiX+JiO
- 2RzcpSREuq0SGzvTv26xyUSDrIafxByJsgW7XR4LKROaK/Cle+DM0Sz9F20nq8t7ktLb
- OJow==
+ bh=up4vPhW0Q3A2sW7nOD3byDTSFkOsI4DCeZnMsEnnOpU=;
+ b=WDUQxxHAzx82lnNZH3ShX7vLdkBglyQCnd/gH/SIp+Ij8Wql3JkvA4AxXGXBedBZFW
+ L6QXeFoTxCDYoNsZ69T5a9GEe/djB8njIrUQvnf6IGQXqZ0oo6c/cJrsyD5Ud61HKsss
+ ZbfAgYk7To2598EjBFnnf/ZruKKzeuhJVFjYwD9Rocc0duIdu4XpvlIbwWCR/fUx+yJs
+ yXoRo76KVqKV7SRlj3RFkBLmTeWBHe5nyxSxxrYG/J67c1k7bU07teMh5Jcw4fPt6i28
+ krFsC141kcbMOkjbMCVY2FRJ1IMP03VulxD3KC/qZOlev70G0hbn+k1Q28lczXgvzkeT
+ Nfrw==
 X-Forwarded-Encrypted: i=1;
- AL+hErEPa/zC+3JW7kYA6/BKO2VTM6tyUBb8BoafjWcdSMrLoxlvbbUSqJOLrSXvbwASlzN7PStc5dLqy0wm@nongnu.org
-X-Gm-Message-State: AB4q+uEafJ7EulfLkaK7VPbKewUysuzwD+hiqiU82xLFmbe0xYqtBvjB
- 2tbuFg5CQgDhXJuW77rh7+WCYINrux7/cJ1N7FlGW4ezVN3f7l/F2MPz+HrymVcRsE4YWexhy9T
- K7mMndgL7mjdmMCDE2areGlB2akz7oARbqXjO/UDPsaijaPjYj9x4BL0ezg==
-X-Gm-Gg: AZFdTZcrZz16Eg+Jyfg+Od3NqlNUBoPKXCYl4zdnDf1bg2T47hjvD9M7Gq9FojqzrTr
- cN4vHWW8e/pTnkoEIOvSZLZ8SJ1KEu+mRNQ1DtEoucSXeUoDZqiZqhjsaC1Emsx1vf5fPXp9ag6
- xgTQqCuKzfTGPXtOZp4Qn/p68NH45x6pO9i9Df8Hlr5F9leU/F6oZZbOswJO+3Y/KH3bVfxFj8m
- kv2OsjAidH7uKeOQR3BBut1HgIzr3OaPTJthpzEbzYTn+9ExRl8PXC/uZl5dukGqfkzOyX4rRx6
- Yla+f+RELU84i46T+SWN+5SXTTlXNUvVQwSULCBo+mwy/xKuHPAt7N9enZZaJ7/Xf7bh6RZAKO7
- 8SPCaqgxZtT/PT7R4w3h8teJ1nicBKLyoxHgZeridvtpN6TAHJti/nftCQZrPGg2DxR3ZsB8kf5
- dEGIYHYcmXawfOy/JEG8GGZjx2uwhWvwoMj3CclYJmqoRka+KwnrjJNQ==
-X-Received: by 2002:a05:7301:1f10:b0:386:a193:9afa with SMTP id
- 5a478bee46e88-38a53f8efebmr5011741eec.11.1797447190843; 
- Wed, 16 Dec 2026 10:53:10 -0800 (PST)
-X-Received: by 2002:a05:7301:1f10:b0:386:a193:9afa with SMTP id
- 5a478bee46e88-38a53f8efebmr5011698eec.11.1797447190212; 
- Wed, 16 Dec 2026 10:53:10 -0800 (PST)
-Received: from [192.168.1.199] (192-80-163-190.dyn.novuscom.net.
- [192.80.163.190]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a41a3cf81sm13368130eec.20.2026.12.16.10.53.09
+ AL+hErEVgbA8RzUZl8XZ5tzfH00m3o1AWJUgdkP1zQzhpUQlGS8HyIz45WtLAKlOETCWyqDYCUMzoPL3nr0K@nongnu.org
+X-Gm-Message-State: AB4q+uHWxapU6/qMsz0NfuQa0HUygtgtC/HUsYlYXOYk5XJv/JK0C4nv
+ GcYOwo2MTBqM95bl0bsWsybzh5xeIeNYARebsyz6qsWcLfdtAyoLq3So53N5iiyFar48Puv4n/h
+ KohbSmML+3IBxR19Id4kbFxftVjGbp0roICOZgA1WNHL0groxe1e6Akmrdg==
+X-Gm-Gg: AZFdTZdKH5w7GinF3eGB7gxuMqG+33GY2dfnhlEbN4RDEvtM21sZy5AmBUp1MkrQ1qf
+ msKl8BZOMNDi9yumjXWKQdTihG4cunqh2Wuvf4xGrCHEE2W1n1il18kfU/TgA5pt8QmxeFBT+4X
+ vs2mbNBRlKcrA1X7MBPdkK7Na95Nf0cVrhAczK2jPjhh+deiOdZPUuQ0QNjfreILFD65kJLfgUZ
+ SlRVAlheFijhk0IPDMOLDAFw5DCz+7tPaJn0zlfUgh1PZuGEGSBzsBumzzCDA6JDACY3eZqM157
+ Gphl2QdKU5GQYDvdsAD9owMLm4BBNtoJMnwAx6OAYcgPefUaMZMbJdPE3cn95vAshd6IaWEYB1K
+ YDUwCWERxoU/DIzokb2eUUsspVuEPjhvgTsOJeuUOdKR17hCsPPcY+7vBdpZbAMNAhzsYLk0juJ
+ AeQ5XZ5g==
+X-Received: by 2002:ac8:5fce:0:b0:560:48fb:1a04 with SMTP id
+ d75a77b69052e-56048fba97dmr17948321cf.1.1797447450130; 
+ Wed, 16 Dec 2026 10:57:30 -0800 (PST)
+X-Received: by 2002:ac8:5fce:0:b0:560:48fb:1a04 with SMTP id
+ d75a77b69052e-56048fba97dmr17947741cf.1.1797447449476; 
+ Wed, 16 Dec 2026 10:57:29 -0800 (PST)
+Received: from [10.111.129.99] ([212.136.9.21])
+ by smtp.gmail.com with ESMTPSA id
+ a640c23a62f3a-c5670eb1b43sm105117066b.41.2026.12.16.10.57.27
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 16 Dec 2026 10:53:09 -0800 (PST)
-Message-ID: <c9ea864a-66f3-4053-b5e7-5c0ea4ffba17@oss.qualcomm.com>
-Date: Wed, 16 Dec 2026 10:53:08 -0800
+ Wed, 16 Dec 2026 10:57:28 -0800 (PST)
+Message-ID: <90ce62f0-f1a7-45cc-a37f-a757fb8310dd@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 19:57:26 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 15/15] hw/dma/soc_dma: use own AddressSpace for DMA
-To: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- qemu-devel@nongnu.org
+Subject: Re: [PATCH 01/15] hw/dma/k230_gsdma: use own AddressSpace for DMA
+To: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ qemu-devel@nongnu.org, Tao Ding <dingtao0430@163.com>
 Cc: Peter Maydell <peter.maydell@linaro.org>,
  Chao Liu <chao.liu@processmission.com>,
  Richard Henderson <richard.henderson@linaro.org>,
@@ -105,43 +105,41 @@ Cc: Peter Maydell <peter.maydell@linaro.org>,
  Paolo Bonzini <pbonzini@redhat.com>,
  "Edgar E. Iglesias" <edgar.iglesias@gmail.com>
 References: <20261208225801.1458801-1-pierrick.bouvier@oss.qualcomm.com>
- <20261208225801.1458801-16-pierrick.bouvier@oss.qualcomm.com>
- <fd51bfb3-d79a-4db6-b7c1-7afcfc1b47c4@oss.qualcomm.com>
-From: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+ <20261208225801.1458801-2-pierrick.bouvier@oss.qualcomm.com>
+From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
 Content-Language: en-US
-In-Reply-To: <fd51bfb3-d79a-4db6-b7c1-7afcfc1b47c4@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
+In-Reply-To: <20261208225801.1458801-2-pierrick.bouvier@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=CIi/zhrD c=1 sm=1 tr=0 ts=6b22de17 cx=c_pps
- a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=9852oil1ID9t5xBSyQ/BEA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=EUspDBNiAAAA:8 a=fMnOV39zhQb9qIPuLsIA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=6Ab_bkdmUrQuMsNx7PHu:22
-X-Proofpoint-ORIG-GUID: OhnVrmJHqstdufafdIKuRpTKRtIyUnoq
-X-Proofpoint-GUID: OhnVrmJHqstdufafdIKuRpTKRtIyUnoq
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA3NSBTYWx0ZWRfX0+kMrkF/l6YI
- 1h805WEtPjX0ZXm/uPv2SSSUQtlmpJgOTGkhB0bKbRK9hOnCWzo3pQOmSMgjCBM69SQS5ZUhlvd
- 4oN+UWNu1U11Y7cpICpP8ckpxvlRvq4=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA3NSBTYWx0ZWRfX6weJcvAmknvI
- GWn/OeJWQDqnm83aVopX7Lu0PmpurOxbJtDlqGBoXc7l0OeW37TjPBsrYGuIpHDVQEcem8LPRni
- xCKqId4ZCG0Dq9dlPjSzJTQqcHvACGnUf829xs3269EUdI1cqRCebvfSGfqNDa+2I5jOhmMXajH
- YLjVvzgzwhQU2L2J6895axr7umU54BPLJriWdsBS2j3S9+nbgLk1lg0ovrVQcd2eW22iUFnXM6D
- cAakudGHBNh3CTKX9nSXMr9b724qfVNvU8d5sUXj1IMcNK/5aSTMQ7KnMGRQUt3mEoHs+A9vIA3
- uh48F0JQaeshxs1Abdmw41FU7zpKCOfgwySr25O8aq1hsQqWqc19e2qBUAbVvEtX3x/kOMqJ/Hc
- 8I/DQex+5inKVo3GMMptyTvxF/jZyiM9aCmShI+va0SyDz1D63svHLd00SbZ8HPnIesfaNlFWRy
- dpoLqDaJB4xamvgIKAQ==
+X-Proofpoint-GUID: rY2b7SqbqJIK1CUEQXmU-h-GkPR6a6Ln
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA3NSBTYWx0ZWRfX7KRg0PSLur9w
+ OkFkTBnVbHJRX9/SUkdF4ISNKV9BK427imdBKKhFBKFEyhluyU2Oq/tkTAiCJezsOxLwW3/SWHP
+ HEWAS3lBCPHPFnqpjP4UjCyfajIgvxk=
+X-Authority-Analysis: v=2.4 cv=dIszC+Zb c=1 sm=1 tr=0 ts=6b22df1b cx=c_pps
+ a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=/bviTfK1dmy+WGcHzWQ0gg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=EUspDBNiAAAA:8 a=01193kRFx1eoXNbw16kA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=dawVfQjAaf238kedN5IG:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA3NSBTYWx0ZWRfXzZ8jkLNuPHpp
+ yfkUPMd3023F0JpUYV7ubxTMqT+zWrvdovAxXbkuIZeIfnV3c+wSNGmlrGnstjnHJBjrcwWbK/r
+ Wr2UAtKeWOF9wHc/WfwLGFUPGAvee9dup8Y7T//gdAWWPR0yi2EYD/lyFh4a7F6oJ+3+Vs5PqQ6
+ Z2wu4uUS4uxab6QhVj7+z3tBMVSFByQANMX1v3H9UXNHUGhPZBzERxoaLbcvc/hMqNRiraojI2x
+ 5+zgCIyB6UlaNlPKgLI+pDAD8Nt4e2Cp2xvS9fjrdbHR+egC5qImerk4XpchtmBWwND9TjJR2Pp
+ krVqH9qehkS2bC6A3jNCJkphMcwS3D3+Wc52+zq+kUqZ0iCGwId1MxaYCLIiJG2d+3nXbBVv4Aq
+ sgdctm44gdUUwiOAgx6/WVMWIiMoHtbL/juaMEuYFIBoZE97fPeSojyB8XFOMdH5cpwev1IN3gQ
+ lpzK+1X9sPMqTaWRlmA==
+X-Proofpoint-ORIG-GUID: rY2b7SqbqJIK1CUEQXmU-h-GkPR6a6Ln
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_04,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 lowpriorityscore=0 clxscore=1015 bulkscore=0 phishscore=0
- suspectscore=0 malwarescore=0 adultscore=0 spamscore=0 impostorscore=0
+ spamscore=0 suspectscore=0 impostorscore=0 priorityscore=1501 malwarescore=0
+ clxscore=1015 bulkscore=0 lowpriorityscore=0 phishscore=0 adultscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160075
 Received-SPF: pass client-ip=205.220.168.131;
- envelope-from=pierrick.bouvier@oss.qualcomm.com;
- helo=mx0a-0031df01.pphosted.com
+ envelope-from=philmd@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
@@ -168,70 +166,17 @@ X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/16/2026 10:36 AM, Philippe Mathieu-Daudé wrote:
-> On 2026-12-08 23:58, Pierrick Bouvier wrote:
->> Replace global address_space_memory with a private address space,
->> created from memory region passed in parameter, from omap_dma, which
->> originally comes from hw/arm/omap1.c.
->>
->> Since none of the devices involved are qdev (no realize/unrealize step),
->> we never free this address space since there is no deinit step
->> implemented.
->>
->> Signed-off-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
->> ---
->>   hw/dma/omap_dma.c        |  9 +++++----
->>   hw/dma/soc_dma.c         | 14 ++++++++------
->>   include/hw/dma/soc_dma.h |  4 +++-
->>   3 files changed, 16 insertions(+), 11 deletions(-)
->>
->> diff --git a/hw/dma/omap_dma.c b/hw/dma/omap_dma.c
->> index 16575e73b78..8d82b3085c5 100644
->> --- a/hw/dma/omap_dma.c
->> +++ b/hw/dma/omap_dma.c
->> @@ -23,7 +23,6 @@
->>   #include "hw/arm/omap.h"
->>   #include "hw/core/irq.h"
->>   #include "hw/dma/soc_dma.h"
->> -#include "system/physmem.h"
->>     struct omap_dma_channel_s {
->>       /* transfer data */
->> @@ -348,12 +347,14 @@ static void omap_dma_transfer_generic(struct
->> soc_dma_ch_s *dma)
->>           /* Transfer a single element */
->>           /* FIXME: check the endianness */
->>           if (!ch->constant_fill)
->> -            physical_memory_read(a->src, value, ch->data_type);
->> +            address_space_read(&dma->dma->as, a->src,
->> MEMTXATTRS_UNSPECIFIED,
->> +                               value, ch->data_type);
->>           else
->>               *(uint32_t *) value = ch->color;
->>             if (!ch->transparent_copy || *(uint32_t *) value != ch-
->> >color)
->> -            physical_memory_write(a->dest, value, ch->data_type);
->> +            address_space_write(&dma->dma->as, a->dest,
->> MEMTXATTRS_UNSPECIFIED,
->> +                                value, ch->data_type);
+On 2026-12-08 23:57, Pierrick Bouvier wrote:
+> Replace global address_space_memory with a private address space,
+> created from system memory.
 > 
-> I'd expect checkpatch to cry for { }
->
+> Signed-off-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+> ---
+>   hw/dma/k230_gsdma.c         | 29 ++++++++++++++++++++---------
+>   include/hw/dma/k230_gsdma.h |  1 +
+>   2 files changed, 21 insertions(+), 9 deletions(-)
 
-It didn't say anything, I'll fix it though.
+Nice model, I wasn't aware of it.
 
->>   /* TODO: take a functional-clock argument */
->> -struct soc_dma_s *soc_dma_init(int n)
->> +struct soc_dma_s *soc_dma_init(int n, MemoryRegion *memory)
->>   {
->>       int i;
->>       struct dma_s *s = g_malloc0(sizeof(*s) + n * sizeof(*s->ch));
->>         s->chnum = n;
->>       s->soc.ch = s->ch;
->> +    address_space_init(&s->soc.as, memory, "soc-dma");
-> 
-> Eh, not worse than what we have today. SX1 code base has so many
-> technical debt...
-> 
-> Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
-
+Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 
