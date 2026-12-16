@@ -1,95 +1,76 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64BE9606A329
-	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 10:30:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0628606A31F
+	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 10:48:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=livius-net.20260707.gappssmtp.com header.i=@livius-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=JWdAiqEO
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FD5KCK8d
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdmGe-0003nn-86; Wed, 16 Dec 2026 05:29:52 -0500
+	id 1xdmYJ-0002e7-F8; Wed, 16 Dec 2026 05:48:07 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ilg@livius.net>) id 1xdmGb-0003na-OZ
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 05:29:50 -0500
-Received: from mail-wm1-x32c.google.com ([2a00:1450:4864:20::32c])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <ilg@livius.net>) id 1xdmGY-0005lB-0e
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 05:29:48 -0500
-Received: by mail-wm1-x32c.google.com with SMTP id
- 5b1f17b1804b1-4bc36889656so12896085e9.0
- for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 02:29:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=livius-net.20260707.gappssmtp.com; s=20260707; t=1797416984; x=1798021784;
- darn=nongnu.org; 
- h=to:references:message-id:content-transfer-encoding:cc:date
- :in-reply-to:from:subject:mime-version:content-type:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=eW9fu++1WXje8aXJns565PbeRaPGnZz6dJXE6YZyYLo=;
- b=JWdAiqEOfuV2lp0mk5If61ISnliLp1kdVwxvdFUGCANta+1dJgCLWFjwm9eRb4UEEN
- 8UtqXJpguSoT1//BvtoQ74O9Qb2GkFWCKNs750eYYzdW3XX5VpZ4DWeWDcxxR+JNW3Dv
- u33BbGnFhfLonrMmBkXF6atjTfTijCrmc1c7VMwi4mYcuNdZacKj+TRCWw5XR0VATOrM
- iZJW8Jf72+w6/XicO93ZCgV3wXeiRZD2RlA5LRJS21Rfy0lZZMBdd3jBrbUOEmVyZTXt
- p5H3jAOVO0F1BjFWSrvuG6ksZ8jtuDwwtUagozucSn+10mp7kRltA3FLXUwNY0peDUVp
- whEg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797416984; x=1798021784;
- h=to:references:message-id:content-transfer-encoding:cc:date
- :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=eW9fu++1WXje8aXJns565PbeRaPGnZz6dJXE6YZyYLo=;
- b=e//rYPlY3e+YHsrVIzA0nCSXwj+IqDzeneN82aNpRfzd2QzAgE7wJ+XifGS6wtxhJz
- I0GliwI3Kc66kw2nbJvqcCUKCYQksYWLybpmHN7MISpvpT+RsjFjc2/Rp40J+ygUbfGP
- HjcSuB2Rs+g4vxUSaWofWxV7hvvmkB1I7IVtjGi52heRXQM/DPf/+XMa4iE9iQhm/ncb
- w0ByrNLCrsbJ5sn1iNxGbm75704yiRTqJBByLo5HVhfm2815yglSEYJ06vASWw/fPZTu
- togi4iUhxjM4NfmdEdShJyANaVT5KdeIl1u5C8BO2SSolPwuZTe86Hi4jZ2t2Pp2dPKh
- Qxrg==
-X-Gm-Message-State: AB4q+uE6s2z++obWVDg011Q69/THbPkBCUl5FFP3eqspy13EhEk6vSpN
- lFvSWie69doZOxB6RzDI8sbWrIwuhRI6dgif5IzluPInwDrSQzTE92AmQufr8DwNuZs=
-X-Gm-Gg: AZFdTZeDpBAVy90F4I9FfKp3Bjq32s0BYsCtc5KSMs3O8KT8IJPhmQzcl/THPjideaT
- i9r/1ywpyFgHFk1hnKVND5Cm0HuOxtFPmIXiaCNBNp1MeALgGLEs4tjffEZEn5n13DzwW65CzMy
- rlrS2DMG0FFc5971PdxBlW2K4a0b+uBzfh5EVc6HG2nSorkL4trpYOoqZCoG511L18Xg+yFLR+u
- rcjrP2HT/K7P1JhUK54bY5fsbHkPgpavJI7J1+x64xAGR+zx7i3WSimvdrd0SUVQBhALXam1BYz
- 9mEjhYZpr+Z6CsIe+cBGK4vOks5FH1M0Pt0xZjCL4o1+0BF5JT+KaHd1W6Ifzv2RvdmdOY5npBt
- EY7eCSbZdzT3OJlE6uYESdPgOuiIKN4sCZwE7VsV9R8Qm+v8z39ioy997b71/TtDv10XImhf/YY
- GcF2+u+rGVwtFn16TrfvysgC8xS3AK1sCjnILhLwJCAekmSmqMDNNyLVxvHv19I2iVuCKpbtyFh
- +CxL2fYAe5j/Us8yHsRQ7M3Zn01ySY0B1bhaMcIV2eNPxPKJxUJ3y8fQBa3gQUiboRe4BidZtFq
- Uelsu62yeiRVVPnFR+CPba7F/LYW1G5dL4OntMfNlJsnyVNDkHkA/Ag=
-X-Received: by 2002:a05:600c:3e10:b0:4ba:7e6:53d6 with SMTP id
- 5b1f17b1804b1-4bd936c0e3fmr31028865e9.33.1797416983843; 
- Wed, 16 Dec 2026 02:29:43 -0800 (PST)
-Received: from smtpclient.apple ([5.12.108.79])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bd8a50d642sm121972865e9.5.2026.12.16.02.29.43
- (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
- Wed, 16 Dec 2026 02:29:43 -0800 (PST)
-Content-Type: text/plain;
-	charset=utf-8
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xdmYH-0002aw-Ez
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 05:48:05 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xdmYF-0005KT-EY
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 05:48:05 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1797418082;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=fNIw1k/m8ZF3OpmPkZKTpqZkDQvG4FTHbyYX99U/lw0=;
+ b=FD5KCK8drqullE66hI7LYGldG5s6Cb1RssuVp20zNRx3/RcCEZKEYdL8LGX/TLS5qawWM6
+ Rlul3PnZ9EEIVJ3sGw/PpDvfAKzJwddjJAexoTA1y+fkrUDX2CisAmlpRfX9rfGlw5mXZQ
+ xplqde/ilQ23GdRY2D8DHyWW+e+DqNE=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-628-J9ls5L2nODeQQAq1J1_mJQ-1; Wed,
+ 16 Dec 2026 10:47:58 +0000
+X-MC-Unique: J9ls5L2nODeQQAq1J1_mJQ-1
+X-Mimecast-MFC-AGG-ID: J9ls5L2nODeQQAq1J1_mJQ_1797418077
+Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id E73A3180035C; Wed, 16 Dec 2026 10:47:56 +0000 (UTC)
+Received: from circe.redhat.com (unknown [10.44.32.40])
+ by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
+ id D8ABC195608B; Wed, 16 Dec 2026 10:47:54 +0000 (UTC)
+From: =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@redhat.com>
+To: qemu-arm@nongnu.org,
+	qemu-devel@nongnu.org
+Cc: Jamin Lin <jamin_lin@aspeedtech.com>,
+ =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@redhat.com>,
+ =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@kaod.org>
+Subject: [PULL 03/16] hw/arm/ast27x0: Start TSP in powered-off state to match
+ hardware behavior
+Date: Wed, 16 Dec 2026 11:47:31 +0100
+Message-ID: <20261216104744.4051142-4-clg@redhat.com>
+In-Reply-To: <20261216104744.4051142-1-clg@redhat.com>
+References: <20261216104744.4051142-1-clg@redhat.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3826.700.81.1.11\))
-Subject: Re: Cortex-M0+ and mps2-an383 emulation?
-From: Liviu Ionescu <ilg@livius.net>
-In-Reply-To: <87ld5ph6pp.fsf@draig.linaro.org>
-Date: Wed, 16 Dec 2026 12:29:32 +0200
-Cc: QEMU Developers <qemu-devel@nongnu.org>,
- Peter Maydell <peter.maydell@linaro.org>,
- Gilles Grimaud <gilles.grimaud@univ-lille.fr>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <5426376E-1A0E-4D44-B0BB-C6A6FF3286B4@livius.net>
-References: <6ADC699F-B045-47B8-993B-2A8D24CC5C88@livius.net>
- <87ld5ph6pp.fsf@draig.linaro.org>
-To: =?utf-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
-X-Mailer: Apple Mail (2.3826.700.81.1.11)
-Received-SPF: none client-ip=2a00:1450:4864:20::32c;
- envelope-from=ilg@livius.net; helo=mail-wm1-x32c.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_NONE=0.001 autolearn=ham autolearn_force=no
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=clg@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -42
+X-Spam_score: -4.3
+X-Spam_bar: ----
+X-Spam_report: (-4.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.523,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -101,56 +82,55 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+From: Jamin Lin <jamin_lin@aspeedtech.com>
 
+In the previous design, both the PSP and TSP were started together during
+SoC initialization. However, on real hardware, the TSP begins in a powered-off
+state. The typical boot sequence involves the PSP powering up first, loading
+the TSP firmware binary into shared memory via DRAM remap, and then releasing
+the TSP reset and enabling it through SCU control registers.
 
-> On 16 Dec 2026, at 12:15, Alex Benn=C3=A9e <alex.bennee@linaro.org> =
-wrote:
->=20
-> Liviu Ionescu <ilg@livius.net> writes:
->=20
-> (expand the CC)
->=20
->> Hi,
->>=20
->> For my very extensive tests, I successfully use
->> mps2-an385/an386/an500/an505, but I would also need a Cortex-M0+
->> board, like mps2-an383.
->=20
-> If you are specifically interested in the Cortex-M0+ you might want to
-> look at Gilles' series to upstream support for the Pi Pico which also
-> has a Cortex M0+.
+To more accurately model this behavior in QEMU, this commit sets the
+"start-powered-off" property for the TSP's ARMv7M core. This change ensures
+the TSP remains off until explicitly enabled via the SCU, simulating the
+real-world flow where the PSP controls TSP boot through SCU interaction.
 
-ok, I'll wait for this to be upstreamed.
+Signed-off-by: Jamin Lin <jamin_lin@aspeedtech.com>
+Reviewed-by: Cédric Le Goater <clg@redhat.com>
+Tested-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+Reviewed-by: Cédric Le Goater <clg@kaod.org>
+Link: https://lore.kernel.org/qemu-devel/20261124055150.1328856-4-jamin_lin@aspeedtech.com
+Signed-off-by: Cédric Le Goater <clg@redhat.com>
+---
+ hw/arm/aspeed_ast27x0-tsp.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-> If the code comes with a commitment to be involved with reviewing
-> follow-up patches and addressing bug reports then that can help with =
-the
-> decision to merge.
-
-sure.
-
-> It is also important to ask if the board proposed is
-> a useful board to model for the wider community.
-
-in my opinion the an383 board would be useful, as a reference board with =
-M0+, but it is up to the project maintainers to decide this.
-
-> Hope that helps,
-
-sure, thank you.
-
-I'll wait for the M0+ support to be integrated and, if the maintainers =
-agree on adding support for the an383, I'll consider it.
-
-
-regards,
-
-Liviu
+diff --git a/hw/arm/aspeed_ast27x0-tsp.c b/hw/arm/aspeed_ast27x0-tsp.c
+index 7f057ff1357d..734883445813 100644
+--- a/hw/arm/aspeed_ast27x0-tsp.c
++++ b/hw/arm/aspeed_ast27x0-tsp.c
+@@ -189,6 +189,13 @@ static void aspeed_soc_ast27x0tsp_realize(DeviceState *dev_soc, Error **errp)
+     qdev_connect_clock_in(armv7m, "cpuclk", s->sysclk);
+     object_property_set_link(OBJECT(&a->armv7m), "memory",
+                              OBJECT(s->memory), &error_abort);
++    /*
++     * The TSP starts in a powered-down state and can be powered up
++     * by setting the TSP Control Register through the SCU
++     * (System Control Unit)
++     */
++    object_property_set_bool(OBJECT(&a->armv7m), "start-powered-off", true,
++                             &error_abort);
+     sysbus_realize(SYS_BUS_DEVICE(&a->armv7m), &error_abort);
+ 
+     /* SDRAM */
+-- 
+2.56.1
 
 
