@@ -1,45 +1,45 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB560606A332
-	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 17:58:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F988606A336
+	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 17:58:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LFbvLOct
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CQLm1P/V
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdtGi-0001wj-L3; Wed, 16 Dec 2026 12:58:24 -0500
+	id 1xdtGg-0001vu-Nj; Wed, 16 Dec 2026 12:58:22 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xdtGR-0001nU-Gm
+ (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xdtGR-0001nS-Fq
  for qemu-devel@nongnu.org; Wed, 16 Dec 2026 12:58:07 -0500
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xdtGO-0006iy-2r
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 12:58:05 -0500
+ (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xdtGO-0006tz-3T
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 12:58:06 -0500
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 64A92637A1;
+ by tor.source.kernel.org (Postfix) with ESMTP id 5C2716379C;
+ Wed, 16 Dec 2026 17:57:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 902001F00936;
  Wed, 16 Dec 2026 17:57:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9759A1F00936;
- Wed, 16 Dec 2026 17:57:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797443871;
- bh=ML27cpfdFZTco0TzTA50pkSyRyVNn4+hPYYDC33Wr2Q=;
+ s=k20260515; t=1797443873;
+ bh=r2eKUsbUP1knKS5NpcjPRvuvXeyRoZ6EuW9iFK7PE+8=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=LFbvLOctxixNoaee4fM17D2pjFXDnqHeuLA4uFjIiVcLn3z3YiWc+3BI7d8qmZWtA
- oBe4bhO0YWbw7cEaXKoc3UEuBxdtYz5DIzhkClRYmeLIZe7hr2Xrdb831PdSP26kdK
- snwx0PoSrb/zKjRnWlpu7GhFcoU0Omj+OfMMz186BgcmA99JPTfCICIXJVmuvS08g1
- 5be3reoA+ktngxDicKiAYqxu1aIbUiMgYNOOb9xRFyJKgzeKq5vjEkcuuA+AG+C6NQ
- BRQJcKJQPc5EUSfgcvd/SAx9GsPLEiTVzOLA8B9vceZSyWyvqecQ249pHoBV6y2fuF
- Cdie9yqKGCtXQ==
+ b=CQLm1P/VBMFtED8242eI1krlgm3g9hEA49zlYn/FHHf8DL/zi6FoLgwwGifUET0OR
+ PP3pHatKdBrHRcrnVI5X65FCWgormtEkruhDFGfIgf5LX7yCyUCHJR6HazsTVSfrpD
+ 9AhgY0cnu2em6Q01GPB9flJFoz1CvwoTgrqba6Lpse0M5KZwaWdbmqzVxUvAO5pUMn
+ aoYHCSweUyrA5v6PsnVIsWpkI0ttKzm/A6mkfHRH08Luvhm4VYA8fdKNrXHvA5bOC/
+ 3MdnCMgstG1QYLdiRoTzgT9zn5fHKIe9JGIAJTa8b/spZgdRDGqH5fOSfue6hMGCPp
+ S3v7SkjQ1c2Kg==
 From: Helge Deller <deller@kernel.org>
 To: qemu-devel@nongnu.org
 Cc: Mr Lalley <mr_lalley@yahoo.com>, Gerd Hoffmann <kraxel@redhat.com>,
  Helge Deller <deller@gmx.de>, Keith Monahan <keith@techtravels.org>,
  Richard Henderson <richard.henderson@linaro.org>
-Subject: [PATCH 2/7] hw/hppa: Use realistic CPU MHz speed per machine
-Date: Wed, 16 Dec 2026 18:57:38 +0100
-Message-ID: <20261216175743.19228-3-deller@kernel.org>
+Subject: [PATCH 3/7] hw/hppa: Emulate SEAGATE ST12400N hard disc drive on 715
+Date: Wed, 16 Dec 2026 18:57:39 +0100
+Message-ID: <20261216175743.19228-4-deller@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261216175743.19228-1-deller@kernel.org>
 References: <20261216175743.19228-1-deller@kernel.org>
@@ -75,54 +75,46 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Helge Deller <deller@gmx.de>
 
-Up until now we always "emulated" a 250 MHz CPU on each of the machines.  But
-the real machines had various speeds, so adjust the virtual MHz of our emulated
-machines to something more realistic.
+HP-UX 9.05 (and HP-UX 9.03 with patch PHSS_5776) is quite picky and installs on
+drives listed in /etc/disktab only.  One such supported drive is the Seagate
+ST12400N (Hawk 2, 2,15 GB SCSI-2) which has 4.194.685 sectors (with 512 byte
+each) and this disktab entry:
+
+SEAGATE_ST12400N|ST12400N|Seagate Hawk 2 2.15GB:\
+	:ty=winchester:ns#84:nt#19:nc#2621:\
+	:s0#2097342:b0#8192:f0#1024:\
+	:se#512:rm#5411:
+
+Change the default values in qemu for the 715 machine to emulate that
+disc and while at it, change the CD-ROM model as well.
+That way it is possible to install HP-UX 9 out of the box without the
+need to provide special options on the comand line.
+
+Note that HP-UX 10.x with LVM does not use /etc/disktab, so for it any
+disc model can be used.
 
 Signed-off-by: Helge Deller <deller@gmx.de>
 ---
- hw/hppa/machine.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ hw/hppa/machine.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/hw/hppa/machine.c b/hw/hppa/machine.c
-index f1817a1f1a..b4c2435af2 100644
+index b4c2435af2..776665f85a 100644
 --- a/hw/hppa/machine.c
 +++ b/hw/hppa/machine.c
-@@ -639,6 +639,7 @@ static void machine_HP_715_init(MachineState *machine)
-     /* Create CPUs and RAM.  */
-     translate = machine_HP_common_init_cpus(machine,
-                     machine->smp.cpus <= 2 ? 0xfffbe000 : 0xfffa0000);
-+    hpm->cpu_mhz = 64;
+@@ -1086,6 +1086,12 @@ static void HP_A400_machine_init_class_init(ObjectClass *oc, const void *data)
+  */
+ static GlobalProperty hp_715_scsi_quirks[] = {
+     { "scsi-hd", "quirk_mode_page_no_flexible_disk", "on" },
++    { "scsi-hd", "vendor", "SEAGATE" },
++    { "scsi-hd", "product", "ST12400N" }, /* at least 4194685 sectors */
++    { "scsi-hd", "ver", "8720" },
++    { "scsi-cd", "vendor", "TOSHIBA" },
++    { "scsi-cd", "product", "CD-ROM XM-5401TA" },
++    { "scsi-cd", "ver", "1036" },
+ };
  
-     if (hppa_is_pa20(&cpu[0]->env)) {
-         error_report("The HP 715/64 workstation requires a 32-bit "
-@@ -726,6 +727,7 @@ static void machine_HP_B160L_init(MachineState *machine)
- 
-     /* Create CPUs and RAM.  */
-     translate = machine_HP_common_init_cpus(machine, 0xfffa0000);
-+    hpm->cpu_mhz = 160;
- 
-     if (hppa_is_pa20(&cpu[0]->env)) {
-         error_report("The HP B160L workstation requires a 32-bit "
-@@ -819,11 +821,18 @@ static void machine_HP_C3700_init(MachineState *machine)
-     MemoryRegion *addr_space = get_system_memory();
-     TranslateFn *translate;
-     MachineClass *mc = MACHINE_GET_CLASS(machine);
-+    HppaMachineState *hpm = HPPA_COMMON_MACHINE(machine);
-     bool is_C3700 = strcmp(mc->name, "C3700") == 0;
- 
-     /* Create CPUs and RAM.  */
-     translate = machine_HP_common_init_cpus(machine, 0xfffa0000);
- 
-+    if (is_C3700) {
-+        hpm->cpu_mhz = 750;
-+    } else {
-+        hpm->cpu_mhz = 1000;
-+    }
-+
-     if (!hppa_is_pa20(&cpu[0]->env)) {
-         error_report("The HP C3000 workstation requires a 64-bit CPU. "
-                      "Use '-machine B160L' instead.");
+ static void HP_715_machine_init_class_init(ObjectClass *oc, const void *data)
 -- 
 2.54.0
 
