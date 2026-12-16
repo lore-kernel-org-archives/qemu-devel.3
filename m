@@ -1,52 +1,54 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B6E0606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F711606A320
 	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 09:33:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kaod.org header.i=@kaod.org header.a=rsa-sha256 header.s=ovhmo393970-selector1 header.b=jjh9Wn1A
+	dkim=pass (2048-bit key, unprotected) header.d=kaod.org header.i=@kaod.org header.a=rsa-sha256 header.s=ovhmo393970-selector1 header.b=GWSnNUtD
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdlNJ-0007qK-Os; Wed, 16 Dec 2026 04:32:42 -0500
+	id 1xdlN4-0007nr-4W; Wed, 16 Dec 2026 04:32:26 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@kaod.org>) id 1xdlNF-0007pc-Qy
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 04:32:39 -0500
-Received: from smtpout8.mo537.mail-out.ovh.net ([51.210.91.27])
+ (Exim 4.90_1) (envelope-from <clg@kaod.org>) id 1xdlN2-0007n8-MF
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 04:32:24 -0500
+Received: from smtpout10.mo536.mail-out.ovh.net ([51.210.91.19])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@kaod.org>) id 1xdlNC-0004bc-Iq
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 04:32:36 -0500
-Received: from director1.derp.mail-out.ovh.net
- (director1.derp.mail-out.ovh.net [79.137.60.221])
- by mo537.mail-out.ovh.net (Postfix) with ESMTPS id 4jq7x937fNz42MM;
- Wed, 16 Dec 2026 09:32:29 +0000 (UTC)
-Received: from director1.derp.mail-out.ovh.net
- (director1.derp.mail-out.ovh.net. [127.0.0.1])
- by director1.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
- for <jamin_lin@aspeedtech.com>; Wed, 16 Dec 2026 09:32:29 +0000 (UTC)
-Received: from mta7.priv.ovhmail-u2.ea.mail.ovh.net (unknown [10.110.37.22])
- by director1.derp.mail-out.ovh.net (Postfix) with ESMTPS id 4jq7x90Psmz6LpH;
- Wed, 16 Dec 2026 09:32:29 +0000 (UTC)
+ (Exim 4.90_1) (envelope-from <clg@kaod.org>) id 1xdlMz-0003cp-Eh
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 04:32:24 -0500
+Received: from director6.derp.mail-out.ovh.net
+ (director6.derp.mail-out.ovh.net [79.137.60.226])
+ by mo536.mail-out.ovh.net (Postfix) with ESMTPS id 4jq7wy5thBz8C9C;
+ Wed, 16 Dec 2026 09:32:18 +0000 (UTC)
+Received: from director6.derp.mail-out.ovh.net
+ (director6.derp.mail-out.ovh.net. [127.0.0.1])
+ by director6.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
+ for <jamin_lin@aspeedtech.com>; Wed, 16 Dec 2026 09:32:18 +0000 (UTC)
+Received: from mta3.priv.ovhmail-u2.ea.mail.ovh.net (unknown [10.110.58.168])
+ by director6.derp.mail-out.ovh.net (Postfix) with ESMTPS id
+ 4jq7wy2dlrz45py; Wed, 16 Dec 2026 09:32:18 +0000 (UTC)
 Received: from kaod.org (unknown [10.1.6.4])
  (Authenticated sender: clg@kaod.org)
- by mta7.priv.ovhmail-u2.ea.mail.ovh.net (Postfix) with ESMTPSA id AC76A204472; 
- Wed, 16 Dec 2026 09:32:28 +0000 (UTC)
+ by mta3.priv.ovhmail-u2.ea.mail.ovh.net (Postfix) with ESMTPSA id 0C7FE12E4470;
+ Wed, 16 Dec 2026 09:32:18 +0000 (UTC)
 Authentication-Results: garm.ovh; auth=pass
- (GARM-108S0025b71c321-8c98-4136-a213-98ab39048730,
+ (GARM-103G005d4b216b8-68ca-43ca-9992-07b1685dc780,
  DB545A07BDB28B900FB8AB683097910688869C85) smtp.auth=clg@kaod.org
 X-OVh-ClientIp: 82.66.77.115
-Message-ID: <bfbb57b4-2a4c-4f41-a58a-6453fe00b9d4@kaod.org>
-Date: Wed, 16 Dec 2026 10:32:28 +0100
+Message-ID: <02fefa02-ffc3-45fb-8ccf-76ff88d4dbf2@kaod.org>
+Date: Wed, 16 Dec 2026 10:32:17 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH for-12.0 0/2] tests/functional/arm/aspeed: image updates
-To: =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@redhat.com>,
- qemu-devel@nongnu.org, qemu-arm@nongnu.org
-Cc: Peter Maydell <peter.maydell@linaro.org>,
- Jamin Lin <jamin_lin@aspeedtech.com>, kane_chen@aspeedtech.com
-References: <20261207102746.405133-1-clg@redhat.com>
+Subject: Re: [PATCH v2 0/3] Add the AST2700 PCIe EHCI
+To: Jamin Lin <jamin_lin@aspeedtech.com>, Paolo Bonzini
+ <pbonzini@redhat.com>, Peter Maydell <peter.maydell@linaro.org>,
+ Kane Chen <kane_chen@aspeedtech.com>,
+ "open list:ARM TCG CPUs" <qemu-arm@nongnu.org>,
+ "open list:All patches CC here" <qemu-devel@nongnu.org>
+Cc: Troy Lee <troy_lee@aspeedtech.com>
+References: <20261207035648.3758449-1-jamin_lin@aspeedtech.com>
 From: =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@kaod.org>
 Content-Language: en-US, fr
 Autocrypt: addr=clg@kaod.org; keydata=
@@ -91,30 +93,30 @@ Autocrypt: addr=clg@kaod.org; keydata=
  3GlqivBNkmYsHYSlFsbxc37E1HpTEaSWsGfAHQoPn9qrDJgsgcbBVc1gkUT6hnxShKPp4Pls
  ZVMNjvPAnr5TEBgHkk54HQRhhwcYv1T2QumQizDiU6iOrUzBThaMhZO3i927SG2DwWDVzZlt
  KrCMD1aMPvb3NU8FOYRhNmIFR3fcalYr+9gDuVKe8BVz4atMOoktmt0GWTOC8P4=
-In-Reply-To: <20261207102746.405133-1-clg@redhat.com>
+In-Reply-To: <20261207035648.3758449-1-jamin_lin@aspeedtech.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-x-ovh-tracer-id: 6533878634517343256
+Content-Transfer-Encoding: 7bit
+x-ovh-tracer-id: 6530782410979192047
 X-VR-SPAMSTATE: OK
 X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTEvHRLtAqvQNL9utvWS/vI/ybWDFEk1KfthTjsb8/dHJ2+4f2GkREu4L4SYS2V5OkHA6KOnlFK+eRR3/6KyjAzNZp00flEsir6bM8fXTMXaWzAK0ER+8WpkHWADfs5IPX79pAVWh0IKMCDtIIRukBQWEEfbgJMwEeUCumIo7YhRMQfndfSSkews+t5WjuTulnBjn0AaitXDz3nOUnTl9MeHJ6Q9jsn+XTISW5kq29GVIZS/qdqcqV3R6Rw+RTpeBcF4bYBmLNzpf3H3BgblT3GcreUlyNpY8G8/qiz6Y4mGmL2uwYXx/u06pnA3ixjv9Dg/1ZmR7o1QA6n/6D9DgUvDsss0IiA3T36mql5TLZ9/v0eCwiDqx0/4wF7+aOzsRhJspKaWBhTvsLrMUvGV479Lh40INspQ96ogdZ0J/48rZ/mS+qsO8QXeBxRLv0vNqOoWkKCTBjwxK7xhagZfRdSupbLp2oywhMrAArMSHJAat8H/2HQd3V9gaaDEZxjlmetma3jm6+DB3nUcmiPOzpfL//6YdNYtzj0i6HAtMa46X27NBMxJCXnIF/2QHOXwK6XOrXNbKbJcFJhBnQQ+Fhukohazh3X+pmcrvK5cSuBQrgjxZKjmg+awQyKmXtXyebhfee/SmU16rM81O3nmo5KcJrI8G1/GANTSzG1D/2izVw
-DKIM-Signature: a=rsa-sha256; bh=KSEY6jgDAqmJsPPJJCgUluKH6bJ+Ql+r3L+/zhUjin0=; 
+X-VR-SPAMCAUSE: dmFkZTFhj11/tyS/DQxPLi1H12cZ9XOwFgqfeb9gAwqyuqFsmGjHX2waUOj7l5IRM1tZTfQO1EIwTScfLIHC8xVD5yf7LwG6z2yW4AWfq06tDM0YNo0hc9GH700rmeKYyIxoI4CYI2IQ2qsBSYLv+40hQCtCV0LY1LeHM6XLO33nxQNArsl/bbHYMLkuDM/AAjFF6P0+nfGq9CRzWP2oa6ntSF4p+vT7D7cCF6Qz6aXW942A/wf2sGFP4lg2pW84MboF49qFZo9w9QW5eauRQckx/p0dAE7HQAWMd21Jrlb7GShUd9pOl7d8j0t933PQnvN5Mm5aAdEc7ie4yoqHYZVbm4RkHzlVvG7ihCEPqXV9asaqgurmk634dFQCyE8UV173js6v7rTZagsDTJuuPEarL6QHK+/MNxyuhArqKPEyhL2VxkiLTJwdtA7yGRfMSNYd9VQKF0ZcmYWrt+uOjJAyTQkzqkYy8hrsNwP/8GcPzgXPkqqof/sptG9ojP2EnLFAG9p2ciCBdJHnfOwM492zaV9RPbqOfttrZxhnvysrhvKv0/RcQeZEVzVUZ5frb0Og1O87kYPy1FHMLYW3biHarZ4I7XePdxuYsWQVRkNfexbzwKhGAd1g5X36Z1GpgO5BMikiioeGVcEekrz9eiEdIZb0mkK9ZUqD9/EnYC1x8cbB+A
+DKIM-Signature: a=rsa-sha256; bh=F0+tLgljKXRS3yycydEeiTMj+PDCujVYqYycM6ShznA=; 
  c=relaxed/relaxed; d=kaod.org; h=From; s=ovhmo393970-selector1;
- t=1797413549; v=1;
- b=jjh9Wn1Ap8pru1gQ6mSB5BpLCJDvg4+w8LPOGBN7DTc4C97m2zHtUfS/cffnMqsldBsi1XIt
- EhYAPbtZduN8K7/GeG1ZGfFMyHf1dOsApsisrQCyKc0XIKfECPEYyXCh6Bx+A11SZT+LVzZiV0C
- B3X4c0GvgMZZsHkrFmdpSX12I8XoJzMqkwZZYAx+VKT+v0Xfp8sg/qgn6wdOylbfbWdUBOP6toA
- PHOaf9tXI8aUVGKojMUmutrOJfoJzLwA4J1rVohso697J5QpR3REzgVnnAY5MVMRTWIeLfyzQMr
- rrUoTbnpLbB2A6qaAhQolC+iuSTfeQhcFwlfrUCYIv9nw==
-Received-SPF: pass client-ip=51.210.91.27; envelope-from=clg@kaod.org;
- helo=smtpout8.mo537.mail-out.ovh.net
+ t=1797413539; v=1;
+ b=GWSnNUtDumXW1BqsObbTKoAiT68cWTh3mXpPiFvehCPwLUJWUOOHqFQ4txBY054swmzya8QZ
+ XKEUHwXKeR9ZsIBUekUIPj0ZTR6Sr4N6bwmIweuU88QBPYroApzQ5eKB4Vt1MzPvdWBwtgYrXzV
+ wqhxIHX6aX1+YrrgUx1mGTdox6voIkTyh1JKUHPOu/+yDiD6G7sJklGKB3ftlcZCm8mzD3GTXkP
+ nPBkxYN2+phLFjDSZOhn6E7I4D+QEzzYXeQQgt1zg4VFEen7Cyg1UYap1cBASki8P4A9E3vP5DS
+ CS+Hygjhno56CWLEWcshWXG9diJmIondmi1d5zwqwqg1A==
+Received-SPF: pass client-ip=51.210.91.19; envelope-from=clg@kaod.org;
+ helo=smtpout10.mo536.mail-out.ovh.net
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -133,23 +135,31 @@ X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/7/26 11:27, Cédric Le Goater wrote:
-> Hello,
+On 12/7/26 04:56, Jamin Lin wrote:
+> v1
+>   1. fixes lost INTx interrupts in the ASPEED PCIe RC
+>   2. converts hcd-ehci-pci.c to DEFINE_TYPES.
+>   3. adds the AST2700 PCIe EHCI.
 > 
-> Update rainier and ast2[56]00 buildroot images.
+> v2
+>   1. Add a new USB_EHCI_PCI_ASPEED config
+>   2. mask the INTx bits and check MSI_EN when computing the RC interrupt line.
+>   
+> Jamin Lin (3):
+>    hw/pci-host/aspeed_pcie: Fix lost INTx interrupts
+>    hw/usb/hcd-ehci-pci: Use DEFINE_TYPES
+>    hw/usb/hcd-ehci-pci-aspeed: Add the AST2700 PCIe EHCI
 > 
-> Thanks,
-> 
-> C.
-> 
-> Cédric Le Goater (2):
->    tests/functional/arm/aspeed: Update rainier eMMC image
->    tests/functional/arm/aspeed: Update buildroot images to 2026.11
-> 
->   tests/functional/arm/test_aspeed_ast2500_buildroot.py | 4 ++--
->   tests/functional/arm/test_aspeed_ast2600_buildroot.py | 4 ++--
->   tests/functional/arm/test_aspeed_rainier.py           | 4 ++--
->   3 files changed, 6 insertions(+), 6 deletions(-)
+>   include/hw/pci-host/aspeed_pcie.h |   3 +
+>   hw/pci-host/aspeed_pcie.c         |  63 +++++++++++-----
+>   hw/usb/hcd-ehci-pci-aspeed.c      | 118 ++++++++++++++++++++++++++++++
+>   hw/usb/hcd-ehci-pci.c             |  99 ++++++++++++-------------
+>   hw/arm/Kconfig                    |   1 +
+>   hw/pci-host/trace-events          |   6 +-
+>   hw/usb/Kconfig                    |   4 +
+>   hw/usb/meson.build                |   1 +
+>   8 files changed, 225 insertions(+), 70 deletions(-)
+>   create mode 100644 hw/usb/hcd-ehci-pci-aspeed.c
 > 
 
 Applied to aspeed-next.
