@@ -1,52 +1,52 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 511B6606A31D
-	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 15:44:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDD74606A31D
+	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 15:44:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=MZbAylfI
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hHZ3h9Z/
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdrAb-0007kL-S7; Wed, 16 Dec 2026 10:43:57 -0500
+	id 1xdrAL-0006NH-1U; Wed, 16 Dec 2026 10:43:41 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xdrAW-0007L4-QH
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 10:43:52 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ id 1xdr9v-0004zn-BH
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 10:43:16 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xdrAV-0006mG-5x
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 10:43:52 -0500
+ id 1xdr9t-0002yu-EX
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 10:43:14 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797435830;
+ s=mimecast20190719; t=1797435792;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=S1DX4E8N5dCQGJPBIFhQBRiXzFRG0+2xpsaSc8dcFQ0=;
- b=MZbAylfIOGWNkENCAx4im8H6iR1ELmEylHlo0qDARCP3qEj8xHl9q+TrWJpGUN9aia0864
- 3QwQhde4IWeoCogvM+msY0d1vpOToeZmCa+6um/oQzGp8F/YyzmKz6LY5i0LBHJvGmCmav
- ouTyj7vwv0+SbPsmmJPXRwn3ZGEW9xQ=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ bh=RvBZ5OprIhQEiXCuNPBGFt8GlA2OlJVlJlJkmSxwAYw=;
+ b=hHZ3h9Z/eR2xY252CYZnqX7V6B92phf/ham9CywmQiPMLXify5d/vSn2npvnHabYh6CHeN
+ iryP9Ggq1Otqaa/mJ66uAG9Faboc/I2TJcGWHsGA7i/p0tc7bmSLBncGSrcNq56pPgNkG2
+ 9ivQ0EsyKZXG5xJtOqA5O+Z1SxwspNY=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-528-ThJbPhI1OB-bRAGEYm_qgQ-1; Wed,
- 16 Dec 2026 15:43:46 +0000
-X-MC-Unique: ThJbPhI1OB-bRAGEYm_qgQ-1
-X-Mimecast-MFC-AGG-ID: ThJbPhI1OB-bRAGEYm_qgQ_1797435825
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-553-r60iXSlaP6KEZc58YjRFyA-1; Wed,
+ 16 Dec 2026 15:43:05 +0000
+X-MC-Unique: r60iXSlaP6KEZc58YjRFyA-1
+X-Mimecast-MFC-AGG-ID: r60iXSlaP6KEZc58YjRFyA_1797435784
 Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com
  (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 485451956096; Wed, 16 Dec 2026 15:43:45 +0000 (UTC)
+ by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 1F9FA1965629; Wed, 16 Dec 2026 15:43:04 +0000 (UTC)
 Received: from berrange.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com
  [10.4.224.30])
  by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id AB1701956086; Wed, 16 Dec 2026 15:43:41 +0000 (UTC)
+ id 9FBBA195608B; Wed, 16 Dec 2026 15:43:02 +0000 (UTC)
 From: =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>
 To: qemu-devel@nongnu.org
 Cc: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
@@ -54,9 +54,9 @@ Cc: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
  Yonggang Luo <luoyonggang@gmail.com>,
  =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>
-Subject: [PATCH v3 27/49] hw/xtensa: rename the 'virt' machine to 'xtensa-virt'
-Date: Wed, 16 Dec 2026 15:42:27 +0000
-Message-ID: <20261216154249.1633998-28-berrange@redhat.com>
+Subject: [PATCH v3 06/49] qapi: report multiple aliases in MachineInfo
+Date: Wed, 16 Dec 2026 15:42:06 +0000
+Message-ID: <20261216154249.1633998-7-berrange@redhat.com>
 In-Reply-To: <20261216154249.1633998-1-berrange@redhat.com>
 References: <20261216154249.1633998-1-berrange@redhat.com>
 X-Archived-By: <archiver.kernel.org>
@@ -64,14 +64,14 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=berrange@redhat.com;
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=berrange@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -7
 X-Spam_score: -0.8
 X-Spam_bar: /
 X-Spam_report: (-0.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.289,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
  RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
@@ -92,48 +92,100 @@ X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This introduces a globally unique QOM typename 'xtensa-virt' for
-the virt machine type.
+The MachineInfo struct is extended to report the list of aliases
+from the TYPE_ALIASED interface, in preference to the traditional
+alias from the TYPE_MACHINE struct.
 
-An alias is added to resolve existing convenience name 'virt'.
+Initially we use 'alias' to fill the 'aliases' field in QOM. As
+machines get converted to set 'aliases', the first 'aliases'
+element will get used to fill 'alias. This provides backcompat
+during the transition phase.
+
+When emitting the MachineInfo data, the first element of @aliases
+will always match @alias. A later commit will deprecate @alias to
+start the clock on its removal.
 
 Reviewed-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
 Signed-off-by: Daniel P. Berrangé <berrange@redhat.com>
 ---
- hw/xtensa/virt.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ hw/core/machine-qmp-cmds.c | 25 +++++++++++++++++++++++++
+ qapi/machine.json          |  4 ++++
+ 2 files changed, 29 insertions(+)
 
-diff --git a/hw/xtensa/virt.c b/hw/xtensa/virt.c
-index 271f06e0953..c1aec5b4c7c 100644
---- a/hw/xtensa/virt.c
-+++ b/hw/xtensa/virt.c
-@@ -37,6 +37,7 @@
- #include "qemu/error-report.h"
- #include "xtensa_memory.h"
- #include "xtensa_sim.h"
+diff --git a/hw/core/machine-qmp-cmds.c b/hw/core/machine-qmp-cmds.c
+index 0558d6d703c..787c69e176f 100644
+--- a/hw/core/machine-qmp-cmds.c
++++ b/hw/core/machine-qmp-cmds.c
+@@ -33,6 +33,7 @@
+ #include "system/runstate.h"
+ #include "system/system.h"
+ #include "hw/s390x/storage-keys.h"
 +#include "qom/object_interfaces.h"
  
- static void create_pcie(MachineState *ms, CPUXtensaState *env, int irq_base,
-                         hwaddr addr_base)
-@@ -117,6 +118,12 @@ static void xtensa_virt_init(MachineState *machine)
+ /*
+  * QMP query for enabled and present accelerators
+@@ -163,6 +164,7 @@ MachineInfoList *qmp_query_machines(bool has_compat_props, bool compat_props,
+         MachineClass *mc = el->data;
+         const char *default_cpu_type = machine_class_default_cpu_type(mc);
+         MachineInfo *info;
++        AliasedClass *alc = ALIASED_CLASS(mc);
  
- static void xtensa_virt_machine_init(MachineClass *mc)
- {
-+    AliasedClass *alc = ALIASED_CLASS(mc);
-+    static const char *const aliases[] = {
-+        MACHINE_TYPE_NAME("virt"), NULL,
-+    };
-+
-+    alc->aliases = aliases;
-     mc->desc = "virt machine (" XTENSA_DEFAULT_CPU_MODEL ")";
-     mc->init = xtensa_virt_init;
-     mc->max_cpus = 32;
-@@ -124,4 +131,4 @@ static void xtensa_virt_machine_init(MachineClass *mc)
-     mc->default_nic = "virtio-net-pci";
- }
+         info = g_malloc0(sizeof(*info));
+         if (mc->is_default) {
+@@ -170,8 +172,31 @@ MachineInfoList *qmp_query_machines(bool has_compat_props, bool compat_props,
+             info->is_default = true;
+         }
  
--DEFINE_MACHINE("virt", xtensa_virt_machine_init)
-+DEFINE_MACHINE("xtensa-virt", xtensa_virt_machine_init)
++        if (alc->aliases) {
++            strList **aliases = &info->aliases;
++            size_t i;
++            info->has_aliases = true;
++            for (i = 0; alc->aliases[i] != NULL; i++) {
++                /*
++                 * We record type names internally, but publically
++                 * we report machine types to the user, hence must
++                 * strip the typename suffix
++                 */
++                int len = strlen(alc->aliases[i]) - strlen(TYPE_MACHINE_SUFFIX);
++                QAPI_LIST_APPEND(aliases,
++                                 g_strndup(alc->aliases[i], len));
++            }
++            if (!mc->alias) {
++                int len = strlen(alc->aliases[0]) - strlen(TYPE_MACHINE_SUFFIX);
++                info->alias = g_strndup(alc->aliases[0], len);
++            }
++        }
+         if (mc->alias) {
+             info->alias = g_strdup(mc->alias);
++            if (!info->aliases) {
++                strList **aliases = &info->aliases;
++                QAPI_LIST_APPEND(aliases, g_strdup(mc->alias));
++            }
+         }
+ 
+         info->name = g_strdup(mc->name);
+diff --git a/qapi/machine.json b/qapi/machine.json
+index 18d9dce849b..90dd03fd65a 100644
+--- a/qapi/machine.json
++++ b/qapi/machine.json
+@@ -163,6 +163,9 @@
+ #
+ # @alias: an alias for the machine name
+ #
++# @aliases: a list of aliases for the machine type name.
++#     The first element will always match @alias (since 12.0)
++#
+ # @is-default: whether the machine is default
+ #
+ # @cpu-max: maximum number of CPUs supported by the machine type
+@@ -202,6 +205,7 @@
+ ##
+ { 'struct': 'MachineInfo',
+   'data': { 'name': 'str', '*alias': 'str',
++            '*aliases': ['str'],
+             '*is-default': 'bool', 'cpu-max': 'int',
+             'hotpluggable-cpus': 'bool',  'numa-mem-supported': 'bool',
+             'deprecated': 'bool', '*default-cpu-type': 'str',
 -- 
 2.56.1
 
