@@ -1,102 +1,103 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E952606A32E
-	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 09:14:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7708606A31F
+	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 09:14:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ikIWQvbE;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=okbe0dfy
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FpSVCj7x;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=W1ZAiNHe
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdl5g-0003BY-9Z; Wed, 16 Dec 2026 04:14:28 -0500
+	id 1xdl63-0003IZ-Gg; Wed, 16 Dec 2026 04:14:51 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xdl5d-0003BC-Qe
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 04:14:25 -0500
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xdl5z-0003FP-P4
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 04:14:47 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xdl5c-00075J-0N
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 04:14:25 -0500
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xdl5y-0001hD-4D
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 04:14:47 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797412463;
+ s=mimecast20190719; t=1797412483;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
- bh=RhwnAIyps//vF1q7ViKwl5F9UG2X22A8Repz9d81hJ8=;
- b=ikIWQvbE+L0GVeAY4dR85QB+CfscA0bjbSrrUIOtEmSbj65zg9fUvWZoDh3t7dbGt4TOWF
- yQdgbVwmCA8PEjVpNSXJEcU+vmxyvLAcOjDp2OsMZ9LUS5ihfUTRwaBeDXHliiXqI0Sbbq
- 1glhcS+omLZcVufBo9iCjysZlbAxrbY=
-Received: from mail-ej1-f72.google.com (mail-ej1-f72.google.com
- [209.85.218.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=9RVHIWhJ24Fvy6UNI4rX7sCoxsKhyTg2ZUskRNCteFM=;
+ b=FpSVCj7x+ZVVJMi+qtg6QfO6IQZ0jLXpMyJWN00lECTG0mcxfdvg3HI22a1mVrIVSj78au
+ bib969g5lW5n2jG9SEPkOGzP8TuyPasL6kFfa6EGC7voDrWHInPiDEdNUOPyVUvUQz85jA
+ ePU7ht0EscndujpKrR02KBSiDCNKPOk=
+Received: from mail-ej1-f70.google.com (mail-ej1-f70.google.com
+ [209.85.218.70]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-91-0_NnctY0P3SfV6shxIac1Q-1; Wed, 16 Dec 2026 09:14:22 +0000
-X-MC-Unique: 0_NnctY0P3SfV6shxIac1Q-1
-X-Mimecast-MFC-AGG-ID: 0_NnctY0P3SfV6shxIac1Q_1797412460
-Received: by mail-ej1-f72.google.com with SMTP id
- a640c23a62f3a-c565de31d0aso125530966b.0
- for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 01:14:20 -0800 (PST)
+ us-mta-153-GN-P0rRKNb6il8sC0G3cyQ-1; Wed, 16 Dec 2026 09:14:41 +0000
+X-MC-Unique: GN-P0rRKNb6il8sC0G3cyQ-1
+X-Mimecast-MFC-AGG-ID: GN-P0rRKNb6il8sC0G3cyQ_1797412480
+Received: by mail-ej1-f70.google.com with SMTP id
+ a640c23a62f3a-c558d0d3417so161260566b.3
+ for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 01:14:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1797412460; x=1798017260; darn=nongnu.org;
+ d=redhat.com; s=google; t=1797412480; x=1798017280; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:autocrypt
  :content-language:from:references:cc:to:subject:user-agent
  :mime-version:date:message-id:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=RhwnAIyps//vF1q7ViKwl5F9UG2X22A8Repz9d81hJ8=;
- b=okbe0dfyP8yn8rwxXFvHhOOjOovqEjDGAxGdj/+yrzSkL2m7xbOR19zTsj/KnGvP8U
- Rik4CNSNgrKap9uo2X1fvkGekk9vMmIRt2hV20CJtZ7sMRae1rzMbyxnlDrDlGD6NPwK
- C1ADrPHMpWbQqaWtU86eu4jrK/fYV2FjAs6vTm99oAmo+nJF1yJaqX5ey38tk/nquaY7
- EbpHxWwIj8tStpF55b6Ce0PVQUDr7LXt2N8cncsmSL7GEFmucd6K3D5wc/dC7229G2Du
- bQmTboHk8/c/qSj8B77BFdTMNKFKTBj+h9UUgbbRTjAu4r5TAO4DVs7ciL1BOcMpOhY0
- fb4g==
+ bh=9RVHIWhJ24Fvy6UNI4rX7sCoxsKhyTg2ZUskRNCteFM=;
+ b=W1ZAiNHehkj1U5jP6NNgrF1OXY0wxqfR5cfsFN0hCR5uzgv0w/GiYH65BZLDcIDCzG
+ 7CC/v5+nDKFKE7pWHXwxtwmA3nrAktl/chpGiWR3jxANUFRL+486QYfAWpP1iVCYX1kY
+ MPXgW2i6juTlR1YBOslV+fQ8F+Z316WVTY89w56z7thrVYOkX4hnBJQ/j9BgcTDq9Xgc
+ ozAM92NnL9pP8OC9KNNYLXn5vGxXxafRpI1kryLY6t+nb1cB3+yk/ajP9Yjnk9PNx7ld
+ t6OBPWavAfKzPMn3mVZ9UWrULA/MQEuqayP0P0XgEd9Zu84Im3hh0zDGowc99Q2VJxkF
+ 4yLA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797412460; x=1798017260;
+ d=1e100.net; s=20260707; t=1797412480; x=1798017280;
  h=content-transfer-encoding:content-type:in-reply-to:autocrypt
  :content-language:from:references:cc:to:subject:user-agent
  :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=RhwnAIyps//vF1q7ViKwl5F9UG2X22A8Repz9d81hJ8=;
- b=EdljZ/n8Q4Y9MJS+9JX8MziEvCxnnxIIKDuoy6IsFQlwljeqsGLWrfDS/FSQsnncpW
- OyIpVZcQeVIz9Lcp35J1QuNWWuWrbAKzJ3aOBSjaVqUWVMHzDz9g41E8+dAHxr+bfbXi
- iqzvCawDOy+fGhya95KW5ocdD9iLpBMhcomh2TAOvQ0Kc5O5FtjuELcftGxic73MGIxj
- s+oE6yk77nLqgzUxqzZg+a/7SmZCdh4At4y7TpiJuhosljtivUftzbcqzqOGk0AtZW0E
- ZjJ86n8qCLlwBPa5dN9P/ZZ2+SI7cIPKrfiROQncrC/Eg8U86xWAKnAG32c7MBa3rl0i
- N5Zw==
+ bh=9RVHIWhJ24Fvy6UNI4rX7sCoxsKhyTg2ZUskRNCteFM=;
+ b=vrUndK2fVLuFnucKnOsP6c/pTL8sRyXlifx8BVYWNTh+xJPcTXaB31ljRMduqfWSNb
+ C2wkm6BLQ1o56CJFkgcAoEk63PLzr6Bw+qC/ZawqhI4Et4F1SNd/4LXG+kPvwrcl1pTK
+ eMRIGehWOFX84/d+oszHTSnGrhuv2aDtBpU+T1M/1zfQlWTZvQ0VPjzFFdQYbu58cw7e
+ s1hcjAJu7Bm00WkCssrNX3WAE7IeEyz/agQrzZd4T2hMCah1dREjUlgnmRnB88YuQuqo
+ 5qSGCnhkSr0NfHC0YEGC0sYRafSul4JmV5iDnTyQmxPDogw4yrcpQ4jqlZ0ZogX0D+Rp
+ qHqg==
 X-Forwarded-Encrypted: i=1;
- AL+hErFxiBLX9TdlK8AgqjmNRAbZgTkkZj6Ihhfjbj67WeBhRNieOjDum6vFsAfT7AMuyHsjq0GDCBJTN/GK@nongnu.org
-X-Gm-Message-State: AB4q+uERxRhgBFeJoagSRFUBNmU0NNS3fTbydkMABhq2Gs8zMftmS768
- x1UZ0TiI99Dr/kHEavLhgd7DGis1My2Byn1PtNmENvlB/Pe0ZKIy7pZWJZYhi16FVAxApGcbp5H
- 9HUUYgjlk2D0iuXh96Omvp+JdBAHXuqiKuUXun7DsWTGdtNnHMUtpHfUYRB9k9UZQ
-X-Gm-Gg: AZFdTZd8Iqo8981CuTcYQOdLJ2RPBKtlIfxuv9QRCKe1A7cVd9Psu6HBl6TEBJDNXYP
- IHoUCGnzkCvu9YUAU49ntl9a37He1VdkbjIJFdNtVw6Za7oKDA961NeeDQ7c4H4QVKG7C9uwTp8
- WtvIkZEB2uGupTudY5uKuKYewEEvxiuH3igl3JVZrl7Eygwlm2xt1gLKCuew4Q5j4EftBQPPLd8
- dSkcL+UjdcFjOPvMhLYXIKtHe06bHWZIr0liKu7RuipcMfF2veUKQJk62Oeqpn9HmrFfUkuSrRr
- VefS3Rchhfxmx32AU4aeJ+ncfk73k3GwEd3rkpv9Zqcc2aj5BLRg7LGXVVpgo6A8lKhqit+YTbV
- rYLNFekYL7d1JWJg73K8tdwdy7ixWQaThBJ/TDbWvwj+i60jOKe2vaw7VMHLvm6Oq/I9jfoP7LO
- imCQBP/tqRFSoNGHMUfwm5EWnh
-X-Received: by 2002:a17:907:a30c:b0:c55:e789:18b5 with SMTP id
- a640c23a62f3a-c5675015c0amr95353966b.29.1797412459884; 
- Wed, 16 Dec 2026 01:14:19 -0800 (PST)
-X-Received: by 2002:a17:907:a30c:b0:c55:e789:18b5 with SMTP id
- a640c23a62f3a-c5675015c0amr95351866b.29.1797412459344; 
- Wed, 16 Dec 2026 01:14:19 -0800 (PST)
+ AL+hErHhr74WwW1eSAGdtduvzHpKlhwTEhJgLN/Rr5rOtD6KuA2oy2QUq92lm1OIzpciV7t+HW/WPcpXQV4D@nongnu.org
+X-Gm-Message-State: AB4q+uF6tP4QZqMnWDs+NWXfYgkHE+oAqLzblDyqR5i4+r5aqNuIRXwY
+ 4upm4WGI5ZA7p+Dg4t2kP5L209pCq03DdN44sMJwjHs6K1WoPkrGxLcapWaVgjF/0cmgrX2eKj4
+ 6Hy8gXD8XkfK/YQGobD7hGT7V3l+tiZxsXf+sJ8U0qXX0+pixTD2V2HRa
+X-Gm-Gg: AZFdTZc7zUXcUTO/Dudxb39/JTQVcbCx/eoxZzPO5Ro4pe9SogH7CrHPMmjWO9f4gu+
+ 5h7Bm6uf+yL/dqYvji0nLLsrYQTVKkIxXpgzxa9wpw/lbdp54nidhcddbynxYu/HMm5yK5vggkN
+ TsqKrQv36ZWat10e1Z+UQHUf7GmoiCS8EPc4ziYMEFPhEeEc4w2jf3Pm3SuRQ7DWGGFNwY9fh/b
+ x9mhey86vjYCmPs16dXxY4gFHfSPZtyG4CCBwZTcp9DhQzMOXup4QNmGafcthgS3b0TbsEy+ygr
+ BTj8uJ1QvPoMbMkX4tFSiLOID80Ga9WoMyAdUnelAm61+ki9ZZtp1kBwTRiRm1zuLox6oY1KnQW
+ RI5kmwkZE5Ijr6s6NFOEjp0Oz+1/ZrPvYmGQt5k0ePKkR0IiAhO16o0ugwi6cqQaxohgE//kJzu
+ fvWwVK9+9r7/pzkWlFfeqRL8Bl
+X-Received: by 2002:a17:907:3d0d:b0:c56:b19:4374 with SMTP id
+ a640c23a62f3a-c567502a213mr107585366b.23.1797412480271; 
+ Wed, 16 Dec 2026 01:14:40 -0800 (PST)
+X-Received: by 2002:a17:907:3d0d:b0:c56:b19:4374 with SMTP id
+ a640c23a62f3a-c567502a213mr107582066b.23.1797412479886; 
+ Wed, 16 Dec 2026 01:14:39 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:11c3:86f0:970c:89f0:ad32:f84d?
  ([2a01:e0a:11c3:86f0:970c:89f0:ad32:f84d])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ea5c8e75a6sm4082503f8f.52.2026.12.16.01.14.18
+ ffacd0b85a97d-4ea5b89e7a7sm4420403f8f.17.2026.12.16.01.14.39
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 16 Dec 2026 01:14:18 -0800 (PST)
-Message-ID: <437f51eb-faa9-4608-b65f-ebd1e15598ad@redhat.com>
-Date: Wed, 16 Dec 2026 10:14:18 +0100
+ Wed, 16 Dec 2026 01:14:39 -0800 (PST)
+Message-ID: <a69d1e77-0982-41a3-bf78-10bcf57ed21f@redhat.com>
+Date: Wed, 16 Dec 2026 10:14:38 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 0/3] vfio/pci: Wait for NVIDIA GB202 FSP readiness
- after reset
-To: "Gustavo A." <gustavogyn@gmail.com>, qemu-devel@nongnu.org
-Cc: Alex Williamson <alex@shazbot.org>
-References: <179668815252.363858.34927632608875240@gmail.com>
+Subject: Re: [PATCH] vfio/migration: Use qemu_put_buffer_async to avoid an
+ extra copy
+To: Jie Song <mail@jiesong.me>, qemu-devel@nongnu.org
+Cc: alex@shazbot.org, peterx@redhat.com, farosas@suse.de, avihaih@nvidia.com, 
+ Jie Song <songjie_yewu@cmss.chinamobile.com>
+References: <20261120162026.31245-1-mail@jiesong.me>
 From: =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@redhat.com>
 Content-Language: en-US, fr
 Autocrypt: addr=clg@redhat.com; keydata=
@@ -142,9 +143,9 @@ Autocrypt: addr=clg@redhat.com; keydata=
  HQoPn9qrDJgsgcbBVc1gkUT6hnxShKPp4PlsZVMNjvPAnr5TEBgHkk54HQRhhwcYv1T2QumQ
  izDiU6iOrUzBThaMhZO3i927SG2DwWDVzZltKrCMD1aMPvb3NU8FOYRhNmIFR3fcalYr+9gD
  uVKe8BVz4atMOoktmt0GWTOC8P4=
-In-Reply-To: <179668815252.363858.34927632608875240@gmail.com>
+In-Reply-To: <20261120162026.31245-1-mail@jiesong.me>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 Received-SPF: pass client-ip=170.10.129.124; envelope-from=clg@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -42
@@ -173,27 +174,39 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/8/26 01:02, Gustavo A. wrote:
-> Changes since v4: I've added Cédric's Reviewed-by: on patches 1-2,
-> rewrote patch 3's commit message per review, no code changes, and
-> dropped RFC.
+On 11/20/26 17:20, Jie Song wrote:
+> From: Jie Song <songjie_yewu@cmss.chinamobile.com>
 > 
-> Thanks,
-> Gustavo
+> Replace qemu_put_buffer with qemu_put_buffer_async + qemu_fflush in
+> vfio_save_block to avoid an unnecessary memcpy of device state data
+> through QEMUFile's 32 KiB internal buffer.
 > 
-> Gustavo A. (3):
->    vfio/pci: Convert to Resettable interface
->    vfio/pci: Export raw config-space accessors
->    vfio/pci: Wait for NVIDIA GB202 FSP readiness after reset
+> With qemu_put_buffer_async, the data_buffer pointer is added directly
+> to the iov array. Since the next read overwrites the same buffer,
+> flush immediately so that the channel has consumed the data before
+> the buffer is reused.
 > 
->   hw/vfio/pci-quirks.c | 118 +++++++++++++++++++++++++++++++++++++++++++
->   hw/vfio/pci.c        |  32 +++++++++---
->   hw/vfio/pci.h        |   6 +++
->   hw/vfio/trace-events |   1 +
->   4 files changed, 150 insertions(+), 7 deletions(-)
+> Signed-off-by: Jie Song <songjie_yewu@cmss.chinamobile.com>
+> ---
+>   hw/vfio/migration.c | 3 ++-
+>   1 file changed, 2 insertions(+), 1 deletion(-)
 > 
+> diff --git a/hw/vfio/migration.c b/hw/vfio/migration.c
+> index 69d50cebdd..e363250b79 100644
+> --- a/hw/vfio/migration.c
+> +++ b/hw/vfio/migration.c
+> @@ -476,7 +476,8 @@ static ssize_t vfio_save_block(QEMUFile *f, VFIOMigration *migration)
+>   
+>       qemu_put_be64(f, VFIO_MIG_FLAG_DEV_DATA_STATE);
+>       qemu_put_be64(f, data_size);
+> -    qemu_put_buffer(f, migration->data_buffer, data_size);
+> +    qemu_put_buffer_async(f, migration->data_buffer, data_size, false);
+> +    qemu_fflush(f);
+>       vfio_migration_add_bytes_transferred(data_size);
+>   
+>       trace_vfio_save_block(migration->vbasedev->name, data_size);
 
-Applied patch 1,3 to vfio-next.
+Applied to vfio-next.
 
 Thanks,
 
