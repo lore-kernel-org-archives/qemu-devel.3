@@ -1,52 +1,52 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE593606A31D
-	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 15:48:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86FD1606A31D
+	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 15:48:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HAmLhEoU
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EBZ4kdZN
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdrAT-0006uc-03; Wed, 16 Dec 2026 10:43:49 -0500
+	id 1xdrBF-0001EB-7F; Wed, 16 Dec 2026 10:44:37 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xdrAE-0005pt-Pw
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 10:43:35 -0500
+ id 1xdrAy-000137-Ez
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 10:44:22 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xdrAA-0004Ui-RM
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 10:43:34 -0500
+ id 1xdrAw-000164-5S
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 10:44:20 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797435809;
+ s=mimecast20190719; t=1797435857;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=8brV+3glEW2O08b7qwu0hcr5YdLq43wasLuKVXSEt8k=;
- b=HAmLhEoURHwAUeLdL77gY6EeCnewoGS13RDCk0iTdmIrXI1SS1keJVCLSqR01HqndsZroQ
- RcWHCVzP9d148kDK5pUv8Kv9sjQqp5vIi4yZ3PixBgsjxzH45mNJEILcM+pCTw8eKBuk5D
- zZYRbmjKDLEyMvRXle3llqUlQMtNNXo=
+ bh=zES4txPh8WwRMm3/P3a0CJ+H2A7ZqN7U+24hhQK4HZI=;
+ b=EBZ4kdZNWapXlbUnEgQPOOOiBP3Ghyd8AtATCusmGtjzS0frsUU1BZZofKcJMQjZFfreWP
+ QjMxZ3OY27N84FExzJmF5HxhsMPSVPLWsq5/yliZ3Tyk3lh159Y1d4XuSf13z32auVibzS
+ /7+/rDGRyfFNOjblA24UdnBMk2GM6qU=
 Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-56-yUn0lwI6MtqU14Id70EQxQ-1; Wed,
- 16 Dec 2026 15:43:15 +0000
-X-MC-Unique: yUn0lwI6MtqU14Id70EQxQ-1
-X-Mimecast-MFC-AGG-ID: yUn0lwI6MtqU14Id70EQxQ_1797435780
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-596-zQbQxXCQPhWq-s7aOmhKpA-1; Wed,
+ 16 Dec 2026 15:44:15 +0000
+X-MC-Unique: zQbQxXCQPhWq-s7aOmhKpA-1
+X-Mimecast-MFC-AGG-ID: zQbQxXCQPhWq-s7aOmhKpA_1797435852
 Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com
  (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
  by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 18F93180047F; Wed, 16 Dec 2026 15:43:00 +0000 (UTC)
+ id 76A23180055E; Wed, 16 Dec 2026 15:44:12 +0000 (UTC)
 Received: from berrange.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com
  [10.4.224.30])
  by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 997501956086; Wed, 16 Dec 2026 15:42:58 +0000 (UTC)
+ id 00614195608B; Wed, 16 Dec 2026 15:44:10 +0000 (UTC)
 From: =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>
 To: qemu-devel@nongnu.org
 Cc: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
@@ -54,9 +54,10 @@ Cc: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
  Yonggang Luo <luoyonggang@gmail.com>,
  =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>
-Subject: [PATCH v3 04/49] hw: tweak approach to setting alias in machine macros
-Date: Wed, 16 Dec 2026 15:42:04 +0000
-Message-ID: <20261216154249.1633998-5-berrange@redhat.com>
+Subject: [PATCH v3 42/49] Revert "multi-target: restrict whpx-accel-*-cpu to
+ matching target"
+Date: Wed, 16 Dec 2026 15:42:42 +0000
+Message-ID: <20261216154249.1633998-43-berrange@redhat.com>
 In-Reply-To: <20261216154249.1633998-1-berrange@redhat.com>
 References: <20261216154249.1633998-1-berrange@redhat.com>
 X-Archived-By: <archiver.kernel.org>
@@ -91,380 +92,48 @@ X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Currently the pattern for DEFINE_MACHINE macros is to
-pass a boolean "latest" flag as a macro parameter, which
-is then used in a test. For example
+This reverts commit 1b879fe489f8894c5b07438f0b10706db916ca4f.
 
-        ...
-        if (latest) {
-            mc->alias = "s390-ccw-virtio";
-            mc->is_default = true;
-        }
-
-On the surface this looks fine, but this is actually taking a
-build time static characteristic of the machine type and turning
-it into a runtime tunable that only ever has a single code path.
-ie the macro code expands to:
-
-        if (true) {
-            mc->alias = "s390-ccw-virtio";
-            mc->is_default = true;
-        }
-
-or
-
-        if (false) {
-            mc->alias = "s390-ccw-virtio";
-            mc->is_default = true;
-        }
-
-The compiler should optimize out the condition, but we can do
-do this explicitly by passing the desired extra initializers
-to the macro directly.
-
-This makes the macro definition a bit more verbose, but it will
-facilitate forthcoming changes that require more complex
-initialization to be added to the class initializer methods.
+The conditional registration is no longer required since the
+base class is now using a target independent name.
 
 Reviewed-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
 Signed-off-by: Daniel P. Berrangé <berrange@redhat.com>
 ---
- hw/arm/virt.c              | 12 ++++++------
- hw/i386/pc_piix.c          |  7 +++++--
- hw/i386/pc_q35.c           | 10 +++++++---
- hw/loongarch/virt.c        | 14 +++++++-------
- hw/m68k/virt.c             | 12 ++++++------
- hw/ppc/spapr.c             | 19 +++++++------------
- hw/s390x/s390-virtio-ccw.c | 14 +++++++-------
- include/hw/core/boards.h   | 18 +++++++++---------
- include/hw/i386/pc.h       |  5 ++---
- 9 files changed, 56 insertions(+), 55 deletions(-)
+ accel/whpx/whpx-common.c | 8 --------
+ 1 file changed, 8 deletions(-)
 
-diff --git a/hw/arm/virt.c b/hw/arm/virt.c
-index 0b11f7e328c..e481d0e548b 100644
---- a/hw/arm/virt.c
-+++ b/hw/arm/virt.c
-@@ -112,7 +112,7 @@ static void arm_virt_compat_default_set(MachineClass *mc)
-                      arm_virt_compat_defaults_len);
+diff --git a/accel/whpx/whpx-common.c b/accel/whpx/whpx-common.c
+index 20c684638b0..78d2827809b 100644
+--- a/accel/whpx/whpx-common.c
++++ b/accel/whpx/whpx-common.c
+@@ -20,7 +20,6 @@
+ #include "hw/core/boards.h"
+ #include "hw/intc/ioapic.h"
+ #include "qemu/error-report.h"
+-#include "qemu/target-info.h"
+ #include "qapi/error.h"
+ #include "qapi/qapi-types-common.h"
+ #include "qapi/qapi-type-infos-common.h"
+@@ -493,18 +492,11 @@ static void whpx_cpu_accel_class_init(ObjectClass *oc, const void *data)
+     acc->cpu_instance_init = whpx_cpu_instance_init;
  }
  
--#define DEFINE_VIRT_MACHINE_IMPL(latest, ...) \
-+#define DEFINE_VIRT_MACHINE_IMPL(classinitextra, ...) \
-     static void MACHINE_VER_SYM(class_init, virt, __VA_ARGS__)( \
-         ObjectClass *oc, \
-         const void *data) \
-@@ -122,9 +122,7 @@ static void arm_virt_compat_default_set(MachineClass *mc)
-         MACHINE_VER_SYM(options, virt, __VA_ARGS__)(mc); \
-         mc->desc = "QEMU " MACHINE_VER_STR(__VA_ARGS__) " ARM Virtual Machine"; \
-         MACHINE_VER_DEPRECATION(__VA_ARGS__); \
--        if (latest) { \
--            mc->alias = "virt"; \
--        } \
-+        classinitextra \
-     } \
-     static const TypeInfo MACHINE_VER_SYM(info, virt, __VA_ARGS__) = \
-     { \
-@@ -142,9 +140,11 @@ static void arm_virt_compat_default_set(MachineClass *mc)
-     type_init(MACHINE_VER_SYM(register, virt, __VA_ARGS__));
- 
- #define DEFINE_VIRT_MACHINE_AS_LATEST(major, minor) \
--    DEFINE_VIRT_MACHINE_IMPL(true, major, minor)
-+    DEFINE_VIRT_MACHINE_IMPL({ \
-+            mc->alias = "virt"; \
-+        }, major, minor)
- #define DEFINE_VIRT_MACHINE(major, minor) \
--    DEFINE_VIRT_MACHINE_IMPL(false, major, minor)
-+    DEFINE_VIRT_MACHINE_IMPL({}, major, minor)
- 
- 
- /* Number of external interrupt lines to configure the GIC with */
-diff --git a/hw/i386/pc_piix.c b/hw/i386/pc_piix.c
-index 6d04d1c75be..3b85fba8733 100644
---- a/hw/i386/pc_piix.c
-+++ b/hw/i386/pc_piix.c
-@@ -363,10 +363,13 @@ static void pc_i440fx_init(MachineState *machine)
- }
- 
- #define DEFINE_I440FX_MACHINE(major, minor) \
--    DEFINE_PC_VER_MACHINE(pc_i440fx, "pc-i440fx", pc_i440fx_init, false, NULL, major, minor);
-+    DEFINE_PC_VER_MACHINE(pc_i440fx, "pc-i440fx", pc_i440fx_init, \
-+                          {}, major, minor);
- 
- #define DEFINE_I440FX_MACHINE_AS_LATEST(major, minor) \
--    DEFINE_PC_VER_MACHINE(pc_i440fx, "pc-i440fx", pc_i440fx_init, true, "pc", major, minor);
-+    DEFINE_PC_VER_MACHINE(pc_i440fx, "pc-i440fx", pc_i440fx_init, { \
-+            mc->is_default = true; mc->alias = "pc"; \
-+        }, major, minor);
- 
- static void pc_i440fx_machine_options(MachineClass *m)
- {
-diff --git a/hw/i386/pc_q35.c b/hw/i386/pc_q35.c
-index e6a6c711f47..67be7e9be6d 100644
---- a/hw/i386/pc_q35.c
-+++ b/hw/i386/pc_q35.c
-@@ -339,13 +339,17 @@ static void pc_q35_machine_set_wdat(Object *o, bool value, Error **errp)
- }
- 
- #define DEFINE_Q35_MACHINE(major, minor) \
--    DEFINE_PC_VER_MACHINE(pc_q35, "pc-q35", pc_q35_init, false, NULL, major, minor);
-+    DEFINE_PC_VER_MACHINE(pc_q35, "pc-q35", pc_q35_init, {}, \
-+                          major, minor);
- 
- #define DEFINE_Q35_MACHINE_AS_LATEST(major, minor) \
--    DEFINE_PC_VER_MACHINE(pc_q35, "pc-q35", pc_q35_init, false, "q35", major, minor);
-+    DEFINE_PC_VER_MACHINE(pc_q35, "pc-q35", pc_q35_init, { \
-+            mc->alias = "q35"; \
-+        }, major, minor);
- 
- #define DEFINE_Q35_MACHINE_BUGFIX(major, minor, micro) \
--    DEFINE_PC_VER_MACHINE(pc_q35, "pc-q35", pc_q35_init, false, NULL, major, minor, micro);
-+    DEFINE_PC_VER_MACHINE(pc_q35, "pc-q35", pc_q35_init, {}, \
-+                          major, minor, micro);
- 
- static void pc_q35_machine_options(MachineClass *m)
- {
-diff --git a/hw/loongarch/virt.c b/hw/loongarch/virt.c
-index c67dad095ab..30a2ab6be9d 100644
---- a/hw/loongarch/virt.c
-+++ b/hw/loongarch/virt.c
-@@ -1521,7 +1521,7 @@ static void virt_class_init(ObjectClass *oc, const void *data)
-                                           "for PCI MMIO");
- }
- 
--#define DEFINE_VIRT_MACHINE_VERSION(latest, ...) \
-+#define DEFINE_VIRT_MACHINE_VERSION(classinitextra, ...) \
-     static void MACHINE_VER_SYM(class_init, virt, __VA_ARGS__)( \
-         ObjectClass *oc, \
-         const void *data) \
-@@ -1530,10 +1530,7 @@ static void virt_class_init(ObjectClass *oc, const void *data)
-         MACHINE_VER_SYM(options, virt, __VA_ARGS__)(mc); \
-         mc->desc = "QEMU " MACHINE_VER_STR(__VA_ARGS__) " LoongArch Virtual Machine"; \
-         MACHINE_VER_DEPRECATION(__VA_ARGS__); \
--        if (latest) { \
--            mc->alias = "virt"; \
--            mc->is_default = true; \
--        } \
-+        classinitextra \
-     } \
-     static const TypeInfo MACHINE_VER_SYM(info, virt, __VA_ARGS__) = \
-     { \
-@@ -1550,9 +1547,12 @@ static void virt_class_init(ObjectClass *oc, const void *data)
-     type_init(MACHINE_VER_SYM(register, virt, __VA_ARGS__));
- 
- #define DEFINE_VIRT_MACHINE_AS_LATEST(major, minor) \
--    DEFINE_VIRT_MACHINE_VERSION(true, major, minor)
-+    DEFINE_VIRT_MACHINE_VERSION({ \
-+            mc->alias = "virt"; \
-+            mc->is_default = true; \
-+        }, major, minor)
- #define DEFINE_VIRT_MACHINE(major, minor) \
--    DEFINE_VIRT_MACHINE_VERSION(false, major, minor)
-+    DEFINE_VIRT_MACHINE_VERSION({}, major, minor)
- 
- static void virt_instance_finalize(Object *obj)
- {
-diff --git a/hw/m68k/virt.c b/hw/m68k/virt.c
-index e52546e4fab..2418bd3d503 100644
---- a/hw/m68k/virt.c
-+++ b/hw/m68k/virt.c
-@@ -337,7 +337,7 @@ static void virt_machine_register_types(void)
- 
- type_init(virt_machine_register_types)
- 
--#define DEFINE_VIRT_MACHINE_IMPL(latest, ...) \
-+#define DEFINE_VIRT_MACHINE_IMPL(classinitextra, ...) \
-     static void MACHINE_VER_SYM(class_init, virt, __VA_ARGS__)( \
-         ObjectClass *oc, \
-         const void *data) \
-@@ -346,9 +346,7 @@ type_init(virt_machine_register_types)
-         MACHINE_VER_SYM(options, virt, __VA_ARGS__)(mc); \
-         mc->desc = "QEMU " MACHINE_VER_STR(__VA_ARGS__) " M68K Virtual Machine"; \
-         MACHINE_VER_DEPRECATION(__VA_ARGS__); \
--        if (latest) { \
--            mc->alias = "virt"; \
--        } \
-+        classinitextra \
-     } \
-     static const TypeInfo MACHINE_VER_SYM(info, virt, __VA_ARGS__) = \
-     { \
-@@ -365,9 +363,11 @@ type_init(virt_machine_register_types)
-     type_init(MACHINE_VER_SYM(register, virt, __VA_ARGS__));
- 
- #define DEFINE_VIRT_MACHINE_AS_LATEST(major, minor) \
--    DEFINE_VIRT_MACHINE_IMPL(true, major, minor)
-+    DEFINE_VIRT_MACHINE_IMPL({ \
-+            mc->alias = "virt"; \
-+    }, major, minor)
- #define DEFINE_VIRT_MACHINE(major, minor) \
--    DEFINE_VIRT_MACHINE_IMPL(false, major, minor)
-+    DEFINE_VIRT_MACHINE_IMPL({}, major, minor)
- 
- static void virt_machine_11_2_options(MachineClass *mc)
- {
-diff --git a/hw/ppc/spapr.c b/hw/ppc/spapr.c
-index 54e3cc3cbe4..8816f607a8f 100644
---- a/hw/ppc/spapr.c
-+++ b/hw/ppc/spapr.c
-@@ -4728,13 +4728,7 @@ static const TypeInfo spapr_machine_info = {
-     },
- };
- 
--static void spapr_machine_latest_class_options(MachineClass *mc)
+-/* TYPE_ACCEL_CPU is only registered for current target cpu type */
+-static bool whpx_cpu_accel_is_available(void)
 -{
--    mc->alias = "pseries";
--    mc->is_default = true;
+-    return !strcmp(target_cpu_type(), CPU_RESOLVING_TYPE);
 -}
 -
--#define DEFINE_SPAPR_MACHINE_IMPL(latest, ...)                       \
-+#define DEFINE_SPAPR_MACHINE_IMPL(classinitextra, ...)               \
-     static void MACHINE_VER_SYM(class_init, spapr, __VA_ARGS__)(     \
-         ObjectClass *oc,                                             \
-         const void *data)                                            \
-@@ -4742,9 +4736,7 @@ static void spapr_machine_latest_class_options(MachineClass *mc)
-         MachineClass *mc = MACHINE_CLASS(oc);                        \
-         MACHINE_VER_SYM(class_options, spapr, __VA_ARGS__)(mc);      \
-         MACHINE_VER_DEPRECATION(__VA_ARGS__);                        \
--        if (latest) {                                                \
--            spapr_machine_latest_class_options(mc);                  \
--        }                                                            \
-+        classinitextra;                                              \
-     }                                                                \
-     static const TypeInfo MACHINE_VER_SYM(info, spapr, __VA_ARGS__) = \
-     {                                                                \
-@@ -4761,9 +4753,12 @@ static void spapr_machine_latest_class_options(MachineClass *mc)
-     type_init(MACHINE_VER_SYM(register, spapr, __VA_ARGS__))
+ static const TypeInfo whpx_cpu_accel_type = {
+     .name = ACCEL_CPU_NAME("whpx"),
  
- #define DEFINE_SPAPR_MACHINE_AS_LATEST(major, minor) \
--    DEFINE_SPAPR_MACHINE_IMPL(true, major, minor)
-+    DEFINE_SPAPR_MACHINE_IMPL({ \
-+            mc->alias = "pseries"; \
-+            mc->is_default = true; \
-+        }, major, minor)
- #define DEFINE_SPAPR_MACHINE(major, minor) \
--    DEFINE_SPAPR_MACHINE_IMPL(false, major, minor)
-+    DEFINE_SPAPR_MACHINE_IMPL({}, major, minor)
- 
- /*
-  * pseries-11.2
-diff --git a/hw/s390x/s390-virtio-ccw.c b/hw/s390x/s390-virtio-ccw.c
-index 214445c018f..eafb603f3e0 100644
---- a/hw/s390x/s390-virtio-ccw.c
-+++ b/hw/s390x/s390-virtio-ccw.c
-@@ -961,7 +961,7 @@ static const TypeInfo ccw_machine_info = {
-     },
+     .parent = TYPE_ACCEL_CPU,
+     .class_init = whpx_cpu_accel_class_init,
+-    .is_available = whpx_cpu_accel_is_available,
+     .abstract = true,
  };
  
--#define DEFINE_CCW_MACHINE_IMPL(latest, ...)                                  \
-+#define DEFINE_CCW_MACHINE_IMPL(classinitextra, ...)                          \
-     static void MACHINE_VER_SYM(mach_init, ccw, __VA_ARGS__)(MachineState *mach) \
-     {                                                                         \
-         MACHINE_VER_SYM(instance_options, ccw, __VA_ARGS__)(mach);            \
-@@ -979,10 +979,7 @@ static const TypeInfo ccw_machine_info = {
-         mc->desc = "Virtual s390x machine (version " MACHINE_VER_STR(__VA_ARGS__) ")"; \
-         mc->init = MACHINE_VER_SYM(mach_init, ccw, __VA_ARGS__);              \
-         MACHINE_VER_DEPRECATION(__VA_ARGS__);                                 \
--        if (latest) {                                                         \
--            mc->alias = "s390-ccw-virtio";                                    \
--            mc->is_default = true;                                            \
--        }                                                                     \
-+        classinitextra                                                        \
-     }                                                                         \
-     static const TypeInfo MACHINE_VER_SYM(info, ccw, __VA_ARGS__) =           \
-     {                                                                         \
-@@ -999,10 +996,13 @@ static const TypeInfo ccw_machine_info = {
-     type_init(MACHINE_VER_SYM(register, ccw, __VA_ARGS__))
- 
- #define DEFINE_CCW_MACHINE_AS_LATEST(major, minor) \
--    DEFINE_CCW_MACHINE_IMPL(true, major, minor)
-+    DEFINE_CCW_MACHINE_IMPL({ \
-+            mc->alias = "s390-ccw-virtio"; \
-+            mc->is_default = true; \
-+        }, major, minor)
- 
- #define DEFINE_CCW_MACHINE(major, minor) \
--    DEFINE_CCW_MACHINE_IMPL(false, major, minor)
-+    DEFINE_CCW_MACHINE_IMPL({}, major, minor)
- 
- 
- static void ccw_machine_11_2_instance_options(MachineState *machine)
-diff --git a/include/hw/core/boards.h b/include/hw/core/boards.h
-index a45495db81f..b1dfa6e7c75 100644
---- a/include/hw/core/boards.h
-+++ b/include/hw/core/boards.h
-@@ -464,7 +464,7 @@ struct MachineState {
-  * For example, a macro that can be used to define versioned
-  * 'virt' machine types would look like:
-  *
-- *  #define DEFINE_VIRT_MACHINE_IMPL(latest, ...) \
-+ *  #define DEFINE_VIRT_MACHINE_IMPL(classinitextra, ...) \
-  *      static void MACHINE_VER_SYM(class_init, virt, __VA_ARGS__)( \
-  *          ObjectClass *oc, \
-  *          void *data) \
-@@ -473,9 +473,7 @@ struct MachineState {
-  *          MACHINE_VER_SYM(options, virt, __VA_ARGS__)(mc); \
-  *          mc->desc = "QEMU " MACHINE_VER_STR(__VA_ARGS__) " Virtual Machine"; \
-  *          MACHINE_VER_DEPRECATION(__VA_ARGS__); \
-- *          if (latest) { \
-- *              mc->alias = "virt"; \
-- *          } \
-+ *          classinitextra \
-  *      } \
-  *      static const TypeInfo MACHINE_VER_SYM(info, virt, __VA_ARGS__) = { \
-  *          .name = MACHINE_VER_TYPE_NAME("virt", __VA_ARGS__), \
-@@ -494,23 +492,25 @@ struct MachineState {
-  *
-  *  // Normal 2 digit, marked as latest e.g. 'virt-9.0'
-  *  #define DEFINE_VIRT_MACHINE_LATEST(major, minor) \
-- *      DEFINE_VIRT_MACHINE_IMPL(true, major, minor)
-+ *      DEFINE_VIRT_MACHINE_IMPL({ \
-+ *              mc->alias = "virt"; \
-+ *          }, major, minor)
-  *
-  *  // Normal 2 digit e.g. 'virt-9.0'
-  *  #define DEFINE_VIRT_MACHINE(major, minor) \
-- *      DEFINE_VIRT_MACHINE_IMPL(false, major, minor)
-+ *      DEFINE_VIRT_MACHINE_IMPL({}, major, minor)
-  *
-  *  // Bugfix 3 digit e.g. 'virt-9.0.1'
-  *  #define DEFINE_VIRT_MACHINE_BUGFIX(major, minor, micro) \
-- *      DEFINE_VIRT_MACHINE_IMPL(false, major, minor, micro)
-+ *      DEFINE_VIRT_MACHINE_IMPL({}, major, minor, micro)
-  *
-  *  // Tagged 2 digit e.g. 'virt-9.0-extra'
-  *  #define DEFINE_VIRT_MACHINE_TAGGED(major, minor, tag) \
-- *      DEFINE_VIRT_MACHINE_IMPL(false, major, minor, _, tag)
-+ *      DEFINE_VIRT_MACHINE_IMPL({}, major, minor, _, tag)
-  *
-  *  // Tagged bugfix 2 digit e.g. 'virt-9.0.1-extra'
-  *  #define DEFINE_VIRT_MACHINE_TAGGED(major, minor, micro, tag) \
-- *      DEFINE_VIRT_MACHINE_IMPL(false, major, minor, micro, _, tag)
-+ *      DEFINE_VIRT_MACHINE_IMPL({}, major, minor, micro, _, tag)
-  */
- 
- #define DEFINE_MACHINE_EXTENDED(namestr, PARENT_NAME, InstanceName, \
-diff --git a/include/hw/i386/pc.h b/include/hw/i386/pc.h
-index 4aa5b02fe35..fd4b9a448c5 100644
---- a/include/hw/i386/pc.h
-+++ b/include/hw/i386/pc.h
-@@ -305,7 +305,7 @@ extern const size_t pc_compat_4_2_len;
-     DEFINE_PC_MACHINE_EXTENDED(suffix, namestr, initfn, optsfn, true)
- 
- 
--#define DEFINE_PC_VER_MACHINE(namesym, namestr, initfn, isdefault, malias, ...) \
-+#define DEFINE_PC_VER_MACHINE(namesym, namestr, initfn, classinitextra, ...) \
-     static void MACHINE_VER_SYM(init, namesym, __VA_ARGS__)( \
-         MachineState *machine) \
-     { \
-@@ -319,8 +319,7 @@ extern const size_t pc_compat_4_2_len;
-         MACHINE_VER_SYM(options, namesym, __VA_ARGS__)(mc); \
-         mc->init = MACHINE_VER_SYM(init, namesym, __VA_ARGS__); \
-         MACHINE_VER_DEPRECATION(__VA_ARGS__); \
--        mc->is_default = isdefault; \
--        mc->alias = malias; \
-+        classinitextra \
-     } \
-     static const TypeInfo MACHINE_VER_SYM(info, namesym, __VA_ARGS__) = \
-     { \
 -- 
 2.56.1
 
