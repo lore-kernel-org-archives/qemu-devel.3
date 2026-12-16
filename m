@@ -1,94 +1,95 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBD78606A31D
-	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 08:09:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C4CA606A31F
+	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 08:20:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=e3R6eGgr;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=UHVDwVOn
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Zro8pfnA;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=aihMlUzL
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdk3k-0002uL-4o; Wed, 16 Dec 2026 03:08:24 -0500
+	id 1xdkEq-0005tz-K5; Wed, 16 Dec 2026 03:19:52 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <thuth@redhat.com>) id 1xdk3i-0002u4-TO
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 03:08:22 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ (Exim 4.90_1) (envelope-from <thuth@redhat.com>) id 1xdkEo-0005sO-Fj
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 03:19:50 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <thuth@redhat.com>) id 1xdk3g-0004M6-W7
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 03:08:22 -0500
+ (Exim 4.90_1) (envelope-from <thuth@redhat.com>) id 1xdkEk-0000Pi-Uu
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 03:19:48 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797408498;
+ s=mimecast20190719; t=1797409185;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
- bh=osHOQSpn7roqObPRGQQKAR1JDAn9wD5bNeopnS73bao=;
- b=e3R6eGgrt+URGi79fsTUN1hUKnSCyxgdWTR3ZY9a8/0Nnfz/Tto/C95eFW9ZOPyEBBPRdK
- +GNVuSLZGRXQ2zofSNWxwDCF/X5pUq+3zIsQDZOXPYFzYTfX4YMCDhjWVhLa1r/xwaWCOp
- 0fxQ/y74XZM7WCZvgcNS20JGT8QbIEU=
+ bh=zysHEPoUsmQSc/FHogdJPWtnlhsR0Mvp/39fYeQmFVA=;
+ b=Zro8pfnArrdJDLwwMKnjmxnbEXDrs8ciJJE0+qb5JBjvnQnKoGBCa3a3aznEqYkn9G/n06
+ y0OKpx0zhl+J/2SkrI/mkM9uVZfhHSK89gheEa9C77aTzK2aqOTxgDJSPWXVR17C7jJTPm
+ LXF8GtJAK6mN+9XGtxjOYVvbPj8KzP8=
 Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
  [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-62-Yn3HEKpnPwmYQ1031r4Zhw-1; Wed, 16 Dec 2026 08:08:16 +0000
-X-MC-Unique: Yn3HEKpnPwmYQ1031r4Zhw-1
-X-Mimecast-MFC-AGG-ID: Yn3HEKpnPwmYQ1031r4Zhw_1797408495
+ us-mta-557-6K1BgiAaOdeykH6yic9qOg-1; Wed, 16 Dec 2026 08:19:43 +0000
+X-MC-Unique: 6K1BgiAaOdeykH6yic9qOg-1
+X-Mimecast-MFC-AGG-ID: 6K1BgiAaOdeykH6yic9qOg_1797409182
 Received: by mail-wr1-f72.google.com with SMTP id
- ffacd0b85a97d-4c42d1a8d38so1113253f8f.3
- for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 00:08:16 -0800 (PST)
+ ffacd0b85a97d-48fcb657f32so1155404f8f.2
+ for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 00:19:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1797408495; x=1798013295; darn=nongnu.org;
+ d=redhat.com; s=google; t=1797409182; x=1798013982; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
  :content-language:references:cc:to:subject:user-agent:mime-version
  :date:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=osHOQSpn7roqObPRGQQKAR1JDAn9wD5bNeopnS73bao=;
- b=UHVDwVOnH28GLAAtYcrkViGociHhRmX96Kk5II+mbwID0Gl70fHfGnpbQtYoDz3rmL
- rwW7YSLGvIYw0n+IELAyQ7Nx/GUTWpkDDNjc5BTIc+OkI/YEac3PfCs9Ogsd/cW9cV5I
- M9TCRvHyEUO8L5d+MXVXwtqU/d5vi4PvBjcE2lc9fVVabJsQNWn4D+I+RASdV1ptJhfo
- ShSwDY5hHhyqZp5GMIwREOker112cyRleV2WQD7kQb9yKQB/IQr3n7pCDZc16M5EJdpq
- nFErO3iDOwD11nc45+M3m+I/aoeZ+z+EP30UK+GPePd7psf91bHD0imy9A4qd93OePHF
- 24wA==
+ :content-type; bh=zysHEPoUsmQSc/FHogdJPWtnlhsR0Mvp/39fYeQmFVA=;
+ b=aihMlUzLq6hit2zIMktSXCdB5zctv+0mDwFEkv251/pWCUHWSKs+5VXKPzzZdcd8bC
+ gfhyGlXpItt8U4N9C3t3XwbxzYaOUNS2fWhU6E2wC4LLE4vPL3+L0RxM/mxfh8QjMZty
+ 2M8vS++ykRWBg7LPd3vp8gCJNX3NXMUqDFlij1MonvvhJCm6aL8GVviqHat5Fsbm47Rq
+ /FXNZCV/PeexBB2jCW4UODGypdn65/jRm1tC+zCjup/paGp7MCo7ZzxZYeHvnVJvRf5a
+ YQEAjMee78uHYt94dP5p167p6U5E10Eg0dT7jSneBZo0lTj8Cu+ELgMpey3MAYEvX8s0
+ QbzQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797408495; x=1798013295;
+ d=1e100.net; s=20260707; t=1797409182; x=1798013982;
  h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
  :content-language:references:cc:to:subject:user-agent:mime-version
  :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=osHOQSpn7roqObPRGQQKAR1JDAn9wD5bNeopnS73bao=;
- b=QGogoLgXv5DBB0FxkUiMytCvlfe6oraDI3F3fU+w+UGs9LWHcltpwd6iHRIShvDWvJ
- aGgSWZp++Qgp77i7qSq7Vcw64x4rXRFhPOdUoejztIfy9FrA6pv/bucaVB5g28xi5cAo
- J73Cj1nQQSURBSPReMGfJH6jaZTkjYsU4haWf9lyydu5CTEZocOV+sEAce8Ppjf2BOW7
- UZCt7wxfIhFdXWC1R0cLzj+Nj6z438+BIAddJ5hXAumIFWaDDpR7VceG0uDoAqD9YKcu
- 4S1jTjerYXiw8c/MJR0M6gI6JcEZ1H+r2nXADN4yxVZ72sJHyHDKGYD5a/F1clHIrhx3
- HQhg==
+ bh=zysHEPoUsmQSc/FHogdJPWtnlhsR0Mvp/39fYeQmFVA=;
+ b=wskt+ecVl83wIEVEvFucDkW9OTX+cwMeTNnQxYAfWsyfV+jkHA0rPYwUaKAC4LdoeM
+ ZzMKP78rebayvwdGoaRUF+8trb+XEB/Gxr5kTvvQc/4DLruzymK9PLg2EH24CXy2D7Yb
+ RfJSCzPnMe/yiVLCaDIXbgYwsEgl20CqS+aEzULioh87wikJFq0pTfeiS3bG/qqDtbNi
+ MGX0IdLOFUU7BUpjJBo1TYOuDaw57SxtJf2EkqZeUD6+AVTTms3DMudGGFXyLC7gCpAr
+ sviRj6tSGEGU95oiAd9tO7OAtwK7IGBZaVODv2XsXmkIQGdO/jggu0iM5fpHxU2p54Dp
+ kGvg==
 X-Forwarded-Encrypted: i=1;
- AL+hErEHDrd9cWVbhW1hx4j/QiW67dYvqdHYCTsN2g1fYm8dPvwuTBsHHrmAJi2x76oXu/LmK7GATCm/mV9Z@nongnu.org
-X-Gm-Message-State: AB4q+uGhfN9UzmEMkZpeOwd8Q+a78Dz6WjLeLGa5GHEucIVAkpAGWeyI
- Kzks6Xq1w49qq7GkxM3GK/QHPKj+SiqpLqCy4yEQ56Nn7KByWAQwE7f2sV6Kf/xM+jbx6Z3N1CB
- ZR4rapqrSa56RCo80olk2dIK+vU4bxWY/+NnN7Ym7J61VQxw3lROKMXMM
-X-Gm-Gg: AZFdTZd4XuAeB+i5xDUkVVcRFXG8Mwg5SxmIrk4ZsiXpPQg3KLrLZiePyeWEO50Yl/b
- C4R6rc/0h/PuumJAVR3WXOtO7NyXMNJjJDVzhXGuw81r0E5uM4/DGRDZOYN7Kfisd9Osb1Ag7RL
- f8btD7/zm5pXMIqU2FxDHeuOE2EL3leer9JCIS1gGcluuiVhdznACwZs2n0GO/YSoCKxRkhguCf
- LcG0rZTiIshljH02RpY/52ZkUkwLT0YfHfWGABasOLVAi5DqRTyJvMIUHuN4DdErJ2KsylXpFxu
- /dZ9vrUTseppAww8zPPu7f+tcuovvo6I8DyO10Y0tAVI+7qAO3LGlPsiEBn/mRSc1b+oBAtPyvd
- D57QtNiYahhIvBcsi5UCSFSK02+68Wge7uLnx6pq+aB2/nZ4NDzKaDh0=
-X-Received: by 2002:a05:6000:26c6:b0:4e3:4ebc:74f3 with SMTP id
- ffacd0b85a97d-4ea5e1def60mr3400252f8f.49.1797408495263; 
- Wed, 16 Dec 2026 00:08:15 -0800 (PST)
-X-Received: by 2002:a05:6000:26c6:b0:4e3:4ebc:74f3 with SMTP id
- ffacd0b85a97d-4ea5e1def60mr3400187f8f.49.1797408494760; 
- Wed, 16 Dec 2026 00:08:14 -0800 (PST)
+ AL+hErEAiVIvpeCu8H9CZr+MgzyiJOBr+CBhK7cDhGMglj+GF1s9+SewFAUYaai5deU4Hiw2E2+RAPLua4bX@nongnu.org
+X-Gm-Message-State: AB4q+uG4/kbiCI8XETR7niU+CN/vOdp3+HjhZ1HMkkcX2KNZIKIwjDLS
+ zzo/y9pzzlIte3Ir1xvSCBnBiyRr/qZAKwagGcCt0M/X1Hj90DTc4B3vog59M5+AmWg9IvNcUU8
+ /H0lbYwAKATZw6LYCeFpc67MYgp26GsOnHq5R9+uw+sjJnL0ymLnVdTVx
+X-Gm-Gg: AZFdTZfLgLZxT4BVK+964ctn98sj6wN2KuVXZIiQMJ3N6EKp8gG0msx/lvrlT2u4wn8
+ ZQQ76TFhLqSIqCpYiVM25gUQCuqO2UTV3YCeEMQELbqwBiVr1Lg6gxej7kjNF/I39mfv5O2hAmS
+ PLJ6IrXpew5kE0rhlEgKPmHb7wC0SdAEdsl7B/8vCg6sWinYTapIQUFDyM71hVlVWt/tQiGCj2y
+ SzZgfe7/IImkMMaQ6bmdy1G6rc2QL/4QkxaapqeRtvCCPN4c9OkZ7AH45i62DiLm3I0X2YDh/dD
+ nYxAJT5Z02q42peOVlWiW7Najxq3nQsgz39W7RQomQri4od0oWBD9ZXeztiUHvENN+KhI+gqvii
+ uE4gE065Wds+z2LDlOwmhw/8r7cHPFYoE9Diw5DvhABaB6bb8bSC4E/Y=
+X-Received: by 2002:a05:6000:25c3:b0:4dd:1803:25e7 with SMTP id
+ ffacd0b85a97d-4ea7c8517a7mr2753458f8f.19.1797409182384; 
+ Wed, 16 Dec 2026 00:19:42 -0800 (PST)
+X-Received: by 2002:a05:6000:25c3:b0:4dd:1803:25e7 with SMTP id
+ ffacd0b85a97d-4ea7c8517a7mr2753426f8f.19.1797409182011; 
+ Wed, 16 Dec 2026 00:19:42 -0800 (PST)
 Received: from [192.168.0.9] ([47.64.115.32]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ea5b994ad4sm3939083f8f.12.2026.12.16.00.08.12
+ ffacd0b85a97d-4ea5c3280b0sm4372635f8f.39.2026.12.16.00.19.40
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 16 Dec 2026 00:08:14 -0800 (PST)
-Message-ID: <51f5f5cc-3769-4778-97ea-384ff8e400df@redhat.com>
-Date: Wed, 16 Dec 2026 09:08:11 +0100
+ Wed, 16 Dec 2026 00:19:41 -0800 (PST)
+Message-ID: <4e80b146-dc05-4759-a4b1-6310a1522c73@redhat.com>
+Date: Wed, 16 Dec 2026 09:19:39 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 08/15] net/net: Convert to use engage_reentrancy_guard()
+Subject: Re: [PATCH 09/15] system/memory.c: Convert to
+ engage_reentrancy_guard()
 To: Peter Maydell <peter.maydell@linaro.org>, qemu-devel@nongnu.org
 Cc: qemu-stable@nongnu.org, Paolo Bonzini <pbonzini@redhat.com>,
  Stefan Hajnoczi <stefanha@redhat.com>,
@@ -97,7 +98,7 @@ Cc: qemu-stable@nongnu.org, Paolo Bonzini <pbonzini@redhat.com>,
  =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  =?UTF-8?Q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>
 References: <20261215190627.3850482-1-peter.maydell@linaro.org>
- <20261215190627.3850482-9-peter.maydell@linaro.org>
+ <20261215190627.3850482-10-peter.maydell@linaro.org>
 Content-Language: en-US
 From: Thomas Huth <thuth@redhat.com>
 Autocrypt: addr=thuth@redhat.com; keydata=
@@ -142,18 +143,18 @@ Autocrypt: addr=thuth@redhat.com; keydata=
  oiT+z+/E59qj/EKfyce3sbC9XLjXv3mHMrq1tKX4G7IJGnS989E/fg6crv6NHae9Ckm7+lSs
  IQu4bBP2GxiRQ+NV3iV/KU3ebMRzqIC//DCOxzQNFNJAKldPe/bKZMCxEqtVoRkuJtNdp/5a
  yXFZ6TfE1hGKrDBYAm4vrnZ4CXFSBDllL59cFFOJCkn4Xboj/aVxxJxF30bn
-In-Reply-To: <20261215190627.3850482-9-peter.maydell@linaro.org>
+In-Reply-To: <20261215190627.3850482-10-peter.maydell@linaro.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=thuth@redhat.com;
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=thuth@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -42
 X-Spam_score: -4.3
 X-Spam_bar: ----
 X-Spam_report: (-4.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.523,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -174,71 +175,73 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Am 15.12.26 um 20:06 schrieb Peter Maydell:
-> Convert the qemu_deliver_packet_iov() code to use the new engage and
-> restore functions for the device's reentrancy guard.  This conversion
-> isn't a behaviour change, but it's tricky enough to be worth giving
-> its own commit because the "guard was already set" behaviour is not
-> totally obviously the same.
-> 
-> Previously if engaged_in_io was set we would not set the local
-> owned_reentrancy_guard pointer, and then not clear the value on exit.
-> Now we will always set the pointer, but we restore it to its old
-> value on exit, so if it was already set when we came in we'll restore
-> it to set on exit.
-> 
+> Convert the system/memory.c code to use engage_reentrancy_guard()
+> and restore_reentrancy_guard() instead of open-coding handling
+> of the engaged_in_io flag. This conversion gives equivalent
+> behaviour to the old code:
+>   * if the guard was already engaged then we will return early,
+>     leaving the guard in its existing state
+>   * if the guard was not engaged then we will set it across
+>     the calls to the MR access functions, and clear it on exti
+
+s/exti/exit/
+
+Apart from the typo, patch looks fine to me, so:
+Reviewed-by: Thomas Huth <thuth@redhat.com>
+
+
 > Cc'd to stable because a bugfix will depend on all users of
 > guards using these functions.
 > 
 > Cc: qemu-stable@nongnu.org
 > Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
 > ---
->   net/net.c | 13 +++++--------
->   1 file changed, 5 insertions(+), 8 deletions(-)
+>   system/memory.c | 14 ++++++++------
+>   1 file changed, 8 insertions(+), 6 deletions(-)
 > 
-> diff --git a/net/net.c b/net/net.c
-> index 7c7fb4bd30e..528a63b4a59 100644
-> --- a/net/net.c
-> +++ b/net/net.c
-> @@ -852,12 +852,12 @@ static ssize_t qemu_deliver_packet_iov(NetClientState *sender,
->                                          int iovcnt,
->                                          void *opaque)
->   {
-> -    MemReentrancyGuard *owned_reentrancy_guard;
-> +    MemReentrancyGuard *owned_reentrancy_guard = NULL;
->       NetClientState *nc = opaque;
->       int ret;
->       struct virtio_net_hdr_v1_hash vnet_hdr = { };
->       g_autofree struct iovec *iov_copy = NULL;
-> -
-> +    bool last_engaged_in_io;
+> diff --git a/system/memory.c b/system/memory.c
+> index 56c5dd6c8ab..bbbf43184a7 100644
+> --- a/system/memory.c
+> +++ b/system/memory.c
+> @@ -534,7 +534,8 @@ static MemTxResult access_with_adjusted_size(hwaddr addr,
+>       unsigned access_size;
+>       unsigned i;
+>       MemTxResult r = MEMTX_OK;
+> -    bool reentrancy_guard_applied = false;
+> +    MemReentrancyGuard *mem_guard = NULL;
+> +    bool last_engaged_in_io = false;
+>   
+>       if (!access_size_min) {
+>           access_size_min = 1;
+> @@ -546,14 +547,15 @@ static MemTxResult access_with_adjusted_size(hwaddr addr,
+>       /* Do not allow more than one simultaneous access to a device's IO Regions */
+>       if (mr->dev && !mr->disable_reentrancy_guard &&
+>           !mr->ram_device && !mr->ram && !mr->rom_device && !mr->readonly) {
+> -        if (mr->dev->mem_reentrancy_guard.engaged_in_io) {
+> +        mem_guard = &mr->dev->mem_reentrancy_guard;
+> +        last_engaged_in_io = engage_reentrancy_guard(mem_guard);
+> +        if (last_engaged_in_io) {
+>               warn_report_once("Blocked re-entrant IO on MemoryRegion: "
+>                                "%s at addr: 0x%" HWADDR_PRIX,
+>                                memory_region_name(mr), addr);
+> +            restore_reentrancy_guard(mem_guard, last_engaged_in_io);
+>               return MEMTX_ACCESS_ERROR;
+>           }
+> -        mr->dev->mem_reentrancy_guard.engaged_in_io = true;
+> -        reentrancy_guard_applied = true;
+>       }
+>   
+>       /* FIXME: support unaligned access? */
+> @@ -570,8 +572,8 @@ static MemTxResult access_with_adjusted_size(hwaddr addr,
+>                           access_mask, attrs);
+>           }
+>       }
+> -    if (mr->dev && reentrancy_guard_applied) {
+> -        mr->dev->mem_reentrancy_guard.engaged_in_io = false;
+> +    if (mem_guard) {
+> +        restore_reentrancy_guard(mem_guard, last_engaged_in_io);
+>       }
+>       return r;
+>   }
 
-Maybe pre-initialize this variable to false, to avoid that older GCC 
-versions might complain about using maybe unitialized variables? At least 
-we're doing this in timer_run_callback() already (see previous patch).
-
->       if (nc->link_down) {
->           return iov_size(iov, iovcnt);
-> @@ -867,12 +867,9 @@ static ssize_t qemu_deliver_packet_iov(NetClientState *sender,
->           return 0;
->       }
->   
-> -    if (nc->info->type != NET_CLIENT_DRIVER_NIC ||
-> -        qemu_get_nic(nc)->reentrancy_guard->engaged_in_io) {
-> -        owned_reentrancy_guard = NULL;
-> -    } else {
-> +    if (nc->info->type == NET_CLIENT_DRIVER_NIC) {
->           owned_reentrancy_guard = qemu_get_nic(nc)->reentrancy_guard;
-> -        owned_reentrancy_guard->engaged_in_io = true;
-> +        last_engaged_in_io = engage_reentrancy_guard(owned_reentrancy_guard);
->       }
->   
->       if ((flags & QEMU_NET_PACKET_FLAG_RAW) && nc->vnet_hdr_len) {
-> @@ -891,7 +888,7 @@ static ssize_t qemu_deliver_packet_iov(NetClientState *sender,
->       }
->   
->       if (owned_reentrancy_guard) {
-> -        owned_reentrancy_guard->engaged_in_io = false;
-> +        restore_reentrancy_guard(owned_reentrancy_guard, last_engaged_in_io);
->       }
-Reviewed-by: Thomas Huth <thuth@redhat.com>
 
