@@ -1,100 +1,102 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 289CE606A31F
-	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 09:14:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E952606A32E
+	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 09:14:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=C+LTE497;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=K9EoE8ti
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ikIWQvbE;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=okbe0dfy
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdl58-00036S-Ui; Wed, 16 Dec 2026 04:13:54 -0500
+	id 1xdl5g-0003BY-9Z; Wed, 16 Dec 2026 04:14:28 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xdl57-00036A-5t
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 04:13:53 -0500
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xdl5d-0003BC-Qe
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 04:14:25 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xdl54-0001dD-Va
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 04:13:52 -0500
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xdl5c-00075J-0N
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 04:14:25 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797412427;
+ s=mimecast20190719; t=1797412463;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
- bh=EJpOJgUgdgKCjBTLDZhupVEGMevGKj3KycCqRZrDBpQ=;
- b=C+LTE497JW8LdzJmfCm0FRHa890Hxr+RxB2XU0wvPYvyCgApS+omT+r+6scWU3rXPWx+FA
- cD5QmsKScbu6kuy8tnWI06vCJZWMeUWP0dJssVbGbjwzk+NZoINdrHzddEUTHTXhmxktqs
- 9yH5X4ru4erSvM7zA/A0hcbtIsgTgCo=
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
- [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=RhwnAIyps//vF1q7ViKwl5F9UG2X22A8Repz9d81hJ8=;
+ b=ikIWQvbE+L0GVeAY4dR85QB+CfscA0bjbSrrUIOtEmSbj65zg9fUvWZoDh3t7dbGt4TOWF
+ yQdgbVwmCA8PEjVpNSXJEcU+vmxyvLAcOjDp2OsMZ9LUS5ihfUTRwaBeDXHliiXqI0Sbbq
+ 1glhcS+omLZcVufBo9iCjysZlbAxrbY=
+Received: from mail-ej1-f72.google.com (mail-ej1-f72.google.com
+ [209.85.218.72]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-563-e183ot33PNmfSB5PyaiHmw-1; Wed, 16 Dec 2026 09:13:45 +0000
-X-MC-Unique: e183ot33PNmfSB5PyaiHmw-1
-X-Mimecast-MFC-AGG-ID: e183ot33PNmfSB5PyaiHmw_1797412425
-Received: by mail-wr1-f71.google.com with SMTP id
- ffacd0b85a97d-4a7c864000eso1041952f8f.0
- for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 01:13:45 -0800 (PST)
+ us-mta-91-0_NnctY0P3SfV6shxIac1Q-1; Wed, 16 Dec 2026 09:14:22 +0000
+X-MC-Unique: 0_NnctY0P3SfV6shxIac1Q-1
+X-Mimecast-MFC-AGG-ID: 0_NnctY0P3SfV6shxIac1Q_1797412460
+Received: by mail-ej1-f72.google.com with SMTP id
+ a640c23a62f3a-c565de31d0aso125530966b.0
+ for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 01:14:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1797412424; x=1798017224; darn=nongnu.org;
+ d=redhat.com; s=google; t=1797412460; x=1798017260; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:autocrypt
  :content-language:from:references:cc:to:subject:user-agent
  :mime-version:date:message-id:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=EJpOJgUgdgKCjBTLDZhupVEGMevGKj3KycCqRZrDBpQ=;
- b=K9EoE8tiVqEmCOc3V12cqcdLWv8dy+K+GXngjYMngFBcYjJESuyjIB0xC1O5P3hMWL
- Q0++uOuBr9syLr80xwIKecyoYiLD7HjPqfJuTGKCNqkni1+CVhzav7ykPf2uc8n9DD4m
- KP+ZnEQSVnN3GEhPMFWAKWUKxSLnaF3H5gH41xOk42PM2tGdNFzad0fZ/1tfcIMsI4/x
- OqkbGPtqVfIj3mfLKysX9TtRzAfehtd2TuPp0Gceu4MY9Zh8QG1pHN/cH0UHACv7/AbW
- uZeIHfx+n9pTXncwQ/D77AWIfWQwIEeDFmrOPBkTdxBO9Oe9n4W2utHSD9YbaTWv+Y6n
- xefw==
+ bh=RhwnAIyps//vF1q7ViKwl5F9UG2X22A8Repz9d81hJ8=;
+ b=okbe0dfyP8yn8rwxXFvHhOOjOovqEjDGAxGdj/+yrzSkL2m7xbOR19zTsj/KnGvP8U
+ Rik4CNSNgrKap9uo2X1fvkGekk9vMmIRt2hV20CJtZ7sMRae1rzMbyxnlDrDlGD6NPwK
+ C1ADrPHMpWbQqaWtU86eu4jrK/fYV2FjAs6vTm99oAmo+nJF1yJaqX5ey38tk/nquaY7
+ EbpHxWwIj8tStpF55b6Ce0PVQUDr7LXt2N8cncsmSL7GEFmucd6K3D5wc/dC7229G2Du
+ bQmTboHk8/c/qSj8B77BFdTMNKFKTBj+h9UUgbbRTjAu4r5TAO4DVs7ciL1BOcMpOhY0
+ fb4g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797412424; x=1798017224;
+ d=1e100.net; s=20260707; t=1797412460; x=1798017260;
  h=content-transfer-encoding:content-type:in-reply-to:autocrypt
  :content-language:from:references:cc:to:subject:user-agent
  :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=EJpOJgUgdgKCjBTLDZhupVEGMevGKj3KycCqRZrDBpQ=;
- b=oLOsRWidrixnLO8EzVkAXv6Oqv3UBZ9/J33rpniS1cUEe0lrVl+HtI3kBjMDg9xgAo
- R34poMupFjUVrGeQWR4nipYq8prlrIrWmNTqjW7W8GChOXeaN6bSkrok4f32l3byBgdI
- Y+B5B+1Wk2zZVbfov/ENMrEb3KyJ1Ut+Yk+WJrDIo2k0NlIf8do0fkuf0FXq9Fae05qU
- AqAHXaGdnb/yA9hRcroyl5jM6lZljADezCPRvhtFBH2SZ02sYF0f/66dzc1mUu74W0ZQ
- ZqQ6q8HplSHZrjrO9BM0yU3jAaC3qojenQTJDtRKcSkY62LGM9nZTPfNz9OPt1cQyTIv
- RIXg==
-X-Gm-Message-State: AB4q+uFjXjwnyL/s9McbZbFwllcN37dJEtHLnkcD9BeoaItHXJJT6QOr
- K5Ctknuk6LKThm5sVHSFubRIv6BSDMgSVBFNiudz8iz3fewTPXpcBH2IGQNzPhMSRfOeiy7QUTI
- 4ToL+HOQPa7Ye+xcitF6HyErP+ZgPhOA3guz3d+nahNUl2RYwgV0pMEtzZruOTRkh6RK4Z2bSgV
- 8QeVYr9Nx5J+28oqCTLbSqvZH9L4qHvASq2A==
-X-Gm-Gg: AZFdTZcXXIvM5pvCPrW45kWRoonwZWdNGYeGU2/Jj9RLXY11l/gtQACzICbg8xEpg9u
- 4PAi/q9XMbOCuvECQDlAszA+QJyEHwH9EUG/uI5vGp24MCyOHR9yrL+mkslTd0LSX5yvbQ28Mmk
- sd8Npv9wxNRuDLemuVXj35hFP53k+LlKu/JBpQj579D3xNig05//kVEgvlDHsCNv8fjoTtwlrAO
- 3PvxUJUHlEv2tnUzDgJgt0uqiET3bn6psfaunoIsmTihlnJyJaUYhkV/CZbvvadOfRXrOuBp26P
- Wl9mLZM/m7DIKSksGg56jl84U8OzGhlTAVbSrK0uK32MFyDm/JmGx3xTXASClq5JnR57+9w1DlB
- 0utTxc6LtLmXzftaXZoEDBBfLgHRxVV/kkocJhfLqvCcLk46NCNmI727HendZ4i2wnJ41x/eJxa
- NqAkQUZfNpO0Ty5qoqkW9J087F
-X-Received: by 2002:a05:6000:2dc5:b0:4ea:8875:f632 with SMTP id
- ffacd0b85a97d-4ea8875f675mr2922333f8f.51.1797412424550; 
- Wed, 16 Dec 2026 01:13:44 -0800 (PST)
-X-Received: by 2002:a05:6000:2dc5:b0:4ea:8875:f632 with SMTP id
- ffacd0b85a97d-4ea8875f675mr2922276f8f.51.1797412424039; 
- Wed, 16 Dec 2026 01:13:44 -0800 (PST)
+ bh=RhwnAIyps//vF1q7ViKwl5F9UG2X22A8Repz9d81hJ8=;
+ b=EdljZ/n8Q4Y9MJS+9JX8MziEvCxnnxIIKDuoy6IsFQlwljeqsGLWrfDS/FSQsnncpW
+ OyIpVZcQeVIz9Lcp35J1QuNWWuWrbAKzJ3aOBSjaVqUWVMHzDz9g41E8+dAHxr+bfbXi
+ iqzvCawDOy+fGhya95KW5ocdD9iLpBMhcomh2TAOvQ0Kc5O5FtjuELcftGxic73MGIxj
+ s+oE6yk77nLqgzUxqzZg+a/7SmZCdh4At4y7TpiJuhosljtivUftzbcqzqOGk0AtZW0E
+ ZjJ86n8qCLlwBPa5dN9P/ZZ2+SI7cIPKrfiROQncrC/Eg8U86xWAKnAG32c7MBa3rl0i
+ N5Zw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFxiBLX9TdlK8AgqjmNRAbZgTkkZj6Ihhfjbj67WeBhRNieOjDum6vFsAfT7AMuyHsjq0GDCBJTN/GK@nongnu.org
+X-Gm-Message-State: AB4q+uERxRhgBFeJoagSRFUBNmU0NNS3fTbydkMABhq2Gs8zMftmS768
+ x1UZ0TiI99Dr/kHEavLhgd7DGis1My2Byn1PtNmENvlB/Pe0ZKIy7pZWJZYhi16FVAxApGcbp5H
+ 9HUUYgjlk2D0iuXh96Omvp+JdBAHXuqiKuUXun7DsWTGdtNnHMUtpHfUYRB9k9UZQ
+X-Gm-Gg: AZFdTZd8Iqo8981CuTcYQOdLJ2RPBKtlIfxuv9QRCKe1A7cVd9Psu6HBl6TEBJDNXYP
+ IHoUCGnzkCvu9YUAU49ntl9a37He1VdkbjIJFdNtVw6Za7oKDA961NeeDQ7c4H4QVKG7C9uwTp8
+ WtvIkZEB2uGupTudY5uKuKYewEEvxiuH3igl3JVZrl7Eygwlm2xt1gLKCuew4Q5j4EftBQPPLd8
+ dSkcL+UjdcFjOPvMhLYXIKtHe06bHWZIr0liKu7RuipcMfF2veUKQJk62Oeqpn9HmrFfUkuSrRr
+ VefS3Rchhfxmx32AU4aeJ+ncfk73k3GwEd3rkpv9Zqcc2aj5BLRg7LGXVVpgo6A8lKhqit+YTbV
+ rYLNFekYL7d1JWJg73K8tdwdy7ixWQaThBJ/TDbWvwj+i60jOKe2vaw7VMHLvm6Oq/I9jfoP7LO
+ imCQBP/tqRFSoNGHMUfwm5EWnh
+X-Received: by 2002:a17:907:a30c:b0:c55:e789:18b5 with SMTP id
+ a640c23a62f3a-c5675015c0amr95353966b.29.1797412459884; 
+ Wed, 16 Dec 2026 01:14:19 -0800 (PST)
+X-Received: by 2002:a17:907:a30c:b0:c55:e789:18b5 with SMTP id
+ a640c23a62f3a-c5675015c0amr95351866b.29.1797412459344; 
+ Wed, 16 Dec 2026 01:14:19 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:11c3:86f0:970c:89f0:ad32:f84d?
  ([2a01:e0a:11c3:86f0:970c:89f0:ad32:f84d])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ea5c3283e2sm4423449f8f.40.2026.12.16.01.13.43
+ ffacd0b85a97d-4ea5c8e75a6sm4082503f8f.52.2026.12.16.01.14.18
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 16 Dec 2026 01:13:43 -0800 (PST)
-Message-ID: <8415f22f-1091-4937-b67f-30b49f36ff98@redhat.com>
-Date: Wed, 16 Dec 2026 10:13:42 +0100
+ Wed, 16 Dec 2026 01:14:18 -0800 (PST)
+Message-ID: <437f51eb-faa9-4608-b65f-ebd1e15598ad@redhat.com>
+Date: Wed, 16 Dec 2026 10:14:18 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH for-12.0 v2 0/8] vfio/pci: Split pci.c
-To: qemu-devel@nongnu.org
+Subject: Re: [PATCH v5 0/3] vfio/pci: Wait for NVIDIA GB202 FSP readiness
+ after reset
+To: "Gustavo A." <gustavogyn@gmail.com>, qemu-devel@nongnu.org
 Cc: Alex Williamson <alex@shazbot.org>
-References: <20261214072545.3299178-1-clg@redhat.com>
+References: <179668815252.363858.34927632608875240@gmail.com>
 From: =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@redhat.com>
 Content-Language: en-US, fr
 Autocrypt: addr=clg@redhat.com; keydata=
@@ -140,7 +142,7 @@ Autocrypt: addr=clg@redhat.com; keydata=
  HQoPn9qrDJgsgcbBVc1gkUT6hnxShKPp4PlsZVMNjvPAnr5TEBgHkk54HQRhhwcYv1T2QumQ
  izDiU6iOrUzBThaMhZO3i927SG2DwWDVzZltKrCMD1aMPvb3NU8FOYRhNmIFR3fcalYr+9gD
  uVKe8BVz4atMOoktmt0GWTOC8P4=
-In-Reply-To: <20261214072545.3299178-1-clg@redhat.com>
+In-Reply-To: <179668815252.363858.34927632608875240@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 Received-SPF: pass client-ip=170.10.129.124; envelope-from=clg@redhat.com;
@@ -163,63 +165,35 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/14/26 08:25, Cédric Le Goater wrote:
-> Hello,
-> 
-> hw/vfio/pci.c has grown into a large monolithic file. This series
-> extract interrupt handling, PCI capability setup and ROM management
-> into dedicated files and normalizes function names for consistency.
-> Other aspects, config space, BAR setup, VGA, could be addressed later.
-> 
-> A g_memdup deprecation fix is included as a standalone cleanup.
-> 
-> No functional changes.
+On 12/8/26 01:02, Gustavo A. wrote:
+> Changes since v4: I've added Cédric's Reviewed-by: on patches 1-2,
+> rewrote patch 3's commit message per review, no code changes, and
+> dropped RFC.
 > 
 > Thanks,
+> Gustavo
 > 
-> C.
+> Gustavo A. (3):
+>    vfio/pci: Convert to Resettable interface
+>    vfio/pci: Export raw config-space accessors
+>    vfio/pci: Wait for NVIDIA GB202 FSP readiness after reset
 > 
-> Changes in v2:
-> 
->   - Dropped "vfio/pci: Move vfio_mmap_set_enabled() to region.c"
->   - Kept vfio_pci_teardown_msi() name
->   - Made vfio_mmap_set_enabled() static
-> 
-> 
-> Cédric Le Goater (8):
->    vfio/pci: Extract interrupt handling into pci-irq.c
->    vfio/pci: Rename IRQ functions
->    vfio/pci: Replace deprecated g_memdup() with g_memdup2()
->    vfio/pci: Extract PCI capability setup into pci-caps.c
->    vfio/pci: Rename capability functions
->    vfio/pci: Rename vfio_sub_page_bar_update_mappings() function
->    vfio/pci: Extract ROM handling into pci-rom.c
->    vfio/pci: Rename vfio_opt_rom_in_denylist() to
->      vfio_quirk_rom_in_denylist()
-> 
->   hw/vfio/pci.h        |   46 +-
->   hw/vfio-user/pci.c   |    2 +-
->   hw/vfio/cpr.c        |    4 +-
->   hw/vfio/pci-caps.c   |  730 ++++++++++
->   hw/vfio/pci-irq.c    | 1640 ++++++++++++++++++++++
->   hw/vfio/pci-quirks.c |    2 +-
->   hw/vfio/pci-rom.c    |  239 ++++
->   hw/vfio/pci.c        | 3124 ++++--------------------------------------
->   hw/vfio/meson.build  |    3 +
->   9 files changed, 2942 insertions(+), 2848 deletions(-)
->   create mode 100644 hw/vfio/pci-caps.c
->   create mode 100644 hw/vfio/pci-irq.c
->   create mode 100644 hw/vfio/pci-rom.c
+>   hw/vfio/pci-quirks.c | 118 +++++++++++++++++++++++++++++++++++++++++++
+>   hw/vfio/pci.c        |  32 +++++++++---
+>   hw/vfio/pci.h        |   6 +++
+>   hw/vfio/trace-events |   1 +
+>   4 files changed, 150 insertions(+), 7 deletions(-)
 > 
 
-Applied to vfio-next.
+Applied patch 1,3 to vfio-next.
 
 Thanks,
 
