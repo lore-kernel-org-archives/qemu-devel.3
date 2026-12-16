@@ -1,107 +1,106 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07AF6606A31D
-	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 12:47:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15C14606A31D
+	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 12:48:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=rMTtI1SM
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=zB7zFDsu
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdoP7-0002Cy-50; Wed, 16 Dec 2026 07:46:45 -0500
+	id 1xdoQp-0003Or-KE; Wed, 16 Dec 2026 07:48:31 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xdoP1-0002As-TG
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 07:46:40 -0500
-Received: from mail-yw1-x1136.google.com ([2607:f8b0:4864:20::1136])
+ id 1xdoQo-0003Oc-By
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 07:48:30 -0500
+Received: from mail-yx1-xb12a.google.com ([2607:f8b0:4864:20::b12a])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xdoP0-0007c5-Ae
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 07:46:39 -0500
-Received: by mail-yw1-x1136.google.com with SMTP id
- 00721157ae682-8b315dd057bso14383327b3.1
- for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 04:46:37 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797425196; cv=none;
+ id 1xdoQm-0002En-CP
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 07:48:29 -0500
+Received: by mail-yx1-xb12a.google.com with SMTP id
+ 956f58d0204a3-67921b515a7so2020897d50.2
+ for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 04:48:27 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797425307; cv=none;
  d=google.com; s=arc-20260327;
- b=rTPEocRBIwynvc1oiLFa6c/S3XLwxaEly3GeGK4PAY7fNxEXSJ3FE7jaHzB51h7qXW
- 35ELN9+qG9XypjX99qKsEMe2jg0Qe5ib8W8Ce55f048guNJhPvKPNy2q9u1p8qr9ggE/
- nSZNE+otwPKyQiZRzrGqYXKgYWEtTULWpR6TqDB48qCaq3OkoPMeNZO6enzBeQz8pQd3
- YrDLN6jF+WkZu/Mb8bOKy/IuNwwZyTeO9vAL6RSOs3senqXlWvzKP3YgZ/LcJD4mVKcG
- mOKwS22vpGlHRymb914XYCOmZ8Fg9JgBRpb1NNiDzBImqfjFgQgxHNnd0JGeefjL70ma
- J2aw==
+ b=oE3qXIf363gPXlfs+4f2Cg2djpZrR58wZI+fVIhUDkEH2A5GYkmnl85mzl8u8WEEiE
+ 8MhieLjoSWiSWJYp8ifz45vUkjWwzIYul8bF9Frqd/5JBVE6seCi7CBzWFcUTmIKJ2QY
+ a37c+S/8z9jsJDIHBHMU7eCsqVMDNcgVuGZkaCE1eQLIpIInwhDvEaLBNxJVxX4TGuUd
+ Si080d0ndp4HMrT7J44IHXRDnnOgF8NajI8qo8k4XiJnYSweF6duZnvn9gqZWWSLoYQy
+ Y/hf+yXdDcKVrGvHKJwgtn8wxWksTXNJiq8kcFuoCkgdPkn+6MfREaluNTXd77hDdJv1
+ xBHw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=cc:to:subject:message-id:date:from:in-reply-to:references
  :mime-version:dkim-signature;
- bh=7KPq7v57SrNEvkYq6peiJtIzJ1JdcPQYhAzWHQ5/NcE=;
- fh=qHC++XNOFXxAXcwveo4K00kygr5CTIDiMAxwbsrw+u8=;
- b=PdH1cSbI0GsUR0VWMWZ8CzaHP2BlZyqi/585KXz3T8U2tZ8ZteYHr7bhMKaauF61s9
- O+mDbzknwklNPK8kDM3aZ59lqxOmn/TTk3cJQesfLXLeXQeTDRjZQXXhfe3aSI7q0IuS
- c3rxAVtxEPGYV9HnBZbtDZLheUEK3gJ+nR5/fSl2cbe/kGy9c2M4xPeJJMDAnUhVtH3k
- T8l8IapysYDAypbz+N4qN6tHhT+rI8F/a5/Mh9mYXOPEwYrd2sRWHYn9LQ90lnfTJlSx
- nLg5NqjUAmO2jbOUuX5EIj8JDL8ZbONv9zpMM3aX4kWa5c8cxDSbK9JZ35DrwoymkbO/
- fVcA==; darn=nongnu.org
+ bh=4hP918+hr/9BgjA0yyjeiwlz4oQxdbA3N8hxtuxKRKM=;
+ fh=4Hr+BRYBqhshnpYTFZvaFRmGqGK46YHoLHzvpILwm1g=;
+ b=Fdrw/zfN/5zmd56d8adk0ys0z9i1O83xSSObZTOshzIVNmaAtZTOMMCzUTutzfTvhs
+ bCokWsT24Rx2MCeL1NYBX5LmSXPiKa5SfCWB7lri0sKSfFjVXMas1yXL96uhT1TMZlhO
+ CH6WBzjH0T1i2zv3Mgy7EbPtEJuVsjF61WPGlAqH2PsRQa3lu91sQ/ljJr58gaT+55xJ
+ 6RCNa6AxXPTXf30Fkqewm8A10GdXlTSOGMezpfWdXyN6sIbR31t3QqKM96G7dAsdKEHl
+ tKvfYPj1QPvsC6HjOM9wRXanSzdcolBE1p393oQNhRQKJ9qInDzpHJvlO/LbS/i6G5/d
+ KWHQ==; darn=nongnu.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797425196; x=1798029996; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797425307; x=1798030107; darn=nongnu.org;
  h=content-type:cc:to:subject:message-id:date:from:in-reply-to
  :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=7KPq7v57SrNEvkYq6peiJtIzJ1JdcPQYhAzWHQ5/NcE=;
- b=rMTtI1SMVMDQrc4XiqtwjfQrIj6rmBsVi6iEUX7QICDZguF5xUE0G3TLHO4H5g5reL
- eUMCWWSCinhpJxYS46H+Mlkk8AOqtz2+ODNbx9N/XNjdFNsZ6W0Rq/E8rwDJvaH3HP+B
- ZV72hA0cYrQYE9MTUEPToYlZXMb8j5S9DUDK0pJ50clN+AC18zL6RbsIx8XBgpyPa0Uh
- 8a6qbHQJcoZTxYIJ8dHSMIk84sB8pG3mRWfu7TGJ6sv7VJB9howvcGKfc49LKztTm9XR
- mZcZdD/INN07+Uunc/+Slt2OYGCVW3wr+5+3iWETxvVTp9eMcYZ0sJMsvolaaqk+CCwg
- RxqQ==
+ :content-type; bh=4hP918+hr/9BgjA0yyjeiwlz4oQxdbA3N8hxtuxKRKM=;
+ b=zB7zFDsuT+e+iig/e8/rQOwbO/3kmZdEGdkUBhTbU2A8AVMZrzAqZ7kS3cjZxNJbd3
+ 2QjiYjjZgdMBV8f3lc2LAouG4c4LJ0uVhYWH4Zj3APQz07CClM2NP3kg8yZsY8Q7dW9n
+ EcQiTz7wuELeQ9srlV8an3ilOFvVj3ANuVd+N/aO8KG6iYumf+rgkDYI4qx7X4XvB104
+ KrslrahAvUnVoF+xoYqS7oXDlGKyteiJajxwEBBgzlxuAtFSYq3ehkdwkgq51U0ewUs7
+ skDLozOKuRviKPlPZev/bEwFPBmWGg+xz7oHiZ1B3zvGhzImAyR66hdzeLKMOcn0h8ua
+ 40FA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797425196; x=1798029996;
+ d=1e100.net; s=20260707; t=1797425307; x=1798030107;
  h=content-type:cc:to:subject:message-id:date:from:in-reply-to
  :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=7KPq7v57SrNEvkYq6peiJtIzJ1JdcPQYhAzWHQ5/NcE=;
- b=mAWbffExdy1frICZ/T9a98Ot57NChSbgLnuDgqw7cn/NnR5ilgVggCRGwi9aS71tAs
- 3jhbu4e2OxAB7CHamcXCMfCGhEbzhVKq/fK04MZt+MJU+7zBQEnrLO29arbwNIrqN01j
- E6v79lYGptwZRTT2zE5bkYXJgAOYFE0kNUyCMZpRJdNA6frb4ipj69Zkyno30h9vT4Oo
- mPSczD6hUk6LL2L/7aqnUGTadz20G6VSjzd9rNMvsMi1kqCXPH1mok6MfUAxu96JuKHo
- DEgML+0v11qLvAWljSbLFzWkhbUEruGfOAM4ighzL36HYcld3q/9kFrquuySkx9kQol+
- HlqQ==
-X-Gm-Message-State: AB4q+uGlXNcs4LNqdEdvNzNtlZ6JDk8An6kbVfJpeRqa3xDYhEn6vumJ
- ekxwUU+MuJ0AP1Chsw4Lr9Gf/VyckrdOHhektdLNcESS/h4veshTjUPQMEV3WhJT+YMnd48cVwL
- 76Ab0LOVttPOmpG7L5KTnMoUduDdwDL9quKivfAo4RA==
-X-Gm-Gg: AZFdTZe8+moC3Thub67hF6SvdkneKlr0Fa8XtaeCXN2wjPj+N6AI6JNlRVUkAUK6ihU
- to/pebpT3bY+4KGwYdmJmBS/Ii95TEnBIkwN/PVX3yogMm1xdQvp5KNUREECWMl33AWuefcTq7Q
- 9iJ9Tj3ssedvt6Jt9VxnoDgj+b3HAQBMvwzbfIhiO770NW4mAKrsrTyxbKwGaWw4LY5W7IC5Y/h
- AiOgvQNFjVjeSwP4uvhPFNkhbvqfff+N4Z56RAV/zcv3i5aheXSlYHeNp9B9ctiYMWD+OPl4LrR
- /P2azRHw5aRlhecjxK/ZZ3d0+SZ1Dj5GFXwcJ29uP3GrGGgmefJBJg2hRGV6oKXp3irgewEAOsn
- 5Qo6IqLuTI+z+JVxIHqDtHBfoGpqnU404ANO9dEQNF7KAYcEsAt+QjcjkXDcn1rVnXR9EPBUgYk
- ALTCro+/ECelWIx/BxjiRMil2Rkx+DrYocjSPDpVfALg==
-X-Received: by 2002:a05:690e:43d6:b0:67c:1dca:7e0 with SMTP id
- 956f58d0204a3-680a561a2efmr534581d50.14.1797425196327; Wed, 16 Dec 2026
- 04:46:36 -0800 (PST)
+ bh=4hP918+hr/9BgjA0yyjeiwlz4oQxdbA3N8hxtuxKRKM=;
+ b=RZYY42cis1mt/qgrw/pmxNGSWccKvzsjspUlWgx4xf/2f+qFx4yhpz2m0qXyuVOiFq
+ IZzGw0yAvhJfj1pR5NVSc4goBZ/QVKNcoQp6/1/UCTTep/dItAViP0TB82Jl5fetMwza
+ DTWb+5KX+LZUVD6pzpwMLrdIwTcQ8ptP3kXfuGxJwwG4ADPh0ANfjyfIT7+iOWw/c8tU
+ ptnDVODNUfNQ4+09+E/Ju77iolkraTe7TBVO9yYwgcoAsn7DGgCTAyWUuFusX8ZorrPT
+ 7wCb2oeNqs1xWTZu6gKT4HunHSZ010PS5bWX08PYvPTzYUD3B0gtfjrPaYYyAtFZ/9Vp
+ JF5g==
+X-Gm-Message-State: AB4q+uGBn5rovpoA7U6EHaNPhNPJtEsbhGQrpkhU2CLOkWfpbQ/IZb1U
+ TVv/ploeWLINrTfjfHmiNHqIhepJN8l/2hvhM6RueSyKio1qb8GBBarRs9u/cC5ACkhRJtHiazz
+ V4UvpzO2PIx9N/+NOxKO9p40zeVbIDp7JWrndWkg7T14tvNdcJVdSY8c=
+X-Gm-Gg: AZFdTZcp/63uMPcolROPoedVpUaZgb/PINpq8MrOTzvuuCpOwEr7MihPNfRQ8bz4Q/R
+ FmFSQh/ezUUS8fngkS0f2WGlC7WanCeU5CyLgXTwGOJBgHdqwgbGAlxcrQiHjES3R2Blq3CRcQC
+ 8nWRyWm2NPNLsHUoAnmc1RpiY4kEDAAxO6nuSRZExuko4hAoXmyp9nc17ShkNrnnFqguJ/3gUnY
+ uMgrSX4M8advJUCxSUqp53BldJLc6zNx0cs5dzLkqYUMoJF3E0hZ7rYlCPH6UR/TYN4eBg+3t6B
+ f5Qo00G9VpKroi/y3qXwX/WKBcWbGJ3WJTEWzCx9jiMnJ5/cSEHf2PGPZRqUf/JLpJNxshPUaQO
+ SZ/ulVAaXnJV1mfZJbLWoaVkshjeNwq8Q+9YyoXqjlCK4ib4dRTb7qwxnp4BgpQfy5Ug82/ZBfn
+ dhreNOyzVa6sabyuJ3lMvDEbDvFxmUSXE/k9At4hY9dg==
+X-Received: by 2002:a05:690e:458a:10b0:67e:ca9a:1fa4 with SMTP id
+ 956f58d0204a3-680a5ab7acdmr675169d50.91.1797425306424; Wed, 16 Dec 2026
+ 04:48:26 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 References: <20261215190627.3850482-1-peter.maydell@linaro.org>
- <20261215190627.3850482-12-peter.maydell@linaro.org>
- <4191e258-066c-41f6-a4c6-f5283c4a1092@redhat.com>
-In-Reply-To: <4191e258-066c-41f6-a4c6-f5283c4a1092@redhat.com>
+ <20261215190627.3850482-14-peter.maydell@linaro.org>
+ <8656c6ed-bf15-432c-b8ec-bdcb521ddd60@redhat.com>
+In-Reply-To: <8656c6ed-bf15-432c-b8ec-bdcb521ddd60@redhat.com>
 From: Peter Maydell <peter.maydell@linaro.org>
-Date: Wed, 16 Dec 2026 12:46:24 +0000
-X-Gm-Features: Aa3M54qh3qQbTDQes12-lLiB8seKayTAt0WqTW35_Rn8_WwxQ546l1aoDuLvfnE
-Message-ID: <CAFEAcA8NJ5+0=5kmDaSchBCo303Ex1OhzR=GJ=2DRnBiyzh4Mw@mail.gmail.com>
-Subject: Re: [PATCH 11/15] hw/virtio: Link transport and backend
- MemReentrancyGuards
+Date: Wed, 16 Dec 2026 12:48:15 +0000
+X-Gm-Features: Aa3M54olT_udn0R7k0s-cAsOD_tJV5MVD2cx6ooWjAgTdBSoaRZkE24fqvSX_cQ
+Message-ID: <CAFEAcA-n9Xh2w6DKiDgKo3cpEadSOWThUv_Sy2=X3K6MThR-Ug@mail.gmail.com>
+Subject: Re: [PATCH 13/15] hw/pci/pci_bridge: Implement
+ pci_bridge_engaged_in_io()
 To: Thomas Huth <thuth@redhat.com>
 Cc: qemu-devel@nongnu.org, qemu-stable@nongnu.org, 
  Paolo Bonzini <pbonzini@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>, 
  =?UTF-8?Q?Daniel_P=2E_Berrang=C3=A9?= <berrange@redhat.com>, 
  "Michael S. Tsirkin" <mst@redhat.com>, Peter Xu <peterx@redhat.com>, 
  =?UTF-8?Q?Philippe_Mathieu=2DDaud=C3=A9?= <philmd@oss.qualcomm.com>, 
- =?UTF-8?B?TWFyYy1BbmRyw6kgTHVyZWF1?= <marcandre.lureau@redhat.com>, 
- "David Hildenbrand (Red Hat)" <david@kernel.org>
+ =?UTF-8?B?TWFyYy1BbmRyw6kgTHVyZWF1?= <marcandre.lureau@redhat.com>
 Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1136;
- envelope-from=peter.maydell@linaro.org; helo=mail-yw1-x1136.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::b12a;
+ envelope-from=peter.maydell@linaro.org; helo=mail-yx1-xb12a.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -127,40 +126,47 @@ X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 16 Dec 2026 at 09:42, Thomas Huth <thuth@redhat.com> wrote:
->
+On Wed, 16 Dec 2026 at 09:53, Thomas Huth <thuth@redhat.com> wrote:
 > Am 15.12.26 um 20:06 schrieb Peter Maydell:
-> > A virtio device has two guards: one in the backend device itself, and
-> > one in the transport (PCI or otherwise) that it is connected to.  By
-> > linking the two guards, we don't need to be careful to always use the
-> > right one (with the penalty for getting it wrong being to allow
-> > through a reentrant access with possible security-important
-> > consquences).
 > >
-> > A concrete example of a bug this fixes is that the virtio-balloon
-> > device uses aio_bh_new_guarded() to set up a BH handler, passing it
-> > the backend device's guard, which is ineffective at preventing
-> > reentrancy via the PCI BARs which check the transport's guard.
-> So we now have a bottom half accessing the same guard as the PCI BARs
-> guard... what happens if the bottom half takes the guard, then the vCPU
-> thread runs the guest and the guest tries to access the PCI BAR registers?
-> Will the guest see blocked PCI accesses in that case?
+> > +/**
+> > + * pci_bridge_engaged_in_io - check if any device under this bridge is doing IO
+> > + * @d: the PCI bridge to check
+> > + *
+> > + * Returns true if any device downstream of this bus has its
+> > + * MemReentrancyGuard engaged, meaning that it is currently inside
+> > + * e.g. one of its MMIO read or write functions. If true, this will be
+> > + * logged via warn_report_once().
+> > + *
+> > + * This should be used before calling functions like pci_bridge_write_config()
+> > + * or pcie_cap_slot_write_config(). If it returns true then the guest is
+> > + * trying to get some device on this bridge to do DMA to its own control
+> > + * registers. That is not possible on real PCI hardware, but it can happen on
+> > + * QEMU due to deficiencies in how we model the PCI address space. We mustn't
+> > + * allow the device to be re-entered via e.g. its reset method or hot-unplugged
+> > + * while it is in the middle of DMA, so the caller of this function should
+> > + * abandon processing the write attempt.
+> > + */
 
-My assumption was that the BQL avoids this -- while the bottom
-half is running it should have the BQL and the vCPU access
-will be blocked waiting for its turn.
+> > +bool pci_bridge_engaged_in_io(PCIDevice *d)
+> > +{
+> > +    PCIBridge *s = PCI_BRIDGE(d);
+> > +    g_autofree char *name = NULL;
+> > +
+> > +    if (!qbus_engaged_in_io(BUS(pci_bridge_get_sec_bus(s)))) {
+> > +        return false;
+> > +    }
+> > +
+> > +    name = qdev_get_human_name(DEVICE(d));
+> > +    warn_report_once("Blocked reentrant IO to PCI bridge %s control registers",
+>
+> I'd maybe say "Detected" instead of "Blocked", since the blocking does not
+> take place here yet?
 
-The linkage we add here shouldn't be introducing any new problems
-of this kind, because before this series we are already using
-virtio_bh_new_guarded() to have the BH handler to check
-the same guard that the vCPU accesses will also be using.
+The API docs say that all the callers are supposed to abandon processing
+of the write attempt, so from the user's perspective I think "blocked"
+is accurate. I wanted to avoid having to have every caller do its own
+logging by putting the warning here.
 
-> Also, is there a possible race here now? If e.g. a vCPU engages the guard
-> (prev=false), then the iothread engages (prev=true), then the vCPU restores
-> false, then the iothread restores true. Could the flag stay engaged permanently?
-
-This also should not be possible because of the BQL, I hope.
-
-thanks
 -- PMM
 
