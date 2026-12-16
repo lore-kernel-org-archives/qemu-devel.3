@@ -1,58 +1,58 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DC4F606A322
-	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 11:35:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC138606A31D
+	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 11:35:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CZTt9ips
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nEW9/72T
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdnHS-0006Yk-4L; Wed, 16 Dec 2026 06:34:46 -0500
+	id 1xdnHP-0006Xt-TQ; Wed, 16 Dec 2026 06:34:44 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <yi.l.liu@intel.com>)
- id 1xdnHP-0006YC-WE
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 06:34:44 -0500
+ id 1xdnHN-0006XQ-UR
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 06:34:42 -0500
 Received: from mgamail.intel.com ([198.175.65.11])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <yi.l.liu@intel.com>)
- id 1xdnHO-00024A-AW
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 06:34:43 -0500
+ id 1xdnHM-00024A-Am
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 06:34:41 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797420883; x=1828956883;
+ t=1797420881; x=1828956881;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=zuPLQDfft9zyLtyr6fT/jFVzu3xGE3Aw0s+fMB0SXQI=;
- b=CZTt9ipsskYt25it3OG/B90C/uNOKbSMy4uPVYq1oSOT07F8Qqc/AtjX
- Jyb9cNOX+b8A8HJrrn2a7ciNqRSK/4jUQq1T5bjx7/DGxEcKOy8D9MgD1
- iK/N17wgzH6kJ+GkGKjUwmmeXaGnGENw1+0FR5B2KdaPZuCXxA4eQCjiv
- bgCeZA55wqmWvvUbM0hodcyFdbbsc1fZYuItIaunJndyZiQeWEtM60V3S
- t9Q92ZNV+bcCIL2vNkBk0n+MGngJR0hXfeC562H/bw+GDWf2z3FJBz5m6
- nOSLgBQSfyyvmpEHdkANih82IlgENNv6sllKE8bP4zt29s9dmh44e4ZE0 w==;
-X-CSE-ConnectionGUID: cmW2wfWoRdSz6m4rB93RVQ==
-X-CSE-MsgGUID: DWZXhfzqRm+PfQ/JBEFMyg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6397209"
+ bh=SUbq8wWNpOevDD1meI1aUmT7qbekGhch3mExajpqDrc=;
+ b=nEW9/72TEjo7i7sMavwf8bjZHgikcgSnLTlGOJ1LrH6pj/1a7q8doK9O
+ 9Thg1XGTVtpdl2k9q4PXUvpzcF+lJqxoPt5B8DxT4xAyAIpZhk0280kTg
+ TrvkLfuUOdq5Iv6pKxE8or7JY1Sb5mcP4cpD3vk4iqHVsUTXtWIO+Qd11
+ V9ZxrXDt2zCwT7dkcAaimjCoNfxXz9ZJQwzklxy8bPQjn2x/KXkhAZUzq
+ LlyicRSyjvDaKDnWd84U3+mMsLCFA/+matGeBf89WV22Jtx3bJrKcQchP
+ oDAd/6xdAjVeKKyJ5q/LHGcsgMBv8nThp1Ee+la+A+dQlvZewOZMiQZN7 A==;
+X-CSE-ConnectionGUID: l2neABd7RaKuVrr/4E/44g==
+X-CSE-MsgGUID: 3TUYaMSCScmwT/cN1uSU1Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6397201"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6397209"
+   d="scan'208";a="6397201"
 Received: from orviesa006.jf.intel.com ([10.64.159.146])
  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 03:34:36 -0800
-X-CSE-ConnectionGUID: 0TSAyxdNT2eIQt2W7q0Ziw==
-X-CSE-MsgGUID: H4RxCnpQQ6SYdD0/4eJ25w==
+ 16 Dec 2026 03:34:35 -0800
+X-CSE-ConnectionGUID: OVQ0GUXTQJCltxT6Q5hKDg==
+X-CSE-MsgGUID: 0TV04qvTSzSjvPF2V9ZdNA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17268584"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17268573"
 Received: from 984fee00a4c6.jf.intel.com ([10.165.58.231])
- by orviesa006.jf.intel.com with ESMTP; 16 Dec 2026 03:34:36 -0800
+ by orviesa006.jf.intel.com with ESMTP; 16 Dec 2026 03:34:35 -0800
 From: Yi Liu <yi.l.liu@intel.com>
 To: qemu-devel@nongnu.org
 Cc: mst@redhat.com, jasowangio@gmail.com, yi.l.liu@intel.com,
  clement.mathieu--drif@bull.com, zhenzhong.duan@intel.com
-Subject: [RFC 3/4] intel_iommu: Update s->iq_last_desc_type after completing a
- descriptor
-Date: Wed, 16 Dec 2026 04:32:32 -0700
-Message-ID: <20261216113233.106931-4-yi.l.liu@intel.com>
+Subject: [RFC 1/4] intel_iommu: Consolidate the IQE check into
+ vtd_fetch_inv_desc()
+Date: Wed, 16 Dec 2026 04:32:30 -0700
+Message-ID: <20261216113233.106931-2-yi.l.liu@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216113233.106931-1-yi.l.liu@intel.com>
 References: <20261216113233.106931-1-yi.l.liu@intel.com>
@@ -86,65 +86,52 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-s->iq_last_desc_type is meant to record the type of the last
-successfully completed invalidation descriptor, used only by
-vtd_queued_inv_disable_check() to decide whether Queued Invalidation
-can be safely disabled. The existing code updates it right after
-fetching a descriptor, before dispatching it to the corresponding
-handler, leaving a "should update at first or at last" FIXME. This
-is not conceptually correct. If the handler later fails, the type of
-the failed descriptor still ends up recorded as if it had completed.
-
-This does not cause an observable problem today. vtd_fetch_inv_desc()
-only calls vtd_process_inv_desc() while s->iq_head != s->iq_tail, and
-s->iq_head is advanced only after a descriptor is fully processed. So
-whenever processing fails, s->iq_head stays behind s->iq_tail, and
-vtd_queued_inv_disable_check() condition s->iq_head == s->iq_tail
-can never hold immediately after a failure, hence the prematurely
-updated value is never actually read in that case.
-
-Here, update s->iq_last_desc_type after the descriptor has been
-fully handled rather than when it is fetched, to match its intended
-meaning and resolve the FIXME. Also take this chance to drop resetting
-s->iq_last_desc_type to VTD_INV_DESC_NONE when fetching the descriptor
-itself fails. The same reasoning applies: this failure also leaves
-s->iq_head != s->iq_tail, so setting to VTD_INV_DESC_NONE is not necessary.
-Keeping the last successfully completed type is more consistent with
-the field's meaning.
+There are two places calling vtd_fetch_inv_desc() and each duplicates the
+IQE check before the call. Move the check into vtd_fetch_inv_desc() itself
+so callers no longer need to repeat it, and the function is self-contained
+with regard to the IQE gating condition.
 
 Signed-off-by: Yi Liu <yi.l.liu@intel.com>
 ---
- hw/i386/intel_iommu.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ hw/i386/intel_iommu.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
 diff --git a/hw/i386/intel_iommu.c b/hw/i386/intel_iommu.c
-index da8e0207ed..ff90cab923 100644
+index 55f9f819f6..ef95018e77 100644
 --- a/hw/i386/intel_iommu.c
 +++ b/hw/i386/intel_iommu.c
-@@ -3451,13 +3451,10 @@ static bool vtd_process_inv_desc(IntelIOMMUState *s)
+@@ -2644,9 +2644,7 @@ static void vtd_handle_gcmd_qie(IntelIOMMUState *s, bool en)
+              * Invalidation Descriptors right away.
+              */
+             trace_vtd_warn_invalid_qi_tail(s->iq_tail);
+-            if (!(vtd_get_long_raw(s, DMAR_FSTS_REG) & VTD_FSTS_IQE)) {
+-                vtd_fetch_inv_desc(s);
+-            }
++            vtd_fetch_inv_desc(s);
+         }
+     } else {
+         if (vtd_queued_inv_disable_check(s)) {
+@@ -3543,6 +3541,11 @@ static void vtd_fetch_inv_desc(IntelIOMMUState *s)
+ {
+     int qi_shift;
  
-     trace_vtd_inv_qi_head(s->iq_head);
-     if (!vtd_get_inv_desc(s, &inv_desc)) {
--        s->iq_last_desc_type = VTD_INV_DESC_NONE;
-         return false;
-     }
- 
-     desc_type = VTD_INV_DESC_TYPE(inv_desc.lo);
--    /* FIXME: should update at first or at last? */
--    s->iq_last_desc_type = desc_type;
- 
-     switch (desc_type) {
-     case VTD_INV_DESC_CC:
-@@ -3529,6 +3526,9 @@ static bool vtd_process_inv_desc(IntelIOMMUState *s)
-                           inv_desc.lo);
-         return false;
-     }
++    /* If IQE is set, IOMMU should not fetch new descriptor */
++    if ((vtd_get_long_raw(s, DMAR_FSTS_REG) & VTD_FSTS_IQE)) {
++        return;
++    }
 +
-+    s->iq_last_desc_type = desc_type;
-+
-     s->iq_head++;
-     if (s->iq_head == s->iq_size) {
-         s->iq_head = 0;
+     /* Refer to 10.4.23 of VT-d spec 3.0 */
+     qi_shift = s->iq_dw ? VTD_IQH_QH_SHIFT_5 : VTD_IQH_QH_SHIFT_4;
+ 
+@@ -3583,7 +3586,7 @@ static void vtd_handle_iqt_write(IntelIOMMUState *s)
+     s->iq_tail = VTD_IQT_QT(s->iq_dw, val);
+     trace_vtd_inv_qi_tail(s->iq_tail);
+ 
+-    if (s->qi_enabled && !(vtd_get_long_raw(s, DMAR_FSTS_REG) & VTD_FSTS_IQE)) {
++    if (s->qi_enabled) {
+         /* Process Invalidation Queue here */
+         vtd_fetch_inv_desc(s);
+     }
 -- 
 2.43.0
 
