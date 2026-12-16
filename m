@@ -1,121 +1,108 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18FF4606A31D
-	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 16:24:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 966E8606A31D
+	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 16:26:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dPn6k13u;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=UbbG/NJZ
+	dkim=pass (2048-bit key, unprotected) header.d=unpredictable.fr header.i=@unpredictable.fr header.a=rsa-sha256 header.s=sig1 header.b=DAifvby6
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdrnw-00058o-HP; Wed, 16 Dec 2026 11:24:37 -0500
+	id 1xdrpY-00065g-Sv; Wed, 16 Dec 2026 11:26:18 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xdrnt-00054w-Qi
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 11:24:34 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ (Exim 4.90_1) (envelope-from <mohamed@unpredictable.fr>)
+ id 1xdrpR-00062g-Iq
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 11:26:10 -0500
+Received: from pv-2004h-snip6-11.eps.apple.com ([2a01:b747:3003:206::47]
+ helo=outbound.pv.icloud.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xdrnr-0002WL-EI
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 11:24:33 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797438270;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=KvmbE1AmTRbAbPg2bixXO9LMBqMJu46VBk37webQKQk=;
- b=dPn6k13uqVqBkNZw4r8ZnzX96onypz8C+cQWxTGN/j77cdctv0twtuFt376ifWTtksQcNQ
- +mDVGl9/NQCvZA4jXvDkNy67pd+hmDj+1oFLzbAAAatY8EUY6FHW73OcXMigHpE9eaCDs2
- u8zexhh0/7xWMQUEmK2/+3gJHFo9whs=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-76-qCJZ6QswOzKobZ0L7zvAzw-1; Wed, 16 Dec 2026 16:24:28 +0000
-X-MC-Unique: qCJZ6QswOzKobZ0L7zvAzw-1
-X-Mimecast-MFC-AGG-ID: qCJZ6QswOzKobZ0L7zvAzw_1797438267
-Received: by mail-wm1-f70.google.com with SMTP id
- 5b1f17b1804b1-4bc2ca01c9dso16080035e9.2
- for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 08:24:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1797438267; x=1798043067; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=KvmbE1AmTRbAbPg2bixXO9LMBqMJu46VBk37webQKQk=;
- b=UbbG/NJZuDcJskVa5fwCpwTSJqpkObbie7WcgJMVQelIRQEcWsExUVLiJW8/+EL5+L
- +9aPczbSxmc15LCuo+AYNBE79h6EfdOIe/2ieAci7baVuJA92iCo1XvqLdZOp9oQdIlu
- RbmKgD30WJgc3q74QiWzWYy5imFhjqcjdp5c7BpAHgkEQiCco3hp0R4HymsuVhiLoHrR
- IAUV9ZpsoCIgpoDe9I7ghucyZFfb6nr0kRYrp7LJvN8jPFoTnBY6Ig9GGHri4YqZ6PFV
- xFMXdLR55cD8fZAw5SzSTesxxhDDitvFaVJN+3T4H5mepjVuIUem/4zUZHmbBg/L7gnb
- 5B9g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797438267; x=1798043067;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=KvmbE1AmTRbAbPg2bixXO9LMBqMJu46VBk37webQKQk=;
- b=rpnBpRMTiVpnBxSXaeVgT8/6vkLtIquhMSx6F6SVVGH6+e+BlNqt81mfR9T8PjjZGd
- 0YmyMhoTHxNk+XQAMnwU2s/5J0K2BpwxwF+1QpHbX41xeRwnaUNJz9hrse7voYlUNAeI
- 5b+MKas4xbmoOzQqFeT0bUs22mdaVF0jBcjvJeKWrvZnmNtXvu2m8yIF+bsv4PcK4b1C
- mLTc1pPOno+0mYSfcHfVc2pI4hKY3TO+kD6S8RH4gIJEgP5tn3+rHa0m/RkfTed1kK6O
- TQExk8yovJPcF56ZP1ACJpoe0jifZc/QIlag8elZh20gOzS8mMsI2A2WG2+R/2T1zu2v
- dlgg==
-X-Forwarded-Encrypted: i=1;
- AL+hErFEkS4lYjYgTQ7aP/uRc8Nw+ncnDrm7TNm10w0ATYLGksDEFm5xwhFiU8U6BVmPTZviSbBmRczjnZsH@nongnu.org
-X-Gm-Message-State: AB4q+uF/fnBo5qaDTefc9thtTLImjSS3AGx9/UrELhUUCDIyxVs7945o
- iGtRDLvb5ikRFDfPxYF3PZaWagtIzVM7mreli63nDHDYP9FHvlZj5I+uhQrJNZ43EdxD0YHS7zK
- xGSIMameelpJ1H2ElOydyLVRlFKRwKGfKSGH8pWNpudKvTxN0gGsue+zX
-X-Gm-Gg: AZFdTZc5TnljOMdAoRt1opP6GR9hvdP3MJ8QH01TM04k+WGwXouq5YC3SSwBuAgIIL1
- QZSpSG0yxrltUnTQAsN707KPAdFuagICV2fZXUzokkNWwF0h9VkSqXeNjGWAEzlKyu9SkVWU4dF
- 6Bytadmqj1ZlYDJJ3TP2A4xDz9MrkqqpwGAxsHNgfXxHVD/SMHYFhX4GQiHy85jaHr6d3kn3X3g
- pKpYkX9fviWvxTMYmz4MiK+rAbs6UcblsJvTVVoRgKj+j8Mnp55g6bgB2GyPiJdTqn1xJiO+gU1
- 74BmaYmC+LIHOxPb+ohMddXmp/F7xVyD89gFQYItAFKOSxqNTfdgSlBRnQLcjCTMHb+KtlMtOqB
- dx5TJynaqL11j1TmoBVF/5gVmsGbG7uIMD3py/GHCjh3DQXwsGgSALssYyCzgaR4uGK7U/+f+it
- iCAwW3APga3N/0gbwfiDELvEKMeno=
-X-Received: by 2002:a05:600c:2348:b0:4bc:38f2:701d with SMTP id
- 5b1f17b1804b1-4bd936a9f62mr45632845e9.12.1797438266581; 
- Wed, 16 Dec 2026 08:24:26 -0800 (PST)
-X-Received: by 2002:a05:600c:2348:b0:4bc:38f2:701d with SMTP id
- 5b1f17b1804b1-4bd936a9f62mr45632165e9.12.1797438265881; 
- Wed, 16 Dec 2026 08:24:25 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9?
- ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bd93498e43sm50839395e9.4.2026.12.16.08.24.24
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 16 Dec 2026 08:24:25 -0800 (PST)
-Message-ID: <c6845f4c-4bbe-4e0f-8cea-71356374ebdf@redhat.com>
-Date: Wed, 16 Dec 2026 17:24:23 +0100
+ (Exim 4.90_1) (envelope-from <mohamed@unpredictable.fr>)
+ id 1xdrpN-0007ZV-9I
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 11:26:09 -0500
+Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
+ by p00-icloudmta-asmtp-us-west-1a-20-percent-1 (Postfix) with ESMTPS id
+ 841ED1800147; Wed, 16 Dec 2026 16:25:57 +0000 (UTC)
+X-ICL-RepId: 01a27fac-bf10-71cd-b47d-42d0a6c10162
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=unpredictable.fr;
+ s=sig1; t=1797438362; x=1828974362;
+ bh=DJZ9a7ZH1n5ed6tBWst+n9MEoKb/8kia+z21QX8znQQ=;
+ h=Content-Type:Mime-Version:Subject:From:Date:Message-Id:To:x-icloud-hme;
+ b=DAifvby6+Vf3aqgRcTXZz3aupR0lKyk0FVfbew9KWmjIb8eZJlOiVmfS3KrrnYfrKq/lWgrgNlPnb0lmalOayzh8ofHmVVJC2PM/vJr0yr56tIPm/diua+vddN9C0/9Wzb1PoKyffMXytlVlKXQGuRjFHcYQ7p/3Hn405P58SchqiA3fRfrH4D5wBfROBpgBEyxGwoyA6xmoRCTlPwEz9BENto7UN1sakjifFyZKEE8TYxiHUsm7NaeGd9wTxEduth+/T30M02USXjy7M162OVp/IKSJwXiD+QQgp/igQjXQSvjULYau14C3LJn3ygtB2EA7jVEWHycS5SFxdQePSw==
+mail-alias-created-date: 1752046281608
+Received: from smtpclient.apple (unknown [17.156.192.29])
+ by p00-icloudmta-asmtp-us-west-1a-20-percent-1 (Postfix) with ESMTPSA id
+ D17321800111; Wed, 16 Dec 2026 16:25:53 +0000 (UTC)
+Content-Type: text/plain;
+	charset=us-ascii
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v5 08/21] target/arm: introduce named CPU model
- infrastructure
-To: Khushit Shah <khushit.shah@nutanix.com>, qemu-devel@nongnu.org,
- qemu-arm@nongnu.org, peter.maydell@linaro.org, eric.auger@redhat.com
-Cc: eric.auger.pro@gmail.com, richard.henderson@linaro.org,
- pbonzini@redhat.com, philmd@oss.qualcomm.com, armbru@redhat.com,
- eblake@redhat.com, zhao1.liu@intel.com, cohuck@redhat.com,
- skolothumtho@nvidia.com, mbawa@redhat.com, shaju.abraham@nutanix.com,
- jsnow@redhat.com, crosa@redhat.com, kvm@vger.kernel.org
-References: <20261208153936.1773531-1-khushit.shah@nutanix.com>
- <20261208153936.1773531-9-khushit.shah@nutanix.com>
-Content-Language: en-US
-From: Eric Auger <eauger@redhat.com>
-In-Reply-To: <20261208153936.1773531-9-khushit.shah@nutanix.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=eauger@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -40
-X-Spam_score: -4.1
-X-Spam_bar: ----
-X-Spam_report: (-4.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.289,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.300.60.1.1\))
+Subject: Re: [PATCH v3 31/31] qapi: Add MPAM cache introspection schema and
+ stub
+From: Mohamed Mediouni <mohamed@unpredictable.fr>
+In-Reply-To: <20261216072917.1129052-32-ruanjinjie@huawei.com>
+Date: Wed, 16 Dec 2026 17:25:41 +0100
+Cc: peter.maydell@linaro.org, pierrick.bouvier@oss.qualcomm.com,
+ mst@redhat.com, imammedo@redhat.com, anisinha@redhat.com,
+ pbonzini@redhat.com, jonathan.cameron@oss.qualcomm.com, armbru@redhat.com,
+ michael.roth@amd.com, eblake@redhat.com, farosas@suse.de,
+ lvivier@redhat.com, qemu-arm@nongnu.org, qemu-devel@nongnu.org,
+ fustini@kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <FA39D5BB-ACE9-46DB-8EF6-92AFD91F6AAC@unpredictable.fr>
+References: <20261216072917.1129052-1-ruanjinjie@huawei.com>
+ <20261216072917.1129052-32-ruanjinjie@huawei.com>
+To: Jinjie Ruan <ruanjinjie@huawei.com>
+X-Mailer: Apple Mail (2.3901.300.60.1.1)
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2NSBTYWx0ZWRfXyl00ZzCVSElI
+ EfQvHlX4xEzGhPke0S0D7nHfNuOApU2cUvRLHxAcuwl3TyIaSsniFYDr4fns1zhN6fSBL8bgrvA
+ krRif7LFUafUS0LpWOYoTabiLKeoCgQ=
+X-Proofpoint-ORIG-GUID: 6-7P-oaigpW_Yq9_2hhLh3Y2yo8nafcz
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2NSBTYWx0ZWRfX8Wtiqon7TaN1
+ DUah7P9hocTGCSqcNN4kjWygh87enfupmg11l6foVqdem5hFJF5aN9OE5V4i+d85M7H5U7u1Bws
+ B4HVBU8G0BT3PEQJdHnOjkXNrtx0tuao+yCnTLNsruQMHQNpwwzzlZsaI9WWLbcLDd/LL/M54au
+ hQ4FzvqteYG2Tdh0jSy4XeLxCLDcHJ5KC5LDl0f2/7XXIuAchDheLUnlirDQO2QT9cRvhYZ8cdu
+ HlFnT1Ece5+OEcDaxkHSfDDx4vCjthTckbHEekZnHL8OnWS9AWkQgqVUZzHsBHVZL129lC7aFJA
+ 9aiQj5Htjm992YbtJ69wdAhb6L2X4TWFPH98wawUPOwPBJxHw1Vcajm+JFUgrM=
+X-Proofpoint-GUID: 6-7P-oaigpW_Yq9_2hhLh3Y2yo8nafcz
+X-Authority-Info-Out: v=2.4 cv=W/KtxhWk c=1 sm=1 tr=0 ts=6b22bb97
+ cx=c_apl:c_pps:t_out a=aW9mcIavGNWWFvFFKOxBSA==:117
+ a=aW9mcIavGNWWFvFFKOxBSA==:17 a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=wbbCu9YnSpm8ZdSLOl1R:22 a=xjfidZ8fO6b9a0a6N_f6:22
+ a=i0EeH86SAAAA:8 a=EUspDBNiAAAA:8 a=KKAkSRfTAAAA:8 a=NWiQh7LsDp89ElKg6CsA:9
+ a=CjuIK1q_8ugA:10 a=cvBusfyB2V15izCimMoJ:22
+X-JNJ: AAAAAAABKV0oUD9oUFaQhA744JZvxQTt9V5jP927FSoULGAELjfawbTej23bLY8lEpKu4u
+ WoYEdbAqLINCLFxKYfvoo4iMSjdQuJGvmcJl5gOt6+tKcthwa53As0GPVNHWdR5y+OM2l9
+ YsEepL3FHBkd/lvWNNOqL0231MPatckhjH5oZyVLi9J7z2WyZtv9zPRk7MsB4aYftwuyEl
+ Sp2g+NmBKfy3y7WURtDQ87p2Fj8Gtr/t8Hpdl63I0YgJB7Lm8+E+Ftu8nWCjBbIID1uRdF
+ 39mciRrhqtiTCO377mjf3d7mKemGTc5xQ6WsS5VdYpATbQBBDAhPVnl6IFePwSWGoSaf73
+ 0psxxF3YIHyKNSdFbBztefr4uJ4yjsoDDwPWly2z+DXqzHn4OzOulBJPepYPreQYS4v7s9
+ pPSBlQosWbBI+zKtJY1UNdJeFeLLHzUkjZ0k8ANH4w0T+5xD3V55M4nrUCLPlKB9cfBxty
+ fZhdBbQH2ZhXdoOKp4hjU2p+0rQ65FkMck+n0Sjs7gI/mGJMP92BC/KMMYHVtMn2aqSE+w
+ OowgnnujEeKZOxpVqZBiuySvGji1FNruz8AA9+k8m2OQzf4pH3554AaZLNOiu/FOdYfSGM
+ 3DxS8/pKMrDFy/wMIq/zzXLBTXKsjREcFpyBF85oYoFPf3XXuogQ04qko+Onqc0RGC9yCQ
+ k66yarUPfDSNFquwUOB+q3qKaAW3g0S36AaLpZ0pM3H2y15c9mCXGwUH+m2MMMjILxYRIA
+ 7pimjAokSImtOofRIP9Exn/fQSXvN3MqSZ9zQjaU7dCT6x3jwOjE59cP/NkyiY9akRxPM8
+ B4sp0XxWNEOqsTQQzY+FDC9RNtkDb89ja3ExV4OqeSb0x+PByMirVzxNQ3fnmmcpmaC+H1
+ OrMzbHzzw5J2dgHKJK7pu+iDuTaijS8u6al0261dEYickgNd6/mGjQ2zTtmFL7llOKKzoS
+ V1T/hzM8oVzb2SG5dTD5T24sbTB4ZZvGhUcTp7iLkMsL+xO8IyGbGgZ8QayUWoXc0Lunin
+ BcF+4x40UFSIcpu/pdmgU8YsdaZ2pkvgZAmircnpknXqyKv1OwyLQzo42S6Vz07MUCaFAk
+ 0edf8WxxHo6rl0aeWU31QNv7m0n/dPDxICnNXV6IgFc23EjrheD8ACT4LVGzS7ZtGbMU98
+ vBEQ/DWGMcQgzegvEhzLFL8ZP4m5qCHvKjcooW7EcbzRropkjKTSNZXajRMEt5HBMz+j5w
+ IQ4nwwnbexx1PvxnlDh0en9i0FPsgGpXarpHg/xDYpLg40FUwSsjJKs//2DKYkGmwSoLZk
+ 7raf76bwqzrOJfycHwAi6+k5nL8VjXNy/LNHnOqGtHUIIY9cNLy1NSAeuLg+NzPEFYmfBU
+ fpYh5BFE3PyxOWVrcOkJADwN2DjOina06BdNmqvOY8YcpX/xuZ0QLfMgD45vjXu6+I082C
+ F+BW6iaoa7SmYwZNy8xfXG3UsA+b3S+DLEThmrJxg6I7iqvJsyvf9YOGerrkgp6q+GliqZ
+ p8FTBl44AX0d/6ghq0PajQViS9fkhENAN25zOQ/gLVmeleyZs2edDCeWgAZBPzSChclnW8
+ CmojiH66zh5dPYUwRTUXCbBOqOqw==
+Received-SPF: pass client-ip=2a01:b747:3003:206::47;
+ envelope-from=mohamed@unpredictable.fr; helo=outbound.pv.icloud.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -127,417 +114,420 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Khushit,
 
-On 12/8/26 4:39 PM, Khushit Shah wrote:
-> Add scaffolding for named CPU models on Arm64 on top of the property
-> layer. A model is a list of (property, value) overrides plus an
-> optional parent; a child inherits its parent's property values and may
-> override them.
-> 
-> Properties can either be of uint64_t type or bool type. bool properties
-> are required to set SVE Vector lengths for the models.
-I understand below that you may have other legacy composite props inherited from machine settings. That would deserve clarification I think.
 
-> 
-> Instance init steps:
->     - host feature discovery.
->     - install SYSREG_ props
->     - reset ID regs to consistent, mostly zeroed out view.
-not only, lowest arch enum value can be used too.
-
->     - install sveNNNN properties
-At this stage of the reading I fail to understand why the sveNNNN need to be special cased
-
->     - walk the parent chain root-first and apply each level's
->       properties.
-> 
-> This assumes that each property is idempotent.
-> 
-> named CPU models and legacy properties:
-> 
-> `pauth` and `sve` is intentionally not installed because the model's ID
-> register view is authoritative and can be configured through SYSREG_
-> properties. sveNNNN (vector lengths) are installed for named CPU models
-> as there is not SYSREG_ alternative, same with aarch64 property.
-Here is the justification. Should be at the top. Also give a top level view of props available for those named vcpu models.
-
-Given we are obliged to keep using some legacy composite options (when we cannot do otherwise), ie. sveNNNN, aarch64, I wonder why we cannot also rely on old legacy composite options for pauth or sve for instance.
-
-> 
-> The machine properties (mte, virtualization) are still installed, but
-> user must proved consistent SYSREG_ prop overrides when using those.
-user SYSREG settings are checked to be consistent with them?
-
-> 
-> For example,
->     -machine virtualization=on -cpu named-model,SYSREG_.._NV=1, (and
->     other KVM's limit_nv_id_reg() overrides)
-> 
-> No models are defined yet.
-> 
-> Signed-off-by: Khushit Shah <khushit.shah@nutanix.com>
-> ----------------
-> Changes from v4 -> v5:
-> - Accommodated Eric's reviews.
->     - added kvm_arm_set_cpreg_mig_tolerances();
-> - Now, works on top of hashtable based SYSREG_ props.
-> - properly set error in host_cpu_probe_err to report named CPU models
->   init errors.
+> On 16. Dec 2026, at 08:29, Jinjie Ruan <ruanjinjie@huawei.com> wrote:
+>=20
+> From: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+>=20
+> Add the query-mpam-cache QMP command: the MpamBm bitmap type, the
+> per-RIS MpamRegs register state and the MpamCacheInfo summary of a
+> cache MSC.  The stub keeps non-system targets linking; the
+> implementation walks the QOM tree for the board-created cache MSCs.
+>=20
+> Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+> Tested-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Reviewed-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
 > ---
->  target/arm/cpu-models.c | 226 ++++++++++++++++++++++++++++++++++++++++
->  target/arm/cpu-models.h |  36 +++++++
->  target/arm/cpu64.c      |   4 +-
->  target/arm/internals.h  |   2 +
->  target/arm/meson.build  |   1 +
->  5 files changed, 267 insertions(+), 2 deletions(-)
->  create mode 100644 target/arm/cpu-models.c
->  create mode 100644 target/arm/cpu-models.h
-> 
-> diff --git a/target/arm/cpu-models.c b/target/arm/cpu-models.c
+> v3:
+> - Bump Since to 12.0.
+> - Include the schema directly after misc-arm.json, before
+>  misc-i386.json.
+> - Make the query-mpam-cache description start with "Return", like the
+>  other query commands.
+> v2:
+> - Drop the dedicated section heading and include the schema after
+>  misc-arm.json and misc-i386.json, so the definitions stay in the
+>  Miscellanea section.
+> - Drop the blank line between @Name: and the introduction, and move =
+the
+>  MpamBm member detail from the introduction to @words.
+> - Use uint32 for the bitmap words and register fields, uint64 for
+>  MPAMF_IDR and MPAMF_ESR.
+> - Bump Since: to 11.2.
+> - Drop the stray "#lazy" comment and the redundant Returns: text, and
+>  remove the optional @level filter.
+> - Put the QMP stub in stubs/ so non-ARM targets link.
+> - Restore Jonathan Cameron as the author, as in v1: the QMP
+>  schema and implementation are derived from his RFC.
+> ---
+> hw/arm/meson.build         |   2 +-
+> hw/arm/mpam-qapi.c         |  49 +++++++++++++++++
+> hw/arm/mpam.c              |  65 ++++++++++++++++++++++
+> include/hw/arm/mpam.h      |   3 ++
+> qapi/meson.build           |   1 +
+> qapi/mpam.json             | 107 +++++++++++++++++++++++++++++++++++++
+> qapi/qapi-schema.json      |   1 +
+> stubs/meson.build          |   1 +
+> stubs/qmp-arm-mpam.c       |  12 +++++
+> tests/qtest/qmp-cmd-test.c |   1 +
+> 10 files changed, 241 insertions(+), 1 deletion(-)
+> create mode 100644 hw/arm/mpam-qapi.c
+> create mode 100644 qapi/mpam.json
+> create mode 100644 stubs/qmp-arm-mpam.c
+>=20
+> diff --git a/hw/arm/meson.build b/hw/arm/meson.build
+> index 816786b916..4540603599 100644
+> --- a/hw/arm/meson.build
+> +++ b/hw/arm/meson.build
+> @@ -108,7 +108,7 @@ arm_common_ss.add(when: 'CONFIG_RASPI', if_true: =
+files(
+>     'bcm2838_peripherals.c',
+>     'bcm2838_pcie.c'))
+> arm_common_ss.add(when: 'CONFIG_STRONGARM', if_true: =
+files('strongarm.c'))
+> -arm_common_ss.add(when: 'CONFIG_MPAM', if_true: files('mpam.c'))
+> +arm_common_ss.add(when: 'CONFIG_MPAM', if_true: files('mpam.c', =
+'mpam-qapi.c'))
+> arm_common_ss.add(when: 'CONFIG_SX1', if_true: files('omap_sx1.c'))
+> arm_common_ss.add(when: 'CONFIG_VERSATILE', if_true: =
+files('versatilepb.c'))
+> arm_common_ss.add(when: 'CONFIG_VEXPRESS', if_true: =
+files('vexpress.c'))
+> diff --git a/hw/arm/mpam-qapi.c b/hw/arm/mpam-qapi.c
 > new file mode 100644
-> index 0000000000..243efd079f
+> index 0000000000..c3e5fee3d7
 > --- /dev/null
-> +++ b/target/arm/cpu-models.c
-> @@ -0,0 +1,226 @@
+> +++ b/hw/arm/mpam-qapi.c
+> @@ -0,0 +1,49 @@
 > +/*
-> + * ARM named CPU models.
-> + *
-> + * Each model is defined as an array of MODEL_PROP macros, listing only
-> + * the properties that DIFFER from the parent model.
-> + *
-> + * Initialization starts with a zeroed idregs[] array.
-not fully correct. If arch enum values exist, the lowest one is used
-
-> + *
-> + * During initialization, the parent chain is walked root-first and every
-> + * level's properties are applied via QOM, so the leaf's values naturally
-> + * override its ancestors.
-> + *
-> + * Assumptions:
-> + *     - All named CPU model properties are idempotent.
+> + * QEMU MPAM QMP commands
 > + *
 > + * SPDX-License-Identifier: GPL-2.0-or-later
 > + */
+> +#include "qemu/osdep.h"
+> +#include "qapi/error.h"
+> +#include "hw/arm/mpam.h"
+> +#include "qom/object.h"
+> +#include "qapi/qapi-commands-mpam.h"
+> +
+> +typedef struct MPAMQueryState {
+> +    MpamCacheInfoList **head;
+> +} MPAMQueryState;
+> +
+> +static int mpam_query_cache(Object *obj, void *opaque)
+> +{
+> +    MPAMQueryState *state =3D opaque;
+> +    MpamCacheInfoList *infolist;
+> +    MpamCacheInfo *info;
+> +
+> +    if (!object_dynamic_cast(obj, TYPE_MPAM_MSC_CACHE)) {
+> +        return 0;
+> +    }
+> +
+> +    infolist =3D g_malloc0(sizeof(*infolist));
+> +    info =3D g_malloc0(sizeof(*info));
+> +
+> +    mpam_cache_fill_info(obj, info);
+> +
+> +    infolist->value =3D info;
+> +
+> +    *state->head =3D infolist;
+> +    state->head =3D &infolist->next;
+> +
+> +    return 0;
+> +}
+> +
+> +MpamCacheInfoList *qmp_query_mpam_cache(Error **errp)
+> +{
+> +    MpamCacheInfoList *head =3D NULL;
+> +    MPAMQueryState state =3D {
+> +        .head =3D &head,
+> +    };
+> +
+> +    object_child_foreach_recursive(object_get_root(), =
+mpam_query_cache, &state);
+> +
+> +    return head;
+> +}
+> diff --git a/hw/arm/mpam.c b/hw/arm/mpam.c
+> index 77459f63cb..bbf8198941 100644
+> --- a/hw/arm/mpam.c
+> +++ b/hw/arm/mpam.c
+> @@ -809,6 +809,71 @@ DECLARE_INSTANCE_CHECKER(MPAMMSCMemState, =
+MPAM_MSC_MEM_DEVICE,
+> DECLARE_INSTANCE_CHECKER(MPAMMSCCacheState, MPAM_MSC_CACHE_DEVICE,
+>                          TYPE_MPAM_MSC_CACHE);
+>=20
+> +void mpam_cache_fill_info(Object *obj, MpamCacheInfo *info)
+> +{
+> +    MPAMMSCCacheState *cs =3D MPAM_MSC_CACHE_DEVICE(obj);
+> +    MPAMMSCState *s =3D MPAM_MSC_DEVICE(obj);
+> +    MpamRegsList *reg_list =3D NULL, **r_next =3D &reg_list;
+> +    int b;
+> +
+> +    info->cpu =3D cs->cpu;
+> +    info->level =3D cs->cache_level;
+> +    info->type =3D cs->cache_type;
+> +    for (int i =3D 0; i < s->num_ris; i++) {
+> +        MpamRegsList *regs;
+> +        MpamRegs *r;
+> +        MpamBmList *bm_list =3D NULL, **bm_next =3D &bm_list;
+> +
+> +        Mpamf *mpamf =3D &s->mpamf[i];
+> +
+> +        r =3D g_malloc0(sizeof(*r));
+> +        regs =3D g_malloc0(sizeof(*regs));
+> +        regs->value =3D r;
+> +
+> +        *r =3D (MpamRegs) {
+> +            .idr =3D mpamf->idr,
+> +            .iidr =3D mpamf->iidr,
+> +            .aidr =3D mpamf->aidr,
+> +            .cpor_idr =3D mpamf->cpor_idr,
+> +            .ccap_idr =3D mpamf->ccap_idr,
+> +            .mbw_idr =3D mpamf->mbw_idr,
+> +            .pri_idr =3D mpamf->pri_idr,
+> +            .partid_nrw_idr =3D mpamf->partid_nrw_idr,
+> +            .msmon_idr =3D mpamf->msmon_idr,
+> +            .csumon_idr =3D mpamf->csumon_idr,
+> +            .mbwumon_idr =3D mpamf->mbwumon_idr,
+> +            .ecr =3D s->ecr,
+> +            .esr =3D s->esr,
+> +            .cfg_part_sel =3D mpamf->cfg_part_sel,
+> +        };
+> +
+> +        for (int p =3D 0; p < s->num_int_partid; p++) {
+> +            uint32List *w_list =3D NULL, **w_next =3D &w_list;
+> +            MpamBm *bm =3D g_malloc0(sizeof(*bm));
+> +            MpamBmList *bml =3D g_malloc0(sizeof(*bml));
+> +
+> +            bml->value =3D bm;
+> +
+> +            for (b =3D 0; b < MPAM_CPBM_WORDS; b++) {
+> +                uint32List *il =3D g_malloc0(sizeof(*il));
+> +
+> +                il->value =3D mpamf->per_nrw_id[p].cfg_cpbm[b];
+> +                *w_next =3D il;
+> +                w_next =3D &il->next;
+> +
+> +            }
+> +            *bm_next =3D bml;
+> +            bm_next =3D &bml->next;
+> +            bm->words =3D w_list;
+> +        }
+> +        r->cfg_cpbm =3D bm_list;
+> +        *r_next =3D regs;
+> +        r_next =3D &regs->next;
+> +    }
+> +    info->regs =3D reg_list;
+> +
+> +}
+> +
+> static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset, =
+unsigned size)
+> {
+>     MPAMMSCState *s =3D MPAM_MSC_DEVICE(opaque);
+> diff --git a/include/hw/arm/mpam.h b/include/hw/arm/mpam.h
+> index 815c038674..fbea6e5b34 100644
+> --- a/include/hw/arm/mpam.h
+> +++ b/include/hw/arm/mpam.h
+> @@ -7,6 +7,7 @@
+> #define _MPAM_H_
+>=20
+> #include "qom/object.h"
+> +#include "qapi/qapi-commands-mpam.h"
+>=20
+> #define TYPE_MPAM_MSC_MEM "mpam-msc-mem"
+> #define TYPE_MPAM_MSC_CACHE "mpam-msc-cache"
+> @@ -20,4 +21,6 @@
+> /* IHI 0099: MPAMCFG_PART_SEL.RIS is 4 bits. */
+> #define MPAM_MSC_MAX_NUM_RIS 16
+>=20
+> +void mpam_cache_fill_info(Object *obj, MpamCacheInfo *info);
+> +
+> #endif /* _MPAM_H_ */
+> diff --git a/qapi/meson.build b/qapi/meson.build
+> index 7477953492..57508217ff 100644
+> --- a/qapi/meson.build
+> +++ b/qapi/meson.build
+> @@ -42,6 +42,7 @@ qapi_all_modules =3D [
+>   'machine-s390x',
+>   'migration',
+>   'misc',
+> +  'mpam',
+>   'net',
+>   'pragma',
+>   'qom',
+> diff --git a/qapi/mpam.json b/qapi/mpam.json
+> new file mode 100644
+> index 0000000000..75e0be3f9a
+> --- /dev/null
+> +++ b/qapi/mpam.json
+> @@ -0,0 +1,107 @@
+> +# -*- Mode: Python -*-
+> +# vim: filetype=3Dpython
+> +# SPDX-License-Identifier: GPL-2.0-or-later
+> +
+> +##
+> +# @MpamBm:
+> +#     A bitmap control value, as used by MPAM cache-portion (CPBM) =
+and
+> +#     memory-bandwidth-portion (MBW_PBM) controls.
+> +#
+> +# @words: The bitmap, one 32-bit word per element, least significant
+> +#     first.
+> +#
+> +# Since: 12.0
+> +##
+> +{ 'struct': 'MpamBm',
+> +  'data' : { 'words' : [ 'uint32' ]
+> +           }
+> +}
+> +
+> +##
+> +# @MpamRegs:
+> +#     Per RIS register state of an emulated MPAM Memory System
+> +#     Component.
+> +#
+> +# @idr: MPAMF_IDR, the MPAM features identification register
+> +#
+> +# @iidr: MPAMF_IIDR, the MPAM implementer identification register
+> +#
+> +# @aidr: MPAMF_AIDR, the MPAM architecture identification register
+> +#
+> +# @cpor-idr: MPAMF_CPOR_IDR, cache-portion feature register
+> +#
+> +# @ccap-idr: MPAMF_CCAP_IDR, cache-capacity feature register
+> +#
+> +# @mbw-idr: MPAMF_MBW_IDR, memory-bandwidth feature register
+> +#
+> +# @pri-idr: MPAMF_PRI_IDR, priority feature register
+> +#
+> +# @partid-nrw-idr: MPAMF_PARTID_NRW_IDR, PARTID narrowing register
+> +#
+> +# @msmon-idr: MPAMF_MSMON_IDR, monitor feature register
+> +#
+> +# @csumon-idr: MPAMF_CSUMON_IDR, cache-usage monitor register
+> +#
+> +# @mbwumon-idr: MPAMF_MBWUMON_IDR, memory-bandwidth monitor register
+> +#
+> +# @ecr: MPAMF_ECR, the error control register
+> +#
+> +# @esr: MPAMF_ESR, the error status register
+> +#
+> +# @cfg-part-sel: MPAMCFG_PART_SEL, the partition-selection register
+> +#
+> +# @cfg-cpbm: The configured cache-portion bitmaps, one per
+> +#     internal PARTID
+> +#
+> +# Since: 12.0
+> +##
+> +{ 'struct' : 'MpamRegs',
+> +  'data' : { 'idr' : 'uint64',
+> +             'iidr' : 'uint32',
+> +             'aidr' : 'uint32',
+> +             'cpor-idr': 'uint32',
+> +             'ccap-idr': 'uint32',
+> +             'mbw-idr': 'uint32',
+> +             'pri-idr': 'uint32',
+> +             'partid-nrw-idr': 'uint32',
+> +             'msmon-idr': 'uint32',
+> +             'csumon-idr': 'uint32',
+> +             'mbwumon-idr': 'uint32',
+> +             'ecr': 'uint32',
+> +             'esr': 'uint64',
+> +             'cfg-part-sel': 'uint32',
+> +             'cfg-cpbm': ['MpamBm']
+> +          }
+> +}
+> +
+> +##
+> +# @MpamCacheInfo:
+> +#     Information about an MPAM cache Memory System Component.
+> +#
+> +# @cpu: First CPU of the set associated with the cache
+> +#
+> +# @level: Level of cache
+> +#
+> +# @type: Type of cache
+> +#
+> +# @regs: The per RIS register state
+> +#
+> +# Since: 12.0
+> +##
+> +{ 'struct': 'MpamCacheInfo',
+> +  'data' : { 'cpu' : 'uint16',
+> +             'level' : 'uint8',
+> +             'type' : 'uint8',
+> +             'regs' : ['MpamRegs']
+> +           }
+> +}
+> +
+> +##
+> +# @query-mpam-cache:
+> +#     Return MpamCacheInfo for all cache-related MSCs
+> +#
+> +# Since: 12.0
+> +##
+> +{ 'command': 'query-mpam-cache',
+> +  'returns' : ['MpamCacheInfo'],
+> +  'allow-preconfig': true }
+> diff --git a/qapi/qapi-schema.json b/qapi/qapi-schema.json
+> index b93dd68d94..8481e49859 100644
+> --- a/qapi/qapi-schema.json
+> +++ b/qapi/qapi-schema.json
+> @@ -65,6 +65,7 @@
+> { 'include': 'yank.json' }
+> { 'include': 'misc.json' }
+> { 'include': 'misc-arm.json' }
+> +{ 'include': 'mpam.json' }
+> { 'include': 'misc-i386.json' }
+> { 'include': 'audio.json' }
+> { 'include': 'acpi.json' }
+> diff --git a/stubs/meson.build b/stubs/meson.build
+> index 744fb759a2..59dd7bfa2f 100644
+> --- a/stubs/meson.build
+> +++ b/stubs/meson.build
+> @@ -80,6 +80,7 @@ if have_system
+>   stub_ss.add(files('win32-kbd-hook.c'))
+>   stub_ss.add(files('xen-hw-stub.c'))
+>   stub_ss.add(files('qmp-arm-gic.c'))
+> +  stub_ss.add(files('qmp-arm-mpam.c'))
+>   stub_ss.add(files('qmp-i386-rtc.c'))
+>   stub_ss.add(files('qmp-i386-sev.c'))
+>   stub_ss.add(files('qmp-i386-sgx.c'))
+> diff --git a/stubs/qmp-arm-mpam.c b/stubs/qmp-arm-mpam.c
+> new file mode 100644
+> index 0000000000..12ebd54256
+> --- /dev/null
+> +++ b/stubs/qmp-arm-mpam.c
+> @@ -0,0 +1,12 @@
+> +/* SPDX-License-Identifier: GPL-2.0-or-later */
 > +
 > +#include "qemu/osdep.h"
 > +#include "qapi/error.h"
-> +#include "qemu/error-report.h"
-> +#include "system/kvm.h"
-> +#include "cpu.h"
-> +#include "internals.h"
-> +#include "kvm_arm.h"
-> +#include "cpu-idregs.h"
-> +#include "cpu-models.h"
+> +#include "qapi/qapi-commands-mpam.h"
 > +
-> +#define MODEL_PROP_FIELD_STR  str
-> +#define MODEL_PROP_FIELD_BOOL b
-> +#define MODEL_PROP_FIELD_NUM  num
 > +
-> +#define MODEL_PROP(_name, _type, _value) \
-> +    { .name = (_name), .type = ARM_MODEL_PROP_##_type, \
-> +      .u.MODEL_PROP_FIELD_##_type = (_value) }
-> +
-> +#define MODEL_PROP_END  { .name = NULL }
-> +
-> +/* Maximum inheritance depth for named CPU models. */
-> +#define ARM_NAMED_CPU_MODEL_MAX_DEPTH 16
-> +
-> +static const ArmNamedCpuModel arm_cpu_models[] = {
-> +    {NULL, NULL, NULL}
-> +};
-> +
-> +const ArmNamedCpuModel *arm_find_model(const char *name)
+> +MpamCacheInfoList *qmp_query_mpam_cache(Error **errp)
 > +{
-> +    for (size_t i = 0; i < ARRAY_SIZE(arm_cpu_models); i++) {
-> +        if (!arm_cpu_models[i].name) {
-> +            break;
-> +        }
-> +
-> +        if (g_str_equal(arm_cpu_models[i].name, name)) {
-> +            return &arm_cpu_models[i];
-> +        }
-> +    }
+> +    error_setg(errp, "MPAM is not available on this target");
 > +    return NULL;
 > +}
-> +
-> +void arm_apply_model_props(Object *obj, const ArmModelPropValue *props,
-> +                           Error **errp)
-> +{
-> +    const ArmModelPropValue *pv;
-> +    ERRP_GUARD();
-> +
-> +    for (pv = props; pv->name; pv++) {
-> +        switch (pv->type) {
-> +        case ARM_MODEL_PROP_BOOL:
-> +            object_property_set_bool(obj, pv->name, pv->u.b, errp);
-> +            break;
-> +        case ARM_MODEL_PROP_NUM:
-> +            object_property_set_uint(obj, pv->name, pv->u.num, errp);
-> +            break;
-> +        default:
-> +            g_assert_not_reached();
-> +        }
-> +
-> +        if (*errp) {
-> +            error_prepend(errp, "property '%s': ", pv->name);
-> +            return;
-> +        }
-> +    }
-> +}
-> +
-> +void arm_realize_model_chain(Object *obj, const ArmNamedCpuModel *model,
-> +                             Error **errp)
-> +{
-> +    const ArmNamedCpuModel *cur, *parent;
-> +    /*
-> +     * Parent chain collected leaf-first:
-> +     *   chain[0]         = the child model being realized
-> +     *   chain[1..]       = parents it derives from (increasing ancestry)
-> +     *   chain[depth - 1] = root ancestor
-> +     *
-> +     * Properties are applied root-first below so leaf values override
-> +     * ancestors.
-> +     */
-> +    const ArmNamedCpuModel *chain[ARM_NAMED_CPU_MODEL_MAX_DEPTH];
-> +    size_t depth = 0;
-> +
-> +    for (cur = model; cur; ) {
-> +        if (depth >= ARRAY_SIZE(chain)) {
-> +            error_setg(errp, "model '%s': parent chain too deep", model->name);
-> +            return;
-> +        }
-> +        chain[depth++] = cur;
-> +
-> +        if (!cur->parent) {
-> +            break;
-> +        }
-> +        parent = arm_find_model(cur->parent);
-> +        g_assert(parent);
-> +        cur = parent;
-> +    }
-> +
-> +    while (depth--) {
-> +        arm_apply_model_props(obj, chain[depth]->props, errp);
-> +        if (*errp) {
-> +            return;
-> +        }
-> +    }
-> +}
-> +
-> +static void reset_idregs_props(ARMCPU *cpu)
-> +{
-> +    Object *obj = OBJECT(cpu);
-> +    ObjectProperty *prop;
-> +    ObjectPropertyIterator iter;
-> +
-> +    object_property_iter_init(&iter, obj);
-> +    while ((prop = object_property_iter_next(&iter))) {
-> +        const char *name = prop->name;
-> +        ARM64SysRegField *field = prop->opaque;
-> +        uint64_t reset_value = 0;
-> +
-> +        if (!g_str_has_prefix(name, "SYSREG_")) {
-> +            continue;
-> +        }
-> +
-> +        g_assert(field);
-> +
-> +        if (field->arch_value_ranges) {
-> +            /*
-> +             * Pick any architecturally valid value; the named CPU model
-> +             * will override every non-zero default.
-> +             */
-> +            reset_value = field->arch_value_ranges[0].lo;
-> +        }
-> +        object_property_set_uint(obj, name, reset_value, &error_abort);
-> +    }
-> +}
-> +
-> +
-> +static void arm_named_cpu_initfn(Object *obj)
-> +{
-> +    ARMCPU *cpu = ARM_CPU(obj);
-> +    Error *err = NULL;
-> +    ARMCPUClass *acc = ARM_CPU_GET_CLASS(obj);
-> +    const ArmNamedCpuModel *model = arm_find_model(acc->info->name);
-> +
-> +    if (!model) {
-> +        error_setg(&err, "'%s' CPU model entry not found",
-> +                   acc->info->name);
-> +        goto out;
-> +    }
-> +
-> +    if (!kvm_enabled()) {
-> +        error_setg(&err, "'%s' CPU model requires KVM (-accel kvm)",
-> +                   acc->info->name);
-> +        goto out;
-> +    }
-> +
-> +    kvm_arm_set_cpu_features_from_host(cpu);
-> +    if (!arm_feature(&cpu->env, ARM_FEATURE_AARCH64)) {
-> +        error_setg(&err, "'%s' CPU model requires AArch64 host",
-> +                   acc->info->name);
-> +        goto out;
-> +    }
-> +
-> +    kvm_arm_set_cpreg_mig_tolerances(cpu);
-> +
-> +    /* 1.a Add all ID reg properties */
-> +    aarch64_add_idreg_properties(obj);
-> +
-> +    /* 1.b Reset ID regs */
-> +    reset_idregs_props(cpu);
-> +
-> +    /* 2. Add sveNNNN properties */
-> +    aarch64_add_sve_properties(obj);
-> +    object_property_del(obj, "sve"); /* Don't need the 'sve' prop */
-ouch. That's unusual. I guess this will be frown upon.
-Should we avoid the registration of this prop in case of named vcpu model instead?
+> diff --git a/tests/qtest/qmp-cmd-test.c b/tests/qtest/qmp-cmd-test.c
+> index 5138582bb3..7a9de982b9 100644
+> --- a/tests/qtest/qmp-cmd-test.c
+> +++ b/tests/qtest/qmp-cmd-test.c
+> @@ -106,6 +106,7 @@ static bool query_is_ignored(const char *cmd)
+>         /* Success depends on target-specific build configuration: */
+>         "query-pci",              /* CONFIG_PCI */
+>         "x-query-virtio",         /* CONFIG_VIRTIO */
+> +        "query-mpam-cache",       /* CONFIG_MPAM (arm only) */
+>         /* Success depends on launching SEV guest */
+>         "query-sev-launch-measure",
+>         /* Success depends on Host or Hypervisor SEV support */
+> --=20
+> 2.34.1
+>=20
+>=20
 
-> +
-> +    /* 3. Realize the model chain. */
-> +    arm_realize_model_chain(obj, model, &err);
-> +
-> +out:
-> +    if (err) {
-> +        /* properly report error at realize time. */
-> +        error_propagate(&cpu->host_cpu_probe_err, err);
-> +    }
-> +
-> +    return;
-> +
-> +}
-> +
-> +void arm_register_named_cpu_models(void)
-> +{
-> +    static ARMCPUInfo *arm_named_cpu_infos;
-> +    size_t i, n = ARRAY_SIZE(arm_cpu_models);
-> +
-> +    if (!n) {
-> +        return;
-> +    }
-> +
-> +    arm_named_cpu_infos = g_new0(ARMCPUInfo, n);
-> +    for (i = 0; i < n; i++) {
-> +        if (!arm_cpu_models[i].name) {
-> +            break;
-> +        }
-> +
-> +        arm_named_cpu_infos[i].name = arm_cpu_models[i].name;
-> +        arm_named_cpu_infos[i].initfn = arm_named_cpu_initfn;
-> +        arm_cpu_register(&arm_named_cpu_infos[i]);
-> +    }
-> +}
-> +
-> +type_init(arm_register_named_cpu_models)
-> diff --git a/target/arm/cpu-models.h b/target/arm/cpu-models.h
-> new file mode 100644
-> index 0000000000..144778744e
-> --- /dev/null
-> +++ b/target/arm/cpu-models.h
-> @@ -0,0 +1,36 @@
-> +/* SPDX-License-Identifier: GPL-2.0-or-later */
-> +#ifndef ARM_CPU_MODELS_H
-> +#define ARM_CPU_MODELS_H
-> +
-> +#include "qapi/error.h"
-> +#include "qom/object.h"
-> +
-> +typedef enum ArmModelPropType {
-> +    ARM_MODEL_PROP_BOOL,
-> +    ARM_MODEL_PROP_NUM,
-> +} ArmModelPropType;
-> +
-> +typedef struct ArmModelPropValue {
-> +    const char *name;
-> +    ArmModelPropType type;
-> +    union {
-> +        bool b;
-Still a bit of mystery to me why we can't use uint64_t props everywhere?
-
-> +        uint64_t num;
-> +    } u;
-> +} ArmModelPropValue;
-> +
-> +typedef struct ArmNamedCpuModel {
-> +    const char *name;
-> +    const char *parent;
-> +    const ArmModelPropValue *props;
-> +} ArmNamedCpuModel;
-> +
-> +void arm_register_named_cpu_models(void);
-> +
-> +const ArmNamedCpuModel *arm_find_model(const char *name);
-> +void arm_apply_model_props(Object *obj, const ArmModelPropValue *props,
-> +                           Error **errp);
-> +void arm_realize_model_chain(Object *obj, const ArmNamedCpuModel *model,
-> +                             Error **errp);
-> +
-> +#endif /* ARM_CPU_MODELS_H */
-> diff --git a/target/arm/cpu64.c b/target/arm/cpu64.c
-> index b473b0fe9e..ee29d94dba 100644
-> --- a/target/arm/cpu64.c
-> +++ b/target/arm/cpu64.c
-> @@ -771,7 +771,7 @@ static void aarch64_a53_initfn(Object *obj)
->  }
->  
->  #if defined(CONFIG_KVM)
-> -static void kvm_arm_set_cpreg_mig_tolerances(ARMCPU *cpu)
-> +void kvm_arm_set_cpreg_mig_tolerances(ARMCPU *cpu)
->  {
->      /*
->       * Registers that may be in the incoming stream and not exposed
-> @@ -1201,7 +1201,7 @@ aarch64_add_one_idreg_properties(Object *obj, ARM64SysReg *reg)
->   *
->   * @cpu: cpu the properties are attached to
->   */
-> -static void aarch64_add_idreg_properties(Object *obj)
-> +void aarch64_add_idreg_properties(Object *obj)
->  {
->      for (int i = 0; i < NUM_ID_IDX; i++) {
->          ARM64SysReg *sysregdesc = &arm64_id_regs[i];
-> diff --git a/target/arm/internals.h b/target/arm/internals.h
-> index 6551e5b6d7..6bc2e5c35b 100644
-> --- a/target/arm/internals.h
-> +++ b/target/arm/internals.h
-> @@ -1811,6 +1811,7 @@ int aarch64_gdb_get_tag_ctl_reg(CPUState *cs, GByteArray *buf, int reg);
->  int aarch64_gdb_set_tag_ctl_reg(CPUState *cs, uint8_t *buf, int reg);
->  int aarch64_gdb_get_tls_reg(CPUState *cs, GByteArray *buf, int reg);
->  int aarch64_gdb_set_tls_reg(CPUState *cs, uint8_t *buf, int reg);
-> +void aarch64_add_idreg_properties(Object *obj);
->  void aarch64_preapply_vcpu_init_sysreg_props(ARMCPU *cpu, Error **errp);
->  void aarch64_cpu_sve_finalize(ARMCPU *cpu, Error **errp);
->  void aarch64_cpu_sme_finalize(ARMCPU *cpu, Error **errp);
-> @@ -1822,6 +1823,7 @@ void aarch64_add_pauth_properties(Object *obj);
->  void aarch64_add_sve_properties(Object *obj);
->  void aarch64_add_sme_properties(Object *obj);
->  void aarch64_aa32_a57_init(ARMCPU *cpu, bool aa64_enabled);
-> +void kvm_arm_set_cpreg_mig_tolerances(ARMCPU *cpu);
->  void aarch64_host_initfn(Object *obj);
->  
->  /* Return true if the gdbstub is presenting an AArch64 CPU */
-> diff --git a/target/arm/meson.build b/target/arm/meson.build
-> index 384d90c530..dd28146c52 100644
-> --- a/target/arm/meson.build
-> +++ b/target/arm/meson.build
-> @@ -32,6 +32,7 @@ arm_common_system_ss.add(files(
->    'arm-qmp-cmds.c',
->    'cpu-idregs.c',
->  ))
-> +arm_system_ss.add(when: 'TARGET_AARCH64', if_true: files('cpu-models.c'))
->  arm_system_ss.add(when: 'CONFIG_KVM', if_true: files('hyp_gdbstub.c', 'kvm.c'))
->  arm_system_ss.add(when: 'CONFIG_HVF', if_true: files('hyp_gdbstub.c'))
->  
-Thanks
-
-Eric
 
