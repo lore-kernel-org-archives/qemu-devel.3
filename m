@@ -1,102 +1,160 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C505606A31D
-	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 07:39:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0005606A32E
+	for <qemu-devel@archiver.kernel.org>; Wed, 16 Dec 2026 07:54:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A1fvGix+
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Pv8zzUeu;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=guXG00FY
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xdjbF-0003CW-NS; Wed, 16 Dec 2026 02:38:57 -0500
+	id 1xdjps-0001AG-93; Wed, 16 Dec 2026 02:54:05 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <aivars.kalvans@gmail.com>)
- id 1xdjbE-0003CM-1R
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 02:38:56 -0500
-Received: from mail-lj1-x22c.google.com ([2a00:1450:4864:20::22c])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <aivars.kalvans@gmail.com>)
- id 1xdjbB-00063B-Os
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 02:38:55 -0500
-Received: by mail-lj1-x22c.google.com with SMTP id
- 38308e7fff4ca-3afe9073bc3so14001171fa.0
- for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 23:38:52 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797406731; cv=none;
- d=google.com; s=arc-20260327;
- b=ZcEr7gJHlHRJmQ2RapkcnkzPhl2ZemSrjhur6lKLBsJ47Me/Ujl0vgMMtRm3eNxVyM
- PqYMeNKVBnIlVrLu8ShyqgYHu2w0ZmhHnU1D/Iwc2W8rGM6wP/GOEewr/SG7yKn5CsQU
- XGhnAYnZyetMXGflf0hnd/i143Sdh8NWBQo9POSHfLzMjFRKW+mia0y2ELcm+PuhuATR
- TVEu7EnN63x6rc7gYZZVeZVgbwf6xp1qrARhmSrezoarWAOC1+Qh2EOlqWHFw139CoS8
- BYtidm2bckZ73hgO2RqthAhioRQ3B5B3VPebBRpM8FJ4XDSDxcCko/Mrsj/5nDIwKzgv
- Z4hw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=to:subject:message-id:date:from:mime-version:dkim-signature;
- bh=OaBy9E57FTRu3x3DbfMhjQnvGxI1hQHPRRbeW2bnn6k=;
- fh=PnYt+qEB9tAfMKoqBm2xjKOFpYyFFGPudh5cVIoieJM=;
- b=bJTzv0KesHK6jibk6qnF4KxVYVvVAyZ8HP36mR8tsV0+eFTPd5JLlI28V2BwlkWG1q
- WCdIbDWyWFUefo7zHXDeJ8sTShSJ0OkaTCpIEAA8oV/EP4a2kKT6c9kvftMKR1ZKCU80
- cvap/s1YXwpjzRGtTxIr2EEyK7nSU5qBKW9+gjqFESk4ZLtui84XW3HeUtyqhs/EsWIi
- vio3U8RGHmkC33Y2FEhuoOp2wyUi7HNrjZC7h+KAOZwAruGRZZEjy0Hute4neKfpx3L5
- 6+Pgru6S9v3D84mDtC+wV2h+U+KVJxWO0KM72hD0nFOq67tj3w6g2o43GwjxGx3bG9cC
- TjIg==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ (Exim 4.90_1) (envelope-from <thuth@redhat.com>) id 1xdjpm-00018u-Ou
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 02:53:58 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <thuth@redhat.com>) id 1xdjpk-0002oQ-Vh
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 02:53:58 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1797407634;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+ bh=YY+oQnNaxYwgGRQQspQOYvEP48BpYePP3DO34b+wUh8=;
+ b=Pv8zzUeuPBkkE7jKiLWJykvsf1twsTZsFDmi1S4flIpODEvY1XRvdGYNqykW5DODOODKJE
+ Lc9S6rGtHLKN8VOXfEzfFdzGAE3/eRW4ugXdaqj/2dD2WQUt2Gwhe9KytCbps4S0bbnFYz
+ NwbRfF2iCqkfx49nPZw5d1g1Lxn/8Sk=
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-511-irr8Lx6PP5uaULUDoh3pjA-1; Wed, 16 Dec 2026 07:53:53 +0000
+X-MC-Unique: irr8Lx6PP5uaULUDoh3pjA-1
+X-Mimecast-MFC-AGG-ID: irr8Lx6PP5uaULUDoh3pjA_1797407632
+Received: by mail-wm1-f70.google.com with SMTP id
+ 5b1f17b1804b1-4bc2a904758so14369405e9.2
+ for <qemu-devel@nongnu.org>; Tue, 15 Dec 2026 23:53:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797406731; x=1798011531; darn=nongnu.org;
- h=content-type:to:subject:message-id:date:from:mime-version:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=OaBy9E57FTRu3x3DbfMhjQnvGxI1hQHPRRbeW2bnn6k=;
- b=A1fvGix+x8zTRDeemgWcxpihfNCSY76uqGfotAp2bYFaAvTBRcRyMOm3v8B6oMF2R9
- qtUIniqcpptQQ43DQYzHjURnAXndv1K8WrIc5uisDqXG3hMUGT7sqOa6zxKaVepT66Pl
- LVGql+pLL4PoX/A2S3Ok1XHIx6Ia1JgH6Md+db3OSbWmWyIIX7+RRIK4Sp6EAwAuns1Q
- VEbzljo5oUi4+bXnLMyKupkhUh//xJILOjRGd2uVuAWdyju6XCq9KH327krvrcnDYQk1
- cB0Ypqk/zQbfALBxeuen9sYVqemDo83xtqq7Dx2mSCnS5CsVy71cg6C8dX1PTVWyvwEj
- 2PPQ==
+ d=redhat.com; s=google; t=1797407632; x=1798012432; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=YY+oQnNaxYwgGRQQspQOYvEP48BpYePP3DO34b+wUh8=;
+ b=guXG00FY2FyAfsdvOhCPkrFkV+czD+pwh6gJPvp7poFq1KcPZGqtMU545Mv6Uvr+Iw
+ 2XMtWYyvmzpkdQUQE4m2SBL3jW07Blp1fTzdjGcvjDAiSEBJxxFkM5DgIop4gQy0ztQ2
+ A6fpwD3Ncp/dLJmXJHfijR8mdtqPZeVbNk7vdqycSPwF9PhKNTze8KILU+gfDTgtNSBK
+ zth70ZijrNcr8Efe7wfykJLHX1SIhLLxndP5wKFj3nhIfxsROSv0pp4h37z2iFigGJ4f
+ LeHpD9BThaJpWjlGmIDjJNpCUPHlj75SxsVF/EXSjUp+BKoSabuc5R1eB3q+3XFcirxJ
+ CnHA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797406731; x=1798011531;
- h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=OaBy9E57FTRu3x3DbfMhjQnvGxI1hQHPRRbeW2bnn6k=;
- b=N4b2JD7Lcp4ZBhxiTr+WsZ6lRqs2ZwiJ6gjclsqiJ2VB7qhj9YDrBEkh1ZcbyY76Qj
- pz2O13H5hTn7okXr6FTQg0h1ZC4XH8AEFcb63HJ7DGJWZZv3JRdmon7iKm0dk2Wcok7c
- F40CLEOO4MSG/sFIV01b4SU1QZkOggUFpByMrIWIecdsVbHeKMqtnOUN+xROZe+eHSQh
- PYAsitf+JjUkseG6fa0XdPwU71cbKxsruyfz12jwW5HAJjLTLyRDzEvovQKD8LSuhaGu
- 0D8X0IA+cVPHy0IepVecDugXNmXq0ZSDWRmiPp/ldxYhhbymdXiVw5y0y3/TD+4342CQ
- h2Ew==
-X-Gm-Message-State: AB4q+uGClnrMxR6NR1GGAN5G5W/AebyXuJ+PQvC/3ayQcQDCOvqHdDzS
- V+d6URuZB5zcLApHc+njmAOIZDmdHcpBJ5vbGEFq6RCkGIt4YwnnjfauXEVoWdj4j6CYidLh0lm
- cV7V/4lbFu6WYdYarJib9xTFUf8fW77YR/X7v
-X-Gm-Gg: AZFdTZfx9TaXfEjQi9Seqwn63xyO5j0Uhos6ELWfADQzqpjimTRoRoKQFgBNGoEhyOx
- 2VZ/AtwkuuHmsDY1EhMC3uKBK5rVdo7ENy+Tk0FRH1ZvnZBsDAXnec3QUVClp2ikhI/BelhVjz3
- nlGf5/79R8lQVV/im/4j4s2dcv6l66eidxS6wpl2Cxarq2b+P4wCv/c2pRcnDCCas3PlQcvI7F7
- dQNbO1SX78NhX/L5KdJX+Ustfjj0bbJgdQyQ973Pxc5TqdfnrAoyHdJzhpNPu1fMgw0BlsY3A/4
- u1mUxqOiJOoGOLDkGYdW8twLxAlSR47cmONna3TeJPeNMY2iB3fI9QN/nhfGh2qvx/qRwuUSkgM
- TyYlzb+3PMhV/KjHUElNnSZEGbjUBTN+hTWLyJqjW8oNeQVbsC+LAyU1AbJqEBP9NEq9c9wNUhH
- NGBv7CSJoOj7T74KWEQZzFxvRqXIW745rAc42elny9a46QtneB
-X-Received: by 2002:a2e:bcc3:0:b0:3aa:e460:a1e with SMTP id
- 38308e7fff4ca-3ba07cd2c0cmr3397181fa.8.1797406730768; Tue, 15 Dec 2026
- 23:38:50 -0800 (PST)
+ d=1e100.net; s=20260707; t=1797407632; x=1798012432;
+ h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=YY+oQnNaxYwgGRQQspQOYvEP48BpYePP3DO34b+wUh8=;
+ b=0JM7PS5rMHtjCSb0YOPAsZ1CRCNg/iJ07Mw2h/oFCAOACOIS73KadHW+wz3ud4lCU2
+ VuvcNCnxKMerem84Gw7gpsMlN5HufPxF9b5Doh9TZAkup9Iqo2ELw7iHiAFY1yUaumuh
+ I6SYbGYKL84Mlw31Ts98sy3CKrUZEUJzjC9irsu0Yy/z+CO5Qn1f2zYIAvaEu2HIkplW
+ kHTAWnGOEfE9AvIDsMPpF62bMeetk37YqQFMvEdyRMkhOJ6XWZMCQLU0D+eSuLqLtG3A
+ cHW1wHPOnfgVQ77M3KGgs72nxVgK5jS4EIv977+5x7KJIA4xzzkfFkiorYDcLnMYfx6S
+ 4G1A==
+X-Forwarded-Encrypted: i=1;
+ AL+hErG3MCNDDMPbU0oO4q6Rt1FamXwxuMuzByfdDRLnqQMwiTZkEZZ29fHyQuCjYDY6Rb4xColMA8s5Tdha@nongnu.org
+X-Gm-Message-State: AB4q+uGxTc6GGUF8NfHkpgmZwLSw5CfaQJ0jWHkw+aO3csOAR+uwqXn6
+ s8nHvEvY4X/Qff+2LFO4CTVamgpFQV/sN4AfKwmNrB+8p9Ey4AGj+JZg+7kjT+MR3g4zleqc2C6
+ WDzKq0Spk/KXrZmf77kyfV5u0e04iWw8LKEWAt5ebNa11K+81B3rkJtme
+X-Gm-Gg: AZFdTZcVTbWcj7HaS8eHOvulR3MFLRtpeZnsLPmAHMdXZDvI2gkHmFmMmkNdcFfX6No
+ UMlhozg8x/hwLN5BZ3q5frCh9nuI7226yCUUMP786CyCIS/fpmoJ6OLIoTuU2nvNiHDMq0i4ONc
+ MgfJcn2Jjsv5FN2ArPB4sfNR/SZNmTN89zM8auJPcWmahZbaSYJVuyf6fS/ni5ZTNo4kpwh2iQp
+ y2J2otHOZMDOsGCdVWyacdykikGH2CfwCt6BoHkADcHM1vsir8MEZXOObAEPUGG4gzfQ2B1S91t
+ 8UKIRke8k9lnt+8gMZNzNOXxyCNczUTtwGyBVkrZOJS4zwRZ13qvD7JatzKFlCvNr+4mYgleXZY
+ XdMQ5PGZIcl2IrcB/sM8NrPsxjaliFch3CLGlS+5ZcR9lHblhLeTkKUc9
+X-Received: by 2002:a05:600c:3b04:b0:4bc:1bc8:d17b with SMTP id
+ 5b1f17b1804b1-4bd92e3c30cmr30348855e9.29.1797407631908; 
+ Tue, 15 Dec 2026 23:53:51 -0800 (PST)
+X-Received: by 2002:a05:600c:3b04:b0:4bc:1bc8:d17b with SMTP id
+ 5b1f17b1804b1-4bd92e3c30cmr30348535e9.29.1797407631540; 
+ Tue, 15 Dec 2026 23:53:51 -0800 (PST)
+Received: from [192.168.0.9] ([47.64.115.32]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bd9348a0basm27298745e9.2.2026.12.15.23.53.50
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Tue, 15 Dec 2026 23:53:50 -0800 (PST)
+Message-ID: <7d6d4fbc-6765-46ba-ab67-10c992b4724c@redhat.com>
+Date: Wed, 16 Dec 2026 08:53:49 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: "aivars.kalvans@gmail.com" <aivars.kalvans@gmail.com>
-Date: Wed, 16 Dec 2026 09:38:39 +0200
-X-Gm-Features: Aa3M54oI2ck6265DsC-T-Yx8Fax0kNwb1GR9oXgKbb72aT_8rrtR9lfKce-WqPM
-Message-ID: <CAC2VC9j_V3OVKfWdqom6uX+mquBrk4o6frbhro=15s7-xLazHg@mail.gmail.com>
-Subject: Working Solaris 10 on SPARC64 sun4u
-To: qemu-devel@nongnu.org
-Content-Type: multipart/alternative; boundary="000000000000b458420662bb5d5f"
-Received-SPF: pass client-ip=2a00:1450:4864:20::22c;
- envelope-from=aivars.kalvans@gmail.com; helo=mail-lj1-x22c.google.com
-X-Spam_score_int: -10
-X-Spam_score: -1.1
-X-Spam_bar: -
-X-Spam_report: (-1.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FORGED_GMAIL_RCVD=1,
- FREEMAIL_FROM=0.001, HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_KAM_HTML_FONT_INVALID=0.01 autolearn=no autolearn_force=no
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 07/15] mem-reentrancy: Abstract out engage/restore to
+ functions
+To: Peter Maydell <peter.maydell@linaro.org>, qemu-devel@nongnu.org
+Cc: qemu-stable@nongnu.org, Paolo Bonzini <pbonzini@redhat.com>,
+ Stefan Hajnoczi <stefanha@redhat.com>,
+ =?UTF-8?Q?Daniel_P=2E_Berrang=C3=A9?= <berrange@redhat.com>,
+ "Michael S. Tsirkin" <mst@redhat.com>, Peter Xu <peterx@redhat.com>,
+ =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ =?UTF-8?Q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>
+References: <20261215190627.3850482-1-peter.maydell@linaro.org>
+ <20261215190627.3850482-8-peter.maydell@linaro.org>
+Content-Language: en-US
+From: Thomas Huth <thuth@redhat.com>
+Autocrypt: addr=thuth@redhat.com; keydata=
+ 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
+In-Reply-To: <20261215190627.3850482-8-peter.maydell@linaro.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=thuth@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -42
+X-Spam_score: -4.3
+X-Spam_bar: ----
+X-Spam_report: (-4.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.523,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -108,158 +166,62 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---000000000000b458420662bb5d5f
-Content-Type: text/plain; charset="UTF-8"
+Am 15.12.26 um 20:06 schrieb Peter Maydell:
+> Currently the various places where we use a MemReentrancyGuard
+> open-code the process of setting and clearing the engaged_in_io flag.
+> Abstract this out into functions for engaging and restoring the
+> guard.  This reduces duplication of code, and provides a place where
+> we can put extra functionality that needs to happen whenever
+> a guard is checked.
+> 
+> In this commit we define the functions, and convert those places
+> which had behaviour obviously exactly identical to what the new
+> functions do.
+> 
+> Cc'd to stable because a bugfix which we want to backport will
+> rely on these functions existing.
+> 
+> Cc: qemu-stable@nongnu.org
+> Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
+> ---
+...
+> +/**
+> + * engage_reentrancy_guard: Engage the guard and return its previous state
+> + * @g: guard
+> + *
+> + * Engage the specified reentrancy guard, returning whatever
+> + * its previous status was. If this function returns true, then the
+> + * owner of the guard was already performing an IO or similar operation.
+> + * The caller will probably want to log or trace this, and may wish
+> + * to ignore or fail its action rather than calling into the device.
+> + */
+> +static inline bool engage_reentrancy_guard(MemReentrancyGuard *g)
+> +{
+> +    bool prev = g->engaged_in_io;
+> +    g->engaged_in_io = true;
+> +    return prev;
+> +}
 
-Hi!
+Just a matter of taste, but should the new functions maybe start with a 
+common prefix? i.e. name them reentrancy_guard_enage() and 
+reeentrancy_guard_restore() instead, for example?
 
-I got Solaris10/sparc64 on qemu working for my build farm:
+> +/**
+> + * restore_reentrancy_guard: Restore guard to its previous state
+> + * @g: guard
+> + 8 @prev: previous status (returned by engage_reentrancy_guard())
 
-# uname -a
-SunOS solaris10 5.10 Generic_147147-26 sun4u sparc sun4u
-# psrinfo -p
-4
-# psrinfo -v
-Status of virtual processor 0 as of: 12/16/2026 07:26:58
-  on-line since 12/16/2026 07:23:04.
-  The sparcv9 processor operates at 100 MHz,
-        and has a sparcv9 floating point processor.
-Status of virtual processor 1 as of: 12/16/2026 07:26:58
-  on-line since 12/16/2026 07:23:05.
-  The sparcv9 processor operates at 100 MHz,
-        and has a sparcv9 floating point processor.
-Status of virtual processor 2 as of: 12/16/2026 07:26:58
-  on-line since 12/16/2026 07:23:05.
-  The sparcv9 processor operates at 100 MHz,
-        and has a sparcv9 floating point processor.
-Status of virtual processor 3 as of: 12/16/2026 07:26:58
-  on-line since 12/16/2026 07:23:05.
-  The sparcv9 processor operates at 100 MHz,
-        and has a sparcv9 floating point processor.
-# svcs -x
-# mpstat 1 3
-CPU minf mjf xcal  intr ithr  csw icsw migr smtx  srw syscl  usr sys  wt idl
-  0   44   1  319   419  221  112    4   15    9    0   225    6  10   0  85
-  1   46   2   43   129  101  123    4   18   12    0   294    8   3   0  89
-  2   51   3   35   126  101  166    4   20   13    0   399    8   4   0  87
-  3   53   3   41   154  101  139    4   17   11    0   307    8   4   0  88
-CPU minf mjf xcal  intr ithr  csw icsw migr smtx  srw syscl  usr sys  wt idl
-  0    4   0  327   412  207  125   65    0    0    0     3   94   6   0   0
-  1   14   0    1   116  103    4   10    0    0    0   209   93   7   0   0
-  2    3   0    0   109  101    0    7    0    0    0   313   96   4   0   0
-  3    1   0    3   116  103    6   10    0    0    0    57   99   1   0   0
-CPU minf mjf xcal  intr ithr  csw icsw migr smtx  srw syscl  usr sys  wt idl
-  0    3   0  318   407  206  119   62    0    0    0     4   92   8   0   0
-  1    1   3   25   111  101   10    9    0    0    0   346   95   5   0   0
-  2    5   0    0   108  100    0    7    0    0    0   211   95   5   0   0
-  3    3   0    3   115  102    6   10    0    0    0    16  100   0   0   0
-#
+The "8" should be a "*" instead.
 
-Interactive serial console input on sun4u works, verified using standard
-Solaris 10 DVD installer (-vga none -display none -serial stdio)
-SMP works with up to 4vCPUs. Working through gcc7.5 compilation with -j4
-right now.
+Apart from that, patch looks fine to me!
 
-I did that with the help of agents, cleaned up some slop, expect there to
-be some more. If you want to try it out now, you need these changes:
-https://github.com/aivarsk/qemu/pull/1/changes
-https://github.com/aivarsk/openbios/pull/1/changes
-And the install DVD from
-https://www.oracle.com/solaris/solaris10/downloads/solaris10-get-jsp-downloads.html
+  Thomas
 
-I will clean up (as much as I can), submit SMP RFC and patches upstream but
-most likely after the holidays. If anyone wants to pick it up, I don't
-mind. My primary goal was to compile and verify some C++17 on
-Solaris10/Sparc64, will work on that for a while.
-
--- 
-Aivars
-
---000000000000b458420662bb5d5f
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div dir=3D"ltr"><div>Hi!</div><div><br></div><div>I got S=
-olaris10/sparc64 on qemu working for my build farm:</div><div><br></div><di=
-v><span style=3D"background-color:transparent"># uname -a</span></div>SunOS=
- solaris10 5.10 Generic_147147-26 sun4u sparc sun4u<br># psrinfo -p<br>4<br=
-># psrinfo -v<br>Status of virtual processor 0 as of: 12/16/2026 07:26:58<b=
-r>=C2=A0 on-line since 12/16/2026 07:23:04.<br>=C2=A0 The sparcv9 processor=
- operates at 100 MHz,<br>=C2=A0 =C2=A0 =C2=A0 =C2=A0 and has a sparcv9 floa=
-ting point processor.<br>Status of virtual processor 1 as of: 12/16/2026 07=
-:26:58<br>=C2=A0 on-line since 12/16/2026 07:23:05.<br>=C2=A0 The sparcv9 p=
-rocessor operates at 100 MHz,<br>=C2=A0 =C2=A0 =C2=A0 =C2=A0 and has a spar=
-cv9 floating point processor.<br>Status of virtual processor 2 as of: 12/16=
-/2026 07:26:58<br>=C2=A0 on-line since 12/16/2026 07:23:05.<br>=C2=A0 The s=
-parcv9 processor operates at 100 MHz,<br>=C2=A0 =C2=A0 =C2=A0 =C2=A0 and ha=
-s a sparcv9 floating point processor.<br>Status of virtual processor 3 as o=
-f: 12/16/2026 07:26:58<br>=C2=A0 on-line since 12/16/2026 07:23:05.<br>=C2=
-=A0 The sparcv9 processor operates at 100 MHz,<br>=C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 and has a sparcv9 floating point processor.<br># svcs -x<br># mpstat 1 =
-3<br>CPU minf mjf xcal =C2=A0intr ithr =C2=A0csw icsw migr smtx =C2=A0srw s=
-yscl =C2=A0usr sys =C2=A0wt idl<br>=C2=A0 0 =C2=A0 44 =C2=A0 1 =C2=A0319 =
-=C2=A0 419 =C2=A0221 =C2=A0112 =C2=A0 =C2=A04 =C2=A0 15 =C2=A0 =C2=A09 =C2=
-=A0 =C2=A00 =C2=A0 225 =C2=A0 =C2=A06 =C2=A010 =C2=A0 0 =C2=A085<br>=C2=A0 =
-1 =C2=A0 46 =C2=A0 2 =C2=A0 43 =C2=A0 129 =C2=A0101 =C2=A0123 =C2=A0 =C2=A0=
-4 =C2=A0 18 =C2=A0 12 =C2=A0 =C2=A00 =C2=A0 294 =C2=A0 =C2=A08 =C2=A0 3 =C2=
-=A0 0 =C2=A089<br>=C2=A0 2 =C2=A0 51 =C2=A0 3 =C2=A0 35 =C2=A0 126 =C2=A010=
-1 =C2=A0166 =C2=A0 =C2=A04 =C2=A0 20 =C2=A0 13 =C2=A0 =C2=A00 =C2=A0 399 =
-=C2=A0 =C2=A08 =C2=A0 4 =C2=A0 0 =C2=A087<br>=C2=A0 3 =C2=A0 53 =C2=A0 3 =
-=C2=A0 41 =C2=A0 154 =C2=A0101 =C2=A0139 =C2=A0 =C2=A04 =C2=A0 17 =C2=A0 11=
- =C2=A0 =C2=A00 =C2=A0 307 =C2=A0 =C2=A08 =C2=A0 4 =C2=A0 0 =C2=A088<br>CPU=
- minf mjf xcal =C2=A0intr ithr =C2=A0csw icsw migr smtx =C2=A0srw syscl =C2=
-=A0usr sys =C2=A0wt idl<br>=C2=A0 0 =C2=A0 =C2=A04 =C2=A0 0 =C2=A0327 =C2=
-=A0 412 =C2=A0207 =C2=A0125 =C2=A0 65 =C2=A0 =C2=A00 =C2=A0 =C2=A00 =C2=A0 =
-=C2=A00 =C2=A0 =C2=A0 3 =C2=A0 94 =C2=A0 6 =C2=A0 0 =C2=A0 0<br>=C2=A0 1 =
-=C2=A0 14 =C2=A0 0 =C2=A0 =C2=A01 =C2=A0 116 =C2=A0103 =C2=A0 =C2=A04 =C2=
-=A0 10 =C2=A0 =C2=A00 =C2=A0 =C2=A00 =C2=A0 =C2=A00 =C2=A0 209 =C2=A0 93 =
-=C2=A0 7 =C2=A0 0 =C2=A0 0<br>=C2=A0 2 =C2=A0 =C2=A03 =C2=A0 0 =C2=A0 =C2=
-=A00 =C2=A0 109 =C2=A0101 =C2=A0 =C2=A00 =C2=A0 =C2=A07 =C2=A0 =C2=A00 =C2=
-=A0 =C2=A00 =C2=A0 =C2=A00 =C2=A0 313 =C2=A0 96 =C2=A0 4 =C2=A0 0 =C2=A0 0<=
-br>=C2=A0 3 =C2=A0 =C2=A01 =C2=A0 0 =C2=A0 =C2=A03 =C2=A0 116 =C2=A0103 =C2=
-=A0 =C2=A06 =C2=A0 10 =C2=A0 =C2=A00 =C2=A0 =C2=A00 =C2=A0 =C2=A00 =C2=A0 =
-=C2=A057 =C2=A0 99 =C2=A0 1 =C2=A0 0 =C2=A0 0<br>CPU minf mjf xcal =C2=A0in=
-tr ithr =C2=A0csw icsw migr smtx =C2=A0srw syscl =C2=A0usr sys =C2=A0wt idl=
-<br>=C2=A0 0 =C2=A0 =C2=A03 =C2=A0 0 =C2=A0318 =C2=A0 407 =C2=A0206 =C2=A01=
-19 =C2=A0 62 =C2=A0 =C2=A00 =C2=A0 =C2=A00 =C2=A0 =C2=A00 =C2=A0 =C2=A0 4 =
-=C2=A0 92 =C2=A0 8 =C2=A0 0 =C2=A0 0<br>=C2=A0 1 =C2=A0 =C2=A01 =C2=A0 3 =
-=C2=A0 25 =C2=A0 111 =C2=A0101 =C2=A0 10 =C2=A0 =C2=A09 =C2=A0 =C2=A00 =C2=
-=A0 =C2=A00 =C2=A0 =C2=A00 =C2=A0 346 =C2=A0 95 =C2=A0 5 =C2=A0 0 =C2=A0 0<=
-br>=C2=A0 2 =C2=A0 =C2=A05 =C2=A0 0 =C2=A0 =C2=A00 =C2=A0 108 =C2=A0100 =C2=
-=A0 =C2=A00 =C2=A0 =C2=A07 =C2=A0 =C2=A00 =C2=A0 =C2=A00 =C2=A0 =C2=A00 =C2=
-=A0 211 =C2=A0 95 =C2=A0 5 =C2=A0 0 =C2=A0 0<br>=C2=A0 3 =C2=A0 =C2=A03 =C2=
-=A0 0 =C2=A0 =C2=A03 =C2=A0 115 =C2=A0102 =C2=A0 =C2=A06 =C2=A0 10 =C2=A0 =
-=C2=A00 =C2=A0 =C2=A00 =C2=A0 =C2=A00 =C2=A0 =C2=A016 =C2=A0100 =C2=A0 0 =
-=C2=A0 0 =C2=A0 0<br>#<div><br></div><div>Interactive serial console input =
-on sun4u works, verified using standard Solaris 10 DVD installer (-vga none=
- -display none -serial stdio)</div><div>SMP works with up to 4vCPUs. Workin=
-g through=C2=A0gcc7.5 compilation with -j4 right now.</div><div><br></div><=
-div>I did that with the help of agents, cleaned up some slop, expect there =
-to be some more. If you want to try it out now, you need these changes:</di=
-v><div><span style=3D"background-color:transparent"><a href=3D"https://gith=
-ub.com/aivarsk/qemu/pull/1/changes" target=3D"_blank">https://github.com/ai=
-varsk/qemu/pull/1/changes</a></span></div><div><a href=3D"https://github.co=
-m/aivarsk/openbios/pull/1/changes" target=3D"_blank">https://github.com/aiv=
-arsk/openbios/pull/1/changes</a></div><div><span style=3D"background-color:=
-transparent">And the install DVD from</span></div><div><a href=3D"https://w=
-ww.oracle.com/solaris/solaris10/downloads/solaris10-get-jsp-downloads.html"=
- target=3D"_blank">https://www.oracle.com/solaris/solaris10/downloads/solar=
-is10-get-jsp-downloads.html</a></div><div><br></div><div>I will clean up (a=
-s much as I can), submit SMP RFC and patches upstream but most likely after=
- the=C2=A0holidays. If anyone wants to pick it up, I don&#39;t mind. My pri=
-mary goal was to compile and verify some C++17 on Solaris10/Sparc64, will w=
-ork on that for a while.</div><div><br></div><span class=3D"gmail_signature=
-_prefix">-- </span><br><div dir=3D"ltr" class=3D"gmail_signature" data-smar=
-tmail=3D"gmail_signature">Aivars<br></div></div>
-</div>
-
---000000000000b458420662bb5d5f--
 
