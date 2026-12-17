@@ -1,55 +1,53 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A464606A31D
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 21:16:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CC8C606A323
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 21:17:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=p3ej4OHt
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=lVi90Nl+
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeIiA-0000uc-7z; Thu, 17 Dec 2026 16:08:35 -0500
+	id 1xeIoR-0002q9-Dg; Thu, 17 Dec 2026 16:15:04 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeEBc-0004To-EH; Thu, 17 Dec 2026 11:18:56 -0500
+ id 1xeEEe-0005FZ-5z; Thu, 17 Dec 2026 11:21:54 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeEBQ-00060g-B5; Thu, 17 Dec 2026 11:18:27 -0500
+ id 1xeEEU-00072j-3n; Thu, 17 Dec 2026 11:21:35 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1797522943; bh=CxRk+0+rS60dF4xLJz4JwzaPm6j7QWs3dMwO1DzpIsE=;
+ t=1797523015; bh=SuV3oaq/ABCk11lczMi/IJnoTm6N+3bubyFaiRn0aPg=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=p3ej4OHtP0yJ8neHuVgOd1hHzQ/m2tNlHMhOSrOAaZsC6jUxwiFZeqV5Mtb3ZxpcZ
- 4vQ7YkcbWYOQetiXXhVYvH3o6BQWaJn2r2+taZcViR3CbQnPx8uCmE5rrd8nOHn5Lz
- EgX6m9WhpHSu7fZwNe4XlciLhh7ecWVVdHtRVRFQzsQr9Mo59QbSeM4J6jvCpV9pMT
- t9iu/rAxrHnROkwf8QFExyJFf+vWaDLYYNkKd1Vm7EbnMTelM1mXcHd3Y9FIfk7Evz
- NiWRTrZsxEmUXvJCtGGdWCRbMltsdcw8vYox45KS4XTG28XR+pJt6jsleAtDFp8cMK
- Nc5Zuh2xFoumQ==
+ b=lVi90Nl+Fld8HCt8Q1tgJIU611iZn2gnndw7UsRkdVB3j9SduZUZn8HX3Nh1sU3n8
+ 4J0ox7ihsWW0SlIPSHTSCQlS6iIlvM+mag3F+X2iuquKKx6pjPdiYteYoYbhcOPb28
+ JQDkR79t5gwAWKtFlvYpcwEnnItKjP3tdHFL4iZsqv6dQROAbj8kkWFg+XMX9wEfzQ
+ 82+T1UfL+4bzwYrqAMTru2zk38sO+ehHVr4uLm7tQgBUxme98moko+U0dPsUFXJH61
+ 7EfubAUW4S3FLZ/RWDXJzCuTOsP4ZF7I3KaFMgo+l0fj2Bx46sUTxoxz+AR67DbhkR
+ uQxA4orq6dFcw==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id 227ED1F0A66;
- Thu, 17 Dec 2026 18:55:43 +0300 (MSK)
+ by isrv.corpit.ru (Postfix) with ESMTP id A1F381F0AB5;
+ Thu, 17 Dec 2026 18:56:55 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id 1CC6847BD2D;
- Thu, 17 Dec 2026 18:55:43 +0300 (MSK)
+ by tsrv.corpit.ru (Postfix) with ESMTP id 9F72847BD55;
+ Thu, 17 Dec 2026 18:56:55 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id 144BDF027A; Thu, 17 Dec 2026 18:55:43 +0300 (MSK)
+ id 9129BF02C4; Thu, 17 Dec 2026 18:56:55 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org, Dongwon Kim <dongwon.kim@intel.com>,
- Junjie Cao <junjie.cao@linux.dev>,
- =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+Cc: qemu-stable@nongnu.org, David Woodhouse <dwmw@amazon.co.uk>,
+ Hui Peng <benquike@gmail.com>, Paul Durrant <paul@xen.org>,
  Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-10.0.17 42/52] usb-host: Reset device state before updating
- endpoints
-Date: Thu, 17 Dec 2026 18:55:03 +0300
-Message-ID: <20261217155527.2551635-42-mjt@tls.msk.ru>
+Subject: [Stable-11.1.5 26/56] hw/i386/kvm/xen: Don't leak gnttab handle on
+ reset
+Date: Thu, 17 Dec 2026 18:55:20 +0300
+Message-ID: <20261217155557.2570656-26-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <qemu-stable-10.0.17-20261217183944@cover.tls.msk.ru>
-References: <qemu-stable-10.0.17-20261217183944@cover.tls.msk.ru>
+In-Reply-To: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
+References: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 Received-SPF: pass client-ip=212.248.84.144; envelope-from=mjt@tls.msk.ru;
  helo=isrv.corpit.ru
@@ -78,72 +76,50 @@ X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Dongwon Kim <dongwon.kim@intel.com>
+From: David Woodhouse <dwmw@amazon.co.uk>
 
-Closing a usb-host device does not clear the udev altsetting,
-ninterfaces or configuration. On the next open, endpoint parsing
-can use that stale state against the new device's descriptors.
+xen_xenstore_reset() and xen_primary_console_reset() open a new gnttab
+handle without closing the previous one, leaking it and its mappings on
+each guest soft reset. Close the old handle first; closing unmaps any
+remaining refs.
 
-Clear the state in usb_host_open(), before usb_host_ep_update().
-Open rather than detach: it guarantees a clean state from the start.
-Share the helper with interface claiming so both paths clear the
-same state.
-
-Cc: qemu-stable@nongnu.org
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/3189
-Suggested-by: Junjie Cao <junjie.cao@linux.dev>
-Signed-off-by: Dongwon Kim <dongwon.kim@intel.com>
-Fixes: 2b2325ff6491 ("use libusb for usb-host")
-Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
-Message-ID: <20261207192319.624602-1-dongwon.kim@intel.com>
-[PMD: Slightly reworded description]
-Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
-(cherry picked from commit fb0331402b13d07b877ffa0585fbd093913bd7dc)
+Fixes: d05864d23b1a ("hw/xen: Map guest XENSTORE_PFN grant in emulated Xenstore")
+Fixes: a72ccc7fc449 ("hw/xen: add support for Xen primary console in emulated mode")
+Reported-by: Hui Peng <benquike@gmail.com>
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4525
+Reviewed-by: Paul Durrant <paul@xen.org>
+Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
+(cherry picked from commit 7b365dc81dd55010195b277a33f0fe3d148cba79)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
-diff --git a/hw/usb/host-libusb.c b/hw/usb/host-libusb.c
-index ce52f0c0c20..1cad24301c4 100644
---- a/hw/usb/host-libusb.c
-+++ b/hw/usb/host-libusb.c
-@@ -952,6 +952,17 @@ static void usb_host_ep_update(USBHostDevice *s)
-     }
- }
+diff --git a/hw/i386/kvm/xen_primary_console.c b/hw/i386/kvm/xen_primary_console.c
+index bf61f6235be..0a2a6de3ecb 100644
+--- a/hw/i386/kvm/xen_primary_console.c
++++ b/hw/i386/kvm/xen_primary_console.c
+@@ -184,6 +184,9 @@ int xen_primary_console_reset(void)
  
-+static void usb_host_reset_state(USBDevice *udev)
-+{
-+    int i;
-+
-+    for (i = 0; i < USB_MAX_INTERFACES; i++) {
-+        udev->altsetting[i] = 0;
+     trace_xen_primary_console_reset(s->guest_port);
+ 
++    if (s->gt) {
++        qemu_xen_gnttab_close(s->gt);
 +    }
-+    udev->ninterfaces = 0;
-+    udev->configuration = 0;
-+}
-+
- static int usb_host_open(USBHostDevice *s, libusb_device *dev, int hostfd)
- {
-     USBDevice *udev = USB_DEVICE(s);
-@@ -1003,6 +1014,7 @@ static int usb_host_open(USBHostDevice *s, libusb_device *dev, int hostfd)
-     libusb_get_device_descriptor(dev, &s->ddesc);
-     usb_host_get_port(s->dev, s->port, sizeof(s->port));
- 
-+    usb_host_reset_state(udev);
-     usb_ep_init(udev);
-     usb_host_ep_update(s);
- 
-@@ -1366,11 +1378,7 @@ static int usb_host_claim_interfaces(USBHostDevice *s, int configuration)
-     g_autoptr(libusb_config_descriptor) conf = NULL;
-     int rc, i, claimed;
- 
--    for (i = 0; i < USB_MAX_INTERFACES; i++) {
--        udev->altsetting[i] = 0;
--    }
--    udev->ninterfaces   = 0;
--    udev->configuration = 0;
-+    usb_host_reset_state(udev);
- 
-     usb_host_detach_kernel(s);
- 
+     s->gt = qemu_xen_gnttab_open();
+     uint32_t xs_gntref = GNTTAB_RESERVED_CONSOLE;
+     s->granted_xs = qemu_xen_gnttab_map_refs(s->gt, 1, xen_domid, &xs_gntref,
+diff --git a/hw/i386/kvm/xen_xenstore.c b/hw/i386/kvm/xen_xenstore.c
+index 7d6d6d5cbb7..ff0dfb1bff8 100644
+--- a/hw/i386/kvm/xen_xenstore.c
++++ b/hw/i386/kvm/xen_xenstore.c
+@@ -1490,6 +1490,9 @@ int xen_xenstore_reset(void)
+      * first place. Map the grant anyway, mostly for cosmetic purposes so
+      * it *looks* like it's in use in the guest-visible grant table.
+      */
++    if (s->gt) {
++        qemu_xen_gnttab_close(s->gt);
++    }
+     s->gt = qemu_xen_gnttab_open();
+     uint32_t xs_gntref = GNTTAB_RESERVED_XENSTORE;
+     s->granted_xs = qemu_xen_gnttab_map_refs(s->gt, 1, xen_domid, &xs_gntref,
 -- 
 2.47.3
 
