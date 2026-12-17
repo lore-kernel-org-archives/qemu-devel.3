@@ -1,88 +1,89 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 524B0606A31D
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 12:45:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13DF8606A31D
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 12:45:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=10xengineers.ai header.i=@10xengineers.ai header.a=rsa-sha256 header.s=google header.b=RQdN124z
+	dkim=pass (2048-bit key) header.d=10xengineers.ai header.i=@10xengineers.ai header.a=rsa-sha256 header.s=google header.b=M1XYh2QZ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeAqq-0004VU-UI; Thu, 17 Dec 2026 07:44:52 -0500
+	id 1xeAqk-0004NL-4U; Thu, 17 Dec 2026 07:44:46 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <irtaza.hyder@10xengineers.ai>)
- id 1xeAqq-0004Ut-3t
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 07:44:52 -0500
-Received: from mail-pl1-x633.google.com ([2607:f8b0:4864:20::633])
+ id 1xeAqh-0004ET-OX
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 07:44:43 -0500
+Received: from mail-pl1-x62d.google.com ([2607:f8b0:4864:20::62d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <irtaza.hyder@10xengineers.ai>)
- id 1xeAqo-0000V8-FQ
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 07:44:51 -0500
-Received: by mail-pl1-x633.google.com with SMTP id
- d9443c01a7336-2f49f3fe7fbso3762205ad.2
- for <qemu-devel@nongnu.org>; Thu, 17 Dec 2026 04:44:50 -0800 (PST)
+ id 1xeAqg-0008Ep-2H
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 07:44:43 -0500
+Received: by mail-pl1-x62d.google.com with SMTP id
+ d9443c01a7336-2f53ee71e36so4398305ad.2
+ for <qemu-devel@nongnu.org>; Thu, 17 Dec 2026 04:44:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=10xengineers.ai; s=google; t=1797511489; x=1798116289; darn=nongnu.org;
+ d=10xengineers.ai; s=google; t=1797511481; x=1798116281; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=7rBbxHbjTzpyVGQixV58494dOYbTCcJO/lSN/TUbwjg=;
- b=RQdN124zaLho7yKclCM7GctXa3nv614m7XKR7Q8aCei5EbwfUDLyb5Mg/r28gKmF0r
- djr1yg1/FiVkjt7GKBkr1QyFPn1YZ5eNk52d5G7VDUGcFL+HvZEjW/ifBSbMchBeHVrs
- kyU0NVlMTnntpBRsUG8spQcd84YmOyThqwmtEh/hYDeLmG0OH2bWY0Pyu4vR31ZUV2pF
- aKXWWbUu1gOWKKsVqymx2DQw1OVyP90RUvzw+Xt9RyvEEgaXyRX4Ay3jKU+F7rp0zMrr
- FqHcgR/wT88e6LHG7OG6XLIW9uY8cN3BJdYwYEC06fdzg1is05kqzOCw5syHWPAYlQCR
- LYSw==
+ bh=C4OzLbjyBThcV0F1Ka6MRzEcfqM/Tu2D2/7OXPErVVE=;
+ b=M1XYh2QZArjKrjk7UUhz4NcA3+jWe0awOiZwN9JmNnSt9bS2LrlEpmcqWraODaDYsY
+ NaQd4Oi2n5cO7/QS5STgGpQTFbLmG2rBPFGYQCxKNvA+cDVRB4AiVo2P6oBEByzPLl1p
+ 8BpXEsRY5YZfQZEgG5/AHRqkImOcEg4B8QIlHaid76Jl+Ic3GNqls/KLAs/lYsyXJz83
+ WXfixj7LbMeZukwH1ur/AOefXwEMoOG7Cd5jzvM8RtgnIp8gaE40NfpeettncfOSSZIB
+ rzjfdutkEGLuKBBvgpO6cTOfJt1/AYJW2iuY5MYgolmQi0KRAt9I5z4KRfJqifjrvZld
+ e5tQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797511489; x=1798116289;
+ d=1e100.net; s=20260707; t=1797511481; x=1798116281;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=7rBbxHbjTzpyVGQixV58494dOYbTCcJO/lSN/TUbwjg=;
- b=ZBYXv7arnYtHb8inryWAuUhq1chG35BCtnzyywYlGApRN/4iEYIzeyqglOCUPuKNzL
- aomW7kin5PAlho2ER/Pzc0bDgwneDaYi0AQRZXky8pNPjFMZrvpv4XVSLZlOId2VCLtO
- iGuRk1Za/nCJR5zDAYg2t4oMWK+JCVeAcrAhsz4gLFmx6uBLCqZMUye/2wdB/CUI9uae
- dpXEDvFEUoxW9zezHKOwrtl1aFNZWhbaD65Qpk7T3UZbflPhcAfOq8dFyyztHV1GeeSb
- KE2H/ROSKz1o42Nyin559ZZaueVJrXZ7koAj8MXsfw15BiiViQwiauhnDwiWfGUtam6X
- gRzA==
-X-Gm-Message-State: AB4q+uFQORWu4uGZ3ObDzjbCC1waM3Lx6qwdPJDZAlteWARbGL+6qhfY
- M2nkPJrqIf/fFIFyDGM3vYqGr+r4QU/gig4uuZl2f6/NbAI8moPu0CRdIEnq1G4De5i7Timew+a
- dAZLGCy6EjA==
-X-Gm-Gg: AZFdTZfrBNHCmh3U6OilNa+BitFVqiPAwqksr6v0gt2kGqNAwraP+1X/fr4/HWBaG1+
- wjJQFakABEEkF+k3TwN4hCrRQiRFD4TieVCKB67A/K7EmYIGLFVkzp3UXuNDldIOsTrhXogsaAF
- qNzcNNeBRm2bhUtohlE9jNXq3zv9my32pefiJ5BI4xJe12ylq+lZwm0CYylbumhBUqzadFhrHos
- DQk7YIA0hblkWx/XYVPjVOgHQfMhbyXg6yzUTTDn2UwJgoM09Z0L3E59CblsjhgviEtP40/XLc9
- m3vzKUzM3nlwiPDuBJJV5na+NNYQtJDkFKSXOHlfSrrm6TVF4vmmIpdBZCsVBW1QVfJ7A8xGGcJ
- xJJh5FYtHzSTU//+y/cHbPlrfgHjKtk6MfEQCL40ix6+vmow13ZWKP4+6KX/CL4a7dy/2hVpTBB
- n9pv13hcQ3q3rLQDkiQ0L+XMDCNvEqw7bTV/RTelxtR/zYsqdFr1amqbDDUlO14vXJ0+fOqNMOW
- a0wceLEiZQwYfilvsZyHtv0WnYJG7urWGos/jgcIRLXcoOTrEyZlBdxp7FbYJ1KPyTgmWbNSu1A
- jqNpsGTUr7F4Pai3WUlnzWzRIPqF8QvThO75uEIFf+H1F5Nt2d2HW9n9N1U+ogDDxSKiLeFPGaX
- SjS/sHO6EtD45Tgze5S19dmr3aF/VwuMq7URrYLTzYayzfEd/24dovM7z2w==
-X-Received: by 2002:a17:903:2312:b0:2f0:2361:6da1 with SMTP id
- d9443c01a7336-2f5486910c7mr17336655ad.0.1797511489026; 
- Thu, 17 Dec 2026 04:44:49 -0800 (PST)
+ bh=C4OzLbjyBThcV0F1Ka6MRzEcfqM/Tu2D2/7OXPErVVE=;
+ b=bmV68+XkqNpNLOHvkx+V6ISfSOYkCh0DhhKw29YXVgdXrtAbgVhnArbFxWOZCzejUv
+ Y3QGPXSZqX2NtSe+lvmUAEWskkT4AQRclnyUxTQhgKc0bnIpudrHRe6FoxSj4DUTDn34
+ i8BWnsWBp9pAygwQGBUbptPCK0b+Kku67qhPdRyPorCzJ3H0R2mbkx5kHsf6RGgFJFMV
+ /1yPi6DKMDu7pHIv1LcUa9gBFX5T8X4YJR5LyrcTsGeGscER0T+io9nN5JlMjQ0SEaUB
+ UYWdWmunC1XWF0/EaQI6oAYF7YXW5DAGf0aXnLBelgZq0xMlpcxBs8ckJ0M8KHHH6Avl
+ 1OVg==
+X-Gm-Message-State: AB4q+uG6ELAtiLunoj/fHhR9Cux4eiUIO9RwupDwys76KIUcjQll1ssI
+ kN25SSypUPPYZiSeJJCu2lJ/dkq5hNHlhPw6ZokyHbXHKGUUt92j1T3cil3xuPJlq9jAbzACer3
+ gRydtAGx4pA==
+X-Gm-Gg: AZFdTZcRhLBRVnjSdfHUSCp0kX+nUEoNOzfp5dXbrCEGYmfjEFP3JXb/WCkZhcZ/T1+
+ 52yvLdgFwAYNmoeMZgI//fO3YDpgnfv1lQHvDsJw/9iVSHUxnDLQ0Is/rLDYiK4IqC/BU1yZ6Qz
+ WkSm3jToRsmY8BHaKjU4fp6uqK3HYWTdBDDBas1Pi8z1AWAlqaPdpqCZ47EDpVR7rUI5DwQdCFQ
+ z69U99IIoTHc7d+9IXdzBqnFd8w8E5lUTl7v5g66y15pg8mSuq6sbxaG67TtKJMDvUSUIAJFiNw
+ zd2iAWdoop9uXKQ7mNmswJ4UkpS+yzO3vrXVEl6ugKX30AwKUzAY877Yr/6pAUX/z7Pj0NwmxP8
+ JAjoPHWdJFdAeFncKBo7WU97Wcm5HD/yidTDJhVaKZourryCZZ3lK1kiR4hQXB2j3THRJkcB+S1
+ D9+L9ZKeFcxzY4NUhl8yO7zLRMmzxMy0IL9KOPLU8Gff5A//Ediy6q0q5983WxBJ7OYo191FJiS
+ JEdZx3xDkAYtUijy+1anLzErw1+kJA7dC9NLI5QCb8jtvnDcHprTaPtC+a5u3P/aMTahs2Lp1AI
+ LttF5YU9ffBhSMI8ddegxDLoA0uuryS43SpVMS3DCE2DHKKRP7V2zxYK/Yq81xGCB8PwymEWSdI
+ uke+ybDHxiVedWxYWgQrtWS10ucmocHcRRD5CBLqnwuGmtVJ4E3GFgO0lAg==
+X-Received: by 2002:a17:902:ecc2:b0:2f1:70a4:7ce with SMTP id
+ d9443c01a7336-2f549263bfbmr18601285ad.48.1797511480696; 
+ Thu, 17 Dec 2026 04:44:40 -0800 (PST)
 Received: from lpt10xe10.. ([45.249.9.114]) by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f509b9cad1sm74892255ad.48.2026.12.17.04.44.42
+ d9443c01a7336-2f509b9cad1sm74892255ad.48.2026.12.17.04.44.34
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 04:44:48 -0800 (PST)
+ Thu, 17 Dec 2026 04:44:40 -0800 (PST)
 From: irtaza-10x <irtaza.hyder@10xengineers.ai>
 To: qemu-devel@nongnu.org
 Cc: qemu-riscv@nongnu.org, alistair.francis@wdc.com, palmer@dabbelt.com,
  liwei1518@gmail.com, daniel.barboza@oss.qualcomm.com,
  zhiwei_liu@linux.alibaba.com, chao.liu@processmission.com,
  irtaza-10x <irtaza.hyder@10xengineers.ai>
-Subject: [PATCH 2/2] hw/intc/riscv_aplic: zero APLIC target[i] reserved fields
-Date: Thu, 17 Dec 2026 17:43:51 +0500
-Message-Id: <20261217124351.502357-3-irtaza.hyder@10xengineers.ai>
+Subject: [PATCH 1/2] hw/intc/riscv_aplic: constrain sourcecfg[i].SM write
+ values
+Date: Thu, 17 Dec 2026 17:43:50 +0500
+Message-Id: <20261217124351.502357-2-irtaza.hyder@10xengineers.ai>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261217124351.502357-1-irtaza.hyder@10xengineers.ai>
 References: <20261217124351.502357-1-irtaza.hyder@10xengineers.ai>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::633;
- envelope-from=irtaza.hyder@10xengineers.ai; helo=mail-pl1-x633.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::62d;
+ envelope-from=irtaza.hyder@10xengineers.ai; helo=mail-pl1-x62d.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -109,40 +110,39 @@ X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The AIA specification Section 4.5.16 defines register target[i]'s
-reserved fields as:
-1. bits 17:8 in direct delivery mode
-2. bit 11 in MSI delivery mode.
+The RISC-V AIA Specification states when sourcecfg.D = 0, sourcecfg.SM
+is defined as a 3 bit (2:0) WARL field. SM modes 2 and 3 are reserved
+(see Table 7 in AIA Spec).
 
-Write to target[i] overwrote the reserved bit fields, leading to reading
-the reserved fields as 1 instead of spec mandated read-only 0.
+Updated aplic_write to ignore writing sourcecfg[i].SM when sourcecfg[i].D
+is 0 and sourcecfg[i].SM is either 2 or 3. sourcecfg[i].SM falls back to
+SM 0 (Inactive). This fallback state was chosen because it is always
+supported for field SM.
 
-Added hardcoded masks to ensure writes to target[i] keep reserved bits set
-to 0.
-
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/5183
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5183
 Signed-off-by: irtaza-10x <irtaza.hyder@10xengineers.ai>
 ---
- hw/intc/riscv_aplic.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ hw/intc/riscv_aplic.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/hw/intc/riscv_aplic.c b/hw/intc/riscv_aplic.c
-index b35dcf2fdd..2f12eb0c3e 100644
+index b29a22a455..b35dcf2fdd 100644
 --- a/hw/intc/riscv_aplic.c
 +++ b/hw/intc/riscv_aplic.c
-@@ -856,8 +856,11 @@ static void riscv_aplic_write(void *opaque, hwaddr addr, uint64_t value,
-             return;
-         }
-         if (aplic->msimode) {
--            aplic->target[irq] = value;
-+            /* bit 11 is reserved when APLIC in msi mode */
-+            aplic->target[irq] = value & ~(1ULL << 11);
+@@ -763,6 +763,13 @@ static void riscv_aplic_write(void *opaque, hwaddr addr, uint64_t value,
+             value &= (APLIC_SOURCECFG_D | APLIC_SOURCECFG_CHILDIDX_MASK);
          } else {
-+            /* bits 17:8 are reserved when APLIC in direct mode */
-+            value &= ~(0x3FFULL << 8);
-             aplic->target[irq] = (value & ~APLIC_TARGET_IPRIO_MASK) |
-                                  ((value & aplic->iprio_mask) ?
-                                   (value & aplic->iprio_mask) : 1);
+             value &= (APLIC_SOURCECFG_D | APLIC_SOURCECFG_SM_MASK);
++            /*
++             * Writing reserved SM 2 and 3 when sourcecfg.D = 0 causes
++             * sourcecfg[i].SM to fallback to inactive (SM = 0)
++             */
++            if (value == 2 || value == 3) {
++                value = 0;
++            }
+         }
+         aplic->sourcecfg[irq] = value;
+         if ((aplic->sourcecfg[irq] & APLIC_SOURCECFG_D) ||
 -- 
 2.34.1
 
