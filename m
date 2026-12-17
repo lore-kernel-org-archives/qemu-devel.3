@@ -1,140 +1,61 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BDFD606A31D
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 22:52:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61CB7606A31D
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 22:52:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IV9IQMMU;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=W3G+cSJw
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZJqn3MWP
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeKKi-0006aB-Dd; Thu, 17 Dec 2026 17:52:20 -0500
+	id 1xeKKA-000378-9N; Thu, 17 Dec 2026 17:51:48 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xeIqn-00044D-18
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 16:17:58 -0500
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+ (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xeIhG-0000jC-0K
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 16:07:42 -0500
+Received: from sea.source.kernel.org ([172.234.252.31])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xeIqk-0006vP-EV
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 16:17:20 -0500
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BHJlvct417557
- for <qemu-devel@nongnu.org>; Thu, 17 Dec 2026 21:17:15 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:message-id
- :mime-version:subject:to; s=qcppdkim1; bh=VXWsye8EaRpU7pzHE9qLEb
- fq3uY/j+0teZyp6aHEeAI=; b=IV9IQMMUltWtG+xADZh4zp3WykhaF6f/YvH2Rf
- jSC9OA5hjYd5GTXsVOi7iM19IghkRVnj0apkWrHr1uTf5vBrf7r6bCCusFZRvZPS
- 9Z63o5UMX2L5Ekg7UFykPHdGmU0fsUkkcQQ9+s32b5WYHafuSOgeEPspysas2aVu
- yKSodQcR6zEOXe55qr1HHPY1RU6yUN/DOMwp2lxyrXsQHIIMx+GQsIQPPsy+SsSZ
- H1YvO1xEdvMyC5arTHN40Vve/wAkFnfPWIqjZPrHwq5PCUhHUAk4ujAZ3ywbN64O
- MJAH9phouFQAhi+7UoSQfu1x9XiqxMa3ZrVGJvjuKCsF6DUw==
-Received: from mail-ua1-f70.google.com (mail-ua1-f70.google.com
- [209.85.222.70])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp7a8g2a-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Thu, 17 Dec 2026 21:17:15 +0000 (GMT)
-Received: by mail-ua1-f70.google.com with SMTP id
- a1e0cc1a2514c-9a12a8e371bso208821241.3
- for <qemu-devel@nongnu.org>; Thu, 17 Dec 2026 13:17:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797542235; x=1798147035; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=VXWsye8EaRpU7pzHE9qLEbfq3uY/j+0teZyp6aHEeAI=;
- b=W3G+cSJwMazzWnFreSjxz24B/3Hkrly5ZSwdlOg+DQqP1xIRB5F31Z9DHt6BVWcB39
- Xl/Btla4a5De0uAr+xft0YzXD4GMWn9atxNFOEUMpVrsCCZLZFiulYtTFq2FZuSUVyDl
- +4VImY3GePLjbR+5tjZ9RfL3Ni39d4n02zYuQ3Gm5/QxO1ateKd3Qjm3Pfqgb2zwdE9s
- 2zXrI6Dl5L5jTE2FfTztL/vCHUYyw6Gv0xvQyibjd8wtspl5Fas7Is/60IbqEbeoR1GY
- FdEYU6WTDG8dx2gowoiyyvPBKg0uLncQei2aqF+2MSSvfAPhhpkwFCM/xI3VIjhP0r3e
- DH3g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797542235; x=1798147035;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=VXWsye8EaRpU7pzHE9qLEbfq3uY/j+0teZyp6aHEeAI=;
- b=xEURq7zkUf1jDtjWnVaYbtUaQAZcDvabvISKbn3P7RbFPwdTkF89FCGhRWzQmgXdpV
- hwol4nO5BCSwVCisLFhD+VJxyjgAlfzFpZOmbT8cATBFrZlT4peiJBUpU+3qBsw3jUw6
- CzYKgosK8xMbs4F7EIGdII760bzSPSsTEqbK5oEelJYCFBZT0RFa52Ien2F1hz8wDIqT
- 1AdgaBkkw0WSt70UbTzk6nalqExf9cm4G7t/ybAeuEMcS5JXLtlUtpVEescX6zhYzD6r
- GIpNIrOjDE2IKUerXePiZ1JlriSuEZZS3V5SCrDCl/yCdZEie+J1JtRKb1C9+0DBfz7W
- Vaew==
-X-Gm-Message-State: AB4q+uG4BDFaRnFTcOR9R0uv0vP6mvAzqD/wI0wYdz4eqK0sE2rQRLeI
- yGCrWG7RM5QfOYGBc0FpV2Pp6SNm98V95um/RXz86D603RD12F7Px9+OVERR4evfNZnCSU7ypI/
- BoTh0ZImfZn4L3jd8JCoT+SFyz45YYXtiCgBrgsRvTerhfR+SiGIjZghkpEKFYfU1nIuz
-X-Gm-Gg: AZFdTZcEm5DIks7+dGlWh7S+CHU9wnngcV4i9k/hg1XoE9FFtcx7E0VI/sWDme8bWwZ
- xfHvPYiiUjhN8GvlgsXZh+7ns4KyWG7x8ZW1wC8caoYzInaEAWxB6pDDfCA+sgQim7DKB3vyHdX
- atOlAers1FUKSNXhp5+rJD0L5SZc1BRotTg6bq7rotyDOuzzluj6w7saXMyp75jlHNmc8/It3jA
- DnxO+v46sDs98huWnGvP8DukjjlvIOwJ5T/HiAR2mdawtqv0dbKSCVFT+cudJ/V9JYGDgDtw3Ny
- u7/DmHlNh1UfY/n4rUqF9PGKaffUMzOyFmMs62chugXQu4E1wsksHg8ugyCla0FAQGD31sd2qIX
- vgsNNjSiMQAHC/2E5DNWtZwWvNTr0TeCAihKwbSiqEzN8zDx5B9FFi4Ei/EFuCHGfhGi/352mL/
- e4dKjCW/ZDZXwtPzMCTar4Y0UZ
-X-Received: by 2002:a05:6122:d18:b0:5f0:4a0e:d285 with SMTP id
- 71dfb90a1353d-5f1bfb58761mr1826302e0c.14.1797542234646; 
- Thu, 17 Dec 2026 13:17:14 -0800 (PST)
-X-Received: by 2002:a05:6122:d18:b0:5f0:4a0e:d285 with SMTP id
- 71dfb90a1353d-5f1bfb58761mr1826257e0c.14.1797542234126; 
- Thu, 17 Dec 2026 13:17:14 -0800 (PST)
-Received: from localhost.localdomain (pmd666.hd.free.fr. [82.67.153.177])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ebec508575sm6952885f8f.5.2026.12.17.13.17.12
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Thu, 17 Dec 2026 13:17:12 -0800 (PST)
-From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-To: qemu-devel@nongnu.org, Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Cc: linux-cxl@vger.kernel.org, Anisa Su <anisa.su@samsung.com>,
- Jonathan Cameron <jic23@kernel.org>, "Michael S. Tsirkin" <mst@redhat.com>,
- Junjie Cao <junjie.cao@linux.dev>,
- =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-Subject: [PATCH 0/3] hw/cxl: Fix PERST# handling and migrate switch port state
-Date: Thu, 17 Dec 2026 22:17:08 +0100
-Message-ID: <20261217211711.70009-1-philmd@oss.qualcomm.com>
-X-Mailer: git-send-email 2.55.0
+ (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xeIh5-0007XX-NM
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 16:07:24 -0500
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 2E9C84164B;
+ Thu, 17 Dec 2026 21:07:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A6E31F000D9;
+ Thu, 17 Dec 2026 21:07:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797541624;
+ bh=slVzEktc5+1gJStmegO6czAhXQbAV7xxJjTD36OF0NQ=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References;
+ b=ZJqn3MWPQMwrF8p3qeikUhATFPOHLD6xQSJSIPKQQCVDbZPz+SzF3f/SwEpeVH95w
+ 6kKd/cr9y3b/aQesYR1gyCFT+w4gxE1sfzTRI0Hm6gmdn4BqFxM7NPV/2/U8nZRx5i
+ SqYLHTHA9ZVa5VJHFYv5s88TaqRGHeO1DmIqCue8iRGrdNVdK3jGtfx2pYFwXNo/JK
+ zJb6ZEbGHBFxezFuzBE3o1tg2M9Esmm2nMETROZRN+GmTd0j/rd5EgjcrCgh8cmqdp
+ HI8RmZ7b4k3iRvA94LBz1MmW+ob45sNjND8g358o2bDRjUPlrygiyH8myvK7loSjFl
+ CGtXzyGl3qpuQ==
+From: Helge Deller <deller@kernel.org>
+To: qemu-devel@nongnu.org
+Cc: Keith Monahan <keith@techtravels.org>, Paolo Bonzini <pbonzini@redhat.com>,
+ Gerd Hoffmann <kraxel@redhat.com>, Helge Deller <deller@gmx.de>,
+ Richard Henderson <richard.henderson@linaro.org>,
+ Mr Lalley <mr_lalley@yahoo.com>
+Subject: [PULL 6/7] hw/hppa: Add harmony sound card to HP 715 and B160L
+ machines
+Date: Thu, 17 Dec 2026 22:06:47 +0100
+Message-ID: <20261217210648.5270-7-deller@kernel.org>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261217210648.5270-1-deller@kernel.org>
+References: <20261217210648.5270-1-deller@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=feo4WEQF c=1 sm=1 tr=0 ts=6b24515b cx=c_pps
- a=R6oCqFB+Yf/t2GF8e0/dFg==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=fLQlA88Hr3LIFeBuQlMA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=TD8TdBvy0hsOASGTdmB-:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA4NCBTYWx0ZWRfX23kAiaKFHm43
- A6hKHYbZEqDup4Qsh8nCPlLe26m0PCF8FhS1WwplTS9ZYVEIhZxG197Z/SuAEDVMWrIV6omjZTv
- 8P79aNicZMsubkV2rK5DOo6FKG91TBM=
-X-Proofpoint-GUID: lD2kGc20RpeVb68W7KSoDjF0K7x3CN8f
-X-Proofpoint-ORIG-GUID: lD2kGc20RpeVb68W7KSoDjF0K7x3CN8f
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA4NCBTYWx0ZWRfX3VyMLBBqVM3R
- +H5RcC3P0FAtV9C5C3anistbh4YDGhhrXVKmK0JPTVg9eu1I5+LUZJ4O33/5BDRbOVVPfHPOTRi
- oj4Pm5sUT0hLMYG58uwbOSy0IpGj+wMBfio89T6EShkBfamRX5Vp+zpY97R8DQmDoL8yCkQEUyQ
- LbUMQ9imnamKSX+zYj2cQgje5aYvYlxMhxnuxMq498l3PnnTnrEC5APPbHgrAeFRi/T5fnKLz5q
- 9jeHioLcwmP9bf1rOomMZhbAQEfKA/lRfKQtd75xgcph/BMkpfuQm3vqzznxEO1hwWOliQwfFnn
- l5gNWYMstEd9qqksyMoEvu1bBRT9oo5IxCQKhx874MueAPzcmX88kwd+bn2RwMKO2RjH/e9PPeQ
- 1QsB9GBYeo08fROZ/6HcUaSYV/0toooofQA/YkVvtWiIHM9j2tyOYr8Tmb1QPfS6DMITGSQ/bwp
- hjqHgaERQ9fSdKZ3ROg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_06,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 clxscore=1015 spamscore=0 bulkscore=0 adultscore=0
- lowpriorityscore=0 impostorscore=0 priorityscore=1501 malwarescore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612170084
-Received-SPF: pass client-ip=205.220.180.131;
- envelope-from=philmd@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+Received-SPF: pass client-ip=172.234.252.31; envelope-from=deller@kernel.org;
+ helo=sea.source.kernel.org
+X-Spam_score_int: -30
+X-Spam_score: -3.1
+X-Spam_bar: ---
+X-Spam_report: (-3.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.98,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -147,41 +68,102 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Fix PERST# handling in the CXL FMAPI Physical Port Control path
-and add the missing migration state for the CXL switch ports.
+From: Keith Monahan <keith@techtravels.org>
 
-Get Physical Port State always reported PERST# asserted,
-because link_state tested the (never NULL) perst pointer
-instead of its state (patch #1).
+Signed-off-by: Keith Monahan <keith@techtravels.org
+Signed-off-by: Helge Deller <deller@gmx.de>
+---
+ hw/hppa/Kconfig   |  1 +
+ hw/hppa/machine.c | 24 ++++++++++++++++++++++++
+ 2 files changed, 25 insertions(+)
 
-The assert thread and the mailbox path accessed
-issued_assert_perst and asrt_time without perst->lock.
-Found while reading code for patch #1, not reproduced.
-
-CXL switch upstream and downstream ports had no vmsd, so not
-migrated. Add one modelled on xio3130 and gen_pcie_root_port,
-plus the HDM/BI component registers.
-
-Philippe Mathieu-Daudé (3):
-  hw/cxl: Report PERST# state in the Get Physical Port State link_state
-  hw/cxl: Protect PERST# assert state with its lock
-  hw/pci-bridge/cxl: Add a vmsd to the switch upstream and downstream
-    ports
-
- include/hw/cxl/cxl_port.h      |  9 +++++++++
- hw/cxl/cxl-mailbox-utils.c     | 31 ++++++++++++++++++++++---------
- hw/pci-bridge/cxl_downstream.c | 25 +++++++++++++++++++++++++
- hw/pci-bridge/cxl_upstream.c   | 22 ++++++++++++++++++++++
- 4 files changed, 78 insertions(+), 9 deletions(-)
-
+diff --git a/hw/hppa/Kconfig b/hw/hppa/Kconfig
+index 9ede4d1140..d00d7ca040 100644
+--- a/hw/hppa/Kconfig
++++ b/hw/hppa/Kconfig
+@@ -19,3 +19,4 @@ config HPPA_B160L
+     select LSI_SCSI_PCI
+     select PARALLEL
+     select ARTIST
++    select HARMONY
+diff --git a/hw/hppa/machine.c b/hw/hppa/machine.c
+index 776665f85a..c560ab989c 100644
+--- a/hw/hppa/machine.c
++++ b/hw/hppa/machine.c
+@@ -32,6 +32,7 @@
+ #include "hw/misc/lasi.h"
+ #include "hw/scsi/ncr53c710.h"
+ #include "hw/scsi/lasi_ncr710.h"
++#include "hw/audio/harmony.h"
+ #include "hppa_hardware.h"
+ #include "qemu/units.h"
+ #include "qapi/error.h"
+@@ -278,6 +279,21 @@ static LasiState *lasi_init(void)
+     return LASI_CHIP(dev);
+ }
+ 
++/* Harmony audio, inside the LASI register block at LASI + 0x4000 */
++static void harmony_create(MachineState *machine, hwaddr addr, qemu_irq irq)
++{
++    DeviceState *dev = qdev_new(TYPE_HARMONY);
++
++    if (machine->audiodev) {
++        qdev_prop_set_string(dev, "audiodev", machine->audiodev);
++    }
++    sysbus_realize_and_unref(SYS_BUS_DEVICE(dev), &error_fatal);
++    sysbus_connect_irq(SYS_BUS_DEVICE(dev), 0, irq);
++    memory_region_add_subregion_overlap(get_system_memory(), addr,
++                                        sysbus_mmio_get_region(
++                                            SYS_BUS_DEVICE(dev), 0), 1);
++}
++
+ static DinoState *dino_init(MemoryRegion *addr_space)
+ {
+     DeviceState *dev;
+@@ -709,6 +725,9 @@ static void machine_HP_715_init(MachineState *machine)
+                                     sysbus_mmio_get_region(SYS_BUS_DEVICE(dev), 0));
+     }
+ 
++    harmony_create(machine, translate(NULL, LASI_HPA_715 + LASI_AUDIO),
++                   qdev_get_gpio_in(lasi_dev, LASI_IRQ_AUDIO_HPA));
++
+     /* Add NICs, graphics & load firmware */
+     machine_HP_common_init_tail(machine, NULL, translate, false);
+ }
+@@ -789,6 +808,9 @@ static void machine_HP_B160L_init(MachineState *machine)
+         lsi53c8xx_handle_legacy_cmdline(dev);
+     }
+ 
++    harmony_create(machine, translate(NULL, LASI_HPA + LASI_AUDIO),
++                   qdev_get_gpio_in(lasi_dev, LASI_IRQ_AUDIO_HPA));
++
+     /* Add NICs, graphics & load firmware */
+     machine_HP_common_init_tail(machine, pci_bus, translate, false);
+ }
+@@ -1046,6 +1068,7 @@ static void HP_B160L_machine_init_class_init(ObjectClass *oc, const void *data)
+     mc->init = machine_HP_B160L_init;
+     mc->is_default = true;
+     mc->default_ram_size = 512 * MiB;
++    machine_add_audiodev_property(mc);
+ }
+ 
+ static void HP_C3700_machine_init_class_init(ObjectClass *oc, const void *data)
+@@ -1111,6 +1134,7 @@ static void HP_715_machine_init_class_init(ObjectClass *oc, const void *data)
+     mc->default_cpu_type = TYPE_HPPA_CPU_PA_7300LC;
+     mc->valid_cpu_types = valid_cpu_types;
+     mc->init = machine_HP_715_init;
++    machine_add_audiodev_property(mc);
+     /* can only support up to max. 8 CPUs due inventory major numbers */
+     mc->max_cpus = MIN_CONST(HPPA_MAX_CPUS, 8);
+     mc->default_ram_size = 256 * MiB;
 -- 
-2.55.0
+2.54.0
 
 
