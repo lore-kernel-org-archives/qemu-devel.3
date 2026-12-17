@@ -1,51 +1,50 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 546B6606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9098606A31D
 	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 11:21:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=crudebyte.com header.i=@crudebyte.com header.a=rsa-sha256 header.s=kylie header.b=C7VDi/To
+	dkim=pass (4096-bit key) header.d=crudebyte.com header.i=@crudebyte.com header.a=rsa-sha256 header.s=kylie header.b=bgMLctXC
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xe9Xn-0006fj-UV; Thu, 17 Dec 2026 06:21:07 -0500
+	id 1xe9Xv-0006ry-Db; Thu, 17 Dec 2026 06:21:15 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1)
- (envelope-from <5c2dda75662fac30f6bcde2124253cea49282082@kylie.crudebyte.com>)
- id 1xe9Xn-0006fS-7o
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 06:21:07 -0500
+ (envelope-from <bf932622d81a129280b554dd989d0a67f7b53df9@kylie.crudebyte.com>)
+ id 1xe9Xt-0006pD-Oh
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 06:21:13 -0500
 Received: from kylie.crudebyte.com ([5.189.157.229])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1)
- (envelope-from <5c2dda75662fac30f6bcde2124253cea49282082@kylie.crudebyte.com>)
- id 1xe9Xl-0003Jg-FA
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 06:21:06 -0500
+ (envelope-from <bf932622d81a129280b554dd989d0a67f7b53df9@kylie.crudebyte.com>)
+ id 1xe9Xr-0004z6-NF
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 06:21:13 -0500
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=crudebyte.com; s=kylie; h=Cc:To:Subject:Date:From:References:In-Reply-To:
  Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:Content-ID:
- Content-Description; bh=n3FB0ewl40gGRuWwDrKK+rjSTjhI5Y7xLyb9/eSkvZI=; b=C7VDi
- /ToxuubEmQec/mmoDRw6ltokSgUXyMepU5GeVGuQPTUHIOHK1rO9u94T/6BhgK9Bu3GCoi+e7haxW
- ULqyos3GPd94yutQLNJomSwXFoGr1S4BM9Ys9xU3KnGbC1eGRFOvGgaafr8Lm4Yk3MMecQ+T+2RaD
- Smt8HJayvzCiKEqCmGLpgX20+M32iQnbCRBr7pMiWvyxX2l20grHKkAA9iMZZDqj0alo4VqfKUhIi
- GipAB2Qx69hBTQ5G2a2+1ykBv88lojB2bjcCEyv7GgVgsRl4MDcq1RiTedALESfZSymiZrlUZkcHB
- qXKC48XGDvLAEo9Z+qpTbn+1X8P1NX8diX5k+zGEwXH4Vol3dOVUGqDSKwzgw57MnfDjLz2bXdFTo
- mYbhF+tMmPjHiP7D8L7XJaVvwfFbNw0N6dhimFL0okr+SZY/XSCLyjZurNLtGTZtY7GhaKkJygGBY
- fgSIHqpy3CNcAV8vnNDY3A+HRvEd7mV9YxYaeMHXO99PwQ6jIdm1cT5WkvLy4Y1x8A+Ouw7YTAS2D
- 6fEsEf3/TrvIIdt11CXRLV1srojzFFBMua5/a6/243Z0GVAbDe1gKXT3BWLBABBYbUTbM7ZkbO/8x
- 5i/J/yjPKZwoyDegMiFjQI3g3eJivoTa5+X3OiIzd0FLfdwZfBGHtXQPMvxYSM=;
-Message-ID: <5c2dda75662fac30f6bcde2124253cea49282082.1797505880.git.qemu_oss@crudebyte.com>
+ Content-Description; bh=s7AzwA2a9LEpmud16RAOAC4wz6JzGJhB8kqPpT40i28=; b=bgMLc
+ tXCu+Jbbf2quAHOQA7uqzDrf1Ta32XZyCYx/fbtzV1N3zisL5UaD/78eOUyObH+mtaYeYtVx4s/BI
+ ofOwGz+1pvu8tQ4orEiyUxPzkd/4HvIzLG9In5noOSs66FmMueo7hUbHjSVWN1oNRAQ6HYFPXyfOO
+ 5AqQjic8/yES2Fwz+aM3WEYsjhGA1wLjWwed6qjCR+ctzlfm75j3CrlCyCIMEnp76p/HZw5wMKMmz
+ cA0VRwn1GGCXapkbpbhnDprbhXHMci441afwbo1kA6Be6kmn4e5IhqFuOlP3wbnkDGy2nl4eoAxMD
+ AnW6TBof4epjASkV9LVpz658ZNdaQaeGGFfLl9nLG/HZlUxIPiT1N4Lh1+Lhi+1Llbc7J7vwAlOH+
+ l5pDYIDlR4ta97fy5oDThbgzbYqrGgtgzSS1JppuUYdUF1cPTcsmgYkGRpHSok2wdNFyr5t9SEYKH
+ Xt//cK90J1UUXuvOJrTJxrOiOKZdhymkj5J7lqG1xG41oma7dZ9ABaaPqPoglDHGYpiy29D7XYZ/w
+ bhtYF5bRrKBpx+XFVwb3t7TMi+vie9wUosRp+ozkbbjbOWK08jSFU7krmfw2ZT384UbAVeXGzYlAP
+ p/VmUTAp0A8kLcld01nHt+TJi2aML2Hm1ej37qn6OqSO+RYQrgA/1gQ4dpCDyI=;
+Message-ID: <bf932622d81a129280b554dd989d0a67f7b53df9.1797505880.git.qemu_oss@crudebyte.com>
 In-Reply-To: <cover.1797505880.git.qemu_oss@crudebyte.com>
 References: <cover.1797505880.git.qemu_oss@crudebyte.com>
 From: Christian Schoenebeck <qemu_oss@crudebyte.com>
 Date: Thu, 17 Dec 2026 12:11:20 +0100
-Subject: [PULL 7/8] tests/9p-internals: test 9p's local_path_sanity_check()
- function
+Subject: [PULL 8/8] hw/9pfs: reduce contention in v9fs_co_open2()
 To: qemu-devel@nongnu.org
 Cc: Greg Kurz <groug@kaod.org>,
     Peter Maydell <peter.maydell@linaro.org>
 Received-SPF: pass client-ip=5.189.157.229;
- envelope-from=5c2dda75662fac30f6bcde2124253cea49282082@kylie.crudebyte.com;
+ envelope-from=bf932622d81a129280b554dd989d0a67f7b53df9@kylie.crudebyte.com;
  helo=kylie.crudebyte.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -72,120 +71,87 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Test 9p local fs backend's internal local_path_sanity_check()
-function (introduced by previous patch) for it to abort() the
-process as expected on passed, corrupted V9fsPath objects.
+Optimize CVE-2026-93834 fix fe9e30899ff, which used a conservative
+approach by holding an exclusive write-lock throughout the entire
+execution time of the dispatched background worker thread, which
+has the negative consequence though that it stalls every other
+path-based fs operation as long as the background worker thread is
+still running.
 
-Link: https://lore.kernel.org/qemu-devel/98d19860ac1d82610490d46382299d58d8d8a784.1795447869.git.qemu_oss@crudebyte.com
+The worker block only needs to read the FID path. Exclusive write
+access is required for path mutation only. The CVE fix however already
+moved the path mutation out of the worker block. So a read-lock is
+actually sufficient for the worker block.
+
+The reason why the original fix still used a single, atomic
+write-lock though, was to rule out a small lock-free window when
+unlocking and relocking.
+
+This patch circumvents this potential unlocked window problem by
+upgrading the read-lock via qemu_co_rwlock_upgrade() directly to
+a write lock, i.e. without a re-acquire lock gap. So still no other
+concurrent request could mutate the path in between.
+
+Link: https://lore.kernel.org/qemu-devel/E1xVn7M-00000000CTc-1YBF@kylie.crudebyte.com
 Signed-off-by: Christian Schoenebeck <qemu_oss@crudebyte.com>
 ---
- tests/unit/test-9p-internals.c | 73 ++++++++++++++++++++++++++++++++++
- 1 file changed, 73 insertions(+)
+ hw/9pfs/9p.h     |  8 ++++++++
+ hw/9pfs/cofile.c | 13 ++++++++-----
+ 2 files changed, 16 insertions(+), 5 deletions(-)
 
-diff --git a/tests/unit/test-9p-internals.c b/tests/unit/test-9p-internals.c
-index 61c7fc7779..30c7c58afc 100644
---- a/tests/unit/test-9p-internals.c
-+++ b/tests/unit/test-9p-internals.c
-@@ -14,6 +14,7 @@
- #include "qemu/osdep.h"
- #include "qemu/module.h"
- #include "fsdev/file-op-9p.h"
-+#include "hw/9pfs/9p.h"
- #include "hw/9pfs/9p-local.h"
- #include "forktest.h"
- #include <stdlib.h>
-@@ -56,6 +57,29 @@ static const char *v9p_internals_corrupt_paths[] = {
-     "",
- };
- 
-+/*
-+ * Resembles a V9fsPath - @expect_abort reflects whether that state
-+ * is expected to cause an abort
-+ */
-+typedef struct {
-+    const char *data;
-+    size_t size;
-+    bool expect_abort;
-+} V9pInternalsPathPair;
-+
-+static const V9pInternalsPathPair v9p_internals_path_pairs[] = {
-+    { NULL, 0, true },
-+    { NULL, 4, true },
-+    /* short size: a copy would not be NUL-terminated */
-+    { "abc", 2, true },
-+    /* long size: captured copy would exceed the string */
-+    { "abc", 99, true },
-+    /* implausible size: larger than our hard-coded 4 MiB limit */
-+    { "abc", 5 * 1024 * 1024, true },
-+    /* valid size: this should not abort */
-+    { "abc", 4, false },
-+};
-+
- /* shared test-suite state */
- typedef struct {
-     LocalData localdata;
-@@ -183,6 +207,53 @@ static void v9p_internals_local_open_nofollow_corrupt_paths(void *data)
+diff --git a/hw/9pfs/9p.h b/hw/9pfs/9p.h
+index 0e52ffbdf3..df01d99bad 100644
+--- a/hw/9pfs/9p.h
++++ b/hw/9pfs/9p.h
+@@ -448,6 +448,14 @@ v9fs_path_unlock(V9fsState *s)
      }
  }
  
-+/*
-+ * Called from within a child process, because the tested
-+ * local_path_sanity_check() function aborts if it detected a
-+ * corrupted V9fsPath. So we test whether the child process was
-+ * aborted as expected (for corrupted paths).
-+ */
-+static void v9p_internals_check_v9fspath(void *opaque)
++static inline void coroutine_fn
++v9fs_path_write_lock_upgrade(V9fsState *s)
 +{
-+    const V9pInternalsPathPair *p = opaque;
-+    V9fsPath pair;
-+    V9fsPath dst;
-+
-+    pair = (V9fsPath) { .data = (char *)p->data, .size = p->size };
-+
-+    local_path_sanity_check(&pair);
-+    if (p->expect_abort) {
-+        forktest_exit(FORKTEST_EXIT_SURVIVED);
-+    }
-+
-+    v9fs_path_init(&dst);
-+    v9fs_path_copy(&dst, &pair);
-+    g_assert_cmpuint(dst.size, ==, p->size);
-+    g_assert_nonnull(dst.data);
-+    g_assert_cmpint(dst.data[p->size - 1], ==, '\0');
-+    v9fs_path_free(&dst);
-+    forktest_exit(FORKTEST_EXIT_OK);
-+}
-+
-+static void v9p_internals_local_path_sanity_check(void *data)
-+{
-+    size_t i;
-+
-+    for (i = 0; i < ARRAY_SIZE(v9p_internals_path_pairs); i++) {
-+        const V9pInternalsPathPair *pair = &v9p_internals_path_pairs[i];
-+        g_autofree char *name =
-+            g_strdup_printf("path pair (data %s, size %zu)", pair->data,
-+                            pair->size);
-+
-+        forktest_run((ForkTest) {
-+            .child_fn = v9p_internals_check_v9fspath,
-+            .opaque = (void *)pair,
-+            .expect_abort = pair->expect_abort,
-+            .name = name,
-+        });
++    if (s->ctx.export_flags & V9FS_PATHNAME_FSCONTEXT) {
++        qemu_co_rwlock_upgrade(&s->rename_lock);
 +    }
 +}
 +
- int main(int argc, char **argv)
+ static inline uint8_t v9fs_request_cancelled(V9fsPDU *pdu)
  {
-     g_test_init(&argc, &argv, NULL);
-@@ -193,5 +264,7 @@ int main(int argc, char **argv)
-     forktest_add("/9p-internals/local_open_nofollow/corrupt-paths",
-                  v9p_internals_local_open_nofollow_corrupt_paths,
-                  &v9p_internals_env);
-+    forktest_add("/9p-internals/local_path_sanity_check",
-+                 v9p_internals_local_path_sanity_check, NULL);
-     return g_test_run();
- }
+     return pdu->cancelled;
+diff --git a/hw/9pfs/cofile.c b/hw/9pfs/cofile.c
+index 27fe5bfb20..5095218b29 100644
+--- a/hw/9pfs/cofile.c
++++ b/hw/9pfs/cofile.c
+@@ -147,10 +147,11 @@ int coroutine_fn v9fs_co_open2(V9fsPDU *pdu, V9fsFidState *fidp,
+     v9fs_path_init(&path);
+     /*
+      * Hold the directory fid lock so that directory path name
+-     * don't change. Take the write lock since the fid path is
+-     * mutated below on success.
++     * don't change. The worker thread only reads the fid path, so
++     * a read-lock is sufficient (avoiding an exclusive lock being
++     * held across the entire worker block).
+      */
+-    v9fs_path_write_lock(s);
++    v9fs_path_read_lock(s);
+     v9fs_co_run_in_worker(
+         {
+             err = s->ops->open2(&s->ctx, &fidp->path,
+@@ -174,10 +175,12 @@ int coroutine_fn v9fs_co_open2(V9fsPDU *pdu, V9fsFidState *fidp,
+      * The fid path must not be mutated from the worker thread: other
+      * requests may access the same fid on the main thread, and the main
+      * thread never takes the path lock for reads. Mutate the new path
+-     * here, on the main thread and still under the held write lock, like
+-     * every other mutation of a fid path.
++     * here, on the main thread, after upgrading the held read lock to
++     * a write lock (i.e. no unlock and relock, to avoid a potential
++     * short unlocked gap).
+      */
+     if (!err) {
++        v9fs_path_write_lock_upgrade(s);
+         v9fs_path_copy(&fidp->path, &path);
+     }
+     v9fs_path_unlock(s);
 -- 
 2.47.3
 
