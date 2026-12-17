@@ -1,47 +1,47 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6862B606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F203606A323
 	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 22:08:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=WUWT+QpG
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=w01zGInR
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeJag-0005ZF-Th; Thu, 17 Dec 2026 17:04:52 -0500
+	id 1xeJcj-0006tC-PL; Thu, 17 Dec 2026 17:07:22 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeEP8-0007ur-4N; Thu, 17 Dec 2026 11:32:41 -0500
+ id 1xeENz-0007kS-Mc; Thu, 17 Dec 2026 11:31:39 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeEOs-0005KU-5h; Thu, 17 Dec 2026 11:32:19 -0500
+ id 1xeENw-000537-U7; Thu, 17 Dec 2026 11:31:18 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1797523017; bh=S3d86Hu9rd/BQNmiRFyKgru2r1tl/jMotENlq1/jg84=;
+ t=1797523014; bh=HkRVhIZf4VXVEvQ357C2uecCiya9H2yXPSUVFxXqyhE=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=WUWT+QpGTjPg5JyKQjXlR7UgZt4MK1PC01SO+V3Y3nJu6fkJuLjH23YNI5DBTG5gE
- 3Xr56MpT+tc2R+8mAWEoZ/m3SUhz5pYxdqmLDWOgbxkp3yYMK9bwdVzpuCxnzF7Wxr
- P9WSBZfnbMe/IYiDLYI/2fJ7BlRok2kdiZzqn9A24iIwSmpFXdy3HRVNvR2RWi/Vna
- CAmqtH6FInWVY47FprMbPQl2t+6zYyP+rVK/7Hg/DokAth8Wy9oX1MOvnb4cjIWukx
- 0kCqOOtmqweRzX4eYPdTJ4loQajKqZ8TthIe753jSkPMyTvG0rBAmcHufVeo6f4yTq
- ffrnFqZjVKtaQ==
+ b=w01zGInRzInJlOnCc/Il3gi96Axg62CPQ+NaxzyWcRDg3IkHV9lRYRnQuZrni0MrR
+ GTDu/pN96pfMiT45/wbBr1ThQZ8J4uInV25Pvfm7vzPR/wZzXTaNYTWa5ZSZe87Ll8
+ WHlrxDMrMyZbBCO9IburkN3QcFYyBHrtzdt1Lm5huI229tMfBspb9DYvPlghmUftKZ
+ iXIhT52rNLvqG+3zdxFldpNqOZwtlsvt6vEwqXMI+qCpGf6kXFNsIQy5g3x8HNlqOX
+ yzlZV6Lh1UIFOIdPV/qoMwGEIxZrebnWZwbuNfZXaRTQsICujpe+kuyqrR5wn7ekRF
+ l1SRpqPpOLsgA==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id CC25E1F0AE5;
- Thu, 17 Dec 2026 18:56:57 +0300 (MSK)
+ by isrv.corpit.ru (Postfix) with ESMTP id 9B2F01F0AA3;
+ Thu, 17 Dec 2026 18:56:54 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id C5B5147BD76;
- Thu, 17 Dec 2026 18:56:57 +0300 (MSK)
+ by tsrv.corpit.ru (Postfix) with ESMTP id 98C5047BD4C;
+ Thu, 17 Dec 2026 18:56:54 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id C1D6FF02F4; Thu, 17 Dec 2026 18:56:57 +0300 (MSK)
+ id 87650F02B2; Thu, 17 Dec 2026 18:56:54 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org, Tristan Madani <tristan@talencesecurity.com>,
- Thomas Huth <thuth@redhat.com>, Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-11.1.5 50/56] hw/display/sm501: validate framebuffer and
- cursor addresses against VRAM size
-Date: Thu, 17 Dec 2026 18:55:44 +0300
-Message-ID: <20261217155557.2570656-50-mjt@tls.msk.ru>
+Cc: qemu-stable@nongnu.org, David Woodhouse <dwmw@amazon.co.uk>,
+ Paul Durrant <paul@xen.org>, Michael Tokarev <mjt@tls.msk.ru>
+Subject: [Stable-11.1.5 17/56] i386/xen: Don't resample GSI when per-vCPU
+ upcall vector is in use
+Date: Thu, 17 Dec 2026 18:55:11 +0300
+Message-ID: <20261217155557.2570656-17-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
 References: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
@@ -67,79 +67,55 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Tristan Madani <tristan@talencesecurity.com>
+From: David Woodhouse <dwmw@amazon.co.uk>
 
-The SM501 display controller allows a guest to set the CRT/Panel
-framebuffer base address and hardware cursor address to values that
-can exceed the actual VRAM allocation via the 0x3FFFFF0 mask.
+The callback_via GSI (or PCI INTx) and the per-vCPU upcall vector are
+mutually exclusive delivery mechanisms for Xen event channel upcalls.
+Xen itself will never assert the callback GSI for a vCPU which has a
+per-vCPU upcall vector configured.
 
-sm501_update_display() reads width * height * src_bpp bytes from the
-framebuffer base without bounds checking. The hardware cursor path
-reads 1024 bytes (64x64 at 2bpp) from its base address without
-bounds checking. The 2D engine path already validates VRAM bounds
-via sm501_rect_outside_vram(), but the display rendering path has
-no equivalent check.
+When the interrupt is acked, QEMU's resampling logic reasserts the
+GSI if evtchn_upcall_pending is still set. If the guest has configured
+a per-vCPU upcall vector, events are delivered through that vector and
+the GSI is unexpected; a guest which receives both the vector upcall
+and a spurious GSI interrupt for the same event can crash. This was
+observed in production with Windows guests on a different VMM which
+implements the same resampling logic.
 
-Add a full extent check in sm501_update_display() that validates
-framebuffer_addr + width * height * src_bpp against the local memory
-size using 64-bit arithmetic, and validate the cursor address plus
-its fixed 1024-byte pattern size in get_hwc_address().
+If a per-vCPU upcall vector is configured, don't resample the GSI;
+just deassert it.
 
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/4649
-Cc: qemu-stable@nongnu.org
-Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
-Message-ID: <20261029204545.1248782-1-tristmd@gmail.com>
-Signed-off-by: Thomas Huth <thuth@redhat.com>
-(cherry picked from commit a09e5b8b9df261abd56143d6f93897b635647d92)
+Fixes: ddf0fd9ae1fd ("hw/xen: Support HVM_PARAM_CALLBACK_TYPE_GSI callback")
+Reviewed-by: Paul Durrant <paul@xen.org>
+Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
+(cherry picked from commit e875866edf1a22ee7e3417b978fecd0ffd26b04e)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
-diff --git a/hw/display/sm501.c b/hw/display/sm501.c
-index cacb6c87ec9..c1b13a0d0fe 100644
---- a/hw/display/sm501.c
-+++ b/hw/display/sm501.c
-@@ -630,7 +630,13 @@ static inline int is_hwc_enabled(SM501State *state, int crt)
- static inline uint8_t *get_hwc_address(SM501State *state, int crt)
- {
-     uint32_t addr = crt ? state->dc_crt_hwc_addr : state->dc_panel_hwc_addr;
--    return state->local_mem + (addr & 0x03FFFFF0);
-+    uint32_t offset = addr & 0x03FFFFF0;
+diff --git a/target/i386/kvm/xen-emu.c b/target/i386/kvm/xen-emu.c
+index 29364a92797..7337561b159 100644
+--- a/target/i386/kvm/xen-emu.c
++++ b/target/i386/kvm/xen-emu.c
+@@ -435,6 +435,13 @@ void kvm_xen_maybe_deassert_callback(CPUState *cs)
+         return;
+     }
+ 
++    if (env->xen_vcpu_callback_vector) {
++        BQL_LOCK_GUARD();
++        env->xen_callback_asserted = false;
++        xen_evtchn_set_callback_level(0);
++        return;
++    }
 +
-+    if (offset + SM501_HWC_WIDTH * SM501_HWC_HEIGHT / 4
-+        > get_local_mem_size(state)) {
-+        return NULL;
-+    }
-+    return state->local_mem + offset;
- }
- 
- /**
-@@ -1815,6 +1821,9 @@ static bool sm501_update_display(void *opaque)
-         /* choose cursor draw line function */
-         draw_hwc_line = draw_hwc_line_32;
-         hwc_src = get_hwc_address(s, crt);
-+        if (!hwc_src) {
-+            draw_hwc_line = NULL;
-+        }
-         c_x = get_hwc_x(s, crt);
-         c_y = get_hwc_y(s, crt);
-         get_hwc_palette(s, crt, hwc_palette);
-@@ -1837,6 +1846,9 @@ static bool sm501_update_display(void *opaque)
- 
-     /* draw each line according to conditions */
-     offset = get_fb_addr(s, crt);
-+    if (offset + (uint64_t)width * height * src_bpp > get_local_mem_size(s)) {
-+        return true;
-+    }
-     snap = memory_region_snapshot_and_clear_dirty(&s->local_mem_region,
-               offset, width * height * src_bpp, DIRTY_MEMORY_VGA);
-     for (y = 0; y < height; y++, offset += width * src_bpp) {
+     /* If the evtchn_upcall_pending flag is cleared, turn the GSI off. */
+     if (!vi->evtchn_upcall_pending) {
+         bql_lock();
 -- 
 2.47.3
 
