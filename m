@@ -1,114 +1,107 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7AD6606A329
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 11:08:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA9FF606A31D
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 11:10:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NkaqcYTw;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=DO+BPr3e
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Uyd3pSSl
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xe9Kr-0001PT-Ce; Thu, 17 Dec 2026 06:07:45 -0500
+	id 1xe9Mi-00020r-JN; Thu, 17 Dec 2026 06:09:40 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mst@redhat.com>) id 1xe9Kn-0001P3-UY
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 06:07:41 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mst@redhat.com>) id 1xe9Kj-0000Hb-UJ
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 06:07:39 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797505657;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=cqfDU3DE9SdxD6ipE6s2D5eqbycbhRGL6xCc2a7Ateg=;
- b=NkaqcYTw7FgXBEPZ7jPXZELWgzth0Mx1OAYyOzfgpRRRAzMFIRGVfJdqGI4iL7qnK/2R36
- 9dACI1ZdJjLpB1FoYZ2F/vcaD3doMTa1vg1V5lbncQSinZyJohXipo7CbCsP/YJWdoDoAs
- CR5FFtbbOk8KrZzoZSzTgC+kjk9cYxk=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-215-3qXSNUn1M8SSIDNGcdYZvw-1; Thu, 17 Dec 2026 11:07:35 +0000
-X-MC-Unique: 3qXSNUn1M8SSIDNGcdYZvw-1
-X-Mimecast-MFC-AGG-ID: 3qXSNUn1M8SSIDNGcdYZvw_1797505654
-Received: by mail-wr1-f70.google.com with SMTP id
- ffacd0b85a97d-4eb00d2ee40so433298f8f.1
- for <qemu-devel@nongnu.org>; Thu, 17 Dec 2026 03:07:34 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
+ id 1xe9Mg-00020P-5w
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 06:09:38 -0500
+Received: from mail-yx1-xb130.google.com ([2607:f8b0:4864:20::b130])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
+ id 1xe9Me-0002wV-K4
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 06:09:37 -0500
+Received: by mail-yx1-xb130.google.com with SMTP id
+ 956f58d0204a3-67dae7d3f7dso489991d50.2
+ for <qemu-devel@nongnu.org>; Thu, 17 Dec 2026 03:09:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797505775; cv=none;
+ d=google.com; s=arc-20260327;
+ b=laJU39luw9k3ejfWSUKl96/TFl7Pvr7a+c+4JtUItW2oteGZNYs1nmx73CJWOnw/k1
+ T+nVfYRxfpnB3ucWFvNqO8IFgFLZQd7kKVMqZI9MgoMN06bZZExQw6EhdvVTRz5bBdTt
+ frs3FYEBPnO+ryv0vkQhXz41DvMKeZq1GgyDo1hHC2gOsax2sYGRAlDpay+6lX7hngCJ
+ pHHoSV24z3QnO+NA6mDYGpAAp7qQo465CwRaK/RFpIMpUxA0+4zGBtBtA1m23gyuTzZg
+ x7AzF52OdH7kN9nDLG+NL0FtxQtikC9gDC+HUnY0AFugWeg4+tRE0Sf0rqZCq9cs8n1A
+ 3TFQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=9e0knput6Kl9lU6t2lGIjb7xDnXbMVjYhNspmsuLtfU=;
+ fh=1qDxxG7hiwatpeDesGpZiLsY0A4MHqerjWgIzi6J8OU=;
+ b=mgxsdnia7q7tK4pcqpSlz4p+a03OA8qDMv+EiIxUtzOkyFvuuKouSXZfM0GkqFmuUE
+ TXoW6E6aG89gqU1uxtD2OO4vMo66yu1BIGJxtcmVvO6a9W7Gq2uSD/BCiFsZSD3lr2af
+ QHWt8sg53i6Kz4OZ5Ty8fAgZmAXAUsAq3TBBGlW2kVsk1d8iw1CT+lTCMiIjFSEHQzTk
+ 26mlcmlmGkhL886/F6w5gp/vNSIcDB0Kg+514lsOZP0xdRNv5dPjTLPkHTKcN7gyeYej
+ DT4aX5ZA7ZQBn3wF/nYYQEFJDrM0lcOtY8wsiJZc/fazZIVLJJ771iPpnfDWYyJZYCBg
+ kz3Q==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1797505654; x=1798110454; darn=nongnu.org;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=cqfDU3DE9SdxD6ipE6s2D5eqbycbhRGL6xCc2a7Ateg=;
- b=DO+BPr3eNiNC/MhZjXnxBw3DxACT9xysY6vTK3u3OZkTUE/WJw1DAn3gqIRii7fLtO
- /TSJMvJ/GtFR5ghnxLdIXeGL5PLgnFDVlpy7pu7X3PQ5ElwSWUg3q2/nepzo32rf82PU
- jFlzUTj24aKBf4XVCDO93OsVcUpXlYQ0/We2iQENg/dRzRTOF94j8FUNOi3533T7ZT65
- 6ff0neNFaj81WgCDMpxyJ/3Wv6e7J7MHfc6jGqyj6RJ4ed0SEd4qJXzru8GY2iynKIwC
- J2odZiU0Sc+XyXu1ORBV/UNbV68VY3dXQljQeHlmNi76CzBJ3xh8tMKHAWfKHAzBLTq2
- BYUg==
+ d=linaro.org; s=google; t=1797505775; x=1798110575; darn=nongnu.org;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=9e0knput6Kl9lU6t2lGIjb7xDnXbMVjYhNspmsuLtfU=;
+ b=Uyd3pSSlDyfsv6Dh1Vqpt22ksTKVBzm4J4GmYEiaeIvYMYESf/R6PW3MIGZrPLWtki
+ EWjT9WWoRJ9dLKayabZgonWiD+/Xc+8VKdZtjCcsdwDNTHXdNlqdIzMNjaV4tzNSfSQI
+ PTl7lIkCn/yYX/wMUWDyfKb5qaQ5VSG/BAMNdHIxDh2qvPyjSi/cYpGyUYOAQwdGMxw9
+ GrROPEPd9im6Yo63Dy8dk1gXXbklVLDa/wGGcn4LEY2RplFKuiMQuVrrYoKWecS67xXP
+ uKoJ3j1Toe0auPcuGV/YFPX27LI958rundd72a1P6KaBor5JoGSz98HMkAwyGVgXoXtx
+ iL6Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797505654; x=1798110454;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=cqfDU3DE9SdxD6ipE6s2D5eqbycbhRGL6xCc2a7Ateg=;
- b=iyCZvY5lGjlJ1onASMNqiCOZCP86Eu67N2nJ87CCPNVb41pGSnrIuJ8mFKji0HzsXS
- TRgT024S75rAE69XAivdrzY1SlVm8t75fXZ4vWdpvkrwQwYMzkPluMMSWHSq/v/rVPvC
- DT/+2c1JZqo735pO9N3e0nWDZGnBR69kfpTZSdKszI19D30M0dADGONAVcMURt9olx/6
- 9WhfAJEvw0ICZxO4+RGv1AKP3+G/AE25wYovGlDtM/uVmYWQKDPQugeLPATe/rdoaeAY
- aot3pZpn0D67I3fgAyw4XTLaO8PeGxFYkHYJ83w6FZWXrDbGiBxzGppBOtw5s1AZakgy
- fQjA==
-X-Gm-Message-State: AB4q+uEFtYBEl91zzx8Ipsd/oLpKCt/RmBMRmP1JWlDOLxIkIuOg3By9
- kxxt6+63WwDeSQ5MMl5ZIz2nAN5fwf1CoHqJTWj379/mDC6ztqak1ru0RypXVw+fgbYNZf2dh40
- cTh9RL+AdV5jrJP7K+045g0mgm5WkTZ3Xz6YU85u6MfEYvEthu773GgU7
-X-Gm-Gg: AZFdTZf09/xBOJwYsl4rcloIwbPgqFhl5JqpOsJEOR1eS23xrsbpHMgukVCrV3vCDjL
- v006Se/vVTikyWT/zAxP++WZ76BqYH79WYK0RO4gUnEhEVdSeFQMtP8io7rOfs05LhkTWKcWxsR
- xZo3th8+zxumqNJESkEUB1XM2VJexjmRCAkcNYy8iXw3hKzLwDjnzbQKsVBUmOk3AiQ/orI9khW
- PALZNTX9oqgNs8HROFMZHUVo6++L6LmEBLUtbtibaKcs3+z7dGAyW47DK2VE0HyaEsvMnY/J2yS
- Y3xCD3kHO4PEhHagFjF2J/qGv0FIbNmmfceRJ/lTLR2bTml30Rv6W5c9SJTCbo5OzaOqyJeJowH
- 10ldZKJwIsmZztLxDWf95/2MWBvNwdeXwgM+p70kSqFkrFn2CyvkP
-X-Received: by 2002:a05:6000:2889:b0:4ec:4dad:e44e with SMTP id
- ffacd0b85a97d-4ec4dade63cmr1878718f8f.57.1797505653292; 
- Thu, 17 Dec 2026 03:07:33 -0800 (PST)
-X-Received: by 2002:a05:6000:2889:b0:4ec:4dad:e44e with SMTP id
- ffacd0b85a97d-4ec4dade63cmr1878570f8f.57.1797505651548; 
- Thu, 17 Dec 2026 03:07:31 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:150f:6100:c23f:506:dd23:b586])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ea5848ad47sm13230315f8f.4.2026.12.17.03.07.29
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 03:07:30 -0800 (PST)
-Date: Thu, 17 Dec 2026 06:07:28 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Peter Maydell <peter.maydell@linaro.org>
-Cc: qemu-devel@nongnu.org, qemu-stable@nongnu.org,
- Paolo Bonzini <pbonzini@redhat.com>, Thomas Huth <thuth@redhat.com>,
- Stefan Hajnoczi <stefanha@redhat.com>,
- Daniel =?iso-8859-1?Q?P=2E_Berrang=E9?= <berrange@redhat.com>,
- Peter Xu <peterx@redhat.com>,
- Philippe =?iso-8859-1?Q?Mathieu-Daud=E9?= <philmd@oss.qualcomm.com>,
- =?iso-8859-1?Q?Marc-Andr=E9?= Lureau <marcandre.lureau@redhat.com>
-Subject: Re: [PATCH 00/15] pci: Forbid self-eject, self-reset via
- MemRentrancyGuard
-Message-ID: <20261217060535-mutt-send-email-mst@kernel.org>
-References: <20261215190627.3850482-1-peter.maydell@linaro.org>
+ d=1e100.net; s=20260707; t=1797505775; x=1798110575;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=9e0knput6Kl9lU6t2lGIjb7xDnXbMVjYhNspmsuLtfU=;
+ b=PC3AdgiTDPt47+XAywqusxM0ZtTm4NCv3gn5CxcWnCV9kiVWqv5KB6D9ODvb8ObRko
+ EdvSZCM598ns6vRABxv/ywhJTD5mMJOf0XSBEst6eoJ72YjniUUCOepm/siwYDGYV62A
+ TnRpJupZp9OyTSFBJQ3fJf/LHL2JUVTAhAVkM4ZBm39O9XBN6YqTDoUOwp1pPkBix1fs
+ X9oar1XCnm52XL2sfEkVAqscFy13X/vjmsbOn/4UoKcpVpAi6xdQaFF+95LO+a9HN6cY
+ c7BjE2r6hb0dvTxJn6kiiAk9Gvdgt1XqjuIUfxcrgbRONxjjxd8bCWBUmSDHqNRKVykt
+ O2jQ==
+X-Gm-Message-State: AB4q+uEUUnDj39BruHu4Djw2xR1cgc+3p7VFxqIIdEWUOx/Rk7VWZxcx
+ 1aL3g4FNmDvv+n/9a1hoEjkjTE2raym0UY8X3xOhm/4PPZRA6npQj86Je8lDK4wRrFuRtrGL9mE
+ q+p/UzTNoMJByfb9xcIKHQcULITkMJ0vSHdbcUDpoog==
+X-Gm-Gg: AZFdTZfvy1dERK2EO9Ptb+gO1HmGUH+XPH5rgRPV+Z7XcG2qyp9x52NQS3uxvCLxt9I
+ kwk/cxBlzwb6+n290XyJ9SN6JI83ULguKPP9rJ0G2QzfoqnClU735746DLlfYXCtmHH6ppitjsG
+ AT/Zwf4TjGBSKWIXZ27/2mTX4aIMehIFAjWbcfo46mRfAQxHz7eI56nyuvbFDUdBJ+EWiU1LgYQ
+ DtBKpqDLCwbV3k3VAthGy6VfA0GFIoxzACuuekc/mPp5sr+FakOJaxc6H5RTm4aIBQfuvRDcuIz
+ jto3AX1qPI+4by6AoAvw2Po6IWFD5H/MXuFWwXVfcVRndb2S8EK3VeBXjLiqzx6Osw/aSeiFmF0
+ 2uBHRa+ehxHwhoQmmVvog/bghEd+UGtPHHF1jhY+zyM0Am+25/UH7Nb5IHmTkXHWIgRoetfnhuK
+ kdj+BLXVHzax2EQa2DNNGDRkKFHWX8z/+018X/mfsf+Q==
+X-Received: by 2002:a05:690e:23c4:b0:67d:c184:8f8d with SMTP id
+ 956f58d0204a3-680bd5af271mr345367d50.54.1797505775125; Thu, 17 Dec 2026
+ 03:09:35 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215190627.3850482-1-peter.maydell@linaro.org>
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=mst@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -40
-X-Spam_score: -4.1
-X-Spam_bar: ----
-X-Spam_report: (-4.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.289,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+References: <20261209143039.644003-1-khushit.shah@nutanix.com>
+In-Reply-To: <20261209143039.644003-1-khushit.shah@nutanix.com>
+From: Peter Maydell <peter.maydell@linaro.org>
+Date: Thu, 17 Dec 2026 11:09:23 +0000
+X-Gm-Features: Aa3M54p3S8R0KjHp9-EP1c1lE2Rc4SXy2V4GK8S0q9pjg0BX0GbNfPyKkbbK5JA
+Message-ID: <CAFEAcA_fTHwmeqDXvnrUsMY=0PbUKk9ODOsr9L1NyO1hudT93g@mail.gmail.com>
+Subject: Re: [PATCH] qtest/arm-cpu-features: Replace __builtin_clzll with clz64
+To: Khushit Shah <khushit.shah@nutanix.com>
+Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org, 
+ Fabiano Rosas <farosas@suse.de>, Laurent Vivier <lvivier@redhat.com>, 
+ Paolo Bonzini <pbonzini@redhat.com>
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=2607:f8b0:4864:20::b130;
+ envelope-from=peter.maydell@linaro.org; helo=mail-yx1-xb130.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -120,36 +113,29 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 07:06:12PM +0000, Peter Maydell wrote:
-> This series extends our use of reentrancy guards to close some classes
-> of bugs (which have been reported multiple times over by different
-> reporters for different devices). Specifically, at the moment it is
-> possible for a device to be programmed to do DMA to its own PCIe root
-> port control registers, triggering either a hot-unplug (unrealize) or
-> a device reset. The device code does not expect or handle this
-> reentrancy well and the result is typically a crash or occasionally a
-> deadlock.
-> 
-> The assigned CVEs for this are CVE-2026-144214 (for issue #4895 about
-> e1000, but the fix is generic to all PCI devices) and CVE-2026-132203
-> (for xhci).
+On Wed, 9 Dec 2026 at 14:30, Khushit Shah <khushit.shah@nutanix.com> wrote:
+>
+> __builtin_clzll(0) is UB, which happens when only a single SVE vector
+> length is supported (e.g., vls=1 and max_vq=1). This leads to a test
+> failure on GCC 15.2. Fix it by replacing __builtin_clzll() with clz64().
+>
+> Fixes: 6fa8a37949d9 ("target/arm/cpu64: max cpu: Support sve properties with KVM")
+> Signed-off-by: Khushit Shah <khushit.shah@nutanix.com>
+> ---
+>  tests/qtest/arm-cpu-features.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+>
 
-I have been thinking that maybe we shouldn't. Yes typical PCI
-does not allow this access but there is no knowing it is always true.
 
-What if instead we move the unplug/reset out to a BH?
 
-This solves the problem elegantly because it will take the BQL.
+Applied to target-arm.next, thanks.
 
-I'll try?
-
--- 
-MST
+-- PMM
 
