@@ -1,73 +1,63 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CFFE606A32C
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 19:00:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A917C606A31D
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 19:00:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AeC1fWVR
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=aalBRq+j
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeGaC-0003pS-UC; Thu, 17 Dec 2026 13:52:06 -0500
+	id 1xeGak-0004Bw-8h; Thu, 17 Dec 2026 13:52:47 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xeELg-00073i-Iy
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 11:29:11 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
+ id 1xeENj-0007fd-FW; Thu, 17 Dec 2026 11:31:24 -0500
+Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xeELN-0000lP-TP
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 11:28:42 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797524876;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=nrhIeBPyp5XyQmYPUTbP86kbM3HSXuJdRlWOzLNxgdw=;
- b=AeC1fWVReaLN8Eb7XaAOWs6mUr/LpHfKgWw1lLe6HxhkCCFBgbqP0Y1B/1oxVbtYUQQjvn
- Cv0PwJ2YLAYdThNm40kBvR4LQrCEEONoRzkq1t+YOam5l1JFFDjwtklBiOIewNobBAp5TC
- ACyxLDqtGFR3Ht+qLzJRXHx16R6IVfw=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-648--9NS8JwAOSegZIsj1vCgNg-1; Thu,
- 17 Dec 2026 15:23:07 +0000
-X-MC-Unique: -9NS8JwAOSegZIsj1vCgNg-1
-X-Mimecast-MFC-AGG-ID: -9NS8JwAOSegZIsj1vCgNg_1797520987
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id D688719560B8; Thu, 17 Dec 2026 15:23:06 +0000 (UTC)
-Received: from circe.redhat.com (unknown [10.44.32.26])
- by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 52C4B18004FF; Thu, 17 Dec 2026 15:23:04 +0000 (UTC)
-From: =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@redhat.com>
+ (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
+ id 1xeENT-0002DY-0x; Thu, 17 Dec 2026 11:30:52 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
+ t=1797522940; bh=J+nw8AJ0CtHwCwVFfZLlWwlukd35uIxbdeMp1/HfypY=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References;
+ b=aalBRq+jzPAK3LPcqjPhGSi2dwClmVD7MbWRqt6kWIJ9hUbi4BVsF4tvs3k1BqU8N
+ LRSIz5xQzpkTyGmkxVL5H6n2udN1t8WtskcZ5oriSmF+q2YWjRkmBIASTpFcCle5QN
+ emzMnBU7rN00gVK+KUOt6Dk2BwojrFUQ8mtHibwSllBCL6KvcQeRuSplHX/NOALmFg
+ jEYh0VKpOzWA/D8XNNW71rMxUi7LbuU/UJxk8R+0bTGiNpngi9Z3H2BQdE5tc9Vfuo
+ FvqWb0qiMkTgKkDSBvLRVkTOaQb+cmHjx0ilWCi2iEUOlUrmSj08CAC/6wfGyn/m25
+ jSDiX8oFf4Prw==
+Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
+ by isrv.corpit.ru (Postfix) with ESMTP id 9E5D31F0A35;
+ Thu, 17 Dec 2026 18:55:40 +0300 (MSK)
+Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
+ by tsrv.corpit.ru (Postfix) with ESMTP id 9B00647BD11;
+ Thu, 17 Dec 2026 18:55:40 +0300 (MSK)
+Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
+ id 90840F0248; Thu, 17 Dec 2026 18:55:40 +0300 (MSK)
+From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
-Cc: =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@redhat.com>,
- Mark Cave-Ayland <mark.caveayland@nutanix.com>
-Subject: [PULL 07/15] vfio/pci: Extract ROM handling into pci-rom.c
-Date: Thu, 17 Dec 2026 16:22:33 +0100
-Message-ID: <20261217152241.75079-8-clg@redhat.com>
-In-Reply-To: <20261217152241.75079-1-clg@redhat.com>
-References: <20261217152241.75079-1-clg@redhat.com>
+Cc: qemu-stable@nongnu.org, David Woodhouse <dwmw@amazon.co.uk>,
+ Hui Peng <benquike@gmail.com>, Paul Durrant <paul@xen.org>,
+ Michael Tokarev <mjt@tls.msk.ru>
+Subject: [Stable-10.0.17 17/52] hw/i386/kvm/xen_gnttab: Fix error handling in
+ xen_be_gnttab_map_refs()
+Date: Thu, 17 Dec 2026 18:54:38 +0300
+Message-ID: <20261217155527.2551635-17-mjt@tls.msk.ru>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <qemu-stable-10.0.17-20261217183944@cover.tls.msk.ru>
+References: <qemu-stable-10.0.17-20261217183944@cover.tls.msk.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=clg@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -3
-X-Spam_score: -0.4
-X-Spam_bar: /
-X-Spam_report: (-0.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.98,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+Received-SPF: pass client-ip=212.248.84.144; envelope-from=mjt@tls.msk.ru;
+ helo=isrv.corpit.ru
+X-Spam_score_int: -19
+X-Spam_score: -2.0
+X-Spam_bar: --
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -79,534 +69,79 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Move ROM handling routines into a dedicated pci-rom.c file.
+From: David Woodhouse <dwmw@amazon.co.uk>
 
-No functional change. Retain existing license 'GPL-2.0-only'.
+When the grant's target page cannot be mapped, the failure path calls
+gnt_unref(), which asserts that the map_track[] refcount is non-zero —
+but the refcount was only incremented after a successful mapping. Take
+the reference as soon as gnt_ref() succeeds, so the failure path stays
+balanced.
 
-Reviewed-by: Mark Cave-Ayland <mark.caveayland@nutanix.com>
-Link: https://lore.kernel.org/qemu-devel/20261214072545.3299178-8-clg@redhat.com
-Signed-off-by: Cédric Le Goater <clg@redhat.com>
----
- hw/vfio/pci.h       |   1 +
- hw/vfio/pci-rom.c   | 239 ++++++++++++++++++++++++++++++++++++++++++++
- hw/vfio/pci.c       | 218 ----------------------------------------
- hw/vfio/meson.build |   1 +
- 4 files changed, 241 insertions(+), 218 deletions(-)
- create mode 100644 hw/vfio/pci-rom.c
+Refuse writable mappings, including a write upgrade of an existing
+mapping, when the underlying memory region is read-only, and set errno
+when the upgrade fails.
 
-diff --git a/hw/vfio/pci.h b/hw/vfio/pci.h
-index 5231dfee1da7..cb05fa3cbc7a 100644
---- a/hw/vfio/pci.h
-+++ b/hw/vfio/pci.h
-@@ -251,6 +251,7 @@ bool vfio_pci_config_setup(VFIOPCIDevice *vdev, Error **errp);
- void vfio_pci_config_register_vga(VFIOPCIDevice *vdev);
+Fixes: b08d88e30f06 ("hw/xen: Add emulated implementation of grant table operations")
+Fixes: CVE-2026-123073: xen_xenstore:get_req() heap buffer overflow
+Reported-by: Hui Peng <benquike@gmail.com>
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4525
+Reviewed-by: Paul Durrant <paul@xen.org>
+Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
+(cherry picked from commit c5b271d4a5e3b74f016a3a3bbd808c8942848b4d)
+Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
+
+diff --git a/hw/i386/kvm/xen_gnttab.c b/hw/i386/kvm/xen_gnttab.c
+index 7b843a72b14..f01a70ef7ed 100644
+--- a/hw/i386/kvm/xen_gnttab.c
++++ b/hw/i386/kvm/xen_gnttab.c
+@@ -363,7 +363,9 @@ static void *xen_be_gnttab_map_refs(struct xengntdev_handle *xgt,
+     act = g_hash_table_lookup(xgt->active_maps, GINT_TO_POINTER(refs[0]));
+     if (act) {
+         if ((prot & PROT_WRITE) && !(act->prot & PROT_WRITE)) {
+-            if (gnt_ref(s, refs[0], prot) == INVALID_GPA) {
++            if (act->mrs.readonly ||
++                gnt_ref(s, refs[0], prot) == INVALID_GPA) {
++                errno = EINVAL;
+                 return NULL;
+             }
+             act->prot |= PROT_WRITE;
+@@ -376,12 +378,19 @@ static void *xen_be_gnttab_map_refs(struct xengntdev_handle *xgt,
+             return NULL;
+         }
  
- /* ROM */
-+void vfio_pci_size_rom(VFIOPCIDevice *vdev);
- bool vfio_opt_rom_in_denylist(VFIOPCIDevice *vdev);
++        /*
++         * Keep the map_track[] count balanced with the gnt_unref() in the
++         * failure path below, which asserts that it never underflows.
++         */
++        s->map_track[refs[0]]++;
++
+         act = g_new0(struct active_ref, 1);
+         act->prot = prot;
+         act->refcnt = 1;
+         act->mrs = memory_region_find(get_system_memory(), gpa, XEN_PAGE_SIZE);
  
- /* VGA */
-diff --git a/hw/vfio/pci-rom.c b/hw/vfio/pci-rom.c
-new file mode 100644
-index 000000000000..c8c59727bf7e
---- /dev/null
-+++ b/hw/vfio/pci-rom.c
-@@ -0,0 +1,239 @@
-+/*
-+ * vfio PCI device - ROM support
-+ *
-+ * Copyright Red Hat, Inc. 2012-2026
-+ *
-+ * Authors:
-+ *  Alex Williamson <alex.williamson@redhat.com>
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-only
-+ */
-+
-+#include "qemu/osdep.h"
-+#include <linux/vfio.h>
-+
-+#include "hw/core/hw-error.h"
-+#include "hw/pci/pci_device.h"
-+#include "qemu/error-report.h"
-+#include "pci.h"
-+#include "trace.h"
-+#include "qapi/error.h"
-+#include "vfio-helpers.h"
-+
-+static bool vfio_pci_load_rom(VFIOPCIDevice *vdev, Error **errp)
-+{
-+    VFIODevice *vbasedev = &vdev->vbasedev;
-+    struct vfio_region_info *reg_info = NULL;
-+    uint64_t size;
-+    off_t off = 0;
-+    ssize_t bytes;
-+    int ret;
-+
-+    ret = vfio_device_get_region_info(vbasedev, VFIO_PCI_ROM_REGION_INDEX,
-+                                      &reg_info);
-+
-+    if (ret != 0) {
-+        error_setg_errno(errp, -ret, "vfio: Error getting ROM info");
-+        return false;
-+    }
-+
-+    trace_vfio_pci_load_rom(vbasedev->name, (unsigned long)reg_info->size,
-+                            (unsigned long)reg_info->offset,
-+                            (unsigned long)reg_info->flags);
-+
-+    vdev->rom_size = size = reg_info->size;
-+    vdev->rom_offset = reg_info->offset;
-+
-+    if (!vdev->rom_size) {
-+        vdev->rom_size = 0;
-+        vdev->rom_offset = 0;
-+        error_setg(errp, "vfio-pci: Device ROM size is zero at %s",
-+                   vbasedev->name);
-+        error_append_hint(errp, "Device option ROM contents are probably "
-+                          "invalid (check dmesg).\nSkip option ROM probe "
-+                          "with rombar=0, or load from file with romfile=\n");
-+        return false;
-+    }
-+
-+    vdev->rom = g_malloc(size);
-+    memset(vdev->rom, 0xff, size);
-+
-+    while (size) {
-+        bytes = vbasedev->io_ops->region_read(vbasedev,
-+                                              VFIO_PCI_ROM_REGION_INDEX,
-+                                              off, size, vdev->rom + off);
-+
-+        if (bytes == 0) {
-+            break;
-+        } else if (bytes > 0) {
-+            off += bytes;
-+            size -= bytes;
-+        } else {
-+            if (bytes == -EINTR || bytes == -EAGAIN) {
-+                continue;
-+            }
-+            error_setg_errno(errp, -bytes, "vfio: Error reading device ROM");
-+            g_free(vdev->rom);
-+            vdev->rom = NULL;
-+            vdev->rom_size = 0;
-+            vdev->rom_offset = 0;
-+            return false;
-+        }
-+    }
-+
-+    /*
-+     * Test the ROM signature against our device, if the vendor is correct
-+     * but the device ID doesn't match, store the correct device ID and
-+     * recompute the checksum.  Intel IGD devices need this and are known
-+     * to have bogus checksums so we can't simply adjust the checksum.
-+     */
-+    if (pci_get_word(vdev->rom) == 0xaa55 &&
-+        pci_get_word(vdev->rom + 0x18) + 8 < vdev->rom_size &&
-+        !memcmp(vdev->rom + pci_get_word(vdev->rom + 0x18), "PCIR", 4)) {
-+        uint16_t vid, did;
-+
-+        vid = pci_get_word(vdev->rom + pci_get_word(vdev->rom + 0x18) + 4);
-+        did = pci_get_word(vdev->rom + pci_get_word(vdev->rom + 0x18) + 6);
-+
-+        if (vid == vdev->vendor_id && did != vdev->device_id) {
-+            int i;
-+            uint8_t csum, *data = vdev->rom;
-+
-+            pci_set_word(vdev->rom + pci_get_word(vdev->rom + 0x18) + 6,
-+                         vdev->device_id);
-+            data[6] = 0;
-+
-+            for (csum = 0, i = 0; i < vdev->rom_size; i++) {
-+                csum += data[i];
-+            }
-+
-+            data[6] = -csum;
-+        }
-+    }
-+
-+    vfio_rom_quirk_setup(vdev);
-+
-+    return true;
-+}
-+
-+static uint64_t vfio_rom_read(void *opaque, hwaddr addr, unsigned size)
-+{
-+    VFIOPCIDevice *vdev = opaque;
-+    union {
-+        uint8_t byte;
-+        uint16_t word;
-+        uint32_t dword;
-+        uint64_t qword;
-+    } val = { .qword = ~0ULL };
-+    uint64_t data = 0;
-+
-+    /* Load the ROM lazily when the guest tries to read it */
-+    if (unlikely(!vdev->rom && !vdev->rom_read_failed)) {
-+        Error *local_err = NULL;
-+
-+        vdev->rom_read_failed = !vfio_pci_load_rom(vdev, &local_err);
-+        if (vdev->rom_read_failed) {
-+            error_report_err(local_err);
-+        }
-+    }
-+
-+    memcpy(&val, vdev->rom + addr,
-+           (addr < vdev->rom_size) ? MIN(size, vdev->rom_size - addr) : 0);
-+
-+    switch (size) {
-+    case 1:
-+        data = val.byte;
-+        break;
-+    case 2:
-+        data = le16_to_cpu(val.word);
-+        break;
-+    case 4:
-+        data = le32_to_cpu(val.dword);
-+        break;
-+    default:
-+        hw_error("vfio: unsupported read size, %d bytes\n", size);
-+        break;
-+    }
-+
-+    trace_vfio_rom_read(vdev->vbasedev.name, addr, size, data);
-+
-+    return data;
-+}
-+
-+static void vfio_rom_write(void *opaque, hwaddr addr,
-+                           uint64_t data, unsigned size)
-+{
-+}
-+
-+static const MemoryRegionOps vfio_rom_ops = {
-+    .read = vfio_rom_read,
-+    .write = vfio_rom_write,
-+    .endianness = DEVICE_LITTLE_ENDIAN,
-+};
-+
-+void vfio_pci_size_rom(VFIOPCIDevice *vdev)
-+{
-+    PCIDevice *pdev = PCI_DEVICE(vdev);
-+    VFIODevice *vbasedev = &vdev->vbasedev;
-+    uint32_t orig, size = cpu_to_le32((uint32_t)PCI_ROM_ADDRESS_MASK);
-+    char *name;
-+
-+    if (pdev->romfile || !pdev->rom_bar) {
-+        /* Since pci handles romfile, just print a message and return */
-+        if (vfio_opt_rom_in_denylist(vdev) && pdev->romfile) {
-+            warn_report("Device at %s is known to cause system instability"
-+                        " issues during option rom execution",
-+                        vdev->vbasedev.name);
-+            error_printf("Proceeding anyway since user specified romfile\n");
-+        }
-+        return;
-+    }
-+
-+    /*
-+     * Use the same size ROM BAR as the physical device.  The contents
-+     * will get filled in later when the guest tries to read it.
-+     */
-+    if (vfio_pci_config_space_read(vdev, PCI_ROM_ADDRESS, 4, &orig) != 4 ||
-+        vfio_pci_config_space_write(vdev, PCI_ROM_ADDRESS, 4, &size) != 4 ||
-+        vfio_pci_config_space_read(vdev, PCI_ROM_ADDRESS, 4, &size) != 4 ||
-+        vfio_pci_config_space_write(vdev, PCI_ROM_ADDRESS, 4, &orig) != 4) {
-+
-+        error_report("%s(%s) ROM access failed", __func__, vbasedev->name);
-+        return;
-+    }
-+
-+    size = ~(le32_to_cpu(size) & PCI_ROM_ADDRESS_MASK) + 1;
-+
-+    if (!size) {
-+        return;
-+    }
-+
-+    if (vfio_opt_rom_in_denylist(vdev)) {
-+        if (pdev->rom_bar > 0) {
-+            warn_report("Device at %s is known to cause system instability"
-+                        " issues during option rom execution",
-+                        vdev->vbasedev.name);
-+            error_printf("Proceeding anyway since user specified"
-+                         " positive value for rombar\n");
-+        } else {
-+            warn_report("Rom loading for device at %s has been disabled"
-+                        " due to system instability issues",
-+                        vdev->vbasedev.name);
-+            error_printf("Specify rombar=1 or romfile to force\n");
-+            return;
-+        }
-+    }
-+
-+    trace_vfio_pci_size_rom(vdev->vbasedev.name, size);
-+
-+    name = g_strdup_printf("vfio[%s].rom", vdev->vbasedev.name);
-+
-+    memory_region_init_io(&pdev->rom, OBJECT(vdev),
-+                          &vfio_rom_ops, vdev, name, size);
-+    g_free(name);
-+
-+    pci_register_bar(pdev, PCI_ROM_SLOT,
-+                     PCI_BASE_ADDRESS_SPACE_MEMORY, &pdev->rom);
-+
-+    vdev->rom_read_failed = false;
-+}
-diff --git a/hw/vfio/pci.c b/hw/vfio/pci.c
-index 00371bdc5680..600d8cf7d762 100644
---- a/hw/vfio/pci.c
-+++ b/hw/vfio/pci.c
-@@ -47,102 +47,6 @@
- #include "vfio-migration-internal.h"
- #include "vfio-helpers.h"
+         if (act->mrs.mr &&
++            !(act->mrs.readonly && (prot & PROT_WRITE)) &&
+             !int128_lt(act->mrs.size, int128_make64(XEN_PAGE_SIZE)) &&
+             memory_region_get_ram_addr(act->mrs.mr) != RAM_ADDR_INVALID) {
+             act->virtaddr = qemu_map_ram_ptr(act->mrs.mr->ram_block,
+@@ -394,7 +403,6 @@ static void *xen_be_gnttab_map_refs(struct xengntdev_handle *xgt,
+             return NULL;
+         }
  
--static bool vfio_pci_load_rom(VFIOPCIDevice *vdev, Error **errp)
--{
--    VFIODevice *vbasedev = &vdev->vbasedev;
--    struct vfio_region_info *reg_info = NULL;
--    uint64_t size;
--    off_t off = 0;
--    ssize_t bytes;
--    int ret;
--
--    ret = vfio_device_get_region_info(vbasedev, VFIO_PCI_ROM_REGION_INDEX,
--                                      &reg_info);
--
--    if (ret != 0) {
--        error_setg_errno(errp, -ret, "vfio: Error getting ROM info");
--        return false;
--    }
--
--    trace_vfio_pci_load_rom(vbasedev->name, (unsigned long)reg_info->size,
--                            (unsigned long)reg_info->offset,
--                            (unsigned long)reg_info->flags);
--
--    vdev->rom_size = size = reg_info->size;
--    vdev->rom_offset = reg_info->offset;
--
--    if (!vdev->rom_size) {
--        vdev->rom_size = 0;
--        vdev->rom_offset = 0;
--        error_setg(errp, "vfio-pci: Device ROM size is zero at %s",
--                   vbasedev->name);
--        error_append_hint(errp, "Device option ROM contents are probably "
--                          "invalid (check dmesg).\nSkip option ROM probe "
--                          "with rombar=0, or load from file with romfile=\n");
--        return false;
--    }
--
--    vdev->rom = g_malloc(size);
--    memset(vdev->rom, 0xff, size);
--
--    while (size) {
--        bytes = vbasedev->io_ops->region_read(vbasedev,
--                                              VFIO_PCI_ROM_REGION_INDEX,
--                                              off, size, vdev->rom + off);
--
--        if (bytes == 0) {
--            break;
--        } else if (bytes > 0) {
--            off += bytes;
--            size -= bytes;
--        } else {
--            if (bytes == -EINTR || bytes == -EAGAIN) {
--                continue;
--            }
--            error_setg_errno(errp, -bytes, "vfio: Error reading device ROM");
--            g_free(vdev->rom);
--            vdev->rom = NULL;
--            vdev->rom_size = 0;
--            vdev->rom_offset = 0;
--            return false;
--        }
--    }
--
--    /*
--     * Test the ROM signature against our device, if the vendor is correct
--     * but the device ID doesn't match, store the correct device ID and
--     * recompute the checksum.  Intel IGD devices need this and are known
--     * to have bogus checksums so we can't simply adjust the checksum.
--     */
--    if (pci_get_word(vdev->rom) == 0xaa55 &&
--        pci_get_word(vdev->rom + 0x18) + 8 < vdev->rom_size &&
--        !memcmp(vdev->rom + pci_get_word(vdev->rom + 0x18), "PCIR", 4)) {
--        uint16_t vid, did;
--
--        vid = pci_get_word(vdev->rom + pci_get_word(vdev->rom + 0x18) + 4);
--        did = pci_get_word(vdev->rom + pci_get_word(vdev->rom + 0x18) + 6);
--
--        if (vid == vdev->vendor_id && did != vdev->device_id) {
--            int i;
--            uint8_t csum, *data = vdev->rom;
--
--            pci_set_word(vdev->rom + pci_get_word(vdev->rom + 0x18) + 6,
--                         vdev->device_id);
--            data[6] = 0;
--
--            for (csum = 0, i = 0; i < vdev->rom_size; i++) {
--                csum += data[i];
--            }
--
--            data[6] = -csum;
--        }
--    }
--
--    vfio_rom_quirk_setup(vdev);
--
--    return true;
--}
--
- /* "Raw" read of underlying config space. */
- int vfio_pci_config_space_read(VFIOPCIDevice *vdev, off_t offset,
-                                uint32_t size, void *data)
-@@ -161,128 +65,6 @@ int vfio_pci_config_space_write(VFIOPCIDevice *vdev, off_t offset,
-                                                offset, size, data, false);
- }
+-        s->map_track[refs[0]]++;
+         g_hash_table_insert(xgt->active_maps, GINT_TO_POINTER(refs[0]), act);
+     }
  
--static uint64_t vfio_rom_read(void *opaque, hwaddr addr, unsigned size)
--{
--    VFIOPCIDevice *vdev = opaque;
--    union {
--        uint8_t byte;
--        uint16_t word;
--        uint32_t dword;
--        uint64_t qword;
--    } val = { .qword = ~0ULL };
--    uint64_t data = 0;
--
--    /* Load the ROM lazily when the guest tries to read it */
--    if (unlikely(!vdev->rom && !vdev->rom_read_failed)) {
--        Error *local_err = NULL;
--
--        vdev->rom_read_failed = !vfio_pci_load_rom(vdev, &local_err);
--        if (vdev->rom_read_failed) {
--            error_report_err(local_err);
--        }
--    }
--
--    memcpy(&val, vdev->rom + addr,
--           (addr < vdev->rom_size) ? MIN(size, vdev->rom_size - addr) : 0);
--
--    switch (size) {
--    case 1:
--        data = val.byte;
--        break;
--    case 2:
--        data = le16_to_cpu(val.word);
--        break;
--    case 4:
--        data = le32_to_cpu(val.dword);
--        break;
--    default:
--        hw_error("vfio: unsupported read size, %d bytes\n", size);
--        break;
--    }
--
--    trace_vfio_rom_read(vdev->vbasedev.name, addr, size, data);
--
--    return data;
--}
--
--static void vfio_rom_write(void *opaque, hwaddr addr,
--                           uint64_t data, unsigned size)
--{
--}
--
--static const MemoryRegionOps vfio_rom_ops = {
--    .read = vfio_rom_read,
--    .write = vfio_rom_write,
--    .endianness = DEVICE_LITTLE_ENDIAN,
--};
--
--static void vfio_pci_size_rom(VFIOPCIDevice *vdev)
--{
--    PCIDevice *pdev = PCI_DEVICE(vdev);
--    VFIODevice *vbasedev = &vdev->vbasedev;
--    uint32_t orig, size = cpu_to_le32((uint32_t)PCI_ROM_ADDRESS_MASK);
--    char *name;
--
--    if (pdev->romfile || !pdev->rom_bar) {
--        /* Since pci handles romfile, just print a message and return */
--        if (vfio_opt_rom_in_denylist(vdev) && pdev->romfile) {
--            warn_report("Device at %s is known to cause system instability"
--                        " issues during option rom execution",
--                        vdev->vbasedev.name);
--            error_printf("Proceeding anyway since user specified romfile\n");
--        }
--        return;
--    }
--
--    /*
--     * Use the same size ROM BAR as the physical device.  The contents
--     * will get filled in later when the guest tries to read it.
--     */
--    if (vfio_pci_config_space_read(vdev, PCI_ROM_ADDRESS, 4, &orig) != 4 ||
--        vfio_pci_config_space_write(vdev, PCI_ROM_ADDRESS, 4, &size) != 4 ||
--        vfio_pci_config_space_read(vdev, PCI_ROM_ADDRESS, 4, &size) != 4 ||
--        vfio_pci_config_space_write(vdev, PCI_ROM_ADDRESS, 4, &orig) != 4) {
--
--        error_report("%s(%s) ROM access failed", __func__, vbasedev->name);
--        return;
--    }
--
--    size = ~(le32_to_cpu(size) & PCI_ROM_ADDRESS_MASK) + 1;
--
--    if (!size) {
--        return;
--    }
--
--    if (vfio_opt_rom_in_denylist(vdev)) {
--        if (pdev->rom_bar > 0) {
--            warn_report("Device at %s is known to cause system instability"
--                        " issues during option rom execution",
--                        vdev->vbasedev.name);
--            error_printf("Proceeding anyway since user specified"
--                         " positive value for rombar\n");
--        } else {
--            warn_report("Rom loading for device at %s has been disabled"
--                        " due to system instability issues",
--                        vdev->vbasedev.name);
--            error_printf("Specify rombar=1 or romfile to force\n");
--            return;
--        }
--    }
--
--    trace_vfio_pci_size_rom(vdev->vbasedev.name, size);
--
--    name = g_strdup_printf("vfio[%s].rom", vdev->vbasedev.name);
--
--    memory_region_init_io(&pdev->rom, OBJECT(vdev),
--                          &vfio_rom_ops, vdev, name, size);
--    g_free(name);
--
--    pci_register_bar(pdev, PCI_ROM_SLOT,
--                     PCI_BASE_ADDRESS_SPACE_MEMORY, &pdev->rom);
--
--    vdev->rom_read_failed = false;
--}
--
- void vfio_vga_write(void *opaque, hwaddr addr,
-                            uint64_t data, unsigned size)
- {
-diff --git a/hw/vfio/meson.build b/hw/vfio/meson.build
-index 0ac1a568e58c..84cec8f077ad 100644
---- a/hw/vfio/meson.build
-+++ b/hw/vfio/meson.build
-@@ -15,6 +15,7 @@ vfio_ss.add(when: 'CONFIG_VFIO_PCI', if_true: files(
-   'pci-caps.c',
-   'pci-irq.c',
-   'pci-quirks.c',
-+  'pci-rom.c',
-   'pci.c',
- ))
- vfio_ss.add(when: 'CONFIG_VFIO_CCW', if_true: files('ccw.c'))
 -- 
-2.56.1
+2.47.3
 
 
