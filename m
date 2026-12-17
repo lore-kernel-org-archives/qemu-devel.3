@@ -1,87 +1,96 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDEB9606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2E02606A321
 	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 05:19:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PUBjCmm3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N22zrLI5
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xe3tB-0007Xy-4b; Thu, 17 Dec 2026 00:18:49 -0500
+	id 1xe3t6-0007U4-6l; Thu, 17 Dec 2026 00:18:44 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from
- <3VWQjawsKCgw4063m71mzpms00sxq.o0y2qy6-pq7qxz0zsz6.03s@flex--souravpanda.bounces.google.com>)
- id 1xe346-0001j9-Fk
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 23:26:02 -0500
-Received: from mail-oi1-x246.google.com ([2607:f8b0:4864:20::246])
+ (Exim 4.90_1) (envelope-from <arisetty@gmail.com>)
+ id 1xe1Ll-0004Ki-P9
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 21:36:09 -0500
+Received: from mail-dy1-x1335.google.com ([2607:f8b0:4864:20::1335])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from
- <3VWQjawsKCgw4063m71mzpms00sxq.o0y2qy6-pq7qxz0zsz6.03s@flex--souravpanda.bounces.google.com>)
- id 1xe343-0001Q1-Nw
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 23:26:01 -0500
-Received: by mail-oi1-x246.google.com with SMTP id
- 5614622812f47-57fbeb95fe9so326527b6e.3
- for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 20:25:58 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <arisetty@gmail.com>)
+ id 1xe1Lj-00050m-GH
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 21:36:09 -0500
+Received: by mail-dy1-x1335.google.com with SMTP id
+ 5a478bee46e88-38a3a7cb097so362508eec.0
+ for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 18:36:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797481558; x=1798086358; darn=nongnu.org;
- h=content-type:cc:to:from:subject:message-id:references:mime-version
- :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=ccTT+8rZ1TVtoMQJQx/PZYrwA0fju1AqhRHxn3aJqzg=;
- b=PUBjCmm3lKO0zTuB7ZqfMMOmV5QSzdyWwKkDX6Fzl6Gtzqvrpat81/UOjLgUKlXTZg
- 5Rpll74jvMzoU1gDvUf31WgQ9dJkGlplAGQ2U38e1IpKzzeG1Y7BFrSr1Psc8RI8lgLO
- IUDfT85fZk1BaJvHwZGOQTfPKQO8y9henavTMHS5xmnszgbkaD4E5mjqQCxFV91HArhj
- rZFJ13em4jYMcqQFsKRRKP6S7tOXofz4/rQxIWM9i8t1tXyabYKxhl058qNKFm0hL19Z
- yOZRBPSNWjTb46YSq4R+KyZCdtDTP7z77cWvBFKCHU3DGcahbJNPQ3/IzwqdGvf9NpRN
- wzoQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797481558; x=1798086358;
- h=content-type:cc:to:from:subject:message-id:references:mime-version
- :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+ d=gmail.com; s=20260707; t=1797474966; x=1798079766; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=ccTT+8rZ1TVtoMQJQx/PZYrwA0fju1AqhRHxn3aJqzg=;
- b=U1jfUeZayOVzkYSY9FRXRdPBOAbbfYAe3am4py8BTHkrAnykabuvLbHL/m3AeianX0
- roZ2UHZXzO2ZrTZ42X5gpw9nGNxCz+F8mmS5CmgjiCUNdLHomeWUnnGAuM2bmLBL5uQO
- KDLUqeSc6hDEtLAUSCMlY+RWVrzz8iIEbwNMD9cnyKNIL48QsC5WEddnPo1Y2UPhCBcJ
- nHgZ3rmdZQrr5JjOcivwgi0Ef2mQoqmOSFgZ7cUtCqRuCVniJYrNGDi9fW+5odLQaf1E
- CutliVZQqv902CmuCVq+qfGc7BXWZFAV7pr0IYMiOn9Id8THp7Vf2RpnsPUfu+Nhi6Ql
- M1sg==
-X-Gm-Message-State: AB4q+uEkGBxeo48m/dEXgF9TIssL65GLyqbX/CKxExJ4kl2Xwchor6AZ
- KZvxY2mbYquWXu9vt6jreG3CNH6PswbexERgXFz/yUXg9qKcJ9LOlYU/ffyZdtBykXn8dWgkQH2
- AM3yhXGKg1V3A7NXkikSvRvRsr7CFukAPCvfEnX6Q1hBEKu/QK3y9pBnKApRHtmlb7Yns3uZyjy
- 6mMV48goFFvFJ+GFSy41mVMRDj8OikV2i0csbdNopaP1gDRd3k3ScTBG5Oa9QzeA==
-X-Received: from ilei15-n2.prod.google.com
- ([2002:a05:6e02:61cf:20b0:555:2a47:99f])
- (user=souravpanda job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:250c:b0:53b:f634:83b2 with SMTP id
- 5614622812f47-5826ba3d71cmr360836b6e.0.1797481557564; 
- Wed, 16 Dec 2026 20:25:57 -0800 (PST)
-Date: Thu, 17 Dec 2026 04:25:52 +0000
-In-Reply-To: <20261217042552.1929711-1-souravpanda@google.com>
-X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261217042552.1929711-1-souravpanda@google.com>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261217042552.1929711-4-souravpanda@google.com>
-Subject: [RFC PATCH 3/3] tests/qtest: add a test for the virtio-pmem discard
- request
-From: Sourav Panda <souravpanda@google.com>
+ bh=GAwn9MqUMC5lVu8N3idaVGltCNcrE7JL9Hvxo4Xo1yY=;
+ b=N22zrLI5IOSEAfNuAKYKat6Tbq1jdKxitw69f0JxNlf0gwRKdAq5kK6dJCisHZh1Ny
+ zVFJ0dkKNlKWVZwUv2M1w/hFPOfKNYcJ++k7bU9gVtJMzJlDJxd8yfp39h2psQdj6nt5
+ 6iMYkItULgFe4KA+eK7dFuavYxXu4h1IvEgqv3gbdct/skJkatz+/47YTHj0LW2G+zgA
+ +Rm8Cu14zuMbzB9EG8dZoDuEfq4MCHWwiw5u/j31Cyz/WXvw6EbiEHVYYrk1KbOwfPvo
+ yJejWTBUNwNGrzTQBpxLWvRWP0BwM85J2vpGtYGVRoYEgleKUytw6HnD8b1Qh7l7oxpU
+ h46A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797474966; x=1798079766;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=GAwn9MqUMC5lVu8N3idaVGltCNcrE7JL9Hvxo4Xo1yY=;
+ b=QpnBOyTu5pwE77RVNLzAhiPAQX7kGSytOauYSXgcm2938U76z+fBw9qZ0JnVWnwzNq
+ ucCVSr1v6+WkBwfm5nR29j9o+RVEcaSvQgM+psWAd0uawC4J9Gjx4rAxNPRVhqWl5vPc
+ OgdDff4o4FOlXirLD71QShj+JNCmp5cj7CXMH40PoELMRMg1Ju0oLYFa7woUII0BWpJ8
+ yc3TzgGMasxUBq2oA+IyEh3WXTdK5lIO3ryPIPIatQwAXqwG157cDhJ0yae9Cc4pHS3K
+ u+Pq2QB/l6b+KsdxUye4sQw3UazTFqkC/Qw9laCdtc3dro+xYGiJzeCiF7zTI8HAgyLo
+ qXsg==
+X-Gm-Message-State: AB4q+uEAdIH2E08iPueLyaz2o0SW+Osu5g/Mn0G4YvxS2peoYYzrXro5
+ JAXx38M1lioZtYF4Rm7lllSQVeR7gS+I1r4pihypw93/SSrhtJ6EXmfbndsdtQ==
+X-Gm-Gg: AZFdTZcgwbEYy+d8jvFJybC9DuNpyS8H/Esh+PN0MmtfMYkRU524qaEbq1qUwbP3tVA
+ x+ABiDCz7PqACciLftK0dHrMoet00y4QchTTSWllHYeM/BSE1K9K2ecCBjiheuXosBshbK5TpcZ
+ 4tgOZCmDKCMQuDQELq37xRDDhleH3a9xTzj9AElgV0xbvGYDFPXWpZHoHymlpc+gCLlxsnmXqHb
+ 9daEBU+xi880U4EbCK1PBhLZvWnd8AbKIzR2IodaIRid0BpYru6H043hE+FC5MG6geDlEFUuYp+
+ 1gjB8ZHFamCtSktuNSzEhDV33qhIsvrBp6Xgm+8hLnrMaHyJqPfz2E3Njcx3sqEhN+k5E6Hbr+6
+ CqaG9OucwUMnK5PLgoi0SiaX32IKMXTRLU76VgNXI5Qk5Bf15JOuMx+3pNseyeLmnnI3rUFi+E9
+ uTIKsveI/cYZErEgI1cF21wErKfZpa7jZGZZ/QSFtyzhk2u9Qq1YX3FEqI3yji6nHergyw4wsTi
+ 8rADF9sEHPRmZLE4RkT3CQZVU3j01Un5kdghn2qkFBOCoIUuYsb4EGSp9qVLsOrX2YcJXt4dTos
+ GkNUHlF2Fg3cUjZKCfDOnPf/PV1mf4zQTqYGjAHCW/62gUF+hmXWYDrEvfhQBLE1AGA0sszd0sz
+ yw5LXN2jQnbTP4QaG
+X-Received: by 2002:a05:7300:cb85:b0:387:4e5c:397d with SMTP id
+ 5a478bee46e88-38a725f6542mr405920eec.11.1797474965641; 
+ Wed, 16 Dec 2026 18:36:05 -0800 (PST)
+Received: from sjc-mpif4.attlocal.net
+ ([2600:1700:38c1:3ae0:7886:a5cb:2b9a:bbe2])
+ by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-38a41a30a7csm15613343eec.17.2026.12.16.18.36.05
+ (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+ Wed, 16 Dec 2026 18:36:05 -0800 (PST)
+From: Chakravarthy Arisetty <arisetty@gmail.com>
+X-Google-Original-From: Chakravarthy Arisetty <carisett@akamai.com>
 To: qemu-devel@nongnu.org
-Cc: mst@redhat.com, pankaj.gupta.linux@gmail.com, david@kernel.org, 
- cohuck@redhat.com, pbonzini@redhat.com, pierrick.bouvier@oss.qualcomm.com, 
- souravpanda@google.com
-Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::246;
- envelope-from=3VWQjawsKCgw4063m71mzpms00sxq.o0y2qy6-pq7qxz0zsz6.03s@flex--souravpanda.bounces.google.com;
- helo=mail-oi1-x246.google.com
-X-Spam_score_int: -95
-X-Spam_score: -9.6
-X-Spam_bar: ---------
-X-Spam_report: (-9.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_MED=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- USER_IN_DEF_DKIM_WL=-7.5 autolearn=ham autolearn_force=no
+Cc: stefanb@linux.vnet.ibm.com, armbru@redhat.com, eblake@redhat.com,
+ Chakravarthy Arisetty <carisett@akamai.com>
+Subject: [PATCH 1/2] backends/tpm: add PTM_PING health check over swtpm
+ control channel
+Date: Wed, 16 Dec 2026 18:36:00 -0800
+Message-ID: <20261217023601.32726-2-carisett@akamai.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261217023601.32726-1-carisett@akamai.com>
+References: <20261217023601.32726-1-carisett@akamai.com>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1335;
+ envelope-from=arisetty@gmail.com; helo=mail-dy1-x1335.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-Mailman-Approved-At: Thu, 17 Dec 2026 00:18:41 -0500
 X-BeenThere: qemu-devel@nongnu.org
@@ -94,479 +103,343 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Drive a virtio-pmem-pci device over its virtqueue and check feature
-negotiation and the config fields, that a discard zeroes exactly the
-requested ranges and leaves a hole in the backing file, that malformed
-requests are failed without releasing anything, the discard-granularity
-property, and the memdevs that discard=on refuses.
+Add CMD_PING (0x14) / PTM_PING support to the TPM emulator backend along
+with a periodic health-check timer and a generic tpm_backend_ping()
+interface to detect hung or unresponsive swtpm processes.
 
-AI-used-for: tests
-Signed-off-by: Sourav Panda <souravpanda@google.com>
+Track timed-out pings and drain any delayed response bytes before
+issuing subsequent control commands (such as CMD_SET_LOCALITY or
+CMD_CANCEL_TPM_CMD) so the control channel stays synchronized when swtpm
+resumes.
+
+AI-used-for: code
+Signed-off-by: Chakravarthy Arisetty <carisett@akamai.com>
 ---
- tests/qtest/meson.build        |   3 +
- tests/qtest/virtio-pmem-test.c | 430 +++++++++++++++++++++++++++++++++
- 2 files changed, 433 insertions(+)
- create mode 100644 tests/qtest/virtio-pmem-test.c
+ backends/tpm/tpm_backend.c   |  12 +++
+ backends/tpm/tpm_emulator.c  | 179 +++++++++++++++++++++++++++++++++++
+ backends/tpm/tpm_ioctl.h     |   2 +
+ include/system/tpm_backend.h |   4 +
+ 4 files changed, 197 insertions(+)
 
-diff --git a/tests/qtest/meson.build b/tests/qtest/meson.build
-index 6e2938d..40033dd 100644
---- a/tests/qtest/meson.build
-+++ b/tests/qtest/meson.build
-@@ -101,6 +101,9 @@ qtests_i386 = \
-   (config_all_devices.has_key('CONFIG_LSI_SCSI_PCI') ? ['fuzz-lsi53c895a-test'] : []) +     \
-   (config_all_devices.has_key('CONFIG_VIRTIO_SCSI') ? ['fuzz-virtio-scsi-test'] : []) +     \
-   (config_all_devices.has_key('CONFIG_VIRTIO_BALLOON') ? ['virtio-balloon-test'] : []) + \
-+  (host_os == 'linux' and                                                                  \
-+   config_all_devices.has_key('CONFIG_VIRTIO_PMEM') and                                    \
-+   config_all_devices.has_key('CONFIG_Q35') ? ['virtio-pmem-test'] : []) +                 \
-   (config_all_devices.has_key('CONFIG_Q35') ? ['q35-test'] : []) +                          \
-   (config_all_devices.has_key('CONFIG_SB16') ? ['fuzz-sb16-test'] : []) +                   \
-   (config_all_devices.has_key('CONFIG_SDHCI_PCI') ? ['fuzz-sdcard-test'] : []) +            \
-diff --git a/tests/qtest/virtio-pmem-test.c b/tests/qtest/virtio-pmem-test.c
-new file mode 100644
-index 0000000..6a45f57
---- /dev/null
-+++ b/tests/qtest/virtio-pmem-test.c
-@@ -0,0 +1,430 @@
-+/*
-+ * QTest test cases for the virtio-pmem discard request
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+
-+#include "qemu/osdep.h"
-+#include "libqtest.h"
-+#include "qemu/bswap.h"
-+#include "qemu/units.h"
-+#include "qemu/mmap-alloc.h"
-+#include "qobject/qdict.h"
-+#include "libqos/pci.h"
-+#include "libqos/pci-pc.h"
-+#include "libqos/malloc-pc.h"
-+#include "libqos/virtio-pci.h"
-+#include "standard-headers/linux/virtio_config.h"
-+#include "standard-headers/linux/virtio_ring.h"
-+#include "standard-headers/linux/virtio_pmem.h"
-+
-+#define PMEM_SIZE       (16 * MiB)
-+#define PMEM_SLOT       4
-+#define TIMEOUT_US      (30 * 1000 * 1000)
-+#define MAX_EXTENTS     64
-+
-+#define CFG_START       offsetof(struct virtio_pmem_config, start)
-+#define CFG_GRANULARITY offsetof(struct virtio_pmem_config, discard_granularity)
-+#define CFG_MAX_EXTENTS offsetof(struct virtio_pmem_config, max_discard_extents)
-+
-+typedef struct {
-+    QTestState *qts;
-+    QGuestAllocator alloc;
-+    QPCIBus *bus;
-+    QVirtioPCIDevice *dev;
-+    QVirtQueue *vq;
-+    uint64_t features;
-+    uint64_t start;     /* guest physical address of the region */
-+    char *path;         /* backing file */
-+    int fd;
-+    uint64_t page;      /* page size of the backing file */
-+} PmemTest;
-+
-+static void pmem_start(PmemTest *t, const char *dev_opts, const char *opts,
-+                       bool accept_discard)
+diff --git a/backends/tpm/tpm_backend.c b/backends/tpm/tpm_backend.c
+index 8cf80043ac..16ade86e8a 100644
+--- a/backends/tpm/tpm_backend.c
++++ b/backends/tpm/tpm_backend.c
+@@ -174,6 +174,18 @@ TPMInfo *tpm_backend_query_tpm(TPMBackend *s)
+     return info;
+ }
+ 
++int tpm_backend_ping(TPMBackend *tb, int timeout_ms, Error **errp)
 +{
-+    QPCIAddress addr = { .devfn = QPCI_DEVFN(PMEM_SLOT, 0) };
-+    uint64_t features;
++    TPMBackendClass *k = TPM_BACKEND_GET_CLASS(tb);
 +
-+    t->fd = g_file_open_tmp("qtest-virtio-pmem-XXXXXX", &t->path, NULL);
-+    g_assert_cmpint(t->fd, >=, 0);
-+    g_assert_cmpint(ftruncate(t->fd, PMEM_SIZE), ==, 0);
-+    t->page = qemu_fd_getpagesize(t->fd);
-+
-+    t->qts = qtest_initf("-M q35 -m 256M,slots=2,maxmem=1G -nodefaults "
-+                         "-object memory-backend-file,id=mem0,share=on,"
-+                         "mem-path=%s,size=%" PRIu64 " "
-+                         "-device virtio-pmem-pci,memdev=mem0,addr=%d%s %s",
-+                         t->path, (uint64_t)PMEM_SIZE, PMEM_SLOT, dev_opts,
-+                         opts);
-+    pc_alloc_init(&t->alloc, t->qts, 0);
-+    t->bus = qpci_new_pc(t->qts, &t->alloc);
-+    t->dev = virtio_pci_new(t->bus, &addr);
-+    g_assert_nonnull(t->dev);
-+    qvirtio_pci_device_enable(t->dev);
-+    qvirtio_start_device(&t->dev->vdev);
-+
-+    t->features = qvirtio_get_features(&t->dev->vdev);
-+    features = t->features & ~(QVIRTIO_F_BAD_FEATURE |
-+                               (1ull << VIRTIO_RING_F_INDIRECT_DESC) |
-+                               (1ull << VIRTIO_RING_F_EVENT_IDX));
-+    if (!accept_discard) {
-+        features &= ~(1ull << VIRTIO_PMEM_F_DISCARD);
++    if (!k->ping) {
++        error_setg(errp, "TPM backend '%s' does not support health ping",
++                   tb->id);
++        return -1;
 +    }
-+    qvirtio_set_features(&t->dev->vdev, features);
-+    t->vq = qvirtqueue_setup(&t->dev->vdev, &t->alloc, 0);
-+    qvirtio_set_driver_ok(&t->dev->vdev);
-+    t->start = qvirtio_config_readq(&t->dev->vdev, CFG_START);
++    return k->ping(tb, timeout_ms, errp);
 +}
 +
-+static void pmem_stop(PmemTest *t)
+ static void tpm_backend_instance_finalize(Object *obj)
+ {
+     TPMBackend *s = TPM_BACKEND(obj);
+diff --git a/backends/tpm/tpm_emulator.c b/backends/tpm/tpm_emulator.c
+index 0c9e32f36a..6c7cbd519b 100644
+--- a/backends/tpm/tpm_emulator.c
++++ b/backends/tpm/tpm_emulator.c
+@@ -45,12 +45,17 @@
+ #include "chardev/char-fe.h"
+ #include "trace.h"
+ #include "qom/object.h"
++#include <poll.h>
++#include "chardev/char-socket.h"
+ 
+ #define TYPE_TPM_EMULATOR "tpm-emulator"
+ OBJECT_DECLARE_SIMPLE_TYPE(TPMEmulator, TPM_EMULATOR)
+ 
+ #define TPM_EMULATOR_IMPLEMENTS_ALL_CAPS(S, cap) (((S)->caps & (cap)) == (cap))
+ 
++#define TPM_EMULATOR_PING_INTERVAL_MS 5000
++#define TPM_EMULATOR_PING_TIMEOUT_MS  1000
++
+ /* data structures */
+ 
+ /* blobs from the TPM; part of VM state when migrating */
+@@ -85,6 +90,11 @@ struct TPMEmulator {
+ 
+     bool relock_storage;
+     VMChangeStateEntry *vmstate;
++
++    QEMUTimer *ping_timer;
++    bool ping_timer_enabled;
++
++    bool pending_stale_ping;
+ };
+ 
+ struct tpm_error {
+@@ -122,6 +132,39 @@ static const char *tpm_emulator_strerror(uint32_t tpm_result)
+     return "";
+ }
+ 
++static void tpm_emulator_drain_stale_ping(TPMEmulator *tpm_emu)
 +{
-+    qvirtqueue_cleanup(t->dev->vdev.bus, t->vq, &t->alloc);
-+    qos_object_destroy((QOSGraphObject *)t->dev);
-+    qpci_free_pc(t->bus);
-+    alloc_destroy(&t->alloc);
-+    qtest_quit(t->qts);
-+    close(t->fd);
-+    unlink(t->path);
-+    g_free(t->path);
-+}
++    SocketChardev *s;
++    QIOChannelSocket *sioc;
++    struct pollfd drain_pfd;
 +
-+/* Send one request and return the status the device wrote. */
-+static uint32_t pmem_request(PmemTest *t, const void *req, size_t len)
-+{
-+    uint64_t addr = guest_alloc(&t->alloc, len + sizeof(uint32_t));
-+    uint32_t head, status;
-+
-+    qtest_memwrite(t->qts, addr, req, len);
-+    qtest_writel(t->qts, addr + len, 0xdeadbeef);
-+    head = qvirtqueue_add(t->qts, t->vq, addr, len, false, true);
-+    qvirtqueue_add(t->qts, t->vq, addr + len, sizeof(uint32_t), true, false);
-+    qvirtqueue_kick(t->qts, &t->dev->vdev, t->vq, head);
-+    qvirtio_wait_used_elem(t->qts, &t->dev->vdev, t->vq, head, NULL,
-+                           TIMEOUT_US);
-+    status = qtest_readl(t->qts, addr + len);
-+    guest_free(&t->alloc, addr);
-+    return status;
-+}
-+
-+typedef struct {
-+    uint64_t offset;
-+    uint64_t len;
-+} Extent;
-+
-+/*
-+ * Send a discard request with @count in the header and @nr extents in the
-+ * buffer; the two differ only in tests of malformed requests.
-+ */
-+static uint32_t pmem_discard_raw(PmemTest *t, uint16_t flags, uint16_t count,
-+                                 const Extent *extents, unsigned int nr)
-+{
-+    size_t len = sizeof(struct virtio_pmem_discard_req) +
-+                 nr * sizeof(struct virtio_pmem_discard_extent);
-+    g_autofree struct virtio_pmem_discard_req *req = g_malloc0(len);
-+    unsigned int i;
-+
-+    req->type = cpu_to_le32(VIRTIO_PMEM_REQ_TYPE_DISCARD);
-+    req->flags = cpu_to_le16(flags);
-+    req->count = cpu_to_le16(count);
-+    for (i = 0; i < nr; i++) {
-+        req->extents[i].offset = cpu_to_le64(extents[i].offset);
-+        req->extents[i].len = cpu_to_le64(extents[i].len);
++    if (!tpm_emu->pending_stale_ping || !tpm_emu->ctrl_chr.chr) {
++        return;
 +    }
-+    return pmem_request(t, req, len);
-+}
 +
-+static uint32_t pmem_discard(PmemTest *t, uint64_t offset, uint64_t len)
-+{
-+    Extent e = { offset, len };
++    s = (SocketChardev *)object_dynamic_cast(
++        OBJECT(tpm_emu->ctrl_chr.chr), TYPE_CHARDEV_SOCKET);
++    if (!s || !s->ioc) {
++        return;
++    }
 +
-+    return pmem_discard_raw(t, 0, 1, &e, 1);
-+}
++    sioc = QIO_CHANNEL_SOCKET(s->ioc);
++    if (!sioc || sioc->fd < 0) {
++        return;
++    }
 +
-+static void pmem_fill(PmemTest *t, uint64_t offset, uint64_t len, uint8_t v)
-+{
-+    qtest_memset(t->qts, t->start + offset, v, len);
-+}
-+
-+static bool pmem_is(QTestState *qts, uint64_t addr, uint64_t len, uint8_t v)
-+{
-+    g_autofree uint8_t *buf = g_malloc(len);
-+    uint64_t i;
-+
-+    qtest_memread(qts, addr, buf, len);
-+    for (i = 0; i < len; i++) {
-+        if (buf[i] != v) {
-+            return false;
++    drain_pfd.fd = sioc->fd;
++    drain_pfd.events = POLLIN;
++    if (poll(&drain_pfd, 1, 0) > 0 && (drain_pfd.revents & POLLIN)) {
++        ptm_res stale_res;
++        if (qemu_chr_fe_read_all(&tpm_emu->ctrl_chr,
++                                 (uint8_t *)&stale_res,
++                                 sizeof(stale_res)) == sizeof(stale_res)) {
++            tpm_emu->pending_stale_ping = false;
 +        }
 +    }
-+    return true;
 +}
 +
-+/* hugetlbfs cannot seek for data; its block count is exact instead. */
-+static bool file_is_hugetlb(PmemTest *t)
+ static int tpm_emulator_ctrlcmd(TPMEmulator *tpm, unsigned long cmd, void *msg,
+                                 size_t msg_len_in, size_t msg_len_out_err,
+                                 size_t msg_len_out_total)
+@@ -133,6 +176,7 @@ static int tpm_emulator_ctrlcmd(TPMEmulator *tpm, unsigned long cmd, void *msg,
+ 
+     WITH_QEMU_LOCK_GUARD(&tpm->mutex) {
+         g_autofree uint8_t *buf = g_malloc(n);
++        tpm_emulator_drain_stale_ping(tpm);
+ 
+         memcpy(buf, &cmd_no, sizeof(cmd_no));
+         memcpy(buf + sizeof(cmd_no), msg, msg_len_in);
+@@ -264,6 +308,136 @@ static int tpm_emulator_set_locality(TPMEmulator *tpm_emu, uint8_t locty_number,
+     return 0;
+ }
+ 
++static int tpm_emulator_ping(TPMBackend *tb, int timeout_ms, Error **errp);
++
++static void tpm_emulator_ping_timer_cb(void *opaque)
 +{
-+    return t->page > qemu_real_host_page_size();
-+}
++    TPMEmulator *tpm_emu = TPM_EMULATOR(opaque);
++    TPMBackend *tb = TPM_BACKEND(tpm_emu);
++    Error *local_err = NULL;
 +
-+static uint64_t file_allocated(PmemTest *t)
-+{
-+    struct stat st;
-+
-+    g_assert_cmpint(fstat(t->fd, &st), ==, 0);
-+    return st.st_blocks * 512ull;
-+}
-+
-+static bool file_has_data(PmemTest *t, uint64_t offset)
-+{
-+    return file_is_hugetlb(t) || lseek(t->fd, offset, SEEK_DATA) == offset;
-+}
-+
-+static bool file_is_hole(PmemTest *t, uint64_t offset, uint64_t len)
-+{
-+    off_t data;
-+
-+    if (file_is_hugetlb(t)) {
-+        return true;
++    if (!tpm_emu->ping_timer_enabled) {
++        return;
 +    }
-+    data = lseek(t->fd, offset, SEEK_DATA);
-+    return data < 0 ? errno == ENXIO : data >= offset + len;
-+}
 +
-+static void test_feature_off(void)
-+{
-+    PmemTest t;
-+    struct virtio_pmem_req flush = {
-+        .type = cpu_to_le32(VIRTIO_PMEM_REQ_TYPE_FLUSH),
-+    };
-+
-+    pmem_start(&t, "", "", true);
-+    g_assert_false(t.features & (1ull << VIRTIO_PMEM_F_DISCARD));
-+    g_assert_cmpuint(pmem_request(&t, &flush, sizeof(flush)), ==,
-+                     VIRTIO_PMEM_RESP_TYPE_OK);
-+
-+    /* A discard is refused and releases nothing. */
-+    pmem_fill(&t, 0, t.page, 0xa5);
-+    g_assert_cmpuint(pmem_discard(&t, 0, t.page), ==,
-+                     VIRTIO_PMEM_RESP_TYPE_ENOTSUP);
-+    g_assert_true(pmem_is(t.qts, t.start, t.page, 0xa5));
-+    pmem_stop(&t);
-+}
-+
-+static void test_not_negotiated(void)
-+{
-+    PmemTest t;
-+    uint64_t g;
-+
-+    pmem_start(&t, ",discard=on", "", false);
-+    g = t.page;
-+    g_assert_true(t.features & (1ull << VIRTIO_PMEM_F_DISCARD));
-+    pmem_fill(&t, 0, g, 0xa5);
-+    g_assert_cmpuint(pmem_discard(&t, 0, g), ==,
-+                     VIRTIO_PMEM_RESP_TYPE_ENOTSUP);
-+    g_assert_true(pmem_is(t.qts, t.start, g, 0xa5));
-+    g_assert_true(file_has_data(&t, 0));
-+    pmem_stop(&t);
-+}
-+
-+static void test_discard(void)
-+{
-+    PmemTest t;
-+    Extent two[2];
-+    struct virtio_pmem_req flush = {
-+        .type = cpu_to_le32(VIRTIO_PMEM_REQ_TYPE_FLUSH),
-+    };
-+    uint64_t g, allocated;
-+
-+    pmem_start(&t, ",discard=on", "", true);
-+    g_assert_true(t.features & (1ull << VIRTIO_PMEM_F_DISCARD));
-+    g = qvirtio_config_readq(&t.dev->vdev, CFG_GRANULARITY);
-+    g_assert_cmpuint(g, ==, t.page);
-+    g_assert_cmpuint(qvirtio_config_readl(&t.dev->vdev, CFG_MAX_EXTENTS), ==,
-+                     MAX_EXTENTS);
-+
-+    /* One extent: exactly that range is released and reads as zeroes. */
-+    pmem_fill(&t, 0, 6 * g, 0xa5);
-+    g_assert_true(file_has_data(&t, g));
-+    allocated = file_allocated(&t);
-+    g_assert_cmpuint(pmem_discard(&t, g, g), ==, VIRTIO_PMEM_RESP_TYPE_OK);
-+    /* Look at the file first: reading a hole can allocate it again. */
-+    g_assert_true(file_is_hole(&t, g, g));
-+    if (file_is_hugetlb(&t)) {
-+        g_assert_cmpuint(file_allocated(&t), ==, allocated - g);
++    if (tpm_emulator_ping(tb, TPM_EMULATOR_PING_TIMEOUT_MS, &local_err) < 0) {
++        error_report_err(local_err);
 +    }
-+    g_assert_true(file_has_data(&t, 0));
-+    g_assert_true(file_has_data(&t, 2 * g));
-+    g_assert_true(pmem_is(t.qts, t.start, g, 0xa5));
-+    g_assert_true(pmem_is(t.qts, t.start + g, g, 0));
-+    g_assert_true(pmem_is(t.qts, t.start + 2 * g, 4 * g, 0xa5));
 +
-+    /* The range can be written again. */
-+    pmem_fill(&t, g, g, 0x3c);
-+    g_assert_true(pmem_is(t.qts, t.start + g, g, 0x3c));
-+    g_assert_true(file_has_data(&t, g));
-+
-+    /* Several extents in one request. */
-+    two[0] = (Extent){ 3 * g, g };
-+    two[1] = (Extent){ 5 * g, g };
-+    g_assert_cmpuint(pmem_discard_raw(&t, 0, 2, two, 2), ==,
-+                     VIRTIO_PMEM_RESP_TYPE_OK);
-+    g_assert_true(pmem_is(t.qts, t.start + 3 * g, g, 0));
-+    g_assert_true(pmem_is(t.qts, t.start + 4 * g, g, 0xa5));
-+    g_assert_true(pmem_is(t.qts, t.start + 5 * g, g, 0));
-+
-+    /* The last unit of the region, and a flush afterwards. */
-+    pmem_fill(&t, PMEM_SIZE - g, g, 0xa5);
-+    g_assert_cmpuint(pmem_discard(&t, PMEM_SIZE - g, g), ==,
-+                     VIRTIO_PMEM_RESP_TYPE_OK);
-+    g_assert_true(pmem_is(t.qts, t.start + PMEM_SIZE - g, g, 0));
-+    g_assert_cmpuint(pmem_request(&t, &flush, sizeof(flush)), ==,
-+                     VIRTIO_PMEM_RESP_TYPE_OK);
-+    pmem_stop(&t);
-+}
-+
-+static void test_invalid(void)
-+{
-+    PmemTest t;
-+    Extent many[MAX_EXTENTS + 1];
-+    Extent two[2];
-+    Extent e;
-+    uint32_t type = cpu_to_le32(VIRTIO_PMEM_REQ_TYPE_DISCARD);
-+    uint64_t g;
-+    int i;
-+
-+    pmem_start(&t, ",discard=on", "", true);
-+    g = qvirtio_config_readq(&t.dev->vdev, CFG_GRANULARITY);
-+    pmem_fill(&t, 0, 4 * g, 0xa5);
-+    e = (Extent){ 0, g };
-+
-+    /* reserved flags */
-+    g_assert_cmpuint(pmem_discard_raw(&t, 1, 1, &e, 1), ==,
-+                     VIRTIO_PMEM_RESP_TYPE_EINVAL);
-+    /* no extents, and more than the device accepts */
-+    g_assert_cmpuint(pmem_discard_raw(&t, 0, 0, &e, 1), ==,
-+                     VIRTIO_PMEM_RESP_TYPE_EINVAL);
-+    for (i = 0; i <= MAX_EXTENTS; i++) {
-+        many[i] = (Extent){ 0, g };
++    if (tpm_emu->ping_timer && tpm_emu->ping_timer_enabled) {
++        timer_mod(tpm_emu->ping_timer,
++                  qemu_clock_get_ms(QEMU_CLOCK_VIRTUAL) +
++                  TPM_EMULATOR_PING_INTERVAL_MS);
 +    }
-+    g_assert_cmpuint(pmem_discard_raw(&t, 0, MAX_EXTENTS + 1, many,
-+                                      MAX_EXTENTS + 1), ==,
-+                     VIRTIO_PMEM_RESP_TYPE_EINVAL);
-+    /* fewer extents than the header says, and only the request type */
-+    g_assert_cmpuint(pmem_discard_raw(&t, 0, 2, &e, 1), ==,
-+                     VIRTIO_PMEM_RESP_TYPE_EINVAL);
-+    g_assert_cmpuint(pmem_request(&t, &type, sizeof(type)), ==,
-+                     VIRTIO_PMEM_RESP_TYPE_EINVAL);
-+    /* empty, misaligned and out of range extents */
-+    g_assert_cmpuint(pmem_discard(&t, 0, 0), ==, VIRTIO_PMEM_RESP_TYPE_EINVAL);
-+    g_assert_cmpuint(pmem_discard(&t, g / 2, g), ==,
-+                     VIRTIO_PMEM_RESP_TYPE_EINVAL);
-+    g_assert_cmpuint(pmem_discard(&t, 0, g / 2), ==,
-+                     VIRTIO_PMEM_RESP_TYPE_EINVAL);
-+    g_assert_cmpuint(pmem_discard(&t, PMEM_SIZE, g), ==,
-+                     VIRTIO_PMEM_RESP_TYPE_EINVAL);
-+    g_assert_cmpuint(pmem_discard(&t, PMEM_SIZE - g, 2 * g), ==,
-+                     VIRTIO_PMEM_RESP_TYPE_EINVAL);
-+    g_assert_cmpuint(pmem_discard(&t, g, -g), ==,
-+                     VIRTIO_PMEM_RESP_TYPE_EINVAL);
-+    /* A bad extent after a good one: the good one is not released. */
-+    two[0] = (Extent){ 0, g };
-+    two[1] = (Extent){ g, g / 2 };
-+    g_assert_cmpuint(pmem_discard_raw(&t, 0, 2, two, 2), ==,
-+                     VIRTIO_PMEM_RESP_TYPE_EINVAL);
-+
-+    g_assert_true(pmem_is(t.qts, t.start, 4 * g, 0xa5));
-+    g_assert_true(file_has_data(&t, 0));
-+    pmem_stop(&t);
 +}
 +
-+static void test_granularity(void)
++static void tpm_emulator_ping_timer_start(TPMEmulator *tpm_emu)
 +{
-+    PmemTest t;
-+    uint64_t g;
-+
-+    pmem_start(&t, ",discard=on,discard-granularity=4M", "", true);
-+    g = qvirtio_config_readq(&t.dev->vdev, CFG_GRANULARITY);
-+    g_assert_cmpuint(g, ==, 4 * MiB);
-+    pmem_fill(&t, 0, 2 * g, 0xa5);
-+    /* A multiple of the page size of the file is not enough. */
-+    g_assert_cmpuint(pmem_discard(&t, 0, t.page), ==,
-+                     VIRTIO_PMEM_RESP_TYPE_EINVAL);
-+    g_assert_cmpuint(pmem_discard(&t, g, g), ==, VIRTIO_PMEM_RESP_TYPE_OK);
-+    g_assert_true(pmem_is(t.qts, t.start, g, 0xa5));
-+    g_assert_true(pmem_is(t.qts, t.start + g, g, 0));
-+    pmem_stop(&t);
++    if (!tpm_emu->ping_timer) {
++        tpm_emu->ping_timer = timer_new_ms(QEMU_CLOCK_VIRTUAL,
++                                           tpm_emulator_ping_timer_cb,
++                                           tpm_emu);
++    }
++    tpm_emu->ping_timer_enabled = true;
++    timer_mod(tpm_emu->ping_timer,
++              qemu_clock_get_ms(QEMU_CLOCK_VIRTUAL) +
++              TPM_EMULATOR_PING_INTERVAL_MS);
 +}
 +
-+static void realize_fails(const char *args, const char *msg)
++static void tpm_emulator_ping_timer_stop(TPMEmulator *tpm_emu)
 +{
-+    /* The device is hotplugged so that a failure is a QMP error. */
-+    g_autofree char *cmd = g_strdup_printf("-M pc -m 256M,slots=2,maxmem=1G "
-+                                           "-nodefaults -S %s", args);
-+    QTestState *qts = qtest_init(cmd);
-+    QDict *rsp;
-+
-+    rsp = qtest_qmp(qts, "{ 'execute': 'device_add', 'arguments': {"
-+                    " 'driver': 'virtio-pmem-pci', 'memdev': 'mem0',"
-+                    " 'discard': true } }");
-+    g_assert_true(qdict_haskey(rsp, "error"));
-+    g_assert_nonnull(strstr(qdict_get_str(qdict_get_qdict(rsp, "error"),
-+                                          "desc"), msg));
-+    qobject_unref(rsp);
-+    qtest_quit(qts);
++    tpm_emu->ping_timer_enabled = false;
++    if (tpm_emu->ping_timer) {
++        timer_del(tpm_emu->ping_timer);
++    }
 +}
 +
-+static void hotplug_works(const char *args)
++static int tpm_emulator_ping(TPMBackend *tb, int timeout_ms, Error **errp)
 +{
-+    g_autofree char *cmd = g_strdup_printf("-M pc -m 256M,slots=2,maxmem=1G "
-+                                           "-nodefaults -S %s", args);
-+    QTestState *qts = qtest_init(cmd);
++    TPMEmulator *tpm_emu = TPM_EMULATOR(tb);
++    uint32_t cmd = cpu_to_be32(CMD_PING);
++    ptm_res res = 0;
++    struct pollfd pfd;
++    int fd, ret;
 +
-+    qtest_qmp_assert_success(qts, "{ 'execute': 'device_add', 'arguments': {"
-+                             " 'driver': 'virtio-pmem-pci', 'memdev': 'mem0',"
-+                             " 'id': 'pmem0', 'discard': true } }");
-+    qtest_quit(qts);
++    if (!tpm_emu->ctrl_chr.chr) {
++        error_setg(errp, "swtpm control chardev is not initialized");
++        return -1;
++    }
++
++    /* Serialize with PTM_SET_LOCALITY / PTM_CANCEL_TPM_CMD on ctrl_chr */
++    QEMU_LOCK_GUARD(&tpm_emu->mutex);
++
++    SocketChardev *s = (SocketChardev *)object_dynamic_cast(
++        OBJECT(tpm_emu->ctrl_chr.chr), TYPE_CHARDEV_SOCKET);
++    if (!s || !s->ioc) {
++        error_setg(errp, "tpm-emulator: control chardev is not a socket");
++        return -1;
++    }
++
++    QIOChannelSocket *sioc = QIO_CHANNEL_SOCKET(s->ioc);
++    if (!sioc || sioc->fd < 0) {
++        error_setg(errp, "tpm-emulator: control socket is disconnected");
++        return -1;
++    }
++    fd = sioc->fd;
++
++    tpm_emulator_drain_stale_ping(tpm_emu);
++
++    if (qemu_chr_fe_write_all(&tpm_emu->ctrl_chr,
++                              (uint8_t *)&cmd, sizeof(cmd)) != sizeof(cmd)) {
++        error_setg(errp, "Failed to write PTM_PING to swtpm: %s",
++                   strerror(errno));
++        return -1;
++    }
++
++    memset(&pfd, 0, sizeof(pfd));
++    pfd.fd = fd;
++    pfd.events = POLLIN;
++
++    do {
++        ret = poll(&pfd, 1, timeout_ms);
++    } while (ret < 0 && errno == EINTR);
++
++    if (ret == 0) {
++        tpm_emu->pending_stale_ping = true;
++        error_setg(errp, "PTM_PING timed out after %d ms (swtpm hung)",
++                   timeout_ms);
++        return -1;
++    }
++    if (ret < 0) {
++        error_setg(errp, "tpm-emulator: CMD_PING poll failed: %s",
++                   strerror(errno));
++        return -1;
++    }
++    if (pfd.revents & (POLLERR | POLLNVAL)) {
++        error_setg(errp, "tpm-emulator: CMD_PING socket error (revents=0x%x)",
++                   pfd.revents);
++        return -1;
++    }
++    if (!(pfd.revents & POLLIN)) {
++        error_setg(errp, "tpm-emulator: CMD_PING unexpected revents=0x%x",
++                   pfd.revents);
++        return -1;
++    }
++
++    if (qemu_chr_fe_read_all(&tpm_emu->ctrl_chr,
++                             (uint8_t *)&res, sizeof(res)) != sizeof(res)) {
++        error_setg(errp, "tpm-emulator: failed to read CMD_PING response");
++        return -1;
++    }
++
++    tpm_emu->pending_stale_ping = false;
++
++    if (be32_to_cpu(res) != 0) {
++        error_setg(errp, "swtpm returned error for PTM_PING: 0x%x",
++                   be32_to_cpu(res));
++        return -1;
++    }
++
++    return 0;
 +}
 +
-+static void test_realize(void)
-+{
-+    g_autofree char *path = NULL;
-+    g_autofree char *priv = NULL;
-+    g_autofree char *ro = NULL;
-+    g_autofree char *shared = NULL;
-+    int fd = g_file_open_tmp("qtest-virtio-pmem-XXXXXX", &path, NULL);
+ static void tpm_emulator_handle_request(TPMBackend *tb, TPMBackendCmd *cmd,
+                                         Error **errp)
+ {
+@@ -709,6 +883,7 @@ static int tpm_emulator_handle_device_opts(TPMEmulator *tpm_emu, QemuOpts *opts)
+         goto err;
+     }
+ 
++    tpm_emulator_ping_timer_start(tpm_emu);
+     return tpm_emulator_block_migration(tpm_emu);
+ 
+ err:
+@@ -1072,6 +1247,9 @@ static void tpm_emulator_inst_finalize(Object *obj)
+     TPMEmulator *tpm_emu = TPM_EMULATOR(obj);
+     TPMBlobBuffers *state_blobs = &tpm_emu->state_blobs;
+ 
++    tpm_emulator_ping_timer_stop(tpm_emu);
++    g_clear_pointer(&tpm_emu->ping_timer, timer_free);
 +
-+    g_assert_cmpint(fd, >=, 0);
-+    g_assert_cmpint(ftruncate(fd, PMEM_SIZE), ==, 0);
-+    priv = g_strdup_printf("-object memory-backend-file,id=mem0,share=off,"
-+                           "mem-path=%s,size=%" PRIu64, path,
-+                           (uint64_t)PMEM_SIZE);
-+    ro = g_strdup_printf("-object memory-backend-file,id=mem0,share=on,"
-+                         "readonly=on,mem-path=%s,size=%" PRIu64, path,
-+                         (uint64_t)PMEM_SIZE);
+     tpm_emulator_shutdown(tpm_emu);
+ 
+     object_unref(OBJECT(tpm_emu->data_ioc));
+@@ -1107,6 +1285,7 @@ static void tpm_emulator_class_init(ObjectClass *klass, const void *data)
+     tbc->get_tpm_version = tpm_emulator_get_tpm_version;
+     tbc->get_buffer_size = tpm_emulator_get_buffer_size;
+     tbc->get_tpm_options = tpm_emulator_get_tpm_options;
++    tbc->ping = tpm_emulator_ping;
+ 
+     tbc->handle_request = tpm_emulator_handle_request;
+ }
+diff --git a/backends/tpm/tpm_ioctl.h b/backends/tpm/tpm_ioctl.h
+index e466311455..f8b45af17b 100644
+--- a/backends/tpm/tpm_ioctl.h
++++ b/backends/tpm/tpm_ioctl.h
+@@ -306,6 +306,7 @@ enum {
+     PTM_SET_BUFFERSIZE     = _IOWR('P', 16, ptm_setbuffersize),
+     PTM_GET_INFO           = _IOWR('P', 17, ptm_getinfo),
+     PTM_LOCK_STORAGE       = _IOWR('P', 18, ptm_lockstorage),
++    PTM_PING               = _IOR('P', 0x14, ptm_res),
+ };
+ #endif
+ 
+@@ -339,6 +340,7 @@ enum {
+     CMD_SET_BUFFERSIZE,       /* 0x11 */
+     CMD_GET_INFO,             /* 0x12 */
+     CMD_LOCK_STORAGE,         /* 0x13 */
++    CMD_PING,                 /* 0x14 */
+ };
+ 
+ #endif /* _TPM_IOCTL_H_ */
+diff --git a/include/system/tpm_backend.h b/include/system/tpm_backend.h
+index 01b11f629c..3683d462d8 100644
+--- a/include/system/tpm_backend.h
++++ b/include/system/tpm_backend.h
+@@ -80,6 +80,8 @@ struct TPMBackendClass {
+     TpmTypeOptions *(*get_tpm_options)(TPMBackend *t);
+ 
+     void (*handle_request)(TPMBackend *s, TPMBackendCmd *cmd, Error **errp);
 +
-+    shared = g_strdup_printf("-object memory-backend-file,id=mem0,share=on,"
-+                             "mem-path=%s,size=%" PRIu64, path,
-+                             (uint64_t)PMEM_SIZE);
++    int (*ping)(TPMBackend *tb, int timeout_ms, Error **errp);
+ };
+ 
+ /**
+@@ -211,6 +213,8 @@ TPMInfo *tpm_backend_query_tpm(TPMBackend *s);
+ 
+ TPMBackend *qemu_find_tpm_be(const char *id);
+ 
++int tpm_backend_ping(TPMBackend *tb, int timeout_ms, Error **errp);
 +
-+    hotplug_works(shared);
-+    realize_fails("-object memory-backend-ram,id=mem0,size=16M",
-+                  "requires a shared, file-backed memdev");
-+    realize_fails(priv, "requires a shared, file-backed memdev");
-+    realize_fails(ro, "requires a writable memdev");
-+    close(fd);
-+    unlink(path);
-+}
-+
-+int main(int argc, char **argv)
-+{
-+    g_test_init(&argc, &argv, NULL);
-+
-+    qtest_add_func("virtio-pmem/discard/feature-off", test_feature_off);
-+    qtest_add_func("virtio-pmem/discard/not-negotiated", test_not_negotiated);
-+    qtest_add_func("virtio-pmem/discard/basic", test_discard);
-+    qtest_add_func("virtio-pmem/discard/invalid", test_invalid);
-+    qtest_add_func("virtio-pmem/discard/granularity", test_granularity);
-+    qtest_add_func("virtio-pmem/discard/realize", test_realize);
-+
-+    return g_test_run();
-+}
+ #endif /* CONFIG_TPM */
+ 
+ #endif /* TPM_BACKEND_H */
 -- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+2.50.1 (Apple Git-155)
 
 
