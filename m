@@ -1,109 +1,78 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D33FD606A31D
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 13:18:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A3B1606A31D
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 13:23:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=l8biEcD/
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UBj4UStX
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeBNb-0001N7-Mn; Thu, 17 Dec 2026 08:18:43 -0500
+	id 1xeBSU-0002IQ-0E; Thu, 17 Dec 2026 08:23:46 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xeBMX-0001AC-Sw
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 08:17:46 -0500
-Received: from mail-yx1-xb12b.google.com ([2607:f8b0:4864:20::b12b])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xeBMV-000262-Re
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 08:17:37 -0500
-Received: by mail-yx1-xb12b.google.com with SMTP id
- 956f58d0204a3-67db0791748so646965d50.1
- for <qemu-devel@nongnu.org>; Thu, 17 Dec 2026 05:17:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797513454; cv=none;
- d=google.com; s=arc-20260327;
- b=go61z33eqj1oCfi21Qg9+bVyXwHQJen2BACNJXT7fg92O3oESfuu1rLtX0NDc9g5nA
- 1FIhTx0FXnu8y/ywJxpp2ucEUIvD+65GNEvZB7+q6kCQpncppOPEJuPt4STizwPs8uub
- ptSyWkwRXpO6byM7tqmKAJJZsx1lCIOUjndiwA8G1i6oY0chL4XkHt9VE0zEyEO5Zhud
- rgBymKdbEP6tljhVIlM7pp5exgZFmfdqH0cKL/Xc9VU9mxOIKXEgTtX8D+IANtChoB1k
- +wOIlZRboafHYlzlKDZriWDfO4Gz00eyv5xmWbBQVElIrWbDLIzQ+/BJqIdOxMbXu18U
- xkjQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=Pvpxd+5UtAFFfwF1YboDICDoELy9vHMiN6B1TAC3KYE=;
- fh=lxI2Bx3CVR8PTZaejpEtrqtSOLJZgzKLj43weH0Zn+I=;
- b=RvCg0kfmxo+rrurJHIjocYPzTHSTEwPeWhPKV3eanqEYX1TQuzWJx9KcUPUGHJB9J5
- wHt7fgg5JxDAQwsxeYk/eS+cjzLfpbZbW0pWFvtClqtaxuxOus7Y6tcNvOIvew9DmEmw
- I2sOspGa8nufWpMo/zA0NutiCJbsmpF+Dd0tLjUD1nxh62C1/xcmQR8HWn1OX+2MlzaV
- QV/2UR7DZ+trkXMc4arz5Ou5OsHUK+xv7QFW6rRwnMrec2q/iFFg5uEYbIhWj6cvUtxl
- VdI+NrRlt37ri66Z0t81FIzMK9GFERrMrI0PwG4AcbdCljnc0UAvQmPeJpApAHQFq0sf
- v62A==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797513454; x=1798118254; darn=nongnu.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=Pvpxd+5UtAFFfwF1YboDICDoELy9vHMiN6B1TAC3KYE=;
- b=l8biEcD/y6dFhgyTHOxjN8sC6VmqTe1Ztk7Mw51Xwfw8LrwL+JGWlXaXbSkmbAskOK
- sxjInS1WEYiSMcWZ2kEUzhJW0a9+wOtqQyYDqOFtEh0G6c9iWFxChFA0h1fmpUppEa4x
- IgGaG3OkHp90LwkBFEkvi3bdvnjaJ+pz2YXhyYZYfiDLWTtPfNgB4Mr0wvQxWWih9LDK
- qNVicyNdrkRznT8DC/SaI4b5cPrlduYGaiKp99/aa7yQ0B7AYdeug5MnSVEk9MPpShcG
- W40C4p00vEczjgId63IG4x+iFkSdfO9iBe7gMtKm2PfONlYgmt0n1PsqzmPw/s9NvP11
- 4sjA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797513454; x=1798118254;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=Pvpxd+5UtAFFfwF1YboDICDoELy9vHMiN6B1TAC3KYE=;
- b=Lq1gufdrWMkd96U4v5M1vO7DJb6xgVlWlFqgWcI6XanDcKZknM8H6mw+rZtCi7/rBV
- p+g8ERZgLWYKPnE3EzF/RvRVci0RAfDV70TmagAvP8NEdf3zo4w1wpFFysGNAa80g8Ab
- /XPEZc/m8t0PVGHjYyM/FDRu24rqGzpm1wcOd+uuK/BijvvoX9ipBEgIbh7gE5Hc+UTU
- CCtPWYqAEO4KzP0BkLZElCf40phG0P7itgZ/7KATVxBdl9W24JCYcRHkGXQgm2V5iG8R
- Jx/v2Ze9OuchCaTylgv4/65xemdSU9WUnyIsATOh3dVN46rEHrscleT6xc1xLg0DwxVS
- pbuA==
-X-Gm-Message-State: AB4q+uHMtjN887W3ndjLsOBDQ/7gM6SYfR9vmlU15LFCSZ/V7Fm6SPeL
- I/PY81v/Y9lAupN3n6io8RDfKmMEnTgVZR//dZW2QBTHH/sN69XXDSVDkQp5HADzcdiFDOVLltt
- igrBoLJLDL+ftlyM2lnOKlKjtMHQ7oPOJ5Sd4Fq7rLQ==
-X-Gm-Gg: AZFdTZeiDTPB3IBSA1n8AOkrFsUxaCcvK6pjP1S1mWsd/w3kVzYKReuhR1dlTt+woMM
- n9DjesD43+9GOfTKdt2+Xpp8QS9HDukDHOxcxEyUzNvOd5U17Z+5Hb6MjHrFRv+Mru0Hf3/MuTy
- 1jyloNqqYRahFacfVtk8xxvec2DLEVDcSLSIr3tsf0i48pDHYF72kMMuO+flahJHgW9NwUz5sfv
- fP24ew8EGro75vp0VHL/wE1zxrW9cii07cryR2kiWTgNZvnUUu9ilfXLBaiu1nRovzlu2x27ytK
- XI8p1qw3n9CtLViFupa7K+p3nYAW3fdaBd+piDSrCBjUBEoxzmAOsYp1q1VDRAAgn0RwXMy8PJD
- oSKOYnX9UeawAR1oBcnX/hnbokRkIFEc0CdcGdot6y5OxYSoyAdO+fhm4OMkzjyWyw1vYV3cPi+
- qR18ifC7ba08Vv93V2cmqffGiw+LkzimmTf7LXmlRXrg==
-X-Received: by 2002:a05:690e:4395:b0:67d:afb8:3924 with SMTP id
- 956f58d0204a3-680bd5d8855mr450924d50.72.1797513454476; Thu, 17 Dec 2026
- 05:17:34 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <eashurov@redhat.com>)
+ id 1xeBSS-0002IA-6l
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 08:23:44 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <eashurov@redhat.com>)
+ id 1xeBSQ-0003fN-GY
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 08:23:43 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1797513821;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=MGJ4JHG8nozoqEgwAjrKVuTREvZ7+JJKWS3wskOyBas=;
+ b=UBj4UStX1bH1NxtdS+YaiFFZLRnXOSyN1BNjPIgyyr1yZVeT2FyLvbLNc1q87vGmEfLUX6
+ YKIkOFcaqKpUWpMeS5j2d5h7TwRgNnv2TPaMTKCPMmc7Eu7Pb+Cg0VHlLrlUReEJj5zRsC
+ bzUJFETI763m4BfWDByZjEscqBCkX9o=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-564-tq3pTlo-NNCsJr671GgrMw-1; Thu,
+ 17 Dec 2026 13:23:37 +0000
+X-MC-Unique: tq3pTlo-NNCsJr671GgrMw-1
+X-Mimecast-MFC-AGG-ID: tq3pTlo-NNCsJr671GgrMw_1797513816
+Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 662BE19560A6; Thu, 17 Dec 2026 13:23:36 +0000 (UTC)
+Received: from eashurov-thinkpadx1carbongen12.raanaii.csb (unknown
+ [10.44.32.27])
+ by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 4D4DD18004FE; Thu, 17 Dec 2026 13:23:31 +0000 (UTC)
+From: Elizabeth Ashurov <eashurov@redhat.com>
+To: qemu-devel@nongnu.org
+Cc: pbonzini@redhat.com, kkostiuk@redhat.com, yvugenfi@redhat.com,
+ marcandre.lureau@redhat.com, berrange@redhat.com, jsnow@redhat.com,
+ peter.maydell@linaro.org, mchehab+huawei@kernel.org,
+ pierrick.bouvier@oss.qualcomm.com, crosa@redhat.com,
+ Elizabeth Ashurov <eashurov@redhat.com>
+Subject: [PATCH 1/4] scripts: Convert make-config-poison to Python
+Date: Thu, 17 Dec 2026 15:23:10 +0200
+Message-ID: <20261217132313.3978365-2-eashurov@redhat.com>
+In-Reply-To: <20261217132313.3978365-1-eashurov@redhat.com>
+References: <20261217132313.3978365-1-eashurov@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261203111020.3402018-1-boxzxd@gmail.com>
-In-Reply-To: <20261203111020.3402018-1-boxzxd@gmail.com>
-From: Peter Maydell <peter.maydell@linaro.org>
-Date: Thu, 17 Dec 2026 13:17:23 +0000
-X-Gm-Features: Aa3M54qoS0pY8OEFtiV1q0_4AxUVr-Ktes2Nb1MiKcQwwagiqZjd5h9YG_gXkI0
-Message-ID: <CAFEAcA_hcVhQt27EgyuC34234f+pWuGeBMipa3L-snROU_xzwg@mail.gmail.com>
-Subject: Re: [PATCH] hw/intc/arm_gic: scope GICD_ICPENDR0 PPI clearing to
- accessing CPU
-To: Xudong Zhang <boxzxd@gmail.com>
-Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2607:f8b0:4864:20::b12b;
- envelope-from=peter.maydell@linaro.org; helo=mail-yx1-xb12b.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=eashurov@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -3
+X-Spam_score: -0.4
+X-Spam_bar: /
+X-Spam_report: (-0.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.98,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -115,66 +84,108 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 3 Dec 2026 at 11:10, Xudong Zhang <boxzxd@gmail.com> wrote:
->
-> gic_dist_writeb() cleared pending masks across all CPUs instead of only t=
-he
-> accessing CPU when servicing GICD_ICPENDR0 writes for banked PPIs (INTIDs
-> 16..31). Restrict PPI clearing to GIC_DIST_TARGET(cpu) per Arm IHI 0048B.=
-b
-> =C2=A74.3.8.
->
-> Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5089
-> Signed-off-by: Xudong Zhang <boxzxd@gmail.com>
-> ---
->  hw/intc/arm_gic.c | 8 ++++----
->  1 file changed, 4 insertions(+), 4 deletions(-)
->
-> diff --git a/hw/intc/arm_gic.c b/hw/intc/arm_gic.c
-> index 0236f45..7a651ba 100644
-> --- a/hw/intc/arm_gic.c
-> +++ b/hw/intc/arm_gic.c
-> @@ -1333,17 +1333,17 @@ static void gic_dist_writeb(void *opaque, hwaddr =
-offset,
->              value =3D 0;
->          }
->
-> +        /* This register is banked per-cpu for PPIs */
-> +        int mask =3D irq < GIC_INTERNAL ? (1 << cpu) : ALL_CPU_MASK;
+Replace the shell script with Python to remove the dependency on
+sh, sed, and sort for native Windows builds.
 
-QEMU coding style doesn't allow declaration of variables
-in the middle of a block.
+Preserve the existing exclusions and generate a sorted, unique
+list of poisoned identifiers.
 
-> +
->          for (i =3D 0; i < 8; i++) {
->              if (s->security_extn && !attrs.secure &&
->                  !GIC_DIST_TEST_GROUP(irq + i, 1 << cpu)) {
->                  continue; /* Ignore Non-secure access of Group0 IRQ */
->              }
->
-> -            /* ??? This currently clears the pending bit for all CPUs, e=
-ven
-> -               for per-CPU interrupts.  It's unclear whether this is the
-> -               correct behavior.  */
->              if (value & (1 << i)) {
-> -                GIC_DIST_CLEAR_PENDING(irq + i, ALL_CPU_MASK);
-> +                GIC_DIST_CLEAR_PENDING(irq + i, mask);
->              }
->          }
+Signed-off-by: Elizabeth Ashurov <eashurov@redhat.com>
+---
+ meson.build                   |  2 +-
+ scripts/make-config-poison.py | 35 +++++++++++++++++++++++++++++++++++
+ scripts/make-config-poison.sh | 19 -------------------
+ 3 files changed, 36 insertions(+), 20 deletions(-)
+ create mode 100644 scripts/make-config-poison.py
+ delete mode 100755 scripts/make-config-poison.sh
 
-This ends up with behaviour matching the set-pending register
-handling (which makes sense). Please write this so that it matches
-the structure of the set-pending register code, so the
-parallelism is more obvious.
+diff --git a/meson.build b/meson.build
+index 35e10d8cf1..fc1a9cb1bf 100644
+--- a/meson.build
++++ b/meson.build
+@@ -3464,7 +3464,7 @@ genh += custom_target('config-poison.h',
+                       input: [target_configs_h],
+                       output: 'config-poison.h',
+                       capture: true,
+-                      command: [find_program('scripts/make-config-poison.sh'),
++                      command: [python, files('scripts/make-config-poison.py'),
+                                 target_configs_h])
+ 
+ if fdt_required.length() > 0
+diff --git a/scripts/make-config-poison.py b/scripts/make-config-poison.py
+new file mode 100644
+index 0000000000..90981ef2f6
+--- /dev/null
++++ b/scripts/make-config-poison.py
+@@ -0,0 +1,35 @@
++#!/usr/bin/env python3
++# SPDX-License-Identifier: GPL-2.0-or-later
++
++import sys
++
++
++# These switches are handled separately.
++EXCLUDED = (
++    b'CONFIG_TCG',
++    b'CONFIG_USER_ONLY',
++    b'CONFIG_SOFTMMU',
++    b'TARGET_NOT_USING_LEGACY_LDST_PHYS_API',
++    b'TARGET_NOT_USING_LEGACY_NATIVE_ENDIAN_API',
++)
++
++
++def main():
++    define = b'#define '
++    identifiers = set()
++    for filename in sys.argv[1:]:
++        with open(filename, 'rb') as header:
++            for line in header:
++                if not line.startswith(define):
++                    continue
++                if any(excluded in line for excluded in EXCLUDED):
++                    continue
++                definition = line[len(define):].rstrip(b'\r\n')
++                identifiers.add(definition.split(b' ', 1)[0])
++
++    for identifier in sorted(identifiers):
++        sys.stdout.buffer.write(b'#pragma GCC poison ' + identifier + b'\n')
++
++
++if __name__ == '__main__':
++    main()
+diff --git a/scripts/make-config-poison.sh b/scripts/make-config-poison.sh
+deleted file mode 100755
+index b4d61e8bc9..0000000000
+--- a/scripts/make-config-poison.sh
++++ /dev/null
+@@ -1,19 +0,0 @@
+-#! /bin/sh
+-
+-if test $# = 0; then
+-  exit 0
+-fi
+-
+-# Create list of config switches that should be poisoned in common code,
+-# but filter out several which are handled manually.
+-exec sed -n \
+-  -e' /CONFIG_TCG/d' \
+-  -e '/CONFIG_USER_ONLY/d' \
+-  -e '/CONFIG_SOFTMMU/d' \
+-  -e '/TARGET_NOT_USING_LEGACY_LDST_PHYS_API/d' \
+-  -e '/TARGET_NOT_USING_LEGACY_NATIVE_ENDIAN_API/d' \
+-  -e '/^#define / {' \
+-  -e    's///' \
+-  -e    's/ .*//' \
+-  -e    's/^/#pragma GCC poison /p' \
+-  -e '}' "$@" | sort -u
+-- 
+2.55.0
 
-thanks
--- PMM
 
