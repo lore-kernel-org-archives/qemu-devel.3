@@ -1,55 +1,52 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DE1A606A31D
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 21:25:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80D75606A323
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 21:30:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=I8V4C8+a
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=sNnI2Duh
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeIoR-0002qB-Ct; Thu, 17 Dec 2026 16:15:04 -0500
+	id 1xeIyW-0006Gd-Dg; Thu, 17 Dec 2026 16:25:36 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeELp-00077g-CP; Thu, 17 Dec 2026 11:29:19 -0500
+ id 1xeEOJ-0007mx-LD; Thu, 17 Dec 2026 11:31:54 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeELY-0001rY-Ut; Thu, 17 Dec 2026 11:28:56 -0500
+ id 1xeEO2-0006IT-OA; Thu, 17 Dec 2026 11:31:34 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1797523017; bh=mBBgLRECTZ+c10e11+26Y/+xgGVy1sWDAlACOLBWU6E=;
+ t=1797523014; bh=sTvsQqI41CRw/8FLWUbbjPA8EzbZX0ASF8fUAVfChWc=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=I8V4C8+ao91iiPs2tCAHGtsLRY75Kzu2lQcGMigtnovqF0VDVvSjJFdENonefB/sC
- SOm16fL2hN3Im6v6RcEurDhkcrcV6t1l2kiuwPPXqHKbsj6GROx9/0wK+UywP09bLN
- +QDVbHnFwzD1x9h32NqTyfD0EuUljuVOPbOlPxYkwH1Fiv29VvzWaTwPe9YFIcpNxM
- CID+Sp22jXlykL16w4LDS+B4DwXrZuYbdWfw3Pi1bMqX1i+FH0oUuz3hbhcoDHL6NA
- G+5Jc9ZcDSsDqQAb1oqscbnRvDbuWHevFC3t6zTbKEmv5sCkZl5x3BPIOb3aaeZY0j
- yoH+ExYyFWqPA==
+ b=sNnI2DuhvnBDfFDmwIVaoOJ4kVJM0S2qDmb0AQNohKmvK2cRrIYuohN4lFc3V3mf3
+ nZTybeeFeFSY1VmqEJ6TNlTZ5GRnnZts62UxZALjmuJ8T6iAy4OBWQiKd6+BT5JlhA
+ MsFrZsDGbHUhSpinViZbI6iR8vARErHdjbTycZI2XW1NtJSa9mE2RkdkzoTHy+Dvnj
+ DLZjbuqZ924VaDvDPD9OJDwTb9kt+nhPG1adA5uQ78VHJhuw+t3GjamTp1goKnZ71a
+ BnV8wHNhawMAfsiwVWYcI8p8y9SYc7pgDnp/Ky2G8dN1x6UFjzFqb342PHbQ7GOR0q
+ ypvN9lFfVO2vg==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id B7FBD1F0ADF;
- Thu, 17 Dec 2026 18:56:57 +0300 (MSK)
+ by isrv.corpit.ru (Postfix) with ESMTP id 966C11F0AA1;
+ Thu, 17 Dec 2026 18:56:54 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id B56F247BD70;
- Thu, 17 Dec 2026 18:56:57 +0300 (MSK)
+ by tsrv.corpit.ru (Postfix) with ESMTP id 93AB047BD4B;
+ Thu, 17 Dec 2026 18:56:54 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id AEED2F02EE; Thu, 17 Dec 2026 18:56:57 +0300 (MSK)
+ id 8454EF02B0; Thu, 17 Dec 2026 18:56:54 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org, Dongwon Kim <dongwon.kim@intel.com>,
- Junjie Cao <junjie.cao@linux.dev>,
- =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-11.1.5 47/56] usb-host: Reset device state before updating
- endpoints
-Date: Thu, 17 Dec 2026 18:55:41 +0300
-Message-ID: <20261217155557.2570656-47-mjt@tls.msk.ru>
+Cc: qemu-stable@nongnu.org, David Woodhouse <dwmw@amazon.co.uk>,
+ Paul Durrant <paul@xen.org>, Michael Tokarev <mjt@tls.msk.ru>
+Subject: [Stable-11.1.5 16/56] hw/xen: Fix partial request header handling in
+ emulated XenStore
+Date: Thu, 17 Dec 2026 18:55:10 +0300
+Message-ID: <20261217155557.2570656-16-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
 References: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 Received-SPF: pass client-ip=212.248.84.144; envelope-from=mjt@tls.msk.ru;
  helo=isrv.corpit.ru
@@ -78,72 +75,34 @@ X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Dongwon Kim <dongwon.kim@intel.com>
+From: David Woodhouse <dwmw@amazon.co.uk>
 
-Closing a usb-host device does not clear the udev altsetting,
-ninterfaces or configuration. On the next open, endpoint parsing
-can use that stale state against the new device's descriptors.
+When a XenStore request header is only partially received, QEMU copies
+XENSTORE_HEADER_SIZE bytes instead of only the remaining header bytes.
 
-Clear the state in usb_host_open(), before usb_host_ep_update().
-Open rather than detach: it guarantees a clean state from the start.
-Share the helper with interface claiming so both paths clear the
-same state.
+Fix the length calculation to copy only the missing part of the header.
 
-Cc: qemu-stable@nongnu.org
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/3189
-Suggested-by: Junjie Cao <junjie.cao@linux.dev>
-Signed-off-by: Dongwon Kim <dongwon.kim@intel.com>
-Fixes: 2b2325ff6491 ("use libusb for usb-host")
-Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
-Message-ID: <20261207192319.624602-1-dongwon.kim@intel.com>
-[PMD: Slightly reworded description]
-Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
-(cherry picked from commit fb0331402b13d07b877ffa0585fbd093913bd7dc)
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/3644
+Fixes: f3341e7b915 ("hw/xen: Add basic ring handling to xenstore")
+Fixes: CVE-2026-61403
+Reviewed-by: Paul Durrant <paul@xen.org>
+Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
+(cherry picked from commit 2541bb7d28f045a481c92655e35e2992e93f56f0)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
-diff --git a/hw/usb/host-libusb.c b/hw/usb/host-libusb.c
-index 78f939b15bf..4e126191544 100644
---- a/hw/usb/host-libusb.c
-+++ b/hw/usb/host-libusb.c
-@@ -952,6 +952,17 @@ static void usb_host_ep_update(USBHostDevice *s)
-     }
- }
+diff --git a/hw/i386/kvm/xen_xenstore.c b/hw/i386/kvm/xen_xenstore.c
+index 0dc0edf3bfd..7d6d6d5cbb7 100644
+--- a/hw/i386/kvm/xen_xenstore.c
++++ b/hw/i386/kvm/xen_xenstore.c
+@@ -1218,7 +1218,7 @@ static unsigned int get_req(XenXenstoreState *s)
  
-+static void usb_host_reset_state(USBDevice *udev)
-+{
-+    int i;
-+
-+    for (i = 0; i < USB_MAX_INTERFACES; i++) {
-+        udev->altsetting[i] = 0;
-+    }
-+    udev->ninterfaces = 0;
-+    udev->configuration = 0;
-+}
-+
- static int usb_host_open(USBHostDevice *s, libusb_device *dev, int hostfd)
- {
-     USBDevice *udev = USB_DEVICE(s);
-@@ -1003,6 +1014,7 @@ static int usb_host_open(USBHostDevice *s, libusb_device *dev, int hostfd)
-     libusb_get_device_descriptor(dev, &s->ddesc);
-     usb_host_get_port(s->dev, s->port, sizeof(s->port));
+     if (s->req_offset < XENSTORE_HEADER_SIZE) {
+         void *ptr = s->req_data + s->req_offset;
+-        unsigned int len = XENSTORE_HEADER_SIZE;
++        unsigned int len = XENSTORE_HEADER_SIZE - s->req_offset;
+         unsigned int copylen = copy_from_ring(s, ptr, len);
  
-+    usb_host_reset_state(udev);
-     usb_ep_init(udev);
-     usb_host_ep_update(s);
- 
-@@ -1366,11 +1378,7 @@ static int usb_host_claim_interfaces(USBHostDevice *s, int configuration)
-     g_autoptr(libusb_config_descriptor) conf = NULL;
-     int rc, i, claimed;
- 
--    for (i = 0; i < USB_MAX_INTERFACES; i++) {
--        udev->altsetting[i] = 0;
--    }
--    udev->ninterfaces   = 0;
--    udev->configuration = 0;
-+    usb_host_reset_state(udev);
- 
-     usb_host_detach_kernel(s);
- 
+         copied += copylen;
 -- 
 2.47.3
 
