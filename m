@@ -1,99 +1,98 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3B3F606A31D
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 14:49:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 330D4606A31D
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 14:50:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=hEEbQNIu
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=zjRJOS+j
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeCnR-00060d-8M; Thu, 17 Dec 2026 09:49:29 -0500
+	id 1xeCny-0006XM-K5; Thu, 17 Dec 2026 09:50:02 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xeCnN-0005xb-7o
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 09:49:27 -0500
-Received: from mail-yx1-xb12d.google.com ([2607:f8b0:4864:20::b12d])
+ id 1xeCnt-0006SR-7z
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 09:49:59 -0500
+Received: from mail-yw1-x112d.google.com ([2607:f8b0:4864:20::112d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xeCnL-0002jn-LP
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 09:49:24 -0500
-Received: by mail-yx1-xb12d.google.com with SMTP id
- 956f58d0204a3-680c5f45206so280854d50.1
- for <qemu-devel@nongnu.org>; Thu, 17 Dec 2026 06:49:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797518962; cv=none;
+ id 1xeCnr-0007Pa-Go
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 09:49:56 -0500
+Received: by mail-yw1-x112d.google.com with SMTP id
+ 00721157ae682-8b51389f58cso7639757b3.3
+ for <qemu-devel@nongnu.org>; Thu, 17 Dec 2026 06:49:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797518994; cv=none;
  d=google.com; s=arc-20260327;
- b=TkB1/yo2SJMcm8Y7McvY+zUdk6UPlIiQXTjcaZjS4CErgVxoLIlz5A8RAzOyGaLbpl
- EJouu5SwS5k1D5M7xMM+rujFt9mqdr6V1aLaAZXVKfFDMWc+qEbyzG6rfVSBSTGSJcrn
- h1RwsbF4tzFWJarhGRbw6RPbyy7rkK5sl/MPfa7cfdZa+yuHg+TKPiFd/KWTQosv4mrq
- 4UE0JQ4chsioNiHNbG4xrKOjnfgbIYXI61HYitiloxqOhr47LZaEQDmn3oXWOwnQjXFd
- Sfv5VVzS4+uMiVFGHVGbHlcFPa/uyEeJfPJT/6ncHHL8NgV9dpRDl7O25xbuP27KjMdH
- DPXw==
+ b=R967sNEbfq5U1BOxi7PeQHsYYfsqKSvMHRM3vm3zraE1zgrsle5/+tNc48k1Xmso6J
+ rjSTRJ7st2uzfsCCOibtaWu4HAqc5WJJdyMR75QB33r1yn/XnD6Ne2sGKTtIV4Cv4kFA
+ MgpxyNhoZf0syXTEMTUaHgTHuX1pWCYmc4sVwf1LqojYabt1kEOjXu2nJlFVdbWzp6yg
+ N7dfqZ6Z0svNzSo3Vks8PQPfyKgPdQL74t7+dDA9EuQ+Hnav01KRoGF+ZC3KbJN6XYlJ
+ I/HNOdFZWBIu/X17jMON4I+YCIqRc53Ozesp5j7cY//GwWCsb1BmmPKWHsavJzNIsDXH
+ cSsA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=cc:to:subject:message-id:date:from:in-reply-to:references
  :mime-version:dkim-signature;
- bh=bAsdEJrWZ4Ad3hnkB87QaS/hoPMFKyTBhQ9fC/MgxFE=;
- fh=4iglatgEYDIDNr4RPISZefxQGoK+brQExrfWA5TiWlY=;
- b=PvOHju4JtUtTOSCQCF7sREsh0qacQQZ4HjnzJUnGQc7XPkGo0Q5N92PuQo+3f0sVm4
- lZ1mOnRWQ7APVUAgaDPcs0XJq6589q/4CwFinwH/Hce5defnrAtOM2OLLQsnRXoN+4gB
- 3iGAYwnvjVIhyW+O/yH7DhKBx/nnNGHEL+ySPokYEpSWTtQdCp795uAd0TxFHvxBv7xh
- zO4uKJShB/AtungyoiglK9mQJO3jY/q8Gxxx3sI5wVHc9dta0+mgfAz/6UQh/1vorBzY
- QC7yLoKukbqFJavnRBj8kiflUx/Oh0FnsRijmYiZCeX4Bj5kZrEuCFNAFDpcCWhKhcY1
- 7wGQ==; darn=nongnu.org
+ bh=GyJxucFZ7DrPk8HpumBATS67hgibJ5v1grQp5kWzeYw=;
+ fh=qOCJ4QVfqCQncTc/XpqvyLRaNqZJKUh+BIrlNwK4LzY=;
+ b=kRGOlkHPTJFUu/KnwevVY0PM1F9EiUBOhxXBpgqRsTmoWocws+kNfs6JMikIN+AYgV
+ D5t00PcR/QBGPc31cGdOS5q5iRBS03K1PnDOHfhbXapIGfdLIOdTc4YxwX8GkSU3w9PL
+ xhaT7oFlZYM2L8uNoXtVf15Wkog0k0jYqsLPri3c2qCWITopLwMsaVoF+Vu1VZiEqNXc
+ q7J9kcahgiivz4RjPG2JQcFjDJb3A7GH8vOcfwWqVjVSZaQegABIitlVC5GFK20qV5kF
+ 9PuIBsq6M7lewE8S1n4Pdr58zX+UoOPGR3yUQXGpMhecsb/+B8XBybi6/NuXD/uCVVPG
+ qiyw==; darn=nongnu.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797518962; x=1798123762; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797518994; x=1798123794; darn=nongnu.org;
  h=content-type:cc:to:subject:message-id:date:from:in-reply-to
  :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=bAsdEJrWZ4Ad3hnkB87QaS/hoPMFKyTBhQ9fC/MgxFE=;
- b=hEEbQNIuEREvhEsFCFK3epfmaDiq9NbolAx0CD5cgcleI32LYxFKGRe6wag+G/XEhz
- ZhPn/sTSGo33ShdqRgRFszh3gEZixOFrZ/QR/uDsN1vAR/nYVRwy0cnYaK5U4Oo5ICH0
- 82+A3rtheXNAUAAXY5LNg1ZOI+ZqW/tSJ+oXN2dANduYLT1AvXXxOZlG2qjpmVE/25tr
- cqmp4OXsAmq7QHQ7/nXrDrhPXDdyjp6RgOFxCTn2LS+dMRVDAb3qe20U9/4K3mo0s2zx
- j1P7LXjWf6gxhgxjartb199dTFFZnzld3OBEm1e7lIOR13GU4Ntp5CY7u84j9ZCqCtOa
- 4asw==
+ :content-type; bh=GyJxucFZ7DrPk8HpumBATS67hgibJ5v1grQp5kWzeYw=;
+ b=zjRJOS+j7Oca/PQqSLBuC2otmXfCfVpwHD7E5bwESRZbOh4rzU7kVNimAKb9x0sBfQ
+ U46fpDRtNqfycIUPIzWnnM/WR35MRkKLhAZ8mIh10JcS8HQVq3Ec8cZxhQcXBddceZRF
+ FFwr8h81bAk270gfgEDvxmcBfuRV0t1UI2X08wpzBGzFKlaFSSnuQqiJFsjcuKAAkJp+
+ pjtMchL3RL3gQZiZw0O2ji+THOdVWupcXaMdkJ4w41p6dLgC3L+12cd+aA/7acZYEZbI
+ sJn3skBVxoy3yBp5n7C/tbcobz60vMQV5mHFMwA33r3BRgYQ9rxsWX1dk3n0H6p9RL1D
+ hCug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797518962; x=1798123762;
+ d=1e100.net; s=20260707; t=1797518994; x=1798123794;
  h=content-type:cc:to:subject:message-id:date:from:in-reply-to
  :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=bAsdEJrWZ4Ad3hnkB87QaS/hoPMFKyTBhQ9fC/MgxFE=;
- b=OTYUG/CVVotz8qgiuEigjCITrfOqPKM1lWjXvDBDmpRkr454+FIM1cROpNqqkJg75Q
- d1b28MyvQKYBrtLLya9nxum8AxSmK4RHXr5st6ItqwBosvjZhi7vSG0mQgZc/+ixrzdC
- 3OA30UDPLdrzC4goy8Ge9+q4qFngKo5Gt78KNS/2vO+9XUbjNjazLR0xb1vinSL8RjfU
- W3rVqgG8sZF6vxR/3lzVnvipW05e9x1/UNSVXha/2sbN2uZKA6EOUsFtDjo/oPFIHNxi
- X46nsS1p+JOKFBIrl3BKiDUpYwrIs2MwjdDbTAllXkSdXYTqNYt3zdCIbvliHYCl08WZ
- zjFA==
-X-Gm-Message-State: AB4q+uGLjolT8209KkHw+BPi85Kxq98wRJDqtfORdF4b+woKZyF4aNWK
- QFz10XTCNBoAmFeUf1TIKiB+aUqCEm4Y1KswIgFL9+3xflkm7CoPjTpiVpKz51P60oSfY/LSeVE
- WUdkr/2hwUv7rpTxwrPEeo85zd/pWlgZhRIntzr8pXw==
-X-Gm-Gg: AZFdTZcVlGMoaWWHGfuLTOir4GiXGxBCNZxgIMPLPo1SUlMX523xx/6+lbgoI/MIfJp
- 1BhIQIh9q4smDh4002wZsEuXi8exDEHWGR0k75eC0OEbj3OCgAaW+1VQwah2W3Ms4o79ojtMu5t
- /0yQwadMYHn4krH0cfQrrB7nQUfphoH4saK8k4RAZANaUOdjTPnxdTGITP+kqXZWqAA4xMVtChX
- NPF86Wc9S9haVFooVWUrFGexmsIacHLqSvpmXmBW1GHwH4T/+tQdlTdO/H6c06zxusiyZORW8+b
- U+RnoqgvyDw/Xei0MuGQyItrIlDQIv4cSMgFecBrqWuPHVEOT1e4I3Y7K5BIgO9LVlA+O/ffbPU
- C17qnPKaClj0X8TOC9Bryg3M45tUYiACXj8KpSz5kB6ubSihPdZR7xwezgTdCgqrL1V4s8bnd0R
- ViqYTX2pP8nSCG/y+Tr46Kb9nie576dMur7nfoULrd9w==
-X-Received: by 2002:a05:690e:439a:b0:680:4750:929 with SMTP id
- 956f58d0204a3-680bd4b633cmr370824d50.21.1797518961934; Thu, 17 Dec 2026
- 06:49:21 -0800 (PST)
+ bh=GyJxucFZ7DrPk8HpumBATS67hgibJ5v1grQp5kWzeYw=;
+ b=KokS/Sx3ZHUN2Mkrl8JGDx264QiWcMf63cj3jYVOJcVYjstgbm0QUfkd7GBCXreOE3
+ FPVKAF6+Cy5HfCfp5pIQDEruuX5id/OaQF4UwyQtyIyYBJzP0CUcPYkxVXz+OuA3KEmx
+ A3SvYXFsiHilxmFDzpRaL3f3UFGobo7VHDrmWjTHiLdyRBkYxya8GmBLlBaWKj5EeNkk
+ asASkOFEemUrOPqCB6uVmvoLPihh1ihLF1HiPsRQcDey6KFSLsAKmlnBRC7fdOw8AEqH
+ PzkR354ePgZTF/Rs1jAArOKT05+w8+wkI6P6aCeQ/DWjN6W9UoifxVLPAiJjTu5CIR05
+ YVrg==
+X-Gm-Message-State: AB4q+uHlE7wjIdcZ0GbiVpCoYOIZP/ACU4Dx9iNA9mPGRdnQMLZ6Wb+m
+ gWMx07xfhL5FDZ/+Scn/LWCfH4CORMaGLDiE6SA2fiurqbTj0k9hdqTbxrI1X/k5nIbgHcDZ/VY
+ nZTvpY948v9kwa+7gI5ckp0IeuxleF6mL2xNhMMusmk40mbhHBu3rwdChnA==
+X-Gm-Gg: AZFdTZd9PpYwE1V46jMsohRDnkHY/k5EfDEGND42bEGkCT9Ik16vfHh2sk1U6EqTt3q
+ uYnjZ5ObiEy+FHI5r0nffe/LYZ5PZHYKZVxZoFV9e5O5vQHG4FJh5pGVtoa7dhzXV7dcBP5Vwju
+ nUvd/IXU4uUCxkAJpCVwPnH4YgZYFxBa4soC8d9p8sAGMdrMv1fkkktChrMjcyTfS4vO9xroBU2
+ LjXw6ECU2BoPbXMRQjoSru1W1N29K96e5+eYAW7ktLQ9NDU5TObvSs7lMi1jmajgME9VY/4hEQY
+ +nruL4MFKtnZReohPQ2RwSrzXlzDPHczaRM0/y5NaYXwXFd3HxY0wOJDXHrsyJW2QeM8a4Kxi1I
+ z8armLmKHshF5azN9vSDbN7IKADJPpkcq4+TEJ6ripJjVBuSKDIf4kYRe3bL6glPABGgdiazhC2
+ 1QXEIQLMvt4R2bgh/LLckcRANaivA0sHG4l+PTF5Xqeeg=
+X-Received: by 2002:a05:690c:e1c9:20b0:8b5:6e9:2167 with SMTP id
+ 00721157ae682-8b7d89cfc02mr4547577b3.40.1797518994293; Thu, 17 Dec 2026
+ 06:49:54 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261214062622.5172-1-q1969730106@gmail.com>
-In-Reply-To: <20261214062622.5172-1-q1969730106@gmail.com>
+References: <20261217100032.51736-1-mohamed.mediouni@linaro.org>
+In-Reply-To: <20261217100032.51736-1-mohamed.mediouni@linaro.org>
 From: Peter Maydell <peter.maydell@linaro.org>
-Date: Thu, 17 Dec 2026 14:49:10 +0000
-X-Gm-Features: Aa3M54reYsdxdirhnY3ebNqVQ9FLWIoPbIu-_x_DqVheqmu7JexfqF2WBGdkPCM
-Message-ID: <CAFEAcA99aEnCBKerVYrK16Zz+7knV6cjvgo83dbxkgd-z=3oFA@mail.gmail.com>
-Subject: Re: [PATCH] target/arm: Fix GCSPR_EL3 fieldoffset in gcs_reginfo
-To: Wei Zhang <q1969730106@gmail.com>
-Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org, 
- Richard Henderson <richard.henderson@linaro.org>
+Date: Thu, 17 Dec 2026 14:49:41 +0000
+X-Gm-Features: Aa3M54qxxHZL-rLQX0wwhJ1Oodubpzt17r5kHTYeO6pWIFqa0A-v9AUgoNbamfo
+Message-ID: <CAFEAcA_Vc=GFLtMzkezCJmH3FtaDXDYB=yx5tiOmEnPD2B30tQ@mail.gmail.com>
+Subject: Re: [PATCH] target/arm: cpregs-gcs: fix GCSPR_EL3 definition
+To: Mohamed Mediouni <mohamed.mediouni@linaro.org>
+Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org
 Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::b12d;
- envelope-from=peter.maydell@linaro.org; helo=mail-yx1-xb12d.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::112d;
+ envelope-from=peter.maydell@linaro.org; helo=mail-yw1-x112d.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -120,24 +119,23 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 14 Dec 2026 at 06:26, Wei Zhang <q1969730106@gmail.com> wrote:
+On Thu, 17 Dec 2026 at 10:00, Mohamed Mediouni
+<mohamed.mediouni@linaro.org> wrote:
 >
-> The GCSPR_EL3 entry in gcs_reginfo[] sets .fieldoffset to
-> cp15.gcspr_el[2] instead of cp15.gcspr_el[3].
+> Instead of targeting the EL3 copy of GSPR_ELx, GCSPR_EL3
+> targeted the EL2 copy.
 >
-> Because a64_translate_init() maps cpu_gcspr[3] to cp15.gcspr_el[3],
-> writing GCSPR_EL3 overwrites GCSPR_EL2 while leaving cpu_gcspr[3] at 0,
-> causing EL3 GCS instructions such as GCSPUSHM/GCSPOPM to fault at
-> 0xfffffffffffffff8.
+> This doesn't work when the EL3 monitor uses GCS, resulting
+> in corruption of the EL2 state.
 >
-> Point GCSPR_EL3 at cp15.gcspr_el[3].
->
-> Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5172
-> Signed-off-by: Wei Zhang <q1969730106@gmail.com>
+> Fixes: d8bf176 ("target/arm: Add GCS cpregs")
+> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/5172
+> Signed-off-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
+> ---
 
+This one already has a fix on list:
+https://patchew.org/QEMU/20261214062622.5172-1-q1969730106@gmail.com/
 
-
-Applied to target-arm.next, thanks.
-
+thanks
 -- PMM
 
