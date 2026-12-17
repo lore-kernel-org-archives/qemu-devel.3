@@ -1,53 +1,52 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22952606A31D
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 21:31:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81DA0606A31D
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 21:32:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=AQLDvb5g
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=MGjXKuMP
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeIyW-0006Gc-Dh; Thu, 17 Dec 2026 16:25:36 -0500
+	id 1xeIzF-0006Zw-Mi; Thu, 17 Dec 2026 16:26:16 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeEDt-00052b-Hh; Thu, 17 Dec 2026 11:21:05 -0500
+ id 1xeEG3-0005eg-5L; Thu, 17 Dec 2026 11:23:30 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeEDb-0006uo-Ey; Thu, 17 Dec 2026 11:20:41 -0500
+ id 1xeEFm-0007BH-96; Thu, 17 Dec 2026 11:23:01 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1797523016; bh=6VQK8/ZCpAse1TETDHxY7iZuHh2IFdgNZ1hCtBk77p0=;
+ t=1797522936; bh=rPmvuj/iJrm/RmEN1lhRJmEFanoMOzoLEy7t2v5QfDo=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=AQLDvb5gH0XP/FNMmaVPMu6BNz4l9wM9kdv3CGpfTebNKw5uhma0vFHQYutBMilNJ
- HptoHmSE2IsdWFXrfLzbxkBKyBWQtVhAupzjTePrkL9qoysLwOJ5fCJUkQtLNTZnRJ
- y3V1wpzMdCiHZuAD8OspPXW2M4qatm0D9ccZ+qvUezrj5POFHkDqqii+flctJifiP7
- zZkJyWCpY8kiElEpZAxm4Z2Jxf3goXt2Htk3SQhYCCts4aQe3GXhDys8katMhiRvZ/
- AJSHDKyR6INyrTkz//uPZMxFDAZ3JAQ0ZAy5rcaHkLXnKCNn5fww4F7Kuqgn1oQpmv
- MoDyeUXkXgLdA==
+ b=MGjXKuMPzQkG+ZsOjtEqqiwL/DblaITXdw2vc5A5hiiR6xKMKEpCP0cDMuxfkS3wl
+ y5lpCCYOMlkq1hboYa+EqyRI6JbgP9hTVbTM3cNkh/vuk2y7OOu2KdluxwUJeQI5DP
+ Z5zmuWCqhQHZ8m6uInKlTqFeAGrGsdQxqZyZ/iBIjWL8/G+FFNHwJv1LTgjHghZAuF
+ haTZMTAW6YC+Of1uI7zKqYA53ezjynMZXe5pytiAph9sjxX8Ng80g57pxpYnHx+Hlx
+ rkiBB4lhVUj8Kld+hfgZK8+zSLS9R36IhfcIIQdiQKC17FtZmMYmi58prqtpH9bFlg
+ J3y7LmVA6Ps9g==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id AE6FC1F0AD3;
- Thu, 17 Dec 2026 18:56:56 +0300 (MSK)
+ by isrv.corpit.ru (Postfix) with ESMTP id D4AA71F0A17;
+ Thu, 17 Dec 2026 18:55:36 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id ABB5947BD67;
- Thu, 17 Dec 2026 18:56:56 +0300 (MSK)
+ by tsrv.corpit.ru (Postfix) with ESMTP id D0FCA47BD03;
+ Thu, 17 Dec 2026 18:55:36 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id 884F7F02E2; Thu, 17 Dec 2026 18:56:56 +0300 (MSK)
+ id C70ECF022C; Thu, 17 Dec 2026 18:55:36 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org, Andrew Nguyen <xmphyr@gmail.com>,
- Karl Mehltretter <kmehltretter@gmail.com>,
- Peter Maydell <peter.maydell@linaro.org>,
+Cc: qemu-stable@nongnu.org, Peter Maydell <peter.maydell@linaro.org>,
+ Amit Machhiwal <amachhiw@linux.ibm.com>,
  =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-11.1.5 41/56] hw/net/vmxnet3: at least one TX queue and RX
- queue
-Date: Thu, 17 Dec 2026 18:55:35 +0300
-Message-ID: <20261217155557.2570656-41-mjt@tls.msk.ru>
+Subject: [Stable-10.0.17 03/52] hw/nvram/spapr_nvram: register VM change state
+ handler once
+Date: Thu, 17 Dec 2026 18:54:24 +0300
+Message-ID: <20261217155527.2551635-3-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
-References: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
+In-Reply-To: <qemu-stable-10.0.17-20261217183944@cover.tls.msk.ru>
+References: <qemu-stable-10.0.17-20261217183944@cover.tls.msk.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -71,91 +70,49 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Andrew Nguyen <xmphyr@gmail.com>
+From: Peter Maydell <peter.maydell@linaro.org>
 
-Previously, there was no check for a minimum number of queues when
-validating a VMXNET3 configuration. Therefore, a migration state with
-zero RX queues and zero TX queues would be valid, meaning there are no
-interrupt indices to validate.
+In the spapr_nvram post-load function we register a VM change state
+handler callback, which is a one-shot (it deletes itself when run).
 
-This change will require at least one RX queue and one TX queue. Although
-there's no public specification for the minimum, zero queues just doesn't
-make sense. Guest software doesn't tend to program zero queues and other
-parts of vmxnet3.c implicitly assume a non-zero number of queues (e.g.,
-vmxnet3_indicate_packet():1052).
+However, loading twice before the VM resumes means the post_load hook
+adds the handler again, overwriting the old nvram->vmstate.  This can
+result in a use-after-free on resume because the first-registered
+callback does not delete itself (which is permitted) but the
+second-registered callback (which is not).
 
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4729
-Reported-by: Karl Mehltretter <kmehltretter@gmail.com>
-Signed-off-by: Andrew Nguyen <xmphyr@gmail.com>
-Reviewed-by: Peter Maydell <peter.maydell@linaro.org>
-Message-ID: <20261203-4729-out-of-bounds-rx-interrupt-idx-v6-1-6a0a4066fcce@gmail.com>
+Follow the pattern used by vapic.c and only register the callback
+if it has not already been registered.
+
+Cc: qemu-stable@nongnu.org
+Fixes: cf472f48d57a533c ("spapr: fix spapr-nvram migration")
+Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
+Reviewed-by: Amit Machhiwal <amachhiw@linux.ibm.com>
+Message-ID: <20261127144439.627586-3-peter.maydell@linaro.org>
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
-(cherry picked from commit 96ac69c9e9d38a139b98153bfe7a49b517abd7e3)
-(Mjt: subject redatcted to refer to vmxnet3 device, not whole hw/net*)
+(cherry picked from commit 4c3e4cd88527f865718b2e74df619728f72e675b)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
-diff --git a/hw/net/vmxnet3.c b/hw/net/vmxnet3.c
-index 24c551a0547..c5c0fdd8479 100644
---- a/hw/net/vmxnet3.c
-+++ b/hw/net/vmxnet3.c
-@@ -1382,17 +1382,18 @@ static bool vmxnet3_validate_queues(VMXNET3State *s)
+diff --git a/hw/nvram/spapr_nvram.c b/hw/nvram/spapr_nvram.c
+index a45827f6aac..f50a48f3238 100644
+--- a/hw/nvram/spapr_nvram.c
++++ b/hw/nvram/spapr_nvram.c
+@@ -231,7 +231,7 @@ static int spapr_nvram_post_load(void *opaque, int version_id)
  {
-     /*
-     * txq_num and rxq_num are total number of queues
--    * configured by guest. These numbers must not
--    * exceed corresponding maximal values.
-+    * configured by guest. These numbers must be at
-+    * least one and not exceed corresponding maximal
-+    * values.
-     */
+     SpaprNvram *nvram = VIO_SPAPR_NVRAM(opaque);
  
--    if (s->txq_num > VMXNET3_DEVICE_MAX_TX_QUEUES) {
-+    if (!s->txq_num || s->txq_num > VMXNET3_DEVICE_MAX_TX_QUEUES) {
-         qemu_log_mask(LOG_GUEST_ERROR, "vmxnet3: Bad TX queues number: %d\n",
-                       s->txq_num);
-         return false;
+-    if (nvram->blk) {
++    if (nvram->blk && !nvram->vmstate) {
+         nvram->vmstate = qemu_add_vm_change_state_handler(postload_update_cb,
+                                                           nvram);
      }
- 
--    if (s->rxq_num > VMXNET3_DEVICE_MAX_RX_QUEUES) {
-+    if (!s->rxq_num || s->rxq_num > VMXNET3_DEVICE_MAX_RX_QUEUES) {
-         qemu_log_mask(LOG_GUEST_ERROR, "vmxnet3: Bad RX queues number: %d\n",
-                       s->rxq_num);
-         return false;
-@@ -2405,11 +2406,21 @@ static int vmxnet3_post_load(void *opaque, int version_id)
-         vmxnet3_use_msix_vectors(s, VMXNET3_MAX_INTRS);
-     }
- 
--    if (!vmxnet3_validate_queues(s)) {
--        return -1;
--    }
--    if (!vmxnet3_validate_interrupts(s)) {
--        return -1;
-+    if (s->device_active) {
-+        if (!vmxnet3_validate_queues(s)) {
-+            return -1;
-+        }
-+        if (!vmxnet3_validate_interrupts(s)) {
-+            return -1;
-+        }
-+    } else {
-+        /*
-+         * Device inactive: ignore incoming state. If the guest decides to
-+         * later make the device active, vmxnet3_activate_device will overwrite
-+         */
-+        s->txq_num = 0;
-+        s->rxq_num = 0;
-+        s->event_int_idx = 0;
-     }
- 
-     return 0;
 -- 
 2.47.3
 
