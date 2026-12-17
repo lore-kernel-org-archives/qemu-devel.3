@@ -1,54 +1,53 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86211606A323
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 21:20:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 037EF606A323
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 21:21:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=maf4sSX7
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=aBCV+5aa
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeIlx-0002DT-W0; Thu, 17 Dec 2026 16:12:33 -0500
+	id 1xeIrQ-0003zK-2W; Thu, 17 Dec 2026 16:19:02 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeEEB-00055x-A0; Thu, 17 Dec 2026 11:21:38 -0500
+ id 1xeECS-0004fJ-Jo; Thu, 17 Dec 2026 11:19:42 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeEE2-0006yL-Qs; Thu, 17 Dec 2026 11:21:06 -0500
+ id 1xeECH-0003vH-Uu; Thu, 17 Dec 2026 11:19:19 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1797523016; bh=uEtdIJUrAX1lUyB7H2nP4P5a/drIEOvrbO1z4WGROLk=;
+ t=1797522941; bh=tliz9WsGu7P1JANWtdfQstggd50xA1+gSjE4vmeyxg8=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=maf4sSX7qWptJHDXxFpimkWJdd/9wLAw4XZu7n72aPVh+f8L7dhSxTIR/8lOcflzq
- L6sRDHR4lxc078iWpP5Qja4NH72Y7Tjx5/NVjaYRDVs1rK/DzOgMFDkFlGshR+7TqL
- NBHq7/C3GjGlduNIusUVOpQh48/dnbtO6mmup/kKkNTEaO6Shvef7WYv1HAVdzgn15
- JbAKD54kaRdY8QATPumdCR4nCrRYStmtAfrZlJWxHmIzX1HiFEpbRT5t2FomjIkpP5
- FnLK8/oznDDAAnUzCVPDYRu9eBBebKkzzX6VDKuhOPdKdPHfbIDAuAP+f0fRSO0c4/
- QVsH9r4PYAB2A==
+ b=aBCV+5aaa2WgC4jYdWOjrGLD8NuJy9ul67JmrSIyv8MfNUdMBxum1oQ2A7CcE8XtN
+ 6RvaiPvIrJh9GViDXsvmngc7pSfgXd1ah/AHuGugTDBvfE9Biu96F0aAPBxH8ruJG5
+ TiCOKcZGvkN6p1Wi+Sy5nt3KNtfEE8cvCjOc1EqZFLmNjfVgCWbP4AlySAgdRU4YJE
+ Op9VDf3fxl13sOKByj+lPV7xBQovRKVYNjVaEh1jqX73c8Qxkxr9Ddby/Q3U5Cj0UO
+ MBzo98R5AUY8ivPwZStA9HIgXwa4EXWq86Ybpb35ni660zxWwZ251IlLg/Ms3WtsGn
+ sje0bzfvCI06g==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id A89B91F0AD1;
- Thu, 17 Dec 2026 18:56:56 +0300 (MSK)
+ by isrv.corpit.ru (Postfix) with ESMTP id 2FC0D1F0A3B;
+ Thu, 17 Dec 2026 18:55:41 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id A617547BD66;
- Thu, 17 Dec 2026 18:56:56 +0300 (MSK)
+ by tsrv.corpit.ru (Postfix) with ESMTP id 2D5B847BD14;
+ Thu, 17 Dec 2026 18:55:41 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id 84EF7F02E0; Thu, 17 Dec 2026 18:56:56 +0300 (MSK)
+ id 25A88F024E; Thu, 17 Dec 2026 18:55:41 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org,
- Manos Pitsidianakis <manos.pitsidianakis@linaro.org>,
- =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+Cc: qemu-stable@nongnu.org, David Woodhouse <dwmw@amazon.co.uk>,
+ Hui Peng <benquike@gmail.com>, Paul Durrant <paul@xen.org>,
  Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-11.1.5 40/56] virtio-console: skip NUL terminator in port name
-Date: Thu, 17 Dec 2026 18:55:34 +0300
-Message-ID: <20261217155557.2570656-40-mjt@tls.msk.ru>
+Subject: [Stable-10.0.17 20/52] hw/i386/kvm/xen_evtchn: Fix off-by-one in
+ do_remove_pci_vector()
+Date: Thu, 17 Dec 2026 18:54:41 +0300
+Message-ID: <20261217155527.2551635-20-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
-References: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
+In-Reply-To: <qemu-stable-10.0.17-20261217183944@cover.tls.msk.ru>
+References: <qemu-stable-10.0.17-20261217183944@cover.tls.msk.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 Received-SPF: pass client-ip=212.248.84.144; envelope-from=mjt@tls.msk.ru;
  helo=isrv.corpit.ru
@@ -69,51 +68,41 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
+From: David Woodhouse <dwmw@amazon.co.uk>
 
-VIRTIO 1.4 spec says:
+The empty-word optimisation advanced pirq by 64 on top of the loop
+increment, so the first PIRQ of the following word was never examined
+and could retain a stale device binding after the device was removed.
 
-   VIRTIO_CONSOLE_PORT_NAME (7)
-
-      Sent by the device to give a tag to the port. This control command
-      is immediately followed by the UTF-8 name of the port for
-      identification within the guest (without a NUL terminator).
-
-  -  Section 5.3.6.2 Multiport Device Operation
-
-Fixes: 160600fd137a ("virtio-serial-bus: Add a port 'name' property for port discovery in guests")
-Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
-Signed-off-by: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
-Message-ID: <20261201-fix-virtio-console-port-name-v2-1-22315d496483@linaro.org>
-Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
-(cherry picked from commit 427cee693e976100237bf5a520fff59314ab5787)
+Fixes: 6096cf7877bc ("hw/xen: Support MSI mapping to PIRQ")
+Reported-by: Hui Peng <benquike@gmail.com>
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4525
+Reviewed-by: Paul Durrant <paul@xen.org>
+Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
+(cherry picked from commit c8cf485ff6ab8cb76ae1d85308cafe348b3d9880)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
-diff --git a/hw/char/virtio-serial-bus.c b/hw/char/virtio-serial-bus.c
-index c1973f0248f..9fa6664e790 100644
---- a/hw/char/virtio-serial-bus.c
-+++ b/hw/char/virtio-serial-bus.c
-@@ -409,12 +409,11 @@ static void handle_control_message(VirtIOSerial *vser,
-             virtio_stw_p(vdev, &cpkt.event, VIRTIO_CONSOLE_PORT_NAME);
-             virtio_stw_p(vdev, &cpkt.value, 1);
- 
--            buffer_len = sizeof(cpkt) + strlen(port->name) + 1;
-+            buffer_len = sizeof(cpkt) + strlen(port->name);
-             buffer = g_malloc(buffer_len);
- 
-             memcpy(buffer, &cpkt, sizeof(cpkt));
-             memcpy(buffer + sizeof(cpkt), port->name, strlen(port->name));
--            buffer[buffer_len - 1] = 0;
- 
-             send_control_msg(vser, buffer, buffer_len);
-             g_free(buffer);
+diff --git a/hw/i386/kvm/xen_evtchn.c b/hw/i386/kvm/xen_evtchn.c
+index fc6dc8fd7c8..ce2c0d86c38 100644
+--- a/hw/i386/kvm/xen_evtchn.c
++++ b/hw/i386/kvm/xen_evtchn.c
+@@ -1701,7 +1701,7 @@ static void do_remove_pci_vector(XenEvtchnState *s, PCIDevice *dev, int vector,
+          * and cache lines).
+          */
+         if (!(pirq & 63) && !(pirq_inuse_word(s, pirq))) {
+-            pirq += 64;
++            pirq += 63;
+             continue;
+         }
+         if (except_pirq && pirq == except_pirq) {
 -- 
 2.47.3
 
