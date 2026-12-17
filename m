@@ -1,55 +1,55 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3177A606A323
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 15:04:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32A65606A32C
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 15:04:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=tY8qsSNM;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=siemens.com header.i=adrian.freihofer@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=QVDvPNkF
+	dkim=pass (2048-bit key) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=HA+kxS08;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=siemens.com header.i=adrian.freihofer@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=DbIdnQOi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nongnu.org;
 	 s=lists1p-gnu-org; h=From:To:In-Reply-To:References:MIME-Version:Subject:
-	Date; bh=fGRafeifGaEGQ89pvi6iPBT+0S77YV8+ooyWPspdRiA=; b=tY8qsSNM6VkdIqYlfAQ5
-	lk5XQWbzctvsrbG1HS8B7j9Xo/hyYy+IhJ1XQt6R6drRE1KbbaB043lhIvjTdxovqQ7nIGf4OyBe4
-	LzdFlABfNkDXDLvl34conv0fTzShfcP3xoEc26gB7Nj7XgSxL0V2OFB+ZhkAxtVV8AGsSCQmCbJYy
-	rxDkZE5A+MMH+JHMwisT9F3x+CeUp8W8jefzj7620gbBQq4TlUnlC4x8HkPyVe55N/+gIaKgbl3O6
-	z1+ce+xWmui2OHBxbL5NCu4Axil/9G0BkrU3sJWRxewnO8M8ObgZBGfgOhpOXyaCnkeQWRa0rUHtc
-	X5FK0wd8dExncg==;
+	Date; bh=XHdOnqjXE8RiT0hHc+26CXhGD4DgIeSFmz5ZMDlC4Lc=; b=HA+kxS08tDJ1foSJsxTo
+	CdiU67VgJ9tH37o4TyyvyxGiEv+K0zpSw6H097QnV7yy/KlbXyzyDO4wCa2dhiVAodoEd4XOme29g
+	p/GywLCWHv52cmNZ6W7p44UE3BsMKBOcJSR6d5jgFxj8TJlZNcji4DvBd8RlGEnSSL77J40Uv/CPz
+	j8Me2nNFibVO7MokCpX7XKeGfOhF/wfE5JrMHC/PnqFmlY1BGsZUx2f+131MwoMcHS30n+TpzxtZ+
+	yC33qAKnPZ5mi++GCfgzxwbnCkCoKacn2bjKzRFqdjaDd66bqKmfJ0mxjIUz1Jg/q1oW8XHTgXFeJ
+	AoQQmFDpNREX1w==;
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeD1D-0005dT-AJ; Thu, 17 Dec 2026 10:03:43 -0500
+	id 1xeD10-0005W7-D6; Thu, 17 Dec 2026 10:03:32 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from
- <fm-1329275-202612171451410461bc5df80002074c-zFLm59@rts-flowmailer.siemens.com>)
- id 1xeCzp-0005Kh-Ff
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 10:02:31 -0500
+ <fm-1329275-2026121714514133549414c200020789-LQgmBm@rts-flowmailer.siemens.com>)
+ id 1xeCzg-0005K4-Ak
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 10:02:15 -0500
 Received: from mta-64-227.siemens.flowmailer.net ([185.136.64.227])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from
- <fm-1329275-202612171451410461bc5df80002074c-zFLm59@rts-flowmailer.siemens.com>)
- id 1xeCzj-0002jR-Bx
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 10:02:16 -0500
+ <fm-1329275-2026121714514133549414c200020789-LQgmBm@rts-flowmailer.siemens.com>)
+ id 1xeCzb-0002k0-AC
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 10:02:06 -0500
 Received: by mta-64-227.siemens.flowmailer.net with ESMTPSA id
- 202612171451410461bc5df80002074c for <qemu-devel@nongnu.org>;
+ 2026121714514133549414c200020789 for <qemu-devel@nongnu.org>;
  Thu, 17 Dec 2026 15:51:41 +0100
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
  d=siemens.com; i=adrian.freihofer@siemens.com;
  h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
- bh=fGRafeifGaEGQ89pvi6iPBT+0S77YV8+ooyWPspdRiA=;
- b=QVDvPNkFa1oea/FTuqJej7Hxja4ZFEbNc2ew/A+Odi8ER/oCDPb2OU6GfJ0H/OT927hKxK
- PGEd6NeVUQq6R2ngxaJp4KqXLCy3U72G9/2BvLRbylvmNpBlIEdN+V8gbxm7FlPLTN5qxtI3
- qJVnXq/SMv/URHLA4t+brYvDl3ez1h8q2C+BJviRTlEbMNJz+uNGVhgAcCytRXdH0zqmGmi/
- 8yiVQAOKpMuxp9NUgZBTF0bK5Xws+tZOub41UUa7zV+91C6pPO+0/6Tt6+nZMQWjAs0v/9IO
- e46dymz0SIHNeHYoTHGsGRwNWRMoSwLhJRwGa92jZ9RnslPXD3g5+xHA==;
-Date: Thu, 17 Dec 2026 15:51:30 +0100
-Subject: [PATCH v2 01/16] net/slirp: don't set the error twice when
- unlinking a Unix socket fails
+ bh=XHdOnqjXE8RiT0hHc+26CXhGD4DgIeSFmz5ZMDlC4Lc=;
+ b=DbIdnQOiPS52Mh7Ib6Rj8g/e95DTv45/HS6wNmRIaFT5b73vaxBWeBwVGHwRB3L8rDBNnW
+ wy5U/Crtxek79F4G3kam1Gp/k9ZETPzGfP8P3v/tgQ59s6AN4GnUH4c0VyP8aq35Ke4QbcJT
+ 88/+OULvYSETCAmzPwhfVifJq5c0QH7sm3AMGh/ble653rQAmmVcyae5AhnMGkpEOi4L4LNR
+ 6X4jjc5VGEjJX93ei/w3JJMorG1azxb8m5BLV/M/FlkAu2IcPVA2SuJJoyjhcSRp+qMo5DJa
+ y2/p0LMwwUN7waFPKRB7tfKXH9u5KovdsYJ4shzgA1vwGo7GctJBJEZg==;
+Date: Thu, 17 Dec 2026 15:51:32 +0100
+Subject: [PATCH v2 03/16] net/slirp: move slirp_lookup() and
+ hmp_hostfwd_remove() down
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261217-adrianf-netdev-user-hostfwd-v2-1-6351528cfae7@siemens.com>
+Message-Id: <20261217-adrianf-netdev-user-hostfwd-v2-3-6351528cfae7@siemens.com>
 References: <20261217-adrianf-netdev-user-hostfwd-v2-0-6351528cfae7@siemens.com>
 In-Reply-To: <20261217-adrianf-netdev-user-hostfwd-v2-0-6351528cfae7@siemens.com>
 To: qemu-devel@nongnu.org
@@ -65,7 +65,7 @@ Cc: Samuel Thibault <samuel.thibault@ens-lyon.org>,
 X-Flowmailer-Platform: Siemens
 Feedback-ID: 519:519-1329275:519-21489:flowmailer
 Received-SPF: pass client-ip=185.136.64.227;
- envelope-from=fm-1329275-202612171451410461bc5df80002074c-zFLm59@rts-flowmailer.siemens.com;
+ envelope-from=fm-1329275-2026121714514133549414c200020789-LQgmBm@rts-flowmailer.siemens.com;
  helo=mta-64-227.siemens.flowmailer.net
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -94,34 +94,222 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-If a stale Unix domain socket of a "hostfwd=unix:..." rule can't be
-unlinked, slirp_hostfwd() sets an error and then jumps to fail_syntax,
-which sets another one. error_setg() asserts that the error isn't set
-yet, so QEMU aborts instead of reporting the failure.
+Move slirp_lookup() and hmp_hostfwd_remove() below slirp_hostfwd(), into
+the CONFIG_HMP block of hmp_hostfwd_add(), so that the HMP host
+forwarding commands are next to each other and can use helpers defined
+after slirp_hostfwd() in later patches.
 
-Return right after setting the error instead.
+Pure code motion, no functional change.
 
-Fixes: 6d10e021318b ("Add a feature for mapping a host unix socket to a guest tcp socket")
 Reviewed-by: Marc-André Lureau <marcandre.lureau@redhat.com>
 Reviewed-by: Markus Armbruster <armbru@redhat.com>
 Signed-off-by: Adrian Freihofer <adrian.freihofer@siemens.com>
 ---
- net/slirp.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/slirp.c | 184 ++++++++++++++++++++++++++++++------------------------------
+ 1 file changed, 91 insertions(+), 93 deletions(-)
 
 diff --git a/net/slirp.c b/net/slirp.c
-index eea12e7981..f0242961cb 100644
+index 3286598b59..3ddd6a0fa2 100644
 --- a/net/slirp.c
 +++ b/net/slirp.c
-@@ -872,7 +872,7 @@ static int slirp_hostfwd(SlirpState *s, const char *redir_str, Error **errp)
+@@ -702,99 +702,6 @@ error:
+     return -1;
+ }
  
-             if (unlink(buf) < 0) {
-                 error_setg_errno(errp, errno, "Failed to unlink '%s'", buf);
--                goto fail_syntax;
-+                return -1;
-             }
-         }
-         host_addr.un.sun_family = AF_UNIX;
+-#ifdef CONFIG_HMP
+-static SlirpState *slirp_lookup(MonitorHMP *hmp, const char *id)
+-{
+-    if (id) {
+-        NetClientState *nc = qemu_find_netdev(id);
+-        if (!nc) {
+-            monitor_hmp_printf(hmp, "unrecognized netdev id '%s'\n", id);
+-            return NULL;
+-        }
+-        if (strcmp(nc->model, "user")) {
+-            monitor_hmp_printf(hmp, "invalid device specified\n");
+-            return NULL;
+-        }
+-        return DO_UPCAST(SlirpState, nc, nc);
+-    } else {
+-        if (QTAILQ_EMPTY(&slirp_stacks)) {
+-            monitor_hmp_printf(hmp, "user mode network stack not in use\n");
+-            return NULL;
+-        }
+-        return QTAILQ_FIRST(&slirp_stacks);
+-    }
+-}
+-
+-void hmp_hostfwd_remove(MonitorHMP *hmp, const QDict *qdict)
+-{
+-    /* TODO: support removing unix fwd */
+-    struct sockaddr_in host_addr = {
+-        .sin_family = AF_INET,
+-        .sin_addr = {
+-            .s_addr = INADDR_ANY,
+-        },
+-    };
+-    int host_port;
+-    char buf[256];
+-    const char *src_str, *p;
+-    SlirpState *s;
+-    int is_udp = 0;
+-    int err;
+-    const char *arg1 = qdict_get_str(qdict, "arg1");
+-    const char *arg2 = qdict_get_try_str(qdict, "arg2");
+-
+-    if (arg2) {
+-        s = slirp_lookup(hmp, arg1);
+-        src_str = arg2;
+-    } else {
+-        s = slirp_lookup(hmp, NULL);
+-        src_str = arg1;
+-    }
+-    if (!s) {
+-        return;
+-    }
+-
+-    p = src_str;
+-    if (!p || get_str_sep(buf, sizeof(buf), &p, ':') < 0) {
+-        goto fail_syntax;
+-    }
+-
+-    if (!strcmp(buf, "tcp") || buf[0] == '\0') {
+-        is_udp = 0;
+-    } else if (!strcmp(buf, "udp")) {
+-        is_udp = 1;
+-    } else {
+-        goto fail_syntax;
+-    }
+-
+-    if (get_str_sep(buf, sizeof(buf), &p, ':') < 0) {
+-        goto fail_syntax;
+-    }
+-    if (buf[0] != '\0' && !inet_aton(buf, &host_addr.sin_addr)) {
+-        goto fail_syntax;
+-    }
+-
+-    if (qemu_strtoi(p, NULL, 10, &host_port)) {
+-        goto fail_syntax;
+-    }
+-    host_addr.sin_port = htons(host_port);
+-
+-#if SLIRP_CHECK_VERSION(4, 5, 0)
+-    err = slirp_remove_hostxfwd(s->slirp, (struct sockaddr *) &host_addr,
+-            sizeof(host_addr), is_udp ? SLIRP_HOSTFWD_UDP : 0);
+-#else
+-    err = slirp_remove_hostfwd(s->slirp, is_udp, host_addr.sin_addr, host_port);
+-#endif
+-
+-    monitor_hmp_printf(hmp, "host forwarding rule for %s %s\n", src_str,
+-                       err ? "not found" : "removed");
+-    return;
+-
+- fail_syntax:
+-    monitor_hmp_printf(hmp, "invalid format\n");
+-}
+-#endif
+-
+ static int slirp_hostfwd(SlirpState *s, const char *redir_str, Error **errp)
+ {
+     union {
+@@ -953,6 +860,97 @@ static int slirp_hostfwd(SlirpState *s, const char *redir_str, Error **errp)
+ }
+ 
+ #ifdef CONFIG_HMP
++static SlirpState *slirp_lookup(MonitorHMP *hmp, const char *id)
++{
++    if (id) {
++        NetClientState *nc = qemu_find_netdev(id);
++        if (!nc) {
++            monitor_hmp_printf(hmp, "unrecognized netdev id '%s'\n", id);
++            return NULL;
++        }
++        if (strcmp(nc->model, "user")) {
++            monitor_hmp_printf(hmp, "invalid device specified\n");
++            return NULL;
++        }
++        return DO_UPCAST(SlirpState, nc, nc);
++    } else {
++        if (QTAILQ_EMPTY(&slirp_stacks)) {
++            monitor_hmp_printf(hmp, "user mode network stack not in use\n");
++            return NULL;
++        }
++        return QTAILQ_FIRST(&slirp_stacks);
++    }
++}
++
++void hmp_hostfwd_remove(MonitorHMP *hmp, const QDict *qdict)
++{
++    /* TODO: support removing unix fwd */
++    struct sockaddr_in host_addr = {
++        .sin_family = AF_INET,
++        .sin_addr = {
++            .s_addr = INADDR_ANY,
++        },
++    };
++    int host_port;
++    char buf[256];
++    const char *src_str, *p;
++    SlirpState *s;
++    int is_udp = 0;
++    int err;
++    const char *arg1 = qdict_get_str(qdict, "arg1");
++    const char *arg2 = qdict_get_try_str(qdict, "arg2");
++
++    if (arg2) {
++        s = slirp_lookup(hmp, arg1);
++        src_str = arg2;
++    } else {
++        s = slirp_lookup(hmp, NULL);
++        src_str = arg1;
++    }
++    if (!s) {
++        return;
++    }
++
++    p = src_str;
++    if (!p || get_str_sep(buf, sizeof(buf), &p, ':') < 0) {
++        goto fail_syntax;
++    }
++
++    if (!strcmp(buf, "tcp") || buf[0] == '\0') {
++        is_udp = 0;
++    } else if (!strcmp(buf, "udp")) {
++        is_udp = 1;
++    } else {
++        goto fail_syntax;
++    }
++
++    if (get_str_sep(buf, sizeof(buf), &p, ':') < 0) {
++        goto fail_syntax;
++    }
++    if (buf[0] != '\0' && !inet_aton(buf, &host_addr.sin_addr)) {
++        goto fail_syntax;
++    }
++
++    if (qemu_strtoi(p, NULL, 10, &host_port)) {
++        goto fail_syntax;
++    }
++    host_addr.sin_port = htons(host_port);
++
++#if SLIRP_CHECK_VERSION(4, 5, 0)
++    err = slirp_remove_hostxfwd(s->slirp, (struct sockaddr *) &host_addr,
++            sizeof(host_addr), is_udp ? SLIRP_HOSTFWD_UDP : 0);
++#else
++    err = slirp_remove_hostfwd(s->slirp, is_udp, host_addr.sin_addr, host_port);
++#endif
++
++    monitor_hmp_printf(hmp, "host forwarding rule for %s %s\n", src_str,
++                       err ? "not found" : "removed");
++    return;
++
++ fail_syntax:
++    monitor_hmp_printf(hmp, "invalid format\n");
++}
++
+ void hmp_hostfwd_add(MonitorHMP *hmp, const QDict *qdict)
+ {
+     const char *redir_str;
 
 -- 
 2.56.1
