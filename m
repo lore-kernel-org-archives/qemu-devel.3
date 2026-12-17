@@ -1,51 +1,52 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3E95606A323
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 21:15:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A464606A31D
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 21:16:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=roEFGs2Y
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=p3ej4OHt
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeIho-0000gv-4l; Thu, 17 Dec 2026 16:08:19 -0500
+	id 1xeIiA-0000uc-7z; Thu, 17 Dec 2026 16:08:35 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeELK-0006xJ-5I; Thu, 17 Dec 2026 11:28:45 -0500
+ id 1xeEBc-0004To-EH; Thu, 17 Dec 2026 11:18:56 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeEL2-000140-Qk; Thu, 17 Dec 2026 11:28:23 -0500
+ id 1xeEBQ-00060g-B5; Thu, 17 Dec 2026 11:18:27 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1797523015; bh=8D4JWjofBWQ5qCgxvHOi4BSCRe/UFNKnSTs7vO21Kco=;
+ t=1797522943; bh=CxRk+0+rS60dF4xLJz4JwzaPm6j7QWs3dMwO1DzpIsE=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=roEFGs2YeK48GIOXITmiVaHdeYQ5tgLDl6CJwjUPtjzMocL7ZG+PvRe/uSmOOXxsK
- lm+NID37lQpdBbbSWZ9XiKHqMBb7ndG3CbzDPnRlRGixSOXlNYYq1zhiDYeDyWsRnG
- AUb9Ui2mPJXgz/WY8QH3MdPGU3nRqH8f24wdsXfQcYY5tnhG8NOZguVMJXwu7S6zT8
- ogZrVr0b56SSPEzqowERlPuDbRt9XsQR733KmQmBUIInXRFwhVpsSaTSol0ubTxz9l
- 5Zjze1fzZdosvlFx4MqY17LLoxWV4wG1mRgfGBHDDf39ysWn+OGrpiYeKQX4yFL1vk
- 1PAYMJp3XQ9gg==
+ b=p3ej4OHtP0yJ8neHuVgOd1hHzQ/m2tNlHMhOSrOAaZsC6jUxwiFZeqV5Mtb3ZxpcZ
+ 4vQ7YkcbWYOQetiXXhVYvH3o6BQWaJn2r2+taZcViR3CbQnPx8uCmE5rrd8nOHn5Lz
+ EgX6m9WhpHSu7fZwNe4XlciLhh7ecWVVdHtRVRFQzsQr9Mo59QbSeM4J6jvCpV9pMT
+ t9iu/rAxrHnROkwf8QFExyJFf+vWaDLYYNkKd1Vm7EbnMTelM1mXcHd3Y9FIfk7Evz
+ NiWRTrZsxEmUXvJCtGGdWCRbMltsdcw8vYox45KS4XTG28XR+pJt6jsleAtDFp8cMK
+ Nc5Zuh2xFoumQ==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id 1DECF1F0AA7;
- Thu, 17 Dec 2026 18:56:55 +0300 (MSK)
+ by isrv.corpit.ru (Postfix) with ESMTP id 227ED1F0A66;
+ Thu, 17 Dec 2026 18:55:43 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id 1B96B47BD4E;
- Thu, 17 Dec 2026 18:56:55 +0300 (MSK)
+ by tsrv.corpit.ru (Postfix) with ESMTP id 1CC6847BD2D;
+ Thu, 17 Dec 2026 18:55:43 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id 14BB8F02B6; Thu, 17 Dec 2026 18:56:55 +0300 (MSK)
+ id 144BDF027A; Thu, 17 Dec 2026 18:55:43 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org, David Woodhouse <dwmw@amazon.co.uk>,
- Mark Syms <mark.syms@citrix.com>, Paul Durrant <paul@xen.org>,
+Cc: qemu-stable@nongnu.org, Dongwon Kim <dongwon.kim@intel.com>,
+ Junjie Cao <junjie.cao@linux.dev>,
+ =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-11.1.5 19/56] hw/xen: Publish backend features before setting
- state to InitWait
-Date: Thu, 17 Dec 2026 18:55:13 +0300
-Message-ID: <20261217155557.2570656-19-mjt@tls.msk.ru>
+Subject: [Stable-10.0.17 42/52] usb-host: Reset device state before updating
+ endpoints
+Date: Thu, 17 Dec 2026 18:55:03 +0300
+Message-ID: <20261217155527.2551635-42-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
-References: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
+In-Reply-To: <qemu-stable-10.0.17-20261217183944@cover.tls.msk.ru>
+References: <qemu-stable-10.0.17-20261217183944@cover.tls.msk.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -69,91 +70,80 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: David Woodhouse <dwmw@amazon.co.uk>
+From: Dongwon Kim <dongwon.kim@intel.com>
 
-The XenbusStateInitWait transition tells the frontend that the
-backend's parameters are readable, but xen_device_realize() set it
-before calling the implementation's realize method — which is what
-writes the feature nodes ('max-ring-page-order' et al. for xen-block,
-'feature-rx-copy' for xen-net).
+Closing a usb-host device does not clear the udev altsetting,
+ninterfaces or configuration. On the next open, endpoint parsing
+can use that stale state against the new device's descriptors.
 
-Linux blkfront reads 'max-ring-page-order' with xenbus_read_unsigned():
-no wait, no retry, default 0. Lose the race and it silently negotiates
-a single-page ring — 32 request slots instead of 256. A device
-hot-plugged into a running guest loses essentially every time; at boot
-the frontend doesn't come looking until long after realize finished.
-Netfront reads its feature nodes the same way.
+Clear the state in usb_host_open(), before usb_host_ep_update().
+Open rather than detach: it guarantees a clean state from the start.
+Share the helper with interface claiming so both paths clear the
+same state.
 
-Commit 240cc11369fc ("hw/xen: Avoid crash when backend watch fires too
-early") introduced this by moving the realize call after the block of
-code which both populates the initial xenstore nodes *and* sets
-InitWait. The crash it fixed was real — xen-block's realize processes
-watch events via blkconf_geometry()'s aio_poll(), and the handlers fell
-over when the nodes didn't yet exist — but only the node population
-needed to come first.
-
-So keep the node population and the 'online' write before realize, and
-move only the InitWait transition after it. A watch event during
-realize now finds the frontend in Initialising and no backend 'state'
-node, which the handlers tolerate; none of the three realize
-implementations reads the backend state. Verified against the original
-2023 crash reproducer as well as the ring-order negotiation.
-
-Fixes: 240cc11369fc ("hw/xen: Avoid crash when backend watch fires too early")
-Reported-by: Mark Syms <mark.syms@citrix.com>
-Reviewed-by: Paul Durrant <paul@xen.org>
-Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
-(cherry picked from commit 1143191d55b2b5b3008f2c993c9aedd3c39367e0)
+Cc: qemu-stable@nongnu.org
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/3189
+Suggested-by: Junjie Cao <junjie.cao@linux.dev>
+Signed-off-by: Dongwon Kim <dongwon.kim@intel.com>
+Fixes: 2b2325ff6491 ("use libusb for usb-host")
+Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+Message-ID: <20261207192319.624602-1-dongwon.kim@intel.com>
+[PMD: Slightly reworded description]
+Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+(cherry picked from commit fb0331402b13d07b877ffa0585fbd093913bd7dc)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
-diff --git a/hw/xen/xen-bus.c b/hw/xen/xen-bus.c
-index dfad2bc5085..20f0f662d69 100644
---- a/hw/xen/xen-bus.c
-+++ b/hw/xen/xen-bus.c
-@@ -1076,7 +1076,6 @@ static void xen_device_realize(DeviceState *dev, Error **errp)
-     xen_device_backend_printf(xendev, "hotplug-status", "connected");
- 
-     xen_device_backend_set_online(xendev, true);
--    xen_device_backend_set_state(xendev, XenbusStateInitWait);
- 
-     if (!xen_device_frontend_exists(xendev)) {
-         xen_device_frontend_printf(xendev, "backend", "%s",
-@@ -1087,6 +1086,19 @@ static void xen_device_realize(DeviceState *dev, Error **errp)
-         xen_device_frontend_set_state(xendev, XenbusStateInitialising, true);
+diff --git a/hw/usb/host-libusb.c b/hw/usb/host-libusb.c
+index ce52f0c0c20..1cad24301c4 100644
+--- a/hw/usb/host-libusb.c
++++ b/hw/usb/host-libusb.c
+@@ -952,6 +952,17 @@ static void usb_host_ep_update(USBHostDevice *s)
      }
+ }
  
-+    /*
-+     * The implementation's realize method may write feature nodes to
-+     * the backend area (e.g. 'max-ring-page-order' for xen-block,
-+     * 'feature-rx-copy' for xen-net). It must be called after the
-+     * backend and frontend areas are populated, because it can invoke
-+     * aio_poll() (e.g. through blkconf_geometry()) and thus process
-+     * watch events which need to read the 'state' nodes. But it must
-+     * be called *before* the backend state is set to InitWait below,
-+     * because InitWait is the frontend's cue that the backend's
-+     * feature nodes can be read; a frontend which reads them promptly
-+     * (as Linux blkfront and netfront do, without waiting or retrying)
-+     * must not find them missing.
-+     */
-     if (xendev_class->realize) {
-         xendev_class->realize(xendev, errp);
-         if (*errp) {
-@@ -1094,6 +1106,8 @@ static void xen_device_realize(DeviceState *dev, Error **errp)
-         }
-     }
- 
-+    xen_device_backend_set_state(xendev, XenbusStateInitWait);
++static void usb_host_reset_state(USBDevice *udev)
++{
++    int i;
 +
-     xendev->exit.notify = xen_device_exit;
-     qemu_add_exit_notifier(&xendev->exit);
-     return;
++    for (i = 0; i < USB_MAX_INTERFACES; i++) {
++        udev->altsetting[i] = 0;
++    }
++    udev->ninterfaces = 0;
++    udev->configuration = 0;
++}
++
+ static int usb_host_open(USBHostDevice *s, libusb_device *dev, int hostfd)
+ {
+     USBDevice *udev = USB_DEVICE(s);
+@@ -1003,6 +1014,7 @@ static int usb_host_open(USBHostDevice *s, libusb_device *dev, int hostfd)
+     libusb_get_device_descriptor(dev, &s->ddesc);
+     usb_host_get_port(s->dev, s->port, sizeof(s->port));
+ 
++    usb_host_reset_state(udev);
+     usb_ep_init(udev);
+     usb_host_ep_update(s);
+ 
+@@ -1366,11 +1378,7 @@ static int usb_host_claim_interfaces(USBHostDevice *s, int configuration)
+     g_autoptr(libusb_config_descriptor) conf = NULL;
+     int rc, i, claimed;
+ 
+-    for (i = 0; i < USB_MAX_INTERFACES; i++) {
+-        udev->altsetting[i] = 0;
+-    }
+-    udev->ninterfaces   = 0;
+-    udev->configuration = 0;
++    usb_host_reset_state(udev);
+ 
+     usb_host_detach_kernel(s);
+ 
 -- 
 2.47.3
 
