@@ -1,61 +1,110 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CD44606A31D
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 22:52:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4797D606A31D
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 22:52:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bL3GBixZ
+	dkim=pass (1024-bit key, unprotected) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ESIuha1k;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1Qxnr0Mn;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=2H8rGT+P;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1DWarHK8
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeKJG-0007rc-CU; Thu, 17 Dec 2026 17:50:50 -0500
+	id 1xeKJq-0000O3-57; Thu, 17 Dec 2026 17:51:30 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xeIhF-0000j0-Mw
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 16:07:55 -0500
-Received: from sea.source.kernel.org ([172.234.252.31])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xeIh3-0007DC-0R
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 16:07:22 -0500
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 1E92844188;
- Thu, 17 Dec 2026 21:07:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B8B01F000D9;
- Thu, 17 Dec 2026 21:06:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797541620;
- bh=1gc6zCt7lTgIasiFAuKaVmtEOEsyweWSLf9ycx3xD7I=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=bL3GBixZQGZEFJ1awgPGzW/61onrFV18Ra874N1M0dzMny016fFjRiqyJdUvQP18x
- EqW9g591j1spC3myfZdiYEDHSJBuREoMsbB2Y5H4PdOTZM9owBOzn+R9gDCfZU9+8S
- k11Cebb04wxTH94OcD4A3KIH6tF8xRFjZK9sHb26ijWH4omjmQ6Zk3Rv4uVUWS7nRM
- mxNeepGxsSSXVDv3WlzufZppLU7Nd9GQt8zQdXf38LyNhpCEiEcTJWA4Eo9bBtzc0T
- 3ug8UZWWRfBPjbR2D0qPXSCnSxmBbS6p9BdGIbl22O0Z5yOF5JnRrZGUCJNVd0+PsE
- fyfPnsp74wU+Q==
-From: Helge Deller <deller@kernel.org>
-To: qemu-devel@nongnu.org
-Cc: Keith Monahan <keith@techtravels.org>, Paolo Bonzini <pbonzini@redhat.com>,
- Gerd Hoffmann <kraxel@redhat.com>, Helge Deller <deller@gmx.de>,
- Richard Henderson <richard.henderson@linaro.org>,
- Mr Lalley <mr_lalley@yahoo.com>
-Subject: [PULL 4/7] hw/audio: Add HP Harmony audio (LASI audio function,
- CS4215/AD1849 codec)
-Date: Thu, 17 Dec 2026 22:06:45 +0100
-Message-ID: <20261217210648.5270-5-deller@kernel.org>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261217210648.5270-1-deller@kernel.org>
-References: <20261217210648.5270-1-deller@kernel.org>
+ (Exim 4.90_1) (envelope-from <farosas@suse.de>) id 1xeIoh-0003DJ-ET
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 16:15:22 -0500
+Received: from smtp-out2.suse.de ([195.135.223.131])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <farosas@suse.de>) id 1xeIoc-00041i-TP
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 16:15:10 -0500
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+ (No client certificate requested)
+ by smtp-out2.suse.de (Postfix) with ESMTPS id 3AA422035E;
+ Thu, 17 Dec 2026 21:15:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+ t=1797542104; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=aXLyL6Fk0dHE5soiuW5jdaKqfaVT8xKd/MrFOEl6OXI=;
+ b=ESIuha1ksSvOc2VJG1AIFOxeTCa1gHzncxqlUFTaBtFwq2R0GNaXcckfALufyR7b2Mt4yB
+ ysEyqlpPkeSWpDRxERPBstE+z0qwOxk3Wzn7YVvwrsaAPueJslmZ12nci9cA9LWbT/k0E3
+ LejVlheawkdmA3QJauINWjGFHwhSyoM=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+ s=susede2_ed25519; t=1797542104;
+ h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=aXLyL6Fk0dHE5soiuW5jdaKqfaVT8xKd/MrFOEl6OXI=;
+ b=1Qxnr0MnKB+kl81Yw7fK8A/BWAiqCtrT8zWjYTBO+r0rk6JLxulYoBxqoSMDm7gIIdgFmI
+ 1bTdJ9KdDcoalUDA==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+ t=1797542103; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=aXLyL6Fk0dHE5soiuW5jdaKqfaVT8xKd/MrFOEl6OXI=;
+ b=2H8rGT+POWRj5PFtUSyn4acfqMNrI7sOjHY8wBrolkpPGQYmMWiU5AGx56lctvnMK+EQ3l
+ Jr67WNIqThmGowqVUGj+mbaKsTG5Aj8dsb35dNr7a+RM1JxXGw3VfK0VgcEZ1CFYmhvNgG
+ EvsAgS8x9b/HLFiVzh+Jy1NjupihHwA=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+ s=susede2_ed25519; t=1797542103;
+ h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=aXLyL6Fk0dHE5soiuW5jdaKqfaVT8xKd/MrFOEl6OXI=;
+ b=1DWarHK8MBPvfltnrjKz4JmHQNKDz1pcRuxLAAbfsFb9Ld+UY+cX9/Bic6irQiFj5L1ovs
+ jxBtEpJkFIQAhiCg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+ (No client certificate requested)
+ by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id B74C31348F;
+ Thu, 17 Dec 2026 21:15:02 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+ by imap1.dmz-prg2.suse.org with ESMTPSA id K8MpFNZQJGtHKQAAD6G6ig
+ (envelope-from <farosas@suse.de>); Thu, 17 Dec 2026 21:15:02 +0000
+From: Fabiano Rosas <farosas@suse.de>
+To: Peter Xu <peterx@redhat.com>, qemu-devel@nongnu.org
+Cc: Jiri Denemark <jdenemar@redhat.com>, Serge Hallyn <sergeh@kernel.org>,
+ Juraj Marcin <jmarcin@redhat.com>, peterx@redhat.com, Vladimir
+ Sementsov-Ogievskiy <vsementsov@yandex-team.ru>, =?utf-8?Q?Daniel_P_=2E?=
+ =?utf-8?Q?_Berrang=C3=A9?=
+ <berrange@redhat.com>, Haresh Khandelwal <hakhande@redhat.com>
+Subject: Re: [PATCH RFC 00/21] migration: Handshake feature
+In-Reply-To: <20261207191644.1521268-1-peterx@redhat.com>
+References: <20261207191644.1521268-1-peterx@redhat.com>
+Date: Thu, 17 Dec 2026 18:15:00 -0300
+Message-ID: <87fqvvvcbv.fsf@suse.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=172.234.252.31; envelope-from=deller@kernel.org;
- helo=sea.source.kernel.org
-X-Spam_score_int: -30
-X-Spam_score: -3.1
-X-Spam_bar: ---
-X-Spam_report: (-3.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.98,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+Content-Type: text/plain
+X-Spam-Score: -13.30
+X-Spamd-Result: default: False [-13.30 / 50.00]; SUSE_INTERNAL_BYPASS(-9.00)[];
+ BAYES_HAM(-3.00)[100.00%]; NEURAL_HAM_LONG(-1.00)[-1.000];
+ NEURAL_HAM_SHORT(-0.20)[-1.000]; MIME_GOOD(-0.10)[text/plain];
+ RCVD_VIA_SMTP_AUTH(0.00)[]; ARC_NA(0.00)[];
+ RCVD_TLS_ALL(0.00)[]; MIME_TRACE(0.00)[0:+];
+ MISSING_XM_UA(0.00)[]; RCPT_COUNT_SEVEN(0.00)[9];
+ MID_RHS_MATCH_FROM(0.00)[];
+ DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+ FROM_HAS_DN(0.00)[]; TO_DN_SOME(0.00)[];
+ FROM_EQ_ENVFROM(0.00)[]; TO_MATCH_ENVRCPT_ALL(0.00)[];
+ RCVD_COUNT_TWO(0.00)[2];
+ DBL_BLOCKED_OPENRESOLVER(0.00)[gitlab.com:url,imap1.dmz-prg2.suse.org:helo]
+Received-SPF: pass client-ip=195.135.223.131; envelope-from=farosas@suse.de;
+ helo=smtp-out2.suse.de
+X-Spam_score_int: -43
+X-Spam_score: -4.4
+X-Spam_bar: ----
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -68,1038 +117,436 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Keith Monahan <keith@techtravels.org>
+Peter Xu <peterx@redhat.com> writes:
 
-Found in the HP 712, HP 715/64-100, HP 725 and B132L-B180L workstations.
-Register layout per the "712 I/O Subsystem ERS". Playback and record
-each have a pair of 4 KiB page registers (next/current). While the codec
-is out of reset a queued next page moves to current as soon as the
-current one is done, leaving the "next empty" status bit (PN/RN) set;
-DSTATUS.IE only gates that onto the interrupt line.  A direction with no
-queued page idles.
+> CI: https://gitlab.com/peterx/qemu/-/pipelines/3164522321
+>
+> This is my first attempt to introduce the handshake feature, slightly
+> bigger than I thought, so let me still tag it RFCv1.
+>
 
-Both directions run off the codec's single sample clock.
+I have some comments on the general direction that don't quite fit in a
+single patch, I'll try to summarize them here, even if I may have
+already mentioned something.
 
-Signed-off-by: Keith Monahan <keith@techtravels.org
-Signed-off-by: Helge Deller <deller@gmx.de>
----
- hw/audio/harmony.c         | 896 +++++++++++++++++++++++++++++++++++++
- hw/audio/trace-events      |  10 +
- include/hw/audio/harmony.h |  76 ++++
- 3 files changed, 982 insertions(+)
- create mode 100644 hw/audio/harmony.c
- create mode 100644 include/hw/audio/harmony.h
+> In case unclear, this is definitely not for 11.2..
+>
+> One quick mention is, I have already fed this to LLM for a full round of
+> review, and I should have addressed most of the issues I think matter.  I
+> actually wonder if Rust is as helpful now when with AI review covering
+> likely all possible memory leaks..  Well, another question, let's leave it
+> for later.
+>
+> Background
+> ==========
+>
+> QEMU migration used to be almost single-way traffic: the source runs in a
+> loop dumping device states, destination QEMU receives things and apply.
+>
+> There're return path enabled when selected (should be almost always happen
+> in modern Libvirt), however it doesn't really happen much except some
+> trivial messages like MIG_CMD_PING, or MIG_CMD_OPEN_RETURN_PATH... which
+> seems to be not very helpful, yet.
+>
+> The last message was important, though, called MIG_RP_MSG_SHUT, which dest
+> QEMU sends back to safely close off the migration stream and acknowledge
+> the switchover transition.  But that's all about it.
+>
+> What is migration handshake?
+> ============================
+>
+> Migration handshake is a new phase added into the beginning of the QEMU
+> live migration routine, so that both sides of QEMUs can have a talk over
+> things before the migration process really kicks off.
+>
+> It will also be part of the old SETUP state on both sides.  It means no new
+> migration states are added, however there will be something more done
+> during the SETUP phase now comparing to before this series.
+>
+> To properly define this process, it has quite a few attributes that are
+> different from the generic migration routine:
+>
+> - Not performance critical
+>
+>   At least yet, by design. I assumed it makes sense to not worry about fast
+>   or slow this process happens, because during SETUP nothing is really sent
+>   (esepcially, RAM), so it should have zero impact on the performance of
+>   migration later on.
+>
+> - Bi-directional
+>
+>   It should be a conversation, not a single-direction dump anymore.  It
+>   should happen on the main thread before anything else starts happening.
+>
+>   During this process, the source and destination QEMUs can talk to each
+>   other freely, following some protocol we define, exchanging information
+>   either for context setup (similar to vmstate handler SETUP, in terms of
+>   what save_setup() hook does, but now there will be round-trips), or help
+>   decide / figure out what could happen later in the real migration
+>   process.
+>
+>   For this, QEMUFile isn't proper anymore because it's single-directioned,
+>   we need to operate on iochannels.
+>
+> - Flexible
+>
+>   It should be extremely flexible, so it should be trivial to exchange any
+>   form of data.  OTOH, the current migration stream is actually not as
+>   flexible: the VMSD is still flexible, but the rest are almost binary
+>   dumps and they're dead rules we need to follow.
+>
+> - Easy to maintain compatibility
+>
+>   Here, it is not about being compatible with old binaries without
+>   handshake, but it's about easy to keep compatibility with binaries with
+>   an _older_ handshake after we merge a first version.
+>
+>   One goal of the procotol design is, it should be easy to either add new
+>   sub-features into it, or even change the whole protocol.
+>
+>   The former (add new elements) are almost certain to happen, the latter
+>   (completely change of protocol) should be doable but not planned.  The
+>   hope is after proper review we make the latter less likely to happen by
+>   making it right since the start.  It's like QEMU_VM_FILE_VERSION now is 3
+>   and at least I was not around when it was 1 or 2 and it hasn't changed
+>   for a very long time.
+>
+> Problems
+> ========
+>
+> We shouldn't introduce new code with no good reason.  I'll list a few
+> problems that may further be built on top of a basic handshake feature
+> described above.
+>
+> We may or may not fix all the problems ultimately, but handshake should be
+> a dependency if we do.  Also, this also may not be the complete list of
+> things handshake can do, but just to start brainstorming such.
+>
+> Channel Establishment
+> ---------------------
+>
+> This used to be chaos, and one major reason why I worked on this: I want to
+> get rid of this code after 6 years.
+>
+> I was part to blame when I was working on the postcopy preempt feature,
+> which was concurrently happening with Juan's work on multifd. None of us
+> noticed migration introduced quite a few types of channels on its own, and
+> none noticed the importance of managing the channels properly.
+>
+> At that time, it was hard to notice, because nobody planned to enable
+> multifd and postcopy together at all yet.  However, now when we start to
+> allow people enable both.  Even with current master branch, when a postcopy
+> got interrupted with multifd=on, we will not re-initiate the multifd
+> channels, ignoring them completely.  It was working only by accident that
+> when we check "if main and multifd channels are all setup" we took the dead
+> multifd channels into account, and it's also an accident we can clean up
+> the multifd channels after postcopy finally completed.
+>
+> Even before that, we have channel race conditions even between the main
+> channel and e.g. multifd channels.  One can refer to Manish's work in
+> 6720c2b3272.
+>
+> With handshake, we can synchronously create each type of channel, then
+> since the handshake happens on the main thread, the main thread cannot race
+> with anything else either.
+>
+> This sub-feature is already implemented in this series, and it is the only
+> sub-feature implemented so far.
+>
+> Sync capabilities / parameters
+> ------------------------------
+>
+> Migration requires both sides of QEMUs to setup exactly the same migration
+> parameters and capabilities.  If some of them not set right, then things
+> can explode in weird ways.
+>
+> That is the kind of thing that when we do with Libvirt we don't need to
+> worry at all, but whenever we do migration with QEMU it feels slightly odd.
+>
+> Ideally, we can synchronize all these in the handshake routine.
+>
+> This series didn't yet do it, even if it seems cheap and trivial.  One
+> reason is I haven't settled how to do it for all capabilities / parameters,
+>
+> One being the handshake parameter itself, which is less of a concern,
+> because we can enable handshake on new machine types unconditionally, then
+> people can forget this parameter forever (old machines types should not use
+> it at all).
+>
 
-diff --git a/hw/audio/harmony.c b/hw/audio/harmony.c
-new file mode 100644
-index 0000000000..613d9aa85e
---- /dev/null
-+++ b/hw/audio/harmony.c
-@@ -0,0 +1,896 @@
-+/*
-+ * HP Harmony audio (LASI audio function, CS4215/AD1849 codec)
-+ *
-+ * Found in the 712, 715/64-100, 725 and B132L-B180L.  Register layout per
-+ * the "712 I/O Subsystem ERS".  Playback and record each have a pair of
-+ * 4 KiB page registers (next/current).  While the codec is out of reset a
-+ * queued next page moves to current as soon as the current one is done,
-+ * leaving the "next empty" status bit (PN/RN) set, DSTATUS.IE only gates
-+ * that onto the interrupt line.  A direction with no queued page idles.
-+ * Both directions run off the codec's single sample clock.
-+ *
-+ * Copyright (c) 2026 Keith Monahan <keith@techtravels.org>
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+
-+#include "qemu/osdep.h"
-+#include <math.h>
-+#include "qemu/bswap.h"
-+#include "qemu/log.h"
-+#include "qapi/error.h"
-+#include "hw/core/irq.h"
-+#include "hw/core/qdev-properties.h"
-+#include "hw/audio/harmony.h"
-+#include "migration/vmstate.h"
-+#include "system/address-spaces.h"
-+#include "system/dma.h"
-+#include "trace.h"
-+
-+#define HARMONY_ID          0x00
-+#define HARMONY_RESET       0x04
-+#define HARMONY_CNTL        0x08
-+#define HARMONY_GAINCTL     0x0c
-+#define HARMONY_PNXTADD     0x10
-+#define HARMONY_PCURADD     0x14
-+#define HARMONY_RNXTADD     0x18
-+#define HARMONY_RCURADD     0x1c
-+#define HARMONY_DSTATUS     0x20
-+#define HARMONY_OV          0x24
-+#define HARMONY_PIO         0x28
-+#define HARMONY_DIAG        0x3c
-+
-+#define RESET_RST           0x00000001
-+
-+#define CNTL_C              0x80000000
-+#define CNTL_CODEC_REV_SHIFT 20
-+#define CNTL_CODEC_REV_MASK 0x0ff00000
-+#define CNTL_FORMAT_SHIFT   6
-+#define CNTL_FORMAT_MASK    0x000000c0
-+#define CNTL_STEREO         0x00000020
-+#define CNTL_RATE_MASK      0x0000001f
-+
-+#define FMT_S16BE           0
-+#define FMT_ULAW            1
-+#define FMT_ALAW            2
-+#define FMT_U8              3
-+
-+#define GAINCTL_HE          0x08000000
-+#define GAINCTL_LE          0x04000000
-+#define GAINCTL_SE          0x02000000
-+#define GAINCTL_IS          0x01000000
-+#define GAINCTL_IN_R_SHIFT  16
-+#define GAINCTL_IN_L_SHIFT  12
-+#define GAINCTL_OUT_L_SHIFT 6
-+#define GAINCTL_OUT_R_SHIFT 0
-+
-+#define DSTATUS_IE          0x80000000
-+#define DSTATUS_PN          0x00000200
-+#define DSTATUS_PC          0x00000100
-+#define DSTATUS_RN          0x00000002
-+#define DSTATUS_RC          0x00000001
-+
-+#define OV_OV               0x00000001
-+#define PIO_PO              0x00000002
-+#define DIAG_CO             0x00000001
-+
-+/* audio ticks with nothing to transfer before the host voices are stopped */
-+#define HARMONY_IDLE_TICKS  5
-+
-+/* CNTL rate field to sample rate; 0 = reserved encoding */
-+static const int harmony_rates[32] = {
-+    [0x08] = 8000,  [0x09] = 16000, [0x0a] = 27429, [0x0b] = 32000,
-+    [0x0e] = 48000, [0x0f] = 9600,  [0x10] = 5513,  [0x11] = 11025,
-+    [0x12] = 18900, [0x13] = 22050, [0x14] = 37800, [0x15] = 44100,
-+    [0x16] = 33075, [0x17] = 6615,
-+};
-+
-+/* Q12 input gain, 1.5 dB steps */
-+static int32_t harmony_in_gain[16];
-+
-+static void harmony_init_tables(void)
-+{
-+    int i;
-+
-+    for (i = 0; i < 16; i++) {
-+        harmony_in_gain[i] = lrint(4096.0 * pow(10.0, 1.5 * i / 20.0));
-+    }
-+}
-+
-+/*
-+ * G.711 u-law/A-law conversion, derived from Sun Microsystems' g711.c.
-+ * This was released for unrestricted use. The segment tables have been
-+ * replaced by g711_segment().
-+ */
-+static int16_t ulaw_to_s16(uint8_t u)
-+{
-+    int t;
-+
-+    u = ~u;
-+    t = ((u & 0x0f) << 3) + 0x84;
-+    t <<= (u & 0x70) >> 4;
-+    return (u & 0x80) ? (0x84 - t) : (t - 0x84);
-+}
-+
-+static int16_t alaw_to_s16(uint8_t a)
-+{
-+    int t, seg;
-+
-+    a ^= 0x55;
-+    t = (a & 0x0f) << 4;
-+    seg = (a & 0x70) >> 4;
-+    if (seg == 0) {
-+        t += 8;
-+    } else {
-+        t = (t + 0x108) << (seg - 1);
-+    }
-+    return (a & 0x80) ? t : -t;
-+}
-+
-+/* smallest segment whose end ((base << seg) - 1) is >= val */
-+static int g711_segment(int val, int base)
-+{
-+    int seg;
-+
-+    for (seg = 0; seg < 8; seg++) {
-+        if (val < (base << seg)) {
-+            break;
-+        }
-+    }
-+    return seg;
-+}
-+
-+static uint8_t s16_to_ulaw(int16_t s)
-+{
-+    int val = s >> 2, mask, seg;
-+
-+    if (val < 0) {
-+        val = -val;
-+        mask = 0x7f;
-+    } else {
-+        mask = 0xff;
-+    }
-+    val = MIN(val, 8159) + 33;
-+    seg = g711_segment(val, 0x40);
-+    if (seg >= 8) {
-+        return 0x7f ^ mask;
-+    }
-+    return ((seg << 4) | ((val >> (seg + 1)) & 0x0f)) ^ mask;
-+}
-+
-+static uint8_t s16_to_alaw(int16_t s)
-+{
-+    int val = s >> 3, mask, seg;
-+    uint8_t aval;
-+
-+    if (val >= 0) {
-+        mask = 0xd5;
-+    } else {
-+        mask = 0x55;
-+        val = -val - 1;
-+    }
-+    seg = g711_segment(val, 0x20);
-+    if (seg >= 8) {
-+        return 0x7f ^ mask;
-+    }
-+    aval = seg << 4;
-+    aval |= (val >> (seg < 2 ? 1 : seg)) & 0x0f;
-+    return aval ^ mask;
-+}
-+
-+static int harmony_format(HarmonyState *s)
-+{
-+    return (s->cntl & CNTL_FORMAT_MASK) >> CNTL_FORMAT_SHIFT;
-+}
-+
-+static int harmony_channels(HarmonyState *s)
-+{
-+    return (s->cntl & CNTL_STEREO) ? 2 : 1;
-+}
-+
-+/* guest bytes per frame */
-+static int harmony_bpf(HarmonyState *s)
-+{
-+    return (harmony_format(s) == FMT_S16BE ? 2 : 1) * harmony_channels(s);
-+}
-+
-+static int harmony_freq(HarmonyState *s)
-+{
-+    int freq = harmony_rates[s->cntl & CNTL_RATE_MASK];
-+
-+    return freq ? freq : 8000;
-+}
-+
-+/*
-+ * DMA does not stop when IE is cleared: HP-UX stops a stream by leaving
-+ * pages queued with IE clear, and on the next open expects to find both
-+ * next registers drained (PN and RN set) again.
-+ */
-+static bool harmony_running(HarmonyState *s)
-+{
-+    return !(s->reset & RESET_RST);
-+}
-+
-+static void harmony_update_irq(HarmonyState *s)
-+{
-+    int level = (s->dstatus & DSTATUS_IE) &&
-+                (!s->pnxt_valid || !s->rnxt_valid);
-+
-+    if (level != s->irq_level) {
-+        s->irq_level = level;
-+        trace_harmony_irq(level);
-+        qemu_set_irq(s->irq, level);
-+    }
-+}
-+
-+static void harmony_set_voices(HarmonyState *s, bool out, bool in)
-+{
-+    if (out != s->out_active) {
-+        s->out_active = out;
-+        s->starved = false;
-+        if (s->voice_out) {
-+            audio_be_set_active_out(s->audio_be, s->voice_out, out);
-+        }
-+    }
-+    if (in != s->in_active) {
-+        s->in_active = in;
-+        s->in_rd = s->in_wr;
-+        if (s->voice_in) {
-+            audio_be_set_active_in(s->audio_be, s->voice_in, in);
-+        }
-+    }
-+}
-+
-+static bool harmony_busy(HarmonyState *s)
-+{
-+    return harmony_running(s) &&
-+           (s->pcur_valid || s->pnxt_valid || s->rcur_valid || s->rnxt_valid);
-+}
-+
-+/*
-+ * Voices start as soon as there is a page to transfer.  They are stopped
-+ * only by harmony_out_cb after a sustained idle spell: drivers leave both
-+ * directions empty for a moment at every page boundary, and restarting a
-+ * host capture stream that often loses its input.
-+ */
-+static void harmony_update_active(HarmonyState *s)
-+{
-+    bool out;
-+
-+    if (!harmony_running(s)) {
-+        s->rec_seen = false;
-+        harmony_set_voices(s, false, false);
-+        return;
-+    }
-+    if (s->rcur_valid || s->rnxt_valid) {
-+        s->rec_seen = true;
-+    }
-+    out = s->out_active || harmony_busy(s);
-+    harmony_set_voices(s, out, out && s->rec_seen);
-+}
-+
-+/* Start the queued next page in any direction that has finished its last */
-+static void harmony_load(HarmonyState *s)
-+{
-+    if (!harmony_running(s)) {
-+        return;
-+    }
-+    if (!s->pcur_valid && s->pnxt_valid) {
-+        s->pcuradd = s->pnxtadd;
-+        s->poff = 0;
-+        s->pcur_valid = true;
-+        s->pnxt_valid = false;
-+        trace_harmony_page("play", s->pcuradd);
-+    }
-+    if (!s->rcur_valid && s->rnxt_valid) {
-+        s->rcuradd = s->rnxtadd;
-+        s->roff = 0;
-+        s->rcur_valid = true;
-+        s->rnxt_valid = false;
-+        trace_harmony_page("rec", s->rcuradd);
-+    }
-+    harmony_update_irq(s);
-+}
-+
-+static int16_t harmony_get_sample(HarmonyState *s, const uint8_t *p)
-+{
-+    switch (harmony_format(s)) {
-+    case FMT_S16BE:
-+        return (int16_t)lduw_be_p(p);
-+    case FMT_ULAW:
-+        return ulaw_to_s16(*p);
-+    case FMT_ALAW:
-+        return alaw_to_s16(*p);
-+    default:
-+        return (int16_t)((*p - 0x80) << 8);
-+    }
-+}
-+
-+static void harmony_put_sample(HarmonyState *s, uint8_t *p, int16_t v)
-+{
-+    switch (harmony_format(s)) {
-+    case FMT_S16BE:
-+        stw_be_p(p, v);
-+        break;
-+    case FMT_ULAW:
-+        *p = s16_to_ulaw(v);
-+        break;
-+    case FMT_ALAW:
-+        *p = s16_to_alaw(v);
-+        break;
-+    default:
-+        *p = (v >> 8) + 0x80;
-+        break;
-+    }
-+}
-+
-+/* Fetch n playback frames from guest memory into out_buf as S16 stereo */
-+static void harmony_play_fetch(HarmonyState *s, int n)
-+{
-+    int bpf = harmony_bpf(s);
-+    int bps = harmony_format(s) == FMT_S16BE ? 2 : 1;
-+    bool stereo = harmony_channels(s) == 2;
-+    int32_t att_l = s->out_att[(s->gainctl >> GAINCTL_OUT_L_SHIFT) & 0x3f];
-+    int32_t att_r = s->out_att[(s->gainctl >> GAINCTL_OUT_R_SHIFT) & 0x3f];
-+    int i;
-+
-+    /*
-+     * HE/LE/SE are not used to mute the host output: HP-UX 10.20 sets all
-+     * three while idle and clears all three for playback, the opposite of
-+     * the "enable" reading in the Linux and BSD drivers.  The host output
-+     * stands for whichever jack is in use; attenuation still applies.
-+     */
-+    if (!s->pcur_valid) {
-+        memset(s->out_buf, 0, n * 4);
-+        return;
-+    }
-+
-+    dma_memory_read(&address_space_memory, s->pcuradd + s->poff,
-+                    s->dma_buf, n * bpf, MEMTXATTRS_UNSPECIFIED);
-+    for (i = 0; i < n; i++) {
-+        const uint8_t *p = s->dma_buf + i * bpf;
-+        int16_t l = harmony_get_sample(s, p);
-+        int16_t r = stereo ? harmony_get_sample(s, p + bps) : l;
-+
-+        s->out_buf[2 * i] = MIN(MAX((l * att_l) >> 15, INT16_MIN), INT16_MAX);
-+        s->out_buf[2 * i + 1] = MIN(MAX((r * att_r) >> 15, INT16_MIN),
-+                                    INT16_MAX);
-+    }
-+}
-+
-+/* Store n record frames (host input or silence) into guest memory */
-+static void harmony_rec_store(HarmonyState *s, int n)
-+{
-+    int bpf = harmony_bpf(s);
-+    int bps = harmony_format(s) == FMT_S16BE ? 2 : 1;
-+    bool stereo = harmony_channels(s) == 2;
-+    int32_t g_l = harmony_in_gain[(s->gainctl >> GAINCTL_IN_L_SHIFT) & 0xf];
-+    int32_t g_r = harmony_in_gain[(s->gainctl >> GAINCTL_IN_R_SHIFT) & 0xf];
-+    uint32_t got = MIN(s->in_wr - s->in_rd, (uint32_t)n);
-+    uint32_t i;
-+
-+    for (i = 0; i < got; i++) {
-+        uint32_t j = (s->in_rd + i) & (HARMONY_IN_RING - 1);
-+
-+        s->in_buf[2 * i] = s->in_ring[2 * j];
-+        s->in_buf[2 * i + 1] = s->in_ring[2 * j + 1];
-+    }
-+    s->in_rd += got;
-+    trace_harmony_rec_read(n, got, s->in_wr - s->in_rd);
-+    memset(s->in_buf + 2 * got, 0, (n - got) * 4);
-+
-+    for (i = 0; i < n; i++) {
-+        int32_t l = (s->in_buf[2 * i] * g_l) >> 12;
-+        int32_t r = (s->in_buf[2 * i + 1] * g_r) >> 12;
-+        uint8_t *p = s->dma_buf + i * bpf;
-+
-+        if (l != (int16_t)l || r != (int16_t)r) {
-+            s->ov |= OV_OV;
-+            l = MIN(MAX(l, INT16_MIN), INT16_MAX);
-+            r = MIN(MAX(r, INT16_MIN), INT16_MAX);
-+        }
-+        if (stereo) {
-+            harmony_put_sample(s, p, l);
-+            harmony_put_sample(s, p + bps, r);
-+        } else {
-+            harmony_put_sample(s, p, (l + r) / 2);
-+        }
-+    }
-+    dma_memory_write(&address_space_memory, s->rcuradd + s->roff,
-+                     s->dma_buf, n * bpf, MEMTXATTRS_UNSPECIFIED);
-+}
-+
-+/*
-+ * Retire finished pages and start queued ones.  Returns true if a direction
-+ * ran out with nothing queued: the transfer then waits for the driver to
-+ * service the interrupt rather than consuming more of this audio tick.
-+ */
-+static bool harmony_page_end(HarmonyState *s)
-+{
-+    /* a format change mid-page can leave less than a frame; drop it */
-+    int bpf = harmony_bpf(s);
-+    bool p_end = s->pcur_valid && s->poff + bpf > HARMONY_PAGE_SIZE;
-+    bool r_end = s->rcur_valid && s->roff + bpf > HARMONY_PAGE_SIZE;
-+
-+    if (p_end) {
-+        s->pcur_valid = false;
-+    }
-+    if (r_end) {
-+        s->rcur_valid = false;
-+    }
-+    harmony_load(s);
-+    if ((p_end && !s->pcur_valid) || (r_end && !s->rcur_valid)) {
-+        trace_harmony_starved(!s->pcur_valid, !s->rcur_valid);
-+        return true;
-+    }
-+    return false;
-+}
-+
-+/*
-+ * Transfer up to the given number of frames, as far as the output voice
-+ * accepts them.  Stops early, marking the stream starved, when a direction
-+ * runs out with nothing queued.
-+ */
-+static void harmony_fill(HarmonyState *s, int frames)
-+{
-+    while (frames > 0) {
-+        int bpf, n;
-+        size_t written;
-+
-+        if (harmony_page_end(s)) {
-+            s->starved = true;
-+            break;
-+        }
-+        if (!(s->pcur_valid || s->rcur_valid)) {
-+            break;
-+        }
-+        s->starved = false;
-+
-+        bpf = harmony_bpf(s);
-+        n = MIN(frames, HARMONY_MIX_FRAMES);
-+        if (s->pcur_valid) {
-+            n = MIN(n, (HARMONY_PAGE_SIZE - s->poff) / bpf);
-+        }
-+        if (s->rcur_valid) {
-+            n = MIN(n, (HARMONY_PAGE_SIZE - s->roff) / bpf);
-+        }
-+
-+        harmony_play_fetch(s, n);
-+        written = audio_be_write(s->audio_be, s->voice_out, s->out_buf, n * 4);
-+        n = written / 4;
-+        if (n == 0) {
-+            break;
-+        }
-+        if (s->pcur_valid) {
-+            s->poff += n * bpf;
-+        }
-+        if (s->rcur_valid) {
-+            harmony_rec_store(s, n);
-+            s->roff += n * bpf;
-+        }
-+        frames -= n;
-+    }
-+}
-+
-+/*
-+ * A page queued while the stream is starved is picked up at once instead
-+ * of at the next audio tick.  Backends that call back rarely (like PulseAudio
-+ * after an underrun raises its latency) would otherwise hold the stream to
-+ * one page per tick.  The voice only accepts what it has room for, so this
-+ * cannot run ahead of the host clock.  While record is in use, wait for
-+ * its page too so the two directions stay in step.
-+ */
-+static void harmony_resume(HarmonyState *s)
-+{
-+    if (!s->starved || !s->out_active || !s->voice_out) {
-+        return;
-+    }
-+    if (s->rec_seen && !s->rcur_valid) {
-+        return;
-+    }
-+    harmony_fill(s, INT_MAX / 4);
-+}
-+
-+static void harmony_out_cb(void *opaque, int avail)
-+{
-+    HarmonyState *s = opaque;
-+
-+    harmony_fill(s, avail / 4);
-+
-+    if (harmony_busy(s)) {
-+        s->idle_ticks = 0;
-+    } else if (++s->idle_ticks >= HARMONY_IDLE_TICKS) {
-+        s->idle_ticks = 0;
-+        s->rec_seen = false;
-+        harmony_set_voices(s, false, false);
-+        return;
-+    }
-+    harmony_update_active(s);
-+}
-+
-+/*
-+ * Drain the input voice into the ring.  Keep at most a quarter second of
-+ * backlog so a host input running faster than the codec clock doesn't
-+ * build up latency.
-+ */
-+static void harmony_in_cb(void *opaque, int avail)
-+{
-+    HarmonyState *s = opaque;
-+    uint32_t max_backlog = MIN(harmony_freq(s) / 4, HARMONY_IN_RING - 1);
-+    int frames = avail / 4;
-+
-+    trace_harmony_in_cb(avail);
-+    while (frames > 0) {
-+        int n = MIN(frames, HARMONY_MIX_FRAMES);
-+        size_t got = audio_be_read(s->audio_be, s->voice_in, s->in_buf, n * 4);
-+        int i;
-+
-+        n = got / 4;
-+        if (n == 0) {
-+            break;
-+        }
-+        for (i = 0; i < n; i++) {
-+            uint32_t j = (s->in_wr + i) & (HARMONY_IN_RING - 1);
-+
-+            s->in_ring[2 * j] = s->in_buf[2 * i];
-+            s->in_ring[2 * j + 1] = s->in_buf[2 * i + 1];
-+        }
-+        s->in_wr += n;
-+        frames -= n;
-+    }
-+    if (s->in_wr - s->in_rd > max_backlog) {
-+        s->in_rd = s->in_wr - max_backlog;
-+    }
-+}
-+
-+static void harmony_open_voices(HarmonyState *s)
-+{
-+    struct audsettings as = {
-+        .freq = harmony_freq(s),
-+        .nchannels = 2,
-+        .fmt = AUDIO_FORMAT_S16,
-+        .big_endian = HOST_BIG_ENDIAN,
-+    };
-+
-+    if (s->voice_out && as.freq == s->freq) {
-+        return;
-+    }
-+    s->freq = as.freq;
-+    trace_harmony_config(as.freq, harmony_format(s), harmony_channels(s));
-+
-+    s->voice_out = audio_be_open_out(s->audio_be, s->voice_out, "harmony.out",
-+                                     s, harmony_out_cb, &as);
-+    s->voice_in = audio_be_open_in(s->audio_be, s->voice_in, "harmony.in",
-+                                   s, harmony_in_cb, &as);
-+
-+    /* reopening leaves the voices inactive; restore their state */
-+    if (s->voice_out) {
-+        audio_be_set_active_out(s->audio_be, s->voice_out, s->out_active);
-+    }
-+    if (s->voice_in) {
-+        audio_be_set_active_in(s->audio_be, s->voice_in, s->in_active);
-+    }
-+    harmony_update_active(s);
-+}
-+
-+static const char *harmony_reg_name(hwaddr addr)
-+{
-+    switch (addr) {
-+    case HARMONY_ID:        return "ID";
-+    case HARMONY_RESET:     return "RESET";
-+    case HARMONY_CNTL:      return "CNTL";
-+    case HARMONY_GAINCTL:   return "GAINCTL";
-+    case HARMONY_PNXTADD:   return "PNXTADD";
-+    case HARMONY_PCURADD:   return "PCURADD";
-+    case HARMONY_RNXTADD:   return "RNXTADD";
-+    case HARMONY_RCURADD:   return "RCURADD";
-+    case HARMONY_DSTATUS:   return "DSTATUS";
-+    case HARMONY_OV:        return "OV";
-+    case HARMONY_PIO:       return "PIO";
-+    case HARMONY_DIAG:      return "DIAG";
-+    default:                return "?";
-+    }
-+}
-+
-+static uint64_t harmony_read(void *opaque, hwaddr addr, unsigned size)
-+{
-+    HarmonyState *s = opaque;
-+    uint32_t val = 0;
-+
-+    switch (addr) {
-+    case HARMONY_ID:
-+        val = s->id;
-+        break;
-+    case HARMONY_RESET:
-+        val = s->reset;
-+        break;
-+    case HARMONY_CNTL:
-+        /* control writes complete at once, so C never reads back set */
-+        val = (s->cntl & ~(CNTL_C | CNTL_CODEC_REV_MASK)) |
-+              (s->codec_rev << CNTL_CODEC_REV_SHIFT);
-+        break;
-+    case HARMONY_GAINCTL:
-+        val = s->gainctl;
-+        break;
-+    case HARMONY_PNXTADD:
-+        val = s->pnxtadd;
-+        break;
-+    case HARMONY_PCURADD:
-+        val = s->pcuradd + s->poff;
-+        break;
-+    case HARMONY_RNXTADD:
-+        val = s->rnxtadd;
-+        break;
-+    case HARMONY_RCURADD:
-+        val = s->rcuradd + s->roff;
-+        break;
-+    case HARMONY_DSTATUS:
-+        val = s->dstatus & DSTATUS_IE;
-+        val |= s->pnxt_valid ? 0 : DSTATUS_PN;
-+        val |= s->rnxt_valid ? 0 : DSTATUS_RN;
-+        if (harmony_running(s)) {
-+            val |= s->pcur_valid ? DSTATUS_PC : 0;
-+            val |= s->rcur_valid ? DSTATUS_RC : 0;
-+        }
-+        break;
-+    case HARMONY_OV:
-+        val = s->ov;
-+        break;
-+    case HARMONY_PIO:
-+        val = s->pio & PIO_PO;
-+        break;
-+    case HARMONY_DIAG:
-+        val = (s->reset & RESET_RST) ? 0 : DIAG_CO;
-+        break;
-+    default:
-+        qemu_log_mask(LOG_UNIMP, "harmony: read from unknown register "
-+                      "0x%" HWADDR_PRIx "\n", addr);
-+        break;
-+    }
-+
-+    trace_harmony_reg_read(addr, harmony_reg_name(addr), val);
-+    return val;
-+}
-+
-+static void harmony_write(void *opaque, hwaddr addr, uint64_t val64,
-+                          unsigned size)
-+{
-+    HarmonyState *s = opaque;
-+    uint32_t val = val64;
-+
-+    trace_harmony_reg_write(addr, harmony_reg_name(addr), val);
-+
-+    switch (addr) {
-+    case HARMONY_RESET:
-+        s->reset = val & RESET_RST;
-+        harmony_load(s);
-+        harmony_update_active(s);
-+        break;
-+    case HARMONY_CNTL:
-+        s->cntl = val & ~CNTL_C;
-+        harmony_open_voices(s);
-+        break;
-+    case HARMONY_GAINCTL:
-+        s->gainctl = val;
-+        break;
-+    case HARMONY_PNXTADD:
-+        s->pnxtadd = val;
-+        s->pnxt_valid = true;
-+        harmony_load(s);
-+        harmony_update_active(s);
-+        harmony_resume(s);
-+        break;
-+    case HARMONY_RNXTADD:
-+        s->rnxtadd = val;
-+        s->rnxt_valid = true;
-+        harmony_load(s);
-+        harmony_update_active(s);
-+        harmony_resume(s);
-+        break;
-+    case HARMONY_DSTATUS:
-+        s->dstatus = val & DSTATUS_IE;
-+        harmony_load(s);
-+        harmony_update_irq(s);
-+        harmony_update_active(s);
-+        break;
-+    case HARMONY_OV:
-+        s->ov = val & OV_OV;
-+        break;
-+    case HARMONY_PIO:
-+        s->pio = val & PIO_PO;
-+        break;
-+    case HARMONY_ID:
-+    case HARMONY_PCURADD:
-+    case HARMONY_RCURADD:
-+    case HARMONY_DIAG:
-+        qemu_log_mask(LOG_GUEST_ERROR, "harmony: write to read-only register "
-+                      "%s\n", harmony_reg_name(addr));
-+        break;
-+    default:
-+        qemu_log_mask(LOG_UNIMP, "harmony: write to unknown register "
-+                      "0x%" HWADDR_PRIx "\n", addr);
-+        break;
-+    }
-+}
-+
-+static const MemoryRegionOps harmony_ops = {
-+    .read = harmony_read,
-+    .write = harmony_write,
-+    .endianness = DEVICE_BIG_ENDIAN,
-+    .valid = {
-+        .min_access_size = 1,
-+        .max_access_size = 4,
-+    },
-+    .impl = {
-+        .min_access_size = 4,
-+        .max_access_size = 4,
-+    },
-+};
-+
-+static void harmony_reset_hold(Object *obj, ResetType type)
-+{
-+    HarmonyState *s = HARMONY(obj);
-+
-+    s->reset = 0;
-+    s->cntl = 0x08;     /* 8 kHz, S16BE, mono */
-+    s->gainctl = 0;
-+    s->pnxtadd = 0;
-+    s->rnxtadd = 0;
-+    s->dstatus = 0;
-+    s->ov = 0;
-+    s->pio = 0;
-+    s->pcuradd = 0;
-+    s->poff = 0;
-+    s->rcuradd = 0;
-+    s->roff = 0;
-+    s->pcur_valid = false;
-+    s->pnxt_valid = false;
-+    s->rcur_valid = false;
-+    s->rnxt_valid = false;
-+
-+    harmony_update_irq(s);
-+    harmony_open_voices(s);
-+    harmony_set_voices(s, false, false);
-+    s->rec_seen = false;
-+    s->starved = false;
-+    s->idle_ticks = 0;
-+}
-+
-+static int harmony_post_load(void *opaque, int version_id)
-+{
-+    HarmonyState *s = opaque;
-+
-+    s->freq = 0;
-+    harmony_open_voices(s);
-+    if (s->voice_out) {
-+        audio_be_set_active_out(s->audio_be, s->voice_out, false);
-+    }
-+    if (s->voice_in) {
-+        audio_be_set_active_in(s->audio_be, s->voice_in, false);
-+    }
-+    s->out_active = false;
-+    s->in_active = false;
-+    s->rec_seen = false;
-+    s->starved = false;
-+    s->idle_ticks = 0;
-+    harmony_update_active(s);
-+    qemu_set_irq(s->irq, s->irq_level);
-+    return 0;
-+}
-+
-+static const VMStateDescription vmstate_harmony = {
-+    .name = "harmony",
-+    .version_id = 1,
-+    .minimum_version_id = 1,
-+    .post_load = harmony_post_load,
-+    .fields = (const VMStateField[]) {
-+        VMSTATE_UINT32(reset, HarmonyState),
-+        VMSTATE_UINT32(cntl, HarmonyState),
-+        VMSTATE_UINT32(gainctl, HarmonyState),
-+        VMSTATE_UINT32(pnxtadd, HarmonyState),
-+        VMSTATE_UINT32(rnxtadd, HarmonyState),
-+        VMSTATE_UINT32(dstatus, HarmonyState),
-+        VMSTATE_UINT32(ov, HarmonyState),
-+        VMSTATE_UINT32(pio, HarmonyState),
-+        VMSTATE_UINT32(pcuradd, HarmonyState),
-+        VMSTATE_UINT32(poff, HarmonyState),
-+        VMSTATE_UINT32(rcuradd, HarmonyState),
-+        VMSTATE_UINT32(roff, HarmonyState),
-+        VMSTATE_BOOL(pcur_valid, HarmonyState),
-+        VMSTATE_BOOL(pnxt_valid, HarmonyState),
-+        VMSTATE_BOOL(rcur_valid, HarmonyState),
-+        VMSTATE_BOOL(rnxt_valid, HarmonyState),
-+        VMSTATE_INT32(irq_level, HarmonyState),
-+        VMSTATE_END_OF_LIST()
-+    }
-+};
-+
-+static void harmony_realize(DeviceState *dev, Error **errp)
-+{
-+    HarmonyState *s = HARMONY(dev);
-+    int i;
-+
-+    /*
-+     * Output attenuation is 1.5 dB per step.  HP-UX puts its 0 dB play gain
-+     * at attenuation 6 (range -84..+9 dB), so that step is unity here and
-+     * the steps below it amplify, saturating at full scale.
-+     */
-+    for (i = 0; i < 64; i++) {
-+        s->out_att[i] = lrint(32768.0 *
-+                              pow(10.0, -1.5 * (i - s->out_unity_att) / 20.0));
-+    }
-+
-+    if (!audio_be_check(&s->audio_be, errp)) {
-+        return;
-+    }
-+
-+    harmony_open_voices(s);
-+    if (!s->voice_out) {
-+        error_setg(errp, "harmony: initializing audio output failed");
-+        return;
-+    }
-+}
-+
-+static void harmony_unrealize(DeviceState *dev)
-+{
-+    HarmonyState *s = HARMONY(dev);
-+
-+    if (s->voice_in) {
-+        audio_be_close_in(s->audio_be, s->voice_in);
-+        s->voice_in = NULL;
-+    }
-+    if (s->voice_out) {
-+        audio_be_close_out(s->audio_be, s->voice_out);
-+        s->voice_out = NULL;
-+    }
-+}
-+
-+static void harmony_init(Object *obj)
-+{
-+    HarmonyState *s = HARMONY(obj);
-+    SysBusDevice *sbd = SYS_BUS_DEVICE(obj);
-+
-+    memory_region_init_io(&s->mmio, obj, &harmony_ops, s, "harmony",
-+                          HARMONY_MMIO_SIZE);
-+    sysbus_init_mmio(sbd, &s->mmio);
-+    sysbus_init_irq(sbd, &s->irq);
-+}
-+
-+static const Property harmony_properties[] = {
-+    DEFINE_AUDIO_PROPERTIES(HarmonyState, audio_be),
-+    /* revision 0x14 = no teleshare, 0x15 = teleshare */
-+    DEFINE_PROP_UINT32("id", HarmonyState, id, 0x00140000),
-+    DEFINE_PROP_UINT8("codec-rev", HarmonyState, codec_rev, 0x02),
-+    DEFINE_PROP_UINT8("out-unity-att", HarmonyState, out_unity_att, 6),
-+};
-+
-+static void harmony_class_init(ObjectClass *oc, const void *data)
-+{
-+    DeviceClass *dc = DEVICE_CLASS(oc);
-+    ResettableClass *rc = RESETTABLE_CLASS(oc);
-+
-+    harmony_init_tables();
-+
-+    dc->realize = harmony_realize;
-+    dc->unrealize = harmony_unrealize;
-+    dc->vmsd = &vmstate_harmony;
-+    dc->desc = "HP Harmony audio";
-+    set_bit(DEVICE_CATEGORY_SOUND, dc->categories);
-+    device_class_set_props(dc, harmony_properties);
-+    rc->phases.hold = harmony_reset_hold;
-+}
-+
-+static const TypeInfo harmony_info = {
-+    .name          = TYPE_HARMONY,
-+    .parent        = TYPE_SYS_BUS_DEVICE,
-+    .instance_size = sizeof(HarmonyState),
-+    .instance_init = harmony_init,
-+    .class_init    = harmony_class_init,
-+};
-+
-+static void harmony_register_types(void)
-+{
-+    type_register_static(&harmony_info);
-+}
-+
-+type_init(harmony_register_types)
-diff --git a/hw/audio/trace-events b/hw/audio/trace-events
-index 30f5921545..99d39075c2 100644
---- a/hw/audio/trace-events
-+++ b/hw/audio/trace-events
-@@ -61,3 +61,13 @@ virtio_snd_handle_event(void) "event queue callback called"
- virtio_snd_pcm_stream_flush(uint32_t stream) "flushing stream %"PRIu32
- virtio_snd_handle_tx_xfer(void) "tx queue callback called"
- virtio_snd_handle_rx_xfer(void) "rx queue callback called"
-+
-+# harmony.c
-+harmony_reg_read(uint64_t addr, const char *name, uint32_t val) "0x%02"PRIx64" %s -> 0x%08x"
-+harmony_reg_write(uint64_t addr, const char *name, uint32_t val) "0x%02"PRIx64" %s <- 0x%08x"
-+harmony_irq(int level) "irq %d"
-+harmony_page(const char *dir, uint32_t addr) "%s page 0x%08x"
-+harmony_starved(int play, int rec) "no next page queued (play %d rec %d)"
-+harmony_rec_read(int want, int got, int backlog) "want %d got %d frames, backlog %d"
-+harmony_in_cb(int avail) "input voice has %d bytes"
-+harmony_config(int freq, int fmt, int channels) "%d Hz format %d channels %d"
-diff --git a/include/hw/audio/harmony.h b/include/hw/audio/harmony.h
-new file mode 100644
-index 0000000000..0a0f6c4dfa
---- /dev/null
-+++ b/include/hw/audio/harmony.h
-@@ -0,0 +1,76 @@
-+/*
-+ * HP Harmony audio (LASI audio function, CS4215/AD1849 codec)
-+ *
-+ * Copyright (c) 2026 Keith Monahan <keith@techtravels.org>
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+
-+#ifndef HW_AUDIO_HARMONY_H
-+#define HW_AUDIO_HARMONY_H
-+
-+#include "hw/core/sysbus.h"
-+#include "qemu/audio.h"
-+#include "qom/object.h"
-+
-+#define TYPE_HARMONY "harmony"
-+OBJECT_DECLARE_SIMPLE_TYPE(HarmonyState, HARMONY)
-+
-+#define HARMONY_MMIO_SIZE       0x1000
-+#define HARMONY_PAGE_SIZE       4096
-+#define HARMONY_MIX_FRAMES      1024
-+#define HARMONY_IN_RING         8192    /* frames, power of 2 */
-+
-+struct HarmonyState {
-+    SysBusDevice parent_obj;
-+
-+    MemoryRegion mmio;
-+    qemu_irq irq;
-+    AudioBackend *audio_be;
-+    SWVoiceOut *voice_out;
-+    SWVoiceIn *voice_in;
-+
-+    /* properties */
-+    uint32_t id;
-+    uint8_t codec_rev;
-+    uint8_t out_unity_att;
-+
-+    /* registers */
-+    uint32_t reset;
-+    uint32_t cntl;
-+    uint32_t gainctl;
-+    uint32_t pnxtadd;
-+    uint32_t rnxtadd;
-+    uint32_t dstatus;       /* IE only, PN/RN are below */
-+    uint32_t ov;
-+    uint32_t pio;
-+
-+    /* DMA engine, playback and record share the codec sample clock */
-+    uint32_t pcuradd;
-+    uint32_t poff;
-+    uint32_t rcuradd;
-+    uint32_t roff;
-+    bool pcur_valid;
-+    bool pnxt_valid;        /* PN = !pnxt_valid */
-+    bool rcur_valid;
-+    bool rnxt_valid;        /* RN = !rnxt_valid */
-+
-+    int irq_level;
-+    int freq;
-+    int32_t out_att[64];    /* Q15 per attenuation step */
-+
-+    int16_t out_buf[HARMONY_MIX_FRAMES * 2];
-+    int16_t in_buf[HARMONY_MIX_FRAMES * 2];
-+    /* host input captured by the input voice, consumed at the codec clock */
-+    int16_t in_ring[HARMONY_IN_RING * 2];
-+    uint32_t in_rd;
-+    uint32_t in_wr;
-+    bool out_active;
-+    bool in_active;
-+    bool rec_seen;
-+    bool starved;
-+    int idle_ticks;
-+    uint8_t dma_buf[HARMONY_MIX_FRAMES * 4];
-+};
-+
-+#endif
--- 
-2.54.0
+But that's not what this series does, right?
 
+This is something I'd like you to clarify. Can't we move the handshake
+earlier? Take the main URL and start an extra connection there for the
+handshake, do all the talk, close that channel and then proceed with the
+channel-sync? I don't like how this series needs so many prereq. patches
+when in theory the handshake should be just one thing added at the very
+start of migration.
+
+TLS aside, of course.
+
+> The other one is TLS where it is used even before handshake happens: if we
+> say the handshake should happen on a TLS encrypted channel, then we may
+> need to have a whitelist not syncing because TLS will need to be specified
+> correctly on both sides (even if we can sync most of the rest).
+>
+> CoCo SETUP phase
+> ----------------
+>
+> CoCo setup phase may require multiple handshakes between the source and
+> destination VM instances, please refer to Artem's document here:
+>
+
+Let's begin converging on the terms, what about using "handshake" for
+the "ability to exchange messages before migration starts". It starts
+when src decides and ends when everything is configured and both sides
+are ready to start the actual migration. Or does the COCO use-case
+actually requires a second handshake_init?
+
+> https://lore.kernel.org/r/f4f34bc3dd22c0e47b5ee764b1a4db8940cbbbec.camel@gmail.com
+> https://github.com/dedekind/dedekind-share/blob/master/2026/tdx-live-migration.md#setup-session-1
+>
+> Guest ABI verification
+> ----------------------
+>
+> Currently, if we try to migrate a source QEMU to a destination QEMU but
+> some of the guest ABI doesn't match, the migration will normally happily
+> start, until converge happen and all data dumped to destination, seeing an
+> error somewhere and boom migration failed.
+>
+> It could happen in many forms.
+>
+> When source somehow contains some extra devices that dest doesn't have,
+> then dest may fail at end stage finding some extra device state nowhere to
+> apply.
+>
+> When it's the dest having extra devices, it could try to load those device
+> states finding that the incoming stream isn't the device state it wants.
+>
+> Or what is more commonly happening is, both sides have exactly the same
+> device setup and QEMU cmdlines, but then maybe the dest host had an older
+> kernel that miss some feature the VM needs, so it can only detects it after
+> trying to enable it, again, only at the very last stage of migration.
+>
+> We could do better if with a handshake mechanism: we can try to figure it
+> out during the handshake.  The worst case is we can dump all device states
+> in advance while VM stopped for a short while, but that's still tricky to
+> be done right if the post_load() on dest QEMU may access guest memory,
+> which is common.  We need to work it out, but all these if ever working
+> will rely on something like handshake to start with.
+>
+> Design
+> ======
+>
+> Main channel isolation
+> ----------------------
+>
+> The first thing this series does (roughly what the initial 15 patches do)
+> is to paving way for a handshake to happen either in the migration thread
+> (source QEMU) or the loadvm coroutine (dest QEMU).
+
+I find this super backwards. The migration thread and the coroutine are
+the very well-established bounds of the migration execution. The
+handshake was supposed to be something that happens before that and only
+for a brief moment. IOW, if the thread and the coroutine are live, the
+migration is also live.
+
+Adding a preliminary step that talks over the network and has its own
+requirements is sooner or later going to require changes that affect the
+thread/coroutine in ways that break the subtle relationships they have
+with other parts of the code.
+
+The handshake should happen either on the main threads or on its own
+dedicated thread. It does what it needs and exits. Then the migration
+begins as usual.
+
+> It's still a shame that we haven't landed threadify loadvm work or I
+> don't need to make some code work for both, but it's still not a lot
+> of code, so it's less of a concern, almost about a `QemuEvent'
+> variance that works for both cases (`MigEvent').
+>
+
+Actually the coroutine model seems to fit the handshake concept better,
+no? Because it can keep yielding at every step.
+
+> The isolation work is to postpone QEMUFile creation and setup until after
+> one point, so that it'll be easy for me to start injecting the handshake
+> logic to be before it but after the main channel is ready (in form of
+> QIOChannel, not QEMUFile).
+>
+> Handshake core
+> --------------
+>
+> Due to the attributes I listed for a handshake process, this proposal is
+> based on a full JSON scheme to do handshake.  It means, source and dest
+> QEMUs will talk in JSON blobs.  It might be slow, which hopefully isn't a
+> major issue.  OTOH, it's extremely flexible and extensible.
+>
+> And it definitely looks very like QMP, but a simpler version.  We have the
+> json parser already around to use, reliable and well tested.
+
+stupid idea: Could we start a QMP monitor that has one end on src and
+another on dst and make the handshake be just a series of QMP commands?
+
+> Those are major reasons I didn't go further to explore something like
+> Protobuf from discussion with Fabiano offlist, but still happy to
+> change if there're good reasons I didn't find.
+>
+> I still introduced a very small header to make recv() of JSON easier (to
+> include a length, also this actually trivially work for binary blob too,
+> but maybe not necessarily needed).  Message Format:
+>
+>   +------------+--------------+------------------------------+
+>   | MAGIC (4B) | MSG_LEN (4B) |       Message Body (JSON)    |
+>   +------------+--------------+------------------------------+
+>
+> I introduced another 32bit magic for it ("XMIG", represents "eXchange
+> MIGration") dumped into the main channel to say handshake enabled.
+> Following it, there will be a trivial version handshake and that's it.
+>
+> For each JSON, it can be anything in form of (TYPE required, CONTENTS
+> optional):
+>
+>   {"type": TYPE, "*contents": { CONTENTS } }
+>
+> Currently it looks like this:
+>
+>   # Source sends its handshake version
+>   Send: { "type": "handshake-init", "contents": { "version": v_src } }
+>
+>   # Dest sends back its handshake version
+>   Recv: { "type": "handshake-init", "contents": { "version": v_dst } }
+>
+>   # Source sends the final version to use
+>   Send: { "type": "handshake-init", "contents": { "version": v_final } }
+>
+>   # Dest acknowledge
+>   Recv: { "type": "ok" }
+>
+> Note that even if it's a conversation, it's still the source QEMU that is
+> driving the talk.
+>
+
+It's definitely weird to see some _recv on the src side.
+
+> All of it is implemented in patch "migration/handshake: core".
+>
+> Handshake v1 protocol
+> ---------------------
+>
+> Based on the simple scheme defined, I further defined the v1 of the
+> handshake protocol.
+>
+> The idea is we can have a list of sub-features to use, both sides of QEMU
+> will synchronize on the list of features to enable first, then walk over
+> all the features.  It looks like this:
+>
+>   # Source sends its own list of features
+>   Send: { "type": "features-list",
+>           "contents": { "features": [ "feat1", "feat2", "feat3", ... ] } }
+>
+>   # Dest responds with its preferred list of features
+>   Recv: { "type": "features-list",
+>           "contents": { "features": [ "feat1", "feat2", "feat4", ... ] } }
+>
+>     (note: normally dest may not send feat4 at all if it notices src
+>      missing it.. but trying to give an example to demostrate the subset
+>      calculation below..)
+>
+>   # Source sends final list of features to use
+>   Send: { "type": "features-list",
+>           "contents": { "features": [ "feat1", "feat2" ] } }
+>
+>   # Dest ack
+>   Recv: { "type": "ok" }
+>
+>   (for each feature... do below...)
+>
+>   # Source starts handshake feature "feat1"
+>   Send: { "type": "feature-start", "contents": { "name": "feat1" } }
+>
+>   # Dest ack
+>   Recv: { "type": "ok" }
+>
+>   # (feature protocol happens... offered in feature handlers)
+>
+>   # Source ends the handshake process of "feat1"
+>   Send: { "type": "feature-end", "contents": { "name": "feat1" } }
+>
+>   # Dest ack
+>   Recv: { "type": "ok" }
+>
+>   (after running all features...)
+>
+>   # Source says, handshake all complete
+>   Send: { "type": "handshake-complete" }
+>
+>   # Dest ack
+>   Recv: { "type": "ok" }
+>
+> The patch "migration/handshake: Introduce v1 protocol" implemented this v1
+> protocol, with no sub-feature introduced.
+>
+> Then, right after that patch, it's the patch that introduced the first and
+> only sub-feature this series introduced, which is the "channel-sync"
+> sub-feature.
+>
+> For each of the patch, there're rich commit logs to read, hopefully
+> addressing anything that worth mentioning.  If not, please shoot.
+>
+> Comments welcomed, thanks.
+>
+> Peter Xu (21):
+>   migration: Introduce migration_outgoing_resume()
+>   migration: Split migration_start_outgoing() logic into two parts
+>   migration/postcopy: Convert postcopy_do_resume() to take errp
+>   migration/postcopy: Move resume path main channel setup to thread
+>   migration/postcopy: Postpone dest resume path main channel process
+>   migration/postcopy: postcopy_pause_incoming() works without rp
+>   migration: Introduce migration_state_fail_unless_cancelling()
+>   migration: Provide a fail label for failure with Error
+>   migration/bg-snapshot: Make fail path allow SETUP phase
+>   migration/multifd: Refactor multifd_send_setup() failure path
+>   migration/multifd: Add tracepoints for setup and state cleanup
+>   migration/postcopy: Introduce postcopy_preempt_channel_wait()
+>   migration: Delay qemufiles and return path into migration thread
+>   migration: Introduce migration_channel_process_incoming_one()
+>   migration: Allow incoming failure path to work for SETUP phase
+>   migration: Add "handshake" migration parameter
+>   migration/handshake: core
+>   migration/handshake: Introduce v1 protocol
+>   migration/handshake: Introduce sub-feature "channel-sync"
+>   tests/migration-test: Rename the double-failure postcopy test
+>   tests/migration-test: Handshake test cases
+>
+>  qapi/migration.json                    |    8 +
+>  migration/handshake.h                  |   69 ++
+>  migration/migration.h                  |   14 +
+>  migration/multifd.h                    |    2 +-
+>  migration/options.h                    |    1 +
+>  migration/postcopy-ram.h               |    1 +
+>  migration/channel.c                    |  119 ++-
+>  migration/handshake.c                  | 1236 ++++++++++++++++++++++++
+>  migration/migration-hmp-cmds.c         |    4 +
+>  migration/migration.c                  |  279 ++++--
+>  migration/multifd.c                    |   50 +-
+>  migration/options.c                    |   10 +
+>  migration/postcopy-ram.c               |   18 +-
+>  migration/savevm.c                     |   37 +-
+>  migration/socket.c                     |   10 +
+>  tests/qtest/migration/postcopy-tests.c |   33 +-
+>  tests/qtest/migration/precopy-tests.c  |   24 +
+>  tests/qtest/migration/tls-tests.c      |   38 +
+>  migration/meson.build                  |    1 +
+>  migration/trace-events                 |    9 +
+>  20 files changed, 1782 insertions(+), 181 deletions(-)
+>  create mode 100644 migration/handshake.h
+>  create mode 100644 migration/handshake.c
 
