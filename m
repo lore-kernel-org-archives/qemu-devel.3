@@ -1,55 +1,54 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0096606A31D
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 22:21:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 645E3606A31D
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 22:22:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=xijiuwCK
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=wcuu2WSE
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeJhT-00013i-3d; Thu, 17 Dec 2026 17:11:54 -0500
+	id 1xeJqz-0002t9-TV; Thu, 17 Dec 2026 17:21:41 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeEQ4-00082z-86; Thu, 17 Dec 2026 11:33:41 -0500
+ id 1xeEXy-0001AQ-3r; Thu, 17 Dec 2026 11:41:49 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeEPr-0006Pv-5e; Thu, 17 Dec 2026 11:33:20 -0500
+ id 1xeEXg-0000DR-Gf; Thu, 17 Dec 2026 11:41:27 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1797523016; bh=9o2wkPHShNR3d9FO4IfQnfb9/oxkM428sRcjxjc6X5c=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=xijiuwCKjtUoEKnBccaa7vu55DlI760ahd0jd21OpHl7oMjA3lpDJ0WsmYixjsoT7
- JMWg0SMY0YUC8oWuGAkXnZrH68xxpP0z1BOYfY+iGSlBGvllVrPY2T0tV33RXtvn7Q
- +Tt5Pn/ahKx8eh/fCSkxLuhGnwvkorv282ZWOHu1ZyJX83Dcd2eQmy8q/3CvFruYpQ
- ipXO7dpQkYxLnruyoo02xRGAhHO9pQjspMIEMVSeLrUs7IbFpluUMbUO7hzMKHcaY2
- rxOOoV9449W1BYGm8znjGmKJ+U676qUxjQjNRC3IqA0r+eWBr+l26aSRAlBuPpOaBT
- +YVRDeuY/M0bg==
+ t=1797520774; bh=9J2KooF6/z968c0OuzK1kfX6vNVhRm/SIxQipDG0AIc=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To;
+ b=wcuu2WSECzLig15cSjTR9iY8L43AsrkwElc+BvxjES0qnrWLfr1KFxD+WSKXkic2N
+ pm+gyfCkmKoB/t2whKVU9FE20uBZf+Xy908vgMhHW5VmgIzHZuSgx3qh+a1H/aWlPA
+ G167sI/mJPdeot6y0jyE2DwfpXRfBDorchdUirph25VCmVq6/Bsv1q94dhOkX6U0sP
+ 2TQl8/jO238GgH0zkczHyggbIDmo7KPno01CKzcNRbZK+EdNASRvur99bDAjWq3nyZ
+ 20fCMmgPONVi7Vs/SZbtrbQFkKUgOWL4GTY3b2+aD9oXqb6/7qZ4PCet8Is3yOFacC
+ vpkK1UbJti2Fw==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id C2DA81F0ADA;
- Thu, 17 Dec 2026 18:56:56 +0300 (MSK)
-Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id C020F47BD6C;
- Thu, 17 Dec 2026 18:56:56 +0300 (MSK)
-Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id 955B1F02EA; Thu, 17 Dec 2026 18:56:56 +0300 (MSK)
-From: Michael Tokarev <mjt@tls.msk.ru>
-To: qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org,
- =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- Peter Maydell <peter.maydell@linaro.org>, Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-11.1.5 45/56] net: Handle QIO_CHANNEL_ERR_BLOCK in
- net_stream_data_send()
-Date: Thu, 17 Dec 2026 18:55:39 +0300
-Message-ID: <20261217155557.2570656-45-mjt@tls.msk.ru>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
-References: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
+ by isrv.corpit.ru (Postfix) with ESMTP id 201711F09D4;
+ Thu, 17 Dec 2026 18:19:34 +0300 (MSK)
+Received: from [192.168.177.130] (mjt.wg.tls.msk.ru [192.168.177.130])
+ by tsrv.corpit.ru (Postfix) with ESMTP id 019F547B76A;
+ Thu, 17 Dec 2026 18:19:33 +0300 (MSK)
+Message-ID: <186e3b24-c797-4f87-ab90-9a8d88d5a3fe@tls.msk.ru>
+Date: Thu, 17 Dec 2026 18:19:33 +0300
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 00/11] hexagon: qfloat fixes
+To: Brian Cain <brian.cain@oss.qualcomm.com>, qemu-devel@nongnu.org
+Cc: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ QEMU Stable <qemu-stable@nongnu.org>
+References: <20261212155006.1321281-1-brian.cain@oss.qualcomm.com>
+ <6ace210b-07fd-4b14-a896-99e5a514c767@tls.msk.ru>
+ <073ae009-30d7-44bb-a320-e8baa46bd4c4@oss.qualcomm.com>
+Content-Language: en-US, ru-RU
+From: Michael Tokarev <mjt@tls.msk.ru>
+In-Reply-To: <073ae009-30d7-44bb-a320-e8baa46bd4c4@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 Received-SPF: pass client-ip=212.248.84.144; envelope-from=mjt@tls.msk.ru;
  helo=isrv.corpit.ru
 X-Spam_score_int: -19
@@ -69,52 +68,27 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+On 12/17/26 18:16, Brian Cain wrote:
 
-Commit 1f9c890fa3b6 ("net: stream: move to QIO to enable additional
-parameters") changed a recv() call to qio_channel_read(), but kept
-the errno test.
-A would-block read is reported as QIO_CHANNEL_ERR_BLOCK, not -1 with
-EWOULDBLOCK, so it fell through to net_fill_rstate() with a negative
-size and hit its assertion. Check the QIO result instead and return
-G_SOURCE_CONTINUE.
+> Sorry about that - I don't know if it makes things easier or harder for you the way that I did it. But I omitted -stable for those because they're 
+> "only" test cases, thinking of minimizing the content being applied to -stable.
 
-Cc: qemu-stable@nongnu.org
-Fixes: 1f9c890fa3b6 ("net: stream: move to QIO to enable additional parameters")
-Reported-by: Peter Maydell <peter.maydell@linaro.org>
-Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
-Reviewed-by: Peter Maydell <peter.maydell@linaro.org>
-Message-ID: <20261208153541.89661-2-philmd@oss.qualcomm.com>
-(cherry picked from commit 5b88a02799072d2caa59544eeca431a41c17b9f2)
-Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
+There's definitely noting to be sorry about here.
+I tend to include the test cases when it isn't
+too much work - because this way we've a way to verify
+it if actually works in stable series too.  The prob
+is not about the number of changes but about having
+some minimal way to verify if it all works ok.  And
+the tests makes that more possible.
 
-diff --git a/net/stream_data.c b/net/stream_data.c
-index 73b45da9fe3..f376d6a1847 100644
---- a/net/stream_data.c
-+++ b/net/stream_data.c
-@@ -97,11 +97,9 @@ gboolean net_stream_data_send(QIOChannel *ioc, GIOCondition condition,
-     const char *buf;
- 
-     size = qio_channel_read(d->ioc, buf1, sizeof(buf1), NULL);
--    if (size < 0) {
--        if (errno != EWOULDBLOCK) {
--            goto eoc;
--        }
--    } else if (size == 0) {
-+    if (size == QIO_CHANNEL_ERR_BLOCK) {
-+        return G_SOURCE_CONTINUE;
-+    } else if (size <= 0) {
-         /* end of connection */
-     eoc:
-         d->ioc_read_tag = 0;
--- 
-2.47.3
+Thanks!
 
+/mjt
 
