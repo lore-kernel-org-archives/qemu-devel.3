@@ -1,47 +1,48 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80D75606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B813606A31D
 	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 21:30:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=sNnI2Duh
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=di23wJkr
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeIyW-0006Gd-Dg; Thu, 17 Dec 2026 16:25:36 -0500
+	id 1xeJ18-0007AC-Vb; Thu, 17 Dec 2026 16:28:20 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeEOJ-0007mx-LD; Thu, 17 Dec 2026 11:31:54 -0500
+ id 1xeEEN-00058T-PF; Thu, 17 Dec 2026 11:21:42 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeEO2-0006IT-OA; Thu, 17 Dec 2026 11:31:34 -0500
+ id 1xeEED-00070s-A1; Thu, 17 Dec 2026 11:21:19 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1797523014; bh=sTvsQqI41CRw/8FLWUbbjPA8EzbZX0ASF8fUAVfChWc=;
+ t=1797523015; bh=/AJQJsolJRnHkceuNvFqkLqmKL8+Lkp9Duo1hs3aHyo=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=sNnI2DuhvnBDfFDmwIVaoOJ4kVJM0S2qDmb0AQNohKmvK2cRrIYuohN4lFc3V3mf3
- nZTybeeFeFSY1VmqEJ6TNlTZ5GRnnZts62UxZALjmuJ8T6iAy4OBWQiKd6+BT5JlhA
- MsFrZsDGbHUhSpinViZbI6iR8vARErHdjbTycZI2XW1NtJSa9mE2RkdkzoTHy+Dvnj
- DLZjbuqZ924VaDvDPD9OJDwTb9kt+nhPG1adA5uQ78VHJhuw+t3GjamTp1goKnZ71a
- BnV8wHNhawMAfsiwVWYcI8p8y9SYc7pgDnp/Ky2G8dN1x6UFjzFqb342PHbQ7GOR0q
- ypvN9lFfVO2vg==
+ b=di23wJkrH0/tdvE+CErQIoZJPjDsWWN2U3k40k8Wi1qA+HSqxVJ1f71hkmuZ4j0gg
+ fBo+oZG8MoAl1WTdz43FvRQ4pEoAoDSpbhWiumJ5YgcKpyNLDSE30LVHZrQGuf2o5e
+ //nZ3CojjJCezlWj1ojPPKlHnsIy9Mx4IX/j4Bgz9AGeEkN0WGbRrbSlOsGdjzf5L7
+ MjZx8CQXDX7AMh/oGkQo1ZKt3RNlr5g8WIH2q0UnRpxMO7AfCb9a9mCOP4Wht2TQmC
+ i2Ryq53Y8pIvUvZ7y3qriIKJ8ikM7DuecI++Motv3k6oPPXhqngrRxtzc2EwC8QuCU
+ K1rwUpeEKScqg==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id 966C11F0AA1;
- Thu, 17 Dec 2026 18:56:54 +0300 (MSK)
+ by isrv.corpit.ru (Postfix) with ESMTP id A67E91F0AB7;
+ Thu, 17 Dec 2026 18:56:55 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id 93AB047BD4B;
- Thu, 17 Dec 2026 18:56:54 +0300 (MSK)
+ by tsrv.corpit.ru (Postfix) with ESMTP id A439847BD56;
+ Thu, 17 Dec 2026 18:56:55 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id 8454EF02B0; Thu, 17 Dec 2026 18:56:54 +0300 (MSK)
+ id 9478AF02C6; Thu, 17 Dec 2026 18:56:55 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
 Cc: qemu-stable@nongnu.org, David Woodhouse <dwmw@amazon.co.uk>,
- Paul Durrant <paul@xen.org>, Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-11.1.5 16/56] hw/xen: Fix partial request header handling in
- emulated XenStore
-Date: Thu, 17 Dec 2026 18:55:10 +0300
-Message-ID: <20261217155557.2570656-16-mjt@tls.msk.ru>
+ Hui Peng <benquike@gmail.com>, Paul Durrant <paul@xen.org>,
+ Michael Tokarev <mjt@tls.msk.ru>
+Subject: [Stable-11.1.5 27/56] hw/i386/kvm/xen_xenstore: Apply offset before
+ truncation in xs_append_strings()
+Date: Thu, 17 Dec 2026 18:55:21 +0300
+Message-ID: <20261217155557.2570656-27-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
 References: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
@@ -77,32 +78,63 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: David Woodhouse <dwmw@amazon.co.uk>
 
-When a XenStore request header is only partially received, QEMU copies
-XENSTORE_HEADER_SIZE bytes instead of only the remaining header bytes.
+Truncating a string to the remaining payload space before applying the
+requested starting offset corrupts the offset accounting, so
+XS_DIRECTORY_PART returned wrong data for non-zero offsets. Skip to the
+offset first, then check what fits.
 
-Fix the length calculation to copy only the missing part of the header.
-
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/3644
-Fixes: f3341e7b915 ("hw/xen: Add basic ring handling to xenstore")
-Fixes: CVE-2026-61403
+Fixes: 0254c4d19df3 ("hw/xen: Add xenstore wire implementation and implementation stubs")
+Reported-by: Hui Peng <benquike@gmail.com>
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4525
 Reviewed-by: Paul Durrant <paul@xen.org>
 Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
-(cherry picked from commit 2541bb7d28f045a481c92655e35e2992e93f56f0)
+(cherry picked from commit 56456b0ef9c7ab69ce93a46a0d7964f380c9c3d6)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
 diff --git a/hw/i386/kvm/xen_xenstore.c b/hw/i386/kvm/xen_xenstore.c
-index 0dc0edf3bfd..7d6d6d5cbb7 100644
+index ff0dfb1bff8..7aa5d97e01a 100644
 --- a/hw/i386/kvm/xen_xenstore.c
 +++ b/hw/i386/kvm/xen_xenstore.c
-@@ -1218,7 +1218,7 @@ static unsigned int get_req(XenXenstoreState *s)
+@@ -614,6 +614,21 @@ static void xs_append_strings(XenXenstoreState *s, struct xsd_sockmsg *rsp,
+         size_t len = strlen(l->data) + 1; /* Including the NUL termination */
+         char *str = l->data;
  
-     if (s->req_offset < XENSTORE_HEADER_SIZE) {
-         void *ptr = s->req_data + s->req_offset;
--        unsigned int len = XENSTORE_HEADER_SIZE;
-+        unsigned int len = XENSTORE_HEADER_SIZE - s->req_offset;
-         unsigned int copylen = copy_from_ring(s, ptr, len);
++        /*
++         * Skip to the requested offset before checking what fits, so that
++         * truncation does not corrupt the offset accounting.
++         */
++        if (start) {
++            if (start >= len) {
++                start -= len;
++                continue;
++            }
++
++            str += start;
++            len -= start;
++            start = 0;
++        }
++
+         if (rsp->len + len > XENSTORE_PAYLOAD_MAX) {
+             if (truncate) {
+                 len = XENSTORE_PAYLOAD_MAX - rsp->len;
+@@ -626,17 +641,6 @@ static void xs_append_strings(XenXenstoreState *s, struct xsd_sockmsg *rsp,
+             }
+         }
  
-         copied += copylen;
+-        if (start) {
+-            if (start >= len) {
+-                start -= len;
+-                continue;
+-            }
+-
+-            str += start;
+-            len -= start;
+-            start = 0;
+-        }
+-
+         memcpy(&rsp_data[rsp->len], str, len);
+         rsp->len += len;
+     }
 -- 
 2.47.3
 
