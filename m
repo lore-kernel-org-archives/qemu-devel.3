@@ -1,62 +1,114 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 645E3606A31D
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 22:22:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56F00606A332
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 22:23:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=wcuu2WSE
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Y6cp1FqC
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeJqz-0002t9-TV; Thu, 17 Dec 2026 17:21:41 -0500
+	id 1xeJss-0006Ez-8A; Thu, 17 Dec 2026 17:23:36 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeEXy-0001AQ-3r; Thu, 17 Dec 2026 11:41:49 -0500
-Received: from isrv.corpit.ru ([212.248.84.144])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeEXg-0000DR-Gf; Thu, 17 Dec 2026 11:41:27 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1797520774; bh=9J2KooF6/z968c0OuzK1kfX6vNVhRm/SIxQipDG0AIc=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To;
- b=wcuu2WSECzLig15cSjTR9iY8L43AsrkwElc+BvxjES0qnrWLfr1KFxD+WSKXkic2N
- pm+gyfCkmKoB/t2whKVU9FE20uBZf+Xy908vgMhHW5VmgIzHZuSgx3qh+a1H/aWlPA
- G167sI/mJPdeot6y0jyE2DwfpXRfBDorchdUirph25VCmVq6/Bsv1q94dhOkX6U0sP
- 2TQl8/jO238GgH0zkczHyggbIDmo7KPno01CKzcNRbZK+EdNASRvur99bDAjWq3nyZ
- 20fCMmgPONVi7Vs/SZbtrbQFkKUgOWL4GTY3b2+aD9oXqb6/7qZ4PCet8Is3yOFacC
- vpkK1UbJti2Fw==
-Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id 201711F09D4;
- Thu, 17 Dec 2026 18:19:34 +0300 (MSK)
-Received: from [192.168.177.130] (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id 019F547B76A;
- Thu, 17 Dec 2026 18:19:33 +0300 (MSK)
-Message-ID: <186e3b24-c797-4f87-ab90-9a8d88d5a3fe@tls.msk.ru>
-Date: Thu, 17 Dec 2026 18:19:33 +0300
+ (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
+ id 1xeEcs-0001Qd-U7
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 11:49:10 -0500
+Received: from mail-yx1-xb134.google.com ([2607:f8b0:4864:20::b134])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
+ id 1xeEcd-0005jR-5L
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 11:46:35 -0500
+Received: by mail-yx1-xb134.google.com with SMTP id
+ 956f58d0204a3-680b0717952so955074d50.0
+ for <qemu-devel@nongnu.org>; Thu, 17 Dec 2026 08:45:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797525926; cv=none;
+ d=google.com; s=arc-20260327;
+ b=stRjpg20AN7IZkNbYruO+6L49/lWCi6TYTvZ70AbvE219wM7JDmoS4XpKcttZ4bsY3
+ 0fIkP0Q+hrLAoPBYx6RDnitQ+u+4sZXXOO7t9khXsQKVa1jY7IDWCJfZev5tAtelpjqC
+ kO5s8B1Wm/o+Jd+ej79d8vZw5w3Cndv40JkeZ36xM0xC94psuGKgAh984H3t9kXXUakj
+ A3NVk0klFo91eQ5CsSmOwgyjN98FyuZwnSPfV3r2H1hOObWxqzurEcJnhFWqwonW17ts
+ CoBmRXTcLpKuPfvAkk27nExlsigkBucJtdY/lkkXa5ykkiS8Ss+FBZd+K2NPcoQV7HAy
+ v4Pg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=yqLj3P6HoZ3Sp4SYwsPtSnbbcTELlMKrGC39CZmLzqk=;
+ fh=ZN2w6ikQMvduBkK8auzg5HOzFkpw1wCkyMGEeucylcY=;
+ b=fjXvm9M6PpfMffHKc3Arx1OLsChBwzZND6SNur+lf0kS00A6EexAq5EG0X4Fy78OJk
+ yTQqh726Rsv63NC1sVAmzi4jViqYZSi6oax0rDofEWsniLD51S6DC/uyOQM7pa7bTHmu
+ A5L+PL9VR1nnFWSZmlNaF8hq016DzwCzK6RA35GWsY9QQmCccGMJjd8z86+keJIfUI5U
+ Maxdl1Iw94QtyanP890UX7JrCXJAuMX1FudU1BMRQRyZj2x2KxJcalKP0SZZul2pdFPL
+ peXSXYDyuwXHCH2N7m/p1fuDLX++DSgAv3nOE6JykJkBxmwkP6BCD8I0uiYDoqMFPqbD
+ DGtA==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1797525926; x=1798130726; darn=nongnu.org;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=yqLj3P6HoZ3Sp4SYwsPtSnbbcTELlMKrGC39CZmLzqk=;
+ b=Y6cp1FqCQDDMv+e+TGqg3tXUVa2zoUPkEx8ug91NiWPylwSFPCgdODtOXqCjrb1ASp
+ kkcw976BLd4a/62a2mCVhFtL/tGRjW4BfVyADQg94c4EgvPBv0SqpEgNTQz9FtGD44Au
+ QPigFEhcKzypBLAX0G03eNaeAdwjGb8Qq1Og0EGw8EJP+sdo7a5okGCzdblvfPVVCg3v
+ wjcL7jFsYXn5AaQ/vq9Qg+U4t/n9C4R7z0JY64XK/8FY+BpYgAj9NIHgIpEgzUCdasap
+ Q9bo7xxqE+vjEkcoIErnSbtAfUCw8K4hSe26PxWyrbRXPZAI6tcdjaopzZqP2xIoEAdE
+ An5A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797525926; x=1798130726;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=yqLj3P6HoZ3Sp4SYwsPtSnbbcTELlMKrGC39CZmLzqk=;
+ b=i/CxScr/8fjlctpEmlAcY53PESLXxDGoQKRINKaAm4bfYsrh/Z7VhSsGqrkYSpiD/x
+ VNbcb9zQKgEdJBHdazP6w4OqUOfHDGSAm3ycs/QPiTqD+PoXXR86NRDoQn2IZJH9WVzQ
+ Mpcmxl32IJQF0blwUHm155DeSbHgsynQZDtrxuZvm46o2/ZZKl/IPQNShIbn9AT6OTNf
+ b13tqHId+Gx6wtzdGj4IwePscML4BeNnzKGXJIvu2zpmm++I4j/LxlXj0IH89U06zRQc
+ DiWBaI8gKfRhF95j75r1lkTm+WtMlEY0qdFB66A7kY73MZV2FHUjLkYpyaAQOKnxD/23
+ +pCQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEmaJb3BzYveQvsCfjsARpP1LK/uPGwWqq6s74j+ns4q9dY/UYi4dAp+XhVRDUWCys+7eUyvUoSdqMH@nongnu.org
+X-Gm-Message-State: AB4q+uH5srnmILkOaWC/qJCYGRc5wPMa4FdsJtQWL1gjuUCQd8rP20ib
+ j3vkydkuGbNbXOgfNm+IMRsvltHQJeC4t32PPIblVoUZgBb2FqZzQa9BiBGqqIx5vN2LqhtwtIX
+ xzyLhotAEtLyK3lRNVH/TRzbw5ZHn2PoDfpdPJHUl6A==
+X-Gm-Gg: AZFdTZektTYWxB5tE3eYiRy8vjDE43Xct+m8qfx5z17/iEZhQ2c9nyd4S6p7N88hUa+
+ ABScfJykV3vPrYaL+h6k2owt7hJ+o4XysnJ0608XSN94uYSI8/a5/DtaDTTyPuBJgvgnmucILsT
+ nuxyrx1olFn0hkMLGQ/IAuWnvAySkFB7QHFBeXMv1RL6Vt4R3PZqZRPu+Tod2Xab1ucDabP8VVG
+ nS0DzEz8KzrflpOHSRJ/ZL9RZ0oqUUPK5KbbdFsWGifqq3Nb3t4SdmgRq5qXwm22dLR6FnDtUR5
+ ki78qo+fMMYK1HlMUtK1OmQYn8ZOVrws7GtA/YDxPqsi+Q6sAFFp+DLI1SEZi0oF+qp9pUEs9FL
+ lby5cO9V28uH9hxAlOK6gMUv08wk0DgMokX3nu2rNpgA4wS+W7sKcvqan3P84ZGpKeWfiDOTtDr
+ pk+DkYOUa58xXKta/FcPgZwgoB+5iKJcQ7WxWw+bht/w==
+X-Received: by 2002:a05:690e:12cd:b0:67d:c1a6:1d25 with SMTP id
+ 956f58d0204a3-680bd5c3466mr803316d50.116.1797525925764; Thu, 17 Dec 2026
+ 08:45:25 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/11] hexagon: qfloat fixes
-To: Brian Cain <brian.cain@oss.qualcomm.com>, qemu-devel@nongnu.org
-Cc: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- QEMU Stable <qemu-stable@nongnu.org>
-References: <20261212155006.1321281-1-brian.cain@oss.qualcomm.com>
- <6ace210b-07fd-4b14-a896-99e5a514c767@tls.msk.ru>
- <073ae009-30d7-44bb-a320-e8baa46bd4c4@oss.qualcomm.com>
-Content-Language: en-US, ru-RU
-From: Michael Tokarev <mjt@tls.msk.ru>
-In-Reply-To: <073ae009-30d7-44bb-a320-e8baa46bd4c4@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=212.248.84.144; envelope-from=mjt@tls.msk.ru;
- helo=isrv.corpit.ru
-X-Spam_score_int: -19
-X-Spam_score: -2.0
+References: <20261215034315.2845346-1-tangtao1634@phytium.com.cn>
+ <ba46ad7c-4fc5-4325-9bb2-95b5fcb6836a@redhat.com>
+In-Reply-To: <ba46ad7c-4fc5-4325-9bb2-95b5fcb6836a@redhat.com>
+From: Peter Maydell <peter.maydell@linaro.org>
+Date: Thu, 17 Dec 2026 16:45:14 +0000
+X-Gm-Features: Aa3M54oox3ct4bbkJlVVQ5gnSGxM_d_4Nig6NAG2XEcVgQGTO1Pjwwjw6gNjAVw
+Message-ID: <CAFEAcA80T7_gag5seKSZ_pJpdf241L5ZuGp2XjOcjTHroxR-2A@mail.gmail.com>
+Subject: Re: [PATCH 0/6] hw/arm/smmuv3: Fix CMD_ATC_INV and register accesses
+To: Eric Auger <eauger@redhat.com>
+Cc: Tao Tang <tangtao1634@phytium.com.cn>, Eric Auger <eric.auger@redhat.com>, 
+ qemu-devel@nongnu.org, qemu-arm@nongnu.org, 
+ =?UTF-8?Q?Philippe_Mathieu=2DDaud=C3=A9?= <philmd@oss.qualcomm.com>, 
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ Mostafa Saleh <smostafa@google.com>, 
+ Chao Liu <chao.liu@processmission.com>, Chen Baozi <chenbaozi@phytium.com.cn>, 
+ Jim MacArthur <jim.macarthur@linaro.org>
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=2607:f8b0:4864:20::b134;
+ envelope-from=peter.maydell@linaro.org; helo=mail-yx1-xb134.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -68,27 +120,37 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/17/26 18:16, Brian Cain wrote:
+On Tue, 15 Dec 2026 at 18:02, Eric Auger <eauger@redhat.com> wrote:
+>
+> Hi Peter,
+>
+> On 12/15/26 4:43 AM, Tao Tang wrote:
+> > Hi all,
+> >
+> > I've split patches 20-25 out of the v6 Secure SMMUv3 series [1].
+> > These changes apply to the existing SMMUv3 model and can be merged
+> > independently. I've kept all changes related to Secure state in the
+> > Secure SMMUv3 series.
+> >
+> > The first patch fixes the checks for CMD_ATC_INV. The remaining patches
+> > handle MSI configuration registers when MSI is unsupported and guard
+> > writes to CR2, the stream table registers and the queue registers.
+> >
+> > I'll send v7 of the Secure SMMUv3 series on top of these patches.
+> > GitLab CI passed on the full v7 branch, including these six patches [2].
+>
+> This prerequisite series of fixes have collected reviews. Please consider pulling it.
 
-> Sorry about that - I don't know if it makes things easier or harder for you the way that I did it. But I omitted -stable for those because they're 
-> "only" test cases, thinking of minimizing the content being applied to -stable.
 
-There's definitely noting to be sorry about here.
-I tend to include the test cases when it isn't
-too much work - because this way we've a way to verify
-it if actually works in stable series too.  The prob
-is not about the number of changes but about having
-some minimal way to verify if it all works ok.  And
-the tests makes that more possible.
 
-Thanks!
+Applied to target-arm.next; thanks to everybody who reviewed.
 
-/mjt
+-- PMM
 
