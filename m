@@ -1,76 +1,64 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D8B4606A31D
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 16:25:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1E51606A32D
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 16:26:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DDffHOd2
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=Uww6oAuH
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeE2Z-0000qx-Fd; Thu, 17 Dec 2026 11:09:11 -0500
+	id 1xeE7k-0003Rp-RO; Thu, 17 Dec 2026 11:14:55 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xeDxW-0005oC-Pl
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 11:04:02 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
+ id 1xeE15-0006qg-0L; Thu, 17 Dec 2026 11:07:51 -0500
+Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xeDxU-0008D5-Rd
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 11:03:58 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797523436;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=8w4RA6IDSSiwPzW9jCxFSXU2izT8MoU7hpals3gkHf8=;
- b=DDffHOd2okFNZICMkG5n476eVOPZIPKhp0jtC2IH0Fc7H76Edw6l0gCOumTE9TWRE00URe
- cSE6Fm5t2Bceb35ShiUkwgi5T2AP5Dgb96ZSuMLLAwpRCMehvFqnI1ffvYeEda1p9GQj4e
- g5QBvv21wqMqSJlB7Eb6I8g/LPJWwZ8=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-120-tmiMloxuM36-dfmp4h3Cow-1; Thu,
- 17 Dec 2026 16:03:49 +0000
-X-MC-Unique: tmiMloxuM36-dfmp4h3Cow-1
-X-Mimecast-MFC-AGG-ID: tmiMloxuM36-dfmp4h3Cow_1797523427
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id AB57E19560B3; Thu, 17 Dec 2026 16:03:47 +0000 (UTC)
-Received: from berrange.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com
- [10.4.224.30])
- by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id B2AB91956086; Thu, 17 Dec 2026 16:03:46 +0000 (UTC)
-From: =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>
+ (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
+ id 1xeE13-00049H-50; Thu, 17 Dec 2026 11:07:38 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
+ t=1797522941; bh=nKgo8xsZXh1LDmYfkKq/nNx1FSmOZcSLU7BR9slDimA=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References;
+ b=Uww6oAuH3HLK4O2QPc/e9f8rYJYNngIRtk1htC7B8gSYbDdASd8TDsHVWnOlulhAC
+ 6CkYxPho7H6YB7whQ/NSRlFCZdyq8gZ5uTf2es1OOWNbsWun2y6tjZZnFBtsQNXwce
+ VRUp/MTc9H2V+hdHR7Pm01DGzGoREPJih0kEkz4jWcVVMNDSE5BtSUXlTlHBPGrhhW
+ 1gEChEEDK1ZbNsAM2u+GNPNpF8e9k7Wo57R9YquWjt30rV83GJ9pMrf8R64s0lfskd
+ ylcEapCO43E2BchZIhiRuX3H2FOms4tSVQMepvcq55dXrnwsDUIyneCvovF+S3Vvnp
+ tE8TNfXrx/X2g==
+Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
+ by isrv.corpit.ru (Postfix) with ESMTP id 34F9C1F0A3D;
+ Thu, 17 Dec 2026 18:55:41 +0300 (MSK)
+Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
+ by tsrv.corpit.ru (Postfix) with ESMTP id 32C2647BD15;
+ Thu, 17 Dec 2026 18:55:41 +0300 (MSK)
+Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
+ id 29089F0250; Thu, 17 Dec 2026 18:55:41 +0300 (MSK)
+From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
-Cc: =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-Subject: [PULL 04/14] tests/functional: honour make jobs in precache
-Date: Thu, 17 Dec 2026 16:03:29 +0000
-Message-ID: <20261217160339.2839010-5-berrange@redhat.com>
-In-Reply-To: <20261217160339.2839010-1-berrange@redhat.com>
-References: <20261217160339.2839010-1-berrange@redhat.com>
+Cc: qemu-stable@nongnu.org, David Woodhouse <dwmw@amazon.co.uk>,
+ Hui Peng <benquike@gmail.com>, Paul Durrant <paul@xen.org>,
+ =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ Michael Tokarev <mjt@tls.msk.ru>
+Subject: [Stable-10.0.17 21/52] i386/xen: Don't inject event on invalid port
+ in qmp_xen_event_inject()
+Date: Thu, 17 Dec 2026 18:54:42 +0300
+Message-ID: <20261217155527.2551635-21-mjt@tls.msk.ru>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <qemu-stable-10.0.17-20261217183944@cover.tls.msk.ru>
+References: <qemu-stable-10.0.17-20261217183944@cover.tls.msk.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=berrange@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -3
-X-Spam_score: -0.4
-X-Spam_bar: /
-X-Spam_report: (-0.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.98,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+Received-SPF: pass client-ip=212.248.84.144; envelope-from=mjt@tls.msk.ru;
+ helo=isrv.corpit.ru
+X-Spam_score_int: -19
+X-Spam_score: -2.0
+X-Spam_bar: --
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -82,36 +70,42 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Pass $(NINJAFLAGS) when running precache so that it does not
-run in parallel until the user requested a parallel make.
+From: David Woodhouse <dwmw@amazon.co.uk>
 
-Reviewed-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-Signed-off-by: Daniel P. Berrangé <berrange@redhat.com>
----
- tests/Makefile.include | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+qmp_xen_event_inject() reported the invalid port with error_setg() but
+then carried on regardless, passing it to set_port_pending(). Return
+after setting the error.
 
-diff --git a/tests/Makefile.include b/tests/Makefile.include
-index a1f60802b9b..f983b1ae2dd 100644
---- a/tests/Makefile.include
-+++ b/tests/Makefile.include
-@@ -49,7 +49,7 @@ $(FUNCTIONAL_TARGETS):
+Fixes: 507cb64d6e66 ("i386/xen: add monitor commands to test event injection")
+Reported-by: Hui Peng <benquike@gmail.com>
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4525
+Reviewed-by: Paul Durrant <paul@xen.org>
+Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
+(cherry picked from commit 20233b744d3bc6552252096ba19af12c61cece07)
+Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
+
+diff --git a/hw/i386/kvm/xen_evtchn.c b/hw/i386/kvm/xen_evtchn.c
+index ce2c0d86c38..015d47deb9a 100644
+--- a/hw/i386/kvm/xen_evtchn.c
++++ b/hw/i386/kvm/xen_evtchn.c
+@@ -2342,6 +2342,7 @@ void qmp_xen_event_inject(uint32_t port, Error **errp)
  
- .PHONY: check-functional-precache
- check-functional-precache:
--	@$(NINJA) precache-functional
-+	@$(NINJA) $(NINJAFLAGS) precache-functional
- 	@$(PYTHON) $(SRC_PATH)/scripts/clean_functional_cache.py
+     if (!valid_port(port)) {
+         error_setg(errp, "Invalid port %u", port);
++        return;
+     }
  
- .PHONY: check-functional
+     QEMU_LOCK_GUARD(&s->port_lock);
 -- 
-2.56.1
+2.47.3
 
 
