@@ -1,85 +1,86 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87258606A31D
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 03:22:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56E4E606A31D
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 03:22:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NLav5ARe
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JzHtfq+g
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xe24i-0007Hf-Uy; Wed, 16 Dec 2026 22:22:37 -0500
+	id 1xe24g-0007HE-J0; Wed, 16 Dec 2026 22:22:34 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xe24g-0007HS-Rp
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 22:22:35 -0500
-Received: from mail-pj1-x102c.google.com ([2607:f8b0:4864:20::102c])
+ id 1xe24d-0007Gt-EM
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 22:22:32 -0500
+Received: from mail-pl1-x636.google.com ([2607:f8b0:4864:20::636])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xe24e-0002z4-Gs
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 22:22:33 -0500
-Received: by mail-pj1-x102c.google.com with SMTP id
- 98e67ed59e1d1-3b09a83d12aso166367a91.2
- for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 19:22:32 -0800 (PST)
+ id 1xe24b-0002Jp-Jl
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 22:22:31 -0500
+Received: by mail-pl1-x636.google.com with SMTP id
+ d9443c01a7336-2f046b0adc0so1533935ad.1
+ for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 19:22:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797477751; x=1798082551; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797477748; x=1798082548; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=93X7TKLPQ4yw3atc8dw/A4IYho9FtLH1xYrlxAItRJE=;
- b=NLav5AReUN6EC/of0ghMXtKSRkI7l9lBlf68C3XgRxFHlpet2UPYUN1JryQj6Jdv+m
- 5x7iL/V/ZYd/nbF0MFFnFCW9KAF1IWAZzBEG3gOeNSMTTNITUOxHDQJUNbEnM4K5kN/k
- Hr0fNRNVbIww8+TF9Jv0WQaGY/pD65zVaycwrMhlhnHNzNHuc2AIejBEcoOFvbn8aoi6
- +2KE3IC3Kxg/kWY8VE0f8PSCBS1r0lKayHh0aEVWSc0+Di6T0QOiSY+VE8RYlRkkgjYB
- buu6fHy0tmjyOOyV+pn9p0N67657adivWONk5HiK/2IIuJ1CH5rK9nH4z2eXjQgBNdct
- Dteg==
+ bh=f3wTmzfwqpyZUtcUVUQeP1vdH6bPZI6vu+mNFdDVLOA=;
+ b=JzHtfq+gi+Kib/r5EMEa+OS8pNKzQbTTbZ98ouY5O1yjG1MXr4tRLHwqNQiaSE95jh
+ DU3iOBNa01n5j3ipNPF1v13Tk/8TtfpyAhOTIkmR3xy7IWRbUBWSbuKqgMgAMAM8Drs+
+ w5rPc8FKf0TH1vWML4S0ctEA6MGIpQGhEo1ocJCDnCjObuclsnZhPaFIJAYHavb3iY2v
+ EhP4GPyFe1frShnX/ZXtn+r1WEq2FsDmV/wLRAFn/Ch5vU81RNuIe2jBiCBM9Yw4Y5al
+ wD7FmpJWzZwQmLO4aP+GAiGb4SpAZ/+3ZbimLNOm1EQAvfxEr6lsfHoZobXA4sbYx6/i
+ LsKw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797477751; x=1798082551;
+ d=1e100.net; s=20260707; t=1797477748; x=1798082548;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
  :cc:subject:date:message-id:reply-to:content-type;
- bh=93X7TKLPQ4yw3atc8dw/A4IYho9FtLH1xYrlxAItRJE=;
- b=f6ay3qya1z2JDRO/K8i7qwe5CeVGN7tIl8Y1kUvAh8O/M3YDX3NYl79QFcjXwVlHy8
- c0uqJHQ5GT9/E4rZyehfvt8UZu2H/T0Prtplqo2U7CQLSmbqj8mFnukGf3HceX2u0NSq
- ufnEoqU8Sx6y907khEHJVZ2vlPIv7WkRRiCozsEiLJpB773LRYd0T33EmiFL2uv0ev1P
- Hc+8Y9SMEpcJwlFGUo2FS0z24su2PnrXPWH4Ce0YZapY7bc+bbTVAs8yaNUOdaZme4Fh
- x+odmGfbMTZ+ANscR6IA71YGx12omdN+xEOQP0wZvPj+iTmu4TsRk6Gr97fEW5qzL7HC
- YL/Q==
-X-Gm-Message-State: AB4q+uEgewJ5vgD7xJWfCQ4FWfiuBb3KhVvg7Z9izLDT9+BdxMZ6GIYm
- hZy6nfwN+ihydJyI93USDcIs1MdeiktPd2W0Ygm3EfuBOia0kzuxOgO9+Mwx9K2m
-X-Gm-Gg: AZFdTZcvyFcm7pHBKPuGQyfqIZk8r9o4jd7/uz6yNIe9s8rULEYYWZ5iqtRvnyLYMZQ
- 2K1AqVHEbfuH7VTwdv55UYSgxpNnSM4EVVd19LyNlq8lPwK4D3XYRAWIt4DTUK6kSC5aXKvicr3
- sEwAqW4bed2wTt30i23kvPMUX/En7BuvOx0UnseZ6RG636QEogqUK3w3o3nc4DB+jWf2LR03a0Z
- fvEoQbNOFPWEm6BGF319Fiej2X3JWsClTyW6q+pVODASgz5FfvQvKCvpLRBOpYdoEYXXu1v7jVT
- ucxA/YOJ0lkjSxajBd/gGyNDZGMEWQZgskXzxMEJ5lwdwkabINXpULhkNergiFGKseSP9LzpRVF
- 6f2E3TUmGgYufU3bloGPoEX2v/+CoJ2HXNRXVZFNL7EE6UYxKKCFe/6DSt/vgsa/iFb3Q5Z9eOn
- jBbTJREUvvgO+LyKubp4Y8eZbebI66ou2aqv2nkFa8kkemtD61ww/feW08haUlJlvY2AMWU+p+/
- hAtXHSyy3oFrKGyIY9C2IUudR1DxYy92aVLvfjs/VDC6JENfIqSRJP7INs+TFVh9Kio1FlY+nfY
- vUReSGPVWCj35tubRJ2LBp28a1Xn2D/Y6m5LTs7WcrnvPKZaCxCKfqzNSsYSQCLp39f3
-X-Received: by 2002:a17:90b:1c8e:b0:3b4:a90:7f2e with SMTP id
- 98e67ed59e1d1-3b96fe68a96mr341418a91.5.1797477751038; 
- Wed, 16 Dec 2026 19:22:31 -0800 (PST)
+ bh=f3wTmzfwqpyZUtcUVUQeP1vdH6bPZI6vu+mNFdDVLOA=;
+ b=nr1MLZDPrCVy5U3F11qVWpGVuOU2+LzzqjsuV9rFTWad8pCw9gG8KKeXqP0smGLmiQ
+ Ti/nHOLIs2qihvaBYZ/zK0g4ODVCqP4BIzKkk2u3YXb0zIkJXykb54pTpg+TXPEq23FX
+ FPdfW8ittr8euO+4Krt9rKzISlrLI7qr//qLTLzRDTXqn1UKfFHJ1hv2XwNN6BjoQjuq
+ XX1eJIhWGt4baKOXZ6CtZzh1Loe/+eBC0v1mBUr3tAbltzAHPB8pHAUqKhb4ZF8A06hy
+ 60grxH3ic5maJusLcOOc3C8q9Zy1PxIMrOy4H0J09XOy9reOs3NIAddTF0LWdq3yCgGO
+ 8gLA==
+X-Gm-Message-State: AB4q+uEYB/Lof2ACdcuwN5xWepuswuboS8fiph1r27DP0ggZ7vcPfAJ/
+ EMUPPGJs+e3NgCqg9oSMQ1/5GTjL2KVC8e4kbb162ZjyeB0YR9tbHbzCvCBVY0N8
+X-Gm-Gg: AZFdTZefGeqXyuX/w511QE2DcRO2GEgp4P6p7u6uYRDqUJR9aZGHtqxYWNf5EG6juxk
+ WX5q1PRIzQQ+PNZj+aKoVRYgmGYNYU7JcJCmEEL8lqt/PC2QYcHAzgvWez4rSuGZ3g7QKwsnv3z
+ sXhDc1albFyj/WrPlQ4B5RfP6ZcAVAGZZ/lp//51DSALUvNWmFJC/KQrKKyTsYyaBjqhRWhW4Um
+ vuDZAFZGawWgMJotGeThkzwf969wFQVOOWU3h5BIF+ylYnWgFxoR22IPdntywyUAF/9ZPE9C5xd
+ iAPZooHYb3/oPkjmwxt74xFGI/zu7FwnSnn1r/WtCPHloLIRlMddDKjfq9YFffXxcfY+9A9iYOE
+ 6Gc4Q2ACGlSFojD6yUjbW0GgbZCPi8E1Dec81BByo4Qpx/46GKU83TPpbHlgTGLVuAg6qL0vnuE
+ kGO5jMPJX15EllWdrFPw2+Isck+IzeeKua2E6EImBPDUFfdXf5VaqQZFLyvzICOfH0SgzUT+NLV
+ 2HJWBWej6KH5msF0Hmky8cYaEUoVP6gRcdqmpZZGy+WpOh77T7l0JFIz6T8DzSX2urA3xT6eQL/
+ 9j5Vu4MMCsj23PhGhKN6dZ6pkxCPgUFtW4O5Iy6b1QSuB41NXLUASO0o9l4gs1E8iAhk
+X-Received: by 2002:a17:903:1a2b:b0:2f5:3d8a:63ea with SMTP id
+ d9443c01a7336-2f548b4e176mr5166125ad.11.1797477748045; 
+ Wed, 16 Dec 2026 19:22:28 -0800 (PST)
 Received: from toolbx.alistair23.me ([159.196.41.205])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f509b9f049sm64426375ad.47.2026.12.16.19.22.28
+ d9443c01a7336-2f509b9f049sm64426375ad.47.2026.12.16.19.22.24
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 19:22:30 -0800 (PST)
+ Wed, 16 Dec 2026 19:22:27 -0800 (PST)
 From: alistair23@gmail.com
 X-Google-Original-From: alistair.francis@wdc.com
 To: qemu-devel@nongnu.org, mst@redhat.com, tangtao1634@phytium.com.cn,
  alistair.francis@wdc.com
-Subject: [PATCH 2/3] hw/pci/pcie_doe: Add a bounds check before memcpy
-Date: Thu, 17 Dec 2026 13:20:13 +1000
-Message-ID: <20261217032014.1498380-3-alistair.francis@wdc.com>
+Subject: [PATCH 1/3] hw/pci/pcie_doe: Reject DOE_GO operations if already
+ underway
+Date: Thu, 17 Dec 2026 13:20:12 +1000
+Message-ID: <20261217032014.1498380-2-alistair.francis@wdc.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261217032014.1498380-1-alistair.francis@wdc.com>
 References: <20261217032014.1498380-1-alistair.francis@wdc.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::102c;
- envelope-from=alistair23@gmail.com; helo=mail-pj1-x102c.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::636;
+ envelope-from=alistair23@gmail.com; helo=mail-pl1-x636.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -109,63 +110,32 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Alistair Francis <alistair.francis@wdc.com>
 
-Before we memcpy() the response to the read_mbox let's perform a bounds
-check to make sure we aren't going to overflow the buffer.
+If a previous respose is still ready we should reject new DOE_GO
+operations.
 
-https://gitlab.com/qemu-project/qemu/-/work_items/3506
+It is both wrong but also allows the guest to perform a buffer overflow
+by starting multiple operations and overflowing the memcpy() in
+pcie_doe_set_rsp().
+
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/3506
 Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
 ---
- include/hw/pci/pcie_doe.h |  2 +-
- hw/pci/pcie_doe.c         | 12 ++++++++----
- 2 files changed, 9 insertions(+), 5 deletions(-)
+ hw/pci/pcie_doe.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/include/hw/pci/pcie_doe.h b/include/hw/pci/pcie_doe.h
-index 4bd49bb5ae65..edbed76b86e8 100644
---- a/include/hw/pci/pcie_doe.h
-+++ b/include/hw/pci/pcie_doe.h
-@@ -122,6 +122,6 @@ void pcie_doe_write_config(DOECap *doe_cap, uint32_t addr,
-                            uint32_t val, int size);
- uint32_t pcie_doe_build_protocol(DOEProtocol *p);
- void *pcie_doe_get_write_mbox_ptr(DOECap *doe_cap);
--void pcie_doe_set_rsp(DOECap *doe_cap, void *rsp);
-+bool pcie_doe_set_rsp(DOECap *doe_cap, void *rsp);
- uint32_t pcie_doe_get_obj_len(void *obj);
- #endif /* PCIE_DOE_H */
 diff --git a/hw/pci/pcie_doe.c b/hw/pci/pcie_doe.c
-index a918b1ecbf45..a2a2cb099dad 100644
+index 1bc2b4578163..a918b1ecbf45 100644
 --- a/hw/pci/pcie_doe.c
 +++ b/hw/pci/pcie_doe.c
-@@ -73,9 +73,7 @@ static bool pcie_doe_discovery(DOECap *doe_cap)
-         rsp.next_index = index + 1;
+@@ -214,7 +214,7 @@ static void pcie_doe_prepare_rsp(DOECap *doe_cap)
+     int p;
+     bool (*handle_request)(DOECap *) = NULL;
+ 
+-    if (doe_cap->status.error) {
++    if (doe_cap->status.error || doe_cap->status.ready) {
+         return;
      }
  
--    pcie_doe_set_rsp(doe_cap, &rsp);
--
--    return true;
-+    return pcie_doe_set_rsp(doe_cap, &rsp);
- }
- 
- static void pcie_doe_reset_write_mbox(DOECap *st)
-@@ -146,12 +144,18 @@ void *pcie_doe_get_write_mbox_ptr(DOECap *doe_cap)
-  * This might be called in self-defined handle_request() if a DOE response is
-  * required in the corresponding protocol
-  */
--void pcie_doe_set_rsp(DOECap *doe_cap, void *rsp)
-+bool pcie_doe_set_rsp(DOECap *doe_cap, void *rsp)
- {
-     uint32_t len = pcie_doe_get_obj_len(rsp);
- 
-+    if (doe_cap->read_mbox_len + len > PCI_DOE_DW_SIZE_MAX) {
-+        return false;
-+    }
-+
-     memcpy(doe_cap->read_mbox + doe_cap->read_mbox_len, rsp, len * DWORD_BYTE);
-     doe_cap->read_mbox_len += len;
-+
-+    return true;
- }
- 
- uint32_t pcie_doe_get_obj_len(void *obj)
 -- 
 2.56.1
 
