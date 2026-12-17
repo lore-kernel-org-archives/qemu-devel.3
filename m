@@ -1,56 +1,53 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32B36606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35F85606A329
 	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 18:19:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=Bk0mJ1PD
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=QW/s9JdR
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeFjY-0006TP-GO; Thu, 17 Dec 2026 12:58:09 -0500
+	id 1xeFea-0005dd-OB; Thu, 17 Dec 2026 12:52:50 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeEEx-0005LC-QV; Thu, 17 Dec 2026 11:22:14 -0500
+ id 1xeE25-0000Om-Gq; Thu, 17 Dec 2026 11:08:46 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeEEp-0006zC-Mr; Thu, 17 Dec 2026 11:21:56 -0500
+ id 1xeE23-0005fr-Nh; Thu, 17 Dec 2026 11:08:41 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1797523016; bh=rxeg/X0Wxn7va4anYB0tj/msFTprjf9F0ei/jnbf1QU=;
+ t=1797523016; bh=EYLrb+WQqwdMLKmzSIDBJpOK03l/g4+0jAaTORWhYS8=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=Bk0mJ1PD2AnQxV5unlCJ+7jOdQVmnR6/FKOxX2L6UGfMm3usm76sh9tXgHvIpyo5H
- +icgCeKNf/nJcNZMZE0PmCnMgWS/Tse/ALGSMv/9RYlSqpCjBoorarUdZiaq+48ZC9
- tiVDTAH2ES5z6IEPAt+j1NQbYK2SfOL1h1RLNAjTRWIVzS2Sm5YNSOaIrDfdvilk8U
- jIKE6/Y00p75vwmDUOKJlj4tS56r2ygpwkx4DoH0khjIzMvcyZ9ghtfaf0U9hqhpHN
- s4237U9WOlzTENAi6nTaqNsWEFK6MoVV9VC3sAtiWZLem0km7NxVvS9mDusm0kImkX
- hqLpgkQ4luYRA==
+ b=QW/s9JdRxQH0zstTejJSBbb0QRvwUJB9mulpD6rNjE8gZdEWw0OMwPqszqEhPnoYO
+ AA6uiG38KIK+8pPDSeo3irh2gXyLdF+QTVGclA4Q5CKttQlzuXxtDiDd84Eg+nqTp1
+ n2umkADiEhH6PCpbYU4B0kCFuhLWp7ZuL+l96TqozY0jpwGRw87TUjOiNsu+E8CNIi
+ s7rEmLgW7HZCBcQIKzzbHoPDySazZycnqHpWKM12B80+tiznSKgNNaRrxlOzZIrYf9
+ 3UweltPAwEcJwIw2/to1tJaOl9zx9gIH+Ydh0sh9d9I5TQ4PefA+thODJk8lyP/KQ7
+ DtBuVGUY8eEDQ==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id A3B791F0ACF;
+ by isrv.corpit.ru (Postfix) with ESMTP id 8A8321F0AC7;
  Thu, 17 Dec 2026 18:56:56 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id A12A847BD64;
+ by tsrv.corpit.ru (Postfix) with ESMTP id 8813647BD5E;
  Thu, 17 Dec 2026 18:56:56 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id 81BE9F02DE; Thu, 17 Dec 2026 18:56:56 +0300 (MSK)
+ id 74DC1F02D6; Thu, 17 Dec 2026 18:56:56 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org, Connor Kite <connorkite@gmail.com>,
- Stefan Hajnoczi <stefanha@redhat.com>,
- =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
- =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+Cc: qemu-stable@nongnu.org, David Woodhouse <dwmw@amazon.co.uk>,
+ Peter Maydell <peter.maydell@linaro.org>, Paul Durrant <paul@xen.org>,
  Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-11.1.5 39/56] hw/virtio/vhost-shadow-virtqueue: clear ndescs
- after use
-Date: Thu, 17 Dec 2026 18:55:33 +0300
-Message-ID: <20261217155557.2570656-39-mjt@tls.msk.ru>
+Subject: [Stable-11.1.5 35/56] hw/i386/kvm/xen_evtchn: Allow unmapping an
+ emulated MSI PIRQ
+Date: Thu, 17 Dec 2026 18:55:29 +0300
+Message-ID: <20261217155557.2570656-35-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
 References: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 Received-SPF: pass client-ip=212.248.84.144; envelope-from=mjt@tls.msk.ru;
  helo=isrv.corpit.ru
@@ -78,52 +75,47 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Connor Kite <connorkite@gmail.com>
+From: David Woodhouse <dwmw@amazon.co.uk>
 
-vhost_svq_detach_buf() uses the head descriptor's ndescs to find
-the last descriptor of the chain and reinsert the whole chain into
-the free list. vhost_svq_get_buf() currently clears ndescs before
-calling it, so multi-descriptor buffers are recycled as single
-descriptors and the remaining descriptors are orphaned.
+The "unmap GSI PIRQs only" check rejected every negative gsi, which
+includes IRQ_MSI_EMU, so the later IRQ_MSI_EMU branch that flushes the
+KVM MSI routes was unreachable and guests could never unmap an MSI
+PIRQ. Xen permits it: physdev_unmap_pirq() on a domain with HVM pirqs
+routes emulated-IRQ pirqs through unmap_domain_pirq_emuirq(), which
+succeeds for MSI emuirqs. Let IRQ_MSI_EMU through; the existing
+unreachable branch then does the route flush as originally intended.
 
-Zero out ndescs only after the buffer is detached.
-
-Cc: qemu-stable@nongnu.org
-Signed-off-by: Connor Kite <connorkite@gmail.com>
-Reviewed-by: Stefan Hajnoczi <stefanha@redhat.com>
-Reviewed-by: Eugenio Pérez <eperezma@redhat.com>
-Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
-Fixes: 7291b1a5f8b0 ("vhost: factor out the detach buf logic in SVQ")
-Message-ID: <20261123231319.377104-1-connorkite@gmail.com>
-[PMD: Reworded description]
-Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
-(cherry picked from commit 952c0f483bedd343c599b5a13ef6426601143295)
+Resolves: Coverity CID 1507603
+Fixes: 6096cf7877bc ("hw/xen: Support MSI mapping to PIRQ")
+Reported-by: Peter Maydell <peter.maydell@linaro.org>
+Reviewed-by: Paul Durrant <paul@xen.org>
+Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
+(cherry picked from commit 48dd923e01abb4afd56dda31596455df5c5888a6)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
-diff --git a/hw/virtio/vhost-shadow-virtqueue.c b/hw/virtio/vhost-shadow-virtqueue.c
-index 940476272b3..6ceb4437573 100644
---- a/hw/virtio/vhost-shadow-virtqueue.c
-+++ b/hw/virtio/vhost-shadow-virtqueue.c
-@@ -598,6 +598,7 @@ static VirtQueueElement *vhost_svq_get_buf(VhostShadowVirtqueue *svq,
-                                            uint32_t *len)
- {
-     uint16_t last_used;
-+    VirtQueueElement *detached_buf;
+diff --git a/hw/i386/kvm/xen_evtchn.c b/hw/i386/kvm/xen_evtchn.c
+index 0020aab7749..7f84ea1cc04 100644
+--- a/hw/i386/kvm/xen_evtchn.c
++++ b/hw/i386/kvm/xen_evtchn.c
+@@ -1928,13 +1928,15 @@ int xen_physdev_unmap_pirq(struct physdev_unmap_pirq *unmap)
  
-     if (!vhost_svq_more_used(svq)) {
-         return NULL;
-@@ -631,9 +632,10 @@ static VirtQueueElement *vhost_svq_get_buf(VhostShadowVirtqueue *svq,
-         return NULL;
+     gsi = s->pirq[pirq].gsi;
+ 
+-    /* We can only unmap GSI PIRQs */
+-    if (gsi < 0) {
++    /* We can only unmap GSI PIRQs and emulated MSIs */
++    if (gsi < 0 && gsi != IRQ_MSI_EMU) {
+         qemu_mutex_unlock(&s->port_lock);
+         return -EINVAL;
      }
  
-+    detached_buf = vhost_svq_detach_buf(svq, last_used);
-     svq->num_free += svq->desc_state[last_used].ndescs;
-     svq->desc_state[last_used].ndescs = 0;
--    return vhost_svq_detach_buf(svq, last_used);
-+    return detached_buf;
- }
+-    s->gsi_pirq[gsi] = 0;
++    if (gsi >= 0) {
++        s->gsi_pirq[gsi] = 0;
++    }
+     s->pirq[pirq].gsi = IRQ_UNBOUND; /* Doesn't actually matter because: */
+     pirq_inuse_word(s, pirq) &= ~pirq_inuse_bit(pirq);
  
- /**
 -- 
 2.47.3
 
