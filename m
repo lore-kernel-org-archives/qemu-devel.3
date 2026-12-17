@@ -1,52 +1,54 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCBF6606A31D
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 18:38:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E518606A31D
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 18:42:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=tyedDQFf
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=X3acCvHl
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeG8P-0002tw-Pv; Thu, 17 Dec 2026 13:23:31 -0500
+	id 1xeGPj-0000WD-Pf; Thu, 17 Dec 2026 13:41:24 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeED4-0004lf-UR; Thu, 17 Dec 2026 11:20:16 -0500
+ id 1xeEJ2-0006NS-3R; Thu, 17 Dec 2026 11:26:34 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeECo-0006fB-Jk; Thu, 17 Dec 2026 11:19:54 -0500
+ id 1xeEIr-0007ZG-5P; Thu, 17 Dec 2026 11:26:03 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1797522943; bh=B/dW1FXcgcss1ObnDM+slqNPb9jUILahn7gnaR+ieSw=;
+ t=1797523017; bh=Ha2zvgO+pgGV2Yf+Ed+lD15nrGogd1aJrYuJMjLwfo0=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=tyedDQFf+GJoTUlOyZvOc6sQ1ResrOXi/D/CQ+KictwMBii7vxpTN+TAGthFMLZBl
- a0uGeA0i6RjdF3Kw7+tzDjpznpajmBVyl69bZTUIQDNpgczMiu2OyRjAdnqMpEUt6h
- Ck1fjiNIippJm96dNUaFq4LkWTlKQd2F55Qx85xbeZVYslj7YZbzaUAnL6MdEmhgqs
- ZINFbNPuZ3CqOZwOTvWwArWqV89kgyQQXbw0jV6bGkB2SzgvegRmj4YrYXqwyb5DnU
- 6XHQbZuL3x5l9Nbc5g9V3IR2eWVDF/NK0n5t6c5USqJjjtsbQM579IOoxKrK601tec
- 9EhsW6+W8QQHw==
+ b=X3acCvHld9gayjnPGlNnMVQALqTLqDRqfTPaC2QkaMrYnd5zuUyAW362tXR3UeDGz
+ WRGzSxV8EO0kMcrsAr/hrneBwtZnQn2NcDkelRBE027AC38rgTHdgm8CyQ5Ip/YD3Z
+ tyP+2ilnRTHCP9DWXlJSH8RXSwAFDrsRcyIU1N2XH5TJVtJDmnu6t0bUPtA4Wa3eJo
+ huHfUQwb/v7MrloNMAtFLZGiR34veqAnalsgJrS3XGxYa3rIZp07yiljqmHOB6aHr6
+ Z1idTJoo12UE1sJy8ZJ2MmjAuKNbyRnuJpJUGMEF/pJdlIgj1B1u7lvQmQlHEf50WJ
+ PHkjPcREdVHfg==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id 2CD941F0A6A;
- Thu, 17 Dec 2026 18:55:43 +0300 (MSK)
+ by isrv.corpit.ru (Postfix) with ESMTP id DDD981F0AEB;
+ Thu, 17 Dec 2026 18:56:57 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id 2A65D47BD30;
- Thu, 17 Dec 2026 18:55:43 +0300 (MSK)
+ by tsrv.corpit.ru (Postfix) with ESMTP id DB53D47BD79;
+ Thu, 17 Dec 2026 18:56:57 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id 1AF4DF027E; Thu, 17 Dec 2026 18:55:43 +0300 (MSK)
+ id D69F7F02FA; Thu, 17 Dec 2026 18:56:57 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org, Tristan Madani <tristan@talencesecurity.com>,
- Thomas Huth <thuth@redhat.com>, Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-10.0.17 44/52] hw/display/g364fb: validate display window
- against VRAM size
-Date: Thu, 17 Dec 2026 18:55:05 +0300
-Message-ID: <20261217155527.2551635-44-mjt@tls.msk.ru>
+Cc: qemu-stable@nongnu.org, Thomas Huth <thuth@redhat.com>,
+ =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
+ Michael Tokarev <mjt@tls.msk.ru>
+Subject: [Stable-11.1.5 53/56] hw/uefi: Fix double-free in
+ build_trust_list_authvar() (CVE-2026-149289)
+Date: Thu, 17 Dec 2026 18:55:47 +0300
+Message-ID: <20261217155557.2570656-53-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <qemu-stable-10.0.17-20261217183944@cover.tls.msk.ru>
-References: <qemu-stable-10.0.17-20261217183944@cover.tls.msk.ru>
+In-Reply-To: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
+References: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 Received-SPF: pass client-ip=212.248.84.144; envelope-from=mjt@tls.msk.ru;
  helo=isrv.corpit.ru
@@ -75,48 +77,43 @@ X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Tristan Madani <tristan@talencesecurity.com>
+From: Thomas Huth <thuth@redhat.com>
 
-The G364 framebuffer allows a guest to set top_of_screen to any
-32-bit value without validation against the VRAM size. The display
-update function g364fb_draw_graphic8() computes its read pointer as
-memory_region_get_ram_ptr() + top_of_screen, reading past the
-allocated VRAM buffer when top_of_screen exceeds vram_size.
+When gnutls_x509_crt_import(signer, ...) fails in the function
+build_trust_list_authvar(), the error path frees the "signer" variable
+with gnutls_x509_crt_deinit(signer) and jumps to the "done:" label
+without clearing the pointer.
+The "done:" then calls gnutls_x509_crt_deinit(signer) again, operating
+on freed memory that has already been freed.
 
-The developers flagged this exact issue with an inline XXX comment
-("XXX: out of range in vram?") but never added the check.
+The code can be triggered by guest code running in kernel mode, and this
+could cause either a crash of QEMU, or in the worst case, with exploiting
+some other bugs and heap grooming, even a guest-to-host escape (e.g. on
+older versions of glibc that still support "__free_hook", see
+https://gitlab.com/qemu-project/qemu/-/work_items/5142).
 
-Validate the full display window (top_of_screen + width * height)
-against vram_size in g364fb_draw_graphic8(), using 64-bit arithmetic
-since all three values are guest-controlled 32-bit registers. This
-covers changes to any of the three parameters regardless of the
-order the guest programs them.
-
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/4648
-Cc: qemu-stable@nongnu.org
-Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
-Message-ID: <20261029191535.3849290-1-tristmd@gmail.com>
+CVE: CVE-2026-149289
+Fixes: 3e33af2cb306 ("hw/uefi: add var-service-pkcs7.c")
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/5062
+Reported-by: Kunwei Wu
+Message-ID: <20261210092835.234286-1-thuth@redhat.com>
+Reviewed-by: Alex Bennée <alex.bennee@linaro.org>
 Signed-off-by: Thomas Huth <thuth@redhat.com>
-(cherry picked from commit 3792ba5544f20966945c649b3a187c10111f4424)
+(cherry picked from commit ac332a3c25cfccf858577f7b5a1d13e6a2b48265)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
-diff --git a/hw/display/g364fb.c b/hw/display/g364fb.c
-index 30b5ea67f26..c838b0c92fe 100644
---- a/hw/display/g364fb.c
-+++ b/hw/display/g364fb.c
-@@ -126,7 +126,11 @@ static void g364fb_draw_graphic8(G364State *s)
+diff --git a/hw/uefi/var-service-pkcs7.c b/hw/uefi/var-service-pkcs7.c
+index a47f36492ff..6de92f24fd0 100644
+--- a/hw/uefi/var-service-pkcs7.c
++++ b/hw/uefi/var-service-pkcs7.c
+@@ -281,7 +281,6 @@ static gnutls_x509_trust_list_t build_trust_list_authvar(gnutls_pkcs7_t pkcs7,
+     if (rc < 0) {
+         warn_report("gnutls_x509_crt_import error: %s",
+                     gnutls_strerror(rc));
+-        gnutls_x509_crt_deinit(signer);
+         goto done;
      }
  
-     vram = memory_region_get_ram_ptr(&s->mem_vram) + s->top_of_screen;
--    /* XXX: out of range in vram? */
-+    if ((uint64_t)s->top_of_screen +
-+        (uint64_t)s->width * s->height > s->vram_size) {
-+        return;
-+    }
-+
-     data_display = dd = surface_data(surface);
-     snap = memory_region_snapshot_and_clear_dirty(&s->mem_vram, 0, s->vram_size,
-                                                   DIRTY_MEMORY_VGA);
 -- 
 2.47.3
 
