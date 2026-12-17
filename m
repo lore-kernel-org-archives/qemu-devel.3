@@ -1,80 +1,101 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08643606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 093AF606A323
 	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 22:48:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=cEDvEItI
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=WcsIFOWL
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeKGK-0000vv-2Y; Thu, 17 Dec 2026 17:47:48 -0500
+	id 1xeKGK-00010H-OP; Thu, 17 Dec 2026 17:47:48 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <2799485837@qq.com>)
- id 1xeEb5-0001HW-K2; Thu, 17 Dec 2026 11:49:10 -0500
-Received: from out162-62-57-137.mail.qq.com ([162.62.57.137])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <2799485837@qq.com>)
- id 1xeEaW-0005PK-R2; Thu, 17 Dec 2026 11:44:34 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
- t=1797525842; bh=0d095cqEZK9uriQmYP/2uuj2Y5cH08FoUtRGUMmLMvM=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=cEDvEItIwv2H9bbUL0ZQgzm97o4F0EsxM2lCJ+D3+cU8vZQIqlL607Htj7Qa2Kpll
- +vU3CMZRE9WYq7TDribfenHTwJCx9HP7fd9HENpjibn/XKnIw6wqgLRT5kWCCbp8Ei
- Vgl9FKHbpv8A81u8rqna1J0Gf8n5me5lJn/Z+kDg=
-Received: from localhost.localdomain ([240e:325:6ab:c700:97a1:c6cb:d1e3:4d5f])
- by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
- id 8D82844F; Thu, 17 Dec 2026 23:35:24 +0800
-X-QQ-mid: xmsmtpt1797521773t5n630fz9
-Message-ID: <tencent_29760191A461B2F9F29ED04C8A514706AA0A@qq.com>
-X-QQ-XMAILINFO: NnVZKku05JqLL+W3VjjDrsnfEG5ZdPy+Ngu8GEtDb9LbeXAPGY/Y/9jZmxs2aw
- H7yxD153TQP4bnxRmeRdzYlTkTxev3USlevkBeOL5v3NBM2BGo9S9KxZpkM6tziqB45m/VjtzRdt
- r35z09P4OE+jOf/i/j84NluzjEvJXuiIjT72BTjSzrhd2v34bS7dlxIvtPbyYrVjJJr+vSTaDdRC
- CruLKrtEIww94kSwCnW2dECZFdWDVlp6pywnXCaeyeOC1+uKDNwYOAJng57RKCvBar4gnX767GzZ
- ZlTztk31SjIMUDTJ2UFYgfeJB/lVGzxJL3NTCe6xlWQM8J/pgee5lCxewGCE93XgOA69kKuYfeqo
- wxE8gRrwQ5fVoUsMBl2IUze6enNS6fc15o/bEZPUFxp2cpIIw+GCvfJhaBDkZCD8b9MPv3zYv1Tr
- vq+VNCdZHLJZTK/4GRz1mUiYxPYsgeNAuLqV3hgPykkPNlA9rbT7PUQhc2MEGLsB4gyyKL7dVZxO
- UroLxUerNxsmW0/Vl/GI453ZJYNgFUSzPnla+irGKY6U/W2LK0K9u/kC8o4+V3dmcXw1BeZORh1D
- S7gDZLLOOniNC7T6uzXa1XJ4Q7Idq8zeXIoZTafp1JqxaVTxxgQEOyLw9gRpKJM28/5v11sErDJv
- 5slREy+tGFUW5Hc7jpmCb/v9U0pTU8NpNQ+XVzgREGrbL52gDtMXIH1A4JMpI82mQ//geZoYK2Dm
- JIlLZ7yIzD0BQh6v+9bgPSJO8GhmHNJNqJSwNu9IjkTbUVdWgAxEQnsFw9V1reimQypp8VAU/OLf
- rRE7DTOLXj3fLFHyZBBJLASo2uNwc1hNvbY8+pBcObMtlw7NHWPaM9oQ/C8ZMClkOaoMMpFpcO63
- XL5jUiRaL+z64fuKsUJAdkC9b5WV3qkU38F4o+leK+0rfoQx1wDweZAoQcZwW4XfkvMZDHxo8Mkg
- SBGQltV9Z6JsoFujAkQw5d0yJh4qHPDN09obTcHL9wYz+eqMYxWgf2OvLjphaIWS836LMjOMBf7H
- DJ/XqkLn5jUJ9sXXP6mFvJ/JSO8ysPEALvj43RYOHNAgfuw4oEjdK/AsSRXVKIbHx/EqEiOGvqVI
- hIBz1QafKFzelAnUL7sUY8MbTUfTqSA4Kthz8v6F7/bd6K4NKaexzirI3USqlUTpeXiMiMz153m8
- 9MnYcrWc26U+yYcg==
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
-From: Chunyao Li <2799485837@qq.com>
-To: qemu-devel@nongnu.org
-Cc: qemu-riscv@nongnu.org, palmer@dabbelt.com, alistair.francis@wdc.com,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- Weiwei Li <liwei1518@gmail.com>,
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
- LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
- Chao Liu <chao.liu@processmission.com>
-Subject: [PATCH 1/4] docs/system/riscv: Document the SpacemiT MusePi Pro board
-Date: Thu, 17 Dec 2026 23:35:17 +0800
-X-OQ-MSGID: <20261217153520.3034154-2-2799485837@qq.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261217153520.3034154-1-2799485837@qq.com>
-References: <20261217153520.3034154-1-2799485837@qq.com>
+ (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
+ id 1xeJBB-0001vr-R4
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 16:38:38 -0500
+Received: from mail-pj1-x1035.google.com ([2607:f8b0:4864:20::1035])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
+ id 1xeJB6-0003Pd-WA
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 16:38:23 -0500
+Received: by mail-pj1-x1035.google.com with SMTP id
+ 98e67ed59e1d1-3b58cdb9088so531922a91.0
+ for <qemu-devel@nongnu.org>; Thu, 17 Dec 2026 13:38:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1797543498; x=1798148298; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=CyA3SEtVAYsvKr4mkOVI+9l6CkCv7zCE6lbG/JjjfMo=;
+ b=WcsIFOWLw0tiwo4kUHvZptgmNRRhqssqT6zC/XSe8TKb/LfxyBHHBcS5X4lRyzCT/e
+ DPZ67deshlbGefkvImy50iWZtlZKFlVL2iA5r75BnBEItWG21Uo5gcSZux8aTS0BlRHh
+ Ek+xcxYTugBv32pVDDUGN8n1F9Ebp5M+cww3umL8c/U/8QCiwmJTYwcznqY6n8SA7SNR
+ uFufYyz6hkvsOi38eWQlYIyxqVUyhnzzwmntXWKirZfKkxsf/wV/vvGlUOW05fOU3if8
+ 3n1tp6KFYqzxE9iCKj5/LLMK5pGGPxW6sHCYRb46LFOSFz68FQb9BO8xYc2HL5gxo/5a
+ bwVQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797543498; x=1798148298;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=CyA3SEtVAYsvKr4mkOVI+9l6CkCv7zCE6lbG/JjjfMo=;
+ b=v7xl3oL9FH9VDbkxrrX7eFD51CQ5Cao9obczQXJOnbXGZ0l6STSjHt0PuPYuFB7amv
+ 9SE2QmSb+sbJuABW4mvXg+YALa8Rzx6TSijCXi7orogwOu1MBhZEyqOaH/GJU5s4BTKM
+ 8srdYa9yIkoY3RRGMmUsihdnJqTDHrXQLx6e5JHIEUCOzD4fOG+csTt5AC45DCs3B4mz
+ VmgyoKMZgkM4OyHpA1SFFauIOtJRHL70zrC76cZ2smq5nXtGaOxTmfr9zk3n0Qgx/lNT
+ vTJeCw4MvicHK/o6WzbIJ+kx8a4hv+60xFLeZrG0t3+UgxZBbdcGQBhI4lMPQwE9MAz7
+ zkAA==
+X-Gm-Message-State: AB4q+uFRTiVIte797NJ/WSt1Nb9HS0E4n2dXIH806WsnG+GBnTOL9Z9x
+ G2ghwMsHm+JWeyVm8Z7EEsEdq9skflG7NyDUEl/xIJGPpSLSo0Is3SFBFT3lmmtTAKA=
+X-Gm-Gg: AZFdTZdp9tgDewV1bbVS5Kt1Su/n0o8qQ4Wjs85kfQ3K4wSFscEvIC6jPH0LC6Ud+2T
+ Z2BA14bJMk51ig2JDuh69JGUluDFEXCxNuC1GRCxZVscD5oxOdpJ6/obJiX79ys1GbOEnR27Cp+
+ dy4iC9LCQLP8mqPBvSHHiEltADyA/sWBR17HBxaH39RJZg4jfaxyZQxD7Fpy8mQxaEYR9XQ/L+L
+ UNywNECHGnkvV6ml1RJKpmlM2gyvKqJvUikkrbj+4+KQzMWtJFRsfjb8jnIGxlRoOJ6XYSHEmx+
+ g9SzxMlrJvQD17SBG79NP1ilZHB1JxrfjP4z/xdAOtyXQEBwqwtpfFyStumVWoDQs0PM42ndee8
+ BV7NsDYWIacWz0NJeqNarbqzGGdS66m8wXkjWlXO8+4FuTDpKS046xC+T61ucFust8zkRtqbe4L
+ Ck+umJpivOMKeDHE+MXPYsFPOGvhknmOk2/VwoT3p3ps6nLUkgrFjwPqLHZa9RDULz4z9lzt6iD
+ nUIFfBC4QDieD9y8PDaDqMcQ+BVhiLCc7d4wklJI6QVnRdp/GfY5Z1l8HYRHvIsjhvITPBwxPr9
+ h3w1PDgADCOnh0E4KpZ1qDIpzE7j35sDwZ3MYJLUyvot5yGtC4la3oGdraKHHRlaZRqfz71I7wO
+ l
+X-Received: by 2002:a17:90b:4d10:b0:3b9:5b82:9506 with SMTP id
+ 98e67ed59e1d1-3b98f6ef44cmr8980a91.62.1797543498365; 
+ Thu, 17 Dec 2026 13:38:18 -0800 (PST)
+Received: from p14s.cg.shawcable.net
+ ([2604:3d09:148c:c800:7411:473e:e9cc:6c79])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b98910b424sm609991a91.0.2026.12.17.13.38.17
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 17 Dec 2026 13:38:17 -0800 (PST)
+From: Mathieu Poirier <mathieu.poirier@linaro.org>
+To: berrange@redhat.com, kchamart@redhat.com,
+ pierrick.bouvier@oss.qualcomm.com, peter.maydell@linaro.org,
+ mst@redhat.com, cohuck@redhat.com, pbonzini@redhat.com, eblake@redhat.com,
+ armbru@redhat.com, enju.kohei@fujitsu.com, lorenzo.pieralisi@linaro.org,
+ gshan@redhat.com, michael.roth@amd.com
+Cc: qemu-devel@nongnu.org,
+	qemu-arm@nongnu.org,
+	kvm@vger.kernel.org
+Subject: [PATCH v8 11/24] target/arm/cpu: Set number of breakpoints and
+ watchpoints in KVM
+Date: Thu, 17 Dec 2026 15:37:44 -0600
+Message-ID: <20261217213757.2945959-12-mathieu.poirier@linaro.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261217213757.2945959-1-mathieu.poirier@linaro.org>
+References: <20261217213757.2945959-1-mathieu.poirier@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=162.62.57.137; envelope-from=2799485837@qq.com;
- helo=out162-62-57-137.mail.qq.com
-X-Spam_score_int: -17
-X-Spam_score: -1.8
-X-Spam_bar: -
-X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1035;
+ envelope-from=mathieu.poirier@linaro.org; helo=mail-pj1-x1035.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001, HELO_STATIC_HOST=-0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Thu, 17 Dec 2026 15:29:39 -0500
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -85,130 +106,246 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Describe the supported hardware, memory layout and limitations
-of the MusePi Pro machine. Explain how to boot Linux using
-OpenSBI and an external device tree.
+From: Jean-Philippe Brucker <jean-philippe@linaro.org>
 
-Co-developed-by: Yapeng Wang <snowmantin@foxmail.com>
-Signed-off-by: Yapeng Wang <snowmantin@foxmail.com>
-Signed-off-by: Chunyao Li <2799485837@qq.com>
+Add "num-breakpoints" and "num-watchpoints" CPU parameters to configure
+the debug features that KVM presents to the guest. The KVM vCPU
+configuration is modified by calling SET_ONE_REG on the ID register.
+
+This is needed for Realm VMs, whose parameters include breakpoints and
+watchpoints, and influence the Realm Initial Measurement.
+
+Signed-off-by: Jean-Philippe Brucker <jean-philippe@linaro.org>
+Signed-off-by: Mathieu Poirier <mathieu.poirier@linaro.org>
 ---
- docs/system/riscv/spacemit-k1.rst | 84 +++++++++++++++++++++++++++++++
- docs/system/target-riscv.rst      |  1 +
- 2 files changed, 85 insertions(+)
- create mode 100644 docs/system/riscv/spacemit-k1.rst
+ target/arm/arm-qmp-cmds.c |  1 +
+ target/arm/cpu.h          |  4 ++
+ target/arm/cpu64.c        | 94 +++++++++++++++++++++++++++++++++++++++
+ target/arm/kvm.c          | 49 ++++++++++++++++++++
+ 4 files changed, 148 insertions(+)
 
-diff --git a/docs/system/riscv/spacemit-k1.rst b/docs/system/riscv/spacemit-k1.rst
-new file mode 100644
-index 0000000..59ce9a6
---- /dev/null
-+++ b/docs/system/riscv/spacemit-k1.rst
-@@ -0,0 +1,84 @@
-+.. SPDX-License-Identifier: GPL-2.0-or-later
+diff --git a/target/arm/arm-qmp-cmds.c b/target/arm/arm-qmp-cmds.c
+index 9d3a3d9aa472..1c2f31db0d30 100644
+--- a/target/arm/arm-qmp-cmds.c
++++ b/target/arm/arm-qmp-cmds.c
+@@ -77,6 +77,7 @@ static const char *cpu_model_advertised_features[] = {
+     "sve1408", "sve1536", "sve1664", "sve1792", "sve1920", "sve2048",
+     "kvm-no-adjvtime", "kvm-steal-time",
+     "pauth", "pauth-impdef", "pauth-qarma3", "pauth-qarma5",
++    "num-breakpoints", "num-watchpoints",
+     NULL
+ };
+ 
+diff --git a/target/arm/cpu.h b/target/arm/cpu.h
+index b2f393f50184..dfabcfc5eda1 100644
+--- a/target/arm/cpu.h
++++ b/target/arm/cpu.h
+@@ -1203,6 +1203,10 @@ struct ArchCPU {
+ 
+     /* Generic timer counter frequency, in Hz */
+     uint64_t gt_cntfrq_hz;
 +
-+SpacemiT MusePi Pro board (``musepi-pro``)
-+==========================================
++    /* Override the default configuration, only for RME vCPUs */
++    uint8_t num_bps;
++    uint8_t num_wps;
+ };
+ 
+ typedef struct ARMCPUInfo {
+diff --git a/target/arm/cpu64.c b/target/arm/cpu64.c
+index 0e5956e5fe6b..a34de3d2947c 100644
+--- a/target/arm/cpu64.c
++++ b/target/arm/cpu64.c
+@@ -33,6 +33,7 @@
+ #include "system/tcg.h"
+ #include "kvm_arm.h"
+ #include "hvf_arm.h"
++#include "hw/core/boards.h"
+ #include "whpx_arm.h"
+ #include "qapi/visitor.h"
+ #include "hw/core/qdev-properties.h"
+@@ -680,6 +681,98 @@ void aarch64_add_pauth_properties(Object *obj)
+     }
+ }
+ 
++#if defined(CONFIG_KVM)
++static void arm_cpu_get_num_wps(Object *obj, Visitor *v, const char *name,
++                                void *opaque, Error **errp)
++{
++    uint8_t val;
++    ARMCPU *cpu = ARM_CPU(obj);
 +
-+The ``musepi-pro`` machine models the Linux-visible subset of the SpacemiT K1
-+SoC used on the MusePi Pro board.  It provides eight generic RV64 harts in two
-+clusters of four.  It does not model the X60-specific ISA extensions or the
-+board's complete peripheral set.
++    val = cpu->num_wps;
++    if (val == 0) {
++        val = FIELD_EX64(cpu->isar.idregs[ID_AA64DFR0_EL1_IDX],
++                         ID_AA64DFR0, WRPS) + 1;
++    }
 +
-+Supported devices
-+-----------------
++    visit_type_uint8(v, name, &val, errp);
++}
 +
-+The current model provides:
++static void arm_cpu_set_num_wps(Object *obj, Visitor *v, const char *name,
++                                void *opaque, Error **errp)
++{
++    uint8_t val;
++    ARMCPU *cpu = ARM_CPU(obj);
++    uint8_t max_wps = FIELD_EX64(cpu->isar.idregs[ID_AA64DFR0_EL1_IDX],
++                                 ID_AA64DFR0, WRPS) + 1;
 +
-+* Eight generic RV64 harts in a fixed 1-socket, 2-cluster, 4-core topology;
-+* 8 GiB of RAM by default, or 16 GiB with ``-m 16G``; the first 2 GiB starts
-+  at ``0x0`` and the remaining RAM starts at ``0x100000000``;
-+* 256 KiB of on-chip SRAM at ``0xc0800000`` for the reset vector;
-+* A SiFive-compatible PLIC at ``0xe0000000`` with 159 interrupt sources;
-+* An ACLINT software interrupt and machine timer block at ``0xe4000000`` with
-+  a 24 MHz timebase; and
-+* The 32-bit-access 8250-compatible UART0 at ``0xd4017000`` on interrupt 42.
++    if (!visit_type_uint8(v, name, &val, errp)) {
++        return;
++    }
 +
-+The model expects a QEMU-specific MusePi Pro device tree describing the
-+modeled devices.  QEMU validates the CPU, PLIC, CLINT and UART descriptions,
-+updates the CPU ISA properties to match its CPU model, and sets the memory
-+node to match the selected RAM size.  UART0 is described as ``ns16550a``
-+with a 1.8432 MHz clock, matching the QEMU UART baud base.
++    if (!MACHINE(qdev_get_machine())->cgs) {
++        error_setg(errp, "num-watchpoints option is only valid with "
++                   "condifential-guest-support");
++        return;
++    }
 +
-+Boot options
-+------------
++    if (val < 2 || val > max_wps) {
++        error_setg(errp, "invalid number of watchpoints");
++        return;
++   }
 +
-+Firmware and Linux boot require an external QEMU-specific MusePi Pro DTB.
-+The DTB must describe the eight K1 harts and the PLIC, CLINT, and UART0 at the
-+addresses listed above.  The default RAM size and eight-hart topology should
-+be used; the only supported RAM override is ``-m 16G``.
++   cpu->num_wps = val;
++}
 +
-+.. code-block:: bash
++static void arm_cpu_get_num_bps(Object *obj, Visitor *v, const char *name,
++                                void *opaque, Error **errp)
++{
++    uint8_t val;
++    ARMCPU *cpu = ARM_CPU(obj);
 +
-+   $ qemu-system-riscv64 \
-+       -machine musepi-pro \
-+       -bios /path/to/opensbi-fw.bin \
-+       -kernel /path/to/Image \
-+       -initrd /path/to/initramfs.cpio \
-+       -dtb /path/to/k1-musepi-pro-qemu.dtb \
-+       -append "console=ttyS0,115200 earlycon=uart8250,mmio32,0xd4017000,115200" \
-+       -nographic
++    val = cpu->num_bps;
++    if (val == 0) {
++        val = FIELD_EX64(cpu->isar.idregs[ID_AA64DFR0_EL1_IDX],
++                         ID_AA64DFR0, BRPS) + 1;
++    }
 +
-+When using OpenSBI ``fw_dynamic.bin``, provide a next-stage image with
-+``-kernel``.  Without one, the next-stage entry address is zero, inside the
-+M-mode firmware region, and OpenSBI rejects the handoff.
++    visit_type_uint8(v, name, &val, errp);
++}
 +
-+The model starts firmware at the low RAM bank and places the reset vector in
-+SRAM.  The current `OpenSBI generic defconfig
-+<https://github.com/riscv-software-src/opensbi/blob/master/platform/generic/configs/defconfig>`_
-+enables both the K1 and K3 platform overrides.  The K1 override matches the
-+DTB's ``spacemit,k1`` compatible and accesses K1-specific CSRs, CCI registers,
-+and cluster boot-vector registers.  The `SpacemiT HSM driver
-+<https://github.com/riscv-software-src/opensbi/blob/master/lib/utils/hsm/fdt_hsm_spacemit.c>`_
-+also accesses private CPU wake and idle registers.  This machine does not
-+implement those interfaces.
++static void arm_cpu_set_num_bps(Object *obj, Visitor *v, const char *name,
++                                void *opaque, Error **errp)
++{
++    uint8_t val;
++    ARMCPU *cpu = ARM_CPU(obj);
++    uint8_t max_bps = FIELD_EX64(cpu->isar.idregs[ID_AA64DFR0_EL1_IDX],
++                                 ID_AA64DFR0, BRPS) + 1;
 +
-+For this QEMU model, build generic OpenSBI with
-+``PLATFORM_SPACEMIT_K1``, ``PLATFORM_SPACEMIT_K3``, and
-+``FDT_HSM_SPACEMIT`` disabled.  This leaves OpenSBI's generic hart-start path
-+to use IPIs for harts already running in firmware.  This path has booted
-+Linux 7.3.7 with eight harts and a serial console on ``musepi-pro``.
++    if (!visit_type_uint8(v, name, &val, errp)) {
++        return;
++    }
 +
-+An alternative tested firmware is built from the SpacemiT OpenSBI K1 branch
-+at commit ``fe3b1fbb9a216d23a70988ee516ee60771417a7e`` using a generic
-+configuration.  That source also needs QEMU-specific guards around private
-+CSR and cache operations in common code; disabling the platform options
-+alone is insufficient.  The guarded firmware is intended for this QEMU
-+model and has booted Linux with eight harts and an interactive serial shell.
++    if (!MACHINE(qdev_get_machine())->cgs) {
++        error_setg(errp, "num-breakpoints option is only valid with "
++                   "condifential-guest-support");
++        return;
++    }
 +
-+Limitations
-+-----------
++    if (val < 2 || val > max_bps) {
++        error_setg(errp, "invalid number of breakpoints");
++        return;
++    }
 +
-+This is an early model intended for platform and firmware development.  It
-+does not model the K1 boot ROM, DDR training, private CPU extensions, cluster
-+wake-up registers, K1 clock and reset controllers, or peripherals beyond
-+PLIC, CLINT/ACLINT, UART0, RAM, and SRAM.  The generic OpenSBI configuration
-+described above is required for this boot path.
-diff --git a/docs/system/target-riscv.rst b/docs/system/target-riscv.rst
-index cc0ef4b..4bd4e66 100644
---- a/docs/system/target-riscv.rst
-+++ b/docs/system/target-riscv.rst
-@@ -74,6 +74,7 @@ undocumented; you can get a complete list by running
-    riscv/riscv-server-ref
-    riscv/shakti-c
-    riscv/sifive_u
-+   riscv/spacemit-k1
-    riscv/tt_atlantis
-    riscv/virt
-    riscv/xiangshan-kunminghu
++    cpu->num_bps = val;
++}
++
++static void aarch64_add_kvm_writable_properties(Object *obj)
++{
++    object_property_add(obj, "num-breakpoints", "uint8", &uint8_type_info,
++                        arm_cpu_get_num_bps, arm_cpu_set_num_bps, NULL, NULL);
++    object_property_add(obj, "num-watchpoints", "uint8", &uint8_type_info,
++                        arm_cpu_get_num_wps, arm_cpu_set_num_wps, NULL, NULL);
++}
++#endif /* CONFIG_KVM */
++
+ void aarch64_cpu_lpa2_finalize(ARMCPU *cpu, Error **errp)
+ {
+     uint64_t t;
+@@ -829,6 +922,7 @@ void aarch64_host_initfn(Object *obj)
+     kvm_arm_set_cpreg_mig_tolerances(cpu);
+     kvm_arm_set_cpu_features_from_host(cpu);
+     aarch64_add_sve_properties(obj);
++    aarch64_add_kvm_writable_properties(obj);
+ #elif defined(CONFIG_HVF)
+     hvf_arm_set_cpu_features_from_host(cpu);
+ #elif defined(CONFIG_WHPX)
+diff --git a/target/arm/kvm.c b/target/arm/kvm.c
+index 80296e0a867c..c8a821d7fab6 100644
+--- a/target/arm/kvm.c
++++ b/target/arm/kvm.c
+@@ -985,6 +985,51 @@ out:
+     return ret;
+ }
+ 
++#define KVM_REG_ARM_ID_AA64DFR0_EL1     ARM64_SYS_REG(3, 0, 0, 5, 0)
++
++static void kvm_arm_configure_aa64dfr0(ARMCPU *cpu)
++{
++    int ret;
++    uint64_t val, newval;
++    CPUState *cs = CPU(cpu);
++
++    if (!cpu->num_bps && !cpu->num_wps) {
++        return;
++    }
++
++    newval = cpu->isar.idregs[ID_AA64DFR0_EL1_IDX];
++    if (cpu->num_bps) {
++        uint64_t ctx_cmps = FIELD_EX64(newval, ID_AA64DFR0, CTX_CMPS);
++
++        /* CTX_CMPs is never greater than BRPs */
++        ctx_cmps = MIN(ctx_cmps, cpu->num_bps - 1);
++        newval = FIELD_DP64(newval, ID_AA64DFR0, BRPS, cpu->num_bps - 1);
++        newval = FIELD_DP64(newval, ID_AA64DFR0, CTX_CMPS, ctx_cmps);
++    }
++    if (cpu->num_wps) {
++        newval = FIELD_DP64(newval, ID_AA64DFR0, WRPS, cpu->num_wps - 1);
++    }
++    ret = kvm_set_one_reg(cs, KVM_REG_ARM_ID_AA64DFR0_EL1, &newval);
++    if (ret) {
++        error_report("Failed to set KVM_REG_ARM_ID_AA64DFR0_EL1");
++        return;
++    }
++
++    /*
++     * Check if the write succeeded. KVM does offer the writable mask for this
++     * register, but this way we also check if the value we wrote was sane.
++     */
++    ret = kvm_get_one_reg(cs, KVM_REG_ARM_ID_AA64DFR0_EL1, &val);
++    if (ret || val != newval) {
++        error_report("Failed to update KVM_REG_ARM_ID_AA64DFR0_EL1");
++    }
++}
++
++static void kvm_arm_configure_vcpu_regs(ARMCPU *cpu)
++{
++    kvm_arm_configure_aa64dfr0(cpu);
++}
++
+ /**
+  * kvm_arm_cpreg_level:
+  * @regidx: KVM register index
+@@ -1201,6 +1246,10 @@ void kvm_arm_reset_vcpu(ARMCPU *cpu)
+         fprintf(stderr, "kvm_arm_vcpu_init failed: %s\n", strerror(-ret));
+         abort();
+     }
++
++    /* Update KVM state before it's loaded to CPUState */
++    kvm_arm_configure_vcpu_regs(cpu);
++
+     if (!write_kvmstate_to_list(cpu)) {
+         fprintf(stderr, "write_kvmstate_to_list failed\n");
+         abort();
 -- 
-2.34.1
+2.53.0
 
 
