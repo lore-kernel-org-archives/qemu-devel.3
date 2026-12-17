@@ -1,105 +1,78 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDC71606A31D
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 14:20:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E97A606A31D
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 14:49:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ZR8RQ9uM
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NkGaBK94
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeCL1-0004ij-9p; Thu, 17 Dec 2026 09:20:09 -0500
+	id 1xeCmN-0005Js-6Z; Thu, 17 Dec 2026 09:48:24 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xeCKT-0004fz-HZ
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 09:19:39 -0500
-Received: from mail-yx1-xb133.google.com ([2607:f8b0:4864:20::b133])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xeCKP-0005Y2-CH
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 09:19:32 -0500
-Received: by mail-yx1-xb133.google.com with SMTP id
- 956f58d0204a3-680b2ca9f8dso691991d50.3
- for <qemu-devel@nongnu.org>; Thu, 17 Dec 2026 06:19:27 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797517166; cv=none;
- d=google.com; s=arc-20260327;
- b=o0XXE2ZNvlbgMOLmWAt/WkPv3s5GGZljZLJFpmVY4TToIputWRlUpGonXNoReD/kS0
- YLHmI4FvYhoQkaZWU1svnIPDfkEanLNGuX0g9SQNtbBvKXUUqCyGf+76oouclsNsRQoF
- V3kwOxj2j4FMk2Z7wbuRAwbkzh40ovOpSBx6pUvP+XtUVaFtjFCjo2lROzrLnhu6tGA8
- yRwpcX6za48FNjV248CYEQTKxj7Qia6SbO20hxEIbsoKq997hqbKvAybKudlzEK1DWu0
- dN5wZqknXYHosJvfPfSXZtzNWFsWh45wMkE2cGn4XEHkCvjcHSmX9TVEg314uKr3sGOZ
- U/tA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=0XASL3ixw44LzzRyLjzlos3M2BUdBYSmLD0CTRdzQOg=;
- fh=vU/GtiC/fjMQF3u8iaK5a1fIgYTbYdI62AgLaOL6Qxs=;
- b=qn+SCh8IO4SKL/LESfgi2zIbY2j9M579wiZWljeeWxVGM+uUCgu476PBz7OHF9Lmsh
- uiJBAPi94B1ObL0LBvANf+YZONBWasArOSKIR5G0Z87ctFLneGOmwAnT6nETyG80ObeB
- dPFJMTObp0h5PVHzA6F5Z4Tw2X7e4oID10WGvNLaN2pRYld++AC8BHIwgw/ZfBSpRgAZ
- 9ndbLgJ6Q2rf/osSvyMSXLtu5EeQ7nqxGBv6CspsfplN8YXRzimRgITFPt7K/MF5WQiA
- 1gzyBx7v4RHZX8Q6dUVmWpppBRT163yuIhQHjOvnfnVUUrIGKWOZTu5jp+cKxA8k5+GJ
- eJMw==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797517166; x=1798121966; darn=nongnu.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=0XASL3ixw44LzzRyLjzlos3M2BUdBYSmLD0CTRdzQOg=;
- b=ZR8RQ9uMPtbU2wNXRKKC7SKVqwxYLgibb49uXyd20RFxuzqoOM75ribwGwyvxWEUin
- 7+2tfbVTZow/oK44pBRCe4FMlAc/p2j0n74S3+OgYAocVKneksdyDOPRz4eVttCkdc4q
- liVf7HYCmXr0ZBrl7Ox3h/rRxOPSDy5P0B2XYXsNpB2ToD5vYnC1qGcw9zXMKVpR89E8
- BKzZ0ghp5dpaMoSmn3XG1ecH7wGZ84iDKQKkhLJfNy2yD1boY5WarNZD4FuFRs8rb6X/
- 0R+tVLQKxBjR6AN/WnhchPOzYqgGL0xZfwo8AZdP9/vxihMj4vC0euKUtGy6cPPUgbm5
- XirA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797517166; x=1798121966;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=0XASL3ixw44LzzRyLjzlos3M2BUdBYSmLD0CTRdzQOg=;
- b=c0Grhkx3YZ0nJWREHAvc7K2600anbuGnLnG63Hhd2g+GleLd9qBI6Wdt68TUmVWZP2
- BSgZR7lCi0ITSEq3KRbVFZeI6gqdtMJ5As+F8TPbQXnQMzfiD84FvLNomVj+MxbczCN5
- QNy5wGkU8X/q1Y9Q6coC26+HY7C/bMwkuwtWTu0GMeLm5OPEiDW1qj0l1CxY0EXo7OUk
- 0Yz9a7O9h0UuAuhjhuTalEIgBkRSHp4uuY/ee5DMzKzm5d9tn+81o6/Sl5AohiP4kN5A
- CYMSJrRSiIed+jSNeWbF/BLe9AcjfcGl1c8KH5npT00oPAO/fmJ6KJwoUVA4JWLTkD9Z
- RmHA==
-X-Gm-Message-State: AB4q+uETxC6KjR0aUXD/Bt0RiNYh7Bo3jzSANtpQBl6Ptt9HVUWkXWEg
- /L8BoT2Xrs/x9HWQcsTtcIuBv88ThC5tE3Acx260eJUxxUZ0zG+Hy/6xTffHb1mNE1pIxfKlDCQ
- +4TRcUQy9HJRHZLed75yv/rSHpdy3O6K+j+u0jTQhlw==
-X-Gm-Gg: AZFdTZfQzI8exaXmi7Ls4oXIYtv5MT8fRkLIZCkzXk8HakZt0KHwxGgotPgsdpVc+37
- EXUw2VdcwCaeEu7iDffE3wlhRFeIIOUT0vSZfbRV86Hew/4BQCS0dmItV29CqjEY2CMYQtKk3Xg
- CMIFRIKmqoATtBVn026CO7rqmpc9ggqcd96ylIJzwtRsa1HQtgIWfKp8AY3twp24sj9CcBrE/m9
- x3Znd3LP6ZllOeSp89IDvaAsPcHOxQpdHsthneKCURVVN7QPLNi5MKa+mfp+LZtWAQBotm9hBpj
- MyBqEAho/pWwuRH7mHpRROMFO7IMe9qjs86PFy+Bvg7loHarv718s9/Djs+n0+DoJtdmc1Hr0FL
- NfBgj+lcyIIYSwhoUjXnOQWltTnaOa+P/LanEnxFunR291PnRMnS4vwq9qyHfJ13QzfedtYQVaj
- KGXdLBBkaNaNZWg4LVC03X076nPgFCelkK91BErb1w678bQZX+Z7HtF9s0kOT0+dU=
-X-Received: by 2002:a05:690e:419a:b0:680:93fb:b1b9 with SMTP id
- 956f58d0204a3-680bd495e47mr493424d50.31.1797517166322; Thu, 17 Dec 2026
- 06:19:26 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <pbonzini@redhat.com>)
+ id 1xeClq-00059S-RS
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 09:47:56 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <pbonzini@redhat.com>)
+ id 1xeCln-0005Jr-Bx
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 09:47:49 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1797518864;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=81UTV+diHFhpZ2pOgt4gQs59Lj3ikRBLPO6lYMalOsg=;
+ b=NkGaBK948mbdHPJsdjfBITgmDoH6lb51q77CDj8Wnavu6Zp1kFVlYjeU85UvHCwc/s9qqb
+ FTjtTKOZ9h+CVEUdIsI0PspF6exrbPFY5wyD5egOZY9z8iYEW/LjurdSsPewgxRe+YIF6L
+ mbNEbnmbF1ClaiMDUN38oEcPq70ohks=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-330-28uF_lQgOIqtw41T2tXKgA-1; Thu,
+ 17 Dec 2026 14:47:41 +0000
+X-MC-Unique: 28uF_lQgOIqtw41T2tXKgA-1
+X-Mimecast-MFC-AGG-ID: 28uF_lQgOIqtw41T2tXKgA_1797518859
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id B09C9195609D; Thu, 17 Dec 2026 14:47:39 +0000 (UTC)
+Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb
+ (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+ by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
+ id B9BF01800BFB; Thu, 17 Dec 2026 14:47:35 +0000 (UTC)
+From: Paolo Bonzini <pbonzini@redhat.com>
+To: Elizabeth Ashurov <eashurov@redhat.com>
+Cc: qemu-devel@nongnu.org, kkostiuk@redhat.com, yvugenfi@redhat.com,
+ marcandre.lureau@redhat.com, berrange@redhat.com, jsnow@redhat.com,
+ peter.maydell@linaro.org, mchehab+huawei@kernel.org,
+ pierrick.bouvier@oss.qualcomm.com, crosa@redhat.com
+Subject: Re: [PATCH 1/4] scripts: Convert make-config-poison to Python
+Date: Thu, 17 Dec 2026 15:47:33 +0100
+Message-ID: <20261217144733.152131-1-pbonzini@redhat.com>
+In-Reply-To: <20261217132313.3978365-2-eashurov@redhat.com>
+References: <20261217132313.3978365-1-eashurov@redhat.com>
+ <20261217132313.3978365-2-eashurov@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261216162950.1100-1-jinvas@126.com>
-In-Reply-To: <20261216162950.1100-1-jinvas@126.com>
-From: Peter Maydell <peter.maydell@linaro.org>
-Date: Thu, 17 Dec 2026 14:19:14 +0000
-X-Gm-Features: Aa3M54oSXWg_kOGMC8S70et7qyKfeNRNIeDpGWxFg2HGOOFz1ASEQ67j7yorA-A
-Message-ID: <CAFEAcA-havx2HHbz68guuWgXUTTVEXnr9xBZef4FUh-xifvNLg@mail.gmail.com>
-Subject: Re: [PATCH] hw/intc/arm_gicv3: Fix out-of-bounds access on LPI EOI
-To: Jin Qi <jinvas@126.com>
-Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org, qemu-stable@nongnu.org
-Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::b133;
- envelope-from=peter.maydell@linaro.org; helo=mail-yx1-xb133.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=pbonzini@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -3
+X-Spam_score: -0.4
+X-Spam_bar: /
+X-Spam_report: (-0.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.98,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -111,97 +84,83 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 16 Dec 2026 at 16:30, Jin Qi <jinvas@126.com> wrote:
->
-> icc_deactivate_irq() treats every irq >= GIC_INTERNAL as an SPI and
-> indexes the distributor's per-interrupt arrays with it.  Those arrays
-> (gicd_irouter_target, gicd_ipriority and the GICD_ISACTIVER bitmap)
-> only cover GICV3_MAXIRQ (1020) interrupts, while an LPI intid is
-> >= GICV3_LPI_INTID_START (8192).
->
-> Commit 17fb5e36aab ("hw/intc: GICv3 redistributor ITS processing")
-> allowed LPI intids through the bounds check in icc_eoir_write(),
-> relying on icc_activate_irq() to handle them.  The deactivation path
-> has no LPI case: icc_deactivate_irq() passes the LPI intid to
-> gicv3_gicd_active_clear() and gicv3_update(), which write and read out
-> of bounds and finally dereference a garbage gicd_irouter_target[]
-> pointer in gicv3_get_priority(), crashing QEMU with SIGSEGV.
->
-> A guest may legitimately write an LPI intid to ICC_EOIR1_EL1, since
-> ICC_IAR1_EL1 can return an LPI intid.  Under TCG this happens when
-> LPIs are enabled (the virt machine sets has-lpi when it has an ITS).
->
-> Add the missing LPI branch to icc_deactivate_irq(): the active state
-> of an LPI is not tracked in the distributor's GICD_ISACTIVER bitmap,
-> so there is nothing to clear there.  Also guard gicv3_update_noirqset()
-> against intids >= GICV3_MAXIRQ as a defensive measure.
->
-> Fixes: 17fb5e36aab ("hw/intc: GICv3 redistributor ITS processing")
-> Cc: qemu-stable@nongnu.org
-> Signed-off-by: Jin Qi <jinvas@126.com>
-> ---
->  hw/intc/arm_gicv3.c       |  9 +++++++++
->  hw/intc/arm_gicv3_cpuif.c | 13 ++++++++++++-
->  2 files changed, 21 insertions(+), 1 deletion(-)
->
-> diff --git a/hw/intc/arm_gicv3.c b/hw/intc/arm_gicv3.c
-> index e93c1df..d25ebf7 100644
-> --- a/hw/intc/arm_gicv3.c
-> +++ b/hw/intc/arm_gicv3.c
-> @@ -272,6 +272,15 @@ static void gicv3_update_noirqset(GICv3State *s, int start, int len)
->      for (i = start; i < start + len; i++) {
->          GICv3CPUState *cs;
->
-> +        if (i >= GICV3_MAXIRQ) {
-> +            /*
-> +             * Defensive: the distributor's per-interrupt arrays are only
-> +             * GICV3_MAXIRQ entries long, so an intid beyond that must
-> +             * never be used to index them.
-> +             */
-> +            break;
-> +        }
+On Thu, 17 Dec 2026 15:23:10 +0200, Elizabeth Ashurov wrote:
+> -                      command: [find_program('scripts/make-config-poison.sh'),
+> +                      command: [python, files('scripts/make-config-poison.py'),
+>                                  target_configs_h])
 
-If this can't happen then assert it. If it can happen then it's
-not "defensive". Be less annoyingly verbose in comments.
+You can drop the find_program and only leave the files() invocation.  Meson knows
+to add the interpreter from the "#!" line.
 
+> +# These switches are handled separately.
+> +EXCLUDED = (
+> +    b'CONFIG_TCG',
+> +    b'CONFIG_USER_ONLY',
+> +    b'CONFIG_SOFTMMU',
+> +    b'TARGET_NOT_USING_LEGACY_LDST_PHYS_API',
+> +    b'TARGET_NOT_USING_LEGACY_NATIVE_ENDIAN_API',
+> +)
+
+No need to make these byte-strings.  Please make the three scripts operate on
+strings, opening the input as 'r' instead of 'rb', so that you can just
+use print() instead of sys.stdout.buffer.write().
+
+Thanks,
+
+Paolo
+
+> +def main():
+> +    define = b'#define '
+> +    identifiers = set()
+> +    for filename in sys.argv[1:]:
+> +        with open(filename, 'rb') as header:
+> +            for line in header:
+> +                if not line.startswith(define):
+> +                    continue
+> +                if any(excluded in line for excluded in EXCLUDED):
+> +                    continue
+> +                definition = line[len(define):].rstrip(b'\r\n')
+> +                identifiers.add(definition.split(b' ', 1)[0])
 > +
->          if (i == start || (i & 0x1f) == 0) {
->              /* Calculate the next 32 bits worth of pending status */
->              pend = gicd_int_pending(s, i & ~0x1f);
-> diff --git a/hw/intc/arm_gicv3_cpuif.c b/hw/intc/arm_gicv3_cpuif.c
-> index 02e1e7c..85d2820 100644
-> --- a/hw/intc/arm_gicv3_cpuif.c
-> +++ b/hw/intc/arm_gicv3_cpuif.c
-> @@ -1439,9 +1439,20 @@ static void icc_deactivate_irq(GICv3CPUState *cs, int irq)
->      if (irq < GIC_INTERNAL) {
->          cs->gicr_iactiver0 = deposit32(cs->gicr_iactiver0, irq, 1, 0);
->          gicv3_redist_update(cs);
-> -    } else {
-> +    } else if (irq < GICV3_LPI_INTID_START) {
->          gicv3_gicd_active_clear(cs->gic, irq);
->          gicv3_update(cs->gic, irq, 1);
-> +    } else {
-> +        /*
-> +         * LPI: the active state of an LPI is not tracked by the
-> +         * distributor's GICD_ISACTIVER bitmap (which only covers the
-> +         * GIC_INTERNAL interrupts and the SPIs), but by the redistributor's
-> +         * LPI pending table, so there is nothing to clear here.
-> +         *
-> +         * In particular we must not use the LPI intid to index the
-> +         * distributor's per-interrupt arrays: those are only GICV3_MAXIRQ
-> +         * entries long, and an LPI intid is >= GICV3_LPI_INTID_START.
-> +         */
->      }
+> +    for identifier in sorted(identifiers):
+> +        sys.stdout.buffer.write(b'#pragma GCC poison ' + identifier + b'\n')
+> +
+> +
+> +if __name__ == '__main__':
+> +    main()
+> diff --git a/scripts/make-config-poison.sh b/scripts/make-config-poison.sh
+> deleted file mode 100755
+> index b4d61e8bc9..0000000000
+> --- a/scripts/make-config-poison.sh
+> +++ /dev/null
+> @@ -1,19 +0,0 @@
+> -#! /bin/sh
+> -
+> -if test $# = 0; then
+> -  exit 0
+> -fi
+> -
+> -# Create list of config switches that should be poisoned in common code,
+> -# but filter out several which are handled manually.
+> -exec sed -n \
+> -  -e' /CONFIG_TCG/d' \
+> -  -e '/CONFIG_USER_ONLY/d' \
+> -  -e '/CONFIG_SOFTMMU/d' \
+> -  -e '/TARGET_NOT_USING_LEGACY_LDST_PHYS_API/d' \
+> -  -e '/TARGET_NOT_USING_LEGACY_NATIVE_ENDIAN_API/d' \
+> -  -e '/^#define / {' \
+> -  -e    's///' \
+> -  -e    's/ .*//' \
+> -  -e    's/^/#pragma GCC poison /p' \
+> -  -e '}' "$@" | sort -u
+> -- 
+> 2.55.0
 
-Don't create an "else" case to write a long essay in a comment.
-
-thanks
--- PMM
 
