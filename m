@@ -1,63 +1,91 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B143606A31D
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 22:50:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D54C9606A31D
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 22:50:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UJMfmKLK
+	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=YGUZGlVq
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeKIy-0004UY-II; Thu, 17 Dec 2026 17:50:33 -0500
+	id 1xeKGx-0007SJ-OC; Thu, 17 Dec 2026 17:48:27 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xeIgt-0000ci-Ep
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 16:07:23 -0500
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xeIgh-0006a6-Er
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 16:06:58 -0500
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id CBE2D45553;
- Thu, 17 Dec 2026 21:06:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB94B1F000D9;
- Thu, 17 Dec 2026 21:06:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797541613;
- bh=fqbZdQHmBpefJg84nCrHFQ6P9TnUDXLh0mzNvitKe5k=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=UJMfmKLKPhVvvsRqAjzVPXG2QqiV+6uqy6/ZiWYT3tAkEePmLZGdy9Ixqyv+EldVL
- xZu5W68+f673MJiA8BaCA3MD1P5VYmbgyGLkrUS908Ti9R9w2oKAH/emcloXDLoZ4z
- fxHDGdSujEoM46qVfoZjBt6pJewQV9jtvri4r3O1vmQvmQJw+BBEJgkcRbe/KIGdjt
- w/T9tRNtswg8EUoowWz8Jt8hWO8S79vnb4oKaD5eQgu8/uS3URiXMFFatXcsrkjLrR
- fhRG6xeKiE11ni9rJfuM9uEBCIw5o+OP06KVljRJZHbqNKCoYklgpEvmgsMo9J3eVf
- AdjEKvrlKi+bg==
-From: Helge Deller <deller@kernel.org>
-To: qemu-devel@nongnu.org
-Cc: Keith Monahan <keith@techtravels.org>, Paolo Bonzini <pbonzini@redhat.com>,
- Gerd Hoffmann <kraxel@redhat.com>, Helge Deller <deller@gmx.de>,
- Richard Henderson <richard.henderson@linaro.org>,
- Mr Lalley <mr_lalley@yahoo.com>,
- "Claude Opus 5.5 (1M context)" <noreply@anthropic.com>
-Subject: [PULL 1/7] hw/hppa: Add machine property cpu-mhz for the interval
- timer rate
-Date: Thu, 17 Dec 2026 22:06:42 +0100
-Message-ID: <20261217210648.5270-2-deller@kernel.org>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261217210648.5270-1-deller@kernel.org>
-References: <20261217210648.5270-1-deller@kernel.org>
+ (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
+ id 1xeIXh-0004qK-Gf
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 15:57:49 -0500
+Received: from mail-yx1-xb12c.google.com ([2607:f8b0:4864:20::b12c])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
+ id 1xeIXb-0005uK-Qb
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 15:57:35 -0500
+Received: by mail-yx1-xb12c.google.com with SMTP id
+ 956f58d0204a3-680c21f000eso920642d50.2
+ for <qemu-devel@nongnu.org>; Thu, 17 Dec 2026 12:57:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=tenstorrent.com; s=google; t=1797541047; x=1798145847; darn=nongnu.org;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=mrWNnGJndCZMsQ9W7j6HbpKOkU7IRth1grzsGsGyMIk=;
+ b=YGUZGlVqKss/cfV0es/UF7wLcpI7N6hT03fCv7QkJe/ecvdlCPmIIh1P4px0hJr4Zm
+ Vgz9bIZBOrK7vQu7tI9rLkFGwQF2GKbY1VjHu0cBt3lo3MRPnaUW8s/W6vX+kUJscP3d
+ 3Z1/k3BkiZr8kdTC6EjjAKExXWR8AhHezUC/GiyGs1oemvCemYShEPsbuwYkKsrEjxVc
+ ner92fva8vCLJqpQRWxuqmAYfp/OMJ6XZTctCBqsiFGzwz8MLnE5dznaHb2UntIlet3s
+ DmfJgpVOeoVvw7dNi+pPrHrmLGmtrPP33bvTu9v/vpt5xWaGSx7B7/bmtLNNixSdRWfQ
+ w1+g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797541047; x=1798145847;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=mrWNnGJndCZMsQ9W7j6HbpKOkU7IRth1grzsGsGyMIk=;
+ b=YPW07iaMW54jO4tjnIRxnnk1DYwlYn8Idg0kaQERnwRtvt6XPzSCrxiVvU8ORQKuTV
+ jqqiOmSR3J7FSFKT2dKXtdSLB7P1GcUDnDz6r/3pvmfQ1A8c5OqQF7HWU9ucqhJsUosr
+ qMJW5fchZlK41PX/4ydb0YZVkXxyuHI/f7WSPveDvnw1iBkpVcOp+LmeIHgqVmAo2+pt
+ 82W4QnD+vz9YZwVLshQ+u+S8OQ0/S26zg2/vk3/2KE5PdGqxOSjeqIiyiwMPtk9HFUm0
+ jhl1fZ/56Z8Q2TOWr+8xGigxg908Eloed6kjmMSaCnV1nFxVEjDbWHcm2sLfFP1dYb6O
+ yrrQ==
+X-Gm-Message-State: AB4q+uHFVUrN6ogPHPzBgCLnM1E5/nopTtJB3E9ImFVXOsfCj0RpQ/ix
+ cLG5Pf3fVb3ud9HPA4Bz8Y9IHSh8KjUL8l/WQsmlnsZBptOA90+hYJL8xJc+lym2PbU=
+X-Gm-Gg: AZFdTZcKmj2UXHhEIg8tQuHMWFwnmLx5iCLYzp+8EfuQsPSVDAGDVyDwnMMfoQ2csxi
+ 5zm+2qmUNR6NnXoS9oGIk35qqC894JIql7JQQVXPx1IkSh9ZvTekL0z90HeB240CpGXnRtweAHj
+ oqpfkNILAD+op27VxFapv+7i1UpZk7L79MdztRUGQlPVn9mlm74IR7YuzLCN59261r58LX5ecQB
+ ugdtX1OSiOb99TNdgId+GRAv7ck0Jp0XfMy90h/OLzX/8L4uqHxULspP03gb0B5lXFEd537BW/+
+ QWn+Llwv3dwKADhf0qFJr+KU8Dn/atyb9woB7bwhIR8V1s1FL4zdZCpREKksVJGDEkAzSlJkGPY
+ 45omYcDK3uaF3F/MorpZuHA6ajtXQr+FPJ0+LaDf8oIHMeADFyL/XxafTd1zKHLGsF9K4BQuwI9
+ /PoBZj1oLwMbDbBizQhE4oY7k8BwYObGqxh+Sq8fkP3xtgS2LCJ1vQFcTTd2Djay9S5AikZUBKZ
+ v1QDqa5hb1Zy+rJGyqGUwxMRewMEb7LUDOiG4ds/m9bN/zvYkBQw1oXVTtnxF5W4jZZVi4SVrcT
+ aE9qxrqKrH62kB/nKGZhjMmkOs5XlgDWZPTVp3C96as5bE9i2uWiHJtW1Z+GbZH9b8Qwd6dM9KK
+ g/JheMmLmpNw6eKs=
+X-Received: by 2002:a05:690e:118e:b0:67c:27cb:b3e6 with SMTP id
+ 956f58d0204a3-680bd5fc2a4mr1486823d50.84.1797541047163; 
+ Thu, 17 Dec 2026 12:57:27 -0800 (PST)
+Received: from toolbox ([12.55.13.134]) by smtp.gmail.com with ESMTPSA id
+ 956f58d0204a3-68095382a78sm3513536d50.11.2026.12.17.12.57.26
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 17 Dec 2026 12:57:26 -0800 (PST)
+Date: Thu, 17 Dec 2026 14:57:18 -0600
+From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+To: Radu Pascale <radu.pascale@nxp.com>
+Cc: qemu-devel@nongnu.org
+Subject: Re: [PATCH v2 0/7] Add i.MX95 machine and EVK
+Message-ID: <netklzcgngffjfgcq5m2z6fwwj66zy7h2xl55ucw53pomgrgvb@bsljtwcxgq6n>
+References: <20261217100117.2401617-1-radu.pascale@nxp.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2600:3c0a:e001:78e:0:1991:8:25;
- envelope-from=deller@kernel.org; helo=sea.source.kernel.org
-X-Spam_score_int: -53
-X-Spam_score: -5.4
-X-Spam_bar: -----
-X-Spam_report: (-5.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.98,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217100117.2401617-1-radu.pascale@nxp.com>
+Received-SPF: pass client-ip=2607:f8b0:4864:20::b12c;
+ envelope-from=asrinivasan@tenstorrent.com; helo=mail-yx1-xb12c.google.com
+X-Spam_score_int: -19
+X-Spam_score: -2.0
+X-Spam_bar: --
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_NONE=-0.0001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -69,232 +97,34 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Mr Lalley <mr_lalley@yahoo.com>
+Hi Radu,
 
-The interval timer (CR16) of the emulated CPUs runs at a fixed 250 MHz,
-and the SeaBIOS-hppa firmware reports the same fixed rate to the OS
-(PDC_TOD calibration, PAGE0 mem_10msec, PAT cpu_speed).
+On Thu, Dec 17, 2026 at 12:01:08PM +0200, Radu Pascale wrote:
+> This series adds minimal support for an i.MX95 SoC. `imx95-evk.rst`
+> contains information related to building the images and running
+> the machine. Note that the Buildroot configuration mentioned is
+> not yet merged in upstream.
+> (https://lists.buildroot.org/pipermail/buildroot/2026-December/818265.html).
+> 
+> I plan to also provide a functional test once I identify where to
+> host the images.
 
-Add a machine property "cpu-mhz" (1..4000, default 250) which sets the
-rate of CR16 and of the interval timer comparator, and publish it to
-the firmware as the 4-byte fw_cfg file /etc/hppa/cpu-mhz, so that the
-firmware can report the matching rate.  Firmware which does not know
-the file keeps reporting 250 MHz, which is still right at the default.
+I am in the process of adding a RISC-V machine [1]. I created a github
+repo that pins each of the fw dependencies as submoudles, builds fw
+images in CI and publishes them as tagged releases on github [2].
 
-At the default of 250 MHz the timer computations give exactly the same
-values as before.
+Maybe you could do something like this.
 
-Signed-off-by: Mr Lalley <mr_lalley@yahoo.com>
-Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>
-Signed-off-by: Helge Deller <deller@gmx.de>
----
- hw/hppa/machine.c        | 51 ++++++++++++++++++++++++++++++++++++++++
- target/hppa/cpu.h        |  2 ++
- target/hppa/op_helper.c  | 10 ++++----
- target/hppa/sys_helper.c | 29 ++++++++++++++++-------
- 4 files changed, 80 insertions(+), 12 deletions(-)
+[1] https://lore.kernel.org/qemu-riscv/20261129-spacemit_k3-v2-9-462c078463e9@oss.tenstorrent.com/
+[2] https://github.com/asrinivasanTT/k3-firmware-images/releases/tag/v0.0.1
 
-diff --git a/hw/hppa/machine.c b/hw/hppa/machine.c
-index 99380045e2..f1817a1f1a 100644
---- a/hw/hppa/machine.c
-+++ b/hw/hppa/machine.c
-@@ -35,6 +35,7 @@
- #include "hppa_hardware.h"
- #include "qemu/units.h"
- #include "qapi/error.h"
-+#include "qapi/visitor.h"
- #include "net/net.h"
- #include "qemu/log.h"
- 
-@@ -46,6 +47,7 @@ struct HppaMachineState {
- 
-     DeviceState *lasi_dev;
-     uint64_t memsplit_addr;
-+    uint32_t cpu_mhz;
- };
- 
- #define MIN_SEABIOS_HPPA_VERSION 26 /* require at least this fw version */
-@@ -206,6 +208,7 @@ static FWCfgState *create_fw_cfg(MachineState *ms, PCIBus *pci_bus,
- {
-     FWCfgState *fw_cfg;
-     uint64_t val;
-+    uint32_t val32;
-     const char qemu_version[] = QEMU_VERSION;
-     MachineClass *mc = MACHINE_GET_CLASS(ms);
-     int btlb_entries = HPPA_BTLB_ENTRIES(&cpu[0]->env);
-@@ -237,6 +240,10 @@ static FWCfgState *create_fw_cfg(MachineState *ms, PCIBus *pci_bus,
-     fw_cfg_add_file(fw_cfg, "/etc/hppa/memsplit-addr",
-                     g_memdup2(&val, sizeof(val)), sizeof(val));
- 
-+    val32 = cpu_to_le32(hpm->cpu_mhz);
-+    fw_cfg_add_file(fw_cfg, "/etc/hppa/cpu-mhz",
-+                    g_memdup2(&val32, sizeof(val32)), sizeof(val32));
-+
-     val = cpu_to_le64(soft_power_reg);
-     fw_cfg_add_file(fw_cfg, "/etc/hppa/power-button-addr",
-                     g_memdup2(&val, sizeof(val)), sizeof(val));
-@@ -302,6 +309,7 @@ static TranslateFn *machine_HP_common_init_cpus(MachineState *machine,
-         cpu[i] = HPPA_CPU(cpu_create(machine->cpu_type));
-         cpu[i]->env.cpu_hpa = initial_cpu_hpa + i * 0x1000;
-     }
-+    hppa_set_interval_timer_mhz(HPPA_COMMON_MACHINE(machine)->cpu_mhz);
- 
-     /* Initialize memory */
-     if (hppa_is_pa20(&cpu[0]->env)) {
-@@ -957,6 +965,40 @@ static void hppa_nmi(NMIState *ns)
-     }
- }
- 
-+static void hppa_machine_get_cpu_mhz(Object *obj, Visitor *v,
-+                                     const char *name, void *opaque,
-+                                     Error **errp)
-+{
-+    HppaMachineState *hpm = HPPA_COMMON_MACHINE(obj);
-+
-+    visit_type_uint32(v, name, &hpm->cpu_mhz, errp);
-+}
-+
-+static void hppa_machine_set_cpu_mhz(Object *obj, Visitor *v,
-+                                     const char *name, void *opaque,
-+                                     Error **errp)
-+{
-+    HppaMachineState *hpm = HPPA_COMMON_MACHINE(obj);
-+    uint32_t value;
-+
-+    if (!visit_type_uint32(v, name, &value, errp)) {
-+        return;
-+    }
-+    /* the firmware computes the rate in Hz with 32-bit arithmetic */
-+    if (value < 1 || value > 4000) {
-+        error_setg(errp, "cpu-mhz must be between 1 and 4000");
-+        return;
-+    }
-+    hpm->cpu_mhz = value;
-+}
-+
-+static void hppa_machine_common_instance_init(Object *obj)
-+{
-+    HppaMachineState *hpm = HPPA_COMMON_MACHINE(obj);
-+
-+    hpm->cpu_mhz = CPU_CLOCK_MHZ;
-+}
-+
- static void hppa_machine_common_class_init(ObjectClass *oc, const void *data)
- {
-     MachineClass *mc = MACHINE_CLASS(oc);
-@@ -971,6 +1013,14 @@ static void hppa_machine_common_class_init(ObjectClass *oc, const void *data)
-     mc->default_nic = "tulip";
- 
-     nc->raise_nmi = hppa_nmi;
-+
-+    object_class_property_add(oc, "cpu-mhz", "uint32",
-+                              &uint32_type_info,
-+                              hppa_machine_get_cpu_mhz,
-+                              hppa_machine_set_cpu_mhz, NULL, NULL);
-+    object_class_property_set_description(oc, "cpu-mhz",
-+        "Rate of the CPU interval timer (CR16) in MHz, reported to the "
-+        "firmware (default 250)");
- }
- 
- static void HP_B160L_machine_init_class_init(ObjectClass *oc, const void *data)
-@@ -1060,6 +1110,7 @@ static const TypeInfo hppa_machine_types[] = {
-         .name           = TYPE_HPPA_COMMON_MACHINE,
-         .parent         = TYPE_MACHINE,
-         .instance_size  = sizeof(HppaMachineState),
-+        .instance_init  = hppa_machine_common_instance_init,
-         .class_init     = hppa_machine_common_class_init,
-         .abstract       = true,
-         .interfaces = (const InterfaceInfo[]) {
-diff --git a/target/hppa/cpu.h b/target/hppa/cpu.h
-index 842964074a..59f6f010f6 100644
---- a/target/hppa/cpu.h
-+++ b/target/hppa/cpu.h
-@@ -412,6 +412,8 @@ void hppa_cpu_do_transaction_failed(CPUState *cs, hwaddr physaddr,
- extern const MemoryRegionOps hppa_io_eir_ops;
- extern const VMStateDescription vmstate_hppa_cpu;
- void hppa_cpu_alarm_timer(void *);
-+void hppa_set_interval_timer_mhz(uint32_t mhz);
-+uint64_t hppa_read_interval_timer(void);
- #endif
- G_NORETURN void hppa_dynamic_excp(CPUHPPAState *env, int excp, uintptr_t ra);
- 
-diff --git a/target/hppa/op_helper.c b/target/hppa/op_helper.c
-index ec7f2a48e4..500ee327b3 100644
---- a/target/hppa/op_helper.c
-+++ b/target/hppa/op_helper.c
-@@ -354,10 +354,12 @@ target_ulong HELPER(read_interval_timer)(void)
-        Just pass through the host cpu clock ticks.  */
-     return cpu_get_host_ticks();
- #else
--    /* In system mode we have access to a decent high-resolution clock.
--       In order to make OS-level time accounting work with the cr16,
--       present it with a well-timed clock fixed at 250MHz.  */
--    return qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) >> 2;
-+    /*
-+     * In system mode we have access to a decent high-resolution clock.
-+     * In order to make OS-level time accounting work with the cr16,
-+     * present it with a well-timed clock, by default at 250MHz.
-+     */
-+    return hppa_read_interval_timer();
- #endif
- }
- 
-diff --git a/target/hppa/sys_helper.c b/target/hppa/sys_helper.c
-index 4a8bbf3259..727e867362 100644
---- a/target/hppa/sys_helper.c
-+++ b/target/hppa/sys_helper.c
-@@ -26,22 +26,35 @@
- #include "system/system.h"
- #include "chardev/char-fe.h"
- 
-+/* Rate of the interval timer (CR16) in MHz, may be changed by the board. */
-+static uint32_t interval_timer_mhz = 250;
-+
-+void hppa_set_interval_timer_mhz(uint32_t mhz)
-+{
-+    assert(mhz > 0);
-+    interval_timer_mhz = mhz;
-+}
-+
-+uint64_t hppa_read_interval_timer(void)
-+{
-+    return muldiv64(qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL),
-+                    interval_timer_mhz, 1000);
-+}
-+
- void HELPER(write_interval_timer)(CPUHPPAState *env, target_ulong val)
- {
-     HPPACPU *cpu = env_archcpu(env);
-     uint64_t current = qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL);
-+    uint64_t ticks = muldiv64(current, interval_timer_mhz, 1000);
-     uint64_t timeout;
- 
--    /*
--     * Even in 64-bit mode, the comparator is always 32-bit.  But the
--     * value we expose to the guest is 1/4 of the speed of the clock,
--     * so moosh in 34 bits.
--     */
--    timeout = deposit64(current, 0, 34, (uint64_t)val << 2);
-+    /* Even in 64-bit mode, the comparator is always 32-bit.  */
-+    ticks = deposit64(ticks, 0, 32, val);
-+    timeout = muldiv64(ticks, 1000, interval_timer_mhz);
- 
--    /* If the mooshing puts the clock in the past, advance to next round.  */
-+    /* If this puts the timer in the past, advance to next round.  */
-     if (timeout < current + 1000) {
--        timeout += 1ULL << 34;
-+        timeout = muldiv64(ticks + (1ULL << 32), 1000, interval_timer_mhz);
-     }
- 
-     cpu->env.cr[CR_IT] = timeout;
--- 
-2.54.0
-
+Regards
+Anirudh Srinivasan
 
