@@ -1,53 +1,54 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE264606F3E3
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 18:49:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CAD3606A6A1
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 18:51:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=q9+qsTt1
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=mUFA80TD
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeEu5-0005P9-Us; Thu, 17 Dec 2026 12:05:01 -0500
+	id 1xeGIU-0006G7-2E; Thu, 17 Dec 2026 13:33:55 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeE2X-0000r9-O9; Thu, 17 Dec 2026 11:09:10 -0500
+ id 1xeEGG-0005fd-Od; Thu, 17 Dec 2026 11:23:36 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeE2V-0006Fi-T0; Thu, 17 Dec 2026 11:09:09 -0500
+ id 1xeEG1-0007Bl-9d; Thu, 17 Dec 2026 11:23:09 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1797523016; bh=QC6WuQPaiHKn29hdQefS44ylXPBXk4XeRcj9P5V6S7Q=;
+ t=1797522936; bh=ZO6Mclq1v98Ul86zzbHF3MBr0u6eL4j+kHCphaDIwBY=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=q9+qsTt1hAMLCFt4tjk3iiYXxPiIr02d2ti7ZcNoaSXQ01fa2KyaqZqn+oE0OGMIJ
- 4Yt1VCAIb6u3vBWELaE3uaDCfgnUd5xJsRc3V4ng1vIW5kB4/gZc146EwyIRNaB6EG
- HLKvmxp04cJGKeV1PuCxc9SbEqWseaVVb39Emyz/1af1tTsFdLwiYPxBIStZLOAZAT
- oxMQfvL8sVcfKUUO1BEsTd5ckmilcPlJzlF+pFKeosVD4J9RQiolkY+jdhzOG4dgqK
- bArUJD5ZglXmLkfnXOQGNy73o4APVEvADIOvgIU3aaa8oOzYGs6+9bzwaaHs5VZ8UF
- OHHF4cTfAKf1Q==
+ b=mUFA80TD3QemD+SlGNbbjlTwVlOucdo0P6HXRCroQXEGmhwiZvKT+oIyqm1prLHRi
+ pNtUW88lLb1Lm5Si3YL6dD7ourm8E2GPvmUAXQhV4KikY+NLrvsu35tH6ppD+QpVBG
+ dhsDkoVErxM4y6X9aeXmtwgt+M2L6Hltj72PGYNvQ4I3vyFa3ityYuWU3obe1l7pqb
+ vyxvImcUVOS+P4Bd2diV187T3LaYpRiuhHFUeOktfjUZv2jhX919F/yqk5Ipg0fOxj
+ ssVlnwbeqtNJrwXkhChHeOFfYPHcc94kF92lkWqq0ILBEV7VcI18JsuX3QRxS1jwuc
+ OZcXFIv1pF9vQ==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id 673501F0AB9;
- Thu, 17 Dec 2026 18:56:56 +0300 (MSK)
+ by isrv.corpit.ru (Postfix) with ESMTP id DD5A31F0A19;
+ Thu, 17 Dec 2026 18:55:36 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id 63ED047BD57;
- Thu, 17 Dec 2026 18:56:56 +0300 (MSK)
+ by tsrv.corpit.ru (Postfix) with ESMTP id DB0E647BD05;
+ Thu, 17 Dec 2026 18:55:36 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id 5D55EF02C8; Thu, 17 Dec 2026 18:56:56 +0300 (MSK)
+ id CD9BFF0230; Thu, 17 Dec 2026 18:55:36 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org, David Woodhouse <dwmw@amazon.co.uk>,
- Hui Peng <benquike@gmail.com>, Paul Durrant <paul@xen.org>,
+Cc: qemu-stable@nongnu.org,
+ =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@redhat.com>,
+ Anthony Harivel <aharivel@redhat.com>, Peter Xu <peterx@redhat.com>,
  Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-11.1.5 28/56] hw/char/xen_console: Fix buffer trim when size
- exceeds twice the limit
-Date: Thu, 17 Dec 2026 18:55:22 +0300
-Message-ID: <20261217155557.2570656-28-mjt@tls.msk.ru>
+Subject: [Stable-10.0.17 05/52] qemu-vmsr-helper: Actually drop privileges
+Date: Thu, 17 Dec 2026 18:54:26 +0300
+Message-ID: <20261217155527.2551635-5-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
-References: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
+In-Reply-To: <qemu-stable-10.0.17-20261217183944@cover.tls.msk.ru>
+References: <qemu-stable-10.0.17-20261217183944@cover.tls.msk.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 Received-SPF: pass client-ip=212.248.84.144; envelope-from=mjt@tls.msk.ru;
  helo=isrv.corpit.ru
@@ -68,69 +69,60 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: David Woodhouse <dwmw@amazon.co.uk>
+From: Cédric Le Goater <clg@redhat.com>
 
-In buffer_append() we handle a full buffer by discarding bytes from the
-*middle*, preserving the oldest and the newest data. When the overflow
-exceeded the max capacity (a limit set by the guest), the memmove()
-destination was miscalculated and ended up before the start of the
-buffer. In that case there is no older data worth preserving anyway;
-just keep the newest max_capacity bytes.
+The uid and gid parsed from -u/--user and -g/--group are never used.
+clang 23 reports them as -Wunused-but-set-global:
 
-Fixes: CVE-2026-123071
-Fixes: e57dd20bb706 ("xen: add console backend driver.")
-Reported-by: Giovanni Vignone <https://gitlab.com/gio24>
-Reported-by: Hui Peng <benquike@gmail.com>
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4191
-Reviewed-by: Paul Durrant <paul@xen.org>
-Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
-(cherry picked from commit de0a9f21b45de2e07280ef38cb903ecc1a5aa01a)
+../tools/i386/qemu-vmsr-helper.c:59:12: error: variable 'uid' set but not used [-Werror,-Wunused-but-set-global]
+   59 | static int uid = -1;
+      |            ^
+../tools/i386/qemu-vmsr-helper.c:60:12: error: variable 'gid' set but not used [-Werror,-Wunused-but-set-global]
+   60 | static int gid = -1;
+      |            ^
+2 errors generated.
+
+The warning hides a real bug: drop_privileges() never calls
+capng_apply() and never switches to the requested user. Call
+capng_change_id() before capng_apply() so CAP_SYS_RAWIO survives the
+uid change.
+
+Fixes: 84369d762127 ("tools: build qemu-vmsr-helper")
+Cc: Anthony Harivel <aharivel@redhat.com>
+Reviewed-by: Peter Xu <peterx@redhat.com>
+Link: https://lore.kernel.org/qemu-devel/20261130125615.728947-2-clg@redhat.com
+Signed-off-by: Cédric Le Goater <clg@redhat.com>
+(cherry picked from commit 556f52f5fb60dba3f2d133f953ef584d6c5a46bf)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
-diff --git a/hw/char/xen_console.c b/hw/char/xen_console.c
-index bdeb76dc870..b1fd0118548 100644
---- a/hw/char/xen_console.c
-+++ b/hw/char/xen_console.c
-@@ -89,17 +89,25 @@ static bool buffer_append(XenConsole *con)
- 
-     if (buffer->max_capacity &&
-         buffer->size > buffer->max_capacity) {
--        /* Discard the middle of the data. */
--
-+        /*
-+         * Discard the middle of the data: keep the head of the buffer
-+         * up to where the overflowing data will be moved down to end
-+         * at max_capacity, and the newest 'keep' bytes. If the buffer
-+         * has grown to more than twice max_capacity (the frontend may
-+         * set an arbitrarily small 'limit'), there is no head to keep
-+         * and the newest max_capacity bytes alone remain.
-+         */
-         size_t over = buffer->size - buffer->max_capacity;
--        uint8_t *maxpos = buffer->data + buffer->max_capacity;
-+        size_t keep = MIN(over, buffer->max_capacity);
- 
--        memmove(maxpos - over, maxpos, over);
-+        memmove(buffer->data + buffer->max_capacity - keep,
-+                buffer->data + buffer->size - keep, keep);
-         buffer->data = g_realloc(buffer->data, buffer->max_capacity);
-         buffer->size = buffer->capacity = buffer->max_capacity;
- 
--        if (buffer->consumed > buffer->max_capacity - over)
--            buffer->consumed = buffer->max_capacity - over;
-+        if (buffer->consumed > buffer->max_capacity - keep) {
-+            buffer->consumed = buffer->max_capacity - keep;
-+        }
+diff --git a/tools/i386/qemu-vmsr-helper.c b/tools/i386/qemu-vmsr-helper.c
+index a35dcb88a3f..2e56de4286e 100644
+--- a/tools/i386/qemu-vmsr-helper.c
++++ b/tools/i386/qemu-vmsr-helper.c
+@@ -325,6 +325,16 @@ static int drop_privileges(void)
+         return -1;
      }
-     return true;
+ 
++    if (uid != -1 || gid != -1) {
++        if (capng_change_id(uid, gid, CAPNG_DROP_SUPP_GRP) < 0) {
++            return -1;
++        }
++    }
++
++    if (capng_apply(CAPNG_SELECT_BOTH) != 0) {
++        return -1;
++    }
++
+     return 0;
  }
+ #endif
 -- 
 2.47.3
 
