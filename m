@@ -1,53 +1,56 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B813606A31D
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 21:30:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22952606A31D
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 21:31:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=di23wJkr
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=AQLDvb5g
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeJ18-0007AC-Vb; Thu, 17 Dec 2026 16:28:20 -0500
+	id 1xeIyW-0006Gc-Dh; Thu, 17 Dec 2026 16:25:36 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeEEN-00058T-PF; Thu, 17 Dec 2026 11:21:42 -0500
+ id 1xeEDt-00052b-Hh; Thu, 17 Dec 2026 11:21:05 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeEED-00070s-A1; Thu, 17 Dec 2026 11:21:19 -0500
+ id 1xeEDb-0006uo-Ey; Thu, 17 Dec 2026 11:20:41 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1797523015; bh=/AJQJsolJRnHkceuNvFqkLqmKL8+Lkp9Duo1hs3aHyo=;
+ t=1797523016; bh=6VQK8/ZCpAse1TETDHxY7iZuHh2IFdgNZ1hCtBk77p0=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=di23wJkrH0/tdvE+CErQIoZJPjDsWWN2U3k40k8Wi1qA+HSqxVJ1f71hkmuZ4j0gg
- fBo+oZG8MoAl1WTdz43FvRQ4pEoAoDSpbhWiumJ5YgcKpyNLDSE30LVHZrQGuf2o5e
- //nZ3CojjJCezlWj1ojPPKlHnsIy9Mx4IX/j4Bgz9AGeEkN0WGbRrbSlOsGdjzf5L7
- MjZx8CQXDX7AMh/oGkQo1ZKt3RNlr5g8WIH2q0UnRpxMO7AfCb9a9mCOP4Wht2TQmC
- i2Ryq53Y8pIvUvZ7y3qriIKJ8ikM7DuecI++Motv3k6oPPXhqngrRxtzc2EwC8QuCU
- K1rwUpeEKScqg==
+ b=AQLDvb5gH0XP/FNMmaVPMu6BNz4l9wM9kdv3CGpfTebNKw5uhma0vFHQYutBMilNJ
+ HptoHmSE2IsdWFXrfLzbxkBKyBWQtVhAupzjTePrkL9qoysLwOJ5fCJUkQtLNTZnRJ
+ y3V1wpzMdCiHZuAD8OspPXW2M4qatm0D9ccZ+qvUezrj5POFHkDqqii+flctJifiP7
+ zZkJyWCpY8kiElEpZAxm4Z2Jxf3goXt2Htk3SQhYCCts4aQe3GXhDys8katMhiRvZ/
+ AJSHDKyR6INyrTkz//uPZMxFDAZ3JAQ0ZAy5rcaHkLXnKCNn5fww4F7Kuqgn1oQpmv
+ MoDyeUXkXgLdA==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id A67E91F0AB7;
- Thu, 17 Dec 2026 18:56:55 +0300 (MSK)
+ by isrv.corpit.ru (Postfix) with ESMTP id AE6FC1F0AD3;
+ Thu, 17 Dec 2026 18:56:56 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id A439847BD56;
- Thu, 17 Dec 2026 18:56:55 +0300 (MSK)
+ by tsrv.corpit.ru (Postfix) with ESMTP id ABB5947BD67;
+ Thu, 17 Dec 2026 18:56:56 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id 9478AF02C6; Thu, 17 Dec 2026 18:56:55 +0300 (MSK)
+ id 884F7F02E2; Thu, 17 Dec 2026 18:56:56 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org, David Woodhouse <dwmw@amazon.co.uk>,
- Hui Peng <benquike@gmail.com>, Paul Durrant <paul@xen.org>,
+Cc: qemu-stable@nongnu.org, Andrew Nguyen <xmphyr@gmail.com>,
+ Karl Mehltretter <kmehltretter@gmail.com>,
+ Peter Maydell <peter.maydell@linaro.org>,
+ =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-11.1.5 27/56] hw/i386/kvm/xen_xenstore: Apply offset before
- truncation in xs_append_strings()
-Date: Thu, 17 Dec 2026 18:55:21 +0300
-Message-ID: <20261217155557.2570656-27-mjt@tls.msk.ru>
+Subject: [Stable-11.1.5 41/56] hw/net/vmxnet3: at least one TX queue and RX
+ queue
+Date: Thu, 17 Dec 2026 18:55:35 +0300
+Message-ID: <20261217155557.2570656-41-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
 References: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 Received-SPF: pass client-ip=212.248.84.144; envelope-from=mjt@tls.msk.ru;
  helo=isrv.corpit.ru
@@ -76,65 +79,83 @@ X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: David Woodhouse <dwmw@amazon.co.uk>
+From: Andrew Nguyen <xmphyr@gmail.com>
 
-Truncating a string to the remaining payload space before applying the
-requested starting offset corrupts the offset accounting, so
-XS_DIRECTORY_PART returned wrong data for non-zero offsets. Skip to the
-offset first, then check what fits.
+Previously, there was no check for a minimum number of queues when
+validating a VMXNET3 configuration. Therefore, a migration state with
+zero RX queues and zero TX queues would be valid, meaning there are no
+interrupt indices to validate.
 
-Fixes: 0254c4d19df3 ("hw/xen: Add xenstore wire implementation and implementation stubs")
-Reported-by: Hui Peng <benquike@gmail.com>
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4525
-Reviewed-by: Paul Durrant <paul@xen.org>
-Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
-(cherry picked from commit 56456b0ef9c7ab69ce93a46a0d7964f380c9c3d6)
+This change will require at least one RX queue and one TX queue. Although
+there's no public specification for the minimum, zero queues just doesn't
+make sense. Guest software doesn't tend to program zero queues and other
+parts of vmxnet3.c implicitly assume a non-zero number of queues (e.g.,
+vmxnet3_indicate_packet():1052).
+
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4729
+Reported-by: Karl Mehltretter <kmehltretter@gmail.com>
+Signed-off-by: Andrew Nguyen <xmphyr@gmail.com>
+Reviewed-by: Peter Maydell <peter.maydell@linaro.org>
+Message-ID: <20261203-4729-out-of-bounds-rx-interrupt-idx-v6-1-6a0a4066fcce@gmail.com>
+Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+(cherry picked from commit 96ac69c9e9d38a139b98153bfe7a49b517abd7e3)
+(Mjt: subject redatcted to refer to vmxnet3 device, not whole hw/net*)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
-diff --git a/hw/i386/kvm/xen_xenstore.c b/hw/i386/kvm/xen_xenstore.c
-index ff0dfb1bff8..7aa5d97e01a 100644
---- a/hw/i386/kvm/xen_xenstore.c
-+++ b/hw/i386/kvm/xen_xenstore.c
-@@ -614,6 +614,21 @@ static void xs_append_strings(XenXenstoreState *s, struct xsd_sockmsg *rsp,
-         size_t len = strlen(l->data) + 1; /* Including the NUL termination */
-         char *str = l->data;
+diff --git a/hw/net/vmxnet3.c b/hw/net/vmxnet3.c
+index 24c551a0547..c5c0fdd8479 100644
+--- a/hw/net/vmxnet3.c
++++ b/hw/net/vmxnet3.c
+@@ -1382,17 +1382,18 @@ static bool vmxnet3_validate_queues(VMXNET3State *s)
+ {
+     /*
+     * txq_num and rxq_num are total number of queues
+-    * configured by guest. These numbers must not
+-    * exceed corresponding maximal values.
++    * configured by guest. These numbers must be at
++    * least one and not exceed corresponding maximal
++    * values.
+     */
  
-+        /*
-+         * Skip to the requested offset before checking what fits, so that
-+         * truncation does not corrupt the offset accounting.
-+         */
-+        if (start) {
-+            if (start >= len) {
-+                start -= len;
-+                continue;
-+            }
-+
-+            str += start;
-+            len -= start;
-+            start = 0;
-+        }
-+
-         if (rsp->len + len > XENSTORE_PAYLOAD_MAX) {
-             if (truncate) {
-                 len = XENSTORE_PAYLOAD_MAX - rsp->len;
-@@ -626,17 +641,6 @@ static void xs_append_strings(XenXenstoreState *s, struct xsd_sockmsg *rsp,
-             }
-         }
- 
--        if (start) {
--            if (start >= len) {
--                start -= len;
--                continue;
--            }
--
--            str += start;
--            len -= start;
--            start = 0;
--        }
--
-         memcpy(&rsp_data[rsp->len], str, len);
-         rsp->len += len;
+-    if (s->txq_num > VMXNET3_DEVICE_MAX_TX_QUEUES) {
++    if (!s->txq_num || s->txq_num > VMXNET3_DEVICE_MAX_TX_QUEUES) {
+         qemu_log_mask(LOG_GUEST_ERROR, "vmxnet3: Bad TX queues number: %d\n",
+                       s->txq_num);
+         return false;
      }
+ 
+-    if (s->rxq_num > VMXNET3_DEVICE_MAX_RX_QUEUES) {
++    if (!s->rxq_num || s->rxq_num > VMXNET3_DEVICE_MAX_RX_QUEUES) {
+         qemu_log_mask(LOG_GUEST_ERROR, "vmxnet3: Bad RX queues number: %d\n",
+                       s->rxq_num);
+         return false;
+@@ -2405,11 +2406,21 @@ static int vmxnet3_post_load(void *opaque, int version_id)
+         vmxnet3_use_msix_vectors(s, VMXNET3_MAX_INTRS);
+     }
+ 
+-    if (!vmxnet3_validate_queues(s)) {
+-        return -1;
+-    }
+-    if (!vmxnet3_validate_interrupts(s)) {
+-        return -1;
++    if (s->device_active) {
++        if (!vmxnet3_validate_queues(s)) {
++            return -1;
++        }
++        if (!vmxnet3_validate_interrupts(s)) {
++            return -1;
++        }
++    } else {
++        /*
++         * Device inactive: ignore incoming state. If the guest decides to
++         * later make the device active, vmxnet3_activate_device will overwrite
++         */
++        s->txq_num = 0;
++        s->rxq_num = 0;
++        s->event_int_idx = 0;
+     }
+ 
+     return 0;
 -- 
 2.47.3
 
