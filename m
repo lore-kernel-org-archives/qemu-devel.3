@@ -1,109 +1,108 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C0B9606A32D
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 13:48:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C209606A31D
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 13:50:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=HzF+5VI0
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SNwGGAYz;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=PD3bRL0S
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeBq9-0004A9-L7; Thu, 17 Dec 2026 08:48:14 -0500
+	id 1xeBsc-00057o-5O; Thu, 17 Dec 2026 08:50:47 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xeBq6-00049N-8q
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 08:48:10 -0500
-Received: from mail-yx1-xb132.google.com ([2607:f8b0:4864:20::b132])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xeBq3-0008Es-7c
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 08:48:09 -0500
-Received: by mail-yx1-xb132.google.com with SMTP id
- 956f58d0204a3-680abc553baso1138858d50.0
- for <qemu-devel@nongnu.org>; Thu, 17 Dec 2026 05:48:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797515285; cv=none;
- d=google.com; s=arc-20260327;
- b=q9bREupuBR4QjZVaNSpTGk1zG53m1GhOSIpBx58pOltpl8x2cogJfUVSP9UNT2hYgZ
- mp6acglLVLOlydnChjGweejTHcCBpgwDRUlRs/ITmjFgcn0Ymjc7iKatuBneZUlTSz0i
- 5cEYgcpGBbfYZz5ruibQtkdu9giae5CWEeKXzn1qpY9TRettLKzHaCRHLafNzBi2k/0/
- NHJrvnWJ/HlCe5YxXezFJuSdln1lRGQUCmf4ThlND3dWsIk2A3RCFF2vZgwlyZYYum1M
- F4sq+eScE8w/vml+O4oPITY6dMlO/zf+50T94K3wNG2eQwWGwcw48F6e5i87JjrZZCsM
- sW5Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=zJIaK7htmiJKxpFKPFb9nDef3nkLGSQho+0o6DH0auU=;
- fh=lxI2Bx3CVR8PTZaejpEtrqtSOLJZgzKLj43weH0Zn+I=;
- b=sD5Gg64km9MmzEwKa41xW9Sp0uR3TqI44HNUqvrJNdoViQcP4wlxQiG5ik3S6rbbTF
- /aFEHiCI+0SgQOp2qKLCFMGRZptqAaY1Y55YHsaVfoSY8+T60k8xjRGEbAiQAY0zjmyM
- mDoBD0bvJec/12svfJDeJBZ+5mZTUwniZUdEPhNmL/vVQ32lLhO7wU/C8VNKC7W259+V
- uxnI5eIG2F8L/Y8DsSNngSHkisSm99J/dul6Oe6DYr6/xzCWQPLeRMbEaAj6RAxNtpYd
- WFP76mx6DhY5aOd40qndUFagQGuQc9rAE6jp6VITkc9X5s7nTvCxIfM47+HUOanc7NdP
- 40jg==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xeBsY-00056b-4j
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 08:50:42 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xeBsT-00026o-Mr
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 08:50:41 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1797515435;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=xcvTjOkH6Nfj02IxNxrzyLusJ/lmhdjSFweuhqthUpQ=;
+ b=SNwGGAYzNC/YBapTL1/O2Gihu1j1C7fy7pjCikbh7mYht6/PLjtxwezMU0lXP3/19K3GY+
+ w+dYWi1S7fiPgHSf/xbS7uNMTS9NqEmzBWUVKv9gwSLsJx409XrPm2O2mdmO2I6V/Anx5c
+ LvQxajJfAFDm51OpZRYvx7lUAKgVkP4=
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com
+ [209.85.160.199]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-207-JElSYuiVPHWP_oPNYTKkxw-1; Thu, 17 Dec 2026 13:50:32 +0000
+X-MC-Unique: JElSYuiVPHWP_oPNYTKkxw-1
+X-Mimecast-MFC-AGG-ID: JElSYuiVPHWP_oPNYTKkxw_1797515432
+Received: by mail-qt1-f199.google.com with SMTP id
+ d75a77b69052e-544019b1831so14087231cf.0
+ for <qemu-devel@nongnu.org>; Thu, 17 Dec 2026 05:50:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797515285; x=1798120085; darn=nongnu.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ d=redhat.com; s=google; t=1797515432; x=1798120232; darn=nongnu.org;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=zJIaK7htmiJKxpFKPFb9nDef3nkLGSQho+0o6DH0auU=;
- b=HzF+5VI0hVRt+GPDYWJeebj4W+1cZk/7W/iZgJcheiqU70Dh8DES/8gmVFU/suticq
- EpnkX9e6sHneHw582zs+4fXV7DewF4oe1So/Mu0fm6+s6kjJidRfz2P2Zymofojfs9KZ
- igho8fwuoUY8gHT7FRJhixIrWxDoq+sgZhb4pSOfvvANgZ38McCd+lHqqOWnx2RoW3EZ
- 91fLK/aY16t4StOz4l79Wfj63xRX0ZoQPbem9XXKkkKVcocA8pMSvTqOd6glYmkOeaHT
- iEgO/dQeojq+4YAZx7jwDywrS4Gf0t9kzSuApdFhZd25J7AdkFMIYQwxGkhSI7zUwWSN
- 2Afg==
+ bh=xcvTjOkH6Nfj02IxNxrzyLusJ/lmhdjSFweuhqthUpQ=;
+ b=PD3bRL0Sc3J+1mjU9I7a8h5lvH8OIq/Z0ICwtwS2UE8idp0e977CIZHBzPM8JxXveo
+ d3JTwsZeHlQ5kevrEx0sUph1gcwRfoJcRbxP0W7lz9QEHCXrb10YYLAJJXZHlu8BcvEd
+ rsUQvJ/GVwfba6F46rnZ1UvoB0aVQFC4+04w19G0+/CIU0nnsrS1jSKcSlkudKV6Innh
+ Vd/eokfJ7wofmae7p7xmMMyXKKpiqSgJgdwkeuG3Cs6LuOwYt2QOMwn1u8Lb02HxlnSR
+ vZUQM127hvaKCQOPaUAuJ8qGYGn5Q/NdWzoPi/3Gsr54Rg6qsdOf4Ex7BQQGhJbNJy00
+ 6wTg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797515285; x=1798120085;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
+ d=1e100.net; s=20260707; t=1797515432; x=1798120232;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=zJIaK7htmiJKxpFKPFb9nDef3nkLGSQho+0o6DH0auU=;
- b=R1Kw3XF8P0KCEWQHhUWLga18vtPsqYhhsHZGSwpfZdTTl7VTNPnUHtdTRxzL7qxvq7
- faaZ+6yOowuFDfgMpdsLuhN63/Z0G66joYYrpxJmvmllVRC2xNBNuJjDRrKWtdfAZJaH
- QlNu6XIZuHn6dyZeCx+eOR3BZ9Ai4F+3Ilf0gfMIBklmiWlamlri+LKVgaECu2c/zGko
- Fj5qnQ41lP5Uzx1icog7QQrhMgocAmD2Gf01LMdU0A2KbvlnRNRPm+ub3W8GmrzAQtuX
- FTkBqbaHg0WE9WpFNEVYYbvjPL09cjFB86AajInObdczOVBRQsALW+l23fS1TJlwUpdA
- BXgQ==
-X-Gm-Message-State: AB4q+uEq5hVxDTDeP0d1mC4OA+25hV5bfrCMnZ7WsjctCYBbibxkuu2R
- wYiLlXIvbEvm9Wx9bj7Cw7RHdWfhsCLjY29fjrNHhoA84UyhnZ3csThFpCGSq7Ey6RenIPoi0Se
- llaN5eN4pGHzH6lNpu97C30OPcL5Y5xvmaYOHCHJJXA==
-X-Gm-Gg: AZFdTZef2agBYpUqgaLKJnuKzl/x8FHqxDvtKIuG+Nl3UtlkVZaHQJzNj5neCz6gCwD
- /q+9IYW2jCdVNrzCkbkk4oD4gAgmxSoQKFPBrom+sDfiiePCT1uXVLnqnpRxQoUlTk6siesGzH4
- 5tR2sA+gNWW7UvG+Mr/sC3TZL7EDRju0DdvrXkFaiT2QLtzy2s6Q4Fr/ZkldzRPBn4IK75k7rqU
- SJq3JdoXsE40fQ+SbVQaSmYLJdcfLnyYC2y1NrHpFaswZ4yiG9HhzTqn1NYR3aBhiPU5dK16f4L
- eeoE8XDw0wyQY+RxUktvOJrE1YnQyLXwN9wvihKbJprefEjAnUbIavLP6OKdt3IuOt/r6QjH5I1
- Svm7RRTNRLRvc1CTUDeNnY+WeSmGh3DSzp7O5m/VBujz/xIOr+CxH0jBo8Ek7SmMf7+PpEctNIm
- IQ7hHoSXP6fyu7dRWfJEOpYhrb39/QbZrfqLbtSanhhzQ=
-X-Received: by 2002:a05:690e:58b:b0:67c:2350:f9f with SMTP id
- 956f58d0204a3-680bd60b7admr497309d50.45.1797515285257; Thu, 17 Dec 2026
- 05:48:05 -0800 (PST)
+ bh=xcvTjOkH6Nfj02IxNxrzyLusJ/lmhdjSFweuhqthUpQ=;
+ b=Svr2enMrR+ExA2KIuhgXgXgnyUfTcP/wU4a3c6hzgAnPAJPNPnNP3Z1m4C7ByU4y2n
+ XiZUD/2XJEdL/UykmwjiwCsIirBDxlCwaGUHPmq+W8a5U5MyZpmKP1p9VA8DV2HHA50H
+ 80xNNLL5eMDWagcG1BtuQwcsyIslNEIDvoszZ1EGLvskL4AUtzQg//uxlo5T+e89fm3O
+ jZ2C3m1BCcG2t9x3w5PSHIIYTAFXqVm64qpwCrKyjHduWOOg0ezCUZd1tsLOpJdItF19
+ /xAyVR6H77gIFhQL1iDVnMq2wOn6HilGjfmeQT+WbPQamz1HMbkjo2NJTXXJ8/yJBqFq
+ TTQQ==
+X-Gm-Message-State: AB4q+uHy0QEeGUvDFx/vcxktF54DZ4aGjnOG1Fg5YRBQh2WtUl8AZcIR
+ h3jHFHJy1HKd36mws5M2PRC7kYQ1BXtRuOQ3pifBVxHoh03QOk/0VxfQC4vyKbUs/q8iU39z36O
+ DOzk7ihNgQjJz9pSkPm1KaTT2p6sQ8HDPeMehd5im2TBKeWOOelvjybRW
+X-Gm-Gg: AZFdTZdyeiXlMWqjjtwmASf8OApBM3YMOGfWrUoPnUWnozd9EQBkw10hKFFcNY3kLQ+
+ mgXKtFxW9qB9IjjQTQkxYjaPr7pjfbO7NF+lhSMIj+0Geugsi+3DEO4JOYW2bZKdNG36kgiY/hI
+ akOG1W5WdSm0N8G9fl4f+QqnRO7Gc+L8+a0ejcZiksYJhCGlV/rXn6FVLrBG2MIMZn1ZIqEM1sb
+ JczQW+YazSBk8AQbpnruQawg7LrlBFy265FVi1Oj8FcDLyJGPLVK9DJJk/f3hu8/HfVhAu8kWK9
+ PWJs2C+odvD7EMBrKHDFbIZW1KSoyo0N4CJ+S4nIgBfDSf0CHXq8CDJqx6MPQtz5gIzPFLyfwW2
+ HrVkuGPefwswHU7WAzu2fpGLxIgvqgl6CvLYbXspsl9S0pDPfzzh/fkg=
+X-Received: by 2002:a05:622a:1209:b0:560:30c3:ceb6 with SMTP id
+ d75a77b69052e-56050a38872mr26125121cf.77.1797515430102; 
+ Thu, 17 Dec 2026 05:50:30 -0800 (PST)
+X-Received: by 2002:a05:622a:1209:b0:560:30c3:ceb6 with SMTP id
+ d75a77b69052e-56050a38872mr26124471cf.77.1797515429417; 
+ Thu, 17 Dec 2026 05:50:29 -0800 (PST)
+Received: from localhost ([142.188.212.246]) by smtp.gmail.com with ESMTPSA id
+ d75a77b69052e-5603e09d06bsm45595011cf.15.2026.12.17.05.50.26
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 17 Dec 2026 05:50:26 -0800 (PST)
+Date: Thu, 17 Dec 2026 08:50:25 -0500
+From: Peter Xu <peterx@redhat.com>
+To: Yanfei Xu <yanfei.xu@bytedance.com>
+Cc: qemu-devel@nongnu.org, farosas@suse.de, isyanfei.xu@gmail.com,
+ qemu-stable@nongnu.org
+Subject: Re: [PATCH] migration/multifd: Unblock receive synchronization on
+ thread exit
+Message-ID: <ayPooXQYvILnrTai@zhexu-thinkpadt14gen5.rmtcaon.csb>
+References: <20261217112024.1989663-1-yanfei.xu@bytedance.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261203111104.3402089-1-boxzxd@gmail.com>
-In-Reply-To: <20261203111104.3402089-1-boxzxd@gmail.com>
-From: Peter Maydell <peter.maydell@linaro.org>
-Date: Thu, 17 Dec 2026 13:47:53 +0000
-X-Gm-Features: Aa3M54qx1iTxFJQ5laQf07MXAn3kBuAT1rigrQYS87AzXZYSiDqSH81BV6KVikw
-Message-ID: <CAFEAcA84BcuPadFEGxBRYg_Sqgdb7U84fnL4nR5VhTP4n8YEwA@mail.gmail.com>
-Subject: Re: [PATCH] hw/intc/arm_gicv3: enforce Non-secure WI on GICD_INMIR
- and GICR_INMIR0
-To: Xudong Zhang <boxzxd@gmail.com>
-Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2607:f8b0:4864:20::b132;
- envelope-from=peter.maydell@linaro.org; helo=mail-yx1-xb132.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261217112024.1989663-1-yanfei.xu@bytedance.com>
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=peterx@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -37
+X-Spam_score: -3.8
+X-Spam_bar: ---
+X-Spam_report: (-3.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.98,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -115,35 +114,198 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS,SPF_PASS autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 3 Dec 2026 at 11:11, Xudong Zhang <boxzxd@gmail.com> wrote:
->
-> When GICD_CTLR.DS =3D=3D 0, Non-secure writes to GICD_INMIR<n> and GICR_I=
-NMIR0
-> cleared Secure Group 0 / Secure Group 1 NMI bits instead of treating them=
- as
-> WI. Mask Non-secure writes by Group 1 Non-secure bits per Arm IHI 0069H.b
-> =C2=A712.9.18 and =C2=A712.11.17.
->
-> Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5094
-> Signed-off-by: Xudong Zhang <boxzxd@gmail.com>
+On Thu, Dec 17, 2026 at 07:20:24PM +0800, Yanfei Xu wrote:
+> During migration cancellation, a receive thread can exit on EOF before
+> reaching SYNC. Without its notification, the destination can remain
+> blocked in multifd_recv_sync_main() indefinitely.
+> 
+> Wake the main thread on receive thread exit and propagate a sync failure
+> through RAM loading. Check the exit flag before releasing the channels so
+> that normal EOF after the final SYNC remains valid.
+> 
+> Fixes: 8b2db7f5fd95 ("migration: Start sending messages")
+> Cc: qemu-stable@nongnu.org
+> Signed-off-by: Yanfei Xu <yanfei.xu@bytedance.com>
+
+Thanks for the patch, look a real issue, low priority whenever on dest qemu
+since we can kill, but agree better fix it.
+
 > ---
+>  migration/multifd.c | 28 ++++++++++++++++++++++++----
+>  migration/multifd.h |  2 +-
+>  migration/ram.c     |  8 ++++----
+>  3 files changed, 29 insertions(+), 9 deletions(-)
+> 
+> diff --git a/migration/multifd.c b/migration/multifd.c
+> index 503014f76b..013f2cb11d 100644
+> --- a/migration/multifd.c
+> +++ b/migration/multifd.c
+> @@ -90,6 +90,8 @@ struct {
+>      /* global number of generated multifd packets */
+>      uint64_t packet_num;
+>      int exiting;
+> +    /* Set atomically when any receive thread exits, including normal EOF. */
+> +    bool thread_exit;
 
-Applied to target-arm.next, thanks.
+Maybe we don't need this extra flag besides exiting.
 
-Where your patch is a bugfix, it's helpful if you can include the
-appropriate Fixes: tag(s) noting the commit where the bug was
-introduced. In this case that's
+So we have "exiting" for both send/recv states.
 
-Fixes: 44ed1e4b9a4d ("hw/intc/arm_gicv3: Implement GICD_INMIR")
-Fixes: 7c79d98d2e4d ("hw/intc/arm_gicv3_redist: Implement GICR_INMIR0")
+On recv side, it was only set by the main thread kicking things out, no
+recv thread can set it to notify the main thread instead on something wrong
+in the threads.
 
--- PMM
+On send side, we have multifd_send_error_propagate() allows send thread
+setting it too, so multifd_send_sync_main(), aka main thread actually reads
+it too trying to know when thread hits errors.  Meanwhile send threads
+always kickoff main thread regardless when quit nowadays, with kicking all
+sems needed, since 37c74b1dbb205.
+
+So we should just do the same on recv?
+
+>      /* multifd ops */
+>      const MultiFDMethods *ops;
+>  } *multifd_recv_state;
+> @@ -1172,14 +1174,14 @@ void multifd_recv_cleanup(void)
+>      multifd_recv_cleanup_state();
+>  }
+>  
+> -void multifd_recv_sync_main(void)
+> +int multifd_recv_sync_main(void)
+>  {
+>      int thread_count = migrate_multifd_channels();
+>      bool file_based = !multifd_use_packets();
+>      int i;
+>  
+>      if (!migrate_multifd()) {
+> -        return;
+> +        return 0;
+>      }
+>  
+>      /*
+> @@ -1207,6 +1209,16 @@ void multifd_recv_sync_main(void)
+>      for (i = 0; i < thread_count; i++) {
+>          trace_multifd_recv_sync_main_wait(i);
+>          qemu_sem_wait(&multifd_recv_state->sem_sync);
+> +
+> +        /* A notification can also come from an exiting thread. */
+> +        if (qatomic_read(&multifd_recv_state->thread_exit)) {
+> +            error_report("multifd: receive thread exited before "
+> +                         "synchronization completed");
+
+Let's use bool retval and Error** when at this, then maybe similarly we can
+have multifd_recv_error_propagate (similar to multifd_send_error_propagate
+that we already have) to try to propate such errors.
+
+Whether to print the error should finally rely on exit_on_error: when set
+it'll do the final print, when not set, should be query-migrate's job to
+look up for it.
+
+> +            return -EIO;
+> +        }
+> +        if (multifd_recv_should_exit()) {
+> +            return -EIO;
+> +        }
+>      }
+>  
+>      if (file_based) {
+> @@ -1214,11 +1226,13 @@ void multifd_recv_sync_main(void)
+>           * For file-based loading is done in one iteration. We're
+>           * done.
+>           */
+> -        return;
+> +        return 0;
+>      }
+>  
+>      /*
+> -     * Sync done. Release the channels for the next iteration.
+> +     * Sync done. Release the channels for the next iteration. Do not check
+> +     * thread_exit after this point: a released channel may see a normal
+> +     * EOF after the final SYNC.
+>       */
+>      for (i = 0; i < thread_count; i++) {
+>          MultiFDRecvParams *p = &multifd_recv_state->params[i];
+> @@ -1232,6 +1246,8 @@ void multifd_recv_sync_main(void)
+>          qemu_sem_post(&p->sem_sync);
+>      }
+>      trace_multifd_recv_sync_main(multifd_recv_state->packet_num);
+> +
+> +    return 0;
+>  }
+>  
+>  static int multifd_device_state_recv(MultiFDRecvParams *p, Error **errp)
+> @@ -1449,6 +1465,10 @@ static void *multifd_recv_thread(void *opaque)
+>          multifd_recv_terminate_threads(local_err);
+>      }
+>  
+> +    /* Wake the main thread if it is waiting for this channel to sync. */
+> +    qatomic_set(&multifd_recv_state->thread_exit, true);
+> +    qemu_sem_post(&multifd_recv_state->sem_sync);
+> +
+>      rcu_unregister_thread();
+>      trace_multifd_recv_thread_end(p->id, p->packets_recved);
+>  
+> diff --git a/migration/multifd.h b/migration/multifd.h
+> index fbc35702b0..65ba979992 100644
+> --- a/migration/multifd.h
+> +++ b/migration/multifd.h
+> @@ -43,7 +43,7 @@ void multifd_recv_cleanup(void);
+>  void multifd_recv_shutdown(void);
+>  bool multifd_recv_all_channels_created(void);
+>  bool multifd_recv_new_channel(QIOChannel *ioc, Error **errp);
+> -void multifd_recv_sync_main(void);
+> +int multifd_recv_sync_main(void);
+>  int multifd_send_sync_main(MultiFDSyncReq req);
+>  bool multifd_queue_page(RAMBlock *block, ram_addr_t offset);
+>  bool multifd_recv(void);
+> diff --git a/migration/ram.c b/migration/ram.c
+> index e6db3bf523..e3c699a69f 100644
+> --- a/migration/ram.c
+> +++ b/migration/ram.c
+> @@ -4485,8 +4485,8 @@ static int ram_load_precopy(QEMUFile *f)
+>               * (including all the guest memory pages within) are fully
+>               * loaded after this sync returns.
+>               */
+> -            if (migrate_mapped_ram()) {
+> -                multifd_recv_sync_main();
+> +            if (migrate_mapped_ram() && !ret) {
+
+I'd suggest not doing nested ret usage, better check retval every time and
+fail immediately if set.
+
+> +                ret = multifd_recv_sync_main();
+>              }
+>              break;
+>  
+> @@ -4513,7 +4513,7 @@ static int ram_load_precopy(QEMUFile *f)
+>              }
+>              break;
+>          case RAM_SAVE_FLAG_MULTIFD_FLUSH:
+> -            multifd_recv_sync_main();
+> +            ret = multifd_recv_sync_main();
+>              break;
+>          case RAM_SAVE_FLAG_EOS:
+>              /* normal exit */
+> @@ -4524,7 +4524,7 @@ static int ram_load_precopy(QEMUFile *f)
+>                   * parsing ramblocks. Always ignore EOS for it.
+>                   */
+>                  !migrate_mapped_ram()) {
+> -                multifd_recv_sync_main();
+> +                ret = multifd_recv_sync_main();
+>              }
+>              break;
+>          case RAM_SAVE_FLAG_HOOK:
+> -- 
+> 2.20.1
+> 
+
+-- 
+Peter Xu
 
