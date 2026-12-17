@@ -1,62 +1,110 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61CB7606A31D
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 22:52:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28F2B606A31D
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 22:52:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZJqn3MWP
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=g2qZhFXo;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=EBbyB72y
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeKKA-000378-9N; Thu, 17 Dec 2026 17:51:48 -0500
+	id 1xeKKc-0005F1-SH; Thu, 17 Dec 2026 17:52:15 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xeIhG-0000jC-0K
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 16:07:42 -0500
-Received: from sea.source.kernel.org ([172.234.252.31])
+ (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xeJ2Y-0007f9-8J
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 16:29:43 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xeIh5-0007XX-NM
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 16:07:24 -0500
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 2E9C84164B;
- Thu, 17 Dec 2026 21:07:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A6E31F000D9;
- Thu, 17 Dec 2026 21:07:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797541624;
- bh=slVzEktc5+1gJStmegO6czAhXQbAV7xxJjTD36OF0NQ=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=ZJqn3MWPQMwrF8p3qeikUhATFPOHLD6xQSJSIPKQQCVDbZPz+SzF3f/SwEpeVH95w
- 6kKd/cr9y3b/aQesYR1gyCFT+w4gxE1sfzTRI0Hm6gmdn4BqFxM7NPV/2/U8nZRx5i
- SqYLHTHA9ZVa5VJHFYv5s88TaqRGHeO1DmIqCue8iRGrdNVdK3jGtfx2pYFwXNo/JK
- zJb6ZEbGHBFxezFuzBE3o1tg2M9Esmm2nMETROZRN+GmTd0j/rd5EgjcrCgh8cmqdp
- HI8RmZ7b4k3iRvA94LBz1MmW+ob45sNjND8g358o2bDRjUPlrygiyH8myvK7loSjFl
- CGtXzyGl3qpuQ==
-From: Helge Deller <deller@kernel.org>
-To: qemu-devel@nongnu.org
-Cc: Keith Monahan <keith@techtravels.org>, Paolo Bonzini <pbonzini@redhat.com>,
- Gerd Hoffmann <kraxel@redhat.com>, Helge Deller <deller@gmx.de>,
- Richard Henderson <richard.henderson@linaro.org>,
- Mr Lalley <mr_lalley@yahoo.com>
-Subject: [PULL 6/7] hw/hppa: Add harmony sound card to HP 715 and B160L
- machines
-Date: Thu, 17 Dec 2026 22:06:47 +0100
-Message-ID: <20261217210648.5270-7-deller@kernel.org>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261217210648.5270-1-deller@kernel.org>
-References: <20261217210648.5270-1-deller@kernel.org>
+ (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xeJ2W-0000Zz-4i
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 16:29:29 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1797542965;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=gpo2aKd1bW5hp3n3KBC1q4P/j872hGChOwZB39EjIbQ=;
+ b=g2qZhFXoElvuBAAkBOKoXmZDOJ9PkcMUJ4sEUULxcEsoKZjEkkr2jXDjbfP7ECrGV14rQ6
+ rbY3+Py7eYGZXi/AeMklUcZbx3eijzH8QTkn7DubBoX3DdgqOhbwGQujAqTWy0SSrOpD/M
+ 07Oh5wy90k2OREY/GNtaKFP2Nqnsmzc=
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
+ [209.85.222.199]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-657-vXL2IsZjO6-kqvCZTlsUuA-1; Thu, 17 Dec 2026 21:29:22 +0000
+X-MC-Unique: vXL2IsZjO6-kqvCZTlsUuA-1
+X-Mimecast-MFC-AGG-ID: vXL2IsZjO6-kqvCZTlsUuA_1797542962
+Received: by mail-qk1-f199.google.com with SMTP id
+ af79cd13be357-944138ed63fso193085785a.3
+ for <qemu-devel@nongnu.org>; Thu, 17 Dec 2026 13:29:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=redhat.com; s=google; t=1797542962; x=1798147762; darn=nongnu.org;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=gpo2aKd1bW5hp3n3KBC1q4P/j872hGChOwZB39EjIbQ=;
+ b=EBbyB72yDKkNDEi20vvlvWmNzPOEOaxDgJxCLkjLKJa1okgdL6QNg2OpYxTddayhiA
+ kYeKROSeCk2ydv7AsseF9N1uWuTYDoOYjj0b18kSYHbX/A1I2Z5Fid8uUyvIG0R56pXX
+ NMh+Zdb1QlJUwfPuszpN2jjDvf9o+v7Z+spAxaTF9pTa9wdXcw586RM8Ifu/LE55ypI8
+ w9E5PLQJx/jrHji4FX0osZUdyjpR9PV0b6DgAmZ0c0w3NaN/yorop+eSrifyKbELoOfI
+ veiAm2h1prhKWKP6GuNqgNQSZE5FrCAC6RWoiKNesjN6/YsTYZmpNvEwIvKgftJMe7AL
+ +dTQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797542962; x=1798147762;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=gpo2aKd1bW5hp3n3KBC1q4P/j872hGChOwZB39EjIbQ=;
+ b=znYPJ57ImfyR6rUCVPLVoY+WZQjRN1/mtsDUj4MNItUkrfwsypoAyfW+rbe6JMFleS
+ 0FRPsR9g+bduYLG7ZlVKKDe2po+4n+dW28nYl6mpxAW7Bq0esLF6CujV5bqGdgb8GWrw
+ 9JQBS8xYcsTFIJbmqIcMrx0qKdgKtVZMCCvkwQ/808xAxIYnSWRBryd9tOqsXGRjmHfv
+ enzoOveIZp5Z/Erhg+AzWvTqKFp9y1B7WcfmbeKZPnpGVYPF8WLcD54Q0jiy3lWA46PC
+ L1BnLB47Bs60qTu4HqyXlAG6UVYLirfJGSncs7qtbQL5MmSONXK2V7a/Rri/s7BCe4JJ
+ ivWw==
+X-Gm-Message-State: AB4q+uHe/FO56yJ7kmGAvwahI60yclgI10ARgfZi4Ss7xZxjUmHKgHjy
+ AgTcvNjjHbwScS+DDSkV/nNHQUejzr1O+oVbfIBSboAvIvheGP10CnH8TiLSm3sgIsq8cWNMmJ4
+ wZ+wbFKZAdlTm5gIU4a6iTZMACW041l+pUdyLUQ7ABnC3ZABAkXA/xYkT
+X-Gm-Gg: AZFdTZcIxytwTGw6CflM5x0yTV6EpB2gaTxZxACik9LhiLw+/WFQCRoDqtWIsWpatSz
+ 26slCAkiWK20w5zW0pcJJVmmo0QMgBBbFk1xauiVS6XcByyWZacGBJqyoLUYTxQmX2pyrjxbLsZ
+ 5s6Hc6TGtMjtbAAoeAXABm3g84i7YJfBwnT0ThhRSBzPECqVeq6ORnG0xzt8MQJLpSkHYolGNdF
+ Wt6HZaSBuyBP4638UJZkzlwgwsmKOMoG4JxtIihsGgmUIXABSsWZS+s87pensCiB8Cg2qbVncYi
+ MxFh13/vJI/4/oOcY6aarb0LDa7mTNnhgL6WR+opUMiDdt1HN5yoHyK8v6TYql1GxJ3AFwd2FMw
+ xQVe0m1MeIN6JvjHPKJJ7EOZf+rhBFGVum7mA5WYF2qUr5Xauu+GMS8Y=
+X-Received: by 2002:a05:620a:44cd:b0:949:6530:816b with SMTP id
+ af79cd13be357-94f134605b5mr615519285a.61.1797542961978; 
+ Thu, 17 Dec 2026 13:29:21 -0800 (PST)
+X-Received: by 2002:a05:620a:44cd:b0:949:6530:816b with SMTP id
+ af79cd13be357-94f134605b5mr615513585a.61.1797542961415; 
+ Thu, 17 Dec 2026 13:29:21 -0800 (PST)
+Received: from localhost ([142.188.212.246]) by smtp.gmail.com with ESMTPSA id
+ af79cd13be357-94d3aa7f91dsm501326785a.2.2026.12.17.13.29.18
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 17 Dec 2026 13:29:18 -0800 (PST)
+Date: Thu, 17 Dec 2026 16:29:17 -0500
+From: Peter Xu <peterx@redhat.com>
+To: "Denis V. Lunev" <den@openvz.org>
+Cc: qemu-devel@nongnu.org, Paolo Bonzini <pbonzini@redhat.com>,
+ Philippe Mathieu-Daude <philmd@oss.qualcomm.com>,
+ Fabiano Rosas <farosas@suse.de>, "Denis V. Lunev" <den@virtuozzo.com>
+Subject: Re: [PATCH v2 2/6] physmem: pass the FlatView to
+ address_space_translate_internal
+Message-ID: <ayRULYfTKXiaYHtY@zhexu-thinkpadt14gen5.rmtcaon.csb>
+References: <20260911142345.3999518-1-den@openvz.org>
+ <20261105172244.2804598-3-den@openvz.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=172.234.252.31; envelope-from=deller@kernel.org;
- helo=sea.source.kernel.org
-X-Spam_score_int: -30
-X-Spam_score: -3.1
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261105172244.2804598-3-den@openvz.org>
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=peterx@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -37
+X-Spam_score: -3.8
 X-Spam_bar: ---
-X-Spam_report: (-3.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.98,
+X-Spam_report: (-3.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.98,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -68,102 +116,32 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Keith Monahan <keith@techtravels.org>
+On Thu, Nov 05, 2026 at 06:22:40PM +0100, Denis V. Lunev wrote:
+> From: Denis V. Lunev <den@openvz.org>
+> 
+> address_space_translate_internal() takes the dispatch, so every caller
+> resolves the view to its tree first and the tree is the only structure a
+> lookup can go through. Take the view instead and let the lookup reach the
+> tree, so that a view which answers some other way is expressible.
+> 
+> No functional change: every caller already had the view, or an address
+> space to take it from.
+> 
+> CC: Paolo Bonzini <pbonzini@redhat.com>
+> CC: Peter Xu <peterx@redhat.com>
+> CC: Philippe Mathieu-Daude <philmd@oss.qualcomm.com>
+> CC: Fabiano Rosas <farosas@suse.de>
+> Signed-off-by: Denis V. Lunev <den@virtuozzo.com>
 
-Signed-off-by: Keith Monahan <keith@techtravels.org
-Signed-off-by: Helge Deller <deller@gmx.de>
----
- hw/hppa/Kconfig   |  1 +
- hw/hppa/machine.c | 24 ++++++++++++++++++++++++
- 2 files changed, 25 insertions(+)
+Reviewed-by: Peter Xu <peterx@redhat.com>
 
-diff --git a/hw/hppa/Kconfig b/hw/hppa/Kconfig
-index 9ede4d1140..d00d7ca040 100644
---- a/hw/hppa/Kconfig
-+++ b/hw/hppa/Kconfig
-@@ -19,3 +19,4 @@ config HPPA_B160L
-     select LSI_SCSI_PCI
-     select PARALLEL
-     select ARTIST
-+    select HARMONY
-diff --git a/hw/hppa/machine.c b/hw/hppa/machine.c
-index 776665f85a..c560ab989c 100644
---- a/hw/hppa/machine.c
-+++ b/hw/hppa/machine.c
-@@ -32,6 +32,7 @@
- #include "hw/misc/lasi.h"
- #include "hw/scsi/ncr53c710.h"
- #include "hw/scsi/lasi_ncr710.h"
-+#include "hw/audio/harmony.h"
- #include "hppa_hardware.h"
- #include "qemu/units.h"
- #include "qapi/error.h"
-@@ -278,6 +279,21 @@ static LasiState *lasi_init(void)
-     return LASI_CHIP(dev);
- }
- 
-+/* Harmony audio, inside the LASI register block at LASI + 0x4000 */
-+static void harmony_create(MachineState *machine, hwaddr addr, qemu_irq irq)
-+{
-+    DeviceState *dev = qdev_new(TYPE_HARMONY);
-+
-+    if (machine->audiodev) {
-+        qdev_prop_set_string(dev, "audiodev", machine->audiodev);
-+    }
-+    sysbus_realize_and_unref(SYS_BUS_DEVICE(dev), &error_fatal);
-+    sysbus_connect_irq(SYS_BUS_DEVICE(dev), 0, irq);
-+    memory_region_add_subregion_overlap(get_system_memory(), addr,
-+                                        sysbus_mmio_get_region(
-+                                            SYS_BUS_DEVICE(dev), 0), 1);
-+}
-+
- static DinoState *dino_init(MemoryRegion *addr_space)
- {
-     DeviceState *dev;
-@@ -709,6 +725,9 @@ static void machine_HP_715_init(MachineState *machine)
-                                     sysbus_mmio_get_region(SYS_BUS_DEVICE(dev), 0));
-     }
- 
-+    harmony_create(machine, translate(NULL, LASI_HPA_715 + LASI_AUDIO),
-+                   qdev_get_gpio_in(lasi_dev, LASI_IRQ_AUDIO_HPA));
-+
-     /* Add NICs, graphics & load firmware */
-     machine_HP_common_init_tail(machine, NULL, translate, false);
- }
-@@ -789,6 +808,9 @@ static void machine_HP_B160L_init(MachineState *machine)
-         lsi53c8xx_handle_legacy_cmdline(dev);
-     }
- 
-+    harmony_create(machine, translate(NULL, LASI_HPA + LASI_AUDIO),
-+                   qdev_get_gpio_in(lasi_dev, LASI_IRQ_AUDIO_HPA));
-+
-     /* Add NICs, graphics & load firmware */
-     machine_HP_common_init_tail(machine, pci_bus, translate, false);
- }
-@@ -1046,6 +1068,7 @@ static void HP_B160L_machine_init_class_init(ObjectClass *oc, const void *data)
-     mc->init = machine_HP_B160L_init;
-     mc->is_default = true;
-     mc->default_ram_size = 512 * MiB;
-+    machine_add_audiodev_property(mc);
- }
- 
- static void HP_C3700_machine_init_class_init(ObjectClass *oc, const void *data)
-@@ -1111,6 +1134,7 @@ static void HP_715_machine_init_class_init(ObjectClass *oc, const void *data)
-     mc->default_cpu_type = TYPE_HPPA_CPU_PA_7300LC;
-     mc->valid_cpu_types = valid_cpu_types;
-     mc->init = machine_HP_715_init;
-+    machine_add_audiodev_property(mc);
-     /* can only support up to max. 8 CPUs due inventory major numbers */
-     mc->max_cpus = MIN_CONST(HPPA_MAX_CPUS, 8);
-     mc->default_ram_size = 256 * MiB;
 -- 
-2.54.0
-
+Peter Xu
 
