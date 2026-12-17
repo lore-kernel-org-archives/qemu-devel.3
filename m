@@ -1,74 +1,63 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8309B606A31D
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 22:01:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CEDC606A31D
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 22:03:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WaTvgLMI
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=pofAOQjN
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeJUk-0001tv-LW; Thu, 17 Dec 2026 16:58:45 -0500
+	id 1xeJKd-00067D-QC; Thu, 17 Dec 2026 16:48:26 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xeEMh-0007JK-4O
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 11:30:10 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
+ id 1xeEKW-0006l9-2W; Thu, 17 Dec 2026 11:27:51 -0500
+Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xeEMP-0002T6-TI
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 11:29:47 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797524943;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=w0lYQBdYphNZuALZb0/lxuXy2F2NlnMzyQcSkLt9hu0=;
- b=WaTvgLMIr6E92ERM/oR6gPNBr77HqHoLkI7IwUswavqEPMab0LwDPqVTKuNKYyCWfB0Y07
- vwrZwO7Fj85SHy6Zk+6+eKm4d+TyzK2BkockgJOcFZ1muA5cgC3wkp8dOgjbciuGYgAw1Y
- 4XUxncBzd6tVudm73fs9dr+fyxKQbi4=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-277-f8BDfuKCO_iCATWUnKMStg-1; Thu,
- 17 Dec 2026 15:23:19 +0000
-X-MC-Unique: f8BDfuKCO_iCATWUnKMStg-1
-X-Mimecast-MFC-AGG-ID: f8BDfuKCO_iCATWUnKMStg_1797520999
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id EC3081956051; Thu, 17 Dec 2026 15:23:18 +0000 (UTC)
-Received: from circe.redhat.com (unknown [10.44.32.26])
- by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 78F3E180034D; Thu, 17 Dec 2026 15:23:17 +0000 (UTC)
-From: =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@redhat.com>
+ (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
+ id 1xeEKC-0007bx-Ld; Thu, 17 Dec 2026 11:27:32 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
+ t=1797522943; bh=KYYJKZxStmFCH+xpj1GXFFblQhkWfKWXhjft+kAELj4=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References;
+ b=pofAOQjNWA+deFvAuJkWeuXumqDkTfBKZki3admPmPatHElbG0GdXkaYDnFKkpSxi
+ NqY2X1PBM/xzU5kKFM1G/Zi6IeYgT5956NAD6EUFeErT62AmOBf899LEbxqJgFk4zv
+ yJvO2hzfJO9w/3ouVEIp3jRMzjsQokHGQkcgfi4b+1Lgt4wgcWdB4ZZoq0Jxp0VM/f
+ o0r+vt/0a1xobA5UTSVczC3NOK2b/oZGGXH/dVQiCjgGTDhShKaVy2GVQzfmjnpOeI
+ LPDyQzuNl/ILSTVOGqx9x5IhDnxqEnPxkXpdzlq5NDB3xpIYM0Irg3Qzcw8JDreAUw
+ 0GS5+uyvdCDSw==
+Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
+ by isrv.corpit.ru (Postfix) with ESMTP id 1D6EA1F0A65;
+ Thu, 17 Dec 2026 18:55:43 +0300 (MSK)
+Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
+ by tsrv.corpit.ru (Postfix) with ESMTP id 1824447BD2C;
+ Thu, 17 Dec 2026 18:55:43 +0300 (MSK)
+Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
+ id 11031F0278; Thu, 17 Dec 2026 18:55:43 +0300 (MSK)
+From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
-Cc: Mark Cave-Ayland <mark.caveayland@nutanix.com>,
- =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@redhat.com>
-Subject: [PULL 12/15] hw/vfio: use object_dynamic_cast() when iterating over
- AddressSpace containers
-Date: Thu, 17 Dec 2026 16:22:38 +0100
-Message-ID: <20261217152241.75079-13-clg@redhat.com>
-In-Reply-To: <20261217152241.75079-1-clg@redhat.com>
-References: <20261217152241.75079-1-clg@redhat.com>
+Cc: qemu-stable@nongnu.org, Peter Maydell <peter.maydell@linaro.org>,
+ =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ Michael Tokarev <mjt@tls.msk.ru>
+Subject: [Stable-10.0.17 41/52] net: Don't assert when net_socket_send() hits
+ EWOULDBLOCK
+Date: Thu, 17 Dec 2026 18:55:02 +0300
+Message-ID: <20261217155527.2551635-41-mjt@tls.msk.ru>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <qemu-stable-10.0.17-20261217183944@cover.tls.msk.ru>
+References: <qemu-stable-10.0.17-20261217183944@cover.tls.msk.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=clg@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -3
-X-Spam_score: -0.4
-X-Spam_bar: /
-X-Spam_report: (-0.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.98,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+Received-SPF: pass client-ip=212.248.84.144; envelope-from=mjt@tls.msk.ru;
+ helo=isrv.corpit.ru
+X-Spam_score_int: -19
+X-Spam_score: -2.0
+X-Spam_bar: --
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -80,97 +69,68 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-22.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Mark Cave-Ayland <mark.caveayland@nutanix.com>
+From: Peter Maydell <peter.maydell@linaro.org>
 
-If a vfio-user-pci device is added to machine followed by a legacy vfio-pci device
-then an assert() is triggered in vfio_container_connect(). This is because the
-vfio-user-pci device is added to the same AddressSpace as the legacy vfio-pci
-device causing the VFIO_IOMMU_LEGACY() QOM cast to fail when iterating over all
-the containers in the AddressSpace.
+In net_socket_send(), if the recv() call returns with an EWOULDBLOCK
+error, we continue in the function to call net_fill_rstate() with a
+negative size.  Before commit e9e0a5854b6dc, this was harmless, as
+the loop in net_fill_rstate() would not execute, so it did nothing
+and returned.  However, in that commit we added an assertion that
+when the loop has finished it has completed handling of all the data
+and the size is now zero.  That assert will fire if we get
+EWOULDBLOCK and pass a negative size into net_fill_rstate().
 
-Switch to using object_dynamic_cast() for each of the AddressSpace container
-iterators in hw/vfio and ensure that the iterator loop only proceeds to use a
-static QOM cast if the dynamic cast succeeds.
+The code as it stands today has this flow of execution because
+originally net_fill_rstate() was inline inside net_socket_send(), and
+so it was perhaps a bit more obvious that it would do nothing for a
+negative size value.  However, now it's out-of-line it's definitely
+confusing to call it in the error case.  Return early instead.
 
-Fixes: 5947f69b6363 ("hw/vfio/container.c: use QOM casts where appropriate")
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4851
-Signed-off-by: Mark Cave-Ayland <mark.caveayland@nutanix.com>
-Reviewed-by: Cédric Le Goater <clg@redhat.com>
-Link: https://lore.kernel.org/qemu-devel/20261208125813.1929513-1-mark.caveayland@nutanix.com
-Signed-off-by: Cédric Le Goater <clg@redhat.com>
----
- hw/vfio/container-legacy.c | 11 ++++++++++-
- hw/vfio/iommufd.c          | 10 ++++++----
- 2 files changed, 16 insertions(+), 5 deletions(-)
+This fixes a bug where using -netdev socket for real world workloads
+tends to cause QEMU to hit this assertion. This bug has been present
+in the code for a decade, but recent changes to io_uring code in QEMU
+in the 10.2 timeframe seem to have made it more likely to occur.
 
-diff --git a/hw/vfio/container-legacy.c b/hw/vfio/container-legacy.c
-index 50ca5a3a7ea4..586fa50edea2 100644
---- a/hw/vfio/container-legacy.c
-+++ b/hw/vfio/container-legacy.c
-@@ -622,6 +622,11 @@ static bool vfio_container_connect(VFIOGroup *group, AddressSpace *as,
+Thanks to Alistair Bayley for tracking down the cause of this bug and
+suggesting the fix, and to Travis Frisinger for providing a
+standalone test that triggers the assertion.
+
+Cc: qemu-stable@nongnu.org
+Fixes: e9e0a5854b6dc ("net/net: properly handle multiple packets in net_fill_rstate()")
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/3285
+Suggested-by: Alistair Bayley <https://gitlab.com/abayley>
+Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
+Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+Message-ID: <20261208153541.89661-3-philmd@oss.qualcomm.com>
+(cherry picked from commit 2f19344d0343ef5cf51285829b153ceff5188ea5)
+Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
+
+diff --git a/net/socket.c b/net/socket.c
+index 8e3702e1f3a..f1f178e1371 100644
+--- a/net/socket.c
++++ b/net/socket.c
+@@ -162,8 +162,10 @@ static void net_socket_send(void *opaque)
  
-     if (!cpr_is_incoming()) {
-         QLIST_FOREACH(bcontainer, &space->containers, next) {
-+            if (!object_dynamic_cast(OBJECT(bcontainer),
-+                    TYPE_VFIO_IOMMU_LEGACY)) {
-+                continue;
-+            }
-+
-             container = VFIO_IOMMU_LEGACY(bcontainer);
-             if (!ioctl(group->fd, VFIO_GROUP_SET_CONTAINER, &container->fd)) {
-                 return vfio_container_group_add(container, group, errp);
-@@ -640,8 +645,12 @@ static bool vfio_container_connect(VFIOGroup *group, AddressSpace *as,
-          * create the container struct and group list.
-          */
-         QLIST_FOREACH(bcontainer, &space->containers, next) {
--            container = VFIO_IOMMU_LEGACY(bcontainer);
-+            if (!object_dynamic_cast(OBJECT(bcontainer),
-+                    TYPE_VFIO_IOMMU_LEGACY)) {
-+                continue;
-+            }
- 
-+            container = VFIO_IOMMU_LEGACY(bcontainer);
-             if (vfio_cpr_container_match(container, group, fd)) {
-                 return vfio_container_group_add(container, group, errp);
-             }
-diff --git a/hw/vfio/iommufd.c b/hw/vfio/iommufd.c
-index 97f6470643f3..4ac312668e30 100644
---- a/hw/vfio/iommufd.c
-+++ b/hw/vfio/iommufd.c
-@@ -637,8 +637,6 @@ static bool iommufd_cdev_attach(const char *name, VFIODevice *vbasedev,
-     bool res;
-     uint32_t ioas_id;
-     Error *err = NULL;
--    const VFIOIOMMUClass *iommufd_vioc =
--        VFIO_IOMMU_CLASS(object_class_by_name(TYPE_VFIO_IOMMU_IOMMUFD));
- 
-     vfio_cpr_load_device(vbasedev);
- 
-@@ -660,9 +658,13 @@ static bool iommufd_cdev_attach(const char *name, VFIODevice *vbasedev,
- 
-     /* try to attach to an existing container in this space */
-     QLIST_FOREACH(bcontainer, &space->containers, next) {
-+        if (!object_dynamic_cast(OBJECT(bcontainer),
-+                TYPE_VFIO_IOMMU_IOMMUFD)) {
-+            continue;
+     size = recv(s->fd, buf1, sizeof(buf1), 0);
+     if (size < 0) {
+-        if (errno != EWOULDBLOCK)
++        if (errno != EWOULDBLOCK) {
+             goto eoc;
 +        }
-+
-         container = VFIO_IOMMU_IOMMUFD(bcontainer);
--        if (VFIO_IOMMU_GET_CLASS(bcontainer) != iommufd_vioc ||
--            vbasedev->iommufd != container->be) {
-+        if (vbasedev->iommufd != container->be) {
-             continue;
-         }
- 
++        return;
+     } else if (size == 0) {
+         /* end of connection */
+     eoc:
 -- 
-2.56.1
+2.47.3
 
 
