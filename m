@@ -1,46 +1,47 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5E5F606A31D
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 17:18:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7077A606A337
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 17:20:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=i30ybrhK
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=iliEKY0T
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeEVe-0000gX-8x; Thu, 17 Dec 2026 11:39:30 -0500
+	id 1xeESE-0008I6-Fw; Thu, 17 Dec 2026 11:35:50 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeE2S-0000ie-TZ; Thu, 17 Dec 2026 11:09:06 -0500
+ id 1xeE1y-0000F3-9f; Thu, 17 Dec 2026 11:08:38 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeE2Q-0001ud-TH; Thu, 17 Dec 2026 11:09:04 -0500
+ id 1xeE1t-0005k1-7G; Thu, 17 Dec 2026 11:08:32 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1797523016; bh=NSC8O+VUnJv6IitW6Ymz9hTi/TibbqVl38RCWZC2g5o=;
+ t=1797523014; bh=ZMbw6oRtFFMd3vE5+Akocd8lz0wpuJbnIiws9eSCQcM=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=i30ybrhKSQ3PSZY+BSswYtTmSInbkn6ICck6AFkdWRoa8l7uFdd/m1XFQNCisV8X6
- ieyvFVKDr0n+PTJF5EX7XRSFzEKyo12WcqFuBDyKuypzD7HLvYiz21tODYsaeuQH9S
- qd9/NkksG/ltCshoaEOso6n2albEEDYj4u+rZsNrH1ZnLoo9dprWFdUMyL62yhWpwb
- xFnaP1Jd7njNJepeGgGumQlVnE3bEU8Zk2aJfDEhIlH+pdM7rZCpzbm+LxKQvGs8Mf
- JbqmhNSaSWfScpoDe4aaodW1m7mC4DftnAgTYIYG6Sa5syXf/ItnmMla0X4dr1tmgX
- Ply8M3L7pp02A==
+ b=iliEKY0T0bk4leHSdipmVT+AFKe9kSC22FdaOvcRNWE/O8rC/Tg//b2hebwlcK9r2
+ yaCzMc8TvxeTGffW2FQHYPl+1FKTetXvYz9G33/emU2aBjSOnCFP1ksUGJCCaw98B4
+ koG3piFccm08fnQ5KHWhCnToy/9fmVq48AKbJbrmHOnMjW8x9Ge4Y+plkc8411Rpt7
+ yLwQ+abJksaUkwDdVNyrMVj4iqnhhBksHDcXRIn3K9j7r3WA2Lq1j2rnI/RYn+NUup
+ QuXRss3qnXpx4vvM9N9b8WElneKA8eF+DUtBJ1LLKiLuKsLfOiqw8ieVvcMRvEp4+i
+ wKVYCw3m60+AQ==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id 8FEB61F0AC9;
- Thu, 17 Dec 2026 18:56:56 +0300 (MSK)
+ by isrv.corpit.ru (Postfix) with ESMTP id 8BE411F0A9D;
+ Thu, 17 Dec 2026 18:56:54 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id 8D30047BD5F;
- Thu, 17 Dec 2026 18:56:56 +0300 (MSK)
+ by tsrv.corpit.ru (Postfix) with ESMTP id 8969047BD49;
+ Thu, 17 Dec 2026 18:56:54 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id 77F6CF02D8; Thu, 17 Dec 2026 18:56:56 +0300 (MSK)
+ id 7E02FF02AC; Thu, 17 Dec 2026 18:56:54 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org, "Kirill A. Korinsky" <kirill@korins.ky>,
- Helge Deller <deller@gmx.de>, Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-11.1.5 36/56] target/hppa: Fix tcg_gen_goto_tb assertion
-Date: Thu, 17 Dec 2026 18:55:30 +0300
-Message-ID: <20261217155557.2570656-36-mjt@tls.msk.ru>
+Cc: qemu-stable@nongnu.org, Julio Faracco <jcfaracco@gmail.com>,
+ oxsignal <awo@kakao.com>, Kevin Wolf <kwolf@redhat.com>,
+ Michael Tokarev <mjt@tls.msk.ru>
+Subject: [Stable-11.1.5 14/56] block/dmg-lzfse: reject truncated LZFSE decodes
+Date: Thu, 17 Dec 2026 18:55:08 +0300
+Message-ID: <20261217155557.2570656-14-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
 References: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
@@ -74,126 +75,60 @@ X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: "Kirill A. Korinsky" <kirill@korins.ky>
+From: Julio Faracco <jcfaracco@gmail.com>
 
-On hppa a branch may generate three exits from one block, but qemu has
-only two slots; the third exit reused slot 0 and badaboom happened.
-Try to assign a unique slot to avoid the problem.
+dmg_uncompress_lzfse_do() treated any non-zero lzfse_decode_buffer()
+return as success.  A crafted DMG can declare a larger chunk output
+size than its LZFSE stream decodes to, so the uninitialized tail of
+uncompressed_chunk is handed to the guest as sector data -- a heap
+disclosure.
 
-Signed-off-by: Kirill A. Korinsky <kirill@korins.ky>
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4835
-Signed-off-by: Helge Deller <deller@gmx.de>
-(cherry picked from commit bd107c56027e297358af8a12bf1709472f5a77a4)
+Fix this by requiring out_size == avail_out: if lzfse_decode_buffer()
+returns less than avail_out the decode was truncated and the chunk is
+rejected with an error.  When the return value equals avail_out the
+stream may also have been oversized (destination too small), but that
+ambiguity is harmless -- the guest never sees stale data either way.
+
+zlib and bzip2 chunk paths already enforce exact output size; LZFSE
+did not.
+
+Fixes: CVE-2026-116483
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4662
+Reported-by: oxsignal <awo@kakao.com>
+Signed-off-by: Julio Faracco <jcfaracco@gmail.com>
+Message-ID: <20261123-dmg-short-decode-v2-v2-1-e1dee5893891@gmail.com>
+Reviewed-by: Kevin Wolf <kwolf@redhat.com>
+Signed-off-by: Kevin Wolf <kwolf@redhat.com>
+(cherry picked from commit 0bc215484d66822ba0a9967f7719eaf59b662f42)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
-diff --git a/target/hppa/translate.c b/target/hppa/translate.c
-index 4415eb73df7..ad3c9565a23 100644
---- a/target/hppa/translate.c
-+++ b/target/hppa/translate.c
-@@ -85,6 +85,7 @@ typedef struct DisasContext {
-     uint32_t tb_flags;
-     int mmu_idx;
-     int privilege;
-+    unsigned goto_tb_idx;
-     uint32_t psw_xb;
-     bool psw_n_nonzero;
-     bool psw_b_next;
-@@ -791,7 +792,8 @@ static bool gen_illegal(DisasContext *ctx)
- static bool use_goto_tb(DisasContext *ctx, const DisasIAQE *f,
-                         const DisasIAQE *b)
- {
--    return (!iaqe_variable(f) &&
-+    return (ctx->goto_tb_idx <= TB_EXIT_IDXMAX &&
-+            !iaqe_variable(f) &&
-             (b == NULL || !iaqe_variable(b)) &&
-             translator_use_goto_tb(&ctx->base, ctx->iaoq_first + f->disp));
+diff --git a/block/dmg-lzfse.c b/block/dmg-lzfse.c
+index 4ea0b9b20da..61b6d567c17 100644
+--- a/block/dmg-lzfse.c
++++ b/block/dmg-lzfse.c
+@@ -37,12 +37,17 @@ static int dmg_uncompress_lzfse_do(char *next_in, unsigned int avail_in,
+                                           (uint8_t *) next_in, avail_in,
+                                           NULL);
+ 
+-    /* We need to decode the single chunk only. */
+-    /* So, out_size == avail_out is not an error here. */
+-    if (out_size > 0) {
+-        return out_size;
++    /*
++     * lzfse_decode_buffer() returns the number of bytes written to the
++     * destination buffer, or the destination capacity if the buffer is
++     * too small.  Reject any decode that did not fill the full chunk:
++     * a truncated decode would expose the uninitialized tail of the
++     * uncompressed_chunk buffer to the guest.
++     */
++    if (out_size < avail_out) {
++        return -1;
+     }
+-    return -1;
++    return out_size;
  }
-@@ -808,11 +810,13 @@ static bool use_nullify_skip(DisasContext *ctx)
-                 & TARGET_PAGE_MASK) == 0);
- }
  
--static void gen_goto_tb(DisasContext *ctx, int which,
-+static void gen_goto_tb(DisasContext *ctx,
-                         const DisasIAQE *f, const DisasIAQE *b)
- {
-     install_iaq_entries(ctx, f, b);
-     if (use_goto_tb(ctx, f, b)) {
-+        unsigned which = ctx->goto_tb_idx++;
-+
-         tcg_gen_goto_tb(which);
-         tcg_gen_exit_tb(ctx->base.tb, which);
-     } else {
-@@ -1896,7 +1900,7 @@ static bool do_dbranch(DisasContext *ctx, int64_t disp,
-             if (use_nullify_skip(ctx)) {
-                 nullify_set(ctx, 0);
-                 store_psw_xb(ctx, 0);
--                gen_goto_tb(ctx, 0, &ctx->iaq_j, NULL);
-+                gen_goto_tb(ctx, &ctx->iaq_j, NULL);
-                 ctx->base.is_jmp = DISAS_NORETURN;
-                 return true;
-             }
-@@ -1911,17 +1915,17 @@ static bool do_dbranch(DisasContext *ctx, int64_t disp,
-         if (is_n && use_nullify_skip(ctx)) {
-             nullify_set(ctx, 0);
-             store_psw_xb(ctx, 0);
--            gen_goto_tb(ctx, 0, &ctx->iaq_j, NULL);
-+            gen_goto_tb(ctx, &ctx->iaq_j, NULL);
-         } else {
-             nullify_set(ctx, is_n);
-             store_psw_xb(ctx, PSW_B);
--            gen_goto_tb(ctx, 0, &ctx->iaq_b, &ctx->iaq_j);
-+            gen_goto_tb(ctx, &ctx->iaq_b, &ctx->iaq_j);
-         }
-         nullify_end(ctx);
- 
-         nullify_set(ctx, 0);
-         store_psw_xb(ctx, 0);
--        gen_goto_tb(ctx, 1, &ctx->iaq_b, NULL);
-+        gen_goto_tb(ctx, &ctx->iaq_b, NULL);
-         ctx->base.is_jmp = DISAS_NORETURN;
-     }
-     return true;
-@@ -1953,7 +1957,7 @@ static bool do_cbranch(DisasContext *ctx, int64_t disp, bool is_n,
-         nullify_set(ctx, 0);
-         store_psw_xb(ctx, 0);
-         next = iaqe_incr(&ctx->iaq_b, 4);
--        gen_goto_tb(ctx, 0, &next, NULL);
-+        gen_goto_tb(ctx, &next, NULL);
-     } else {
-         if (!n && ctx->null_lab) {
-             gen_set_label(ctx->null_lab);
-@@ -1961,7 +1965,7 @@ static bool do_cbranch(DisasContext *ctx, int64_t disp, bool is_n,
-         }
-         nullify_set(ctx, n);
-         store_psw_xb(ctx, 0);
--        gen_goto_tb(ctx, 0, &ctx->iaq_b, NULL);
-+        gen_goto_tb(ctx, &ctx->iaq_b, NULL);
-     }
- 
-     gen_set_label(taken);
-@@ -1973,11 +1977,11 @@ static bool do_cbranch(DisasContext *ctx, int64_t disp, bool is_n,
-     if (n && use_nullify_skip(ctx)) {
-         nullify_set(ctx, 0);
-         store_psw_xb(ctx, 0);
--        gen_goto_tb(ctx, 1, &next, NULL);
-+        gen_goto_tb(ctx, &next, NULL);
-     } else {
-         nullify_set(ctx, n);
-         store_psw_xb(ctx, PSW_B);
--        gen_goto_tb(ctx, 1, &ctx->iaq_b, &next);
-+        gen_goto_tb(ctx, &ctx->iaq_b, &next);
-     }
- 
-     /* Not taken: the branch itself was nullified.  */
-@@ -4825,7 +4829,7 @@ static void hppa_tr_tb_stop(DisasContextBase *dcbase, CPUState *cs)
-             && (ctx->null_cond.c == TCG_COND_NEVER
-                 || ctx->null_cond.c == TCG_COND_ALWAYS)) {
-             nullify_set(ctx, ctx->null_cond.c == TCG_COND_ALWAYS);
--            gen_goto_tb(ctx, 0, f, b);
-+            gen_goto_tb(ctx, f, b);
-             break;
-         }
-         /* FALLTHRU */
+ __attribute__((constructor))
 -- 
 2.47.3
 
