@@ -1,54 +1,52 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A917C606A31D
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 19:00:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74367606A31D
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 19:06:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=aalBRq+j
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=wllVsnT+
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeGak-0004Bw-8h; Thu, 17 Dec 2026 13:52:47 -0500
+	id 1xeGNh-0008Cy-1Z; Thu, 17 Dec 2026 13:39:16 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeENj-0007fd-FW; Thu, 17 Dec 2026 11:31:24 -0500
+ id 1xeEI3-00066S-7m; Thu, 17 Dec 2026 11:25:23 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeENT-0002DY-0x; Thu, 17 Dec 2026 11:30:52 -0500
+ id 1xeEHw-0007J6-Ne; Thu, 17 Dec 2026 11:25:08 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1797522940; bh=J+nw8AJ0CtHwCwVFfZLlWwlukd35uIxbdeMp1/HfypY=;
+ t=1797522939; bh=tqZIcad1wL3mtGkkiXbFTt7Az5+utgkIgWvpH7RVN6k=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=aalBRq+jzPAK3LPcqjPhGSi2dwClmVD7MbWRqt6kWIJ9hUbi4BVsF4tvs3k1BqU8N
- LRSIz5xQzpkTyGmkxVL5H6n2udN1t8WtskcZ5oriSmF+q2YWjRkmBIASTpFcCle5QN
- emzMnBU7rN00gVK+KUOt6Dk2BwojrFUQ8mtHibwSllBCL6KvcQeRuSplHX/NOALmFg
- jEYh0VKpOzWA/D8XNNW71rMxUi7LbuU/UJxk8R+0bTGiNpngi9Z3H2BQdE5tc9Vfuo
- FvqWb0qiMkTgKkDSBvLRVkTOaQb+cmHjx0ilWCi2iEUOlUrmSj08CAC/6wfGyn/m25
- jSDiX8oFf4Prw==
+ b=wllVsnT+Wsv+3qayZHyW/1WeNS/PC6K08VyNz2ehBgEERb7hbk2XFOh3DiP0R1Jnb
+ /LnYGuxtoNWPAzLa7zpVOZIp7zWsdEkhVtjTcp7F6gpFs5E3b4d0JeTMzJxaM7oRm3
+ KK+Fgj5c/p55/KSaP+JcHBUTidvOOO8C7mRAL75MbUSKLeT5MXsBUdmLHUJXJxpkp8
+ TGEURbMMRm5hppq1sZF8fk49gxXKRHOXIAqSejtnRb8bV8WcLhCfpNBE3wW9MoFQdv
+ b+4BOv5jcJbSaOd4S8OgW3jLh4fSz1R/9GzDMXvOgUNDg55cZmXj2aTWqxTnfE2XR/
+ GgSbeS/M38BOA==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id 9E5D31F0A35;
- Thu, 17 Dec 2026 18:55:40 +0300 (MSK)
+ by isrv.corpit.ru (Postfix) with ESMTP id D46D91F0A27;
+ Thu, 17 Dec 2026 18:55:39 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id 9B00647BD11;
- Thu, 17 Dec 2026 18:55:40 +0300 (MSK)
+ by tsrv.corpit.ru (Postfix) with ESMTP id D149447BD0A;
+ Thu, 17 Dec 2026 18:55:39 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id 90840F0248; Thu, 17 Dec 2026 18:55:40 +0300 (MSK)
+ id CA7EDF023A; Thu, 17 Dec 2026 18:55:39 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org, David Woodhouse <dwmw@amazon.co.uk>,
- Hui Peng <benquike@gmail.com>, Paul Durrant <paul@xen.org>,
- Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-10.0.17 17/52] hw/i386/kvm/xen_gnttab: Fix error handling in
- xen_be_gnttab_map_refs()
-Date: Thu, 17 Dec 2026 18:54:38 +0300
-Message-ID: <20261217155527.2551635-17-mjt@tls.msk.ru>
+Cc: qemu-stable@nongnu.org, Peter Maydell <peter.maydell@linaro.org>,
+ Kevin Wolf <kwolf@redhat.com>, Michael Tokarev <mjt@tls.msk.ru>
+Subject: [Stable-10.0.17 10/52] block/vhdx-log: Fix loop index type in
+ vhdx_log_flush_desc()
+Date: Thu, 17 Dec 2026 18:54:31 +0300
+Message-ID: <20261217155527.2551635-10-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <qemu-stable-10.0.17-20261217183944@cover.tls.msk.ru>
 References: <qemu-stable-10.0.17-20261217183944@cover.tls.msk.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 Received-SPF: pass client-ip=212.248.84.144; envelope-from=mjt@tls.msk.ru;
  helo=isrv.corpit.ru
@@ -77,70 +75,57 @@ X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: David Woodhouse <dwmw@amazon.co.uk>
+From: Peter Maydell <peter.maydell@linaro.org>
 
-When the grant's target page cannot be mapped, the failure path calls
-gnt_unref(), which asserts that the map_track[] refcount is non-zero —
-but the refcount was only incremented after a successful mapping. Take
-the reference as soon as gnt_ref() succeeds, so the failure path stays
-balanced.
+In vhdx_log_flush_desc(), the when the log descriptor is a zero
+descriptor it has a 64-bit "zero_length" field telling us how many
+bytes of zeroes we should be writing.  However, the 'i' variable we
+use as a loop index when we're actually writing out the zeroes is
+only of "int" type, so we will mishandle the descriptor if it
+specifies a large number of bytes.
 
-Refuse writable mappings, including a write upgrade of an existing
-mapping, when the underlying memory region is read-only, and set errno
-when the upgrade fails.
+Fix the type mismatch; since we're touching it anyway, restrict the
+variable to the minimum necessary scope (the loop).
 
-Fixes: b08d88e30f06 ("hw/xen: Add emulated implementation of grant table operations")
-Fixes: CVE-2026-123073: xen_xenstore:get_req() heap buffer overflow
-Reported-by: Hui Peng <benquike@gmail.com>
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4525
-Reviewed-by: Paul Durrant <paul@xen.org>
-Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
-(cherry picked from commit c5b271d4a5e3b74f016a3a3bbd808c8942848b4d)
+Note that although this bug could cause us to spin in this loop
+performing disk writes for 2^31 iterations, the image could equally
+well ask us to do that directly, since the file format permits a
+valid log descriptor to specify a very large length.  This is at most
+"guest self-DoS"; management applications should be imposing CPU and
+memory caps when they validate untrusted images.
+
+Cc: qemu-stable@nongnu.org
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4019
+Reported-by: Tristan <https://gitlab.com/TristanInSec>
+Fixes: 0a43a1b5d7c33 ("block: vhdx - log parsing, replay, and flush support")
+Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
+Message-ID: <20261123184324.4085961-1-peter.maydell@linaro.org>
+Reviewed-by: Kevin Wolf <kwolf@redhat.com>
+Signed-off-by: Kevin Wolf <kwolf@redhat.com>
+(cherry picked from commit 37553c2db772747aa3a041ada99b970ff7591399)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
-diff --git a/hw/i386/kvm/xen_gnttab.c b/hw/i386/kvm/xen_gnttab.c
-index 7b843a72b14..f01a70ef7ed 100644
---- a/hw/i386/kvm/xen_gnttab.c
-+++ b/hw/i386/kvm/xen_gnttab.c
-@@ -363,7 +363,9 @@ static void *xen_be_gnttab_map_refs(struct xengntdev_handle *xgt,
-     act = g_hash_table_lookup(xgt->active_maps, GINT_TO_POINTER(refs[0]));
-     if (act) {
-         if ((prot & PROT_WRITE) && !(act->prot & PROT_WRITE)) {
--            if (gnt_ref(s, refs[0], prot) == INVALID_GPA) {
-+            if (act->mrs.readonly ||
-+                gnt_ref(s, refs[0], prot) == INVALID_GPA) {
-+                errno = EINVAL;
-                 return NULL;
-             }
-             act->prot |= PROT_WRITE;
-@@ -376,12 +378,19 @@ static void *xen_be_gnttab_map_refs(struct xengntdev_handle *xgt,
-             return NULL;
-         }
+diff --git a/block/vhdx-log.c b/block/vhdx-log.c
+index 5c20468e1e6..6f2996ee3b8 100644
+--- a/block/vhdx-log.c
++++ b/block/vhdx-log.c
+@@ -427,7 +427,6 @@ vhdx_log_flush_desc(BlockDriverState *bs, VHDXLogDescriptor *desc,
+     uint32_t offset = 0;
+     void *buffer = NULL;
+     uint64_t count = 1;
+-    int i;
  
-+        /*
-+         * Keep the map_track[] count balanced with the gnt_unref() in the
-+         * failure path below, which asserts that it never underflows.
-+         */
-+        s->map_track[refs[0]]++;
-+
-         act = g_new0(struct active_ref, 1);
-         act->prot = prot;
-         act->refcnt = 1;
-         act->mrs = memory_region_find(get_system_memory(), gpa, XEN_PAGE_SIZE);
+     buffer = qemu_blockalign(bs, VHDX_LOG_SECTOR_SIZE);
  
-         if (act->mrs.mr &&
-+            !(act->mrs.readonly && (prot & PROT_WRITE)) &&
-             !int128_lt(act->mrs.size, int128_make64(XEN_PAGE_SIZE)) &&
-             memory_region_get_ram_addr(act->mrs.mr) != RAM_ADDR_INVALID) {
-             act->virtaddr = qemu_map_ram_ptr(act->mrs.mr->ram_block,
-@@ -394,7 +403,6 @@ static void *xen_be_gnttab_map_refs(struct xengntdev_handle *xgt,
-             return NULL;
-         }
+@@ -473,7 +472,7 @@ vhdx_log_flush_desc(BlockDriverState *bs, VHDXLogDescriptor *desc,
+     file_offset = desc->file_offset;
  
--        s->map_track[refs[0]]++;
-         g_hash_table_insert(xgt->active_maps, GINT_TO_POINTER(refs[0]), act);
-     }
- 
+     /* count is only > 1 if we are writing zeroes */
+-    for (i = 0; i < count; i++) {
++    for (uint64_t i = 0; i < count; i++) {
+         ret = bdrv_pwrite_sync(bs->file, file_offset, VHDX_LOG_SECTOR_SIZE,
+                                buffer, 0);
+         if (ret < 0) {
 -- 
 2.47.3
 
