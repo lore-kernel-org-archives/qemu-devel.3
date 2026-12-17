@@ -1,71 +1,74 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34C95606A329
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 16:08:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58EBD606A31D
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 16:09:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=jH4nJg6f
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=b8TTolfw
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeE1R-0007j0-Ra; Thu, 17 Dec 2026 11:08:02 -0500
+	id 1xeE23-0000Cs-EJ; Thu, 17 Dec 2026 11:08:41 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xeE0D-0006Y1-8a
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 11:06:56 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
+ id 1xeDxY-0005om-K5
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 11:04:02 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xeE01-0003MH-PJ
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 11:06:39 -0500
+ (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
+ id 1xeDxW-0008JX-Gr
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 11:04:00 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797523551;
+ s=mimecast20190719; t=1797523437;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=g2WsbAVHrVpJlNm+iNo0syOkQiJlmY/Eb60H+PCS4fo=;
- b=jH4nJg6f3NfFXYVAk4aV19DvUd0dpC7DcB6GrRtv5F75phL6fjUglQpzC7RKkQNHj1zLdN
- zO0oWlxf6CApURG2cyoiEOfvn0eFmgBfKFS86NaYW9q6RelpYW/mxS75IHXKb88zCDXMM1
- sEXg1UbN5wV9lBAL6AgKTtu7wYewQzU=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ bh=/S3npZVgspafcxNxqztcmuKq0MsNYuIsDjrz3wVdODg=;
+ b=b8TTolfwP+cbjeacYMpK4ZMNAqsq9jptIwkvnuvBxEHCc22rfD2B0E/3oAX5UQqeCFBuYR
+ r1mNdMstXTMLsWsiU29xzctSLa8QnauqoJzoJ649l+GaZrmhLgip1PfoPOg8D9iviSjTaU
+ cMLAPGyQ/WHZeQCNVhLqbaUrpx79i3o=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-323-aZnYjOKXNU66ZJKDd2sDOg-1; Thu,
- 17 Dec 2026 15:22:57 +0000
-X-MC-Unique: aZnYjOKXNU66ZJKDd2sDOg-1
-X-Mimecast-MFC-AGG-ID: aZnYjOKXNU66ZJKDd2sDOg_1797520976
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-633-Kcq_JLEvOqi0nOdeT1Y8gA-1; Thu,
+ 17 Dec 2026 16:03:55 +0000
+X-MC-Unique: Kcq_JLEvOqi0nOdeT1Y8gA-1
+X-Mimecast-MFC-AGG-ID: Kcq_JLEvOqi0nOdeT1Y8gA_1797523434
+Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 05A31195BDF3; Thu, 17 Dec 2026 15:22:56 +0000 (UTC)
-Received: from circe.redhat.com (unknown [10.44.32.26])
- by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 9718A18004F5; Thu, 17 Dec 2026 15:22:54 +0000 (UTC)
-From: =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@redhat.com>
+ by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 4DA6119560A2; Thu, 17 Dec 2026 16:03:54 +0000 (UTC)
+Received: from berrange.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com
+ [10.4.224.30])
+ by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
+ id 34888195608B; Thu, 17 Dec 2026 16:03:53 +0000 (UTC)
+From: =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>
 To: qemu-devel@nongnu.org
-Cc: =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@redhat.com>,
- Mark Cave-Ayland <mark.caveayland@nutanix.com>
-Subject: [PULL 02/15] vfio/pci: Rename IRQ functions
-Date: Thu, 17 Dec 2026 16:22:28 +0100
-Message-ID: <20261217152241.75079-3-clg@redhat.com>
-In-Reply-To: <20261217152241.75079-1-clg@redhat.com>
-References: <20261217152241.75079-1-clg@redhat.com>
+Cc: =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>,
+ Eric Blake <eblake@redhat.com>, Filip Hejsek <filip.hejsek@gmail.com>
+Subject: [PULL 09/14] treewide: use qemu_dup() instead of dup()
+Date: Thu, 17 Dec 2026 16:03:34 +0000
+Message-ID: <20261217160339.2839010-10-berrange@redhat.com>
+In-Reply-To: <20261217160339.2839010-1-berrange@redhat.com>
+References: <20261217160339.2839010-1-berrange@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=clg@redhat.com;
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=berrange@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -3
 X-Spam_score: -0.4
 X-Spam_bar: /
 X-Spam_report: (-0.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.98,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
  RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
@@ -86,513 +89,235 @@ X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Normalize IRQ function names to a consistent vfio_pci_*_verb pattern:
+From: Filip Hejsek <filip.hejsek@gmail.com>
 
-  vfio_pci_interrupt_setup     -> vfio_pci_irq_setup
-  vfio_disable_interrupts      -> vfio_pci_irq_disable
-  vfio_intx_enable             -> vfio_pci_intx_enable
-  vfio_intx_disable            -> vfio_pci_intx_disable
-  vfio_pci_vector_init         -> vfio_pci_msi_vector_use
-  vfio_msi_setup               -> vfio_pci_msi_setup
-  vfio_msi_enable              -> vfio_pci_msi_enable
-  vfio_msi_disable             -> vfio_pci_msi_disable
-  vfio_update_msi              -> vfio_pci_msi_update
-  vfio_msix_early_setup        -> vfio_pci_msix_early_setup
-  vfio_msix_setup              -> vfio_pci_msix_setup
-  vfio_msix_enable             -> vfio_pci_msix_enable
-  vfio_msix_disable            -> vfio_pci_msix_disable
-  vfio_unregister_err_notifier -> vfio_pci_unregister_err_notifier
-  vfio_unregister_req_notifier -> vfio_pci_unregister_req_notifier
+Move qemu_dup() out of an #ifndef so it can be called from code that
+runs on Windows. Then use it instead of dup() to ensure the cloexec
+flag is set on dup'd fds.
 
-Drop the vfio_pci_intx_enable() wrapper that called vfio_intx_enable()
-and reorder the declarations in pci.h.
+The only direct users of dup() are now guest syscalls in the user
+emulators and the implementation of qemu_dup() itself.
 
-vfio_pci_teardown_msi() is left unchanged as it also tears down MSI-X
-state and is not the opposite of vfio_pci_msi_setup().
-
-Make vfio_mmap_set_enabled() static now that all its callers are in
-pci-irq.c.
-
-No functional change.
-
-Reviewed-by: Mark Cave-Ayland <mark.caveayland@nutanix.com>
-Link: https://lore.kernel.org/qemu-devel/20261214072545.3299178-3-clg@redhat.com
-Signed-off-by: Cédric Le Goater <clg@redhat.com>
+Reviewed-by: Eric Blake <eblake@redhat.com>
+Signed-off-by: Filip Hejsek <filip.hejsek@gmail.com>
+Signed-off-by: Daniel P. Berrangé <berrange@redhat.com>
 ---
- hw/vfio/pci.h      | 46 ++++++++++++++++++----------------
- hw/vfio-user/pci.c |  2 +-
- hw/vfio/cpr.c      |  2 +-
- hw/vfio/pci-irq.c  | 62 ++++++++++++++++++++++------------------------
- hw/vfio/pci.c      | 34 ++++++++++++-------------
- 5 files changed, 72 insertions(+), 74 deletions(-)
+ hw/virtio/virtio.c             |  2 +-
+ include/qemu/osdep.h           |  2 +-
+ io/channel-file.c              |  2 +-
+ migration/cpr-exec.c           |  2 +-
+ qemu-nbd.c                     |  2 +-
+ system/vl.c                    |  9 +--------
+ tests/qtest/bios-tables-test.c |  2 +-
+ tests/unit/test-util-sockets.c |  6 +++---
+ tests/unit/test-vmstate.c      |  2 +-
+ ui/dmabuf.c                    |  2 +-
+ util/osdep.c                   | 28 ++++++++++++++--------------
+ 11 files changed, 26 insertions(+), 33 deletions(-)
 
-diff --git a/hw/vfio/pci.h b/hw/vfio/pci.h
-index 2e6c90cbf8ff..7ff33ca26c03 100644
---- a/hw/vfio/pci.h
-+++ b/hw/vfio/pci.h
-@@ -212,31 +212,33 @@ static inline bool vfio_is_base_display(VFIOPCIDevice *vdev)
- }
- 
- /* MSI/MSI-X/INTx */
--void vfio_pci_vector_init(VFIOPCIDevice *vdev, int nr);
--void vfio_pci_add_kvm_msi_virq(VFIOPCIDevice *vdev, VFIOMSIVector *vector,
--                               int vector_n, bool msix);
--void vfio_pci_prepare_kvm_msi_virq_batch(VFIOPCIDevice *vdev);
--void vfio_pci_commit_kvm_msi_virq_batch(VFIOPCIDevice *vdev);
-+bool vfio_pci_irq_setup(VFIOPCIDevice *vdev, Error **errp);
-+void vfio_pci_irq_disable(VFIOPCIDevice *vdev);
-+
- bool vfio_pci_intx_enable(VFIOPCIDevice *vdev, Error **errp);
-+void vfio_pci_intx_disable(VFIOPCIDevice *vdev);
-+void vfio_pci_intx_eoi(VFIODevice *vbasedev);
- void vfio_pci_intx_set_handler(VFIOPCIDevice *vdev, bool enable);
--void vfio_pci_msix_set_notifiers(VFIOPCIDevice *vdev);
-+
-+bool vfio_pci_msi_setup(VFIOPCIDevice *vdev, int pos, Error **errp);
-+void vfio_pci_msi_vector_use(VFIOPCIDevice *vdev, int nr);
-+void vfio_pci_msi_enable(VFIOPCIDevice *vdev);
-+void vfio_pci_msi_disable(VFIOPCIDevice *vdev);
-+void vfio_pci_msi_update(VFIOPCIDevice *vdev);
- void vfio_pci_msi_set_handler(VFIOPCIDevice *vdev, int nr, bool enable);
--void vfio_disable_interrupts(VFIOPCIDevice *vdev);
--bool vfio_intx_enable(VFIOPCIDevice *vdev, Error **errp);
--void vfio_intx_disable(VFIOPCIDevice *vdev);
--void vfio_msi_enable(VFIOPCIDevice *vdev);
--void vfio_msi_disable(VFIOPCIDevice *vdev);
--void vfio_msix_enable(VFIOPCIDevice *vdev);
--void vfio_msix_disable(VFIOPCIDevice *vdev);
--void vfio_update_msi(VFIOPCIDevice *vdev);
--bool vfio_msix_early_setup(VFIOPCIDevice *vdev, Error **errp);
--bool vfio_msi_setup(VFIOPCIDevice *vdev, int pos, Error **errp);
--bool vfio_msix_setup(VFIOPCIDevice *vdev, int pos, Error **errp);
--void vfio_mmap_set_enabled(VFIOPCIDevice *vdev, bool enabled);
--bool vfio_pci_interrupt_setup(VFIOPCIDevice *vdev, Error **errp);
--void vfio_pci_intx_eoi(VFIODevice *vbasedev);
- void vfio_pci_teardown_msi(VFIOPCIDevice *vdev);
- 
-+bool vfio_pci_msix_early_setup(VFIOPCIDevice *vdev, Error **errp);
-+bool vfio_pci_msix_setup(VFIOPCIDevice *vdev, int pos, Error **errp);
-+void vfio_pci_msix_enable(VFIOPCIDevice *vdev);
-+void vfio_pci_msix_disable(VFIOPCIDevice *vdev);
-+void vfio_pci_msix_set_notifiers(VFIOPCIDevice *vdev);
-+
-+void vfio_pci_add_kvm_msi_virq(VFIOPCIDevice *vdev, VFIOMSIVector *vector,
-+                               int vector_n, bool msix);
-+void vfio_pci_prepare_kvm_msi_virq_batch(VFIOPCIDevice *vdev);
-+void vfio_pci_commit_kvm_msi_virq_batch(VFIOPCIDevice *vdev);
-+
- /* Config space */
- int vfio_pci_config_space_read(VFIOPCIDevice *vdev, off_t offset,
-                                uint32_t size, void *data);
-@@ -302,9 +304,9 @@ extern const VMStateDescription vfio_display_vmstate;
- 
- /* Notifiers */
- void vfio_pci_register_err_notifier(VFIOPCIDevice *vdev);
--void vfio_unregister_err_notifier(VFIOPCIDevice *vdev);
-+void vfio_pci_unregister_err_notifier(VFIOPCIDevice *vdev);
- void vfio_pci_register_req_notifier(VFIOPCIDevice *vdev);
--void vfio_unregister_req_notifier(VFIOPCIDevice *vdev);
-+void vfio_pci_unregister_req_notifier(VFIOPCIDevice *vdev);
- 
- /**
-  * vfio_pci_from_vfio_device: Transform from VFIODevice to
-diff --git a/hw/vfio-user/pci.c b/hw/vfio-user/pci.c
-index d3ae2c150a1d..209a02ed46bb 100644
---- a/hw/vfio-user/pci.c
-+++ b/hw/vfio-user/pci.c
-@@ -353,7 +353,7 @@ static void vfio_user_pci_realize(PCIDevice *pdev, Error **errp)
-         vfio_user_msix_setup(vdev);
+diff --git a/hw/virtio/virtio.c b/hw/virtio/virtio.c
+index c9f9e5b5116..70779fbd564 100644
+--- a/hw/virtio/virtio.c
++++ b/hw/virtio/virtio.c
+@@ -3204,7 +3204,7 @@ VirtioSharedMemoryMapping *virtio_shared_memory_mapping_new(uint8_t shmid,
+         return NULL;
      }
  
--    if (!vfio_pci_interrupt_setup(vdev, errp)) {
-+    if (!vfio_pci_irq_setup(vdev, errp)) {
-         goto out_teardown;
-     }
- 
-diff --git a/hw/vfio/cpr.c b/hw/vfio/cpr.c
-index 6e1659dcddc1..3c1304781d76 100644
---- a/hw/vfio/cpr.c
-+++ b/hw/vfio/cpr.c
-@@ -69,7 +69,7 @@ static void vfio_cpr_claim_vectors(VFIOPCIDevice *vdev, int nr_vectors,
- 
-         fd = vfio_cpr_load_vector_fd(vdev, "interrupt", i);
-         if (fd >= 0) {
--            vfio_pci_vector_init(vdev, i);
-+            vfio_pci_msi_vector_use(vdev, i);
-             vfio_pci_msi_set_handler(vdev, i, true);
-         }
- 
-diff --git a/hw/vfio/pci-irq.c b/hw/vfio/pci-irq.c
-index c68be22f8723..87f52eba73c4 100644
---- a/hw/vfio/pci-irq.c
-+++ b/hw/vfio/pci-irq.c
-@@ -34,6 +34,7 @@
- static AccelRouteChange vfio_route_change;
- 
- static void vfio_msi_disable_common(VFIOPCIDevice *vdev);
-+static void vfio_mmap_set_enabled(VFIOPCIDevice *vdev, bool enabled);
- 
- /* Create new or reuse existing eventfd */
- static bool vfio_notifier_init(VFIOPCIDevice *vdev, EventNotifier *e,
-@@ -301,7 +302,7 @@ static void vfio_irqchip_change(Notifier *notify, void *data)
-     vfio_intx_update(vdev, &vdev->intx.route);
- }
- 
--bool vfio_intx_enable(VFIOPCIDevice *vdev, Error **errp)
-+bool vfio_pci_intx_enable(VFIOPCIDevice *vdev, Error **errp)
+-    fd = dup(fd);
++    fd = qemu_dup(fd);
+     if (fd < 0) {
+         error_report("Failed to duplicate fd: %s", strerror(errno));
+         return NULL;
+diff --git a/include/qemu/osdep.h b/include/qemu/osdep.h
+index b27d159d5bb..b5dbfc8a8ad 100644
+--- a/include/qemu/osdep.h
++++ b/include/qemu/osdep.h
+@@ -653,9 +653,9 @@ int qemu_open(const char *name, int flags, Error **errp);
+ int qemu_create(const char *name, int flags, mode_t mode, Error **errp);
+ int qemu_close(int fd);
+ int qemu_unlink(const char *name);
++int qemu_dup(int fd);
+ #ifndef _WIN32
+ int qemu_dup_flags(int fd, int flags);
+-int qemu_dup(int fd);
+ int qemu_lock_fd(int fd, int64_t start, int64_t len, bool exclusive);
+ int qemu_unlock_fd(int fd, int64_t start, int64_t len);
+ int qemu_lock_fd_test(int fd, int64_t start, int64_t len, bool exclusive);
+diff --git a/io/channel-file.c b/io/channel-file.c
+index 2487adaea2a..eb58b0ffe7f 100644
+--- a/io/channel-file.c
++++ b/io/channel-file.c
+@@ -54,7 +54,7 @@ qio_channel_file_new_fd(int fd)
+ QIOChannelFile *
+ qio_channel_file_new_dupfd(int fd, Error **errp)
  {
-     PCIDevice *pdev = PCI_DEVICE(vdev);
-     uint32_t val = vfio_pci_read_config(pdev, PCI_INTERRUPT_PIN, 1);
-@@ -329,7 +330,7 @@ bool vfio_intx_enable(VFIOPCIDevice *vdev, Error **errp)
-      * The incoming state is cleared thereafter.
-      */
-     if (!cpr_is_incoming()) {
--        vfio_disable_interrupts(vdev);
-+        vfio_pci_irq_disable(vdev);
+-    int newfd = dup(fd);
++    int newfd = qemu_dup(fd);
+ 
+     if (newfd < 0) {
+         error_setg_errno(errp, errno, "Could not dup FD %d", fd);
+diff --git a/migration/cpr-exec.c b/migration/cpr-exec.c
+index daa50916d23..2f38db30bb8 100644
+--- a/migration/cpr-exec.c
++++ b/migration/cpr-exec.c
+@@ -44,7 +44,7 @@ bool cpr_exec_persist_state(QEMUFile *f, Error **errp)
+ {
+     QIOChannelFile *fioc = QIO_CHANNEL_FILE(qemu_file_get_ioc(f));
+     /* coverity[leaked_storage] - mfd intentionally kept open across exec() */
+-    int mfd = dup(fioc->fd);
++    int mfd = qemu_dup(fioc->fd);
+     char val[16];
+ 
+     /* Remember mfd in environment for post-exec load */
+diff --git a/qemu-nbd.c b/qemu-nbd.c
+index fa28609d7dc..3c2625714f4 100644
+--- a/qemu-nbd.c
++++ b/qemu-nbd.c
+@@ -1027,7 +1027,7 @@ int main(int argc, char **argv)
+ 
+             /* Remember parent's stderr if we will be restoring it. */
+             if (opts.verbose /* fork_process is set */) {
+-                opts.old_stderr = dup(STDERR_FILENO);
++                opts.old_stderr = qemu_dup(STDERR_FILENO);
+                 if (opts.old_stderr < 0) {
+                     error_report("Could not dup original stderr: %s",
+                                  strerror(errno));
+diff --git a/system/vl.c b/system/vl.c
+index 7ae6a8298fc..09574eb6850 100644
+--- a/system/vl.c
++++ b/system/vl.c
+@@ -614,14 +614,7 @@ static int parse_add_fd(void *opaque, QemuOpts *opts, Error **errp)
+         return -1;
      }
  
-     vdev->intx.pin = pin - 1; /* Pin A (1) -> irq[0] */
-@@ -377,7 +378,7 @@ skip_signaling:
-     return true;
+-#ifdef F_DUPFD_CLOEXEC
+-    dupfd = fcntl(fd, F_DUPFD_CLOEXEC, 0);
+-#else
+-    dupfd = dup(fd);
+-    if (dupfd != -1) {
+-        qemu_set_cloexec(dupfd);
+-    }
+-#endif
++    dupfd = qemu_dup(fd);
+     if (dupfd == -1) {
+         error_setg_errno(errp, errno, "error duplicating fd");
+         return -1;
+diff --git a/tests/qtest/bios-tables-test.c b/tests/qtest/bios-tables-test.c
+index f6dfa4131b8..c4838322fb1 100644
+--- a/tests/qtest/bios-tables-test.c
++++ b/tests/qtest/bios-tables-test.c
+@@ -529,7 +529,7 @@ static void test_acpi_asl(test_data *data)
+                     const char *diff_cmd = diff_env ? diff_env : "diff -U 16";
+                     char *diff = g_strdup_printf("%s %s %s", diff_cmd,
+                                                  exp_sdt->asl_file, sdt->asl_file);
+-                    int out = dup(STDOUT_FILENO);
++                    int out = qemu_dup(STDOUT_FILENO);
+                     int ret G_GNUC_UNUSED;
+                     int dupret;
+ 
+diff --git a/tests/unit/test-util-sockets.c b/tests/unit/test-util-sockets.c
+index 006f5e579c6..c47ad6c82dc 100644
+--- a/tests/unit/test-util-sockets.c
++++ b/tests/unit/test-util-sockets.c
+@@ -62,7 +62,7 @@ int monitor_get_fd(Monitor *mon, const char *fdname, Error **errp)
+         error_setg(errp, "No fd named %s", fdname);
+         return -1;
+     }
+-    return dup(mon_fd);
++    return qemu_dup(mon_fd);
  }
  
--void vfio_intx_disable(VFIOPCIDevice *vdev)
-+void vfio_pci_intx_disable(VFIOPCIDevice *vdev)
- {
-     PCIDevice *pdev = PCI_DEVICE(vdev);
-     int fd;
-@@ -400,11 +401,6 @@ void vfio_intx_disable(VFIOPCIDevice *vdev)
-     trace_vfio_intx_disable(vdev->vbasedev.name);
+ /*
+@@ -115,7 +115,7 @@ static void test_socket_fd_pass_name_bad(void)
+ 
+     cur_mon = g_malloc(1); /* Fake a monitor */
+     mon_fdname = "myfd";
+-    mon_fd = dup(STDOUT_FILENO);
++    mon_fd = qemu_dup(STDOUT_FILENO);
+     g_assert_cmpint(mon_fd, >, STDERR_FILENO);
+ 
+     addr.type = SOCKET_ADDRESS_TYPE_FD;
+@@ -189,7 +189,7 @@ static void test_socket_fd_pass_num_bad(void)
+     int fd, sfd;
+ 
+     g_assert(cur_mon == NULL);
+-    sfd = dup(STDOUT_FILENO);
++    sfd = qemu_dup(STDOUT_FILENO);
+ 
+     addr.type = SOCKET_ADDRESS_TYPE_FD;
+     addr.u.fd.str = g_strdup_printf("%d", sfd);
+diff --git a/tests/unit/test-vmstate.c b/tests/unit/test-vmstate.c
+index 23f31730703..57f1e3263fa 100644
+--- a/tests/unit/test-vmstate.c
++++ b/tests/unit/test-vmstate.c
+@@ -42,7 +42,7 @@ static QEMUFile *open_test_file(bool write)
+     QIOChannel *ioc;
+     QEMUFile *f;
+ 
+-    fd = dup(temp_fd);
++    fd = qemu_dup(temp_fd);
+     g_assert(fd >= 0);
+     lseek(fd, 0, SEEK_SET);
+     if (write) {
+diff --git a/ui/dmabuf.c b/ui/dmabuf.c
+index 497f82cc61f..6d5dffdf842 100644
+--- a/ui/dmabuf.c
++++ b/ui/dmabuf.c
+@@ -95,7 +95,7 @@ void qemu_dmabuf_dup_fds(QemuDmaBuf *dmabuf, int *fds, int nfds)
+     assert(nfds >= dmabuf->num_planes);
+ 
+     for (i = 0; i < dmabuf->num_planes; i++) {
+-        fds[i] = dmabuf->fd[i] >= 0 ? dup(dmabuf->fd[i]) : -1;
++        fds[i] = dmabuf->fd[i] >= 0 ? qemu_dup(dmabuf->fd[i]) : -1;
+     }
  }
  
--bool vfio_pci_intx_enable(VFIOPCIDevice *vdev, Error **errp)
+diff --git a/util/osdep.c b/util/osdep.c
+index 4a8b8b5a90f..efb9dea3f30 100644
+--- a/util/osdep.c
++++ b/util/osdep.c
+@@ -117,6 +117,20 @@ int qemu_mprotect_none(void *addr, size_t size)
+ #endif
+ }
+ 
++int qemu_dup(int fd)
++{
++    int ret;
++#ifdef F_DUPFD_CLOEXEC
++    ret = fcntl(fd, F_DUPFD_CLOEXEC, 0);
++#else
++    ret = dup(fd);
++    if (ret != -1) {
++        qemu_set_cloexec(ret);
++    }
++#endif
++    return ret;
++}
++
+ #ifndef _WIN32
+ 
+ static int fcntl_op_setlk = -1;
+@@ -170,20 +184,6 @@ fail:
+     return -1;
+ }
+ 
+-int qemu_dup(int fd)
 -{
--    return vfio_intx_enable(vdev, errp);
+-    int ret;
+-#ifdef F_DUPFD_CLOEXEC
+-    ret = fcntl(fd, F_DUPFD_CLOEXEC, 0);
+-#else
+-    ret = dup(fd);
+-    if (ret != -1) {
+-        qemu_set_cloexec(ret);
+-    }
+-#endif
+-    return ret;
 -}
 -
- void vfio_pci_intx_set_handler(VFIOPCIDevice *vdev, bool enable)
+ static int qemu_parse_fdset(const char *param)
  {
-     int fd = event_notifier_get_fd(&vdev->intx.interrupt);
-@@ -629,7 +625,7 @@ static void set_irq_signalling(VFIODevice *vbasedev, VFIOMSIVector *vector,
-     }
- }
- 
--void vfio_pci_vector_init(VFIOPCIDevice *vdev, int nr)
-+void vfio_pci_msi_vector_use(VFIOPCIDevice *vdev, int nr)
- {
-     VFIOMSIVector *vector = &vdev->msi_vectors[nr];
-     PCIDevice *pdev = PCI_DEVICE(vdev);
-@@ -660,7 +656,7 @@ static int vfio_msix_vector_do_use(PCIDevice *pdev, unsigned int nr,
-     vector = &vdev->msi_vectors[nr];
- 
-     if (!vector->use) {
--        vfio_pci_vector_init(vdev, nr);
-+        vfio_pci_msi_vector_use(vdev, nr);
-     }
- 
-     qemu_set_fd_handler(event_notifier_get_fd(&vector->interrupt),
-@@ -801,12 +797,12 @@ void vfio_pci_commit_kvm_msi_virq_batch(VFIOPCIDevice *vdev)
-     }
- }
- 
--void vfio_msix_enable(VFIOPCIDevice *vdev)
-+void vfio_pci_msix_enable(VFIOPCIDevice *vdev)
- {
-     PCIDevice *pdev = PCI_DEVICE(vdev);
-     int ret;
- 
--    vfio_disable_interrupts(vdev);
-+    vfio_pci_irq_disable(vdev);
- 
-     vdev->msi_vectors = g_new0(VFIOMSIVector, vdev->msix->entries);
- 
-@@ -856,12 +852,12 @@ void vfio_msix_enable(VFIOPCIDevice *vdev)
-     trace_vfio_msix_enable(vdev->vbasedev.name);
- }
- 
--void vfio_msi_enable(VFIOPCIDevice *vdev)
-+void vfio_pci_msi_enable(VFIOPCIDevice *vdev)
- {
-     PCIDevice *pdev = PCI_DEVICE(vdev);
-     int ret, i;
- 
--    vfio_disable_interrupts(vdev);
-+    vfio_pci_irq_disable(vdev);
- 
-     vdev->nr_vectors = msi_nr_vectors_allocated(pdev);
- retry:
-@@ -954,7 +950,7 @@ static void vfio_msi_disable_common(VFIOPCIDevice *vdev)
-     vdev->interrupt = VFIO_INT_NONE;
- }
- 
--void vfio_msix_disable(VFIOPCIDevice *vdev)
-+void vfio_pci_msix_disable(VFIOPCIDevice *vdev)
- {
-     PCIDevice *pdev = PCI_DEVICE(vdev);
-     Error *err = NULL;
-@@ -975,12 +971,12 @@ void vfio_msix_disable(VFIOPCIDevice *vdev)
- 
-     /*
-      * Always clear MSI-X IRQ index. A PF device could have enabled
--     * MSI-X with no vectors. See vfio_msix_enable().
-+     * MSI-X with no vectors. See vfio_pci_msix_enable().
-      */
-     vfio_device_irq_disable(&vdev->vbasedev, VFIO_PCI_MSIX_IRQ_INDEX);
- 
-     vfio_msi_disable_common(vdev);
--    if (!vfio_intx_enable(vdev, &err)) {
-+    if (!vfio_pci_intx_enable(vdev, &err)) {
-         error_reportf_err(err, VFIO_MSG_PREFIX, vdev->vbasedev.name);
-     }
- 
-@@ -990,13 +986,13 @@ void vfio_msix_disable(VFIOPCIDevice *vdev)
-     trace_vfio_msix_disable(vdev->vbasedev.name);
- }
- 
--void vfio_msi_disable(VFIOPCIDevice *vdev)
-+void vfio_pci_msi_disable(VFIOPCIDevice *vdev)
- {
-     Error *err = NULL;
- 
-     vfio_device_irq_disable(&vdev->vbasedev, VFIO_PCI_MSI_IRQ_INDEX);
-     vfio_msi_disable_common(vdev);
--    vfio_intx_enable(vdev, &err);
-+    vfio_pci_intx_enable(vdev, &err);
-     if (err) {
-         error_reportf_err(err, VFIO_MSG_PREFIX, vdev->vbasedev.name);
-     }
-@@ -1004,7 +1000,7 @@ void vfio_msi_disable(VFIOPCIDevice *vdev)
-     trace_vfio_msi_disable(vdev->vbasedev.name);
- }
- 
--void vfio_update_msi(VFIOPCIDevice *vdev)
-+void vfio_pci_msi_update(VFIOPCIDevice *vdev)
- {
-     PCIDevice *pdev = PCI_DEVICE(vdev);
-     int i;
-@@ -1025,7 +1021,7 @@ void vfio_update_msi(VFIOPCIDevice *vdev)
- /*
-  * Interrupt setup
-  */
--void vfio_disable_interrupts(VFIOPCIDevice *vdev)
-+void vfio_pci_irq_disable(VFIOPCIDevice *vdev)
- {
-     /*
-      * More complicated than it looks.  Disabling MSI/X transitions the
-@@ -1033,17 +1029,17 @@ void vfio_disable_interrupts(VFIOPCIDevice *vdev)
-      * disable MSI/X and then cleanup by disabling INTx.
-      */
-     if (vdev->interrupt == VFIO_INT_MSIX) {
--        vfio_msix_disable(vdev);
-+        vfio_pci_msix_disable(vdev);
-     } else if (vdev->interrupt == VFIO_INT_MSI) {
--        vfio_msi_disable(vdev);
-+        vfio_pci_msi_disable(vdev);
-     }
- 
-     if (vdev->interrupt == VFIO_INT_INTx) {
--        vfio_intx_disable(vdev);
-+        vfio_pci_intx_disable(vdev);
-     }
- }
- 
--bool vfio_msi_setup(VFIOPCIDevice *vdev, int pos, Error **errp)
-+bool vfio_pci_msi_setup(VFIOPCIDevice *vdev, int pos, Error **errp)
- {
-     PCIDevice *pdev = PCI_DEVICE(vdev);
-     uint16_t ctrl;
-@@ -1259,7 +1255,7 @@ static bool vfio_pci_relocate_msix(VFIOPCIDevice *vdev, Error **errp)
-  * need to first look for where the MSI-X table lives.  So we
-  * unfortunately split MSI-X setup across two functions.
-  */
--bool vfio_msix_early_setup(VFIOPCIDevice *vdev, Error **errp)
-+bool vfio_pci_msix_early_setup(VFIOPCIDevice *vdev, Error **errp)
- {
-     PCIDevice *pdev = PCI_DEVICE(vdev);
-     uint8_t pos;
-@@ -1367,7 +1363,7 @@ bool vfio_msix_early_setup(VFIOPCIDevice *vdev, Error **errp)
-     return vfio_pci_relocate_msix(vdev, errp);
- }
- 
--bool vfio_msix_setup(VFIOPCIDevice *vdev, int pos, Error **errp)
-+bool vfio_pci_msix_setup(VFIOPCIDevice *vdev, int pos, Error **errp)
- {
-     PCIDevice *pdev = PCI_DEVICE(vdev);
-     int ret;
-@@ -1439,7 +1435,7 @@ void vfio_pci_teardown_msi(VFIOPCIDevice *vdev)
-     }
- }
- 
--void vfio_mmap_set_enabled(VFIOPCIDevice *vdev, bool enabled)
-+static void vfio_mmap_set_enabled(VFIOPCIDevice *vdev, bool enabled)
- {
-     int i;
- 
-@@ -1512,7 +1508,7 @@ void vfio_pci_register_err_notifier(VFIOPCIDevice *vdev)
-     }
- }
- 
--void vfio_unregister_err_notifier(VFIOPCIDevice *vdev)
-+void vfio_pci_unregister_err_notifier(VFIOPCIDevice *vdev)
- {
-     Error *err = NULL;
- 
-@@ -1586,7 +1582,7 @@ void vfio_pci_register_req_notifier(VFIOPCIDevice *vdev)
-     }
- }
- 
--void vfio_unregister_req_notifier(VFIOPCIDevice *vdev)
-+void vfio_pci_unregister_req_notifier(VFIOPCIDevice *vdev)
- {
-     Error *err = NULL;
- 
-@@ -1605,7 +1601,7 @@ void vfio_unregister_req_notifier(VFIOPCIDevice *vdev)
-     vdev->req_enabled = false;
- }
- 
--bool vfio_pci_interrupt_setup(VFIOPCIDevice *vdev, Error **errp)
-+bool vfio_pci_irq_setup(VFIOPCIDevice *vdev, Error **errp)
- {
-     PCIDevice *pdev = PCI_DEVICE(vdev);
- 
-@@ -1629,11 +1625,11 @@ bool vfio_pci_interrupt_setup(VFIOPCIDevice *vdev, Error **errp)
-         kvm_irqchip_add_change_notifier(&vdev->irqchip_change_notifier);
- 
-         /*
--         * During CPR, do not call vfio_intx_enable at this time.  Instead,
-+         * During CPR, do not call vfio_pci_intx_enable at this time.  Instead,
-          * call it from vfio_pci_post_load after the intx routing data has
-          * been loaded from vmstate.
-          */
--        if (!cpr_is_incoming() && !vfio_intx_enable(vdev, errp)) {
-+        if (!cpr_is_incoming() && !vfio_pci_intx_enable(vdev, errp)) {
-             timer_free(vdev->intx.mmap_timer);
-             pci_device_set_intx_routing_notifier(pdev, NULL);
-             kvm_irqchip_remove_change_notifier(&vdev->irqchip_change_notifier);
-diff --git a/hw/vfio/pci.c b/hw/vfio/pci.c
-index 28441ed79109..e13ea6d62efd 100644
---- a/hw/vfio/pci.c
-+++ b/hw/vfio/pci.c
-@@ -482,13 +482,13 @@ void vfio_pci_write_config(PCIDevice *pdev,
- 
-         if (!was_enabled) {
-             if (is_enabled) {
--                vfio_msi_enable(vdev);
-+                vfio_pci_msi_enable(vdev);
-             }
-         } else {
-             if (!is_enabled) {
--                vfio_msi_disable(vdev);
-+                vfio_pci_msi_disable(vdev);
-             } else {
--                vfio_update_msi(vdev);
-+                vfio_pci_msi_update(vdev);
-             }
-         }
-     } else if (pdev->cap_present & QEMU_PCI_CAP_MSIX &&
-@@ -500,9 +500,9 @@ void vfio_pci_write_config(PCIDevice *pdev,
-         is_enabled = msix_enabled(pdev);
- 
-         if (!was_enabled && is_enabled) {
--            vfio_msix_enable(vdev);
-+            vfio_pci_msix_enable(vdev);
-         } else if (was_enabled && !is_enabled) {
--            vfio_msix_disable(vdev);
-+            vfio_pci_msix_disable(vdev);
-         }
-     } else if (ranges_overlap(addr, len, PCI_BASE_ADDRESS_0, 24) ||
-         range_covers_byte(addr, len, PCI_COMMAND)) {
-@@ -1021,14 +1021,14 @@ static bool vfio_add_std_cap(VFIOPCIDevice *vdev, uint8_t pos, Error **errp)
- 
-     switch (cap_id) {
-     case PCI_CAP_ID_MSI:
--        ret = vfio_msi_setup(vdev, pos, errp);
-+        ret = vfio_pci_msi_setup(vdev, pos, errp);
-         break;
-     case PCI_CAP_ID_EXP:
-         vfio_check_pcie_flr(vdev, pos);
-         ret = vfio_setup_pcie_cap(vdev, pos, size, errp);
-         break;
-     case PCI_CAP_ID_MSIX:
--        ret = vfio_msix_setup(vdev, pos, errp);
-+        ret = vfio_pci_msix_setup(vdev, pos, errp);
-         break;
-     case PCI_CAP_ID_PM:
-         vfio_check_pm_reset(vdev, pos);
-@@ -1361,7 +1361,7 @@ void vfio_pci_pre_reset(VFIOPCIDevice *vdev)
-     uint32_t val;
-     uint16_t cmd;
- 
--    vfio_disable_interrupts(vdev);
-+    vfio_pci_irq_disable(vdev);
- 
-     /*
-      * Stop any ongoing DMA by disconnecting I/O, MMIO, and bus master.
-@@ -1410,7 +1410,7 @@ void vfio_pci_post_reset(VFIOPCIDevice *vdev)
-     Error *err = NULL;
-     int ret, nr;
- 
--    if (!vfio_intx_enable(vdev, &err)) {
-+    if (!vfio_pci_intx_enable(vdev, &err)) {
-         error_reportf_err(err, VFIO_MSG_PREFIX, vdev->vbasedev.name);
-     }
- 
-@@ -1618,9 +1618,9 @@ static int vfio_pci_load_config(VFIODevice *vbasedev, QEMUFile *f)
-     }
- 
-     if (msi_enabled(pdev)) {
--        vfio_msi_enable(vdev);
-+        vfio_pci_msi_enable(vdev);
-     } else if (msix_enabled(pdev)) {
--        vfio_msix_enable(vdev);
-+        vfio_pci_msix_enable(vdev);
-     }
- 
-     return ret;
-@@ -1944,7 +1944,7 @@ bool vfio_pci_config_setup(VFIOPCIDevice *vdev, Error **errp)
- 
-     vfio_bars_prepare(vdev);
- 
--    if (!vfio_msix_early_setup(vdev, errp)) {
-+    if (!vfio_pci_msix_early_setup(vdev, errp)) {
-         return false;
-     }
- 
-@@ -2045,7 +2045,7 @@ static void vfio_pci_realize(PCIDevice *pdev, Error **errp)
-         }
-     }
- 
--    if (!vfio_pci_interrupt_setup(vdev, errp)) {
-+    if (!vfio_pci_irq_setup(vdev, errp)) {
-         goto out_unset_idev;
-     }
- 
-@@ -2099,7 +2099,7 @@ static void vfio_pci_realize(PCIDevice *pdev, Error **errp)
- out_deregister:
-     vfio_display_exit(vdev);
-     if (vdev->interrupt == VFIO_INT_INTx) {
--        vfio_intx_disable(vdev);
-+        vfio_pci_intx_disable(vdev);
-     }
-     pci_device_set_intx_routing_notifier(pdev, NULL);
-     if (vdev->irqchip_change_notifier.notify) {
-@@ -2132,13 +2132,13 @@ static void vfio_exitfn(PCIDevice *pdev)
-     VFIODevice *vbasedev = &vdev->vbasedev;
- 
-     vfio_display_exit(vdev);
--    vfio_unregister_req_notifier(vdev);
--    vfio_unregister_err_notifier(vdev);
-+    vfio_pci_unregister_req_notifier(vdev);
-+    vfio_pci_unregister_err_notifier(vdev);
-     pci_device_set_intx_routing_notifier(pdev, NULL);
-     if (vdev->irqchip_change_notifier.notify) {
-         kvm_irqchip_remove_change_notifier(&vdev->irqchip_change_notifier);
-     }
--    vfio_disable_interrupts(vdev);
-+    vfio_pci_irq_disable(vdev);
-     if (vdev->intx.mmap_timer) {
-         timer_free(vdev->intx.mmap_timer);
-     }
+     return qemu_parse_fd(param);
 -- 
 2.56.1
 
