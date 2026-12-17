@@ -1,98 +1,67 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2657B606A31D
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 01:38:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B5CB606A31D
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 01:54:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M6gn9Z4G
+	dkim=pass (2048-bit key, unprotected) header.d=eik.bme.hu header.i=@eik.bme.hu header.a=rsa-sha256 header.s=eik.bme.hu header.b=N+GObqP9
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xe0RQ-00017U-Eo; Wed, 16 Dec 2026 20:37:56 -0500
+	id 1xe0h6-0007XW-9j; Wed, 16 Dec 2026 20:54:08 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <anisa.su887@gmail.com>)
- id 1xe0RM-000175-JQ
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 20:37:52 -0500
-Received: from mail-dl1-x1236.google.com ([2607:f8b0:4864:20::1236])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <anisa.su887@gmail.com>)
- id 1xe0RG-00087U-Im
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 20:37:52 -0500
-Received: by mail-dl1-x1236.google.com with SMTP id
- a92af1059eb24-1b5d5f3d5b8so210422c88.0
- for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 17:37:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797471464; x=1798076264; darn=nongnu.org;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:date:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=aC9GlGEReCqCpK+244r0Bw4X8zT/d5F7QNTvEyv9kRk=;
- b=M6gn9Z4GPnXWBs5Ab/B2AmNWQ+mW5Wb5UmH/ZB/KCVm366MRoLq4MZUFX5nG6i7+K/
- UygDfMFw0Bb4tWrbjDRtrrstDHHtTvjYbJnWt3vLomc+G9nTctn0CISC8BC8anbAd8Ak
- walC+Z9yrepp2HFPT+LSd8XJC3JniB6rGBrUJmTxMjCSDFQCBz5RLgtzD2V6+MSMX8yy
- EKpXAX41jEDAb4dSQVhR8rT6pVWNIl0EDyW9+pZ/+I3JG4O3cvvlozzztQLCY/QEiTRN
- rOG3B6susWB2BRwlZ915AotDFDGl+8LSAubvbgC6fOSAzHHB9t+0PaBmzn/CeN69r1OJ
- sK3w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797471464; x=1798076264;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=aC9GlGEReCqCpK+244r0Bw4X8zT/d5F7QNTvEyv9kRk=;
- b=ASDkYXx0aAe/86iYwmCbIPSxfHwhiBHPMWVq56wjyDtzae5K6Bn0Il3hLCA9bCOQF2
- lnslq6HMfe7ygfljp7qvEoK8qg5pci3T3vEoFCV/nHkehVqTqvK4ATXDwIAc+fLCJ4ou
- BafbgxmeUPqKR3B9KVMNHD6v+0m5tPoFjOI9G787fqmCYnr1ry+qiaidWuYZnCqx3l9S
- 9feeIiMxYJT8tVcZgr3erzsv6PVxGC+MntyC/sVcP9EkBIebn5DZQEcKH7A0s3g59L/n
- ppfvHmnHaoGeDkee3+il6vTMZ7HKXBwVOaf7kUciM6tg0pqyKKZPQdN51vYkPbRS4rVU
- KvZw==
-X-Forwarded-Encrypted: i=1;
- AL+hErHBXIV4ktbzCJ7yAqFFKyRbDJHRrI+1SmrxrIJmRBOeZEsnxdgFG8bHv6B9g14/us1qvsQxtJwWUpaO@nongnu.org
-X-Gm-Message-State: AB4q+uF852dIalePWgI4474DUATdIzCrpdmPHnTEqLCEyiwpLdH0fBAF
- bfwISAoNmn/QOGiyKTrWCZpHx4ibdhPHRgvXuKI6iYwVe/aP6g25PLlw
-X-Gm-Gg: AZFdTZdNSDe1gB/h7xl+uRvf6SjEE8rYmtMCRpjNb79lZ0pch8Ia65gLsEWgBHP89x9
- coYsnYw+GJ9P/VJpcun1K+ARgAbHkgNRtNXV42gyqD/9lFj/5in3z+QGbDhu6YvgyjjH6HYovw8
- eJydIl0B2rlNUx5LoH/oVE0yIQV+6s5/fhQubkfV+1C9DbR9nkSSN0OGlGq5wh3FdUszWeIa6GT
- 0z2SP5eknzWQnA2zEStwpDHfNJlAutgPRwfAJXMbbLtYsa9laaDOfqrI8G3oLPkh56UHb2mKrjp
- Z+sAEexL9ttI4b5XzBn77sB/HuYwbsHN/G43JFHSlQnMdkd1uBa+hQe29A856xQ8uE8c3NCnnwT
- eNcKylehNBM1ieEjgtr+dPKEbeP6NVpW9YYY3Hu2xi7hbp+eNEntSQ9wz6rwZj9hzSuPsdaf9yW
- a1eB+6cgRiJvy4gGaw1xRcBknI4U/qPPZ0gIrc7feyeQDZyOIW4MsaRaSdZU13Xmxe5a/WUpOf6
- qXmnzWH+M6S73urYT4nQbUKJp9+J62NM2pliMELt9gQnNw8/LYrZxow5eOme2TSWZGuFUF3Gvwn
- n3Fj5XUfF6WmK3q/TJRwo6oEkQT/Q3FdmuFDesytiZfhIesmER3tpWr3X9HXESCgL774nvzfzpG
- 99X7X
-X-Received: by 2002:a05:701a:cc88:20b0:1b6:2066:f506 with SMTP id
- a92af1059eb24-1bc09e44329mr195220c88.32.1797471464345; 
- Wed, 16 Dec 2026 17:37:44 -0800 (PST)
-Received: from cxlqual ([220.120.90.131]) by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1b783dc76c5sm13910047c88.0.2026.12.16.17.37.42
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 17:37:44 -0800 (PST)
-From: Anisa Su <anisa.su887@gmail.com>
-X-Google-Original-From: Anisa Su <anisa.su@samsung.com>
-Date: Thu, 17 Dec 2026 10:40:49 +0900
-To: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Cc: Junjie Cao <junjie.cao@linux.dev>, linux-cxl@vger.kernel.org,
- "Michael S . Tsirkin" <mst@redhat.com>, qemu-devel@nongnu.org
-Subject: Re: [QEMU PATCH 04/13] hw/cxl: Check poison list command lengths +
- avoid pagination.
-Message-ID: <ayM9oSRXgk724o62@cxlqual>
-References: <20261203220123.3082009-1-jonathan.cameron@oss.qualcomm.com>
- <20261203220123.3082009-5-jonathan.cameron@oss.qualcomm.com>
+ (Exim 4.90_1) (envelope-from <balaton@eik.bme.hu>)
+ id 1xe0gz-0007UY-7c; Wed, 16 Dec 2026 20:54:02 -0500
+Received: from zero.eik.bme.hu ([2001:738:2001:2001::2001])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <balaton@eik.bme.hu>)
+ id 1xe0gv-0001wW-PI; Wed, 16 Dec 2026 20:54:00 -0500
+Received: from localhost (localhost [127.0.0.1])
+ by zero.eik.bme.hu (Postfix) with ESMTP id C89BE60C0C9;
+ Thu, 17 Dec 2026 02:53:50 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=eik.bme.hu;
+ s=eik.bme.hu; t=1797472430;
+ bh=Vwy8zfMNbTFsV7R9HoLhWgJwwGS5BPnZv8OixTsf2ak=;
+ h=Date:From:To:cc:Subject:In-Reply-To:References;
+ b=N+GObqP9Wi99t1WLF7FmSrDXr3Wt9OS1AVs7qWZaE4WOmzhZVPHRTddE/Tcj3RyVJ
+ sZxxi7BIlQDPNPyYSACcNnjZbvqaC6JfUpDanBLSFnQYhsZg2WinVQu8mN6/rerzbn
+ zg8NbNeES5FEBZIwEpk2/RBB3YcDLUyypJ83JsYu9bx6xTSARHsLKu5QAowjkCr0al
+ qQzoyEKPDN48TKuat4Lg+hm7bxlN/5c+Q5kERl77wNa+6wrtKNo8T3feP7Bbpj1A+3
+ pNDQBqofaJhG5Vb1UaAzHX2lbHPJUXyMd1jw25WBdPg6fB9wZd3JR/3WcpIJTymD+n
+ qZP152ct34TkA==
+X-Virus-Scanned: amavis at eik.bme.hu
+Received: from zero.eik.bme.hu ([127.0.0.1])
+ by localhost (zero.eik.bme.hu [127.0.0.1]) (amavis, port 10028) with ESMTP
+ id IedFbLk9j9dl; Thu, 17 Dec 2026 02:53:48 +0100 (CET)
+Received: by zero.eik.bme.hu (Postfix, from userid 432)
+ id BE5E260C0A9; Thu, 17 Dec 2026 02:53:48 +0100 (CET)
+Received: from localhost (localhost [127.0.0.1])
+ by zero.eik.bme.hu (Postfix) with ESMTP id BC7D7139924;
+ Thu, 17 Dec 2026 02:53:48 +0100 (CET)
+Date: Thu, 17 Dec 2026 02:53:48 +0100 (CET)
+From: BALATON Zoltan <balaton@eik.bme.hu>
+To: =?ISO-8859-15?Q?Philippe_Mathieu-Daud=E9?= <philmd@oss.qualcomm.com>
+cc: qemu-devel@nongnu.org, Paolo Bonzini <pbonzini@redhat.com>, 
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, qemu-ppc@nongnu.org, 
+ "Michael S. Tsirkin" <mst@redhat.com>
+Subject: Re: [PATCH v2 4/5] hw/dma/i8257: Use own AddressSpace for DMA
+In-Reply-To: <20261216153336.84683-5-philmd@oss.qualcomm.com>
+Message-ID: <d8640602-cbb0-c51e-f950-eacf20545eb8@eik.bme.hu>
+References: <20261216153336.84683-1-philmd@oss.qualcomm.com>
+ <20261216153336.84683-5-philmd@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203220123.3082009-5-jonathan.cameron@oss.qualcomm.com>
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1236;
- envelope-from=anisa.su887@gmail.com; helo=mail-dl1-x1236.google.com
-X-Spam_score_int: -17
-X-Spam_score: -1.8
-X-Spam_bar: -
-X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+Content-Type: multipart/mixed;
+ BOUNDARY="3866299591-1026717355-1797472370=:11518"
+Content-ID: <12d0730d-8929-67aa-c352-498accd6d06a@eik.bme.hu>
+Received-SPF: pass client-ip=2001:738:2001:2001::2001;
+ envelope-from=balaton@eik.bme.hu; helo=zero.eik.bme.hu
+X-Spam_score_int: -19
+X-Spam_score: -2.0
+X-Spam_bar: --
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -105,114 +74,116 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 02:01:14PM -0800, Jonathan Cameron wrote:
-> Two aspects to this one but both concern poison lists that are longer than
-> currently handled.  Firstly there is no support for 'more' in poison lists,
-> so until that is added reduce the list length so what we have always fits
-> in the in band mailbox.
-> 
-Maybe mention the original 256 limit was due to a miscalculation in how
-many records could fit in the mailbox and this patch corrects that?
-With the current wording, I thought the original 256 limit was defined
-somewhere in the spec and the purpose of this patch is to limit to what fits in
-the mailbox. Something like:
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-"Firstly, there is no support for "more" in poison lists, so the
-returned list of records must fit in a single response. The 256 entry limit
-was chosen for that reason, but miscalculates, allowing up to 4128B. Reduce
-the limit to 32."
+--3866299591-1026717355-1797472370=:11518
+Content-Type: text/plain; CHARSET=ISO-8859-15; format=flowed
+Content-Transfer-Encoding: 8BIT
+Content-ID: <8f988691-2425-1898-2bfd-43df45ad6557@eik.bme.hu>
 
-Also why 32? mailbox seems to allow up to 126
-
-(2048 - 32) / 16?
-
-> Secondly this is a variable input length command and necessary consistency
-I don't think 'variable input length' is quite accurate? The spec has
-Get, Inject, and Clear input fixed at 16, 8, and 72 bytes (r4.0 Table 8-320,
-8-323, 8-324)
-
-Instead this patch seems to be bounds-checking the DPA given by the
-input.
-
-> checks for sizing were missing or incorrect. The bottom bits are masked to
-> 64bytes, so just change that test to not included the length of the poison
-> entry (which is 64 bytes). Simplifies the test and avoids a bug due to
-> wrong comparison.
-> 
-> Fixes: 9547754f40ee ("hw/cxl: QMP based poison injection support")
-> Fixes: ff04b207a052 ("hw/cxl: Add poison injection via the mailbox.")
-> Fixes: 6bda41a69bdc ("hw/cxl: Add clear poison mailbox command support.")
-> AI-used-for: Test that found the bug
-> Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+On Wed, 16 Dec 2026, Philippe Mathieu-Daudé wrote:
+> From: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+>
+> physical_memory_read() and physical_memory_write() access the
+> global address_space_memory. Use a private address space rooted
+> at system memory instead, to later make that root configurable.
+> No functional change.
+>
+> Signed-off-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+> [PMD: Rebased, reworded, use address_space_rw() in i8257_dma_rw()]
+> Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 > ---
->  hw/cxl/cxl-mailbox-utils.c  | 8 ++++++--
->  include/hw/cxl/cxl_device.h | 2 +-
->  2 files changed, 7 insertions(+), 3 deletions(-)
-> 
-> diff --git a/hw/cxl/cxl-mailbox-utils.c b/hw/cxl/cxl-mailbox-utils.c
-> index 8bf4645762..9ec9d7e808 100644
-> --- a/hw/cxl/cxl-mailbox-utils.c
-> +++ b/hw/cxl/cxl-mailbox-utils.c
-> @@ -2984,6 +2984,7 @@ static CXLRetCode cmd_media_inject_poison(const struct cxl_cmd *cmd,
->                                            CXLCCI *cci)
->  {
->      CXLType3Dev *ct3d = CXL_TYPE3(cci->d);
-> +    CXLDeviceState *cxl_dstate = &ct3d->cxl_dstate;
->      CXLPoisonList *poison_list = &ct3d->poison_list;
->      CXLPoison *ent;
->      struct inject_poison_pl {
-> @@ -2993,6 +2994,10 @@ static CXLRetCode cmd_media_inject_poison(const struct cxl_cmd *cmd,
->      uint64_t dpa = ldq_le_p(&in->dpa);
->      CXLPoison *p;
->  
-> +    if (dpa > cxl_dstate->static_mem_size + ct3d->dc.total_capacity) {
-> +        return CXL_MBOX_INVALID_PA;
-> +    }
+> include/hw/dma/i8257.h |  1 +
+> hw/dma/i8257.c         | 18 ++++++++++++------
+> 2 files changed, 13 insertions(+), 6 deletions(-)
+>
+> diff --git a/include/hw/dma/i8257.h b/include/hw/dma/i8257.h
+> index 33b6286d5a4d..325aea3d0d90 100644
+> --- a/include/hw/dma/i8257.h
+> +++ b/include/hw/dma/i8257.h
+> @@ -36,6 +36,7 @@ struct I8257State {
+>     uint8_t flip_flop;
+>     I8257Regs regs[4];
+>     MemoryRegion channel_io;
+> +    AddressSpace dma_as;
+>     MemoryRegion cont_io;
+>
+>     QEMUBH *dma_bh;
+> diff --git a/hw/dma/i8257.c b/hw/dma/i8257.c
+> index 29e7e93c4e77..43a11fdd4f22 100644
+> --- a/hw/dma/i8257.c
+> +++ b/hw/dma/i8257.c
+> @@ -28,7 +28,7 @@
+> #include "migration/vmstate.h"
+> #include "hw/dma/i8257.h"
+> #include "exec/cpu-common.h"
+> -#include "system/physmem.h"
+> +#include "system/address-spaces.h"
+> #include "qapi/error.h"
+> #include "qemu/main-loop.h"
+> #include "qemu/module.h"
+> @@ -425,6 +425,7 @@ static hwaddr i8257_dma_addr(I8257State *d, I8257Regs *r, int pos)
+> static void i8257_dma_rw(I8257State *d, I8257Regs *r,
+>                          uint8_t *buf, int pos, int len, bool is_write)
+> {
+> +    const MemTxAttrs attrs = MEMTXATTRS_UNSPECIFIED;
+>     int unit = 1 << d->dshift;
+>
+>     while (len > 0) {
+> @@ -435,11 +436,7 @@ static void i8257_dma_rw(I8257State *d, I8257Regs *r,
+>             n = MIN(n, unit - (pos & (unit - 1)));
+>         }
+>
+> -        if (is_write) {
+> -            physical_memory_write(addr, buf, n);
+> -        } else {
+> -            physical_memory_read(addr, buf, n);
+> -        }
+> +        address_space_rw(&d->dma_as, addr, &attrs, buf, n, is_write);
+>
+>         buf += n;
+>         pos += n;
+> @@ -619,6 +616,14 @@ static void i8257_realize(DeviceState *dev, Error **errp)
+>     }
+>
+>     d->dma_bh = qemu_bh_new(i8257_dma_run, d);
+> +    address_space_init(&d->dma_as, get_system_memory(), "i8257");
+> +}
 > +
->      QLIST_FOREACH(ent, poison_list, node) {
->          if (dpa >= ent->start &&
->              dpa + CXL_CACHE_LINE_SIZE <= ent->start + ent->length) {
-> @@ -3052,8 +3057,7 @@ static CXLRetCode cmd_media_clear_poison(const struct cxl_cmd *cmd,
->      struct clear_poison_pl *in = (void *)payload_in;
->  
->      dpa = ldq_le_p(&in->dpa);
-> -    if (dpa + CXL_CACHE_LINE_SIZE > cxl_dstate->static_mem_size +
-> -        ct3d->dc.total_capacity) {
-> +    if (dpa > cxl_dstate->static_mem_size + ct3d->dc.total_capacity) {
->          return CXL_MBOX_INVALID_PA;
->      }
->  
-> diff --git a/include/hw/cxl/cxl_device.h b/include/hw/cxl/cxl_device.h
-> index d961f06993..3483148d4e 100644
-> --- a/include/hw/cxl/cxl_device.h
-> +++ b/include/hw/cxl/cxl_device.h
-> @@ -478,7 +478,7 @@ typedef struct CXLPoison {
->  } CXLPoison;
->  
->  typedef QLIST_HEAD(, CXLPoison) CXLPoisonList;
-> -#define CXL_POISON_LIST_LIMIT 256
-> +#define CXL_POISON_LIST_LIMIT 32
->  
-Could be useful to have QEMU_BUILD_BUG_ON check in
-cmd_media_get_poison_list() to make things safer?
+> +static void i8257_unrealize(DeviceState *dev)
+> +{
+> +    I8257State *d = I8257(dev);
+> +
+> +    address_space_destroy(&d->dma_as);
 
-    /* No More flag support yet: the whole list must fit in one response */
-    QEMU_BUILD_BUG_ON(sizeof(*out) +
-                      CXL_POISON_LIST_LIMIT * sizeof(out->records[0]) >
-                      CXL_MAILBOX_MAX_PAYLOAD_SIZE);
+Is it OK to do this on system memory? If the device did not create the as 
+does it need to destroy it or can it assume it's managed independently of 
+it and it just gets a link but does not take over ownership by that? (Also 
+if all callers just set this to system memory then what is the dma_as link 
+for? Are there patches coming up which will set it to something else?)
 
-- Anisa
->  /* CXL memory maintenance operation */
->  /*
-> -- 
-> 2.43.0
-> 
+Regards,
+BALATON Zoltan
+
+> }
+>
+> static const Property i8257_properties[] = {
+> @@ -634,6 +639,7 @@ static void i8257_class_init(ObjectClass *klass, const void *data)
+>     IsaDmaClass *idc = ISADMA_CLASS(klass);
+>
+>     dc->realize = i8257_realize;
+> +    dc->unrealize = i8257_unrealize;
+>     device_class_set_legacy_reset(dc, i8257_reset);
+>     dc->vmsd = &vmstate_i8257;
+>     device_class_set_props(dc, i8257_properties);
+>
+--3866299591-1026717355-1797472370=:11518--
 
