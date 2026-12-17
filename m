@@ -1,51 +1,50 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4512606A31D
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 21:55:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F4B6606A31D
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 21:56:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=hS5xjUSv
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=OIs/RCyB
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeJAv-0001Yl-5d; Thu, 17 Dec 2026 16:38:21 -0500
+	id 1xeJKd-00067C-PN; Thu, 17 Dec 2026 16:48:26 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeEJ3-0006NU-EI; Thu, 17 Dec 2026 11:26:28 -0500
+ id 1xeENG-0007bg-Vy; Thu, 17 Dec 2026 11:30:49 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeEIs-0007aS-TW; Thu, 17 Dec 2026 11:26:07 -0500
+ id 1xeEMw-0006TF-8Y; Thu, 17 Dec 2026 11:30:17 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1797523017; bh=N6fowRCl4MJEpUbE6lPvR/QeUX2BTUSCfJEw2lhM6w8=;
+ t=1797522940; bh=o8yGKpqB5aFima7J23sp7pr0oH3q98KiR/8Jb8hg684=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=hS5xjUSvrrvq3q+Eo+3y0DGzIO3QWk3olexPIrpHutZ39tJqsYphoUkURRL0NBo21
- ftVK3Fzyc1127Ig9ZmRNR4T9nd9k+Qh0nsc6SFNirCzNBVnWs6j04e0z1wtu6+xk+S
- 5GhWD08W0j2SsKV2ZTSE31GmU+E22bSMQv418sc0bl4ZAD71A2KIeyDBw2jhLvxO8B
- DGlzAdquSEzT/mAYQj3+uBwm+25JuEF7C6t/37oVS0UsXBjwSrKcpQP6GM325Y35tB
- t/+G/6N0cJouHkytqwcyN1fi8jv/zQIlzH4NmGDj7UPs4z2LlkgYwvUTc53iLd541J
- 8beyhmuZ9AXdg==
+ b=OIs/RCyBniJnU63n/xNKBKVhZaESJaPfoKrr9Y+yrBmpAgkA0FxKPm/04D8BMSvNV
+ /hUClpGT+Iqy8Qdh0wmCLSw0MPqlQv+LQUp5KA3FRpltdmn5iZYeZDqNJHbRe0GCbi
+ ILiRp2ufp8NocFWtgDr+Iy2oIYhVjeBgWWFQFLeiasof010t+GJpQ/GP+eEUEeEVL7
+ lHbyQr5+Iy5mK/YQZdFBzVWZKlKxY0ZDF+X5GesCRNNYkJSsFnFNf4BqTMCnIzjDfo
+ C2bwkE72wFhENbXTFh9sSKeL/V2sL9u2wMxUTMc6bT3K41Jg/08wmgzYRUQV80utQw
+ TGdUjIcN8lz3Q==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id D86771F0AE9;
- Thu, 17 Dec 2026 18:56:57 +0300 (MSK)
+ by isrv.corpit.ru (Postfix) with ESMTP id 933531F0A31;
+ Thu, 17 Dec 2026 18:55:40 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id D581047BD78;
- Thu, 17 Dec 2026 18:56:57 +0300 (MSK)
+ by tsrv.corpit.ru (Postfix) with ESMTP id 90AE247BD0F;
+ Thu, 17 Dec 2026 18:55:40 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id D0403F02F8; Thu, 17 Dec 2026 18:56:57 +0300 (MSK)
+ id 89F9DF0244; Thu, 17 Dec 2026 18:55:40 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org, Tristan Madani <tristan@talencesecurity.com>,
- =?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>,
- Thomas Huth <thuth@redhat.com>, Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-11.1.5 52/56] hw/display/artist: fix off-by-one in VRAM read
- bounds check
-Date: Thu, 17 Dec 2026 18:55:46 +0300
-Message-ID: <20261217155557.2570656-52-mjt@tls.msk.ru>
+Cc: qemu-stable@nongnu.org, David Woodhouse <dwmw@amazon.co.uk>,
+ Paul Durrant <paul@xen.org>, Michael Tokarev <mjt@tls.msk.ru>
+Subject: [Stable-10.0.17 15/52] i386/xen: Free Xen vCPU timers when a vCPU is
+ destroyed
+Date: Thu, 17 Dec 2026 18:54:36 +0300
+Message-ID: <20261217155527.2551635-15-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
-References: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
+In-Reply-To: <qemu-stable-10.0.17-20261217183944@cover.tls.msk.ru>
+References: <qemu-stable-10.0.17-20261217183944@cover.tls.msk.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -77,42 +76,127 @@ X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Tristan Madani <tristan@talencesecurity.com>
+From: David Woodhouse <dwmw@amazon.co.uk>
 
-artist_vram_read() uses "offset > buf->size" instead of checking
-that the full uint32_t read fits within the buffer. This allows a
-4-byte read at exactly buf->data + buf->size, entirely past the
-heap allocation. All write paths in the same file correctly use
-">=" (artist_rop8, block_move, font_write16).
+kvm_xen_init_vcpu() allocates the per-vCPU timers with the CPUState as
+callback opaque, and nothing freed them on vCPU destruction. So a guest
+could arm the periodic timer for a vCPU (VCPUOP_set_periodic_timer
+always reaches QEMU; the kernel doesn't handle it) and eject that vCPU
+via ACPI hotplug, leaving the armed timer pointing at a freed X86CPU.
 
-A guest can trigger this via MMIO read addresses that produce
-offset == buf->size. The read value is returned to the guest,
-leaking 4 bytes of adjacent host heap data.
+Free both timers in kvm_xen_destroy_vcpu(), called from
+kvm_arch_destroy_vcpu(). That runs under the BQL, as do the timer
+callbacks, so it cannot race an in-flight callback. It *can* race a
+timer hypercall from another vCPU — hypercalls don't take the BQL,
+which is why xen_timers_lock exists — so clear the pointers under that
+lock and have the periodic timer paths return -ENOENT when the timer is
+gone, as for a nonexistent vCPU. The singleshot ops act only on the
+calling vCPU, so cannot race its destruction.
 
-Fix by checking offset + sizeof(uint32_t) > buf->size.
+Also move the timer_del() in do_set_periodic_timer() inside the lock,
+where it should have been all along.
 
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/4652
-Cc: qemu-stable@nongnu.org
-Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
-Message-ID: <20261025173625.3372689-8-tristan@talencesecurity.com>
-Reviewed-by: Marc-André Lureau <marcandre.lureau@redhat.com>
-Signed-off-by: Thomas Huth <thuth@redhat.com>
-(cherry picked from commit 49d5541cb0ebc2e4e3d54e80c7054e91895aaa39)
+Fixes: CVE-2026-123069
+Fixes: b746a779264f ("i386/xen: handle PV timer hypercalls")
+Reported-by: MyeonghunPak <https://gitlab.com/mhun512>
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4098
+Reviewed-by: Paul Durrant <paul@xen.org>
+Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
+(cherry picked from commit ae7b83833c50d2e6065c9c88a225e40ef8a9a483)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
-diff --git a/hw/display/artist.c b/hw/display/artist.c
-index 288d466ec64..5f8cb30660a 100644
---- a/hw/display/artist.c
-+++ b/hw/display/artist.c
-@@ -882,7 +882,7 @@ static uint64_t artist_vram_read(void *opaque, hwaddr addr, unsigned size)
+diff --git a/target/i386/kvm/kvm.c b/target/i386/kvm/kvm.c
+index 75263fd4115..3896b125574 100644
+--- a/target/i386/kvm/kvm.c
++++ b/target/i386/kvm/kvm.c
+@@ -2378,6 +2378,12 @@ int kvm_arch_destroy_vcpu(CPUState *cs)
+     X86CPU *cpu = X86_CPU(cs);
+     CPUX86State *env = &cpu->env;
  
-     offset = get_vram_offset(s, buf, addr >> 2, 0);
++#ifdef CONFIG_XEN_EMU
++    if (cs->kvm_state->xen_version) {
++        kvm_xen_destroy_vcpu(cs);
++    }
++#endif
++
+     g_free(env->xsave_buf);
  
--    if (offset > buf->size) {
-+    if (offset + sizeof(uint32_t) > buf->size) {
-         return 0;
-     }
+     g_free(cpu->kvm_msr_buf);
+diff --git a/target/i386/kvm/xen-emu.c b/target/i386/kvm/xen-emu.c
+index 883c7d20430..457d155ef64 100644
+--- a/target/i386/kvm/xen-emu.c
++++ b/target/i386/kvm/xen-emu.c
+@@ -237,6 +237,28 @@ int kvm_xen_init_vcpu(CPUState *cs)
+     return 0;
+ }
  
++void kvm_xen_destroy_vcpu(CPUState *cs)
++{
++    CPUX86State *env = &X86_CPU(cs)->env;
++
++    /*
++     * This runs on the vCPU's own thread with the BQL held, and the
++     * timer callbacks run from the main loop thread also with the BQL
++     * held, so freeing the timers cannot race against an in-flight
++     * callback. It *can* race against a Xen hypercall from another
++     * vCPU targeting this one (hypercalls are handled without the
++     * BQL), so clear the pointers under xen_timers_lock to let those
++     * paths observe the vCPU's demise.
++     */
++    QEMU_LOCK_GUARD(&env->xen_timers_lock);
++
++    timer_free(env->xen_singleshot_timer);
++    env->xen_singleshot_timer = NULL;
++
++    timer_free(env->xen_periodic_timer);
++    env->xen_periodic_timer = NULL;
++}
++
+ uint32_t kvm_xen_get_caps(void)
+ {
+     return kvm_state->xen_caps;
+@@ -1040,10 +1062,15 @@ static int do_set_periodic_timer(CPUState *target, uint64_t period_ns)
+     CPUX86State *tenv = &X86_CPU(target)->env;
+     int64_t qemu_now;
+ 
+-    timer_del(tenv->xen_periodic_timer);
+-
+     qemu_mutex_lock(&tenv->xen_timers_lock);
+ 
++    if (!tenv->xen_periodic_timer) {
++        qemu_mutex_unlock(&tenv->xen_timers_lock);
++        return -ENOENT;
++    }
++
++    timer_del(tenv->xen_periodic_timer);
++
+     qemu_now = qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL);
+     timer_mod_ns(tenv->xen_periodic_timer, qemu_now + period_ns);
+     tenv->xen_periodic_timer_period = period_ns;
+@@ -1081,6 +1108,11 @@ static int vcpuop_stop_periodic_timer(CPUState *target)
+ 
+     qemu_mutex_lock(&tenv->xen_timers_lock);
+ 
++    if (!tenv->xen_periodic_timer) {
++        qemu_mutex_unlock(&tenv->xen_timers_lock);
++        return -ENOENT;
++    }
++
+     timer_del(tenv->xen_periodic_timer);
+     tenv->xen_periodic_timer_period = 0;
+ 
+diff --git a/target/i386/kvm/xen-emu.h b/target/i386/kvm/xen-emu.h
+index fe85e0b1958..467b9f088ae 100644
+--- a/target/i386/kvm/xen-emu.h
++++ b/target/i386/kvm/xen-emu.h
+@@ -25,6 +25,7 @@
+ 
+ int kvm_xen_init(KVMState *s, uint32_t hypercall_msr);
+ int kvm_xen_init_vcpu(CPUState *cs);
++void kvm_xen_destroy_vcpu(CPUState *cs);
+ int kvm_xen_handle_exit(X86CPU *cpu, struct kvm_xen_exit *exit);
+ int kvm_put_xen_state(CPUState *cs);
+ int kvm_get_xen_state(CPUState *cs);
 -- 
 2.47.3
 
