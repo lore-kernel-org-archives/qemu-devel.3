@@ -1,72 +1,72 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73E0F606A31D
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 22:53:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F339606A331
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 22:53:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=O2DBYcXt
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=PNlSzrR+
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeKLG-0001na-ID; Thu, 17 Dec 2026 17:52:54 -0500
+	id 1xeKLt-0004mY-Ss; Thu, 17 Dec 2026 17:53:34 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
- id 1xeJAx-0001qO-AJ
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 16:38:21 -0500
-Received: from mail-pj1-x1032.google.com ([2607:f8b0:4864:20::1032])
+ id 1xeJBP-00024I-1q
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 16:38:55 -0500
+Received: from mail-pj1-x1031.google.com ([2607:f8b0:4864:20::1031])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
- id 1xeJAr-0000tn-AU
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 16:38:08 -0500
-Received: by mail-pj1-x1032.google.com with SMTP id
- 98e67ed59e1d1-3b405d8f1cfso558452a91.3
- for <qemu-devel@nongnu.org>; Thu, 17 Dec 2026 13:38:03 -0800 (PST)
+ id 1xeJBK-0005Eq-Rp
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 16:38:37 -0500
+Received: by mail-pj1-x1031.google.com with SMTP id
+ 98e67ed59e1d1-3b53db3d0a5so591872a91.0
+ for <qemu-devel@nongnu.org>; Thu, 17 Dec 2026 13:38:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797543482; x=1798148282; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797543511; x=1798148311; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=yapDCwWaYL/ifQ/Kzw3oTS0oi9kFrUFgO9QVSEe2wOg=;
- b=O2DBYcXtkLx8TJeqcgfGAiZjBMgSqu8FKR5DCByUXqnCeDO7liUV+kJl9/ypSxcA9T
- 0P2/J4kxIowX1TPMGd1wvFMQaNxZmKnRGb2GEIgYPBBYCvVCgITXtf7xJYe3VgLCoqX8
- ZnSegrj5hV53mKuYvrS4/XhBHVNi50xTylrpuSPT5ZisUUjAd5cEtilXWMfVbJg7poxI
- CC9n43s7ESoNXkrcYe8jA463kEuuS72obuiQ2YFoe1rrgSJc0l51Q2r4J8EDQcsbHQ5M
- XxjZHFV0fiP3nxqzEp5L94tso0JLaKZENmcJ8WJkQriW+6ApjB1hhkCX/sDcpFcS9fum
- UcKg==
+ bh=kH8pQhkREIU74SHtQ57ILotvinGHdRLLkwynIXqi/JI=;
+ b=PNlSzrR+9kEQjcusGmkAZ+sEURfYIyJCuWq0cF6OeyHKInGS6SeY2MatwXZKINGkPQ
+ 9u1shOrasXDOKgOooY3soQBzrTh5OITaMJ15h8UjFWi9tgBfBhedyTLf7qQ+7+5bkaVN
+ TfyRCBA+ppH1815n2WKc85R8f1odnnbHIZZF4xRvM4rt1j5vnNfmTmX9s+E8jNtF5ok9
+ 4Pm62Ns9VC3fKSU4TnIwlQG7pxo3YFYGLoRrHyd7rMLCRCHBOoSKdJGow+D1gH9HoJ9T
+ jyN0tPyRZTHXswm6BcIvifq/Gc+OSit7AEajamgayNjC1V6hi5dOKG4FPfozlRR50e96
+ 70dA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797543482; x=1798148282;
+ d=1e100.net; s=20260707; t=1797543511; x=1798148311;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=yapDCwWaYL/ifQ/Kzw3oTS0oi9kFrUFgO9QVSEe2wOg=;
- b=DckQJr+D7D9JQjVFdZn6t/9jeuClLDmYSR5tk4syp/N6l2GqWiQLGCGHqwcX+Ipw4H
- W5AyS1aIcYT/Jj/Ku7qHg1IkcjMJZUtZ8elUqpIbkHs57K1WBH9Va7EmKGa2LZikm+T0
- 0N2TAQHniZ19rSNnV+/vXB4/p1x19AGyCpG3jE37nAqMSgWw6xSOz56qf9oi9a5rGEYU
- GVeWlp22raBsqawx3HipJ0K8TrEWk4ZxChP9TQ/2PuxRJEbKfN0iZd2Y7ObPdVJoz55R
- k8x7cVxY7MP5qGSuWckFriVXSwkdi9S8t/0o6+0MhJiw7a7Wu1rP8uHBapHTvirBxNTV
- CwVw==
-X-Gm-Message-State: AB4q+uHRLwT4/hQxHO7zdjuOLC3UC//MlQfAlQcjP0FxGXa+p1/kN3xk
- q7wIM6WS0YPdSGmLg/7gM/4Nzb6yuMAkASWGKRTKfhewko85Nv4+kz2hGpQfXUdz5F8=
-X-Gm-Gg: AZFdTZdNtV3hbRbYpwx1Zd32HX5lbL4H8bo/szyTbrdHqpvnGyOzCQ2mGpjrtwLXWHM
- 7kXC8dCnTekaJ2ZHA7tsQkiiX7odwBLWb8wmCoxBls+JCD33sRTfSbmoZ7bZ1qk99fLetlSFcAu
- o4jxIdgcc5zmTyLXa0djcaj0HRtTjNNe+8AhYcWLlpKDnXVyfwV62cg1wTIpOUXpRVO5j3Av+dX
- 3Hp7fhVPRxCix6ZcKvuo7c+KOv+MIew5n14g/plCZ191b9rGOb9Sk+bcFwBLEoq4gE0e+rdzktr
- demxcvdRfUOP0yPyLlpxYDq597YA7fDJpJPvVY2NqAKOKtuuri6gI/nLXPMO1+D3VrhkGCtnrct
- S5bm+fYYFJIWipyBD0nLtDdUiymu5WUcEcKw4Vi+FK6rnX0o5LPMAE8/GeCz5K3hYzom4JZ0p9L
- Rd5mKqes5UhX8kA/2lrarWuXXE/XoLrAbbNeOFNQqGRHciigzGQoG/vr6+o/AaZFUXdqrR5+m/u
- gC7K7G1+x3RMDyZPNX6tBR7lfXDYgtw46SITBxwjoWJDonPalXX/e4foHN+Fl8wes0SWASRTVIK
- 9+j7V52f8vzP/vp8PR21Xu0Sn+FbrRXGbn2I64bJEQJrjYOkWhM1C4RVaVhQKGjF6RJ44wa9T5G
- 9cUv9Gt5KFz7XRMLgGefxDw==
-X-Received: by 2002:a17:90b:1fc8:b0:3b9:6260:318c with SMTP id
- 98e67ed59e1d1-3b9701a1d79mr2498478a91.39.1797543482327; 
- Thu, 17 Dec 2026 13:38:02 -0800 (PST)
+ bh=kH8pQhkREIU74SHtQ57ILotvinGHdRLLkwynIXqi/JI=;
+ b=XWfKp5M03K6zaOW/GLsVuWnKd7rSG1G3q599nMzu4Es6xSrkzZP02jFY3QlGV28V+e
+ /fh7WN5yBpiNmvYZnFRCOH6lUt5LFEFb6nhWkTeqIQC88v5FUCKP7/VPrSudaq+KOook
+ Mr4MbVQx3qbCc4iXSQB4qw7V2D3hHxiPTereVudigeMUWi4kNBMrl0dlkxIZLUmdFkYy
+ u4et7o29ZmRgD5sD87nchhwh6A3DAgheXKuDf7B0Q8kqIpjGYHYJ3wYmEiV8K0Z+1314
+ TfrtILQeeDXNP5mO93ZyzmRKIN/ntylf44SXS8R+i/EXHXaqpzOAAhowsYT/kroBeTas
+ UxGQ==
+X-Gm-Message-State: AB4q+uGVwJRPbfuzuLJoJqtPp0AuIq0sWkJnOkOHAqn6GTnS3IGFKNb2
+ h4R3lavm+7UX4TRHZuYty1mF7F56Wg+/QbWeuiyijnilLgYypaGK8Px0IsVCACavpe4=
+X-Gm-Gg: AZFdTZcafdOK0hY6pM2eep9iO/BID2h/M5gVykw1O0h8e5Wgit5mVSvUkALK/obncbH
+ V87EqHjg6bmTzGFTSDdrDzw2x64q4UtIP+hLg+LylmAAJhd65yMXq+9mnLh+HHdctaiMFn3xhQI
+ ptb4bFGQDc2LYQMxPBaY/dSd9VMfVzdtGr/QwvZIeaUynUAN7V1Ub7Htw9zCJlz8YoODVUdXgVt
+ dNwHqhdlNOi2ahZgnU/waivrU/7qyayMZ/NhY27Hm/jdwWr+8SMXkeyQsthqkziI3nxff/r5vwY
+ F6imMB5+tzuhbQCtXrnSydv6CbA1IEXSvrUAw51FY8JVkjMQWTMbJWTquMzKau2+mQpiTEVFffU
+ jIrncrXevmkOX6KQbF0TSkryvZFKJIxV+WViziOZjZPONRzRA77I5/FFHYyo06RUb1BOd9YhzWZ
+ UdYXcFabK6+FxXUgm0PkxJCN72x9Q86w4NZn7RRdBqIeTnOXYChw5T4xrjIo1K4xSucDJE9cMkR
+ pEft6W8Xt4zAreTQoBmIE/Oa5HZZvw+tEFG0neiyOeKYByyZxBbC4+i5y8smbRkd6HaJLoidyFF
+ UflB2vHP9ZhIB3x5TJLK5EU/o5qAJKmDi3FEw3icRBCOr6JwYRwNbYQb9qka3K/Z76o5bMvQZOq
+ Q
+X-Received: by 2002:a17:90b:2e41:b0:3ab:36c4:b4ff with SMTP id
+ 98e67ed59e1d1-3b970235c68mr2652742a91.24.1797543511072; 
+ Thu, 17 Dec 2026 13:38:31 -0800 (PST)
 Received: from p14s.cg.shawcable.net
  ([2604:3d09:148c:c800:7411:473e:e9cc:6c79])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b98910b424sm609991a91.0.2026.12.17.13.38.01
+ 98e67ed59e1d1-3b98910b424sm609991a91.0.2026.12.17.13.38.28
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 13:38:01 -0800 (PST)
+ Thu, 17 Dec 2026 13:38:30 -0800 (PST)
 From: Mathieu Poirier <mathieu.poirier@linaro.org>
 To: berrange@redhat.com, kchamart@redhat.com,
  pierrick.bouvier@oss.qualcomm.com, peter.maydell@linaro.org,
@@ -76,17 +76,18 @@ To: berrange@redhat.com, kchamart@redhat.com,
 Cc: qemu-devel@nongnu.org,
 	qemu-arm@nongnu.org,
 	kvm@vger.kernel.org
-Subject: [PATCH v8 02/24] target/arm: Add confidential guest support
-Date: Thu, 17 Dec 2026 15:37:35 -0600
-Message-ID: <20261217213757.2945959-3-mathieu.poirier@linaro.org>
+Subject: [PATCH v8 17/24] hw/arm/virt: Reserve one bit of guest physical
+ address for RME
+Date: Thu, 17 Dec 2026 15:37:50 -0600
+Message-ID: <20261217213757.2945959-18-mathieu.poirier@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261217213757.2945959-1-mathieu.poirier@linaro.org>
 References: <20261217213757.2945959-1-mathieu.poirier@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1032;
- envelope-from=mathieu.poirier@linaro.org; helo=mail-pj1-x1032.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1031;
+ envelope-from=mathieu.poirier@linaro.org; helo=mail-pj1-x1031.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -108,119 +109,67 @@ Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Jean-Philippe Brucker <jean-philippe@linaro.org>
 
-Add a new RmeGuest object, inheriting from ConfidentialGuestSupport, to
-support the Arm Realm Management Extension (RME). It is instantiated by
-passing on the command-line:
-
-  -M virt,confidential-guest-support=<id>
-  -object rme-guest,id=<id>
-
-This is only the skeleton. Support will be added in following patches.
+When RME is enabled, the upper GPA bit is used to distinguish protected
+from unprotected addresses. Reserve it when setting up the guest memory
+map.
 
 Signed-off-by: Jean-Philippe Brucker <jean-philippe@linaro.org>
 Signed-off-by: Mathieu Poirier <mathieu.poirier@linaro.org>
 ---
- docs/system/confidential-guest-support.rst |  1 +
- qapi/qom.json                              |  1 +
- target/arm/kvm-rme.c                       | 42 ++++++++++++++++++++++
- target/arm/meson.build                     |  5 ++-
- 4 files changed, 48 insertions(+), 1 deletion(-)
- create mode 100644 target/arm/kvm-rme.c
+ hw/arm/virt.c | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
 
-diff --git a/docs/system/confidential-guest-support.rst b/docs/system/confidential-guest-support.rst
-index 58732d658f95..2d0b5c1b2654 100644
---- a/docs/system/confidential-guest-support.rst
-+++ b/docs/system/confidential-guest-support.rst
-@@ -44,5 +44,6 @@ Currently supported confidential guest mechanisms are:
- * POWER Protected Execution Facility (PEF) (see :ref:`power-papr-protected-execution-facility-pef`)
- * s390x Protected Virtualization (PV) (see :doc:`s390x/protvirt`)
- * AWS Nitro Enclaves (see :doc:`nitro`)
-+* Arm Realm Management Extension (RME)
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index 349257f53f2d..9dd89f39a044 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -4062,14 +4062,24 @@ static int virt_kvm_type(MachineState *ms, const char *type_str)
+     VirtMachineState *vms = VIRT_MACHINE(ms);
+     int vm_type = ms->cgs ? KVM_VM_TYPE_ARM_REALM : KVM_VM_TYPE_ARM_NORMAL;
+     int max_vm_pa_size, requested_pa_size;
++    int rme_reserve_bit = 0;
+     bool fixed_ipa;
  
- Other mechanisms may be supported in future.
-diff --git a/qapi/qom.json b/qapi/qom.json
-index 47fb6306a427..491fa2d98bbe 100644
---- a/qapi/qom.json
-+++ b/qapi/qom.json
-@@ -1304,6 +1304,7 @@
-     { 'name': 'pr-manager-helper',
-       'if': 'CONFIG_LINUX' },
-     'qtest',
-+    'rme-guest',
-     'rng-builtin',
-     'rng-egd',
-     { 'name': 'rng-random',
-diff --git a/target/arm/kvm-rme.c b/target/arm/kvm-rme.c
-new file mode 100644
-index 000000000000..42e1d1e7b859
---- /dev/null
-+++ b/target/arm/kvm-rme.c
-@@ -0,0 +1,42 @@
-+/*
-+ * QEMU Arm RME support
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ *
-+ * Copyright Linaro 2026
-+ */
+-    max_vm_pa_size = kvm_arm_get_max_vm_ipa_size(ms, &fixed_ipa);
++    if (vm_type == KVM_VM_TYPE_ARM_REALM) {
++        /*
++         * With RME, the upper GPA bit differentiates Realm from NS memory.
++         * Reserve the upper bit to ensure that highmem devices will fit.
++         */
++        rme_reserve_bit = 1;
++    }
 +
-+#include "qemu/osdep.h"
-+
-+#include "hw/core/boards.h"
-+#include "hw/core/cpu.h"
-+#include "kvm_arm.h"
-+#include "migration/blocker.h"
-+#include "qapi/error.h"
-+#include "qom/object_interfaces.h"
-+#include "system/confidential-guest-support.h"
-+#include "system/kvm.h"
-+#include "system/runstate.h"
-+
-+#define TYPE_RME_GUEST "rme-guest"
-+OBJECT_DECLARE_SIMPLE_TYPE(RmeGuest, RME_GUEST)
-+
-+struct RmeGuest {
-+    ConfidentialGuestSupport parent_obj;
-+};
-+
-+OBJECT_DEFINE_SIMPLE_TYPE_WITH_INTERFACES(RmeGuest, rme_guest, RME_GUEST,
-+                                          CONFIDENTIAL_GUEST_SUPPORT,
-+                                          { TYPE_USER_CREATABLE }, { })
-+
-+static void rme_guest_class_init(ObjectClass *oc, const void *data)
-+{
-+}
-+
-+static void rme_guest_init(Object *obj)
-+{
-+}
-+
-+static void rme_guest_finalize(Object *obj)
-+{
-+}
-diff --git a/target/arm/meson.build b/target/arm/meson.build
-index 0369f96b4cc6..9d322a7aad28 100644
---- a/target/arm/meson.build
-+++ b/target/arm/meson.build
-@@ -31,7 +31,10 @@ arm_common_user_system_ss.add(when: 'TARGET_AARCH64', if_true: files(
- arm_common_system_ss.add(files(
-   'arm-qmp-cmds.c',
- ))
--arm_system_ss.add(when: 'CONFIG_KVM', if_true: files('hyp_gdbstub.c', 'kvm.c'))
-+arm_system_ss.add(when: 'CONFIG_KVM', if_true: files(
-+  'hyp_gdbstub.c',
-+  'kvm.c',
-+  'kvm-rme.c'))
- arm_system_ss.add(when: 'CONFIG_HVF', if_true: files('hyp_gdbstub.c'))
++    max_vm_pa_size = kvm_arm_get_max_vm_ipa_size(ms, &fixed_ipa) -
++                     rme_reserve_bit;
  
- arm_user_ss.add(files('cpu.c'))
+     /* we freeze the memory map to compute the highest gpa */
+     virt_set_memmap(vms, max_vm_pa_size);
+ 
+-    requested_pa_size = 64 - clz64(vms->highest_gpa);
++    requested_pa_size = 64 - clz64(vms->highest_gpa) + rme_reserve_bit;
+ 
+     /*
+      * KVM requires the IPA size to be at least 32 bits.
+@@ -4078,11 +4088,11 @@ static int virt_kvm_type(MachineState *ms, const char *type_str)
+         requested_pa_size = 32;
+     }
+ 
+-    if (requested_pa_size > max_vm_pa_size) {
++    if (requested_pa_size > max_vm_pa_size + rme_reserve_bit) {
+         error_report("-m and ,maxmem option values "
+                      "require an IPA range (%d bits) larger than "
+                      "the one supported by the host (%d bits)",
+-                     requested_pa_size, max_vm_pa_size);
++                     requested_pa_size, max_vm_pa_size + rme_reserve_bit);
+         return -1;
+     }
+     /*
 -- 
 2.53.0
 
