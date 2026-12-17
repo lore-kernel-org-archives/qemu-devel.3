@@ -1,110 +1,99 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28F2B606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81938606A31D
 	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 22:52:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=g2qZhFXo;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=EBbyB72y
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=GudBDSRz
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeKKc-0005F1-SH; Thu, 17 Dec 2026 17:52:15 -0500
+	id 1xeKKn-0007iW-3c; Thu, 17 Dec 2026 17:52:25 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xeJ2Y-0007f9-8J
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 16:29:43 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xeJ2W-0000Zz-4i
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 16:29:29 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797542965;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=gpo2aKd1bW5hp3n3KBC1q4P/j872hGChOwZB39EjIbQ=;
- b=g2qZhFXoElvuBAAkBOKoXmZDOJ9PkcMUJ4sEUULxcEsoKZjEkkr2jXDjbfP7ECrGV14rQ6
- rbY3+Py7eYGZXi/AeMklUcZbx3eijzH8QTkn7DubBoX3DdgqOhbwGQujAqTWy0SSrOpD/M
- 07Oh5wy90k2OREY/GNtaKFP2Nqnsmzc=
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
- [209.85.222.199]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-657-vXL2IsZjO6-kqvCZTlsUuA-1; Thu, 17 Dec 2026 21:29:22 +0000
-X-MC-Unique: vXL2IsZjO6-kqvCZTlsUuA-1
-X-Mimecast-MFC-AGG-ID: vXL2IsZjO6-kqvCZTlsUuA_1797542962
-Received: by mail-qk1-f199.google.com with SMTP id
- af79cd13be357-944138ed63fso193085785a.3
- for <qemu-devel@nongnu.org>; Thu, 17 Dec 2026 13:29:22 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
+ id 1xeJB7-0001uS-83
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 16:38:31 -0500
+Received: from mail-pj1-x1031.google.com ([2607:f8b0:4864:20::1031])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
+ id 1xeJB1-0001PG-Nd
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 16:38:20 -0500
+Received: by mail-pj1-x1031.google.com with SMTP id
+ 98e67ed59e1d1-3b59eb092f9so869240a91.1
+ for <qemu-devel@nongnu.org>; Thu, 17 Dec 2026 13:38:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1797542962; x=1798147762; darn=nongnu.org;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=gpo2aKd1bW5hp3n3KBC1q4P/j872hGChOwZB39EjIbQ=;
- b=EBbyB72yDKkNDEi20vvlvWmNzPOEOaxDgJxCLkjLKJa1okgdL6QNg2OpYxTddayhiA
- kYeKROSeCk2ydv7AsseF9N1uWuTYDoOYjj0b18kSYHbX/A1I2Z5Fid8uUyvIG0R56pXX
- NMh+Zdb1QlJUwfPuszpN2jjDvf9o+v7Z+spAxaTF9pTa9wdXcw586RM8Ifu/LE55ypI8
- w9E5PLQJx/jrHji4FX0osZUdyjpR9PV0b6DgAmZ0c0w3NaN/yorop+eSrifyKbELoOfI
- veiAm2h1prhKWKP6GuNqgNQSZE5FrCAC6RWoiKNesjN6/YsTYZmpNvEwIvKgftJMe7AL
- +dTQ==
+ d=linaro.org; s=google; t=1797543486; x=1798148286; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=R6shKTPJO2OMKOtP1Scv42yaR7N4lg4logstoB5OC0Q=;
+ b=GudBDSRzlJjgzWV64tkGyeZqMVk2SFHXaItC0yL0oMe2yMtSDYNsPoUzYVpnlAa1+v
+ xxcfKdIjYIX35/O87f9128971bzGPaoiZrGGQ9OHBADWOzN0IH/BvFqBy14CcImjo66r
+ wuYO4f2t3wb5RFXWS7l4hNpoGge5SsRIzUHnqZqcCxtRkB8CIAVW/3KTWkKww2AcQ8ic
+ O9ZN0TOT+EKmm5PXCsLEOres1Gx/CiPDLF9PRsInxRppqf8Iuomn0C/HMW8RMEhE1KBj
+ 41eYx5enKLq34qdgxkax5Aomb5RPHckDXgPp5D8asJ/MLM0bSR7mdK7kyr71Mw/rM4Dr
+ rHMg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797542962; x=1798147762;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=gpo2aKd1bW5hp3n3KBC1q4P/j872hGChOwZB39EjIbQ=;
- b=znYPJ57ImfyR6rUCVPLVoY+WZQjRN1/mtsDUj4MNItUkrfwsypoAyfW+rbe6JMFleS
- 0FRPsR9g+bduYLG7ZlVKKDe2po+4n+dW28nYl6mpxAW7Bq0esLF6CujV5bqGdgb8GWrw
- 9JQBS8xYcsTFIJbmqIcMrx0qKdgKtVZMCCvkwQ/808xAxIYnSWRBryd9tOqsXGRjmHfv
- enzoOveIZp5Z/Erhg+AzWvTqKFp9y1B7WcfmbeKZPnpGVYPF8WLcD54Q0jiy3lWA46PC
- L1BnLB47Bs60qTu4HqyXlAG6UVYLirfJGSncs7qtbQL5MmSONXK2V7a/Rri/s7BCe4JJ
- ivWw==
-X-Gm-Message-State: AB4q+uHe/FO56yJ7kmGAvwahI60yclgI10ARgfZi4Ss7xZxjUmHKgHjy
- AgTcvNjjHbwScS+DDSkV/nNHQUejzr1O+oVbfIBSboAvIvheGP10CnH8TiLSm3sgIsq8cWNMmJ4
- wZ+wbFKZAdlTm5gIU4a6iTZMACW041l+pUdyLUQ7ABnC3ZABAkXA/xYkT
-X-Gm-Gg: AZFdTZcIxytwTGw6CflM5x0yTV6EpB2gaTxZxACik9LhiLw+/WFQCRoDqtWIsWpatSz
- 26slCAkiWK20w5zW0pcJJVmmo0QMgBBbFk1xauiVS6XcByyWZacGBJqyoLUYTxQmX2pyrjxbLsZ
- 5s6Hc6TGtMjtbAAoeAXABm3g84i7YJfBwnT0ThhRSBzPECqVeq6ORnG0xzt8MQJLpSkHYolGNdF
- Wt6HZaSBuyBP4638UJZkzlwgwsmKOMoG4JxtIihsGgmUIXABSsWZS+s87pensCiB8Cg2qbVncYi
- MxFh13/vJI/4/oOcY6aarb0LDa7mTNnhgL6WR+opUMiDdt1HN5yoHyK8v6TYql1GxJ3AFwd2FMw
- xQVe0m1MeIN6JvjHPKJJ7EOZf+rhBFGVum7mA5WYF2qUr5Xauu+GMS8Y=
-X-Received: by 2002:a05:620a:44cd:b0:949:6530:816b with SMTP id
- af79cd13be357-94f134605b5mr615519285a.61.1797542961978; 
- Thu, 17 Dec 2026 13:29:21 -0800 (PST)
-X-Received: by 2002:a05:620a:44cd:b0:949:6530:816b with SMTP id
- af79cd13be357-94f134605b5mr615513585a.61.1797542961415; 
- Thu, 17 Dec 2026 13:29:21 -0800 (PST)
-Received: from localhost ([142.188.212.246]) by smtp.gmail.com with ESMTPSA id
- af79cd13be357-94d3aa7f91dsm501326785a.2.2026.12.17.13.29.18
+ d=1e100.net; s=20260707; t=1797543486; x=1798148286;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=R6shKTPJO2OMKOtP1Scv42yaR7N4lg4logstoB5OC0Q=;
+ b=hLsu1b+l8l65JL/LzYSg6hAJKTTczlwnAlYs7eFmXk30L8BQql6RLWN2drKC0Hwgik
+ /Nceej3vK9PUFqxOgq7mFQAOXoA4+UeZeA+0e7JwJNRN1UGntLmsELv8SF84dP6+QdRw
+ tLViH6IVQA0mo8ISz0JDuGCle2aQf5IsET6MeKQyOxhFE1vnzEqpePlYkBk9l2yjpGTZ
+ kdIjmKmF2oSrtWVKdJqcaDOheaqWHQWdFYvv8p96eoHXdyeuvkOiyj266mLQ8u+uhP+M
+ DjEbdJU2UGtbq5ZkGrMBp0wDR9K7A8vL1aUtmKdGGensw+Z0sOgcFgddyMy6ZjEC62JR
+ Imhw==
+X-Gm-Message-State: AB4q+uEPWjtycJToLJZG7giIbxF9wMoLFXWYD0UKFhQYbWyRhGn3EMiM
+ +sEThai+oGEKix9ULzIhyZ2MKHOgSfcLYkm7tIZjQsoEEbRRkyA4/NSAtqqCz5dYinI=
+X-Gm-Gg: AZFdTZfKKgujvM27U+c8w7glCFnlYZRBzrxoFlP/Med8spCvm2a3p1hKFCVgmPY1HFa
+ Y54+qnVfy7pB0uxddvmnV6t6DXIoV1NdFf0VyFbW03VKi0Nm3Y62NW4qkrWHVYogNfIng2Ll5t9
+ mhCFatqQKaTw22Ig3DdFLGTppr67LYOzz0B1haZoX67yPDMg9mD9SyjYmk6fpmjiVC6aOnIGAP1
+ kaVC/Mx75w6f1TuSP5YtfAKd0cL2CBKaMraUeyxPfqlPkH3bTCVl7UiCRW29gfNlbvizRgzkcvX
+ 3/2cEECEVZmFquZTvMGgeF4+3eYorRabBOH11n2hfWyWIRRVQbqD1NtIgtc/Fni7SJkwggyIdou
+ wqaUxffsKfgLBbijlvKPsjbShwMaQPO1KIrg1SMRntFw5X8qZZz7eis8O88vcd7L2qHtsTIE3T5
+ PcdnBoipQVXfWpOYEgSDZU4jQE61DTRZpkxPj/R3OiXZIwT75eppRX1Dggzd5j3Lh37qLvIQs/V
+ SXdNJYKrf5GlQfq0/q0rfCczS9b4ZLFipTK28px6yI58tCtjBHGQ/+64wcyxjVyvJownELq2Ko5
+ ohyKu9UpzZ9xHJGdk2QHWywpt2Hsldo0xSkIJtE9wPcGjR0Xk/7GB4hnMC5yIDISXbzlvwUi/jc
+ A
+X-Received: by 2002:a17:90b:3952:b0:3b4:fcba:8c50 with SMTP id
+ 98e67ed59e1d1-3b97013dd72mr1566255a91.23.1797543485603; 
+ Thu, 17 Dec 2026 13:38:05 -0800 (PST)
+Received: from p14s.cg.shawcable.net
+ ([2604:3d09:148c:c800:7411:473e:e9cc:6c79])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b98910b424sm609991a91.0.2026.12.17.13.38.04
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 13:29:18 -0800 (PST)
-Date: Thu, 17 Dec 2026 16:29:17 -0500
-From: Peter Xu <peterx@redhat.com>
-To: "Denis V. Lunev" <den@openvz.org>
-Cc: qemu-devel@nongnu.org, Paolo Bonzini <pbonzini@redhat.com>,
- Philippe Mathieu-Daude <philmd@oss.qualcomm.com>,
- Fabiano Rosas <farosas@suse.de>, "Denis V. Lunev" <den@virtuozzo.com>
-Subject: Re: [PATCH v2 2/6] physmem: pass the FlatView to
- address_space_translate_internal
-Message-ID: <ayRULYfTKXiaYHtY@zhexu-thinkpadt14gen5.rmtcaon.csb>
-References: <20260911142345.3999518-1-den@openvz.org>
- <20261105172244.2804598-3-den@openvz.org>
+ Thu, 17 Dec 2026 13:38:05 -0800 (PST)
+From: Mathieu Poirier <mathieu.poirier@linaro.org>
+To: berrange@redhat.com, kchamart@redhat.com,
+ pierrick.bouvier@oss.qualcomm.com, peter.maydell@linaro.org,
+ mst@redhat.com, cohuck@redhat.com, pbonzini@redhat.com, eblake@redhat.com,
+ armbru@redhat.com, enju.kohei@fujitsu.com, lorenzo.pieralisi@linaro.org,
+ gshan@redhat.com, michael.roth@amd.com
+Cc: qemu-devel@nongnu.org,
+	qemu-arm@nongnu.org,
+	kvm@vger.kernel.org
+Subject: [PATCH v8 04/24] target/arm/kvm: Split kvm_arch_get/put_registers
+Date: Thu, 17 Dec 2026 15:37:37 -0600
+Message-ID: <20261217213757.2945959-5-mathieu.poirier@linaro.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261217213757.2945959-1-mathieu.poirier@linaro.org>
+References: <20261217213757.2945959-1-mathieu.poirier@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261105172244.2804598-3-den@openvz.org>
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=peterx@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -37
-X-Spam_score: -3.8
-X-Spam_bar: ---
-X-Spam_report: (-3.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.98,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1031;
+ envelope-from=mathieu.poirier@linaro.org; helo=mail-pj1-x1031.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -116,32 +105,88 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Nov 05, 2026 at 06:22:40PM +0100, Denis V. Lunev wrote:
-> From: Denis V. Lunev <den@openvz.org>
-> 
-> address_space_translate_internal() takes the dispatch, so every caller
-> resolves the view to its tree first and the tree is the only structure a
-> lookup can go through. Take the view instead and let the lookup reach the
-> tree, so that a view which answers some other way is expressible.
-> 
-> No functional change: every caller already had the view, or an address
-> space to take it from.
-> 
-> CC: Paolo Bonzini <pbonzini@redhat.com>
-> CC: Peter Xu <peterx@redhat.com>
-> CC: Philippe Mathieu-Daude <philmd@oss.qualcomm.com>
-> CC: Fabiano Rosas <farosas@suse.de>
-> Signed-off-by: Denis V. Lunev <den@virtuozzo.com>
+From: Jean-Philippe Brucker <jean-philippe@linaro.org>
 
-Reviewed-by: Peter Xu <peterx@redhat.com>
+For a Realm, KVM is much more restrictive on the registers a VMM can
+initialize.  To prepare for Realm VM initialization, split the get/put
+register functions for a non-secure VM in their own function.
 
+Signed-off-by: Jean-Philippe Brucker <jean-philippe@linaro.org>
+Signed-off-by: Mathieu Poirier <mathieu.poirier@linaro.org>
+---
+ target/arm/kvm.c | 30 ++++++++++++++++++++++++++++--
+ 1 file changed, 28 insertions(+), 2 deletions(-)
+
+diff --git a/target/arm/kvm.c b/target/arm/kvm.c
+index 04dd85ee2776..5f40b665cb7d 100644
+--- a/target/arm/kvm.c
++++ b/target/arm/kvm.c
+@@ -2257,7 +2257,7 @@ static int kvm_arch_put_sve(CPUState *cs, uint32_t vq, bool have_ffr)
+     return 0;
+ }
+ 
+-int kvm_arch_put_registers(CPUState *cs, KvmPutState level, Error **errp)
++static int kvm_arm_put_core_regs(CPUState *cs, Error **errp)
+ {
+     uint64_t val;
+     uint32_t fpr;
+@@ -2360,6 +2360,19 @@ int kvm_arch_put_registers(CPUState *cs, KvmPutState level, Error **errp)
+         return ret;
+     }
+ 
++    return 0;
++}
++
++int kvm_arch_put_registers(CPUState *cs, KvmPutState level, Error **errp)
++{
++    int ret;
++    ARMCPU *cpu = ARM_CPU(cs);
++
++    ret = kvm_arm_put_core_regs(cs, errp);
++    if (ret) {
++        return ret;
++    }
++
+     write_cpustate_to_list(cpu, true);
+ 
+     if (!write_list_to_kvmstate(cpu, level)) {
+@@ -2442,7 +2455,7 @@ static int kvm_arch_get_sve(CPUState *cs, uint32_t vq, bool have_ffr)
+     return 0;
+ }
+ 
+-int kvm_arch_get_registers(CPUState *cs, Error **errp)
++static int kvm_arm_get_core_regs(CPUState *cs, Error **errp)
+ {
+     uint64_t val;
+     unsigned int el;
+@@ -2545,6 +2558,19 @@ int kvm_arch_get_registers(CPUState *cs, Error **errp)
+     }
+     vfp_set_fpcr(env, fpr);
+ 
++    return 0;
++}
++
++int kvm_arch_get_registers(CPUState *cs, Error **errp)
++{
++    int ret;
++    ARMCPU *cpu = ARM_CPU(cs);
++
++    ret = kvm_arm_get_core_regs(cs, errp);
++    if (ret) {
++        return ret;
++    }
++
+     ret = kvm_get_vcpu_events(cpu);
+     if (ret) {
+         return ret;
 -- 
-Peter Xu
+2.53.0
+
 
