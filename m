@@ -1,47 +1,48 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74367606A31D
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 19:06:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4272C606A31D
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 19:06:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=wllVsnT+
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=p5/38JMZ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeGNh-0008Cy-1Z; Thu, 17 Dec 2026 13:39:16 -0500
+	id 1xeGcT-0004jY-M5; Thu, 17 Dec 2026 13:54:30 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeEI3-00066S-7m; Thu, 17 Dec 2026 11:25:23 -0500
+ id 1xeEMG-0007Ep-ME; Thu, 17 Dec 2026 11:29:47 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeEHw-0007J6-Ne; Thu, 17 Dec 2026 11:25:08 -0500
+ id 1xeEM0-0002d8-SR; Thu, 17 Dec 2026 11:29:25 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1797522939; bh=tqZIcad1wL3mtGkkiXbFTt7Az5+utgkIgWvpH7RVN6k=;
+ t=1797522941; bh=ko7gGPdYFebqJZ5JGbPTJCjtx0RR9zi9P/DXPdcXaOw=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=wllVsnT+Wsv+3qayZHyW/1WeNS/PC6K08VyNz2ehBgEERb7hbk2XFOh3DiP0R1Jnb
- /LnYGuxtoNWPAzLa7zpVOZIp7zWsdEkhVtjTcp7F6gpFs5E3b4d0JeTMzJxaM7oRm3
- KK+Fgj5c/p55/KSaP+JcHBUTidvOOO8C7mRAL75MbUSKLeT5MXsBUdmLHUJXJxpkp8
- TGEURbMMRm5hppq1sZF8fk49gxXKRHOXIAqSejtnRb8bV8WcLhCfpNBE3wW9MoFQdv
- b+4BOv5jcJbSaOd4S8OgW3jLh4fSz1R/9GzDMXvOgUNDg55cZmXj2aTWqxTnfE2XR/
- GgSbeS/M38BOA==
+ b=p5/38JMZQu0L/B83yLfIIcxJ2Px9VmUr04eZa7Xg1Nb7G0BHnBTk1ppsh0s8ewoOj
+ DFUj1NBUp9OyYaBg8j5XRmsMGdTNsAzbyAd1G0mZ9drEfMIJIsTljk1KW9eIW4Kt1k
+ 5bieXfaXGFTfRvfRJZU6OXUp3INhKplilVIxXGyjBjaA0yCedH7AxEqEueX3hdmVEV
+ es377XebWf+/ONGaT9VaOcQj/E/linw0MKZYtpNY2ULFtDXZbtzcT+Yw3Xw1zVnRyz
+ vehWutZ2skG2TyctFhbKcINZey8MsxiGtM7vgB0n/pKpyRRarROj3p5i8y0CJoWWXC
+ UXbCq8Rwy3Sxg==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id D46D91F0A27;
- Thu, 17 Dec 2026 18:55:39 +0300 (MSK)
+ by isrv.corpit.ru (Postfix) with ESMTP id BE6E81F0A47;
+ Thu, 17 Dec 2026 18:55:41 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id D149447BD0A;
- Thu, 17 Dec 2026 18:55:39 +0300 (MSK)
+ by tsrv.corpit.ru (Postfix) with ESMTP id BC16D47BD1A;
+ Thu, 17 Dec 2026 18:55:41 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id CA7EDF023A; Thu, 17 Dec 2026 18:55:39 +0300 (MSK)
+ id B4352F025A; Thu, 17 Dec 2026 18:55:41 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org, Peter Maydell <peter.maydell@linaro.org>,
- Kevin Wolf <kwolf@redhat.com>, Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-10.0.17 10/52] block/vhdx-log: Fix loop index type in
- vhdx_log_flush_desc()
-Date: Thu, 17 Dec 2026 18:54:31 +0300
-Message-ID: <20261217155527.2551635-10-mjt@tls.msk.ru>
+Cc: qemu-stable@nongnu.org, David Woodhouse <dwmw@amazon.co.uk>,
+ Hui Peng <benquike@gmail.com>, Paul Durrant <paul@xen.org>,
+ Michael Tokarev <mjt@tls.msk.ru>
+Subject: [Stable-10.0.17 26/52] hw/9pfs/xen-9p-backend: Use validated snapshot
+ for request iovecs
+Date: Thu, 17 Dec 2026 18:54:47 +0300
+Message-ID: <20261217155527.2551635-26-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <qemu-stable-10.0.17-20261217183944@cover.tls.msk.ru>
 References: <qemu-stable-10.0.17-20261217183944@cover.tls.msk.ru>
@@ -75,57 +76,82 @@ X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Peter Maydell <peter.maydell@linaro.org>
+From: David Woodhouse <dwmw@amazon.co.uk>
 
-In vhdx_log_flush_desc(), the when the log descriptor is a zero
-descriptor it has a 64-bit "zero_length" field telling us how many
-bytes of zeroes we should be writing.  However, the 'i' variable we
-use as a loop index when we're actually writing out the zeroes is
-only of "int" type, so we will mishandle the descriptor if it
-specifies a large number of bytes.
+xen_9pfs_out_sg() re-read the consumer index from the shared ring page
+when building the request iovecs, so with an index the validation in
+xen_9pfs_receive() never saw, the iovecs can reach past the end of the
+ring mapping. Reconstruct the index from the out_cons/out_size snapshot
+taken at validation time, and split the iovecs purely against the ring
+size.
 
-Fix the type mismatch; since we're touching it anyway, restrict the
-variable to the minimum necessary scope (the loop).
-
-Note that although this bug could cause us to spin in this loop
-performing disk writes for 2^31 iterations, the image could equally
-well ask us to do that directly, since the file format permits a
-valid log descriptor to specify a very large length.  This is at most
-"guest self-DoS"; management applications should be imposing CPU and
-memory caps when they validate untrusted images.
-
-Cc: qemu-stable@nongnu.org
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4019
-Reported-by: Tristan <https://gitlab.com/TristanInSec>
-Fixes: 0a43a1b5d7c33 ("block: vhdx - log parsing, replay, and flush support")
-Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
-Message-ID: <20261123184324.4085961-1-peter.maydell@linaro.org>
-Reviewed-by: Kevin Wolf <kwolf@redhat.com>
-Signed-off-by: Kevin Wolf <kwolf@redhat.com>
-(cherry picked from commit 37553c2db772747aa3a041ada99b970ff7591399)
+Fixes: CVE-2026-123072
+Fixes: 40a2389207fb ("xen/9pfs: implement in/out_iov_from_pdu and vmarshal/vunmarshal")
+Reported-by: Hui Peng <benquike@gmail.com>
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4523
+Reviewed-by: Paul Durrant <paul@xen.org>
+Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
+(cherry picked from commit 2d52226f8029ec725747ef453895fbfd01c78099)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
-diff --git a/block/vhdx-log.c b/block/vhdx-log.c
-index 5c20468e1e6..6f2996ee3b8 100644
---- a/block/vhdx-log.c
-+++ b/block/vhdx-log.c
-@@ -427,7 +427,6 @@ vhdx_log_flush_desc(BlockDriverState *bs, VHDXLogDescriptor *desc,
-     uint32_t offset = 0;
-     void *buffer = NULL;
-     uint64_t count = 1;
--    int i;
+diff --git a/hw/9pfs/xen-9p-backend.c b/hw/9pfs/xen-9p-backend.c
+index 5dbb74a4d20..bec8d55c4e1 100644
+--- a/hw/9pfs/xen-9p-backend.c
++++ b/hw/9pfs/xen-9p-backend.c
+@@ -105,34 +105,29 @@ static void xen_9pfs_out_sg(Xen9pfsRing *ring,
+                             int *num,
+                             uint32_t idx)
+ {
+-    RING_IDX cons, prod, masked_prod, masked_cons;
+-
+-    cons = ring->intf->out_cons;
+-    prod = ring->intf->out_prod;
+-    xen_rmb();
+-    masked_prod = xen_9pfs_mask(prod, XEN_FLEX_RING_SIZE(ring->ring_order));
+-    masked_cons = xen_9pfs_mask(cons, XEN_FLEX_RING_SIZE(ring->ring_order));
+-
+-    if (masked_cons < masked_prod) {
++    RING_IDX cons, masked_cons;
++    RING_IDX ring_size = XEN_FLEX_RING_SIZE(ring->ring_order);
++
++    /*
++     * Use the consumer index and request size snapshotted when the
++     * request was validated in xen_9pfs_receive(). Do not re-read the
++     * index from the shared page: the guest may have changed it since
++     * validation, and out_size (bounded by the ring size at validation
++     * time) could then reach past the end of the ring mapping.
++     */
++    cons = ring->out_cons - ring->out_size;
++    masked_cons = xen_9pfs_mask(cons, ring_size);
++
++    if (ring->out_size <= ring_size - masked_cons) {
+         out_sg[0].iov_base = ring->ring.out + masked_cons;
+         out_sg[0].iov_len = ring->out_size;
+         *num = 1;
+     } else {
+-        if (ring->out_size >
+-            (XEN_FLEX_RING_SIZE(ring->ring_order) - masked_cons)) {
+-            out_sg[0].iov_base = ring->ring.out + masked_cons;
+-            out_sg[0].iov_len = XEN_FLEX_RING_SIZE(ring->ring_order) -
+-                                masked_cons;
+-            out_sg[1].iov_base = ring->ring.out;
+-            out_sg[1].iov_len = ring->out_size -
+-                                (XEN_FLEX_RING_SIZE(ring->ring_order) -
+-                                 masked_cons);
+-            *num = 2;
+-        } else {
+-            out_sg[0].iov_base = ring->ring.out + masked_cons;
+-            out_sg[0].iov_len = ring->out_size;
+-            *num = 1;
+-        }
++        out_sg[0].iov_base = ring->ring.out + masked_cons;
++        out_sg[0].iov_len = ring_size - masked_cons;
++        out_sg[1].iov_base = ring->ring.out;
++        out_sg[1].iov_len = ring->out_size - (ring_size - masked_cons);
++        *num = 2;
+     }
+ }
  
-     buffer = qemu_blockalign(bs, VHDX_LOG_SECTOR_SIZE);
- 
-@@ -473,7 +472,7 @@ vhdx_log_flush_desc(BlockDriverState *bs, VHDXLogDescriptor *desc,
-     file_offset = desc->file_offset;
- 
-     /* count is only > 1 if we are writing zeroes */
--    for (i = 0; i < count; i++) {
-+    for (uint64_t i = 0; i < count; i++) {
-         ret = bdrv_pwrite_sync(bs->file, file_offset, VHDX_LOG_SECTOR_SIZE,
-                                buffer, 0);
-         if (ret < 0) {
 -- 
 2.47.3
 
