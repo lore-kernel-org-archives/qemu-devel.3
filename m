@@ -1,49 +1,49 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB286606A31D
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 22:19:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7D9D606A323
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 22:19:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=RyyJvKnU
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=hvsgpcAZ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeJm1-0005hQ-Ms; Thu, 17 Dec 2026 17:16:29 -0500
+	id 1xeJJc-0005d1-Pj; Thu, 17 Dec 2026 16:47:16 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeERr-0008Pc-6a; Thu, 17 Dec 2026 11:35:46 -0500
+ id 1xeEQK-00088O-0R; Thu, 17 Dec 2026 11:34:03 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeERb-0003q0-L0; Thu, 17 Dec 2026 11:35:10 -0500
+ id 1xeEQ8-0008Ur-JS; Thu, 17 Dec 2026 11:33:39 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1797522942; bh=UY40aMbhs9/tGEiUWc7cbOGGCZhcblNae8CZ7Ius/Xc=;
+ t=1797522942; bh=PW5N5TSBSEsUpjS/hygUDzJ9j911xzZ3DzEHQ8xfQDM=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=RyyJvKnUXuEKAHVLnQMAaOTDNVr09sdkDUzKMez3I3vzTFGz0/VJcYgajPs4e0K1+
- gjmZZshp1zyYp80KNlFsStSTsJR43nGBhFgyjh5mc8fUxIxbXDZcOOXdcZTjvRj0H4
- 41RFPyC+ykX2Xc+Wtnbg9CmBJzdAnqcMIb63bTd5M4McGhA6MSxf4rn1TkYDxhzaQ5
- mI/WnX5y0j6fOT3SMTFn/n1cZ2HJZ9eviOvSEwijUlK9FbnIzoGgVxz+fdBIGgQts5
- aaVgrLISxweN76N4CRkIsUDU4XGa7JilMj/plrtw+Rt5qW2FBMwA65xEm3vdzhT6bS
- R9KPojh1XtTfQ==
+ b=hvsgpcAZttzVhYP4oe/9/V/sVhguJLeqZFFTvgYWXDYlph+iR0HzGvaes88fWszVL
+ cW1oK90UBw47hoHAus0tLdCavwo1KPKKhl70OkRkUyCDvaOnp0rXr2ftckH0mBrTAQ
+ MsDrXy2tB1nHfz2gKMH3pE5XryCVmw6f1bXOJ8jea4Y7dwrk7AbZ548AZtvMtP5xD5
+ GBKUUmMGLYJKo9V4EOUqVqfnbBipzhAgvwX6LlFpysgvKUtm+t+vQlaio4o6ZuKvrF
+ rNoSiqWT5BMrtvcQSOA492hpVxA3uME3wc8do36/FmAE3WCwmQX8TzG7O1q62oZLRw
+ SpQ1nom8ycI4w==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id 0AD4F1F0A5F;
+ by isrv.corpit.ru (Postfix) with ESMTP id 01D491F0A5B;
  Thu, 17 Dec 2026 18:55:42 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id 0887D47BD29;
- Thu, 17 Dec 2026 18:55:42 +0300 (MSK)
+ by tsrv.corpit.ru (Postfix) with ESMTP id F2C1B47BD25;
+ Thu, 17 Dec 2026 18:55:41 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id DD430F0272; Thu, 17 Dec 2026 18:55:41 +0300 (MSK)
+ id D62B5F026E; Thu, 17 Dec 2026 18:55:41 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org, Shubham Antil <shubham@octane.security>,
- Peter Maydell <peter.maydell@linaro.org>, Thomas Huth <thuth@redhat.com>,
+Cc: qemu-stable@nongnu.org,
+ Manos Pitsidianakis <manos.pitsidianakis@linaro.org>,
  =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-10.0.17 38/52] hw/usb: reject a transfer whose direction
- contradicts its endpoint
-Date: Thu, 17 Dec 2026 18:54:59 +0300
-Message-ID: <20261217155527.2551635-38-mjt@tls.msk.ru>
+Subject: [Stable-10.0.17 36/52] virtio-console: skip NUL terminator in port
+ name
+Date: Thu, 17 Dec 2026 18:54:57 +0300
+Message-ID: <20261217155527.2551635-36-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <qemu-stable-10.0.17-20261217183944@cover.tls.msk.ru>
 References: <qemu-stable-10.0.17-20261217183944@cover.tls.msk.ru>
@@ -70,84 +70,51 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Shubham Antil <shubham@octane.security>
+From: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
 
-A non-control USB endpoint is unidirectional, so the token direction of a
-data transfer must agree with the direction of the endpoint object it is
-delivered to.  Every host controller derives both from the same source and
-so preserves this -- except xHCI, which takes the transfer direction from
-the endpoint *type* (EP_TYPE, hw/usb/hcd-xhci.c:xhci_setup_packet()) but
-selects the endpoint *object* from the EPID *parity* (xhci_epid_to_usbep()),
-and never checks that the two agree.
+VIRTIO 1.4 spec says:
 
-A guest can therefore configure an endpoint context whose EP_TYPE says IN at
-an even (OUT) EPID -- e.g. the usb-uas command pipe -- post an IN Transfer
-TRB and ring the doorbell.  The resulting IN packet is delivered to an OUT
-endpoint handler.  A device model whose handler copies a local buffer to the
-guest as its first action then discloses uninitialized host (QEMU process)
-stack to the guest; with usb-uas this leaks a live image pointer and defeats
-QEMU's ASLR.  hw/usb/dev-uas.c (uas_iu) and hw/usb/dev-mtp.c (container) are
-both reachable this way, and any future device with the same shape would be
-too.
+   VIRTIO_CONSOLE_PORT_NAME (7)
 
-Fix it once in the USB core, where every HCD's transfer converges:
-usb_handle_packet() already has the packet and its endpoint object in hand,
-so reject a non-control transfer whose pid does not match the endpoint
-direction (as usb_ep_get() assigned it).  This closes the class for every
-HCD and every device rather than per-sink.  The check is a no-op for all
-other HCDs, which fetch the endpoint with the very pid they then transfer
-(ehci/uhci/ohci/dwc2/xen-usb), so ep->pid == p->pid always holds there; only
-the xHCI mismatch is rejected, reported as a guest error and stalled rather
-than aborting QEMU.
+      Sent by the device to give a tag to the port. This control command
+      is immediately followed by the UTF-8 name of the port for
+      identification within the guest (without a NUL terminator).
 
-Cc: qemu-stable@nongnu.org
-Reported-by: Octane Security (https://octane.security)
-Fixes: CVE-2026-144984
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4192
-Signed-off-by: Shubham Antil <shubham@octane.security>
-[PMM: Cut an excessively verbose comment down to size]
-Reviewed-by: Peter Maydell <peter.maydell@linaro.org>
-Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
-Reviewed-by: Thomas Huth <thuth@redhat.com>
-Message-ID: <20261204145121.2291106-1-peter.maydell@linaro.org>
+  -  Section 5.3.6.2 Multiport Device Operation
+
+Fixes: 160600fd137a ("virtio-serial-bus: Add a port 'name' property for port discovery in guests")
+Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+Signed-off-by: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
+Message-ID: <20261201-fix-virtio-console-port-name-v2-1-22315d496483@linaro.org>
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
-(cherry picked from commit 1ec51a500b4fb4dc1c9f3678931bc92739b11aa3)
+(cherry picked from commit 427cee693e976100237bf5a520fff59314ab5787)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
-diff --git a/hw/usb/core.c b/hw/usb/core.c
-index 975a601356d..2289e7e4da5 100644
---- a/hw/usb/core.c
-+++ b/hw/usb/core.c
-@@ -438,6 +438,21 @@ void usb_handle_packet(USBDevice *dev, USBPacket *p)
-     usb_packet_check_state(p, USB_PACKET_SETUP);
-     assert(p->ep != NULL);
+diff --git a/hw/char/virtio-serial-bus.c b/hw/char/virtio-serial-bus.c
+index 0c180646c86..092cebffb40 100644
+--- a/hw/char/virtio-serial-bus.c
++++ b/hw/char/virtio-serial-bus.c
+@@ -409,12 +409,11 @@ static void handle_control_message(VirtIOSerial *vser,
+             virtio_stw_p(vdev, &cpkt.event, VIRTIO_CONSOLE_PORT_NAME);
+             virtio_stw_p(vdev, &cpkt.value, 1);
  
-+    /*
-+     * A non-control endpoint is unidirectional, so a data transfer
-+     * must match the direction of the endpoint object it targets. For
-+     * some host controllers this mismatch is impossible, but for xHCI
-+     * in particular it can happen.
-+     */
-+    if (p->ep->nr != 0 && p->ep->pid != p->pid) {
-+        qemu_log_mask(LOG_GUEST_ERROR,
-+                      "usb: %s token delivered to ep #%d which is %s\n",
-+                      p->pid == USB_TOKEN_IN ? "IN" : "OUT", p->ep->nr,
-+                      p->ep->pid == USB_TOKEN_IN ? "IN-only" : "OUT-only");
-+        p->status = USB_RET_STALL;
-+        return;
-+    }
-+
-     /* Submitting a new packet clears halt */
-     if (p->ep->halted) {
-         assert(QTAILQ_EMPTY(&p->ep->queue));
+-            buffer_len = sizeof(cpkt) + strlen(port->name) + 1;
++            buffer_len = sizeof(cpkt) + strlen(port->name);
+             buffer = g_malloc(buffer_len);
+ 
+             memcpy(buffer, &cpkt, sizeof(cpkt));
+             memcpy(buffer + sizeof(cpkt), port->name, strlen(port->name));
+-            buffer[buffer_len - 1] = 0;
+ 
+             send_control_msg(vser, buffer, buffer_len);
+             g_free(buffer);
 -- 
 2.47.3
 
