@@ -1,48 +1,47 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AC47606A329
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 17:48:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C949E606A31D
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 17:50:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=Kwlvbqhy
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=LlGJ6z+Y
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeFLP-0001y2-5p; Thu, 17 Dec 2026 12:33:11 -0500
+	id 1xeFVu-0003vF-5r; Thu, 17 Dec 2026 12:44:00 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeE5J-00034f-Sj; Thu, 17 Dec 2026 11:12:16 -0500
+ id 1xeE9M-0003xe-Od; Thu, 17 Dec 2026 11:16:26 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeE53-0004on-HA; Thu, 17 Dec 2026 11:11:51 -0500
+ id 1xeE98-0007bf-6D; Thu, 17 Dec 2026 11:16:04 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1797522936; bh=wkwQDfL8zqlU+/NWbF5a4Uk4w6PeiaNGS6pfpXVioqo=;
+ t=1797522939; bh=IA848TfQnDvEvy7S9tNwpLXFuRwxUDi3GMlW9YF0gpU=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=Kwlvbqhy76JMaoI+qIqYDqnfJ+VFMXy7Ns33NYYdkUDgWbtcVLycQfsBVshlyApiq
- JfC3M64e79YvEKnHY0TlprxYXV8dwsEicMf/AuEpSNoDlun9/klm2gwKeIIjN58ilm
- kgqrzrVCqIRuaUP5W21Hjki+RLhZsb2XPzKgtmarlRVJZFYrb2NQLucVIMO5ozFP1f
- 2BpqmZZ80yWnUXAn9SDjqn2OcmU7Uw07Q+nbn2mHzmLtgRJkL9x6LYGT4ygPJMEkI9
- B95quoIuheL0sRRfg9kcr3Hip8kmV4p/LLRYScwslsJ6FQDriH6dAndJmZ0mgacpX5
- v45xiOH+SDuuA==
+ b=LlGJ6z+YHAVLEhbstSNu2Ik+tlFZrkIcBvzu7zIkBtSg8AZr+4PWbWSFnyRGwxf7Q
+ 6gQOTb4BkK/O91mjcFFfs0h2EJ0AmOB2WEPTtTzpQzGEkkkf7gQNUmWq3Q2tPz5ZJS
+ cVrYD6LOhvR2PeozWeU0U1z0TK7F/21hqlluK42I0/VRcDTDnnSed7UX1SKSKgmb0B
+ w1kWlnJ+HlhP7bUeJKWPCyG6ZVux+AUbSDSJeMf82lpuOjH/MlD8olRpAB0Hk1NWQq
+ BDhc4Q1gfUzgNBU5hGOE2G6n7C9VeghhFSEMDLoEeRICn5HhZrCFgzSSxWJQqZqMeR
+ 6+MRcAxP2U//Q==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id EEAA41F0A1C;
- Thu, 17 Dec 2026 18:55:36 +0300 (MSK)
+ by isrv.corpit.ru (Postfix) with ESMTP id E17EC1F0A2B;
+ Thu, 17 Dec 2026 18:55:39 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id E797C47BD08;
- Thu, 17 Dec 2026 18:55:36 +0300 (MSK)
+ by tsrv.corpit.ru (Postfix) with ESMTP id DEC4A47BD0C;
+ Thu, 17 Dec 2026 18:55:39 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id D7C19F0236; Thu, 17 Dec 2026 18:55:36 +0300 (MSK)
+ id D144CF023E; Thu, 17 Dec 2026 18:55:39 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org, Peter Maydell <peter.maydell@linaro.org>,
- Eric Blake <eblake@redhat.com>, Kevin Wolf <kwolf@redhat.com>,
- Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-10.0.17 08/52] tests/qemu-iotest: Add test for qcow2 image
- with empty reftable
-Date: Thu, 17 Dec 2026 18:54:29 +0300
-Message-ID: <20261217155527.2551635-8-mjt@tls.msk.ru>
+Cc: qemu-stable@nongnu.org, Julio Faracco <jcfaracco@gmail.com>,
+ Kevin Wolf <kwolf@redhat.com>, Michael Tokarev <mjt@tls.msk.ru>
+Subject: [Stable-10.0.17 12/52] tests/qemu-iotests: cover the dmg LZFSE
+ truncated-decode fix
+Date: Thu, 17 Dec 2026 18:54:33 +0300
+Message-ID: <20261217155527.2551635-12-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <qemu-stable-10.0.17-20261217183944@cover.tls.msk.ru>
 References: <qemu-stable-10.0.17-20261217183944@cover.tls.msk.ru>
@@ -75,101 +74,181 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Peter Maydell <peter.maydell@linaro.org>
+From: Julio Faracco <jcfaracco@gmail.com>
 
-This test creates a qcow2 image, manually zeroes out its entire
-reftable, and then runs 'qemu-img amend -o refcount_bits=64" on it.
-This used to cause qemu-img to crash; now we will report that the
-image can't be opened because it's corrupted.
+Add a regression test for the LZFSE truncated-decode heap disclosure.
+It builds a minimal DMG (koly trailer, plist, BLKX block, LZFSE data
+fork) whose chunk declares two sectors of output while its LZFSE stream
+only decodes to one, and checks that reading the chunk now fails with an
+Input/output error instead of leaking stale heap bytes.
 
-Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
-Message-ID: <20261119140338.2918386-3-peter.maydell@linaro.org>
-Reviewed-by: Eric Blake <eblake@redhat.com>
+A valid single-sector DMG is verified first with qemu-io; if the
+'dmg-lzfse module is missing' error occurs, the test is skipped. Any
+other failure is treated as a regression.
+
+Signed-off-by: Julio Faracco <jcfaracco@gmail.com>
+Message-ID: <20261123-dmg-short-decode-v2-v2-2-e1dee5893891@gmail.com>
+[kwolf: Fixed up pylint errors]
 Reviewed-by: Kevin Wolf <kwolf@redhat.com>
 Signed-off-by: Kevin Wolf <kwolf@redhat.com>
-(cherry picked from commit 3af4d0a0593dce167a1b1c53747a234f11828933)
+(cherry picked from commit c06e442945b8c70b2369d1442fe2f4dc84b20a78)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
-diff --git a/tests/qemu-iotests/315 b/tests/qemu-iotests/315
+diff --git a/tests/qemu-iotests/tests/dmg-lzfse-short b/tests/qemu-iotests/tests/dmg-lzfse-short
 new file mode 100755
-index 00000000000..ff1a22bddd5
+index 00000000000..691f83f04b1
 --- /dev/null
-+++ b/tests/qemu-iotests/315
-@@ -0,0 +1,59 @@
-+#!/usr/bin/env bash
-+# group: rw auto quick
++++ b/tests/qemu-iotests/tests/dmg-lzfse-short
+@@ -0,0 +1,141 @@
++#!/usr/bin/env python3
++# group: rw quick
 +#
-+# Test handling of corrupt qcow2 file with all-zeroes reftable
++# Regression test for the dmg LZFSE short-decode heap disclosure.
 +#
-+# Copyright (c) 2026 Linaro Ltd
++# Copyright (C) 2026 Red Hat, Inc.
 +#
-+# SPDX-License-Identifier: GPL-2.0-or-later
++# This program is free software; you can redistribute it and/or modify
++# it under the terms of the GNU General Public License as published by
++# the Free Software Foundation; either version 2 of the License, or
++# (at your option) any later version.
++#
++# This program is distributed in the hope that it will be useful,
++# but WITHOUT ANY WARRANTY; without even the implied warranty of
++# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++# GNU General Public License for more details.
++#
++# You should have received a copy of the GNU General Public License
++# along with this program.  If not, see <http://www.gnu.org/licenses/>.
++#
++# A crafted DMG can declare a chunk output size larger than its LZFSE
++# stream actually produces.  dmg_uncompress_lzfse_do() used to accept
++# such a short decode and hand the untouched tail of the (unzeroed)
++# uncompressed chunk buffer to the guest -- a heap disclosure.  Reading
++# such a chunk must now fail with an I/O error instead.
 +
-+seq=`basename $0`
-+echo "QA output created by $seq"
++import base64
++import struct
 +
-+status=1        # failure is the default!
++import iotests
 +
-+_cleanup()
-+{
-+    _cleanup_test_img
-+}
-+trap "_cleanup; exit \$status" 0 1 2 3 15
++ULFO = 0x80000007  # LZFSE compressed block type
++SECTOR = 512
 +
-+# get standard environment, filters and checks
-+. ./common.rc
-+. ./common.filter
 +
-+# This tests qcow2-specific low-level functionality
-+_supported_fmt qcow2
-+_supported_proto file
-+_supported_os Linux
-+# We are going to check changing refcount_bits from 16 to 64,
-+# so anything else is not supported
-+_unsupported_imgopts 'refcount_bits=\([^1]\|.\([^6]\|$\)\)'
++def lzfse_uncompressed_stream(payload: bytes) -> bytes:
++    """A valid LZFSE stream: one uncompressed block + end-of-stream marker."""
++    return (b'bvx-' + struct.pack('<I', len(payload))  # uncompressed block
++            + payload
++            + b'bvx$')                                   # end of stream
 +
-+echo
-+echo "=== Testing empty refcount table ==="
-+echo
 +
-+# Create an image, then modify it to zero out the entire reftable.
-+# Check that this corrupted image doesn't cause qemu-img amend to crash.
++def build_dmg(stream: bytes, decl_sectors: int, total_sectors: int) -> bytes:
++    """
++    Build a minimal DMG with a single LZFSE chunk.  The chunk declares
++    decl_sectors sectors of output; when that exceeds what 'stream'
++    decodes to, the decoded output is truncated.
++    """
++    data_fork = stream
 +
-+_make_test_img -o 'refcount_bits=16' 64K
++    # BLKX ("mish") block: 204-byte header followed by one 40-byte entry.
++    mish = bytearray(204)
++    struct.pack_into('>I', mish, 0x00, 0x6d697368)        # 'mish' magic
++    struct.pack_into('>I', mish, 0x04, 1)                 # version
++    struct.pack_into('>Q', mish, 0x08, 0)                 # first sector number
++    struct.pack_into('>Q', mish, 0x10, total_sectors)     # sector count
++    struct.pack_into('>Q', mish, 0x18, 0)                 # data fork offset
 +
-+reftable_ofs=$(peek_file_be "$TEST_IMG" 48 8)
-+reftable_clusters=$(peek_file_be "$TEST_IMG" 56 4)
-+cluster_bits=$(peek_file_be "$TEST_IMG" 20 4)
-+# Cluster size is (1 << cluster_bits). Zero out the data starting
-+# at reftable_ofs for (cluster_size * reftable_clusters) bytes.
-+reftable_size=$(((1 << cluster_bits) * reftable_clusters))
++    entry = bytearray(40)
++    struct.pack_into('>I', entry, 0x00, ULFO)             # entry type
++    struct.pack_into('>Q', entry, 0x08, 0)                # sector number
++    struct.pack_into('>Q', entry, 0x10, decl_sectors)     # sector count
++    struct.pack_into('>Q', entry, 0x18, 0)                # compressed offset
++    struct.pack_into('>Q', entry, 0x20, len(data_fork))   # compressed length
++    mish += entry
 +
-+dd "of=$TEST_IMG" "bs=1" "seek=$reftable_ofs" "count=$reftable_size" if=/dev/zero conv=notrunc >&/dev/null
++    xml = (b'<plist><dict><data>'
++           + base64.b64encode(bytes(mish))
++           + b'</data></dict></plist>')
 +
-+# This should complain that the image is corrupt
-+$QEMU_IMG amend -f qcow2 -o refcount_bits=64 "$TEST_IMG" 2>&1
++    buf = bytearray()
++    buf += data_fork
++    xml_off = len(buf)
++    buf += xml
++    koly_off = len(buf)
 +
-+# success, all done
-+echo
-+echo '*** done'
-+rm -f $seq.full
-+status=0
++    # UDIF trailer ("koly" block), 512 bytes, big-endian.
++    koly = bytearray(512)
++    struct.pack_into('>4s', koly, 0x000, b'koly')         # signature
++    struct.pack_into('>I',  koly, 0x004, 4)               # version
++    struct.pack_into('>I',  koly, 0x008, 512)             # header size
++    struct.pack_into('>Q',  koly, 0x018, 0)               # DataForkOffset
++    struct.pack_into('>Q',  koly, 0x020, len(data_fork))  # DataForkLength
++    struct.pack_into('>Q',  koly, 0x028, 0)               # RsrcForkOffset
++    struct.pack_into('>Q',  koly, 0x030, 0)               # RsrcForkLength
++    struct.pack_into('>Q',  koly, 0x0d8, xml_off)         # XMLOffset
++    struct.pack_into('>Q',  koly, 0x0e0, len(xml))        # XMLLength
++    struct.pack_into('>q',  koly, 0x1ec, total_sectors)   # SectorCount
++    buf += koly
 +
-diff --git a/tests/qemu-iotests/315.out b/tests/qemu-iotests/315.out
++    assert koly_off == len(buf) - 512
++    return bytes(buf)
++
++
++def main() -> None:
++    payload = b'\xab' * SECTOR
++
++    with iotests.FilePath('good.dmg') as good_path, \
++         iotests.FilePath('evil.dmg') as evil_path:
++
++        # A well-formed single-sector chunk must be readable.  Skip only
++        # when QEMU was built without the LZFSE module; treat any other
++        # failure as a real regression.
++        good = build_dmg(lzfse_uncompressed_stream(payload),
++                         decl_sectors=1, total_sectors=1)
++        with open(good_path, 'wb') as f:
++            f.write(good)
++
++        res = iotests.qemu_io('-f', 'dmg', '-r', '-c', 'read -P 0xab 0 512',
++                              good_path, check=False)
++        if res.returncode != 0:
++            if 'dmg-lzfse module is missing' in res.stdout:
++                iotests.notrun('LZFSE decompression not available')
++            iotests.log('FAIL: valid LZFSE chunk failed to read')
++            iotests.log(res.stdout)
++            return
++        iotests.log('valid LZFSE chunk reads: ok')
++
++        # Same 512-byte stream, but the chunk claims two sectors (1024 bytes).
++        # The decoded output is truncated and must be rejected with an I/O
++        # error.
++        evil = build_dmg(lzfse_uncompressed_stream(payload),
++                         decl_sectors=2, total_sectors=2)
++        with open(evil_path, 'wb') as f:
++            f.write(evil)
++
++        res = iotests.qemu_io('-f', 'dmg', '-r', '-c', 'read 0 1024',
++                              evil_path, check=False)
++        if res.returncode == 0:
++            iotests.log('FAIL: truncated LZFSE decode was accepted')
++            return
++        if 'Input/output error' not in res.stdout:
++            iotests.log('FAIL: unexpected error reading truncated LZFSE chunk')
++            iotests.log(res.stdout)
++            return
++        iotests.log('truncated LZFSE decode rejected: ok')
++
++
++iotests.script_main(main, supported_fmts=['dmg'],
++                    supported_protocols=['file'],
++                    supported_platforms=['linux'])
+diff --git a/tests/qemu-iotests/tests/dmg-lzfse-short.out b/tests/qemu-iotests/tests/dmg-lzfse-short.out
 new file mode 100644
-index 00000000000..91b718df5ca
+index 00000000000..03014a6d28a
 --- /dev/null
-+++ b/tests/qemu-iotests/315.out
-@@ -0,0 +1,9 @@
-+QA output created by 315
-+
-+=== Testing empty refcount table ===
-+
-+Formatting 'TEST_DIR/t.IMGFMT', fmt=IMGFMT size=65536
-+qcow2: Marking image as corrupt: first refblock is empty; further corruption events will be suppressed
-+qemu-img: Image is corrupt (first refblock is empty)
-+
-+*** done
++++ b/tests/qemu-iotests/tests/dmg-lzfse-short.out
+@@ -0,0 +1,2 @@
++valid LZFSE chunk reads: ok
++truncated LZFSE decode rejected: ok
 -- 
 2.47.3
 
