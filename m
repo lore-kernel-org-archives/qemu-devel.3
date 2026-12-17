@@ -1,80 +1,64 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D83B1606A323
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 20:57:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87003606A32C
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 20:59:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=o1Hv0uYd
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=Iq2+GDdr
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeIWe-00042C-Gk; Thu, 17 Dec 2026 15:56:48 -0500
+	id 1xeIYa-00051k-Rm; Thu, 17 Dec 2026 15:58:49 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <2799485837@qq.com>)
- id 1xeE2T-0000jY-1K; Thu, 17 Dec 2026 11:09:06 -0500
-Received: from xmbgsz5.mail.qq.com ([113.108.92.46])
+ (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
+ id 1xeE3S-0002Un-Te; Thu, 17 Dec 2026 11:10:22 -0500
+Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <2799485837@qq.com>)
- id 1xeE2N-0003Rm-9k; Thu, 17 Dec 2026 11:09:04 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
- t=1797523728; bh=CdGjJ0d44lSRUG9s21Ptj+iqVwiiKNoocOcdMw0UcOE=;
- h=From:To:Cc:Subject:Date;
- b=o1Hv0uYdSdNHOnb0kirrVPHys/4+FPciQPz2IzDcbaUKP5Xp4FWfBopROTRoJMn9Q
- qt97iXDxvwORLk0RPBVu5Q/abwhljJN+nm+T0KBHlecKaJHQg9wVDzCgumaDeuLq7G
- PtRJvfO0wIWR9AL/ieo7YQ2SclNiBITVrZq5kw3w=
-Received: from localhost.localdomain ([240e:325:6ab:c700:97a1:c6cb:d1e3:4d5f])
- by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
- id 8D82844F; Thu, 17 Dec 2026 23:35:24 +0800
-X-QQ-mid: xmsmtpt1797521724tegkl4f83
-Message-ID: <tencent_D3FA530704CE742591D8636AF8B69FA04F0A@qq.com>
-X-QQ-XMAILINFO: NnYhxYSyuBnLeQYJefWyZVIooZP6YbRMO5xCJSZ1/mGyfdKzPzsnu8eFEp3ENC
- JgWpOv9IJS9ixbbO/eemEuMhESY5opFbx9cBhJ0pQIx7e9vZg0/S13gqpcnfVaQA4pyDM8J3JUqR
- cFanqSk0mQYzSijPvqUqsuhCy1kZQlyPKDuVPIJsQ8w9W9Ve+NIOKOhcTc3n+kTKL3ezfu8igQKy
- KjjbDWn/FNw3QbaWetIceAfIZwesyeRijGrfeou8o43BfpM6O3cREzLqR/OsGBFcEjTt0lVPGZAu
- r91/8f67rH0pLwdRhgNUvKvEPHGl9YH03nb0pbbI5GUnaCo4zPBqtVQ5C6ilZ1ISpQo/LVNHEWZx
- 6KaWK9TRyibFMx5gK/kHeZVdLKwVAKPxD8Tt2NLErxW0zfyCYG5KNwC8eZfR69jRGGhaIelP2Mzw
- U28eIkA57fX8H/P3et+u9R3ETDpqxYoEjdTPao+NmBfbENn/oO3/8GdhngjPqcEQyuDhWF4GbvtW
- LJo/f5QlEi5ECTIRt7ahvmJ2iPb+ipzbFMt3eN2vD+FNdO0KUYpFqnXZT6cs2I/ZGPF5Af99AK5r
- hH9GO1PrqWvV10yPsM8lBEa42bC8oc0F5a5zKPfCiYYIgucUKcPlIO1iWc03bwORlAEVKz6l/OVb
- RxdG9yppvHKTHPdtGMpdtvsa6ErFGlMXHTCSNwJnEvOVI2uCdkG5vWNTddwfFhuVVlF+vAtH+siy
- 9ZGPx5p+e7Ruphk03Ixr5bUjPygS+6tnmgB6RdbbXbpbS7ILtRD6KOKiWQjreK7HaNtrBkJlOOoQ
- JpyC5c+FcV4rcWcTsmKngg1s/qXbhJYuUmns6R/FBtH4+zDGUEz19org6d6pFZdXsuCt88GefuAd
- SRF0y70qUnE24pgEL1d2ihN2nCUQe3A07LnFL1j0YlytS+0gl/RrlJ3zZc4Qu9dRAZgghRcmA5xn
- bBDcouWgHa3Fq164e/7F5h8Hlnm77Rm4e7inkc00xLGvqWe8H4fDlflcwrBWLv0TAiySfevdFgAC
- FiQ7GFEAgjKB3qMBHnKIW/iQTFhdiGCC8La63EjRDc37f+8BQcFmbvu9FJQ6g3/gxT5+TXWKwt76
- inYXiJnu424sRpD6ooyEIeaHUX2H8Kt4QdfdXGmqPaw2gFxLebG630Eh+aWtRGVWSAC4OeTP4TOQ
- OyD28=
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
-From: Chunyao Li <2799485837@qq.com>
+ (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
+ id 1xeE36-0002rW-3R; Thu, 17 Dec 2026 11:09:59 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
+ t=1797522941; bh=z8fAvROLUPlDopCYI/PBnIm7KJ2kxpZDDPaj8PBOK5M=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References;
+ b=Iq2+GDdrNg50wLhL+VD1K0I5SO9YYTltNcE12T1cAV6WY7UvfHNMOJR8BK+K1+Q3w
+ xAhFG4DsEgaa8RK50L9IAykwN6/XFWHZ/G6vt4VSUyAIs9nDNCsiacDsEY0tMb58tF
+ kdIR+JQQyeOSluB7U/6M60t52hvvtLLopjx3sL/OISs2idkvuSiu9jgD/fUtImcCtg
+ MHjmdt44stPKVRAN5XMECf3/mHMl5G1/lCUyCvaF1Kam2MuwkZ5NXbbdRtHC0Nce0i
+ k7g5BM8pAIrJ1VGO84eIwCWhcbZ8PntPOSiWKBK9LsqvqQo7467g/4IOnPf66Yonbq
+ ylFTteK7C3u8Q==
+Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
+ by isrv.corpit.ru (Postfix) with ESMTP id E88441F0A57;
+ Thu, 17 Dec 2026 18:55:41 +0300 (MSK)
+Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
+ by tsrv.corpit.ru (Postfix) with ESMTP id E63D447BD22;
+ Thu, 17 Dec 2026 18:55:41 +0300 (MSK)
+Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
+ id CF090F026A; Thu, 17 Dec 2026 18:55:41 +0300 (MSK)
+From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
-Cc: qemu-riscv@nongnu.org, palmer@dabbelt.com, alistair.francis@wdc.com,
+Cc: qemu-stable@nongnu.org,
  Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- Weiwei Li <liwei1518@gmail.com>,
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
- LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
- Chao Liu <chao.liu@processmission.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Fabiano Rosas <farosas@suse.de>,
- Laurent Vivier <lvivier@redhat.com>
-Subject: [PATCH 0/4] hw/riscv: Add support for the SpacemiT MusePi Pro board
-Date: Thu, 17 Dec 2026 23:35:16 +0800
-X-OQ-MSGID: <20261217153520.3034154-1-2799485837@qq.com>
-X-Mailer: git-send-email 2.34.1
+ Mohamed Mediouni <mohamed.mediouni@linaro.org>,
+ Michael Tokarev <mjt@tls.msk.ru>
+Subject: [Stable-10.0.17 34/52] meson.build: windows-arm64 build fix,
+ use _setjmpex instead of (removed) __mingw_setjmp
+Date: Thu, 17 Dec 2026 18:54:55 +0300
+Message-ID: <20261217155527.2551635-34-mjt@tls.msk.ru>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <qemu-stable-10.0.17-20261217183944@cover.tls.msk.ru>
+References: <qemu-stable-10.0.17-20261217183944@cover.tls.msk.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=113.108.92.46; envelope-from=2799485837@qq.com;
- helo=xmbgsz5.mail.qq.com
-X-Spam_score_int: -17
-X-Spam_score: -1.8
-X-Spam_bar: -
-X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+Received-SPF: pass client-ip=212.248.84.144; envelope-from=mjt@tls.msk.ru;
+ helo=isrv.corpit.ru
+X-Spam_score_int: -19
+X-Spam_score: -2.0
+X-Spam_bar: --
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Thu, 17 Dec 2026 15:28:54 -0500
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -85,81 +69,94 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi all,
+From: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
 
-While working on the MusePi Pro, I noticed that rising hardware
-costs have made development boards increasingly expensive. Many
-small fixes and experimental projects, such as bringing up Zephyr,
-could benefit from an emulated platform without requiring access
-to physical hardware.
+mingw-w64 removed __mingw_setjmp for aarch64, as its usage was
+replaced by _setjmpex, which has the same functionality:
+https://github.com/mingw-w64/mingw-w64/commit/326b51ef75c4dde099edb063a573b7d114a93af1
 
-I initially developed the MusePi Pro machine in a downstream QEMU
-repository and would now like to contribute it upstream.
+This change reached MSYS2 with toolchain update a few days ago,
+mingw-w64-clang-aarch64-crt14.0.0.r757.g7dceb7d77, and configure now
+fails on windows-arm64:
 
-This series adds support for the MusePi Pro board based on the
-SpacemiT K1 SoC. It models eight generic RV64 harts arranged in
-two clusters of four, along with the memory layout, PLIC, ACLINT
-and UART0.
+  ld.lld: error: undefined symbol: __mingw_setjmp
+  ../meson.build:3226:4: ERROR: Problem encountered: mingw must provide
+  setjmp/longjmp for windows-arm64
 
-The machine can boot Linux with a suitably configured OpenSBI
-firmware and bring all eight CPUs online.
+_setjmpex is provided by the Windows CRT, so this works with
+both older and newer mingw-w64 versions.
 
-The initial goal is to boot Linux, so the machine uses the
-generic RV64 CPU model. X60-specific ISA extensions and the
-remaining SoC peripherals are not yet implemented.
+Reviewed-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/5052
+Link: https://lore.kernel.org/qemu-devel/20261130221153.1182504-1-pierrick.bouvier@oss.qualcomm.com
+Signed-off-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+(cherry picked from commit 36dcd51bbd87168879a29620e8bbefe678d82c12)
+Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
-Booting currently requires an external device tree tailored
-to the QEMU machine.
-
-Testing:
-- Built riscv64-softmmu with --enable-werror after each patch.
-- All six qtests passed.
-- Booted Linux 7.3.7 with OpenSBI and all eight CPUs online.
-- Verified interactive shell access over the serial console
-  by running uname -a.
-
-I plan to extend support for K1 peripherals, starting with
-SDHCI and eMMC. I am also willing to maintain the MusePi Pro
-machine in the long term.
-
-Thanks,
-Chunyao Li
-
-Chunyao Li (4):
-  docs/system/riscv: Document the SpacemiT MusePi Pro board
-  hw/riscv: Add the SpacemiT MusePi Pro machine
-  tests/qtest: Add tests for the SpacemiT K1 machine
-  tests/functional: Test Linux boot on MusePi Pro
-
- MAINTAINERS                                  |  10 +
- docs/system/riscv/spacemit-k1.rst            |  84 +++
- docs/system/target-riscv.rst                 |   1 +
- hw/riscv/Kconfig                             |  10 +
- hw/riscv/meson.build                         |   1 +
- hw/riscv/spacemit-k1.c                       | 643 +++++++++++++++++++
- include/hw/riscv/spacemit-k1.h               |  52 ++
- tests/functional/riscv64/meson.build         |   2 +
- tests/functional/riscv64/test_spacemit_k1.py |  58 ++
- tests/qtest/meson.build                      |   3 +
- tests/qtest/spacemit-k1-test.c               | 462 +++++++++++++
- 11 files changed, 1326 insertions(+)
- create mode 100644 docs/system/riscv/spacemit-k1.rst
- create mode 100644 hw/riscv/spacemit-k1.c
- create mode 100644 include/hw/riscv/spacemit-k1.h
- create mode 100644 tests/functional/riscv64/test_spacemit_k1.py
- create mode 100644 tests/qtest/spacemit-k1-test.c
-
-
-base-commit: 6138b8cfc6ac981daf750add0df09f933259186b
+diff --git a/include/system/os-win32.h b/include/system/os-win32.h
+index bc623061d82..d0d406c119b 100644
+--- a/include/system/os-win32.h
++++ b/include/system/os-win32.h
+@@ -56,19 +56,21 @@ extern "C" {
+ /*
+  * On windows-arm64, setjmp is available in only one variant, and longjmp always
+  * does stack unwinding. This crash with generated code.
+- * Thus, we use another implementation of setjmp (not windows one), coming from
++ * Thus, we use another implementation of longjmp (not windows one), coming from
+  * mingw, which never performs stack unwinding.
++ *
++ * mingw used to provide __mingw_setjmp, but it was removed in favor of
++ * _setjmpex(env, NULL):
++ * https://github.com/mingw-w64/mingw-w64/commit/326b51ef75c4dde099edb063a573b7d114a93af1
+  */
+ #undef setjmp
+ #undef longjmp
+ /*
+- * These functions are not declared in setjmp.h because __aarch64__ defines
+- * setjmp to _setjmpex instead. However, they are still defined in libmingwex.a,
+- * which gets linked automatically.
++ * __mingw_longjmp is not always declared in setjmp.h, but it is defined in
++ * libmingwex.a, which gets linked automatically.
+  */
+-int __mingw_setjmp(jmp_buf);
+ void __attribute__((noreturn)) __mingw_longjmp(jmp_buf, int);
+-#define setjmp(env) __mingw_setjmp(env)
++#define setjmp(env) _setjmpex(env, NULL)
+ #define longjmp(env, val) __mingw_longjmp(env, val)
+ #elif defined(_WIN64)
+ /*
+diff --git a/meson.build b/meson.build
+index 9cadd636f74..977e00b447d 100644
+--- a/meson.build
++++ b/meson.build
+@@ -3182,15 +3182,15 @@ endif
+ if host_os == 'windows'
+   mingw_has_setjmp_longjmp = cc.links('''
+     #include <setjmp.h>
++    #include <stddef.h>
+     int main(void) {
+       /*
+-       * These functions are not available in setjmp header, but may be
++       * __mingw_longjmp is not always declared in setjmp header, but may be
+        * available at link time, from libmingwex.a.
+        */
+-      extern int __mingw_setjmp(jmp_buf);
+       extern void __attribute__((noreturn)) __mingw_longjmp(jmp_buf, int);
+       jmp_buf env;
+-      __mingw_setjmp(env);
++      _setjmpex(env, NULL);
+       __mingw_longjmp(env, 0);
+     }
+   ''', name: 'mingw setjmp and longjmp')
 -- 
-2.34.1
+2.47.3
 
 
