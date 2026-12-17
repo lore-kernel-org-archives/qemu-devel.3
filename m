@@ -1,73 +1,62 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C416606A33C
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 16:56:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68CC0606A31D
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 16:57:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Nu817Ptu
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=OGC8DL9P
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeE5c-0002vL-Ec; Thu, 17 Dec 2026 11:12:32 -0500
+	id 1xeE8G-0003ZW-Kw; Thu, 17 Dec 2026 11:15:19 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xeE0g-0006lz-9d
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 11:07:31 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
+ id 1xeE0v-0006mu-JT; Thu, 17 Dec 2026 11:07:33 -0500
+Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xeE0e-00089w-0A
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 11:07:13 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797523630;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=ec2ILM0ezWyEcw19v07c7f/bWZRf41YDlqYQV9J4fnQ=;
- b=Nu817PtuPzjd+6GHBYUQTee9pzkobMIx6bQ7F0wJxsv7d7HMcPpy0eDMSQjIkH0pb7tnNc
- 8YtXAaVo+o4KWmpeinZo1OcI8HI++Lhveh98B1QDahH91Q8KVHgQU7RUfNpZebVBidvp6F
- Zj13rXQpJr4xUEdnE57jPIhCEcpaYt4=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-509-yGlPfAghPwewX_Dv6DJhZw-1; Thu,
- 17 Dec 2026 15:23:22 +0000
-X-MC-Unique: yGlPfAghPwewX_Dv6DJhZw-1
-X-Mimecast-MFC-AGG-ID: yGlPfAghPwewX_Dv6DJhZw_1797521001
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 5FD3F1965629; Thu, 17 Dec 2026 15:23:21 +0000 (UTC)
-Received: from circe.redhat.com (unknown [10.44.32.26])
- by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 84BEE180034D; Thu, 17 Dec 2026 15:23:19 +0000 (UTC)
-From: =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@redhat.com>
+ (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
+ id 1xeE0j-0000un-8H; Thu, 17 Dec 2026 11:07:28 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
+ t=1797523012; bh=EmLgTvFk1qgjeoeWwUaxpBZBSCzRq3eQm3gA9SzFxYQ=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References;
+ b=OGC8DL9P3QWvHZR6oOUwS3mfJ8IN6YuqQBPqbPlfwWbPDmIQ/BY0TDTiZmtJ/u3uG
+ 62kIwYOxPo3wJpBdrRVl5sbt+bvginfB/Aya4uBPRwY7C2ruXQkMMVUdfdH/aBMkxl
+ ams+rBtnru51in8gmF3swMblrTAVUgoHB38zSU2HACZayCqqMealefJTzW6f3LlWJz
+ 8qRT+pkg/gErdAcKX4j0+c8ElDqhFzIXnEwXT/YuWpHY4TsMONLtpNO25bCAc4U1D/
+ sWLi66bU72T3uoROiZqsys+MpAJuxcpoSWM47cm6/sohKMdIEpUKKaylRWCLjemyOX
+ fdfAnVYCJbpKw==
+Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
+ by isrv.corpit.ru (Postfix) with ESMTP id 45A601F0A91;
+ Thu, 17 Dec 2026 18:56:52 +0300 (MSK)
+Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
+ by tsrv.corpit.ru (Postfix) with ESMTP id 42C0F47BD43;
+ Thu, 17 Dec 2026 18:56:52 +0300 (MSK)
+Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
+ id 31303F02A0; Thu, 17 Dec 2026 18:56:52 +0300 (MSK)
+From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
-Cc: =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@redhat.com>,
- Mark Cave-Ayland <mark.caveayland@nutanix.com>
-Subject: [PULL 13/15] vfio/pci: Do cleanup in vfio_pci_put_device()
-Date: Thu, 17 Dec 2026 16:22:39 +0100
-Message-ID: <20261217152241.75079-14-clg@redhat.com>
-In-Reply-To: <20261217152241.75079-1-clg@redhat.com>
-References: <20261217152241.75079-1-clg@redhat.com>
+Cc: qemu-stable@nongnu.org, Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>,
+ =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@redhat.com>,
+ Michael Tokarev <mjt@tls.msk.ru>
+Subject: [Stable-11.1.5 08/56] vfio-user: block migration
+Date: Thu, 17 Dec 2026 18:55:02 +0300
+Message-ID: <20261217155557.2570656-8-mjt@tls.msk.ru>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
+References: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=clg@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -3
-X-Spam_score: -0.4
-X-Spam_bar: /
-X-Spam_report: (-0.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.98,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+Received-SPF: pass client-ip=212.248.84.144; envelope-from=mjt@tls.msk.ru;
+ helo=isrv.corpit.ru
+X-Spam_score_int: -19
+X-Spam_score: -2.0
+X-Spam_bar: --
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -79,74 +68,68 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-vfio-user calls vfio_pci_put_device() twice. Let's make it safe to
-avoid double frees. Add a trace too.
+From: Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>
 
-Cc: Mark Cave-Ayland <mark.caveayland@nutanix.com>
-Link: https://lore.kernel.org/qemu-devel/20261214073316.3307800-2-clg@redhat.com
+vfio-user devices lack a migration blocker, so migration can complete
+successfully without transferring device state. The destination VM is
+left with an unconfigured device, for example with its BARs unassigned,
+and -only-migratable does not reject such a device.
+
+Block migration until vfio-user migration support is implemented. Block
+all migration modes because vfio-user does not support CPR either.
+
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5002
+Cc: qemu-stable@nongnu.org
+Signed-off-by: Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>
+Reviewed-by: Cédric Le Goater <clg@redhat.com>
+Link: https://lore.kernel.org/qemu-devel/20261127165922.66105-1-kaynak.oguzhan0@gmail.com
 Signed-off-by: Cédric Le Goater <clg@redhat.com>
----
- hw/vfio/pci.c        | 7 +++++++
- hw/vfio/trace-events | 1 +
- 2 files changed, 8 insertions(+)
+(cherry picked from commit a1fbdb9361f11f2cce2a253f3816a6474af155d2)
+Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
-diff --git a/hw/vfio/pci.c b/hw/vfio/pci.c
-index e23085c09cc9..182d875baa71 100644
---- a/hw/vfio/pci.c
-+++ b/hw/vfio/pci.c
-@@ -427,6 +427,7 @@ static void vfio_bars_finalize(VFIOPCIDevice *vdev)
-     if (vdev->vga) {
-         vfio_vga_quirk_finalize(vdev);
-         g_free(vdev->vga);
-+        vdev->vga = NULL;
+diff --git a/hw/vfio-user/pci.c b/hw/vfio-user/pci.c
+index e7573d4a9f0..14d96a3f80a 100644
+--- a/hw/vfio-user/pci.c
++++ b/hw/vfio-user/pci.c
+@@ -10,6 +10,7 @@
+ #include <sys/ioctl.h>
+ #include "qapi-visit-sockets.h"
+ #include "qemu/error-report.h"
++#include "migration/blocker.h"
+ 
+ #include "hw/core/qdev-properties.h"
+ #include "hw/vfio/pci.h"
+@@ -278,6 +279,13 @@ static void vfio_user_pci_realize(PCIDevice *pdev, Error **errp)
+         return;
      }
- }
- 
-@@ -876,11 +877,16 @@ bool vfio_pci_populate_device(VFIOPCIDevice *vdev, Error **errp)
- 
- void vfio_pci_put_device(VFIOPCIDevice *vdev)
- {
-+    VFIODevice *vbasedev = &vdev->vbasedev;
+     vbasedev->proxy = proxy;
 +
-+    trace_vfio_pci_put_device(vbasedev->name);
-     vfio_display_finalize(vdev);
-     vfio_bars_finalize(vdev);
-     vfio_cpr_pci_unregister_device(vdev);
-     g_free(vdev->emulated_config_bits);
-+    vdev->emulated_config_bits = NULL;
-     g_free(vdev->rom);
-+    vdev->rom = NULL;
-     /*
-      * XXX Leaking igd_opregion is not an oversight, we can't remove the
-      * fw_cfg entry therefore leaking this allocation seems like the safest
-@@ -893,6 +899,7 @@ void vfio_pci_put_device(VFIOPCIDevice *vdev)
++    error_setg(&vbasedev->migration_blocker,
++               "%s: migration is not supported", vbasedev->name);
++    if (migrate_add_blocker(&vbasedev->migration_blocker, errp) < 0) {
++        goto error;
++    }
++
+     vfio_user_set_handler(vbasedev, vfio_user_pci_process_req, vdev);
  
-     vfio_device_free_name(&vdev->vbasedev);
-     g_free(vdev->msix);
-+    vdev->msix = NULL;
+     if (udev->send_queued) {
+@@ -352,6 +360,7 @@ out_teardown:
+     vfio_pci_teardown_msi(vdev);
+     vfio_pci_bars_exit(vdev);
+ error:
++    migrate_del_blocker(&vbasedev->migration_blocker);
+     error_prepend(errp, VFIO_MSG_PREFIX, vdev->vbasedev.name);
+     vfio_pci_put_device(vdev);
  }
- 
- void vfio_pci_config_register_vga(VFIOPCIDevice *vdev)
-diff --git a/hw/vfio/trace-events b/hw/vfio/trace-events
-index 7c6437399ba5..e014aa9b253b 100644
---- a/hw/vfio/trace-events
-+++ b/hw/vfio/trace-events
-@@ -50,6 +50,7 @@ vfio_pci_emulated_device_id(const char *name, uint16_t val) "%s 0x%04x"
- vfio_pci_emulated_sub_vendor_id(const char *name, uint16_t val) "%s 0x%04x"
- vfio_pci_emulated_sub_device_id(const char *name, uint16_t val) "%s 0x%04x"
- vfio_pci_emulated_class_code(const char *name, uint32_t val) "%s 0x%06x"
-+vfio_pci_put_device(const char *name) "(%s)"
- 
- # pci-quirks.c
- vfio_quirk_rom_in_denylist(const char *name, uint16_t vid, uint16_t did) "%s %04x:%04x"
 -- 
-2.56.1
+2.47.3
 
 
