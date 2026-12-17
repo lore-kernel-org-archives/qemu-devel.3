@@ -1,48 +1,48 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37F62606A31D
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 17:16:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D8D3606A331
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 17:17:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=dt1w5E/L
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=UHYsCefQ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeEpO-0004jP-KF; Thu, 17 Dec 2026 12:00:00 -0500
+	id 1xeEhT-0002X7-EC; Thu, 17 Dec 2026 11:51:56 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeE2U-0000jd-DC; Thu, 17 Dec 2026 11:09:06 -0500
+ id 1xeE25-0000PM-R3; Thu, 17 Dec 2026 11:08:46 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeE2R-0001zR-9v; Thu, 17 Dec 2026 11:09:06 -0500
+ id 1xeE23-0001FK-S4; Thu, 17 Dec 2026 11:08:41 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1797523016; bh=n4D6Pvu+SD2BPxaE9MgverZCoY5+I8p9OIXt8hbgt1U=;
+ t=1797523016; bh=lJ94BM9NdOS1Erdls1z6SxyKo+Estrl2TMWvifvha6c=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=dt1w5E/LVS55yrpCUIP/rjd+dreOZ6IzNsM8Fl6c93x6WLGbLI9vWFKtRVjwmX38l
- dfsaavH8g1BHySD25ShGCTg2de9Xb6FDL0THHP3CleKeeA3GbjGNQS5ZjBZrEFQFrr
- 6ROtICdzVll1wue5dTAT9jMf3/cLex8BkfnnaDKoQ6t0SIHl/jWOcV5IFUTSD9+JnK
- mH0bY3S1aXVy1M2jbltZfOHRfNCXAKABMHKy89loBhOCmnYA7IPQu5Kuud650SHPxG
- WMcjvybOPLd0dHtDYOCZuiICNS5EruL1SCZ8Cw9bdBLT4sc2MkCG8j00FmD0qZqBis
- g0cNB75DKL0EA==
+ b=UHYsCefQmS2jVxsnRQSX84zg8GOT3EvW4o5ua5ok+gnbX8uVXTRFx3QXjMmb1qLgV
+ 11cFiXFb4G4MzA1w+OnwLzv9l74izfkr8mdB0UA/bLB1WY1ZtM18mbIvIePpMOHpu1
+ 2Vjm/eG9cxNLz8UPo50MhVCDvMz6PkYaL21aNxxwMcmsdk2KiUoky8CvoEZ7FRQPGX
+ /tHMIExCkzAVVYQh5U9iX/BDkldTQxZeJ3cN2SS3piq4dxqKp0EKrxkQBC5TGIN7OK
+ QVgmRpicJIfeCRG3+W+IVRhG/X4I+om8HATkO7FA0+PzORStTOT8YoyyWhYhRiT1Ab
+ la3CPgH0cNw4g==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id 6F83A1F0ABD;
+ by isrv.corpit.ru (Postfix) with ESMTP id 858E11F0AC5;
  Thu, 17 Dec 2026 18:56:56 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id 6D13247BD59;
+ by tsrv.corpit.ru (Postfix) with ESMTP id 8307647BD5D;
  Thu, 17 Dec 2026 18:56:56 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id 64928F02CC; Thu, 17 Dec 2026 18:56:56 +0300 (MSK)
+ id 71876F02D4; Thu, 17 Dec 2026 18:56:56 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
 Cc: qemu-stable@nongnu.org, David Woodhouse <dwmw@amazon.co.uk>,
- Hui Peng <benquike@gmail.com>, Paul Durrant <paul@xen.org>,
+ Feifan Qian <bea1e@proton.me>, Paul Durrant <paul@xen.org>,
  Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-11.1.5 30/56] hw/9pfs/xen-9p-backend: Validate the request
- header size field
-Date: Thu, 17 Dec 2026 18:55:24 +0300
-Message-ID: <20261217155557.2570656-30-mjt@tls.msk.ru>
+Subject: [Stable-11.1.5 34/56] hw/xen: Bound the rep count of PIO and MMIO
+ ioreqs
+Date: Thu, 17 Dec 2026 18:55:28 +0300
+Message-ID: <20261217155557.2570656-34-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
 References: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
@@ -78,53 +78,65 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: David Woodhouse <dwmw@amazon.co.uk>
 
-A request whose header declares a size smaller than the header itself
-was accepted, submitting a zero-length PDU and advancing nothing, to be
-re-processed on every ring kick. Reject it instead. Set inprogress only
-once a request is accepted, so returning early on a half-arrived or
-malformed request no longer wedges the ring until disconnect.
+cpu_ioreq_pio() and cpu_ioreq_move() iterated req->count times with no
+upper bound, so a count of UINT32_MAX kept the vCPU handler thread
+spinning through four billion iterations. Xen's instruction emulator
+clips a rep batch to at most 4096 repetitions (hvmemul_virtual_to_linear()
+and hvmemul_linear_to_phys() both apply that bound before an ioreq is
+sent), so reject larger counts as malformed, and reject a zero size, as
+the other framing checks here already do.
 
-Fixes: 40a2389207fb ("xen/9pfs: implement in/out_iov_from_pdu and vmarshal/vunmarshal")
-Fixes: CVE-2026-123072: xen-9p-backend ring buffer OOB
-Reported-by: Hui Peng <benquike@gmail.com>
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4523
+Fixes: 9ce94e7c8a99 ("xen: Initialize event channels and io rings")
+Reported-by: Feifan Qian <bea1e@proton.me>
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/3756
 Reviewed-by: Paul Durrant <paul@xen.org>
 Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
-(cherry picked from commit dcc10e504629feba8d7c4c9b00b9122fe343683f)
+(cherry picked from commit bc1237db34720ceafd0c32653d6e732ea288d69a)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
-diff --git a/hw/9pfs/xen-9p-backend.c b/hw/9pfs/xen-9p-backend.c
-index 22b2190b1b6..430de23fadb 100644
---- a/hw/9pfs/xen-9p-backend.c
-+++ b/hw/9pfs/xen-9p-backend.c
-@@ -314,7 +314,6 @@ static int xen_9pfs_receive(Xen9pfsRing *ring)
-     if (queued < sizeof(h)) {
-         return 0;
-     }
--    ring->inprogress = true;
+diff --git a/hw/xen/xen-hvm-common.c b/hw/xen/xen-hvm-common.c
+index 62d88804c43..48ce655448b 100644
+--- a/hw/xen/xen-hvm-common.c
++++ b/hw/xen/xen-hvm-common.c
+@@ -321,10 +321,20 @@ void cpu_ioreq_pio(ioreq_t *req)
+     trace_cpu_ioreq_pio(req, req->dir, req->df, req->data_is_ptr, req->addr,
+                          req->data, req->count, req->size);
  
-     masked_prod = xen_9pfs_mask(prod, XEN_FLEX_RING_SIZE(ring->ring_order));
-     masked_cons = xen_9pfs_mask(cons, XEN_FLEX_RING_SIZE(ring->ring_order));
-@@ -322,9 +321,18 @@ static int xen_9pfs_receive(Xen9pfsRing *ring)
-     xen_9pfs_read_packet((uint8_t *) &h, ring->ring.out, sizeof(h),
-                          masked_prod, &masked_cons,
-                          XEN_FLEX_RING_SIZE(ring->ring_order));
--    if (queued < le32_to_cpu(h.size_le)) {
+-    if (req->size > sizeof(uint32_t)) {
++    if (req->size == 0 || req->size > sizeof(uint32_t)) {
+         hw_error("PIO: bad size (%u)", req->size);
+     }
+ 
 +    /*
-+     * A size smaller than the header itself is malformed; returning
-+     * with inprogress still clear means it is simply ignored until the
-+     * guest fixes up the ring contents. Do not set inprogress before
-+     * the request is accepted, or a half-arrived request would wedge
-+     * the ring forever.
++     * Xen's instruction emulator clips a rep batch to at most 4096
++     * repetitions (hvmemul_virtual_to_linear(), hvmemul_linear_to_phys()),
++     * so the count of a well-formed ioreq is bounded. Don't spin for
++     * 2^32 iterations on a corrupted one.
 +     */
-+    if (le32_to_cpu(h.size_le) < sizeof(h) ||
-+        queued < le32_to_cpu(h.size_le)) {
-         return 0;
-     }
-+    ring->inprogress = true;
++    if (req->data_is_ptr && req->count > 4096) {
++        hw_error("PIO: bad count (%u)", req->count);
++    }
++
+     if (req->dir == IOREQ_READ) {
+         if (!req->data_is_ptr) {
+             req->data = do_inp(req->addr, req->size);
+@@ -361,10 +371,15 @@ static void cpu_ioreq_move(ioreq_t *req)
+     trace_cpu_ioreq_move(req, req->dir, req->df, req->data_is_ptr, req->addr,
+                          req->data, req->count, req->size);
  
-     /* cannot fail, because we only handle one request per ring at a time */
-     pdu = pdu_alloc(&ring->priv->state);
+-    if (req->size > sizeof(req->data)) {
++    if (req->size == 0 || req->size > sizeof(req->data)) {
+         hw_error("MMIO: bad size (%u)", req->size);
+     }
+ 
++    /* As for PIO: Xen clips a rep batch to at most 4096 repetitions. */
++    if (req->count > 4096) {
++        hw_error("MMIO: bad count (%u)", req->count);
++    }
++
+     if (!req->data_is_ptr) {
+         if (req->dir == IOREQ_READ) {
+             for (i = 0; i < req->count; i++) {
 -- 
 2.47.3
 
