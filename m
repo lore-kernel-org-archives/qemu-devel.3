@@ -1,78 +1,74 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85ED8606A31D
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 15:06:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8764C60A260E
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 16:03:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=j5OBBZgA;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=siemens.com header.i=adrian.freihofer@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=Ya7nC0mx
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nongnu.org;
-	 s=lists1p-gnu-org; h=From:To:In-Reply-To:References:MIME-Version:Subject:
-	Date; bh=Kv505FAipbnuw2FNPYdh3OW2VXIRXW3ucF3e+LUPaTw=; b=j5OBBZgAgeedrtWY5rj/
-	/4nuG5LhQf/EfrKCAifiFV/gNfTLnmuqodos9aHsvNkQdxik3j/zhW8JaabyCX1gwEtAnCpScqUn8
-	ogOxaraIBHsqt0TdE+GFdJuo/4YB2GEszmhRjKPkO3cYg/rUC0NmEfdp8Hf98Y9bwgOexVekabjRW
-	VWwoqC7yFWv8biEHGzdqGj6rMwWZMkxNkFh4lStmt72zZ4tSAjzAtzKH//4SxKIDKD9BQdWLODLtx
-	YCqAihw8IinneixeiZXHBMaxBzaVTOCeZm6yricYHaLEWPIFhOjW8a4LS14Dq6rFnhCICUeXao/Ip
-	0yzALd/DBDQJmQ==;
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Bnmebs6S
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeD1E-0005ej-44; Thu, 17 Dec 2026 10:03:44 -0500
+	id 1xeDwI-0004AS-9p; Thu, 17 Dec 2026 11:02:42 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from
- <fm-1329275-20261217145144c305a8cefa0002071c-w3KiFG@rts-flowmailer.siemens.com>)
- id 1xeCzg-0005K5-Bk
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 10:02:15 -0500
-Received: from mta-64-226.siemens.flowmailer.net ([185.136.64.226])
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xeDwD-0004A1-UV
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 11:02:37 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from
- <fm-1329275-20261217145144c305a8cefa0002071c-w3KiFG@rts-flowmailer.siemens.com>)
- id 1xeCzb-0002jn-SR
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 10:02:06 -0500
-Received: by mta-64-226.siemens.flowmailer.net with ESMTPSA id
- 20261217145144c305a8cefa0002071c for <qemu-devel@nongnu.org>;
- Thu, 17 Dec 2026 15:51:44 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
- d=siemens.com; i=adrian.freihofer@siemens.com;
- h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
- bh=Kv505FAipbnuw2FNPYdh3OW2VXIRXW3ucF3e+LUPaTw=;
- b=Ya7nC0mxEnfg/YcfTUvOipGyfDLSByyD3nEDvPZapQeO4bp5aqFc/dLZ6anwd9Xtzdr1t6
- abVQB4WBiMRzbLy4UFxw2RpnNNrTKdkNpP3lCSlxU/QHu/b22efV7xzkb0DYeNlGdZyRTTEj
- HqEyrLTO+zrxpdGyNN6tHxm3H6s1UoJds8b5j76yT8+jG+0F46rR7+M4BZtDG2TN45VxjaFi
- xXsh3l6IMnggBibWQewME+4x4tf9wuzPbgeaS7+prl+g8Wj1eEn6lGZFNSaPygJtv/EIHN9s
- CNZiRoM6WXQT9EFKD6bUy6jaH83z6m3C0GpOvaXZPMKXkJuOWJFu9zsg==;
-Date: Thu, 17 Dec 2026 15:51:44 +0100
-Subject: [PATCH v2 15/16] net/slirp: let hostfwd_remove remove Unix domain
- socket rules
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xeDwB-0005Ah-3R
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 11:02:37 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1797523354;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=NM6b19kXyiv349dZZ/N45xbqTJ4p9PyZYfrwygi+Gjw=;
+ b=Bnmebs6SUG+YB15o+vgVAxf2aPEBJ2Op5ym/jyiXrSaHS+b7QhE1xgmDFn19KqBka/weJx
+ q63A4PLSXJ+WbjGVNH8MWtZpYf+bwWcrrShadYig6srqMaDm7mbNyo084Ps8IOpUq2/FCv
+ xIt/pfx2g3L95Uiv+FfD2mIqvFUoydU=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-663-A-sDGQJTNUSGbcGIqJ8KXQ-1; Thu,
+ 17 Dec 2026 15:23:10 +0000
+X-MC-Unique: A-sDGQJTNUSGbcGIqJ8KXQ-1
+X-Mimecast-MFC-AGG-ID: A-sDGQJTNUSGbcGIqJ8KXQ_1797520989
+Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 4500619560B7; Thu, 17 Dec 2026 15:23:09 +0000 (UTC)
+Received: from circe.redhat.com (unknown [10.44.32.26])
+ by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
+ id 70953180034D; Thu, 17 Dec 2026 15:23:07 +0000 (UTC)
+From: =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@redhat.com>
+To: qemu-devel@nongnu.org
+Cc: =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@redhat.com>,
+ Mark Cave-Ayland <mark.caveayland@nutanix.com>
+Subject: [PULL 08/15] vfio/pci: Rename vfio_opt_rom_in_denylist() to
+ vfio_quirk_rom_in_denylist()
+Date: Thu, 17 Dec 2026 16:22:34 +0100
+Message-ID: <20261217152241.75079-9-clg@redhat.com>
+In-Reply-To: <20261217152241.75079-1-clg@redhat.com>
+References: <20261217152241.75079-1-clg@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-adrianf-netdev-user-hostfwd-v2-15-6351528cfae7@siemens.com>
-References: <20261217-adrianf-netdev-user-hostfwd-v2-0-6351528cfae7@siemens.com>
-In-Reply-To: <20261217-adrianf-netdev-user-hostfwd-v2-0-6351528cfae7@siemens.com>
-To: qemu-devel@nongnu.org
-Cc: Samuel Thibault <samuel.thibault@ens-lyon.org>, 
- Jason Wang <jasowangio@gmail.com>, Eric Blake <eblake@redhat.com>, 
- Markus Armbruster <armbru@redhat.com>, 
- "Dr. David Alan Gilbert" <dave@treblig.org>, 
- Thomas Huth <th.huth+qemu@posteo.eu>, 
- =?utf-8?q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>, 
- =?utf-8?q?Daniel_P=2E_Berrang=C3=A9?= <berrange@redhat.com>, 
- Adrian Freihofer <adrian.freihofer@siemens.com>
-X-Flowmailer-Platform: Siemens
-Feedback-ID: 519:519-1329275:519-21489:flowmailer
-Received-SPF: pass client-ip=185.136.64.226;
- envelope-from=fm-1329275-20261217145144c305a8cefa0002071c-w3KiFG@rts-flowmailer.siemens.com;
- helo=mta-64-226.siemens.flowmailer.net
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_MED=-0.001,
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=clg@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -3
+X-Spam_score: -0.4
+X-Spam_bar: /
+X-Spam_report: (-0.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.98,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -83,127 +79,83 @@ List-Post: <mailto:qemu-devel@nongnu.org>
 List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
-Reply-to:  Adrian Freihofer <adrian.freihofer@siemens.com>
-From:  Adrian Freihofer via qemu development <qemu-devel@nongnu.org>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-hostfwd_add already accepts "unix:hostpath-[guestaddr]:guestport", and
-netdev-user-hostfwd-remove can remove such rules, but hostfwd_remove
-only parses TCP and UDP rules, so a Unix domain socket rule set up from
-the monitor or the command line can not be removed from HMP.
+The function is defined in pci-quirks.c. Rename it to follow the
+vfio_quirk_ naming convention.
 
-Accept "unix:hostpath" in hostfwd_remove, under the same conditions as
-for adding (not on Windows, libslirp >= 4.7). A relative path is
-resolved as when adding; an empty path is reported as an invalid format
-rather than as "not found".
+No functional change.
 
-Drop the TODO this resolves and mention UNIX in the help text.
-
-Signed-off-by: Adrian Freihofer <adrian.freihofer@siemens.com>
+Reviewed-by: Mark Cave-Ayland <mark.caveayland@nutanix.com>
+Link: https://lore.kernel.org/qemu-devel/20261214072545.3299178-9-clg@redhat.com
+Signed-off-by: Cédric Le Goater <clg@redhat.com>
 ---
- hmp-commands.hx |  6 +++---
- net/slirp.c     | 46 ++++++++++++++++++++++++++++++----------------
- 2 files changed, 33 insertions(+), 19 deletions(-)
+ hw/vfio/pci.h        | 2 +-
+ hw/vfio/pci-quirks.c | 2 +-
+ hw/vfio/pci-rom.c    | 4 ++--
+ 3 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/hmp-commands.hx b/hmp-commands.hx
-index f0b8d8914c..a8b43fceee 100644
---- a/hmp-commands.hx
-+++ b/hmp-commands.hx
-@@ -1392,15 +1392,15 @@ ERST
-     {
-         .name       = "hostfwd_remove",
-         .args_type  = "arg1:s,arg2:s?",
--        .params     = "[netdev_id] [tcp|udp]:[hostaddr]:hostport",
--        .help       = "remove host-to-guest TCP or UDP redirection",
-+        .params     = "[netdev_id] [tcp|udp|unix]:[[hostaddr]:hostport|hostpath]",
-+        .help       = "remove host-to-guest TCP, UDP or UNIX redirection",
-         .cmd        = hmp_hostfwd_remove,
-     },
+diff --git a/hw/vfio/pci.h b/hw/vfio/pci.h
+index cb05fa3cbc7a..17e356aef060 100644
+--- a/hw/vfio/pci.h
++++ b/hw/vfio/pci.h
+@@ -252,7 +252,6 @@ void vfio_pci_config_register_vga(VFIOPCIDevice *vdev);
  
- #endif
- SRST
- ``hostfwd_remove``
--  Remove host-to-guest TCP or UDP redirection.
-+  Remove host-to-guest TCP, UDP or UNIX redirection.
- ERST
+ /* ROM */
+ void vfio_pci_size_rom(VFIOPCIDevice *vdev);
+-bool vfio_opt_rom_in_denylist(VFIOPCIDevice *vdev);
  
-     {
-diff --git a/net/slirp.c b/net/slirp.c
-index 28b2708608..d9ad5aabbe 100644
---- a/net/slirp.c
-+++ b/net/slirp.c
-@@ -1270,7 +1270,6 @@ static SlirpState *slirp_lookup(MonitorHMP *hmp, const char *id)
+ /* VGA */
+ uint64_t vfio_vga_read(void *opaque, hwaddr addr, unsigned size);
+@@ -284,6 +283,7 @@ bool vfio_add_virt_caps(VFIOPCIDevice *vdev, Error **errp);
+ void vfio_rom_quirk_setup(VFIOPCIDevice *vdev);
+ void vfio_quirk_reset(VFIOPCIDevice *vdev);
+ VFIOQuirk *vfio_quirk_alloc(int nr_mem);
++bool vfio_quirk_rom_in_denylist(VFIOPCIDevice *vdev);
  
- void hmp_hostfwd_remove(MonitorHMP *hmp, const QDict *qdict)
+ /* IGD */
+ void vfio_probe_igd_bar0_quirk(VFIOPCIDevice *vdev, int nr);
+diff --git a/hw/vfio/pci-quirks.c b/hw/vfio/pci-quirks.c
+index a38a0e7a3aca..da5836edeb21 100644
+--- a/hw/vfio/pci-quirks.c
++++ b/hw/vfio/pci-quirks.c
+@@ -48,7 +48,7 @@ static const struct {
+     { 0x14e4, 0x168e }, /* Broadcom BCM 57810 */
+ };
+ 
+-bool vfio_opt_rom_in_denylist(VFIOPCIDevice *vdev)
++bool vfio_quirk_rom_in_denylist(VFIOPCIDevice *vdev)
  {
--    /* TODO: support removing unix fwd */
-     g_autoptr(SocketAddress) host = g_new0(SocketAddress, 1);
-     NetdevUserHostFwdProtocol protocol;
-     struct in_addr addr;
-@@ -1300,26 +1299,41 @@ void hmp_hostfwd_remove(MonitorHMP *hmp, const QDict *qdict)
+     int i;
  
-     if (!strcmp(buf, "tcp") || buf[0] == '\0') {
-         protocol = NETDEV_USER_HOST_FWD_PROTOCOL_TCP;
-+        host->type = SOCKET_ADDRESS_TYPE_INET;
-     } else if (!strcmp(buf, "udp")) {
-         protocol = NETDEV_USER_HOST_FWD_PROTOCOL_UDP;
-+        host->type = SOCKET_ADDRESS_TYPE_INET;
-+    }
-+#if !defined(WIN32) && SLIRP_CHECK_VERSION(4, 7, 0)
-+    else if (!strcmp(buf, "unix")) {
-+        protocol = NETDEV_USER_HOST_FWD_PROTOCOL_TCP;
-+        host->type = SOCKET_ADDRESS_TYPE_UNIX;
-+    }
-+#endif
-+    else {
-+        goto fail_syntax;
-+    }
-+
-+    if (host->type == SOCKET_ADDRESS_TYPE_UNIX) {
-+        if (p[0] == '\0') {
-+            goto fail_syntax;
-+        }
-+        host->u.q_unix.path = g_strdup(p);
-     } else {
--        goto fail_syntax;
--    }
--    host->type = SOCKET_ADDRESS_TYPE_INET;
-+        if (get_str_sep(buf, sizeof(buf), &p, ':') < 0) {
-+            goto fail_syntax;
-+        }
-+        if (buf[0] != '\0' && !inet_aton(buf, &addr)) {
-+            goto fail_syntax;
-+        }
-+        host->u.inet.host = g_strdup(buf);
+diff --git a/hw/vfio/pci-rom.c b/hw/vfio/pci-rom.c
+index c8c59727bf7e..89b2b67f8325 100644
+--- a/hw/vfio/pci-rom.c
++++ b/hw/vfio/pci-rom.c
+@@ -180,7 +180,7 @@ void vfio_pci_size_rom(VFIOPCIDevice *vdev)
  
--    if (get_str_sep(buf, sizeof(buf), &p, ':') < 0) {
--        goto fail_syntax;
-+        if (qemu_strtoi(p, NULL, 10, &host_port) ||
-+            host_port < 0 || host_port > 65535) {
-+            goto fail_syntax;
-+        }
-+        host->u.inet.port = g_strdup_printf("%d", host_port);
+     if (pdev->romfile || !pdev->rom_bar) {
+         /* Since pci handles romfile, just print a message and return */
+-        if (vfio_opt_rom_in_denylist(vdev) && pdev->romfile) {
++        if (vfio_quirk_rom_in_denylist(vdev) && pdev->romfile) {
+             warn_report("Device at %s is known to cause system instability"
+                         " issues during option rom execution",
+                         vdev->vbasedev.name);
+@@ -208,7 +208,7 @@ void vfio_pci_size_rom(VFIOPCIDevice *vdev)
+         return;
      }
--    if (buf[0] != '\0' && !inet_aton(buf, &addr)) {
--        goto fail_syntax;
--    }
--    host->u.inet.host = g_strdup(buf);
--
--    if (qemu_strtoi(p, NULL, 10, &host_port) ||
--        host_port < 0 || host_port > 65535) {
--        goto fail_syntax;
--    }
--    host->u.inet.port = g_strdup_printf("%d", host_port);
  
-     err = slirp_remove_hostfwd_rule(s, protocol, host, NULL);
- 
-
+-    if (vfio_opt_rom_in_denylist(vdev)) {
++    if (vfio_quirk_rom_in_denylist(vdev)) {
+         if (pdev->rom_bar > 0) {
+             warn_report("Device at %s is known to cause system instability"
+                         " issues during option rom execution",
 -- 
 2.56.1
 
