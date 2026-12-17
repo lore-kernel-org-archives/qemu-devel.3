@@ -1,50 +1,50 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6ACD606A31D
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 21:08:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8DB4606A31D
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 21:10:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=otSEofZd
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=azeqbUfI
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeIdy-0007PJ-9a; Thu, 17 Dec 2026 16:04:15 -0500
+	id 1xeIfU-0000A6-TX; Thu, 17 Dec 2026 16:05:48 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeE8X-0003jU-C6; Thu, 17 Dec 2026 11:15:41 -0500
+ id 1xeE9R-0003zG-Az; Thu, 17 Dec 2026 11:16:28 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeE89-0008AJ-KT; Thu, 17 Dec 2026 11:15:07 -0500
+ id 1xeE9C-0007Jv-DR; Thu, 17 Dec 2026 11:16:06 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1797522939; bh=TP9A4sr8Lr0FYpZQDkHmCxzCLc8pV+C7a2F6bLjsE6U=;
+ t=1797523017; bh=49nvwFNGLeHpokg2B287XP5mY2piOcTWWvYHy3Aq9kU=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=otSEofZdmofrem5oBdiX5mTulu68j8f8fg0dEd684KD1tcqA2ijXd9E/e6/d/4Wjr
- 9HpCih813P+spKv0ujTVLojD61jVZy+ImMWz34aK7pGJBYBybKkRTx1b7AtVtt65nz
- yVT1wDzgxzCBimRIq9bH+gwp5RSms+Ve1xnnNtVCmlJArpbBr6lhogDFJhhlZ2qKb/
- dcc8PJ6EJ4y6ppC9kXZIHi4PkqvTMqyqjACwHulMsDUFDFhbm8HcXEGGMTxdotX3Ch
- SBVD0WrhpzV1JT2yXcDocqCKqXUR5RMQrxneMYJfqRuXOR4Q8VgEbA0/TWwkO+m+Sm
- QVB/mWcsWd2KQ==
+ b=azeqbUfIPY/5UG07OZ6KQj68Yl5Ivvqmein2L8P1LAs7tXmkYFYH0vz4Ejw6A8dxe
+ ngEWysjhnNAeR/ieTntuCpb14m9dBGjeI9woYXQPKavGD1UnUDRhVI1VTQA53scm25
+ G2arOVuBLXyaCu/TGC7sWy/Dr341oQAWTAihRxJlQA8tr0Fo6w035MFAaa71r5Ex8g
+ z2DwzUNUH3RQB0U02AGyA/dZomLRfq8m2ylb8V07x17B887pWyVuFWTWno7pgDwogd
+ HW6LhGHcJ53GJG16OmneZBVRcD/F3mTa6jPRoqK/dZ/jTuok25Y+R6zpdR+oibOxEH
+ UfWrfAfqJC2Zg==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id ED95B1F0A2F;
- Thu, 17 Dec 2026 18:55:39 +0300 (MSK)
+ by isrv.corpit.ru (Postfix) with ESMTP id EC31A1F0AEF;
+ Thu, 17 Dec 2026 18:56:57 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id E8DA547BD0E;
- Thu, 17 Dec 2026 18:55:39 +0300 (MSK)
+ by tsrv.corpit.ru (Postfix) with ESMTP id E950147BD7B;
+ Thu, 17 Dec 2026 18:56:57 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id D819AF0242; Thu, 17 Dec 2026 18:55:39 +0300 (MSK)
+ id E32AFF02FE; Thu, 17 Dec 2026 18:56:57 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org, David Woodhouse <dwmw@amazon.co.uk>,
- Paul Durrant <paul@xen.org>, Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-10.0.17 14/52] i386/xen: Don't resample GSI when per-vCPU
- upcall vector is in use
-Date: Thu, 17 Dec 2026 18:54:35 +0300
-Message-ID: <20261217155527.2551635-14-mjt@tls.msk.ru>
+Cc: qemu-stable@nongnu.org, Matt Turner <mattst88@gmail.com>,
+ Helge Deller <deller@gmx.de>, Michael Tokarev <mjt@tls.msk.ru>
+Subject: [Stable-11.1.5 55/56] tests/tcg/hppa: Test base modification of
+ prefetches
+Date: Thu, 17 Dec 2026 18:55:49 +0300
+Message-ID: <20261217155557.2570656-55-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <qemu-stable-10.0.17-20261217183944@cover.tls.msk.ru>
-References: <qemu-stable-10.0.17-20261217183944@cover.tls.msk.ru>
+In-Reply-To: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
+References: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -74,48 +74,74 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: David Woodhouse <dwmw@amazon.co.uk>
+From: Matt Turner <mattst88@gmail.com>
 
-The callback_via GSI (or PCI INTx) and the per-vCPU upcall vector are
-mutually exclusive delivery mechanisms for Xen event channel upcalls.
-Xen itself will never assert the callback GSI for a vCPU which has a
-per-vCPU upcall vector configured.
+The expected values match a PA8900.
 
-When the interrupt is acked, QEMU's resampling logic reasserts the
-GSI if evtchn_upcall_pending is still set. If the guest has configured
-a per-vCPU upcall vector, events are delivered through that vector and
-the GSI is unexpected; a guest which receives both the vector upcall
-and a spurious GSI interrupt for the same event can crash. This was
-observed in production with Windows guests on a different VMM which
-implements the same resampling logic.
-
-If a per-vCPU upcall vector is configured, don't resample the GSI;
-just deassert it.
-
-Fixes: ddf0fd9ae1fd ("hw/xen: Support HVM_PARAM_CALLBACK_TYPE_GSI callback")
-Reviewed-by: Paul Durrant <paul@xen.org>
-Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
-(cherry picked from commit e875866edf1a22ee7e3417b978fecd0ffd26b04e)
+Signed-off-by: Matt Turner <mattst88@gmail.com>
+Reviewed-by: Helge Deller <deller@gmx.de>
+Signed-off-by: Helge Deller <deller@gmx.de>
+(cherry picked from commit d204ae41d616ca021012f6ac4eef56a11d9f12c0)
+(Mjt: back-port test run from meson back to Makefile)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
-diff --git a/target/i386/kvm/xen-emu.c b/target/i386/kvm/xen-emu.c
-index e81a2458812..883c7d20430 100644
---- a/target/i386/kvm/xen-emu.c
-+++ b/target/i386/kvm/xen-emu.c
-@@ -396,6 +396,13 @@ void kvm_xen_maybe_deassert_callback(CPUState *cs)
-         return;
-     }
+diff --git a/tests/tcg/hppa/Makefile.target b/tests/tcg/hppa/Makefile.target
+index ea5ae2186df..10861a5b4b7 100644
+--- a/tests/tcg/hppa/Makefile.target
++++ b/tests/tcg/hppa/Makefile.target
+@@ -9,6 +9,8 @@ run-signals: signals
+ 	$(call skip-test, $<, "BROKEN awaiting vdso support")
  
-+    if (env->xen_vcpu_callback_vector) {
-+        BQL_LOCK_GUARD();
-+        env->xen_callback_asserted = false;
-+        xen_evtchn_set_callback_level(0);
-+        return;
-+    }
+ VPATH += $(SRC_PATH)/tests/tcg/hppa
++TESTS += refetch
+ TESTS += stby
+ 
++run-prefetch: QEMU_OPTS += -cpu pa-8700
+ stby: CFLAGS += -pthread
+diff --git a/tests/tcg/hppa/prefetch.c b/tests/tcg/hppa/prefetch.c
+new file mode 100644
+index 00000000000..27bed63fe34
+--- /dev/null
++++ b/tests/tcg/hppa/prefetch.c
+@@ -0,0 +1,38 @@
++/*
++ * Test base register modification by PA 2.0 prefetches,
++ * which are loads to %r0.
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
 +
-     /* If the evtchn_upcall_pending flag is cleared, turn the GSI off. */
-     if (!vi->evtchn_upcall_pending) {
-         bql_lock();
++#include <stdio.h>
++
++static int buf[64];
++
++#define TEST(insn, idx, expect)                                         \
++    do {                                                                \
++        unsigned long b = (unsigned long)&buf[32];                      \
++        unsigned long x = (idx);                                        \
++        long d;                                                         \
++        asm volatile(insn : "+r"(b) : "r"(x) : "memory");               \
++        d = b - (unsigned long)&buf[32];                                \
++        if (d != (expect)) {                                            \
++            fprintf(stderr, "%s: base moved by %ld, expected %d\n",     \
++                    insn, d, (expect));                                 \
++            err = 1;                                                    \
++        }                                                               \
++    } while (0)
++
++int main(void)
++{
++    int err = 0;
++
++    TEST("ldws,mb 8(%0),%%r0", 0, 8);
++    TEST("ldws,ma 8(%0),%%r0", 0, 8);
++    TEST("ldwm 64(%0),%%r0", 0, 64);
++    TEST("ldwx,sm %1(%0),%%r0", 3, 12);
++    TEST("ldwx,m %1(%0),%%r0", 3, 3);
++    TEST("ldwm -64(%0),%%r0", 0, -64);
++    TEST("ldw 8(%0),%%r0", 0, 0);
++    return err;
++}
 -- 
 2.47.3
 
