@@ -1,50 +1,48 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA2FA606A323
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 22:51:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31BF3606A31D
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 22:51:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j0KJ3Cse
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+vXqFwQ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeKJD-0007A7-9k; Thu, 17 Dec 2026 17:50:47 -0500
+	id 1xeKJB-0006Xl-4e; Thu, 17 Dec 2026 17:50:45 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xeIh5-0000dl-UD
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 16:07:32 -0500
+ (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xeIgr-0000cc-9I
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 16:07:23 -0500
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xeIgz-0007ke-Jl
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 16:07:19 -0500
+ (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xeIgh-0006Q1-Dx
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 16:06:58 -0500
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 3545445998;
- Thu, 17 Dec 2026 21:07:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81AD81F000D9;
- Thu, 17 Dec 2026 21:07:04 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 980D4442D8;
+ Thu, 17 Dec 2026 21:06:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E28C71F000D9;
+ Thu, 17 Dec 2026 21:06:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797541626;
- bh=zf5ppi2teIHh97kn4uw3WTJifd4Yq00Q4xRpdEtBweI=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=j0KJ3CsehpzzFisQL6U9v/F/hax2ou1Ug0BMYb0SkpXTKVvVD/T6jz+FJ8uqjERZi
- okpuqXLk8MoI5I5HMpD/VDhhbDPMm0E7kwenWyjadTJdpDLzd/WzI8CJ8dolGvhmm9
- 2faXtS3rjhbbWNQx2fF0cmL96GxugTrf1I0XJyTBdzm+aKRmE6SWyFWkKQRx4Ng80q
- 0hxg8gprmakCqCMlES1DjpFxyWljFU2Uw1I+G4vzpFLGZ3G7goG8dwJfOamJ7kBpad
- 0ZM+3whEMLf5wU9v84m0tuVq9laGK06Qm8dTeY+O7WNObs2ua5lCYp/YMiU9hWnaQ1
- sGfG+eIzZwamg==
+ s=k20260515; t=1797541611;
+ bh=/HvKrcpndKAS3f+OGNePdq6P17UmF+IYKvFtjkKpum4=;
+ h=From:To:Cc:Subject:Date;
+ b=Y+vXqFwQ+nGuecBBsWOL9BEGiXH+n/0W3H3h9FrbkntfX2AGbbCotqxL+W62UCrLh
+ tQU50G3FqAt8PkwpHfoko964Ni0btKHJAqSB6JEjFpjzT6zDjKDwAOGdlFeXPjsnkl
+ 72XZnfEznvT7aVyXNeT1p0pLK3/5M8BtG6ymlMxRflxrrKbL2JuODZfdvvYmMco83q
+ /0tGIGfkUk21UUiGMB/k8gHb3df+m39aw091iK6kuzNTF3DH0itSr8ta6dPvq5xL1w
+ +ZY+ImjKb5qoNJSTO16peAYGjij7ZMYq/lhQ99FJNb8EE/e/8SbWnglK+g/fOC3yHb
+ AgK2AKh1l0ZQA==
 From: Helge Deller <deller@kernel.org>
 To: qemu-devel@nongnu.org
 Cc: Keith Monahan <keith@techtravels.org>, Paolo Bonzini <pbonzini@redhat.com>,
  Gerd Hoffmann <kraxel@redhat.com>, Helge Deller <deller@gmx.de>,
  Richard Henderson <richard.henderson@linaro.org>,
  Mr Lalley <mr_lalley@yahoo.com>
-Subject: [PULL 7/7] hw/misc: Harmony sound registers now handled by harmony
- driver
-Date: Thu, 17 Dec 2026 22:06:48 +0100
-Message-ID: <20261217210648.5270-8-deller@kernel.org>
+Subject: [PULL 0/7] Hppa 715 updates patches
+Date: Thu, 17 Dec 2026 22:06:41 +0100
+Message-ID: <20261217210648.5270-1-deller@kernel.org>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261217210648.5270-1-deller@kernel.org>
-References: <20261217210648.5270-1-deller@kernel.org>
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -68,52 +66,71 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-25.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Helge Deller <deller@gmx.de>
 
-No need to handle the LASI AUDIO registers here.
+The following changes since commit 88504569ca0b866453260fbc01f7990bbbf40b47:
 
-Signed-off-by: Helge Deller <deller@gmx.de>
----
- hw/misc/lasi.c | 12 +++---------
- 1 file changed, 3 insertions(+), 9 deletions(-)
+  Update version for v11.2.0 release (2026-12-16 19:23:46 +1100)
 
-diff --git a/hw/misc/lasi.c b/hw/misc/lasi.c
-index 76029804e1..d4ef832af1 100644
---- a/hw/misc/lasi.c
-+++ b/hw/misc/lasi.c
-@@ -86,13 +86,7 @@ static MemTxResult lasi_chip_read_with_attrs(void *opaque, hwaddr addr,
-         val = s->iar;
-         break;
- 
--    case LASI_AUDIO ... LASI_AUDIO + 0xFF:
--        /*
--         * Harmony audio not yet emulated.  DIAG (0x3c) reports a running
--         * sample clock, which HP-UX 9 checks before using the beeper.
--         */
--        val = (addr == LASI_AUDIO + 0x3c);
--        break;
-+    case LASI_AUDIO:    /* handled by harmony audio driver */
-     case LASI_LPT:
-     case LASI_UART:
-     case LASI_LAN:
-@@ -164,8 +158,8 @@ static MemTxResult lasi_chip_write_with_attrs(void *opaque, hwaddr addr,
-     case LASI_LPT:
-         /* XXX: reset parallel port */
-         break;
--    case LASI_AUDIO ... LASI_AUDIO + 0xFF:
--        /* XXX: Harmony audio is not emulated */
-+    case LASI_AUDIO:
-+        /* handled by harmony audio driver */
-         break;
-     case LASI_UART:
-         /* XXX: reset serial port */
+are available in the Git repository at:
+
+  https://github.com/hdeller/qemu-hppa.git tags/hppa-715-updates-pull-request
+
+for you to fetch changes up to 827ec0f4cba50150c54ae6fc9ec5d6e725baddd7:
+
+  hw/misc: Harmony sound registers now handled by harmony driver (2026-12-16 19:45:08 +0100)
+
+----------------------------------------------------------------
+HP-PARISC machine updates
+
+Improve the emulation of the 716/64 machine, by:
+- added Harmony sound emulation to LASI controller on 715 and B160L machines
+- let hard disc show up as SEAGATE ST12400N to ease HP-UX 9.05 installation
+- CPU will show up with 64 MHz instead of 250 MHz clock
+
+Thanks to Keith Monahan who contributed the Harmony sound card emulation and
+idea for the Seagate hard disc, and to Craig Lalley who provided the patches
+and ideas around the CPU clock improvements.
+
+----------------------------------------------------------------
+
+Helge Deller (3):
+  hw/hppa: Use realistic CPU MHz speed per machine
+  hw/hppa: Emulate SEAGATE ST12400N hard disc drive on 715
+  hw/misc: Harmony sound registers now handled by harmony driver
+
+Keith Monahan (3):
+  hw/audio: Add HP Harmony audio (LASI audio function, CS4215/AD1849
+    codec)
+  hw/audio: Wire up the harmony driver in meson and Kconfig
+  hw/hppa: Add harmony sound card to HP 715 and B160L machines
+
+Mr Lalley (1):
+  hw/hppa: Add machine property cpu-mhz for the interval timer rate
+
+ hw/audio/Kconfig           |   3 +
+ hw/audio/harmony.c         | 896 +++++++++++++++++++++++++++++++++++++
+ hw/audio/meson.build       |   1 +
+ hw/audio/trace-events      |  10 +
+ hw/hppa/Kconfig            |   1 +
+ hw/hppa/machine.c          |  90 ++++
+ hw/misc/lasi.c             |  12 +-
+ include/hw/audio/harmony.h |  76 ++++
+ target/hppa/cpu.h          |   2 +
+ target/hppa/op_helper.c    |  10 +-
+ target/hppa/sys_helper.c   |  29 +-
+ 11 files changed, 1109 insertions(+), 21 deletions(-)
+ create mode 100644 hw/audio/harmony.c
+ create mode 100644 include/hw/audio/harmony.h
+
 -- 
 2.54.0
 
