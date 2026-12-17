@@ -1,48 +1,47 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A550C606A31D
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 18:13:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33CA4606A323
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 18:19:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=aO7qX5dz
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=xjgsW5fa
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeFom-0007HG-Ee; Thu, 17 Dec 2026 13:03:23 -0500
+	id 1xeFyQ-0000mr-03; Thu, 17 Dec 2026 13:13:16 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeE2a-00012F-5d; Thu, 17 Dec 2026 11:09:12 -0500
+ id 1xeE6m-0003PS-5n; Thu, 17 Dec 2026 11:13:42 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeE2X-0006eJ-SL; Thu, 17 Dec 2026 11:09:11 -0500
+ id 1xeE6S-0008AI-M1; Thu, 17 Dec 2026 11:13:22 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1797523016; bh=hWixnvEfjaRdBIQxlAzDnAT453BYTEQ5ZJWYm6TcqkM=;
+ t=1797523017; bh=RqC0LW6JDrCOTiGimEn+iI+ZaDpvAeLpdvA1ok8IErQ=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=aO7qX5dzhjyRty/69/j0jbHj0E0Dm4l3pWXcUFkv8kDN5RK/4H06iAC1yPruDxrje
- FR18BrAY50JFop77gDs+xchG5bqwxagxDsGKmjBqf7xUKN8K+uTehODdx0bkn8zZPF
- rdB2xZMI6DtDK0pNOi+dxQ7GgQJFmId2QYPR4ju9NW8kFnE7W8fTmmbYfy81BWGGHH
- I0Lt9FDhUCbLEtnAmAciE+GV/UyUfdPaBuGOfSouMXsrisWCaJ5JT53KkkstMdxz2U
- zmP9ojJWu6IPVz9PCnyoogjc9+g/c0bmXcxVX3LBXJ4K5Kp6uIat/xCJh4d59K2Uns
- Jeoux4POSF9Sw==
+ b=xjgsW5fahtyYEDop+/CYHOylVq60oQWQbYL3Rz3NXi5upreyIeClIjw6mfPNrl+1A
+ 53foW3SPx0xCypgvnVKxNw9GT9/2rxMA3Rq+mny/tRkqeSsMc9E/3Qn6Ot6ZyDFm++
+ Ntfr9BTMYokRacEjPhWko6uSrbAnkzz2GUuLWhYkAZNq730ch7lpJJqybe/WMGc+Aj
+ tHUEW/IVGPDQm92OmShI+qrASgQdCT/AHq6JgoX+8KUKGV0zhp+ln8Pex5c7YoVGwl
+ afsm1JPD3Hph5ILwT9LlbZFqx9rTy/VKezBTpfbcWzYufW+MOsZLmWdMMJnCoEkR4R
+ bTpQQd+VjL9wQ==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id 74CBB1F0ABF;
- Thu, 17 Dec 2026 18:56:56 +0300 (MSK)
+ by isrv.corpit.ru (Postfix) with ESMTP id E33251F0AED;
+ Thu, 17 Dec 2026 18:56:57 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id 7262247BD5A;
- Thu, 17 Dec 2026 18:56:56 +0300 (MSK)
+ by tsrv.corpit.ru (Postfix) with ESMTP id E078C47BD7A;
+ Thu, 17 Dec 2026 18:56:57 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id 67F17F02CE; Thu, 17 Dec 2026 18:56:56 +0300 (MSK)
+ id DC967F02FC; Thu, 17 Dec 2026 18:56:57 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org, David Woodhouse <dwmw@amazon.co.uk>,
- Hui Peng <benquike@gmail.com>, Paul Durrant <paul@xen.org>,
- Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-11.1.5 31/56] hw/9pfs/xen-9p-backend: Validate
- frontend-supplied connect parameters
-Date: Thu, 17 Dec 2026 18:55:25 +0300
-Message-ID: <20261217155557.2570656-31-mjt@tls.msk.ru>
+Cc: qemu-stable@nongnu.org, Matt Turner <mattst88@gmail.com>,
+ Helge Deller <deller@gmx.de>, Michael Tokarev <mjt@tls.msk.ru>
+Subject: [Stable-11.1.5 54/56] target/hppa: Fix base modification of PA 2.0
+ prefetches
+Date: Thu, 17 Dec 2026 18:55:48 +0300
+Message-ID: <20261217155557.2570656-54-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
 References: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
@@ -68,63 +67,53 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: David Woodhouse <dwmw@amazon.co.uk>
+From: Matt Turner <mattst88@gmail.com>
 
-The ring order is read from the guest-shared interface page into a
-signed int, so a large value became negative and bypassed the
-MAX_RING_ORDER check, leading to an undefined shift. Keep it unsigned.
-Treat any negative return from the event channel bind as failure, not
-just -1, and fail the connect if the frontend provides no 'tag' key
-rather than passing NULL into the fsdev layer.
+A PA 2.0 load to %r0 is a prefetch, but its base modification still
+occurs.  trans_nop_addrx adds the unscaled index register to the base,
+which is right only for the unscaled indexed form: ldw,mb 8(%r3),%r0
+left %r3 alone, and ldwx,s,m with an index of 3 added 3 rather than 12.
+Form the offset in trans_nop_addrx as a load does.  Its other users,
+fdc, fic and pdc, have neither a displacement nor a scale, so they are
+unchanged.
 
-Fixes: b37eeb020123 ("xen/9pfs: introduce Xen 9pfs backend")
-Reported-by: Hui Peng <benquike@gmail.com>
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4523
-Reviewed-by: Paul Durrant <paul@xen.org>
-Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
-(cherry picked from commit d9718fd3cfd3466ae96127af12e73faef30fac22)
+Fixes: b5caa17cdaf1 ("target/hppa: Implement pa2.0 data prefetch instructions")
+Cc: qemu-stable@nongnu.org
+Signed-off-by: Matt Turner <mattst88@gmail.com>
+Reviewed-by: Helge Deller <deller@gmx.de>
+Signed-off-by: Helge Deller <deller@gmx.de>
+(cherry picked from commit 7cc373428841a48611321fecd234b9e950b7edd0)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
-diff --git a/hw/9pfs/xen-9p-backend.c b/hw/9pfs/xen-9p-backend.c
-index 430de23fadb..6e26a445a09 100644
---- a/hw/9pfs/xen-9p-backend.c
-+++ b/hw/9pfs/xen-9p-backend.c
-@@ -453,7 +453,7 @@ static int xen_9pfs_connect(struct XenLegacyDevice *xendev)
-     xen_9pdev->rings = g_new0(Xen9pfsRing, xen_9pdev->num_rings);
-     for (i = 0; i < xen_9pdev->num_rings; i++) {
-         char *str;
--        int ring_order;
-+        uint32_t ring_order;
+diff --git a/target/hppa/translate.c b/target/hppa/translate.c
+index ad3c9565a23..5f7afe17108 100644
+--- a/target/hppa/translate.c
++++ b/target/hppa/translate.c
+@@ -2508,13 +2508,12 @@ static bool trans_getshadowregs(DisasContext *ctx, arg_getshadowregs *a)
+ static bool trans_nop_addrx(DisasContext *ctx, arg_ldst *a)
+ {
+     if (a->m) {
+-        TCGv_i64 dest = dest_gpr(ctx, a->b);
+-        TCGv_i64 src1 = load_gpr(ctx, a->b);
+-        TCGv_i64 src2 = load_gpr(ctx, a->x);
++        TCGv_i64 addr, ofs;
  
-         xen_9pdev->rings[i].priv = xen_9pdev;
-         xen_9pdev->rings[i].evtchn = -1;
-@@ -515,7 +515,7 @@ static int xen_9pfs_connect(struct XenLegacyDevice *xendev)
-                                             (xen_9pdev->rings[i].evtchndev,
-                                              xendev->dom,
-                                              xen_9pdev->rings[i].evtchn);
--        if (xen_9pdev->rings[i].local_port == -1) {
-+        if (xen_9pdev->rings[i].local_port < 0) {
-             xen_pv_printf(xendev, 0,
-                           "xenevtchn_bind_interdomain failed port=%d\n",
-                           xen_9pdev->rings[i].evtchn);
-@@ -531,6 +531,9 @@ static int xen_9pfs_connect(struct XenLegacyDevice *xendev)
-     xen_9pdev->id = s->fsconf.fsdev_id =
-         g_strdup_printf("xen9p%d", xendev->dev);
-     xen_9pdev->tag = s->fsconf.tag = xenstore_read_fe_str(xendev, "tag");
-+    if (!xen_9pdev->tag) {
-+        goto out;
-+    }
-     fsdev = qemu_opts_create(qemu_find_opts("fsdev"),
-             s->fsconf.tag,
-             1, NULL);
+         /* The only thing we need to do is the base register modification.  */
+-        tcg_gen_add_i64(dest, src1, src2);
+-        save_gpr(ctx, a->b, dest);
++        form_gva(ctx, &addr, &ofs, a->b, a->x, a->scale ? a->size : 0,
++                 a->disp, a->sp, a->m, MMU_DISABLED(ctx));
++        save_gpr(ctx, a->b, ofs);
+     }
+     ctx->null_cond = cond_make_f();
+     return true;
 -- 
 2.47.3
 
