@@ -1,72 +1,73 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F64A606A31D
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 22:55:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2D0E606A323
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 22:55:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=d6rxOQMU
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=F6A9Ov2U
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeKNx-0000YV-3R; Thu, 17 Dec 2026 17:55:41 -0500
+	id 1xeKO0-0001Il-4d; Thu, 17 Dec 2026 17:55:44 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
- id 1xeJBB-0001vp-QP
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 16:38:38 -0500
-Received: from mail-pf1-x42b.google.com ([2607:f8b0:4864:20::42b])
+ id 1xeJBP-00024M-2m
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 16:38:55 -0500
+Received: from mail-pg1-x533.google.com ([2607:f8b0:4864:20::533])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <mathieu.poirier@linaro.org>)
- id 1xeJB7-0003hN-OM
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 16:38:23 -0500
-Received: by mail-pf1-x42b.google.com with SMTP id
- d2e1a72fcca58-8e62bd929acso820449b3a.1
- for <qemu-devel@nongnu.org>; Thu, 17 Dec 2026 13:38:21 -0800 (PST)
+ id 1xeJBK-0004wZ-RF
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 16:38:37 -0500
+Received: by mail-pg1-x533.google.com with SMTP id
+ 41be03b00d2f7-cd62c570b5dso900952a12.2
+ for <qemu-devel@nongnu.org>; Thu, 17 Dec 2026 13:38:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797543500; x=1798148300; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797543508; x=1798148308; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=qffBcw2XnFNxd/1mYXvqBIjMdDc+fw6jbgfRGioxHxs=;
- b=d6rxOQMUFxckktyCjiHwNCgSU2aVFvJGFeIE1C1MfIUDJaA15eh3UlVI1QxtWG6Hp9
- g4EsdbT9C64WUQbrrHkFtfvVV3bssLLRM0XkbyeniQWbNENrN5Af5dWjJnReJxRhy0yr
- ymEkrGeY2YDPS3tLJ/tDrCaJQVtCAVrLO4p6hElyax4Dz49vr0k26co7kbjbXo3t9SA5
- L2UuClVdvOw1aTLuUZnSidWKAgXX0mQhbnAYIyy4j8rXNfsK0YeOa+6SuoREnM5z9nEg
- qeaRhOyDrxt7GbAnfllUxqignmUgfq3DctfKY6R/mKLze/xfXKat5yswLBViSPDun9jM
- ww8Q==
+ bh=Gfp51PLlf67b5A5in6MUJzCYhyc5cgtldNZyxdvH6Ec=;
+ b=F6A9Ov2UUqbcxVTAsJinBE19vzBMeAj/ZIzJv/Oo3O7EiRDGoA66KliBKFqhAwsI+P
+ h15s0ARwpnVQH5EAqIM2/nvfZfG8E6RBKOX21LmYTNsUfNTVF3zpxRV+CxPjme9eBfR5
+ 5ofT/k3r3yKeewjaRvHIRl76SaAXQl58HIly07My8GE6WaCJtfoxKVxnagdkGCe8NeHB
+ JlZt3uleXLD2CWUHa9ZWmflBtXBGrQ3DD1WdcCkhnUoesairgj4NMoPCUYe/F5n7utyD
+ co6d50YDlQC9G9QBZoB1L3UQBbXpfZoOm//DFdQs3zRJ7x3ARA+fdmcUKtjsTwdXqqQ4
+ LaiQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797543500; x=1798148300;
+ d=1e100.net; s=20260707; t=1797543508; x=1798148308;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=qffBcw2XnFNxd/1mYXvqBIjMdDc+fw6jbgfRGioxHxs=;
- b=cYFGPeG1LpcjFjaBjNQawlvD4LbitDBha8VW4Wai9sKSg1S8A/WCWqjVj2GkBpbMHr
- zWC6giOwt0wUwXNW7HHAyCn4D/NtZzFclTGI87mUZGpVsETbosdXCHFrH/P0UjV8kaAy
- cxOhV6K5eVrhnJxH16o0FNUPA2NHelhEj7YDz/RuWKzwDDiY6DPyUxT9QiFFtcHUxkJF
- +VSpUF1Hyj1QQ3fOCMn3V2g3IIbIEyc3Enz20GU0wyDiNbt2HBagUDknhx1gRpvgVyJr
- WqDD+dfGlbS/K8CoNms/MCU7Xx2pabRTBpuYrFTFvzSALM0G8gt4susIxv/+g/1fJfMc
- uN2w==
-X-Gm-Message-State: AB4q+uFYMwe3hqomrXHHQbnadlW4r1LwDTeHQjPrihEwZx3Gpu4RIzy6
- I6dzef68fuM8xk4wS3oqCVmJ+IVnsHwYZqdMVadb37YhsUnSzlWLrZZgux7USvAUGa8=
-X-Gm-Gg: AZFdTZceax1lUHGnwrX6EGCTMuvX4pINYXcdx8dChKhKkL1qDlKdgmObXFSYFTVbS9C
- +HNi92z2ecEYCEjNfhWriX2h+lYdWMDjxDe58rUbkIAU6DsJaAeHTpE2dgMo6/GRgugYMBkNYHN
- 11/5n+HN7ahvA1W6/a2W2IHpBmfVHLgdfYEcrFsg/dEqoEHGFgBt3VfEAuuO+/SP2YVmT/glMxH
- Tf2n3B/gqZgfHEcqolwiqM5+XVF1kVFd0sT/bqHUJ0D5ifGFAu/8Bxponk6iyqVkGC7IMyJeuFv
- FeZE9emFQxOCfpwk3ZTICqWs1uk45dIcmBemaeBnYYojYFsB1iLTDUPUDy4YNEhQsscm6r6uCAw
- +PY59CDtAfJNlSk+pCS3LPgi8RrL8EjDwFNTmRMnoi0dYORdUNWV/VS2eU+Prh6eX2Mz19AC4o1
- Wfyr6fsqEQ8Ty6D+IjNoL2XDTpRt/TYeEPKPiyY8bcB9k+npis17pW8q9EFT8lRjtYKE3sStLOQ
- JfHOpFsJj78hqZnFtKy0UTYFCGKc9QIro4b4cZJC1ncWQsukRnuoO3WiYt7TIFByIGgIa6AHvyB
- IGJKefAEUWmVcJrANIhqlY60IkZ6J4Hh3O0os7Bx+soLLRUK+c0aa1xHzKagHYFRzVDZl/xCHCo
- m
-X-Received: by 2002:a17:90a:d2c8:b0:3b9:4632:acb4 with SMTP id
- 98e67ed59e1d1-3b970174349mr2321193a91.27.1797543500089; 
- Thu, 17 Dec 2026 13:38:20 -0800 (PST)
+ bh=Gfp51PLlf67b5A5in6MUJzCYhyc5cgtldNZyxdvH6Ec=;
+ b=G2EJ+7ZSw7UkPk+PCJ8+3VSrKTqSy+1IHLmV4QqsS09CB7BcafxdTU8X8dIy0FTai7
+ UX+c8HyHq0KpmUrok3rL1dr/zoLoidaLbP4UOf2Fw3aAwfUlptzv9uvo2oRJy+Udf0v/
+ XLKPeBKahKatoLcsviGa8CiQ2KsLyHqSAotJCqtbiGOntM9fOyXX3fjA8xKheucK/3Nj
+ HEmIU0/FMwfextl5CKfQKtqN8QurFwTlfpbltplwuKdoKO/aHT+HWpLt4ZrKqTPOUJv6
+ FvevpgiQIGBbjJVhhD2WFTk/DT6cuxH3xgRri3MY57ZrCA+RHoSq++vgS3+Y2pKIyIWr
+ Lypg==
+X-Gm-Message-State: AB4q+uERbDJC8+efo85x1i1D7ZL0AvVnCoxhEHlAj2N0rMURvC1YJlrK
+ 5oc8zhAWkZJaG7XqIB/4I1xKVhPsZvKVgr1SHVJaXi6kRXHCkfBY/cwTPg6/EDmgIaSfanSmFCI
+ 4oQWK
+X-Gm-Gg: AZFdTZcyVJePrgsLaaxGtgGYNu1Cs/Gdrm4QPdHvzUtp4XF00SaCWaZ6TSL1clei+M7
+ aYTdJCDnkzI3MtNfAKuuGL5QfUr12aco8s3THSp6fQVlitbcvRyEWcNTkw1SNawXV4fHXSn/KtJ
+ bI8yfzbTo4cpK+m3TEOuNl74aCrWNmPAamxJ0K2rL3heMb3kMDIKIwz8LydkU1opMBCKMQ/ayMT
+ nInGKylTZGOz97BjS74S040HxI7M4F0ugS/ZAweZKZuSm9De4dPiw+m4uvjjCaXfVDjEft0ULOf
+ YgXS1CC7ahGC74fX1f6fCOC9ADguCb2EQ+VbCsO+hHmMDRkbhJrWrEDyqJK+FAthO838Z+FEDkK
+ E7pz1cnVmJSDeNuZR5n9eECbBpeoaeNdQWTh3qK5r7Qm7J/+c9FfWKh5QftMhlr7hccl2N83mH7
+ IAJgaETxpsfgzDdbERSUMrmZpGIDTS4d0F6ewWiW7mNHJ3rT2RBcqMZFF+nhMBjHByfqv/lJJMl
+ mxnZDPxDnFQhVSyBK3nsebdxot9xE65C2LVCfeIe2MutqnvsL+0ikgA14LJbmunUW9XecqIy/xy
+ UIiZogXYoJ+leY54UGiV4QNCw6LZiLnLCqAN+vJdIoBL0BShY1yf9KjKbMxH4H71hI/O96AQ4XI
+ 7
+X-Received: by 2002:a17:90b:4d09:b0:3b3:c4dd:5437 with SMTP id
+ 98e67ed59e1d1-3b96f55b2a7mr2603659a91.5.1797543508217; 
+ Thu, 17 Dec 2026 13:38:28 -0800 (PST)
 Received: from p14s.cg.shawcable.net
  ([2604:3d09:148c:c800:7411:473e:e9cc:6c79])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b98910b424sm609991a91.0.2026.12.17.13.38.18
+ 98e67ed59e1d1-3b98910b424sm609991a91.0.2026.12.17.13.38.27
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 13:38:19 -0800 (PST)
+ Thu, 17 Dec 2026 13:38:27 -0800 (PST)
 From: Mathieu Poirier <mathieu.poirier@linaro.org>
 To: berrange@redhat.com, kchamart@redhat.com,
  pierrick.bouvier@oss.qualcomm.com, peter.maydell@linaro.org,
@@ -76,24 +77,25 @@ To: berrange@redhat.com, kchamart@redhat.com,
 Cc: qemu-devel@nongnu.org,
 	qemu-arm@nongnu.org,
 	kvm@vger.kernel.org
-Subject: [PATCH v8 12/24] target/arm/cpu: Set number of PMU counters in KVM
-Date: Thu, 17 Dec 2026 15:37:45 -0600
-Message-ID: <20261217213757.2945959-13-mathieu.poirier@linaro.org>
+Subject: [PATCH v8 16/24] hw/arm/virt: Embed Realm VM type with IPA address
+ space
+Date: Thu, 17 Dec 2026 15:37:49 -0600
+Message-ID: <20261217213757.2945959-17-mathieu.poirier@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261217213757.2945959-1-mathieu.poirier@linaro.org>
 References: <20261217213757.2945959-1-mathieu.poirier@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::42b;
- envelope-from=mathieu.poirier@linaro.org; helo=mail-pf1-x42b.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::533;
+ envelope-from=mathieu.poirier@linaro.org; helo=mail-pg1-x533.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -115,160 +117,48 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Jean-Philippe Brucker <jean-philippe@linaro.org>
 
-Add a "num-pmu-counters" CPU parameter to configure the number of
-counters that KVM presents to the guest. This is needed for Realm VMs,
-whose parameters include the number of PMU counters and influence the
-Realm Initial Measurement.
+Set the Ream VM bit in the IPA address space size when needed.
 
 Signed-off-by: Jean-Philippe Brucker <jean-philippe@linaro.org>
 Signed-off-by: Mathieu Poirier <mathieu.poirier@linaro.org>
 ---
- target/arm/arm-qmp-cmds.c |  2 +-
- target/arm/cpu.h          |  3 +++
- target/arm/cpu64.c        | 41 +++++++++++++++++++++++++++++++++++++++
- target/arm/kvm.c          | 34 ++++++++++++++++++++++++++++++++
- 4 files changed, 79 insertions(+), 1 deletion(-)
+ hw/arm/virt.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/target/arm/arm-qmp-cmds.c b/target/arm/arm-qmp-cmds.c
-index 1c2f31db0d30..635ac2168b58 100644
---- a/target/arm/arm-qmp-cmds.c
-+++ b/target/arm/arm-qmp-cmds.c
-@@ -77,7 +77,7 @@ static const char *cpu_model_advertised_features[] = {
-     "sve1408", "sve1536", "sve1664", "sve1792", "sve1920", "sve2048",
-     "kvm-no-adjvtime", "kvm-steal-time",
-     "pauth", "pauth-impdef", "pauth-qarma3", "pauth-qarma5",
--    "num-breakpoints", "num-watchpoints",
-+    "num-breakpoints", "num-watchpoints", "num-pmu-counters",
-     NULL
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index 0ed6df4b9b9e..349257f53f2d 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -95,6 +95,8 @@
+ #include "qemu/guest-random.h"
+ #include "hw/watchdog/sbsa_gwdt.h"
+ 
++#include <linux/kvm.h>
++
+ static GlobalProperty arm_virt_compat_defaults[] = {
+     { TYPE_VIRTIO_IOMMU_PCI, "aw-bits", "48" },
  };
- 
-diff --git a/target/arm/cpu.h b/target/arm/cpu.h
-index dfabcfc5eda1..f36a9678a8cb 100644
---- a/target/arm/cpu.h
-+++ b/target/arm/cpu.h
-@@ -1207,6 +1207,7 @@ struct ArchCPU {
-     /* Override the default configuration, only for RME vCPUs */
-     uint8_t num_bps;
-     uint8_t num_wps;
-+    int8_t num_pmu_ctrs;
- };
- 
- typedef struct ARMCPUInfo {
-@@ -2166,6 +2167,8 @@ FIELD(MFAR, FPA, 12, 40)
- FIELD(MFAR, NSE, 62, 1)
- FIELD(MFAR, NS, 63, 1)
- 
-+FIELD(PMCR, N, 11, 5)
-+
- /* If adding a feature bit which corresponds to a Linux ELF
-  * HWCAP bit, remember to update the feature-bit-to-hwcap
-  * mapping in linux-user/elfload.c:get_elf_hwcap().
-diff --git a/target/arm/cpu64.c b/target/arm/cpu64.c
-index a34de3d2947c..42383cb22431 100644
---- a/target/arm/cpu64.c
-+++ b/target/arm/cpu64.c
-@@ -764,12 +764,53 @@ static void arm_cpu_set_num_bps(Object *obj, Visitor *v, const char *name,
-     cpu->num_bps = val;
- }
- 
-+static void arm_cpu_get_num_pmu_ctrs(Object *obj, Visitor *v, const char *name,
-+                                     void *opaque, Error **errp)
-+{
-+    uint8_t val;
-+    ARMCPU *cpu = ARM_CPU(obj);
-+
-+    if (cpu->num_pmu_ctrs == -1) {
-+        val = FIELD_EX64(cpu->isar.reset_pmcr_el0, PMCR, N);
-+    } else {
-+        val = cpu->num_pmu_ctrs;
-+    }
-+
-+    visit_type_uint8(v, name, &val, errp);
-+}
-+
-+static void arm_cpu_set_num_pmu_ctrs(Object *obj, Visitor *v, const char *name,
-+                                     void *opaque, Error **errp)
-+{
-+    uint8_t val;
-+    ARMCPU *cpu = ARM_CPU(obj);
-+    uint8_t max_ctrs = FIELD_EX64(cpu->isar.reset_pmcr_el0, PMCR, N);
-+
-+    if (!visit_type_uint8(v, name, &val, errp)) {
-+        return;
-+    }
-+
-+    if (val > max_ctrs) {
-+        error_setg(errp, "invalid number of PMU counters");
-+        return;
-+    }
-+
-+    cpu->num_pmu_ctrs = val;
-+}
-+
- static void aarch64_add_kvm_writable_properties(Object *obj)
+@@ -4058,6 +4060,7 @@ virt_machine_get_hotplug_handler(MachineState *machine, DeviceState *dev)
+ static int virt_kvm_type(MachineState *ms, const char *type_str)
  {
-+    ARMCPU *cpu = ARM_CPU(obj);
-+
-     object_property_add(obj, "num-breakpoints", "uint8", &uint8_type_info,
-                         arm_cpu_get_num_bps, arm_cpu_set_num_bps, NULL, NULL);
-     object_property_add(obj, "num-watchpoints", "uint8", &uint8_type_info,
-                         arm_cpu_get_num_wps, arm_cpu_set_num_wps, NULL, NULL);
-+
-+    cpu->num_pmu_ctrs = -1;
-+    object_property_add(obj, "num-pmu-counters", "uint8", &uint8_type_info,
-+                        arm_cpu_get_num_pmu_ctrs, arm_cpu_set_num_pmu_ctrs,
-+                        NULL, NULL);
- }
- #endif /* CONFIG_KVM */
+     VirtMachineState *vms = VIRT_MACHINE(ms);
++    int vm_type = ms->cgs ? KVM_VM_TYPE_ARM_REALM : KVM_VM_TYPE_ARM_NORMAL;
+     int max_vm_pa_size, requested_pa_size;
+     bool fixed_ipa;
  
-diff --git a/target/arm/kvm.c b/target/arm/kvm.c
-index c8a821d7fab6..572d0e294b1c 100644
---- a/target/arm/kvm.c
-+++ b/target/arm/kvm.c
-@@ -1025,9 +1025,43 @@ static void kvm_arm_configure_aa64dfr0(ARMCPU *cpu)
-     }
+@@ -4087,7 +4090,11 @@ static int virt_kvm_type(MachineState *ms, const char *type_str)
+      * the implicit legacy 40b IPA setting, in which case the kvm_type
+      * must be 0.
+      */
+-    return fixed_ipa ? 0 : requested_pa_size;
++    if (fixed_ipa) {
++        return 0;
++    }
++
++    return requested_pa_size | vm_type;
  }
  
-+#define KVM_REG_ARM_PMCR_EL0            ARM64_SYS_REG(3, 3, 9, 12, 0)
-+
-+static void kvm_arm_configure_pmcr(ARMCPU *cpu)
-+{
-+    int ret;
-+    uint64_t val, newval;
-+    CPUState *cs = CPU(cpu);
-+
-+    if (cpu->num_pmu_ctrs == -1) {
-+        return;
-+    }
-+
-+    newval = FIELD_DP64(cpu->isar.reset_pmcr_el0, PMCR, N, cpu->num_pmu_ctrs);
-+    ret = kvm_set_one_reg(cs, KVM_REG_ARM_PMCR_EL0, &newval);
-+    if (ret) {
-+        error_report("Failed to set KVM_REG_ARM_PMCR_EL0");
-+        return;
-+    }
-+
-+    /*
-+     * Check if the write succeeded, since older versions of KVM ignore it.
-+     */
-+    ret = kvm_get_one_reg(cs, KVM_REG_ARM_PMCR_EL0, &val);
-+    if (ret) {
-+        error_report("Failed to get KVM_REG_ARM_PMCR_EL0");
-+        return;
-+    }
-+
-+    if (val != newval) {
-+        error_report("Failed to update KVM_REG_ARM_PMCR_EL0");
-+    }
-+}
-+
- static void kvm_arm_configure_vcpu_regs(ARMCPU *cpu)
- {
-     kvm_arm_configure_aa64dfr0(cpu);
-+    kvm_arm_configure_pmcr(cpu);
- }
- 
- /**
+ static int virt_get_physical_address_range(MachineState *ms,
 -- 
 2.53.0
 
