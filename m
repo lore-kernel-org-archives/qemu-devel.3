@@ -1,106 +1,106 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A7A0606A31D
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 13:59:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2220A606A323
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 14:03:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=BjWUTKHB
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=MdYutVJw
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeBzy-0007iR-QM; Thu, 17 Dec 2026 08:58:22 -0500
+	id 1xeC4f-0000Hn-GE; Thu, 17 Dec 2026 09:03:13 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xeBzu-0007hv-DH
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 08:58:18 -0500
-Received: from mail-yw1-x1134.google.com ([2607:f8b0:4864:20::1134])
+ id 1xeC4O-0000Bq-DT
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 09:03:02 -0500
+Received: from mail-yw1-x1131.google.com ([2607:f8b0:4864:20::1131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xeBzs-0008BE-J3
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 08:58:17 -0500
-Received: by mail-yw1-x1134.google.com with SMTP id
- 00721157ae682-8b335eeb340so6866807b3.0
- for <qemu-devel@nongnu.org>; Thu, 17 Dec 2026 05:58:15 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797515894; cv=none;
+ id 1xeC4K-0000ZU-DO
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 09:02:55 -0500
+Received: by mail-yw1-x1131.google.com with SMTP id
+ 00721157ae682-8b7e7436bbeso3151577b3.2
+ for <qemu-devel@nongnu.org>; Thu, 17 Dec 2026 06:02:47 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797516166; cv=none;
  d=google.com; s=arc-20260327;
- b=ZuQc62nLodaWC/DkSJvfjN2G+7f4fFY/70wGhOozbY64YgV4B8U9cHV2JzIHE2oYxw
- hw+enJ4wPBfRYeUEcT0/tyLvNj7+ARtF4xhAojWqVMhnrc4t48MVFyzfWtBwYt/6kqli
- /6Q1A5L8zi3YpCcrZ9nC8P8thhlLWJ0z5zVcckmcQUe6cQNaMJx8OskwadBfCtdJpedH
- 7vtPTXFctGlDRTHgjRc/1MIH8dCLeSzZ8l76DGk8xnX6RHOktz1uspQi5e6sxR28oJvz
- vl2MmmwoiQqrfPtBMAV9podYell/J3SYLSEavD9grt/D7cBJoN8X3VlQ7kzCVdyExT8J
- eDsw==
+ b=hqGbgwd1oyh1w+yxvfgjIAzCSNKn4zaPypWPXeWW+fxYHtB741wBALofxvOL8uOg1D
+ VKNGtOJkmOsMj2IvyWJ4Dgl0M/QNUEgI6GDgPaojFx+FIddGGWD6s114CzPOe9Z1IWMm
+ 2Q0CXhv25fUP5cT/jzQBicv0N9V5hG81UiX5E+K12Ei6pv6neeuDFtOjD+vaD2hlrZsp
+ 0NNXAW9QSeRAVrCDqX8GSLZ5+0I2wtKd2KyAvXVilJTFNUxan1AlTuGG4HnISIwEvGtH
+ urrlOcT/Bf1z1Kkd3a07Q8WBDH0Hhh+noPQ35g4WsGxN5gMWHNLg5WnqTT6tPh6QpP1k
+ bu4w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=cc:to:subject:message-id:date:from:in-reply-to:references
  :mime-version:dkim-signature;
- bh=Z5YIHEy73rFj+Rc9SkrF+n0UEDepUsKt7TZhrpYqHfw=;
+ bh=myW+JpQqncTcBA1Y3MfSEyQVEPwdxhZZ8sqSgJFq8eI=;
  fh=lxI2Bx3CVR8PTZaejpEtrqtSOLJZgzKLj43weH0Zn+I=;
- b=aeKSthJc9V9Yj+06qXF//PSrUpuZiw+NP+ZgAoTt6vFFeIwsb+Zgz/7dvtMkBV6x78
- TuE6Jwj04mDDPdBw+tK9RmmsQMquIyO3SfD3rhp50B4RAPaxtfGVstXiqUkag5kDT7KU
- 2dU5OrKlfkVFdYxQsobk/Ld1KEWQy+UY+/OEqF168+wHdfAIciJEWnsjaaiFs987yxvH
- 1mtJgs+RhQORypat1uLM+GFiP7D0E1XY4MFyI5UrmBeEABdh1Qt2MKYW3DOLBmNNznOV
- Y7pItfpDj1HEluV0k63mgKCmg3ndI+En7SPcakMUSGsIYMcVcWynNwQ7i4VNb5KQ0dYe
- 8iHA==; darn=nongnu.org
+ b=BrDOieSHCVdqjs/JZhqasmT9kurnv/pih7YTk+Cott2K/4Tw+6BeqsqM6INuEJzCmo
+ xw5T14YknEpwbw7InQqwdc/QIftc9l08hNOJhfE+ctUaONVD7LbqEBlVG+VjCawQselD
+ MJygUKI0H9cP34KSxDQzy9mhv22sNsxNnptKTnC8FkAfMNfMyn03LHSUqAdubeyA16uh
+ RQ1CLCqS6muCRNkH4H7chPgF4zjZW7NW2kTMz4TlqL7yHLzdgAqA1BmyyAp5LiMetgJE
+ joNNU5ZCktEkW5yOh1aTTsHs/DDuQlU+pcsI121YNEI/EDzYKJJvCxYY9fVVgANA1Aqd
+ yAdQ==; darn=nongnu.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797515894; x=1798120694; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797516166; x=1798120966; darn=nongnu.org;
  h=content-type:cc:to:subject:message-id:date:from:in-reply-to
  :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=Z5YIHEy73rFj+Rc9SkrF+n0UEDepUsKt7TZhrpYqHfw=;
- b=BjWUTKHBXZE6XslXi5B6uI5/tjdD0HEkGx3lxW1eaSzNF9ok/GJaqCk1mPAidDPyix
- 5UeAIICWtW5HYSiKiwGhtLbTTtvBawaZsyotqG1vDZRW4gCZRW5fIb6lBnuQEQG3G7O6
- Y3z0Z8Nh736G4/oNvOKdYWhaRd2EzWppD958x6QRfkYoc14HhdNNlvfmh0BlGgv0FIdn
- 7Q7Liq1/l8uUycNJnWBkn//FN7vzb5v6F5ofG95lKtFYuPLe+99R6Zz5OKuAzBXWduW1
- ZmhHsQcYsV/nsgkRE2dlmdxuZIR40ECzb+UzZeD1OOUrjJS/+ovfyTlalbrwacaltF/s
- WZ5g==
+ :content-type; bh=myW+JpQqncTcBA1Y3MfSEyQVEPwdxhZZ8sqSgJFq8eI=;
+ b=MdYutVJwq/4Fy8Ic2aC+Otq6uq+gfeJnHKEZZAxLLdnfcqXLwqVySJ9VL5DdevbQJ2
+ BkbcubIR6vd+yZFqJ1wNkT2fQLxdNSEEWsdy59cprcJENAwX5OfKkmvlbTTATKvOlIHL
+ lzOkj9nzUXjr7T5KyLxYed5jSisuvw3TDYwEV/BKUy9Mgoh7pWhlUBG21P6XDgKQrIjY
+ ME/ci6SxfjUF0XostHfbLTYoedFDgc4OBi/oPUul4WqxRhobHt6uKT03W7JYk00IJFLc
+ ngskEoSIEKkehz8up0TvA2fdL8SB8YLGByDfSwm9mc2QR6HN+TFALWQS3I8bq1n45IYC
+ RLug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797515894; x=1798120694;
+ d=1e100.net; s=20260707; t=1797516166; x=1798120966;
  h=content-type:cc:to:subject:message-id:date:from:in-reply-to
  :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=Z5YIHEy73rFj+Rc9SkrF+n0UEDepUsKt7TZhrpYqHfw=;
- b=Pcg7l9SvMzxKItBMaII1qzmJCQebhruJaKyYXx6ZTDkVKbG+EJdKvuehOYnKLj+7Qm
- 39MgyVXtKN8tYplx9Yvj8IAFfWC1b+PQ/cCIiekZBT/d8L2X6DTcG5XXvOoAjoj4PRRv
- Zda0hXE23aWhDM+4xErtAZLiLUNSdDx7wGAuR3BhKz+1H+x9fdHlk46nlIiOWxWT0NuC
- 3qcjVm+ZUWmoRkLiN0zpf8Y+ZNfRU+jZn20YPi6PdbcYz7TBA4gi138QjBZC5llXRMbF
- nv0kV6oVbydqEacNXpUIeX6luBAzyLXe721TA/cVRIXj9JpiLP6zJqFp38UsCGJOtqnH
- X/7Q==
-X-Gm-Message-State: AB4q+uFq78RpY2VKq/ozgSz0Ybn7CMziDne07Pkl67XrXE73UNk3h/Y+
- Av8O0LZYs3c1HMqOlIDNbf1hURQxHkqiz9p9OgmaiElGlYXuEKPUqiV1yO7LSK0jUV9KGCZM9pD
- IwNmQhLwwGuT8gFg62tyMkRSv60LzgQOcoNMRnY/8Tg==
-X-Gm-Gg: AZFdTZdLdnSv5nXtZ4EiF34uySpmr7Xy3YCRHzcmhCZZxLNBJHOBE7kai3M3xXcQ2LF
- 27EFFPd/UnsH5bEaX+DXSv4JxDo3ZTGf6ps4ddoGZ847ABua5tydq9vI72onW6BraJXLX3Qtg9s
- DQj3DyAiiiFIR6QmmjFKJaoosQGCfktno7TrzUi7b3Op9mD3lQIwFOvr/9/JYXC7p416l3IC2jR
- VGLRjjfbwTbppUWFDvlvEhIEwRLrqyKCASWxVKhYyB8OpYYhZfCRV83Q7LIloNHPPjXkukpL+Hf
- HDrHTHv5sNiVkM1LJk49pd3AfmcGuw5XTfjJFkrtsYKGTwgkK4A3sgNtBkYN9Lu2nypvFON/hmp
- h6abaYIbWMn4vPGKQblAXouMUhro9Lv7LlCsDNROLVvCzmNqbgttxDgJH6l2IwjTRzjzf5kUpTf
- 0hTDmYxgS35K/4kHl5TF1ZSLQEaPo0y9JlYr2zMHoasw==
-X-Received: by 2002:a05:690e:14c3:b0:680:47ab:163b with SMTP id
- 956f58d0204a3-680bd3763d5mr547595d50.15.1797515894107; Thu, 17 Dec 2026
- 05:58:14 -0800 (PST)
+ bh=myW+JpQqncTcBA1Y3MfSEyQVEPwdxhZZ8sqSgJFq8eI=;
+ b=TLjFlcLA8p/rfcVcyateHRxmCdknn/B/cHp0bo5fA0AvW9oKZq74J3qfPi/GzLvJwf
+ pDFwuMbWQ50a+3dqCvoDqjQw1F9wpSoNTGt4bKp7nNNqKq1h0YNP7FkgfuZGKoS0mDfc
+ 0AnfaXjHpeuz6Tl0O3hru9DSS28CnZ2rauGW/Z3BmRKBZAdMB2MhSE0HkYTMVyBgzEgs
+ Js1rNdiZ+qpJJwMfcmBY41mPBJRyqUnygnQ5C5koc4utR7fd55WQfVQ1c30gfnQ2Vis0
+ e6vGUrglGb4w3d9c35/uljulMjf/yxpBv3cH2Ad3y4Cm1AI4tJ12fq+N2pinrGbiPSJG
+ xwPw==
+X-Gm-Message-State: AB4q+uH/d35Tp4SenXe19RP5XUYzhRJaBRXPyomu9c5MbBRTVBXrFpMv
+ YBX+NdZ/3EAoZox8IS/yDND4Dzq4KLI7y5O8OvIiRzlL91Yi/HH68sHYbkgPS69M4OKA3HI5blC
+ K46MlQCKPZgyFnp+7BMHmafPHMl/l/M8TPrSLgPb2KQ==
+X-Gm-Gg: AZFdTZcFbN3Yq4W1Lt7luuCaif7bDgeO3UhkjroY04cRApoTlBbEJGJxjvndHVqCaUu
+ 8y4ZLs17cKkF4sl8jck+/7j2AJJrblEeur9I+XU4zWdRvH0IFBoGDHbsvE0nKk8IBcmjKQqn1x+
+ d9O1bu8LyM6FDxASdQYVBkPvBIpfxmkxFRRpm2GCCAFY7/a2JTO/yeG3QB51l//HeFpl9CsIeBY
+ hoMY/6yalHfJG0cxNmsnpOZ127zODzk3KMPxYmJu/cH9F03OSJZZdxa/JgT3NaPn4k/1ISNiapQ
+ MY3Qf0p3onOKa4lwAuoB0i+pHRhuxG6bZdN9Q/mq3ZzWkd7pCAoCyiuQKqOZMg1TzkiQ10+sZfh
+ sbCPQ6MxjK4S0UnetTORSqjgc/ABGgU3lXJM+lT/MNlbX1IgyllblACIdnc61cEyI0vUvY1J4HE
+ gb2k95yCih2+8xkRgfQxPHoQPfPoJTXj6JnOE4c0VhCA==
+X-Received: by 2002:a05:690e:144a:b0:680:bde5:cf7d with SMTP id
+ 956f58d0204a3-680bde5d128mr505042d50.92.1797516165906; Thu, 17 Dec 2026
+ 06:02:45 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261204173333.2007543-1-boxzxd@gmail.com>
-In-Reply-To: <20261204173333.2007543-1-boxzxd@gmail.com>
+References: <20261203174530.185388-1-boxzxd@gmail.com>
+In-Reply-To: <20261203174530.185388-1-boxzxd@gmail.com>
 From: Peter Maydell <peter.maydell@linaro.org>
-Date: Thu, 17 Dec 2026 13:58:02 +0000
-X-Gm-Features: Aa3M54r4_SYbBaUzE-KsQwww2fwb1kn_DbwJy2R3BU_P9az1bFyC_zy88bbGNAI
-Message-ID: <CAFEAcA9ydh==4NHAjRAFq6S2L-1P2+shrU8grvmSmSwPZq1fFw@mail.gmail.com>
-Subject: Re: [PATCH v2] hw/arm/armv7m: Register reset handler for all CPUs in
- armv7m_load_kernel
+Date: Thu, 17 Dec 2026 14:02:34 +0000
+X-Gm-Features: Aa3M54rYGciYRDiS28ZbFkJ1BjMsLfCU47nSoKJaCK_FmkhDqC36Z3WlFXe1nR8
+Message-ID: <CAFEAcA-j2MtCyoukSW=3ngynTmszu26s=wkSgGPWQT2mYSmOoA@mail.gmail.com>
+Subject: Re: [PATCH] hw/intc/arm_gicv3: compare Non-Secure NMI against active
+ Secure priorities when `DS=0`
 To: Xudong Zhang <boxzxd@gmail.com>
 Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org
 Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1134;
- envelope-from=peter.maydell@linaro.org; helo=mail-yw1-x1134.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1131;
+ envelope-from=peter.maydell@linaro.org; helo=mail-yw1-x1131.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -112,41 +112,57 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 4 Dec 2026 at 17:33, Xudong Zhang <boxzxd@gmail.com> wrote:
+On Thu, 3 Dec 2026 at 17:45, Xudong Zhang <boxzxd@gmail.com> wrote:
 >
-> armv7m_load_kernel() previously registered armv7m_reset() only for the
-> single CPU passed in, which left secondary CPUs on dual-core SSE-200 /
-> Musca boards without a system reset handler when SWRESET.SWRESETREQ is
-> triggered.
->
-> Follow A-profile's arm_load_kernel() convention and loop over all CPUs
-> with CPU_FOREACH() to register armv7m_reset().
->
-> Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5090
-> Signed-off-by: Xudong Zhang <boxzxd@gmail.com>
-> ---
-> Changes in v2:
-> - Follow A-profile's arm_load_kernel() convention by looping over all
->   CPUs with CPU_FOREACH() inside armv7m_load_kernel() instead of moving
->   qemu_register_reset() into armv7m_realize(), per Peter Maydell's
->   review.
->
-> Tested on mps2-an521 with the dual-core SWRESET.SWRESETREQ reproducer
-> from https://gitlab.com/qemu-project/qemu/-/issues/5090 (3/3 PASS).
->  hw/arm/armv7m.c | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
+> Fix priority inversion and incorrect EOI group selection in the GICv3 CPU
+> interface when a Secure interrupt in `0x00..0x7F` preempts an active Non-Secure
+> Group 1 NMI (`0x80`) under `GICD_CTLR.DS == 0`.
 
+> @@ -1403,21 +1408,32 @@ static int icc_highest_active_group(GICv3CPUState *cs)
+>       * we're in UNPREDICTABLE territory.)
+>       */
+>      int i;
+> +    int ns_nmi_prio = 0xff;
+>
+>      if (cs->nmi_support) {
+>          if (cs->icc_apr[GICV3_G1][0] & ICC_AP1R_EL1_NMI) {
+>              return GICV3_G1;
+>          }
+>          if (cs->icc_apr[GICV3_G1NS][0] & ICC_AP1R_EL1_NMI) {
+> -            return GICV3_G1NS;
+> +            if (cs->gic->gicd_ctlr & GICD_CTLR_DS) {
+> +                return GICV3_G1NS;
+> +            }
+> +            ns_nmi_prio = 0x80;
+>          }
+>      }
+>
+> -    for (i = 0; i < ARRAY_SIZE(cs->icc_apr[0]); i++) {
+> +    for (i = 0; i < icc_num_aprs(cs); i++) {
 
+Why did you change the loop termination condition here ?
 
-Applied to target-arm.next, thanks.
+>          int g0ctz = ctz32(cs->icc_apr[GICV3_G0][i]);
+>          int g1ctz = ctz32(cs->icc_apr[GICV3_G1][i]);
+>          int g1nsctz = ctz32(cs->icc_apr[GICV3_G1NS][i]);
+> +        int minctz = MIN(g0ctz, MIN(g1ctz, g1nsctz));
+>
+> +        if (minctz == 32) {
+> +            continue;
+> +        }
+> +        if (ns_nmi_prio <= ((i * 32 + minctz) << (icc_min_bpr(cs) + 1))) {
+> +            return GICV3_G1NS;
+> +        }
+>          if (g1nsctz < g0ctz && g1nsctz < g1ctz) {
+>              return GICV3_G1NS;
+>          }
 
 -- PMM
 
