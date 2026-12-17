@@ -1,52 +1,56 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33CA4606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32B36606A31D
 	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 18:19:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=xjgsW5fa
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=Bk0mJ1PD
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeFyQ-0000mr-03; Thu, 17 Dec 2026 13:13:16 -0500
+	id 1xeFjY-0006TP-GO; Thu, 17 Dec 2026 12:58:09 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeE6m-0003PS-5n; Thu, 17 Dec 2026 11:13:42 -0500
+ id 1xeEEx-0005LC-QV; Thu, 17 Dec 2026 11:22:14 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeE6S-0008AI-M1; Thu, 17 Dec 2026 11:13:22 -0500
+ id 1xeEEp-0006zC-Mr; Thu, 17 Dec 2026 11:21:56 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1797523017; bh=RqC0LW6JDrCOTiGimEn+iI+ZaDpvAeLpdvA1ok8IErQ=;
+ t=1797523016; bh=rxeg/X0Wxn7va4anYB0tj/msFTprjf9F0ei/jnbf1QU=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=xjgsW5fahtyYEDop+/CYHOylVq60oQWQbYL3Rz3NXi5upreyIeClIjw6mfPNrl+1A
- 53foW3SPx0xCypgvnVKxNw9GT9/2rxMA3Rq+mny/tRkqeSsMc9E/3Qn6Ot6ZyDFm++
- Ntfr9BTMYokRacEjPhWko6uSrbAnkzz2GUuLWhYkAZNq730ch7lpJJqybe/WMGc+Aj
- tHUEW/IVGPDQm92OmShI+qrASgQdCT/AHq6JgoX+8KUKGV0zhp+ln8Pex5c7YoVGwl
- afsm1JPD3Hph5ILwT9LlbZFqx9rTy/VKezBTpfbcWzYufW+MOsZLmWdMMJnCoEkR4R
- bTpQQd+VjL9wQ==
+ b=Bk0mJ1PD2AnQxV5unlCJ+7jOdQVmnR6/FKOxX2L6UGfMm3usm76sh9tXgHvIpyo5H
+ +icgCeKNf/nJcNZMZE0PmCnMgWS/Tse/ALGSMv/9RYlSqpCjBoorarUdZiaq+48ZC9
+ tiVDTAH2ES5z6IEPAt+j1NQbYK2SfOL1h1RLNAjTRWIVzS2Sm5YNSOaIrDfdvilk8U
+ jIKE6/Y00p75vwmDUOKJlj4tS56r2ygpwkx4DoH0khjIzMvcyZ9ghtfaf0U9hqhpHN
+ s4237U9WOlzTENAi6nTaqNsWEFK6MoVV9VC3sAtiWZLem0km7NxVvS9mDusm0kImkX
+ hqLpgkQ4luYRA==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id E33251F0AED;
- Thu, 17 Dec 2026 18:56:57 +0300 (MSK)
+ by isrv.corpit.ru (Postfix) with ESMTP id A3B791F0ACF;
+ Thu, 17 Dec 2026 18:56:56 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id E078C47BD7A;
- Thu, 17 Dec 2026 18:56:57 +0300 (MSK)
+ by tsrv.corpit.ru (Postfix) with ESMTP id A12A847BD64;
+ Thu, 17 Dec 2026 18:56:56 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id DC967F02FC; Thu, 17 Dec 2026 18:56:57 +0300 (MSK)
+ id 81BE9F02DE; Thu, 17 Dec 2026 18:56:56 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org, Matt Turner <mattst88@gmail.com>,
- Helge Deller <deller@gmx.de>, Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-11.1.5 54/56] target/hppa: Fix base modification of PA 2.0
- prefetches
-Date: Thu, 17 Dec 2026 18:55:48 +0300
-Message-ID: <20261217155557.2570656-54-mjt@tls.msk.ru>
+Cc: qemu-stable@nongnu.org, Connor Kite <connorkite@gmail.com>,
+ Stefan Hajnoczi <stefanha@redhat.com>,
+ =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+ =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ Michael Tokarev <mjt@tls.msk.ru>
+Subject: [Stable-11.1.5 39/56] hw/virtio/vhost-shadow-virtqueue: clear ndescs
+ after use
+Date: Thu, 17 Dec 2026 18:55:33 +0300
+Message-ID: <20261217155557.2570656-39-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
 References: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 Received-SPF: pass client-ip=212.248.84.144; envelope-from=mjt@tls.msk.ru;
  helo=isrv.corpit.ru
@@ -74,46 +78,52 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Matt Turner <mattst88@gmail.com>
+From: Connor Kite <connorkite@gmail.com>
 
-A PA 2.0 load to %r0 is a prefetch, but its base modification still
-occurs.  trans_nop_addrx adds the unscaled index register to the base,
-which is right only for the unscaled indexed form: ldw,mb 8(%r3),%r0
-left %r3 alone, and ldwx,s,m with an index of 3 added 3 rather than 12.
-Form the offset in trans_nop_addrx as a load does.  Its other users,
-fdc, fic and pdc, have neither a displacement nor a scale, so they are
-unchanged.
+vhost_svq_detach_buf() uses the head descriptor's ndescs to find
+the last descriptor of the chain and reinsert the whole chain into
+the free list. vhost_svq_get_buf() currently clears ndescs before
+calling it, so multi-descriptor buffers are recycled as single
+descriptors and the remaining descriptors are orphaned.
 
-Fixes: b5caa17cdaf1 ("target/hppa: Implement pa2.0 data prefetch instructions")
+Zero out ndescs only after the buffer is detached.
+
 Cc: qemu-stable@nongnu.org
-Signed-off-by: Matt Turner <mattst88@gmail.com>
-Reviewed-by: Helge Deller <deller@gmx.de>
-Signed-off-by: Helge Deller <deller@gmx.de>
-(cherry picked from commit 7cc373428841a48611321fecd234b9e950b7edd0)
+Signed-off-by: Connor Kite <connorkite@gmail.com>
+Reviewed-by: Stefan Hajnoczi <stefanha@redhat.com>
+Reviewed-by: Eugenio Pérez <eperezma@redhat.com>
+Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+Fixes: 7291b1a5f8b0 ("vhost: factor out the detach buf logic in SVQ")
+Message-ID: <20261123231319.377104-1-connorkite@gmail.com>
+[PMD: Reworded description]
+Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+(cherry picked from commit 952c0f483bedd343c599b5a13ef6426601143295)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
-diff --git a/target/hppa/translate.c b/target/hppa/translate.c
-index ad3c9565a23..5f7afe17108 100644
---- a/target/hppa/translate.c
-+++ b/target/hppa/translate.c
-@@ -2508,13 +2508,12 @@ static bool trans_getshadowregs(DisasContext *ctx, arg_getshadowregs *a)
- static bool trans_nop_addrx(DisasContext *ctx, arg_ldst *a)
+diff --git a/hw/virtio/vhost-shadow-virtqueue.c b/hw/virtio/vhost-shadow-virtqueue.c
+index 940476272b3..6ceb4437573 100644
+--- a/hw/virtio/vhost-shadow-virtqueue.c
++++ b/hw/virtio/vhost-shadow-virtqueue.c
+@@ -598,6 +598,7 @@ static VirtQueueElement *vhost_svq_get_buf(VhostShadowVirtqueue *svq,
+                                            uint32_t *len)
  {
-     if (a->m) {
--        TCGv_i64 dest = dest_gpr(ctx, a->b);
--        TCGv_i64 src1 = load_gpr(ctx, a->b);
--        TCGv_i64 src2 = load_gpr(ctx, a->x);
-+        TCGv_i64 addr, ofs;
+     uint16_t last_used;
++    VirtQueueElement *detached_buf;
  
-         /* The only thing we need to do is the base register modification.  */
--        tcg_gen_add_i64(dest, src1, src2);
--        save_gpr(ctx, a->b, dest);
-+        form_gva(ctx, &addr, &ofs, a->b, a->x, a->scale ? a->size : 0,
-+                 a->disp, a->sp, a->m, MMU_DISABLED(ctx));
-+        save_gpr(ctx, a->b, ofs);
+     if (!vhost_svq_more_used(svq)) {
+         return NULL;
+@@ -631,9 +632,10 @@ static VirtQueueElement *vhost_svq_get_buf(VhostShadowVirtqueue *svq,
+         return NULL;
      }
-     ctx->null_cond = cond_make_f();
-     return true;
+ 
++    detached_buf = vhost_svq_detach_buf(svq, last_used);
+     svq->num_free += svq->desc_state[last_used].ndescs;
+     svq->desc_state[last_used].ndescs = 0;
+-    return vhost_svq_detach_buf(svq, last_used);
++    return detached_buf;
+ }
+ 
+ /**
 -- 
 2.47.3
 
