@@ -1,53 +1,54 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3A91606A339
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 17:53:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33042606A323
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 17:58:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=dJZ3QGft
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=lCGTXMYj
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeFVS-0003u9-PF; Thu, 17 Dec 2026 12:43:40 -0500
+	id 1xeEmi-000495-R1; Thu, 17 Dec 2026 11:57:07 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeED9-0004m8-KP; Thu, 17 Dec 2026 11:20:16 -0500
+ id 1xeE14-0006qf-Tr; Thu, 17 Dec 2026 11:07:51 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeECy-0006gY-Oq; Thu, 17 Dec 2026 11:20:00 -0500
+ id 1xeE11-0003bH-OG; Thu, 17 Dec 2026 11:07:38 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1797523012; bh=JZdWh54vyOfNCFu0g7/mjh6tU4aVJ+cyO6SnOhLmACQ=;
+ t=1797522943; bh=OVNxRVUwUKWt6kwgWGyd8+tlLH3iwzD474qRxTKgBLY=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=dJZ3QGftrWKZJ5T7cmWUv955CvPUosXLhLAIi9OlFfEa0rGEZL8grhvWpdlJpPu0L
- k9Hy7twloFb3qWydo3waUGcqMU68fjn3milAE3ReWFbnJ0gZhDSvwqbNN96WK/tEQ7
- bL7x4Qjj5phTijo0qi8yA83VKSCwNtdJE+vfE+K/TZmcVUghrYCVv7eBFrX5jB1zcu
- U+OL6bo4ku5x/tzCVfGXB7fxY141kE4Wd7scGOIuabr5rJMMFkCkHLBfisQEXXwwRm
- UUQ0AEhiwpyVX+BImJLT+Y7EVwtekqjt4zp3SZ7RwDDiffjAaCsri/D/gBkVd3yhpM
- gpgxfgjsMbeEg==
+ b=lCGTXMYjoOGgZP/ZIyzXi3krdy6ZuDacp+9E/+dCY8cPVTI1SaN6WOOD4SVxT2XFx
+ hrrHzSwWuZJusG2Ja8JNR/E4pwUH8fWWtSnZCUWot5j9PtAy3MqaQgLl1fyANDAkU0
+ 29h2CpKk48teQ1ycnpnVvdDC0/8P1dnaxyEje4R7YwqrO1Aa6WTI+jseaq0MfUPKt1
+ 8Gwn7AHjjqaqBo7ej5Z4XG+EbULUVRuFS5jRGv+aUPk8rnyiagQjMr4NQVfOS5lGPU
+ G724HQghQjxF+Vtz2YV1ReVxuqWQJbk4ptkQ9YDXFw5Re7DzCXz12+qcRsDkedurZx
+ XE6E37syEV7eA==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id 21D971F0A83;
- Thu, 17 Dec 2026 18:56:52 +0300 (MSK)
+ by isrv.corpit.ru (Postfix) with ESMTP id 382361F0A6D;
+ Thu, 17 Dec 2026 18:55:43 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id 1FA2147BD3C;
- Thu, 17 Dec 2026 18:56:52 +0300 (MSK)
+ by tsrv.corpit.ru (Postfix) with ESMTP id 340F947BD34;
+ Thu, 17 Dec 2026 18:55:43 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id 1A18AF0292; Thu, 17 Dec 2026 18:56:52 +0300 (MSK)
+ id 217EAF0282; Thu, 17 Dec 2026 18:55:43 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org, "Chang S. Bae" <chang.seok.bae@intel.com>,
- Zhao Liu <zhao1.liu@intel.com>, Paolo Bonzini <pbonzini@redhat.com>,
- Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-11.1.5 01/56] i386/cpu: Remove AMX-TF32 CPUID bit from
- Diamond Rapids
-Date: Thu, 17 Dec 2026 18:54:55 +0300
-Message-ID: <20261217155557.2570656-1-mjt@tls.msk.ru>
+Cc: qemu-stable@nongnu.org, Tristan Madani <tristan@talencesecurity.com>,
+ =?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>,
+ Thomas Huth <thuth@redhat.com>, Michael Tokarev <mjt@tls.msk.ru>
+Subject: [Stable-10.0.17 46/52] hw/display/tcx: validate blit source address
+ against VRAM size
+Date: Thu, 17 Dec 2026 18:55:07 +0300
+Message-ID: <20261217155527.2551635-46-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
-References: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
+In-Reply-To: <qemu-stable-10.0.17-20261217183944@cover.tls.msk.ru>
+References: <qemu-stable-10.0.17-20261217183944@cover.tls.msk.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 Received-SPF: pass client-ip=212.248.84.144; envelope-from=mjt@tls.msk.ru;
  helo=isrv.corpit.ru
@@ -68,48 +69,64 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: "Chang S. Bae" <chang.seok.bae@intel.com>
+From: Tristan Madani <tristan@talencesecurity.com>
 
-A recent update (rev. 62) to the Intel document [1] clarifies that the
-feature will not be implemented on Diamond Rapids. Listing it would
-result in spurious warnings due to the mismatch. Remove the feature from
-the CPU model.
+The TCX blitter's source address (adsr) is extracted from the
+guest-written MMIO value as a 24-bit field (max 16 MB) but never
+validated against the VRAM allocation size. The standard TCX VRAM
+is 1 MB with a total allocation of 9 MB. A guest can trigger a
+blit with a source address up to 16 MB, causing memcpy() to read
+up to 7 MB past the allocation.
 
-Note [1] (rev. 63) now clarifies that the CPUID bit is reserved rather
-than removed. So, the existing CPUID bit enumeration does not conflict
-with it and can be retained.
+The read data is copied into guest-visible VRAM, enabling host
+memory disclosure. Reading unmapped memory causes SIGSEGV.
 
-[1] Intel Architecture Instruction Set Extensions and Future Features
+Both tcx_blit_writel() and tcx_rblit_writel() are affected. Add
+validation for both source and destination addresses.
 
-Cc: qemu-stable@nongnu.org # v11.0+
-Reviewed-by: Zhao Liu <zhao1.liu@intel.com>
-Signed-off-by: Chang S. Bae <chang.seok.bae@intel.com>
-Link: https://lore.kernel.org/r/20261119183717.962303-1-chang.seok.bae@intel.com
-Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
-(cherry picked from commit ac27a3d0af81d7cdeec20be821d51a9608e041bf)
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/4651
+Cc: qemu-stable@nongnu.org
+Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
+Message-ID: <20261025173625.3372689-7-tristan@talencesecurity.com>
+Reviewed-by: Marc-André Lureau <marcandre.lureau@redhat.com>
+Signed-off-by: Thomas Huth <thuth@redhat.com>
+(cherry picked from commit 4001fd18de2d4f12d03f73a7a7b7c13d850bf9ea)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
-diff --git a/target/i386/cpu.c b/target/i386/cpu.c
-index 2adc8c1b659..7ac8b9f1c3e 100644
---- a/target/i386/cpu.c
-+++ b/target/i386/cpu.c
-@@ -5726,8 +5726,7 @@ static const X86CPUDefinition builtin_x86_defs[] = {
-             CPUID_1E_1_EAX_AMX_INT8_ALIAS | CPUID_1E_1_EAX_AMX_BF16_ALIAS |
-             CPUID_1E_1_EAX_AMX_COMPLEX_ALIAS |
-             CPUID_1E_1_EAX_AMX_FP16_ALIAS | CPUID_1E_1_EAX_AMX_FP8 |
--            CPUID_1E_1_EAX_AMX_TF32 | CPUID_1E_1_EAX_AMX_AVX512 |
--            CPUID_1E_1_EAX_AMX_MOVRS,
-+            CPUID_1E_1_EAX_AMX_AVX512 | CPUID_1E_1_EAX_AMX_MOVRS,
-         .features[FEAT_29_0_EBX] = CPUID_29_0_EBX_APX_NCI_NDD_NF,
-         /*
-          * Though this bit will be set by avx_version=2, it's better to
+diff --git a/hw/display/tcx.c b/hw/display/tcx.c
+index 2cfc1e8f01d..e0a83072916 100644
+--- a/hw/display/tcx.c
++++ b/hw/display/tcx.c
+@@ -577,6 +577,10 @@ static void tcx_blit_writel(void *opaque, hwaddr addr,
+         addr = (addr >> 3) & 0xfffff;
+         adsr = val & 0xffffff;
+         len = ((val >> 24) & 0x1f) + 1;
++        if (addr + len > s->vram_size ||
++            (adsr != 0xffffff && adsr + len > s->vram_size)) {
++            return;
++        }
+         if (adsr == 0xffffff) {
+             memset(&s->vram[addr], s->tmpblit, len);
+             if (s->depth == 24) {
+@@ -609,6 +613,10 @@ static void tcx_rblit_writel(void *opaque, hwaddr addr,
+         addr = (addr >> 3) & 0xfffff;
+         adsr = val & 0xffffff;
+         len = ((val >> 24) & 0x1f) + 1;
++        if (addr + len > s->vram_size ||
++            (adsr != 0xffffff && adsr + len > s->vram_size)) {
++            return;
++        }
+         if (adsr == 0xffffff) {
+             memset(&s->vram[addr], s->tmpblit, len);
+             if (s->depth == 24) {
 -- 
 2.47.3
 
