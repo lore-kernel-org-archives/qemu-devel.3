@@ -1,75 +1,63 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A214B606A31D
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 22:21:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0096606A31D
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 22:21:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GB/wcYPs
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=xijiuwCK
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeJmB-0005zu-BS; Thu, 17 Dec 2026 17:16:41 -0500
+	id 1xeJhT-00013i-3d; Thu, 17 Dec 2026 17:11:54 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <stefanha@redhat.com>)
- id 1xeEUM-0000Tp-3I
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 11:38:17 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
+ id 1xeEQ4-00082z-86; Thu, 17 Dec 2026 11:33:41 -0500
+Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <stefanha@redhat.com>)
- id 1xeEU6-0005v3-JN
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 11:37:49 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797525411;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=uc9DDcDM4lt3pOaz3zqmy3j4ct1WDgV8Z1n/N/7mM+A=;
- b=GB/wcYPslLpSSOBrYLlE0iXF9sm5m2GxbFEmfE1HYY5uuCJ/NKMcKhzDEEk/Pw5k5uviBW
- NJUH2eDa2mEyLlpOJ/4+AMer0whlwHtk3WVwBXA5/oMahKy/LcqknVzxPSvRCjTjLhKN03
- DmiwyoHNKgkzZOWPCbI4sIipDshJrr4=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-344-gPBW3wCzMM-1MMCRhfbEFA-1; Thu,
- 17 Dec 2026 16:36:47 +0000
-X-MC-Unique: gPBW3wCzMM-1MMCRhfbEFA-1
-X-Mimecast-MFC-AGG-ID: gPBW3wCzMM-1MMCRhfbEFA_1797525406
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id E419E180048E; Thu, 17 Dec 2026 16:36:45 +0000 (UTC)
-Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com
- [10.4.224.30])
- by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id D90991956086; Thu, 17 Dec 2026 16:36:44 +0000 (UTC)
-Date: Thu, 17 Dec 2026 11:36:43 -0500
-From: Stefan Hajnoczi <stefanha@redhat.com>
-To: Stefano Garzarella <sgarzare@redhat.com>
-Cc: qemu-devel@nongnu.org, Stefano Garzarella <sgarzare@osdev.it>,
- Ani Sinha <anisinha@redhat.com>, "Michael S . Tsirkin" <mst@redhat.com>,
- Gerd Hoffmann <kraxel@redhat.com>
-Subject: Re: [PATCH] MAINTAINERS: Update Stefano Garzarella's email address
-Message-ID: <20261217163643.GD18287@shajnocz.csb>
-References: <20261217152801.745877-1-sgarzare@redhat.com>
+ (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
+ id 1xeEPr-0006Pv-5e; Thu, 17 Dec 2026 11:33:20 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
+ t=1797523016; bh=9o2wkPHShNR3d9FO4IfQnfb9/oxkM428sRcjxjc6X5c=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References;
+ b=xijiuwCKjtUoEKnBccaa7vu55DlI760ahd0jd21OpHl7oMjA3lpDJ0WsmYixjsoT7
+ JMWg0SMY0YUC8oWuGAkXnZrH68xxpP0z1BOYfY+iGSlBGvllVrPY2T0tV33RXtvn7Q
+ +Tt5Pn/ahKx8eh/fCSkxLuhGnwvkorv282ZWOHu1ZyJX83Dcd2eQmy8q/3CvFruYpQ
+ ipXO7dpQkYxLnruyoo02xRGAhHO9pQjspMIEMVSeLrUs7IbFpluUMbUO7hzMKHcaY2
+ rxOOoV9449W1BYGm8znjGmKJ+U676qUxjQjNRC3IqA0r+eWBr+l26aSRAlBuPpOaBT
+ +YVRDeuY/M0bg==
+Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
+ by isrv.corpit.ru (Postfix) with ESMTP id C2DA81F0ADA;
+ Thu, 17 Dec 2026 18:56:56 +0300 (MSK)
+Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
+ by tsrv.corpit.ru (Postfix) with ESMTP id C020F47BD6C;
+ Thu, 17 Dec 2026 18:56:56 +0300 (MSK)
+Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
+ id 955B1F02EA; Thu, 17 Dec 2026 18:56:56 +0300 (MSK)
+From: Michael Tokarev <mjt@tls.msk.ru>
+To: qemu-devel@nongnu.org
+Cc: qemu-stable@nongnu.org,
+ =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ Peter Maydell <peter.maydell@linaro.org>, Michael Tokarev <mjt@tls.msk.ru>
+Subject: [Stable-11.1.5 45/56] net: Handle QIO_CHANNEL_ERR_BLOCK in
+ net_stream_data_send()
+Date: Thu, 17 Dec 2026 18:55:39 +0300
+Message-ID: <20261217155557.2570656-45-mjt@tls.msk.ru>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
+References: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217152801.745877-1-sgarzare@redhat.com>
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=stefanha@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -37
-X-Spam_score: -3.8
-X-Spam_bar: ---
-X-Spam_report: (-3.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.98,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=212.248.84.144; envelope-from=mjt@tls.msk.ru;
+ helo=isrv.corpit.ru
+X-Spam_score_int: -19
+X-Spam_score: -2.0
+X-Spam_bar: --
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -81,25 +69,52 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 17, 2026 at 04:28:01PM +0100, Stefano Garzarella wrote:
-> From: Stefano Garzarella <sgarzare@redhat.com>
-> 
-> Switch to a personal email account.
-> 
-> Signed-off-by: Stefano Garzarella <sgarzare@redhat.com>
-> ---
->  MAINTAINERS | 8 ++++----
->  .mailmap    | 1 +
->  2 files changed, 5 insertions(+), 4 deletions(-)
+From: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 
+Commit 1f9c890fa3b6 ("net: stream: move to QIO to enable additional
+parameters") changed a recv() call to qio_channel_read(), but kept
+the errno test.
+A would-block read is reported as QIO_CHANNEL_ERR_BLOCK, not -1 with
+EWOULDBLOCK, so it fell through to net_fill_rstate() with a negative
+size and hit its assertion. Check the QIO result instead and return
+G_SOURCE_CONTINUE.
 
-Reviewed-by: Stefan Hajnoczi <stefanha@redhat.com>
+Cc: qemu-stable@nongnu.org
+Fixes: 1f9c890fa3b6 ("net: stream: move to QIO to enable additional parameters")
+Reported-by: Peter Maydell <peter.maydell@linaro.org>
+Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+Reviewed-by: Peter Maydell <peter.maydell@linaro.org>
+Message-ID: <20261208153541.89661-2-philmd@oss.qualcomm.com>
+(cherry picked from commit 5b88a02799072d2caa59544eeca431a41c17b9f2)
+Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
+
+diff --git a/net/stream_data.c b/net/stream_data.c
+index 73b45da9fe3..f376d6a1847 100644
+--- a/net/stream_data.c
++++ b/net/stream_data.c
+@@ -97,11 +97,9 @@ gboolean net_stream_data_send(QIOChannel *ioc, GIOCondition condition,
+     const char *buf;
+ 
+     size = qio_channel_read(d->ioc, buf1, sizeof(buf1), NULL);
+-    if (size < 0) {
+-        if (errno != EWOULDBLOCK) {
+-            goto eoc;
+-        }
+-    } else if (size == 0) {
++    if (size == QIO_CHANNEL_ERR_BLOCK) {
++        return G_SOURCE_CONTINUE;
++    } else if (size <= 0) {
+         /* end of connection */
+     eoc:
+         d->ioc_read_tag = 0;
+-- 
+2.47.3
 
 
