@@ -1,51 +1,50 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AD60606A31D
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 18:30:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B528C606A334
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 18:33:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=rV1/4XsB
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=Y6QaW8Bz
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeG9y-0003HO-9R; Thu, 17 Dec 2026 13:25:09 -0500
+	id 1xeGD5-0004It-4R; Thu, 17 Dec 2026 13:28:24 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeECo-0004hW-Gd; Thu, 17 Dec 2026 11:20:02 -0500
+ id 1xeEFA-0005Pk-Vf; Thu, 17 Dec 2026 11:22:27 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xeECV-0005YL-Tn; Thu, 17 Dec 2026 11:19:37 -0500
+ id 1xeEEz-00075r-Ug; Thu, 17 Dec 2026 11:22:08 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1797523015; bh=eCauscVJ2vqVwV4hcJVGgT5rBAfjqujxvSMm7A2lj34=;
+ t=1797522943; bh=Ex5uMdds+vnq+dU/5lxeHO42PSnhQYDj0KdEPH/8hjs=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=rV1/4XsBjF1isgqSJM9qo+Y/bLD6coA5jFxMHx68ReuQjQQQDqVfrkVtO4cV/geIk
- JTLfGiWAhGFtDbIbUW4c7oVgyo3Xn1vJzR488qFl+3VnNalRmmhUbaGLkHpWrutV5j
- F21zz2DRPZndrtRswUzkGXfDvpaCNi6S1vLK+JDWUNG7GQSnMaQmcG386SFE5G+jqw
- +UbbnC7BJG22IdlfHKV9xv5g4Klp65fjRL0B3JBjUxpkggY+np4s/W8N0mJgWAkDzz
- eVI5AMxl+iPrUlctlMifrk1XGHVfXqGDNU+Rbk+by+jf7ylYNhsL4e/+PzBc48BnV5
- IOleeMOiJypJQ==
+ b=Y6QaW8BzVj831Z0Zc9W5LOEDlW/unhQijDqm9wEYbIs1d7z1mE26hEvojLneqaLQ4
+ C8WTpeh1wzyB5xo/C5k0KpPybLpdei3ulEi25UUO/rhJhTMpOzt/MtvDewYR242vXJ
+ KKOnlaCNx4SImqlE9Lg/tq3NyggZyYzJVEWvgDsQDFzISM44ktIpfT3zGd8zVexbr0
+ lHsNC+0H6NUBsExCZW+rPwNZR9LkYU4cmv+8XJY+DVwAiXDovyZLjATVDFQ0/f4313
+ Tf+mxb/swnmOojGNDCpQo/ewz0qOow4sGixCNgBU0l1hieUiOZhIjgQ+XtFpIvKA8c
+ K5XE30hl5hnEw==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id 285BF1F0AAB;
- Thu, 17 Dec 2026 18:56:55 +0300 (MSK)
+ by isrv.corpit.ru (Postfix) with ESMTP id 55EBE1F0A7A;
+ Thu, 17 Dec 2026 18:55:43 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id 25DD947BD50;
- Thu, 17 Dec 2026 18:56:55 +0300 (MSK)
+ by tsrv.corpit.ru (Postfix) with ESMTP id 4C3AD47BD39;
+ Thu, 17 Dec 2026 18:55:43 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id 1B443F02BA; Thu, 17 Dec 2026 18:56:55 +0300 (MSK)
+ id 31FECF028C; Thu, 17 Dec 2026 18:55:43 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org, David Woodhouse <dwmw@amazon.co.uk>,
- Hui Peng <benquike@gmail.com>, Paul Durrant <paul@xen.org>,
- Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-11.1.5 21/56] hw/xen: Validate grant copy segments against
- the page size
-Date: Thu, 17 Dec 2026 18:55:15 +0300
-Message-ID: <20261217155557.2570656-21-mjt@tls.msk.ru>
+Cc: qemu-stable@nongnu.org, Matt Turner <mattst88@gmail.com>,
+ Helge Deller <deller@gmx.de>, Michael Tokarev <mjt@tls.msk.ru>
+Subject: [Stable-10.0.17 51/52] target/hppa: Fix base modification of PA 2.0
+ prefetches
+Date: Thu, 17 Dec 2026 18:55:12 +0300
+Message-ID: <20261217155527.2551635-51-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
-References: <qemu-stable-11.1.5-20261217183948@cover.tls.msk.ru>
+In-Reply-To: <qemu-stable-10.0.17-20261217183944@cover.tls.msk.ru>
+References: <qemu-stable-10.0.17-20261217183944@cover.tls.msk.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -68,74 +67,53 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: David Woodhouse <dwmw@amazon.co.uk>
+From: Matt Turner <mattst88@gmail.com>
 
-Reject a grant copy segment whose offset and length reach beyond the
-granted page, matching Xen's GNTST_bad_copy_arg behaviour, in both the
-emulated gnttab backend and the libxengnttab fallback. The only current
-caller, xen-block, already bounds its segments to a single page.
+A PA 2.0 load to %r0 is a prefetch, but its base modification still
+occurs.  trans_nop_addrx adds the unscaled index register to the base,
+which is right only for the unscaled indexed form: ldw,mb 8(%r3),%r0
+left %r3 alone, and ldwx,s,m with an index of 3 added 3 rather than 12.
+Form the offset in trans_nop_addrx as a load does.  Its other users,
+fdc, fic and pdc, have neither a displacement nor a scale, so they are
+unchanged.
 
-Fixes: b08d88e30f06 ("hw/xen: Add emulated implementation of grant table operations")
-Fixes: c412ba47b2ec ("hw/xen: Add gnttab operations to allow redirection to internal emulation")
-Fixes: CVE-2026-123074: xen_gnttab grant_copy OOB access
-Reported-by: Hui Peng <benquike@gmail.com>
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4525
-Reviewed-by: Paul Durrant <paul@xen.org>
-Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
-(cherry picked from commit 3956cee34f3afc914c0e64b3655dfd600a9d8d8a)
+Fixes: b5caa17cdaf1 ("target/hppa: Implement pa2.0 data prefetch instructions")
+Cc: qemu-stable@nongnu.org
+Signed-off-by: Matt Turner <mattst88@gmail.com>
+Reviewed-by: Helge Deller <deller@gmx.de>
+Signed-off-by: Helge Deller <deller@gmx.de>
+(cherry picked from commit 7cc373428841a48611321fecd234b9e950b7edd0)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
-diff --git a/hw/i386/kvm/xen_gnttab.c b/hw/i386/kvm/xen_gnttab.c
-index 26d1febac4d..6e0038b22ff 100644
---- a/hw/i386/kvm/xen_gnttab.c
-+++ b/hw/i386/kvm/xen_gnttab.c
-@@ -473,6 +473,16 @@ static int xen_be_gnttab_copy(struct xengntdev_handle *xgt, bool to_domain,
-         void *page;
-         uint32_t ref = to_domain ? seg->dest.foreign.ref :
-             seg->source.foreign.ref;
-+        off_t offset = to_domain ? seg->dest.foreign.offset :
-+            seg->source.foreign.offset;
-+
-+        if (offset < 0 || offset > XEN_PAGE_SIZE ||
-+            seg->len > XEN_PAGE_SIZE - offset) {
-+            if (errp) {
-+                error_setg(errp, "grant copy segment out of page bounds");
-+            }
-+            return -EINVAL;
-+        }
+diff --git a/target/hppa/translate.c b/target/hppa/translate.c
+index b848c23645d..55ff3f75aa0 100644
+--- a/target/hppa/translate.c
++++ b/target/hppa/translate.c
+@@ -2500,13 +2500,12 @@ static bool trans_getshadowregs(DisasContext *ctx, arg_getshadowregs *a)
+ static bool trans_nop_addrx(DisasContext *ctx, arg_ldst *a)
+ {
+     if (a->m) {
+-        TCGv_i64 dest = dest_gpr(ctx, a->b);
+-        TCGv_i64 src1 = load_gpr(ctx, a->b);
+-        TCGv_i64 src2 = load_gpr(ctx, a->x);
++        TCGv_i64 addr, ofs;
  
-         page = xen_be_gnttab_map_refs(xgt, 1, domid, &ref, prot);
-         if (!page) {
-diff --git a/hw/xen/xen-operations.c b/hw/xen/xen-operations.c
-index e00983ec447..bf0ec040bcf 100644
---- a/hw/xen/xen-operations.c
-+++ b/hw/xen/xen-operations.c
-@@ -50,6 +50,17 @@ static int libxengnttab_fallback_grant_copy(xengnttab_handle *xgt,
- 
-     for (i = 0; i < nr_segs; i++) {
-         XenGrantCopySegment *seg = &segs[i];
-+        off_t offset = to_domain ? seg->dest.foreign.offset :
-+            seg->source.foreign.offset;
-+
-+        if (offset < 0 || offset > XEN_PAGE_SIZE ||
-+            seg->len > XEN_PAGE_SIZE - offset) {
-+            if (errp) {
-+                error_setg(errp, "grant copy segment out of page bounds");
-+            }
-+            rc = -EINVAL;
-+            goto done;
-+        }
- 
-         refs[i] = to_domain ? seg->dest.foreign.ref :
-             seg->source.foreign.ref;
+         /* The only thing we need to do is the base register modification.  */
+-        tcg_gen_add_i64(dest, src1, src2);
+-        save_gpr(ctx, a->b, dest);
++        form_gva(ctx, &addr, &ofs, a->b, a->x, a->scale ? a->size : 0,
++                 a->disp, a->sp, a->m, MMU_DISABLED(ctx));
++        save_gpr(ctx, a->b, ofs);
+     }
+     ctx->null_cond = cond_make_f();
+     return true;
 -- 
 2.47.3
 
