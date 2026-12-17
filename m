@@ -1,85 +1,94 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF155606A31D
-	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 05:19:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9B38606A31D
+	for <qemu-devel@archiver.kernel.org>; Thu, 17 Dec 2026 05:19:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AnwNusGt
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rWyG9MAE
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xe3t7-0007Uy-AR; Thu, 17 Dec 2026 00:18:45 -0500
+	id 1xe3t7-0007W3-SW; Thu, 17 Dec 2026 00:18:45 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from
- <3UWQjawsKCgg0w2zi3xivliowwotm.kwuymu2-lm3mtvwvov2.wzo@flex--souravpanda.bounces.google.com>)
- id 1xe341-0001ht-TK
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 23:25:57 -0500
-Received: from mail-oi1-x247.google.com ([2607:f8b0:4864:20::247])
+ (Exim 4.90_1) (envelope-from <arisetty@gmail.com>)
+ id 1xe1Lk-0004KZ-N8
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 21:36:08 -0500
+Received: from mail-dy1-x132a.google.com ([2607:f8b0:4864:20::132a])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from
- <3UWQjawsKCgg0w2zi3xivliowwotm.kwuymu2-lm3mtvwvov2.wzo@flex--souravpanda.bounces.google.com>)
- id 1xe340-0000o3-9u
- for qemu-devel@nongnu.org; Wed, 16 Dec 2026 23:25:57 -0500
-Received: by mail-oi1-x247.google.com with SMTP id
- 5614622812f47-5804a635d4eso406344b6e.2
- for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 20:25:55 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <arisetty@gmail.com>)
+ id 1xe1Lj-0004wx-5V
+ for qemu-devel@nongnu.org; Wed, 16 Dec 2026 21:36:08 -0500
+Received: by mail-dy1-x132a.google.com with SMTP id
+ 5a478bee46e88-387609bc451so591731eec.1
+ for <qemu-devel@nongnu.org>; Wed, 16 Dec 2026 18:36:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797481554; x=1798086354; darn=nongnu.org;
- h=content-type:cc:to:from:subject:message-id:mime-version:date:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=Gi1NhJotb1EistNQkcXnAuCaCI05NiB5lSXqoJhm5/Y=;
- b=AnwNusGtu0ewukpLTI8hYxBqIl83dlyCHVkA9/lXWrhHswPntzQrIrQ+xJ6FpPURnB
- svTk07XB6YefyTetItv3DgyKTUKqnnX2IdZrAVeiN2bir/TNorzTYdnFbO6ayAx/HY+z
- WrlZrXaHFAqEybNOPjn2w0y7KWgZs10cdSNLJe0ODx/xOxn4r0Cy+oTww9u6MVrif1Fr
- lk9ZkZKov4XILM2ZnY7xSL5g2LGoLkYB89yG5efPLFa2tFeso8svVXSeQ1S0IARLMhgJ
- MATTDo78VGwUk/5l79jPI1l6c+6eW7ZEPtCCAcmOP8evrP+9o/SMBqgh7RJE/eppVHGZ
- dmCg==
+ d=gmail.com; s=20260707; t=1797474965; x=1798079765; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=v2j1ne5QaQhqXIHLg4esJ8bIjousoEVD/6WeLtnaMLU=;
+ b=rWyG9MAE9WWswG2u9vTyRDNVBtFcGQia2v51F1I/I4iouULVCK6vTHZbnreBgWVyHn
+ LZ3EJrRlmBYn8vmJ9gjNjnOXNLbO0M3GAILN6ckvRlzlvx6mYUq1LniS08yDN7DFOcD1
+ whccJsfj8703t/byNXmevG0Q6zAJIPtpPfOm+E+9GGNVb9zwGssEiNqFMgCfmAknvlLq
+ +PMPs4MGqgMGq8AMmpQZI20ICkRHjPQeltpunz1cgdUJ8LykPk+InporrcVFGqrO7u56
+ WFPtyvyb2UR2SvRkoK2Fbvab/fMYNYhS4TlWji5sksKpR7bs7FMm942/aQ1ecPzeQYeC
+ Uc1w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797481554; x=1798086354;
- h=content-type:cc:to:from:subject:message-id:mime-version:date
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=Gi1NhJotb1EistNQkcXnAuCaCI05NiB5lSXqoJhm5/Y=;
- b=oPuzWctzl935HI1Xo1GntFU+emjq+VN2Lgjthf1bP5mB2fqrriNec+wbv5iTpTB68U
- 1VJ1dUs7YD7JetiO5QWpB+2cjGAYVqyEg2iCPzZeqBw6zY4gt064lw0ZyR5USsYq0idE
- Djb9vvl9Ao5LQCkL+xq8fTlR+4AP2wY6WfIlXu4E4k9+qIRpfl4PgfAUJOVWLoxI8HrW
- 2PuiK/MUMDDdLS4CnrUsnWXPhUdCW2ToBhEvx3F6bfFbZ+Mwqcl5jcV2kuQmTXmkQy5E
- yaE0HuT1KdmiEpIhM/C8CzZyYX5wFyWnjDYaONS2zJihGug288EK1Z6DieqAcz7Ky6vg
- u5Lg==
-X-Gm-Message-State: AB4q+uECc5LSmegIDiPO7KqslZ9AVt52t+vjuFTVy709slmJZUQi7h3W
- IPJE+hYeBVg1e5i+fiJtAGTv+XZ+1vLGofgVhlFn+EJCWeWqNWGQxByg1raDWa0ZrdUmtW6pDRV
- HyepqktmSAEpdaIs2oHO09UrLhCXUgZFIDItXDzAMqfa2qI0N+GSSz73Hdw4qGFRSGhKYbFkANz
- iK5HNbb5WxFkH0v/SxF2Ydzg/Fyd4kCX+8SQ+HRULrEXNjAHcft4gq1kwRg9POZw==
-X-Received: from jabfx14.prod.google.com ([2002:a05:6638:1e0e:b0:624:4683:b9])
- (user=souravpanda job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:1487:b0:510:7dc8:5ff7 with SMTP id
- 5614622812f47-58272978855mr369289b6e.19.1797481553828; 
- Wed, 16 Dec 2026 20:25:53 -0800 (PST)
-Date: Thu, 17 Dec 2026 04:25:49 +0000
-X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261217042552.1929711-1-souravpanda@google.com>
-Subject: [RFC PATCH 0/3] virtio-pmem: add VIRTIO_PMEM_F_DISCARD
-From: Sourav Panda <souravpanda@google.com>
+ d=1e100.net; s=20260707; t=1797474965; x=1798079765;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=v2j1ne5QaQhqXIHLg4esJ8bIjousoEVD/6WeLtnaMLU=;
+ b=CpugvSqF96XpvsmIx8e0AxQznNm/J7+p3Wtpm68ExRs/tA6Eox4N3gKSxea3myBt/9
+ MTSbJASqoMeJu/NBlhk1LCDKBzGRzFj0HIrmcZx8e/vMbQ3cDrA7zAuvCpDn0pA1QIk3
+ FsBvTNAzV7ZrC5t9CSZt3JtSFQJP2BplfpaTrm8Ek9IzzND8IChFuhf1U+fyrDPSn5ml
+ 8mavULObqo/4013MiWIlSq6hpLNNHAR13TDBqGr+ydnh13XqlpnGWXnvxMHQdfobtWge
+ t0pnGbS2jrEKw8HUrQCwrygJb3vswXb6XkQmuiRIVIyLATTayPz2IGFBixHkhnnQkuZO
+ ZL1A==
+X-Gm-Message-State: AB4q+uEPjJjn7dcCPj15dyOtXu4SyApt5cEYOw1VzDPInk2hphudXAgx
+ 9Z/JyFpW74e2Az3FmAqu0ZS3IVGNMozzK8gxgdQ70Fa6KQDP5IGscHZkQA7xJQ==
+X-Gm-Gg: AZFdTZeYUM2zH2o2gYWlO7fyrEN7ajGPxoAf0WbTIfURt++vamOz9p7nvZArEU0eWaf
+ f4bWdwsexYXDMCIY2k1+0sRNVaVqAtgkHlX2raVE39m+DfSVDX9sxcmkBYElJVAtg2BGY5ECEf7
+ eIUqAYGH4euwacT10GgvlOSP+g9hNdZUn5B+4PAcv68DLSwehTexcdCrc+rQivpe90BlzIx0+38
+ +kNUwhnISn9aBSAyNlyK25Yb+OacIOzHhV/X/PnidKBekbcVwDytQjV5lTCs8O1ZHOkM1wXcOYW
+ TXe3nWyVAH3IjRj4pogsJOK1+1JOM4q/RK3Dvqy/Jfnp2Wqzlmli7mp3/YWXfJD9BdLBJOGIQBv
+ 2v30ZLbasw+9Slck5SJddFRyJ0fzWd743sJDd21+mudKVaYcKR9HUwaoAyg7//cchKwKj3ruqKi
+ 5tLYdJswFlfXYNYVcoO0HMppR2gMyq5ZNIMj84ESyTkPKc/V/hhiYWV3u8fV7wS+ISQlLbS8TB9
+ ZxXjQXpTUZgkWBetuNBQaD10PDiepmITylcZzJYiiZJc+Qkf46Fgij2JD/OF5Kic1FSNBObrJK2
+ A36bUzmckY516egSnRDiBvirGvaVoF0n2zOSuSddh6lovqVC2pm4OVaj6qlYQgBtbWqNmcJ9Xe+
+ OMqbpwHRjHpmd8fU=
+X-Received: by 2002:a05:7301:4185:b0:383:9f52:e54d with SMTP id
+ 5a478bee46e88-38a725f283cmr384680eec.8.1797474964896; 
+ Wed, 16 Dec 2026 18:36:04 -0800 (PST)
+Received: from sjc-mpif4.attlocal.net
+ ([2600:1700:38c1:3ae0:7886:a5cb:2b9a:bbe2])
+ by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-38a41a30a7csm15613343eec.17.2026.12.16.18.36.04
+ (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+ Wed, 16 Dec 2026 18:36:04 -0800 (PST)
+From: Chakravarthy Arisetty <arisetty@gmail.com>
+X-Google-Original-From: Chakravarthy Arisetty <carisett@akamai.com>
 To: qemu-devel@nongnu.org
-Cc: mst@redhat.com, pankaj.gupta.linux@gmail.com, david@kernel.org, 
- cohuck@redhat.com, pbonzini@redhat.com, pierrick.bouvier@oss.qualcomm.com, 
- souravpanda@google.com
-Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::247;
- envelope-from=3UWQjawsKCgg0w2zi3xivliowwotm.kwuymu2-lm3mtvwvov2.wzo@flex--souravpanda.bounces.google.com;
- helo=mail-oi1-x247.google.com
-X-Spam_score_int: -95
-X-Spam_score: -9.6
-X-Spam_bar: ---------
-X-Spam_report: (-9.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_MED=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- USER_IN_DEF_DKIM_WL=-7.5 autolearn=ham autolearn_force=no
+Cc: stefanb@linux.vnet.ibm.com, armbru@redhat.com, eblake@redhat.com,
+ Chakravarthy Arisetty <carisett@akamai.com>
+Subject: [PATCH 0/2] backends/tpm: add vTPM health check ping and QMP interface
+Date: Wed, 16 Dec 2026 18:35:59 -0800
+Message-ID: <20261217023601.32726-1-carisett@akamai.com>
+X-Mailer: git-send-email 2.50.1
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::132a;
+ envelope-from=arisetty@gmail.com; helo=mail-dy1-x132a.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Thu, 17 Dec 2026 00:18:41 -0500
+X-Mailman-Approved-At: Thu, 17 Dec 2026 00:18:39 -0500
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -90,61 +99,73 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-21.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This is the device side of VIRTIO_PMEM_F_DISCARD, for trying the Linux
-series below.  The feature lets a guest tell the device that ranges of
-a virtio-pmem region are no longer needed; QEMU punches the holes in
-the backing file and the ranges read as zeroes.
+Hi all,
 
-It is an RFC because the feature bit is not in the virtio specification
-yet.  The specification change is under review:
+This series adds a lightweight health-check mechanism for QEMU's
+tpm-emulator backend to detect hung or unresponsive swtpm processes.
 
-https://lore.kernel.org/all/20261215034222.3075178-1-souravpanda@google.com/
+Motivation
+----------
+When an external swtpm daemon stops responding (e.g., due to a stall or
+deadlock), QEMU currently has no proactive way to detect the outage
+over the control channel and surface it to management layers.
 
-Linux driver and device-dax series:
+Summary of changes
+------------------
+Patch 1 adds CMD_PING (0x14) / PTM_PING definitions to tpm_ioctl.h,
+a generic tpm_backend_ping() hook, a periodic health-check timer in
+tpm-emulator (5s interval, 1s timeout), and stale-response draining
+(tpm_emulator_drain_stale_ping()) so delayed responses from a timed-out
+ping do not desynchronize subsequent control commands (such as
+CMD_SET_LOCALITY or CMD_CANCEL_TPM_CMD) when swtpm resumes.
 
-https://lore.kernel.org/linux-mm/20261214030448.2826328-1-souravpanda@google.com/
+Patch 2 adds TPMHealthInfo, the on-demand query-tpm-health QMP command
+(returning health status and round-trip latency per backend), and the
+edge-triggered TPM_HEALTH_CHANGED QMP event on state transitions.
 
-To try it, with the kernel series applied in the guest:
+Companion swtpm change
+----------------------
+This series depends on adding CMD_PING (0x14) support to swtpm over
+the control channel. I will coordinate the corresponding swtpm patch
+in parallel.
 
-    -object memory-backend-file,id=mem1,share=on,mem-path=pmem.img,size=4G
-    -device virtio-pmem-pci,memdev=mem1,id=nv1,discard=on
+Testing
+-------
+Verified against a live swtpm-backed guest (with -smp 2 and tpm-crb)
+by pausing and resuming swtpm with SIGSTOP / SIGCONT:
+- Sending SIGSTOP triggers a PTM_PING timeout and emits
+  TPM_HEALTH_CHANGED with "healthy": false.
+- Sending SIGCONT recovers the channel, drains any delayed ping
+  response bytes without control-channel desynchronization, and emits
+  TPM_HEALTH_CHANGED with "healthy": true.
+- Subsequent query-tpm-health calls and guest TPM commands succeed
+  without guest vCPU lockups.
 
-Then, in the guest, create a device-dax instance on the region and run
-the selftest from the kernel series:
+AI-used-for: code, docs
 
-    DAXDEV=/dev/dax0.0 tools/testing/selftests/dax/devdax_discard
+Chakravarthy Arisetty (2):
+  backends/tpm: add PTM_PING health check over swtpm control channel
+  qapi/tpm: add query-tpm-health command and TPM_HEALTH_CHANGED event
 
-The allocated size of pmem.img on the host drops by what was discarded.
+ backends/tpm/tpm_backend.c   |  12 +++
+ backends/tpm/tpm_emulator.c  | 193 +++++++++++++++++++++++++++++++++++
+ backends/tpm/tpm_ioctl.h     |   2 +
+ include/system/tpm_backend.h |   4 +
+ qapi/tpm.json                |  55 ++++++++++
+ system/tpm.c                 |  37 +++++++
+ 6 files changed, 303 insertions(+)
 
-Patch 1 adds the definitions, patch 2 the device support and patch 3 a
-qtest.
-
-Sourav Panda (3):
-  standard-headers: virtio_pmem: add VIRTIO_PMEM_F_DISCARD definitions
-  virtio-pmem: add a discard property
-  tests/qtest: add a test for the virtio-pmem discard request
-
- docs/system/devices/virtio/virtio-pmem.rst   |  23 ++
- hw/virtio/trace-events                       |   1 +
- hw/virtio/virtio-pmem.c                      | 172 ++++++++-
- include/hw/virtio/virtio-pmem.h              |   6 +
- include/standard-headers/linux/virtio_pmem.h |  49 ++-
- tests/qtest/meson.build                      |   3 +
- tests/qtest/virtio-pmem-test.c               | 385 +++++++++++++++++++
- 7 files changed, 636 insertions(+), 3 deletions(-)
- create mode 100644 tests/qtest/virtio-pmem-test.c
-
-
-base-commit: e2374801a0d8201897006c43ff05173d44308fd8
 -- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+2.50.1 (Apple Git-155)
+
+
 
 
