@@ -1,60 +1,59 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F15F0606A32D
-	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 11:18:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A05A1606A32D
+	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 11:18:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cjfKCIg9
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=T5BuSbVi
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeVxj-0002ph-4F; Fri, 18 Dec 2026 06:17:23 -0500
+	id 1xeVy8-0002xj-0R; Fri, 18 Dec 2026 06:17:54 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xeVxb-0002oB-Rt
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 06:17:17 -0500
+ id 1xeVxl-0002qD-Ap
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 06:17:27 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xeVxZ-0000Au-JZ
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 06:17:15 -0500
+ id 1xeVxi-0000w4-J9
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 06:17:25 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797592632;
+ s=mimecast20190719; t=1797592641;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=Nuc1lfJtSTfoDOgRnM03I4LcX3y6QIyvUw2a4SHDB1o=;
- b=cjfKCIg9Kd7Td8Dfj23sszj5ZC0/m5ctyi0brYuwiOnocpNlIaaFZb6XHKbmLfuhQWGGMd
- TaeY6/JeLUcKBukIQJt2zFncNVPGb0nWbaVL3eyb5rG0PQevOBHeiQO7biY9p+Tfuifo/X
- r0W61sEVpuGNOsU3ETNeq2JkAjdNZ3I=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ bh=xa7jybqgq47S2k4QLMvkL/0QlqkzjnlJtJt76gK8Dq8=;
+ b=T5BuSbVijSBBGWlP5okSiqhvzOsgtZmdxi8/8CBFqFZpIcKlLsr7H31mLbYCOsrnlnEIO6
+ QmC28QMuj3S7GWbWQemVCHbfIrnTl+1PTZKr6grNXWeh7+d9k/4RQQwN+38DLyVA82bQVT
+ GG+CrRZZE5uYOqxC+n4Hgw67NxAkq9s=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-455-fGNoMoTiOLSfx4E5oURgbQ-1; Fri,
- 18 Dec 2026 11:17:09 +0000
-X-MC-Unique: fGNoMoTiOLSfx4E5oURgbQ-1
-X-Mimecast-MFC-AGG-ID: fGNoMoTiOLSfx4E5oURgbQ_1797592628
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-297-ehNG8opPN32kRmPlxSr6WA-1; Fri,
+ 18 Dec 2026 11:17:18 +0000
+X-MC-Unique: ehNG8opPN32kRmPlxSr6WA-1
+X-Mimecast-MFC-AGG-ID: ehNG8opPN32kRmPlxSr6WA_1797592637
 Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com
  (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id E055619560A1
- for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 11:17:07 +0000 (UTC)
+ by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id F2B4019560AA
+ for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 11:17:16 +0000 (UTC)
 Received: from berrange.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com
  [10.4.224.30])
  by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 20C67180047A; Fri, 18 Dec 2026 11:17:06 +0000 (UTC)
+ id 32AE1180047A; Fri, 18 Dec 2026 11:17:16 +0000 (UTC)
 From: =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>
 To: qemu-devel@nongnu.org
 Cc: =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>
-Subject: [PATCH 01/27] qemu-options: fix formatting in 'insecure-input' param
- docs
-Date: Fri, 18 Dec 2026 11:16:38 +0000
-Message-ID: <20261218111704.1516266-2-berrange@redhat.com>
+Subject: [PATCH 09/27] qom: assert that the parent class is secure if object is
+Date: Fri, 18 Dec 2026 11:16:46 +0000
+Message-ID: <20261218111704.1516266-10-berrange@redhat.com>
 In-Reply-To: <20261218111704.1516266-1-berrange@redhat.com>
 References: <20261218111704.1516266-1-berrange@redhat.com>
 X-Archived-By: <archiver.kernel.org>
@@ -90,27 +89,36 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Indentation must use spaces, not tabs, otherwise the follow-on
-text gets turned into a heading bar.
+If an object class is marked as secure, then by extension its parents
+must also be considered secure. Now all current parents have had the
+secure marker added, make this rule explicit by adding an assertion
+during type registration.
+
+This will cause tests to fail (abort) if someone does inconsistent
+marking of the 'secure' attribute across an inheritance chain.
 
 Signed-off-by: Daniel P. Berrangé <berrange@redhat.com>
 ---
- qemu-options.hx | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ qom/object.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/qemu-options.hx b/qemu-options.hx
-index 5fe9d73eaa3..fbd3e005b61 100644
---- a/qemu-options.hx
-+++ b/qemu-options.hx
-@@ -4746,7 +4746,7 @@ SRST
-         Accept insecure configurations requests silently
-     ``insecure-input=warn``
-         Accept insecure configuration requests with repeated warnings
--	on stderr
-+        on stderr
-     ``insecure-input=reject``
-         Reject insecure configuration requests
-     ``insecure-input=crash``
+diff --git a/qom/object.c b/qom/object.c
+index e9ddc0d7577..f7752d7b566 100644
+--- a/qom/object.c
++++ b/qom/object.c
+@@ -367,9 +367,12 @@ static void type_initialize(TypeImpl *ti)
+         type_initialize(parent);
+         GSList *e;
+         int i;
++        bool parent_is_secure_if_object_is_secure =
++            parent->secure || !ti->secure;
+ 
+         g_assert(parent->class_size <= ti->class_size);
+         g_assert(parent->instance_size <= ti->instance_size);
++        g_assert(parent_is_secure_if_object_is_secure);
+         memcpy(ti->class, parent->class, parent->class_size);
+         ti->class->interfaces = NULL;
+ 
 -- 
 2.56.1
 
