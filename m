@@ -1,102 +1,106 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53B7B606A32D
-	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 11:12:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B0A3606A32D
+	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 11:13:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UgeWQv17
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=AZDLZnxp
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeVrP-00052N-Lk; Fri, 18 Dec 2026 06:10:51 -0500
+	id 1xeVtU-0000wt-RU; Fri, 18 Dec 2026 06:13:00 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xeVrE-0004yb-0N
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 06:10:40 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xeVrB-00021S-H9
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 06:10:38 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797592236;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=c+7PUg4huiQ1aBZJGDAJkHc7SmhddYj2xHHQobvgAq0=;
- b=UgeWQv17pgpBAGHOvU9zf21VaOaaAONamqUsW1Ia/SFPju37r6QK6oGuXnifLJhD/OV08y
- KNmr89pgmaFMY8FPdx9m7Sfh9oNoEZnf0g7hq8/yOIsLZhEkqc5nTAos4X4XpRqc3QTk3R
- e5291epCv3zpWBDKG+DIMmhj1vPsyNg=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-652-0UcR3W1zOUm3RZXk9kjjrg-1; Fri,
- 18 Dec 2026 11:10:32 +0000
-X-MC-Unique: 0UcR3W1zOUm3RZXk9kjjrg-1
-X-Mimecast-MFC-AGG-ID: 0UcR3W1zOUm3RZXk9kjjrg_1797592231
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id E3137195609E; Fri, 18 Dec 2026 11:10:30 +0000 (UTC)
-Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com
- [10.4.224.30])
- by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id E5BE91956086; Fri, 18 Dec 2026 11:10:29 +0000 (UTC)
+ (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
+ id 1xeVtS-0000wB-Vu
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 06:12:59 -0500
+Received: from mail-yw1-x1131.google.com ([2607:f8b0:4864:20::1131])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
+ id 1xeVtR-0007HI-5C
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 06:12:58 -0500
+Received: by mail-yw1-x1131.google.com with SMTP id
+ 00721157ae682-8b4cd576f2aso13715137b3.0
+ for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 03:12:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797592376; cv=none;
+ d=google.com; s=arc-20260327;
+ b=YDGd6TSJm0DLrV+VGurex/Uzjh9OUZoZZstDjZZizMC7ZRSDz7wYfFquJrrgLNq0df
+ jJH1aqllymqj6OAtQxBxuEXPUFymACDmEpDayhD1D9MGbaxQVFAbUWQ6e+qGSQl9x7Bh
+ +OgyIhkJrmY3q+u6d47W98gnMIYX4KWojvzIoMBZ/W0flMJiKs5vCJfbYm3aD18SaSGh
+ oaGKly+nHYG8zBeWcFckHjPV1cYW0FhX8My+aeLfIw1VX39fIKmncfXgJ0c3rh4ZQoAZ
+ WquUyGjfM45az9ZUR6S2UGFJJepCFWWzkoni6DnJdiivpqSuQIh0waVWU0fZ7J+Uomnz
+ EWUw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=2U88ayPNzV4fv/mCr2rbLyhpDwQAlbOwgpUIMuQtC3E=;
+ fh=lxI2Bx3CVR8PTZaejpEtrqtSOLJZgzKLj43weH0Zn+I=;
+ b=sfwJWJXu08g7C0oGjGSvPZR8BDc0EPNFDBz1B3IRxLU0yg4XRLXDAFuq1zsuoLle6t
+ pRsT7Q3slm5zAjN2vh+qMZwGa8fv1zV9n7myvOnWMFURLklpfO5YA0tLdSDAOu0l9M4V
+ hcStx7qMFLn6LqfNLH2GUdCHILBFOv1Q05rAFDdpX9ZA8CGf4KT6ExfOzxN+irAPIO+y
+ 1FhX1woiQ7F8GoG+wwjKq15F9WFRYUseEqsj25ixMF89Y6WMrrVp90z9RgANRvZPSUT/
+ +I5v2ftLaeFKP5drdxWAHIhmQBzjbGIhc1Dbzb5u8b0rFtJwUGIiu1EloxuczsCmFr5I
+ s+Mg==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1797592376; x=1798197176; darn=nongnu.org;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=2U88ayPNzV4fv/mCr2rbLyhpDwQAlbOwgpUIMuQtC3E=;
+ b=AZDLZnxpdv3fCLNLdk5GZgpVN8QaUJdv6fgab0RbGEc7tJFePSXvuJUjZj4g3wDelL
+ cjgoxVZ8i4BtAZlcIM8Sxl9pfXf+jNRWjyDht9NNHD+LFy/tgsy0TVqW09MrWeiVm+lm
+ nTWeqhzEq8UL3NrAeIAgb7ZUSDA28GeewPg9Wd37kuC0nK9KtMJu/113Z3kfrZ6KO9dO
+ 7OoRouEfSbKCd9YiPX/w5BRGmJUr5Z8gpeJVEcifPo5tOEB18Z3xZmbUyKZtJ0nOxDlN
+ BKxmMSIyoRxgqdGU9ciWfg0KRAUadgtNzeZ52j7sxfHzZzmQ2KGZXYIRJ2vAd3xlrUiD
+ oGAw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797592376; x=1798197176;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=2U88ayPNzV4fv/mCr2rbLyhpDwQAlbOwgpUIMuQtC3E=;
+ b=gKxtlOU2thQQCwRTeQKmEKibBSvAn5QSTqXrbsH/rU6ehDFlf0YqmouD6aaBwQWqX3
+ c2D5vjv2A/C/4ZZJOBukwl3lrX7AaX8V9aOKPWBkvUaCILhSK+FVgVR/kSSGKK0RdyAu
+ uJGAS5bQsYWxruHUzfLl8goZTiIzn+5V1dZ9BJ7+a3XOhrqG4tDwuB5AcWB4UPCugpau
+ vMP4jjB4f6t74bWyVJJHTQMfBJ2SVvNiwId5k5UsU6L3cTPw/ieJ6Zuq9E3+kyxF7zlU
+ U8nSJbUgp+5SDM6tSeaJrhqQK7JmcD3dCEP/4+0lPhoWJiKoRAsephmXqFD3CTDLHEnq
+ nrkQ==
+X-Gm-Message-State: AB4q+uGv/PHGxwSrO4zZcXK9W1yLnug6k2ckkbpo2Y94KE/W9HmKuGTq
+ aC8ssRatQH72rl90EvDMNrVpbQaS9CUCe9G0ocPGdYZ5Gtfl5Tp5BMCg/5ThgYttxx9I55qckzu
+ +rPjhLnvfStNCdQANn3CSNwSuFT9RoWduwbBejhQ/EQ==
+X-Gm-Gg: AZFdTZcLl8agjjOJx+kzRc1I4uFPo3kj3+uFlhQkvF1t4tq+R/fRZ4oMO7avo+O14Kj
+ ITQwCg1dNPEINBqi8O8tEWQ+Epa6sx74aP1UgAJVN/aTwGA+GTHLBjsBnp33FHHfWED475nhlyT
+ 1I2t1+vCNaJuZgc+kSBneeYKGDmP+2CaurHSx1eaB8wiSTM2/rYA/LUlmdrFRP7N1N2YDrmSEGh
+ LUxeAtPZiH97y+XO8kRgwB6CzZl/Nbw1hjusZulQXQdf0d9pLpwCAyppvWnqnx6BA4+mpq/UC6m
+ x/wMNWusiuWBUFzcldNxcgNP72WS7EJ/oQY7JfYFfZ7P82/5R0OTc61vW7PK5FV1rJzMDw0lUgO
+ vWzCcyE3WZnOQO60DQjsUT66YqgaWtzg62Y3VK8SGukH/nrgPs/IITy2MLfU9W0maU43VLKjTwE
+ CYKXEJ+/JF8UoVt4g/IV8VNKFPszfj/dqr/j9eQDvCGA==
+X-Received: by 2002:a05:690e:d52:b0:67d:c184:8f9b with SMTP id
+ 956f58d0204a3-680bd376879mr1481866d50.8.1797592375886; Fri, 18 Dec 2026
+ 03:12:55 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH v2 11/16] net/slirp: record the effective host address
- of host forwarding rules
-From: marcandre.lureau@redhat.com
-To: Adrian Freihofer <adrian.freihofer@siemens.com>
-Cc: qemu-devel@nongnu.org, Samuel Thibault <samuel.thibault@ens-lyon.org>, 
- Jason Wang <jasowangio@gmail.com>, Eric Blake <eblake@redhat.com>, 
- Markus Armbruster <armbru@redhat.com>, 
- "Dr. David Alan Gilbert" <dave@treblig.org>, 
- Thomas Huth <th.huth+qemu@posteo.eu>, 
- =?utf-8?q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>, 
- =?utf-8?q?Daniel_P=2E_Berrang=C3=A9?= <berrange@redhat.com>, 
- =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>
-In-Reply-To: <20261217-adrianf-netdev-user-hostfwd-v2-11-6351528cfae7@siemens.com>
-References: <20261217-adrianf-netdev-user-hostfwd-v2-0-6351528cfae7@siemens.com>
- <20261217-adrianf-netdev-user-hostfwd-v2-11-6351528cfae7@siemens.com>
-Date: Fri, 18 Dec 2026 15:10:00 +0400
-Message-Id: <179759220030.1359500.6638641947333190740.b4-review@b4>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=768;
- i=marcandre.lureau@redhat.com; h=from:subject:message-id;
- bh=vY0+henb0sW+xDbg6F3vFf0QmAqCQoYGiq2tvXvR2jI=;
- b=owEBbQKS/ZANAwAKAdro4Ql1lpzlAcsmYgBrJRSLtjbrl1zwA5DdGSM3qgSyqREOpEeV6unUg
- xi0HRP5Iy6JAjMEAAEKAB0WIQSHqb2TP4fGBtJ29i3a6OEJdZac5QUCayUUiwAKCRDa6OEJdZac
- 5dMAEACVN5tBqLkVHWTPDq6+C3yGpUb/oHKkLB2RhT1Et2Oo3CkUApZnBDbfkAjKnndkSkwVtWa
- ipzZWlPbcQ7pTE0hJeGQBTXb6MpRp76M5S2Xc6D2F096KJgDNI1mfCwtnYbuzgzx5ZAf+hziMJP
- 1j8Qx7oaSr/xh7e9k6QUunnuIs7BK+o8f+bhBSGzhWsbFv/pKiAnVx1eVw0ocKMdy816/c8E+TY
- wHfwhEHV8X6KXS2U/qVZtH9c/KH4h6WDF5FE2xibahnHDQU/vt9B9K8BGr0m62hZ+lqVR5Fvpo+
- WQ0z3qpMWfHttHY8OxzIZoam0cF2pCJXl5ZEFNkf113NevPv8Yp7c7BgrjrzfKQWOUG4vM9ZHXP
- TXEHnfj0NZcedUS1SqIKhyehJmW19dRDo2Apsu1s/lw2EzQMWVGxHM57UYOzB2EwhsjVd5JJuuI
- UfyIl7Y670bY/LeYTk9E6hUJcT8/6/fzx9IGfjPNwb094V4J/kfF5S2fBqPuN0A/Zf2R9ljtM8j
- /RYSS4uz0f4lW9CwHfS5Giu3nnLQM3QVjIW+gHQeshOMTGZNG4jwqQ1ZGoyVNDvQSrCOr1gzBHO
- 3gGWjgT8EIIKGuk8/22b+CA4xr3GvZnYeHyno8GH+OXTQlGpLdRCjoxqNerxPeakdH2qccEZQXg
- PrOa/JYmyqymGcg==
-X-Developer-Key: i=marcandre.lureau@redhat.com; a=openpgp;
- fpr=87A9BD933F87C606D276F62DDAE8E10975969CE5
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
-Received-SPF: pass client-ip=170.10.133.124;
- envelope-from=marcandre.lureau@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -3
-X-Spam_score: -0.4
-X-Spam_bar: /
-X-Spam_report: (-0.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.98,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+References: <20261217163238.393451-1-boxzxd@gmail.com>
+In-Reply-To: <20261217163238.393451-1-boxzxd@gmail.com>
+From: Peter Maydell <peter.maydell@linaro.org>
+Date: Fri, 18 Dec 2026 11:12:43 +0000
+X-Gm-Features: Aa3M54oHK-VbZowlAQh14pzIIk6P_YE1UrBZ2blV6q_pv6hRvFc8Fhx0aR1LYaA
+Message-ID: <CAFEAcA-g2NMBGU-hLPNRCMctcoK2yb=hvxcNjwCnzZuQHZk_9Q@mail.gmail.com>
+Subject: Re: [PATCH v2] hw/intc/arm_gic: Filter GICD_SGIR target CPUs by
+ security group
+To: Xudong Zhang <boxzxd@gmail.com>
+Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1131;
+ envelope-from=peter.maydell@linaro.org; helo=mail-yw1-x1131.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -108,29 +112,39 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 17 Dec 2026 15:51:40 +0100, Adrian Freihofer via qemu development <qemu-devel@nongnu.org> wrote:
-> A rule with host port 0 makes the host pick a free port, which is the
-> race free way to forward a port. So far the picked port can only be
-> found by parsing "info usernet" or x-query-usernet.
-> 
-> With libslirp 4.10 or later, add rules with slirp_add_hostxfwd_bound(),
-> which returns the address the host socket is bound to, and record that
-> address and port, so that the recorded rule holds the effective ones.
-> With older libslirp the requested address and port are recorded,
-> i.e. a host port of 0 stays 0.
-> 
-> [...]
+On Thu, 17 Dec 2026 at 16:32, Xudong Zhang <boxzxd@gmail.com> wrote:
+>
+> When the GIC implements the Security Extensions, writes to GICD_SGIR
+> must only forward the SGI to target CPUs whose configured group for
+> that SGI matches the write:
+>
+> - A Non-secure write ignores NSATT and only forwards to target CPUs
+>   where the SGI is configured as Group 1.
+> - A Secure write forwards only to target CPUs where the SGI is
+>   configured as Group 0 when NSATT (bit 15) is 0, or Group 1 when
+>   NSATT is 1.
+>
+> Mask the target CPU bitmask directly against s->irq_state[irq].group
+> (inverted when targeting Group 0) before setting pending state.
+>
+> Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5100
+> Signed-off-by: Xudong Zhang <boxzxd@gmail.com>
+> ---
+> Changes in v2:
+> - Replace the per-CPU filtering loop with bit operations on
+>   s->irq_state[irq].group as suggested by Peter Maydell.
+>
 
-Reviewed-by: Marc-André Lureau <marcandre.lureau@redhat.com>
 
--- 
-Marc-André Lureau <marcandre.lureau@redhat.com>
 
+Applied to target-arm.next, thanks.
+
+-- PMM
 
