@@ -1,98 +1,112 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AA58606A32D
-	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 21:26:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87709606A32D
+	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 21:36:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bM+vBGjQ
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ffAJ+uJm
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xefSx-0008U5-T8; Fri, 18 Dec 2026 16:26:17 -0500
+	id 1xefbm-0001Hx-U8; Fri, 18 Dec 2026 16:35:22 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <anisa.su887@gmail.com>)
- id 1xefSs-0008TJ-3H
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 16:26:11 -0500
-Received: from mail-pl1-x62d.google.com ([2607:f8b0:4864:20::62d])
+ (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
+ id 1xefbh-0001Bq-J8
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 16:35:17 -0500
+Received: from mail-pl1-x630.google.com ([2607:f8b0:4864:20::630])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <anisa.su887@gmail.com>)
- id 1xefSq-0002ta-4X
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 16:26:09 -0500
-Received: by mail-pl1-x62d.google.com with SMTP id
- d9443c01a7336-2f3f8e00920so5762095ad.1
- for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 13:26:07 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
+ id 1xefbe-0007LW-99
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 16:35:16 -0500
+Received: by mail-pl1-x630.google.com with SMTP id
+ d9443c01a7336-2f01f296937so20961255ad.3
+ for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 13:35:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797629166; x=1798233966; darn=nongnu.org;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:date:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=MgB7luT0YXBWumn+KlOMNlqcUZr9HR40ZPUzuywFVfk=;
- b=bM+vBGjQKO+oHObdisI7d8pf15+FggpZuhORZbbOTNWW1Z1tF6zbcDM+3Y7jtDRAcs
- zt6YLkacfQY8d4xo+nV/rkYydgRh2z5PFWdrFaR10RBmprGWQqHptgNDhP5QlNZNrXLe
- CDMxIERQ0FSo7cF4gX+L9tddHhXBivxAGTWpgZ9NYsM215lyF69Oj/E80DA7H7J68b6w
- /1zMcHWMfjheNARtgB+EO4fKMVNwcKx4Vag7OM4js8NsIG+6FjUq71duFrsEz/cJiWgF
- ocanOPDvtT/2ILagjqdWRtnJG+48zHNKz58ovubn3/UIKhA+IJxoTSaZB1qygScfWIUN
- riyg==
+ d=linaro.org; s=google; t=1797629711; x=1798234511; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=xIcdyoB4jSaIxNkN3f/LeN65fjfiDzsqzS45ONHB/XA=;
+ b=ffAJ+uJmkrhpl4G6bm5KQVn4of9J319qVlL4zRYOamMu5ueHHk1wCfwnDgzjWUENHv
+ nLlQfEWOzKfxEjj1RohOoQmDCbkgH4YDAO15o6nm+HUsoZIbX88jKEY6cUY8lC6kENXc
+ Wxu9cbeLcGAbGZA5SD68jA7WjiM5d0gPfA4rDx7986R8SdCqpYJ5tJhiG+ry68CHC78A
+ VfF0Kcjlfl+Af9+kscPXCS7QzP/DXT7n+WL8M0SZuYFj67aiYx1iOSYZtXJq1iL9srBJ
+ JHZsM/MovmcnzmGNv8IYdHNojo1F34H6mlxXc5FSEzplfiN4fiEqyXyZ/vT5/cp5hczO
+ /ItQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797629166; x=1798233966;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=MgB7luT0YXBWumn+KlOMNlqcUZr9HR40ZPUzuywFVfk=;
- b=t+4MKT/3kn/haUjaWiMe1J3D4cULUjLqymhE+VlGBeV3F0OO4lTWE2AIWMOhkamiMd
- 5JAeloy3emmZUk3YwxjNKcg/UJRdtnjXuUm28N6T12xx8phHbxiMSdy+IP2ZJbHcqfJx
- zpyzXaAA1+twZLCIFsjG5lCc6zmhJcG4bjkunamFbuBKGiBWhTuO1Q/YGJ3h27QMfkJr
- Hps4qQBkqIj5pA9jWKH1Z774FpDESVxrxzAZYY4nnmqDLcD3CJB+cHr1/ErlJj9xUIXY
- xa1H86CVcXXO5okZdnr1Xi9ERoIWYmyFNfXjuM7Qdf/Y92yiq4koEeIvBxcmN845gLkH
- jUyA==
-X-Forwarded-Encrypted: i=1;
- AL+hErEP5GYLKBa4oYE4HJrXh5Y6/6QFOZXbTN83aKGRJ1UgJBDKmDe04EhnHOyXft3ZyWIkyKsz/vLUo9o/@nongnu.org
-X-Gm-Message-State: AB4q+uEATafiit1IOdrnmBuikRiwCmEo80BtOsjCzFbjDPAz2jPO7hjS
- I2Ax032Xz2Kf0asVew+8PGpUfY00JtVVPrnhzgb3MxB0zfMb9tzGd/af
-X-Gm-Gg: AZFdTZeLsRV0PdDXfuhB9aa2S8YG6wy9BPpkYqTub7IP5N3jIRpbBkMLxbLIG6pEG8e
- /9R9Qg4Q9zRhu+iB+QV2hLyLGoHGpOlRWijkN1unFUR8eaHe3HPECsXwP0ETVGnoue25uC4V+NC
- YePHvhlHREsbdx/lfY5XYs9PLS3KZz2y4OnpcEO72BhzAUZLfeaKn39I69BlGzkEt2WMgZjdmqj
- KUZNAEPL9SnzYWANiErgASNC/WKPnVYilWHlrQWrx0ujF0KG0L97XjHew++vI8ivheJw/EchGcs
- LUieLWgIt7UhiPltG6bt8Pj9dqLfQwizJ4+1REAS2tiecCgJ17cWKxDQxXUpeSBC4CdyGorHwm1
- Lvd4ikH0OcwVkPPPIK1R7sorSyg7nBq+EpSOJCZlHwNSiAEKEmigWs1okV4dWUZLFrvNDEZV1SQ
- yKPFQfd1UN9bhinobDHQaXTjOCKTH8KN2IiJ/OaPQ/CFF19Kp141sF+zGNZtRtHnplsTcRjTn6k
- D2Aayqy9Vw7eL2xrtXgTKUKs5cbSmhnnsiYK/+Zqu2ZOKWWv2FnwDu5oIQAYquyIm65J5Wq5yDp
- oAeC1IbDP9O549QuNJqkvzUfH1NvMt4aUDgnbBxIHEgKZvVGcRIfxULyU8JTfRLbFKpOuh8jrm7
- yOMLF
-X-Received: by 2002:a17:902:ce8f:b0:2f1:185d:b2b3 with SMTP id
- d9443c01a7336-2f58089194fmr6818625ad.15.1797629166383; 
- Fri, 18 Dec 2026 13:26:06 -0800 (PST)
-Received: from cxlqual ([220.120.90.131]) by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f509cf900esm104804125ad.69.2026.12.18.13.26.04
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 13:26:06 -0800 (PST)
-From: Anisa Su <anisa.su887@gmail.com>
-X-Google-Original-From: Anisa Su <anisa.su@samsung.com>
-Date: Sat, 19 Dec 2026 06:29:09 +0900
-To: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Cc: Junjie Cao <junjie.cao@linux.dev>, linux-cxl@vger.kernel.org,
- "Michael S . Tsirkin" <mst@redhat.com>, qemu-devel@nongnu.org
-Subject: Re: [QEMU PATCH 13/13] hw/cxl: Fixes for multipart set feature
-Message-ID: <ayWlpT1MXGge1QjV@cxlqual>
-References: <20261203220123.3082009-1-jonathan.cameron@oss.qualcomm.com>
- <20261203220123.3082009-14-jonathan.cameron@oss.qualcomm.com>
+ d=1e100.net; s=20260707; t=1797629711; x=1798234511;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=xIcdyoB4jSaIxNkN3f/LeN65fjfiDzsqzS45ONHB/XA=;
+ b=NhXa9g4Vyge0CWjkve+kqr7W/SiOTc/zgTiTYgabFHuO8qtym25Lx4fRO/5LszNUUt
+ cQeiXOWTlWmWltglg3oGOVdL2JoCjl8c9Lr8UaVL2BIEn8l8AdDHOmrEcHjOV09e09CL
+ /a0KXIqt6R68ypmyHxyn837NRCCBRSSDKFNh65w5s+kGUlVJ6GqgRNIVKj7SMxUc0ulD
+ dL26R099+WIH7xow1fT25anDP0wbhuamMv/3MjRxTNMLzQ+YIdcUq83IjtZcI1yreOaG
+ FTSYszMioz6339hS1T5tXBZZAiWI0IrJMRC5+HBzAX8bCpvLOlfKGs5c5iT7X7Wnw7xa
+ enoQ==
+X-Gm-Message-State: AB4q+uEaFPiwL+oXuAZFuNnpJwol+418f6pirsROWj8o9yw1zJ8aYgEC
+ v4Zkyyu/MZkhoXOxf/XKHxlupez0ZiCyI6c3xJuerDc9hVK/sC5FqMuyn7tjpxOrZLk=
+X-Gm-Gg: AZFdTZdJSe8kq8YmLID1Fg8dC+BC2+/2ebRXE4uSrva1SXBnOj43K47Dk4VbYGQppMJ
+ bcDP+c48ytfXY15xRgpx6VAfRsvwuv65diVmIDr0Gv4BuPwoiq2oBBUyW8HBaaqZOOzfTiadta1
+ Nq9hO1hlSLE7liOo2VRRVCBQIPIWzu7pXqbm+dbzAjsE2Sm69qxuMT61rrlKm6Md1kWV74zmaAA
+ 4Vgr0VXf49j/jK3xF12+vG30eFY5tvnn1LpQgpPszzD457Bzr9UPkyuOTJuvNtpQmJkXXWBim98
+ 0B+LIXB80SuO09TT1n5XvVd6TfKyTQhmfrJ6q/H7j5UdWKtCY0fJvjOSq01gssTdYrvdESIjAwn
+ Z8o5z5s6j4zWSlVD1mHl7+tCP+EykuYBtodEZGQndNHWc+Fpnv+wn1NlVRxojQO+xoR5N9/NsiI
+ 2+mNgb2MHX2fWKmHw1plLTOhxdsbECgDwz6fUUNMxLZv1GCsaVnOc+ChwmuGHvhzlJqwl3wNKIS
+ 8jX1moTT6j6sbrjZkO/9DDSZne0pUYBX74uNCITNi70DVuhAtf1dd7pI7Xt44x92McMWrPONYx2
+ Vjf1GHD1GSrwAy8w5Rah0P9ynokFtaB5SreeJffaxJ17V24ntGBUuepjOPBffUY4piZavtuivcs
+ Fpbp3X6hTNf3mr6ZA9w==
+X-Received: by 2002:a17:90b:4f8d:b0:3b0:9162:948e with SMTP id
+ 98e67ed59e1d1-3b98f685598mr2766005a91.27.1797629710871; 
+ Fri, 18 Dec 2026 13:35:10 -0800 (PST)
+Received: from [172.16.7.11] (wyn3556827.lnk.telstra.net. [144.130.175.110])
+ by smtp.gmail.com with ESMTPSA id
+ d2e1a72fcca58-8ef79be2f7dsm11999573b3a.29.2026.12.18.13.35.02
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Fri, 18 Dec 2026 13:35:10 -0800 (PST)
+Message-ID: <3827b0aa-f058-418d-a28c-fe29983acfbb@linaro.org>
+Date: Sat, 19 Dec 2026 08:34:58 +1100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203220123.3082009-14-jonathan.cameron@oss.qualcomm.com>
-Received-SPF: pass client-ip=2607:f8b0:4864:20::62d;
- envelope-from=anisa.su887@gmail.com; helo=mail-pl1-x62d.google.com
-X-Spam_score_int: -17
-X-Spam_score: -1.8
-X-Spam_bar: -
-X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 5/9] accel/tcg: introduce STORE_GUARD and use in cputlb
+To: =?UTF-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>,
+ Karl Mehltretter <kmehltretter@gmail.com>
+Cc: qemu-devel@nongnu.org, Paolo Bonzini <pbonzini@redhat.com>,
+ Peter Maydell <peter.maydell@linaro.org>,
+ =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ David Hildenbrand <david@kernel.org>, Eric Farman <farman@linux.ibm.com>,
+ LIU Zhiwei <zhiwei_liu@linux.alibaba.com>, Bibo Mao <maobibo@loongson.cn>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Cornelia Huck <cohuck@redhat.com>,
+ Weiwei Li <liwei1518@gmail.com>, Ilya Leoshkevich <iii@linux.ibm.com>,
+ Chao Liu <chao.liu@processmission.com>, qemu-s390x@nongnu.org,
+ qemu-riscv@nongnu.org, Matthew Rosato <mjrosato@linux.ibm.com>,
+ Xianglai Li <lixianglai@loongson.cn>, qemu-arm@nongnu.org,
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ Xudong Zhang <boxzxd@gmail.com>, =?UTF-8?Q?Ole_Andr=C3=A9_Vadla_Ravn=C3=A5s?=
+ <oleavr@frida.re>, Song Gao <17746591750@163.com>,
+ Alistair Francis <alistair.francis@wdc.com>
+References: <20261217232203.679653-1-alex.bennee@linaro.org>
+ <20261217232203.679653-6-alex.bennee@linaro.org>
+ <20261218025650.52198-1-kmehltretter@gmail.com>
+ <87cxqy9xg9.fsf@draig.linaro.org>
+From: Richard Henderson <richard.henderson@linaro.org>
+Content-Language: en-US
+In-Reply-To: <87cxqy9xg9.fsf@draig.linaro.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::630;
+ envelope-from=richard.henderson@linaro.org; helo=mail-pl1-x630.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -104,95 +118,44 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 02:01:23PM -0800, Jonathan Cameron wrote:
-> The flow for these commands when using multiple messages to send the
-> full comamnd is initiate, continue x n, finish.
+On 12/19/26 06:54, Alex Bennée wrote:
+> Karl Mehltretter <kmehltretter@gmail.com> writes:
 > 
-s/comamnd/command
-> There are two bugs around deviations from this ordering.
-> - If initiate is called before either an abort or finish has cleaned
->   up the previous multipart message, then should return
->   CXL_MBOX_FEATURE_TRANSFER_IN_PROGRESS error code.
-> - If an abort happens, then everything should be reset similarly to
->   what happens on finalize. That then needs to return success.
+>> On Thu, 17 Dec 2026 at 23:21, Alex Bennée <alex.bennee@linaro.org> wrote:
+>>> + * Mark the scope of a helper which stores to guest memory, whether via
+>>> + * cpu_st*, atomics, or through a host address from a probe for
+>>> + * MMU_DATA_STORE. Any code pages invalidated by those stores stay
+>>> + * locked against new translations until the guard goes out of scope,
+>>> + * so a stale TB can't be generated before the stores have landed.
+>>
+>> The guard in this patch can deadlock QEMU because the page lock and
+>> the BQL can be taken in opposite orders:
+>>
+>> - On a vCPU: a store crosses from a RAM page with TBs into MMIO. The
+>>    guard keeps the page lock from the RAM part, then do_st_mmio_leN()
+>>    takes the BQL for the MMIO part.
+>> - On a device: its I/O handler holds the BQL and does DMA into the
+>>    same RAM page. tb_invalidate_phys_range() then waits for the page
+>>    lock.
 > 
-> Make those two cases work as expected.
-> 
-> Fixes: d80378943a6b ("hw/cxl/cxl-mailbox-utils: Add support for feature commands (8.2.9.6)")
-> Fixes: d88f66741410 ("hw/cxl/cxl-mailbox-utils: Add device patrol scrub control feature")
-> AI-used-for: Test that found the bug
-> Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-> ---
->  hw/cxl/cxl-mailbox-utils.c | 15 +++++++++++++--
->  1 file changed, 13 insertions(+), 2 deletions(-)
-> 
-> diff --git a/hw/cxl/cxl-mailbox-utils.c b/hw/cxl/cxl-mailbox-utils.c
-> index 3187adc311..129f238587 100644
-> --- a/hw/cxl/cxl-mailbox-utils.c
-> +++ b/hw/cxl/cxl-mailbox-utils.c
-> @@ -1768,7 +1768,19 @@ static CXLRetCode cmd_features_set_feature(const struct cxl_cmd *cmd,
->  
->      data_transfer_flag =
->                hdr->flags & CXL_SET_FEATURE_FLAG_DATA_TRANSFER_MASK;
-> +    if (data_transfer_flag ==  CXL_SET_FEATURE_FLAG_ABORT_DATA_TRANSFER) {
-Spec says "An attempt to call Set Feature with Action = Abort Data
-Transfer for a Feature whose data has been fully transferred shall fail
-with Invalid Input."
+> When it gets hard to handle these weird cases we can always use step
+> atomic:
 
-if (qemu_uuid_is_null(set_feat_info->uuid))
-	return CL_MBOX_INVALID_INPUT;
+These weird cases do not require atomicity.  Atomicity is only ever 
+architecturally guaranteed at the cacheline level, never across pages.
 
-> +        memset(&set_feat_info->uuid, 0, sizeof(QemuUUID));
-> +        set_feat_info->data_transfer_flag = 0;
-> +        set_feat_info->data_saved_across_reset = false;
-> +        set_feat_info->data_offset = 0;
-> +        set_feat_info->data_size = 0;
-NNot necessary for correctness, since the next initiate will start from
-offset 0 and overwrite, but the block that clears set_feat_info for FULL
-and FINISH below also clear the data buf:
+We could perform the stores to the RAM pages first, unlock the page 
+locks, then perform the stores to MMIO with the BQL.  There is no race 
+here because we never cache TBs that come from MMIO, nor consider them 
+for clean/dirty.
 
-	if (qemu_uuid_is_equal(&hdr->uuid, &patrol_scrub_uuid)) {
-            memset(&ct3d->patrol_scrub_wr_attrs, 0, set_feat_info->data_size);
-        } ... same for the other features
 
-Maybe factor the whole if/else-if chain into a helper and call from
-here, so abort also explicitly clears the buf.
-
-> +        return CXL_MBOX_SUCCESS;
-> +    }
-> +
->      if (data_transfer_flag == CXL_SET_FEATURE_FLAG_INITIATE_DATA_TRANSFER) {
-> +        if (set_feat_info->data_size) {
-Other parts of function uses !qemu_uuid_is_null() to determine if a transfer is
-in progress. For consistency, better to check uuid
-
-Thanks,
-Anisa
-
-> +            return CXL_MBOX_FEATURE_TRANSFER_IN_PROGRESS;
-> +        }
->          set_feat_info->uuid = hdr->uuid;
->          set_feat_info->data_size = 0;
->      }
-> @@ -1972,8 +1984,7 @@ static CXLRetCode cmd_features_set_feature(const struct cxl_cmd *cmd,
->      }
->  
->      if (data_transfer_flag == CXL_SET_FEATURE_FLAG_FULL_DATA_TRANSFER ||
-> -        data_transfer_flag ==  CXL_SET_FEATURE_FLAG_FINISH_DATA_TRANSFER ||
-> -        data_transfer_flag ==  CXL_SET_FEATURE_FLAG_ABORT_DATA_TRANSFER) {
-> +        data_transfer_flag ==  CXL_SET_FEATURE_FLAG_FINISH_DATA_TRANSFER) {
->          memset(&set_feat_info->uuid, 0, sizeof(QemuUUID));
->          if (qemu_uuid_is_equal(&hdr->uuid, &patrol_scrub_uuid)) {
->              memset(&ct3d->patrol_scrub_wr_attrs, 0, set_feat_info->data_size);
-> -- 
-> 2.43.0
-> 
+r~
 
