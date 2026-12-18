@@ -1,44 +1,44 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F5BB606A33E
-	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 22:17:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3789606A683
+	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 22:17:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=my5nZF8e
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=em6a4vVU
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xegG2-0003W9-2m; Fri, 18 Dec 2026 17:16:58 -0500
+	id 1xegG1-0003VK-2d; Fri, 18 Dec 2026 17:16:57 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <magnuskulke@linux.microsoft.com>)
- id 1xegFx-0003Ud-Ba
+ id 1xegFv-0003UV-PN
  for qemu-devel@nongnu.org; Fri, 18 Dec 2026 17:16:53 -0500
 Received: from linux.microsoft.com ([13.77.154.182])
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <magnuskulke@linux.microsoft.com>) id 1xegFv-0007nk-Vl
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 17:16:53 -0500
+ (envelope-from <magnuskulke@linux.microsoft.com>) id 1xegFt-0007nb-2S
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 17:16:50 -0500
 Received: from DESKTOP-TUU1E5L.localdomain (p50892ec8.dip0.t-ipconnect.de
  [80.137.46.200])
- by linux.microsoft.com (Postfix) with ESMTPSA id DE3BE20B716F;
- Fri, 18 Dec 2026 14:16:48 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com DE3BE20B716F
+ by linux.microsoft.com (Postfix) with ESMTPSA id 23CCA20B7171;
+ Fri, 18 Dec 2026 14:16:45 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 23CCA20B7171
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
- s=default; t=1797632210;
- bh=fPDjlvxYNyxlM9O0ScAVRv9UOU5bsdexCX74RGD7Xf4=;
+ s=default; t=1797632207;
+ bh=UUicTATHu67ia7Mwl4pNsJS343iXSWqU/+caokQpHX8=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
- b=my5nZF8e6rX9bilxQ0CXO1eyxVnMaRxBL+cH7GXsvwDxuyOrN0doHe1fb5zG69ycP
- YNXIgYeinhVSI6j1IE13fIQ91l8GL51/mGMzrBRJcdP0UE9ysdVjG+kWDZlnzuN2ZD
- OhpvepyR0+k3iZgS94QXV/vfJZ6werJBGL3eIklI=
+ b=em6a4vVUu5/HhOZ4v7dizE9S69u3N97IisZHpgwDRnbd2Mwb5qLK85e/Dqyhba8ru
+ 1UAoDcVJsiqfuJqiCl7Y5z4L10LFFNZUrjN7iv9Mwandlhkw7Z7yO1QbL3kk4O4Sem
+ 5JZLFeHvsYfMTugPPIkcHM+S+exBDZgOfsOnKrmQ=
 From: Magnus Kulke <magnuskulke@linux.microsoft.com>
 To: qemu-devel@nongnu.org
 Cc: Wei Liu <wei.liu@kernel.org>,
  =?UTF-8?q?Doru=20Bl=C3=A2nzeanu?= <dblanzeanu@linux.microsoft.com>,
  Magnus Kulke <magnuskulke@microsoft.com>,
  Paolo Bonzini <pbonzini@redhat.com>
-Subject: [PULL 05/12] accel/mshv: stop VM on vCPU execution errors
-Date: Fri, 18 Dec 2026 23:16:10 +0100
-Message-Id: <20261218221617.266954-6-magnuskulke@linux.microsoft.com>
+Subject: [PULL 04/12] accel/mshv: enable amx tiles support for guests
+Date: Fri, 18 Dec 2026 23:16:09 +0100
+Message-Id: <20261218221617.266954-5-magnuskulke@linux.microsoft.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261218221617.266954-1-magnuskulke@linux.microsoft.com>
 References: <20261218221617.266954-1-magnuskulke@linux.microsoft.com>
@@ -72,43 +72,93 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Currently we abort the process immediately if the ioctl returns an
-error, so the error handling routine outside the loop cannot be reached.
-We also enumerate the enum variants explicitly to make it obvious how
-every exit reason is being handled.
+From: Doru Blânzeanu <dblanzeanu@linux.microsoft.com>
 
+The AMX tiles feature uses a larger than 4kB area in xsave.
+This fix removes the code that disables AMX tiles in the partition and it
+adjusts the supported CPUID to advertise AMX tiles.
+
+Signed-off-by: Doru Blânzeanu <dblanzeanu@linux.microsoft.com>
+Reviewed-by: Magnus Kulke <magnuskulke@linux.microsoft.com>
 Signed-off-by: Magnus Kulke <magnuskulke@linux.microsoft.com>
-Reviewed-by: Mohamed Mediouni <mohamed@unpredictable.fr>
-Reviewed-by: Doru Blânzeanu <dblanzeanu@linux.microsoft.com>
 ---
- accel/mshv/mshv-all.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ accel/mshv/mshv-all.c       | 18 +++++-------------
+ target/i386/mshv/mshv-cpu.c | 16 ----------------
+ 2 files changed, 5 insertions(+), 29 deletions(-)
 
 diff --git a/accel/mshv/mshv-all.c b/accel/mshv/mshv-all.c
-index dbbf1382ce..f3fa7c978e 100644
+index 3a96529e1c..dbbf1382ce 100644
 --- a/accel/mshv/mshv-all.c
 +++ b/accel/mshv/mshv-all.c
-@@ -796,8 +796,8 @@ static int mshv_cpu_exec(CPUState *cpu)
+@@ -189,7 +189,6 @@ static int create_partition(int mshv_fd, int *vm_fd)
+ {
+     int ret;
+     uint64_t pt_flags, host_proc_features;
+-    union hv_partition_processor_xsave_features disabled_xsave_features;
+     union hv_partition_processor_features disabled_partition_features = {0};
  
-         ret = mshv_run_vcpu(mshv_state->vm, cpu, &mshv_msg, &exit_reason);
-         if (ret < 0) {
--            error_report("Failed to run on vcpu %d", cpu->cpu_index);
--            abort();
-+            error_report("Failed to run on vCPU %d", cpu->cpu_index);
-+            break;
-         }
+     struct mshv_create_partition_v2 args = {0};
+@@ -202,17 +201,6 @@ static int create_partition(int mshv_fd, int *vm_fd)
+                (1ULL << MSHV_PT_BIT_GPA_SUPER_PAGES) |
+                (1ULL << MSHV_PT_BIT_CPU_AND_XSAVE_FEATURES);
  
-         switch (exit_reason) {
-@@ -806,7 +806,8 @@ static int mshv_cpu_exec(CPUState *cpu)
-         case MshvVmExitDebug:
-             ret = EXCP_DEBUG;
-             break;
--        default:
-+        case MshvVmExitSpecial:
-+        case MshvVmExitShutdown:
-             ret = EXCP_INTERRUPT;
-             break;
-         }
+-    /* enable all */
+-    disabled_xsave_features.as_uint64 = 0;
+-    /*
+-     * AMX TILE XSAVE state (XTILE_DATA) is 8KB, which exceeds the
+-     * current fixed 4KB XSAVE buffer size.
+-     */
+-    disabled_xsave_features.amx_tile_support = 1;
+-    disabled_xsave_features.amx_bf16_support = 1;
+-    disabled_xsave_features.amx_int8_support = 1;
+-    disabled_xsave_features.amx_fp16_support = 1;
+-
+     /*
+      * query host for supported processor features and disable unsupported
+      * features: (0 means supported, 1 means disabled, hence the negation)
+@@ -240,10 +228,14 @@ static int create_partition(int mshv_fd, int *vm_fd)
+     args.pt_cpu_fbanks[0] |= disabled_partition_features.as_uint64[0];
+     args.pt_cpu_fbanks[1] |= disabled_partition_features.as_uint64[1];
+ 
++    /*
++     * for now, all the xsave features are enabled, the filtering is only done
++     * at the CPUID level
++     * TODO: filter the xsave features based on the CPUID derived from Cpu model
++     */
+     /* populate args structure */
+     args.pt_flags = pt_flags;
+     args.pt_isolation = MSHV_PT_ISOLATION_NONE;
+-    args.pt_disabled_xsave = disabled_xsave_features.as_uint64;
+     args.pt_num_cpu_fbanks = MSHV_NUM_CPU_FEATURES_BANKS;
+ 
+     ret = ioctl(mshv_fd, MSHV_CREATE_PARTITION, &args);
+diff --git a/target/i386/mshv/mshv-cpu.c b/target/i386/mshv/mshv-cpu.c
+index 61937afad2..6b1e9c8d40 100644
+--- a/target/i386/mshv/mshv-cpu.c
++++ b/target/i386/mshv/mshv-cpu.c
+@@ -2426,22 +2426,6 @@ uint32_t mshv_get_supported_cpuid(uint32_t func, uint32_t idx, int reg)
+          */
+         ret &= ~CPUID_7_0_ECX_LA57;
+     }
+-    if (func == 0x07 && idx == 0 && reg == R_EDX) {
+-        /*
+-         * AMX TILE XSAVE state (XTILE_DATA) is 8KB, which exceeds the
+-         * current fixed 4KB XSAVE buffer size. Filter until buffer
+-         * sizing is computed dynamically from CPUID.
+-         */
+-        ret &= ~CPUID_7_0_EDX_AMX_TILE;
+-        ret &= ~CPUID_7_0_EDX_AMX_BF16;
+-        ret &= ~CPUID_7_0_EDX_AMX_INT8;
+-    }
+-    if (func == 0x07 && idx == 1 && reg == R_EAX) {
+-        ret &= ~CPUID_7_1_EAX_AMX_FP16;
+-    }
+-    if (func == 0x07 && idx == 1 && reg == R_EDX) {
+-        ret &= ~CPUID_7_1_EDX_AMX_COMPLEX;
+-    }
+ 
+     return ret;
+ }
 -- 
 2.34.1
 
