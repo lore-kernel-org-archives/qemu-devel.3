@@ -1,48 +1,45 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8560F606A6B8
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78F8E606A681
 	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 22:17:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=BofP2Ty9
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=rp8ZheJH
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xegFt-0003TH-O9; Fri, 18 Dec 2026 17:16:51 -0500
+	id 1xegFk-0003SE-50; Fri, 18 Dec 2026 17:16:40 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <magnuskulke@linux.microsoft.com>)
- id 1xegFm-0003Sk-7N
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 17:16:42 -0500
+ id 1xegFe-0003RZ-Aj
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 17:16:35 -0500
 Received: from linux.microsoft.com ([13.77.154.182])
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <magnuskulke@linux.microsoft.com>) id 1xegFk-0007n0-OF
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 17:16:41 -0500
+ (envelope-from <magnuskulke@linux.microsoft.com>) id 1xegFc-0007mm-Ip
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 17:16:34 -0500
 Received: from DESKTOP-TUU1E5L.localdomain (p50892ec8.dip0.t-ipconnect.de
  [80.137.46.200])
- by linux.microsoft.com (Postfix) with ESMTPSA id 607C720B716F;
- Fri, 18 Dec 2026 14:16:37 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 607C720B716F
+ by linux.microsoft.com (Postfix) with ESMTPSA id AE82520B716F;
+ Fri, 18 Dec 2026 14:16:28 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com AE82520B716F
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
- s=default; t=1797632198;
- bh=N2ip0tiSrezLhknQeH7dY0jSSbquDa7fPWPcH2eCn6s=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
- b=BofP2Ty91FMChYGtS/N5RRqHiHntf9tBh0GMR2ZXTh6UjynS9t18QGQohvg2Uut2R
- mpWBBYFVnCJY4WWRua7YJ2+Ot76dbz2HfztO0+wvZmqxDz31rXnABTn4qRBqwEEACb
- 69WOwIhWzRjsqk7gplNXPUwwevgDMlyBiu0qbvAg=
+ s=default; t=1797632189;
+ bh=TrsdWwCQZMQuMUrpDqXrEwDKYYTXv38y1ngNsZ+Qacs=;
+ h=From:To:Cc:Subject:Date:From;
+ b=rp8ZheJHZg2rq/O5C0wZ7Mgp2qVJKdv1F8ngzjovKZNYkaJWMuo+WICuYawAzE05R
+ lMQIO6RLVjC7QaTZoasnjU6BnITS1f8y6oVEMUUKpOKaiE12GIqzpOQDiFghFb1YAO
+ LY3yx1e/LBh6xzcqlBIgHeupxpDyXKMZ5/b+ubnQ=
 From: Magnus Kulke <magnuskulke@linux.microsoft.com>
 To: qemu-devel@nongnu.org
 Cc: Wei Liu <wei.liu@kernel.org>,
  =?UTF-8?q?Doru=20Bl=C3=A2nzeanu?= <dblanzeanu@linux.microsoft.com>,
  Magnus Kulke <magnuskulke@microsoft.com>,
  Paolo Bonzini <pbonzini@redhat.com>
-Subject: [PULL 01/12] accel/mshv: Remove duplicated cpu_thread_is_idle
- assignment
-Date: Fri, 18 Dec 2026 23:16:06 +0100
-Message-Id: <20261218221617.266954-2-magnuskulke@linux.microsoft.com>
+Subject: [PULL 00/12] MSHV changes for 2026-12-18
+Date: Fri, 18 Dec 2026 23:16:05 +0100
+Message-Id: <20261218221617.266954-1-magnuskulke@linux.microsoft.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261218221617.266954-1-magnuskulke@linux.microsoft.com>
-References: <20261218221617.266954-1-magnuskulke@linux.microsoft.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -66,38 +63,76 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+Various features and fixes for the x86 MSHV accelerator code.
 
-Commit 662b6c053ec2 ("target/i386/mshv: migrate LAPIC state")
-re-assigned cpu_thread_is_idle probably due to rebase mistake.
+The changes have been rebased and re-tested individually.
 
-Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
-Reviewed-by: Doru Blânzeanu <dblanzeanu@linux.microsoft.com>
-Reviewed-by: Magnus Kulke <magnuskulke@linux.microsoft.com>
-Signed-off-by: Magnus Kulke <magnuskulke@linux.microsoft.com>
----
- accel/mshv/mshv-all.c | 1 -
- 1 file changed, 1 deletion(-)
+My public certificate is available at:
+https://mkulke.github.io/magnuskulke.asc
 
-diff --git a/accel/mshv/mshv-all.c b/accel/mshv/mshv-all.c
-index cd5b5d1863..be056af23d 100644
---- a/accel/mshv/mshv-all.c
-+++ b/accel/mshv/mshv-all.c
-@@ -1033,7 +1033,6 @@ static void mshv_accel_ops_class_init(ObjectClass *oc, const void *data)
-     ops->synchronize_state = mshv_cpu_synchronize;
-     ops->synchronize_pre_loadvm = mshv_cpu_synchronize_pre_loadvm;
-     ops->cpus_are_resettable = mshv_cpus_are_resettable;
--    ops->cpu_thread_is_idle = mshv_vcpu_thread_is_idle;
-     ops->handle_interrupt = generic_handle_interrupt;
- 
-     ops->update_guest_debug = mshv_update_guest_debug;
+Primary key fingerprint:
+5255 B617 7982 9168 7022 31CA 68D9 BB56 DD17 8417
+
+The following changes since commit fed0d8d56bfb507efe66c757cd0b8e41dac3e61f:
+
+  Merge tag 'misc-next-pull-request' of https://gitlab.com/berrange/qemu into staging (2026-12-18 08:36:06 +1100)
+
+are available in the Git repository at:
+
+  https://github.com/mkulke/qemu.git tags/mkulke-pull-20261218
+
+for you to fetch changes up to 77a955b1fcad102c8f4d0f614186cf0ed3c745db:
+
+  target/i386/mshv: feature-gate tsc-deadline msr (2026-12-18 22:56:05 +0100)
+
+----------------------------------------------------------------
+mshv changes for 2026-12-18
+
+----------------------------------------------------------------
+Doru Blânzeanu (2):
+  accel/mshv: size XSAVE buffers from the hypervisor
+  accel/mshv: enable amx tiles support for guests
+
+Magnus Kulke (8):
+  accel/mshv: stop VM on vCPU execution errors
+  target/i386/mshv: deliver legacy PIC interrupts
+  accel/mshv: do not coalesce vCPU kicks
+  accel/mshv: mark VGA mem as dirty in mshv_log_sync
+  target/i386/mshv: set hypercall MSR runtime-unsafe
+  target/i386/mshv: add SynIC MSR init routine
+  target/i386/mshv: use common emulator for str pio
+  target/i386/mshv: feature-gate tsc-deadline msr
+
+Philippe Mathieu-Daudé (2):
+  accel/mshv: Remove duplicated cpu_thread_is_idle assignment
+  accel/mshv: Return -errno when vCPU creation fails
+
+ accel/mshv/mem.c               |  13 +
+ accel/mshv/mshv-all.c          |  68 +++--
+ accel/mshv/trace-events        |   2 +
+ hw/i386/x86-cpu.c              |   9 +-
+ include/hw/hyperv/hvgdk_mini.h |  42 ++-
+ include/system/mshv.h          |   3 +
+ include/system/mshv_int.h      |   5 +
+ meson.build                    |   1 +
+ target/i386/cpu.c              |   4 +
+ target/i386/mshv/mshv-cpu.c    | 533 +++++++++++++++++----------------
+ target/i386/mshv/msr.c         |   4 +
+ target/i386/mshv/synic.c       |  14 +
+ target/i386/mshv/trace-events  |   7 +
+ target/i386/mshv/trace.h       |   2 +
+ 14 files changed, 415 insertions(+), 292 deletions(-)
+ create mode 100644 target/i386/mshv/trace-events
+ create mode 100644 target/i386/mshv/trace.h
+
 -- 
 2.34.1
 
