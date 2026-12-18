@@ -1,94 +1,95 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BB13606A32D
-	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 16:10:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E101606A32D
+	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 16:10:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Bpn8Omc+
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=fzdlDpi2
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeaWD-0003M5-Li; Fri, 18 Dec 2026 11:09:17 -0500
+	id 1xeaVg-0001jN-NN; Fri, 18 Dec 2026 11:08:44 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xeaV8-00010X-Au
+ id 1xeaV7-00010U-6H
  for qemu-devel@nongnu.org; Fri, 18 Dec 2026 11:08:17 -0500
-Received: from mail-wm1-x32c.google.com ([2a00:1450:4864:20::32c])
+Received: from mail-wm1-x329.google.com ([2a00:1450:4864:20::329])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xeaV5-0001eJ-6K
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 11:08:10 -0500
-Received: by mail-wm1-x32c.google.com with SMTP id
- 5b1f17b1804b1-4bd8154f27bso18212995e9.0
- for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 08:08:05 -0800 (PST)
+ id 1xeaV4-0001GQ-Br
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 11:08:08 -0500
+Received: by mail-wm1-x329.google.com with SMTP id
+ 5b1f17b1804b1-4bd86ee2b3cso16176295e9.1
+ for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 08:08:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797610085; x=1798214885; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=ULaCHtxXEC7s4o93tLNnVh4XrE8+nIRI0cWHQg8M120=;
- b=Bpn8Omc+HFEnRWW2dzeTp/O7ROthuZtCTLe5TwbY+r2aHHitDH+tpnK/F/Gh3RfRFL
- jGFlKxT6zdEPf+EpVUMbTqRKcuRxYxPYxNIL+p3Qxt3k3uPDryHTg1BOFaOgjyaJ5UUB
- a/5YXeHQcj/OgXFjNtVV2XmMQLheFN5xSjEAdEI+seSL6GbatrTj16gqnsretg4RPpEi
- Yfe1nNblgAlNWxR0sDjXdDyzwPCzRILe3z+zg5KZ1Kad4H26sYE04QYewuzPLLP/h1Re
- 1IXwB+dEiTiDhSiOg7hhXxVYjSzh0500880CT0lpKQ1uCFc5XcA3vxnLlrn2x9nJIQvl
- hiSg==
+ d=linaro.org; s=google; t=1797610080; x=1798214880; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=Dhh/3QLlcdYSFTMczag7q+JAuVCLL5ZkMIOg9ShSayA=;
+ b=fzdlDpi28N6Whl5dBTbWlgJtOz3MyBukZZiwrK062iAdQJ+rZoyS2pq14Icz9SjMzz
+ lmAJ3Dgme/SP65Qqz2HB3E25ogHZybU/sKrTOkkmv4U9qutBjwh93mra7lTRqb1BmXBe
+ SwqkMsJXQdwxMcyJCNU2mNF0ASX09jXlvl+tdHL20xomUg4aRfp2A4IzCS9pXrEuGVjK
+ witk+eM3hL3G0DsZrTJWTClgBIQbUYBdDdR7hs3JWHKDcWRfd6Di1LGHu63VNeSOnQBa
+ 4Al7ShsceMpAof7atGDZUpLxqb/YPoh6uF63F8SfdkcAnWG9sVNHrGuZSs+cFOSW6KHQ
+ ofkw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797610085; x=1798214885;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=ULaCHtxXEC7s4o93tLNnVh4XrE8+nIRI0cWHQg8M120=;
- b=yBVPyPWXFXTpSh2jY4yudzYmgNU3nITFyunhyGe6bYhFElKdhqcPJXFsNFia2LH/EB
- P2TmkrsZgKflpr0CJT5DD9I/Ij57C1dKJS9C7T4ij+LQk9F8IffJd9BrbbZEK1A7lHvQ
- JWA8rvUWQIXd/0p3AMBdRtt7t9nk8/Mh2An9hMAK9GyVCiMDw2oDLaxkTtTFh0AB3u8f
- nVd26riu4H+4EW79reTPftsX2lYY/9Q1wbMRwXpvEQGNf1P6yp2FUVXdMx7THO33t3Rc
- KlncDYEylRiz+IlbU7MQ1Ol4S6OytzhQSX2Z5TLuMt3GPR3US8YgVIf0bkE9Ea2vadGl
- Alyg==
-X-Gm-Message-State: AB4q+uFQHxLaSk1LSkfAzPhr/RC8FMEO/jN50v40otPy9Ei1bdZl+BjI
- gsp9ryTQyQClN/YlrxOTsr01qVze8wjrP+JvfAwJx85LWCWKOsxXxsaqNM1TbCejK+oCVRfcQ0k
- 6il6WW8o=
-X-Gm-Gg: AZFdTZcbRSdGMZWnhi+FQrEt1c1jqzhU3lRKEHWThkymGDfefeUkklhpDE5ESCG1LrM
- w9dPi7AALmG4i/08x+9i32XX0numIguSkmi+mtBhDyL/VXxgFukXuW/aPqZQ6NjpwxqzBxWmDTt
- gctYQ4wsYbLiVRTlSpKcZhMrGHygfKwJleIKoJolizW++gdTflqjL5Azil1vc38/9i1wha8HiCK
- YUjdnebFqtTnAWTrTF8BvBs2FHnKCtqWfJKGHk3baCueXEecExRQuNTAxEK2UEbxU4i39ByyTA+
- KoFmgoXXReuCo0fSnZLX/AjbORW/Lzj8IFfK+/1v1c2plW+Y00dcW0OGq2UWKDk2FJAMDMi96g1
- ex1+xSkD6ZOQKwFovkoeEJGkuV+PPkw2+moE9aziyjqC7HjeK9CMOgyaxIgFFf0aSEDKJ87711/
- Q+n/NhF0Fm7JLgtiEFOIGy18s0pSjz/dzchEu88MLmOrT/VzLPVyZPuhMchWuMHr4SjuabJB7a+
- c1eot86uNrEQmmHupz9cfzXLgzvREKULN18z13OVf/Ga+dazntiQDiT+SOGz9QLVw/VkkPcIXi9
- gm0hFVrZrJlexRP5neEQp4rVyPAfUWWcrJ3ZIeXo3wdydSNXQhAqWkWYr08b41KYyfmDlz3jhmC
- HWQg7taczz+2OKCdztnjqoA/diSV7t6fqMj2s8fU4VG0lXYkBM/NFfdgIcI/yMyGnH4OeexBOwe
- vU
-X-Received: by 2002:a05:600c:6219:b0:4bd:9711:25e8 with SMTP id
- 5b1f17b1804b1-4bda5f4d43emr44830645e9.17.1797610084667; 
- Fri, 18 Dec 2026 08:08:04 -0800 (PST)
+ d=1e100.net; s=20260707; t=1797610080; x=1798214880;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=Dhh/3QLlcdYSFTMczag7q+JAuVCLL5ZkMIOg9ShSayA=;
+ b=BEesuvDcwwBehsk02EIPhAmiWTeFGPkQ6BlTySIQEdCWxzQtT8A4C7T13C51+ejnnH
+ Mg5u2b8y19iB/v51Y6hnDw1Qks4M2M/gbxgRUd+/zBF1cc7eJwknHPI9aNFTIOKsv6+m
+ +oxDgPQ3O4ApGGPxAWjxkQPGlfGA5sdmxalvO7tLmsqx5xxSkq00yQt5mkt/C9jYR1Xs
+ p3Rlq4037mZhWyWS/T+9TXlu0bYGV9j/ZXPkgSx0qoPAtBuA62ZUNpNoYW6JxQF4fDlV
+ SjiwYccXI3UmFl6/Qmngt1VjlLSaM8oZLhv/OtVTzVSla0Zvo5P2BFtZjG3i2lWMsbAS
+ uBoA==
+X-Gm-Message-State: AB4q+uHpN/SgnXU/7Yzy9ThsfG199ezlE66kd17K/AJEn1GwlhN0GQvu
+ zfNRzcC8m0pPqIy+fNIVwq/8mXtmL8tRR0QRuBMhLOW2dL763Z+3VTihag3qLJ+k985IBJiwtBl
+ KWGhF6IQ=
+X-Gm-Gg: AZFdTZcfYNFoMyYh7m2+CIxCEs3Q9LtSYMFPdqCqHBRqo4b6avd1nGJukjjSIjxCuoG
+ u7Ay9WHh135P3Ev6L29TfIX8q1bp3nkXGho/PkM9fyFFkVfVFSk+DU/ANlYfvvW/y1PPrqIycCF
+ HvwY04mmSZNvlsSBbPKIRe2LEkv2TE95Jpmaq36uMT02ORf6ZeJfH+IZ+gKfGvbVOLKzNoNaWI4
+ j1BlegPtdsP7YjWyXRsx5n3v9AdBjy7C6fOBgnS15eIuz4VL9gYk6uxgul5ApwBmsQREpN7zLUu
+ x9aOvukfn05kZYpeqiFK2031zRV1OKluXrLu+wNPKS4us1W20GrgQot4n3xiJz21s2W04GZycR0
+ a40wXp6G/JmUTPU8Vk7NhLpIjHS21+CMdwuZEUX8Q67Z8AjBkDj4k4fEqZkDpHt1EYW1Bcme/Va
+ 9sNUXoeRuq78kITIRmK/s1oZgd/FVvkJi/SLJ1aT6rQbNINGrASZEfOQkqdfMNJmzErBw5Jvw3u
+ rgVlIeABJxYP+MN4RBf5LWArc0PyvhCkKlqytNE2JiQEbN2IknCArFjAltDnyMocZ4y+z7SQDz0
+ 4wvi/lIk2Jnexhwue5OM5ICZjNlIb2wyA9DTp55O9FTijAi0sdkK8NrkQZYhl4oGA1DgxPsZ9eW
+ KSWEH1lHu7kN2j2+bFwcp3BTGlTXaELJIqI4YiY3t+ktUnEIckdPMIPI=
+X-Received: by 2002:a05:600c:4e15:b0:4bd:8449:790b with SMTP id
+ 5b1f17b1804b1-4bd9e0efb50mr97905895e9.5.1797610079193; 
+ Fri, 18 Dec 2026 08:07:59 -0800 (PST)
 Received: from lanath.. (wildly.archaic.org.uk. [81.2.115.145])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdae2a9581sm6371875e9.4.2026.12.18.08.08.03
+ 5b1f17b1804b1-4bdae2a9581sm6371875e9.4.2026.12.18.08.07.58
  for <qemu-devel@nongnu.org>
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 08:08:04 -0800 (PST)
+ Fri, 18 Dec 2026 08:07:58 -0800 (PST)
 From: Peter Maydell <peter.maydell@linaro.org>
 To: qemu-devel@nongnu.org
-Subject: [PULL 28/42] hw/arm/smmuv3: Guard stream table register writes
-Date: Fri, 18 Dec 2026 16:07:22 +0000
-Message-ID: <20261218160736.656188-29-peter.maydell@linaro.org>
+Subject: [PULL 22/42] hw/arm/scobc_a1: Add mission bus UARTs
+Date: Fri, 18 Dec 2026 16:07:16 +0000
+Message-ID: <20261218160736.656188-23-peter.maydell@linaro.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261218160736.656188-1-peter.maydell@linaro.org>
 References: <20261218160736.656188-1-peter.maydell@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::32c;
- envelope-from=peter.maydell@linaro.org; helo=mail-wm1-x32c.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::329;
+ envelope-from=peter.maydell@linaro.org; helo=mail-wm1-x329.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ WEIRD_QUOTING=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -103,96 +104,132 @@ Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT,WEIRD_QUOTING autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Tao Tang <tangtao1634@phytium.com.cn>
+From: Maximilian Zimmermann <maxz@spacecubics.com>
 
-Ignore writes to STRTAB_BASE and STRTAB_BASE_CFG while SMMUEN is set.
-This is permitted in SMMUv3.1 and earlier and required in SMMUv3.2 and
-later. The model updates CR0ACK synchronously with CR0, so no separate
-transition check is needed.
+The default FPGA image provides six Xilinx UART Lite instances on the
+mission bus, which firmware uses to talk to devices on the base I/O
+board and the rest of the spacecraft.
 
-Mask reserved bits in STRTAB_BASE for both 64-bit writes and writes to
-its 32-bit halves. Shift the mask when handling the high half.
+Replace the unimplemented devices with UART Lite models at 0x5000_0000
+to 0x5005_0000, connected to IRQ 16 to 21. Factor out the UART creation
+into a helper shared with the console UART. The mission UARTs are
+connected to serial1 to serial6, after the console UART on serial0.
 
-Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
-Reviewed-by: Pierrick Bouvier <pierrick.bouvier@linaro.org>
-Reviewed-by: Eric Auger <eric.auger@redhat.com>
-Message-id: 20261215034315.2845346-5-tangtao1634@phytium.com.cn
+Reviewed-by: Alex Bennée <alex.bennee@linaro.org>
+Signed-off-by: Maximilian Zimmermann <maxz@spacecubics.com>
+Message-id: 20261204-add-scobc-a1-board-v2-2-99f33808e2cb@spacecubics.com
 Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
 ---
- include/hw/arm/smmuv3-common.h |  2 ++
- hw/arm/smmuv3.c                | 29 ++++++++++++++++++++++++++++-
- 2 files changed, 30 insertions(+), 1 deletion(-)
+ docs/system/arm/scobc-a1.rst | 12 ++++++++++-
+ hw/arm/scobc_a1.c            | 42 ++++++++++++++++++++++++------------
+ 2 files changed, 39 insertions(+), 15 deletions(-)
 
-diff --git a/include/hw/arm/smmuv3-common.h b/include/hw/arm/smmuv3-common.h
-index 4609975edf9..d6f506cc668 100644
---- a/include/hw/arm/smmuv3-common.h
-+++ b/include/hw/arm/smmuv3-common.h
-@@ -411,6 +411,8 @@ REG32(EVENTQ_IRQ_CFG2,     0xbc)
+diff --git a/docs/system/arm/scobc-a1.rst b/docs/system/arm/scobc-a1.rst
+index 36413b2be9b..86fc3707db7 100644
+--- a/docs/system/arm/scobc-a1.rst
++++ b/docs/system/arm/scobc-a1.rst
+@@ -24,6 +24,7 @@ Supported devices
+ - 4 MiB HRMEM main memory
+ - HRMEM mirror (``0x6000_0000``)
+ - Xilinx UART Lite console UART (``0x4f01_0000``)
++- 6 Xilinx UART Lite mission bus UARTs (``0x5000_0000`` - ``0x5005_0000``)
  
- #define A_IDREGS           0xfd0
+ Missing devices
+ """""""""""""""
+@@ -38,7 +39,16 @@ The following devices are present in the memory map but not implemented:
+ - System monitor (FPGA watchdog, SEM controller, XADC and board health
+   monitor)
+ - General purpose timer
+-- Mission bus UARTs, I2C, SPI and GPIO controllers
++- Mission bus I2C, SPI and GPIO controllers
++
++Serial ports
++""""""""""""
++
++The UARTs are connected to the ``-serial`` options in the following order:
++
++- ``serial0``: console UART (``0x4f01_0000``)
++- ``serial1`` - ``serial6``: mission bus UART 1 - 6 (``0x5000_0000`` -
++  ``0x5005_0000``)
  
-+#define SMMU_STRTAB_BASE_RESERVED       0x40FFFFFFFFFFFFC0
-+
- /* Commands */
+ Boot options
+ """"""""""""
+diff --git a/hw/arm/scobc_a1.c b/hw/arm/scobc_a1.c
+index 877bc2e41f7..e7bec640a47 100644
+--- a/hw/arm/scobc_a1.c
++++ b/hw/arm/scobc_a1.c
+@@ -43,11 +43,29 @@ OBJECT_DECLARE_SIMPLE_TYPE(SCOBCA1MachineState, SCOBC_A1_MACHINE)
+ #define SCOBC_A1_UART_BASE    0x4f010000
+ #define SCOBC_A1_UART_IRQ     0
  
- typedef enum SMMUCommandType {
-diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
-index d50f1deb39d..f3e77098f6c 100644
---- a/hw/arm/smmuv3.c
-+++ b/hw/arm/smmuv3.c
-@@ -1615,7 +1615,14 @@ static MemTxResult smmu_writell(SMMUv3State *s, hwaddr offset,
-     case A_GERROR_IRQ_CFG0:
-         return MEMTX_OK;
-     case A_STRTAB_BASE:
--        s->strtab_base = data;
-+        if (smmu_enabled(s)) {
-+            qemu_log_mask(LOG_GUEST_ERROR,
-+                          "STRTAB_BASE write ignored: register is RO\n");
-+            return MEMTX_OK;
-+        }
++/* Mission bus UARTs of the default FPGA image */
++#define SCOBC_A1_NUM_MISSION_UARTS 6
++#define SCOBC_A1_MISSION_UART_BASE 0x50000000
++#define SCOBC_A1_MISSION_UART_IRQ  16
 +
-+        /* Clear reserved bits according to spec */
-+        s->strtab_base = data & SMMU_STRTAB_BASE_RESERVED;
-         return MEMTX_OK;
-     case A_CMDQ_BASE:
-         s->cmdq.base = data;
-@@ -1697,12 +1704,32 @@ static MemTxResult smmu_writel(SMMUv3State *s, hwaddr offset,
-         }
-         break;
-     case A_STRTAB_BASE: /* 64b */
-+        if (smmu_enabled(s)) {
-+            qemu_log_mask(LOG_GUEST_ERROR,
-+                          "STRTAB_BASE write ignored: register is RO\n");
-+            return MEMTX_OK;
-+        }
++static void scobc_a1_create_uart(DeviceState *armv7m, hwaddr base, int irq,
++                                 Chardev *chr)
++{
++    DeviceState *uart;
 +
-+        data &= SMMU_STRTAB_BASE_RESERVED;
-         s->strtab_base = deposit64(s->strtab_base, 0, 32, data);
-         break;
-     case A_STRTAB_BASE + 4:
-+        if (smmu_enabled(s)) {
-+            qemu_log_mask(LOG_GUEST_ERROR,
-+                          "STRTAB_BASE + 4 write ignored: register is RO\n");
-+            return MEMTX_OK;
-+        }
++    uart = qdev_new(TYPE_XILINX_UARTLITE);
++    qdev_prop_set_enum(uart, "endianness", ENDIAN_MODE_LITTLE);
++    qdev_prop_set_chr(uart, "chardev", chr);
++    sysbus_realize_and_unref(SYS_BUS_DEVICE(uart), &error_fatal);
++    sysbus_mmio_map(SYS_BUS_DEVICE(uart), 0, base);
++    sysbus_connect_irq(SYS_BUS_DEVICE(uart), 0,
++                       qdev_get_gpio_in(armv7m, irq));
++}
 +
-+        data &= SMMU_STRTAB_BASE_RESERVED >> 32;
-         s->strtab_base = deposit64(s->strtab_base, 32, 32, data);
-         break;
-     case A_STRTAB_BASE_CFG:
-+        if (smmu_enabled(s)) {
-+            qemu_log_mask(LOG_GUEST_ERROR,
-+                          "STRTAB_BASE_CFG write ignored: register is RO\n");
-+            return MEMTX_OK;
-+        }
-+
-         s->strtab_base_cfg = data;
-         if (FIELD_EX32(data, STRTAB_BASE_CFG, FMT) == 1) {
-             s->sid_split = FIELD_EX32(data, STRTAB_BASE_CFG, SPLIT);
+ static void scobc_a1_init(MachineState *machine)
+ {
+     MachineClass *mc = MACHINE_GET_CLASS(machine);
+     SCOBCA1MachineState *s = SCOBC_A1_MACHINE(machine);
+-    DeviceState *uart;
+ 
+     /* Check the amount of memory is compatible with the board */
+     if (machine->ram_size != mc->default_ram_size) {
+@@ -79,13 +97,9 @@ static void scobc_a1_init(MachineState *machine)
+                              OBJECT(get_system_memory()), &error_abort);
+     sysbus_realize(SYS_BUS_DEVICE(&s->armv7m), &error_fatal);
+ 
+-    uart = qdev_new(TYPE_XILINX_UARTLITE);
+-    qdev_prop_set_enum(uart, "endianness", ENDIAN_MODE_LITTLE);
+-    qdev_prop_set_chr(uart, "chardev", serial_hd(0));
+-    sysbus_realize_and_unref(SYS_BUS_DEVICE(uart), &error_fatal);
+-    sysbus_mmio_map(SYS_BUS_DEVICE(uart), 0, SCOBC_A1_UART_BASE);
+-    sysbus_connect_irq(SYS_BUS_DEVICE(uart), 0,
+-                       qdev_get_gpio_in(DEVICE(&s->armv7m), SCOBC_A1_UART_IRQ));
++    /* Console UART */
++    scobc_a1_create_uart(DEVICE(&s->armv7m), SCOBC_A1_UART_BASE,
++                         SCOBC_A1_UART_IRQ, serial_hd(0));
+ 
+     /* System peripherals */
+     create_unimplemented_device("scobc-a1.qspi-config", 0x40000000, 0x10000);
+@@ -99,12 +113,12 @@ static void scobc_a1_init(MachineState *machine)
+     create_unimplemented_device("scobc-a1.timer", 0x4f050000, 0x10000);
+ 
+     /* Mission AXI bus peripherals (as defined in standard FPGA image) */
+-    create_unimplemented_device("scobc-a1.uartlite1", 0x50000000, 0x10000);
+-    create_unimplemented_device("scobc-a1.uartlite2", 0x50010000, 0x10000);
+-    create_unimplemented_device("scobc-a1.uartlite3", 0x50020000, 0x10000);
+-    create_unimplemented_device("scobc-a1.uartlite4", 0x50030000, 0x10000);
+-    create_unimplemented_device("scobc-a1.uartlite5", 0x50040000, 0x10000);
+-    create_unimplemented_device("scobc-a1.uartlite6", 0x50050000, 0x10000);
++    for (int i = 0; i < SCOBC_A1_NUM_MISSION_UARTS; i++) {
++        scobc_a1_create_uart(DEVICE(&s->armv7m),
++                             SCOBC_A1_MISSION_UART_BASE + i * 0x10000,
++                             SCOBC_A1_MISSION_UART_IRQ + i,
++                             serial_hd(1 + i));
++    }
+     create_unimplemented_device("scobc-a1.i2c1", 0x50060000, 0x10000);
+     create_unimplemented_device("scobc-a1.i2c2", 0x50070000, 0x10000);
+     create_unimplemented_device("scobc-a1.qspi", 0x50080000, 0x10000);
 -- 
 2.43.0
 
