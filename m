@@ -1,147 +1,98 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5529D60704C7
-	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 19:21:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A741B60704EF
+	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 19:24:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EVirESHc;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=H990JLce
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EhB4Zoh7
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xedVj-00044H-Sy; Fri, 18 Dec 2026 14:21:01 -0500
+	id 1xedYa-0006Zj-3j; Fri, 18 Dec 2026 14:23:56 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xedVf-000412-Ck
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 14:20:57 -0500
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xedVd-0000Ez-MA
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 14:20:55 -0500
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BIFuAec3816578
- for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 19:20:51 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- /fRwK9o0DiFEeDUx6we89OCSFpoyth6EYxYf4a616RY=; b=EVirESHceRiv8fou
- ihAABa36H117r/P3aleYzRquEN0nkOs+bhVnPcWdAL0rqXiL8g0FtSQtFlVr/DKY
- mmxSXjYl8+7lpZsGbaXcf+RdSiL4K43QHnPheAHk3/kExX5vzFxn6fZSxc335j9u
- 0yvk0jpZmoajhcIOwv1OCmE11UiBnRAYy4ro9ZpGvWf0+xEt+HUjKDXxKkjtDj0v
- +qKdO/VvZTOKw4Pr5P0QXhPXTbJ4lZW3sd82q65avpBdw5wemOqDgErJALukm2eG
- 5udtxIYXvFqA5GxQx5YPBMPLrmKUaqalE3DFrj5TndayA75yuYaH5U27yYsVNofb
- au/Q5A==
-Received: from mail-ua1-f69.google.com (mail-ua1-f69.google.com
- [209.85.222.69])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jn2ryj6hk-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 19:20:50 +0000 (GMT)
-Received: by mail-ua1-f69.google.com with SMTP id
- a1e0cc1a2514c-9a186e39401so307849241.1
- for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 11:20:50 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <anisa.su887@gmail.com>)
+ id 1xedYX-0006ZJ-JU
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 14:23:53 -0500
+Received: from mail-dy1-x1333.google.com ([2607:f8b0:4864:20::1333])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <anisa.su887@gmail.com>)
+ id 1xedYV-0002c3-F5
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 14:23:53 -0500
+Received: by mail-dy1-x1333.google.com with SMTP id
+ 5a478bee46e88-386ab9ab619so3928350eec.1
+ for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 11:23:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797621650; x=1798226450; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:from:references
- :cc:to:content-language:subject:user-agent:mime-version:date
- :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=/fRwK9o0DiFEeDUx6we89OCSFpoyth6EYxYf4a616RY=;
- b=H990JLcedUsOOblt1XUyx8wzn9WjtccgmDeY+6EFLlFOHRq4K9kkyy4X7uEmYmTms1
- rH/25C6PiVTz2gtUmwLA0EagmTaYfiJCOzBNN7U8B4oO7ee6gTwZ0933RMpoTHBQrjg4
- AO/TE0JGCrFiuGAMp3gDF4/J7UR+WjE0MTS7pwcSCDnZaHU+tuZlsCNGsLwK62eiMs8X
- D22zTannRjelpA7dn2PKRI0dLK6eYG0C8/2YAlfNBKr3+SYyy2ntrD7IsWQWSGeUIu+7
- 4WQwfvOaQqOkGPcGBYh1MqcKG9HME3Liv5Lwlhn9Q5uK+vmLQj8Bl7b4nZX0omsgAN7N
- SDRA==
+ d=gmail.com; s=20260707; t=1797621829; x=1798226629; darn=nongnu.org;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=Zu0Hkq1DJyNtQmPsxiO29QO2TvohGIMMDQXwi5wqpvo=;
+ b=EhB4Zoh7bV8rSfHWJuFdzQf1O7mDuZdliR09OXNtmDNP/WAy0EOrW9XOzL3u68cYr+
+ PO12pm102/C/0t9VQxUx5lhzxgfjAz8eKE/KXaxE+NoAA8kzQHtvkutYLkwDIH3tgKrp
+ 9bMHNv5MX4L248Nis3SOnE2BKqUPekJ58ozQlEHwv1K1rQ2RvUBc7s15rOXWIg4ngVFP
+ dBFIbtcWb+ClFsXq0uvZ5eYG5gPWMYI3MhUFsrO5FehWdBW/+fP+hqyx3hiz/rBfJVDd
+ Or/wV71AxsYUHZGCT2SmEtIcPGDiIhmXZFpx+FB2tIMcjTqUwKY2NsxWg6jn8bW+vJmG
+ mEZg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797621650; x=1798226450;
- h=content-transfer-encoding:content-type:in-reply-to:from:references
- :cc:to:content-language:subject:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=/fRwK9o0DiFEeDUx6we89OCSFpoyth6EYxYf4a616RY=;
- b=j1GwwctbRez8m/cgUltyRNaKPwD9/zb+SxrhFk8CODCRnLBgeEjRQ/w4X0zTOqOhO8
- JljtlLQfBUfP+pGRyXDS1/8iEbuMk/8aZXsjiuHQFSNC6ZuVIgaUaBEQwF+T0qUlvUUE
- Pe0Xga28F2bVQUNF0TWEs+sGRUGuX7VHSGL0j6a+vybeueNqFeYttMiVyuH8ufvjXxOD
- J/Co6Twbkspw4BGGbiYbjTdQ8qaGCcaGqvTpk/gWrsnxq3Ra1bLLaP7H9E7xDsBeHisL
- hZ8wLg8+NMQYYDrGQtRR14x4W1FADvNSdYW1LvpiAySjGLUwM8Kw/B7mStnk86Ff/J+z
- D2sQ==
-X-Gm-Message-State: AB4q+uFo95folV7mb8UTZ2+B5AcOznGwtnV8p/W4Keo5ogk0WW2Jo9xi
- AvHTkXXOu4cjIBavuJOqEeSd4lvGvqhDU6lvNKFDULSuvyvQAvBt+H3CNUzRkeRN9SnH7ffrhuh
- f6aTUMzUQkWE69FTPBZpuhOGrI4Ni2rcGFA0iUcCx6peA59nWDsaVAYKwQw==
-X-Gm-Gg: AZFdTZeSS6IfoXECktNMdVRuFO/vO+w4Rd765G/ZRju0qmYrkul6wl1/ZgP24IVDIVa
- xoDXgEVzKeOWpjL5DAnecI1wvEfvHLpfx0zBod9EJfFOSQG2EQc/Oag2L0p1xjBvXToOyZn3ca/
- kKPiY81s8eivONLspiiyQvjiSrvb5N0SleZtDh29owy5LqMaMNBzjGuJyM1Vt37HlMmQXFedr1t
- GBVsn+vyW5p7lNQPBWqTNvseo/3FCkjYPLgKWCMbDvdj6ZMvOdT7gpxOR6FCUyVxTdSWJBpsQUc
- +6A/Mp0IEb4pR2k2K9jsLcLMzucWj72DmLGC+im8Rq4j1MYdj33rwNj6LaddPBBucj+IInEH1qJ
- r48wKdgj7znKTkGiCp2E5AupR32JI5a6//6CSDTt5kbDeZ3TUW9G8HjKdzQ9JQdGjJS1kLuqeM5
- xraBLm94A++c4DEMqyew==
-X-Received: by 2002:a05:6102:1487:b0:7db:1d13:9705 with SMTP id
- ada2fe7eead31-7dd7cfc6189mr1103014137.24.1797621650070; 
- Fri, 18 Dec 2026 11:20:50 -0800 (PST)
-X-Received: by 2002:a05:6102:1487:b0:7db:1d13:9705 with SMTP id
- ada2fe7eead31-7dd7cfc6189mr1103007137.24.1797621649446; 
- Fri, 18 Dec 2026 11:20:49 -0800 (PST)
-Received: from [192.168.69.208] (pmd666.hd.free.fr. [82.67.153.177])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ea5b89e60bsm20320057f8f.11.2026.12.18.11.20.48
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Fri, 18 Dec 2026 11:20:48 -0800 (PST)
-Message-ID: <15950628-e9a4-4ab2-b6e3-c5b0b3c2e6a3@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 20:20:47 +0100
+ d=1e100.net; s=20260707; t=1797621829; x=1798226629;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=Zu0Hkq1DJyNtQmPsxiO29QO2TvohGIMMDQXwi5wqpvo=;
+ b=eCtvAft3yeR68a/nNh3mUZCLkK0PXP1G70W1ZwmbEzyMBLUfZj+R9DA4X1j0tWk6Pt
+ GJctbNCQNjdwnWvo7KsTPK3RVutN3YyA53WS5Obxhg8X6w9SeL5VT5mdxJn7YGNixTl7
+ DrxYRlB3He3NAAPNw7djvqUaZ/Vji11WRGXsqABJApJPVKTVHWGulmanlrt7JBD9flKL
+ YrSpfsmB157k9DvofgLMy4EXpONuj7ystm6U/v00nglQiX+DACjcnCmXIkB+w0akYBxV
+ eWMyDU5YSDvH4w6pcbiU21XzkZb4AJ+ZFYftd3eJXJb3TOBUhZa1qs0E3XXjwaykXCiN
+ e7yQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGU4/kebIB3zWcNfTEWJQciUqjyIwBUZ2t8XIWsvVUDATl5rKXuB3U5FRg6FT3BC09EViqEK04Zl653@nongnu.org
+X-Gm-Message-State: AB4q+uGrCRthK+3bwinV+NGibAGYL11bDYrl6yVN/bxvEYoNwfWTLS6I
+ XrnkL0AMnrYMJpcq0CTF4IYKcHDbgrbTjcotpAoMrQiHjuTcGbYl4+Gq
+X-Gm-Gg: AZFdTZcZwErDmvE8907Hs4ZbTMXhX4W+R+Jz1jQjH3eAw7mgJJAaSYNeVdf2PWGiwuk
+ XZDjQSt8CIQqinaQnod2Q6KlvJXPCdb383LAqz1CqIpqupkIa1CKIVdgfsSH7QrXtcPsKv7SNh6
+ 8aLWK+VLAF/+0OQ9PgVw8+broxEPBcOoOZ47ZJz1AVZHllGz6I7iJS1MbToxkJXHm4fq2cpo/0/
+ GE/MDY57Q0EdoCfY8nkXVx3OJ0SXr+YhyW/hw6xsE/RSaINdK3sSU6FIAQf/1B0LTuQWnlUqAuz
+ VtrAWPJ8tKg0qsDc5l3R/3yDX2tY9qqqP65EeeeM6f/GGURYVd9oI487WFvYg/RuSHUHhuzaFej
+ A4y1NSnJX6c/pVFw5U3LC7U6RGleuWxjq9vtMQf8PMvMCBfxdVID447NhA0hVpF6aq4sfUbUALL
+ CCRJFBVHXfhp9qswExsk5xHSYY/QrX2Zl+7N3mdt76LwihfbQGfjouvf9UhnOuZ04IkRdcsZm0X
+ HZtF5AoDn5wCryN/2kL/cduFesVdPM615c9Q2XblEGJampoNFAAS3/lCHcraKPE0njDMoYQpCPn
+ tTCeX7Yotf7x4vqpKxO5rCnGsTK4pKnOKDSZ8eBCXWjTq26QXG1UBUbG1bCsJvCx2rQtiM9wQVf
+ QAh9/r+D7DRpPQYUAaWh8MEGcwA==
+X-Received: by 2002:a05:693c:4512:20b0:387:4916:5f2c with SMTP id
+ 5a478bee46e88-38a726d3865mr5958209eec.31.1797621829239; 
+ Fri, 18 Dec 2026 11:23:49 -0800 (PST)
+Received: from cxlqual ([220.120.90.131]) by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-38a619ea61esm30954355eec.2.2026.12.18.11.23.47
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 18 Dec 2026 11:23:48 -0800 (PST)
+From: Anisa Su <anisa.su887@gmail.com>
+X-Google-Original-From: Anisa Su <anisa.su@samsung.com>
+Date: Sat, 19 Dec 2026 04:26:52 +0900
+To: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Cc: Junjie Cao <junjie.cao@linux.dev>, linux-cxl@vger.kernel.org,
+ "Michael S . Tsirkin" <mst@redhat.com>, qemu-devel@nongnu.org
+Subject: Re: [QEMU PATCH 11/13] hw/cxl: For features check size that would be
+ returned not what is requested.
+Message-ID: <ayWI_LwzUeVZ3jNA@cxlqual>
+References: <20261203220123.3082009-1-jonathan.cameron@oss.qualcomm.com>
+ <20261203220123.3082009-12-jonathan.cameron@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/4] system/dma: Document dma_barrier() and the _relaxed
- helpers
-Content-Language: en-US
-To: Peter Maydell <peter.maydell@linaro.org>,
- Paolo Bonzini <pbonzini@redhat.com>, Peter Xu <peterx@redhat.com>
-Cc: qemu-devel@nongnu.org, Mark Cave-Ayland <mark.caveayland@nutanix.com>,
- Benjamin Herrenschmidt <benh@kernel.crashing.org>
-References: <20261218140832.4251-1-philmd@oss.qualcomm.com>
- <20261218140832.4251-4-philmd@oss.qualcomm.com>
- <CAFEAcA_KZ1o9LbDUaBMryLypvwu0EawRpA-EX3uvH02Uc4Oncg@mail.gmail.com>
-From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-In-Reply-To: <CAFEAcA_KZ1o9LbDUaBMryLypvwu0EawRpA-EX3uvH02Uc4Oncg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: pgvhwK_JKrtuzF0JybEA2KrSMf1zhhFk
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA3NiBTYWx0ZWRfX0fgRu2sA8Wvg
- k/8vsKMGyil6Qs0lH7tCEDbmX9+hpcqN02+ZqDlsvY7RGXDF829N8lcNPQLfYnx87tqZcqLeNrj
- GGua7y8AZO8Mr1ETo6JwLYH+HC1fmyqNQjf/jqb8c/ZBpT6kWsdDmDZNI7vLJ8bvHE2SLegdeZK
- uWtMy2aWO7oZNxneDn5SscwJ6r5dXQ0qPQmqZqq7H2iOl/PJB+6ssLMGEdvMHwq5oaracHejbf5
- AVjfpujI5Hi3zuY/2Giw00+L1pyPvx+XMUW6iQUJTzmk0DeSKYXANAV4aRafTQd2B98/ZNTOKVg
- 6O0yCDZ2QGfRo996CeqzmGwU196FoGCQVbw0Xd8vhsLjdHZd1LfcQGFnhrjaOajlDIGa35vpucV
- ooa7kJ/zfR2vUmYUzq1NG6hSS73mfgkDXSkn3sKzfA1E+P//NTh5UlijWmMoqYvBHioiY0pHwOq
- 9ldoPbhIlqO4vO20kbg==
-X-Proofpoint-ORIG-GUID: pgvhwK_JKrtuzF0JybEA2KrSMf1zhhFk
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA3NiBTYWx0ZWRfXy2wSpkeTgU7E
- 3YSuZxFZnCDP36G0WZ+83fbM0NDM6y51hszcNZO+I5iT2lnZ14okhucub/iOZziVBuUHoE8S1zt
- D2ZuIdCWXKQq/ft9adQTLTUIfN5LeGc=
-X-Authority-Analysis: v=2.4 cv=B+EsQ+tM c=1 sm=1 tr=0 ts=6b258792 cx=c_pps
- a=UbhLPJ621ZpgOD2l3yZY1w==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=EUspDBNiAAAA:8 a=pJA19T8FHwFZSk0Tut4A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=TOPH6uDL9cOC6tEoww4z:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_04,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 malwarescore=0 phishscore=0 lowpriorityscore=0 impostorscore=0
- spamscore=0 clxscore=1015 priorityscore=1501 adultscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180076
-Received-SPF: pass client-ip=205.220.180.131;
- envelope-from=philmd@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203220123.3082009-12-jonathan.cameron@oss.qualcomm.com>
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1333;
+ envelope-from=anisa.su887@gmail.com; helo=mail-dy1-x1333.google.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
+X-Spam_bar: -
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -154,54 +105,158 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-+Benjamin
-
-On 18/12/26 15:14, Peter Maydell wrote:
-> On Fri, 18 Dec 2026 at 14:08, Philippe Mathieu-Daudé
-> <philmd@oss.qualcomm.com> wrote:
->>
->> Add kernel-doc for dma_barrier() and the dma_memory_*_relaxed()
->> helpers, saying that the latter skip the barrier.
->> Note that dma_memory_set() calls dma_barrier().
+On Thu, Dec 03, 2026 at 02:01:21PM -0800, Jonathan Cameron wrote:
+> Subtle spec point that it is acceptable to issue a request that could not
+> be satisfied within the response size, as long as the actual smaller amount
+> of data to satisfy the request is available.  E.g. can request such that size
+> X is needed for x elements. But there are only y elements, so the device will
+> only return size Y which does fit.
 > 
-> The big question I always have about these dma_* functions is:
-> when should a device be using these, and when should it
-> just be using the address_space_* functions? The difference
-> is clearly something to do with barriers, but what is a
-> "dma barrier" and when does the emulation of a piece of
-> hardware need to insert one ?
-I thought it would be simple but I just opened yet another can of
-worms, as usual. I now see in your request in b7ecba0f6f64
-("docs/devel/loads-stores.rst: Document our various load and store
-APIs"):
+> End result is move the check to after the response size is known and only
+> fail if that does not fit in the buffer.
+> 
+> In practice Linux doesn't request more than will fit, but maybe other OS
+> does.
+> 
+Since the same check is in all if/else if branches, I think you can just
+add it once at bottom of function? See below
 
-  487 **TODO**: We should provide guidance on when you need the DMA
-  488 barrier operation and when it's OK to use ``address_space_*``, and
-  489 make sure our existing code is doing things correctly.
+> Fixes: d80378943a6b ("hw/cxl/cxl-mailbox-utils: Add support for feature commands (8.2.9.6)")
+> AI-used-for: Test generation + spec references to understand the bug
+> Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+> ---
+>  hw/cxl/cxl-mailbox-utils.c | 35 ++++++++++++++++++++++++++++++++---
+>  1 file changed, 32 insertions(+), 3 deletions(-)
+> 
+> diff --git a/hw/cxl/cxl-mailbox-utils.c b/hw/cxl/cxl-mailbox-utils.c
+> index d443ebb0da..b35113d8b1 100644
+> --- a/hw/cxl/cxl-mailbox-utils.c
+> +++ b/hw/cxl/cxl-mailbox-utils.c
+> @@ -1609,9 +1609,6 @@ static CXLRetCode cmd_features_get_feature(const struct cxl_cmd *cmd,
+>      if (get_feature->selection != CXL_GET_FEATURE_SEL_CURRENT_VALUE) {
+>          return CXL_MBOX_UNSUPPORTED;
+>      }
+> -    if (get_feature->offset + get_feature->count > cci->response_payload_max) {
+> -        return CXL_MBOX_INVALID_INPUT;
+> -    }
+>  
+>      if (qemu_uuid_is_equal(&get_feature->uuid, &patrol_scrub_uuid)) {
+>          if (get_feature->offset >= sizeof(CXLMemPatrolScrubReadAttrs)) {
+> @@ -1620,6 +1617,10 @@ static CXLRetCode cmd_features_get_feature(const struct cxl_cmd *cmd,
+>          bytes_to_copy = sizeof(CXLMemPatrolScrubReadAttrs) -
+>                                               get_feature->offset;
+>          bytes_to_copy = MIN(bytes_to_copy, get_feature->count);
+> +        if (get_feature->offset + bytes_to_copy > cci->response_payload_max) {
+> +            return CXL_MBOX_INVALID_INPUT;
+> +        }
+> +
+>          memcpy(payload_out,
+>                 (uint8_t *)&ct3d->patrol_scrub_attrs + get_feature->offset,
+>                 bytes_to_copy);
+> @@ -1629,6 +1630,10 @@ static CXLRetCode cmd_features_get_feature(const struct cxl_cmd *cmd,
+>          }
+>          bytes_to_copy = sizeof(CXLMemECSReadAttrs) - get_feature->offset;
+>          bytes_to_copy = MIN(bytes_to_copy, get_feature->count);
+> +        if (get_feature->offset + bytes_to_copy > cci->response_payload_max) {
+> +            return CXL_MBOX_INVALID_INPUT;
+> +        }
+> +
+>          memcpy(payload_out,
+>                 (uint8_t *)&ct3d->ecs_attrs + get_feature->offset,
+>                 bytes_to_copy);
+> @@ -1639,6 +1644,10 @@ static CXLRetCode cmd_features_get_feature(const struct cxl_cmd *cmd,
+>          bytes_to_copy = sizeof(CXLMemSoftPPRReadAttrs) -
+>                          get_feature->offset;
+>          bytes_to_copy = MIN(bytes_to_copy, get_feature->count);
+> +        if (get_feature->offset + bytes_to_copy > cci->response_payload_max) {
+> +            return CXL_MBOX_INVALID_INPUT;
+> +        }
+> +
+>          memcpy(payload_out,
+>                 (uint8_t *)&ct3d->soft_ppr_attrs + get_feature->offset,
+>                 bytes_to_copy);
+> @@ -1649,6 +1658,10 @@ static CXLRetCode cmd_features_get_feature(const struct cxl_cmd *cmd,
+>          bytes_to_copy = sizeof(CXLMemHardPPRReadAttrs) -
+>                          get_feature->offset;
+>          bytes_to_copy = MIN(bytes_to_copy, get_feature->count);
+> +        if (get_feature->offset + bytes_to_copy > cci->response_payload_max) {
+> +            return CXL_MBOX_INVALID_INPUT;
+> +        }
+> +
+>          memcpy(payload_out,
+>                 (uint8_t *)&ct3d->hard_ppr_attrs + get_feature->offset,
+>                 bytes_to_copy);
+> @@ -1660,6 +1673,10 @@ static CXLRetCode cmd_features_get_feature(const struct cxl_cmd *cmd,
+>          bytes_to_copy = sizeof(CXLMemSparingReadAttrs) -
+>                                               get_feature->offset;
+>          bytes_to_copy = MIN(bytes_to_copy, get_feature->count);
+> +        if (get_feature->offset + bytes_to_copy > cci->response_payload_max) {
+> +            return CXL_MBOX_INVALID_INPUT;
+> +        }
+> +
+>          memcpy(payload_out,
+>                 (uint8_t *)&ct3d->cacheline_sparing_attrs + get_feature->offset,
+>                 bytes_to_copy);
+> @@ -1670,6 +1687,10 @@ static CXLRetCode cmd_features_get_feature(const struct cxl_cmd *cmd,
+>          bytes_to_copy = sizeof(CXLMemSparingReadAttrs) -
+>                                               get_feature->offset;
+>          bytes_to_copy = MIN(bytes_to_copy, get_feature->count);
+> +        if (get_feature->offset + bytes_to_copy > cci->response_payload_max) {
+> +            return CXL_MBOX_INVALID_INPUT;
+> +        }
+> +
+>          memcpy(payload_out,
+>                 (uint8_t *)&ct3d->row_sparing_attrs + get_feature->offset,
+>                 bytes_to_copy);
+> @@ -1680,6 +1701,10 @@ static CXLRetCode cmd_features_get_feature(const struct cxl_cmd *cmd,
+>          bytes_to_copy = sizeof(CXLMemSparingReadAttrs) -
+>                                               get_feature->offset;
+>          bytes_to_copy = MIN(bytes_to_copy, get_feature->count);
+> +        if (get_feature->offset + bytes_to_copy > cci->response_payload_max) {
+> +            return CXL_MBOX_INVALID_INPUT;
+> +        }
+> +
+>          memcpy(payload_out,
+>                 (uint8_t *)&ct3d->bank_sparing_attrs + get_feature->offset,
+>                 bytes_to_copy);
+> @@ -1690,6 +1715,10 @@ static CXLRetCode cmd_features_get_feature(const struct cxl_cmd *cmd,
+>          bytes_to_copy = sizeof(CXLMemSparingReadAttrs) -
+>                                               get_feature->offset;
+>          bytes_to_copy = MIN(bytes_to_copy, get_feature->count);
+> +        if (get_feature->offset + bytes_to_copy > cci->response_payload_max) {
+> +            return CXL_MBOX_INVALID_INPUT;
+> +        }
+> +
+>          memcpy(payload_out,
+>                 (uint8_t *)&ct3d->rank_sparing_attrs + get_feature->offset,
+>                 bytes_to_copy);
+....
+ } else {
+        return CXL_MBOX_UNSUPPORTED;
+    }
 
-In 7a0bac4da9c6 ("Add a memory barrier to DMA functions") Benjamin
-added barriers because "devices run concurrently with the guest, so
-their loads and stores to guest memory must be observed in the right
-order.".
+ +        if (get_feature->offset + bytes_to_copy > cci->response_payload_max) {
+ +            return CXL_MBOX_INVALID_INPUT;
+ +        }
 
-He also added the _relaxed() variants (to skip the barrier), with no
-users. 12 years later I unknowingly added the first use in c9e0b9a59ce6
-("hw/char/goldfish: Use DMA memory API"), doing a simple mechanical
-conversion.
+    *len_out = bytes_to_copy;
 
-Plain address_space_* have no barrier, and the code comment says those
-callers must order accesses themselves.
+    return CXL_MBOX_SUCCESS;
+}
 
-dma_* accessors are address_space_* plus a full blank smp_mb() before
-each access. Nobody has ever written down the rule.
+^ instead of same check in multiple places.
 
-So removing _relaxed() is easy. Writting the DMA barrier rule is not
-(to me).
+Thanks,
+Anisa
+> -- 
+> 2.43.0
+> 
 
