@@ -1,37 +1,37 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21FAA606A32E
-	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 22:51:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85AFF606A32D
+	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 22:51:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TWpPi5KX
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TvF8pHxJ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeglI-0005Rj-D5; Fri, 18 Dec 2026 17:49:18 -0500
+	id 1xegmP-0006om-90; Fri, 18 Dec 2026 17:50:25 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>)
- id 1xegky-0005Lq-Mh; Fri, 18 Dec 2026 17:48:58 -0500
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+ (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xegkz-0005Lw-LV
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 17:48:58 -0500
+Received: from tor.source.kernel.org ([172.105.4.254])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>)
- id 1xegkw-0004o8-Qi; Fri, 18 Dec 2026 17:48:56 -0500
+ (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xegkx-0004qp-Uv
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 17:48:57 -0500
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 3826F4351A;
+ by tor.source.kernel.org (Postfix) with ESMTP id 64ABE60D16;
+ Fri, 18 Dec 2026 22:48:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 838C11F000D9;
  Fri, 18 Dec 2026 22:48:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 597E51F000D9;
- Fri, 18 Dec 2026 22:48:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797634133;
- bh=u5Tuj/FbM8FNHNY1lZwTV+52gapPXT0yEKj/mY9hKl4=;
+ s=k20260515; t=1797634135;
+ bh=nUlUPcTh1bPI8kn2xDRRd601O7l+CI12qcX5Jc3ReBA=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=TWpPi5KXZfhcXFRgBEJHOJ+PYxKt6rDKGaqyicl1vEqkaEAIe9Q3EoKEWJIPkfsDZ
- vYAoUFR2XVmJ1nmdy4JM9K+Wk1KqNUa+IogoQK9vhDbY23NJOwNWvHjUod5l2zuCvG
- 6zNZfP5vzJourbwFn1e6sXpSfcNReFrlvuUUgJVzkubdNzL32daUHkDUIzDLsYerAZ
- M+sx4sGNWQAkplQcUZr7xXAvzF8xf9I/JRSNpj43FarQkvA5raas44qINbl2bh/QoH
- /YwuboDsMSysxK83FZPxDQFN98YXdDPwGDfKfkDoirlyXI594zUPk+lDpaV48AEifq
- y4A24Ih4Eujyw==
+ b=TvF8pHxJiagZ6pLL9Mh7HxYxfI11SniIzgN/LWwNK0muceS0CleiA+gD80IAEcXBB
+ 9Rjj20sByjefQU74WQJydw2FmcHqm1xoCPT3nD/qR8BBSA876OSMrWLJ/XJLHcl0Gi
+ JAQWqwJ28b1xDL8OjjWccbGYby9PavY3v76eab7zujeQyJ2K0gJNdJKBBBxCeeGOdS
+ WPFazseu2Jsu49UbyvcEhp3HAjBZ/FZl8wGk9lVpB/Au8P/RUC4ec52RAJwlW0vwGp
+ IP67tC5lHvkw1b8c3hmzKLMeKWr7+6/kCSCh5nMT0dXHuHCmXKlIJaSo+oNoji0O2C
+ XgxhqZ0PSicrg==
 From: Helge Deller <deller@kernel.org>
 To: qemu-devel@nongnu.org
 Cc: =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
@@ -39,25 +39,25 @@ Cc: =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
  Richard Henderson <richard.henderson@linaro.org>,
  Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
  Helge Deller <deller@gmx.de>, Laurent Vivier <laurent@vivier.eu>,
- TAKANO Mitsuhiro <takano32@gmail.com>, qemu-stable@nongnu.org
-Subject: [PULL 08/19] linux-user: return the timeout from
- getsockopt(SO_RCVTIMEO, SO_SNDTIMEO)
-Date: Fri, 18 Dec 2026 23:48:21 +0100
-Message-ID: <20261218224833.3097-9-deller@kernel.org>
+ TAKANO Mitsuhiro <takano32@gmail.com>
+Subject: [PULL 09/19] linux-user: lock the whole filter in
+ setsockopt(SO_ATTACH_FILTER)
+Date: Fri, 18 Dec 2026 23:48:22 +0100
+Message-ID: <20261218224833.3097-10-deller@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261218224833.3097-1-deller@kernel.org>
 References: <20261218224833.3097-1-deller@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2600:3c0a:e001:78e:0:1991:8:25;
- envelope-from=deller@kernel.org; helo=sea.source.kernel.org
-X-Spam_score_int: -52
-X-Spam_score: -5.3
-X-Spam_bar: -----
-X-Spam_report: (-5.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.931,
+Received-SPF: pass client-ip=172.105.4.254; envelope-from=deller@kernel.org;
+ helo=tor.source.kernel.org
+X-Spam_score_int: -36
+X-Spam_score: -3.7
+X-Spam_bar: ---
+X-Spam_report: (-3.7 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.931,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -79,132 +79,156 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: TAKANO Mitsuhiro <takano32@gmail.com>
 
-do_getsockopt()'s get_timeout: label zeroes the length it hands back as
-soon as the destination address is non-NULL:
+do_setsockopt() locks the target struct sock_fprog with lock_user_struct(),
+which covers a single struct sock_filter, and then copies fprog.len
+instructions out of that address.  A filter that reaches the end of a
+mapped page makes the following instructions unreadable and QEMU dies
+with an internal SIGSEGV in do_setsockopt().
 
-    /* special case: destination address is NULL, return 0 */
-    if (optval_addr) {
-        len = 0;
-    }
+Lock fprog.len instructions with lock_user() and unlock the same range.
 
-The condition is inverted, so an ordinary getsockopt(SO_RCVTIMEO) call
-succeeds with optlen 0 and leaves the caller's timeval untouched.  Drop
-the block: the host getsockopt() has already produced the timeval and
-the length that goes with it.
-
-Fixes: 08dc3e240fc0 ("linux-user: Allow getsockopt() with NULL optval address")
-Cc: qemu-stable@nongnu.org
+Fixes: f57d419241e7 ("linux-user: Add setsockopt(SO_ATTACH_FILTER)")
 AI-used-for: code, tests
 Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
 Reviewed-by: Helge Deller <deller@gmx.de>
 Signed-off-by: Helge Deller <deller@gmx.de>
 ---
- linux-user/syscall.c                          |  4 ----
- tests/tcg/multiarch/linux/linux-null-buffer.c | 17 +++++++++++++++++
- tests/tcg/multiarch/linux/linux-test.c        | 19 +++++++++++++++++++
- 3 files changed, 36 insertions(+), 4 deletions(-)
+ linux-user/syscall.c                          | 12 +--
+ .../multiarch/linux/linux-sockopt-filter.c    | 76 +++++++++++++++++++
+ tests/tcg/multiarch/meson.build               |  1 +
+ 3 files changed, 84 insertions(+), 5 deletions(-)
+ create mode 100644 tests/tcg/multiarch/linux/linux-sockopt-filter.c
 
 diff --git a/linux-user/syscall.c b/linux-user/syscall.c
-index 7023ea9f9f..25ab832117 100644
+index 25ab832117..e44e41a412 100644
 --- a/linux-user/syscall.c
 +++ b/linux-user/syscall.c
-@@ -2664,10 +2664,6 @@ get_timeout:
-             if (ret < 0) {
-                 return ret;
-             }
--            /* special case: destination address is NULL, return 0 */
--            if (optval_addr) {
--                len = 0;
--            }
-             if (len == sizeof(struct target__kernel_sock_timeval)) {
-                 if (copy_to_user_timeval64(optval_addr, &tv)) {
+@@ -2440,16 +2440,18 @@ static abi_long do_setsockopt(int sockfd, int level, int optname,
+                 if (!lock_user_struct(VERIFY_READ, tfprog, optval_addr, 0)) {
                      return -TARGET_EFAULT;
-diff --git a/tests/tcg/multiarch/linux/linux-null-buffer.c b/tests/tcg/multiarch/linux/linux-null-buffer.c
-index b099803c57..75c4623ab5 100644
---- a/tests/tcg/multiarch/linux/linux-null-buffer.c
-+++ b/tests/tcg/multiarch/linux/linux-null-buffer.c
-@@ -11,6 +11,9 @@
-  * and copies the result out itself, so it would follow the NULL pointer
-  * before the kernel's answer could be seen.
-  *
-+ * getsockopt() of a timeout option follows the same rule: a NULL buffer
-+ * with a zero length succeeds, one with room for a timeval is EFAULT.
+                 }
+-                if (!lock_user_struct(VERIFY_READ, tfilter,
+-                                      tswapal(tfprog->filter), 0)) {
++
++                fprog.len = tswap16(tfprog->len);
++                tfilter = lock_user(VERIFY_READ, tswapal(tfprog->filter),
++                                    fprog.len * sizeof(*tfilter), 1);
++                if (!tfilter) {
+                     unlock_user_struct(tfprog, optval_addr, 1);
+                     return -TARGET_EFAULT;
+                 }
+ 
+-                fprog.len = tswap16(tfprog->len);
+                 filter = g_try_new(struct sock_filter, fprog.len);
+                 if (filter == NULL) {
+-                    unlock_user_struct(tfilter, tfprog->filter, 1);
++                    unlock_user(tfilter, tswapal(tfprog->filter), 0);
+                     unlock_user_struct(tfprog, optval_addr, 1);
+                     return -TARGET_ENOMEM;
+                 }
+@@ -2465,7 +2467,7 @@ static abi_long do_setsockopt(int sockfd, int level, int optname,
+                                 SO_ATTACH_FILTER, &fprog, sizeof(fprog)));
+                 g_free(filter);
+ 
+-                unlock_user_struct(tfilter, tfprog->filter, 1);
++                unlock_user(tfilter, tswapal(tfprog->filter), 0);
+                 unlock_user_struct(tfprog, optval_addr, 1);
+                 return ret;
+         }
+diff --git a/tests/tcg/multiarch/linux/linux-sockopt-filter.c b/tests/tcg/multiarch/linux/linux-sockopt-filter.c
+new file mode 100644
+index 0000000000..41fb1c5512
+--- /dev/null
++++ b/tests/tcg/multiarch/linux/linux-sockopt-filter.c
+@@ -0,0 +1,76 @@
++/*
++ * setsockopt(SO_ATTACH_FILTER) must check the whole filter array.
 + *
-  * SPDX-License-Identifier: GPL-2.0-or-later
-  */
- #define _GNU_SOURCE
-@@ -18,6 +21,7 @@
- #include <errno.h>
- #include <stdlib.h>
- #include <sys/random.h>
++ * The array holds sock_fprog.len instructions.  When it ends before that,
++ * at an unmapped page, the kernel fails with EFAULT.  Before looking at the
++ * array, it also rejects an empty one, a NULL one and one longer than
++ * BPF_MAXINSNS with EINVAL.
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++#define _GNU_SOURCE
++#include <assert.h>
++#include <errno.h>
++#include <stdint.h>
++#include <stdlib.h>
++#include <sys/auxv.h>
++#include <sys/mman.h>
 +#include <sys/socket.h>
- #include <sys/syscall.h>
- #include <sys/sysinfo.h>
- #include <sys/time.h>
-@@ -28,6 +32,8 @@ int main(void)
-     char buf[8];
-     struct itimerval it;
-     struct sysinfo si;
-+    int fds[2];
-+    socklen_t len;
- 
-     /* A zero-length request is not rejected for a NULL buffer. */
-     errno = 0;
-@@ -39,6 +45,17 @@ int main(void)
-     errno = 0;
-     assert(syscall(SYS_getitimer, ITIMER_REAL, NULL) == -1 && errno == EFAULT);
- 
-+    assert(socketpair(AF_UNIX, SOCK_STREAM, 0, fds) == 0);
-+    len = 0;
-+    assert(syscall(SYS_getsockopt, fds[0], SOL_SOCKET, SO_RCVTIMEO,
-+                   NULL, &len) == 0);
-+    len = sizeof(struct timeval);
++#include <sys/syscall.h>
++#include <unistd.h>
++
++/*
++ * The kernel's <linux/filter.h> is not available to every cross toolchain,
++ * so define what the test needs.
++ */
++#define BPF_RET        0x06
++#define BPF_K          0x00
++#define BPF_MAXINSNS   4096
++
++struct sock_filter {
++    uint16_t code;
++    uint8_t jt;
++    uint8_t jf;
++    uint32_t k;
++};
++
++struct sock_fprog {
++    unsigned short len;
++    struct sock_filter *filter;
++};
++
++static int attach(int fd, struct sock_filter *insn, unsigned short len)
++{
++    struct sock_fprog prog = { .len = len, .filter = insn };
++
++    return syscall(SYS_setsockopt, fd, SOL_SOCKET, SO_ATTACH_FILTER,
++                   &prog, sizeof(prog));
++}
++
++int main(void)
++{
++    long pagesize = getauxval(AT_PAGESZ);
++    char *map = mmap(NULL, 2 * pagesize, PROT_READ | PROT_WRITE,
++                     MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++    struct sock_filter *insn;
++    int fd = socket(AF_UNIX, SOCK_DGRAM, 0);
++
++    assert(map != MAP_FAILED);
++    assert(fd >= 0);
++    assert(mprotect(map + pagesize, pagesize, PROT_NONE) == 0);
++
++    /* The array has room for a single instruction. */
++    insn = (struct sock_filter *)(map + pagesize - sizeof(*insn));
++    *insn = (struct sock_filter){ .code = BPF_RET | BPF_K, .k = 0xffff };
++
 +    errno = 0;
-+    assert(syscall(SYS_getsockopt, fds[0], SOL_SOCKET, SO_RCVTIMEO,
-+                   NULL, &len) == -1 && errno == EFAULT);
-+    close(fds[0]);
-+    close(fds[1]);
++    assert(attach(fd, insn, 1) == 0);
 +
-     /* The ordinary calls still work. */
-     assert(getrandom(buf, sizeof(buf), 0) == sizeof(buf));
-     assert(sysinfo(&si) == 0);
-diff --git a/tests/tcg/multiarch/linux/linux-test.c b/tests/tcg/multiarch/linux/linux-test.c
-index 0fa3165602..5eec3111a3 100644
---- a/tests/tcg/multiarch/linux/linux-test.c
-+++ b/tests/tcg/multiarch/linux/linux-test.c
-@@ -295,6 +295,7 @@ static void test_socket(void)
-     int server_fd, client_fd, fd, pid, ret, val;
-     struct sockaddr_in sockaddr;
-     struct sockaddr_in server_addr;
-+    struct timeval tv;
-     socklen_t len, socklen;
-     uint16_t server_port;
-     char buf[512];
-@@ -312,6 +313,24 @@ static void test_socket(void)
-     if (val != SOCK_STREAM)
-         error("getsockopt");
- 
-+    /*
-+     * A receive timeout must read back as it was set.  Use a separate
-+     * socket, as accept() on server_fd would honour the timeout, and a
-+     * whole number of seconds, as the kernel rounds the microseconds to
-+     * jiffies.
-+     */
-+    fd = chk_error(socket(PF_INET, SOCK_STREAM, 0));
-+    tv.tv_sec = 2;
-+    tv.tv_usec = 0;
-+    chk_error(setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv)));
-+    memset(&tv, 0, sizeof(tv));
-+    len = sizeof(tv);
-+    chk_error(getsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv, &len));
-+    if (len != sizeof(tv) || tv.tv_sec != 2 || tv.tv_usec != 0) {
-+        error("getsockopt SO_RCVTIMEO");
-+    }
-+    chk_error(close(fd));
++    /* Claiming more instructions than the array holds fails. */
++    errno = 0;
++    assert(attach(fd, insn, 2) == -1 && errno == EFAULT);
++    errno = 0;
++    assert(attach(fd, insn, 64) == -1 && errno == EFAULT);
 +
-     pid = chk_error(fork());
-     if (pid == 0) {
-         client_fd = client_socket(server_port);
++    return EXIT_SUCCESS;
++}
+diff --git a/tests/tcg/multiarch/meson.build b/tests/tcg/multiarch/meson.build
+index 57857f0c7f..ed542e4866 100644
+--- a/tests/tcg/multiarch/meson.build
++++ b/tests/tcg/multiarch/meson.build
+@@ -61,6 +61,7 @@ tests += {
+   multiarch/'linux/linux-shmat-maps.c': {},
+   multiarch/'linux/linux-shmat-null.c': {},
+   multiarch/'linux/linux-sigrtminmax.c': {},
++  multiarch/'linux/linux-sockopt-filter.c': {},
+   multiarch/'linux/linux-test.c': {},
+   multiarch/'linux/proc-openat.c': {},
+   multiarch/'linux/proc-openat2.c': {},
 -- 
 2.54.0
 
