@@ -1,87 +1,87 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A184606A32D
-	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 16:10:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5A0F606A32D
+	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 16:10:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=yEO/h6jS
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=nVGCKotA
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeaWg-0004HQ-Tw; Fri, 18 Dec 2026 11:09:48 -0500
+	id 1xeaWB-00038X-Ui; Fri, 18 Dec 2026 11:09:16 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xeaVK-00012r-SP
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 11:08:24 -0500
-Received: from mail-wm1-x329.google.com ([2a00:1450:4864:20::329])
+ id 1xeaUp-0000t7-FC
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 11:07:52 -0500
+Received: from mail-wm1-x336.google.com ([2a00:1450:4864:20::336])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xeaVF-0002RK-1Z
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 11:08:20 -0500
-Received: by mail-wm1-x329.google.com with SMTP id
- 5b1f17b1804b1-4bd8159a322so16213895e9.1
- for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 08:08:16 -0800 (PST)
+ id 1xeaUn-0000DE-Mg
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 11:07:51 -0500
+Received: by mail-wm1-x336.google.com with SMTP id
+ 5b1f17b1804b1-4bc2f602ac1so15273655e9.2
+ for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 08:07:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797610095; x=1798214895; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797610068; x=1798214868; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=sPGXvRclMdc6wAOgJ8jRh/4104yP7dE9mGp9cYI3YNA=;
- b=yEO/h6jSGmx+s1th3s9/d/Q1qrA0noxVygarQy2Xw0zayIFx5Ff2ituCrtIaXcr6Z+
- osmQFZ9l8ymgBs+cms5PwVeLOFnHJo8JMBuX8tr1AMp5bK9QLr1OwyNsC3cBc3hQLC/H
- HKZrFvF7i3SQkWzIgynoeID+DzyxKC3cPxIJ2QDAew2LrY3wE9BIWByiC0aUUUfQGMvd
- 06EAzh+Xx/mBjY1CDeXp7EL3nf745l/zzCmkZNmgCh2UfeI7Ngs98inLC3NS20KHvyD5
- mzrJwCLr32W1XqXU7nY1MA5nt/TMAvUOAGzO1R9CvcBEEeaLCVa+CfyYy/KbkoBXgIcV
- SLwA==
+ bh=Uyo4NjTl4rcJff8W242OupeJLQ5zeeRED52htIsEaac=;
+ b=nVGCKotAEXv8QW5XpCMfV3ViFBQiWGEDzDt0H9mhsvu9gKdOv2D+Op3TcW0iZ+hG+5
+ l20tZKU3hU9ousTnDZcUJ+lNaEaNEpzHgcnvxTj4pSB3pGDHpdtlNCYZONhNsFm3Vtl8
+ Cci1R04b6pzIR/WZt053qV4qsLnkQLGloP1eNwP/ZpuuvIOgWQFY0Pc2a1Zek4qHFQPs
+ DA58cM1EL2xaqUHPJn8Z6m8XwowzIXfoe8//z05Vw8Xw9IVjmrjhCKryHvs5jZL6jCDt
+ yCjPGbCfdBlUofVtIV18XP6chcKzSVsWcM0185Sy4FINmGFd/m1ZfYbBV1UE/oiyINqN
+ 0a/w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797610095; x=1798214895;
+ d=1e100.net; s=20260707; t=1797610068; x=1798214868;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
  :cc:subject:date:message-id:reply-to:content-type;
- bh=sPGXvRclMdc6wAOgJ8jRh/4104yP7dE9mGp9cYI3YNA=;
- b=i+DWbtTuhkOJ5oS+JMVzKNtt/YVjCgYn2NZtOpg26Vf4lhCl8N2LN1BuMmoWKCUXSS
- K7e6etZJSJuNVr+opqZQZFQHxe8xI0dxiBQMQtSsE+wI1laQ2O2dbI7rM8CA6KL0pgjk
- jWS2FzneFraxr/Tm8kZIWGp7vq2C5H4r8duc154UXbnXLlyprenlkh9jghh66RcGk7Oh
- FFJVdu7Xz5UwRsrmrcVt8QC/BvKMIjm8FzIwOp9uyHI4pROwVfZS0GCqGLfjWwfdjz0v
- o8BJiWISqYvmWB3icoFGTmMp+pK+dX1uhK0a1WYMixRO2IaUT4rv45qarC63/J+q9AeK
- XCcw==
-X-Gm-Message-State: AB4q+uHUjePMk7bxru52dW3hnspWPB5P5VSI7TMKM2Q4lDCJt78ESt+z
- 3bQpkSLEZ0lC+0GkuR+sH5eglLgCOxCmJTMXKhqkbGcTH1uZ+JqpR0/QmVbPZzzkJRB6ckNVBdI
- hm6Bus2c=
-X-Gm-Gg: AZFdTZd040rswf0uFWLhHuY7WE8kzxSZAgpXf1aUBVunGOgSjBbPflcR97Q6L9nm4hW
- 0lJTuzBqWXgYNRH75gTFMkeC3aiaG7+J/CWyD0vU5msU/sNaJ/d4yByc4g636Alc/trbO7IR/A7
- NCJw8kJjgTVYXLK2s+/Hxk8+PSJf6qTuaIybAhESPAx2wHMKo+q8l3K2c87nkCwVDYz4C4gL2S1
- zNss8zP2g+13zsc0njyhjN+0mVnopZH+dx+KqWmSOH8xQZjewnMtQZLwlANuEH2prRm/arBWm3c
- tD8A/Y1X3b2yldMZ0lDmWcPihzGlt44hEdnLHNKztKozNlf04LWIU3nq2Smg5M0hKSAwHLsDM7r
- ovy07sHVtAkB9fG9dn5d4A62rr18XZiobyaXM0ZG9yNq8KPxL7S8hucVxXoFKCeqR2dPbwayBmL
- YwkpUseOA2B28ZsphIiHkelRivcdMqf3QUjoqrXvz/4TwkDcOzzFukIGmiAC2o2PeKxGdHCk80S
- MZnpFPreGDvnLD9H/E4pHMNjRDgfv6h02n6RswmK+ePxtWhO9w1iwBUaKKhLZvvZgliqrpArhSD
- Zmx/6iGaVIpwo19aM8C4hizR1ym9khRQ6Sf3C1I3TPbiJe1rH87aGr16y34rnj86AmHL1s1v3LK
- eHB19+HaxNCIWRnWYMZWmNmvBWOPDRTAbW1GDXcCmf26LN+0/Yunovac=
-X-Received: by 2002:a05:600c:828a:b0:4bd:8156:d080 with SMTP id
- 5b1f17b1804b1-4bd9e0b122cmr100086775e9.7.1797610095108; 
- Fri, 18 Dec 2026 08:08:15 -0800 (PST)
+ bh=Uyo4NjTl4rcJff8W242OupeJLQ5zeeRED52htIsEaac=;
+ b=hlFPbOQ8WMuRPp9jqfG2o3uCksfP/oFkBkDA5SpNAgCSe04/4ZQXDBJ+W05nuaZ7k/
+ FTtRTQWPj/RISvWo5hS65f80N0+TO9SHDo4moxKHjUov83A+jd2bVuI9M//VRpqei/7M
+ Mim9qAEd3AMPUjRR3xRf9t9VfJBojN2rsY6WtBwmeT0Si1j7Q7aAsNCBRp7VMCYwgsqG
+ SVlSSAoSu2fhliqakRAA2mgtV3/zBUl84G/OuT7IQgFXXmdoEA96BGE0nqOSWFUqFUjU
+ 7b7cm+qfCqm9U2qXtbvdBaet1Zd30PrhGHB20OX3A2pL9u544bli/IZzJFJFBJ/q5efM
+ /MIQ==
+X-Gm-Message-State: AB4q+uH188GCcBdzpv7rCTXNC/fZ24PUGiO3Q/uCcEDV2CA82M6R0//s
+ Djem+tLIjFtQEcOJHIjeHTZ9yULepS8n9ke7ox1zWnmWOaqdBMHI4khpWshS+ubJGa320bQCSZ5
+ Oq2n20ZQ=
+X-Gm-Gg: AZFdTZc1Eq3OwMy51WxpqIbG3MXmKIrtrVbFtjOYb0nRRxNE23w3Kfv1KtIbQtg9TiL
+ DAqFScNGsNmZ7DDOhZlTNfSnzd/eUSxdB0krJg6D8Ill7mgKWBwm7BbSCGy0ai50w3off6K0hRA
+ +bNZp3zQNC9+hojkKiq5Z9OSYGgIcQCQUWMIXeDMAMTnYRRw78KQQ0fyxMqnQeQnuOWH/Up/wA3
+ m4aomBBYViOk8FrsdsfgRn0YJR5U2cG3g2EwEACxHufOfPyt+owIw60sZgHMZ1v60mR+BbN+0RU
+ x/zQctwcawpOZzZzRpNGCx7f+kgXk3joKJ/LSyiFLowBftuodhNykuooO1gyz7GQI94fWWIGZCR
+ +7yt/wkPD4wZipbrM3CbLaoeBD4XN9yi6r91Wfun+j1u5LyfHRT1zvxf81WlEMkNKwbNLu5GWcf
+ p2hjVCKb14IGPJuVyqQzT8lSx7u5EXOVI+kKWiguPjfIL79xV4SEsS7uU4tqcrL47a+DbamzxCK
+ v0wbX9uXfIPLngONgWR5dhvkkU4UfvUU5+w+vBQrm0bDy5PeU4AIcUHGX7xuZxW3UGIAi3+WdsL
+ bzSMQ1mapwUtoXb4OxiDv1gqI86DPGy2wPO19J1/nSfkeGgcbJjehHxKWJQHvSK3hGFWSLkv2JE
+ 3D2tR5aCl9bCLm3CbbEYH4D3AmwHJ6v5BiGzhuDVqRJqHhH0z7F4zZpxU
+X-Received: by 2002:a05:600c:4ecd:b0:4bc:1dce:fa57 with SMTP id
+ 5b1f17b1804b1-4bd9e0eeb4emr108116825e9.35.1797610068036; 
+ Fri, 18 Dec 2026 08:07:48 -0800 (PST)
 Received: from lanath.. (wildly.archaic.org.uk. [81.2.115.145])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdae2a9581sm6371875e9.4.2026.12.18.08.08.14
+ 5b1f17b1804b1-4bdae2a9581sm6371875e9.4.2026.12.18.08.07.47
  for <qemu-devel@nongnu.org>
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 08:08:14 -0800 (PST)
+ Fri, 18 Dec 2026 08:07:47 -0800 (PST)
 From: Peter Maydell <peter.maydell@linaro.org>
 To: qemu-devel@nongnu.org
-Subject: [PULL 39/42] hw/intc/arm_gic: Filter GICD_SGIR target CPUs by
- security group
-Date: Fri, 18 Dec 2026 16:07:33 +0000
-Message-ID: <20261218160736.656188-40-peter.maydell@linaro.org>
+Subject: [PULL 11/42] qtest/arm-cpu-features: Replace __builtin_clzll with
+ clz64
+Date: Fri, 18 Dec 2026 16:07:05 +0000
+Message-ID: <20261218160736.656188-12-peter.maydell@linaro.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261218160736.656188-1-peter.maydell@linaro.org>
 References: <20261218160736.656188-1-peter.maydell@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::329;
- envelope-from=peter.maydell@linaro.org; helo=mail-wm1-x329.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::336;
+ envelope-from=peter.maydell@linaro.org; helo=mail-wm1-x336.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -100,66 +100,50 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Xudong Zhang <boxzxd@gmail.com>
+From: Khushit Shah <khushit.shah@nutanix.com>
 
-When the GIC implements the Security Extensions, writes to GICD_SGIR
-must only forward the SGI to target CPUs whose configured group for
-that SGI matches the write:
-
-- A Non-secure write ignores NSATT and only forwards to target CPUs
-  where the SGI is configured as Group 1.
-- A Secure write forwards only to target CPUs where the SGI is
-  configured as Group 0 when NSATT (bit 15) is 0, or Group 1 when
-  NSATT is 1.
-
-Mask the target CPU bitmask directly against s->irq_state[irq].group
-(inverted when targeting Group 0) before setting pending state.
+__builtin_clzll(0) is UB, which happens when only a single SVE vector
+length is supported (e.g., vls=1 and max_vq=1). This leads to a test
+failure on GCC 15.2. Fix it by replacing __builtin_clzll() with clz64().
 
 Cc: qemu-stable@nongnu.org
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5100
-Signed-off-by: Xudong Zhang <boxzxd@gmail.com>
-Message-id: 20261217163238.393451-1-boxzxd@gmail.com
+Fixes: 6fa8a37949d9 ("target/arm/cpu64: max cpu: Support sve properties with KVM")
+Signed-off-by: Khushit Shah <khushit.shah@nutanix.com>
+Message-id: 20261209143039.644003-1-khushit.shah@nutanix.com
 Reviewed-by: Peter Maydell <peter.maydell@linaro.org>
 Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
 ---
- hw/intc/arm_gic.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ tests/qtest/arm-cpu-features.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/hw/intc/arm_gic.c b/hw/intc/arm_gic.c
-index ae388fecb12..9d08e1f33f6 100644
---- a/hw/intc/arm_gic.c
-+++ b/hw/intc/arm_gic.c
-@@ -1521,6 +1521,22 @@ static void gic_dist_writel(void *opaque, hwaddr offset,
-             mask = ALL_CPU_MASK;
-             break;
-         }
-+        if (s->security_extn) {
-+            /*
-+             * With the Security Extensions implemented, a Non-secure write
-+             * only forwards the SGI to target CPUs where it is configured as
-+             * Group 1, and a Secure write forwards it only to target CPUs
-+             * whose group matches GICD_SGIR.NSATT (bit 15).
-+             */
-+            bool nsatt = extract32(value, 15, 1);
-+            bool want_group0 = attrs.secure && !nsatt;
-+            int groupmask = s->irq_state[irq].group;
-+
-+            if (want_group0) {
-+                groupmask = ~groupmask;
-+            }
-+            mask &= groupmask;
-+        }
-         GIC_DIST_SET_PENDING(irq, mask);
-         target_cpu = ctz32(mask);
-         while (target_cpu < GIC_NCPU) {
+diff --git a/tests/qtest/arm-cpu-features.c b/tests/qtest/arm-cpu-features.c
+index 7348fb8d28b..98c83661ed0 100644
+--- a/tests/qtest/arm-cpu-features.c
++++ b/tests/qtest/arm-cpu-features.c
+@@ -572,14 +572,14 @@ static void test_query_cpu_model_expansion_kvm(const void *data)
+             g_autofree const char *name = NULL;
+ 
+             g_assert(vls != 0);
+-            max_vq = 64 - __builtin_clzll(vls);
++            max_vq = 64 - clz64(vls);
+             max_name = g_strdup_printf("sve%u", max_vq * 128);
+ 
+             /* Enabling a supported length is of course fine. */
+             assert_sve_vls(qts, "host", vls, "{ %s: true }", max_name);
+ 
+             /* Get the next supported length smaller than max-vq. */
+-            vq = 64 - __builtin_clzll(vls & ~BIT_ULL(max_vq - 1));
++            vq = 64 - clz64(vls & ~BIT_ULL(max_vq - 1));
+             if (vq) {
+                 g_autofree const char *name2 =
+                     g_strdup_printf("sve%u", vq * 128);
 -- 
 2.43.0
 
