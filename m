@@ -1,49 +1,51 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4263606A32E
-	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 21:48:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFAD7606A32D
+	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 21:49:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=YTeN6HnK
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=QDmIrbMc
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xefnq-0003jF-2y; Fri, 18 Dec 2026 16:47:50 -0500
+	id 1xefp4-0004lI-6w; Fri, 18 Dec 2026 16:49:06 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <magnuskulke@linux.microsoft.com>)
- id 1xefnd-0003bh-5F
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 16:47:38 -0500
+ id 1xefp0-0004it-V0
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 16:49:02 -0500
 Received: from linux.microsoft.com ([13.77.154.182])
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <magnuskulke@linux.microsoft.com>) id 1xefnb-0004uN-HU
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 16:47:36 -0500
+ (envelope-from <magnuskulke@linux.microsoft.com>) id 1xefoz-00010h-E0
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 16:49:02 -0500
 Received: from example.com (p50892ec8.dip0.t-ipconnect.de [80.137.46.200])
- by linux.microsoft.com (Postfix) with ESMTPSA id 52D9320B7170;
- Fri, 18 Dec 2026 13:47:31 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 52D9320B7170
+ by linux.microsoft.com (Postfix) with ESMTPSA id E7CE120B716F;
+ Fri, 18 Dec 2026 13:48:57 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com E7CE120B716F
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
- s=default; t=1797630452;
- bh=M7IdDVpHGWyr0ZzlmU+Egny1KufY5u1M+KzQ3uAaEOE=;
+ s=default; t=1797630539;
+ bh=UpILpWl/Q+gl+Y1WdVS8Hu4GAeCup2R+x32vEMsC/5I=;
  h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
- b=YTeN6HnKo8xMJPPdWqTT52k3nJ7BpSA2s3EFUds+wYX4WHfOLzvU+k7zEW+ZiW8cm
- qaAOrrXD7t8EBtioA2CONAKQtdGgu/4YBejSdYyPcH1PmH9/bYjtKKalGu4/gCF88M
- HHHw4tmaraSBgF/RUOWnWO8PjeoX1wPTM3CrauEw=
-Date: Fri, 18 Dec 2026 22:47:27 +0100
+ b=QDmIrbMcI2BzRzlXegbzC5MhZYg0Aai5JAHLpCZMosvG0V0dMsc0TT0zZgEsrYj+o
+ WvlXZ/UPQI72QXJqBnm3TY9H0XclWAFd63PgsUYmvQjqL5h0ZATGi7Qgo7JpvRO0wF
+ psP/9blQrNqwSyyDLaPmNH0RpQfR93JFxTMiobt4=
+Date: Fri, 18 Dec 2026 22:48:53 +0100
 From: Magnus Kulke <magnuskulke@linux.microsoft.com>
 To: Doru =?utf-8?Q?Bl=C3=A2nzeanu?= <dblanzeanu@linux.microsoft.com>
-Cc: qemu-devel@nongnu.org, Magnus Kulke <magnuskulke@microsoft.com>, 
- Wei Liu <wei.liu@kernel.org>, Wei Liu <liuwe@microsoft.com>, 
- Doru =?utf-8?Q?Bl=C3=A2nzeanu?= <dblanzeanu@microsoft.com>
-Subject: Re: [PATCH v2 0/2] acce/mshv: size XSAVE buffers from the hypervisor
-Message-ID: <ayWp3ou_rKL4zUiy@example.com>
-References: <20260922142156.89306-1-dblanzeanu@linux.microsoft.com>
+Cc: qemu-devel@nongnu.org, 
+ Doru =?utf-8?Q?Bl=C3=A2nzeanu?= <dblanzeanu@microsoft.com>,
+ Wei Liu <liuwe@microsoft.com>, 
+ Magnus Kulke <magnuskulke@microsoft.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+ Wei Liu <wei.liu@kernel.org>, Zhao Liu <zhao1.liu@intel.com>
+Subject: Re: [PATCH v4 0/2] Add CPU topology extension support for mshv guests
+Message-ID: <ayWqOXPwYaLVDfOJ@example.com>
+References: <20261203155211.42970-1-dblanzeanu@linux.microsoft.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20260922142156.89306-1-dblanzeanu@linux.microsoft.com>
+In-Reply-To: <20261203155211.42970-1-dblanzeanu@linux.microsoft.com>
 Received-SPF: pass client-ip=13.77.154.182;
  envelope-from=magnuskulke@linux.microsoft.com; helo=linux.microsoft.com
 X-Spam_score_int: -42
@@ -70,38 +72,50 @@ X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 22 Sep, Doru Blânzeanu wrote:
-> This patch series allows Qemu to dynamically size the xsave area from the
-> hypervisor by reading the property HV_PARTITION_PROPERTY_MAX_XSAVE_DATA_SIZE.
+On 03 Dec, Doru Blânzeanu wrote:
+> This patch changes how MSHV constructs and registers the guest CPUID table.
+> It consists of three commits:
 > 
-> Previously, the xsave area size was set to 4kB and as a consequence AMX Tiles
-> feature couldn't be enabled because it needs more than the 4kB allocated.
-> With this change, Qemu enables all the xsave features in the partition, and it
-> queries the hypervisor to retrieve the maximum size of xsave.
-> The size is cached in `MshvState` at vCPU arch initialization time to be used
-> later for MSHV_{GET/SET}_VP_XSAVE.
+> 1. mshv/mshv-cpu.c: Collect all Intel topology subleaves and AMD cache subleaves
+> 2. target/i386/mshv: Initialize the extended CPUID limit for host/max CPUs
 > 
-> To correctly advertise AMX support, we remove the logic disabling the AMX at
-> CPUID and partition level.
+> Previous to the first commit, `collect_cpuid_entries` treated `0x0b` and `0x1f`
+> like ordinary leaves and collected only sub-leaf zero. But these Intel topology
+> leaves contain one sub-leaf per topology level.
+> With this patch, now it repeatedly calls `cpu_x86_cpuid` and stores every
+> result until ECX[15:8] becomes zero (same as kvm does).
+> This fix correctly reports CPU topology and cache leaves when TOPOEXT is
+> enabled.
 > 
-> Changes from v1:
-> - change max xsave area size retrieval to be done only the first vcpu by
->   checking against the `first_cpu` global
-> - change error handling for `mshv_get_max_xsave_size` and instead add assert for
->   the return value to signal something broken in case of failure
+> The second commit changes the minimum extended CPUID xlevel to 0x8000_001E during
+> mshv instance initialization for host/max CPUs (the ones that have TOPOEXT
+> enabled).
+> 
+> Changes since V3:
+> - Slight changes in commit message to better reflect the changes in the code
+> - Refactor the leaf collection to use a switch statement instead of if/else
+> 
+> Changes since V2:
+> - Drop the unconditional SMT support in the mshv partition. It will be submitted
+>   in a later patch
+> - Change how xlevel is set, from generic accelerator to mshv specific.
+>   Now, mshv follows kvm's approach of setting xlevel to the host's visible
+>   extended CPUID maximum for host/max CPUs.
+> 
+> Changes since V1:
+> - Enable SMT support in the mshv partition
 > 
 > Doru Blânzeanu (2):
->   accel/mshv: size XSAVE buffers from the hypervisor
->   accel/mshv: enable amx tiles support for guests
+>   mshv/mshv-cpu.c: Collect all Intel topology subleaves and AMD cache
+>     subleaves
+>   target/i386/mshv: Initialize the extended CPUID limit for host/max
+>     CPUs
 > 
->  accel/mshv/mshv-all.c       | 39 ++++++++++++++++++++++++------------
->  accel/mshv/trace-events     |  2 ++
->  include/system/mshv_int.h   |  3 +++
->  target/i386/mshv/mshv-cpu.c | 40 ++++++++++++++-----------------------
->  4 files changed, 46 insertions(+), 38 deletions(-)
+>  target/i386/mshv/mshv-cpu.c | 131 ++++++++++++++++++++++--------------
+>  1 file changed, 80 insertions(+), 51 deletions(-)
 > 
 > -- 
-> 2.53.0
+> 2.48.1.vfs.0.0
 
 queued for 20261218
 
