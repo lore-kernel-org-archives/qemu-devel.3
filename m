@@ -1,130 +1,110 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67544606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66787606A32D
 	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 07:33:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=a7RRQAAq
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZyMWTgoO
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeSTB-0003d5-5F; Fri, 18 Dec 2026 02:33:38 -0500
+	id 1xeST7-0003cb-8J; Fri, 18 Dec 2026 02:33:35 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <radu.pascale@nxp.com>)
- id 1xeST3-0003cE-Gl
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 02:33:29 -0500
-Received: from mail-westeuropeazlp170130006.outbound.protection.outlook.com
- ([2a01:111:f403:c201::6] helo=AM0PR02CU008.outbound.protection.outlook.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <radu.pascale@nxp.com>)
- id 1xeST1-00050d-Ry
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 02:33:29 -0500
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=nJFHZOl5toRAfZFRo4xPDXtfAj1CbF5iykQC4gfv0EgGJ2YUF2LwrWgdtrDkehA2YiIe5jS2C08OG6qXEMHV/ExGaovHvQs2EefiOFm+nuxVnnAqj7Epd+mmJWRMejrluRQsjFz4WhCVobz+iGbxPhnMFZpz8XDTIKbRco7lgAkXLD+j8eg8JvPh8p9t4T39diw5nCtqKFRjrrGavupqZKouf8CtfvD/3EVNMSbRYXWX/kErwtrkyZOQegWdjNZJbrFTkqimgilxJz5UQPRj278t5JMh/0oGVo0UzGnLVbhitTacWsOJKLCLaxbkhEPoQy+zM8mq1+aQzymYUFWCyA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=qTXm99b6aSDr+XpnDtj5b9xfrZBUVErkuKnWxZt5Wt8=;
- b=plBFWTfjwQOC+jNtg3NOsGh5+NLtRR78igm3uyfN4eL+yr7iLsKUBHNnn5xBGj7C2j6eH/1t7hwm7DOM1bsa9YCWBLOLqxiQAwMjKxIRArQsprkLYkGDVaVbPu3321e5k8YQQ7PRejw9O7G/nraNJw6N2QyWcpuOrKOCuVHtDvnvzGtkPLiJkiTdN/6imRmaACrcVj/l0xCwKyYlmxop+t88yWdDb/X5Ufgd2XMzw8X3XDwBl2owNXm973/xn7GAOMx0XhVLm+3La6HUH4I/nlxj1kSwrT/CE9droK5sgTbi3zeWXGz6lLwVIfo4ubnWEt7sVLKq57pDec2a3wKV5Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=qTXm99b6aSDr+XpnDtj5b9xfrZBUVErkuKnWxZt5Wt8=;
- b=a7RRQAAqzriRWcqWbak7269kD8Aeln8iJgYHuvrGS3UzPcQZ58a7vNjrV+1zN+6yT9TbK9OFjzVzfCi8N1cXZ81akOZBpUxSOhDIxRZnYKlX8YVIZ4JdmxgBc7XkZvwASAW0koc47QrtXpODcB88Koc4DRPS6FfVhYgGbe1+AKB/2s9b1cd9XU6zyx9LKutwtmKXJk3EijVppouw1pRUZKENTyD4oJo1sAHpdw7nK1BnAupzfIyRBjPG0r3qAgQ+h66njJUy9kJJKzwIyXo8stfH4cY0Ojtpg7eb6FRsneiundtZbHruzOCVbLA6LLnRTIHk5nT84XRg4jSKzw5k5w==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-Received: from AS8PR04MB8484.eurprd04.prod.outlook.com (2603:10a6:20b:34c::12)
- by PA4PR04MB9640.eurprd04.prod.outlook.com with HTTP via P2P;
- Fri, 18 Dec 2026 07:33:24 +0000
-Received: from AS8PR04MB8484.eurprd04.prod.outlook.com
- ([fe80::1ee2:acde:3104:5a35]) by AS8PR04MB8484.eurprd04.prod.outlook.com
- ([fe80::1ee2:acde:3104:5a35%4]) with mapi id 15.21.0731.010; Fri, 18 Dec 2026
- 07:33:24 +0000
-From: Radu Pascale <radu.pascale@nxp.com>
-To: asrinivasan@oss.tenstorrent.com
-Cc: qemu-devel@nongnu.org,
-	radu.pascale@nxp.com
-Subject: Re: [PATCH v2 0/7] Add i.MX95 machine and EVK
-Date: Fri, 18 Dec 2026 09:34:23 +0200
-Message-ID: <20261218073423.2462044-1-radu.pascale@nxp.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <netklzcgngffjfgcq5m2z6fwwj66zy7h2xl55ucw53pomgrgvb@bsljtwcxgq6n>
-References: <netklzcgngffjfgcq5m2z6fwwj66zy7h2xl55ucw53pomgrgvb@bsljtwcxgq6n>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: AM0P190CA0017.EURP190.PROD.OUTLOOK.COM
- (2603:10a6:208:190::27) To AS8PR04MB8484.eurprd04.prod.outlook.com
- (2603:10a6:20b:34c::12)
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xeST1-0003c1-0f
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 02:33:27 -0500
+Received: from mail-ej1-x635.google.com ([2a00:1450:4864:20::635])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xeSSz-00050Z-Io
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 02:33:26 -0500
+Received: by mail-ej1-x635.google.com with SMTP id
+ a640c23a62f3a-c516a192844so247701166b.1
+ for <qemu-devel@nongnu.org>; Thu, 17 Dec 2026 23:33:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797579204; cv=none;
+ d=google.com; s=arc-20260327;
+ b=M+f3J/RT4livj+39aimwdL4WR/UYpYkIWcN72c3qgkFLaHheLsMpNmGkUyfTmVz+j1
+ 32xRXu4Tog+uihXVCfSSi3rs+ZmNfzJzpNrzJg+WYfmIhVtfH2uhn73WfBzzzUteEb3T
+ 11tLOnv5l3lPL2OPVK/5DFaB+rjTZMY//57LL7dGACLBwzv+6nOYELne6nBSiviRNg5O
+ AoUdwK1V43BlIWYfAaJj7BrzwT4HzM7ESuyJsSMYE1n4jl9wIXHLX677g+/7AaWNxCLR
+ EYWlDQIBVhaDkgh73w1HQ0UF5m/bvR//wqW2YwGJXgECSnQP6CglWiyIkgQopdn0qEOG
+ hoHA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=dSIUaD5qrLlG/yDZnp8cJhWr5BKWbxF6L2v9szCxpUQ=;
+ fh=OEUkzwa+p5DUB2damB4IYDBmDaIgknQwWPrgP/PUYAY=;
+ b=MSOsGtbhsa+LmgOTb6GmxBXliMfCl4GU1R8SpL7XSgoIVHtk1BNf8SjW38ZxNxvgsj
+ v1gy8J0MdqSAZfDDe3wvG+63tb8wTS9h9n9R6eJtQM9iEdMKK/ZACtCdVUVTxDdxkep2
+ jiKKfzJvU8Vy5tBW1o5585uYjbhlU/2fFJfF+N2zGhOUcKspB/qAowBuqUY6fvYFDaJW
+ sGaioxiNNOSEJ9iYFBvaQWj5IlYzUXziXioPWBnYZ3GUE/L4+vUoRUHLrFhga/t1OECZ
+ cXceqePBhKOMXjjmzHfxLz71UmTqQ/fDxGuhq0o5jC3GahFDNsdihbB6ir7WagyEC03W
+ dnnw==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797579204; x=1798184004; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=dSIUaD5qrLlG/yDZnp8cJhWr5BKWbxF6L2v9szCxpUQ=;
+ b=ZyMWTgoO07gtLhKKdlkruZ0FPAU6iky/2y5AATpLG1nRmVg1AWpfrviEtqpN2vOoCt
+ IqU4Fe7oXEow19agR4vnGC9uCrlrOT9+KB/ETZmblB+UYzjHkxUHL9JLvKbLFA8jU7yX
+ sDOsR6IxNZ6Ark2oWkXHbgSAahb/8c8sr/1h1zPrmTlEaWxvDhUR5i8Viyk2pvjCMgKA
+ gTwXqJu05Ek+f6iEunXcl4Sm5cGLs+Yhtvw/ffk3SXBvZB+UoZyOXRPkHyai9FowciRr
+ kDvMxbuCznJxSaPyxPZN4Jpmc8JKAhQDUvJ8ADhPShTjKgqbteCuO5pPNseRUT90YeWK
+ 3pGQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797579204; x=1798184004;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=dSIUaD5qrLlG/yDZnp8cJhWr5BKWbxF6L2v9szCxpUQ=;
+ b=yMcQGhM5Fm6RScNQGuLSds0PtM9NTfgSbIXYyDF4Hn5oA7CX8lOftgUT5jVQxzs6/P
+ kxi88BN0GUUOvNd0mEQlAz4bYI+g4iiPBS2nE5h/NKYJ+VcXAdKCfHqZMe0ugRneIy9c
+ dfP3iIlcubi/hXplSBNhXMAIstulmt4tCQaYcnsjcmir834IeswcBbalrCGADfwJh+da
+ Z2kNiqq33fn9zw2dQsIOauIY2Y1jZK+drGp1AYX19WnMMRWAvCe5yrf5JEDnwOI/zYw/
+ tROOOlXz6uPXcM7jrNmVGhlca7cmAkMQJKFQM2l1RINT2YFhvwqQNYjWVJaVoln4k+yK
+ mYAg==
+X-Gm-Message-State: AB4q+uHP9N3qx2oqXbWvcSdBKbb9rPJs8WykFdD6OI799H73BRjrw6DE
+ xeX/cVeERsCtPbY+kFis81UQ73xkPuFL8zm+NrAR34KRVqDDXMe4xWsgz5eKBFzKpQ0Tq9OpuRg
+ 0sWeSefUV5hKtWz7mG0MsVcJwTTg5KM8=
+X-Gm-Gg: AZFdTZdLzO2dIyxsIu1AHHfdsBAXAVsC6XNAIJiVGoAM/yS6R5L3nTY9vidozB3TAL3
+ E+FiKt1EQrOcQUTG3yMJ2+F+Bq8Fgb4eWFmyJD9R4ktGDUIWO7RRx9grY6d1krWNDHMvketVeO+
+ epzq/FAFoJjE+70Vk1fZAMC1DzQQrONfmR6fh9OKzwIq1pUOXM5MD+s32jSNcnj162lFwGfpU9y
+ 9oHfImTpqewL9VAyHpwwhUmvlHaN54t8LLGToMQcH5dKh8Mr/ZEXn2PEJ2Nh90yAYhglKN/GpWn
+ 9tAF7YDWyX/Mf1nBY+a+5DKKS635CeuzqR6CwYaMgHM8w8P1b9jtlyUn0s9Emew5BTW1iQAYeOJ
+ jqlNhF/AEKXMG6OJtro/urJmOgyQPhLdg63vVM1YfyHa72gTyLBExu7OHsmxYbRQ+xBiYUIHlIC
+ nwnXrQ51GB4IbINVKVL9923swmSUEyYv5/jOE/hKq1x7RpBI+cySEf
+X-Received: by 2002:a17:907:72cf:b0:c52:50e2:2028 with SMTP id
+ a640c23a62f3a-c56bfc6bdeemr77149966b.44.1797579203583; Thu, 17 Dec 2026
+ 23:33:23 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AS8PR04MB8484:EE_|PA4PR04MB9640:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 9a89c644-aca0-4f05-85d0-dc3309bf9d60
-request-id: efb1c9f7-1ff1-4a3a-87ab-08df5cd93274
-X-MS-Office365-Filtering-Correlation-Id: efb1c9f7-1ff1-4a3a-87ab-08df5cd93274
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|1800799024|366016|376014|19092799006|11063799006|5023799004|56012099006|18002099003|22082099003|261021121427099003|261102123227099003|261026121527099003|261022115727099003|261022075727099003|10067099003;
-X-Microsoft-Antispam-Message-Info: MXNIqlfhVI9slaM2UntJzM0Q9f4k6SIS1gY6OSMRgZ3dIpXLzGKS0wMZGwPN/Ttw2ozup2dZJucfx1h5kA5q1PudCOGq6uZ7hyJfUu6be2sQHsn39DaPM3nv93syWE5D7ZXHylYTXXHITWUVVO30Gh6ZyfBuuDmkIf/8c9nVFLM38MQxnUFT+hUt43LQBdUXCzf0wvMtZWP1mbdumExmKFCjA1VFeDKY+DgzNMvwDxXAZsEOr1ru9fenVjJAHL3TZGvSRk/bGu47o7nD8g/dFXvKgIWuYR6REfXbhIS2UdLWmG3PWfUIpJ++qEb9pm7xs2/1AkCL/LWcnKxmGoAMBRbGJtGJ4CzIErUEsoD03bVL6q5BdzgrxttVOnnQ+nxW96s9PMRiPghZ8uhRxNhIBnuFqoDu6OQCOW/+igAkAvVJYwlbw5oeBzBSH4kVDcMiC8NIydvyGv3fHswsv1tEuyzvhUHzzXqPgAIopQLOyIEXD1T1+UJ9U7n5hZGG7y2mHzUpsoLAr1pBA6Y7tWf6V+SdOduvGikwPisqE/EahhB5nPzO1wl6qVZSYbUPfZRq4OAOPMbam6oYZ4qiuJMVVPrdvYM0Ywtrqbmg0KGCoujNDDK1R/njgoBc9nlJGY5g+zUGy1dQTZ4Euaaq+KnhFBKcTp3YAcbcBipNfH6HQX8=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(19092799006)(11063799006)(5023799004)(56012099006)(18002099003)(22082099003)(261021121427099003)(261102123227099003)(261026121527099003)(261022115727099003)(261022075727099003)(10067099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?U7pbgkoBVhS4iuINB9ck3hdsK/SxXnTk+S4UMnVuXaFXGVa2lFZGJEJOtq8d?=
- =?us-ascii?Q?R92T7YX/anUdhvYB/VCkrhk3FVmKsxVfk+fviix2/U6reQ+NxJ90Ht1WdLhk?=
- =?us-ascii?Q?jlVnS3DpL6EMYkOGXRp8NL85dMrvbYTspSGLDn+Cje31/lp2sV3nuItKU1kf?=
- =?us-ascii?Q?DHwxYHsFCQs3vqfB5dcNdPZUO15jJy3SgTeidi78eSejdX1B2oez8N8dTIFz?=
- =?us-ascii?Q?mgVXTJjSzoX4LhgZIAzF4rK1f8dDBA/FMAXEh1qxzgo+u42jvwvjDl9vMOWX?=
- =?us-ascii?Q?ZrwgfOUxsQIA0daKHqmdOmBk8+qWqTbVpiF7Cw7PZ00iuv3PmfOpoSxjotI4?=
- =?us-ascii?Q?MJjmIlX5H/k/zGcKrxIy0AJtURwFrbj85Fb0St0Us/7iG826DbjkBi2/bLZF?=
- =?us-ascii?Q?jqc6CVSFduoIdoUwZKGCNGbOyC09XHkQVMAH2+tkmOshnylOjkeW26rwBHGE?=
- =?us-ascii?Q?PnVwLFYsWR5u0XhhkE+D5gQrLyk40yeMt57tNNhPggty4uQnsoWakX1/v2Ch?=
- =?us-ascii?Q?4N7CINttvt0JX4xco9YHoN/sDy73r7wEeU+bON1tMIYKUM+EXkRNCZGJA1oF?=
- =?us-ascii?Q?gXGmH/iW2YeZTiNCKn/hDj3yFf+R7pWcgTqUZNbRQm6nR70z/kYT/PoTHp2g?=
- =?us-ascii?Q?GTwT0u28jsFcH/a2qsPHZ6QLqbIeDffVu0LGnmPVsrMA4o4+9j5i8fAXJ51j?=
- =?us-ascii?Q?u3HWuloBPqGuyiIkzVJnpFgmFUIBpZz9oMg8JXBUxPGMHkIXRfOAmZXS8fCa?=
- =?us-ascii?Q?KBkayyMj1SYWALSwJZk34ikngGuQBV0Etgl63eXFYLcmFLqzv0SLVaQPo2Ma?=
- =?us-ascii?Q?duw+XEE8N4JGyAp7q/bEl1VNw9/ktxq5rJfzgP3IGe2MiH04sv5nA/ToTNDv?=
- =?us-ascii?Q?SkgDNkRgAqHRhBPCAHmFRxVIUt9FT4ZknxTQkVKf4+zd234/ClhYm5750mPx?=
- =?us-ascii?Q?iM3bv/Re1xgiHdujX6h0scT+x8+46NKxn4PUXK+s/pNxXLMim+WBIagFBVhO?=
- =?us-ascii?Q?CBRA14DiXTTqiO40usTZ5RLq2MKSjkXHzmUWBYtF9DpdbOlPzVh/CrT1uwH0?=
- =?us-ascii?Q?bY+j8AcB8JGbT2GDY2THQKGrLbBIH+itjoblEjtBbNW8JMDO1lxMdWXE8EkH?=
- =?us-ascii?Q?7ReBCt+ogtQjGx10UXIJAGlC9M95vfkTkHn42QeCadPqqePJC3r2tP04yjoR?=
- =?us-ascii?Q?Qv0RdRUKOPxzJnBnvAlT0BHPx03Au1yyF0AnBb6bCD7vkTEyRDzuiNIDWwBv?=
- =?us-ascii?Q?2KWEg71HqFOmSDRklFGFZBpan1kk6FA037WcTIiSsB9DFBzTNfm8Bwj35Tv5?=
- =?us-ascii?Q?ZRl97zRwdGCn0dLnqzbU8Gp5N4Q2i1ZOVnCixpMDpmv9Lpp1BBnHlb8kRo2Z?=
- =?us-ascii?Q?XFNRKVG5ltKTkEBY2oM/EDNwIwbMOs/fQpTVDtLqI+uUyZBg7Q99Jtj2ARD0?=
- =?us-ascii?Q?rD63ogS1eKdPnTxSOgM2aDWjIbNMYuGY1lYijXhhlidQsSZSokDw9nbrGvre?=
- =?us-ascii?Q?BiNxuX2MHpgbOhyqVps9OGg26FhTsD7WOaA4HTsDvU0PcKhjMYTCz3Dhr7VR?=
- =?us-ascii?Q?njD+a5ljksrKbJIo8xcK0XhZBLZPI92p00UIX+lLhZPO/L9J9uspJ8QjkDmC?=
- =?us-ascii?Q?1k69BNkeaAJtd2/cwN3BwOIRpW/G/ZoOOzbvnTPQXTmUANbuSKKONr7uCUdF?=
- =?us-ascii?Q?gRu/veGB1VraoIsdvWTqPRAhUzaAfIHHjIvR0w+6FLEfYqHHTFfI57rKBjNH?=
- =?us-ascii?Q?tc855C5HOw=3D=3D?=
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: efb1c9f7-1ff1-4a3a-87ab-08df5cd93274
-X-MS-Exchange-CrossTenant-AuthSource: AS8PR04MB8484.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 07:33:23.5492 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: iVxue+TJVEqR3C1Hyph2xEmI1XvGRMAAbM6RuL87YdXoUUV8moukIqZRLDaixXFXwpL6bXKGdtQ3WGemOgQRHg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA4PR04MB9640
-Received-SPF: permerror client-ip=2a01:111:f403:c201::6;
- envelope-from=radu.pascale@nxp.com;
- helo=AM0PR02CU008.outbound.protection.outlook.com
+References: <tencent_D3B0DC3D8FF3EB5737203010C7ED9DA93908@qq.com>
+In-Reply-To: <tencent_D3B0DC3D8FF3EB5737203010C7ED9DA93908@qq.com>
+From: Alejandro Lucero <aleszlucero@gmail.com>
+Date: Fri, 18 Dec 2026 01:33:11 -0600
+X-Gm-Features: Aa3M54p6V0ZL11EaNXWTukQrXQFyFMEg3RirWwdFMVKRottW-th0fY1RI3pxmqw
+Message-ID: <CAHDi9tpHTjABp=L-NciXmX=i886942gHZsMDsegR5Pvn63AttQ@mail.gmail.com>
+Subject: Re: [PATCH] contrib/plugins/hwprofile: Fix missing output for a
+ single device
+To: chenjiuliang <2141602904@qq.com>
+Cc: qemu-devel@nongnu.org, alex.bennee@linaro.org, 
+ pierrick.bouvier@oss.qualcomm.com, erdnaxe@crans.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2a00:1450:4864:20::635;
+ envelope-from=aleszlucero@gmail.com; helo=mail-ej1-x635.google.com
 X-Spam_score_int: -10
 X-Spam_score: -1.1
 X-Spam_bar: -
 X-Spam_report: (-1.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FORGED_SPF_HELO=1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
- T_SPF_PERMERROR=0.01 autolearn=no autolearn_force=no
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ FREEMAIL_REPLY=1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -136,22 +116,65 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello, 
+Hi Chenjiuliang,
 
-On Thu, 17 Dec 2026 14:57:18 -0600, Anirudh Srinivasan wrote:
-> I am in the process of adding a RISC-V machine [1]. I created a github
-> repo that pins each of the fw dependencies as submoudles, builds fw
-> images in CI and publishes them as tagged releases on github [2].
-> 
-> Maybe you could do something like this.
+Tested this on qemu-system-hexagon (-M virt) with 0, 1, and 2 accessed MMIO
+devices:
+- 0 devices: header only
+- 1 device: header plus the single device row (pl011)
+- 2 devices: header plus both device rows
 
-It does seem simpler than using Buildroot, I'll look into this.
-Thanks for the suggestion !
+Tested-by: Oscar Alejandro S=C3=A1nchez Lucero <aleszlucero@gmail.com>
+
+An note: running under LeakSanitizer also surfaced a pre-existing leak in
+plugin_exit() (24 bytes for 1 device, 48 bytes for 2 devices) because
+g_list_free(it) is called after the while (it) loop has walked it to NULL.
+Since that predates this change, I will send a separate patch for it.
+
+Best regards,
+Alejandro
+
+El jue, 17 dic 2026 a la(s) 11:28=E2=80=AFp.m., chenjiuliang
+(2141602904@qq.com) escribi=C3=B3:
+>
+> We noticed that hwprofile prints only the header when the guest
+> accesses a single device. When the guest accesses a second device,
+> the report shows the statistics for both.
+>
+> Testing showed that the output loop is skipped unless the device
+> list contains at least two entries. Check only that the list is
+> nonempty so that a single device is also reported.
+>
+> Fixes: a622d64eea14 ("plugins: new hwprofile plugin")
+> AI-used-for: code
+> Signed-off-by: chenjiuliang <2141602904@qq.com>
+> ---
+>  contrib/plugins/hwprofile.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/contrib/plugins/hwprofile.c b/contrib/plugins/hwprofile.c
+> index 87b0267ffe..f038cfed84 100644
+> --- a/contrib/plugins/hwprofile.c
+> +++ b/contrib/plugins/hwprofile.c
+> @@ -123,7 +123,7 @@ static void plugin_exit(void *p)
+>      }
+>
+>      counts =3D g_hash_table_get_values(devices);
+> -    if (counts && g_list_next(counts)) {
+> +    if (counts) {
+>          GList *it;
+>
+>          it =3D g_list_sort_with_data(counts, sort_cmp, NULL);
+> --
+> 2.54.0 (Apple Git-157)
+>
+>
 
