@@ -1,60 +1,60 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2043D606A32D
-	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 11:19:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF92E606A32D
+	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 11:19:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EZfTD3eP
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=BlARj2PT
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeVxx-0002vm-Sx; Fri, 18 Dec 2026 06:17:38 -0500
+	id 1xeVyL-0003AM-68; Fri, 18 Dec 2026 06:18:01 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xeVxn-0002qQ-DH
+ id 1xeVxp-0002tJ-SQ
  for qemu-devel@nongnu.org; Fri, 18 Dec 2026 06:17:29 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xeVxl-0001Pj-Ng
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 06:17:27 -0500
+ id 1xeVxo-0001rD-DO
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 06:17:29 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797592645;
+ s=mimecast20190719; t=1797592647;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=9IHRGh5n8CsXrVyKNwpa3UjbwYSr2cBCHoePQeY+Dao=;
- b=EZfTD3eP4RVXG60eVUbGIqxck3TCZQFBlooHdTaBd/YyJFpGDNG/0oQ6MkDu/aWRCcVzUA
- jpyhixqi8IaRSbzkpRyDWJhh+PDRnT4QD14+5yLZqwRo6heu9pNr5a/U4b7tfiWcXDJy9b
- Rd3/5naBqIAOccPlNfSqVaMzdz5cHbQ=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ bh=imVYxCxjG0lbfh9yf16hMcwNSjrC2UxbAoQGHAxB6oU=;
+ b=BlARj2PTKVtyaNB2Nzs7bWi3CO03LWjZNdfywqXRPyftcmlbg/yyBOxW1QTnb4mJazBosx
+ dA7tmX4eEXmc5AVqBJFPNQbwLbheMSJl7Qc2mhHoYVJ0Q7vmaRy0IxajWKFeDZZaLf4Cg/
+ aFT7ChYe6Ew7B1IaeMw+FAE4gC7jiRc=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-278-SGGMC_VOOM-gmUC7pUNbFA-1; Fri,
- 18 Dec 2026 11:17:22 +0000
-X-MC-Unique: SGGMC_VOOM-gmUC7pUNbFA-1
-X-Mimecast-MFC-AGG-ID: SGGMC_VOOM-gmUC7pUNbFA_1797592641
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-612-tXUxkOI7PAGKwZcQ1xtT6A-1; Fri,
+ 18 Dec 2026 11:17:25 +0000
+X-MC-Unique: tXUxkOI7PAGKwZcQ1xtT6A-1
+X-Mimecast-MFC-AGG-ID: tXUxkOI7PAGKwZcQ1xtT6A_1797592644
 Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com
  (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 998411800488
- for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 11:17:21 +0000 (UTC)
+ by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 30F431956096
+ for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 11:17:24 +0000 (UTC)
 Received: from berrange.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com
  [10.4.224.30])
  by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 92291180047A; Fri, 18 Dec 2026 11:17:20 +0000 (UTC)
+ id 57DC118004F8; Fri, 18 Dec 2026 11:17:23 +0000 (UTC)
 From: =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>
 To: qemu-devel@nongnu.org
 Cc: =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>
-Subject: [PATCH 13/27] hw: add 'secure' marker to built-in devices for arm
+Subject: [PATCH 15/27] hw: add 'secure' marker to built-in devices for riscv
  machines
-Date: Fri, 18 Dec 2026 11:16:50 +0000
-Message-ID: <20261218111704.1516266-14-berrange@redhat.com>
+Date: Fri, 18 Dec 2026 11:16:52 +0000
+Message-ID: <20261218111704.1516266-16-berrange@redhat.com>
 In-Reply-To: <20261218111704.1516266-1-berrange@redhat.com>
 References: <20261218111704.1516266-1-berrange@redhat.com>
 X-Archived-By: <archiver.kernel.org>
@@ -64,13 +64,14 @@ Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 Received-SPF: pass client-ip=170.10.133.124; envelope-from=berrange@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -37
-X-Spam_score: -3.8
-X-Spam_bar: ---
-X-Spam_report: (-3.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.98,
+X-Spam_score_int: -3
+X-Spam_score: -0.4
+X-Spam_bar: /
+X-Spam_report: (-0.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.98,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -89,143 +90,65 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Mark the devices built-in to the various secure arm machine
+Mark the devices built-in to the various secure riscv machine
 types as secure.
 
 Signed-off-by: Daniel P. Berrangé <berrange@redhat.com>
 ---
- hw/block/pflash_cfi01.c  | 1 +
- hw/char/pl011.c          | 1 +
- hw/core/platform-bus.c   | 1 +
- hw/gpio/gpio_key.c       | 1 +
- hw/gpio/pl061.c          | 1 +
- hw/intc/arm_gic.c        | 1 +
- hw/intc/arm_gic_common.c | 1 +
- hw/intc/arm_gicv2m.c     | 1 +
- hw/nvram/fw_cfg.c        | 1 +
- hw/rtc/pl031.c           | 1 +
- 10 files changed, 10 insertions(+)
+ hw/intc/sifive_plic.c | 1 +
+ hw/misc/sifive_test.c | 1 +
+ hw/riscv/riscv_hart.c | 1 +
+ hw/rtc/goldfish_rtc.c | 1 +
+ 4 files changed, 4 insertions(+)
 
-diff --git a/hw/block/pflash_cfi01.c b/hw/block/pflash_cfi01.c
-index 7975d357897..b7effe6fb3c 100644
---- a/hw/block/pflash_cfi01.c
-+++ b/hw/block/pflash_cfi01.c
-@@ -942,6 +942,7 @@ static const TypeInfo pflash_cfi01_types[] = {
-         .parent         = TYPE_SYS_BUS_DEVICE,
-         .instance_size  = sizeof(PFlashCFI01),
-         .class_init     = pflash_cfi01_class_init,
-+        .secure         = true,
-     },
- };
- 
-diff --git a/hw/char/pl011.c b/hw/char/pl011.c
-index 5ad9e7358d5..1db3801aa88 100644
---- a/hw/char/pl011.c
-+++ b/hw/char/pl011.c
-@@ -726,6 +726,7 @@ static const TypeInfo pl011_arm_info = {
-     .instance_size = sizeof(PL011State),
-     .instance_init = pl011_init,
-     .class_init    = pl011_class_init,
-+    .secure        = true,
- };
- 
- static void pl011_luminary_init(Object *obj)
-diff --git a/hw/core/platform-bus.c b/hw/core/platform-bus.c
-index 16d0ecc0f37..4ed9b1fdf67 100644
---- a/hw/core/platform-bus.c
-+++ b/hw/core/platform-bus.c
-@@ -221,6 +221,7 @@ static const TypeInfo platform_bus_info = {
+diff --git a/hw/intc/sifive_plic.c b/hw/intc/sifive_plic.c
+index 90f17e6ee72..977b21fd3cf 100644
+--- a/hw/intc/sifive_plic.c
++++ b/hw/intc/sifive_plic.c
+@@ -461,6 +461,7 @@ static const TypeInfo sifive_plic_info = {
      .parent        = TYPE_SYS_BUS_DEVICE,
-     .instance_size = sizeof(PlatformBusDevice),
-     .class_init    = platform_bus_class_init,
+     .instance_size = sizeof(SiFivePLICState),
+     .class_init    = sifive_plic_class_init,
 +    .secure        = true,
  };
  
- static void platform_bus_register_types(void)
-diff --git a/hw/gpio/gpio_key.c b/hw/gpio/gpio_key.c
-index 14e0fb9d4cb..1390bc2b4f2 100644
---- a/hw/gpio/gpio_key.c
-+++ b/hw/gpio/gpio_key.c
-@@ -99,6 +99,7 @@ static const TypeInfo gpio_key_info = {
+ static void sifive_plic_register_types(void)
+diff --git a/hw/misc/sifive_test.c b/hw/misc/sifive_test.c
+index 41f102e2dca..d1d45c9dc51 100644
+--- a/hw/misc/sifive_test.c
++++ b/hw/misc/sifive_test.c
+@@ -82,6 +82,7 @@ static const TypeInfo sifive_test_info = {
      .parent        = TYPE_SYS_BUS_DEVICE,
-     .instance_size = sizeof(GPIOKEYState),
-     .class_init    = gpio_key_class_init,
+     .instance_size = sizeof(SiFiveTestState),
+     .instance_init = sifive_test_init,
 +    .secure        = true,
  };
  
- static void gpio_key_register_types(void)
-diff --git a/hw/gpio/pl061.c b/hw/gpio/pl061.c
-index d6a4fb90b96..92232e71fd4 100644
---- a/hw/gpio/pl061.c
-+++ b/hw/gpio/pl061.c
-@@ -576,6 +576,7 @@ static const TypeInfo pl061_info = {
-     .instance_size = sizeof(PL061State),
-     .instance_init = pl061_init,
-     .class_init    = pl061_class_init,
-+    .secure        = true
- };
- 
- static const TypeInfo pl061_luminary_info = {
-diff --git a/hw/intc/arm_gic.c b/hw/intc/arm_gic.c
-index 0236f45c3d1..c03c21e18ed 100644
---- a/hw/intc/arm_gic.c
-+++ b/hw/intc/arm_gic.c
-@@ -2166,6 +2166,7 @@ static const TypeInfo arm_gic_info = {
-     .instance_size = sizeof(GICState),
-     .class_init = arm_gic_class_init,
-     .class_size = sizeof(ARMGICClass),
-+    .secure = true,
- };
- 
- static void arm_gic_register_types(void)
-diff --git a/hw/intc/arm_gic_common.c b/hw/intc/arm_gic_common.c
-index fec5662d695..a3c570193ba 100644
---- a/hw/intc/arm_gic_common.c
-+++ b/hw/intc/arm_gic_common.c
-@@ -393,6 +393,7 @@ static const TypeInfo arm_gic_common_type = {
-     .class_size = sizeof(ARMGICCommonClass),
-     .class_init = arm_gic_common_class_init,
-     .abstract = true,
-+    .secure = true,
-     .interfaces = (const InterfaceInfo[]) {
-         { TYPE_ARM_LINUX_BOOT_IF },
-         { },
-diff --git a/hw/intc/arm_gicv2m.c b/hw/intc/arm_gicv2m.c
-index b343e17ca53..0006239db97 100644
---- a/hw/intc/arm_gicv2m.c
-+++ b/hw/intc/arm_gicv2m.c
-@@ -189,6 +189,7 @@ static const TypeInfo gicv2m_info = {
-     .instance_size = sizeof(ARMGICv2mState),
-     .instance_init = gicv2m_init,
-     .class_init    = gicv2m_class_init,
+ static void sifive_test_register_types(void)
+diff --git a/hw/riscv/riscv_hart.c b/hw/riscv/riscv_hart.c
+index 32fd39737ff..e5933bf3c7a 100644
+--- a/hw/riscv/riscv_hart.c
++++ b/hw/riscv/riscv_hart.c
+@@ -185,6 +185,7 @@ static const TypeInfo riscv_harts_info = {
+     .parent        = TYPE_SYS_BUS_DEVICE,
+     .instance_size = sizeof(RISCVHartArrayState),
+     .class_init    = riscv_harts_class_init,
 +    .secure        = true,
  };
  
- static void gicv2m_register_types(void)
-diff --git a/hw/nvram/fw_cfg.c b/hw/nvram/fw_cfg.c
-index 572cbf1091b..ec442b2bc83 100644
---- a/hw/nvram/fw_cfg.c
-+++ b/hw/nvram/fw_cfg.c
-@@ -1312,6 +1312,7 @@ static const TypeInfo fw_cfg_mem_info = {
-     .parent        = TYPE_FW_CFG,
-     .instance_size = sizeof(FWCfgMemState),
-     .class_init    = fw_cfg_mem_class_init,
+ static void riscv_harts_register_types(void)
+diff --git a/hw/rtc/goldfish_rtc.c b/hw/rtc/goldfish_rtc.c
+index 5354a6b02f3..5428361f787 100644
+--- a/hw/rtc/goldfish_rtc.c
++++ b/hw/rtc/goldfish_rtc.c
+@@ -288,6 +288,7 @@ static const TypeInfo goldfish_rtc_info = {
+     .parent        = TYPE_SYS_BUS_DEVICE,
+     .instance_size = sizeof(GoldfishRTCState),
+     .class_init    = goldfish_rtc_class_init,
 +    .secure        = true,
  };
  
- static void fw_cfg_register_types(void)
-diff --git a/hw/rtc/pl031.c b/hw/rtc/pl031.c
-index 09d1b15c779..244f7dc1a36 100644
---- a/hw/rtc/pl031.c
-+++ b/hw/rtc/pl031.c
-@@ -325,6 +325,7 @@ static const TypeInfo pl031_info = {
-     .instance_init = pl031_init,
-     .instance_finalize = pl031_finalize,
-     .class_init    = pl031_class_init,
-+    .secure        = true,
- };
- 
- static void pl031_register_types(void)
+ static void goldfish_rtc_register_types(void)
 -- 
 2.56.1
 
