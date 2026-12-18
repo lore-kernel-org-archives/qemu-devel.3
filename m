@@ -1,92 +1,100 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33D7B606A32F
-	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 18:44:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D8EC606A32D
+	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 18:47:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h/X+gsxB
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lzy4jQEk
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xecG8-0006zY-0p; Fri, 18 Dec 2026 13:00:48 -0500
+	id 1xecp8-000131-BR; Fri, 18 Dec 2026 13:36:58 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <precinctlxy@gmail.com>)
- id 1xebPh-0003se-1o
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 12:06:37 -0500
-Received: from mail-pg1-x52d.google.com ([2607:f8b0:4864:20::52d])
+ (Exim 4.90_1) (envelope-from <anisa.su887@gmail.com>)
+ id 1xecp6-00012n-CR
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 13:36:56 -0500
+Received: from mail-pf1-x432.google.com ([2607:f8b0:4864:20::432])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <precinctlxy@gmail.com>)
- id 1xebPa-0008L0-CP
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 12:06:36 -0500
-Received: by mail-pg1-x52d.google.com with SMTP id
- 41be03b00d2f7-ce3f51d444aso467247a12.0
- for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 09:06:28 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <anisa.su887@gmail.com>)
+ id 1xecp2-00056O-TR
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 13:36:55 -0500
+Received: by mail-pf1-x432.google.com with SMTP id
+ d2e1a72fcca58-8f156ce1844so1173334b3a.1
+ for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 10:36:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797613583; x=1798218383; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=SsJzR7NfuRpMwyPGlvmBhQ20MRxCdEOuOpHuGWSrQEk=;
- b=h/X+gsxBpmTsmuknC9e4ozNoTPW3ep+cFBKsnHUXwmGSKeHQJdRVwY+7MEbZoZqfqU
- sEpknZKH2qPBN0+8CER0A7fM323fcesMKOB0LAA8oDR3Cr/Ftqwb2afYqnuk4xge7+P0
- TZlZmQzxMDzx8Zo1TT73laQnYajRcVqkqKi9/VmZnoexjFnfyKVRuZS5Xbg5j3LiF7jR
- ihQil/0tF1n1+4TqBqUE2JzReAjd3mFn8ZbrGeE5o0g7dSIbMS4EJqeYi8B38PcAX5Dp
- 7y/pbig+UTOhe6TL+kcZrBHfxBa9dSKQp64ydnczp9AxE6PVVqdI5/BeEwktLH3W3qkG
- Ntbw==
+ d=gmail.com; s=20260707; t=1797619011; x=1798223811; darn=nongnu.org;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=mwTRlP/W9QEbbaHFnArlNZ4xlaVrFgkS1nID3wFSqgU=;
+ b=Lzy4jQEkgNXw9XlLdQhu0/jTNryBXoZVnEcxE9P+c7GCS2uZrS+hPwbNJQf0dEUbb9
+ k1KdzyVZRvsH8QWKNM8JcP8TGJhcHqv8NF77YGpJYuPC5+bMpOIA6R3famBBDFeG4N8/
+ 6OEiEWn+2n3xRroQvFOQCZA0JDcNxaHtohIJ8iGaDA1Ds7csMeU8Oek42IWNu/rE21oV
+ szDfle90UvUKVhkGZwAJ5PEUX7BzrbPd621PuKWOBEEjI5xn7I6jZNzDgwqoMSHqbAEh
+ 4qojIl2RrzRN8SzE01XFWmLb7FtrShDGN0sGpSz5M2l1V2UV+KOJoAfrhiGNiy3pT/NT
+ 84Pg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797613583; x=1798218383;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=SsJzR7NfuRpMwyPGlvmBhQ20MRxCdEOuOpHuGWSrQEk=;
- b=ftlCMDAnCKI+DDKbudPm/lMmrp07qWqQ18K+4xhlRIh4Mjh+mJMGhnABCWlxOFjjEi
- UYCCd9QXpkySAEvWW9eqUtpPCyLIFcR+odZGAf+3z0bjMSnyoEhSsrIdmamggvLVwRa/
- 0jOabWH7rqd7UQIJRsFvCQ7fPUJrlPEhvajDUmEIjN9Y1MY9zHH4xU5zYwdnBt3Bdzt5
- RxEqO2Pg1HhwMbULpFRiDnCPLomIkCrgJ+nAg7LHaNnsVdoYH4YIFUPb8EtjSaUyg2K2
- JRYRtyKl6Y4/cvjJZW7uJlb+VlONBT2oiEtkw01CG0HNIJA2Fb4bg947k+PN8JI3LJfy
- 1GdQ==
-X-Gm-Message-State: AB4q+uE1rEo4vOeVPcOZcDcEKgc+Z8hC17eBMyVoPuxmF2s8gEY8ELhu
- P4kjBDXgQek5QDEhzrMJGbc4QBeuKvauIMO6GD4fnHjZm6w84Q3TQKAxEy1c0fP9AIC8xOS8
-X-Gm-Gg: AZFdTZe0e16xBDBvcinvBz84s8vOfBm1FWHbarabgDvpTmOCpuHqliT59KMqEjKGgs0
- MpnnjafFiK+lHUgYdABRC1/c+VBP2piIqEm1HoxAhCNJQvD8ABubmwWbynyJ42tS8sQX/7fq+5u
- PW+fProXeMrj8xIawY7uc1gq/kBCqmowIsg1xqNfG0NS347vLNaDihuNDNbCVodUkyPE67GMXYL
- pEx668yQrPJMBmSWcUPSIqtI0zw0ZpRT5SQmPU0102x9yQpITZC8sgeuvTmEBv8HDP6VGBXNxv4
- /ZHbvIPiy/ki+bqhyYCXc91DjdYBQH6uBDqK3oOSMk+cQQ37jIIZlyD5p1K/lsSDrWAuzu6ETZ5
- 1GzSiZSiRpuOJ17rZMoenKRRixgiccE8M7yc4uw7ZLSLf8cDQCiUHWDw8dT2zgZxbO6M4FD2KPc
- 5jfK/pxcnKrbGqeBQKADCgsxwazvi3ihDbCe43DPEXwaZvzqx7U6whYo73z5aAJDoDpvO8T90xe
- HVHugf/i6VSAMO2zdq9SqLUvHhey6B97HB6DTvwdEsEnTqrjPsXPJPGYgH/nPI62geFfC19OfhE
- mj+TLRLM1irKh0qHTMvMv5ICZG8Vx/R3u4Pq1Bsgl9Sqi8iptDoj4Ck=
-X-Received: by 2002:a05:6a20:7f82:b0:41d:9f71:c945 with SMTP id
- adf61e73a8af0-42c3b76fd8cmr426057637.3.1797613583173; 
- Fri, 18 Dec 2026 09:06:23 -0800 (PST)
-Received: from lxy-MS-7D25 ([123.123.133.127])
- by smtp.gmail.com with ESMTPSA id
- 41be03b00d2f7-ce403c9413csm2945536a12.8.2026.12.18.09.06.20
+ d=1e100.net; s=20260707; t=1797619011; x=1798223811;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=mwTRlP/W9QEbbaHFnArlNZ4xlaVrFgkS1nID3wFSqgU=;
+ b=bzbtTbRqAv73V9pkhtevOZD79q73DQ1jjfMil/0533aE7QvHxl91Lv/dlNTynNcEKu
+ fS7U58yz+qBWPsFCqmzkRNgO+yH9FLVcwnMkVGYMuPIteUFwCo2pfAbaSudGF903q6lP
+ MaA6eKIYOouWQyfa9oEmVJ6GsU26aYzIQql+7RwXskpFud1BrLdBhRWv7vhzQ2GpVyBO
+ ERCHAPTx7jdH5HzdUi754FEgPHErTcqcG1TDAQe/7gPSywCF98gtBVMMwn97QvFUWgrs
+ QbK272WnKvFj3XULZCWBbDLngv2hPtS5PRF0ziOvZxAXArdpPhAz0O5JrkqQkaVAYT43
+ 4wvA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGPa19Hz3pU7UdXUuziLRwpDshEyU5ovASWBmyN6INmEOtT4TUrfwP9/s/p0KEJ1nwWDJVps+4kMkye@nongnu.org
+X-Gm-Message-State: AB4q+uEWwR+u3j7dfwaEEMp78OZvM/vD1A3j/iRLaSI4ne1yo17HQ5Gm
+ 4UL6tbqFsJNAGG/cVl16XfXYPUOW4sSRS7rMRCi9ADQom6wAkUCtk4r1
+X-Gm-Gg: AZFdTZfA6mZwhPduexiMYbhO2yCthNw6MlyAWwcqfELhY02VS3geae0E//T+pWlx0T7
+ VXkDQF6vghPQD5CiKjepwyf+Kqj+zZTyGyYsLfLDkpkjzOFeIN6lkd+DGgjWc4y/NS+KWAijoWa
+ QUSVeAEvCWJ09vo1vtpfNFwMYoF3VTyNqDxcv5ymxdbYc6sfLWMA3ufDqL4ndg4lTutTRm0gBm4
+ 5vUK6YU0Qvjs95eLcTYbNB94FRIO4Zc0cUTTapg8ZBzaXEwkyV+Gw5I9HXgwBtWyjIk16fMmA/l
+ MuG+Mm/VcHVOgtpEpFVXDrlynGbIXRNGYVMSkhqNol6SMGvnAgoXwDPaCbF9qAyHK9sR44L852I
+ UHTylelJ1x7PdcY/S5vAtUCkxPNdrZS634eU8+c3b4LDqr7aKwlqeOrhWGrwJ0Owlnq6sQMyZa7
+ DpsuPWuZrpX0Kno4cWXMFdiz3C2vUC7IprfM5WCVWIcnqqfFRDrK8Fx1Gh2OOxH2DeNIQnkPzgf
+ XMqOpngpNezuqKzIdF49NbuVvI4PZP+RbzG6JhuRJqq5EOtGLinr0pp4idxxIwULrthkKyIffdK
+ jvrlb8gX2Eh40w7BZU/YVflrdlTKcWgY/0qUr5VZH+A0h1SoSbEKiT4X1AmghKK8Ob0zF/FjqoV
+ g7WV5
+X-Received: by 2002:a17:90a:c09:b0:3b9:9dff:b5e8 with SMTP id
+ 98e67ed59e1d1-3b99dffb703mr1038662a91.48.1797619011387; 
+ Fri, 18 Dec 2026 10:36:51 -0800 (PST)
+Received: from cxlqual ([220.120.90.131]) by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b98c4e290bsm2935917a91.2.2026.12.18.10.36.49
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 09:06:22 -0800 (PST)
-From: Xinyu Li <precinctlxy@gmail.com>
-To: qemu-devel@nongnu.org
-Cc: 17746591750@163.com,
-	maobibo@loongson.cn,
-	lixianglai@loongson.cn
-Subject: [PATCH] target/loongarch: Report the 3A6000 identity for LA664
-Date: Sat, 19 Dec 2026 01:06:00 +0800
-Message-ID: <20261218170600.2627026-1-precinctlxy@gmail.com>
-X-Mailer: git-send-email 2.53.0
+ Fri, 18 Dec 2026 10:36:51 -0800 (PST)
+From: Anisa Su <anisa.su887@gmail.com>
+X-Google-Original-From: Anisa Su <anisa.su@samsung.com>
+Date: Sat, 19 Dec 2026 03:39:54 +0900
+To: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Cc: Junjie Cao <junjie.cao@linux.dev>, linux-cxl@vger.kernel.org,
+ "Michael S . Tsirkin" <mst@redhat.com>, qemu-devel@nongnu.org
+Subject: Re: [QEMU PATCH 08/13] hw/cxl: Make media status check use correct
+ state.
+Message-ID: <ayV9-uHjyRwY-Vde@cxlqual>
+References: <20261203220123.3082009-1-jonathan.cameron@oss.qualcomm.com>
+ <20261203220123.3082009-9-jonathan.cameron@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::52d;
- envelope-from=precinctlxy@gmail.com; helo=mail-pg1-x52d.google.com
-X-Spam_score_int: -10
-X-Spam_score: -1.1
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203220123.3082009-9-jonathan.cameron@oss.qualcomm.com>
+Received-SPF: pass client-ip=2607:f8b0:4864:20::432;
+ envelope-from=anisa.su887@gmail.com; helo=mail-pf1-x432.google.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
 X-Spam_bar: -
-X-Spam_report: (-1.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HK_RANDOM_ENVFROM=0.016, HK_RANDOM_FROM=0.998, RCVD_IN_DNSWL_NONE=-0.0001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=no autolearn_force=no
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Fri, 18 Dec 2026 13:00:40 -0500
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -97,84 +105,42 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-LA664 inherits the LA464 processor ID, so Linux reports an LA464 core
-and GCC selects -march=la464 for -march=native.
+On Thu, Dec 03, 2026 at 02:01:18PM -0800, Jonathan Cameron wrote:
+> The check on media status that is used to decide if a mailbox command
+> can currently be run was not checking the state that we use to build
+> the equivalent register. Make it do that.
+> 
+> Fixes: 75b800dd3bd8 ("hw/cxl/mbox: replace sanitize_running() with cxl_dev_media_disabled()")
+> AI-used-for: Test that found the bug, understanding problem.
+> Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Reviewed-by: Anisa Su <anisa.su@samsung.com>
 
-Set the 3A6000 PRID, IOCSR name and DT compatible string for la664 and
-max. Keep the host CPU's existing defaults by sharing only the LA v1.1
-feature initialization.
-
-Fixes: 2dfba02c3050 ("target/loongarch: Add la664 CPU type")
-AI-used-for: code
-Signed-off-by: Xinyu Li <precinctlxy@gmail.com>
----
- target/loongarch/cpu.c | 17 +++++++++++++++--
- target/loongarch/cpu.h |  1 +
- 2 files changed, 16 insertions(+), 2 deletions(-)
-
-diff --git a/target/loongarch/cpu.c b/target/loongarch/cpu.c
-index 1f3022265a..b0bcac6310 100644
---- a/target/loongarch/cpu.c
-+++ b/target/loongarch/cpu.c
-@@ -461,7 +461,7 @@ static void loongarch_la132_initfn(Object *obj)
-     cpu->ptw = ON_OFF_AUTO_OFF;
- }
- 
--static void loongarch_la664_initfn(Object *obj)
-+static void loongarch_init_v1_1(Object *obj)
- {
-     LoongArchCPU *cpu = LOONGARCH_CPU(obj);
-     uint32_t data;
-@@ -487,6 +487,19 @@ static void loongarch_la664_initfn(Object *obj)
-     cpu->env.cpucfg[3] = data;
- }
- 
-+static void loongarch_la664_initfn(Object *obj)
-+{
-+    LoongArchCPU *cpu = LOONGARCH_CPU(obj);
-+    uint32_t data;
-+
-+    loongarch_init_v1_1(obj);
-+
-+    data = FIELD_DP32(cpu->env.cpucfg[0], CPUCFG0, PRID, 0);
-+    cpu->env.cpucfg[0] = FIELD_DP32(data, CPUCFG0, SERID, PRID_SERIES_LA664);
-+    cpu->dtb_compatible = "loongarch,Loongson-" CPU_MODEL_3A6000;
-+    memccpy(&cpu->env.cpu_id, CPU_MODEL_3A6000, 0, 8);
-+}
-+
- static void loongarch_max_initfn(Object *obj)
- {
-     /* '-cpu max': use it for max supported CPU features */
-@@ -571,7 +584,7 @@ static void loongarch_host_initfn(Object *obj)
-     uint64_t cpuid;
-     LoongArchCPU *cpu = LOONGARCH_CPU(obj);
- 
--    loongarch_max_initfn(obj);
-+    loongarch_init_v1_1(obj);
-     data = get_host_cpucfg(0);
-     if (data) {
-         cpu->env.cpucfg[0] = data;
-diff --git a/target/loongarch/cpu.h b/target/loongarch/cpu.h
-index 8dae4e12cf..0d39e3aea1 100644
---- a/target/loongarch/cpu.h
-+++ b/target/loongarch/cpu.h
-@@ -327,6 +327,7 @@ typedef struct CPUTimerState {
- 
- #define CPU_VENDOR_LOONGSON   "Loongson"
- #define CPU_MODEL_3A5000      "3A5000"
-+#define CPU_MODEL_3A6000      "3A6000"
- #define CPU_MODEL_1C101       "1C101"
- typedef struct CPUSysState {
-     /* LoongArch CSRs */
--- 
-2.53.0
-
+> ---
+>  include/hw/cxl/cxl_device.h | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/include/hw/cxl/cxl_device.h b/include/hw/cxl/cxl_device.h
+> index 3483148d4e..9cee352459 100644
+> --- a/include/hw/cxl/cxl_device.h
+> +++ b/include/hw/cxl/cxl_device.h
+> @@ -429,7 +429,7 @@ static inline void __toggle_media(CXLDeviceState *cxl_dstate, int val)
+>  
+>  static inline bool cxl_dev_media_disabled(CXLDeviceState *cxl_dstate)
+>  {
+> -    uint64_t dev_status_reg = cxl_dstate->mbox_reg_state64[R_CXL_MEM_DEV_STS];
+> +    uint64_t dev_status_reg = cxl_dstate->memdev_status;
+>      return FIELD_EX64(dev_status_reg, CXL_MEM_DEV_STS, MEDIA_STATUS) == 0x3;
+>  }
+>  
+> -- 
+> 2.43.0
+> 
 
