@@ -1,50 +1,49 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 864F5606A32E
-	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 22:18:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 402D1606A32D
+	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 22:18:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=C5UVBQvO
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=jajvTRuh
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xegGC-0003YF-Ia; Fri, 18 Dec 2026 17:17:10 -0500
+	id 1xegGU-0003i9-3S; Fri, 18 Dec 2026 17:17:26 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <magnuskulke@linux.microsoft.com>)
- id 1xegG6-0003Xn-5X
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 17:17:02 -0500
+ id 1xegGG-0003Zk-HM
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 17:17:17 -0500
 Received: from linux.microsoft.com ([13.77.154.182])
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <magnuskulke@linux.microsoft.com>) id 1xegG4-0007oR-HP
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 17:17:01 -0500
+ (envelope-from <magnuskulke@linux.microsoft.com>) id 1xegGD-0007p5-1t
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 17:17:12 -0500
 Received: from DESKTOP-TUU1E5L.localdomain (p50892ec8.dip0.t-ipconnect.de
  [80.137.46.200])
- by linux.microsoft.com (Postfix) with ESMTPSA id B093A20B7170;
- Fri, 18 Dec 2026 14:16:57 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com B093A20B7170
+ by linux.microsoft.com (Postfix) with ESMTPSA id 3FE2020B716F;
+ Fri, 18 Dec 2026 14:17:05 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 3FE2020B716F
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
- s=default; t=1797632218;
- bh=AkSgG/9aaaq6le0Ab+g32/KBC4BB1ELECOw8/mMbXdc=;
+ s=default; t=1797632226;
+ bh=siotuU6oErklNbYrTd4+iIN++RONPf1/buVuhPGejzk=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
- b=C5UVBQvOaUjTKUMoiCUjz20qfOARB67sJfcW2fnJ5oVDJvHinQjNWZcUf4jyCV/gM
- 8wgCygBrqPBXZVIlw2d0MFRtQfhvTmho6XFfVFsY2jqraviIxqaWIyJvz3VFN9B3Bf
- bf+v4vDUb76rHx8SsQg2VvV8CnYoTiFnbxh3tTL0=
+ b=jajvTRuhQr84d8AlTnow8wIz4kGYglR5dk6A/peURFnuZUOLt79Qm2GWjAfjsniKG
+ uwQppAffnhgZofoybD+USB9ppGNZZSNW16N8GRs8V+YZGQjCzrOjL+UOrMsPnwFQ1g
+ pi4R76fs9zQr8cNZ1bILC9YIBIlvwl0mOQfZ8mhI=
 From: Magnus Kulke <magnuskulke@linux.microsoft.com>
 To: qemu-devel@nongnu.org
 Cc: Wei Liu <wei.liu@kernel.org>,
  =?UTF-8?q?Doru=20Bl=C3=A2nzeanu?= <dblanzeanu@linux.microsoft.com>,
  Magnus Kulke <magnuskulke@microsoft.com>,
  Paolo Bonzini <pbonzini@redhat.com>
-Subject: [PULL 08/12] accel/mshv: mark VGA mem as dirty in mshv_log_sync
-Date: Fri, 18 Dec 2026 23:16:13 +0100
-Message-Id: <20261218221617.266954-9-magnuskulke@linux.microsoft.com>
+Subject: [PULL 11/12] target/i386/mshv: use common emulator for str pio
+Date: Fri, 18 Dec 2026 23:16:16 +0100
+Message-Id: <20261218221617.266954-12-magnuskulke@linux.microsoft.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261218221617.266954-1-magnuskulke@linux.microsoft.com>
 References: <20261218221617.266954-1-magnuskulke@linux.microsoft.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 Received-SPF: pass client-ip=13.77.154.182;
  envelope-from=magnuskulke@linux.microsoft.com; helo=linux.microsoft.com
@@ -72,48 +71,418 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The accelerator needs to report changed video memory for the VGA display
-update (e.g. for a VNC backend). We currently report the full section as
-dirty. MSHV enables hypervisor dirty tracking only during migration, so
-a VGA-only refresh is not able to query that bitmap.
+The mshv-local PIO emulation had a bug in which we did not honor a
+segment-override prefix on OUTS (the handler always read the source from
+DS:RSI, even when ES:RSI was requested). This was triggered by IDE boot of
+Windows ISOs.
 
-During migrations we will use the migration dirty-log.
+This change switches to the common decoder/emulator for string pio. This
+resolves the bug and removes the last remaining call to translate_gva()
+in favor of a userland table walk.
 
 Signed-off-by: Magnus Kulke <magnuskulke@linux.microsoft.com>
-Reviewed-by: Doru Blânzeanu <dblanzeanu@linux.microsoft.com>
+Reviewed-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
 ---
- accel/mshv/mem.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ target/i386/mshv/mshv-cpu.c | 328 +++++++++++-------------------------
+ 1 file changed, 98 insertions(+), 230 deletions(-)
 
-diff --git a/accel/mshv/mem.c b/accel/mshv/mem.c
-index 00d69fca8d..98db7bf117 100644
---- a/accel/mshv/mem.c
-+++ b/accel/mshv/mem.c
-@@ -428,11 +428,24 @@ void mshv_log_sync(MemoryListener *listener, MemoryRegionSection *section)
-     ram_addr_t ram_addr;
-     int ret;
-     MemoryRegion *mr = section->mr;
-+    bool vga_logging, migration_logging;
+diff --git a/target/i386/mshv/mshv-cpu.c b/target/i386/mshv/mshv-cpu.c
+index 08603ef584..acb3e0bd61 100644
+--- a/target/i386/mshv/mshv-cpu.c
++++ b/target/i386/mshv/mshv-cpu.c
+@@ -28,6 +28,7 @@
+ #include "emulate/x86_decode.h"
+ #include "emulate/x86_emu.h"
+ #include "emulate/x86_flags.h"
++#include "emulate/x86_mmu.h"
+ #include "gdbstub/enums.h"
  
-     if (!memory_region_is_ram(mr) || memory_region_is_rom(mr)) {
-         return;
-     }
+ #include "accel/accel-cpu-target.h"
+@@ -309,47 +310,6 @@ static int get_xc_reg(CPUState *cpu)
+     return 0;
+ }
  
-+    /* mark VGA always dirty, but keep bitmap tracking during migration */
-+    vga_logging = memory_region_get_dirty_log_mask(mr) & BIT(DIRTY_MEMORY_VGA);
-+    migration_logging = memory_region_get_dirty_log_mask(mr) &
-+                        BIT(DIRTY_MEMORY_MIGRATION);
-+    if (vga_logging && !migration_logging) {
-+        mr_offset = section->offset_within_region;
-+        size = int128_get64(section->size);
+-static int translate_gva(const CPUState *cpu, uint64_t gva, uint64_t *gpa,
+-                         uint64_t flags)
+-{
+-    int ret;
+-    int cpu_fd = mshv_vcpufd(cpu);
+-    int vp_index = cpu->cpu_index;
+-
+-    hv_input_translate_virtual_address in = { 0 };
+-    hv_output_translate_virtual_address out = { 0 };
+-    struct mshv_root_hvcall args = {0};
+-    uint64_t gva_page = gva >> HV_HYP_PAGE_SHIFT;
+-
+-    in.vp_index = vp_index;
+-    in.control_flags = flags;
+-    in.gva_page = gva_page;
+-
+-    /* create the hvcall envelope */
+-    args.code = HVCALL_TRANSLATE_VIRTUAL_ADDRESS;
+-    args.in_sz = sizeof(in);
+-    args.in_ptr = (uint64_t) &in;
+-    args.out_sz = sizeof(out);
+-    args.out_ptr = (uint64_t) &out;
+-
+-    /* perform the call */
+-    ret = mshv_hvcall(cpu_fd, &args);
+-    if (ret < 0) {
+-        error_report("Failed to invoke gva->gpa translation");
+-        return -errno;
+-    }
+-
+-    if (out.translation_result.result_code != HV_TRANSLATE_GVA_SUCCESS) {
+-        error_report("Failed to translate gva (" TARGET_FMT_lx ") to gpa", gva);
+-        return -1;
+-    }
+-
+-    *gpa = ((out.gpa_page << HV_HYP_PAGE_SHIFT)
+-         | (gva & ~(uint64_t)HV_HYP_PAGE_MASK));
+-
+-    return 0;
+-}
+-
+ int mshv_set_generic_regs(const CPUState *cpu, const hv_register_assoc *assocs,
+                           size_t n_regs)
+ {
+@@ -1724,27 +1684,55 @@ static inline MemTxAttrs get_mem_attrs(bool is_secure_mode)
+     return memattr;
+ }
+ 
+-static void pio_read(uint64_t port, uint8_t *data, uintptr_t size,
+-                     bool is_secure_mode)
++static int pio_read(uint16_t port, uint8_t *data, uintptr_t size,
++                    bool is_secure_mode)
+ {
+-    int ret = 0;
++    int ret;
+     MemTxAttrs memattr = get_mem_attrs(is_secure_mode);
 +
-+        memory_region_set_dirty(mr, mr_offset, size);
-+        return;
+     ret = address_space_rw(&address_space_io, port, memattr, (void *)data, size,
+                            false);
+     if (ret != MEMTX_OK) {
+-        error_report("Failed to read from port %lx: %d", port, ret);
+-        abort();
++        error_report("Failed to read from port %x: %d", port, ret);
++        return -1;
+     }
++
++    return 0;
+ }
+ 
+-static int pio_write(uint64_t port, const uint8_t *data, uintptr_t size,
++static int pio_write(uint16_t port, const uint8_t *data, uintptr_t size,
+                      bool is_secure_mode)
+ {
+-    int ret = 0;
++    int ret;
+     MemTxAttrs memattr = get_mem_attrs(is_secure_mode);
++
+     ret = address_space_rw(&address_space_io, port, memattr, (void *)data, size,
+                            true);
+-    return ret;
++    if (ret != MEMTX_OK) {
++        error_report("Failed to write to port %x: %d", port, ret);
++        return -1;
 +    }
 +
-     size = align_section(section, &start_addr);
-     if (!size) {
-         return;
++    return 0;
++}
++
++static void handle_io(CPUState *cpu, uint16_t port, void *buffer,
++                      int direction, int size, int count)
++{
++    uint8_t *data = buffer;
++    int i, ret;
++    MemTxAttrs memattr = {0};
++    bool write = (direction != 0);
++
++    for (i = 0; i < count; i++, data += size) {
++        ret = address_space_rw(&address_space_io, port, memattr, (void *)data,
++                               size, write);
++        if (ret != MEMTX_OK) {
++            error_report("Failed to %s port %x: %d",
++                         write ? "write to" : "read from", port, ret);
++            abort();
++        }
++    }
+ }
+ 
+ static int handle_pio_non_str(CPUState *cpu,
+@@ -1825,202 +1813,68 @@ static int handle_pio_non_str(CPUState *cpu,
+     return 0;
+ }
+ 
+-static int read_memory(const CPUState *cpu, uint64_t initial_gva,
+-                       uint64_t initial_gpa, uint64_t gva, uint8_t *data,
+-                       size_t len)
++static int handle_pio_str(CPUState *cpu, hv_x64_io_port_intercept_message *info)
+ {
+-    int ret;
+-    uint64_t gpa, flags;
+-    uint64_t cur_gva = gva;
+-    size_t page_left, chunk;
+-    uint8_t *cur_data = data;
+-
+-    /*
+-     * If the read spans multiple pages,
+-     * we need to translate and read each page separately
+-     */
+-    while (len > 0) {
+-        page_left = HV_HYP_PAGE_SIZE - (cur_gva & (HV_HYP_PAGE_SIZE - 1));
+-        chunk = MIN(len, page_left);
+-
+-        if (cur_gva == initial_gva) {
+-            gpa = initial_gpa;
+-        } else {
+-            flags = HV_TRANSLATE_GVA_VALIDATE_READ;
+-            ret = translate_gva(cpu, cur_gva, &gpa, flags);
+-            if (ret < 0) {
+-                return -1;
+-            }
+-        }
+-
+-        ret = mshv_guest_mem_read(gpa, cur_data, chunk,
+-                                  false, false);
+-        if (ret < 0) {
+-            error_report("failed to read guest mem");
+-            return -1;
+-        }
++    uint8_t access_type = info->header.intercept_access_type;
++    size_t insn_len = info->header.instruction_length;
++    bool success;
++    X86CPU *x86_cpu = X86_CPU(cpu);
++    CPUX86State *env = &x86_cpu->env;
++    struct x86_decode decode = { 0 };
++    x86_insn_stream stream = {
++        .bytes = info->instruction_bytes,
++        .len = insn_len,
++    };
+ 
+-        cur_gva += chunk;
+-        cur_data += chunk;
+-        len -= chunk;
++    if (info->access_info.access_size != 1 &&
++        info->access_info.access_size != 2 &&
++        info->access_info.access_size != 4) {
++        error_report("Invalid string pio access size: %u",
++                     info->access_info.access_size);
++        return -1;
+     }
+ 
+-    return 0;
+-}
+-
+-static int write_memory(const CPUState *cpu, uint64_t gva, const uint8_t *data,
+-                        size_t len)
+-{
+-    int ret;
+-    uint64_t gpa, flags;
+-    uint64_t cur_gva = gva;
+-    size_t page_left, chunk;
+-    const uint8_t *cur_data = data;
+-
+-    /*
+-     * If the write spans multiple pages,
+-     * we need to translate and write each page separately
+-     */
+-    while (len > 0) {
+-        page_left = HV_HYP_PAGE_SIZE - (cur_gva & (HV_HYP_PAGE_SIZE - 1));
+-        chunk = MIN(len, page_left);
+-
+-        flags = HV_TRANSLATE_GVA_VALIDATE_WRITE;
+-        ret = translate_gva(cpu, cur_gva, &gpa, flags);
+-        if (ret < 0) {
+-            error_report("failed to translate gva to gpa");
+-            return -1;
+-        }
+-
+-        ret = mshv_guest_mem_write(gpa, cur_data, chunk, false);
+-        if (ret != MEMTX_OK) {
+-            error_report("failed to write to mmio");
+-            return -1;
+-        }
+-
+-        cur_gva += chunk;
+-        cur_data += chunk;
+-        len -= chunk;
++    if (insn_len == 0 ||
++        insn_len > info->instruction_byte_count ||
++        info->instruction_byte_count > sizeof(info->instruction_bytes)) {
++        error_report("Invalid string pio instruction length: %zu", insn_len);
++        return -1;
+     }
+ 
+-    return 0;
+-}
+-
+-static int handle_pio_str_write(CPUState *cpu,
+-                                hv_x64_io_port_intercept_message *info,
+-                                size_t repeat, uint16_t port,
+-                                bool direction_flag)
+-{
+-    int ret;
+-    uint64_t src;
+-    uint8_t data[4] = { 0 };
+-    size_t len = info->access_info.access_size;
+-
+-    src = linear_addr(cpu, info->rsi, R_DS);
++    load_regs(cpu);
+ 
+-    for (size_t i = 0; i < repeat; i++) {
+-        ret = read_memory(cpu, 0, 0, src, data, len);
+-        if (ret < 0) {
+-            error_report("Failed to read memory");
+-            return -1;
+-        }
+-        ret = pio_write(port, data, len, false);
+-        if (ret < 0) {
+-            error_report("Failed to write to io port");
+-            return -1;
+-        }
+-        src += direction_flag ? -len : len;
+-        info->rsi += direction_flag ? -len : len;
++    if (decode_instruction_stream(env, &decode, &stream) != insn_len) {
++        error_report("String pio instruction length mismatch: "
++                     "decoded %d, expected %zu", decode.len, insn_len);
++        return -1;
+     }
+ 
+-    return 0;
+-}
+-
+-static int handle_pio_str_read(CPUState *cpu,
+-                               hv_x64_io_port_intercept_message *info,
+-                               size_t repeat, uint16_t port,
+-                               bool direction_flag)
+-{
+-    int ret;
+-    uint64_t dst;
+-    size_t len = info->access_info.access_size;
+-    uint8_t data[4] = { 0 };
+-
+-    dst = linear_addr(cpu, info->rdi, R_ES);
+-
+-    for (size_t i = 0; i < repeat; i++) {
+-        pio_read(port, data, len, false);
+-
+-        ret = write_memory(cpu, dst, data, len);
+-        if (ret < 0) {
+-            error_report("Failed to write memory");
+-            return -1;
+-        }
+-        dst += direction_flag ? -len : len;
+-        info->rdi += direction_flag ? -len : len;
++    if (access_type == HV_X64_INTERCEPT_ACCESS_TYPE_WRITE
++        ? decode.cmd != X86_DECODE_CMD_OUTS
++        : decode.cmd != X86_DECODE_CMD_INS) {
++        error_report("String pio direction mismatch");
++        return -1;
+     }
+ 
+-    return 0;
+-}
+-
+-static int handle_pio_str(CPUState *cpu, hv_x64_io_port_intercept_message *info)
+-{
+-    uint8_t access_type = info->header.intercept_access_type;
+-    uint16_t port = info->port_number;
+-    bool repop = info->access_info.rep_prefix == 1;
+-    size_t repeat = repop ? info->rcx : 1;
+-    size_t insn_len = info->header.instruction_length;
+-    uint64_t rip;
+-    bool direction_flag;
+-    uint32_t reg_names[3];
+-    uint64_t reg_values[3];
+-    int ret;
+-    X86CPU *x86_cpu = X86_CPU(cpu);
+-    CPUX86State *env = &x86_cpu->env;
+-
+-    load_regs(cpu);
+-
+-    direction_flag = (env->eflags & DESC_E_MASK) != 0;
+-
+-    if (access_type == HV_X64_INTERCEPT_ACCESS_TYPE_WRITE) {
+-        ret = handle_pio_str_write(cpu, info, repeat, port, direction_flag);
+-        if (ret < 0) {
+-            error_report("Failed to handle pio str write");
+-            return -1;
+-        }
+-        reg_names[0] = HV_X64_REGISTER_RSI;
+-        reg_values[0] = info->rsi;
+-    } else {
+-        ret = handle_pio_str_read(cpu, info, repeat, port, direction_flag);
+-        if (ret < 0) {
+-            error_report("Failed to handle pio str read");
+-            return -1;
+-        }
+-        reg_names[0] = HV_X64_REGISTER_RDI;
+-        reg_values[0] = info->rdi;
++    if (decode.operand_size != info->access_info.access_size) {
++        error_report("String pio access size mismatch: decoded %d, expected %u",
++                     decode.operand_size, info->access_info.access_size);
++        return -1;
+     }
+ 
+-    rip = info->header.rip + insn_len;
++    if (!!decode.rep != !!info->access_info.rep_prefix) {
++        error_report("String pio REP prefix mismatch");
++        return -1;
++    }
+ 
+-    if (cpu->vcpu_dirty) {
+-        env->eip = rip;
+-        if (access_type == HV_X64_INTERCEPT_ACCESS_TYPE_WRITE) {
+-            env->regs[R_ESI] = info->rsi;
+-        } else {
+-            env->regs[R_EDI] = info->rdi;
+-        }
+-        /* Sync modified standard registers back and clear dirty. */
+-        store_regs(cpu);
+-        cpu->vcpu_dirty = false;
+-    } else {
+-        reg_names[1] = HV_X64_REGISTER_RIP;
+-        reg_values[1] = rip;
++    success = exec_instruction(env, &decode);
++    store_regs(cpu);
++    cpu->vcpu_dirty = false;
+ 
+-        ret = set_x64_registers(cpu, reg_names, reg_values);
+-        if (ret < 0) {
+-            error_report("Failed to set x64 registers");
+-            return -1;
+-        }
++    if (!success) {
++        error_report("Failed to emulate string pio at " TARGET_FMT_lx,
++                     info->header.rip);
++        return -1;
+     }
+ 
+     return 0;
+@@ -2432,8 +2286,22 @@ static void read_segment_descriptor(CPUState *cpu,
+     x86_set_segment_base(desc, seg->base);
+ }
+ 
++static bool is_user_mode(CPUState *cpu)
++{
++    CPUX86State *env = &X86_CPU(cpu)->env;
++
++    /* If the guest is in real mode, it is not user mode. */
++    if (!(env->cr[0] & CR0_PG_MASK)) {
++        return false;
++    }
++
++    return (env->segs[R_CS].selector & 3) == 3 || (env->eflags & VM_MASK);
++}
++
+ static const struct x86_emul_ops mshv_x86_emul_ops = {
+     .read_segment_descriptor = read_segment_descriptor,
++    .is_user_mode = is_user_mode,
++    .handle_io = handle_io,
+ };
+ 
+ void mshv_init_mmio_emu(void)
 -- 
 2.34.1
 
