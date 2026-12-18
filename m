@@ -1,105 +1,87 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 413C2606A32D
-	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 16:01:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D327606A685
+	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 16:08:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Ec1P9QFM
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=iv0suw66
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeaOb-0008BM-KE; Fri, 18 Dec 2026 11:01:25 -0500
+	id 1xeaUk-0000s9-QT; Fri, 18 Dec 2026 11:07:46 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xeaOX-0008Ap-RO
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 11:01:22 -0500
-Received: from mail-yw1-x112c.google.com ([2607:f8b0:4864:20::112c])
+ id 1xeaUh-0000rM-Ci
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 11:07:43 -0500
+Received: from mail-wr1-x42a.google.com ([2a00:1450:4864:20::42a])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xeaOU-0000q7-LV
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 11:01:21 -0500
-Received: by mail-yw1-x112c.google.com with SMTP id
- 00721157ae682-8b7a47e4595so7688667b3.0
- for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 08:01:15 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797609674; cv=none;
- d=google.com; s=arc-20260327;
- b=ULWA9KHvIgyduZIE4/LlSy7FLKXSsPU3mDjzwH9Qcz41hYNxXyfsm2C3eNklIGokyp
- wqsFYjEGX2QcPs1ulT+UNFQxHDIbBbCxvpGUY0Aml3lw/vaqN8CIT8g7zSCYUnkTGhSx
- jqgFiFi8NMR9YdwhRE5nFmYVwOHmtydWaGQVxHkk3Sxe8B7jQsWzBCvs74b/jylrkaBW
- BCIjvf85PYcFONPBIzG+DCKoNpDn6C4dKSGFJj/mPwSFJrCLrQfvCo/mK6j9IQQ3uXS7
- Rc0HtnRyLe+2qYoEUfExRtVmdXeDtwgEHnoJyY83+bLnDs3Ez3GAtQ9nN8B4YCCgbWTW
- jzYg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=Sji4Xa/Qi60D/OwQNMDWT6EnhGqSvE7eFYoFS/5edwg=;
- fh=NW8UOEC74n3b8Pr7Sm7VzLW7Zjz3dnDlm+qM/MtmnCg=;
- b=Ff8oQlu+5MCYNelSlFy1F6nlrnG2kD84noEav/Zj+Y1wPE1SXVvDGyNeHD1/9JhqOv
- h8xWv+5wXQKg+C1W3ykCZjz202GN2cUWynlKiTyMKUby5ZV+H/f9Yw2Vp483fT39BkTN
- ay/fDbSYzHBheSpTlJZQFXNS4gLrqfB0Z2jFl6WtyNS06frh6a1HS5PezgSFAWBgqQCq
- dr3YuaNLgEdWG7IQqoaZVn7yDJxTcc+amLyk02KVoSUqctcJTPr1M/pLmTJ7WObIVnvk
- 3WMkt8hmku88+MCBYsDzYmSWCovBd1+un3B3O7F72Lk4ZsY6tvcuGuBThtCiOjtNltr7
- 2PoA==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ id 1xeaUf-0007HK-4D
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 11:07:43 -0500
+Received: by mail-wr1-x42a.google.com with SMTP id
+ ffacd0b85a97d-4a42b34e930so1737455f8f.2
+ for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 08:07:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797609674; x=1798214474; darn=nongnu.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=Sji4Xa/Qi60D/OwQNMDWT6EnhGqSvE7eFYoFS/5edwg=;
- b=Ec1P9QFMKoTVFrbSHareHOj7f2nkHPsQFuOuofjDJ2zAPzX/3t+RFCfn3oV0GjaCGI
- mSERVzdosn748wmTZYbt/AaKueDLXIGUqQP+sxlCI3SupmFUBEqB1dRjweVRwcmftKMT
- Tt7o1ZxB2ysIi7bjwX2Atqme3yOmrrGrhhXQj+NgdTnlV2x1WH2laUb3hUVFI5RVYEpp
- d+EC1maxFq2b9OckcBUAbvH9fwJ4Hp+YUhEHExDIOJpjxERURvaaNHFWs95k25tLVe+n
- RpfrY2hW85tFVYIQCu//xWmeRVzGcYXfqFiDxGUlWy9YMB2s2g8vINA7+KgVWyinAz1T
- P4bw==
+ d=linaro.org; s=google; t=1797610060; x=1798214860; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=k3FM3jlUoZjmctjzgTtzJwjx9E2lv09e/My9+fFNGg4=;
+ b=iv0suw668Kxsy13cDsC1Y5nDo7h/x/0Ucpme8t5IeTd0FpRGI+gzWv9B+vU3MB2GLN
+ 5OEocqY9deGT/DaNac5JpU+SigswgooX9fO/99b5NwWBkimnsKUB4k1BiBvfIpm5IS4W
+ sIAF9g8P/reYt5r5v0EE2bd7Kotj0eww24AUwAGmJF9Qmo1MTD8m03t4C9Sn853rczF8
+ xq0KukwVYUNzfGyj4RkvjhCHEQti4ARGk2f2lau8skCFP2E1ftabYaIYXB0CXGln3SVi
+ sgTCWGAUDrQ/Qwdl1dMuQXibPaPqhd9ShGaIUdY0E6xD442qLtXWpRYf5AKlkkkdIqFW
+ LfGg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797609674; x=1798214474;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=Sji4Xa/Qi60D/OwQNMDWT6EnhGqSvE7eFYoFS/5edwg=;
- b=a/Qp5Ac+Yv1B5KcRZL1BAXI2DPYs0kx3dNBr058nHnPv31qlv8WcsBtcUG/VrzKVbX
- sFX2OYttvMmgP4gFxdK3aHl5htZoJmJuIvp17bZbFXQXIR9bAT5TKpVCPS8mfrzVuNoO
- clyll3Hmub74bf95PHZmQUMAD8pZDQCt5oqPnpmlTQS0fGEhlQHshQ8u24e+3HRvNMcI
- LTlBBVaaHboSUpvfmOEV5AVTrH1uhlKoEIEMgqsG5/sXCqIGdRwBDuro+j309hI4wq/l
- TiPhj+Muwnt2EwzQGLuqyJv1dGMOrKIz6QggH2wELUd0lkXtxV4zMgGLzdfU3AayW8Br
- wbFQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErFwFXQq2TD//PFYDLCdZnf3z9g124CrDj8nPOIzF3cIZvb0DC08y17z6Y4Vi6Kdb2xqmeinIWqQm6st@nongnu.org
-X-Gm-Message-State: AB4q+uHnoXjccNvGdAIylaTRqSpn5m2W2fH03Rus7eou7Dm3MVfxLAyi
- +MPfGoBqMdn1BwuBCoh+ZEvwVGzgSljh9pIS82A6UUFL2SZD9efdTK3402OldOMqkAe4vcSLPdT
- LzKkks1cpbHizuVeUjWd7rfBQCSMnw4d1bV2YH0TkMw==
-X-Gm-Gg: AZFdTZfRp9vBGnahJm6x1HEKmPEm50ESBJ9H6frDfGF89BQoAII7v3JNEWOMFRRoRej
- rQxNiGVU7gn76vUJDFs5MLOFShsVxWhd+9KWqUvJ/GQjAnw7rGOeI12hLXe6os3WrabFc3ooRlH
- Hsg8GixKr4gAZ01FY14HicMZTcjpOm7Y7+RmF8dUqS3NXcaP0bCuODElZE154bHsCrhqv3VyViF
- rdi4CpI+KL5Ogx0JdIwWFRImFhNX5eTHyuHQANEqx2RSWJuuDdKWmTb8RleZOwcNtonWn+ZGGgx
- VnMvGBPA3waK2Rnc9KjxKLZs4M0i05tLkZcsIVLOC56TjFfu1cwJjsWiW71vGVgGS7scF+uXYaj
- m1pPdY8Oye+ZP8eP+IuspICGjMb3ujcQ6JxFxLJ5gBNDzWxyzIM/75T49yHio6H5tkqlIq3Y7kr
- 3YA0A8w/m2ZHdW3ZmIHOZ923+YTYVrdkZlgVv+u2d9LQ==
-X-Received: by 2002:a05:690c:449:b0:8b3:4b5d:b29e with SMTP id
- 00721157ae682-8b8dcdee9e3mr1145537b3.25.1797609674228; Fri, 18 Dec 2026
- 08:01:14 -0800 (PST)
+ d=1e100.net; s=20260707; t=1797610060; x=1798214860;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+ :cc:subject:date:message-id:reply-to:content-type;
+ bh=k3FM3jlUoZjmctjzgTtzJwjx9E2lv09e/My9+fFNGg4=;
+ b=yVpPWv2xa9pJTYZD2pU8x2CQoYEGNJpdef2f6RiNoISmnAlwujyBGN9xIoi8VGQ++U
+ 2xYlisRGHJg8iXUv41aJXNWytX6UETY1nP8pMtisY2MlbAm7VDc73woES5YKRwMdN3Id
+ e7E38SX7QsyAcyzrLGD0DglR2xSTljJYn+dEOqDxrMAwRtCsekJvZWy8WawGye7Zn138
+ pcmkaCIDO65sZGvW3dC3Bm7r8p4RMkY2dnBKaRXJBxqojjoR+fpFuwjYQcgmUOWcYO5n
+ GJinqRuqXM36upYXZNLRbC7aVKTfBQ/61hr7ycMHO3PBqAQV4XyXz7t5gFS+jRwGHdYD
+ mhiA==
+X-Gm-Message-State: AB4q+uH+kZ08mz7/Ib5wXU+mdhItYn+V+byeESyvweeVBQ5F7yVmnovP
+ Wly9ahpySjUQ5jb7Ku7NIh8Gw5lTQ/2QyqbgFCKV/clYllJN8pCKDpy+i7S1m630/ab9hc5yMTo
+ E8gzuM+4=
+X-Gm-Gg: AZFdTZeTJM9Ms1MceAou0Kt8nn/yQnCGGMmnJtqb4Lu7Hn4uihElttGBwloRrZLbIO6
+ CYkDcPr7VcgO+HV1LfIit6EnpSOc2SxFPYnO+HLFx/y+axobKtG9r0O2IhZWJz+nCrtaUs3BpU1
+ XsXCWnKUf2Eq+vOD18Bet6ZhyYWvhesF+YcNsPXZcX1UuLU5BcpABJ/Cku2Loijel6hyrpK2UiL
+ Bc7UX1HyWWKys2wAv2RTlAo7QMsYA+4VYSd5o3DfLc9J27ijAOY2ziiy179ubaVThN86oJpADkc
+ r7LMhrIw59PVIZHEMlzxj5UTTC5k6nMtYgm0FoyOAe4hLTdzkK+dbg4osoiXGGmmQLqekIMxdjk
+ O3d2leAsKKjZqtBipayJLxHQ4Ph1QsvvvJOJVBMFSl9fTiaXb11MvGiHutY/YueuHguC5PLlFiD
+ NaX4Oo4gI0jA/RPsvY79tk3n+O+K08umRCY0ACw3+MuFQ61ftxzCRG+PVSNuPw6/h6NtdIRu95O
+ Jw02knTzsZmF6GXYdalzrNXkWkSCK062uTJEqMECRc/c/0p21RNk0szBOrzP9NE9L4pIVFGa0LJ
+ ILiTnb2XxuSmnjIv5Umhn3ySW7p+8M0F4Wnq7bHVh7OByKyr5WwZXqr7Jy7WJdgxwkIEt83Cbst
+ A7i6XhhCI2FzqbNIbZGV8gduuJtnG7sybOt2rfyni+eTgeYaVfabcZXI=
+X-Received: by 2002:a05:600c:4685:b0:4bb:ac6c:de67 with SMTP id
+ 5b1f17b1804b1-4bda5f4d353mr49721105e9.14.1797610059605; 
+ Fri, 18 Dec 2026 08:07:39 -0800 (PST)
+Received: from lanath.. (wildly.archaic.org.uk. [81.2.115.145])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bdae2a9581sm6371875e9.4.2026.12.18.08.07.38
+ for <qemu-devel@nongnu.org>
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 18 Dec 2026 08:07:38 -0800 (PST)
+From: Peter Maydell <peter.maydell@linaro.org>
+To: qemu-devel@nongnu.org
+Subject: [PULL 02/42] target/arm: Move TLBI RIPAS2{,
+ L}E1OS to tlbirange_reginfo[]
+Date: Fri, 18 Dec 2026 16:06:56 +0000
+Message-ID: <20261218160736.656188-3-peter.maydell@linaro.org>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261218160736.656188-1-peter.maydell@linaro.org>
+References: <20261218160736.656188-1-peter.maydell@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20260911142345.3999518-1-den@openvz.org>
- <20261105172244.2804598-4-den@openvz.org> <871p7evbgn.fsf@suse.de>
-In-Reply-To: <871p7evbgn.fsf@suse.de>
-From: Peter Maydell <peter.maydell@linaro.org>
-Date: Fri, 18 Dec 2026 16:01:02 +0000
-X-Gm-Features: Aa3M54r6EaPD3xJVd0cSzgezerzDuGxGzSS84s9oL4LPlRdHG-pyxSwSi_bns7I
-Message-ID: <CAFEAcA8Np=xB7v+EbQz75ggjOgvBQPRexkQERC45JZAUrxcX2w@mail.gmail.com>
-Subject: Re: [PATCH v2 3/6] memory: stop building dispatch trees before the
- machine runs
-To: Fabiano Rosas <farosas@suse.de>
-Cc: "Denis V. Lunev" <den@openvz.org>, qemu-devel@nongnu.org, 
- Paolo Bonzini <pbonzini@redhat.com>, Peter Xu <peterx@redhat.com>, 
- Philippe Mathieu-Daude <philmd@oss.qualcomm.com>,
- "Denis V. Lunev" <den@virtuozzo.com>
-Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::112c;
- envelope-from=peter.maydell@linaro.org; helo=mail-yw1-x112c.google.com
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2a00:1450:4864:20::42a;
+ envelope-from=peter.maydell@linaro.org; helo=mail-wr1-x42a.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -118,59 +100,70 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 18 Dec 2026 at 15:46, Fabiano Rosas <farosas@suse.de> wrote:
->
-> "Denis V. Lunev" <den@openvz.org> writes:
->
-> > From: Denis V. Lunev <den@openvz.org>
-> >
-> > Regenerating a flatview spends most of its time building the radix tree
-> > used to translate addresses through it, not rendering the view.
-> > Nothing translates through a tree until a vCPU runs,
->
-> This sounds super reasonable, but it's a tough ask for the reader to
-> just take your word for it. For all architectures, all devices, HMP and
-> QMP commands, gdbstub, memory listeners, virtio caches, etc. Could you
-> provide a (close to) exhaustive list for the commit message? And an
-> assert or warning in the code.
+From: Xudong Zhang <boxzxd@gmail.com>
 
-As one counterexample:
- arm_cpu_realizefn() -> cpu_reset() -> arm_cpu_reset_hold() ->
- rom_ptr_for_as() -> flatview_translate()
+TLBI RIPAS2E1OS and TLBI RIPAS2LE1OS (and their nXS variants) are
+range-based TLB invalidation instructions defined by FEAT_TLBIRANGE,
+not FEAT_TLBIOS alone. Placing them in tlbios_reginfo[] exposed them
+on CPUs implementing FEAT_TLBIOS without FEAT_TLBIRANGE.
 
-You can make a pretty good argument that this code ought to be
-cleaned up to do what it's trying to do more cleanly, but right
-now it definitely does do what the commit message says never happens.
+Move both definitions from tlbios_reginfo[] into tlbirange_reginfo[].
 
-At reset the CPU needs to load the initial SP and PC from memory,
-so this must happen before the vCPU runs, though it arguably
-shouldn't really happen during CPU realize. (Getting rid of the
-reset calls in CPU realize functions is one of those "turns out
-to be more complicated than you first expect" cleanups.)
+Cc: qemu-stable@nongnu.org
+Fixes: 7113d618505b ("target/arm: Add support for FEAT_TLBIOS")
+Signed-off-by: Xudong Zhang <boxzxd@gmail.com>
+Reviewed-by: Richard Henderson <richard.henderson@linaro.org>
+Message-id: 20261204173325.2007500-2-boxzxd@gmail.com
+Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
+---
+ target/arm/tcg/tlb-insns.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-> > --- a/migration/savevm.c
-> > +++ b/migration/savevm.c
-> > @@ -3147,7 +3147,17 @@ int qemu_loadvm_state(QEMUFile *f, Error **errp)
-> >
-> >      cpu_synchronize_all_pre_loadvm();
-> >
-> > +    /*
-> > +     * A load which follows a run, such as a snapshot, starts with the window
-> > +     * already closed. Reopen it: the guest is stopped for the whole load, and
-> > +     * vm_prepare_start() closes it again before anything runs.
-> > +     */
+diff --git a/target/arm/tcg/tlb-insns.c b/target/arm/tcg/tlb-insns.c
+index b24eb57788b..1ebc73d9314 100644
+--- a/target/arm/tcg/tlb-insns.c
++++ b/target/arm/tcg/tlb-insns.c
+@@ -1106,10 +1106,16 @@ static const ARMCPRegInfo tlbirange_reginfo[] = {
+       .opc0 = 1, .opc1 = 4, .crn = 8, .crm = 4, .opc2 = 2,
+       .access = PL2_W, .type = ARM_CP_NO_RAW | ARM_CP_ADD_TLBI_NXS,
+       .writefn = tlbi_aa64_ripas2e1_write },
++    { .name = "TLBI_RIPAS2E1OS", .state = ARM_CP_STATE_AA64,
++      .opc0 = 1, .opc1 = 4, .crn = 8, .crm = 4, .opc2 = 3,
++      .access = PL2_W, .type = ARM_CP_NOP | ARM_CP_ADD_TLBI_NXS },
+     { .name = "TLBI_RIPAS2LE1", .state = ARM_CP_STATE_AA64,
+       .opc0 = 1, .opc1 = 4, .crn = 8, .crm = 4, .opc2 = 6,
+       .access = PL2_W, .type = ARM_CP_NO_RAW | ARM_CP_ADD_TLBI_NXS,
+       .writefn = tlbi_aa64_ripas2e1_write },
++    { .name = "TLBI_RIPAS2LE1OS", .state = ARM_CP_STATE_AA64,
++      .opc0 = 1, .opc1 = 4, .crn = 8, .crm = 4, .opc2 = 7,
++      .access = PL2_W, .type = ARM_CP_NOP | ARM_CP_ADD_TLBI_NXS },
+    { .name = "TLBI_RVAE2OS", .state = ARM_CP_STATE_AA64,
+       .opc0 = 1, .opc1 = 4, .crn = 8, .crm = 5, .opc2 = 1,
+       .access = PL2_W,
+@@ -1220,15 +1226,9 @@ static const ARMCPRegInfo tlbios_reginfo[] = {
+     { .name = "TLBI_IPAS2E1OS", .state = ARM_CP_STATE_AA64,
+       .opc0 = 1, .opc1 = 4, .crn = 8, .crm = 4, .opc2 = 0,
+       .access = PL2_W, .type = ARM_CP_NOP | ARM_CP_ADD_TLBI_NXS },
+-    { .name = "TLBI_RIPAS2E1OS", .state = ARM_CP_STATE_AA64,
+-      .opc0 = 1, .opc1 = 4, .crn = 8, .crm = 4, .opc2 = 3,
+-      .access = PL2_W, .type = ARM_CP_NOP | ARM_CP_ADD_TLBI_NXS },
+     { .name = "TLBI_IPAS2LE1OS", .state = ARM_CP_STATE_AA64,
+       .opc0 = 1, .opc1 = 4, .crn = 8, .crm = 4, .opc2 = 4,
+       .access = PL2_W, .type = ARM_CP_NOP | ARM_CP_ADD_TLBI_NXS },
+-    { .name = "TLBI_RIPAS2LE1OS", .state = ARM_CP_STATE_AA64,
+-      .opc0 = 1, .opc1 = 4, .crn = 8, .crm = 4, .opc2 = 7,
+-      .access = PL2_W, .type = ARM_CP_NOP | ARM_CP_ADD_TLBI_NXS },
+     { .name = "TLBI_ALLE3OS", .state = ARM_CP_STATE_AA64,
+       .opc0 = 1, .opc1 = 6, .crn = 8, .crm = 1, .opc2 = 0,
+       .access = PL3_W, .type = ARM_CP_NO_RAW | ARM_CP_ADD_TLBI_NXS,
+-- 
+2.43.0
 
-These comments make very little sense, especially if you haven't read
-the doc comment for flatview_dispatch_defer_begin() that also talks
-about "windows". Preferably don't get LLMs to write comments.
-
-thanks
--- PMM
 
