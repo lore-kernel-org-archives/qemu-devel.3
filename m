@@ -1,93 +1,91 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FC5C606A32D
-	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 20:57:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BFC5606A32D
+	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 20:59:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0BoRMPNj
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=huqstQgv
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xef0b-0008Il-Au; Fri, 18 Dec 2026 15:56:57 -0500
+	id 1xef2N-0000Ic-8U; Fri, 18 Dec 2026 15:58:47 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <anisa.su887@gmail.com>)
- id 1xef0Z-0008IZ-Lw
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 15:56:55 -0500
-Received: from mail-pj1-x102d.google.com ([2607:f8b0:4864:20::102d])
+ id 1xef2L-0000IR-TP
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 15:58:45 -0500
+Received: from mail-pj1-x1035.google.com ([2607:f8b0:4864:20::1035])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <anisa.su887@gmail.com>)
- id 1xef0X-0005dp-N0
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 15:56:55 -0500
-Received: by mail-pj1-x102d.google.com with SMTP id
- 98e67ed59e1d1-3b970c6b56eso1163639a91.1
- for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 12:56:53 -0800 (PST)
+ id 1xef2J-0006Js-Q0
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 15:58:45 -0500
+Received: by mail-pj1-x1035.google.com with SMTP id
+ 98e67ed59e1d1-3b532dfb874so1624061a91.3
+ for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 12:58:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797627412; x=1798232212; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797627521; x=1798232321; darn=nongnu.org;
  h=in-reply-to:content-disposition:content-type:mime-version
  :references:message-id:subject:cc:to:date:from:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=M5v4LOPqcJ7FCsPUpWNeK3oYi6DDq1AXWapVVUZGRNM=;
- b=0BoRMPNjX0QK4SHa/Sl4Njs8PUCbWE1ST1Ak8j7LqwpXkHpcX7N5Gflz9jFtVBqtIE
- dIrYngayIUtXwkoth5ert/A1v+fLcMU3ARuJg1hidiiJHMoLQL6Kr2bdr0CpbejYrXTA
- v0wi+5zxr1ll7HM04e2aGlTjLfuhNTWKgLp9LHY5/XJV2AuCI289RR1IWUUG1ocLfdG5
- K8irJ1RV/YQN5/SkndSOKYLDG9iSfLF9ibPfaVOpUniUkPNWhPIqZ6p1EUzuuKo6NB6m
- JBu6rZYqjaeeEDcNx74OAAbN9sT+8K3WKYALnF17ALOc5Ek8f+QrK+l7nBoZKz3WPZzf
- f/ew==
+ bh=bLV9339OQ3djjdgvA3LbXbV+S8Mjl6eh8qovWRqWUZ8=;
+ b=huqstQgvK8tNbSYJn6wUmUMLhYTtKBTU3h38h/J+2xvIT/EMsvx6dm+WAJH9YsIPaX
+ ejoOjTbSKH5/lkKYi3u8EGWajdyHJQQTEygNb3TdF5Bv+npGA0suLNzy7TxO6YOqNHHX
+ S7V4fYMqyoScC7mW3cqzAQ+2ZcdN9UbhxfeXzzsLScjxFZFMukbEmfyn0nrrKPkuwxeK
+ 0lXoNRI+L3OX2piozCRbYfr0vg/Hsjc23Jm4LVYDkVJq4rTjGc2cpMbu90i94CScQyOv
+ mee2kmsjI8UJ/G/VzCol6S4ekJBWt+o/Ds/8Ep1DgZzz5O8N0Iup8IB7EAa6jbaFLBP3
+ ZTNQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797627412; x=1798232212;
+ d=1e100.net; s=20260707; t=1797627521; x=1798232321;
  h=in-reply-to:content-disposition:content-type:mime-version
  :references:message-id:subject:cc:to:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=M5v4LOPqcJ7FCsPUpWNeK3oYi6DDq1AXWapVVUZGRNM=;
- b=Yq0LQfC31Cqhnb3KCoT/Yx1gN3UQKIqDubXCWSv5zg8SsQAiTwR2OF51VFau2Z2oWS
- asIIpolS7S793n9fvzz4/qTEAby+EHYBXRUpdPUGu7wJGBBwucwFLE8hDChA8e36PtQw
- 7kzySlaXYtPwTlz0a+DvWVKtvvU/tqR7wrZEiLj8hotVCkrKUUb3MoL0jPMrcIwb92ot
- vKD91+cWBEqy73uRRsugbw8ekuNKdBZntOl6zLR2PXZDDbRu7GtYWbxG5UnMyA97Sdbr
- cbcHW2FSM2o6qybn7ZPaOqhyiRcTOFQ6tErTPtQKrnFEefFCai2NQx2W+iEFF/SMsUeL
- k0Gg==
+ bh=bLV9339OQ3djjdgvA3LbXbV+S8Mjl6eh8qovWRqWUZ8=;
+ b=HtBgyRBuxaJjW91+LIOFMa+nO/HLMChw3g9TAZKzlvTXNm2P6U/LIMCxIzj51/c5QK
+ zWFg3qJ1LEvkzj4zHak7dq16+UECqAFp0nkQV8Ig3Jqf3KMqiYR5+5uCVjWdNU/t2/4E
+ lsJ0izc2vGg7HcbpXsHpF3kkq3VCp3xBWWBkHLpMaYDPLUnR0v1iZKNnTvcY9RETcfpE
+ 7/uSqxpF+UoJbebcBUkhWXtepE8KpXtB8QJtxU8FIv2Off31SAZ0LWX+HDf5ZoBwvdAd
+ yRccCV72ES04+OTSMveDdXkaDOWaW+R2aCEkc3+FuqtEzvEH7xdf2WMbzo1Ax6agWMyI
+ edIQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErHRbkZUehXrkc438bcImuOXmAPYABnVErFfCv2hgh/G9uY948jH4Jo74cIuKIi+SDy9GkGhltHAu0zl@nongnu.org
-X-Gm-Message-State: AB4q+uGi+j47Nd6Ei8padLP3qHELUQWUia9cc1VEKi1XdcV3zQidAAEU
- xSORvmcCH0IaYLfJtJ4Dchz+WA54CuE6f+OcXATfiVnjzCLZIWvWM+sj
-X-Gm-Gg: AZFdTZdiTfNAES0tFdIfiGzP5s9kGY0+iebmWd8T5fKEcQd8MKwKcl5BzcKKsxD06Gd
- CbYLixmevRnW6qPhivWCspGyrNHrkiA0eWFCnGB5hUYHLjg7xnHrI1OeNf2oGhnQlChoFac14YE
- NaoCiD+gmp+PZKiZUiY02AX4TSlYFmz4Vv4cbR8HXmKMgZt3BgTAIhHTuhJgOfv+q9xzA3nYV7y
- 7iyHZTJe5mILXYmOci+S1xRhpNHnEhCbdTgIgnhagyPH8yyXezjA86hGuIgiG9Ricakk1f/PxJY
- u11ya3ZpdqqKk/sDB8IrXgCcMNjt48MzQChkrr7IOOR3rlwN20jzSgSIAmLGKWrJoDVJkxnnVMB
- 080LozQ1iBfEQJR+Th28EBQMv4p1UrEZnQWNjx0lm/NOuTsabYW982nQcuXQdm+HaEclZOcofMG
- oiYoj5/RrHq8UJrFFvWFdQIvpCDmunL9Xxi6bXAL8f+FXB2iOEhN+S9Qto7xy0DOzF1mLBF32eA
- S6ezPOnbBU/Xt0J/A2kdXj2mC+ZJoq52RA15n8Sb0+klRLe6+iq0C2fB6NHoldBnwTuunkqvtBG
- hWKWGFRp12RGcYkQXhED2hlPpraaAzDTjDVIODkgRtH4HcAlprecUKjLD97+G33NHwhP58aHrkI
- qE/Y2
-X-Received: by 2002:a17:90b:35c2:b0:3b7:e55b:c4cc with SMTP id
- 98e67ed59e1d1-3b96fe842e7mr5038053a91.3.1797627411345; 
- Fri, 18 Dec 2026 12:56:51 -0800 (PST)
+ AL+hErHpybGqba7MQDpS1ydrwl2vZbwug3vXhhontHgMBwojbH+N5LpL9ZJetYt/nGIU9yc9zgBr/VuqNi8g@nongnu.org
+X-Gm-Message-State: AB4q+uEaS56hHCj5o0iDKM21k9HxJaMpb/AiYhUTFkwH/kmN51eQv/TS
+ rEPTlI5olUJ4vMef9WlNM0zdNMQBemVrZv/APqMO9nB3w7HTXLQDZdwp
+X-Gm-Gg: AZFdTZdHjjc9GfiNY/M7rb5ftn1KpbCIatOSPzV5G3AUCG1nSmYFa67f6UYha5DPG/c
+ /tVtkMo3IuWd/3u2Vg0Jgyby9FFjE5yOUZxe2rgKsjCVcx9Be6Rod5kW1xPSAtuxv+0lefLT9Po
+ lg0W8uoWHNtnWu0VnYPhkE6gtJ/s3vWu/v1aWFlh0QC2MC7SYOFzS7kEaJWvlPiGKl0YD1fa82r
+ VscZa3w8LN1b38VmReomqIJTKApMTWG6Y4/WRzRkd71JRnThfr7RDc40UUWUqsnmKIOmR3MFt0h
+ KoqjQW8b3xaieuer6rUnBdNyvLIoDJvKSVI3n6nmdDkRWsXK1PcfjHYElEbCcJoCL7Iigtinbiw
+ 2RwSCtcGjdrVCnQ6m+taeq3JGBq6WSYH6ttdHRVWoQDlrPxFm+nS8MCSsQOlOD8Qgc9or+rIVdU
+ hYQQAGNKDmzyc8yMeJ4/0M9di+Ruv17meyMlgyGKdU5CkBbJsEJnsLaR/IfuR0utz+dA9T7bsgM
+ E7NWrJmpBPQfj5sxdzgWQkV11LbT+SIXR8z6A41ZyGIPtw4CqGNlg+Ne73+XvD8hw5R5CxcVxWi
+ pkGIlIEX2Scs5aHsGmiUKLt35gxZKYBF+PaW57bQ+3+ZsqMPdxxJBZm8FK/G83d9uasNMIAOu+P
+ AymiI
+X-Received: by 2002:a17:90b:1c04:b0:3b4:f457:9e5d with SMTP id
+ 98e67ed59e1d1-3b96fe6880fmr6075201a91.9.1797627521425; 
+ Fri, 18 Dec 2026 12:58:41 -0800 (PST)
 Received: from cxlqual ([220.120.90.131]) by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b98c514764sm2890878a91.3.2026.12.18.12.56.49
+ 98e67ed59e1d1-3b9a6a30c3fsm1025050a91.1.2026.12.18.12.58.39
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 12:56:50 -0800 (PST)
+ Fri, 18 Dec 2026 12:58:41 -0800 (PST)
 From: Anisa Su <anisa.su887@gmail.com>
 X-Google-Original-From: Anisa Su <anisa.su@samsung.com>
-Date: Sat, 19 Dec 2026 05:59:53 +0900
-To: Anisa Su <anisa.su887@gmail.com>
-Cc: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
- Junjie Cao <junjie.cao@linux.dev>, linux-cxl@vger.kernel.org,
+Date: Sat, 19 Dec 2026 06:01:44 +0900
+To: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Cc: Junjie Cao <junjie.cao@linux.dev>, linux-cxl@vger.kernel.org,
  "Michael S . Tsirkin" <mst@redhat.com>, qemu-devel@nongnu.org
-Subject: Re: [QEMU PATCH 11/13] hw/cxl: For features check size that would be
- returned not what is requested.
-Message-ID: <ayWeyWyVrg6sYPZI@cxlqual>
+Subject: Re: [QEMU PATCH 12/13] hw/cxl: Fix return code for unsupported
+ features selection value.
+Message-ID: <ayWfOMUe1bHP97cV@cxlqual>
 References: <20261203220123.3082009-1-jonathan.cameron@oss.qualcomm.com>
- <20261203220123.3082009-12-jonathan.cameron@oss.qualcomm.com>
- <ayWI_LwzUeVZ3jNA@cxlqual>
+ <20261203220123.3082009-13-jonathan.cameron@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ayWI_LwzUeVZ3jNA@cxlqual>
-Received-SPF: pass client-ip=2607:f8b0:4864:20::102d;
- envelope-from=anisa.su887@gmail.com; helo=mail-pj1-x102d.google.com
+In-Reply-To: <20261203220123.3082009-13-jonathan.cameron@oss.qualcomm.com>
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1035;
+ envelope-from=anisa.su887@gmail.com; helo=mail-pj1-x1035.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -115,155 +113,36 @@ X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Dec 19, 2026 at 04:26:52AM +0900, Anisa Su wrote:
-> On Thu, Dec 03, 2026 at 02:01:21PM -0800, Jonathan Cameron wrote:
-> > Subtle spec point that it is acceptable to issue a request that could not
-> > be satisfied within the response size, as long as the actual smaller amount
-> > of data to satisfy the request is available.  E.g. can request such that size
-> > X is needed for x elements. But there are only y elements, so the device will
-> > only return size Y which does fit.
-> > 
-> > End result is move the check to after the response size is known and only
-> > fail if that does not fit in the buffer.
-> > 
-> > In practice Linux doesn't request more than will fit, but maybe other OS
-> > does.
-> > 
-> Since the same check is in all if/else if branches, I think you can just
-> add it once at bottom of function? See below
+On Thu, Dec 03, 2026 at 02:01:22PM -0800, Jonathan Cameron wrote:
+> Turns out there is a specific return code for this corner case. Only the
+> current value of the feature is supported by QEMU today. So for any other
+> value, return CXL_MBOX_UNSUPPORTED_FEATURE_SELECTION_VALUE.
 > 
-> > Fixes: d80378943a6b ("hw/cxl/cxl-mailbox-utils: Add support for feature commands (8.2.9.6)")
-> > AI-used-for: Test generation + spec references to understand the bug
-> > Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-> > ---
-> >  hw/cxl/cxl-mailbox-utils.c | 35 ++++++++++++++++++++++++++++++++---
-> >  1 file changed, 32 insertions(+), 3 deletions(-)
-> > 
-> > diff --git a/hw/cxl/cxl-mailbox-utils.c b/hw/cxl/cxl-mailbox-utils.c
-> > index d443ebb0da..b35113d8b1 100644
-> > --- a/hw/cxl/cxl-mailbox-utils.c
-> > +++ b/hw/cxl/cxl-mailbox-utils.c
-> > @@ -1609,9 +1609,6 @@ static CXLRetCode cmd_features_get_feature(const struct cxl_cmd *cmd,
-> >      if (get_feature->selection != CXL_GET_FEATURE_SEL_CURRENT_VALUE) {
-> >          return CXL_MBOX_UNSUPPORTED;
-> >      }
-> > -    if (get_feature->offset + get_feature->count > cci->response_payload_max) {
-> > -        return CXL_MBOX_INVALID_INPUT;
-> > -    }
-> >  
-> >      if (qemu_uuid_is_equal(&get_feature->uuid, &patrol_scrub_uuid)) {
-> >          if (get_feature->offset >= sizeof(CXLMemPatrolScrubReadAttrs)) {
-> > @@ -1620,6 +1617,10 @@ static CXLRetCode cmd_features_get_feature(const struct cxl_cmd *cmd,
-> >          bytes_to_copy = sizeof(CXLMemPatrolScrubReadAttrs) -
-> >                                               get_feature->offset;
-> >          bytes_to_copy = MIN(bytes_to_copy, get_feature->count);
-> > +        if (get_feature->offset + bytes_to_copy > cci->response_payload_max) {
-> > +            return CXL_MBOX_INVALID_INPUT;
-> > +        }
-> > +
-> >          memcpy(payload_out,
-> >                 (uint8_t *)&ct3d->patrol_scrub_attrs + get_feature->offset,
-> >                 bytes_to_copy);
-> > @@ -1629,6 +1630,10 @@ static CXLRetCode cmd_features_get_feature(const struct cxl_cmd *cmd,
-> >          }
-> >          bytes_to_copy = sizeof(CXLMemECSReadAttrs) - get_feature->offset;
-> >          bytes_to_copy = MIN(bytes_to_copy, get_feature->count);
-> > +        if (get_feature->offset + bytes_to_copy > cci->response_payload_max) {
-> > +            return CXL_MBOX_INVALID_INPUT;
-> > +        }
-> > +
-> >          memcpy(payload_out,
-> >                 (uint8_t *)&ct3d->ecs_attrs + get_feature->offset,
-> >                 bytes_to_copy);
-> > @@ -1639,6 +1644,10 @@ static CXLRetCode cmd_features_get_feature(const struct cxl_cmd *cmd,
-> >          bytes_to_copy = sizeof(CXLMemSoftPPRReadAttrs) -
-> >                          get_feature->offset;
-> >          bytes_to_copy = MIN(bytes_to_copy, get_feature->count);
-> > +        if (get_feature->offset + bytes_to_copy > cci->response_payload_max) {
-> > +            return CXL_MBOX_INVALID_INPUT;
-> > +        }
-> > +
-> >          memcpy(payload_out,
-> >                 (uint8_t *)&ct3d->soft_ppr_attrs + get_feature->offset,
-> >                 bytes_to_copy);
-> > @@ -1649,6 +1658,10 @@ static CXLRetCode cmd_features_get_feature(const struct cxl_cmd *cmd,
-> >          bytes_to_copy = sizeof(CXLMemHardPPRReadAttrs) -
-> >                          get_feature->offset;
-> >          bytes_to_copy = MIN(bytes_to_copy, get_feature->count);
-> > +        if (get_feature->offset + bytes_to_copy > cci->response_payload_max) {
-> > +            return CXL_MBOX_INVALID_INPUT;
-> > +        }
-> > +
-> >          memcpy(payload_out,
-> >                 (uint8_t *)&ct3d->hard_ppr_attrs + get_feature->offset,
-> >                 bytes_to_copy);
-> > @@ -1660,6 +1673,10 @@ static CXLRetCode cmd_features_get_feature(const struct cxl_cmd *cmd,
-> >          bytes_to_copy = sizeof(CXLMemSparingReadAttrs) -
-> >                                               get_feature->offset;
-> >          bytes_to_copy = MIN(bytes_to_copy, get_feature->count);
-> > +        if (get_feature->offset + bytes_to_copy > cci->response_payload_max) {
-> > +            return CXL_MBOX_INVALID_INPUT;
-> > +        }
-> > +
-> >          memcpy(payload_out,
-> >                 (uint8_t *)&ct3d->cacheline_sparing_attrs + get_feature->offset,
-> >                 bytes_to_copy);
-> > @@ -1670,6 +1687,10 @@ static CXLRetCode cmd_features_get_feature(const struct cxl_cmd *cmd,
-> >          bytes_to_copy = sizeof(CXLMemSparingReadAttrs) -
-> >                                               get_feature->offset;
-> >          bytes_to_copy = MIN(bytes_to_copy, get_feature->count);
-> > +        if (get_feature->offset + bytes_to_copy > cci->response_payload_max) {
-> > +            return CXL_MBOX_INVALID_INPUT;
-> > +        }
-> > +
-> >          memcpy(payload_out,
-> >                 (uint8_t *)&ct3d->row_sparing_attrs + get_feature->offset,
-> >                 bytes_to_copy);
-> > @@ -1680,6 +1701,10 @@ static CXLRetCode cmd_features_get_feature(const struct cxl_cmd *cmd,
-> >          bytes_to_copy = sizeof(CXLMemSparingReadAttrs) -
-> >                                               get_feature->offset;
-> >          bytes_to_copy = MIN(bytes_to_copy, get_feature->count);
-> > +        if (get_feature->offset + bytes_to_copy > cci->response_payload_max) {
-> > +            return CXL_MBOX_INVALID_INPUT;
-> > +        }
-> > +
-> >          memcpy(payload_out,
-> >                 (uint8_t *)&ct3d->bank_sparing_attrs + get_feature->offset,
-> >                 bytes_to_copy);
-> > @@ -1690,6 +1715,10 @@ static CXLRetCode cmd_features_get_feature(const struct cxl_cmd *cmd,
-> >          bytes_to_copy = sizeof(CXLMemSparingReadAttrs) -
-> >                                               get_feature->offset;
-> >          bytes_to_copy = MIN(bytes_to_copy, get_feature->count);
-> > +        if (get_feature->offset + bytes_to_copy > cci->response_payload_max) {
-> > +            return CXL_MBOX_INVALID_INPUT;
-> > +        }
-> > +
-> >          memcpy(payload_out,
-> >                 (uint8_t *)&ct3d->rank_sparing_attrs + get_feature->offset,
-> >                 bytes_to_copy);
-> ....
->  } else {
->         return CXL_MBOX_UNSUPPORTED;
->     }
+> Impact of this one is minor: wrong return code.
 > 
->  +        if (get_feature->offset + bytes_to_copy > cci->response_payload_max) {
->  +            return CXL_MBOX_INVALID_INPUT;
->  +        }
-> 
->     *len_out = bytes_to_copy;
-> 
->     return CXL_MBOX_SUCCESS;
-> }
-> 
-> ^ instead of same check in multiple places.
-Also, should the check just be if (bytes_to_copy >
-cci->response_payload_max)?
+> Fixes: d80378943a6b ("hw/cxl/cxl-mailbox-utils: Add support for feature commands (8.2.9.6)")
+> AI-used-for: Test that found the bug
+> Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Reviewed-by: Anisa Su <anisa.su@samsung.com>
 
-instead of offset + bytes_to_copy
+> ---
+>  hw/cxl/cxl-mailbox-utils.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 > 
-> Thanks,
-> Anisa
-> > -- 
-> > 2.43.0
-> > 
+> diff --git a/hw/cxl/cxl-mailbox-utils.c b/hw/cxl/cxl-mailbox-utils.c
+> index b35113d8b1..3187adc311 100644
+> --- a/hw/cxl/cxl-mailbox-utils.c
+> +++ b/hw/cxl/cxl-mailbox-utils.c
+> @@ -1607,7 +1607,7 @@ static CXLRetCode cmd_features_get_feature(const struct cxl_cmd *cmd,
+>      }
+>  
+>      if (get_feature->selection != CXL_GET_FEATURE_SEL_CURRENT_VALUE) {
+> -        return CXL_MBOX_UNSUPPORTED;
+> +        return CXL_MBOX_UNSUPPORTED_FEATURE_SELECTION_VALUE;
+>      }
+>  
+>      if (qemu_uuid_is_equal(&get_feature->uuid, &patrol_scrub_uuid)) {
+> -- 
+> 2.43.0
+> 
 
