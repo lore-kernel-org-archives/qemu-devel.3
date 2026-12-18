@@ -1,113 +1,78 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABBE1606A688
-	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 08:06:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12FB9606A32D
+	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 08:12:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U+euEPtW
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Zr79tkb2
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeSyi-0003cz-KY; Fri, 18 Dec 2026 03:06:13 -0500
+	id 1xeT42-0004n1-FG; Fri, 18 Dec 2026 03:11:42 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xeSye-0003ci-Hx
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 03:06:08 -0500
-Received: from mail-ed1-x52f.google.com ([2a00:1450:4864:20::52f])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xeSyc-0004YX-Pz
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 03:06:08 -0500
-Received: by mail-ed1-x52f.google.com with SMTP id
- 4fb4d7f45d1cf-6b8a2518f7cso1688942a12.2
- for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 00:06:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797581164; cv=none;
- d=google.com; s=arc-20260327;
- b=EdAa3LL3n7r3yCKYkPbutU+Er4Cy6hKS6He4FE88Jta+8NmqRhlGIG4PLAe7eYUAz2
- WooqsX8/qMGCTMKRL/rvw0zwkdkyPK/IjnE5hnARFmJRlp1wjPXUqGwQtJjkEoHwJ/Gj
- 4oA6RAvVnLJKAbySsrGN1hfNcyX1PRFEw0FgxJeUVBefSrR0XxNkKxGxYh356fpJcoC6
- k03kCBPHo0HsoYLpsomYEP/UtwUxAd4lY/j0bvvf6HZmbPYtH6wAY2OX43R8+HUnTr/J
- woh2wHkpk12X4mxI42fFcZBNZuEdtVsH1VUkDnYBCRplARoxnwSzJ6RS88KFKrQ1sexN
- /4Hg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=JFYDMs99Uru0SQBMH20NM/UYB5XdmV7ZrxpdY23U5xM=;
- fh=QD88kLpZJDU3z0XK3/UHQyCePiRnjXQYMg9CTzldYXI=;
- b=plqr9PxzfzlMYWK3O4Br3ErMQRh0i8uwtt+1NCq6x/zp6LYw3mbFnxyv+7AlGA+wBq
- EBz4QgKRvm+qiz0Z4yEt27EJ1G6cTFO0mxMbHuQzJNU6tsEjuPrJnNSRxjP0Dx/Jf0I8
- bIzbyy5M670168mD80+fqyFQomaYfKFgHtbjeZjMOfdRpQPligYC61w7DSoYB/Du8Nin
- zhUCgLLVM+bQkIm8dYtPt3X1i9vB1GxBDPiZqPhmViJQM0nMg+J26/KVE6zivS030UUr
- bgKG50UYnwG23Y5wwlYpNVjADggp9DGiBA6oKLkKdAIkJuudV33PRHrQ1ri3jnn+vEUg
- Df2g==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797581164; x=1798185964; darn=nongnu.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=JFYDMs99Uru0SQBMH20NM/UYB5XdmV7ZrxpdY23U5xM=;
- b=U+euEPtW3pgjI3UNzcYagsTl8654BrOBnRrgIAxe1ztZuXWjcF6EduV2cJp/WZuhi3
- rfYTCXj70iPp9P2MT9A/GpF5o0GpSWaWkVzEbSnZSVZnKB1Nuo9bTgJYOgn8ETWvGuTb
- fyQZJQ0zE2IaBrAbK/ECw7v1DuccBV7MOkhydbMaFkJ5QDAjhjTuPT/0Cpy6YuE3W70D
- FUJKVF1949vu6Ur7UTPwcDU5W0p6wE9F8LQI0SBdmWje/SsyrmdkEivVpTs4V9p05WO4
- HIUs5KDE6wShmPMdO5e5Jc3A+vx8gZjhr7wRzy6TtDrWV/xFLwvaN4xfRWDOFDxGYsHD
- VS3g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797581164; x=1798185964;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=JFYDMs99Uru0SQBMH20NM/UYB5XdmV7ZrxpdY23U5xM=;
- b=VbwcvZJMTkGw4M5ML/b43ZLmnZhCqjaV3hzbiHQ8Vq81bJEs9mIZ6onFTlcGbZxIjy
- wL4rejM+IFOm0H6sS7tazJEMByaURE6Yr6+tJV8EnMb1L0Gf8x8h5x1qEOG9nRTYRXGK
- Q0x5HXTf6XcoMNITxxkHQSVFc2ZGnvOQS2xNratnt5thCOsKDreoTzt/39wqvk+G6xQP
- U0sIOKadgJKRmewsHDlINcKmCpIZZC/65d6ikLedeBqVJ5Te5hXeNVdcq5DbzlcEKb5U
- akvlAOk97iJPGLoShSTI8dQu4me7ecVOjL5jKghfPvsI5jdwb+SgVKQfarZ2qWRa9C1j
- PzHA==
-X-Gm-Message-State: AB4q+uHXts7EoPv0LgKy+WnMPUSQz9frS3HXRUjQXcVnkJvtSgZnfOCF
- sUbGpdY3Xjo2it/EiXZa55o1IpW8T7kzQ3JCuqVOzPZto2UkUUuBJlugauyDSOQcTYZvMp3Kb0Q
- P3y1QPqYLL1YfU8BlY8w/paa9C7giShk=
-X-Gm-Gg: AZFdTZcqjw2zRCwvuDYqUbnSFdZU0aZ6jpsHrJ5PUI82ka09rYFpBBo/nJ9edoSaJgb
- Q6jaNvKtfhhI8pugcViTw9GsIFpq1PbZ5y+XsfoPyq7z99p+0ej8eikcCaRFuT022gNHILY57T4
- w1ESAyU29alzvs5Su23EecyXrGtC8hOzuAUQ4uzy/0fkHkptEPyUEPg5A9/JJPzgZOyYpp48PKQ
- w8y++i1ew6I7hKkBgWaizhuYvqZzJK+7cOLsb+cSOqN/z+lwmOdsgNMbU6zqQBukoGULxbTxx9O
- 0ZZZxN7KGxzWWPSWTt5vFWj4IOOQ15Mxj5j+tyWr9689vD/0ya9H99UDr+PSVsLcpR2YHuy+Ynd
- jy28kMHRP6w+bWRZgNweIgnyG3dsJi3WbtccSZAO8afEEJqWrXg3ZO1xDYlF5t/UOD0lqSoPTYG
- ZI2iCyTS6LD3SK1Mq6kEP4o7laP9JACgY=
-X-Received: by 2002:a17:907:6620:b0:c4c:d6a3:f4bb with SMTP id
- a640c23a62f3a-c56a3583006mr306828566b.10.1797581164425; Fri, 18 Dec 2026
- 00:06:04 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <2799485837@qq.com>)
+ id 1xeT3v-0004mD-RB; Fri, 18 Dec 2026 03:11:36 -0500
+Received: from out203-205-221-164.mail.qq.com ([203.205.221.164])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <2799485837@qq.com>)
+ id 1xeT3n-0001j0-Kr; Fri, 18 Dec 2026 03:11:33 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+ t=1797581463; bh=cpCE1QoV9xRgUljLspyQ5q+m3BBlL5FCJeL2VtYQwb0=;
+ h=From:To:Cc:Subject:Date;
+ b=Zr79tkb2Q/mkzguw+JGOOvHbHPjttL+SWof4zXFhBPVNCnc+GynEwvGZtdVWECz8p
+ bNPLf55n/1uk1lKBOn7qAwWk7gtYP4bnecvTm0uAeVOzH//PR6VN4u/PUZ9asMx9fn
+ HZqXUfZxaINNp/2QoBfVMw2ZSyzXc2TtwwNMNBQI=
+Received: from localhost.localdomain ([240e:325:6ab:c700:d301:cc60:482b:270a])
+ by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
+ id 2ADB18C8; Fri, 18 Dec 2026 16:10:45 +0800
+X-QQ-mid: xmsmtpt1797581445tcwxhyjx8
+Message-ID: <tencent_B775D716C91AE6BE2FF489F12412F57D2006@qq.com>
+X-QQ-XMAILINFO: NQR8mRxMnur9MMLMmvyVmMZ1lcL0ECY8ATNF1O7cRgV2GLjKn/kOxhjT3pDlD+
+ Dd0mK3vT9DOhoxlF6LT45BLJxrJlSNLtQUE8pRXCjViu/kx440rMJJB4Dvc+5Rx56qd/a2JGGQK6
+ Ck8ta8rjBY2AILK0d9L70QuYj03UuSGeIcUnwFngx2d/ZfWO/N3FLZOSCbi0TNL6gNIUH6ev3tAk
+ YLesMD3FfDRRKzEF1ghk7FMQaFXm1l89CJhq0GGljvWKfqI2qPW4Zdz/gpFXJkTvceQSGLlDzFRG
+ 3R4GMYyTSsWfiSuPE2o63zc+JhevcLR4XUD5xpVAS151kM5emcikGqCoIkKqAz+tJ/wYMzhPLmA5
+ Kbmr9iVU+Ofb1WZy2XxxKP7u0B3G8RrKZfe7EWSlal2FqtH8h/EVzUOQZoMFHAohhfZNF4CwbyZS
+ TCYFOHc0W/EsXMpN4O1U9ZBnF5x2oaeNsJDN+qrc0XDw4JpkewYyd3MHXLLPUE1VjfstcYCO1LVv
+ XLgmbLwK7j94a1LaO/GIbCzs8GDnWgPFzaooVc+fEw/3dseIYfHzrB395s1by6B6rK5lAHuPv83H
+ bbyQ9OHCVAkgDPTH5L6qbiBDl30Tn0LnCXuCnFGveeZnPyzSiBSUhEazhu3dU017la4CPAM+V/Wp
+ oqqeCfCdpBbkEpxydkk7q4FClfSjU0xtfD90eO/6535tiCMLRt5YYsh5OSmWWI6G4ZO6rDkonBhJ
+ 1qwx7WD0h93dgX4ROS/sSJW0hYxYLhy/pDt/yUiFgpFm8Wm4FOfWWcwZiWkxFWbwF8+qWcR73jsC
+ inHEvN5wIX2Mveo3qCh5F/Whq12KeJ7vETih0Jt1TzzSE8+QWnUKVZ45+DhqVSpxlweVZs6qM1a4
+ 3BAZFluAdUsUQaOjMsMo70LzzPwoSi2tM3ZRId55KqIy2oMjHLG2snYUhUEB4i0L87/bblpuZ1ai
+ BbnGp8v5XeK2SOHdokyx5O0N6uEexgLao0XQOWdMZmGkshxg+x9ANolKr9vTbbumO/FU8nBoMnb7
+ RZYw+Ugr7W9OB4urSswVPKMtj91NmNmcap7Dv+W4G/geyKRYwWxsJFEURQGEqphLUds9OBtlJ79v
+ oZ0oQTeanvtRrnMMn3UGNDGQIZ3PgqvrK/Wwzx
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+From: Chunyao Li <2799485837@qq.com>
+To: qemu-devel@nongnu.org
+Cc: qemu-riscv@nongnu.org, palmer@dabbelt.com, alistair.francis@wdc.com,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ Weiwei Li <liwei1518@gmail.com>,
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
+ Chao Liu <chao.liu@processmission.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Fabiano Rosas <farosas@suse.de>,
+ Laurent Vivier <lvivier@redhat.com>
+Subject: [PATCH RESEND 0/4] hw/riscv: Add support for the SpacemiT MusePi Pro
+ board
+Date: Fri, 18 Dec 2026 16:10:39 +0800
+X-OQ-MSGID: <20261218081039.3052113-1-2799485837@qq.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <tencent_D3B0DC3D8FF3EB5737203010C7ED9DA93908@qq.com>
- <CAHDi9tpHTjABp=L-NciXmX=i886942gHZsMDsegR5Pvn63AttQ@mail.gmail.com>
- <tencent_69EB72379E3072C7E99D313959DC608FA608@qq.com>
-In-Reply-To: <tencent_69EB72379E3072C7E99D313959DC608FA608@qq.com>
-From: Alejandro Lucero <aleszlucero@gmail.com>
-Date: Fri, 18 Dec 2026 02:05:51 -0600
-X-Gm-Features: Aa3M54qLKtY21-pjtocJl2GLIZzkZcYF6_FJaS8S0F5zmPjnY19UOI6Aq5ndvAk
-Message-ID: <CAHDi9toaOGFvVnn6FCd7PVVv5-Yw-sCE1e6bJO-HZpT5MQcpvw@mail.gmail.com>
-Subject: Re: [PATCH] contrib/plugins/hwprofile: Fix missing output for a
- single device
-To: =?UTF-8?B?6ZmI5LmF57Ku?= <2141602904@qq.com>
-Cc: qemu-devel <qemu-devel@nongnu.org>, "alex.bennee" <alex.bennee@linaro.org>,
- "pierrick.bouvier" <pierrick.bouvier@oss.qualcomm.com>,
- erdnaxe <erdnaxe@crans.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2a00:1450:4864:20::52f;
- envelope-from=aleszlucero@gmail.com; helo=mail-ed1-x52f.google.com
-X-Spam_score_int: -10
-X-Spam_score: -1.1
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=203.205.221.164; envelope-from=2799485837@qq.com;
+ helo=out203-205-221-164.mail.qq.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- FREEMAIL_REPLY=1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001, HELO_STATIC_HOST=-0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -119,46 +84,88 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi :)
+Hi all,
 
-Yes, I already sent the patch a few minutes ago at:
+I am resending this series because my mail provider rewrote the
+Message-ID of the original cover letter, breaking the thread.
+The four patches are unchanged.
 
-https://lore.kernel.org/qemu-devel/20261218-hwprofile-glist-leak-v1-1-98230=
-67d3284@gmail.com/T/#u
+Original cover letter:
+https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg04040.html
 
-Feel free to take a look and let me know what you think. If you prefer
-to send your version instead, I am happy to test and review it.
+While working on the MusePi Pro, I noticed that rising hardware
+costs have made development boards increasingly expensive. Many
+small fixes and experimental projects, such as bringing up Zephyr,
+could benefit from an emulated platform without requiring access
+to physical hardware.
 
-Best regards,
-Alejandro
+I initially developed the MusePi Pro machine in a downstream QEMU
+repository and would now like to contribute it upstream.
 
-El vie, 18 dic 2026 a la(s) 1:55=E2=80=AFa.m., =E9=99=88=E4=B9=85=E7=B2=AE =
-(2141602904@qq.com) escribi=C3=B3:
->
-> Hi Alejandro,
->
-> Thank you for taking the time to test this on Hexagon and for pointing ou=
-t the memory leak!
->
-> I also noticed this issue during my earlier testing and have already prep=
-ared and tested a separate patch for it. I originally planned to submit it =
-after this patch was merged.
->
-> In addition to the device list you mentioned, I found that the lists retu=
-rned by g_hash_table_get_values(rec->detail) are never freed either. My pat=
-ch addresses both leaks by retaining the heads of the sorted lists and free=
-ing them after traversal.
->
-> May I ask if you've already started working on this? I'd be happy to coor=
-dinate with you to avoid duplicating our efforts.
->
-> Best regards,
-> chenjiuliang
+This series adds support for the MusePi Pro board based on the
+SpacemiT K1 SoC. It models eight generic RV64 harts arranged in
+two clusters of four, along with the memory layout, PLIC, ACLINT
+and UART0.
+
+The machine can boot Linux with a suitably configured OpenSBI
+firmware and bring all eight CPUs online.
+
+The initial goal is to boot Linux, so the machine uses the
+generic RV64 CPU model. X60-specific ISA extensions and the
+remaining SoC peripherals are not yet implemented.
+
+Booting currently requires an external device tree tailored
+to the QEMU machine.
+
+Testing:
+- Built riscv64-softmmu with --enable-werror after each patch.
+- All six qtests passed.
+- Booted Linux 7.3.7 with OpenSBI and all eight CPUs online.
+- Verified interactive shell access over the serial console
+  by running uname -a.
+
+I plan to extend support for K1 peripherals, starting with
+SDHCI and eMMC. I am also willing to maintain the MusePi Pro
+machine in the long term.
+
+Thanks,
+Chunyao Li
+
+Chunyao Li (4):
+  docs/system/riscv: Document the SpacemiT MusePi Pro board
+  hw/riscv: Add the SpacemiT MusePi Pro machine
+  tests/qtest: Add tests for the SpacemiT K1 machine
+  tests/functional: Test Linux boot on MusePi Pro
+
+ MAINTAINERS                                  |  10 +
+ docs/system/riscv/spacemit-k1.rst            |  84 +++
+ docs/system/target-riscv.rst                 |   1 +
+ hw/riscv/Kconfig                             |  10 +
+ hw/riscv/meson.build                         |   1 +
+ hw/riscv/spacemit-k1.c                       | 643 +++++++++++++++++++
+ include/hw/riscv/spacemit-k1.h               |  52 ++
+ tests/functional/riscv64/meson.build         |   2 +
+ tests/functional/riscv64/test_spacemit_k1.py |  58 ++
+ tests/qtest/meson.build                      |   3 +
+ tests/qtest/spacemit-k1-test.c               | 462 +++++++++++++
+ 11 files changed, 1326 insertions(+)
+ create mode 100644 docs/system/riscv/spacemit-k1.rst
+ create mode 100644 hw/riscv/spacemit-k1.c
+ create mode 100644 include/hw/riscv/spacemit-k1.h
+ create mode 100644 tests/functional/riscv64/test_spacemit_k1.py
+ create mode 100644 tests/qtest/spacemit-k1-test.c
+
+
+base-commit: 6138b8cfc6ac981daf750add0df09f933259186b
+-- 
+2.34.1
+
 
