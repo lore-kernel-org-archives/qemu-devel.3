@@ -1,180 +1,55 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D067A606A333
-	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 14:06:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AA55606A32D
+	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 14:08:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=proofpoint20171006 header.b=Stxok0cw;
-	dkim=pass (2048-bit key, unprotected) header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=selector1 header.b=MAB+ZmKt
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kno96WQN
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeYaZ-00026o-6A; Fri, 18 Dec 2026 09:05:39 -0500
+	id 1xeYdF-0002jz-Ji; Fri, 18 Dec 2026 09:08:25 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mark.caveayland@nutanix.com>)
- id 1xeYaM-0001xW-By; Fri, 18 Dec 2026 09:05:27 -0500
-Received: from mx0b-002c1b01.pphosted.com ([148.163.155.12])
+ (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xeYdD-0002j2-I0
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 09:08:23 -0500
+Received: from tor.source.kernel.org ([172.105.4.254])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mark.caveayland@nutanix.com>)
- id 1xeYaK-00018x-9u; Fri, 18 Dec 2026 09:05:26 -0500
-Received: from pps.filterd (m0127843.ppops.net [127.0.0.1])
- by mx0b-002c1b01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BIBfZj63556011; Fri, 18 Dec 2026 06:05:05 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nutanix.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=
- proofpoint20171006; bh=zir0dA1eBpmrOp2+qWWxZzBSFR4iNBpSzaD2GcmeO
- Co=; b=Stxok0cw590NX/bCFUhNZ0Uo6QpbPWeN5nVe9YBAvixlCP7K9GBueiIlc
- Sqt8IyEwxYHEfc1S65yyObZnImO9YPqbJaGsoR3iVgGIlT2/Ey5CT8HEHnLKszdY
- Z130gKsqOZ2CW1RVdsnUobyXAtpRhi1EdUgAyVYFP0S9iUxJ/b1r+6UGQuVXg7fV
- fK522ijG2j2UCApz+yomYVieHhQYC4A8HyzzXOFTvI17mkKKs3u6CT+udRHeWUlq
- MlQBEsxZziVGoHuMH6YqsaaUMqWgPL8GynEo4AGeqMU9DHW6iWW3h7pqt/2NQ7sT
- uMZlmM3NJ9LVtC5NCt8sKqQPNMktw==
-Received: from ph7pr06cu001.outbound.protection.outlook.com
- (mail-westus3azon11020094.outbound.protection.outlook.com [52.101.201.94])
- by mx0b-002c1b01.pphosted.com (PPS) with ESMTPS id 4jmckqkgjy-1
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Fri, 18 Dec 2026 06:05:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=pGqevqlG4Gxkd47WXZ6X+tTh1ZzlI2PHFpnGo04KZ4v//qjxj9TqWUGMThOqmEyukCh5udp6FhRLnIdPBepb1yhjYoAxsI+zRt0sBbjOnKLCHy1RLg81BjsO5MiRcSMgaMW0hvZigt41R4oSB2uVOJppvJsA4wfab8Zn/qhOSCnKIJfjyj+UFcOES54IW55cWc8O2zHceSHfmWWtD2OTn2QSewkTgxlT/rQU34YqbjJWjpne1bVsokMcI1DRLN4vjlrHsZoiihkncKugW/OZnsPjMdCJ1q4cuviP3xu+PzoMfmoSHXP6LHj26+I12D2XKWO6at7RtnF2mzoBLVb6Ag==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=zir0dA1eBpmrOp2+qWWxZzBSFR4iNBpSzaD2GcmeOCo=;
- b=RpZ553qhU5kBXCFtJZNw9y9ZSjzLqZnMfQbRQYkX//40ldQXxyoBob/nyddaL46t7xzOemusZtXSWBuCS24jQ27M9j4zuW5wVN6O3HZ8oOanPTPkbA89X6ZEIqhp1TuBHk4VWgR5FuzVYfW4M211t0z0H6L15jlGyOIA2/zUP1zNVixo3fRYefp92VQKt8mfzWDH+uijQl70/k3j3E5OEBx7fKTDHqyfsg73+UqvSi68PZecBs8PMuwoFi1jS1O2Vj+JCKWK9Mn5WUAvrcMTyVRC8Akj7bbGzzfNH7yCd++BtmBFviApoUfelgzT7tvrB+PqLnFVkWE0f9y8AdM1Uw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nutanix.com; dmarc=pass action=none header.from=nutanix.com;
- dkim=pass header.d=nutanix.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nutanix.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=zir0dA1eBpmrOp2+qWWxZzBSFR4iNBpSzaD2GcmeOCo=;
- b=MAB+ZmKt1Ts8LoYaaROdRDwD+x0qym1MIueiflIj+REYiATbEG2GWLDq5Hv3i5YkXTISkeFZ99IFYVQbTGWb8daKJGEi/fUEf41AudNLour9RbVelgErYjvyN+LJ7fCuy4O5WogmplybUP8WqzCldcmozEOuTtOt9UuexZYC4mYvX5JdUYd5XEoawA9WJoATM7zSsD/b6ofvFC06mIHW5bkdhmBjSUQwnYt3tlmuJwOi/2nVNn1Ah/OBscuZ9eKARtQr6xzR9drLwk9PCuPwS4z0V1g8b37DaX3J2SJgGZvJ8CNuC73AlVw8n2Jl8uSMxAidH+CgZSKAV6uSj97IZQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nutanix.com;
-Received: from PH0PR02MB7159.namprd02.prod.outlook.com (2603:10b6:510:16::8)
- by LY0PR02MB362797.namprd02.prod.outlook.com (2603:10b6:404:210::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.18; Fri, 18 Dec
- 2026 14:05:03 +0000
-Received: from PH0PR02MB7159.namprd02.prod.outlook.com
- ([fe80::8e97:bc32:822c:b250]) by PH0PR02MB7159.namprd02.prod.outlook.com
- ([fe80::8e97:bc32:822c:b250%4]) with mapi id 15.21.0709.015; Fri, 18 Dec 2026
- 14:05:03 +0000
-Message-ID: <da40980e-480b-4c7c-8f02-c6fedaf63c91@nutanix.com>
-Date: Fri, 18 Dec 2026 14:04:58 +0000
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 22/27] hw/gpio/pca9552.c: rename PCA9552_LED_ prefix
- constants to PCA95XX_LED_
-To: Emmanuel Blot <emmanuel.blot@free.fr>
-Cc: armbru@redhat.com, clg@kaod.org, jamin_lin@aspeedtech.com,
- kane_chen@aspeedtech.com, milesg@linux.ibm.com, npiggin@gmail.com,
- adityag@linux.ibm.com, harshpb@linux.ibm.com, qemu-devel@nongnu.org,
- qemu-arm@nongnu.org, qemu-ppc@nongnu.org
-References: <20261208170322.2021845-1-mark.caveayland@nutanix.com>
- <20261208170322.2021845-23-mark.caveayland@nutanix.com>
- <reevu.1796840255.535552000.40792.26@free.fr>
-Content-Language: en-US
-From: Mark Cave-Ayland <mark.caveayland@nutanix.com>
-In-Reply-To: <reevu.1796840255.535552000.40792.26@free.fr>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: LO6P123CA0047.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:310::16) To PH0PR02MB7159.namprd02.prod.outlook.com
- (2603:10b6:510:16::8)
+ (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xeYdB-0007wF-Gy
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 09:08:23 -0500
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id E77F36129F;
+ Fri, 18 Dec 2026 14:08:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 115121F000DB;
+ Fri, 18 Dec 2026 14:08:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797602900;
+ bh=UNmH1poHxAE+An039aaM6zy4bvOTBd3yFTikQCGC/t8=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References;
+ b=Kno96WQN8tB5msxvRAD3WMCSldOA0AVu0/SPIErqFRR/0SboL6Y0lnc5nLKMmK4d3
+ PYpZtGzIGYcXAo3eyBIm4uoK59lpoPy1EpjsEzFlnkD8SZb3hU6sx1c/8fxSrfYVOy
+ uPfZP7dWtt7C3GtWwvaelFsM7wWLBWIk98yz1EblBAEHYrCwpr3D/LsGXfzHpsw4yM
+ qJ8SDOATOnLF7r/iY8SbcGa9/LqYhu2YAcx7sx4TARe9hD+JCJri5atUBtiGeQkQ5i
+ YNm3UVTDaDclZuW4eau51Px+a1S2GOOAc7Y8VLWVY+i1uTo1QWoizbwxxpv6n0Nlls
+ sIC0Q/uW2eJ8Q==
+From: Helge Deller <deller@kernel.org>
+To: qemu-devel@nongnu.org
+Cc: Richard Henderson <richard.henderson@linaro.org>,
+ Gerd Hoffmann <kraxel@redhat.com>, Mr Lalley <mr_lalley@yahoo.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Helge Deller <deller@gmx.de>,
+ BALATON Zoltan <balaton@eik.bme.hu>, Keith Monahan <keith@techtravels.org>
+Subject: [PULL v2 1/7] hw/hppa: Add machine property cpu-mhz for the interval
+ timer rate
+Date: Fri, 18 Dec 2026 15:08:09 +0100
+Message-ID: <20261218140815.17593-2-deller@kernel.org>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261218140815.17593-1-deller@kernel.org>
+References: <20261218140815.17593-1-deller@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH0PR02MB7159:EE_|LY0PR02MB362797:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3ccd60b7-5fb6-4f7a-34f3-08df5d0fe98e
-x-proofpoint-crosstenant: true
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|7416014|23010399003|366016|1800799024|4143699003|56012099006|6133799003|18002099003|22082099003|261022075727099003|261021121427099003|261102123227099003|261026121527099003|10067099003|41080700001;
-X-Microsoft-Antispam-Message-Info: OpC0xs6ki4uatI0vf6iCMH6RaZunSVuAnPg93jQII4TWEmORd5AoaBMuswIA/mzleqncITIlMZetWKiyEV5ijue9YKvWz1UOwP1AzkSAe1dz4Nhq+602NXPiYiteqV97/NA+yCGhDrXWagy13JXQxpbeyQhi4NR+PLXdbcwyh/HI/RV41/1HBiEM+Qh6pW+sRef9pWLTiALUbgbK7Vzr8IiBa0DW5o1JkTQhzRauc2LKXrQsYxC3Pw1Kll5ZVBmaM19kJ/W3zgyWVIA5PZZGWBNwPFbC980N5Z9xuSYlL6XITrGGDgmp5ldztqU3J1FGVpZbkd8KqCu/HgcdGzaRXwLZjMPz4vBMSZ41DPuntUSmCvTTLo0yKMpxC7VOTunVs4cnT6foXhFM4xcWA4ZpuCQBWeFeowA6Y0A4bHva5+Zdj2ht5W31fUkFG7bII/bVYI3U3tZ6Ejf1Al0e3s/Qy+UW2L7GdAV1YJF/mPE1fm6lpeWXXnXkWv0BE5D39gie40elnvhzurNRMLVQ/NaPZKFmrYLr0aIlEWup47awkh6hqZTkIht52LOli2DV8jHUd8AzustpauUrqva73My1DdAovyZ1qf8E+z7ZVlo7+kMdzjbeckxpHV0suamp4wsDk2HiuYRGVpfAfenWJjIKN64eKpKraVhf6DHPUpKsaRki6A+1sqH8aae+ajcbm2b0D72ROAKZqfCsHVM3VC/1Hi1hU9jJ/AEoerOMp50oi84=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:PH0PR02MB7159.namprd02.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(7416014)(23010399003)(366016)(1800799024)(4143699003)(56012099006)(6133799003)(18002099003)(22082099003)(261022075727099003)(261021121427099003)(261102123227099003)(261026121527099003)(10067099003)(41080700001);
- DIR:OUT; SFP:1102; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?eFU1d2xLRjN4U1M5aHJwMm95bStkSGNjcGxaaVB4VlN4cUtUUU9jL3pNZ1Vi?=
- =?utf-8?B?RXBvV3NnK0MrOFBaYTJlcGY1dUZzN1V6VEV5QUFpMEdWSkZodk16MlBQd3Vj?=
- =?utf-8?B?Z2JkS0FlNnB2cGlVOGMyVy9abnF3eElRMFNiZEZ3WXY0VmswZ0ZFNCszWGtC?=
- =?utf-8?B?TjNHVUZ5V3g0RHpWWHhzbzlvOWVhNmNkNWo3TExlY05XUDFEeE9LbzR3TXRH?=
- =?utf-8?B?ekIyVUdxa2U4Rms4elRvK3B2VzBTWUExQ3V0cCtHVUtxeTFOOHNjMFNadzdV?=
- =?utf-8?B?Z1dsU0FpV0E1MG16Y3JaMlVGaWtBWE5vL0U4TWNYeEZuZ1NSd2tIWVR1RjF2?=
- =?utf-8?B?cXNhRjA4MHdQOHlpaHNtWDgyZzdCbE9GWXdSRXc0RDVWdCtkNmU2YVdBTkxy?=
- =?utf-8?B?cW51MGEwNFQ5NU1RaVJKRmZsOFdjTzhtMjdlVEduMGRyZWgvVnJyNkdEeVVH?=
- =?utf-8?B?amZ5NzdGbWEvZ01IWTFIVHJiSG1lOXhIVjMyOUtISE4xMDB1MytIZ2ZVeTRn?=
- =?utf-8?B?bnFVem9IY2xCSjZ2bVRaU3RhU0VuZEFKa2hXc3FQamdMMUV2OG5aVEJGY0hl?=
- =?utf-8?B?M2NDb0xicjlORzVzMHRNUVJjRWlMMFlDSFVDNXRqWGFTcnFSN0poa1hNNS9m?=
- =?utf-8?B?UG5tbU1jN3JzSzhtaTdNYkttbkZoWUtrdkhkY1BHMG5qN05OSWE4SllrWmpy?=
- =?utf-8?B?ejRpMjJ5dURSMmcrQUxSVDg4d013K0ZHbUhEWldUUzduRnkyR0l6TStkdFBl?=
- =?utf-8?B?NUNrWlpjdjlLdWNUU2dLaXA2cmx3c1p1dnJkRmRaTW9GTVUrdCswR2JuODJC?=
- =?utf-8?B?REk1QXJ1Q1E3K2xoQzU1MGR2MUk5R2VLalZBTzFEVldqYTMyenBnd2V5RDQ5?=
- =?utf-8?B?Rm5YM3VIQlAwSXNVaTRvTXROMUJ6T0NRS2V6RXhmUzlIVUU0MEhpbWV3ZHA1?=
- =?utf-8?B?NDFCeVc4RGhxZVhRZG9EQ0FUSmUvbHZIUGdTWWprVWRYMjM5Z3ozeitJRHVy?=
- =?utf-8?B?UDJNMEppak1oVnpTbCt1czJrV2NkVnNqZ0Rvd24xbGU3bFJFenlMV00wL0dF?=
- =?utf-8?B?SmRSWHZCRzI2R2lENWwyVGdXb1B4TWJNZTZ4YnNNR1A3TStSWFo3SHgrRUkx?=
- =?utf-8?B?QzlBdDVHbWJ4Ym9tKzhldDNFU01kQUhhZ3FuWkVRczFlL2s4dlgwcVF3dDNC?=
- =?utf-8?B?WWhNdDNwYXR6aGtITlNBYVA0VmZyL3NwTmhHZjFrbTROekJiMVVTVDFvbjIy?=
- =?utf-8?B?bU1lVjI1K3Z1ZlBlQ2xtVlZnUXVZMGVqZ3JpYlJsTk1TeEl1WHc1ZGlHSjVh?=
- =?utf-8?B?RG9nd2poNk5CTnk1cWZUeDlQVTBCNHUva05WeUcvZkdtRmlmSlFvOEdBbWZa?=
- =?utf-8?B?WldhcFhpRXVUeDE1Y3k5MHIxdHNoVzVKWDFwSi80Uzl1bEx2ekxUTFo5REV1?=
- =?utf-8?B?OGxMNGJvWU00TC9VNjc1dWxxNXhFNXNMOWMxTGVIaElrcld0TjB5VVczcXJ0?=
- =?utf-8?B?VFJqVnhPK2c2QXBVUElhdm55OG9DbzVQRjR1WHRVUE9aektTelIzV1RuVGpS?=
- =?utf-8?B?V205eUJEQzBvTmxSbStDemNna2p4bGZoTFFHallCem1sZm5lOWZXT3BJQWQ5?=
- =?utf-8?B?WGpYSFJXN0t6WEFHSXhBU2RwMjUyaEc2TVM2SDQxYlArRFhrcHhsbEx3V2hY?=
- =?utf-8?B?WG5aYVdkT0ZRNFBDTFRJemJYQmt5OWc4K3dwY2ZiQURVYmlYQi9wMFphRkNk?=
- =?utf-8?B?SDVVc1JqYTdmZUNvcHNxYW1VVk9lbDlVNWZxcnA1U3c3RmxwcmorN1hKbDBi?=
- =?utf-8?B?V0pnWEUwdTkrQjJHTlVxcmdBeFREQWoxSmF6NmV1L2dFQlJkbWtTbG1rS2pC?=
- =?utf-8?B?YXdOY0FSTGxOYkpyN1FJaGU0aG80eHdIa1MxREViSjdpbWxhKzJtUU1RV0dK?=
- =?utf-8?B?aVdGYVlwc1l3QWtMVXNzRUhsVnZlV3pSNmlycm5mTVFLc2xBVWN2U1FMRzRm?=
- =?utf-8?B?bWptODBGZnd3UW5xU2ltWm84RkhndnRCdkJHV3d1OXlXdGk4U05yaHFQeWlp?=
- =?utf-8?B?RWF3RTRQNWdySjZjREZYV3p1SlNoakhCaXNheUVhZVZacmlzNjB6cmg1b3Rz?=
- =?utf-8?B?Z3hraVVKWXFJN0VRNXFhVXRRZjlMU0o2YlN2bFpYdk5yWXV4VkdKMWNvTkd6?=
- =?utf-8?B?RDNSVWVac05pZnNGaUVVbzNnZUFvbzV4emRmcnFFcFErbmgzVU42QStVOENR?=
- =?utf-8?B?dEFCbUdmT29FRUY4bG16cm9UdGtLaktiNUlxZGplTUtkRGlNR2FBaWk4NjE2?=
- =?utf-8?B?TXhJNW00UjFZY3VQNWZCRHJPbW1XM0RrWmo0LzBQQmxkYlZEcG5BSmRieG5Y?=
- =?utf-8?Q?bW82DQVB0/LFrjoE=3D?=
-X-Exchange-RoutingPolicyChecked: fvME5HyZ0NgshcY7gywV3BB61XwDd7/qXYOsoaoN4d/cby7OiuSa6MA2suLJSaq97okTS0Ug6STDqsYOo2QJr51uNrTO1k9+PyuxiORoQHg4k74YBms3Wpoy36DCntk6GuroQttbyFcRI5UDGjiXFRONm+xW+HQexhdu/Fxv0Mf+Dh6ASRBZsHhFu+Zvqc4Mi3TsF39cx9iO2m9pEaIMlI2HK6Az2z9xFvfRqxpeHNmRCj5uBcE1WDwd1dFy3ly8Npimq03pB1Iw8eeJirWNfOqMEbgo8rWRsXwf/6LyV5xw0+EgjtWkbk8EF3+2XP1BFMBDs+aoa5pqtLNrYmGtog==
-X-OriginatorOrg: nutanix.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3ccd60b7-5fb6-4f7a-34f3-08df5d0fe98e
-X-MS-Exchange-CrossTenant-AuthSource: PH0PR02MB7159.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 14:05:03.5746 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bb047546-786f-4de1-bd75-24e5b6f79043
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 0G3mBtyWY2GxJQA+Teg4USvn70J0Xrg2ZyMYb3lelGIea8QtzdsrXSBfOYf3Q7/P3poQ1h45XUiD0XBTi6ozWpeVzC5eTlPGPI9Atw7FWP4=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LY0PR02MB362797
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA1NSBTYWx0ZWRfXxxfh4XOBSFjb
- AolYIBrxEcJT6o+uVKxSYbP/Ot2JQ8rKwF5fW+fDtzi9nw6Tl/Jx/rC5IUDPJrNnqnF2bQoBUj3
- ZVvd3DZjAZiQQFsTC2fVEY7Suzzd0ek=
-X-Authority-Analysis: v=2.4 cv=Vvi2kO2n c=1 sm=1 tr=0 ts=6b253d91 cx=c_pps
- a=kY7+ARxjZaw2emjx7UhNUA==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
- a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
- a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=0kUYKlekyDsA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=VofLwUrZ8Iiv6rRUPXIb:22 a=dEe9Ve2bX-KnNSUMM2s9:22
- a=64Cc0HZtAAAA:8 a=aIrKe0_MAYkBpLcpefkA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: 6wBQ_exrVwuT3vefAA5BoC1iTstYELQJ
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA1NSBTYWx0ZWRfX4kAo7MKK+hZU
- ffxgFFggOGl5raLh4pUtxwFkqUCy3QTsQnz1gR441zIJlT+0qc8MMxlKtCaEwIldVNqjN3XVvhA
- O4K29NnGAF2VRBUxi6cuAMuDGGKqSRk4BRV+l+3i2arjqhpF2yQKdJlpyPRjfMFsTaGUuDBz2fh
- qHc6KBOdZDM96uG6u5JcAWMsCiO6HFc6WjGuWiixlMrf4AMKYVx/GOxfm1VC4dG+EkSFOo6H8QV
- HZ0XxIRslqnXcOBY3fPDjxii3TLiBPvwre+bvGr11Z4+jOHy1xDFUlHwmijxZNanRVSEbBaYoIc
- Yn7G/JG+4GOAlHEsJpatyeLueFQHXExSJvUOhen++ayp/kBg9ytTetA1Mqjo6u9nrgg5d3SdMlK
- FCx1MaehppoLTd2lzQ+0VmqM1iPUPVo7gq6yOoRS77cvW3aeXJkjv1z1CURjCuoByTS3ndPN4L8
- bEse8lXCQSYyzn5rKEg==
-X-Proofpoint-GUID: 6wBQ_exrVwuT3vefAA5BoC1iTstYELQJ
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Reason: safe
-Received-SPF: pass client-ip=148.163.155.12;
- envelope-from=mark.caveayland@nutanix.com; helo=mx0b-002c1b01.pphosted.com
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=172.105.4.254; envelope-from=deller@kernel.org;
+ helo=tor.source.kernel.org
 X-Spam_score_int: -36
 X-Spam_score: -3.7
 X-Spam_bar: ---
@@ -193,46 +68,232 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 09/12/2026 18:17, Emmanuel Blot wrote:
+From: Mr Lalley <mr_lalley@yahoo.com>
 
-> On Tue, 8 Dec 2026 17:00:19 +0000, Mark Cave-Ayland wrote:
->> This more accurately reflects that they can be used by other members of the
->> PCA95XX family.
->>
->> Signed-off-by: Mark Cave-Ayland <mark.caveayland@nutanix.com>
->> diff --git a/hw/gpio/pca9552.c b/hw/gpio/pca9552.c
->> index 378eff1a72..7a0de62734 100644
->> --- a/hw/gpio/pca9552.c
->> +++ b/hw/gpio/pca9552.c
->> @@ -64,10 +64,10 @@ struct PCA95xxClass {
->>    * Note:  The LED_ON and LED_OFF configuration values for the PCA955X
->>    *        chips are the reverse of the PCA953X family of chips.
->>    */
->> -#define PCA9552_LED_ON   0x0
->> -#define PCA9552_LED_OFF  0x1
->> -#define PCA9552_LED_PWM0 0x2
->> -#define PCA9552_LED_PWM1 0x3
->> +#define PCA95XX_LED_ON   0x0
->> +#define PCA95XX_LED_OFF  0x1
->> +#define PCA95XX_LED_PWM0 0x2
->> +#define PCA95XX_LED_PWM1 0x3
-> 
-> Aren't LED & PWM support PCA9552-specific features? Do we really want to
-> rename them as generic constants?
-I was working on the assumption that there are more LED driver devices 
-in this family, or is that not the case?
+The interval timer (CR16) of the emulated CPUs runs at a fixed 250 MHz,
+and the SeaBIOS-hppa firmware reports the same fixed rate to the OS
+(PDC_TOD calibration, PAGE0 mem_10msec, PAT cpu_speed).
 
+Add a machine property "cpu-mhz" (1..4000, default 250) which sets the
+rate of CR16 and of the interval timer comparator, and publish it to
+the firmware as the 4-byte fw_cfg file /etc/hppa/cpu-mhz, so that the
+firmware can report the matching rate.  Firmware which does not know
+the file keeps reporting 250 MHz, which is still right at the default.
 
-ATB,
+At the default of 250 MHz the timer computations give exactly the same
+values as before.
 
-Mark.
+Signed-off-by: Mr Lalley <mr_lalley@yahoo.com>
+AI-used-for: problem analysis, testing
+Signed-off-by: Helge Deller <deller@gmx.de>
+---
+ hw/hppa/machine.c        | 51 ++++++++++++++++++++++++++++++++++++++++
+ target/hppa/cpu.h        |  2 ++
+ target/hppa/op_helper.c  | 10 ++++----
+ target/hppa/sys_helper.c | 29 ++++++++++++++++-------
+ 4 files changed, 80 insertions(+), 12 deletions(-)
+
+diff --git a/hw/hppa/machine.c b/hw/hppa/machine.c
+index 99380045e2..f1817a1f1a 100644
+--- a/hw/hppa/machine.c
++++ b/hw/hppa/machine.c
+@@ -35,6 +35,7 @@
+ #include "hppa_hardware.h"
+ #include "qemu/units.h"
+ #include "qapi/error.h"
++#include "qapi/visitor.h"
+ #include "net/net.h"
+ #include "qemu/log.h"
+ 
+@@ -46,6 +47,7 @@ struct HppaMachineState {
+ 
+     DeviceState *lasi_dev;
+     uint64_t memsplit_addr;
++    uint32_t cpu_mhz;
+ };
+ 
+ #define MIN_SEABIOS_HPPA_VERSION 26 /* require at least this fw version */
+@@ -206,6 +208,7 @@ static FWCfgState *create_fw_cfg(MachineState *ms, PCIBus *pci_bus,
+ {
+     FWCfgState *fw_cfg;
+     uint64_t val;
++    uint32_t val32;
+     const char qemu_version[] = QEMU_VERSION;
+     MachineClass *mc = MACHINE_GET_CLASS(ms);
+     int btlb_entries = HPPA_BTLB_ENTRIES(&cpu[0]->env);
+@@ -237,6 +240,10 @@ static FWCfgState *create_fw_cfg(MachineState *ms, PCIBus *pci_bus,
+     fw_cfg_add_file(fw_cfg, "/etc/hppa/memsplit-addr",
+                     g_memdup2(&val, sizeof(val)), sizeof(val));
+ 
++    val32 = cpu_to_le32(hpm->cpu_mhz);
++    fw_cfg_add_file(fw_cfg, "/etc/hppa/cpu-mhz",
++                    g_memdup2(&val32, sizeof(val32)), sizeof(val32));
++
+     val = cpu_to_le64(soft_power_reg);
+     fw_cfg_add_file(fw_cfg, "/etc/hppa/power-button-addr",
+                     g_memdup2(&val, sizeof(val)), sizeof(val));
+@@ -302,6 +309,7 @@ static TranslateFn *machine_HP_common_init_cpus(MachineState *machine,
+         cpu[i] = HPPA_CPU(cpu_create(machine->cpu_type));
+         cpu[i]->env.cpu_hpa = initial_cpu_hpa + i * 0x1000;
+     }
++    hppa_set_interval_timer_mhz(HPPA_COMMON_MACHINE(machine)->cpu_mhz);
+ 
+     /* Initialize memory */
+     if (hppa_is_pa20(&cpu[0]->env)) {
+@@ -957,6 +965,40 @@ static void hppa_nmi(NMIState *ns)
+     }
+ }
+ 
++static void hppa_machine_get_cpu_mhz(Object *obj, Visitor *v,
++                                     const char *name, void *opaque,
++                                     Error **errp)
++{
++    HppaMachineState *hpm = HPPA_COMMON_MACHINE(obj);
++
++    visit_type_uint32(v, name, &hpm->cpu_mhz, errp);
++}
++
++static void hppa_machine_set_cpu_mhz(Object *obj, Visitor *v,
++                                     const char *name, void *opaque,
++                                     Error **errp)
++{
++    HppaMachineState *hpm = HPPA_COMMON_MACHINE(obj);
++    uint32_t value;
++
++    if (!visit_type_uint32(v, name, &value, errp)) {
++        return;
++    }
++    /* the firmware computes the rate in Hz with 32-bit arithmetic */
++    if (value < 1 || value > 4000) {
++        error_setg(errp, "cpu-mhz must be between 1 and 4000");
++        return;
++    }
++    hpm->cpu_mhz = value;
++}
++
++static void hppa_machine_common_instance_init(Object *obj)
++{
++    HppaMachineState *hpm = HPPA_COMMON_MACHINE(obj);
++
++    hpm->cpu_mhz = CPU_CLOCK_MHZ;
++}
++
+ static void hppa_machine_common_class_init(ObjectClass *oc, const void *data)
+ {
+     MachineClass *mc = MACHINE_CLASS(oc);
+@@ -971,6 +1013,14 @@ static void hppa_machine_common_class_init(ObjectClass *oc, const void *data)
+     mc->default_nic = "tulip";
+ 
+     nc->raise_nmi = hppa_nmi;
++
++    object_class_property_add(oc, "cpu-mhz", "uint32",
++                              &uint32_type_info,
++                              hppa_machine_get_cpu_mhz,
++                              hppa_machine_set_cpu_mhz, NULL, NULL);
++    object_class_property_set_description(oc, "cpu-mhz",
++        "Rate of the CPU interval timer (CR16) in MHz, reported to the "
++        "firmware (default 250)");
+ }
+ 
+ static void HP_B160L_machine_init_class_init(ObjectClass *oc, const void *data)
+@@ -1060,6 +1110,7 @@ static const TypeInfo hppa_machine_types[] = {
+         .name           = TYPE_HPPA_COMMON_MACHINE,
+         .parent         = TYPE_MACHINE,
+         .instance_size  = sizeof(HppaMachineState),
++        .instance_init  = hppa_machine_common_instance_init,
+         .class_init     = hppa_machine_common_class_init,
+         .abstract       = true,
+         .interfaces = (const InterfaceInfo[]) {
+diff --git a/target/hppa/cpu.h b/target/hppa/cpu.h
+index 842964074a..59f6f010f6 100644
+--- a/target/hppa/cpu.h
++++ b/target/hppa/cpu.h
+@@ -412,6 +412,8 @@ void hppa_cpu_do_transaction_failed(CPUState *cs, hwaddr physaddr,
+ extern const MemoryRegionOps hppa_io_eir_ops;
+ extern const VMStateDescription vmstate_hppa_cpu;
+ void hppa_cpu_alarm_timer(void *);
++void hppa_set_interval_timer_mhz(uint32_t mhz);
++uint64_t hppa_read_interval_timer(void);
+ #endif
+ G_NORETURN void hppa_dynamic_excp(CPUHPPAState *env, int excp, uintptr_t ra);
+ 
+diff --git a/target/hppa/op_helper.c b/target/hppa/op_helper.c
+index ec7f2a48e4..500ee327b3 100644
+--- a/target/hppa/op_helper.c
++++ b/target/hppa/op_helper.c
+@@ -354,10 +354,12 @@ target_ulong HELPER(read_interval_timer)(void)
+        Just pass through the host cpu clock ticks.  */
+     return cpu_get_host_ticks();
+ #else
+-    /* In system mode we have access to a decent high-resolution clock.
+-       In order to make OS-level time accounting work with the cr16,
+-       present it with a well-timed clock fixed at 250MHz.  */
+-    return qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) >> 2;
++    /*
++     * In system mode we have access to a decent high-resolution clock.
++     * In order to make OS-level time accounting work with the cr16,
++     * present it with a well-timed clock, by default at 250MHz.
++     */
++    return hppa_read_interval_timer();
+ #endif
+ }
+ 
+diff --git a/target/hppa/sys_helper.c b/target/hppa/sys_helper.c
+index 4a8bbf3259..727e867362 100644
+--- a/target/hppa/sys_helper.c
++++ b/target/hppa/sys_helper.c
+@@ -26,22 +26,35 @@
+ #include "system/system.h"
+ #include "chardev/char-fe.h"
+ 
++/* Rate of the interval timer (CR16) in MHz, may be changed by the board. */
++static uint32_t interval_timer_mhz = 250;
++
++void hppa_set_interval_timer_mhz(uint32_t mhz)
++{
++    assert(mhz > 0);
++    interval_timer_mhz = mhz;
++}
++
++uint64_t hppa_read_interval_timer(void)
++{
++    return muldiv64(qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL),
++                    interval_timer_mhz, 1000);
++}
++
+ void HELPER(write_interval_timer)(CPUHPPAState *env, target_ulong val)
+ {
+     HPPACPU *cpu = env_archcpu(env);
+     uint64_t current = qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL);
++    uint64_t ticks = muldiv64(current, interval_timer_mhz, 1000);
+     uint64_t timeout;
+ 
+-    /*
+-     * Even in 64-bit mode, the comparator is always 32-bit.  But the
+-     * value we expose to the guest is 1/4 of the speed of the clock,
+-     * so moosh in 34 bits.
+-     */
+-    timeout = deposit64(current, 0, 34, (uint64_t)val << 2);
++    /* Even in 64-bit mode, the comparator is always 32-bit.  */
++    ticks = deposit64(ticks, 0, 32, val);
++    timeout = muldiv64(ticks, 1000, interval_timer_mhz);
+ 
+-    /* If the mooshing puts the clock in the past, advance to next round.  */
++    /* If this puts the timer in the past, advance to next round.  */
+     if (timeout < current + 1000) {
+-        timeout += 1ULL << 34;
++        timeout = muldiv64(ticks + (1ULL << 32), 1000, interval_timer_mhz);
+     }
+ 
+     cpu->env.cr[CR_IT] = timeout;
+-- 
+2.54.0
 
 
