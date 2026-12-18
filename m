@@ -1,68 +1,70 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FA64606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E02D2606A333
 	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 08:17:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=hgR7n4wz
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=wIwI24Iy
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeT8K-0005gz-Pn; Fri, 18 Dec 2026 03:16:08 -0500
+	id 1xeT8K-0005gx-9L; Fri, 18 Dec 2026 03:16:08 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <2799485837@qq.com>)
- id 1xeT8D-0005ez-9q; Fri, 18 Dec 2026 03:16:05 -0500
-Received: from out203-205-221-221.mail.qq.com ([203.205.221.221])
+ id 1xeT8D-0005ey-9Y; Fri, 18 Dec 2026 03:16:05 -0500
+Received: from out203-205-221-245.mail.qq.com ([203.205.221.245])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <2799485837@qq.com>)
- id 1xeT89-00012p-Fs; Fri, 18 Dec 2026 03:16:00 -0500
+ id 1xeT87-0000Q5-Ka; Fri, 18 Dec 2026 03:16:00 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
- t=1797581750; bh=LsATXxMGs1jicGYV1rWQRg5FQTFFR6p46p+X7zsEPTI=;
+ t=1797581746; bh=0d095cqEZK9uriQmYP/2uuj2Y5cH08FoUtRGUMmLMvM=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=hgR7n4wzUU7rWC7NQvk8R+rc6s4uReHgTcJgRLDoqsF75CQywBci5xUe2aXZomhT5
- fK2AIdx0pNMdNSYUwtPVLHa1iJMVrMB16PEAqUQ8Q2l3GUWcnmwzQg7n3WnaDC1tuh
- epj5qJ/low27zf2NHrmAgs40fCjysUfxgFbPhJN8=
+ b=wIwI24IyJZHlDH46ja4OaOuEvc3siYGyy4E8bkXsR+698eUpG22Ly26xjB6Jtnr3h
+ rHrNf1r9ndcDMatOfWXtF32FWMUn0EFFLla/gDzJKEcOh/ADVFaqKB7IvnXa+GYMg7
+ bQoDqNmzR7fAg28GP+z3vR+yHb3rBGKu/Pvpjjjg=
 Received: from localhost.localdomain ([223.11.53.139])
  by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
  id 3E2B6A8C; Fri, 18 Dec 2026 16:15:34 +0800
-X-QQ-mid: xmsmtpt1797581748tcn4qdqxs
-Message-ID: <tencent_1874099060603AF81A9DB84D8651DB06520A@qq.com>
-X-QQ-XMAILINFO: OVFdYp27KdlJGSvH56hON2TFNAcpDxpLjq9Zw4CQYZ8IVLPHEMjrgVqH7v4pvU
- MqtpKgkgmFRVqfYUIVoHy1NvaQB/MFs/zebi3ex627y3AAv54k0igioXzuesw3Hsi7JamT55kO51
- iY+K1AovekJH/pXNU6iYc/g6ltlfXfthnqFvOpl+TenG/5Rp6qiEWuXo58Qfr1sfNBvb1jVap6FO
- Gz0kb/UC0ZcQSf3vOCIbGRqAhd8VtH1EPCoDKKXvqgiABddaD5bweGbtols8uDOl5+Zsf7u/mM+7
- YfekR7hALxrJUWOEly6U2lkQVlRXu5ymj6MhSPlAwtT5tY6AGW+mwC8OvyuAeCOzuiU9HwEYzZ32
- IqXU1wJ1GHgir5fS9xJ3NpxFvVVKonAUVThsllK/nH1gHKiQ3fioeiceMECpRYsqivRm0W4C+NvY
- RN95WurqDghvsKPP7KCn+TnePpvvXTESuVKznE9dPfy5tUEh33pYD5yvV/hTSC0XAqWbqGQEFpWT
- VnRJGOMhR53Aec8ja1IDMtOGsYslmM+17R51E6BvbmpZsXPCBlYK8is7spsAOShaomVDvvBF8G4O
- HZoqxOUpkITBpKvopkAtZa8YgaW/VWbmpEYVExFGz6ee45fRFyO+Rni6yxJmScZrB3e/Nj1N0pvO
- vy8YbJFTg62lzprxK0oNZjJIKj1pJVHSwQetSlTIPqwwr4z8UWjmjKpg+6Z1il0WywBDhD39qqb3
- 4tfHiCdViyPZUthrjBuerz4R277KKvwlTramd1ObWMvBwDob7U19F/m3vdd1uqimCNq/DC7EBG0Q
- zNZ2lOV1K9qJIeqNcyKEJoQW6hqQQDxXGPlzHIIEHxWBfwaut4mQjsBFx8L6xDnplJ9NnqhUmegt
- DL/yQT9rCF2qWb7PTQNZZv2cFAhVcMOjAcFNHHN45BUsEx1u8dDV42Lfw84MT9CwBEgdwxyYvdLO
- dBjbasWsHAoLiwMsPe9U+G9YG3ET564iQG29l3E7KFHh1Xx+P8vz021szRiXF541aKmeg0Gstl0J
- IBbzYPz/NUjjb3qNyCYL5Sxj12CMpxlu1BdJtkKfwa77l3KX4Snu1LnxmaoJGv5v/qrRobxYzWe3
- iFByn7/snChW15hRGLVp5Si1bxuSZgFyP42yJdMcsZ4vomoHLysO41JojJRw==
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+X-QQ-mid: xmsmtpt1797581734tf0jldid8
+Message-ID: <tencent_7C984DBE7927FC93D3D4AC81645D77242908@qq.com>
+X-QQ-XMAILINFO: MR/iVh5QLeiejEubTVCqHQRDoDAIIn94DtxvD/FzAmmwTpCm8OJREGH8w32PGJ
+ oKcsN/ZgbvzV1C6uX2xM8fslgcH0QzkRuHXdbfBHtgqiA6zA26T0y+bHsr8kZag/SPOsdzqMyjPf
+ a2QiO5yr/0IXfLEZDx96d+WXWVPd5e/VlZNKIxx9RZFby/vU8/4edYRkWr8SA5wNTbi0wvtyaYB5
+ CwaEE9a1d6QGaEwfi5aNz6wnsXYSH5zDmtjwUTHf5acToAgHOIuJJ5AiXbEkVenvFWIBHSRH81iY
+ qIqORV/PlKdzNBY6wymRIKsThQk0MEGBry+HlbLBueTuBFOT6lAA1RXjSolOIqspwZZGin03e3vL
+ 4CGyhNCycjIbHEaFNxU4G9lH8wvkt5tSqMFSDPMH+LC9wMGubwxKQeZsY1EHi3LqOKmpUT0I1ybU
+ WCDOezzwDKVXDBx3nVwzy6AaAcH8PCGXwPg/rK8bYF19CarIRMeqd1NIAMkXDGSCriMGtyw3stAq
+ iypMp2fySRjRks2CRzWCZK3SyHOGoy1IijGWTDZ2raxFqgSiPs/Qaiao+Lqid6XiDmE8W2n+hpvc
+ hXCZlka5YG0ve9i5AQOy8xe408tfiODNTX5mIC3eAf8DE3lPLpr6QaoQbJjgVMR7vFrFcQVHymsm
+ SpRzHTQWv1p/+XkM+sWLlpFUecYghVIYiYtdGUXuXjg94RLuJXf5DUhwtGj0NvCVEdcd5PVZT/P9
+ 6sLVJJA8bQJDI6sb3uY/nPyTQPKP1VQc6NGaUwCMXWYN+h+3GqQn7y+BM8chQripbFKgcdcSzgp1
+ SazDDKLiL81Y12DNEK7BRQVG0FeSwHAue48c8gEK8+OkJPGGB9gcTH/jL7FiyQlpSJCS8uR6pHbr
+ zFJkaAG/S7bXuTtMCfyOoUVLCquk84Lj0szGASeaORi961jBHbn/iC5LDnPn1d/vwcTOwO7a/2MB
+ rmW7N2oHvWD5CQTUY/loidbG25E+9gzn4Z5kOIvE9y60rjYGpw1eAI83T5qmPbe8Ldwvz6Ue1f20
+ 63nDoDs54zTVWL8PEyGNeu9j87t9cDr8Mx4HCxjPalWvB35xEZekRAB96+B5GrvHO5VC9PIPOzMv
+ WbXApdc8CWNhkiRSYJZJrGmAXQUw==
+X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
 From: Chunyao Li <2799485837@qq.com>
 To: qemu-devel@nongnu.org
 Cc: qemu-riscv@nongnu.org, palmer@dabbelt.com, alistair.francis@wdc.com,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
  Weiwei Li <liwei1518@gmail.com>,
  Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
  LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
  Chao Liu <chao.liu@processmission.com>
-Subject: [PATCH RESEND 4/4] tests/functional: Test Linux boot on MusePi Pro
-Date: Fri, 18 Dec 2026 16:15:30 +0800
-X-OQ-MSGID: <20261218081530.3052570-4-2799485837@qq.com>
+Subject: [PATCH RESEND 1/4] docs/system/riscv: Document the SpacemiT MusePi
+ Pro board
+Date: Fri, 18 Dec 2026 16:15:27 +0800
+X-OQ-MSGID: <20261218081530.3052570-1-2799485837@qq.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <tencent_B775D716C91AE6BE2FF489F12412F57D2006@qq.com>
 References: <tencent_B775D716C91AE6BE2FF489F12412F57D2006@qq.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=203.205.221.221; envelope-from=2799485837@qq.com;
- helo=out203-205-221-221.mail.qq.com
+Received-SPF: pass client-ip=203.205.221.245; envelope-from=2799485837@qq.com;
+ helo=out203-205-221-245.mail.qq.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -90,103 +92,121 @@ X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Boot Linux 7.3.7 using OpenSBI, an external device tree and
-an initramfs. Verify that all eight CPUs come online and that
-uname -a can be executed from the serial console shell.
+Describe the supported hardware, memory layout and limitations
+of the MusePi Pro machine. Explain how to boot Linux using
+OpenSBI and an external device tree.
 
 Co-developed-by: Yapeng Wang <snowmantin@foxmail.com>
 Signed-off-by: Yapeng Wang <snowmantin@foxmail.com>
 Signed-off-by: Chunyao Li <2799485837@qq.com>
 ---
- tests/functional/riscv64/meson.build         |  2 +
- tests/functional/riscv64/test_spacemit_k1.py | 58 ++++++++++++++++++++
- 2 files changed, 60 insertions(+)
- create mode 100644 tests/functional/riscv64/test_spacemit_k1.py
+ docs/system/riscv/spacemit-k1.rst | 84 +++++++++++++++++++++++++++++++
+ docs/system/target-riscv.rst      |  1 +
+ 2 files changed, 85 insertions(+)
+ create mode 100644 docs/system/riscv/spacemit-k1.rst
 
-diff --git a/tests/functional/riscv64/meson.build b/tests/functional/riscv64/meson.build
-index 211ea9a..f62c225 100644
---- a/tests/functional/riscv64/meson.build
-+++ b/tests/functional/riscv64/meson.build
-@@ -4,6 +4,7 @@ test_riscv64_timeouts = {
-   'boston' : 120,
-   'k230' : 120,
-   'server_ref' : 120,
-+  'spacemit_k1' : 180,
-   'tuxrun' : 120,
- }
- 
-@@ -18,6 +19,7 @@ tests_riscv64_system_thorough = [
-   'k230',
-   'server_ref',
-   'sifive_u',
-+  'spacemit_k1',
-   'tt_atlantis',
-   'tuxrun',
-   'milkv_duo',
-diff --git a/tests/functional/riscv64/test_spacemit_k1.py b/tests/functional/riscv64/test_spacemit_k1.py
+diff --git a/docs/system/riscv/spacemit-k1.rst b/docs/system/riscv/spacemit-k1.rst
 new file mode 100644
-index 0000000..02f7bc7
+index 0000000..59ce9a6
 --- /dev/null
-+++ b/tests/functional/riscv64/test_spacemit_k1.py
-@@ -0,0 +1,58 @@
-+#!/usr/bin/env python3
-+#
-+# Functional test for the SpacemiT K1 MusePi Pro machine
-+#
-+# SPDX-License-Identifier: GPL-2.0-or-later
++++ b/docs/system/riscv/spacemit-k1.rst
+@@ -0,0 +1,84 @@
++.. SPDX-License-Identifier: GPL-2.0-or-later
 +
-+"""Boot pinned SpacemiT QEMU firmware and Linux assets from a GitHub release."""
++SpacemiT MusePi Pro board (``musepi-pro``)
++==========================================
 +
-+from shutil import which
++The ``musepi-pro`` machine models the Linux-visible subset of the SpacemiT K1
++SoC used on the MusePi Pro board.  It provides eight generic RV64 harts in two
++clusters of four.  It does not model the X60-specific ISA extensions or the
++board's complete peripheral set.
 +
-+from qemu_test import Asset, QemuSystemTest
-+from qemu_test import exec_command_and_wait_for_pattern
-+from qemu_test import wait_for_console_pattern
++Supported devices
++-----------------
 +
++The current model provides:
 +
-+class SpacemitK1Test(QemuSystemTest):
-+    """Test the QEMU-configured vendor firmware and Linux boot path."""
++* Eight generic RV64 harts in a fixed 1-socket, 2-cluster, 4-core topology;
++* 8 GiB of RAM by default, or 16 GiB with ``-m 16G``; the first 2 GiB starts
++  at ``0x0`` and the remaining RAM starts at ``0x100000000``;
++* 256 KiB of on-chip SRAM at ``0xc0800000`` for the reset vector;
++* A SiFive-compatible PLIC at ``0xe0000000`` with 159 interrupt sources;
++* An ACLINT software interrupt and machine timer block at ``0xe4000000`` with
++  a 24 MHz timebase; and
++* The 32-bit-access 8250-compatible UART0 at ``0xd4017000`` on interrupt 42.
 +
-+    ASSET_IMAGES = Asset(
-+        'https://github.com/processmission/qemu-machine-images/releases/'
-+        'download/v1.3.0/riscv64-musepi-pro-v1.3.0.tar.zst',
-+        '08e0aa5b3837370b328dfa44e32f4ad7f34eba9a5c18d311896de8c8f57a6348')
++The model expects a QEMU-specific MusePi Pro device tree describing the
++modeled devices.  QEMU validates the CPU, PLIC, CLINT and UART descriptions,
++updates the CPU ISA properties to match its CPU model, and sets the memory
++node to match the selected RAM size.  UART0 is described as ``ns16550a``
++with a 1.8432 MHz clock, matching the QEMU UART baud base.
 +
-+    def test_linux_boot(self):
-+        if which('zstd') is None:
-+            self.skipTest('zstd not found in $PATH')
-+        archive = self.uncompress(self.ASSET_IMAGES)
-+        self.archive_extract(archive, format='tar')
-+        self.set_machine('musepi-pro')
-+        self.vm.add_args('-m', '8G',
-+                         '-bios', self.scratch_file('images/fw_dynamic.bin'),
-+                         '-kernel', self.scratch_file('images/Image'),
-+                         '-initrd', self.scratch_file('images/rootfs.cpio'),
-+                         '-dtb',
-+                         self.scratch_file('images/k1-musepi-pro-qemu.dtb'),
-+                         '-append',
-+                         'console=ttyS0,115200 '
-+                         'earlycon=uart8250,mmio32,0xd4017000,115200 '
-+                         'rdinit=/init',
-+                         '-no-reboot')
-+        self.vm.set_console()
-+        self.vm.launch()
++Boot options
++------------
 +
-+        panic = 'Kernel panic - not syncing'
-+        for pattern in ('OpenSBI v1.3',
-+                        'Machine model: SpacemiT MusePi Pro',
-+                        'SBI implementation ID=0x1',
-+                        'smp: Brought up 1 node, 8 CPUs',
-+                        'K1 MusePi Pro Linux interactive shell',
-+                        '~ #'):
-+            wait_for_console_pattern(self, pattern, panic)
++Firmware and Linux boot require an external QEMU-specific MusePi Pro DTB.
++The DTB must describe the eight K1 harts and the PLIC, CLINT, and UART0 at the
++addresses listed above.  The default RAM size and eight-hart topology should
++be used; the only supported RAM override is ``-m 16G``.
 +
-+        exec_command_and_wait_for_pattern(self, 'uname -a',
-+                                         'Linux (none) 7.3.7', panic)
++.. code-block:: bash
 +
++   $ qemu-system-riscv64 \
++       -machine musepi-pro \
++       -bios /path/to/opensbi-fw.bin \
++       -kernel /path/to/Image \
++       -initrd /path/to/initramfs.cpio \
++       -dtb /path/to/k1-musepi-pro-qemu.dtb \
++       -append "console=ttyS0,115200 earlycon=uart8250,mmio32,0xd4017000,115200" \
++       -nographic
 +
-+if __name__ == '__main__':
-+    QemuSystemTest.main()
++When using OpenSBI ``fw_dynamic.bin``, provide a next-stage image with
++``-kernel``.  Without one, the next-stage entry address is zero, inside the
++M-mode firmware region, and OpenSBI rejects the handoff.
++
++The model starts firmware at the low RAM bank and places the reset vector in
++SRAM.  The current `OpenSBI generic defconfig
++<https://github.com/riscv-software-src/opensbi/blob/master/platform/generic/configs/defconfig>`_
++enables both the K1 and K3 platform overrides.  The K1 override matches the
++DTB's ``spacemit,k1`` compatible and accesses K1-specific CSRs, CCI registers,
++and cluster boot-vector registers.  The `SpacemiT HSM driver
++<https://github.com/riscv-software-src/opensbi/blob/master/lib/utils/hsm/fdt_hsm_spacemit.c>`_
++also accesses private CPU wake and idle registers.  This machine does not
++implement those interfaces.
++
++For this QEMU model, build generic OpenSBI with
++``PLATFORM_SPACEMIT_K1``, ``PLATFORM_SPACEMIT_K3``, and
++``FDT_HSM_SPACEMIT`` disabled.  This leaves OpenSBI's generic hart-start path
++to use IPIs for harts already running in firmware.  This path has booted
++Linux 7.3.7 with eight harts and a serial console on ``musepi-pro``.
++
++An alternative tested firmware is built from the SpacemiT OpenSBI K1 branch
++at commit ``fe3b1fbb9a216d23a70988ee516ee60771417a7e`` using a generic
++configuration.  That source also needs QEMU-specific guards around private
++CSR and cache operations in common code; disabling the platform options
++alone is insufficient.  The guarded firmware is intended for this QEMU
++model and has booted Linux with eight harts and an interactive serial shell.
++
++Limitations
++-----------
++
++This is an early model intended for platform and firmware development.  It
++does not model the K1 boot ROM, DDR training, private CPU extensions, cluster
++wake-up registers, K1 clock and reset controllers, or peripherals beyond
++PLIC, CLINT/ACLINT, UART0, RAM, and SRAM.  The generic OpenSBI configuration
++described above is required for this boot path.
+diff --git a/docs/system/target-riscv.rst b/docs/system/target-riscv.rst
+index cc0ef4b..4bd4e66 100644
+--- a/docs/system/target-riscv.rst
++++ b/docs/system/target-riscv.rst
+@@ -74,6 +74,7 @@ undocumented; you can get a complete list by running
+    riscv/riscv-server-ref
+    riscv/shakti-c
+    riscv/sifive_u
++   riscv/spacemit-k1
+    riscv/tt_atlantis
+    riscv/virt
+    riscv/xiangshan-kunminghu
 -- 
 2.34.1
 
