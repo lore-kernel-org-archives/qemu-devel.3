@@ -1,151 +1,113 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C769606A688
-	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 08:05:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABBE1606A688
+	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 08:06:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=MOIrDhSk;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hOaNmZ0H
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U+euEPtW
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeSxp-0003MB-1H; Fri, 18 Dec 2026 03:05:18 -0500
+	id 1xeSyi-0003cz-KY; Fri, 18 Dec 2026 03:06:13 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xeSxl-0003JB-Hx
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 03:05:13 -0500
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xeSxi-0001Qf-CG
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 03:05:13 -0500
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BI7QBb31837295
- for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 08:05:08 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- ZFDL5cfb6n/9rABgLk0Q0TwmMmofpCvpRFKV8VP+idk=; b=MOIrDhSkftPmWUXk
- YaRXZmgclbXvL8b0Y3ErC06pOJG/DmaocCuospUrcPtidwzA3OnCI0d/khJNc5b/
- Q9Fo60kdKD8l5qX7ngx5ET6CaBqrAFlQSbokGKAveMGQki7wA1zQDhU0T6Q0qtcC
- DzFytDVpi6e6jU+qgnPH01lYEdfAupJ4A3BEPIS0ZBiZE2rbsFa+Xt3boAA18VPA
- YK/5njo0PNiNXUjUmDYjF984Wg1GjfHcstVxK9qSsdhEo2hN6hnkQSlQ0bD1ywoH
- 3DrXUfH1OM3cTkng0TnZKLxfStd+pddsqNkrTArz3/u7xnmMf1osfbb1bKi9FN46
- ZvcHuA==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
- [209.85.222.198])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmt4a1j9c-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 08:05:08 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id
- af79cd13be357-94e09c4d687so302604385a.0
- for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 00:05:08 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xeSye-0003ci-Hx
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 03:06:08 -0500
+Received: from mail-ed1-x52f.google.com ([2a00:1450:4864:20::52f])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xeSyc-0004YX-Pz
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 03:06:08 -0500
+Received: by mail-ed1-x52f.google.com with SMTP id
+ 4fb4d7f45d1cf-6b8a2518f7cso1688942a12.2
+ for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 00:06:06 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797581164; cv=none;
+ d=google.com; s=arc-20260327;
+ b=EdAa3LL3n7r3yCKYkPbutU+Er4Cy6hKS6He4FE88Jta+8NmqRhlGIG4PLAe7eYUAz2
+ WooqsX8/qMGCTMKRL/rvw0zwkdkyPK/IjnE5hnARFmJRlp1wjPXUqGwQtJjkEoHwJ/Gj
+ 4oA6RAvVnLJKAbySsrGN1hfNcyX1PRFEw0FgxJeUVBefSrR0XxNkKxGxYh356fpJcoC6
+ k03kCBPHo0HsoYLpsomYEP/UtwUxAd4lY/j0bvvf6HZmbPYtH6wAY2OX43R8+HUnTr/J
+ woh2wHkpk12X4mxI42fFcZBNZuEdtVsH1VUkDnYBCRplARoxnwSzJ6RS88KFKrQ1sexN
+ /4Hg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=JFYDMs99Uru0SQBMH20NM/UYB5XdmV7ZrxpdY23U5xM=;
+ fh=QD88kLpZJDU3z0XK3/UHQyCePiRnjXQYMg9CTzldYXI=;
+ b=plqr9PxzfzlMYWK3O4Br3ErMQRh0i8uwtt+1NCq6x/zp6LYw3mbFnxyv+7AlGA+wBq
+ EBz4QgKRvm+qiz0Z4yEt27EJ1G6cTFO0mxMbHuQzJNU6tsEjuPrJnNSRxjP0Dx/Jf0I8
+ bIzbyy5M670168mD80+fqyFQomaYfKFgHtbjeZjMOfdRpQPligYC61w7DSoYB/Du8Nin
+ zhUCgLLVM+bQkIm8dYtPt3X1i9vB1GxBDPiZqPhmViJQM0nMg+J26/KVE6zivS030UUr
+ bgKG50UYnwG23Y5wwlYpNVjADggp9DGiBA6oKLkKdAIkJuudV33PRHrQ1ri3jnn+vEUg
+ Df2g==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797581107; x=1798185907; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:from:references
- :cc:to:content-language:subject:user-agent:mime-version:date
- :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=ZFDL5cfb6n/9rABgLk0Q0TwmMmofpCvpRFKV8VP+idk=;
- b=hOaNmZ0HI6808pHuw96SqEcwItI9+gdC1d+jaYKUt2syZZWSmwGCdV0mTASxuYzH5R
- URZgHVYVtu3WGN4qXkt1xy0Mk8jB2Lj4twnV6ctNp/VZV4JnoNCnasDE5pXwW4hxUwgl
- fDTE3Yzz4QJmlRGs4/0afTlbge5xwMtpxa1qPI8az8+HiWV1W3wjkS3fEOSG3g24TtCt
- VQMxOjHUmZ/P4A8cs5TXLLA/om5lGoWImP2NSKCupcxPtoK5ndbMQgj5erUZEHB39hp9
- uCO7sMnCaFiipZWpQ/nMRNfdM2V9sLpybvdPL3rfRDc/sf+4cIGXafQom9T+mi/fv5lm
- +iQg==
+ d=gmail.com; s=20260707; t=1797581164; x=1798185964; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=JFYDMs99Uru0SQBMH20NM/UYB5XdmV7ZrxpdY23U5xM=;
+ b=U+euEPtW3pgjI3UNzcYagsTl8654BrOBnRrgIAxe1ztZuXWjcF6EduV2cJp/WZuhi3
+ rfYTCXj70iPp9P2MT9A/GpF5o0GpSWaWkVzEbSnZSVZnKB1Nuo9bTgJYOgn8ETWvGuTb
+ fyQZJQ0zE2IaBrAbK/ECw7v1DuccBV7MOkhydbMaFkJ5QDAjhjTuPT/0Cpy6YuE3W70D
+ FUJKVF1949vu6Ur7UTPwcDU5W0p6wE9F8LQI0SBdmWje/SsyrmdkEivVpTs4V9p05WO4
+ HIUs5KDE6wShmPMdO5e5Jc3A+vx8gZjhr7wRzy6TtDrWV/xFLwvaN4xfRWDOFDxGYsHD
+ VS3g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797581107; x=1798185907;
- h=content-transfer-encoding:content-type:in-reply-to:from:references
- :cc:to:content-language:subject:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=ZFDL5cfb6n/9rABgLk0Q0TwmMmofpCvpRFKV8VP+idk=;
- b=1jaf6kvdU28W+h56MuT+szMIiYTzyBunmmmzo3NQlN3wFHNt87Jnn4oOL1jhaUbl3M
- cM98hx22xqOaBGwnhCj7+MLQV6X+Uqt2I0/ZMivyFkzC8NHslGBwTKucRItOSMz3hIEw
- sTVztlVN5gyKAZtNxMfg0Pwk3b07ZrMHpnNBmwOgnJFQtTK8Mry0ggVNexjZz016PD3U
- w0duih8yOqJwAHN5f/jcbvlOGTH5NAZY02sLXca/PTTbOc/lCaA7fIeaVNe+2fQV78hY
- 2JOwzrZbY+sFyWNE0GUJl4Sd2czZQci7ImpiaPYWyNqQt2imu9QJUIy4JH6P9E4XXa88
- wmXQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErFBeX9opoxVqD88zSQEqsBj066/GP5x36jHvkhH5gpcqeEmuj3O4GauGlQwoZdkEHsDvOUf9ThAYNuD@nongnu.org
-X-Gm-Message-State: AB4q+uG0QhPWDTdFz3lqBQ19dfHnsrdaYAobxvkrgZOml3clIYgiI7vK
- 83EOo/2k+k3UxT0ccJvVwHIU8l6MmFnn6KThvfyeEgyu/kbor3TdCr3L6ry24/6BJU0zoA8ttEH
- 7lsfFXungmiM1tx235RKCnBCxkcs36fs68TsIoEQ4AoXlo2CwSN/h8qZdng==
-X-Gm-Gg: AZFdTZdDVVTNlS3r7FIlLhJOPmeFa71CmFBSvHLpGNca1JoXUNwNwofQGayySDFoGw8
- V5i4/hETH40zjL7IXIo0qUDzdWfnyaREtMX/d7jbFq1JZ/R31+Cj3B7ZHaSFvExWBSas7xbRiS4
- YBjIUrx0CIMSepmaLISAZqO1NqHogMVUcrMN3t7ZeOXQC7hlkWn5G+umnAsagvWw34Bg6PUUgIp
- HVdO3SDxVKHQsyrG94u+1qPwT52zMXhKCKjUrpMCJmaIpVqpDrgqalm1kdqytXs+iPw/snO6cKM
- AUfWe0OMGNrGnLgVqtdoPbh2ztcUnrX0um+bc5FAsR2Ve2+Xi4Y3FKraoboImzuolQ5wduKrD8R
- FJPWaaERm7PAOAttPEPu6/X917vvYmAaYvPeNlXQ66a30oSgADbIqRzHvoeZGh3q0KGoGZtXB/t
- hFx2bwfCruRzhENQgV9A==
-X-Received: by 2002:a05:620a:6687:b0:94e:c429:1f15 with SMTP id
- af79cd13be357-94f0ea77c04mr619417885a.2.1797581107245; 
- Fri, 18 Dec 2026 00:05:07 -0800 (PST)
-X-Received: by 2002:a05:620a:6687:b0:94e:c429:1f15 with SMTP id
- af79cd13be357-94f0ea77c04mr619413785a.2.1797581106805; 
- Fri, 18 Dec 2026 00:05:06 -0800 (PST)
-Received: from [192.168.69.209] (pmd666.hd.free.fr. [82.67.153.177])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bd897b5d08sm269286385e9.14.2026.12.18.00.05.05
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Fri, 18 Dec 2026 00:05:06 -0800 (PST)
-Message-ID: <ee2c3f08-585b-4787-8279-6916d0a74d18@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 09:05:04 +0100
+ d=1e100.net; s=20260707; t=1797581164; x=1798185964;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=JFYDMs99Uru0SQBMH20NM/UYB5XdmV7ZrxpdY23U5xM=;
+ b=VbwcvZJMTkGw4M5ML/b43ZLmnZhCqjaV3hzbiHQ8Vq81bJEs9mIZ6onFTlcGbZxIjy
+ wL4rejM+IFOm0H6sS7tazJEMByaURE6Yr6+tJV8EnMb1L0Gf8x8h5x1qEOG9nRTYRXGK
+ Q0x5HXTf6XcoMNITxxkHQSVFc2ZGnvOQS2xNratnt5thCOsKDreoTzt/39wqvk+G6xQP
+ U0sIOKadgJKRmewsHDlINcKmCpIZZC/65d6ikLedeBqVJ5Te5hXeNVdcq5DbzlcEKb5U
+ akvlAOk97iJPGLoShSTI8dQu4me7ecVOjL5jKghfPvsI5jdwb+SgVKQfarZ2qWRa9C1j
+ PzHA==
+X-Gm-Message-State: AB4q+uHXts7EoPv0LgKy+WnMPUSQz9frS3HXRUjQXcVnkJvtSgZnfOCF
+ sUbGpdY3Xjo2it/EiXZa55o1IpW8T7kzQ3JCuqVOzPZto2UkUUuBJlugauyDSOQcTYZvMp3Kb0Q
+ P3y1QPqYLL1YfU8BlY8w/paa9C7giShk=
+X-Gm-Gg: AZFdTZcqjw2zRCwvuDYqUbnSFdZU0aZ6jpsHrJ5PUI82ka09rYFpBBo/nJ9edoSaJgb
+ Q6jaNvKtfhhI8pugcViTw9GsIFpq1PbZ5y+XsfoPyq7z99p+0ej8eikcCaRFuT022gNHILY57T4
+ w1ESAyU29alzvs5Su23EecyXrGtC8hOzuAUQ4uzy/0fkHkptEPyUEPg5A9/JJPzgZOyYpp48PKQ
+ w8y++i1ew6I7hKkBgWaizhuYvqZzJK+7cOLsb+cSOqN/z+lwmOdsgNMbU6zqQBukoGULxbTxx9O
+ 0ZZZxN7KGxzWWPSWTt5vFWj4IOOQ15Mxj5j+tyWr9689vD/0ya9H99UDr+PSVsLcpR2YHuy+Ynd
+ jy28kMHRP6w+bWRZgNweIgnyG3dsJi3WbtccSZAO8afEEJqWrXg3ZO1xDYlF5t/UOD0lqSoPTYG
+ ZI2iCyTS6LD3SK1Mq6kEP4o7laP9JACgY=
+X-Received: by 2002:a17:907:6620:b0:c4c:d6a3:f4bb with SMTP id
+ a640c23a62f3a-c56a3583006mr306828566b.10.1797581164425; Fri, 18 Dec 2026
+ 00:06:04 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/1] docs/about/emulation: pin the Lorelei release used by
- the dlcall example
-Content-Language: en-US
-To: Ziyang Zhang <functioner@sjtu.edu.cn>, qemu-devel@nongnu.org
-Cc: pierrick.bouvier@oss.qualcomm.com, alex.bennee@linaro.org,
- erdnaxe@crans.org, ma.mandourr@gmail.com, riku.voipio@iki.fi,
- laurent@vivier.eu, richard.henderson@linaro.org,
- florian.hofhammer@epfl.ch, qemu-stable@nongnu.org, qizhwei@sjtu.edu.cn,
- yunwang94@sjtu.edu.cn, xiamy@ultrarisc.com, xukl2019@sjtu.edu.cn
-References: <20261218073640.487649-1-functioner@sjtu.edu.cn>
- <20261218073640.487649-2-functioner@sjtu.edu.cn>
-From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-In-Reply-To: <20261218073640.487649-2-functioner@sjtu.edu.cn>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=Kf9HIgYD c=1 sm=1 tr=0 ts=6b24e934 cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=69wJf7TsAAAA:8 a=EUspDBNiAAAA:8 a=P6Zwdmi9biTyku8SRrMA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=NFOGd7dJGGMPyQGDc5-O:22 a=Fg1AiH1G6rFz08G2ETeA:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzMSBTYWx0ZWRfX/WnkusE8BTmQ
- lFd4X9/w5m66gSqdX4v14qaqJ7nbuumqR1VHPbKploy1BnV15EURcDbfXOnT7KgksF1HKROHNRx
- jQHWT4rnl2aqZzNny6M9rRbzME8Zj7GNNpag7QdiMpH1O65aJ+JGg1IcqoYcfqhJ1sUq2EOn/dS
- WkaPGxn4B0bXstwh/jW45hpu3GrKIY5RKZrVSQ8Zde3zmhAuw3wpAS+MICsneQWJKf1eD04Gxzy
- JM8QjBatVM8i6e1OZYJjzC8ddb/bqep29Rg4dHGNHAN2Lx+jgJcW7JqyQ1JL5o4QOhIwhcqp8mZ
- RUbDF/3vFkPo5qKlIZp/FDmAgbChaW+zLDXuU8wsl0pWbioG3bwQ64SmEVqU1pbOdCLlZSrz6GU
- XrcbRO45e7VUxjVfEej4646LOdxdJfU/kBJ1KGj/hR4QNuZItnvz5owClVBZXQWamoUDA3YK0Rw
- ZzowVKrNSFAU/eosgeA==
-X-Proofpoint-ORIG-GUID: vqwTcAYb5UMdkCeRJSYXh5vuhkR7aqlN
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzMSBTYWx0ZWRfXymUVE5+7hanh
- Lo3iz9c8i+wnMVjdJL6Jxh88MQDE2q5CCCQ9WqEaleMHQx8AA4DaVGJ3IVhDZkZeKi9r51zp/G/
- QKR1mioDairZqR59bkWzSFyL3hHZbQ0=
-X-Proofpoint-GUID: vqwTcAYb5UMdkCeRJSYXh5vuhkR7aqlN
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 malwarescore=0 bulkscore=0 priorityscore=1501 impostorscore=0
- adultscore=0 lowpriorityscore=0 phishscore=0 spamscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180031
-Received-SPF: pass client-ip=205.220.168.131;
- envelope-from=philmd@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+References: <tencent_D3B0DC3D8FF3EB5737203010C7ED9DA93908@qq.com>
+ <CAHDi9tpHTjABp=L-NciXmX=i886942gHZsMDsegR5Pvn63AttQ@mail.gmail.com>
+ <tencent_69EB72379E3072C7E99D313959DC608FA608@qq.com>
+In-Reply-To: <tencent_69EB72379E3072C7E99D313959DC608FA608@qq.com>
+From: Alejandro Lucero <aleszlucero@gmail.com>
+Date: Fri, 18 Dec 2026 02:05:51 -0600
+X-Gm-Features: Aa3M54qLKtY21-pjtocJl2GLIZzkZcYF6_FJaS8S0F5zmPjnY19UOI6Aq5ndvAk
+Message-ID: <CAHDi9toaOGFvVnn6FCd7PVVv5-Yw-sCE1e6bJO-HZpT5MQcpvw@mail.gmail.com>
+Subject: Re: [PATCH] contrib/plugins/hwprofile: Fix missing output for a
+ single device
+To: =?UTF-8?B?6ZmI5LmF57Ku?= <2141602904@qq.com>
+Cc: qemu-devel <qemu-devel@nongnu.org>, "alex.bennee" <alex.bennee@linaro.org>,
+ "pierrick.bouvier" <pierrick.bouvier@oss.qualcomm.com>,
+ erdnaxe <erdnaxe@crans.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2a00:1450:4864:20::52f;
+ envelope-from=aleszlucero@gmail.com; helo=mail-ed1-x52f.google.com
+X-Spam_score_int: -10
+X-Spam_score: -1.1
+X-Spam_bar: -
+X-Spam_report: (-1.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ FREEMAIL_REPLY=1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -157,32 +119,46 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 18/12/26 08:36, Ziyang Zhang wrote:
-> The dlcall example resolves the Lorelei devkit version through the
-> releases/latest redirect when it is run. The commands in the documentation
-> are fixed once a QEMU release ships, but the redirect follows whatever
-> Lorelei publishes next, so a later Lorelei release that changes its tool
-> interface or its archive layout would break the example in every QEMU
-> release that already carries it.
-> 
-> Fetch release 1.0.8.0 by name instead, which is the release the example
-> was written against. Newer Lorelei releases remain listed on the releases
-> page that the example already points to.
-> 
-> Fixes: eee8e58eed45 ("docs/about/emulation: document the dlcall plugin")
-> Cc: qemu-stable@nongnu.org
-> Signed-off-by: Ziyang Zhang <functioner@sjtu.edu.cn>
-> ---
->   docs/about/emulation.rst | 3 +--
->   1 file changed, 1 insertion(+), 2 deletions(-)
+Hi :)
 
-Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+Yes, I already sent the patch a few minutes ago at:
+
+https://lore.kernel.org/qemu-devel/20261218-hwprofile-glist-leak-v1-1-98230=
+67d3284@gmail.com/T/#u
+
+Feel free to take a look and let me know what you think. If you prefer
+to send your version instead, I am happy to test and review it.
+
+Best regards,
+Alejandro
+
+El vie, 18 dic 2026 a la(s) 1:55=E2=80=AFa.m., =E9=99=88=E4=B9=85=E7=B2=AE =
+(2141602904@qq.com) escribi=C3=B3:
+>
+> Hi Alejandro,
+>
+> Thank you for taking the time to test this on Hexagon and for pointing ou=
+t the memory leak!
+>
+> I also noticed this issue during my earlier testing and have already prep=
+ared and tested a separate patch for it. I originally planned to submit it =
+after this patch was merged.
+>
+> In addition to the device list you mentioned, I found that the lists retu=
+rned by g_hash_table_get_values(rec->detail) are never freed either. My pat=
+ch addresses both leaks by retaining the heads of the sorted lists and free=
+ing them after traversal.
+>
+> May I ask if you've already started working on this? I'd be happy to coor=
+dinate with you to avoid duplicating our efforts.
+>
+> Best regards,
+> chenjiuliang
 
