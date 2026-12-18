@@ -1,60 +1,60 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8676A606A32D
-	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 11:18:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1531C606A32E
+	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 11:18:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Y1zqMFln
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YNyekmN6
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeVyM-0003CS-CM; Fri, 18 Dec 2026 06:18:02 -0500
+	id 1xeVyW-0003Wb-Mo; Fri, 18 Dec 2026 06:18:12 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xeVxo-0002qS-I4
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 06:17:29 -0500
+ id 1xeVxz-0002xq-3F
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 06:17:44 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <berrange@redhat.com>)
- id 1xeVxm-0001a1-QW
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 06:17:28 -0500
+ id 1xeVxx-0003FK-Cl
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 06:17:38 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797592646;
+ s=mimecast20190719; t=1797592656;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=h3kl9X5Lw1kkcsQ4nG/2to3LHeRuVcamxH0w1I/pGMU=;
- b=Y1zqMFln2HQ00F9coF6VhDokEAWQN++4UCmy67rWBfOo7SalgNTmf5rVdPmeyJ4KgNjQZw
- edMQcUTzdvTQ8rYS7xFdlTj4uf52T/eYsTKU1BrVHONg6KigqZ53g6JmWx2gtN4JHvVZ1t
- kCsXPzIR+VCoMOdnY4VMOPXrzV/0wgY=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ bh=dKxWIRHyYo4HyCBlhapFGtwUQlhnE5PY220tAizwT4w=;
+ b=YNyekmN6OZo1sfxGmt0sQ4XV67N36tjvlOQnObZWIKOG6x/Kuqjg0jCPFVbxj8UV8bnyrq
+ Phbazvgj1fOMAdM1QQk+iVSm061g9jH9+wjfe7nkuQ+j/nW04LnjM8apl1ptFh/YPztTtk
+ CySV+8LYZe3hpPnPQ/qQPyFoqqwxNow=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-373-_vI4HMHVN2-TC9I83us1kw-1; Fri,
- 18 Dec 2026 11:17:24 +0000
-X-MC-Unique: _vI4HMHVN2-TC9I83us1kw-1
-X-Mimecast-MFC-AGG-ID: _vI4HMHVN2-TC9I83us1kw_1797592643
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-671-CGXQRz04PjehgHwSRhS2Fg-1; Fri,
+ 18 Dec 2026 11:17:34 +0000
+X-MC-Unique: CGXQRz04PjehgHwSRhS2Fg-1
+X-Mimecast-MFC-AGG-ID: CGXQRz04PjehgHwSRhS2Fg_1797592653
 Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com
  (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 18309180049F
- for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 11:17:23 +0000 (UTC)
+ by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 3A533195608B
+ for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 11:17:33 +0000 (UTC)
 Received: from berrange.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com
  [10.4.224.30])
  by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 1CFD5180047A; Fri, 18 Dec 2026 11:17:21 +0000 (UTC)
+ id 60BF9180034D; Fri, 18 Dec 2026 11:17:32 +0000 (UTC)
 From: =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>
 To: qemu-devel@nongnu.org
 Cc: =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>
-Subject: [PATCH 14/27] hw: add 'secure' marker to built-in devices for
- loongarch machines
-Date: Fri, 18 Dec 2026 11:16:51 +0000
-Message-ID: <20261218111704.1516266-15-berrange@redhat.com>
+Subject: [PATCH 23/27] hw: mark interfaces secure if used from secure x86
+ machines
+Date: Fri, 18 Dec 2026 11:17:00 +0000
+Message-ID: <20261218111704.1516266-24-berrange@redhat.com>
 In-Reply-To: <20261218111704.1516266-1-berrange@redhat.com>
 References: <20261218111704.1516266-1-berrange@redhat.com>
 X-Archived-By: <archiver.kernel.org>
@@ -64,13 +64,14 @@ Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 Received-SPF: pass client-ip=170.10.129.124; envelope-from=berrange@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -37
-X-Spam_score: -3.8
-X-Spam_bar: ---
-X-Spam_report: (-3.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.98,
+X-Spam_score_int: -3
+X-Spam_score: -0.4
+X-Spam_bar: /
+X-Spam_report: (-0.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.98,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -89,143 +90,149 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Mark the devices built-in to the various secure loongarch machine
-types as secure.
+If a device is declared as secure and it implements an interface
+that interface type should be considered secure too.
 
 Signed-off-by: Daniel P. Berrangé <berrange@redhat.com>
 ---
- hw/char/serial-mm.c               | 1 +
- hw/intc/loongarch_extioi.c        | 1 +
- hw/intc/loongarch_extioi_common.c | 1 +
- hw/intc/loongarch_ipi.c           | 1 +
- hw/intc/loongarch_pch_msi.c       | 1 +
- hw/intc/loongarch_pch_pic.c       | 1 +
- hw/intc/loongarch_pic_common.c    | 1 +
- hw/intc/loongson_ipi_common.c     | 1 +
- hw/misc/unimp.c                   | 1 +
- hw/rtc/ls7a_rtc.c                 | 1 +
- 10 files changed, 10 insertions(+)
+ backends/tpm/tpm_backend.c   | 1 +
+ hw/acpi/acpi_interface.c     | 2 ++
+ hw/core/hotplug.c            | 1 +
+ hw/core/nmi.c                | 1 +
+ hw/core/resettable.c         | 1 +
+ hw/core/vmstate-if.c         | 1 +
+ hw/intc/intc.c               | 1 +
+ hw/isa/isa-bus.c             | 1 +
+ hw/mem/memory-device.c       | 1 +
+ system/ram-discard-manager.c | 1 +
+ 10 files changed, 11 insertions(+)
 
-diff --git a/hw/char/serial-mm.c b/hw/char/serial-mm.c
-index 0e0be26fa9f..e1e169e4474 100644
---- a/hw/char/serial-mm.c
-+++ b/hw/char/serial-mm.c
-@@ -150,6 +150,7 @@ static const TypeInfo types[] = {
-         .class_init = serial_mm_class_init,
-         .instance_init = serial_mm_instance_init,
-         .instance_size = sizeof(SerialMM),
-+        .secure = true,
-     },
- };
- 
-diff --git a/hw/intc/loongarch_extioi.c b/hw/intc/loongarch_extioi.c
-index ccc4eed1995..fb0fadd33fb 100644
---- a/hw/intc/loongarch_extioi.c
-+++ b/hw/intc/loongarch_extioi.c
-@@ -513,6 +513,7 @@ static const TypeInfo loongarch_extioi_types[] = {
-         .instance_size = sizeof(LoongArchExtIOIState),
-         .class_size    = sizeof(LoongArchExtIOIClass),
-         .class_init    = loongarch_extioi_class_init,
-+        .secure        = true,
-         .interfaces         = (const InterfaceInfo[]) {
-             { TYPE_INTERRUPT_STATS_PROVIDER },
-             { }
-diff --git a/hw/intc/loongarch_extioi_common.c b/hw/intc/loongarch_extioi_common.c
-index 22cbb7a0977..2e9b5652218 100644
---- a/hw/intc/loongarch_extioi_common.c
-+++ b/hw/intc/loongarch_extioi_common.c
-@@ -251,6 +251,7 @@ static const TypeInfo loongarch_extioi_common_types[] = {
-             { }
-         },
-         .abstract           = true,
-+        .secure             = true,
-     }
- };
- 
-diff --git a/hw/intc/loongarch_ipi.c b/hw/intc/loongarch_ipi.c
-index 7efdfc904df..12a3ff40c5f 100644
---- a/hw/intc/loongarch_ipi.c
-+++ b/hw/intc/loongarch_ipi.c
-@@ -262,6 +262,7 @@ static const TypeInfo loongarch_ipi_types[] = {
-         .instance_size      = sizeof(LoongarchIPIState),
-         .class_size         = sizeof(LoongarchIPIClass),
-         .class_init         = loongarch_ipi_class_init,
-+        .secure             = true,
-         .interfaces         = (const InterfaceInfo[]) {
-             { TYPE_HOTPLUG_HANDLER },
-             { TYPE_INTERRUPT_STATS_PROVIDER },
-diff --git a/hw/intc/loongarch_pch_msi.c b/hw/intc/loongarch_pch_msi.c
-index 3656c6cea97..d6581e86d48 100644
---- a/hw/intc/loongarch_pch_msi.c
-+++ b/hw/intc/loongarch_pch_msi.c
-@@ -104,6 +104,7 @@ static const TypeInfo loongarch_pch_msi_info = {
-     .instance_size = sizeof(LoongArchPCHMSI),
-     .instance_init = loongarch_pch_msi_init,
-     .class_init    = loongarch_pch_msi_class_init,
-+    .secure        = true,
- };
- 
- static void loongarch_pch_msi_register_types(void)
-diff --git a/hw/intc/loongarch_pch_pic.c b/hw/intc/loongarch_pch_pic.c
-index 555575a377b..0ed1a50760d 100644
---- a/hw/intc/loongarch_pch_pic.c
-+++ b/hw/intc/loongarch_pch_pic.c
-@@ -391,6 +391,7 @@ static const TypeInfo loongarch_pic_types[] = {
-         .instance_size      = sizeof(LoongarchPICState),
-         .class_size         = sizeof(LoongarchPICClass),
-         .class_init         = loongarch_pic_class_init,
-+        .secure             = true,
-         .interfaces         = (const InterfaceInfo[]) {
-             { TYPE_INTERRUPT_STATS_PROVIDER },
-             { }
-diff --git a/hw/intc/loongarch_pic_common.c b/hw/intc/loongarch_pic_common.c
-index 309182b2fb1..039dd1da7e4 100644
---- a/hw/intc/loongarch_pic_common.c
-+++ b/hw/intc/loongarch_pic_common.c
-@@ -129,6 +129,7 @@ static const TypeInfo loongarch_pic_common_types[] = {
-         .class_size         = sizeof(LoongArchPICCommonClass),
-         .class_init         = loongarch_pic_common_class_init,
-         .abstract           = true,
-+        .secure             = true,
-     }
- };
- 
-diff --git a/hw/intc/loongson_ipi_common.c b/hw/intc/loongson_ipi_common.c
-index d9d8a374d36..de7ba7206c8 100644
---- a/hw/intc/loongson_ipi_common.c
-+++ b/hw/intc/loongson_ipi_common.c
-@@ -356,6 +356,7 @@ static const TypeInfo loongarch_ipi_common_types[] = {
-         .class_size         = sizeof(LoongsonIPICommonClass),
-         .class_init         = loongson_ipi_common_class_init,
-         .abstract           = true,
-+        .secure             = true,
-     }
- };
- 
-diff --git a/hw/misc/unimp.c b/hw/misc/unimp.c
-index 4c8dcbdff33..55caa2d74f2 100644
---- a/hw/misc/unimp.c
-+++ b/hw/misc/unimp.c
-@@ -88,6 +88,7 @@ static const TypeInfo unimp_info = {
-     .parent = TYPE_SYS_BUS_DEVICE,
-     .instance_size = sizeof(UnimplementedDeviceState),
-     .class_init = unimp_class_init,
+diff --git a/backends/tpm/tpm_backend.c b/backends/tpm/tpm_backend.c
+index 8cf80043ac5..0619f3ef638 100644
+--- a/backends/tpm/tpm_backend.c
++++ b/backends/tpm/tpm_backend.c
+@@ -195,6 +195,7 @@ static const TypeInfo tpm_if_info = {
+     .name = TYPE_TPM_IF,
+     .parent = TYPE_INTERFACE,
+     .class_size = sizeof(TPMIfClass),
 +    .secure = true,
  };
  
- static void unimp_register_types(void)
-diff --git a/hw/rtc/ls7a_rtc.c b/hw/rtc/ls7a_rtc.c
-index 158c8155055..1fa88026a23 100644
---- a/hw/rtc/ls7a_rtc.c
-+++ b/hw/rtc/ls7a_rtc.c
-@@ -478,6 +478,7 @@ static const TypeInfo ls7a_rtc_info = {
-     .parent        = TYPE_SYS_BUS_DEVICE,
-     .instance_size = sizeof(LS7ARtcState),
-     .class_init    = ls7a_rtc_class_init,
+ static void register_types(void)
+diff --git a/hw/acpi/acpi_interface.c b/hw/acpi/acpi_interface.c
+index a44679017ea..9ed6869a63d 100644
+--- a/hw/acpi/acpi_interface.c
++++ b/hw/acpi/acpi_interface.c
+@@ -9,11 +9,13 @@ static void register_types(void)
+         .name          = TYPE_ACPI_DEVICE_IF,
+         .parent        = TYPE_INTERFACE,
+         .class_size = sizeof(AcpiDeviceIfClass),
++        .secure  = true,
+     };
+     static const TypeInfo acpi_dev_aml_if_info = {
+         .name          = TYPE_ACPI_DEV_AML_IF,
+         .parent        = TYPE_INTERFACE,
+         .class_size = sizeof(AcpiDevAmlIfClass),
++        .secure  = true,
+     };
+ 
+ 
+diff --git a/hw/core/hotplug.c b/hw/core/hotplug.c
+index 3aca0688406..52b71f158a7 100644
+--- a/hw/core/hotplug.c
++++ b/hw/core/hotplug.c
+@@ -61,6 +61,7 @@ static const TypeInfo hotplug_handler_info = {
+     .name          = TYPE_HOTPLUG_HANDLER,
+     .parent        = TYPE_INTERFACE,
+     .class_size = sizeof(HotplugHandlerClass),
++    .secure = true,
+ };
+ 
+ static void hotplug_handler_register_types(void)
+diff --git a/hw/core/nmi.c b/hw/core/nmi.c
+index 84f21665987..7fd5636fd06 100644
+--- a/hw/core/nmi.c
++++ b/hw/core/nmi.c
+@@ -57,6 +57,7 @@ static const TypeInfo nmi_info = {
+     .name          = TYPE_NMI,
+     .parent        = TYPE_INTERFACE,
+     .class_size    = sizeof(NMIClass),
 +    .secure        = true,
  };
  
- static void ls7a_rtc_register_types(void)
+ static void nmi_register_types(void)
+diff --git a/hw/core/resettable.c b/hw/core/resettable.c
+index 86e16c8c6e4..3c299c2d03e 100644
+--- a/hw/core/resettable.c
++++ b/hw/core/resettable.c
+@@ -268,6 +268,7 @@ static const TypeInfo resettable_interface_info = {
+     .name       = TYPE_RESETTABLE_INTERFACE,
+     .parent     = TYPE_INTERFACE,
+     .class_size = sizeof(ResettableClass),
++    .secure     = true,
+ };
+ 
+ static void reset_register_types(void)
+diff --git a/hw/core/vmstate-if.c b/hw/core/vmstate-if.c
+index c39631c7586..460691ab7c9 100644
+--- a/hw/core/vmstate-if.c
++++ b/hw/core/vmstate-if.c
+@@ -13,6 +13,7 @@ static const TypeInfo vmstate_if_info = {
+     .name = TYPE_VMSTATE_IF,
+     .parent = TYPE_INTERFACE,
+     .class_size = sizeof(VMStateIfClass),
++    .secure = true,
+ };
+ 
+ static void vmstate_register_types(void)
+diff --git a/hw/intc/intc.c b/hw/intc/intc.c
+index 2e1e29e753a..2bd1c05c790 100644
+--- a/hw/intc/intc.c
++++ b/hw/intc/intc.c
+@@ -30,6 +30,7 @@ static const TypeInfo intctrl_info = {
+     .name = TYPE_INTERRUPT_STATS_PROVIDER,
+     .parent = TYPE_INTERFACE,
+     .class_size = sizeof(InterruptStatsProviderClass),
++    .secure = true,
+ };
+ 
+ static void intc_register_types(void)
+diff --git a/hw/isa/isa-bus.c b/hw/isa/isa-bus.c
+index 6e4d77acbcc..eb631cdc79a 100644
+--- a/hw/isa/isa-bus.c
++++ b/hw/isa/isa-bus.c
+@@ -40,6 +40,7 @@ static const TypeInfo isa_dma_info = {
+     .name = TYPE_ISADMA,
+     .parent = TYPE_INTERFACE,
+     .class_size = sizeof(IsaDmaClass),
++    .secure = true,
+ };
+ 
+ static const TypeInfo isa_bus_info = {
+diff --git a/hw/mem/memory-device.c b/hw/mem/memory-device.c
+index 24bebfb6b31..ac40d5b26a2 100644
+--- a/hw/mem/memory-device.c
++++ b/hw/mem/memory-device.c
+@@ -551,6 +551,7 @@ static const TypeInfo memory_device_info = {
+     .name          = TYPE_MEMORY_DEVICE,
+     .parent        = TYPE_INTERFACE,
+     .class_size = sizeof(MemoryDeviceClass),
++    .secure = true,
+ };
+ 
+ static void memory_device_register_types(void)
+diff --git a/system/ram-discard-manager.c b/system/ram-discard-manager.c
+index e9a609e5cd5..606fb28dac0 100644
+--- a/system/ram-discard-manager.c
++++ b/system/ram-discard-manager.c
+@@ -602,6 +602,7 @@ static const TypeInfo ram_discard_source_info = {
+     .parent             = TYPE_INTERFACE,
+     .name               = TYPE_RAM_DISCARD_SOURCE,
+     .class_size         = sizeof(RamDiscardSourceClass),
++    .secure             = true,
+ };
+ 
+ static void ram_discard_manager_register_types(void)
 -- 
 2.56.1
 
