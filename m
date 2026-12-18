@@ -1,93 +1,105 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B5DB606A32D
-	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 09:29:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFD26606A32D
+	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 09:35:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OXkd4w8y
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vkjupyR7
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeUGH-0001nV-CF; Fri, 18 Dec 2026 04:28:25 -0500
+	id 1xeUMG-00044l-Kp; Fri, 18 Dec 2026 04:34:36 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <bogorodskiy@gmail.com>)
- id 1xeUGE-0001g3-Sk
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 04:28:23 -0500
-Received: from mail-ed1-x532.google.com ([2a00:1450:4864:20::532])
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xeUMB-00043m-SC
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 04:34:32 -0500
+Received: from mail-ej1-x62e.google.com ([2a00:1450:4864:20::62e])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <bogorodskiy@gmail.com>)
- id 1xeUGA-0007cV-G2
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 04:28:22 -0500
-Received: by mail-ed1-x532.google.com with SMTP id
- 4fb4d7f45d1cf-6bb06dc1fffso1900384a12.3
- for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 01:28:13 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xeUM9-00026g-Vz
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 04:34:31 -0500
+Received: by mail-ej1-x62e.google.com with SMTP id
+ a640c23a62f3a-c55410acdb0so232244066b.1
+ for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 01:34:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797586468; cv=none;
+ d=google.com; s=arc-20260327;
+ b=IJGPSCtZY4IhHIjldbzEYRxLTDNCMMVGjIp2nmr57RDPM1z5kshU97ejM3rZw/oifd
+ CemQBrJ8B+6Ga95U1NqAQxTcmLra1h78/4nQKjMEExQfU31LnGmnrIa+lkOPCgdG/mVX
+ zEUgP+IM/vOj7BQ0+6CKczgaYkTY7phUdTSdu0erSOiRTjfvWyZcs6Uax4GWO54BK3Ap
+ qNI36WDMndD/jLWeRAMicIGfUsJ4p+h0VU1++WCUSbbpQ2KNWp0c/lnLO6N4Nl4IIFDk
+ hyAun3VL1IqZDfRFQt/QnWwPL5g225cjGlyYBzEOT5kIdfa7nETjfYNK9gQOa5bYQpCx
+ ZigA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=JxBhUucXQVYUzvoGYOpRd6ATkFdDbpH81Bvx3HPCwqg=;
+ fh=GKTwsqkGlXGix63ZXsZoRgTRmWdZaQfhw1c73ZozILM=;
+ b=d28n4MtllCI+/OfZiRxLhTgRRxPlH9GlHFrKIl8A/muyHxrCYkpKXwlIlGY+f/RITz
+ V3EYC51vBRvoc18YQ8jMmLluNhR2jQMNTs7+IE8a4OITCKNY8s3ATgh4N2yvngybsl/d
+ i6iyBlVTwG4iXXfl6Z+OoCOqyqUnOMcAalRsIkWVpQDpqf1N2p16DZAlLI6TvLIl3yqe
+ A9hpckAq4iFjxX4pW8Ch8xJY9FsTwtDSVIr5L2ppwTsmz96U1C3Ci3xPOYk3CONuoeUX
+ C0cDID+RL84GuVNUpzu6oCBucMuEoHn56VtCZxcCBwE7Ha7fB/hjUGaf1abdxMIWUhHL
+ z/rg==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797586093; x=1798190893; darn=nongnu.org;
- h=user-agent:in-reply-to:content-transfer-encoding
- :content-disposition:content-type:mime-version:references:message-id
- :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=LxZAPVNPK7kOz/83sVmVk2dHGWwcfxJEzJLhINRU/Ww=;
- b=OXkd4w8yx22aHzwHlBErzKSfzLWWv0XjX76Ps//3FsRldTuwAmMH08hUOXF0VQ72Pf
- WqX0zzPQnOqAqslsuK1824N0zc3sI6A1G/lGQrd+EZ8OER3t5qzQGgj4v1iyueWhtkz7
- VcFIJBiEeIH7kqpu3Me6DYaWXVoRNEm1jbe1bd6xfAUsU6REklVsrEmxOtqBJOEzbvVB
- Ghs4N1Jefv7rhxWCntRgTLd9vjE7CI10f6bly0MYXu0EMqAqenIysWaugdtdlZ2gmtgo
- BqWviIByWpHuVkOvTqq7H8P+i99SWnvpugPZgtUzK9lZ0bIsIQmlaPjcKUcYoo1B2fkp
- 4QVA==
+ d=gmail.com; s=20260707; t=1797586468; x=1798191268; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=JxBhUucXQVYUzvoGYOpRd6ATkFdDbpH81Bvx3HPCwqg=;
+ b=vkjupyR7N2A19tz+Xk8ZD4G79Pq1In6gXxS7/P5uICNfRGrF3S5rIq6OBL1wZxdilu
+ T3EK7r132lghP/tDkf4vozuMniqjeGXQCOKlYpPwp88QeWv+S7S5uh6fQKt1GL3b8cQN
+ onEUEpnUA0+UKELGfzoAjewB8++OM9EHxKZQH8Ln8BqEPvcl8zyDU8UUBJb+KMRW/dnA
+ oTObTVKrpksgUwWckm6oaQijhMwNxFyx0hETGr/CZ05j3w9DMGcAFHBfAWnJytf5R8Ib
+ 1ghuzgwFKQttAqp5llFa+EeHOqH6AnFTLxyVrfggsXqYhfsSaiyjh6Cd6+TZ/vGesupe
+ SUjw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797586093; x=1798190893;
- h=user-agent:in-reply-to:content-transfer-encoding
- :content-disposition:content-type:mime-version:references:message-id
- :subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=LxZAPVNPK7kOz/83sVmVk2dHGWwcfxJEzJLhINRU/Ww=;
- b=sN/r3aeoCZKU0OH2UKvK0D0/3UEDFYYo6OYAiOgBpfcZPfq5NpA9PoOa/s+1Yva3uv
- YTLMcAcKCAPykGLTQmrMZZ70zwnF88g4XxwAOc6Gf3p7RL+VL5p9KLyp7uvTZyH2ZBBW
- +1lcS7RzNhCh+D9GHPX3CmYScBexsMFKsGnvgFSTsZijSCk6KNgY4R3XhYKcQve58Zy1
- J9/zTr7y7zWYsJLtl2QF35EQh/o50Qea995Phul1+EZnMOOwG+ayifTAOErVUktMG0KL
- 9r911sPacUIqUuUzM+1qWVSS7h0YUUOb8Gr+smYYi/AQ82zr0WRu0RReFP4KkmX5GcNQ
- DzZQ==
-X-Gm-Message-State: AB4q+uE6GL1NdWbD9zIrx8LQA4PR6mwlJfmUBcjuosUNCNfs/FoBFUax
- Ynk0UjV+xgQKYMsLA7Gg39H3kZxKDWdS55im9g1UsbD+1gvjxZA0kWbf6aTfpdM+xyk=
-X-Gm-Gg: AZFdTZd+E79BJDs/+zMgWINGa1oK8mxA7HnULCnCXY/yTRytQkk4/CYP5T0q3jBwbsz
- 9sLa2ERLB3oUmJ0aMMCYxyybe2vP/zaTs8uDa2yom0lNyAKrzpX1dW7gp1KgeXgystDP8vnbP3G
- qjkyrrYBDkmO0ExJFHPs/C/nsr67nva6ZTHX28PNmDp39HvMw34PkNirMckdEStPbS2yNTAR1tq
- yD3UU7aUI9wgimPJdcsYzqMgK5T3Bjtz0MdQsdgelpvEHLtU3+CDmLTMz5X4V2DNvFd0nPAykKB
- Zx6j8ZzlG8I9pBRimsskgzGi9jenqyuxEIus2r6vaIQ94khtK7JyRoAVLQWf4GYtNdfH0A4hPOe
- OoCFRdc+zR4vaa9Ir2yo3wxOL0ehX6vyqHQQoSDe3c+KZLhb0NQoeP2PCxrw4QomK7kUPipbcUH
- 2/d1wL8zdsPccXbSUwupCSIgEdR7aiB5eFAGErDILRrZITOYxUgKsKGI5hPv0xYlYZYpbmAPYxg
- ZgBG9fv+6tAYudJok7cRadkrhoz+8YgpaPeyyV2z7LDVKKCgTtcnIuH/cZgH23pW3ky2gW+ezxM
- HTK1Hka7V9GBAhZ1G9BmCslroxgQ+RXhqn+nTgdrzgx7hc8fxoirFU0lj+hXHWBEbwx59jr1kq6
- GOpf5lSuiIb2R0egppj6b2pWYKrwy1DoN+svxc5FohzXdZLRS
-X-Received: by 2002:a05:6402:11ce:b0:6bc:919d:107f with SMTP id
- 4fb4d7f45d1cf-6ccaf58f93bmr673861a12.18.1797586092269; 
- Fri, 18 Dec 2026 01:28:12 -0800 (PST)
-Received: from tulp
- (2001-1c02-1a15-3000-2727-f7d1-9628-aa81.cable.dynamic.v6.ziggo.nl.
- [2001:1c02:1a15:3000:2727:f7d1:9628:aa81])
- by smtp.gmail.com with ESMTPSA id
- 4fb4d7f45d1cf-6c805650e7asm3723881a12.7.2026.12.18.01.28.11
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 01:28:11 -0800 (PST)
-Date: Fri, 18 Dec 2026 10:26:20 +0100
-From: Roman Bogorodskiy <bogorodskiy@gmail.com>
-To: qemu-devel@nongnu.org
-Cc: Kevin Wolf <kwolf@redhat.com>, Hanna Reitz <hreitz@redhat.com>,
- "open list:Block layer core" <qemu-block@nongnu.org>,
- Daniel =?iso-8859-1?Q?P=2E_Berrang=E9?= <berrange@redhat.com>
-Subject: Re: [PATCH v3 07/10] iotests: fix test 162
-Message-ID: <ayT8PHCSe7wHmJEf@tulp>
-References: <20261126190054.40844-1-bogorodskiy@gmail.com>
- <20261126190054.40844-8-bogorodskiy@gmail.com>
+ d=1e100.net; s=20260707; t=1797586468; x=1798191268;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=JxBhUucXQVYUzvoGYOpRd6ATkFdDbpH81Bvx3HPCwqg=;
+ b=wJC+GNqF8XbujEi53wOOBFTl462LoFaRRfMUG9kFXfMhEmvvWcygOBGO4JQ09swqE6
+ CemRd/fVLvNRd8uyH4WnP+zXddOjKOQP5MDiMWTjVmUv+7z16qByj75HKqZGWPOEXZTj
+ 5vOeQD5HfYgubF7rPL6fD5WB6A5v5r3vufnB/ho7Zu/8PoIYEqGYv7tIlPXX1gvbwCq8
+ EmIZELJtCzmZ/XUAcQxgY3PqoxiTMWkyugzpOYWPyN7w9js3bVzqVlqXfrjSJe4HJ+mt
+ 7ZbXYjo58JtINrnLC20PHg8M/W0O37wO9yqSJ8U6oSuqzWmqaPKiWMarENGHI6md4aJb
+ dMYw==
+X-Gm-Message-State: AB4q+uGgPTV/uoZticwzUKNhWipgWAjot0kV2mmVIRPSIOp4Nr1bQsLm
+ hG6M7vdY+EKsnbldCgGFpXKFaox6zn42gcFlf8lC/mHj+i8TEYWO/LoW2Ht1z3IyGkasnRJG+fQ
+ XhklBxoRqiL4X+7fih1AebvYfwWBIBaU=
+X-Gm-Gg: AZFdTZfOCEmMPM9OI1VIAL1Z9pXfN7Piapk6Ynm/B3ljrwvBytNn1V9BQkj47atS7No
+ 2BZQu93auK1oM0qUlP+z+92D2aQ/UKJO8RXn/n8m0nFbjwuoggmD6KiRDIjpXZ11kPG0yDTDdYV
+ nDvEmrJNCwMX6upgvt4fphVzfK0zMeINrOjCwNK3FKGcu18H/4qoqegQqRkr1oGchYFcAS/OuQ9
+ EJIUYhhBamWKVIFigyzR96A4pTtHK1QGX8qRssuNfiA9J+yfiGIW55x8irZJiXUX3SjDHEVqpmc
+ eZblBn5bOK9CS9w7cpjogNh5SnhG4pn8+5wTfN+E2bMzdtMcBjXKtMaLIBy1XcPtoWZ6WbcXZjT
+ F3liNApTWPQUqYR3oxWneuNxcwroK2mXIgNEf1Bepz92hzMT9zZTTr+lz1msZa50EI2qXoVYtWr
+ bri1uefuxi8AiKmzvTO5MfQiu7AKm8wTw=
+X-Received: by 2002:a17:907:2d91:b0:c55:854c:3742 with SMTP id
+ a640c23a62f3a-c56a3700bc2mr322378166b.22.1797586468045; Fri, 18 Dec 2026
+ 01:34:28 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261126190054.40844-8-bogorodskiy@gmail.com>
-User-Agent: Mutt/2.4.3 (2026-10-09)
-Received-SPF: pass client-ip=2a00:1450:4864:20::532;
- envelope-from=bogorodskiy@gmail.com; helo=mail-ed1-x532.google.com
+References: <20261218083956.76462-1-philmd@oss.qualcomm.com>
+In-Reply-To: <20261218083956.76462-1-philmd@oss.qualcomm.com>
+From: Alejandro Lucero <aleszlucero@gmail.com>
+Date: Fri, 18 Dec 2026 03:34:15 -0600
+X-Gm-Features: Aa3M54r0UjrUClzW0-OPoYC1PO7To4vRv4xl_Xc14SOfL4lDmp8MLuO5fYYGnOM
+Message-ID: <CAHDi9tqJ3qJi2=aFw+AeK6D-mc3suD40GPjPLKkp_Odr6Zo63w@mail.gmail.com>
+Subject: Re: [PATCH] hw/arm/xlnx-versal: Connect versal2 CRL to the SDMA and
+ CANFD devices
+To: =?UTF-8?Q?Philippe_Mathieu=2DDaud=C3=A9?= <philmd@oss.qualcomm.com>
+Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org, 
+ Alistair Francis <alistair@alistair23.me>,
+ "Edgar E. Iglesias" <edgar.iglesias@gmail.com>, 
+ Peter Maydell <peter.maydell@linaro.org>, Luc Michel <luc.michel@amd.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2a00:1450:4864:20::62e;
+ envelope-from=aleszlucero@gmail.com; helo=mail-ej1-x62e.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -106,98 +118,94 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-14.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-  Roman Bogorodskiy wrote:
+Hi,
 
-> Test 162 expects Linux error messages. These messages could
-> be different on other OSes, on FreeBSD for example.
-> Add a _normalize_errors() helper to cut these
-> OS specific strerror() messages.
-> 
-> Signed-off-by: Roman Bogorodskiy <bogorodskiy@gmail.com>
+Checked the QOM links and reset dispatch at runtime on amd-versal2-virt
+
+All eight sdma 0 to 7 and four canfd 0 to 3 links under
+/machine/xlnx-versal/crl
+resolve to /machine/xlnx-versal/sdma 0 to 7 and
+/machine/xlnx-versal/canfd 0 to 3
+
+Writing 0 to clear the default reset value of 1 in RST_SDMA at 0xeb5e0338
+ triggers device_cold_reset on /machine/xlnx-versal/sdma 0 to 7
+
+Writing 0 to RST_CAN0 through RST_CAN3 at contiguous 32-bit offsets
+0xeb5e0360 through
+0xeb5e036c triggers device_cold_reset on /machine/xlnx-versal/canfd 0
+to 3 respectively
+
+The hardware mapping against AM028 itself was not verified
+
+Best regards
+Alejandro
+
+Tested-by: Oscar Alejandro S=C3=A1nchez Lucero <aleszlucero@gmail.com>
+
+El vie, 18 dic 2026 a la(s) 2:41=E2=80=AFa.m., Philippe Mathieu-Daud=C3=A9
+(philmd@oss.qualcomm.com) escribi=C3=B3:
+>
+> The versal2 CRL has RST_SDMA and RST_CAN0..3 registers, but the
+> SoC never linked the SDMA and CANFD devices to it, so their
+> resets did nothing.
+>
+> Link the sdma[*] and canfd[*] children, and rename the CRL
+> "can[*]" link to "canfd[*]" to match the SoC device names.
+>
+> Offsets are from AM028 (CRL Module). Mapping RST_CAN2/3 to
+> canfd[2]/[3] and RST_SDMA to all eight sdma[*] is unconfirmed.
+>
+> CAN registers are register-API devices (mr->dev is NULL), so
+> accesses while held in reset are not discarded.
+>
+> Fixes: 9401022bcddf ("hw/arm/xlnx-versal: reconnect the CRL to the other =
+devices")
+> Signed-off-by: Philippe Mathieu-Daud=C3=A9 <philmd@oss.qualcomm.com>
 > ---
->  tests/qemu-iotests/162     | 15 ++++++++++++---
->  tests/qemu-iotests/162.out |  6 +++---
->  2 files changed, 15 insertions(+), 6 deletions(-)
-
-CC Daniel P. Berrangé. After resolving comments I did not add a --cc
-when running git-send-email, and get_maintainer.pl did not pick it
-because there is no Reviewed-by trailer.
-
-Are there any outstanding issues with this patch or the series
-as a whole?
-
-> diff --git a/tests/qemu-iotests/162 b/tests/qemu-iotests/162
-> index 4f01611886..a8aa61a837 100755
-> --- a/tests/qemu-iotests/162
-> +++ b/tests/qemu-iotests/162
-> @@ -33,6 +33,13 @@ _cleanup()
->  }
->  trap "_cleanup; exit \$status" 0 1 2 3 15
->  
-> +_normalize_errors()
-> +{
-> +    # chop off strerror() strings as they are different across OSes
-> +    sed -e "s/\(address resolution failed for -1:10809\).*/\1/" \
-> +        -e "s/\(Failed to connect to 'localhost:0'\).*/\1/"
-> +}
-> +
->  # get standard environment, filters and checks
->  . ./common.rc
->  . ./common.filter
-> @@ -45,7 +52,7 @@ echo '=== NBD ==='
->  # NBD expects all of its arguments to be strings
->  
->  # So this should not crash
-> -$QEMU_IMG info 'json:{"driver": "nbd", "host": -1}'
-> +$QEMU_IMG info 'json:{"driver": "nbd", "host": -1}' 2>&1 | _normalize_errors
->  
->  # And this should not treat @port as if it had not been specified
->  # (We need to set up a server here, because the error message for "Connection
-> @@ -78,10 +85,12 @@ echo '=== SSH ==='
->  # expected to be an integer
->  
->  # So "0" should be converted to an integer here (instead of crashing)
-> -$QEMU_IMG info 'json:{"driver": "ssh", "host": "localhost", "port": "0", "path": "/foo"}'
-> +$QEMU_IMG info \
-> +    'json:{"driver": "ssh", "host": "localhost", "port": "0", "path": "/foo"}' 2>&1 | \
-> +        _normalize_errors
->  # The same, basically (all values for --image-opts are seen as strings in qemu)
->  $QEMU_IMG info --image-opts \
-> -    driver=ssh,host=localhost,port=0,path=/foo
-> +    driver=ssh,host=localhost,port=0,path=/foo 2>&1 | _normalize_errors
->  
->  # This, however, should fail because of the wrong type
->  $QEMU_IMG info 'json:{"driver": "ssh", "host": "localhost", "port": 0.42, "path": "/foo"}'
-> diff --git a/tests/qemu-iotests/162.out b/tests/qemu-iotests/162.out
-> index f8714cb0d2..12e31e6136 100644
-> --- a/tests/qemu-iotests/162.out
-> +++ b/tests/qemu-iotests/162.out
-> @@ -1,13 +1,13 @@
->  QA output created by 162
->  
->  === NBD ===
-> -qemu-img: Could not open 'json:{"driver": "nbd", "host": -1}': address resolution failed for -1:10809: Name or service not known
-> +qemu-img: Could not open 'json:{"driver": "nbd", "host": -1}': address resolution failed for -1:10809
->  image: nbd://localhost:PORT
->  image: nbd+unix://?socket=42
->  
->  === SSH ===
-> -qemu-img: Could not open 'json:{"driver": "ssh", "host": "localhost", "port": "0", "path": "/foo"}': Failed to connect to 'localhost:0': Connection refused
-> -qemu-img: Could not open 'driver=ssh,host=localhost,port=0,path=/foo': Failed to connect to 'localhost:0': Connection refused
-> +qemu-img: Could not open 'json:{"driver": "ssh", "host": "localhost", "port": "0", "path": "/foo"}': Failed to connect to 'localhost:0'
-> +qemu-img: Could not open 'driver=ssh,host=localhost,port=0,path=/foo': Failed to connect to 'localhost:0'
->  qemu-img: Could not open 'json:{"driver": "ssh", "host": "localhost", "port": 0.42, "path": "/foo"}': Parameter 'port' expects a number
->  qemu-img: Could not open 'driver=ssh,host=localhost,port=0.42,path=/foo': Parameter 'port' expects a number
->  
-> -- 
-> 2.56.0
-> 
+>  hw/arm/xlnx-versal.c      | 5 +++++
+>  hw/misc/xlnx-versal-crl.c | 2 +-
+>  2 files changed, 6 insertions(+), 1 deletion(-)
+>
+> diff --git a/hw/arm/xlnx-versal.c b/hw/arm/xlnx-versal.c
+> index facf92b45cc6..59f1eb416590 100644
+> --- a/hw/arm/xlnx-versal.c
+> +++ b/hw/arm/xlnx-versal.c
+> @@ -1693,6 +1693,11 @@ static inline void versal_create_crl(Versal *s)
+>      crl_connect_dev_by_name(s, obj, "uart", map->num_uart);
+>      crl_connect_dev_by_name(s, obj, "gem", num_gem);
+>      crl_connect_dev_by_name(s, obj, "usb", map->num_usb);
+> +    if (ver =3D=3D VERSAL_VER_VERSAL2) {
+> +        crl_connect_dev_by_name(s, obj, map->zdma[1].name,
+> +                                map->zdma[1].num_chan);
+> +        crl_connect_dev_by_name(s, obj, "canfd", map->num_canfd);
+> +    }
+>
+>      sysbus_realize_and_unref(SYS_BUS_DEVICE(dev), &error_abort);
+>
+> diff --git a/hw/misc/xlnx-versal-crl.c b/hw/misc/xlnx-versal-crl.c
+> index af6bf912ad48..bf7befbabe1b 100644
+> --- a/hw/misc/xlnx-versal-crl.c
+> +++ b/hw/misc/xlnx-versal-crl.c
+> @@ -746,7 +746,7 @@ static void versal2_crl_init(Object *obj)
+>      }
+>
+>      for (i =3D 0; i < ARRAY_SIZE(s->cfg.can); ++i) {
+> -        object_property_add_link(obj, "can[*]", TYPE_DEVICE,
+> +        object_property_add_link(obj, "canfd[*]", TYPE_DEVICE,
+>                                   (Object **)&s->cfg.can[i],
+>                                   qdev_prop_allow_set_link_before_realize=
+,
+>                                   OBJ_PROP_LINK_STRONG);
+> --
+> 2.55.0
+>
+>
 
