@@ -1,87 +1,88 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5A0F606A32D
-	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 16:10:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1551F606A32D
+	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 16:10:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=nVGCKotA
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Og4ABOX5
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeaWB-00038X-Ui; Fri, 18 Dec 2026 11:09:16 -0500
+	id 1xeaWD-0003MF-MP; Fri, 18 Dec 2026 11:09:17 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xeaUp-0000t7-FC
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 11:07:52 -0500
-Received: from mail-wm1-x336.google.com ([2a00:1450:4864:20::336])
+ id 1xeaV4-0000zI-49
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 11:08:06 -0500
+Received: from mail-wm1-x331.google.com ([2a00:1450:4864:20::331])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xeaUn-0000DE-Mg
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 11:07:51 -0500
-Received: by mail-wm1-x336.google.com with SMTP id
- 5b1f17b1804b1-4bc2f602ac1so15273655e9.2
- for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 08:07:49 -0800 (PST)
+ id 1xeaUw-0000zn-Bb
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 11:08:00 -0500
+Received: by mail-wm1-x331.google.com with SMTP id
+ 5b1f17b1804b1-4bd8494aa62so18451295e9.2
+ for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 08:07:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797610068; x=1798214868; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=Uyo4NjTl4rcJff8W242OupeJLQ5zeeRED52htIsEaac=;
- b=nVGCKotAEXv8QW5XpCMfV3ViFBQiWGEDzDt0H9mhsvu9gKdOv2D+Op3TcW0iZ+hG+5
- l20tZKU3hU9ousTnDZcUJ+lNaEaNEpzHgcnvxTj4pSB3pGDHpdtlNCYZONhNsFm3Vtl8
- Cci1R04b6pzIR/WZt053qV4qsLnkQLGloP1eNwP/ZpuuvIOgWQFY0Pc2a1Zek4qHFQPs
- DA58cM1EL2xaqUHPJn8Z6m8XwowzIXfoe8//z05Vw8Xw9IVjmrjhCKryHvs5jZL6jCDt
- yCjPGbCfdBlUofVtIV18XP6chcKzSVsWcM0185Sy4FINmGFd/m1ZfYbBV1UE/oiyINqN
- 0a/w==
+ d=linaro.org; s=google; t=1797610076; x=1798214876; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=9thCv9WbAJHhUgRNchujEwMLp5Oh6XMN99h76OiVtDE=;
+ b=Og4ABOX53Caq9Tf+k7Ff0onBXRkTYgaf6XjnySJ4UfszogRlxBgcOt4wTbTWA6zaL8
+ Z54anCgTFe8hXT+BXWhvh7YfCGrtbZDpPi4dt5JmlVXKZIbN3OrXnxnYlhCkwbuZc7JN
+ gc3Mprhv2EQlV3BFZiED7bvR0EUiDk/F7d8qa1P4msaa2gpCmGaUhWtmmwHZKVhsb5jD
+ lA5SoXLPAfEKnuBER017FGJFtMAeSy5H1AGOX2MeVOcM2Uolay8i8mKIbTn1GILN2kfk
+ LJZKyLMG+g3RoAj0+9U4YAgtIOwFX1KFxh+t4MAH045qfEG2tSSveW7qpB7DMSZ8f1JK
+ f5mw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797610068; x=1798214868;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=Uyo4NjTl4rcJff8W242OupeJLQ5zeeRED52htIsEaac=;
- b=hlFPbOQ8WMuRPp9jqfG2o3uCksfP/oFkBkDA5SpNAgCSe04/4ZQXDBJ+W05nuaZ7k/
- FTtRTQWPj/RISvWo5hS65f80N0+TO9SHDo4moxKHjUov83A+jd2bVuI9M//VRpqei/7M
- Mim9qAEd3AMPUjRR3xRf9t9VfJBojN2rsY6WtBwmeT0Si1j7Q7aAsNCBRp7VMCYwgsqG
- SVlSSAoSu2fhliqakRAA2mgtV3/zBUl84G/OuT7IQgFXXmdoEA96BGE0nqOSWFUqFUjU
- 7b7cm+qfCqm9U2qXtbvdBaet1Zd30PrhGHB20OX3A2pL9u544bli/IZzJFJFBJ/q5efM
- /MIQ==
-X-Gm-Message-State: AB4q+uH188GCcBdzpv7rCTXNC/fZ24PUGiO3Q/uCcEDV2CA82M6R0//s
- Djem+tLIjFtQEcOJHIjeHTZ9yULepS8n9ke7ox1zWnmWOaqdBMHI4khpWshS+ubJGa320bQCSZ5
- Oq2n20ZQ=
-X-Gm-Gg: AZFdTZc1Eq3OwMy51WxpqIbG3MXmKIrtrVbFtjOYb0nRRxNE23w3Kfv1KtIbQtg9TiL
- DAqFScNGsNmZ7DDOhZlTNfSnzd/eUSxdB0krJg6D8Ill7mgKWBwm7BbSCGy0ai50w3off6K0hRA
- +bNZp3zQNC9+hojkKiq5Z9OSYGgIcQCQUWMIXeDMAMTnYRRw78KQQ0fyxMqnQeQnuOWH/Up/wA3
- m4aomBBYViOk8FrsdsfgRn0YJR5U2cG3g2EwEACxHufOfPyt+owIw60sZgHMZ1v60mR+BbN+0RU
- x/zQctwcawpOZzZzRpNGCx7f+kgXk3joKJ/LSyiFLowBftuodhNykuooO1gyz7GQI94fWWIGZCR
- +7yt/wkPD4wZipbrM3CbLaoeBD4XN9yi6r91Wfun+j1u5LyfHRT1zvxf81WlEMkNKwbNLu5GWcf
- p2hjVCKb14IGPJuVyqQzT8lSx7u5EXOVI+kKWiguPjfIL79xV4SEsS7uU4tqcrL47a+DbamzxCK
- v0wbX9uXfIPLngONgWR5dhvkkU4UfvUU5+w+vBQrm0bDy5PeU4AIcUHGX7xuZxW3UGIAi3+WdsL
- bzSMQ1mapwUtoXb4OxiDv1gqI86DPGy2wPO19J1/nSfkeGgcbJjehHxKWJQHvSK3hGFWSLkv2JE
- 3D2tR5aCl9bCLm3CbbEYH4D3AmwHJ6v5BiGzhuDVqRJqHhH0z7F4zZpxU
-X-Received: by 2002:a05:600c:4ecd:b0:4bc:1dce:fa57 with SMTP id
- 5b1f17b1804b1-4bd9e0eeb4emr108116825e9.35.1797610068036; 
- Fri, 18 Dec 2026 08:07:48 -0800 (PST)
+ d=1e100.net; s=20260707; t=1797610076; x=1798214876;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=9thCv9WbAJHhUgRNchujEwMLp5Oh6XMN99h76OiVtDE=;
+ b=0GD8o589h4V3xsqYv0z/6N+ic8EPAHP5NQhS1FNuXgoTeYrxsc48hkLz+0f5Q/aWnL
+ A/TL3kvE8WZpqQjiT/99L8GcvDeijpB7/hblRShAMmGzKcFtiA0OOfJWOX0MWhdGmV+N
+ lD7pMAlltXDN5c+OP341/EshWW6b7nRcYwm/pWbQRUOwXax7ZukPtNkIXx41E7OS/ZzM
+ cEMqkaW9zjzrppjWndnoOLVxk8SiTUQFpYknMd5r4ggWvu7pw0zmwvqU4SeGmUoP28RN
+ WyE6w+JgfW50cSo3AqCjT7A3HUxksFWOKje53mdeqwHtVOunMQNdjnENMw8lcYApzgCG
+ DD8g==
+X-Gm-Message-State: AB4q+uE9hc2HxsKuZeOqIwknqywWQ0d3/1ZiI/06OEMUZsIPd8P/Hts0
+ KOgiR4aQQj/mH5AGaftOZNBvL3MdL5BuDTGwbr7btmyHxeNBG1ClG4RQj7XrZb7S9m/Eo+YGTE0
+ DScgT4cs=
+X-Gm-Gg: AZFdTZczxSbvCMiiRjpcZ/jy6JQ2M6JdQwETxx0aENVDSj/12wvI/uJkzC/5LwA9PPl
+ i2zSqm8p33AD2nNRoJye2pdfQzGeylFgXzeWz+N1qTdhKRxiqu7ufJKNtbgXwCcjVNm3Nc0TV8V
+ 1TcG0eOpX9sjzB2iyMIB84xCjFgLFmJYRRuZTuFVTkyMye/ZVp+BXbN4UMoZgIUkMwMXS2HuxDc
+ jZi2+EsSIAxI+leO95jBSN5s8YDAM8iWGKuUNfL3F1PN+g13nNIsP1uzWJUQd5MgUk2VQPXDBZw
+ I1OgUzGw7UHjKQDE6ky31XoVZ2uIRHg2GG6GUS8IyAkcCfez9d2jXWpfet62WD/2k2Ro1Z0G5hi
+ A7zBKGMg3mprFXte08efyHHtUkTLemqFOHswWI1JLgBDfuSLtf+7W2OE+cmFnmvMpvG4clTEYnk
+ 8DIw/QoRjJzQb6xwDcWSOvlkz2Wa9oysrFad31LLIl3adtom2DRRagumwSx2wn2T06l3d8SuEQd
+ xf0/x43dpezrUD5T3dD+ts4sEndmjKvn8zkY2qPxwXOEl0Ilqvl/HdBTj9dxUTZEb3Hvvqv4Bxx
+ Z8OPO1xJ1YbQ6ntSQl21RAeuaW3G4+wVEX5bUG12u2ZBVfBcI4WM1DIv057lMSLY0A2Nh6YWwNa
+ iBtcpr5LkGQiw0+3VzDX1MfmyayGjiRQ8rfJun+lS2kMaTHwjDSkNsWW3
+X-Received: by 2002:a05:600d:82e5:b0:4bd:9759:e0d with SMTP id
+ 5b1f17b1804b1-4bd9e0baff6mr106515645e9.16.1797610076441; 
+ Fri, 18 Dec 2026 08:07:56 -0800 (PST)
 Received: from lanath.. (wildly.archaic.org.uk. [81.2.115.145])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdae2a9581sm6371875e9.4.2026.12.18.08.07.47
+ 5b1f17b1804b1-4bdae2a9581sm6371875e9.4.2026.12.18.08.07.55
  for <qemu-devel@nongnu.org>
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 08:07:47 -0800 (PST)
+ Fri, 18 Dec 2026 08:07:55 -0800 (PST)
 From: Peter Maydell <peter.maydell@linaro.org>
 To: qemu-devel@nongnu.org
-Subject: [PULL 11/42] qtest/arm-cpu-features: Replace __builtin_clzll with
- clz64
-Date: Fri, 18 Dec 2026 16:07:05 +0000
-Message-ID: <20261218160736.656188-12-peter.maydell@linaro.org>
+Subject: [PULL 19/42] hw/i2c/omap_i2c: Remove omap_i2c_bus() helper
+Date: Fri, 18 Dec 2026 16:07:13 +0000
+Message-ID: <20261218160736.656188-20-peter.maydell@linaro.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261218160736.656188-1-peter.maydell@linaro.org>
 References: <20261218160736.656188-1-peter.maydell@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::336;
- envelope-from=peter.maydell@linaro.org; helo=mail-wm1-x336.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::331;
+ envelope-from=peter.maydell@linaro.org; helo=mail-wm1-x331.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -107,43 +108,48 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Khushit Shah <khushit.shah@nutanix.com>
+From: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 
-__builtin_clzll(0) is UB, which happens when only a single SVE vector
-length is supported (e.g., vls=1 and max_vq=1). This leads to a test
-failure on GCC 15.2. Fix it by replacing __builtin_clzll() with clz64().
+Last omap_i2c_bus() caller was removed in 2406e1e79f76
+("hw/arm: Remove 'n800' and 'n810' machines"), remove.
 
-Cc: qemu-stable@nongnu.org
-Fixes: 6fa8a37949d9 ("target/arm/cpu64: max cpu: Support sve properties with KVM")
-Signed-off-by: Khushit Shah <khushit.shah@nutanix.com>
-Message-id: 20261209143039.644003-1-khushit.shah@nutanix.com
+Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+Message-id: 20261216142901.61930-3-philmd@oss.qualcomm.com
 Reviewed-by: Peter Maydell <peter.maydell@linaro.org>
 Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
 ---
- tests/qtest/arm-cpu-features.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ include/hw/arm/omap.h | 2 --
+ hw/i2c/omap_i2c.c     | 6 ------
+ 2 files changed, 8 deletions(-)
 
-diff --git a/tests/qtest/arm-cpu-features.c b/tests/qtest/arm-cpu-features.c
-index 7348fb8d28b..98c83661ed0 100644
---- a/tests/qtest/arm-cpu-features.c
-+++ b/tests/qtest/arm-cpu-features.c
-@@ -572,14 +572,14 @@ static void test_query_cpu_model_expansion_kvm(const void *data)
-             g_autofree const char *name = NULL;
+diff --git a/include/hw/arm/omap.h b/include/hw/arm/omap.h
+index 86438166cea..9f744ac5e41 100644
+--- a/include/hw/arm/omap.h
++++ b/include/hw/arm/omap.h
+@@ -311,8 +311,6 @@ void omap_mmc_set_clk(DeviceState *dev, omap_clk clk);
  
-             g_assert(vls != 0);
--            max_vq = 64 - __builtin_clzll(vls);
-+            max_vq = 64 - clz64(vls);
-             max_name = g_strdup_printf("sve%u", max_vq * 128);
  
-             /* Enabling a supported length is of course fine. */
-             assert_sve_vls(qts, "host", vls, "{ %s: true }", max_name);
+ /* omap_i2c.c */
+-I2CBus *omap_i2c_bus(DeviceState *omap_i2c);
+-
+ struct omap_mpu_state_s {
+     ARMCPU *cpu;
  
-             /* Get the next supported length smaller than max-vq. */
--            vq = 64 - __builtin_clzll(vls & ~BIT_ULL(max_vq - 1));
-+            vq = 64 - clz64(vls & ~BIT_ULL(max_vq - 1));
-             if (vq) {
-                 g_autofree const char *name2 =
-                     g_strdup_printf("sve%u", vq * 128);
+diff --git a/hw/i2c/omap_i2c.c b/hw/i2c/omap_i2c.c
+index d6e28a1a899..22bbefadb49 100644
+--- a/hw/i2c/omap_i2c.c
++++ b/hw/i2c/omap_i2c.c
+@@ -542,10 +542,4 @@ static void omap_i2c_register_types(void)
+     type_register_static(&omap_i2c_info);
+ }
+ 
+-I2CBus *omap_i2c_bus(DeviceState *omap_i2c)
+-{
+-    OMAPI2CState *s = OMAP_I2C(omap_i2c);
+-    return s->bus;
+-}
+-
+ type_init(omap_i2c_register_types)
 -- 
 2.43.0
 
