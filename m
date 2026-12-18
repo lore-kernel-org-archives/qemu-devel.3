@@ -1,103 +1,103 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1084F606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ABD8606A32E
 	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 14:09:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RUcknpGg;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=W35QBM9w
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NrJzNH1I;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Up9o0AA2
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeYdh-0003Er-Qb; Fri, 18 Dec 2026 09:08:54 -0500
+	id 1xeYeL-0003mf-3B; Fri, 18 Dec 2026 09:09:35 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xeYdb-000300-6z
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 09:08:48 -0500
+ id 1xeYdq-0003P8-Gq
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 09:09:07 -0500
 Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xeYdZ-0007zS-He
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 09:08:46 -0500
+ id 1xeYdo-000815-I6
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 09:09:02 -0500
 Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BIBfsVC2436754
- for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 14:08:44 GMT
+ 6BIBfthT2436781
+ for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 14:08:59 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- 7cVia1gEKuKgCDGidondU9OjGp+Rm4TUJVJItMc8D1U=; b=RUcknpGgQsM8xIzM
- zyLi2zSwsTSwVlOC35knlaGkB1ikkb92FbHRVpX7Su+kmza6NfpfeUFmQnWaBp/b
- pghOGjVGgA58TwuQh1uTw1QGY8R964Zu+kVGzioRWKReI61DhLsKJQmlX0Unh8pi
- KILMe8czhs6lvOzjoK9+wemYebiPb/GPxq/t19YSxp41UTldh8WiPS90lyb9IEXn
- NbCCGIGVneFnxU4l1wL60lpv/R+n4Z+wwuPAenWd/UGo9mfIpSPV9UzkPEV78m+w
- 94rK9eduoxM7rbOOQhB6pyE0qgu0+4U6d/4xxF+dUWrv80l7OFrMqBYcFmvjnC/i
- VH63og==
-Received: from mail-ua1-f69.google.com (mail-ua1-f69.google.com
- [209.85.222.69])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmt4a2yj9-1
+ I0MZJ3PP8KDQ2/S59WCtcCjUfPtEwzwRADk7yJ6HGug=; b=NrJzNH1It2wsO0P5
+ +RVS2YodUNHqdEnxCow8VGs3IUoqu0+8rn3QHhLniKupBmyuqd9PaPEmM1f+Yx91
+ OrhHFHY28YUTZud1rDvsfZS3zuektrc4vqxy5sEffSVFzo54B2z/50OgGMkBqRd0
+ 2JdcB946Aq+La7e3TMcIaRqPehXqFAp3VCTH9ltGOFAww9aX7tzF6jHTyP3HXeRu
+ 0oy1jqYoPUX64Op8Mq6cBYKeEbnV3OWVmooH8X5Jl88V8RyyHwCu5K2+jbGDVjpX
+ UsKruaxqiWD4B7SsRLbylmE8KcMBr3yPf4Slm718XoQCX8F8nxdbqAu8NDBsrN/n
+ c1FYJg==
+Received: from mail-ua1-f72.google.com (mail-ua1-f72.google.com
+ [209.85.222.72])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmt4a2yka-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 14:08:43 +0000 (GMT)
-Received: by mail-ua1-f69.google.com with SMTP id
- a1e0cc1a2514c-9a1861bbd49so271826241.0
- for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 06:08:43 -0800 (PST)
+ for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 14:08:59 +0000 (GMT)
+Received: by mail-ua1-f72.google.com with SMTP id
+ a1e0cc1a2514c-9a182a840abso253748241.0
+ for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 06:08:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797602923; x=1798207723; darn=nongnu.org;
+ d=oss.qualcomm.com; s=google; t=1797602938; x=1798207738; darn=nongnu.org;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=7cVia1gEKuKgCDGidondU9OjGp+Rm4TUJVJItMc8D1U=;
- b=W35QBM9wKfJb4n/rfTW+VB/YazurnucjXUi05TBnGwL+op2CU9hEg1fTXkJ5EWG5CP
- qyHnEtOIkMWbre/fiITT/hEtWLjkHk8gFTceH1HINCFtvWRZGplp0G6rqXXZ7qEFZZqH
- fuyhMj4J3rhYhnRx4tS5ha3UR6lh2NQ3NXG1kpmkxr7wuQU1fa712qPMcR2Awb+iTlaj
- ATpPPoy9A91KlyDCXNg8eS2CKtd1zR7LkoBGUnH6w0Ik7jqPRAyLoxtK0La8/HT9EkEi
- 8wGlIvhQHXTOtaoZ6Ee9R7+4TzAo4jWKCFAZ3QR/wk0c6AarPG7pwvrHMKuQKezI8KOV
- j8HA==
+ bh=I0MZJ3PP8KDQ2/S59WCtcCjUfPtEwzwRADk7yJ6HGug=;
+ b=Up9o0AA2ZKA1dztn2Whxa8x4kDZhhuDysXHk9hwJFML8znX0viN+IgiNn1M3aKRzvO
+ gkaEekEa1y6Kk4osUueze23Bt8hepdfxAJpgOJdLK5l1Vo7SzfaudiNwHb3BTsJJt+HO
+ 4YU1VdibMYhSZJ8FTPFjqfs2SL+SnvN1O6GWPU3tPD4GaMVq8yA6Bl73RzdLWS3QhMjQ
+ hQDS81e9ydNgRovNw7432H8fBy0UOgnREJBL9fTky6mOS5/5s436Qkvhdahy1Z1sR5L4
+ FNdEkganFdGis7ei0VnwhbGzPCIQ7v7DNU6lSwjokj07FUWgqI9bWfczI1/BuE/nS3Fm
+ A8kg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797602923; x=1798207723;
+ d=1e100.net; s=20260707; t=1797602938; x=1798207738;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=7cVia1gEKuKgCDGidondU9OjGp+Rm4TUJVJItMc8D1U=;
- b=NYi1Vq2+WgDS0OuKv6veIhJEr3ficL4WxNZ7A4jG5ZuAk1dft1XDjb7HRVoKLT8Oof
- RFI7xz67bsFMG87JzSPxBD434JcKhP1ZeRanNe1KjByjmKbEOajyB0mmjkY5g48ajnG3
- gYwLBcr8tkVK0qQ1Kc4fEpgjJ6jmRXQcr7n6AZHe+P9dmQ4OrN6mAOI0ETvn3FfML92s
- 6f4u9+WSxAziI65DmJYoSE55f4uRYJmnt6/1QbWV9nMMrNSnO7bJYoCLqokrQvKH3J5/
- B0NXdJ3ekYazwAXwAJ/IPANK3gVevpl6Ly2Q+AxAxhTu65H9BywEaFN4UXrYEWvDmoPB
- K+8g==
-X-Gm-Message-State: AB4q+uFft4aPG9Xc5OFA7bLOC3jVcfSO2Hdv4S3CDOvhDRIRo1NYX3Y+
- /0vP0sT1YSqOeqmSyPFYCOIDaL+w+PyICD4+Cp2zQyn8Ebio6QAJPv53kHNWhaYvTimIj/hjbOD
- HXUnn6jVOUeujvdnACq9xDscJbgZohpNQM3pCzUUhzzfGScOp6z3LtuMfA80nzmCJMw==
-X-Gm-Gg: AZFdTZf892JDwhsfZoNcru/77sSQXgSUmMTxuxPI59MIBjRI9d+yZSUoPGKWu4D0iGO
- zgc3dxan5Up1xVG6zSu4PMMZcK6ACR8N+SXUx2yhus6mgTHqekCv9BMJcSZmYCVyKug9Y74od3Y
- /6TJgMEl8N2JBkjdhjBTjPv5yPaKg8v4yl4Xz1/TbM5DbvSSkXsY2E1nKWqyu616YBrStIt6HXt
- VhCtwTx/HTDSMurqSLuj43+sHSv+5gUMt783IvomR2bWWuekkgzagp+lbbqTjzxDofENJpzay/x
- QcAPIQ0H8celkv6FwfzxQy7S1aYHvkBaCvNwzh5usXs+xj1P5JDNnX9w2MPuNW55TJzvrzKRShq
- wFEtE5olDpNtDzlJpi5iNdAgm+KlhHi21rHUY1PkenC0EKLcOheGRzmIuMLtJqFI9Jg0HnyT0Ip
- /Q26bkZ7yvEJiKdXn7IhsAxGph
-X-Received: by 2002:a05:6102:f97:b0:7a6:cd7e:72db with SMTP id
- ada2fe7eead31-7dd6c357fc1mr2558040137.26.1797602922345; 
- Fri, 18 Dec 2026 06:08:42 -0800 (PST)
-X-Received: by 2002:a05:6102:f97:b0:7a6:cd7e:72db with SMTP id
- ada2fe7eead31-7dd6c357fc1mr2557991137.26.1797602921862; 
- Fri, 18 Dec 2026 06:08:41 -0800 (PST)
+ bh=I0MZJ3PP8KDQ2/S59WCtcCjUfPtEwzwRADk7yJ6HGug=;
+ b=CUkEpdgNYWo8h7Ki7N8EgXm81dZIGwbzekfIkRCumUCa6lgwgwUBShcRM4UPuCCenR
+ zC22qpBEV0zDJtZF7udRgX3M9J3XLwUvj6tfBcRbVIAw3MZdk7pAyVzPs9QPgLpMVRam
+ bYLqYGHDWIB+NYBTAM/13dG2M49qmaIhI9lJZdTJPJeCcBZYBaegVV2tDejE0kkFr5jY
+ 3JF1UDEMRcpjNn4eGSDn8NiZIKETPrzY8LCs+4qiN1qYyRdtM1Wuw0eKo0RNbYZKDSdD
+ FPWLMnwPmJLEUCbNxjpNhktoe/mPpeRlG0DfU2hLiSVuyac9z4I98HrfKmUA1b2AKq9X
+ 3FBw==
+X-Gm-Message-State: AB4q+uEM20MMg26CZjkSXC/RRjewLmbTipuk9N3TkMjWFtqMlVmX9Bru
+ zJldub6s5B5LSP13qj/97nMsgte1kaqz1lzj6VG2OslzH05ycWk30Pag1dL6JPuQ7VxsKxl0WBy
+ OyuXZbVVrfKtUiH20KYkhz6HiS+dldCkDiQDIBe+lbRk0KLmbzxreOTsjMduqO740Og==
+X-Gm-Gg: AZFdTZfHEaf+frzyZsbPmp1SMYCtaNYDCGUpmWiCVqUyOXc41FQgXOh+sqO1M0ei2wi
+ H1rUjNJQ65FN7skb/eN4viBdWffMC1+kqJayFUVrQKR5nr/bzgUsgL7s0IwexbZMZTzdswTgVkF
+ EU0BTJYhNcGtlf1NTXoscW9gEaYknZIqq/Y87NSdmYTPjOEeF0x+sdYI/nhhdWg9OJ9wCGNaIqY
+ kQPH0R4jsyPvXojNspW3EtFvMwhiKjEhNSN74x0xBWIA/lfxUutDTAOMLR/43ep+KKTq69nsp3m
+ gStrss9pm4cklno+hx0UHabqEcua+xbzsapczBnYV4IL5C7zZGdwbe2UP/r9sgVJuOFfVgg6M3W
+ ggIgWKTVG3v5YoMeQxYTnO58BSehQIdwgVJ/0vqvw8Qk4w9bL5K/lMXYbNoL4n7CwTzHMX1C3ap
+ lgtNmuT4WuxYD4mFyE/chSyzjZ
+X-Received: by 2002:a05:6102:2920:b0:7dd:83e8:3159 with SMTP id
+ ada2fe7eead31-7dd83e83479mr329347137.24.1797602937902; 
+ Fri, 18 Dec 2026 06:08:57 -0800 (PST)
+X-Received: by 2002:a05:6102:2920:b0:7dd:83e8:3159 with SMTP id
+ ada2fe7eead31-7dd83e83479mr329267137.24.1797602937238; 
+ Fri, 18 Dec 2026 06:08:57 -0800 (PST)
 Received: from localhost.localdomain (pmd666.hd.free.fr. [82.67.153.177])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ea5c8e6f9bsm18928386f8f.54.2026.12.18.06.08.40
+ ffacd0b85a97d-4ea5be5c7cesm19944873f8f.24.2026.12.18.06.08.54
  (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Fri, 18 Dec 2026 06:08:41 -0800 (PST)
+ Fri, 18 Dec 2026 06:08:55 -0800 (PST)
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
 To: qemu-devel@nongnu.org
 Cc: Mark Cave-Ayland <mark.caveayland@nutanix.com>,
  Paolo Bonzini <pbonzini@redhat.com>,
  =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  Peter Maydell <peter.maydell@linaro.org>, Peter Xu <peterx@redhat.com>
-Subject: [PATCH 1/4] system/physmem: Advise against physical_memory_*() in new
- code
-Date: Fri, 18 Dec 2026 15:08:29 +0100
-Message-ID: <20261218140832.4251-2-philmd@oss.qualcomm.com>
+Subject: [PATCH 3/4] system/dma: Document dma_barrier() and the _relaxed
+ helpers
+Date: Fri, 18 Dec 2026 15:08:31 +0100
+Message-ID: <20261218140832.4251-4-philmd@oss.qualcomm.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261218140832.4251-1-philmd@oss.qualcomm.com>
 References: <20261218140832.4251-1-philmd@oss.qualcomm.com>
@@ -105,25 +105,25 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=Kf9HIgYD c=1 sm=1 tr=0 ts=6b253e6b cx=c_pps
- a=UbhLPJ621ZpgOD2l3yZY1w==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
+X-Authority-Analysis: v=2.4 cv=Kf9HIgYD c=1 sm=1 tr=0 ts=6b253e7b cx=c_pps
+ a=ULNsgckmlI/WJG3HAyAuOQ==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
  a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=EUspDBNiAAAA:8 a=je5kEs462Bz8ys3LGw8A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=TOPH6uDL9cOC6tEoww4z:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA1NiBTYWx0ZWRfX53H8mQoX9cP0
- Omxm+c/TlXHtQqSfYsMCootu2Hx2oUj0SJWCYXPVIxwmhQ+PuXLGmJuX7/UYwIBEJSZ0flHOD1f
- RUi39SPjwHOl98iKr16NyLRSd3oejB+kbMKhfoX8L0SUAwVo2//iZliJxJjSSm4mGQ+vrjmBbjg
- i3S9d9v64SccJiZD5j4sEYYcpguMqP6zDXTg+D/RVih5yUMBbJ0vpxz4Uy+I43HN4L1QHissOu6
- WinxiCKW9KW8sbHULR81vqi1+yTkxVfI7QfzDGilYnsed0C6oOKrPmU5PI819hb1siQke2OWFSA
- 8NEuliY48NEoUyuh6Dxz5K1wBxmWzUkG4wZmdoLwm78v7WAOIAUG865w59Qi9mF81KpAKJcH8+S
- 0Z0kybuzWkFTz5vB+XLmTJppJBfG9pZpl5m8SlOs7B+Nz4Tbzw33ehPfdj7Hahx/SsCAdPQPhdM
- LKf92As3e9AyGKOBp0g==
-X-Proofpoint-ORIG-GUID: -glHgUrJwxgWiTs5ZWiGrJNBA1FOhBnR
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA1NiBTYWx0ZWRfX8k0KxggRod4g
- 83OTpPhGLpOs7dtxwUVyDAPx+z44l170bp8SxySZ3vPfMRT9j5MoUIg2nuzm5MDbsq+BqHXrXNo
- Cz2/ZZUffzY2L8cfCWANsHjljXM5RTI=
-X-Proofpoint-GUID: -glHgUrJwxgWiTs5ZWiGrJNBA1FOhBnR
+ a=EUspDBNiAAAA:8 a=Y6nM5v6DpIJWKSOtvIkA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=1WsBpfsz9X-RYQiigVTh:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA1NiBTYWx0ZWRfXzIVqWiWUiraq
+ kTsmK4Ca1ZCTpsN8I1xD54ZC0jFy1G+annz4A5A3GbzJyzGvqdll3IxO8qvHh5kHOwYOVFwLP6U
+ v7hEenJuXjhVZlPO9TeHOLqdYjZSQe8f+UDOihK+Cr0e65xZHSyaqD7LhWDXRn33V7se40QCekO
+ O5Kki3zbiuAby2DdxJKjvDo2tEaIvmYdMt27BWT8JjYB7UxLtcwEvh11uFZacIgcayJtuc2pR7O
+ o1MnIPaBI9l0U7zhEQItAE36g2JqAxMhBz/iXYan0KmvgVQcOVFSBMjW8XMkBC4G6PI9Qi43VyG
+ nOIBbO/fs5L0RQekEhrEkddiz/74Sss90mqhJ6NjO8GVsGDPDwrN5/lBt3rAZ3evvJDLV1vkUE3
+ X7EsF+AhxR0Vo2GAhQy4s/xZy6P+HmKDt06oxD4hL2wKMhfHmTtsjcUQUo/XIj5jGoVgHaH0/X0
+ wxwvZsfonN+YP0zj2LA==
+X-Proofpoint-ORIG-GUID: 7T5hji9j1vTE-Dw1hmgEu9LdqwYDyR6N
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA1NiBTYWx0ZWRfX3Bq4OZTInYd2
+ 19xjG+Z3NrSv/fcJrzzuk2dML0Y0uYH0PT1r9HPv0llIJUujea1FaqEHtz7tOanO1EM+AhfmXO5
+ AZgwQGCFuSus/Dyc8clqQAycxiGBcWc=
+X-Proofpoint-GUID: 7T5hji9j1vTE-Dw1hmgEu9LdqwYDyR6N
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-18_03,2026-12-14_01,2025-10-01_01
@@ -159,41 +159,92 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Commit 54ec3bf9da8e ("system: Document cpu_physical_memory_*()
-declarations") updated docs/devel/loads-stores.rst to recommend
-address_space_*() on an AddressSpace a device owns, and mark
-physical_memory_read() and physical_memory_write() as legacy.
-Remind that information in each method documentation.
+Add kernel-doc for dma_barrier() and the dma_memory_*_relaxed()
+helpers, saying that the latter skip the barrier.
+Note that dma_memory_set() calls dma_barrier().
 
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- include/system/physmem.h | 6 ++++++
- 1 file changed, 6 insertions(+)
+ include/system/dma.h | 38 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
 
-diff --git a/include/system/physmem.h b/include/system/physmem.h
-index c47b378025cb..093cb92ab6a6 100644
---- a/include/system/physmem.h
-+++ b/include/system/physmem.h
-@@ -42,6 +42,9 @@ void physical_memory_unmap(void *buffer, hwaddr len,
+diff --git a/include/system/dma.h b/include/system/dma.h
+index 0bc7f34ed09b..cba093f80927 100644
+--- a/include/system/dma.h
++++ b/include/system/dma.h
+@@ -43,6 +43,14 @@ struct QEMUSGList {
+     AddressSpace *as;
+ };
+ 
++/**
++ * dma_barrier: Order DMA accesses against concurrently running vCPUs.
++ *
++ * Called by dma_memory_rw() before each access; the _relaxed variants skip it.
++ *
++ * @as: #AddressSpace being accessed
++ * @dir: indicates the transfer direction
++ */
+ static inline void dma_barrier(AddressSpace *as, DMADirection dir)
+ {
+     /*
+@@ -87,6 +95,18 @@ static inline bool dma_memory_valid(AddressSpace *as,
+                                       attrs);
+ }
+ 
++/**
++ * dma_memory_rw_relaxed: Like dma_memory_rw(), without dma_barrier().
++ *
++ * The caller is responsible for ordering against concurrently running vCPUs.
++ *
++ * @as: #AddressSpace to be accessed
++ * @addr: address within that address space
++ * @buf: buffer with the data transferred
++ * @len: the number of bytes to read or write
++ * @dir: indicates the transfer direction
++ * @attrs: memory transaction attributes
++ */
+ static inline MemTxResult dma_memory_rw_relaxed(AddressSpace *as,
+                                                 dma_addr_t addr,
+                                                 void *buf, dma_addr_t len,
+@@ -97,6 +117,14 @@ static inline MemTxResult dma_memory_rw_relaxed(AddressSpace *as,
+                             buf, len, dir == DMA_DIRECTION_FROM_DEVICE);
+ }
+ 
++/**
++ * dma_memory_read_relaxed: Read from an address space, without dma_barrier().
++ *
++ * @as: #AddressSpace to be accessed
++ * @addr: address within that address space
++ * @buf: buffer with the data transferred
++ * @len: length of the data transferred
++ */
+ static inline MemTxResult dma_memory_read_relaxed(AddressSpace *as,
+                                                   dma_addr_t addr,
+                                                   void *buf, dma_addr_t len)
+@@ -106,6 +134,14 @@ static inline MemTxResult dma_memory_read_relaxed(AddressSpace *as,
+                                  MEMTXATTRS_UNSPECIFIED);
+ }
+ 
++/**
++ * dma_memory_write_relaxed: Write to an address space, without dma_barrier().
++ *
++ * @as: #AddressSpace to be accessed
++ * @addr: address within that address space
++ * @buf: buffer with the data transferred
++ * @len: the number of bytes to write
++ */
+ static inline MemTxResult dma_memory_write_relaxed(AddressSpace *as,
+                                                    dma_addr_t addr,
+                                                    const void *buf,
+@@ -188,6 +224,8 @@ static inline MemTxResult dma_memory_write(AddressSpace *as, dma_addr_t addr,
+  * or failed (eg unassigned memory, device rejected the transaction,
+  * IOMMU fault).
   *
-  * This function access the legacy global #address_space_memory address
-  * space and does not say whether the operation succeeded or failed.
-+ * Avoid in new code: use address_space_read() on an #AddressSpace the
-+ * device owns. See the "physical_memory_*" section of
-+ * docs/devel/loads-stores.rst.
-  *
-  * @addr: address within the legacy global address space
-  * @buf: buffer with the data transferred
-@@ -54,6 +57,9 @@ void physical_memory_read(hwaddr addr, void *buf, hwaddr len);
-  *
-  * This function access the legacy global #address_space_memory address
-  * space and does not say whether the operation succeeded or failed.
-+ * Avoid in new code: use address_space_write() on an #AddressSpace the
-+ * device owns. See the "physical_memory_*" section of
-+ * docs/devel/loads-stores.rst.
-  *
-  * @addr: address within the legacy global address space
-  * @buf: buffer with the data transferred
++ * Calls dma_barrier() before the access, like dma_memory_rw().
++ *
+  * @as: #AddressSpace to be accessed
+  * @addr: address within that address space
+  * @c: constant byte to fill the memory
 -- 
 2.55.0
 
