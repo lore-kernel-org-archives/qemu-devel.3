@@ -1,37 +1,37 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 189D8606A32D
-	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 22:51:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3123606A32D
+	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 22:51:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dm6m/i3g
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HGO22Ftt
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeglO-0005ac-80; Fri, 18 Dec 2026 17:49:22 -0500
+	id 1xegmP-0006pP-AO; Fri, 18 Dec 2026 17:50:25 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xegl6-0005Oe-2L
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 17:49:05 -0500
+ (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xeglE-0005Qf-0m
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 17:49:12 -0500
 Received: from sea.source.kernel.org ([172.234.252.31])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xegl4-0005Jy-7Z
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 17:49:03 -0500
+ (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xeglC-0005vG-88
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 17:49:11 -0500
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 4BFF14063C;
- Fri, 18 Dec 2026 22:49:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 954681F000D9;
- Fri, 18 Dec 2026 22:48:59 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 55DB8418F0;
+ Fri, 18 Dec 2026 22:49:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EE701F000D9;
+ Fri, 18 Dec 2026 22:49:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797634141;
- bh=2PjBRDFV7xupJgBiQneIUfeqOzscVLWiG+jxsCJRx50=;
+ s=k20260515; t=1797634149;
+ bh=pj5t+0ZYpVtHJM/pgTi/dw1YBiVHUTPTQfQKdLOFYl4=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=dm6m/i3geWn+M1jLYpQH4p2fGfcbTEIR03DLjbSO6qyJvACUvLLaQpMtBzfc0Lqu2
- YGJIN6/QZ9kP/HUthUy1ssvqbiiUd9ugx7kE+XKqmik0LlHmTafGFES8LsoiJwkp8W
- OYocEn30MwNPD2/+fAgbbl3AqrQuR6mHkldd/+6F2Tpt4pLR4Kau8lTLEZ6AMnrcdE
- fuUVXYQFgf0CVvCX6cIY1Rta8LEXBIRp2eRt/TEfwKDrsBICxtljYE/GkthFVT9zJb
- ks8u0Coj9jPFste4OeLU+YimXVVu+vASy5uwUrQqF+542mE4gtAapWVl7tWf/+rEoM
- ttwr1S5eu4odg==
+ b=HGO22Ftt0poyZRTqaWkcJUc9qGfazEcICEtfzR0xEj9ic9y5YDJFqgFFt10JCjSwB
+ xvhRXQNpqd7OVr0Gz2HX2oewR3aIuaDZRqRALnOUS3dUwXZXXwaU8de39S5ket6+Aj
+ Ofalpk92pTHVy1LiBx5NMNmVeYu0nGpqFmyi3BMc+WNtMPrPDZKOBsDVNdcZYntEkQ
+ ff8wwe5mgZSZMSu/IGzXO04uFnae/mWqKPyO6DLD4nEpM0hkeseQVkkA4Tgfg1+I6u
+ aQidMuJF0/rccPNq8AZZDLAcMMNUFVGJ0++D15HSYqAmPSQ7EfeoND5GRh9NhVWn3X
+ rrDE6Z1fxqqvw==
 From: Helge Deller <deller@kernel.org>
 To: qemu-devel@nongnu.org
 Cc: =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
@@ -40,9 +40,9 @@ Cc: =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
  Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
  Helge Deller <deller@gmx.de>, Laurent Vivier <laurent@vivier.eu>,
  TAKANO Mitsuhiro <takano32@gmail.com>
-Subject: [PULL 12/19] linux-user: check the ifc_buf pointer in SIOCGIFCONF
-Date: Fri, 18 Dec 2026 23:48:25 +0100
-Message-ID: <20261218224833.3097-13-deller@kernel.org>
+Subject: [PULL 16/19] linux-user: do not write mtype when msgrcv fails
+Date: Fri, 18 Dec 2026 23:48:29 +0100
+Message-ID: <20261218224833.3097-17-deller@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261218224833.3097-1-deller@kernel.org>
 References: <20261218224833.3097-1-deller@kernel.org>
@@ -78,124 +78,137 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: TAKANO Mitsuhiro <takano32@gmail.com>
 
-do_ioctl_ifconf() hands the result of lock_user() for target_ifc_buf to
-thunk_convert() without looking at it.  An ifc_buf that cannot be locked,
-NULL or a length that reaches past the mapping, leaves argptr NULL and
-QEMU writes the first ifreq[] through it.
+do_msgrcv() stores host_mb->mtype into the guest's buffer unconditionally,
+so a failed call (EINVAL, E2BIG, ENOMSG, ...) still overwrites the mtype
+field the caller set up, with whatever the uninitialised host buffer
+holds.
 
-Report EFAULT when the buffer cannot be locked and there is at least one
-ifreq to copy.
+Write the mtype only when the host call returned a message, as bsd-user
+already does.
 
-Fixes: 059c2f2cd773 ("linux-user: convert ioctl(SIOCGIFCONF, ...) result.")
 AI-used-for: code, tests
 Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
 Reviewed-by: Helge Deller <deller@gmx.de>
 Signed-off-by: Helge Deller <deller@gmx.de>
 ---
- linux-user/syscall.c                     |  4 ++
- tests/tcg/multiarch/linux/linux-ifconf.c | 65 ++++++++++++++++++++++++
+ linux-user/syscall.c                     |  4 +-
+ tests/tcg/multiarch/linux/linux-msgrcv.c | 79 ++++++++++++++++++++++++
  tests/tcg/multiarch/meson.build          |  1 +
- 3 files changed, 70 insertions(+)
- create mode 100644 tests/tcg/multiarch/linux/linux-ifconf.c
+ 3 files changed, 83 insertions(+), 1 deletion(-)
+ create mode 100644 tests/tcg/multiarch/linux/linux-msgrcv.c
 
 diff --git a/linux-user/syscall.c b/linux-user/syscall.c
-index 0ad6662515..d2adedbe7d 100644
+index d2adedbe7d..37e1e3ad0e 100644
 --- a/linux-user/syscall.c
 +++ b/linux-user/syscall.c
-@@ -4909,6 +4909,10 @@ static abi_long do_ioctl_ifconf(const IOCTLEntry *ie, uint8_t *buf_temp,
-         if (target_ifc_buf != 0) {
-             /* copy ifreq[] to target user */
-             argptr = lock_user(VERIFY_WRITE, target_ifc_buf, target_ifc_len, 0);
-+            if (!argptr && nb_ifreq > 0) {
-+                ret = -TARGET_EFAULT;
-+                nb_ifreq = 0;
-+            }
-             for (i = 0; i < nb_ifreq ; i++) {
-                 thunk_convert(argptr + i * target_ifreq_size,
-                               host_ifc_buf + i * sizeof(struct ifreq),
-diff --git a/tests/tcg/multiarch/linux/linux-ifconf.c b/tests/tcg/multiarch/linux/linux-ifconf.c
+@@ -4459,7 +4459,9 @@ static inline abi_long do_msgrcv(int msqid, abi_long msgp,
+         unlock_user(target_mtext, target_mtext_addr, ret);
+     }
+ 
+-    target_mb->mtype = tswapal(host_mb->mtype);
++    if (!is_error(ret)) {
++        target_mb->mtype = tswapal(host_mb->mtype);
++    }
+ 
+ end:
+     if (target_mb)
+diff --git a/tests/tcg/multiarch/linux/linux-msgrcv.c b/tests/tcg/multiarch/linux/linux-msgrcv.c
 new file mode 100644
-index 0000000000..d4b3281db4
+index 0000000000..73ccbe23c0
 --- /dev/null
-+++ b/tests/tcg/multiarch/linux/linux-ifconf.c
-@@ -0,0 +1,65 @@
++++ b/tests/tcg/multiarch/linux/linux-msgrcv.c
+@@ -0,0 +1,79 @@
 +/*
-+ * SIOCGIFCONF must report EFAULT, not crash, when there is something to
-+ * write and the guest buffer is unusable.
++ * A failed msgrcv() must leave the message type in the guest buffer alone,
++ * and a successful one must fill it in.
++ *
++ * The buffer starts with a marker in mtype.  If msgrcv() fails, the kernel
++ * never touches the user buffer, so the marker has to survive; copying
++ * back whatever the emulator's host-side buffer holds would show up here.
 + *
 + * SPDX-License-Identifier: GPL-2.0-or-later
 + */
-+#define _GNU_SOURCE
 +#include <assert.h>
 +#include <errno.h>
-+#include <net/if.h>
-+#include <stdlib.h>
 +#include <string.h>
-+#include <sys/ioctl.h>
-+#include <sys/mman.h>
-+#include <sys/socket.h>
-+#include <unistd.h>
++#include <sys/ipc.h>
++#include <sys/msg.h>
++
++#define MARKER 0x1234
++
++struct msg {
++    long mtype;
++    char mtext[16];
++};
++
++static void init(struct msg *m)
++{
++    memset(m, 0, sizeof(*m));
++    m->mtype = MARKER;
++}
 +
 +int main(void)
 +{
-+    struct ifconf ifc;
-+    struct ifreq req[64];
-+    void *bad;
-+    int s;
++    struct msg m;
++    int id = msgget(IPC_PRIVATE, IPC_CREAT | 0600);
 +
-+    s = socket(AF_INET, SOCK_DGRAM, 0);
-+    if (s < 0) {
-+        return EXIT_SUCCESS; /* no IPv4 sockets here */
-+    }
++    assert(id >= 0);
 +
-+    /* A NULL buffer asks for the size needed. */
-+    memset(&ifc, 0, sizeof(ifc));
-+    assert(ioctl(s, SIOCGIFCONF, &ifc) == 0);
-+    if (ifc.ifc_len == 0) {
-+        return EXIT_SUCCESS; /* no IPv4 addresses, nothing to write */
-+    }
++    /* Empty queue. */
++    init(&m);
++    assert(msgrcv(id, &m, sizeof(m.mtext), 0, IPC_NOWAIT) == -1);
++    assert(errno == ENOMSG);
++    assert(m.mtype == MARKER);
 +
-+    /* A buffer that can hold the result works. */
-+    memset(&ifc, 0, sizeof(ifc));
-+    ifc.ifc_len = sizeof(req);
-+    ifc.ifc_req = req;
-+    assert(ioctl(s, SIOCGIFCONF, &ifc) == 0);
-+    assert(ifc.ifc_len > 0);
++    /* Message too long for the buffer, without MSG_NOERROR. */
++    m.mtype = 7;
++    strcpy(m.mtext, "hello");
++    assert(msgsnd(id, &m, sizeof("hello"), 0) == 0);
++    init(&m);
++    assert(msgrcv(id, &m, 2, 0, IPC_NOWAIT) == -1);
++    assert(errno == E2BIG);
++    assert(m.mtype == MARKER);
 +
-+    /* An unusable buffer is reported, not followed. */
-+    bad = mmap(NULL, 65536, PROT_NONE,
-+               MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-+    assert(bad != MAP_FAILED);
-+    memset(&ifc, 0, sizeof(ifc));
-+    ifc.ifc_len = sizeof(struct ifreq);
-+    ifc.ifc_buf = bad;
-+    errno = 0;
-+    assert(ioctl(s, SIOCGIFCONF, &ifc) == -1 && errno == EFAULT);
++    /* No message of the requested type. */
++    init(&m);
++    assert(msgrcv(id, &m, sizeof(m.mtext), 8, IPC_NOWAIT) == -1);
++    assert(errno == ENOMSG);
++    assert(m.mtype == MARKER);
 +
-+    ifc.ifc_len = sizeof(struct ifreq);
-+    ifc.ifc_buf = (char *)1;
-+    errno = 0;
-+    assert(ioctl(s, SIOCGIFCONF, &ifc) == -1 && errno == EFAULT);
++    /* A truncated message succeeds and reports its type. */
++    init(&m);
++    assert(msgrcv(id, &m, 2, 0, IPC_NOWAIT | MSG_NOERROR) == 2);
++    assert(m.mtype == 7);
++    assert(memcmp(m.mtext, "he", 2) == 0);
 +
-+    /* Nothing to write needs no buffer. */
-+    ifc.ifc_len = 0;
-+    ifc.ifc_buf = bad;
-+    assert(ioctl(s, SIOCGIFCONF, &ifc) == 0);
++    /* So does an empty one. */
++    m.mtype = 9;
++    assert(msgsnd(id, &m, 0, 0) == 0);
++    init(&m);
++    assert(msgrcv(id, &m, sizeof(m.mtext), 0, IPC_NOWAIT) == 0);
++    assert(m.mtype == 9);
 +
-+    return EXIT_SUCCESS;
++    /* Removed queue. */
++    assert(msgctl(id, IPC_RMID, NULL) == 0);
++    init(&m);
++    assert(msgrcv(id, &m, sizeof(m.mtext), 0, IPC_NOWAIT) == -1);
++    assert(errno == EIDRM || errno == EINVAL);
++    assert(m.mtype == MARKER);
++
++    return 0;
 +}
 diff --git a/tests/tcg/multiarch/meson.build b/tests/tcg/multiarch/meson.build
-index bb2079dc0f..150c4d44e2 100644
+index 150c4d44e2..556f99a20a 100644
 --- a/tests/tcg/multiarch/meson.build
 +++ b/tests/tcg/multiarch/meson.build
-@@ -56,6 +56,7 @@ tests += {
+@@ -51,6 +51,7 @@ tests += {
+   multiarch/'test-xpage-chain.c': {'cflags': ['-lpthread']},
+   multiarch/'testthread.c': {'cflags': ['-lpthread']},
+   multiarch/'threadcount.c': {'cflags': ['-lpthread']},
++  multiarch/'linux/linux-msgrcv.c': {},
+   multiarch/'vma-pthread.c': {'cflags': ['-lpthread']},
+ }
  
- # Linux tests
- tests += {
-+  multiarch/'linux/linux-ifconf.c': {},
-   multiarch/'linux/linux-madvise.c': {},
-   multiarch/'linux/linux-msgsnd-range.c': {},
-   multiarch/'linux/linux-null-buffer.c': {},
 -- 
 2.54.0
 
