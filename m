@@ -1,30 +1,30 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FBCA606A331
-	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 08:57:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0AAA606A32F
+	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 08:58:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=processmission.com header.i=@processmission.com header.a=rsa-sha256 header.s=selector1 header.b=aRE/FHgl
+	dkim=pass (2048-bit key, unprotected) header.d=processmission.com header.i=@processmission.com header.a=rsa-sha256 header.s=selector1 header.b=sdJs4ICM
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeTlm-0000vU-R4; Fri, 18 Dec 2026 03:56:54 -0500
+	id 1xeTmr-0001hi-Et; Fri, 18 Dec 2026 03:58:01 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <chao.liu@processmission.com>)
- id 1xeTlZ-0000uv-GO; Fri, 18 Dec 2026 03:56:41 -0500
+ id 1xeTmj-0001dX-Sc; Fri, 18 Dec 2026 03:57:55 -0500
 Received: from mail-japaneastazlp170130007.outbound.protection.outlook.com
  ([2a01:111:f403:c405::7] helo=TYDPR03CU002.outbound.protection.outlook.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <chao.liu@processmission.com>)
- id 1xeTlS-0000nv-Mz; Fri, 18 Dec 2026 03:56:37 -0500
+ id 1xeTmg-0005k9-V3; Fri, 18 Dec 2026 03:57:53 -0500
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=x8hQNTXt7NnQrY/hYxBxDYaMRoUPIARaiiq3pKSfD/1OId38GkuItIrv4kyguWLBIk+46c/1H91mOKj8UlQZdWcPo1Rumgv/h+igYdNM1ozP1Tyk/+X+Xo/2lTRtNr1MyTiOeBd+fTk4ulMHd1e8wQJLWcQeIzU5bD5/vea3tm9t/53aFeUawk01X34R8mSX9XucM2hoV8nv1m6IgYR2neGdIBoRPMYJxyfjLKi9zh5SutE8KLZ/E4YOHQCYvesIZ69Fx1eByAhIi0EAYhy9gLapXleRlvXBjZf94paj97IMTdOaEmfLYCV3AE7NLhJvSjWXSGi8NJbFULCPBvu1Gg==
+ b=Je+k3fWfhPHAScPyOBfWj/sQffAPiKWXwpgBHqLBv6m0T2r86yDEudIbExyUGgohodeoliKCGH78FdcQDoB2ap7WPx1rG4lsYH+DwxcPOPnUwdw2HNEGLOzsJCwoKC0Bvdl3bUOSqvKGNdxKULvJEs82wVL6KSP6H5HfadPmPCV5TV+lGTyJlwY3VBlNqQDW4T9h4vApFhyjAEUvVtDRe2Dat2wI9Tco25D3po4BIswQrR6w/tqLi5Lj/SOXed/s+qu2jUQGBA9dtjC3BwkCHybFwAMfe6wCQXZpKPOai7J4ysLp4jlmCu7w9MmtykFXJYSO044f13Wryxw7COOdNQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=k81LqZUdOYDr1MJm/NZj2D760sAnnoxU+9z5qWKP8M8=;
- b=cYRbYmoyrnlthQHm6M1WCIk2fzFRBGLdtzW/K+74/I6afxg2uduojmxT4h35pSqn8MyZUhQmo9CYSQh+m618B1dmHJvFh+nnwM8HGhZJx2sGipR0ia5pMJoBEBpiOcsdmAPFWFesd8/793QJ2yZTZL/t4R42orp24wp4p3CxBLLsHes3FVJWUHKneqe77Yeyr+1jKY7nH9zLRnynXcFfU/aLOrengEgtPTT/TmdcQEyLoc+QR5TAvdQrX8+3SXS7APoHTjY3wQkgKTkexbQAIKneTcxSlBEGIpmXk6H7T3cOYjLQmjfg0/ANIe6Gi5QUrNepeJ9K0A1yExqLFPUTXw==
+ bh=upSiMQYNXB9N+1P+xRDIPLBZGq5ES0ANo5YvHeyixdk=;
+ b=yl8vbvlV1NCjrwE6+BqVLau6Ezu6BdP5QNZAkeZAKPIG0iZ16sz/QXQPrpsyjNPpGEsAnO+M3KP7qzWonuAJJjNxZkuj36Sxy6WuRIHWff+AOVYc8gJcLj3JbgSXY6ARao9u94pWb7koW4zjxgU+KbuULcIURQjTamUVWPKGTO3UL/Gx2pfGRFmgVPOjawz2HSrILhv5gWGyT1R69CEfAK6sm6G5ZoQYwjNYeIk2llh8FEMlZYBXJlCFzyvhcc+VAs/GcR/+0O19UfNUUpKTlBEUljAO1oOTs5Wm757aDBi0+h0ojgRAFcJif5y+uxgCbCR7Xh3VwVwQIVB9v6H9iA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=processmission.com; dmarc=pass action=none
  header.from=processmission.com; dkim=pass header.d=processmission.com;
@@ -32,91 +32,91 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=processmission.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=k81LqZUdOYDr1MJm/NZj2D760sAnnoxU+9z5qWKP8M8=;
- b=aRE/FHgltRzbl/VVgMXb5XH6hQ4qmcIXPWg8fesP+vLpX0dZHCuWy6BZMYhRqYxvDeJopprYVCmDcwZVqqT9WXu+f1AUUjhBpL/O9LlrrZdnbT4JGttYR3Xn7Y51LwNzmv4RWiBFpXg8jxbw3PYWLmabZnBXsejNeVeZxt0gy+OwjbWnNennej0QvF/2fnqoBYdgDe3sjTJvY2OtZmJl0H37EY6Afk14JbDWh2Mkgxx9l6LMqymiJeRtyWWBxK3MR2eF5DrIGdl7emlEFMC9fPaR+dWyDrnjpBRnOi+1etzFFohbecEC32IdBdUAqK/G0jjEVjhDtbinbo32XYKWLA==
+ bh=upSiMQYNXB9N+1P+xRDIPLBZGq5ES0ANo5YvHeyixdk=;
+ b=sdJs4ICMmFsTFpHnGz2h+SrRi9FXEhxpyj9rMoRHEV0HCVn5RJh3XD7b6+i4uSQ8aUMNxU/R/j+btJQFfhapVXnbkroHwZJRkecbMvE5QVVYXyGKbON9iBHu3kkeD6kfhQPTLHbYhdPSnDoUb1OgN6AWRgKOz8Ve/+B5CZYUarRwC9XNAkiy6fT5qx2B3hHKC++a6IzmMdLIJ9fPveusqx0Wx97F+aWI6lPBmwVGRVId0YIkK+O+nzNLiNSIsAoYdLodqH9bbEjicMhOBN9ahTDAE5OsxMiP3s5vu0wc7F5HKGSw+jL+jJdPhGvN6/vH4os9PFuZMjTowtHcnjGidw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=processmission.com;
 Received: from TYNPR02MB9351.apcprd02.prod.outlook.com (2603:1096:405:3d0::15)
- by SEYPR02MB6827.apcprd02.prod.outlook.com with HTTP via P2P;
- Fri, 18 Dec 2026 08:56:25 +0000
+ by TYNPR02MB9398.apcprd02.prod.outlook.com with HTTP via P2P;
+ Fri, 18 Dec 2026 08:57:44 +0000
 Received: from TYNPR02MB9351.apcprd02.prod.outlook.com
  ([fe80::e5f3:5fb7:3d29:5934]) by TYNPR02MB9351.apcprd02.prod.outlook.com
  ([fe80::e5f3:5fb7:3d29:5934%3]) with mapi id 15.21.0709.015; Fri, 18 Dec 2026
- 08:56:25 +0000
+ 08:57:43 +0000
 From: Chao Liu <chao.liu@processmission.com>
 To: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 Cc: Chao Liu <chao.liu@processmission.com>, qemu-devel@nongnu.org,
  qemu-riscv@nongnu.org, alistair.francis@wdc.com, liwei1518@gmail.com,
  zhiwei_liu@linux.alibaba.com, hongzhibo@bytedance.com,
  Palmer Dabbelt <palmer@dabbelt.com>
-Subject: Re: [PATCH v2 1/2] target/riscv/tcg: Add support for Zibi extension
-Date: Fri, 18 Dec 2026 16:56:09 +0800
-Message-ID: <20261218085610.13245-1-chao.liu@processmission.com>
+Subject: Re: [PATCH v2 2/2] tests/tcg/riscv64: add zibi extension tests
+Date: Fri, 18 Dec 2026 16:57:26 +0800
+Message-ID: <20261218085727.14696-1-chao.liu@processmission.com>
 X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261217204855.14749-2-daniel.barboza@oss.qualcomm.com>
+In-Reply-To: <20261217204855.14749-3-daniel.barboza@oss.qualcomm.com>
 References: 
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: BY3PR04CA0018.namprd04.prod.outlook.com
- (2603:10b6:a03:217::23) To TYNPR02MB9351.apcprd02.prod.outlook.com
+X-ClientProxiedBy: SJ0P220CA0017.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:a03:41b::27) To TYNPR02MB9351.apcprd02.prod.outlook.com
  (2603:1096:405:3d0::15)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: TYNPR02MB9351:EE_|SEYPR02MB6827:EE_
+X-MS-TrafficTypeDiagnostic: TYNPR02MB9351:EE_|TYNPR02MB9398:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: a97d1d0a-9846-4e2b-b5f2-179cf9b2f528
-request-id: 501f1a7a-c685-494b-d104-08df5ce4cbfc
-X-MS-Office365-Filtering-Correlation-Id: 501f1a7a-c685-494b-d104-08df5ce4cbfc
+client-request-id: cc60b418-4c87-4452-ab3d-5dd0de84f5e3
+request-id: 1aff6995-ea6f-41ab-8aff-08df5ce4faa6
+X-MS-Office365-Filtering-Correlation-Id: 1aff6995-ea6f-41ab-8aff-08df5ce4faa6
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|366016|23010399003|1800799024|261021121427099003|261009223027099003|3023799007|18002099003|22082099003|56012099006|260925022911599003|260925021911599003|261102123227099003|260925021311599003|261022075727099003|261026140227099003|261026121527099003|261022105027099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info: Wf4erq2XWrDn4R5X2hFoJWHyp1fufHNplDmZWKs4QBRHdYXkyzd3k74LIspY01vGrFh7rTteLIv9fZaOsju+yQbpUypSAuZVXUIWH8kGrP5G2z+jkTqXsDKWCyFrl1NaVR16ZVq0nvifNMCC1El+tDUvaBhxtlxMViOhG7vLhB6NKxuGwzaeGA9M/b8qga8eOP02HnDk09IYeMmp2RSX9LCVD4ALLtYiTnlDkoA06VlrmrREi+92NcQxZ0w5+JxqpBSXvV47lZzk1CEYcYfzUP7h7pn05q6ha4M4TYRyLAGtynHRGIkOnPz1JE6T5uJPCpFuVWgDkt/yAXbMgL0UV5c1TSsiDpwxrGu6UBqUSRbTlmpiDD+T281E3G6HqQ1S4Y+rqsHFvP3/x/hw/WhuB2rnP/+stDP4u+CCoANRMBfzLgRWO+tCuk0rtfKDinSzyVP5XZmoyhsa5YJh41If4T4jDrcptRvdT185/5/mjMzywv7c66DJA/RNKJ6eUBcw/zmPYpCu5lqDJ6vhsYuCYJP7B29yvLuM9ERYfyTTAlRCHFQYD0quKxeglhc4VZkLIV4qCjogIdZxgVvQmgnBlQcn6ZCtwcI7ZCeee1XIYEwWdbmccHs5i/r/ckjLJ2l845olZKV3LaX4zLhFs+0kbR13zW+6asMFAmdU+gv0Q7k=
+ ARA:13230040|23010399003|366016|1800799024|376014|18002099003|22082099003|10067099003|260925022911599003|260925021911599003|260925021311599003|261021121427099003|261009223027099003|261102123227099003|261022105027099003|261022075727099003|261026140227099003|261028144727099003|6133799003|56012099006|5023799004|3023799007;
+X-Microsoft-Antispam-Message-Info: HcPeKNyR7GQRoeV73qFYde8BmmyNFjCuTFqWotN29vul8YYp3X51P0I3UtUgqgCSt3ze7crSq/flxUkMona0WjMepo8M/o2uHl/2m9uh+HXULmu+jFcnjEppAQ6t+pYkVSQZwuBTac/5lcZ1yZIvlHw8OQuZBzKHt5RdPvsmvInZpBfiv1LS32phEzxxFgSmHDSF2OrKok3xiVpCBIfHn2dOmWIR6yT2aV+pPTQrII/lcx+IglJ8k5qOf77h4nwxlqeVD01Wj81tr0XWziQacs4LH47yFihksm/SfYDgE/BPb6dF5GDl7E201MMIzzUwUEYKxt1BOYX8DYoIHe6y78FfzDVXubL1y8s4Cvpfv4gPZ0OpRmc8Gqy431bJYQ3nMyzTTWP/q/UKfxU5yzRjZgbgYo4DUGwOPbKewgAEZLg1CxHDeXu2+QMh2ZL7DYtuxXXNopCDlG8zRcVshQqGxttdmPHFkFzwbfGCwvkK1x3Aq9tdU11DOkAlC3dkzJKUIFx2uKl0KlSvjDY8AS5CbL7iClEWLwZKZDlxVrEP6UGMsIUMUwdX6zOL93r4n1rX95u72jgN/5JMoP7CiZ+R0GOnJtNJ9Jcb+UY+px1N7Wd+40xxiI4fuZo1DFuDIlhdXmF5zpFeAbBkLB0Gk3FuGYWFU4NhA+3szvLCQHpC91I=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(261021121427099003)(261009223027099003)(3023799007)(18002099003)(22082099003)(56012099006)(260925022911599003)(260925021911599003)(261102123227099003)(260925021311599003)(261022075727099003)(261026140227099003)(261026121527099003)(261022105027099003)(261028144727099003)(10067099003);
+ SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(18002099003)(22082099003)(10067099003)(260925022911599003)(260925021911599003)(260925021311599003)(261021121427099003)(261009223027099003)(261102123227099003)(261022105027099003)(261022075727099003)(261026140227099003)(261028144727099003)(6133799003)(56012099006)(5023799004)(3023799007);
  DIR:OUT; SFP:1102; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?nHbu9mN+Ic7ITnt5BltylOTaMczmXtBR7k+8Rq/ZBQD3KGW6Ohyfi9LJaAfW?=
- =?us-ascii?Q?PEmHlG8BDaR2jpMAHZ10FJIBddMcZJpwmZ/GwSxOAcfgIj3MJAGxXrkRpVDn?=
- =?us-ascii?Q?PnagZ4kV05Lsr3/xjbtY2ZIoqPfpTWKTni80SeZb9TGfAB8yH7TPv42+Zw/R?=
- =?us-ascii?Q?ALaPtoy2Wss+NTHVguVa8SShizN2X/jfRaWGuj8SLAPtiHIW6zmpgRhZBN9O?=
- =?us-ascii?Q?FdCE+loezfOmTdDPqynhmQEAfVkvFvTIYsdsXiks/21tV3p2ITDTMBXS/Ic1?=
- =?us-ascii?Q?xb8m5xrKJc/1TUsLotFZY6B5d/Xi52JtIgAEXXGQLyruOF1KYXheddcKhJtS?=
- =?us-ascii?Q?Cfj15nLx7YVjDR/cs64R+8HFun1eDQz7InPoqXm/fOKx10XFShw0Y4Z6JMOJ?=
- =?us-ascii?Q?2a9bBHHJmSxTxMqHEV5h15sRoxYBAGe8a1VxsKzwdTizFJQOl38/6YxbttDE?=
- =?us-ascii?Q?LX34kb6Bi1/403R6JqQUHhvaacLMJpzTfkeFn0Y8gkfEaw0sBdLqfE5/Z3jh?=
- =?us-ascii?Q?E0VyKDHJy1XawpanaevbR6441DK/F1NjrfUXaaAxXaVs9PoGBKN/9R0EAkc+?=
- =?us-ascii?Q?O8EUcNi4p40/QPRoZp7DvyASUD+aU0saG/4HI2f39PHIiRco+RX14Qw1jipL?=
- =?us-ascii?Q?GE4lpQ+NStqpS+epJiAV2WOw3/lh+QKxgCIOoo4z/c81T3Dn8Gm7PsOibTG/?=
- =?us-ascii?Q?4FDU1rnv4LNpzX7tnvNbriUBI4Ekpt3koZkQZyipOowP5fSSRLoCaldsvi4r?=
- =?us-ascii?Q?sa0dBI10qmajkFeE8vkYuuaC5LR9LI9dkaZyzFmm221IsIAvq2tbCk21J2uW?=
- =?us-ascii?Q?+M+t4QApKWcnP7LTgQ492Ec5z+cvgDqYINUu8cg0HenYidEZYlaXLm80QqPH?=
- =?us-ascii?Q?7AHdx5ycabhvWMS/saiv/7AB6v1m9vroxn1iftSX1x0PDeJgImNJZJRHmp9Y?=
- =?us-ascii?Q?sQqq3HTvtnRbwId8UM4aY3PF9CLvnwEybq6R/v2jF/n2E9cNb3kQcUuR04I2?=
- =?us-ascii?Q?LkSi4bwK6EfDTFOSI5Uj6gxPbeT3Rca5fqDJ+lq0HjIvVyKIzsFzjH42cPqu?=
- =?us-ascii?Q?lY7UmHSZYXdyqFumbe2IPgXx5l3Pb6hz+C7Tn6Jj5uh+dvPs3iBfJJs5Wr+o?=
- =?us-ascii?Q?ZW2Atd3EcuZV/f4pC0EPRH86VgAHz9gvsu2u8RJ5OC3isUjnB08N6GrWRw0Q?=
- =?us-ascii?Q?dSAO2v0FATUdB12Yj33iLVS1bJArSTrxmXLPFqVG8B7m5IUUIX8oXRt4+Sty?=
- =?us-ascii?Q?pLm57ub4s8NHRai+QKND/mwy70v7oS38Zh/o+rSpr0EX4uWh8ZYdxN/783LC?=
- =?us-ascii?Q?erJ70Xzc3OGPA0sWi481+yUM4oUgmgm14vurI6hIoKRy7551p6u5Q9JN68no?=
- =?us-ascii?Q?Qh9o0+8yJRHRBdiJDJM2NGHi/La1/7xV1yHYTCe1ybGO5YxIsnuVKXy3yYx9?=
- =?us-ascii?Q?hokIxpivYUKvwiLUW5iAgyOWc6VUNBFanamNWwt9cibnd6DuDynxkOIStlcN?=
- =?us-ascii?Q?q8pZmj2AVIMt+L4hnODDkWGjvXGyE4/PgGojHLtjGhKVjWdUgYvnqCyOKCd8?=
- =?us-ascii?Q?fbuXO8VXxK+bntCuXC+4wn9NjOf6/zTg5fPo363Nk2tMcdymgfaTL+rOCfvJ?=
- =?us-ascii?Q?kcHJNNT7p0vz92il7Yz7upkcKmSKUBIp0xHu7cGpCJPPJT6o/C/t3DAC6TAk?=
- =?us-ascii?Q?dzs4xqs7g+hLKtTlVPKUYu31ujwBGMNrGZyuaiWFy1oa3iVLg5HKxYX84vOq?=
- =?us-ascii?Q?tUr1XdjegviU1strcDxbtaBtJ1WO9V0=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?TCdOjlQd64DKbwotkvwOFtavF8SQLXV2FSEqbIxAAD5ORJ7MPvbBsstC4w1M?=
+ =?us-ascii?Q?X4ZC+4kJPMsDuXLqggkTVYq5EhOVT4ydb+YdFGvgc61aHO7gWLDY59vdkRTC?=
+ =?us-ascii?Q?InTJD5ZKIwtWNlrkb+bLTOR+lRZYhn4ZGb0IcREPQeqv8+kDR61X5RGo23++?=
+ =?us-ascii?Q?IlNWypof45f/C9bu12VwZ2TjJBq1pykT+7hUt0hGKNPqKSYStLZAho9v3r0h?=
+ =?us-ascii?Q?KZVDhBW5JqQIuG0uS31varJ7VgJT5L+ayPd2gethn15e3tJbMg/DE7ajvRZe?=
+ =?us-ascii?Q?J1+iyb9k3i/7g7PbVAd6tMwtqpg8spwIFSVzHG+mbLm3kp+37xnRTqApMaXA?=
+ =?us-ascii?Q?5UlnD13hWcRVAd7GIGYoCzyehJumJt9AK+zDy1kSBQM+1ESCoMLV3myvDOgB?=
+ =?us-ascii?Q?1fogRfy5OxOSg9wneR9QX16sOP9p0lKx6eqALgb1gXymxAQYOFG5C+1ZCtlB?=
+ =?us-ascii?Q?sadlGkbFhn7Ubc/sSdn5ixXL4mr58MviTFJG0nCCsmP7O/SFZW7672va+BVg?=
+ =?us-ascii?Q?paK4sXtT/OriGMAUboYiX0xm/yGFHR/Xuh9wPT3exKIb3YCG0aA3F0VHIQF0?=
+ =?us-ascii?Q?0DOOdKelDQMdfdMwTyjai08ASmBDEBoOFHlPnP/WIIGx5W6CLKucSg3gcJd6?=
+ =?us-ascii?Q?tI4GtEYyfPO2H231qRew3OrnWPoczeXs21Sc/GIiIzfPMik9R4bUsqyV479t?=
+ =?us-ascii?Q?B36+yQIpi1KKC1P72W5zmmFhk2SKWu60fjo8IMNw2j/bWDKZ/ObS/4TO/Vrk?=
+ =?us-ascii?Q?wkZoRzWATZT+AMohUcoe6yZn1rOrJNeEKPkeKrL5IsbRsg7hHsSEVM1pWZid?=
+ =?us-ascii?Q?Scnfpx5XJk0lx1GymqHbkLadwxsMmLPlekbqxoXFBhWRvmvmudHNeuegAgIM?=
+ =?us-ascii?Q?e3FftsioRVYNJKhAkf2QbHPeVh4pRPWWZaRuqrOs0TyLUCa9PQG1PX13NSId?=
+ =?us-ascii?Q?rgRrNkB//Er2vO7035KTiGjfxVi+5qFaVEof2AmoBzTtO1DJm0DR+7hMDVbG?=
+ =?us-ascii?Q?F83/Q8wRQ5OEGwvDoi/njFbb2n0MqPhTfNadNAvui0ejxPFyqRQ97HrcEPJb?=
+ =?us-ascii?Q?Kd19Qy51FMLor5i7tbgG2kK7X8NvBaSiMq9uJKf+r/3qInou7TtfjOKXB/j7?=
+ =?us-ascii?Q?LCNyhN/rKmagvtrWSKgEJttWNJVS1HhdRcbzIzwXqa3NsYH+sfnOHf3STddh?=
+ =?us-ascii?Q?nCsgqin+xpPCs+/4FVh8ALoY6/27+vfAy4MG2uIkXt2RVczypF2q9xPbkZ8D?=
+ =?us-ascii?Q?R1T/mstrtr+qYb3e+rEfnQL3b6/sFhIKvrU0yenUkUSYA6Znl1XpITmQ4/C1?=
+ =?us-ascii?Q?82fvWz0AmJLUW2njqplyFFDq+WsqVuTlVQTb1xc2Rm29ueB0bQuZlM5C2/CQ?=
+ =?us-ascii?Q?mvw/LzrWMhJIwwTjP9SZ1Dhii894enMqU+Q1M2lWNjzlmU18w1jwdXI+58RL?=
+ =?us-ascii?Q?2df73BE5EPmNa8Kyt7GmJ+2TZmkNJ5YntTTrTDk1f3/6q9OrFGoug0zRtw4e?=
+ =?us-ascii?Q?/3ogOG1eZOMVamtjQjSxtCHybxpT2SZ8hpB7Mk1Pv7dXAaFATKSY/uGWqzXM?=
+ =?us-ascii?Q?GD7EhUbrLv3hoZ+zLY6EeCTCPXZTlALk/yu29TSDHv2FT4WEvJu6HPbURc+X?=
+ =?us-ascii?Q?xxOvwHl/Pbo7M9A6XsBuYVlIB8Qsw9uEHEkbHQPY+LUQYvzqKtUtLjEU0Ph0?=
+ =?us-ascii?Q?ciAO8AT/MSmZnKD5TbkuyjRPfx1SalpzK51Lvjw1n7IMdZ6fMiPBxCdTHfjJ?=
+ =?us-ascii?Q?tuqqE0BLsBjYXr/ihrw/7LImqhQ+Avk=3D?=
 X-OriginatorOrg: processmission.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 501f1a7a-c685-494b-d104-08df5ce4cbfc
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1aff6995-ea6f-41ab-8aff-08df5ce4faa6
 X-MS-Exchange-CrossTenant-AuthSource: TYNPR02MB9351.apcprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 08:56:25.6438 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 08:57:43.9180 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: e0544bf7-9765-4630-ab69-0b266dc2169c
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: DWM6pMpCgxFRXKbuI/2YCMCIbw79ltj8niHqaEQfsrYEZKiiFZxLw/255gIR0cEuekXp/r6xgmnxO3Tw8c4vVCayv3ArRpR0zAS1/dHgqQo=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEYPR02MB6827
+X-MS-Exchange-CrossTenant-UserPrincipalName: tJmN9sBSuQfv52kVlKa2xKCn8mExUYcQ+3zNW1m5IaTQWSqERp+vs3qsVh71R69y0pLTrYruRkN6qCW0cuJWjmdzqcOjRvXph1mxQrsd0Vs=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYNPR02MB9398
 Received-SPF: pass client-ip=2a01:111:f403:c405::7;
  envelope-from=chao.liu@processmission.com;
  helo=TYDPR03CU002.outbound.protection.outlook.com
@@ -146,290 +146,108 @@ X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 17 Dec 2026 17:48:53 -0300 Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com> wrote:
+On Thu, 17 Dec 2026 17:48:54 -0300 Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com> wrote:
 
-> From: Zhibo Hong <hongzhibo@bytedance.com>
+> Add a simple riscv64 test for 'beqi' and 'bnei', both added in the zibi
+> extension.
 > 
-> Zibi, "Branch with Immediate", has been ratified on December 2026.  Time
-> to add TCG support for it.
+> Note that we're having to emit them via .word directives since toolchain
+> support for it isn't available in distros yet.
 > 
-> The translation code has been heavily inspired by the existing branch
-> code, i.e. gen_branch(), to inherit all the existing support.  There's a
-> chance to put everything into a single common helper to be shared
-> between zibi and other branch insns.  Something for a future follow-up.
-> 
-> Signed-off-by: Zhibo Hong <hongzhibo@bytedance.com>
 > Signed-off-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 Reviewed-by: Chao Liu <chao.liu@processmission.com>
 
 Thanks,
 Chao
 > ---
->  disas/riscv-op.c.inc                          |  2 +
->  disas/riscv.c                                 | 13 +++
->  disas/riscv.h                                 |  2 +
->  target/riscv/cpu.c                            |  1 +
->  target/riscv/cpu_cfg_fields.h.inc             |  1 +
->  target/riscv/insn32.decode                    |  8 ++
->  .../riscv/tcg/insn_trans/trans_rvzibi.c.inc   | 86 +++++++++++++++++++
->  target/riscv/tcg/translate.c                  |  6 ++
->  8 files changed, 119 insertions(+)
->  create mode 100644 target/riscv/tcg/insn_trans/trans_rvzibi.c.inc
+>  tests/tcg/riscv64/system/meson.build |  5 +++
+>  tests/tcg/riscv64/test-zibi.S        | 61 ++++++++++++++++++++++++++++
+>  2 files changed, 66 insertions(+)
+>  create mode 100644 tests/tcg/riscv64/test-zibi.S
 > 
-> diff --git a/disas/riscv-op.c.inc b/disas/riscv-op.c.inc
-> index 425473ee61..94eb3deecc 100644
-> --- a/disas/riscv-op.c.inc
-> +++ b/disas/riscv-op.c.inc
-> @@ -73,6 +73,7 @@ OP(auipc, "auipc", rv_codec_u, rv_fmt_rd_uoffset)
->  OP(bclr, "bclr", rv_codec_r, rv_fmt_rd_rs1_rs2)
->  OP(bclri, "bclri", rv_codec_i_sh7, rv_fmt_rd_rs1_imm)
->  OP(beq, "beq", rv_codec_sb, rv_fmt_rs1_rs2_offset, rvcp_beq)
-> +OP(beqi, "beqi", rv_codec_bi, rv_fmt_rs1_imm1_offset)
->  OP(beqz, "beqz", rv_codec_illegal, rv_fmt_rs1_offset)
->  OP(bext, "bext", rv_codec_r, rv_fmt_rd_rs1_rs2)
->  OP(bexti, "bexti", rv_codec_i_sh7, rv_fmt_rd_rs1_imm)
-> @@ -87,6 +88,7 @@ OP(blt, "blt", rv_codec_sb, rv_fmt_rs1_rs2_offset, rvcp_blt)
->  OP(bltu, "bltu", rv_codec_sb, rv_fmt_rs1_rs2_offset)
->  OP(bltz, "bltz", rv_codec_illegal, rv_fmt_rs1_offset)
->  OP(bne, "bne", rv_codec_sb, rv_fmt_rs1_rs2_offset, rvcp_bne)
-> +OP(bnei, "bnei", rv_codec_bi, rv_fmt_rs1_imm1_offset)
->  OP(bnez, "bnez", rv_codec_illegal, rv_fmt_rs1_offset)
->  OP(brev8, "brev8", rv_codec_r, rv_fmt_rd_rs1)
->  OP(bset, "bset", rv_codec_r, rv_fmt_rd_rs1_rs2)
-> diff --git a/disas/riscv.c b/disas/riscv.c
-> index ca0d6e90b3..39c10eb58f 100644
-> --- a/disas/riscv.c
-> +++ b/disas/riscv.c
-> @@ -623,6 +623,12 @@ static uint32_t operand_imml(rv_inst inst)
->      return extract32(inst, 20, 6);
+> diff --git a/tests/tcg/riscv64/system/meson.build b/tests/tcg/riscv64/system/meson.build
+> index c6968dc37a..5c4d4fe8d1 100644
+> --- a/tests/tcg/riscv64/system/meson.build
+> +++ b/tests/tcg/riscv64/system/meson.build
+> @@ -176,6 +176,11 @@ tests += {
+>      'cflags': cflags,
+>      'qemu_args': ['-cpu', 'max', qemu_args],
+>    },
+> +
+> +  'test-zibi.S': {
+> +    'cflags': cflags + ['-march=rv64gcv'],
+> +    'qemu_args': ['-cpu', 'rv64,zibi=on', qemu_args],
+> +  },
 >  }
 >  
-> +static int32_t operand_bi(rv_inst inst)
-> +{
-> +    uint32_t cimm = extract32(inst, 20, 5);
-> +    return cimm == 0 ? -1 : cimm;
-> +}
-> +
->  static uint32_t calculate_stack_adj(rv_isa isa, uint32_t rlist, uint32_t spimm)
->  {
->      int xlen_bytes_log2 = isa == rv64 ? 3 : 2;
-> @@ -2502,6 +2508,8 @@ static const rv_opcode_data *decode_inst_opcode(rv_decode *dec, rv_isa isa)
->              switch ((inst >> 12) & 0b111) {
->              case 0: return &op_beq;
->              case 1: return &op_bne;
-> +            case 2: return &op_beqi;
-> +            case 3: return &op_bnei;
->              case 4: return &op_blt;
->              case 5: return &op_bge;
->              case 6: return &op_bltu;
-> @@ -3105,6 +3113,11 @@ static void decode_inst_operands(rv_decode *dec, rv_isa isa,
->          dec->rs2 = operand_rs2(inst);
->          dec->imm = operand_mop_rr_imm(inst);
->          break;
-> +    case rv_codec_bi:
-> +        dec->rs1 = operand_rs1(inst);
-> +        dec->imm = operand_sbimm12(inst);
-> +        dec->imm1 = operand_bi(inst);
-> +        break;
->      default:
->          g_assert_not_reached();
->      }
-> diff --git a/disas/riscv.h b/disas/riscv.h
-> index 4f1ffc4ae0..799d236f8e 100644
-> --- a/disas/riscv.h
-> +++ b/disas/riscv.h
-> @@ -163,6 +163,7 @@ typedef enum {
->      rv_codec_cmop_ss,
->      rv_codec_mop_r,
->      rv_codec_mop_rr,
-> +    rv_codec_bi,
->  } rv_codec;
->  
->  /* structures */
-> @@ -291,5 +292,6 @@ typedef struct {
->  #define rv_fmt_cmop                   "O.i"
->  #define rv_fmt_mop_r                  "O.i\t0,1"
->  #define rv_fmt_mop_rr                 "O.i\t0,1,2"
-> +#define rv_fmt_rs1_imm1_offset        "O\t1,j,o"
->  
->  #endif /* DISAS_RISCV_H */
-> diff --git a/target/riscv/cpu.c b/target/riscv/cpu.c
-> index 68ccd67acd..a0fb3c23d8 100644
-> --- a/target/riscv/cpu.c
-> +++ b/target/riscv/cpu.c
-> @@ -163,6 +163,7 @@ static void riscv_cpu_cfg_merge(RISCVCPUConfig *dest, const RISCVCPUConfig *src)
->   * instead.
->   */
->  const RISCVIsaExtData isa_edata_arr[] = {
-> +    ISA_EXT_DATA_ENTRY(zibi, PRIV_VERSION_1_13_0, ext_zibi),
->      ISA_INTERNAL_EXT_DATA_ENTRY(zic64b, PRIV_VERSION_1_12_0, ext_zic64b),
->      ISA_EXT_DATA_ENTRY(zicbom, PRIV_VERSION_1_12_0, ext_zicbom),
->      ISA_EXT_DATA_ENTRY(zicbop, PRIV_VERSION_1_12_0, ext_zicbop),
-> diff --git a/target/riscv/cpu_cfg_fields.h.inc b/target/riscv/cpu_cfg_fields.h.inc
-> index 85fc3ad8bb..12c5d33e00 100644
-> --- a/target/riscv/cpu_cfg_fields.h.inc
-> +++ b/target/riscv/cpu_cfg_fields.h.inc
-> @@ -30,6 +30,7 @@ BOOL_FIELD(ext_zks)
->  BOOL_FIELD(ext_zksed)
->  BOOL_FIELD(ext_zksh)
->  BOOL_FIELD(ext_zkt)
-> +BOOL_FIELD(ext_zibi)
->  BOOL_FIELD(ext_zifencei)
->  BOOL_FIELD(ext_zicntr)
->  BOOL_FIELD(ext_zicsr)
-> diff --git a/target/riscv/insn32.decode b/target/riscv/insn32.decode
-> index 795badc8a7..6805047e11 100644
-> --- a/target/riscv/insn32.decode
-> +++ b/target/riscv/insn32.decode
-> @@ -40,6 +40,7 @@
->  %imm_z6   26:1 15:5
->  %imm_mop5 30:1 26:2 20:2
->  %imm_mop3 30:1 26:2
-> +%imm_bi   20:5                   !function=ex_bi
->  
->  # Argument sets:
->  &empty
-> @@ -60,6 +61,7 @@
->  &k_aes     shamt rs2 rs1 rd
->  &mop5 imm rd rs1
->  &mop3 imm rd rs1 rs2
-> +&bi   imm imm2 rs1
->  
->  # Formats 32:
->  @r       .......   ..... ..... ... ..... ....... &r                %rs2 %rs1 %rd
-> @@ -111,6 +113,8 @@
->  # Formats 128:
->  @sh6       ...... ...... ..... ... ..... ....... &shift shamt=%sh6 %rs1 %rd
->  
-> +@bi      ....... ..... ... .. ... ..... ....... &bi imm=%imm_b imm2=%imm_bi rs1=%rs1
-> +
->  # *** Privileged Instructions ***
->  ecall       000000000000     00000 000 00000 1110011
->  ebreak      000000000001     00000 000 00000 1110011
-> @@ -1097,3 +1101,7 @@ vwabda_vv     111101 . ..... ..... 000 ..... 1010111 @r_vm
->  vwabda_vx     111101 . ..... ..... 100 ..... 1010111 @r_vm
->  vwabdau_vv    111110 . ..... ..... 000 ..... 1010111 @r_vm
->  vwabdau_vx    111110 . ..... ..... 100 ..... 1010111 @r_vm
-> +
-> +# *** Zibi Extension ***
-> +beqi       ....... ..... ..... 010 ..... 1100011 @bi
-> +bnei       ....... ..... ..... 011 ..... 1100011 @bi
-> diff --git a/target/riscv/tcg/insn_trans/trans_rvzibi.c.inc b/target/riscv/tcg/insn_trans/trans_rvzibi.c.inc
+>  if 'qemu-system-riscv64' in emulators
+> diff --git a/tests/tcg/riscv64/test-zibi.S b/tests/tcg/riscv64/test-zibi.S
 > new file mode 100644
-> index 0000000000..7110599a21
+> index 0000000000..13f7908312
 > --- /dev/null
-> +++ b/target/riscv/tcg/insn_trans/trans_rvzibi.c.inc
-> @@ -0,0 +1,86 @@
+> +++ b/tests/tcg/riscv64/test-zibi.S
+> @@ -0,0 +1,61 @@
 > +/*
-> + * RISC-V translation routines for the Zibi Extension.
+> + * RISC-V zibi extension tests.
 > + *
+> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
 > + * SPDX-License-Identifier: GPL-2.0-or-later
 > + */
 > +
-> +#define REQUIRE_ZIBI(ctx) do {                  \
-> +    if (!ctx->cfg_ptr->ext_zibi) {              \
-> +        return false;                           \
-> +    }                                           \
-> +} while (0)
+> +	.option norvc
+> +	.text
 > +
-> +static bool gen_immediate_branch(DisasContext *ctx, arg_bi *a, TCGCond cond)
-> +{
-> +    TCGLabel *l = gen_new_label();
-> +    TCGv src1 = get_gpr(ctx, a->rs1, EXT_SIGN);
-> +    TCGv imm2 = tcg_constant_tl(a->imm2);
-> +    target_ulong orig_pc_save = ctx->pc_save;
+> +	.global _start
 > +
-> +    if (get_xl(ctx) == MXL_RV128) {
-> +        TCGv src1h = get_gprh(ctx, a->rs1);
-> +        TCGv imm2h = tcg_constant_tl(a->imm2 >= 0 ? 0 : -1);
-> +        TCGv tmp = tcg_temp_new();
+> +_start:
+> +	lla	t0, trap
+> +	csrw	mtvec, t0
 > +
-> +        cond = gen_compare_i128(false, tmp, src1, src1h, imm2, imm2h, cond);
-> +        tcg_gen_brcondi_tl(cond, tmp, 0, l);
-> +    } else {
-> +        tcg_gen_brcond_tl(cond, src1, imm2, l);
-> +    }
+> +	li	s0, 7
 > +
-> +#ifndef CONFIG_USER_ONLY
-> +    if (ctx->cfg_ptr->ext_smctr || ctx->cfg_ptr->ext_ssctr) {
-> +        TCGv type = tcg_constant_tl(CTRDATA_TYPE_NONTAKEN_BRANCH);
-> +        TCGv dest = tcg_temp_new();
-> +        TCGv src = tcg_temp_new();
+> +	/*
+> +	 * This is "beqi s0, 7, 12".  "12" is a 3 insn offset,
+> +	 * i.e. the "_continue" label (we need to count the
+> +	 * current insn too).
+> +	 */
+> +	.word 0x00742663
+> +	li	a0, 1
+> +	j	_exit
 > +
-> +        gen_pc_plus_diff(src, ctx, 0);
-> +        gen_pc_plus_diff(dest, ctx, ctx->cur_insn_len);
-> +        gen_helper_ctr_add_entry(tcg_env, src, dest, type);
-> +    }
-> +#endif
+> +_continue:
+> +	/*
+> +	 * This is "bnei s0, 5, 12".  Likewise, "12" is a 3
+> +	 * insn offset, i.e. the "_pass" label.
+> +	 */
+> +	.word 0x00543663
+> +	li	a0, 1
+> +	j	_exit
 > +
-> +    gen_goto_tb(ctx, 1, ctx->cur_insn_len);
-> +    ctx->pc_save = orig_pc_save;
+> +_pass:
+> +	li	a0, 0
+> +	j	_exit
 > +
-> +    gen_set_label(l); /* branch taken */
+> +trap:
+> +	# Any trap is a fail code 1
+> +	li	a0, 1
 > +
-> +    if (!riscv_cpu_allow_16bit_insn(ctx->cfg_ptr,
-> +                                    ctx->priv_ver,
-> +                                    ctx->misa_ext) &&
-> +        (a->imm & 0x3)) {
-> +        /* misaligned */
-> +        TCGv target_pc = tcg_temp_new();
-> +        gen_pc_plus_diff(target_pc, ctx, a->imm);
-> +        gen_exception_inst_addr_mis(ctx, target_pc);
-> +    } else {
-> +#ifndef CONFIG_USER_ONLY
-> +        if (ctx->cfg_ptr->ext_smctr || ctx->cfg_ptr->ext_ssctr) {
-> +            TCGv type = tcg_constant_tl(CTRDATA_TYPE_TAKEN_BRANCH);
-> +            TCGv dest = tcg_temp_new();
-> +            TCGv src = tcg_temp_new();
+> +/* Exit through the semihosting SYS_EXIT_EXTENDED call with a0 as the code. */
+> +_exit:
+> +	la	a1, semiargs
+> +	li	t0, 0x20026	/* ADP_Stopped_ApplicationExit */
+> +	sd	t0, 0(a1)
+> +	sd	a0, 8(a1)
+> +	li	a0, 0x20	/* TARGET_SYS_EXIT_EXTENDED */
+> +	.balign	16
+> +	slli	zero, zero, 0x1f
+> +	ebreak
+> +	srai	zero, zero, 0x7
+> +	j	.
 > +
-> +            gen_pc_plus_diff(src, ctx, 0);
-> +            gen_pc_plus_diff(dest, ctx, a->imm);
-> +            gen_helper_ctr_add_entry(tcg_env, src, dest, type);
-> +        }
-> +#endif
-> +        gen_goto_tb(ctx, 0, a->imm);
-> +    }
-> +    ctx->pc_save = -1;
-> +    ctx->base.is_jmp = DISAS_NORETURN;
-> +
-> +    return true;
-> +}
-> +
-> +static bool trans_beqi(DisasContext *ctx, arg_beqi *a)
-> +{
-> +    REQUIRE_ZIBI(ctx);
-> +    return gen_immediate_branch(ctx, a, TCG_COND_EQ);
-> +}
-> +
-> +static bool trans_bnei(DisasContext *ctx, arg_bnei *a)
-> +{
-> +    REQUIRE_ZIBI(ctx);
-> +    return gen_immediate_branch(ctx, a, TCG_COND_NE);
-> +}
-> diff --git a/target/riscv/tcg/translate.c b/target/riscv/tcg/translate.c
-> index fdf9c39bef..11ff0387ac 100644
-> --- a/target/riscv/tcg/translate.c
-> +++ b/target/riscv/tcg/translate.c
-> @@ -870,6 +870,11 @@ static int ex_rvc_shiftri(DisasContext *ctx, int imm)
->      return imm;
->  }
->  
-> +static int ex_bi(DisasContext *ctx, int imm)
-> +{
-> +    return imm == 0 ? -1 : imm;
-> +}
-> +
->  /* Include the auto-generated decoder for 32 bit insn */
->  #include "decode-insn32.c.inc"
->  
-> @@ -1233,6 +1238,7 @@ static uint32_t opcode_at(DisasContextBase *dcbase, target_ulong pc)
->  #include "insn_trans/trans_xmips.c.inc"
->  #include "insn_trans/trans_xlrbr.c.inc"
->  #include "insn_trans/trans_xsf.c.inc"
-> +#include "insn_trans/trans_rvzibi.c.inc"
->  
->  /* Include the auto-generated decoder for 16 bit insn */
->  #include "decode-insn16.c.inc"
+> +	.data
+> +	.balign	8
+> +semiargs:
+> +	.space	16
 > -- 
 > 2.43.0
 > 
