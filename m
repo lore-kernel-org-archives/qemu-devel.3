@@ -1,69 +1,69 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEC76606A33C
-	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 12:53:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 305FB606A33A
+	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 12:53:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=pg68HPHz
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=LIVdEZNT
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeXRz-0000da-Io; Fri, 18 Dec 2026 07:52:43 -0500
+	id 1xeXSj-0001Eg-Gs; Fri, 18 Dec 2026 07:53:29 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <asahu1x@linux.ibm.com>)
- id 1xeXRx-0000cx-4d; Fri, 18 Dec 2026 07:52:41 -0500
+ id 1xeXSi-0001Dx-4a; Fri, 18 Dec 2026 07:53:28 -0500
 Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <asahu1x@linux.ibm.com>)
- id 1xeXRu-00088W-K4; Fri, 18 Dec 2026 07:52:40 -0500
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+ id 1xeXSf-0001Ic-Ro; Fri, 18 Dec 2026 07:53:27 -0500
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
  by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BIC0DYf3775510; Fri, 18 Dec 2026 12:52:36 GMT
+ 6BIC0Res1373103; Fri, 18 Dec 2026 12:53:24 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
  :content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=pp1; bh=U3jJFj
- +OuEIYjFFvKltzl+efueXkbrSElAEW70hGuSs=; b=pg68HPHztNjAWdyAv0UdMq
- o+2OKb2FuyjAsbDHw6JmPERezlFXSFVyIQhXSfGnoD/W9GE90Pw5ZUmtoOcZ9sRE
- essu8TtOkE/xMopidFx0MBi1WPXYEXk7fYUTJD1e4M18xXPZ5fAp0r6zaNqNJJF+
- XwkveMqAGCa5TrwNTgDD/0bjT/z1A6z6mzQxYVJ94V/8cj7X6eBS3PfoyXBggMSa
- h8bLgPsr/jlN24J+gTHqK+dCZxy1pLltFheJhrBpGvxrBCTsJGDhD6XUMtQM+Gve
- TcylVbNT8lnoZhLZeOV8+/42viw1OtzSQt0zFG3ZqFfl/XyIGCB6DCYIkeIEZe9w
+ :message-id:mime-version:references:subject:to; s=pp1; bh=v3EgsF
+ QzQgI8d61PpbLc90EmACDZr0dgTV+x0WV61l4=; b=LIVdEZNTs7DUdEW+iiLBpj
+ 0cHL+MOqAUpF+BDkyvf94rWRt3yRCrYJT9440h5ShMr9KDlEOt4YW+RiwPD3mWCn
+ 38NY53xPnBrf/yBigAZREFOs+KEvgnV2GL3VP1GkX7RxojYx8V0jxoPzHyoPCl4s
+ qUilUhmpRx0RizBC20d14Mbt2HH8tOKxggXR/q+uUyyN5FreBJrCxgfUBHbVcd5m
+ OslTzFLxPynpVSCGdojvlo5V/eY6obFn605Pvr0N8x7afWQsNCyMP766UR7Em+I6
+ +g8tslsBSboadkCKP0dVcfsQtWv0/Zh8+xB9fF8LaWEig7jwwOk5iInqYQqWpkUw
  ==
 Received: from ppma23.wdc07v.mail.ibm.com
  (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyen0t72-1
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jmy6u9duu-1
  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Fri, 18 Dec 2026 12:52:35 +0000 (GMT)
+ Fri, 18 Dec 2026 12:53:23 +0000 (GMT)
 Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
  by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BIBnHVR4126062; Fri, 18 Dec 2026 12:52:34 GMT
-Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
- by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jmbh05ghu-1
+ 6BIBnOL94126123; Fri, 18 Dec 2026 12:53:22 GMT
+Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
+ by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jmbh05gs6-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Fri, 18 Dec 2026 12:52:34 +0000 (GMT)
+ Fri, 18 Dec 2026 12:53:22 +0000 (GMT)
 Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com
  [10.39.53.229])
- by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 6BICqXiQ26739400
+ by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 6BICrLoD32899630
  (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Fri, 18 Dec 2026 12:52:33 GMT
+ Fri, 18 Dec 2026 12:53:21 GMT
 Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 14EE95805B;
- Fri, 18 Dec 2026 12:52:33 +0000 (GMT)
+ by IMSVA (Postfix) with ESMTP id 516345805D;
+ Fri, 18 Dec 2026 12:53:21 +0000 (GMT)
 Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 143FA5805F;
- Fri, 18 Dec 2026 12:52:27 +0000 (GMT)
+ by IMSVA (Postfix) with ESMTP id C646A5805C;
+ Fri, 18 Dec 2026 12:53:15 +0000 (GMT)
 Received: from [9.39.17.103] (unknown [9.39.17.103])
  by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
- Fri, 18 Dec 2026 12:52:25 +0000 (GMT)
-Message-ID: <d3646d14-d7fe-46d8-864d-8717a3774825@linux.ibm.com>
-Date: Fri, 18 Dec 2026 18:22:24 +0530
+ Fri, 18 Dec 2026 12:53:15 +0000 (GMT)
+Message-ID: <f9acb1c5-2b72-46a9-99d2-f40dcf4c1d89@linux.ibm.com>
+Date: Fri, 18 Dec 2026 18:23:14 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 2/4] tests/functional/ppc64: add pseries security caps
- test
+Subject: Re: [PATCH v3 3/4] tests/functional/ppc64: add pseries virtio-blk
+ hotplug test
 To: Anushree Mathur <anushree.mathur@linux.ibm.com>,
  Harsh Prateek Bora <harshpb@linux.ibm.com>,
  =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@redhat.com>,
@@ -74,38 +74,38 @@ Cc: Thomas Huth <thuth@redhat.com>, Amit Machhiwal <amachhiw@linux.ibm.com>,
  Aditya Gupta <adityag@linux.ibm.com>, misanjum@linux.ibm.com,
  Chinmay Rath <rathc@linux.ibm.com>, Utkarsh Verma <uverma@linux.ibm.com>
 References: <20261124110030.30097-1-anushree.mathur@linux.ibm.com>
- <20261124110030.30097-3-anushree.mathur@linux.ibm.com>
+ <20261124110030.30097-4-anushree.mathur@linux.ibm.com>
 Content-Language: en-US
 From: Aniket Sahu <asahu1x@linux.ibm.com>
-In-Reply-To: <20261124110030.30097-3-anushree.mathur@linux.ibm.com>
+In-Reply-To: <20261124110030.30097-4-anushree.mathur@linux.ibm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-TM-AS-GCONF: 00
 X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0OSBTYWx0ZWRfX5rNBTZ7/Nxch
- pKe/FWht3YR2nU9OH+DgS1nJtl7APBhvnzp0iL5gIIdCdLbYbqhLFlnktf2f22JWiNxCAiaTr+j
- vKiFsOyiiKTrOzhzY0BL0Gfzqk5K+zc=
-X-Proofpoint-GUID: HdM_YonRdxY_OT40dlmU3-l2vAWXq--a
-X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b252c94 cx=c_pps
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0OSBTYWx0ZWRfX6caAdUmh6r+U
+ XHnM5QK6kVjSonJvUO69agWOymGD1oCI2LPr5XPbWxAs3cv0vEN4G7tAzXX4SVvFot3e064CtzS
+ abKKnh2pMOIljhIRUgXlf+5jnlrKOQ6THJLzFSUF0Vz42vU1EI1tmIXOvvccElgLZaMSFUQGMFY
+ CUGZrq40/P/2GcJLnKw9AaHR/YLL4KWXi9AoCQeH47bHY67mZK7Nv07/80RawLFjLg2FSRapLrU
+ gakGHSyTwdj+g/lMJlJij8R5P0eOjm8VjV/aeNBGkPqI/zqSK18oR0f2i0IwC9jUfi+4WH9yRmZ
+ c/olH7TFrqKgZG8YZUZOutTRvTm6KANbjuVtPWkw8xh8LqtMAfcQpe31hMndOiTN/Wljipyzlio
+ WqempWb8ntMGbdCx9YPD2Sv7EWDsJ3ZI2F+0Q/cdb8hTqgB5/1wNsVVDa+Kp7/STik6tIcz0DFP
+ dLzWAZ7TUoq3CmsSHrA==
+X-Proofpoint-ORIG-GUID: 4HE-ErpqnWXJpR_19_7sZ4WlGhKBEFxi
+X-Authority-Analysis: v=2.4 cv=WsG+otfv c=1 sm=1 tr=0 ts=6b252cc4 cx=c_pps
  a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8
- a=RUb66nHFPt7xCKYcQ8EA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: yQ7zCHOn1K0gsd8TEIMh1eWAOTHzCiiB
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0OSBTYWx0ZWRfXyl5I9x95YbPD
- Gl1Ov1mOD8HdX32auFzUJEJFewQqIzAoawNGU3lo8jM6v23Ws+/hZxeZk4YpqOzUxVmqIFMmazh
- N1lB/LW/m9DJAC1Tr4v7ZBBS2dWQasz+9D7XBl0o758ZfvQUPeq8ksQP3v9huunXvdGlI4zgWzZ
- 5d9Y8ZiH07WQyXkWtoTES+uIgziR2N6rkwhqXlo67AhlThntz2j5krWewSHgGJtk1HD4FsrfUmW
- bGpHQOzkpsa/jL4uXZjOuosgQ2kXYHafAWJo3N31MFtj2Ii8dHY/p4NMaKzy2pBGah9kMPSc10E
- cTghMWQFSsBriYQUAi1sstaQSHekD/ilaCj7QG2cD+bE1xQZ6Da7tMpFWpWKD5MQveyJbMDNFgn
- 8zcRoqV549oeaSAqvYKd0Lm4YA0degZ3edpnSCgExMAToalWVCUM4lxByd9z+74lfFPomT3hzfq
- XMHa/gTp+CgklrXgQIw==
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=NEAV23lmAAAA:8
+ a=VnNF1IyMAAAA:8 a=2J79NUy416AhgrP9_7oA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: A6Vq3zsue_ua49ijHoEANNmn5WJcQfzI
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0OSBTYWx0ZWRfXzZZc7o21y66/
+ Yz8JP0g5fpbtI5XM+HzPbMkS0eqHY/1xRRMhdp1kOm8PjK2/at2ByQAGvK+id4ovTQfeDC7G8me
+ pJLnqATv4fLS1S2ne92RUH18bDuUhXo=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-18_03,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
- suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
+ malwarescore=0 adultscore=0 spamscore=0 priorityscore=1501 suspectscore=0
+ bulkscore=0 impostorscore=0 clxscore=1015 lowpriorityscore=0 phishscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180049
 Received-SPF: pass client-ip=148.163.156.1; envelope-from=asahu1x@linux.ibm.com;
@@ -128,241 +128,276 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
 On 24/11/26 4:30 PM, Anushree Mathur wrote:
-> Add a quick functional test (no Linux boot required) that checks that
-> the pseries machine type accepts its security capability options and
-> reports them back with the configured values, and that backward-compatible
-> versioned machine types can be instantiated, using the QMP interface.
+> Add a functional test that hot-plugs and hot-unplugs a virtio-blk-pci
+> disk on the pseries machine.  It runs with TCG, and also with KVM if
+> KVM is enabled.
 >
-> Each test starts QEMU with -S (halted) so no firmware or kernel is
-> needed.  The tests cover:
+> On pseries a PCI device added through QMP is only enumerated by the
+> guest once rtas_errd (ppc64-diag) handles the RTAS hotplug event and
+> runs drmgr (powerpc-utils).  Neither is in the buildroot image used by
+> the other pseries tests, so the test uses rootfs-hotplug.ext2: the same
+> image with those two tools added.
 >
->    * test_pseries_in_query_machines: pseries appears in query-machines
->      and is marked is-default=true.
->    * test_pseries_security_caps_override: cap-cfpc, cap-sbbc, cap-ibs
->      and cap-ccf-assist overrides are accepted, the machine starts and
->      qom-get on /machine returns the values that were set.
->    * test_pseries_nested_hv_cap: cap-nested-hv=on is accepted and
->      qom-get reports it as on.
->    * test_pseries_compat_7_2/9_2/10_0: versioned compat machines can be
->      instantiated and are not marked is-default.
->    * test_pseries_cap_hpt_max_page_size: cap-hpt-max-page-size is
->      reachable via the QOM tree at /machine.
->
-> All tests complete in under 5 seconds each and are registered in the
-> tests_ppc64_system_quick list.
+> The test boots with a second PHB (phb1) present so that the guest
+> registers its slots, adds a null-co backend, hot-plugs virtio-blk-pci
+> into phb1.0 and waits for /dev/vda, then unplugs it and waits for both
+> the QMP DEVICE_DELETED event and /dev/vda to go away.  The root drive is
+> used with snapshot=on so the cached asset is not modified by the guest.
 >
 > Signed-off-by: Anushree Mathur <anushree.mathur@linux.ibm.com>
 > ---
-> v3: check the cap-cfpc, cap-sbbc, cap-ibs, cap-ccf-assist and
-> cap-nested-hv values with qom-get instead of only checking that QEMU
-> starts; dropped the redundant "pseries" from the -machine arguments;
-> the compat machine check now looks at is-default (is-current is not a
-> query-machines field, so the old assertion could never fail).
+> v3: the rtas_errd start and the initial /dev/vda checks used patterns
+> that also matched the echoed command, so they always passed; they now
+> use the shell variable sentinel, and rtas_errd is verified with pidof.
+> Bounded the wait loops (60 seconds) with a failure message on timeout,
+> and the test now asserts that DEVICE_DELETED was received.
 >
->   tests/functional/ppc64/meson.build          |   1 +
->   tests/functional/ppc64/test_pseries_caps.py | 169 ++++++++++++++++++++
->   2 files changed, 170 insertions(+)
->   create mode 100755 tests/functional/ppc64/test_pseries_caps.py
+>   tests/functional/ppc64/meson.build         |   2 +
+>   tests/functional/ppc64/test_hotplug_blk.py | 206 +++++++++++++++++++++
+>   2 files changed, 208 insertions(+)
+>   create mode 100755 tests/functional/ppc64/test_hotplug_blk.py
 >
 > diff --git a/tests/functional/ppc64/meson.build b/tests/functional/ppc64/meson.build
-> index 45468087cb..d91209f041 100644
+> index d91209f041..f483ce4d76 100644
 > --- a/tests/functional/ppc64/meson.build
 > +++ b/tests/functional/ppc64/meson.build
-> @@ -14,6 +14,7 @@ test_ppc64_timeouts = {
+> @@ -2,6 +2,7 @@
 >   
->   tests_ppc64_system_quick = [
->     'migration',
-> +  'pseries_caps',
->     'vmstate',
->   ]
->   
-> diff --git a/tests/functional/ppc64/test_pseries_caps.py b/tests/functional/ppc64/test_pseries_caps.py
+>   test_ppc64_timeouts = {
+>     'fadump' : 480,
+> +  'hotplug_blk' : 600,
+>     'hotplug_cpu' : 480,
+>     'hv' : 1000,
+>     'mac99' : 120,
+> @@ -21,6 +22,7 @@ tests_ppc64_system_quick = [
+>   tests_ppc64_system_thorough = [
+>     'e500',
+>     'fadump',
+> +  'hotplug_blk',
+>     'hotplug_cpu',
+>     'hv',
+>     'mac99',
+> diff --git a/tests/functional/ppc64/test_hotplug_blk.py b/tests/functional/ppc64/test_hotplug_blk.py
 > new file mode 100755
-> index 0000000000..2b2d33229f
+> index 0000000000..a1d0dbcee5
 > --- /dev/null
-> +++ b/tests/functional/ppc64/test_pseries_caps.py
-> @@ -0,0 +1,169 @@
+> +++ b/tests/functional/ppc64/test_hotplug_blk.py
+> @@ -0,0 +1,206 @@
 > +#!/usr/bin/env python3
+> +#
+> +# Functional test that hot-plugs and hot-unplugs a virtio-blk-pci disk
+> +# on the pseries machine type.
+> +#
 > +# Copyright (c) 2025 IBM Corporation
 > +#
 > +# SPDX-License-Identifier: GPL-2.0-or-later
 > +
-> +from qemu_test import QemuSystemTest
+> +import platform
+> +
+> +from qemu_test import LinuxKernelTest, Asset
+> +from qemu_test import exec_command_and_wait_for_pattern
 > +
 > +
-> +class PseriesCapsTest(QemuSystemTest):
+> +class PseriesHotplugBlk(LinuxKernelTest):
 > +    """
-> +    Quick (no-boot) tests for pseries machine capabilities.
+> +    Test virtio-blk-pci hotplug/unplug on the pseries machine type.
 > +
-> +    Each test starts QEMU with -S (halted) so no firmware or kernel is
-> +    needed.  The tests exercise the QMP interface to verify that:
+> +    A pre-built rootfs image (based on the buildroot image used by
+> +    test_hotplug_cpu.py) is used as the guest OS.  The image includes
+> +    rtas_errd from ppc64-diag, which is required on pseries to call the
+> +    ibm,configure-connector RTAS function that makes a QMP-hotplugged
+> +    PCI device visible to the kernel.
 > +
-> +      * The machine type is visible in 'query-machines' output.
-> +      * Known security capability properties (cap-cfpc, cap-sbbc,
-> +        cap-ibs, cap-ccf-assist, cap-nested-hv) are accepted and read
-> +        back with the values that were set.
-> +      * Versioned compat machines (pseries-7.2, pseries-9.2 and
-> +        pseries-10.0) can be instantiated and are not marked
-> +        is-default.
-> +      * cap-hpt-max-page-size is reachable via the QOM tree.
+> +    ppc64-diag is not packaged in Alpine Linux, so the Alpine+apk
+> +    approach used by test_hv.py cannot be used here.  Instead a
+> +    self-contained rootfs with rtas_errd and drmgr (from powerpc-utils)
+> +    already installed is referenced as an Asset, following the same
+> +    pattern as test_hotplug_cpu.py.
+> +
+> +    The test is run with both TCG and KVM; the KVM variant needs a
+> +    ppc64 host with kvm-hv loaded and is skipped automatically otherwise.
+> +
+> +    A second spapr-pci-host-bridge (phb1, index=1) is present at VM
+> +    launch so the guest kernel registers its PCI slots with rpaphp
+> +    during boot-time PCI probe.  Runtime DLPAR hotplug of
+> +    virtio-blk-pci into phb1.0 then works via the rtas_errd path.
 > +    """
 > +
-> +    timeout = 30
+> +    timeout = 600
 > +
-> +    # ------------------------------------------------------------------ #
-> +    # Helpers
-> +    # ------------------------------------------------------------------ #
+> +    ASSET_KERNEL = Asset(
+> +        ('https://github.com/raphael502/qemu-ppc-boot/raw/refs/heads/main/'
+> +         'buildroot/qemu_ppc64le_pseries-2023.11-8-gdcd9f0f6eb-20240104/'
+> +         'vmlinux'),
+> +        'fc20d5820ad83ed514ac5f88af7e2692d47ab7f36dab290cdb137d05b98502f5')
 > +
-> +    def _launch_stopped(self, machine='pseries', extra_args=None):
-> +        """Launch QEMU paused (-S) for the named machine and return."""
-> +        self.set_machine(machine)
-> +        self.vm.add_args('-S', '-nodefaults')
-> +        if extra_args:
-> +            self.vm.add_args(*extra_args)
+> +    # Pre-built rootfs based on the buildroot pseries image above, with
+> +    # rtas_errd (from ppc64-diag) and drmgr (from powerpc-utils) added.
+> +    # rtas_errd is required to process RTAS hotplug events on pseries and
+> +    # it execs drmgr to configure the device; without them rpaphp
+> +    # registers the slots but the device is never enumerated by the kernel.
+> +    ASSET_ROOTFS = Asset(
+> +        ('https://github.com/raphael502/qemu-ppc-boot/raw/refs/heads/main/'
+> +         'buildroot/qemu_ppc64le_pseries-2023.11-8-gdcd9f0f6eb-20240104/'
+> +         'rootfs-hotplug.ext2'),
+> +        '01ab3421d313e7765176eb27193fdb5837281dc3c8484eed140de8a3e65908eb')
+> +
+> +    def _boot_pseries(self, accel):
+> +        """Boot pseries with phb1 present and rtas_errd running.
+> +
+> +        accel must be 'tcg' or 'kvm'.
+> +        """
+> +        kernel_path = self.ASSET_KERNEL.fetch()
+> +        rootfs_path = self.ASSET_ROOTFS.fetch()
+> +
+> +        self.set_machine('pseries')
+> +        if accel == 'tcg':
+> +            self.vm.add_args('-accel', 'tcg,thread=multi')
+> +        else:
+> +            self.vm.add_args('-accel', 'kvm')
+> +        self.vm.add_args('-smp', '2', '-m', '512M')
+> +        # Second PHB present at boot so the guest kernel registers its
+> +        # slots with rpaphp.  Required for runtime DLPAR hotplug of
+> +        # virtio-blk-pci into phb1.0.
+> +        self.vm.add_args('-device', 'spapr-pci-host-bridge,id=phb1,index=1')
+> +        # snapshot=on keeps the cached rootfs asset unmodified
+> +        self.vm.add_args(
+> +            '-drive',
+> +            f'file={rootfs_path},if=scsi,index=0,format=raw,snapshot=on')
+> +        self.vm.add_args(
+> +            '-kernel', kernel_path,
+> +            '-append', 'root=/dev/sda console=hvc0 rootwait printk.time=0',
+> +        )
+> +        self.vm.set_console()
 > +        self.vm.launch()
 > +
-> +    def _query_machine_info(self, name):
-> +        """Return the entry from query-machines that matches *name* or alias."""
-> +        machines = self.vm.cmd('query-machines')
-> +        for m in machines:
-> +            if m['name'] == name or m.get('alias') == name:
-> +                return m
-> +        return None
+> +        self.wait_for_console_pattern('buildroot login:')
+> +        exec_command_and_wait_for_pattern(self, 'root', '#')
 > +
-> +    # ------------------------------------------------------------------ #
-> +    # Test: basic pseries machine is visible in query-machines
-> +    # ------------------------------------------------------------------ #
-> +
-> +    def test_pseries_in_query_machines(self):
-> +        """pseries (latest) must appear in query-machines output."""
-> +        self._launch_stopped('pseries')
-> +        info = self._query_machine_info('pseries')
-> +        self.assertIsNotNone(info,
-> +                             'pseries not found in query-machines output')
-> +        # The default/latest versioned machine carries is-default=True.
-> +        self.assertTrue(
-> +            info.get('is-default', False),
-> +            'pseries alias should be marked is-default=true',
+> +        # Start rtas_errd so that RTAS hotplug events are processed.
+> +        # rtas_errd daemonizes by default (no -d flag).  Wait (up to 5
+> +        # seconds) for it to show up in pidof and report the result
+> +        # through a shell variable, so the expected strings never appear
+> +        # in the command text and match the echoed command.
+> +        exec_command_and_wait_for_pattern(
+> +            self,
+> +            'touch /var/log/platform; mkdir -p /var/log/dump;'
+> +            ' /usr/sbin/rtas_errd;'
+> +            ' for i in $(seq 1 10); do'
+> +            ' pidof rtas_errd > /dev/null && break; sleep 0.5; done;'
+> +            ' if pidof rtas_errd > /dev/null; then S=started;'
+> +            ' else S=failed; fi; echo rtas_errd_$S',
+> +            'rtas_errd_started',
+> +            failure_message='rtas_errd_failed',
 > +        )
 > +
-> +    # ------------------------------------------------------------------ #
-> +    # Test: security cap overrides are accepted without error
-> +    # ------------------------------------------------------------------ #
+> +    def _do_blk_hotplug(self):
 > +
-> +    def test_pseries_security_caps_override(self):
+> +        # Confirm /dev/vda does not exist before hotplug.  The result is
+> +        # printed through a shell variable so the expected string never
+> +        # appears in the command text, which would match the echoed command.
+> +        exec_command_and_wait_for_pattern(
+> +            self,
+> +            'if test -b /dev/vda; then R=present; else R=absent; fi;'
+> +            ' echo vda_initial_$R',
+> +            'vda_initial_absent',
+> +            failure_message='vda_initial_present',
+> +        )
+> +
+> +        # Add a null-co block backend (no image file needed).
+> +        self.vm.cmd(
+> +            'blockdev-add',
+> +            **{
+> +                'driver': 'null-co',
+> +                'size': 1073741824,
+> +                'node-name': 'testdisk',
+> +            },
+> +        )
+> +
+> +        # Hotplug virtio-blk-pci into phb1.0.  The RTAS hotplug event
+> +        # (type 229) is delivered to the guest; rtas_errd calls
+> +        # ibm,configure-connector, the kernel enumerates the device and
+> +        # udev creates /dev/vda.
+> +        self.vm.cmd(
+> +            'device_add',
+> +            driver='virtio-blk-pci',
+> +            drive='testdisk',
+> +            id='hotblk0',
+> +            bus='phb1.0',
+> +            addr='0x0',
+> +        )
+> +
+> +        # Poll (for up to 60 seconds) until /dev/vda appears.  Use a shell
+> +        # variable sentinel so the strings 'vda_present' and 'vda_timeout'
+> +        # never appear in the typed command, avoiding a false match on the
+> +        # echoed command text.
+> +        exec_command_and_wait_for_pattern(
+> +            self,
+> +            'for i in $(seq 1 60); do'
+> +            ' test -b /dev/vda && break; sleep 1; done;'
+> +            ' if test -b /dev/vda; then R=present; else R=timeout; fi;'
+> +            ' echo vda_$R',
+> +            'vda_present',
+> +            failure_message='vda_timeout',
+> +        )
+> +
+> +        # Unplug the device and wait for the QMP deletion event.
+> +        self.vm.cmd('device_del', id='hotblk0')
+> +        event = self.vm.event_wait(
+> +            'DEVICE_DELETED',
+> +            timeout=60.0,
+> +            match={'data': {'device': 'hotblk0'}},
+> +        )
+> +        self.assertIsNotNone(event, 'DEVICE_DELETED not received for hotblk0')
+> +
+> +        # Poll (for up to 60 seconds) until /dev/vda disappears.
+> +        exec_command_and_wait_for_pattern(
+> +            self,
+> +            'for i in $(seq 1 60); do'
+> +            ' test -b /dev/vda || break; sleep 1; done;'
+> +            ' if test -b /dev/vda; then R=timeout; else R=absent; fi;'
+> +            ' echo vda_$R',
+> +            'vda_absent',
+> +            failure_message='vda_timeout',
+> +        )
+> +
+> +    def test_pseries_hotplug_blk_tcg(self):
+> +        """Hotplug then unplug a virtio-blk-pci device on pseries (TCG)."""
+> +        self.require_accelerator('tcg')
+> +        self._boot_pseries('tcg')
+> +        self._do_blk_hotplug()
+> +
+> +    def test_pseries_hotplug_blk_kvm(self):
+> +        """Hotplug then unplug a virtio-blk-pci device on pseries (KVM).
+> +
+> +        Requires a ppc64 host with kvm-hv loaded; skipped automatically
+> +        on other hosts.
 > +        """
-> +        Verify pseries accepts all well-known security cap overrides.
-> +
-> +        These are the options used by the KVM nested-HV path in
-> +        test_hv.py.  Check that QEMU starts cleanly and that each
-> +        capability reads back through qom-get with the value that was
-> +        set on the command line.
-> +        """
-> +        caps = (
-> +            'cap-cfpc=broken,'
-> +            'cap-sbbc=broken,'
-> +            'cap-ibs=broken,'
-> +            'cap-ccf-assist=off'
-> +        )
-> +        self._launch_stopped('pseries', extra_args=['-machine', caps])
-> +        for name in ('cap-cfpc', 'cap-sbbc', 'cap-ibs'):
-> +            self.assertEqual(
-> +                self.vm.cmd('qom-get', path='/machine', property=name),
-> +                'broken',
-> +                f'{name} should read back as broken',
-> +            )
-> +        self.assertFalse(
-> +            self.vm.cmd('qom-get', path='/machine',
-> +                        property='cap-ccf-assist'),
-> +            'cap-ccf-assist should read back as off',
-> +        )
-> +
-> +    # ------------------------------------------------------------------ #
-> +    # Test: nested-HV cap is accepted
-> +    # ------------------------------------------------------------------ #
-> +
-> +    def test_pseries_nested_hv_cap(self):
-> +        """pseries must accept cap-nested-hv=on and report it as on."""
-> +        self._launch_stopped(
-> +            'pseries',
-> +            extra_args=['-machine', 'x-vof=on,cap-nested-hv=on'],
-> +        )
-> +        self.assertTrue(
-> +            self.vm.cmd('qom-get', path='/machine',
-> +                        property='cap-nested-hv'),
-> +            'cap-nested-hv should read back as on',
-> +        )
-> +
-> +    # ------------------------------------------------------------------ #
-> +    # Test: versioned compat machines can be instantiated
-> +    # ------------------------------------------------------------------ #
-> +
-> +    def _test_compat_machine(self, version_str):
-> +        """
-> +        Helper: launch a versioned compat machine and verify that the
-> +        name appears in query-machines and that it is not marked
-> +        is-default (the default is always the latest version).
-> +        """
-> +        self._launch_stopped(version_str)
-> +        info = self._query_machine_info(version_str)
-> +        self.assertIsNotNone(
-> +            info,
-> +            f'compat machine {version_str!r} not found in query-machines',
-> +        )
-> +        # query-machines only reports is-default for the default (latest)
-> +        # machine, so it must be absent or False for a compat machine.
-> +        self.assertFalse(
-> +            info.get('is-default', False),
-> +            f'{version_str} should not be marked is-default=true',
-> +        )
-> +
-> +    def test_pseries_compat_7_2(self):
-> +        """pseries-7.2 (vmstate reference version) can be instantiated."""
-> +        self._test_compat_machine('pseries-7.2')
-> +
-> +    def test_pseries_compat_9_2(self):
-> +        """pseries-9.2 can be instantiated."""
-> +        self._test_compat_machine('pseries-9.2')
-> +
-> +    def test_pseries_compat_10_0(self):
-> +        """pseries-10.0 can be instantiated."""
-> +        self._test_compat_machine('pseries-10.0')
-> +
-> +    # ------------------------------------------------------------------ #
-> +    # Test: cap-hpt-max-page-size is reachable via the QOM tree
-> +    # ------------------------------------------------------------------ #
-> +
-> +    def test_pseries_cap_hpt_max_page_size(self):
-> +        """
-> +        Verify that pseries exposes cap-hpt-max-page-size in its
-> +        machine properties (it is used by migration compat checks).
-> +        """
-> +        self._launch_stopped('pseries')
-> +        # query-machine-props is not a real QMP command; we use the
-> +        # object model instead.
-> +        props = self.vm.cmd('qom-list', path='/machine')
-> +        prop_names = [p['name'] for p in props]
-> +        # The property should be reachable via the QOM tree.
-> +        self.assertIn(
-> +            'cap-hpt-max-page-size', prop_names,
-> +            'pseries /machine must expose cap-hpt-max-page-size via QOM',
-> +        )
+> +        self.require_accelerator('kvm')
+> +        # On ppc64 the base kvm module can be loaded (and /dev/kvm created)
+> +        # without kvm-hv, so checking /dev/kvm alone is not sufficient.
+> +        if platform.machine() in ('ppc64le', 'ppc64'):
+> +            try:
+> +                with open('/proc/modules', encoding='utf-8') as f:
+> +                    if not any(line.split()[0] == 'kvm_hv' for line in f):
+> +                        self.skipTest('kvm-hv module is not loaded')
+> +            except OSError:
+> +                pass
+> +        self._boot_pseries('kvm')
+> +        self._do_blk_hotplug()
 > +
 > +
 > +if __name__ == '__main__':
-> +    PseriesCapsTest.main()
-
-LGTM!
-
+> +    PseriesHotplugBlk.main()
 Reviewed-by: Aniket Sahu <asahu1x@linux.ibm.com>
-
 
