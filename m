@@ -1,111 +1,150 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6557E606A32D
-	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 11:54:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E44C4606A32D
+	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 11:55:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=axKUn9AB
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dopedPpd;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=G+Unxlli
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeWXH-0000q1-Tu; Fri, 18 Dec 2026 06:54:07 -0500
+	id 1xeWXy-0001TM-BA; Fri, 18 Dec 2026 06:54:50 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xeWXG-0000nY-JF
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 06:54:06 -0500
-Received: from mail-yx1-xb12e.google.com ([2607:f8b0:4864:20::b12e])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xeWXE-0002uD-S3
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 06:54:06 -0500
-Received: by mail-yx1-xb12e.google.com with SMTP id
- 956f58d0204a3-680c3a138dcso1272666d50.3
- for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 03:54:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797594844; cv=none;
- d=google.com; s=arc-20260327;
- b=FVYSdkQxvPGWG3VX8FNicKJvvCWxlaBCcXq3+6CFOaaWYm9U7pjfXxG+eQ7SGRacCZ
- 6qqjsOjcZh2G5j5lRoHbX6qedHrNA2pTFlBSm2KkjB+jZROLr41mbym+xbZv2MNhst0C
- lbXzKCxMPU7Qk2p6axduOSXW4xsirz0/gx0KWhunEUxblEe7NfyJ0WtQ2w74JfC80uBO
- 4dQh5bGLyX0DhLpmNlcCaVloKvdS2WtK45uO+odYSKbOsR5qr1QRpMn3+v35hpi+IU4Q
- lh7CbyFKUInmb/9HZAXLiuM3A2RlVuw6yclO1SUfTlXhLkyh/vX4SMyCciuqfwgpuKOC
- d4aA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=yyPToPhpBUPf0nkE7MYzO0FhBQJi1JBSV0H0KZdDltE=;
- fh=Qpl77bHkcE0bYSjiKXT9vs9obKUyn+uhBwvH7ERnfRM=;
- b=ICB8bJVdVP2OIu68ZEAQNEWFqPOM+Du64mT8SZyeYyl295KYJR683vlKn4PdL6Z7lS
- fzfr8QEYCuxOGBdSr3nWgKEMBv7kQcZ1p0bnNOLdTNVcZDQgOH3kTmzuS0WYp8hlLdWR
- 6Rtau1VKoWEquR6dPlj5hx0MhPh8PKq7x7BgBvnzhD5CcSoQbT++AsTEijMoKyCmBAUu
- G3vJiAhS9Djkzgu6YjAiS88tpbkmMj8AylN8kUjSPTf6a3Z1wrFWQHh5gNl7I79OAI3E
- tsH3W/kbXZ7FyKBWsWWGBKL7fN2EftZj1YPD+beWmnRb+58kTEkBVVFDY+T2Boy6FZ2G
- lGqw==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
+ id 1xeWXv-0001Jt-6R
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 06:54:47 -0500
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
+ id 1xeWXs-0002wd-Dx
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 06:54:46 -0500
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BIBfdnf471308
+ for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 11:54:42 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ nO3EBV9ETnxtRLqXvojUn766xSKEyWhcqP3cq5JsdaI=; b=dopedPpdi8nFezTw
+ NePlK09JImWy/e7aJR4k1nhq24M1oFE1XsGUXIoTLyAjfED12vhgV8nYp0zkCO7s
+ pd1mFq+DHI4rAzt1KganeLsG2ieMLiVd/asYlKbJb67z3NtOC48AJY59TV0mvL3p
+ 2CFSMsHM7Ifvni3FNd4xAF8S0r+TszShyDDeNuznlbuHeQEQ3ky1BsSP+Uns6Ur3
+ +djSSKwLDFzRgy2hJR9IlUIrOfTQxOs/jBUnfEuHIRkqB+4+hI1ack0vzKQ8t3oL
+ BGi0SC0zSWostn9wzfNyszyKuZSbMd7TvIWwLJoV+Tk42eweYT9nWkJG6AJi3WUL
+ fTz9vw==
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com
+ [209.85.222.200])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmwjp9t2k-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 11:54:42 +0000 (GMT)
+Received: by mail-qk1-f200.google.com with SMTP id
+ af79cd13be357-94960131b4eso405005385a.3
+ for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 03:54:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797594844; x=1798199644; darn=nongnu.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=yyPToPhpBUPf0nkE7MYzO0FhBQJi1JBSV0H0KZdDltE=;
- b=axKUn9ABS2qEijlrAyD93LGNzQrnT27ekzmAVmPr3iLNYOjmQHTWgY3XjEjx2HV/4J
- WxGY2rwrUqS8Y8IG7aLOJMSZ78iAtQQqaUe9aa1PdVp91bwO2RhY7+RNldavWeQZqKje
- riEZHFgT7hnspNlhx0XAcpLZ5zQlrOXBMvPGEqHiupNg9CbzHyp/cywcK/HblXmgXOOQ
- /IUoQbR8N6mztmgHAL6FOefAJAPz8ahdxuR6AOUkSwIAHNe52yvBl0QifLGxA7BPg1J9
- Tmzk9sXxFORGBtjZRSuR+eVS+9vtDUYDHYGQ0IAoypAvt5WE7R8/fjpGgBYxk+cuLGyx
- htvQ==
+ d=oss.qualcomm.com; s=google; t=1797594881; x=1798199681; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=nO3EBV9ETnxtRLqXvojUn766xSKEyWhcqP3cq5JsdaI=;
+ b=G+Unxlli1MSIf03vwCOQaioOieGhJxKzAI2MyOcDIEO29gZ85LtQ823FZZNFE7ZOjh
+ tMAgEUv1C+NPIZ9yvxDyCtHomBErM1So0CPnp0ToLKf2b/wVEsEsakv5nvCHYv7aTz6H
+ hz4A3PHgvkHAsRHzpE3pk+N3N8GfIG5mmDwSa1sJDeCQTWGkIJxxQbD0aVunFbBubeCa
+ NeyrxcAM90w9RoW+x421XehM2G6eVphrg4gEww+qUjaYlDnOgJmsOwK7lfj35Z5SsCPL
+ PCJPtB1hKvb9Z8ls4MyC2WaJPaEnbiwBxI2ASByM5SLIdNuqIh2FH9mK1p0zZQcKYiJg
+ d4ng==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797594844; x=1798199644;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=yyPToPhpBUPf0nkE7MYzO0FhBQJi1JBSV0H0KZdDltE=;
- b=2skrOuweVzsYG8BDv05klrmxN/MHTCCcLXiRqO/eJHT8U0t3FUCTya0xUXId9t4mKB
- aikizSMwPRdJJAhxfCghoKD+qR2MlymqNkoISQ2Ti2mMOG+u1xcuKhDcYCBT1IItWz5J
- k3cDpSWN/jyrSRyUpU4W18uyfR70xV5xGJkhKQU82e83stLupWsOTmY4el0o+BBm+Bxy
- JZLWiumTHTCkd0EriojDNDvOdnq/CfmO5fONszpYETYr5HqpJu/QYOFvLrGhXzXxg/nV
- wURUUhIrTYBXG7QgqENWJaveZArt9AhmiNw5S7sQCa2hrh1iJaiEMdH77rhpuuJO2gBN
- i3Xg==
-X-Gm-Message-State: AB4q+uGnnSZ3O9JeadT+PbySfzRZLb3EZ6UMmBEO5J7I7uIY33WYEL04
- w9qXEW5VvNSy5ptnqOn6+gNLhKX26eTYWOp/yjPxFIrQ16JuDvRVL142+p10TjYBnvDu4hVQUll
- f+7zdylB8pwyVPTwhISCan0WLEHWSuQOv1O00G4vOkg==
-X-Gm-Gg: AZFdTZcleoXlWIDMLiRHafHhUNO5MQ0D//pJw52+JRyRzcE7BDUaUMLIicIABh/JxHv
- +DcRnc4TzhpOVb1xD+i/Or4AiS5UpYIwUI7RD+xLBzShAIDgjRzNuhhI9B728u0nH0Lhkne9qLJ
- mgwM6i4XOEwFxwfbwpZurowf3syLJHAHzkmaKXZWycyHjrAnWxnCM6ReQLReRB8q8ez3KfBnoGE
- jIGhRFcG2RAi3Brcz98dRtAYAmaz+TgbYjErXGx4dmxXd/XptZbjMgDfqHZ9Q+EmodiytXbN3WX
- 4cAdNmo3U71mVg0QbxRpsU8UQ/aCVPjDll5z0/yvMpriZDm9MLCWa/6MJNyIh8FZU5aMi/x4XH6
- LjX4JJtcGjdoM3Q8EKcpOweAPWVX2jqcp4GS/HS/uSMCywfhumSw+rpqO8GSGxAyIY/SmpjVJiZ
- zzBbyumISFOwf52PmBG/HPi3rJY1I3L60XxLoK9zXGjBM=
-X-Received: by 2002:a05:690e:4808:b0:67d:a3f0:7d98 with SMTP id
- 956f58d0204a3-680cf9e139cmr590349d50.81.1797594843413; Fri, 18 Dec 2026
- 03:54:03 -0800 (PST)
+ d=1e100.net; s=20260707; t=1797594881; x=1798199681;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=nO3EBV9ETnxtRLqXvojUn766xSKEyWhcqP3cq5JsdaI=;
+ b=Y32o85LkCvx557IBTaOYGANX3TFgdy6QribSBtI5SvGt93+Uu8t06/+JnVcDGd1j2h
+ gHO2aSkNQZzreEwsuU6RNrwPQ8JItQw8hnNSYxduT32K2332P8HzNoxyMkWfLUyBAUC2
+ VXXI1SXQY1v9EcL1XteEsqckWUq+M7oxWNSucdEbAqTlEfFwnQUA23w3van4FvsbspMe
+ Z6trI+kLRZdeDxnaDq0vZJlDGYZfOIlPgi+799IAAgpPZ4qIDTkuWqXv5tgZoRBI1AaB
+ baavJX5iTAUKyF6ql574UTUCjwsKCmirFqxyI/NmxHA4RLpGRd62RvtbAoGSv5nBbRDj
+ dSVQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErH9TU44DlvXv+VcKOQuFvbJ0SNvcsgeH4e4Fp5M9Zk+16ZIChlZpuvCagfCxt0Qj4SQVAVZpgyloTfl@nongnu.org
+X-Gm-Message-State: AB4q+uEtu+eRcpjpEj7MLhKc6IdLPIoC8IY6qPMQa1lJj0Et247dymZb
+ CXlu103I3FTJC849UBfXV22kEqO3ljquZI61yGUadb63WybaID0k2M9gvDo5hxy1D1gI0LUjEBy
+ WUbA79MLYRi+5uCZXcktGrCJ+j6mtsmaL3fq8Z8yz5rb9xZFNn3f9aM/KWA==
+X-Gm-Gg: AZFdTZcj8cQhFZXP6FHvaBd0VhgZWac4Qbc1rmQRkoQjC4lO55UYHg44BwzCXlFSyFr
+ qxe4E5j47kjW8QqIgyY7VU9fHfJHpZWOhFckIkwQxkeuERPT/AI7u3yzYiqNfkJUNCxO5kNQSge
+ tQMR/r6OD/z/DS7cMe3PpP6hrWlnpcy8FqrzhgIPNu+31OJYnQ2TFUbGAJSrsk78w3RTi2Sj9c+
+ TRUDGL0brY2CcDyzsxaGiWzx8ypKAyQ6qrgkfA9wxMtas8og8Ohixkj2Bhm89Prc3TYChgzc7p3
+ IleQJO5N1B+O+dc3iNMIbtCfk5GkTRxZoq1pEYv8yDpFm5WpRTBJcZrpLey1ZQYjuO2grxNerSW
+ WKq5oqTtLoaCbWa1tqm1+uR2yvDBdGmklzaksFK40q2wAf95rHSIrc3vL2/LhHAcirprAVlChtJ
+ Ei/YGRd5jxuoXVnErCCavOJtgQSJiDQVEfUHdUG75WZMspbxZqhlY=
+X-Received: by 2002:a05:620a:a487:b0:949:72c3:def2 with SMTP id
+ af79cd13be357-94f13559a1cmr716583585a.69.1797594881551; 
+ Fri, 18 Dec 2026 03:54:41 -0800 (PST)
+X-Received: by 2002:a05:620a:a487:b0:949:72c3:def2 with SMTP id
+ af79cd13be357-94f13559a1cmr716580585a.69.1797594880929; 
+ Fri, 18 Dec 2026 03:54:40 -0800 (PST)
+Received: from [192.168.68.102] (189-68-253-95.dsl.telesp.net.br.
+ [189.68.253.95]) by smtp.gmail.com with ESMTPSA id
+ af79cd13be357-94d3e650327sm635845985a.24.2026.12.18.03.54.39
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Fri, 18 Dec 2026 03:54:40 -0800 (PST)
+Message-ID: <43c8a498-72cb-42e5-bc3d-ed3414612f37@oss.qualcomm.com>
+Date: Fri, 18 Dec 2026 08:54:36 -0300
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261218111704.1516266-1-berrange@redhat.com>
- <20261218111704.1516266-22-berrange@redhat.com>
- <CAFEAcA_GUNU9B7GJ2fAqNnrzxP+tHpOxFzpeqikY+S7WcZRdJg@mail.gmail.com>
-In-Reply-To: <CAFEAcA_GUNU9B7GJ2fAqNnrzxP+tHpOxFzpeqikY+S7WcZRdJg@mail.gmail.com>
-From: Peter Maydell <peter.maydell@linaro.org>
-Date: Fri, 18 Dec 2026 11:53:50 +0000
-X-Gm-Features: Aa3M54o957HPDzPzzKZf5jMLcdE7gPa2bClu6ihlH6y8NMcJtxLXGVdN8S0YoWM
-Message-ID: <CAFEAcA8sidwNpXxMh=CEXinSeZn1RaHonDYpTRBOrxkxPOB5LQ@mail.gmail.com>
-Subject: Re: [PATCH 21/27] hw: mark buses as secure if used from secure
- machines
-To: =?UTF-8?Q?Daniel_P=2E_Berrang=C3=A9?= <berrange@redhat.com>
-Cc: qemu-devel@nongnu.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2607:f8b0:4864:20::b12e;
- envelope-from=peter.maydell@linaro.org; helo=mail-yx1-xb12e.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] target/riscv: Use host carry-less multiply for Zvbc
+ helpers
+To: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ qemu-devel@nongnu.org
+Cc: Alistair Francis <alistair.francis@wdc.com>, qemu-riscv@nongnu.org,
+ Palmer Dabbelt <palmer@dabbelt.com>,
+ Chao Liu <chao.liu@processmission.com>, Weiwei Li <liwei1518@gmail.com>,
+ LIU Zhiwei <zhiwei_liu@linux.alibaba.com>
+References: <20261215223623.296-1-philmd@oss.qualcomm.com>
+From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Content-Language: en-US
+In-Reply-To: <20261215223623.296-1-philmd@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0NyBTYWx0ZWRfX1uJTEhBI7+Lg
+ pwNkU8x9ebmXXj+INgQWqXIeb8Yv9lSld3PtPD1MUghkpiNPuHY8S3rbWYas2iymQs3aVv9wcdI
+ 6kJK9hZvEzoRbfR5NNIOub9dgJ8XccA=
+X-Proofpoint-GUID: iMDiWZLwWF6ZgCIuEZOvMEXNzJj79zRp
+X-Proofpoint-ORIG-GUID: iMDiWZLwWF6ZgCIuEZOvMEXNzJj79zRp
+X-Authority-Analysis: v=2.4 cv=XuJvqlF9 c=1 sm=1 tr=0 ts=6b251f02 cx=c_pps
+ a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=NtVUOMCVa3bbQ7DgozQNHA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=EUspDBNiAAAA:8 a=Lo7vc7wH-usra2plS0MA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=PEH46H7Ffwr30OY-TuGO:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0NyBTYWx0ZWRfX1047EnI8TLor
+ ZuerP0p8wnEaAtuK5RYL3ly6deS9AHTnmuo2QdRKipONBJngOjd6vE02riloIZrMrKTaLzZI0LG
+ y6ORXs4KWf4zm68Mqway1eSaUW5eIK0DMPCA++XM2WTYQBP9SZfOI7s8QJO9DVV+CSAXwRR7T71
+ 618WXcUPPPrq7359iWj84KrWHdylMg0t5fNY5gsnwEiunej0EWtQnu8Du5/1ZEyq2IzxUEqCtSZ
+ q/lxMhxDwQFX1fqQwvT5yQujUi7W8vvhFkfYnYGJnMuVv6Pakt584RbsCDcQpJPLUGWd+J9DY3l
+ zzB8wGZLPMh3x1grE1O8i1VIVvAIucqzAVDAT6U7F7mJWX/ODzk8F74gp9++qAXZjvCzY7q6Egg
+ 2CGu2qgnJU8UBHXgU6VMPq+aIQb/ms7qTM/NrGWr0t27cO4l8I91SYt0yaVKjSnOklQpLDWZoc3
+ cdXea8a/xgAUmWN9y+Q==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 adultscore=0 lowpriorityscore=0 clxscore=1015 malwarescore=0
+ phishscore=0 suspectscore=0 spamscore=0 impostorscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180047
+Received-SPF: pass client-ip=205.220.168.131;
+ envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -117,61 +156,66 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 18 Dec 2026 at 11:52, Peter Maydell <peter.maydell@linaro.org> wrot=
-e:
->
-> On Fri, 18 Dec 2026 at 11:18, Daniel P. Berrang=C3=A9 <berrange@redhat.co=
-m> wrote:
-> >
-> > A number of buses are used by default as built-ins from machine
-> > types that are marked as secure. By extension these buses must
-> > be considered secure, so mark them explicitly.
-> >
-> > Signed-off-by: Daniel P. Berrang=C3=A9 <berrange@redhat.com>
-> > ---
-> >  hw/block/fdc.c              | 1 +
-> >  hw/i2c/core.c               | 1 +
-> >  hw/ide/ide-bus.c            | 1 +
-> >  hw/isa/isa-bus.c            | 1 +
-> >  hw/nvram/fw_cfg-interface.c | 1 +
-> >  hw/ppc/spapr_vio.c          | 1 +
-> >  hw/s390x/css-bridge.c       | 1 +
-> >  hw/s390x/event-facility.c   | 1 +
-> >  hw/s390x/virtio-ccw.c       | 1 +
-> >  hw/scsi/scsi-bus.c          | 1 +
-> >  hw/usb/bus.c                | 1 +
-> >  11 files changed, 11 insertions(+)
-> >
-> > diff --git a/hw/block/fdc.c b/hw/block/fdc.c
-> > index 3809f1a754b..6b5c038a4eb 100644
-> > --- a/hw/block/fdc.c
-> > +++ b/hw/block/fdc.c
-> > @@ -80,6 +80,7 @@ static const TypeInfo floppy_bus_info =3D {
-> >      .name =3D TYPE_FLOPPY_BUS,
-> >      .parent =3D TYPE_BUS,
-> >      .instance_size =3D sizeof(FloppyBus),
-> > +    .secure =3D true,
-> >  };
->
->
-> TYPE_FLOPPY_DRIVE isn't marked secure -- does the
-> bus type really need to be marked secure ?
 
 
-Oh, wait, that happens in patch 9. It's unfortunate that
-the floppy code needs to be on the security boundary but I
-guess that's necessary for x86 for historical reasons.
+On 12/15/2026 7:36 PM, Philippe Mathieu-Daudé wrote:
+> Use clmul_64() for vclmul[h].{vv,vx} when the host has carry-less
+> multiply instructions. Otherwise keep the single-half loops:
+> clmul_64_gen() computes both halves and is slower.
+> 
+> Note: HAVE_CLMUL_ACCEL is evaluated twice, but the compiler merges
+> the two; the outer one only selects the cheaper single-half software
+> fallback.
+> 
+> Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+> ---
 
-For this patch
-Reviewed-by: Peter Maydell <peter.maydell@linaro.org>
+Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 
-thanks
--- PMM
+>   target/riscv/tcg/vcrypto_helper.c | 9 +++++++++
+>   1 file changed, 9 insertions(+)
+> 
+> diff --git a/target/riscv/tcg/vcrypto_helper.c b/target/riscv/tcg/vcrypto_helper.c
+> index 9a0d9b4f536b..5136ed022251 100644
+> --- a/target/riscv/tcg/vcrypto_helper.c
+> +++ b/target/riscv/tcg/vcrypto_helper.c
+> @@ -24,6 +24,7 @@
+>   #include "cpu.h"
+>   #include "crypto/aes.h"
+>   #include "crypto/aes-round.h"
+> +#include "crypto/clmul.h"
+>   #include "crypto/sm4.h"
+>   #include "exec/memop.h"
+>   #include "exec/helper-proto.h"
+> @@ -33,6 +34,10 @@
+>   static uint64_t clmul64(uint64_t y, uint64_t x)
+>   {
+>       uint64_t result = 0;
+> +
+> +    if (HAVE_CLMUL_ACCEL) {
+> +        return int128_getlo(clmul_64(y, x));
+> +    }
+>       for (int j = 63; j >= 0; j--) {
+>           if ((y >> j) & 1) {
+>               result ^= (x << j);
+> @@ -44,6 +49,10 @@ static uint64_t clmul64(uint64_t y, uint64_t x)
+>   static uint64_t clmulh64(uint64_t y, uint64_t x)
+>   {
+>       uint64_t result = 0;
+> +
+> +    if (HAVE_CLMUL_ACCEL) {
+> +        return int128_gethi(clmul_64(y, x));
+> +    }
+>       for (int j = 63; j >= 1; j--) {
+>           if ((y >> j) & 1) {
+>               result ^= (x >> (64 - j));
+
 
