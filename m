@@ -1,111 +1,104 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95F78606A32D
-	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 20:30:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 687B5606A337
+	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 20:34:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=10xengineers.ai header.i=@10xengineers.ai header.a=rsa-sha256 header.s=google header.b=IqDaUCTJ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZTqLoDNi
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeeaQ-00018q-3w; Fri, 18 Dec 2026 15:29:55 -0500
+	id 1xeeeI-0001w9-Kw; Fri, 18 Dec 2026 15:33:54 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <irtaza.hyder@10xengineers.ai>)
- id 1xeeaM-00018X-AW
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 15:29:50 -0500
-Received: from mail-pf1-x42b.google.com ([2607:f8b0:4864:20::42b])
+ (Exim 4.90_1) (envelope-from <abdulnafaysarmad456@gmail.com>)
+ id 1xedXG-0005Wi-Oa
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 14:22:35 -0500
+Received: from mail-oa1-x2e.google.com ([2001:4860:4864:20::2e])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <irtaza.hyder@10xengineers.ai>)
- id 1xeeaK-0000ss-Cz
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 15:29:50 -0500
-Received: by mail-pf1-x42b.google.com with SMTP id
- d2e1a72fcca58-8e1a4dbdabfso1606109b3a.2
- for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 12:29:47 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797625786; cv=none;
+ (Exim 4.90_1) (envelope-from <abdulnafaysarmad456@gmail.com>)
+ id 1xedXF-00074d-1c
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 14:22:34 -0500
+Received: by mail-oa1-x2e.google.com with SMTP id
+ 586e51a60fabf-50a3033c316so1436876fac.0
+ for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 11:22:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797621751; cv=none;
  d=google.com; s=arc-20260327;
- b=q1ZgPxM0sERU25kkhnrJVtnYsR1nZwuQV8WPD5yO2PRlWWofi0tbcU8IVx5KnzHdzD
- IlerWToN1UabkMFK3/Xtkr1iJ93+kwrA5y0VeRK49dZvmXH1k9wSVehoIWraB/d82ssG
- YLryfukosgmQQKuZ/EkLcQ0/7d8Ahh5C+UhPJYqxBkJ07AaHRFLBzwH6D/HkqZm/Yz+O
- 6eMkNCjnRZN4CbY7IHOBUVuzMzhCjCAYJ3VxVtFdBvhT4phecyeAmCD91t3h2GLSlMKd
- hzngaQpDOEmalnzP5fpXlYD17A811PEZuSRniQfezQ2pBFXXch7mrARW+BLg98Gu6UAe
- cGXA==
+ b=BY/aLZ8qurpBK/zwmCPIsvESLg/6H/Ez7RpZG9kJu3RQQXKKQH2HWDCv/Cq1+MCHpj
+ q1/v1XLeuALOcyDzwgNEiabaI1r3pp7wgJOmQKOA7grnqw1tmOiFzLNVlwSentWd/z9V
+ eTczRkGs9mm58UYXvMXFlUR/PfE/Tj6VM9HPBJ4g3KwOyMkfAk2RZT6Tyfkg6Ryach5l
+ 8lyZofoSyNwawR+qrNBwS4ReJrjkGB6kVcrZI6ZtAjdJoVuFqRy57oVcQaDy+GtUNg3z
+ L5y8R4WVj7DD8mFXzQaYdgDwKmpnA6R0TDVXJPslUYLzNfJ4FcXT5QSQBis4Z2Xs3yWm
+ mFMA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=Rm61/40rT8pab9XFfOcKZpk2etI1XAVZeoX83Rmttic=;
- fh=IFTrLj6Ik2xWgshKjIhpY0eX4aQUs2TBhXicKlrzXUM=;
- b=FR8vciIZf62QhehzxdyHw4UT58sqaiV0fLuQEbTo51TBBHA2UqLfmZRSKdVJCWtugw
- BRTDHssmAMM7LGBMwaVs78itPFp/wRuzAzG21Br+lR7R18omVSL19BVjNeLl/mn3OZPP
- MOXHOR/OU3hBF/HG8hifol0L0ein+rVw7MEHbYYhcuxs2Dfy525W45aRYWEBYg8YCzZR
- 5vS8UcHbxAA4wtyt6QSjsWydb6t/8kEYqPDhYW9a2Jgrq5j6RX3+I/f0IcNRzFFLOeah
- kh/OnT4KSV7SntYFXMrWVPi1w3cZZWYVnWevhTiuXOZ9qsz59JD9+6gIm/6561xesljz
- BQ7g==; darn=nongnu.org
+ h=to:subject:message-id:date:from:mime-version:dkim-signature;
+ bh=mrAKVfkhgAqUVUzYmAyLaDiOdfAFVc7Eau7EC9dUYX0=;
+ fh=PnYt+qEB9tAfMKoqBm2xjKOFpYyFFGPudh5cVIoieJM=;
+ b=gE7I35cYXloOQGt7BSXMCJOUDIAQxkGG98RctXeGQ0kLUHZzVI2zW1vXmjPYOfrEQY
+ oTohjs2Sp9xFiOTmJCUk1D7O7nwCbaIKBvetm4qK/YO65eCFH/KfPcnkGquPrZlYfZkY
+ IGQ92HSaX1TIfVQms5PSSRGRIZCX9PQqyoW6vAQo1MJEkYkjln0kyYlv0UiO5HmrHBk8
+ YGqUMU1+NLBhUhhZEPgBgoRKmqXBH2B3nelFr3cwQ3b8+39Fp+4fTPci2nvLD886bCji
+ HV8pKTofz1RQLydh4NMxjGrW59LEEL9vUxCVH/G/PHocXZPIJZIJb/yDnMLohCjIm55l
+ mV9A==; darn=nongnu.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=10xengineers.ai; s=google; t=1797625786; x=1798230586; darn=nongnu.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=Rm61/40rT8pab9XFfOcKZpk2etI1XAVZeoX83Rmttic=;
- b=IqDaUCTJ21uuKW+YnbZDlkGDiCtoH71F+wnwGF/xsMcc3Inpu/atjuFmpocWo+luJ9
- wfIFtT7TCXymgNeqmFcp9Pmjrf3wQFcePSIFuw+e5Y9snICSDBdtZ5ujpI1KLeFvSUjg
- JaP+pjUcOYiNHe+oBTp3qb0sWRlfPxW/Djrd6odwIN2AyFo/I7qMjCW0suJJbDR9DAIE
- uheUgTRJ+UqFV6cqBzJaFjCoKeRMz6hBRjE6N3n/rghJo6nYdxZOQEpeXV7+yG96ghmC
- kGhDbgEWtES/1nIr9dun2cdR7LMVlEl7XHesoV40pa01jX2bXDaKQPmOxx6EFo+sQ+nc
- vQIw==
+ d=gmail.com; s=20260707; t=1797621751; x=1798226551; darn=nongnu.org;
+ h=content-type:to:subject:message-id:date:from:mime-version:from:to
+ :cc:subject:date:message-id:reply-to:content-type;
+ bh=mrAKVfkhgAqUVUzYmAyLaDiOdfAFVc7Eau7EC9dUYX0=;
+ b=ZTqLoDNiwzfDd4OvfXjERgSVZYAUXO+nFo9BzA0JPgdhrP9dpSm52vKQweIdFjPYQg
+ kr51h5ompvZ3/YzdFPYnOtP4pruj5SozpWDghvBaGIl30oYxT30Zci1q+K1UqRK79UKT
+ xCapUpagSYnjftv+J8sPqoeS3AXWYH+kQXxO3F+oc+TyQgjguFu+wzqCKhchr8oDJNQD
+ gvOs+Lk3YTjXm2imRaX9XXPpagBq9U6Wt+46X0b4kQ9TJkdhKr/glTRPR0H/IqaKi6Nz
+ I7DI55yTntJ2C7HxXlKHtOOqslQgFrS1yyOQfhxQoWiM0usR3zgoH/PFzuC30/QgFOk0
+ Ty4g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797625786; x=1798230586;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=Rm61/40rT8pab9XFfOcKZpk2etI1XAVZeoX83Rmttic=;
- b=V1Qyti9RnVU9y2BFzmmio3XyoG09dH9mc2mQ3PS0QWZ4cPcjH3XD/ZKyH9gT85bZVw
- W/PA3b7R+DMh1fZ8TMuei4pigq58aNzZe+LQpn9vXJjXurkmnkRCopGaTttjyGXV770f
- puS3vF8CkDJQLfm4I72/cXrjACJ7JMok9ak15P0uix4VSAreyP/es5kZf61bJOlFBRUV
- Z+hKeyTAaZHL2aZD1eFf4QLRreBsi3CdAKx7dDnE1Zv2bWb3VqvrQw3FiCNGJOMov4Dm
- mtyJKntJM9RiOoAvtrJ5LOCOZjTD5KLXySezwUSZ9hl5bAnv6cNmThDg8k3pI0qUicYY
- YNmQ==
-X-Gm-Message-State: AB4q+uE5dkEwRg5a2MPgeSIZxhJk+5gaPCaAKu79BlyMnD6D9O60+DxV
- 1lJEdU3Xr9evZ7cpTlAKwBarj/ZjNdjWUYPzw6zxGctS6Jgns5USsF3IQZf41LBG8QifT6j/pj7
- uKvc2aZpRrpEpTMSsFxVhrZf71LqJ+fwVQxaGOqbibQ==
-X-Gm-Gg: AZFdTZf/4a1zOWBLSHFAe8D0i7BDMYM6BGCfJ7D0Rkz0JKaPC/yh20thS0J15FU1+a8
- 9umq1Y9SSz5PEtl8+eV4vB4oT/yJbZsX/+lep9QQzTD80li1b6yl85GytYa65emyEnHgEeq2L45
- yNFAkhfUDlkiKLKTNGIlbldPfvuMqDMZpk9LLZHUuOwfnIBhCZWqAZhrCglvjMKVi0GwkNEOtlQ
- 9SmRzA+RCqiRjaajxDL0/UtJZpWOK2hRr3efQkhI8IV9vVal4MJkpu9VZban6M7UKgi9D199QDl
- KZTCMoiwYoNagyheBVBmFtmFTHKBD4vcjqTXtyYs9tFat5AOfQHxfUaui5JxuhOIfKpqUA/wttk
- svn+7FTaMRHB8eS816PrIDR/AEDzy77juyiNvw4IH6BicKeP8ZpiPFoJpsY/8vEcVIVYcRpzEVG
- 0SgvxsIja/UBADQCQKOF8GhTbXvA1RTZr6VTr/6sJabGD2T0Le5h7L2iXq9MU=
-X-Received: by 2002:a05:6a00:806:b0:8e3:beab:f56f with SMTP id
- d2e1a72fcca58-8f22c5cffc1mr2897047b3a.42.1797625786386; Fri, 18 Dec 2026
- 12:29:46 -0800 (PST)
+ d=1e100.net; s=20260707; t=1797621751; x=1798226551;
+ h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=mrAKVfkhgAqUVUzYmAyLaDiOdfAFVc7Eau7EC9dUYX0=;
+ b=GGewSbv388PGDMiV2+MPo5WwAg36390eXQiTK3LdDmV5g1+62+H1NiTg7DNTpQHVX0
+ /zxtOlgl80IlrxzwhDtHY30oToSpql6LPIO15x+62RzOTTWVn63VbiI/oWh3FWtLtZbD
+ G8ZEiwCibGwPMveWqPXoRWpAHEB5pjGDIf38l/X5uPv4m9YZUyWWypeIiXZCms/BBZnf
+ +aKTB3jRnUVMfXT6Orfcx9hKk9h+hpdkGYDskSjmpDTPWRmwcLSJVhIQ+E6SAjO6hcyC
+ aNPMUxcWiIWDpmQh9Cym3X3omlq98pGgJ5q5VVfBAO+skk8+7fDpwQgkr03kF7K2SHnh
+ GYcA==
+X-Gm-Message-State: AB4q+uHx2KTsQ2qdGvuuqxDeyl0YDmy1ybV/4lhXxUlquidra7oUHB92
+ 3++mT78sPlRZ55MFol4d2kLPdLjIQ30iwPt71YW3HefKEDifdGPZ7M4IbgW+0jV6xkd81Z2sg5L
+ iJoWHGy42Mgh3EqAPpAPbZ6Oi6nuiqhSgdILF
+X-Gm-Gg: AZFdTZey9YQVNI7akjs5XBgp2KLPBFDm85cUYIpgK+6XzgiSRfS1S3PUoh8dNYO3Sea
+ jYHmfI+fCdM21McOGXXHGZOR7OdUNcGcwBxCsj6I+kcNmUK6/p8aI2h7lT2IyeEJ7GOJz9TSV2K
+ OzGGAqsOuJk/b/MAh0yB5HAEW0Fxwf+tTgU9OrlE30FLpBvNe1xPDBMAgfD7pGnkNMNT4JcBamU
+ +E2pHvMutr2RXWNHoKLm0HDZhBD6dcz5ZoGNGktk+7Pkjb4NjjX8YaITNMJiA+4bEKQcVIr+tLq
+ 24Tf3h0H5v5X2E8DCJmIGtZcGrU8fjrXY0lLTOAuu8E65pkIGoh4gqrXLLQuc4N3d5eBnMnIgPs
+ Ur4MkUZswDYN5DhdKRlznMWzqymkkBdHkEq5k/vss1w0pPzQqErYyXD+YmPwno3o0HRWnqpyqUq
+ csi2D1pFJ3grp7/L6bDepT9UkpZsIz080+JlfdMO1KNHiKB7DdfylCa/io7ADh23d4SqNo
+X-Received: by 2002:a05:6870:b18:b0:4b5:9cb:5a1e with SMTP id
+ 586e51a60fabf-50f0fc88217mr2298614fac.0.1797621750833; Fri, 18 Dec 2026
+ 11:22:30 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261217124351.502357-1-irtaza.hyder@10xengineers.ai>
- <20261217124351.502357-3-irtaza.hyder@10xengineers.ai>
- <b1182869-4ca2-4239-8ec1-710c179cff40@oss.qualcomm.com>
-In-Reply-To: <b1182869-4ca2-4239-8ec1-710c179cff40@oss.qualcomm.com>
-From: Irtaza Hyder <irtaza.hyder@10xengineers.ai>
-Date: Sat, 19 Dec 2026 01:29:34 +0500
-X-Gm-Features: Aa3M54qiIJh6wGoVKmWJ3V2P7ussy5rLkH0iQWgNMY_wtkia9e5E6rZ-We1KwrU
-Message-ID: <CAPF+SGc4BXs2cQCKsp0Lt2tjJO2UA=d9AJ+GqFkq8QnkxVWO=w@mail.gmail.com>
-Subject: Re: [PATCH 2/2] hw/intc/riscv_aplic: zero APLIC target[i] reserved
- fields
-To: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Cc: qemu-devel@nongnu.org, qemu-riscv@nongnu.org, alistair.francis@wdc.com, 
- palmer@dabbelt.com, liwei1518@gmail.com, zhiwei_liu@linux.alibaba.com, 
- chao.liu@processmission.com
-Content-Type: multipart/alternative; boundary="0000000000006fdadc0662ee5ea6"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::42b;
- envelope-from=irtaza.hyder@10xengineers.ai; helo=mail-pf1-x42b.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, HTML_MESSAGE=0.001,
+From: Abdul Nafay Sarmad <abdulnafaysarmad456@gmail.com>
+Date: Sat, 19 Dec 2026 00:22:19 +0500
+X-Gm-Features: Aa3M54ohemxcOxL3TnNWAwNyMtJASj34owk4f8s15lT2JXIbT1hGWa3wT61qcfI
+Message-ID: <CALTdkAqukV2Fwj9-5HY2-7-Bw8GunDiu4HonBavovMNKFSu8+w@mail.gmail.com>
+Subject: New contributor seeking guidance on QEMU development
+To: qemu-devel@nongnu.org
+Content-Type: multipart/alternative; boundary="000000000000e6282f0662ed6dae"
+Received-SPF: pass client-ip=2001:4860:4864:20::2e;
+ envelope-from=abdulnafaysarmad456@gmail.com; helo=mail-oa1-x2e.google.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
+X-Spam_bar: -
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001, HTML_MESSAGE=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Fri, 18 Dec 2026 15:33:53 -0500
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -116,163 +109,82 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=0.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---0000000000006fdadc0662ee5ea6
+--000000000000e6282f0662ed6dae
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hello,
+Hello QEMU community,
 
-I have submitted a v2 patch with the requested changes:
-https://lore.kernel.org/qemu-devel/20261218202231.563025-1-irtaza.hyder@10x=
-engineers.ai/
+I'm Abdul Nafay, a computer science undergraduate from Pakistan with a
+background in cybersecurity, software engineering, and systems programming.
 
-On Fri, Dec 18, 2026 at 6:48=E2=80=AFPM Daniel Henrique Barboza <
-daniel.barboza@oss.qualcomm.com> wrote:
+My technical interests include:
 
->
->
-> On 12/17/2026 9:43 AM, irtaza-10x wrote:
-> > The AIA specification Section 4.5.16 defines register target[i]'s
-> > reserved fields as:
-> > 1. bits 17:8 in direct delivery mode
-> > 2. bit 11 in MSI delivery mode.
-> >
-> > Write to target[i] overwrote the reserved bit fields, leading to readin=
-g
-> > the reserved fields as 1 instead of spec mandated read-only 0.
-> >
-> > Added hardcoded masks to ensure writes to target[i] keep reserved bits
-> set
-> > to 0.
-> >
-> > Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/5183
->
-> Please also add:
->
->
-> Fixes: e8f79343cfc8 ("hw/intc: Add RISC-V AIA APLIC device emulation")
->
-> > Signed-off-by: irtaza-10x <irtaza.hyder@10xengineers.ai>
-> > ---
->
-> Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
->
->
-> >   hw/intc/riscv_aplic.c | 5 ++++-
-> >   1 file changed, 4 insertions(+), 1 deletion(-)
-> >
-> > diff --git a/hw/intc/riscv_aplic.c b/hw/intc/riscv_aplic.c
-> > index b35dcf2fdd..2f12eb0c3e 100644
-> > --- a/hw/intc/riscv_aplic.c
-> > +++ b/hw/intc/riscv_aplic.c
-> > @@ -856,8 +856,11 @@ static void riscv_aplic_write(void *opaque, hwaddr
-> addr, uint64_t value,
-> >               return;
-> >           }
-> >           if (aplic->msimode) {
-> > -            aplic->target[irq] =3D value;
-> > +            /* bit 11 is reserved when APLIC in msi mode */
-> > +            aplic->target[irq] =3D value & ~(1ULL << 11);
-> >           } else {
-> > +            /* bits 17:8 are reserved when APLIC in direct mode */
-> > +            value &=3D ~(0x3FFULL << 8);
-> >               aplic->target[irq] =3D (value & ~APLIC_TARGET_IPRIO_MASK)=
- |
-> >                                    ((value & aplic->iprio_mask) ?
-> >                                     (value & aplic->iprio_mask) : 1);
->
->
+   -
 
---0000000000006fdadc0662ee5ea6
+   Virtualization and hypervisor security
+   -
+
+   CPU emulation and computer architecture
+   -
+
+   Memory safety and vulnerability research
+   -
+
+   C/C++, Rust, and low-level systems programming
+   -
+
+   Secure infrastructure and hardware-software interactions
+
+I'm interested in becoming a long-term QEMU contributor and potentially
+participating in Google Summer of Code 2027, should QEMU participate.
+
+I would appreciate some guidance on suitable starting points for new
+contributors, particularly in areas involving virtualization security,
+device emulation, fuzzing, and regression testing.
+
+Are there any subsystems, outstanding bugs, or testing improvements where
+additional community contributions would currently be useful?
+
+I'm willing to spend time understanding the codebase, development workflow,
+and testing infrastructure before progressing towards more complex
+contributions.
+
+Thank you for your time. I look forward to learning from and contributing
+to the QEMU community.
+
+Best regards,
+Abdul Nafay
+
+--000000000000e6282f0662ed6dae
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"ltr">Hello,<div><br></div><div>I have submitted a v2 patch with=
- the requested changes:=C2=A0<a href=3D"https://lore.kernel.org/qemu-devel/=
-20261218202231.563025-1-irtaza.hyder@10xengineers.ai/">https://lore.kernel.=
-org/qemu-devel/20261218202231.563025-1-irtaza.hyder@10xengineers.ai/</a></d=
-iv></div><br><div class=3D"gmail_quote gmail_quote_container"><div dir=3D"l=
-tr" class=3D"gmail_attr">On Fri, Dec 18, 2026 at 6:48=E2=80=AFPM Daniel Hen=
-rique Barboza &lt;<a href=3D"mailto:daniel.barboza@oss.qualcomm.com">daniel=
-.barboza@oss.qualcomm.com</a>&gt; wrote:<br></div><blockquote class=3D"gmai=
-l_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,20=
-4,204);padding-left:1ex"><br>
-<br>
-On 12/17/2026 9:43 AM, irtaza-10x wrote:<br>
-&gt; The AIA specification Section 4.5.16 defines register target[i]&#39;s<=
-br>
-&gt; reserved fields as:<br>
-&gt; 1. bits 17:8 in direct delivery mode<br>
-&gt; 2. bit 11 in MSI delivery mode.<br>
-&gt; <br>
-&gt; Write to target[i] overwrote the reserved bit fields, leading to readi=
-ng<br>
-&gt; the reserved fields as 1 instead of spec mandated read-only 0.<br>
-&gt; <br>
-&gt; Added hardcoded masks to ensure writes to target[i] keep reserved bits=
- set<br>
-&gt; to 0.<br>
-&gt; <br>
-&gt; Resolves: <a href=3D"https://gitlab.com/qemu-project/qemu/-/work_items=
-/5183" rel=3D"noreferrer" target=3D"_blank">https://gitlab.com/qemu-project=
-/qemu/-/work_items/5183</a><br>
-<br>
-Please also add:<br>
-<br>
-<br>
-Fixes: e8f79343cfc8 (&quot;hw/intc: Add RISC-V AIA APLIC device emulation&q=
-uot;)<br>
-<br>
-&gt; Signed-off-by: irtaza-10x &lt;<a href=3D"mailto:irtaza.hyder@10xengine=
-ers.ai" target=3D"_blank">irtaza.hyder@10xengineers.ai</a>&gt;<br>
-&gt; ---<br>
-<br>
-Reviewed-by: Daniel Henrique Barboza &lt;<a href=3D"mailto:daniel.barboza@o=
-ss.qualcomm.com" target=3D"_blank">daniel.barboza@oss.qualcomm.com</a>&gt;<=
-br>
-<br>
-<br>
-&gt;=C2=A0 =C2=A0hw/intc/riscv_aplic.c | 5 ++++-<br>
-&gt;=C2=A0 =C2=A01 file changed, 4 insertions(+), 1 deletion(-)<br>
-&gt; <br>
-&gt; diff --git a/hw/intc/riscv_aplic.c b/hw/intc/riscv_aplic.c<br>
-&gt; index b35dcf2fdd..2f12eb0c3e 100644<br>
-&gt; --- a/hw/intc/riscv_aplic.c<br>
-&gt; +++ b/hw/intc/riscv_aplic.c<br>
-&gt; @@ -856,8 +856,11 @@ static void riscv_aplic_write(void *opaque, hwadd=
-r addr, uint64_t value,<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return;<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (aplic-&gt;msimode) {<br>
-&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 aplic-&gt;target[irq] =3D v=
-alue;<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 /* bit 11 is reserved when =
-APLIC in msi mode */<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 aplic-&gt;target[irq] =3D v=
-alue &amp; ~(1ULL &lt;&lt; 11);<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0} else {<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 /* bits 17:8 are reserved w=
-hen APLIC in direct mode */<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 value &amp;=3D ~(0x3FFULL &=
-lt;&lt; 8);<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0aplic-&gt;target=
-[irq] =3D (value &amp; ~APLIC_TARGET_IPRIO_MASK) |<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 ((value &amp; aplic=
--&gt;iprio_mask) ?<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0(value &amp; =
-aplic-&gt;iprio_mask) : 1);<br>
-<br>
-</blockquote></div>
+<div dir=3D"ltr"><p>Hello QEMU community,</p><p>I&#39;m Abdul Nafay, a comp=
+uter science undergraduate from Pakistan with a background in cybersecurity=
+, software engineering, and systems programming.</p><p>My technical interes=
+ts include:</p><ul><li><p>Virtualization and hypervisor security</p></li><l=
+i><p>CPU emulation and computer architecture</p></li><li><p>Memory safety a=
+nd vulnerability research</p></li><li><p>C/C++, Rust, and low-level systems=
+ programming</p></li><li><p>Secure infrastructure and hardware-software int=
+eractions</p></li></ul><p>I&#39;m interested in becoming a long-term QEMU c=
+ontributor and potentially participating in Google Summer of Code 2027, sho=
+uld QEMU participate.</p><p>I would appreciate some guidance on suitable st=
+arting points for new contributors, particularly in areas involving virtual=
+ization security, device emulation, fuzzing, and regression testing.</p><p>=
+Are there any subsystems, outstanding bugs, or testing improvements where a=
+dditional community contributions would currently be useful?</p><p>I&#39;m =
+willing to spend time understanding the codebase, development workflow, and=
+ testing infrastructure before progressing towards more complex contributio=
+ns.</p><p>Thank you for your time. I look forward to learning from and cont=
+ributing to the QEMU community.</p><p>Best regards,<br>Abdul Nafay</p></div=
+>
 
---0000000000006fdadc0662ee5ea6--
+--000000000000e6282f0662ed6dae--
 
