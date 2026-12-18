@@ -1,50 +1,49 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B765B606A32D
-	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 21:54:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85119606A32D
+	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 21:58:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=n3qUn6aP
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=jdUrPh5u
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xefuK-0006L9-Pu; Fri, 18 Dec 2026 16:54:32 -0500
+	id 1xefyM-0007h0-Ki; Fri, 18 Dec 2026 16:58:42 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <magnuskulke@linux.microsoft.com>)
- id 1xefuJ-0006Kf-Fz
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 16:54:31 -0500
+ id 1xefy9-0007gM-Jz
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 16:58:30 -0500
 Received: from linux.microsoft.com ([13.77.154.182])
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <magnuskulke@linux.microsoft.com>) id 1xefuI-0006pT-2g
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 16:54:31 -0500
+ (envelope-from <magnuskulke@linux.microsoft.com>) id 1xefy7-0003eo-UE
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 16:58:29 -0500
 Received: from example.com (p50892ec8.dip0.t-ipconnect.de [80.137.46.200])
- by linux.microsoft.com (Postfix) with ESMTPSA id 1B89A20B7170;
- Fri, 18 Dec 2026 13:54:26 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 1B89A20B7170
+ by linux.microsoft.com (Postfix) with ESMTPSA id A1D9B20B716F;
+ Fri, 18 Dec 2026 13:58:24 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com A1D9B20B716F
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
- s=default; t=1797630868;
- bh=UB1rkpCcV3Mw4qWp+CFceKYWHs4nr1QHcd6hRmkm1Ik=;
+ s=default; t=1797631105;
+ bh=J0GJ04rilde68eo3OIEPm3uvQrnidcVbbIkKGvbN5z0=;
  h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
- b=n3qUn6aPTVtyk6RNAUznYvknv7rdSiVIze5tL8NVLuxlP8PByPjpLadhOgx+nXB29
- bUBXiU+glZdiJ1kKJ8w9Hgp+ffHEPGt5GlkHe+GH5RYYtBktYe/zagxLeCsfnJRQgb
- 6vvUzUikAbciHfVlyXy7Y4z9rK1WR9Udt3gLFflQ=
-Date: Fri, 18 Dec 2026 22:54:23 +0100
+ b=jdUrPh5ue0VrRHSns70zw4bsysXvtWVZn0pTKhvWU0xHfAUdgTxpOjCpi0Y74t4o0
+ NbPC2a3attF/gz30dzS1V9tSnTs6cNPb5zqW1zZr72nVQs5wIcv51vgd8L2p2p2BcO
+ LxBm8P3C0n4ZVtrSfmn50/nQY/o4w4KPybs59+yM=
+Date: Fri, 18 Dec 2026 22:58:20 +0100
 From: Magnus Kulke <magnuskulke@linux.microsoft.com>
 To: qemu-devel@nongnu.org
 Cc: Doru =?utf-8?Q?Bl=C3=A2nzeanu?= <dblanzeanu@linux.microsoft.com>, 
+ Wei Liu <wei.liu@kernel.org>, Paolo Bonzini <pbonzini@redhat.com>, 
  Doru =?utf-8?Q?Bl=C3=A2nzeanu?= <doru.blanzeanu@microsoft.com>,
- Wei Liu <wei.liu@kernel.org>, Wei Liu <liuwe@microsoft.com>, 
- Paolo Bonzini <pbonzini@redhat.com>
-Subject: Re: [PATCH] accel/mshv: mark VGA mem as dirty in mshv_log_sync
-Message-ID: <ayWrgsUBo5x_LvYA@example.com>
-References: <20261125131114.49490-1-magnuskulke@linux.microsoft.com>
+ Wei Liu <liuwe@microsoft.com>
+Subject: Re: [PATCH] target/i386/mshv: set hypercall MSR runtime-unsafe
+Message-ID: <ayWsa-VyiAdXBzJv@example.com>
+References: <20261125143211.51151-1-magnuskulke@linux.microsoft.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261125131114.49490-1-magnuskulke@linux.microsoft.com>
+In-Reply-To: <20261125143211.51151-1-magnuskulke@linux.microsoft.com>
 Received-SPF: pass client-ip=13.77.154.182;
  envelope-from=magnuskulke@linux.microsoft.com; helo=linux.microsoft.com
 X-Spam_score_int: -42
@@ -72,48 +71,30 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 25 Nov, Magnus Kulke wrote:
-> The accelerator needs to report changed video memory for the VGA display
-> update (e.g. for a VNC backend). We currently report the full section as
-> dirty. MSHV enables hypervisor dirty tracking only during migration, so
-> a VGA-only refresh is not able to query that bitmap.
-> 
-> During migrations we will use the migration dirty-log.
+> Windows locks HV_X64_REGISTER_HYPERCALL after configuring it, so writing
+> back even the same value will fail. Hence we mark it as not runtime safe,
+> so e.g. an "info registers" command will not fail to writeback the MSRs.
 > 
 > Signed-off-by: Magnus Kulke <magnuskulke@linux.microsoft.com>
-> Reviewed-by: Doru Blânzeanu <dblanzeanu@linux.microsoft.com>
+> Reviewed-by: Wei Liu <wei.liu@kernel.org>
+> Reviewed-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
 > ---
->  accel/mshv/mem.c | 13 +++++++++++++
->  1 file changed, 13 insertions(+)
+>  target/i386/mshv/msr.c | 2 ++
+>  1 file changed, 2 insertions(+)
 > 
-> diff --git a/accel/mshv/mem.c b/accel/mshv/mem.c
-> index 00d69fca8d..98db7bf117 100644
-> --- a/accel/mshv/mem.c
-> +++ b/accel/mshv/mem.c
-> @@ -428,11 +428,24 @@ void mshv_log_sync(MemoryListener *listener, MemoryRegionSection *section)
->      ram_addr_t ram_addr;
->      int ret;
->      MemoryRegion *mr = section->mr;
-> +    bool vga_logging, migration_logging;
->  
->      if (!memory_region_is_ram(mr) || memory_region_is_rom(mr)) {
->          return;
->      }
->  
-> +    /* mark VGA always dirty, but keep bitmap tracking during migration */
-> +    vga_logging = memory_region_get_dirty_log_mask(mr) & BIT(DIRTY_MEMORY_VGA);
-> +    migration_logging = memory_region_get_dirty_log_mask(mr) &
-> +                        BIT(DIRTY_MEMORY_MIGRATION);
-> +    if (vga_logging && !migration_logging) {
-> +        mr_offset = section->offset_within_region;
-> +        size = int128_get64(section->size);
-> +
-> +        memory_region_set_dirty(mr, mr_offset, size);
-> +        return;
-> +    }
-> +
->      size = align_section(section, &start_addr);
->      if (!size) {
->          return;
+> diff --git a/target/i386/mshv/msr.c b/target/i386/mshv/msr.c
+> index a06844cc99..5696b7eb83 100644
+> --- a/target/i386/mshv/msr.c
+> +++ b/target/i386/mshv/msr.c
+> @@ -332,6 +332,8 @@ static bool msr_is_runtime_safe(uint32_t name)
+>       * while the guest's timer is not frozen.
+>       */
+>      case HV_X64_REGISTER_TSC:
+> +    /* Once locked, the hypercall MSR rejects writes even w/ the same value */
+> +    case HV_X64_REGISTER_HYPERCALL:
+>          return false;
+>      default:
+>          return true;
 > 
 > -- 
 > 2.34.1
