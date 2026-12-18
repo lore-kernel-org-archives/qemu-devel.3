@@ -1,97 +1,104 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDB0F606A31D
-	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 00:56:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 015F0606A31D
+	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 01:43:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fpblbPrd
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cavr1k5i
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeMGC-0001y8-EE; Thu, 17 Dec 2026 19:55:48 -0500
+	id 1xeN03-0004W3-BN; Thu, 17 Dec 2026 20:43:11 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <anisa.su887@gmail.com>)
- id 1xeMGA-0001wl-21
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 19:55:46 -0500
-Received: from mail-dy1-x1332.google.com ([2607:f8b0:4864:20::1332])
+ (Exim 4.90_1) (envelope-from <filip.hejsek@gmail.com>)
+ id 1xeMzv-0004VY-7T
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 20:43:05 -0500
+Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <anisa.su887@gmail.com>)
- id 1xeMG8-0003U5-Af
- for qemu-devel@nongnu.org; Thu, 17 Dec 2026 19:55:45 -0500
-Received: by mail-dy1-x1332.google.com with SMTP id
- 5a478bee46e88-38a456f1491so3839623eec.1
- for <qemu-devel@nongnu.org>; Thu, 17 Dec 2026 16:55:43 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <filip.hejsek@gmail.com>)
+ id 1xeMzt-0001Wf-1E
+ for qemu-devel@nongnu.org; Thu, 17 Dec 2026 20:43:02 -0500
+Received: by mail-wm1-x333.google.com with SMTP id
+ 5b1f17b1804b1-4bba60271d7so12890575e9.2
+ for <qemu-devel@nongnu.org>; Thu, 17 Dec 2026 17:42:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797555342; x=1798160142; darn=nongnu.org;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:date:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=rQA2Gw4X415BGN+fMJzoh+ik/R4rBXb3XQvj2uDsCUk=;
- b=fpblbPrdwhS92qpLm3gyjcWvGa6Twy+Rd0lIVV6VS9WB3Gv3MPremUbHvhp0//Ayc1
- UcJKPIV0qUSkwVLV5X3bdwg3xwA0YmdpYR8HpcV9i1269zC1cLGC7kXGtGs9gBGcN2Yo
- yDi0KSe2g/Mz7TFnauAz3cu1c1NSyPuuKEPGTwKooEoIbABEEw3rkDYtSEWJ95D+7jiN
- MKrP4enFU85ERCdj5F3q37j5a1NzlknC5zsZb7HV7ksT+seaM97dJKO548h1OngoAsOq
- wU2tfR8G97kkCr0m2rtnrEgNqkpmYvzytYqjAXQ6/yTGTDYsavw2C2pD+Q05orq1D0QQ
- 0m8Q==
+ d=gmail.com; s=20260707; t=1797558175; x=1798162975; darn=nongnu.org;
+ h=cc:to:message-id:content-transfer-encoding:content-type
+ :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=2m3ZuQpAk3IpkEcuAhdrshVdRNf7mtQn3MPLWAKE7eo=;
+ b=cavr1k5ivvnldhBklVeX7184ekDXXvWCEitycFnAxeVvxU60/qz49P0f0DNMzodmPc
+ GX/T/gpXHCbpAlLdtmOuIhnpUpjZMdx/kE8PrQJuhdlRLRXJ14Z6QjRprDB62N9v0xdl
+ fj87v6BtQgYL2Ef715SVNPVrL/wWRoAQlcT7aTvzfJSGsYnLp4HUjp7lrjFEOR4SJI7c
+ /2rUx/ltUWFLnecEXvcSj7kvxTA2YvHK3rXINlca6TszNn+V33ALpFHp2Cc1RxT5b/yb
+ u2wNWwNgWh12YJZPUUbgOcDfTey+oXwkfMckGIxN2sEWDkEAf/AgoKFLbp39s148EbMG
+ N52Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797555342; x=1798160142;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=rQA2Gw4X415BGN+fMJzoh+ik/R4rBXb3XQvj2uDsCUk=;
- b=rQAMdykVYrXavBYZ5+rldAH8orJU/5wWFbfSZEwGgSq2WnBT3LMGH4a0uBrzXh9ouf
- OS8hWO16p7iLsgeCfd+TIUNBMazo4Y6UqIB/B0GSkcTRBLzUk6fUf8DFLyk+hhwBdyiZ
- CbBz0AkzJSWCUzz2Owaub4g8Z+6ilWWylsjYkj9k/bpBzYnmB4803y+r5/a90xVzk3yU
- cEOPoGwCLLDLZjRkjI8kRhIJqOEFJRj/wGAohltFMR/FIOgBsJOgmCeU/rxB4VTYEJQt
- YM40TgvBCP8kTvllvpjsK1ckhvtMGbs6Sn+0U2rvZ2TuL9xSGWEd33tKI1/tDirxl4By
- /bbA==
-X-Forwarded-Encrypted: i=1;
- AL+hErFmw3LnKY6+wjotPtjaP7fzkoXiJk9SyO3epK40v2HHrr/5PMFDRu7YN5CfKWj8n9FBtUO8eE1/4hFf@nongnu.org
-X-Gm-Message-State: AB4q+uHMZMMeH4e290CR6/zVkzLx3aQ8LzS4x3LemHmTdw9reEcN/IA5
- iKPkpcmNSd9GAjsZuEyD3BoMWTjzrb/ae6WLaPtDHtqBc7JVFLQ0EDzu
-X-Gm-Gg: AZFdTZcDiJ8enIrV9UgZqWRsEIfxV2YyExDb4WU7g/AgWJvpygSa5o4o/6M71QsyhYT
- oBNRizNgvCQf/r7RK/USPCtmSZ/HQUddCLcZp/ratTZ8drGNgkgQKxZlZAqcqqXlH0yJEhXG9n6
- SIQEWDaAMyyFmAKVZFW/LLi/6pUvOgK7xWJrxdTWhE/4WMaaoFVOWqA8BIcNTxG3wUafMsLZhNr
- tvyDuRDLmoekppK64VfstiEchURnyiQODo/yTb3nBYzoP6uh0g6fnrtw8XLrTmcqW0mn/mvA8Ym
- Vi2y8mmcwMs7rylbr4pseQM+FegTu7PqjqsX9tNdKT2utdkUeQOGOatEe/l7FaTiuy4pfmYHJa9
- tm0zpWWCV5TWkCDfBEYjGxRnkJHQhKIQ0LmN/nkr99PCxjGLEyzyOzi/V6M2dQ3q+WKVjKQ97An
- jscN93j76h+kwRX0PlPBGtT4cyJgDKsYa7yDqDEIf3d0IFHuOyYdpx2aMab/yb12HhA6cCuHxLy
- QNZ8dFhgQTVj+roLGjalAvyzUlOUv0T9tNVdRkmNQFUVLmamh0Bycwh77I4Bm3i1SMITEwg8xtt
- qZYgU3dzlgKa61mz5UwXRzzKF854mqmYP7T53J8ieDLy774ayBGL7BFqY6pXecR1RsSzUY2oMdW
- 8EBHX
-X-Received: by 2002:a05:7300:7fac:b0:38a:43eb:5cfd with SMTP id
- 5a478bee46e88-38a72598f19mr5173141eec.10.1797555342420; 
- Thu, 17 Dec 2026 16:55:42 -0800 (PST)
-Received: from cxlqual ([220.120.90.131]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a619ea61esm17919317eec.2.2026.12.17.16.55.40
+ d=1e100.net; s=20260707; t=1797558175; x=1798162975;
+ h=cc:to:message-id:content-transfer-encoding:content-type
+ :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+ :cc:subject:date:message-id:reply-to:content-type;
+ bh=2m3ZuQpAk3IpkEcuAhdrshVdRNf7mtQn3MPLWAKE7eo=;
+ b=kWWl5PsCWqqLCKmjBFH6KVzUNjGB/lMkOg/92XAHNz82OldBd3uWplFS6I3ytb/jDR
+ NlZKx7xfQG7OLc1FcIRWZb9E+D68Ud7Jy0hPpAeHQk/rPK8XTOCN9fkulzqSd88/jOC+
+ m2Yf/a9UBc+SE028HKsmLXZKg8hGwR1i5bJQoVGvHjtCZnt6ltVagEXSuxbzMPEeukJf
+ wPI4bbtba2mrq5fG+6pEebdpZz4u+WgBKqRB/2kawk98+AG8nkTbOn3I8kphTfYXK0Wu
+ HQBawvOiSf9lIiA4o3AGo/SrnhSiscOL5CkiEhDVYjGGgsPG/qp+VIdC+LNx19Rr9l9v
+ uNuw==
+X-Gm-Message-State: AB4q+uFvZurv5L+XYpaxIc9Di+oScWJdcrNhzLmLlI2fcWPDEAfOuKiZ
+ 0t8wCIe2YhOPtXIe+mLFel0+pJ7DBHoUhXAYM5hJK3RmRgax4RyICZGY
+X-Gm-Gg: AZFdTZefFx/zGAFiBHGXeVtr3L1FwDpP9hR+sEiL3cqvCsmGUQ9DbXx6tBy3Q0H1ct7
+ 6XGCOafiYqlKKITRFPQXCfmHKXUCTMozkx20Hcq5Cv4ot64Xu7UDw41IumjsSA3oTRyXR6Eb1Nf
+ 94baXCKIaqUgAYrqlQQnCtzu8Z+js7AaPHCAoJhQE0vA4+VQWLvWkViumS2kpOEjv+y4CE5vQrk
+ 5+PH0s2IS/Sawdp5h0iWAM4PxTVcRhBUQiGSiT9KzJhkYMcmQUu2YvJbn8XTsdtejnBlJBihoJA
+ NhwELX3Cyrj4Tq+tFUIg36h0ur13IzC4eaNG1h5ZspUWplAYI2X/6LnpH3W+IwoubsCQu9iYsef
+ nbXeA9FI2+TeThX6IqAWQjMw1MqzjBgumMbDucRm7/2nZAK+CphXUK6kh4VcqUtA8HqUzgNOfqa
+ eMtIXMcbQCW7+dTUiE/fQjSaIV+UzB+/1QmD1rkUbUlWOZEIQjUyplVxePTzszY+IXU1T+owNDr
+ Q4YQrgg/CxnG1Z9M2RMUYWh62peD6HbNpWbzhYq16mixu/2Gn9Muee3vutZTWFjfj5ZdDjU+mag
+ faHx26L1towdna5fvIz3veD72NqcX4avBzIoszIYQffbULy2CLPR5o/k5CkhVbDmjw8Fzw6Rlsv
+ fC1Q=
+X-Received: by 2002:a05:600c:4f0b:b0:4bc:1bc5:6d72 with SMTP id
+ 5b1f17b1804b1-4bd9e0b4076mr72013325e9.11.1797558174592; 
+ Thu, 17 Dec 2026 17:42:54 -0800 (PST)
+Received: from localhost (mem-185.47.220.165.jmnet.cz. [185.47.220.165])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4ebb679bb54sm9837770f8f.49.2026.12.17.17.42.54
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 16:55:42 -0800 (PST)
-From: Anisa Su <anisa.su887@gmail.com>
-X-Google-Original-From: Anisa Su <anisa.su@samsung.com>
-Date: Fri, 18 Dec 2026 09:58:46 +0900
-To: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Cc: Junjie Cao <junjie.cao@linux.dev>, linux-cxl@vger.kernel.org,
- "Michael S . Tsirkin" <mst@redhat.com>, qemu-devel@nongnu.org
-Subject: Re: [QEMU PATCH 07/13] hw/cxl: Avoid wrap around detection firing on
- size 0 LSA access
-Message-ID: <aySFRq1Yy2Qoffs3@cxlqual>
-References: <20261203220123.3082009-1-jonathan.cameron@oss.qualcomm.com>
- <20261203220123.3082009-8-jonathan.cameron@oss.qualcomm.com>
+ Thu, 17 Dec 2026 17:42:54 -0800 (PST)
+From: Filip Hejsek <filip.hejsek@gmail.com>
+Date: Fri, 18 Dec 2026 02:42:25 +0100
+Subject: [PATCH] virtio-serial-bus: send resize messages only to guests
+ that negotiated F_SIZE
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203220123.3082009-8-jonathan.cameron@oss.qualcomm.com>
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1332;
- envelope-from=anisa.su887@gmail.com; helo=mail-dy1-x1332.google.com
-X-Spam_score_int: -17
-X-Spam_score: -1.8
-X-Spam_bar: -
-X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261218-b4-resize-followup-v1-1-999ce613480f@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBBG4auQWTsJbSoYr2JcQP0LQwglHVEj4
+ e5WWH6L91ZSJIHStVgp4SUqccowp4J830wdWB7ZZEtbGWtqbh0nqHzBIY5jfC8zG3dpXH2GLX2
+ gHM4JQT779HY/rEs7wD//J9q2H2gNl+J2AAAA
+X-Change-ID: 20261217-b4-resize-followup-148a475e20cf
+To: qemu-devel@nongnu.org
+Cc: Laurent Vivier <lvivier@redhat.com>, Amit Shah <amit@kernel.org>, 
+ "Michael S. Tsirkin" <mst@redhat.com>, 
+ =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>, 
+ Paolo Bonzini <pbonzini@redhat.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797558173; l=2478;
+ i=filip.hejsek@gmail.com; s=20250912; h=from:subject:message-id;
+ bh=Q5JpWwBh8+YsWXJoxVy/gUzBupdbJXliSqPEIkbAnEw=;
+ b=LL+1bFRviS+EUGRKRv2xvfE9B7zs6nUmSaaSYq9aMb65cEP9gH0lPbcZrzYDKntsHr1nypAGl
+ vDkvEbYPVJTCtu69aEL9WGSfoFNt1tWILQaWFf0XBfpNtowQgLtTfRX
+X-Developer-Key: i=filip.hejsek@gmail.com; a=ed25519;
+ pk=nakB8gEK3oi+Q/5dBTMCy/LgZL47NP60z1jeDR6O/WU=
+Received-SPF: pass client-ip=2a00:1450:4864:20::333;
+ envelope-from=filip.hejsek@gmail.com; helo=mail-wm1-x333.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
@@ -105,48 +112,78 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 02:01:17PM -0800, Jonathan Cameron wrote:
-> Oddly the specification doesn't rule out doing get or set of the Label
-> Storage Area (LSA) with size 0 and nothing prevented that reaching the
-> defensive assert that was there to ensure that insane LSA sizes didn't
-> result in wrap around. Add a specific check for size 0 and let
-> that through as valid.
-> 
-> Doesn't do anything useful, so OS not expected to issue such a command,
-> but we still don't want to assert on it should the OS do so.
-> 
-> Fixes: 3ebe676a3463 ("hw/cxl/device: Implement get/set Label Storage Area (LSA)")
-> AI-used-for: Test that found the bug
-> Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Instead of just checking that the console-size property is enabled,
+check that the guest has actually negotiated the feature. The VirtIO
+spec is unclear on whether this is necessary, but it is the safer
+interpretation. Also move the condition out of send_console_resize(),
+to make the control flow more straightforward.
 
-lgtm
-Reviewed-by: Anisa Su <anisa.su@samsung.com>
-> ---
->  hw/mem/cxl_type3.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/hw/mem/cxl_type3.c b/hw/mem/cxl_type3.c
-> index 1ff01121f8..58c8bde13b 100644
-> --- a/hw/mem/cxl_type3.c
-> +++ b/hw/mem/cxl_type3.c
-> @@ -1435,7 +1435,7 @@ static void validate_lsa_access(MemoryRegion *mr, uint64_t size,
->                                  uint64_t offset)
->  {
->      assert(offset + size <= memory_region_size(mr));
-> -    assert(offset + size > offset);
-> +    assert(size == 0 || offset + size > offset);
->  }
->  
->  static uint64_t get_lsa(CXLType3Dev *ct3d, void *buf, uint64_t size,
-> -- 
-> 2.43.0
-> 
+The new check still covers all cases the previous vser->host_features
+check did: a feature that was not offered cannot be negotiated.
+
+Fixes: d2f8f40f01fb ("virtio-serial-bus: add terminal resize messages")
+Suggested-by: Marc-André Lureau <marcandre.lureau@redhat.com>
+Link: https://lore.kernel.org/qemu-devel/179251177300.3780647.2268008186453794133.b4-review@b4/
+Signed-off-by: Filip Hejsek <filip.hejsek@gmail.com>
+---
+ hw/char/virtio-serial-bus.c | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/hw/char/virtio-serial-bus.c b/hw/char/virtio-serial-bus.c
+index cfc48fc1d4..3af3b4b73b 100644
+--- a/hw/char/virtio-serial-bus.c
++++ b/hw/char/virtio-serial-bus.c
+@@ -275,10 +275,6 @@ static void send_console_resize(VirtIOSerialPort *port)
+     VirtIOSerial *vser = port->vser;
+     VirtIODevice *vdev = VIRTIO_DEVICE(vser);
+ 
+-    if (!virtio_has_feature(vser->host_features, VIRTIO_CONSOLE_F_SIZE)) {
+-        return;
+-    }
+-
+     trace_virtio_serial_send_console_resize(port->id, port->cols, port->rows);
+ 
+     if (use_multiport(vser)) {
+@@ -309,8 +305,11 @@ void virtio_serial_resize_console(VirtIOSerialPort *port,
+     port->cols = cols;
+     port->rows = rows;
+ 
+-    if (port->id == 0 && !use_multiport(vser) &&
+-        virtio_vdev_has_feature(vdev, VIRTIO_CONSOLE_F_SIZE)) {
++    if (!virtio_vdev_has_feature(vdev, VIRTIO_CONSOLE_F_SIZE)) {
++        return;
++    }
++
++    if (port->id == 0 && !use_multiport(vser)) {
+         virtio_notify_config(vdev);
+     }
+ 
+@@ -465,7 +464,9 @@ static void handle_control_message(VirtIOSerial *vser,
+          */
+         if (vsc->is_console) {
+             send_control_event(vser, port->id, VIRTIO_CONSOLE_CONSOLE_PORT, 1);
+-            send_console_resize(port);
++            if (virtio_vdev_has_feature(vdev, VIRTIO_CONSOLE_F_SIZE)) {
++                send_console_resize(port);
++            }
+         }
+ 
+         if (port->name) {
+
+---
+base-commit: 20c0565dea3cafee2ac9f1e9e28b4ee2b1df7746
+change-id: 20261217-b4-resize-followup-148a475e20cf
+
+Best regards,
+--  
+Filip Hejsek <filip.hejsek@gmail.com>
+
 
